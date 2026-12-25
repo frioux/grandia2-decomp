@@ -41,20 +41,7 @@ s32 SndPlay(s32 handle, s32 sound) {
         bad++;
     }
     if (bad) {
-        //{
 func_00207828(0x70002, D_0023FFE0);
-//|
-        {
-            char *message = D_0023FFE0;
-            func_00207828(0x70002, message);
-        }
-//|
-        func_00207828(0x70002, STR_0023FFE0);
-//|
-        func_00207828(0x70002, (void *)0x23FFE0);
-//|
-        func_00207828(0x70002, D_0023FFE0 + 0);
-//}
         return -1;
     }
     request[1] = sound;
