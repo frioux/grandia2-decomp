@@ -65,3 +65,22 @@ void func_0020D3F8(void) {
         }
     }
 }
+
+typedef struct {
+    u8 pad0[4];
+    s32 used;
+    void *data;
+} Entry;
+
+void func_0020D460(void) {
+    s32 i;
+    Entry *item;
+
+    func_002093F8(&D_0023A1A8);
+    for (i = 0; (item = (Entry *) func_00209F30(i)) != 0; i++) {
+        if (item->data != 0) {
+            (*(void (**)(void *)) 0x1008AC)(item->data);
+        }
+        item->used = 0;
+    }
+}
