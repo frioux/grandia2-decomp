@@ -1,3 +1,4 @@
+/* 225: the disc tests the count once before the loop, ours twice. */
 #include "common.h"
 
 typedef struct {
@@ -12,18 +13,21 @@ typedef struct {
 extern T *D_002E6D18;
 
 s32 func_002733B0(s32 id) {
-    E *e;
+    u32 n;
     u32 i;
+    E *e;
 
     if (D_002E6D18 == 0) {
         return 0;
     }
-    e = D_002E6D18->items;
-    for (i = 0; i < D_002E6D18->count; i++, e++) {
-        if (*e->p == id) {
-            return D_002E6D18->count;
+    n = D_002E6D18->count;
+    if (n != 0) {
+        e = D_002E6D18->items;
+        for (i = 0; i < n; i++) {
+            if (*e[i].p == id) {
+                return n;
+            }
         }
     }
     return 0;
 }
-
