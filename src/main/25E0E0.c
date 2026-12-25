@@ -223,3 +223,47 @@ void func_0025E338(void) {
 
 void func_0025E340(void) {
 }
+
+typedef struct {
+    s32 unk0;
+    u16 buttons;
+    s8 rx, ry, lx, ly;
+    u8 press[12];
+} P;
+extern s32 func_0027D418(s32, s32, u8 *);
+
+static inline s32 dead(s8 v) {
+    return v < 0 ? -v : v;
+}
+
+u32 func_0025E348(P *p, s32 port) {
+    u8 buf[0x20];
+    s32 i;
+
+    if (func_0027D418(port, 0, buf) == 0) {
+        return 0;
+    }
+    if (buf[0] == 0) {
+        p->buttons = ~((buf[2] << 8) | buf[3]);
+        p->rx = buf[4] + 0x80;
+        p->ry = buf[5] + 0x80;
+        p->lx = buf[6] + 0x80;
+        p->ly = buf[7] + 0x80;
+        if (dead(p->lx) <= 0x20) {
+            p->lx = 0;
+        }
+        if (dead(p->ly) <= 0x20) {
+            p->ly = 0;
+        }
+        if (dead(p->rx) <= 0x20) {
+            p->rx = 0;
+        }
+        if (dead(p->ry) <= 0x20) {
+            p->ry = 0;
+        }
+        for (i = 0; i < 12; i++) {
+            p->press[i] = buf[8 + i];
+        }
+    }
+    return buf[1] >> 4;
+}

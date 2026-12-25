@@ -1,11 +1,5 @@
-#include "common.h"
+#include "fs.h"
 /* G: 8 */
-
-typedef struct {
-    u8 pad0[0xC];
-    s16 acknowledged;
-    s16 count;
-} IopStatus;
 
 extern IopStatus *D_004017A0;
 extern s16 D_004017C0;

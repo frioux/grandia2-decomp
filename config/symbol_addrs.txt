@@ -380,3 +380,35 @@ sdAngle = 0x0027C090;
 sdHandles = 0x003F6F80; // 64 handles of 0x68 bytes
 sdStzIndex = 0x003F5F80; // STZ.IDX in memory
 sdSoundTable = 0x004018E8; // pointer to GR2.IDX
+
+// GS packet helpers: each writes one A+D register entry; the names follow the
+// register numbers they pass (GS manual).
+gsDmaTag = 0x00276B38;
+gsGifTag = 0x00276B90;
+gsSetReg = 0x00276BE8;
+gsNop = 0x00276C18;
+gsTexFlush = 0x00276C38;
+gsSetTex1 = 0x00276C58;
+gsSetTex0 = 0x00276CC0;
+gsSetPrim = 0x00276D60;
+gsSetUv = 0x00276DE8;
+gsSetRgbaq = 0x00276E18;
+gsSetXyz = 0x00276E68;
+gsSetFrame = 0x00276EA0;
+gsSetTest = 0x00276EE8;
+gsSetScissor = 0x00276F60;
+gsSetXyoffset = 0x00276FA0;
+gsSetPrmodecont = 0x00276FD0;
+gsSetPrmode = 0x00276FF8;
+gsSetClamp = 0x00277070;
+gsSetBitbltbuf = 0x002770D0;
+gsSetTrxpos = 0x00277100;
+gsSetTrxreg = 0x00277130;
+gsSetTrxdir = 0x00277160;
+gsSendChain = 0x00277188;
+
+// libgcc soft double and libm, by what ee-gcc calls in their place
+litodp = 0x00299140;
+dpmul = 0x00298BC8;
+dptofp = 0x00299398;
+sqrtf = 0x0027FF80;

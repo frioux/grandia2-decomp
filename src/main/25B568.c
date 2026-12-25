@@ -64,3 +64,21 @@ void njReleaseCacheTextureNum(void) {
 void njReleaseCacheTextureNumG(void) {
     func_002A6A80(D_003FCD60);
 }
+
+typedef struct  {
+    s32 unk0[2];
+    u8 *tex;
+} E;
+typedef struct  {
+    E *list;
+    u32 count;
+} L;
+extern s32 func_00272B68(u8 *, s32);
+
+s32 func_0025B630(L *l) {
+    u32 i;
+    for (i = 0; i < l->count; i++) {
+        func_00272B68(l->list[i].tex, 0);
+    }
+    return 1;
+}

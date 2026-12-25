@@ -1,22 +1,5 @@
-#include "common.h"
+#include "fs.h"
 /* G: 8 */
-
-typedef struct FsEntry {
-    char name[0xE];
-    s16 type; /* ISO 9660 file flags: 2 is a directory */
-    s32 lba;
-    s32 size;
-    struct FsEntry *children;
-    u32 unk1C;
-} FsEntry; /* size 0x20 */
-
-typedef struct {
-    s16 busy;
-    s16 unk2;
-    u32 lba;
-    s32 size;
-    s32 position;
-} FsHandle;
 
 extern FsHandle D_003F2BD0[];
 extern u8 D_003F2B80[0x20]; /* the client used to copy from the IOP */

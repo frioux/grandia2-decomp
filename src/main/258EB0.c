@@ -1,6 +1,8 @@
 #include "common.h"
 
 extern s32 D_002E74F8;
+extern s32 func_002733B0(s32);
+extern void __th_PolygonEntry(s32, s32, s32, s32, s32);
 
 void func_00258EB0(s32 arg0) {
     s32 temp_a1;
@@ -14,4 +16,12 @@ void func_00258EB0(s32 arg0) {
         return;
     }
     D_002E74F8 = temp_a1 & 0xFFFFFF7F;
+}
+
+void func_00258EE8(s32 a, s32 b, s32 id, s32 c) {
+    s32 entry = func_002733B0(id);
+
+    if (entry != 0) {
+        __th_PolygonEntry(entry, 0xB, a, b, c != 0 ? 2 : 0);
+    }
 }

@@ -1,41 +1,5 @@
-#include "common.h"
+#include "fs.h"
 /* G: 8 */
-
-/* a file on the disc: open handles keep where it is and how far we are */
-typedef struct {
-    s16 busy;
-    s16 unk2;
-    u32 lba;
-    s32 size;
-    s32 position; /* sectors */
-} FsHandle; /* size 0x10 */
-
-/* what the IOP reports about each handle's read buffer */
-typedef struct {
-    s16 state;    /* 2 and up: cannot take another read */
-    s16 ready;    /* sectors waiting */
-    s16 readAt;   /* sector of the ring they start at */
-    s16 writeAt;
-    s16 capacity; /* sectors */
-    u8 padA[6];
-    u8 *buffer; /* in IOP memory */
-    u8 pad14[0xC];
-} IopFile; /* size 0x20 */
-
-typedef struct {
-    u8 pad0[0xC];
-    s16 acknowledged;
-    s16 count; /* the last command sequence number the status covers */
-    u32 discState;
-    u8 pad14[8];
-    s16 discError;
-    u8 pad1E[2];
-    u32 discType;
-    u8 pad24[4];
-    u32 unk28;
-    u8 pad2C[0x54];
-    IopFile files[4];
-} IopStatus;
 
 extern IopStatus *D_004017A0;
 extern s32 D_004017BC;
@@ -44,11 +8,6 @@ extern void *D_00401800; /* current directory */
 extern void *D_003F2BB0[7];
 extern FsHandle D_003F2BD0[];
 extern char D_003F2C40[];
-
-typedef struct {
-    u32 lba;
-    s32 size;
-} FsInfo;
 
 extern s32 fsFind(char *path, FsInfo *info);
 extern s32 fsAvailable(s32 handle, void *info);
@@ -88,4 +47,42 @@ s32 fsPopDirectory(void) {
     D_004017F4--;
     D_00401800 = D_003F2BB0[D_004017F4];
     return 0;
+}
+
+s32 fsOpen(char *path) {
+    FsInfo info;
+    s32 handle;
+    s32 i;
+
+    i = fsFind(path, &info);
+    if (i < 0) {
+        return i;
+    }
+    if (*path == '#') {
+        path++;
+        if (D_003F2BD0[3].busy != 0) {
+            return -2;
+        }
+        handle = 3;
+    } else {
+        for (handle = 0; handle < 4; handle++) {
+            if (D_003F2BD0[handle].busy == 0) {
+                break;
+            }
+        }
+    }
+    if (handle < 4) {
+        D_003F2BD0[handle].busy = 1;
+        D_003F2BD0[handle].unk2 = 0;
+        D_003F2BD0[handle].lba = info.lba;
+        D_003F2BD0[handle].size = info.size;
+        for (i = 0; path[i] != 0; i++) {
+            D_003F2C40[i] = path[i];
+        }
+        D_003F2C40[i] = 0;
+        D_003F2BD0[handle].position = 0;
+    } else {
+        handle = -2;
+    }
+    return handle;
 }

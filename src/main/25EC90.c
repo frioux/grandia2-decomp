@@ -150,3 +150,8 @@ void func_0025EE10(void) {
 
 void func_0025EE18(void) {
 }
+
+void func_0025EE20(void) {
+    for (;;) {
+    }
+}

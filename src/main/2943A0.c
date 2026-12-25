@@ -1,0 +1,11 @@
+#include "common.h"
+
+extern s32 func_00294258(s32, s32, s32, s32, s32, s32, s32, s32);
+
+s32 func_002943A0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+    return func_00294258(a, b, c, d, e, f, 1, g);
+}
+
+s32 func_002943C0(s32 a, s32 b, s32 c, s32 d) {
+    return func_00294258(0, a, b, c, 0, 0, 2, d);
+}

@@ -92,6 +92,8 @@ def compile_c(source, out, skew=None, binary=None, flags=()):
     # the original assembler leaves a branch after a double loaded from memory
     # with an empty delay slot; this one moves the load into it
     code = re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, code)
+    # and Sony's assembler puts two nops in front of every sqrt.s and div.s
+    code = code.replace("\tsqrt.s\t", "\tnop\n\tnop\n\tsqrt.s\t").replace("\tdiv.s\t", "\tnop\n\tnop\n\tdiv.s\t")
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)

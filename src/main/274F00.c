@@ -1,82 +1,8 @@
-#include "common.h"
+#include "fs.h"
 /* G: 8 */
 
 /* The link to the sound driver on the IOP: a queue of commands sent by DMA,
    and a status block fetched back the other way. */
-
-typedef struct {
-    s16 sequence;
-    s16 command;
-    s32 a;
-    s32 b;
-    s32 c;
-} IopCommand; /* size 0x10 */
-
-/* a file on the disc: open handles keep where it is and how far we are */
-typedef struct {
-    s16 busy;
-    s16 unk2;
-    u32 lba;
-    s32 size;
-    s32 position; /* sectors */
-} FsHandle; /* size 0x10 */
-
-/* what the IOP reports about each handle's read buffer */
-typedef struct {
-    s16 state;    /* 2 and up: cannot take another read */
-    s16 ready;    /* sectors waiting */
-    s16 readAt;   /* sector of the ring they start at */
-    s16 writeAt;
-    s16 capacity; /* sectors */
-    u8 padA[6];
-    u8 *buffer; /* in IOP memory */
-    u8 pad14[0xC];
-} IopFile; /* size 0x20 */
-
-typedef struct {
-    u8 pad0[0xC];
-    s16 acknowledged;
-    s16 count; /* the last command sequence number the status covers */
-    u32 discState;
-    u8 pad14[8];
-    s16 discError;
-    u8 pad1E[2];
-    u32 discType;
-    u8 pad24[4];
-    u32 unk28;
-    u8 pad2C[0x54];
-    IopFile files[4];
-} IopStatus;
-
-typedef struct {
-    u32 type;
-    u32 state;
-    s32 error;
-    s32 zero;
-    u32 unk;
-} DiscStatus;
-
-/* one name of the directory tree read from the disc */
-typedef struct FsEntry {
-    char name[0xE];
-    s16 type; /* ISO 9660 file flags: 2 is a directory */
-    s32 lba;
-    s32 size;
-    struct FsEntry *children;
-    u32 unk1C;
-} FsEntry; /* size 0x20 */
-
-typedef struct {
-    u32 lba;
-    s32 size;
-} FsInfo;
-
-typedef struct {
-    u32 source;
-    u32 destination;
-    s32 size;
-    s32 mode;
-} SifDmaTransfer;
 
 extern void iopUpdate(void);
 extern s32 sceSifLoadModule(const char *path, s32 args, void *argp);
@@ -121,6 +47,8 @@ extern s32 fsTransfer(s32 handle, u8 *destination, s32 sectors);
 extern s32 fsClose(s32 handle);
 extern s32 fsReadSectors(void *destination, s32 lba, s32 sectors);
 extern s32 fsReadTree(s32 lba, s32 size, FsEntry *out);
+extern s32 D_004017EC; /* the root directory: sector */
+extern s32 D_004017F0; /* and size */
 
 s32 fsReadPart(char *path, u8 *destination, s32 first, s32 sectors);
 s32 fsFind(char *path, FsInfo *info);
@@ -222,4 +150,26 @@ void iopDelay(void) {
 
     for (i = 0x120000; --i != 0;) {
     }
+}
+
+s32 fsInit(FsEntry *tree, u8 *scratch) {
+    s32 result;
+    u8 *pvd;
+
+    result = iopCommand(0x100, 0, 0, 0);
+    iopUpdate();
+    iopDelay();
+    while (fsReadSectors(D_003F2C80, 16, 1) < 0) {
+    }
+    D_00401A00 = scratch;
+    pvd = D_003F2C80;
+    D_004017EC = (pvd[0xA2] << 24) + (pvd[0xA3] << 16) + (pvd[0xA4] << 8) + pvd[0xA5];
+    D_004017F0 = (pvd[0xAA] << 24) + (pvd[0xAB] << 16) + (pvd[0xAC] << 8) + pvd[0xAD];
+    while (fsReadTree(D_004017EC, D_004017F0, tree) < 0) {
+        iopUpdate();
+        iopDelay();
+    }
+    D_004017FC = tree;
+    D_00401800 = tree;
+    return result;
 }
