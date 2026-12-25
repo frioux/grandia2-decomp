@@ -142,3 +142,13 @@ address" or "keeps its tests apart":
 | `lui` in a register before an access, our code has `lui at` | the address is a symbol (`extern s32 D_00246748;`), not `*(s32 *)0x246748` |
 | a global's `%hi` kept in a saved register across calls | a scalar `extern`, not an element of an array |
 
+### By hand in 0x178000-0x191000 (the debug menu)
+
+| Difference | What closed it |
+| --- | --- |
+| `lhu; dsrl n; andi 1` for a bit of a `u16`, ours merged into one `andi` | a `static __inline__ u64 F(u64 v, s32 n)` returning `(v >> n) & 1` (`DebugFlagBit`) |
+| a global compare or load kept in another register | a `static __inline__` around the read or the compare (`Listed(i, n)`) |
+| registers of three adjacent stores | try their other orders: two of the six usually match |
+| a `case` that only repeats the default still has its own compare | give it a block of its own with the same body |
+| a counter bumped one instruction early or late | move the `++` into the last use (`x | line++`) |
+
