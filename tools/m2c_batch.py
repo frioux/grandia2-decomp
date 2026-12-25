@@ -112,10 +112,10 @@ def soft_doubles(declarations, definition):
         if target in doubles and re.match(r"(D|temp|var)_", source):
             doubles.add(source)
     for n in doubles:
-        definition = re.sub(rf"^(\s+)(?:s32|u32|s64|f32|f64|s128) {n};$", rf"\1double {n};", definition, flags=re.M)
+        definition = re.sub(rf"^(\s+)(?:s32|u32|s64|f32|f64) {n};$", rf"\1double {n};", definition, flags=re.M)
         definition = re.sub(rf"\b{n} = ([^;]+);",
                             lambda m: f"{n} = {double_constant(m.group(1)) or m.group(1)};", definition)
-        declarations = [re.sub(rf"^extern (?:s32|u32|s64|f64|s128) {n};$", f"extern double {n};", d)
+        declarations = [re.sub(rf"^extern (?:s32|u32|s64|f64) {n};$", f"extern double {n};", d)
                         for d in declarations]
     return declarations, definition
 

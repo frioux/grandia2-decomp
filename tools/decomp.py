@@ -185,6 +185,15 @@ def rodata_blocks(binary):
     return found
 
 
+def for_m2c(assembly):
+    """The function as m2c can read it."""
+    assembly = CVT_WORD.sub(r"trunc.w.s \1", assembly)
+    # m2c does not know the unaligned 64-bit pairs that copy structs: the
+    # aligned instruction at the lower address says the same to a reader
+    assembly = re.sub(r"\b(ld|sd)l(\s+)\$\w+, .*", "nop", assembly)
+    return re.sub(r"\b(ld|sd)r\b", r"\1", assembly)
+
+
 def run_m2c(arguments, timeout=None):
     """m2c as a library: it keeps the parsed --context for the next call, which
     is most of the time of a run that has a large one."""
@@ -224,7 +233,7 @@ def m2c(name, body, blocks, options=(), timeout=None):
     with tempfile.NamedTemporaryFile("w", suffix=".s") as f:
         if tables:
             f.write(".section .rodata\n" + "".join(tables) + ".section .text\n")
-        f.write(CVT_WORD.sub(r"trunc.w.s \1", function_text(name, body)))
+        f.write(for_m2c(function_text(name, body)))
         f.flush()
         run = run_m2c(["--target", "mipsee-gcc-c", *options, f.name], timeout)
     for string in strings:
