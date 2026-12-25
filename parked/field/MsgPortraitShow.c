@@ -20,14 +20,40 @@ typedef struct {
 } TextRender;
 
 void func_001926C8(s32 slot, u8 face);
+//{
 s32 func_00193500(s32 face, char *name);
+//|
+u16 func_00193500(u8 face, char *name);
+//}
+//{
 void func_0019FBF8(TextRender *render, s32 length, s32 max);
+//|
+void func_0019FBF8(TextRender *render, u16 length, u16 max);
+//|
+void func_0019FBF8(TextRender *render, s16 length, s32 max);
+//}
 
 /* Puts `face` in portrait slot `index`; renders its name plate on the left. */
 void MsgPortraitShow(u16 index, u8 face, u8 side) {
     char name[0x20];
     TextRender render;
     s32 length;
+//{
+//|
+    TextRender *r = &render;
+//}
+//{
+//|
+    char *text = name;
+//}
+//{
+//|
+    u8 width = 12;
+//}
+//{
+//|
+    s32 w;
+//}
 
     if (gPortraits[index].face == face && gPortraits[index].side == side && gPortraits[index].state == 1) {
         return;
@@ -50,18 +76,41 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
             }
             render.height = 0x18;
             if (gPortraits[index].nameLength < 8) {
+//{
                 render.width = 0x100;
                 render.x = (0x60 - gPortraits[index].nameLength * 12) >> 1;
             } else {
                 render.x = 0;
                 render.width = 0x100;
             }
+//|
+                render.x = (0x60 - gPortraits[index].nameLength * 12) >> 1;
+                render.width = 0x100;
+            } else {
+                render.x = 0;
+                render.width = 0x100;
+            }
+//|
+                s32 x = (0x60 - gPortraits[index].nameLength * 12) >> 1;
+                render.width = 0x100;
+                render.x = x;
+            } else {
+                render.width = 0x100;
+                render.x = 0;
+            }
+//}
             D_00237292 |= 2;
             render.unk18 = 0x100;
             render.y = 0;
             render.text = name;
             D_00236DF9 = 0xF;
+//{
             func_0019FBF8(&render, length, length);
+//|
+            func_0019FBF8(&render, gPortraits[index].nameLength, length);
+//|
+            func_0019FBF8(&render, (u16)length, length);
+//}
             D_00236DF9 = 0xF;
             D_00237292 &= ~2;
         }

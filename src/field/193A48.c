@@ -1,10 +1,3 @@
-/*
- * Not yet matching; not built. Check with
- *   tools/decomp.py diff field parked/field/MsgUpdate.c
- * State: one instruction differs (the event path stores the window state
- * through another copy of the address high half). Needs compile.py, which
- * keeps the delay slot after its 1.2 literal empty.
- */
 #include "common.h"
 #include "field_msg.h"
 
@@ -129,7 +122,11 @@ void MsgUpdate(void) {
             if (gWin.flags & WIN_PAGE_DONE) {
                 if ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || (D_00239834->pressed & (PAD_A | PAD_B))) {
                     if (gWin.flags & WIN_CLOSING) {
-                        gWin.flags = 0;
+                        /* the loop emits nothing but keeps the address of
+                           gWin.state apart, as the disc has it */
+                        do {
+                            gWin.flags = 0;
+                        } while (0);
                         gWin.state = WIN_CLOSED;
                         func_001956E8(0xFF);
                     } else {

@@ -25,6 +25,7 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed) {
         length = 0;
         while (1) {
             code = *script;
+            length++;
             if (code >= 0x20) {
                 count++;
             }
@@ -45,10 +46,12 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed) {
                     }
                 }
             }
-            length++;
         }
         if (count > 0) {
-            length = boxed ? length - 1 : length - 2;
+            length--;
+            if (boxed == 0) {
+                length--;
+            }
             sysMemcpy(out, start + 4, length - 1);
             out[length - 1] = 0;
         } else {
