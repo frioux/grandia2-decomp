@@ -1,6 +1,7 @@
 /* Parked: score 290. The colours of the table address and two stores are in
  * other registers and order. */
 #include "common.h"
+#pragma nosched
 
 typedef struct {
     s32 unk0;
