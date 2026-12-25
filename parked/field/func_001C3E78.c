@@ -18,7 +18,7 @@ extern NJS_TEXANIM D_002410E0[];
 extern void func_00222518(f32 *a, f32 *b);
 extern void func_001BF728(MovingWindow *window, s32 style);
 extern void func_001BFD38(MovingWindow *window, s32 style);
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits, f32 pri);
+extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 
 /* the frames of the shop screen: its windows, the money and the title */
 void func_001C3E78(void) {
@@ -59,7 +59,7 @@ void func_001C3E78(void) {
         sprite.p.x += 108.0f;
         sprite.tlist = &D_002397D0;
         sprite.tanim = D_002410E0;
-        func_001BE7E0(save->money, &sprite, 1, 7, -16.0f);
+        func_001BE7E0(save->money, &sprite, -16.0f, 1, 7);
         DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     }
     sprite.tlist = &D_002397D8;

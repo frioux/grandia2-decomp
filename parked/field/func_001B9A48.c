@@ -16,7 +16,7 @@ extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXLIST D_002397D8;
 extern NJS_TEXANIM D_002410E0[];
 extern void func_001C9288(Member *member, s32 a, s32 b, s32 c, s32 d);
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits, f32 pri);
+extern void func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
 
 /* a member's six attributes, in two columns of three labelled rows */
 void func_001B9A48(s32 index, s32 label, f32 x, f32 y) {
@@ -46,22 +46,22 @@ void func_001B9A48(s32 index, s32 label, f32 x, f32 y) {
             sprite.tanim = D_002410E0;
             switch (row + column * 3) {
             case 0:
-                func_001BE7E0(member.stats[0], &sprite, 1, 3, -16.0f);
+                func_001BE7E0(member.stats[0], -16.0f, &sprite, 1, 3);
                 break;
             case 1:
-                func_001BE7E0(member.stats[2], &sprite, 1, 3, -16.0f);
+                func_001BE7E0(member.stats[2], -16.0f, &sprite, 1, 3);
                 break;
             case 2:
-                func_001BE7E0(member.stats[4], &sprite, 1, 3, -16.0f);
+                func_001BE7E0(member.stats[4], -16.0f, &sprite, 1, 3);
                 break;
             case 3:
-                func_001BE7E0(member.stats[1], &sprite, 1, 3, -16.0f);
+                func_001BE7E0(member.stats[1], -16.0f, &sprite, 1, 3);
                 break;
             case 4:
-                func_001BE7E0(member.stats[3], &sprite, 1, 3, -16.0f);
+                func_001BE7E0(member.stats[3], -16.0f, &sprite, 1, 3);
                 break;
             case 5:
-                func_001BE7E0(member.stats[5], &sprite, 1, 3, -16.0f);
+                func_001BE7E0(member.stats[5], -16.0f, &sprite, 1, 3);
                 break;
             }
         }

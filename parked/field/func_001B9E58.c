@@ -18,7 +18,7 @@ extern NJS_TEXANIM D_00241E68[];
 extern NJS_TEXANIM D_00241FA8[];
 extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXANIM D_00241378[];
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits, f32 pri);
+extern void func_001BE7E0(f32 pri, s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits);
 
 /* a row of seven element icons and, under it, five signed resistances */
 void func_001B9E58(Fighter *fighter, f32 x, f32 y) {
@@ -65,7 +65,7 @@ void func_001B9E58(Fighter *fighter, f32 x, f32 y) {
             } else {
                 sprite.tanim = D_00241378;
                 sprite.p.y += 6.0f;
-                func_001BE7E0(value, &sprite, 1, 1, -16.0f);
+                func_001BE7E0(-16.0f, value, &sprite, 1, 1);
             }
         }
     }
