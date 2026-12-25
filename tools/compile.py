@@ -76,8 +76,11 @@ def compile_c(source, out, skew=None, binary=None):
         include = ["-include", header]
     subprocess.run([CC, "-O2", g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    asm.write_text(align_tables(asm.read_text(errors="surrogateescape"),
-                                rodata_skew(source) if skew is None else skew),
+    # gcc leaves the nop a float compare needs to its assembler, which this one
+    # does not add in front of a branch whose delay slot gcc has filled
+    code = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n",
+                  asm.read_text(errors="surrogateescape"))
+    asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
     # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.

@@ -13,4 +13,8 @@ typedef float f32;
 
 #define NULL ((void *)0)
 
+/* Put after a call in last position that the disc makes with `jal`: without
+ * it the compiler jumps. */
+#define NO_TAIL_CALL() __asm__("")
+
 #endif

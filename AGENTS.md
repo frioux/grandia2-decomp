@@ -119,9 +119,10 @@ piece of that:
 - `const` tables belonging to the file aren't placeable yet: declare them
   `extern`. So is anything that would land in `.data`, `.sdata` or `.bss`.
 - A call in last position becomes `j` when it is a statement (`f();`). Where
-  the disc has `jal` and a return there, the source returns the value:
-  `return f();` in a function with a non-void return type, even if callers
-  ignore it (give the callee a non-void type too).
+  the disc has `jal` and a return there, either the source returns the value
+  (`return f();` in a function with a non-void return type; give the callee one
+  too) or put `NO_TAIL_CALL();` (an empty `asm`, `include/common.h`) after the
+  call. Prefer the first where it fits.
 - A `switch` gets a table only when its cases are dense enough; a table that
   covers values with no code of their own means those cases are listed in the
   source (`case 3: case 4: break;`).
