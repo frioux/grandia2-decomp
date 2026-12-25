@@ -18,3 +18,13 @@ s32 func_00256458(void) {
 s32 func_00256470(void) {
     return D_0040A72C;
 }
+
+extern void func_00277430(s32 *, s32 *);
+void func_00256480(s32 unused, s32 *a, s32 *b) {
+    func_00277430(a, b);
+}
+
+extern void func_002773A8(s32);
+void func_00256490(s32 unused, s32 a) {
+    func_002773A8(a);
+}
