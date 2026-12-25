@@ -1,4 +1,4 @@
-/* permuter best, score 330 (it may carry permuter constructs). */
+/* levers best, score 80. */
 #include "common.h"
 
 typedef struct  {
@@ -11,7 +11,7 @@ extern s32 D_002E7190;
 extern char D_003FE640[];
 extern char D_003FE670[];
 extern char D_003FE6A8[];
-extern void func_002A6A80(char *, ...);
+extern void func_002A6A80();
 
 void func_00273BB8(Reg *reg) {
     s32 a = 0;
@@ -49,10 +49,10 @@ void func_00273BB8(Reg *reg) {
             func_002A6A80(D_003FE670, D_002E7190);
         }
     } else {
-        func_002A6A80(D_003FE6A8, D_002E718C);
+        func_002A6A80(D_003FE6A8, 0);
     }
     reg->unk8 = 0x42;
+    reg->unk4 = 0x80;
     reg->value = a;
     reg->value = ((b << 6) | reg->value) | ((d << 2) | (c << 4));
-    reg->unk4 = 0x80;
 }

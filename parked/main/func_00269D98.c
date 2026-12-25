@@ -1,7 +1,7 @@
-/* score 950, 64 rows differ: 492 bytes against the disc's 488. */
+/* levers best, score 450. */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     s32 pos;
     s32 size;
     s32 flags;
@@ -10,8 +10,11 @@ typedef struct {
 extern B D_00B322A8[];
 extern s32 D_00B37A28;
 extern s32 func_00269CB8(s32, s32 *, B **, B **);
-extern void func_002A6A80(const char *, ...);
-extern char D_003FDD18[], D_003FDD58[], D_003FDD78[], D_003FDDA0[];
+extern void func_002A6A80();
+extern char D_003FDD18[];
+extern char D_003FDD58[];
+extern char D_003FDD78[];
+extern char D_003FDDA0[];
 
 s32 func_00269D98(s32 size) {
     s32 total;
@@ -20,7 +23,6 @@ s32 func_00269D98(s32 size) {
     s32 index;
     s32 old;
     s32 rest;
-
     index = func_00269CB8(size, &total, &found, &unused);
     if (found == 0) {
         func_002A6A80(D_003FDD18, total, size);
@@ -28,7 +30,7 @@ s32 func_00269D98(s32 size) {
     }
     old = found->size;
     if (old != size) {
-        if (old != 0x200 && unused != 0) {
+        if ((old != 0x200) && (unused != 0)) {
             if (size < 0x200) {
                 found->used = 0x200 - size;
                 found->size = 0x200;
@@ -41,9 +43,9 @@ s32 func_00269D98(s32 size) {
                 found->flags &= ~4;
             }
             if (rest >= 0x200) {
+                unused->pos = found->pos + found->size;
                 unused->size = rest;
                 unused->flags = 2;
-                unused->pos = found->pos + found->size;
                 unused->used = 0;
             } else {
                 found->size += rest;
@@ -52,7 +54,7 @@ s32 func_00269D98(s32 size) {
                     found->flags |= 4;
                 }
                 if (rest < 0) {
-                    func_002A6A80(D_003FDD58);
+                    func_002A6A80(D_003FDD58, rest);
                     func_002A6A80(D_003FDD78, old, size, found->pos, found->size, found->used, found->flags, unused->size, unused->used, unused->flags);
                 }
             }
@@ -66,9 +68,8 @@ s32 func_00269D98(s32 size) {
     }
     found->flags |= 1;
     D_00B37A28++;
-    if (found->pos >= (s32)D_00B322A8) {
+    if (found->pos >= ((s32) D_00B322A8)) {
         func_002A6A80(D_003FDDA0, index);
     }
     return index;
 }
-

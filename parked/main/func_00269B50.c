@@ -1,5 +1,4 @@
-/* permuter best, score 120 (it may carry permuter constructs). Earlier note:
-*/
+/* levers best, score 45. */
 #include "common.h"
 
 extern s32 D_00845C68;
@@ -31,7 +30,6 @@ void func_00269B50(void) {
     D_00845984 = 0;
     D_00845988 = 0;
     D_00B72400 = D_00B37A80;
-    D_00855780 = 0;
     D_008554F8 = 0;
     new_var = new_var2;
     D_00845B48 = 0;
@@ -44,5 +42,6 @@ void func_00269B50(void) {
     D_00B8FFEC = new_var2;
     D_00BB47B0 = new_var2;
     D_00BB5758 = new_var2;
+    D_00855780 = 0;
     D_00BB5C10 = new_var;
 }
