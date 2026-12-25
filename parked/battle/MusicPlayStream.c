@@ -1,5 +1,5 @@
-/* Parked, MusicPlayStream. Score ~180: the argument register and the zero stores of the two requests are
- * ordered differently. */
+/* Parked, MusicPlayStream. Score 180: the disc loads the argument register
+ * before the two zero stores of the request. */
 #include "common.h"
 #include "battle.h"
 
@@ -18,8 +18,8 @@ void MusicPlayStream(s32 sound) {
     request.unk8 = 0;
     request.unkC = 0;
     (*(s32 (**)(SdStreamRequest *))0x102220)(&request);
-    volume.handle = SOUND_HANDLE_STREAM_A;
     volume.volume = 0xFF;
+    volume.handle = SOUND_HANDLE_STREAM_A;
     volume.time = 0;
     mSdSetVolume(&volume);
 }

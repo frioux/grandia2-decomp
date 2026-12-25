@@ -218,7 +218,8 @@ class Engine:
                 except SystemExit:
                     pass            # not a string: the compiler will say so
             data = text.encode()
-            out.append(f"J {job} {g} {len(data)} {' '.join(names)}\n")
+            nosched = int(bool(compile_py.NOSCHED.search(text)))
+            out.append(f"J {job} {g} {nosched} {len(data)} {' '.join(names)}\n")
             self._write("".join(out).encode() + data)
             self.process.stdin.flush()
         return job
