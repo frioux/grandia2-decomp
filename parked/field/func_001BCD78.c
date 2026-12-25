@@ -1,0 +1,161 @@
+/* Score 335: the registers hoisted across the loop differ (the flagx27s page against the name tablex27s). Needs its jump table (0x240F10). */
+#include "common.h"
+
+typedef struct {
+    u16 name[9];
+    u8 level;
+    u8 unk13;
+    s32 exp;
+    s32 toNext;
+    u16 hp;
+    u16 hpCur;
+    u16 mp;
+    u16 mpCur;
+    u16 sp;
+    u16 spCur;
+    u16 stat[6];
+    u8 unk34[0x18];
+    u8 unk4C;
+    u8 equipped[6];
+    u8 slot[6];
+    u8 unk59;
+    u8 unk5A;
+    u8 unk5B;
+    u8 unk5C;
+    u8 unk5D;
+    u8 unk5E;
+    u8 unk5F[8];
+    u8 unk67;
+    u8 unk68;
+    u8 unk69[3];
+} Member;
+
+/* what a member has at one level */
+typedef struct {
+    s32 exp;
+    u16 hp;
+    u16 mp;
+    u16 sp;
+    u16 stat[6];
+    u8 unk16;
+    u8 unk17;
+} Level;
+
+typedef struct {
+    s32 exp;
+    s16 bonus[6];
+    u8 unk10[0x40];
+} Saved;
+
+typedef struct {
+    u16 name[9];
+} Name;
+
+extern Name D_00238978[];
+extern s8 D_002397FD;
+#define FLAG D_002397FD
+#define FLAG D_002397FD
+extern Saved *D_0023A35C;
+extern Member *D_0023A360;
+extern Level *D_0023A364;
+extern s32 D_0023A3A4;
+extern s32 func_00206898(void);
+extern Member *func_001C8998(Member *member, s8 stat, s16 amount, s32 arg3);
+
+/* rebuilds the members' records from what the save keeps of them */
+void func_001BCD78(void) {
+    Member *member;
+    Saved *saved;
+    Level *level;
+    s32 i;
+    s32 j;
+    s32 exp;
+
+    for (i = 0, member = D_0023A360, saved = D_0023A35C; i < 13; saved++, i++, member++) {
+        exp = saved->exp;
+        for (j = 0; j < 9; j++) {
+            member->name[j] = D_00238978[i].name[j];
+        }
+        level = D_0023A364;
+        if (i < 7) {
+            level += i * 99;
+        }
+        member->exp = exp;
+        if (FLAG == 1 && !(D_0023A3A4 & 0x10)) {
+            member->exp += func_00206898();
+        }
+        exp = member->exp;
+        if (exp > 9999998) {
+            member->exp = 9999999;
+            exp = 9999999;
+        }
+        member->hp = level->hp;
+        member->mp = level->mp;
+        member->sp = level->sp;
+        member->stat[0] = level->stat[0];
+        member->stat[1] = level->stat[1];
+        member->stat[2] = level->stat[2];
+        member->stat[3] = level->stat[3];
+        member->stat[4] = level->stat[4];
+        member->stat[5] = level->stat[5];
+        member->unk4C = level->unk16;
+        member->level = 1;
+        level++;
+        j = 0;
+        do {
+            if (member->exp < level->exp) {
+                break;
+            }
+            member->level++;
+            member->hp += level->hp;
+            member->mp += level->mp;
+            member->sp += level->sp;
+            member->stat[0] += level->stat[0];
+            member->stat[1] += level->stat[1];
+            member->stat[2] += level->stat[2];
+            member->stat[3] += level->stat[3];
+            member->stat[4] += level->stat[4];
+            member->stat[5] += level->stat[5];
+            member->unk4C += level->unk16;
+            level++;
+        } while (++j < 98);
+        member->hpCur = member->hp;
+        member->mpCur = member->mp;
+        member->spCur = member->sp;
+        member->toNext = level->exp - member->exp;
+        member->unk59 = 0;
+        member->unk5D = 0;
+        member->unk5A = 0;
+        member->unk5B = 0;
+        member->unk5C = 0;
+        member->unk5E = 0;
+        member->unk67 = 0;
+        member->unk68 = 0;
+        for (j = 0; j < 6; j++) {
+            switch ((u32)j) {
+            case 0:
+                member = func_001C8998(member, j, saved->bonus[0], 2);
+                break;
+            case 1:
+                member = func_001C8998(member, j, saved->bonus[1], 2);
+                break;
+            case 2:
+                member = func_001C8998(member, j, saved->bonus[2], 2);
+                break;
+            case 3:
+                member = func_001C8998(member, j, saved->bonus[3], 2);
+                break;
+            case 4:
+                member = func_001C8998(member, j, saved->bonus[4], 2);
+                break;
+            case 5:
+                member = func_001C8998(member, j, saved->bonus[5], 2);
+                break;
+            }
+        }
+        for (j = 0; j < 6; j++) {
+            member->equipped[j] = 0;
+            member->slot[j] = 0;
+        }
+    }
+}
