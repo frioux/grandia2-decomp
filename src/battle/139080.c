@@ -1,0 +1,44 @@
+#include "common.h"
+
+typedef struct {
+    u8 unk0[0x48];
+    s32 kind;
+    u8 unk4C[0x208];
+} Unk161B18;
+
+extern Unk161B18 D_00161B18[];
+extern s32 D_00165648;
+extern u8 D_001700A0[];
+extern u8 D_001701C0[];
+extern u8 D_00161AC0[];
+extern void *D_00161AD4;
+extern void func_001388E0(void);
+extern void func_00138CA8(void);
+extern void func_00137A90(void);
+extern void func_00136FA8(void);
+extern void func_001366B8(void *list);
+extern void func_00138558(void);
+extern void func_00138258(void);
+
+void func_00139080(void) {
+    s32 i;
+
+    (*(s32 (**)(s32))0x100A68)(1);
+    (*(s32 (**)(void *))0x100A14)(D_00161AC0);
+    (*(void (**)(s32))0x100884)(1);
+    (*(s32 (**)(s32, u32))0x1009F4)(0, ~0u);
+    func_001388E0();
+    func_00138CA8();
+    func_00137A90();
+    i = D_00165648;
+    if (i == 12 || D_00161B18[i].kind != 0x81) {
+        func_00136FA8();
+    }
+    func_001366B8(D_001700A0);
+    func_001366B8(D_001701C0);
+    func_00138558();
+    (*(s32 (**)(void *))0x100A14)(D_00161AD4);
+    func_00138258();
+    (*(s32 (**)(void))0x100880)();
+    (*(void (**)(s32))0x100A68)(0);
+}

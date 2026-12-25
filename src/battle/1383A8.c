@@ -1,0 +1,23 @@
+#include "common.h"
+
+typedef struct {
+    s32 state;
+    s32 timer;
+    void *data;
+} Unk1702E0;
+
+extern void *func_0010F410(s32 size);
+extern Unk1702E0 *D_001702E0[];
+
+void func_001383A8(s32 *index, void *data) {
+    Unk1702E0 *p = D_001702E0[*index];
+
+    if (data != 0) {
+        if (p == 0) {
+            p = D_001702E0[*index] = func_0010F410(sizeof(Unk1702E0));
+        }
+        p->data = data;
+        p->timer = 0;
+        p->state = 0;
+    }
+}
