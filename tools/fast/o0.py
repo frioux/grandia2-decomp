@@ -248,7 +248,10 @@ class Decompiler:
         if base.kind == "k":
             return K(0), signed(base.a[0] & 0xFFFFFFFF) + offset
         if base.kind == "bin" and base.a[0] == "+" and base.a[2].kind == "k" and base.a[2].a[0] >= 0 \
-                and "keepadd" not in self.style:
+                and "keepadd" not in self.style and (not offset or "foldadd" in self.style or not (
+                    base.a[1].kind == "load" and base.a[1].a[0].kind == "sym")):
+            # (an access at an offset from a sum was written as a member of a pointer
+            # expression: one member chain would have been a single offset)
             return base.a[1], base.a[2].a[0] + offset
         return base, offset
 
@@ -2060,7 +2063,7 @@ def shared_tail(body):
 
 
 FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
-         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault"]
+         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd"]
 
 
 class Source:
