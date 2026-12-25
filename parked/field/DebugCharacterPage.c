@@ -65,7 +65,6 @@ void DebugCharacterPage(void) {
     Model *model;
     Motion *motion;
     s32 i;
-    s32 j;
     s32 k;
 
     count = func_001D3DF8();
@@ -163,8 +162,8 @@ void DebugCharacterPage(void) {
         }
         DebugPrintf(0x20016, STR_0023F080, D_00236BE4[0]);
         if (character->parts != NULL) {
-            for (j = 0; j < 4; j++) {
-                DebugPrintf((j + 0x17) | 0x20000, STR_0023F090, j, ((Part *)(character->parts + 0x10))[j].unk9);
+            for (i = 0; i < 4; i++) {
+                DebugPrintf((i + 0x17) | 0x20000, STR_0023F090, i, *(&((Part *)(character->parts + 0x10))->unk9 + i * 0x10));
             }
         }
     }
