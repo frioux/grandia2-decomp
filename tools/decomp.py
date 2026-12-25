@@ -7,7 +7,7 @@
     decomp.py draft <binary> <func>       m2c's first attempt at its C
     decomp.py add <binary> <func>...      give the functions a C file in config/<binary>.yaml
     decomp.py diff <binary> <func|file>...  compile just those files and compare with the disc
-    decomp.py remove <binary> <func|file>...  give whole C files back to the assembly
+    decomp.py remove <binary> <func|file>...  give functions (or files) back to the assembly
     decomp.py rodata <binary> [<func|file>...]
                                           place matching files' .rodata in the config
 
@@ -218,33 +218,57 @@ def add(binary, name, functions, join=True):
     print(f"{name}: write it in {source.relative_to(ROOT)}")
 
 
-def remove(binary, source):
-    """Give a C file's code (and .rodata) back to the assembly and delete it."""
+def without(text, name):
+    """`text` minus the definition of `name`."""
+    start = next(m.start() for m in DEFINITION.finditer(text) if m.group(1) == name)
+    end = text.index("\n}\n", start) + 3
+    return text[:start].rstrip("\n") + "\n" + text[end:]
+
+
+def remove(binary, source, names):
+    """Give functions of a C file back to the assembly: the last ones of the
+    file (which stays), or all of it (which is deleted)."""
+    defined = defined_in(source.read_text())
+    keep = [n for n in defined if n not in names]
+    if keep and defined[:len(keep)] != keep:
+        sys.exit(f"{source.name}: only its last functions can be removed, or all of {', '.join(defined)}")
+    b = BY_NAME[binary]
     path = ROOT / f"config/{binary}.yaml"
-    lines = path.read_text().splitlines(True)
-    k, start = next(((i, int(m.group(1), 16)) for i, line in enumerate(lines)
-                     if (m := SEGMENT.match(line)) and m.group(2) == "c" and m.group(3) == source.stem),
-                    (None, None))
-    if k is None:
+    if not any(s[2] == "c" and s[3] == source.stem for s in segments(binary)):
         sys.exit(f"{source.stem}: no such C file in the config")
     layout.place(binary, source.stem, None)
     lines = path.read_text().splitlines(True)
+    k, start = next((i, int(m.group(1), 16)) for i, line in enumerate(lines)
+                    if (m := SEGMENT.match(line)) and m.group(2) == "c" and m.group(3) == source.stem)
 
     def is_asm(i):
         m = SEGMENT.match(lines[i])
         return m and m.group(2) == "asm"
 
+    if keep:
+        start = address_of(binary, defined[len(keep)]) - b.vram
     end = k + 2 if is_asm(k + 1) else k + 1
-    new = [] if is_asm(k - 1) else [f"      - [0x{start:06X}, asm, {BY_NAME[binary].vram + start:X}]\n"]
-    lines[k:end] = new
+    new = [] if not keep and is_asm(k - 1) else [f"      - [0x{start:06X}, asm, {b.vram + start:X}]\n"]
+    lines[k + 1 if keep else k:end] = new
     path.write_text("".join(lines))
-    source.unlink()
+    if keep:
+        text = source.read_text()
+        for name in defined[len(keep):]:
+            text = without(text, name)
+        source.write_text(text)
+    else:
+        source.unlink()
 
 
 def cmd_remove(args):
-    for source in sorted({source_of(args.binary, item) for item in args.funcs}):
-        remove(args.binary, source)
-        print(f"removed {source.relative_to(ROOT)}")
+    sources = {}
+    for item in args.funcs:
+        source = source_of(args.binary, item)
+        sources.setdefault(source, set()).update(defined_in(source.read_text()) if item.endswith(".c") else [item])
+    for source, names in sorted(sources.items()):
+        remove(args.binary, source, names)
+        print(f"removed {', '.join(sorted(names))} from {source.relative_to(ROOT)}"
+              + (f"; run decomp.py rodata {args.binary} {source.relative_to(ROOT)}" if source.exists() else ""))
 
 
 def cmd_add(args):

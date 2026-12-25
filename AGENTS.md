@@ -33,7 +33,7 @@ those two while a remote command runs.
 | `tools/decomp.py add <bin> <func>...` | cut the functions out into C files |
 | `tools/decomp.py diff <bin> <func\|file>...` | compile just those files and compare with the disc |
 | `tools/decomp.py rodata <bin> [<func\|file>...]` | place matching files' `.rodata` in the config |
-| `tools/decomp.py remove <bin> <func\|file>...` | give whole C files back to the assembly |
+| `tools/decomp.py remove <bin> <func\|file>...` | give functions back to the assembly (a file's last ones, or all of it) |
 | `tools/decomp.py status <bin> [--asm] [--range FROM:TO]` | every function in address order, with size and state |
 | `tools/trivial.py <bin>...` | write every function whose shape is trivial |
 | `tools/m2c_batch.py <bin>...` | keep every m2c draft that already matches |
@@ -93,6 +93,11 @@ piece of that:
   (`tools/c_syms.py`).
 - `const` tables belonging to the file aren't placeable yet: declare them
   `extern`. So is anything that would land in `.data`, `.sdata` or `.bss`.
+- A call in last position becomes `j`. Where the disc has `jal` and a return
+  there, we haven't found the cause; don't sink time into it.
+- A `switch` gets a table only when its cases are dense enough; a table that
+  covers values with no code of their own means those cases are listed in the
+  source (`case 3: case 4: break;`).
 - Calls through the overlay slot tables often only match with the pointer
   declared as returning `s32`, even when nothing uses the result.
 - `j other` at the end of a function is a tail call: just call `other` last.
