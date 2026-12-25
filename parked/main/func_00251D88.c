@@ -1,3 +1,4 @@
+/* score 395, 14 rows differ: same size, different instructions. */
 #include "common.h"
 
 void func_00251D88(u8 *dst, const u8 *src) {

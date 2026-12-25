@@ -1,3 +1,4 @@
+/* score 875, 31 rows differ: same size, different instructions. */
 #include "common.h"
 
 extern u32 *D_00820B80, *D_00820BA8, *D_00820B90;

@@ -1,3 +1,4 @@
+/* score 770, 30 rows differ: same size, different instructions. */
 #include "common.h"
 
 extern s32 func_0025EE60(void *, s32, u8 *);

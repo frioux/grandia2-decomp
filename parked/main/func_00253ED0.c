@@ -1,3 +1,4 @@
+/* score 590, 49 rows differ: 472 bytes against the disc's 476. */
 #include "common.h"
 
 extern s32 D_002E6524, D_002E6520;

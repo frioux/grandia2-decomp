@@ -1,3 +1,4 @@
+/* score 625, 9 rows differ: 112 bytes against the disc's 132. */
 #include "common.h"
 
 extern volatile u32 *D_002E70E0[];

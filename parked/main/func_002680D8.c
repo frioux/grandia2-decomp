@@ -1,3 +1,4 @@
+/* score 1675, 40 rows differ: 396 bytes against the disc's 424. */
 #include "common.h"
 
 typedef struct N {

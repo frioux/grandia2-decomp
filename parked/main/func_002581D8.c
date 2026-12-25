@@ -1,3 +1,4 @@
+/* score 180, 4 rows differ: same size, different instructions. */
 #include "common.h"
 
 typedef struct {

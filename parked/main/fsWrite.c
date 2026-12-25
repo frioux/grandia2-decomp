@@ -1,3 +1,4 @@
+/* score 660, 28 rows differ: same size, different instructions. */
 #include "common.h"
 /* G: 8 */
 

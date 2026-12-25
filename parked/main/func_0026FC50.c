@@ -1,3 +1,4 @@
+/* score 305, 33 rows differ: 240 bytes against the disc's 244. */
 #include "common.h"
 
 extern u32 D_002E7730[];

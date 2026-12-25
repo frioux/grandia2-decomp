@@ -1,3 +1,4 @@
+/* score 40, 8 rows differ: register allocation or operands only. */
 #include "common.h"
 
 typedef struct {

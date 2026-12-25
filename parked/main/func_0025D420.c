@@ -1,3 +1,4 @@
+/* score 430, 11 rows differ: 220 bytes against the disc's 204. */
 #include "common.h"
 
 extern void (*D_0040B844)(void);

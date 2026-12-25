@@ -1,3 +1,4 @@
+/* score 430, 24 rows differ: 120 bytes against the disc's 124. */
 #include "common.h"
 
 u32 func_00255940(f32 x) {

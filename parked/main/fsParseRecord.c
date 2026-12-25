@@ -1,3 +1,4 @@
+/* score 2450, 77 rows differ: 260 bytes against the disc's 268. */
 #include "common.h"
 /* G: 8 */
 
