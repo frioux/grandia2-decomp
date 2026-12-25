@@ -90,3 +90,8 @@ VecScaleDirC = 0x00199188;
 VecCopyDirC = 0x001991B8;
 // reads/writes a 1, 2 or 4 byte big-endian script variable (func_00192030 disassembly)
 ScriptVarWrite = 0x00192030;
+// script variables: width selects 1, 2 or 4 bytes, stored big-endian (disassembly)
+ScriptVarRead = 0x00191E68;
+ScriptVarCompare = 0x00191F18;
+// script code 0x0B: flag number in 13 bits, operation in the top 3
+ScriptFlagOp = 0x00192430;
