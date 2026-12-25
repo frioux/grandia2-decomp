@@ -1,0 +1,47 @@
+#include "common.h"
+
+extern void FlushCache(s32);
+
+s32 func_0025EE40(void) {
+    return 0;
+}
+
+void func_0025EE48(void) {
+}
+
+s32 func_0025EE50(void) {
+    return 0;
+}
+
+s32 func_0025EE58(void) {
+    return 0;
+}
+
+void func_0025EE60(void) {
+}
+
+s32 func_0025EE68(void) {
+    return 0;
+}
+
+void func_0025EE70(void) {
+}
+
+void func_0025EE78(void) {
+}
+
+void func_0025EE80(void) {
+}
+
+void func_0025EE88(void) {
+}
+
+void func_0025EE90(void) {
+    FlushCache(1);
+}
+
+void func_0025EE98(void) {
+}
+
+void func_0025EEA0(void) {
+}

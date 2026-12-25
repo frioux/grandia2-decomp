@@ -13,6 +13,7 @@ options:
   ld_script_path: linker_scripts/movie.ld
   ld_dependencies: True
   find_file_boundaries: False
+  create_c_files: False
   o_as_suffix: True
   create_asm_dependencies: False
   symbol_addrs_path:
@@ -35,6 +36,8 @@ segments:
     subalign: null
     subsegments:
       - [0x000000, asm, 108000]
+      - [0x0017D8, c, 1097D8]
+      - [0x0017E0, asm, 1097E0]
       - [0x003240, data, data]
       - [0x004500, rodata, rodata]
   - [0x004984]

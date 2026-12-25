@@ -1,8 +1,8 @@
 [
   {"name": "Remote build loop (container, disc setup, checksums)", "done": true},
-  {"name": "Binary layouts, compiler and SDK identified", "done": false},
+  {"name": "Binary layouts, compiler and SDK identified", "done": true},
   {"name": "All seven files rebuild byte-identical from disassembly", "done": true},
-  {"name": "Compiler proven: first game functions matched in C", "done": false},
-  {"name": "Decompile tooling: function check, m2c drafts, progress report", "done": false},
+  {"name": "Compiler proven: first game functions matched in C", "done": true},
+  {"name": "Decompile tooling: function check, m2c drafts, progress report", "done": true},
   {"name": "Decompiling game functions", "done": false}
 ]

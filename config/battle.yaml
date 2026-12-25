@@ -13,6 +13,7 @@ options:
   ld_script_path: linker_scripts/battle.ld
   ld_dependencies: True
   find_file_boundaries: False
+  create_c_files: False
   o_as_suffix: True
   create_asm_dependencies: False
   symbol_addrs_path:
@@ -35,6 +36,46 @@ segments:
     subalign: null
     subsegments:
       - [0x000000, asm, 108000]
+      - [0x005D60, c, 10DD60]
+      - [0x005D88, asm, 10DD88]
+      - [0x005EB8, c, 10DEB8]
+      - [0x005EE0, asm, 10DEE0]
+      - [0x005F48, c, 10DF48]
+      - [0x005F70, asm, 10DF70]
+      - [0x005FD8, c, 10DFD8]
+      - [0x006000, asm, 10E000]
+      - [0x006170, c, 10E170]
+      - [0x006198, asm, 10E198]
+      - [0x00BF48, c, 113F48]
+      - [0x00BF58, asm, 113F58]
+      - [0x00D8B8, c, 1158B8]
+      - [0x00D8C0, asm, 1158C0]
+      - [0x00E768, c, 116768]
+      - [0x00E770, asm, 116770]
+      - [0x01CB20, c, 124B20]
+      - [0x01CB28, asm, 124B28]
+      - [0x01D080, c, 125080]
+      - [0x01D088, asm, 125088]
+      - [0x021050, c, 129050]
+      - [0x021058, asm, 129058]
+      - [0x0234E0, c, 12B4E0]
+      - [0x0234E8, asm, 12B4E8]
+      - [0x024238, c, 12C238]
+      - [0x024240, asm, 12C240]
+      - [0x03C880, c, 144880]
+      - [0x03C890, asm, 144890]
+      - [0x046820, c, 14E820]
+      - [0x046828, asm, 14E828]
+      - [0x048AA0, c, 150AA0]
+      - [0x048AA8, asm, 150AA8]
+      - [0x04EF68, c, 156F68]
+      - [0x04EF70, asm, 156F70]
+      - [0x057660, c, 15F660]
+      - [0x057668, asm, 15F668]
+      - [0x0576B8, c, 15F6B8]
+      - [0x0576E8, asm, 15F6E8]
+      - [0x0578B0, c, 15F8B0]
+      - [0x0578C8, asm, 15F8C8]
       - [0x0597A0, data, data]
       - [0x05E200, rodata, rodata]
       - [0x064248, rodatabin, tail]

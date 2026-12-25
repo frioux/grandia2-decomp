@@ -13,6 +13,7 @@ options:
   ld_script_path: linker_scripts/ending.ld
   ld_dependencies: True
   find_file_boundaries: False
+  create_c_files: False
   o_as_suffix: True
   create_asm_dependencies: False
   symbol_addrs_path:
@@ -35,6 +36,24 @@ segments:
     subalign: null
     subsegments:
       - [0x000000, asm, 178000]
+      - [0x000CC0, c, 178CC0]
+      - [0x000CC8, asm, 178CC8]
+      - [0x0013F8, c, 1793F8]
+      - [0x001400, asm, 179400]
+      - [0x003410, c, 17B410]
+      - [0x003438, asm, 17B438]
+      - [0x003AC8, c, 17BAC8]
+      - [0x003B18, asm, 17BB18]
+      - [0x003B60, c, 17BB60]
+      - [0x003B80, asm, 17BB80]
+      - [0x005180, c, 17D180]
+      - [0x0051D0, asm, 17D1D0]
+      - [0x005D08, c, 17DD08]
+      - [0x005D10, asm, 17DD10]
+      - [0x005D60, c, 17DD60]
+      - [0x005D90, asm, 17DD90]
+      - [0x005F58, c, 17DF58]
+      - [0x005F70, asm, 17DF70]
       - [0x0079D0, data, data]
       - [0x00AF00, rodata, rodata]
   - [0x00B0E0]

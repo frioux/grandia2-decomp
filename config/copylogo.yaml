@@ -13,6 +13,7 @@ options:
   ld_script_path: linker_scripts/copylogo.ld
   ld_dependencies: True
   find_file_boundaries: False
+  create_c_files: False
   o_as_suffix: True
   create_asm_dependencies: False
   symbol_addrs_path:
@@ -35,6 +36,8 @@ segments:
     subalign: null
     subsegments:
       - [0x000000, asm, 108000]
+      - [0x0005E0, c, 1085E0]
+      - [0x0005E8, asm, 1085E8]
       - [0x000880, data, data]
       - [0x002D00, rodata, rodata]
   - [0x002D54]
