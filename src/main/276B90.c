@@ -99,3 +99,10 @@ u32 *gsSetTrxreg(u32 *p, u32 w, u32 h) {
 u32 *gsSetTrxdir(u32 *p, u32 direction) {
     return gsSetReg(p, GS_TRXDIR, direction);
 }
+
+/* starts the GIF channel on a DMA chain */
+void gsSendChain(u32 tags) {
+    *(volatile u32 *)0x1000A030 = tags & 0x0FFFFFFF;
+    *(volatile u32 *)0x1000A020 = 0;
+    *(volatile u32 *)0x1000A000 = 0x105;
+}

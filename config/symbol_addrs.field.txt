@@ -183,3 +183,18 @@ gDebugScenarioPage = 0x00236B34;
 gDebugMode = 0x00236468; // the debug menu is showing
 gDebugResult = 0x00245884; // the row a list page returns
 FieldDebugMenu = 0x00179458;
+
+// angle helpers of model nodes, one copy per source file (from their code: degrees <-> 0x10000 a turn)
+ObjSetRotation = 0x00199770;
+ObjSetRotationB = 0x00199EE0;
+ObjSetRotationXYZ = 0x00199840;
+ObjSetRotationXYZB = 0x00199FB0;
+ObjGetRotation = 0x001999A8;
+ObjGetRotationB = 0x0019A118;
+ObjGetRotationXYZ = 0x00199A78;
+ObjGetRotationXYZB = 0x0019A1E8;
+ObjOrbit = 0x00199C20;
+ObjOrbitB = 0x0019A390;
+MsgShowNumber = 0x00195E58; // builds and shows a message holding a number (from its code)
+MsgSkipPage = 0x00198EF8; // boxes and skips to the end of the page (from its code)
+SndReleaseAll = 0x0019E2A0; // clears the sound manager's slots (from its code)

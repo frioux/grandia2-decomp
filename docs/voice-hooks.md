@@ -34,11 +34,11 @@ tested; that it is audible has not been checked (the tests run without audio).
 | Event | Where |
 | --- | --- |
 | A message is asked for | `MsgRequest(id, box)` 0x197100 returning 0 (matched) |
-| A page starts being laid out | `MsgUpdate` sees window flag 0x1, clears it and calls `MsgLayout` (parked) |
+| A page starts being laid out | `MsgUpdate` (matched) sees window flag 0x1, clears it and calls `MsgLayout` (matched) |
 | A code inside page text | `MsgPageCode(code, unused)` 0x194558 (matched) |
 | The speaker changes | `MsgPortraitSet(face, side)` 0x1927B0 (matched) |
 | A page is complete | window flag 0x8 gets set (codes 0x17, 0x1A, 0x1B and the end codes) (matched) |
-| The player dismisses a page | in `MsgUpdate`, after the flag 0x8 wait passes its button test (0x193FF8) (parked) |
+| The player dismisses a page | in `MsgUpdate`, after the flag 0x8 wait passes its button test (0x193FF8) (matched) |
 | The message is cut off | `MsgClose` 0x191DD0, which `MsgRequest` and `MsgRunScript` call before replacing a message (matched) |
 
 To play clip N when a page appears and stop it when the page is dismissed:
@@ -64,13 +64,13 @@ A clip can be keyed by **(map number, message id, page number)**.
 - 0x2394FC to 0x239508 are pointers to file buffers, not map numbers (read).
 
 Messages built while the game runs have no fixed text: ids 0xC000 (a number,
-`func_00195E58`, parked) and 0xEF00 (`func_00196190`, not in C) come from a
+`MsgShowNumber`, matched) and 0xEF00 (`func_00196190`, not in C) come from a
 buffer at 0x236E20, and `MsgRunBuiltin` (matched) runs one as id 0x1FFF.
 
 ## Who is speaking
 
 The face number of code 0x18 picks both the picture and the name plate, so it
-identifies the speaker (parked: `MsgPortraitShow`, `MsgNameCopy`).
+identifies the speaker (`MsgPortraitShow` matched, `MsgNameCopy` parked).
 
 - The name is line `face` (from 0) of message 0x1100 of the map, or of 0x1101
   when game flag 0x8F9 is set.
@@ -116,7 +116,7 @@ messages while the game rate is neither 0 nor 1, except for ids 0x1xxx and
 | 0x236E28 | the script variables and flags (matched) |
 | 0x236E30, 0x236E34 | the loaded map's message index and message data (matched) |
 
-Window flags (0x236CEA), from `MsgUpdate` (parked) and the layout code (matched):
+Window flags (0x236CEA), from `MsgUpdate` and the layout code (matched):
 
 | Bit | Meaning |
 | --- | --- |
@@ -191,7 +191,7 @@ page text: code 0x13, and operations 1 and 4 of code 0x14. In a page, use only
 operations 0, 2 and 3 of code 0x14, and cue a sound from the script before the
 box opens.
 
-## How a page waits (`MsgUpdate` 0x193A48, parked, one instruction off)
+## How a page waits (`MsgUpdate` 0x193A48, matched)
 
 - While text is appearing, button bit 0x2 of the pad word at
   `*(*0x239834 + 16)` fast-forwards. The same timer (flag 0x10) paces both the
@@ -266,12 +266,12 @@ disc's audio formats.
 | 0x191458 | `MsgReset` | clears the message state (matched) |
 | 0x191B28 | `MsgTick` | per-frame entry of the message system (matched) |
 | 0x191DD0 | `MsgClose` | closes the message and its boxes (matched) |
-| 0x192860 | `MsgPortraitShow` | loads a face and renders its name plate (parked) |
+| 0x192860 | `MsgPortraitShow` | loads a face and renders its name plate (matched) |
 | 0x193128 | `MsgPlayChannelSound(channel, sound, volume)` | (matched) |
 | 0x193230 | `MsgPlaySound(sound)` | the same on channel 10, without setting a volume (matched) |
 | 0x193650 | `MsgSoundState` | replays the sounds of channels 0 and 1 (matched) |
-| 0x193A48 | `MsgUpdate` | per-frame window update (parked) |
-| 0x194248 | `MsgLayout` | lays out more of the page (parked) |
+| 0x193A48 | `MsgUpdate` | per-frame window update (matched) |
+| 0x194248 | `MsgLayout` | lays out more of the page (matched) |
 | 0x194558 | `MsgPageCode` | the control codes in page text (matched) |
 | 0x196E18 | `MsgStepScript` | runs the script until it waits or ends (matched) |
 | 0x196F70 | `MsgScriptTick` | waits for timers, sounds and the window, then steps the script (matched) |
@@ -279,10 +279,10 @@ disc's audio formats.
 | 0x1972A8 | `MsgRunScript(script, box)` | runs a script that is not one of the map's, as id 0 (matched) |
 | 0x197318 | `MsgFind(id)` | (matched) |
 | 0x197378 | `MsgRunCommands` | the script interpreter (parked) |
-| 0x19D910 | `SndAlloc(sound)` | prepares a sound, returning a handle or -1 (read) |
+| 0x19D910 | `SndAlloc(sound)` | prepares a sound, returning a handle or -1 (matched) |
 | 0x19DC40 | `SndPlay(handle, sound)` | (read) |
 | 0x19DCF0 | `SndPlayAt(handle, sound, position)` | positional (read) |
-| 0x19DE20 | `SndSetVolume(handle, volume, time)` | (inferred) |
+| 0x19DE20 | `SndSetVolume(handle, volume, time)` | (matched) |
 | 0x19DF68 | `SndFree(handle)` | (read) |
 
 ## Sound driver (main executable)
@@ -291,9 +291,9 @@ Overlays reach these through the table at 0x102200.
 
 | Address | Slot | Name | What |
 | --- | --- | --- | --- |
-| 0x27A1A0 | 0x102238 | `sdPlay(request)` | `{handle, sound, ...}` (parked) |
-| 0x27A5C8 | 0x10223C | `sdPlayAt(request)` | positional play (parked) |
-| 0x27A6E0 | 0x10222C | `sdGetStatus(handle, status)` | byte 0 state, byte 3 is 10 or 11 when ended (parked) |
+| 0x27A1A0 | 0x102238 | `sdPlay(request)` | `{handle, sound, ...}` (matched) |
+| 0x27A5C8 | 0x10223C | `sdPlayAt(request)` | positional play (matched) |
+| 0x27A6E0 | 0x10222C | `sdGetStatus(handle, status)` | byte 0 state, byte 3 is 10 or 11 when ended (matched) |
 | 0x27A6A8 | 0x102240 | `sdStop(handle)` | (matched) |
 | 0x27A8C0 | 0x10221C | `sdSetVolume(request)` | volume and fade rate, 0 to 255 (matched) |
 | 0x27AAD8 | 0x102220 | `sdPrepare(request)` | prepare by sound type (parked) |

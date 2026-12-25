@@ -29,3 +29,7 @@ void func_0025F5E8(void) {
 
 void func_0025F5F0(void) {
 }
+
+u32 func_0025F5F8(void) {
+    return *(volatile u32 *)0x10000000;
+}

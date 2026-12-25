@@ -133,6 +133,21 @@ The walk has fixed buffers:
 `tools/iso_build.py` keeps a file where it is while it fits, else appends it,
 and refuses an image that would overflow the walk.
 
+## FIELD.BIN from 0x191000 to 0x1B0000
+
+What the matched functions of each stretch do. The boundaries are
+approximate: no file boundaries of the original are known here.
+
+| addresses | module | seen by |
+|---|---|---|
+| 0x191000–0x199200 | message window: scripts of text, portraits, choices | `include/field_msg.h` |
+| 0x199200–0x19A630 | position and angles of a model's parts | `ObjSetRotation`, `ObjOrbit` and twins; `include/field_obj.h` |
+| 0x19A630–0x19C260 | model motion: the frame of a motion, the sounds on its timeline, gestures of several steps | 0x19A790, 0x19BB28, 0x19B7E8 |
+| 0x19C260–0x19E880 | field sound manager: banks loaded by group, handles, play and release | `SndAlloc`, `SndPlay`, 0x19CB00; `SndManager` in `include/field_msg.h` |
+| 0x19E880–0x1A0900 | text drawing: working memory, glyph widths, Shift-JIS lines, boxes | 0x19E888, 0x19EBC8, 0x19F878; `include/field_text.h` |
+| 0x1A0900–0x1AB000 | the field menu: windows, party and skill lists, their pages | 0x1A2810, 0x1A4540, 0x1ABEF0 |
+| 0x1AB000–0x1B0000 | further menu pages and their panels | 0x1AD3F0 |
+
 ## Free memory, and moving code
 
 Each crt0 clears `.bss` up to and including the 16 bytes at its end address.

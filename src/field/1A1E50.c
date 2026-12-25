@@ -1,0 +1,53 @@
+#include "common.h"
+#pragma nosched
+
+/* A loaded file's slot: `buffer` is set while it holds one. */
+typedef struct {
+    u8 pad0[8];
+    s32 buffer;
+} FileSlot;
+
+extern FileSlot *D_002397B8;
+extern FileSlot *D_002397C0;
+extern FileSlot *D_002397C8;
+extern FileSlot *D_002397D0;
+extern FileSlot *D_002397D8;
+extern FileSlot *D_002397E0;
+extern s32 D_00239890;
+
+s32 func_00207568(void);
+
+#define fileFree (*(s32 (**)(FileSlot **))0x1008AC)
+
+#define FREE(slot)                              \
+    if (slot->buffer != 0) {                    \
+        if (fileFree(&slot) != -1) {            \
+            slot->buffer = 0;                   \
+        }                                       \
+    }
+
+/* Frees the files of the groups in `mask`. */
+void func_001A1E50(s32 mask) {
+    if (mask & 1) {
+        FREE(D_002397D8)
+        if (!(mask & 0x80)) {
+            FREE(D_002397E0)
+        }
+    }
+    if (mask & 2) {
+        FREE(D_002397C0)
+        FREE(D_002397C8)
+    }
+    if (mask & 4) {
+        FREE(D_002397B8)
+    }
+    if (mask & 8) {
+        FREE(D_002397D0)
+    }
+    if (mask & 0x10) {
+        FREE(D_002397C8)
+    }
+    if (func_00207568() == 2) {
+        (*(void (**)(s32, s32))0x100684)(D_00239890, 0x200);
+    }
+}

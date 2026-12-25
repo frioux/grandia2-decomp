@@ -39,14 +39,15 @@ void func_0025D028(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 void njSetQuadTexture(s32 tex, u32 color) {
     u32 *p = func_002745D8(tex);
-    s32 temp_new;
+    s32 first;
+
     D_002E6D28 = tex;
     if (p == 0) {
         func_002A6A80(D_003FD050, tex);
         for (;;) {
         }
     }
-    temp_new = *p;
+    first = *p;
     D_002E7500 = ((color >> 1) & 0xFF000000) | (color & 0xFFFFFF);
-    D_002E74FC = temp_new;
+    D_002E74FC = first;
 }

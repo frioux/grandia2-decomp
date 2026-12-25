@@ -1,0 +1,17 @@
+#include "common.h"
+
+extern void func_00286BD8(s32);
+extern void func_00287050(s32);
+
+void func_00285A20(s32 arg0, s32 arg1) {
+    s32 temp_s0;
+    temp_s0 = arg1 & 1;
+    func_00286BD8((temp_s0 * 0x28) + arg0);
+    if (temp_s0 != 0) {
+        func_00287050(arg0 + 0x140);
+        NO_TAIL_CALL();
+        return;
+    }
+    func_00287050(arg0 + 0x50);
+    NO_TAIL_CALL();
+}

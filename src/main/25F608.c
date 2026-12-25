@@ -23,3 +23,8 @@ void func_0025F630(void) {
 s32 func_0025F638(void) {
     return func_0029BA38() & 0x7FFF;
 }
+
+extern void *memset(void *, s32, u32);
+void func_0025F658(void *p) {
+    memset(p, 0, 6);
+}
