@@ -1,22 +1,57 @@
 #include "common.h"
+#include "battle.h"
 
-void func_00127730(void *arg0, void *arg1) {
-    s32 temp_v0;
-    void *temp_v1;
-    u8 *temp_new;
-    temp_v1 = *((void **) (((u8 *) arg1) + 0xC));
-    temp_new = (u8 *) (temp_v1 + 0x80);
-    if ((*((s32 *) (((u8 *) arg1) + 8))) == 0) {
-        *((s32 *) (((u8 *) arg0) + 0x54)) = 0;
-        *((f32 *) (((u8 *) arg0) + 0x34)) = (f32) (*((f32 *) (((u8 *) temp_v1) + 0x80)));
-        *((f32 *) (((u8 *) arg0) + 0x38)) = 100.0f;
-        *((s32 *) (((u8 *) arg1) + 4)) = 0x40;
-        *((f32 *) (((u8 *) arg0) + 0x3C)) = (f32) (*((f32 *) (temp_new + 8)));
-        *((s32 *) (((u8 *) arg1) + 8)) = (s32) ((*((s32 *) (((u8 *) arg1) + 8))) + 1);
+/* Watches the actor from 640 away for 0x40 frames. */
+void func_00127730(BattleCamera *camera, CameraShot *shot) {
+    f32 *position = shot->actor->position;
+
+    if (shot->step == 0) {
+        camera->roll = 0;
+        camera->x = shot->actor->position[0];
+        camera->y = 100.0f;
+        shot->timer = 0x40;
+        camera->z = position[2];
+        shot->step++;
     }
-    temp_v0 = *((s32 *) (((u8 *) arg1) + 4));
-    if (temp_v0 > 0) {
-        *((s32 *) (((u8 *) arg1) + 4)) = (s32) (temp_v0 - 1);
+    if (shot->timer > 0) {
+        shot->timer--;
     }
-    *((f32 *) (((u8 *) arg0) + 0x58)) = 640.0f;
+    camera->distance = 640.0f;
+}
+
+/* Frames the actor and the unit it aims at. */
+typedef struct {
+    f32 position[3];
+    u8 padC[0x248];
+} UnitPosition; /* &D_00161B18[i].position, at the unit's stride */
+
+extern UnitPosition D_00161B98[];
+extern f32 *func_001185B8(u32, s32);
+
+void func_00127798(BattleCamera *camera, CameraShot *shot) {
+    BattleUnit *actor;
+    UnitPosition *other;
+    f32 *position;
+    f32 *a;
+    f32 distance;
+    f32 ratio;
+    f32 scale;
+    f32 height;
+
+    if (shot->step == 0) {
+        actor = shot->actor;
+        position = actor->position;
+        other = &D_00161B98[actor->target];
+        distance = (*(f32 (**)(f32 *, UnitPosition *))0x1005C4)(position, other);
+        ratio = distance / 320.0f;
+        camera->distance = distance * 0.5f + 640.0f;
+        scale = ratio + 1.0f;
+        camera->x = (other->position[0] * ratio + actor->position[0]) / scale;
+        camera->z = (other->position[2] * ratio + position[2]) / scale;
+        a = func_001185B8(shot->actor->id, 1);
+        height = func_001185B8(shot->actor->target, 1)[1];
+        camera->roll = 0;
+        shot->step++;
+        camera->y = (a[1] + height) * 0.5f + 50.0f;
+    }
 }

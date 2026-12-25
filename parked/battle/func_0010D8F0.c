@@ -1,3 +1,4 @@
+/* Parked: score 40 (levers). */
 #include "common.h"
 #pragma nosched
 
@@ -45,25 +46,28 @@ extern void func_0010D9C0(Walk0010D9C0 *, Object0010D8F0 *);
 void func_0010D8F0(Unit0010D8F0 *unit, s32 arg1, s32 arg2) {
     Walk0010D9C0 walk;
     Object0010D8F0 *object;
-
     unit->object->x = unit->x;
     unit->object->y = unit->y;
-    unit->object->z = unit->z;
+    do {
+        unit->object->z = unit->z;
+    }
+    while (0);
     do {
         unit->object->unk20 = unit->unkB4;
         unit->object->flags = unit->flags;
-    } while (0);
+    }
+    while (0);
     unit->object->rx = unit->rx;
     unit->object->ry = unit->ry;
-    (*(void (**)(void))0x10087C)();
-    (*(void (**)(s32))0x100A98)(0);
-    (*(void (**)(f32, s32))0x100970)(unit->frame, unit->motion);
+    (*((void (**)(void)) 0x10087C))();
+    (*((void (**)(s32)) 0x100A98))(0);
+    (*((void (**)(f32, s32)) 0x100970))(unit->frame, unit->motion);
     object = unit->object;
     walk.unk0 = arg1;
     walk.unk8 = arg2;
     walk.unkC = 0;
     walk.unk4 = 0;
     func_0010D9C0(&walk, object);
-    (*(void (**)(void))0x10080C)();
+    (*((void (**)(void)) 0x10080C))();
     NO_TAIL_CALL();
 }

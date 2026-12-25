@@ -1,3 +1,4 @@
+/* Parked: score 450 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -34,10 +35,9 @@ extern Unk16F0F8 D_0016F0F8[];
 
 void func_0012D040(void) {
     s32 i;
-
     for (i = 0; i < 12; i++) {
         D_0016E9D8[i].state = 0;
-        D_0016E9D8[i].data = NULL;
+        D_0016E9D8[i].data = (void *) 0;
     }
     for (i = 0; i < 12; i++) {
         D_0016EA98[i].e[0].unk0 = 0;
@@ -47,7 +47,10 @@ void func_0012D040(void) {
         D_0016EA98[i].e[4].unk0 = 0;
         D_0016EA98[i].e[5].unk0 = 0;
         D_0016EA98[i].e[6].unk0 = 0;
-        D_0016EA98[i].e[7].unk0 = 0;
+        do {
+            D_0016EA98[i].e[7].unk0 = 0;
+        }
+        while (0);
     }
     for (i = 0; i < 12; i++) {
         D_00165D70[i] = 1.0f;

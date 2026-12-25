@@ -62,4 +62,48 @@ typedef struct {
 #define SOUND_HANDLE_STREAM_A 0x7E
 #define SOUND_HANDLE_STREAM_B 0x7D
 
+/* One of the twelve fighters on the field: the party first (0 to 3). */
+#define BATTLE_UNITS 12
+
+typedef struct {
+    u32 id;             /* +0x0 its index, 0 to 11 */
+    s32 gone;           /* +0x4 */
+    u8 pad8[0x40];
+    s32 state;          /* +0x48 0x40 and up while on the field */
+    u8 pad4C[0xC];
+    u32 target;         /* +0x58 index of the unit aimed at */
+    u8 pad5C[0x24];
+    f32 position[3];    /* +0x80 */
+    u8 pad8C[0x34];
+    s32 action;         /* +0xC0 */
+    u8 padC4[4];
+    f32 gauge;          /* +0xC8 */
+    u8 padCC[0x254 - 0xCC];
+} BattleUnit;
+
+extern BattleUnit D_00161B18[];
+extern u32 D_00164EC8; /* bit i: unit i is in the fight (likely) */
+
+/* The battle camera: what it looks at, and from where. Angles are 0x10000 to
+ * the turn. */
+typedef struct {
+    u8 pad0[0x34];
+    f32 x;              /* +0x34 */
+    f32 y;
+    f32 z;
+    u8 pad40[0xC];
+    s32 pitch;          /* +0x4C */
+    s32 yaw;            /* +0x50 */
+    s32 roll;           /* +0x54 (likely: always set to 0 by the shots) */
+    f32 distance;       /* +0x58 */
+} BattleCamera;
+
+/* A camera shot in progress, run once a frame. */
+typedef struct {
+    s32 unk0;
+    s32 timer;          /* +0x4 */
+    s32 step;           /* +0x8 0 on the first frame */
+    BattleUnit *actor;  /* +0xC */
+} CameraShot;
+
 #endif

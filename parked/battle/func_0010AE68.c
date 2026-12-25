@@ -1,3 +1,4 @@
+/* Parked: score 120 (levers). */
 #include "common.h"
 #include "battle.h"
 
@@ -13,8 +14,8 @@ typedef struct {
 } List10AE68;
 
 void func_0010AE68(List10AE68 *list, s32 count) {
-    list->items = mAlloc(count * sizeof(Item10AE68));
-    list->order = mAlloc(count * 4);
+    list->items = ((void *(**)()) 0x1017A8)[0](count * (sizeof(Item10AE68)), count, 0);
+    list->order = ((void *(**)(s32)) 0x1017A8)[0](count * 4);
     list->count = count;
     list->used = 0;
 }
