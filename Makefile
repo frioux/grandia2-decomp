@@ -100,3 +100,15 @@ clean:
 	$(RM) -r asm assets linker_scripts $(BUILD)
 
 .PHONY: all setup split check verify progress progress-publish clean
+
+# --- fast loop ---------------------------------------------------------------
+# Compile-and-score tools that run on the build machine outside the container
+# (AGENTS.md, "Fast loop"). They build their engine themselves; this is the
+# same build as one command.
+
+fast: $(BUILD)/fast/g2score
+$(BUILD)/fast/g2score: tools/fast/g2score.c
+	@mkdir -p $(dir $@)
+	gcc -O2 -Wall -pthread -o $@ $<
+
+.PHONY: fast
