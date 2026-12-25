@@ -48,7 +48,7 @@ high byte groups maps into areas: changing it reloads extra data.
 5. **Start**: the later steps of the transition (read). Entering the field:
    message 0x1000 of the map is requested (step 2) and run to its end (steps
    3 to 4), then steps 5 to 7 wait on other loads, step 8 requests message
-   0x1001, and step 9 places the player at `gFieldEntry` (`func_001FD460`) and
+   0x1001, and step 9 places the player at `gFieldEntry` (`FieldPlaceAtEntry`, matched) and
    requests message 0xE000. A map change does the same two requests in its
    steps 2 and 4.
 

@@ -2,6 +2,36 @@
 
 /* The map change: docs/map-loading.md. */
 
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+
+/* one of the map's entry points */
+typedef struct {
+    u16 id;
+    u16 pad2;
+    Vec position;
+    u8 pad10[4];
+    s16 camera;
+    s16 cameraArg;
+    s16 cameraFrames;
+    u8 pad1A[2];
+    u8 cameraData[0xC];
+    f32 angle;
+} EntryPoint;
+
+typedef struct {
+    u8 pad0[0x20];
+    s32 heading;
+} Actor;
+
+typedef struct {
+    u8 pad0[0x60];
+    Vec position;
+} SavedPlace;
+
 extern s32 MsgMapReset(void); /* the result is not used */
 extern s32 func_001FD7D8(s32);
 extern s32 FieldMapLoad(s32);
@@ -34,6 +64,13 @@ extern void func_00228760(void);
 extern void func_00233A28(void);
 extern void func_00233AB0(void);
 extern s32 D_0023A3A4;
+extern SavedPlace *D_0023A3A0;
+extern s32 D_0023B2B8;
+extern void func_001CCB18(Vec *);
+extern void func_001F7AB0(s32, f32);
+extern EntryPoint *func_00204280(s32);
+extern Actor *func_001CEE38(s32);
+extern void func_001F7988(Actor *, void *, s32, f32);
 extern s32 gFieldAreaChanged;
 extern s32 gFieldEntry;
 extern s32 gFieldLoadStep;
@@ -130,10 +167,66 @@ s32 FieldMapLoadTick(void) {
         return 0;
     case 3:
         MsgMapReset();
-//P
         gFieldLoadStep = 0;
         gFieldMap = gFieldMapRequest;
-//E
         return 1;
     }
+}
+
+/* The party and camera at the map's entry point gFieldEntry; -1 keeps the
+   saved place. */
+void FieldPlaceAtEntry(void) {
+    Vec position;
+    EntryPoint *entry;
+    s32 i;
+    Actor *actor;
+
+    if (gFieldEntry == -1) {
+        if (D_0023A3A4 & 1) {
+            position.x = D_0023A3A0->position.x;
+            position.y = D_0023A3A0->position.y;
+            position.z = D_0023A3A0->position.z;
+            func_001CCB18(&position);
+        }
+        func_001F7AB0(0x1E, 0.0f);
+        return;
+    }
+    entry = func_00204280(gFieldEntry);
+    if (entry == NULL) {
+        position.x = 0;
+        position.y = 0;
+        position.z = 0;
+        func_001CCB18(&position);
+        return;
+    }
+    func_001CCB18(&entry->position);
+    for (i = 0; i < 4; i++) {
+        Actor *member = func_001CEE38(i);
+
+        if (member != NULL) {
+            member->heading = entry->angle * 65536.0 / 360.0;
+        }
+    }
+    actor = func_001CEE38(0);
+    if (entry->camera >= 0) {
+        if (entry->camera == 1) {
+            func_001F7AB0(entry->cameraArg, 0.0f);
+        }
+        if (entry->cameraFrames > 0) {
+            func_001F7988(actor, entry->cameraData, 0, entry->cameraFrames);
+        }
+    } else {
+        func_001F7AB0(0x1E, 0.0f);
+        switch (entry->camera) {
+        case -1:
+            func_001F7988(actor, entry->cameraData, 0, 20.0f);
+            break;
+        case -3:
+            func_001F7988(actor, entry->cameraData, 0, 40.0f);
+            break;
+        case -2:
+            break;
+        }
+    }
+    D_0023B2B8 = actor->heading + 0x8000;
 }

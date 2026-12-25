@@ -143,6 +143,7 @@ FieldMapSetup = 0x00200550;
 FieldMapLoad = 0x001FF450; // the map's files, one step a frame
 gFieldMapStep = 0x00239530; // step of FieldMapLoad
 FieldMapName = 0x001FD648; // the map number as four hex digits
+FieldPlaceAtEntry = 0x001FD460; // puts the party and camera at the map entry point gFieldEntry
 gFieldMapReads = 0x00247310; // FieldMapLoad's read handles, one per archive entry
 gFieldArchiveName = 0x002472E0;
 gFieldMapWait = 0x00239534; // frames to wait before opening the archive again
