@@ -8,11 +8,11 @@ s32 func_0027A6A0(void) {
 }
 
 s32 sdStop(void) {
-    s32 temp_v0;
+    s32 handle;
 
-    temp_v0 = sdFindHandle();
-    if (temp_v0 == 0) {
+    handle = sdFindHandle();
+    if (handle == 0) {
         return -3;
     }
-    return sdRelease(temp_v0);
+    return sdRelease(handle);
 }

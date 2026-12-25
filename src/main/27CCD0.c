@@ -1,10 +1,11 @@
 #include "common.h"
 
-s32 func_0027CCD0(u32 *arg0) {
-    s32 temp_v0;
-    s16 temp_new;
-    temp_v0 = *arg0;
-    *arg0 = temp_v0 & (~0x100);
-    temp_new = temp_v0 >> 8;
-    return temp_new & 1;
+/* Takes bit 8 of a flag word, clearing it. */
+s32 func_0027CCD0(u32 *flags) {
+    s32 old = *flags;
+    s16 taken;
+
+    *flags = old & ~0x100;
+    taken = old >> 8; /* the disc narrows before masking */
+    return taken & 1;
 }
