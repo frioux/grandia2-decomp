@@ -1,4 +1,4 @@
-// Names in FIELD.BIN (name = address;)
+// Names in FIELD.BIN (name = address,)
 
 // message window and its sounds (docs/voice-hooks.md)
 MsgReset = 0x00191458;
@@ -95,3 +95,33 @@ ScriptVarRead = 0x00191E68;
 ScriptVarCompare = 0x00191F18;
 // script code 0x0B: flag number in 13 bits, operation in the top 3
 ScriptFlagOp = 0x00192430;
+MsgPortraitShow = 0x00192860; // fills a portrait slot, loads the picture, renders the name plate
+MsgPageDismiss = 0x00192B20; // under flag 0x8D8 closes the window or starts the next page
+MsgBoxesApply = 0x00192C10; // removes the boxes marked for it, creates the new ones
+MsgBoxSetup = 0x00192D30; // sets a box's frame from a table
+MsgSkipPrelude = 0x001932F0; // runs variable, flag and jump codes before a message's text
+MsgTextCopy = 0x001933D0; // copies a message's text to a buffer, returns its length
+MsgNameCopy = 0x00193500; // copies a line of the speaker name message (0x1100)
+MsgBoxTextClear = 0x00193978; // blanks the open box's text
+MsgWindowOpen = 0x00194148; // opens the text window, 1 if already open
+MsgChoiceBegin = 0x001952A0; // box kind 0x40, choice count and flag
+MsgEventBoxBegin = 0x001953A0; // box kind 0x20
+MsgPageEnd = 0x00195518; // page complete, close on dismissal
+MsgEventBoxDraw = 0x00195748;
+MsgPageCode = 0x00194558; // MsgLayout calls it for every byte below 0x20 of page text
+fptodp = 0x002362E0; // libgcc soft double, by the order of the calls in the message code
+litodp = 0x00235490;
+dpsub = 0x00234EB0;
+dpmul = 0x00234F18;
+dpcmp = 0x00235440;
+dptofp = 0x002356E8;
+MsgSetMapData = 0x00191048; // sets the message index and data pointers from the map file, then resets messages
+ScriptVarClear = 0x001910A0; // zeroes the 32-byte and 16-byte variable blocks
+MsgMapReset = 0x001911B8; // called on a map change, clears variables and two 16-entry tables
+ScriptVarsBind = 0x00191228; // points the variable globals into the saved game state
+VecSnapToAxis = 0x00191A00;
+MsgVarCommand = 0x001921D8; // script codes 8 to 10, write or compare a variable
+MsgRunBuiltin = 0x00196500; // builds a 13-byte script and runs it as message 0x1FFF
+VecSnapToAxisB = 0x00196BD8;
+gFieldMap = 0x00239828; // map number, set once loading is done (names the map's .AFS archive)
+gFieldMapRequest = 0x00239494; // map number being loaded

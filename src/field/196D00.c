@@ -41,3 +41,51 @@ u8 *MsgCommandJump(u8 *p) {
     }
     return p;
 }
+
+/* The interpreter's working copy of the message's state. */
+extern u8 D_00236DF8;  /* wide font */
+extern u8 D_00236DF9;  /* text color */
+extern u8 D_00236DFB;  /* window state the script waits on */
+extern u8 D_00236DFC;  /* script done */
+extern u8 D_00236E08;  /* saved portrait */
+extern u8 D_00236E0A;  /* forced box */
+extern u8 *D_00236E24; /* command or character being read */
+
+void MsgRunCommands(void);
+
+static inline void msgLoad(void) {
+    D_00236DFC = (gMsg.flags >> 1) & 1;
+    D_00236DF8 = (gMsg.flags >> 2) & 1;
+    D_00236DF9 = gMsg.savedColor;
+    D_00236E08 = gMsg.savedPortrait;
+    D_00236DFB = gMsg.savedWait;
+    D_00236E0A = gMsg.forcedBox;
+    D_00236E24 = gMsg.script;
+}
+
+void MsgStepScript(s32 runOnRequest) {
+    msgLoad();
+    if (D_00236DFC != 0) {
+        gMsg.id = MSG_NONE;
+    } else {
+        MsgRunCommands();
+        if ((gMsg.flags >> 1) & 1) {
+            D_00236DFC = 1;
+            if (gMsg.flags & MSG_RUN_ON_REQUEST) {
+                gMsg.id = MSG_NONE;
+            }
+        } else {
+            if (runOnRequest != 0) {
+                gMsg.flags &= 0xF9;
+            } else {
+                gMsg.flags &= 0xF8;
+            }
+            gMsg.flags |= D_00236DFC << 1;
+            gMsg.flags |= D_00236DF8 << 2;
+            gMsg.savedColor = D_00236DF9;
+            gMsg.savedPortrait = D_00236E08;
+            gMsg.savedWait = D_00236DFB;
+            gMsg.script = D_00236E24;
+        }
+    }
+}

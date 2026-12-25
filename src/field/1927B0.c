@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 
-void func_00192860(u16 index, u8 face, u8 side);
+void MsgPortraitShow(u16 index, u8 face, u8 side);
 
 /* Script code 0x18: shows `face` on `side`, or with face 0xFF removes it. */
 void MsgPortraitSet(u8 face, u8 side) {
@@ -18,7 +18,7 @@ void MsgPortraitSet(u8 face, u8 side) {
                 return;
             }
         } else if (gPortraits[i].state == 0xFF || gPortraits[i].side == side) {
-            func_00192860(i, face, side);
+            MsgPortraitShow(i, face, side);
             return;
         }
     }

@@ -1,0 +1,101 @@
+/*
+ * Not yet matching; not built. Check with
+ *   tools/decomp.py diff field parked/field/MsgLayout.c
+ * State: the right size; the prologue and the loop use other registers.
+ */
+#include "common.h"
+#include "field_msg.h"
+
+/* What the font functions take. */
+typedef struct {
+    u8 *surface;
+    s32 layer;
+    s32 unk8[5];
+    u8 *text;
+} TextDraw;
+
+extern u8 D_00236DF9;    /* text color */
+extern u8 D_00236E09;    /* kind of the open box */
+extern u8 *D_00236E24;   /* the byte being read */
+extern u8 D_00236E8C;
+extern u8 D_00236E8E;
+extern u16 D_00236E96;   /* text speed, frames a step */
+extern u16 D_00237292;
+extern u8 D_002397C8[];
+
+void MsgReadChar(u16 *c, u16 *next);
+s32 MsgReadCharLength(u16 *c, u16 *next);
+void MsgBoxTextClear();
+void MsgPageCode(u8 code, u16 next);
+u8 *func_0019F308(TextDraw *draw);
+u8 *func_0019F500(TextDraw *draw, s32 small);
+
+void MsgLayout(void) {
+    TextDraw draw;
+    u16 c;
+    u16 next;
+    s32 layer;
+    s32 length;
+
+    gWin.prevX = gWin.x;
+    gWin.prevLine = gWin.line;
+    gWin.hasHighlight = 0;
+    layer = 2;
+    if (D_00236E09 == 1) {
+        layer = 0;
+    }
+    layer += D_00236E8C;
+    do {
+        length = ((s32 (*)(u16 *, u16 *))MsgReadChar)(&c, &next);
+        if (c < 0x20) {
+            if (c != 0x17 && c != 0x1F && c != 0x1A) {
+                if (D_00237292 & 1) {
+                    MsgBoxTextClear();
+                }
+            }
+            MsgPageCode(c, next);
+            D_00237292 &= ~1;
+        } else {
+            u8 color = D_00236DF9;
+
+            D_00237292 |= 1;
+            draw.surface = D_002397C8;
+            draw.layer = layer;
+            if (D_00236E8E || (gWin.flags & 0x3000)) {
+                D_00236E24 -= length;
+                draw.text = D_00236E24;
+                D_00236E24 = func_0019F500(&draw, 0);
+            } else if ((gWin.flags & WIN_CHOICE) || (gWin.flags & WIN_EVENT)) {
+                if (gWin.flags & WIN_EVENT) {
+                    draw.layer = D_00236E8C ? 2 : 3;
+                }
+                gWin.flags &= ~WIN_PAGE_DONE;
+                D_00236E24 -= length;
+                draw.text = D_00236E24;
+                D_00236E24 = func_0019F500(&draw, 1);
+            } else {
+                D_00236E24 -= length;
+                draw.text = D_00236E24;
+                D_00236E24 = func_0019F308(&draw);
+            }
+            D_00236DF9 = color;
+            if (!D_00236E8E && !(gWin.flags & 0x3060)) {
+                if (!(gWin.flags & WIN_TIMER)) {
+                    gWin.flags |= WIN_TIMER;
+                    gWin.timer = D_00236E96;
+                    break;
+                }
+            }
+        }
+        if (gWin.flags & WIN_PAUSE) {
+            gWin.flags &= ~WIN_PAUSE;
+            break;
+        }
+    } while (!(gWin.flags & WIN_CLOSING));
+    if (gWin.hasHighlight) {
+        gWin.flags |= WIN_HIGHLIGHT;
+    }
+    if (c != 5 && !(gWin.flags & WIN_EVENT)) {
+        D_00236E8C ^= 1;
+    }
+}

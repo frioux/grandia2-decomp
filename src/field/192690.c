@@ -12,3 +12,30 @@ void MsgPortraitsInit(void) {
         gPortraits[i].nameLength = 0;
     }
 }
+
+extern u8 *D_0023A398;
+extern u8 D_002397B8[];
+
+typedef struct {
+    s32 word[7];
+} Words28;
+
+extern Words28 D_0023FBC8;
+
+/* Loads picture `index` of the chunked block at D_0023A398 (chunk: tag, size,
+ * data) after its first chunk. */
+void func_001926C8(s32 arg0, s32 index) {
+    Words28 unused = D_0023FBC8;
+    u8 *chunk = D_0023A398;
+    s32 i;
+
+    chunk += 4;
+    chunk += *(s32 *)chunk + 4;
+    for (i = 0; i < index; i++) {
+        chunk += 4;
+        chunk += *(s32 *)chunk + 4;
+    }
+    chunk += 0x10;
+    (*(s32 (**)(u8 *))0x100A14)(D_002397B8);
+    (*(s32 (**)(s32, u8 *, s32, s32))0x1008C8)(arg0, chunk, 0x40800000, 0);
+}
