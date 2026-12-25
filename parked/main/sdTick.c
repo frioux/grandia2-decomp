@@ -38,7 +38,7 @@ extern s32 func_0027BD40(SdHandle *h);
 extern s32 func_0027BED0(SdHandle *h, s32 gain);
 
 /* The driver's tick, once a vertical blank. */
-void func_0027B668(void) {
+void sdTick(void) {
     SdHandle *h;
     u8 state;
     s32 gain;
