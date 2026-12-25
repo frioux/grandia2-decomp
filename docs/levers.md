@@ -3,6 +3,16 @@
 Measured with ee-gcc 2.9-ee-991111 `-O2` on this code base. `tools/fast/levers.py`
 tries all of them; this is what to try by hand, and in which order.
 
+## Files built without the first scheduling pass
+
+Part of the original was compiled with `-fno-schedule-insns`. A file says so
+with `#pragma nosched` on a line of its own (`tools/compile.py` and the fast
+tools read it). Signs: struct or array stores come in source order ahead of the
+`lui`/`lw` of a function pointer; a register argument is set "one step early";
+in a loop `p = p->next` goes through a temporary; a value is loaded later than
+your C loads it. Seen so far in `BATTLE.BIN`'s sound requests and tree walks.
+`tools/fast/sweep.py <bin> --nosched --redo` retries everything this way.
+
 ## Read the diff first
 
 | What differs | Try |

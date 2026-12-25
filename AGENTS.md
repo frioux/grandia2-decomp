@@ -134,6 +134,8 @@ piece of that:
   `(*(void (**)(void))0x100AB0)()` with the right prototype.
 - A frame larger than the code needs usually means unused locals.
 - Post-increment (`*d++ = *s++`) and indexing compile differently; try both.
+- Some files were built without the first scheduling pass: `#pragma nosched`
+  (`docs/levers.md`).
 - A function needing small data gets `/* G: 8 */` on a line of its own in its
   file.
 

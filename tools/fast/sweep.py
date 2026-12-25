@@ -115,6 +115,8 @@ def main():
     ap.add_argument("--permute-max-score", type=int, default=450)
     ap.add_argument("--no-permute", action="store_true")
     ap.add_argument("--redo", action="store_true")
+    ap.add_argument("--nosched", action="store_true",
+                    help="try the drafts as built without the first scheduling pass (with --redo)")
     args = ap.parse_args()
 
     if not core.can_compile():
@@ -126,6 +128,9 @@ def main():
     jobs = args.j or core.default_jobs()
     binary = core.Binary(args.binary)
     drafts = drafts_of(args.binary, args.max_instructions, jobs)
+    if args.nosched:
+        for d in drafts.values():
+            d["texts"] = ["#pragma nosched\n" + text for text in d["texts"]]
     old = {} if args.redo else done(args.binary)
     todo = {f: d for f, d in drafts.items()
             if d["size"] <= 4 * args.max_instructions and d["address"] - binary.info.vram >= 0x40

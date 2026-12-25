@@ -22,11 +22,15 @@ from binaries import BY_NAME  # noqa: E402
 from decomp import ROOT, add, asm_functions  # noqa: E402
 
 
+MARKER = re.compile(r"/\* G: \d+ \*/|#pragma nosched")
+
+
 def parts(text):
-    """(marker line or "", declarations, definition) of a win file."""
+    """(marker lines or "", declarations, definition) of a win file. The markers
+    are the small-data limit and `#pragma nosched`: options of a whole file."""
     lines = [line for line in text.splitlines() if not line.startswith("#include")]
-    marker = next((line + "\n" for line in lines if re.fullmatch(r"/\* G: \d+ \*/", line)), "")
-    lines = [line for line in lines if line + "\n" != marker]
+    marker = "".join(line + "\n" for line in lines if MARKER.fullmatch(line))
+    lines = [line for line in lines if not MARKER.fullmatch(line)]
     declarations = []
     while lines and (not lines[0].strip() or lines[0].startswith("extern") and lines[0].rstrip().endswith(";")):
         if lines[0].strip():
@@ -57,10 +61,10 @@ def main():
                      if int(o, 16) <= start][-1]
             path = ROOT / f"src/{binary}/{owner}.c"
             old = path.read_text()
-            marked = re.search(r"^/\* G: \d+ \*/\n", old, re.M)
+            marked = "".join(line + "\n" for line in old.splitlines() if MARKER.fullmatch(line))
             new_file = path not in sources
-            # a file has one small-data limit: don't mix
-            if new_file or (marked.group(0) if marked else "") == marker:
+            # a file has one set of options: don't mix
+            if new_file or sorted(marked.splitlines()) == sorted(marker.splitlines()):
                 base = m2c_batch.HEADER + marker if new_file else old
                 text = m2c_batch.assemble_file(base, declarations, definition)
                 comparison = m2c_batch.builds_and_matches(binary, text, set(m2c_batch.defined_in(text)), path)

@@ -576,6 +576,8 @@ static void process(struct job *j, int worker) {
     argv[n++] = "-I";
     argv[n++] = (char *)incdir;
     argv[n++] = "-O2";
+    /* the marker tools/compile.py reads */
+    if (strstr(j->src, "#pragma nosched\n")) argv[n++] = "-fno-schedule-insns";
     argv[n++] = "-o";
     argv[n++] = s;
     argv[n] = NULL;
