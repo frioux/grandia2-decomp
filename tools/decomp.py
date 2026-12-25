@@ -42,6 +42,8 @@ CVT_WORD = re.compile(r"\.word +0x[0-9A-F]+ +# cvt\.w\.s +(\$f\d+, \$f\d+).*")
 
 def segments(binary):
     """[(start, end, "asm" or "c", name)] of the code, in file offsets."""
+    if binary == "modules":     # no config: a file per function, in C if it exists
+        return []
     lines = (ROOT / f"config/{binary}.yaml").read_text().splitlines()
     found = []
     for i, line in enumerate(lines):
@@ -54,6 +56,9 @@ def segments(binary):
 
 def in_c(binary):
     """True for addresses that a C file of the config covers."""
+    if binary == "modules":
+        written = {int(p.stem, 16) for p in (ROOT / "src/modules").glob("*.c")}
+        return written.__contains__
     vram = BY_NAME[binary].vram
     ranges = [(vram + a, vram + b) for a, b, kind, _ in segments(binary) if kind == "c"]
     return lambda address: any(a <= address < b for a, b in ranges)

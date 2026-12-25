@@ -79,25 +79,30 @@ The enemy's entry is `e` plus an offset chosen by range (the code is at
 For `e` from 111 up this also sets `gSpecialBattle` to 1 to 9 by range (a
 second table, for `e` from 11 to 105, sets 10 to 13).
 
-## Proposal: adding them to the matching build and the progress page
+## In the matching build
 
-Not built.
+`tools/modules.py` puts the modules into the build as an eighth program,
+`modules`, which the tools (`check.py`, `levers.py`, `sweep.py`, `permute.py`,
+`twins.py`, `add_wins.py`, `decomp.py list/status/asm/draft`) take like the
+others.
 
-1. **Config by generation, not by hand.** A tool writes, for each module, its
-   function boundaries and symbols from the ELF (`R_MIPS_26` targets and
-   `HI16`/`LO16` pairs give every internal reference), under
-   `config/modules/`: addresses and sizes only.
-2. **Match by shape, once.** Group functions whose code is equal apart from
-   relocated fields (1616 groups against 5800 functions). A group is one C
-   source, compiled into every module that has it; `tools/fast/twins.py`
-   already does this across the seven files.
-3. **Check by linking at 0.** Since the file holds the module linked at 0, the
-   test is that our objects linked at 0 give the same `.text`, `.rodata` and
-   `.data` bytes. No relocation table needs to be rebuilt for the check. To put
-   a rebuilt module on a disc, `ld -r` output would have to be turned back into
-   this ELF form; that is a separate, later step.
-4. **Progress:** one more row, `BTL modules`, counting different bytes (a group
-   counts once), with the all-copies figure beside it, so that the totals of
-   the seven files stay comparable with earlier reports.
-5. **First targets:** the functions that appear in most modules, since each
-   match there counts everywhere, then the seven party modules.
+- `make split` places module *n* at its own base (from 0x01000000, each a
+  multiple of 0x10000, so relocating changes only upper halves) and writes
+  them as one image, `build/modules/modules.rom`, with their assembly in
+  `asm/modules/`. Function boundaries and jump tables come from the
+  relocations and the control flow. Nothing of this is in the repository.
+- Functions equal apart from relocated fields, and referring to things in the
+  same pattern, are one group (1616 groups for 5819 functions). A group is one
+  file, `src/modules/<address>.c`, named after the address of its first copy.
+  Calls and data in it are named by that copy's addresses.
+- `make check` compiles those files and holds each to every module that has a
+  copy: the same bytes with that copy's addresses in the relocated fields,
+  relocations exactly where the module's table has them, and the same jump
+  table. A module with these functions replaced by the compiled ones and
+  linked at 0 is therefore the disc's. Putting a rebuilt module on a disc
+  would further need the ELF container written again; that is not done.
+- `make progress` counts the different functions, and every copy, in a row of
+  its own that is not part of the seven files' totals.
+
+A module's function can't have data of its own (`.data`, `.sdata`, `.bss`),
+like any other C file here; strings are declared `extern`.

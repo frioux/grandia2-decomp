@@ -10,7 +10,11 @@ other type is left out.
 """
 
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -77,6 +81,12 @@ def from_sources(binary):
     # data that files declare differently is left to each draft
     functions.update({n: lines.pop() for n, lines in data.items() if len(lines) == 1})
     functions.update({n: "extern " + line for n, line in ROUTINES.items()})
+    if binary == "modules":
+        # a copy of a written function, called under its own address
+        for copy, first in modules.aliases().items():
+            name, alias = f"func_{first:08X}", f"func_{copy:08X}"
+            if copy != first and name in functions:
+                functions[alias] = re.sub(rf"\b{name}\b", alias, functions[name])
     return functions
 
 

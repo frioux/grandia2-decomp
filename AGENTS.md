@@ -40,8 +40,10 @@ those two while a remote command runs.
 | `tools/trivial.py <bin>...` | write every function whose shape is trivial |
 | `tools/m2c_batch.py <bin>...` | keep every m2c draft that already matches |
 
-`<bin>` is `main`, `field`, `battle`, `title`, `movie`, `ending` or
-`copylogo`.
+`<bin>` is `main`, `field`, `battle`, `title`, `movie`, `ending`, `copylogo`
+or `modules`, the battle modules (`docs/battle-modules.md`): there a function
+is a file of its own, `src/modules/<address>.c`, so `decomp.py add`, `diff`,
+`rodata` and `remove` are not used; write the file and `check.py` it.
 
 ## Decompiling a function
 
@@ -69,14 +71,14 @@ extra instruction. `make check` stays the judge.
 
 | Command | Does | Time |
 | --- | --- | --- |
-| `tools/fast/check.py <bin> <func\|file.c>... [--diff]` | score C against the disc | 0.05 s on the build machine, 0.4 s from elsewhere |
+| `tools/fast/check.py <bin> <func\|file.c>... [--diff]` | score C against the disc; `--diff` says which source line each differing instruction is from | 0.05 s on the build machine, 0.4 s from elsewhere |
 | `tools/fast/check.py <bin> --all` | every function in `src/<bin>/` (all must be 0) | 1-2 s |
 | `tools/fast/levers.py <bin> <func>` | the systematic rewrites, beam search (`docs/levers.md`) | 0.1-2 s |
 | `tools/fast/variants.py <bin> <func>` | every combination of the alternatives and statement orders you mark in the C (below) | seconds |
 | `tools/permute.py <bin> <func> [--minutes N]` | decomp-permuter, random search | see below |
 | `tools/fast/sweep.py <bin> --minutes N` | m2c draft, levers, permuter for everything still in assembly | thousands of functions per run |
 | `tools/remote.sh --host make fast-test` | the engine against `compile.py` on every C file | 20 s |
-| `tools/fast/twins.py <bin>...` | reuse matched C for copies of a function in any of the seven files (then `add_wins.py <bin> --dir build/twins/<bin>`) | 10 s |
+| `tools/fast/twins.py <bin>...` | reuse matched C for copies of a function, and near-copies (other constants and offsets), from any program (then `add_wins.py <bin> --dir build/twins/<bin>`) | 10 s |
 | `tools/remote.sh python3 tools/fast/add_wins.py <bin>` | put the sweep's matches in `src/`; then `make check` | |
 | `tools/fast/round.sh <bin> [minutes]` | all of a round in one: sweep, add the matches, `make check` | the minutes plus about 2 |
 

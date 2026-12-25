@@ -69,8 +69,18 @@ def cells(c):
             f'{c["matched_functions"]:,} / {c["functions"]:,} fn</div></td>')
 
 
-def table(binaries):
+def module_row(found):
+    """The battle modules: each different function once; with every copy."""
+    if not found:
+        return ""
+    copies = {k: found["all_" + k] for k in ("functions", "matched_functions", "code", "matched_code")}
+    return (f'<tr><th>BTL modules<div class="dim small">left: each function once<br>right: every copy<br>'
+            f'not in the totals</div></th>{cells(found)}{cells(copies)}</tr>')
+
+
+def table(binaries, modules=None):
     rows = "".join(f'<tr><th>{html.escape(b["name"])}</th>{cells(b["game"])}{cells(b)}</tr>' for b in binaries)
+    rows += module_row(modules)
     return f'<table><tr><th>File</th><th>Game code</th><th>All code</th></tr>{rows}</table>'
 
 
@@ -147,7 +157,7 @@ def main():
     (site / "index.html").write_text(PAGE.format(
         repo=REPO, commit=commit, short=commit[:7], date=now.strftime("%Y-%m-%d %H:%M UTC"),
         overall=overall, summary=summary, milestones=milestones,
-        files=table(report["binaries"]), libraries=library_list(report["binaries"]),
+        files=table(report["binaries"], report.get("modules")), libraries=library_list(report["binaries"]),
         chart=chart(history)))
     (site / "progress.json").write_text(json.dumps(report, indent=1) + "\n")
     (site / ".nojekyll").touch()

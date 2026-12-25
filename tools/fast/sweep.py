@@ -177,7 +177,7 @@ def main():
     if not args.retry:
         finished += ("tried", "stuck")
     todo = {f: d for f, d in drafts.items()
-            if d["size"] <= 4 * args.max_instructions and d["address"] - binary.info.vram >= 0x40
+            if d["size"] <= 4 * args.max_instructions and (args.binary == "modules" or d["address"] - binary.info.vram >= 0x40)
             and not any(lo <= d["address"] < hi for lo, hi in skip)
             and (args.no_levers or old.get(f, {}).get("stage") not in finished)}
     if args.only:

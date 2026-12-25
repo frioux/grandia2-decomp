@@ -52,6 +52,9 @@ def strings(addresses, binary):
 
 def rodata_skew(source):
     """Where, modulo 16, the config puts the file's .rodata."""
+    if source.parent == ROOT / "src/modules":
+        import modules
+        return modules.skew(source.stem)
     config = ROOT / f"config/{source.parent.name}.yaml"
     if source.parent.parent != ROOT / "src" or not config.exists():
         return 0

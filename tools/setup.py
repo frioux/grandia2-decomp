@@ -14,6 +14,9 @@ from pathlib import Path
 
 from binaries import BINARIES, MAIN_FILE_OFFSET, MAIN_LOAD_SIZE
 
+# the archive of the battle modules (tools/modules.py)
+MODULES = ("BTL/BIN.AFS", "f179ed682f83a50604ec929acfce957334b4848d")
+
 ROOT = Path(__file__).resolve().parent.parent
 DISC = ROOT / "disc"
 
@@ -22,15 +25,15 @@ def main():
     source = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 and sys.argv[1] else DISC
     files = {}
     bad = []
-    for b in BINARIES:
-        path = source / b.path
+    for name, sha1 in [*((b.path, b.sha1) for b in BINARIES), MODULES]:
+        path = source / name
         if not path.is_file():
             bad.append(f"{path}: missing")
             continue
         data = path.read_bytes()
-        if hashlib.sha1(data).hexdigest() != b.sha1:
+        if hashlib.sha1(data).hexdigest() != sha1:
             bad.append(f"{path}: not the USA release's file (SHA-1 differs)")
-        files[b.path] = data
+        files[name] = data
     if bad:
         sys.exit("\n".join(bad) + "\nPass the extracted disc with make setup DISC=<dir>.")
     if source.resolve() != DISC:

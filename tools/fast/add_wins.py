@@ -15,11 +15,15 @@ afterwards is the proof.
 
 import argparse
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import m2c_batch  # noqa: E402
+import modules  # noqa: E402
+from compile import compile_c  # noqa: E402
 from binaries import BY_NAME  # noqa: E402
 from decomp import ROOT, add, asm_functions  # noqa: E402
 
@@ -41,6 +45,38 @@ def parts(text):
     return marker, declarations, "\n".join(lines).strip() + "\n"
 
 
+def add_module_wins(directory):
+    """A module function is a file of its own, src/modules/<address>.c, that has
+    to be the disc's in every copy."""
+    disc = modules.Disc()
+    found = added = size = 0
+    failed = []
+    for path in sorted((ROOT / directory).glob("func_*.c")):
+        name = path.stem
+        target = ROOT / f"src/modules/{name[5:]}.c"
+        if target.exists():
+            continue
+        found += 1
+        with tempfile.TemporaryDirectory() as work:
+            source = Path(work) / target.name
+            source.write_text(path.read_text())
+            try:
+                compile_c(source, Path(work) / "a.o", skew=modules.skew(name[5:]), binary="modules")
+                why = modules.verify(disc, Path(work) / "a.o", name)
+            except (subprocess.CalledProcessError, SystemExit):
+                why = "does not compile"
+        if why:
+            failed.append(f"{name}: {why}")
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(path.read_text())
+        added += 1
+        size += disc.index["functions"][name[5:]]["size"]
+    print(f"modules: added {added} of {found} wins ({size} different bytes)")
+    for line in failed:
+        print(f"  {line}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("binary", choices=list(BY_NAME))
@@ -48,6 +84,9 @@ def main():
     ap.add_argument("--skip", action="append", default=[], help="not addresses FROM:TO, in hex")
     args = ap.parse_args()
     binary = args.binary
+    if binary == "modules":
+        add_module_wins(args.dir or f"build/sweep/wins/{binary}")
+        return
     b = BY_NAME[binary]
     functions = asm_functions(binary)
     wins = {p.stem: p.read_text() for p in (ROOT / (args.dir or f"build/sweep/wins/{binary}")).glob("*.c")}

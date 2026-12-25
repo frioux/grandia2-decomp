@@ -23,4 +23,8 @@ BINARIES = [
     Binary("ending", "BIN/ENDING.BIN", "d2647cec0d1db9c881b161fb682a5dfae0937dd8", 0x178000),
     Binary("copylogo", "BIN/COPYLOGO.BIN", "4256c4468294794b1b07ef1288532f79fa97b444", 0x108000),
 ]
-BY_NAME = {b.name: b for b in BINARIES}
+# The battle modules (tools/modules.py): not one file of the disc but 160, placed
+# apart in one image that the build makes. BINARIES, what `make check` rebuilds
+# whole, leaves it out.
+MODULES = Binary("modules", "../build/modules/modules.rom", "", 0x01000000)
+BY_NAME = {b.name: b for b in [*BINARIES, MODULES]}

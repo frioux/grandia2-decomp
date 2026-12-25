@@ -29,7 +29,7 @@ setup:
 # --- disassembly -------------------------------------------------------------
 
 split: $(SPLIT)
-$(SPLIT): $(BINARIES:%=config/%.yaml) $(wildcard src/*/*.c) $(wildcard config/symbol_addrs*.txt)
+$(SPLIT): $(BINARIES:%=config/%.yaml) $(wildcard src/*/*.c) $(wildcard config/symbol_addrs*.txt) tools/modules.py
 	$(RM) -r asm assets linker_scripts $(BUILD)/asm $(BUILD)/assets $(BUILD)/src
 	@mkdir -p $(BUILD)
 	@for b in $(BINARIES); do \
@@ -40,6 +40,7 @@ $(SPLIT): $(BINARIES:%=config/%.yaml) $(wildcard src/*/*.c) $(wildcard config/sy
 	@# splat labels a function that a table points to as a jump table target,
 	@# which leaves it without a symbol type
 	@sed -i 's/^jlabel func_/glabel func_/' asm/*/*.s
+	@python3 tools/modules.py split
 	@touch $@
 
 # --- build -------------------------------------------------------------------
@@ -86,8 +87,13 @@ $(BUILD)/main.rom: $(BUILD)/main.elf
 $(BUILD)/%.rom: $(BUILD)/%.elf
 	$(OBJCOPY) -O binary -j .$* $< $@
 
-verify: $(BINARIES:%=$(BUILD)/%.rom)
+# the battle modules: only the functions written in C are compiled; each is
+# set against every module that has a copy (tools/modules.py)
+MODULE_OBJS := $(patsubst src/%.c,$(BUILD)/src/%.o,$(wildcard src/modules/*.c))
+
+verify: $(BINARIES:%=$(BUILD)/%.rom) $(MODULE_OBJS)
 	@python3 tools/check.py
+	@python3 tools/modules.py check
 
 # --- reports -----------------------------------------------------------------
 

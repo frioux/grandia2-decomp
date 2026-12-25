@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from binaries import BINARIES  # noqa: E402
+import modules  # noqa: E402
 
 COUNTS = ("functions", "matched_functions", "code", "matched_code")
 
@@ -77,11 +78,19 @@ def main():
                      for b in BINARIES],
         "milestones": json.loads((ROOT / "config/milestones.json").read_text()),
     }
+    # the battle modules, kept apart from the seven files' totals: each
+    # different function once, and with every copy
+    if modules.INDEX.exists():
+        report["modules"] = modules.stats()
     (ROOT / "build").mkdir(exist_ok=True)
     (ROOT / "build/progress.json").write_text(json.dumps(report, indent=1) + "\n")
     for b in report["binaries"]:
         print(f"{b['name']:14} {b['matched_functions']:5} / {b['functions']:5} functions"
               f"  {b['matched_code']:8} / {b['code']:8} bytes")
+    if m := report.get("modules"):
+        print(f"{'BTL modules':14} {m['matched_functions']:5} / {m['functions']:5} functions"
+              f"  {m['matched_code']:8} / {m['code']:8} bytes (different; "
+              f"{m['all_matched_code']} / {m['all_code']} with copies)")
     for label, part in (("all code", report["binaries"]), ("game code", [b["game"] for b in report["binaries"]])):
         if code := sum(b["code"] for b in part):
             print(f"{label}: {100 * sum(b['matched_code'] for b in part) / code:.2f}% of bytes matched")

@@ -1,0 +1,13 @@
+#include "common.h"
+
+extern void func_0100F510(void *);
+extern void func_0100F620(f32 *, void *);
+
+void func_01010048(f32 fparg0) {
+    u8 sp[32];
+    *((f32 *) (sp + 0x10)) = fparg0;
+    func_0100F620(sp + 0x10, sp);
+    *((s32 *) (sp + 0x4)) = (*((s32 *) (sp + 0x4))) == 0;
+    func_0100F510(sp);
+    NO_TAIL_CALL();
+}
