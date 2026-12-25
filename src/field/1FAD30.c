@@ -1,5 +1,9 @@
 #include "common.h"
 
+extern s32 func_00208AE0(s32);
+extern u32 D_00239444;
+extern s32 D_0023A238;
+
 void func_001FAD30(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = *(f32 *)((u8 *)(arg0) + 4);
     *arg2 = *(f32 *)((u8 *)(arg0) + 8);
@@ -12,4 +16,9 @@ void func_001FAD50(void *arg0) {
 
 void func_001FAD60(void *arg0) {
     *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) & 0xFE);
+}
+
+void func_001FAD70(void) {
+    D_0023A238 = 0;
+    D_00239444 = func_00208AE0(0x228);
 }

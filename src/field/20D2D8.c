@@ -1,6 +1,13 @@
 #include "common.h"
 
 extern void *func_0020D248(s32);
+extern s32 func_002093F8(s32 *);
+extern s32 func_00209700();
+extern s32 func_00234188(s32, s32);
+extern s32 func_00234278(s32);
+extern s32 D_0023A160;
+extern s32 D_00248734;
+extern s32 D_0024873C;
 
 void func_0020D2D8(void) {
     void *temp_v0;
@@ -8,4 +15,16 @@ void func_0020D2D8(void) {
     temp_v0 = func_0020D248(9);
     (*(s32 (**)(s32))0x1008AC)((*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0x24))) + 0x64)));
     (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0x24))) + 0x64)) = 0;
+}
+
+void func_0020D320(void) {
+    s32 temp_v0;
+    void *temp_s0;
+    func_00234188(D_00248734, D_0024873C);
+    temp_s0 = *((void **) (((u8 *) func_0020D248(9)) + 0x24));
+    func_002093F8(&D_0023A160);
+    func_00209700();
+    temp_v0 = func_00234278(*((s32 *) (((u8 *) (*((void **) (((u8 *) temp_s0) + 0x3C)))) + 0x18)));
+    *((s32 *) (((u8 *) (*((void **) (((u8 *) temp_s0) + 0x3C)))) + 8)) = temp_v0;
+    *((s32 *) (((u8 *) temp_s0) + 0x64)) = temp_v0;
 }

@@ -1,0 +1,26 @@
+#include "common.h"
+
+extern void func_00217190(s32);
+extern u8 D_0023980C;
+extern s32 *D_00239ED4;
+
+void func_0020DE08(void) {
+        s32 temp_s0;
+        s32 var_s1;
+        s32 *new_var;
+        if (D_0023980C & 4) {
+                var_s1 = 0;
+                {
+                        while (var_s1 < (*D_00239ED4)) {
+                                new_var = &D_00239ED4[var_s1];
+                                temp_s0 = *((s32 *) (((u8 *) new_var) + 4));
+                                if (temp_s0 != 0) {
+                                        (*((s32 (**)(s32)) 0x100594))(0x40100000);
+                                        func_00217190(temp_s0);
+                                        (*((s32 (**)(s32)) 0x100594))(0x40100000);
+                                }
+                                var_s1 += 1;
+                        }
+                }
+        }
+}

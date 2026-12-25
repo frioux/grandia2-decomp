@@ -12,3 +12,9 @@ void func_001FABC0(void) {
         func_00233CB0(temp_v0);
     }
 }
+
+void func_001FAC10(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    *((f32 *) (((u8 *) arg0) + 0x28)) = fparg0;
+    *((f32 *) (((u8 *) arg0) + 0x2C)) = fparg1;
+    *((f32 *) (((u8 *) arg0) + 0x30)) = fparg2;
+}

@@ -3,6 +3,7 @@
 extern u8 D_00237238[];
 extern f32 D_00237228;
 extern f32 D_0023722C;
+extern s32 D_00246748;
 
 u8 *func_0019C260(void) {
     return D_00237238;
@@ -22,4 +23,8 @@ void func_0019C290(f32 value) {
 
 f32 func_0019C2A0(void) {
     return D_0023722C;
+}
+
+void func_0019C2B0(s32 arg0, s32 arg1) {
+    D_00246748 = arg1;
 }

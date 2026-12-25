@@ -1,0 +1,74 @@
+#include "common.h"
+
+extern void func_001F69B0(void *);
+extern void func_001F6B40(void *);
+extern void func_001F6CD0(void *);
+extern void func_001F70A0(void *);
+extern void func_001F7310(void *);
+extern u8 D_002397E9;
+extern void *D_002471C8;
+
+void func_001F7510(void) {
+    s8 temp_v1;
+    void *temp_v0;
+    void *var_s0;
+    void *var_s2;
+    var_s0 = D_002471C8;
+    var_s2 = 0;
+    if (var_s0 != 0) {
+        do {
+            temp_v1 = *((s8 *) (((u8 *) var_s0) + 2));
+            switch (temp_v1) {
+                case 1:
+                    func_001F6B40(var_s0);
+                    break;
+                case 2:
+                    if (D_002397E9 == 0) {
+                    func_001F6CD0(var_s0);
+                }
+                    break;
+                case 3:
+                    if (D_002397E9 == 0) {
+                    func_001F70A0(var_s0);
+                }
+                    break;
+                case 4:
+                    if (D_002397E9 == 0) {
+                    func_001F7310(var_s0);
+                }
+                    break;
+            }
+            if ((*((s8 *) (((u8 *) var_s0) + 4))) == 3) {
+                temp_v0 = *((void **) (((u8 *) var_s0) + 0x24));
+                if (var_s2 == 0) {
+                    D_002471C8 = temp_v0;
+                } else {
+                    *((void **) (((u8 *) var_s2) + 0x24)) = temp_v0;
+                }
+                func_001F69B0(var_s0);
+            } else {
+                var_s2 = var_s0;
+            }
+            var_s0 = *((void **) (((u8 *) var_s0) + 0x24));
+        }
+        while (var_s0 != 0);
+    }
+}
+
+void func_001F7658(void) {
+    void *temp_v0;
+    void *var_s0;
+    temp_v0 = D_002471C8;
+    if (temp_v0 != 0) {
+        var_s0 = *((void **) (((u8 *) temp_v0) + 0x24));
+        func_001F69B0(temp_v0);
+        D_002471C8 = 0;
+        if (var_s0 != 0) {
+            do {
+                func_001F69B0(var_s0);
+                var_s0 = *((void **) (((u8 *) var_s0) + 0x24));
+            }
+            while (var_s0 != 0);
+        }
+    }
+}

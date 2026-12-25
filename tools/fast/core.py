@@ -257,10 +257,8 @@ class Engine:
                 for key, text, names, g in jobs:
                     if finished.is_set():
                         break
-                    # an unknown name must fail here: once counted, the
-                    # reader waits for its result
                     for name in names:
-                        self.binary.target(name)
+                        self.binary.target(name)    # fail before a result is expected
                     keys[self.count] = key
                     state["submitted"] += len(names)
                     for _ in names:
@@ -305,7 +303,8 @@ def batch(binary, jobs, workers=None):
 def definitions(text):
     """Names of the functions a C file defines."""
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    found = re.findall(r"^(?!extern|static\s+(?:__)?inline)[A-Za-z][\w \t\*]*?\b(\w+)\([^;{)]*(?:\([^()]*\)[^;{)]*)*\)\s*\{", text, re.M)
+    # a static inline is not a function on the disc
+    found = re.findall(r"^(?!extern|static inline|static __inline__|inline)[A-Za-z][\w \t\*]*?\b(\w+)\([^;{)]*(?:\([^()]*\)[^;{)]*)*\)\s*\{", text, re.M)
     return [n for n in found if n not in ("if", "for", "while", "switch")]
 
 

@@ -411,6 +411,54 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
     free(mask); free(theirs);
 }
 
+/* gcc leaves the nop a float compare needs to its assembler, which ee-as does
+ * not add in front of a branch whose delay slot gcc has filled (compile.py
+ * does the same). Returns the text, rewritten in place; there is room because
+ * "#nop" and "nop" differ by one byte. */
+static void float_nops(char *text, size_t *len) {
+    for (char *c = text; (c = strstr(c, "\t#nop\n\t.set\tnoreorder\n")); c++) {
+        if (c == text || c[-1] != '\n') continue;
+        char *previous = c - 1;
+        while (previous > text && previous[-1] != '\n') previous--;
+        if (strncmp(previous, "\tc.", 3) || !memmem(previous, c - previous, ".s\t", 3)) continue;
+        memmove(c + 1, c + 2, text + *len - (c + 2) + 1);
+        (*len)--;
+    }
+}
+
+/* The original assembler leaves a branch after a double loaded from memory
+ * (li.d of a value with low bits set) with an empty delay slot; this one moves
+ * the load into it (compile.py does the same). Returns the new text. */
+static char *double_then_branch(char *text, size_t *len) {
+    if (!strstr(text, "\tli.d\t")) return text;
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        const char *after = next < end ? memchr(next, '\n', end - next) : NULL;
+        const char *comma;
+        union { double d; uint64_t u; } value;
+        if (after && !strncmp(line, "\tli.d\t$", 7) && !strncmp(next, "\tb\t", 3) &&
+            (comma = memchr(line, ',', next - line)) && (value.d = strtod(comma + 1, NULL), (uint32_t)value.u)) {
+            fputs("\t.set\tnoreorder\n", f);
+            fwrite(line, 1, after + 1 - line, f);
+            fputs("\tnop\n\t.set\treorder\n", f);
+            line = after + 1;
+            continue;
+        }
+        fwrite(line, 1, next - line, f);
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
 /* Jump tables are 16-aligned in the original files; in a piece of .rodata that
  * starts `skew` bytes past such a boundary they pad differently (compile.py
  * does the same). Returns 0 if there is nothing to change. */
@@ -460,45 +508,6 @@ static char *read_file(const char *path, size_t *len) {
     data[n] = 0;
     if (len) *len = n;
     return data;
-}
-
-static int write_file(const char *path, const char *data, size_t len) {
-    FILE *f = fopen(path, "wb");
-    if (!f) return 0;
-    int ok = fwrite(data, 1, len, f) == len;
-    return fclose(f) == 0 && ok;
-}
-
-/* The nops the original assembler added: hazard_nops() of tools/compile.py.
- * Frees `text`; returns the new text and its length. */
-static char *hazard_nops(char *text, size_t *len) {
-    /* at worst every line grows by the two nops */
-    char *out = xalloc(NULL, *len * 3 + 16), *at = out;
-    int compared = 0;
-    for (const char *line = text, *stop = text + *len; line < stop;) {
-        const char *end = memchr(line, '\n', stop - line);
-        end = end ? end + 1 : stop;
-        size_t n = end - line;
-        if (compared && !strncmp(line, "\t#nop\n", 6) && !strncmp(end, "\t.set\tnoreorder\n", 16)) {
-            at = stpcpy(at, "\tnop\n");
-        } else {
-            if (!strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) ||
-                !strncmp(line, "\trsqrt.s\t", 9))
-                at = stpcpy(at, "\tnop\n\tnop\n");
-            memcpy(at, line, n);
-            at += n;
-        }
-        compared = 0;
-        if (!strncmp(line, "\tc.", 3)) {
-            const char *dot = memchr(line + 3, '.', n - 3);
-            compared = dot && !strncmp(dot, ".s\t", 3);
-        }
-        line = end;
-    }
-    *at = 0;
-    *len = at - out;
-    free(text);
-    return out;
 }
 
 static int run(const char *path, char *const argv[], const char *errfile) {
@@ -576,8 +585,6 @@ static void process(struct job *j, int worker) {
     argv[n++] = "-I";
     argv[n++] = (char *)incdir;
     argv[n++] = "-O2";
-    /* the marker tools/compile.py reads */
-    if (strstr(j->src, "#pragma nosched\n")) argv[n++] = "-fno-schedule-insns";
     argv[n++] = "-o";
     argv[n++] = s;
     argv[n] = NULL;
@@ -591,8 +598,15 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
-    asmtext = hazard_nops(asmtext, &len);
-    if (!write_file(s, asmtext, len)) { fail(j, "no assembly"); free(asmtext); return; }
+    size_t before = len;
+    float_nops(asmtext, &len);
+    size_t between = len;
+    asmtext = double_then_branch(asmtext, &len);
+    if (len != before || len != between) {
+        FILE *fixed = fopen(s, "wb");
+        if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
+        fclose(fixed);
+    }
     uint64_t key = fnv(g, strlen(g), 14695981039346656037ULL);
     for (int i = 0; i < j->nfunc; i++) key = fnv(j->funcs[i], strlen(j->funcs[i]) + 1, key);
     for (char *line = asmtext; line < asmtext + len;) {

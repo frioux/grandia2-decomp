@@ -1,6 +1,10 @@
 #include "common.h"
 
 extern void func_00204550(void);
+extern void func_001A3E50(s32);
+extern s32 D_00237298;
+extern s8 D_002397E9;
+extern u16 D_002397EC;
 
 void func_00204B48(void) {
     func_00204550();
@@ -10,4 +14,12 @@ void func_00204B50(void) {
 }
 
 void func_00204B58(void) {
+}
+
+void func_00204B60(void) {
+    D_002397E9 = 1;
+    D_00237298 = 1;
+    D_002397EC = 0xE000;
+    (*((s32 (**)(s32, s32, s32, s32)) 0x100250))(0, 0, 0, 0);
+    func_001A3E50(1);
 }

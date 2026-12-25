@@ -41,3 +41,28 @@ your C loads it. Seen so far in `BATTLE.BIN`'s sound requests and tree walks.
 
 ## Yield
 
+FIELD.BIN outside 0x191000-0x199200: 435 matches from the sweep, 393 by levers
+and 42 by the permuter. A function can need several levers; "alone" counts those
+where one kind sufficed. No draft matched as written: the ones that did had been
+taken already.
+
+| Lever | Wins using it | Alone |
+| --- | --- | --- |
+| swap neighbouring statements | 145 | 131 |
+| one more (or one fewer) argument to a call | about 90 | about 85 |
+| constant address as a variable | 55 | 47 |
+| inline a temporary | 41 | 34 |
+| byte offsets on typed pointers | 20 | 12 |
+| add the unused leading parameters | 13 | 10 |
+| return the value of the call at the end | 13 | 12 |
+| add a temporary | 12 | 7 |
+| move a statement further than one place | about 9 | 2 |
+| global as an array | 10 | 3 |
+| `extern` signedness or width, parameter or local type | about 17 | about 9 |
+
+Permuter: 663k-1.5M candidates a round, 1070-1575/s over 8 processes at load
+22-38. Its matches mostly came within seconds, hence the short budgets in
+`sweep.py`.
+
+Spend hand time on what m2c gets wrong (arguments, addresses, offsets,
+parameters) and on statement order first.

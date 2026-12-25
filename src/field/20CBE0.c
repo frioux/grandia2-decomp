@@ -1,0 +1,33 @@
+#include "common.h"
+
+extern void func_002093F8(s32 *);
+extern void func_002094E0(s32, s32);
+extern void func_0020B7A8(s8);
+extern void *func_0020D248(s8);
+extern s32 D_00239F20;
+extern s8 D_248580;
+
+void func_0020CBE0(void) {
+    s32 *var_s1;
+    s32 *var_s2;
+    s8 temp_s0;
+    var_s1 = &D_248580;
+    var_s2 = &D_00239F20;
+    do {
+        if (((*((s8 *) (((u8 *) var_s1) + 1))) != 0) && ((*((s8 *) (((u8 *) var_s1) + 3))) == 0)) {
+            temp_s0 = *((s8 *) (((u8 *) var_s1) + 0));
+            (*((s32 (**)(s32)) 0x1008AC))(*((s32 *) (((u8 *) (*((void **) (((u8 *) func_0020D248(temp_s0)) + 0x24)))) + 0x64)));
+            *((s32 *) (((u8 *) var_s1) + 8)) = (s32) (*((s32 *) (((u8 *) var_s1) + 4)));
+            *((s32 *) (((u8 *) var_s1) + 0x14)) = (s32) (*((s32 *) (((u8 *) var_s1) + 0x10)));
+            *((s8 *) (((u8 *) var_s1) + 1)) = 0;
+            *((s8 *) (((u8 *) var_s1) + 0)) = 0;
+            *((s8 *) (((u8 *) var_s1) + 3)) = 0;
+            func_002093F8(var_s2);
+            func_0020B7A8(temp_s0);
+            func_002094E0(*((s32 *) (((u8 *) var_s1) + 0x10)), *((s32 *) (((u8 *) var_s1) + 0x18)));
+        }
+        var_s1 += 7;
+        var_s2 += 18;
+    }
+    while (((s32) var_s1) < ((s32) ((&D_248580) + 0x8C)));
+}
