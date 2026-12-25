@@ -189,3 +189,5 @@ DrawQuadTexture = 0x001BE688; // scales a quad, then the slot after njSetQuadTex
 SplitDigits = 0x001BE708; // a number into four decimal digits, returns the number of leading zeroes
 gScreenScale = 0x00240F98;
 gScreenScaleIndex = 0x002378C4;
+func_001C3388 = 0x001C3388; // type:func size:0x310
+func_001C3698 = 0x001C3698; // type:func size:0x2E8

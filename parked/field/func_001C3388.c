@@ -1,0 +1,127 @@
+#include "common.h"
+#include "field_draw.h"
+
+extern MovingWindow *D_0023848C;
+extern MenuWindow D_00242628[];
+
+/* finishes the windows' last slide, then starts one of the screen's slides */
+void func_001C3388(u32 preset) {
+    MovingWindow *panel = D_0023848C;
+    f32 new_var;
+    s32 i;
+
+    for (i = 0; i < 6; i++, panel++) {
+        while (panel->frames != 0) {
+            panel->window.x += panel->dx;
+            panel->window.y += panel->dy;
+            panel->frames--;
+        }
+    }
+    panel = D_0023848C;
+    switch (preset) {
+    case 0:
+        for (i = 0; i < 6; i++, panel++) {
+            s32 height = D_00242628[i].height;
+
+            panel->window.width = D_00242628[i].width;
+            new_var = D_00242628[i].y;
+            panel->window.height = height;
+            panel->window.x = D_00242628[i].x;
+            panel->window.y = new_var;
+            panel->window.unk0 = 3;
+            panel->window.alpha = 1.0f;
+            if (i == 5) {
+                panel->window.pri = -33.0f;
+            } else {
+                panel->window.pri = -32.0f;
+            }
+            panel->dx = 0.0f;
+            panel->dy = 0.0f;
+            panel->frames = 0;
+        }
+        break;
+    case 16:
+        for (i = 0; i < 3; i++, panel++) {
+            panel->frames = 8;
+            if (i == 0) {
+                panel->dx = 15.0f;
+            } else if (i == 1) {
+                panel->dx = -15.0f;
+            } else {
+                panel->dx = 0.0f;
+            }
+            if (i == 2) {
+                panel->dy = -15.0f;
+            } else {
+                panel->dy = 0.0f;
+            }
+        }
+        break;
+    case 17:
+        for (i = 0; i < 3; i++, panel++) {
+            panel->frames = 8;
+            if (i == 0) {
+                panel->dx = -15.0f;
+            } else if (i == 1) {
+                panel->dx = 15.0f;
+            } else {
+                panel->dx = 0.0f;
+            }
+            if (i == 2) {
+                panel->dy = 15.0f;
+            } else {
+                panel->dy = 0.0f;
+            }
+        }
+        break;
+    case 32:
+        panel += 3;
+        panel->dx = 15.0f;
+        panel->dy = 0.0f;
+        panel->frames = 8;
+        break;
+    case 33:
+        panel += 3;
+        panel->dx = -15.0f;
+        panel->dy = 0.0f;
+        panel->frames = 8;
+        break;
+    case 48:
+        for (i = 0; i < 6; i++, panel++) {
+            panel->frames = 8;
+            panel->dx = 0.0f;
+            if (i < 2) {
+                panel->dy = -32.0f;
+            } else {
+                panel->dy = -24.0f;
+            }
+        }
+        break;
+    case 49:
+        for (i = 0; i < 6; i++, panel++) {
+            panel->frames = 8;
+            panel->dx = 0.0f;
+            if (i < 2) {
+                panel->dy = 32.0f;
+            } else {
+                panel->dy = 24.0f;
+            }
+        }
+        break;
+    case 50:
+        for (i = 0; i < 6; i++, panel++) {
+            panel->frames = 8;
+            if (i == 3) {
+                panel->dx = -15.0f;
+            } else {
+                panel->dx = 0.0f;
+            }
+            if (i < 2) {
+                panel->dy = 32.0f;
+            } else {
+                panel->dy = 24.0f;
+            }
+        }
+        break;
+    }
+}
