@@ -439,6 +439,11 @@ class Decompiler:
         if not (y.kind == "bin" and y.a[0] in ("*", "<<") and y.a[2].kind == "k" and "noarray" not in self.style
                 and x.seq and y.seq and y.seq < x.seq and offset >= 0):
             return None
+        if x.kind == "bin" and x.a[0] == "+" and x.a[2].kind == "k" and "nofield" not in self.style:
+            x, more = x.a[1], signed(x.a[2].a[0] & 0xFFFFFFFF)     # an array inside *x
+            offset += more
+            if offset < 0:
+                return None
         size = y.a[2].a[0] if y.a[0] == "*" else 1 << y.a[2].a[0]
         element = f"struct {{ u8 b[{number(size)}]; }}"
         if offset:
@@ -575,10 +580,10 @@ class Decompiler:
         if op in ("sdr", "swr"):
             state.fresh.pop(ops[0], None)
             return
-        if self.copies and i in self.copies.get("tail", ()):
+        if self.copies and op == "sw" and self.copy_tail(state, ops):
             return
-        if self.copies and self.copy_tail(state, i):
-            return
+        if self.copies and op == "lw" and self.f.ins[i + 1][1] == "sw" and self.f.ins[i + 1][2][0] == ops[0]:
+            return state.write(ops[0], self.load(state, ops[1], "s32"))
         if self.copies and op not in ("ldl", "ldr", "lwl", "lwr", "nop"):
             self.finish_copy(state, out)
         if op == "nop":
@@ -825,26 +830,21 @@ class Decompiler:
             c["dst"] = (c["dst"][0], low)
             c["src"] = (c["src"][0], min(c["src"][1], src_offset))
 
-    def copy_tail(self, state, i):
+    def copy_tail(self, state, ops):
         """A struct whose size is not a multiple of 8 ends in an aligned load
-        and store after the unaligned ones; take them into the copy."""
-        _, op, ops = self.f.ins[i]
-        if op != "lw" or i + 1 >= len(self.f.ins):
+        and store around the unaligned ones; take them into the copy."""
+        value, c = state.reg.get(ops[0]), self.copies
+        if value is None or value.kind not in ("load", "var"):
             return False
-        _, after, stored = self.f.ins[i + 1]
-        if after != "sw" or stored[0] != ops[0]:
-            return False
-        c = self.copies
-        for side, operand in (("src", ops[1]), ("dst", stored[1])):
-            base, offset = self.address(state, operand)
-            if base.kind == "fp":
-                base, offset = E("fp", 0), base.a[0] + offset
-            start = c[side]
-            if base.kind != start[0].kind or base.kind != "fp" and base.a != start[0].a \
-                    or offset != start[1] + c["size"]:
+        src = (E("fp", 0), value.a[0]) if value.kind == "var" else value.a
+        base, offset = self.address(state, ops[1])
+        if base.kind == "fp":
+            base, offset = E("fp", 0), base.a[0] + offset
+        for (found, at), (start, first) in ((src, c["src"]), ((base, offset), c["dst"])):
+            if found.kind != start.kind or found.kind != "fp" and found.a != start.a or at != first + c["size"]:
                 return False
+        state.fresh.pop(ops[0], None)
         c["size"] += 4
-        c["tail"] = c.get("tail", ()) + (i + 1,)
         return True
 
     # --- calls and branches -------------------------------------------------------
@@ -1090,7 +1090,7 @@ class Decompiler:
         self.flush(state, out)
         if found := self.compare_chain(i, state):
             return self.cases(found, end, out, ctx)
-        if "nograph" not in self.style and (found := self.graph(i, jump, goal, nxt, end)):
+        if "nograph" not in self.style and (found := self.graph(i, jump, goal, nxt, end, state)):
             return self.then(*found, end, out, ctx)
         # if (a || b): every test that holds goes to the body, past a jump around it
         any_of, at = [jump], nxt
@@ -1139,7 +1139,7 @@ class Decompiler:
             break
         return self.then(self.negate(jump), nxt, goal, end, out, ctx)
 
-    def graph(self, i, jump, goal, nxt, end):
+    def graph(self, i, jump, goal, nxt, end, state):
         """Any mix of && and ||: the tests that follow one another, each with
         where it goes when it holds and when not, merged pair by pair while one
         is the only way into the next. Returns then()'s arguments."""
@@ -1153,8 +1153,9 @@ class Decompiler:
         nodes = {i: [jump, goal, jumps_on(nxt)]}
         after = {i: skip(nxt) if jumps_on(nxt) != nxt else nxt}
         p = after[i]
+        probe = state       # a later test may go on from an earlier one's registers
         while p < end:
-            found = self.condition_only(p, end, State())
+            found = self.condition_only(p, end, probe)
             if not found:
                 break
             j, probe = found
@@ -1721,7 +1722,7 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",), ("blockptr",)]
+STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",), ("blockptr",), ("nofield",)]
 
 
 class Source:
