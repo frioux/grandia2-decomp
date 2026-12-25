@@ -13,3 +13,9 @@ void func_0022EFE8(void *arg0, void *arg1) {
     *(f32 *)((u8 *)(arg0) + 0x10) = (f32) *(f32 *)((u8 *)(arg1) + 4);
     *(f32 *)((u8 *)(arg0) + 0x14) = (f32) *(f32 *)((u8 *)(arg1) + 8);
 }
+
+void func_0022F008(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    *((f32 *) (((u8 *) arg0) + 0xC)) = fparg0;
+    *((f32 *) (((u8 *) arg0) + 0x10)) = fparg1;
+    *((f32 *) (((u8 *) arg0) + 0x14)) = fparg2;
+}
