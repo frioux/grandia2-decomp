@@ -516,7 +516,13 @@ class Decompiler:
             self.slot(src[0].a[0] + src[1], "s32", True)
             self.addressed.add(src[0].a[0] + src[1])
             s = f"ADDR{src[0].a[0] + src[1]}_"
-        self.statement(state, out, f"*({kind} *){d} = *({kind} *){s};")
+        sides = []
+        for (base, offset), pointer in ((dst, d), (src, s)):
+            if offset > 0 and base.kind != "fp" and "blockptr" not in self.style:
+                sides.append(f"M({kind}, {self.text(base)}, {number(offset)})")
+            else:
+                sides.append(f"*({kind} *){pointer}")
+        self.statement(state, out, f"{sides[0]} = {sides[1]};")
 
     def store(self, state, out, op, ops):
         t = STORES[op]
@@ -568,6 +574,10 @@ class Decompiler:
             return self.copy_store(state, out, op, ops)
         if op in ("sdr", "swr"):
             state.fresh.pop(ops[0], None)
+            return
+        if self.copies and i in self.copies.get("tail", ()):
+            return
+        if self.copies and self.copy_tail(state, i):
             return
         if self.copies and op not in ("ldl", "ldr", "lwl", "lwr", "nop"):
             self.finish_copy(state, out)
@@ -814,6 +824,28 @@ class Decompiler:
             c["size"] = max(c["dst"][1] + c["size"], offset + size) - low
             c["dst"] = (c["dst"][0], low)
             c["src"] = (c["src"][0], min(c["src"][1], src_offset))
+
+    def copy_tail(self, state, i):
+        """A struct whose size is not a multiple of 8 ends in an aligned load
+        and store after the unaligned ones; take them into the copy."""
+        _, op, ops = self.f.ins[i]
+        if op != "lw" or i + 1 >= len(self.f.ins):
+            return False
+        _, after, stored = self.f.ins[i + 1]
+        if after != "sw" or stored[0] != ops[0]:
+            return False
+        c = self.copies
+        for side, operand in (("src", ops[1]), ("dst", stored[1])):
+            base, offset = self.address(state, operand)
+            if base.kind == "fp":
+                base, offset = E("fp", 0), base.a[0] + offset
+            start = c[side]
+            if base.kind != start[0].kind or base.kind != "fp" and base.a != start[0].a \
+                    or offset != start[1] + c["size"]:
+                return False
+        c["size"] += 4
+        c["tail"] = c.get("tail", ()) + (i + 1,)
+        return True
 
     # --- calls and branches -------------------------------------------------------
 
@@ -1689,7 +1721,7 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",)]
+STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",), ("blockptr",)]
 
 
 class Source:
