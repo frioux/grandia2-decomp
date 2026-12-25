@@ -14,7 +14,8 @@ typedef struct {
 } ThreadParam;
 extern volatile s32 D_0040FF60, D_0040FF64, D_0040FF68;
 extern s32 D_00420170;
-extern volatile s32 D_002E70D4, D_002E70C8;
+extern s32 D_002E70D4;
+extern volatile s32 D_002E70C8;
 extern u8 D_004202C0[];
 extern u8 D_004096F0[];
 extern void func_0025FF98(void), func_0025FA38(void);
@@ -56,4 +57,3 @@ void func_00260238(void) {
     func_002A4740(2, D_0025FB68, 0);
     func_002A5550(2);
 }
-
