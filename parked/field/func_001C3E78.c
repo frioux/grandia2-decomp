@@ -1,3 +1,4 @@
+/* Score about 1700 by the scorer, same size and nearly the same code: the order of the prologue and sprite set-up stores. */
 #include "common.h"
 #include "field_draw.h"
 

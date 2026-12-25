@@ -1,3 +1,4 @@
+/* Score 170: same size; the two screen positions use other registers and the run counter another temporary. */
 #include "common.h"
 #include "field_draw.h"
 
