@@ -3,44 +3,44 @@
   {
    "name": "SLUS_201.94",
    "functions": 2349,
-   "matched_functions": 704,
+   "matched_functions": 885,
    "code": 370896,
-   "matched_code": 6640
+   "matched_code": 16052
   },
   {
    "name": "FIELD.BIN",
    "functions": 3470,
-   "matched_functions": 144,
+   "matched_functions": 844,
    "code": 772700,
-   "matched_code": 1420
+   "matched_code": 26948
   },
   {
    "name": "BATTLE.BIN",
    "functions": 677,
-   "matched_functions": 25,
+   "matched_functions": 50,
    "code": 364152,
-   "matched_code": 368
+   "matched_code": 1740
   },
   {
    "name": "GR2TITLE.BIN",
    "functions": 289,
-   "matched_functions": 44,
+   "matched_functions": 59,
    "code": 63436,
-   "matched_code": 1276
+   "matched_code": 1908
   },
   {
    "name": "GR2MOVIE.BIN",
    "functions": 48,
-   "matched_functions": 1,
+   "matched_functions": 2,
    "code": 12764,
-   "matched_code": 8
+   "matched_code": 28
   },
   {
    "name": "ENDING.BIN",
    "functions": 183,
-   "matched_functions": 18,
+   "matched_functions": 30,
    "code": 30836,
-   "matched_code": 284
+   "matched_code": 760
   },
   {
    "name": "COPYLOGO.BIN",
