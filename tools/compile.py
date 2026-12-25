@@ -25,6 +25,9 @@ def compile_c(source, out):
     asm = Path(out).with_suffix(".s")
     asm.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([CC, "-O2", g, "-Wall", "-I", ROOT / "include", "-S", source, "-o", asm], check=True)
+    # gcc leaves the nop a float compare needs to its assembler, which this one
+    # does not add in front of a branch whose delay slot gcc has filled
+    asm.write_text(re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", asm.read_text()))
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
     # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.
     # Functions are only 8-aligned, so a file can start on such an address.
