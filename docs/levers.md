@@ -19,3 +19,24 @@ tries all of them; this is what to try by hand, and in which order.
 
 ## Yield
 
+FIELD.BIN, two full sweeps of the m2c drafts (281 functions matched by levers;
+a function can need several, "alone" counts those where one kind sufficed).
+No draft matched as written: the ones that did had been taken already.
+
+| Lever | Wins using it | Alone |
+| --- | --- | --- |
+| swap neighbouring statements | 144 | 131 |
+| constant address as a variable | 44 | 40 |
+| inline a temporary | 35 | 34 |
+| byte offsets on typed pointers | 16 | 10 |
+| return the value of the call at the end | 13 | 12 |
+| add the unused leading parameters | 12 | 10 |
+| add a temporary | 10 | 7 |
+| global as an array | 10 | 3 |
+| `extern` signedness or width | 9 | 7 |
+| parameter or local type | 6 | 2 |
+| other (operand order, early return, …) | 6 | 2 |
+
+Spend hand time on
+statement order and on what m2c got wrong (addresses, offsets, parameters)
+first.

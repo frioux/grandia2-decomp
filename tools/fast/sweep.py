@@ -116,8 +116,9 @@ def lever_job(job):
 
 
 def permute_budget(score):
-    """Seconds of one process: the closer, the longer."""
-    return 60 if score <= 60 else 40 if score <= 200 else 20 if score <= 450 else 10
+    """Seconds of one process: the closer, the longer. Measured: most of what
+    the permuter closes, it closes within a few seconds."""
+    return 20 if score <= 60 else 12 if score <= 200 else 8
 
 
 def main():
@@ -126,7 +127,7 @@ def main():
     ap.add_argument("--minutes", type=float, default=30)
     ap.add_argument("-j", type=int)
     ap.add_argument("--max-instructions", type=int, default=150)
-    ap.add_argument("--permute-max-score", type=int, default=450)
+    ap.add_argument("--permute-max-score", type=int, default=700)
     ap.add_argument("--no-permute", action="store_true")
     ap.add_argument("--no-levers", action="store_true")
     ap.add_argument("--budget", type=float, default=1.0, help="multiply the permuter's time per function")
@@ -190,13 +191,15 @@ def main():
     # nearest first; drafts that don't compile last (a lever can fix that)
     queue = sorted((f for f, (s, _) in best.items() if 0 < s <= LEVER_MAX_SCORE or s >= core.FAILED),
                    key=lambda f: (best[f][0], todo[f]["size"]))
+    # leave the permuter its share of the time
+    lever_deadline = deadline if args.no_permute else time.time() + 0.6 * (deadline - time.time())
     near = {}           # func -> lever outcome, for the permuter
     t0, compiles = time.time(), 0
     tmp = core.tmp_root()
     workdir = tempfile.mkdtemp(prefix="g2sweep-", dir=tmp)
     try:
         with multiprocessing.Pool(jobs, init_worker, (args.binary, workdir)) as pool:
-            for func, out in pool.imap(lever_job, [(f, best[f][1], deadline) for f in queue]):
+            for func, out in pool.imap(lever_job, [(f, best[f][1], lever_deadline) for f in queue]):
                 if out is None:
                     continue
                 compiles += out["tried"]
@@ -238,7 +241,7 @@ def main():
         def one(func):
             out = near[func]
             budget = min(args.budget * permute_budget(out["score"]), deadline - time.time())
-            if budget < 8:
+            if budget < 4:
                 return func, None
             try:
                 directory = permute.setup(binary, func, OUT / f"near/{args.binary}/{func}.c")

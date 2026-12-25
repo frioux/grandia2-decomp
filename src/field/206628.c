@@ -11,6 +11,7 @@ typedef struct {
 } Color;
 
 extern s32 D_002395C4;
+extern s32 func_00204360();
 
 s32 func_00206628(s32 arg0, s32 x, s32 y) {
     Color to;
@@ -29,4 +30,10 @@ s32 func_00206628(s32 arg0, s32 x, s32 y) {
         return -1;
     }
     return D_002395C4 = 2;
+}
+
+s32 func_002066E8(void) {
+    volatile unsigned int new_var;
+    ;
+    return (long long) (func_00204360() + 0x14);
 }
