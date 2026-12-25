@@ -83,7 +83,8 @@ the two copies instead of reading.
 The block starts with a header of counts and offsets from its start, one pair
 per subsystem (`MapHeader` in `include/field_map.h`). Word 1 is a version
 (`gFieldMapVersion`); some sections are only used from version 0x38F. Words
-0xF0 to 0x100 are the unpacked sizes of entries 1, 3, 2, 4 and 5.
+0xF0 to 0x100 are passed along with entries 1, 3, 2, 4 and 5 as their sizes
+(inferred from that use).
 
 `FieldMapSetup` hands each section to its subsystem, in this order of offsets:
 0x1C, 0x0C, 0x3C, 0x44, 0x4C, 0x74, 0x2C, 0x34, 0x24, 0x64 and 0x5C, 0x6C,
