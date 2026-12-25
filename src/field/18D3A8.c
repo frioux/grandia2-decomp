@@ -13,10 +13,10 @@ extern u8 *D_00246720;     /* the command being edited */
 extern u8 D_246650[];      /* lines changed */
 extern char D_0023F390[];
 extern u8 *func_0018D9D8(s16);
-extern void func_0018E5B8(u8 *);
+extern void CamScriptArgKinds(u8 *);
 
 /* moves through the command list and opens a command's arguments */
-void func_0018D3A8(void) {
+void CamScriptList(void) {
     s32 i;
     s32 editable;
 
@@ -42,7 +42,7 @@ void func_0018D3A8(void) {
         } else if (gFieldPad->pressed & 0x80) {
             D_00236C52 = D_00236C4E + D_00236C50;
             D_00246720 = func_0018D9D8(D_00236C52);
-            func_0018E5B8(D_00246720);
+            CamScriptArgKinds(D_00246720);
             if (D_00236C56 > 0) {
                 editable = 0;
                 for (i = 0; i < 8; i++) {

@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern void func_0018E3D0(char *, s32, s32);
+extern void CamScriptFormatArg(char *, s32, s32);
 
 void func_0018E340(s32 arg0, s32 arg1, s32 arg2) {
     char sp[16];
-    func_0018E3D0(sp, arg1, arg2);
+    CamScriptFormatArg(sp, arg1, arg2);
     (*((s32 (**)(s32, s32 *)) 0x1019A8))(arg0, sp);
     if (arg2 & 2) {
         if (arg2) {
@@ -23,7 +23,7 @@ void func_0018E340(s32 arg0, s32 arg1, s32 arg2) {
 
 /* a command argument as text: the symbolic values by name, numbers as integer
  * or float */
-void func_0018E3D0(char *buffer, s32 value, s32 kind) {
+void CamScriptFormatArg(char *buffer, s32 value, s32 kind) {
     char unused[0x40]; /* the frame holds 64 more bytes than is used */
     union {
         s32 i;

@@ -7,7 +7,7 @@ extern void MsgClose(void);
 extern void func_00184998(void);
 extern void func_00184C40(s32);
 
-s32 func_001840E8(void) {
+s32 DebugScenarioPage(void) {
     (*(s32 (**)(s32, char *))0x100810)(0x20002, STR_0023DB00);
     switch (gDebugScenarioPage) {
     case 0:

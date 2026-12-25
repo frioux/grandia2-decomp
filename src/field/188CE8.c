@@ -23,7 +23,7 @@ extern f32 func_00212FA8(void);
 extern void func_00213000(f32);
 extern f32 func_00213010(void);
 
-void func_00188D10(void) {
+void DebugPeripheralPage(void) {
     f32 value;
 
     if (gFieldPad->held & 0x200) {

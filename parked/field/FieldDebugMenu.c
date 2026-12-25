@@ -24,45 +24,45 @@ extern DebugPad *func_00206718(s32);
 extern s32 func_00207758(void);
 extern void DebugErrorPage(void);
 extern void DebugMem2Page(void);
-extern void func_00178040(void);
-extern void func_00178338(void);
-extern void func_00179DF8(void);
-extern void func_0017B0D8(void);
-extern void func_0017B878(void);
-extern void func_0017BA88(void);
-extern void func_0017C798(void);
-extern void func_0017CC48(void);
-extern void func_0017D0D0(void);
-extern void func_0017DD68(void);
-extern void func_0017E730(void);
-extern void func_0017ED68(void);
-extern void func_00180AE0(void);
-extern void func_001816D0(void);
-extern void func_001823E8(void);
-extern void func_00183580(void);
-extern void func_001839D8(void);
-extern void func_00183DA0(void);
-extern void func_00185B40(void);
-extern void func_00186528(void);
-extern void func_00186658(void);
-extern void func_00188D10(void);
-extern void func_0018A758(void);
-extern void func_0018B240(void);
-extern void func_0018B6D0(void);
-extern void func_0018BDA8(void);
-extern void func_0018C420(void);
-extern void func_0018C890(void);
-extern void func_0018CE18(void);
-extern void func_0018E9D0(void);
-extern void func_0018EDE8(void);
-extern void func_0018F580(void);
-extern void func_0018FB70(void);
-extern void func_001901C0(void);
-extern void func_00190D80(void);
+extern void DebugTestModePage(void);
+extern void DebugLightTestPage(void);
+extern void DebugCameraPage(void);
+extern void DebugPerformancePage(void);
+extern void DebugProgramCallPage(void);
+extern void DebugMapJumpPage(void);
+extern void DebugDispPage(void);
+extern void DebugDiscStatusPage(void);
+extern void DebugEffectPage(void);
+extern void DebugPartyPage(void);
+extern void DebugNindowsPage(void);
+extern void DebugLightPage(void);
+extern void DebugSoundPage(void);
+extern void DebugDisplayModePage(void);
+extern void DebugObjectPage(void);
+extern void DebugHtaPage(void);
+extern void DebugMemoryPage(void);
+extern void DebugFileModePage(void);
+extern void DebugMotionPage(void);
+extern void DebugSoMgrPage(void);
+extern void DebugWindowPage(void);
+extern void DebugPeripheralPage(void);
+extern void DebugOccPage(void);
+extern void DebugOccsPage(void);
+extern void DebugBorderPage(void);
+extern void DebugCharacterPage(void);
+extern void DebugTexturePage(void);
+extern void DebugBgPage(void);
+extern void DebugCameraScriptPage(void);
+extern void DebugEncountEffectPage(void);
+extern void DebugCharacterMovePage(void);
+extern void DebugRainPage(void);
+extern void DebugFlarePage(void);
+extern void DebugParticlePage(void);
+extern void DebugIconPage(void);
 extern s32 DebugTopMenu(void);
 extern s32 DebugMenu1(void);
 extern s32 DebugMenu2(void);
-extern s32 func_001840E8(void);
+extern s32 DebugScenarioPage(void);
 
 /* The debug menu, run by the main loop before the field itself. Pad port 2
  * works the menu: every page reads gFieldPad, which points at it meanwhile. */
@@ -114,121 +114,121 @@ void FieldDebugMenu(void) {
             gDebugResult = DebugMenu1();
             break;
         case 0x101:
-            func_00179DF8();
+            DebugCameraPage();
             break;
         case 0x102:
-            func_0017ED68();
+            DebugLightPage();
             break;
         case 0x103:
-            func_0017B0D8();
+            DebugPerformancePage();
             break;
         case 0x104:
-            func_0017B878();
+            DebugProgramCallPage();
             break;
         case 0x105:
-            func_0017BA88();
+            DebugMapJumpPage();
             break;
         case 0x106:
-            func_0017C798();
+            DebugDispPage();
             break;
         case 0x107:
-            func_0017DD68();
+            DebugPartyPage();
             break;
         case 0x108:
-            func_001823E8();
+            DebugObjectPage();
             break;
         case 0x109:
-            func_0017D0D0();
+            DebugEffectPage();
             break;
         case 0x10A:
-            func_00185B40();
+            DebugMotionPage();
             break;
         case 0x10B:
-            func_0018B6D0();
+            DebugBorderPage();
             break;
         case 0x10C:
-            func_0018BDA8();
+            DebugCharacterPage();
             break;
         case 0x10D:
-            func_0018C890();
+            DebugBgPage();
             break;
         case 0x10E:
-            func_001901C0();
+            DebugParticlePage();
             break;
         case 0x10F:
-            func_00190D80();
+            DebugIconPage();
             break;
         case 0x110:
-            func_00186528();
+            DebugSoMgrPage();
             break;
         case 0x200:
             gDebugResult = DebugMenu2();
             break;
         case 0x201:
-            func_00180AE0();
+            DebugSoundPage();
             break;
         case 0x202:
-            func_001839D8();
+            DebugMemoryPage();
             break;
         case 0x203:
-            func_001816D0();
+            DebugDisplayModePage();
             break;
         case 0x204:
-            func_00183DA0();
+            DebugFileModePage();
             break;
         case 0x205:
-            func_00183580();
+            DebugHtaPage();
             break;
         case 0x206:
-            func_0017CC48();
+            DebugDiscStatusPage();
             break;
         case 0x207:
-            func_00188D10();
+            DebugPeripheralPage();
             break;
         case 0x208:
-            func_0018A758();
+            DebugOccPage();
             break;
         case 0x209:
             DebugErrorPage();
             break;
         case 0x20A:
-            func_0018C420();
+            DebugTexturePage();
             break;
         case 0x20B:
-            func_0018CE18();
+            DebugCameraScriptPage();
             break;
         case 0x20C:
-            func_0018E9D0();
+            DebugEncountEffectPage();
             break;
         case 0x20D:
-            func_00186658();
+            DebugWindowPage();
             break;
         case 0x20E:
-            func_0018EDE8();
+            DebugCharacterMovePage();
             break;
         case 0x20F:
-            func_0018F580();
+            DebugRainPage();
             break;
         case 0x210:
-            func_0018B240();
+            DebugOccsPage();
             break;
         case 0x211:
             DebugMem2Page();
             break;
         case 0x212:
-            func_0018FB70();
+            DebugFlarePage();
             break;
         case 0x300:
         case 0x301:
             break;
         case 0x400:
-            func_00178040();
+            DebugTestModePage();
             break;
         case 0x500:
-            func_00178338();
+            DebugLightTestPage();
             break;
         case 0x600:
-            func_0017E730();
+            DebugNindowsPage();
             break;
         case 0x700:
         case 0x701:
@@ -237,7 +237,7 @@ void FieldDebugMenu(void) {
         case 0x704:
         case 0x705:
         case 0x706:
-            gDebugResult = func_001840E8();
+            gDebugResult = DebugScenarioPage();
             break;
         default:
             gDebugPage = 0;

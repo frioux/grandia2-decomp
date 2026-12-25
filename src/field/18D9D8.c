@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_0018E178(s32);
+extern s32 CamScriptNextCommand(s32);
 extern s32 D_00236C48;
 extern s16 D_00236C4C;
 
@@ -16,7 +16,7 @@ s32 func_0018D9D8(s32 arg0) {
 loop_3:
     if (var_v0 != 0) {
         var_s0 += 1;
-        var_v0 = func_0018E178(var_v0);
+        var_v0 = CamScriptNextCommand(var_v0);
         if (var_s0 != arg0) {
             goto loop_3;
         }
@@ -33,7 +33,7 @@ void func_0018DA38(void) {
         var_a0 = D_00236C48;
         do {
             var_s0 += 1;
-            temp_v0 = (var_a0 = func_0018E178(var_a0));
+            temp_v0 = (var_a0 = CamScriptNextCommand(var_a0));
         }
         while (temp_v0 != 0);
     }

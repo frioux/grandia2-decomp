@@ -68,7 +68,7 @@ extern s32 D_00236CB0;
 extern s32 D_00236CB4;
 extern Icon *func_001F3BD0(s16);
 
-void func_00190D80(void) {
+void DebugIconPage(void) {
     Icon *icon;
 
     if (gFieldPad->held & 0x200) {

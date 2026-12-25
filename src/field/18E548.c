@@ -30,7 +30,7 @@ s32 func_0018E580(void) {
 
 s32 func_0018E998(s32 value, s32 kind);
 
-void func_0018E5B8(Command *command) {
+void CamScriptArgKinds(Command *command) {
     s32 i;
 
     for (i = 0; i < 8; i++) {

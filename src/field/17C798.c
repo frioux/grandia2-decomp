@@ -18,7 +18,7 @@ extern void func_00192308(s32, s32);
 extern s32 func_00192360(s32);
 
 /* "DISP": switches for what is drawn */
-void func_0017C798(void) {
+void DebugDispPage(void) {
     s32 flags;
     s32 bit;
     u64 flag; /* a 64-bit local: with s32 the registers come out differently */

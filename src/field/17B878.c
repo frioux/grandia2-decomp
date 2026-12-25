@@ -8,7 +8,7 @@ extern s32 D_00236524;
 extern char D_0023C508[]; /* the cursor mark */
 extern void func_001FBB58(s32);
 
-void func_0017B878(void) {
+void DebugProgramCallPage(void) {
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_002364F4 -= 1;

@@ -11,7 +11,7 @@ extern s32 func_001FBB88(void);
 extern s32 func_00207568(void);
 
 /* "EncountEffect": plays the effects that lead into a battle */
-void func_0018E9D0(void) {
+void DebugEncountEffectPage(void) {
     s32 frames;
 
     DebugPrintf(0xA0002, STR_0023F540);

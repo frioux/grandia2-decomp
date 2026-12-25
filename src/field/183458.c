@@ -73,7 +73,7 @@ extern void func_001E0B30(s32);
 extern Hta *func_001E1B18(s32);
 extern void func_001E1C48(Hta *);
 
-void func_00183580(void) {
+void DebugHtaPage(void) {
     s32 i;
 
     if (gFieldPad->held & 0x200) {

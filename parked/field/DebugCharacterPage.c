@@ -57,7 +57,7 @@ extern s32 func_001D3DF8(void);
 extern Character *func_001D5200(s32);
 
 /* "CHARACTER": shows one character and scales all of them */
-void func_0018BDA8(void) {
+void DebugCharacterPage(void) {
     s32 count;
     s32 changed = 0;
     s32 pressed;

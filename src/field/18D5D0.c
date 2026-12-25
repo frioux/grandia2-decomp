@@ -9,7 +9,7 @@ extern u8 *D_00246720;     /* the command being edited */
 extern char D_0023F390[];
 
 /* edits one argument of a camera script command */
-void func_0018D5D0(void) {
+void CamScriptEditArg(void) {
     s32 step = 0;
 
     if (gFieldPad->held & 0x200) {

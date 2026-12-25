@@ -47,7 +47,7 @@ extern s32 func_00207568(void);
 extern Object *func_0020D248(s32);
 
 /* "CharacterMove": sends a character or an object to a typed position */
-void func_0018EDE8(void) {
+void DebugCharacterMovePage(void) {
     Character *character;
     Object *object;
     Move *move;

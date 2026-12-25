@@ -26,7 +26,7 @@ extern void func_0021F778(s32);
 extern void func_0021F8C8(s32);
 
 /* "BG": shows and edits one background */
-void func_0018C890(void) {
+void DebugBgPage(void) {
     s32 count;
     Background *bg;
 

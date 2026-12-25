@@ -9,7 +9,7 @@ extern char *D_0023A3D4;
 
 /* "MEMORY": a hex and character dump, 24 lines of 8 bytes. The address is the
  * Dreamcast's main RAM. */
-void func_001839D8(void) {
+void DebugMemoryPage(void) {
     u8 *p;
     s32 i;
 

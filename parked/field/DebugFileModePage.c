@@ -30,7 +30,7 @@ static __inline__ void UseListing(void) {
 }
 
 /* "File MODE": browses the directories of the disc */
-void func_00183DA0(void) {
+void DebugFileModePage(void) {
     s32 i;
     s32 count;
 

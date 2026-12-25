@@ -18,7 +18,7 @@ typedef struct {
 extern s32 D_00236B5C;
 extern ManagerList *func_0019C260(void);
 
-void func_00186528(void) {
+void DebugSoMgrPage(void) {
     ManagerList *list;
     s32 i;
 

@@ -6,7 +6,7 @@ extern s32 D_00236BDC;
 extern s32 D_00236BC8;
 extern char *D_00236BD0[];
 
-void func_0018B6D0(void) {
+void DebugBorderPage(void) {
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_00236BD8 -= 1;

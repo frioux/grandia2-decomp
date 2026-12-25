@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* the command after this one, by the size of its arguments */
-u8 *func_0018E178(u8 *command) {
+u8 *CamScriptNextCommand(u8 *command) {
     if (command != NULL) {
         switch (*(s32 *)command) {
         case 0x10001:

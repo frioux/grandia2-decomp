@@ -37,7 +37,7 @@ extern s32 D_00236BFC;
 extern s32 D_00236C00; /* the texture shown */
 
 /* shows a texture's record and the texture itself in the corner of the screen */
-void func_0018C420(void) {
+void DebugTexturePage(void) {
     s32 count = **(s32 **)0x1020C0;
     TextureInfo *textures = **(TextureInfo ***)0x1020BC;
     TextureInfo *texture;

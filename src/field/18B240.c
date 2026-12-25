@@ -31,7 +31,7 @@ extern void func_001F3008(s16);
 extern void func_001F30C0(s16);
 
 /* "OCCS": shows one occlusion entry and switches it */
-void func_0018B240(void) {
+void DebugOccsPage(void) {
     Occlusion *entry;
     s32 count;
 

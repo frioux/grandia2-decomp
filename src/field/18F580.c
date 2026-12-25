@@ -27,7 +27,7 @@ extern void func_00223C70(RainCounts *);
 extern void func_00223CC0(RainCounts *, s32);
 
 /* the rain editor */
-void func_0018F580(void) {
+void DebugRainPage(void) {
     RainSetup setup;
     RainState state;
     RainCounts counts;
@@ -139,7 +139,7 @@ extern void func_00224EE8(s16, FlareColor *);
 extern void func_00224F30(s16, FlareColor *);
 
 /* "Flare": the lens flare editor */
-void func_0018FB70(void) {
+void DebugFlarePage(void) {
     FlareSetup setup;
     FlareSize size;
     FlareColor color;

@@ -36,7 +36,7 @@ extern Particle *func_00228828(s32);
 
 
 /* "PARTICLE": shows an emitter and a particle, and switches them on and off */
-void func_001901C0(void) {
+void DebugParticlePage(void) {
     Emitter *emitter;
     Particle *particle;
 

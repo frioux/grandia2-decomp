@@ -22,7 +22,7 @@ extern CodeName D_00236608[];
 extern s32 D_00239814; /* frames */
 extern char *func_00179D28(s32, CodeName *, s32);
 
-void func_0017CC48(void) {
+void DebugDiscStatusPage(void) {
     s32 status;
     s32 file;
     char *name;

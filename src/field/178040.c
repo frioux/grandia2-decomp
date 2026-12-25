@@ -6,7 +6,7 @@ extern s32 D_00236400;
 extern void *D_00239834;
 extern s32 D_0023BD00;
 
-void func_00178040(void) {
+void DebugTestModePage(void) {
     s32 temp_v0;
 
     (*(s32 (**)(s32, s32 *, s32))0x100810)(0x10002, &D_0023BD00, D_00236400);
