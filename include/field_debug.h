@@ -27,4 +27,9 @@ extern DebugPad *gFieldPad; /* port 1, read every frame by the main loop */
  */
 extern s32 gDebugPage;
 
+/* bit n of a flags word, computed in 64 bits as the debug pages do */
+static __inline__ u64 DebugFlagBit(u64 v, s32 n) {
+    return (v >> n) & 1;
+}
+
 #endif

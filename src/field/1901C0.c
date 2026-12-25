@@ -34,9 +34,6 @@ extern s32 D_00236CA4;     /* particle shown */
 extern Emitter *func_002287B0(s32);
 extern Particle *func_00228828(s32);
 
-static __inline__ u64 FlagBit(u64 v, s32 n) {
-    return (v >> n) & 1;
-}
 
 /* "PARTICLE": shows an emitter and a particle, and switches them on and off */
 void func_001901C0(void) {
@@ -110,9 +107,9 @@ void func_001901C0(void) {
         DebugPrintf(0x20005, STR_0023FA40, D_00236CA0);
         DebugPrintf(0xC0005, STR_0023FA48, emitter->id);
         DebugPrintf(0x20006, STR_0023FA58, D_00236C90[emitter->flags & 1]);
-        DebugPrintf(0xC0006, STR_0023FA68, D_00236C90[FlagBit(emitter->flags, 1)]);
-        DebugPrintf(0x160006, STR_0023FA78, D_00236C90[FlagBit(emitter->flags, 2)]);
-        DebugPrintf(0x200006, STR_0023FA88, D_00236C90[FlagBit(emitter->flags, 3)]);
+        DebugPrintf(0xC0006, STR_0023FA68, D_00236C90[DebugFlagBit(emitter->flags, 1)]);
+        DebugPrintf(0x160006, STR_0023FA78, D_00236C90[DebugFlagBit(emitter->flags, 2)]);
+        DebugPrintf(0x200006, STR_0023FA88, D_00236C90[DebugFlagBit(emitter->flags, 3)]);
         DebugPrintf(0x20007, STR_0023FA98, (s16)emitter->flags);
         DebugPrintf(0x20008, STR_0023FAA8, emitter->origin[0], emitter->origin[1], emitter->origin[2]);
         DebugPrintf(0x20009, STR_0023FAC8, emitter->angle44, emitter->angle4C);
@@ -122,9 +119,9 @@ void func_001901C0(void) {
         DebugPrintf(0x2000B, STR_0023FA40, D_00236CA4);
         DebugPrintf(0xC000B, STR_0023FA48, particle->id);
         DebugPrintf(0x2000C, STR_0023FA58, D_00236C90[particle->flags & 1]);
-        DebugPrintf(0xC000C, STR_0023FA68, D_00236C90[FlagBit(particle->flags, 1)]);
-        DebugPrintf(0x16000C, STR_0023FA78, D_00236C90[FlagBit(particle->flags, 2)]);
-        DebugPrintf(0x20000C, STR_0023FA88, D_00236C90[FlagBit(particle->flags, 3)]);
+        DebugPrintf(0xC000C, STR_0023FA68, D_00236C90[DebugFlagBit(particle->flags, 1)]);
+        DebugPrintf(0x16000C, STR_0023FA78, D_00236C90[DebugFlagBit(particle->flags, 2)]);
+        DebugPrintf(0x20000C, STR_0023FA88, D_00236C90[DebugFlagBit(particle->flags, 3)]);
         DebugPrintf(0x2000D, STR_0023FA98, (s16)particle->flags);
         DebugPrintf(0x2000E, STR_0023FAE0, particle->position[0], particle->position[1], particle->position[2]);
         DebugPrintf(0x2000F, STR_0023FAC8, particle->speed[0], particle->angle24);
