@@ -1,7 +1,11 @@
-/* 16 bytes short (dptoul now named): the disc reloads poly.col after the second
- * colour is stored, ours keeps the array address in a register. */
+/* Score 597, 8 bytes short: colour loads and the rectangle's stores are scheduled differently. The colours go through a union (that brings the disc's reloads of poly.col). */
 #include "common.h"
 #include "field_draw.h"
+
+typedef union {
+    u32 all;
+    u8 c[4];
+} Argb8;
 
 typedef struct {
     f32 x, y, width, height;
@@ -36,33 +40,36 @@ void func_001BC248(Gradient *gradient) {
     Gradient g = *gradient;
     NJS_POINT2COL poly;
     NJS_POINT2 p[4];
-    u32 col[4];
+    Argb8 col[4];
     u32 tex[4];
-
+    f32 x;
+    f32 y;
+    f32 r;
+    f32 b;
+    s32 temp_new;
     poly.col = col;
-    poly.tex = tex;
     poly.p = p;
+    poly.tex = tex;
     poly.num = 4;
-    SetColors(&poly, g.color[0], g.color[1], g.color[2], g.color[3]);
-    ((u8 *)poly.col)[3] *= 1.0;
-    ((u8 *)poly.col)[7] *= 1.0;
-    ((u8 *)poly.col)[11] *= 1.0;
-    ((u8 *)poly.col)[15] *= 1.0;
-    {
-        NJS_POINT2 *pt = poly.p;
-        f32 x = g.x;
-        f32 y = g.y;
-        f32 r = x + g.width;
-        f32 b = y + g.height;
-
-        pt[0].x = x;
-        pt[0].y = y;
-        pt[1].x = r;
-        pt[1].y = y;
-        pt[2].x = x;
-        pt[2].y = b;
-        pt[3].x = r;
-        pt[3].y = b;
+    ((Argb8 *) poly.col)[0].all = g.color[0];
+    ((Argb8 *) poly.col)[1].all = g.color[1];
+    temp_new = g.color[3];
+    ((Argb8 *) poly.col)[2].all = g.color[2];
+    ((Argb8 *) poly.col)[3].all = temp_new;
+    ((u8 *) poly.col)[3] *= 1.0;
+    ((u8 *) poly.col)[7] *= 1.0;
+    ((u8 *) poly.col)[11] *= 1.0;
+    ((u8 *) poly.col)[15] *= 1.0;
+    x = g.x;
+    y = g.y;
+    r = g.width + x;
+    b = y + g.height;
+    do {
     }
+    while (0);
+    poly.p[0].y = (poly.p[1].y = y);
+    poly.p[1].x = (poly.p[3].x = r);
+    poly.p[2].y = (poly.p[3].y = b);
+    poly.p[0x2].x = (poly.p[2].x = x);
     func_001BE0B8(&poly, 2, -15.9f, 0x62);
 }
