@@ -7,6 +7,11 @@ The compiler is Sony's ee-gcc 2.9-ee-991111; its assembly goes through the
 assembler shipped with ee-gcc 2.96, which reproduces the original delay slots
 and float instructions (the current GNU assembler does not). A file that needs
 a different small-data limit says so on a line of its own: /* G: 8 */
+
+A string literal the file owns is written STR_XXXXXXXX (its address on the
+disc), so that no game text is in the source: the definition is read from the
+disc here. Where config/<binary>.yaml places the file's .rodata decides how
+its jump tables are aligned.
 """
 
 import re
@@ -14,21 +19,75 @@ import subprocess
 import sys
 from pathlib import Path
 
+from binaries import BY_NAME
+
 ROOT = Path(__file__).resolve().parent.parent
 CC = ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc"
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 
 
-def compile_c(source, out):
-    marker = re.search(r"^/\* G: (\d+) \*/$", Path(source).read_text(), re.M)
+def strings(addresses, binary):
+    """#defines giving STR_XXXXXXXX the text at those addresses."""
+    b = BY_NAME[binary]
+    image = (ROOT / "disc" / ("main.rom" if binary == "main" else b.path)).read_bytes()
+    lines = []
+    for address in sorted(addresses):
+        at = int(address, 16) - b.vram
+        end = image.find(b"\0", at)
+        if not 0 <= at < len(image) or end < 0:
+            sys.exit(f"STR_{address}: not a string in {binary}")
+        text = "".join(f"\\{byte:03o}" for byte in image[at:end])
+        lines.append(f'#define STR_{address} "{text}"\n')
+    return "".join(lines)
+
+
+def rodata_skew(source):
+    """Where, modulo 16, the config puts the file's .rodata."""
+    config = ROOT / f"config/{source.parent.name}.yaml"
+    if source.parent.parent != ROOT / "src" or not config.exists():
+        return 0
+    m = re.search(rf"\[0x([0-9A-F]+), \.rodata, {source.stem}\]", config.read_text())
+    return int(m.group(1), 16) % 16 if m else 0
+
+
+def align_tables(assembly, skew):
+    """Jump tables are 16-aligned in the original files, whose .rodata starts
+    on 16 bytes; a piece of one that starts `skew` bytes after such a boundary
+    has to pad differently."""
+    if not skew or ".rdata" not in assembly:
+        return assembly
+    assembly = assembly.replace("\t.rdata\n", "\t.rdata\n$Lrodata_start:\n", 1)
+    return assembly.replace("\t.align\t4\n",
+                            f"\t.align\t2\n\t.space\t(0-({skew}+.-$Lrodata_start))&15\n")
+
+
+def compile_c(source, out, skew=None, binary=None):
+    """`binary` and `skew` default to what the source's path and the config say."""
+    source = Path(source).resolve()
+    code = source.read_text()
+    marker = re.search(r"^/\* G: (\d+) \*/$", code, re.M)
     g = f"-G{marker.group(1) if marker else 0}"
     asm = Path(out).with_suffix(".s")
     asm.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([CC, "-O2", g, "-Wall", "-I", ROOT / "include", "-S", source, "-o", asm], check=True)
+    include = []
+    if used := set(re.findall(r"\bSTR_([0-9A-F]{8})\b", code)):
+        header = Path(out).with_suffix(".str.h")
+        header.write_text(strings(used, binary or source.parent.name))
+        include = ["-include", header]
+    subprocess.run([CC, "-O2", g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
+                   check=True)
+    # gcc leaves the nop a float compare needs to its assembler, which this one
+    # does not add in front of a branch whose delay slot gcc has filled
+    code = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n",
+                  asm.read_text(errors="surrogateescape"))
+    asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
+                   errors="surrogateescape")
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
     # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.
-    # Functions are only 8-aligned, so a file can start on such an address.
-    subprocess.run(["mips-linux-gnu-objcopy", "--set-section-alignment", ".text=8", out], check=True)
+    # Functions are only 8-aligned, so a file can start on such an address,
+    # and so can its .rodata.
+    subprocess.run(["mips-linux-gnu-objcopy", "--set-section-alignment", ".text=8",
+                    "--set-section-alignment", ".rodata=8", out], check=True)
 
 
 if __name__ == "__main__":

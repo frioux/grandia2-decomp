@@ -1,6 +1,8 @@
 #include "common.h"
 
 extern void iopUpdate(void);
+extern s32 fsDiscStatus(u8 *);
+extern void func_00279E00(void);
 
 void func_00254E50(void) {
 }
@@ -40,4 +42,28 @@ void func_00254EA8(void) {
 }
 
 void func_00254EB0(void) {
+}
+
+s32 func_00254EB8(void) {
+    u8 buf[32];
+    s32 state;
+
+    while ((state = fsDiscStatus(buf)) == 1) {
+        func_00279E00();
+        iopUpdate();
+    }
+    switch (state) {
+    case 10:
+        return 1;
+    case 18:
+        return 4;
+    case 1:
+        return 6;
+    case 32:
+        return 9;
+    case 0:
+        return 2;
+    default:
+        return 0;
+    }
 }

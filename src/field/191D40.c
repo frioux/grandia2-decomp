@@ -3,14 +3,14 @@
 extern void func_00192B20();
 extern void MsgSoundState();
 extern void MsgUpdate();
-extern void func_00196F70();
+extern void MsgScriptTick();
 extern void func_00191CC8();
 extern void func_00194118();
 extern s32 func_00208B40(s32);
 extern s32 D_00236E20;
 
 void func_00191D40(void) {
-    func_00196F70();
+    MsgScriptTick();
     MsgUpdate();
     func_00192B20();
     MsgSoundState();

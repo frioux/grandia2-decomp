@@ -1,0 +1,29 @@
+# Code in the seven files that is not the game's own: libraries linked into
+# them. The progress report counts it under "all code" but not "game code".
+#
+# One range per line:
+#     binary  from  to  label
+# binary as in tools/binaries.py (main, field, battle, title, movie, ending,
+# copylogo); from and to are addresses in hex, `to` exclusive; the label is the
+# rest of the line. A function belongs to the range that holds its first byte.
+# Ranges of a binary must not overlap. Anything outside every range is game
+# code, so list only what there is evidence for.
+
+# the EE kernel's system call stubs (named from their syscall numbers)
+main 002A4660 002A4E80 libkernl
+
+# Main executable: Sony SDK, compiler runtime and C library (docs/binaries.md)
+main 0027C218 0027CD38 libdma
+main 0027CD38 0027E0E0 libpad
+main 0027E0E0 00285600 libm
+main 00285600 00287138 libgraph
+main 00287138 0028F188 libmpeg and libipu
+main 0028F188 0028FE98 libvu0 (likely)
+main 00294618 00297388 libcdvd
+main 00297388 00298698 libmc
+main 00298698 0029ADF0 libgcc soft double
+main 0029ADF0 002A4660 newlib libc
+main 002A4E80 002A4EE0 newlib libc
+main 002A4EE0 002A9E30 libkernl, SIF and fileio
+main 002A9E30 002AB920 libgcc int64
+main 00250000 002500C0 crt0

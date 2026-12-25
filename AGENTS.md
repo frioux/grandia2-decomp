@@ -31,7 +31,10 @@ those two while a remote command runs.
 | `tools/decomp.py asm <bin> <func>` | a function's assembly |
 | `tools/decomp.py draft <bin> <func>` | m2c's first draft |
 | `tools/decomp.py add <bin> <func>...` | cut the functions out into C files |
-| `tools/decomp.py diff <bin> <func>...` | compile and compare with the disc |
+| `tools/decomp.py diff <bin> <func\|file>...` | compile just those files and compare with the disc |
+| `tools/decomp.py rodata <bin> [<func\|file>...]` | place matching files' `.rodata` in the config |
+| `tools/decomp.py remove <bin> <func\|file>...` | give functions back to the assembly (a file's last ones, or all of it) |
+| `tools/decomp.py status <bin> [--asm] [--range FROM:TO]` | every function in address order, with size and state |
 | `tools/trivial.py <bin>...` | write every function whose shape is trivial |
 | `tools/m2c_batch.py <bin>...` | keep every m2c draft that already matches |
 
@@ -40,24 +43,63 @@ those two while a remote command runs.
 
 ## Decompiling a function
 
-1. `make split`, pick one with `decomp.py list`.
+1. `make split`, pick one with `decomp.py status` (address order, so you can
+   take a contiguous module) or `decomp.py list` (smallest first).
 2. `decomp.py draft` for a starting point; read `decomp.py asm` beside it.
 3. `decomp.py add`. It edits `config/<bin>.yaml` and names the C file under
    `src/<bin>/` (files are named after their first function's address).
 4. Write the function there. Functions in a file must be in address order.
-5. `decomp.py diff` until it matches, then `make check` (which also proves the
-   addresses of everything it refers to).
-6. If it won't match, remove it again: restore `config/<bin>.yaml` and delete
-   or trim the C file. Don't leave non-matching C in the tree.
+5. `decomp.py diff` until it says 100%. It prints the disc's code beside yours
+   with relocations applied (` ` same, `~` same operation with other operands,
+   `|` different, `<`/`>` only on one side); `--full` shows every line.
+6. If the file has jump tables or strings, `decomp.py rodata <bin> <func>`.
+7. `make check`, which also proves the addresses of everything referred to.
+8. If it won't match, `decomp.py remove` it (or trim the C file). Don't leave
+   non-matching C in the tree.
+
+## Jump tables and strings (`.rodata`)
+
+The original objects keep, per function and in function order, the strings the
+function uses and then its jump tables (16-aligned). A C file can own its
+piece of that:
+
+- **How a file declares it:** an entry `- [0xOFFSET, .rodata, <file name>]` in
+  the rodata part of `config/<bin>.yaml`, written by `decomp.py rodata`. The
+  C file itself says nothing. The entries between are `rodata` pieces that
+  still come from the disc; `decomp.py rodata` regenerates them.
+- **Strings** the file owns are written `STR_XXXXXXXX` (the address of the
+  string on the disc). `tools/compile.py` defines them from the disc at build
+  time. **Never write the text itself**: it is game data.
+- **Jump tables** need nothing: a `switch` compiles to one. The draft includes
+  it. A file whose piece starts 8 past a 16-byte boundary has its tables padded
+  by `compile.py`, which reads the config entry.
+- A string that other code elsewhere also uses (or that is far from the rest
+  of the function's) is not the file's: `extern char D_XXXXXXXX[];`. `diff`
+  shows this as "references disagree".
+- If `diff` says `.rodata` matches but it is not in the config, run
+  `decomp.py rodata`. With no function it redoes every C file of the binary,
+  which is also how to resolve a merge conflict in those lines.
+- Tools that compile C themselves: `compile_c(source, out, skew=None,
+  binary=None)`. `binary` (for `STR_`) defaults to the source's directory
+  name. `skew` is the `.rodata` offset modulo 16; `None` reads the config
+  entry of `src/<binary>/<name>.c` and is 0 for any other path, so pass it
+  when compiling a copy. `decomp.Comparison(binary, source, workdir)` does all
+  of this and finds the address the code implies.
 
 ## Things that matter for matching
 
 - Data is referred to by name (`D_XXXXXXXX`); declare it `extern`. Names with
   an address in them are resolved even if no object defines them
   (`tools/c_syms.py`).
-- Don't write string literals or other constants that would create `.rodata`:
-  declare the existing data `extern` instead. `decomp.py add` refuses
-  functions with jump tables for the same reason.
+- `const` tables belonging to the file aren't placeable yet: declare them
+  `extern`. So is anything that would land in `.data`, `.sdata` or `.bss`.
+- A call in last position becomes `j`. Where the disc has `jal` and a return
+  there, put `NO_TAIL_CALL();` (an empty `asm`, `include/common.h`) after it.
+- A `switch` gets a table only when its cases are dense enough; a table that
+  covers values with no code of their own means those cases are listed in the
+  source (`case 3: case 4: break;`).
+- Calls through the overlay slot tables often only match with the pointer
+  declared as returning `s32`, even when nothing uses the result.
 - `j other` at the end of a function is a tail call: just call `other` last.
 - `lw $v0, 0x100xxx; jalr $v0` in an overlay is a call through the main
   executable's tables (`docs/binaries.md`); write it as
@@ -74,8 +116,18 @@ Put names in `config/symbol_addrs.txt` (main) or
 what the evidence is unless it is obvious. Name only what you have evidence
 for.
 
+## Modules
+
+`docs/translation-units.md` proposes where the original source files begin
+(`tools/tu_boundaries.py`, after `make check`). The evidence is thin, so treat
+it as a hint for picking and naming modules.
+
 ## Status page
 
 https://frioux.github.io/grandia2-decomp/ is the `gh-pages` branch, written by
 `make progress-publish`. Publish after each batch of functions. Milestones are
 in `config/milestones.json`.
+
+It reports game code and all code. `config/libraries.txt` lists the address
+ranges of library code (`binary from to label`); add a range when you have
+evidence for it.

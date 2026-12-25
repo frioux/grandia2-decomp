@@ -49,6 +49,9 @@ are to the nearest function that shows which side it is on.
 
 The crt0 at 0x250008 is Sony's too. No CRI library is linked.
 
+These ranges are listed in `config/libraries.txt`, so the progress report leaves
+them out of its game-code figure.
+
 ### Game code (about 195 KB)
 
 | Range | What | Built with |
