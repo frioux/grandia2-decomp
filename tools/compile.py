@@ -15,6 +15,7 @@ its jump tables are aligned.
 """
 
 import re
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -61,6 +62,14 @@ def align_tables(assembly, skew):
                             f"\t.align\t2\n\t.space\t(0-({skew}+.-$Lrodata_start))&15\n")
 
 
+def double_then_branch(match):
+    """li.d of a value with low bits set is a load from memory."""
+    load, value, branch = match.groups()
+    if not struct.pack(">d", float(value))[4:].strip(b"\0"):
+        return match.group(0)
+    return f"\t.set\tnoreorder\n{load}{branch}\tnop\n\t.set\treorder\n"
+
+
 def compile_c(source, out, skew=None, binary=None):
     """`binary` and `skew` default to what the source's path and the config say."""
     source = Path(source).resolve()
@@ -80,6 +89,9 @@ def compile_c(source, out, skew=None, binary=None):
     # does not add in front of a branch whose delay slot gcc has filled
     code = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n",
                   asm.read_text(errors="surrogateescape"))
+    # the original assembler leaves a branch after a double loaded from memory
+    # with an empty delay slot; this one moves the load into it
+    code = re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, code)
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
