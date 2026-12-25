@@ -58,8 +58,8 @@ def run(*command):
     subprocess.run([str(c) for c in command], cwd=ROOT, check=True)
 
 
-def symbols():
-    out = subprocess.run(["tools/docker.sh", "mips-linux-gnu-nm", "build/mod/field.mod.elf"],
+def symbols(program="field"):
+    out = subprocess.run(["tools/docker.sh", "mips-linux-gnu-nm", f"build/mod/{program}.mod.elf"],
                          cwd=ROOT, check=True, capture_output=True, text=True).stdout
     return {f[2]: int(f[0], 16) for f in (line.split() for line in out.splitlines()) if len(f) == 3}
 

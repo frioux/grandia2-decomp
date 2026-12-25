@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 import mod_voice_test as t
+import pack_build
 
 g = t.g
 WORK = Path(g.VOICE) / "pack/scenes"
@@ -30,9 +31,11 @@ MESSAGES = [("2000", 0x400B), ("2000", 0x4002), ("2000", 0x3000), ("2000", 0x400
             ("2001", 0x1001), ("1000", 0xE000)]
 # event scripts that the story's flags would not start now, by the offset of
 # their first sound command in the map's message data
-VOICED_2030 = 0x187E
+VOICED_2001 = 0x1BE
 # a recorded line of the game: its sound number and stream number
 GAME_SOUND, GAME_STREAM = 0x31E, 381
+# the first tutorial battle's part of BTL/SYS.AFS:15
+TUTORIAL = range(0xA0, 0x840)
 HANDLES, HANDLE_BYTES = 0x3F6F80, 64 * 0x68
 VOICE_HANDLE = (0x564F4943).to_bytes(4, "little")
 LOG_ENTRIES = 256
@@ -51,6 +54,7 @@ class World:
         t.run("tools/docker.sh", "make", "-j16", "mod", "MOD=MOD_VOICE MOD_VOICE_TEST")
         self.images = {}
         self.symbol = t.symbols()
+        self.battle = t.symbols("battle")
         self.make_pack()
 
     def make_pack(self):
@@ -63,6 +67,8 @@ class World:
             for r in manifest:
                 if r.get("map") == map_name and message in r.get("msg_ids", []) and r["kind"] == "dialogue":
                     self.boxes[r["id"]] = r
+        self.tutorial = [r for r in manifest if r["kind"] == "tutorial" and r["offset"] in TUTORIAL]
+        self.boxes.update((r["id"], r) for r in self.tutorial)
         self.wanted = [r for r in self.boxes.values() if r.get("voice_stream") is None]
         rows, self.refs, self.length = [], {}, {}
         for i, r in enumerate(self.wanted):
@@ -148,7 +154,8 @@ class Run:
 
     def box(self, map_name, offset):
         for r in self.world.boxes.values():
-            if r["map"] == map_name and r["span"][0] <= offset <= r["span"][1]:
+            place = pack_build.place(r)
+            if place and place[0] == int(map_name, 16) and place[1][0] <= offset <= place[1][1]:
                 return r
         return None
 
@@ -198,15 +205,16 @@ class Run:
                 cut.append(f"{box['id']} ({length} s)")
         check(not cut, "clips that ran out were heard to their ends" + (f"; not {', '.join(cut)}" if cut else ""))
 
-    def settled(self):
+    def settled(self, handles=True):
         """Nothing is left playing, and no sound handle is left behind."""
         s = self.status
         check(s[t.ERROR] == 0, "sdPrepare never failed")
         check(s[t.PLAYING] == 0 and s[t.STARTS] == s[t.STOPS],
               f"nothing is left playing ({s[t.STARTS]} starts, {s[t.STOPS]} stops)")
-        check(self.ours == 0 and self.handles[1] <= self.handles[0] + 1,
+        if handles:
+            check(self.ours == 0 and self.handles[1] <= self.handles[0] + 1,
               f"no handle is left behind ({self.handles[0]} in use before, {self.handles[1]} after, "
-              f"{self.ours} of them the mod's)")
+                  f"{self.ours} of them the mod's)")
 
 
 def seconds(a, b):
@@ -276,18 +284,16 @@ def scene_skip_auto(world):
 
 def scene_voiced(world):
     """A scene with the game's recorded voice."""
-    streams = [381, 382, 383, 384, 385]  # the scene's, by stream number
+    streams = [386, 387]  # what of it plays when started like this  # the scene's, by stream number
     index = {r["index_entry"]["number"]: r["id"] for r in g.read_jsonl(str(Path(g.VOICE) / "orig/index.jsonl"))
              if r["index_entry"]["type"] == "stz"}
     recorded = {s: t.reference(Path(g.VOICE) / f"orig/{index[s]}.wav") for s in streams}
-    heard = {}
+    heard, runs = {}, {}
     for pack in (True, False):
-        # started like this the scene stops after its recorded part, waiting for
-        # things that are not there
-        steps = ["wait 8", "audio 1", world.poke("voiceScript", VOICED_2030), "audio 30",
+        steps = ["wait 14", "audio 1", world.poke("voiceScript", VOICED_2001), "audio 45",
                  "audio 3"] + world.dump()
         name = "voiced" if pack else "voiced-control"
-        run = world.boot(name, "2030", steps, pack=pack, timeout=400)
+        run = world.boot(name, "2001", steps, pack=pack, timeout=400)
         if not run.complete:
             return
         scores = {}
@@ -297,18 +303,21 @@ def scene_voiced(world):
             parts = [p for p in parts if np.linalg.norm(p) > 0.02 * np.sqrt(len(p))]
             found = [t.find(run.audio, p)[0] for p in parts]
             scores[s] = sum(x > 0.45 for x in found) / max(1, len(found))
-        heard[pack] = scores
+        heard[pack], runs[pack] = scores, run
         if not pack:
             continue
         print("    log:", run.log())
-        started = run.starts("2030")
+        started = run.starts("2001")
         voiced = [x for x in started if x[1] and x[1].get("voice_stream") is not None]
         unknown = [x for x in started if x[1] is None]
         check(not voiced and not unknown, f"no clip started on a box with a recorded line "
               f"({run.status[t.STARTS]} starts)")
-        run.settled()
+        run.settled(handles=False)
+    check(runs[True].ours == 0 and runs[True].handles[1] <= runs[False].handles[1],
+          f"no more handles in use than without the pack ({runs[True].handles[1]} and "
+          f"{runs[False].handles[1]})")
     for s in streams:
-        check(heard[True][s] >= heard[False][s] - 0.1,
+        check(heard[False][s] > 0.5 and heard[True][s] >= heard[False][s] - 0.1,
               f"recorded stream {s}: {heard[True][s]:.0%} of it heard with the pack, "
               f"{heard[False][s]:.0%} without")
 
@@ -418,9 +427,39 @@ def scene_leave(world):
     run.settled()
 
 
+def scene_battle(world):
+    """From a message with a clip into a tutorial battle. A test build gives
+    the battle started this way the first tutorial's number."""
+    steps = ["wait 14", "audio 1", world.poke("voiceRequest", 0x4002), "audio 1.5",
+                     # the field loads the battle program over itself, as for any
+                     # encounter
+                     world.poke("voiceBattle", 1), "awaitmem 165674 65000000 60", "audio 25",
+                     "shot first"]
+    for i in range(14):
+        steps += ["press cross", "audio 7"]
+    steps += [f"peek {world.battle['voiceStatus']:x} 56", f"peek {world.battle['voiceLogCount']:x} 4",
+              f"peek {world.battle['voiceLog']:x} {LOG_ENTRIES * 16}", f"peek {HANDLES:x} {HANDLE_BYTES}"]
+    run = world.boot("battle", "2410", steps, timeout=600)
+    if not run.complete:
+        return
+    print("    log:", " ".join(f"{e['kind']}:{e['value']:x}/{e['message']:x}/{e['flags']:x}" for e in run.events))
+    started = run.starts(f"{pack_build.BATTLE_MAP:x}")
+    pages = run.of("L")
+    check(len(started) >= 4, f"{len(started)} of {len(pages)} tutorial pages drawn got a clip")
+    check(all(x[1] for x in started) and len({x[1]["id"] for x in started if x[1]}) == len(started),
+          "each was its own box's, once")
+    run.check_heard(f"{pack_build.BATTLE_MAP:x}", [x for x in started if x[1]])
+    check(all(x[2] for x in started[:-1]), "each clip stopped when its page was left")
+    s = run.status
+    check(s[t.ERROR] == 0, "sdPrepare never failed")
+    print(f"    index load: {s[11]} blanks, {s[12]} loads; {s[t.STARTS]} starts, {s[t.STOPS]} stops; "
+          f"handles {run.handles}, ours {run.ours}")
+
+
 SCENES = {"npc": scene_npc, "auto": scene_auto, "skip-auto": scene_skip_auto, "voiced": scene_voiced,
           "yield": scene_yield,
-          "choice": scene_choice, "skip": scene_skip, "menu": scene_menu, "leave": scene_leave}
+          "choice": scene_choice, "skip": scene_skip, "menu": scene_menu, "leave": scene_leave,
+          "battle": scene_battle}
 
 
 def main():
