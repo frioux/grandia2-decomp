@@ -19,24 +19,28 @@ tries all of them; this is what to try by hand, and in which order.
 
 ## Yield
 
-FIELD.BIN, two full sweeps of the m2c drafts (281 functions matched by levers;
-a function can need several, "alone" counts those where one kind sufficed).
-No draft matched as written: the ones that did had been taken already.
+FIELD.BIN outside 0x191000-0x199200: 435 matches from the sweep, 393 by levers
+and 42 by the permuter. A function can need several levers; "alone" counts those
+where one kind sufficed. No draft matched as written: the ones that did had been
+taken already.
 
 | Lever | Wins using it | Alone |
 | --- | --- | --- |
-| swap neighbouring statements | 144 | 131 |
-| constant address as a variable | 44 | 40 |
-| inline a temporary | 35 | 34 |
-| byte offsets on typed pointers | 16 | 10 |
+| swap neighbouring statements | 145 | 131 |
+| one more (or one fewer) argument to a call | about 90 | about 85 |
+| constant address as a variable | 55 | 47 |
+| inline a temporary | 41 | 34 |
+| byte offsets on typed pointers | 20 | 12 |
+| add the unused leading parameters | 13 | 10 |
 | return the value of the call at the end | 13 | 12 |
-| add the unused leading parameters | 12 | 10 |
-| add a temporary | 10 | 7 |
+| add a temporary | 12 | 7 |
+| move a statement further than one place | about 9 | 2 |
 | global as an array | 10 | 3 |
-| `extern` signedness or width | 9 | 7 |
-| parameter or local type | 6 | 2 |
-| other (operand order, early return, …) | 6 | 2 |
+| `extern` signedness or width, parameter or local type | about 17 | about 9 |
 
-Spend hand time on
-statement order and on what m2c got wrong (addresses, offsets, parameters)
-first.
+Permuter: 663k-1.5M candidates a round, 1070-1575/s over 8 processes at load
+22-38. Its matches mostly came within seconds, hence the short budgets in
+`sweep.py`.
+
+Spend hand time on what m2c gets wrong (arguments, addresses, offsets,
+parameters) and on statement order first.
