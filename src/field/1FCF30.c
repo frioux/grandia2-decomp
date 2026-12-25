@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00208BF0();
+extern void FieldHeapFree();
 extern s32 D_00239500;
 extern s32 D_00239508;
 extern s32 D_00247278;
@@ -11,9 +11,9 @@ void func_001FCF30(void) {
     temp_a1 = D_00247278;
     D_00247274 = temp_a1;
     if (D_00239508 != 0) {
-        func_00208BF0(D_00239508, temp_a1);
+        FieldHeapFree(D_00239508, temp_a1);
     }
     if (D_00239500 != 0) {
-        func_00208BF0(D_00239500);
+        FieldHeapFree(D_00239500);
     }
 }

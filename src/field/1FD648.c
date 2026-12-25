@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_001FD648(s32 arg0, s8 *arg1) {
+s32 FieldMapName(s32 arg0, s8 *arg1) {
     s32 temp_v0;
     s32 var_a2;
     s32 var_a3;

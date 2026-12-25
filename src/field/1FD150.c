@@ -4,7 +4,7 @@
 
 extern s32 MsgMapReset(void); /* the result is not used */
 extern s32 func_001FD7D8(s32);
-extern s32 func_001FF450(s32);
+extern s32 FieldMapLoad(s32);
 extern void func_0019C9F8(void);
 extern void func_0019CB00(s32);
 extern void func_001C6040(void);
@@ -107,7 +107,7 @@ s32 FieldMapLoadTick(void) {
         gFieldLoadStep++;
     case 1:
         if (gFieldMapReload != 0) {
-            if (func_001FF450(gFieldMapRequest) != 0) {
+            if (FieldMapLoad(gFieldMapRequest) != 0) {
                 gFieldLoadStep++;
             }
             return 0;
