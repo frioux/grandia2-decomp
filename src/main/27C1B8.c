@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00274FD0(s32, s32, s32, s32);
+extern void sdCommand(s32, s32, s32, s32);
 
 s32 func_0027C1B8(void) {
     return 0x1;
@@ -11,7 +11,7 @@ s32 func_0027C1C0(void *arg0) {
 }
 
 s32 func_0027C1D8(s32 *arg0) {
-    func_00274FD0(0x218, 1, 0, 0);
+    sdCommand(0x218, 1, 0, 0);
     *arg0 = 2;
     return 0;
 }

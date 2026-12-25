@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 sdFindHandle();
-extern s32 func_0027BD40(s32);
+extern s32 sdRelease(s32);
 
 s32 func_0027A6A0(void) {
     return 0;
@@ -14,5 +14,5 @@ s32 sdStop(void) {
     if (temp_v0 == 0) {
         return -3;
     }
-    return func_0027BD40(temp_v0);
+    return sdRelease(temp_v0);
 }
