@@ -172,6 +172,7 @@ class State:
         self.calls = []         # not yet emitted
         self.fcc = None
         self.dead = False
+        self.stored, self.stored_text = None, None
 
     def copy(self):
         other = copy.copy(self)
@@ -339,6 +340,8 @@ class Decompiler:
             op, x, y = e.a
             if e.t == "ptr":
                 return self.pointer(e)
+            if op == "+" and (found := self.element(x, y)):
+                return f"(s32){found}"
             cast = e.t if e.t in ("u32",) else None
             if e.t == "f32":
                 left, right = self.text(x, "f32"), self.text(y, "f32")
@@ -378,7 +381,11 @@ class Decompiler:
             arm = "f32" if e.t == "f32" else None
             return f"({self.condition_text(c)} ? {self.text(x, arm)} : {self.text(y, arm)})"
         if kind == "not":
-            return f"!{self.wrap(e.a[0])}"
+            c = e.a[0]
+            if c.kind == "cmp" and "not" not in self.style and "f32" in (c.a[1].t, c.a[2].t) \
+                    and c.a[0] in ("<", "<="):
+                return self.text(E("cmp", NEG[c.a[0]], c.a[1], c.a[2], t=c.t, seq=c.seq))
+            return f"!{self.wrap(c)}"
         if kind in ("&&", "||"):
             return "(" + f" {kind} ".join(self.text(x) for x in e.a) + ")"
         if kind == "un":
@@ -409,9 +416,27 @@ class Decompiler:
         s = self.text(e, want)
         return s if re.fullmatch(r"[\w]+|\(.*\)", s) and balanced(s) else f"({s})"
 
+    def element(self, x, y):
+        """x + (i * size + offset) with the index worked out first: the address
+        of an element of an array inside what x points to."""
+        offset = 0
+        if y.kind == "bin" and y.a[0] == "+" and y.a[2].kind == "k":
+            y, offset = y.a[1], signed(y.a[2].a[0] & 0xFFFFFFFF)
+        if not (y.kind == "bin" and y.a[0] in ("*", "<<") and y.a[2].kind == "k" and "noarray" not in self.style
+                and x.seq and y.seq and y.seq < x.seq and offset >= 0):
+            return None
+        size = y.a[2].a[0] if y.a[0] == "*" else 1 << y.a[2].a[0]
+        element = f"struct {{ u8 b[{number(size)}]; }}"
+        if offset:
+            kind = f"struct {{ u8 pad[{number(offset)}]; {element} e[1]; }}"
+            return f"((u8 *)&(({kind} *){self.wrap(x)})->e[{self.text(y.a[1])}])"
+        return f"((u8 *)&(({element} *){self.wrap(x)})[{self.text(y.a[1])}])"
+
     def pointer(self, e):
         """An address sum: bytes added to a pointer."""
         _, x, y = e.a
+        if found := self.element(x, y):
+            return found
         if x.t == "ptr":
             return f"({self.wrap(x)} + {self.wrap(y)})"
         if y.t == "ptr":
@@ -505,6 +530,12 @@ class Decompiler:
         self.assign(state, out, self.text(E('load', base, offset, t=t)), value, want)
 
     def assign(self, state, out, lhs, value, want):
+        if value is state.stored and value.kind != "k" and out and out[-1] == state.stored_text:
+            # the same register again: a = b = x
+            out[-1] = state.stored_text = f"{lhs} = {out[-1]}"
+            return
+        state.stored = value
+        state.stored_text = None
         if state.dead and value.kind == "bin" and value.a[0] in ("+", "-") and value.a[2].kind == "k" \
                 and value.a[2].a[0] == 1 and self.text(value.a[1]).strip("()") == lhs.strip("()"):
             if lhs.startswith("*"):
@@ -512,6 +543,7 @@ class Decompiler:
             self.statement(state, out, f"{lhs}{value.a[0] * 2};")
             return
         self.statement(state, out, f"{lhs} = {self.text(value, want)};")
+        state.stored_text = out[-1]
 
     def step(self, state, out, i):
         """Run instruction i, which is not a branch."""
@@ -1006,6 +1038,14 @@ class Decompiler:
                 break
             any_of.append(self.jump_condition(found[1], found[0]))
             at = found[0] + 2 if self.f.ins[found[0] + 1][1] == "nop" else found[0] + 1
+        if at < end and self.f.ins[at][1] in ("b", "j") and self.same(goal, at + 2):
+            # if (!a) break; and the like: the test jumps round the jump
+            away = self.target(at)
+            word = "break;" if ctx.get("brk") is not None and self.same(away, ctx["brk"]) else \
+                "continue;" if ctx.get("cont") is not None and self.same(away, ctx["cont"]) else None
+            if word and len(any_of) == 1:
+                out.append(f"if ({self.condition_text(self.negate(jump))}) {word}")
+                return goal
         if at < end and self.f.ins[at][1] in ("b", "j") and self.same(goal, at + 2) and self.target(at) > goal:
             condition = any_of[0] if len(any_of) == 1 else E("||", *any_of)
             return self.then(condition, goal, self.target(at), end, out, ctx)
@@ -1475,7 +1515,7 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not")]
+STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",)]
 
 
 class Source:
