@@ -140,3 +140,4 @@ ObjOrbit = 0x00199C20;
 ObjOrbitB = 0x0019A390;
 MsgShowNumber = 0x00195E58; // builds and shows a message holding a number (from its code)
 MsgSkipPage = 0x00198EF8; // boxes and skips to the end of the page (from its code)
+SndReleaseAll = 0x0019E2A0; // clears the sound manager's slots (from its code)
