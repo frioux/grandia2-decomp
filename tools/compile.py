@@ -61,6 +61,18 @@ def align_tables(assembly, skew):
                             f"\t.align\t2\n\t.space\t(0-({skew}+.-$Lrodata_start))&15\n")
 
 
+def hazard_nops(assembly):
+    """The nops the original assembler added and ee-gcc 2.96's does not.
+    tools/fast/g2score.c does the same for the fast tools."""
+    # gcc leaves the nop a float compare needs to its assembler, which this one
+    # does not add in front of a branch whose delay slot gcc has filled
+    assembly = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
+    # every float divide and square root on the disc (all seven files) has two
+    # nops in front of it, even two divides in a row: a workaround for the
+    # R5900's divide unit
+    return re.sub(r"^\t(?:div|sqrt|rsqrt)\.s\t", lambda m: "\tnop\n\tnop\n" + m.group(0), assembly, flags=re.M)
+
+
 def compile_c(source, out, skew=None, binary=None):
     """`binary` and `skew` default to what the source's path and the config say."""
     source = Path(source).resolve()
@@ -76,10 +88,7 @@ def compile_c(source, out, skew=None, binary=None):
         include = ["-include", header]
     subprocess.run([CC, "-O2", g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    # gcc leaves the nop a float compare needs to its assembler, which this one
-    # does not add in front of a branch whose delay slot gcc has filled
-    code = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n",
-                  asm.read_text(errors="surrogateescape"))
+    code = hazard_nops(asm.read_text(errors="surrogateescape"))
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
