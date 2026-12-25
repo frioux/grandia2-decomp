@@ -32,7 +32,6 @@ import ctypes
 import fcntl
 import os
 import re
-import resource
 import shutil
 import signal
 import struct
@@ -278,7 +277,11 @@ def inner(args, out):
         session.say(f"{len(faults)} fault lines in retroarch.log, first: {faults[0][:200]}")
         if status == "PASS":
             status = "FAIL: the emulator reported faults"
-    (out / "result").write_text(status + "\n")
+    (out / "result.tmp").write_text(status + "\n")
+    (out / "result.tmp").rename(out / "result")
+    # gamescope tends to segfault if it shuts down by itself, which lands in the
+    # machine's crash reports: wait to be killed instead
+    time.sleep(30)
 
 
 # --- outside ----------------------------------------------------------------
@@ -346,9 +349,6 @@ def main():
     lock = open(args.dir / "lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)  # one emulator at a time
     prepare(args, out)
-    # gamescope tends to segfault as it shuts down, harmlessly: keep that out of
-    # the machine's crash reports (and its desktop's notifications)
-    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     began = time.monotonic()
     command = ["gamescope", "--backend", "headless", "-w", "640", "-h", "480", "-W", "640", "-H", "480", "--",
                sys.executable, str(Path(__file__).resolve()), "--inner", *sys.argv[1:]]
@@ -365,13 +365,14 @@ def main():
         signal.signal(signal.SIGTERM, lambda *_: (stop(), sys.exit(1)))
         signal.signal(signal.SIGHUP, lambda *_: (stop(), sys.exit(1)))
         try:
-            stdout = process.communicate(timeout=args.timeout)[0]
-        except subprocess.TimeoutExpired:
-            stop()
-            stdout = process.communicate()[0]
-            (out / "result").write_text(f"FAIL: killed after {args.timeout:g} s\n")
+            while process.poll() is None and not (out / "result").is_file():
+                if time.monotonic() - began > args.timeout:
+                    (out / "result").write_text(f"FAIL: killed after {args.timeout:g} s\n")
+                    break
+                time.sleep(0.2)
         finally:
             stop()
+        stdout = process.communicate()[0]
     print("".join(line + "\n" for line in stdout.splitlines() if re.match(r"\[ *[\d.]+s\]", line)), end="")
     result = (out / "result").read_text().strip() if (out / "result").is_file() else \
         "FAIL: the test did not finish (see gamescope.log)"
