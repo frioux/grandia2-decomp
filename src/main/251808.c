@@ -51,3 +51,36 @@ s32 func_002518A0(void) {
     }
     return -1;
 }
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} W;
+extern W D_002E4F48;
+extern W *D_002E4F54;
+extern void *D_002E4FD0;
+extern u8 D_002E4FD8[], D_002E4F58[], D_002E4F40[];
+extern s32 func_0025EE50(s32);
+extern void *func_0025F090(s32);
+extern void func_0025D248(u8 *, void *, s32, s32, s32);
+extern void func_0025D268(u8 *, u8 *, s32, s32);
+extern void func_0025A028(u8 *);
+extern void func_0025D238(u8 *);
+extern void func_00251AA0(void *, u32, s32);
+extern void func_0025B510(s32, void *, s32, s32);
+extern void func_00251A08(s32, s32);
+
+void func_00251918(void) {
+    D_002E4F54 = &D_002E4F48;
+    D_002E4F54->unk0 = func_0025EE50(0);
+    D_002E4F54->unk4 = 4;
+    D_002E4FD0 = func_0025F090(0x100000);
+    func_0025D248(D_002E4FD8, D_002E4FD0, 0x900, 0x400, 0x200);
+    func_0025D268(D_002E4F58, D_002E4FD8, 0, 0x40800000);
+    func_0025A028(D_002E4F40);
+    func_0025D238(D_002E4F40);
+    func_00251AA0(D_002E4FD0, 0x80008000, 0x40000);
+    func_0025B510(0, D_002E4FD0, 0x40000000, 0);
+    func_00251A08(0, 0);
+}
