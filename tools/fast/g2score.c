@@ -466,6 +466,12 @@ static int is_divide(const char *line) {
     return !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\trsqrt.s\t", 9);
 }
 
+/* What is never in a delay slot: divides and conversions. */
+static int no_slot(const char *line) {
+    return is_divide(line) || !strncmp(line, "\tcvt.s.w\t", 9) || !strncmp(line, "\tcvt.w.s\t", 9) ||
+           !strncmp(line, "\ttrunc.w.s\t", 11);
+}
+
 /* A jump or branch line; with `likely` false, not one that annuls its slot. */
 static int is_branch(const char *line, int likely) {
     if (line[0] != '\t' || (line[1] != 'j' && line[1] != 'b')) return 0;
@@ -475,7 +481,7 @@ static int is_branch(const char *line, int likely) {
 }
 
 static char *divide_nops(char *text, size_t *len) {
-    if (!strstr(text, ".s\t")) return text;
+    if (!strstr(text, ".s\t") && !strstr(text, "cvt.s.w")) return text;
     char *out = NULL;
     size_t size = 0;
     FILE *f = open_memstream(&out, &size);
@@ -489,8 +495,8 @@ static char *divide_nops(char *text, size_t *len) {
             const char *branch = line + sizeof open - 1;
             const char *slot = branch < end ? memchr(branch, '\n', end - branch) : NULL;
             const char *after = slot ? memchr(slot + 1, '\n', end - slot - 1) : NULL;
-            if (after && is_branch(branch, 0) && is_divide(slot + 1)) {
-                fputs("\tnop\n\tnop\n", f);
+            if (after && is_branch(branch, 0) && no_slot(slot + 1)) {
+                if (is_divide(slot + 1)) fputs("\tnop\n\tnop\n", f);
                 fwrite(slot + 1, 1, after - slot, f);
                 fwrite(line, 1, slot + 1 - line, f);
                 fputs("\tnop\n", f);
@@ -498,10 +504,10 @@ static char *divide_nops(char *text, size_t *len) {
                 continue;
             }
         }
-        if (is_divide(line)) {
+        if (no_slot(line)) {
             int guard = next < end && is_branch(next, 1);
             if (guard) fputs("\t.set\tnoreorder\n", f);
-            fputs("\tnop\n\tnop\n", f);
+            if (is_divide(line)) fputs("\tnop\n\tnop\n", f);
             fwrite(line, 1, next - line, f);
             if (guard) fputs("\t.set\treorder\n", f);
         } else {

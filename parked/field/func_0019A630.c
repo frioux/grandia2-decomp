@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* PARKED at score 895: the disc never has cvt.s.w in a branch delay slot (gcc puts it there), and keeps a copy of the size in a1. */
+/* PARKED at score 230: the disc keeps a copy of the size in a1 for the second conversion. */
 
 typedef struct {
     u8 pad0[0x32];
@@ -21,9 +21,9 @@ Found *func_00216FB0(void *item, s16 key);
 /* Keeps the animation frame inside its motion. */
 void func_0019A630(Item *item) {
     Found *f = func_00216FB0(item, item->key);
+    f32 end;
 
     if (f != 0) {
-        f32 end;
         u32 size = f->size;
 
         if (item->flags & 0x800) {

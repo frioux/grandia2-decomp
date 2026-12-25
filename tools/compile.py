@@ -88,19 +88,22 @@ def hazard_nops(assembly):
 
 
 DIVIDE = r"\t(?:div|sqrt|rsqrt)\.s\t.*\n"
+# what the disc never has in a delay slot: these and the int/float conversions
+NOSLOT = r"\t(?:(?:div|sqrt|rsqrt)\.s|cvt\.s\.w|cvt\.w\.s|trunc\.w\.s)\t.*\n"
 
 
 def divide_nops(assembly):
     """Every float divide and square root on the disc (all seven files) has two
     nops in front of it, even two divides in a row: a workaround for the
     R5900's divide unit. So the original never has one in a delay slot, where
-    gcc and this assembler would both put it."""
+    gcc and this assembler would both put it. Conversions are kept out of the
+    slots too (none on the disc has one there), but get no nops."""
     # one gcc put in a delay slot goes back in front of its branch (a
     # branch-likely annuls its slot, so those are left alone)
-    assembly = re.sub(rf"(\t\.set\tnoreorder\n\t\.set\tnomacro\n)(\t(?:jal|j|b\w*(?<!l))\t.*\n)({DIVIDE})",
+    assembly = re.sub(rf"(\t\.set\tnoreorder\n\t\.set\tnomacro\n)(\t(?:jal|j|b\w*(?<!l))\t.*\n)({NOSLOT})",
                       lambda m: f"{m[3]}{m[1]}{m[2]}\tnop\n", assembly)
     # one in front of a branch must not be moved into its slot by the assembler
-    assembly = re.sub(rf"^({DIVIDE})(?=\t(?:jal|j|b\w*)\t)", "\t.set\tnoreorder\n\\1\t.set\treorder\n",
+    assembly = re.sub(rf"^({NOSLOT})(?=\t(?:jal|j|b\w*)\t)", "\t.set\tnoreorder\n\\1\t.set\treorder\n",
                       assembly, flags=re.M)
     return re.sub(rf"^{DIVIDE}", lambda m: "\tnop\n\tnop\n" + m[0], assembly, flags=re.M)
 
