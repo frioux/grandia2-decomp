@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "field_shop.h"
 
 typedef struct {
     u8 unk0[0x40];
@@ -14,20 +15,6 @@ typedef struct {
     s8 count[0x400];
 } SaveItems;
 
-typedef struct {
-    s32 line;
-    s32 busy;
-    s32 unk8;
-    s32 unkC;
-    s32 category;
-    s32 selected;
-    s32 multiple;
-    s32 unk1C;
-    s32 sellCategory;
-    s32 sellSelected;
-    s32 stack;
-} ShopList;
-extern ShopList D_00246BC8;
 extern s32 *D_00246C0C;
 extern s32 D_00239830;
 extern SaveItems *D_0023A358;

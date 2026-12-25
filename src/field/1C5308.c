@@ -1,24 +1,7 @@
-/* Score 900: as func_001C4A28, its twin. */
 #include "common.h"
 #include "field_draw.h"
+#include "field_shop.h"
 
-typedef struct {
-    s32 line;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 category;
-    s32 selected;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} ShopList;
-
-extern ShopList D_00246BC8;
-extern s32 D_00246BF8[5];
 extern s32 *D_00246C0C;
 extern MovingWindow *D_0023848C;
 extern s32 D_00238268;
@@ -37,27 +20,29 @@ void func_001C5308(s32 unused, s16 focus) {
     NJS_SPRITE sprite;
     NJS_POINT2 pos;
     s32 i;
+    s32 limit;
     s32 row;
     s32 selected;
     s32 category;
     MovingWindow *panel;
     s32 end;
 
-    selected = D_00246BC8.unk24;
-    category = D_00246BC8.unk20;
+    category = D_00246BC8.sellCategory;
+    selected = D_00246BC8.sellSelected;
     panel = D_0023848C;
     sprite.tlist = &D_002397D8;
     sprite.tanim = D_00238370;
-    sprite.sx = 1.0f;
     sprite.ang = 0;
+    sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     if (category != 5) {
         pos.x = panel[1].window.x;
+        limit = D_00238268 + 6;
         pos.y = panel[1].window.y;
         end = D_00246BF8[category];
         if (!(end < D_00238268 + 6)) {
-            end = D_00238268 + 6;
+            end = limit;
         }
         for (i = D_00238268, row = 0; i < end; i++, row++) {
             func_001C4630(pos, 0x80, D_00246C0C[(category << 8) + i], row + 3);

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "field_shop.h"
 
 typedef struct {
     u8 unk0[0x3A];
@@ -16,7 +17,6 @@ typedef struct {
 #define sysMemset (((void *(**)(void *, s32, s32))0x10199C)[0])
 extern SaveItems *D_0023A358;
 extern Item *D_0023A368;
-extern s32 D_00246BF8[5];
 extern s32 (*D_00246C0C)[0x100];
 
 /* sorts the items held into the five lists of the screen */
