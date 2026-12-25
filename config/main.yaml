@@ -313,6 +313,7 @@ segments:
       - [0x00D860, asm, 25D860]
       - [0x00D900, c, 25D900]
       - [0x00D920, asm, 25D920]
+      - [0x00D9B0, c, 25D9B0]
       - [0x00DA60, c, 25DA60]
       - [0x00DA68, asm, 25DA68]
       - [0x00DBA0, c, 25DBA0]
