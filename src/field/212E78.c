@@ -2,6 +2,7 @@
 
 extern u8 D_00239DBC[];
 extern u8 D_00239DC8[];
+extern f32 D_00239E30;
 
 u8 *func_00212E78(void) {
     return D_00239DBC;
@@ -27,4 +28,11 @@ void func_00212E98(void *arg0, void *arg1) {
             *(f32 *)((u8 *)(arg1) + 0x50) = (f32) (temp_f1_2 - (temp_f1_2 * 0.02f));
         }
     }
+}
+
+f32 func_00212F00(s32 arg0) {
+    f32 temp_f20;
+
+    temp_f20 = D_00239E30 * 0.5f;
+    return temp_f20 * (*(f32 (**)(s32))0x100A60)(0x4000 - (arg0 >> 1));
 }

@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+GP = 0x4096F0
 
 
 def symbol_table(binary):
@@ -94,6 +95,8 @@ def check_object(obj, addresses, image, vram, names):
                     break
                 addend = (field << 16) + sext(int.from_bytes(text[low:low + 4], "little") & 0xFFFF)
                 words[k] = (words[k] & 0xFFFF0000) | (((value + addend + 0x8000) >> 16) & 0xFFFF)
+            elif kind == "R_MIPS_GPREL16":
+                words[k] = (words[k] & 0xFFFF0000) | ((value + sext(field) - GP) & 0xFFFF)
             else:
                 ok = False
                 break

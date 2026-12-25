@@ -1,0 +1,13 @@
+#include "common.h"
+
+extern void func_0012BCB8();
+extern s32 D_00161800;
+extern s32 D_00165674;
+extern s32 D_16D91C;
+
+void func_0012B488(void) {
+    if ((D_00161800 == 0) || (D_00165674 >= 0x65)) {
+        (*(s32 (**)(s32 *))0x1008AC)(&D_16D91C);
+    }
+    func_0012BCB8();
+}

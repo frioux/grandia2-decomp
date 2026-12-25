@@ -33,6 +33,7 @@ those two while a remote command runs.
 | `tools/decomp.py add <bin> <func>...` | cut the functions out into C files |
 | `tools/decomp.py diff <bin> <func>...` | compile and compare with the disc |
 | `tools/trivial.py <bin>...` | write every function whose shape is trivial |
+| `tools/m2c_batch.py <bin>...` | keep every m2c draft that already matches |
 
 `<bin>` is `main`, `field`, `battle`, `title`, `movie`, `ending` or
 `copylogo`.

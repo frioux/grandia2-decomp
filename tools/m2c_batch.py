@@ -21,6 +21,7 @@ from decomp import ROOT, add, asm_functions, function_text, size_of
 from match import check_object, symbol_table
 
 HEADER = '#include "common.h"\n'
+SMALL_DATA = "/* G: 8 */\n"   # for code that addresses data through $gp
 FIELD = re.compile(r"M2C_FIELD\(")
 
 
@@ -38,7 +39,7 @@ def rewrite_fields(code):
             i += 1
         parts.append(code[last:i - 1].strip())
         pointer, kind, offset = parts
-        code = code[:m.start()] + f"*({kind})((u8 *)({pointer}) + {offset})" + code[i:]
+        code = code[:m.start()] + f"(*({kind})((u8 *)({pointer}) + {offset}))" + code[i:]
     return code
 
 
@@ -57,6 +58,8 @@ def draft(name, body):
     # an unknown return type is a function nothing uses the value of
     code = re.sub(r"^M2C_UNK (?=\w+\()", "void ", code, flags=re.M)
     code = rewrite_fields(code.replace("M2C_UNK", "s32")).replace("NULL", "0")
+    # a call through a pointer at a fixed address needs parentheses
+    code = re.sub(r"\*\(([\w \*]+\(\*\*\)\([^()]*\))\)(0x[0-9A-F]+)\(", r"(*(\1)\2)(", code)
     start = re.search(rf"^[\w \*]*\b{name}\([^;]*\{{", code, re.M)
     if not start:
         return None
@@ -73,6 +76,24 @@ def unscaled(definition):
         definition = re.sub(rf"(?<![\w*])({name} [+-]= )(0x[0-9A-F]+|\d+)\b",
                             lambda m: m.group(1) + str(int(m.group(2), 0) // sizes[kind]), definition)
     return definition
+
+
+def variants_of(declarations, definition):
+    """Ways to say the same draft; m2c can't see what decides between them."""
+    found = [(declarations, definition)]
+    # a tail call's value may or may not be returned
+    if m := re.match(r"(?!void )[\w \*]+?\b(\w+\()", definition):
+        body = re.sub(r"\breturn (\w+\()", r"\1", definition)
+        found.append((declarations, "void " + body[m.start(1):]))
+    # a global that is dereferenced is a pointer
+    pointers = [re.sub(r"^extern (?:s32|u32) (D_\w+);$", r"extern u8 *\1;", d)
+                if (m := re.match(r"extern \w+ (D_\w+);$", d))
+                and re.search(rf"\*\({m.group(1)}\b|{m.group(1)} \+ ", definition) else d
+                for d in declarations]
+    if pointers != declarations:
+        found += [(pointers, f) for _, f in found[:]]
+    found += [(d, unscaled(f)) for d, f in found if unscaled(f) != f]
+    return found
 
 
 def assemble_file(text, declarations, definition):
@@ -106,6 +127,10 @@ def builds_and_matches(text, addresses, image, vram, names, workdir):
     return check_object(obj, addresses, image, vram, names) >= set(addresses)
 
 
+def uses_gp(body):
+    return any("%gp_rel(" in line for line in body)
+
+
 def attempt(job):
     name, address, body, image_path, vram, names = job
     try:
@@ -116,15 +141,10 @@ def attempt(job):
         return name, None
     declarations, definition = found
     image = Path(image_path).read_bytes()
-    variants = [(declarations, definition)]
-    # m2c can't see whether a tail call's value is returned
-    if m := re.match(r"(?!void )[\w \*]+?\b(\w+\()", definition):
-        body_void = re.sub(r"\breturn (\w+\()", r"\1", definition)
-        variants.append((declarations, "void " + body_void[m.start(1):]))
-    variants += [(d, unscaled(f)) for d, f in variants if unscaled(f) != f]
+    header = HEADER + (SMALL_DATA if uses_gp(body) else "")
     with tempfile.TemporaryDirectory() as workdir:
-        for d, f in variants:
-            text = assemble_file(HEADER, d, f)
+        for d, f in variants_of(declarations, definition):
+            text = assemble_file(header, d, f)
             if builds_and_matches(text, {name: address}, image, vram, names, workdir):
                 return name, (d, f)
     return name, None
@@ -165,6 +185,8 @@ def main():
                          if int(o, 16) <= start][-1]
                 path = ROOT / f"src/{binary}/{owner}.c"
                 text = assemble_file(path.read_text(), declarations, definition)
+                if uses_gp(functions[name][1]) and SMALL_DATA not in text:
+                    text = text.replace(HEADER, HEADER + SMALL_DATA)
                 wanted = {n: address if n == name else int(n[-8:], 16) if re.search(r"_[0-9A-F]{8}$", n)
                           else names[n] for n in defined_in(text)}
                 if builds_and_matches(text, wanted, image, b.vram, names, workdir):
@@ -175,7 +197,8 @@ def main():
                 config.write_text(before)
                 add(binary, name, functions, join=False)
                 path = ROOT / f"src/{binary}/{address:X}.c"
-                path.write_text(assemble_file(HEADER, declarations, definition))
+                header = HEADER + (SMALL_DATA if uses_gp(functions[name][1]) else "")
+                path.write_text(assemble_file(header, declarations, definition))
                 done += 1
         print(f"{binary}: {done} of {len(jobs)} drafts match", flush=True)
 
