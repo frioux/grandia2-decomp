@@ -27,12 +27,16 @@ import core  # noqa: E402
 LINES = ["\t#nop\n", "\t.set\tnoreorder\n", "\tnop\n", "\tc.lt.s\t$f0,$f1\n", "\tc.eq.d\t$f0,$f2\n",
          "\tdiv.s\t$f0,$f1,$f2\n", "\tsqrt.s\t$f0,$f1\n", "\trsqrt.s\t$f0,$f1,$f2\n", "\tdiv\t$0,$4,$5\n",
          "\tli.d\t$4,1.00000000000000005551e-1\n", "\tli.d\t$4,1.00000000000000000000e0\n", "\tb\t$L3\n",
-         "\tbne\t$2,$0,$L3\n"]
+         "\tbne\t$2,$0,$L3\n", "\tcvt.s.w\t$f0,$f1\n", "\tj\t$31\n", "\tjal\tfunc_00100000\n",
+         "\tbnel\t$2,$0,$L3\n", "\ttrunc.w.s\t$f0,$f1,$2\n"]
 
 
 def fixup_cases():
-    """Assembly reaching every rule of the fix-ups, alone and in threes."""
+    """Assembly reaching every rule of the fix-ups, alone and in threes, and
+    with each line in a delay slot gcc filled."""
     yield "".join(LINES)
+    for branch, slot in itertools.product(LINES, repeat=2):
+        yield f"\t.set\tnoreorder\n\t.set\tnomacro\n{branch}{slot}\t.set\tmacro\n\t.set\treorder\n"
     for three in itertools.product(LINES, repeat=3):
         yield "\tmove\t$2,$0\n" + "".join(three) + "\tj\t$31\n"
 

@@ -422,12 +422,12 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
 /* The nops the original assembler added and ee-as does not: hazard_nops() of
  * tools/compile.py, which tools/fast/selftest.py holds this to. gcc leaves the
  * nop a float compare needs to its assembler, which ee-as does not add in front
- * of a branch whose delay slot gcc has filled; and every float divide and square
- * root on the disc has two nops in front of it. Frees `text`; returns the new
+ * of a branch whose delay slot gcc has filled. divide_nops() below is the rest
+ * of it. Frees `text`; returns the new
  * text and its length. */
 static char *hazard_nops(char *text, size_t *len) {
-    /* at worst every line grows by the two nops */
-    char *out = xalloc(NULL, *len * 3 + 16), *at = out;
+    /* at worst every "#nop" becomes a "nop" */
+    char *out = xalloc(NULL, *len + 16), *at = out;
     int compared = 0;
     for (const char *line = text, *stop = text + *len; line < stop;) {
         const char *end = memchr(line, '\n', stop - line);
@@ -437,11 +437,6 @@ static char *hazard_nops(char *text, size_t *len) {
             memcpy(at, "\tnop\n", 5);
             at += 5;
         } else {
-            if (!strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) ||
-                !strncmp(line, "\trsqrt.s\t", 9)) {
-                memcpy(at, "\tnop\n\tnop\n", 10);
-                at += 10;
-            }
             memcpy(at, line, n);
             at += n;
         }
@@ -612,6 +607,7 @@ static int fix_stdin(void) {
         if ((len += got) + 1 == cap) text = xalloc(text, cap *= 2);
     text[len] = 0;
     text = hazard_nops(text, &len);
+    text = divide_nops(text, &len);
     text = double_then_branch(text, &len);
     fwrite(text, 1, len, stdout);
     free(text);
@@ -708,8 +704,8 @@ static void process(struct job *j, int worker) {
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
     asmtext = hazard_nops(asmtext, &len);
-    asmtext = double_then_branch(asmtext, &len);
     asmtext = divide_nops(asmtext, &len);
+    asmtext = double_then_branch(asmtext, &len);
     FILE *fixed = fopen(s, "wb");
     if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
     fclose(fixed);
