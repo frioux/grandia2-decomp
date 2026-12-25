@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Match what can be matched without a person: every function still in assembly.
+
+    sweep.py <binary> [--minutes N] [-j N] [--max-instructions N]
+             [--no-permute] [--permute-max-score N] [--redo]
+
+For each function up to the size limit: m2c's draft and its variants are
+scored; the near ones go through levers.py, closest first; what is left goes to
+the permuter with time in proportion to how close it is. A match is written to
+build/sweep/wins/<binary>/<func>.c as a complete file, every outcome to
+build/sweep/results.tsv. Stopping is safe: the next run skips what is done
+(--redo starts over). Add the wins with tools/fast/add_wins.py.
+
+Jump tables (rodata) are out of scope. -j defaults to half the cores.
+"""
+
+import argparse
+import json
+import multiprocessing
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import core  # noqa: E402
+import remote  # noqa: E402
+import source as csource  # noqa: E402
+
+OUT = core.ROOT / "build/sweep"
+RESULTS = OUT / "results.tsv"
+FIELDS = ["binary", "func", "bytes", "draft", "levers", "permute", "stage", "seconds", "how"]
+LEVER_MAX_SCORE = 1500
+
+
+def done(binary):
+    """{func: row} from earlier runs, last row winning."""
+    if not RESULTS.exists():
+        return {}
+    rows = (line.split("\t") for line in RESULTS.read_text().splitlines()[1:])
+    return {r[1]: dict(zip(FIELDS, r)) for r in rows if len(r) == len(FIELDS) and r[0] == binary}
+
+
+def record(**row):
+    OUT.mkdir(parents=True, exist_ok=True)
+    if not RESULTS.exists():
+        RESULTS.write_text("\t".join(FIELDS) + "\n")
+    with RESULTS.open("a") as f:
+        f.write("\t".join(str(row.get(k, "")) for k in FIELDS) + "\n")
+
+
+def win(binary, func, text, g):
+    path = OUT / f"wins/{binary}/{func}.c"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(csource.with_marker(csource.clean(csource.preprocess(text)), g))
+
+
+def drafts_of(binary, limit, jobs):
+    path = OUT / f"drafts-{binary}.json"
+    stamp = core.ROOT / "build/.split"
+    if path.exists() and (not stamp.exists() or path.stat().st_mtime > stamp.stat().st_mtime):
+        found = json.loads(path.read_text())
+        if found.get("limit", 0) >= limit:
+            return found["drafts"]
+    command = ["python3", "tools/fast/drafts.py", binary, "--max-instructions", str(limit), "-j", str(jobs),
+               "--out", str(path.relative_to(core.ROOT))]
+    if not shutil.which("m2c"):
+        command = ["tools/docker.sh", *command]
+    subprocess.run(command, cwd=core.ROOT, check=True, timeout=900)
+    found = json.loads(path.read_text())
+    path.write_text(json.dumps(dict(found, limit=limit)))
+    return found["drafts"]
+
+
+# --- levers, one function per worker process -----------------------------------
+
+_engine = None
+
+
+def init_worker(binary, tmp):
+    global _engine
+    _engine = core.Engine(core.Binary(binary), 1, tmp)
+
+
+def lever_job(job):
+    import levers
+    func, texts, deadline = job
+    start = time.time()
+    if start > deadline:
+        return func, None
+    try:
+        search = levers.Search(_engine, func, texts, rounds=3, keep=3, limit=2500)
+        score, chain, text, g = search.run()
+    except Exception as e:     # noqa: B902 - one function must not stop the sweep
+        return func, {"score": core.FAILED, "chain": (("error", repr(e)[:80]),), "text": texts[0], "g": 0,
+                      "tried": 0, "seconds": time.time() - start}
+    return func, {"score": score, "chain": chain, "text": text, "g": g, "tried": search.tried,
+                  "seconds": time.time() - start}
+
+
+def permute_budget(score):
+    """Seconds: the closer, the longer."""
+    return 45 if score <= 60 else 25 if score <= 200 else 12 if score <= 450 else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("binary", choices=list(core.BY_NAME))
+    ap.add_argument("--minutes", type=float, default=30)
+    ap.add_argument("-j", type=int)
+    ap.add_argument("--max-instructions", type=int, default=150)
+    ap.add_argument("--permute-max-score", type=int, default=450)
+    ap.add_argument("--no-permute", action="store_true")
+    ap.add_argument("--redo", action="store_true")
+    args = ap.parse_args()
+
+    if not core.can_compile():
+        remote.forward("tools/fast/sweep.py", sys.argv[1:], fetch=["build/sweep/results.tsv",
+                                                                   f"build/sweep/wins/{args.binary}"])
+
+    start = time.time()
+    deadline = start + args.minutes * 60
+    jobs = args.j or core.default_jobs()
+    binary = core.Binary(args.binary)
+    drafts = drafts_of(args.binary, args.max_instructions, jobs)
+    old = {} if args.redo else done(args.binary)
+    todo = {f: d for f, d in drafts.items()
+            if d["size"] <= 4 * args.max_instructions and d["address"] - binary.info.vram >= 0x40
+            and old.get(f, {}).get("stage") not in ("match", "levers", "permute")}
+    for func, d in todo.items():
+        binary.targets[func] = (d["address"], d["size"])
+    print(f"{len(todo)} functions with a draft to try ({len(old)} already recorded)", flush=True)
+
+    # 1. the drafts as they are
+    best = {}           # func -> (score, text)
+    texts = {f: d["texts"] for f, d in todo.items() if old.get(f, {}).get("draft") is None}
+    t0 = time.time()
+    compiles = 0
+    with core.Engine(binary, jobs) as engine:
+        stream = ((f, text, [f], None) for f, d in todo.items() for text in d["texts"])
+        ranked = {}
+        for i, (func, result) in enumerate(engine.stream(
+                ((f, i), text, [f], None) for f, d in todo.items() for i, text in enumerate(d["texts"]))):
+            compiles += 1
+            ranked.setdefault(func[0], []).append((result.score, func[1]))
+    for func, scores in ranked.items():
+        scores.sort()
+        best[func] = (scores[0][0], [todo[func]["texts"][i] for s, i in scores[:2] if s < core.FAILED]
+                      or todo[func]["texts"][:1])
+    print(f"drafts: {compiles} compiles in {time.time() - t0:.1f}s ({compiles / max(time.time() - t0, .01):.0f}/s); "
+          f"{sum(s == 0 for s, _ in best.values())} match, "
+          f"{sum(0 < s <= LEVER_MAX_SCORE for s, _ in best.values())} near, "
+          f"{sum(s >= core.FAILED for s, _ in best.values())} do not compile", flush=True)
+    wins = 0
+    for func, (score, found) in sorted(best.items()):
+        if score == 0:
+            win(args.binary, func, found[0], core.gp_limit(found[0]))
+            record(binary=args.binary, func=func, bytes=todo[func]["size"], draft=0, stage="match", how="m2c")
+            wins += 1
+
+    # 2. levers, closest first
+    queue = sorted((f for f, (s, _) in best.items() if 0 < s <= LEVER_MAX_SCORE
+                    and old.get(f, {}).get("stage") != "stuck"), key=lambda f: (best[f][0], todo[f]["size"]))
+    near = {}           # func -> lever outcome, for the permuter
+    t0, compiles = time.time(), 0
+    tmp = core.tmp_root()
+    import tempfile
+    workdir = tempfile.mkdtemp(prefix="g2sweep-", dir=tmp)
+    try:
+        with multiprocessing.Pool(jobs, init_worker, (args.binary, workdir)) as pool:
+            for func, out in pool.imap(lever_job, [(f, best[f][1], deadline) for f in queue]):
+                if out is None:
+                    continue
+                compiles += out["tried"]
+                how = "; ".join(d for _, d in out["chain"])
+                row = dict(binary=args.binary, func=func, bytes=todo[func]["size"], draft=best[func][0],
+                           levers=out["score"], seconds=f"{out['seconds']:.1f}", how=how)
+                if out["score"] == 0:
+                    win(args.binary, func, out["text"], out["g"])
+                    record(stage="levers", **row)
+                    wins += 1
+                    print(f"  {func}: {best[func][0]} -> 0 by {how}", flush=True)
+                else:
+                    record(stage="tried", **row)
+                    near[func] = out
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
+    print(f"levers: {compiles} compiles in {time.time() - t0:.0f}s "
+          f"({compiles / max(time.time() - t0, .01):.0f}/s); {wins} wins so far", flush=True)
+
+    # 3. the permuter, on what is closest
+    if not args.no_permute:
+        import permute
+        queue = sorted((f for f, o in near.items() if o["score"] <= args.permute_max_score),
+                       key=lambda f: (near[f]["score"], todo[f]["size"]))
+        iterations, spent = 0, 0.0
+        for func in queue:
+            budget = permute_budget(near[func]["score"])
+            if time.time() + budget / 2 > deadline or not budget:
+                break
+            out = near[func]
+            path = OUT / f"permute/{args.binary}-{func}.c"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(csource.with_marker(csource.clean(csource.preprocess(out["text"])), out["g"]))
+            row = dict(binary=args.binary, func=func, bytes=todo[func]["size"], draft=best[func][0],
+                       levers=out["score"])
+            try:
+                directory = permute.setup(binary, func, path)
+                found = permute.run(directory, min(budget, deadline - time.time()) / 60, jobs)
+            except (Exception, SystemExit) as e:    # noqa: B014 - pycparser rejects some drafts
+                record(stage="stuck", how=f"permuter: {str(e)[-80:]!r}", **row)
+                continue
+            iterations += found["iterations"]
+            spent += found["seconds"]
+            row.update(permute=found["best"], seconds=f"{found['seconds']:.0f}")
+            if found["best"] == 0:
+                win(args.binary, func, (directory / "best.c").read_text(), out["g"])
+                record(stage="permute", how="permuter", **row)
+                wins += 1
+                print(f"  {func}: {out['score']} -> 0 by the permuter in {found['seconds']:.0f}s", flush=True)
+            else:
+                record(stage="stuck", **row)
+        print(f"permuter: {iterations} candidates in {spent:.0f}s ({iterations / max(spent, 1):.0f}/s)", flush=True)
+
+    elapsed = time.time() - start
+    print(f"RESULT {wins} matches in {elapsed / 60:.1f} minutes ({wins / elapsed * 3600:.0f}/hour), -j{jobs}; "
+          f"wins in {(OUT / 'wins' / args.binary).relative_to(core.ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

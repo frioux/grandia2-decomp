@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Run decomp-permuter on one function that is close but does not match.
+
+    permute.py <binary> <func> [--minutes N] [-j N] [--source file.c]
+
+The C comes from parked/<binary>/<func>.c (work in progress, never linked),
+else from the file in src/<binary>/ that defines the function. The permuter
+makes random small edits, each compiled and scored by g2score
+(tools/fast/g2score.c), and stops at score 0 or after --minutes (default 5;
+0 only scores the C as it is).
+
+Prints `RESULT ZERO|BETTER|NONE` with the scores, the best candidate's source
+diff, and saves it to build/permute/<binary>/<func>/best.c. Confirm a zero the
+usual way (decomp.py add / diff, make check).
+
+decomp-permuter is fetched into build/fast/vendor/ on first use. The directory
+build/permute/<binary>/<func>/ is a normal permuter directory (base.c,
+compile.sh, target.o), except that scoring is replaced by g2score, so there is
+no objdump, shell or temporary object per candidate.
+"""
+
+import argparse
+import hashlib
+import json
+import multiprocessing
+import os
+import re
+import shutil
+import signal
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "fast"))
+import core  # noqa: E402
+import remote  # noqa: E402
+import source as csource  # noqa: E402
+import vendor  # noqa: E402
+
+ROOT = core.ROOT
+
+
+def setup(binary, func, path):
+    """Write the permuter directory; returns it."""
+    vendor.use()
+    from strip_other_fns import strip_other_fns
+    text = Path(path).read_text()
+    if func not in core.definitions(text):
+        sys.exit(f"{func}: not defined in {path}")
+    g = core.gp_limit(text)
+    address, words = binary.target(func)
+
+    d = ROOT / f"build/permute/{binary.name}/{func}"
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True)
+    (d / "base.c").write_text(strip_other_fns(csource.preprocess(text), func))
+    (d / "settings.toml").write_text(f'func_name = "{func}"\ncompiler_type = "gcc"\n')
+    (d / "job.json").write_text(json.dumps({"binary": binary.name, "func": func, "g": g}))
+    (d / "compile.sh").write_text(f"""#!/bin/sh
+# compile.sh <in.c> -o <out.o>, as g2score does it
+{core.CC1} "$1" -G{g} -lang-c -quiet -O2 -o "$3.s" && {core.AS} -EL -mcpu=r5900 -mabi=eabi -G{g} "$3.s" -o "$3" && rm "$3.s"
+""")
+    (d / "compile.sh").chmod(0o755)
+    # the original's code, for the permuter directory to be complete
+    (d / "target.s").write_text(f"\t.text\n\t.set noreorder\n\t.globl {func}\n\t.ent {func}\n{func}:\n"
+                                + "".join(f"\t.word 0x{w:08x}\n" for w in words) + f"\t.end {func}\n")
+    subprocess.run([core.AS, "-EL", "-mcpu=r5900", "-mabi=eabi", d / "target.s", "-o", d / "target.o"], check=True)
+    return d
+
+
+def permuter_main(d, argv):
+    """decomp-permuter with compiling and scoring replaced; runs in a child."""
+    vendor.use()
+    from src import candidate, main as permuter
+    job = json.loads((Path(d) / "job.json").read_text())
+    binary = core.Binary(job["binary"])
+    func = job["func"]
+    base = os.environ["G2_PERMUTE_TMP"]
+    engines = {}
+
+    def engine():
+        pid = os.getpid()       # one per worker process, made after the fork
+        if pid not in engines:
+            engines[pid] = core.Engine(binary, 1, base)
+        return engines[pid]
+
+    class Scorer:
+        PENALTY_INF = 10**9
+
+        def __init__(self, *_, **__):
+            pass
+
+    class Compiler:
+        def __init__(self, *_, show_errors=False, **__):
+            self.show_errors = show_errors
+
+    def compile_candidate(self, compiler, show_errors=False):
+        result = engine().evaluate(self.get_source(), [func], job["g"])[func]
+        if result.score >= core.FAILED:
+            if show_errors:
+                print("\n".join(result.notes))
+            return None
+        return result
+
+    def score_candidate(self, scorer, result):
+        if result is None:
+            score, digest = scorer.PENALTY_INF, "failed"
+        else:
+            score = result.score
+            digest = hashlib.sha256(struct.pack(f"<{len(result.ours)}I", *result.ours)).hexdigest()
+        self.score_value, self.score_hash = score, digest
+        return candidate.CandidateResult(score=score, hash=digest, source=self.get_source())
+
+    candidate.Candidate.compile = compile_candidate
+    candidate.Candidate.score = score_candidate
+    permuter.Scorer = Scorer
+    permuter.Compiler = Compiler
+    multiprocessing.set_start_method("fork", force=True)   # the patches must reach the workers
+    sys.argv = ["permuter.py", str(d), *argv]
+    permuter.main()
+
+
+def outputs(d):
+    """(score, directory) of the candidates the permuter saved, best first."""
+    found = []
+    for path in d.glob("output-*"):
+        try:
+            found.append((int((path / "score.txt").read_text()), path))
+        except (OSError, ValueError):
+            continue        # cut off mid-write
+    return sorted(found)
+
+
+def run(d, minutes, jobs, seed_args=()):
+    """Run the permuter on a set-up directory for up to `minutes`.
+
+    Returns {base, best, iterations, seconds, output}; output is the best
+    candidate's directory, or None if nothing beat the base."""
+    job = json.loads((d / "job.json").read_text())
+    log = d / "log.txt"
+    tmp = tempfile.mkdtemp(prefix="g2perm-", dir=core.tmp_root())
+    command = [sys.executable, "-u", str(Path(__file__).resolve()), "--permuter-main", str(d), "-j", str(jobs),
+               "--stop-on-zero", "--best-only", *seed_args]
+    start = time.time()
+    began = None
+    try:
+        with open(log, "w") as out:
+            child = subprocess.Popen(command, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, start_new_session=True,
+                                     env=dict(os.environ, G2_PERMUTE_TMP=tmp))
+            deadline = None
+            try:
+                while child.poll() is None:
+                    time.sleep(0.1)
+                    now = time.time()
+                    # the clock starts once the base is scored
+                    if deadline is None:
+                        if "base score = " in log.read_text(errors="replace"):
+                            began, deadline = now, now + minutes * 60
+                        elif now - start > 120:
+                            deadline = now
+                    if deadline is not None and now >= deadline:
+                        break
+            finally:
+                if child.poll() is None:
+                    os.killpg(child.pid, signal.SIGKILL)
+                    child.wait()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    text = log.read_text(errors="replace")
+    m = re.search(r"base score = (\d+)", text)
+    if not m:
+        raise RuntimeError(f"the permuter could not parse or compile {job['func']}:\n{text[-2000:]}")
+    base = int(m.group(1))
+    iterations = re.findall(r"iteration (\d+)", text)
+    best = outputs(d)
+    best = best[0] if best and best[0][0] < base else None
+    for _, path in outputs(d)[3:]:
+        shutil.rmtree(path)
+    result = {"base": base, "best": best[0] if best else base, "output": None,
+              "iterations": int(iterations[-1]) if iterations else 0, "seconds": time.time() - (began or start)}
+    if best:
+        result["output"] = best[1]
+        text = csource.with_marker(csource.clean((best[1] / "source.c").read_text()), job["g"])
+        (d / "best.c").write_text(text)
+    return result
+
+
+def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--permuter-main":
+        return permuter_main(sys.argv[2], sys.argv[3:])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("binary", choices=list(core.BY_NAME))
+    ap.add_argument("func")
+    ap.add_argument("--minutes", type=float, default=5)
+    ap.add_argument("-j", type=int, help="permuter processes (default: half the cores)")
+    ap.add_argument("--source", help="C file to start from")
+    args = ap.parse_args()
+
+    if not core.can_compile():
+        path = Path(args.source) if args.source else core.source_of(args.binary, args.func)
+        argv = sys.argv[1:]
+        if args.source:
+            argv = [str(path.resolve().relative_to(ROOT)) if a == args.source else a for a in argv]
+        remote.forward("tools/permute.py", argv, [path], fetch=[f"build/permute/{args.binary}/{args.func}/best.c"])
+
+    binary = core.Binary(args.binary)
+    path = Path(args.source) if args.source else core.source_of(args.binary, args.func)
+    d = setup(binary, args.func, path)
+    jobs = args.j or core.default_jobs()
+    result = run(d, args.minutes, jobs)
+    tag = "ZERO" if result["best"] == 0 else "BETTER" if result["best"] < result["base"] else "NONE"
+    seconds = max(result["seconds"], 0.001)
+    print(f"RESULT {tag} {args.binary} {args.func} base={result['base']} best={result['best']} "
+          f"iterations={result['iterations']} seconds={seconds:.0f} rate={result['iterations'] / seconds:.0f}/s -j{jobs}")
+    if result["base"] == 0:
+        print(f"{path.relative_to(ROOT) if path.is_relative_to(ROOT) else path} already matches.")
+    if result["output"]:
+        print(f"--- best candidate vs base; full source in {(d / 'best.c').relative_to(ROOT)}")
+        lines = (result["output"] / "diff.txt").read_text().splitlines()
+        print("\n".join(lines[:150]))
+        if result["best"]:
+            print("--- what still differs")
+            with core.Engine(binary, 1) as engine:
+                core.show_diff(engine.evaluate((d / "best.c").read_text(), [args.func])[args.func])
+
+
+if __name__ == "__main__":
+    main()

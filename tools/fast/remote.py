@@ -45,7 +45,7 @@ def forward(tool, argv, sources=(), fetch=()):
     """Run `tool argv` remotely with `sources` copied over; copy `fetch` paths back."""
     if os.environ.get("FAST_REMOTE"):
         sys.exit("the compilers are missing on the build machine: run tools/remote.sh make setup")
-    patterns = ("tools/*.py", "tools/fast/*.py", "tools/fast/*.c", "include/*.h", "config/symbol_addrs*.txt",
+    patterns = ("tools/*.py", "tools/fast/*.py", "tools/fast/*/*.py", "tools/fast/*.c", "include/*.h", "config/symbol_addrs*.txt",
                 "parked/*/*.c")
     paths = [p for pattern in patterns for p in ROOT.glob(pattern)]
     for source in sources:
@@ -63,5 +63,6 @@ def forward(tool, argv, sources=(), fetch=()):
     status = subprocess.run([*ssh_command(), host(), command], input=json.dumps(job), text=True).returncode
     for pattern in fetch:
         source = f"{host()}:{directory()}/./{pattern}"
-        subprocess.run(["rsync", "-auR", "-e", shlex.join(ssh_command()), source, f"{ROOT}/"])
+        # the tool may not have produced it
+        subprocess.run(["rsync", "-auR", "-e", shlex.join(ssh_command()), source, f"{ROOT}/"], stderr=subprocess.DEVNULL)
     sys.exit(status)

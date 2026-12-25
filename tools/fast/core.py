@@ -56,6 +56,11 @@ def build_engine():
     os.replace(part, ENGINE)
 
 
+def tmp_root():
+    """Scratch space, on tmpfs where there is one."""
+    return "/dev/shm" if os.path.isdir("/dev/shm") else None
+
+
 def gp_limit(text):
     marker = re.search(r"^/\* G: (\d+) \*/$", text, re.M)
     return int(marker.group(1)) if marker else 0
@@ -156,12 +161,11 @@ class Result:
 class Engine:
     """One g2score process with `workers` compile threads."""
 
-    def __init__(self, binary, workers=None):
+    def __init__(self, binary, workers=None, tmp=None):
         build_engine()
         self.binary = binary
         self.workers = workers or default_jobs()
-        shm = "/dev/shm" if os.path.isdir("/dev/shm") else None
-        self.work = tempfile.mkdtemp(prefix="g2fast-", dir=shm)
+        self.work = tempfile.mkdtemp(prefix="g2fast-", dir=tmp or tmp_root())
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
              "-c", str(CC1), "-a", str(AS)], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
