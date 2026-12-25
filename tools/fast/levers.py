@@ -297,6 +297,30 @@ def tail_return(unit):
         t.type.names = old
 
 
+def call_through_word(unit):
+    """a call through a pointer at a constant address as one read through an s32 (or u32), which stores of that type cannot pass"""
+    found = []
+    for node, parent, slot in list(walk(unit.func.body)):
+        if isinstance(node, A.FuncCall) and isinstance(node.name, A.UnaryOp) and node.name.op == "*" \
+                and isinstance(node.name.expr, A.Cast) and isinstance(node.name.expr.expr, A.Constant) \
+                and isinstance(node.name.expr.to_type.type, A.PtrDecl) and isinstance(node.name.expr.to_type.type.type, A.PtrDecl):
+            found.append(node)
+    for word in ("s32", "u32"):
+        undo = []
+        for call in found:
+            old = call.name
+            outer = copy.deepcopy(old.expr.to_type)
+            outer.type = old.expr.to_type.type.type
+            through = copy.deepcopy(old.expr.to_type)
+            through.type = A.PtrDecl([], A.TypeDecl(None, [], None, A.IdentifierType([word])))
+            call.name = A.Cast(outer, A.UnaryOp("*", A.Cast(through, old.expr.expr)))
+            undo.append((call, old))
+        if found:
+            yield f"calls read the pointer as {word}"
+        for call, old in undo:
+            call.name = old
+
+
 def no_tail_call(unit):
     """NO_TAIL_CALL() after a call in last position: jal and return, not j"""
     found = list(tail_calls(unit.func))
@@ -1023,7 +1047,7 @@ def constant_value(node):
         return None
 
 
-LEVERS = [advance_pointer, tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
+LEVERS = [advance_pointer, call_through_word, tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
           global_array, switch_form, volatile, call_arguments, statement_move, empty_loop,
           float_constants, float_casts, load_temps]

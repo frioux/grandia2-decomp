@@ -1,5 +1,5 @@
-/* PARKED at score 60: the load of the clearing routine's pointer is one
- * instruction out of place. */
+/* PARKED at score 30: the list pointer and the item pointer are loaded in the
+ * other order before the clearing call. */
 #include "common.h"
 
 typedef struct  {
@@ -20,7 +20,8 @@ void func_001A4300(s32 flag) {
     s8 *held;
     s32 i;
     D_002468A8[0] = (D_002468A8[1] = (D_002468A8[2] = (D_002468A8[3] = (D_002468A8[4] = (D_002468A8[5] = 0)))));
-    (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00237398[0], 0, 0x1800);
+((s32 (*)(void *, s32, s32)) *((s32 *) 0x10199C))
+(D_00237398[0], 0, 0x1800);
     held = ((s8 *) save) + 0x24;
     for (i = 1; i < 0x320; i++) {
         item++;
