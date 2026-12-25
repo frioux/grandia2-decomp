@@ -143,6 +143,7 @@ address" or "keeps its tests apart":
 | a global's `%hi` kept in a saved register across calls | a scalar `extern`, not an element of an array |
 | a path jumps into the middle of another branch's block (past its first call) | `goto` a label there; a confirm that ends as cancel does, without the sound |
 | a switch value or index reloaded into the register of a member pointer | assign the pointer again (`m = D;`) rather than reading through the global |
+| a run of float stores of the same few constants in another order | chain the pairs across the two arrays: `to[0] = from[0] = 320.0f;` |
 | a loop counter and an index into the same array in two registers | two variables, `for (i = 0, k = 0; ...; i++, k++)` |
 
 

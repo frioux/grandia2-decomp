@@ -161,7 +161,10 @@ def search(engine, template, func, limit, minutes):
         else:       # stuck: perturb the best so far
             state = template.shuffled(best[1], rng)
             seen.discard(state)
-            current = score([state])[0]
+            found = score([state])
+            if not found:       # out of time
+                break
+            current = found[0]
         best = min(best, current)
     return (*best, len(seen))
 

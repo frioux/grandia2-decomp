@@ -1,0 +1,143 @@
+/* PARKED: score 435 (the disc is 1584 bytes). Differences: which of v1/a1
+ * holds the values stored when an 0xExxx message is dropped, and the order of
+ * the instructions that build the newline's address after the first and second
+ * lines. */
+#include "common.h"
+#include "field_msg.h"
+
+#define NAME_SIZE 0x12
+
+/* An item record; its name comes first, padded with spaces. */
+typedef struct {
+    u8 name[0x50];
+} Item;
+
+typedef struct {
+    u8 b[3];
+} ChoiceTail;
+
+extern Item *D_0023A368;
+extern ChoiceTail D_0023FCE0;
+extern u8 *D_00236E20; /* buffer for messages built in memory */
+extern u16 D_00236EA4; /* frames until the message closes itself */
+extern FieldPad *D_00239834;
+extern u8 *D_0023A358; /* the game's save data */
+
+void MsgReset(void);
+void MsgPlaySound(s32 sound);
+void func_00191D90(void);
+void func_001956E8(s32 arg);
+void func_0019EC30(u8 *text, u32 *width, s32 length);
+
+/* Builds and runs a choice of up to three items. */
+void func_00195828(s16 item0, s16 item1, s16 item2) {
+    s32 length[3];
+    s32 count[3];
+    u32 width[4];
+    u8 text[3][NAME_SIZE];
+    s16 items[3];
+    u8 newline = 0x1F;
+    u16 head = 0x8017;
+    u16 next = 0x17;
+    u8 box = 2;
+    ChoiceTail tail = D_0023FCE0;
+    char label[11] = STR_0023FCE8;
+    u16 size;
+    s32 i;
+    s32 j;
+    s32 offset;
+
+    items[0] = item0;
+    items[1] = item1;
+    items[2] = item2;
+    text[2][0] = 0x22;
+    text[1][0] = 0x22;
+    length[2] = 1;
+    length[1] = 1;
+    length[0] = 1;
+    count[2] = 1;
+    count[1] = 1;
+    size = 0;
+    text[0][0] = 0x22;
+    count[0] = 1;
+    if ((gMsg.id & 0xF000) == 0xE000) {
+        func_001956E8(2);
+        gMsg.id = MSG_NONE;
+        gWin.state = WIN_CLOSED;
+        D_00236EA4 = 0;
+    }
+    for (i = 0; i < 3; i++) {
+        if (items[i] != 0) {
+            j = 0;
+            if (D_0023A368[items[i]].name[0] == 0x20) {
+                while (++j < NAME_SIZE && D_0023A368[items[i]].name[j] == 0x20) {
+                }
+            }
+            for (; j < NAME_SIZE; j++) {
+                text[i][length[i]++] = D_0023A368[items[i]].name[j];
+                count[i]++;
+            }
+        }
+    }
+    if (items[0] != 0) {
+        size += 0x2000;
+    }
+    if (items[1] != 0) {
+        size += 0x2000;
+    }
+    if (items[2] != 0) {
+        size += 0x2000;
+    }
+    width[3] = 0;
+    width[2] = 0;
+    width[1] = 0;
+    width[0] = 0;
+    func_0019EC30(text[0], &width[0], count[0]);
+    func_0019EC30(text[1], &width[1], count[1]);
+    func_0019EC30(text[2], &width[2], count[2]);
+    width[3] = width[0];
+    if (width[3] < width[1]) {
+        width[3] = width[1];
+    }
+    if (width[3] < width[2]) {
+        width[3] = width[2];
+    }
+    func_0019EC30((u8 *)label, &width[3], 11);
+    offset = 5;
+    size |= width[3];
+    func_00191D90();
+    sysMemset(D_00236E20, 0, 0x400);
+    sysMemcpy(D_00236E20, &head, 2);
+    sysMemcpy(D_00236E20 + 2, &size, 2);
+    sysMemcpy(D_00236E20 + 4, text[0], length[0]);
+    sysMemcpy(D_00236E20 + (length[0] + 4), (u8 *)label, 11);
+    {
+        u8 *end = D_00236E20 + (length[0] + 15);
+
+        length[0] += 11;
+        sysMemcpy(end, &newline, 1);
+    }
+    if (items[1] != 0) {
+        offset = 6;
+        sysMemcpy(D_00236E20 + 5 + length[0], text[1], length[1]);
+        sysMemcpy(D_00236E20 + length[1] + (length[0] + 5), (u8 *)label, 11);
+        length[1] += 11;
+        sysMemcpy(D_00236E20 + length[1] + (length[0] + 5), &newline, 1);
+    }
+    if (items[2] != 0) {
+        sysMemcpy(D_00236E20 + length[1] + (length[0] + offset), text[2], length[2]);
+        sysMemcpy(D_00236E20 + offset + length[0] + length[1] + length[2], (u8 *)label, 11);
+        length[2] += 11;
+    }
+    sysMemcpy(D_00236E20 + offset + length[0] + length[1] + length[2], tail.b, 3);
+    offset += 3;
+    sysMemcpy(D_00236E20 + offset + length[0] + length[1] + length[2], &next, 2);
+    offset += 2;
+    sysMemcpy(D_00236E20 + offset + length[0] + length[1] + length[2], &box, 1);
+    MsgReset();
+    gMsg.id = 0xC000;
+    gMsg.script = D_00236E20;
+    D_0023A358[0x22] |= 0x80;
+    D_00239834->pressed &= 0xFFFFFFF9;
+    MsgPlaySound(9);
+}

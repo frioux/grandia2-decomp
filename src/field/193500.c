@@ -1,18 +1,18 @@
-/* PARKED: about 75-77%, same size. Loop registers differ (disc walks the text in a3 and keeps the line start in a0; the increment of the pointer is separate from the load), and name+length is added after the sysMemcpy call with the operands the other way round. Behaviour believed right. */
 #include "common.h"
 #include "field_msg.h"
 
 u8 *MsgFind(u16 id);
-u8 *func_001932F0(u8 *script);
+u8 *MsgSkipPrelude(u8 *script);
 
+/* Copies name `face`, a line of the map's name message, to `name`; returns the
+ * number of characters in it. */
 s32 MsgNameCopy(s32 face, char *name) {
     s32 line = 0;
     s32 count = 0;
     s32 length;
     u8 *script;
-    u8 *start;
+    u8 *p;
     u32 code;
-    u8 ch;
     if (func_00192360(0x8F9) != 0) {
         script = MsgFind(0x1101);
     } else {
@@ -20,42 +20,45 @@ s32 MsgNameCopy(s32 face, char *name) {
     }
     if (script != (u8 *)-1) {
         gWin.flags &= ~WIN_PAGE_DONE;
-        script = func_001932F0(script);
+        script = MsgSkipPrelude(script);
         if (*script < 3) {
             name[0] = 0;
             return 0;
         }
         script += 2;
         length = 1;
-        start = script;
+        p = script;
         while (1) {
-            code = *script;
+            code = *p;
             if (line == face) {
                 if (code >= 0x20) {
+                    code = *p; /* read twice, as the disc has it */
                     count++;
                 }
             }
-            ch = code;
-            if (ch == 0x1F) {
+            if ((u8)code == 0x1F) {
                 if (line == face) {
                     line++;
                     break;
                 }
                 line++;
                 length = 1;
-                start = script + 1;
+                script = p + 1;
             }
-            script++;
-            if (ch == 0x17) {
-                if ((*(script++)) == 0) {
+            p++;
+            if ((u8)code == 0x17) {
+                if (*p++ == 0) {
                     break;
                 }
             }
             length++;
         }
-        length--;
-        sysMemcpy(name, start, length);
-        name[length] = 0;
+        {
+            u32 size = length - 1;
+
+            sysMemcpy(name, script, size);
+            name[size] = 0;
+        }
     } else {
         name[0] = 0;
     }
