@@ -15,6 +15,7 @@ extern s32 D_002CEEA8;
 extern s32 D_002E6E70;
 
 void func_00250C98(s32 arg0, s32 arg1, s32 arg2) {
+    /* from the permuter: the two buffer addresses have to be held in variables */
     int new_var2;
     int new_var;
     func_0025F620(0xF);

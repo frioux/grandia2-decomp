@@ -3,25 +3,28 @@
 void func_00278180(void) {
 }
 
-s32 func_00278188(void *arg0, void **arg1) {
-    s32 temp_v1;
+typedef struct {
+    u8 data[0x180000];
+    s32 read;
+    s32 write;
+    s32 size;
+} Ring;
 
-    temp_v1 = *(s32 *)((u8 *)(arg0) + 0x180008) - *(s32 *)((u8 *)(arg0) + 0x180004);
-    if (temp_v1 != 0) {
-        *arg1 = arg0 + *(s32 *)((u8 *)(arg0) + 0x180000);
+s32 func_00278188(Ring *ring, u8 **out) {
+    s32 space = ring->size - ring->write;
+
+    if (space != 0) {
+        *out = (u8 *)ring + ring->read;
     }
-    return temp_v1;
+    return space;
 }
 
-void func_002781B8(void *arg0, s32 arg1) {
-    s32 temp_a3;
-    s32 temp_t0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    temp_a3 = *((s32 *) (((u8 *) arg0) + 0x180008));
-    temp_t0 = *((s32 *) (((u8 *) arg0) + 0x180004));
-    temp_v0 = temp_a3 - temp_t0;
-    temp_v0_2 = (arg1 < temp_v0) ? (arg1) : (temp_v0);
-    *((s32 *) (((u8 *) arg0) + 0x180000)) = (s32) (((s32) ((*((s32 *) (((u8 *) arg0) + 0x180000))) + temp_v0_2)) % temp_a3);
-    *((s32 *) (((u8 *) arg0) + 0x180004)) = (s32) (temp_t0 + temp_v0_2);
+void func_002781B8(Ring *ring, s32 n) {
+    s32 size = ring->size;
+    s32 write = ring->write;
+    s32 space = size - write;
+    s32 take = n < space ? n : space;
+
+    ring->read = (ring->read + take) % size;
+    ring->write = write + take;
 }

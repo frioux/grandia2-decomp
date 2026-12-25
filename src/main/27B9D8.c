@@ -275,3 +275,25 @@ void sdPanVolume(s32 base, s32 gain, s32 volume, s32 pan, s32 *left, s32 *right)
     *left = level * D_003F3800[pan * 2] / 10000;
     *right = level * D_003F3800[pan * 2 + 1] / 10000;
 }
+
+s8 *func_0027C020(s8 *dst, s8 *src) {
+    s32 keep = 1;
+
+    while (*src != '\n') {
+        s8 c = *src;
+
+        if (c <= ' ') {
+            c = 0;
+        }
+        src++;
+        if (c == ';') {
+            c = 0;
+            keep = 0;
+        }
+        if (c != 0 && keep != 0) {
+            *dst++ = c;
+        }
+    }
+    *dst = 0;
+    return src + 1;
+}

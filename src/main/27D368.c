@@ -1,0 +1,13 @@
+#include "common.h"
+
+extern void func_002A5320(void *, s32);
+extern s32 D_1140790;
+
+void *func_0027D368(s32 arg0, s32 arg1) {
+    void *temp_s0;
+    s16 temp_new;
+    temp_s0 = *((s32 *) (((arg0 * 0x70) + (arg1 * 0x1C)) + ((u8 *) (&D_1140790))));
+    func_002A5320(temp_s0, temp_s0 + 0x100);
+    temp_new = ((*((s32 *) (((u8 *) temp_s0) + 0x58))) < (*((s32 *) (((u8 *) temp_s0) + 0xD8)))) << 7;
+    return temp_s0 + temp_new;
+}

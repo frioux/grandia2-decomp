@@ -37,3 +37,11 @@ void func_00257930(f32 fparg0, f32 fparg1) {
     D_002E71FC = fparg0;
     D_002E7200 = fparg1;
 }
+
+extern f32 D_002E7208, D_002E720C, D_002E7210;
+
+void func_00257948(f32 a, f32 unused, f32 b) {
+    D_002E7208 = a;
+    D_002E720C = b;
+    D_002E7210 = b;
+}

@@ -2,10 +2,9 @@
 
 extern void func_00279DE0(s32 *);
 extern s32 D_003F3680[];
-extern s32 D_0040180C;
 extern volatile s32 D_0040180C;
-extern s32 D_00401804;
-extern s32 D_00401808;
+extern volatile s32 D_00401804;
+extern volatile s32 D_00401808;
 extern volatile s32 D_00401818;
 /* G: 8 */
 
@@ -22,8 +21,7 @@ s32 func_002772D8(void) {
 }
 
 void func_002772E8(void) {
-    int new_var;
-    int new_var2;
-  new_var2 = (new_var = 1); do { D_00401804 = new_var2; D_00401808 = 0; } while (0);
+    D_00401804 = 1;
+    D_00401808 = 0;
     D_00401818 = 0;
 }
