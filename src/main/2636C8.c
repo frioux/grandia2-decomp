@@ -30,3 +30,55 @@ void func_00263718(M *m, P *in, s32 a) {
     p.z = in->x * m->m[0][2] + in->y * m->m[1][2] + in->z * m->m[2][2] + m->m[3][2];
     func_00269498(a, &p);
 }
+
+typedef struct {
+    u8 pad[8];
+    u16 mask;
+    u16 count;
+} S;
+
+s32 func_002637E0(S *s, s32 want) {
+    s32 i;
+    s32 n;
+    u32 mask;
+    s32 bit;
+
+    if (s == 0) {
+        return -1;
+    }
+    n = s->count & 0xF;
+    mask = s->mask;
+    for (i = 0; i < n; i++) {
+        bit = 0;
+        if (mask & 1) {
+            bit = 1;
+        } else if (mask & 0x2002) {
+            bit = (mask & 2) ? 2 : 0x2000;
+        } else if (mask & 4) {
+            bit = 4;
+        } else if (mask & 0x48) {
+            bit = (mask & 8) ? 8 : 0x40;
+        } else if (mask & 0x10) {
+            bit = 0x10;
+        } else if (mask & 0x20) {
+            bit = 0x20;
+        } else if (mask & 0x80) {
+            bit = 0x80;
+        } else if (mask & 0x100) {
+            bit = 0x100;
+        } else if (mask & 0x200) {
+            bit = 0x200;
+        } else if (mask & 0x400) {
+            bit = 0x400;
+        } else if (mask & 0x1800) {
+            bit = (mask & 0x800) ? 0x800 : 0x1000;
+        }
+        if (bit != 0) {
+            if (want == bit) {
+                return i;
+            }
+            mask &= ~bit;
+        }
+    }
+    return -1;
+}
