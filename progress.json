@@ -116,14 +116,14 @@
   {
    "name": "BATTLE.BIN",
    "functions": 678,
-   "matched_functions": 297,
+   "matched_functions": 306,
    "code": 364156,
-   "matched_code": 39280,
+   "matched_code": 41436,
    "game": {
     "functions": 647,
-    "matched_functions": 266,
+    "matched_functions": 275,
     "code": 357764,
-    "matched_code": 32888
+    "matched_code": 35044
    },
    "libraries": {
     "libgcc": {
@@ -137,14 +137,14 @@
   {
    "name": "GR2TITLE.BIN",
    "functions": 290,
-   "matched_functions": 176,
+   "matched_functions": 183,
    "code": 63440,
-   "matched_code": 18768,
+   "matched_code": 19332,
    "game": {
     "functions": 259,
-    "matched_functions": 145,
+    "matched_functions": 152,
     "code": 57048,
-    "matched_code": 12376
+    "matched_code": 12940
    },
    "libraries": {
     "libgcc": {
