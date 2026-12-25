@@ -1478,10 +1478,34 @@ class Decompiler:
         x, y = arms[0].reg[register], arms[1].reg[register]
         t = "f32" if register.startswith("$f") else "s32"
         value = E("?:", condition, x, y, t=t, seq=condition.seq)
-        if found := self.hoist(condition, x, y):
+        if found := self.conversion(x, y) or self.conversion(y, x) or self.hoist(condition, x, y):
             value = found
         state.write(register, value)
         return join
+
+    def conversion(self, x, y):
+        """(f32) of a u32 and (u32) of a float are two branches in the object
+        code: the arms x and y put back into the cast they came from."""
+        def int_to_float(e):
+            return e.a[1] if e.kind == "cast" and e.a[0] == "f32" else None
+
+        def plain(e):
+            """e without the bit casts around it."""
+            while e.kind == "bits":
+                e = e.a[0]
+            return e
+
+        x, y = plain(x), plain(y)
+        value = int_to_float(x)
+        if value is not None and y.kind == "bin" and y.a[0] == "*" and y.a[2].kind == "fk" and y.a[2].a[0] == 2.0:
+            halves = int_to_float(y.a[1])
+            if halves is not None and halves.kind == "bin" and halves.a[0] == "|" \
+                    and halves.a[2].kind == "bin" and halves.a[2].a[0] == ">>":
+                return E("cast", "f32", E("cast", "u32", value, t="u32", seq=value.seq), t="f32", seq=value.seq)
+        if x.kind == "cast" and x.a[0] == "s32" and y.kind == "bin" and y.a[0] == "|" and y.a[2].kind == "k" \
+                and y.a[2].a[0] == 0x80000000:
+            return E("cast", "u32", x.a[1], t="u32", seq=x.seq)
+        return None
 
     def hoist(self, condition, x, y):
         """`(v - (c ? 1 : 21)) * 5` is compiled as `c ? (v - 1) * 5 :
@@ -1960,6 +1984,21 @@ def search(source, names, engine):
     return best, {n: why for n, why in gave.items() if n not in best}
 
 
+def signed_half(word):
+    return (word & 0xFFFF) - ((word & 0x8000) << 1)
+
+
+def saved(words):
+    """(integer, float) registers the prologue saves, besides $ra and $fp."""
+    ints, floats = [], []
+    for w in words[1:16]:
+        if w >> 16 & 0xFFE0 == 0xFFA0 and w >> 16 & 31 not in (30, 31):     # sd r, k($sp)
+            ints.append(w >> 16 & 31)
+        elif w >> 26 == 0x39 and w >> 21 & 31 == 29:                        # swc1 f, k($sp)
+            floats.append(w >> 16 & 31)
+    return ints, floats
+
+
 def cluster(source, best):
     """Group the near misses by what differs first: the operations only the
     disc has there and those only ours has, or for equal operations the first
@@ -1995,7 +2034,13 @@ def cluster(source, best):
             if found:
                 break
         if found:
-            groups.setdefault(found[1], []).append((r.score, name, found[0]))
+            key = found[1]
+            disc, mine = saved(theirs), saved(ours)
+            if disc != mine:        # a value kept across a call by one and not the other, before anything else
+                key = f"saved registers: disc {len(disc[0])}+{len(disc[1])}f, ours {len(mine[0])}+{len(mine[1])}f"
+            elif theirs[0] != ours[0]:
+                key = f"locals: frame {-signed_half(theirs[0])} against {-signed_half(ours[0])}"
+            groups.setdefault(key, []).append((r.score, name, found[0]))
     for key, members in sorted(groups.items(), key=lambda x: -len(x[1])):
         print(f"{len(members):4} {key}:  " + " ".join(f"{n}@{at}:{s}" for s, n, at in sorted(members)[:6]))
 
