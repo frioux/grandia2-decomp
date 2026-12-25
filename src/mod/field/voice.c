@@ -117,7 +117,11 @@ static s32 loadIndex(s32 map) {
     }
     entryCount = 0;
     indexMap = -1;
-    if (packSector < 0 || func_00275340(PACK_NAME, pack, 0, 2) != 2 || header->magic != PACK_MAGIC) {
+    if (packSector < 0 || func_00275340(PACK_NAME, pack, 0, 2) != 2) {
+        return 0;
+    }
+    if (header->magic != PACK_MAGIC) {
+        packSector = -1; /* not a pack: don't read it again */
         return 0;
     }
     for (i = 0; i < header->maps && i < 255; i++) {
@@ -156,6 +160,12 @@ static u32 find(u32 offset) {
         }
     }
     return 0;
+}
+
+/* Whether the box's text is from the map's messages: the game also makes
+ * messages up as it runs (a number, a list, a built-in one). */
+static s32 fromMap(void) {
+    return gMsg.id != 0x1FFF && gMsg.id != 0xC000 && gMsg.id != 0xEF00;
 }
 
 /* An unused record of the sound table, to describe the clip's stream. */
@@ -232,7 +242,7 @@ void modMsgLayout(void) {
     voiceLayouts[voiceLayoutCount++ & 63] = offset;
 #endif
     voiceStatus.offset = offset;
-    if (map == indexMap || loadIndex(map)) {
+    if (fromMap() && (map == indexMap || loadIndex(map))) {
         u32 clip = find(offset);
 
         if (clip != 0 && clip != playing) {
