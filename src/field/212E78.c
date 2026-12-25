@@ -10,3 +10,21 @@ u8 *func_00212E78(void) {
 u8 *func_00212E88(void) {
     return D_00239DC8;
 }
+
+void func_00212E98(void *arg0, void *arg1) {
+    f32 temp_f1;
+    f32 temp_f1_2;
+    s16 temp_a0;
+
+    if (*(s32 *)((u8 *)(arg0) + 8) & 0x200) {
+        temp_a0 = *(s16 *)((u8 *)(arg0) + 0x1C);
+        if (temp_a0 >= 0x33) {
+            temp_f1 = *(f32 *)((u8 *)(arg1) + 0x50);
+            *(f32 *)((u8 *)(arg1) + 0x50) = (f32) (temp_f1 + (temp_f1 * 0.02f));
+        }
+        if (temp_a0 < -0x32) {
+            temp_f1_2 = *(f32 *)((u8 *)(arg1) + 0x50);
+            *(f32 *)((u8 *)(arg1) + 0x50) = (f32) (temp_f1_2 - (temp_f1_2 * 0.02f));
+        }
+    }
+}

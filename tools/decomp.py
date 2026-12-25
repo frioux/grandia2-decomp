@@ -76,9 +76,9 @@ def cmd_draft(args):
         subprocess.run(["m2c", "--target", "mipsee-gcc-c", f.name], check=True)
 
 
-def add(binary, name, functions):
+def add(binary, name, functions, join=True):
     """Cut the function out of its asm segment into a C file (the one before it
-    when that ends where the function starts)."""
+    when that ends where the function starts, unless join is False)."""
     address, body = lookup(functions, name)
     if any(re.search(r"\bjr\s+\$(?!ra)", line) for line in body):
         sys.exit(f"{name}: has a jump table, whose rodata this tool can't place")
@@ -101,7 +101,7 @@ def add(binary, name, functions):
     if start > seg_start:
         new.append((seg_start, "asm", seg_name))
     previous = segments[k - 1] if k else None
-    if start == seg_start and previous and previous[2] == "c":
+    if join and start == seg_start and previous and previous[2] == "c":
         c_name = previous[3]
     else:
         c_name = f"{address:X}"

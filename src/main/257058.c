@@ -7,6 +7,8 @@ extern char D_003FBE70[];
 extern char D_003FBE80[];
 extern char D_003FBE90[];
 extern char D_003FBEA0[];
+extern void func_00266490(s32);
+extern void func_00268540(s32, s32);
 
 void njCardinalSpline(void) {
     func_002A6A80(D_003FBE38);
@@ -33,4 +35,9 @@ void njClipZ(void) {
 
 void njCloseBinary(void) {
     func_002A6A80(D_003FBEA0);
+}
+
+void func_002570C0(s32 arg0) {
+    func_00266490(0x1A);
+    func_00268540(arg0, 0);
 }

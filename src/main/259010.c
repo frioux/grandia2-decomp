@@ -11,3 +11,7 @@ void njFlipFrameBuffer(void) {
 void func_00259020(void) {
     D_002E7168 = 0;
 }
+
+void func_00259030(void) {
+    D_002E7168 = 1;
+}

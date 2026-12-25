@@ -11,3 +11,7 @@ void njCalcPoints(void) {
 void njCalcScreen(void) {
     func_002A6A80(D_003FBDF0);
 }
+
+s32 func_00256D48(void) {
+    return 0x500000;
+}

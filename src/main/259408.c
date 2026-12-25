@@ -1,4 +1,11 @@
 #include "common.h"
 
+extern void func_00272C20(s32, s32, u16, u16);
+
 void func_00259408(void) {
+}
+
+s32 func_00259410(s32 arg0, void *arg1) {
+    func_00272C20(arg0 + 0x18, *(s32 *)((u8 *)(arg1) + 0), *(u16 *)((u8 *)(arg1) + 4), *(u16 *)((u8 *)(arg1) + 6));
+    return 1;
 }

@@ -9,6 +9,8 @@ extern char D_003FC218[];
 extern char D_003FC230[];
 extern char D_003FC248[];
 extern char D_003FC260[];
+extern s32 D_002E718C;
+extern s32 D_002E7190;
 
 void njCnkSimpleMultiDrawShapeMotion(void) {
     func_002A6A80(D_003FC198);
@@ -40,4 +42,12 @@ void njCollisionCheckSC(void) {
 
 void njCollisionCheckSS(void) {
     func_002A6A80(D_003FC260);
+}
+
+void func_00257D58(s32 arg0, s32 arg1) {
+    if (arg0 == 0) {
+        D_002E718C = arg1;
+        return;
+    }
+    D_002E7190 = arg1;
 }

@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s32 func_0029BA38();
+
 void func_0025F608(void) {
 }
 
@@ -16,4 +18,8 @@ void func_0025F628(void) {
 }
 
 void func_0025F630(void) {
+}
+
+s32 func_0025F638(void) {
+    return func_0029BA38() & 0x7FFF;
 }
