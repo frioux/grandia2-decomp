@@ -397,7 +397,7 @@ segments:
       - [0x02C300, asm, 1A4300]
       - [0x02C540, c, 1A4540]
       - [0x02C6B0, c, 1A46B0]
-      - [0x02C718, asm, 1A4718]
+      - [0x02C7E8, asm, 1A47E8]
       - [0x02CB88, c, 1A4B88]
       - [0x02CBB0, asm, 1A4BB0]
       - [0x02CFC8, c, 1A4FC8]
