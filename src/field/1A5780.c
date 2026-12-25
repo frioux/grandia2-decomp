@@ -1,7 +1,5 @@
 #include "common.h"
 
-/* PARKED at score 10: the table pointer is loaded into v0 on the disc (here a3). */
-
 typedef struct {
     u8 pad0[0x4D];
     s8 kind[6];
@@ -15,9 +13,18 @@ void func_001A5318(s32 kind, s32 value, s32 row);
 
 void func_001A5780(s32 member, s32 row, s32 count) {
     s32 i;
+    s32 n;
     Member *m = &D_0023A360[member];
 
-    for (i = 0; i < count; i++) {
-        func_001A5318(m->kind[i], m->value[i], row++);
+    /* the two arms are the same and emit nothing; the disc's registers need
+     * them (found by the permuter) */
+    if (member) {
+        n = count;
+    } else {
+        n = count;
+    }
+    for (i = 0; i < n; i++) {
+        Member *p = m;
+        func_001A5318(m->kind[i], p->value[i], row++);
     }
 }
