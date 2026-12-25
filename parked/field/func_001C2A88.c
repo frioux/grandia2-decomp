@@ -32,9 +32,9 @@ void func_001C2A88(void) {
     D_00246BF8[3] = 0;
     D_00246BF8[2] = 0;
     D_00246BF8[1] = 0;
+    item = D_0023A368;
     D_00246BF8[0] = 0;
     save = D_0023A358;
-    item = D_0023A368;
     sysMemset(D_00246C0C, 0, 0x1400);
     count = save->count;
     for (i = 0; i < 0x320; i++, item++) {
