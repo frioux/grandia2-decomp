@@ -1,5 +1,3 @@
-/* parked (score 1065): everything matches but the end of the arguments case,
- * where the disc tail-calls func_0018D8E0 */
 #include "common.h"
 #include "field_debug.h"
 
@@ -141,4 +139,5 @@ void DebugCameraScriptPage(void) {
         func_0018D748();
         return func_0018D8E0();
     }
+    return; /* without it the case above falls to the end and loses its tail call */
 }
