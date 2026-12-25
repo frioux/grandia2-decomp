@@ -20,3 +20,24 @@ extern void func_00294100(s32, s32, s32, s32, s32, S *, s32);
 void func_00294400(s32 a, S *s, s32 flags) {
     func_00294100(a, 0, 0, s->unk20, 1, s, s->unk2C | flags);
 }
+
+typedef struct {
+    u8 pad0[0x8];
+    s32 *target;
+    u8 padC[0x8];
+    s32 owner;
+    u8 pad18[0x30];
+} E;
+extern E D_01144090[];
+extern void func_00293C10(E *);
+
+void func_00294420(s32 a, s32 b, s32 owner) {
+    s32 i;
+
+    for (i = 0x7F; i >= 0; i--) {
+        if (D_01144090[i].owner != 0 && D_01144090[i].owner == owner && (*D_01144090[i].target & 0x20)) {
+            func_00293C10(&D_01144090[i]);
+            break;
+        }
+    }
+}
