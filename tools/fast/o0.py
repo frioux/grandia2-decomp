@@ -174,6 +174,7 @@ class State:
         self.fcc = None
         self.dead = False
         self.stored, self.stored_text = None, None
+        self.stored_at = 0
 
     def copy(self):
         other = copy.copy(self)
@@ -618,6 +619,12 @@ class Decompiler:
             else:
                 self.statement(state, out, f"{lhs} {value.a[0]}= {self.text(value.a[2], want)};")
             return
+        previous = state.stored
+        if value.kind == "k" and previous is not None and previous.kind == "k" and previous.a[0] == value.a[0] \
+                and 0 < base.seq < state.stored_at and out and out[-1] == state.stored_text:
+            # this address was worked out before the last store: a = b = 0
+            out[-1] = state.stored_text = f"{lhs} = {out[-1]}"
+            return
         self.assign(state, out, lhs, value, want)
 
     def above(self, value, t):
@@ -641,6 +648,7 @@ class Decompiler:
             return
         self.statement(state, out, f"{lhs} = {self.text(value, want)};")
         state.stored_text = out[-1]
+        state.stored_at = self.tick()
 
     def step(self, state, out, i):
         """Run instruction i, which is not a branch."""
@@ -1775,7 +1783,10 @@ class Decompiler:
         offsets = [o for o in offsets if first <= o < self.f.vars_size]
         body, arrays = self.local_arrays(body)
         if "bytes" not in self.style:
-            body = [self.typed_elements(line) for line in body]
+            body = [re.sub(r"^(\s*)(\(.*->e\[.*\]\.a) = \(\(\2\) \+ 1\);$", r"\1\2++;", self.typed_elements(line))
+                    for line in body]
+        if "keepdefault" not in self.style:
+            body = shared_tail(body)
         if any(o >= self.f.vars_size or o < 0 for o in (set(self.slots) | self.addressed)):
             raise Give("outside the frame")
         declarations, at, names, self.merged = [], first, {}, {}
@@ -2002,8 +2013,50 @@ def whole(lines):
 
 
 # the readings that differ only in the object code, so that only compiling tells
+def shared_tail(body):
+    """A last `default:` that other cases `goto` is the code after the switch:
+    they `break` to it, and what ended in `break` returns."""
+    text = [line.strip() for line in body]
+    if "default:" not in text or len(text) < 3 or text[-1] != "}":
+        return body
+    at = len(text) - 1 - text[::-1].index("default:")
+    label = re.fullmatch(r"(L[0-9A-F]+):;", text[at + 1]) if at + 1 < len(text) else None
+    if not label:
+        return body
+    jump = f"goto {label[1]};"
+    # the constructs open around each line
+    opened, inside = [], []
+    for line in text:
+        if line.startswith("}"):
+            if not opened:
+                return body
+            opened.pop()
+        inside.append(list(opened))
+        if line.endswith("{"):
+            opened.append((len(inside) - 1, re.match(r"(?:case [^:]*: |default: )?(switch|while|for|do)\b", line)))
+    if not inside[at]:
+        return body
+    switch = inside[at][-1][0]
+    if not text[switch].startswith("switch") or inside[switch] or inside[-1]:
+        return body
+    out = list(body[:at])
+    for n in range(switch + 1, at):
+        breakable = [start for start, kind in inside[n] if kind]
+        if text[n] in ("break;", jump) and breakable and breakable[-1] == switch:
+            out[n] = out[n].replace("break;", "return;") if text[n] == "break;" else out[n].replace(jump, "break;")
+        elif jump in text[n]:
+            return body
+    if any(jump in line for line in out):
+        return body
+    indent = len(body[switch]) - len(body[switch].lstrip())
+    tail = [line[4:] if line.startswith(" " * (indent + 8)) else line for line in body[at + 2:-1]]
+    if any(line.strip() == "break;" for line in tail):
+        return body
+    return out + [body[-1]] + tail
+
+
 FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
-         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes"]
+         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault"]
 
 
 class Source:
