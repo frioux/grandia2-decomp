@@ -23,4 +23,10 @@ args=
 for a in "$@"; do
     args="$args '$(printf %s "$a" | sed "s/'/'\\\\''/g")'"
 done
-ssh "$host" "cd '$dir' && DISC=\"\$HOME/$disc\" tools/docker.sh $args"
+status=0
+ssh "$host" "cd '$dir' && DISC=\"\$HOME/$disc\" tools/docker.sh $args" || status=$?
+# bring back what tools write there (decomp.py add, trivial.py), unless it was
+# changed here meanwhile
+rsync -au "$host:$dir/config/" "$repo/config/"
+rsync -au "$host:$dir/src/" "$repo/src/"
+exit $status

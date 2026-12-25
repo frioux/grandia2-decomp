@@ -29,7 +29,7 @@ setup:
 # --- disassembly -------------------------------------------------------------
 
 split: $(SPLIT)
-$(SPLIT): $(BINARIES:%=config/%.yaml) $(wildcard config/symbol_addrs*.txt)
+$(SPLIT): $(BINARIES:%=config/%.yaml) $(wildcard src/*/*.c) $(wildcard config/symbol_addrs*.txt)
 	$(RM) -r asm assets linker_scripts $(BUILD)/asm $(BUILD)/assets $(BUILD)/src
 	@mkdir -p $(BUILD)
 	@for b in $(BINARIES); do \
@@ -51,9 +51,16 @@ check: split
 
 -include $(BINARIES:%=linker_scripts/%.d)
 
+# Code is only 8-aligned (functions), where the assembler would say 16.
 $(BUILD)/asm/%.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
+	$(if $(findstring /data/,$@),,$(OBJCOPY) --set-section-alignment .text=8 $@)
+
+C_HEADERS := $(wildcard include/*.h)
+$(BUILD)/src/%.o: src/%.c tools/compile.py $(C_HEADERS)
+	@mkdir -p $(dir $@)
+	python3 tools/compile.py $< $@
 
 $(BUILD)/assets/%.o: assets/%.bin
 	@mkdir -p $(dir $@)
@@ -63,8 +70,11 @@ $(BUILD)/assets/tail.o: assets/tail.bin
 	$(OBJCOPY) -I binary -O elf32-tradlittlemips -B mips:5900 \
 		--rename-section .data=.rodata,alloc,load,readonly,data,contents $< $@
 
-$(BUILD)/%.elf: linker_scripts/%.ld
-	$(LD) $(LDFLAGS) -Map $(@:.elf=.map) -o $@ -T $< \
+# C may name data and functions by address (D_XXXXXXXX, func_XXXXXXXX) that no
+# object defines: tools/c_syms.py provides those.
+$(BUILD)/%.elf: linker_scripts/%.ld tools/c_syms.py
+	python3 tools/c_syms.py $(BUILD)/$*.syms.ld $(BUILD)/src/$*
+	$(LD) $(LDFLAGS) -Map $(@:.elf=.map) -o $@ -T $< -T $(BUILD)/$*.syms.ld \
 		-T linker_scripts/$*.undefined_syms.txt -T linker_scripts/$*.undefined_funcs.txt
 
 # the flat images: main is the ELF's loadable segment
