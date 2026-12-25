@@ -1,4 +1,5 @@
-/* position and tilt of a point: the 0.0f is loaded inside the loop on the disc. */
+/* near: the 0.0f is loaded inside the loop on the disc, and gcc puts div.s in the
+ * delay slot of the jalr (the original never puts a divide in a slot). */
 #include "common.h"
 
 typedef struct {
