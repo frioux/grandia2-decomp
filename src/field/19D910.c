@@ -4,6 +4,8 @@
 extern SndManager D_00237238;
 
 s32 func_0019C318(void);
+extern SndSlot *D_00237244; /* D_00237238.slots */
+
 s32 func_0019D840(s32 handle, s32 sound);
 void func_00207828(s32 code, char *note);
 
@@ -39,3 +41,27 @@ s32 SndAlloc(s32 sound) {
     return func_0019D840(free, sound);
 }
 
+
+/* The same for a given handle. */
+s32 func_0019DA48(s32 handle, s32 sound) {
+    SdStatus status;
+    s32 i; /* never set: the copy of SndAlloc this is kept its loop variable */
+    SndSlot *slot = (SndSlot *)((s32)D_00237244 + handle * 8);
+
+    if (slot->used != 0 && slot->sound == sound) {
+        if (slot->flags & 1) {
+            if (sdGetStatus(i, &status) == -3) {
+                func_0019D840(i, sound);
+            }
+            return i;
+        }
+        /* the loop emits nothing; the disc's registers need it */
+        do {
+            sdGetStatus(i, &status);
+            if (status.type == 4) {
+                return i;
+            }
+        } while (0);
+    }
+    return func_0019D840(handle, sound);
+}
