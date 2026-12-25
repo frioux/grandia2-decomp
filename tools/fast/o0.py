@@ -392,7 +392,8 @@ class Decompiler:
                 wanted = "f64"
             else:
                 wanted = None
-            if y.kind not in ("k", "fk", "dk", "bits") and x.kind not in ("k", "fk", "dk", "bits") and x.seq > y.seq:
+            if y.kind not in ("k", "fk", "dk", "bits") and x.kind not in ("k", "fk", "dk", "bits") \
+                    and (x.seq > y.seq if "nomirror" in self.style else (earliest(x) or x.seq) > (earliest(y) or y.seq)):
                 op, x, y = MIRROR[op], y, x
             left, right = self.text(x, wanted), self.text(y, wanted)
             if e.t == "u32" and x.t != "u32" and y.t != "u32":
@@ -405,7 +406,7 @@ class Decompiler:
         if kind == "not":
             c = e.a[0]
             if c.kind == "cmp" and "not" not in self.style and "f32" in (c.a[1].t, c.a[2].t) \
-                    and c.a[0] in ("<", "<="):
+                    and c.a[0] in ("<", "<=", ">", ">="):
                 return self.text(E("cmp", NEG[c.a[0]], c.a[1], c.a[2], t=c.t, seq=c.seq))
             return f"!{self.wrap(c)}"
         if kind in ("&&", "||"):
@@ -846,14 +847,6 @@ class Decompiler:
             sign = {"c.eq.s": "==", "c.lt.s": "<", "c.le.s": "<="}.get(op)
             if not sign:
                 raise Give(op)
-            def loaded(e):
-                while e.kind in ("cast", "bits", "un") or e.kind == "bin" and e.a[2].kind in ("k", "fk"):
-                    e = e.a[1] if e.kind in ("cast", "bin") else e.a[-1]
-                return e.seq if e.kind in ("load", "?:") else 0
-
-            # the operand loaded first was written first: a < b against b > a
-            if sign != "==" and 0 < loaded(y) < loaded(x) and "nomirror" not in self.style:
-                sign, x, y = {"<": ">", "<=": ">="}[sign], y, x
             state.fcc = E("cmp", sign, x, y, seq=x.seq)
             return
         raise Give(op)
@@ -1021,9 +1014,6 @@ class Decompiler:
             if y.kind == "k" and y.a[0] == 0:
                 op = "beqz" if op == "beq" else "bnez"
             else:
-                # == and != the other way round load the other operand first
-                if 0 < earliest(y) < earliest(x) and "nomirror" not in self.style:
-                    x, y = y, x
                 return E("cmp", "==" if op == "beq" else "!=", x, y, seq=x.seq)
         if x.kind == "dpcmp":
             sign = {"beqz": "==", "bnez": "!=", "blez": "<=", "bgtz": ">", "bltz": "<", "bgez": ">="}[op]
@@ -2021,7 +2011,7 @@ def earliest(e):
     found, todo = 0, [e]
     while todo:
         e = todo.pop()
-        if e.kind == "load" and e.seq:
+        if e.kind in ("load", "var") and e.seq:
             found = min(found or e.seq, e.seq)
         todo += [a for a in e.a if isinstance(a, E)]
     return found
