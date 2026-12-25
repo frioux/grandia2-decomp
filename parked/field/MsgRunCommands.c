@@ -1,9 +1,9 @@
-/* PARKED at score 2990 (7044 bytes, disc 7036). The dispatch, frame and every
+/* PARKED at score 1915 (7036 bytes, as the disc). The dispatch, frame and every
  * case are in place. What differs: the register of the loop's last test of
- * D_00236DFC (48 places, t0 for v0: a reload register), the order of the
- * stores and float constants where case 0x16 sub 0 resets the camera, the
- * restore of the saved words in sub 2 (registers), and register numbering in
- * the picture subcodes. */
+ * D_00236DFC (48 places, t0 for v0) and of a few HIGH/address reloads before it
+ * (the reload registers go round in order, so one cause); in case 0x06 the
+ * byte is read into a2 and copied to a1; register numbering where 0x16 sub 2
+ * restores the saved words and in the picture subcodes. */
 #include "common.h"
 
 typedef struct  {
@@ -502,11 +502,10 @@ void MsgRunCommands(void) {
                 camera->to[3] = w[3];
             } else
                 if (b[0] == 1) {
-                camera->mode = b[0];
+                camera->mode = 1;
                 camera->time = 16;
-                camera->to[3] = 600.0f;
                 camera->blend = 0;
-                camera->to[2] = 600.0f;
+                camera->to[3] = camera->to[2] = 600.0f;
             } else
                 if (b[0] == 2) {
                 b[1] = *(D_00236E24++);
@@ -775,17 +774,12 @@ void MsgRunCommands(void) {
                     D_0023A358->unk8 = 2000;
                     D_0023A358->unkC = 2000;
                     D_00236DC8.mode = 0;
-                    D_00236DC8.to[1] = 240.0f;
                     D_00236DC8.time = 0;
-                    D_00236DC8.amount = 0;
-                    D_00236DC8.from[0] = 320.0f;
-                    D_00236DC8.from[2] = 600.0f;
-                    D_00236DC8.blend = 0;
-                    D_00236DC8.to[2] = 600.0f;
-                    D_00236DC8.from[3] = 600.0f;
-                    D_00236DC8.from[1] = 240.0f;
-                    D_00236DC8.to[0] = 320.0f;
-                    D_00236DC8.to[3] = 600.0f;
+                    D_00236DC8.blend = D_00236DC8.amount = 0.0f;
+                    D_00236DC8.to[0] = D_00236DC8.from[0] = 320.0f;
+                    D_00236DC8.to[1] = D_00236DC8.from[1] = 240.0f;
+                    D_00236DC8.to[2] = D_00236DC8.from[2] = 600.0f;
+                    D_00236DC8.to[3] = D_00236DC8.from[3] = 600.0f;
                     break;
                 case 0x01:
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
