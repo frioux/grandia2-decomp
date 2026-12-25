@@ -1,5 +1,4 @@
 #include "common.h"
-#pragma nosched
 
 s32 func_00117B18(s32 *p) {
     s32 *q = p;

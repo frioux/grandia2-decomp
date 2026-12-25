@@ -15,7 +15,9 @@ The clips come from one of:
                        (<voice>/orig/stz) on N boxes, to try the mod before
                        anything is generated
 
-Boxes that have recorded voice, choices and battle text get no clip. The
+Boxes that have recorded voice, choices and battle text other than the
+tutorials' get no clip. The tutorial pages go under a map number of their own,
+keyed by where each one's wait command is in BTL/SYS.AFS:15. The
 result is <out>/VOICE.PAK and <out>/report.json; encoded clips are cached in
 <out>/cache, so running again only does what is new. <voice> is GEN_VOICE_DIR,
 else ~/grandia2/voice.
@@ -41,6 +43,7 @@ HEADER_SECTORS = 2
 MAX_MAPS = 255
 MAX_ENTRIES = 1536          # of one map: the mod's buffer (voice.c)
 MAGIC = 0x31505647          # "GVP1"
+BATTLE_MAP = 0xFFFE         # as in src/mod/battle/voice.c
 
 
 def encoder(out):
@@ -97,9 +100,16 @@ def from_directory(name, records):
     return out
 
 
-def wanted(record):
-    """Whether a box gets a generated clip."""
-    return record.get("kind") == "dialogue" and "span" in record and record.get("voice_stream") is None
+def place(record):
+    """(map number, span) of a box that gets a generated clip, else None."""
+    if record.get("kind") == "tutorial":
+        # the mod sees the script pointer at or just after the wait command
+        # that follows the text; "{br}" stands for a 2-byte line break
+        end = record["offset"] + len(record["raw"]) - 2 * record["raw"].count("{br}")
+        return BATTLE_MAP, (end - 1, end + 2)
+    if record.get("kind") == "dialogue" and "span" in record and record.get("voice_stream") is None:
+        return int(record["map"], 16), tuple(record["span"])
+    return None
 
 
 def standin(records, count):
@@ -107,7 +117,8 @@ def standin(records, count):
     recorded = sorted(Path(g.VOICE, "orig/stz").glob("*.wav"))
     if not recorded:
         sys.exit("no recorded lines under orig/stz")
-    boxes = sorted((r for r in records if wanted(r)), key=lambda r: (r["map"] != "2000", r["map"], r["span"]))
+    boxes = sorted((r for r in records if place(r) and r["map"] is not None),
+                   key=lambda r: (r["map"] != "2000", r["map"], r["span"]))
     return {r["id"]: str(recorded[i % len(recorded)]) for i, r in enumerate(boxes[:count])}
 
 
@@ -220,11 +231,10 @@ def main():
     else:
         clips, extra = from_file(args.clips)
 
-    boxes = [(int(r["map"], 16), tuple(r["span"]), clips[r["id"]]) for r in records
-             if r["id"] in clips and wanted(r)]
+    boxes = [(*place(r), clips[r["id"]]) for r in records if r["id"] in clips and place(r)]
     boxes += [(int(x["map"], 16), tuple(x["span"]), clips[x["id"]]) for x in extra if x["id"] not in by_id]
     skipped = len(clips) - len(boxes)
-    total = sum(wanted(r) for r in records)
+    total = sum(place(r) is not None for r in records)
     print(f"clips for {len(boxes)} of {total} boxes"
           + (f"; {skipped} clips are for text the mod does not voice" if skipped else ""), flush=True)
 
