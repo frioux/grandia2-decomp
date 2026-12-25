@@ -70,6 +70,6 @@ TutorialStep = 0x0014D5B0; // the script interpreter
 TutorialUpdate = 0x0014DBD8;
 gMessage = 0x00170400;
 gTutorial = 0x00170900;
-gTutorialNumber = 0x00165674; // above 100 in a tutorial battle
+gSpecialBattle = 0x00165674; // 1 to 13 for some enemies, above 100 in a tutorial battle
 gPartyMoves = 0x00161AF0; // entry 7 of SYS.AFS, records of 0x6C bytes, name at +2
 gItems = 0x00161AF8; // entry 6 of SYS.AFS, records of 0x50 bytes, name at +0 (likely items)

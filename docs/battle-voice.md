@@ -93,7 +93,7 @@ it: 1 `BIN.AFS`, 2 `SYS.AFS`, 3 `MAGIC.AFS`, 4 `PARTY.AFS`, 5 `ENEMY.AFS`,
 6 `BOSS.AFS`, 7 `FIELDDAT.AFS`, 8 `FIELDTEX.AFS`, 9 `MODEL.AFS`.
 
 `BTL/BIN.AFS` holds 166 entries (some empty) that are relocatable MIPS ELF
-modules (with `.iopmod`-style headers, no symbols). They are the programs.
+modules ([battle-modules.md](battle-modules.md); with `.iopmod`-style headers, no symbols). They are the programs.
 `ModuleEntry(data)` (into `func_0015FAC8`) relocates one and returns its
 entry point. They reach the game through the tables above and the main
 executable's, so no call to them shows in the seven code files.
@@ -222,9 +222,9 @@ below) and loads the effect.
 
 ### Tutorial pages
 
-`TutorialLoad` (0x14CD00) runs when `gTutorialNumber` (0x165674) is above 100:
+`TutorialLoad` (0x14CD00) runs when `gSpecialBattle` (0x165674) is above 100:
 it reads entry 15 of `BTL/SYS.AFS` (a pack) and keeps sub-entry
-`gTutorialNumber - 101`, the script. Sub-entries 0 to 4 are the five scripts;
+`gSpecialBattle - 101`, the script. Sub-entries 0 to 4 are the five scripts;
 5 and 6 are textures of the box. `gTutorial` (0x170900) points to the state
 (0xE8 bytes; 0 when there is no tutorial).
 
@@ -263,7 +263,7 @@ their ends with these sizes (argument bytes after the command word):
 So the sub-command word follows the 0x16 word, and its arguments follow that.
 Between 7 and 37 button waits per script.
 
-**Identifying a page:** (script = `gTutorialNumber - 101`, offset of the page's
+**Identifying a page:** (script = `gSpecialBattle - 101`, offset of the page's
 first character from +0x18). **Hook:** `TutorialStep`; after it returns, a page
 is complete when +0x30 has become non-zero or it stopped at a `0x16` pause or
 condition, and it is gone when a `0x02` or `0x1A` resets the line (+0xC and
