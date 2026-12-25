@@ -666,7 +666,9 @@ def inline_temp(unit):
         if not m:
             continue
         uses = [(n, p, s) for n, p, s in walk(func.body) if isinstance(n, A.ID) and n.name == d.name
-                and n is not assignment.lvalue]
+                and n is not assignment.lvalue
+                # a member can have the local's name
+                and not (isinstance(p, A.StructRef) and s == "field")]
         if not uses:
             continue
         for group in [uses] + ([[u] for u in uses] if 1 < len(uses) <= 4 else []):

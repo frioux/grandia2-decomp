@@ -281,7 +281,7 @@ Overlays reach these through the table at 0x102200.
 
 | Address | Slot | Name | What |
 | --- | --- | --- | --- |
-| 0x27A1A0 | 0x102238 | `sdPlay(request)` | `{handle, sound, ...}` (parked) |
+| 0x27A1A0 | 0x102238 | `sdPlay(request)` | `{handle, sound, ...}` (matched) |
 | 0x27A5C8 | 0x10223C | `sdPlayAt(request)` | positional play (matched) |
 | 0x27A6E0 | 0x10222C | `sdGetStatus(handle, status)` | byte 0 state, byte 3 is 10 or 11 when ended (matched) |
 | 0x27A6A8 | 0x102240 | `sdStop(handle)` | (matched) |
