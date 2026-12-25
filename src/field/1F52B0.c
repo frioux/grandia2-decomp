@@ -11,3 +11,20 @@ void func_001F52D0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg2 = *(f32 *)((u8 *)(arg0) + 0x10);
     *arg3 = *(f32 *)((u8 *)(arg0) + 0x14);
 }
+
+typedef struct {
+    u8 pad0[0x18];
+    s32 angle[3];
+} Turned18;
+
+void func_001F52F0(Turned18 *object, f32 *degrees) {
+    degrees[0] = object->angle[0] * 360.0 / 65536.0;
+    degrees[1] = object->angle[1] * 360.0 / 65536.0;
+    degrees[2] = object->angle[2] * 360.0 / 65536.0;
+}
+
+void func_001F53C0(Turned18 *object, f32 *x, f32 *y, f32 *z) {
+    *x = object->angle[0] * 360.0 / 65536.0;
+    *y = object->angle[1] * 360.0 / 65536.0;
+    *z = object->angle[2] * 360.0 / 65536.0;
+}
