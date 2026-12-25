@@ -116,6 +116,12 @@ Put names in `config/symbol_addrs.txt` (main) or
 what the evidence is unless it is obvious. Name only what you have evidence
 for.
 
+## Modules
+
+`docs/translation-units.md` proposes where the original source files begin
+(`tools/tu_boundaries.py`, after `make check`). The evidence is thin, so treat
+it as a hint for picking and naming modules.
+
 ## Status page
 
 https://frioux.github.io/grandia2-decomp/ is the `gh-pages` branch, written by
