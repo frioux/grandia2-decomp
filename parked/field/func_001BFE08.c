@@ -6,13 +6,19 @@ extern MovingWindow *D_0023848C;
 extern u16 D_002397EC;
 extern MenuWindow D_002423B0[];
 
+static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f32 y) {
+    window->width = width;
+    window->height = height;
+    window->x = x;
+    window->y = y;
+}
+
 /* hides the windows, then sets up those of the screen about to open */
 void func_001BFE08(void) {
     MovingWindow *panel = D_0023848C;
     s32 first = 0;
     s32 count = 0;
     s32 i;
-    f32 y;
 
     for (i = 0; i < 8; i++, panel++) {
         panel->window.unk0 = 0;
@@ -57,12 +63,9 @@ void func_001BFE08(void) {
     for (i = 0; i < count; i++, panel++) {
         panel->window.unk0 = 2;
         panel->window.pri = -32.0f;
-        y = D_002423B0[first + i].y;
         panel->window.alpha = 0.0f;
-        panel->window.width = D_002423B0[first + i].width;
-        panel->window.height = D_002423B0[first + i].height;
-        panel->window.x = D_002423B0[first + i].x;
-        panel->window.y = y;
+        SetWindow(&panel->window, D_002423B0[first + i].width, D_002423B0[first + i].height, D_002423B0[first + i].x,
+                  D_002423B0[first + i].y);
         panel->dx = 0.0f;
         panel->dy = 0.0f;
         panel->frames = 0;
