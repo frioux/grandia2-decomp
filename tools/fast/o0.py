@@ -1021,6 +1021,9 @@ class Decompiler:
             if y.kind == "k" and y.a[0] == 0:
                 op = "beqz" if op == "beq" else "bnez"
             else:
+                # == and != the other way round load the other operand first
+                if 0 < earliest(y) < earliest(x) and "nomirror" not in self.style:
+                    x, y = y, x
                 return E("cmp", "==" if op == "beq" else "!=", x, y, seq=x.seq)
         if x.kind == "dpcmp":
             sign = {"beqz": "==", "bnez": "!=", "blez": "<=", "bgtz": ">", "bltz": "<", "bgez": ">="}[op]
@@ -1783,7 +1786,7 @@ class Decompiler:
         offsets = [o for o in offsets if first <= o < self.f.vars_size]
         body, arrays = self.local_arrays(body)
         if "bytes" not in self.style:
-            body = [re.sub(r"^(\s*)(\(.*->e\[.*\]\.a) = \(\(\2\) \+ 1\);$", r"\1\2++;", self.typed_elements(line))
+            body = [re.sub(r"^(\s*)(\(.*->e\[.*\]\.a) = \(\(\2\) ([+-]) 1\);$", r"\1\2\3\3;", self.typed_elements(line))
                     for line in body]
         if "keepdefault" not in self.style:
             body = shared_tail(body)
@@ -2013,6 +2016,17 @@ def whole(lines):
 
 
 # the readings that differ only in the object code, so that only compiling tells
+def earliest(e):
+    """The order of the first load that went into e, 0 for none."""
+    found, todo = 0, [e]
+    while todo:
+        e = todo.pop()
+        if e.kind == "load" and e.seq:
+            found = min(found or e.seq, e.seq)
+        todo += [a for a in e.a if isinstance(a, E)]
+    return found
+
+
 def shared_tail(body):
     """A last `default:` that other cases `goto` is the code after the switch:
     they `break` to it, and what ended in `break` returns."""
