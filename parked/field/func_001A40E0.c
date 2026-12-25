@@ -12,16 +12,8 @@ void func_001A40E0(s32 start, s32 count, s32 page, s32 row) {
     s32 first;
     s32 i;
 
-    //{
     first = start;
     count = first + count;
-//|
-    first = start;
-    count += first;
-//|
-    count = start + count;
-    first = start;
-//}
     max = D_002468A8[page];
     max = max < count ? max : count;
     for (i = 0; start < max; start++, i++) {
