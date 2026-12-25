@@ -14,7 +14,7 @@ for c in $want; do
     name=${c%.tar.*}
     [ -e "$dir/$name/.complete" ] && continue
     mkdir -p "$dir/$name"
-    curl -sSfL "$base/$c" -o "$dir/$c"
+    curl -sSfL --retry 3 "$base/$c" -o "$dir/$c"
     tar -xf "$dir/$c" -C "$dir/$name"
     : > "$dir/$c"
     touch "$dir/$name/.complete"
