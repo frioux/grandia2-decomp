@@ -3,14 +3,14 @@
   {
    "name": "SLUS_201.94",
    "functions": 2349,
-   "matched_functions": 1011,
+   "matched_functions": 1027,
    "code": 370896,
-   "matched_code": 23696,
+   "matched_code": 26080,
    "game": {
     "functions": 1530,
-    "matched_functions": 938,
+    "matched_functions": 954,
     "code": 196232,
-    "matched_code": 21000
+    "matched_code": 23384
    },
    "libraries": {
     "newlib libc": {
@@ -102,14 +102,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3470,
-   "matched_functions": 959,
+   "matched_functions": 980,
    "code": 772700,
-   "matched_code": 38628,
+   "matched_code": 47620,
    "game": {
     "functions": 3470,
-    "matched_functions": 959,
+    "matched_functions": 980,
     "code": 772700,
-    "matched_code": 38628
+    "matched_code": 47620
    },
    "libraries": {}
   },
