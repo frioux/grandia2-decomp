@@ -489,6 +489,37 @@ static char *volatile_slots(char *text, size_t *len) {
     return out;
 }
 
+/* Nor did it move the conversion of a value just moved into the FPU into a
+ * return's delay slot (compile.py does the same). Returns the new text. */
+static char *convert_slots(char *text, size_t *len) {
+    if (!strstr(text, "\tcvt.s.w\t")) return text;
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    int moved = -1, converted = 0;
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        int reg, from, to;
+        if (converted && !strncmp(line, "\tj\t$31\n", 7)) {
+            fputs("\t.set\tnoreorder\n", f);
+            fwrite(line, 1, next - line, f);
+            fputs("\tnop\n\t.set\treorder\n", f);
+        } else {
+            fwrite(line, 1, next - line, f);
+        }
+        converted = moved >= 0 && sscanf(line, "\tcvt.s.w\t$f%d,$f%d", &to, &from) == 2 && from == moved;
+        moved = sscanf(line, "\tmtc1\t$%d,$f%d", &from, &reg) == 2 ? reg : -1;
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
 /* Every float divide and square root on the disc has two nops in front of it
  * (compile.py does the same). Returns the new text. */
 static char *divide_nops(char *text, size_t *len) {
@@ -658,6 +689,7 @@ static void process(struct job *j, int worker) {
     asmtext = double_then_branch(asmtext, &len);
     asmtext = volatile_slots(asmtext, &len);
     asmtext = divide_nops(asmtext, &len);
+    asmtext = convert_slots(asmtext, &len);
     if (len != before || len != between) {
         FILE *fixed = fopen(s, "wb");
         if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }

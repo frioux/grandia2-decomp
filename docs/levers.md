@@ -22,6 +22,10 @@ a `nop` in the slot. So a hardware register written just before a call needs
 only its `volatile` type: no `asm` barrier. If something else was set up
 before the store (an argument), the compiler's own filling already chose it.
 
+`cvt.w.s` in the disassembly (shown as a `.word`) is not hand-written code:
+it is what `(s32)value` assembles to on this CPU. The old assembler also left a
+return's delay slot empty after `mtc1` / `cvt.s.w`; the build does the same.
+
 ## Shapes that have mattered
 
 - A recursive walk over siblings: `node = node->next; goto top;`, or

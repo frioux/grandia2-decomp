@@ -98,6 +98,13 @@ def volatile_slots(assembly):
                   r"\1\t.set\tnoreorder\n\2\tnop\n\t.set\treorder\n", assembly)
 
 
+def convert_slots(assembly):
+    """Nor did it move the conversion of a value just moved into the FPU into a
+    return's delay slot. tools/fast/g2score.c does the same."""
+    return re.sub(r"(\tmtc1\t\$\d+,\$(f\d+)\n\tcvt\.s\.w\t\$f\d+,\$\2\n)(\tj\t\$31\n)",
+                  r"\1\t.set\tnoreorder\n\3\tnop\n\t.set\treorder\n", assembly)
+
+
 def compile_c(source, out, skew=None, binary=None, flags=()):
     """`binary` and `skew` default to what the source's path and the config say."""
     source = Path(source).resolve()
@@ -114,7 +121,7 @@ def compile_c(source, out, skew=None, binary=None, flags=()):
     flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else [])]
     subprocess.run([CC, "-O2", *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    code = volatile_slots(hazard_nops(asm.read_text(errors="surrogateescape")))
+    code = convert_slots(volatile_slots(hazard_nops(asm.read_text(errors="surrogateescape"))))
     # the original assembler leaves a branch after a double loaded from memory
     # with an empty delay slot; this one moves the load into it
     code = re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, code)
