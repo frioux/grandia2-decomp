@@ -2,7 +2,7 @@
 """Match what can be matched without a person: every function still in assembly.
 
     sweep.py <binary> [--minutes N] [-j N] [--max-instructions N] [--skip FROM:TO]...
-             [--game] [--nosched] [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
+             [--only FILE] [--game] [--nosched] [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
              [--retry] [--redo]
 
 For each function up to the size limit: m2c's draft and its variants are
@@ -17,7 +17,7 @@ permuter on recorded near misses. Add the wins with tools/fast/add_wins.py.
 
 -j defaults to half the cores. --game leaves out the ranges of
 config/libraries.txt, --skip a range of addresses (hex, TO exclusive).
---nosched tries the drafts as built without the first scheduling pass
+--only takes a file of function names and tries just those. --nosched tries the drafts as built without the first scheduling pass
 (`#pragma nosched`; with --redo or --retry to revisit what is recorded).
 """
 
@@ -146,6 +146,7 @@ def main():
     ap.add_argument("--no-levers", action="store_true")
     ap.add_argument("--budget", type=float, default=1.0, help="multiply the permuter's time per function")
     ap.add_argument("--skip", action="append", default=[], help="not addresses FROM:TO, in hex")
+    ap.add_argument("--only", help="a file of function names to try")
     ap.add_argument("--game", action="store_true")
     ap.add_argument("--nosched", action="store_true")
     ap.add_argument("--retry", action="store_true")
@@ -174,6 +175,9 @@ def main():
             if d["size"] <= 4 * args.max_instructions and d["address"] - binary.info.vram >= 0x40
             and not any(lo <= d["address"] < hi for lo, hi in skip)
             and (args.no_levers or old.get(f, {}).get("stage") not in finished)}
+    if args.only:
+        only = set(Path(args.only).read_text().split())
+        todo = {f: d for f, d in todo.items() if f in only}
     for func, d in todo.items():
         binary.targets[func] = (d["address"], d["size"])
     print(f"{len(todo)} functions with a draft to try ({len(old)} already recorded)", flush=True)
