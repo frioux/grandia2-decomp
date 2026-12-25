@@ -367,6 +367,8 @@ class Decompiler:
             # operation, only in the order of the loads before it
             if "swap" in self.style and op in ("+", "*") and y.kind == "load" and x.kind != "load":
                 x, y = y, x
+            elif "early" in self.style and op in ("+", "*") and 0 < earliest(y) < earliest(x):
+                x, y = y, x
             cast = e.t if e.t in ("u32",) else None
             if e.t == "f32":
                 left, right = self.text(x, "f32"), self.text(y, "f32")
@@ -2063,7 +2065,7 @@ def shared_tail(body):
 
 
 FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
-         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd"]
+         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early"]
 
 
 class Source:
