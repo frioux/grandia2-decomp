@@ -666,7 +666,9 @@ def inline_temp(unit):
         if not m:
             continue
         uses = [(n, p, s) for n, p, s in walk(func.body) if isinstance(n, A.ID) and n.name == d.name
-                and n is not assignment.lvalue]
+                and n is not assignment.lvalue
+                # a member can have the local's name
+                and not (isinstance(p, A.StructRef) and s == "field")]
         if not uses:
             continue
         for group in [uses] + ([[u] for u in uses] if 1 < len(uses) <= 4 else []):
@@ -817,6 +819,23 @@ def switch_form(unit):
             if rest is not None:
                 cases.append(A.Default(block(rest) + [A.Break()]))
             yield from ("if chain -> switch" for _ in swapped(parent, slot, node, A.Switch(value, A.Compound(cases))))
+
+
+def empty_loop(unit):
+    """do { } while (0): emits nothing, but moves where the compiler thinks a
+    value is first and last used, which decides registers"""
+    zero = A.Constant("int", "0")
+    for owner, attr in list(blocks(unit.func)):
+        items = getattr(owner, attr)
+        for i, statement in enumerate(items):
+            if isinstance(statement, A.Decl):
+                continue
+            for _ in replaced(owner, attr, items[:i] + [A.DoWhile(zero, A.Compound([]))] + items[i:]):
+                yield "empty do-while before a statement"
+            if isinstance(statement, (A.Assignment, A.FuncCall, A.UnaryOp, A.If)):
+                loop = A.DoWhile(zero, A.Compound([statement]))
+                for _ in replaced(owner, attr, items[:i] + [loop] + items[i + 1:]):
+                    yield "statement inside do-while"
 
 
 # --- floats ----------------------------------------------------------------------
@@ -971,7 +990,7 @@ def constant_value(node):
 
 LEVERS = [tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
-          global_array, switch_form, volatile, call_arguments, statement_move,
+          global_array, switch_form, volatile, call_arguments, statement_move, empty_loop,
           float_constants, float_casts, load_temps]
 
 

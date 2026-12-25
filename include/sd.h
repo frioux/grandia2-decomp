@@ -52,6 +52,21 @@ typedef struct {
     } u;
 } SdSound;
 
+/* What the sound driver reports about a handle. */
+typedef struct {
+    s8 state;    /* SD_* */
+    s8 type;     /* sound type from the sound table; 4: stream */
+    u8 unk2;
+    u8 result;   /* 10 or 11 when ended */
+    s32 unk4;
+    s32 unk8;
+    s32 position; /* playback position of a playing sound, else -1 */
+} SdStatus;
+
+#define SD_LOADING 1
+#define SD_READY 2
+#define SD_PLAYING 3
+
 extern SdSound *sdSoundTable; /* GR2.IDX */
 extern SdHandle *sdFindHandle(s32 handle);
 

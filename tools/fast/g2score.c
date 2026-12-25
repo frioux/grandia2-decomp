@@ -450,38 +450,6 @@ static char *hazard_nops(char *text, size_t *len) {
     return out;
 }
 
-/* The other half of compile.py's hazard_nops(): neither a float divide or square
- * root nor an int to float conversion sits in the delay slot of the branch after
- * it. Returns the new text. */
-static char *float_slots(char *text, size_t *len) {
-    char *out = NULL;
-    size_t size = 0;
-    FILE *f = open_memstream(&out, &size);
-    if (!f) return text;
-    const char *end = text + *len;
-    for (const char *line = text; line < end;) {
-        const char *next = memchr(line, '\n', end - line);
-        next = next ? next + 1 : end;
-        const char *after = next < end ? memchr(next, '\n', end - next) : NULL;
-        int divide = !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) ||
-                     !strncmp(line, "\trsqrt.s\t", 9);
-        fwrite(line, 1, next - line, f);
-        if (after && (divide || !strncmp(line, "\tcvt.s.w\t", 9)) &&
-            (!strncmp(next, "\tb\t", 3) || !strncmp(next, "\tj\t", 3) || !strncmp(next, "\tjal\t", 5))) {
-            fputs("\t.set\tnoreorder\n", f);
-            fwrite(next, 1, after + 1 - next, f);
-            fputs("\tnop\n\t.set\treorder\n", f);
-            line = after + 1;
-            continue;
-        }
-        line = next;
-    }
-    fclose(f);
-    free(text);
-    *len = size;
-    return out;
-}
-
 /* The original assembler leaves a branch after a double loaded from memory
  * (li.d of a value with low bits set) with an empty delay slot; this one moves
  * the load into it (compile.py does the same). Returns the new text. */
@@ -507,6 +475,68 @@ static char *double_then_branch(char *text, size_t *len) {
             continue;
         }
         fwrite(line, 1, next - line, f);
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
+/* Every float divide and square root on the disc has two nops in front of it,
+ * and so is never in a delay slot (compile.py does the same). Returns the new
+ * text. */
+static int is_divide(const char *line) {
+    return !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\trsqrt.s\t", 9);
+}
+
+/* What is never in a delay slot: divides and conversions. */
+static int no_slot(const char *line) {
+    return is_divide(line) || !strncmp(line, "\tcvt.s.w\t", 9) || !strncmp(line, "\tcvt.w.s\t", 9) ||
+           !strncmp(line, "\ttrunc.w.s\t", 11);
+}
+
+/* A jump or branch line; with `likely` false, not one that annuls its slot. */
+static int is_branch(const char *line, int likely) {
+    if (line[0] != '\t' || (line[1] != 'j' && line[1] != 'b')) return 0;
+    const char *tab = line + 1;
+    while (*tab && *tab != '\t' && *tab != '\n') tab++;
+    return *tab == '\t' && (likely || line[1] == 'j' || tab[-1] != 'l');
+}
+
+static char *divide_nops(char *text, size_t *len) {
+    if (!strstr(text, ".s\t") && !strstr(text, "cvt.s.w")) return text;
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    static const char open[] = "\t.set\tnoreorder\n\t.set\tnomacro\n";
+    const char *end = text + *len;
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        if (!strncmp(line, open, sizeof open - 1)) {
+            const char *branch = line + sizeof open - 1;
+            const char *slot = branch < end ? memchr(branch, '\n', end - branch) : NULL;
+            const char *after = slot ? memchr(slot + 1, '\n', end - slot - 1) : NULL;
+            if (after && is_branch(branch, 0) && no_slot(slot + 1)) {
+                if (is_divide(slot + 1)) fputs("\tnop\n\tnop\n", f);
+                fwrite(slot + 1, 1, after - slot, f);
+                fwrite(line, 1, slot + 1 - line, f);
+                fputs("\tnop\n", f);
+                line = after + 1;
+                continue;
+            }
+        }
+        if (no_slot(line)) {
+            int guard = next < end && is_branch(next, 1);
+            if (guard) fputs("\t.set\tnoreorder\n", f);
+            if (is_divide(line)) fputs("\tnop\n\tnop\n", f);
+            fwrite(line, 1, next - line, f);
+            if (guard) fputs("\t.set\treorder\n", f);
+        } else {
+            fwrite(line, 1, next - line, f);
+        }
         line = next;
     }
     fclose(f);
@@ -671,7 +701,7 @@ static void process(struct job *j, int worker) {
     if (!asmtext) { fail(j, "no assembly"); return; }
     asmtext = hazard_nops(asmtext, &len);
     asmtext = double_then_branch(asmtext, &len);
-    asmtext = float_slots(asmtext, &len);
+    asmtext = divide_nops(asmtext, &len);
     FILE *fixed = fopen(s, "wb");
     if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
     fclose(fixed);
