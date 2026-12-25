@@ -446,6 +446,8 @@ class Decompiler:
     def arg_type(self, e, register):
         if register.startswith("$f"):
             return "f32"
+        if e.kind == "k" and e.t == "u32":
+            return "u32"
         return "s64" if e.t in ("s64", "f64") else "s32"
 
     def call_text(self, call):
@@ -713,6 +715,8 @@ class Decompiler:
                 x = x.a[0]
             if x.kind == "fk":
                 return state.write(d, E("cast", "f32", K(x.a[1]), t="f32"))
+            if x.kind == "load" and x.t == "f32":       # an int, read by lwc1
+                x = E("load", *x.a, t="s32", seq=x.seq)
             return state.write(d, E("cast", "f32", x, t="f32", seq=x.seq))
         if op in ("trunc.w.s", "cvt.w.s", ".word"):
             if op == ".word":
@@ -1250,8 +1254,30 @@ class Decompiler:
         condition = self.negate(self.jump_condition(state, i))
         x, y = arms[0].reg[register], arms[1].reg[register]
         t = "f32" if register.startswith("$f") else "s32"
-        state.write(register, E("?:", condition, x, y, t=t, seq=condition.seq))
+        value = E("?:", condition, x, y, t=t, seq=condition.seq)
+        if found := self.hoist(condition, x, y):
+            value = found
+        state.write(register, value)
         return join
+
+    def hoist(self, condition, x, y):
+        """`(v - (c ? 1 : 21)) * 5` is compiled as `c ? (v - 1) * 5 :
+        (v - 21) * 5`, with v kept in a saved register."""
+        def walk(x, y):
+            if x.kind != "bin" or y.kind != "bin" or x.a[0] != y.a[0]:
+                return None
+            op, a, k = x.a
+            _, b, m = y.a
+            if k.kind != "k" or m.kind != "k":
+                return None
+            if k.a[0] == m.a[0]:
+                found = walk(a, b)
+                return found and (E("bin", op, found[0], k, t=x.t, seq=x.seq), found[1])
+            if op != "-" or a is not b:
+                return None
+            return (E("bin", "-", a, E("?:", condition, k, m, t="s32", seq=condition.seq), t=x.t, seq=x.seq), a)
+        found = walk(x, y)
+        return found and found[0]
 
     def compare_chain(self, i, state):
         """A switch on few or scattered values: tests of one register, which
