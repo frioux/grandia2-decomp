@@ -13,21 +13,15 @@ typedef struct {
 extern Tail D_0023FCE0; /* shared with func_00195828 */
 
 void MsgReset(void);
-void MsgPlaySound(s32 sound);
+s32 MsgPlaySound(s32 sound);
 void func_00191D90(void);
 void func_001956E8(s32);
-void func_0019EC30(u8 *text, s32 *width, s32 length);
+/* Declared as returning a value here: the call was compiled that way. */
+s32 func_0019EC30(u8 *text, s32 *width, s32 length);
 s32 func_001B7058(s32 value, u8 *digits, s32 size);
 
-/*
- * Shows a number with a fixed text after it, as message 0xC000.
- *
- * PARKED at 91.7% (same size, 820 bytes). Differs only in registers: the three
- * spilled addresses (&tail, &next, &box) sit in another order at 0x4C..0x54,
- * size is built in v0 instead of v1, and v0/v1/a0 are swapped around the final
- * gMsg stores; the 0xE000 block uses a1/v1 the other way round.
- */
-void func_00195E58(s32 value) {
+/* Shows a number with a fixed text after it, as message 0xC000. */
+s32 MsgShowNumber(s32 value) {
     u8 digits[16];
     u8 text[16];
     u16 head = 0x8017;
@@ -65,9 +59,9 @@ void func_00195E58(s32 value) {
     sysMemcpy(D_00236E20 + (length + 7), &next, 2);
     sysMemcpy(D_00236E20 + (length + 9), &box, 1);
     MsgReset();
-    gMsg.script = D_00236E20;
     gMsg.id = 0xC000;
+    gMsg.script = D_00236E20;
     D_0023A358[0x22] |= 0x80;
     D_00239834->pressed &= 0xFFFFFFF9;
-    MsgPlaySound(9);
+    return MsgPlaySound(9);
 }

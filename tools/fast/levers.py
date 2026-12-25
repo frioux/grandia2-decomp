@@ -819,9 +819,26 @@ def switch_form(unit):
             yield from ("if chain -> switch" for _ in swapped(parent, slot, node, A.Switch(value, A.Compound(cases))))
 
 
+def empty_loop(unit):
+    """do { } while (0): emits nothing, but moves where the compiler thinks a
+    value is first and last used, which decides registers"""
+    zero = A.Constant("int", "0")
+    for owner, attr in list(blocks(unit.func)):
+        items = getattr(owner, attr)
+        for i, statement in enumerate(items):
+            if isinstance(statement, A.Decl):
+                continue
+            for _ in replaced(owner, attr, items[:i] + [A.DoWhile(zero, A.Compound([]))] + items[i:]):
+                yield "empty do-while before a statement"
+            if isinstance(statement, (A.Assignment, A.FuncCall, A.UnaryOp, A.If)):
+                loop = A.DoWhile(zero, A.Compound([statement]))
+                for _ in replaced(owner, attr, items[:i] + [loop] + items[i + 1:]):
+                    yield "statement inside do-while"
+
+
 LEVERS = [tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
-          global_array, switch_form, volatile, call_arguments, statement_move]
+          global_array, switch_form, volatile, call_arguments, statement_move, empty_loop]
 
 
 _reported = set()

@@ -138,3 +138,4 @@ ObjGetRotationXYZ = 0x00199A78;
 ObjGetRotationXYZB = 0x0019A1E8;
 ObjOrbit = 0x00199C20;
 ObjOrbitB = 0x0019A390;
+MsgShowNumber = 0x00195E58; // builds and shows a message holding a number (from its code)
