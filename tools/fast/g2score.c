@@ -462,6 +462,35 @@ static char *read_file(const char *path, size_t *len) {
     return data;
 }
 
+/* What tools/compile.py does to cc1's output before assembling it: the nop a
+ * float compare needs in front of a branch, and two in front of sqrt.s. */
+static char *fix_hazards(char *text, size_t *len) {
+    char *out = xalloc(NULL, 2 * *len + 64), *d = out;
+    int compare = 0;
+    for (char *line = text; line < text + *len;) {
+        char *end = memchr(line, '\n', text + *len - line);
+        end = end ? end + 1 : text + *len;
+        size_t n = end - line;
+        if (compare && !strncmp(line, "\t#nop\n", 6) && !strncmp(end, "\t.set\tnoreorder\n", 16)) {
+            memcpy(d, "\tnop\n", 5);
+            d += 5;
+        } else {
+            if (!strncmp(line, "\tsqrt.s\t", 8)) {
+                memcpy(d, "\tnop\n\tnop\n", 10);
+                d += 10;
+            }
+            memcpy(d, line, n);
+            d += n;
+        }
+        compare = !strncmp(line, "\tc.", 3);
+        line = end;
+    }
+    *len = d - out;
+    *d = 0;
+    free(text);
+    return out;
+}
+
 static int run(const char *path, char *const argv[], const char *errfile) {
     posix_spawn_file_actions_t acts;
     posix_spawn_file_actions_init(&acts);
@@ -550,6 +579,10 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
+    asmtext = fix_hazards(asmtext, &len);
+    f = fopen(s, "wb");
+    if (!f || fwrite(asmtext, 1, len, f) != len) { perror(s); exit(1); }
+    fclose(f);
     uint64_t key = fnv(g, strlen(g), 14695981039346656037ULL);
     for (int i = 0; i < j->nfunc; i++) key = fnv(j->funcs[i], strlen(j->funcs[i]) + 1, key);
     for (char *line = asmtext; line < asmtext + len;) {
