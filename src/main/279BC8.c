@@ -3,8 +3,8 @@
 typedef struct {
     s32 unk0;
     s32 *slot[2];
-    s32 unkC;
-    s32 unk10;
+    volatile s32 unkC;
+    volatile s32 unk10;
     s32 count;
 } Q;
 
