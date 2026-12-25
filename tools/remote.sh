@@ -23,10 +23,20 @@ args=
 for a in "$@"; do
     args="$args '$(printf %s "$a" | sed "s/'/'\\\\''/g")'"
 done
+sources() { (cd "$repo" && find src -name '*.c' -exec cksum {} + | sort -k3); }
+pushed=$(sources)
 status=0
 ssh "$host" "cd '$dir' && DISC=\"\$HOME/$disc\" tools/docker.sh $args" || status=$?
 # bring back what tools write there (decomp.py add, trivial.py), unless it was
 # changed here meanwhile
 rsync -au "$host:$dir/config/" "$repo/config/"
 rsync -au "$host:$dir/src/" "$repo/src/"
+# and drop what was deleted there (decomp.py remove), if it is as it was sent
+remote=$(ssh "$host" "cd '$dir' && find src -name '*.c'")
+printf '%s\n' "$pushed" | while read -r sum size file; do
+    if [ -n "$file" ] && ! printf '%s\n' "$remote" | grep -qxF "$file" \
+            && [ "$(cd "$repo" && cksum "$file" 2>/dev/null)" = "$sum $size $file" ]; then
+        rm "$repo/$file"
+    fi
+done
 exit $status
