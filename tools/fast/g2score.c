@@ -463,7 +463,7 @@ static char *read_file(const char *path, size_t *len) {
 }
 
 /* What tools/compile.py does to cc1's output before assembling it: the nop a
- * float compare needs in front of a branch, and two in front of sqrt.s. */
+ * float compare needs in front of a branch, and two in front of sqrt.s and div.s. */
 static char *fix_hazards(char *text, size_t *len) {
     char *out = xalloc(NULL, 2 * *len + 64), *d = out;
     int compare = 0;
@@ -475,7 +475,7 @@ static char *fix_hazards(char *text, size_t *len) {
             memcpy(d, "\tnop\n", 5);
             d += 5;
         } else {
-            if (!strncmp(line, "\tsqrt.s\t", 8)) {
+            if (!strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\tdiv.s\t", 7)) {
                 memcpy(d, "\tnop\n\tnop\n", 10);
                 d += 10;
             }
