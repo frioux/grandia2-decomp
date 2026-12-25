@@ -91,3 +91,14 @@ generation would gain nothing.
 
 Spend hand time on what m2c gets wrong (arguments, addresses, offsets,
 parameters) and on statement order first.
+
+Three that matched functions parked as "the disc keeps the upper half of an
+address" or "keeps its tests apart":
+
+- A global the disassembly shows as a plain constant (`(0x2471C0 >> 16)`) is
+  still a symbol: declare it `extern` rather than `*(T **) 0x2471C0`, and gcc
+  keeps the upper half in a register across the function as the disc does.
+- Read a global again at each use; a local copy of the pointer changes the
+  loop.
+- `(flags & a) && (flags & b)` is merged into one mask. With `a` in a variable
+  it is not.
