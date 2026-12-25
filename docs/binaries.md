@@ -41,6 +41,13 @@ small crt0 at +8 that clears `.bss` and jumps to the overlay's main function.
 Two slots exist, 0x108000 and 0x178000, so one overlay of each can be resident
 (for example `BATTLE.BIN` below `FIELD.BIN`).
 
+## Library code linked into the overlays
+
+`BATTLE.BIN`, `GR2TITLE.BIN`, `GR2MOVIE.BIN` and `ENDING.BIN` each carry a
+copy of libgcc's software floating point (GCC's `fp-bit.c`, double and single
+precision, built without denormal support). `src/lib/fp-bit.c` is the shared
+source; one C file per precision in each `src/<binary>/` includes it.
+
 ## Loading
 
 `LoadProgram(number, argument)` at 0x250228 reads the table at 0x2AF204: one
