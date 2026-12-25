@@ -1,3 +1,11 @@
+/*
+ * Derived from GCC's software floating point library (gcc/config/fp-bit.c),
+ * Copyright (C) 1994, 1995, 1996, 1997, 1998 Free Software Foundation, Inc.
+ * It is distributed under the GNU General Public License, version 2 or
+ * later, with the exception that lets the compiled file be linked into
+ * other programs without restriction. This file stays under that license;
+ * see THIRD_PARTY.md.
+ */
 #include "fp-bit.h"
 
 FLO_type pack(fp_number_type *src) {

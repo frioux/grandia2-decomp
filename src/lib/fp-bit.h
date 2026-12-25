@@ -1,3 +1,11 @@
+/*
+ * Derived from GCC's software floating point library (gcc/config/fp-bit.c),
+ * Copyright (C) 1994, 1995, 1996, 1997, 1998 Free Software Foundation, Inc.
+ * It is distributed under the GNU General Public License, version 2 or
+ * later, with the exception that lets the compiled file be linked into
+ * other programs without restriction. This file stays under that license;
+ * see THIRD_PARTY.md.
+ */
 /* Software floating point, after GCC's fp-bit.c: the routines ee-gcc's
  * libgcc provides for double (and here also float) arithmetic. Each overlay
  * that needs them links its own copy, so this source is shared.

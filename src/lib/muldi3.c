@@ -1,6 +1,10 @@
 /*
  * __muldi3, the 64-bit multiply of GCC's libgcc2.c, as linked into the
- * overlays. GCC is GPL with the runtime library exception.
+ * overlays. Derived from gcc/libgcc2.c, Copyright (C) 1989, 1992-1999 Free
+ * Software Foundation, Inc., distributed under the GNU General Public
+ * License, version 2 or later, with the exception that lets the compiled
+ * file be linked into other programs without restriction. This file stays
+ * under that license; see THIRD_PARTY.md.
  */
 
 typedef int DItype __attribute__((mode(DI)));
