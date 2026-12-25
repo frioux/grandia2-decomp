@@ -112,6 +112,13 @@ struct BattleCamera {
     s32 yaw;            /* +0x50 */
     s32 roll;           /* +0x54 (likely: the shots set it to 0) */
     f32 distance;       /* +0x58 */
+    /* what shots that follow the fight keep between frames */
+    Vec3f smooth_offset; /* +0x5C */
+    u8 pad68[0xC];
+    s32 smooth_pitch;   /* +0x74 */
+    s32 smooth_yaw;     /* +0x78 */
+    s32 unk7C;
+    f32 smooth_distance; /* +0x80 */
 };
 
 /* The camera director (D_001656E8): which shot runs, and the view as it is. */
