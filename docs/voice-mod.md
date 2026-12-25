@@ -1,9 +1,26 @@
 # The voice mod
 
-`src/mod/field/voice.c` (`MOD_VOICE`) plays a clip for each text box page of
-the field program that has no recorded voice of its own. The clips and their
-index are one file on the disc, `VOICE.PAK`, built by
-`tools/voice/pack_build.py`.
+The voice mod (`MOD_VOICE`) plays a clip for each text box page that has no
+recorded voice of its own, in the field, and for each page of the battle
+tutorials. The clips and their index are one file on the disc, `VOICE.PAK`,
+built by `tools/voice/pack_build.py`. The player is `include/mod_voice.h`,
+used by `src/mod/field/voice.c` and `src/mod/battle/voice.c`.
+
+## How to play it
+
+One command makes the image, with every clip generated so far (from the build
+machine's checkout, after `make setup` and `make check` once; from elsewhere,
+`tools/remote.sh --host make voice-iso`):
+
+```sh
+make voice-iso        # iso/grandia2-voice.iso
+```
+
+On the Steam machine, start RetroArch, *Load Core* → the PlayStation 2 core
+(PCSX2 / LRPS2), then *Load Content* → `iso/grandia2-voice.iso` in that
+checkout. The core needs a PS2 BIOS in RetroArch's `system/pcsx2/bios/`. It is
+an ordinary disc image with the game's own saves; run the command again to
+pick up newer clips.
 
 ## Building
 
@@ -15,6 +32,8 @@ make voice-iso                              # iso/grandia2-voice.iso
 make voice-iso PACKFLAGS="--standin 500"    # recorded lines on 500 boxes
 make voice-pack                             # only <voice>/pack/VOICE.PAK
 make voice-test                             # hear it in the emulator
+make voice-scenes [SCENES="npc battle"]     # the harder cases, see Testing
+make voice-rehearsal [MAPS="2000 2010"]     # are the generated clips the right ones
 ```
 
 `make voice-iso` takes every clip the generation job has finished
@@ -75,17 +94,28 @@ grid).
 
 ## In the game
 
-Hooks (`tools/mod_build.py`):
+Field hooks (`tools/mod_build.py`):
 
 | Call | What the mod adds |
 | --- | --- |
 | `MsgLayout` | looks the page up and starts its clip |
-| `MsgTick` | stops the clip when the player dismisses the page, or the box is gone |
+| `MsgTick` | holds a self-advancing page for its clip; stops the clip when the page is left or the box is gone |
+| the game-flag read `func_00192360` | while holding, `MsgUpdate` sees the advance flag (0x8F2) clear |
 | `MsgClose` | stops the clip |
+| `MsgSetMapData` | stops the clip and reads the new map's index |
 
-A page that advances by itself does not stop its clip: it goes on until
-another clip starts or the box closes. The game is never made to wait for a
-clip.
+**Waiting and text speed.** The simplest policy that works:
+
+- Text speed and the pauses written into the text are left as they are. The
+  text is not slowed to the voice; the player can read ahead.
+- A page that waits for a button still waits for one. It is never dismissed
+  because its clip ended.
+- A page the game would leave by itself (the advance flag that cutscenes set,
+  windows with no arrow or that advance on their own, banners that close after
+  a count) is held until its clip has played. In case the driver never reports
+  the end, the hold is capped at the time the clip's sectors would play (at
+  least 3.3 s) plus one second.
+- A button press leaves any page at once, held or not, and stops its clip.
 
 **Playing.** The clip goes through the game's own sound driver, so the driver
 loads, starts, times and frees it. The mod writes an unused record of the sound
@@ -104,13 +134,24 @@ the main executable changes and nothing on the disc but `VOICE.PAK` and
 - When the game prepares a stream on the channel, the driver stops ours, as it
   would any other.
 
-**Reading the pack.** The file is found by name (`fsFind`) the first time, and
-a map's index is read (`fsReadPart`, blocking: the header and one to four
-sectors) at the first page shown on that map. If the pack is missing or is not
-one, the mod does nothing.
+**A driver race the mod works around.** The sound driver takes a stream's
+length from the IOP's copy of the channel's state, which can still describe the
+stream that was on the channel before. The new stream then ends at the old
+one's length. This cut both clips and recorded lines of the game that took the
+channel from a clip. The mod marks its own length as taken when it prepares a
+clip, and for two seconds around its clips rewrites the length of whatever
+stream has channel 1 with what the IOP reports by then.
 
-**Memory.** The mod is 13.9 KB above the field program's `.bss` (25 KB free
-there), 12 KB of it the buffer for one map's index.
+**Reading the pack.** The file is found by name (`fsFind`) the first time. A
+map's index is read (`fsReadPart`, blocking: the header and one to four
+sectors) while the map loads, and tried again at the first page if that failed.
+The read takes about 20 vertical blanks (a third of a second) in the emulator;
+at a page it was a visible stall, during a map load it is not. If the pack is
+missing or is not one, the mod does nothing.
+
+**Memory.** The field mod is 15 KB above the field program's `.bss` (25 KB
+free there) and the battle mod as much (of 30 KB); 12 KB of each is the buffer
+for one index.
 
 ## Testing
 
@@ -119,12 +160,38 @@ there), 12 KB of it the buffer for one map's index.
 sound server). It checks that a re-encoded recorded line and three tone
 sequences are each heard (correlation 0.55 to 0.9 over the music; at most 0.1
 without the mod), start in step with their pages, stop when their pages are
-dismissed, and that the game runs as usual with the mod and no pack. The times
-between clips agree with the game's frame counter to within 0.25 s.
+dismissed, and that the game runs as usual with the mod and no pack.
 
-`MOD_VOICE_TEST` adds what the test needs: a message id to open, written from
-outside, and a ring of the offsets laid out. `boot_test.py`'s `peek`, `poke`
-and `awaitmem` steps read and write the emulated memory.
+`make voice-scenes` (`tools/mod_voice_scenes.py`) gives every box a clip of its
+own tone sequence, so the recording says which clip played, and reads the mod's
+log out of the emulator:
+
+| Scene | What it does |
+| --- | --- |
+| `npc` | walks to a person and talks: several pages, two speakers |
+| `auto` | pages that advance by themselves: each held for its own clip |
+| `skip-auto` | a press leaves a held page |
+| `voiced` | a script with recorded lines: no clip on them, the lines as without the mod |
+| `yield` | the game's voice before and over a clip: it is not cut, clips resume |
+| `choice` | pages around a choice menu |
+| `skip` | presses through a long message |
+| `menu` | the menu button during and after a clip |
+| `leave` | out to the world map with an area title's clip playing, and back |
+| `battle` | from a message with a clip into a tutorial battle, through its pages |
+
+`make voice-rehearsal` (`tools/mod_voice_rehearsal.py`) does the same with the
+generated clips: it opens the messages of a map that have the most clips,
+transcribes what was recorded at each (faster-whisper on the CPU) and checks
+that it is most like the text of the box then on screen. With the first
+generated clips (maps 2000, 2010, 2030, 20A0, 20C0 and 2400) all 25 clips
+played were their box's, the transcripts' median likeness to the text 0.98 or
+better. Only messages the story's flags let run at the start of the game say
+anything, so this is a sample.
+
+`MOD_VOICE_TEST` adds what the tests need: a message id or script to run, a
+flag and a battle to set off, written from outside, and a log of what the mod
+did. `boot_test.py`'s `peek`, `poke` and `awaitmem` steps read and write the
+emulated memory.
 
 Each emulator run pauses the generation job while it lasts, and for about two
 minutes after.
@@ -137,25 +204,45 @@ expect tens of minutes with the default of half the cores (`--jobs`).
 
 ## Battle
 
-Not voiced. The generation also makes clips for tutorial boxes, six retreat
-and taunt lines and the party's move names; `pack_build.py` leaves them out.
-To add them:
+**Tutorials are voiced.** The tutorial is a command stream in `BTL/SYS.AFS:15`,
+run by `func_0014D5B0`, which leaves a page on screen when it stops at a wait
+command. The pack lists these pages under map number 0xFFFE, keyed by the
+wait command's offset in the file (the part of the battle's number, plus the
+script pointer less the part's start).
 
-- **Find where the text is shown.** The six lines are fixed-width strings near
-  0x16BA00 in `BATTLE.BIN` with no pointers to them; the tutorial is a command
-  stream in `BTL/SYS.AFS:15`. Neither display routine has been found.
-- **A copy of the player in `src/mod/battle/`**, with the pack header listing a
-  pseudo-map for battle text and keys made from the line's index. Battle
-  streams use handles 125 and 126 (`docs/battle-voice.md`).
-- **Move names** are probably spoken by the game already (`func_00156010`
-  streams a line with a move); that should be checked before adding any.
+| Call | What the mod adds |
+| --- | --- |
+| `func_00108AF0` (set up) | stops whatever clip the field left playing |
+| `func_0014CD00` (load tutorial) | reads the battle index, while the battle loads |
+| `func_0014D5B0` (run script) | stops the clip of a dismissed page, starts that of a new one |
+| `func_0014DEA8` (every frame) | stops the clip once the tutorial is over |
+| `func_00108FA8` (end) | stops the clip |
+
+The test reaches a battle with the field's own `func_001FB0E8` on a dungeon
+map's first encounter, and the test build turns that into the first tutorial.
+(Booting the battle program first, `PROGRAM_NUM = 1`, stays black.)
+
+**Left out, on purpose:**
+
+- **Retreat and taunt lines** (six, fixed-width strings in `BATTLE.BIN`): the
+  game already speaks them. `func_001504E0` shows the string and streams a
+  recorded line on channel 1; transcripts of those seven streams match the
+  strings.
+- **Magic names**: the game streams a line with each (`func_00156010`).
+- **Special move names** (`move_call`): the name is drawn by the general
+  banner routine `func_00142D68` (from `func_001564E8`), so it could be hooked,
+  but the character shouts a sample from their loaded bank as the move runs.
+  Those shouts are played by the move's own data, not through a call the mod
+  can wrap, and are not on channel 1, so the mod cannot tell when one is
+  sounding and a clip would talk over it. Transcripts of the banks' samples
+  did not match any move name, so the shouts do not say them.
 
 ## Not verified
 
-- Nothing has been run on a PS2, or listened to by a person; the checks are
-  measurements of the emulator's output.
-- Event boxes, pages that advance by themselves, choices and runtime-made
-  messages were not exercised.
-- Yielding to the game's own voice, and what a clip does across a battle or a
-  map change, rest on reading the driver.
-- The hitch from the blocking index read on a real drive.
+- Nothing has been run on a PS2 or in RetroArch's window, or listened to by a
+  person; the checks are measurements of the emulator's output.
+- Saving and loading with a clip playing (the mod keeps nothing in a save).
+- The end of a battle and the return to the field, later tutorial battles (the
+  second to fifth parts), and a battle the story starts itself.
+- Events the story itself runs: self-advancing pages and recorded scenes were
+  set off by the test.

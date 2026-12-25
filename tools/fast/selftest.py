@@ -92,7 +92,13 @@ def main():
     with tempfile.TemporaryDirectory(prefix="g2selftest-", dir=core.tmp_root()) as work:
         work = Path(work)
         for name in core.BY_NAME:
-            files = sorted((core.ROOT / f"src/{name}").glob("*.c"))
+            # what make check built: a file the config leaves out has no original
+            files = []
+            for p in sorted((core.ROOT / f"src/{name}").glob("*.c")):
+                if (core.ROOT / f"build/src/{name}/{p.stem}.o").exists():
+                    files.append(p)
+                else:
+                    print(f"  not in the build, skipped: src/{name}/{p.name}")
             texts = [p.read_text() for p in files]
             tested = [(p, t, core.definitions(t)) for p, t in zip(files, texts)]
             tested = [x for x in tested if x[2]]

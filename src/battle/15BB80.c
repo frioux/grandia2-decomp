@@ -38,7 +38,7 @@ typedef struct {
     u8 unk1C[0x50];
 } Move;
 
-extern Move *D_00161AF0;
+extern Move *gPartyMoves;
 extern Choice (*D_00161AFC)[6];
 extern f32 D_00166028[];
 extern void func_0011A2C8(void *object, s32 command);
@@ -47,7 +47,7 @@ s32 func_0015BB80(Actor *actor, s32 slot, s32 target) {
     Choice *choice = &D_00161AFC[*actor->record][slot];
 
     if (!(actor->status & 0x40) && choice->level > 0) {
-        if (actor->unk144 >= (s32)(*(f32 (**)(f32))0x10193C)(D_00161AF0[choice->move].cost * D_00166028[actor->index] + 0.001f)) {
+        if (actor->unk144 >= (s32)(*(f32 (**)(f32))0x10193C)(gPartyMoves[choice->move].cost * D_00166028[actor->index] + 0.001f)) {
             actor->move = choice->move;
             actor->level = choice->level;
             actor->target = target;
