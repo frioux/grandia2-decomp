@@ -1,15 +1,32 @@
-#include "common.h"
+#include "field_heap.h"
 
-extern s32 D_0023A440;
+/* records a block allocated elsewhere */
+void func_00208CD8(void *block) {
+    D_0023A440.entries[D_0023A440.count].block = block;
+    D_0023A440.entries[D_0023A440.count].size = 0;
+    D_0023A440.count++;
+}
 
-void func_00208CD8(s32 arg0) {
-    void *temp_a2;
-    int new_var2;
-    s32 *new_var;
-    new_var = &arg0;
-    new_var2 = D_0023A440 * 8;
-    ;
-    *((s32 *) (((u8 *) ((s32 *) (((u8 *) (&D_0023A440)) + new_var2))) + 8)) = 0;
-    *((s32 *) (((u8 *) ((s32 *) (((u8 *) (&D_0023A440)) + new_var2))) + 4)) = *new_var;
-    D_0023A440 += 1;
+void func_00208D08(void) {
+    s32 i;
+    s32 free;
+    s32 largest;
+
+    for (i = D_0023A440.count - 1; i >= 0; i--) {
+        if (D_0023A440.entries[i].block != NULL) {
+            (*(void (**)(void *)) 0x101798)(D_0023A440.entries[i].block);
+            (*(void (**)(s32 *, s32 *)) 0x1017B8)(&free, &largest);
+        }
+        D_0023A440.entries[i].block = NULL;
+        D_0023A440.entries[i].size = 0;
+    }
+}
+
+/* Zeroes `size` bytes, rounded down to whole words. */
+void FieldClearWords(s32 *dst, u32 size) {
+    s32 *end = (s32 *) ((u8 *) dst + (size >> 2 << 2));
+
+    while (dst < end) {
+        *dst++ = 0;
+    }
 }

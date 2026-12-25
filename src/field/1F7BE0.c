@@ -1,17 +1,46 @@
 #include "common.h"
 
-extern void *func_001F6940();
-extern void func_001F6AF8(void *);
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+typedef struct Character {
+    s16 id;
+    s8 group;
+    s8 member;
+    s8 state;
+    s8 unk5;
+    s16 unk6;
+    u8 pad8[4];
+    Vec position;
+    f32 unk18;
+} Character;
+extern Character *func_001F6940(void);
+extern void func_001F6AF8(Character *);
 
 s16 func_001F7BE0(void) {
-    void *temp_v0;
+    Character *character = func_001F6940();
 
-    temp_v0 = func_001F6940();
-    *(s8 *)((u8 *)(temp_v0) + 4) = 0;
-    *(s8 *)((u8 *)(temp_v0) + 5) = 0;
-    *(s16 *)((u8 *)(temp_v0) + 6) = 0;
-    *(s8 *)((u8 *)(temp_v0) + 2) = 2;
-    *(s8 *)((u8 *)(temp_v0) + 3) = 3;
-    func_001F6AF8(temp_v0);
-    return *(s16 *)((u8 *)(temp_v0) + 0);
+    character->state = 0;
+    character->unk5 = 0;
+    character->unk6 = 0;
+    character->group = 2;
+    character->member = 3;
+    func_001F6AF8(character);
+    return character->id;
+}
+
+s16 func_001F7C30(f32 *position, f32 arg1) {
+    Character *character = func_001F6940();
+    character->group = 3;
+    character->state = 0;
+    character->member = 1;
+    character->unk5 = 0;
+    character->position.x = *(position++);
+    character->position.y = *position;
+    character->position.z = position[1];
+    character->unk18 = arg1;
+    func_001F6AF8(character);
+    return character->id;
 }

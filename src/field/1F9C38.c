@@ -12,7 +12,7 @@ extern void func_001E11B0();
 extern void func_001E3B18();
 extern void func_001F2BE8();
 extern void func_001F5CB0();
-extern void func_001F60D0();
+extern void FieldTalk();
 extern void func_001F6340();
 extern void func_001F6620();
 extern void func_001F7510();
@@ -45,7 +45,7 @@ void func_001F9C38(void) {
         func_00222998();
         func_001CC400(&D_00239840);
         func_001E0B70();
-        func_001F60D0();
+        FieldTalk();
         func_001F6620();
         func_001F6340();
         func_001D4E18();
@@ -74,5 +74,32 @@ void func_001F9C38(void) {
         func_001E11B0();
         func_0020DEB8();
         D_00239424 += 1;
+    }
+}
+
+typedef struct  {
+    u8 pad0[8];
+    u32 held;
+    u32 down;
+    u32 pressed;
+} Pad;
+extern Pad *D_00239834;
+extern s8 D_002397FF;
+
+void func_001F9DC0(void) {
+    if ((D_00239834->held & 0x200) && (D_00239834->pressed & 0x400)) {
+        if (D_002397FF == 1) {
+            D_002397FF = 0;
+        } else {
+            D_002397FF = 1;
+        }
+    }
+    if (D_002397FF == 0) {
+        if (D_00239834->down & 0x200) {
+            func_001F9C38();
+            return;
+        }
+    } else if (D_00239834->pressed & 4) {
+        func_001F9C38();
     }
 }

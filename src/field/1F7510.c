@@ -72,3 +72,51 @@ void func_001F7658(void) {
         }
     }
 }
+
+typedef struct Node {
+    u8 pad0[0x24];
+    struct Node *next;
+    u8 pad28[4];
+    struct Node *child;
+} Node;
+
+typedef struct {
+    s16 kind;
+    u8 pad2[0x2A];
+    Node *first;
+    u8 pad30[0x88];
+    Node *other;
+} Owner;
+
+void func_001F76B0(Owner *owner, Node *node) {
+    Node **head = owner->kind == 0x14 ? &owner->first : &owner->other;
+    Node *last;
+    Node *next;
+
+    if (*head == NULL) {
+        *head = node;
+        node->next = NULL;
+        return;
+    }
+    last = *head;
+    while (last->next != NULL) {
+        last = last->next;
+    }
+    last->next = node;
+    node->next = NULL;
+}
+
+void func_001F7710(Node *parent, Node *node) {
+    Node *next;
+
+    if (parent->child == NULL) {
+        parent->child = node;
+        return;
+    }
+    parent = parent->child;
+    while (parent->next != NULL) {
+        parent = parent->next;
+    }
+    parent->next = node;
+    node->next = NULL;
+}

@@ -98,7 +98,11 @@ def hazard_nops(assembly):
     # every float divide and square root on the disc (all seven files) has two
     # nops in front of it, even two divides in a row: a workaround for the
     # R5900's divide unit
-    return re.sub(r"^\t(?:div|sqrt|rsqrt)\.s\t", lambda m: "\tnop\n\tnop\n" + m.group(0), assembly, flags=re.M)
+    assembly = re.sub(r"^\t(?:div|sqrt|rsqrt)\.s\t", lambda m: "\tnop\n\tnop\n" + m.group(0), assembly, flags=re.M)
+    # nor does any divide or int to float conversion sit in a branch's delay
+    # slot on the disc; this assembler would move one there
+    return re.sub(r"(\t(?:div\.s|sqrt\.s|rsqrt\.s|cvt\.s\.w)\t.*\n)(\t(?:b|j|jal)\t.*\n)",
+                  r"\1\t.set\tnoreorder\n\2\tnop\n\t.set\treorder\n", assembly)
 
 
 def fixups(assembly):

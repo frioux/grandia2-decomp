@@ -56,10 +56,11 @@ A clip can be keyed by **(map number, message id, page number)**.
 - The map number is `gFieldMap` 0x239828, the map in play. While a map is
   loading, `gFieldMapRequest` 0x239494 holds the new number and `gFieldMap`
   still the old one. The number is written as four hex digits to name the map's
-  `.AFS` archive. (read, from the loaders around 0x1FD150 to 0x1FF450, which
-  are not in C)
+  `.AFS` archive. The load sequence, and where to hook it, is in
+  `docs/map-loading.md` (matched).
 - The map's messages are bound by `MsgSetMapData(block)` 0x191048 (matched),
-  which the loader calls with a block of the map file (read).
+  which `FieldMapSetup` calls with a section of the map's data block
+  (matched).
 - 0x2394FC to 0x239508 are pointers to file buffers, not map numbers (read).
 
 Messages built while the game runs have no fixed text: ids 0xC000 (a number,
@@ -76,6 +77,15 @@ identifies the speaker (parked: `MsgPortraitShow`, `MsgNameCopy`).
 - A name is looked up only for side 0.
 - Faces from 0x30 up have no picture and their number is not kept in the
   portrait slot, so take it from the argument of `MsgPortraitSet`.
+
+## Talking to an actor (field, matched)
+
+`FieldTalk` (0x1F60D0, `src/field/1F5F90.c`) asks for the message when the
+pad button with bit 4 is pressed and `FieldFindTalkTarget` finds someone: the
+nearest actor in reach whose message number (+0x4A) is not 0. It calls
+`MsgRequest(number, 0)`, and keeps the actor in `gFieldTalkActor` (0x2471CC)
+until no message is running, when it turns the actor back. While that pointer
+is set, it is the actor who was talked to.
 
 ## Requests
 
