@@ -6,14 +6,14 @@ typedef struct Node {
 } Node;
 
 extern Node **D_00BBB308;
-extern void func_0029AFB0(char *);
+extern void printf(char *);
 
 Node *func_002707E8(void) {
     Node **head = D_00BBB308;
     Node *node = *head;
 
     if (node == 0) {
-        func_0029AFB0(STR_003FE1F0);
+        printf(STR_003FE1F0);
         while (1) {
         }
     }

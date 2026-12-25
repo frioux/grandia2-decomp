@@ -61,14 +61,6 @@ def align_tables(assembly, skew):
                             f"\t.align\t2\n\t.space\t(0-({skew}+.-$Lrodata_start))&15\n")
 
 
-def compare_nops(assembly):
-    """The original files have a nop between an FPU compare and a branch whose
-    delay slot the compiler filled. ee-gcc leaves it to the assembler as
-    `#nop`, which ee-as 2.96 does not act on. Where the compiler leaves the
-    delay slot to the assembler (a branch outside `noreorder`) there is none."""
-    return re.sub(r"(\tc\.\w+\.s\t[^\n]*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
-
-
 def compile_c(source, out, skew=None, binary=None):
     """`binary` and `skew` default to what the source's path and the config say."""
     source = Path(source).resolve()
@@ -84,8 +76,11 @@ def compile_c(source, out, skew=None, binary=None):
         include = ["-include", header]
     subprocess.run([CC, "-O2", g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    text = compare_nops(asm.read_text(errors="surrogateescape"))
-    asm.write_text(align_tables(text, rodata_skew(source) if skew is None else skew),
+    # gcc leaves the nop a float compare needs to its assembler, which this one
+    # does not add in front of a branch whose delay slot gcc has filled
+    code = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n",
+                  asm.read_text(errors="surrogateescape"))
+    asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
     # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.
