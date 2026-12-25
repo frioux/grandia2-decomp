@@ -23,6 +23,54 @@ A stripped ELF with one `PT_LOAD` segment (file offset 0x1000, address
 data through `$gp`. The eight `.DVP.overlay` sections after the load segment
 are copies of VU microcode for Sony's debugger; they are not loaded.
 
+## What is where in `.text`
+
+The linker kept each object together, so library code and game code are
+separate ranges. Evidence: the messages the functions print, the SDK version
+tags, the calls between them, VU0 instructions and use of `$gp`. Boundaries
+are to the nearest function that shows which side it is on.
+
+### Libraries (about 176 KB)
+
+| Range | Library |
+| --- | --- |
+| 0x27C218-0x27CD38 | `libdma` |
+| 0x27CD38-0x27E0E0 | `libpad` |
+| 0x27E0E0-0x285600 | `libm` (newlib: `sin`, `cos`, then the float functions) |
+| 0x285600-0x287138 | `libgraph` |
+| 0x287138-0x28F188 | `libmpeg` and `libipu` |
+| 0x28F188-0x28FE98 | VU0 and VIF helpers (`libvu0`, likely) |
+| 0x294618-0x297388 | `libcdvd` |
+| 0x297388-0x298698 | `libmc` |
+| 0x298698-0x29ADF0 | `libgcc` soft double arithmetic |
+| 0x29ADF0-0x2A4EE0 | `libc` (newlib: `memcpy`, `printf`, `dtoa`, multiple precision) |
+| 0x2A4EE0-0x2A9E30 | `libkernl`: system calls, SIF commands and RPC, file I/O, IOP reset |
+| 0x2A9E30-0x2AB920 | `libgcc` 64-bit integer arithmetic |
+
+The crt0 at 0x250008 is Sony's too. No CRI library is linked.
+
+These ranges are listed in `config/libraries.txt`, so the progress report leaves
+them out of its game-code figure.
+
+### Game code (about 195 KB)
+
+| Range | What | Built with |
+| --- | --- | --- |
+| 0x250008-0x256BF0 | start-up, program loading, memory card screens | |
+| 0x256BF0-0x25E170 | Ninja API (`nj_ps2.c`) | |
+| 0x25E170-0x262000 | PS2 system layer: `syMalloc`, threads, VIF packets | |
+| 0x262000-0x26FA68 | Ninja drawing (`nj_th_ps2.c`) | |
+| 0x26FA68-0x272000 | PowerVR textures and palettes (`pvr_ps2.c`) | |
+| 0x272000-0x274B18 | texture manager (`th_tex.c`) | |
+| 0x274B18-0x276540 | sound start-up, the IOP command queue, disc file access | small data |
+| 0x276540-0x2771C8 | (not identified) | |
+| 0x2771C8-0x279E30 | movie player (around `libmpeg`) | small data |
+| 0x279E30-0x27C218 | sound driver interface (`sd*`), `docs/stream-audio.md` | small data |
+| 0x28FE98-0x294618 | (not identified) | small data |
+
+"Small data" code addresses globals through `$gp`, so its C files need
+`/* G: 8 */`.
+
 ## Overlays (`BIN/*.BIN`)
 
 Headerless images loaded at a fixed address: `.text`, `.data`, `.rodata`,
