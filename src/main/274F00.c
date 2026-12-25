@@ -12,11 +12,64 @@ typedef struct {
     s32 c;
 } IopCommand; /* size 0x10 */
 
+/* a file on the disc: open handles keep where it is and how far we are */
+typedef struct {
+    s16 busy;
+    s16 unk2;
+    u32 lba;
+    s32 size;
+    s32 position; /* sectors */
+} FsHandle; /* size 0x10 */
+
+/* what the IOP reports about each handle's read buffer */
+typedef struct {
+    s16 state;    /* 2 and up: cannot take another read */
+    s16 ready;    /* sectors waiting */
+    s16 readAt;   /* sector of the ring they start at */
+    s16 writeAt;
+    s16 capacity; /* sectors */
+    u8 padA[6];
+    u8 *buffer; /* in IOP memory */
+    u8 pad14[0xC];
+} IopFile; /* size 0x20 */
+
 typedef struct {
     u8 pad0[0xC];
-    s16 acknowledged; /* sequence number of the last batch the IOP took */
-    s16 count;
+    s16 acknowledged;
+    s16 count; /* the last command sequence number the status covers */
+    u32 discState;
+    u8 pad14[8];
+    s16 discError;
+    u8 pad1E[2];
+    u32 discType;
+    u8 pad24[4];
+    u32 unk28;
+    u8 pad2C[0x54];
+    IopFile files[4];
 } IopStatus;
+
+typedef struct {
+    u32 type;
+    u32 state;
+    s32 error;
+    s32 zero;
+    u32 unk;
+} DiscStatus;
+
+/* one name of the directory tree read from the disc */
+typedef struct FsEntry {
+    char name[0xE];
+    s16 type; /* ISO 9660 file flags: 2 is a directory */
+    s32 lba;
+    s32 size;
+    struct FsEntry *children;
+    u32 unk1C;
+} FsEntry; /* size 0x20 */
+
+typedef struct {
+    u32 lba;
+    s32 size;
+} FsInfo;
 
 typedef struct {
     u32 source;
@@ -25,6 +78,7 @@ typedef struct {
     s32 mode;
 } SifDmaTransfer;
 
+extern void iopUpdate(void);
 extern s32 sceSifLoadModule(const char *path, s32 args, void *argp);
 extern s32 SifDmaStat(s32 id);
 extern s32 SifSetDma(SifDmaTransfer *transfer, s32 count);
@@ -47,6 +101,29 @@ extern s16 D_004017B0; /* sequence number of the batch */
 extern IopCommand *D_004017B4; /* the queue */
 extern u8 D_00DBD080[0x40];
 extern SifDmaTransfer D_00DBD0C0;
+
+extern FsHandle D_003F2BD0[];
+extern u8 D_003F2C80[0x800];
+extern u8 *D_00401A00; /* scratch memory for reading directories */
+extern s32 D_004017BC; /* handle whose transfer is under way, or negative */
+extern s32 D_004017EC;
+extern s32 D_004017F0;
+extern FsEntry *D_004017FC; /* current directory */
+extern FsEntry *D_00401800;
+extern char D_00DBD5A8[];
+
+extern s32 strcmp(const char *a, const char *b);
+extern s32 fsOpen(char *path);
+extern s32 fsSeek(s32 handle, s32 sector);
+extern s32 fsRead(s32 handle, s32 sectors);
+extern s32 fsAvailable(s32 handle, void *info);
+extern s32 fsTransfer(s32 handle, u8 *destination, s32 sectors);
+extern s32 fsClose(s32 handle);
+extern s32 fsReadSectors(void *destination, s32 lba, s32 sectors);
+extern s32 fsReadTree(s32 lba, s32 size, FsEntry *out);
+
+s32 fsReadPart(char *path, u8 *destination, s32 first, s32 sectors);
+s32 fsFind(char *path, FsInfo *info);
 
 s32 func_00274F00(void) {
     return (s32)D_004017A0 + 0x58;

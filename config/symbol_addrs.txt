@@ -334,3 +334,30 @@ memset = 0x0029AEA0;
 printf = 0x0029AFB0;
 strcmp = 0x0029C48C;
 strcpy = 0x0029C5D0;
+
+// The disc file layer on top of the IOP link: ISO 9660 directory tree, four
+// read handles, buffered reads.
+fsInit = 0x002751C8;
+fsReadFile = 0x002752E0;
+fsReadPart = 0x00275340;
+fsFind = 0x002754C8;
+fsDiscStatus = 0x002755F8;
+fsPushDirectory = 0x00275638;
+fsPopDirectory = 0x00275678;
+fsOpen = 0x002756B0;
+fsTell = 0x002757E8;
+fsClose = 0x00275828;
+fsSeek = 0x002758D0;
+fsRead = 0x00275930;
+fsTransfer = 0x00275A10;
+fsStartTransfer = 0x00275A98;
+fsAvailable = 0x00275BE0;
+fsSkip = 0x00275C68;
+fsPumpTransfer = 0x00275CC8;
+fsWrite = 0x00275E08;
+fsPumpWrite = 0x00275F48;
+fsReadTree = 0x00276070;
+fsParseRecord = 0x00276280;
+fsReadSectors = 0x00276390;
+fsTransferDone = 0x002764A8;
+fsFetch = 0x002764E0;
