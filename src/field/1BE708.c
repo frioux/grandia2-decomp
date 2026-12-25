@@ -1,0 +1,39 @@
+#include "common.h"
+
+s32 SplitDigits(s32 value, u8 *digits) {
+    s32 three;
+    s32 small;
+    s32 rest = value;
+
+    digits[3] = 0;
+    digits[2] = 0;
+    digits[1] = 0;
+    digits[0] = 0;
+    if (value >= 1000) {
+        do {
+            digits[0]++;
+            rest -= 1000;
+        } while (rest >= 1000);
+    }
+    while (rest >= 100) {
+        digits[1]++;
+        rest -= 100;
+    }
+    while (rest >= 10) {
+        digits[2]++;
+        rest -= 10;
+    }
+    digits[3] = rest;
+    if (value >= 1000) {
+        return 0;
+    }
+    if (value >= 100) {
+        return 1;
+    }
+    small = value < 10;
+    three = 3;
+    if (small) {
+        return three;
+    }
+    return 2;
+}
