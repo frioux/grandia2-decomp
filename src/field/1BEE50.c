@@ -1,4 +1,3 @@
-/* Score 195: the registers of the chunk pointer and of the window-clearing loop. Needs its jump table (0x242350). */
 #include "common.h"
 #include "field_draw.h"
 
@@ -13,18 +12,18 @@ typedef struct {
     Chunk chunks[1];
 } ChunkList;
 
-#define mMemCopy32 (((void (**)(void *, void *, s32))0x1007B4)[0])
+#define mMemCopy32 (((void (**)(s32 *, void *, s32))0x1007B4)[0])
 
 extern void *FieldHeapAlloc(s32 size);
-extern void FieldHeapFree(void *block);
+extern s32 FieldHeapFree(void *block);
 extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 extern s32 FieldReadState(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadFree(s32 read);
-extern void func_00233048(void *data, s32 sectors, s32 arg);
-extern void func_001BD3C8(s32 arg);
-extern void func_001BD3F0(s32 a, s32 b, s32 c);
+extern s32 func_00233048(void *data, s32 sectors, s32 arg);
+extern s32 func_001BD3C8(s32 arg);
+extern s32 func_001BD3F0(s32 a, s32 b, s32 c);
 
 extern s8 D_00238260;
 extern u8 *D_00238264;
