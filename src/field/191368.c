@@ -72,3 +72,15 @@ void MsgWindowInit(void) {
     D_00236DF9 = 0xF;
     D_00236E09 = 0xFF;
 }
+
+s32 func_00191500(s16 *type) {
+    s16 t = *type;
+
+    if (t == 0x29) {
+        return 0x18;
+    }
+    if (t == 0x2A) {
+        return 0x1C;
+    }
+    return 0x18;
+}

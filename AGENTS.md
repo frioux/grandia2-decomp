@@ -94,7 +94,7 @@ piece of that:
 - `const` tables belonging to the file aren't placeable yet: declare them
   `extern`. So is anything that would land in `.data`, `.sdata` or `.bss`.
 - A call in last position becomes `j`. Where the disc has `jal` and a return
-  there, we haven't found the cause; don't sink time into it.
+  there, put `NO_TAIL_CALL();` (an empty `asm`, `include/common.h`) after it.
 - A `switch` gets a table only when its cases are dense enough; a table that
   covers values with no code of their own means those cases are listed in the
   source (`case 3: case 4: break;`).
