@@ -136,32 +136,96 @@ and refuses an image that would overflow the walk.
 ## FIELD.BIN: the main loop and the debug menu
 
 The entry at 0x178008 clears `.bss` (0x245700 up to 0x249A40) and jumps to
-0x1F80E0, which holds the outer loop. Each frame it calls through the tables of
-functions the main executable provides (frame begin, vertical blank wait), reads
-pad 1 into `gFieldPad` (0x239834), runs the frame tick 0x1FA3D8 (the loop goes
-on while it returns 0 or more), then ends the frame.
+`FieldMain` 0x1F80E0 (parked: the code is C in all but register use in the wait
+loop). It keeps the argument of `LoadProgram` in 0x23A3A4 and the pointer to
+0x2AF4F8 in 0x23A3A0, runs the one-time set-up (`func_001F91E8`, which also
+enters state 0), then loops: reads pad 1 into `gFieldPad` (0x239834), runs
+`FieldFrameTick`, waits for the vertical blank through the main program's
+tables. It leaves the loop when the tick returns below 0 (never does), or when
+`gFieldExit` (0x239805) is 1; it then releases what it holds
+(`func_001F94E8`) and returns the next program's number (`gFieldNextProgram`,
+0x239ECD) with bit 16 set.
 
-The frame tick 0x1FA3D8, in order:
+### The frame tick and the field's state
+
+`FieldFrameTick` 0x1FA3D8 (matched), in order:
 
 1. a call through the table at 0x102230;
 2. 0x222188, then 0x1A8CB0;
-3. 0x207568 gives the field's state (0 to 6);
-4. another pad is read, and 0x1FA330 toggles a debug flag (0x2397FD);
-5. 0x207778: if set, the tick ends here;
+3. `FieldGetState` 0x207568 gives the field's state, `gFieldState` 0x247400;
+4. pad 2 is read into `gFieldPad2` (0x239838), and 0x1FA330 toggles the debug
+   flag (0x2397FD);
+5. 0x207778: if set, the tick ends here with a message;
 6. with the debug flag set, the debug menu (`FieldDebugMenu`, 0x179458);
 7. by state:
-
-| state | calls |
-|---|---|
-| 0 | 0x1F92F8, 0x1FAAF8 |
-| 1 | 0x1F9E48, then 0x1FAAF8 if 0x239440 is 0 |
-| 2 | 0x1FABC0 (skipped on a condition), 0x1FA600 |
-| 3 | 0x1FB380, 0x1F7510 |
-| 4 | none |
-| 5 | 0x1FA178 |
-| 6 | 0x1FA588: 0x1F7510, 0x1C60A0, 0x1F2BE8, 0x1E3B18, 0x19D180, the message tick, a frame counter (0x239424) |
-
 8. 0x19C3A8, 0x221FF0, 0x207E90.
+
+| state | what the field is doing | calls | set by |
+|---|---|---|---|
+| 0 | starting up, then asking for the first map | `FieldStateBoot` 0x1F92F8, 0x1FAAF8 | `func_001F91E8` |
+| 1 | changing map | `FieldStateMapChange` 0x1F9E48, then 0x1FAAF8 if 0x239440 is 0 | `FieldMapRequest` |
+| 2 | walking about, with the field menu and the shop on top | 0x1FABC0 (first time only), `FieldStatePlay` 0x1FA600 | end of 1, end of 3 |
+| 3 | a battle | `FieldStateBattle` 0x1FB380, then 0x1F7510 | `FieldBattleStart` 0x1FB0E8 |
+| 4 | nothing: no call of `FieldSetState` passes 4 | | |
+| 5 | changing to a map numbered 0x1000 to 0x1FFF | `FieldStateMapChange1000` 0x1FA178 | `FieldMapRequest` |
+| 6 | on such a map | `FieldStateMap1000` 0x1FA588 | end of 5 |
+
+All of these are matched. 0x1FAAF8 draws texture 0x1002, a 256 by 32 picture,
+in the lower right corner while the field starts and changes map (inferred: the
+loading sign); 0x1FABC0 frees that texture at the first frame of play.
+
+A cutscene or a conversation is not a state of its own: it is a message script
+running in state 2 (`gMsg.id` 0x236CC0 is not 0xFFFF). While one runs that is
+not an 0xExxx message, `func_002074E8` returns 1, and the walking frame stops
+the leader. Buttons for the menu are ignored then.
+
+**State 0** (step `D_002393F8`): sound, then font and variable set-up, then
+waits for two loads (`func_0020C5F0`, `func_0020E8B8`), initialises the
+subsystems and calls `FieldMapRequest`: map 0xD000 entry 1 when the program
+argument has bit 0x10, the map at `*D_00236E40` with no entry (the saved place)
+when it has bit 0x1, else the map and entry of `func_00206850` /
+`func_00206860`.
+
+**State 2**, `FieldStatePlay`: opens the field menu on the button with bit 0x8
+(not while a non-0xExxx message runs, not with game flag 0x8F0, 0x8F3 or 0x8C5,
+and only when the leader is not moving vertically; with flag 0x8F9 it only
+beeps). `gFieldMenuOpen` (0x2397E9) then makes it run the menu
+(`func_001AAC68`); otherwise, with 0x2397EA set, the shop (`func_001C27C8`).
+The world itself is one function, 0x1F9C38 (matched), skipped while the menu is
+open: actors, camera, talking (`FieldTalk`), meeting monsters
+(`func_001F5CB0`), and `MsgTick(2)`. With the debug flag set it is stepped from
+pad 1 instead (0x1F9DC0). `FieldStatePlay` also times these parts
+(0x239E94, 0x239E98, 0x239E9C).
+
+**State 6** runs 0x1F7510, 0x1C60A0, 0x1F2BE8, 0x1E3B18, 0x19D180, the message
+tick and a frame counter (0x239424): no walking party, no menu button. The
+maps numbered 0x1xxx are run by the module at 0x1C5698 to 0x1C6B00 (inferred:
+a point-and-go map screen).
+
+### Into a battle and back
+
+A battle is state 3 of the field: `FIELD.BIN` stays in memory and `BATTLE.BIN`
+is loaded below it at 0x108000.
+
+`FieldBattleStart(encounter)` 0x1FB0E8 (matched) is called when the party
+touches a monster (from 0x1F5B10, reached from `func_001F5CB0`), by script code
+0x07 sub 5, and from 0x1EEB98. It enters state 3, fills the parameter block
+for the battle (`func_001FADE0`: party members, monster groups, pointers to the
+save data and to shared tables) and keeps the encounter record in 0x239448.
+
+`FieldStateBattle` 0x1FB380 (parked), step `D_00239450`:
+
+| step | what |
+|---|---|
+| 0 | fades the sound, opens the battle program's file (`func_001FB120`), counts the battle in the save data (word at +0x10), frees field blocks, takes a 2 MB buffer |
+| 1 | runs the transition effect (`func_001FBB88`, until it returns 1) while `func_001FB228` reads `BATTLE.BIN` and a data file in the background |
+| 2 | waits for that reading to finish (`D_0023944C` 3) and 30 frames |
+| 3 | runs the battle: calls 0x108000 with 1 and the parameter block (`func_001FB1F8`). The call returns when the battle is over. Then reloads the area's sound bank (`func_0019CB00`). A result (+0x1E0 of the block) of 1 or 2 ends the field: `gFieldExit` 1, next program 3, the title. Otherwise places the camera and fades in |
+| 4 | writes each monster group's survivors back to the encounter record; when none are left, sets the group's game flag and counts the win (word at +0x14) |
+| 5 to 8 | wait for the field's own data to be read back, then state 2 |
+
+So a battle is entered and left inside one call, made from the field's own
+frame tick: no map is unloaded or loaded, and the map's messages stay bound.
 
 ### 0x178000–0x191000: the debug menu
 

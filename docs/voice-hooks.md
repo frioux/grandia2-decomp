@@ -78,6 +78,28 @@ identifies the speaker (`MsgPortraitShow` matched, `MsgNameCopy` matched).
 - Faces from 0x30 up have no picture and their number is not kept in the
   portrait slot, so take it from the argument of `MsgPortraitSet`.
 
+## When a line can play (field, matched unless said)
+
+`docs/binaries.md` has the field's main loop and states. What matters to a
+voice mod:
+
+- Messages are ticked by `MsgTick(2)` from the walking frame 0x1F9C38 (state 2,
+  not while the field menu is open, and not in state 2's shop when
+  0x2397EA is set), by the map transitions while message 0x1000 runs (states 1
+  and 5), and by `FieldStateMap1000` (state 6).
+- State 1 runs message 0x1000 of the new map while the screen is faded out;
+  0x1001 follows once the map's data has arrived.
+- A battle (state 3, `FieldStateBattle`, parked) does not call `MsgTick` and
+  does not touch the message state on the way in: the call into the battle
+  program returns only when the battle is over. A clip that is playing when a
+  battle starts has to be stopped by the mod (`FieldBattleStart` 0x1FB0E8 is
+  the point). The battle also takes its own sound bank: step 3 reloads the
+  field's with `func_0019CB00` afterwards.
+- Every map change stops all the field's sounds (`SndReleaseAll`, step 1 of the
+  transition).
+- The frame rate the field assumes comes from game flag 0x8CA (see below); the
+  main loop itself waits one vertical blank a frame.
+
 ## Talking to an actor (field, matched)
 
 `FieldTalk` (0x1F60D0, `src/field/1F5F90.c`) asks for the message when the
@@ -166,7 +188,7 @@ Variable 0x120 is where the codes that ask something put the answer.
 | 0x0D | u8 sub, operands | camera and screen: 0 (four u16) move to four values over 16 frames; 1 move back to the default distance; 2 (u8), 3 (u8), 4, 5, 6: fades and other effects |
 | 0x0E | u8 sub, u8 slot if sub is 6, u16 value if sub is 5 or 6 (else two bytes skipped) | the seven party members: 0 restore everything, 1 to 4 restore one value each (HP, two more counters, status), 5 take `value` HP from each (0 halves it), 6 set one member's HP |
 | 0x0F | u8 (sub in the top 3 bits, two bits, member in the low 3) | party member operations; sub 3 has a further u8, sub 7 a further u16 |
-| 0x10 | u8, three u16 | when the u8 is 0: places something (`func_001E42A8(bank * 256 + first, second, third)`) |
+| 0x10 | u8, three u16 | when the u8 is 0: changes map (`func_001E42A8(bank * 256 + first, map, entry)`, read): with a first argument of 0 at once, else through a map object (a door) |
 | 0x11 | u8 sub, u16 index | save data counts: 0 variable 0x120 = whether it is not zero, 1 add one, 3 take one (matched) |
 | 0x12 | u8 | nothing |
 | 0x13 | u8 sub, u32 | the save data's word at +4: 0 copy it to variable 0x120, 1 add, 2 subtract (matched) |
