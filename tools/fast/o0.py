@@ -403,6 +403,9 @@ class Decompiler:
             left, right = self.text(x, wanted), self.text(y, wanted)
             if e.t == "u32" and x.t != "u32" and y.t != "u32":
                 left = f"(u32){left}"
+            elif e.t != "u32" and op in ("<", ">", "<=", ">=") and x.kind == "var" \
+                    and self.slots.get(x.a[0]) == "u32":
+                left = f"(s32){left}"           # the slot is unsigned, this test is not
             return f"({left} {op} {right})"
         if kind == "?:":
             c, x, y = e.a
