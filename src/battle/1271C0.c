@@ -96,3 +96,36 @@ void func_00127298(BattleCamera *camera, CameraShot *shot) {
         camera->y = 100.0f;
     }
 }
+
+/* One view of the whole fight, from a little to one side. */
+void func_00127610(BattleCamera *camera, CameraShot *shot) {
+    f32 x;
+    f32 z;
+    f32 far;
+    s32 angle;
+
+    if (shot->step == 0) {
+        shot->step = 1;
+        func_00126F88(&x, &z, 0);
+        far = func_001271C0(NULL, x, z);
+        camera->distance = far + 320.0f;
+        angle = 0x2E00 - (s32)(z / 150.0f * 2048.0f);
+        if (angle < 0x2600) {
+            angle = 0x2600;
+        } else if (angle > 0x3600) {
+            angle = 0x3600;
+        }
+        camera->pitch = angle;
+        angle = 0x8000 - (s32)(x / 150.0f * 4096.0f);
+        if (angle < 0x7000) {
+            angle = 0x7000;
+        } else if (angle > 0x9000) {
+            angle = 0x9000;
+        }
+        camera->z = z;
+        camera->yaw = angle;
+        camera->x = x;
+        camera->y = 100.0f;
+        camera->roll = 0;
+    }
+}
