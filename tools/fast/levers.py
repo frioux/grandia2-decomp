@@ -23,7 +23,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core  # noqa: E402
-import lines  # noqa: E402
 import remote  # noqa: E402
 import source as csource  # noqa: E402
 import vendor  # noqa: E402
@@ -1012,54 +1011,11 @@ def variants(unit, g):
                 print(f"lever {lever.__name__} failed on {unit.name}: {e!r}", file=sys.stderr)
 
 
-class Focus:
-    """The lines of a rendered source whose instructions differ from the disc's,
-    to leave alone what rewrites elsewhere (lines.py)."""
-
-    def __init__(self, engine, name, text, g):
-        self.lines = text.split("\n")
-        result = engine.evaluate(text, [name], g)[name]
-        if not 0 < result.score < core.FAILED:
-            raise ValueError("nothing to focus on")
-        marks = lines.lines_of(text, name, g=g, binary=engine.binary.name, ours=result.ours)
-        found = core.differing_lines(result, marks)
-        # a statement's neighbours: scheduling moves things across them
-        self.near = {n + d for n in found for d in (-2, -1, 0, 1, 2)}
-        # the statements of the function: from its brace, past the declarations
-        head = next(i for i, line in enumerate(self.lines) if re.match(rf"\S.*\b{name}\(.*\)\s*$", line))
-        first = head + 2
-        while first < len(self.lines) and re.match(r"\s+(?:register |volatile )*\w+[ \*]+\**\w+(?:\[\w*\])*;$",
-                                                  self.lines[first]):
-            first += 1
-        last = next(i for i in range(first, len(self.lines)) if self.lines[i] == "}")
-        self.body = range(first + 1, last + 1)
-
-    def touches(self, text):
-        """Whether the change from this source to `text` can matter."""
-        other = text.split("\n")
-        a, b = self.lines, other
-        start = 0
-        while start < min(len(a), len(b)) and a[start] == b[start]:
-            start += 1
-        end = 0
-        while end < min(len(a), len(b)) - start and a[-1 - end] == b[-1 - end]:
-            end += 1
-        for tag, i1, i2, _, _ in difflib.SequenceMatcher(a=a[start:len(a) - end], b=b[start:len(b) - end],
-                                                         autojunk=False).get_opcodes():
-            if tag != "equal":
-                changed = range(start + i1 + 1, start + max(i2, i1 + 1) + 1)
-                if any(n not in self.body or n in self.near for n in changed):
-                    return True
-        return False
-
-
 class Search:
     """Beam search over single levers."""
 
-    def __init__(self, engine, name, texts, g=None, rounds=3, keep=4, limit=4000, climb=12, focus=True):
+    def __init__(self, engine, name, texts, g=None, rounds=3, keep=4, limit=4000, climb=12):
         self.engine, self.name, self.limit, self.climb = engine, name, limit, climb
-        self.focus = focus
-        self.later = []         # candidates that don't touch a differing line
         self.g = core.gp_limit(texts[0]) if g is None else g
         self.rounds, self.keep = rounds, keep
         self.tried = 0
@@ -1083,14 +1039,6 @@ class Search:
                 unit = Unit(text, self.name)
             except Exception:       # noqa: B902 - pycparser can't read every draft
                 continue
-            focus = None
-            if self.focus:
-                try:
-                    rendered = unit.render()
-                    unit = unit.clone(rendered)         # its lines are now the text's
-                    focus = Focus(self.engine, self.name, rendered, g)
-                except Exception:       # noqa: B902 - without it, everything is tried
-                    pass
             repairs = (("repair_constants", d, unit.render(), g)
                        for d in repair_constants(unit, self.wrong.get((text, g), [])))
             for lever, description, new, new_g in itertools.chain(repairs, variants(unit, g)):
@@ -1099,21 +1047,8 @@ class Search:
                 self.seen.add((new, new_g))
                 if self.tried >= self.limit:
                     return
-                job = (chain + ((lever, description),), new, new_g), new, [self.name], new_g
-                if focus and new_g == g and lever != "repair_constants" and not focus.touches(new):
-                    self.later.append(job)
-                    continue
                 self.tried += 1
-                yield job
-
-    def deferred(self, digests):
-        """What the focus left out, if nothing near the differences gained."""
-        if self.best[0] and not any(c[0] < self.best[0] for c in digests.values()):
-            for job in self.later:
-                if self.tried >= self.limit:
-                    return
-                self.tried += 1
-                yield job
+                yield (chain + ((lever, description),), new, new_g), new, [self.name], new_g
 
     def run(self):
         beam = self.start
@@ -1130,9 +1065,8 @@ class Search:
             found = []
             digests = {}
             # generated first, then compiled: the engine runs them side by side
-            self.later = []
-            passes = [self.jobs(beam), self.deferred(digests)]
-            for (chain, text, g), result in itertools.chain.from_iterable(map(self.engine.stream, passes)):
+            stream = self.engine.stream(self.jobs(beam))
+            for (chain, text, g), result in stream:
                 if result.score >= core.FAILED:
                     continue
                 key = tuple(result.ours)
@@ -1160,8 +1094,6 @@ def main():
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--keep", type=int, default=4)
     ap.add_argument("-j", type=int)
-    ap.add_argument("--no-focus", action="store_true",
-                    help="try every place, not first those near a differing instruction")
     args = ap.parse_args()
 
     if not core.can_compile():
@@ -1174,7 +1106,7 @@ def main():
     path = Path(args.source) if args.source else core.source_of(args.binary, args.func)
     text = path.read_text()
     with core.Engine(core.Binary(args.binary), args.j) as engine:
-        search = Search(engine, args.func, [text], rounds=args.rounds, keep=args.keep, focus=not args.no_focus)
+        search = Search(engine, args.func, [text], rounds=args.rounds, keep=args.keep)
         score, chain, best, g = search.run()
         print(f"RESULT {'ZERO' if score == 0 else 'BETTER' if score < search.base else 'NONE'} {args.binary} "
               f"{args.func} base={search.base} best={score} tried={search.tried} "
