@@ -192,6 +192,7 @@ class Decompiler:
     def __init__(self, function, style=()):
         self.f, self.style = function, set(style)
         self.slots = {}         # offset -> type, as accessed
+        self.ints = set()       # offsets of ints that pass through the FPU
         self.addressed = set()
         self.externs = {}       # symbol -> declaration
         self.signatures = {}    # function -> (return, argument types)
@@ -250,6 +251,8 @@ class Decompiler:
         return base, offset
 
     def slot(self, offset, t, store=False):
+        if offset in self.ints and t == "f32":
+            return self.slots[offset]
         old = self.slots.get(offset)
         if old is None or not store and offset not in self.param_at and old != t:
             if old in (None, "s32", "s16", "s8", "u16", "u8"):
@@ -728,6 +731,10 @@ class Decompiler:
                 return state.write(d, E("cast", "f32", K(x.a[1]), t="f32"))
             if x.kind == "load" and x.t == "f32":       # an int, read by lwc1
                 x = E("load", *x.a, t="s32", seq=x.seq)
+            if x.kind == "var" and x.t == "f32":
+                self.ints.add(x.a[0])
+                self.slots[x.a[0]] = "s32"
+                x = E("var", *x.a, t="s32", seq=x.seq)
             return state.write(d, E("cast", "f32", x, t="f32", seq=x.seq))
         if op in ("trunc.w.s", "cvt.w.s", ".word"):
             if op == ".word":
