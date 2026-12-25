@@ -30,3 +30,15 @@ s32 func_0026D618(s32 arg0, s32 arg1) {
     } while (var_a2_2 < 0xA);
     return (var_t0 * arg1) + var_a1;
 }
+
+s32 func_0026D688(s32 n) {
+    s32 i;
+    s32 bit;
+
+    for (i = 0, bit = 1; i < 0x10; i++, bit <<= 1) {
+        if (!(bit < n)) {
+            return i;
+        }
+    }
+    return -1;
+}
