@@ -121,3 +121,7 @@ for.
 https://frioux.github.io/grandia2-decomp/ is the `gh-pages` branch, written by
 `make progress-publish`. Publish after each batch of functions. Milestones are
 in `config/milestones.json`.
+
+It reports game code and all code. `config/libraries.txt` lists the address
+ranges of library code (`binary from to label`); add a range when you have
+evidence for it.
