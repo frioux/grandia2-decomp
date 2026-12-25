@@ -1,3 +1,6 @@
+/* permuter best, score 80 (it may carry permuter constructs). Earlier note:
+ G: 8 
+*/
 #include "common.h"
 /* G: 8 */
 
@@ -149,7 +152,7 @@ s32 fsAvailable(u32 handle, FsBuffer *info) {
         }
     }
     if (info != 0) {
-        info->unk4 = 0;
+  do { info->unk4 = 0; } while (0);
         info->ready = ready;
         info->buffer = iop->files[handle].buffer;
         info->writeAt = iop->files[handle].writeAt;

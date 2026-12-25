@@ -1,4 +1,6 @@
-/* score 635: the disc has a 16-byte frame it never uses and reloads p->size */
+/* permuter best, score 275 (it may carry permuter constructs). Earlier note:
+ score 635: the disc has a 16-byte frame it never uses and reloads p->size 
+*/
 #include "common.h"
 
 typedef struct Block {
@@ -12,15 +14,16 @@ extern Block *D_00BBB308;
 extern Block *D_00BBB30C;
 extern s32 D_00BBB318;
 
-
 void func_00270C28(s32 addr) {
     Block *b;
     Block *p;
     Block *n;
-
+    volatile unsigned int pad;
+    struct Block *new_var;
     b = D_00BBB30C->next;
     while (b->addr != addr) {
-        if (b->next == 0) {
+        new_var = b->next;
+        if (new_var == 0) {
             return;
         }
         b = b->next;
@@ -32,10 +35,10 @@ void func_00270C28(s32 addr) {
     b->frames = 0;
     D_00BBB318 += b->size;
     p = b->prev;
-    if (p == 0 || p->size <= 0) {
+    if ((p == 0) || (p->size <= 0)) {
         goto next;
     }
-join:
+    join:
     p->next = b->next;
     p->size += b->size;
     if (b->next != 0) {
@@ -44,13 +47,14 @@ join:
     b->prev = D_00BBB308;
     b->next = D_00BBB308->next;
     D_00BBB308->next = b;
-    if (b->next != 0) {
-        b->next->prev = b;
+    new_var = b->next;
+    if (new_var != 0) {
+        new_var->prev = b;
     }
     b = p;
-next:
+    next:
     n = b->next;
-    if (n != 0 && n->size > 0) {
+    if ((n != 0) && (n->size > 0)) {
         b = n;
         p = b->prev;
         goto join;

@@ -1,3 +1,6 @@
+/* permuter best, score 120 (it may carry permuter constructs). Earlier note:
+ G: 8 
+*/
 #include "common.h"
 /* G: 8 */
 
@@ -115,39 +118,43 @@ s32 fsFind(char *path, FsInfo *info) {
     s32 last;
     s32 size;
     char *p;
-
     if (info == 0) {
-        return -0xC;
+        if (entry) {
+            return -0xC;
+        } else {
+            return -0xC;
+        }
     }
     if (path != 0) {
         entry = D_004017FC;
         p = path;
         for (;;) {
-            last = 0;
             i = 0;
             name = D_00DBD5A8;
-            *name = *p++;
-            if (*name != 0) {
+            *name = *(p++);
+            if ((*name) != 0) {
+                last = 0;
                 do {
-                    if (*name == '/' || *name == '\\') {
+                    if (((*name) == '/') || ((*name) == '\\')) {
                         *name = 0;
                         last = 1;
                         break;
                     }
-                    if (++i == 16) {
+                    if ((++i) == 16) {
                         goto fail;
                     }
                     name++;
-                    *name = *p++;
-                } while (*name != 0);
+                    *name = *(p++);
+                }
+                while ((*name) != 0);
             }
-            while (entry->lba > 0 && strcmp(entry->name, D_00DBD5A8) != 0) {
+            while ((entry->lba > 0) && (strcmp(entry->name, D_00DBD5A8) != 0)) {
                 entry++;
-                if (entry->lba == -1) {
+                if (entry->lba == (-1)) {
                     return -1;
                 }
             }
-            if (entry->type != 2 && !last) {
+            if ((entry->type != 2) && (!last)) {
                 break;
             }
             entry = entry->children;
@@ -157,6 +164,6 @@ s32 fsFind(char *path, FsInfo *info) {
         info->size = size;
         return size;
     }
-fail:
+    fail:
     return -1;
 }
