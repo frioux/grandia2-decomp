@@ -33,13 +33,9 @@ s32 func_0020D130(s32 id) {
         s32 count;
         s32 i;
 
-//{
-        D_00248580[index].count = 0;
-//|
         Entry *entry = &D_00248580[index];
 
         entry->count = 0;
-//}
         count = func_001CBB58();
         for (i = 0; i < count; i++) {
             Member *member = func_001CEE38(i);

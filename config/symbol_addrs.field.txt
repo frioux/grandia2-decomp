@@ -278,3 +278,4 @@ gFieldExit = 0x00239805;
 gFieldNextProgram = 0x00239ECD;
 gBattleParams = 0x00239444;
 gBattleEncounter = 0x00239448;
+func_001F8490 = 0x001F8490;

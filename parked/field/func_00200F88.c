@@ -39,16 +39,8 @@ void func_00200F88(MapRecord20 *records, s32 count) {
 
     for (i = 0; i < count; i++) {
         MapRecord20 *from = &records[i];
-//{
         f32 zero = 0.0f;
         Slot *to = func_00204248(i);
-//|
-        f32 zero;
-        Slot *to;
-
-        zero = 0.0f;
-        to = func_00204248(i);
-//}
         f32 angle;
 
         to->x = from->x;
