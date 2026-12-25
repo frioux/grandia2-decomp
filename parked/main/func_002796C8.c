@@ -1,38 +1,36 @@
+/* 330: register allocation of the counters. */
 #include "common.h"
 
 typedef struct {
-    u8 pad[0x10];
-    s32 offset;
+    u8 pad0[0x10];
+    s32 start;
     s32 size;
-} E;
+} Seg;
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 blocks;
-    u8 pad[0x44];
-    E *items;
-    s32 cap;
+    s32 unk0[2];
     s32 count;
+    s32 unkC[17];
+    Seg *segs;
+    s32 slots;
+    s32 used;
     s32 end;
-} M;
+} Q;
 
-s32 func_002796C8(M *m, s32 pos) {
+s32 func_002796C8(Q *q, s32 pos) {
     s32 found = 0;
+    s32 n = q->used;
     s32 hit = 0;
-    s32 size = m->blocks << 11;
+    s32 first = q->end - n;
+    s32 total = q->count << 11;
     s32 i;
 
-    for (i = 0; i < m->count; i++) {
-        E *e = &m->items[(m->end - m->count + m->cap + i) % m->cap];
+    for (i = 0; i < n && !found; i++) {
+        Seg *s = &q->segs[(first + q->slots + i) % q->slots];
 
-        if ((pos + size - e->offset) % size < e->size) {
+        if ((pos + total - s->start) % total < s->size) {
             found = 1;
             hit = 1;
-        }
-        if (found) {
-            break;
         }
     }
     return hit;
 }
-

@@ -99,9 +99,10 @@ def volatile_slots(assembly):
 
 
 def convert_slots(assembly):
-    """Nor did it move the conversion of a value just moved into the FPU into a
-    return's delay slot. tools/fast/g2score.c does the same."""
-    return re.sub(r"(\tmtc1\t\$\d+,\$(f\d+)\n\tcvt\.s\.w\t\$f\d+,\$\2\n)(\tj\t\$31\n)",
+    """Nor did it move the conversion of a value just moved into the FPU into the
+    delay slot of the jump or branch after it. tools/fast/g2score.c does the
+    same."""
+    return re.sub(r"(\tmtc1\t\$\d+,\$(f\d+)\n\tcvt\.s\.w\t\$f\d+,\$\2\n)(\t(?!break)(?:j|b\w*)\t.*\n)",
                   r"\1\t.set\tnoreorder\n\3\tnop\n\t.set\treorder\n", assembly)
 
 

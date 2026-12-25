@@ -490,7 +490,7 @@ static char *volatile_slots(char *text, size_t *len) {
 }
 
 /* Nor did it move the conversion of a value just moved into the FPU into a
- * return's delay slot (compile.py does the same). Returns the new text. */
+ * delay slot of the jump or branch after it (compile.py does the same). Returns the new text. */
 static char *convert_slots(char *text, size_t *len) {
     if (!strstr(text, "\tcvt.s.w\t")) return text;
     char *out = NULL;
@@ -503,7 +503,7 @@ static char *convert_slots(char *text, size_t *len) {
         const char *next = memchr(line, '\n', end - line);
         next = next ? next + 1 : end;
         int reg, from, to;
-        if (converted && !strncmp(line, "\tj\t$31\n", 7)) {
+        if (converted && line[0] == '\t' && (line[1] == 'j' || (line[1] == 'b' && strncmp(line, "\tbreak", 6)))) {
             fputs("\t.set\tnoreorder\n", f);
             fwrite(line, 1, next - line, f);
             fputs("\tnop\n\t.set\treorder\n", f);
