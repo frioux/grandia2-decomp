@@ -142,3 +142,12 @@ address" or "keeps its tests apart":
 | `lui` in a register before an access, our code has `lui at` | the address is a symbol (`extern s32 D_00246748;`), not `*(s32 *)0x246748` |
 | a global's `%hi` kept in a saved register across calls | a scalar `extern`, not an element of an array |
 
+
+### By hand in 0x1B0000-0x1C5698
+
+| Difference | What closed it |
+| --- | --- |
+| `mov.s` of a float argument a slot or two from where the disc has it | move the `f32` among the integer parameters in the prototype; the registers are the same, the order of set-up is not |
+| all of a record's fields loaded, then all stored | a `static inline` setter taking them as parameters |
+| `sw`/`swc1` of a chain of equal values in the other order | `a = b = value;` stores `b` first |
+| a `switch` function split by splat into one "function" per case | `name = 0x...; // type:func size:0x...` in the symbol file, then write it as one function |
