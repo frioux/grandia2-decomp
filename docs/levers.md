@@ -69,5 +69,25 @@ Permuter: 663k-1.5M candidates a round, 1070-1575/s over 8 processes at load
 22-38. Its matches mostly came within seconds, hence the short budgets in
 `sweep.py`.
 
+### Second round of tool work (FIELD outside 0x191000-0x1B0000 and 0x1F0000-0x212000)
+
+Where the matches came from, most first:
+
+| Source | What it did |
+| --- | --- |
+| `twins.py` | about 500 functions (38 KB) that are copies of matched ones. Run it after every batch of matches; `round.sh` does |
+| drafts that see `cvt.w.s` | splat writes it as a `.word`, which m2c skipped, so no draft converted a float to int. Matching drafts went from 1 to 46 |
+| drafts with prototypes, stack slots, bit casts | FIELD drafts that compile nowhere fell from over 300 to about 140 |
+| levers | 2-3 per 300 near misses: they have been through everything already |
+
+New levers: f32 operands read into temporaries in a chosen order, float
+constants with and without the `f`, dropping `(f32)` casts, repairing the
+constants the difference names, and further rounds while each still gains.
+
+Where the sweep's time goes: making a candidate costs 0.2 ms of Python, and
+compiling and scoring it 19 ms of wall time with the machine at load 56, nearly
+all of it in starting and running `cc1` and `ee-as`. Faster candidate
+generation would gain nothing.
+
 Spend hand time on what m2c gets wrong (arguments, addresses, offsets,
 parameters) and on statement order first.
