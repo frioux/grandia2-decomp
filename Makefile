@@ -11,3 +11,12 @@ setup:
 	tools/get_compilers.sh
 
 .PHONY: all setup
+
+progress:
+	python3 tools/progress/report.py
+
+# on a machine that can push to origin, outside the container
+progress-publish:
+	tools/progress/publish.sh
+
+.PHONY: progress progress-publish
