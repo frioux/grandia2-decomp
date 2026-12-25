@@ -1,3 +1,4 @@
+/* Score 75: v0 and v1 are swapped in the third branch. */
 #include "common.h"
 
 typedef struct {

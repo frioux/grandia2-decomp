@@ -1,3 +1,4 @@
+/* 52 bytes short: the disc keeps both soft-double fades; here they are merged into one. Needs its doubles (0x242368). */
 #include "common.h"
 #include "field_draw.h"
 
@@ -26,29 +27,16 @@ void func_001BF728(MovingWindow *moving, s32 style) {
     window.y = y;
     if (moving->window.unk0 == 1) {
         if (moving->frames != 0) {
-            //{
             window.alpha = (8 - moving->frames) * 0.075 + 0.4;
-//|
-            do {
-                window.alpha = (8 - moving->frames) * 0.075 + 0.4;
-            } while (0);
-//}
         } else {
             window.alpha = 1.0f;
         }
         moving->window.alpha = window.alpha;
     } else if (moving->window.unk0 == 2) {
         if (moving->frames != 0) {
-            //{
-            window.alpha = moving->frames * 0.075 + 0.4;
-//|
             do {
                 window.alpha = moving->frames * 0.075 + 0.4;
             } while (0);
-//|
-            f32 t = moving->frames * 0.075 + 0.4;
-            window.alpha = t;
-//}
         } else {
             window.alpha = 0.0f;
         }

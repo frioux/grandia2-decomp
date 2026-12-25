@@ -1,3 +1,4 @@
+/* Score 195: the registers of the chunk pointer and of the window-clearing loop. Needs its jump table (0x242350). */
 #include "common.h"
 #include "field_draw.h"
 

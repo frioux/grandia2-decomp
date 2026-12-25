@@ -1,3 +1,4 @@
+/* Score 875 (permuter 365): 8 bytes short; the loop is laid out and counted differently. */
 #include "common.h"
 
 typedef struct {

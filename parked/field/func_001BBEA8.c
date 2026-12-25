@@ -1,4 +1,4 @@
-/* 6 bytes short: the order in which the pointers and conversions are set up. */
+/* 12 bytes short: the order in which the pointers and conversions are set up. */
 #include "common.h"
 #include "field_draw.h"
 

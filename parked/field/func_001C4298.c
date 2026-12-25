@@ -1,3 +1,4 @@
+/* Score about 120-370: the multiply by 24 and the sprite stores use other registers and order. */
 #include "common.h"
 #include "field_draw.h"
 

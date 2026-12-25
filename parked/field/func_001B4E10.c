@@ -1,3 +1,4 @@
+/* Score 60: one `daddu a1,sp,zero` sits a slot early in the first call. */
 #include "common.h"
 #include "field_draw.h"
 

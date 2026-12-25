@@ -1,3 +1,4 @@
+/* Score 900: as func_001C4A28, its twin. */
 #include "common.h"
 #include "field_draw.h"
 

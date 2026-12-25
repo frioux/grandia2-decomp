@@ -1,3 +1,4 @@
+/* Score 130: the window pointer is in a3 here, a2 on the disc. */
 #include "common.h"
 #include "field_draw.h"
 

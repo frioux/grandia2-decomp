@@ -1,3 +1,4 @@
+/* Score 220: same size; the order of the loads and multiplies differs. */
 #include "common.h"
 #include "field_draw.h"
 

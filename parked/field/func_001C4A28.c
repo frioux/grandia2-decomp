@@ -1,3 +1,4 @@
+/* Score 900: same size; panel and row swap registers, and the list count is loaded in another order. */
 #include "common.h"
 #include "field_draw.h"
 

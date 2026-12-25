@@ -1,3 +1,4 @@
+/* Score 20: the order of two loads and stores in the sprite set-up. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -67,10 +68,9 @@ void func_001C4630(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     sprite.tanim = &D_00241848;
     sprite.ang = 0;
     sprite.tlist = &D_002397D0;
-    sprite.sx = 1.0f;
+    sprite.sy = sprite.sx = 1.0f;
     sprite.p.x = pos.x;
     sprite.p.y = pos.y;
-    sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     DrawSprite2D(&sprite, items->icon, -16.0f, 0x22);
     sprite.p.x = pos.x + 24.0f;

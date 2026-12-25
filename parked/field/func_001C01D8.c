@@ -1,3 +1,4 @@
+/* 12 bytes long: the zeroed point is set up differently. */
 #include "common.h"
 
 typedef struct {

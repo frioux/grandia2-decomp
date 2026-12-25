@@ -148,6 +148,28 @@ approximate: no file boundaries of the original are known here.
 | 0x1A0900–0x1AB000 | the field menu: windows, party and skill lists, their pages | 0x1A2810, 0x1A4540, 0x1ABEF0 |
 | 0x1AB000–0x1B0000 | further menu pages and their panels | 0x1AD3F0 |
 
+## FIELD.BIN from 0x1B0000 to 0x1C5698
+
+The rest of the menu, the drawing helpers the menu screens share, and the
+shop. The stretches follow who calls what; no file boundaries of the original
+are known.
+
+| addresses | module | seen by |
+|---|---|---|
+| 0x1B0000–0x1B6FB0 | menu screens: large update and draw functions, chosen by the screen number `D_002397EC` | 0x1B6A58 (update) and 0x1B6778 (draw), both called from 0x1AAC68; 0x1B0548 |
+| 0x1B6FB0–0x1B7F98 | numbers as strings of digits; a tile sheet | 0x1B6FB0, 0x1B7058, 0x1B7E90 |
+| 0x1B7F98–0x1B89F8 | a window background as a grid of 40 tiles a row (`D_002378B4`) | 0x1B8098, 0x1B8838 |
+| 0x1B8AF0–0x1BB458 | menu windows and item panels: rows with an icon and a count, a character's status icons | 0x1BA118, 0x1BA210, 0x1B9CB8; items are 0x50 bytes at `D_0023A368` |
+| 0x1BB458–0x1BD460 | page arrow, menu sprites, a gradient quad, loading and freeing the menu's data | 0x1BB458, 0x1BBBC8, 0x1BC3B0, 0x1BEE50 |
+| 0x1BD460–0x1BEE50 | drawing scaled to the screen, numbers, a colour from a hue, elapsed time | 0x1BE4E0, 0x1BE708, 0x1BE838, 0x1BEC90 |
+| 0x1BEE50–0x1C0248 | window frames, and windows that slide in and fade | 0x1BF0A0, 0x1BF728; `MenuWindow`, `MovingWindow` in `include/field_draw.h` |
+| 0x1C0248–0x1C13A8 | not studied | none matched |
+| 0x1C13A8–0x1C5698 | the shop: items sorted into five lists, a scrolling list with prices (half price for the list marked 0x80) and the number held, a line of choices | 0x1C2A88, 0x1C4630, 0x1C4A28, 0x1C5308; called from 0x1FA600 |
+
+The screen is scaled through `gScreenScale[gScreenScaleIndex]`: a 2D sprite or
+polygon goes to the main program's Ninja functions with its positions and
+sizes multiplied by it.
+
 ## Free memory, and moving code
 
 Each crt0 clears `.bss` up to and including the 16 bytes at its end address.

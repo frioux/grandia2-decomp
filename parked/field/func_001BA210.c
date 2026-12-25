@@ -1,3 +1,4 @@
+/* Score 1880: same size; the order in which the number record and the item pointer are set up differs. */
 #include "common.h"
 #include "field_draw.h"
 

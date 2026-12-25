@@ -1,3 +1,4 @@
+/* Score 100: a pointer is in a3 here, v1 on the disc. */
 #include "common.h"
 #include "field_draw.h"
 

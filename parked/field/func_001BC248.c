@@ -1,3 +1,4 @@
+/* 24 bytes long: the disc does not repeat the `alpha *= 1.0` conversions. */
 #include "common.h"
 #include "field_draw.h"
 

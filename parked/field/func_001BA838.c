@@ -1,3 +1,4 @@
+/* Score about 110: the order of the sprite set-up stores before the first draw. */
 #include "common.h"
 #include "field_draw.h"
 
