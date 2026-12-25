@@ -666,7 +666,8 @@ class Decompiler:
             return
         if self.copies and op == "sw" and self.copy_tail(state, ops):
             return
-        if self.copies and op == "lw" and self.f.ins[i + 1][1] == "sw" and self.f.ins[i + 1][2][0] == ops[0]:
+        if self.copies and op == "lw" and (self.f.ins[i + 1][1] == "sw" and self.f.ins[i + 1][2][0] == ops[0]
+                                           or self.f.ins[i + 1][1] in ("sdl", "swl")):  # the odd last word
             return state.write(ops[0], self.load(state, ops[1], "s32"))
         if self.copies and op not in ("ldl", "ldr", "lwl", "lwr", "nop"):
             self.finish_copy(state, out)
@@ -1783,6 +1784,8 @@ class Decompiler:
         if "bytes" not in self.style:
             body = [re.sub(r"^(\s*)(\(.*->e\[.*\]\.a) = \(\(\2\) ([+-]) 1\);$", r"\1\2\3\3;", self.typed_elements(line))
                     for line in body]
+        if "label" not in self.style:
+            body = labels_before_break(body)
         if "keepdefault" not in self.style:
             body = shared_tail(body)
         if any(o >= self.f.vars_size or o < 0 for o in (set(self.slots) | self.addressed)):
@@ -2022,6 +2025,19 @@ def earliest(e):
     return found
 
 
+def labels_before_break(body):
+    """`goto L; ... L:; break;` is `break;`: a user label costs a nop."""
+    text = [line.strip() for line in body]
+    for n, line in enumerate(text[:-1]):
+        label = re.fullmatch(r"(L[0-9A-F]+):;", line)
+        if not label or text[n + 1] != "break;":
+            continue
+        jump = f"goto {label[1]};"
+        body = [b.replace(jump, "break;") for b in body]
+        body[n] = None
+    return [line for line in body if line is not None]
+
+
 def shared_tail(body):
     """A last `default:` that other cases `goto` is the code after the switch:
     they `break` to it, and what ended in `break` returns."""
@@ -2065,7 +2081,7 @@ def shared_tail(body):
 
 
 FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
-         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early"]
+         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
 class Source:
