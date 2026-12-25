@@ -110,7 +110,8 @@ typedef struct {
     u8 flags;
     s16 sound;
     s8 unk4;
-    u8 pad5[3];
+    s8 unk5;
+    u16 unk6;
 } SndSlot;
 
 /* The sound manager (0x237238). */
@@ -119,6 +120,11 @@ typedef struct {
     s32 unk4;
     s32 count;
     SndSlot *slots;
+    s32 unk10;
+    struct {
+        s16 sound;
+        s16 unk2;
+    } voices[16];
 } SndManager;
 
 /* The sound driver, through the main executable's table at 0x102200. */
