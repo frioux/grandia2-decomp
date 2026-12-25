@@ -1,0 +1,58 @@
+/* PARKED at score ~780: the disc keeps the value of word 0x68 in a saved
+ * register, as if it were read once and used across calls. */
+#include "common.h"
+
+typedef struct {
+    s8 unk0;
+    u8 pad1;
+    u16 unk2;
+} Slot;
+
+typedef struct {
+    Slot slots[6];
+} Row;
+
+extern s32 D_002372C0[];
+extern s32 D_002373A0[];
+extern u16 D_002397EC;
+extern Row *D_0023A380;
+extern s32 D_002468C0[];
+extern s32 D_00246908[];
+
+void func_001A3FE0(s32 member, s32 arg);
+void func_001A4248();
+void func_001A4E50(s32 member, s32 index);
+void func_001A4FC8(s32 member, s32 page, s32 count, s32 arg);
+void func_001A50D0(s8 arg0, u16 arg1);
+void func_001A5180(s32 member, s32 row);
+void func_001A5618(s32 member, s32 index);
+void func_001A5818(s32 member, s32 arg1, s32 arg2);
+
+void func_001A8070(void) {
+    s32 offset = D_002372C0[0x74 / 4];
+    s32 row2 = D_002372C0[0x68 / 4];
+    s32 index = D_002372C0[0x6C / 4];
+    s32 member = D_002373A0[D_002372C0[0x60 / 4]];
+    s32 row3 = D_002372C0[0x70 / 4];
+    Row *row = D_0023A380;
+    s32 slot = D_002372C0[0x64 / 4];
+    row += member + 1;
+    switch (D_002397EC) {
+        case 0x4010:
+            func_001A5180(member, 4);
+            func_001A50D0(row->slots[slot].unk0, row->slots[slot].unk2);
+            break;
+        case 0x4110:
+            func_001A3FE0(D_00246908[row2], 2);
+            func_001A5818(D_00246908[row2], 0, 4);
+            func_001A4248(D_00246908[row2], 0xE);
+            func_001A5618(D_00246908[row2], index);
+            break;
+        case 0x4210:
+            func_001A3FE0(D_002468C0[row3], 2);
+            func_001A4FC8(D_002468C0[row3], offset / 6, 4, -1);
+            func_001A4248(D_002468C0[row3], 0xE);
+            func_001A4E50(D_002468C0[row3], offset);
+            break;
+    }
+}
