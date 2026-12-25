@@ -1,14 +1,16 @@
-/* 135: the disc keeps the whole part in v1 and its shifted copy in v0. */
+/* 5: the disc shifts v1 (the whole part) into v0 for the high nibble. */
 #include "common.h"
 
 u32 func_00276540(f32 v) {
-    u16 whole = v;
+    s32 whole = v;
     u16 hi = whole << 4;
+    u16 low = whole;
 
-    v -= whole;
+    v -= low;
     v *= 15.0f;
     if (v >= 0.0f) {
-        return hi | (u16)(s32)(v + 0.5f);
+        whole = hi;
+        return whole | (u16)(s32)(v + 0.5f);
     }
     return (u16)(hi | (s32)(v - 0.5f));
 }
