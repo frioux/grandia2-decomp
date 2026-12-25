@@ -74,7 +74,9 @@ typedef struct {
     u32 target;         /* +0x58 index of the unit aimed at */
     u8 pad5C[0x24];
     f32 position[3];    /* +0x80 */
-    u8 pad8C[0x34];
+    u8 pad8C[0x1C];
+    s32 facing;         /* +0xA8 an angle, 0x10000 to the turn */
+    u8 padAC[0x14];
     s32 action;         /* +0xC0 */
     u8 padC4[4];
     f32 gauge;          /* +0xC8 */

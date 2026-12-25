@@ -1,7 +1,14 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 D_00161B98;
+typedef struct {
+    f32 position[3];
+    u8 padC[0x1C];
+    s32 facing;
+    u8 pad2C[0x228];
+} UnitPosition; /* &D_00161B18[i].position, at the unit's stride */
+
+extern UnitPosition D_00161B98[];
 
 void func_00127A20(BattleCamera *camera) {
     camera->pitch = 0x2800;
@@ -122,5 +129,30 @@ void func_00127B48(BattleCamera *camera, CameraShot *shot) {
             camera->roll = 0;
         }
         shot->step++;
+    }
+}
+
+/* The view from behind a party member: turns after them once they face more
+ * than a sixteenth of a turn away. */
+void func_00127DF8(BattleCamera *camera, CameraShot *shot) {
+    s32 delta;
+    f32 *position;
+
+    camera->distance = 256.0f;
+    camera->y = 100.0f;
+    position = D_00161B98[D_001656E8.view_unit].position;
+    camera->x = position[0];
+    camera->roll = 0;
+    camera->z = position[2];
+    camera->pitch = 0x4000;
+    delta = (D_00161B98[D_001656E8.view_unit].facing - shot->yaw) & 0xFFFF;
+    if (delta >= 0x1001 && delta < 0xF000) {
+        if (delta > 0x8000) {
+            delta -= 0xF000;
+        } else {
+            delta -= 0x1000;
+        }
+        camera->smooth_yaw = (camera->smooth_yaw + (s32)((f32)(delta - camera->smooth_yaw) * 0.05f)) / 4;
+        camera->yaw = shot->yaw + camera->smooth_yaw;
     }
 }
