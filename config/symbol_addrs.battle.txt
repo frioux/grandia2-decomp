@@ -73,3 +73,4 @@ gTutorial = 0x00170900;
 gSpecialBattle = 0x00165674; // 1 to 13 for some enemies, above 100 in a tutorial battle
 gPartyMoves = 0x00161AF0; // entry 7 of SYS.AFS, records of 0x6C bytes, name at +2
 gItems = 0x00161AF8; // entry 6 of SYS.AFS, records of 0x50 bytes, name at +0 (likely items)
+CameraStart = 0x00125B20; // the camera director, starts a shot over a number of frames (export slot)

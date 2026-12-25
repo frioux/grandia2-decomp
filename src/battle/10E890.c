@@ -90,7 +90,7 @@ extern void func_00123488(void);
 extern void func_00125088(void);
 extern void func_00125098(void);
 extern void func_001250C8(void);
-extern void func_00125B20(void);
+extern void CameraStart(void);
 extern void func_00125CE0(void);
 extern void func_00126978(void);
 extern void func_001269F8(void);
@@ -186,7 +186,7 @@ void ExportTableInit(void) {
     *calls++ = func_0011A2C8;
     *calls++ = func_0011A370;
     *calls++ = func_0011A400;
-    *calls++ = func_00125B20;
+    *calls++ = CameraStart;
     *calls++ = func_00125CE0;
     *calls++ = func_0011CE28;
     *calls++ = func_0011E418;

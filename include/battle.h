@@ -84,26 +84,55 @@ typedef struct {
 extern BattleUnit D_00161B18[];
 extern u32 D_00164EC8; /* bit i: unit i is in the fight (likely) */
 
-/* The battle camera: what it looks at, and from where. Angles are 0x10000 to
- * the turn. */
 typedef struct {
-    u8 pad0[0x34];
-    f32 x;              /* +0x34 */
+    f32 x, y, z;
+} Vec3f;
+
+typedef struct BattleCamera BattleCamera;
+typedef struct CameraShot CameraShot;
+
+/* The camera move in progress (D_16D768): from one view to another over
+ * `duration` frames; the shot function sets the view to end at. Angles are
+ * 0x10000 to the turn. */
+struct BattleCamera {
+    s32 time;           /* +0x0 frames left */
+    s32 duration;
+    void (*shot)(BattleCamera *, CameraShot *);
+    Vec3f from;         /* +0xC */
+    Vec3f from_offset;  /* +0x18 */
+    s32 from_pitch;     /* +0x24 */
+    s32 from_yaw;
+    s32 from_roll;
+    f32 from_distance;
+    f32 x;              /* +0x34 the point looked at */
     f32 y;
     f32 z;
-    u8 pad40[0xC];
+    Vec3f offset;       /* +0x40 */
     s32 pitch;          /* +0x4C */
     s32 yaw;            /* +0x50 */
-    s32 roll;           /* +0x54 (likely: always set to 0 by the shots) */
+    s32 roll;           /* +0x54 (likely: the shots set it to 0) */
     f32 distance;       /* +0x58 */
-} BattleCamera;
+};
 
-/* A camera shot in progress, run once a frame. */
-typedef struct {
-    s32 unk0;
+/* The camera director (D_001656E8): which shot runs, and the view as it is. */
+struct CameraShot {
+    s32 kind;           /* +0x0 */
     s32 timer;          /* +0x4 */
-    s32 step;           /* +0x8 0 on the first frame */
+    s32 step;           /* +0x8 0 on the first frame of the shot */
     BattleUnit *actor;  /* +0xC */
-} CameraShot;
+    s32 unk10;
+    Vec3f target;       /* +0x14 */
+    Vec3f offset;       /* +0x20 */
+    s32 pitch;          /* +0x2C */
+    s32 yaw;
+    s32 roll;
+    f32 distance;       /* +0x38 */
+    s32 fov;            /* +0x3C */
+    f32 unk40;
+    s32 view;           /* +0x44 cycles 0-3 */
+    s32 view_unit;      /* +0x48 */
+};
 
+extern CameraShot D_001656E8;
+extern BattleCamera D_16D768;
 #endif

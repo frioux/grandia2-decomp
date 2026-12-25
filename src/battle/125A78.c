@@ -1,16 +1,93 @@
 #include "common.h"
+#include "battle.h"
 
-typedef struct {
-    s32 unk0;
-    u8 pad4[0x38];
-    s32 unk3C;
-} Unk1656E8;
-
-extern Unk1656E8 D_001656E8;
-
+/* The view's horizontal half-angle as a ratio to the 4:3 screen's. */
 f32 func_00125A78(void) {
-    f32 c = (*(f32 (**)(s32))0x100A44)((s32)(D_001656E8.unk3C * 0.5f));
-    f32 s = (*(f32 (**)(s32))0x100598)((s32)(D_001656E8.unk3C * 0.5f));
+    f32 c = (*(f32 (**)(s32))0x100A44)((s32)(D_001656E8.fov * 0.5f));
+    f32 s = (*(f32 (**)(s32))0x100598)((s32)(D_001656E8.fov * 0.5f));
 
     return s / c * 0.57735026f;
+}
+
+extern void func_00127298(BattleCamera *, CameraShot *);
+extern void func_00127A20(BattleCamera *, CameraShot *);
+extern void func_00127EF8(BattleCamera *, CameraShot *);
+extern void func_00127DF8(BattleCamera *, CameraShot *);
+extern void func_00127730(BattleCamera *, CameraShot *);
+extern void func_00127798(BattleCamera *, CameraShot *);
+extern void func_001278F0(BattleCamera *, CameraShot *);
+extern void func_00127A58(BattleCamera *, CameraShot *);
+extern void func_00127610(BattleCamera *, CameraShot *);
+extern void func_00127B48(BattleCamera *, CameraShot *);
+
+/* Starts camera shot `kind`, moving there from the current view over `time`
+ * frames; with `shot` given, `kind` 0 keeps it. */
+void CameraStart(s32 kind, s32 time, BattleUnit *actor, void (*shot)(BattleCamera *, CameraShot *)) {
+    BattleCamera *camera = &D_16D768;
+    s32 pitch, yaw, roll;
+    f32 distance;
+
+    D_001656E8.kind = kind;
+    D_001656E8.step = 0;
+    camera->time = time;
+    D_001656E8.actor = actor;
+    camera->duration = time;
+    camera->from = D_001656E8.target;
+    *(Vec3f *)&camera->x = camera->from;
+    pitch = (u16)D_001656E8.pitch;
+    yaw = (u16)D_001656E8.yaw;
+    roll = (u16)D_001656E8.roll;
+    distance = D_001656E8.distance;
+    camera->from_offset = D_001656E8.offset;
+    camera->offset = camera->from_offset;
+    camera->from_pitch = pitch;
+    camera->from_yaw = yaw;
+    camera->from_roll = roll;
+    camera->from_distance = distance;
+    camera->pitch = pitch;
+    camera->yaw = yaw;
+    camera->roll = roll;
+    camera->distance = distance;
+    switch (kind) {
+    case 0:
+        camera->shot = shot;
+        break;
+    case 1:
+        switch (D_001656E8.view) {
+        case 1:
+            camera->shot = func_00127A20;
+            break;
+        case 2:
+            camera->shot = func_00127EF8;
+            break;
+        case 3:
+            camera->shot = func_00127DF8;
+            break;
+        default:
+            camera->shot = func_00127298;
+            break;
+        }
+        break;
+    case 2:
+        camera->shot = func_00127730;
+        break;
+    case 3:
+        camera->shot = func_00127798;
+        break;
+    case 4:
+        camera->shot = func_001278F0;
+        break;
+    case 5:
+        camera->shot = func_00127A58;
+        break;
+    case 6:
+        camera->shot = func_00127A20;
+        break;
+    case 7:
+        camera->shot = func_00127610;
+        break;
+    case 8:
+        camera->shot = func_00127B48;
+        break;
+    }
 }
