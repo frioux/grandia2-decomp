@@ -115,8 +115,8 @@ void MsgUpdate(void) {
                     gWin.flags = (gWin.flags & ~(WIN_CHOICE | WIN_PAGE_DONE)) | WIN_LAYOUT;
                     gWin.rect[0] = 1;
                     gWin.rect[1] = 0x13;
-                    gWin.line = 0;
                     gWin.x = 0;
+                    gWin.line = 0;
                     gWin.choiceCount = 0;
                 }
                 MsgBoxClose(1);

@@ -84,10 +84,25 @@ def hazard_nops(assembly):
     # gcc leaves the nop a float compare needs to its assembler, which this one
     # does not add in front of a branch whose delay slot gcc has filled
     assembly = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
-    # every float divide and square root on the disc (all seven files) has two
-    # nops in front of it, even two divides in a row: a workaround for the
-    # R5900's divide unit
-    return re.sub(r"^\t(?:div|sqrt|rsqrt)\.s\t", lambda m: "\tnop\n\tnop\n" + m.group(0), assembly, flags=re.M)
+    return divide_nops(assembly)
+
+
+DIVIDE = r"\t(?:div|sqrt|rsqrt)\.s\t.*\n"
+
+
+def divide_nops(assembly):
+    """Every float divide and square root on the disc (all seven files) has two
+    nops in front of it, even two divides in a row: a workaround for the
+    R5900's divide unit. So the original never has one in a delay slot, where
+    gcc and this assembler would both put it."""
+    # one gcc put in a delay slot goes back in front of its branch (a
+    # branch-likely annuls its slot, so those are left alone)
+    assembly = re.sub(rf"(\t\.set\tnoreorder\n\t\.set\tnomacro\n)(\t(?:jal|j|b\w*(?<!l))\t.*\n)({DIVIDE})",
+                      lambda m: f"{m[3]}{m[1]}{m[2]}\tnop\n", assembly)
+    # one in front of a branch must not be moved into its slot by the assembler
+    assembly = re.sub(rf"^({DIVIDE})(?=\t(?:jal|j|b\w*)\t)", "\t.set\tnoreorder\n\\1\t.set\treorder\n",
+                      assembly, flags=re.M)
+    return re.sub(rf"^{DIVIDE}", lambda m: "\tnop\n\tnop\n" + m[0], assembly, flags=re.M)
 
 
 def compile_c(source, out, skew=None, binary=None, flags=()):
