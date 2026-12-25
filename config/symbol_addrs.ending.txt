@@ -1,1 +1,36 @@
 // Names in ENDING.BIN (name = address;)
+// Software floating point (src/lib/fp-bit.c): GCC's fp-bit.c routines,
+// recognised by their code.
+__pack_d = 0x0017E098;
+__unpack_d = 0x0017E1C8;
+__fpadd_parts_d = 0x0017E268;
+__adddf3 = 0x0017E4A8;
+__subdf3 = 0x0017E500;
+__muldf3 = 0x0017E568;
+__divdf3 = 0x0017E810;
+__fpcmp_parts_d = 0x0017E978;
+__cmpdf2 = 0x0017EA90;
+__floatsidf = 0x0017EAE0;
+__fixdfsi = 0x0017EB98;
+__fixunsdfsi = 0x0017EC30;
+__negdf2 = 0x0017ECD0;
+__make_dp = 0x0017ED08;
+__truncdfsf2 = 0x0017ED38;
+__pack_f = 0x0017ED90;
+__unpack_f = 0x0017EEA0;
+__fpadd_parts_f = 0x0017EF30;
+__addsf3 = 0x0017F168;
+__subsf3 = 0x0017F1C0;
+__mulsf3 = 0x0017F228;
+__divsf3 = 0x0017F420;
+__fpcmp_parts_f = 0x0017F580;
+__cmpsf2 = 0x0017F698;
+__floatsisf = 0x0017F6E8;
+__fixsfsi = 0x0017F7A0;
+__fixunssfsi = 0x0017F830;
+__negsf2 = 0x0017F8C8;
+__make_fp = 0x0017F900;
+__extendsfdf2 = 0x0017F930;
+__thenan_df = 0x00183238;
+__thenan_sf = 0x00183250;
+__muldi3 = 0x0017F970; // called for 64-bit multiplies by __muldf3

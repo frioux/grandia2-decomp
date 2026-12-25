@@ -1,1 +1,36 @@
 // Names in BATTLE.BIN (name = address;)
+// Software floating point (src/lib/fp-bit.c): GCC's fp-bit.c routines,
+// recognised by their code.
+__pack_d = 0x0015FE60;
+__unpack_d = 0x0015FF90;
+__fpadd_parts_d = 0x00160030;
+__adddf3 = 0x00160270;
+__subdf3 = 0x001602C8;
+__muldf3 = 0x00160330;
+__divdf3 = 0x001605D8;
+__fpcmp_parts_d = 0x00160740;
+__cmpdf2 = 0x00160858;
+__floatsidf = 0x001608A8;
+__fixdfsi = 0x00160960;
+__fixunsdfsi = 0x001609F8;
+__negdf2 = 0x00160A98;
+__make_dp = 0x00160AD0;
+__truncdfsf2 = 0x00160B00;
+__pack_f = 0x00160B58;
+__unpack_f = 0x00160C68;
+__fpadd_parts_f = 0x00160CF8;
+__addsf3 = 0x00160F30;
+__subsf3 = 0x00160F88;
+__mulsf3 = 0x00160FF0;
+__divsf3 = 0x001611E8;
+__fpcmp_parts_f = 0x00161348;
+__cmpsf2 = 0x00161460;
+__floatsisf = 0x001614B0;
+__fixsfsi = 0x00161568;
+__fixunssfsi = 0x001615F8;
+__negsf2 = 0x00161690;
+__make_fp = 0x001616C8;
+__extendsfdf2 = 0x001616F8;
+__thenan_df = 0x00170978;
+__thenan_sf = 0x00170990;
+__muldi3 = 0x00161738; // called for 64-bit multiplies by __muldf3

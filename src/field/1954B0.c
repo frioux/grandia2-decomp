@@ -17,3 +17,36 @@ void MsgSystemBox(void) {
         MsgCursorSet(0, 0, 0);
     }
 }
+
+typedef struct {
+    u8 pad0[0x22];
+    u8 unk22;
+} Unk23A358;
+
+extern Unk23A358 *D_0023A358;
+extern u8 D_00236E09; /* kind of the open box */
+extern u8 D_00236E8E; /* fast-forwarding */
+void func_001956E8(u8 arg);
+void MsgArrowShow(u16 kind, u16 where);
+
+void MsgPageEnd(void) {
+    D_0023A358->unk22 |= 0x7F;
+    gWin.flags |= WIN_PAGE_DONE | WIN_CLOSING;
+    if (gWin.flags & WIN_CHOICE) {
+        func_001956E8(0xFF);
+        return;
+    }
+    if (!(*(u32 *)&gWin & 0x30000000)) {
+        if (D_00236E09 == 2) {
+            gWin.rect[1] = 0x13;
+            MsgArrowShow(1, 0);
+        } else {
+            gWin.rect[1] = 1;
+            MsgArrowShow(1, 1);
+        }
+    }
+    if (func_00192360(0x8F2) != 0) {
+        func_001956E8(0xFF);
+    }
+    D_00236E8E = 0;
+}

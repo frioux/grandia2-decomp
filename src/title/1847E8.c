@@ -1,0 +1,37 @@
+#include "common.h"
+
+typedef struct {
+    s8 used;
+    u8 unk1;
+    s16 sound;
+    u8 state;
+    u8 unk5;
+    s16 unk6;
+} SoundSlot;
+typedef struct {
+    s8 state;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    s32 unk4;
+} SoundStatus;
+typedef struct {
+    s32 voiceCount;
+    u8 *voices;
+    s32 slotCount;
+    SoundSlot *slots;
+} SoundWork;
+extern SoundWork D_0018C9B0;
+
+void func_001847E8(void) {
+    s32 i;
+    SoundStatus status;
+
+    for (i = 0; i < D_0018C9B0.slotCount; i++) {
+        if (D_0018C9B0.slots[i].used != 0) {
+            if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) != -3) {
+                (*(s32 (**)(s32))0x102240)(i);
+            }
+        }
+    }
+}

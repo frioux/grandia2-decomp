@@ -25,6 +25,8 @@ those two while a remote command runs.
 | --- | --- |
 | `make split` | disassemble the files into `asm/` |
 | `make -j16 check` | split if needed, build, compare with the disc |
+| `make mod MOD=MOD_...` | build with mods switched on, into `build/mod/` |
+| `make iso` | disc image from the original plus `build/` (outside the container) |
 | `make progress` | functions and bytes matched per file |
 | `make progress-publish` | publish the status page (run outside the container, on a machine that can push) |
 | `tools/decomp.py list <bin>` | functions still in assembly, smallest first |
@@ -164,6 +166,60 @@ for.
 `docs/translation-units.md` proposes where the original source files begin
 (`tools/tu_boundaries.py`, after `make check`). The evidence is thin, so treat
 it as a hint for picking and naming modules.
+
+## Disc images and boot tests
+
+These run on the build machine itself, not in the container:
+`tools/remote.sh --host <command>`.
+
+```sh
+tools/remote.sh make -j16 check
+tools/remote.sh --host make iso                      # iso/grandia2.iso
+tools/remote.sh --host tools/boot_test.sh iso/grandia2.iso
+tools/remote.sh --host make shift-test               # moved code still runs
+tools/remote.sh --host make mod-test                 # the voice hook works
+```
+
+`make iso` takes `ISO=` (the original image, default `~/Grandia II (USA).iso`,
+only read), `BUILDDIR=` (default `build`), `FILES=` (a tree of further files to
+replace or add) and `ISO_OUT=`. With a byte-identical build the image is
+byte-identical to the original (`ISOFLAGS=--identical` checks that).
+
+`tools/boot_test.sh` runs RetroArch with the PCSX2 (LRPS2) core inside
+`gamescope --backend headless`: nothing appears on the desktop, and it has its
+own configuration and blank memory cards under `~/grandia2/work/isotest/`, so
+the user's saves are never touched. One run at a time (it takes a lock), and
+it always ends (`--timeout`, default 300 s). It needs `~/retroarch` with
+`pcsx2_libretro.so` and `scph39001.bin`, and the Cg libraries of Steam's
+runtime. The default test waits for the title screen: about 15 s.
+
+The screen is compared with screenshots of the original disc in
+`~/grandia2/work/isotest/refs/` (`title.png`, `field.png`, `field-closed.png`).
+They are game data and stay on that machine. To make one, take `shot` steps on
+the original disc and copy the right one there; `--help` lists the steps and
+buttons. To get to places quickly:
+
+| Where | How |
+| --- | --- |
+| title screen | shows about 15 s after boot, for 3 s, before the intro movie |
+| title menu | `title; press start` (Load Game is selected; `press up` for New Game) |
+| the field, with a message box open | `tools/debug_disc.py iso/field && make iso FILES=iso/field`, then `expect field` (6 s) |
+
+`tools/debug_disc.py` changes the disc's `BIN/SYSTEM.INI` and `BIN/FIELD.INI`
+(first program, start map, flags, debug mode).
+
+## Mods
+
+Code that changes the game lives in `src/mod/<overlay>/`, behind `MOD_`
+switches, and is built only by `make mod`; `make check` never sees it.
+`tools/mod_build.py` puts it above the overlay's `.bss` and points calls at it
+(`/* hook: Original = replacement */`), so no original code or data moves. See
+`src/mod/field/voice_hook.c`.
+
+Room: field has 25 KB, battle 30 KB, the others much more. Larger data belongs
+in files on the disc. Put many sounds in one archive: the game keeps its file
+list in a fixed table and read buffer (`docs/binaries.md`), which
+`tools/iso_build.py` checks.
 
 ## Status page
 

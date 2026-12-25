@@ -11,6 +11,11 @@
 
 # the EE kernel's system call stubs (named from their syscall numbers)
 main 002A4660 002A4E80 libkernl
+# GCC's libgcc: software floating point and the 64-bit multiply (src/lib)
+battle 0015FE60 00161798 libgcc
+title 001860C0 001879F8 libgcc
+movie 00109908 0010B240 libgcc
+ending 0017E098 0017F9D0 libgcc
 
 # Main executable: Sony SDK, compiler runtime and C library (docs/binaries.md)
 main 0027C218 0027CD38 libdma

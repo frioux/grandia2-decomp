@@ -50,6 +50,17 @@ It defaults to the host `nobara-pc`, the directory `~/grandia2/work/repo` and
 the disc in `~/grandia2/disc`; set `REMOTE`, `REMOTE_DIR` and `REMOTE_DISC`
 for others.
 
+## Playing a build
+
+```sh
+make iso                               # iso/grandia2.iso, from build/
+```
+
+builds a disc image from your original one and the built files; with a
+matching build it is identical to the original. `tools/boot_test.sh` boots an
+image unattended in PCSX2, and `make mod` builds modified code
+([AGENTS.md](AGENTS.md)).
+
 ## Compiler
 
 | | |
@@ -75,7 +86,7 @@ for others.
 | Path | What |
 | --- | --- |
 | `config/` | splat configs (one per file), symbol names, milestones |
-| `src/`, `include/` | decompiled C |
+| `src/`, `include/` | decompiled C; `src/mod/` changes to the game, off by default |
 | `tools/` | build, checking and decompilation tools |
 | `docs/` | notes on the binaries |
 | `asm/`, `assets/`, `disc/`, `build/` | made from your disc; never committed |

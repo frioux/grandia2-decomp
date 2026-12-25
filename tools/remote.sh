@@ -2,6 +2,8 @@
 # Copy the repository to a Linux build machine and run a command there in the
 # build container.
 #   tools/remote.sh make -j16 check
+#   tools/remote.sh --host make iso     (on the machine itself, not the
+#                                        container: disc images, emulator)
 # REMOTE      ssh host (default nobara-pc)
 # REMOTE_DIR  directory there (default grandia2/work/repo, relative to $HOME)
 # REMOTE_DISC the extracted disc there (default grandia2/disc)
@@ -19,6 +21,11 @@ rsync -a --delete --exclude=.git --exclude=/disc --exclude=/iso --exclude=/asm \
     --exclude=/tools/compilers --exclude=/tools/voice --exclude=__pycache__ \
     --exclude=.splache "$repo/" "$host:$dir/"
 [ $# -gt 0 ] || exit 0
+onhost=
+if [ "$1" = --host ]; then
+    onhost=1
+    shift
+fi
 args=
 for a in "$@"; do
     args="$args '$(printf %s "$a" | sed "s/'/'\\\\''/g")'"
@@ -26,7 +33,11 @@ done
 sources() { (cd "$repo" && find src -name '*.c' -exec cksum {} + | sort -k3); }
 pushed=$(sources)
 status=0
-ssh "$host" "cd '$dir' && DISC=\"\$HOME/$disc\" tools/docker.sh $args" || status=$?
+if [ -n "$onhost" ]; then
+    ssh "$host" "cd '$dir' && $args" || status=$?
+else
+    ssh "$host" "cd '$dir' && DISC=\"\$HOME/$disc\" tools/docker.sh $args" || status=$?
+fi
 # bring back what tools write there (decomp.py add, trivial.py), unless it was
 # changed here meanwhile
 rsync -au "$host:$dir/config/" "$repo/config/"

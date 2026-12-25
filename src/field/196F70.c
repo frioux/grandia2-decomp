@@ -8,6 +8,9 @@ extern u8 D_00236E94;    /* lay out more text once it has loaded */
 extern f32 D_00236EA0;   /* script wait, in frames */
 extern u8 *D_0023A358;   /* the game's save data */
 
+void MsgBoxesClose(void);
+void MsgPortraitsInit(void);
+
 void MsgStepScript(s32 fromRequest);
 
 /* The script's frame: waits for timers, sounds and the window, then runs. */
@@ -55,4 +58,68 @@ void MsgScriptTick(void) {
     } else {
         D_0023A358[0x22] &= 0x7F;
     }
+}
+
+extern u8 D_002397E9;
+extern s32 D_00239424;
+extern u16 D_00236EA4; /* frames until the message closes itself */
+extern FieldPad *D_00239834;
+
+void func_001956E8(s32 arg0);
+void MsgBoxesClose(void);
+void MsgClose(void);
+void MsgReset(void);
+u8 *MsgFind(u16 id);
+
+s32 MsgRequest(u16 id, u8 box) {
+    s32 busy = 0;
+    u8 *script;
+    s32 result;
+
+    if (func_00192360(0x8C5) != 0) {
+        busy = 1;
+    }
+    if (D_002397E9 != 0) {
+        busy = 1;
+    }
+    if (gMsg.id != MSG_NONE) {
+        if ((gMsg.id & 0xF000) != 0xE000) {
+            busy = 1;
+        } else if (gMsg.id == 0xE000 && (id & 0xF000) == 0xE000) {
+            if (D_00239424 < 10) {
+                busy = 1;
+            }
+        } else if (gMsg.id == id) {
+            busy = 1;
+        }
+    }
+    if (busy == 1) {
+        if (gMsg.forcedBox == 0) {
+            return 2;
+        }
+        MsgClose();
+    }
+    if ((gMsg.id & 0xF000) == 0xE000) {
+        func_001956E8(2);
+        MsgBoxesClose();
+        gMsg.id = MSG_NONE;
+        gWin.state = WIN_CLOSED;
+    }
+    D_0023A358[0x22] &= 0x7F;
+    script = MsgFind(id);
+    if ((u32)script == 0xFFFFFFFF) {
+        result = 3;
+    } else {
+        D_00239834->pressed = 0;
+        MsgReset();
+        gMsg.id = id;
+        gMsg.forcedBox = box;
+        gMsg.script = script;
+        gWin.flags = 0;
+        result = 0;
+        if ((id & 0xF000) == 0xE000) {
+            D_00236EA4 = 60;
+        }
+    }
+    return result;
 }

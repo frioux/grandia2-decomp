@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00192B20();
+extern void MsgPageDismiss();
 extern void MsgSoundState();
 extern void MsgUpdate();
 extern void MsgScriptTick();
@@ -12,7 +12,7 @@ extern s32 D_00236E20;
 void func_00191D40(void) {
     MsgScriptTick();
     MsgUpdate();
-    func_00192B20();
+    MsgPageDismiss();
     MsgSoundState();
 }
 
