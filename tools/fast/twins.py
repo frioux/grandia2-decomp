@@ -175,7 +175,7 @@ def climb(engine, func, text, pairs, rounds=10, width=200):
     return text if score == 0 else None
 
 
-DEFINITION = re.compile(r"^(?!extern|typedef)[A-Za-z][\w \t\*]*?\b(\w+)\([^;{]*\)\s*\{.*?^\}\n", re.M | re.S)
+DEFINITION = re.compile(r"^(?!extern|typedef|static|inline|__inline__)[A-Za-z][\w \t\*]*?\b(\w+)\([^;{]*\)\s*\{.*?^\}\n", re.M | re.S)
 
 
 def only(text, name):
