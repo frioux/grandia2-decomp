@@ -53,6 +53,12 @@ def prototype(returns, name, parameters):
     return f"{returns} {name}({', '.join(found)});"
 
 
+# the compiler's double routines, so that m2c passes them what they take
+ROUTINES = {"fptodp": "s64 fptodp(f32);", "litodp": "s64 litodp(s64);", "dptofp": "f32 dptofp(s64);",
+            "dptoli": "s32 dptoli(s64);", "dpadd": "s64 dpadd(s64, s64);", "dpsub": "s64 dpsub(s64, s64);",
+            "dpmul": "s64 dpmul(s64, s64);", "dpdiv": "s64 dpdiv(s64, s64);", "dpcmp": "s32 dpcmp(s64, s64);"}
+
+
 def from_sources(binary):
     """{name: declaration line} from the C of main (shared by every overlay)
     and of the binary."""
@@ -65,9 +71,12 @@ def from_sources(binary):
                     functions[name] = "extern " + line
             for kind, name, array in EXTERN.findall(text):
                 if (kind := plain(kind)) is not None:
+                    # an unknown pointee is bytes: m2c can index them
+                    kind = kind.replace("void *", "u8 *")
                     data.setdefault(name, set()).add(f"extern {kind} {name}{array};")
     # data that files declare differently is left to each draft
     functions.update({n: lines.pop() for n, lines in data.items() if len(lines) == 1})
+    functions.update({n: "extern " + line for n, line in ROUTINES.items()})
     return functions
 
 

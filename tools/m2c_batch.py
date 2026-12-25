@@ -12,6 +12,7 @@ import argparse
 import multiprocessing
 import os
 import re
+import struct
 import subprocess
 import tempfile
 from pathlib import Path
@@ -65,15 +66,33 @@ def arguments_at(code, start):
     return parts, i
 
 
+CONSTANT = re.compile(r"(0x[0-9A-F]+|\d+)(?: << (0x[0-9A-F]+|\d+))?")
+
+
+def double_constant(text):
+    """A double m2c wrote as the integer with its bits, as a number; or None."""
+    if not (m := CONSTANT.fullmatch(text.strip("() "))):
+        return None
+    bits = int(m.group(1), 0) << int(m.group(2) or "0", 0)
+    if bits >> 64 or bits and bits < 1 << 52:
+        return None
+    return repr(struct.unpack("<d", bits.to_bytes(8, "little"))[0])
+
+
 def soft_doubles(declarations, definition):
     """Calls of the double routines back into double arithmetic."""
     if not SOFT_CALL.search(definition):
         return declarations, definition
     at = len(definition)
+    doubles = set()
     while found := list(SOFT_CALL.finditer(definition, 0, at)):
         m = found[-1]          # innermost first
         parts, end = arguments_at(definition, m.end())
         name, at = m.group(1), m.start()
+        operands = [] if name in ("fptodp", "litodp") else parts
+        doubles.update(p for p in operands if re.fullmatch(r"[A-Za-z_]\w*", p))
+        if operands:
+            parts = [double_constant(p) or p for p in parts]
         if name in SOFT_CAST and len(parts) == 1:
             new = f"({SOFT_CAST[name]} ({parts[0]}))"
         elif name in SOFT_BINARY and len(parts) == 2:
@@ -83,15 +102,21 @@ def soft_doubles(declarations, definition):
             end += c.end()
         else:
             continue
+        if name not in ("dptofp", "dptoli", "dpcmp"):      # the result is one
+            if held := re.search(r"\b(\w+) = $", definition[:m.start()]):
+                doubles.add(held.group(1))
         definition = definition[:m.start()] + new + definition[end:]
-    declarations = [d for d in declarations if not re.search(r"\b(fptodp|litodp|dptofp|dptoli|dp[a-z]{3})\(", d)]
-    # what holds a double: results of the arithmetic, and the globals in it
-    doubles = set(re.findall(r"\b(\w+) = \(\(\(?double\)|\b(\w+) = \(\(.*\) [-+*/] \(.*\)\);", definition))
-    doubles = {a or b for a, b in doubles}
-    doubles |= set(re.findall(r"[-+*/<>=] \((D_\w+)\)", definition)) | set(re.findall(r"\(\((D_\w+)\) [-+*/<>=]", definition))
+    declarations = [d for d in declarations if not SOFT_CALL.search(d)]
+    # what is copied into a double is one too
+    for target, source in re.findall(r"^\s+(\w+) = (\w+);$", definition, re.M)[::-1]:
+        if target in doubles and re.match(r"(D|temp|var)_", source):
+            doubles.add(source)
     for n in doubles:
         definition = re.sub(rf"^(\s+)(?:s32|u32|s64|f32|f64|s128) {n};$", rf"\1double {n};", definition, flags=re.M)
-        declarations = [re.sub(rf"^extern (?:s32|u32|s64|f64|s128) {n};$", f"extern double {n};", d) for d in declarations]
+        definition = re.sub(rf"\b{n} = ([^;]+);",
+                            lambda m: f"{n} = {double_constant(m.group(1)) or m.group(1)};", definition)
+        declarations = [re.sub(rf"^extern (?:s32|u32|s64|f64|s128) {n};$", f"extern double {n};", d)
+                        for d in declarations]
     return declarations, definition
 
 
@@ -148,7 +173,7 @@ def variants_of(declarations, definition):
     # a global that is dereferenced is a pointer
     pointers = [re.sub(r"^extern (?:s32|u32) (D_\w+);$", r"extern u8 *\1;", d)
                 if (m := re.match(r"extern \w+ (D_\w+);$", d))
-                and re.search(rf"\*\({m.group(1)}\b|{m.group(1)} \+ ", definition) else d
+                and re.search(rf"\*\({m.group(1)}\b|{m.group(1)} \+ |\+ {m.group(1)}\)", definition) else d
                 for d in declarations]
     if pointers != declarations:
         found += [(pointers, f) for _, f in found[:]]
@@ -165,7 +190,7 @@ def variants_of(declarations, definition):
     # calls through a fixed address: m2c types each from its own arguments,
     # which need not agree with each other
     def untyped_pointers(declarations, definition):
-        return declarations, re.sub(r"(\(\*\*\))\([^()]+\)\)", r"\1())", definition)
+        return declarations, re.sub(r"(\(\*\*?\w*\))\([^()]+\)([);])", r"\1()\2", definition)
 
     for change in (as_int, unprototyped, untyped_pointers):
         for d, f in found[:]:

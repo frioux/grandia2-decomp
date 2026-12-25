@@ -15,9 +15,12 @@
 """
 
 import argparse
+import contextlib
 import difflib
+import io
 import multiprocessing
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -182,6 +185,34 @@ def rodata_blocks(binary):
     return found
 
 
+def run_m2c(arguments, timeout=None):
+    """m2c as a library: it keeps the parsed --context for the next call, which
+    is most of the time of a run that has a large one."""
+    try:
+        from m2c.main import parse_flags, run
+    except ImportError:
+        return subprocess.run(["m2c", *arguments], capture_output=True, text=True, timeout=timeout)
+
+    def expire(*_):
+        raise subprocess.TimeoutExpired("m2c", timeout)
+
+    out, err = io.StringIO(), io.StringIO()
+    previous = signal.signal(signal.SIGALRM, expire) if timeout else None
+    try:
+        if timeout:
+            signal.setitimer(signal.ITIMER_REAL, timeout)
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            status = run(parse_flags(arguments))
+    except RecursionError as e:
+        status = 1
+        print(e, file=err)
+    finally:
+        if timeout:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
+    return subprocess.CompletedProcess(arguments, status, out.getvalue(), err.getvalue())
+
+
 def m2c(name, body, blocks, options=(), timeout=None):
     """m2c's run on a function. It gets the jump tables; strings are kept from
     it, so that they come out as names, which become STR_."""
@@ -195,8 +226,7 @@ def m2c(name, body, blocks, options=(), timeout=None):
             f.write(".section .rodata\n" + "".join(tables) + ".section .text\n")
         f.write(CVT_WORD.sub(r"trunc.w.s \1", function_text(name, body)))
         f.flush()
-        run = subprocess.run(["m2c", "--target", "mipsee-gcc-c", *options, f.name],
-                             capture_output=True, text=True, timeout=timeout)
+        run = run_m2c(["--target", "mipsee-gcc-c", *options, f.name], timeout)
     for string in strings:
         run.stdout = re.sub(rf"^.*\bextern\b.*\b{string}\b.*\n", "", run.stdout, flags=re.M)
         run.stdout = re.sub(rf"&?\b{string}\b", "STR_" + string[2:], run.stdout)

@@ -23,4 +23,9 @@ tools/remote.sh make -j8 check
 tools/fast/sweep.py "$binary" --minutes "$minutes" "$@"
 # shellcheck disable=SC2086
 tools/remote.sh python3 tools/fast/add_wins.py "$binary" $skips
+# what matched may be a copy of functions still unwritten (needs a built tree)
+tools/remote.sh make -j8 check
+tools/fast/twins.py "$binary"
+# shellcheck disable=SC2086
+tools/remote.sh python3 tools/fast/add_wins.py "$binary" --dir "build/twins/$binary" $skips
 tools/remote.sh make -j8 check

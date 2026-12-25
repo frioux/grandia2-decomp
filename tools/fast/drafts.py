@@ -72,7 +72,9 @@ def main():
         run = m2c(check, functions[check][1], blocks, ["--context", str(context)], timeout=300)
         if run.returncode:
             sys.exit(f"m2c can't read the context:\n{run.stdout[-2000:]}{run.stderr[-2000:]}")
-        typed = dict(pool.map(one, jobs(wanted, str(context)), chunksize=4))
+        # workers forked now inherit the context that run parsed
+        with multiprocessing.Pool(args.j) as typing:
+            typed = dict(typing.map(one, jobs(wanted, str(context)), chunksize=4))
     found = {}
     for name in wanted:
         texts = []

@@ -120,7 +120,9 @@ def lever_job(job):
     if start > deadline:
         return func, None
     try:
-        search = levers.Search(_engine, func, texts, rounds=3, keep=3, limit=2500)
+        # big functions have more places to try
+        limit = max(2500, 8 * len(_engine.binary.target(func)[1]) * 4)
+        search = levers.Search(_engine, func, texts, rounds=3, keep=3, limit=limit)
         score, chain, text, g = search.run()
     except Exception as e:     # noqa: B902 - one function must not stop the sweep
         return func, {"score": core.FAILED, "chain": (("error", repr(e)[:80]),), "text": texts[0], "g": 0,
@@ -140,7 +142,7 @@ def main():
     ap.add_argument("binary", choices=list(core.BY_NAME))
     ap.add_argument("--minutes", type=float, default=30)
     ap.add_argument("-j", type=int)
-    ap.add_argument("--max-instructions", type=int, default=150)
+    ap.add_argument("--max-instructions", type=int, default=400)
     ap.add_argument("--permute-max-score", type=int, default=700)
     ap.add_argument("--no-permute", action="store_true")
     ap.add_argument("--no-levers", action="store_true")
