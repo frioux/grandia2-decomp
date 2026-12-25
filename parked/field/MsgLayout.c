@@ -25,7 +25,7 @@ extern u8 D_002397C8[];
 
 void MsgReadChar(u16 *c, u16 *next);
 s32 MsgReadCharLength(u16 *c, u16 *next);
-void func_00193978();
+void MsgBoxTextClear();
 void func_00194558(u8 code, u16 next);
 u8 *func_0019F308(TextDraw *draw);
 u8 *func_0019F500(TextDraw *draw, s32 small);
@@ -50,7 +50,7 @@ void MsgLayout(void) {
         if (c < 0x20) {
             if (c != 0x17 && c != 0x1F && c != 0x1A) {
                 if (D_00237292 & 1) {
-                    func_00193978();
+                    MsgBoxTextClear();
                 }
             }
             func_00194558(c, next);

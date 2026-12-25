@@ -150,8 +150,8 @@ u8 *func_001921D8(u8 *p, s32 width);
 void func_00192308(s32 flag, s32 value);
 void func_001925E8(s32 arg);
 void func_00192600(s32 arg);
-void func_001952A0(void);
-void func_00195518(void);
+void MsgChoiceBegin(void);
+void MsgPageEnd(void);
 void func_001956E8(s32 arg);
 void func_00198EF8(s32 arg);
 void func_0019A870(MsgShopArgs *args);
@@ -867,10 +867,10 @@ void MsgRunCommands(void) {
                 func_001A08A8(D_00236E78, 0, 0x20000);
             }
             if (b[0] == 0) {
-                func_00195518();
+                MsgPageEnd();
             } else if (b[0] == 0x20) {
             } else if (b[0] == 0x40) {
-                func_001952A0();
+                MsgChoiceBegin();
             } else if (b[0] == 0x80) {
                 MsgSystemBox();
             } else if (D_00236E09 != 0xFF) {

@@ -8,7 +8,7 @@ extern u8 *D_00236E24; /* command or character being read */
 void func_001956E8(s32 arg0);
 void MsgBoxesClose(void);
 void MsgPortraitsInit(void);
-void func_00192B20(void);
+void MsgPageDismiss(void);
 void func_00191DC8(void);
 
 void func_00191DC8(void) {
@@ -24,7 +24,7 @@ void MsgClose(void) {
     if ((gBoxes[0].flags & BOX_CLOSING) || (gBoxes[1].flags & BOX_CLOSING)) {
         MsgBoxesClose();
         MsgPortraitsInit();
-        func_00192B20();
+        MsgPageDismiss();
     }
     func_00191DC8();
 }

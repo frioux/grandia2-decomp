@@ -26,7 +26,7 @@ void MsgBoxClose(u8 kind);
 void MsgArrowShow(s32 show, s32 which);
 void ScriptVarWrite(s32 size, s32 var, s32 value);
 void func_001956E8(s32 arg);
-void func_00192D30(u8 kind, u8 *left, u8 *top, u8 *right, u8 *bottom, s32 a, s32 b, u8 *c);
+void MsgBoxSetup(u8 kind, u8 *left, u8 *top, u8 *right, u8 *bottom, s32 a, s32 b, u8 *c);
 s32 func_001B8098(u8 left, u8 top, u8 right, u8 bottom);
 
 /* The window's frame: fast-forward, the text timer, choices and page waits. */
@@ -140,7 +140,7 @@ void MsgUpdate(void) {
                         if (gWin.flags & WIN_WIDE_PAGE) {
                             gWin.flags &= ~WIN_WIDE_PAGE;
                         }
-                        func_00192D30(D_00236E09 - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
+                        MsgBoxSetup(D_00236E09 - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
                         gWin.rect[0] = rect[0];
                         gWin.rect[1] = rect[1];
                         gWin.x = 0;
@@ -175,7 +175,7 @@ void MsgUpdate(void) {
                 if (gWin.flags & WIN_WIDE_PAGE) {
                     gWin.flags &= ~WIN_WIDE_PAGE;
                     MsgBoxClose(D_00236E09);
-                    func_00192D30(D_00236E09 - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
+                    MsgBoxSetup(D_00236E09 - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
                 }
                 gWin.flags = (gWin.flags & ~(WIN_AUTO | WIN_PAGE_DONE)) | WIN_LAYOUT;
                 if (!(gWin.flags & WIN_EVENT_PAGE) && !(gWin.flags & 0x8000)) {

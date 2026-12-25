@@ -1,4 +1,4 @@
-// Names in FIELD.BIN (name = address;)
+// Names in FIELD.BIN (name = address,)
 
 // message window and its sounds (docs/voice-hooks.md)
 MsgReset = 0x00191458;
@@ -95,3 +95,16 @@ ScriptVarRead = 0x00191E68;
 ScriptVarCompare = 0x00191F18;
 // script code 0x0B: flag number in 13 bits, operation in the top 3
 ScriptFlagOp = 0x00192430;
+MsgPortraitShow = 0x00192860; // fills a portrait slot, loads the picture, renders the name plate
+MsgPageDismiss = 0x00192B20; // under flag 0x8D8 closes the window or starts the next page
+MsgBoxesApply = 0x00192C10; // removes the boxes marked for it, creates the new ones
+MsgBoxSetup = 0x00192D30; // sets a box's frame from a table
+MsgSkipPrelude = 0x001932F0; // runs variable, flag and jump codes before a message's text
+MsgTextCopy = 0x001933D0; // copies a message's text to a buffer, returns its length
+MsgNameCopy = 0x00193500; // copies a line of the speaker name message (0x1100)
+MsgBoxTextClear = 0x00193978; // blanks the open box's text
+MsgWindowOpen = 0x00194148; // opens the text window, 1 if already open
+MsgChoiceBegin = 0x001952A0; // box kind 0x40, choice count and flag
+MsgEventBoxBegin = 0x001953A0; // box kind 0x20
+MsgPageEnd = 0x00195518; // page complete, close on dismissal
+MsgEventBoxDraw = 0x00195748;
