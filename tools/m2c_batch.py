@@ -4,7 +4,8 @@
     m2c_batch.py [--max-instructions N] <binary>...   (in the build container, after `make split`)
 
 A kept function is written to src/ only if the file it lands in compiles to
-exactly the disc's code. Run `make check` afterwards.
+exactly the disc's code (and jump tables and strings, whose place in the config
+is then set). Run `make check` afterwards.
 """
 
 import argparse
@@ -15,10 +16,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import layout
 from binaries import BY_NAME
-from compile import compile_c
-from decomp import ROOT, add, asm_functions, function_text, size_of
-from match import check_object, symbol_table
+from decomp import (JUMP_TABLE, ROOT, Comparison, add, asm_functions, defined_in, m2c,
+                    rodata_blocks, size_of)
 
 HEADER = '#include "common.h"\n'
 SMALL_DATA = "/* G: 8 */\n"   # for code that addresses data through $gp
@@ -43,13 +44,9 @@ def rewrite_fields(code):
     return code
 
 
-def draft(name, body):
+def draft(name, body, blocks):
     """(declarations, definition) from m2c, or None."""
-    with tempfile.NamedTemporaryFile("w", suffix=".s") as f:
-        f.write(function_text(name, body))
-        f.flush()
-        run = subprocess.run(["m2c", "--target", "mipsee-gcc-c", "--valid-syntax", f.name],
-                             capture_output=True, text=True, timeout=60)
+    run = m2c(name, body, blocks, ["--valid-syntax"], timeout=60)
     code = run.stdout
     if run.returncode or "M2C_ERROR" in code or "Decompilation failure" in code:
         return None
@@ -109,22 +106,27 @@ def assemble_file(text, declarations, definition):
     return text.rstrip("\n") + "\n\n" + definition
 
 
-def builds_and_matches(text, addresses, image, vram, names, workdir):
-    source = Path(workdir) / "t.c"
-    source.write_text(text)
-    obj = Path(workdir) / "t.o"
-    # compiler messages from failed guesses are noise
-    saved = os.dup(2)
-    with open(os.devnull, "w") as null:
-        os.dup2(null.fileno(), 2)
-        try:
-            compile_c(source, obj)
-        except subprocess.CalledProcessError:
-            return False
-        finally:
-            os.dup2(saved, 2)
-            os.close(saved)
-    return check_object(obj, addresses, image, vram, names) >= set(addresses)
+def builds_and_matches(binary, text, wanted, path):
+    """The comparison of `text` as the file `path`, if everything in it is the
+    disc's; else None."""
+    with tempfile.TemporaryDirectory() as workdir:
+        source = Path(workdir) / path.name
+        source.write_text(text)
+        # compiler messages from failed guesses are noise
+        saved = os.dup(2)
+        with open(os.devnull, "w") as null:
+            os.dup2(null.fileno(), 2)
+            try:
+                c = Comparison(binary, source, workdir)
+            except (subprocess.CalledProcessError, SystemExit, ValueError):
+                return None
+            finally:
+                os.dup2(saved, 2)
+                os.close(saved)
+        found = {name: disc == ours and not unknown for name, _, disc, ours, unknown, _ in c.functions()}
+        if c.object.own_data() or c.rodata_problem() or not all(found.values()) or not wanted <= set(found):
+            return None
+        return c
 
 
 def uses_gp(body):
@@ -132,74 +134,86 @@ def uses_gp(body):
 
 
 def attempt(job):
-    name, address, body, image_path, vram, names = job
+    binary, name, body, blocks = job
     try:
-        found = draft(name, body)
+        found = draft(name, body, blocks)
     except (subprocess.TimeoutExpired, ValueError, IndexError):
         return name, None
     if not found:
         return name, None
     declarations, definition = found
-    image = Path(image_path).read_bytes()
     header = HEADER + (SMALL_DATA if uses_gp(body) else "")
-    with tempfile.TemporaryDirectory() as workdir:
-        for d, f in variants_of(declarations, definition):
-            text = assemble_file(header, d, f)
-            if builds_and_matches(text, {name: address}, image, vram, names, workdir):
-                return name, (d, f)
+    for d, f in variants_of(declarations, definition):
+        text = assemble_file(header, d, f)
+        if builds_and_matches(binary, text, {name}, Path("t.c")):
+            return name, (d, f)
     return name, None
 
 
-def defined_in(text):
-    return re.findall(r"^(?!extern)[A-Za-z][\w \*]*?\b(\w+)\([^;]*\{", text, re.M)
+def keep(binary, path, text, comparison):
+    """Write the file and place its .rodata; False if that can't be done."""
+    try:
+        layout.place(binary, path.stem, comparison.rodata_offsets())
+    except ValueError:
+        return False
+    path.write_text(text)
+    return True
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--max-instructions", type=int, default=120)
+    ap.add_argument("--range", help="only addresses FROM:TO, in hex")
+    ap.add_argument("--skip", action="append", default=[], help="not addresses FROM:TO, in hex")
+    ap.add_argument("--tables", action="store_true", help="only functions with jump tables")
     ap.add_argument("binaries", nargs="+", choices=list(BY_NAME))
     args = ap.parse_args()
     for binary in args.binaries:
         b = BY_NAME[binary]
-        image_path = ROOT / "disc" / ("main.rom" if binary == "main" else b.path)
-        image = image_path.read_bytes()
-        names = symbol_table(binary)
         functions = asm_functions(binary)
-        jobs = [(name, address, body, image_path, b.vram, names)
+        blocks = rodata_blocks(binary)
+        low, _, high = (args.range or "0:0xFFFFFFFF").partition(":")
+        skip = [tuple(int(x, 16) for x in s.split(":")) for s in args.skip]
+        jobs = [(binary, name, body, blocks)
                 for name, (address, body) in functions.items()
-                # not the crt0, not functions needing a jump table
+                # not the crt0
                 if address - b.vram >= 0x40 and size_of(body) <= 4 * args.max_instructions
-                and not any(re.search(r"\bjr\s+\$(?!ra)", line) for line in body)]
+                and int(low, 16) <= address < int(high, 16)
+                and not any(a <= address < z for a, z in skip)
+                and (not args.tables or any(JUMP_TABLE.search(x) for x in body))]
         with multiprocessing.Pool() as pool:
             found = {n: r for n, r in pool.map(attempt, jobs, chunksize=4) if r}
         done = 0
-        with tempfile.TemporaryDirectory() as workdir:
-            for name in sorted(found, key=lambda n: functions[n][0]):
-                address = functions[name][0]
-                declarations, definition = found[name]
-                config = ROOT / f"config/{binary}.yaml"
-                before = config.read_text()
-                add(binary, name, functions)
-                start = address - b.vram
-                owner = [n for o, n in re.findall(r"\[0x([0-9A-F]+), c, (\w+)\]", config.read_text())
-                         if int(o, 16) <= start][-1]
-                path = ROOT / f"src/{binary}/{owner}.c"
-                text = assemble_file(path.read_text(), declarations, definition)
-                if uses_gp(functions[name][1]) and SMALL_DATA not in text:
-                    text = text.replace(HEADER, HEADER + SMALL_DATA)
-                wanted = {n: address if n == name else int(n[-8:], 16) if re.search(r"_[0-9A-F]{8}$", n)
-                          else names[n] for n in defined_in(text)}
-                if builds_and_matches(text, wanted, image, b.vram, names, workdir):
-                    path.write_text(text)
+        for name in sorted(found, key=lambda n: functions[n][0]):
+            address = functions[name][0]
+            declarations, definition = found[name]
+            config = ROOT / f"config/{binary}.yaml"
+            before = config.read_text()
+            add(binary, name, functions)
+            start = address - b.vram
+            owner = [n for o, n in re.findall(r"\[0x([0-9A-F]+), c, (\w+)\]", config.read_text())
+                     if int(o, 16) <= start][-1]
+            path = ROOT / f"src/{binary}/{owner}.c"
+            text = assemble_file(path.read_text(), declarations, definition)
+            if uses_gp(functions[name][1]) and SMALL_DATA not in text:
+                text = text.replace(HEADER, HEADER + SMALL_DATA)
+            if c := builds_and_matches(binary, text, set(defined_in(text)), path):
+                if keep(binary, path, text, c):
                     done += 1
                     continue
-                # its declarations clash with the file before it: a file of its own
-                config.write_text(before)
-                add(binary, name, functions, join=False)
-                path = ROOT / f"src/{binary}/{address:X}.c"
-                header = HEADER + (SMALL_DATA if uses_gp(functions[name][1]) else "")
-                path.write_text(assemble_file(header, declarations, definition))
+            # its declarations or .rodata clash with the file before it:
+            # a file of its own
+            config.write_text(before)
+            add(binary, name, functions, join=False)
+            path = ROOT / f"src/{binary}/{address:X}.c"
+            header = HEADER + (SMALL_DATA if uses_gp(functions[name][1]) else "")
+            text = assemble_file(header, declarations, definition)
+            if (c := builds_and_matches(binary, text, {name}, path)) and keep(binary, path, text, c):
                 done += 1
+                continue
+            config.write_text(before)
+            if not before.count(f", c, {address:X}]"):
+                path.unlink()
         print(f"{binary}: {done} of {len(jobs)} drafts match", flush=True)
 
 
