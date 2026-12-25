@@ -484,6 +484,7 @@ segments:
       - [0x046E50, asm, 1BEE50]
       - [0x047028, c, 1BF028]
       - [0x0470A0, asm, 1BF0A0]
+      - [0x047D38, c, 1BFD38]
       - [0x047DD0, c, 1BFDD0]
       - [0x047E08, asm, 1BFE08]
       - [0x0481C8, c, 1C01C8]

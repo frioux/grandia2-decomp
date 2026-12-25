@@ -1,11 +1,10 @@
-/* Score 130: the window pointer is in a3 here, a2 on the disc. */
 #include "common.h"
 #include "field_draw.h"
 
 extern u8 D_002397EA;
-extern void func_001BF8F8(MenuWindow *window);
+extern void func_001BF8F8(MenuWindow *window, s32 style);
 
-void func_001BFD38(MovingWindow *moving) {
+void func_001BFD38(MovingWindow *moving, s32 style) {
     MenuWindow window;
 
     if (D_002397EA != 0 && moving->frames != 0) {
@@ -20,5 +19,5 @@ void func_001BFD38(MovingWindow *moving) {
     window.y = moving->window.y;
     window.alpha = moving->window.alpha;
     window.pri = moving->window.pri;
-    func_001BF8F8(&window);
+    func_001BF8F8(&window, style);
 }
