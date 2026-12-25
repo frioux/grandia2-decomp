@@ -426,6 +426,39 @@ static void float_nops(char *text, size_t *len) {
     }
 }
 
+/* The rest of compile.py's hazard_nops: two nops before every float divide and
+ * square root, and neither one nor an int to float conversion in the delay slot
+ * of the branch after it. Returns the new text. */
+static char *float_slots(char *text, size_t *len) {
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        const char *after = next < end ? memchr(next, '\n', end - next) : NULL;
+        int divide = !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) ||
+                     !strncmp(line, "\trsqrt.s\t", 9);
+        if (divide) fputs("\tnop\n\tnop\n", f);
+        fwrite(line, 1, next - line, f);
+        if (after && (divide || !strncmp(line, "\tcvt.s.w\t", 9)) &&
+            (!strncmp(next, "\tb\t", 3) || !strncmp(next, "\tj\t", 3) || !strncmp(next, "\tjal\t", 5))) {
+            fputs("\t.set\tnoreorder\n", f);
+            fwrite(next, 1, after + 1 - next, f);
+            fputs("\tnop\n\t.set\treorder\n", f);
+            line = after + 1;
+            continue;
+        }
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
 /* The original assembler leaves a branch after a double loaded from memory
  * (li.d of a value with low bits set) with an empty delay slot; this one moves
  * the load into it (compile.py does the same). Returns the new text. */
@@ -603,7 +636,9 @@ static void process(struct job *j, int worker) {
     float_nops(asmtext, &len);
     size_t between = len;
     asmtext = double_then_branch(asmtext, &len);
-    if (len != before || len != between) {
+    size_t doubled = len;
+    asmtext = float_slots(asmtext, &len);
+    if (len != before || len != between || len != doubled || memmem(asmtext, len, "\tcvt.s.w\t", 9)) {
         FILE *fixed = fopen(s, "wb");
         if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
         fclose(fixed);
