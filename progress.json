@@ -2,52 +2,52 @@
  "binaries": [
   {
    "name": "SLUS_201.94",
-   "functions": 2350,
-   "matched_functions": 0,
+   "functions": 2349,
+   "matched_functions": 704,
    "code": 370896,
-   "matched_code": 0
+   "matched_code": 6640
   },
   {
    "name": "FIELD.BIN",
-   "functions": 3471,
-   "matched_functions": 0,
-   "code": 772696,
-   "matched_code": 0
+   "functions": 3470,
+   "matched_functions": 144,
+   "code": 772700,
+   "matched_code": 1420
   },
   {
    "name": "BATTLE.BIN",
    "functions": 677,
-   "matched_functions": 0,
+   "matched_functions": 25,
    "code": 364152,
-   "matched_code": 0
+   "matched_code": 368
   },
   {
    "name": "GR2TITLE.BIN",
    "functions": 289,
-   "matched_functions": 0,
+   "matched_functions": 44,
    "code": 63436,
-   "matched_code": 0
+   "matched_code": 1276
   },
   {
    "name": "GR2MOVIE.BIN",
    "functions": 48,
-   "matched_functions": 0,
+   "matched_functions": 1,
    "code": 12764,
-   "matched_code": 0
+   "matched_code": 8
   },
   {
    "name": "ENDING.BIN",
    "functions": 183,
-   "matched_functions": 0,
+   "matched_functions": 18,
    "code": 30836,
-   "matched_code": 0
+   "matched_code": 284
   },
   {
    "name": "COPYLOGO.BIN",
    "functions": 13,
-   "matched_functions": 0,
+   "matched_functions": 1,
    "code": 2140,
-   "matched_code": 0
+   "matched_code": 8
   }
  ],
  "milestones": [
@@ -57,7 +57,7 @@
   },
   {
    "name": "Binary layouts, compiler and SDK identified",
-   "done": false
+   "done": true
   },
   {
    "name": "All seven files rebuild byte-identical from disassembly",
@@ -65,11 +65,11 @@
   },
   {
    "name": "Compiler proven: first game functions matched in C",
-   "done": false
+   "done": true
   },
   {
    "name": "Decompile tooling: function check, m2c drafts, progress report",
-   "done": false
+   "done": true
   },
   {
    "name": "Decompiling game functions",
