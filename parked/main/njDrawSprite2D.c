@@ -1,4 +1,4 @@
-/* score 625, 24 rows differ: 164 bytes against the disc's 156. */
+/* 625: attr stays in a2 on the disc and is shifted as 64 bits (dsrl); compare func_00258C10. */
 #include "common.h"
 
 typedef struct {
