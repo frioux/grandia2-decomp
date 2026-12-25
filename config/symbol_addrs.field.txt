@@ -179,3 +179,15 @@ ObjOrbitB = 0x0019A390;
 MsgShowNumber = 0x00195E58; // builds and shows a message holding a number (from its code)
 MsgSkipPage = 0x00198EF8; // boxes and skips to the end of the page (from its code)
 SndReleaseAll = 0x0019E2A0; // clears the sound manager's slots (from its code)
+
+// screen-scaled drawing wrappers over the main program's Ninja functions
+// (slot 0x100614 is njDrawSprite2D by the address it holds)
+DrawSprite2D = 0x001BE4E0; // copies the sprite, then njDrawSprite2D
+DrawSpriteScaled = 0x001BE548; // the same with position and size scaled
+ScreenUnscalePoint = 0x001BE608; // projects, then divides by the screen scale
+DrawQuadTexture = 0x001BE688; // scales a quad, then the slot after njSetQuadTexture
+SplitDigits = 0x001BE708; // a number into four decimal digits, returns the number of leading zeroes
+gScreenScale = 0x00240F98;
+gScreenScaleIndex = 0x002378C4;
+func_001C3388 = 0x001C3388; // type:func size:0x310
+func_001C3698 = 0x001C3698; // type:func size:0x2E8

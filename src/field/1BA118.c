@@ -1,0 +1,111 @@
+#include "common.h"
+#include "field_draw.h"
+
+typedef struct {
+    u8 unk0[0x3A];
+    s8 type;
+    u8 unk3B[3];
+    u8 icon;
+    u8 unk3F[9];
+    s32 unk48;
+    u8 unk4C[4];
+} Item;
+extern Item *D_0023A368;
+extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXANIM D_00237A60[];
+extern NJS_TEXANIM D_00241848;
+
+typedef struct {
+    u8 unk0[0x24];
+    s8 count[0x400];
+} SaveItems;
+
+typedef struct {
+    s32 value;
+    s32 unk4;
+    s32 unk8;
+    f32 pri;
+    s32 unk10;
+    s32 wide;
+    s32 unk18;
+} Number;
+extern SaveItems *D_0023A358;
+extern u16 D_002397EC;
+extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+
+void func_001BA118(s32 item, s32 count, f32 x, f32 y) {
+    NJS_SPRITE sprite;
+    Item *items = D_0023A368;
+    s32 index = item;
+
+    if (index != 0) {
+        sprite.tlist = &D_002397D0;
+        sprite.tanim = &D_00241848;
+        sprite.ang = 0;
+        sprite.sx = 1.0f;
+        sprite.sy = 1.0f;
+        items = &items[item];
+        sprite.p.z = 0.0f;
+        sprite.p.x = x;
+        sprite.p.y = y;
+        DrawSprite2D(&sprite, items->icon, -16.0f, 0x22);
+        sprite.p.x = x + 32.0f;
+        D_00237A60[1].texid = count;
+        sprite.tlist = &D_002397D8;
+        sprite.p.y = y;
+        sprite.tanim = D_00237A60;
+        DrawSprite2D(&sprite, 1, -16.0f, 0x22);
+    }
+}
+
+/* one line of the item list: icon, how many are held, the count of a stack */
+void func_001BA210(s32 item, s32 value, f32 x, f32 y) {
+    NJS_SPRITE sprite;
+    Number number;
+    SaveItems *save = D_0023A358;
+    Item *items = D_0023A368;
+    s8 *count;
+    Item *entry;
+
+    if (item != 0) {
+        count = save->count;
+        number.value = count[item];
+        number.unk4 = 2;
+        number.pri = -16.0f;
+        number.unk8 = 1;
+        number.wide = 0;
+        number.unk18 = 3;
+        entry = &items[item];
+        if (D_002397EC == 0) {
+            if (items[item].unk48 != 0xFFFFFFFF) {
+                if (items[item].type == 1) {
+                    number.unk10 = 0;
+                } else if (3 == items[item].type || items[item].type == 0xD) {
+                    number.unk10 = 0;
+                } else {
+                    number.unk10 = 4;
+                }
+            } else {
+                number.unk10 = 4;
+            }
+        } else {
+            number.unk10 = 0;
+        }
+        sprite.tlist = &D_002397D0;
+        sprite.ang = 0;
+        sprite.sx = 1.0f;
+        sprite.sy = 1.0f;
+        sprite.p.z = 0.0f;
+        func_001BBCC8(&D_00241848, entry->icon, x, y);
+        if (save->count[item] >= 2) {
+            sprite.p.y = y;
+            sprite.p.x = x + 216.0f + 12.0f;
+            func_001BE838(&sprite, &number);
+        }
+        D_00237A60[1].texid = value;
+        func_001BBC70(D_00237A60, 1, x + 24.0f, y);
+    }
+}

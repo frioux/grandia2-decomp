@@ -145,3 +145,15 @@ address" or "keeps its tests apart":
 | a switch value or index reloaded into the register of a member pointer | assign the pointer again (`m = D;`) rather than reading through the global |
 | a loop counter and an index into the same array in two registers | two variables, `for (i = 0, k = 0; ...; i++, k++)` |
 
+
+### By hand in 0x1B0000-0x1C5698
+
+| Difference | What closed it |
+| --- | --- |
+| `mov.s` of a float argument a slot or two from where the disc has it | move the `f32` among the integer parameters in the prototype; the registers are the same, the order of set-up is not |
+| all of a record's fields loaded, then all stored | a `static inline` setter taking them as parameters |
+| `sw`/`swc1` of a chain of equal values in the other order | `a = b = value;` stores `b` first |
+| a `switch` function split by splat into one "function" per case | `name = 0x...; // type:func size:0x...` in the symbol file, then write it as one function |
+| the scheduler picks which of two loads or stores comes first, wrongly | permute the *initialising assignments* too (`//P` around them), not only the declarations |
+| three `sw zero` to the stack that nothing reads, the frame 16 bytes | a local record assigned field by field and never used (`= {0}` compiles to something longer) |
+| a pointer argument in `a3` where the disc has `a2` | a missing parameter that is only passed on: look at the callers |
