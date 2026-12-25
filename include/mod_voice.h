@@ -21,25 +21,12 @@
 #define sdSoundTable D_004018E8 /* GR2.IDX, by its address */
 extern SdSound *D_004018E8;
 
-/* The sound driver, through the main executable's table at 0x102200. */
-#ifndef sdPrepare
+/* The sound driver, through the main executable's table at 0x102200;
+ * SdStatus and the SD_* states are sd.h's. */
 #define sdPrepare (*(s32 (**)(void *))0x102220)
 #define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
 #define sdPlay (*(s32 (**)(void *))0x102238)
 #define sdStop (*(void (**)(s32))0x102240)
-#define SD_LOADING 1
-#define SD_PLAYING 3
-/* What the sound driver reports about a handle. */
-typedef struct {
-    s8 state; /* SD_* */
-    s8 type;
-    u8 unk2;
-    u8 result; /* 10 or 11 when ended */
-    s32 unk4;
-    s32 unk8;
-    s32 position;
-} SdStatus;
-#endif
 #define sdSetVolume (*(s32 (**)(void *))0x10221C)
 
 #define VOICE_CHANNEL 1      /* the stream channel of the game's voices */

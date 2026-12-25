@@ -32,8 +32,8 @@ extern s32 D_00165674; /* the battle's number */
 
 extern u32 func_00108AF0(u32 a, u32 b, u32 c, u32 d); /* the program's set up */
 extern u32 func_00108FA8(u32 a, u32 b, u32 c, u32 d); /* and its end */
-extern u32 func_0014CD00(u32 a, u32 b, u32 c, u32 d); /* loads a tutorial */
-extern void func_0014D5B0(void);                      /* runs its script */
+extern u32 TutorialLoad(u32 a, u32 b, u32 c, u32 d); /* config/symbol_addrs.battle.txt */
+extern void TutorialStep(void);
 extern u32 func_0014DEA8(u32 a, u32 b, u32 c, u32 d); /* called every frame */
 
 /* where each tutorial battle's part starts in SYS.AFS:15 */
@@ -52,7 +52,7 @@ u32 modBattleEnd(u32 a, u32 b, u32 c, u32 d) {
     return func_00108FA8(a, b, c, d);
 }
 
-/* hook: func_0014CD00 = modTutorialLoad */
+/* hook: TutorialLoad = modTutorialLoad */
 u32 modTutorialLoad(u32 a, u32 b, u32 c, u32 d) {
 #ifdef MOD_VOICE_TEST
     /* the program started by the debug disc has no battle number */
@@ -64,17 +64,17 @@ u32 modTutorialLoad(u32 a, u32 b, u32 c, u32 d) {
     if (D_00165674 >= TUTORIAL_FIRST) {
         loadIndex(BATTLE_MAP);
     }
-    return func_0014CD00(a, b, c, d);
+    return TutorialLoad(a, b, c, d);
 }
 
-/* hook: func_0014D5B0 = modTutorialStep */
+/* hook: TutorialStep = modTutorialStep */
 void modTutorialStep(void) {
     Tutorial *t = D_00170900;
     u8 *script = t->script;
     s32 wait = t->wait;
     u32 part = D_00165674 - TUTORIAL_FIRST;
 
-    func_0014D5B0();
+    TutorialStep();
     /* one call can dismiss a page and draw the next */
     if (wait != 0 && (t->wait == 0 || t->script != script)) {
         stop();
