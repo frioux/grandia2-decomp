@@ -65,6 +65,10 @@ class Unit:
         return other
 
 
+def declare(name, type_, storage=()):
+    return A.Decl(name, [], [], list(storage), [], [], type_, None, None, None)
+
+
 def walk(node, parent=None, slot=None):
     """(node, parent, slot) of every node, parents first, in source order."""
     yield node, parent, slot
@@ -229,6 +233,218 @@ def pointer_param(unit):
         p.type = old
 
 
+def call_return(call, unit):
+    """Make what `call` returns s32 instead of void; returns an undo, or None."""
+    name = call.name
+    if isinstance(name, A.ID):
+        for e in unit.ast.ext:
+            if isinstance(e, A.Decl) and e.name == name.name and isinstance(e.type, A.FuncDecl):
+                t = e.type.type
+                if isinstance(t, A.TypeDecl) and isinstance(t.type, A.IdentifierType) and t.type.names == ["void"]:
+                    t.type.names = ["s32"]
+                    return lambda: setattr(t.type, "names", ["void"])
+                return lambda: None
+        return lambda: None             # not declared: int already
+    found = [n for n, _, _ in walk(name) if isinstance(n, A.IdentifierType) and n.names == ["void"]]
+    if not found:
+        return lambda: None
+    kind = found[0]                     # the return type of a slot-table pointer comes first
+    kind.names = ["s32"]
+    return lambda: setattr(kind, "names", ["void"])
+
+
+def tail_calls(func):
+    """(statement list owner, attribute, index) of calls followed by nothing but a return."""
+    def tails(owner, attr):
+        items = getattr(owner, attr) or []
+        for i, s in enumerate(items):
+            bare = i + 1 < len(items) and isinstance(items[i + 1], A.Return) and items[i + 1].expr is None
+            last = i == len(items) - 1
+            if isinstance(s, A.FuncCall) and (bare or last):
+                yield owner, attr, i
+            if isinstance(s, A.If) and (bare or last):
+                for branch in (s.iftrue, s.iffalse):
+                    if isinstance(branch, A.Compound):
+                        yield from tails(branch, "block_items")
+            elif isinstance(s, A.If):
+                for branch in (s.iftrue, s.iffalse):
+                    if isinstance(branch, A.Compound) and branch.block_items \
+                            and isinstance(branch.block_items[-1], A.Return):
+                        yield from tails(branch, "block_items")
+    yield from tails(func.body, "block_items")
+
+
+def tail_return(unit):
+    """`return f();` instead of `f();` at the end: jal and return, not j"""
+    func = unit.func
+    t = func.decl.type.type
+    if not isinstance(t, A.TypeDecl) or not isinstance(t.type, A.IdentifierType):
+        return
+    found = list(tail_calls(func))
+    for group in [[x] for x in found] + ([found] if len(found) > 1 else []):
+        old = t.type.names
+        if old == ["void"]:
+            t.type.names = ["s32"]
+        undo = []
+        for owner, attr, i in group:
+            items = getattr(owner, attr)
+            undo.append((call_return(items[i], unit), items, i, items[i]))
+            items[i] = A.Return(items[i])
+        yield "return the value of the call at the end"
+        for restore, items, i, call in reversed(undo):
+            items[i] = call
+            restore()
+        t.type.names = old
+
+
+def call_types(unit):
+    """functions and pointers called: returning s32 instead of void"""
+    calls = [n for n, _, _ in walk(unit.func.body) if isinstance(n, A.FuncCall)]
+    undo = []
+    for call in calls:
+        restore = call_return(call, unit)
+        undo.append(restore)
+        yield f"{unit.generator.visit(call.name)} returns s32"
+        restore()
+        undo.pop()
+    if len(calls) > 1:
+        undo = [call_return(call, unit) for call in calls]
+        yield "every callee returns s32"
+        for restore in reversed(undo):
+            restore()
+
+
+def missing_params(unit):
+    """the parameters m2c left out because nothing reads them (arg1 is not first)"""
+    args = unit.func.decl.type.args
+    if not args:
+        return
+    numbers = {int(m.group(1)): p for p in params_of(unit.func) if (m := re.fullmatch(r"arg(\d)", p.name))}
+    if not numbers or sorted(numbers) == list(range(len(numbers))):
+        return
+    old = args.params
+    ints = []
+    for n in range(max(numbers) + 1):
+        ints.append(numbers.get(n) or declare(f"arg{n}", A.TypeDecl(f"arg{n}", [], None, A.IdentifierType(["s32"]))))
+    others = [p for p in old if p not in numbers.values()]
+    args.params = ints + others
+    yield "add the unused leading parameters"
+    args.params = old
+
+
+SIZES = {"s8": 1, "u8": 1, "s16": 2, "u16": 2, "s32": 4, "u32": 4, "f32": 4, "s64": 8, "u64": 8}
+
+
+def element(t):
+    """Bytes per step of a pointer or array of an integer or float type."""
+    if isinstance(t, (A.PtrDecl, A.ArrayDecl)):
+        inner = t.type
+        if isinstance(inner, A.PtrDecl):
+            return 4
+        if isinstance(inner, A.TypeDecl) and isinstance(inner.type, A.IdentifierType):
+            return SIZES.get(inner.type.names[0], 0)
+    return 0
+
+
+def typename(t):
+    """A cast's target for the type of declaration `t`, without the name."""
+    t = copy.deepcopy(t)
+    spot = t
+    while not isinstance(spot, A.TypeDecl):
+        spot = spot.type
+    spot.declname = None
+    return A.Typename(None, [], None, [], t)
+
+
+BYTES = A.PtrDecl([], A.TypeDecl(None, [], None, A.IdentifierType(["u8"])))
+
+
+def byte_offsets(unit):
+    """offsets m2c gives in bytes added to a typed pointer, which steps in elements"""
+    func = unit.func
+    declared = {d.name: d.type for d in externs(unit) + params_of(func) + locals_of(func)}
+
+    def pointer(node):
+        """the pointer type of an expression that steps in more than bytes"""
+        if isinstance(node, A.ID) and node.name in declared:
+            t = declared[node.name]
+            return A.PtrDecl([], t.type) if element(t) > 1 else None
+        if isinstance(node, A.UnaryOp) and node.op == "&" and isinstance(node.expr, A.ID):
+            t = declared.get(node.expr.name)
+            if isinstance(t, A.TypeDecl) and SIZES.get(getattr(t.type, "names", [""])[0], 0) > 1:
+                return A.PtrDecl([], t)
+        return None
+
+    sites = []
+    for node, parent, slot in list(walk(func.body)):
+        if isinstance(node, A.BinaryOp) and node.op in "+-":
+            left, right = pointer(node.left), pointer(node.right)
+            if bool(left) != bool(right):
+                cast = A.Cast(typename(BYTES), node.left if left else node.right)
+                inner = A.BinaryOp(node.op, cast if left else node.left, node.right if left else cast)
+                sites.append((parent, slot, node, A.Cast(typename(left or right), inner)))
+        elif isinstance(node, A.Assignment) and node.op in ("+=", "-=") and pointer(node.lvalue) \
+                and isinstance(node.rvalue, A.Constant):
+            size = element(declared[node.lvalue.name])
+            value = int(node.rvalue.value.rstrip("uUlL"), 0)
+            if value % size == 0:
+                sites.append((parent, slot, node, A.Assignment(node.op, node.lvalue,
+                                                               A.Constant("int", hex(value // size)))))
+    for group in ([sites] if len(sites) > 1 else []) + [[x] for x in sites]:
+        for parent, slot, _, new in group:
+            put(parent, slot, new)
+        yield "byte offsets on typed pointers" + ("" if len(group) == len(sites) else " at one place")
+        for parent, slot, old, _ in reversed(group):
+            put(parent, slot, old)
+
+
+def deref_int(unit):
+    """dereferencing an integer expression"""
+    sites = [(node, node.expr) for node, _, _ in walk(unit.func.body)
+             if isinstance(node, A.UnaryOp) and node.op == "*" and isinstance(node.expr, A.BinaryOp)]
+    for node, expr in sites:
+        node.expr = A.Cast(typename(BYTES), expr)
+        yield "load through (u8 *)"
+        node.expr = expr
+
+
+def fixed_address(unit):
+    """a load or store at a constant address as a variable there"""
+    found = {}
+    for node, parent, slot in list(walk(unit.func.body)):
+        if isinstance(node, A.UnaryOp) and node.op == "*" and isinstance(node.expr, A.Cast) \
+                and isinstance(node.expr.expr, A.Constant) and isinstance(node.expr.to_type.type, A.PtrDecl):
+            try:
+                address = int(node.expr.expr.value.rstrip("uUlL"), 0)
+            except ValueError:
+                continue
+            if 0x100000 <= address < 0x2000000:
+                found.setdefault(address, []).append((parent, slot, node))
+    for array in (False, True):
+        undo, added = [], []
+        for address, uses in found.items():
+            name = f"D_{address:08X}"
+            t = copy.deepcopy(uses[0][2].expr.to_type.type.type)
+            spot = t
+            while not isinstance(spot, A.TypeDecl):
+                spot = spot.type
+            spot.declname = name
+            added.append(declare(name, A.ArrayDecl(t, None, []) if array else t, ["extern"]))
+            for parent, slot, node in uses:
+                put(parent, slot, A.ArrayRef(A.ID(name), A.Constant("int", "0")) if array else A.ID(name))
+                undo.append((parent, slot, node))
+        if not found:
+            return
+        ext = unit.ast.ext
+        unit.ast.ext = ext[:unit.index] + added + ext[unit.index:]
+        index = unit.index
+        unit.index += len(added)
+        yield "constant address as a variable" + (" (array)" if array else "")
+        unit.ast.ext, unit.index = ext, index
+        for parent, slot, node in reversed(undo):
+            put(parent, slot, node)
+
+
 def return_type(unit):
     """void against a returned value"""
     func = unit.func
@@ -240,10 +456,6 @@ def return_type(unit):
     if old == ["void"]:
         t.type.names = ["s32"]
         yield "return type s32, nothing returned"
-        items = func.body.block_items or []
-        if items and isinstance(items[-1], A.FuncCall):
-            for _ in replaced(func.body, "block_items", items[:-1] + [A.Return(items[-1])]):
-                yield "return the last call's value"
     else:
         t.type.names = ["void"]
         undo = []
@@ -292,7 +504,7 @@ def if_else(unit):
             node.cond, node.iftrue, node.iffalse = negate(old[0]), old[2], old[1]
             yield "swap if/else arms"
             node.cond, node.iftrue, node.iffalse = old
-        elif isinstance(node, A.Conditional):
+        elif isinstance(node, A.TernaryOp):
             old = node.cond, node.iftrue, node.iffalse
             node.cond, node.iftrue, node.iffalse = negate(old[0]), old[2], old[1]
             yield "swap ?: arms"
@@ -440,7 +652,7 @@ def add_temp(unit):
                 spot.declname = name
             else:
                 t = A.TypeDecl(name, [], None, A.IdentifierType([kind]))
-            declaration = A.Decl(name, [], [], [], [], t, None, None)
+            declaration = declare(name, t)
             items = getattr(owner, attr)
             body = func.body.block_items
             for n, p, s in uses:
@@ -541,9 +753,12 @@ def switch_form(unit):
             yield from ("if chain -> switch" for _ in swapped(parent, slot, node, A.Switch(value, A.Compound(cases))))
 
 
-LEVERS = [decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
+LEVERS = [tail_return, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
           global_array, switch_form, volatile]
+
+
+_reported = set()
 
 
 def variants(unit, g):
@@ -553,10 +768,11 @@ def variants(unit, g):
         try:
             for description in lever(unit):
                 yield lever.__name__, description, unit.render(), g
-        except (AttributeError, AssertionError, TypeError, ValueError, KeyError, IndexError):
-            continue        # a shape this lever didn't expect; the tree is re-read below
-        finally:
-            pass
+        except (AttributeError, AssertionError, TypeError, ValueError, KeyError, IndexError) as e:
+            # a shape this lever didn't expect (the unit is parsed afresh for each base)
+            if lever not in _reported:
+                _reported.add(lever)
+                print(f"lever {lever.__name__} failed on {unit.name}: {e!r}", file=sys.stderr)
 
 
 class Search:
@@ -576,11 +792,15 @@ class Search:
         start.sort(key=lambda c: c[0])
         self.base = start[0][0]
         self.best = start[0]
-        self.start = [c for c in start if c[0] < core.FAILED][:keep]
+        # a draft that doesn't compile may be one lever away from doing so
+        self.start = [c for c in start if c[0] < core.FAILED][:keep] or start[:1]
 
     def jobs(self, beam):
         for score, chain, text, g in beam:
-            unit = Unit(text, self.name)
+            try:
+                unit = Unit(text, self.name)
+            except Exception:       # noqa: B902 - pycparser can't read every draft
+                continue
             for lever, description, new, new_g in variants(unit, g):
                 if (new, new_g) in self.seen:
                     continue

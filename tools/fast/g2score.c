@@ -3,7 +3,7 @@
  * as the two compiler processes allow. Python generates candidates; everything
  * that happens per candidate happens here.
  *
- *   g2score -j N -I includedir -w workdir -c cc1 -a ee-as
+ *   g2score -j N -I includedir -w workdir -c cc1 -a ee-as -i image -v vram
  *
  * stdin:
  *   S <name> <hexaddr>                        a symbol the linker would know
@@ -12,7 +12,9 @@
  * stdout, one line per job and function, in completion order:
  *   R <id> <func> <score> \t <notes> \t <hexword>...   (our linked code)
  *
- * The score is 0 when the linked bytes are identical (see core.py).
+ * The score is 0 when the linked bytes are identical (see core.py), including
+ * the object's own .rodata (jump tables and strings): the code says where it
+ * goes, and it is compared with the image there.
  * Sources whose cc1 output was seen before skip the assembler.
  *
  * Build: make fast   (core.py also does it whenever this file changes)
@@ -35,6 +37,9 @@
 extern char **environ;
 
 static const char *cc1, *as, *incdir, *workdir;
+static unsigned char *image;
+static size_t image_size;
+static uint32_t vram;
 
 static void *xalloc(void *p, size_t n) {
     p = realloc(p, n ? n : 1);
@@ -128,13 +133,23 @@ static int field_cost(uint32_t a, uint32_t b) {
     return 5 * (n ? n : 1);
 }
 
-static int score_words(const uint32_t *a, int n, const uint32_t *b, int m) {
+/* The score of a[n] against the disc's b[m]; if `map` is given, map[i] is set
+ * to the index in b that a[i] lines up with, or -1. */
+static int score_words(const uint32_t *a, int n, const uint32_t *b, int m, int *map) {
+    if (map)
+        for (int i = 0; i < n; i++) map[i] = -1;
     while (n && !a[n - 1]) n--;
     while (m && !b[m - 1]) m--;
     int pre = 0;
-    while (pre < n && pre < m && a[pre] == b[pre]) pre++;
+    while (pre < n && pre < m && a[pre] == b[pre]) {
+        if (map) map[pre] = pre;
+        pre++;
+    }
     a += pre; b += pre; n -= pre; m -= pre;
-    while (n && m && a[n - 1] == b[m - 1]) n--, m--;
+    while (n && m && a[n - 1] == b[m - 1]) {
+        if (map) map[pre + n - 1] = pre + m - 1;
+        n--, m--;
+    }
     if (!n && !m) return 0;
     if ((long)n * m > 30000000L) return FAILED - 1;
 
@@ -164,6 +179,7 @@ static int score_words(const uint32_t *a, int n, const uint32_t *b, int m) {
         if (i < n && j < m && ka[i] == kb[j] &&
             *c == c[m + 2] + 100 - (a[i] == b[j] ? 0 : field_cost(a[i], b[j]))) {
             if (a[i] != b[j]) score += field_cost(a[i], b[j]);
+            if (map) map[pre + i] = pre + j;
             i++, j++;
         } else if (i < n && (j == m || *c == c[m + 1])) removed[nr++] = a[i++];
         else added[na++] = b[j++];
@@ -188,7 +204,7 @@ struct result { char *func; int score; char *notes; int n; uint32_t *words; };
 static uint32_t le32(const unsigned char *p) { uint32_t v; memcpy(&v, p, 4); return v; }
 
 static int is_data(const char *name) {
-    static const char *const data[] = {".data", ".rodata", ".sdata", ".lit4", ".lit8", ".sbss", ".bss"};
+    static const char *const data[] = {".data", ".sdata", ".lit4", ".lit8", ".sbss", ".bss"};
     for (size_t i = 0; i < sizeof data / sizeof *data; i++)
         if (!strcmp(name, data[i])) return 1;
     return 0;
@@ -202,72 +218,166 @@ static void append(char **s, const char *fmt, const char *arg) {
     *s = joined;
 }
 
-static void compare(const unsigned char *o, size_t size, struct result *r) {
+struct object {
+    const unsigned char *text, *rodata;
+    size_t textsize, rodatasize, nsym, nrel, nrorel;
+    const Elf32_Sym *symtab;
+    const char *strtab, *shstr;
+    const Elf32_Shdr *sh;
+    const Elf32_Rel *rel, *rorel;
+    char *own;      /* data sections that can't be compared */
+};
+
+static int parse(const unsigned char *o, size_t size, struct object *ob) {
+    memset(ob, 0, sizeof *ob);
+    if (size < sizeof(Elf32_Ehdr)) return 0;
+    const Elf32_Ehdr *eh = (const void *)o;
+    ob->sh = (const void *)(o + eh->e_shoff);
+    ob->shstr = (const char *)o + ob->sh[eh->e_shstrndx].sh_offset;
+    for (int i = 0; i < eh->e_shnum; i++) {
+        const Elf32_Shdr *sh = &ob->sh[i];
+        const char *name = ob->shstr + sh->sh_name;
+        const void *data = o + sh->sh_offset;
+        if (!strcmp(name, ".text")) ob->text = data, ob->textsize = sh->sh_size;
+        else if (!strcmp(name, ".rodata")) ob->rodata = data, ob->rodatasize = sh->sh_size;
+        else if (!strcmp(name, ".rel.text")) ob->rel = data, ob->nrel = sh->sh_size / sizeof *ob->rel;
+        else if (!strcmp(name, ".rel.rodata")) ob->rorel = data, ob->nrorel = sh->sh_size / sizeof *ob->rorel;
+        else if (is_data(name) && sh->sh_size) append(&ob->own, " %s", name);
+        if (sh->sh_type == SHT_SYMTAB) {
+            ob->symtab = data;
+            ob->nsym = sh->sh_size / sizeof *ob->symtab;
+            ob->strtab = (const char *)o + ob->sh[sh->sh_link].sh_offset;
+        }
+    }
+    return ob->text != NULL && ob->symtab != NULL;
+}
+
+static const char *symbol_name(const struct object *ob, uint32_t index) {
+    const Elf32_Sym *s = &ob->symtab[index];
+    return ELF32_ST_TYPE(s->st_info) == STT_SECTION ? ob->shstr + ob->sh[s->st_shndx].sh_name
+                                                    : ob->strtab + s->st_name;
+}
+
+static const Elf32_Sym *function(const struct object *ob, const char *name) {
+    for (size_t i = 0; i < ob->nsym; i++) {
+        const Elf32_Sym *s = &ob->symtab[i];
+        if (ELF32_ST_TYPE(s->st_info) == STT_FUNC && s->st_shndx && s->st_size &&
+            !strcmp(ob->strtab + s->st_name, name) && s->st_value + s->st_size <= ob->textsize)
+            return s;
+    }
+    return NULL;
+}
+
+/* the LO16 paired with the HI16 at relocation i, as a .text offset; -1 if none */
+static long paired_low(const struct object *ob, size_t i) {
+    for (size_t j = i + 1; j < ob->nrel; j++)
+        if (ELF32_R_TYPE(ob->rel[j].r_info) == R_MIPS_LO16 &&
+            ELF32_R_SYM(ob->rel[j].r_info) == ELF32_R_SYM(ob->rel[i].r_info))
+            return ob->rel[j].r_offset;
+    return -1;
+}
+
+/* Where the disc's code says the object's .rodata starts: the value most of
+ * the references to it, in the functions compared, imply. */
+static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_t *base) {
+    uint32_t found[32];
+    int votes[32], n = 0;
+    for (int fi = 0; fi < nfunc; fi++) {
+        struct target *t = find_target(funcs[fi]);
+        const Elf32_Sym *fn = function(ob, funcs[fi]);
+        if (!t || !fn) continue;
+        uint32_t at = fn->st_value;
+        int words = fn->st_size / 4, *map = NULL;
+        for (size_t i = 0; i < ob->nrel; i++) {
+            uint32_t offset = ob->rel[i].r_offset;
+            if (ELF32_R_TYPE(ob->rel[i].r_info) != R_MIPS_HI16 || offset < at || offset >= at + 4u * words) continue;
+            long low = paired_low(ob, i);
+            if (low < 0 || strcmp(symbol_name(ob, ELF32_R_SYM(ob->rel[i].r_info)), ".rodata")) continue;
+            if (!map) {
+                map = xalloc(NULL, words * sizeof *map);
+                uint32_t *ours = xalloc(NULL, words * 4);
+                memcpy(ours, ob->text + at, words * 4);
+                score_words(ours, words, t->words, t->n, map);
+                free(ours);
+            }
+            int h = map[(offset - at) / 4], l = low >= (long)at && low < (long)at + 4 * words ? map[(low - at) / 4] : -1;
+            if (h < 0 || l < 0) continue;
+            uint32_t ours = ((le32(ob->text + offset) & 0xFFFF) << 16) + (int16_t)(le32(ob->text + low) & 0xFFFF);
+            uint32_t disc = ((t->words[h] & 0xFFFF) << 16) + (int16_t)(t->words[l] & 0xFFFF);
+            int k = 0;
+            while (k < n && found[k] != disc - ours) k++;
+            if (k == n && n < 32) found[n] = disc - ours, votes[n++] = 0;
+            if (k < n) votes[k]++;
+        }
+        free(map);
+    }
+    int best = -1;
+    for (int k = 0; k < n; k++)
+        if (best < 0 || votes[k] > votes[best]) best = k;
+    if (best >= 0) *base = found[best];
+    return best >= 0;
+}
+
+/* words of .rodata that are not the disc's at `base`, jump tables relocated */
+static int rodata_differs(const struct object *ob, uint32_t base, char **funcs, int nfunc) {
+    unsigned char *data = xalloc(NULL, ob->rodatasize);
+    memcpy(data, ob->rodata, ob->rodatasize);
+    for (size_t i = 0; i < ob->nrorel; i++) {
+        uint32_t offset = ob->rorel[i].r_offset, addend = le32(data + offset), value = 0;
+        /* the function the target is in gives .text its address */
+        for (size_t s = 0; s < ob->nsym; s++) {
+            const Elf32_Sym *fn = &ob->symtab[s];
+            uint32_t address;
+            if (ELF32_ST_TYPE(fn->st_info) == STT_FUNC && fn->st_shndx && addend >= fn->st_value &&
+                addend < fn->st_value + fn->st_size && resolve(ob->strtab + fn->st_name, &address)) {
+                value = address - fn->st_value + addend;
+                break;
+            }
+        }
+        memcpy(data + offset, &value, 4);
+    }
+    int differs = 0;
+    for (size_t o = 0; o < ob->rodatasize; o += 4) {
+        size_t n = ob->rodatasize - o < 4 ? ob->rodatasize - o : 4;
+        uint64_t at = (uint64_t)base - vram + o;
+        if (at + n > image_size || memcmp(data + o, image + at, n)) differs++;
+    }
+    free(data);
+    (void)funcs; (void)nfunc;
+    return differs;
+}
+
+static void compare(const struct object *ob, int have_base, uint32_t base, struct result *r) {
     struct target *t = find_target(r->func);
     r->score = FAILED;
     if (!t) { append(&r->notes, "%s", "no original code known"); return; }
-    if (size < sizeof(Elf32_Ehdr)) { append(&r->notes, "%s", "bad object"); return; }
-    const Elf32_Ehdr *eh = (const void *)o;
-    const Elf32_Shdr *sh = (const void *)(o + eh->e_shoff);
-    const char *shstr = (const char *)o + sh[eh->e_shstrndx].sh_offset;
-    const unsigned char *text = NULL;
-    const Elf32_Sym *symtab = NULL;
-    const char *strtab = NULL;
-    const Elf32_Rel *rel = NULL;
-    size_t textsize = 0, nsym = 0, nrel = 0;
-    char *own = NULL;
-    for (int i = 0; i < eh->e_shnum; i++) {
-        const char *name = shstr + sh[i].sh_name;
-        if (!strcmp(name, ".text")) text = o + sh[i].sh_offset, textsize = sh[i].sh_size;
-        else if (is_data(name) && sh[i].sh_size) append(&own, " %s", name);
-        if (sh[i].sh_type == SHT_SYMTAB) {
-            symtab = (const void *)(o + sh[i].sh_offset);
-            nsym = sh[i].sh_size / sizeof *symtab;
-            strtab = (const char *)o + sh[sh[i].sh_link].sh_offset;
-        }
-        if (!strcmp(name, ".rel.text")) rel = (const void *)(o + sh[i].sh_offset), nrel = sh[i].sh_size / sizeof *rel;
-    }
-    const Elf32_Sym *fn = NULL;
-    for (size_t i = 0; i < nsym; i++)
-        if (ELF32_ST_TYPE(symtab[i].st_info) == STT_FUNC && symtab[i].st_shndx && symtab[i].st_size &&
-            !strcmp(strtab + symtab[i].st_name, r->func))
-            fn = &symtab[i];
-    if (!fn || !text || fn->st_value + fn->st_size > textsize) {
-        append(&r->notes, "%s", "not defined by the source");
-        free(own);
-        return;
-    }
+    const Elf32_Sym *fn = function(ob, r->func);
+    if (!fn) { append(&r->notes, "%s", "not defined by the source"); return; }
     uint32_t at = fn->st_value, address = t->addr;
     int n = fn->st_size / 4;
     uint32_t *words = xalloc(NULL, n * 4), *mask = xalloc(NULL, n * 4);
-    memcpy(words, text + at, n * 4);
+    memcpy(words, ob->text + at, n * 4);
     memset(mask, 0xFF, n * 4);
     int unknown = 0;
-    for (size_t i = 0; i < nrel; i++) {
-        uint32_t offset = rel[i].r_offset, type = ELF32_R_TYPE(rel[i].r_info), index = ELF32_R_SYM(rel[i].r_info);
+    for (size_t i = 0; i < ob->nrel; i++) {
+        uint32_t offset = ob->rel[i].r_offset, type = ELF32_R_TYPE(ob->rel[i].r_info);
         if (offset < at || offset >= at + 4u * n) continue;
-        const Elf32_Sym *s = &symtab[index];
-        const char *symbol = ELF32_ST_TYPE(s->st_info) == STT_SECTION ? shstr + sh[s->st_shndx].sh_name
-                                                                      : strtab + s->st_name;
+        const char *symbol = symbol_name(ob, ELF32_R_SYM(ob->rel[i].r_info));
         uint32_t k = (offset - at) / 4, value = 0, field = words[k] & 0xFFFF;
         int known = 1;
         int32_t addend = 0;
         if (!strcmp(symbol, ".text")) value = address - at;
+        else if (!strcmp(symbol, ".rodata")) value = base, known = have_base;
         else known = resolve(symbol, &value);
         if (type == R_MIPS_HI16) {
-            int paired = 0;
-            for (size_t j = i + 1; j < nrel; j++)
-                if (ELF32_R_TYPE(rel[j].r_info) == R_MIPS_LO16 && ELF32_R_SYM(rel[j].r_info) == index) {
-                    addend = (field << 16) + (int16_t)(le32(text + rel[j].r_offset) & 0xFFFF);
-                    paired = 1;
-                    break;
-                }
-            known = known && paired;
+            long low = paired_low(ob, i);
+            if (low >= 0) addend = (field << 16) + (int16_t)(le32(ob->text + low) & 0xFFFF);
+            known = known && low >= 0;
         }
         if (type != R_MIPS_26 && type != R_MIPS_HI16 && type != R_MIPS_LO16 && type != R_MIPS_GPREL16) known = 0;
         if (!known) {
             mask[k] = type == R_MIPS_26 ? 0xFC000000 : 0xFFFF0000;
-            if (!unknown++) append(&r->notes, "unknown address for %s; ", symbol);
+            if (strcmp(symbol, ".rodata") && !unknown++) append(&r->notes, "unknown address for %s; ", symbol);
         } else if (type == R_MIPS_26) {
             uint32_t to = ((words[k] & 0x3FFFFFF) << 2) + value;
             words[k] = (words[k] & 0xFC000000) | ((to >> 2) & 0x3FFFFFF);
@@ -281,12 +391,47 @@ static void compare(const unsigned char *o, size_t size, struct result *r) {
     uint32_t *theirs = xalloc(NULL, t->n * 4);
     for (int i = 0; i < t->n; i++) theirs[i] = t->words[i] & (i < n ? mask[i] : 0xFFFFFFFF);
     for (int i = 0; i < n; i++) words[i] &= mask[i];
-    r->score = score_words(words, n, theirs, t->n);
-    if (own) append(&r->notes, "has data of its own (%s), which is not compared", own + 1);
+    r->score = score_words(words, n, theirs, t->n, NULL);
+    if (ob->rodatasize) {
+        if (!have_base) append(&r->notes, "%s", "nothing in the code says where its .rodata goes; ");
+        else {
+            int differs = rodata_differs(ob, base, &r->func, 1);
+            if (differs) {
+                char where[64];
+                snprintf(where, sizeof where, "%d words from %#x", differs, base);
+                append(&r->notes, ".rodata differs (%s); ", where);
+                r->score += 5 * differs;
+            }
+        }
+    }
+    if (ob->own) append(&r->notes, "has data of its own (%s), which is not compared", ob->own + 1);
     if (r->notes && !r->score) r->score = 1;
     r->words = words;
     r->n = n;
-    free(mask); free(theirs); free(own);
+    free(mask); free(theirs);
+}
+
+/* Jump tables are 16-aligned in the original files; in a piece of .rodata that
+ * starts `skew` bytes past such a boundary they pad differently (compile.py
+ * does the same). Returns 0 if there is nothing to change. */
+static int align_tables(const char *path, const char *text, size_t len, int skew) {
+    const char *first = memmem(text, len, "\t.rdata\n", 8);
+    if (!first || !memmem(text, len, "\t.align\t4\n", 10)) return 0;
+    FILE *f = fopen(path, "wb");
+    if (!f) return 0;
+    int labelled = 0;
+    for (const char *line = text; line < text + len;) {
+        const char *end = memchr(line, '\n', text + len - line);
+        end = end ? end + 1 : text + len;
+        if (!strncmp(line, "\t.align\t4\n", 10))
+            fprintf(f, "\t.align\t2\n\t.space\t(0-(%d+.-$Lrodata_start))&15\n", skew);
+        else
+            fwrite(line, 1, end - line, f);
+        if (!labelled && !strncmp(line, "\t.rdata\n", 8)) fputs("$Lrodata_start:\n", f), labelled = 1;
+        line = end;
+    }
+    fclose(f);
+    return 1;
 }
 
 /* ---- jobs ---------------------------------------------------------------- */
@@ -413,7 +558,6 @@ static void process(struct job *j, int worker) {
         if (strncmp(line, "\t.file", 6)) key = fnv(line, end - line, key);
         line = end;
     }
-    free(asmtext);
 
     pthread_mutex_lock(&clock_);
     struct seen *hit = cache[key % HSIZE];
@@ -421,28 +565,39 @@ static void process(struct job *j, int worker) {
     pthread_mutex_unlock(&clock_);
     if (hit) {
         for (int i = 0; i < hit->nfunc; i++) emit(j->id, &hit->results[i]);
+        free(asmtext);
         return;
     }
 
     char *aargv[] = {(char *)as, "-EL", "-mcpu=r5900", "-mabi=eabi", g, s, "-o", o, NULL};
-    unlink(o);
-    if (run(as, aargv, e)) {
-        char *message = read_file(e, NULL);
-        fail(j, message);
-        free(message);
-        return;
+    unsigned char *obj = NULL;
+    struct object ob = {0};
+    uint32_t base = 0;
+    int have_base = 0;
+    for (int pass = 0; pass < 2; pass++) {
+        unlink(o);
+        if (run(as, aargv, e)) {
+            char *message = read_file(e, NULL);
+            fail(j, message);
+            free(message);
+            goto out;
+        }
+        size_t osize = 0;
+        free(obj);
+        free(ob.own);
+        obj = (unsigned char *)read_file(o, &osize);
+        if (!obj || !parse(obj, osize, &ob)) { fail(j, "no object"); goto out; }
+        have_base = ob.rodatasize && rodata_base(&ob, j->funcs, j->nfunc, &base);
+        if (pass || !have_base || !(base % 16) || !align_tables(s, asmtext, len, base % 16)) break;
     }
-    size_t osize = 0;
-    unsigned char *obj = (unsigned char *)read_file(o, &osize);
-    if (!obj) { fail(j, "no object"); return; }
     struct result *results = xalloc(NULL, j->nfunc * sizeof *results);
     for (int i = 0; i < j->nfunc; i++) {
         results[i] = (struct result){strdup(j->funcs[i]), FAILED, NULL, 0, NULL};
-        compare(obj, osize, &results[i]);
+        compare(&ob, have_base, base, &results[i]);
         emit(j->id, &results[i]);
     }
-    free(obj);
     pthread_mutex_lock(&clock_);
+    /* a table's place comes from the code, which the key covers */
     if (cached < 200000) {
         struct seen *x = xalloc(NULL, sizeof *x);
         *x = (struct seen){key, j->nfunc, results, cache[key % HSIZE]};
@@ -450,6 +605,10 @@ static void process(struct job *j, int worker) {
         cached++;
     }
     pthread_mutex_unlock(&clock_);
+out:
+    free(obj);
+    free(ob.own);
+    free(asmtext);
 }
 
 static void *worker(void *arg) {
@@ -476,15 +635,19 @@ static void *worker(void *arg) {
 
 int main(int argc, char **argv) {
     int threads = 1, opt;
-    while ((opt = getopt(argc, argv, "j:I:w:c:a:")) != -1) {
+    const char *image_path = NULL;
+    while ((opt = getopt(argc, argv, "j:I:w:c:a:i:v:")) != -1) {
         if (opt == 'j') threads = atoi(optarg);
         else if (opt == 'I') incdir = optarg;
         else if (opt == 'w') workdir = optarg;
         else if (opt == 'c') cc1 = optarg;
         else if (opt == 'a') as = optarg;
+        else if (opt == 'i') image_path = optarg;
+        else if (opt == 'v') vram = strtoul(optarg, NULL, 16);
     }
-    if (!incdir || !workdir || !cc1 || !as || threads < 1) {
-        fputs("usage: g2score -j N -I include -w workdir -c cc1 -a ee-as\n", stderr);
+    if (image_path) image = (unsigned char *)read_file(image_path, &image_size);
+    if (!incdir || !workdir || !cc1 || !as || !image || threads < 1) {
+        fputs("usage: g2score -j N -I include -w workdir -c cc1 -a ee-as -i image -v vram\n", stderr);
         return 2;
     }
     maxqueue = 4 * threads;

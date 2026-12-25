@@ -11,7 +11,7 @@ build/sweep/wins/<binary>/<func>.c as a complete file, every outcome to
 build/sweep/results.tsv. Stopping is safe: the next run skips what is done
 (--redo starts over). Add the wins with tools/fast/add_wins.py.
 
-Jump tables (rodata) are out of scope. -j defaults to half the cores.
+-j defaults to half the cores.
 """
 
 import argparse
@@ -129,7 +129,7 @@ def main():
     old = {} if args.redo else done(args.binary)
     todo = {f: d for f, d in drafts.items()
             if d["size"] <= 4 * args.max_instructions and d["address"] - binary.info.vram >= 0x40
-            and old.get(f, {}).get("stage") not in ("match", "levers", "permute")}
+            and old.get(f, {}).get("stage") not in ("match", "levers", "permute", "stuck")}
     for func, d in todo.items():
         binary.targets[func] = (d["address"], d["size"])
     print(f"{len(todo)} functions with a draft to try ({len(old)} already recorded)", flush=True)
@@ -162,8 +162,9 @@ def main():
             wins += 1
 
     # 2. levers, closest first
-    queue = sorted((f for f, (s, _) in best.items() if 0 < s <= LEVER_MAX_SCORE
-                    and old.get(f, {}).get("stage") != "stuck"), key=lambda f: (best[f][0], todo[f]["size"]))
+    # nearest first; drafts that don't compile last (a lever can fix that)
+    queue = sorted((f for f, (s, _) in best.items() if 0 < s <= LEVER_MAX_SCORE or s >= core.FAILED),
+                   key=lambda f: (best[f][0], todo[f]["size"]))
     near = {}           # func -> lever outcome, for the permuter
     t0, compiles = time.time(), 0
     tmp = core.tmp_root()

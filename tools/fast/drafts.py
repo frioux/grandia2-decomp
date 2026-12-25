@@ -4,26 +4,25 @@
     drafts.py <binary> [--max-instructions N] [-j N] --out file.json
 
 Runs in the build container (m2c lives there). The drafting and its variants
-are tools/m2c_batch.py's; functions with jump tables are left out.
+are tools/m2c_batch.py's.
 """
 
 import argparse
 import json
 import multiprocessing
-import re
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import m2c_batch  # noqa: E402
-from decomp import asm_functions, size_of  # noqa: E402
+from decomp import asm_functions, rodata_blocks, size_of  # noqa: E402
 
 
 def one(job):
-    name, address, body = job
+    name, address, body, blocks = job
     try:
-        found = m2c_batch.draft(name, body)
+        found = m2c_batch.draft(name, body, blocks)
     except (subprocess.TimeoutExpired, ValueError, IndexError):
         return name, None
     if not found:
@@ -40,9 +39,9 @@ def main():
     ap.add_argument("-j", type=int, default=4)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    jobs = [(name, address, body) for name, (address, body) in asm_functions(args.binary).items()
-            if size_of(body) <= 4 * args.max_instructions
-            and not any(re.search(r"\bjr\s+\$(?!ra)", line) for line in body)]
+    blocks = rodata_blocks(args.binary)
+    jobs = [(name, address, body, blocks) for name, (address, body) in asm_functions(args.binary).items()
+            if size_of(body) <= 4 * args.max_instructions]
     with multiprocessing.Pool(args.j) as pool:
         found = {n: r for n, r in pool.map(one, jobs, chunksize=4) if r}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+import compile as compile_py  # noqa: E402
 from binaries import BY_NAME  # noqa: E402
 from match import symbol_table  # noqa: E402
 
@@ -82,7 +83,8 @@ class Binary:
     def __init__(self, name):
         self.name = name
         self.info = BY_NAME[name]
-        self.image = (ROOT / "disc" / ("main.rom" if name == "main" else self.info.path)).read_bytes()
+        self.path = ROOT / "disc" / ("main.rom" if name == "main" else self.info.path)
+        self.image = self.path.read_bytes()
         self.names = symbol_table(name)
         self.cache = ROOT / f"build/fast/targets-{name}.json"
         stamp = ROOT / "build/.split"
@@ -168,7 +170,7 @@ class Engine:
         self.work = tempfile.mkdtemp(prefix="g2fast-", dir=tmp or tmp_root())
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
-             "-c", str(CC1), "-a", str(AS)], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+             "-c", str(CC1), "-a", str(AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.lock = threading.Lock()
         self.sent = set()
         self.pending = {}       # id -> names still to come
@@ -208,8 +210,15 @@ class Engine:
             job = self.count
             self.count += 1
             self.pending[job] = len(names)
+            g = gp_limit(text) if g is None else g
+            if used := set(re.findall(r"\bSTR_([0-9A-F]{8})\b", text)):
+                # as compile.py does: the strings are read from the disc
+                try:
+                    text = compile_py.strings(used, self.binary.name) + text
+                except SystemExit:
+                    pass            # not a string: the compiler will say so
             data = text.encode()
-            out.append(f"J {job} {gp_limit(text) if g is None else g} {len(data)} {' '.join(names)}\n")
+            out.append(f"J {job} {g} {len(data)} {' '.join(names)}\n")
             self._write("".join(out).encode() + data)
             self.process.stdin.flush()
         return job
