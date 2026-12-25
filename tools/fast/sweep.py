@@ -3,6 +3,7 @@
 
     sweep.py <binary> [--minutes N] [-j N] [--max-instructions N]
              [--no-permute] [--permute-max-score N] [--redo]
+             [--game] [--skip FROM:TO]...
 
 For each function up to the size limit: m2c's draft and its variants are
 scored; the near ones go through levers.py, closest first; what is left goes to
@@ -11,7 +12,8 @@ build/sweep/wins/<binary>/<func>.c as a complete file, every outcome to
 build/sweep/results.tsv. Stopping is safe: the next run skips what is done
 (--redo starts over). Add the wins with tools/fast/add_wins.py.
 
--j defaults to half the cores.
+-j defaults to half the cores. --game leaves out the ranges of
+config/libraries.txt, --skip a range of addresses (hex, TO exclusive).
 """
 
 import argparse
@@ -34,6 +36,17 @@ OUT = core.ROOT / "build/sweep"
 RESULTS = OUT / "results.tsv"
 FIELDS = ["binary", "func", "bytes", "draft", "levers", "permute", "stage", "seconds", "how"]
 LEVER_MAX_SCORE = 1500
+
+
+def skipped(binary, ranges, game):
+    """(from, to) address ranges to leave alone."""
+    out = [tuple(int(x, 16) for x in r.split(":")) for r in ranges]
+    if game:
+        for line in (core.ROOT / "config/libraries.txt").read_text().splitlines():
+            words = line.split("#")[0].split()
+            if words and words[0] == binary:
+                out.append((int(words[1], 16), int(words[2], 16)))
+    return out
 
 
 def done(binary):
@@ -115,6 +128,8 @@ def main():
     ap.add_argument("--permute-max-score", type=int, default=450)
     ap.add_argument("--no-permute", action="store_true")
     ap.add_argument("--redo", action="store_true")
+    ap.add_argument("--game", action="store_true")
+    ap.add_argument("--skip", action="append", default=[], metavar="FROM:TO")
     args = ap.parse_args()
 
     if not core.can_compile():
@@ -127,8 +142,10 @@ def main():
     binary = core.Binary(args.binary)
     drafts = drafts_of(args.binary, args.max_instructions, jobs)
     old = {} if args.redo else done(args.binary)
+    skip = skipped(args.binary, args.skip, args.game)
     todo = {f: d for f, d in drafts.items()
-            if d["size"] <= 4 * args.max_instructions and d["address"] - binary.info.vram >= 0x40
+            if not any(a <= d["address"] < b for a, b in skip)
+            and d["size"] <= 4 * args.max_instructions and d["address"] - binary.info.vram >= 0x40
             and old.get(f, {}).get("stage") not in ("match", "levers", "permute", "stuck")}
     for func, d in todo.items():
         binary.targets[func] = (d["address"], d["size"])
