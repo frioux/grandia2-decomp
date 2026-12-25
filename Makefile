@@ -115,3 +115,12 @@ iso:
 	python3 tools/iso_build.py "$(ISO)" $(ISO_OUT) --build $(BUILDDIR) $(if $(FILES),--files $(FILES)) $(ISOFLAGS)
 
 .PHONY: iso
+
+# Boot test of builds with code moved to new addresses (tools/shift_test.py).
+# Runs outside the container, after check: tools/remote.sh --host make shift-test
+
+shift-test:
+	tools/shift_boot.sh --code-from 0 title copylogo
+	tools/shift_boot.sh --code-from 0x191000 field
+
+.PHONY: shift-test
