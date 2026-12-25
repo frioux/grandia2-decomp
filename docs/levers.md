@@ -102,3 +102,15 @@ address" or "keeps its tests apart":
   loop.
 - `(flags & a) && (flags & b)` is merged into one mask. With `a` in a variable
   it is not.
+### By hand in 0x191000-0x1B0000
+
+| Difference | What closed it |
+| --- | --- |
+| `lw` of a global pointer straight into a saved register, the index added to it | `p = D; p += i;`, not `&D[i]` |
+| several words of one array loaded in another order | the order of the declarations that read them; try the one indexed by another declared last |
+| float arguments set up before the integer ones | the callee's prototype: its `f32` parameters come first. The menu's text call is `(x, y, label, flags)` |
+| a repeated `(i + N) * stride` kept in the wrong register | a `static inline` for the offset |
+| two stores and a call use v0 and v1 the other way round | the stores inside `do { } while (0)`, the call inside another within it |
+| `lui` in a register before an access, our code has `lui at` | the address is a symbol (`extern s32 D_00246748;`), not `*(s32 *)0x246748` |
+| a global's `%hi` kept in a saved register across calls | a scalar `extern`, not an element of an array |
+
