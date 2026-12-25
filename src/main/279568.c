@@ -12,7 +12,6 @@ typedef struct {
 
 s32 func_00279568(S *s) {
     REG(0x1000F590) = 0x10000;
-    __asm__ volatile("");
     func_00278A68(5);
     REG(0x1000F590) = 0;
     __asm__ volatile("sync");

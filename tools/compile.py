@@ -90,6 +90,14 @@ def hazard_nops(assembly):
     return re.sub(r"^\t(?:div|sqrt|rsqrt)\.s\t", lambda m: "\tnop\n\tnop\n" + m.group(0), assembly, flags=re.M)
 
 
+def volatile_slots(assembly):
+    """The original assembler did not move a volatile load or store into a
+    branch's delay slot; ee-gcc 2.96's does (gcc marks them with a commented
+    `.set volatile`). tools/fast/g2score.c does the same for the fast tools."""
+    return re.sub(r"(\t#\.set\tnovolatile\n)(\t(?!break)(?:j|jr|jal|jalr|b\w*)\t.*\n)",
+                  r"\1\t.set\tnoreorder\n\2\tnop\n\t.set\treorder\n", assembly)
+
+
 def compile_c(source, out, skew=None, binary=None, flags=()):
     """`binary` and `skew` default to what the source's path and the config say."""
     source = Path(source).resolve()
@@ -106,7 +114,7 @@ def compile_c(source, out, skew=None, binary=None, flags=()):
     flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else [])]
     subprocess.run([CC, "-O2", *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    code = hazard_nops(asm.read_text(errors="surrogateescape"))
+    code = volatile_slots(hazard_nops(asm.read_text(errors="surrogateescape")))
     # the original assembler leaves a branch after a double loaded from memory
     # with an empty delay slot; this one moves the load into it
     code = re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, code)

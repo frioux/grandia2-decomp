@@ -13,6 +13,15 @@ in a loop `p = p->next` goes through a temporary; a value is loaded later than
 your C loads it. Seen so far in `BATTLE.BIN`'s sound requests and tree walks.
 `tools/fast/sweep.py <bin> --nosched --redo` retries everything this way.
 
+## Volatile accesses and delay slots
+
+The original assembler did not move a volatile load or store into the delay
+slot of the branch after it; ee-gcc 2.96's `as` does. gcc marks the access
+with a commented `.set volatile`, and `tools/compile.py` (and `g2score.c`) put
+a `nop` in the slot. So a hardware register written just before a call needs
+only its `volatile` type: no `asm` barrier. If something else was set up
+before the store (an argument), the compiler's own filling already chose it.
+
 ## Shapes that have mattered
 
 - A recursive walk over siblings: `node = node->next; goto top;`, or

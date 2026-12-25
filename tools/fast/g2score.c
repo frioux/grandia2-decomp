@@ -459,6 +459,36 @@ static char *double_then_branch(char *text, size_t *len) {
     return out;
 }
 
+/* The original assembler did not move a volatile load or store into a
+ * branch's delay slot (compile.py does the same). Returns the new text. */
+static char *volatile_slots(char *text, size_t *len) {
+    static const char mark[] = "\t#.set\tnovolatile\n";
+    if (!strstr(text, mark)) return text;
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    int after = 0;
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        if (after && line[0] == '\t' && (line[1] == 'j' || (line[1] == 'b' && strncmp(line, "\tbreak", 6)))) {
+            fputs("\t.set\tnoreorder\n", f);
+            fwrite(line, 1, next - line, f);
+            fputs("\tnop\n\t.set\treorder\n", f);
+        } else {
+            fwrite(line, 1, next - line, f);
+        }
+        after = !strncmp(line, mark, sizeof mark - 1);
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
 /* Jump tables are 16-aligned in the original files; in a piece of .rodata that
  * starts `skew` bytes past such a boundary they pad differently (compile.py
  * does the same). Returns 0 if there is nothing to change. */
@@ -603,6 +633,7 @@ static void process(struct job *j, int worker) {
     float_nops(asmtext, &len);
     size_t between = len;
     asmtext = double_then_branch(asmtext, &len);
+    asmtext = volatile_slots(asmtext, &len);
     if (len != before || len != between) {
         FILE *fixed = fopen(s, "wb");
         if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }

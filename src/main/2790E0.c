@@ -14,7 +14,6 @@ s32 func_002790E0(S *s) {
     WaitSema(s->sema);
     s->busy = 0;
     REG(0x1000F590) = 0x10000;
-    __asm__ volatile("");
     func_00278A68(5);
     REG(0x1000F590) = 0;
     __asm__ volatile("sync");
@@ -25,7 +24,6 @@ s32 func_002790E0(S *s) {
     while (REG(0x10002010) & 0xF0) {
     }
     REG(0x1000F590) = 0x10000;
-    __asm__ volatile("");
     func_00278A10(0);
     REG(0x1000F590) = 0;
     __asm__ volatile("sync");
