@@ -132,7 +132,7 @@ def address_of(binary, name, names=None):
 def defined_in(text):
     text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
     # inlined into their callers: there is no function of theirs on the disc
-    return DEFINITION.findall(re.sub(r"^static inline [^;{]*\{.*?^\}", "", text, flags=re.M | re.S))
+    return DEFINITION.findall(re.sub(r"^static (?:inline|__inline__) [^;{]*\{.*?^\}", "", text, flags=re.M | re.S))
 
 
 def cmd_list(args):

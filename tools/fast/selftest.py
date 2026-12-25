@@ -23,20 +23,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import compile as compile_py  # noqa: E402
 import core  # noqa: E402
 
-# every pair of these lines, which between them begin and end every rule
-LINES = ["\t#nop\n", "\t.set\tnoreorder\n", "\tnop\n", "\tc.lt.s\t$f0,$f1\n", "\tc.eq.d\t$f0,$f2\n",
-         "\tdiv.s\t$f0,$f1,$f2\n", "\tsqrt.s\t$f0,$f1\n", "\trsqrt.s\t$f0,$f1,$f2\n", "\tdiv\t$0,$4,$5\n",
-         "\tli.d\t$4,1.00000000000000005551e-1\n", "\tli.d\t$4,1.00000000000000000000e0\n", "\tb\t$L3\n",
-         "\tbne\t$2,$0,$L3\n", "\tcvt.s.w\t$f0,$f1\n", "\tj\t$31\n", "\tjal\tfunc_00100000\n",
-         "\tbnel\t$2,$0,$L3\n", "\ttrunc.w.s\t$f0,$f1,$2\n"]
+# every three of these in a row, which between them begin and end every rule
+LINES = [
+    # a float compare's nop
+    "\t#nop\n", "\tnop\n", "\tc.lt.s\t$f0,$f1\n", "\tc.eq.d\t$f0,$f2\n",
+    # a delay slot gcc filled itself (the branch and slot follow)
+    "\t.set\tnoreorder\n", "\t.set\tnoreorder\n\t.set\tnomacro\n",
+    # divides and square roots, and the integer divide, which is left alone
+    "\tdiv.s\t$f0,$f1,$f2\n", "\tsqrt.s\t$f0,$f1\n", "\trsqrt.s\t$f0,$f1,$f2\n", "\tdiv\t$0,$4,$5\n",
+    # conversions
+    "\tmtc1\t$2,$f0\n", "\tcvt.s.w\t$f0,$f0\n", "\tcvt.w.s\t$f0,$f1\n", "\ttrunc.w.s\t$f0,$f1,$2\n",
+    # ei, inside and outside its asm block
+    "\tei\n", " #NO_APP\n", "\tei\n #NO_APP\n",
+    # volatile accesses
+    "\t#.set\tvolatile\n", "\t#.set\tnovolatile\n",
+    # a branch after a double loaded from memory
+    "\tli.d\t$4,1.00000000000000005551e-1\n", "\tli.d\t$4,1.00000000000000000000e0\n",
+    # jumps and branches, likely ones, and what only looks like one
+    "\tb\t$L3\n", "\tbne\t$2,$0,$L3\n", "\tbc1t\t$L3\n", "\tbeql\t$2,$0,$L3\n", "\tbc1fl\t$L3\n",
+    "\tj\t$31\n", "\tj\t$L3\n", "\tjal\tf\n", "\tjal\t$31,$2\n", "\tjr\t$2\n", "\tjalr\t$2\n", "\tbreak\t7\n",
+]
 
 
 def fixup_cases():
-    """Assembly reaching every rule of the fix-ups, alone and in threes, and
-    with each line in a delay slot gcc filled."""
+    """Assembly reaching every rule of the fix-ups, alone and in threes."""
     yield "".join(LINES)
-    for branch, slot in itertools.product(LINES, repeat=2):
-        yield f"\t.set\tnoreorder\n\t.set\tnomacro\n{branch}{slot}\t.set\tmacro\n\t.set\treorder\n"
     for three in itertools.product(LINES, repeat=3):
         yield "\tmove\t$2,$0\n" + "".join(three) + "\tj\t$31\n"
 

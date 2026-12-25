@@ -295,19 +295,22 @@ def main():
                     record(stage="stuck", how=outcome.replace("\n", " ").replace("\t", " "), **row)
                     continue
                 directory, found = outcome
+                best = directory / "best.c"
+                if not best.exists():       # nothing beat the C it started from
+                    best = directory / "base.c"
                 ran += 1
                 iterations += found["iterations"]
                 spent += found["seconds"]
                 row.update(permute=found["best"], seconds=f"{found['seconds']:.0f}")
                 if found["best"] == 0:
-                    win(args.binary, func, (directory / "best.c").read_text(), out["g"])
+                    win(args.binary, func, best.read_text(), out["g"])
                     record(stage="permute", how="permuter", **row)
                     wins += 1
                     won += 1
                     print(f"  {func}: {out['score']} -> 0 by the permuter in {found['seconds']:.0f}s", flush=True)
                 else:
                     if found["best"] < out["score"]:
-                        keep_near(args.binary, func, (directory / "best.c").read_text(), out["g"])
+                        keep_near(args.binary, func, best.read_text(), out["g"])
                     record(stage="stuck", **row)
         elapsed = time.time() - t0
         counts["permuter"] = (won, elapsed)

@@ -19,3 +19,8 @@ s32 func_002945C0(void) {
     }
     return 0;
 }
+
+extern void func_002A4A90(s32);
+void func_00294610(s32 a, s32 b, s32 c) {
+    func_002A4A90(c);
+}

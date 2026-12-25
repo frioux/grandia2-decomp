@@ -14,3 +14,8 @@ void func_0025D168(f32 *src) {
     D_002E6B08[4] = src[4];
     func_0026D240();
 }
+
+void func_0025D190(f32 a) {
+    D_002E6B08[0] = a;
+    func_0026D240();
+}
