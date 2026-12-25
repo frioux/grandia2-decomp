@@ -1,5 +1,3 @@
-/* PARKED at score 270: the disc keeps the record pointer in s1 and the slot
- * in s2 (here swapped). */
 #include "common.h"
 
 typedef struct {
@@ -13,11 +11,12 @@ extern s32 D_0024683C;
 void func_00205BD0(s32 id, s32 slot);
 
 void func_001A93E8(void) {
-    s32 i;
-    s32 slot;
     Record *record;
+    s32 slot;
+    s32 i;
 
-    record = &D_0023A390[D_0024683C];
+    record = D_0023A390;
+    record += D_0024683C;
     for (i = D_0024683C, slot = 0; i < D_0024683C + 6; i++, record++, slot++) {
         switch (record->kind) {
         case 0:

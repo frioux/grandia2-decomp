@@ -1,0 +1,99 @@
+/* PARKED near score 960-1100: registers only in the loops, plus two
+ * instructions the disc has in the prologue and the party loops. */
+#include "common.h"
+
+typedef struct  {
+    u8 pad0[0x3A];
+    s8 type;
+    u8 pad3B[9];
+    u32 skill;
+    u8 pad48[8];
+} Item;
+typedef struct  {
+    u8 pad0[0x4A];
+    s16 weapon;
+    u8 pad4C;
+    s8 skill[6];
+    s8 slot[6];
+    u8 pad59[0x13];
+} Member;
+typedef struct  {
+    u8 pad0[0x24];
+    s8 count[0x320];
+} Save;
+extern s32 D_00246900;
+extern s32 D_00246A70;
+extern Save *D_0023A358;
+extern Item *D_0023A368;
+extern Member *D_0023A360;
+extern s32 D_0023739C;
+extern s32 D_002373A0[];
+extern s32 D_2468C0[];
+extern s32 D_2468E0[];
+extern s32 D_246908[];
+extern s32 D_246930[10][8];
+
+void func_001A46B0();
+
+void func_001A47E8(void) {
+    Item *item;
+    Save *save;
+    s32 *weapon;
+    s32 *skill;
+    s32 i;
+    s32 j;
+    s32 k;
+    D_00246A70 = 0;
+    D_00246900 = 0;
+    skill = D_246908;
+    weapon = D_2468C0;
+    item = D_0023A368;
+    save = D_0023A358;
+    ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468C0, 0, 0x20);
+    ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468E0, -1, 0x20);
+    ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_246908, 0, 0x28);
+    ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_246930, -1, 0x140);
+    for (i = 0; i < 0x320; i++, item++) {
+        if (save->count[i] != 0) {
+            if ((item->type == 9) && (D_00246900 < 8)) {
+                *(weapon++) = i;
+                D_00246900++;
+            }
+            if (((item->type == 0xC) && (D_00246A70 < 8)) && (item->skill != 0xFFFFFFFF)) {
+                *(skill++) = i;
+                D_00246A70++;
+            }
+        }
+    }
+    for (i = 0, k = 0; i < D_0023739C; i++, k++) {
+        s16 id = D_0023A360[D_002373A0[k]].weapon;
+        if ((id != 0) && (D_00246900 < 8)) {
+            *(weapon++) = id;
+            D_00246900++;
+        }
+    }
+    {
+        Member *m = D_0023A360;
+        for (i = 0; i < 7; i++, m++) {
+            for (j = 0; j < 6; j++) {
+                for (k = 0; k < 10; k++) {
+                    if ((m->skill[j] == D_246908[k]) && (m->skill[j] != 0)) {
+                        D_246930[k][m->slot[j]] = i;
+                    }
+                }
+            }
+        }
+    }
+    func_001A46B0(D_00246900, D_2468C0);
+    func_001A46B0(D_00246A70, D_246908);
+    for (i = 0, k = 0; i < D_0023739C; i++, k++) {
+        if (D_0023A360[D_002373A0[k]].weapon != 0) {
+            s16 id = D_0023A360[D_002373A0[k]].weapon;
+            for (j = 0; j < D_00246900; j++) {
+                if (id == D_2468C0[j]) {
+                    D_2468E0[j] = D_002373A0[k];
+                }
+            }
+        }
+    }
+}
