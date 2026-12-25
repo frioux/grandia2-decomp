@@ -1,4 +1,4 @@
-/* near: the count's register and an extra andi. */
+// score 25: the disc adds 255 where this subtracts 1, and loads the count into v0
 #include "common.h"
 
 typedef struct {
@@ -10,13 +10,14 @@ extern Queue D_0023A3F8;
 extern s32 D_002480C8;
 
 s32 *func_00207E00(void) {
-    u8 count = D_0023A3F8.count;
+    u16 count = D_0023A3F8.count;
+    u8 left = count;
     s32 i;
 
-    if (count == 0) {
+    if (left == 0) {
         return NULL;
     }
-    D_0023A3F8.count = count - 1;
+    D_0023A3F8.count = left - 1;
     D_002480C8 = D_0023A3F8.items[0];
     for (i = 0; i < count; i++) {
         D_0023A3F8.items[i] = D_0023A3F8.items[i + 1];

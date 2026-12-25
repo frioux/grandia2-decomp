@@ -45,10 +45,10 @@ s32 func_001F3170(Condition *condition) {
                     results[i] = 0;
                 }
             } else {
-                if (value != 0) {
-                    results[i] = 0;
-                } else {
+                if (!(value != 0)) {
                     results[i] = 1;
+                } else {
+                    results[i] = 0;
                 }
             }
         }

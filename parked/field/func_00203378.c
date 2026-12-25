@@ -25,13 +25,32 @@ typedef struct {
 extern Node *func_001DB8D8(void);
 extern void func_001DB830(Node *);
 
+//{
 void func_00203378(PointRecord *record, s32 count) {
-    if (count > 0) {
-        do {
+    while (count > 0) {
+//|
+void func_00203378(PointRecord *record, s32 count) {
+    for (; count > 0;) {
+//|
+void func_00203378(PointRecord *points, s32 total) {
+    PointRecord *record = points;
+    s32 count = total;
+
+    while (count > 0) {
+//|
+void func_00203378(PointRecord *record, s32 count) {
+    s32 i;
+
+    for (i = count; i > 0;) {
+//}
         Node *node = func_001DB8D8();
         Position *position = (Position *) &node->x;
 
+//{
         count--;
+//|
+        i--;
+//}
         node->kind = 2;
         position->z = record->z;
         node->x = record->x;
@@ -39,6 +58,5 @@ void func_00203378(PointRecord *record, s32 count) {
         position->y = record->y;
         record++;
         func_001DB830(node);
-        } while (count != 0);
     }
 }

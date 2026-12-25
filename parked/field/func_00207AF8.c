@@ -20,19 +20,7 @@ s32 func_00207AF8(s32 file) {
     }
     if (state == 1 || state == 4) {
         func_001F8490();
-//{
         D_0023A3DC++;
-//|
-        D_0023A3DC += 1;
-//|
-        D_0023A3DC = D_0023A3DC + 1;
-//|
-        {
-            s32 tries = D_0023A3DC + 1;
-
-            D_0023A3DC = tries;
-        }
-//}
         (*(void (**)(s32, s32, s32)) 0x10003C)(file, D_002480DC, D_002480D8);
         return 2;
     }

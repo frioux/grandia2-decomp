@@ -8,12 +8,10 @@ extern s32 func_00207AF8(s32);
 extern void func_00234088(s32, s32);
 
 void func_0020BBF0(s32 keep) {
-//P
     s32 file;
     s32 sectors;
     s32 size;
     s32 buffer;
-//E
 
     file = func_00207A38(0x82, 1);
     sectors = (*(s32 (**)(s32)) 0x100018)(file);
