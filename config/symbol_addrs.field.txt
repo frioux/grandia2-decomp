@@ -180,3 +180,6 @@ DebugErrorPage = 0x0017E630; // the top menu's ERROR entry
 DebugMem2Page = 0x00183CB0; // the MEM2 entry
 DebugLoadFile = 0x00181510; // opens a file, allocates its size and reads it
 gDebugScenarioPage = 0x00236B34;
+gDebugMode = 0x00236468; // the debug menu is showing
+gDebugResult = 0x00245884; // the row a list page returns
+FieldDebugMenu = 0x00179458;
