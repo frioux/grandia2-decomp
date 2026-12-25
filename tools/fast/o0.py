@@ -1443,6 +1443,11 @@ class Decompiler:
             if op != "-" or a is not b:
                 return None
             return (E("bin", "-", a, E("?:", condition, k, m, t="s32", seq=condition.seq), t=x.t, seq=x.seq), a)
+        for a, b, flip in ((x, y, False), (y, x, True)):
+            # v and v + k: `v + (c ? 0 : k)`
+            if b.kind == "bin" and b.a[0] in ("+", "-") and b.a[1] is a and b.a[2].kind == "k" and a.kind == "bin":
+                arms = (b.a[2], K(0)) if flip else (K(0), b.a[2])
+                return E("bin", b.a[0], a, E("?:", condition, *arms, t="s32", seq=condition.seq), t=b.t, seq=a.seq)
         found = walk(x, y)
         return found and found[0]
 
@@ -1508,8 +1513,9 @@ class Decompiler:
         if starts[0] < first or any(s > end for s in starts) and ctx.get("brk") is None:
             if starts[0] < first:
                 raise Give("switch shape")
+        # (the cases' own breaks all come before a default that comes last)
         exits = {}
-        for k in range(first, end):
+        for k in range(first, default if default > starts[-1] else end):
             if self.f.ins[k][1] in ("b", "j") and self.target(k) > k and self.target(k) >= starts[-1]:
                 exits[self.target(k)] = exits.get(self.target(k), 0) + 1
         finish = max(exits, key=exits.get) if exits else default
@@ -1550,7 +1556,7 @@ class Decompiler:
         starts = sorted(set(entries))
         # where the cases go when they are done
         exits = {}
-        for k in range(starts[0], end):
+        for k in range(starts[0], default if default > starts[-1] else end):
             if self.f.ins[k][1] in ("b", "j") and self.target(k) > k and self.target(k) >= starts[-1]:
                 exits[self.target(k)] = exits.get(self.target(k), 0) + 1
         finish = max(exits, key=exits.get) if exits else default
@@ -1796,7 +1802,9 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",), ("blockptr",), ("nofield",), ("nochain",), ("nochain", "body"), ("novector",)]
+# the readings that differ only in the object code, so that only compiling tells
+FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+         "nochain", "novector"]
 
 
 class Source:
@@ -1826,23 +1834,45 @@ class Source:
         function = Function(name, lines, self.tables, self.data, self.libgcc.get(name, {}))
         return Decompiler(function, style).run()
 
-    def candidates(self, name):
-        found, why = [], None
-        for style in STYLES:
-            try:
-                text = self.decompile(name, style)
-            except Give as e:
-                why = str(e)
-                continue
-            except RecursionError:
-                why = "too deep"
-                continue
-            except (KeyError, ValueError, IndexError, AttributeError, TypeError) as e:
-                why = f"bug {type(e).__name__}: {e}"
-                continue
-            if text not in found:
-                found.append(text)
-        return found, why
+    def candidate(self, name, style):
+        """(C, None) under one set of flags, or (None, why not)."""
+        try:
+            return self.decompile(name, style), None
+        except Give as e:
+            return None, str(e)
+        except RecursionError:
+            return None, "too deep"
+        except (KeyError, ValueError, IndexError, AttributeError, TypeError) as e:
+            return None, f"bug {type(e).__name__}: {e}"
+
+
+def search(source, names, engine):
+    """The flags are tried one at a time, then added one at a time to whatever
+    came closest, as long as that helps. {name: (score, text, result)} and
+    {name: why} for those nothing was written for."""
+    best, gave, seen = {}, {}, {}
+    frontier = {n: [frozenset()] + [frozenset([f]) for f in FLAGS] for n in names}
+    while frontier:
+        jobs = []
+        for name, styles in frontier.items():
+            texts = seen.setdefault(name, set())
+            for style in styles:
+                text, why = source.candidate(name, style)
+                if text is None:
+                    gave[name] = why
+                elif text not in texts:
+                    texts.add(text)
+                    jobs.append((name, style, text))
+        improved = {}
+        for (name, style, text), result in engine.stream(((name, style, text), text, [name], None)
+                                                         for name, style, text in jobs):
+            if name not in best or (result.score, len(style)) < (best[name][0], len(best[name][3])):
+                if name not in best or result.score < best[name][0]:
+                    improved[name] = style
+                best[name] = (result.score, text, result, style)
+        frontier = {n: [style | {f} for f in FLAGS if f not in style] for n, style in improved.items()
+                    if style and best[n][0]}
+    return best, {n: why for n, why in gave.items() if n not in best}
 
 
 def cluster(source, best):
@@ -1871,7 +1901,10 @@ def cluster(source, best):
                              f"{' '.join(x.split()[0] for x in a[j1:j2][:3]) or '-'}")
                 break
             for k in range(i2 - i1):
-                if theirs[i1 + k] != ours[j1 + k]:
+                x, y = theirs[i1 + k], ours[j1 + k]
+                if x >> 26 in (1, 4, 5, 6, 7, 20, 21) or x >> 26 == 0x11 and (x >> 21) & 31 == 8:
+                    x, y = x >> 16, y >> 16         # a branch's offset only says that code further on differs
+                if x != y:
                     found = (i1 + k, f"{b[i1 + k].split()[0]} operands")
                     break
             if found:
@@ -1895,15 +1928,17 @@ def main():
                        fetch=[f"build/sweep/wins/{args.binary}", f"build/sweep/near/{args.binary}"])
     source = Source(args.binary)
     if args.show:
+        with core.Engine(source.binary, args.j) as engine:
+            best, gave = search(source, args.show, engine)
         for name in args.show:
-            text, why = source.candidates(name)
-            print(text[0] if text else f"{name}: {why}")
-            if text:
-                result = core.batch(source.binary, [(t, [name], None) for t in text])
-                print(f"scores: {[r[name].score for r in result]}")
-                best = min(result, key=lambda r: r[name].score)[name]
-                if 0 < best.score < core.FAILED:
-                    core.show_diff(best)
+            if name in gave:
+                print(f"{name}: {gave[name]}")
+                continue
+            score, text, result, style = best[name]
+            print(text)
+            print(f"score: {score} with {sorted(style)}")
+            if 0 < score < core.FAILED:
+                core.show_diff(result)
         return
 
     start = time.time()
@@ -1911,36 +1946,20 @@ def main():
     if args.only:
         wanted = set(Path(args.only).read_text().split())
         names = [n for n in names if n in wanted]
-    gave, jobs = {}, []
-    for name in names:
-        found, why = source.candidates(name)
-        if not found:
-            gave[name] = why
-        jobs += [(name, text) for text in found]
-    best = {}
     with core.Engine(source.binary, args.j) as engine:
-        # which candidate that was
-        texts = {}
-        for name, text in jobs:
-            texts.setdefault(name, []).append(text)
-        scores = {}
-        for (name, i), result in engine.stream(((name, i), t, [name], None)
-                                               for name, ts in texts.items() for i, t in enumerate(ts)):
-            if name not in scores or result.score < scores[name][0]:
-                scores[name] = (result.score, i)
-                best[name] = result
+        best, gave = search(source, names, engine)
     wins = build = near = 0
     for directory in ("wins", "near"):
         (core.ROOT / f"build/sweep/{directory}/{args.binary}").mkdir(parents=True, exist_ok=True)
-    for name, (score, i) in sorted(scores.items()):
+    for name, (score, text, _, _) in sorted(best.items()):
         if score == 0:
-            (core.ROOT / f"build/sweep/wins/{args.binary}/{name}.c").write_text(texts[name][i])
+            (core.ROOT / f"build/sweep/wins/{args.binary}/{name}.c").write_text(text)
             wins += 1
         elif score < core.FAILED:
-            (core.ROOT / f"build/sweep/near/{args.binary}/{name}.c").write_text(texts[name][i])
+            (core.ROOT / f"build/sweep/near/{args.binary}/{name}.c").write_text(text)
             near += 1
         else:
-            (core.ROOT / f"build/sweep/near/{args.binary}/{name}.c").write_text(texts[name][i])
+            (core.ROOT / f"build/sweep/near/{args.binary}/{name}.c").write_text(text)
             build += 1
     reasons = {}
     for why in gave.values():
@@ -1948,7 +1967,7 @@ def main():
     print(f"{len(names)} functions: {wins} match, {near} near, {build} do not compile, {len(gave)} not decompiled "
           f"({time.time() - start:.0f}s)")
     if args.cluster:
-        cluster(source, best)
+        cluster(source, {n: found[2] for n, found in best.items()})
     for why, n in sorted(reasons.items(), key=lambda x: -x[1])[:25]:
         print(f"  {n:4} {why}")
 
