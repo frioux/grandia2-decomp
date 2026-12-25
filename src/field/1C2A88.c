@@ -13,9 +13,7 @@ typedef struct {
     u8 unk0[0x24];
     s8 count[0x400];
 } SaveItems;
-
 #define sysMemset (((void *(**)(void *, s32, s32))0x10199C)[0])
-
 extern SaveItems *D_0023A358;
 extern Item *D_0023A368;
 extern s32 D_00246BF8[5];
@@ -28,13 +26,13 @@ void func_001C2A88(void) {
     s8 *count;
     s32 i;
 
+    save = D_0023A358;
+    item = D_0023A368;
     D_00246BF8[4] = 0;
     D_00246BF8[3] = 0;
     D_00246BF8[2] = 0;
     D_00246BF8[1] = 0;
-    item = D_0023A368;
     D_00246BF8[0] = 0;
-    save = D_0023A358;
     sysMemset(D_00246C0C, 0, 0x1400);
     count = save->count;
     for (i = 0; i < 0x320; i++, item++) {

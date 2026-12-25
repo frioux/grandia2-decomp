@@ -11,16 +11,17 @@ void func_001B4E10(s32 time, f32 x, f32 y) {
 
     sprite.tlist = &D_002397D0;
     sprite.tanim = D_002410E0;
-    sprite.sx = 1.0f;
+    sprite.sy = sprite.sx = 1.0f;
     sprite.p.y = y;
     sprite.ang = 0;
-    sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     sprite.p.x = x;
     if (time >= 3600) {
         func_001BE7E0(time / 3600, &sprite, 0, 3, -16.0f);
         DrawSprite2D(&sprite, 19, -16.0f, 0x22);
-        sprite.p.x += 12.0f;
+        do {
+            sprite.p.x += 12.0f;
+        } while (0);
     } else {
         sprite.p.x = x + 48.0f;
     }
