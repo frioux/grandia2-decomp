@@ -1,4 +1,5 @@
 #include "common.h"
+#pragma O2
 
 extern void func_0100F620(u32 *, void *);
 extern s32 func_0100FD00(void *, void *);

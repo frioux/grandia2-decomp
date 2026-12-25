@@ -1,4 +1,5 @@
 #include "common.h"
+#pragma O2
 
 extern void func_0100E818(void *);
 extern void func_0100E948(s64 *, void *);

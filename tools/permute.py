@@ -54,6 +54,7 @@ def setup(binary, func, path):
     g = core.gp_limit(text)
     nosched = " -fno-schedule-insns" if compile_py.NOSCHED.search(text) else ""
     address, words = binary.target(func)
+    assembler = "-g" if compile_py.optimisation(text, binary.name) == "-O0" else ""
 
     d = ROOT / f"build/permute/{binary.name}/{func}"
     shutil.rmtree(d, ignore_errors=True)
@@ -63,7 +64,7 @@ def setup(binary, func, path):
     (d / "job.json").write_text(json.dumps({"binary": binary.name, "func": func, "g": g}))
     (d / "compile.sh").write_text(f"""#!/bin/sh
 # compile.sh <in.c> -o <out.o>, as g2score does it
-{core.CC1} "$1" -G{g} -lang-c -quiet -O2{nosched} -o "$3.s" && {core.AS} -EL -mcpu=r5900 -mabi=eabi -G{g} "$3.s" -o "$3" && rm "$3.s"
+{core.CC1} "$1" -G{g} -lang-c -quiet {compile_py.optimisation(text, binary.name)}{nosched} -o "$3.s" && {core.AS} -EL -mcpu=r5900 -mabi=eabi -G{g} {assembler} "$3.s" -o "$3" && rm "$3.s"
 """)
     (d / "compile.sh").chmod(0o755)
     # the original's code, for the permuter directory to be complete

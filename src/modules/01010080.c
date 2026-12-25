@@ -1,4 +1,5 @@
 #include "common.h"
+#pragma O2
 #include "battle.h"
 
 extern void func_0100F510(void *);

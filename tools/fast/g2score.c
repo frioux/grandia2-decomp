@@ -8,7 +8,8 @@
  * stdin:
  *   S <name> <hexaddr>                        a symbol the linker would know
  *   T <func> <hexaddr> <n> <hexword>...       a function's original code
- *   J <id> <G> <nosched> <len> <func>...\n<len bytes>   compile a source, score functions
+ *   J <id> <G> <flags> <len> <func>...\n<len bytes>   compile a source, score functions
+ *       (flags: 1 without the first scheduling pass, 2 without optimisation)
  * stdout, one line per job and function, in completion order:
  *   R <id> <func> <score> \t <notes> \t <hexword>...   (our linked code)
  *
@@ -368,7 +369,14 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
         int32_t addend = 0;
         if (!strcmp(symbol, ".text")) value = address - at;
         else if (!strcmp(symbol, ".rodata")) value = base, known = have_base;
-        else known = resolve(symbol, &value);
+        else {
+            /* a name can mean another address inside one function: "S f/name" */
+            char local[256];
+            snprintf(local, sizeof local, "%s/%s", r->func, symbol);
+            struct sym *own = find_sym(local);
+            if (own) value = own->addr;
+            else known = resolve(symbol, &value);
+        }
         if (type == R_MIPS_HI16) {
             long low = paired_low(ob, i);
             if (low >= 0) addend = (field << 16) + (int16_t)(le32(ob->text + low) & 0xFFFF);
@@ -622,8 +630,8 @@ static void process(struct job *j, int worker) {
     for (size_t i = 0; i < NDEF; i++) argv[n++] = (char *)defines[i];
     argv[n++] = "-I";
     argv[n++] = (char *)incdir;
-    argv[n++] = "-O2";
-    if (j->nosched) argv[n++] = "-fno-schedule-insns";
+    argv[n++] = j->nosched & 2 ? "-O0" : "-O2";
+    if (j->nosched & 1) argv[n++] = "-fno-schedule-insns";
     argv[n++] = "-o";
     argv[n++] = s;
     argv[n] = NULL;
@@ -661,7 +669,9 @@ static void process(struct job *j, int worker) {
         return;
     }
 
-    char *aargv[] = {(char *)as, "-EL", "-mcpu=r5900", "-mabi=eabi", g, s, "-o", o, NULL};
+    /* built without optimisation, the original was assembled for debugging,
+     * which leaves delay slots empty */
+    char *aargv[] = {(char *)as, "-EL", "-mcpu=r5900", "-mabi=eabi", g, s, "-o", o, j->nosched & 2 ? "-g" : NULL, NULL};
     unsigned char *obj = NULL;
     struct object ob = {0};
     size_t osize = 0;

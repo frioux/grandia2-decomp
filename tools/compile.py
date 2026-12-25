@@ -35,6 +35,14 @@ AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 NOSCHED = re.compile(r"^#pragma nosched$", re.M)
 
 
+def optimisation(text, binary):
+    """The -O of a file. The battle modules were built without optimisation
+    (frame pointers, every variable in memory), but for a few functions that
+    say `#pragma O2`; `#pragma O0` says the same elsewhere."""
+    marker = re.search(r"^#pragma O([0-2])$", text, re.M)
+    return f"-O{marker.group(1) if marker else 0 if binary == 'modules' else 2}"
+
+
 def strings(addresses, binary):
     """#defines giving STR_XXXXXXXX the text at those addresses."""
     b = BY_NAME[binary]
@@ -107,7 +115,7 @@ def compile_c(source, out, skew=None, binary=None, flags=(), objcopy=True):
     Without `objcopy` the object is left as ee-as wrote it (same sections; for
     machines without the MIPS binutils)."""
     source = Path(source).resolve()
-    code = source.read_text()
+    code = code_c = source.read_text()
     marker = re.search(r"^/\* G: (\d+) \*/$", code, re.M)
     g = f"-G{marker.group(1) if marker else 0}"
     asm = Path(out).with_suffix(".s")
@@ -118,12 +126,15 @@ def compile_c(source, out, skew=None, binary=None, flags=(), objcopy=True):
         header.write_text(strings(used, binary or source.parent.name))
         include = ["-include", header]
     flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else [])]
-    subprocess.run([CC, "-O2", *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
+    subprocess.run([CC, optimisation(code, binary or source.parent.name), *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
     code = fixups(asm.read_text(errors="surrogateescape"))
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
-    subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
+    # built without optimisation, the original was assembled for debugging,
+    # which leaves delay slots empty
+    quiet = ["-g"] if optimisation(code_c, binary or source.parent.name) == "-O0" else []
+    subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, *quiet, asm, "-o", out], check=True)
     if not objcopy:
         return
     # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.

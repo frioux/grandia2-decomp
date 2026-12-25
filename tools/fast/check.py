@@ -16,12 +16,14 @@ judge of the tree. Runs on the build machine, or from anywhere else through ssh
 """
 
 import argparse
+import subprocess
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core  # noqa: E402
+import lines  # noqa: E402
 import remote  # noqa: E402
 
 
@@ -85,7 +87,16 @@ def main():
         for note in r.notes:
             print(f"  {note}")
         if args.diff and 0 < r.score < core.FAILED:
-            core.show_diff(r)
+            text = next(text for text, names, _ in jobs if r.name in names)
+            try:
+                marks = lines.lines_of(text, r.name, binary=args.binary, ours=r.ours)
+            except (subprocess.CalledProcessError, KeyError):
+                marks = []
+            core.show_diff(r, marks)
+            if marks:
+                source = text.split("\n")
+                for n in sorted(core.differing_lines(r, marks)):
+                    print(f"  line {n}: {source[n - 1].strip()}")
     if len(results) > 1 or args.repeat > 1:
         seconds = time.time() - start
         print(f"{matched}/{len(results)} match; {len(jobs)} compiles of {files} files "

@@ -184,6 +184,12 @@ class Engine:
         self.count = 0
         symbols = dict(binary.names)
         symbols.update((n, a) for n, (a, _) in binary.targets.items())
+        if binary.name == "modules":        # each module has its own libgcc
+            import modules
+            found = modules.index()
+            for name, group in found["functions"].items():
+                for symbol, address in found["libgcc"].get(str(group["module"]), {}).items():
+                    symbols[f"func_{name}/{symbol}"] = address
         self._write("".join(f"S {n} {a:x}\n" for n, a in symbols.items()).encode())
 
     def _write(self, data):
@@ -225,7 +231,8 @@ class Engine:
                 except SystemExit:
                     pass            # not a string: the compiler will say so
             data = text.encode()
-            nosched = int(bool(compile_py.NOSCHED.search(text)))
+            nosched = int(bool(compile_py.NOSCHED.search(text))) \
+                + 2 * (compile_py.optimisation(text, self.binary.name) == "-O0")
             out.append(f"J {job} {g} {nosched} {len(data)} {' '.join(names)}\n")
             self._write("".join(out).encode() + data)
             self.process.stdin.flush()
@@ -327,6 +334,18 @@ def source_of(binary_name, func):
     sys.exit(f"{func}: no parked/{binary_name}/{func}.c and no definition in src/{binary_name}/")
 
 
+def differing_lines(result, lines):
+    """The source lines behind the instructions that differ or are missing."""
+    ours, theirs = result.ours[:trim(result.ours)], result.theirs[:trim(result.theirs)]
+    matcher = difflib.SequenceMatcher(a=ours, b=theirs, autojunk=False)
+    found = set()
+    for tag, i1, i2, _, _ in matcher.get_opcodes():
+        if tag != "equal":
+            # something the disc has and we don't belongs beside its neighbours
+            found.update(lines[i] for i in range(i1, max(i2, i1 + 1)) if i < len(lines) and lines[i])
+    return found
+
+
 # --- showing a difference ----------------------------------------------------
 
 def disassemble(blobs, address):
@@ -353,7 +372,8 @@ def disassemble(blobs, address):
             for part in out.split("===")[1:]]
 
 
-def show_diff(result):
+def show_diff(result, lines=()):
+    """`lines`: the source line of each of our words (lines.py)."""
     ours = result.ours[:trim(result.ours)]
     theirs = result.theirs[:trim(result.theirs)]
     try:
@@ -362,7 +382,8 @@ def show_diff(result):
         a, b = [], []
     if len(a) != len(ours) or len(b) != len(theirs):
         a, b = [f"{w:08x}" for w in ours], [f"{w:08x}" for w in theirs]
-    print(f"  {'disc':44} compiled")
+    number = lambda j: f"{lines[j]:5} " if j < len(lines) and lines[j] else " " * 6 if lines else ""
+    print(f"  {'disc':44}{' line ' if lines else ' '}compiled")
     # align on everything but the operands
     key = [[w & (0xFC00003F if w >> 26 == 0 else 0xFC000000) for w in side] for side in (ours, theirs)]
     for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=key[0], b=key[1], autojunk=False).get_opcodes():
@@ -371,4 +392,4 @@ def show_diff(result):
             left = b[j] if j < j2 else ""
             right = a[i] if i < i2 else ""
             same = tag == "equal" and ours[i] == theirs[j]
-            print(f"{' ' if same else '|'} {left:44} {right}")
+            print(f"{' ' if same else '|'} {left:44} {number(i) if i < i2 else number(1 << 30)}{right}")

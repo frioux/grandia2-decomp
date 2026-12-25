@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import btl_modules  # noqa: E402
 from binaries import BY_NAME  # noqa: E402
-from match import Object, resolver, symbol_table  # noqa: E402
+from match import ALIASES, Object, resolver, symbol_table  # noqa: E402
 
 OUT = ROOT / "build/modules"
 ROM = OUT / "modules.rom"
@@ -243,6 +243,61 @@ def analyse():
     return modules, groups
 
 
+# --- the compiler's own routines ---------------------------------------------
+
+def find_libgcc(modules, groups):
+    """{module: {name the compiler calls it by: address}} for the double
+    routines that each module carries a copy of: found by their likeness to
+    BATTLE.BIN's, which have names."""
+    names = symbol_table("battle")
+    wanted = {alias: names[name] for alias, name in ALIASES.items() if name in names}
+    battle = (ROOT / "disc" / BY_NAME["battle"].path).read_bytes()
+    base = BY_NAME["battle"].vram
+    shapes = {}
+    for alias, address in wanted.items():
+        shapes[alias] = shape_of(battle, address - base)
+    by_number = {m.number: m for m in modules}
+    found = {}
+    for address, group in groups.items():
+        m = by_number[group["module"]]
+        mine = shape_of(struct.pack(f"<{len(m.words)}I", *m.words), address - m.base, group["size"])
+        for alias, theirs in shapes.items():
+            if len(theirs) >= len(mine) and theirs[:len(mine)] == mine and len(theirs) - len(mine) < 3:
+                for number, offset, _ in group["instances"]:
+                    found.setdefault(str(number), {})[alias] = by_number[number].base + offset
+    return found
+
+
+def shape_of(image, at, size=None):
+    """A function's instructions without addresses and call targets; up to its
+    `jr ra` when no size is given."""
+    out = []
+    while size is None or 4 * len(out) < size:
+        word, = struct.unpack_from("<I", image, at + 4 * len(out))
+        op = word >> 26
+        out.append(word & 0xFC000000 if op in (2, 3) else word & 0xFFFF0000
+                   if op in (0x0F, 0x23, 0x2B, 0x37, 0x3F, 9, 0x19) and (word >> 21) & 31 != 29 else word)
+        if size is None and word == 0x03E00008:
+            word, = struct.unpack_from("<I", image, at + 4 * len(out))
+            out.append(word)
+            break
+        if len(out) > 4000:
+            break
+    while out and not out[-1]:
+        out.pop()
+    return out
+
+
+def libgcc_names():
+    """{function: {jal's operand: routine}} for the functions of the modules."""
+    found = index()
+    out = {}
+    for name, group in found["functions"].items():
+        table = found["libgcc"].get(str(group["module"]), {})
+        out[f"func_{name}"] = {f"func_{a:08X}": alias for alias, a in table.items()}
+    return out
+
+
 # --- disassembly -------------------------------------------------------------
 
 def disassemble(m, groups, mine):
@@ -317,7 +372,8 @@ def split():
                 body = "".join(f"    .word .L{x:08X}\n" for x in entries)
                 tables.append(f"dlabel jtbl_{at:08X}\n{body}enddlabel jtbl_{at:08X}\n\n")
     (ASM / "data/jtbl.rodata.s").write_text("".join(tables))
-    index = {"modules": {m.number: [m.base, 4 * len(m.words)] for m in modules},
+    index = {"libgcc": find_libgcc(modules, groups),
+             "modules": {m.number: [m.base, 4 * len(m.words)] for m in modules},
              "functions": {f"{a:08X}": {k: g[k] for k in ("size", "instances", "tables", "module")}
                            for a, g in sorted(groups.items())}}
     INDEX.write_text(json.dumps(index))
@@ -379,14 +435,21 @@ def verify(disc, obj, name):
         rodata_at, disagree = o.rodata_base({at + 4 * i: w for i, w in enumerate(theirs)})
         if rodata_at is None or disagree:
             return ".rodata has no place"
-    words, unknown = o.relocate(lambda _: address - at, rodata_at, resolver({}, disc.names))
+    # the compiler's routines are each module's own copy
+    local = dict(disc.index["libgcc"].get(str(group["module"]), {}))
+    value_of = resolver(local, disc.names)
+    words, unknown = o.relocate(lambda _: address - at, rodata_at,
+                                lambda symbol: local.get(symbol, value_of(symbol)))
     ours = words[at // 4:(at + ours_size) // 4]
     ours, rest = ours[:size // 4], ours[size // 4:]
     if unknown or any(rest) or ours != theirs:
         return "the code differs"
     # relocated where the module's table says, and nowhere else
+    # (fixed addresses, below the modules, are the same wherever one is loaded:
+    # a linker leaves no relocation for them)
     relocated = {(offset - at, RELOC_NAMES.get(kind, 0)): symbol
-                 for offset, kind, symbol in o.relocs[".text"] if at <= offset < at + size}
+                 for offset, kind, symbol in o.relocs[".text"] if at <= offset < at + size
+                 and not ((value_of(symbol) or BASE) < BASE and symbol not in local)}
     m, first, refs = group["instances"][0]
     base = disc.index["modules"][str(m)][0]
     positions = [k for k in range(0, size, 4) if (k, R_26) in relocated or (k, R_HI16) in relocated

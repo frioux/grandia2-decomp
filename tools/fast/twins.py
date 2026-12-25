@@ -229,7 +229,9 @@ def main():
 
         def translated(donor, func, refs):
             donor_name, donor_func, path, theirs = donor
-            return translate(only(path.read_text(), donor_func), dict(zip(theirs, refs)), binaries[donor_name],
+            # the modules are built without optimisation, the rest with it
+            marker = "#pragma O2\n" if name == "modules" and donor_name != name else ""
+            return marker + translate(only(path.read_text(), donor_func), dict(zip(theirs, refs)), binaries[donor_name],
                              donor_func, func)
 
         for func in sorted(set(binary.targets) - matched[name]):

@@ -104,5 +104,20 @@ others.
 - `make progress` counts the different functions, and every copy, in a row of
   its own that is not part of the seven files' totals.
 
+## How they were built: `-O0 -g`
+
+Nearly all of the modules' own code was compiled without optimisation and
+assembled for debugging (frame pointer in `$fp`, every variable on the stack,
+empty delay slots). Files under `src/modules/` are built that way
+(`compile.optimisation`); the compiler's libgcc routines that each module
+carries, and a few others, were not, and their files say `#pragma O2`.
+
+Such code is close to a transcription of its source, which
+`tools/fast/o0.py modules` uses: it runs the instructions symbolically, reads
+each statement's expression off the registers where it ends (a store, a call, a
+branch) and the `if`, `while`, `switch` and `&&`/`||` off the branches' shapes,
+then compiles and scores the result. Its first run matched 289 of the 1616
+functions in 11 s.
+
 A module's function can't have data of its own (`.data`, `.sdata`, `.bss`),
 like any other C file here; strings are declared `extern`.
