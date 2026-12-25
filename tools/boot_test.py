@@ -20,6 +20,18 @@ down left right l1 r1):
     expect NAME [SECONDS]    wait until the screen looks like reference NAME
     differs NAME             fail if the screen still looks like shot NAME
     until KEY NAME [SECONDS] press KEY every 1.5 s until reference NAME shows
+    peek ADDRESS BYTES       print emulated memory (hex), also to peek.txt
+    poke ADDRESS HEX         write emulated memory
+    awaitmem ADDRESS HEX [SECONDS]
+                             wait until the memory at ADDRESS reads HEX
+    mark NAME                record NAME and how much audio there is so far
+    audio SECONDS            wait until that much more has been played (game
+                             time, which runs ahead of the clock here)
+                             (both need --audio)
+
+With --audio, everything the game plays is written to DIR/out/NAME/audio.raw
+(32-bit float stereo, 48000 Hz), through a private ALSA configuration: no sound
+server is involved and nothing is heard.
 
 References are screenshots of the original disc, DIR/refs/NAME.png: take them
 with `shot` steps and copy the good ones there. The title screen shows for
@@ -50,6 +62,7 @@ KEYS = {  # button: (RetroArch bind name, key name there, X keysym)
     "l1": ("l", "q", ord("q")), "r1": ("r", "w", ord("w")),
 }
 SHOT_KEY = 0xFFC5  # F8
+AUDIO_RATE = 48000
 GRID = 32, 24
 # mean difference of grid cells (0-255) under which two screens are the same
 SAME = 12.0
@@ -154,12 +167,49 @@ class Session:
             ["env", f"LD_LIBRARY_PATH={args.dir / 'lib'}", str(args.retroarch / "retroarch"),
              "--verbose", "--config", str(out / "retroarch.cfg"),
              "-L", str(args.retroarch / "cores/pcsx2_libretro.so"), str(args.image)],
-            stdout=open(out / "retroarch.log", "w"), stderr=subprocess.STDOUT)
+            stdout=open(out / "retroarch.log", "w"), stderr=subprocess.STDOUT,
+            env=dict(os.environ, **({"ALSA_CONFIG_PATH": str(out / "asound.conf")} if args.audio else {})))
         self.start = time.monotonic()
         self.taken = 0
 
     def say(self, text):
         print(f"[{time.monotonic() - self.start:6.1f}s] {text}", flush=True)
+
+    def mappings(self, address, count):
+        """Where the emulated memory [address, address + count) is in the
+        emulator's address space, as (address there, bytes) pieces. PCSX2
+        keeps EE RAM at the start of a shared memory object, which it maps in
+        pieces; the emulator is our child, so /proc lets us read it."""
+        maps = []
+        for line in open(f"/proc/{self.emulator.pid}/maps"):
+            fields = line.split()
+            if len(fields) > 5 and fields[5].startswith("/dev/shm/pcsx2") and fields[1][0] == "r":
+                first, last = (int(x, 16) for x in fields[0].split("-"))
+                maps.append((int(fields[2], 16), int(fields[2], 16) + last - first, first))
+        while count:
+            for start, end, at in maps:
+                if start <= address < end:
+                    n = min(count, end - address)
+                    yield at + address - start, n
+                    address, count = address + n, count - n
+                    break
+            else:
+                raise Failed(f"emulated memory {address:x} is not mapped (yet)")
+
+    def read_memory(self, address, count):
+        with open(f"/proc/{self.emulator.pid}/mem", "rb", buffering=0) as mem:
+            out = b""
+            for at, n in self.mappings(address, count):
+                mem.seek(at)
+                out += mem.read(n)
+        return out
+
+    def write_memory(self, address, data):
+        with open(f"/proc/{self.emulator.pid}/mem", "r+b", buffering=0) as mem:
+            for at, n in self.mappings(address, len(data)):
+                mem.seek(at)
+                mem.write(data[:n])
+                data = data[n:]
 
     def capture(self):
         """A screenshot of the running game."""
@@ -236,6 +286,43 @@ class Session:
                     time.sleep(float(rest[2]) if len(rest) > 2 else 1.0)
                 self.keys.tap(KEYS[rest[0]][2])
             self.say(f"pressed {' '.join(rest)}")
+        elif word == "peek":
+            data = self.read_memory(int(rest[0], 16), int(rest[1], 0))
+            self.say(f"peek {rest[0]}: {data.hex()}")
+            with open(self.out / "peek.txt", "a") as log:
+                log.write(f"{rest[0]} {data.hex()}\n")
+        elif word == "poke":
+            data = bytes.fromhex(rest[1])
+            self.write_memory(int(rest[0], 16), data)
+            self.say(f"poke {rest[0]} {rest[1]}")
+        elif word == "awaitmem":
+            want = bytes.fromhex(rest[1])
+            limit = time.monotonic() + (float(rest[2]) if len(rest) > 2 else 60)
+            while True:
+                try:
+                    data = self.read_memory(int(rest[0], 16), len(want))
+                except Failed:
+                    data = None  # not loaded yet
+                if data == want:
+                    break
+                if time.monotonic() > limit:
+                    raise Failed(f"memory at {rest[0]} did not become {rest[1]} "
+                                 f"(it is {data.hex() if data is not None else 'unreadable'})")
+                time.sleep(0.05)
+            self.say(f"memory at {rest[0]} is {rest[1]}")
+        elif word == "audio":
+            raw = self.out / "audio.raw"
+            want = raw.stat().st_size + int(float(rest[0]) * AUDIO_RATE) * 8
+            limit = time.monotonic() + 30 + float(rest[0]) * 3
+            while raw.stat().st_size < want:
+                if time.monotonic() > limit or self.emulator.poll() is not None:
+                    raise Failed("the emulator stopped producing sound")
+                time.sleep(0.02)
+        elif word == "mark":
+            size = (self.out / "audio.raw").stat().st_size
+            with open(self.out / "marks.txt", "a") as log:
+                log.write(f"{rest[0]} {size // 8}\n")
+            self.say(f"mark {rest[0]} at audio sample {size // 8}")
         elif word == "wait":
             time.sleep(float(rest[0]))
         elif word == "shot":
@@ -321,6 +408,12 @@ def prepare(args, out):
         "input_screenshot": "f8", "pause_nonactive": "false", "menu_driver": "rgui",
         "history_list_enable": "false",
     }
+    if args.audio:
+        config.update({"audio_driver": "alsa", "audio_out_rate": str(AUDIO_RATE), "audio_rate_control": "false",
+                       "audio_latency": "64", "audio_sync": "true", "audio_volume": "0.0"})
+        (out / "asound.conf").write_text(
+            "pcm.!default {\n  type file\n  slave.pcm { type null }\n"
+            f'  file "{out / "audio.raw"}"\n  format "raw"\n}}\n')
     for bind, name, _ in KEYS.values():
         config[f"input_player1_{bind}"] = name
     (out / "retroarch.cfg").write_text("".join(f'{k} = "{v}"\n' for k, v in config.items()))
@@ -335,6 +428,7 @@ def main():
     p.add_argument("--dir", type=Path, default=Path.home() / "grandia2/work/isotest")
     p.add_argument("--retroarch", type=Path, default=Path.home() / "retroarch")
     p.add_argument("--timeout", type=float, default=300, help="seconds for the whole run")
+    p.add_argument("--audio", action="store_true", help="record what is played (see above)")
     p.add_argument("--inner", action="store_true", help=argparse.SUPPRESS)
     args = p.parse_args()
     args.image = args.image.resolve()

@@ -152,6 +152,25 @@ mod: check
 
 .PHONY: mod
 
+# The voice mod (docs/voice-mod.md), outside the container:
+# tools/remote.sh --host make voice-test
+voice-test:
+	python3 -B tools/mod_voice_test.py
+
+# VOICE.PAK from the generated clips (PACKFLAGS: tools/voice/pack_build.py
+# --help), and a disc image that plays it
+VOICE_OUT ?= $(HOME)/grandia2/voice/pack
+PACKFLAGS ?=
+
+voice-pack:
+	python3 -B tools/voice/pack_build.py --out "$(VOICE_OUT)" $(PACKFLAGS)
+
+voice-iso: voice-pack
+	tools/docker.sh make -j16 mod MOD=MOD_VOICE
+	$(MAKE) iso BUILDDIR=build/mod ISO_OUT=iso/grandia2-voice.iso ISOFLAGS="VOICE.PAK=$(VOICE_OUT)/VOICE.PAK"
+
+.PHONY: voice-test voice-pack voice-iso
+
 # outside the container: tools/remote.sh --host make mod-test
 mod-test:
 	tools/mod_test.sh MOD_VOICE_HOOK

@@ -1,3 +1,4 @@
+/* needs: MOD_VOICE_HOOK */
 #include "common.h"
 
 /*

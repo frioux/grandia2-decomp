@@ -9,7 +9,10 @@ Writes <out_dir>/manifest.jsonl (one record per text box page, file order),
 <out_dir>/faces/*.png. Formats are described in SCRIPT_FORMAT.md.
 
 Record fields: id, kind, map, entry, offset, text, raw, speaker_hint, choices,
-has_variable, voice_stream (STZ stream number) and, for voiced pages, voice
+has_variable, voice_stream (STZ stream number), span and msg_ids (map boxes:
+where the game starts laying the page out, first and last possible offset from
+the map's message data, and the ids of the messages that reach it) and, for
+voiced pages, voice
 {sound_id, start, end} in seconds. "reached": false marks boxes that no script
 event leads to. kind is dialogue, choice, tutorial, battle_line, move_call,
 magic_call or enemy_move.
@@ -307,8 +310,9 @@ def symbol(code):
 
 
 class Page:
-    def __init__(self, window):
+    def __init__(self, window, begin):
         self.window = window
+        self.begin = begin         # where the game may start laying it out
         self.offset = None
         self.lines = [""]
         self.raw = ""
@@ -326,12 +330,13 @@ class Page:
         return any(line.strip() for line in self.lines)
 
 
-def split_pages(window, tokens, voice):
-    """Split a message into the boxes the player sees."""
+def split_pages(window, tokens, voice, start):
+    """Split a message into the boxes the player sees. `start` is the offset of
+    the box command."""
     faces, order = {}, []          # slot -> face id; slots by recency
     has_wait = any(k == "x" and is_stream_wait(v) for _, k, v in tokens)
     linked = has_wait or voice.fresh
-    pages, page = [], Page(window)
+    pages, page = [], Page(window, start)
 
     def begin_text():
         if not page.visible():
@@ -339,11 +344,11 @@ def split_pages(window, tokens, voice):
             if linked and voice.playing is not None:
                 page.sound, page.start_tick = voice.playing, voice.tick
 
-    def flush(next_window):
+    def flush(next_window, begin):
         nonlocal page
         if page.visible():
             pages.append(page)
-        page = Page(next_window)
+        page = Page(next_window, begin)
 
     for offset, kind, value in tokens:
         if kind == "c":
@@ -358,10 +363,12 @@ def split_pages(window, tokens, voice):
         c = value[0]
         if c in (0x1A, 0x1B):
             page.raw += symbol(value)
-            flush(page.window)
+            flush(page.window, offset + len(value))
             continue
         if c == 0x17:
-            flush(value[1])
+            # the game starts the next box after this command, or, for an
+            # event box, at the command itself
+            flush(value[1], offset)
         page.raw += symbol(value)
         if c == 0x1F:
             page.lines.append("")
@@ -387,7 +394,7 @@ def split_pages(window, tokens, voice):
             voice = voice._replace(tick=tick)
             if page.sound is not None:
                 page.end_tick = tick
-    flush(window)
+    flush(window, 0)
     return pages
 
 
@@ -707,7 +714,7 @@ def extract(disc, out):
                 continue
             objects = [o for e in sorted(events) for o in npcs.get(e, [])]
             number = 0
-            for page in split_pages(window, tokens, voice):
+            for page in split_pages(window, tokens, voice, start):
                 if page.window == 0x80:
                     skipped["area title banners"] += 1
                     continue
@@ -736,6 +743,11 @@ def extract(disc, out):
                     "choices": [clean(x) for x in page.lines if x.strip()]
                     if choice else None,
                     "has_variable": page.variable, "voice_stream": None,
+                    # offsets from the map's message data (script section
+                    # past its event table), as the running game has them
+                    "span": [page.begin - script.base,
+                             page.offset - script.base],
+                    "msg_ids": sorted(events),
                 }
                 if page.sound in streams:
                     entry["voice_stream"] = streams[page.sound]

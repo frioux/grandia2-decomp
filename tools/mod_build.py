@@ -9,6 +9,9 @@ lives up to the next load address; the overlay file grows to reach there. All
 original code and data keep their addresses, so this does not depend on the
 disassembly being relocatable (docs/binaries.md).
 
+A file with a line `/* needs: MOD_NAME */` is left out unless that name is
+given (its hooks too).
+
 A comment `/* hook: Original = replacement */` points every `jal Original` in
 the overlay's original code at `replacement`, which may call Original itself.
 
@@ -30,6 +33,7 @@ from shift_test import BSS_END, data_start
 
 ROOT = Path(__file__).resolve().parent.parent
 HOOK = re.compile(r"/\* hook: (\w+) = (\w+) \*/")
+NEEDS = re.compile(r"/\* needs: (MOD_\w+) \*/")
 
 
 def symbols(elf):
@@ -55,7 +59,7 @@ def build(name, sources, defines, out):
     elf = ROOT / f"build/{name}.elf"
     script = out / f"{name}.ld"
     script.write_text(f"SECTIONS {{ .mod {base:#x} : {{ *(.text*) *(.data*) *(.rodata*) *(.sdata*) "
-                      f"*(.sbss*) *(.bss*) *(COMMON) }} /DISCARD/ : {{ *(.reginfo) *(.mdebug*) "
+                      f"*(.sbss*) *(.scommon) *(.bss*) *(COMMON) }} /DISCARD/ : {{ *(.reginfo) *(.mdebug*) "
                       f"*(.pdr) *(.comment) *(.gnu.attributes) *(.MIPS.abiflags) }} }}\n")
     # names resolve to what the built overlay defines, else by their address
     subprocess.run([sys.executable, ROOT / "tools/c_syms.py", out / f"{name}.syms.ld", out / "obj"], check=True)
@@ -99,7 +103,10 @@ def main():
     for directory in sorted((ROOT / "src/mod").iterdir()):
         if directory.name not in BSS_END:
             sys.exit(f"{directory}: not an overlay")
-        build(directory.name, sorted(directory.glob("*.c")), defines, out)
+        sources = [s for s in sorted(directory.glob("*.c"))
+                   if all(name in defines for name in NEEDS.findall(s.read_text()))]
+        if sources:
+            build(directory.name, sources, defines, out)
 
 
 if __name__ == "__main__":
