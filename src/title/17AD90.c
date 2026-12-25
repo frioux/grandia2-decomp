@@ -1,0 +1,14 @@
+#include "common.h"
+
+extern s32 D_00187C28;
+extern s32 D_0018BA80;
+
+void func_0017AD90(void) {
+    s32 new_var;
+    new_var = D_0018BA80;
+    if (D_00187C28 != 0) {
+        (*((s32 (**)(s32, s32, s32)) 0x10199C))(new_var, 0, 0x564);
+        return;
+    }
+    (*((s32 (**)()) 0x10199C))(new_var, 0, 0x258);
+}
