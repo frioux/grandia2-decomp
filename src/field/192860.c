@@ -1,5 +1,3 @@
-/* PARKED at score 20 of 636 bytes: the constants 12 and 0x100 sit in a0/a1
- * the other way round before the name width test. */
 #include "common.h"
 #include "field_msg.h"
 
@@ -29,6 +27,7 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
     char name[0x20];
     TextRender render;
     s32 length;
+    s32 width = 0x100; /* one variable for both arms; matters for registers */
 
     if (gPortraits[index].face == face && gPortraits[index].side == side && gPortraits[index].state == 1) {
         return;
@@ -51,11 +50,11 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
             }
             render.height = 0x18;
             if (gPortraits[index].nameLength < 8) {
-                render.width = 0x100;
+                render.width = width;
                 render.x = (0x60 - gPortraits[index].nameLength * 12) >> 1;
             } else {
                 render.x = 0;
-                render.width = 0x100;
+                render.width = width;
             }
             D_00237292 |= 2;
             render.unk18 = 0x100;
