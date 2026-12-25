@@ -3,51 +3,107 @@
   {
    "name": "SLUS_201.94",
    "functions": 2349,
-   "matched_functions": 899,
+   "matched_functions": 909,
    "code": 370896,
-   "matched_code": 16452
+   "matched_code": 17576,
+   "game": {
+    "functions": 2219,
+    "matched_functions": 909,
+    "code": 368816,
+    "matched_code": 17576
+   },
+   "libraries": {
+    "libkernl": {
+     "functions": 130,
+     "matched_functions": 0,
+     "code": 2080,
+     "matched_code": 0
+    }
+   }
   },
   {
    "name": "FIELD.BIN",
    "functions": 3470,
-   "matched_functions": 865,
+   "matched_functions": 881,
    "code": 772700,
-   "matched_code": 28768
+   "matched_code": 31448,
+   "game": {
+    "functions": 3470,
+    "matched_functions": 881,
+    "code": 772700,
+    "matched_code": 31448
+   },
+   "libraries": {}
   },
   {
    "name": "BATTLE.BIN",
    "functions": 677,
    "matched_functions": 61,
    "code": 364152,
-   "matched_code": 2564
+   "matched_code": 2564,
+   "game": {
+    "functions": 677,
+    "matched_functions": 61,
+    "code": 364152,
+    "matched_code": 2564
+   },
+   "libraries": {}
   },
   {
    "name": "GR2TITLE.BIN",
    "functions": 289,
    "matched_functions": 69,
    "code": 63436,
-   "matched_code": 2652
+   "matched_code": 2652,
+   "game": {
+    "functions": 289,
+    "matched_functions": 69,
+    "code": 63436,
+    "matched_code": 2652
+   },
+   "libraries": {}
   },
   {
    "name": "GR2MOVIE.BIN",
    "functions": 48,
    "matched_functions": 2,
    "code": 12764,
-   "matched_code": 28
+   "matched_code": 28,
+   "game": {
+    "functions": 48,
+    "matched_functions": 2,
+    "code": 12764,
+    "matched_code": 28
+   },
+   "libraries": {}
   },
   {
    "name": "ENDING.BIN",
    "functions": 183,
    "matched_functions": 34,
    "code": 30836,
-   "matched_code": 996
+   "matched_code": 996,
+   "game": {
+    "functions": 183,
+    "matched_functions": 34,
+    "code": 30836,
+    "matched_code": 996
+   },
+   "libraries": {}
   },
   {
    "name": "COPYLOGO.BIN",
    "functions": 13,
    "matched_functions": 1,
    "code": 2140,
-   "matched_code": 8
+   "matched_code": 8,
+   "game": {
+    "functions": 13,
+    "matched_functions": 1,
+    "code": 2140,
+    "matched_code": 8
+   },
+   "libraries": {}
   }
  ],
  "milestones": [
