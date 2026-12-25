@@ -571,7 +571,6 @@ segments:
       - [0x02A1A0, asm, 27A1A0]
       - [0x02A5C8, c, 27A5C8]
       - [0x02A6A0, c, 27A6A0]
-      - [0x02A6E0, asm, 27A6E0]
       - [0x02A7D8, c, 27A7D8]
       - [0x02A8B0, c, 27A8B0]
       - [0x02A960, c, 27A960]

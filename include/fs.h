@@ -47,7 +47,11 @@ typedef struct {
     u32 discType;
     u8 pad24[4];
     u32 unk28;
-    u8 pad2C[0x54];
+    u8 pad2C[0x14];
+    struct {
+        u8 state;
+        u8 pad1[7];
+    } sound[8]; /* the sound driver's streams and banks */
     IopFile files[4];
 } IopStatus;
 
