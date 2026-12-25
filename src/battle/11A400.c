@@ -26,7 +26,7 @@ extern u32 D_00108040;
 extern Unit0011A400 D_00161B18[];
 extern void func_0011A2C8(Unit0011A400 *, s32);
 extern void func_0011A370(Unit0011A400 *);
-extern void func_00142E80(void);
+extern void MessageClose(void);
 
 void func_0011A400(s32 unit) {
     s32 i;
@@ -46,7 +46,7 @@ void func_0011A400(s32 unit) {
         D_00161B18[unit].unk13C = D_00161B18[unit].unk138;
         D_00161B18[unit].unk144 = D_00161B18[unit].unk140;
     }
-    func_00142E80();
+    MessageClose();
     if (D_00165C48 >= 0) {
         func_0011A370(&D_00161B18[D_00165C48]);
         D_00165C48 = -1;

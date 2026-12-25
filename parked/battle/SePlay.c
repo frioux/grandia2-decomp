@@ -13,6 +13,7 @@ s32 SePlay(s32 sound, f32 *position) {
     SdPlayAtRequest at;
     SdVolumeRequest volume;
     s32 i;
+    s32 (*play)(void *);
 
     if (D_0016CB44 >= 0x10) {
         return -1;
@@ -29,19 +30,21 @@ s32 SePlay(s32 sound, f32 *position) {
     if (position == 0) {
         request.sound = sound;
         request.handle = D_0016CB38;
+        request.unk10 = 0;
         request.unk8 = 0;
         request.unkC = 0;
-        request.unk10 = 0;
-        if (mSdPlay(&request) != 0) {
+        play = mSdPlay;
+        if (play(&request) != 0) {
             mSdStop(D_0016CB38);
         }
     } else {
         at.sound = sound;
         at.handle = D_0016CB38;
+        play = mSdPlayAt;
         at.position[0] = position[0];
         at.position[1] = position[1];
         at.position[2] = position[2];
-        if (mSdPlayAt(&at) != 0) {
+        if (play(&at) != 0) {
             mSdStop(D_0016CB38);
         }
     }

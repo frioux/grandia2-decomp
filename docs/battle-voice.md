@@ -93,7 +93,7 @@ it: 1 `BIN.AFS`, 2 `SYS.AFS`, 3 `MAGIC.AFS`, 4 `PARTY.AFS`, 5 `ENEMY.AFS`,
 6 `BOSS.AFS`, 7 `FIELDDAT.AFS`, 8 `FIELDTEX.AFS`, 9 `MODEL.AFS`.
 
 `BTL/BIN.AFS` holds 166 entries (some empty) that are relocatable MIPS ELF
-modules (with `.iopmod`-style headers, no symbols). They are the programs.
+modules ([battle-modules.md](battle-modules.md); with `.iopmod`-style headers, no symbols). They are the programs.
 `ModuleEntry(data)` (into `func_0015FAC8`) relocates one and returns its
 entry point. They reach the game through the tables above and the main
 executable's, so no call to them shows in the seven code files.
@@ -162,6 +162,115 @@ started by whatever issues the commands, not called directly.
 
 The many direct calls of `SePlay` mostly pass small constant numbers,
 which are menu and battle effects rather than voices (likely).
+
+## Text on screen
+
+Read from the code and the structure of the data files; not yet confirmed in a
+running game. "Likely" marks an inference.
+
+### The name and message box
+
+Every short message of a battle goes through one box:
+
+| Function | What it does |
+| --- | --- |
+| `MessageShow(text, length, frames)` (0x142D68) | shows `length` bytes of `text`; `frames` 0 means until closed. Replaces what is showing. |
+| `MessageClose()` (0x142E80) | starts closing it |
+| `MessageUpdate()` (0x142EA0) | once a frame: counts `frames` down, opens (8 frames after 4 of delay), closes, frees |
+| `MessageDraw()` (0x143188) | draws it |
+
+`gMessage` (0x170400) points to the box's record while one exists: state at
++0 (0x00-0x01 waiting, 0x10-0x12 opening and open, 0x20-0x21 closing), length
+at +8, frames left at +0x10, a copy of the text from +0x28. It is 0 once the
+box is gone, so **shown** is a call of `MessageShow` and **gone** is `gMessage`
+becoming 0 (or another `MessageShow`).
+
+`BATTLE.BIN` calls `MessageShow` directly; the loaded modules call it through
+the export slot **0x1081F4** (`MessageClose`: 0x1081F8). A hook has to cover
+both: the `jal` sites and the value `ExportTableInit` puts in the slot.
+
+Text is one byte a character; a pair whose second byte is 0xF0 or more is one
+two-byte character.
+
+### Who calls it, and how to identify the text
+
+| Caller | `text` points to | Length, frames | Identifies as |
+| --- | --- | --- | --- |
+| `func_00155660` (party special move or spell, command 0xA0), `func_001564E8` (export; the module's own moves), character modules | `gPartyMoves + move * 0x6C + 2` | 18, 180 | `move = (text - gPartyMoves - 2) / 0x6C`; `move` is also at object+0x78 |
+| `func_00158A78` (export and `0x158D30`; enemy moves) | `*(object + 0x120) + 0xDC + *(object + 0x74) * 0x3C`, in the enemy's own data | 18, 180 | the enemy (object) and its move index at object+0x74. A record with a non-zero byte at +0x1F shows no box. |
+| `func_00153228`, `func_00154CE8` (commands 0x87, 0xA3) | `gItems + index * 0x50`; `index` at object+0x78 | 18, 180 | likely item use |
+| effect modules (`BIN.AFS` 139-164) | a pointer their caller passes | 18, 180 | by the pointer |
+| `func_001504E0` (retreat, command 0x88) | `0x16B9F0 + (c - 1) * 40`, `c` = character number 1-7 | 40, 180 | **the retreat lines**: one per character, fixed width 40, in `BATTLE.BIN` |
+| `func_00146F30` | 0x16AB08 or 0x16AB1C | 20, 180 | notices at the start of a battle (likely) |
+| `func_00148470` | 0x16ABA0, 0x16ABC8, 0x16ABF0 | 40, 0 | messages of the battle's end (likely); closed by `MessageClose` |
+
+`gPartyMoves` (0x161AF0) is entry 7 of `BTL/SYS.AFS`: 128 records of 0x6C
+bytes, +1 the character number, +2 the name (18 bytes, padded on the left).
+The same record gives cost (+0x14), charge and recovery on the time gauge
+(+0x1E, +0x20, +0x22) and the effect number (+0x24). `gItems` (0x161AF8) is
+entry 6. Both are loaded once by `BattleLoad`.
+
+The retreat: `func_001504E0` shows the line of the character who calls it
+(for 180 frames), and next streams the sound whose number is in the table at
+0x16B978, one word a character (`VoicePlayStream`); it waits for the stream to
+end, plays the stored sound (`VoicePlayStored`) and closes the box later in
+the run. So the retreat lines may already have recorded voice; check by ear
+before adding any.
+
+A special move is announced when its charge on the time gauge is complete:
+`func_00155660` shows the name, then runs `func_00156010` (the spoken line,
+below) and loads the effect.
+
+### Tutorial pages
+
+`TutorialLoad` (0x14CD00) runs when `gSpecialBattle` (0x165674) is above 100:
+it reads entry 15 of `BTL/SYS.AFS` (a pack) and keeps sub-entry
+`gSpecialBattle - 101`, the script. Sub-entries 0 to 4 are the five scripts;
+5 and 6 are textures of the box. `gTutorial` (0x170900) points to the state
+(0xE8 bytes; 0 when there is no tutorial).
+
+| Function | What it does |
+| --- | --- |
+| `TutorialStart` (0x14D3B8) | sets the box up (called from `func_00146F30`) |
+| `TutorialStep` (0x14D5B0) | runs the script until it has to wait |
+| `TutorialUpdate` (0x14DBD8) | once a frame: opens and closes the window, calls `TutorialStep` |
+| `TutorialCondition(n)` (0x14D4B0) | what the script waits for (menu states of the battle) |
+
+State: +0x0 pages begun, +0xC pixel position on the line, +0x10 line, +0x14
+**the read pointer into the script**, +0x18 the script, +0x30 waiting for a
+button (0 no, 1 or 2 yes), +0x34 frames to wait.
+
+The script is a stream of characters and commands. A byte below 0x20 is a
+command; it and its arguments are 16-bit, little-endian. Anything else is a
+character (two bytes if the second is 0xF0 or more). The five scripts parse to
+their ends with these sizes (argument bytes after the command word):
+
+| Command | Arguments | Meaning |
+| --- | --- | --- |
+| 0x00 0x00 | 0 | end of the script: fade out |
+| 0x02 | 0 | clear the box: a new page |
+| 0x16, sub 0 | 2 | set +0x1C |
+| 0x16, sub 1 | 2 | wait until `TutorialCondition(arg)` |
+| 0x16, sub 2 | 2 | window mode (+8) |
+| 0x16, sub 3 | 10 | move or resize the window |
+| 0x16, sub 4 | 6 | pointer or highlight |
+| 0x16, sub 5 | 2 | set 0x165B30 |
+| 0x16, sub 6 | 2 | pause for `arg - 1` frames |
+| 0x17 | 4 | box position (x, y) |
+| 0x1A | 0 | wait for the button, then clear the box |
+| 0x1B | 0 | wait for the button, keep the text |
+| 0x1F | 0 | new line |
+
+So the sub-command word follows the 0x16 word, and its arguments follow that.
+Between 7 and 37 button waits per script.
+
+**Identifying a page:** (script = `gSpecialBattle - 101`, offset of the page's
+first character from +0x18). **Hook:** `TutorialStep`; after it returns, a page
+is complete when +0x30 has become non-zero or it stopped at a `0x16` pause or
+condition, and it is gone when a `0x02` or `0x1A` resets the line (+0xC and
++0x10 back to 0 with +0x14 moved on) or `gTutorial` becomes 0. The first
+character of each page reaches `func_00117270(character, line, x)` with line and
+x both 0, which also marks the start.
 
 ## Hooks
 
