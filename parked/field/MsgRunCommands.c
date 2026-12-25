@@ -307,6 +307,7 @@ void MsgRunCommands(void) {
     Member record;
     SdStatus stream;
     s32 thread;
+    MsgCamera *camera = &D_00236DC8;
     s32 i;
     thread = (*((s32 (**)(void)) 0x101828))();
     D_00236DFD = 1;
@@ -391,8 +392,11 @@ void MsgRunCommands(void) {
             case 0x06: {
                 s32 found;
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                b[0] = *(D_00236E24++);
-                found = func_001D5278(w[0], b[0]);
+                {
+                    u8 c = *(D_00236E24++);
+                    b[0] = c;
+                    found = func_001D5278(w[0], c);
+                }
                 if (found != 0) {
                     func_001D5100(found, b[0]);
                 }
@@ -470,32 +474,32 @@ void MsgRunCommands(void) {
                 b[0] = *(D_00236E24++);
                 if (b[0] < 2) {
                 f32 s;
-                D_00236DC8.amount = ((D_00236DC8.amount - D_00236DC8.blend) * (D_00236DC8.time * 0.0625f)) + D_00236DC8.blend;
-                s = ((*((f32 (**)(s32)) 0x100598))(D_00236DC8.time << 11) + 1.0f) * 0.5f;
-                D_00236DC8.from[0] = ((D_00236DC8.to[0] - D_00236DC8.from[0]) * s) + D_00236DC8.from[0];
-                D_00236DC8.from[1] = ((D_00236DC8.to[1] - D_00236DC8.from[1]) * s) + D_00236DC8.from[1];
-                D_00236DC8.from[2] = ((D_00236DC8.to[2] - D_00236DC8.from[2]) * s) + D_00236DC8.from[2];
-                D_00236DC8.from[3] = ((D_00236DC8.to[3] - D_00236DC8.from[3]) * s) + D_00236DC8.from[3];
+                camera->amount = ((camera->amount - camera->blend) * (camera->time * 0.0625f)) + camera->blend;
+                s = ((*((f32 (**)(s32)) 0x100598))(camera->time << 11) + 1.0f) * 0.5f;
+                camera->from[0] = ((camera->to[0] - camera->from[0]) * s) + camera->from[0];
+                camera->from[1] = ((camera->to[1] - camera->from[1]) * s) + camera->from[1];
+                camera->from[2] = ((camera->to[2] - camera->from[2]) * s) + camera->from[2];
+                camera->from[3] = ((camera->to[3] - camera->from[3]) * s) + camera->from[3];
             }
                 if (b[0] == 0) {
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                 D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
                 D_00236E24 = MsgReadU16(D_00236E24, &w[2]);
                 D_00236E24 = MsgReadU16(D_00236E24, &w[3]);
-                D_00236DC8.mode = 2;
-                D_00236DC8.time = 16;
-                D_00236DC8.blend = 1.0f;
-                D_00236DC8.to[0] = w[0];
-                D_00236DC8.to[1] = w[1];
-                D_00236DC8.to[2] = w[2];
-                D_00236DC8.to[3] = w[3];
+                camera->mode = 2;
+                camera->time = 16;
+                camera->blend = 1.0f;
+                camera->to[0] = w[0];
+                camera->to[1] = w[1];
+                camera->to[2] = w[2];
+                camera->to[3] = w[3];
             } else
                 if (b[0] == 1) {
-                D_00236DC8.mode = b[0];
-                D_00236DC8.time = 16;
-                D_00236DC8.to[3] = 600.0f;
-                D_00236DC8.blend = 0;
-                D_00236DC8.to[2] = 600.0f;
+                camera->mode = b[0];
+                camera->time = 16;
+                camera->to[3] = 600.0f;
+                camera->blend = 0;
+                camera->to[2] = 600.0f;
             } else
                 if (b[0] == 2) {
                 b[1] = *(D_00236E24++);
@@ -675,7 +679,7 @@ void MsgRunCommands(void) {
                 case 2:
                     (*((s32 (**)(s32, SdStatus *)) 0x10222C))(D_00236D28[b[0]].handle, &status);
                     if (status.state == 1) {
-                    D_00236E8F = status.state;
+                    D_00236E8F = 1;
                     D_00236E24 -= 6;
                     D_00236E90 = D_00236D28[b[0]].handle;
                     return;
@@ -769,9 +773,9 @@ void MsgRunCommands(void) {
                     D_00236DC8.time = 0;
                     D_00236DC8.amount = 0;
                     D_00236DC8.from[0] = 320.0f;
+                    D_00236DC8.from[2] = 600.0f;
                     D_00236DC8.blend = 0;
                     D_00236DC8.to[2] = 600.0f;
-                    D_00236DC8.from[2] = 600.0f;
                     D_00236DC8.from[3] = 600.0f;
                     D_00236DC8.from[1] = 240.0f;
                     D_00236DC8.to[0] = 320.0f;

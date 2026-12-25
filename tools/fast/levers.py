@@ -688,6 +688,41 @@ def inline_temp(unit):
                 put(p, s, n)
 
 
+def advance_pointer(unit):
+    """p = &D[i] (or D + i) as p = D; p += i;"""
+    def split(value):
+        if isinstance(value, A.UnaryOp) and value.op == "&" and isinstance(value.expr, A.ArrayRef):
+            return value.expr.name, value.expr.subscript
+        if isinstance(value, A.BinaryOp) and value.op == "+" and isinstance(value.left, (A.ID, A.StructRef)):
+            return value.left, value.right
+        return None
+
+    func = unit.func
+    for d in locals_of(func):
+        parts = split(d.init) if isinstance(d.type, A.PtrDecl) and d.init is not None else None
+        if not parts:
+            continue
+        items = func.body.block_items
+        count = len(locals_of(func))
+        old = d.init
+        d.init = parts[0]
+        step = A.Assignment("+=", A.ID(d.name), parts[1])
+        for at in sorted({count, items.index(d) + 1}):
+            func.body.block_items = items[:at] + [step] + items[at:]
+            yield f"advance {d.name}"
+        func.body.block_items = items
+        d.init = old
+    for owner, attr in list(blocks(func)):
+        items = getattr(owner, attr)
+        for i, node in enumerate(items):
+            if isinstance(node, A.Assignment) and node.op == "=" and isinstance(node.lvalue, A.ID) and split(node.rvalue):
+                base, index = split(node.rvalue)
+                setattr(owner, attr, items[:i] + [A.Assignment("=", node.lvalue, base),
+                                                  A.Assignment("+=", node.lvalue, index)] + items[i + 1:])
+                yield f"advance {node.lvalue.name}"
+                setattr(owner, attr, items)
+
+
 def add_temp(unit):
     """a temporary for a repeated or nested expression"""
     func = unit.func
@@ -988,7 +1023,7 @@ def constant_value(node):
         return None
 
 
-LEVERS = [tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
+LEVERS = [advance_pointer, tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
           global_array, switch_form, volatile, call_arguments, statement_move, empty_loop,
           float_constants, float_casts, load_temps]
