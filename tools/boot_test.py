@@ -15,6 +15,7 @@ down left right l1 r1):
 
     title [SECONDS]          wait for the title screen (the reference image)
     press KEY [N [GAP]]      press a button N times, GAP seconds apart
+    hold KEY SECONDS         hold a button down for SECONDS of game audio
     wait SECONDS
     shot NAME                save NAME.png
     expect NAME [SECONDS]    wait until the screen looks like reference NAME
@@ -24,6 +25,12 @@ down left right l1 r1):
     poke ADDRESS HEX         write emulated memory
     awaitmem ADDRESS HEX [SECONDS]
                              wait until the memory at ADDRESS reads HEX
+    watch SECONDS ADDRESS:BYTES...
+                             poll the memory, printing (and appending to
+                             watch.txt) a line each time any of it changes
+    pressuntil KEY ADDRESS HEX GAP [SECONDS]
+                             press KEY, then wait for GAP seconds of audio,
+                             until the memory at ADDRESS reads HEX (--audio)
     mark NAME                record NAME and how much audio there is so far
     audio SECONDS            wait until that much more has been played (game
                              time, which runs ahead of the clock here)
@@ -145,11 +152,16 @@ class Keyboard:
             raise RuntimeError("no X display inside gamescope")
         self.x.XKeysymToKeycode.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
 
+    def code(self, keysym):
+        return self.x.XKeysymToKeycode(self.display, keysym)
+
+    def key(self, code, down):
+        self.t.XTestFakeKeyEvent(self.display, code, down, ctypes.c_ulong(0))
+        self.x.XFlush(self.display)
+
     def tap(self, keysym, held=0.15):
-        code = self.x.XKeysymToKeycode(self.display, keysym)
         for down in (1, 0):
-            self.t.XTestFakeKeyEvent(self.display, code, down, ctypes.c_ulong(0))
-            self.x.XFlush(self.display)
+            self.key(self.code(keysym), down)
             time.sleep(held if down else 0.05)
 
 
@@ -205,6 +217,18 @@ class Session:
         return out
 
     def write_memory(self, address, data):
+        # through the shared memory object: the recompiler write-protects the
+        # emulator's own mapping of pages it has compiled code from
+        fds = f"/proc/{self.emulator.pid}/fd"
+        for fd in os.listdir(fds):
+            try:
+                if os.readlink(f"{fds}/{fd}").startswith("/dev/shm/pcsx2"):
+                    with open(f"{fds}/{fd}", "r+b", buffering=0) as mem:
+                        mem.seek(address)
+                        mem.write(data)
+                    return
+            except FileNotFoundError:
+                pass
         with open(f"/proc/{self.emulator.pid}/mem", "r+b", buffering=0) as mem:
             for at, n in self.mappings(address, len(data)):
                 mem.seek(at)
@@ -286,6 +310,13 @@ class Session:
                     time.sleep(float(rest[2]) if len(rest) > 2 else 1.0)
                 self.keys.tap(KEYS[rest[0]][2])
             self.say(f"pressed {' '.join(rest)}")
+        elif word == "hold":
+            code = self.keys.code(KEYS[rest[0]][2])
+            self.keys.key(code, 1)
+            try:
+                self.run(f"audio {rest[1]}")
+            finally:
+                self.keys.key(code, 0)
         elif word == "peek":
             data = self.read_memory(int(rest[0], 16), int(rest[1], 0))
             self.say(f"peek {rest[0]}: {data.hex()}")
@@ -310,6 +341,31 @@ class Session:
                                  f"(it is {data.hex() if data is not None else 'unreadable'})")
                 time.sleep(0.05)
             self.say(f"memory at {rest[0]} is {rest[1]}")
+        elif word == "watch":
+            spans = [(int(a, 16), int(n, 0)) for a, n in (x.split(":") for x in rest[1:])]
+            limit, last = time.monotonic() + float(rest[0]), None
+            while time.monotonic() < limit:
+                try:
+                    now = " ".join(self.read_memory(a, n).hex() for a, n in spans)
+                except Failed:
+                    now = "unmapped"
+                if now != last:
+                    self.say(f"watch {now}")
+                    with open(self.out / "watch.txt", "a") as log:
+                        log.write(f"{time.monotonic() - self.start:.2f} {now}\n")
+                    last = now
+                time.sleep(0.1)
+        elif word == "pressuntil":
+            want = bytes.fromhex(rest[2])
+            limit = time.monotonic() + (float(rest[4]) if len(rest) > 4 else 120)
+            count = 0
+            while self.read_memory(int(rest[1], 16), len(want)) != want:
+                if time.monotonic() > limit:
+                    raise Failed(f"memory at {rest[1]} did not become {rest[2]} after {count} presses")
+                self.keys.tap(KEYS[rest[0]][2])
+                count += 1
+                self.run(f"audio {rest[3]}")
+            self.say(f"pressed {rest[0]} {count} times until {rest[1]} was {rest[2]}")
         elif word == "audio":
             raw = self.out / "audio.raw"
             want = raw.stat().st_size + int(float(rest[0]) * AUDIO_RATE) * 8
