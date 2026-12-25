@@ -1,3 +1,4 @@
+// score 1715: 12 bytes short; the disc keeps one more address in a saved register and picks the next program with movn
 #include "common.h"
 
 typedef struct {
@@ -191,7 +192,11 @@ void FieldStateBattle(void) {
         {
             s32 result = gBattleParams->result;
 
-            if (result != 0 && result > 0 && result < 3) {
+            switch (result) {
+            case 0:
+                break;
+            case 1:
+            case 2:
                 gFieldExit = 1;
                 gFieldNextProgram = 3;
                 for (i = 9; i >= 0; i--) {

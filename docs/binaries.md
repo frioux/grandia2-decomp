@@ -136,8 +136,7 @@ and refuses an image that would overflow the walk.
 ## FIELD.BIN: the main loop and the debug menu
 
 The entry at 0x178008 clears `.bss` (0x245700 up to 0x249A40) and jumps to
-`FieldMain` 0x1F80E0 (parked: the code is C in all but register use in the wait
-loop). It keeps the argument of `LoadProgram` in 0x23A3A4 and the pointer to
+`FieldMain` 0x1F80E0 (matched). It keeps the argument of `LoadProgram` in 0x23A3A4 and the pointer to
 0x2AF4F8 in 0x23A3A0, runs the one-time set-up (`func_001F91E8`, which also
 enters state 0), then loops: reads pad 1 into `gFieldPad` (0x239834), runs
 `FieldFrameTick`, waits for the vertical blank through the main program's
@@ -170,7 +169,8 @@ tables. It leaves the loop when the tick returns below 0 (never does), or when
 | 5 | changing to a map numbered 0x1000 to 0x1FFF | `FieldStateMapChange1000` 0x1FA178 | `FieldMapRequest` |
 | 6 | on such a map | `FieldStateMap1000` 0x1FA588 | end of 5 |
 
-All of these are matched. 0x1FAAF8 draws texture 0x1002, a 256 by 32 picture,
+`FieldMain` and these are matched, except `FieldStateBattle` and 0x1FAAF8, which
+are parked (`parked/field/`). 0x1FAAF8 draws texture 0x1002, a 256 by 32 picture,
 in the lower right corner while the field starts and changes map (inferred: the
 loading sign); 0x1FABC0 frees that texture at the first frame of play.
 
@@ -193,7 +193,7 @@ beeps). `gFieldMenuOpen` (0x2397E9) then makes it run the menu
 (`func_001AAC68`); otherwise, with 0x2397EA set, the shop (`func_001C27C8`).
 The world itself is one function, 0x1F9C38 (matched), skipped while the menu is
 open: actors, camera, talking (`FieldTalk`), meeting monsters
-(`func_001F5CB0`), and `MsgTick(2)`. With the debug flag set it is stepped from
+(`FieldMonsterContact`), and `MsgTick(2)`. With the debug flag set it is stepped from
 pad 1 instead (0x1F9DC0). `FieldStatePlay` also times these parts
 (0x239E94, 0x239E98, 0x239E9C).
 
@@ -208,19 +208,30 @@ A battle is state 3 of the field: `FIELD.BIN` stays in memory and `BATTLE.BIN`
 is loaded below it at 0x108000.
 
 `FieldBattleStart(encounter)` 0x1FB0E8 (matched) is called when the party
-touches a monster (from 0x1F5B10, reached from `func_001F5CB0`), by script code
-0x07 sub 5, and from 0x1EEB98. It enters state 3, fills the parameter block
-for the battle (`func_001FADE0`: party members, monster groups, pointers to the
+touches a monster (`FieldMonsterContact`), by script code 0x07 sub 5, and from
+0x1EEB98. It enters state 3, fills the parameter block for the battle
+(`FieldBattleParamsFill`, parked: party members, monster groups, pointers to the
 save data and to shared tables) and keeps the encounter record in 0x239448.
+
+**Meeting a monster.** The walking frame calls `FieldMonsterContact` 0x1F5CB0
+(parked, `parked/field/`). It does nothing while 0x239358 is 0, bit 0 of
+script variable 0x19 or game flag 0x8F0 is set, or a message is running. Otherwise it goes through
+the map's monsters; each leads a group of up to four. A member of the party
+touches a monster (`FieldModelTouchesParty` 0x1F5B10, parked) when the
+horizontal distance is under the member's radius plus 40 and the height
+difference is within that radius plus half the monster's (that half held to 40
+to 100). Which monster was touched and by which party member sets bits 0x10 and
+0x20 of the script variable 0x1A before the battle starts (inferred: who is
+taken by surprise).
 
 `FieldStateBattle` 0x1FB380 (parked), step `D_00239450`:
 
 | step | what |
 |---|---|
-| 0 | fades the sound, opens the battle program's file (`func_001FB120`), counts the battle in the save data (word at +0x10), frees field blocks, takes a 2 MB buffer |
-| 1 | runs the transition effect (`func_001FBB88`, until it returns 1) while `func_001FB228` reads `BATTLE.BIN` and a data file in the background |
+| 0 | fades the sound, opens the battle program's file (0x1FB120), counts the battle in the save data (word at +0x10), frees field blocks, takes a 2 MB buffer |
+| 1 | runs the transition effect (`FieldBattleTransitionTick`, until it returns 1) while `FieldBattleLoadTick` reads `BATTLE.BIN` and a data file in the background |
 | 2 | waits for that reading to finish (`D_0023944C` 3) and 30 frames |
-| 3 | runs the battle: calls 0x108000 with 1 and the parameter block (`func_001FB1F8`). The call returns when the battle is over. Then reloads the area's sound bank (`func_0019CB00`). A result (+0x1E0 of the block) of 1 or 2 ends the field: `gFieldExit` 1, next program 3, the title. Otherwise places the camera and fades in |
+| 3 | runs the battle: calls 0x108000 with 1 and the parameter block (`FieldBattleRun`). The call returns when the battle is over. Then reloads the area's sound bank (`func_0019CB00`). A result (+0x1E0 of the block) of 1 or 2 ends the field: `gFieldExit` 1, next program 3, the title. Otherwise places the camera and fades in |
 | 4 | writes each monster group's survivors back to the encounter record; when none are left, sets the group's game flag and counts the win (word at +0x14) |
 | 5 to 8 | wait for the field's own data to be read back, then state 2 |
 

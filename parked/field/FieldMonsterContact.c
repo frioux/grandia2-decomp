@@ -59,6 +59,7 @@ extern s32 D_00239358;
 extern s32 D_00239360;
 extern s32 D_00239364;
 
+// score about 2200: register assignment of the flag masks and the loop; 20 bytes short
 /* starts a battle when the party touches a monster; flag byte 0x1A takes the
    side that is surprised */
 void FieldMonsterContact(void) {
@@ -74,20 +75,10 @@ void FieldMonsterContact(void) {
     for (i = 0; i < count; i++) {
         Monster *monster = func_001D51C8(i);
 
-//{
         u32 shown = 0x1000;
 
         if (monster != 0 && (monster->flags & 0x10) && (monster->flags & shown) && (monster->flags & 2) &&
             (monster->group->flags & 1)) {
-//|
-        u32 active = 0x10;
-
-        if (monster != 0 && (monster->flags & active) && (monster->flags & 0x1000) && (monster->flags & 2) &&
-            (monster->group->flags & 1)) {
-//|
-        if (monster != 0 && (monster->flags & 0x10) && (monster->flags & 0x1000) && (monster->flags & 2) &&
-            (monster->group->flags & 1)) {
-//}
             s32 touch = FieldModelTouchesParty(monster->model);
 
             if (monster->model->flags & 8) {

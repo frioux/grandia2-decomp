@@ -181,7 +181,7 @@ Variable 0x120 is where the codes that ask something put the answer.
 | 0x04 | u8 | animation bank (the high byte of the numbers in codes 0x05 and 0x10) |
 | 0x05 | u8 type, u8 index | animation or effect `bank * 256 + index`: types 0 and 1 start it and stop for this frame; 2 and 3 rewind until it has finished |
 | 0x06 | u16, u8 | looks up the pair (`func_001D5278`) and, if found, calls `func_001D5100` with it and the u8 |
-| 0x07 | u8 sub, operands | 0, 1: screens `func_00204B60` / `func_00204BB8`, then end; 2: opens a menu screen; 3 (four u8), 4: screens of the record at 0x237168; 5 (two u8): variable 0x120 = the first, opens `func_001FB0E8` for the second; 6, 7: ask for a screen through 0x239805 and 0x239ECD |
+| 0x07 | u8 sub, operands | 0, 1: screens `func_00204B60` / `func_00204BB8`, then end; 2: opens a menu screen; 3 (four u8), 4: screens of the record at 0x237168; 5 (two u8): variable 0x120 = the first, starts a battle (`FieldBattleStart`) for the second; 6, 7: ask for a screen through 0x239805 and 0x239ECD |
 | 0x08, 0x09, 0x0A | u16 (offset, op in the top 3 bits), u8 / u16 / u32 | variable: op 0 set, 1 add, 2 and up compare (sets the condition) (matched: `MsgVarCommand`) |
 | 0x0B | u16 (flag, op in the top 3 bits) | game flag: 0 clear, 1 set, 2 condition and not flag, 3 condition and flag, 4 nothing (matched: `ScriptFlagOp`) |
 | 0x0C | u8 | clears a block of script variables (matched: `ScriptVarClear`): 0 both blocks, 1 the 32-byte one, 2 the 16-byte one, 3 `func_002076E8` |
