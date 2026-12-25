@@ -76,6 +76,7 @@ extra instruction. `make check` stays the judge.
 | `tools/permute.py <bin> <func> [--minutes N]` | decomp-permuter, random search | see below |
 | `tools/fast/sweep.py <bin> --minutes N` | m2c draft, levers, permuter for everything still in assembly | thousands of functions per run |
 | `tools/remote.sh python3 tools/fast/add_wins.py <bin>` | put the sweep's matches in `src/`; then `make check` | |
+| `tools/fast/round.sh <bin> [minutes]` | all of a round in one: sweep, add the matches, `make check` | the minutes plus about 2 |
 
 Work in progress goes in `parked/<bin>/<func>.c` (never linked); the tools use
 it in place of `src/` when you name the function. Order of effort on a near
