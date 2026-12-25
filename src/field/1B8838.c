@@ -1,4 +1,3 @@
-/* Score 170: same size; the two screen positions use other registers and the run counter another temporary. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -16,6 +15,7 @@ void func_001B8838(void) {
     u8 x;
     u8 y;
     s32 n;
+    s32 k;
 
     njTextureShading(0);
     njSetBlendMode(0, 8);
@@ -28,7 +28,7 @@ void func_001B8838(void) {
     for (y = 0; y < 30; y++) {
         for (x = 0; x < 40; x++, tiles++) {
             if (*tiles != 0) {
-                for (n = 1; x + n < 40 && tiles[n] == *tiles; n++) {
+                for (n = 1, k = x + 1; k < 40 && tiles[n] == *tiles; n++, k++) {
                 }
                 sprite.p.x = x * 16 - 8;
                 sprite.p.y = y * 16;

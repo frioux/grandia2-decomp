@@ -1,4 +1,4 @@
-/* Score 425: same size; the count and first-index registers and the layout copy order differ. */
+/* Score 575: same size; the registers of the first index and panel pointer are one lower than on the disc, and the layout fields load in another order. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -6,7 +6,7 @@ extern MovingWindow *D_0023848C;
 extern u16 D_002397EC;
 extern MenuWindow D_002423B0[];
 
-static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f32 y) {
+static inline void SetWindow(MenuWindow *window, f32 y, s32 width, s32 height, f32 x) {
     window->width = width;
     window->height = height;
     window->x = x;
@@ -64,8 +64,8 @@ void func_001BFE08(void) {
         panel->window.unk0 = 2;
         panel->window.pri = -32.0f;
         panel->window.alpha = 0.0f;
-        SetWindow(&panel->window, D_002423B0[first + i].width, D_002423B0[first + i].height, D_002423B0[first + i].x,
-                  D_002423B0[first + i].y);
+        SetWindow(&panel->window, D_002423B0[first + i].y, D_002423B0[first + i].width, D_002423B0[first + i].height,
+                  D_002423B0[first + i].x);
         panel->dx = 0.0f;
         panel->dy = 0.0f;
         panel->frames = 0;
