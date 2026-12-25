@@ -1255,6 +1255,8 @@ segments:
       - [0x095AF8, asm, 20DAF8]
       - [0x095B90, c, 20DB90]
       - [0x095C18, asm, 20DC18]
+      - [0x095C40, c, 20DC40]
+      - [0x095CA8, asm, 20DCA8]
       - [0x095D80, c, 20DD80]
       - [0x095DB8, asm, 20DDB8]
       - [0x095E08, c, 20DE08]
