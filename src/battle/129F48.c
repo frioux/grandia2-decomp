@@ -1,4 +1,3 @@
-/* Parked: score 420 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -18,13 +17,11 @@ typedef struct {
 
 extern Actor D_00161B18[];
 
-/* The push on an actor from the others that overlap it.
- * Parked: a first draft, far from matching. */
+/* The push on an actor from the others that overlap it. */
 void func_00129F48(Actor *self, f32 *pushX, f32 *pushZ) {
     Actor *actor = D_00161B18;
     s32 i;
-    *pushZ = 0.0f;
-    *pushX = 0.0f;
+    *pushX = *pushZ = 0.0f;
     for (i = 0; i < 12; i++, actor++) {
         if (((actor->state >= 2) && (!(actor->flags & 4))) && (self->id != actor->id)) {
             f32 dx = self->x - actor->x;
