@@ -1954,7 +1954,6 @@ segments:
       - [0x0C7398, .rodata, 18D748]
       - [0x0C73B0, rodata, rodata_C73B0]
       - [0x0C74A8, .rodata, 18E340]
-      - [0x0C74B8, rodata, rodata_C74B8]
       - [0x0C7540, .rodata, 18E9D0]
       - [0x0C75F8, rodata, rodata_C75F8]
       - [0x0C76F0, .rodata, 18F580]
