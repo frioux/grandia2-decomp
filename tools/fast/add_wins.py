@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Put sweep.py's wins into the tree.
 
-    add_wins.py <binary> [--dir build/sweep/wins/<binary>]
+    add_wins.py <binary> [--skip FROM:TO]... [--dir build/sweep/wins/<binary>]
+
+--skip leaves an address range (hex) alone, for code someone else is working on.
 
 For the build container, after `make split`: tools/remote.sh python3
 tools/fast/add_wins.py field. Each function is cut out with decomp.py's `add`
@@ -39,6 +41,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("binary", choices=list(BY_NAME))
     ap.add_argument("--dir")
+    ap.add_argument("--skip", action="append", default=[], help="not addresses FROM:TO, in hex")
     args = ap.parse_args()
     binary = args.binary
     b = BY_NAME[binary]
@@ -46,7 +49,9 @@ def main():
     wins = {p.stem: p.read_text() for p in (ROOT / (args.dir or f"build/sweep/wins/{binary}")).glob("*.c")}
     config = ROOT / f"config/{binary}.yaml"
     added, failed = 0, []
-    for name in sorted(set(wins) & set(functions), key=lambda n: functions[n][0]):
+    skip = [tuple(int(x, 16) for x in s.split(":")) for s in args.skip]
+    todo = [n for n in set(wins) & set(functions) if not any(lo <= functions[n][0] < hi for lo, hi in skip)]
+    for name in sorted(todo, key=lambda n: functions[n][0]):
         marker, declarations, definition = parts(wins[name])
         before = config.read_text()
         sources = set((ROOT / f"src/{binary}").glob("*.c"))
@@ -74,7 +79,8 @@ def main():
                 path.write_text(old)
         else:
             failed.append(name)
-    print(f"{binary}: added {added} of {len(wins)} wins")
+    size = sum(4 * sum("/*" in line for line in functions[n][1]) for n in todo if n not in failed)
+    print(f"{binary}: added {added} of {len(todo)} wins ({size} bytes); {len(wins) - len(todo)} already in C or skipped")
     for name in failed:
         print(f"  {name}: does not match in the tree")
 

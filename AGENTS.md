@@ -70,6 +70,7 @@ extra instruction. `make check` stays the judge.
 | `tools/fast/check.py <bin> <func\|file.c>... [--diff]` | score C against the disc | 0.05 s on the build machine, 0.4 s from elsewhere |
 | `tools/fast/check.py <bin> --all` | every function in `src/<bin>/` (all must be 0) | 1-2 s |
 | `tools/fast/levers.py <bin> <func>` | the systematic rewrites, beam search (`docs/levers.md`) | 0.1-2 s |
+| `tools/fast/variants.py <bin> <func>` | every combination of the alternatives and statement orders you mark in the C (below) | seconds |
 | `tools/permute.py <bin> <func> [--minutes N]` | decomp-permuter, random search | see below |
 | `tools/fast/sweep.py <bin> --minutes N` | m2c draft, levers, permuter for everything still in assembly | thousands of functions per run |
 | `tools/remote.sh python3 tools/fast/add_wins.py <bin>` | put the sweep's matches in `src/`; then `make check` | |
@@ -77,6 +78,20 @@ extra instruction. `make check` stays the judge.
 Work in progress goes in `parked/<bin>/<func>.c` (never linked); the tools use
 it in place of `src/` when you name the function. Order of effort on a near
 miss: `check.py --diff`, `levers.py`, then `permute.py`, then think.
+
+To let `variants.py` try what you are unsure of, mark it with comment lines:
+
+```c
+//{             one of these blocks
+x = p->a + 1;
+//|
+x = 1 + p->a;
+//}
+//P             these statements in any order
+a = 0;
+d = 2;
+//E
+```
 
 The engine is `tools/fast/g2score.c` (`make fast`; built on first use): it
 runs cc1 and `ee-as` directly, reads the object and scores it in C. Jobs

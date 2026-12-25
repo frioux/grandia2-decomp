@@ -25,6 +25,7 @@ def clean(text):
     if any(line.strip() == "{" for line in body):
         body = tidy(body)
     out = re.sub(r"\n{3,}", "\n\n", "\n".join(body)).strip("\n")
+    out = out.replace('__asm__("")', "NO_TAIL_CALL()")
     return f'#include "common.h"\n\n{out}\n'
 
 

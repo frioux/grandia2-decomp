@@ -297,6 +297,21 @@ def tail_return(unit):
         t.type.names = old
 
 
+def no_tail_call(unit):
+    """NO_TAIL_CALL() after a call in last position: jal and return, not j"""
+    found = list(tail_calls(unit.func))
+    barrier = A.FuncCall(A.ID("__asm__"), A.ExprList([A.Constant("string", '""')]))
+    for group in [[x] for x in found] + ([found] if len(found) > 1 else []):
+        undo = []
+        for owner, attr, i in sorted(group, key=lambda x: -x[2]):
+            items = getattr(owner, attr)
+            items.insert(i + 1, barrier)
+            undo.append((items, i + 1))
+        yield "NO_TAIL_CALL after the call at the end"
+        for items, i in reversed(undo):
+            del items[i]
+
+
 def call_types(unit):
     """functions and pointers called: returning s32 instead of void"""
     calls = [n for n, _, _ in walk(unit.func.body) if isinstance(n, A.FuncCall)]
@@ -753,7 +768,7 @@ def switch_form(unit):
             yield from ("if chain -> switch" for _ in swapped(parent, slot, node, A.Switch(value, A.Compound(cases))))
 
 
-LEVERS = [tail_return, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
+LEVERS = [tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
           global_array, switch_form, volatile]
 

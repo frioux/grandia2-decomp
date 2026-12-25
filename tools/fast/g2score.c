@@ -411,6 +411,21 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
     free(mask); free(theirs);
 }
 
+/* gcc leaves the nop a float compare needs to its assembler, which ee-as does
+ * not add in front of a branch whose delay slot gcc has filled (compile.py
+ * does the same). Returns the text, rewritten in place; there is room because
+ * "#nop" and "nop" differ by one byte. */
+static void float_nops(char *text, size_t *len) {
+    for (char *c = text; (c = strstr(c, "\t#nop\n\t.set\tnoreorder\n")); c++) {
+        if (c == text || c[-1] != '\n') continue;
+        char *previous = c - 1;
+        while (previous > text && previous[-1] != '\n') previous--;
+        if (strncmp(previous, "\tc.", 3) || !memmem(previous, c - previous, ".s\t", 3)) continue;
+        memmove(c + 1, c + 2, text + *len - (c + 2) + 1);
+        (*len)--;
+    }
+}
+
 /* Jump tables are 16-aligned in the original files; in a piece of .rodata that
  * starts `skew` bytes past such a boundary they pad differently (compile.py
  * does the same). Returns 0 if there is nothing to change. */
@@ -550,6 +565,13 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
+    size_t before = len;
+    float_nops(asmtext, &len);
+    if (len != before) {
+        FILE *fixed = fopen(s, "wb");
+        if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
+        fclose(fixed);
+    }
     uint64_t key = fnv(g, strlen(g), 14695981039346656037ULL);
     for (int i = 0; i < j->nfunc; i++) key = fnv(j->funcs[i], strlen(j->funcs[i]) + 1, key);
     for (char *line = asmtext; line < asmtext + len;) {
