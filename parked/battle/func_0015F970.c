@@ -1,3 +1,4 @@
+/* Parked: score 655. Same operations; the OR of each case is built in other registers. */
 #include "common.h"
 
 typedef struct {

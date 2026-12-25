@@ -1,3 +1,5 @@
+/* Parked: score 180. Argument set-up of the first GS call and one store are ordered
+ * differently. */
 #include "common.h"
 
 typedef struct {

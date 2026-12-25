@@ -42,8 +42,8 @@ so **the file's bytes are the module linked at address 0**.
 | Function | What it does |
 | --- | --- |
 | `ModuleEntry(file)` (0x15FD18) | calls the relocator and returns the entry point |
-| `func_0015FAC8(file)` | relocates the file where it lies and returns `segment + e_entry`. It takes the segment from the program header of type 1 with a non-zero file size, then applies every section whose name starts `.rel.`. |
-| `func_0015F970(segment, rel, low)` | one relocation. `low` is the signed low half that completes a `R_MIPS_HI16`: the relocator takes it from the next `R_MIPS_LO16` of the same section. |
+| `func_0015FAC8(file)` (not yet matched) | relocates the file where it lies and returns `segment + e_entry`. It takes the segment from the program header of type 1 with a non-zero file size, then applies every section whose name starts `.rel.`. |
+| `func_0015F970(segment, rel, low)` (not yet matched) | one relocation. `low` is the signed low half that completes a `R_MIPS_HI16`: the relocator takes it from the next `R_MIPS_LO16` of the same section. |
 | `func_0015F8C8`, `func_0015F908`, `func_0015F938`, `func_0015F960` | unaligned read and write of a word, sign extension, the carry of a high half |
 
 The module runs inside the buffer `ArchiveRead` returned; nothing is copied,

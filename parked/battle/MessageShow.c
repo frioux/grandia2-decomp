@@ -1,3 +1,4 @@
+/* Parked: score 20. Two stores of the colours are in the other order. */
 #include "common.h"
 
 typedef struct {

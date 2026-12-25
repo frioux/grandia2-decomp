@@ -1,3 +1,4 @@
+/* Parked: score 95. The first loop multiplies into v1 where the disc uses v0. */
 #include "common.h"
 
 typedef struct {
