@@ -89,12 +89,10 @@ void func_001B40B0(void) {
         sprite.p.y = window->window.y + 0.0f;
         DrawSprite2D(&sprite, (party->style & 0xF) + 2, pri[0], 0x22);
         for (i = 0; i < D_0023739C; i++) {
-//P
             sprite.p.x = window->window.x;
             sprite.p.y = window->window.y + (i + 1) * 40;
             member = D_002373A0[i];
             chara = &D_0023A360[member];
-//E
             sprite.tlist = &D_002397B8;
             sprite.tanim = faces.anim;
             faces.anim[member].texid = i;
