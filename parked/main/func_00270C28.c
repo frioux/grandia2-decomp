@@ -1,0 +1,58 @@
+/* score 635: the disc has a 16-byte frame it never uses and reloads p->size */
+#include "common.h"
+
+typedef struct Block {
+    struct Block *next;
+    struct Block *prev;
+    s32 addr;
+    s32 size;
+    s32 frames;
+} Block;
+extern Block *D_00BBB308;
+extern Block *D_00BBB30C;
+extern s32 D_00BBB318;
+
+
+void func_00270C28(s32 addr) {
+    Block *b;
+    Block *p;
+    Block *n;
+
+    b = D_00BBB30C->next;
+    while (b->addr != addr) {
+        if (b->next == 0) {
+            return;
+        }
+        b = b->next;
+    }
+    if (b->size & 0x20000000) {
+        return;
+    }
+    b->size &= 0x1FFFFFFF;
+    b->frames = 0;
+    D_00BBB318 += b->size;
+    p = b->prev;
+    if (p == 0 || p->size <= 0) {
+        goto next;
+    }
+join:
+    p->next = b->next;
+    p->size += b->size;
+    if (b->next != 0) {
+        b->next->prev = b->prev;
+    }
+    b->prev = D_00BBB308;
+    b->next = D_00BBB308->next;
+    D_00BBB308->next = b;
+    if (b->next != 0) {
+        b->next->prev = b;
+    }
+    b = p;
+next:
+    n = b->next;
+    if (n != 0 && n->size > 0) {
+        b = n;
+        p = b->prev;
+        goto join;
+    }
+}
