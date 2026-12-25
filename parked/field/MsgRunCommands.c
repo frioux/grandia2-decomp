@@ -167,24 +167,14 @@ typedef struct  {
     u16 unk4;
     u8 unk6;
     s8 state;
-    s32 unk8;
-    s32 unkC;
-    u8 pad10[2];
-} MsgPicture;
-typedef struct  {
-    u16 id;
-    u16 unk2;
-    u16 unk4;
-    u8 unk6;
-    s8 state;
-    u8 unk8;
+    s8 unk8;
     u8 pad9;
     u16 unkA;
-    u8 unkC;
+    s8 unkC;
     u8 padD;
     u16 unkE;
     u16 unk10;
-} MsgPictureArgs;
+} MsgPicture;
 typedef struct  {
     u16 unk0;
     u16 unk2;
@@ -246,7 +236,7 @@ extern u8 *D_0023A3B4;
 extern u8 *D_0023A3B8;
 extern u8 *D_0023A3BC;
 extern u8 *D_0023A3C0;
-extern SavePoints *D_0023A3C4;
+extern s32 *D_0023A3C4;
 
 void MsgClose(void);
 u8 *MsgCommandJump(u8 *p);
@@ -275,13 +265,13 @@ void MsgSkipPage(s32 arg);
 void func_0019A870(MsgShopArgs *args);
 void func_0019A9F8(MsgShopArgs *args);
 void func_0019DE98(u8 a, u8 b, u8 c);
-void func_0019E508(u8 a, s32 b, u8 c);
+void func_0019E508(u8 a, s32 b);
 void func_0019EAD8(s32 arg);
 void func_0019EB10(s32 arg);
 void func_001A08A8(s32 a, s32 b, s32 c);
 void func_001A1E50(s32 arg);
 void func_001A2628(void);
-void func_001A3E50(s32 a, u8 *b, s32 *c);
+void func_001A3E50(s32 a);
 void func_001B74A8(s32 arg);
 void func_001B7E70(void);
 void func_001B7F60(void);
@@ -291,7 +281,7 @@ void func_001C8998(Member *m, s32 a, u16 b, s32 c);
 void func_001C9288(Member *m, s32 a, s32 b, s32 c, s32 d);
 void func_001D5100(s32 a, u8 b);
 s32 func_001D5238(u8 a);
-s32 func_001D5278(u16 a, s32 b);
+s32 func_001D5278(u16 a, u8 b);
 u8 *func_001E3AC8(s32 id);
 void func_001E4248(s16 id);
 void func_001E42A8(s32 id, u16 a, u16 b);
@@ -299,7 +289,7 @@ s8 *func_001F2B88(s32 id);
 void func_001F3110(s16 id);
 void func_001F7A48(s32 a, s32 b);
 void func_001F7AB0(s32 a, f32 b);
-void func_001FB0E8(s32 arg);
+s32 func_001FB0E8(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
 void func_00213CA8(s32 arg);
@@ -320,7 +310,7 @@ void MsgRunCommands(void) {
     s32 i;
     thread = (*((s32 (**)(void)) 0x101828))();
     D_00236DFD = 1;
-    for (;;) {
+    do {
         switch (*(D_00236E24++)) {
             case 0x03: {
                 u8 *p = D_00236E24;
@@ -401,7 +391,8 @@ void MsgRunCommands(void) {
             case 0x06: {
                 s32 found;
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                found = func_001D5278(w[0], b[0] = *(D_00236E24++));
+                b[0] = *(D_00236E24++);
+                found = func_001D5278(w[0], b[0]);
                 if (found != 0) {
                     func_001D5100(found, b[0]);
                 }
@@ -424,7 +415,7 @@ void MsgRunCommands(void) {
                     D_002397EA = 1;
                     D_00239830 = -1;
                     D_00236E24 += 4;
-                    func_001A3E50(1, &D_002397EA, &D_00239830);
+                    func_001A3E50(1);
                     return;
                 case 3:
                     D_00237168.unk4 = *(D_00236E24++);
@@ -570,7 +561,7 @@ void MsgRunCommands(void) {
                             m->hp = 0;
                             m->status |= 0x80;
                         }
-                        if (((s16) record.hpMax) < m->hp) {
+                        if (m->hp > ((s16) record.hpMax)) {
                             m->hp = record.hpMax;
                         }
                     }
@@ -603,7 +594,8 @@ void MsgRunCommands(void) {
                         func_0020CD48(b[2]);
                         break;
                     case 7: {
-                        Member *m = &D_0023A360[b[2] - 1];
+                        Member *m = D_0023A360;
+                        m += b[2] - 1;
                         D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                         if (func_001C8838(b[2] - 1, w[0]) == 1) {
                             func_001C8998(m, -1, w[0], 1);
@@ -731,7 +723,7 @@ void MsgRunCommands(void) {
                     func_0019DE98(b[1], b[2], b[3]);
                     break;
                 case 2:
-                    func_0019E508(b[1], b[2] & 1, b[3]);
+                    func_0019E508(b[1], b[2] & 1);
                     break;
             }
                 break;
@@ -753,15 +745,15 @@ void MsgRunCommands(void) {
                     p += 0x90;
                     D_0023A3C0 = p;
                     p += 0x18;
-                    D_0023A3C4 = (SavePoints *) p;
+                    D_0023A3C4 = (s32 *) p;
                 }
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3B4, D_0023A358->vars, 0x400);
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3B8, D_0023A380 + ((b[1] * 0x18) + 0xA8), 0x18);
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3BC, D_0023A374 + 0x1F8, 0x90);
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3C0, D_0023A378 + 0xD8, 0x18);
-                    D_0023A3C4->unk0 = D_0023A358->unk4;
-                    D_0023A3C4->unk4 = D_0023A358->unk8;
-                    D_0023A3C4->unk8 = D_0023A358->unkC;
+                    D_0023A3C4[0] = D_0023A358->unk4;
+                    D_0023A3C4[1] = D_0023A358->unk8;
+                    D_0023A3C4[2] = D_0023A358->unkC;
                     for (i = 0; i < 0x400; i++) {
                     D_0023A358->vars[i] = 0;
                 }
@@ -769,35 +761,35 @@ void MsgRunCommands(void) {
                     D_0023A358->vars[0x2C4] = 1;
                     func_00192308(0x8DD, 0);
                     func_00192308(0x8DF, 1);
-                    D_0023A358->unkC = 2000;
                     D_0023A358->unk4 = 0;
                     D_0023A358->unk8 = 2000;
+                    D_0023A358->unkC = 2000;
                     D_00236DC8.mode = 0;
-                    D_00236DC8.to[3] = 600.0f;
-                    D_00236DC8.blend = 0;
-                    D_00236DC8.to[0] = 320.0f;
                     D_00236DC8.to[1] = 240.0f;
                     D_00236DC8.time = 0;
                     D_00236DC8.amount = 0;
                     D_00236DC8.from[0] = 320.0f;
-                    D_00236DC8.from[1] = 240.0f;
-                    D_00236DC8.from[2] = 600.0f;
+                    D_00236DC8.blend = 0;
                     D_00236DC8.to[2] = 600.0f;
+                    D_00236DC8.from[2] = 600.0f;
                     D_00236DC8.from[3] = 600.0f;
+                    D_00236DC8.from[1] = 240.0f;
+                    D_00236DC8.to[0] = 320.0f;
+                    D_00236DC8.to[3] = 600.0f;
                     break;
                 case 0x01:
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                     D_002397EC = w[0];
                     if (D_002397E9 == 0) {
                     D_002397E9 = 1;
-                    func_001A3E50(1, (void *) 0, (s32 *) (&D_002397E9));
+                    func_001A3E50(1);
                 }
                     for (i = 0; i < 8; i++) {
                     D_002381D0[i].id = 0xFFFF;
                     D_002381D0[i].unk8 = -1;
                     D_002381D0[i].unkC = -1;
                 }
-                    for (i = 3; i >= 0; i--) {
+                    for (i = 0; i < 4; i++) {
                     D_00236DB8.unk6[i] = -1;
                     D_00236DB8.unkA[i] = -1;
                 }
@@ -810,9 +802,9 @@ void MsgRunCommands(void) {
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A380 + ((b[0] * 0x18) + 0xA8), D_0023A3B8, 0x18);
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A374 + 0x1F8, D_0023A3BC, 0x90);
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A378 + 0xD8, D_0023A3C0, 0x18);
-                    D_0023A358->unk4 = D_0023A3C4->unk0;
-                    D_0023A358->unk8 = D_0023A3C4->unk4;
-                    D_0023A358->unkC = D_0023A3C4->unk8;
+                    D_0023A358->unk4 = D_0023A3C4[0];
+                    D_0023A358->unk8 = D_0023A3C4[1];
+                    D_0023A358->unkC = D_0023A3C4[2];
                     m = &D_0023A360[b[0] + 6];
                     for (i = 0; i < 6; i++) {
                         m->unk4D[i] = 0;
@@ -825,10 +817,10 @@ void MsgRunCommands(void) {
                     break;
                 }
                 case 0x03:
-                    func_001A3E50(1, (void *) 0, (void *) 0);
+                    func_001A3E50(1);
                     D_002397E9 = 3;
-                    D_00239834->pressed = 0;
                     D_00239834->held = 0;
+                    D_00239834->pressed = 0;
                     func_00192308(0x8DE, 0);
                     func_00192308(0x8DD, 0);
                     break;
@@ -872,8 +864,8 @@ void MsgRunCommands(void) {
                     b[2] = *(D_00236E24++);
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                     if (b[1] < 8) {
-                    ((MsgPictureArgs *) D_002381D0)[b[1]].unk8 = b[2];
-                    ((MsgPictureArgs *) D_002381D0)[b[1]].unkA = w[0];
+                    D_002381D0[b[1]].unk8 = b[2];
+                    D_002381D0[b[1]].unkA = w[0];
                 }
                     break;
                 case 0x15:
@@ -882,9 +874,9 @@ void MsgRunCommands(void) {
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                     D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
                     if (b[1] < 8) {
-                    ((MsgPictureArgs *) D_002381D0)[b[1]].unkC = b[2];
-                    ((MsgPictureArgs *) D_002381D0)[b[1]].unkE = w[0];
-                    ((MsgPictureArgs *) D_002381D0)[b[1]].unk10 = w[1];
+                    D_002381D0[b[1]].unkC = b[2];
+                    D_002381D0[b[1]].unkE = w[0];
+                    D_002381D0[b[1]].unk10 = w[1];
                 }
                     break;
                 case 0x20:
@@ -908,18 +900,13 @@ void MsgRunCommands(void) {
                     b[1] = *(D_00236E24++);
                     b[2] = *(D_00236E24++);
                     D_00236DB8.unk4 = w[0];
-                    if (D_00236DB8.unk6[0] == (-1)) {
-                    D_00236DB8.unkA[0] = b[2];
-                    D_00236DB8.unk6[0] = b[1];
-                } else {
-                    for (i = 1; i < 4; i++) {
+                    for (i = 0; i < 4; i++) {
                         if (D_00236DB8.unk6[i] == (-1)) {
                             D_00236DB8.unk6[i] = b[1];
                             D_00236DB8.unkA[i] = b[2];
                             break;
                         }
                     }
-                }
                     func_00192308(0x8DD, 1);
                     break;
             }
@@ -939,9 +926,17 @@ void MsgRunCommands(void) {
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                 if (D_00236D28[b[0]].handle != (-1)) {
                 (*((s32 (**)(s32, SdStatus *)) 0x10222C))(D_00236D28[b[0]].handle, &stream);
-                if ((func_00192360(0x8CA)) ? (((f32) (stream.position * 1.2)) < w[0]) : (stream.position < w[0])) {
-                    if (stream.state != 0) {
-                        D_00236E24 -= 4;
+                if (func_00192360(0x8CA)) {
+                    if (((f32) (stream.position * 1.2)) < w[0]) {
+                        if (stream.state != 0) {
+                            D_00236E24 -= 4;
+                        }
+                    }
+                } else {
+                    if (stream.position < w[0]) {
+                        if (stream.state != 0) {
+                            D_00236E24 -= 4;
+                        }
                     }
                 }
                 return;
@@ -988,9 +983,6 @@ void MsgRunCommands(void) {
                 MsgSkipPage(0x10);
                 return;
         }
-        if (D_00236DFC) {
-            (*((s32 (**)(s32)) 0x1017F8))((*((s32 (**)(s32, s32)) 0x1017FC))(thread, (*((s32 (**)(void)) 0x101828))()));
-            return;
-        }
-    }
+    } while (!D_00236DFC);
+    (*((s32 (**)(s32)) 0x1017F8))((*((s32 (**)(s32, s32)) 0x1017FC))(thread, (*((s32 (**)(void)) 0x101828))()));
 }
