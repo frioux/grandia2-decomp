@@ -1,0 +1,6 @@
+data/
+disc/
+__pycache__/
+*.wav
+*.iso
+*.7z
