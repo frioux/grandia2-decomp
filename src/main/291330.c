@@ -25,3 +25,10 @@ void func_00291330(void) {
     func_00286158(&D_01142030, D_003F9F00);
     func_00285B18(0, 0);
 }
+
+extern s32 D_00401A80;
+extern s32 func_00291150(s32, s32, s32);
+
+void func_002913E8(s32 a, s32 b) {
+    D_00401A80 = func_00291150(D_00401A80, a, b);
+}

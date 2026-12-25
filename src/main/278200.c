@@ -11,3 +11,22 @@ s32 func_00278200(void *arg0, void **arg1) {
     }
     return temp_a2;
 }
+
+typedef struct  {
+    u8 pad[0x180004];
+    s32 left;
+} B;
+
+void func_00278248(B *b, s32 n) {
+    s32 take = b->left;
+    s32 have = take;
+    s32 m;
+    int less;
+
+    /* from the permuter: nothing plainer gets these registers */
+    do { if (b) { m = n; less = m < take; } else { m = n; less = m < take; } } while (0);
+    if (less) {
+        take = n;
+    }
+    b->left = have - take;
+}
