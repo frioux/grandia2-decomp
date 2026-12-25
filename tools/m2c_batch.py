@@ -143,15 +143,65 @@ def draft(name, body, blocks, options=()):
     declarations = [d if d.startswith("extern") else "extern " + d for d in declarations]
     declarations = [d for d in declarations if not re.search(rf"\b{name}\(", d)]
     definition = code[start.start():].strip() + "\n"
+    definition = bitwise(definition)
+    definition = definition.replace("*(void *)", "*(s32 *)")
+    definition = re.sub(r"\((s32|void) \(\*\)(\([^()]*\))\)(0x[0-9A-F]+)\(", r"(*(s32 (**)\2)\3)(", definition)
     # an address computed as a number is dereferenced as if it were a pointer
     definition = re.sub(r"(?<![\w\)\]] )\*\((?=0x[0-9A-F]+ \+ )", "*(s32 *)(", definition)
     # m2c calls the stack frame sp: it is the locals, below the saved registers
+    saved = [int(m.group(1), 16) for line in body if (m := re.search(r"\bsd\s+\$\w+, (0x\w+)\(\$sp\)", line))]
+    frame = min(saved, default=0)
     if re.search(r"(?<![\w.>])sp\b(?!\w)", definition):
-        saved = [int(m.group(1), 16) for line in body if (m := re.search(r"\bsd\s+\$\w+, (0x\w+)\(\$sp\)", line))]
-        if not saved or not min(saved):
+        if not frame:
             return None
-        definition = definition.replace("{\n", f"{{\n    u8 sp[{min(saved)}];\n", 1)
+        definition = definition.replace("{\n", f"{{\n    u8 sp[{frame}];\n", 1)
+    if frame:
+        definition = stack_slots(definition, frame)
     return soft_doubles(declarations, definition)
+
+
+def bitwise(definition):
+    """M2C_BITWISE(T, x): the same bits seen as a T."""
+    while m := re.search(r"M2C_BITWISE\(", definition):
+        (kind, value), end = arguments_at(definition, m.end())
+        if kind == "f32" and re.fullmatch(r"0x[0-9A-F]+|\d+", value):
+            new = repr(struct.unpack("<f", struct.pack("<I", int(value, 0) & 0xFFFFFFFF))[0]) + "f"
+        elif re.fullmatch(r"[A-Za-z_]\w*", value):
+            new = f"(*({kind} *)&{value})"
+        else:
+            new = f"(({kind}) ({value}))"
+        definition = definition[:m.start()] + new + definition[end:]
+    return definition
+
+
+def stack_slots(definition, size, declared_too=False):
+    """m2c's spNN variables that it did not declare (they lie in what it also
+    addresses as the frame) as places in one array; with `declared_too`, all of
+    them, so that the frame has one layout."""
+    declared = dict((name, kind) for kind, name in
+                    re.findall(r"^\s+([A-Za-z_]\w*(?: \*+)?) ?(sp[0-9A-F]+);$", definition, re.M))
+    used = set(re.findall(r"(?<![\w.>])sp[0-9A-F]+\b", definition))
+    slots = {n for n in used if declared_too or n not in declared}
+    if not slots or (declared_too and not declared):
+        return definition
+    for name in sorted(slots):
+        kind = declared.get(name, "s32").strip()
+        place = f"(sp + 0x{name[2:]})"
+        definition = re.sub(rf"^\s+{re.escape(kind)} ?{name};\n", "", definition, flags=re.M)
+        definition = re.sub(rf"(?<![\w&])&{name}\b", place, definition)
+        definition = re.sub(rf"(?<![\w.>]){name}\b", f"(*({kind} *){place})", definition)
+    if not re.search(r"^\s+u8 sp\[", definition, re.M):
+        definition = definition.replace("{\n", f"{{\n    u8 sp[{size}];\n", 1)
+    return definition
+
+
+def int_derefs(definition, kind):
+    """`*(a + b)` where neither is a pointer: load a `kind` there."""
+    out, last = [], 0
+    for m in re.finditer(r"(?<![\w\)\]] )(?<![\w\)\]])\*\((?!\w+ \*|\w+ \(\*)", definition):
+        out.append(definition[last:m.start()] + f"*({kind} *)(")
+        last = m.end()
+    return "".join(out) + definition[last:]
 
 
 def unscaled(definition):
@@ -178,6 +228,11 @@ def variants_of(declarations, definition):
     if pointers != declarations:
         found += [(pointers, f) for _, f in found[:]]
     found += [(d, unscaled(f)) for d, f in found if unscaled(f) != f]
+    # loads through numbers, at the widths they may have
+    found += [(d, int_derefs(f, kind)) for d, f in found[:1] for kind in ("s32", "u8", "u16", "s16")
+              if int_derefs(f, kind) != f]
+    if m := re.search(r"^\s+u8 sp\[(\d+)\];$", definition, re.M):
+        found += [(d, one) for d, f in found[:1] if (one := stack_slots(f, m.group(1), True)) != f]
     # the sources seem to lack prototypes: functions return int whether or not
     # the value is used, and take what they are given
     def as_int(declarations, definition):

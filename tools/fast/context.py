@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 TYPES = {"void", "char", "short", "int", "long", "float", "double", "signed", "unsigned", "const", "volatile",
-         "s8", "u8", "s16", "u16", "s32", "u32", "s64", "u64", "f32"}
+         "s8", "u8", "s16", "u16", "s32", "u32", "s64", "u64", "s128", "f32"}
 DEFINITION = re.compile(r"^(?!extern|typedef|static)([A-Za-z_][\w \t]*?[\w \t\*]*?)\b(\w+)\(([^;{]*?)\)\s*\{", re.M)
 EXTERN = re.compile(r"^extern\s+([^;(]*?)\b(\w+)\s*((?:\[\w*\])*)\s*;", re.M)
 
