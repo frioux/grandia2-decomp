@@ -3,14 +3,14 @@
   {
    "name": "SLUS_201.94",
    "functions": 2349,
-   "matched_functions": 1259,
+   "matched_functions": 1298,
    "code": 370896,
-   "matched_code": 51052,
+   "matched_code": 59156,
    "game": {
     "functions": 1530,
-    "matched_functions": 1186,
+    "matched_functions": 1225,
     "code": 196232,
-    "matched_code": 48356
+    "matched_code": 56460
    },
    "libraries": {
     "newlib libc": {
