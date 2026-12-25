@@ -109,8 +109,8 @@ Window flags (0x236CEA), from `MsgUpdate` (parked) and the layout code (matched)
 
 The map's message block starts with the offset to the message data, followed by
 the index: pairs of u16 (id, offset), ending with offset 0xFFFF. A message
-starts at `data + 8 * offset` (`MsgFind`, matched; the loader is 0x191048,
-read). A message is a script, run by `MsgRunCommands` (0x197378), in which
+starts at `data + 8 * offset` (`MsgFind` and `MsgSetMapData`, matched). A
+message is a script, run by `MsgRunCommands` (0x197378), in which
 code 0x17 opens a text box; the bytes that follow are page text, read by the
 layout code (0x194558), until the next 0x17. Bytes below 0x20 are control codes
 and the rest are characters; a character takes two bytes when the second is
