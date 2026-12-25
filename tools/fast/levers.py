@@ -152,6 +152,47 @@ def names_in(node):
     return {n.name for n, _, _ in walk(node) if isinstance(n, A.ID)}
 
 
+def effects(node, own):
+    """(read, written) by a statement, with "*" standing for memory, which
+    holds everything that is not one of `own`, the function's variables. None
+    for a statement nothing may move across: a label, a case, a jump."""
+    reads, writes = set(), set()
+
+    def target(lvalue):
+        if isinstance(lvalue, A.ID) and lvalue.name in own:
+            return {lvalue.name}
+        return {"*"} | ({lvalue.name} if isinstance(lvalue, A.ID) else set())
+
+    for n, _, _ in walk(node):
+        if isinstance(n, (A.Label, A.Case, A.Default, A.Goto, A.Return, A.Break, A.Continue)):
+            return None
+        if isinstance(n, A.ID):
+            reads.add(n.name)
+            if n.name not in own:
+                reads.add("*")
+        elif isinstance(n, A.ArrayRef) or isinstance(n, A.StructRef) and n.type == "->" \
+                or isinstance(n, A.UnaryOp) and n.op == "*":
+            reads.add("*")
+        if isinstance(n, A.Assignment):
+            writes |= target(n.lvalue)
+        elif isinstance(n, A.UnaryOp) and n.op in ("p++", "p--", "++", "--", "&"):
+            writes |= target(n.expr)
+        elif isinstance(n, A.FuncCall):     # may read or write any memory
+            reads.add("*")
+            writes.add("*")
+    return reads, writes
+
+
+def independent(a, b, own):
+    """Whether two neighbouring statements do the same in either order."""
+    x, y = effects(a, own), effects(b, own)
+    return x is not None and y is not None and not x[1] & (y[0] | y[1]) and not y[1] & x[0]
+
+
+def own_names(func):
+    return {d.name for d in locals_of(func) + params_of(func)}
+
+
 # --- the levers ----------------------------------------------------------------
 # Each is a generator: it changes the tree, yields a description, puts it back.
 
@@ -615,19 +656,22 @@ def loop_form(unit):
 
 
 def statement_order(unit):
-    """order of neighbouring statements"""
+    """order of neighbouring statements that don't depend on each other"""
+    own = own_names(unit.func)
     for owner, attr in list(blocks(unit.func)):
         items = getattr(owner, attr)
         for i in range(len(items) - 1):
             a, b = items[i], items[i + 1]
-            if isinstance(a, A.Decl) or isinstance(b, (A.Decl, A.Return, A.Break, A.Continue)):
+            if isinstance(a, A.Decl) or isinstance(b, A.Decl) or not independent(a, b, own):
                 continue
             for _ in replaced(owner, attr, items[:i] + [b, a] + items[i + 2:]):
                 yield f"swap statements {i + 1} and {i + 2}"
 
 
 def statement_move(unit):
-    """a statement several places earlier or later"""
+    """a statement several places earlier or later, past only statements it
+    does not depend on"""
+    own = own_names(unit.func)
     for owner, attr in list(blocks(unit.func)):
         items = getattr(owner, attr)
         for i, moved in enumerate(items):
@@ -637,6 +681,9 @@ def statement_move(unit):
             for j, at in enumerate(rest + [None]):
                 # neighbours are statement_order's; declarations stay first
                 if abs(j - i) <= 1 or isinstance(at, A.Decl):
+                    continue
+                crossed = items[i + 1:j + 1] if j > i else items[j:i]
+                if not all(independent(moved, other, own) for other in crossed):
                     continue
                 for _ in replaced(owner, attr, rest[:j] + [moved] + rest[j:]):
                     yield f"move statement {i + 1} to {j + 1}"
@@ -652,10 +699,11 @@ def call_arguments(unit):
         given = list(old.exprs) if old else []
         for extra in [A.ID(n) for n in names] + [A.Constant("int", "0")]:
             call.args = A.ExprList(given + [extra])
-            yield f"one more argument ({unit.generator.visit(extra)}) to {unit.generator.visit(call.name)}"
+            yield (f"one more argument ({unit.generator.visit(extra)}) to {unit.generator.visit(call.name)}"
+                   " [check the callee takes it]")
         if given:
             call.args = A.ExprList(given[:-1]) if len(given) > 1 else None
-            yield f"one argument less to {unit.generator.visit(call.name)}"
+            yield f"one argument less to {unit.generator.visit(call.name)} [check the callee]"
         call.args = old
         undo()
 
