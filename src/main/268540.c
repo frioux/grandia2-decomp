@@ -6,7 +6,6 @@ s32 func_00268540(void *a, s32 b) {
     return func_00268310(a, b, 0);
 }
 
-#include "ninja.h"
 
 extern s32 D_002E71A4;
 extern s32 D_00BB8B00;
