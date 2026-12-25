@@ -334,6 +334,8 @@ class Decompiler:
             base, offset = e.a
             t = e.t
             if offset == 0:
+                if base.kind == "bin" and base.a[0] == "+" and (found := self.local_element(base, t)):
+                    return found
                 if base.kind == "bin" and base.a[0] == "+":
                     return f"*({t} *){self.pointer(base)}"
                 return f"*({t} *){self.wrap(base)}"
@@ -462,6 +464,20 @@ class Decompiler:
             kind = f"struct {{ u8 pad[{number(offset)}]; {element} e[1]; }}"
             return f"((u8 *)&(({kind} *){self.wrap(x)})->e[{self.text(y.a[1])}])"
         return f"((u8 *)&(({element} *){self.wrap(x)})[{self.text(y.a[1])}])"
+
+    def local_element(self, address, t):
+        """v[i] of a local array, typed once all its uses are known (render)."""
+        _, x, y = address.a
+        for block, index in ((x, y), (y, x)):
+            if block.kind == "fp" and index.kind in ("bin", "moved") and "untyped" not in self.style:
+                if index.kind == "moved":
+                    continue
+                op, i, k = index.a
+                size = k.a[0] if op == "*" and k.kind == "k" else 1 << k.a[0] if op == "<<" and k.kind == "k" else 0
+                if size == SIZE[t]:
+                    self.addressed.add(block.a[0])
+                    return f"\x01{block.a[0]}\x02{t}\x02{self.text(i)}\x03"
+        return None
 
     def pointer(self, e):
         """An address sum: bytes added to a pointer."""
@@ -1745,6 +1761,7 @@ class Decompiler:
         offsets = sorted((set(self.slots) | self.addressed) - set(self.param_at))
         first = max([o + SIZE[t] for _, o, t in self.f.params] or [0])
         offsets = [o for o in offsets if first <= o < self.f.vars_size]
+        body, arrays = self.local_arrays(body)
         if any(o >= self.f.vars_size or o < 0 for o in (set(self.slots) | self.addressed)):
             raise Give("outside the frame")
         declarations, at, names, self.merged = [], first, {}, {}
@@ -1752,6 +1769,13 @@ class Decompiler:
         offsets, body = self.unions(offsets, body, declarations, names)
         for n, offset in enumerate(offsets):
             following = offsets[n + 1] if n + 1 < len(offsets) else self.f.vars_size
+            if offset in arrays:
+                t = arrays[offset]
+                self.padding(declarations, at, offset)
+                declarations.append(f"{t} v{offset:X}[{(following - offset) // SIZE[t]}];")
+                names[offset] = f"v{offset:X}"
+                at = following
+                continue
             if offset in names:             # a vector or union, declared in its place
                 self.padding(declarations, at, offset)
                 declarations.append(self.merged[offset])
@@ -1810,6 +1834,37 @@ class Decompiler:
                 depth += 1
         lines.append("}")
         return "\n".join(lines) + "\n"
+
+    def local_arrays(self, body):
+        """Put the element accesses into the text: v[i] where every use of the
+        block agrees on the element, else through casts."""
+        mark = re.compile("\x01(\\d+)\x02(\\w+)\x02([^\x01\x03]*)\x03")
+        types = {}
+        for line in body:
+            for offset, t in re.findall("\x01(\\d+)\x02(\\w+)\x02", line):
+                types.setdefault(int(offset), set()).add(t)
+        arrays = {}
+        for offset, found in types.items():
+            if len(found) == 1:
+                arrays[offset] = next(iter(found))
+            elif found == {"s32", "f32"}:
+                arrays[offset] = "f32"
+
+        def write(m):
+            offset, t, index = int(m[1]), m[2], m[3]
+            if offset not in arrays:
+                return f"*({t} *)((u8 *)ADDR{offset}_ + ({index}) * {SIZE[t]})"
+            if arrays[offset] != t:
+                return f"*({t} *)&v{offset:X}[{index}]"
+            return f"v{offset:X}[{index}]"
+
+        out = []
+        for line in body:
+            while mark.search(line):
+                line = mark.sub(write, line)
+            # a float cleared through the integer registers is `= 0` to a float too
+            out.append(re.sub(r"^\*\(s32 \*\)&(v[0-9A-F]+\[.*\]) = 0;$", r"\1 = 0;", line))
+        return out, arrays
 
     def vectors(self, offsets, body, declarations, names):
         """A block whose address is taken and whose other words are used by
@@ -1920,7 +1975,7 @@ def whole(lines):
 
 # the readings that differ only in the object code, so that only compiling tells
 FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
-         "nochain", "novector", "minus", "noreassoc", "nodefault"]
+         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped"]
 
 
 class Source:
