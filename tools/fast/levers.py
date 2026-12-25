@@ -919,6 +919,56 @@ def float_casts(unit):
             kind.names = old
 
 
+# --- repairing constants from the difference ------------------------------------
+
+def wrong_constants(ours, theirs):
+    """{number in our code: the disc's in its place}, from the instructions that
+    differ only in an offset, immediate or shift amount."""
+    def key(w):
+        if w >> 26:                                 # opcode and registers
+            return w >> 16
+        return w & 0xFFFFF83F if w & 0x3F in (0, 2, 3, 0x38, 0x3A, 0x3B, 0x3C, 0x3E, 0x3F) else w
+
+    found = []
+    matcher = difflib.SequenceMatcher(a=[key(w) for w in ours], b=[key(w) for w in theirs], autojunk=False)
+    for i, j, n in matcher.get_matching_blocks():
+        for a, b in zip(ours[i:i + n], theirs[j:j + n]):
+            if a == b or a >> 26 in (1, 2, 3, 4, 5, 6, 7, 0x14, 0x15):
+                continue                            # branches and jumps keep theirs
+            if not a >> 26:
+                x, y = (a >> 6) & 31, (b >> 6) & 31
+            else:
+                x, y = ((w & 0xFFFF) - 0x10000 if w & 0x8000 else w & 0xFFFF for w in (a, b))
+            if (x, y) not in found:
+                found.append((x, y))
+    return found
+
+
+def repair_constants(unit, wrong):
+    """a number that the difference says is another one"""
+    constants = [n for n, _, _ in walk(unit.func.body) if isinstance(n, A.Constant) and n.type == "int"]
+    for x, y in wrong[:12]:
+        # as written, negated after a minus sign, or counted in elements
+        for scale in (1, -1, 2, 4):
+            if x % scale or y % scale:
+                continue
+            sites = [n for n in constants if constant_value(n) == x // scale]
+            for group in ([sites] if len(sites) > 1 else []) + [[n] for n in sites[:8]]:
+                old = [n.value for n in group]
+                for n in group:
+                    n.value = hex(y // scale)
+                yield f"constant {x // scale} -> {y // scale}" + ("" if len(group) == 1 else " everywhere")
+                for n, value in zip(group, old):
+                    n.value = value
+
+
+def constant_value(node):
+    try:
+        return int(node.value.rstrip("uUlL"), 0)
+    except ValueError:
+        return None
+
+
 LEVERS = [tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
           global_array, switch_form, volatile, call_arguments, statement_move,
@@ -952,9 +1002,11 @@ class Search:
         self.tried = 0
         self.best = None        # (score, chain, source, g)
         self.seen = set()
+        self.wrong = {}         # (source, g) -> numbers to repair
         start = []
         for text in texts:
             result = engine.evaluate(text, [name], self.g)[name]
+            self.wrong[text, self.g] = wrong_constants(result.ours, result.theirs) if result.ours else []
             start.append((result.score, (), text, self.g))
         start.sort(key=lambda c: c[0])
         self.base = start[0][0]
@@ -968,7 +1020,9 @@ class Search:
                 unit = Unit(text, self.name)
             except Exception:       # noqa: B902 - pycparser can't read every draft
                 continue
-            for lever, description, new, new_g in variants(unit, g):
+            repairs = (("repair_constants", d, unit.render(), g)
+                       for d in repair_constants(unit, self.wrong.get((text, g), [])))
+            for lever, description, new, new_g in itertools.chain(repairs, variants(unit, g)):
                 if (new, new_g) in self.seen:
                     continue
                 self.seen.add((new, new_g))
@@ -998,6 +1052,8 @@ class Search:
                     continue
                 key = tuple(result.ours)
                 entry = (result.score, chain, text, g)
+                if result.score < beam[-1][0]:      # it may be taken further
+                    self.wrong[text, g] = wrong_constants(result.ours, result.theirs)
                 # one representative of each piece of code, the shortest chain
                 if key not in digests or (len(chain), chain) < (len(digests[key][1]), digests[key][1]):
                     digests[key] = entry
