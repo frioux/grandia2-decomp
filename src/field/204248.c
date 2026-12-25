@@ -1,10 +1,46 @@
 #include "common.h"
 
-extern void *D_002395B0;
+/* the map's entry points (docs/map-loading.md) */
+typedef struct {
+    u16 id;
+    u8 pad2[0x2A];
+} EntryPoint;
 
-s32 func_00204248(s32 arg0) {
-    if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(D_002395B0) + 0))) {
+typedef struct {
+    u32 count;
+    EntryPoint *entries;
+} EntryTable;
+
+extern EntryTable *D_002395B0;
+extern u8 *D_002395B4;
+extern s32 D_00247388;
+extern void func_00204828(void);
+
+s32 func_00204248(s32 index) {
+    if (index < 0 || index >= (s32) D_002395B0->count) {
         return 0;
     }
-    return *(s32 *)((u8 *)(D_002395B0) + 4) + (arg0 * 0x2C);
+    return (s32) D_002395B0->entries + index * 0x2C;
+}
+
+EntryPoint *func_00204280(u16 id) {
+    EntryTable *table = D_002395B0;
+    u32 count = table->count;
+    EntryPoint *entry = table->entries;
+    u32 i;
+
+    for (i = 0; i < count; i++, entry++) {
+        if (entry->id == id) {
+            return entry;
+        }
+    }
+    if (D_002395B0->count != 0) {
+        return D_002395B0->entries;
+    }
+    return NULL;
+}
+
+void func_002042E0(void) {
+    (*(s32 (**)(u8 *, s32, s32)) 0x10199C)(D_002395B4, 0, 0xB8);
+    D_00247388 = (*(s32 (**)(s32, s32, s32, void (*)(void))) 0x100250)(0x7A, 0xFF, 0, func_00204828);
 }
