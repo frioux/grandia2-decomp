@@ -44,7 +44,7 @@ typedef struct {
 
 extern Hud *D_00170900;
 
-void func_0014D3B8(void) {
+void TutorialStart(void) {
     Hud *hud = D_00170900;
     Gauge *gauge;
     Shape *shape;

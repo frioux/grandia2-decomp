@@ -63,10 +63,14 @@ them out of its game-code figure.
 | 0x26FA68-0x272000 | PowerVR textures and palettes (`pvr_ps2.c`) | |
 | 0x272000-0x274B18 | texture manager (`th_tex.c`) | |
 | 0x274B18-0x276540 | sound start-up, the IOP command queue, disc file access | small data |
-| 0x276540-0x2771C8 | (not identified) | |
+| 0x276540-0x2771C8 | GS packet helpers: GIF tags, register writes, DMA chains (`include/gs.h`) | |
 | 0x2771C8-0x279E30 | movie player (around `libmpeg`) | small data |
 | 0x279E30-0x27C218 | sound driver interface (`sd*`), `docs/stream-audio.md` | small data |
-| 0x28FE98-0x294618 | (not identified) | small data |
+| 0x28FE98-0x294618 | debug console and menu system: its own font, z-ordered windows, widgets, menus, pad and pointer input | small data |
+
+Inside the texture code, 0x270850-0x270E80 is the GS memory allocator: a
+doubly linked list of blocks counted in units of 64 words (the heap starts at
+unit 0x2BC0 and ends at 0x4000, the end of the 4 MB of GS memory).
 
 "Small data" code addresses globals through `$gp`, so its C files need
 `/* G: 8 */`.

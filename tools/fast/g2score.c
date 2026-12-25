@@ -8,7 +8,7 @@
  * stdin:
  *   S <name> <hexaddr>                        a symbol the linker would know
  *   T <func> <hexaddr> <n> <hexword>...       a function's original code
- *   J <id> <G> <len> <func>...\n<len bytes>   compile a source, score functions
+ *   J <id> <G> <nosched> <len> <func>...\n<len bytes>   compile a source, score functions
  * stdout, one line per job and function, in completion order:
  *   R <id> <func> <score> \t <notes> \t <hexword>...   (our linked code)
  *
@@ -540,7 +540,7 @@ static int align_tables(const char *path, const char *text, size_t len, int skew
 
 /* ---- jobs ---------------------------------------------------------------- */
 
-struct job { long id; int g, nfunc; char **funcs; char *src; size_t len; struct job *next; };
+struct job { long id; int g, nosched, nfunc; char **funcs; char *src; size_t len; struct job *next; };
 static struct job *head, *tail;
 static int done, queued, maxqueue;
 static pthread_mutex_t qlock = PTHREAD_MUTEX_INITIALIZER, olock = PTHREAD_MUTEX_INITIALIZER,
@@ -641,10 +641,7 @@ static void process(struct job *j, int worker) {
     argv[n++] = "-I";
     argv[n++] = (char *)incdir;
     argv[n++] = "-O2";
-    /* a file built without the first scheduling pass says so (compile.py) */
-    static const char nosched[] = "#pragma nosched\n";
-    char *at = memmem(j->src, j->len, nosched, sizeof nosched - 1);
-    if (at && (at == j->src || at[-1] == '\n')) argv[n++] = "-fno-schedule-insns";
+    if (j->nosched) argv[n++] = "-fno-schedule-insns";
     argv[n++] = "-o";
     argv[n++] = s;
     argv[n] = NULL;
@@ -795,6 +792,7 @@ int main(int argc, char **argv) {
             memset(j, 0, sizeof *j);
             j->id = atol(strtok_r(NULL, " \n", &save));
             j->g = atoi(strtok_r(NULL, " \n", &save));
+            j->nosched = atoi(strtok_r(NULL, " \n", &save));
             j->len = atol(strtok_r(NULL, " \n", &save));
             for (char *fn; (fn = strtok_r(NULL, " \n", &save));) {
                 j->funcs = xalloc(j->funcs, (j->nfunc + 1) * sizeof *j->funcs);

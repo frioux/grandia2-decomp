@@ -34,7 +34,7 @@ typedef struct {
 } LoadWork;
 
 extern ActorLines *D_00161B14;
-extern Move *D_00161AF0;
+extern Move *gPartyMoves;
 extern void *D_00161874;
 extern void VoicePlayStream(s32 sound);
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
@@ -58,7 +58,7 @@ void func_00156010(Object *object) {
         break;
     }
     case 2:
-        switch (D_00161AF0[object->move].kind) {
+        switch (gPartyMoves[object->move].kind) {
         case 3:
         case 6:
         case 10:

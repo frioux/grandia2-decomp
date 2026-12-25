@@ -1,7 +1,6 @@
 /* Parked, func_00141430. Not matching: the jump table is one case short and v0/v1 are swapped. */
 #include "common.h"
 
-#pragma nosched
 
 typedef struct {
     u8 pad0[0x1C];
