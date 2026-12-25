@@ -102,28 +102,28 @@
   {
    "name": "FIELD.BIN",
    "functions": 3458,
-   "matched_functions": 2472,
+   "matched_functions": 2645,
    "code": 772700,
-   "matched_code": 211180,
+   "matched_code": 249444,
    "game": {
     "functions": 3458,
-    "matched_functions": 2472,
+    "matched_functions": 2645,
     "code": 772700,
-    "matched_code": 211180
+    "matched_code": 249444
    },
    "libraries": {}
   },
   {
    "name": "BATTLE.BIN",
    "functions": 678,
-   "matched_functions": 306,
+   "matched_functions": 313,
    "code": 364156,
-   "matched_code": 41436,
+   "matched_code": 43252,
    "game": {
     "functions": 647,
-    "matched_functions": 275,
+    "matched_functions": 282,
     "code": 357764,
-    "matched_code": 35044
+    "matched_code": 36860
    },
    "libraries": {
     "libgcc": {
@@ -137,14 +137,14 @@
   {
    "name": "GR2TITLE.BIN",
    "functions": 290,
-   "matched_functions": 184,
+   "matched_functions": 198,
    "code": 63440,
-   "matched_code": 19448,
+   "matched_code": 21776,
    "game": {
     "functions": 259,
-    "matched_functions": 153,
+    "matched_functions": 167,
     "code": 57048,
-    "matched_code": 13056
+    "matched_code": 15384
    },
    "libraries": {
     "libgcc": {
@@ -179,14 +179,14 @@
   {
    "name": "ENDING.BIN",
    "functions": 183,
-   "matched_functions": 161,
+   "matched_functions": 162,
    "code": 30836,
-   "matched_code": 19620,
+   "matched_code": 19724,
    "game": {
     "functions": 152,
-    "matched_functions": 130,
+    "matched_functions": 131,
     "code": 24444,
-    "matched_code": 13228
+    "matched_code": 13332
    },
    "libraries": {
     "libgcc": {
@@ -237,5 +237,15 @@
    "name": "Decompiling game functions",
    "done": false
   }
- ]
+ ],
+ "modules": {
+  "functions": 1616,
+  "matched_functions": 1061,
+  "code": 1636060,
+  "matched_code": 623652,
+  "all_functions": 5819,
+  "all_matched_functions": 2687,
+  "all_code": 2784160,
+  "all_matched_code": 887536
+ }
 }
