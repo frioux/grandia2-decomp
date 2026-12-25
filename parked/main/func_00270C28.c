@@ -1,6 +1,4 @@
-/* permuter best, score 275 (it may carry permuter constructs). Earlier note:
- score 635: the disc has a 16-byte frame it never uses and reloads p->size 
-*/
+/* permuter best, score 60 (it may carry permuter constructs). */
 #include "common.h"
 
 typedef struct Block {
@@ -19,6 +17,7 @@ void func_00270C28(s32 addr) {
     Block *p;
     Block *n;
     volatile unsigned int pad;
+    struct Block *new_var2;
     struct Block *new_var;
     b = D_00BBB30C->next;
     while (b->addr != addr) {
@@ -34,7 +33,7 @@ void func_00270C28(s32 addr) {
     b->size &= 0x1FFFFFFF;
     b->frames = 0;
     D_00BBB318 += b->size;
-    p = b->prev;
+    p = (new_var2 = b->prev);
     if ((p == 0) || (p->size <= 0)) {
         goto next;
     }
