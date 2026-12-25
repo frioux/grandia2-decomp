@@ -1,0 +1,143 @@
+/* Not matching yet: score 3650. Differences left: not analysed beyond register
+ * allocation and the loop layout; written for behaviour. `count` is unset for
+ * a `kind` above 2, as on the disc. */
+#include "common.h"
+
+typedef struct {
+    u8 unk0[0x2C];
+} Texture;
+
+typedef struct {
+    u8 unk0[0xC];
+} Texlist;
+
+typedef struct {
+    Texlist *lists;
+    s32 count;
+} Sheet;
+
+extern s32 D_0023739C;
+extern s32 D_002373A0[];
+extern s32 D_002373C0[];
+extern u8 *D_0023A398;
+extern Sheet D_002397B8;
+extern Texlist D_002398A0[];
+
+void func_001A4540(void);
+void func_001A1E50(s32 arg0);
+void func_001A2048(Sheet *sheet);
+
+#define setTexture (*(void (**)(Texture *, void *, s32, s32, s32))0x100A18)
+#define setTexlist (*(void (**)(Texlist *, Texture *, s32, s32))0x100A20)
+
+void func_001A2980(s32 kind) {
+    Texture textures[8];
+    s32 count;
+    s32 used;
+    u8 *p;
+    s32 i;
+
+    func_001A4540();
+    switch (kind) {
+    case 0:
+        count = 6;
+        break;
+    case 1:
+        count = 8;
+        break;
+    case 2:
+        count = 7;
+        break;
+    }
+    for (i = D_0023739C; i < count; i++) {
+        D_002373A0[i] = D_002373A0[i - 1] + 1;
+        D_002373C0[i] = D_002373C0[i - 1] + 1;
+    }
+    used = 0;
+    func_001A1E50(4);
+    p = D_0023A398 + 4;
+    p += *(s32 *) p + 4;
+    if (kind != 2) {
+        s32 *row = D_002373C0;
+        s32 n = 0;
+
+        do {
+            s32 size;
+
+            p += 4;
+            size = *(s32 *) p;
+            if (*row * 2 == n) {
+                s32 attr;
+                s32 width;
+                s32 height;
+
+                p += 4;
+                attr = *(s32 *) p;
+                p += 4;
+                width = *(s16 *) p;
+                p += 2;
+                height = *(s16 *) p;
+                p += 2;
+                setTexture(&textures[used], p, attr | 0x8000, width, height);
+                p += size - 8;
+                setTexlist(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
+                if (kind == 1) {
+                    p += 8;
+                    attr = *(s32 *) p;
+                    p += 4;
+                    width = *(s16 *) p;
+                    p += 2;
+                    height = *(s16 *) p;
+                    n++;
+                    p += 2;
+                    setTexture(&textures[used + 4], p, attr | 0x8000, width, height);
+                    p += size - 8;
+                    setTexlist(&D_002398A0[used + 4], &textures[used + 4], 0x8B000004 + used, 0x40800000);
+                }
+                row++;
+                used++;
+                if (row[-1] >= 5) {
+                    n = 0;
+                    p = D_0023A398 + 4;
+                    p += *(s32 *) p + 4;
+                    p += 4;
+                    size = *(s32 *) p;
+                    p += size + 4;
+                }
+            } else {
+                p += size + 4;
+            }
+            if (kind == 0 && used >= count) {
+                break;
+            }
+            n++;
+            if (kind == 1 && used * 2 >= count) {
+                break;
+            }
+        } while (n < 0x30);
+    } else {
+        for (i = 6; i >= 0; i--) {
+            s32 size;
+            s32 attr;
+            s32 width;
+            s32 height;
+
+            p += 4;
+            size = *(s32 *) p;
+            p += 4;
+            attr = *(s32 *) p;
+            p += 4;
+            width = *(s16 *) p;
+            p += 2;
+            height = *(s16 *) p;
+            p += 2;
+            setTexture(&textures[used], p, attr | 0x8000, width, height);
+            setTexlist(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
+            used++;
+            p += size - 8;
+        }
+    }
+    D_002397B8.lists = D_002398A0;
+    D_002397B8.count = count;
+    func_001A2048(&D_002397B8);
+}

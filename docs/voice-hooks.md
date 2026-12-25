@@ -70,7 +70,7 @@ buffer at 0x236E20, and `MsgRunBuiltin` (matched) runs one as id 0x1FFF.
 ## Who is speaking
 
 The face number of code 0x18 picks both the picture and the name plate, so it
-identifies the speaker (`MsgPortraitShow` matched, `MsgNameCopy` parked).
+identifies the speaker (`MsgPortraitShow` matched, `MsgNameCopy` matched).
 
 - The name is line `face` (from 0) of message 0x1100 of the map, or of 0x1101
   when game flag 0x8F9 is set.

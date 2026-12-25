@@ -1,4 +1,5 @@
-#pragma nosched
+/* PARKED at score 220: the disc stores sound and handle before it loads v.x
+ * and multiplies; ours does both a few slots later, with other FPU registers. */
 #include "common.h"
 #include "field_msg.h"
 
@@ -30,7 +31,10 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
     s32 error;
     s32 bad;
 
-    bad = handle < 0;
+    bad = 0;
+    if (handle < 0) {
+        bad++;
+    }
     if (handle >= 0x40) {
         bad++;
     }
@@ -42,25 +46,23 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
         f32 z = position[2];
         f32 y = position[1];
         f32 x = position[0];
-//P
         v.w = 1.0f;
         base = D_00239E08;
         v.x = x;
         v.y = y;
         v.z = z;
-//E
     }
     func_002148A8((f32 *)&v, (f32 *)&v);
     request.x = v.x;
-    request.z = v.z - base * (1.0f - D_0023722C);
     request.y = -v.y;
+    request.z = v.z - base * (1.0f - D_0023722C);
     request.sound = sound;
     request.handle = handle;
     error = sdPlayAtRequest(&request);
     if (error == 0) {
         return 0;
     }
-    sdStop(handle);
+    (*(s32 (**)(s32))0x102240)(handle);
     if (error == -8) {
         return 0;
     }

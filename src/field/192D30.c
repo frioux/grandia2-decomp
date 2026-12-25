@@ -1,4 +1,3 @@
-/* PARKED: see the score; register allocation and store order. */
 #include "common.h"
 #include "field_msg.h"
 
@@ -19,30 +18,28 @@ static inline s32 lineCells(u16 lines) {
     return ((lines * 0x18) >> 4) + (lines & 1) + 1;
 }
 
-static inline s32 widthCells(u16 width) {
-    s32 cells = width >> 4;
-
-    if (width & 0xF) {
-        cells++;
-    }
-    return cells;
-}
-
-/* Sets up the frame of a box of `type` and returns its cells. */
+/* Sets up the frame of a box of `type` and writes its cells through the pointers. */
 void MsgBoxSetup(u8 type, u8 *left, u8 *top, u8 *right, u8 *bottom, u16 lines, u16 width, u8 *kind) {
     BoxPlaces places = D_0023FBE8;
+    u32 cells;
     u8 box = places.kind[type].box;
     MsgBox *b = &gBoxes[box];
+    u8 x;
+    u8 y;
 
     b->kind = type;
-    b->top = places.kind[type].top;
-    b->left = places.kind[type].left;
-    b->right = places.kind[type].right;
     b->flags = BOX_OPENING;
+    b->left = x = places.kind[type].left;
+    b->top = y = places.kind[type].top;
+    b->right = places.kind[type].right;
     b->bottom = places.kind[type].bottom;
     if (type == 2) {
-        b->right = places.kind[type].left + widthCells(width) + 3;
-        b->bottom = places.kind[type].top + lineCells(lines);
+        cells = width >> 4;
+        if (width & 0xF) {
+            cells++;
+        }
+        b->right = x + cells + 3;
+        b->bottom = y + lineCells(lines);
     }
     if (type == 3) {
         b->left = b->right - (width >> 4);
@@ -53,14 +50,20 @@ void MsgBoxSetup(u8 type, u8 *left, u8 *top, u8 *right, u8 *bottom, u16 lines, u
         b->bottom = b->top + lineCells(lines);
     }
     if (type == 4 || type == 5) {
-        u32 cells = widthCells(width);
-
-        gBoxes[box].left = places.kind[type].left - (cells >> 1) - (cells & 1);
+        cells = width >> 4;
+        if (width & 0xF) {
+            cells++;
+        }
+        gBoxes[box].left = places.kind[type].left - ((u32)cells >> 1) - (cells & 1);
+        gBoxes[box].right = places.kind[type].right + ((u32)cells >> 1) + 1;
         gBoxes[box].bottom = places.kind[type].top + lineCells(lines);
-        gBoxes[box].right = places.kind[type].right + (cells >> 1) + 1;
     }
     if (type == 6) {
-        gBoxes[box].left = places.kind[6].left - widthCells(width) - 1;
+        cells = width >> 4;
+        if (width & 0xF) {
+            cells++;
+        }
+        gBoxes[box].left = places.kind[6].left - cells - 1;
         gBoxes[box].right = places.kind[6].right;
         gBoxes[box].bottom = places.kind[6].top + lineCells(lines);
     }

@@ -1,0 +1,115 @@
+#include "common.h"
+#include "field_text.h"
+
+typedef struct {
+    s8 entry;
+    s8 rank;
+    s8 limit;
+    u8 unk3;
+} Skill;
+
+typedef struct {
+    Skill skill[6];
+} Set;
+
+typedef struct {
+    u8 pad0[0x1A];
+    u8 set;
+} Link;
+
+typedef struct {
+    u8 pad0[0x44];
+    u32 link;
+    u8 pad48[8];
+} Item;
+
+typedef struct {
+    u8 name[0x12];
+    s8 kind;
+    u8 pad13[0x34 - 0x13];
+    s16 need[0x1A];
+} Entry;
+
+typedef struct {
+    u8 pad0[8];
+    s32 points8;
+    s32 pointsC;
+} Save;
+
+extern Item *D_0023A368;
+extern Entry *D_0023A384;
+extern Set *D_0023A378;
+extern Save *D_0023A358;
+extern u16 D_002397EC;
+extern u8 D_00236DF9;
+extern s32 D_002388E0[];
+extern s32 D_002397D8;
+
+void func_0019FE38(TextRender *render, s32 length);
+void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+
+void func_001A5318(s32 id, s32 index, s32 line) {
+    Save *save = D_0023A358;
+    Item *item = D_0023A368;
+    Set *set = D_0023A378;
+    Entry *entry = D_0023A384;
+    s32 total;
+    s32 i;
+
+    if (id != -1) {
+        item += id;
+        if (item->link == 0xFFFFFFFF) {
+            func_0019FA00(D_002388E0[0], &D_002397D8, line, 0x100);
+        }
+        set += ((Link *) ((u8 *) D_0023A368 + item->link))->set;
+        total = 0;
+        for (i = 0; i < 6; i++) {
+            total += set->skill[i].rank;
+        }
+        entry += set->skill[index].entry;
+    } else if (index != id) {
+        entry += index;
+    }
+    if (D_002397EC == 0x4110) {
+        D_00236DF9 = 0xF;
+        if (total < set->skill[index].limit) {
+            D_00236DF9 = 0xE;
+        }
+        if (entry->kind == 1) {
+            if (save->points8 < entry->need[set->skill[index].rank]) {
+                D_00236DF9 = 0xE;
+            }
+        }
+        if (entry->kind == 2) {
+            if (save->pointsC < entry->need[set->skill[index].rank]) {
+                D_00236DF9 = 0xE;
+            }
+        }
+        if (set->skill[index].rank >= 5) {
+            D_00236DF9 = 0xE;
+        }
+    }
+    if (D_002397EC == 0x5200 && set->skill[index].rank == 0) {
+        D_00236DF9 = 0xE;
+    }
+    if (id != -1 || index != id) {
+        if (id != -1 && set->skill[index].rank == 0) {
+            func_0019FA00(D_002388E0[0], &D_002397D8, line, 0x100);
+        } else {
+            TextRender r;
+    
+            r.texture = &D_002397D8;
+            r.page = line;
+            r.width = 0xD8;
+            r.height = 0x18;
+            r.x = 0;
+            r.y = 0;
+            r.stride = 0x100;
+            r.text = entry;
+            func_0019FE38(&r, 0x12);
+        }
+    } else {
+        func_0019FA00(D_002388E0[0], &D_002397D8, line, 0x100);
+    }
+    D_00236DF9 = 0xF;
+}
