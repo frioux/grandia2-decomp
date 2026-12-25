@@ -37,3 +37,19 @@ void func_00121B90(s32 mode) {
     (*(void (**)(s32, u8 *, f32 *))0x100428)(0, D_00164B8C, out);
     (*(void (**)(f32, f32, f32))0x1004D8)(out[0], out[1], out[2]);
 }
+
+/* func_00121B90 with the second value taken part of the way to two minus itself. */
+void func_00121C68(s32 mode, f32 t) {
+    f32 out[3];
+    f32 second;
+
+    (*(void (**)(f32, f32, f32))0x1004DC)(D_00164B50.x, D_00164B50.y, D_00164B50.z);
+    second = (2.0f - D_00164B50.unk8) * t + D_00164B50.unk8;
+    if (mode == 1) {
+        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale, second);
+    } else {
+        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale * D_0016D724, second);
+    }
+    (*(void (**)(s32, u8 *, f32 *))0x100428)(0, D_00164B8C, out);
+    (*(void (**)(f32, f32, f32))0x1004D8)(out[0], out[1], out[2]);
+}
