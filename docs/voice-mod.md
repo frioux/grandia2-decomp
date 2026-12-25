@@ -149,9 +149,9 @@ The read takes about 20 vertical blanks (a third of a second) in the emulator;
 at a page it was a visible stall, during a map load it is not. If the pack is
 missing or is not one, the mod does nothing.
 
-**Memory.** The field mod is 14 KB above the field program's `.bss` (25 KB free
-there), 12 KB of it the buffer for one map's index. The battle mod is about as
-large, of 30 KB free.
+**Memory.** The field mod is 15 KB above the field program's `.bss` (25 KB
+free there) and the battle mod as much (of 30 KB); 12 KB of each is the buffer
+for one index.
 
 ## Testing
 
