@@ -38,3 +38,27 @@ void func_00109770(void) {
     (*(void (**)(s32))0x10099C)(0);
     NO_TAIL_CALL();
 }
+
+/* Reads a decimal number from the battle configuration text, and with
+ * `skip` 1 the rest of its line. */
+s32 func_00109890(char **cursor, s32 skip) {
+    s32 value = 0;
+    u32 zero;
+
+    while (**cursor == ' ' || **cursor == '\t') {
+        (*cursor)++;
+    }
+    while ((u8)(**cursor - '0') < 10) {
+        zero = '0';
+        value *= 10;
+        value = value - zero + **cursor;
+        (*cursor)++;
+    }
+    if (skip == 1) {
+        while (**cursor != '\n') {
+            ++*cursor;
+        }
+        ++*cursor;
+    }
+    return value;
+}
