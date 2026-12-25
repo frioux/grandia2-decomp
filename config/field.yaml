@@ -357,7 +357,6 @@ segments:
       - [0x026A08, c, 19EA08]
       - [0x026AD8, c, 19EAD8]
       - [0x026BB8, c, 19EBB8]
-      - [0x026BC8, asm, 19EBC8]
       - [0x026C30, c, 19EC30]
       - [0x026D68, c, 19ED68]
       - [0x026EA0, asm, 19EEA0]
