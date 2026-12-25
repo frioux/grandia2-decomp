@@ -115,59 +115,87 @@
   },
   {
    "name": "BATTLE.BIN",
-   "functions": 677,
-   "matched_functions": 61,
-   "code": 364152,
-   "matched_code": 2564,
+   "functions": 678,
+   "matched_functions": 143,
+   "code": 364156,
+   "matched_code": 12712,
    "game": {
-    "functions": 677,
-    "matched_functions": 61,
-    "code": 364152,
-    "matched_code": 2564
+    "functions": 647,
+    "matched_functions": 112,
+    "code": 357764,
+    "matched_code": 6320
    },
-   "libraries": {}
+   "libraries": {
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
+    }
+   }
   },
   {
    "name": "GR2TITLE.BIN",
-   "functions": 289,
-   "matched_functions": 69,
-   "code": 63436,
-   "matched_code": 2652,
+   "functions": 290,
+   "matched_functions": 138,
+   "code": 63440,
+   "matched_code": 12312,
    "game": {
-    "functions": 289,
-    "matched_functions": 69,
-    "code": 63436,
-    "matched_code": 2652
+    "functions": 259,
+    "matched_functions": 107,
+    "code": 57048,
+    "matched_code": 5920
    },
-   "libraries": {}
+   "libraries": {
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
+    }
+   }
   },
   {
    "name": "GR2MOVIE.BIN",
    "functions": 48,
-   "matched_functions": 2,
+   "matched_functions": 33,
    "code": 12764,
-   "matched_code": 28,
+   "matched_code": 6420,
    "game": {
-    "functions": 48,
+    "functions": 17,
     "matched_functions": 2,
-    "code": 12764,
+    "code": 6372,
     "matched_code": 28
    },
-   "libraries": {}
+   "libraries": {
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
+    }
+   }
   },
   {
    "name": "ENDING.BIN",
    "functions": 183,
-   "matched_functions": 34,
+   "matched_functions": 122,
    "code": 30836,
-   "matched_code": 996,
+   "matched_code": 12084,
    "game": {
-    "functions": 183,
-    "matched_functions": 34,
-    "code": 30836,
-    "matched_code": 996
+    "functions": 152,
+    "matched_functions": 91,
+    "code": 24444,
+    "matched_code": 5692
    },
-   "libraries": {}
+   "libraries": {
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
+    }
+   }
   },
   {
    "name": "COPYLOGO.BIN",
