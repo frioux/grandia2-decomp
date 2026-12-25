@@ -1,7 +1,5 @@
 #include "common.h"
 
-/* PARKED at score 425: the two step increments are merged here and not on the disc. */
-
 extern s8 D_002372B8; /* step */
 extern s32 D_00246840[9];
 extern u8 *D_0023A3AC;
@@ -11,8 +9,8 @@ s32 func_00208260(s32 file, s32 part, void *(*alloc)(s32));
 s32 func_002081E8(s32 request);
 s32 func_00208238(s32 request);
 void *func_00208210(s32 request);
-void func_002081C8(s32 request);
-void func_00208BF0(void *buffer);
+s32 func_002081C8(s32 request);
+s32 func_00208BF0(void *buffer);
 
 #define memCopy (*(void (**)(void *, void *, s32))0x1007A8)
 
