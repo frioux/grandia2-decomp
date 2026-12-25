@@ -29,3 +29,21 @@ void func_00207578(s32 index, s32 bit, s32 value) {
         }
     }
 }
+
+/* whether a script flag has a value */
+s32 func_002075C0(s32 index, s32 bit, s32 value) {
+    if (index >= 0) {
+        if (index < 0x21) {
+            u8 flags = D_0023A358->flags[index];
+
+            if (value != 0) {
+                if ((flags >> bit) & 1) {
+                    return 1;
+                }
+            } else if (!((flags >> bit) & 1)) {
+                return 1;
+            }
+            return 0;
+        }
+    }
+}
