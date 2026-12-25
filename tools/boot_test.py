@@ -32,6 +32,7 @@ import ctypes
 import fcntl
 import os
 import re
+import resource
 import shutil
 import signal
 import struct
@@ -345,6 +346,9 @@ def main():
     lock = open(args.dir / "lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)  # one emulator at a time
     prepare(args, out)
+    # gamescope tends to segfault as it shuts down, harmlessly: keep that out of
+    # the machine's crash reports (and its desktop's notifications)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     began = time.monotonic()
     command = ["gamescope", "--backend", "headless", "-w", "640", "-h", "480", "-W", "640", "-H", "480", "--",
                sys.executable, str(Path(__file__).resolve()), "--inner", *sys.argv[1:]]
