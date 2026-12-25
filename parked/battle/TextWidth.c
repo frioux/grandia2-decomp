@@ -2,7 +2,7 @@
 
 extern u8 *D_0016CC08;
 
-s32 func_00117628(u8 *text, s32 len) {
+s32 TextWidth(u8 *text, s32 len) {
     s32 width = 0;
     u8 c;
 

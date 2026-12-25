@@ -38,7 +38,7 @@ typedef struct {
     u8 unk1C[0x50];
 } Move;
 
-extern Move *D_00161AF0;
+extern Move *gPartyMoves;
 extern Choice *D_00161AF4;
 extern f32 D_00166058[];
 
@@ -56,7 +56,7 @@ s32 func_0015B658(Actor *actor, s32 type) {
         chosen = 0;
         for (i = 0; i < 18; i++) {
             if (choices[i].level > 0) {
-                move = &D_00161AF0[choices[i].move];
+                move = &gPartyMoves[choices[i].move];
                 if (move->type == 1 &&
                     actor->unk13C >= (s32)(*(f32 (**)(f32))0x10193C)(move->cost * D_00166058[actor->index] + 0.001f) &&
                     (type != 0 || move->usable == 1) && (type != 1 || move->usable != type) && best < move->weight) {
