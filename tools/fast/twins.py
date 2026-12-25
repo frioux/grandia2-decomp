@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
-"""Reuse matched C for the copies of a function in the other programs.
+"""Reuse matched C for the copies and near-copies of a function.
 
     twins.py <binary>...
 
 The overlays share a lot of code. For every function of <binary> still in
 assembly, this looks in all seven programs for a matched function with the same
 instructions apart from addresses, rewrites its C with this program's
-addresses (read off the two copies) and scores it. Matches are written to
-build/twins/<binary>/; put them into the tree with
+addresses (read off the two copies) and scores it.
+
+A near-copy has the same instructions apart from constants and offsets as well.
+The donor's C is rewritten the same way, then each number in it that stands for
+a differing immediate (itself, scaled by an element size, a float, or the size
+of a struct's padding) is replaced, one edit at a time, keeping what scores
+closest, until it matches or nothing helps.
+
+Matches are written to build/twins/<binary>/; put them into the tree with
 add_wins.py <binary> --dir build/twins/<binary>.
 """
 
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -20,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import core  # noqa: E402
 import remote  # noqa: E402
 from binaries import BY_NAME  # noqa: E402
+from decomp import in_c  # noqa: E402
 
 OUT = core.ROOT / "build/twins"
 
@@ -61,6 +70,109 @@ def analyse(words):
     return tuple(shape[:core.trim(shape)]), refs
 
 
+# ops whose low 16 bits are not a constant: branches and the coprocessors'
+KEPT = (0, 1, 2, 3, 4, 5, 6, 7, 0x10, 0x11, 0x12, 0x14, 0x15, 0x16, 0x17, 0x1C)
+
+
+def loose(words):
+    """The words with every constant, offset and call target blanked."""
+    out = [w & 0xFC000000 if w >> 26 in (2, 3) else w if w >> 26 in KEPT else w & 0xFFFF0000 for w in words]
+    return tuple(out[:core.trim(out)])
+
+
+def constants(theirs, ours):
+    """[(donor's, ours)] for the immediates that differ, integers and floats."""
+    found = set()
+    for i, (x, y) in enumerate(zip(theirs, ours)):
+        op = x >> 26
+        if x == y or op in KEPT:
+            continue
+        a, b = x & 0xFFFF, y & 0xFFFF
+        if op == 0x0F:      # lui: a float, or the upper half of a constant
+            for low_a, low_b in [(0, 0), (lower(theirs, i), lower(ours, i))]:
+                p, q = (a << 16) + low_a & 0xFFFFFFFF, (b << 16) + low_b & 0xFFFFFFFF
+                found.add((p, q))
+                found.add((as_float(p), as_float(q)))
+        else:
+            found.add((sext(a), sext(b)))
+            found.add((a, b))
+    return sorted(found, key=repr)
+
+
+def lower(words, i):
+    """The half an ori or addiu adds to the lui at i."""
+    register = (words[i] >> 16) & 31
+    for w in words[i + 1:i + 5]:
+        if w >> 26 in (9, 13) and (w >> 21) & 31 == register:
+            return w & 0xFFFF if w >> 26 == 13 else sext(w & 0xFFFF)
+    return 0
+
+
+def as_float(bits):
+    return struct.unpack("<f", struct.pack("<I", bits & 0xFFFFFFFF))[0]
+
+
+NUMBER = re.compile(r"(?<![\w.])(?:0x[0-9A-Fa-f]+|\d+\.\d*(?:e-?\d+)?f?|\d+)(?![\w.])")
+
+
+def edits(text, pairs):
+    """Sources with one number (or every copy of one) replaced."""
+    start = text.index('#include')
+    found = {}
+    numbers = [m for m in NUMBER.finditer(text, start) if not text[:m.start()].endswith("#include \"")]
+    for m in numbers:
+        token = m.group(0)
+        floating = "." in token
+        value = float(token.rstrip("f")) if floating else int(token, 0)
+        new = []
+        for a, b in pairs:
+            if floating:
+                if isinstance(a, float) and abs(a - value) <= 1e-6 * abs(value):
+                    new.append(f"{b!r}" + ("f" if token.endswith("f") else ""))
+                continue
+            if isinstance(a, float):
+                if a == value and b == b and b == int(b):
+                    new.append(str(int(b)))
+                continue
+            if a == value:
+                new.append(f"{b:#x}" if b >= 10 else str(b))
+            for scale in (2, 4, 8, 16):
+                if value * scale == a and b % scale == 0:
+                    new.append(str(b // scale))
+            # the padding in front of a member, or an array's length
+            if text[:m.start()].rstrip().endswith("[") and value + b - a > 0:
+                new.append(f"{value + b - a:#x}")
+                for scale in (2, 4):
+                    if (b - a) % scale == 0 and value + (b - a) // scale > 0:
+                        new.append(f"{value + (b - a) // scale:#x}")
+        for n in dict.fromkeys(new):
+            if n != token:
+                found[text[:m.start()] + n + text[m.end():]] = None
+                same = [x for x in numbers if x.group(0) == token]
+                if len(same) > 1:
+                    whole = text
+                    for x in reversed(same):
+                        whole = whole[:x.start()] + n + whole[x.end():]
+                    found[whole] = None
+    return list(found)
+
+
+def climb(engine, func, text, pairs, rounds=10, width=200):
+    """The matching C, or None: hill climbing over edits()."""
+    score = engine.evaluate(text, [func])[func].score
+    for _ in range(rounds):
+        if score == 0 or score >= core.FAILED:
+            break
+        best, seen = None, edits(text, pairs)[:width]
+        for i, result in engine.stream((i, t, [func], None) for i, t in enumerate(seen)):
+            if result.score < score:
+                score, best = result.score, seen[i]
+        if best is None:
+            break
+        text = best
+    return text if score == 0 else None
+
+
 DEFINITION = re.compile(r"^(?!extern|typedef)[A-Za-z][\w \t\*]*?\b(\w+)\([^;{]*\)\s*\{.*?^\}\n", re.M | re.S)
 
 
@@ -94,6 +206,7 @@ def main():
                        fetch=[f"build/twins/{b}" for b in sys.argv[1:]])
     binaries = {name: core.Binary(name) for name in BY_NAME}
     donors = {}             # shape -> [(binary, function, file, references)]
+    near = {}               # loose shape -> the same
     matched = {}            # binary -> names in C
     for name, binary in binaries.items():
         matched[name] = set()
@@ -101,28 +214,56 @@ def main():
             for func in core.definitions(path.read_text()):
                 matched[name].add(func)
                 if func in binary.targets:
-                    shape, refs = analyse(binary.target(func)[1])
-                    donors.setdefault(shape, []).append((name, func, path, refs))
+                    words = binary.target(func)[1]
+                    shape, refs = analyse(words)
+                    donor = (name, func, path, refs)
+                    donors.setdefault(shape, []).append(donor)
+                    near.setdefault(loose(words), []).append(donor)
+        # what the config gives to C files under other names (libgcc) is done
+        covered = in_c(name)
+        matched[name] |= {f for f, (address, _) in binary.targets.items() if covered(address)}
 
     for name in sys.argv[1:]:
         binary = binaries[name]
-        jobs = []
+        jobs, climbs = [], {}
+
+        def translated(donor, func, refs):
+            donor_name, donor_func, path, theirs = donor
+            return translate(only(path.read_text(), donor_func), dict(zip(theirs, refs)), binaries[donor_name],
+                             donor_func, func)
+
         for func in sorted(set(binary.targets) - matched[name]):
             address, words = binary.target(func)
             shape, refs = analyse(words)
             if len(shape) < 2:
                 continue
-            for donor_name, donor_func, path, theirs in donors.get(shape, [])[:4]:
-                addresses = dict(zip(theirs, refs))
-                text = translate(only(path.read_text(), donor_func), addresses, binaries[donor_name],
-                                 donor_func, func)
-                jobs.append((func, f"{donor_name} {donor_func}", text))
+            exact = donors.get(shape, [])[:4]
+            for donor in exact:
+                jobs.append((func, f"{donor[0]} {donor[1]}", translated(donor, func, refs)))
+            others = [d for d in near.get(loose(words), []) if d not in exact]
+            # one donor per file of origin and constants, a few in all
+            found = {}
+            for donor in exact[:1] + others:
+                theirs = binaries[donor[0]].target(donor[1])[1]
+                pairs = constants(theirs, words)
+                if pairs:
+                    found.setdefault(repr(pairs), (donor, pairs))
+            climbs[func] = list(found.values())[:4]
         won = {}
         if jobs:
             found = core.batch(binary, [(text, [func], None) for func, _, text in jobs])
             for (func, origin, text), result in zip(jobs, found):
                 if result[func].score == 0:
                     won.setdefault(func, (origin, text))
+        with core.Engine(binary) as engine:
+            for func, tries in sorted(climbs.items()):
+                if func in won:
+                    continue
+                refs = analyse(binary.target(func)[1])[1]
+                for donor, pairs in tries:
+                    if text := climb(engine, func, translated(donor, func, refs), pairs):
+                        won[func] = (f"{donor[0]} {donor[1]} with other constants", text)
+                        break
         directory = OUT / name
         directory.mkdir(parents=True, exist_ok=True)
         for old in directory.glob("*.c"):
@@ -130,7 +271,8 @@ def main():
         for func, (origin, text) in won.items():
             (directory / f"{func}.c").write_text(text)
             print(f"  {name} {func} <- {origin}")
-        print(f"{name}: {len(won)} matches from {len({f for f, _, _ in jobs})} candidates")
+        print(f"{name}: {len(won)} matches from {len({f for f, _, _ in jobs} | set(climbs))} candidates, "
+              f"{sum('constants' in o for o, _ in won.values())} by near-copies")
 
 
 if __name__ == "__main__":
