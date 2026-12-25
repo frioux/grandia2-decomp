@@ -100,3 +100,18 @@ clean:
 	$(RM) -r asm assets linker_scripts $(BUILD)
 
 .PHONY: all setup split check verify progress progress-publish clean
+
+# --- disc image ---------------------------------------------------------------
+# Runs outside the container (it only needs python3 and the original image):
+# tools/remote.sh --host make iso. BUILDDIR is the code files to put in,
+# FILES a tree of further files to replace or add.
+
+ISO ?= $(HOME)/Grandia II (USA).iso
+BUILDDIR ?= $(BUILD)
+ISO_OUT ?= iso/grandia2.iso
+FILES ?=
+
+iso:
+	python3 tools/iso_build.py "$(ISO)" $(ISO_OUT) --build $(BUILDDIR) $(if $(FILES),--files $(FILES)) $(ISOFLAGS)
+
+.PHONY: iso
