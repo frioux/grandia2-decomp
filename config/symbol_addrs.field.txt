@@ -125,3 +125,13 @@ MsgRunBuiltin = 0x00196500; // builds a 13-byte script and runs it as message 0x
 VecSnapToAxisB = 0x00196BD8;
 gFieldMap = 0x00239828; // map number, set once loading is done (names the map's .AFS archive)
 gFieldMapRequest = 0x00239494; // map number being loaded
+
+// map loading (docs/map-loading.md)
+gFieldMapList = 0x00239490; // the maps that have an .AFS archive (count, then numbers), read from the directory
+gFieldEntry = 0x0023949C; // entry point of the requested map, -1 for none
+gFieldAreaChanged = 0x002394A0; // the high byte of the map number changed
+gFieldMapReload = 0x002394A4; // the map's files have to be read
+gFieldLoadStep = 0x002394A8; // step of FieldMapLoadTick
+FieldMapRequest = 0x001FD150;
+FieldMapUnload = 0x001FD208;
+FieldMapLoadTick = 0x001FD2F8;
