@@ -689,6 +689,8 @@ class Decompiler:
         if op in ("add.s", "sub.s", "mul.s", "div.s"):
             x, y = g(ops[1]), g(ops[2])
             sign = {"add.s": "+", "sub.s": "-", "mul.s": "*", "div.s": "/"}[op]
+            if sign == "+" and x is y:          # how x * 2.0f comes out
+                sign, y = "*", E("fk", 2.0, 0x40000000, t="f32")
             return state.write(d, E("bin", sign, x, y, t="f32", seq=x.seq))
         if op in ("neg.s", "abs.s", "sqrt.s"):
             x = g(ops[1])
@@ -1041,9 +1043,16 @@ class Decompiler:
         if at < end and self.f.ins[at][1] in ("b", "j") and self.same(goal, at + 2):
             # if (!a) break; and the like: the test jumps round the jump
             away = self.target(at)
-            word = "break;" if ctx.get("brk") is not None and self.same(away, ctx["brk"]) else \
-                "continue;" if ctx.get("cont") is not None and self.same(away, ctx["cont"]) else None
-            if word and len(any_of) == 1:
+            if len(any_of) == 1 and away > goal and "body" not in self.style:
+                if ctx.get("brk") is not None and self.same(away, ctx["brk"]):
+                    word = "break;"
+                elif ctx.get("cont") is not None and self.same(away, ctx["cont"]):
+                    word = "continue;"
+                elif (away == self.f.end or self.after(away) == self.f.end) and self.returns is None:
+                    word = "return;"
+                else:
+                    self.gotos.add(away)
+                    word = f"goto L{self.labelled.setdefault(away, away)};"
                 out.append(f"if ({self.condition_text(self.negate(jump))}) {word}")
                 return goal
         if at < end and self.f.ins[at][1] in ("b", "j") and self.same(goal, at + 2) and self.target(at) > goal:
@@ -1411,6 +1420,11 @@ class Decompiler:
         is_branch = self.is_branch
         self.is_branch = lambda i: is_branch(i) and i - 1 not in heads
         body = self.block(self.f.start, self.f.end, {"tail": True, "brk": None, "cont": None})
+        # labels at places no statement starts at
+        written = {line.split(":")[0] for line in body if re.match(r"L\d+:", line)}
+        for where in self.gotos:
+            if f"L{where}" not in written and (where == self.f.end or self.after(where) == self.f.end):
+                body.append(f"L{where}:;")
         return self.render(body)
 
     def render(self, body):
@@ -1515,7 +1529,7 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",)]
+STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",)]
 
 
 class Source:
