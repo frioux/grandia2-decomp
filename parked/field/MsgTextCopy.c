@@ -1,4 +1,4 @@
-/* PARKED: about 62%, same size. Register allocation: out/boxed swapped (s3/s2), and the tail computes length before start + 4. */
+/* PARKED at score 390 of 300 bytes (the empty loops emit nothing and help). Register allocation: out/boxed swapped (s3/s2), and the tail computes length before start + 4. */
 #include "common.h"
 #include "field_msg.h"
 
@@ -25,6 +25,8 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed) {
         length = 0;
         while (1) {
             code = *script;
+            do {
+            } while (0);
             length++;
             if (code >= 0x20) {
                 count++;
@@ -49,9 +51,11 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed) {
         }
         if (count > 0) {
             length--;
-            if (boxed == 0) {
-                length--;
-            }
+            do {
+                if (boxed == 0) {
+                    length--;
+                }
+            } while (0);
             sysMemcpy(out, start + 4, length - 1);
             out[length - 1] = 0;
         } else {

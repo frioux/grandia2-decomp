@@ -35,33 +35,16 @@ s32 func_0019D840(s32 handle, s32 sound) {
     error = sdPrepare(&request);
     if (error == 0) {
         SndSetVolume(handle, 0xFF, 0);
-//{
-        D_00237238.slots[handle].used = 1;
-        D_00237238.slots[handle].sound = sound;
-//|
-        (*(D_00237238.slots + handle)).used = 1;
-        (*(D_00237238.slots + handle)).sound = sound;
-//|
-        ((SndSlot *)(handle * 8 + (s32)D_00237238.slots))->used = 1;
-        ((SndSlot *)(handle * 8 + (s32)D_00237238.slots))->sound = sound;
-//|
         {
-            SndSlot *slot = &D_00237238.slots[handle];
+            SndSlot *slot = (SndSlot *)((s32)D_00237238.slots + handle * 8);
             slot->used = 1;
         }
         D_00237238.slots[handle].sound = sound;
-//}
         return handle;
     }
-//{
-    sysSprintf(D_00246750, D_0023FFD8, sound);
-    func_00207828(0x70000, D_00246750);
-//|
-    {
-        char *text = D_00246750;
-        sysSprintf(text, D_0023FFD8, sound);
-        func_00207828(0x70000, text);
-    }
-//}
+    do {
+        sysSprintf(D_00246750, D_0023FFD8, sound);
+        func_00207828(0x70000, D_00246750);
+    } while (0);
     return error;
 }

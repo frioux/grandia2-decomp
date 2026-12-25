@@ -271,7 +271,7 @@ void func_00192600(s32 arg);
 void MsgChoiceBegin(void);
 void MsgPageEnd(void);
 void func_001956E8(s32 arg);
-void func_00198EF8(s32 arg);
+void MsgSkipPage(s32 arg);
 void func_0019A870(MsgShopArgs *args);
 void func_0019A9F8(MsgShopArgs *args);
 void func_0019DE98(u8 a, u8 b, u8 c);
@@ -985,7 +985,7 @@ void MsgRunCommands(void) {
             }
             default:
                 D_0023A358->unk22 |= 0x80;
-                func_00198EF8(0x10);
+                MsgSkipPage(0x10);
                 return;
         }
         if (D_00236DFC) {
