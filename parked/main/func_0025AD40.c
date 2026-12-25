@@ -1,3 +1,4 @@
+/* not scored: includes <stdarg.h>, which the fast tools do not have. */
 #include "common.h"
 
 #include <stdarg.h>
