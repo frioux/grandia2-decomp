@@ -2,8 +2,9 @@
 """Measure the build and write build/progress.json.
 
 A function is matched when it is compiled from C in src/; everything still
-assembled from asm/ is not. Run `make check` first (`make progress` does).
-Before anything is built, the binaries are listed with no counts.
+assembled from asm/ is not. Code in the ranges of config/libraries.txt is
+library code, the rest is the game's. Run `make check` first (`make progress`
+does). Before anything is built, the binaries are listed with no counts.
 """
 
 import json
@@ -15,37 +16,65 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from binaries import BINARIES  # noqa: E402
 
+COUNTS = ("functions", "matched_functions", "code", "matched_code")
 
-def functions(objects):
-    """(name, size) of every global function defined in the objects."""
-    found = []
-    if not objects:
-        return found
-    out = subprocess.run(["mips-linux-gnu-readelf", "-sW", *map(str, objects)],
-                         check=True, capture_output=True, text=True).stdout
-    for line in out.splitlines():
-        f = line.split()
-        if len(f) == 8 and f[3] == "FUNC" and f[6] != "UND" and int(f[2], 0) > 0:
-            found.append((f[7], int(f[2], 0)))
+
+def libraries():
+    """{binary: [(from, to, label)]}."""
+    found = {}
+    path = ROOT / "config/libraries.txt"
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        fields = line.split("#")[0].split(None, 3)
+        if not fields:
+            continue
+        if len(fields) != 4 or fields[0] not in {b.name for b in BINARIES}:
+            sys.exit(f"{path.name}:{number}: expected `binary from to label`")
+        start, end = int(fields[1], 16), int(fields[2], 16)
+        ranges = found.setdefault(fields[0], [])
+        if start >= end or any(start < b and a < end for a, b, _ in ranges):
+            sys.exit(f"{path.name}:{number}: empty or overlapping range")
+        ranges.append((start, end, fields[3].strip()))
     return found
 
 
-def measure(name):
-    src = sorted((ROOT / "build/src" / name).rglob("*.o"))
-    asm = sorted((ROOT / "build/asm" / name).rglob("*.o"))
-    matched = functions(src)
-    rest = functions(asm)
-    return {
-        "functions": len(matched) + len(rest),
-        "matched_functions": len(matched),
-        "code": sum(s for _, s in matched) + sum(s for _, s in rest),
-        "matched_code": sum(s for _, s in matched),
-    }
+def functions(files):
+    """(address, name, size) of every function defined in the ELF files."""
+    found = []
+    for file in files:
+        out = subprocess.run(["mips-linux-gnu-readelf", "-sW", str(file)],
+                             check=True, capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            f = line.split()
+            if len(f) == 8 and f[3] == "FUNC" and f[6] != "UND" and int(f[2], 0) > 0:
+                found.append((int(f[1], 16), f[7], int(f[2], 0)))
+    return found
+
+
+def empty():
+    return dict.fromkeys(COUNTS, 0)
+
+
+def measure(name, ranges):
+    elf = ROOT / f"build/{name}.elf"
+    matched = {n for _, n, _ in functions(sorted((ROOT / "build/src" / name).rglob("*.o")))}
+    total, library = empty(), {}
+    for address, symbol, size in functions([elf] if elf.exists() else []):
+        label = next((label for a, b, label in ranges if a <= address < b), None)
+        for counts in [total] + ([library.setdefault(label, empty())] if label else []):
+            counts["functions"] += 1
+            counts["code"] += size
+            if symbol in matched:
+                counts["matched_functions"] += 1
+                counts["matched_code"] += size
+    game = {k: total[k] - sum(c[k] for c in library.values()) for k in COUNTS}
+    return {**total, "game": game, "libraries": library}
 
 
 def main():
+    ranges = libraries()
     report = {
-        "binaries": [{"name": b.path.split("/")[-1], **measure(b.name)} for b in BINARIES],
+        "binaries": [{"name": b.path.split("/")[-1], **measure(b.name, ranges.get(b.name, []))}
+                     for b in BINARIES],
         "milestones": json.loads((ROOT / "config/milestones.json").read_text()),
     }
     (ROOT / "build").mkdir(exist_ok=True)
@@ -53,10 +82,9 @@ def main():
     for b in report["binaries"]:
         print(f"{b['name']:14} {b['matched_functions']:5} / {b['functions']:5} functions"
               f"  {b['matched_code']:8} / {b['code']:8} bytes")
-    code = sum(b["code"] for b in report["binaries"])
-    matched = sum(b["matched_code"] for b in report["binaries"])
-    if code:
-        print(f"total: {100 * matched / code:.2f}% of code bytes matched")
+    for label, part in (("all code", report["binaries"]), ("game code", [b["game"] for b in report["binaries"]])):
+        if code := sum(b["code"] for b in part):
+            print(f"{label}: {100 * sum(b['matched_code'] for b in part) / code:.2f}% of bytes matched")
 
 
 if __name__ == "__main__":

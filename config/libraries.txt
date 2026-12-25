@@ -1,0 +1,13 @@
+# Code in the seven files that is not the game's own: libraries linked into
+# them. The progress report counts it under "all code" but not "game code".
+#
+# One range per line:
+#     binary  from  to  label
+# binary as in tools/binaries.py (main, field, battle, title, movie, ending,
+# copylogo); from and to are addresses in hex, `to` exclusive; the label is the
+# rest of the line. A function belongs to the range that holds its first byte.
+# Ranges of a binary must not overlap. Anything outside every range is game
+# code, so list only what there is evidence for.
+
+# the EE kernel's system call stubs (named from their syscall numbers)
+main 002A4660 002A4E80 libkernl
