@@ -181,7 +181,7 @@ class State:
 
     def write(self, register, value):
         old = self.reg.get(register)
-        if register in self.fresh and old is not None and old.kind == "var":
+        if register in self.fresh and old is not None and old.kind in ("var", "load"):
             self.dead = True            # loaded and never read: a ++ or --
         self.count += 1
         self.reg[register] = value
@@ -342,6 +342,10 @@ class Decompiler:
                 return self.pointer(e)
             if op == "+" and (found := self.element(x, y)):
                 return f"(s32){found}"
+            # which side of a + or * was written first does not show in the
+            # operation, only in the order of the loads before it
+            if "swap" in self.style and op in ("+", "*") and y.kind == "load" and x.kind != "load":
+                x, y = y, x
             cast = e.t if e.t in ("u32",) else None
             if e.t == "f32":
                 left, right = self.text(x, "f32"), self.text(y, "f32")
@@ -419,6 +423,13 @@ class Decompiler:
     def element(self, x, y):
         """x + (i * size + offset) with the index worked out first: the address
         of an element of an array inside what x points to."""
+        def indexed(e):
+            if e.kind == "bin" and e.a[0] == "+" and e.a[2].kind == "k":
+                e = e.a[1]
+            return e.kind == "bin" and e.a[0] in ("*", "<<") and e.a[2].kind == "k"
+
+        if indexed(x) and not indexed(y):
+            x, y = y, x
         offset = 0
         if y.kind == "bin" and y.a[0] == "+" and y.a[2].kind == "k":
             y, offset = y.a[1], signed(y.a[2].a[0] & 0xFFFFFFFF)
@@ -1036,6 +1047,8 @@ class Decompiler:
         self.flush(state, out)
         if found := self.compare_chain(i, state):
             return self.cases(found, end, out, ctx)
+        if "nograph" not in self.style and (found := self.graph(i, jump, goal, nxt, end)):
+            return self.then(*found, end, out, ctx)
         # if (a || b): every test that holds goes to the body, past a jump around it
         any_of, at = [jump], nxt
         while True:
@@ -1082,6 +1095,77 @@ class Decompiler:
                 continue
             break
         return self.then(self.negate(jump), nxt, goal, end, out, ctx)
+
+    def graph(self, i, jump, goal, nxt, end):
+        """Any mix of && and ||: the tests that follow one another, each with
+        where it goes when it holds and when not, merged pair by pair while one
+        is the only way into the next. Returns then()'s arguments."""
+        def skip(p):
+            return p + 2 if self.f.ins[p + 1][1] == "nop" else p + 1
+
+        def jumps_on(p):
+            """Where a plain jump at p, right after a test, leads."""
+            return self.target(p) if p < end and self.f.ins[p][1] in ("b", "j") else p
+
+        nodes = {i: [jump, goal, jumps_on(nxt)]}
+        after = {i: skip(nxt) if jumps_on(nxt) != nxt else nxt}
+        p = after[i]
+        while p < end:
+            found = self.condition_only(p, end, State())
+            if not found:
+                break
+            j, probe = found
+            over = skip(j)
+            nodes[p] = [self.jump_condition(probe, j), self.target(j), jumps_on(over)]
+            after[p] = skip(over) if jumps_on(over) != over else over
+            p = after[p]
+        if len(nodes) < 2:
+            return None
+        order = list(nodes)
+
+        def start_of(q):
+            return next((n for n in order if n in nodes and self.same(n, q)), q)
+
+        for node in nodes.values():
+            node[1], node[2] = start_of(node[1]), start_of(node[2])
+        merged = [i]
+        changed = True
+        while changed:
+            changed = False
+            for a in order:
+                if a not in nodes:
+                    continue
+                c, t, f = nodes[a]
+                for b, edge in ((f, 2), (t, 1)):
+                    if b == a or b not in nodes or b == i \
+                            or sum((n[1] == b) + (n[2] == b) for n in nodes.values()) != 1:
+                        continue
+                    d, bt, bf = nodes[b]
+                    other = t if edge == 2 else f
+                    if edge == 2 and self.same(bt, other):
+                        nodes[a] = [E("||", c, d), t, bf]
+                    elif edge == 2 and self.same(bf, other):
+                        nodes[a] = [E("||", c, self.negate(d)), t, bt]
+                    elif edge == 1 and self.same(bf, other):
+                        nodes[a] = [E("&&", c, d), bt, f]
+                    elif edge == 1 and self.same(bt, other):
+                        nodes[a] = [E("&&", c, self.negate(d)), bf, f]
+                    else:
+                        continue
+                    del nodes[b]
+                    if a == i:
+                        merged.append(b)
+                    changed = True
+                    break
+        condition, t, f = nodes[i]
+        if len(merged) < 2:
+            return None
+        body = after[max(merged)]
+        if self.same(t, body) and f > body:
+            return condition, body, f
+        if self.same(f, body) and t > body:
+            return self.negate(condition), body, t
+        return None
 
     def then(self, condition, start, goal, end, out, ctx):
         """if (condition) { [start, goal) } [else { [goal, ...) }]"""
@@ -1555,7 +1639,7 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",)]
+STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",)]
 
 
 class Source:
