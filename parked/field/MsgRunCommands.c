@@ -1,34 +1,159 @@
-/*
- * Not yet matching; not built. Check with
- *   tools/decomp.py diff field parked/field/MsgRunCommands.c
- * State: the right logic and nearly the right size. What differs: register
- * allocation (the loop-end test of D_00236DFC, the camera address in code
- * 0x0D, several constant loads) and the scheduling that follows from it.
- */
 #include "common.h"
-#include "field_msg.h"
 
-/* A party member's record (seven, 0x6C bytes each). Names are inferred. */
-typedef struct {
+typedef struct  {
+    s32 handle;
+    s8 state;
+    s8 type;
+    u8 attr;
+    s8 sample;
+    s16 voice;
+    s16 bank;
+    s16 volume;
+    s16 unkE;
+    s16 pan;
+    s16 unk12;
+    s16 left;
+    s16 right;
+    s32 base;
+    s32 fadeIndex;
+    s32 sound;
+    s32 gain;
+    s32 target;
+    s32 duration;
+    s32 position;
+    s32 pitch;
+    s32 doppler;
+    u8 unk3C[0x24];
+    s32 core;
+    s32 userVolume;
+} SdHandle;
+typedef struct  {
+    s8 type;
+    u8 attr;
+    s8 bank;
+    u8 sample;
+    union  {
+        u32 key;
+        struct  {
+            u16 duration;
+            s16 volume;
+        } s;
+    } u;
+} SdSound;
+typedef struct  {
+    s8 state;
+    s8 type;
+    u8 unk2;
+    u8 result;
+    s32 unk4;
+    s32 unk8;
+    s32 position;
+} SdStatus;
+extern SdSound *sdSoundTable;
+extern SdHandle *sdFindHandle(s32 handle);
+
+typedef struct  {
+    u16 id;
+    u8 flags;
+    u8 savedPortrait;
+    u8 savedWait;
+    u8 savedColor;
+    u8 unk6;
+    u8 forcedBox;
+    u8 *script;
+} MsgState;
+typedef struct  {
+    u8 state;
+    u8 unk1;
+    u16 flags;
+    u16 x;
+    u16 line;
+    u8 rect[4];
+    u8 prevX;
+    u8 prevLine;
+    u8 hasHighlight;
+    u8 choice;
+    u8 choiceCount;
+    u8 pad11[3];
+    f32 timer;
+    u8 *text;
+    u8 *scriptReturn[2];
+    u8 *choiceText;
+} MsgWindow;
+typedef struct  {
+    u8 kind;
+    u8 flags;
+    u8 unk2;
+    u8 left;
+    u8 top;
+    u8 right;
+    u8 bottom;
+    u8 pad7;
+    u16 width;
+    u8 speed;
+    u8 padB;
+} MsgBox;
+typedef struct  {
+    u8 face;
+    u8 state;
+    u8 side;
+    u8 unk3;
+    u8 loaded;
+    u8 named;
+    u16 nameLength;
+} MsgPortrait;
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+} MsgChannel;
+typedef struct  {
+    s8 used;
+    u8 flags;
+    s16 sound;
+    s8 unk4;
+    u8 pad5[3];
+} SndSlot;
+typedef struct  {
+    s32 unk0;
+    s32 unk4;
+    s32 count;
+    SndSlot *slots;
+} SndManager;
+typedef struct  {
+    u8 pad0[8];
+    s32 held;
+    s32 unkC;
+    s32 pressed;
+} FieldPad;
+extern MsgState D_00236CC0;
+extern MsgWindow D_00236CE8;
+extern MsgChannel D_00236D28[11];
+extern MsgBox D_00236CD0[2];
+extern MsgPortrait D_00236D10[3];
+
+s32 func_00192360(s32 flag);
+SndManager *func_0019C260(void);
+s32 SndAlloc(s16 sound);
+void SndPlay(s32 handle, s16 sound);
+void SndSetVolume(s32 handle, s32 volume, s32 time);
+void SndFree(s32 handle);
+typedef struct  {
     u8 pad0[0x1C];
     u16 hpMax;
     s16 hp;
     u16 unk20;
-    u16 unk22; /* current value restored to unk20 */
+    u16 unk22;
     u16 unk24;
     u16 unk26;
     u8 pad28[0x25];
     u8 unk4D[6];
     u8 unk53[6];
     u8 pad59[0xE];
-    u8 status; /* 0x80: down */
+    u8 status;
     u8 pad68[4];
 } Member;
-
-#define MEMBERS 7
-
-/* The camera script 0x0D drives. Names are inferred. */
-typedef struct {
+typedef struct  {
     s32 mode;
     s32 time;
     f32 blend;
@@ -36,9 +161,7 @@ typedef struct {
     f32 amount;
     f32 from[4];
 } MsgCamera;
-
-/* An entry of the table at 0x2381D0 (eight). */
-typedef struct {
+typedef struct  {
     u16 id;
     u16 unk2;
     u16 unk4;
@@ -48,9 +171,7 @@ typedef struct {
     s32 unkC;
     u8 pad10[2];
 } MsgPicture;
-
-/* The same record as written by codes 0x16 0x14 and 0x15. */
-typedef struct {
+typedef struct  {
     u16 id;
     u16 unk2;
     u16 unk4;
@@ -64,32 +185,29 @@ typedef struct {
     u16 unkE;
     u16 unk10;
 } MsgPictureArgs;
-
-typedef struct {
+typedef struct  {
     u16 unk0;
     u16 unk2;
     u16 unk4;
     s8 unk6[4];
     s8 unkA[4];
 } MsgMarks;
-
-typedef struct {
+typedef struct  {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
 } MsgShopArgs;
-
-extern u8 *D_00236E24;   /* command or character being read */
-extern u8 D_00236DFC;    /* leave after this command */
-extern u8 D_00236DFD;    /* result of the last condition */
-extern u8 D_00236E09;    /* kind of the open box */
-extern u16 D_00236E12;   /* base added to the script's sound and picture numbers */
+extern u8 *D_00236E24;
+extern u8 D_00236DFC;
+extern u8 D_00236DFD;
+extern u8 D_00236E09;
+extern u16 D_00236E12;
 extern s32 D_00236E78;
-extern u8 D_00236E8F;    /* waiting for a sound to load */
-extern u16 D_00236E90;   /* handle waited on */
-extern f32 D_00236EA0;   /* script wait, in frames */
+extern u8 D_00236E8F;
+extern u16 D_00236E90;
+extern f32 D_00236EA0;
 extern MsgCamera D_00236DC8;
 extern MsgMarks D_00236DB8;
 extern MsgShopArgs D_00237168;
@@ -102,8 +220,8 @@ extern u8 D_00239805;
 extern s32 D_00239830;
 extern FieldPad *D_00239834;
 extern u8 D_00239ECD;
-/* The start of the save data. */
-typedef struct {
+
+typedef struct  {
     u8 unk0[4];
     s32 unk4;
     s32 unk8;
@@ -113,17 +231,17 @@ typedef struct {
     u8 unk23;
     u8 vars[0x400];
 } SaveData;
-
-typedef struct {
-    s32 unk0, unk4, unk8;
+typedef struct  {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
 } SavePoints;
-
 extern SaveData *D_0023A358;
 extern Member *D_0023A360;
 extern u8 *D_0023A374;
 extern u8 *D_0023A378;
 extern u8 *D_0023A380;
-extern u8 *D_00236E3C;   /* a 4 KB work buffer */
+extern u8 *D_00236E3C;
 extern u8 *D_0023A3B4;
 extern u8 *D_0023A3B8;
 extern u8 *D_0023A3BC;
@@ -191,205 +309,184 @@ void func_0020CE58(u8 member, u8 arg);
 void func_0020CF50(u8 member);
 void func_0020D130(u8 member);
 
-/* The script passes unsigned sound numbers. */
-#define sndAllocU ((s32 (*)(u16))SndAlloc)
-#define sndPlayU ((void (*)(s32, u16))SndPlay)
-
-/* The random number generator, sine and threads, through the slot tables. */
-#define sysRand (*(s32 (**)(void))0x101970)
-#define sysSin (*(f32 (**)(s32))0x100598)
-#define sysThreadId (*(s32 (**)(void))0x101828)
-#define sysThreadFn17FC (*(s32 (**)(s32, s32))0x1017FC)
-#define sysThreadFn17F8 (*(s32 (**)(s32))0x1017F8)
-
-/*
- * The script interpreter: runs the commands of a message until one of them
- * needs a frame (it returns, having put the pointer back if it has to be run
- * again) or opens a box.
- */
 void MsgRunCommands(void) {
     u8 b[16];
     u16 w[8];
-    u32 value[0x4C]; /* only the first is used */
+    u32 value[0x4C];
     SdStatus status;
     Member record;
     SdStatus stream;
     s32 thread;
     s32 i;
-
-    thread = sysThreadId();
+    thread = (*((s32 (**)(void)) 0x101828))();
     D_00236DFD = 1;
     for (;;) {
-        switch (*D_00236E24++) {
-        case 0x03: {
-            u8 *p = D_00236E24;
-            u8 *next;
-            u32 op;
-            u32 flag;
-
-            b[0] = *p;
-            op = (b[0] & 0xF0) >> 4;
-            if (op < 4) {
-                next = MsgCommandJump(p);
-                D_00236E24 = next;
-                if (p < next) {
-                    break;
-                }
-                return;
-            } else if (op == 4) {
-                D_00236E24 = p + 1;
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                flag = w[0] >> 13;
-                w[1] = w[0] & 0x1FFF;
-                b[1] = flag;
-                if (flag != 0) {
-                    if (func_00192360(w[1]) == 0) {
+        switch (*(D_00236E24++)) {
+            case 0x03: {
+                u8 *p = D_00236E24;
+                u8 *next;
+                u32 op;
+                u32 flag;
+                b[0] = *p;
+                op = (b[0] & 0xF0) >> 4;
+                if (op < 4) {
+                    next = MsgCommandJump(p);
+                    D_00236E24 = next;
+                    if (p < next) {
+                        break;
+                    }
+                    return;
+                } else
+                    if (op == 4) {
+                    D_00236E24 = p + 1;
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    flag = w[0] >> 13;
+                    w[1] = w[0] & 0x1FFF;
+                    b[1] = flag;
+                    if (flag != 0) {
+                        if (func_00192360(w[1]) == 0) {
+                            D_00236E24 -= 4;
+                            return;
+                        }
+                    } else
+                        if (func_00192360(w[1]) != 0) {
                         D_00236E24 -= 4;
                         return;
                     }
-                } else if (func_00192360(w[1]) != 0) {
-                    D_00236E24 -= 4;
-                    return;
+                } else
+                    if (op == 5) {
+                    u32 n;
+                    D_00236E24 = p + 1;
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    n = w[0];
+                    if (n != 0) {
+                        n = (*((s32 (**)(void)) 0x101970))() % w[0];
+                    }
+                    w[1] = n;
+                    ScriptVarWrite(2, 0x120, w[1]);
                 }
-            } else if (op == 5) {
-                u32 n;
-
-                D_00236E24 = p + 1;
+                break;
+            }
+            case 0x04:
+                D_00236E12 = (*(D_00236E24++)) << 8;
+                break;
+            case 0x05:
+                b[0] = *(D_00236E24++);
+                b[1] = *(D_00236E24++);
+                switch (b[0]) {
+                case 0:
+                    func_001E4248(D_00236E12 + b[1]);
+                    return;
+                case 1:
+                    func_001F3110(D_00236E12 + b[1]);
+                    return;
+                case 2: {
+                    u8 *actor = func_001E3AC8(D_00236E12 + b[1]);
+                    if ((actor != ((void *) 0)) && ((*((u16 *) (actor + 0x16))) & 0x10)) {
+                        D_00236E24 -= 3;
+                        return;
+                    }
+                    break;
+                }
+                case 3: {
+                    s8 *busy = func_001F2B88(D_00236E12 + b[1]);
+                    if ((busy != ((void *) 0)) && ((*busy) != 0)) {
+                        D_00236E24 -= 3;
+                        return;
+                    }
+                    break;
+                }
+            }
+                break;
+            case 0x06: {
+                s32 found;
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                n = w[0];
-                if (n != 0) {
-                    n = sysRand() % w[0];
-                }
-                w[1] = n;
-                ScriptVarWrite(2, 0x120, w[1]);
-            }
-            break;
-        }
-        case 0x04:
-            D_00236E12 = *D_00236E24++ << 8;
-            break;
-        case 0x05:
-            b[0] = *D_00236E24++;
-            b[1] = *D_00236E24++;
-            switch (b[0]) {
-            case 0:
-                func_001E4248(D_00236E12 + b[1]);
-                return;
-            case 1:
-                func_001F3110(D_00236E12 + b[1]);
-                return;
-            case 2: {
-                u8 *actor = func_001E3AC8(D_00236E12 + b[1]);
-
-                if (actor != NULL && (*(u16 *)(actor + 0x16) & 0x10)) {
-                    D_00236E24 -= 3;
-                    return;
+                found = func_001D5278(w[0], b[0] = *(D_00236E24++));
+                if (found != 0) {
+                    func_001D5100(found, b[0]);
                 }
                 break;
             }
-            case 3: {
-                s8 *busy = func_001F2B88(D_00236E12 + b[1]);
-
-                if (busy != NULL && *busy != 0) {
-                    D_00236E24 -= 3;
+            case 0x07:
+                b[0] = *(D_00236E24++);
+                switch (b[0]) {
+                case 0:
+                    func_00204B60(D_00237388);
+                    D_00236E24 += 4;
+                    MsgClose();
                     return;
-                }
+                case 1:
+                    func_00204BB8(D_00237388);
+                    D_00236E24 += 4;
+                    MsgClose();
+                    return;
+                case 2:
+                    D_002397EA = 1;
+                    D_00239830 = -1;
+                    D_00236E24 += 4;
+                    func_001A3E50(1, &D_002397EA, &D_00239830);
+                    return;
+                case 3:
+                    D_00237168.unk4 = *(D_00236E24++);
+                    D_00237168.unk8 = *(D_00236E24++);
+                    D_00237168.unkC = *(D_00236E24++);
+                    D_00237168.unk10 = *(D_00236E24++);
+                    func_0019A870(&D_00237168);
+                    return;
+                case 4:
+                    func_0019A9F8(&D_00237168);
+                    D_00236E24 += 4;
+                    return;
+                case 5:
+                    b[1] = *(D_00236E24++);
+                    b[2] = *(D_00236E24++);
+                    ScriptVarWrite(0, 0x120, b[1]);
+                    func_001FB0E8(func_001D5238(b[2]));
+                    D_00236E24 += 2;
+                    return;
+                case 6:
+                    D_00239805 = 1;
+                    D_00239ECD = 5;
+                    return;
+                case 7:
+                    D_00239805 = 1;
+                    D_00239ECD = 2;
+                    return;
+            }
                 break;
-            }
-            }
-            break;
-        case 0x06: {
-            s32 found;
-
-            D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-            found = func_001D5278(w[0], b[0] = *D_00236E24++);
-            if (found != 0) {
-                func_001D5100(found, b[0]);
-            }
-            break;
-        }
-        case 0x07:
-            b[0] = *D_00236E24++;
-            switch (b[0]) {
-            case 0:
-                func_00204B60(D_00237388);
-                D_00236E24 += 4;
+            case 0x00:
+            case 0x01:
+            case 0x02:
                 MsgClose();
                 return;
-            case 1:
-                func_00204BB8(D_00237388);
-                D_00236E24 += 4;
-                MsgClose();
-                return;
-            case 2:
-                D_00239830 = -1;
-                D_002397EA = 1;
-                D_00236E24 += 4;
-                func_001A3E50(1, &D_002397EA, &D_00239830);
-                return;
-            case 3:
-                D_00237168.unk4 = *D_00236E24++;
-                D_00237168.unk8 = *D_00236E24++;
-                D_00237168.unkC = *D_00236E24++;
-                D_00237168.unk10 = *D_00236E24++;
-                func_0019A870(&D_00237168);
-                return;
-            case 4:
-                func_0019A9F8(&D_00237168);
-                D_00236E24 += 4;
-                return;
-            case 5:
-                b[1] = *D_00236E24++;
-                b[2] = *D_00236E24++;
-                ScriptVarWrite(0, 0x120, b[1]);
-                func_001FB0E8(func_001D5238(b[2]));
-                D_00236E24 += 2;
-                return;
-            case 6:
-                D_00239805 = 1;
-                D_00239ECD = 5;
-                return;
-            case 7:
-                D_00239805 = 1;
-                D_00239ECD = 2;
-                return;
-            }
-            break;
-        case 0x00:
-        case 0x01:
-        case 0x02:
-            MsgClose();
-            return;
-        case 0x08:
-            D_00236E24 = MsgVarCommand(D_00236E24, 0);
-            break;
-        case 0x09:
-            D_00236E24 = MsgVarCommand(D_00236E24, 1);
-            break;
-        case 0x0A:
-            D_00236E24 = MsgVarCommand(D_00236E24, 2);
-            break;
-        case 0x0B:
-            D_00236E24 = ScriptFlagOp(D_00236E24);
-            break;
-        case 0x0C:
-            b[0] = *D_00236E24++;
-            ScriptVarClear(b[0]);
-            break;
-        case 0x0D:
-            b[0] = *D_00236E24++;
-            if (b[0] < 2) {
+            case 0x08:
+                D_00236E24 = MsgVarCommand(D_00236E24, 0);
+                break;
+            case 0x09:
+                D_00236E24 = MsgVarCommand(D_00236E24, 1);
+                break;
+            case 0x0A:
+                D_00236E24 = MsgVarCommand(D_00236E24, 2);
+                break;
+            case 0x0B:
+                D_00236E24 = ScriptFlagOp(D_00236E24);
+                break;
+            case 0x0C:
+                b[0] = *(D_00236E24++);
+                ScriptVarClear(b[0]);
+                break;
+            case 0x0D:
+                b[0] = *(D_00236E24++);
+                if (b[0] < 2) {
                 f32 s;
-
-                D_00236DC8.amount = (D_00236DC8.amount - D_00236DC8.blend) * (D_00236DC8.time * 0.0625f)
-                                    + D_00236DC8.blend;
-                s = (sysSin(D_00236DC8.time << 11) + 1.0f) * 0.5f;
-                D_00236DC8.from[0] = (D_00236DC8.to[0] - D_00236DC8.from[0]) * s + D_00236DC8.from[0];
-                D_00236DC8.from[1] = (D_00236DC8.to[1] - D_00236DC8.from[1]) * s + D_00236DC8.from[1];
-                D_00236DC8.from[2] = (D_00236DC8.to[2] - D_00236DC8.from[2]) * s + D_00236DC8.from[2];
-                D_00236DC8.from[3] = (D_00236DC8.to[3] - D_00236DC8.from[3]) * s + D_00236DC8.from[3];
+                D_00236DC8.amount = ((D_00236DC8.amount - D_00236DC8.blend) * (D_00236DC8.time * 0.0625f)) + D_00236DC8.blend;
+                s = ((*((f32 (**)(s32)) 0x100598))(D_00236DC8.time << 11) + 1.0f) * 0.5f;
+                D_00236DC8.from[0] = ((D_00236DC8.to[0] - D_00236DC8.from[0]) * s) + D_00236DC8.from[0];
+                D_00236DC8.from[1] = ((D_00236DC8.to[1] - D_00236DC8.from[1]) * s) + D_00236DC8.from[1];
+                D_00236DC8.from[2] = ((D_00236DC8.to[2] - D_00236DC8.from[2]) * s) + D_00236DC8.from[2];
+                D_00236DC8.from[3] = ((D_00236DC8.to[3] - D_00236DC8.from[3]) * s) + D_00236DC8.from[3];
             }
-            if (b[0] == 0) {
+                if (b[0] == 0) {
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                 D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
                 D_00236E24 = MsgReadU16(D_00236E24, &w[2]);
@@ -401,124 +498,127 @@ void MsgRunCommands(void) {
                 D_00236DC8.to[1] = w[1];
                 D_00236DC8.to[2] = w[2];
                 D_00236DC8.to[3] = w[3];
-            } else if (b[0] == 1) {
+            } else
+                if (b[0] == 1) {
                 D_00236DC8.mode = b[0];
                 D_00236DC8.time = 16;
                 D_00236DC8.to[3] = 600.0f;
                 D_00236DC8.blend = 0;
                 D_00236DC8.to[2] = 600.0f;
-            } else if (b[0] == 2) {
-                b[1] = *D_00236E24++;
+            } else
+                if (b[0] == 2) {
+                b[1] = *(D_00236E24++);
                 func_00213CA8(b[1]);
-            } else if (b[0] == 3) {
-                b[1] = *D_00236E24++;
+            } else
+                if (b[0] == 3) {
+                b[1] = *(D_00236E24++);
                 func_001B74A8(b[1]);
-            } else if (b[0] == 4) {
+            } else
+                if (b[0] == 4) {
                 func_001F7A48(0, 0);
                 func_001F7AB0(30, 0.0f);
-            } else if (b[0] == 5) {
+            } else
+                if (b[0] == 5) {
                 func_001F7A48(0, 0);
                 func_001F7AB0(30, 1.0f);
-            } else if (b[0] == 6) {
+            } else
+                if (b[0] == 6) {
                 func_001B7E70();
             }
-            break;
-        case 0x0E: {
-            Member *m;
-
-            b[0] = *D_00236E24++;
-            if (b[0] == 5) {
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-            } else if (b[0] == 6) {
-                b[1] = *D_00236E24++;
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-            } else {
-                D_00236E24 += 2;
-            }
-            for (i = 0, m = D_0023A360; i < MEMBERS; i++, m++) {
-                sysMemcpy(&record, m, sizeof(Member));
-                func_001C9288(&record, 0, 0, 0, 3);
-                if (b[0] < 2) {
-                    m->hp = record.hpMax;
+                break;
+            case 0x0E: {
+                Member *m;
+                b[0] = *(D_00236E24++);
+                if (b[0] == 5) {
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                } else
+                    if (b[0] == 6) {
+                    b[1] = *(D_00236E24++);
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                } else {
+                    D_00236E24 += 2;
                 }
-                if (b[0] == 0 || b[0] == 2) {
-                    m->unk22 = record.unk20;
-                }
-                if (b[0] == 0 || b[0] == 3) {
-                    m->unk26 = record.unk24;
-                }
-                if (b[0] == 0 || b[0] == 4) {
-                    m->status = 0;
-                }
-                if (b[0] == 5 && !(m->status & 0x80)) {
-                    if (w[0] == 0) {
-                        m->hp = (s16)record.hpMax >> 1;
-                    } else {
-                        m->hp -= w[0];
+                for (i = 0, m = D_0023A360; i < 7; i++, m++) {
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(&record, m, sizeof(Member));
+                    func_001C9288(&record, 0, 0, 0, 3);
+                    if (b[0] < 2) {
+                        m->hp = record.hpMax;
+                    }
+                    if ((b[0] == 0) || (b[0] == 2)) {
+                        m->unk22 = record.unk20;
+                    }
+                    if ((b[0] == 0) || (b[0] == 3)) {
+                        m->unk26 = record.unk24;
+                    }
+                    if ((b[0] == 0) || (b[0] == 4)) {
+                        m->status = 0;
+                    }
+                    if ((b[0] == 5) && (!(m->status & 0x80))) {
+                        if (w[0] == 0) {
+                            m->hp = ((s16) record.hpMax) >> 1;
+                        } else {
+                            m->hp -= w[0];
+                            if (m->hp <= 0) {
+                                m->hp = 0;
+                                m->status |= 0x80;
+                            }
+                        }
+                    }
+                    if ((b[0] == 6) && ((b[1] - 1) == i)) {
+                        m->hp = w[0];
                         if (m->hp <= 0) {
                             m->hp = 0;
                             m->status |= 0x80;
                         }
+                        if (((s16) record.hpMax) < m->hp) {
+                            m->hp = record.hpMax;
+                        }
                     }
                 }
-                if (b[0] == 6 && b[1] - 1 == i) {
-                    m->hp = w[0];
-                    if (m->hp <= 0) {
-                        m->hp = 0;
-                        m->status |= 0x80;
-                    }
-                    if ((s16)record.hpMax < m->hp) {
-                        m->hp = record.hpMax;
-                    }
-                }
+                break;
             }
-            break;
-        }
-        case 0x0F: {
-            u32 op = *D_00236E24++;
-
-            b[0] = (op & 0xE0) >> 5;
-            b[1] = (op & 0x18) >> 3;
-            b[2] = op & 7;
-            b[3] = op;
-            switch (b[0]) {
-            case 0:
-                func_0020D130(b[2]);
-            case 5:
-            case 6:
-                func_001C8878(b[1], b[2] - 1);
+            case 0x0F: {
+                b[3] = *(D_00236E24++);
+                b[0] = (b[3] & 0xE0) >> 5;
+                b[1] = (b[3] & 0x18) >> 3;
+                b[2] = b[3] & 7;
+                switch (b[0]) {
+                    case 0:
+                        func_0020D130(b[2]);
+                    case 5:
+                    case 6:
+                        func_001C8878(b[1], b[2] - 1);
+                        break;
+                    case 1:
+                        func_0020CF50(b[2]);
+                        break;
+                    case 2:
+                        func_0020CCB0(b[2]);
+                        break;
+                    case 3:
+                        b[4] = *(D_00236E24++);
+                        func_0020CE58(b[2], b[4]);
+                        break;
+                    case 4:
+                        func_0020CD48(b[2]);
+                        break;
+                    case 7: {
+                        Member *m = &D_0023A360[b[2] - 1];
+                        D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                        if (func_001C8838(b[2] - 1, w[0]) == 1) {
+                            func_001C8998(m, -1, w[0], 1);
+                        }
+                        break;
+                    }
+                }
                 break;
-            case 1:
-                func_0020CF50(b[2]);
-                break;
-            case 2:
-                func_0020CCB0(b[2]);
-                break;
-            case 3:
-                b[4] = *D_00236E24++;
-                func_0020CE58(b[2], b[4]);
-                break;
-            case 4:
-                func_0020CD48(b[2]);
-                break;
-            case 7: {
-                Member *m = &D_0023A360[b[2] - 1];
-
+            }
+            case 0x10:
+                b[0] = *(D_00236E24++);
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                if (func_001C8838(b[2] - 1, w[0]) == 1) {
-                    func_001C8998(m, -1, w[0], 1);
-                }
-                break;
-            }
-            }
-            break;
-        }
-        case 0x10:
-            b[0] = *D_00236E24++;
-            D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-            D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
-            D_00236E24 = MsgReadU16(D_00236E24, &w[2]);
-            if (b[0] == 0) {
+                D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
+                D_00236E24 = MsgReadU16(D_00236E24, &w[2]);
+                if (b[0] == 0) {
                 func_001956E8(0xFF);
                 if (w[0] != 0) {
                     func_001E42A8(D_00236E12 + w[0], w[1], w[2]);
@@ -526,125 +626,125 @@ void MsgRunCommands(void) {
                     func_001E42A8(0, w[1], w[2]);
                 }
             }
-            break;
-        case 0x11:
-            b[0] = *D_00236E24++;
-            D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-            switch (b[0]) {
-            case 0:
-                SaveCountTest(w[0]);
                 break;
-            case 1:
-                SaveCountAdd(w[0]);
-                break;
-            case 2:
-                break;
-            case 3:
-                SaveCountRemove(w[0]);
-                break;
+            case 0x11:
+                b[0] = *(D_00236E24++);
+                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                switch (b[0]) {
+                case 0:
+                    SaveCountTest(w[0]);
+                    break;
+                case 1:
+                    SaveCountAdd(w[0]);
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    SaveCountRemove(w[0]);
+                    break;
             }
-            break;
-        case 0x12:
-            b[0] = *D_00236E24++;
-            break;
-        case 0x13:
-            b[0] = *D_00236E24++;
-            D_00236E24 = MsgReadU32(D_00236E24, value);
-            switch (b[0]) {
-            case 0:
-                SaveWordToVar();
                 break;
-            case 1:
-                func_001925E8(value[0]);
+            case 0x12:
+                b[0] = *(D_00236E24++);
                 break;
-            case 2:
-                func_00192600(value[0]);
-                break;
+            case 0x13:
+                b[0] = *(D_00236E24++);
+                D_00236E24 = MsgReadU32(D_00236E24, value);
+                switch (b[0]) {
+                case 0:
+                    SaveWordToVar();
+                    break;
+                case 1:
+                    func_001925E8(value[0]);
+                    break;
+                case 2:
+                    func_00192600(value[0]);
+                    break;
             }
-            break;
-        case 0x14:
-            b[0] = *D_00236E24++;
-            b[1] = *D_00236E24++;
-            D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-            b[2] = *D_00236E24++;
-            switch (b[1]) {
-            case 0:
-                MsgPlayChannelSound(b[0], w[0], b[2]);
                 break;
-            case 1:
-                gChannels[b[0]].handle = sndAllocU(w[0]);
-                if (gChannels[b[0]].handle < 0) {
+            case 0x14:
+                b[0] = *(D_00236E24++);
+                b[1] = *(D_00236E24++);
+                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                b[2] = *(D_00236E24++);
+                switch (b[1]) {
+                case 0:
+                    MsgPlayChannelSound(b[0], w[0], b[2]);
+                    break;
+                case 1:
+                    D_00236D28[b[0]].handle = ((s32 (*)(u16)) SndAlloc)(w[0]);
+                    if (D_00236D28[b[0]].handle < 0) {
                     D_00236E24 -= 6;
                     return;
                 }
-                D_00236E8F = 1;
-                D_00236E90 = gChannels[b[0]].handle;
-                return;
-            case 2:
-                sdGetStatus(gChannels[b[0]].handle, &status);
-                if (status.state == SD_LOADING) {
+                    D_00236E8F = 1;
+                    D_00236E90 = D_00236D28[b[0]].handle;
+                    return;
+                case 2:
+                    (*((s32 (**)(s32, SdStatus *)) 0x10222C))(D_00236D28[b[0]].handle, &status);
+                    if (status.state == 1) {
                     D_00236E8F = status.state;
                     D_00236E24 -= 6;
-                    D_00236E90 = gChannels[b[0]].handle;
+                    D_00236E90 = D_00236D28[b[0]].handle;
                     return;
                 }
-                if (gChannels[b[0]].sound != w[0]) {
-                    if (status.state == SD_READY) {
-                        gChannels[b[0]].sound = w[0];
-                        sndPlayU(gChannels[b[0]].handle, w[0]);
-                        SndSetVolume(gChannels[b[0]].handle, b[2], 0);
+                    if (D_00236D28[b[0]].sound != w[0]) {
+                    if (status.state == 2) {
+                        D_00236D28[b[0]].sound = w[0];
+                        ((void (*)(s32, u16)) SndPlay)(D_00236D28[b[0]].handle, w[0]);
+                        SndSetVolume(D_00236D28[b[0]].handle, b[2], 0);
                     }
-                } else if (gMsg.id == 0x1000) {
-                    SndSetVolume(gChannels[b[0]].handle, b[2], 0xF5);
+                } else
+                    if (D_00236CC0.id == 0x1000) {
+                    SndSetVolume(D_00236D28[b[0]].handle, b[2], 0xF5);
                 } else {
-                    SndSetVolume(gChannels[b[0]].handle, b[2], 0);
+                    SndSetVolume(D_00236D28[b[0]].handle, b[2], 0);
                 }
-                D_00236E8F = 0;
-                break;
-            case 3:
-                if (gChannels[b[0]].handle != -1) {
-                    SndFree(gChannels[b[0]].handle);
-                    gChannels[b[0]].handle = -1;
-                    gChannels[b[0]].sound = -1;
+                    D_00236E8F = 0;
+                    break;
+                case 3:
+                    if (D_00236D28[b[0]].handle != (-1)) {
+                    SndFree(D_00236D28[b[0]].handle);
+                    D_00236D28[b[0]].handle = -1;
+                    D_00236D28[b[0]].sound = -1;
                     return;
                 }
-                break;
-            case 4:
-                D_00236E8F = 1;
-                D_00236E90 = gChannels[b[0]].handle;
-                return;
+                    break;
+                case 4:
+                    D_00236E8F = 1;
+                    D_00236E90 = D_00236D28[b[0]].handle;
+                    return;
             }
-            break;
-        case 0x15:
-            b[0] = *D_00236E24++;
-            b[1] = *D_00236E24++;
-            b[2] = *D_00236E24++;
-            b[3] = *D_00236E24++;
-            switch (b[0]) {
-            case 0:
-                if (gChannels[b[1]].handle != -1) {
-                    SndSetVolume(gChannels[b[1]].handle, b[2], b[3]);
+                break;
+            case 0x15:
+                b[0] = *(D_00236E24++);
+                b[1] = *(D_00236E24++);
+                b[2] = *(D_00236E24++);
+                b[3] = *(D_00236E24++);
+                switch (b[0]) {
+                case 0:
+                    if (D_00236D28[b[1]].handle != (-1)) {
+                    SndSetVolume(D_00236D28[b[1]].handle, b[2], b[3]);
                 }
-                break;
-            case 1:
-                func_0019DE98(b[1], b[2], b[3]);
-                break;
-            case 2:
-                func_0019E508(b[1], b[2] & 1, b[3]);
-                break;
+                    break;
+                case 1:
+                    func_0019DE98(b[1], b[2], b[3]);
+                    break;
+                case 2:
+                    func_0019E508(b[1], b[2] & 1, b[3]);
+                    break;
             }
-            break;
-        case 0x16:
-            b[0] = *D_00236E24++;
-            switch (b[0]) {
-            case 0x00:
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                b[1] = w[0];
-                ScriptVarWrite(0, 0x11C, b[1]);
-                sysMemset(D_00236E3C, 0, 0x1000);
+                break;
+            case 0x16:
+                b[0] = *(D_00236E24++);
+                switch (b[0]) {
+                case 0x00:
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    b[1] = w[0];
+                    ScriptVarWrite(0, 0x11C, b[1]);
+                    (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E3C, 0, 0x1000);
                 {
                     u8 *p = D_00236E3C;
-
                     D_0023A3B4 = p;
                     p += 0x400;
                     D_0023A3B8 = p;
@@ -653,205 +753,204 @@ void MsgRunCommands(void) {
                     p += 0x90;
                     D_0023A3C0 = p;
                     p += 0x18;
-                    D_0023A3C4 = (SavePoints *)p;
+                    D_0023A3C4 = (SavePoints *) p;
                 }
-                sysMemcpy(D_0023A3B4, D_0023A358->vars, 0x400);
-                sysMemcpy(D_0023A3B8, D_0023A380 + (b[1] * 0x18 + 0xA8), 0x18);
-                sysMemcpy(D_0023A3BC, D_0023A374 + 0x1F8, 0x90);
-                sysMemcpy(D_0023A3C0, D_0023A378 + 0xD8, 0x18);
-                D_0023A3C4->unk0 = D_0023A358->unk4;
-                D_0023A3C4->unk4 = D_0023A358->unk8;
-                D_0023A3C4->unk8 = D_0023A358->unkC;
-                for (i = 0; i < 0x400; i++) {
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3B4, D_0023A358->vars, 0x400);
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3B8, D_0023A380 + ((b[1] * 0x18) + 0xA8), 0x18);
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3BC, D_0023A374 + 0x1F8, 0x90);
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3C0, D_0023A378 + 0xD8, 0x18);
+                    D_0023A3C4->unk0 = D_0023A358->unk4;
+                    D_0023A3C4->unk4 = D_0023A358->unk8;
+                    D_0023A3C4->unk8 = D_0023A358->unkC;
+                    for (i = 0; i < 0x400; i++) {
                     D_0023A358->vars[i] = 0;
                 }
-                D_0023A358->vars[0x3B] = 1;
-                D_0023A358->vars[0x2C4] = 1;
-                func_00192308(0x8DD, 0);
-                func_00192308(0x8DF, 1);
-                D_0023A358->unkC = 2000;
-                D_0023A358->unk4 = 0;
-                D_0023A358->unk8 = 2000;
-                D_00236DC8.mode = 0;
-                D_00236DC8.to[3] = 600.0f;
-                D_00236DC8.blend = 0;
-                D_00236DC8.to[0] = 320.0f;
-                D_00236DC8.to[1] = 240.0f;
-                D_00236DC8.time = 0;
-                D_00236DC8.amount = 0;
-                D_00236DC8.from[0] = 320.0f;
-                D_00236DC8.from[1] = 240.0f;
-                D_00236DC8.from[2] = 600.0f;
-                D_00236DC8.to[2] = 600.0f;
-                D_00236DC8.from[3] = 600.0f;
-                break;
-            case 0x01:
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                D_002397EC = w[0];
-                if (D_002397E9 == 0) {
+                    D_0023A358->vars[0x3B] = 1;
+                    D_0023A358->vars[0x2C4] = 1;
+                    func_00192308(0x8DD, 0);
+                    func_00192308(0x8DF, 1);
+                    D_0023A358->unkC = 2000;
+                    D_0023A358->unk4 = 0;
+                    D_0023A358->unk8 = 2000;
+                    D_00236DC8.mode = 0;
+                    D_00236DC8.to[3] = 600.0f;
+                    D_00236DC8.blend = 0;
+                    D_00236DC8.to[0] = 320.0f;
+                    D_00236DC8.to[1] = 240.0f;
+                    D_00236DC8.time = 0;
+                    D_00236DC8.amount = 0;
+                    D_00236DC8.from[0] = 320.0f;
+                    D_00236DC8.from[1] = 240.0f;
+                    D_00236DC8.from[2] = 600.0f;
+                    D_00236DC8.to[2] = 600.0f;
+                    D_00236DC8.from[3] = 600.0f;
+                    break;
+                case 0x01:
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    D_002397EC = w[0];
+                    if (D_002397E9 == 0) {
                     D_002397E9 = 1;
-                    func_001A3E50(1, NULL, (s32 *)&D_002397E9);
+                    func_001A3E50(1, (void *) 0, (s32 *) (&D_002397E9));
                 }
-                for (i = 0; i < 8; i++) {
+                    for (i = 0; i < 8; i++) {
                     D_002381D0[i].id = 0xFFFF;
                     D_002381D0[i].unk8 = -1;
                     D_002381D0[i].unkC = -1;
                 }
-                for (i = 3; i >= 0; i--) {
+                    for (i = 3; i >= 0; i--) {
                     D_00236DB8.unk6[i] = -1;
                     D_00236DB8.unkA[i] = -1;
                 }
-                func_00192308(0x8DD, 0);
-                break;
-            case 0x02: {
-                Member *m;
-
-                b[0] = ScriptVarRead(0, 0x11C);
-                sysMemcpy(D_0023A358->vars, D_0023A3B4, 0x400);
-                sysMemcpy(D_0023A380 + (b[0] * 0x18 + 0xA8), D_0023A3B8, 0x18);
-                sysMemcpy(D_0023A374 + 0x1F8, D_0023A3BC, 0x90);
-                sysMemcpy(D_0023A378 + 0xD8, D_0023A3C0, 0x18);
-                D_0023A358->unk4 = D_0023A3C4->unk0;
-                D_0023A358->unk8 = D_0023A3C4->unk4;
-                D_0023A358->unkC = D_0023A3C4->unk8;
-                m = &D_0023A360[b[0] + 6];
-                for (i = 0; i < 6; i++) {
-                    m->unk4D[i] = 0;
-                    m->unk53[i] = 0;
+                    func_00192308(0x8DD, 0);
+                    break;
+                case 0x02: {
+                    Member *m;
+                    b[0] = ScriptVarRead(0, 0x11C);
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A358->vars, D_0023A3B4, 0x400);
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A380 + ((b[0] * 0x18) + 0xA8), D_0023A3B8, 0x18);
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A374 + 0x1F8, D_0023A3BC, 0x90);
+                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A378 + 0xD8, D_0023A3C0, 0x18);
+                    D_0023A358->unk4 = D_0023A3C4->unk0;
+                    D_0023A358->unk8 = D_0023A3C4->unk4;
+                    D_0023A358->unkC = D_0023A3C4->unk8;
+                    m = &D_0023A360[b[0] + 6];
+                    for (i = 0; i < 6; i++) {
+                        m->unk4D[i] = 0;
+                        m->unk53[i] = 0;
+                    }
+                    func_00192308(0x8DF, 0);
+                    func_001A1E50(0x10);
+                    func_001A2628();
+                    ScriptVarWrite(0, 0x11C, 0);
+                    break;
                 }
-                func_00192308(0x8DF, 0);
-                func_001A1E50(0x10);
-                func_001A2628();
-                ScriptVarWrite(0, 0x11C, 0);
-                break;
-            }
-            case 0x03:
-                func_001A3E50(1, NULL, NULL);
-                D_002397E9 = 3;
-                D_00239834->pressed = 0;
-                D_00239834->held = 0;
-                func_00192308(0x8DE, 0);
-                func_00192308(0x8DD, 0);
-                break;
-            case 0x10:
-                b[1] = *D_00236E24++;
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
-                D_00236E24 = MsgReadU16(D_00236E24, &w[2]);
-                b[3] = *D_00236E24++;
-                if (b[1] < 8) {
+                case 0x03:
+                    func_001A3E50(1, (void *) 0, (void *) 0);
+                    D_002397E9 = 3;
+                    D_00239834->pressed = 0;
+                    D_00239834->held = 0;
+                    func_00192308(0x8DE, 0);
+                    func_00192308(0x8DD, 0);
+                    break;
+                case 0x10:
+                    b[1] = *(D_00236E24++);
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[2]);
+                    b[3] = *(D_00236E24++);
+                    if (b[1] < 8) {
                     D_002381D0[b[1]].id = w[0];
                     D_002381D0[b[1]].unk2 = w[1];
                     D_002381D0[b[1]].unk4 = w[2];
                     D_002381D0[b[1]].unk6 = b[3];
                     D_002381D0[b[1]].state = 0;
                 }
-                break;
-            case 0x11:
-                b[1] = *D_00236E24++;
-                if (b[1] < 8) {
+                    break;
+                case 0x11:
+                    b[1] = *(D_00236E24++);
+                    if (b[1] < 8) {
                     D_002381D0[b[1]].state = 0;
                 }
-                break;
-            case 0x12:
-                b[1] = *D_00236E24++;
-                if (b[1] < 8) {
+                    break;
+                case 0x12:
+                    b[1] = *(D_00236E24++);
+                    if (b[1] < 8) {
                     D_002381D0[b[1]].state = -1;
                 }
-                break;
-            case 0x13:
-                b[1] = *D_00236E24++;
-                if (b[1] < 8) {
-                    D_002381D0[b[1]].id = 0xFFFF;
+                    break;
+                case 0x13:
+                    b[1] = *(D_00236E24++);
+                    if (b[1] < 8) {
                     D_002381D0[b[1]].unk8 = -1;
+                    D_002381D0[b[1]].id = 0xFFFF;
                     D_002381D0[b[1]].unkC = -1;
                     D_002381D0[b[1]].state = -1;
                 }
-                break;
-            case 0x14:
-                b[1] = *D_00236E24++;
-                b[2] = *D_00236E24++;
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                if (b[1] < 8) {
-                    ((MsgPictureArgs *)D_002381D0)[b[1]].unk8 = b[2];
-                    ((MsgPictureArgs *)D_002381D0)[b[1]].unkA = w[0];
+                    break;
+                case 0x14:
+                    b[1] = *(D_00236E24++);
+                    b[2] = *(D_00236E24++);
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    if (b[1] < 8) {
+                    ((MsgPictureArgs *) D_002381D0)[b[1]].unk8 = b[2];
+                    ((MsgPictureArgs *) D_002381D0)[b[1]].unkA = w[0];
                 }
-                break;
-            case 0x15:
-                b[1] = *D_00236E24++;
-                b[2] = *D_00236E24++;
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
-                if (b[1] < 8) {
-                    ((MsgPictureArgs *)D_002381D0)[b[1]].unkC = b[2];
-                    ((MsgPictureArgs *)D_002381D0)[b[1]].unkE = w[0];
-                    ((MsgPictureArgs *)D_002381D0)[b[1]].unk10 = w[1];
+                    break;
+                case 0x15:
+                    b[1] = *(D_00236E24++);
+                    b[2] = *(D_00236E24++);
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
+                    if (b[1] < 8) {
+                    ((MsgPictureArgs *) D_002381D0)[b[1]].unkC = b[2];
+                    ((MsgPictureArgs *) D_002381D0)[b[1]].unkE = w[0];
+                    ((MsgPictureArgs *) D_002381D0)[b[1]].unk10 = w[1];
                 }
-                break;
-            case 0x20:
-            case 0x21:
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
-                if (b[0] == 0x20) {
+                    break;
+                case 0x20:
+                case 0x21:
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
+                    if (b[0] == 0x20) {
                     func_00192308(0x8DE, 1);
                     D_00236DB8.unk0 |= w[0];
                     D_00236DB8.unk2 |= w[1];
                 } else {
                     D_00236DB8.unk0 &= ~w[0];
                     D_00236DB8.unk2 &= ~w[1];
-                    if (D_00236DB8.unk0 == 0 && D_00236DB8.unk2 == 0) {
+                    if ((D_00236DB8.unk0 == 0) && (D_00236DB8.unk2 == 0)) {
                         func_00192308(0x8DE, 0);
                     }
                 }
-                break;
-            case 0x22:
-                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-                b[1] = *D_00236E24++;
-                b[2] = *D_00236E24++;
-                D_00236DB8.unk4 = w[0];
-                if (D_00236DB8.unk6[0] == -1) {
+                    break;
+                case 0x22:
+                    D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                    b[1] = *(D_00236E24++);
+                    b[2] = *(D_00236E24++);
+                    D_00236DB8.unk4 = w[0];
+                    if (D_00236DB8.unk6[0] == (-1)) {
                     D_00236DB8.unkA[0] = b[2];
                     D_00236DB8.unk6[0] = b[1];
                 } else {
                     for (i = 1; i < 4; i++) {
-                        if (D_00236DB8.unk6[i] == -1) {
+                        if (D_00236DB8.unk6[i] == (-1)) {
                             D_00236DB8.unk6[i] = b[1];
                             D_00236DB8.unkA[i] = b[2];
                             break;
                         }
                     }
                 }
-                func_00192308(0x8DD, 1);
-                break;
+                    func_00192308(0x8DD, 1);
+                    break;
             }
-            break;
-        case 0x18:
-            b[0] = *D_00236E24++;
-            b[1] = *D_00236E24++;
-            MsgPortraitSet(b[1], b[0]);
-            break;
-        case 0x1D:
-            b[0] = *D_00236E24++;
-            if (b[0] == 0xFF) {
-                b[1] = *D_00236E24++ + 1;
-                D_00236EA0 = (u8)(b[1] - 1);
+                break;
+            case 0x18:
+                b[0] = *(D_00236E24++);
+                b[1] = *(D_00236E24++);
+                MsgPortraitSet(b[1], b[0]);
+                break;
+            case 0x1D:
+                b[0] = *(D_00236E24++);
+                if (b[0] == 0xFF) {
+                b[1] = (*(D_00236E24++)) + 1;
+                D_00236EA0 = (u8) (b[1] - 1);
                 return;
             }
-            D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
-            if (gChannels[b[0]].handle != -1) {
-                sdGetStatus(gChannels[b[0]].handle, &stream);
-                if (func_00192360(0x8CA) ? (f32)(stream.position * 1.2) < w[0] : stream.position < w[0]) {
+                D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
+                if (D_00236D28[b[0]].handle != (-1)) {
+                (*((s32 (**)(s32, SdStatus *)) 0x10222C))(D_00236D28[b[0]].handle, &stream);
+                if ((func_00192360(0x8CA)) ? (((f32) (stream.position * 1.2)) < w[0]) : (stream.position < w[0])) {
                     if (stream.state != 0) {
                         D_00236E24 -= 4;
                     }
                 }
                 return;
             }
-            break;
-        case 0x17:
-            b[0] = *D_00236E24++;
-            func_0019EAD8(0);
-            if (b[0] != 0x80) {
+                break;
+            case 0x17:
+                b[0] = *(D_00236E24++);
+                func_0019EAD8(0);
+                if (b[0] != 0x80) {
                 func_0019EB10(0);
                 func_0019EB10(1);
                 if (!func_00192360(0x8DF)) {
@@ -859,33 +958,38 @@ void MsgRunCommands(void) {
                     func_0019EB10(3);
                 }
             }
-            if (b[0] == 1) {
+                if (b[0] == 1) {
                 func_001B7F60();
                 func_001A08A8(D_00236E78, 0, 0x10000);
-            } else if (b[0] != 0x20) {
+            } else
+                if (b[0] != 0x20) {
                 func_001B7F60();
                 func_001A08A8(D_00236E78, 0, 0x20000);
             }
-            if (b[0] == 0) {
+                if (b[0] == 0) {
                 MsgPageEnd();
-            } else if (b[0] == 0x20) {
-            } else if (b[0] == 0x40) {
+            } else
+                if (b[0] == 0x20) {
+            } else
+                if (b[0] == 0x40) {
                 MsgChoiceBegin();
-            } else if (b[0] == 0x80) {
+            } else
+                if (b[0] == 0x80) {
                 MsgSystemBox();
-            } else if (D_00236E09 != 0xFF) {
+            } else
+                if (D_00236E09 != 0xFF) {
                 MsgNextSpeaker(b[0]);
             }
-            if (b[0] != 0x20) {
+                if (b[0] != 0x20) {
                 D_00236E09 = b[0];
             }
-        default:
-            D_0023A358->unk22 |= 0x80;
-            func_00198EF8(0x10);
-            return;
+            default:
+                D_0023A358->unk22 |= 0x80;
+                func_00198EF8(0x10);
+                return;
         }
         if (D_00236DFC) {
-            sysThreadFn17F8(sysThreadFn17FC(thread, sysThreadId()));
+            (*((s32 (**)(s32)) 0x1017F8))((*((s32 (**)(s32, s32)) 0x1017FC))(thread, (*((s32 (**)(void)) 0x101828))()));
             return;
         }
     }
