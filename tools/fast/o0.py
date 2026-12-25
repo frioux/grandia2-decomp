@@ -574,7 +574,31 @@ class Decompiler:
             self.assign(state, out, name, value, want)
             return
         want = "f32" if t == "f32" else None
-        self.assign(state, out, self.text(E('load', base, offset, t=t)), value, want)
+        lhs = self.text(E('load', base, offset, t=t))
+        old = value.a[1] if value.kind == "bin" else None
+        if old is not None and old.kind == "load" and old.a[0] is base and old.a[1] == offset \
+                and base.kind not in ("k", "sym") and value.a[0] in ("+", "-", "*", "/", "&", "|", "^"):
+            # the address worked out once for both: a compound assignment
+            if lhs.startswith("*"):
+                lhs = f"({lhs})"
+            state.stored, state.stored_text = None, None
+            if value.a[0] in ("+", "-") and value.a[2].kind == "k" and value.a[2].a[0] == 1:
+                self.statement(state, out, f"{lhs}{value.a[0] * 2};")
+            else:
+                self.statement(state, out, f"{lhs} {value.a[0]}= {self.text(value.a[2], want)};")
+            return
+        if value.kind == "bin" and value.a[0] in ("+", "-") and value.a[1].kind == "load" and CALLS.search(lhs) \
+                and self.text(value.a[1], want) == lhs:
+            # one call for an index used by the load and the store: x[f()]++
+            if lhs.startswith("*"):
+                lhs = f"({lhs})"
+            state.stored, state.stored_text = None, None
+            if value.a[2].kind == "k" and value.a[2].a[0] == 1:
+                self.statement(state, out, f"{lhs}{value.a[0] * 2};")
+            else:
+                self.statement(state, out, f"{lhs} {value.a[0]}= {self.text(value.a[2], want)};")
+            return
+        self.assign(state, out, lhs, value, want)
 
     def above(self, value, t):
         """Whether a constant stored is one only an unsigned field would hold."""
@@ -1403,6 +1427,14 @@ class Decompiler:
         ins = self.f.ins
         goal = self.target(i)
         start = i + 2 if ins[i + 1][1] == "nop" else i + 1
+        if goal == start + 1 and goal <= end and ins[start][1] == "addiu" and ins[start][2][0] == ins[start][2][1] \
+                and (old := state.reg.get(ins[start][2][0])) is not None and old.kind != "call":
+            # v + (c ? k : 0)
+            condition = self.negate(self.jump_condition(state, i))
+            k = K(int(ins[start][2][2], 0))
+            value = E("?:", condition, k, K(0), t="s32", seq=condition.seq)
+            state.write(ins[start][2][0], E("bin", "+", old, value, t=old.t, seq=old.seq))
+            return goal
         if not start < goal < end:
             return None
         jump_at = goal - 1
@@ -1415,20 +1447,27 @@ class Decompiler:
             return None
         for k in [*range(start, jump_at), *range(goal, join)]:
             op = ins[k][1]
-            if op in STORES or op in ("jal", "jalr", "sdl", "swl", "break", "jr"):
+            if op in STORES or op in ("sdl", "swl", "break", "jr"):
                 return None
         arms, written = [], []
         for a, b in ((start, jump_at), (goal, join)):
             probe = state.copy()
             before = probe.count
+            said = []
             k = a
             while k < b:
+                if ins[k][1] in ("jal", "jalr"):
+                    self.call(probe, said, k)
+                    k += 2 if ins[k + 1][1] == "nop" else 1
+                    continue
                 if not self.is_branch(k):
-                    self.step(probe, [], k)
+                    self.step(probe, said, k)
                     k += 1
                     continue
                 if ins[k][1] in ("b", "j") or not (k := self.ternary(k, b, probe)):
                     return None         # not a ternary inside this one
+            if said:
+                return None             # statements: an if, not a ?:
             arms.append(probe)
             written.append({r for r, n in probe.fresh.items() if n > before})
         common = written[0] & written[1]
@@ -1476,12 +1515,22 @@ class Decompiler:
             _, op, ops = ins[p]
             return ("beq", [ops[0], "$zero", ops[1]]) if op == "beqz" else (op, ops)
 
+        def tests(p):
+            """Whether the code at p goes on comparing."""
+            while ins[p][1] == "nop":
+                p += 1
+            op, ops = test(p)
+            if op in ("addiu", "ori", "daddiu", "lui"):
+                return op == "lui" and not ops[1].startswith("%") or op != "lui" and ops[1] == "$zero"
+            return op in ("b", "j") or op in ("beq", "bltz", "bgez", "blez", "bgtz") and ops[0] == register \
+                or op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register
+
         ins = self.f.ins
-        if test(i)[0] != "beq":
+        if test(i)[0] != "beq" and ins[i][1] not in ("bltz", "bgez", "blez", "bgtz"):
             return None
         register = ins[i][2][0]
         value = state.reg.get(register)
-        if value is None:
+        if value is None or ins[i][1] != "beq" and ins[i][1] != "beqz" and value.kind not in ("load", "var"):
             return None
         cases, default, finished = {}, None, i
         paths = [i]
@@ -1505,9 +1554,18 @@ class Decompiler:
                     cases.setdefault(self.target(p), []).append(signed(constants[ops[1]]) if ops[1] != "$zero" else 0)
                     p += 2
                 elif op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register and p + 1 < self.f.end \
-                        and ins[p + 1][1] in ("beqz", "bnez"):
-                    paths.append(self.target(p + 1))
-                    p += 3
+                        and ins[p + 1][1] in ("beqz", "bnez") or op in ("bltz", "bgez", "blez", "bgtz") \
+                        and ops[0] == register:
+                    if op.startswith("s"):
+                        p += 1
+                    goal = self.target(p)
+                    if tests(goal):
+                        paths.append(goal)
+                    elif default not in (None, goal):
+                        return None
+                    else:
+                        default = goal
+                    p += 2
                 elif op in ("b", "j"):
                     if default not in (None, self.target(p)):
                         return None
@@ -1801,6 +1859,9 @@ def split(base, offset):
     if base.kind == "bin" and base.a[0] == "+" and base.a[2].kind == "k" and base.a[2].a[0] >= 0:
         return base.a[1], base.a[2].a[0] + offset
     return base, offset
+
+
+CALLS = re.compile(r"\bfunc_\w+\(|\(\*\*\)")
 
 
 def balanced(s):

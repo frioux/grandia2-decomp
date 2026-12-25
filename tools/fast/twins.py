@@ -20,6 +20,7 @@ add_wins.py <binary> --dir build/twins/<binary>.
 
 import re
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -27,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import core  # noqa: E402
 import remote  # noqa: E402
+import source as csource  # noqa: E402
 from binaries import BY_NAME  # noqa: E402
 from decomp import in_c  # noqa: E402
 
@@ -198,11 +200,23 @@ def translate(text, addresses, donor, name, new_name):
     return re.sub(pattern, move, text)
 
 
+def source_text(path):
+    """A C file's text; one that includes src/lib/ is preprocessed, so that the
+    functions it gets from there can be donors too."""
+    text = path.read_text()
+    if '#include "../lib/' not in text:
+        return text
+    out = subprocess.run(["cpp", "-P", "-nostdinc", "-undef", "-I", str(core.ROOT / "include"), "-iquote",
+                          str(path.parent), "-"], input=text, check=True, capture_output=True, text=True).stdout
+    return csource.clean(out)
+
+
 def main():
     if len(sys.argv) < 2 or any(a not in BY_NAME for a in sys.argv[1:]):
         sys.exit(__doc__)
     if not core.can_compile():
-        remote.forward("tools/fast/twins.py", sys.argv[1:], sources=list(core.ROOT.glob("src/*/*.c")),
+        remote.forward("tools/fast/twins.py", sys.argv[1:],
+                       sources=[*core.ROOT.glob("src/*/*.c"), *core.ROOT.glob("src/lib/*.[ch]")],
                        fetch=[f"build/twins/{b}" for b in sys.argv[1:]])
     binaries = {name: core.Binary(name) for name in BY_NAME}
     donors = {}             # shape -> [(binary, function, file, references)]
@@ -211,12 +225,13 @@ def main():
     for name, binary in binaries.items():
         matched[name] = set()
         for path in sorted((core.ROOT / f"src/{name}").glob("*.c")):
-            for func in core.definitions(path.read_text()):
+            text = source_text(path)
+            for func in core.definitions(text):
                 matched[name].add(func)
                 if func in binary.targets:
                     words = binary.target(func)[1]
                     shape, refs = analyse(words)
-                    donor = (name, func, path, refs)
+                    donor = (name, func, text, refs)
                     donors.setdefault(shape, []).append(donor)
                     near.setdefault(loose(words), []).append(donor)
         # what the config gives to C files under other names (libgcc) is done
@@ -228,10 +243,10 @@ def main():
         jobs, climbs = [], {}
 
         def translated(donor, func, refs):
-            donor_name, donor_func, path, theirs = donor
+            donor_name, donor_func, source, theirs = donor
             # the modules are built without optimisation, the rest with it
             marker = "#pragma O2\n" if name == "modules" and donor_name != name else ""
-            return marker + translate(only(path.read_text(), donor_func), dict(zip(theirs, refs)), binaries[donor_name],
+            return marker + translate(only(source, donor_func), dict(zip(theirs, refs)), binaries[donor_name],
                              donor_func, func)
 
         for func in sorted(set(binary.targets) - matched[name]):
