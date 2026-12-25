@@ -12,7 +12,6 @@ typedef struct {
     u8 unk4[0x20];
     u8 count[0x400];
 } SaveItems;
-
 extern s32 D_0023A3A4;
 extern SaveItems *D_0023A358;
 extern Item *D_0023A368;
@@ -28,14 +27,16 @@ void func_001BD108(void) {
         item++;
         i = 1;
         do {
-            if (item->unk44 != 0xFFFFFFFF || item->unk48 != item->unk44) {
-                if ((u32)(i - 0x2C3) > 1) {
-                    save->count[i] = 10;
+            do {
+                if (item->unk44 != 0xFFFFFFFF || item->unk48 != item->unk44) {
+                    if ((u32)(i - 0x2C3) > 1) {
+                        save->count[i] = 10;
+                    }
+                } else {
+                    save->count[i] = 0;
                 }
-            } else {
-                save->count[i] = 0;
-            }
-            item++;
+                item++;
+            } while (0);
             i++;
         } while (i < 800);
         save->unk0 = 0;
