@@ -22,3 +22,21 @@ void func_00207828(s32 arg0, char *note) {
         D_00247418 = 0;
     }
 }
+
+/* the last `count` notes of the log, newest first */
+void func_002078E0(s32 count, char **out) {
+    s32 index = D_00247418;
+    s32 i;
+
+    index--;
+    if (index < 0) {
+        index = 99;
+    }
+    for (i = 0; i < count; i++) {
+        out[i] = D_00247420[index];
+        index--;
+        if (index < 0) {
+            index = 99;
+        }
+    }
+}
