@@ -451,7 +451,10 @@ class Decompiler:
         if y.kind == "bin" and y.a[0] == "+" and y.a[2].kind == "k":
             y, offset = y.a[1], signed(y.a[2].a[0] & 0xFFFFFFFF)
         if not (y.kind == "bin" and y.a[0] in ("*", "<<") and y.a[2].kind == "k" and "noarray" not in self.style
-                and x.seq and y.seq and y.seq < x.seq and offset >= 0):
+                and x.seq and y.seq and offset >= 0):
+            return None
+        member = y.seq > x.seq          # the base was loaded first: an array that is a member
+        if member and "nomember" in self.style:
             return None
         if x.kind == "bin" and x.a[0] == "+" and x.a[2].kind == "k" and "nofield" not in self.style:
             x, more = x.a[1], signed(x.a[2].a[0] & 0xFFFFFFFF)     # an array inside *x
@@ -460,8 +463,9 @@ class Decompiler:
                 return None
         size = y.a[2].a[0] if y.a[0] == "*" else 1 << y.a[2].a[0]
         element = f"struct {{ u8 b[{number(size)}]; }}"
-        if offset:
-            kind = f"struct {{ u8 pad[{number(offset)}]; {element} e[1]; }}"
+        if offset or member:
+            pad = f"u8 pad[{number(offset)}]; " if offset else ""
+            kind = f"struct {{ {pad}{element} e[1]; }}"
             return f"((u8 *)&(({kind} *){self.wrap(x)})->e[{self.text(y.a[1])}])"
         return f"((u8 *)&(({element} *){self.wrap(x)})[{self.text(y.a[1])}])"
 
@@ -834,6 +838,14 @@ class Decompiler:
             sign = {"c.eq.s": "==", "c.lt.s": "<", "c.le.s": "<="}.get(op)
             if not sign:
                 raise Give(op)
+            def loaded(e):
+                while e.kind in ("cast", "bits", "un") or e.kind == "bin" and e.a[2].kind in ("k", "fk"):
+                    e = e.a[1] if e.kind in ("cast", "bin") else e.a[-1]
+                return e.seq if e.kind in ("load", "?:") else 0
+
+            # the operand loaded first was written first: a < b against b > a
+            if sign != "==" and 0 < loaded(y) < loaded(x) and "nomirror" not in self.style:
+                sign, x, y = {"<": ">", "<=": ">="}[sign], y, x
             state.fcc = E("cmp", sign, x, y, seq=x.seq)
             return
         raise Give(op)
@@ -1494,7 +1506,7 @@ class Decompiler:
         x, y = arms[0].reg[register], arms[1].reg[register]
         t = "f32" if register.startswith("$f") else "s32"
         value = E("?:", condition, x, y, t=t, seq=condition.seq)
-        if found := self.conversion(x, y) or self.conversion(y, x) or self.hoist(condition, x, y):
+        if found := "noconv" not in self.style and (self.conversion(x, y) or self.conversion(y, x)) or self.hoist(condition, x, y):
             value = found
         state.write(register, value)
         return join
@@ -1762,6 +1774,8 @@ class Decompiler:
         first = max([o + SIZE[t] for _, o, t in self.f.params] or [0])
         offsets = [o for o in offsets if first <= o < self.f.vars_size]
         body, arrays = self.local_arrays(body)
+        if "bytes" not in self.style:
+            body = [self.typed_elements(line) for line in body]
         if any(o >= self.f.vars_size or o < 0 for o in (set(self.slots) | self.addressed)):
             raise Give("outside the frame")
         declarations, at, names, self.merged = [], first, {}, {}
@@ -1834,6 +1848,20 @@ class Decompiler:
                 depth += 1
         lines.append("}")
         return "\n".join(lines) + "\n"
+
+    def typed_elements(self, line):
+        """An access to the first word of an array element, as a member of it:
+        the address of the element is then worked out in the compiler's order
+        for a structure."""
+        def write(m):
+            t, pad, size, base, index = m[1], m[2] or "", int(m[3], 0), m[4], m[5]
+            if size < SIZE[t] or base.count("(") != base.count(")") or index.count("[") != index.count("]"):
+                return m[0]
+            rest = f" u8 p[{number(size - SIZE[t])}];" if size > SIZE[t] else ""
+            return f"((struct {{ {pad}struct {{ {t} a;{rest} }} e[1]; }} *){base})->e[{index}].a"
+
+        return re.sub(r"\*\((\w+) \*\)\(\(u8 \*\)&\(\(struct \{ (u8 pad\[\w+\]; )?struct \{ u8 b\[(\w+)\]; \} e\[1\]; \} \*\)"
+                      r"([^;]*?)\)->e\[([^;]*?)\]\)", write, line)
 
     def local_arrays(self, body):
         """Put the element accesses into the text: v[i] where every use of the
@@ -1975,7 +2003,7 @@ def whole(lines):
 
 # the readings that differ only in the object code, so that only compiling tells
 FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
-         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped"]
+         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes"]
 
 
 class Source:
