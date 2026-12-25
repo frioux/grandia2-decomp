@@ -48,3 +48,20 @@ void func_0020D390(void) {
         }
     }
 }
+
+typedef struct {
+    u8 pad0[8];
+    void *data;
+} Item;
+
+void func_0020D3F8(void) {
+    s32 i;
+    Item *item;
+
+    func_002093F8(&D_0023A1A8);
+    for (i = 0; (item = func_00209F30(i)) != 0; i++) {
+        if (item->data != 0) {
+            (*(void (**)(void *)) 0x1008AC)(item->data);
+        }
+    }
+}
