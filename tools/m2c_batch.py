@@ -44,9 +44,60 @@ def rewrite_fields(code):
     return code
 
 
-def draft(name, body, blocks):
+# the compiler's own names for double arithmetic, which no C calls by name
+SOFT_CAST = {"fptodp": "(double)", "litodp": "(double)(s32)", "dptofp": "(f32)", "dptoli": "(s32)"}
+SOFT_BINARY = {"dpadd": "+", "dpsub": "-", "dpmul": "*", "dpdiv": "/"}
+SOFT_CALL = re.compile(r"\b(fptodp|litodp|dptofp|dptoli|dpadd|dpsub|dpmul|dpdiv|dpcmp)\(")
+
+
+def arguments_at(code, start):
+    """The arguments of a call whose "(" ends at `start`, and where it ends."""
+    depth, i, parts, last = 1, start, [], start
+    while depth:
+        c = code[i]
+        depth += c == "("
+        depth -= c == ")"
+        if c == "," and depth == 1:
+            parts.append(code[last:i].strip())
+            last = i + 1
+        i += 1
+    parts.append(code[last:i - 1].strip())
+    return parts, i
+
+
+def soft_doubles(declarations, definition):
+    """Calls of the double routines back into double arithmetic."""
+    if not SOFT_CALL.search(definition):
+        return declarations, definition
+    at = len(definition)
+    while found := list(SOFT_CALL.finditer(definition, 0, at)):
+        m = found[-1]          # innermost first
+        parts, end = arguments_at(definition, m.end())
+        name, at = m.group(1), m.start()
+        if name in SOFT_CAST and len(parts) == 1:
+            new = f"({SOFT_CAST[name]} ({parts[0]}))"
+        elif name in SOFT_BINARY and len(parts) == 2:
+            new = f"(({parts[0]}) {SOFT_BINARY[name]} ({parts[1]}))"
+        elif name == "dpcmp" and len(parts) == 2 and (c := re.match(r" (<|<=|>|>=|==|!=) 0\b", definition[end:])):
+            new = f"(({parts[0]}) {c.group(1)} ({parts[1]}))"
+            end += c.end()
+        else:
+            continue
+        definition = definition[:m.start()] + new + definition[end:]
+    declarations = [d for d in declarations if not re.search(r"\b(fptodp|litodp|dptofp|dptoli|dp[a-z]{3})\(", d)]
+    # what holds a double: results of the arithmetic, and the globals in it
+    doubles = set(re.findall(r"\b(\w+) = \(\(\(?double\)|\b(\w+) = \(\(.*\) [-+*/] \(.*\)\);", definition))
+    doubles = {a or b for a, b in doubles}
+    doubles |= set(re.findall(r"[-+*/<>=] \((D_\w+)\)", definition)) | set(re.findall(r"\(\((D_\w+)\) [-+*/<>=]", definition))
+    for n in doubles:
+        definition = re.sub(rf"^(\s+)(?:s32|u32|s64|f32|f64|s128) {n};$", rf"\1double {n};", definition, flags=re.M)
+        declarations = [re.sub(rf"^extern (?:s32|u32|s64|f64|s128) {n};$", f"extern double {n};", d) for d in declarations]
+    return declarations, definition
+
+
+def draft(name, body, blocks, options=()):
     """(declarations, definition) from m2c, or None."""
-    run = m2c(name, body, blocks, ["--valid-syntax"], timeout=60)
+    run = m2c(name, body, blocks, ["--valid-syntax", *options], timeout=60)
     code = run.stdout
     if run.returncode or "M2C_ERROR" in code or "Decompilation failure" in code:
         return None
@@ -67,13 +118,15 @@ def draft(name, body, blocks):
     declarations = [d if d.startswith("extern") else "extern " + d for d in declarations]
     declarations = [d for d in declarations if not re.search(rf"\b{name}\(", d)]
     definition = code[start.start():].strip() + "\n"
+    # an address computed as a number is dereferenced as if it were a pointer
+    definition = re.sub(r"(?<![\w\)\]] )\*\((?=0x[0-9A-F]+ \+ )", "*(s32 *)(", definition)
     # m2c calls the stack frame sp: it is the locals, below the saved registers
     if re.search(r"(?<![\w.>])sp\b(?!\w)", definition):
         saved = [int(m.group(1), 16) for line in body if (m := re.search(r"\bsd\s+\$\w+, (0x\w+)\(\$sp\)", line))]
         if not saved or not min(saved):
             return None
         definition = definition.replace("{\n", f"{{\n    u8 sp[{min(saved)}];\n", 1)
-    return declarations, definition
+    return soft_doubles(declarations, definition)
 
 
 def unscaled(definition):
@@ -109,7 +162,12 @@ def variants_of(declarations, definition):
     def unprototyped(declarations, definition):
         return ([re.sub(r"^(extern [\w \*]+?\b\w+)\([^()]*\);$", r"\1();", d) for d in declarations], definition)
 
-    for change in (as_int, unprototyped):
+    # calls through a fixed address: m2c types each from its own arguments,
+    # which need not agree with each other
+    def untyped_pointers(declarations, definition):
+        return declarations, re.sub(r"(\(\*\*\))\([^()]+\)\)", r"\1())", definition)
+
+    for change in (as_int, unprototyped, untyped_pointers):
         for d, f in found[:]:
             if (new := change(d, f)) not in found:
                 found.append(new)

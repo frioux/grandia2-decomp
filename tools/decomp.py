@@ -32,6 +32,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SEGMENT = re.compile(r"^      - \[0x([0-9A-F]+), (asm|c), (\w+)\]\n$")
 DEFINITION = re.compile(r"^(?!extern|typedef)[A-Za-z][\w \*]*?\b(\w+)\([^;{]*(?:\)\s*)?\{", re.M)
 JUMP_TABLE = re.compile(r"\bjr\s+\$(?!ra)")
+# splat writes the R5900's float to int conversion as a .word, which m2c skips:
+# every (s32) cast would be missing from the draft. It truncates.
+CVT_WORD = re.compile(r"\.word +0x[0-9A-F]+ +# cvt\.w\.s +(\$f\d+, \$f\d+).*")
 
 
 def segments(binary):
@@ -190,7 +193,7 @@ def m2c(name, body, blocks, options=(), timeout=None):
     with tempfile.NamedTemporaryFile("w", suffix=".s") as f:
         if tables:
             f.write(".section .rodata\n" + "".join(tables) + ".section .text\n")
-        f.write(function_text(name, body))
+        f.write(CVT_WORD.sub(r"trunc.w.s \1", function_text(name, body)))
         f.flush()
         run = subprocess.run(["m2c", "--target", "mipsee-gcc-c", *options, f.name],
                              capture_output=True, text=True, timeout=timeout)
