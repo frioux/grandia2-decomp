@@ -1,3 +1,4 @@
+/* Parked: score 802. Loads two texture lists of a pack; register allocation and the mask constant differ. */
 #include "common.h"
 #include "battle.h"
 

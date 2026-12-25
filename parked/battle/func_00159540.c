@@ -1,3 +1,4 @@
+/* Parked: score 305. Finishes an actor's extra model load; the record number is computed in other registers. */
 #include "common.h"
 #include "battle.h"
 
