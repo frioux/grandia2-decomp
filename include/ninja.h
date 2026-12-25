@@ -1,0 +1,96 @@
+#ifndef NINJA_H
+#define NINJA_H
+
+#include "common.h"
+
+/*
+ * The Dreamcast port layer: Sega's Ninja API as this executable implements
+ * it on the PS2. The type names are Ninja's; the layouts are what the code
+ * shows.
+ */
+
+typedef struct {
+    f32 x, y, z;
+} NJS_VECTOR;
+
+/* 4 by 4, row vectors: element [row * 4 + column] */
+typedef f32 NJS_MATRIX[16];
+
+/* the top of the matrix stack; a null matrix argument means this one */
+extern f32 *D_002E6BA0;
+
+extern f32 func_0025D528(s32 angle); /* sine */
+extern f32 func_00257DD0(s32 angle); /* cosine */
+
+/* turn rows i and j (row numbers times 4) by the angle with sine s, cosine c */
+static __inline__ void njTurnRows(f32 *m, s32 i, s32 j, f32 s, f32 c) {
+    f32 t;
+
+    t = m[i + 0];
+    m[i + 0] = t * c + m[j + 0] * s;
+    m[j + 0] = m[j + 0] * c - t * s;
+
+    t = m[i + 1];
+    m[i + 1] = t * c + m[j + 1] * s;
+    m[j + 1] = m[j + 1] * c - t * s;
+
+    t = m[i + 2];
+    m[i + 2] = t * c + m[j + 2] * s;
+    m[j + 2] = m[j + 2] * c - t * s;
+
+    t = m[i + 3];
+    m[i + 3] = t * c + m[j + 3] * s;
+    m[j + 3] = m[j + 3] * c - t * s;
+}
+
+/* about Y the rows are 0 and 2, turned the other way */
+static __inline__ void njTurnRowsY(f32 *m, f32 s, f32 c) {
+    f32 t;
+
+    t = m[0];
+    m[0] = t * c - m[8] * s;
+    m[8] = m[8] * c + t * s;
+
+    t = m[1];
+    m[1] = t * c - m[9] * s;
+    m[9] = m[9] * c + t * s;
+
+    t = m[2];
+    m[2] = t * c - m[10] * s;
+    m[10] = m[10] * c + t * s;
+
+    t = m[3];
+    m[3] = t * c - m[11] * s;
+    m[11] = m[11] * c + t * s;
+}
+
+/* the same for a single rotation, which reads both rows whole first */
+static __inline__ void njTurnRowsWhole(f32 *m, s32 i, s32 j, f32 s, f32 c) {
+    f32 a0 = m[i], a1 = m[i + 1], a2 = m[i + 2], a3 = m[i + 3];
+    f32 b0 = m[j], b1 = m[j + 1], b2 = m[j + 2], b3 = m[j + 3];
+
+    m[i] = a0 * c + b0 * s;
+    m[i + 1] = a1 * c + b1 * s;
+    m[i + 2] = a2 * c + b2 * s;
+    m[i + 3] = a3 * c + b3 * s;
+    m[j] = b0 * c - a0 * s;
+    m[j + 1] = b1 * c - a1 * s;
+    m[j + 2] = b2 * c - a2 * s;
+    m[j + 3] = b3 * c - a3 * s;
+}
+
+static __inline__ void njTurnRowsWholeY(f32 *m, f32 s, f32 c) {
+    f32 a0 = m[0], a1 = m[1], a2 = m[2], a3 = m[3];
+    f32 b0 = m[8], b1 = m[9], b2 = m[10], b3 = m[11];
+
+    m[0] = a0 * c - b0 * s;
+    m[1] = a1 * c - b1 * s;
+    m[2] = a2 * c - b2 * s;
+    m[3] = a3 * c - b3 * s;
+    m[8] = b0 * c + a0 * s;
+    m[9] = b1 * c + a1 * s;
+    m[10] = b2 * c + a2 * s;
+    m[11] = b3 * c + a3 * s;
+}
+
+#endif
