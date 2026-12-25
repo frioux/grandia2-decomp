@@ -27,3 +27,81 @@ void func_001FA330(void) {
         }
     }
 }
+
+extern void func_0019C3A8(void);
+extern void func_001A8CB0(void);
+extern void FieldDebugMenu(void);
+extern void func_001F7510(void);
+extern void func_001F8288(void);
+extern void func_001F92F8(void);
+extern s32 func_001F9E48(void);
+extern s32 func_001FA178(void);
+extern void func_001FA588(void);
+extern s32 func_001FA600(void);
+extern void func_001FAAF8(void);
+extern void func_001FABC0(void);
+extern void func_001FB380(void);
+extern s32 func_00207568(void);
+extern s32 func_00207778(void);
+extern void func_00207E90(void);
+extern void func_00221FF0(void);
+extern void func_00222188(void);
+extern s32 D_00239440;
+
+/* One frame of the field: docs/binaries.md. */
+s32 func_001FA3D8(void) {
+    s32 state;
+    Pad *pad;
+
+    (*(s32 (**)(void)) 0x102230)();
+    func_00222188();
+    func_001A8CB0();
+    state = func_00207568();
+    D_00239838 = pad = (*(Pad *(**)(s32)) 0x101614)(6);
+    func_001FA330();
+    if (func_001FA328() == 1) {
+        func_001F8288();
+    }
+    if (func_00207778() != 0) {
+        (*(void (**)(s32, char *)) 0x100818)(0xF000A, STR_002445F8);
+        return 0;
+    }
+    if (D_002397FD == 1) {
+        FieldDebugMenu();
+    }
+    switch (state) {
+    case 0:
+        func_001F92F8();
+        func_001FAAF8();
+        break;
+    case 1:
+        func_001F9E48();
+        if (D_00239440 == 0) {
+            func_001FAAF8();
+        }
+        break;
+    case 2:
+        if (D_00239440 == 0) {
+            func_001FABC0();
+        }
+        D_00239440 = 1;
+        func_001FA600();
+        break;
+    case 3:
+        func_001FB380();
+        func_001F7510();
+        break;
+    case 4:
+        break;
+    case 5:
+        func_001FA178();
+        break;
+    case 6:
+        func_001FA588();
+        break;
+    }
+    func_0019C3A8();
+    func_00221FF0();
+    func_00207E90();
+    return 0;
+}
