@@ -4,7 +4,6 @@
 typedef struct {
     u32 offset;
     u32 info;
-
 } Rel;
 
 extern u32 func_0015F8C8(u8 *p, s32 offset);
@@ -18,22 +17,7 @@ s32 func_0015F970(u8 *text, Rel rel, s32 low) {
 
     switch (rel.info & 0xFF) {
     case 1:
-//{
         func_0015F908(text, rel.offset, (((word & 0xFFFF) + low + (u32)text) & 0xFFFF) | (word & 0xFFFF0000));
-//|
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | (((word & 0xFFFF) + low + (u32)text) & 0xFFFF));
-//|
-        {
-            u32 value = ((word & 0xFFFF) + low + (u32)text) & 0xFFFF;
-            func_0015F908(text, rel.offset, (word & 0xFFFF0000) | value);
-        }
-//|
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | (u16)((word & 0xFFFF) + low + (u32)text));
-//|
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | (u16)(low + (u16)word + (u32)text));
-//|
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | (((u32)text + low + (word & 0xFFFF)) & 0xFFFF));
-//}
         break;
     case 2:
         func_0015F908(text, rel.offset, word + low + (u32)text);
@@ -45,22 +29,7 @@ s32 func_0015F970(u8 *text, Rel rel, s32 low) {
         func_0015F908(text, rel.offset, (word & 0xFFFF0000) | func_0015F960((word << 16) + low + (u32)text));
         break;
     case 6:
-//{
         func_0015F908(text, rel.offset, (((word & 0xFFFF) + low + (u32)text) & 0xFFFF) | (word & 0xFFFF0000));
-//|
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | (((word & 0xFFFF) + low + (u32)text) & 0xFFFF));
-//|
-        {
-            u32 value = ((word & 0xFFFF) + low + (u32)text) & 0xFFFF;
-            func_0015F908(text, rel.offset, (word & 0xFFFF0000) | value);
-        }
-//|
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | (u16)((word & 0xFFFF) + low + (u32)text));
-//|
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | (u16)(low + (u16)word + (u32)text));
-//|
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | (((u32)text + low + (word & 0xFFFF)) & 0xFFFF));
-//}
         break;
     }
     return 1;
