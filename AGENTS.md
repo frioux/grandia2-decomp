@@ -83,8 +83,8 @@ extra instruction. `make check` stays the judge.
 | `tools/permute.py <bin> <func> [--minutes N]` | decomp-permuter, random search | see below |
 | `tools/fast/sweep.py <bin> --minutes N` | m2c draft, levers, permuter for everything still in assembly | thousands of functions per run |
 | `tools/remote.sh --host make fast-test` | the engine against `compile.py` on every C file | 20 s |
-| `tools/fast/o0.py modules` | decompile code built without optimisation (the battle modules) and keep what matches; `--show <func>` prints one | 15 s |
-| `tools/fast/lines.py --verify` | check that line info (used by `check.py --diff` and `levers.py`) leaves the code alone | 30 s |
+| `tools/fast/o0.py modules` | decompile code built without optimisation (the battle modules) and keep what matches; `--show <func>` prints one. Its near misses (`build/sweep/near/modules`) are worth `levers.py --source` | 90 s |
+| `tools/fast/lines.py --verify` | check that line info (used by `check.py --diff`) leaves the code alone | 30 s |
 | `tools/fast/twins.py <bin>...` | reuse matched C for copies of a function, and near-copies (other constants and offsets), from any program (then `add_wins.py <bin> --dir build/twins/<bin>`) | 10 s |
 | `tools/remote.sh python3 tools/fast/add_wins.py <bin>` | put the sweep's matches in `src/`; then `make check` | |
 | `tools/fast/round.sh <bin> [minutes]` | all of a round in one: sweep, add the matches, `make check` | the minutes plus about 2 |
