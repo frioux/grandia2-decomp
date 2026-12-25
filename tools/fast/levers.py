@@ -602,6 +602,57 @@ def statement_order(unit):
                 yield f"swap statements {i + 1} and {i + 2}"
 
 
+def statement_move(unit):
+    """a statement several places earlier or later"""
+    for owner, attr in list(blocks(unit.func)):
+        items = getattr(owner, attr)
+        for i, moved in enumerate(items):
+            if isinstance(moved, (A.Decl, A.Return, A.Break, A.Continue, A.Label)):
+                continue
+            rest = items[:i] + items[i + 1:]
+            for j, at in enumerate(rest + [None]):
+                # neighbours are statement_order's; declarations stay first
+                if abs(j - i) <= 1 or isinstance(at, A.Decl):
+                    continue
+                for _ in replaced(owner, attr, rest[:j] + [moved] + rest[j:]):
+                    yield f"move statement {i + 1} to {j + 1}"
+
+
+def call_arguments(unit):
+    """an argument m2c missed (a register that already held it), or one too many"""
+    calls = [n for n, _, _ in walk(unit.func.body) if isinstance(n, A.FuncCall)
+             and getattr(n.name, "name", "") != "__asm__"]
+    names = [p.name for p in params_of(unit.func)] + [d.name for d in locals_of(unit.func)]
+    for call in calls:
+        old, undo = call.args, unprototype(call, unit)
+        given = list(old.exprs) if old else []
+        for extra in [A.ID(n) for n in names] + [A.Constant("int", "0")]:
+            call.args = A.ExprList(given + [extra])
+            yield f"one more argument ({unit.generator.visit(extra)}) to {unit.generator.visit(call.name)}"
+        if given:
+            call.args = A.ExprList(given[:-1]) if len(given) > 1 else None
+            yield f"one argument less to {unit.generator.visit(call.name)}"
+        call.args = old
+        undo()
+
+
+def unprototype(call, unit):
+    """Drop the parameter list of what `call` calls; returns the undo."""
+    if isinstance(call.name, A.ID):
+        for e in unit.ast.ext:
+            if isinstance(e, A.Decl) and e.name == call.name.name and isinstance(e.type, A.FuncDecl):
+                old = e.type.args
+                e.type.args = None
+                return lambda: setattr(e.type, "args", old)
+        return lambda: None
+    found = [n for n, _, _ in walk(call.name) if isinstance(n, A.FuncDecl)]
+    if not found:
+        return lambda: None
+    old = found[0].args
+    found[0].args = None
+    return lambda: setattr(found[0], "args", old)
+
+
 def inline_temp(unit):
     """drop a temporary: put its value where it is used"""
     func = unit.func
@@ -770,7 +821,7 @@ def switch_form(unit):
 
 LEVERS = [tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
-          global_array, switch_form, volatile]
+          global_array, switch_form, volatile, call_arguments, statement_move]
 
 
 _reported = set()
