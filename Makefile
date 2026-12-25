@@ -51,11 +51,13 @@ check: split
 
 -include $(BINARIES:%=linker_scripts/%.d)
 
-# Code is only 8-aligned (functions), where the assembler would say 16.
+# Code is only 8-aligned (functions), where the assembler would say 16; so are
+# the pieces .rodata is cut into around the C files that own some of it.
 $(BUILD)/asm/%.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 	$(if $(findstring /data/,$@),,$(OBJCOPY) --set-section-alignment .text=8 $@)
+	$(if $(findstring .rodata.o,$@),$(OBJCOPY) --set-section-alignment .rodata=8 $@)
 
 C_HEADERS := $(wildcard include/*.h)
 $(BUILD)/src/%.o: src/%.c tools/compile.py $(C_HEADERS)
@@ -73,7 +75,7 @@ $(BUILD)/assets/tail.o: assets/tail.bin
 # C may name data and functions by address (D_XXXXXXXX, func_XXXXXXXX) that no
 # object defines: tools/c_syms.py provides those.
 $(BUILD)/%.elf: linker_scripts/%.ld tools/c_syms.py
-	python3 tools/c_syms.py $(BUILD)/$*.syms.ld $(BUILD)/src/$*
+	python3 tools/c_syms.py $(BUILD)/$*.syms.ld $(BUILD)/src/$* $(BUILD)/asm/$*
 	$(LD) $(LDFLAGS) -Map $(@:.elf=.map) -o $@ -T $< -T $(BUILD)/$*.syms.ld \
 		-T linker_scripts/$*.undefined_syms.txt -T linker_scripts/$*.undefined_funcs.txt
 
