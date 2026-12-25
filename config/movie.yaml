@@ -1,0 +1,40 @@
+name: GR2MOVIE.BIN
+options:
+  basename: movie
+  target_path: disc/BIN/GR2MOVIE.BIN
+  elf_path: build/movie.elf
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  gp_value: 0x004096F0
+  asm_path: asm/movie
+  src_path: src/movie
+  build_path: build
+  ld_script_path: linker_scripts/movie.ld
+  ld_dependencies: True
+  find_file_boundaries: False
+  o_as_suffix: True
+  create_asm_dependencies: False
+  symbol_addrs_path:
+    - config/symbol_addrs.txt
+    - config/symbol_addrs.movie.txt
+  undefined_funcs_auto_path: linker_scripts/movie.undefined_funcs.txt
+  undefined_syms_auto_path: linker_scripts/movie.undefined_syms.txt
+  named_regs_for_c_funcs: False
+  subalign: null
+  section_order: [".text", ".data", ".rodata"]
+  auto_link_sections: []
+  generated_asm_macros_directory: asm/include
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+segments:
+  - name: movie
+    type: code
+    start: 0x000000
+    vram: 0x00108000
+    subalign: null
+    subsegments:
+      - [0x000000, asm, 108000]
+      - [0x003240, data, data]
+      - [0x004500, rodata, rodata]
+  - [0x004984]

@@ -15,6 +15,7 @@ ssh "$host" "mkdir -p '$dir'"
 # excluded paths are also protected from --delete
 rsync -a --delete --exclude=.git --exclude=/disc --exclude=/iso --exclude=/asm \
     --exclude=/assets --exclude=/build --exclude=/linker_scripts \
+    --exclude=/include/include_asm.h --exclude=/include/labels.inc --exclude=/include/macro.inc \
     --exclude=/tools/compilers --exclude=/tools/voice --exclude=__pycache__ \
     --exclude=.splache "$repo/" "$host:$dir/"
 [ $# -gt 0 ] || exit 0

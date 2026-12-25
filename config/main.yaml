@@ -1,0 +1,50 @@
+name: SLUS_201.94
+options:
+  basename: main
+  target_path: disc/main.rom
+  elf_path: build/main.elf
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  gp_value: 0x004096F0
+  asm_path: asm/main
+  src_path: src/main
+  build_path: build
+  ld_script_path: linker_scripts/main.ld
+  ld_dependencies: True
+  find_file_boundaries: False
+  o_as_suffix: True
+  create_asm_dependencies: False
+  symbol_addrs_path:
+    - config/symbol_addrs.txt
+  undefined_funcs_auto_path: linker_scripts/main.undefined_funcs.txt
+  undefined_syms_auto_path: linker_scripts/main.undefined_syms.txt
+  named_regs_for_c_funcs: False
+  subalign: null
+  section_order: [".text", ".data", ".rodata"]
+  auto_link_sections: []
+  generated_asm_macros_directory: asm/include
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+segments:
+  - name: main
+    type: code
+    start: 0x000000
+    vram: 0x00250000
+    subalign: null
+    subsegments:
+      # .text
+      - [0x000000, asm, 250000]
+      # VU microcode (.vutext) and .reginfo
+      - [0x05B920, bin, vutext]
+      - [0x05F200, data, data]
+      - [0x1AA780, rodata, rodata]
+  # .lit4 and .sdata follow .rodata, so they are a segment of their own
+  - name: small
+    type: code
+    start: 0x1B1700
+    vram: 0x00401700
+    subalign: null
+    subsegments:
+      - [0x1B1700, data, sdata]
+  - [0x1B1984]

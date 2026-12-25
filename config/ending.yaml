@@ -1,0 +1,40 @@
+name: ENDING.BIN
+options:
+  basename: ending
+  target_path: disc/BIN/ENDING.BIN
+  elf_path: build/ending.elf
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  gp_value: 0x004096F0
+  asm_path: asm/ending
+  src_path: src/ending
+  build_path: build
+  ld_script_path: linker_scripts/ending.ld
+  ld_dependencies: True
+  find_file_boundaries: False
+  o_as_suffix: True
+  create_asm_dependencies: False
+  symbol_addrs_path:
+    - config/symbol_addrs.txt
+    - config/symbol_addrs.ending.txt
+  undefined_funcs_auto_path: linker_scripts/ending.undefined_funcs.txt
+  undefined_syms_auto_path: linker_scripts/ending.undefined_syms.txt
+  named_regs_for_c_funcs: False
+  subalign: null
+  section_order: [".text", ".data", ".rodata"]
+  auto_link_sections: []
+  generated_asm_macros_directory: asm/include
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+segments:
+  - name: ending
+    type: code
+    start: 0x000000
+    vram: 0x00178000
+    subalign: null
+    subsegments:
+      - [0x000000, asm, 178000]
+      - [0x0079D0, data, data]
+      - [0x00AF00, rodata, rodata]
+  - [0x00B0E0]

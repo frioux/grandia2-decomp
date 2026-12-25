@@ -1,22 +1,92 @@
 # Matching decompilation of Grandia II (USA, SLUS_201.94).
 # Run inside the build container: tools/docker.sh make <target>, or from
 # another machine tools/remote.sh make <target>.
+#
+#   make setup DISC=dir   copy the code files from an extracted disc
+#   make check            split, build and compare all seven files
 
 DISC ?=
 
-all: setup
+BINARIES := main field battle title movie ending copylogo
+
+CROSS   := mips-linux-gnu-
+AS      := $(CROSS)as
+LD      := $(CROSS)ld
+OBJCOPY := $(CROSS)objcopy
+
+ASFLAGS := -EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -I asm/include -I include
+LDFLAGS := -EL --no-check-sections
+
+BUILD := build
+SPLIT := $(BUILD)/.split
+
+all: check
 
 setup:
 	python3 tools/setup.py "$(DISC)"
 	tools/get_compilers.sh
 
-.PHONY: all setup
+# --- disassembly -------------------------------------------------------------
 
-progress:
-	python3 tools/progress/report.py
+split: $(SPLIT)
+$(SPLIT): $(BINARIES:%=config/%.yaml) $(wildcard config/symbol_addrs*.txt)
+	$(RM) -r asm assets linker_scripts $(BUILD)/asm $(BUILD)/assets $(BUILD)/src
+	@mkdir -p $(BUILD)
+	@for b in $(BINARIES); do \
+		echo "splat $$b"; \
+		python3 -m splat split config/$$b.yaml >$(BUILD)/split.$$b.log 2>&1 \
+			|| { tail -20 $(BUILD)/split.$$b.log; exit 1; }; \
+	done
+	@# splat labels a function that a table points to as a jump table target,
+	@# which leaves it without a symbol type
+	@sed -i 's/^jlabel func_/glabel func_/' asm/*/*.s
+	@touch $@
+
+# --- build -------------------------------------------------------------------
+# The list of objects comes from the linker scripts splat writes, so building
+# is a second make run after the split.
+
+check: split
+	@$(MAKE) --no-print-directory verify
+
+-include $(BINARIES:%=linker_scripts/%.d)
+
+$(BUILD)/asm/%.o: asm/%.s
+	@mkdir -p $(dir $@)
+	$(AS) $(ASFLAGS) -o $@ $<
+
+$(BUILD)/assets/%.o: assets/%.bin
+	@mkdir -p $(dir $@)
+	$(OBJCOPY) -I binary -O elf32-tradlittlemips -B mips:5900 $< $@
+$(BUILD)/assets/tail.o: assets/tail.bin
+	@mkdir -p $(dir $@)
+	$(OBJCOPY) -I binary -O elf32-tradlittlemips -B mips:5900 \
+		--rename-section .data=.rodata,alloc,load,readonly,data,contents $< $@
+
+$(BUILD)/%.elf: linker_scripts/%.ld
+	$(LD) $(LDFLAGS) -Map $(@:.elf=.map) -o $@ -T $< \
+		-T linker_scripts/$*.undefined_syms.txt -T linker_scripts/$*.undefined_funcs.txt
+
+# the flat images: main is the ELF's loadable segment
+$(BUILD)/main.rom: $(BUILD)/main.elf
+	$(OBJCOPY) -O binary -j .main -j .small $< $@
+
+$(BUILD)/%.rom: $(BUILD)/%.elf
+	$(OBJCOPY) -O binary -j .$* $< $@
+
+verify: $(BINARIES:%=$(BUILD)/%.rom)
+	@python3 tools/check.py
+
+# --- reports -----------------------------------------------------------------
+
+progress: check
+	@python3 tools/progress/report.py
 
 # on a machine that can push to origin, outside the container
 progress-publish:
 	tools/progress/publish.sh
 
-.PHONY: progress progress-publish
+clean:
+	$(RM) -r asm assets linker_scripts $(BUILD)
+
+.PHONY: all setup split check verify progress progress-publish clean

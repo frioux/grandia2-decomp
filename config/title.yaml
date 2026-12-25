@@ -1,0 +1,40 @@
+name: GR2TITLE.BIN
+options:
+  basename: title
+  target_path: disc/BIN/GR2TITLE.BIN
+  elf_path: build/title.elf
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  gp_value: 0x004096F0
+  asm_path: asm/title
+  src_path: src/title
+  build_path: build
+  ld_script_path: linker_scripts/title.ld
+  ld_dependencies: True
+  find_file_boundaries: False
+  o_as_suffix: True
+  create_asm_dependencies: False
+  symbol_addrs_path:
+    - config/symbol_addrs.txt
+    - config/symbol_addrs.title.txt
+  undefined_funcs_auto_path: linker_scripts/title.undefined_funcs.txt
+  undefined_syms_auto_path: linker_scripts/title.undefined_syms.txt
+  named_regs_for_c_funcs: False
+  subalign: null
+  section_order: [".text", ".data", ".rodata"]
+  auto_link_sections: []
+  generated_asm_macros_directory: asm/include
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+segments:
+  - name: title
+    type: code
+    start: 0x000000
+    vram: 0x00178000
+    subalign: null
+    subsegments:
+      - [0x000000, asm, 178000]
+      - [0x00FA00, data, data]
+      - [0x014A80, rodata, rodata]
+  - [0x016ECC]

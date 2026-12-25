@@ -13,3 +13,6 @@ __pycache__/
 *.7z
 voice
 .splache
+include/include_asm.h
+include/labels.inc
+include/macro.inc

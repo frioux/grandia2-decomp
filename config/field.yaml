@@ -1,0 +1,40 @@
+name: FIELD.BIN
+options:
+  basename: field
+  target_path: disc/BIN/FIELD.BIN
+  elf_path: build/field.elf
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  gp_value: 0x004096F0
+  asm_path: asm/field
+  src_path: src/field
+  build_path: build
+  ld_script_path: linker_scripts/field.ld
+  ld_dependencies: True
+  find_file_boundaries: False
+  o_as_suffix: True
+  create_asm_dependencies: False
+  symbol_addrs_path:
+    - config/symbol_addrs.txt
+    - config/symbol_addrs.field.txt
+  undefined_funcs_auto_path: linker_scripts/field.undefined_funcs.txt
+  undefined_syms_auto_path: linker_scripts/field.undefined_syms.txt
+  named_regs_for_c_funcs: False
+  subalign: null
+  section_order: [".text", ".data", ".rodata"]
+  auto_link_sections: []
+  generated_asm_macros_directory: asm/include
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+segments:
+  - name: field
+    type: code
+    start: 0x000000
+    vram: 0x00178000
+    subalign: null
+    subsegments:
+      - [0x000000, asm, 178000]
+      - [0x0BE380, data, data]
+      - [0x0C3D00, rodata, rodata]
+  - [0x0CD6B0]
