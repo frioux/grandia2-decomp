@@ -26,13 +26,24 @@ void func_001B97F0(s32 index, f32 x, f32 y) {
     Member member;
     NJS_SPRITE sprite;
 
+//P
     sprite.tlist = &D_002397D0;
     sprite.tanim = D_002410E0;
     sprite.ang = 0;
-    sprite.sx = 1.0f;
-    sprite.sy = 1.0f;
+    sprite.sy = sprite.sx = 1.0f;
     sprite.p.z = 0.0f;
+//E
+//{
     sysMemcpy(&member, &D_0023A360[index], sizeof(Member));
+//|
+    sysMemcpy(&member, D_0023A360 + index, sizeof(Member));
+//|
+    {
+        Member *m = D_0023A360;
+        m += index;
+        sysMemcpy(&member, m, sizeof(Member));
+    }
+//}
     func_001C9288(&member, 0, 0, 0, 3);
     sprite.p.x = x;
     sprite.p.y = y;
