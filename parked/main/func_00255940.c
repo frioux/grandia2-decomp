@@ -1,13 +1,15 @@
-/* score 430, 24 rows differ: 120 bytes against the disc's 124. */
+/* 15: register of the whole part; func_00276540 is the same code. */
 #include "common.h"
 
-u32 func_00255940(f32 x) {
-    u32 whole = (u16)(s32)x;
-    f32 frac = (x - (f32)(s32)whole) * 15.0f;
+u32 func_00255940(f32 v) {
+    s32 whole = v;
+    u16 low = whole;
+    u32 hi = (u16)(low << 4);
 
-    if (frac >= 0.0f) {
-        return (u16)(whole << 4) | (u16)(s32)(frac + 0.5f);
+    v -= low;
+    v *= 15.0f;
+    if (v >= 0.0f) {
+        return hi | (u16)(s32)(v + 0.5f);
     }
-    return (u16)((u16)(whole << 4) | (s32)(frac - 0.5f));
+    return (u16)(hi | (s32)(v - 0.5f));
 }
-
