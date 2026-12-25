@@ -1254,8 +1254,7 @@ class Decompiler:
                 if condition is not None:
                     text = self.condition_text(condition)
                     body = self.block(start, back, dict(opened, brk=end, cont=top))
-                    out.append(f"while ({text}) {{")
-                    out.extend(body)
+                    out.extend(self.counted(text, body))
                     out.append("}")
                     return end
             body = self.block(top, back, dict(opened, brk=end, cont=top))
@@ -1276,6 +1275,20 @@ class Decompiler:
         out.extend(body)
         out.append(f"}} while ({text});")
         return end
+
+    def counted(self, condition, body):
+        """A while loop's opening line and body; a for loop where the body ends
+        in a label jumped to and then only steps, which is what `continue`
+        does (a goto there costs a nop more)."""
+        at = next((n for n in range(len(body) - 1, -1, -1) if re.fullmatch(r"L\d+:;", body[n])), None)
+        if at is not None:
+            label, steps = body[at][:-2], body[at + 1:]
+            if steps and all(re.fullmatch(r"(?!if |goto )[^{}]*(=|\+\+|--)[^{}]*;", s) for s in steps) \
+                    and any(f"goto {label};" in s for s in body[:at]):
+                header = ", ".join(s[:-1] for s in steps)
+                return [f"for (; {condition}; {header}) {{",
+                        *(s.replace(f"goto {label};", "continue;") for s in body[:at])]
+        return [f"while ({condition}) {{", *body]
 
     def until(self, i, stop, ctx, state):
         """block(), but leaving the last condition's registers in `state`."""
