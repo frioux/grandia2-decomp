@@ -1,7 +1,6 @@
-/* Parked, SePlayHeld. The same body as func_0010FE10 with handles 0x40-0x5F. */
+/* Parked: score 1042. As SePlay, with handles 0x40-0x5F. */
 #include "common.h"
 #include "battle.h"
-#pragma nosched
 
 extern s32 D_0016CB3C;
 extern s32 D_0016CB44;
@@ -21,31 +20,35 @@ s32 SePlayHeld(s32 sound, f32 *position) {
             return -1;
         }
     }
-    D_0016CB48[D_0016CB44++] = sound;
-    if (++D_0016CB3C >= 0x60) {
+    D_0016CB48[D_0016CB44] = sound;
+    D_0016CB44++;
+    D_0016CB3C++;
+    if (D_0016CB3C >= 0x60) {
         D_0016CB3C = 0x40;
     }
-    if (position == 0) {
-        request.sound = sound;
-        request.handle = D_0016CB3C;
-        request.unk8 = 0;
-        request.unkC = 0;
-        request.unk10 = 0;
-        if (mSdPlay(&request) != 0) {
-            mSdStop(D_0016CB3C);
+    do {
+        if (position == NULL) {
+            request.sound = sound;
+            request.handle = D_0016CB3C;
+            request.unk10 = 0;
+            request.unk8 = 0;
+            request.unkC = 0;
+            if (mSdPlay(&request) != 0) {
+                mSdStop(D_0016CB3C);
+            }
+        } else {
+            at.sound = sound;
+            at.handle = D_0016CB3C;
+            at.position[0] = position[0];
+            at.position[1] = position[1];
+            at.position[2] = position[2];
+            if (mSdPlayAt(&at) != 0) {
+                mSdStop(D_0016CB3C);
+            }
         }
-    } else {
-        at.sound = sound;
-        at.handle = D_0016CB3C;
-        at.position[0] = position[0];
-        at.position[1] = position[1];
-        at.position[2] = position[2];
-        if (mSdPlayAt(&at) != 0) {
-            mSdStop(D_0016CB3C);
-        }
-    }
-    volume.handle = D_0016CB3C;
-    volume.volume = 0xFF;
+        volume.volume = 0xFF;
+        volume.handle = D_0016CB3C;
+    } while (0);
     volume.time = 0;
     mSdSetVolume(&volume);
     return D_0016CB3C;
