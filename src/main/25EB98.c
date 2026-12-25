@@ -10,7 +10,7 @@ extern s32 D_40D6C0;
 void func_0025EB98(void) {
     s32 *temp_a2;
     s32 *var_s0;
-    int new_var;
+    int new_var; /* from the permuter: the 1 held in a variable is what gets the registers right */
     s32 *var_s1;
     s32 *var_s4;
     s32 temp_a0;

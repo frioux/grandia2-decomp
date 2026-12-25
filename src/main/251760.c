@@ -11,7 +11,7 @@ extern u32 func_0025EF40();
 extern s32 D_002E5090;
 
 void func_00251760(void) {
-    int new_var;
+    int new_var; /* from the permuter: keeps the compiler from folding the two tests into "< 2" */
     s32 var_a0;
     u32 temp_v0;
     func_0025C5D0(0);
