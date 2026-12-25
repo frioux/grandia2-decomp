@@ -2,7 +2,7 @@
 """Match what can be matched without a person: every function still in assembly.
 
     sweep.py <binary> [--minutes N] [-j N] [--max-instructions N] [--skip FROM:TO]...
-             [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
+             [--game] [--nosched] [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
              [--retry] [--redo]
 
 For each function up to the size limit: m2c's draft and its variants are
@@ -15,7 +15,10 @@ what is recorded. --retry runs the levers or permuter again on the unmatched
 (after the tools improve), --redo forgets everything, --no-levers runs only the
 permuter on recorded near misses. Add the wins with tools/fast/add_wins.py.
 
--j defaults to half the cores.
+-j defaults to half the cores. --game leaves out the ranges of
+config/libraries.txt, --skip a range of addresses (hex, TO exclusive).
+--nosched tries the drafts as built without the first scheduling pass
+(`#pragma nosched`; with --redo or --retry to revisit what is recorded).
 """
 
 import argparse
@@ -41,6 +44,17 @@ OUT = core.ROOT / "build/sweep"
 RESULTS = OUT / "results.tsv"
 FIELDS = ["binary", "func", "bytes", "draft", "levers", "permute", "stage", "seconds", "how"]
 LEVER_MAX_SCORE = 1500
+
+
+def skipped(binary, ranges, game):
+    """(from, to) address ranges to leave alone."""
+    out = [tuple(int(x, 16) for x in r.split(":")) for r in ranges]
+    if game:
+        for line in (core.ROOT / "config/libraries.txt").read_text().splitlines():
+            words = line.split("#")[0].split()
+            if words and words[0] == binary:
+                out.append((int(words[1], 16), int(words[2], 16)))
+    return out
 
 
 def done(binary):
@@ -132,6 +146,8 @@ def main():
     ap.add_argument("--no-levers", action="store_true")
     ap.add_argument("--budget", type=float, default=1.0, help="multiply the permuter's time per function")
     ap.add_argument("--skip", action="append", default=[], help="not addresses FROM:TO, in hex")
+    ap.add_argument("--game", action="store_true")
+    ap.add_argument("--nosched", action="store_true")
     ap.add_argument("--retry", action="store_true")
     ap.add_argument("--redo", action="store_true")
     args = ap.parse_args()
@@ -146,8 +162,11 @@ def main():
     jobs = args.j or core.default_jobs()
     binary = core.Binary(args.binary)
     drafts = drafts_of(args.binary, args.max_instructions, jobs)
+    if args.nosched:
+        for d in drafts.values():
+            d["texts"] = ["#pragma nosched\n" + text for text in d["texts"]]
     old = {} if args.redo else done(args.binary)
-    skip = [tuple(int(x, 16) for x in s.split(":")) for s in args.skip]
+    skip = skipped(args.binary, args.skip, args.game)
     finished = ("match", "levers", "permute")
     if not args.retry:
         finished += ("tried", "stuck")

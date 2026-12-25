@@ -113,7 +113,11 @@ $(BUILD)/fast/g2score: tools/fast/g2score.c
 	@mkdir -p $(dir $@)
 	gcc -O2 -Wall -pthread -o $@ $<
 
-.PHONY: fast
+# hold the engine to tools/compile.py (tools/remote.sh --host make fast-test)
+fast-test:
+	python3 -B tools/fast/selftest.py
+
+.PHONY: fast fast-test
 
 # --- disc image ---------------------------------------------------------------
 # Runs outside the container (it only needs python3 and the original image):

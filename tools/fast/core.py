@@ -163,14 +163,16 @@ class Result:
 class Engine:
     """One g2score process with `workers` compile threads."""
 
-    def __init__(self, binary, workers=None, tmp=None):
+    def __init__(self, binary, workers=None, tmp=None, keep=None):
+        """`keep`: a directory to leave each job's object in, as <job id>.o."""
         build_engine()
         self.binary = binary
         self.workers = workers or default_jobs()
         self.work = tempfile.mkdtemp(prefix="g2fast-", dir=tmp or tmp_root())
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
-             "-c", str(CC1), "-a", str(AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+             "-c", str(CC1), "-a", str(AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
+             *(["-k", str(keep)] if keep else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.lock = threading.Lock()
         self.sent = set()
         self.pending = {}       # id -> names still to come

@@ -98,7 +98,10 @@ d = 2;
 ```
 
 The engine is `tools/fast/g2score.c` (`make fast`; built on first use): it
-runs cc1 and `ee-as` directly, reads the object and scores it in C. Jobs
+runs cc1 and `ee-as` directly, reads the object and scores it in C. It repeats
+`compile.py`'s assembly fix-ups; `tools/remote.sh --host make fast-test`
+compiles every C file both ways and fails if they differ (run it after touching
+either). Jobs
 default to half the cores (`-j`, or `FAST_JOBS`).
 
 ## Jump tables and strings (`.rodata`)
