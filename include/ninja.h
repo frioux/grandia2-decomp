@@ -13,6 +13,20 @@ typedef struct {
     f32 x, y, z;
 } NJS_VECTOR;
 
+typedef s32 NJS_ANGLE3[3];
+
+/* one node of a model tree; the drawing and motion code walk child and sibling */
+typedef struct NJS_OBJECT {
+    u32 evalflags; /* 1: no position, 2: no angle, 4: no scale, 8: not drawn,
+                      0x10: no children, 0x20: angle order, 0x100: see below */
+    void *model;
+    NJS_VECTOR pos;
+    NJS_ANGLE3 ang;
+    NJS_VECTOR scl;
+    struct NJS_OBJECT *child;
+    struct NJS_OBJECT *sibling;
+} NJS_OBJECT;
+
 /* 4 by 4, row vectors: element [row * 4 + column] */
 typedef f32 NJS_MATRIX[16];
 
