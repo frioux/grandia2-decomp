@@ -72,6 +72,7 @@ extra instruction. `make check` stays the judge.
 | `tools/fast/levers.py <bin> <func>` | the systematic rewrites, beam search (`docs/levers.md`) | 0.1-2 s |
 | `tools/permute.py <bin> <func> [--minutes N]` | decomp-permuter, random search | see below |
 | `tools/fast/sweep.py <bin> --minutes N` | m2c draft, levers, permuter for everything still in assembly | thousands of functions per run |
+| `tools/fast/twins.py <bin>...` | reuse matched C for copies of a function in any of the seven files (then `add_wins.py <bin> --dir build/twins/<bin>`) | 10 s |
 | `tools/remote.sh python3 tools/fast/add_wins.py <bin>` | put the sweep's matches in `src/`; then `make check` | |
 
 Work in progress goes in `parked/<bin>/<func>.c` (never linked); the tools use
