@@ -24,8 +24,9 @@ void func_001B73A8(void) {
         func_00192308(0x860 + i, 0);
         D_002373FC[i] = 0;
     }
-    for (i = 0; i < D_0023A39C; i++, entry++) {
+    for (i = 0; i < D_0023A39C; i++) {
         if (entry->unk2 == 0) {
+            entry++;
             continue;
         }
         if (D_0023A358[0x668] == entry->unk0) {
@@ -35,5 +36,6 @@ void func_001B73A8(void) {
         if (D_002373F8 >= 8) {
             break;
         }
+        entry++;
     }
 }
