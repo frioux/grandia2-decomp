@@ -17,7 +17,15 @@ typedef struct {
 } NJS_POINT2;
 
 typedef struct NJS_TEXLIST NJS_TEXLIST;
-typedef struct NJS_TEXANIM NJS_TEXANIM;
+
+typedef struct {
+    s16 sx, sy;
+    s16 cx, cy;
+    s16 u1, v1;
+    s16 u2, v2;
+    s16 texid;
+    u16 attr;
+} NJS_TEXANIM;
 
 typedef struct {
     NJS_POINT3 p;
@@ -49,6 +57,17 @@ typedef struct {
 /* one per display setting, chosen by gScreenScaleIndex */
 extern ScreenScale gScreenScale[];
 extern s32 gScreenScaleIndex;
+
+/* a window of the field menu, drawn by func_001BF0A0 */
+typedef struct {
+    s32 unk0;
+    s32 width;
+    s32 height;
+    f32 x;
+    f32 y;
+    f32 alpha;
+    f32 pri;
+} MenuWindow;
 
 #define njDrawSprite2D (*(void (**)(NJS_SPRITE *, s32, f32, u32))0x100614)
 
