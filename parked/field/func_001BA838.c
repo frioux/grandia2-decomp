@@ -56,12 +56,13 @@ void func_001BA838(Row *row, s32 member, s32 slot) {
     if (items->unk44 != 0xFFFFFFFF) {
         Skill *skill = (Skill *)(data + items->unk44);
 
-        effect = &effect[tables[skill->table].effect[m->slot[slot] * 4]];
+        tables = &tables[skill->table];
+        effect = &effect[tables->effect[m->slot[slot] * 4]];
     }
     D_00237A60[1].texid = row->texid;
+    sprite.p.y = row->y;
     sprite.tlist = &D_002397D8;
     sprite.p.x = row->x + 24.0f;
-    sprite.p.y = row->y;
     sprite.sx = 1.0f;
     sprite.ang = 0;
     sprite.sy = 1.0f;
