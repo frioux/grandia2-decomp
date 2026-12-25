@@ -133,6 +133,51 @@ The walk has fixed buffers:
 `tools/iso_build.py` keeps a file where it is while it fits, else appends it,
 and refuses an image that would overflow the walk.
 
+## FIELD.BIN: the main loop and the debug menu
+
+The entry at 0x178008 clears `.bss` (0x245700 up to 0x249A40) and jumps to
+0x1F80E0, which holds the outer loop. Each frame it calls through the tables of
+functions the main executable provides (frame begin, vertical blank wait), reads
+pad 1 into `gFieldPad` (0x239834), runs the frame tick 0x1FA3D8 (the loop goes
+on while it returns 0 or more), then ends the frame.
+
+The frame tick 0x1FA3D8, in order:
+
+1. a call through the table at 0x102230;
+2. 0x222188, then 0x1A8CB0;
+3. 0x207568 gives the field's state (0 to 6);
+4. another pad is read, and 0x1FA330 toggles a debug flag (0x2397FD);
+5. 0x207778: if set, the tick ends here;
+6. with the debug flag set, the debug menu (`FieldDebugMenu`, 0x179458);
+7. by state:
+
+| state | calls |
+|---|---|
+| 0 | 0x1F92F8, 0x1FAAF8 |
+| 1 | 0x1F9E48, then 0x1FAAF8 if 0x239440 is 0 |
+| 2 | 0x1FABC0 (skipped on a condition), 0x1FA600 |
+| 3 | 0x1FB380, 0x1F7510 |
+| 4 | none |
+| 5 | 0x1FA178 |
+| 6 | 0x1FA588: 0x1F7510, 0x1C60A0, 0x1F2BE8, 0x1E3B18, 0x19D180, the message tick, a frame counter (0x239424) |
+
+8. 0x19C3A8, 0x221FF0, 0x207E90.
+
+### 0x178000–0x191000: the debug menu
+
+This whole stretch is the developers' debug menu, left in the retail game. It is
+not on the path of normal play apart from the call in step 6, which every frame
+toggles the menu from pad 2. `FieldDebugMenu` points `gFieldPad` at pad 2 while
+the menu runs, and `gDebugPage` (0x236464) holds the category in its high byte
+and the page in its low byte. Each page is one function that reads the pad and
+prints through the table at 0x100810 (`include/field_debug.h`).
+
+| pages | what they show or edit |
+|---|---|
+| 0x101–0x110 | camera, light, performance, program call, map jump, display, party, objects, effects, motion, border, characters, backgrounds, particles, icons, sound objects |
+| 0x201–0x212 | sound, memory, display mode, files, disc status, pads, occlusion, errors, textures, camera script, encounter effects, windows, character movement, rain, flare |
+| 0x400, 0x500, 0x600, 0x700 | test mode, light test, windows, scenario select |
+
 ## FIELD.BIN from 0x191000 to 0x1B0000
 
 What the matched functions of each stretch do. The boundaries are
