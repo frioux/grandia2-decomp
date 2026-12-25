@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_draw.h"
 
 extern s32 func_001B74C0();
 extern s32 func_001FCDE8();
@@ -8,6 +9,11 @@ extern s32 D_002373F8;
 extern u8 D_002397E9;
 extern u8 D_002397EA;
 extern s32 D_002397F0;
+extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST D_002397C8;
+extern NJS_SPRITE *D_00239DB4;
+extern s32 D_002373F0;
+extern void func_001DA4A8(NJS_POINT3 *out, f32 x, f32 y, f32 angle);
 
 void func_001B71D8(void) {
     s32 temp_v0;
@@ -27,4 +33,31 @@ block_8:
             }
         }
     }
+}
+
+/* the sixteen sprites of the radial menu: eight of them on a circle */
+void func_001B7278(void) {
+    NJS_POINT3 offset;
+    s32 i;
+    f32 angle;
+
+    angle = 22.5f;
+    for (i = 0; i < 16; i++) {
+        D_00239DB4[i].tlist = &D_002397C0;
+        D_00239DB4[i].sx = 1.0f;
+        D_00239DB4[i].sy = 1.0f;
+        D_00239DB4[i].ang = 0;
+        D_00239DB4[i].p.x = 560.0f;
+        D_00239DB4[i].p.y = 80.0f;
+        D_00239DB4[i].p.z = 0.0f;
+    }
+    D_00239DB4[1].tlist = &D_002397C8;
+    D_00239DB4[1].p.x = 128.0f;
+    D_00239DB4[1].p.y = 48.0f;
+    for (i = 0; i < 8; i++, angle += 45.0f) {
+        func_001DA4A8(&offset, 47.0f, 96.0f, angle);
+        D_00239DB4[4 + i].p.x += offset.x;
+        D_00239DB4[4 + i].p.y += offset.z;
+    }
+    D_002373F0 = 0;
 }
