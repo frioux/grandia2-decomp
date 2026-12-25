@@ -1,5 +1,8 @@
 #include "common.h"
 
+extern f32 func_00185E88(f32 *, f32 *);
+extern f32 func_00185F48(f32);
+
 void func_00178408(f32 *dst, f32 *src) {
     *dst++ = *src++;
     dst[0] = src[0];
@@ -12,4 +15,12 @@ void func_00178430(void *arg0) {
     temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
     *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0);
     *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
+}
+
+void func_00178448(f32 *v) {
+    f32 s = func_00185F48(func_00185E88(v, v));
+
+    v[0] *= s;
+    v[1] *= s;
+    v[2] *= s;
 }
