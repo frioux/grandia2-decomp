@@ -199,7 +199,9 @@ Code that changes the game lives in `src/mod/<overlay>/`, behind `MOD_`
 switches, and is built only by `make mod`; `make check` never sees it.
 `tools/mod_build.py` puts it above the overlay's `.bss` and points calls at it
 (`/* hook: Original = replacement */`), so no original code or data moves. See
-`src/mod/field/voice_hook.c`.
+`src/mod/field/voice_hook.c`. A file with `/* needs: MOD_X */` is only built
+(and only hooks) with that mod. The voice acting mod is `MOD_VOICE`
+(`docs/voice-mod.md`).
 
 Room: field has 25 KB, battle 30 KB, the others much more. Larger data belongs
 in files on the disc. Put many sounds in one archive: the game keeps its file
