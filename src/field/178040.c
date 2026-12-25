@@ -1,11 +1,12 @@
 #include "common.h"
+#include "field_debug.h"
 
 extern void func_001780D8();
 extern s32 D_00236400;
 extern void *D_00239834;
 extern s32 D_0023BD00;
 
-void func_00178040(void) {
+void DebugTestModePage(void) {
     s32 temp_v0;
 
     (*(s32 (**)(s32, s32 *, s32))0x100810)(0x10002, &D_0023BD00, D_00236400);
@@ -20,5 +21,23 @@ void func_00178040(void) {
     }
     if (D_00236400 == 0) {
         func_001780D8();
+    }
+}
+
+extern s32 D_00239508;
+extern s32 D_00239594;
+extern s32 D_00239500;
+extern s32 D_0023958C;
+extern s32 gFieldCache;
+extern void func_00229AF8(s32, s32, s32);
+
+void func_001780D8(void) {
+    DebugPrintf(0x20014, STR_0023BD10, D_00239508);
+    DebugPrintf(0x190014, STR_0023BD20, D_00239594);
+    DebugPrintf(0x20015, STR_0023BD30, D_00239500);
+    DebugPrintf(0x190015, STR_0023BD40, D_0023958C);
+    DebugPrintf(0x20016, STR_0023BD50, gFieldCache);
+    if ((gFieldPad->held & 0x400) && (gFieldPad->pressed & 2)) {
+        func_00229AF8(5, 0, 0);
     }
 }

@@ -4,7 +4,7 @@ extern s32 D_0023664C;
 extern s8 D_00239801;
 extern void *D_00239834;
 
-void func_0017E730(void) {
+void DebugNindowsPage(void) {
     s32 (*temp_a2)();
     s32 temp_a0;
     s32 var_v1;

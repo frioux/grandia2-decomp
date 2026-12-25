@@ -1,0 +1,81 @@
+#include "common.h"
+#include "field_debug.h"
+
+extern s16 D_00236C5A; /* result of the last step */
+extern u16 D_00236C5C; /* frames */
+extern s32 D_00239458; /* effect */
+extern char D_0023F330[];
+extern void func_0018ED60(void);
+extern void func_001F7AB0(s32, f32);
+extern s32 func_001FBB88(void);
+extern s32 func_00207568(void);
+
+/* "EncountEffect": plays the effects that lead into a battle */
+void DebugEncountEffectPage(void) {
+    s32 frames;
+
+    DebugPrintf(0xA0002, STR_0023F540);
+    if (func_00207568() == 2) {
+        DebugPrintf(0x30004, D_0023F330, D_00239458);
+        if (D_00236C5A == 0) {
+            D_00236C5A = func_001FBB88();
+            frames = D_00236C5C + 1;
+            D_00236C5C = frames;
+            DebugPrintf(0x30005, STR_0023F550, (s16)frames);
+            if (D_00239458 >= 4) {
+                func_0018ED60();
+            }
+            if (D_00236C5A == 1) {
+                func_001F7AB0(0, 0.0f);
+            }
+        } else if (gFieldPad->held & 0x200) {
+            if (gFieldPad->pressed & 0x40) {
+                D_00239458 -= 1;
+                if (D_00239458 < 0) {
+                    D_00239458 = 0;
+                }
+            }
+            if (gFieldPad->pressed & 0x80) {
+                D_00239458 += 1;
+                if (D_00239458 >= 12) {
+                    D_00239458 = 11;
+                }
+            }
+            if (gFieldPad->pressed & 2) {
+                D_00236C5A = 0;
+                D_00236C5C = 0;
+            }
+        }
+        DebugPuts(0x30006, STR_0023F560);
+        DebugPuts(0x40007, STR_0023F568);
+        DebugPuts(0x40008, STR_0023F570);
+        DebugPuts(0x40009, STR_0023F578);
+        switch (D_00239458) {
+        case 0:
+            DebugPuts(0xB0007, STR_0023F580);
+            DebugPuts(0xB0008, STR_0023F598);
+            DebugPuts(0xB0009, STR_0023F598);
+            break;
+        case 1:
+            DebugPuts(0xB0007, STR_0023F5A0);
+            DebugPuts(0xB0008, STR_0023F598);
+            DebugPuts(0xB0009, STR_0023F598);
+            break;
+        case 2:
+            DebugPuts(0xB0007, STR_0023F598);
+            DebugPuts(0xB0008, STR_0023F5B8);
+            DebugPuts(0xB0009, STR_0023F598);
+            break;
+        case 3:
+            DebugPuts(0xB0007, STR_0023F598);
+            DebugPuts(0xB0008, STR_0023F5D8);
+            DebugPuts(0xB0009, STR_0023F598);
+            break;
+        default:
+            DebugPuts(0xB0007, STR_0023F598);
+            DebugPuts(0xB0008, STR_0023F598);
+            DebugPuts(0xB0009, STR_0023F5F0);
+            break;
+        }
+    }
+}

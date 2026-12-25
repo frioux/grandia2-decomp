@@ -3,7 +3,7 @@
 extern s8 D_00236B7C;
 extern void *D_00239834;
 
-void func_00186658(void) {
+void DebugWindowPage(void) {
     s32 *temp_new;
     (*((s32 (**)()) 0x10081C))(0xFFC00000, temp_new);
     (*((s32 (**)(s32, s32 *)) 0x100810))(0x20002, STR_0023DF40);
