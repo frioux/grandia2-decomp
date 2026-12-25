@@ -966,7 +966,10 @@ class Decompiler:
                 return j, probe
             if op in STORES or op in ("jal", "jalr"):
                 return None
-            self.step(probe, out, j)
+            try:
+                self.step(probe, out, j)
+            except Give:            # it goes on from registers set before i
+                return None
         self.copies = saved
         return None
 
@@ -1135,7 +1138,7 @@ class Decompiler:
 
         for node in nodes.values():
             node[1], node[2] = start_of(node[1]), start_of(node[2])
-        merged = [i]
+        last = {n: n for n in order}    # the last test each node has taken in
         changed = True
         while changed:
             changed = False
@@ -1160,14 +1163,13 @@ class Decompiler:
                     else:
                         continue
                     del nodes[b]
-                    if a == i:
-                        merged.append(b)
+                    last[a] = max(last[a], last[b])
                     changed = True
                     break
         condition, t, f = nodes[i]
-        if len(merged) < 2:
+        if last[i] == i:
             return None
-        body = after[max(merged)]
+        body = after[last[i]]
         if self.same(t, body) and f > body:
             return condition, body, f
         if self.same(f, body) and t > body:
@@ -1189,6 +1191,8 @@ class Decompiler:
         if len(ands) > 1:
             condition = E("&&", *ands)
         text = self.condition_text(condition)
+        if goal > end and self.f.ins[end][1] in ("b", "j") and self.same(self.target(end), goal):
+            goal = end          # gcc sends a jump to a jump where that one goes
         if goal > end:
             if not (self.same(goal, end) or goal == ctx.get("brk")):
                 if self.after(goal) == self.f.end or goal == self.f.end:
@@ -1202,7 +1206,11 @@ class Decompiler:
         while last > start and self.f.ins[last][1] == "nop":
             last -= 1
         other = None
-        if last >= start and self.f.ins[last][1] in ("b", "j") and goal < end:
+        # a test inside the body that also leads past it means the jump that
+        # ends the body is the inner block's own, and there is no else
+        inner = any(self.is_branch(k) and self.f.ins[k][1] not in ("b", "j", "jr") and self.target(k) == goal
+                    for k in range(start, goal))
+        if last >= start and self.f.ins[last][1] in ("b", "j") and goal < end and not inner:
             over = self.target(last)
             returning = (over == self.f.end or self.after(over) == self.f.end) and "noelse" in self.style
             if goal < over <= end and over != ctx.get("brk") and over != ctx.get("cont") and not returning \
@@ -1341,14 +1349,20 @@ class Decompiler:
             return None
         for k in [*range(start, jump_at), *range(goal, join)]:
             op = ins[k][1]
-            if op in STORES or op in ("jal", "jalr", "sdl", "swl", "break") or self.is_branch(k):
+            if op in STORES or op in ("jal", "jalr", "sdl", "swl", "break", "jr"):
                 return None
         arms, written = [], []
         for a, b in ((start, jump_at), (goal, join)):
             probe = state.copy()
             before = probe.count
-            for k in range(a, b):
-                self.step(probe, [], k)
+            k = a
+            while k < b:
+                if not self.is_branch(k):
+                    self.step(probe, [], k)
+                    k += 1
+                    continue
+                if ins[k][1] in ("b", "j") or not (k := self.ternary(k, b, probe)):
+                    return None         # not a ternary inside this one
             arms.append(probe)
             written.append({r for r, n in probe.fresh.items() if n > before})
         common = written[0] & written[1]
