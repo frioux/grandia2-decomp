@@ -3,7 +3,14 @@
  * D_00236DFC (48 places, t0 for v0) and of a few HIGH/address reloads before it
  * (the reload registers go round in order, so one cause); in case 0x06 the
  * byte is read into a2 and copied to a1; register numbering where 0x16 sub 2
- * restores the saved words and in the picture subcodes. */
+ * restores the saved words and in the picture subcodes.
+ *
+ * From cc1's dumps (-dg -dG -dL): where registers differ, the disc loads the
+ * %hi of D_0023A360 (0x0E, 0x0F sub 7, 0x16 sub 2) with reload registers (a3,
+ * t1) and ours with local-alloc's v0/a1. So in the original that %hi was
+ * probably one global pseudo that got no register; what made it one is not
+ * found (a second read on one path does not). Also tried: every main loop
+ * form, constant-address and array declarations of D_0023A360, and nosched. */
 #include "common.h"
 
 typedef struct  {
