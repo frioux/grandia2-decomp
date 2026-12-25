@@ -1,4 +1,4 @@
-/* Parked, VoicePlayStream. The twin of func_001102F0 (see there). */
+/* Parked, VoicePlayStream, the twin of MusicPlayStream. Score 180. */
 #include "common.h"
 #include "battle.h"
 
@@ -17,8 +17,8 @@ void VoicePlayStream(s32 sound) {
     request.unk8 = 0;
     request.unkC = 0;
     (*(s32 (**)(SdStreamRequest *))0x102220)(&request);
-    volume.handle = SOUND_HANDLE_STREAM_B;
     volume.volume = 0xFF;
+    volume.handle = SOUND_HANDLE_STREAM_B;
     volume.time = 0;
     mSdSetVolume(&volume);
 }

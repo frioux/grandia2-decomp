@@ -10,11 +10,11 @@ void VoicePlayStored(void) {
     if (D_0016CB34 != 0) {
         SdPlayRequest request;
 
-        request.sound = D_0016CB34;
         request.handle = SOUND_HANDLE_STREAM_B;
+        request.sound = D_0016CB34;
+        request.unk10 = 0;
         request.unk8 = 0;
         request.unkC = 0;
-        request.unk10 = 0;
 
         mSdPlay(&request);
         D_0016CB34 = 0;
