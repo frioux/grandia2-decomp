@@ -184,9 +184,11 @@ starts it with an empty one; 0x01 (u16) opens it and clears the pictures;
 0x02 restores the saved state; 0x03 closes; 0x10 (u8 slot, u16 id, u16 x,
 u16 y, u8), 0x11/0x12 (u8 slot, show/hide), 0x13 (u8 slot, remove), 0x14
 (u8 slot, u8, u16) and 0x15 (u8 slot, u8, two u16) set up the eight pictures
-(18-byte records at 0x2381D0); 0x20/0x21 (two u16) set and clear two masks of
-marks; 0x22 (u16, u8, u8) adds one of four marks. The names of these are
-inferred from how the fields are stored.
+(18-byte records at 0x2381D0); 0x20/0x21 (two u16) turn buttons and directions off and on
+again for the player; 0x22 (u16 screen, u8, u8) names one of up to four cursor
+rows the player is allowed to choose on that screen. `func_001AA908` (matched)
+applies both. The names of the other subcodes are inferred from how their
+fields are stored.
 
 ## Page codes (`MsgPageCode`, matched)
 
