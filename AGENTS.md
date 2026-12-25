@@ -57,6 +57,31 @@ those two while a remote command runs.
 8. If it won't match, `decomp.py remove` it (or trim the C file). Don't leave
    non-matching C in the tree.
 
+## Fast loop
+
+Compile-and-score without a build. All of these run from your checkout (they
+send your sources to `$REMOTE_DIR` over ssh; set it up once with
+`tools/remote.sh make setup check`) or on the build machine itself. A score of
+0 is identical bytes; 5 per wrong operand, 60 per moved and 100 per missing or
+extra instruction. `make check` stays the judge.
+
+| Command | Does | Time |
+| --- | --- | --- |
+| `tools/fast/check.py <bin> <func\|file.c>... [--diff]` | score C against the disc | 0.05 s on the build machine, 0.4 s from elsewhere |
+| `tools/fast/check.py <bin> --all` | every function in `src/<bin>/` (all must be 0) | 1-2 s |
+| `tools/fast/levers.py <bin> <func>` | the systematic rewrites, beam search (`docs/levers.md`) | 0.1-2 s |
+| `tools/permute.py <bin> <func> [--minutes N]` | decomp-permuter, random search | see below |
+| `tools/fast/sweep.py <bin> --minutes N` | m2c draft, levers, permuter for everything still in assembly | thousands of functions per run |
+| `tools/remote.sh python3 tools/fast/add_wins.py <bin>` | put the sweep's matches in `src/`; then `make check` | |
+
+Work in progress goes in `parked/<bin>/<func>.c` (never linked); the tools use
+it in place of `src/` when you name the function. Order of effort on a near
+miss: `check.py --diff`, `levers.py`, then `permute.py`, then think.
+
+The engine is `tools/fast/g2score.c` (`make fast`; built on first use): it
+runs cc1 and `ee-as` directly, reads the object and scores it in C. Jobs
+default to half the cores (`-j`, or `FAST_JOBS`).
+
 ## Jump tables and strings (`.rodata`)
 
 The original objects keep, per function and in function order, the strings the
@@ -93,8 +118,11 @@ piece of that:
   (`tools/c_syms.py`).
 - `const` tables belonging to the file aren't placeable yet: declare them
   `extern`. So is anything that would land in `.data`, `.sdata` or `.bss`.
-- A call in last position becomes `j`. Where the disc has `jal` and a return
-  there, put `NO_TAIL_CALL();` (an empty `asm`, `include/common.h`) after it.
+- A call in last position becomes `j` when it is a statement (`f();`). Where
+  the disc has `jal` and a return there, either the source returns the value
+  (`return f();` in a function with a non-void return type; give the callee one
+  too) or put `NO_TAIL_CALL();` (an empty `asm`, `include/common.h`) after the
+  call. Prefer the first where it fits.
 - A `switch` gets a table only when its cases are dense enough; a table that
   covers values with no code of their own means those cases are listed in the
   source (`case 3: case 4: break;`).

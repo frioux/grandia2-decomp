@@ -1,0 +1,880 @@
+#!/usr/bin/env python3
+"""Try the systematic rewrites that decide register and scheduling mismatches.
+
+    levers.py <binary> <func> [--source file.c] [--rounds N] [--keep N] [-j N]
+
+The C comes from parked/<binary>/<func>.c, else from src/. Every lever below is
+applied at every place it fits, each result is compiled and scored, and the
+best few are taken further (a beam search, not random: the same input gives the
+same answer). Matching bytes are the judge, so a rewrite need not preserve
+meaning in general: at score 0 it did here.
+
+Prints the score, the chain of levers that reached it, and writes the C to
+build/levers/<binary>/<func>.c. docs/levers.md records which ones pay.
+"""
+
+import argparse
+import copy
+import difflib
+import itertools
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import core  # noqa: E402
+import remote  # noqa: E402
+import source as csource  # noqa: E402
+import vendor  # noqa: E402
+
+vendor.use()
+from perm_pycparser import c_ast as A, c_generator, c_parser  # noqa: E402
+
+INTS = ["s32", "u32", "s16", "u16", "s8", "u8"]
+WIDE = INTS + ["s64", "u64"]
+SWAPPABLE = {"+": "+", "*": "*", "&": "&", "|": "|", "^": "^", "==": "==", "!=": "!=",
+             "<": ">", ">": "<", "<=": ">=", ">=": "<="}
+NEGATED = {"==": "!=", "!=": "==", "<": ">=", ">=": "<", ">": "<=", "<=": ">"}
+
+
+# --- the source as a tree ------------------------------------------------------
+
+class Unit:
+    """One C file, its function `name` open for rewriting."""
+
+    def __init__(self, text, name):
+        pre = csource.preprocess(text)
+        self.ast = c_parser.CParser().parse(pre)
+        self.name = name
+        self.generator = c_generator.CGenerator()
+        found = [i for i, e in enumerate(self.ast.ext) if isinstance(e, A.FuncDef) and e.decl.name == name]
+        if not found:
+            raise ValueError(f"{name}: not defined here")
+        self.index = found[0]
+
+    @property
+    def func(self):
+        return self.ast.ext[self.index]
+
+    def render(self):
+        return self.generator.visit(self.ast)
+
+    def clone(self, text):
+        other = copy.copy(self)
+        other.ast = c_parser.CParser().parse(text)
+        return other
+
+
+def declare(name, type_, storage=()):
+    return A.Decl(name, [], [], list(storage), [], [], type_, None, None, None)
+
+
+def walk(node, parent=None, slot=None):
+    """(node, parent, slot) of every node, parents first, in source order."""
+    yield node, parent, slot
+    for slot_name, child in node.children():
+        yield from walk(child, node, slot_name)
+
+
+def put(parent, slot, value):
+    if m := re.fullmatch(r"(\w+)\[(\d+)\]", slot):
+        getattr(parent, m.group(1))[int(m.group(2))] = value
+    else:
+        setattr(parent, slot, value)
+
+
+def swapped(parent, slot, old, new):
+    """Replace a node for the duration of one variant."""
+    put(parent, slot, new)
+    try:
+        yield
+    finally:
+        put(parent, slot, old)
+
+
+def blocks(func):
+    """Every statement list."""
+    for node, _, _ in walk(func.body):
+        if isinstance(node, A.Compound) and node.block_items:
+            yield node, "block_items"
+        elif isinstance(node, (A.Case, A.Default)) and node.stmts:
+            yield node, "stmts"
+
+
+def replaced(owner, attr, items):
+    old = getattr(owner, attr)
+    setattr(owner, attr, items)
+    try:
+        yield
+    finally:
+        setattr(owner, attr, old)
+
+
+def locals_of(func):
+    return [d for d in (func.body.block_items or []) if isinstance(d, A.Decl)]
+
+
+def params_of(func):
+    args = func.decl.type.args
+    return [p for p in args.params if isinstance(p, A.Decl) and p.name] if args else []
+
+
+def externs(unit):
+    return [e for e in unit.ast.ext[:unit.index] if isinstance(e, A.Decl) and "extern" in e.storage
+            and not isinstance(e.type, A.FuncDecl)]
+
+
+def int_type(node):
+    """The IdentifierType of a declaration's integer base type."""
+    t = node.type
+    while isinstance(t, (A.PtrDecl, A.ArrayDecl, A.FuncDecl)):
+        t = t.type
+    if isinstance(t, A.TypeDecl) and isinstance(t.type, A.IdentifierType) and t.type.names[0] in WIDE:
+        return t.type
+    return None
+
+
+def negate(cond):
+    if isinstance(cond, A.UnaryOp) and cond.op == "!":
+        return cond.expr
+    if isinstance(cond, A.BinaryOp) and cond.op in NEGATED:
+        return A.BinaryOp(NEGATED[cond.op], cond.left, cond.right)
+    return A.UnaryOp("!", cond)
+
+
+def block(statement):
+    if isinstance(statement, A.Compound):
+        return list(statement.block_items or [])
+    return [] if statement is None else [statement]
+
+
+def names_in(node):
+    return {n.name for n, _, _ in walk(node) if isinstance(n, A.ID)}
+
+
+# --- the levers ----------------------------------------------------------------
+# Each is a generator: it changes the tree, yields a description, puts it back.
+
+def decl_order(unit):
+    """order of local declarations"""
+    func = unit.func
+    items = func.body.block_items or []
+    count = len(locals_of(func))
+    if count < 2 or not all(isinstance(d, A.Decl) for d in items[:count]):
+        return
+    decls, rest = items[:count], items[count:]
+    if count <= 4:
+        orders = list(itertools.permutations(range(count)))[1:]
+    else:
+        orders = []
+        for i in range(count):
+            for j in range(count):
+                order = list(range(count))
+                order.insert(j, order.pop(i))
+                if order != list(range(count)) and order not in orders:
+                    orders.append(order)
+    for order in orders:
+        for _ in replaced(func.body, "block_items", [decls[i] for i in order] + rest):
+            yield "declaration order " + ",".join(decls[i].name for i in order)
+
+
+def register(unit):
+    """register hints"""
+    decls = locals_of(unit.func) + params_of(unit.func)
+    for group in [[d] for d in decls] + ([decls] if len(decls) > 1 else []):
+        old = [d.storage for d in group]
+        for d in group:
+            d.storage = [s for s in d.storage if s != "register"] + (["register"] if "register" not in d.storage else [])
+        yield "register " + ",".join(d.name for d in group)
+        for d, storage in zip(group, old):
+            d.storage = storage
+
+
+def types(unit, decls, what):
+    for d in decls:
+        kind = int_type(d)
+        if not kind:
+            continue
+        old = kind.names
+        for new in INTS:
+            if [new] != old:
+                kind.names = [new]
+                yield f"{what} {d.name}: {old[0]} -> {new}"
+        kind.names = old
+
+
+def local_type(unit):
+    """integer types of locals"""
+    yield from types(unit, locals_of(unit.func), "local")
+
+
+def param_type(unit):
+    """integer types of parameters"""
+    yield from types(unit, params_of(unit.func), "param")
+
+
+def global_type(unit):
+    """integer types of the data it declares"""
+    yield from types(unit, externs(unit), "extern")
+
+
+def pointer_param(unit):
+    """a pointer parameter as s32, or back"""
+    for p in params_of(unit.func):
+        old = p.type
+        if isinstance(old, A.PtrDecl):
+            p.type = A.TypeDecl(p.name, [], None, A.IdentifierType(["s32"]))
+        else:
+            kind = int_type(p)
+            if not kind or kind.names[0] not in ("s32", "u32"):
+                continue
+            p.type = A.PtrDecl([], A.TypeDecl(p.name, [], None, A.IdentifierType(["u8"])))
+        yield f"param {p.name}: {'pointer -> s32' if isinstance(old, A.PtrDecl) else 's32 -> pointer'}"
+        p.type = old
+
+
+def call_return(call, unit):
+    """Make what `call` returns s32 instead of void; returns an undo, or None."""
+    name = call.name
+    if isinstance(name, A.ID):
+        for e in unit.ast.ext:
+            if isinstance(e, A.Decl) and e.name == name.name and isinstance(e.type, A.FuncDecl):
+                t = e.type.type
+                if isinstance(t, A.TypeDecl) and isinstance(t.type, A.IdentifierType) and t.type.names == ["void"]:
+                    t.type.names = ["s32"]
+                    return lambda: setattr(t.type, "names", ["void"])
+                return lambda: None
+        return lambda: None             # not declared: int already
+    found = [n for n, _, _ in walk(name) if isinstance(n, A.IdentifierType) and n.names == ["void"]]
+    if not found:
+        return lambda: None
+    kind = found[0]                     # the return type of a slot-table pointer comes first
+    kind.names = ["s32"]
+    return lambda: setattr(kind, "names", ["void"])
+
+
+def tail_calls(func):
+    """(statement list owner, attribute, index) of calls followed by nothing but a return."""
+    def tails(owner, attr):
+        items = getattr(owner, attr) or []
+        for i, s in enumerate(items):
+            bare = i + 1 < len(items) and isinstance(items[i + 1], A.Return) and items[i + 1].expr is None
+            last = i == len(items) - 1
+            if isinstance(s, A.FuncCall) and (bare or last):
+                yield owner, attr, i
+            if isinstance(s, A.If) and (bare or last):
+                for branch in (s.iftrue, s.iffalse):
+                    if isinstance(branch, A.Compound):
+                        yield from tails(branch, "block_items")
+            elif isinstance(s, A.If):
+                for branch in (s.iftrue, s.iffalse):
+                    if isinstance(branch, A.Compound) and branch.block_items \
+                            and isinstance(branch.block_items[-1], A.Return):
+                        yield from tails(branch, "block_items")
+    yield from tails(func.body, "block_items")
+
+
+def tail_return(unit):
+    """`return f();` instead of `f();` at the end: jal and return, not j"""
+    func = unit.func
+    t = func.decl.type.type
+    if not isinstance(t, A.TypeDecl) or not isinstance(t.type, A.IdentifierType):
+        return
+    found = list(tail_calls(func))
+    for group in [[x] for x in found] + ([found] if len(found) > 1 else []):
+        old = t.type.names
+        if old == ["void"]:
+            t.type.names = ["s32"]
+        undo = []
+        for owner, attr, i in group:
+            items = getattr(owner, attr)
+            undo.append((call_return(items[i], unit), items, i, items[i]))
+            items[i] = A.Return(items[i])
+        yield "return the value of the call at the end"
+        for restore, items, i, call in reversed(undo):
+            items[i] = call
+            restore()
+        t.type.names = old
+
+
+def call_types(unit):
+    """functions and pointers called: returning s32 instead of void"""
+    calls = [n for n, _, _ in walk(unit.func.body) if isinstance(n, A.FuncCall)]
+    undo = []
+    for call in calls:
+        restore = call_return(call, unit)
+        undo.append(restore)
+        yield f"{unit.generator.visit(call.name)} returns s32"
+        restore()
+        undo.pop()
+    if len(calls) > 1:
+        undo = [call_return(call, unit) for call in calls]
+        yield "every callee returns s32"
+        for restore in reversed(undo):
+            restore()
+
+
+def missing_params(unit):
+    """the parameters m2c left out because nothing reads them (arg1 is not first)"""
+    args = unit.func.decl.type.args
+    if not args:
+        return
+    numbers = {int(m.group(1)): p for p in params_of(unit.func) if (m := re.fullmatch(r"arg(\d)", p.name))}
+    if not numbers or sorted(numbers) == list(range(len(numbers))):
+        return
+    old = args.params
+    ints = []
+    for n in range(max(numbers) + 1):
+        ints.append(numbers.get(n) or declare(f"arg{n}", A.TypeDecl(f"arg{n}", [], None, A.IdentifierType(["s32"]))))
+    others = [p for p in old if p not in numbers.values()]
+    args.params = ints + others
+    yield "add the unused leading parameters"
+    args.params = old
+
+
+SIZES = {"s8": 1, "u8": 1, "s16": 2, "u16": 2, "s32": 4, "u32": 4, "f32": 4, "s64": 8, "u64": 8}
+
+
+def element(t):
+    """Bytes per step of a pointer or array of an integer or float type."""
+    if isinstance(t, (A.PtrDecl, A.ArrayDecl)):
+        inner = t.type
+        if isinstance(inner, A.PtrDecl):
+            return 4
+        if isinstance(inner, A.TypeDecl) and isinstance(inner.type, A.IdentifierType):
+            return SIZES.get(inner.type.names[0], 0)
+    return 0
+
+
+def typename(t):
+    """A cast's target for the type of declaration `t`, without the name."""
+    t = copy.deepcopy(t)
+    spot = t
+    while not isinstance(spot, A.TypeDecl):
+        spot = spot.type
+    spot.declname = None
+    return A.Typename(None, [], None, [], t)
+
+
+BYTES = A.PtrDecl([], A.TypeDecl(None, [], None, A.IdentifierType(["u8"])))
+
+
+def byte_offsets(unit):
+    """offsets m2c gives in bytes added to a typed pointer, which steps in elements"""
+    func = unit.func
+    declared = {d.name: d.type for d in externs(unit) + params_of(func) + locals_of(func)}
+
+    def pointer(node):
+        """the pointer type of an expression that steps in more than bytes"""
+        if isinstance(node, A.ID) and node.name in declared:
+            t = declared[node.name]
+            return A.PtrDecl([], t.type) if element(t) > 1 else None
+        if isinstance(node, A.UnaryOp) and node.op == "&" and isinstance(node.expr, A.ID):
+            t = declared.get(node.expr.name)
+            if isinstance(t, A.TypeDecl) and SIZES.get(getattr(t.type, "names", [""])[0], 0) > 1:
+                return A.PtrDecl([], t)
+        return None
+
+    sites = []
+    for node, parent, slot in list(walk(func.body)):
+        if isinstance(node, A.BinaryOp) and node.op in "+-":
+            left, right = pointer(node.left), pointer(node.right)
+            if bool(left) != bool(right):
+                cast = A.Cast(typename(BYTES), node.left if left else node.right)
+                inner = A.BinaryOp(node.op, cast if left else node.left, node.right if left else cast)
+                sites.append((parent, slot, node, A.Cast(typename(left or right), inner)))
+        elif isinstance(node, A.Assignment) and node.op in ("+=", "-=") and pointer(node.lvalue) \
+                and isinstance(node.rvalue, A.Constant):
+            size = element(declared[node.lvalue.name])
+            value = int(node.rvalue.value.rstrip("uUlL"), 0)
+            if value % size == 0:
+                sites.append((parent, slot, node, A.Assignment(node.op, node.lvalue,
+                                                               A.Constant("int", hex(value // size)))))
+    for group in ([sites] if len(sites) > 1 else []) + [[x] for x in sites]:
+        for parent, slot, _, new in group:
+            put(parent, slot, new)
+        yield "byte offsets on typed pointers" + ("" if len(group) == len(sites) else " at one place")
+        for parent, slot, old, _ in reversed(group):
+            put(parent, slot, old)
+
+
+def deref_int(unit):
+    """dereferencing an integer expression"""
+    sites = [(node, node.expr) for node, _, _ in walk(unit.func.body)
+             if isinstance(node, A.UnaryOp) and node.op == "*" and isinstance(node.expr, A.BinaryOp)]
+    for node, expr in sites:
+        node.expr = A.Cast(typename(BYTES), expr)
+        yield "load through (u8 *)"
+        node.expr = expr
+
+
+def fixed_address(unit):
+    """a load or store at a constant address as a variable there"""
+    found = {}
+    for node, parent, slot in list(walk(unit.func.body)):
+        if isinstance(node, A.UnaryOp) and node.op == "*" and isinstance(node.expr, A.Cast) \
+                and isinstance(node.expr.expr, A.Constant) and isinstance(node.expr.to_type.type, A.PtrDecl):
+            try:
+                address = int(node.expr.expr.value.rstrip("uUlL"), 0)
+            except ValueError:
+                continue
+            if 0x100000 <= address < 0x2000000:
+                found.setdefault(address, []).append((parent, slot, node))
+    for array in (False, True):
+        undo, added = [], []
+        for address, uses in found.items():
+            name = f"D_{address:08X}"
+            t = copy.deepcopy(uses[0][2].expr.to_type.type.type)
+            spot = t
+            while not isinstance(spot, A.TypeDecl):
+                spot = spot.type
+            spot.declname = name
+            added.append(declare(name, A.ArrayDecl(t, None, []) if array else t, ["extern"]))
+            for parent, slot, node in uses:
+                put(parent, slot, A.ArrayRef(A.ID(name), A.Constant("int", "0")) if array else A.ID(name))
+                undo.append((parent, slot, node))
+        if not found:
+            return
+        ext = unit.ast.ext
+        unit.ast.ext = ext[:unit.index] + added + ext[unit.index:]
+        index = unit.index
+        unit.index += len(added)
+        yield "constant address as a variable" + (" (array)" if array else "")
+        unit.ast.ext, unit.index = ext, index
+        for parent, slot, node in reversed(undo):
+            put(parent, slot, node)
+
+
+def return_type(unit):
+    """void against a returned value"""
+    func = unit.func
+    decl = func.decl.type
+    t = decl.type
+    if not isinstance(t, A.TypeDecl) or not isinstance(t.type, A.IdentifierType):
+        return
+    old = t.type.names
+    if old == ["void"]:
+        t.type.names = ["s32"]
+        yield "return type s32, nothing returned"
+    else:
+        t.type.names = ["void"]
+        undo = []
+        for node, parent, slot in list(walk(func.body)):
+            if isinstance(node, A.Return) and node.expr is not None:
+                call = isinstance(node.expr, A.FuncCall)
+                put(parent, slot, A.Compound([node.expr, A.Return(None)]) if call else A.Return(None))
+                undo.append((parent, slot, node))
+        yield "return type void"
+        for parent, slot, node in reversed(undo):
+            put(parent, slot, node)
+    t.type.names = old
+
+
+def operand_order(unit):
+    """operand order of commutative operators and comparisons"""
+    for node, _, _ in list(walk(unit.func.body)):
+        if isinstance(node, A.BinaryOp) and node.op in SWAPPABLE:
+            old = node.op, node.left, node.right
+            node.op, node.left, node.right = SWAPPABLE[node.op], node.right, node.left
+            yield f"swap operands of {old[0]}"
+            node.op, node.left, node.right = old
+
+
+def compare_form(unit):
+    """x < 8 against x <= 7, x != 0 against x"""
+    for node, parent, slot in list(walk(unit.func.body)):
+        if isinstance(node, A.BinaryOp) and isinstance(node.right, A.Constant) and node.op in ("<", "<=", ">", ">="):
+            try:
+                value = int(node.right.value.rstrip("uUlL"), 0)
+            except ValueError:
+                continue
+            step, op = {"<": (-1, "<="), "<=": (1, "<"), ">": (1, ">="), ">=": (-1, ">")}[node.op]
+            yield from (f"{node.op} {value} -> {op} {value + step}" for _ in swapped(
+                parent, slot, node, A.BinaryOp(op, node.left, A.Constant("int", str(value + step)))))
+        if (isinstance(node, A.BinaryOp) and node.op == "!=" and isinstance(node.right, A.Constant)
+                and node.right.value == "0" and slot == "cond"):
+            yield from ("x != 0 -> x" for _ in swapped(parent, slot, node, node.left))
+
+
+def if_else(unit):
+    """swap the arms of an if, negate its condition"""
+    for node, _, _ in list(walk(unit.func.body)):
+        if isinstance(node, A.If) and node.iffalse is not None:
+            old = node.cond, node.iftrue, node.iffalse
+            node.cond, node.iftrue, node.iffalse = negate(old[0]), old[2], old[1]
+            yield "swap if/else arms"
+            node.cond, node.iftrue, node.iffalse = old
+        elif isinstance(node, A.TernaryOp):
+            old = node.cond, node.iftrue, node.iffalse
+            node.cond, node.iftrue, node.iffalse = negate(old[0]), old[2], old[1]
+            yield "swap ?: arms"
+            node.cond, node.iftrue, node.iffalse = old
+
+
+def early_exit(unit):
+    """early return against a nested body"""
+    func = unit.func
+    for owner, attr in list(blocks(func)):
+        items = getattr(owner, attr)
+        for i, s in enumerate(items):
+            if not isinstance(s, A.If) or s.iffalse is not None:
+                continue
+            body, rest = block(s.iftrue), items[i + 1:]
+            if len(body) == 1 and isinstance(body[0], A.Return) and body[0].expr is None and rest and owner is func.body:
+                guarded = A.If(negate(s.cond), A.Compound(rest), None)
+                for _ in replaced(owner, attr, items[:i] + [guarded]):
+                    yield "early return -> nested if"
+            elif owner is func.body and not rest:
+                guard = A.If(negate(s.cond), A.Return(None), None)
+                for _ in replaced(owner, attr, items[:i] + [guard] + body):
+                    yield "nested if -> early return"
+            if body and isinstance(body[-1], A.Return) and rest:
+                for _ in replaced(owner, attr, items[:i] + [A.If(s.cond, s.iftrue, A.Compound(rest))]):
+                    yield "code after return -> else"
+        for i, s in enumerate(items):
+            if isinstance(s, A.If) and s.iffalse is not None and block(s.iftrue) \
+                    and isinstance(block(s.iftrue)[-1], A.Return):
+                for _ in replaced(owner, attr, items[:i] + [A.If(s.cond, s.iftrue, None)] + block(s.iffalse)
+                                  + items[i + 1:]):
+                    yield "else after return -> fallthrough"
+
+
+def loop_form(unit):
+    """for, while, do-while and goto loops"""
+    func = unit.func
+    for node, parent, slot in list(walk(func.body)):
+        if isinstance(node, A.While):
+            guarded = A.If(node.cond, A.DoWhile(node.cond, node.stmt), None)
+            yield from ("while -> if + do" for _ in swapped(parent, slot, node, guarded))
+            yield from ("while -> for" for _ in swapped(parent, slot, node, A.For(None, node.cond, None, node.stmt)))
+        elif isinstance(node, A.DoWhile):
+            yield from ("do -> while" for _ in swapped(parent, slot, node, A.While(node.cond, node.stmt)))
+        elif isinstance(node, A.If) and node.iffalse is None:
+            body = block(node.iftrue)
+            if len(body) == 1 and isinstance(body[0], A.DoWhile):
+                yield from ("if + do -> while" for _ in swapped(parent, slot, node, A.While(node.cond, body[0].stmt)))
+        elif isinstance(node, A.For):
+            body = block(node.stmt) + ([node.next] if node.next else [])
+            loop = A.While(node.cond or A.Constant("int", "1"), A.Compound(body))
+            init = node.init.decls if isinstance(node.init, A.DeclList) else [node.init] if node.init else []
+            yield from ("for -> while" for _ in swapped(parent, slot, node, A.Compound(init + [loop])))
+    for owner, attr in list(blocks(func)):
+        items = getattr(owner, attr)
+        for i, s in enumerate(items):
+            if not isinstance(s, A.Label):
+                continue
+            for j in range(i + 1, len(items)):
+                end = items[j]
+                if isinstance(end, A.If) and end.iffalse is None and len(block(end.iftrue)) == 1 \
+                        and isinstance(block(end.iftrue)[0], A.Goto) and block(end.iftrue)[0].name == s.name:
+                    loop = A.DoWhile(end.cond, A.Compound([s.stmt] + items[i + 1:j]))
+                    for _ in replaced(owner, attr, items[:i] + [loop] + items[j + 1:]):
+                        yield "goto loop -> do-while"
+                    loop = A.While(end.cond, loop.stmt)
+                    for _ in replaced(owner, attr, items[:i] + [loop] + items[j + 1:]):
+                        yield "goto loop -> while"
+
+
+def statement_order(unit):
+    """order of neighbouring statements"""
+    for owner, attr in list(blocks(unit.func)):
+        items = getattr(owner, attr)
+        for i in range(len(items) - 1):
+            a, b = items[i], items[i + 1]
+            if isinstance(a, A.Decl) or isinstance(b, (A.Decl, A.Return, A.Break, A.Continue)):
+                continue
+            for _ in replaced(owner, attr, items[:i] + [b, a] + items[i + 2:]):
+                yield f"swap statements {i + 1} and {i + 2}"
+
+
+def inline_temp(unit):
+    """drop a temporary: put its value where it is used"""
+    func = unit.func
+    for d in locals_of(func):
+        sets = [(n, p, s) for n, p, s in walk(func.body) if isinstance(n, A.Assignment)
+                and isinstance(n.lvalue, A.ID) and n.lvalue.name == d.name]
+        if len(sets) != 1 or sets[0][0].op != "=":
+            continue
+        assignment, parent, slot = sets[0]
+        m = re.fullmatch(r"(\w+)\[(\d+)\]", slot or "")
+        if not m:
+            continue
+        uses = [(n, p, s) for n, p, s in walk(func.body) if isinstance(n, A.ID) and n.name == d.name
+                and n is not assignment.lvalue]
+        if not uses:
+            continue
+        for group in [uses] + ([[u] for u in uses] if 1 < len(uses) <= 4 else []):
+            for _, p, s in group:
+                put(p, s, assignment.rvalue)
+            every = len(group) == len(uses)
+            if every:
+                items = getattr(parent, m.group(1))
+                declarations = func.body.block_items
+                setattr(parent, m.group(1), [x for x in items if x is not assignment])
+                func.body.block_items = [x for x in func.body.block_items if x is not d]
+            yield f"inline {d.name}" + ("" if every else " at one use")
+            if every:
+                func.body.block_items = declarations
+                setattr(parent, m.group(1), items)
+            for n, p, s in group:
+                put(p, s, n)
+
+
+def add_temp(unit):
+    """a temporary for a repeated or nested expression"""
+    func = unit.func
+    seen = {}
+    for owner, attr in blocks(func):
+        for i, statement in enumerate(getattr(owner, attr)):
+            if isinstance(statement, (A.Decl, A.Label)):
+                continue
+            targets = {id(n.lvalue) for n, _, _ in walk(statement) if isinstance(n, A.Assignment)}
+            for node, parent, slot in walk(statement):
+                memory = isinstance(node, A.UnaryOp) and node.op == "*" or isinstance(node, (A.ArrayRef, A.StructRef))
+                pointer = isinstance(node, A.Cast) and isinstance(node.expr, A.BinaryOp)
+                if parent is None or id(node) in targets or not (memory or pointer or isinstance(node, A.BinaryOp)):
+                    continue
+                if isinstance(node, A.BinaryOp) and node.op not in ("+", "-", "*", "&", "<<", ">>"):
+                    continue
+                text = unit.generator.visit(node)
+                seen.setdefault(text, (node, owner, attr, i, []))[4].append((node, parent, slot))
+    for text, (node, owner, attr, first, uses) in list(seen.items())[:40]:
+        kinds = ["s32", "u16", "s16", "u8"]
+        if isinstance(node, A.Cast):
+            kinds = [None]
+        for kind in kinds:
+            name = "temp_new"
+            if kind is None:
+                t = copy.deepcopy(node.to_type.type)
+                spot = t
+                while not isinstance(spot, A.TypeDecl):
+                    spot = spot.type
+                spot.declname = name
+            else:
+                t = A.TypeDecl(name, [], None, A.IdentifierType([kind]))
+            declaration = declare(name, t)
+            items = getattr(owner, attr)
+            body = func.body.block_items
+            for n, p, s in uses:
+                put(p, s, A.ID(name))
+            setattr(owner, attr, getattr(owner, attr)[:first] + [A.Assignment("=", A.ID(name), node)]
+                    + getattr(owner, attr)[first:])
+            holder = func.body.block_items
+            count = len(locals_of(func))
+            func.body.block_items = holder[:count] + [declaration] + holder[count:]
+            yield f"{kind or 'pointer'} temporary for {text}"
+            func.body.block_items = body
+            setattr(owner, attr, items)
+            for n, p, s in uses:
+                put(p, s, n)
+
+
+def casts(unit):
+    """drop or change an integer cast"""
+    for node, parent, slot in list(walk(unit.func.body)):
+        if not isinstance(node, A.Cast):
+            continue
+        t = node.to_type.type
+        if isinstance(t, A.TypeDecl) and isinstance(t.type, A.IdentifierType) and t.type.names[0] in WIDE:
+            old = t.type.names
+            yield from (f"drop ({old[0]}) cast" for _ in swapped(parent, slot, node, node.expr))
+            for new in INTS:
+                if [new] != old:
+                    t.type.names = [new]
+                    yield f"cast ({old[0]}) -> ({new})"
+            t.type.names = old
+        elif isinstance(t, A.PtrDecl) and isinstance(t.type, A.TypeDecl) and isinstance(t.type.type, A.IdentifierType):
+            old = t.type.type.names
+            if old[0] in INTS:
+                # the signedness of what is loaded
+                other = {"s": "u", "u": "s"}[old[0][0]] + old[0][1:]
+                t.type.type.names = [other]
+                yield f"load as {other} instead of {old[0]}"
+                t.type.type.names = old
+
+
+def increments(unit):
+    """x += 1, x++, x = x + 1"""
+    for node, parent, slot in list(walk(unit.func.body)):
+        if isinstance(node, A.Assignment) and node.op in ("+=", "-="):
+            plain = A.Assignment("=", node.lvalue, A.BinaryOp(node.op[0], node.lvalue, node.rvalue))
+            yield from (f"x {node.op} y -> x = x {node.op[0]} y" for _ in swapped(parent, slot, node, plain))
+            if isinstance(node.rvalue, A.Constant) and node.rvalue.value == "1":
+                op = "p" + node.op[0] * 2
+                yield from ("x += 1 -> x++" for _ in swapped(parent, slot, node, A.UnaryOp(op, node.lvalue)))
+        elif isinstance(node, A.Assignment) and node.op == "=" and isinstance(node.rvalue, A.BinaryOp) \
+                and node.rvalue.op in ("+", "-", "|", "&") \
+                and unit.generator.visit(node.rvalue.left) == unit.generator.visit(node.lvalue):
+            short = A.Assignment(node.rvalue.op + "=", node.lvalue, node.rvalue.right)
+            yield from (f"x = x {node.rvalue.op} y -> x {node.rvalue.op}= y" for _ in swapped(parent, slot, node, short))
+
+
+def global_array(unit):
+    """a global as an array: absolute instead of $gp-relative or folded"""
+    for d in externs(unit):
+        if not isinstance(d.type, (A.TypeDecl, A.PtrDecl)):
+            continue
+        old = d.type
+        uses = [(n, p, s) for n, p, s in walk(unit.func.body) if isinstance(n, A.ID) and n.name == d.name]
+        d.type = A.ArrayDecl(old, None, [])
+        for n, p, s in uses:
+            put(p, s, A.ArrayRef(n, A.Constant("int", "0")))
+        yield f"{d.name} as an array"
+        for n, p, s in uses:
+            put(p, s, n)
+        d.type = old
+
+
+def volatile(unit):
+    """volatile data: every access stays"""
+    for d in externs(unit):
+        if isinstance(d.type, A.TypeDecl):
+            old = d.type.quals
+            d.type.quals = old + ["volatile"]
+            yield f"volatile {d.name}"
+            d.type.quals = old
+
+
+def switch_form(unit):
+    """an if/else-if chain on one value as a switch"""
+    for node, parent, slot in list(walk(unit.func.body)):
+        cases, subject, rest = [], None, node
+        while isinstance(rest, A.If) and isinstance(rest.cond, A.BinaryOp) and rest.cond.op == "==" \
+                and isinstance(rest.cond.right, A.Constant):
+            text = unit.generator.visit(rest.cond.left)
+            if subject not in (None, text):
+                break
+            subject, value = text, rest.cond.left
+            cases.append(A.Case(rest.cond.right, block(rest.iftrue) + [A.Break()]))
+            rest = rest.iffalse
+        if len(cases) >= 2:
+            if rest is not None:
+                cases.append(A.Default(block(rest) + [A.Break()]))
+            yield from ("if chain -> switch" for _ in swapped(parent, slot, node, A.Switch(value, A.Compound(cases))))
+
+
+LEVERS = [tail_return, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
+          compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
+          global_array, switch_form, volatile]
+
+
+_reported = set()
+
+
+def variants(unit, g):
+    """(lever, description, source, g) for every single change."""
+    yield "gp", f"-G{0 if g else 8}", unit.render(), 0 if g else 8
+    for lever in LEVERS:
+        try:
+            for description in lever(unit):
+                yield lever.__name__, description, unit.render(), g
+        except (AttributeError, AssertionError, TypeError, ValueError, KeyError, IndexError) as e:
+            # a shape this lever didn't expect (the unit is parsed afresh for each base)
+            if lever not in _reported:
+                _reported.add(lever)
+                print(f"lever {lever.__name__} failed on {unit.name}: {e!r}", file=sys.stderr)
+
+
+class Search:
+    """Beam search over single levers."""
+
+    def __init__(self, engine, name, texts, g=None, rounds=3, keep=4, limit=4000):
+        self.engine, self.name, self.limit = engine, name, limit
+        self.g = core.gp_limit(texts[0]) if g is None else g
+        self.rounds, self.keep = rounds, keep
+        self.tried = 0
+        self.best = None        # (score, chain, source, g)
+        self.seen = set()
+        start = []
+        for text in texts:
+            result = engine.evaluate(text, [name], self.g)[name]
+            start.append((result.score, (), text, self.g))
+        start.sort(key=lambda c: c[0])
+        self.base = start[0][0]
+        self.best = start[0]
+        # a draft that doesn't compile may be one lever away from doing so
+        self.start = [c for c in start if c[0] < core.FAILED][:keep] or start[:1]
+
+    def jobs(self, beam):
+        for score, chain, text, g in beam:
+            try:
+                unit = Unit(text, self.name)
+            except Exception:       # noqa: B902 - pycparser can't read every draft
+                continue
+            for lever, description, new, new_g in variants(unit, g):
+                if (new, new_g) in self.seen:
+                    continue
+                self.seen.add((new, new_g))
+                if self.tried >= self.limit:
+                    return
+                self.tried += 1
+                yield (chain + ((lever, description),), new, new_g), new, [self.name], new_g
+
+    def run(self):
+        beam = self.start
+        for _ in range(self.rounds):
+            if not beam or self.best[0] == 0:
+                break
+            found = []
+            digests = {}
+            # generated first, then compiled: the engine runs them side by side
+            stream = self.engine.stream(self.jobs(beam))
+            for (chain, text, g), result in stream:
+                if result.score >= core.FAILED:
+                    continue
+                key = tuple(result.ours)
+                entry = (result.score, chain, text, g)
+                # one representative of each piece of code, the shortest chain
+                if key not in digests or (len(chain), chain) < (len(digests[key][1]), digests[key][1]):
+                    digests[key] = entry
+            found = sorted(digests.values(), key=lambda c: (c[0], len(c[1]), c[1]))
+            if not found:
+                break
+            if found[0][0] < self.best[0]:
+                self.best = found[0]
+            beam = found[:self.keep]
+        return self.best
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("binary", choices=list(core.BY_NAME))
+    ap.add_argument("func")
+    ap.add_argument("--source")
+    ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--keep", type=int, default=4)
+    ap.add_argument("-j", type=int)
+    args = ap.parse_args()
+
+    if not core.can_compile():
+        path = Path(args.source) if args.source else core.source_of(args.binary, args.func)
+        argv = [str(path.resolve().relative_to(core.ROOT)) if a == args.source else a for a in sys.argv[1:]]
+        remote.forward("tools/fast/levers.py", argv, [path], fetch=[f"build/levers/{args.binary}/{args.func}.c"])
+
+    import time
+    start = time.time()
+    path = Path(args.source) if args.source else core.source_of(args.binary, args.func)
+    text = path.read_text()
+    with core.Engine(core.Binary(args.binary), args.j) as engine:
+        search = Search(engine, args.func, [text], rounds=args.rounds, keep=args.keep)
+        score, chain, best, g = search.run()
+        print(f"RESULT {'ZERO' if score == 0 else 'BETTER' if score < search.base else 'NONE'} {args.binary} "
+              f"{args.func} base={search.base} best={score} tried={search.tried} "
+              f"seconds={time.time() - start:.1f}")
+        for lever, description in chain:
+            print(f"  {lever}: {description}")
+        if not chain:
+            return
+        out = core.ROOT / f"build/levers/{args.binary}/{args.func}.c"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(csource.with_marker(csource.clean(best), g))
+        print(f"--- {out.relative_to(core.ROOT)}")
+        print("\n".join(difflib.unified_diff(csource.clean(Unit(text, args.func).render()).splitlines(),
+                                             csource.clean(best).splitlines(), "before", "after", lineterm="")))
+        if score:
+            print("--- what still differs")
+            core.show_diff(engine.evaluate(best, [args.func], g)[args.func])
+
+
+if __name__ == "__main__":
+    main()
