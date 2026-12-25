@@ -16,6 +16,7 @@ build/sweep/wins/<binary>/, near misses to build/sweep/near/<binary>/.
 
 import argparse
 import copy
+import difflib
 import math
 import re
 import struct
@@ -540,6 +541,14 @@ class Decompiler:
             base, offset = E("sym", f"D_{offset:08X}", t="ptr"), 0
         if base.kind == "fp":
             offset += base.a[0]
+            if t == "s32" and value.kind == "k" and value.t == "u32":
+                t = "u32"
+                if self.slots.get(offset) == "s32":
+                    self.slots[offset] = t
+            if t in ("s8", "s16") and self.above(value, t):
+                t = "u" + t[1:]
+                if self.slots.get(offset) == "s" + t[1:]:
+                    self.slots[offset] = t
             declared = self.slot(offset, t, True)
             name = self.var(offset)
             want = declared if declared in ("f32",) else None
@@ -555,6 +564,12 @@ class Decompiler:
             return
         want = "f32" if t == "f32" else None
         self.assign(state, out, self.text(E('load', base, offset, t=t)), value, want)
+
+    def above(self, value, t):
+        """Whether a constant stored is one only an unsigned field would hold."""
+        if value.kind == "?:":
+            return self.above(value.a[1], t) or self.above(value.a[2], t)
+        return value.kind == "k" and (1 << (8 * SIZE[t] - 1)) <= value.a[0] < (1 << (8 * SIZE[t]))
 
     def assign(self, state, out, lhs, value, want):
         if value is state.stored and value.kind != "k" and out and out[-1] == state.stored_text:
@@ -1481,6 +1496,9 @@ class Decompiler:
                     return None
         if default is None or not cases:
             return None
+        if value.kind in ("cmp", "not", "&&", "||", "dpcmp") \
+                or "nochain" in self.style and list(cases.values()) == [[0]]:
+            return None
         state.fresh.pop(register, None)
         return cases, value, default, finished
 
@@ -1617,9 +1635,16 @@ class Decompiler:
         offsets = [o for o in offsets if first <= o < self.f.vars_size]
         if any(o >= self.f.vars_size or o < 0 for o in (set(self.slots) | self.addressed)):
             raise Give("outside the frame")
-        declarations, at, names = [], first, {}
+        declarations, at, names, self.merged = [], first, {}, {}
+        offsets, body = self.vectors(offsets, body, declarations, names)
+        offsets, body = self.unions(offsets, body, declarations, names)
         for n, offset in enumerate(offsets):
             following = offsets[n + 1] if n + 1 < len(offsets) else self.f.vars_size
+            if offset in names:             # a vector or union, declared in its place
+                self.padding(declarations, at, offset)
+                declarations.append(self.merged[offset])
+                at = offset + (16 if offset in self.whole else SIZE[self.slots[offset]])
+                continue
             t = self.slots.get(offset)
             if offset in self.addressed:
                 size = following - offset
@@ -1674,6 +1699,55 @@ class Decompiler:
         lines.append("}")
         return "\n".join(lines) + "\n"
 
+    def vectors(self, offsets, body, declarations, names):
+        """A block whose address is taken and whose other words are used by
+        themselves: a vector of four."""
+        covered, self.whole = set(), set()
+        for offset in offsets:
+            if offset in covered or offset not in self.addressed or offset % 16 or "novector" in self.style \
+                    or offset + 16 > self.f.vars_size:
+                continue
+            inside = [o for o in offsets if offset < o < offset + 16]
+            types = [self.slots.get(o) for o in [offset, *inside]]
+            if not inside or any(o in self.addressed for o in inside) or any(o % 4 for o in inside) \
+                    or any(t not in (None, "s32", "u32", "f32") for t in types):
+                continue
+            t = "f32" if "f32" in types else "s32"
+            name = f"v{offset:X}"
+            self.merged[offset] = f"{t} {name}[4];"
+            for o in [offset, *inside]:
+                element = f"{name}[{(o - offset) // 4}]"
+                if t == "f32" and self.slots.get(o) not in (None, "f32"):
+                    element = f"*({self.slots[o]} *)&{element}"
+                body = [re.sub(rf"(?<![\w.])v{o:X}\b", element, line) for line in body]
+                covered.add(o)
+            covered.discard(offset)
+            names[offset] = name
+            self.whole.add(offset)
+        return [o for o in offsets if o not in covered], body
+
+    def unions(self, offsets, body, declarations, names):
+        """A word whose bytes or halves are also used by themselves: a union,
+        or the compiler would give the parts places of their own."""
+        covered = set()
+        for n, offset in enumerate(offsets):
+            t = self.slots.get(offset)
+            if offset in covered or offset in self.whole or t not in ("s32", "u32", "f32"):
+                continue
+            inside = [o for o in offsets[n + 1:] if o < offset + 4]
+            if not inside or any(SIZE[self.slots.get(o, "s32")] > 2 or o in self.addressed for o in inside):
+                continue
+            name = f"v{offset:X}"
+            self.merged[offset] = (f"union {{ {t} w; u8 b[4]; s8 sb[4]; u16 h[2]; s16 sh[2]; }} {name};")
+            body = [re.sub(rf"(?<![\w.]){name}\b", f"{name}.w", line) for line in body]
+            for o in inside:
+                t2, k = self.slots[o], o - offset
+                member = {"u8": f"b[{k}]", "s8": f"sb[{k}]", "u16": f"h[{k // 2}]", "s16": f"sh[{k // 2}]"}[t2]
+                body = [re.sub(rf"(?<![\w.])v{o:X}\b", f"{name}.{member}", line) for line in body]
+                covered.add(o)
+            names[offset] = f"&{name}.w"
+        return [o for o in offsets if o not in covered], body
+
     def padding(self, declarations, at, offset):
         k = 0
         while at < offset:
@@ -1722,7 +1796,7 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",), ("blockptr",), ("nofield",)]
+STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",), ("blockptr",), ("nofield",), ("nochain",), ("nochain", "body"), ("novector",)]
 
 
 class Source:
@@ -1771,12 +1845,50 @@ class Source:
         return found, why
 
 
+def cluster(source, best):
+    """Group the near misses by what differs first: the operations only the
+    disc has there and those only ours has, or for equal operations the first
+    pair of words that differ."""
+    names = sorted(n for n, r in best.items() if 0 < r.score < core.FAILED)
+    blobs = []
+    for name in names:
+        r = best[name]
+        blobs += [r.ours[:core.trim(r.ours)], r.theirs[:core.trim(r.theirs)]]
+    text = []
+    for n in range(0, len(blobs), 400):
+        text += core.disassemble(blobs[n:n + 400], 0x1000000)
+    groups = {}
+    for i, name in enumerate(names):
+        r = best[name]
+        ours, theirs = blobs[2 * i], blobs[2 * i + 1]
+        a, b = text[2 * i], text[2 * i + 1]
+        key = [[w & (0xFC00003F if w >> 26 == 0 else 0xFC000000) for w in side] for side in (theirs, ours)]
+        matcher = difflib.SequenceMatcher(a=key[0], b=key[1], autojunk=False)
+        found = None
+        for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+            if tag != "equal":
+                found = (i1, f"{' '.join(x.split()[0] for x in b[i1:i2][:3]) or '-'} / "
+                             f"{' '.join(x.split()[0] for x in a[j1:j2][:3]) or '-'}")
+                break
+            for k in range(i2 - i1):
+                if theirs[i1 + k] != ours[j1 + k]:
+                    found = (i1 + k, f"{b[i1 + k].split()[0]} operands")
+                    break
+            if found:
+                break
+        if found:
+            groups.setdefault(found[1], []).append((r.score, name, found[0]))
+    for key, members in sorted(groups.items(), key=lambda x: -len(x[1])):
+        print(f"{len(members):4} {key}:  " + " ".join(f"{n}@{at}:{s}" for s, n, at in sorted(members)[:6]))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("binary", choices=list(core.BY_NAME))
     ap.add_argument("-j", type=int)
     ap.add_argument("--only", help="a file of function names")
     ap.add_argument("--show", action="append", default=[])
+    ap.add_argument("--cluster", action="store_true", help="group the near misses by their first difference")
     args = ap.parse_args()
     if not core.can_compile():
         remote.forward("tools/fast/o0.py", sys.argv[1:],
@@ -1807,10 +1919,6 @@ def main():
         jobs += [(name, text) for text in found]
     best = {}
     with core.Engine(source.binary, args.j) as engine:
-        for name, result in engine.stream((name, text, [name], None) for name, text in jobs):
-            text = None
-            if name not in best or result.score < best[name][0]:
-                best[name] = (result.score, result)
         # which candidate that was
         texts = {}
         for name, text in jobs:
@@ -1820,6 +1928,7 @@ def main():
                                                for name, ts in texts.items() for i, t in enumerate(ts)):
             if name not in scores or result.score < scores[name][0]:
                 scores[name] = (result.score, i)
+                best[name] = result
     wins = build = near = 0
     for directory in ("wins", "near"):
         (core.ROOT / f"build/sweep/{directory}/{args.binary}").mkdir(parents=True, exist_ok=True)
@@ -1838,6 +1947,8 @@ def main():
         reasons[why] = reasons.get(why, 0) + 1
     print(f"{len(names)} functions: {wins} match, {near} near, {build} do not compile, {len(gave)} not decompiled "
           f"({time.time() - start:.0f}s)")
+    if args.cluster:
+        cluster(source, best)
     for why, n in sorted(reasons.items(), key=lambda x: -x[1])[:25]:
         print(f"  {n:4} {why}")
 
