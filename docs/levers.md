@@ -24,6 +24,11 @@ your C loads it. Seen so far in `BATTLE.BIN`'s sound requests and tree walks.
 - `a = b = c = 0.0f` stores with `swc1`; separate assignments with `sw zero`.
 - A struct of four `u8` passed by value stays in a register if it is declared
   `__attribute__((aligned(4)))`.
+- A `u32` given 0xFFFFFFFF is built with `lui`/`ori`; an `s32` given -1 with `li`.
+- Two registers swapped between a pointer and a count: a `p++; p--;` pair
+  changes allocation priority without emitting code.
+- A flag function whose result sits in other registers: the permuter may
+  repeat the test inside `do { } while (0)` (battle func_001481E0).
 
 ## Read the diff first
 
