@@ -1,6 +1,28 @@
 #include "common.h"
 
 extern s8 *D_0017FBCC;
+typedef struct {
+    s8 used;
+    u8 unk1;
+    s16 sound;
+    u8 state;
+    u8 unk5;
+    s16 unk6;
+} SoundSlot;
+typedef struct {
+    s8 state;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    s32 unk4;
+} SoundStatus;
+typedef struct {
+    s32 voiceCount;
+    u8 *voices;
+    s32 slotCount;
+    SoundSlot *slots;
+} SoundWork;
+extern SoundWork D_0017FBC0;
 
 s32 func_0017BBD8(s32 i) {
     if (i < 0) {
@@ -10,4 +32,24 @@ s32 func_0017BBD8(s32 i) {
         return 0;
     }
     return D_0017FBCC[i * 8] == 0;
+}
+
+void func_0017BC10(void) {
+    s32 i;
+    SoundStatus status;
+
+    for (i = 0; i < D_0017FBC0.slotCount; i++) {
+        SoundSlot *slot = &D_0017FBC0.slots[i];
+
+        if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) == 0 && status.state == 0 && !(slot->unk1 & 1)) {
+            slot->used = 0;
+            slot->sound = 0;
+        }
+        slot->state = status.state;
+        slot->unk5 = status.unk2;
+        slot->unk6 = 0;
+        if (status.unk4 > 0) {
+            slot->unk6 = (status.unk4 >> 8) - 1;
+        }
+    }
 }
