@@ -44,7 +44,7 @@ extern void func_0011C9A8(BattleUnit *, s32, s32, f32);
 extern void func_00137438(s32, BattleUnit *);
 
 /* Makes a living unit react to a hit of some strength from a direction. */
-void func_0011E120(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
+void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
     Stats11E120 *stats = &((Unit11E120 *)unit)->stats;
     Reaction11E120 first;
     Reaction11E120 second;

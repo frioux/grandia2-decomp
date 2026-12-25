@@ -21,7 +21,7 @@ extern s32 ArchiveReadAsync(s32, s32, void *);
 extern void *PackEntry(void *, s32);
 extern void *PackEntryCopy(void *, s32);
 extern void *func_0010F748(void *);
-extern void func_0010F570(void *);
+extern void BattleFree(void *);
 
 /* Finishes loading an actor's extra model once its archive read is done. */
 void func_00159540(Actor159540 *actor) {
@@ -59,6 +59,6 @@ void func_00159540(Actor159540 *actor) {
         load->motion = NULL;
     }
     load->data = PackEntryCopy(D_00161874, 1);
-    func_0010F570(D_00161874);
+    BattleFree(D_00161874);
     load->pending = 0;
 }

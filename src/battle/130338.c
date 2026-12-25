@@ -27,7 +27,7 @@ extern Trail130338 *D_16F2E8[];
 extern void *func_0010F410(s32);
 
 /* Makes a trail of points at a place, giving its slot, or -1 when all are used. */
-s32 func_00130338(Vec3f *source, f32 *scale, s32 count, s32 arg, f32 x, f32 y) {
+s32 PointTrailCreate(Vec3f *source, f32 *scale, s32 count, s32 arg, f32 x, f32 y) {
     s32 slot;
     Trail130338 *trail;
     Point130338 *point;

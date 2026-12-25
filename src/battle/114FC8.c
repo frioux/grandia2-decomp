@@ -27,7 +27,7 @@ struct Player00114E50 {
 
 extern s32 D_00161894;
 extern Player00114E50 *D_00161898;
-extern void func_0010F570(void *);
+extern void BattleFree(void *);
 
 typedef struct {
     s32 unk0;
@@ -49,7 +49,7 @@ extern void func_00114F88(void);
 void func_00114FF0(s32 file, s32 type) {
     if ((D_00161894 != 0) && (D_00161884 == 0)) {
         if (D_00161898 != 0) {
-            func_0010F570(D_16CB88.buffer);
+            BattleFree(D_16CB88.buffer);
             D_00161898->funcs->stop(D_00161898);
             D_00161898->funcs->destroy(D_00161898);
         }

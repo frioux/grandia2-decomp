@@ -14,7 +14,7 @@ extern u32 __fixunssfsi(f32);
 extern void func_001191E8(f32 *, void *, f32, f32, f32, f32);
 
 /* Draws the eight pieces of one spark. */
-void func_00120D78(s32 group) {
+void SparkDraw(s32 group) {
     f32 colour[8];
     Spark120D78 *spark;
     s32 *kind;

@@ -11,7 +11,7 @@ extern u8 D_00161AC0[];
 extern u8 D_00167DE8[];
 extern u32 __fixunssfsi(f32);
 extern f32 func_00118688(s32);
-extern f32 *func_001185B8(s32, s32);
+extern f32 *UnitPartPosition(s32, s32);
 extern void func_001191E8(f32 *, void *, f32, f32, f32, f32);
 
 /* Draws the mark over a unit's head. */
@@ -33,7 +33,7 @@ void func_0012E358(BattleUnit *unit) {
     (*(void (**)(s32, u32))0x1009F4)(4, (__fixunssfsi(*(f32 *)&unit->pad8[4] * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
     shape = D_00167DE8 + mark->frame * 0x20;
     height = func_00118688(unit->id);
-    height += func_001185B8(unit->id, 1)[1];
+    height += UnitPartPosition(unit->id, 1)[1];
     func_001191E8(colour, shape, unit->position[0], height * 0.5f, unit->position[2], 0.29411762952804565f);
     (*(void (**)(void))0x100880)();
 }

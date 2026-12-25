@@ -24,7 +24,7 @@ extern Panel134098 D_16F670[];
 extern Shared134098 D_16F940;
 
 /* Puts a value on one unit's panel, or on all of them, or on the shared one. */
-void func_00134098(s32 unit, s32 kind, s32 value) {
+void PanelSetValue(s32 unit, s32 kind, s32 value) {
     Panel134098 *panel;
     s32 i;
 

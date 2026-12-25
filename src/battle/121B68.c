@@ -25,7 +25,7 @@ extern f32 D_0016D724;
 extern u8 D_00164B8C[];
 
 /* Sets the view up for drawing, wider or not by mode. */
-void func_00121B90(s32 mode) {
+void DrawViewSet(s32 mode) {
     f32 out[3];
 
     (*(void (**)(f32, f32, f32))0x1004DC)(D_00164B50.x, D_00164B50.y, D_00164B50.z);
@@ -38,8 +38,8 @@ void func_00121B90(s32 mode) {
     (*(void (**)(f32, f32, f32))0x1004D8)(out[0], out[1], out[2]);
 }
 
-/* func_00121B90 with the second value taken part of the way to two minus itself. */
-void func_00121C68(s32 mode, f32 t) {
+/* DrawViewSet with the second value taken part of the way to two minus itself. */
+void DrawViewSetBlend(s32 mode, f32 t) {
     f32 out[3];
     f32 second;
 

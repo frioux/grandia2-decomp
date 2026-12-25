@@ -4,7 +4,7 @@
 extern u8 *D_001708FC;
 extern void *D_001661A8;
 extern u8 D_00165E40[];
-extern void func_0010F570(void *block);
+extern void BattleFree(void *block);
 
 void func_00148158(void) {
     u8 *p = D_001708FC;
@@ -15,7 +15,7 @@ void func_00148158(void) {
         }
         mReleaseTexture(D_00165E40);
         mReleaseTexture(p + 0x170);
-        func_0010F570(p);
+        BattleFree(p);
         D_001708FC = 0;
     }
 }

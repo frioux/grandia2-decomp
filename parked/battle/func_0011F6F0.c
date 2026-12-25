@@ -20,7 +20,7 @@ typedef struct {
 
 extern Unk16D2C8 D_0016D2C8[];
 extern void func_00121848(s32);
-extern void func_0010F570(void *);
+extern void BattleFree(void *);
 
 void func_0011F6F0(s32 type, s32 slot, Vec3 *pos, s32 arg3) {
     Unk16D2C8 *e = &D_0016D2C8[slot];
@@ -30,7 +30,7 @@ void func_0011F6F0(s32 type, s32 slot, Vec3 *pos, s32 arg3) {
                 func_00121848(e->handle);
             }
             if (e->work != ((void *) 0)) {
-                func_0010F570(e->work);
+                BattleFree(e->work);
             }
         }
     }

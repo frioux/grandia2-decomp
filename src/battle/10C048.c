@@ -23,7 +23,7 @@ typedef struct {
 } Obj10C078;
 
 /* Shakes an offset: nothing on odd steps, the amounts with alternating sign on even. */
-void func_0010C078(Obj10C078 *o, f32 x, f32 y, f32 z) {
+void ShakeOffset(Obj10C078 *o, f32 x, f32 y, f32 z) {
     s32 step = o->time / 2;
     s32 phase = step & 3;
 
@@ -49,7 +49,7 @@ typedef struct {
 extern Map165650 D_00165650;
 
 /* Looks a key up in the zero-terminated list, giving its value too if asked. */
-s32 func_0010C0E0(s32 unused, s32 key, s32 *value) {
+s32 KeyListFind(s32 unused, s32 key, s32 *value) {
     s32 *keys = D_00165650.keys;
     s32 *values = keys + 5;
 

@@ -18,7 +18,7 @@ typedef struct {
 extern Actor D_00161B18[];
 
 /* The push on an actor from the others that overlap it. */
-void func_00129F48(Actor *self, f32 *pushX, f32 *pushZ) {
+void ActorPushApart(Actor *self, f32 *pushX, f32 *pushZ) {
     Actor *actor = D_00161B18;
     s32 i;
     *pushX = *pushZ = 0.0f;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_001185B8(s32, s32);
+extern s32 UnitPartPosition(s32, s32);
 
 typedef struct {
     u8 pad0[0x24];
@@ -20,7 +20,7 @@ typedef struct {
 void func_00151E40(Drifter *obj, DrifterState *state) {
     s32 x;
 
-    func_001185B8(*state->target, 1);
+    UnitPartPosition(*state->target, 1);
     if (state->step == 0) {
         obj->current[0] = obj->start[0];
         obj->current[1] = obj->start[1];

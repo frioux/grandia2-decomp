@@ -29,7 +29,7 @@ extern void *D_00161874;
 extern s32 ArchiveReadAsync(s32, s32, void *);
 extern void func_00123488(s32, s32, s32, f32);
 extern s32 (*ModuleEntry(void *))(void *);
-extern void func_0010F570(void *);
+extern void BattleFree(void *);
 extern void func_0015E500(EffectObject *, BattleUnit *);
 extern void func_00121848(s32);
 
@@ -66,7 +66,7 @@ void func_0015E070(void) {
         }
         if (effect->state == 0) {
             func_00123488(0, 0, 0x20, 0.0f);
-            func_0010F570(effect->module);
+            BattleFree(effect->module);
         }
     }
     for (i = 0; i < 12; i++) {
@@ -74,7 +74,7 @@ void func_0015E070(void) {
             func_0015E500(D_00170938[i], &D_00161B18[i]);
             if (D_00170938[i]->unk0 == 0) {
                 func_00121848(D_00170938[i]->handle);
-                func_0010F570(D_00170938[i]);
+                BattleFree(D_00170938[i]);
                 D_00170938[i] = NULL;
             }
         }

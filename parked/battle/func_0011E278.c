@@ -16,7 +16,7 @@ typedef struct {
 } Unit11E278;
 
 extern s32 D_00165640;
-extern Vec3f *func_001185B8(s32, s32);
+extern Vec3f *UnitPartPosition(s32, s32);
 extern void func_001205C0(s32, Vec3f *, s32);
 extern void func_001206A8(BattleUnit *, s32, f32, f32, f32);
 extern void func_0012E4A0(BattleUnit *);
@@ -36,7 +36,7 @@ void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
     if (stats->hp <= 0) {
         return;
     }
-    pos = *func_001185B8(unit->id, 1);
+    pos = *UnitPartPosition(unit->id, 1);
     if (damage >= 0) {
         if (!(flags & 2)) {
             func_001205C0(1, &pos, unit->facing);

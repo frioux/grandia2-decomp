@@ -14,7 +14,7 @@ typedef struct {
 
 extern Unk161B78 D_00161B78[12];
 extern Unk1702E0 *D_00170370[12];
-extern void func_0010F570(void *block);
+extern void BattleFree(void *block);
 
 void func_00138B98(void) {
     s32 i;
@@ -27,7 +27,7 @@ void func_00138B98(void) {
             case 0:
                 if (p->timer == 2) {
                     if (D_00161B78[i].flags & 1) {
-                        func_0010F570(p);
+                        BattleFree(p);
                         D_00170370[i] = 0;
                         continue;
                     }
@@ -44,7 +44,7 @@ void func_00138B98(void) {
                 break;
             case 2:
                 if (p->timer >= 0x40) {
-                    func_0010F570(p);
+                    BattleFree(p);
                     D_00170370[i] = 0;
                     continue;
                 }

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "battle.h"
 
-extern Vec3f *func_001185B8(s32, s32);
+extern Vec3f *UnitPartPosition(s32, s32);
 extern void CameraStart(s32, s32, s32, s32);
 
 /* A camera shot that drops in front of the unit at index 4 and backs off. */
@@ -13,7 +13,7 @@ void func_00147BB0(BattleCamera *camera, CameraShot *shot) {
         s32 facing;
 
         camera->distance = 250.0f;
-        at = func_001185B8(4, 1);
+        at = UnitPartPosition(4, 1);
         camera->x = at->x;
         camera->pitch = 0x3E00;
         camera->y = at->y + *(f32 *)((u8 *)D_00161B18 + 4 * 0x254 + 0x70) * 0.2f;

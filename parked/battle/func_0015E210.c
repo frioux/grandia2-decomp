@@ -20,7 +20,7 @@ extern Effect D_00170910;
 extern s32 D_00170938[12];
 extern Actor D_00161B18[12];
 extern void func_0015ED00(s32 i, Actor *actor);
-extern void func_00121B90(s32 a);
+extern void DrawViewSet(s32 a);
 
 void func_0015E210(void) {
     f32 colour[4];
@@ -50,6 +50,6 @@ void func_0015E210(void) {
     (*((s32 (**)(f32 *)) 0x100980))(colour);
     (*((s32 (**)(s32, s32)) 0x100588))(0, 8);
     (*((s32 (**)(s32, s32)) 0x100588))(1, 6);
-    func_00121B90(0);
+    DrawViewSet(0);
     (*((s32 (**)(void)) 0x100670))();
 }

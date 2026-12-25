@@ -8,7 +8,7 @@ typedef struct {
 } UnitPosition; /* &D_00161B18[i].position, at the unit's stride */
 
 extern UnitPosition D_00161B98[];
-extern f32 *func_001185B8(u32, s32);
+extern f32 *UnitPartPosition(u32, s32);
 
 /* Side on to the actor, from the side away from its target. */
 void func_001278F0(BattleCamera *camera, CameraShot *shot) {
@@ -26,7 +26,7 @@ void func_001278F0(BattleCamera *camera, CameraShot *shot) {
         shot->step++;
     }
     camera->x = actor->position[0];
-    camera->y = func_001185B8(actor->id, 1)[1] + 50.0f;
+    camera->y = UnitPartPosition(actor->id, 1)[1] + 50.0f;
     camera->z = position[2];
     if (other->position[2] < position[2]) {
         camera->pitch = 0x38E3;

@@ -190,7 +190,7 @@ original are known. Names are in `config/symbol_addrs.battle.txt`, structs in
 | 0x110590–0x1158A0 | debug menu pages: sound test, scene, characters, damage, system, effects | `SoundTest`, 0x112348 |
 | 0x1159E0–0x1166F0 | per-frame pass over a set of drawn objects (not studied) | 0x1159E0 |
 | 0x1166F0–0x117828 | text drawn into textures | `TextRender`, `TextWidth` |
-| 0x117828–0x118B08 | tutorial hooks, and positions of a unit's model parts | 0x1185B8, 0x118688 |
+| 0x117828–0x118B08 | tutorial hooks, and positions of a unit's model parts | `UnitPartPosition`, 0x118688 |
 | 0x118B08–0x119F30 | polygon drawing shared by the panels | 0x118B08, 0x1191E8 |
 | 0x119F30–0x11A2C8 | loading units' models | `PackEntry`, `BattleLoad` |
 | 0x11A2C8–0x11F588 | units: state changes, per-unit update, hit resolution, knockback, hit points and damage calculation | 0x11A2C8, 0x11AA18, 0x11BD68, 0x11CE28, 0x11E278, 0x11E488 |

@@ -58,7 +58,7 @@ extern void func_0010E3A8(s32, s32, s32);
 #define mPrint (*(void (**)(s32, u8 *))0x100810)
 
 /* Debug menu page that switches the radar, damage and information displays. */
-void func_001362A0(void) {
+void DebugDisplayPage(void) {
     if (D_0016184C & 0x10) {
         if (--D_00164B2C < 0) {
             D_00164B2C = 3;

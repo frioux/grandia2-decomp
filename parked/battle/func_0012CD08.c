@@ -23,7 +23,7 @@ typedef struct Piece12CD08 {
 } Piece12CD08;
 
 extern Burst12CD08 *D_16E958[];
-extern void func_0010F570(void *);
+extern void BattleFree(void *);
 
 /* Moves a burst's eight pieces outward and frees it after 24 frames. */
 void func_0012CD08(s32 index) {
@@ -66,7 +66,7 @@ void func_0012CD08(s32 index) {
                 burst->piece[i]->alpha = 0.0f;
             }
         }
-        func_0010F570(D_16E958[index]);
+        BattleFree(D_16E958[index]);
         D_16E958[index] = NULL;
     }
 }

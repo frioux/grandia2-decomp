@@ -52,7 +52,7 @@ extern void func_00158D30(void);
 extern void func_00159168(void);
 
 /* Picks the per-frame handler for an action number. */
-void func_001567C8(Actor1567C8 *actor, s32 action) {
+void ActionSetHandler(Actor1567C8 *actor, s32 action) {
     switch (action) {
     case 2:
         actor->handler = func_00157E60;
