@@ -37,3 +37,28 @@ void func_00207D98(void) {
         D_0023A3F4->slots[i].id = 0;
     }
 }
+
+typedef struct {
+    u8 count;
+    s32 items[1];
+} Queue;
+extern Queue D_0023A3F8;
+extern s32 D_002480C8;
+
+/* takes the first entry off the queue; the pointer is to a copy of it */
+s32 *func_00207E00(void) {
+    u16 count = D_0023A3F8.count;
+    u8 left = count;
+    s32 i;
+
+    if (left == 0) {
+        return NULL;
+    }
+    D_0023A3F8.count = count + 0xFF;
+    D_002480C8 = D_0023A3F8.items[0];
+    left = count;
+    for (i = 0; i < left; i++) {
+        D_0023A3F8.items[i] = D_0023A3F8.items[i + 1];
+    }
+    return &D_002480C8;
+}

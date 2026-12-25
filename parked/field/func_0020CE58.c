@@ -45,14 +45,15 @@ s32 func_0020CE58(s32 from, s32 to) {
 
     if (slot != 0) {
         Model *model = slot->model;
-//P
-        f32 z = model->z;
-        f32 x = model->x;
-        f32 y = model->y;
-//E
+        f32 z;
+        f32 x;
+        f32 y;
         Model *next;
         s32 buffer;
 
+        z = model->z;
+        x = model->x;
+        y = model->y;
         func_0020D130(from);
         func_0020CBE0();
         func_0020CF50(to);
