@@ -156,6 +156,7 @@ class State:
         self.count = 0
         self.calls = []         # not yet emitted
         self.fcc = None
+        self.dead = False
 
     def copy(self):
         other = copy.copy(self)
@@ -163,6 +164,9 @@ class State:
         return other
 
     def write(self, register, value):
+        old = self.reg.get(register)
+        if register in self.fresh and old is not None and old.kind == "var":
+            self.dead = True            # loaded and never read: a ++ or --
         self.count += 1
         self.reg[register] = value
         self.fresh[register] = self.count
@@ -429,6 +433,7 @@ class Decompiler:
         self.flush(state, out)
         out.append(text)
         state.fresh.clear()
+        state.dead = False
 
     def finish_copy(self, state, out):
         if not self.copies:
@@ -468,10 +473,17 @@ class Decompiler:
                     want = "f32"
                 else:
                     name, want = f"*({t} *)&{name}", None
-            self.statement(state, out, f"{name} = {self.text(value, want)};")
+            self.assign(state, out, name, value, want)
             return
         want = "f32" if t == "f32" else None
-        self.statement(state, out, f"{self.text(E('load', base, offset, t=t))} = {self.text(value, want)};")
+        self.assign(state, out, self.text(E('load', base, offset, t=t)), value, want)
+
+    def assign(self, state, out, lhs, value, want):
+        if state.dead and value.kind == "bin" and value.a[0] in ("+", "-") and value.a[2].kind == "k" \
+                and value.a[2].a[0] == 1 and self.text(value.a[1]).strip("()") == lhs.strip("()"):
+            self.statement(state, out, f"{lhs}{value.a[0] * 2};")
+            return
+        self.statement(state, out, f"{lhs} = {self.text(value, want)};")
 
     def step(self, state, out, i):
         """Run instruction i, which is not a branch."""
