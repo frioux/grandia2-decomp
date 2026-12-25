@@ -1,8 +1,56 @@
 #include "common.h"
 
 extern s32 D_0023BAD0;
+extern void func_00233A28(volatile unsigned long long);
+extern void func_00233CB0(void *);
+extern s32 D_0023BAD4;
 
 void func_00233A88(s32 arg0) {
     *(s32 *)((u8 *)(&(&D_0023BAD0)[D_0023BAD0]) + 4) = arg0;
     D_0023BAD0 += 1;
+}
+
+void func_00233AB0(void) {
+    s32 temp_s3;
+    s32 temp_s4;
+    s32 temp_s5;
+    s32 temp_s6;
+    s32 var_a0;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_v0;
+    s32 var_v0_2;
+    void *temp_s0;
+    temp_s4 = *(*((s32 **) 0x1020C0));
+    var_a0 = 0;
+    temp_s6 = *(*((s32 **) 0x1020BC));
+    temp_s5 = D_0023BAD0;
+    if (temp_s5 > 0) {
+        var_v0 = 0 * 4;
+        do {
+            var_v0 = var_a0 * 4;
+            var_s1 = 0;
+            temp_s3 = *((s32 *) (var_v0 + ((u8 *) (&D_0023BAD4))));
+            if (temp_s4 > 0) {
+                do {
+                    var_v0_2 = var_s1 * 0x44;
+                    temp_s0 = var_v0_2 + temp_s6;
+                    if (((*((s32 *) (((u8 *) temp_s0) + 0))) == temp_s3) && ((*((u16 *) (((u8 *) temp_s0) + 0x40))) == 0)) {
+                        (*((s32 (**)(void *)) 0x1008B4))(temp_s0);
+                        func_00233CB0(temp_s0);
+                    }
+                    var_s1 += 1;
+                }
+                while (var_s1 < temp_s4);
+                var_s2 = var_a0 + 1;
+                var_v0_2 = 0 * 0x44;
+            } else {
+            }
+            var_s2 = var_a0 + 1;
+            var_a0 = var_s2;
+        }
+        while (var_a0 < temp_s5);
+    }
+    D_0023BAD0 = 0;
+    func_00233A28(var_a0);
 }

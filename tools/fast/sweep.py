@@ -160,6 +160,11 @@ def main():
     print(f"{len(todo)} functions with a draft to try ({len(old)} already recorded)", flush=True)
 
     # 1. the drafts as they are
+    # start from what earlier runs got furthest with, not only from the draft
+    for func, d in todo.items():
+        path = OUT / f"near/{args.binary}/{func}.c"
+        if path.exists():
+            d["texts"] = [path.read_text(), *d["texts"]]
     best = {}           # func -> (score, text)
     t0 = time.time()
     compiles = 0
