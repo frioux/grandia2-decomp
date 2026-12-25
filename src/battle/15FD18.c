@@ -4,7 +4,7 @@
 extern s32 func_0015FAC8();
 extern void (**D_001661C0)(void);
 
-s32 func_0015FD18(void) {
+s32 ModuleEntry(void) {
     s32 r = func_0015FAC8();
     __asm__("");
     return r;
