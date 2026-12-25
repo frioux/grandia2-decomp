@@ -332,7 +332,7 @@ segments:
       - [0x00E478, asm, 25E478]
       - [0x00EAB0, c, 25EAB0]
       - [0x00EB38, c, 25EB38]
-      - [0x00EB98, asm, 25EB98]
+      - [0x00EB98, c, 25EB98]
       - [0x00EC90, c, 25EC90]
       - [0x00EE40, c, 25EE40]
       - [0x00EEB0, c, 25EEB0]
