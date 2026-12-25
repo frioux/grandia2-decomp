@@ -3,7 +3,7 @@
 
     sweep.py <binary> [--minutes N] [-j N] [--max-instructions N] [--skip FROM:TO]...
              [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
-             [--retry] [--redo]
+             [--retry] [--redo] [--nosched]
 
 For each function up to the size limit: m2c's draft and its variants are
 scored; the near ones go through levers.py, closest first; what is left goes to
@@ -134,18 +134,28 @@ def main():
     ap.add_argument("--skip", action="append", default=[], help="not addresses FROM:TO, in hex")
     ap.add_argument("--retry", action="store_true")
     ap.add_argument("--redo", action="store_true")
+    ap.add_argument("--nosched", action="store_true",
+                    help="try every draft as a file built without the first scheduling pass")
     args = ap.parse_args()
+    global OUT, RESULTS
+    # its own records and near misses, so the two kinds don't hide each other
+    out = OUT / "nosched" if args.nosched else OUT
 
     if not core.can_compile():
-        remote.forward("tools/fast/sweep.py", sys.argv[1:], fetch=["build/sweep/results.tsv",
-                                                                   f"build/sweep/wins/{args.binary}",
-                                                                   f"build/sweep/near/{args.binary}"])
+        where = out.relative_to(core.ROOT)
+        remote.forward("tools/fast/sweep.py", sys.argv[1:], fetch=[f"{where}/results.tsv",
+                                                                   f"{where}/wins/{args.binary}",
+                                                                   f"{where}/near/{args.binary}"])
 
     start = time.time()
     deadline = start + args.minutes * 60
     jobs = args.j or core.default_jobs()
     binary = core.Binary(args.binary)
     drafts = drafts_of(args.binary, args.max_instructions, jobs)
+    OUT, RESULTS = out, out / "results.tsv"
+    if args.nosched:
+        for d in drafts.values():
+            d["texts"] = ["#pragma nosched\n" + t for t in d["texts"]]
     old = {} if args.redo else done(args.binary)
     skip = [tuple(int(x, 16) for x in s.split(":")) for s in args.skip]
     finished = ("match", "levers", "permute")
