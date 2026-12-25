@@ -37,3 +37,10 @@ void func_001FB120(void) {
         ClearTo((s32 *) ((D_002471E4 << 11) + 0x108000), (s32 *) 0x178000);
     }
 }
+
+extern u8 *D_00239444;
+
+/* runs the battle overlay, loaded at 0x108000 */
+void func_001FB1F8(void) {
+    (*(void (*)(s32, u8 *)) 0x108000)(1, D_00239444);
+}
