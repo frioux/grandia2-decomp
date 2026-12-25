@@ -211,10 +211,11 @@ The same record gives cost (+0x14), charge and recovery on the time gauge
 entry 6. Both are loaded once by `BattleLoad`.
 
 The retreat: `func_001504E0` shows the line of the character who calls it
-(30 to 180 frames into the run), then streams sound `0x834` + ... from the table
-at 0x16B978 (`VoicePlayStream`, indexed by character), waits for the stream to
-end and plays the stored sound. So the retreat lines may already have recorded
-voice; check by ear before adding any.
+(for 180 frames), and next streams the sound whose number is in the table at
+0x16B978, one word a character (`VoicePlayStream`); it waits for the stream to
+end, plays the stored sound (`VoicePlayStored`) and closes the box later in
+the run. So the retreat lines may already have recorded voice; check by ear
+before adding any.
 
 A special move is announced when its charge on the time gauge is complete:
 `func_00155660` shows the name, then runs `func_00156010` (the spoken line,
