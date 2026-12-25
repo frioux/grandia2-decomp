@@ -22,7 +22,7 @@ void func_0026AAD0(void *arg0, s32 arg1) {
 }
 
 u8 *__th_get_polyvtx_buff_pt(u32 size) {
-    u8 *new_var;
+    u8 *start;
     u32 used = D_00840380;
     if ((used + size) > 0x1387F) {
         func_002A6A80(D_003FDE40, used, size, 0x13880);
@@ -30,7 +30,7 @@ u8 *__th_get_polyvtx_buff_pt(u32 size) {
         }
     }
     D_00840380 += size;
-    new_var = &D_0082CB00[D_00840380 - size];
-    D_00840380 = D_00840380;
-    return new_var;
+    start = &D_0082CB00[D_00840380 - size];
+    D_00840380 = D_00840380; /* needed to match */
+    return start;
 }
