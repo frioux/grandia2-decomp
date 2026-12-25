@@ -449,6 +449,8 @@ segments:
       - [0x01AAD0, c, 26AAD0]
       - [0x01ABA0, c, 26ABA0]
       - [0x01AC48, asm, 26AC48]
+      - [0x01B088, c, 26B088]
+      - [0x01B128, asm, 26B128]
       - [0x01CD88, c, 26CD88]
       - [0x01CF28, asm, 26CF28]
       - [0x01D240, c, 26D240]
