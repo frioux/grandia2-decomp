@@ -16,8 +16,7 @@ s32 func_00272B10(u32 id) {
     E **slot;
 
     for (i = 0; i < D_002E6D20; i++, e++) {
-        if (1) { /* needed to match */
-        }
+ /* needed to match */
         if (e->id == id) {
             found = e;
             (*(slot = &found))->id = -1;
