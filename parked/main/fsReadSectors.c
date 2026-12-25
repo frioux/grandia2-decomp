@@ -144,11 +144,12 @@ loop:
         count = fsAvailable(0, 0);
         if (count > 0) {
             if (fsTransfer(0, out, count) < 0) {
-                fsClose(0);
-                return done;
+                do { fsClose(0); return done; } while (0);
             }
+//P
             out += count << 11;
             done += count;
+//E
         }
     }
     fsClose(0);
