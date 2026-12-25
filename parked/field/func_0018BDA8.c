@@ -1,3 +1,5 @@
+/* parked (score 325): registers in the parts loop, one copy of the scale
+ * address is missing (8 bytes short) */
 #include "common.h"
 #include "field_debug.h"
 
@@ -58,18 +60,20 @@ extern Character *func_001D5200(s32);
 void func_0018BDA8(void) {
     s32 count;
     s32 changed = 0;
+    s32 pressed;
     Character *character;
     Model *model;
     Motion *motion;
     s32 i;
     s32 j;
+    s32 k;
 
     count = func_001D3DF8();
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_00236BE0 -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if ((pressed = gFieldPad->pressed) & 0x20) {
             D_00236BE0 += 1;
         }
         if (D_00236BE0 >= 2) {
@@ -81,10 +85,10 @@ void func_0018BDA8(void) {
         switch (D_00236BE0) {
         case 0:
             D_00236BE8 = 0;
-            if (gFieldPad->pressed & 0x40) {
+            if (pressed & 0x40) {
                 D_00236BEC -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (pressed & 0x80) {
                 D_00236BEC += 1;
             }
             if (D_00236BEC >= count) {
@@ -96,11 +100,11 @@ void func_0018BDA8(void) {
             break;
         case 1:
             D_00236BE8 = 0x11;
-            if (gFieldPad->pressed & 0x40) {
+            if (pressed & 0x40) {
                 changed = 1;
                 D_00236BE4[0] -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (pressed & 0x80) {
                 changed = 1;
                 D_00236BE4[0] += 0.1f;
             }
@@ -110,14 +114,15 @@ void func_0018BDA8(void) {
     if (changed) {
         for (i = 0; (character = func_001D5200(i)) != NULL; i++) {
             if (character->flags & 0x10) {
-                model = character->model;
-                model->scale[0] = D_00236BE4[0];
-                model->flags &= ~4;
-                model->scale[1] = D_00236BE4[0];
-                model->scale[2] = D_00236BE4[0];
+                Model *body = character->model;
+
+                body->scale[0] = D_00236BE4[0];
+                body->flags &= ~4;
+                body->scale[1] = D_00236BE4[0];
+                body->scale[2] = D_00236BE4[0];
                 if (character->parts != NULL) {
-                    for (j = 0; j < 3; j++) {
-                        model = *(Model **)(character->parts + 0x2C + j * 0x10);
+                    for (k = 0; k < 3; k++) {
+                        model = *(Model **)(character->parts + 0x2C + k * 0x10);
                         if (model != NULL) {
                             model->scale[0] = D_00236BE4[0];
                             model->flags &= ~4;
