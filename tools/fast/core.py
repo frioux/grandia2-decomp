@@ -102,9 +102,14 @@ class Binary:
         found = {}
         for obj in (ROOT / "build/src" / self.name).rglob("*.o"):
             try:
-                for name, size in object_functions(obj.read_bytes()):
-                    if self.address_of(name) is not None:
-                        found[name] = (self.address_of(name), size)
+                for name, size, offset in object_functions(obj.read_bytes()):
+                    # a function renamed in its C file has no symbol entry: the
+                    # file is named after the address it starts at
+                    address = self.address_of(name)
+                    if address is None and re.fullmatch(r"[0-9A-F]{6}", obj.stem):
+                        address = int(obj.stem, 16) + offset
+                    if address is not None:
+                        found[name] = (address, size)
             except (struct.error, ValueError, IndexError):
                 continue            # half-written by a running make
         for path in (ROOT / "asm" / self.name).glob("*.s"):
@@ -138,7 +143,7 @@ class Binary:
 
 
 def object_functions(data):
-    """(name, size) of the functions in an ELF32 object."""
+    """(name, size, offset in .text) of the functions in an ELF32 object."""
     shoff, = struct.unpack_from("<I", data, 32)
     shentsize, shnum = struct.unpack_from("<HH", data, 46)
     headers = [struct.unpack_from("<10I", data, shoff + i * shentsize) for i in range(shnum)]
@@ -147,9 +152,9 @@ def object_functions(data):
             continue
         strtab = headers[h[6]][4]
         for o in range(h[4], h[4] + h[5], 16):
-            name, _, size, info, _, shndx = struct.unpack_from("<IIIBBH", data, o)
+            name, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", data, o)
             if info & 0xF == 2 and shndx and size:
-                yield data[strtab + name:data.index(b"\0", strtab + name)].decode(), size
+                yield data[strtab + name:data.index(b"\0", strtab + name)].decode(), size, value
 
 
 # --- the engine ----------------------------------------------------------------
@@ -163,14 +168,16 @@ class Result:
 class Engine:
     """One g2score process with `workers` compile threads."""
 
-    def __init__(self, binary, workers=None, tmp=None):
+    def __init__(self, binary, workers=None, tmp=None, keep=None):
+        """`keep`: a directory to leave each job's object in, as <job id>.o."""
         build_engine()
         self.binary = binary
         self.workers = workers or default_jobs()
         self.work = tempfile.mkdtemp(prefix="g2fast-", dir=tmp or tmp_root())
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
-             "-c", str(CC1), "-a", str(AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+             "-c", str(CC1), "-a", str(AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
+             *(["-k", str(keep)] if keep else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.lock = threading.Lock()
         self.sent = set()
         self.pending = {}       # id -> names still to come

@@ -819,9 +819,160 @@ def switch_form(unit):
             yield from ("if chain -> switch" for _ in swapped(parent, slot, node, A.Switch(value, A.Compound(cases))))
 
 
+# --- floats ----------------------------------------------------------------------
+# Most of what resists has floats: which register gets which operand follows the
+# order of the loads, and one double creeping in changes everything.
+
+FLOAT = A.TypeDecl(None, [], None, A.IdentifierType(["f32"]))
+
+
+def float_type(t):
+    while isinstance(t, (A.PtrDecl, A.ArrayDecl)):
+        t = t.type
+    return isinstance(t, A.TypeDecl) and isinstance(t.type, A.IdentifierType) and t.type.names[0] == "f32"
+
+
+def float_loads(unit, node, parent=None, slot=None):
+    """(node, parent, slot) of the f32 reads of memory under `node`, in source
+    order, leaving out what is stored to."""
+    globals_ = {d.name for d in externs(unit) if isinstance(d.type, A.TypeDecl) and float_type(d.type)}
+    stored = {id(n.lvalue) for n, _, _ in walk(node) if isinstance(n, A.Assignment) and n.op == "="}
+    for n, p, s in walk(node, parent, slot):
+        if id(n) in stored:
+            continue
+        if isinstance(n, A.UnaryOp) and n.op == "*" and isinstance(n.expr, A.Cast) \
+                and isinstance(n.expr.to_type.type, A.PtrDecl) and float_type(n.expr.to_type.type) \
+                or isinstance(n, A.ID) and n.name in globals_ and s != "name":
+            yield n, p, s
+
+
+def load_orders(count):
+    """Orders to try the loads in: all of a few, the likely ones of many."""
+    if count <= 4:
+        return list(itertools.permutations(range(count)))
+    every = list(range(count))
+    return [tuple(x) for x in (every, every[::-1], every[0::2] + every[1::2], every[1::2] + every[0::2])]
+
+
+def load_temps(unit):
+    """float operands read into temporaries, in a chosen order"""
+    func = unit.func
+    for owner, attr in list(blocks(func)):
+        items = getattr(owner, attr)
+        for first in range(len(items)):
+            for length in (1, 2, 3):
+                run = items[first:first + length]
+                if len(run) < length or not all(isinstance(x, (A.Assignment, A.FuncCall, A.Return)) for x in run):
+                    break
+                found = {}
+                for i, statement in enumerate(run):
+                    for n, p, s in float_loads(unit, statement, items, f"{attr}[{first + i}]"):
+                        found.setdefault(unit.generator.visit(n), []).append((n, p, s))
+                if not (1 if length == 1 else 2) <= len(found) <= 6:
+                    continue
+                loads = list(found.values())
+                for order in load_orders(len(loads)):
+                    names = [f"temp_f_{k}" for k in range(len(order))]
+                    reads = [A.Assignment("=", A.ID(name), loads[k][0][0]) for name, k in zip(names, order)]
+                    for name, k in zip(names, order):
+                        for _, p, s in loads[k]:
+                            if p is not items:
+                                put(p, s, A.ID(name))
+                    setattr(owner, attr, items[:first] + reads + items[first:])
+                    body = func.body.block_items
+                    holder = getattr(func.body, "block_items")
+                    count = len(locals_of(func))
+                    decls = [declare(n, A.TypeDecl(n, [], None, A.IdentifierType(["f32"]))) for n in names]
+                    func.body.block_items = holder[:count] + decls + holder[count:]
+                    yield f"load {len(order)} floats first, statements {first + 1}+{length}, order {order}"
+                    func.body.block_items = body
+                    setattr(owner, attr, items)
+                    for load in loads:
+                        for n, p, s in load:
+                            if p is not items:
+                                put(p, s, n)
+
+
+def float_constants(unit):
+    """1.0f against 1.0: a double constant makes the arithmetic double"""
+    found = [n for n, _, _ in walk(unit.func.body) if isinstance(n, A.Constant) and n.type in ("float", "double")]
+    for group in ([found] if len(found) > 1 else []) + [[n] for n in found]:
+        old = [n.value for n in group]
+        for n in group:
+            n.value = n.value.rstrip("fF") if n.value[-1] in "fF" else n.value + "f"
+        yield f"float constants {old[0]}" + ("" if len(group) == 1 else " and the rest") + ": f suffix flipped"
+        for n, value in zip(group, old):
+            n.value = value
+
+
+def float_casts(unit):
+    """(f32) casts m2c adds, and the double a value may really be"""
+    for node, parent, slot in list(walk(unit.func.body)):
+        if isinstance(node, A.Cast) and isinstance(node.to_type.type, A.TypeDecl) and float_type(node.to_type.type):
+            yield from ("drop (f32) cast" for _ in swapped(parent, slot, node, node.expr))
+    for d in locals_of(unit.func) + params_of(unit.func):
+        kind = d.type.type if isinstance(d.type, A.TypeDecl) else None
+        if isinstance(kind, A.IdentifierType) and kind.names in (["f32"], ["s32"]):
+            old = kind.names
+            kind.names = ["s32"] if old == ["f32"] else ["f32"]
+            yield f"{d.name}: {old[0]} -> {kind.names[0]}"
+            kind.names = old
+
+
+# --- repairing constants from the difference ------------------------------------
+
+def wrong_constants(ours, theirs):
+    """{number in our code: the disc's in its place}, from the instructions that
+    differ only in an offset, immediate or shift amount."""
+    def key(w):
+        if w >> 26:                                 # opcode and registers
+            return w >> 16
+        return w & 0xFFFFF83F if w & 0x3F in (0, 2, 3, 0x38, 0x3A, 0x3B, 0x3C, 0x3E, 0x3F) else w
+
+    found = []
+    matcher = difflib.SequenceMatcher(a=[key(w) for w in ours], b=[key(w) for w in theirs], autojunk=False)
+    for i, j, n in matcher.get_matching_blocks():
+        for a, b in zip(ours[i:i + n], theirs[j:j + n]):
+            if a == b or a >> 26 in (1, 2, 3, 4, 5, 6, 7, 0x14, 0x15):
+                continue                            # branches and jumps keep theirs
+            if not a >> 26:
+                x, y = (a >> 6) & 31, (b >> 6) & 31
+            else:
+                x, y = ((w & 0xFFFF) - 0x10000 if w & 0x8000 else w & 0xFFFF for w in (a, b))
+            if (x, y) not in found:
+                found.append((x, y))
+    return found
+
+
+def repair_constants(unit, wrong):
+    """a number that the difference says is another one"""
+    constants = [n for n, _, _ in walk(unit.func.body) if isinstance(n, A.Constant) and n.type == "int"]
+    for x, y in wrong[:12]:
+        # as written, negated after a minus sign, or counted in elements
+        for scale in (1, -1, 2, 4):
+            if x % scale or y % scale:
+                continue
+            sites = [n for n in constants if constant_value(n) == x // scale]
+            for group in ([sites] if len(sites) > 1 else []) + [[n] for n in sites[:8]]:
+                old = [n.value for n in group]
+                for n in group:
+                    n.value = hex(y // scale)
+                yield f"constant {x // scale} -> {y // scale}" + ("" if len(group) == 1 else " everywhere")
+                for n, value in zip(group, old):
+                    n.value = value
+
+
+def constant_value(node):
+    try:
+        return int(node.value.rstrip("uUlL"), 0)
+    except ValueError:
+        return None
+
+
 LEVERS = [tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
-          global_array, switch_form, volatile, call_arguments, statement_move]
+          global_array, switch_form, volatile, call_arguments, statement_move,
+          float_constants, float_casts, load_temps]
 
 
 _reported = set()
@@ -844,16 +995,18 @@ def variants(unit, g):
 class Search:
     """Beam search over single levers."""
 
-    def __init__(self, engine, name, texts, g=None, rounds=3, keep=4, limit=4000):
-        self.engine, self.name, self.limit = engine, name, limit
+    def __init__(self, engine, name, texts, g=None, rounds=3, keep=4, limit=4000, climb=12):
+        self.engine, self.name, self.limit, self.climb = engine, name, limit, climb
         self.g = core.gp_limit(texts[0]) if g is None else g
         self.rounds, self.keep = rounds, keep
         self.tried = 0
         self.best = None        # (score, chain, source, g)
         self.seen = set()
+        self.wrong = {}         # (source, g) -> numbers to repair
         start = []
         for text in texts:
             result = engine.evaluate(text, [name], self.g)[name]
+            self.wrong[text, self.g] = wrong_constants(result.ours, result.theirs) if result.ours else []
             start.append((result.score, (), text, self.g))
         start.sort(key=lambda c: c[0])
         self.base = start[0][0]
@@ -867,7 +1020,9 @@ class Search:
                 unit = Unit(text, self.name)
             except Exception:       # noqa: B902 - pycparser can't read every draft
                 continue
-            for lever, description, new, new_g in variants(unit, g):
+            repairs = (("repair_constants", d, unit.render(), g)
+                       for d in repair_constants(unit, self.wrong.get((text, g), [])))
+            for lever, description, new, new_g in itertools.chain(repairs, variants(unit, g)):
                 if (new, new_g) in self.seen:
                     continue
                 self.seen.add((new, new_g))
@@ -878,9 +1033,16 @@ class Search:
 
     def run(self):
         beam = self.start
-        for _ in range(self.rounds):
+        for done in itertools.count():
+            if done >= self.rounds:
+                # a big function is wrong in several places at once: past the
+                # beam's depth, keep climbing while each step still gains
+                if not climbing or done >= self.climb:
+                    break
+                beam = [self.best]
             if not beam or self.best[0] == 0:
                 break
+            climbing = False
             found = []
             digests = {}
             # generated first, then compiled: the engine runs them side by side
@@ -890,6 +1052,8 @@ class Search:
                     continue
                 key = tuple(result.ours)
                 entry = (result.score, chain, text, g)
+                if result.score < beam[-1][0]:      # it may be taken further
+                    self.wrong[text, g] = wrong_constants(result.ours, result.theirs)
                 # one representative of each piece of code, the shortest chain
                 if key not in digests or (len(chain), chain) < (len(digests[key][1]), digests[key][1]):
                     digests[key] = entry
@@ -898,6 +1062,7 @@ class Search:
                 break
             if found[0][0] < self.best[0]:
                 self.best = found[0]
+                climbing = True
             beam = found[:self.keep]
         return self.best
 

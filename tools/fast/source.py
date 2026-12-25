@@ -21,7 +21,10 @@ def clean(text):
     global _PRELUDE
     if _PRELUDE is None:
         _PRELUDE = {line.strip() for line in preprocess('#include "common.h"\n').splitlines() if line.strip()}
-    body = [line for line in text.splitlines() if line.strip() not in _PRELUDE]
+    # (pycparser drops the attribute that makes s128 what it is, so its line is
+    # known by name)
+    body = [line for line in text.splitlines()
+            if line.strip() not in _PRELUDE and not re.fullmatch(r"\s*typedef [\w ]+ s128;", line)]
     if any(line.strip() == "{" for line in body):
         body = tidy(body)
     out = re.sub(r"\n{3,}", "\n\n", "\n".join(body)).strip("\n")

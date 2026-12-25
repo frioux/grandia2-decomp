@@ -2,7 +2,7 @@
 """Match what can be matched without a person: every function still in assembly.
 
     sweep.py <binary> [--minutes N] [-j N] [--max-instructions N] [--skip FROM:TO]...
-             [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
+             [--only FILE] [--game] [--nosched] [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
              [--retry] [--redo]
 
 For each function up to the size limit: m2c's draft and its variants are
@@ -15,7 +15,10 @@ what is recorded. --retry runs the levers or permuter again on the unmatched
 (after the tools improve), --redo forgets everything, --no-levers runs only the
 permuter on recorded near misses. Add the wins with tools/fast/add_wins.py.
 
--j defaults to half the cores.
+-j defaults to half the cores. --game leaves out the ranges of
+config/libraries.txt, --skip a range of addresses (hex, TO exclusive).
+--only takes a file of function names and tries just those. --nosched tries the drafts as built without the first scheduling pass
+(`#pragma nosched`; with --redo or --retry to revisit what is recorded).
 """
 
 import argparse
@@ -41,6 +44,17 @@ OUT = core.ROOT / "build/sweep"
 RESULTS = OUT / "results.tsv"
 FIELDS = ["binary", "func", "bytes", "draft", "levers", "permute", "stage", "seconds", "how"]
 LEVER_MAX_SCORE = 1500
+
+
+def skipped(binary, ranges, game):
+    """(from, to) address ranges to leave alone."""
+    out = [tuple(int(x, 16) for x in r.split(":")) for r in ranges]
+    if game:
+        for line in (core.ROOT / "config/libraries.txt").read_text().splitlines():
+            words = line.split("#")[0].split()
+            if words and words[0] == binary:
+                out.append((int(words[1], 16), int(words[2], 16)))
+    return out
 
 
 def done(binary):
@@ -69,7 +83,10 @@ def keep_near(binary, func, text, g):
 def win(binary, func, text, g):
     path = OUT / f"wins/{binary}/{func}.c"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(csource.with_marker(csource.clean(csource.preprocess(text)), g))
+    text = csource.clean(csource.preprocess(text))
+    # the permuter's inline helpers would otherwise be emitted on their own too
+    text = re.sub(r"^inline ", "static inline ", text, flags=re.M)
+    path.write_text(csource.with_marker(text, g))
 
 
 def drafts_of(binary, limit, jobs):
@@ -106,7 +123,9 @@ def lever_job(job):
     if start > deadline:
         return func, None
     try:
-        search = levers.Search(_engine, func, texts, rounds=3, keep=3, limit=2500)
+        # big functions have more places to try
+        limit = max(2500, 8 * len(_engine.binary.target(func)[1]) * 4)
+        search = levers.Search(_engine, func, texts, rounds=3, keep=3, limit=limit)
         score, chain, text, g = search.run()
     except Exception as e:     # noqa: B902 - one function must not stop the sweep
         return func, {"score": core.FAILED, "chain": (("error", repr(e)[:80]),), "text": texts[0], "g": 0,
@@ -126,12 +145,15 @@ def main():
     ap.add_argument("binary", choices=list(core.BY_NAME))
     ap.add_argument("--minutes", type=float, default=30)
     ap.add_argument("-j", type=int)
-    ap.add_argument("--max-instructions", type=int, default=150)
+    ap.add_argument("--max-instructions", type=int, default=400)
     ap.add_argument("--permute-max-score", type=int, default=700)
     ap.add_argument("--no-permute", action="store_true")
     ap.add_argument("--no-levers", action="store_true")
     ap.add_argument("--budget", type=float, default=1.0, help="multiply the permuter's time per function")
     ap.add_argument("--skip", action="append", default=[], help="not addresses FROM:TO, in hex")
+    ap.add_argument("--only", help="a file of function names to try")
+    ap.add_argument("--game", action="store_true")
+    ap.add_argument("--nosched", action="store_true")
     ap.add_argument("--retry", action="store_true")
     ap.add_argument("--redo", action="store_true")
     args = ap.parse_args()
@@ -146,8 +168,11 @@ def main():
     jobs = args.j or core.default_jobs()
     binary = core.Binary(args.binary)
     drafts = drafts_of(args.binary, args.max_instructions, jobs)
+    if args.nosched:
+        for d in drafts.values():
+            d["texts"] = ["#pragma nosched\n" + text for text in d["texts"]]
     old = {} if args.redo else done(args.binary)
-    skip = [tuple(int(x, 16) for x in s.split(":")) for s in args.skip]
+    skip = skipped(args.binary, args.skip, args.game)
     finished = ("match", "levers", "permute")
     if not args.retry:
         finished += ("tried", "stuck")
@@ -155,6 +180,9 @@ def main():
             if d["size"] <= 4 * args.max_instructions and d["address"] - binary.info.vram >= 0x40
             and not any(lo <= d["address"] < hi for lo, hi in skip)
             and (args.no_levers or old.get(f, {}).get("stage") not in finished)}
+    if args.only:
+        only = set(Path(args.only).read_text().split())
+        todo = {f: d for f, d in todo.items() if f in only}
     for func, d in todo.items():
         binary.targets[func] = (d["address"], d["size"])
     print(f"{len(todo)} functions with a draft to try ({len(old)} already recorded)", flush=True)

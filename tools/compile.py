@@ -94,8 +94,19 @@ def hazard_nops(assembly):
                   r"\1\t.set\tnoreorder\n\2\tnop\n\t.set\treorder\n", assembly)
 
 
-def compile_c(source, out, skew=None, binary=None, flags=()):
-    """`binary` and `skew` default to what the source's path and the config say."""
+def fixups(assembly):
+    """What is done to the compiler's assembly before it is assembled (except
+    the jump tables). tools/fast/g2score.c does the same in C."""
+    assembly = hazard_nops(assembly)
+    # the original assembler leaves a branch after a double loaded from memory
+    # with an empty delay slot; this one moves the load into it
+    return re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, assembly)
+
+
+def compile_c(source, out, skew=None, binary=None, flags=(), objcopy=True):
+    """`binary` and `skew` default to what the source's path and the config say.
+    Without `objcopy` the object is left as ee-as wrote it (same sections; for
+    machines without the MIPS binutils)."""
     source = Path(source).resolve()
     code = source.read_text()
     marker = re.search(r"^/\* G: (\d+) \*/$", code, re.M)
@@ -110,13 +121,12 @@ def compile_c(source, out, skew=None, binary=None, flags=()):
     flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else [])]
     subprocess.run([CC, "-O2", *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    code = hazard_nops(asm.read_text(errors="surrogateescape"))
-    # the original assembler leaves a branch after a double loaded from memory
-    # with an empty delay slot; this one moves the load into it
-    code = re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, code)
+    code = fixups(asm.read_text(errors="surrogateescape"))
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
+    if not objcopy:
+        return
     # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.
     # Functions are only 8-aligned, so a file can start on such an address,
     # and so can its .rodata.
