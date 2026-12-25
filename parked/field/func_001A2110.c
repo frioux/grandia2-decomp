@@ -1,0 +1,105 @@
+/* PARKED at score 1435: the disc walks the picture header with an unfolded
+ * pointer (four additions) where this compiles to fixed offsets. */
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0xC];
+} Sprite;
+
+typedef struct {
+    u8 pad0[0x2C];
+} Texture;
+
+typedef struct {
+    Sprite *entries;
+    s32 count;
+} Menu;
+
+extern u8 *D_0023A358;
+extern Menu D_002397C0;
+extern Menu D_002397D0;
+extern Sprite D_00239900[];
+extern Sprite D_00239A50[];
+
+void *FieldHeapAlloc(s32 size);
+void FieldHeapFree(void *p);
+s32 func_00207A38(s32 partition, s32 file);
+void func_00207AB0(s32 read, s32 sectors, void *buffer);
+s32 func_00207AF8(s32 read);
+void func_001A2048(Menu *menu);
+
+#define FileSectors(f) ((*(s32 (**)(s32))0x100018)(f))
+#define FileClose(f) ((*(void (**)(s32))0x100004)(f))
+#define TextureLoad(t, pixels, format, w, h) ((*(void (**)(Texture *, void *, s32, s32, s32))0x100A18)(t, pixels, format, w, h))
+#define SpriteSet(s, t, id, scale) ((*(void (**)(Sprite *, Texture *, s32, s32))0x100A20)(s, t, id, scale))
+
+void func_001A2110(void) {
+    void *buffer[8];
+    Texture texture[8];
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        s32 file = func_00207A38(0xA1, i + 2);
+        s32 sectors = FileSectors(file);
+
+        buffer[i] = FieldHeapAlloc(sectors << 11);
+        func_00207AB0(file, sectors, buffer[i]);
+        while (func_00207AF8(file) != 3) {
+        }
+        FileClose(file);
+        {
+            u8 *p = (u8 *) buffer[i] + 0x18;
+            s32 format;
+            s16 width;
+            s16 height;
+
+            format = *(s32 *) p;
+            p += 4;
+            width = *(s16 *) p;
+            p += 2;
+            height = *(s16 *) p;
+            p += 2;
+            TextureLoad(&texture[i], p, format | 0x8000, width, height);
+        }
+        SpriteSet(&D_00239900[i], &texture[i], 0x88000000 + i, 0x40800000);
+    }
+    D_002397C0.entries = D_00239900;
+    D_002397C0.count = 4;
+    func_001A2048(&D_002397C0);
+    for (i = 0; i < 4; i++) {
+        FieldHeapFree(buffer[i]);
+    }
+    if ((D_0023A358[0x53E] & 0xF) != 2) {
+        for (i = 0; i < 5; i++) {
+            s32 file = func_00207A38(0xA1, i + 6);
+            s32 sectors = FileSectors(file);
+
+            buffer[i] = FieldHeapAlloc(sectors << 11);
+            func_00207AB0(file, sectors, buffer[i]);
+            while (func_00207AF8(file) != 3) {
+            }
+            FileClose(file);
+            {
+                u8 *p = (u8 *) buffer[i] + 0x18;
+                s32 format;
+                s16 width;
+                s16 height;
+
+                format = *(s32 *) p;
+                p += 4;
+                width = *(s16 *) p;
+                p += 2;
+                height = *(s16 *) p;
+                p += 2;
+                TextureLoad(&texture[i], p, format | 0x8000, width, height);
+            }
+            SpriteSet(&D_00239A50[i], &texture[i], 0x89000000 + i, 0x40800000);
+        }
+        D_002397D0.entries = D_00239A50;
+        D_002397D0.count = 5;
+        func_001A2048(&D_002397D0);
+        for (i = 0; i < 5; i++) {
+            FieldHeapFree(buffer[i]);
+        }
+    }
+}
