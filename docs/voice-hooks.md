@@ -56,10 +56,11 @@ A clip can be keyed by **(map number, message id, page number)**.
 - The map number is `gFieldMap` 0x239828, the map in play. While a map is
   loading, `gFieldMapRequest` 0x239494 holds the new number and `gFieldMap`
   still the old one. The number is written as four hex digits to name the map's
-  `.AFS` archive. (read, from the loaders around 0x1FD150 to 0x1FF450, which
-  are not in C)
+  `.AFS` archive. The load sequence, and where to hook it, is in
+  `docs/map-loading.md` (matched).
 - The map's messages are bound by `MsgSetMapData(block)` 0x191048 (matched),
-  which the loader calls with a block of the map file (read).
+  which `FieldMapSetup` calls with a section of the map's data block
+  (matched).
 - 0x2394FC to 0x239508 are pointers to file buffers, not map numbers (read).
 
 Messages built while the game runs have no fixed text: ids 0xC000 (a number,
