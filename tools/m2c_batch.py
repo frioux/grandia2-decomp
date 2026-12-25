@@ -54,7 +54,10 @@ def draft(name, body, blocks):
     code = re.sub(r"[ \t]*//.*$", "", code, flags=re.M)
     # an unknown return type is a function nothing uses the value of
     code = re.sub(r"^M2C_UNK (?=\w+\()", "void ", code, flags=re.M)
+    code = re.sub(r"\bM2C_UNK(8|16|32|64)\b", r"s\1", code)
     code = rewrite_fields(code.replace("M2C_UNK", "s32")).replace("NULL", "0")
+    # a call through a pointer whose type m2c couldn't tell
+    code = re.sub(r"\*\((?:void|s32) \*\)(0x10[0-9A-F]{4})\(", r"(*(s32 (**)())\1)(", code)
     # a call through a pointer at a fixed address needs parentheses
     code = re.sub(r"\*\(([\w \*]+\(\*\*\)\([^()]*\))\)(0x[0-9A-F]+)\(", r"(*(\1)\2)(", code)
     start = re.search(rf"^[\w \*]*\b{name}\([^;]*\{{", code, re.M)
@@ -63,7 +66,14 @@ def draft(name, body, blocks):
     declarations = [d.strip() for d in code[:start.start()].split("\n") if d.strip()]
     declarations = [d if d.startswith("extern") else "extern " + d for d in declarations]
     declarations = [d for d in declarations if not re.search(rf"\b{name}\(", d)]
-    return declarations, code[start.start():].strip() + "\n"
+    definition = code[start.start():].strip() + "\n"
+    # m2c calls the stack frame sp: it is the locals, below the saved registers
+    if re.search(r"(?<![\w.>])sp\b(?!\w)", definition):
+        saved = [int(m.group(1), 16) for line in body if (m := re.search(r"\bsd\s+\$\w+, (0x\w+)\(\$sp\)", line))]
+        if not saved or not min(saved):
+            return None
+        definition = definition.replace("{\n", f"{{\n    u8 sp[{min(saved)}];\n", 1)
+    return declarations, definition
 
 
 def unscaled(definition):
@@ -90,6 +100,19 @@ def variants_of(declarations, definition):
     if pointers != declarations:
         found += [(pointers, f) for _, f in found[:]]
     found += [(d, unscaled(f)) for d, f in found if unscaled(f) != f]
+    # the sources seem to lack prototypes: functions return int whether or not
+    # the value is used, and take what they are given
+    def as_int(declarations, definition):
+        return ([re.sub(r"^extern void (?=\w+\()", "extern s32 ", d) for d in declarations],
+                definition.replace("(*(void (**)", "(*(s32 (**)"))
+
+    def unprototyped(declarations, definition):
+        return ([re.sub(r"^(extern [\w \*]+?\b\w+)\([^()]*\);$", r"\1();", d) for d in declarations], definition)
+
+    for change in (as_int, unprototyped):
+        for d, f in found[:]:
+            if (new := change(d, f)) not in found:
+                found.append(new)
     return found
 
 
