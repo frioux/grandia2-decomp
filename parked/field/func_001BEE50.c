@@ -34,6 +34,14 @@ extern void *D_00236E38;
 extern s32 D_0023A3D4;
 extern MenuWindow D_002378C8[];
 
+static inline void ClearWindows(void) {
+    MenuWindow *window = D_002378C8;
+    s32 i;
+
+    for (i = 0; i < 4; i++, window++) {
+        window->unk0 = 0;
+    }
+}
 /* loads the menu's data file, one step a call; returns 1 when it is all there */
 s32 func_001BEE50(void) {
     switch (D_00238260) {
@@ -59,9 +67,9 @@ s32 func_001BEE50(void) {
         func_00233048(D_00236E38, sectors, D_0023A3D4);
         {
             ChunkList *list = D_00246AC8;
-            s32 count = list->count;
 
-            if (count > 0) {
+            if (list->count > 0) {
+                s32 count = list->count;
                 u32 *entry = (u32 *)list + 2;
                 u8 *found = D_00238264;
 
@@ -78,14 +86,9 @@ s32 func_001BEE50(void) {
         break;
     }
     case 3: {
-        s32 i;
-        MenuWindow *window;
-
         func_001BD3C8(1);
         func_001BD3F0(4, 0x10, 1);
-                for (i = 0, window = D_002378C8; i < 4; i++, window++) {
-            window->unk0 = 0;
-        }
+        ClearWindows();
         D_00238260++;
         break;
     }

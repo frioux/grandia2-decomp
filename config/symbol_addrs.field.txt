@@ -116,6 +116,7 @@ dpadd = 0x00234E58;
 dpmul = 0x00234F18;
 dpdiv = 0x002351C0;
 dptoli = 0x00235548; // libgcc soft double, by the angle conversion (x * 65536.0 / 360.0 to s32)
+dptoul = 0x002355E0; // libgcc soft double, by the conversions of `alpha *= 1.0` back to a byte
 dpcmp = 0x00235440;
 dptofp = 0x002356E8;
 MsgSetMapData = 0x00191048; // sets the message index and data pointers from the map file, then resets messages
