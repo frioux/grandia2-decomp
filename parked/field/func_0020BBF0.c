@@ -12,14 +12,17 @@ void func_0020BBF0(s32 keep) {
     s32 sectors;
     s32 size;
     s32 buffer;
+    void (*close)(s32);
 
     file = func_00207A38(0x82, 1);
     sectors = (*(s32 (**)(s32)) 0x100018)(file);
 
     if (keep != 0) {
         size = sectors << 11;
-        buffer = D_00248724;
-        D_00248728 = size;
+        do {
+            buffer = D_00248724;
+            D_00248728 = size;
+        } while (0);
     } else {
         size = sectors << 11;
         buffer = (*(s32 (**)(s32)) 0x1017A8)(size);

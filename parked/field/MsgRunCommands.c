@@ -216,13 +216,13 @@ extern MsgMarks D_00236DB8;
 extern MsgShopArgs D_00237168;
 extern s32 D_00237388;
 extern MsgPicture D_002381D0[8];
-extern u8 D_002397E9;
-extern u8 D_002397EA;
+extern u8 gFieldMenuOpen;
+extern u8 gFieldShopOpen;
 extern u16 D_002397EC;
-extern u8 D_00239805;
+extern u8 gFieldExit;
 extern s32 D_00239830;
 extern FieldPad *D_00239834;
-extern u8 D_00239ECD;
+extern u8 gFieldNextProgram;
 
 typedef struct  {
     u8 unk0[4];
@@ -302,7 +302,7 @@ s8 *func_001F2B88(s32 id);
 void func_001F3110(s16 id);
 void func_001F7A48(s32 a, s32 b);
 void func_001F7AB0(s32 a, f32 b);
-s32 func_001FB0E8(s32 arg);
+s32 FieldBattleStart(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
 void func_00213CA8(s32 arg);
@@ -430,7 +430,7 @@ void MsgRunCommands(void) {
                     MsgClose();
                     return;
                 case 2:
-                    D_002397EA = 1;
+                    gFieldShopOpen = 1;
                     D_00239830 = -1;
                     D_00236E24 += 4;
                     func_001A3E50(1);
@@ -450,16 +450,16 @@ void MsgRunCommands(void) {
                     b[1] = *(D_00236E24++);
                     b[2] = *(D_00236E24++);
                     ScriptVarWrite(0, 0x120, b[1]);
-                    func_001FB0E8(func_001D5238(b[2]));
+                    FieldBattleStart(func_001D5238(b[2]));
                     D_00236E24 += 2;
                     return;
                 case 6:
-                    D_00239805 = 1;
-                    D_00239ECD = 5;
+                    gFieldExit = 1;
+                    gFieldNextProgram = 5;
                     return;
                 case 7:
-                    D_00239805 = 1;
-                    D_00239ECD = 2;
+                    gFieldExit = 1;
+                    gFieldNextProgram = 2;
                     return;
             }
                 break;
@@ -791,8 +791,8 @@ void MsgRunCommands(void) {
                 case 0x01:
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                     D_002397EC = w[0];
-                    if (D_002397E9 == 0) {
-                    D_002397E9 = 1;
+                    if (gFieldMenuOpen == 0) {
+                    gFieldMenuOpen = 1;
                     func_001A3E50(1);
                 }
                     for (i = 0; i < 8; i++) {
@@ -828,7 +828,7 @@ void MsgRunCommands(void) {
                 }
                 case 0x03:
                     func_001A3E50(1);
-                    D_002397E9 = 3;
+                    gFieldMenuOpen = 3;
                     D_00239834->held = 0;
                     D_00239834->pressed = 0;
                     func_00192308(0x8DE, 0);

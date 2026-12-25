@@ -19,7 +19,7 @@ extern void func_001C55C8(s32 arg0);
 extern void func_001C5630(void);
 extern void func_001B8AF0(void);
 extern volatile s32 D_002378C0;
-extern u8 D_002397EA;
+extern u8 gFieldShopOpen;
 extern s32 D_00239830;
 
 /* one frame of the shop: the steps of opening it, then the screen it is on */
@@ -32,23 +32,23 @@ s32 func_001C27C8(void) {
     ((void (**)(s32, s32))0x100588)[0](1, 6);
     D_002378C0++;
     func_00222518(&a, &b);
-    if (D_002397EA != 1) {
+    if (gFieldShopOpen != 1) {
         func_001F7510();
         func_00221FF0();
     }
     func_00222518(&a, &b);
-    if (D_002397EA == 1) {
+    if (gFieldShopOpen == 1) {
         if (b == 1.0f && func_001C13A8() == 1) {
             func_001A3E50(0);
-            D_002397EA = 2;
+            gFieldShopOpen = 2;
         }
         return 0;
     }
-    if (D_002397EA == 3 && b == 1.0f) {
+    if (gFieldShopOpen == 3 && b == 1.0f) {
         func_001C1738();
         return 1;
     }
-    if (D_002397EA == 2) {
+    if (gFieldShopOpen == 2) {
         if (D_00239830 != -1) {
             func_001C72D0(0);
         }

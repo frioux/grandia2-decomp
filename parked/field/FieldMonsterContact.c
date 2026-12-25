@@ -50,8 +50,8 @@ extern s32 func_00192360(s32);
 extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
 extern Monster *func_001D51C8(s32);
-extern s32 func_001F5B10(Model *);
-extern void func_001FB0E8(Monster *);
+extern s32 FieldModelTouchesParty(Model *);
+extern void FieldBattleStart(Monster *);
 extern s32 func_002074E8(void);
 extern s32 func_002075C0(s32, s32, s32);
 extern void func_00207618(s32, s32, s32);
@@ -61,7 +61,7 @@ extern s32 D_00239364;
 
 /* starts a battle when the party touches a monster; flag byte 0x1A takes the
    side that is surprised */
-void func_001F5CB0(void) {
+void FieldMonsterContact(void) {
     s32 count;
     s32 i;
     s32 j;
@@ -88,7 +88,7 @@ void func_001F5CB0(void) {
         if (monster != 0 && (monster->flags & 0x10) && (monster->flags & 0x1000) && (monster->flags & 2) &&
             (monster->group->flags & 1)) {
 //}
-            s32 touch = func_001F5B10(monster->model);
+            s32 touch = FieldModelTouchesParty(monster->model);
 
             if (monster->model->flags & 8) {
                 continue;
@@ -111,7 +111,7 @@ void func_001F5CB0(void) {
                 }
                 D_00239360 = 1;
                 D_00239364 = 0;
-                func_001FB0E8(monster);
+                FieldBattleStart(monster);
                 return;
             }
             for (j = 1; j < 4; j++) {
@@ -126,7 +126,7 @@ void func_001F5CB0(void) {
                     if (model->flags & 8) {
                         continue;
                     }
-                    touch = func_001F5B10(model);
+                    touch = FieldModelTouchesParty(model);
                     if (touch & 1) {
                         if (monster->state == 0) {
                             func_00207618(0x1A, 0x30, 0x10);
@@ -135,7 +135,7 @@ void func_001F5CB0(void) {
                         }
                         D_00239360 = 1;
                         D_00239364 = 0;
-                        func_001FB0E8(monster);
+                        FieldBattleStart(monster);
                         break;
                     }
                 }

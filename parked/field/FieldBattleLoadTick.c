@@ -4,7 +4,7 @@
 #include "field_heap.h"
 
 extern s32 D_0023944C; /* the load's step */
-extern u8 *D_00239444;
+extern u8 *gBattleParams;
 extern s32 D_0023A238;
 extern s32 D_002471D8;
 extern s32 D_002471DC;
@@ -18,7 +18,7 @@ extern void FieldReadFree(s32 id);
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
 
-void func_001FB228(void) {
+void FieldBattleLoadTick(void) {
 //{
     s32 step = D_0023944C;
 //|
@@ -45,7 +45,7 @@ void func_001FB228(void) {
             (*(void (**)(s32, s32, s32)) 0x10039C)(D_002471DC, D_002471E4, 0x108000);
         }
     } else if (step == 1) {
-        s32 file = *(s32 *) (D_00239444 + 0x1DC);
+        s32 file = *(s32 *) (gBattleParams + 0x1DC);
 
 //{
         D_002471D8 = FieldReadStart(7, file ? file : step, FieldHeapAlloc);

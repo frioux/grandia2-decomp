@@ -41,7 +41,7 @@ extern f32 D_0024720C;
 
 /* the effect between the field and a battle, one of five chosen by
    D_00239458; 1 when it has finished */
-s32 func_001FBB88(void) {
+s32 FieldBattleTransitionTick(void) {
     Vec offset;
     Vec angle;
     Camera *camera;

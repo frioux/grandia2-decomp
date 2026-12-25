@@ -35,7 +35,7 @@ typedef struct {
 
 extern Icons D_0023FFF0;
 extern u8 D_00236E8D;
-extern u8 D_002397EA;
+extern u8 gFieldShopOpen;
 extern u8 D_002397C8[];
 
 #define drawIcon (*(s32 (**)(Point *, s32, s32, f32))0x100614)
@@ -53,7 +53,7 @@ void func_001A0548(void) {
     s32 bit = 4;
     MsgBox *box = gBoxes;
 
-    if (D_002397EA != 0) {
+    if (gFieldShopOpen != 0) {
         return;
     }
     (*(s32 (**)(s32))0x100A68)(0);

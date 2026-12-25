@@ -43,7 +43,7 @@ extern char D_0023F390[];
 extern Character *func_001D5238(s32);
 extern void func_001F7758(Character *, f32 *, s32, f32);
 extern void func_001F78D0(Object *, f32 *, s32, f32);
-extern s32 func_00207568(void);
+extern s32 FieldGetState(void);
 extern Object *func_0020D248(s32);
 
 /* "CharacterMove": sends a character or an object to a typed position */
@@ -54,7 +54,7 @@ void DebugCharacterMovePage(void) {
     s32 found;
 
     DebugPrintf(0xA0002, STR_0023F5F8);
-    if (func_00207568() != 2) {
+    if (FieldGetState() != 2) {
         return;
     }
     if (D_00236C60 == 0) {

@@ -11,7 +11,7 @@ extern void func_001E0B70();
 extern void func_001E11B0();
 extern void func_001E3B18();
 extern void func_001F2BE8();
-extern void func_001F5CB0();
+extern void FieldMonsterContact();
 extern void FieldTalk();
 extern void func_001F6340();
 extern void func_001F6620();
@@ -27,11 +27,11 @@ extern void func_0022C0E8();
 extern void func_0022FB20();
 extern s32 D_00239424;
 extern u8 D_002397E8;
-extern u8 D_002397EA;
+extern u8 gFieldShopOpen;
 extern s8 D_00239840;
 extern u8 D_00239ECC;
 
-void func_001F9C38(void) {
+void FieldPlayFrame(void) {
     void *temp_v0;
     if (func_00207778() == 0) {
         D_00239ECC += 1;
@@ -55,8 +55,8 @@ void func_001F9C38(void) {
             func_0019D180();
         }
         func_00213BF8();
-        func_001F5CB0();
-        if ((D_002397EA == 0) && (D_002397E8 != 2)) {
+        FieldMonsterContact();
+        if ((gFieldShopOpen == 0) && (D_002397E8 != 2)) {
             MsgTick(2);
         }
         if (func_002074E8() != 0) {
@@ -96,11 +96,11 @@ void func_001F9DC0(void) {
     }
     if (D_002397FF == 0) {
         if (D_00239834->down & 0x200) {
-            func_001F9C38();
+            FieldPlayFrame();
             return;
         }
     } else if (D_00239834->pressed & 4) {
-        func_001F9C38();
+        FieldPlayFrame();
     }
 }
 
@@ -127,7 +127,7 @@ extern void func_001F5A88(void);
 extern void func_001F7B20(s32);
 extern void func_001F7ED8(void);
 extern s32 func_001FCDE8(void);
-extern void func_00207558(s32);
+extern void FieldSetState(s32);
 extern s32 func_002075C0(s32, s32, s32);
 extern void func_00207618(s32, s32, s32);
 extern s32 func_0020CBE0(void);
@@ -146,7 +146,7 @@ extern s32 D_00239810;
 extern s32 D_0023A3A4;
 
 /* state 1: the change to another map, a step a frame */
-s32 func_001F9E48(void) {
+s32 FieldStateMapChange(void) {
     Actor *leader;
 
     switch (D_00239428) {
@@ -250,7 +250,7 @@ s32 func_001F9E48(void) {
                 leader->flags &= ~1;
         }
         D_00239424 = 0;
-        func_00207558(2);
+        FieldSetState(2);
         func_00207618(0x1A, 7, 0);
         D_0023A3A4 = 0;
         func_001F7ED8();
@@ -265,7 +265,7 @@ extern s32 D_00239438;
 extern s32 D_0023943C;
 
 /* state 5: the change to a map numbered 0x1000 to 0x1FFF */
-s32 func_001FA178(void) {
+s32 FieldStateMapChange1000(void) {
     switch (D_00239434) {
     case 0:
         func_00192308(0x8C5, 0);
@@ -314,7 +314,7 @@ s32 func_001FA178(void) {
         if (func_001C58C0() != 0) {
             D_00239434 = 0;
             D_00239424 = 0;
-            func_00207558(6);
+            FieldSetState(6);
             func_00207618(0x1A, 7, 0);
         }
         break;

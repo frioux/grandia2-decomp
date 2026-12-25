@@ -5,7 +5,7 @@ extern void func_001F6B40(void *);
 extern void func_001F6CD0(void *);
 extern void func_001F70A0(void *);
 extern void func_001F7310(void *);
-extern u8 D_002397E9;
+extern u8 gFieldMenuOpen;
 extern void *D_002471C8;
 
 void func_001F7510(void) {
@@ -23,17 +23,17 @@ void func_001F7510(void) {
                     func_001F6B40(var_s0);
                     break;
                 case 2:
-                    if (D_002397E9 == 0) {
+                    if (gFieldMenuOpen == 0) {
                     func_001F6CD0(var_s0);
                 }
                     break;
                 case 3:
-                    if (D_002397E9 == 0) {
+                    if (gFieldMenuOpen == 0) {
                     func_001F70A0(var_s0);
                 }
                     break;
                 case 4:
-                    if (D_002397E9 == 0) {
+                    if (gFieldMenuOpen == 0) {
                     func_001F7310(var_s0);
                 }
                     break;

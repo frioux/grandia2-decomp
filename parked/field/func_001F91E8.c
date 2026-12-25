@@ -16,7 +16,7 @@ extern void func_001F8CF8(void);
 extern void func_001F8DF8(void);
 extern void func_001F9010(void);
 extern void func_001F9128(void);
-extern void func_00207558(s32);
+extern void FieldSetState(s32);
 extern void func_002339C8(s32);
 extern s32 D_00239370;
 extern s32 D_00239420;
@@ -163,7 +163,7 @@ void func_001F91E8(void) {
     (*(void (**)(s32)) 0x101980)(seed);
     (*(void (**)(s32)) 0x101980)(seed);
     func_001F9010();
-    func_00207558(0);
+    FieldSetState(0);
     func_002339C8(D_00239420);
     (*(void (**)(s32, s32, s32)) 0x100714)(0, 0, 0);
     (*(void (**)(u16)) 0x100830)((s8) D_0023980E);

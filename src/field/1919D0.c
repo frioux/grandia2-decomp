@@ -40,7 +40,7 @@ void VecSnapToAxis(f32 *in, f32 *out) {
     }
 }
 
-extern u8 D_002397E9;
+extern u8 gFieldMenuOpen;
 extern u16 D_00236E0C; /* frames until the noted message is closed */
 extern u16 D_00236E0E; /* that message's id */
 
@@ -60,7 +60,7 @@ void MsgTick(void) {
     if (func_002220D8() != 0) {
         (*(s32 (**)(void))0x10066C)();
     }
-    if (D_002397E9 == 1 || D_002397E9 == 3) {
+    if (gFieldMenuOpen == 1 || gFieldMenuOpen == 3) {
         goto skip;
     }
     if ((gMsg.id & 0xF000) != 0x1000 && (gMsg.id & 0xF000) != 0xF000) {

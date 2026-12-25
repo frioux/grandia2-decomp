@@ -1,13 +1,13 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern u8 D_002397EA;
+extern u8 gFieldShopOpen;
 extern void func_001BF8F8(MenuWindow *window, s32 style);
 
 void func_001BFD38(MovingWindow *moving, s32 style) {
     MenuWindow window;
 
-    if (D_002397EA != 0 && moving->frames != 0) {
+    if (gFieldShopOpen != 0 && moving->frames != 0) {
         moving->window.x += moving->dx;
         moving->window.y += moving->dy;
         moving->frames--;

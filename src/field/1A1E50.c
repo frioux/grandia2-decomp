@@ -15,7 +15,7 @@ extern FileSlot *D_002397D8;
 extern FileSlot *D_002397E0;
 extern s32 D_00239890;
 
-s32 func_00207568(void);
+s32 FieldGetState(void);
 
 #define fileFree (*(s32 (**)(FileSlot **))0x1008AC)
 
@@ -47,7 +47,7 @@ void func_001A1E50(s32 mask) {
     if (mask & 0x10) {
         FREE(D_002397C8)
     }
-    if (func_00207568() == 2) {
+    if (FieldGetState() == 2) {
         (*(void (**)(s32, s32))0x100684)(D_00239890, 0x200);
     }
 }

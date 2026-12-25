@@ -5,9 +5,9 @@ extern s32 func_00207BD8(s32, s32, void *);
 extern s32 func_00207D00(char *, s32);
 extern char D_00244668[];
 extern s32 D_0023A348;
-extern u8 *D_00239444;
-extern s8 D_00239805;
-extern s8 D_00239ECD;
+extern u8 *gBattleParams;
+extern s8 gFieldExit;
+extern s8 gFieldNextProgram;
 
 static inline void ClearTo(s32 *word, s32 *end) {
     while (word < end) {
@@ -31,15 +31,15 @@ void func_001FBA00(s32 arg0) {
         ClearTo((s32 *) ((info[1] << 11) + (s32) program), (s32 *) 0x178000);
         (*(void (**)(s32)) 0x103E64)(0);
         (*(void (**)(s32)) 0x103E64)(2);
-        result = program(arg0 | 0x8000, D_00239444);
+        result = program(arg0 | 0x8000, gBattleParams);
         func_001F8B00();
         switch ((result >> 16) & 0xFFF) {
         case 0:
             break;
         case 1:
         case 2:
-            D_00239805 = 1;
-            D_00239ECD = 3;
+            gFieldExit = 1;
+            gFieldNextProgram = 3;
             break;
         }
     }

@@ -6,7 +6,7 @@ typedef struct {
     u8 pad08[0x18];
 } BattleGroup;
 
-/* what the field hands the battle overlay: func_001FADE0 fills it */
+/* what the field hands the battle overlay: FieldBattleParamsFill fills it */
 typedef struct {
     u8 pad00[0x34];
     s32 groupCount;
@@ -68,13 +68,13 @@ extern void func_001F7B78(s32, s32);
 extern void func_001F8B00(void);
 extern void func_001FADD8(void);
 extern void func_001FB120(void);
-extern void func_001FB1F8(void);
-extern void func_001FB228(void);
-extern s32 func_001FBB88(void);
+extern void FieldBattleRun(void);
+extern void FieldBattleLoadTick(void);
+extern s32 FieldBattleTransitionTick(void);
 extern void func_001FF118(void);
 extern void func_001FF168(void);
 extern s32 func_001FF1C0(void);
-extern void func_00207558(s32);
+extern void FieldSetState(s32);
 extern s32 func_002075C0(s32, s32, s32);
 extern void func_00207618(s32, s32, s32);
 extern void func_0020D2D8(void);
@@ -88,13 +88,13 @@ extern void func_00234790(void);
 extern void func_002347F0(void);
 extern s32 D_00237234;
 extern s8 D_00238D56;
-extern BattleParams *D_00239444;
-extern Encounter *D_00239448;
+extern BattleParams *gBattleParams;
+extern Encounter *gBattleEncounter;
 extern s32 D_0023944C;
 extern u32 D_00239450;
 extern s32 D_00239454;
-extern s8 D_00239805;
-extern s8 D_00239ECD;
+extern s8 gFieldExit;
+extern s8 gFieldNextProgram;
 extern void *D_0023A238;
 extern s32 D_0023A350;
 extern SaveData *D_0023A358;
@@ -106,7 +106,7 @@ extern s32 D_002471F8;
 extern s32 D_002471FC;
 
 /* state 3: a battle, from the fade out of the field to the fade back in */
-void func_001FB380(void) {
+void FieldStateBattle(void) {
     s32 i;
 
     switch (D_00239450) {
@@ -138,16 +138,16 @@ void func_001FB380(void) {
             D_002471FC = SndAlloc(0xF);
             SndPlay(D_002471FC, 0xF);
         }
-        if (func_001FBB88() != 0) {
+        if (FieldBattleTransitionTick() != 0) {
             D_00239454 = 0;
             D_00239450++;
         }
-        func_001FB228();
+        FieldBattleLoadTick();
         D_002471F8 = 30;
         D_00239454++;
         break;
     case 2:
-        func_001FB228();
+        FieldBattleLoadTick();
         if (D_002471F8 == 30) {
             D_002471F8 = 29;
             SndSetVolume(D_002471FC, 0, 0xB4);
@@ -160,7 +160,7 @@ void func_001FB380(void) {
         }
         SndFree(func_0019E450());
         D_00238D56 = 0;
-        D_00239444->files = D_0023A238;
+        gBattleParams->files = D_0023A238;
         D_0023944C = 0;
         D_00239454 = 0;
         D_00239450++;
@@ -182,18 +182,18 @@ void func_001FB380(void) {
             }
         }
         (*(void (**)(s32)) 0x100A3C)(0);
-        func_001FB1F8();
+        FieldBattleRun();
         func_00213330();
         func_0019CB00(D_00237234);
         func_002347F0();
         func_001F8B00();
         D_0023A238 = 0;
         {
-            s32 result = D_00239444->result;
+            s32 result = gBattleParams->result;
 
             if (result != 0 && result > 0 && result < 3) {
-                D_00239805 = 1;
-                D_00239ECD = 3;
+                gFieldExit = 1;
+                gFieldNextProgram = 3;
                 for (i = 9; i >= 0; i--) {
                     (*(void (**)(void)) 0x103E04)();
                 }
@@ -223,22 +223,22 @@ void func_001FB380(void) {
         func_001A2980(0);
         (*(void (**)(s32)) 0x1003A4)(D_0023A350);
         enemy = 0;
-        group = D_00239448->group;
+        group = gBattleEncounter->group;
         D_00239454 = 0;
-        for (; i < D_00239444->groupCount; i++) {
-            if (group->entries[i].actor != 0 && D_00239444->groups[i].count > 0) {
+        for (; i < gBattleParams->groupCount; i++) {
+            if (group->entries[i].actor != 0 && gBattleParams->groups[i].count > 0) {
                 enemy = group->entries[i].actor;
                 break;
             }
         }
         if (enemy == 0) {
-            D_00239448->flags &= ~1;
+            gBattleEncounter->flags &= ~1;
         } else {
-            D_00239448->enemy = enemy;
+            gBattleEncounter->enemy = enemy;
         }
-        for (i = 0; i < D_00239444->groupCount; i++) {
+        for (i = 0; i < gBattleParams->groupCount; i++) {
             if (group->entries[i].actor != 0) {
-                s32 count = D_00239444->groups[i].count;
+                s32 count = gBattleParams->groups[i].count;
 
                 group->entries[i].left = count;
                 D_00239454 += count;
@@ -246,7 +246,7 @@ void func_001FB380(void) {
             }
         }
         if (D_00239454 == 0) {
-            D_00239448->flags &= ~3;
+            gBattleEncounter->flags &= ~3;
             if (group->flag != 0) {
                 func_00192308(group->flag <= 1000 ? (u16) group->flag + 0xF80 : (u16) group->flag + 0x618, 1);
             }
@@ -274,7 +274,7 @@ void func_001FB380(void) {
         if (func_0019DB70() != 0) {
             D_00239450 = 0;
             func_00207618(0x1A, 7, 0);
-            func_00207558(2);
+            FieldSetState(2);
         }
         break;
     }

@@ -36,7 +36,7 @@ void func_002338A0(f32 *in, f32 *out) {
     }
 }
 
-extern u8 D_002397E9;
+extern u8 gFieldMenuOpen;
 extern u16 D_00236E0C; /* frames until the noted message is closed */
 extern u16 D_00236E0E; /* that message's id */
 

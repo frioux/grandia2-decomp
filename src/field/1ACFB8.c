@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern volatile s32 D_002378C0; /* cleared before the page draws */
-extern u8 D_002397E9;
+extern u8 gFieldMenuOpen;
 extern u16 D_002397EC; /* which menu page is open: the high nibble is the menu */
 
 void func_001BFE08(void);
@@ -21,7 +21,7 @@ void func_001ACFB8(void) {
     u8 unused[0x20]; /* the frame has room for this */
 
     D_002378C0 = 0;
-    if (D_002397E9 == 0) {
+    if (gFieldMenuOpen == 0) {
         return;
     }
     switch (D_002397EC) {

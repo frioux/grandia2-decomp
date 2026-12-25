@@ -39,7 +39,7 @@ extern void func_001F4318(Vec4 *, f32 *, f32 *);
 
 /* which party members touch `model`: bit 0 when any does, bit 4 + i for
    member i */
-s32 func_001F5B10(Model *model) {
+s32 FieldModelTouchesParty(Model *model) {
     s32 mask = 0;
     s32 i;
     s32 count;

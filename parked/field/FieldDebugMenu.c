@@ -19,7 +19,7 @@ extern s8 D_002397FF;
 extern s8 D_00239800;
 extern Camera D_00239DB8;
 extern u16 gFieldMap;
-extern s32 func_00207568(void);
+extern s32 FieldGetState(void);
 extern DebugPad *func_00206718(s32);
 extern s32 func_00207758(void);
 extern void DebugErrorPage(void);
@@ -70,7 +70,7 @@ void FieldDebugMenu(void) {
     DebugPad *pad;
     s32 area;
 
-    if (func_00207568() == 0) {
+    if (FieldGetState() == 0) {
         gFieldPad->held = 0;
         gFieldPad->pressed = 0;
     }

@@ -52,7 +52,7 @@ extern void func_001FF168(void);
 extern void func_001FFD98(void);
 extern void func_00204238(void);
 extern void func_00207478(void);
-extern void func_00207558(s32);
+extern void FieldSetState(s32);
 extern void func_002076E8(void);
 extern void func_00207720(void);
 extern void func_0020B7F8(void);
@@ -91,9 +91,9 @@ s32 FieldMapRequest(s32 map, s32 entry) {
     gFieldMapRequest = map;
     gFieldEntry = entry;
     if ((map & 0xF000) == 0x1000) {
-        func_00207558(5);
+        FieldSetState(5);
     } else {
-        func_00207558(1);
+        FieldSetState(1);
     }
     if ((map & 0xFF00) != (gFieldMap & 0xFF00)) {
         gFieldAreaChanged = 1;

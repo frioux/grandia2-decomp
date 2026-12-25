@@ -81,7 +81,7 @@ extern u8 *func_001FCDD8(void);
 extern Model *func_0020ED18(s32);
 extern Model *func_00217028(Actor *, s32);
 extern s32 func_00225B00(void);
-extern BattleParams *D_00239444;
+extern BattleParams *gBattleParams;
 extern s32 D_00236E6C;
 extern s32 D_00236E74;
 extern u8 D_002397B8[];
@@ -98,7 +98,7 @@ extern s32 D_0023A380;
 extern s32 D_0023A384;
 
 /* fills the block the battle overlay is given */
-void func_001FADE0(Encounter *encounter) {
+void FieldBattleParamsFill(Encounter *encounter) {
     MonsterGroup *group;
     MonsterEntry *entry;
     s32 groups;
@@ -106,29 +106,29 @@ void func_001FADE0(Encounter *encounter) {
     s32 i;
 
     count = 0;
-    D_00239444->memberCount = 4;
+    gBattleParams->memberCount = 4;
     for (i = 0; i < 4; i++) {
         Actor *actor = func_001CEE38(i);
 
         if (actor != 0 && func_00192360(actor->id + 0x84F) == 0) {
-            D_00239444->members[count].id = actor->id;
-            D_00239444->members[count].model = actor->body->info->unk4;
-            D_00239444->members[count].motion = actor->body->info->unk8;
+            gBattleParams->members[count].id = actor->id;
+            gBattleParams->members[count].model = actor->body->info->unk4;
+            gBattleParams->members[count].motion = actor->body->info->unk8;
             count++;
         }
     }
-    D_00239444->memberCount = count;
+    gBattleParams->memberCount = count;
     group = encounter->group;
-    D_00239444->groupCount = 4;
+    gBattleParams->groupCount = 4;
     groups = 0;
-    D_00239444->unk1DC = group->unk0;
+    gBattleParams->unk1DC = group->unk0;
     for (i = 0, entry = group->entries; i < 4; i++, entry++) {
         Actor *actor = entry->actor;
         Model *part;
         BattleGroup *to;
 
         if (actor != 0) {
-            to = &D_00239444->groups[i];
+            to = &gBattleParams->groups[i];
             to->id = entry->id;
             to->count = entry->count;
             to->model = actor->body->info->unk4;
@@ -146,37 +146,37 @@ void func_001FADE0(Encounter *encounter) {
             groups++;
         }
     }
-    D_00239444->groupCount = groups;
-    D_00239444->unkB8 = func_0020ED18(1)->unk8;
+    gBattleParams->groupCount = groups;
+    gBattleParams->unkB8 = func_0020ED18(1)->unk8;
     for (i = 0; i < 0x46; i++) {
         Model *sound = func_0020ED18(i);
 
         if (sound == 0) {
-            D_00239444->sounds[i] = 0;
+            gBattleParams->sounds[i] = 0;
         } else {
-            D_00239444->sounds[i] = sound->unk4;
+            gBattleParams->sounds[i] = sound->unk4;
         }
     }
-    D_00239444->save = D_0023A358;
-    D_00239444->unk1D4 = D_002397B8;
-    D_00239444->unk1D8 = D_002397D0;
-    D_00239444->data[0] = D_0023A35C;
-    D_00239444->data[1] = D_0023A360;
-    D_00239444->data[2] = D_0023A364;
-    D_00239444->data[3] = D_0023A368;
-    D_00239444->data[4] = D_0023A374;
-    D_00239444->data[5] = D_0023A378;
-    D_00239444->data[6] = D_0023A37C;
-    D_00239444->data[7] = D_0023A380;
-    D_00239444->data[8] = D_0023A384;
-    D_00239444->unk20C = func_00225B00();
-    D_00239444->unk210 = D_00236E6C;
+    gBattleParams->save = D_0023A358;
+    gBattleParams->unk1D4 = D_002397B8;
+    gBattleParams->unk1D8 = D_002397D0;
+    gBattleParams->data[0] = D_0023A35C;
+    gBattleParams->data[1] = D_0023A360;
+    gBattleParams->data[2] = D_0023A364;
+    gBattleParams->data[3] = D_0023A368;
+    gBattleParams->data[4] = D_0023A374;
+    gBattleParams->data[5] = D_0023A378;
+    gBattleParams->data[6] = D_0023A37C;
+    gBattleParams->data[7] = D_0023A380;
+    gBattleParams->data[8] = D_0023A384;
+    gBattleParams->unk20C = func_00225B00();
+    gBattleParams->unk210 = D_00236E6C;
     {
         s32 *from = (s32 *) (func_001FCDD8() + 0x34);
 
         for (i = 0; i < 3; i++) {
-            D_00239444->unk214[i] = from[i];
+            gBattleParams->unk214[i] = from[i];
         }
     }
-    D_00239444->unk224 = D_00236E74;
+    gBattleParams->unk224 = D_00236E74;
 }

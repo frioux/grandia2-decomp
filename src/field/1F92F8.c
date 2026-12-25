@@ -29,7 +29,7 @@ extern s32 D_0023A3A4;
 extern s32 D_0023A3C8[];
 
 /* state 0 of the field: starting up, a step a frame, then the first map */
-void func_001F92F8(void) {
+void FieldStateBoot(void) {
     switch (D_002393F8) {
     case 0:
         func_0019C648();

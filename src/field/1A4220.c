@@ -4,7 +4,7 @@
 extern s32 *D_00237398;
 extern s32 D_002397D8;
 extern s32 D_002397E0;
-extern u8 D_002397E9;
+extern u8 gFieldMenuOpen;
 extern u8 *D_0023A368;
 
 void func_001A4190(s32 arg0, s32 arg1);
@@ -19,7 +19,7 @@ void func_001A4248(s32 row, s32 page) {
     u8 *entry = D_0023A368;
 
     entry += row * 0x50;
-    if (D_002397E9 != 0 && page == 0) {
+    if (gFieldMenuOpen != 0 && page == 0) {
         r.texture = &D_002397E0;
     } else {
         r.texture = &D_002397D8;
