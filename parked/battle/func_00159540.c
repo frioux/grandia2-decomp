@@ -39,15 +39,7 @@ void func_00159540(Actor159540 *actor) {
     } else {
         n -= 0x15;
     }
-//{
     if (ArchiveReadAsync(5, n * 5 + 2, 0) == 0) {
-//|
-    n = n * 5 + 2;
-    if (ArchiveReadAsync(5, n, 0) == 0) {
-//|
-    n *= 5;
-    if (ArchiveReadAsync(5, n + 2, 0) == 0) {
-//}
         return;
     }
     entry = PackEntry(D_00161874, 0);

@@ -18,7 +18,7 @@ typedef struct {
 
 extern Effect D_00170910;
 extern s32 D_00170938[12];
-extern Actor D_00161B18[12];
+extern Actor D_00161B18_[12] asm("D_00161B18");
 extern void func_0015ED00(s32 i, Actor *actor);
 extern void DrawViewSet(s32 a);
 
@@ -38,8 +38,8 @@ void func_0015E210(void) {
             do {
             }
             while (0);
-            if ((!(D_00161B18[i].flags & 1)) || ((D_00161B18[i].unkC > 0.0f) && (D_00161B18[i].unk84 <= 0.0f))) {
-                func_0015ED00(D_00170938[i], &D_00161B18[i]);
+            if ((!(D_00161B18_[i].flags & 1)) || ((D_00161B18_[i].unkC > 0.0f) && (D_00161B18_[i].unk84 <= 0.0f))) {
+                func_0015ED00(D_00170938[i], &D_00161B18_[i]);
             }
         }
     }

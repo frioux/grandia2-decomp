@@ -33,7 +33,6 @@ void func_0012CD08(s32 index) {
 
     reach = (*(f32 (**)(s32))0x100A44)((s32)(burst->frame * 682.6667f));
     for (i = 0; i < 8; i++) {
-//{
         Piece12CD08 *piece = burst->piece[i];
 
         if (piece != NULL) {
@@ -42,23 +41,6 @@ void func_0012CD08(s32 index) {
             piece->alpha -= 0.041666668f;
             piece->z = burst->z + burst->dz[i] * reach;
         }
-//|
-        if (burst->piece[i] != NULL) {
-            burst->piece[i]->x = burst->x + burst->dx[i] * reach;
-            burst->piece[i]->frame = burst->frame;
-            burst->piece[i]->alpha -= 0.041666668f;
-            burst->piece[i]->z = burst->z + burst->dz[i] * reach;
-        }
-//|
-        Piece12CD08 *piece = burst->piece[i];
-
-        if (piece != NULL) {
-            piece->x = reach * burst->dx[i] + burst->x;
-            piece->frame = burst->frame;
-            piece->alpha -= 0.041666668f;
-            piece->z = reach * burst->dz[i] + burst->z;
-        }
-//}
     }
     if (++burst->frame >= 0x18) {
         for (i = 0; i < 8; i++) {
