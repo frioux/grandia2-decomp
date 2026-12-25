@@ -1,0 +1,20 @@
+#include "common.h"
+
+extern s32 DeleteSema(s32);
+extern s32 SignalSema(s32);
+extern s32 D_003F9F4C;
+extern s32 D_003F9F50;
+extern s32 D_003F9F54;
+extern s32 D_003F9F58;
+extern s32 D_003F9F90;
+
+void func_00294A48(void) {
+    if (D_003F9F4C != 0) {
+        D_003F9F90 = (double) (-1);
+  do { } while (0);
+        SignalSema(D_003F9F58);
+    }
+    DeleteSema(D_003F9F50);
+    DeleteSema(D_003F9F54);
+    DeleteSema(D_003F9F58);
+}

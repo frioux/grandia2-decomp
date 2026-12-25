@@ -7,6 +7,7 @@
 #define FIELD_MSG_H
 
 #include "common.h"
+#include "sd.h"
 
 /* MsgState.flags */
 #define MSG_RUN_ON_REQUEST 0x01
@@ -120,21 +121,6 @@ typedef struct {
     SndSlot *slots;
 } SndManager;
 
-/* What the sound driver reports about a handle. */
-typedef struct {
-    s8 state;    /* SD_* */
-    s8 type;     /* sound type from the sound table; 4: stream */
-    u8 unk2;
-    u8 result;   /* 10 or 11 when ended */
-    s32 unk4;
-    s32 unk8;
-    s32 position; /* playback position of a playing sound, else -1 */
-} SdStatus;
-
-#define SD_LOADING 1
-#define SD_READY 2
-#define SD_PLAYING 3
-
 /* The sound driver, through the main executable's table at 0x102200. */
 #define sdPrepare (*(s32 (**)(void *))0x102220)
 #define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
@@ -174,9 +160,9 @@ extern MsgPortrait D_00236D10[MSG_PORTRAITS];
 
 s32 func_00192360(s32 flag); /* MsgTestFlag */
 SndManager *func_0019C260(void);
-s32 SndAlloc(s16 sound);
-void SndPlay(s32 handle, s16 sound);
-void SndSetVolume(s32 handle, s32 volume, s32 time);
+s32 SndAlloc(s32 sound);
+s32 SndPlay(s32 handle, s32 sound);
+s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 void SndFree(s32 handle);
 
 #endif

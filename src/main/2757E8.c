@@ -82,3 +82,27 @@ s32 fsRead(u32 handle, s32 sectors) {
     D_003F2BD0[handle].position += sectors;
     return 0;
 }
+
+/* gives the IOP time before asking again */
+static __inline__ void fsSpin(s32 loops) {
+    s32 i;
+
+    for (i = 0; i <= loops; i++) {
+    }
+}
+
+s32 fsTransfer(s32 handle, u8 *destination, s32 sectors) {
+    s32 result;
+
+    result = fsStartTransfer(handle, destination, sectors);
+    if (result >= 0) {
+        for (;;) {
+            fsSpin(0x9FFF);
+            result = fsPumpTransfer(handle);
+            if (result <= 0) {
+                return result > -1 ? sectors : result;
+            }
+        }
+    }
+    return result;
+}

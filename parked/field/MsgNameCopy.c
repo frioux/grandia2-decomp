@@ -6,14 +6,13 @@ u8 *MsgFind(u16 id);
 u8 *func_001932F0(u8 *script);
 
 s32 MsgNameCopy(s32 face, char *name) {
-    s32 count = 0;
     s32 line = 0;
+    s32 count = 0;
     s32 length;
     u8 *script;
     u8 *start;
     u32 code;
     u8 ch;
-
     if (func_00192360(0x8F9) != 0) {
         script = MsgFind(0x1101);
     } else {
@@ -21,14 +20,14 @@ s32 MsgNameCopy(s32 face, char *name) {
     }
     if (script != (u8 *)-1) {
         gWin.flags &= ~WIN_PAGE_DONE;
-        start = func_001932F0(script);
-        if (*start < 3) {
+        script = func_001932F0(script);
+        if (*script < 3) {
             name[0] = 0;
             return 0;
         }
-        start += 2;
+        script += 2;
         length = 1;
-        script = start;
+        start = script;
         while (1) {
             code = *script;
             if (line == face) {
@@ -43,12 +42,12 @@ s32 MsgNameCopy(s32 face, char *name) {
                     break;
                 }
                 line++;
-                start = script + 1;
                 length = 1;
+                start = script + 1;
             }
             script++;
             if (ch == 0x17) {
-                if (*script++ == 0) {
+                if ((*(script++)) == 0) {
                     break;
                 }
             }
@@ -56,8 +55,7 @@ s32 MsgNameCopy(s32 face, char *name) {
         }
         length--;
         sysMemcpy(name, start, length);
-        length = (s32)&name[length];
-        *(char *)length = 0;
+        name[length] = 0;
     } else {
         name[0] = 0;
     }

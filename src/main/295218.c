@@ -1,0 +1,13 @@
+#include "common.h"
+
+extern s32 D_003F9F90;
+extern s32 D_1146C80;
+
+s32 func_00295218(void) {
+    s32 *new_var;
+    if (D_003F9F90 == 1) {
+        new_var = (u8 *) (((s32) (new_var = &D_1146C80)) | 0x20000000);
+        return *new_var;
+    }
+    return 0;
+}

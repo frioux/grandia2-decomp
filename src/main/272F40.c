@@ -25,7 +25,9 @@ s32 func_00272F40(void *arg0) {
     temp_v0 = func_00272918(var_a0);
     *((void **) (((u8 *) arg0) + 8)) = temp_v0;
     if (temp_v0 == 0) {
-  do { func_002A6A80(STR_003FE4D8); loop_4: goto loop_4; } while (0);
+        func_002A6A80(STR_003FE4D8);
+        while (1) {
+        }
     }
     if ((*((s32 *) (((u8 *) temp_v0) + 0x34))) != 0) {
         temp_s0 = *((s32 *) (((u8 *) temp_v0) + 0));

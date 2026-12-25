@@ -79,25 +79,45 @@ def double_then_branch(match):
 
 
 def hazard_nops(assembly):
-    """The nops the original assembler added and ee-gcc 2.96's does not.
-    tools/fast/g2score.c does the same for the fast tools."""
-    # gcc leaves the nop a float compare needs to its assembler, which this one
-    # does not add in front of a branch whose delay slot gcc has filled
-    assembly = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
-    # every float divide and square root on the disc (all seven files) has two
-    # nops in front of it, even two divides in a row: a workaround for the
-    # R5900's divide unit
-    assembly = re.sub(r"^\t(?:div|sqrt|rsqrt)\.s\t", lambda m: "\tnop\n\tnop\n" + m.group(0), assembly, flags=re.M)
-    # nor does any divide or int to float conversion sit in a branch's delay
-    # slot on the disc; this assembler would move one there
-    return re.sub(r"(\t(?:div\.s|sqrt\.s|rsqrt\.s|cvt\.s\.w)\t.*\n)(\t(?:b|j|jal)\t.*\n)",
-                  r"\1\t.set\tnoreorder\n\2\tnop\n\t.set\treorder\n", assembly)
+    """gcc leaves the nop a float compare needs to its assembler, which this one
+    does not add in front of a branch whose delay slot gcc has filled."""
+    return re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
+
+
+DIVIDE = r"\t(?:div|sqrt|rsqrt)\.s\t.*\n"
+# float instructions the disc never has in a delay slot: divides, square roots
+# and the int/float conversions
+NOSLOT = r"\t(?:(?:div|sqrt|rsqrt)\.s|cvt\.s\.w|cvt\.w\.s|trunc\.w\.s)\t.*\n"
+BRANCH = r"\t(?:j|jr|jal|jalr|(?!break\t)b\w*)\t.*\n"
+# what the assembler must not move into the slot of the branch after it: those,
+# ei, and a volatile load or store (gcc closes one with a commented .set)
+STAYS = rf"(?:{NOSLOT}|\tei\n[ \t]*#NO_APP\n|\t#\.set\tnovolatile\n)"
+
+
+def slot_rules(assembly):
+    """What the original assembler never had in a branch delay slot, where gcc
+    and this assembler would put it."""
+    # a float instruction gcc itself put there goes back in front of its branch
+    # (a branch-likely annuls its slot, so those are left alone)
+    likely = r"(?<!\tbc1fl)(?<!\tbc1tl)(?<!\tbeql)(?<!\tbnel)(?<!\tblezl)(?<!\tbgtzl)(?<!\tbltzl)(?<!\tbgezl)"
+    assembly = re.sub(rf"(\t\.set\tnoreorder\n\t\.set\tnomacro\n)(\t(?:j|jr|jal|jalr|(?!break\t)b\w*){likely}\t.*\n)"
+                      rf"({NOSLOT})", lambda m: f"{m[3]}{m[1]}{m[2]}\tnop\n", assembly)
+    # and the assembler is kept from moving one into the slot itself
+    return re.sub(rf"^({STAYS})({BRANCH})", "\\1\t.set\tnoreorder\n\\2\tnop\n\t.set\treorder\n",
+                  assembly, flags=re.M)
+
+
+def divide_nops(assembly):
+    """Every float divide and square root on the disc (all seven files) has two
+    nops in front of it, even two divides in a row: a workaround for the
+    R5900's divide unit."""
+    return re.sub(rf"^{DIVIDE}", lambda m: "\tnop\n\tnop\n" + m[0], assembly, flags=re.M)
 
 
 def fixups(assembly):
     """What is done to the compiler's assembly before it is assembled (except
     the jump tables). tools/fast/g2score.c does the same in C."""
-    assembly = hazard_nops(assembly)
+    assembly = divide_nops(slot_rules(hazard_nops(assembly)))
     # the original assembler leaves a branch after a double loaded from memory
     # with an empty delay slot; this one moves the load into it
     return re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, assembly)

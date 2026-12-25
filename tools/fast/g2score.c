@@ -411,15 +411,13 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
     free(mask); free(theirs);
 }
 
-/* The nops the original assembler added and ee-as does not: hazard_nops() of
- * tools/compile.py, which tools/fast/selftest.py holds this to. gcc leaves the
- * nop a float compare needs to its assembler, which ee-as does not add in front
- * of a branch whose delay slot gcc has filled; and every float divide and square
- * root on the disc has two nops in front of it. Frees `text`; returns the new
- * text and its length. */
+/* gcc leaves the nop a float compare needs to its assembler, which ee-as does
+ * not add in front of a branch whose delay slot gcc has filled: hazard_nops()
+ * of tools/compile.py, which tools/fast/selftest.py holds this to. Frees
+ * `text`; returns the new text and its length. */
 static char *hazard_nops(char *text, size_t *len) {
-    /* at worst every line grows by the two nops */
-    char *out = xalloc(NULL, *len * 3 + 16), *at = out;
+    /* the text never grows: "\t#nop\n" becomes "\tnop\n" */
+    char *out = xalloc(NULL, *len + 1), *at = out;
     int compared = 0;
     for (const char *line = text, *stop = text + *len; line < stop;) {
         const char *end = memchr(line, '\n', stop - line);
@@ -429,11 +427,6 @@ static char *hazard_nops(char *text, size_t *len) {
             memcpy(at, "\tnop\n", 5);
             at += 5;
         } else {
-            if (!strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) ||
-                !strncmp(line, "\trsqrt.s\t", 9)) {
-                memcpy(at, "\tnop\n\tnop\n", 10);
-                at += 10;
-            }
             memcpy(at, line, n);
             at += n;
         }
@@ -447,38 +440,6 @@ static char *hazard_nops(char *text, size_t *len) {
     *at = 0;
     *len = at - out;
     free(text);
-    return out;
-}
-
-/* The other half of compile.py's hazard_nops(): neither a float divide or square
- * root nor an int to float conversion sits in the delay slot of the branch after
- * it. Returns the new text. */
-static char *float_slots(char *text, size_t *len) {
-    char *out = NULL;
-    size_t size = 0;
-    FILE *f = open_memstream(&out, &size);
-    if (!f) return text;
-    const char *end = text + *len;
-    for (const char *line = text; line < end;) {
-        const char *next = memchr(line, '\n', end - line);
-        next = next ? next + 1 : end;
-        const char *after = next < end ? memchr(next, '\n', end - next) : NULL;
-        int divide = !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) ||
-                     !strncmp(line, "\trsqrt.s\t", 9);
-        fwrite(line, 1, next - line, f);
-        if (after && (divide || !strncmp(line, "\tcvt.s.w\t", 9)) &&
-            (!strncmp(next, "\tb\t", 3) || !strncmp(next, "\tj\t", 3) || !strncmp(next, "\tjal\t", 5))) {
-            fputs("\t.set\tnoreorder\n", f);
-            fwrite(next, 1, after + 1 - next, f);
-            fputs("\tnop\n\t.set\treorder\n", f);
-            line = after + 1;
-            continue;
-        }
-        line = next;
-    }
-    fclose(f);
-    free(text);
-    *len = size;
     return out;
 }
 
@@ -513,6 +474,86 @@ static char *double_then_branch(char *text, size_t *len) {
     free(text);
     *len = size;
     return out;
+}
+
+static int is_divide(const char *line) {
+    return !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\trsqrt.s\t", 9);
+}
+
+/* The float instructions never in a delay slot: divides and conversions. */
+static int no_slot(const char *line) {
+    return is_divide(line) || !strncmp(line, "\tcvt.s.w\t", 9) || !strncmp(line, "\tcvt.w.s\t", 9) ||
+           !strncmp(line, "\ttrunc.w.s\t", 11);
+}
+
+/* A jump or branch line; with `likely` false, not one that annuls its slot. */
+static int is_branch(const char *line, int likely) {
+    static const char *const annuls[] = {"bc1fl", "bc1tl", "beql", "bnel", "blezl", "bgtzl", "bltzl", "bgezl"};
+    if (line[0] != '\t' || (line[1] != 'j' && line[1] != 'b') || !strncmp(line, "\tbreak\t", 7)) return 0;
+    const char *tab = line + 1;
+    while (*tab && *tab != '\t' && *tab != '\n') tab++;
+    if (*tab != '\t') return 0;
+    size_t n = tab - line - 1;
+    if (line[1] == 'j') return (n == 1) || (n == 2 && line[2] == 'r') || (n == 3 && !strncmp(line + 2, "al", 2)) ||
+                               (n == 4 && !strncmp(line + 2, "alr", 3));
+    for (size_t i = 0; !likely && i < sizeof annuls / sizeof *annuls; i++)
+        if (strlen(annuls[i]) == n && !strncmp(line + 1, annuls[i], n)) return 0;
+    return 1;
+}
+
+/* What the original assembler never had in a branch delay slot, and the two
+ * nops in front of every float divide and square root: slot_rules() and
+ * divide_nops() of tools/compile.py. Returns the new text. */
+static char *slot_rules(char *text, size_t *len) {
+    static const char open[] = "\t.set\tnoreorder\n\t.set\tnomacro\n";
+    static const char unmark[] = "\t#.set\tnovolatile\n";
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    int stays = 0, ei = 0; /* the line before must not move into a slot; was an ei */
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        if (!strncmp(line, open, sizeof open - 1)) {
+            const char *branch = line + sizeof open - 1;
+            const char *slot = branch < end ? memchr(branch, '\n', end - branch) : NULL;
+            const char *after = slot ? memchr(slot + 1, '\n', end - slot - 1) : NULL;
+            if (after && is_branch(branch, 0) && no_slot(slot + 1)) {
+                if (is_divide(slot + 1)) fputs("\tnop\n\tnop\n", f);
+                fwrite(slot + 1, 1, after - slot, f);
+                fwrite(line, 1, slot + 1 - line, f);
+                fputs("\tnop\n", f);
+                line = after + 1;
+                stays = ei = 0;
+                continue;
+            }
+        }
+        if (is_divide(line)) fputs("\tnop\n\tnop\n", f);
+        if (stays && is_branch(line, 1)) {
+            fputs("\t.set\tnoreorder\n", f);
+            fwrite(line, 1, next - line, f);
+            fputs("\tnop\n\t.set\treorder\n", f);
+        } else {
+            fwrite(line, 1, next - line, f);
+        }
+        stays = no_slot(line) || !strncmp(line, unmark, sizeof unmark - 1) ||
+                (ei && !strncmp(line + strspn(line, " \t"), "#NO_APP\n", 8));
+        ei = !strncmp(line, "\tei\n", 4);
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
+/* All of compile.py's fixups(). */
+static char *fixups(char *text, size_t *len) {
+    text = hazard_nops(text, len);
+    text = slot_rules(text, len);
+    return double_then_branch(text, len);
 }
 
 /* Jump tables are 16-aligned in the original files; in a piece of .rodata that
@@ -573,8 +614,7 @@ static int fix_stdin(void) {
     while ((got = fread(text + len, 1, cap - len - 1, stdin)) > 0)
         if ((len += got) + 1 == cap) text = xalloc(text, cap *= 2);
     text[len] = 0;
-    text = hazard_nops(text, &len);
-    text = double_then_branch(text, &len);
+    text = fixups(text, &len);
     fwrite(text, 1, len, stdout);
     free(text);
     return 0;
@@ -669,9 +709,7 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
-    asmtext = hazard_nops(asmtext, &len);
-    asmtext = double_then_branch(asmtext, &len);
-    asmtext = float_slots(asmtext, &len);
+    asmtext = fixups(asmtext, &len);
     FILE *fixed = fopen(s, "wb");
     if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
     fclose(fixed);

@@ -13,6 +13,34 @@ in a loop `p = p->next` goes through a temporary; a value is loaded later than
 your C loads it. Seen so far in `BATTLE.BIN`'s sound requests and tree walks.
 `tools/fast/sweep.py <bin> --nosched --redo` retries everything this way.
 
+## What is never in a delay slot
+
+ee-gcc 2.96's `as` (and sometimes gcc) puts into a branch's delay slot things
+the original never had there. `tools/compile.py` (`fixups()`, repeated in
+`g2score.c`) leaves a `nop` in the slot instead, so none of this needs anything
+in the source:
+
+| Kept out | Evidence |
+| --- | --- |
+| float divides and square roots, which also get two `nop`s in front | none of the 442 on the disc is in a slot |
+| `cvt.s.w`, `cvt.w.s`, `trunc.w.s`, after `mtc1` or not | none of the 2770 conversions on the disc is in a slot |
+| `ei` | game code needs it; the only 3 of 48 in a slot are in Sony's library code (`libkernl`), which this rule would not match |
+| volatile loads and stores | the files that match with it |
+
+A float instruction that gcc itself put in a slot is moved back in front of its
+branch (not for a branch-likely, which annuls the slot).
+
+gcc marks a volatile access with a commented `.set volatile`, so a hardware
+register written just before a call needs only its `volatile` type: no `asm`
+barrier. If something else was set up before the store (an argument), the
+compiler's own filling already chose it.
+
+`cvt.w.s` in the disassembly (shown as a `.word`) is not hand-written code:
+it is what `(s32)value` assembles to on this CPU.
+
+The interrupt-disable retry loop is three separate `__asm__` statements (`di`,
+`sync.p`, `mfc0`), not one: the compiler counts them when it pads a short loop.
+
 ## Shapes that have mattered
 
 - A recursive walk over siblings: `node = node->next; goto top;`, or
@@ -102,3 +130,15 @@ address" or "keeps its tests apart":
   loop.
 - `(flags & a) && (flags & b)` is merged into one mask. With `a` in a variable
   it is not.
+### By hand in 0x191000-0x1B0000
+
+| Difference | What closed it |
+| --- | --- |
+| `lw` of a global pointer straight into a saved register, the index added to it | `p = D; p += i;`, not `&D[i]` |
+| several words of one array loaded in another order | the order of the declarations that read them; try the one indexed by another declared last |
+| float arguments set up before the integer ones | the callee's prototype: its `f32` parameters come first. The menu's text call is `(x, y, label, flags)` |
+| a repeated `(i + N) * stride` kept in the wrong register | a `static inline` for the offset |
+| two stores and a call use v0 and v1 the other way round | the stores inside `do { } while (0)`, the call inside another within it |
+| `lui` in a register before an access, our code has `lui at` | the address is a symbol (`extern s32 D_00246748;`), not `*(s32 *)0x246748` |
+| a global's `%hi` kept in a saved register across calls | a scalar `extern`, not an element of an array |
+

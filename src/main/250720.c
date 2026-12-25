@@ -9,3 +9,9 @@ void func_00250720(void) {
 
 void func_00250730(void) {
 }
+
+extern volatile s32 D_002AF38C;
+
+void func_00250738(void) {
+    D_002AF38C++;
+}
