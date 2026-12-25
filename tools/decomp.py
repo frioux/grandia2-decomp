@@ -72,7 +72,31 @@ def asm_functions(binary):
                 current = None
             elif current:
                 body.append(line)
+    join_split(binary, found)
     return found
+
+
+def join_split(binary, found):
+    """splat ends a function at a `jr $ra` in its middle when a jump table is
+    all that leads past it: put those pieces back together."""
+    blocks = None
+    order = sorted(found, key=lambda n: found[n][0])
+    for i, name in enumerate(order):
+        if name not in found:
+            continue
+        address, body = found[name]
+        tables = set(re.findall(r"%lo\((jtbl_\w+)\)", "\n".join(body)))
+        if not tables:
+            continue
+        blocks = blocks if blocks is not None else rodata_blocks(binary)
+        furthest = max((int(x, 16) for t in tables
+                        for x in re.findall(r"\.word (?:\.L|func_)([0-9A-F]{8})", blocks.get(t, ""))), default=0)
+        for following in order[i + 1:]:
+            if found[following][0] > furthest:
+                break
+            start, piece = found.pop(following)
+            body = body + [f"  .L{start:08X}:"] + piece
+        found[name] = (address, body)
 
 
 def size_of(body):
@@ -157,7 +181,9 @@ def m2c(name, body, blocks, options=(), timeout=None):
     """m2c's run on a function. It gets the jump tables; strings are kept from
     it, so that they come out as names, which become STR_."""
     used = set(re.findall(r"%(?:hi|lo)\((\w+)\)", "\n".join(body)))
-    tables = [blocks[n] for n in sorted(used) if n.startswith("jtbl_") and n in blocks]
+    # in a function splat had split, a table may name a piece by its old label
+    tables = [re.sub(r"\.word func_([0-9A-F]{8})", r".word .L\1", blocks[n])
+              for n in sorted(used) if n.startswith("jtbl_") and n in blocks]
     strings = [n for n in used if n.startswith("D_") and n in blocks and ".asciz" in blocks[n]]
     with tempfile.NamedTemporaryFile("w", suffix=".s") as f:
         if tables:
