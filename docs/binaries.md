@@ -163,7 +163,7 @@ are known.
 | 0x1BB458–0x1BD460 | page arrow, menu sprites, a gradient quad, loading and freeing the menu's data | 0x1BB458, 0x1BBBC8, 0x1BC3B0, 0x1BEE50 |
 | 0x1BD460–0x1BEE50 | drawing scaled to the screen, numbers, a colour from a hue, elapsed time | 0x1BE4E0, 0x1BE708, 0x1BE838, 0x1BEC90 |
 | 0x1BEE50–0x1C0248 | window frames, and windows that slide in and fade | 0x1BF0A0, 0x1BF728; `MenuWindow`, `MovingWindow` in `include/field_draw.h` |
-| 0x1C0248–0x1C13A8 | not studied | none matched |
+| 0x1C0248–0x1C13A8 | the menu's wheel of choices: its input, its easing round, its drawing | 0x1C0248, 0x1C0690 (matched), 0x1C0A18; `include/field_menu.h` |
 | 0x1C13A8–0x1C5698 | the shop: items sorted into five lists, a scrolling list with prices (half price for the list marked 0x80) and the number held, a line of choices | 0x1C2A88, 0x1C4630, 0x1C4A28, 0x1C5308; called from 0x1FA600 |
 
 The screen is scaled through `gScreenScale[gScreenScaleIndex]`: a 2D sprite or

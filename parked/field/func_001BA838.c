@@ -47,12 +47,10 @@ extern NJS_TEXANIM D_00242178;
 
 void func_001BA838(Row *row, s32 member, s32 slot) {
     NJS_SPRITE sprite;
-//P
     Member *m = &D_0023A360[member];
     Item *items = D_0023A368;
     SkillTable *tables = D_0023A378;
     Effect *effect = D_0023A384;
-//E
     u8 *data = (u8 *)items;
 
     items = &items[m->equipped[slot]];

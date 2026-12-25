@@ -1,4 +1,4 @@
-/* Score 1905, same size: two loads of the list and line come out in the other order, and two spill slots are swapped. */
+/* Score 1830, same size: two loads of the list and line come out in the other order, and two spill slots are swapped. */
 #include "common.h"
 #include "field_draw.h"
 #include "field_shop.h"
@@ -35,7 +35,7 @@ extern Chara *D_0023A360;
 extern s32 *D_00246C0C;
 extern void func_001C3980(void);
 extern s32 func_001C8838(s32 member, s32 item);
-extern void func_001C8998(Chara *chara, s32 slot, s32 item, s32 arg3);
+extern s32 func_001C8998(Chara *chara, s32 slot, s32 item, s32 arg3);
 extern void func_001C9288(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 static inline s32 ItemIndex(s32 category, s32 selected) {

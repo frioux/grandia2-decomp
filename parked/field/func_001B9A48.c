@@ -1,4 +1,4 @@
-#include "common.h"
+/* Score 320, same size: the order of the prologue and set-up. Needs its jump table (0x240E20). */
 /* G: 8 */
 
 typedef struct  {

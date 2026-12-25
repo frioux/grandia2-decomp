@@ -1,4 +1,4 @@
-/* Score 2308, 8 bytes short: the disc keeps 0.0 in a saved float register for the quads' corners; the rest is register choice. */
+/* Score about 2250, 8 bytes short: the disc keeps 0.0 in a saved float register for the quads' corners; the rest is register choice. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -57,14 +57,12 @@ void func_001BB850(Spotlight *light) {
         if (light->frames <= 0) {
             switch (light->state) {
             case 1:
-//P
                 light->x = 320.0f;
                 light->y = 240.0f;
-                light->halfHeight = 600.0f;
                 light->state = 0;
                 light->fromShade = 0.0f;
                 light->halfWidth = 600.0f;
-//E
+                light->halfHeight = 600.0f;
                 break;
             case 2:
                 light->state = 3;

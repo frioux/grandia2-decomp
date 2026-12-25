@@ -1,3 +1,4 @@
+/* Score 425, same size: register choice and the order of the layout fields' loads. */
 #include "common.h"
 
 typedef struct  {

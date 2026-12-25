@@ -4,19 +4,8 @@
 
 extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXANIM D_002410E0[];
-//{
 extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 #define CALL(p, v, s, a, d) func_001BE7E0(v, s, p, a, d)
-//|
-extern void func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
-#define CALL(p, v, s, a, d) func_001BE7E0(v, p, s, a, d)
-//|
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, s32 arg2, f32 pri, u8 digits);
-#define CALL(p, v, s, a, d) func_001BE7E0(v, s, a, p, d)
-//|
-extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits, f32 pri);
-#define CALL(p, v, s, a, d) func_001BE7E0(v, s, a, d, p)
-//}
 
 /* a time in seconds as h:mm:ss */
 void func_001B4E10(s32 time, f32 x, f32 y) {
