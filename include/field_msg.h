@@ -160,9 +160,9 @@ extern MsgPortrait D_00236D10[MSG_PORTRAITS];
 
 s32 func_00192360(s32 flag); /* MsgTestFlag */
 SndManager *func_0019C260(void);
-s32 SndAlloc(s16 sound);
-void SndPlay(s32 handle, s16 sound);
-void SndSetVolume(s32 handle, s32 volume, s32 time);
+s32 SndAlloc(s32 sound);
+s32 SndPlay(s32 handle, s32 sound);
+s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 void SndFree(s32 handle);
 
 #endif
