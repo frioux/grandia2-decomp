@@ -1,4 +1,17 @@
 #include "common.h"
+#include "field_draw.h"
+
+typedef struct {
+    s32 value;
+    s32 unk4;
+    s32 unk8;
+    f32 pri;
+    s32 unk10;
+    s32 wide;
+    s32 unk18;
+} Number;
+extern NJS_TEXANIM D_002410E0[];
+extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
 s32 SplitDigits(s32 value, u8 *digits) {
     s32 three;
@@ -36,4 +49,20 @@ s32 SplitDigits(s32 value, u8 *digits) {
         return three;
     }
     return 2;
+}
+
+void func_001BE7E0(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 arg3, f32 pri) {
+    Number number;
+
+    number.value = value;
+    number.unk4 = arg3;
+    number.unk8 = arg2;
+    number.pri = pri;
+    number.unk10 = 0;
+    number.wide = 0;
+    if (sprite->tanim != D_002410E0) {
+        number.wide = 1;
+    }
+    number.unk18 = 0;
+    func_001BE838(sprite, &number);
 }

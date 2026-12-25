@@ -69,6 +69,14 @@ typedef struct {
     f32 pri;
 } MenuWindow;
 
+/* a window that slides into place */
+typedef struct {
+    MenuWindow window;
+    f32 dx;
+    f32 dy;
+    s32 frames;
+} MovingWindow;
+
 #define njDrawSprite2D (*(void (**)(NJS_SPRITE *, s32, f32, u32))0x100614)
 
 void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
