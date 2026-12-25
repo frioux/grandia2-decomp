@@ -92,6 +92,11 @@ a bank loaded with `func_00110228`, then samples started on handles 0x40 to
 number for some move kinds; that routine reads a file from the disc in pieces,
 so it loads data rather than starting a sound.
 
+`func_0014E698(object, command)` chooses the routine an object runs (stored at
+object+0xE8) from a command number. Among them, command 0x83 is
+`func_0014F208` and command 0x88 is `func_001504E0` above, so those two are
+started by whatever issues the commands, not called directly.
+
 The many direct calls of `func_0010FE10` mostly pass small constant numbers,
 which are menu and battle effects rather than voices (likely).
 
