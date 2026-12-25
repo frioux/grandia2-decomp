@@ -116,14 +116,14 @@
   {
    "name": "BATTLE.BIN",
    "functions": 678,
-   "matched_functions": 291,
+   "matched_functions": 297,
    "code": 364156,
-   "matched_code": 37412,
+   "matched_code": 39280,
    "game": {
     "functions": 647,
-    "matched_functions": 260,
+    "matched_functions": 266,
     "code": 357764,
-    "matched_code": 31020
+    "matched_code": 32888
    },
    "libraries": {
     "libgcc": {
