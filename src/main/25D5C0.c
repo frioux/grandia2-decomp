@@ -23,6 +23,6 @@ void func_0025D5F0(s32 value) {
     D_002E847C = value;
 }
 
-f32 func_0025D600(f32 x) {
+f32 func_0025D600(s32 x) {
     return func_0027EC80(x * 6.283184 / 65536.0);
 }

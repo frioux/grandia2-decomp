@@ -389,7 +389,7 @@ gsSetTrxdir = 0x00277160;
 gsSendChain = 0x00277188;
 
 // libgcc soft double and libm, by what ee-gcc calls in their place
-fptodp = 0x00299140;
+litodp = 0x00299140;
 dpmul = 0x00298BC8;
 dptofp = 0x00299398;
 sqrtf = 0x0027FF80;
