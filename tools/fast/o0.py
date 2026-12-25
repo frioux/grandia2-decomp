@@ -983,6 +983,7 @@ class Decompiler:
                 continue
             address, op, ops = self.f.ins[i]
             if i in self.labelled:
+                self.flush(state, out)      # a call not yet written comes first
                 out.append(f"L{self.labelled[i]}:;")
             if op in ("jal", "jalr"):
                 if self.copies:
@@ -1572,6 +1573,7 @@ class Decompiler:
         return self.render(body)
 
     def render(self, body):
+        body = fall_through(body)
         params = []
         for n, (_, offset, t) in enumerate(self.f.params):
             params.append(f"{self.slots.get(offset, t) if t != 's32' else self.slots.get(offset, t)} a{n}")
@@ -1648,6 +1650,20 @@ class Decompiler:
             else:
                 declarations.append(f"u8 pad{at:X};")
                 at += 1
+
+
+def fall_through(body):
+    """A case that ends by jumping to the next one is one that runs into it."""
+    n = 0
+    while n + 2 < len(body):
+        jump = re.fullmatch(r"goto (L\d+);", body[n])
+        if jump and re.match(r"(case .*|default):", body[n + 1]) and body[n + 2] == f"{jump[1]}:;":
+            del body[n + 2], body[n]
+            if not any(f"goto {jump[1]};" in line for line in body):
+                continue
+            body.insert(n + 1, f"{jump[1]}:;")
+        n += 1
+    return body
 
 
 def balanced(s):
