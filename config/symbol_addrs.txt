@@ -294,3 +294,14 @@ SifSetDChain = 0x002A4E40;
 iSifSetDChain = 0x002A4E50;
 SifSetReg = 0x002A4E60;
 SifGetReg = 0x002A4E70;
+
+// sound driver (docs/voice-hooks.md)
+sdInit = 0x00274B18;
+sdPlay = 0x0027A1A0;
+sdPlayAt = 0x0027A5C8;
+sdStop = 0x0027A6A8;
+sdGetStatus = 0x0027A6E0;
+sdSetVolume = 0x0027A8C0;
+sdPlayStream = 0x0027AAD8;
+sdLoadBank = 0x0027B388;
+sdFindHandle = 0x0027BAB0;

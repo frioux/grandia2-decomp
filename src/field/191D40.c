@@ -1,8 +1,8 @@
 #include "common.h"
 
 extern void func_00192B20();
-extern void func_00193650();
-extern void func_00193A48();
+extern void MsgSoundState();
+extern void MsgUpdate();
 extern void func_00196F70();
 extern void func_00191CC8();
 extern void func_00194118();
@@ -11,9 +11,9 @@ extern s32 D_00236E20;
 
 void func_00191D40(void) {
     func_00196F70();
-    func_00193A48();
+    MsgUpdate();
     func_00192B20();
-    func_00193650();
+    MsgSoundState();
 }
 
 void func_00191D70(void) {
