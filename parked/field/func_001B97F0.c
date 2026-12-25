@@ -25,6 +25,7 @@ void func_001B97F0(s32 index, f32 x, f32 y) {
     Member member;
     NJS_SPRITE sprite;
 
+//P
     sprite.tlist = &D_002397D0;
     sprite.tanim = D_002410E0;
     sprite.ang = 0;
@@ -32,6 +33,7 @@ void func_001B97F0(s32 index, f32 x, f32 y) {
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     sysMemcpy(&member, &D_0023A360[index], sizeof(Member));
+//E
     func_001C9288(&member, 0, 0, 0, 3);
     sprite.p.x = x;
     sprite.p.y = y;

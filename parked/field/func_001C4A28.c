@@ -1,0 +1,81 @@
+#include "common.h"
+#include "field_draw.h"
+
+typedef struct {
+    s32 line;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 category;
+    s32 selected;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+} ShopList;
+
+extern ShopList D_00246BC8;
+extern s32 D_00246BF8[5];
+extern s32 (*D_00246C0C)[0x100];
+extern MovingWindow *D_0023848C;
+extern s32 D_00238268;
+extern s32 D_002378C0;
+extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXANIM D_00238370[];
+extern NJS_TEXANIM D_00241DF0;
+extern f32 fabsf(f32 x);
+extern void func_001BBEA8(s32 w, s32 h, f32 x, f32 y);
+extern void func_001C43D8(void);
+extern void func_001C4630(NJS_POINT2 pos, u16 category, s16 index, s16 row);
+
+/* the six visible lines of a scrolling list, its marker and arrows */
+void func_001C4A28(s32 unused, s16 focus) {
+    NJS_SPRITE sprite;
+    NJS_POINT2 pos;
+    s32 i;
+    s32 row;
+    s32 selected;
+    s32 category;
+    MovingWindow *panel;
+    s32 end;
+
+    selected = D_00246BC8.selected;
+    category = D_00246BC8.category;
+    panel = D_0023848C;
+    sprite.tlist = &D_002397D8;
+    sprite.tanim = D_00238370;
+    sprite.sx = 1.0f;
+    sprite.ang = 0;
+    sprite.sy = 1.0f;
+    sprite.p.z = 0.0f;
+    if (category != 5) {
+        pos.x = panel[1].window.x;
+        pos.y = panel[1].window.y;
+        end = D_00246BF8[category];
+        if (!(end < D_00238268 + 6)) {
+            end = D_00238268 + 6;
+        }
+        for (i = D_00238268, row = 0; i < end; i++, row++) {
+            func_001C4630(pos, category, i, row + 3);
+            pos.y += 24.0f;
+        }
+    }
+    if (focus != 0) {
+        func_001BBEA8(0x150, 0x18, panel[1].window.x, panel[1].window.y + (selected - D_00238268) * 24);
+        sprite.p.x = panel[1].window.x + 365.0f;
+        sprite.tlist = &D_002397D0;
+        sprite.tanim = &D_00241DF0;
+        if (D_00238268 > 0) {
+            sprite.p.y = panel[1].window.y - 32.0f - fabsf(D_002378C0 % 24 - 12.0f);
+            DrawSprite2D(&sprite, 2, -16.0f, 0x22);
+        }
+        if (D_00238268 + 6 < D_00246BF8[D_00246BC8.category]) {
+            sprite.p.y = panel[1].window.y + panel[1].window.height + fabsf(D_002378C0 % 24 - 12.0f);
+            DrawSprite2D(&sprite, 3, -16.0f, 0x22);
+        }
+        func_001C43D8();
+    }
+}
