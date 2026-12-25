@@ -1,0 +1,79 @@
+{
+ "binaries": [
+  {
+   "name": "SLUS_201.94",
+   "functions": 0,
+   "matched_functions": 0,
+   "code": 0,
+   "matched_code": 0
+  },
+  {
+   "name": "FIELD.BIN",
+   "functions": 0,
+   "matched_functions": 0,
+   "code": 0,
+   "matched_code": 0
+  },
+  {
+   "name": "BATTLE.BIN",
+   "functions": 0,
+   "matched_functions": 0,
+   "code": 0,
+   "matched_code": 0
+  },
+  {
+   "name": "GR2TITLE.BIN",
+   "functions": 0,
+   "matched_functions": 0,
+   "code": 0,
+   "matched_code": 0
+  },
+  {
+   "name": "GR2MOVIE.BIN",
+   "functions": 0,
+   "matched_functions": 0,
+   "code": 0,
+   "matched_code": 0
+  },
+  {
+   "name": "ENDING.BIN",
+   "functions": 0,
+   "matched_functions": 0,
+   "code": 0,
+   "matched_code": 0
+  },
+  {
+   "name": "COPYLOGO.BIN",
+   "functions": 0,
+   "matched_functions": 0,
+   "code": 0,
+   "matched_code": 0
+  }
+ ],
+ "milestones": [
+  {
+   "name": "Remote build loop (container, disc setup, checksums)",
+   "done": true
+  },
+  {
+   "name": "Binary layouts, compiler and SDK identified",
+   "done": false
+  },
+  {
+   "name": "All seven files rebuild byte-identical from disassembly",
+   "done": false
+  },
+  {
+   "name": "Compiler proven: first game functions matched in C",
+   "done": false
+  },
+  {
+   "name": "Decompile tooling: function check, m2c drafts, progress report",
+   "done": false
+  },
+  {
+   "name": "Decompiling game functions",
+   "done": false
+  }
+ ]
+}
