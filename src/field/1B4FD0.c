@@ -16,15 +16,14 @@ void func_001B4FD0(NJS_POINT2 pos, s32 unused, s32 icon, s32 value) {
     anim.texid = icon;
     sprite.tlist = &D_002397B8;
     sprite.tanim = &anim;
-    sprite.sx = 0.5f;
+    sprite.sy = sprite.sx = 0.5f;
     sprite.p.x = pos.x;
     sprite.p.y = pos.y;
-    sprite.sy = 0.5f;
     sprite.ang = 0;
     sprite.p.z = 0.0f;
     DrawSprite2D(&sprite, 0, -16.0f, 0x22);
-    sprite.sy = 1.0f;
     sprite.sx = 1.0f;
+    sprite.sy = 1.0f;
     sprite.tlist = &D_002397D0;
     sprite.tanim = D_00238038;
     sprite.p.x += 52.0f;
@@ -35,7 +34,7 @@ void func_001B4FD0(NJS_POINT2 pos, s32 unused, s32 icon, s32 value) {
     sprite.p.y += 24.0f;
     DrawSprite2D(&sprite, 6, -15.9f, 0x22);
     sprite.tanim = D_00241378;
-    sprite.p.y -= 1.0f;
     sprite.p.x += 36.0f;
+    sprite.p.y -= 1.0f;
     func_001BE7E0(value, &sprite, 1, 2, -15.8f);
 }

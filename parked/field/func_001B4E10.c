@@ -10,10 +10,10 @@ void func_001B4E10(s32 time, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     sprite.tlist = &D_002397D0;
+    sprite.ang = 0;
     sprite.tanim = D_002410E0;
     sprite.sy = sprite.sx = 1.0f;
     sprite.p.y = y;
-    sprite.ang = 0;
     sprite.p.z = 0.0f;
     sprite.p.x = x;
     if (time >= 3600) {
