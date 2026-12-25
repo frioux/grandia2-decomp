@@ -114,3 +114,46 @@ $(BUILD)/fast/g2score: tools/fast/g2score.c
 	gcc -O2 -Wall -pthread -o $@ $<
 
 .PHONY: fast
+
+# --- disc image ---------------------------------------------------------------
+# Runs outside the container (it only needs python3 and the original image):
+# tools/remote.sh --host make iso. BUILDDIR is the code files to put in,
+# FILES a tree of further files to replace or add.
+
+ISO ?= $(HOME)/Grandia II (USA).iso
+BUILDDIR ?= $(BUILD)
+ISO_OUT ?= iso/grandia2.iso
+FILES ?=
+
+iso:
+	python3 tools/iso_build.py "$(ISO)" $(ISO_OUT) --build $(BUILDDIR) $(if $(FILES),--files $(FILES)) $(ISOFLAGS)
+
+.PHONY: iso
+
+# Boot test of builds with code moved to new addresses (tools/shift_test.py).
+# Runs outside the container, after check: tools/remote.sh --host make shift-test
+
+shift-test:
+	tools/shift_boot.sh --code-from 0 title copylogo
+	tools/shift_boot.sh --code-from 0x191000 field
+
+.PHONY: shift-test
+
+# --- mods ---------------------------------------------------------------------
+# Modified builds, off by default: src/mod/ is compiled only here, with
+# -DMOD_..., and added on top of the matching files (tools/mod_build.py).
+#   make mod MOD=MOD_VOICE_HOOK
+# then, outside the container: make iso BUILDDIR=build/mod
+
+MOD ?=
+
+mod: check
+	python3 tools/mod_build.py $(MOD)
+
+.PHONY: mod
+
+# outside the container: tools/remote.sh --host make mod-test
+mod-test:
+	tools/mod_test.sh MOD_VOICE_HOOK
+
+.PHONY: mod-test

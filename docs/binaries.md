@@ -108,6 +108,50 @@ file to the load address and calls the entry (the load address itself) with
 the argument and a pointer to 0x2AF4F8. `BIN/SYSTEM.INI` picks the first
 program.
 
+## Files on the disc
+
+The disc is a DVD with both ISO9660 and UDF. The game uses ISO9660 only and
+has no sector numbers of its own: at boot, `0x2751C8` reads the volume
+descriptor and walks the whole directory tree (taking the big-endian copies of
+each record's sector and size), and afterwards files are found by name
+(`0x2754C8`). `SYSTEM.CNF` and the IOP modules are opened by name too. So
+files can move, grow and be added.
+
+The walk has fixed buffers:
+
+- the table holds 1408 entries of 32 bytes: every directory record, `.` and
+  `..` included, and one terminator per directory (408 are in use);
+- directory sectors are read into 0xC000 bytes of stack, each directory 0x100
+  plus its size further on than the one before, which leaves about 16 KB of
+  directory records, some 300 files, for additions;
+- the table keeps 13 characters of a name, so new names should be 8.3.
+
+`tools/iso_build.py` keeps a file where it is while it fits, else appends it,
+and refuses an image that would overflow the walk.
+
+## Free memory, and moving code
+
+Each crt0 clears `.bss` up to and including the 16 bytes at its end address.
+Above that, up to the next program's load address (0x178000 or 0x250000),
+nothing is used: mod code goes there.
+
+Overlay code can move; overlay data cannot yet. `tools/shift_test.py` relinks
+an overlay and lists what keeps its old address:
+
+- Moving only code (`--code-from`) works: title and logo programs run with all
+  their code above `.bss`, and field with its message window code there
+  (`make shift-test`).
+- Moving data and `.bss` along with the code does not: splat left many
+  addresses as numbers (hundreds of `lui` pairs in field and battle, mostly
+  into `.bss`, some indexed, so their halves are far apart) and pointers in
+  data as words. Title and logo builds moved that way show a black screen,
+  also after patching everything the test can find, so something is not yet
+  found. Until the splat configs declare `.bss` and these symbols, do not let
+  an original function grow in place: put the new code above `.bss` and hook
+  it (`tools/mod_build.py`).
+- The main executable has not been moved. Overlays refer to its data by
+  absolute address, and its `.bss` is as unsymbolised.
+
 ## How overlays call the main executable
 
 Overlays do not `jal` into the main executable. The function at 0x2500C8

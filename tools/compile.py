@@ -70,7 +70,7 @@ def double_then_branch(match):
     return f"\t.set\tnoreorder\n{load}{branch}\tnop\n\t.set\treorder\n"
 
 
-def compile_c(source, out, skew=None, binary=None):
+def compile_c(source, out, skew=None, binary=None, flags=()):
     """`binary` and `skew` default to what the source's path and the config say."""
     source = Path(source).resolve()
     code = source.read_text()
@@ -83,7 +83,7 @@ def compile_c(source, out, skew=None, binary=None):
         header = Path(out).with_suffix(".str.h")
         header.write_text(strings(used, binary or source.parent.name))
         include = ["-include", header]
-    subprocess.run([CC, "-O2", g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
+    subprocess.run([CC, "-O2", g, "-Wall", *flags, "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
     # gcc leaves the nop a float compare needs to its assembler, which this one
     # does not add in front of a branch whose delay slot gcc has filled
