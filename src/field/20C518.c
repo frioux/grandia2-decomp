@@ -20,9 +20,8 @@ extern void func_0020CF50(s32);
 /* loads the party's models one a call; 1 when done */
 s32 func_0020C518(void) {
     if (D_0023A8E0 == 0) {
-        D_00239840.count = 0;
+        D_00239840.count = (D_0023A8E4 = 0);
         D_0023A8E0 = 1;
-        D_0023A8E4 = 0;
     }
     if ((D_0023A358->members >> (7 - D_0023A8E4)) & 1) {
         s32 id = D_0023A8E4 + 1;
@@ -32,7 +31,9 @@ s32 func_0020C518(void) {
     }
     D_0023A8E4++;
     if (D_00239840.count >= 4 || D_0023A8E4 == 8) {
-        D_0023A8E0 = 0;
+        do {
+            D_0023A8E0 = 0;
+        } while (0);
         return 1;
     }
     return 0;

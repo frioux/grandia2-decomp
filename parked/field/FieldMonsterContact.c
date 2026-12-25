@@ -51,7 +51,7 @@ extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
 extern Monster *func_001D51C8(s32);
 extern s32 FieldModelTouchesParty(Model *);
-extern void FieldBattleStart(Monster *);
+extern void func_001FB0E8(Monster *);
 extern s32 func_002074E8(void);
 extern s32 func_002075C0(s32, s32, s32);
 extern void func_00207618(s32, s32, s32);
@@ -102,7 +102,7 @@ void FieldMonsterContact(void) {
                 }
                 D_00239360 = 1;
                 D_00239364 = 0;
-                FieldBattleStart(monster);
+                func_001FB0E8(monster);
                 return;
             }
             for (j = 1; j < 4; j++) {
@@ -126,7 +126,7 @@ void FieldMonsterContact(void) {
                         }
                         D_00239360 = 1;
                         D_00239364 = 0;
-                        FieldBattleStart(monster);
+                        func_001FB0E8(monster);
                         break;
                     }
                 }

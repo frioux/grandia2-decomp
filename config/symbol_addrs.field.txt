@@ -264,7 +264,6 @@ FieldStateBattle = 0x001FB380;
 FieldStateMap1000 = 0x001FA588;
 FieldSetState = 0x00207558;
 FieldGetState = 0x00207568;
-FieldBattleStart = 0x001FB0E8;
 FieldBattleParamsFill = 0x001FADE0;
 FieldBattleLoadTick = 0x001FB228;
 FieldBattleRun = 0x001FB1F8;

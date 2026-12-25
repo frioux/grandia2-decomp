@@ -302,7 +302,7 @@ s8 *func_001F2B88(s32 id);
 void func_001F3110(s16 id);
 void func_001F7A48(s32 a, s32 b);
 void func_001F7AB0(s32 a, f32 b);
-s32 FieldBattleStart(s32 arg);
+s32 func_001FB0E8(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
 void func_00213CA8(s32 arg);
@@ -450,7 +450,7 @@ void MsgRunCommands(void) {
                     b[1] = *(D_00236E24++);
                     b[2] = *(D_00236E24++);
                     ScriptVarWrite(0, 0x120, b[1]);
-                    FieldBattleStart(func_001D5238(b[2]));
+                    func_001FB0E8(func_001D5238(b[2]));
                     D_00236E24 += 2;
                     return;
                 case 6:

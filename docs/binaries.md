@@ -164,7 +164,7 @@ tables. It leaves the loop when the tick returns below 0 (never does), or when
 | 0 | starting up, then asking for the first map | `FieldStateBoot` 0x1F92F8, 0x1FAAF8 | `func_001F91E8` |
 | 1 | changing map | `FieldStateMapChange` 0x1F9E48, then 0x1FAAF8 if 0x239440 is 0 | `FieldMapRequest` |
 | 2 | walking about, with the field menu and the shop on top | 0x1FABC0 (first time only), `FieldStatePlay` 0x1FA600 | end of 1, end of 3 |
-| 3 | a battle | `FieldStateBattle` 0x1FB380, then 0x1F7510 | `FieldBattleStart` 0x1FB0E8 |
+| 3 | a battle | `FieldStateBattle` 0x1FB380, then 0x1F7510 | `func_001FB0E8` 0x1FB0E8 |
 | 4 | nothing: no call of `FieldSetState` passes 4 | | |
 | 5 | changing to a map numbered 0x1000 to 0x1FFF | `FieldStateMapChange1000` 0x1FA178 | `FieldMapRequest` |
 | 6 | on such a map | `FieldStateMap1000` 0x1FA588 | end of 5 |
@@ -207,7 +207,7 @@ a point-and-go map screen).
 A battle is state 3 of the field: `FIELD.BIN` stays in memory and `BATTLE.BIN`
 is loaded below it at 0x108000.
 
-`FieldBattleStart(encounter)` 0x1FB0E8 (matched) is called when the party
+`func_001FB0E8(encounter)` 0x1FB0E8 (matched) is called when the party
 touches a monster (`FieldMonsterContact`), by script code 0x07 sub 5, and from
 0x1EEB98. It enters state 3, fills the parameter block for the battle
 (`FieldBattleParamsFill`, parked: party members, monster groups, pointers to the
