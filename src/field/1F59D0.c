@@ -15,3 +15,39 @@ void func_001F59F8(void *arg0, s32 arg1, s32 arg2) {
     }
     *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
 }
+
+typedef struct Character {
+    s16 id;
+    s8 group;
+    s8 member;
+    s8 state;
+    u8 pad5[0x1F];
+    struct Character *next;
+} Character;
+
+typedef struct {
+    s32 used;
+    Character character;
+} CharacterSlot;
+
+typedef struct {
+    s32 capacity;
+    CharacterSlot slots[1];
+} CharacterPool;
+
+extern CharacterPool *func_00208AE0(s32);
+extern CharacterPool *D_002471C0;
+extern Character *D_002471C8;
+
+/* empties the character pool and the character list */
+void func_001F5A20(void) {
+    CharacterPool *pool;
+    s32 i;
+
+    D_002471C0 = pool = func_00208AE0(0x2C04);
+    D_002471C0->capacity = 0x100;
+    for (i = 0; i < D_002471C0->capacity; i++) {
+        D_002471C0->slots[i].used = 0;
+    }
+    D_002471C8 = NULL;
+}
