@@ -1,0 +1,109 @@
+#include "common.h"
+
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} SdPlayRequest;
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    f32 position[3];
+} SdPlayAtRequest;
+typedef struct  {
+    s32 handle;
+    s32 volume;
+    s32 time;
+} SdVolumeRequest;
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+    s32 unkC;
+} SdStreamRequest;
+typedef struct  {
+    s32 unk0;
+    s32 bank;
+    void *data;
+    s32 unkC;
+} SdBankRequest;
+typedef struct  {
+    s8 used;
+    u8 unk1;
+    s16 sound;
+    u8 state;
+    u8 unk5;
+    s16 unk6;
+} SoundSlot;
+typedef struct  {
+    s16 key;
+    s16 unk2;
+} SoundEntry;
+typedef struct  {
+    s32 voiceCount;
+    u8 *voices;
+    s32 slotCount;
+    SoundSlot *slots;
+    s32 entryCount;
+    SoundEntry entries[0x10];
+} SoundWork;
+typedef struct  {
+    s32 unk0;
+    s32 unk4;
+} FileInfo;
+extern SoundWork D_0017FBC0;
+extern char D_00183080[];
+extern char D_00183088[];
+extern void func_0017B438(char *);
+extern FileInfo *func_0017B410(char *, s32);
+extern void *func_0017D180(s32);
+
+s32 func_0017BEB0(void) {
+    s32 pad[4];
+    SdBankRequest request;
+    s32 sector;
+    s32 size;
+    FileInfo *file;
+    s32 i;
+    s32 j;
+    SoundSlot *slot;
+    func_0017B438(D_00183080);
+    file = func_0017B410(D_00183088, 0);
+    if (file != 0) {
+        (*((void (**)(FileInfo *, s32 *)) 0x100354))(file, &sector);
+        (*((void (**)(FileInfo *, s32 *)) 0x100350))(file, &size);
+        (*((s32 (**)(FileInfo *, s32)) 0x100398))(file, size);
+        request.unk0 = 0;
+        request.bank = -1;
+        request.data = (void *) file->unk4;
+        request.unkC = size;
+        ((s32 (**)(void *)) 0x102220)[0](&request);
+        (*((void (**)(FileInfo *)) 0x100308))(file);
+        for (j = 0; j < 20; j++) {
+            (*((void (**)(void)) 0x100AB0))();
+        }
+        D_0017FBC0.voiceCount = 0;
+    } else {
+        D_0017FBC0.voiceCount = 0;
+    }
+    D_0017FBC0.voices = func_0017D180(0x1B00);
+    D_0017FBC0.slots = func_0017D180(0x800);
+    D_0017FBC0.slotCount = 0x40;
+    for (i = 0; i < 0x100; i++) {
+        slot = &D_0017FBC0.slots[i];
+        slot->used = 0;
+        slot->unk1 = 0;
+        slot->sound = 0;
+        slot->state = 0;
+        slot->unk5 = 0;
+        slot->unk6 = 0;
+    }
+    D_0017FBC0.entryCount = 0x10;
+    for (i = 0; i < 0x10; i++) {
+        D_0017FBC0.entries[i].key = -1;
+        D_0017FBC0.entries[i].unk2 = 0;
+    }
+    return 0;
+}

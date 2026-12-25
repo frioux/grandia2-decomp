@@ -1,0 +1,52 @@
+/* Parked, SePlayHeld. The same body as func_0010FE10 with handles 0x40-0x5F. */
+#include "common.h"
+#include "battle.h"
+#pragma nosched
+
+extern s32 D_0016CB3C;
+extern s32 D_0016CB44;
+extern s32 D_0016CB48[];
+
+s32 SePlayHeld(s32 sound, f32 *position) {
+    SdPlayRequest request;
+    SdPlayAtRequest at;
+    SdVolumeRequest volume;
+    s32 i;
+
+    if (D_0016CB44 >= 0x10) {
+        return -1;
+    }
+    for (i = 0; i < D_0016CB44; i++) {
+        if (D_0016CB48[i] == sound) {
+            return -1;
+        }
+    }
+    D_0016CB48[D_0016CB44++] = sound;
+    if (++D_0016CB3C >= 0x60) {
+        D_0016CB3C = 0x40;
+    }
+    if (position == 0) {
+        request.sound = sound;
+        request.handle = D_0016CB3C;
+        request.unk8 = 0;
+        request.unkC = 0;
+        request.unk10 = 0;
+        if (mSdPlay(&request) != 0) {
+            mSdStop(D_0016CB3C);
+        }
+    } else {
+        at.sound = sound;
+        at.handle = D_0016CB3C;
+        at.position[0] = position[0];
+        at.position[1] = position[1];
+        at.position[2] = position[2];
+        if (mSdPlayAt(&at) != 0) {
+            mSdStop(D_0016CB3C);
+        }
+    }
+    volume.handle = D_0016CB3C;
+    volume.volume = 0xFF;
+    volume.time = 0;
+    mSdSetVolume(&volume);
+    return D_0016CB3C;
+}
