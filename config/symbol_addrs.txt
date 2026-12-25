@@ -240,7 +240,7 @@ njSetPaletteData = 0x00274490;
 sceMpegGetPicture = 0x00278678;
 sceGsExecStoreImage = 0x002862D8;
 sceGsDefDispEnv = 0x00286968;
-sceSifWriteBackDCache = 0x00295248;
+sceCdReadChain = 0x00295248; // prints "call CdReadChain"
 sceCdStRead = 0x00296FC8;
 sceCdStPause = 0x00297138;
 sceCdStResume = 0x00297188;
@@ -305,3 +305,59 @@ sdSetVolume = 0x0027A8C0;
 sdPlayStream = 0x0027AAD8;
 sdLoadBank = 0x0027B388;
 sdFindHandle = 0x0027BAB0;
+
+// The IOP link (sound driver), 0x274D18-0x275198: names from what they do.
+iopBindDriver = 0x00274D18;
+iopUpdate = 0x00274E10;
+iopSendName = 0x00274E78;
+iopLoadModule = 0x00274F10;
+iopDmaDone = 0x00274F98;
+iopCommand = 0x00274FD0;
+iopSendCommands = 0x00275060;
+iopStatusReady = 0x00275110;
+iopFetchStatus = 0x00275148;
+iopDelay = 0x00275198;
+
+// SDK, from the order libraries call them and the strings they print.
+sceSifInitRpc = 0x002A7240;
+sceSifBindRpc = 0x002A78D0;
+sceSifCallRpc = 0x002A7AA0;
+sceSifCheckStatRpc = 0x002A7C90;
+sceSifGetOtherData = 0x002A7678;
+sceSifLoadModule = 0x002A9670;
+sceSifRebootIop = 0x002A9B50;
+sceSifSyncIop = 0x002A9B08;
+sceCdInit = 0x00296028;
+sceCdMmode = 0x00296968;
+memcpy = 0x0029ADF0;
+memset = 0x0029AEA0;
+printf = 0x0029AFB0;
+strcmp = 0x0029C48C;
+strcpy = 0x0029C5D0;
+
+// The disc file layer on top of the IOP link: ISO 9660 directory tree, four
+// read handles, buffered reads.
+fsInit = 0x002751C8;
+fsReadFile = 0x002752E0;
+fsReadPart = 0x00275340;
+fsFind = 0x002754C8;
+fsDiscStatus = 0x002755F8;
+fsPushDirectory = 0x00275638;
+fsPopDirectory = 0x00275678;
+fsOpen = 0x002756B0;
+fsTell = 0x002757E8;
+fsClose = 0x00275828;
+fsSeek = 0x002758D0;
+fsRead = 0x00275930;
+fsTransfer = 0x00275A10;
+fsStartTransfer = 0x00275A98;
+fsAvailable = 0x00275BE0;
+fsSkip = 0x00275C68;
+fsPumpTransfer = 0x00275CC8;
+fsWrite = 0x00275E08;
+fsPumpWrite = 0x00275F48;
+fsReadTree = 0x00276070;
+fsParseRecord = 0x00276280;
+fsReadSectors = 0x00276390;
+fsTransferDone = 0x002764A8;
+fsFetch = 0x002764E0;

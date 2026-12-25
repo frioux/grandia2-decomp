@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_00274E10(void);
-extern s32 func_002755F8(u8 *);
+extern void iopUpdate(void);
+extern s32 fsDiscStatus(u8 *);
 extern void func_00279E00(void);
 
 void func_00254E50(void) {
@@ -35,7 +35,7 @@ void func_00254E98(void) {
 }
 
 void func_00254EA0(void) {
-    func_00274E10();
+    iopUpdate();
 }
 
 void func_00254EA8(void) {
@@ -48,9 +48,9 @@ s32 func_00254EB8(void) {
     u8 buf[32];
     s32 state;
 
-    while ((state = func_002755F8(buf)) == 1) {
+    while ((state = fsDiscStatus(buf)) == 1) {
         func_00279E00();
-        func_00274E10();
+        iopUpdate();
     }
     switch (state) {
     case 10:

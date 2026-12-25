@@ -6,7 +6,7 @@ extern void func_00278EE0(s32 *);
 extern s32 D_003F36E0;
 extern void func_002790E0(s32 *);
 extern void func_00279218(s32 *);
-extern void func_00274E10();
+extern void iopUpdate();
 
 s32 func_00278758(void) {
     return 0x1;
@@ -32,7 +32,7 @@ s32 func_002787C0(void) {
 s32 func_002787E8(void) {
     s32 var_v0;
 
-    func_00274E10();
+    iopUpdate();
     var_v0 = 0x18F;
     do {
         var_v0 -= 1;
