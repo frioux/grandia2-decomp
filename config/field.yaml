@@ -469,6 +469,8 @@ segments:
       - [0x043850, asm, 1BB850]
       - [0x043BC8, c, 1BBBC8]
       - [0x043EA8, asm, 1BBEA8]
+      - [0x043F78, c, 1BBF78]
+      - [0x044248, asm, 1BC248]
       - [0x0443B0, c, 1BC3B0]
       - [0x0444C8, asm, 1BC4C8]
       - [0x045108, c, 1BD108]

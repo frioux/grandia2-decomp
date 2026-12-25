@@ -1,0 +1,54 @@
+#include "common.h"
+#include "field_draw.h"
+
+typedef union {
+    s32 all;
+    struct {
+        u8 b;
+        u8 g;
+        u8 r;
+        u8 a;
+    } c;
+} Argb8;
+
+extern volatile s32 D_002378C0; /* the frame count */
+extern s32 func_001BEC90(f32 hue);
+extern void func_001BE3C0();
+
+#define Hue(i) (((D_002378C0 + (i) * 0x20) % 128) * (1.0f / 128.0f) * 65536.0f)
+
+/* a swaying, colour-cycling frame around a chosen thing */
+void func_001BBF78(s32 width, s32 height, f32 x, f32 y) {
+    NJS_POINT2COL poly;
+    NJS_POINT2 points[4];
+    Argb8 colors[4];
+    u8 uv[0x10];
+    Argb8 *colored;
+    f32 left;
+    f32 right;
+    f32 top;
+    f32 bottom;
+
+    poly.p = points;
+    poly.col = colors;
+    poly.tex = uv;
+    poly.num = 4;
+    ((Argb8 *)poly.col)[0].all = func_001BEC90(Hue(0));
+    ((Argb8 *)poly.col)[1].all = func_001BEC90(Hue(1));
+    ((Argb8 *)poly.col)[2].all = func_001BEC90(Hue(2));
+    ((Argb8 *)poly.col)[3].all = func_001BEC90(Hue(3));
+    colored = poly.col;
+    colored[3].c.a = 0xFF;
+    colored[2].c.a = 0xFF;
+    colored[1].c.a = 0xFF;
+    colored[0].c.a = 0xFF;
+    left = x - __builtin_fabsf(D_002378C0 % 16 - 16.0f);
+    right = x + width + __builtin_fabsf(D_002378C0 % 16 - 16.0f);
+    top = y - __builtin_fabsf(D_002378C0 % 16 - 16.0f) * 0.25f;
+    bottom = y + height + __builtin_fabsf(D_002378C0 % 16 - 16.0f) * 0.25f;
+    poly.p[0].y = poly.p[1].y = top;
+    poly.p[1].x = poly.p[2].x = right;
+    poly.p[0].x = poly.p[3].x = left;
+    poly.p[2].y = poly.p[3].y = bottom;
+    func_001BE3C0(&poly, 4, -6.0, 0x40);
+}
