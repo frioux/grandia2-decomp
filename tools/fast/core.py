@@ -257,6 +257,10 @@ class Engine:
                 for key, text, names, g in jobs:
                     if finished.is_set():
                         break
+                    # an unknown name must fail here: once counted, the
+                    # reader waits for its result
+                    for name in names:
+                        self.binary.target(name)
                     keys[self.count] = key
                     state["submitted"] += len(names)
                     for _ in names:
