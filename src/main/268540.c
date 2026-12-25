@@ -64,3 +64,53 @@ void func_00268560(NJS_OBJECT *object) {
         object = object->sibling;
     } while (object != 0);
 }
+
+extern char D_003FDCC8[];
+extern void func_002A6A80(const char *, ...);
+extern s32 func_0025B178(f32 *);
+extern s32 func_00268D38(f32 *, NJS_OBJECT *, s32);
+extern s32 func_0025ABF0(s32);
+
+/* draw a model tree while a motion is running */
+void func_00268700(NJS_OBJECT *object, s32 clip) {
+    s32 draw = 1;
+    u32 flags;
+    s32 moved;
+
+    if (object == 0) {
+        func_002A6A80(D_003FDCC8, D_002E71A4, 0, clip);
+        D_002E71A4++;
+        D_00BB8B00++;
+        return;
+    }
+    flags = object->evalflags;
+    func_0025B178(0);
+    moved = func_00268D38(D_002E6BA0, object, 0);
+    if ((flags & 7) != 7 && !moved) {
+        if (!(flags & 1)) {
+            func_0025D780(&object->pos);
+        }
+        if (!(flags & 2)) {
+            func_0025BDF8(object->ang, flags & 0x20);
+        }
+        if (!(flags & 4)) {
+            if (object->scl.x == 0.0f || object->scl.y == 0.0f || object->scl.z == 0.0f) {
+                draw = 0;
+            } else {
+                func_0025C4F8(&object->scl);
+            }
+        }
+    }
+    if (!(flags & 8) && draw) {
+        func_00268310(object->model, clip, flags);
+    }
+    D_00BB8B00++;
+    D_002E71A4++;
+    if (!(flags & 0x10)) {
+        func_00268700(object->child, clip);
+    }
+    func_0025ABF0(1);
+    if (object->sibling != 0) {
+        func_00268700(object->sibling, clip);
+    }
+}
