@@ -1,0 +1,43 @@
+#include "common.h"
+
+typedef struct Node001189D8 {
+    s32 flags;
+    void *model;
+    u8 pad8[0x24];
+    struct Node001189D8 *child;
+    struct Node001189D8 *next;
+} Node001189D8;
+
+typedef struct {
+    s32 top;
+    void (*callback)(Node001189D8 *, s32);
+    s32 marks[1];
+} MarkStack001189D8;
+
+extern MarkStack001189D8 D_00164ED0;
+extern s32 D_0016CC90;
+
+void func_001189D8(Node001189D8 *node) {
+    Node001189D8 *other;
+
+  next:
+        if (D_00164ED0.top >= 0 && D_00164ED0.marks[D_00164ED0.top] == ++D_0016CC90) {
+            D_00164ED0.callback(node, D_0016CC90 + 0x1000);
+            while (D_00164ED0.marks[--D_00164ED0.top] == D_0016CC90) {
+            }
+        }
+        (*(void (**)(void))0x10087C)();
+        (*(void (**)(s32, Node001189D8 *, s32))0x1004BC)(0, node, 0);
+        if (node->model != 0 && !(node->flags & 8)) {
+            (*(void (**)(void *))0x100484)(node->model);
+        }
+        if (node->child != 0) {
+            func_001189D8(node->child);
+        }
+        (*(void (**)(void))0x10080C)();
+        other = node->next;
+        node = other;
+        if (other != 0) {
+            goto next;
+        }
+}

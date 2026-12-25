@@ -1,0 +1,40 @@
+#include "common.h"
+
+typedef struct {
+    s32 width;
+    s32 height;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+} Surface001173A0;
+
+extern void func_0010C048(void *, s32, s32);
+
+void func_001173A0(void *tex, s32 flags) {
+    void *image;
+    s32 wide = flags & 0x200;
+    Surface001173A0 surface;
+
+    if (wide) {
+        image = (*(void *(**)(s32))0x1017A8)(0x8000);
+        func_0010C048(image, 0x2000, 0);
+    } else {
+        image = (*(void *(**)(s32))0x1017A8)(0x4000);
+        func_0010C048(image, 0x1000, 0);
+    }
+    if (wide) {
+        surface.unk18 = surface.width = 0x200;
+    } else {
+        surface.unk18 = surface.width = 0x100;
+    }
+    surface.unk8 = 0;
+    surface.height = 0x20;
+    surface.unkC = 0;
+    surface.unk10 = 0;
+    surface.unk14 = 0;
+    (*(void (**)(void *, void *, s32, Surface001173A0 *))0x1008C0)(tex, image, 0x40000000, &surface);
+    (*(void (**)(void *))0x101798)(image);
+    NO_TAIL_CALL();
+}

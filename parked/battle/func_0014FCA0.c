@@ -1,0 +1,66 @@
+#include "common.h"
+
+typedef struct {
+    void *unk0;
+    void *unk4;
+    s32 unk8;
+    u32 **textures;
+    s32 state;
+} LoadWork;
+
+typedef struct {
+    u8 unk0[0x118];
+    LoadWork *work;
+    s32 unk11C;
+    s32 *record;
+} BattleObject;
+
+extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
+extern u8 *PackEntry(s32 *pack, s32 i);
+extern void *PackEntryCopy(s32 *pack, s32 i);
+extern void *func_0010F748(u8 **stream);
+extern void func_0010F570(void *block);
+extern void func_0010F878(s32 *pack, void *textures);
+extern s32 *D_00161874;
+extern void *D_001661A8;
+
+void func_0014FCA0(BattleObject *object) {
+    LoadWork *work = object->work;
+    s32 *record = object->record;
+    u8 *stream;
+    u8 *next;
+    u32 **textures;
+    u32 *p;
+    s32 *pack;
+
+    switch (work->state) {
+    case 1:
+        if (ArchiveReadAsync(4, (*record - 1) * 16 | 2, 0) != 0) {
+            stream = PackEntry(D_00161874, 0);
+            work->unk0 = func_0010F748(&stream);
+            work->unk4 = PackEntryCopy(D_00161874, 1);
+            D_001661A8 = 0;
+            if (*record == 3) {
+                work->state++;
+            } else {
+                func_0010F570(D_00161874);
+                work->state = 0;
+            }
+        }
+        break;
+    case 2:
+        textures = work->textures;
+        next = PackEntry(D_00161874, 2);
+        D_001661A8 = func_0010F748(&next);
+        p = func_0010F748(&next);
+        textures[0] = p;
+        pack = D_00161874;
+        *p &= ~7;
+        next = PackEntry(pack, 3);
+        textures[1] = func_0010F748(&next);
+        func_0010F878(D_00161874, D_001661A8);
+        func_0010F570(D_00161874);
+        work->state = 0;
+        break;
+    }
+}
