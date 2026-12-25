@@ -150,5 +150,8 @@ address" or "keeps its tests apart":
 | a global compare or load kept in another register | a `static __inline__` around the read or the compare (`Listed(i, n)`) |
 | registers of three adjacent stores | try their other orders: two of the six usually match |
 | a `case` that only repeats the default still has its own compare | give it a block of its own with the same body |
-| a counter bumped one instruction early or late | move the `++` into the last use (`x | line++`) |
+| a counter bumped one instruction early or late | move the `++` into the last use (`x \| line++`) |
+| registers in a second loop | count it with the first loop's variable |
+| `addu` with its operands swapped | write the sum in integers, in the disc's order: `(s32)base + (i << 4)` |
+| compare constants left in `v0` as the result of a chain of `!=` | a non-`void` function that only returns in one arm; the last constant in a local |
 
