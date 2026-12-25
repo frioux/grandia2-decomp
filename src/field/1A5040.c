@@ -20,11 +20,33 @@ typedef struct {
 } TextRender;
 
 typedef struct {
-    u8 pad0[0x44];
+    u8 pad0[0x38];
+    s16 need[6]; /* points needed for each rank */
     u8 name[0x28];
 } Entry;
 
+typedef struct {
+    s8 entry;
+    s8 rank;
+    u16 value;
+} Slot;
+
+typedef struct {
+    Slot slot[6];
+} Row;
+
+typedef struct {
+    u8 pad0[8];
+    s32 points;
+} Save;
+
 extern Entry *D_0023A37C;
+extern Row *D_0023A380;
+extern Save *D_0023A358;
+extern u16 D_002397EC;
+extern u8 D_00236DF9; /* text colour */
+extern s32 D_002388E0[];
+extern s32 D_002397D8;
 extern s32 D_002388EC;
 extern s32 D_002397E0;
 
@@ -32,6 +54,7 @@ void func_001A3FE0(s16 item, s32 row);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 void func_0019FE38(TextRender *render, s32 length);
 void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+void func_001A4BB0(s32 id, s32 index, s32 line, s32 member);
 
 void func_001A5040(s32 member, s32 row) {
     Member *m = &D_0023A360[member];
@@ -65,4 +88,40 @@ void func_001A50D0(s32 index, u16 value) {
         r.text = entry->name;
         func_0019FE38(&r, 0x28);
     }
+}
+
+/* Lists the six skills of `member` from text line `line` on, greying the ones
+ * whose next rank costs more than the points held. */
+void func_001A5180(s32 member, s32 line) {
+    Row *row = D_0023A380;
+    Save *save = D_0023A358;
+    s32 i;
+
+    row += member + 1;
+    for (i = 0; i < 6; i++) {
+        Entry *entry = D_0023A37C;
+
+        entry += row->slot[i].entry;
+        if (D_002397EC == 0x4010) {
+            s32 rank = row->slot[i].rank;
+
+            if (save->points < entry->need[rank]) {
+                D_00236DF9 = 0xE;
+            } else if (rank < 5) {
+                D_00236DF9 = 0xF;
+            } else {
+                D_00236DF9 = 0xE;
+            }
+        } else {
+            D_00236DF9 = 0xE;
+        }
+        if (row->slot[i].entry == 0 || ScriptVarCompare(1, 8, row->slot[i].value, 4) != 0) {
+            func_0019FA00(D_002388E0[1], &D_002397D8, line++, 0x100);
+        } else if (row->slot[i].rank == 0) {
+            func_0019FA00(D_002388E0[0], &D_002397D8, line++, 0x100);
+        } else {
+            func_001A4BB0(-1, row->slot[i].entry, line++, member);
+        }
+    }
+    D_00236DF9 = 0xF;
 }
