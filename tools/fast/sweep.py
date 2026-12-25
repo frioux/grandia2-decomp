@@ -83,7 +83,10 @@ def keep_near(binary, func, text, g):
 def win(binary, func, text, g):
     path = OUT / f"wins/{binary}/{func}.c"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(csource.with_marker(csource.clean(csource.preprocess(text)), g))
+    text = csource.clean(csource.preprocess(text))
+    # the permuter's inline helpers would otherwise be emitted on their own too
+    text = re.sub(r"^inline ", "static inline ", text, flags=re.M)
+    path.write_text(csource.with_marker(text, g))
 
 
 def drafts_of(binary, limit, jobs):
