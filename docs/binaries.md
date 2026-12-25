@@ -48,6 +48,8 @@ copy of libgcc's software floating point (GCC's `fp-bit.c`, double and single
 precision, built without denormal support). `src/lib/fp-bit.c` is the shared
 source; one C file per precision in each `src/<binary>/` includes it.
 
+`src/lib/muldi3.c` is the 64-bit multiply (`__muldi3`), which follows them.
+
 ## Loading
 
 `LoadProgram(number, argument)` at 0x250228 reads the table at 0x2AF204: one
