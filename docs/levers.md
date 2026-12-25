@@ -27,6 +27,10 @@ it is what `(s32)value` assembles to on this CPU. The old assembler also left a
 branch's delay slot empty after `mtc1` / `cvt.s.w`, and never put a divide or
 square root in one; the build does the same.
 
+The interrupt-disable retry loop is three separate `__asm__` statements (`di`,
+`sync.p`, `mfc0`), not one: the compiler counts them when it pads a short loop.
+`ei` is never in a delay slot either.
+
 ## Shapes that have mattered
 
 - A recursive walk over siblings: `node = node->next; goto top;`, or

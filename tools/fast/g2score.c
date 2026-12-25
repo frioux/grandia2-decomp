@@ -493,7 +493,7 @@ static char *volatile_slots(char *text, size_t *len) {
  * delay slot of the jump or branch after it, nor a divide or square root
  * (compile.py does the same). Returns the new text. */
 static char *convert_slots(char *text, size_t *len) {
-    if (!strstr(text, "\tcvt.s.w\t") && !strstr(text, "\tdiv.s\t") && !strstr(text, "sqrt.s\t")) return text;
+    if (!strstr(text, "\tcvt.s.w\t") && !strstr(text, "\tei\n") && !strstr(text, "\tdiv.s\t") && !strstr(text, "sqrt.s\t")) return text;
     char *out = NULL;
     size_t size = 0;
     FILE *f = open_memstream(&out, &size);
@@ -511,7 +511,11 @@ static char *convert_slots(char *text, size_t *len) {
         } else {
             fwrite(line, 1, next - line, f);
         }
-        converted = (moved >= 0 && sscanf(line, "\tcvt.s.w\t$f%d,$f%d", &to, &from) == 2 && from == moved) ||
+        if (memmem(line, next - line, "#NO_APP", 7)) {
+            line = next;
+            continue; /* keeps the mark an ei inside the asm left */
+        }
+        converted = !strncmp(line, "\tei\n", 4) || (moved >= 0 && sscanf(line, "\tcvt.s.w\t$f%d,$f%d", &to, &from) == 2 && from == moved) ||
                     !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\trsqrt.s\t", 9);
         moved = sscanf(line, "\tmtc1\t$%d,$f%d", &from, &reg) == 2 ? reg : -1;
         line = next;
