@@ -3,7 +3,22 @@
 Where to look to add voice to dialogue. Addresses are in the running game;
 `FIELD.BIN` ones are valid while the field overlay is loaded. "Seen" means
 read from the code; "likely" means inferred from how it is used. Nothing here
-has been confirmed in a running game yet.
+has been confirmed in a running game unless it says so under "Tried".
+
+## Tried
+
+`src/mod/field/voice_hook.c` (`make mod-test`) redirects the calls to
+`MsgRequest` (10) and `MsgTick` (6). In PCSX2, a box opened by the field's
+start map closes by itself 90 frames after the mod sets bit 0x2 of the button
+word below; the unmodified game keeps it open. So:
+
+- `MsgRequest` returns 0 when it shows the message;
+- a confirm press can be made up in `MsgTick`, which ends a line's last page as
+  well as the others. The auto-advance timer at 0x236E9C alone does not close
+  a message's last page.
+
+The mod also calls `MsgPlaySound(1)` as the box opens. That the call returns is
+tested; that it is audible has not been checked (the tests run without audio).
 
 ## Field message window (`FIELD.BIN`)
 
