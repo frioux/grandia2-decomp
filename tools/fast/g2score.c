@@ -489,6 +489,29 @@ static char *volatile_slots(char *text, size_t *len) {
     return out;
 }
 
+/* Every float divide and square root on the disc has two nops in front of it
+ * (compile.py does the same). Returns the new text. */
+static char *divide_nops(char *text, size_t *len) {
+    if (!strstr(text, "\tdiv.s\t") && !strstr(text, "sqrt.s\t")) return text;
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        if (!strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\trsqrt.s\t", 9))
+            fputs("\tnop\n\tnop\n", f);
+        fwrite(line, 1, next - line, f);
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
 /* Jump tables are 16-aligned in the original files; in a piece of .rodata that
  * starts `skew` bytes past such a boundary they pad differently (compile.py
  * does the same). Returns 0 if there is nothing to change. */
@@ -634,6 +657,7 @@ static void process(struct job *j, int worker) {
     size_t between = len;
     asmtext = double_then_branch(asmtext, &len);
     asmtext = volatile_slots(asmtext, &len);
+    asmtext = divide_nops(asmtext, &len);
     if (len != before || len != between) {
         FILE *fixed = fopen(s, "wb");
         if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
