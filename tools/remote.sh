@@ -1,0 +1,25 @@
+#!/bin/sh
+# Copy the repository to a Linux build machine and run a command there in the
+# build container.
+#   tools/remote.sh make -j16 check
+# REMOTE      ssh host (default nobara-pc)
+# REMOTE_DIR  directory there (default grandia2/work/repo, relative to $HOME)
+# REMOTE_DISC the extracted disc there (default grandia2/disc)
+# Game data and build output stay on the build machine.
+set -e
+repo=$(cd "$(dirname "$0")/.." && pwd)
+host=${REMOTE:-nobara-pc}
+dir=${REMOTE_DIR:-grandia2/work/repo}
+disc=${REMOTE_DISC:-grandia2/disc}
+ssh "$host" "mkdir -p '$dir'"
+# excluded paths are also protected from --delete
+rsync -a --delete --exclude=.git --exclude=/disc --exclude=/iso --exclude=/asm \
+    --exclude=/assets --exclude=/build --exclude=/linker_scripts \
+    --exclude=/tools/compilers --exclude=/tools/voice --exclude=__pycache__ \
+    --exclude=.splache "$repo/" "$host:$dir/"
+[ $# -gt 0 ] || exit 0
+args=
+for a in "$@"; do
+    args="$args '$(printf %s "$a" | sed "s/'/'\\\\''/g")'"
+done
+ssh "$host" "cd '$dir' && DISC=\"\$HOME/$disc\" tools/docker.sh $args"

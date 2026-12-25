@@ -1,6 +1,15 @@
 data/
 disc/
+iso/
+asm/
+assets/
+build/
+linker_scripts/
+tools/compilers/
 __pycache__/
+*.o
 *.wav
 *.iso
 *.7z
+voice
+.splache
