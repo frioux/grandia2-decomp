@@ -1,3 +1,9 @@
+/* PARKED at score 2990 (7044 bytes, disc 7036). The dispatch, frame and every
+ * case are in place. What differs: the register of the loop's last test of
+ * D_00236DFC (48 places, t0 for v0: a reload register), the order of the
+ * stores and float constants where case 0x16 sub 0 resets the camera, the
+ * restore of the saved words in sub 2 (registers), and register numbering in
+ * the picture subcodes. */
 #include "common.h"
 
 typedef struct  {
@@ -307,6 +313,7 @@ void MsgRunCommands(void) {
     Member record;
     SdStatus stream;
     s32 thread;
+    Member *m;
     MsgCamera *camera = &D_00236DC8;
     s32 i;
     thread = (*((s32 (**)(void)) 0x101828))();
@@ -522,7 +529,6 @@ void MsgRunCommands(void) {
             }
                 break;
             case 0x0E: {
-                Member *m;
                 b[0] = *(D_00236E24++);
                 if (b[0] == 5) {
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
@@ -598,7 +604,7 @@ void MsgRunCommands(void) {
                         func_0020CD48(b[2]);
                         break;
                     case 7: {
-                        Member *m = D_0023A360;
+                        m = D_0023A360;
                         m += b[2] - 1;
                         D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                         if (func_001C8838(b[2] - 1, w[0]) == 1) {
@@ -800,7 +806,6 @@ void MsgRunCommands(void) {
                     func_00192308(0x8DD, 0);
                     break;
                 case 0x02: {
-                    Member *m;
                     b[0] = ScriptVarRead(0, 0x11C);
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A358->vars, D_0023A3B4, 0x400);
                     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A380 + ((b[0] * 0x18) + 0xA8), D_0023A3B8, 0x18);

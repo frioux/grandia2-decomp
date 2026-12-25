@@ -145,26 +145,48 @@ and the rest are characters; a character takes two bytes when the second is
 
 ## Script codes (`MsgRunCommands`, parked)
 
-These run outside text boxes. "Rewind" means the script steps back to the code
-and tries it again next frame. Codes not listed were not worked out.
+These run outside text boxes, and all come from the parked C, which is close
+to the disc's code but does not match it. `MsgRunCommands` reads a code byte,
+runs it and goes on to the next; it returns when a code says to stop. When the
+byte at 0x236DFC is set it instead yields the thread after the code. "Rewind"
+means the script steps back to the code and tries it again next frame.
+Variable 0x120 is where the codes that ask something put the answer.
 
 | Code | Operands | What |
 | --- | --- | --- |
 | 0x00, 0x01, 0x02 | | end the message (`MsgClose`) |
-| 0x03 | u8 op, u16 offset | high nibble of op: 0 return, 1 jump if the last condition was false, 2 jump, 3 call. Target: data + ((op & 0xF) << 16) + offset (matched: `MsgCommandJump`) |
-| 0x04 | u8 | animation bank for code 0x05 |
-| 0x05 | u8 type, u8 index | actor animation; types 2 and 3 rewind until it finishes |
-| 0x07 | u8 0 to 7, operands | shop, inn and similar screens |
-| 0x08, 0x09, 0x0A | u16 (offset, op in the top 3 bits), u8 / u16 / u32 | variable: op 0 set, 1 add, 2 and up compare (sets the condition) |
+| 0x03 | u8 op, u16 | high nibble of op below 4: 0 return, 1 jump if the last condition was false, 2 jump, 3 call; target data + ((op & 0xF) << 16) + offset (matched: `MsgCommandJump`); a jump backwards stops for this frame. 4: the u16 is a game flag (top 3 bits: the value wanted, 0 or not) and the script rewinds until the flag has it. 5: variable 0x120 = a random number below the u16 |
+| 0x04 | u8 | animation bank (the high byte of the numbers in codes 0x05 and 0x10) |
+| 0x05 | u8 type, u8 index | animation or effect `bank * 256 + index`: types 0 and 1 start it and stop for this frame; 2 and 3 rewind until it has finished |
+| 0x06 | u16, u8 | looks up the pair (`func_001D5278`) and, if found, calls `func_001D5100` with it and the u8 |
+| 0x07 | u8 sub, operands | 0, 1: screens `func_00204B60` / `func_00204BB8`, then end; 2: opens a menu screen; 3 (four u8), 4: screens of the record at 0x237168; 5 (two u8): variable 0x120 = the first, opens `func_001FB0E8` for the second; 6, 7: ask for a screen through 0x239805 and 0x239ECD |
+| 0x08, 0x09, 0x0A | u16 (offset, op in the top 3 bits), u8 / u16 / u32 | variable: op 0 set, 1 add, 2 and up compare (sets the condition) (matched: `MsgVarCommand`) |
 | 0x0B | u16 (flag, op in the top 3 bits) | game flag: 0 clear, 1 set, 2 condition and not flag, 3 condition and flag, 4 nothing (matched: `ScriptFlagOp`) |
-| 0x0D | operands | camera |
+| 0x0C | u8 | clears a block of script variables (matched: `ScriptVarClear`): 0 both blocks, 1 the 32-byte one, 2 the 16-byte one, 3 `func_002076E8` |
+| 0x0D | u8 sub, operands | camera and screen: 0 (four u16) move to four values over 16 frames; 1 move back to the default distance; 2 (u8), 3 (u8), 4, 5, 6: fades and other effects |
+| 0x0E | u8 sub, u8 slot if sub is 6, u16 value if sub is 5 or 6 (else two bytes skipped) | the seven party members: 0 restore everything, 1 to 4 restore one value each (HP, two more counters, status), 5 take `value` HP from each (0 halves it), 6 set one member's HP |
+| 0x0F | u8 (sub in the top 3 bits, two bits, member in the low 3) | party member operations; sub 3 has a further u8, sub 7 a further u16 |
+| 0x10 | u8, three u16 | when the u8 is 0: places something (`func_001E42A8(bank * 256 + first, second, third)`) |
+| 0x11 | u8 sub, u16 index | save data counts: 0 variable 0x120 = whether it is not zero, 1 add one, 3 take one (matched) |
+| 0x12 | u8 | nothing |
+| 0x13 | u8 sub, u32 | the save data's word at +4: 0 copy it to variable 0x120, 1 add, 2 subtract (matched) |
 | 0x14 | u8 channel, u8 op, u16 sound, u8 volume | sound, see below |
-| 0x15 | u8 sub, 3 x u8 | volume and fades: sub 0 channel volume, 1 and 2 driver-wide |
-| 0x16 | u8 sub, operands | screens and pictures |
-| 0x17 | u8 box kind | open a text box: 0, 1, 2 dialogue, 0x20 event, 0x40 choice, 0x80 system |
+| 0x15 | u8 sub, 3 x u8 | volume and fades: sub 0 channel volume (channel, volume, time), 1 and 2 driver-wide |
+| 0x16 | u8 sub, operands | screens and pictures, below |
+| 0x17 | u8 box kind | opens a text box (0, 1, 2 dialogue, 0x20 event, 0x40 choice, 0x80 system), sets bit 0x80 of the save data's byte at +0x22, lays out the page with `MsgSkipPage(0x10)` and returns |
 | 0x18 | u8 side, u8 face | portrait and name plate; face 0xFF removes it (matched: `MsgPortraitSet`) |
-| 0x1D | 0xFF, u8 n | wait n frames |
-| 0x1D | u8 channel, u16 position | rewind until the channel's stream has reached the position |
+| 0x1D | 0xFF, u8 n | wait n frames (timer at 0x236EA0) |
+| 0x1D | u8 channel, u16 position | rewind until the channel's stream has reached the position (times 1.2 under flag 0x8CA), then stop for this frame |
+| other | | as the end of 0x17: opens no new box, but returns the same way |
+
+Subcodes of 0x16: 0x00 (u16) saves the game state the screen overwrites and
+starts it with an empty one; 0x01 (u16) opens it and clears the pictures;
+0x02 restores the saved state; 0x03 closes; 0x10 (u8 slot, u16 id, u16 x,
+u16 y, u8), 0x11/0x12 (u8 slot, show/hide), 0x13 (u8 slot, remove), 0x14
+(u8 slot, u8, u16) and 0x15 (u8 slot, u8, two u16) set up the eight pictures
+(18-byte records at 0x2381D0); 0x20/0x21 (two u16) set and clear two masks of
+marks; 0x22 (u16, u8, u8) adds one of four marks. The names of these are
+inferred from how the fields are stored.
 
 ## Page codes (`MsgPageCode`, matched)
 
