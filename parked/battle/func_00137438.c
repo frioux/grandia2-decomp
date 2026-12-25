@@ -1,47 +1,50 @@
 #include "common.h"
+#include "battle.h"
 
 typedef struct {
-    s32 count;
+    s32 hits;
     s32 total;
-    s32 lost;
+    s32 from_hp;
     s32 unkC;
     f32 width;
     s32 delay;
     s32 timer;
-} Unk16FF50;
+} Damage137438;
 
 typedef struct {
-    s32 index;
-    u8 unk4[0x12C];
-    s32 maxHp;
+    s32 id;
+    u8 pad4[0x12C];
+    s32 max_hp;
     s32 hp;
-} Actor;
+} Unit137438;
 
-extern Unk16FF50 D_0016FF50[];
+extern Damage137438 D_16FF50[];
 
-void func_00137438(s32 damage, Actor *actor) {
-    Unk16FF50 *p = &D_0016FF50[actor->index];
+/* Counts damage on a unit's bar. A negative amount only holds it on screen. */
+void func_00137438(s32 amount, Unit137438 *unit) {
+    Damage137438 *bar = &D_16FF50[unit->id];
+    s32 hits = bar->hits;
 
-    if (p->count <= 0) {
-        s32 hp;
-
-        p->total = 0;
-        hp = actor->hp;
-        p->lost = hp;
-        p->unkC = 0;
-        p->count = 0;
-        p->width = (f32)(actor->maxHp - hp) / (f32)actor->maxHp * 76.0f + 4.0f;
-        p->timer = 0;
+    if (hits <= 0) {
+//P
+        bar->total = 0;
+        hits = 0;
+        bar->from_hp = unit->hp;
+        bar->unkC = 0;
+        bar->hits = 0;
+        bar->timer = 0;
+//E
+        bar->width = (f32)(unit->max_hp - unit->hp) / (f32)unit->max_hp * 76.0f + 4.0f;
     }
-    if (damage >= 0) {
-        p->count++;
-        p->total += damage;
+    if (amount >= 0) {
+        bar->hits = ++hits;
+        bar->total += amount;
     } else {
-        p->timer = 0x60;
+        bar->timer = 0x60;
     }
-    if (p->count >= 3) {
-        p->delay = 12;
+    if (hits >= 3) {
+        bar->delay = 0xC;
     } else {
-        p->delay = 0;
+        bar->delay = 0;
     }
 }
