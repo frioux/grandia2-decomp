@@ -1,12 +1,74 @@
-/* Score about 1700 by the scorer, same size and nearly the same code: the order of the prologue and sprite set-up stores. */
+/* Score 1211, same size and nearly the same code: the order of the prologue and sprite set-up stores. */
 #include "common.h"
-#include "field_draw.h"
 
-typedef struct {
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} NJS_POINT3;
+typedef struct  {
+    f32 x;
+    f32 y;
+} NJS_POINT2;
+typedef struct NJS_TEXLIST NJS_TEXLIST;
+typedef struct  {
+    s16 sx;
+    s16 sy;
+    s16 cx;
+    s16 cy;
+    s16 u1;
+    s16 v1;
+    s16 u2;
+    s16 v2;
+    s16 texid;
+    u16 attr;
+} NJS_TEXANIM;
+typedef struct  {
+    NJS_POINT3 p;
+    f32 sx;
+    f32 sy;
+    s32 ang;
+    NJS_TEXLIST *tlist;
+    NJS_TEXANIM *tanim;
+} NJS_SPRITE;
+typedef struct  {
+    NJS_POINT2 *p;
+    void *col;
+    void *tex;
+    u32 num;
+} NJS_POINT2COL;
+typedef struct  {
+    f32 unk0;
+    f32 unk4;
+    f32 x;
+    f32 y;
+    f32 spriteY;
+} ScreenScale;
+extern ScreenScale gScreenScale[];
+extern s32 gScreenScaleIndex;
+
+typedef struct  {
+    s32 unk0;
+    s32 width;
+    s32 height;
+    f32 x;
+    f32 y;
+    f32 alpha;
+    f32 pri;
+} MenuWindow;
+typedef struct  {
+    MenuWindow window;
+    f32 dx;
+    f32 dy;
+    s32 frames;
+} MovingWindow;
+void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
+void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);
+s32 SplitDigits(s32 value, u8 *digits);
+typedef struct  {
     u8 unk0[4];
     s32 money;
 } SaveItems;
-
 extern SaveItems *D_0023A358;
 extern MovingWindow *D_0023848C;
 extern s32 D_00246BCC;
@@ -20,7 +82,6 @@ extern void func_001BF728(MovingWindow *window, s32 style);
 extern void func_001BFD38(MovingWindow *window, s32 style);
 extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 
-/* the frames of the shop screen: its windows, the money and the title */
 void func_001C3E78(void) {
     NJS_SPRITE sprite;
     f32 a;
@@ -29,21 +90,20 @@ void func_001C3E78(void) {
     s32 selling = D_00246BCC;
     MovingWindow *window;
     s32 i;
-
+    window = D_0023848C;
     sprite.tlist = &D_002397D0;
+    sprite.ang = 0;
     sprite.tanim = D_00238370;
     sprite.sx = 1.0f;
-    sprite.ang = 0;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    window = D_0023848C;
     func_00222518(&a, &b);
     for (i = 4; i >= 0; i--, window++) {
         func_001BF728(window, 0);
     }
     func_001BFD38(window, 0);
     window = D_0023848C;
-    if (window->frames == 0 && b == 0.0f) {
+    if ((window->frames == 0) && (b == 0.0f)) {
         sprite.p.x = 32.0f;
         sprite.p.y = 40.0f;
         DrawSprite2D(&sprite, 0, -16.0f, 0x22);
@@ -54,7 +114,10 @@ void func_001C3E78(void) {
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
         D_00238370[2].texid = 13;
         sprite.p.x = window[1].window.x + 120.0f;
-        sprite.p.y = (D_00239830 != 0x30 ? window[1].window.y : window[2].window.y) - 48.0f;
+        sprite.p.y = ((D_00239830 != 0x30) ? (window[1].window.y) : (window[2].window.y)) - 48.0f;
+        do {
+        }
+        while (0);
         DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         sprite.p.x += 108.0f;
         sprite.tlist = &D_002397D0;
@@ -64,7 +127,7 @@ void func_001C3E78(void) {
     }
     sprite.tlist = &D_002397D8;
     sprite.tanim = D_00238370;
-    if (D_00239830 == 0 || selling != 0) {
+    if ((D_00239830 == 0) || (selling != 0)) {
         sprite.p.x = window[2].window.x + 48.0f;
         sprite.p.y = window[2].window.y;
     } else {
