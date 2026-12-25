@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "field_debug.h"
 
 f32 func_00214870(f32 x);
 
@@ -45,3 +46,61 @@ void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
 void func_00191D40(void);
 void func_00191D70(void);
+
+typedef struct {
+    u8 pad0[8];
+    f32 x, y, z;
+} IconPos;
+
+typedef struct {
+    u8 pad0[2];
+    s16 unk2;
+    s8 unk4;
+    s8 unk5;
+    s16 unk6;
+    s16 unk8;
+    u8 padA[6];
+    IconPos *at;
+} Icon;
+
+extern s32 D_00236CA8;
+extern s32 D_00236CB0;
+extern s32 D_00236CB4;
+extern Icon *func_001F3BD0(s16);
+
+void func_00190D80(void) {
+    Icon *icon;
+
+    if (gFieldPad->held & 0x200) {
+        D_00236CA8 = 0;
+        D_00236CB0 = 0;
+        if (gFieldPad->pressed & 0x40) {
+            D_00236CB4 -= 1;
+        }
+        if (gFieldPad->pressed & 0x80) {
+            D_00236CB4 += 1;
+        }
+        if (D_00236CB4 < 0) {
+            D_00236CB4 = 0;
+        }
+    }
+    DebugPrintf(0xA0002, STR_0023FB00);
+    DebugPuts((D_00236CB0 + 5) | 0x10000, STR_0023FB08);
+    DebugPrintf(0xA0003, STR_0023FB10, D_00236CB4);
+    icon = func_001F3BD0(D_00236CB4);
+    if (icon == 0) {
+        D_00236CB4 -= 1;
+    } else {
+        f32 x, y, z;
+
+        DebugPrintf(0x20005, STR_0023FB20, icon->unk2);
+        DebugPrintf(0x20006, STR_0023FB30, icon->unk4);
+        DebugPrintf(0x20007, STR_0023FB40, icon->unk5);
+        DebugPrintf(0x20008, STR_0023FB50, icon->unk6);
+        DebugPrintf(0x20009, STR_0023FB60, icon->unk8);
+        x = icon->at->x;
+        y = icon->at->y;
+        z = icon->at->z;
+        DebugPrintf(0x2000A, STR_0023FB70, x, y, z);
+    }
+}
