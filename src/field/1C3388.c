@@ -4,10 +4,16 @@
 extern MovingWindow *D_0023848C;
 extern MenuWindow D_00242628[];
 
+static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f32 y) {
+    window->width = width;
+    window->height = height;
+    window->x = x;
+    window->y = y;
+}
+
 /* finishes the windows' last slide, then starts one of the screen's slides */
 void func_001C3388(u32 preset) {
     MovingWindow *panel = D_0023848C;
-    f32 new_var;
     s32 i;
 
     for (i = 0; i < 6; i++, panel++) {
@@ -21,13 +27,7 @@ void func_001C3388(u32 preset) {
     switch (preset) {
     case 0:
         for (i = 0; i < 6; i++, panel++) {
-            s32 height = D_00242628[i].height;
-
-            panel->window.width = D_00242628[i].width;
-            new_var = D_00242628[i].y;
-            panel->window.height = height;
-            panel->window.x = D_00242628[i].x;
-            panel->window.y = new_var;
+            SetWindow(&panel->window, D_00242628[i].width, D_00242628[i].height, D_00242628[i].x, D_00242628[i].y);
             panel->window.unk0 = 3;
             panel->window.alpha = 1.0f;
             if (i == 5) {
