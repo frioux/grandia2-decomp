@@ -1,0 +1,80 @@
+# Working on this decompilation
+
+A matching decompilation of Grandia II (USA, PS2, `SLUS_201.94`). Read
+`README.md` for the build and `docs/binaries.md` for the files.
+
+## Rules
+
+- **No game data in the repository, ever**: no disc bytes, extracted assembly,
+  or text and tables taken from the game. The repository is public. Before any
+  push, check `git diff --stat origin/main` lists only source, configs
+  (addresses, names, sizes), docs and tools.
+- `make check` stays green. Commit only when all seven files say `OK`.
+- Stage your own paths explicitly (`git add <paths>`, never `git add -A`).
+- Finish what you start: no `TODO` stubs.
+
+## Running things
+
+Everything that needs the disc or the compilers runs in the build container:
+`tools/docker.sh <command>` on Linux, `tools/remote.sh <command>` from
+elsewhere. `remote.sh` copies the sources over first and copies `config/` and
+`src/` back afterwards, so tools that write there work through it. Don't edit
+those two while a remote command runs.
+
+| Command | Does |
+| --- | --- |
+| `make split` | disassemble the files into `asm/` |
+| `make -j16 check` | split if needed, build, compare with the disc |
+| `make progress` | functions and bytes matched per file |
+| `make progress-publish` | publish the status page (run outside the container, on a machine that can push) |
+| `tools/decomp.py list <bin>` | functions still in assembly, smallest first |
+| `tools/decomp.py asm <bin> <func>` | a function's assembly |
+| `tools/decomp.py draft <bin> <func>` | m2c's first draft |
+| `tools/decomp.py add <bin> <func>...` | cut the functions out into C files |
+| `tools/decomp.py diff <bin> <func>...` | compile and compare with the disc |
+| `tools/trivial.py <bin>...` | write every function whose shape is trivial |
+
+`<bin>` is `main`, `field`, `battle`, `title`, `movie`, `ending` or
+`copylogo`.
+
+## Decompiling a function
+
+1. `make split`, pick one with `decomp.py list`.
+2. `decomp.py draft` for a starting point; read `decomp.py asm` beside it.
+3. `decomp.py add`. It edits `config/<bin>.yaml` and names the C file under
+   `src/<bin>/` (files are named after their first function's address).
+4. Write the function there. Functions in a file must be in address order.
+5. `decomp.py diff` until it matches, then `make check` (which also proves the
+   addresses of everything it refers to).
+6. If it won't match, remove it again: restore `config/<bin>.yaml` and delete
+   or trim the C file. Don't leave non-matching C in the tree.
+
+## Things that matter for matching
+
+- Data is referred to by name (`D_XXXXXXXX`); declare it `extern`. Names with
+  an address in them are resolved even if no object defines them
+  (`tools/c_syms.py`).
+- Don't write string literals or other constants that would create `.rodata`:
+  declare the existing data `extern` instead. `decomp.py add` refuses
+  functions with jump tables for the same reason.
+- `j other` at the end of a function is a tail call: just call `other` last.
+- `lw $v0, 0x100xxx; jalr $v0` in an overlay is a call through the main
+  executable's tables (`docs/binaries.md`); write it as
+  `(*(void (**)(void))0x100AB0)()` with the right prototype.
+- A frame larger than the code needs usually means unused locals.
+- Post-increment (`*d++ = *s++`) and indexing compile differently; try both.
+- A function needing small data gets `/* G: 8 */` on a line of its own in its
+  file.
+
+## Names
+
+Put names in `config/symbol_addrs.txt` (main) or
+`config/symbol_addrs.<bin>.txt` as `name = 0xADDRESS;`, with a comment saying
+what the evidence is unless it is obvious. Name only what you have evidence
+for.
+
+## Status page
+
+https://frioux.github.io/grandia2-decomp/ is the `gh-pages` branch, written by
+`make progress-publish`. Publish after each batch of functions. Milestones are
+in `config/milestones.json`.

@@ -1,0 +1,98 @@
+# The game's code files
+
+Grandia II (USA), `SLUS_201.94`, disc VER 1.01. Addresses are virtual.
+
+## Main executable (`SLUS_201.94`)
+
+A stripped ELF with one `PT_LOAD` segment (file offset 0x1000, address
+0x250000, 0x1B1984 bytes in the file, 0xEFCBCC in memory). Entry 0x250008.
+
+| Section | Address | Size |
+| --- | --- | --- |
+| `.text` | 0x250000 | 0x5B91C |
+| `.vutext` (VU microcode) | 0x2AB920 | 0x38B0 |
+| `.reginfo` | 0x2AF1D0 | 0x18 |
+| `.data` | 0x2AF200 | 0x14B55C |
+| `.rodata` | 0x3FA780 | 0x6F80 |
+| `.lit4` | 0x401700 | 0x14 |
+| `.sdata` | 0x401780 | 0x204 |
+| `.sbss` | 0x401A00 | 0xDC |
+| `.bss` | 0x401B00 | 0xD4B0CC |
+
+`$gp` is 0x4096F0. Only part of the code (from about 0x274C00) addresses
+data through `$gp`. The eight `.DVP.overlay` sections after the load segment
+are copies of VU microcode for Sony's debugger; they are not loaded.
+
+## Overlays (`BIN/*.BIN`)
+
+Headerless images loaded at a fixed address: `.text`, `.data`, `.rodata`,
+with `.bss` after the end of the file. Each starts with two `nop` words and a
+small crt0 at +8 that clears `.bss` and jumps to the overlay's main function.
+
+| File | Load address | End of file | `.data` | `.rodata` | End of `.bss` |
+| --- | --- | --- | --- | --- | --- |
+| `FIELD.BIN` | 0x178000 | 0x2456B0 | 0x236380 | 0x23BD00 | 0x249A40 |
+| `BATTLE.BIN` | 0x108000 | 0x16C24E | 0x1617A0 | 0x166200 | 0x1709A0 |
+| `GR2TITLE.BIN` | 0x178000 | 0x18EECC | 0x187A00 | 0x18CA80 | 0x18F150 |
+| `GR2MOVIE.BIN` | 0x108000 | 0x10C984 | 0x10B240 | 0x10C500 | 0x10D228 |
+| `ENDING.BIN` | 0x178000 | 0x1830E0 | 0x17F9D0 | 0x182F00 | 0x183260 |
+| `COPYLOGO.BIN` | 0x108000 | 0x10AD54 | 0x108880 | 0x10AD00 | 0x10AE20 |
+
+Two slots exist, 0x108000 and 0x178000, so one overlay of each can be resident
+(for example `BATTLE.BIN` below `FIELD.BIN`).
+
+## Loading
+
+`LoadProgram(number, argument)` at 0x250228 reads the table at 0x2AF204: one
+`{ char *name; u32 load_address; u32 entry; }` per program, in the order
+FIELD, BATTLE, COPYLOGO, GR2TITLE, GR2MOVIE, ENDING (the numbers 0 to 5; the
+later `program06.bin` to `program15.bin` entries have no files). It reads the
+file to the load address and calls the entry (the load address itself) with
+the argument and a pointer to 0x2AF4F8. `BIN/SYSTEM.INI` picks the first
+program.
+
+## How overlays call the main executable
+
+Overlays do not `jal` into the main executable. The function at 0x2500C8
+copies tables of function (and data) pointers to fixed low addresses, and
+overlays load a slot and `jalr` to it (`lw $v0, 0x100AB0; jalr $v0`).
+
+| Table at | Copied from | Bytes |
+| --- | --- | --- |
+| 0x100000 | 0x3E9A00 | 0x200 |
+| 0x100200 | 0x3E9B28 | 0x100 |
+| 0x100300 | 0x3E9BD4 | 0x100 |
+| 0x100400 | 0x3E9C88 | 0x1000 |
+| 0x101400 | 0x3EA348 | 0x100 |
+| 0x101500 | 0x3EA434 | 0x100 |
+| 0x101600 | 0x3EA530 | 0x100 |
+| 0x101700 | 0x3EA6C4 | 0x200 |
+| 0x101900 | 0x3EA5F4 | 0x100 |
+| 0x102000 | 0x3EA820 | 0x200 |
+| 0x102200 | 0x3EA9E0 | 0x100 |
+| 0x103300 | 0x3EA920 | 0xB00 |
+| 0x103E00 | 0x3EAA60 | 0x200 |
+| 0x104000 | 0x3EAA40 | 0x200 |
+
+So the pointer in slot `s` of the table at `t` copied from `f` is the word at
+`f + (s - t)` in the main executable.
+
+## Compiler and libraries
+
+- Game code: Sony's **ee-gcc 2.9-ee-991111**, `-O2 -G0`, assembled by the
+  `ee-as` shipped with ee-gcc 2.96 (see the README). Evidence: scheduling
+  and register use match this compiler and not 2.96; float code has no hazard
+  `nop`s, unlike current GNU `as`; tail calls are turned into `j`.
+- The port layer: the game is a PS2 port of a Dreamcast title, and the main
+  executable implements Sega's Ninja API (`nj*`) on the PS2. Many `nj*`
+  functions are stubs that print their own name. `nj_ps2.c`, `nj_th_ps2.c`,
+  `th_tex.c` and `pvr_ps2.c` name themselves in messages.
+- Sony SDK libraries, by their version tags: libdma 2100, libpad 2130,
+  libgraph 2100, libmpeg 2100, libipu 2100, libcdvd 2130, libmc 2140,
+  libkernl 2140.
+- Data archives are CRI AFS files. No CRI ADX/Sofdec library is linked
+  (movies are MPEG video played with libmpeg).
+- IOP modules: `IOPRP214.IMG`, `SIO2MAN`, `PADMAN`, `MCMAN`, `MCSERV`,
+  `LIBSD`, and the game's own sound driver `GS_IOP.IRX` (which still carries
+  stabs debugging information). The modules are not part of this
+  decompilation.
