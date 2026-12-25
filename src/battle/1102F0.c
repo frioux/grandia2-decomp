@@ -25,8 +25,6 @@ void MusicPlayStream(s32 sound) {
     mSdSetVolume(&volume);
 }
 
-#pragma nosched
-
 extern s32 D_0016CB34;
 
 /* Plays a voice on the second stream and remembers its number. */
