@@ -241,6 +241,7 @@ segments:
       - [0x00A9E0, asm, 25A9E0]
       - [0x00ABD0, c, 25ABD0]
       - [0x00AC50, asm, 25AC50]
+      - [0x00ADA0, c, 25ADA0]
       - [0x00AE08, c, 25AE08]
       - [0x00AE80, c, 25AE80]
       - [0x00AF48, c, 25AF48]
