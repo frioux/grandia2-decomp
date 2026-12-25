@@ -426,6 +426,39 @@ static void float_nops(char *text, size_t *len) {
     }
 }
 
+/* The original assembler leaves a branch after a double loaded from memory
+ * (li.d of a value with low bits set) with an empty delay slot; this one moves
+ * the load into it (compile.py does the same). Returns the new text. */
+static char *double_then_branch(char *text, size_t *len) {
+    if (!strstr(text, "\tli.d\t")) return text;
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        const char *after = next < end ? memchr(next, '\n', end - next) : NULL;
+        const char *comma;
+        union { double d; uint64_t u; } value;
+        if (after && !strncmp(line, "\tli.d\t$", 7) && !strncmp(next, "\tb\t", 3) &&
+            (comma = memchr(line, ',', next - line)) && (value.d = strtod(comma + 1, NULL), (uint32_t)value.u)) {
+            fputs("\t.set\tnoreorder\n", f);
+            fwrite(line, 1, after + 1 - line, f);
+            fputs("\tnop\n\t.set\treorder\n", f);
+            line = after + 1;
+            continue;
+        }
+        fwrite(line, 1, next - line, f);
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
 /* Jump tables are 16-aligned in the original files; in a piece of .rodata that
  * starts `skew` bytes past such a boundary they pad differently (compile.py
  * does the same). Returns 0 if there is nothing to change. */
@@ -567,7 +600,9 @@ static void process(struct job *j, int worker) {
     if (!asmtext) { fail(j, "no assembly"); return; }
     size_t before = len;
     float_nops(asmtext, &len);
-    if (len != before) {
+    size_t between = len;
+    asmtext = double_then_branch(asmtext, &len);
+    if (len != before || len != between) {
         FILE *fixed = fopen(s, "wb");
         if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
         fclose(fixed);
