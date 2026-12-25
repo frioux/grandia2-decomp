@@ -1,0 +1,33 @@
+#include "common.h"
+
+extern void (*D_0040B844)(void);
+extern s32 D_0040B848;
+extern void func_00256BC0(void);
+extern s32 func_002A4740(s32, void (*)(void), s32);
+extern void RemoveIntcHandler(s32, s32);
+
+static inline void disable(void) {
+    u32 status;
+
+    do {
+        __asm__ volatile("di\n\tsync.p\n\tmfc0 %0, $12" : "=r"(status));
+    } while (status & 0x10000);
+}
+
+void func_0025D420(void (*handler)(void)) {
+    if (handler != 0) {
+        disable();
+        if (D_0040B844 == 0) {
+            D_0040B848 = func_002A4740(2, func_00256BC0, 0);
+        }
+        D_0040B844 = handler;
+        __asm__ volatile("ei");
+    } else {
+        disable();
+        RemoveIntcHandler(2, D_0040B848);
+        D_0040B844 = 0;
+        D_0040B848 = -1;
+        __asm__ volatile("ei");
+    }
+}
+

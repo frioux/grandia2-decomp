@@ -1,0 +1,106 @@
+#include "common.h"
+
+typedef struct {
+    void *data;
+    u8 pad4[4];
+    u16 unk8;
+    u16 flags;
+} Motion;
+#define MK(n) typedef struct { void *keys[n]; s32 count[n]; } Mk##n;
+MK(1) MK(2) MK(3) MK(4) MK(5)
+typedef struct { u32 time; u8 pad[0xC]; } K16;
+typedef struct { u32 time; u8 pad[0x10]; } K20;
+typedef struct { u32 time; u8 pad[4]; } K8;
+extern s32 D_002E71A4;
+extern s32 D_00BB8B00;
+extern s32 func_002637E0(Motion *, s32);
+extern void func_002A6A80(const char *, ...);
+extern char D_003FD7B8[], D_003FD7F8[], D_003FD828[];
+
+#define SEARCH(T)                                                    \
+    for (i = 0; i < count; i++) {                                    \
+        if (i == count - 1) {                                        \
+            *prev = &((T *)keys)[i];                                 \
+            *next = (T *)keys;                                       \
+            return 1;                                                \
+        }                                                            \
+        if (((T *)keys)[i].time <= t && t < ((T *)keys)[i + 1].time) { \
+            *prev = &((T *)keys)[i];                                 \
+            *next = &((T *)keys)[i + 1];                             \
+            return 1;                                                \
+        }                                                            \
+    }                                                                \
+    return 0;
+
+s32 func_00263908(Motion *m, s32 type, f32 t, void **prev, void **next) {
+    s32 count = 0;
+    void *keys = 0;
+    s32 node = D_002E71A4;
+    s32 idx;
+    s32 n;
+    s32 i;
+
+    if (m != 0) {
+        n = m->flags & 0xF;
+        idx = func_002637E0(m, type);
+        if (type == 0x10 || type == 0x20) {
+            node = D_00BB8B00;
+        }
+        if (idx >= 0 && idx < n) {
+            switch (n) {
+            case 1: {
+                Mk1 *p = &((Mk1 *)m->data)[node];
+                count = p->count[idx];
+                keys = p->keys[idx];
+                break;
+            }
+            case 2: {
+                Mk2 *p = &((Mk2 *)m->data)[node];
+                count = p->count[idx];
+                keys = p->keys[idx];
+                break;
+            }
+            case 3: {
+                Mk3 *p = &((Mk3 *)m->data)[node];
+                count = p->count[idx];
+                keys = p->keys[idx];
+                break;
+            }
+            case 4: {
+                Mk4 *p = &((Mk4 *)m->data)[node];
+                count = p->count[idx];
+                keys = p->keys[idx];
+                break;
+            }
+            case 5: {
+                Mk5 *p = &((Mk5 *)m->data)[node];
+                count = p->count[idx];
+                keys = p->keys[idx];
+                break;
+            }
+            }
+            if (keys != 0) {
+                if (type == 1 || type == 4 || type == 8 || type == 0x40) {
+                    SEARCH(K16)
+                } else if (type == 0x2000) {
+                    SEARCH(K20)
+                } else if (type == 2) {
+                    SEARCH(K16)
+                } else if (type == 0x80 || type == 0x100) {
+                    SEARCH(K8)
+                } else if (type == 0x10 || type == 0x20) {
+                    if (count > 0x2710) {
+                        func_002A6A80(D_003FD7B8, count);
+                        func_002A6A80(D_003FD7F8, m, m->data, node, idx, ((s32 *)m->data)[1], m->unk8, m->flags, n);
+                        return 0;
+                    }
+                    SEARCH(K8)
+                } else {
+                    func_002A6A80(D_003FD828, type);
+                }
+            }
+        }
+    }
+    return 0;
+}
+
