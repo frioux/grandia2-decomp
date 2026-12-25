@@ -3,9 +3,9 @@
   {
    "name": "SLUS_201.94",
    "functions": 2349,
-   "matched_functions": 1298,
+   "matched_functions": 1306,
    "code": 370896,
-   "matched_code": 59156,
+   "matched_code": 59636,
    "game": {
     "functions": 1530,
     "matched_functions": 1225,
@@ -15,9 +15,9 @@
    "libraries": {
     "newlib libc": {
      "functions": 104,
-     "matched_functions": 8,
+     "matched_functions": 11,
      "code": 38908,
-     "matched_code": 284
+     "matched_code": 360
     },
     "libmpeg and libipu": {
      "functions": 142,
@@ -27,9 +27,9 @@
     },
     "libgcc soft double": {
      "functions": 50,
-     "matched_functions": 1,
+     "matched_functions": 4,
      "code": 9972,
-     "matched_code": 12
+     "matched_code": 156
     },
     "libkernl, SIF and fileio": {
      "functions": 140,
@@ -81,9 +81,9 @@
     },
     "libmc": {
      "functions": 27,
-     "matched_functions": 1,
+     "matched_functions": 3,
      "code": 4832,
-     "matched_code": 36
+     "matched_code": 296
     },
     "libgcc int64": {
      "functions": 8,
@@ -102,14 +102,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3470,
-   "matched_functions": 1407,
+   "matched_functions": 1936,
    "code": 772700,
-   "matched_code": 73504,
+   "matched_code": 114636,
    "game": {
     "functions": 3470,
-    "matched_functions": 1407,
+    "matched_functions": 1936,
     "code": 772700,
-    "matched_code": 73504
+    "matched_code": 114636
    },
    "libraries": {}
   },
@@ -137,14 +137,14 @@
   {
    "name": "GR2TITLE.BIN",
    "functions": 290,
-   "matched_functions": 183,
+   "matched_functions": 184,
    "code": 63440,
-   "matched_code": 19332,
+   "matched_code": 19448,
    "game": {
     "functions": 259,
-    "matched_functions": 152,
+    "matched_functions": 153,
     "code": 57048,
-    "matched_code": 12940
+    "matched_code": 13056
    },
    "libraries": {
     "libgcc": {
