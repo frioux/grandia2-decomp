@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002A7C90(void *arg0) {
+s32 sceSifCheckStatRpc(void *arg0) {
     void *temp_a1;
 
     temp_a1 = *(void **)((u8 *)(arg0) + 0);
