@@ -1,5 +1,9 @@
 #include "common.h"
 
+typedef struct {
+    s32 unk0[8];
+} Info;
+
 extern void func_00288C98(s32 *, s32);
 extern void func_00288CC8(s32 *);
 extern s32 func_0028B808();
@@ -11,7 +15,7 @@ extern s32 D_003F8CC8;
 extern s32 D_003F8CE8;
 extern s32 D_003F8DFC;
 
-s32 func_0028BA40(s32 arg0, s32 *arg1, s32 *arg2, void *arg3) {
+s32 func_0028BA40(s32 arg0, s32 *arg1, s32 *arg2, Info *info) {
     s32 temp_s2;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -33,13 +37,13 @@ s32 func_0028BA40(s32 arg0, s32 *arg1, s32 *arg2, void *arg3) {
     *arg1 = (((((temp_s2 << 7) + (temp_v0 & 0xFF)) - 1) * D_003F8CE8) + temp_v0_2) - 1;
     *arg2 = 1;
     D_003F8DFC = 1;
-    *((s32 *) (((u8 *) arg3) + 0x14)) = 0;
-    *((s32 *) (((u8 *) arg3) + 0x10)) = 0;
-    *((s32 *) (((u8 *) arg3) + 4)) = 0;
-    *((s32 *) (((u8 *) arg3) + 0)) = 0;
-    *((s32 *) (((u8 *) arg3) + 0x1C)) = 0;
-    *((s32 *) (((u8 *) arg3) + 0x18)) = 0;
-    *((s32 *) (((u8 *) arg3) + 0xC)) = 0;
-    *((s32 *) (((u8 *) arg3) + 8)) = 0;
+    info->unk0[5] = 0;
+    info->unk0[4] = 0;
+    info->unk0[1] = 0;
+    info->unk0[0] = 0;
+    info->unk0[7] = 0;
+    info->unk0[6] = 0;
+    info->unk0[3] = 0;
+    info->unk0[2] = 0;
     return 0;
 }
