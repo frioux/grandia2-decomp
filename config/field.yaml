@@ -761,7 +761,7 @@ segments:
       - [0x084DF8, asm, 1FCDF8]
       - [0x084EF8, c, 1FCEF8]
       - [0x084F30, c, 1FCF30]
-      - [0x084F80, asm, 1FCF80]
+      - [0x085000, asm, 1FD000]
       - [0x085150, c, 1FD150]
       - [0x085460, asm, 1FD460]
       - [0x085648, c, 1FD648]

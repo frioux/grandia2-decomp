@@ -1,4 +1,3 @@
-/* five copies of an arena allocation (0x208910 to 0x208A30, mask 3 for 0x208958): the block should be in a2. */
 #include "common.h"
 
 typedef struct {
@@ -7,23 +6,42 @@ typedef struct {
     u32 end;
 } Arena;
 
-#define ALIGN(x) (((x) & 0x1F) ? ((x) & ~0x1F) + 0x20 : (x))
+static inline u32 Align32(u32 x) {
+    if (x & 0x1F) {
+        x = (x & ~0x1F) + 0x20;
+    }
+    return x;
+}
 
 u32 func_00208910(Arena *arena, u32 size) {
-    u32 next = arena->top;
-    u32 block = next;
+//{
+    u32 block = Align32(arena->top);
+    u32 next = block + size;
+//|
+    u32 block;
+    u32 next;
 
-    if (next & 0x1F) {
-        block = (next & ~0x1F) + 0x20;
-    }
+    block = Align32(arena->top);
     next = block + size;
-    {
-        s32 ok = next < arena->end;
-
-        if (ok) {
-            arena->top = next;
-            ok = block;
-        }
-        return ok;
+//}
+//{
+    if (next < arena->end) {
+        arena->top = next;
+        return block;
     }
+    return 0;
+//|
+    if (next >= arena->end) {
+        return 0;
+    }
+    arena->top = next;
+    return block;
+//|
+    if (next >= arena->end) {
+        block = 0;
+    } else {
+        arena->top = next;
+    }
+    return block;
+//}
 }
