@@ -26,7 +26,7 @@ extern u8 D_002397C8[];
 void MsgReadChar(u16 *c, u16 *next);
 s32 MsgReadCharLength(u16 *c, u16 *next);
 void MsgBoxTextClear();
-void func_00194558(u8 code, u16 next);
+void MsgPageCode(u8 code, u16 next);
 u8 *func_0019F308(TextDraw *draw);
 u8 *func_0019F500(TextDraw *draw, s32 small);
 
@@ -53,7 +53,7 @@ void MsgLayout(void) {
                     MsgBoxTextClear();
                 }
             }
-            func_00194558(c, next);
+            MsgPageCode(c, next);
             D_00237292 &= ~1;
         } else {
             u8 color = D_00236DF9;
