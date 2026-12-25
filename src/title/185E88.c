@@ -11,3 +11,7 @@ void func_00185EC8(s32 arg0, f32 *arg1, f32 *arg2) {
     *arg1 = (*(f32 (**)(f32))0x101978)(temp_f20);
     *arg2 = (*(f32 (**)(f32))0x10192C)(temp_f20);
 }
+
+f32 func_00185F48(void) {
+    return 1.0f / (*(f32 (**)(void))0x101994)();
+}
