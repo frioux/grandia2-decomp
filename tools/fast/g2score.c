@@ -490,9 +490,10 @@ static char *volatile_slots(char *text, size_t *len) {
 }
 
 /* Nor did it move the conversion of a value just moved into the FPU into a
- * delay slot of the jump or branch after it (compile.py does the same). Returns the new text. */
+ * delay slot of the jump or branch after it, nor a divide or square root
+ * (compile.py does the same). Returns the new text. */
 static char *convert_slots(char *text, size_t *len) {
-    if (!strstr(text, "\tcvt.s.w\t")) return text;
+    if (!strstr(text, "\tcvt.s.w\t") && !strstr(text, "\tdiv.s\t") && !strstr(text, "sqrt.s\t")) return text;
     char *out = NULL;
     size_t size = 0;
     FILE *f = open_memstream(&out, &size);
@@ -510,8 +511,44 @@ static char *convert_slots(char *text, size_t *len) {
         } else {
             fwrite(line, 1, next - line, f);
         }
-        converted = moved >= 0 && sscanf(line, "\tcvt.s.w\t$f%d,$f%d", &to, &from) == 2 && from == moved;
+        converted = (moved >= 0 && sscanf(line, "\tcvt.s.w\t$f%d,$f%d", &to, &from) == 2 && from == moved) ||
+                    !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\trsqrt.s\t", 9);
         moved = sscanf(line, "\tmtc1\t$%d,$f%d", &from, &reg) == 2 ? reg : -1;
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
+/* gcc fills a return's delay slot with a divide or square root; the disc never
+ * has one there (compile.py does the same). Returns the new text. */
+static char *unfill_divides(char *text, size_t *len) {
+    static const char head[] = "\t.set\tnoreorder\n\t.set\tnomacro\n\tj\t$31\n";
+    static const char tail[] = "\t.set\tmacro\n\t.set\treorder\n";
+    if (!strstr(text, "\tdiv.s\t") && !strstr(text, "sqrt.s\t")) return text;
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    for (const char *line = text; line < end;) {
+        if (!strncmp(line, head, sizeof head - 1)) {
+            const char *op = line + sizeof head - 1;
+            const char *next = memchr(op, '\n', end - op);
+            next = next ? next + 1 : end;
+            if ((!strncmp(op, "\tdiv.s\t", 7) || !strncmp(op, "\tsqrt.s\t", 8) || !strncmp(op, "\trsqrt.s\t", 9)) &&
+                !strncmp(next, tail, sizeof tail - 1)) {
+                fwrite(op, 1, next - op, f);
+                fputs("\t.set\tnoreorder\n\tj\t$31\n\tnop\n\t.set\treorder\n", f);
+                line = next + sizeof tail - 1;
+                continue;
+            }
+        }
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        fwrite(line, 1, next - line, f);
         line = next;
     }
     fclose(f);
@@ -687,6 +724,7 @@ static void process(struct job *j, int worker) {
     float_nops(asmtext, &len);
     size_t between = len;
     asmtext = double_then_branch(asmtext, &len);
+    asmtext = unfill_divides(asmtext, &len);
     asmtext = volatile_slots(asmtext, &len);
     asmtext = divide_nops(asmtext, &len);
     asmtext = convert_slots(asmtext, &len);

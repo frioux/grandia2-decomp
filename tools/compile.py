@@ -84,6 +84,10 @@ def hazard_nops(assembly):
     # gcc leaves the nop a float compare needs to its assembler, which this one
     # does not add in front of a branch whose delay slot gcc has filled
     assembly = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
+    # nor is one ever in a return's delay slot, where gcc would put it
+    assembly = re.sub(r"\t\.set\tnoreorder\n\t\.set\tnomacro\n(\tj\t\$31\n)(\t(?:div|sqrt|rsqrt)\.s\t.*\n)"
+                      r"\t\.set\tmacro\n\t\.set\treorder\n",
+                      r"\2\t.set\tnoreorder\n\1\tnop\n\t.set\treorder\n", assembly)
     # every float divide and square root on the disc (all seven files) has two
     # nops in front of it, even two divides in a row: a workaround for the
     # R5900's divide unit
@@ -100,9 +104,10 @@ def volatile_slots(assembly):
 
 def convert_slots(assembly):
     """Nor did it move the conversion of a value just moved into the FPU into the
-    delay slot of the jump or branch after it. tools/fast/g2score.c does the
-    same."""
-    return re.sub(r"(\tmtc1\t\$\d+,\$(f\d+)\n\tcvt\.s\.w\t\$f\d+,\$\2\n)(\t(?!break)(?:j|b\w*)\t.*\n)",
+    delay slot of the jump or branch after it, nor a divide or square root.
+    tools/fast/g2score.c does the same."""
+    return re.sub(r"(\tmtc1\t\$\d+,\$(f\d+)\n\tcvt\.s\.w\t\$f\d+,\$\2\n|\t(?:div|sqrt|rsqrt)\.s\t.*\n)"
+                  r"(\t(?!break)(?:j|b\w*)\t.*\n)",
                   r"\1\t.set\tnoreorder\n\3\tnop\n\t.set\treorder\n", assembly)
 
 

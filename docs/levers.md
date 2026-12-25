@@ -24,7 +24,8 @@ before the store (an argument), the compiler's own filling already chose it.
 
 `cvt.w.s` in the disassembly (shown as a `.word`) is not hand-written code:
 it is what `(s32)value` assembles to on this CPU. The old assembler also left a
-branch's delay slot empty after `mtc1` / `cvt.s.w`; the build does the same.
+branch's delay slot empty after `mtc1` / `cvt.s.w`, and never put a divide or
+square root in one; the build does the same.
 
 ## Shapes that have mattered
 
