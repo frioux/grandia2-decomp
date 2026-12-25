@@ -1,4 +1,3 @@
-/* score 180, 4 rows differ: same size, different instructions. */
 #include "common.h"
 
 typedef struct {
@@ -8,17 +7,39 @@ typedef struct {
 } S;
 extern s32 D_002E6D28;
 extern s32 func_002745D8(s32);
-extern void __th_PolygonEntry(s32, s32, S *, s32, s32);
+extern void __th_PolygonEntry(s32, void *, S *, void *, u64);
 
-void func_002581D8(s32 a, s32 b, s32 c, u32 d, f32 f) {
+void func_002581D8(void *a, s32 b, void *c, s32 d, f32 f) {
     s32 t = 0;
     S s;
+//{
+    u32 flags;
+//|
+    s32 flags;
+//|
+    u64 flags;
+//}
 
-    if ((s32)d < 0) {
+    if (d < 0) {
         t = func_002745D8(D_002E6D28);
     }
+//{
+    flags = d & 0x40;
     s.a = b;
     s.b = f;
     s.c = d;
-    __th_PolygonEntry(t, a, &s, c, (d >> 5) & 2);
+    __th_PolygonEntry(t, a, &s, c, flags >> 5);
+//|
+    s.a = b;
+    s.b = f;
+    flags = d & 0x40;
+    s.c = d;
+    __th_PolygonEntry(t, a, &s, c, flags >> 5);
+//|
+    s.a = b;
+    s.b = f;
+    flags = (d >> 5) & 2;
+    s.c = d;
+    __th_PolygonEntry(t, a, &s, c, flags);
+//}
 }
