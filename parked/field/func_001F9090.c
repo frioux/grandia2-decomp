@@ -14,13 +14,23 @@ extern void func_00207D28(char *);
 extern void func_00207950(s32, s32, char *, u16);
 
 void func_001F9090(void) {
-    char *buffer = func_00208AE0(0xC18);
-    s32 offset = 0;
+    s32 offset;
+    char *buffer;
     Entry *entry;
 
+//P
+    buffer = func_00208AE0(0xC18);
+    offset = 0;
+//E
     func_00207D28(D_00244578);
-    for (entry = D_00239380; entry->kind != 0; entry++) {
-        func_00207950(entry->kind, entry->unk4, buffer + offset, entry->unk8);
-        offset += (*(s32 (**)(s32)) 0x100024)(entry->kind);
+    {
+        s32 kind;
+
+        entry = D_00239380;
+        while ((kind = entry->kind) != 0) {
+            func_00207950(kind, entry->unk4, buffer + offset, entry->unk8);
+            entry++;
+            offset += (*(s32 (**)(s32)) 0x100024)(kind);
+        }
     }
 }

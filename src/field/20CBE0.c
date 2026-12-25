@@ -31,3 +31,49 @@ void func_0020CBE0(void) {
     }
     while (((s32) var_s1) < ((s32) ((&D_248580) + 0x8C)));
 }
+
+typedef struct {
+    u8 pad0[8];
+    u16 flags;
+} Shown;
+
+extern s32 func_0020BB40(s32);
+extern s32 func_0020BB88(s32);
+extern Shown *func_0020B758(void);
+extern s32 func_0020BFC0(s32, s32, s32);
+extern void func_001CBBA0(Shown *, s32);
+
+s32 func_0020CCB0(s32 id) {
+    if (func_0020BB40(id) == -1) {
+        Shown *shown;
+        s32 index = func_0020BB88(id);
+
+        if (index == -1) {
+            return 0;
+        }
+        shown = func_0020B758();
+        func_001CBBA0(shown, func_0020BFC0(0, id, index));
+        if (index == 0) {
+            shown->flags |= 0x800;
+        }
+    }
+    return 1;
+}
+
+
+s32 func_0020CD48(s32 id) {
+    if (func_0020BB40(id) == -1) {
+        Shown *shown;
+        s32 index = func_0020BB88(id);
+
+        if (index == -1) {
+            return 0;
+        }
+        shown = func_0020B758();
+        func_001CBBA0(shown, func_0020BFC0(1, id, index));
+        if (index == 0) {
+            shown->flags |= 0x800;
+        }
+    }
+    return 1;
+}

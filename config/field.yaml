@@ -1222,7 +1222,7 @@ segments:
       - [0x094108, asm, 20C108]
       - [0x094BA8, c, 20CBA8]
       - [0x094BE0, c, 20CBE0]
-      - [0x094CB0, asm, 20CCB0]
+      - [0x094DE0, asm, 20CDE0]
       - [0x0952D8, c, 20D2D8]
       - [0x095390, asm, 20D390]
       - [0x0954D0, c, 20D4D0]
