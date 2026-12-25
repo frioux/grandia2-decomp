@@ -157,6 +157,10 @@ mod: check
 voice-test:
 	python3 -B tools/mod_voice_test.py
 
+# the harder cases (tools/mod_voice_scenes.py; SCENES="npc auto" for some)
+voice-scenes:
+	python3 -B tools/mod_voice_scenes.py $(SCENES)
+
 # VOICE.PAK from the generated clips (PACKFLAGS: tools/voice/pack_build.py
 # --help), and a disc image that plays it
 VOICE_OUT ?= $(HOME)/grandia2/voice/pack
@@ -169,7 +173,7 @@ voice-iso: voice-pack
 	tools/docker.sh make -j16 mod MOD=MOD_VOICE
 	$(MAKE) iso BUILDDIR=build/mod ISO_OUT=iso/grandia2-voice.iso ISOFLAGS="VOICE.PAK=$(VOICE_OUT)/VOICE.PAK"
 
-.PHONY: voice-test voice-pack voice-iso
+.PHONY: voice-test voice-scenes voice-pack voice-iso
 
 # outside the container: tools/remote.sh --host make mod-test
 mod-test:
