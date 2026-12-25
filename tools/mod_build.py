@@ -45,7 +45,7 @@ def build(name, sources, defines, out):
     objects, hooks = [], []
     for source in sources:
         obj = out / "obj" / f"{source.stem}.o"
-        compile_c(source, obj, [f"-D{d}" for d in defines])
+        compile_c(source, obj, flags=[f"-D{d}" for d in defines])
         objects.append(obj)
         hooks += HOOK.findall(source.read_text())
 
