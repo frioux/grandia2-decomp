@@ -344,8 +344,19 @@ class Decompiler:
             op, x, y = e.a
             if e.t == "ptr":
                 return self.pointer(e)
+            # gcc turns a - (b + k) into (a - k) - b
+            if op == "-" and x.kind == "bin" and x.a[0] == "-" and x.a[2].kind == "k" and y.kind != "k" \
+                    and "minus" not in self.style:
+                y, x = E("bin", "+", y, x.a[2], t=y.t, seq=y.seq), x.a[1]
             if op == "+" and (found := self.element(x, y)):
                 return f"(s32){found}"
+            # (p + k) + x is compiled as p + (x + k), x worked out first
+            if op in ("+", "-") and e.t != "f32" and e.t != "f64" and x.kind != "k" and y.kind == "bin" \
+                    and y.a[0] in ("+", "-") and y.a[2].kind == "k" and y.a[1].kind != "k" and x.seq > y.a[1].seq > 0 \
+                    and "noreassoc" not in self.style:
+                inner, k = y.a[0], y.a[2]
+                first = inner if op == "+" else "-" if inner == "+" else "+"
+                return f"({self.wrap(x)} {first} {self.wrap(k)} {op} {self.wrap(y.a[1])})"
             # which side of a + or * was written first does not show in the
             # operation, only in the order of the loads before it
             if "swap" in self.style and op in ("+", "*") and y.kind == "load" and x.kind != "load":
@@ -629,6 +640,8 @@ class Decompiler:
                 return state.write(d, E("sym", m.group(1), t="ptr", seq=self.tick()))
             x, k = g(ops[1]), int(ops[2], 0)
             if x.kind == "fp":
+                if ops[1] not in ("$fp", "$sp"):        # an element of a local block: (u8 *)v + k
+                    return state.write(d, E("bin", "+", x, K(k), t="ptr", seq=self.tick()))
                 return state.write(d, E("fp", x.a[0] + k, t="ptr", seq=self.tick()))
             if x.kind == "k":
                 return state.write(d, K((x.a[0] + k) & 0xFFFFFFFF))
@@ -823,6 +836,8 @@ class Decompiler:
         size = 8 if op == "sdl" else 4
         offset -= size - 1
         src, src_offset = value.a[0], value.a[1]
+        base, offset = split(base, offset)          # a member, however the flags read other sums
+        src, src_offset = split(src, src_offset)
         if src.kind == "fp":
             src, src_offset = E("fp", 0), src.a[0] + src_offset
         if base.kind == "fp":
@@ -1000,25 +1015,27 @@ class Decompiler:
     def condition_only(self, i, end, state):
         """If only the evaluation of a condition lies between i and the next
         conditional branch: (its index, the state there)."""
-        probe = state.copy()
-        saved = self.copies
-        out = []
-        for j in range(i, end):
-            if j in self.label_at and j != i:
-                return None
-            _, op, _ = self.f.ins[j]
-            if self.is_branch(j):
-                if op in ("b", "j", "jr"):
+        saved, self.copies = self.copies, None      # a look ahead leaves no trace
+        try:
+            probe = state.copy()
+            out = []
+            for j in range(i, end):
+                if j in self.label_at and j != i:
                     return None
-                return j, probe
-            if op in STORES or op in ("jal", "jalr"):
-                return None
-            try:
-                self.step(probe, out, j)
-            except Give:            # it goes on from registers set before i
-                return None
-        self.copies = saved
-        return None
+                _, op, _ = self.f.ins[j]
+                if self.is_branch(j):
+                    if op in ("b", "j", "jr"):
+                        return None
+                    return j, probe
+                if op in STORES or op in ("jal", "jalr", "sdl", "swl"):
+                    return None
+                try:
+                    self.step(probe, out, j)
+                except Give:            # it goes on from registers set before i
+                    return None
+            return None
+        finally:
+            self.copies = saved
 
     def block(self, i, end, ctx, state=None):
         """Statements of instructions [i, end)."""
@@ -1779,6 +1796,13 @@ def fall_through(body):
     return body
 
 
+def split(base, offset):
+    """(base, offset) with a constant added to the base moved into the offset."""
+    if base.kind == "bin" and base.a[0] == "+" and base.a[2].kind == "k" and base.a[2].a[0] >= 0:
+        return base.a[1], base.a[2].a[0] + offset
+    return base, offset
+
+
 def balanced(s):
     depth = 0
     for i, c in enumerate(s):
@@ -1804,7 +1828,7 @@ def whole(lines):
 
 # the readings that differ only in the object code, so that only compiling tells
 FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
-         "nochain", "novector"]
+         "nochain", "novector", "minus", "noreassoc"]
 
 
 class Source:
