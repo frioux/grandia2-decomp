@@ -1,0 +1,130 @@
+#include "common.h"
+#include "field_draw.h"
+
+typedef struct {
+    u8 face; /* 0xFF: none */
+    u8 state; /* 1: shown; 2: going; 0xFF: none */
+    u8 place; /* high digit: where on the screen */
+    u8 unk3;
+    u8 blink;
+    u8 boxBlink;
+    u16 length;
+} Speaker;
+
+typedef struct {
+    NJS_TEXANIM anim[2];
+} SpeakerAnims;
+
+typedef struct {
+    f32 a;
+    f32 r;
+    f32 g;
+    f32 b;
+} Argb;
+
+#define njSetConstantMaterial (*(void (**)(Argb *))0x100980)
+
+extern Speaker D_00236D10[3];
+extern SpeakerAnims D_00240D90;
+extern NJS_TEXANIM D_002421B8[];
+extern NJS_TEXLIST D_002397B8;
+extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST D_002397C8;
+
+/* draws each speaker's face and the name box under it */
+void func_001B90D0(void) {
+    NJS_SPRITE sprite;
+    SpeakerAnims anims = D_00240D90;
+    Argb argb;
+    s32 i;
+    s32 width;
+
+    argb.a = 1.0f;
+    argb.b = 1.0f;
+    argb.g = 1.0f;
+    argb.r = 1.0f;
+    njSetConstantMaterial(&argb);
+    sprite.ang = 0;
+    sprite.sx = 1.0f;
+    sprite.sy = 1.0f;
+    sprite.p.z = 0.0f;
+    for (i = 0; i < 3; i++) {
+        if (D_00236D10[i].state == 0xFF) {
+            continue;
+        }
+        if (D_00236D10[i].state == 1) {
+            sprite.tanim = anims.anim;
+            switch (D_00236D10[i].place >> 4) {
+            case 0:
+                sprite.p.x = 40.0f;
+                sprite.p.y = 220.0f;
+                break;
+            case 1:
+                sprite.p.x = 480.0f;
+                sprite.p.y = 220.0f;
+                break;
+            case 2:
+                sprite.p.x = 40.0f;
+                sprite.p.y = 96.0f;
+                break;
+            case 3:
+                sprite.p.x = 480.0f;
+                sprite.p.y = 64.0f;
+                break;
+            case 4:
+                sprite.p.x = 272.0f;
+                sprite.p.y = 220.0f;
+                break;
+            }
+            if (D_00236D10[i].face != 0xFF) {
+                sprite.tlist = &D_002397B8;
+                if (D_00236D10[i].blink & 1) {
+                    D_00236D10[i].blink++;
+                }
+                D_00236D10[i].blink &= 3;
+                if (D_00236D10[i].blink == 2) {
+                    anims.anim[0].texid = i * 2 + 1;
+                } else {
+                    anims.anim[0].texid = i * 2;
+                }
+                DrawSprite2D(&sprite, 0, -1.2f, 0x22);
+            }
+            if (D_00236D10[i].length != 0 && D_00236D10[i].place == 0 && D_00236D10[i].unk3 == 0) {
+                sprite.tlist = &D_002397C8;
+                sprite.p.y += 103.0f;
+                if (D_00236D10[i].boxBlink & 1) {
+                    D_00236D10[i].boxBlink++;
+                }
+                D_00236D10[i].boxBlink &= 3;
+                if (D_00236D10[i].boxBlink == 2) {
+                    anims.anim[1].texid = 5;
+                } else {
+                    anims.anim[1].texid = 4;
+                }
+                DrawSprite2D(&sprite, 1, -1.1f, 0x22);
+                sprite.tlist = &D_002397C0;
+                sprite.tanim = D_002421B8;
+                sprite.p.x = 16.0f;
+                sprite.p.y -= 4.0f;
+                if (D_00236D10[i].length < 8) {
+                    width = 0x60;
+                } else {
+                    width = D_00236D10[i].length * 12;
+                }
+                DrawSprite2D(&sprite, 4, -1.11f, 0x22);
+                width += 0x30;
+                sprite.p.x += width - 0x20;
+                DrawSprite2D(&sprite, 6, -1.11f, 0x22);
+                sprite.p.x -= 32.0f;
+                width = width - 48.0f;
+                for (width -= 0x20; width > 0; width -= 12) {
+                    DrawSprite2D(&sprite, 5, -1.12f, 0x22);
+                    sprite.p.x -= 12.0f;
+                }
+            }
+        }
+        if (D_00236D10[i].state == 2) {
+            D_00236D10[i].state = 0xFF;
+        }
+    }
+}

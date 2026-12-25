@@ -49,9 +49,9 @@ void func_001BA838(Row *row, s32 member, s32 slot) {
     NJS_SPRITE sprite;
     Member *m = &D_0023A360[member];
     Item *items = D_0023A368;
-    u8 *data = (u8 *)items;
     SkillTable *tables = D_0023A378;
     Effect *effect = D_0023A384;
+    u8 *data = (u8 *)items;
 
     items = &items[m->equipped[slot]];
     if (items->unk44 != 0xFFFFFFFF) {

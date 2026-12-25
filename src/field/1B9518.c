@@ -1,0 +1,92 @@
+#include "common.h"
+#include "field_draw.h"
+
+typedef struct {
+    f32 x;
+    f32 y;
+    s16 unk8;
+    s16 side; /* -1: no icon; 0: above; 1: to the right */
+} MemberPlace;
+
+typedef struct {
+    s32 value;
+    s32 digits;
+    s32 padding;
+    f32 pri;
+    s32 color;
+    s32 wide;
+    s32 suffix;
+} Number;
+
+typedef struct {
+    NJS_TEXANIM anim[2];
+} FaceAnims;
+
+extern FaceAnims D_00240DD8;
+extern NJS_TEXANIM D_002414A8[];
+extern NJS_TEXANIM D_00237FC0[];
+extern NJS_TEXLIST D_002397B8;
+extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST D_002397D0;
+extern s32 func_00192360(u16 flag);
+extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+
+/* a member's face, level and state at one place on the screen */
+void func_001B9518(MemberPlace *place, s32 state, s32 member, s32 level) {
+    NJS_SPRITE sprite;
+    FaceAnims anims = D_00240DD8;
+    Number number;
+
+    sprite.tlist = &D_002397B8;
+    sprite.tanim = anims.anim;
+    sprite.ang = 0;
+    sprite.sx = 1.0f;
+    sprite.sy = 1.0f;
+    sprite.p.z = 0.0f;
+    if (func_00192360(0x8DF)) {
+        state = 0;
+    }
+    anims.anim[0].texid = member;
+    sprite.p.x = place->x;
+    sprite.p.y = place->y;
+    DrawSprite2D(&sprite, 0, -16.0f, 0x22);
+    sprite.tlist = &D_002397C0;
+    sprite.tanim = anims.anim;
+    sprite.p.x = place->x;
+    sprite.p.y = place->y + 72.0f;
+    DrawSprite2D(&sprite, 1, -16.0f, 0x22);
+    sprite.tlist = &D_002397D0;
+    sprite.tanim = D_002414A8;
+    sprite.p.x = place->x + 4.0f;
+    sprite.p.y = place->y + 80.0f;
+    DrawSprite2D(&sprite, 5, -15.9f, 0x22);
+    sprite.p.x += 64.0f;
+    sprite.p.y -= 8.0f;
+    number.value = level;
+    number.pri = -15.8f;
+    number.digits = 2;
+    number.wide = 2;
+    number.padding = 1;
+    number.color = 0;
+    number.suffix = 0;
+    func_001BE838(&sprite, &number);
+    sprite.tlist = &D_002397D0;
+    sprite.tanim = D_00237FC0;
+    switch (place->side) {
+    case 0:
+        sprite.p.x = place->x;
+        sprite.p.y = place->y - 48.0f;
+        break;
+    case 1:
+        sprite.p.x = place->x + 104.0f;
+        sprite.p.y = place->y;
+        break;
+    case -1:
+        return;
+    }
+    if (state >= 7) {
+        DrawSprite2D(&sprite, state, -16.0f, 0x22);
+    } else {
+        DrawSprite2D(&sprite, state, -16.0f, 0x22);
+    }
+}

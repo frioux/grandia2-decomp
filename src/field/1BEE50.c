@@ -1,4 +1,3 @@
-/* Score 195: the registers of the chunk pointer and of the window-clearing loop. Needs its jump table (0x242350). */
 #include "common.h"
 #include "field_draw.h"
 
@@ -13,18 +12,18 @@ typedef struct {
     Chunk chunks[1];
 } ChunkList;
 
-#define mMemCopy32 (((void (**)(void *, void *, s32))0x1007B4)[0])
+#define mMemCopy32 (((void (**)(s32 *, void *, s32))0x1007B4)[0])
 
 extern void *FieldHeapAlloc(s32 size);
-extern void FieldHeapFree(void *block);
+extern s32 FieldHeapFree(void *block);
 extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 extern s32 FieldReadState(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadFree(s32 read);
-extern void func_00233048(void *data, s32 sectors, s32 arg);
-extern void func_001BD3C8(s32 arg);
-extern void func_001BD3F0(s32 a, s32 b, s32 c);
+extern s32 func_00233048(void *data, s32 sectors, s32 arg);
+extern s32 func_001BD3C8(s32 arg);
+extern s32 func_001BD3F0(s32 a, s32 b, s32 c);
 
 extern s8 D_00238260;
 extern u8 *D_00238264;
@@ -34,6 +33,14 @@ extern void *D_00236E38;
 extern s32 D_0023A3D4;
 extern MenuWindow D_002378C8[];
 
+static inline void ClearWindows(void) {
+    MenuWindow *window = D_002378C8;
+    s32 i;
+
+    for (i = 0; i < 4; i++, window++) {
+        window->unk0 = 0;
+    }
+}
 /* loads the menu's data file, one step a call; returns 1 when it is all there */
 s32 func_001BEE50(void) {
     switch (D_00238260) {
@@ -59,9 +66,9 @@ s32 func_001BEE50(void) {
         func_00233048(D_00236E38, sectors, D_0023A3D4);
         {
             ChunkList *list = D_00246AC8;
-            s32 count = list->count;
 
-            if (count > 0) {
+            if (list->count > 0) {
+                s32 count = list->count;
                 u32 *entry = (u32 *)list + 2;
                 u8 *found = D_00238264;
 
@@ -78,14 +85,9 @@ s32 func_001BEE50(void) {
         break;
     }
     case 3: {
-        s32 i;
-        MenuWindow *window;
-
         func_001BD3C8(1);
         func_001BD3F0(4, 0x10, 1);
-                for (i = 0, window = D_002378C8; i < 4; i++, window++) {
-            window->unk0 = 0;
-        }
+        ClearWindows();
         D_00238260++;
         break;
     }

@@ -1,4 +1,3 @@
-/* Score about 120-370: the multiply by 24 and the sprite stores use other registers and order. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -29,10 +28,10 @@ void func_001C4298(s32 line) {
     sprite.p.y = y + 24.0f;
     DrawSprite2D(&sprite, 9, -16.0f, 0x22);
     sprite.sx = 0.75f;
-    sprite.sy = 0.75f;
-    sprite.p.x = x;
     sprite.tlist = &D_002397D0;
     sprite.tanim = &D_00241DF0;
+    sprite.sy = 0.75f;
+    sprite.p.x = x;
     sprite.p.y = y + line * 24;
     DrawSprite2D(&sprite, 5, -16.0f, 0x22);
 }
