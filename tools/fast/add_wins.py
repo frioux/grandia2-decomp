@@ -22,13 +22,13 @@ from binaries import BY_NAME  # noqa: E402
 from decomp import ROOT, add, asm_functions  # noqa: E402
 
 
-MARKER = re.compile(r"/\* G: \d+ \*/|#pragma nosched")
+MARKER = re.compile(r'/\* G: \d+ \*/|#pragma nosched|#include "[^"]+"')
 
 
 def parts(text):
     """(marker lines or "", declarations, definition) of a win file. The markers
     are the small-data limit and `#pragma nosched`: options of a whole file."""
-    lines = [line for line in text.splitlines() if not line.startswith("#include")]
+    lines = [line for line in text.splitlines() if line != '#include "common.h"']
     marker = "".join(line + "\n" for line in lines if MARKER.fullmatch(line))
     lines = [line for line in lines if not MARKER.fullmatch(line)]
     declarations = []

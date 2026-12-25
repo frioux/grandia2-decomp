@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern void func_0017D920(f32 *, f32 *, s32);
+
 void func_0017D920(f32 *in, f32 *out, s32 full) {
     f32 v[4];
     f32 *m = **(f32 ***)0x10200C;
@@ -18,4 +20,8 @@ void func_0017D920(f32 *in, f32 *out, s32 full) {
         v[1] = in[0] * m[1] + in[1] * m[5] + in[2] * m[9] + m[13];
         v[2] = in[0] * m[2] + in[1] * m[6] + in[2] * m[10] + m[14];
     }
+}
+
+void func_0017DAB0(f32 *v) {
+    func_0017D920(v, v, 0);
 }
