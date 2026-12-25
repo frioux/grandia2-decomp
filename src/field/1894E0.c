@@ -45,3 +45,28 @@ void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
 void func_00191D40(void);
 void func_00191D70(void);
+
+typedef struct {
+    f32 x, y, z;
+} Point;
+
+typedef struct {
+    u8 pad0[8];
+    Point pos;
+    u8 pad14[0x34];
+    Point moved;
+} Tracked;
+
+void func_00189608(Tracked *t, Point *to) {
+    f32 x, y, z;
+
+    z = to->z;
+    y = to->y;
+    x = to->x;
+    t->moved.x = x - t->pos.x;
+    t->moved.y = y - t->pos.y;
+    t->moved.z = z - t->pos.z;
+    t->pos.x = x;
+    t->pos.y = y;
+    t->pos.z = z;
+}

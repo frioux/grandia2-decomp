@@ -16,3 +16,9 @@ void func_001781F0(Target *target, f32 *source) {
     target->position.y = *source;
     target->position.z = source[1];
 }
+
+void func_00178210(Target *target, f32 *out) {
+    *out++ = target->position.x;
+    *out = target->position.y;
+    out[1] = target->position.z;
+}
