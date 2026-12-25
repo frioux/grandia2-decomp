@@ -453,7 +453,6 @@ segments:
       - [0x01A730, c, 26A730]
       - [0x01A798, asm, 26A798]
       - [0x01A9A0, c, 26A9A0]
-      - [0x01A9B8, asm, 26A9B8]
       - [0x01AA10, c, 26AA10]
       - [0x01AA50, c, 26AA50]
       - [0x01AAD0, c, 26AAD0]
