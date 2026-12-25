@@ -112,6 +112,7 @@ MsgPageCode = 0x00194558; // MsgLayout calls it for every byte below 0x20 of pag
 fptodp = 0x002362E0; // libgcc soft double, by the order of the calls in the message code
 litodp = 0x00235490;
 dpsub = 0x00234EB0;
+dpadd = 0x00234E58;
 dpmul = 0x00234F18;
 dpdiv = 0x002351C0;
 dptoli = 0x00235548; // libgcc soft double, by the angle conversion (x * 65536.0 / 360.0 to s32)
