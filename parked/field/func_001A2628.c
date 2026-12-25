@@ -1,3 +1,4 @@
+/* PARKED at score 20: two registers swapped in the last three stores. */
 #include "common.h"
 
 typedef struct {
