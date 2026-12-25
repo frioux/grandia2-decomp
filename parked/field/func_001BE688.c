@@ -11,12 +11,10 @@ void func_001BE4E0(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr) {
 void func_001BE548(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr) {
     NJS_SPRITE copy = *sprite;
 
-//P
     copy.p.x *= gScreenScale[gScreenScaleIndex].x;
     copy.sx *= gScreenScale[gScreenScaleIndex].x;
     copy.p.y *= gScreenScale[gScreenScaleIndex].spriteY;
     copy.sy *= gScreenScale[gScreenScaleIndex].spriteY;
-//E
     njDrawSprite2D(&copy, n, pri, attr);
 }
 

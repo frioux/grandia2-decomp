@@ -65,9 +65,9 @@ void func_001BA838(Row *row, s32 member, s32 slot) {
     sprite.tlist = &D_002397D8;
     sprite.p.x = row->x + 24.0f;
     sprite.sx = 1.0f;
-    sprite.ang = 0;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
+    sprite.ang = 0;
     sprite.tanim = D_00237A60;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     if (items->unk44 != 0xFFFFFFFF) {
