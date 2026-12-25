@@ -36,7 +36,7 @@
 #define GP 0x4096F0u
 extern char **environ;
 
-static const char *cc1, *as, *incdir, *workdir;
+static const char *cc1, *as, *incdir, *workdir, *keepdir;
 static unsigned char *image;
 static size_t image_size;
 static uint32_t vram;
@@ -411,19 +411,43 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
     free(mask); free(theirs);
 }
 
-/* gcc leaves the nop a float compare needs to its assembler, which ee-as does
- * not add in front of a branch whose delay slot gcc has filled (compile.py
- * does the same). Returns the text, rewritten in place; there is room because
- * "#nop" and "nop" differ by one byte. */
-static void float_nops(char *text, size_t *len) {
-    for (char *c = text; (c = strstr(c, "\t#nop\n\t.set\tnoreorder\n")); c++) {
-        if (c == text || c[-1] != '\n') continue;
-        char *previous = c - 1;
-        while (previous > text && previous[-1] != '\n') previous--;
-        if (strncmp(previous, "\tc.", 3) || !memmem(previous, c - previous, ".s\t", 3)) continue;
-        memmove(c + 1, c + 2, text + *len - (c + 2) + 1);
-        (*len)--;
+/* The nops the original assembler added and ee-as does not: hazard_nops() of
+ * tools/compile.py, which tools/fast/selftest.py holds this to. gcc leaves the
+ * nop a float compare needs to its assembler, which ee-as does not add in front
+ * of a branch whose delay slot gcc has filled; and every float divide and square
+ * root on the disc has two nops in front of it. Frees `text`; returns the new
+ * text and its length. */
+static char *hazard_nops(char *text, size_t *len) {
+    /* at worst every line grows by the two nops */
+    char *out = xalloc(NULL, *len * 3 + 16), *at = out;
+    int compared = 0;
+    for (const char *line = text, *stop = text + *len; line < stop;) {
+        const char *end = memchr(line, '\n', stop - line);
+        end = end ? end + 1 : stop;
+        size_t n = end - line;
+        if (compared && !strncmp(line, "\t#nop\n", 6) && !strncmp(end, "\t.set\tnoreorder\n", 16)) {
+            memcpy(at, "\tnop\n", 5);
+            at += 5;
+        } else {
+            if (!strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) ||
+                !strncmp(line, "\trsqrt.s\t", 9)) {
+                memcpy(at, "\tnop\n\tnop\n", 10);
+                at += 10;
+            }
+            memcpy(at, line, n);
+            at += n;
+        }
+        compared = 0;
+        if (n > 3 && !strncmp(line, "\tc.", 3)) {
+            const char *dot = memchr(line + 3, '.', n - 3);
+            compared = dot && !strncmp(dot, ".s\t", 3);
+        }
+        line = end;
     }
+    *at = 0;
+    *len = at - out;
+    free(text);
+    return out;
 }
 
 /* The original assembler leaves a branch after a double loaded from memory
@@ -572,6 +596,20 @@ static char *read_file(const char *path, size_t *len) {
     return data;
 }
 
+/* -F: the assembly fix-ups alone, stdin to stdout, for the self-test */
+static int fix_stdin(void) {
+    size_t len = 0, cap = 1 << 16, got;
+    char *text = xalloc(NULL, cap);
+    while ((got = fread(text + len, 1, cap - len - 1, stdin)) > 0)
+        if ((len += got) + 1 == cap) text = xalloc(text, cap *= 2);
+    text[len] = 0;
+    text = hazard_nops(text, &len);
+    text = double_then_branch(text, &len);
+    fwrite(text, 1, len, stdout);
+    free(text);
+    return 0;
+}
+
 static int run(const char *path, char *const argv[], const char *errfile) {
     posix_spawn_file_actions_t acts;
     posix_spawn_file_actions_init(&acts);
@@ -661,16 +699,12 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
-    size_t before = len;
-    float_nops(asmtext, &len);
-    size_t between = len;
+    asmtext = hazard_nops(asmtext, &len);
     asmtext = double_then_branch(asmtext, &len);
     asmtext = divide_nops(asmtext, &len);
-    if (len != before || len != between) {
-        FILE *fixed = fopen(s, "wb");
-        if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
-        fclose(fixed);
-    }
+    FILE *fixed = fopen(s, "wb");
+    if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
+    fclose(fixed);
     uint64_t key = fnv(g, strlen(g), 14695981039346656037ULL);
     for (int i = 0; i < j->nfunc; i++) key = fnv(j->funcs[i], strlen(j->funcs[i]) + 1, key);
     for (char *line = asmtext; line < asmtext + len;) {
@@ -693,6 +727,7 @@ static void process(struct job *j, int worker) {
     char *aargv[] = {(char *)as, "-EL", "-mcpu=r5900", "-mabi=eabi", g, s, "-o", o, NULL};
     unsigned char *obj = NULL;
     struct object ob = {0};
+    size_t osize = 0;
     uint32_t base = 0;
     int have_base = 0;
     for (int pass = 0; pass < 2; pass++) {
@@ -703,13 +738,19 @@ static void process(struct job *j, int worker) {
             free(message);
             goto out;
         }
-        size_t osize = 0;
         free(obj);
         free(ob.own);
         obj = (unsigned char *)read_file(o, &osize);
         if (!obj || !parse(obj, osize, &ob)) { fail(j, "no object"); goto out; }
         have_base = ob.rodatasize && rodata_base(&ob, j->funcs, j->nfunc, &base);
         if (pass || !have_base || !(base % 16) || !align_tables(s, asmtext, len, base % 16)) break;
+    }
+    if (keepdir) {
+        char kept[600];
+        snprintf(kept, sizeof kept, "%s/%ld.o", keepdir, j->id);
+        FILE *k = fopen(kept, "wb");
+        if (!k || fwrite(obj, 1, osize, k) != osize) { perror(kept); exit(1); }
+        fclose(k);
     }
     struct result *results = xalloc(NULL, j->nfunc * sizeof *results);
     for (int i = 0; i < j->nfunc; i++) {
@@ -757,8 +798,10 @@ static void *worker(void *arg) {
 int main(int argc, char **argv) {
     int threads = 1, opt;
     const char *image_path = NULL;
-    while ((opt = getopt(argc, argv, "j:I:w:c:a:i:v:")) != -1) {
-        if (opt == 'j') threads = atoi(optarg);
+    while ((opt = getopt(argc, argv, "j:I:w:c:a:i:v:k:F")) != -1) {
+        if (opt == 'F') return fix_stdin();
+        else if (opt == 'k') keepdir = optarg;
+        else if (opt == 'j') threads = atoi(optarg);
         else if (opt == 'I') incdir = optarg;
         else if (opt == 'w') workdir = optarg;
         else if (opt == 'c') cc1 = optarg;

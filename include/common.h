@@ -10,6 +10,7 @@ typedef unsigned int u32;
 typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
+typedef int s128 __attribute__((mode(TI)));    /* 128 bits, as sq stores */
 
 #define NULL ((void *)0)
 

@@ -12,6 +12,7 @@ import argparse
 import multiprocessing
 import os
 import re
+import struct
 import subprocess
 import tempfile
 from pathlib import Path
@@ -44,9 +45,84 @@ def rewrite_fields(code):
     return code
 
 
-def draft(name, body, blocks):
+# the compiler's own names for double arithmetic, which no C calls by name
+SOFT_CAST = {"fptodp": "(double)", "litodp": "(double)(s32)", "dptofp": "(f32)", "dptoli": "(s32)"}
+SOFT_BINARY = {"dpadd": "+", "dpsub": "-", "dpmul": "*", "dpdiv": "/"}
+SOFT_CALL = re.compile(r"\b(fptodp|litodp|dptofp|dptoli|dpadd|dpsub|dpmul|dpdiv|dpcmp)\(")
+
+
+def arguments_at(code, start):
+    """The arguments of a call whose "(" ends at `start`, and where it ends."""
+    depth, i, parts, last = 1, start, [], start
+    while depth:
+        c = code[i]
+        depth += c == "("
+        depth -= c == ")"
+        if c == "," and depth == 1:
+            parts.append(code[last:i].strip())
+            last = i + 1
+        i += 1
+    parts.append(code[last:i - 1].strip())
+    return parts, i
+
+
+CONSTANT = re.compile(r"(0x[0-9A-F]+|\d+)(?: << (0x[0-9A-F]+|\d+))?")
+
+
+def double_constant(text):
+    """A double m2c wrote as the integer with its bits, as a number; or None."""
+    if not (m := CONSTANT.fullmatch(text.strip("() "))):
+        return None
+    bits = int(m.group(1), 0) << int(m.group(2) or "0", 0)
+    if bits >> 64 or bits and bits < 1 << 52:
+        return None
+    return repr(struct.unpack("<d", bits.to_bytes(8, "little"))[0])
+
+
+def soft_doubles(declarations, definition):
+    """Calls of the double routines back into double arithmetic."""
+    if not SOFT_CALL.search(definition):
+        return declarations, definition
+    at = len(definition)
+    doubles = set()
+    while found := list(SOFT_CALL.finditer(definition, 0, at)):
+        m = found[-1]          # innermost first
+        parts, end = arguments_at(definition, m.end())
+        name, at = m.group(1), m.start()
+        operands = [] if name in ("fptodp", "litodp") else parts
+        doubles.update(p for p in operands if re.fullmatch(r"[A-Za-z_]\w*", p))
+        if operands:
+            parts = [double_constant(p) or p for p in parts]
+        if name in SOFT_CAST and len(parts) == 1:
+            new = f"({SOFT_CAST[name]} ({parts[0]}))"
+        elif name in SOFT_BINARY and len(parts) == 2:
+            new = f"(({parts[0]}) {SOFT_BINARY[name]} ({parts[1]}))"
+        elif name == "dpcmp" and len(parts) == 2 and (c := re.match(r" (<|<=|>|>=|==|!=) 0\b", definition[end:])):
+            new = f"(({parts[0]}) {c.group(1)} ({parts[1]}))"
+            end += c.end()
+        else:
+            continue
+        if name not in ("dptofp", "dptoli", "dpcmp"):      # the result is one
+            if held := re.search(r"\b(\w+) = $", definition[:m.start()]):
+                doubles.add(held.group(1))
+        definition = definition[:m.start()] + new + definition[end:]
+    declarations = [d for d in declarations if not SOFT_CALL.search(d)]
+    # what is copied into a double is one too
+    for target, source in re.findall(r"^\s+(\w+) = (\w+);$", definition, re.M)[::-1]:
+        if target in doubles and re.match(r"(D|temp|var)_", source):
+            doubles.add(source)
+    for n in doubles:
+        definition = re.sub(rf"^(\s+)(?:s32|u32|s64|f32|f64) {n};$", rf"\1double {n};", definition, flags=re.M)
+        definition = re.sub(rf"\b{n} = ([^;]+);",
+                            lambda m: f"{n} = {double_constant(m.group(1)) or m.group(1)};", definition)
+        declarations = [re.sub(rf"^extern (?:s32|u32|s64|f64) {n};$", f"extern double {n};", d)
+                        for d in declarations]
+    return declarations, definition
+
+
+def draft(name, body, blocks, options=()):
     """(declarations, definition) from m2c, or None."""
-    run = m2c(name, body, blocks, ["--valid-syntax"], timeout=60)
+    run = m2c(name, body, blocks, ["--valid-syntax", *options], timeout=60)
     code = run.stdout
     if run.returncode or "M2C_ERROR" in code or "Decompilation failure" in code:
         return None
@@ -67,13 +143,65 @@ def draft(name, body, blocks):
     declarations = [d if d.startswith("extern") else "extern " + d for d in declarations]
     declarations = [d for d in declarations if not re.search(rf"\b{name}\(", d)]
     definition = code[start.start():].strip() + "\n"
+    definition = bitwise(definition)
+    definition = definition.replace("*(void *)", "*(s32 *)")
+    definition = re.sub(r"\((s32|void) \(\*\)(\([^()]*\))\)(0x[0-9A-F]+)\(", r"(*(s32 (**)\2)\3)(", definition)
+    # an address computed as a number is dereferenced as if it were a pointer
+    definition = re.sub(r"(?<![\w\)\]] )\*\((?=0x[0-9A-F]+ \+ )", "*(s32 *)(", definition)
     # m2c calls the stack frame sp: it is the locals, below the saved registers
+    saved = [int(m.group(1), 16) for line in body if (m := re.search(r"\bsd\s+\$\w+, (0x\w+)\(\$sp\)", line))]
+    frame = min(saved, default=0)
     if re.search(r"(?<![\w.>])sp\b(?!\w)", definition):
-        saved = [int(m.group(1), 16) for line in body if (m := re.search(r"\bsd\s+\$\w+, (0x\w+)\(\$sp\)", line))]
-        if not saved or not min(saved):
+        if not frame:
             return None
-        definition = definition.replace("{\n", f"{{\n    u8 sp[{min(saved)}];\n", 1)
-    return declarations, definition
+        definition = definition.replace("{\n", f"{{\n    u8 sp[{frame}];\n", 1)
+    if frame:
+        definition = stack_slots(definition, frame)
+    return soft_doubles(declarations, definition)
+
+
+def bitwise(definition):
+    """M2C_BITWISE(T, x): the same bits seen as a T."""
+    while m := re.search(r"M2C_BITWISE\(", definition):
+        (kind, value), end = arguments_at(definition, m.end())
+        if kind == "f32" and re.fullmatch(r"0x[0-9A-F]+|\d+", value):
+            new = repr(struct.unpack("<f", struct.pack("<I", int(value, 0) & 0xFFFFFFFF))[0]) + "f"
+        elif re.fullmatch(r"[A-Za-z_]\w*", value):
+            new = f"(*({kind} *)&{value})"
+        else:
+            new = f"(({kind}) ({value}))"
+        definition = definition[:m.start()] + new + definition[end:]
+    return definition
+
+
+def stack_slots(definition, size, declared_too=False):
+    """m2c's spNN variables that it did not declare (they lie in what it also
+    addresses as the frame) as places in one array; with `declared_too`, all of
+    them, so that the frame has one layout."""
+    declared = dict((name, kind) for kind, name in
+                    re.findall(r"^\s+([A-Za-z_]\w*(?: \*+)?) ?(sp[0-9A-F]+);$", definition, re.M))
+    used = set(re.findall(r"(?<![\w.>])sp[0-9A-F]+\b", definition))
+    slots = {n for n in used if declared_too or n not in declared}
+    if not slots or (declared_too and not declared):
+        return definition
+    for name in sorted(slots):
+        kind = declared.get(name, "s32").strip()
+        place = f"(sp + 0x{name[2:]})"
+        definition = re.sub(rf"^\s+{re.escape(kind)} ?{name};\n", "", definition, flags=re.M)
+        definition = re.sub(rf"(?<![\w&])&{name}\b", place, definition)
+        definition = re.sub(rf"(?<![\w.>]){name}\b", f"(*({kind} *){place})", definition)
+    if not re.search(r"^\s+u8 sp\[", definition, re.M):
+        definition = definition.replace("{\n", f"{{\n    u8 sp[{size}];\n", 1)
+    return definition
+
+
+def int_derefs(definition, kind):
+    """`*(a + b)` where neither is a pointer: load a `kind` there."""
+    out, last = [], 0
+    for m in re.finditer(r"(?<![\w\)\]] )(?<![\w\)\]])\*\((?!\w+ \*|\w+ \(\*)", definition):
+        out.append(definition[last:m.start()] + f"*({kind} *)(")
+        last = m.end()
+    return "".join(out) + definition[last:]
 
 
 def unscaled(definition):
@@ -95,11 +223,16 @@ def variants_of(declarations, definition):
     # a global that is dereferenced is a pointer
     pointers = [re.sub(r"^extern (?:s32|u32) (D_\w+);$", r"extern u8 *\1;", d)
                 if (m := re.match(r"extern \w+ (D_\w+);$", d))
-                and re.search(rf"\*\({m.group(1)}\b|{m.group(1)} \+ ", definition) else d
+                and re.search(rf"\*\({m.group(1)}\b|{m.group(1)} \+ |\+ {m.group(1)}\)", definition) else d
                 for d in declarations]
     if pointers != declarations:
         found += [(pointers, f) for _, f in found[:]]
     found += [(d, unscaled(f)) for d, f in found if unscaled(f) != f]
+    # loads through numbers, at the widths they may have
+    found += [(d, int_derefs(f, kind)) for d, f in found[:1] for kind in ("s32", "u8", "u16", "s16")
+              if int_derefs(f, kind) != f]
+    if m := re.search(r"^\s+u8 sp\[(\d+)\];$", definition, re.M):
+        found += [(d, one) for d, f in found[:1] if (one := stack_slots(f, m.group(1), True)) != f]
     # the sources seem to lack prototypes: functions return int whether or not
     # the value is used, and take what they are given
     def as_int(declarations, definition):
@@ -109,7 +242,12 @@ def variants_of(declarations, definition):
     def unprototyped(declarations, definition):
         return ([re.sub(r"^(extern [\w \*]+?\b\w+)\([^()]*\);$", r"\1();", d) for d in declarations], definition)
 
-    for change in (as_int, unprototyped):
+    # calls through a fixed address: m2c types each from its own arguments,
+    # which need not agree with each other
+    def untyped_pointers(declarations, definition):
+        return declarations, re.sub(r"(\(\*\*?\w*\))\([^()]+\)([);])", r"\1()\2", definition)
+
+    for change in (as_int, unprototyped, untyped_pointers):
         for d, f in found[:]:
             if (new := change(d, f)) not in found:
                 found.append(new)

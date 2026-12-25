@@ -15,9 +15,12 @@
 """
 
 import argparse
+import contextlib
 import difflib
+import io
 import multiprocessing
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -32,6 +35,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SEGMENT = re.compile(r"^      - \[0x([0-9A-F]+), (asm|c), (\w+)\]\n$")
 DEFINITION = re.compile(r"^(?!extern|typedef)[A-Za-z][\w \*]*?\b(\w+)\([^;{]*(?:\)\s*)?\{", re.M)
 JUMP_TABLE = re.compile(r"\bjr\s+\$(?!ra)")
+# splat writes the R5900's float to int conversion as a .word, which m2c skips:
+# every (s32) cast would be missing from the draft. It truncates.
+CVT_WORD = re.compile(r"\.word +0x[0-9A-F]+ +# cvt\.w\.s +(\$f\d+, \$f\d+).*")
 
 
 def segments(binary):
@@ -179,6 +185,43 @@ def rodata_blocks(binary):
     return found
 
 
+def for_m2c(assembly):
+    """The function as m2c can read it."""
+    assembly = CVT_WORD.sub(r"trunc.w.s \1", assembly)
+    # m2c does not know the unaligned 64-bit pairs that copy structs: the
+    # aligned instruction at the lower address says the same to a reader
+    assembly = re.sub(r"\b(ld|sd)l(\s+)\$\w+, .*", "nop", assembly)
+    return re.sub(r"\b(ld|sd)r\b", r"\1", assembly)
+
+
+def run_m2c(arguments, timeout=None):
+    """m2c as a library: it keeps the parsed --context for the next call, which
+    is most of the time of a run that has a large one."""
+    try:
+        from m2c.main import parse_flags, run
+    except ImportError:
+        return subprocess.run(["m2c", *arguments], capture_output=True, text=True, timeout=timeout)
+
+    def expire(*_):
+        raise subprocess.TimeoutExpired("m2c", timeout)
+
+    out, err = io.StringIO(), io.StringIO()
+    previous = signal.signal(signal.SIGALRM, expire) if timeout else None
+    try:
+        if timeout:
+            signal.setitimer(signal.ITIMER_REAL, timeout)
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            status = run(parse_flags(arguments))
+    except RecursionError as e:
+        status = 1
+        print(e, file=err)
+    finally:
+        if timeout:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
+    return subprocess.CompletedProcess(arguments, status, out.getvalue(), err.getvalue())
+
+
 def m2c(name, body, blocks, options=(), timeout=None):
     """m2c's run on a function. It gets the jump tables; strings are kept from
     it, so that they come out as names, which become STR_."""
@@ -190,10 +233,9 @@ def m2c(name, body, blocks, options=(), timeout=None):
     with tempfile.NamedTemporaryFile("w", suffix=".s") as f:
         if tables:
             f.write(".section .rodata\n" + "".join(tables) + ".section .text\n")
-        f.write(function_text(name, body))
+        f.write(for_m2c(function_text(name, body)))
         f.flush()
-        run = subprocess.run(["m2c", "--target", "mipsee-gcc-c", *options, f.name],
-                             capture_output=True, text=True, timeout=timeout)
+        run = run_m2c(["--target", "mipsee-gcc-c", *options, f.name], timeout)
     for string in strings:
         run.stdout = re.sub(rf"^.*\bextern\b.*\b{string}\b.*\n", "", run.stdout, flags=re.M)
         run.stdout = re.sub(rf"&?\b{string}\b", "STR_" + string[2:], run.stdout)
