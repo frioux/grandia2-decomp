@@ -45,3 +45,29 @@ void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
 void func_00191D40(void);
 void func_00191D70(void);
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+
+typedef struct {
+    u8 pad0[8];
+    Vec position;
+    u8 pad14[0x34];
+    Vec delta;
+} Mover;
+
+static inline void MoveTo(Mover *mover, f32 x, f32 y, f32 z) {
+    mover->delta.x = x - mover->position.x;
+    mover->delta.y = y - mover->position.y;
+    mover->position.x = x;
+    mover->delta.z = z - mover->position.z;
+    mover->position.y = y;
+    mover->position.z = z;
+}
+
+void func_001FDE80(Mover *mover, Vec *to) {
+    MoveTo(mover, to->x, to->y, to->z);
+}
