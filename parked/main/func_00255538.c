@@ -1,4 +1,4 @@
-/* levers best, score 235. */
+/* permuter best, score 175 (it may carry permuter constructs). */
 #include "common.h"
 
 typedef struct  {
@@ -48,7 +48,7 @@ s32 func_00255538(S *s, s32 sectors, u8 *dst) {
             while (0);
             done += n;
             do {
-                p += n << 11;
+                p += ((((n << 11) & 0xFF) & 0xFF) & 0xFF) & 0xFF;
             }
             while (0);
         }
