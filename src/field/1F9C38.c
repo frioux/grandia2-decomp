@@ -12,7 +12,7 @@ extern void func_001E11B0();
 extern void func_001E3B18();
 extern void func_001F2BE8();
 extern void func_001F5CB0();
-extern void func_001F60D0();
+extern void FieldTalk();
 extern void func_001F6340();
 extern void func_001F6620();
 extern void func_001F7510();
@@ -45,7 +45,7 @@ void func_001F9C38(void) {
         func_00222998();
         func_001CC400(&D_00239840);
         func_001E0B70();
-        func_001F60D0();
+        FieldTalk();
         func_001F6620();
         func_001F6340();
         func_001D4E18();

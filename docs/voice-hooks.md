@@ -78,6 +78,15 @@ identifies the speaker (parked: `MsgPortraitShow`, `MsgNameCopy`).
 - Faces from 0x30 up have no picture and their number is not kept in the
   portrait slot, so take it from the argument of `MsgPortraitSet`.
 
+## Talking to an actor (field, matched)
+
+`FieldTalk` (0x1F60D0, `src/field/1F5F90.c`) asks for the message when the
+pad button with bit 4 is pressed and `FieldFindTalkTarget` finds someone: the
+nearest actor in reach whose message number (+0x4A) is not 0. It calls
+`MsgRequest(number, 0)`, and keeps the actor in `gFieldTalkActor` (0x2471CC)
+until no message is running, when it turns the actor back. While that pointer
+is set, it is the actor who was talked to.
+
 ## Requests
 
 `MsgRequest` returns 0 when it starts the message, 2 while another is running

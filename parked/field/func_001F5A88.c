@@ -13,13 +13,13 @@ typedef struct {
 
 extern CharacterPool *D_002471C0;
 extern s32 D_002471C8;
-extern s32 D_002471CC;
+extern s32 gFieldTalkActor;
 
 /* drops every character, keeping the pool */
 void func_001F5A88(void) {
     s32 i;
 
-    D_002471CC = 0;
+    gFieldTalkActor = 0;
     for (i = 0; i < D_002471C0->capacity; i++) {
         D_002471C0->slots[i].used = 0;
     }

@@ -879,6 +879,8 @@ segments:
       - [0x07DA88, asm, 1F5A88]
       - [0x07DAF0, c, 1F5AF0]
       - [0x07DB10, asm, 1F5B10]
+      - [0x07DF90, c, 1F5F90]
+      - [0x07E340, asm, 1F6340]
       - [0x07E940, c, 1F6940]
       - [0x07E9B0, c, 1F69B0]
       - [0x07EA20, c, 1F6A20]
