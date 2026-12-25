@@ -148,7 +148,7 @@ segments:
       - [0x00DDE0, c, 185DE0]
       - [0x00DE88, c, 185E88]
       - [0x00DF80, c, 185F80]
-      - [0x00DFF0, asm, 185FF0]
+      - [0x00DFF0, c, 185FF0]
       - [0x00E0A0, c, 1860A0]
       - [0x00E0C0, c, 1860C0]
       - [0x00EDB8, c, 186DB8]
