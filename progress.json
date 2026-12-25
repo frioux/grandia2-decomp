@@ -3,20 +3,98 @@
   {
    "name": "SLUS_201.94",
    "functions": 2349,
-   "matched_functions": 909,
+   "matched_functions": 1011,
    "code": 370896,
-   "matched_code": 17576,
+   "matched_code": 23696,
    "game": {
-    "functions": 2219,
-    "matched_functions": 909,
-    "code": 368816,
-    "matched_code": 17576
+    "functions": 1530,
+    "matched_functions": 938,
+    "code": 196232,
+    "matched_code": 21000
    },
    "libraries": {
+    "newlib libc": {
+     "functions": 104,
+     "matched_functions": 8,
+     "code": 38908,
+     "matched_code": 284
+    },
+    "libmpeg and libipu": {
+     "functions": 142,
+     "matched_functions": 28,
+     "code": 32412,
+     "matched_code": 1208
+    },
+    "libgcc soft double": {
+     "functions": 50,
+     "matched_functions": 1,
+     "code": 9972,
+     "matched_code": 12
+    },
+    "libkernl, SIF and fileio": {
+     "functions": 140,
+     "matched_functions": 25,
+     "code": 20024,
+     "matched_code": 820
+    },
     "libkernl": {
      "functions": 130,
      "matched_functions": 0,
      "code": 2080,
+     "matched_code": 0
+    },
+    "libm": {
+     "functions": 58,
+     "matched_functions": 1,
+     "code": 29860,
+     "matched_code": 36
+    },
+    "libdma": {
+     "functions": 21,
+     "matched_functions": 6,
+     "code": 2796,
+     "matched_code": 164
+    },
+    "libcdvd": {
+     "functions": 48,
+     "matched_functions": 1,
+     "code": 11564,
+     "matched_code": 96
+    },
+    "libvu0 (likely)": {
+     "functions": 41,
+     "matched_functions": 1,
+     "code": 3260,
+     "matched_code": 28
+    },
+    "libpad": {
+     "functions": 30,
+     "matched_functions": 0,
+     "code": 4972,
+     "matched_code": 0
+    },
+    "libgraph": {
+     "functions": 17,
+     "matched_functions": 1,
+     "code": 6928,
+     "matched_code": 12
+    },
+    "libmc": {
+     "functions": 27,
+     "matched_functions": 1,
+     "code": 4832,
+     "matched_code": 36
+    },
+    "libgcc int64": {
+     "functions": 8,
+     "matched_functions": 0,
+     "code": 6872,
+     "matched_code": 0
+    },
+    "crt0": {
+     "functions": 3,
+     "matched_functions": 0,
+     "code": 184,
      "matched_code": 0
     }
    }
