@@ -30,8 +30,27 @@ void func_00270C28(s32 addr) {
     if (b->size & 0x20000000) {
         return;
     }
+//{
     b->size &= 0x1FFFFFFF;
     b->frames = 0;
+//|
+    b->frames = 0;
+    b->size &= 0x1FFFFFFF;
+//|
+    {
+        s32 size = b->size & 0x1FFFFFFF;
+
+        b->frames = 0;
+        b->size = size;
+    }
+//|
+    {
+        s32 size = b->size;
+
+        b->frames = 0;
+        b->size = size & 0x1FFFFFFF;
+    }
+//}
     D_00BBB318 += b->size;
     p = (new_var2 = b->prev);
     if ((p == 0) || (p->size <= 0)) {

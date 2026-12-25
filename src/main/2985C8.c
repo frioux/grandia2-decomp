@@ -14,5 +14,5 @@ void func_002985C8(void) {
         for (i = count; i >= 1; i--) {
             D_00401AC8[i]();
         }
-    } while (0);
+    } while (0); /* a loop body here gives the disc's block layout */
 }

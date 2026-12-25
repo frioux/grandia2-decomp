@@ -28,3 +28,40 @@ void func_00256780(void) {
         func_002559C0(D_002E6AF0, a, b);
     }
 }
+
+extern s32 D_0040B820;
+extern f32 D_00401884;
+extern s32 D_0040A72C;
+extern void (*D_0040A724)(s32, s32, s32, s32);
+extern s32 D_0040A728;
+extern s32 D_0040A730;
+extern void __th_PolygonEntry(s32, s32, f32 *, s32, u64);
+extern void func_00277430(s32 *, s32 *);
+extern s32 func_00277448(void);
+
+/* draw the background polygon, tell the callback of a new size, follow the state */
+void func_00256810(void) {
+    s32 width;
+    s32 height;
+    s32 next;
+    s32 two = 2; /* a variable: the disc keeps it in a saved register */
+
+    __th_PolygonEntry(0, 0xD, &D_00401884, 0, D_0040B820 ? two : 0);
+    if ((u32)(D_0040A72C - 1) < 2) {
+        if (D_0040A724 != 0 && D_0040A72C == two) {
+            func_00277430(&width, &height);
+            if (D_0040A730 != width) {
+                D_0040A730 = width;
+                D_0040A724(D_0040A728, width, width * height, height);
+            }
+        }
+        next = func_00277448();
+        if (next == 0) {
+            D_0040A72C = 3;
+        } else if (next == 2) {
+            D_0040A72C = 1;
+        } else {
+            D_0040A72C = 2;
+        }
+    }
+}

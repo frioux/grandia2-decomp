@@ -1,36 +1,31 @@
-/* score 705, 15 rows differ: 132 bytes against the disc's 144. */
+/* permuter best, score 255 (it may carry permuter constructs). */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     s32 unk0;
-    s16 *chunks;
-} M;
+    s16 *plist;
+} Model;
 
-s32 func_00268280(M *m) {
-    s16 *p = m->chunks;
-    s16 head;
-
-    if (p != 0) {
-        for (head = *p; head != 0xFF; head = *(u16 *)p) {
-            s32 type = head & 0xFF;
-
+s32 func_00268280(Model *model) {
+    s16 *p = model->plist;
+    u16 head;
+    s32 type;
+    if ((unsigned char) (p != 0)) {
+        for (; (type = (s16) (*p)) != 0xFF; head = *p) {
+            type = head & 0xFF;
             if (type < 8) {
                 p += 1;
-            } else if (type < 0x10) {
+            } else
+                if (type < 16) {
                 p += 2;
             } else {
-                if (type >= 0x40) {
-                    if (head & 0x8000) {
-                        return 1;
-                    }
-                    p += 1;
-                } else {
-                    p += 1;
+                p++;
+                if ((type >= 64) && (head & 0x8000)) {
+                    return 1;
                 }
-                p += *p + 1;
+                p += (*p) + 1;
             }
         }
     }
     return 0;
 }
-

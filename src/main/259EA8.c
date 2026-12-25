@@ -81,3 +81,31 @@ void njLoadCacheTextureNumG(void) {
 void njLoadPaletteFile(void) {
     func_002A6A80(D_003FC798);
 }
+
+typedef struct {
+    u32 a, b;
+} Header;
+
+u8 *func_00259FA8(Header *header, u32 *gbix, u8 *p) {
+    u32 id;
+    u32 len;
+
+    *gbix = -1;
+    do {
+        id = *(u32 *)p;
+        p += 4;
+        if (id == 0x54525650) {
+            p += 4;
+            *header = *(Header *)p;
+            p += 8;
+        } else if (id == 0x58494247) {
+            len = *(u32 *)p;
+            p += 4;
+            *gbix = *(u32 *)p;
+            p += (len >> 2) << 2;
+        } else {
+            return 0;
+        }
+    } while (id != 0x54525650);
+    return p;
+}

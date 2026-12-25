@@ -1,20 +1,17 @@
-/* score 590, 10 rows differ: 300 bytes against the disc's 296. */
+/* levers best, score 225. */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     u8 pad[0x60];
     f32 z;
 } E;
 
 void func_00265748(E **a, s32 low, s32 high) {
     s32 i;
-
     do {
         f32 pivot = a[(low + high) >> 1]->z;
         s32 j = high;
-
         i = low;
-
         while (i <= j) {
             while (a[i]->z > pivot) {
                 i++;
@@ -24,7 +21,6 @@ void func_00265748(E **a, s32 low, s32 high) {
             }
             if (i <= j) {
                 E *t = a[i];
-
                 a[i] = a[j];
                 a[j] = t;
                 i++;
@@ -34,7 +30,10 @@ void func_00265748(E **a, s32 low, s32 high) {
         if (low < j) {
             func_00265748(a, low, j);
         }
-        low = i;
-    } while (i < high);
+        do {
+            low = i;
+        }
+        while (0);
+    }
+    while (i < high);
 }
-

@@ -14,3 +14,29 @@ typedef struct {
 void func_0025F300(T *t, s32 *out) {
     *out = (t->year - 1950) * 31536000 + (t->month - 1) * 2678400 + (t->day - 1) * 86400 + t->hour * 3600 + t->minute * 60 + t->second;
 }
+
+extern volatile u8 *func_00274F00(void);
+extern u8 D_0040FAD1, D_0040FAD2, D_0040FAD3, D_0040FAD5, D_0040FAD6, D_0040FAD7;
+
+void func_0025F378(void) {
+    volatile u8 *clock = func_00274F00();
+
+    if (clock[7] >= 0 && clock[7] < 0x9A) {
+        D_0040FAD7 = clock[7];
+    }
+    if ((u8)(clock[6] - 1) < 0x12) {
+        D_0040FAD6 = clock[6];
+    }
+    if ((u8)(clock[5] - 1) < 0x31) {
+        D_0040FAD5 = clock[5];
+    }
+    if (clock[3] >= 0 && clock[3] < 0x24) {
+        D_0040FAD3 = clock[3];
+    }
+    if (clock[2] >= 0 && clock[2] < 0x5A) {
+        D_0040FAD2 = clock[2];
+    }
+    if (clock[1] >= 0 && clock[1] < 0x5A) {
+        D_0040FAD1 = clock[1];
+    }
+}
