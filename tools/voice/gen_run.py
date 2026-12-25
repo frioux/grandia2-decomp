@@ -80,7 +80,8 @@ def competitor():
             return "the Xenogears voice job"
         if name == b"reaper" and b"SteamLaunch" in args:
             return "a Steam game"
-        if name in EMULATORS:
+        # the decompilation's own boot tests need little of the GPU
+        if name in EMULATORS and not any(b"grandia2/work/isotest" in a for a in args):
             return "an emulator"
         if name == b"llama-server":
             return "a llama-server"
