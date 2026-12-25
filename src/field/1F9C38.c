@@ -76,3 +76,30 @@ void func_001F9C38(void) {
         D_00239424 += 1;
     }
 }
+
+typedef struct  {
+    u8 pad0[8];
+    u32 held;
+    u32 down;
+    u32 pressed;
+} Pad;
+extern Pad *D_00239834;
+extern s8 D_002397FF;
+
+void func_001F9DC0(void) {
+    if ((D_00239834->held & 0x200) && (D_00239834->pressed & 0x400)) {
+        if (D_002397FF == 1) {
+            D_002397FF = 0;
+        } else {
+            D_002397FF = 1;
+        }
+    }
+    if (D_002397FF == 0) {
+        if (D_00239834->down & 0x200) {
+            func_001F9C38();
+            return;
+        }
+    } else if (D_00239834->pressed & 4) {
+        func_001F9C38();
+    }
+}
