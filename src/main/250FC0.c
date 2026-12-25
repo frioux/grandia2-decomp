@@ -23,7 +23,7 @@ s32 func_00250FC0(const char *src, char *dst, s32 *pos) {
             goto loop;
         }
         result = (i != 0) ? 0 : -1;
-    } while (0);
+    } while (0); /* the loop form is what gets the disc's branch layout */
 end:
     dst[i] = 0;
     return result;

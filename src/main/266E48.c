@@ -41,6 +41,6 @@ void func_00266E48(D *d, S *s, s32 i) {
     d->g = ((u8 *) (&s->color[i]))[1] * 0.0039215697f;
     d->b = ((u8 *) (&s->color[i]))[0] * 0.0039215697f;
     do {
-    } while (0);
+    } while (0); /* needed to match: it keeps the two sides apart */
     d->a = ((s32) (s->color[i] >> 25)) * alpha;
 }

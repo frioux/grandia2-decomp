@@ -1,11 +1,11 @@
 #include "common.h"
 
 s32 func_00299FD0(s32 arg0) {
-    int new_var;
+    int negative;
     int var_v0;
     var_v0 = arg0;
-    new_var = arg0 < 0;
-    if (new_var) {
+    negative = arg0 < 0;
+    if (negative) {
         var_v0 = -var_v0;
     }
     return var_v0;
