@@ -1,4 +1,4 @@
-/* levers best, score 145. */
+/* permuter best, score 120 (it may carry permuter constructs). */
 #include "common.h"
 /* G: 8 */
 
@@ -137,7 +137,7 @@ s32 fsWrite(u32 handle, u8 *source, s32 sectors) {
     s32 writeAt;
     s32 count;
     s16 temp_new;
-    elapsed = D_004017A0->count - D_004017C2;
+    elapsed = (*D_004017A0).count - D_004017C2;
     if (elapsed < (-0x7FFF)) {
         elapsed += 0x10000;
     }
@@ -155,8 +155,9 @@ s32 fsWrite(u32 handle, u8 *source, s32 sectors) {
     if (D_004017D4 == writeAt) {
         return -0xC;
     }
+    count = iop->files[handle].ready + sectors;
     D_004017C2 = 0;
-    if (iop->files[handle].capacity < (iop->files[handle].ready + sectors)) {
+    if (iop->files[handle].capacity < count) {
         return -3;
     }
     D_003F2BA0.source = (u32) source;
