@@ -145,8 +145,8 @@ void SaveWordToVar(void);
 u8 *ScriptFlagOp(u8 *p);
 u32 ScriptVarRead(u8 width, u16 offset);
 void ScriptVarWrite(u8 width, u16 offset, u32 value);
-void func_001910A0(s8 arg);
-u8 *func_001921D8(u8 *p, s32 width);
+void ScriptVarClear(s8 arg);
+u8 *MsgVarCommand(u8 *p, s32 width);
 void func_00192308(s32 flag, s32 value);
 void func_001925E8(s32 arg);
 void func_00192600(s32 arg);
@@ -361,20 +361,20 @@ void MsgRunCommands(void) {
             MsgClose();
             return;
         case 0x08:
-            D_00236E24 = func_001921D8(D_00236E24, 0);
+            D_00236E24 = MsgVarCommand(D_00236E24, 0);
             break;
         case 0x09:
-            D_00236E24 = func_001921D8(D_00236E24, 1);
+            D_00236E24 = MsgVarCommand(D_00236E24, 1);
             break;
         case 0x0A:
-            D_00236E24 = func_001921D8(D_00236E24, 2);
+            D_00236E24 = MsgVarCommand(D_00236E24, 2);
             break;
         case 0x0B:
             D_00236E24 = ScriptFlagOp(D_00236E24);
             break;
         case 0x0C:
             b[0] = *D_00236E24++;
-            func_001910A0(b[0]);
+            ScriptVarClear(b[0]);
             break;
         case 0x0D:
             b[0] = *D_00236E24++;

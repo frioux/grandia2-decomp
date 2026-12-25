@@ -3,7 +3,7 @@
 #include "field_msg.h"
 
 u8 *MsgCommandJump(u8 *script);
-u8 *func_001921D8(u8 *script, s32 size);
+u8 *MsgVarCommand(u8 *script, s32 size);
 u8 *ScriptFlagOp(u8 *script);
 
 u8 *MsgSkipPrelude(u8 *script) {
@@ -17,11 +17,11 @@ u8 *MsgSkipPrelude(u8 *script) {
         if (op == 3) {
                 script = MsgCommandJump(script + 1);
             } else if (op == 8) {
-                script = func_001921D8(script + 1, 0);
+                script = MsgVarCommand(script + 1, 0);
             } else if (op == 9) {
-                script = func_001921D8(script + 1, 1);
+                script = MsgVarCommand(script + 1, 1);
             } else if (op == 0xA) {
-                script = func_001921D8(script + 1, 2);
+                script = MsgVarCommand(script + 1, 2);
             } else if (op == 0xB) {
                 script = ScriptFlagOp(script + 1);
             }
