@@ -21,6 +21,11 @@ elsewhere. `remote.sh` copies the sources over first and copies `config/` and
 `src/` back afterwards, so tools that write there work through it. Don't edit
 those two while a remote command runs.
 
+Each checkout has its own directory on the build machine: `REMOTE_DIR` if set,
+else `grandia2/work/repo` for the checkout named `grandia2-decomp` and
+`grandia2/work/<checkout name>` for any other (set it up with
+`tools/remote.sh make setup check`).
+
 | Command | Does |
 | --- | --- |
 | `make split` | disassemble the files into `asm/` |

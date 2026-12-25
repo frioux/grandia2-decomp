@@ -11,7 +11,9 @@ if [ -n "$LOCAL_BUILD" ]; then
     tools/docker.sh make progress
 else
     tools/remote.sh make progress
-    scp -q "${REMOTE:-nobara-pc}:${REMOTE_DIR:-grandia2/work/repo}/build/progress.json" build/progress.json
+    name=$(basename "$repo")
+    [ "$name" = grandia2-decomp ] && name=repo
+    scp -q "${REMOTE:-nobara-pc}:${REMOTE_DIR:-grandia2/work/$name}/build/progress.json" build/progress.json
 fi
 # stamp the newest commit that is on origin/main, so the page's links resolve
 git fetch -q origin

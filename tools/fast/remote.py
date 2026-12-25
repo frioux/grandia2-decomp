@@ -38,7 +38,9 @@ def host():
 
 
 def directory():
-    return os.environ.get("REMOTE_DIR", "grandia2/work/repo")
+    # as tools/remote.sh: one directory per checkout
+    name = "repo" if ROOT.name == "grandia2-decomp" else ROOT.name
+    return os.environ.get("REMOTE_DIR") or f"grandia2/work/{name}"
 
 
 def forward(tool, argv, sources=(), fetch=()):

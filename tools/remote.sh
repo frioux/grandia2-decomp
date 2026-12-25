@@ -5,13 +5,18 @@
 #   tools/remote.sh --host make iso     (on the machine itself, not the
 #                                        container: disc images, emulator)
 # REMOTE      ssh host (default nobara-pc)
-# REMOTE_DIR  directory there (default grandia2/work/repo, relative to $HOME)
+# REMOTE_DIR  directory there, relative to $HOME. Default: grandia2/work/repo
+#             for the checkout named grandia2-decomp, else
+#             grandia2/work/<the checkout's name>, so two checkouts never
+#             copy over each other
 # REMOTE_DISC the extracted disc there (default grandia2/disc)
 # Game data and build output stay on the build machine.
 set -e
 repo=$(cd "$(dirname "$0")/.." && pwd)
 host=${REMOTE:-nobara-pc}
-dir=${REMOTE_DIR:-grandia2/work/repo}
+name=$(basename "$repo")
+[ "$name" = grandia2-decomp ] && name=repo
+dir=${REMOTE_DIR:-grandia2/work/$name}
 disc=${REMOTE_DISC:-grandia2/disc}
 ssh "$host" "mkdir -p '$dir'"
 # excluded paths are also protected from --delete
