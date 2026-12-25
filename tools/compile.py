@@ -19,12 +19,13 @@ CC = ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc"
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 
 
-def compile_c(source, out):
+def compile_c(source, out, flags=()):
     marker = re.search(r"^/\* G: (\d+) \*/$", Path(source).read_text(), re.M)
     g = f"-G{marker.group(1) if marker else 0}"
     asm = Path(out).with_suffix(".s")
     asm.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([CC, "-O2", g, "-Wall", "-I", ROOT / "include", "-S", source, "-o", asm], check=True)
+    subprocess.run([CC, "-O2", g, "-Wall", *flags, "-I", ROOT / "include", "-S", source, "-o", asm],
+                   check=True)
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)
     # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.
     # Functions are only 8-aligned, so a file can start on such an address.

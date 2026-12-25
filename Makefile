@@ -124,3 +124,22 @@ shift-test:
 	tools/shift_boot.sh --code-from 0x191000 field
 
 .PHONY: shift-test
+
+# --- mods ---------------------------------------------------------------------
+# Modified builds, off by default: src/mod/ is compiled only here, with
+# -DMOD_..., and added on top of the matching files (tools/mod_build.py).
+#   make mod MOD=MOD_VOICE_HOOK
+# then, outside the container: make iso BUILDDIR=build/mod
+
+MOD ?=
+
+mod: check
+	python3 tools/mod_build.py $(MOD)
+
+.PHONY: mod
+
+# outside the container: tools/remote.sh --host make mod-test
+mod-test:
+	tools/mod_test.sh MOD_VOICE_HOOK
+
+.PHONY: mod-test
