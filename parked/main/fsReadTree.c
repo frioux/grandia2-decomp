@@ -1,3 +1,4 @@
+/* score 3340 with the globals volatile, as the interrupt handlers that share them would have them. */
 #include "common.h"
 /* G: 8 */
 
@@ -87,27 +88,27 @@ extern s32 sceSifCheckStatRpc(void *client);
 extern s32 sceSifGetOtherData(void *receive, void *source, void *destination, s32 size, s32 mode);
 
 extern IopStatus *D_004017A0;
-extern s8 D_00401780; /* a status fetch is in flight */
-extern s8 D_00401782; /* a command batch has been sent */
-extern s8 D_00401783; /* the queued batch holds a file name */
-extern s16 D_00401784; /* next sequence number */
-extern s16 D_00401786; /* DMA id of the batch */
-extern s32 D_00401788; /* commands queued */
-extern s8 D_00401798; /* queue lock */
+extern volatile s8 D_00401780; /* a status fetch is in flight */
+extern volatile s8 D_00401782; /* a command batch has been sent */
+extern volatile s8 D_00401783; /* the queued batch holds a file name */
+extern volatile s16 D_00401784; /* next sequence number */
+extern volatile s16 D_00401786; /* DMA id of the batch */
+extern volatile s32 D_00401788; /* commands queued */
+extern volatile s8 D_00401798; /* queue lock */
 extern s32 *D_0040179C; /* configuration block the IOP driver wrote */
 extern void *D_004017A4; /* status block in IOP memory */
-extern s32 D_004017A8; /* command buffer in IOP memory */
-extern s16 D_004017B0; /* sequence number of the batch */
+extern volatile s32 D_004017A8; /* command buffer in IOP memory */
+extern volatile s16 D_004017B0; /* sequence number of the batch */
 extern IopCommand *D_004017B4; /* the queue */
-extern u8 D_00DBD080[0x40];
+extern volatile u8 D_00DBD080[0x40];
 extern SifDmaTransfer D_00DBD0C0;
 
 extern FsHandle D_003F2BD0[];
-extern u8 D_003F2C80[0x800];
+extern volatile u8 D_003F2C80[0x800];
 extern u8 *D_00401A00; /* scratch memory for reading directories */
-extern s32 D_004017BC; /* handle whose transfer is under way, or negative */
-extern s32 D_004017EC;
-extern s32 D_004017F0;
+extern volatile s32 D_004017BC; /* handle whose transfer is under way, or negative */
+extern volatile s32 D_004017EC;
+extern volatile s32 D_004017F0;
 extern FsEntry *D_004017FC; /* current directory */
 extern FsEntry *D_00401800;
 extern char D_00DBD5A8[];
@@ -134,16 +135,16 @@ typedef struct {
     s32 capacity;
 } FsBuffer;
 
-extern s16 D_004017C0;
-extern s16 D_004017C2;
-extern s16 D_004017C4;
-extern s32 D_004017C8;
-extern s32 D_004017CC;
-extern s32 D_004017D0;
-extern s32 D_004017D4;
-extern s32 D_004017D8; /* bytes of the scratch memory in use */
+extern volatile s16 D_004017C0;
+extern volatile s16 D_004017C2;
+extern volatile s16 D_004017C4;
+extern volatile s32 D_004017C8;
+extern volatile s32 D_004017CC;
+extern volatile s32 D_004017D0;
+extern volatile s32 D_004017D4;
+extern volatile s32 D_004017D8; /* bytes of the scratch memory in use */
 extern u8 *D_004017E0;
-extern s32 D_004017F8; /* names read so far */
+extern volatile s32 D_004017F8; /* names read so far */
 extern SifDmaTransfer D_003F2BA0;
 extern s32 fsStartTransfer(u32 handle, u8 *destination, s32 sectors);
 extern s32 fsPumpTransfer(u32 handle);

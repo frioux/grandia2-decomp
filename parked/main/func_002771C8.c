@@ -1,6 +1,7 @@
+/* score 720 with the globals volatile, as the interrupt handlers that share them would have them. */
 #include "common.h"
 
-extern s32 D_00401804, D_00401808, D_00401810, D_00401818, D_00401830, D_0040180C, D_00401894;
+extern volatile s32 D_00401804, D_00401808, D_00401810, D_00401818, D_00401830, D_0040180C, D_00401894;
 extern char D_003F3680[];
 extern s32 *func_00279D28(const char *, s32 *);
 

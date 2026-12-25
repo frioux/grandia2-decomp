@@ -1,11 +1,12 @@
+/* score 2060 with the globals volatile, as the interrupt handlers that share them would have them. */
 #include "common.h"
 
 typedef unsigned int u128_ __attribute__((mode(TI)));
 extern u128_ *D_00820B80, *D_00820B84;
-extern s32 D_00420B00, D_00420B04;
+extern volatile s32 D_00420B00, D_00420B04;
 extern volatile s32 D_00420B10[];
-extern u8 D_00420B80[][0x200000];
-extern s32 D_002E70DC;
+extern volatile u8 D_00420B80[][0x200000];
+extern volatile s32 D_002E70DC;
 extern char D_003FD658[];
 extern s32 printf(const char *, ...);
 
