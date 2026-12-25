@@ -1515,6 +1515,8 @@ class Decompiler:
                 return None
             op, a, k = x.a
             _, b, m = y.a
+            if a is b and a.kind in ("bin", "cast", "un"):     # worked out once, before the test
+                return E("bin", op, a, E("?:", condition, k, m, t=x.t, seq=condition.seq), t=x.t, seq=x.seq), a
             if k.kind != "k" or m.kind != "k":
                 return None
             if k.a[0] == m.a[0]:
@@ -1619,6 +1621,11 @@ class Decompiler:
                 exits[self.target(k)] = exits.get(self.target(k), 0) + 1
         finish = max(exits, key=exits.get) if exits else default
         if finish < default and default <= end:
+            finish = default
+        # no default: the tests' last jump goes to where the switch ends, which
+        # may itself be only the enclosing switch's `break`
+        if default > starts[-1] and default < end and self.f.ins[default][1] in ("b", "j") and default > first \
+                and self.f.ins[default - 2][1] in ("b", "j") and "nodefault" not in self.style:
             finish = default
         finish = min(finish, end)
         if default < finish and default not in starts:
@@ -1913,7 +1920,7 @@ def whole(lines):
 
 # the readings that differ only in the object code, so that only compiling tells
 FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
-         "nochain", "novector", "minus", "noreassoc"]
+         "nochain", "novector", "minus", "noreassoc", "nodefault"]
 
 
 class Source:
