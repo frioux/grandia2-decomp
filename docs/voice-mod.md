@@ -129,6 +129,12 @@ and `awaitmem` steps read and write the emulated memory.
 Each emulator run pauses the generation job while it lasts, and for about two
 minutes after.
 
+Tried once at full size: a pack with a clip for every one of the 15646 boxes
+(183 maps, 658 MB of short recorded lines) builds, goes on the disc (1.9 GB
+image) and plays in the start map. Encoding is the slow step, at about 10
+times real time per core: for a full generated set (about a day of audio)
+expect tens of minutes with the default of half the cores (`--jobs`).
+
 ## Battle
 
 Not voiced. The generation also makes clips for tutorial boxes, six retreat
