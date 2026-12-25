@@ -141,4 +141,7 @@ address" or "keeps its tests apart":
 | two stores and a call use v0 and v1 the other way round | the stores inside `do { } while (0)`, the call inside another within it |
 | `lui` in a register before an access, our code has `lui at` | the address is a symbol (`extern s32 D_00246748;`), not `*(s32 *)0x246748` |
 | a global's `%hi` kept in a saved register across calls | a scalar `extern`, not an element of an array |
+| a path jumps into the middle of another branch's block (past its first call) | `goto` a label there; a confirm that ends as cancel does, without the sound |
+| a switch value or index reloaded into the register of a member pointer | assign the pointer again (`m = D;`) rather than reading through the global |
+| a loop counter and an index into the same array in two registers | two variables, `for (i = 0, k = 0; ...; i++, k++)` |
 
