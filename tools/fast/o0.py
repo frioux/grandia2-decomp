@@ -109,7 +109,22 @@ class Function:
             elif m := LINE.match(line):
                 ops = [o.strip() for o in m.group(4).split(",")] if m.group(4) else []
                 self.ins.append((int(m.group(1), 16), m.group(3), ops))
+        self.signed_divisions()
         self.frame()
+
+    def signed_divisions(self):
+        """`x / 8`: bgez x; (nop); addiu x, x, 7; sra x, x, 3."""
+        ins = self.ins
+        for i in range(len(ins) - 3):
+            (_, op, ops), (_, _, mid), (a, add, add_ops), (at, sra, sra_ops) = ins[i:i + 4]
+            if op == "bgez" and ins[i + 1][1] == "nop" and add == "addiu" and sra == "sra" \
+                    and add_ops[0] == add_ops[1] == ops[0] == sra_ops[1] \
+                    and self.labels.get(ops[-1].removeprefix(".L")) == i + 3 \
+                    and int(add_ops[2], 0) == (1 << int(sra_ops[2], 0)) - 1:
+                ins[i] = (ins[i][0], "nop", [])
+                ins[i + 2] = (a, "nop", [])
+                ins[i + 3] = (at, "sdiv", sra_ops)
+                del self.labels[ops[-1].removeprefix(".L")]
 
     def frame(self):
         saves, i = [], 0
@@ -184,6 +199,7 @@ class Decompiler:
         self.gotos = set()
         self.labelled = {}
         self.copies = None
+        self.blocks = set()     # sizes of the structs copied
         for _, offset, t in function.params:
             self.slots[offset] = t
         self.param_at = {offset: f"a{n}" for n, (_, offset, _) in enumerate(function.params)}
@@ -284,6 +300,8 @@ class Decompiler:
             if e.t == "s64":
                 return number(v if v < 1 << 63 else v - (1 << 64)) + "L"
             v &= 0xFFFFFFFF
+            if e.t == "u32" and v >= 0x80000000 and want != "f32":
+                return hex(v)
             return number(signed(v)) if want != "u32" else hex(v) + "U"
         if kind == "fk":
             if want == "f64":
@@ -355,8 +373,12 @@ class Decompiler:
             if e.t == "u32" and x.t != "u32" and y.t != "u32":
                 left = f"(u32){left}"
             return f"({left} {op} {right})"
+        if kind == "?:":
+            c, x, y = e.a
+            arm = "f32" if e.t == "f32" else None
+            return f"({self.condition_text(c)} ? {self.text(x, arm)} : {self.text(y, arm)})"
         if kind == "not":
-            return f"!{self.text(e.a[0])}"
+            return f"!{self.wrap(e.a[0])}"
         if kind in ("&&", "||"):
             return "(" + f" {kind} ".join(self.text(x) for x in e.a) + ")"
         if kind == "un":
@@ -441,7 +463,8 @@ class Decompiler:
         pieces, self.copies = self.copies, None
         dst, src = pieces["dst"], pieces["src"]
         size = pieces["size"]
-        kind = f"struct {{ s32 w[{size // 4}]; }}"
+        kind = f"Block{size}"
+        self.blocks.add(size)
         d = self.text(E("bin", "+", dst[0], K(dst[1]), t="ptr")) if dst[1] else self.wrap(dst[0])
         s = self.text(E("bin", "+", src[0], K(src[1]), t="ptr")) if src[1] else self.wrap(src[0])
         if dst[0].kind == "fp":
@@ -458,6 +481,9 @@ class Decompiler:
         t = STORES[op]
         value = self.get(state, ops[0])
         base, offset = self.address(state, ops[1])
+        if op == "swc1" and value.kind == "bits" and value.a[0].kind == "cast":
+            # an int made from a float and stored without leaving the FPU
+            t, value = "s32", value.a[0]
         if base.kind == "k":
             base, offset = E("sym", f"D_{offset:08X}", t="ptr"), 0
         if base.kind == "fp":
@@ -481,6 +507,8 @@ class Decompiler:
     def assign(self, state, out, lhs, value, want):
         if state.dead and value.kind == "bin" and value.a[0] in ("+", "-") and value.a[2].kind == "k" \
                 and value.a[2].a[0] == 1 and self.text(value.a[1]).strip("()") == lhs.strip("()"):
+            if lhs.startswith("*"):
+                lhs = f"({lhs})"
             self.statement(state, out, f"{lhs}{value.a[0] * 2};")
             return
         self.statement(state, out, f"{lhs} = {self.text(value, want)};")
@@ -533,9 +561,13 @@ class Decompiler:
             x, k = g(ops[1]), int(ops[2], 0)
             if x.kind == "k":
                 v = x.a[0] | k if op == "ori" else x.a[0] & k if op == "andi" else x.a[0] ^ k
-                return state.write(d, K(v, x.t))
+                # lui and ori are how an unsigned constant is built
+                return state.write(d, K(v, "u32" if op == "ori" and v >= 0x80000000 else x.t))
             sign = {"ori": "|", "andi": "&", "xori": "^"}[op]
             return state.write(d, E("bin", sign, x, K(k), t=x.t if x.t != "ptr" else "s32", seq=x.seq))
+        if op == "sdiv":
+            x = g(ops[1])
+            return state.write(d, E("bin", "/", x, K(1 << int(ops[2], 0)), t="s32", seq=x.seq))
         if op in ("sll", "sra", "srl", "dsll", "dsll32", "dsrl", "dsrl32", "dsra", "dsra32"):
             x, k = g(ops[1]), int(ops[2], 0)
             if op.endswith("32"):
@@ -830,7 +862,9 @@ class Decompiler:
         if c.kind == "cmp":
             op, x, y = c.a
             if (x.t == "f32" or y.t == "f32") and op not in ("==", "!="):
-                return E("not", c)
+                # there is no c.gt.s: a > b is !(a <= b)
+                if "not" in self.style:
+                    return E("not", c)
             return E("cmp", NEG[op], x, y, t=c.t, seq=c.seq)
         return E("not", c)
 
@@ -911,6 +945,9 @@ class Decompiler:
                 self.leave(state, out, ctx, goal, i + 2 >= end and ctx.get("tail"))
                 i += 2 if i + 1 < end and self.f.ins[i + 1][1] == "nop" else 1
                 state = State()
+                continue
+            if found := self.ternary(i, end, state):
+                i = found
                 continue
             i = self.branch(i, end, out, ctx, state)
             state = State()
@@ -1129,12 +1166,54 @@ class Decompiler:
             state.fresh.clear()
         return out
 
+    def ternary(self, i, end, state):
+        """c ? a : b, a branch inside a statement: both arms only compute into
+        one register. Returns where they join, else None."""
+        ins = self.f.ins
+        goal = self.target(i)
+        start = i + 2 if ins[i + 1][1] == "nop" else i + 1
+        if not start < goal < end:
+            return None
+        jump_at = goal - 1
+        while jump_at > start and ins[jump_at][1] == "nop":
+            jump_at -= 1
+        if ins[jump_at][1] not in ("b", "j"):
+            return None
+        join = self.target(jump_at)
+        if not goal < join <= end:
+            return None
+        for k in [*range(start, jump_at), *range(goal, join)]:
+            op = ins[k][1]
+            if op in STORES or op in ("jal", "jalr", "sdl", "swl", "break") or self.is_branch(k):
+                return None
+        arms, written = [], []
+        for a, b in ((start, jump_at), (goal, join)):
+            probe = state.copy()
+            before = probe.count
+            for k in range(a, b):
+                self.step(probe, [], k)
+            arms.append(probe)
+            written.append({r for r, n in probe.fresh.items() if n > before})
+        common = written[0] & written[1]
+        if len(common) != 1:
+            return None
+        register = common.pop()
+        condition = self.negate(self.jump_condition(state, i))
+        x, y = arms[0].reg[register], arms[1].reg[register]
+        t = "f32" if register.startswith("$f") else "s32"
+        state.write(register, E("?:", condition, x, y, t=t, seq=condition.seq))
+        return join
+
     def compare_chain(self, i, state):
         """A switch on few or scattered values: tests of one register, which
         stays loaded, then a jump to the default. ({label: values}, value
         expression, default, where the tests end) or None."""
+        def test(p):
+            _, op, ops = ins[p]
+            return ("beq", [ops[0], "$zero", ops[1]]) if op == "beqz" else (op, ops)
+
         ins = self.f.ins
-        if ins[i][1] != "beq":
+        if test(i)[0] != "beq":
             return None
         register = ins[i][2][0]
         value = state.reg.get(register)
@@ -1149,7 +1228,7 @@ class Decompiler:
             while True:
                 if p >= self.f.end:
                     return None
-                _, op, ops = ins[p]
+                op, ops = test(p)
                 if op == "nop":
                     p += 1
                 elif op in ("addiu", "ori", "daddiu") and ops[1] == "$zero" and ops[0] != register:
@@ -1345,6 +1424,8 @@ class Decompiler:
         lines = ['#include "common.h"', ""]
         if any("M(" in line for line in body):
             lines += ["#define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)", ""]
+        for size in sorted(self.blocks):
+            lines += [f"typedef struct {{ s32 w[{size // 4}]; }} Block{size};", ""]
         if externs:
             lines += externs + [""]
         lines.append(f"{returns} {self.f.name}({', '.join(params) or 'void'}) {{")
@@ -1394,7 +1475,7 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",)]
+STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not")]
 
 
 class Source:
