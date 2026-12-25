@@ -413,6 +413,8 @@ segments:
       - [0x030D40, asm, 1A8D40]
       - [0x0335B0, c, 1AB5B0]
       - [0x033630, asm, 1AB630]
+      - [0x033920, c, 1AB920]
+      - [0x033B90, asm, 1ABB90]
       - [0x033EF0, c, 1ABEF0]
       - [0x0340B0, asm, 1AC0B0]
       - [0x0349C0, c, 1AC9C0]
