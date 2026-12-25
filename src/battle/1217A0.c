@@ -1,5 +1,5 @@
-/* Parked: score 30. Takes a free effect slot; only the order of the zero stores differs. */
 #include "common.h"
+#include "battle.h"
 
 typedef struct {
     s32 flags;
@@ -15,8 +15,7 @@ extern s32 D_0016D74C;
 s32 func_001217A0(s32 kind) {
     Slot1217A0 *slot = D_00164B98;
     s32 i = 0;
-
-    while (i < 16 && (slot->flags & 0x10000)) {
+    while ((i < 16) && (slot->flags & 0x10000)) {
         i++;
         slot++;
     }
@@ -27,6 +26,7 @@ s32 func_001217A0(s32 kind) {
     D_0016D74C++;
     slot->unk14 = slot->unk18 = slot->unk1C = slot->unk20 = slot->unk24 = 0.0f;
     slot->unk4 = 0.0f;
+    slot->unk24 = 0.0f; /* stored twice: without it the stores are ordered otherwise */
     slot->unk28 = 1024.0f;
     return i;
 }
