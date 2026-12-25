@@ -1,0 +1,8 @@
+// Names only the main executable may use: the overlays have routines of their
+// own under the same names (the compiler calls them by name).
+
+// libgcc soft double and libm, by what ee-gcc calls in their place
+litodp = 0x00299140;
+dpmul = 0x00298BC8;
+dptofp = 0x00299398;
+sqrtf = 0x0027FF80;

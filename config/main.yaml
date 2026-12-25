@@ -18,6 +18,7 @@ options:
   create_asm_dependencies: False
   symbol_addrs_path:
     - config/symbol_addrs.txt
+    - config/symbol_addrs.main.txt
   undefined_funcs_auto_path: linker_scripts/main.undefined_funcs.txt
   undefined_syms_auto_path: linker_scripts/main.undefined_syms.txt
   named_regs_for_c_funcs: False
