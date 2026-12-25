@@ -3,6 +3,28 @@
 Measured with ee-gcc 2.9-ee-991111 `-O2` on this code base. `tools/fast/levers.py`
 tries all of them; this is what to try by hand, and in which order.
 
+## Files built without the first scheduling pass
+
+Part of the original was compiled with `-fno-schedule-insns`. A file says so
+with `#pragma nosched` on a line of its own (`tools/compile.py` and the fast
+tools read it). Signs: struct or array stores come in source order ahead of the
+`lui`/`lw` of a function pointer; a register argument is set "one step early";
+in a loop `p = p->next` goes through a temporary; a value is loaded later than
+your C loads it. Seen so far in `BATTLE.BIN`'s sound requests and tree walks.
+`tools/fast/sweep.py <bin> --nosched --redo` retries everything this way.
+
+## Shapes that have mattered
+
+- A recursive walk over siblings: `node = node->next; goto top;`, or
+  `other = p->next; p = other;` with the first statement in
+  `do { } while (0)`; a plain loop gets other registers.
+- A call through a slot table declared `void` or returning `s32` changes which
+  register the next pointer load uses.
+- After `for (i = 0; i < 12; i++)`, a later comparison with `i` rather than 12.
+- `a = b = c = 0.0f` stores with `swc1`; separate assignments with `sw zero`.
+- A struct of four `u8` passed by value stays in a register if it is declared
+  `__attribute__((aligned(4)))`.
+
 ## Read the diff first
 
 | What differs | Try |

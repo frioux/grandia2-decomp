@@ -14,16 +14,20 @@ import subprocess
 import sys
 from pathlib import Path
 
+from match import ALIASES
+
 
 def main():
     out = sys.argv[1]
     objects = sorted(p for d in sys.argv[2:] for p in Path(d).rglob("*.o"))
-    names = set()
+    names, aliases = set(), set()
     if objects:
         symbols = subprocess.run(["mips-linux-gnu-nm", "-u", *map(str, objects)],
                                  check=True, capture_output=True, text=True).stdout
         names = set(re.findall(r"\b((?:D|func)_[0-9A-F]{8})$", symbols, re.M))
-    Path(out).write_text("".join(f"PROVIDE({n} = 0x{n[-8:]});\n" for n in sorted(names)))
+        aliases = set(ALIASES) & set(re.findall(r"\b(\w+)$", symbols, re.M))
+    Path(out).write_text("".join(f"PROVIDE({n} = 0x{n[-8:]});\n" for n in sorted(names))
+                         + "".join(f"PROVIDE({n} = {ALIASES[n]});\n" for n in sorted(aliases)))
 
 
 if __name__ == "__main__":

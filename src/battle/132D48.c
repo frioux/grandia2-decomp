@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_0010FE10(s32, s32);
+extern s32 SePlay(s32, s32);
 
 typedef struct {
     u8 pad0[4];
@@ -27,7 +27,7 @@ void func_00132D48(Bouncer *b) {
             f32 rebound;
 
             if (b->bounces == 0) {
-                func_0010FE10(9, 0);
+                SePlay(9, 0);
                 b->bounces++;
             }
             rebound = b->velocity * -0.25f;

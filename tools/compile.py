@@ -7,6 +7,11 @@ The compiler is Sony's ee-gcc 2.9-ee-991111; its assembly goes through the
 assembler shipped with ee-gcc 2.96, which reproduces the original delay slots
 and float instructions (the current GNU assembler does not). A file that needs
 a different small-data limit says so on a line of its own: /* G: 8 */
+Some original files (the sound requests of BATTLE.BIN among them) were built
+without the first scheduling pass, which shows as struct stores staying in
+source order ahead of the call's address load: `#pragma nosched` does that (a
+pragma, not a comment, so that it survives the preprocessor in the permuter
+and the levers).
 
 A string literal the file owns is written STR_XXXXXXXX (its address on the
 disc), so that no game text is in the source: the definition is read from the
@@ -25,6 +30,9 @@ from binaries import BY_NAME
 ROOT = Path(__file__).resolve().parent.parent
 CC = ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc"
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
+
+
+NOSCHED = re.compile(r"^#pragma nosched$", re.M)
 
 
 def strings(addresses, binary):
@@ -70,6 +78,18 @@ def double_then_branch(match):
     return f"\t.set\tnoreorder\n{load}{branch}\tnop\n\t.set\treorder\n"
 
 
+def hazard_nops(assembly):
+    """The nops the original assembler added and ee-gcc 2.96's does not.
+    tools/fast/g2score.c does the same for the fast tools."""
+    # gcc leaves the nop a float compare needs to its assembler, which this one
+    # does not add in front of a branch whose delay slot gcc has filled
+    assembly = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
+    # every float divide and square root on the disc (all seven files) has two
+    # nops in front of it, even two divides in a row: a workaround for the
+    # R5900's divide unit
+    return re.sub(r"^\t(?:div|sqrt|rsqrt)\.s\t", lambda m: "\tnop\n\tnop\n" + m.group(0), assembly, flags=re.M)
+
+
 def compile_c(source, out, skew=None, binary=None, flags=()):
     """`binary` and `skew` default to what the source's path and the config say."""
     source = Path(source).resolve()
@@ -83,17 +103,13 @@ def compile_c(source, out, skew=None, binary=None, flags=()):
         header = Path(out).with_suffix(".str.h")
         header.write_text(strings(used, binary or source.parent.name))
         include = ["-include", header]
-    subprocess.run([CC, "-O2", g, "-Wall", *flags, "-I", ROOT / "include", *include, "-S", source, "-o", asm],
+    flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else [])]
+    subprocess.run([CC, "-O2", *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    # gcc leaves the nop a float compare needs to its assembler, which this one
-    # does not add in front of a branch whose delay slot gcc has filled
-    code = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n",
-                  asm.read_text(errors="surrogateescape"))
+    code = hazard_nops(asm.read_text(errors="surrogateescape"))
     # the original assembler leaves a branch after a double loaded from memory
     # with an empty delay slot; this one moves the load into it
     code = re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, code)
-    # and Sony's assembler puts two nops in front of every sqrt.s and div.s
-    code = code.replace("\tsqrt.s\t", "\tnop\n\tnop\n\tsqrt.s\t").replace("\tdiv.s\t", "\tnop\n\tnop\n\tdiv.s\t")
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, asm, "-o", out], check=True)

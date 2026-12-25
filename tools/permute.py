@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "fast"))
 import core  # noqa: E402
 import remote  # noqa: E402
 import source as csource  # noqa: E402
+import compile as compile_py  # noqa: E402
 import vendor  # noqa: E402
 
 ROOT = core.ROOT
@@ -51,6 +52,7 @@ def setup(binary, func, path):
     if func not in core.definitions(text):
         sys.exit(f"{func}: not defined in {path}")
     g = core.gp_limit(text)
+    nosched = " -fno-schedule-insns" if compile_py.NOSCHED.search(text) else ""
     address, words = binary.target(func)
 
     d = ROOT / f"build/permute/{binary.name}/{func}"
@@ -61,7 +63,7 @@ def setup(binary, func, path):
     (d / "job.json").write_text(json.dumps({"binary": binary.name, "func": func, "g": g}))
     (d / "compile.sh").write_text(f"""#!/bin/sh
 # compile.sh <in.c> -o <out.o>, as g2score does it
-{core.CC1} "$1" -G{g} -lang-c -quiet -O2 -o "$3.s" && {core.AS} -EL -mcpu=r5900 -mabi=eabi -G{g} "$3.s" -o "$3" && rm "$3.s"
+{core.CC1} "$1" -G{g} -lang-c -quiet -O2{nosched} -o "$3.s" && {core.AS} -EL -mcpu=r5900 -mabi=eabi -G{g} "$3.s" -o "$3" && rm "$3.s"
 """)
     (d / "compile.sh").chmod(0o755)
     # the original's code, for the permuter directory to be complete

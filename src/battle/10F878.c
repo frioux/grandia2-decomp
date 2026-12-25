@@ -1,0 +1,49 @@
+#include "common.h"
+
+typedef struct {
+    u8 data[0x2C];
+} Image0010F878;
+
+typedef struct {
+    s32 name;
+    s32 unk4;
+    s32 unk8;
+} Texture0010F878;
+
+typedef struct {
+    Texture0010F878 *textures;
+    s32 count;
+} TextureList0010F878;
+
+typedef struct {
+    u8 pad0[8];
+    s32 unk8;
+} Header0010F878;
+
+extern void *PackEntry(void *, s32);
+
+void func_0010F878(void *pack, TextureList0010F878 *list) {
+    Header0010F878 header;
+    s32 magic;
+    Image0010F878 *image;
+    Image0010F878 *images;
+    Texture0010F878 *texture;
+    s32 count;
+    u32 *flags;
+
+    count = list->count;
+    texture = list->textures;
+    images = (*(Image0010F878 *(**)(s32))0x1017A8)(count * sizeof(Image0010F878));
+    for (image = images; count > 0; count--, image++, texture++) {
+        (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(image, PackEntry(pack, texture->name), 0, 0, 0);
+        flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header, &magic, *(s32 *)image);
+        if (flags != 0 && (u32)(magic - 0x22814) < 2) {
+            flags -= 2;
+            *flags |= 0x8000;
+        }
+        (*(void (**)(void *, void *, s32, s32))0x100A20)(texture, image, 0, 0x40000000);
+    }
+    (*(void (**)(TextureList0010F878 *))0x10077C)(list);
+    (*(void (**)(void *))0x101798)(images);
+    NO_TAIL_CALL();
+}

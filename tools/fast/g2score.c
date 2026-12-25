@@ -462,31 +462,41 @@ static char *read_file(const char *path, size_t *len) {
     return data;
 }
 
-/* What tools/compile.py does to cc1's output before assembling it: the nop a
- * float compare needs in front of a branch, and two in front of sqrt.s and div.s. */
-static char *fix_hazards(char *text, size_t *len) {
-    char *out = xalloc(NULL, 2 * *len + 64), *d = out;
-    int compare = 0;
-    for (char *line = text; line < text + *len;) {
-        char *end = memchr(line, '\n', text + *len - line);
-        end = end ? end + 1 : text + *len;
+static int write_file(const char *path, const char *data, size_t len) {
+    FILE *f = fopen(path, "wb");
+    if (!f) return 0;
+    int ok = fwrite(data, 1, len, f) == len;
+    return fclose(f) == 0 && ok;
+}
+
+/* The nops the original assembler added: hazard_nops() of tools/compile.py.
+ * Frees `text`; returns the new text and its length. */
+static char *hazard_nops(char *text, size_t *len) {
+    /* at worst every line grows by the two nops */
+    char *out = xalloc(NULL, *len * 3 + 16), *at = out;
+    int compared = 0;
+    for (const char *line = text, *stop = text + *len; line < stop;) {
+        const char *end = memchr(line, '\n', stop - line);
+        end = end ? end + 1 : stop;
         size_t n = end - line;
-        if (compare && !strncmp(line, "\t#nop\n", 6) && !strncmp(end, "\t.set\tnoreorder\n", 16)) {
-            memcpy(d, "\tnop\n", 5);
-            d += 5;
+        if (compared && !strncmp(line, "\t#nop\n", 6) && !strncmp(end, "\t.set\tnoreorder\n", 16)) {
+            at = stpcpy(at, "\tnop\n");
         } else {
-            if (!strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\tdiv.s\t", 7)) {
-                memcpy(d, "\tnop\n\tnop\n", 10);
-                d += 10;
-            }
-            memcpy(d, line, n);
-            d += n;
+            if (!strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) ||
+                !strncmp(line, "\trsqrt.s\t", 9))
+                at = stpcpy(at, "\tnop\n\tnop\n");
+            memcpy(at, line, n);
+            at += n;
         }
-        compare = !strncmp(line, "\tc.", 3);
+        compared = 0;
+        if (!strncmp(line, "\tc.", 3)) {
+            const char *dot = memchr(line + 3, '.', n - 3);
+            compared = dot && !strncmp(dot, ".s\t", 3);
+        }
         line = end;
     }
-    *len = d - out;
-    *d = 0;
+    *at = 0;
+    *len = at - out;
     free(text);
     return out;
 }
@@ -566,6 +576,8 @@ static void process(struct job *j, int worker) {
     argv[n++] = "-I";
     argv[n++] = (char *)incdir;
     argv[n++] = "-O2";
+    /* the marker tools/compile.py reads */
+    if (strstr(j->src, "#pragma nosched\n")) argv[n++] = "-fno-schedule-insns";
     argv[n++] = "-o";
     argv[n++] = s;
     argv[n] = NULL;
@@ -579,10 +591,8 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
-    asmtext = fix_hazards(asmtext, &len);
-    f = fopen(s, "wb");
-    if (!f || fwrite(asmtext, 1, len, f) != len) { perror(s); exit(1); }
-    fclose(f);
+    asmtext = hazard_nops(asmtext, &len);
+    if (!write_file(s, asmtext, len)) { fail(j, "no assembly"); free(asmtext); return; }
     uint64_t key = fnv(g, strlen(g), 14695981039346656037ULL);
     for (int i = 0; i < j->nfunc; i++) key = fnv(j->funcs[i], strlen(j->funcs[i]) + 1, key);
     for (char *line = asmtext; line < asmtext + len;) {

@@ -10,6 +10,13 @@ GP = 0x4096F0
 OWN_DATA = (".data", ".sdata", ".lit4", ".lit8", ".sbss", ".bss")
 
 
+# what ee-gcc calls libgcc's double routines, which carry GCC's own names in
+# src/lib and config/
+ALIASES = {"dpadd": "__adddf3", "dpsub": "__subdf3", "dpmul": "__muldf3", "dpdiv": "__divdf3",
+           "dpcmp": "__cmpdf2", "litodp": "__floatsidf", "dptoli": "__fixdfsi", "dptoul": "__fixunsdfsi",
+           "fptodp": "__extendsfdf2", "dptofp": "__truncdfsf2"}
+
+
 def symbol_table(binary):
     """Addresses of names that don't carry one."""
     names = {}
@@ -19,6 +26,7 @@ def symbol_table(binary):
         if path.exists():
             names.update((n, int(a, 16)) for n, a in
                          re.findall(r"^(\w+) = 0x([0-9A-Fa-f]+);", path.read_text(), re.M))
+    names.update((alias, names[name]) for alias, name in ALIASES.items() if name in names)
     return names
 
 
