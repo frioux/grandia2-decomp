@@ -1,4 +1,4 @@
-/* PARKED 3400: the memory card save and load screen; close in length, the slot and card-info registers are swapped and some state stores share tails differently */
+/* PARKED at score 3125: 3400: the memory card save and load screen; close in length, the slot and card-info registers are swapped and some state stores share tails differently */
 #include "common.h"
 
 typedef struct {
@@ -261,7 +261,11 @@ void func_001A94F8(void) {
             if ((u32)(slots->result - 1) < 2 || slots->result == 4 || slots->result == 3) {
                 if (gFieldPad->pressed & 2) {
                     func_00204B48(port);
+                    do {
+                    } while (0);
                     func_00204AE0(port);
+                    do {
+                    } while (0);
                     D_00237298 = 1;
                     func_00205E10(0);
                     func_0019FA00(D_002386C0[4], D_002397D8, 6, 0x200);
@@ -328,6 +332,8 @@ void func_001A94F8(void) {
                     if (row < D_0024683C) {
                         D_0024683C--;
                     }
+                    do {
+                    } while (0);
                     if (oldScroll != D_0024683C) {
                         func_001A93E8();
                     }
@@ -452,8 +458,8 @@ void func_001A94F8(void) {
             }
         }
         D_002372C0[0x31] = sub;
-        D_002372C0[0x32] = port;
         D_002372C0[0x30] = row;
+        D_002372C0[0x32] = port;
         func_00204C30(port, row);
         if (func_00206708() == 6) {
             D_0024680C = 0;

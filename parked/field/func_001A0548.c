@@ -1,4 +1,4 @@
-/* Not matching yet: score 923 (864 bytes, as the disc). Differences left: the
+/* Not matching yet: score 882 (864 bytes, as the disc). Differences left: the
  * two flag tests are merged or ordered differently, and register and store
  * order in the set-up and the second picture. */
 #include "common.h"
@@ -73,13 +73,13 @@ void func_001A0548(void) {
     colors[1] = -1;
     colors[2] = -1;
     colors[3] = -1;
-    uvs[7] = 0xFF;
     uvs[0] = 0;
     uvs[1] = 0;
     uvs[2] = 0xFF;
     uvs[3] = 0;
     uvs[4] = 0xFF;
     uvs[5] = 0xFF;
+    uvs[7] = 0xFF;
     uvs[6] = 0;
     for (i = 0; i < 2; i++, box++) {
         s32 frame;

@@ -1,4 +1,4 @@
-/* PARKED at score 1640: the block that reads the part's flags is placed
+/* PARKED at score 1390: the block that reads the part's flags is placed
  * differently, and some registers. */
 #include "common.h"
 #include "field_debug.h"
@@ -95,11 +95,17 @@ void DebugObjectPage(void) {
         if (object == ((void *) 0)) {
             part = (void *) 0;
         } else {
+            do {
+            } while (0);
             if (object->flags & 8) {
                 D_00236AD4 = 0;
             } else {
+                do {
+                } while (0);
                 D_00236AD4 = 1;
             }
+            do {
+            } while (0);
             part = func_0021C850(object, D_00236ACC);
             if (part != ((void *) 0)) {
                 if (part->flags & 8) {
@@ -111,8 +117,12 @@ void DebugObjectPage(void) {
         }
     }
     while (0);
+    do {
+    } while (0);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
+            do {
+            } while (0);
             D_00236AC0--;
         }
         if (gFieldPad->pressed & 0x20) {

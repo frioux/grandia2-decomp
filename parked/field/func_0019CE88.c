@@ -1,4 +1,4 @@
-/* PARKED at score 1035: structure and size match; FPU register allocation, the
+/* PARKED at score 915: structure and size match; FPU register allocation, the
  * prologue save order and the load order of D_00239DBC differ. */
 #include "common.h"
 
@@ -38,8 +38,8 @@ void func_0019CE88(Cylinder *c, Vector *pos) {
     f32 inverse;
     p = (f32 *) pos;
     x = *(p++);
-    z = p[1];
     y = p[0];
+    z = p[1];
     q = (f32 *) (&D_00239DBC);
     tx = *(q++);
     do {
@@ -49,8 +49,10 @@ void func_0019CE88(Cylinder *c, Vector *pos) {
     ny = c->axis.y;
     nz = c->axis.z;
     dx = tx - x;
-    dy = q[0] - y;
     dz = q[1] - z;
+    dy = q[0] - y;
+    do {
+    } while (0);
     dot = ((nx * dx) + (ny * dy)) + (nz * dz);
     radius = c->radius;
     if (dot < 0.0f) {
@@ -58,8 +60,8 @@ void func_0019CE88(Cylinder *c, Vector *pos) {
     } else {
         dot = (*((f32 (**)(f32)) 0x101994))(dot);
     }
-    dx -= nx * dot;
     dy -= ny * dot;
+    dx -= nx * dot;
     dz -= nz * dot;
     lengthSq = ((dx * dx) + (dy * dy)) + (dz * dz);
     length = (*((f32 (**)(f32)) 0x101994))(lengthSq);
@@ -70,8 +72,8 @@ void func_0019CE88(Cylinder *c, Vector *pos) {
         z += dz;
     } else {
         f32 scale = inverse * radius;
-        x += dx * scale;
         z += dz * scale;
+        x += dx * scale;
         y += dy * scale;
     }
     p = (f32 *) pos;

@@ -1,4 +1,4 @@
-/* Not matching yet: score 1575 (1136 bytes, as the disc). Differences left:
+/* Not matching yet: score 1440 (1136 bytes, as the disc). Differences left:
  * register allocation (which constant and address are kept in s6/s8) and the
  * temporaries of the width sum, as in func_0019FE38. */
 #include "common.h"
@@ -69,13 +69,13 @@ void func_001A00D8(TextRender *render, s32 length) {
             code = c;
             func_0019EBC8(&code, &left, &right);
             D_00236DF8 = func_0019EBB8(code);
-            do {
-            } while (0);
             if (code == 0x20) {
                 if (column <= 0xEF) {
                     wrap = count & 0xFF;
                 }
             }
+            do {
+            } while (0);
             if (column != 0) {
                 column -= left;
             }

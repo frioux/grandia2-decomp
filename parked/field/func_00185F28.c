@@ -1,4 +1,4 @@
-/* PARKED at score 2490: constant registers and loop pointers differ. */
+/* PARKED at score 2215: constant registers and loop pointers differ. */
 #include "common.h"
 
 typedef struct {
@@ -64,6 +64,7 @@ void func_002148A8(Vertex *out, Vertex *in);
 #define asinRadians (*(f32 (**)(f32))0x101908)
 
 void func_00185F28(void) {
+    f32 dirZ;
     Vector position;
     Vector unused0;
     Vector ball;
@@ -121,7 +122,6 @@ void func_00185F28(void) {
                 f32 centreY = D_00239E28.centreY;
                 f32 length;
                 f32 dirY;
-                f32 dirZ;
                 f32 dirX;
                 size.x = 30.0f;
                 size.y = 30.0f;
@@ -136,8 +136,8 @@ void func_00185F28(void) {
                 func_00232880(&position, &size, 0xFFC00000);
                 length = source->length;
                 dirY = source->from.y;
-                dirZ = source->from.z;
                 dirX = source->from.x;
+                dirZ = source->from.z;
                 end.x = position.x + (dirX * length);
                 end.y = position.y + (dirY * length);
                 end.z = position.z + (dirZ * length);
@@ -147,8 +147,8 @@ void func_00185F28(void) {
                 end.z = D_00239DB8.target.z;
                 func_00232BD8(&position, &end, 0xFFC0C0C0);
                 if (fabsf(dirY) > 0.999999f) {
-                    yaw = 0;
                     pitch = 0x4000;
+                    yaw = 0;
                 } else {
                     if (dirZ < 0.0f) {
                         yaw = (s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184);
@@ -180,6 +180,8 @@ void func_00185F28(void) {
                     f32 w;
                     f32 f;
                     if (D_00246560[i].z <= 1.0) {
+                        do {
+                        } while (0);
                         w = 1.0f;
                     } else {
                         w = 1.0f / D_00246560[i].z;

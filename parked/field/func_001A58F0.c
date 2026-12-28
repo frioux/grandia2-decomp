@@ -1,4 +1,4 @@
-/* PARKED at score 375: register allocation and instruction order differ. */
+/* PARKED at score 350: register allocation and instruction order differ. */
 #include "common.h"
 
 typedef struct  {
@@ -192,6 +192,8 @@ void func_001A58F0(void) {
             if (result == (-1)) {
                 MsgPlaySound(4);
             } else {
+                do {
+                } while (0);
                 MsgPlaySound(0xA);
                 if (result == 0) {
                     if (D_002397EC != 0x130) {

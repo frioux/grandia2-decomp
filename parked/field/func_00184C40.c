@@ -1,4 +1,4 @@
-/* PARKED at score 2590: register allocation and instruction order differ. */
+/* PARKED at score 2495: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -26,7 +26,6 @@ void func_00184C40(u8 mode) {
     u8 *flags;
     char *s;
     s32 step;
-    s32 i;
     s32 k;
     save = D_0023A358;
     (*((void (**)(u32)) 0x10081C))(0xFFC0C0C0);
@@ -165,6 +164,7 @@ void func_00184C40(u8 mode) {
     flags = save->flags;
     p = flags + D_00236B28;
     if (!(mode & 1)) {
+        s32 i;
             s32 j;
         for (i = 0; i < 22; i++) {
             s = lines[i];
@@ -188,9 +188,12 @@ void func_00184C40(u8 mode) {
         }
         (*((void (**)()) 0x100818))(0x10007, hexHeader, k);
     } else {
+        s32 i;
             s32 j;
         for (i = 0; i < 22; i++) {
             s = lines[i];
+            do {
+            } while (0);
             for (j = 0; j < 4; j++) {
                 s8 c = p[j];
                 *(s++) = ' ';

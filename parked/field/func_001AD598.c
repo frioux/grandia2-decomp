@@ -1,4 +1,4 @@
-/* PARKED 6598: the item list screen; the bank and row are kept in registers where the disc spills them */
+/* PARKED at score 6325: 6598: the item list screen; the bank and row are kept in registers where the disc spills them */
 #include "common.h"
 #include "field_draw.h"
 
@@ -87,11 +87,11 @@ void func_001AD598(void) {
     Windows wins = D_00240198;
     Vec2f tabs = D_00240228;
     s32 bank;
-    s32 index;
     s32 cursor;
     s32 member;
     s32 icon;
     Fighter *fighter;
+    s32 index;
     Window *win;
     ItemExtra *extra;
     s32 i;
@@ -103,8 +103,8 @@ void func_001AD598(void) {
     icon = D_002373C0[cursor];
     member = D_002373A0[cursor];
     fighter = &D_0023A360[member];
-    sprite.tlist = &D_002397D0;
     sprite.tanim = D_00237AA0;
+    sprite.tlist = &D_002397D0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.ang = 0;
@@ -123,8 +123,8 @@ void func_001AD598(void) {
             }
         }
     }
-    sprite.tlist = &D_002397D0;
     sprite.tanim = D_00237AA0;
+    sprite.tlist = &D_002397D0;
     switch (D_002397EC) {
     case 0:
         func_001BBD20(0, 32.0f, 40.0f);
@@ -143,6 +143,8 @@ void func_001AD598(void) {
                 func_001BBC70(D_00237AA0, 3, wins.w[0].x + 48.0f, wins.w[0].y);
             }
         }
+        do {
+        } while (0);
         D_00237AA0[3].texid = 1;
         func_001BBC70(D_00237AA0, 3, wins.w[0].x + 48.0f, wins.w[0].y);
         func_001BBCC8(D_00241DF0, 0, tabs.x - 24.0f + bank * 24.0f * 2.0f - fabsf((D_002378C0 % 24) - 12.0f), tabs.y);
@@ -172,6 +174,8 @@ void func_001AD598(void) {
                     D_00237AA0[4].texid++;
                 }
             }
+            do {
+            } while (0);
             if (D_00246834 > 0) {
                 func_001BBCC8(D_00241DF0, 2, wins.w[0].x + 8.0f + 504.0f,
                               wins.w[0].y - 32.0f - fabsf((D_002378C0 % 24) - 12.0f));

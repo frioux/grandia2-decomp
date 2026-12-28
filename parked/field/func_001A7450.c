@@ -1,4 +1,4 @@
-/* PARKED 1830: the item menu screen; same length; which saved registers hold the slot pointer and the 0x4100 constant, and the order of the loads at entry, differ */
+/* PARKED at score 1695: 1830: the item menu screen; same length; which saved registers hold the slot pointer and the 0x4100 constant, and the order of the loads at entry, differ */
 #include "common.h"
 
 typedef struct {
@@ -65,8 +65,12 @@ void func_001A7450(void) {
     switch (D_002397EC) {
     case 0x4000:
         if (gFieldPad->pressed & 4) {
+            do {
+            } while (0);
             line = 0;
             MsgPlaySound(2);
+            do {
+            } while (0);
             D_002397EC += 0x10;
             func_001C0000(0, 2, 1);
             func_001C0000(1, 3, 1);

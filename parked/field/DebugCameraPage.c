@@ -1,4 +1,4 @@
-/* PARKED at score 2790: same length; which saved registers hold two address halves and the two floats differs. */
+/* PARKED at score 2670: same length; which saved registers hold two address halves and the two floats differs. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -298,6 +298,8 @@ void DebugCameraPage(void) {
                     dist += dist * 0.03125f;
                 }
                 fov = (s32)(Atan(D_00239E28.width * 0.5f / dist) * 65536.0 / 6.283184) * 2;
+                do {
+                } while (0);
                 camera->fov = fov;
                 SetFov(fov);
                 D_00239E28.dist = dist;

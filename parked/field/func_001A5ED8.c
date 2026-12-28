@@ -1,4 +1,4 @@
-/* PARKED at score 4350: register allocation and instruction order differ. */
+/* PARKED at score 3940: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -95,6 +95,8 @@ void func_001A5ED8(void) {
         }
         while (0);
     }
+    do {
+    } while (0);
     switch (D_002397EC) {
         case 0x1000:
             if (gFieldPad->pressed & 4) {
@@ -141,8 +143,8 @@ void func_001A5ED8(void) {
         }
             break;
         case 0x1100:
-            next = who + 1;
             count = 0;
+            next = who + 1;
             for (i = 0; i < 6; i++) {
             if (list->entry[i].flag != 0) {
                 if (ScriptVarCompare(1, 8, list->entry[i].var, 4) == 0) {
@@ -262,7 +264,11 @@ void func_001A5ED8(void) {
                 if (member->item != 0) {
                     if (((Item *) D_0023A368)[member->item].offset != 0xFFFFFFFF) {
                         row = 6;
+                        do {
+                        } while (0);
                         extra = (ItemExtra *) (D_0023A368 + ((Item *) D_0023A368)[member->item].offset);
+                        do {
+                        } while (0);
                         skill = D_0023A37C;
                         table = ((Entry *) D_0023A374) + (extra->kind * 18);
                         skill += table[0].flag;
@@ -373,7 +379,7 @@ void func_001A5ED8(void) {
         }
             break;
     }
-    D_002372C0.other = other;
     D_002372C0.who = who;
     D_002372C0.row = row;
+    D_002372C0.other = other;
 }

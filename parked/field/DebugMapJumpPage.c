@@ -1,4 +1,4 @@
-/* PARKED at score 4245: register allocation and instruction order differ. */
+/* PARKED at score 4235: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -67,6 +67,8 @@ void DebugMapJumpPage(void) {
             }
         }
         if (D_00236534 == 0) {
+            do {
+            } while (0);
             if (D_00236528 != 2) {
                 goto edited;
             }
@@ -384,6 +386,8 @@ void DebugMapJumpPage(void) {
                         found = func_001FD688(index);
                         if (found != (-1)) {
                             s32 id = func_001FD688(index);
+                            do {
+                            } while (0);
                             if ((D_002458C4 & 0xFF00) == (id & 0xFF00)) {
                                 if (n == D_00236538) {
                                     (*((void (**)(u32)) 0x10081C))(0xFFC00000);

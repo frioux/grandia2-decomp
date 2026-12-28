@@ -1,4 +1,4 @@
-/* PARKED at score 1825: instruction for instruction the same length; the
+/* PARKED at score 1815: instruction for instruction the same length; the
  * glyph code and one address are kept in each other's registers, and the
  * glyph address is added up in another order. */
 #include "common.h"
@@ -138,6 +138,8 @@ void func_001A0908(s32 code, s32 pitch, s32 x, s32 y) {
         p = (base + y) + x;
     } else
         if (D_002467EC == 1) {
+        do {
+        } while (0);
         base = D_00236E7C;
         end = D_00236E80;
         p = (base + y) + x;

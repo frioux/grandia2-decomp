@@ -1,3 +1,4 @@
+/* PARKED at score 1601: register allocation and instruction order differ. */
 #include "common.h"
 
 typedef struct {
@@ -48,10 +49,14 @@ void func_0018BA20(Circle *circle) {
         point[0] = circle->center[0] + cosine * radius;
         point[1] = circle->center[1] + height;
         point[2] = circle->center[2] + sine * radius;
+        do {
+        } while (0);
         *color = 0xFFC0C0C0;
         point += 3;
         color++;
     }
     lines.count = 9;
+    do {
+    } while (0);
     (*(void (**)(Lines *, s32, s32))0x1005D8)(&lines, 8, 2);
 }

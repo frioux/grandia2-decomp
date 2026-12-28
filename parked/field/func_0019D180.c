@@ -1,4 +1,4 @@
-/* PARKED at score 3690: register allocation differs in the emitter loop. */
+/* PARKED at score 3307: register allocation differs in the emitter loop. */
 #include "common.h"
 
 typedef struct {
@@ -159,14 +159,16 @@ void func_0019D180(void) {
                 }
                 open.handle = handle;
                 open.sound = emitter->sound;
-                open.unk8 = 0;
                 open.unkC = 0;
+                do {
+                } while (0);
+                open.unk8 = 0;
                 if (sdOpen(&open) != 0) {
                     continue;
                 }
                 SndSetVolume(emitter->handle, emitter->volume, 0);
-                D_00237238.voices[handle].used = 1;
                 D_00237238.voices[handle].playing = 1;
+                D_00237238.voices[handle].used = 1;
                 D_00237238.voices[handle].sound = emitter->sound;
                 emitter->state = 1;
                 emitter->timer = 0;
@@ -240,6 +242,8 @@ void func_0019D180(void) {
             y = -view.y;
             request.sound = emitter->sound;
             z = view.z - base * (1.0f - D_0023722C);
+            do {
+            } while (0);
             request.x = x;
             request.y = y;
             request.z = z;

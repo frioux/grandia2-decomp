@@ -1,4 +1,4 @@
-/* PARKED at score 7225: which address halves and locals get saved registers differs. */
+/* PARKED at score 7205: which address halves and locals get saved registers differs. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -179,12 +179,14 @@ void func_001AAC68(void) {
                                 goto restore;
                             }
                             if (gFieldPad->pressed & 2) {
+                                do {
+                                } while (0);
                                 func_001BD3F0(4, 0x12, 1);
                                 func_001A3E50(1);
                                 MsgPlaySound(3);
                                 gFieldMenuOpen = 3;
-                                gFieldPad->pressed = 0;
                                 gFieldPad->held = 0;
+                                gFieldPad->pressed = 0;
                             }
                             if (((func_00178DD0() != 0) && (D_002397FD != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
                                 func_001A3E50(1);
