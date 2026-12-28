@@ -2116,6 +2116,9 @@ def rewritten(text, style):
         text = re.sub(r"(?m)^    u8 pad\w+;\n", "", text)
     if "short" in style:        # the shifts of a conversion to short
         text = re.sub(r"\(\(\(\(s32\)\((.+?)\)\) \* 0x10000\) >> 16\)", r"((s16)(\1))", text)
+    if "braced" in style:       # an angle from a macro: evaluated before the load of what it is added to
+        text = re.sub(r"\(\((\w+) \+ (0x[0-9a-f]+)\) \+ \((M\((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*\))\)\)",
+                      r"(\3 + ({ \1 + \2; }))", text)
     if "uconst" in style:       # a constant with the top bit set, built unsigned
         text = re.sub(r"M\(s32, (.*\) = 0x[89a-f][0-9a-f]{7};)$", r"M(u32, \1", text, flags=re.M)
     return text
@@ -2188,7 +2191,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "braced", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
