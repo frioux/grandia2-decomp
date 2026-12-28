@@ -72,6 +72,13 @@ static inline void AddAccel(f32 *d, f32 *accel) {
     }
 }
 
+/* The delta as the original code treats it: stores to it may change the
+ * s16 fields too. */
+typedef union VecU {
+    f32 f[3];
+    s16 h[6];
+} VecU;
+
 void func_001E82A8(OccEntry *o) {
     OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
     Vec4 v;
@@ -201,11 +208,12 @@ void *p = func_00216C98(model, i);
             break;
         }
         for (k = 0; k < 3; k++) {
-            if (s->delta[k] != 0.0f) {
-                s->delta[k] += s->accel;
+            VecU *d = (VecU *)s->delta;
+            if (d->f[k] != 0.0f) {
+                d->f[k] += s->accel;
             }
         }
-        s->count = *(volatile s16 *)&s->interval;
+        s->count = s->interval;
         break;
     case 1:
     case 2:
