@@ -215,6 +215,54 @@ The screen is scaled through `gScreenScale[gScreenScaleIndex]`: a 2D sprite or
 polygon goes to the main program's Ninja functions with its positions and
 sizes multiplied by it.
 
+## BATTLE.BIN
+
+What each stretch does, from the calls between the functions (the export
+table, and the matched modules that call through it), the debug menu's labels
+and the matched code. Boundaries are approximate; no file boundaries of the
+original are known. Names are in `config/symbol_addrs.battle.txt`, structs in
+`include/battle.h`.
+
+| addresses | module | seen by |
+|---|---|---|
+| 0x108000–0x108AB8 | crt0, the program's entry, battle start and end | 0x108450, 0x1085E0 |
+| 0x108AB8–0x10AC08 | battle set-up, the frame loop, teardown, the configuration text file, state resets | 0x108AF0, 0x109038, 0x108FA8, 0x109A80, 0x10A3D8, 0x10A498 |
+| 0x10AC08–0x10E3F0 | helpers shared by actions and effects: offsets and shakes, tagged records, key lists, a flag helper, model joints | 0x10C078, 0x10C0E0, 0x10C130, 0x10D790, 0x10D8F0 |
+| 0x10E3F0–0x10E890 | root of the debug menu | 0x10E3F0 |
+| 0x10E890–0x10F378 | the export table loaded programs call through | `ExportTableInit` |
+| 0x10F378–0x10FA90 | the battle's block pool and packed files | 0x10F410, 0x10F570, `PackEntry` |
+| 0x10FA90–0x110590 | sound requests: banks, samples, streams, voice | `SePlay`, `SoundUpdate` |
+| 0x110590–0x1158A0 | debug menu pages: sound test, scene, characters, damage, system, effects | `SoundTest`, 0x112348 |
+| 0x1159E0–0x1166F0 | per-frame pass over a set of drawn objects (not studied) | 0x1159E0 |
+| 0x1166F0–0x117828 | text drawn into textures | `TextRender`, `TextWidth` |
+| 0x117828–0x118B08 | tutorial hooks, and positions of a unit's model parts | `UnitPartPosition`, 0x118688 |
+| 0x118B08–0x119F30 | polygon drawing shared by the panels | 0x118B08, 0x1191E8 |
+| 0x119F30–0x11A2C8 | loading units' models | `PackEntry`, `BattleLoad` |
+| 0x11A2C8–0x11F588 | units: state changes, per-unit update, hit resolution, knockback, hit points and damage calculation | 0x11A2C8, 0x11AA18, 0x11BD68, 0x11CE28, 0x11E278, 0x11E488 |
+| 0x11F588–0x121B68 | effect slots and sparks, updated once a frame | 0x1203A0, 0x1217A0 |
+| 0x121B68–0x123750 | the view set-up for drawing, and world to screen work | 0x121B90, 0x122150 |
+| 0x123750–0x124B28 | lights, with their debug page | 0x123770 |
+| 0x124B28–0x1259E8 | per-frame work over the units' surroundings (not studied) | 0x124C80, 0x125100 |
+| 0x1259E8–0x128FB0 | camera: the director and its shots, with its debug page | `CameraStart`, 0x125A78, `include/battle.h` |
+| 0x128FB0–0x12A790 | actor movement against the map's hit areas | 0x129168 (debug page), 0x129A08, 0x12A0C8 |
+| 0x12A790–0x12C918 | battle map and texture loading and animation, and movement's collision work | 0x12AFA0, 0x12BA08, 0x12C2D8 |
+| 0x12C918–0x1330D0 | field effects: shapes, trails and marks, with their sounds | 0x12CA30, 0x12EB70, 0x131F40 |
+| 0x1330D0–0x139318 | the battle's on-screen panels, among them the action gauge, the party's status and the radar | 0x1361E8, 0x136210, 0x134C80, 0x1342B8 |
+| 0x139318–0x13D840 | turns and commands: the order of action, the command menus and their input | 0x13A110, 0x13ADF8, 0x13B598 |
+| 0x13D840–0x144860 | windows and the message box | `MessageShow`, `MessageUpdate`, `MessageDraw`, 0x13FC50 |
+| 0x144860–0x146D88 | reading the disc's archives and loading a battle's data | `ArchiveRead`, `BattleLoad` |
+| 0x146D88–0x1474A0 | scripted events | 0x146F30 |
+| 0x1474A0–0x147FB0 | camera shots started by name | 0x1474A0, 0x147BB0 |
+| 0x147FB0–0x14A140 | the results after a battle | 0x147FB0, 0x148470, 0x148CB8 |
+| 0x14A140–0x14CD00 | a further set of screens drawn from packed data (not studied) | 0x14CBC8 |
+| 0x14CD00–0x14DEA8 | tutorial: loads its script and interprets it | `TutorialStep` |
+| 0x14DEA8–0x150AA8 | pop-up panels and short sequences with voice and music | 0x14DEA8, 0x14F208 |
+| 0x150AA8–0x159610 | the programs of the actions, one handler per action number | 0x1567C8, 0x153898 |
+| 0x159610–0x15DEA8 | choosing what a unit does next, among it the computer's decisions (likely) | 0x159610, 0x15A8C0 |
+| 0x15DEA8–0x15F8C8 | effect programs loaded by number | `EffectLoad`, 0x15E500 |
+| 0x15F8C8–0x15FD90 | relocating a loaded program | `ModuleEntry`, 0x15FAC8 |
+| 0x15FE60–0x161798 | libgcc's software floating point and 64-bit multiply | `src/lib/` |
+
 ## Free memory, and moving code
 
 Each crt0 clears `.bss` up to and including the 16 bytes at its end address.

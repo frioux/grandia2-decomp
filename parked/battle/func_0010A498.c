@@ -1,3 +1,4 @@
+/* Parked: score 720 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -14,25 +15,27 @@ void func_0010A498(void) {
     s32 j;
     u8 *p;
     Slot0010A498 *slot;
-
     for (i = 0; i < 8; i++) {
         D_00163A88[i].index = i;
         D_00163A88[i].code = 0;
     }
     p = D_001655DC;
     for (i = 0; i < 8; i++, p++) {
-        if (*p != 0) {
-            slot = D_00163A88;
-            for (j = 0; j < 8; j++) {
-                if (slot->code == 0) {
-                    slot->code = *p;
-                    break;
+        do {
+            if ((*p) != 0) {
+                slot = D_00163A88;
+                for (j = 0; j < 8; j++) {
+                    if (slot->code == 0) {
+                        slot->code = *p;
+                        break;
+                    }
+                    if (slot->code == (*p)) {
+                        break;
+                    }
+                    slot++;
                 }
-                if (slot->code == *p) {
-                    break;
-                }
-                slot++;
             }
         }
+        while (0);
     }
 }

@@ -1,4 +1,4 @@
-/* Parked: score 655. Same operations; the OR of each case is built in other registers. */
+/* Parked: score 210 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -14,23 +14,25 @@ extern u32 func_0015F960(s32 value);
  * that belongs to a HI16. */
 s32 func_0015F970(u8 *text, Rel rel, s32 low) {
     u32 word = func_0015F8C8(text, rel.offset);
-
     switch (rel.info & 0xFF) {
-    case 1:
-        func_0015F908(text, rel.offset, (((word & 0xFFFF) + low + (u32)text) & 0xFFFF) | (word & 0xFFFF0000));
-        break;
-    case 2:
-        func_0015F908(text, rel.offset, word + low + (u32)text);
-        break;
-    case 4:
-        func_0015F908(text, rel.offset, (word & 0xFC000000) | ((((word & 0x3FFFFFF) << 2) + low + (u32)text & 0xFFFFFFF) >> 2));
-        break;
-    case 5:
-        func_0015F908(text, rel.offset, (word & 0xFFFF0000) | func_0015F960((word << 16) + low + (u32)text));
-        break;
-    case 6:
-        func_0015F908(text, rel.offset, (((word & 0xFFFF) + low + (u32)text) & 0xFFFF) | (word & 0xFFFF0000));
-        break;
+        case 1:
+            func_0015F908(text, rel.offset, ((((word & 0xFFFF) + low) + ((u32)text)) & 0xFFFF) | (word & 0xFFFF0000));
+            break;
+        case 2:
+            func_0015F908(text, rel.offset, (word + low) + ((u32)text));
+            break;
+        case 4:
+            do {
+            func_0015F908(text, rel.offset, (word & 0xFC000000) | ((((((word & 0x3FFFFFF) << 2) + low) + ((u32)text)) & 0xFFFFFFF) >> 2));
+        }
+        while (0);
+            break;
+        case 5:
+            func_0015F908(text, rel.offset, (word & 0xFFFF0000) | func_0015F960(((word << 16) + low) + ((u32)text)));
+            break;
+        case 6:
+            func_0015F908(text, rel.offset, ((((word & 0xFFFF) + low) + ((u32)text)) & 0xFFFF) | (word & 0xFFFF0000));
+            break;
     }
     return 1;
 }

@@ -1,3 +1,4 @@
+/* Parked: score 20 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -32,11 +33,10 @@ void func_0011F9C0(Unk16D2C8 *e) {
     f32 inv;
     f32 half;
     Unk10F748 *o;
-
     {
         inv = 2.0f - t;
-        half = t / inv * 0.5f;
-        (*(s32 (**)(Unk10F748 *))0x100A14)(D_0016D4DC);
+        half = (t / inv) * 0.5f;
+        ((s32 (*)(Unk10F748 *)) *(s32 *)0x100A14)(D_0016D4DC);
         o = D_0016D4D8;
         o->x = e->x;
         o->unk18 = e->unk18;
@@ -46,9 +46,9 @@ void func_0011F9C0(Unk16D2C8 *e) {
         o->sz = inv;
         o->sy = inv;
         o->sx = inv;
-        (*(s32 (**)(f32, f32, f32))0x10334C)(half, half, half);
-        (*(void (**)(s32))0x103364)(0);
-        (*(void (**)(void))0x103370)();
-        (*(void (**)(Unk10F748 *))0x103304)(D_0016D4D8);
+        ((s32 (*)(f32, f32, f32)) *(s32 *)0x10334C)(half, half, half);
+        ((void (*)(s32)) *(s32 *)0x103364)(0);
+        ((void (*)(void)) *(s32 *)0x103370)();
+        ((void (*)(Unk10F748 *)) *(s32 *)0x103304)(D_0016D4D8);
     }
 }

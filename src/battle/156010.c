@@ -41,7 +41,7 @@ extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
 extern void *func_0010F748(u8 **stream);
-extern void func_0010F570(void *block);
+extern void BattleFree(void *block);
 
 void func_00156010(Object *object) {
     LoadWork *work = (LoadWork *)object->work;
@@ -77,7 +77,7 @@ void func_00156010(Object *object) {
         stream = PackEntry(D_00161874, 0);
         work->unk0 = func_0010F748(&stream);
         work->unk4 = PackEntryCopy(D_00161874, 1);
-        func_0010F570(D_00161874);
+        BattleFree(D_00161874);
         work->step++;
         break;
     case 4:

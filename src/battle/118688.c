@@ -16,7 +16,7 @@ typedef struct {
 } Sphere00118688;
 
 extern Unit00118688 D_00161B18[];
-extern Sphere00118688 *func_001185B8(s32, s32);
+extern Sphere00118688 *UnitPartPosition(s32, s32);
 
 f32 func_00118688(s32 unit) {
     Sphere00118688 *s;
@@ -26,7 +26,7 @@ f32 func_00118688(s32 unit) {
         return D_00161B18[unit].height + 100.0f;
     }
     top = 0.0f;
-    s = func_001185B8(unit, 0);
+    s = UnitPartPosition(unit, 0);
     while (1) {
         s++;
         if (s->radius <= 0.0f) {

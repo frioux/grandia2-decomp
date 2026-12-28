@@ -28,7 +28,7 @@ typedef struct {
 
 extern Unk16E9D8 D_0016E9D8[];
 extern Unk16E9D8Slot *func_0010F410(s32);
-extern void func_0010F570(void *);
+extern void BattleFree(void *);
 
 void func_0012D148(Unk12D148 *p) {
     Unk16E9D8 *s = &D_0016E9D8[p->id];
@@ -42,7 +42,7 @@ void func_0012D148(Unk12D148 *p) {
     }
     s->flags = 0;
     if (s->data != NULL) {
-        func_0010F570(s->data);
+        BattleFree(s->data);
         s->data = NULL;
     }
     if (p->id >= 4 && *(s16 *)(p->unk120 + p->unk74 * 0x3C + 0xEE) > 0) {

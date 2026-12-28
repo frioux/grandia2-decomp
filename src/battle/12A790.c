@@ -1,0 +1,38 @@
+#include "common.h"
+#include "battle.h"
+
+extern void func_0010AF20(u32 **, s32);
+extern void func_0010DEB8(u32 **, f32, s32, s32);
+extern void func_0010AF88(u32 **);
+
+/* Draws a square for every unit on a map, the party in one colour. */
+void func_0012A790(f32 x, f32 z, f32 scale) {
+    f32 *xy;
+    u32 *colour;
+    struct {
+        f32 *points;
+        u32 *colours;
+    } shape;
+    BattleUnit *unit;
+    s32 i;
+
+    func_0010AF20((u32 **)&shape, 4);
+    for (i = 0, unit = D_00161B18; i < 12; i++, unit++) {
+        if (unit->state >= 2) {
+            if (i < 4) {
+                shape.colours[0] = shape.colours[1] = shape.colours[2] = shape.colours[3] = 0xC000F000;
+            } else {
+                shape.colours[0] = shape.colours[1] = shape.colours[2] = shape.colours[3] = 0xC0F00000;
+            }
+            xy = shape.points;
+            xy[0] = xy[6] = unit->position[0] * scale + x;
+            xy[1] = (unit->position[2] + *(f32 *)((u8 *)unit + 0x70)) * scale + z;
+            xy[7] = (unit->position[2] - *(f32 *)((u8 *)unit + 0x70)) * scale + z;
+            xy[2] = (unit->position[0] + *(f32 *)((u8 *)unit + 0x70)) * scale + x;
+            xy[4] = (unit->position[0] - *(f32 *)((u8 *)unit + 0x70)) * scale + x;
+            xy[3] = xy[5] = unit->position[2] * scale + z;
+            func_0010DEB8((u32 **)&shape, -2.8f, 2, 0x62);
+        }
+    }
+    func_0010AF88((u32 **)&shape);
+}

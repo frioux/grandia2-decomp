@@ -8,7 +8,7 @@ typedef struct {
 
 extern Unk1702E0 *D_001702E0[12];
 extern s32 D_00165648;
-extern void func_0010F570(void *block);
+extern void BattleFree(void *block);
 
 void func_00138128(void) {
     s32 i;
@@ -35,7 +35,7 @@ void func_00138128(void) {
                     } while (p->state < 8 && !((p->mask >> p->state) & 1));
                 }
             } else {
-                func_0010F570(D_001702E0[i]);
+                BattleFree(D_001702E0[i]);
                 D_001702E0[i] = 0;
             }
         }

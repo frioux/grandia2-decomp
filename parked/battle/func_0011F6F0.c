@@ -1,3 +1,4 @@
+/* Parked: score 20 (levers). */
 #include "common.h"
 #pragma nosched
 
@@ -19,24 +20,26 @@ typedef struct {
 
 extern Unk16D2C8 D_0016D2C8[];
 extern void func_00121848(s32);
-extern void func_0010F570(void *);
+extern void BattleFree(void *);
 
 void func_0011F6F0(s32 type, s32 slot, Vec3 *pos, s32 arg3) {
     Unk16D2C8 *e = &D_0016D2C8[slot];
-
-    if (e->type != 0) {
-        if (e->handle >= 0) {
-            func_00121848(e->handle);
-        }
-        if (e->work != NULL) {
-            func_0010F570(e->work);
+    do {
+        if (e->type != 0) {
+            if (e->handle >= 0) {
+                func_00121848(e->handle);
+            }
+            if (e->work != ((void *) 0)) {
+                BattleFree(e->work);
+            }
         }
     }
+    while (0);
     e->type = type;
     e->handle = -1;
     e->unk18 = arg3;
     e->unk4 = 0;
-    e->work = NULL;
-    e->rand = (s32)((*(s32 (**)(void))0x101970)() * 0.000030517578125f * 65535.0f);
+    e->work = (void *) 0;
+    e->rand = (s32) (((*((s32 (**)(void)) 0x101970))() * 0.000030517578125f) * 65535.0f);
     e->pos = *pos;
 }

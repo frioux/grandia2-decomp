@@ -19,7 +19,7 @@ extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
 extern void *func_0010F748(u8 **stream);
-extern void func_0010F570(void *block);
+extern void BattleFree(void *block);
 extern void func_0010F878(s32 *pack, void *textures);
 extern s32 *D_00161874;
 extern void *D_001661A8;
@@ -43,7 +43,7 @@ void func_0014FCA0(BattleObject *object) {
             if (*record == 3) {
                 work->state++;
             } else {
-                func_0010F570(D_00161874);
+                BattleFree(D_00161874);
                 work->state = 0;
             }
         }
@@ -59,7 +59,7 @@ void func_0014FCA0(BattleObject *object) {
         next = PackEntry(pack, 3);
         textures[1] = func_0010F748(&next);
         func_0010F878(D_00161874, D_001661A8);
-        func_0010F570(D_00161874);
+        BattleFree(D_00161874);
         work->state = 0;
         break;
     }

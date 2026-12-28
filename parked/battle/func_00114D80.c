@@ -1,3 +1,4 @@
+/* Parked: score 170 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -25,21 +26,26 @@ extern Screen00114D80 D_16CBB0;
 
 void func_00114D80(void) {
     Params00114D80 params;
-
-    if (D_00161894 == 0 && D_00161884 == 0) {
-        (*(void (**)(void *, s32, s32))0x10199C)(&params, 0, sizeof(params));
+    if ((D_00161894 == 0) && (D_00161884 == 0)) {
+        (*((void (**)(void *, s32, s32)) 0x10199C))(&params, 0, sizeof(params));
         params.unk0 = 0x38;
         params.unkC = 2;
         params.unk4 = 0;
         params.unk8 = 1;
-        (*(void (**)(void *))0x10159C)(&params);
+        do {
+        }
+        while (0);
+        (*((void (**)(void *)) 0x10159C))(&params);
         D_16CBB0.unk0 = 0xFF;
         D_00161894 = 1;
         D_16CBB0.width = 640.0f;
         D_16CBB0.height = 480.0f;
         D_16CBB0.scale = 1.0f;
         D_00161898 = 0;
-        D_16CBB0.unk4 = 0;
+        do {
+            D_16CBB0.unk4 = 0;
+        }
+        while (0);
         D_16CBB0.unk8 = 0;
         D_16CBB0.unkC = 0;
     }

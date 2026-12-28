@@ -18,7 +18,7 @@ typedef struct {
     s32 step;
 } Script;
 
-extern void func_00125B20(s32 a, s32 b, s32 c, s32 d);
+extern void CameraStart(s32 a, s32 b, s32 c, s32 d);
 
 void func_00147500(Camera *camera, Script *script) {
     f32 t;
@@ -38,7 +38,7 @@ void func_00147500(Camera *camera, Script *script) {
         t = script->frame * 0.25f;
         camera->unk58 = t * t * 1.5f + 470.0f;
         if (script->frame >= 0x58) {
-            func_00125B20(1, 0x40, 0, 0);
+            CameraStart(1, 0x40, 0, 0);
         }
         break;
     }

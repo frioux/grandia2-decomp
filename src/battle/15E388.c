@@ -24,7 +24,7 @@ typedef struct {
 
 extern Trail *D_00170938[12];
 extern void *func_0010F410(s32 size);
-extern void func_0010F570(void *block);
+extern void BattleFree(void *block);
 extern void func_00121848(s32 handle);
 extern s32 func_001217A0(s32 mask);
 extern void func_00121B18(s32 handle, f32 a, f32 b, f32 c, f32 d);
@@ -44,8 +44,8 @@ void func_0015E388(s32 slot, s32 command) {
             func_00121848(trail->handle);
             if (trail->model != 0) {
                 mReleaseTexture(trail->texture);
-                func_0010F570(trail->model);
-                func_0010F570(trail->texture);
+                BattleFree(trail->model);
+                BattleFree(trail->texture);
                 trail->model = 0;
             }
         }

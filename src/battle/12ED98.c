@@ -10,15 +10,15 @@ typedef struct {
 } Unk12ED98;
 
 extern Unk165DA0 *D_00165DA0;
-extern void func_0010F570();
+extern void BattleFree();
 
 void func_0012ED98(Unk12ED98 *p) {
     Unk165DA0 *obj = D_00165DA0;
 
     if (obj != NULL) {
         p->flags &= ~2;
-        func_0010F570(obj->unk0);
-        func_0010F570(obj);
+        BattleFree(obj->unk0);
+        BattleFree(obj);
         D_00165DA0 = NULL;
     }
 }

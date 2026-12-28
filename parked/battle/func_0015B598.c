@@ -1,3 +1,4 @@
+/* Parked: score 145 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -14,12 +15,11 @@ f32 func_0015B598(s32 which) {
     f32 sum = 0.0f;
     s32 count = 0;
     s32 i;
-
     for (i = 0; i < 12; i++) {
         if (D_00162468[i].kind >= 0x40) {
             count++;
             if (which & 1) {
-                sum += D_00162468[i].stats[0];
+                sum += D_00162468[i].stats[0x85];
             }
             if (which & 2) {
                 sum += D_00162468[i].stats[1];

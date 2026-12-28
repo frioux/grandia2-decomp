@@ -31,3 +31,65 @@ void func_00156718(Object *object) {
     SoundSetVolume(0x7E, 0xFF, 0xF5);
     func_0011A400(object->actor);
 }
+
+typedef struct {
+    u8 pad0[0x74];
+    s32 variant;
+    u8 pad78[0x70];
+    void (*handler)(void);
+    void (*previous)(void);
+} Actor1567C8;
+
+extern void func_00156F68(void);
+extern void func_00156F70(void);
+extern void func_00157678(void);
+extern void func_001577C8(void);
+extern void func_001579B0(void);
+extern void func_00157E60(void);
+extern void func_00158210(void);
+extern void func_001588C8(void);
+extern void func_00158D30(void);
+extern void func_00159168(void);
+
+/* Picks the per-frame handler for an action number. */
+void ActionSetHandler(Actor1567C8 *actor, s32 action) {
+    switch (action) {
+    case 2:
+        actor->handler = func_00157E60;
+        break;
+    case 0x40:
+        actor->handler = func_00157678;
+        break;
+    case 0x45:
+        actor->handler = func_001577C8;
+        break;
+    case 0x41:
+        actor->handler = func_001579B0;
+        break;
+    case 0x42:
+        actor->handler = func_001579B0;
+        break;
+    case 0x44:
+        actor->handler = func_00158210;
+        break;
+    case 0x7F:
+        actor->handler = actor->previous;
+        break;
+    case 0x80:
+        actor->handler = func_00156F70;
+        break;
+    case 0xA4:
+        actor->handler = func_001588C8;
+        break;
+    case 0xA5:
+        if (actor->variant == 0) {
+            actor->handler = func_00158D30;
+        } else {
+            actor->handler = func_00159168;
+        }
+        break;
+    default:
+        actor->handler = func_00156F68;
+        break;
+    }
+}

@@ -18,7 +18,7 @@ extern char D_00166498[];
 #define PRINT (*(void (**)(s32, const char *))0x100810)
 #define SYNC (*(void (**)(void))0x100AB0)
 
-void func_0010F570(void *data) {
+void BattleFree(void *data) {
     Block0010F570 *block;
     s32 index;
 

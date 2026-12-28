@@ -17,7 +17,7 @@ extern Entry001185B8 *D_0016CC60;
 
 extern void func_001182E8(Unit001185B8 *);
 
-Entry001185B8 *func_001185B8(u32 unit, s32 index) {
+Entry001185B8 *UnitPartPosition(u32 unit, s32 index) {
     if (unit >= 12 || D_00161B18[unit].used == 0) {
         return D_0016CC60;
     }

@@ -1,28 +1,27 @@
-/* Parked: score 787. The disc keeps one more address in a saved register. */
+/* Parked: score 802. Loads two texture lists of a pack; register allocation and the mask constant differ. */
 #include "common.h"
+#include "battle.h"
 
 extern u32 *D_0016F548;
-extern void *D_0016F54C;
+extern u32 *D_0016F54C;
 extern u32 *D_0016F550;
-extern void *D_0016F554;
-extern u8 *PackEntry(s32 *pack, s32 i);
-extern u32 *func_0010F748(u8 **stream);
-extern void func_0010F878(s32 *pack, void *data);
+extern u32 *D_0016F554;
+extern void *PackEntry(void *, s32);
+extern u32 *func_0010F748(void *);
+extern void func_0010F878(void *, u32 *);
 
-/* Unpacks two models and their textures from entries 7 and 8 of a pack. */
-void func_00131630(s32 *pack) {
-    u8 *stream;
-    u32 *flags;
+/* Loads two texture lists of a pack. */
+void func_00131630(void *pack) {
+    void *entry;
 
-    stream = PackEntry(pack, 7);
-    D_0016F54C = func_0010F748(&stream);
-    D_0016F548 = func_0010F748(&stream);
-    *D_0016F548 &= ~7;
-    stream = PackEntry(pack, 8);
-    D_0016F554 = func_0010F748(&stream);
-    flags = func_0010F748(&stream);
-    D_0016F550 = flags;
-    *flags &= ~7;
+    entry = PackEntry(pack, 7);
+    D_0016F54C = func_0010F748(&entry);
+    D_0016F548 = func_0010F748(&entry);
+    *D_0016F548 &= 0xFFFFFFF8;
+    entry = PackEntry(pack, 8);
+    D_0016F554 = func_0010F748(&entry);
+    D_0016F550 = func_0010F748(&entry);
+    *D_0016F550 &= 0xFFFFFFF8;
     func_0010F878(pack, D_0016F54C);
     func_0010F878(pack, D_0016F554);
 }
