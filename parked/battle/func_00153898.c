@@ -1,4 +1,4 @@
-/* Parked: score 2110, same size. The repeating version of the enemy attack state machine; motion store order. */
+/* Parked: score 2020, same size. The repeating version of the enemy attack state machine; motion store order. */
 #include "common.h"
 
 typedef struct {
@@ -139,11 +139,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
         start = 0.0f;
     }
     frames = motion->frames;
-    actor->unk30 = flags;
-    actor->frame = start;
     actor->motion = motion;
-    actor->last = start;
     actor->unk34 = flags;
+    actor->last = start;
+    actor->frame = start;
+    actor->unk30 = flags;
     actor->end = (f32)frames - 1.0f;
 }
 
