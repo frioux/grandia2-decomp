@@ -175,11 +175,19 @@ void func_00156F70(Actor *actor) {
                     func_0010C1B0(actor);
                     if (actor->angle != angle) {
                         if (actor->motion != data->approach) {
-                            SetMotion(actor, data->approach, data->approachSound, data->approachFlags, 0.0f);
+                            {
+                                s32 arg3 = data->approachFlags;
+
+                                SetMotion(actor, data->approach, data->approachSound, arg3, 0.0f);
+                            }
                         }
                     } else
                         if (actor->motion != data->motion) {
-                        SetMotion(actor, data->motion, data->sound, data->motionFlags, 0.0f);
+                        {
+                            s32 arg3 = data->motionFlags;
+
+                            SetMotion(actor, data->motion, data->sound, arg3, 0.0f);
+                        }
                     }
                 }
                 if (actor->pace <= 0.5f) {
