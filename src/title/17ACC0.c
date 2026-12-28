@@ -1,0 +1,45 @@
+#include "common.h"
+
+typedef struct {
+    void *unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+} Info;
+
+extern u8 D_00187C50[];
+extern u8 *D_0018C81C;
+extern u8 *D_0018C820;
+extern u8 *D_0018C824;
+extern u8 *D_0018C830;
+extern void func_0017A5E0(u8 *text);
+
+void func_0017ACC0(s32 kind) {
+    Info info;
+
+    info.unk0 = D_00187C50;
+    info.unk4 = 4;
+    info.unk8 = 0x200;
+    info.unkC = 0x18;
+    info.unk10 = 0;
+    info.unk14 = 0;
+    info.unk18 = 0x200;
+
+    switch (kind) {
+    case 0:
+        func_0017A5E0(D_0018C81C);
+        break;
+    case 1:
+        func_0017A5E0(D_0018C820);
+        break;
+    case 2:
+        func_0017A5E0(D_0018C824);
+        break;
+    case 3:
+        func_0017A5E0(D_0018C830);
+        break;
+    }
+}
