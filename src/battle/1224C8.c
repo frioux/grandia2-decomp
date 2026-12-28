@@ -162,3 +162,106 @@ void func_00122778(void) {
     (*(void (**)(s32))0x103394)(0);
     (*(void (**)(void))0x103370)();
 }
+
+typedef struct {
+    u32 flags;
+    f32 level;              /* +0x4 */
+    f32 place[3];           /* +0x8 */
+    f32 fade;               /* +0x14 */
+    f32 colour[3];          /* +0x18 */
+    f32 reach[2];           /* +0x24 */
+} Lamp00122150;
+
+typedef struct {
+    s32 index[3];
+    f32 ambient[4];         /* +0xC */
+} Nearest00122150;
+
+/* Keeps the three lamps with the smallest distances. */
+#define KEEP(value) \
+    for (k = 0; k < 3; k++) { \
+        if (value < distance[k]) { \
+            if (k < 2) { \
+                nearest[2] = nearest[1]; \
+                distance[2] = distance[1]; \
+            } \
+            if (k == 0) { \
+                nearest[1] = nearest[0]; \
+                distance[1] = distance[0]; \
+            } \
+            nearest[k] = i; \
+            distance[k] = value; \
+            break; \
+        } \
+    }
+
+extern Lamp00122150 D_00164B98[];
+extern Nearest00122150 D_16D730;
+extern s32 D_0016D74C;
+extern void func_00122550(void);
+
+typedef struct {
+    f32 x0, z0, x1, z1;
+} Box00122A10;
+
+#define SQRT (*(f32 (**)(f32))0x100A4C)
+
+/* Picks the lamps that reach into a box on the ground. */
+s32 func_00122A10(Box00122A10 *box) {
+    s32 nearest[3];
+    f32 distance[3];
+    Lamp00122150 *lamp;
+    f32 reach;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 hit;
+
+    if (D_0016D74C <= 0) {
+        return 0;
+    }
+    {
+        s32 *n = nearest;
+        f32 *d = distance;
+
+        for (j = 0; j < 3; j++) {
+            *n++ = 16;
+            *d++ = 99999.9f;
+        }
+    }
+    for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
+        if ((lamp->flags & 0x30000) == 0x30000 && lamp->level > 0.0f && lamp->fade > 0.0f) {
+            hit = 0;
+            reach = SQRT(lamp->reach[1] * lamp->reach[1] - lamp->place[1] * lamp->place[1]);
+            if (box->x0 <= lamp->place[0] && lamp->place[0] <= box->x1) {
+                if (box->z0 - reach <= lamp->place[2] && lamp->place[2] <= box->z1 + reach) {
+                    hit = 1;
+                }
+            } else if (lamp->place[2] >= box->z0 && lamp->place[2] <= box->z1) {
+                if (box->x0 - reach <= lamp->place[0] && lamp->place[0] <= box->x1 + reach) {
+                    hit = 1;
+                }
+            } else if (SQRT((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
+                            (lamp->place[2] - box->z0) * (lamp->place[2] - box->z0)) < reach ||
+                       SQRT((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
+                            (lamp->place[2] - box->z1) * (lamp->place[2] - box->z1)) < reach ||
+                       SQRT((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
+                            (lamp->place[2] - box->z1) * (lamp->place[2] - box->z1)) < reach ||
+                       SQRT((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
+                            (lamp->place[2] - box->z0) * (lamp->place[2] - box->z0)) < reach) {
+                hit = 1;
+            }
+            if (hit == 1) {
+                KEEP(lamp->place[1]);
+            }
+        }
+    }
+    D_16D730.index[0] = nearest[0];
+    D_16D730.index[1] = nearest[1];
+    D_16D730.index[2] = nearest[2];
+    if (nearest[0] == 16) {
+        return 0;
+    }
+    func_00122550();
+    return 1;
+}
