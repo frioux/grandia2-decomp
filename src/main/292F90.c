@@ -85,3 +85,72 @@ Widget *func_00293090(s32 x, s32 y, s32 width, s32 height, u32 min, s32 value, u
     bar->owner = list;
     return list;
 }
+
+typedef struct Text {
+    u8 pad0[0x18];
+    u8 *text;
+    u8 pad1C[0x10];
+    void (*enter)(struct Text *);
+    s32 unk30;
+    s32 scroll;
+    u32 max;
+    s32 cursor;
+} Text;
+
+extern u32 strlen(const char *);
+extern void func_00291678(Text *);
+
+/* Handle a key typed into a line of text. */
+u8 func_002931A8(Text *w, u8 c) {
+    s32 i;
+
+    if ((u8)(c - 'a') < 26) {
+        c -= 0x20;
+    }
+    if (c == 8 && w->cursor != 0) {
+        w->cursor--;
+        if (w->cursor < w->scroll) {
+            w->scroll--;
+        }
+        for (i = 0; i < strlen((char *)w->text + w->cursor); i++) {
+            u8 *at = w->text + w->cursor + i;
+            *at = at[1];
+        }
+    } else if ((c == 4 || c == 0x7F) && w->text[w->cursor] != 0 && w->cursor < (s32)w->max) {
+        for (i = 0; i < strlen((char *)w->text + w->cursor); i++) {
+            u8 *at = w->text + w->cursor + i;
+            *at = at[1];
+        }
+    } else if (c == 2 && w->cursor != 0) {
+        w->cursor--;
+        if (w->cursor < w->scroll) {
+            w->scroll--;
+        }
+    } else if (c == 6 && w->text[w->cursor] != 0 && w->cursor < (s32)w->max) {
+        w->cursor++;
+    } else if (c == 0xB) {
+        w->text[w->cursor] = 0;
+    } else if (c == 5) {
+        w->cursor = strlen((char *)w->text);
+    } else if (c == 1) {
+        w->scroll = 0;
+        w->cursor = 0;
+    }
+    if (w->cursor < (s32)w->max && (u8)(c - 0x20) < 0x5F && strlen((char *)w->text) < w->max) {
+        for (i = strlen((char *)w->text + w->cursor); i >= 0; i--) {
+            u8 *t = w->text;
+
+            (t + (i + w->cursor))[1] = (t + w->cursor)[i];
+        }
+        w->text[w->cursor] = c;
+        w->cursor++;
+    } else if (c == 0xD) {
+        if (w->enter != 0) {
+            w->enter(w);
+        }
+    } else {
+        c = 0;
+    }
+    func_00291678(w);
+    return c;
+}
