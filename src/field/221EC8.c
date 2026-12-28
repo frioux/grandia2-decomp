@@ -1,4 +1,3 @@
-/* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -22,10 +21,11 @@ extern S221DB0 *func_00221DB0(void);
 
 void func_00221EC8(void) {
     S221DB0 *e;
-    s32 temp_new;
+    int new_var;
     D_0023B258++;
-    temp_new = gFieldPad->flags;
-    if (((gFieldPad->turn | temp_new) | (gFieldPad->buttons | gFieldPad->pressed)) | gFieldPad->unk1C) {
+    new_var = gFieldPad->flags;
+    new_var = gFieldPad->turn | new_var;
+    if ((new_var | (gFieldPad->buttons | gFieldPad->pressed)) | gFieldPad->unk1C) {
         if (gFieldPad->turn) {
             D_0023B258 = 0;
         } else {
