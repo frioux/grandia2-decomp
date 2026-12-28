@@ -47,8 +47,8 @@ void func_00108A38(s32 name, s32 arg1, u8 stereo, u8 mode) {
     } else {
         D_0010D0D0.type = 2;
     }
-    D_0010D0D0.unk4 = 0x3E8000;
     D_0010D0D0.unk1C = 1;
+    D_0010D0D0.unk4 = 0x3E8000;
     switch (mode) {
     case 0:
         D_0010D0D0.width = 320;
