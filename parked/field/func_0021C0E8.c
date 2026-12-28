@@ -48,7 +48,7 @@ void func_0021C0E8(void) {
             for (i = 0; i < count; i++) {
                 actor = func_001D51C8(i);
                 if ((actor->flags & 0x1000) && (actor->flags & 1) && (actor->flags & 8)) {
-                    if (actor->flags & 0x10) {
+                    if (*(u16 *)&actor->flags & 0x10) {
                         if (!(mask & 2)) {
                             continue;
                         }

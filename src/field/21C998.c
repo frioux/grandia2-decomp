@@ -38,9 +38,9 @@ S249498 *func_0021C998(u8 *data, s32 want) {
             }
         } else if (op < 0x40) {
             bits = op - 0x10;
+            p++;
             if (bits & 1) {
-                D_249498.unk0 = *(s32 *)p;
-                p += 2;
+                D_249498.unk0 = *((s32 *)p)++;
             }
             if (bits & 2) {
                 D_249498.unk8 = *(s32 *)p;
@@ -55,7 +55,7 @@ S249498 *func_0021C998(u8 *data, s32 want) {
                 return &D_249498;
             }
             n++;
-            p += *p + 1;
+            p = p + *p + 1;
         }
     }
     return 0;

@@ -10,6 +10,10 @@ extern S23B210 D_0023B210;
 extern f32 D_0023B208;
 extern f32 D_0023B20C;
 
+static inline f32 ArcCos(f32 value) {
+    return (*(f32 (**)(f32))0x101904)(value);
+}
+
 void func_00224DA8(S23B210 *in) {
     f32 x;
     f32 z;
@@ -23,9 +27,9 @@ void func_00224DA8(S23B210 *in) {
         D_0023B210.z = z;
         length = (*(f32 (**)(f32))0x100A4C)(x * x + z * z);
         if (length != 0.0f) {
-            angle = (*(f32 (**)(f32))0x101904)(x / length);
-            angle = (s32)((angle * 65536.0) / 6.283180236816406) * 360.0 / 65536.0;
-            if (!(0.0f <= z)) {
+            angle = ArcCos(x / length);
+            angle = (s32)((angle * 65536.0) / 6.283184) * 360.0 / 65536.0;
+            if (0.0f <= z) {
                 angle = -angle;
             }
         } else {
