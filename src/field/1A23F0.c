@@ -1,5 +1,3 @@
-/* PARKED at score 60: one load of the palette pointer comes one instruction
- * early before the darkening loop. */
 #include "common.h"
 
 typedef struct  {
@@ -33,16 +31,11 @@ void func_001A23F0(void) {
             palette.colours = (u32 *) buffer;
             (*((void (**)(s32, s16, u32 *)) 0x1009E4))(i << 8, palette.count, palette.colours);
             if (i == 0) {
-                u32 *p = palette.colours;
                 s32 j;
                 u16 count = palette.count;
-                do {
-                }
-                while (0);
                 for (j = 0; j < 256; j++) {
-                    u32 c = *p;
-                    *p = (((c & 0xFF000000) | (((c & 0xFF0000) >> 2) & 0xFF0000)) + ((c >> 2) & 0x3F00)) + ((c & 0xFF) >> 2);
-                    p++;
+                    u32 c = palette.colours[j];
+                    palette.colours[j] = (((c & 0xFF000000) | (((c & 0xFF0000) >> 2) & 0xFF0000)) + ((c >> 2) & 0x3F00)) + ((c & 0xFF) >> 2);
                 }
                 (*((void (**)(s32, s16, u32 *)) 0x1009E4))(0x200, palette.count, palette.colours);
             }

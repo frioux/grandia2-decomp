@@ -1,3 +1,4 @@
+/* PARKED at score 20. */
 #pragma nosched
 #include "common.h"
 #include "field_msg.h"
@@ -41,7 +42,9 @@ s32 SndPlay(s32 handle, s32 sound) {
         bad++;
     }
     if (bad) {
-func_00207828(0x70002, D_0023FFE0);
+        /* score 20: with a 64-bit second argument the disc only differs in
+         * the order of the two lui */
+        ((void (*)(s32, s64))func_00207828)(0x70002, (s32)D_0023FFE0);
         return -1;
     }
     request[1] = sound;
