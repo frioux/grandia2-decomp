@@ -1703,7 +1703,7 @@ class Decompiler:
         if default is None or not cases or limit and sum(map(len, cases.values())) < 3:
             return None
         if value.kind in ("cmp", "not", "&&", "||", "dpcmp") \
-                or "nochain" in self.style and list(cases.values()) == [[0]]:
+                or "nochain" in self.style and [len(v) for v in cases.values()] == [1]:
             return None
         state.fresh.pop(register, None)
         return cases, value, default, finished
