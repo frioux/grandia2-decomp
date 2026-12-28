@@ -1,4 +1,3 @@
-/* Score 190: the order of the loads and argument set-up before two calls, and two stores of the last branch. */
 #include "common.h"
 
 typedef struct {
@@ -74,13 +73,13 @@ s32 func_001D8AE8(void *arg0, Act001D8AE8 *o, s32 range, s32 arg3) {
         o->flags |= 0x400;
     }
     func_001DA4A8(v, dist, 90.0f, o->angle);
-    o->pos[0] = o->model->pos[0] + v[0] * dist;
+    m = o->model;
+    o->pos[0] = m->pos[0] + v[0] * dist;
     o->pos[1] = 0;
-    o->pos[2] = o->model->pos[2] + v[2] * dist;
+    o->pos[2] = m->pos[2] + v[2] * dist;
     func_001D9AA8(o, o->pos, dist, 1);
     if (dist == 1.0f || dist == 0.0f) {
-        o->unk20 = 0.1f;
-        o->unk18 = 0.1f;
+        o->unk18 = o->unk20 = 0.1f;
     }
     if (r == 0) {
         o->state = 0;
