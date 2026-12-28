@@ -1,4 +1,4 @@
-/* Score 2155: 2 instructions shorter than the disc. */
+/* Score 815: close; one instruction longer. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -53,11 +53,15 @@ void func_001B9E58(Fighter *fighter, f32 x, f32 y) {
             s32 value;
 
             DrawSprite2D(&sprite, order.icon[i], -16.0f, 0x22);
-            sprite.p.x += 24.0f;
+            do {
+                sprite.p.x += 24.0f;
+            } while (0);
             value = fighter->resist[i];
-            if (value < 0) {
-                value = -value;
-            }
+            do {
+                if (value < 0) {
+                    value = -value;
+                }
+            } while (0);
             if (value >= 10) {
                 sprite.tanim = D_002414A8;
                 sprite.p.y += 6.0f;

@@ -1,4 +1,4 @@
-/* Score 1660: 6 instructions shorter than the disc. */
+/* Score 1200: the collision loops; register use differs. */
 #include "common.h"
 
 typedef struct  {
@@ -88,7 +88,9 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
         v[2] *= sz;
         if (turned) {
             v[0] += box->offset[0];
-            v[1] += box->offset[1];
+            do {
+                v[1] += box->offset[1];
+            } while (0);
             v[2] += box->offset[2];
         }
         func_002148A8(v, points[i]);
