@@ -11,7 +11,7 @@ extern void func_00250460(void);
 extern void func_002500C8(void);
 extern void func_00250DE0(void);
 extern void func_00250678(void);
-extern void func_00250920(void);
+extern void checkSaveArea(void);
 extern u32 LoadProgram(s32, s32);
 extern void njPrintC(s32, char *);
 extern void func_00250598(void);
@@ -32,7 +32,7 @@ void func_002505B8(void) {
     func_002500C8();
     func_00250DE0();
     func_00250678();
-    func_00250920();
+    checkSaveArea();
     while (D_002AF390 < 0x10) {
         arg = LoadProgram(D_002AF390, arg);
         D_002AF390 = arg & 0xFFFF;

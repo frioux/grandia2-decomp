@@ -22,7 +22,7 @@ typedef struct  {
     s32 texture1;
 } S2208B0;
 extern S2208B0Vertex *D_0023A3D4;
-extern void func_002147A0(s32, f32 *, f32 *);
+extern void MtxSinCos(s32, f32 *, f32 *);
 extern s32 func_002220D8(void);
 
 void func_002208B0(S2208B0 *obj) {
@@ -100,7 +100,7 @@ void func_002208B0(S2208B0 *obj) {
     for (i = 7; i >= 0; i--) {
         px = p->x * scale;
         py = p->y * scale;
-        func_002147A0((s32) angle, &sine, &cosine);
+        MtxSinCos((s32) angle, &sine, &cosine);
         out->x = ((px * cosine) - (py * sine)) + 320.0f;
         p->y = ((px * sine) + (py * cosine)) + 240.0f;
         do {

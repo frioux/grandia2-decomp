@@ -158,7 +158,10 @@ def main():
         text = path.read_text()
         new = re.sub(r"^(\w+)Slot =", lambda m: f"{renames.get(m[1], m)[0]}Slot =" if m[1] in renames else m[0], text,
                      flags=re.M)
-        path.write_text(new)
+        # a slot may have had its own line under the name its function now takes
+        seen = set()
+        path.write_text("".join(x for x in new.splitlines(True)
+                                if "Slot =" not in x or not (x in seen or seen.add(x))))
     # the fast tools find a parked function's file by its name
     for scope, renames in scopes.items():
         for path in (ROOT / "parked").glob("*/*.c" if scope == "all" else f"{scope}/*.c"):

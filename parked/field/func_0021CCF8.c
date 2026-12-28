@@ -19,10 +19,10 @@ typedef struct S21CCF8 {
     struct S21CCF8 *child;
     struct S21CCF8 *next;
 } S21CCF8;
-extern void func_00214658(u8 *);
-extern void func_00214698(u8 *);
-extern void func_002146B8(u8 *);
-extern void func_002148A8(f32 *, f32 *);
+extern void MtxTranslateVec(u8 *);
+extern void MtxRotateVec(u8 *);
+extern void MtxScaleV(u8 *);
+extern void MtxTransformFull(f32 *, f32 *);
 extern void func_0021CBD8(f32 *, f32 *, f32 *, f32);
 
 void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
@@ -45,18 +45,18 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
         njUnitMatrix(0);
         state = node->state;
         if (!(state & 1)) {
-            func_00214658(node->unkC);
+            MtxTranslateVec(node->unkC);
         }
         if (!(state & 2)) {
-            func_00214698(node->unk18);
+            MtxRotateVec(node->unk18);
         }
         if (!(state & 4)) {
-            func_002146B8(node->unk24);
+            MtxScaleV(node->unk24);
         }
         if (node->child != 0) {
             func_0021CCF8(node->child, c, &r);
             c[3] = one;
-            func_002148A8(c, c);
+            MtxTransformFull(c, c);
             func_0021CBD8(center, radius, c, r);
         }
         if (node->bound != 0) {
@@ -64,7 +64,7 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
             p[1] = node->bound->y;
             p[2] = node->bound->z;
             p[3] = one;
-            func_002148A8(p, p);
+            MtxTransformFull(p, p);
             func_0021CBD8(center, radius, p, node->bound->radius);
         } else {
             p[0] = 0.0f;

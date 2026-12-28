@@ -65,7 +65,7 @@ extern Work183BC8 endingSndManager;
 extern s32 func_0017BB80();
 extern void func_0017C898(s32, s32, s32);
 extern s32 func_0017CEE0(void);
-extern void func_0017DF58(f32 *, f32 *);
+extern void MtxTransformFull(f32 *, f32 *);
 
 #define STATUS (*(s32 (**)(s32, Status183BC8 *))sdGetStatusSlot)
 
@@ -156,7 +156,7 @@ void func_0017C078(void) {
             }
         }
         point[3] = 1.0f;
-        func_0017DF58(point, moved);
+        MtxTransformFull(point, moved);
         moved[3] = 0.0f;
         at.handle = voice->handle;
         x = moved[0];

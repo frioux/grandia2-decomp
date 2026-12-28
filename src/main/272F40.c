@@ -11,7 +11,7 @@ extern s32 thTex_fread(s32);
 extern s32 D_BBB500;
 extern s32 D_CBB520;
 
-s32 func_00272F40(void *arg0) {
+s32 thTex_Load_TEXNAME(void *arg0) {
     s32 temp_a0;
     s32 temp_s0;
     s32 temp_v0_2;

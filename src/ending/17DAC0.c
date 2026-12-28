@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-void func_0017DAC0(f32 *arg0) {
+void MtxLoad(f32 *arg0) {
     f32 *var_a0;
     f32 *var_v0;
     f32 temp_f0;
@@ -20,7 +20,7 @@ void func_0017DAC0(f32 *arg0) {
 }
 
 /* Transforms a point by the current matrix into its translation row (VU0). */
-void func_0017DAF8(f32 *in) {
+void MtxSetTranslationVec(f32 *in) {
     f32 v[4];
     f32 *m = **(f32 ***)0x10200C;
 
@@ -41,7 +41,7 @@ void func_0017DAF8(f32 *in) {
 }
 
 
-void func_0017DB58(s32 x, s32 y, s32 z) {
+void MtxRotateXYZ(s32 x, s32 y, s32 z) {
     f32 m[16];
     f32 unused[16];
     f32 c1 = njSin(x);

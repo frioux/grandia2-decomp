@@ -43,7 +43,7 @@ extern s8 D_002397FD;
 extern s32 D_00238A68;
 extern s8 D_00239804;
 extern Obj1CD670 *func_001CEE38(s32 index);
-extern void func_002147A0(s32 angle, f32 *a, f32 *b);
+extern void MtxSinCos(s32 angle, f32 *a, f32 *b);
 
 /* turns the pad into the leader's velocity and heading */
 void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
@@ -147,7 +147,7 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
         if (speed <= 0.1f) {
             speed = 0.0f;
         }
-        func_002147A0(cam->angle, &v[0], &v[1]);
+        MtxSinCos(cam->angle, &v[0], &v[1]);
         dx = x * v[1] + y * v[0];
         dz = -x * v[0] + y * v[1];
         dz *= speed;

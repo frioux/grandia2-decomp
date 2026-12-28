@@ -32,7 +32,7 @@ typedef struct Area {
 void func_001E07A0(Vec4 *, Vec4 *, Vec4 *);
 void func_001E0820(Vec4 *, f32);
 f32 VuVecDot(Vec4 *, Vec4 *);
-f32 func_00214870(f32);
+f32 InvSqrt(f32);
 
 /* Says whether a sphere at pos touches a cylinder-shaped area. */
 s32 func_001E1940(Vec4 *pos, Area *a, f32 r) {
@@ -66,7 +66,7 @@ s32 func_001E1940(Vec4 *pos, Area *a, f32 r) {
     d.w = 0.0f;
     len2 = VuVecDot(&d, &d);
     height = sqrtf(len2);
-    len2 = func_00214870(len2);
+    len2 = InvSqrt(len2);
     axis.w = 0.0f;
     t = VuVecDot(&d, &axis) * len2;
     if (height < t) {

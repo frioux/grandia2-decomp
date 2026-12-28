@@ -12,13 +12,13 @@ extern s32 D_002E7150;
 extern char D_003FDC70[];
 extern char D_003FDC98[];
 extern void scePrintf(char *, ...);
-extern E *func_00267F40(void);
+extern E *__th_drawentry_modifier(void);
 
-E *func_00267FF0(void) {
+E *__th_drawentry_trans(void) {
     E *e;
 
     if ((D_002E7150 & 0x300000) == 0x100000) {
-        e = func_00267F40();
+        e = __th_drawentry_modifier();
         e->type |= 0x80;
         return e;
     }
@@ -64,7 +64,7 @@ extern u32 D_002E6BD8;
 extern s16 njConstantAttrAnd, njConstantAttrOr;
 extern s32 D_002E7650;
 extern s32 D_008459C8;
-extern P *func_00267E90(void);
+extern P *__th_drawentry_opaque(void);
 extern void func_00267CE0(P *, s32);
 
 void func_002680D8(void) {
@@ -83,10 +83,10 @@ void func_002680D8(void) {
         }
         if (attr & 8) {
             n->flags |= 4;
-            p = (P *)func_00267FF0();
+            p = (P *)__th_drawentry_trans();
         } else {
             n->flags &= ~4;
-            p = func_00267E90();
+            p = __th_drawentry_opaque();
         }
         if (attr & 0x10) {
             n->flags |= 8;

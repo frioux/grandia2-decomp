@@ -5,8 +5,8 @@
 extern f32 D_0023A308;
 extern s32 D_2497A0;
 extern f32 D_2497B0;
-extern void func_00214410();
-extern void func_002148A8();
+extern void MtxLoad();
+extern void MtxTransformFull();
 extern void func_002327A8();
 
 void func_00228A68(u8 *arg0) {
@@ -54,14 +54,14 @@ void func_00228A68(u8 *arg0) {
         temp_s0 = (*(s32 *)((u8 *)(arg0) + 0x6C));
         sp0 = (*(void **)((u8 *)(arg0) + 0xBC));
         if (temp_s0 != 0) {
-            func_00214410(&D_0023A308);
+            MtxLoad(&D_0023A308);
             (*(s32 (**)())njMultiMatrixSlot)(0, temp_s0 + 0xC);
             (*(f32 *)((u8 *)(&D_2497A0) + -0x6860)) = (f32) (*(f32 *)((u8 *)(arg0) + 0x2C));
             temp_a0 = &D_2497A0 + 4;
             (*(f32 *)((u8 *)(&D_2497A0) + 4)) = (f32) (*(f32 *)((u8 *)(arg0) + 0x30));
             (*(f32 *)((u8 *)((temp_a0 + 4)) + 4)) = 1.0f;
             (*(f32 *)((u8 *)(temp_a0) + 4)) = (f32) (*(f32 *)((u8 *)(arg0) + 0x34));
-            func_002148A8((s32) &D_2497A0, (s32) &D_2497A0);
+            MtxTransformFull((s32) &D_2497A0, (s32) &D_2497A0);
         } else {
             (*(f32 *)((u8 *)(&D_2497A0) + -0x6860)) = (f32) (*(f32 *)((u8 *)(arg0) + 0x2C));
             (*(f32 *)((u8 *)(&D_2497A0) + 4)) = (f32) (*(f32 *)((u8 *)(arg0) + 0x30));
@@ -146,7 +146,7 @@ loop_28:
                             (*(f32 *)((u8 *)(&D_2497A0) + -0x6860)) = (f32) ((*(f32 *)((u8 *)(&D_2497A0) + -0x6860)) + temp_f21);
                             (*(f32 *)((u8 *)(&D_2497A0) + 8)) = (f32) ((*(f32 *)((u8 *)(&D_2497A0) + 8)) + temp_f20_2);
                             if ((*(s32 *)((u8 *)(arg0) + 0x6C)) != 0) {
-                                func_002148A8((s32) &D_2497A0, (s32) &D_2497A0);
+                                MtxTransformFull((s32) &D_2497A0, (s32) &D_2497A0);
                             }
                             temp_a0_5 = &D_2497A0 + 4;
                             (*(f32 *)((u8 *)(temp_s0_2) + 4)) = (f32) *(f32 *)0x2497A0;
@@ -164,7 +164,7 @@ loop_28:
                             if ((*(s32 *)((u8 *)(arg0) + 0x6C)) != 0) {
                                 func_002327A8(&D_2497B0, temp_s3_2, temp_s1_2);
                                 (*(s32 *)((u8 *)(&D_2497B0) + 0xC)) = 0;
-                                func_002148A8((s32) &D_2497B0, (s32) &D_2497B0);
+                                MtxTransformFull((s32) &D_2497B0, (s32) &D_2497B0);
                                 temp_f2 = -temp_f21_3;
                                 (*(f32 *)((u8 *)(temp_s0_2) + 0x10)) = (f32) (*(f32 *)0x2497B0 * temp_f2);
                                 (*(f32 *)((u8 *)(temp_s0_2) + 0x14)) = (f32) ((*(f32 *)((u8 *)(&D_2497B0) + 4)) * temp_f2);

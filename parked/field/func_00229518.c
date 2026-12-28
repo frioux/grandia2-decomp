@@ -7,7 +7,7 @@ extern s32 D_00239E28;
 extern void *D_0023A3D4;
 extern void *D_0023B2C0;
 extern f32 D_00239E14;
-extern void func_002148A8();
+extern void MtxTransformFull();
 extern s32 func_002220D8();
 
 void func_00229518(void) {
@@ -165,7 +165,7 @@ void func_00229518(void) {
                                 sp4 = temp_f7;
                                 sp8 = temp_f8;
                                 spC = 1.0f;
-                                func_002148A8((s32) sp, (s32) sp);
+                                MtxTransformFull((s32) sp, (s32) sp);
                                 temp_f5 = 1.0f / temp_f8;
                                 temp_f0 = (temp_f5 * temp_f23) * temp_f26;
                                 temp_f20_2 = (temp_f20 * var_f0) * temp_f0;

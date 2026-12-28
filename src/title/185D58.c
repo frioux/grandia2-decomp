@@ -3,6 +3,6 @@
 
 extern s32 D_0018EE88;
 
-void func_00185D58(void) {
+void MtxTransScale(void) {
     scePrintf(&D_0018EE88);
 }

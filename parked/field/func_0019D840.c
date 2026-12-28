@@ -18,7 +18,7 @@ extern f32 D_0023722C;
 s32 func_0019C318(void);
 s32 func_0019C5A0(s32 type);
 void func_00207828(s32 code, char *note);
-void func_002148A8(f32 *out, f32 *in);
+void MtxTransformFull(f32 *out, f32 *in);
 
 /* Prepares `sound` on slot `handle`. */
 s32 func_0019D840(s32 handle, s32 sound) {

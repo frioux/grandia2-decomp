@@ -16,7 +16,7 @@ typedef struct {
 } S232BD8;
 
 extern u8 *D_0023A3D4;
-extern void func_002147A0(s32, f32 *, f32 *);
+extern void MtxSinCos(s32, f32 *, f32 *);
 
 void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     S232BD8 prim;
@@ -36,7 +36,7 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     prim.colors = colors;
     prim.unk8 = 0;
     for (i = 0; i < 9; i++) {
-        func_002147A0(i * 0x2000, &s, &c);
+        MtxSinCos(i * 0x2000, &s, &c);
         ring[i].x = center->x + c * radius;
         ring[i].y = center->y;
         ring[i].z = center->z + s * radius;

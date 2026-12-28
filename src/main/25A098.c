@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_00272F40(s32, u32);
+extern s32 thTex_Load_TEXNAME(s32, u32);
 extern void *njCurrentTexList;
 
 s32 func_0025A098(void) {
@@ -18,7 +18,7 @@ s32 func_0025A0A0(u32 arg0) {
         if (arg0 >= ((u32) (*((u32 *) (((u8 *) njCurrentTexList) + 4))))) {
             return -1;
         }
-        var_v0 = func_00272F40((*((s32 *) (((u8 *) njCurrentTexList) + 0))) + (arg0 * 0xC), arg0);
+        var_v0 = thTex_Load_TEXNAME((*((s32 *) (((u8 *) njCurrentTexList) + 0))) + (arg0 * 0xC), arg0);
         return var_v0;
     }
     return var_v0;

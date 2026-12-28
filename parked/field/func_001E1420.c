@@ -28,9 +28,9 @@ typedef struct Area {
 } Area;
 extern Vec4 D_00238F08[];
 
-void func_00214658(Vec4 *);
-void func_00214698(s32 *);
-void func_002148A8(Vec4 *, Vec4 *);
+void MtxTranslateVec(Vec4 *);
+void MtxRotateVec(s32 *);
+void MtxTransformFull(Vec4 *, Vec4 *);
 
 s32 func_001E1420(f32 *pos, f32 r, Area *a) {
     Vec4 n;
@@ -103,10 +103,10 @@ s32 func_001E1420(f32 *pos, f32 r, Area *a) {
             at.z = z;
             at.w = 1.0f;
             njUnitMatrix(0);
-            func_00214658(&at);
-            func_00214698(a->rot);
-            func_002148A8(&n, &n);
-            func_002148A8(&c, &c);
+            MtxTranslateVec(&at);
+            MtxRotateVec(a->rot);
+            MtxTransformFull(&n, &n);
+            MtxTransformFull(&c, &c);
             cx = c.x;
             do {
                 cy = c.y;

@@ -33,7 +33,7 @@ extern s32 func_00268280(Object *);
 extern s32 func_00262E48(void *, s32, s32);
 extern void func_00262A18(void *, s32);
 extern void func_002680D8(void);
-extern Entry *func_00267FF0(void);
+extern Entry *__th_drawentry_trans(void);
 extern void func_00267CE0(Entry *, s32);
 
 /* draw one chunk model: its opaque list, then its polygons */
@@ -85,7 +85,7 @@ s32 func_00268310(Object *object, s32 clip, u32 flags) {
     D_00BB8AFC->count++;
     func_002680D8();
     if (D_00BB8AFC->flags & 0x10) {
-        Entry *entry = func_00267FF0();
+        Entry *entry = __th_drawentry_trans();
 
         func_00267CE0(entry, 1);
         entry->data = D_00B891B8;

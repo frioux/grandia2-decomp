@@ -31,10 +31,10 @@ typedef struct  {
 typedef f32 Vec1D1B78[4];
 extern Vec1D1B78 *D_0023A3D4;
 extern Vec1D1B78 D_00238B90[8];
-extern void func_00214660(f32 x, f32 y, f32 z);
-extern void func_00214698(u8 *rot);
-extern void func_002146B8(u8 *angle);
-extern void func_002148A8(f32 *v, f32 *out);
+extern void MtxTranslate(f32 x, f32 y, f32 z);
+extern void MtxRotateVec(u8 *rot);
+extern void MtxScaleV(u8 *angle);
+extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D1B78 *D_00246D84;
 extern s32 func_001E0B60(void);
 extern Thing1D1B78 *func_001E1B18(s32 index);
@@ -75,11 +75,11 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     }
     p = at;
     x += *p++;
-    func_00214660(x, y + p[0], z + p[1]);
+    MtxTranslate(x, y + p[0], z + p[1]);
     if (turned) {
-        func_00214698(box->rot);
+        MtxRotateVec(box->rot);
     }
-    func_002146B8(box->angle);
+    MtxScaleV(box->angle);
     sx = box->size[0] * 0.5f - 20.0f;
     sy = box->size[1] * 0.5f - 20.0f;
     sz = box->size[2] * 0.5f - 20.0f;
@@ -99,7 +99,7 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
             } while (0);
             v[2] += box->offset[2];
         }
-        func_002148A8(v, out);
+        MtxTransformFull(v, out);
         out += 4;
     }
     n = func_001E0B60();

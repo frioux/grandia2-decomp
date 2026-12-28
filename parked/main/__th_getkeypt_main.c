@@ -33,7 +33,7 @@ extern char D_003FD7B8[], D_003FD7F8[], D_003FD828[];
     }                                                                \
     return 0;
 
-s32 func_00263908(Motion *m, s32 type, f32 t, void **prev, void **next) {
+s32 __th_getkeypt_main(Motion *m, s32 type, f32 t, void **prev, void **next) {
     s32 count = 0;
     void *keys = 0;
     s32 node = D_002E71A4;

@@ -36,9 +36,9 @@ typedef struct Area {
 void func_001E0850(Vec4 *, f32 *);
 void func_001E07E0(Vec4 *, Vec4 *, f32 *);
 void func_001E0760(Vec4 *, Vec4 *, Vec4 *);
-void func_00214658(Vec4 *);
-void func_00214698(s32 *);
-void func_002146B8(f32 *);
+void MtxTranslateVec(Vec4 *);
+void MtxRotateVec(s32 *);
+void MtxScaleV(f32 *);
 void func_00232880(void *, void *, u32);
 void func_00232BD8(Vec4 *, Vec4 *, u32);
 void func_00232C68(void *, u32, f32);
@@ -71,10 +71,10 @@ s32 func_001E1C48(Area *o) {
         if (o->flags & 4) {
             (*(void (**)(void))njPushMatrixExSlot)();
             func_001E0850(&offset, o->offset);
-            func_00214658(&pos);
-            func_00214698(o->turn);
+            MtxTranslateVec(&pos);
+            MtxRotateVec(o->turn);
             if (o->flags & 8) {
-                func_002146B8(o->scale);
+                MtxScaleV(o->scale);
             }
             func_00232880(o->offset, o->size, color);
             njPopMatrixEx();
@@ -121,10 +121,10 @@ s32 func_001E1C48(Area *o) {
         if (o->flags & 4) {
             (*(void (**)(void))njPushMatrixExSlot)();
             func_001E0850(&offset, o->offset);
-            func_00214658(&pos);
-            func_00214698(o->turn);
+            MtxTranslateVec(&pos);
+            MtxRotateVec(o->turn);
             if (o->flags & 8) {
-                func_002146B8(o->scale);
+                MtxScaleV(o->scale);
             }
             func_00232C68(o->offset, color, o->radius);
             njPopMatrixEx();

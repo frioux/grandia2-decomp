@@ -27,7 +27,7 @@ extern void njPrint(s32, const char *, ...);
 extern void func_0025DA68(void);
 
 /* Send the debug text overlay, with the frame's timing figures. */
-void func_0025F7E8(void) {
+void videoPktPost(void) {
     s32 size = func_002903A8(D_0040FF70, 0);
     f32 cpu;
     f32 gpu;

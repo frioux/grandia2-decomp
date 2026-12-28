@@ -1,7 +1,7 @@
 #include "common.h"
 
 f32 VuVecDot(f32 *a, f32 *b); /* dot product */
-f32 func_00214870(f32 x);  /* 1 / sqrt */
+f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 

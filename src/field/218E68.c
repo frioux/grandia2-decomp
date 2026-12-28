@@ -26,7 +26,7 @@ extern f32 D_0023AF38;
 extern f32 D_0023AF40;
 extern f32 D_0023AF44;
 extern f32 D_0023AF48;
-extern void func_002148A8(S218E68Vec *, S218E68Vec *);
+extern void MtxTransformFull(S218E68Vec *, S218E68Vec *);
 
 void func_00218E68(void) {
     S218E68Vec v;
@@ -41,7 +41,7 @@ void func_00218E68(void) {
     v.y = src->position[1];
     v.z = src->position[2];
     v.w = 0.0f;
-    func_002148A8(&v, &v);
+    MtxTransformFull(&v, &v);
     y = v.y;
     z = v.z;
     njCnkSetEasyLight(v.x, y, z);

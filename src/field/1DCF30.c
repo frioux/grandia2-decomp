@@ -35,14 +35,14 @@ typedef struct Box {
 extern Vec4 D_00238DF8[];
 extern Vec4 D_00246E78[];
 
-void func_00214448(f32 *);
-void func_002144A8(s32, s32, s32);
-void func_00214630(f32, f32, f32);
-void func_002148A8(Vec4 *, Vec4 *);
+void MtxSetTranslationVec(f32 *);
+void MtxRotateXYZ(s32, s32, s32);
+void MtxTransScale(f32, f32, f32);
+void MtxTransformFull(Vec4 *, Vec4 *);
 void func_001DCDF8(Box *, s32, s32, s32);
 
 static inline void Scale(f32 *size, f32 x, f32 y, f32 z) {
-    func_00214630(size[0] * x, size[1] * y, size[2] * z);
+    MtxTransScale(size[0] * x, size[1] * y, size[2] * z);
 }
 
 /* Adds the twelve triangles of a box's sides. */
@@ -68,28 +68,28 @@ void func_001DCF30(Box *o) {
     pos.y = y;
     pos.z = z;
     njUnitMatrix(0);
-    func_00214448(&pos.x);
+    MtxSetTranslationVec(&pos.x);
     if (flags & 4) {
-        func_002144A8(o->rx, o->ry, o->rz);
-        func_00214448(o->offset);
+        MtxRotateXYZ(o->rx, o->ry, o->rz);
+        MtxSetTranslationVec(o->offset);
     }
     {
         f32 sx = o->scale[0];
         f32 sy = o->scale[1];
         f32 sz = o->scale[2];
 
-        func_00214630(o->size[0] * sx, o->size[1] * sy, o->size[2] * sz);
+        MtxTransScale(o->size[0] * sx, o->size[1] * sy, o->size[2] * sz);
     }
     src = D_00238DF8;
     dst = D_00246E78;
-    func_002148A8(src, dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(src + 1, dst + 1);
+    MtxTransformFull(src, dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(src + 1, dst + 1);
     func_001DCDF8(o, 0, 1, 2);
     func_001DCDF8(o, 3, 2, 1);
     func_001DCDF8(o, 4, 5, 0);

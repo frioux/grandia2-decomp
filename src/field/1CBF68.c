@@ -51,8 +51,8 @@ extern s32 func_002075C0(s32 arg0, s32 arg1, s32 arg2);
 extern void func_00217190(Model1CBF68 *model);
 extern void func_0021BA88(Model1CBF68 *model, s32 arg1, f32 arg2);
 extern Chr1CBF68 *func_0020D248(s32 id);
-extern s32 func_00214410(void *matrix);
-extern void func_002148A8(f32 *v, f32 *out);
+extern s32 MtxLoad(void *matrix);
+extern void MtxTransformFull(f32 *v, f32 *out);
 extern void func_001CA488(u8 *pos, f32 *v);
 extern void func_00216848(Model1CBF68 *model, s32 arg1, s32 frame, s32 *out, f32 time);
 extern void func_002093F8(u8 *arg0);
@@ -128,7 +128,7 @@ void func_001CBF68(Args1CBF68 *args) {
         m->bits &= 0xFF7F;
         if (func_002075C0(0x19, 1, 1) != 0) {
             ((void (*)(void)) (*((s32 *) 0x10087C)))();
-            func_00214410(D_0023A308);
+            MtxLoad(D_0023A308);
             ((void (*)(s32, void *)) (*((s32 *) 0x1007E8)))(0, share->matrix);
             v = D_00246D50;
             *(v++) = -36.601f;
@@ -136,7 +136,7 @@ void func_001CBF68(Args1CBF68 *args) {
             *v = -9.122f;
             v -= 2;
             v[3] = 1.0f;
-            func_002148A8(v, v);
+            MtxTransformFull(v, v);
             if (!(o->flags & 0x40)) {
                 m->frame = 1;
             }
@@ -162,7 +162,7 @@ void func_001CBF68(Args1CBF68 *args) {
         }
         if (func_002075C0(0x19, 2, 1) != 0) {
             ((void (*)(void)) (*((s32 *) 0x10087C)))();
-            func_00214410(share->matrix);
+            MtxLoad(share->matrix);
             if (!(o->flags & 0x40)) {
                 o->model->frame = 5;
             }

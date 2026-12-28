@@ -54,7 +54,7 @@ extern s32 D_00245964;
 extern DebugLight *gDebugLight;
 
 f32 VuVecDot(LightVector *a, LightVector *b);
-f32 func_00214870(f32 value);
+f32 InvSqrt(f32 value);
 void func_00218330(f32 r, f32 g, f32 b);
 void func_00218348(f32 *r, f32 *g, f32 *b);
 void func_00218380(f32 r, f32 g, f32 b);
@@ -94,7 +94,7 @@ void DebugLightPage(void) {
             v[1].y = 0.0f;
             v[1].z = z;
             v[1].w = 0.0f;
-            scale = func_00214870(VuVecDot(&v[1], &v[1]));
+            scale = InvSqrt(VuVecDot(&v[1], &v[1]));
             if (z < 0.0f) {
                 D_00245964 = RADIANS_TO_ANGLE(asinf(x * scale));
             } else if (mx < 0.0f) {
@@ -165,7 +165,7 @@ void DebugLightPage(void) {
                     v[1].y = 0.0f;
                     v[1].z = z;
                     v[1].w = 0.0f;
-                    scale = func_00214870(VuVecDot(&v[1], &v[1]));
+                    scale = InvSqrt(VuVecDot(&v[1], &v[1]));
                     if (z < 0.0f) {
                         D_00245964 = RADIANS_TO_ANGLE(asinf(x * scale));
                     } else if (mx < 0.0f) {

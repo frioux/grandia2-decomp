@@ -14,9 +14,9 @@ typedef struct S21EC18 {
     struct S21EC18 *child;
     struct S21EC18 *next;
 } S21EC18;
-extern void func_00214658(u8 *);
-extern void func_00214698(u8 *);
-extern void func_002146B8(u8 *);
+extern void MtxTranslateVec(u8 *);
+extern void MtxRotateVec(u8 *);
+extern void MtxScaleV(u8 *);
 
 inline s32 inline_fn(S21EC18 *arg0, S21EC18 *arg1, void *arg2) {
     return func_0021EC18(arg0->child, arg1, arg2);
@@ -34,14 +34,14 @@ s32 func_0021EC18(S21EC18 *node, S21EC18 *target, void *arg) {
         }
         (*((void (**)(void)) njPushMatrixExSlot))();
         if (!(state & 1)) {
-            func_00214658(node->unkC);
+            MtxTranslateVec(node->unkC);
         }
         if (!(state & 2)) {
-            func_00214698(node->unk18);
+            MtxRotateVec(node->unk18);
   do { } while (0);
         }
         if (!(state & 4)) {
-            func_002146B8(node->unk24);
+            MtxScaleV(node->unk24);
         }
         if (node == target) {
             (*((void (**)(void *)) njGetMatrixSlot))(arg);

@@ -15,9 +15,9 @@ extern s32 func_00266E48();
 void *__th_get_poly3dpool_buffer(s32, void *, s32, u8 *); /* extern */
 M2C_UNK njCalcPoint(M2C_UNK, void *, void *, void *); /* extern */
 M2C_UNK func_00266E48(); /* extern */
-void *func_00267E90();                              /* extern */
-void *func_00267FF0();                              /* extern */
-void *func_0026A138(M2C_UNK);                       /* extern */
+void *__th_drawentry_opaque();                              /* extern */
+void *__th_drawentry_trans();                              /* extern */
+void *entry_strip_header(M2C_UNK);                       /* extern */
 M2C_UNK scePrintf(M2C_UNK *, void *, void *, s32);  /* extern */
 extern void *njCurrentMatrix;
 extern s32 D_002E6BD8;
@@ -93,7 +93,7 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     sp8 = M2C_ERROR(0);
     sp10 = arg2;
     sp18 = 0;
-    sp14 = func_0026A138(0);
+    sp14 = entry_strip_header(0);
     temp_t1 = sp4 & 7;
     temp_t0 = M2C_FIELD(sp14, s32 *, 0x18);
     var_s3 = temp_t1 | 8;
@@ -345,9 +345,9 @@ block_58:
         scePrintf(STR_003FDB30, temp_a1_2, var_s1, (s32) temp_a3);
     }
     if (sp0 != 0) {
-        var_v0_2 = func_00267FF0();
+        var_v0_2 = __th_drawentry_trans();
     } else {
-        var_v0_2 = func_00267E90();
+        var_v0_2 = __th_drawentry_opaque();
     }
     temp_a1_3 = M2C_FIELD(var_v0_2, s32 *, 0);
     M2C_FIELD(var_v0_2, s32 *, 0) = (s32) (temp_a1_3 | 8);

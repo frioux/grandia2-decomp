@@ -53,10 +53,10 @@ extern s32 D_00239EC4;
 extern s32 (*D_0023AF28[2])(f32 *, f32);
 extern void func_002170A0(void);
 extern void func_002148B0();
-extern void func_00214410();
-extern void func_00214658();
-extern void func_00214698();
-extern void func_002146B8();
+extern void MtxLoad();
+extern void MtxTranslateVec();
+extern void MtxRotateVec();
+extern void MtxScaleV();
 extern S216FB0 *func_00217028(S217190 *, s32);
 extern void func_002174F0(void *);
 extern void func_002178F0();
@@ -91,17 +91,17 @@ void func_00217190(S217190 *obj) {
             (*((void (**)(void *)) njSetTextureSlot))(obj->extra);
         }
         if (flags & 0x80) {
-            func_00214410(obj->child);
+            MtxLoad(obj->child);
         }
         if (!(mask & 1)) {
-            func_00214658(obj->unk8);
+            MtxTranslateVec(obj->unk8);
         }
         if (!(mask & 2)) {
-            func_00214698(obj->unk14);
+            MtxRotateVec(obj->unk14);
         }
         if (!(mask & 4)) {
             D_0023AF10 = 1;
-            func_002146B8(obj->unk20);
+            MtxScaleV(obj->unk20);
         }
         found = 0;
         if (flags & 0x400) {

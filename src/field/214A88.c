@@ -22,7 +22,7 @@ s32 func_00214B68(void) {
     return func_00214F70();
 }
 
-extern void func_002148A8(f32 *, f32 *);
+extern void MtxTransformFull(f32 *, f32 *);
 extern f32 VuVecDot(f32 *, f32 *);
 extern f32 D_00249400;
 extern f32 D_00249404;
@@ -46,8 +46,8 @@ s32 func_00214B88(f32 *pos, f32 half) {
     corner[1] = 0.57735f;
     corner[2] = 0.57735f;
     corner[3] = 0.0f;
-    func_002148A8(v, v);
-    func_002148A8(corner, corner);
+    MtxTransformFull(v, v);
+    MtxTransformFull(corner, corner);
     z = v[2];
     ax = __builtin_fabsf(v[0]);
     ay = __builtin_fabsf(v[1]);
@@ -85,8 +85,8 @@ s32 func_00214D08(f32 *pos, f32 half) {
     corner[1] = 0.57735f;
     corner[2] = 0.57735f;
     corner[3] = 0.0f;
-    func_002148A8(v, v);
-    func_002148A8(corner, corner);
+    MtxTransformFull(v, v);
+    MtxTransformFull(corner, corner);
     z = v[2];
     ax = __builtin_fabsf(v[0]);
     ay = __builtin_fabsf(v[1]);

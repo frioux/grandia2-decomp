@@ -17,7 +17,7 @@ extern void memFree(void *);
 extern void func_00258FD0(void);
 extern void njSetTexture(u8 *);
 
-void func_00250A58(void) {
+void initAlert(void) {
     f32 y;
 
     printf(D_003FA940);

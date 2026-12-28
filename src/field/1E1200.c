@@ -31,9 +31,9 @@ typedef struct Area {
 
 #define SQRT(x) sqrtf(x)
 
-void func_00214658(Vec4 *);
-void func_00214698(s32 *);
-void func_002148A8(Vec4 *, Vec4 *);
+void MtxTranslateVec(Vec4 *);
+void MtxRotateVec(s32 *);
+void MtxTransformFull(Vec4 *, Vec4 *);
 s32 func_001E1420(f32 *, f32, Area *);
 s32 func_001E16B8(f32 *, f32, Area *);
 s32 func_001E1940(f32 *, f32, Area *);
@@ -65,9 +65,9 @@ s32 func_001E1200(f32 *pos, Area *a, f32 r) {
         ofs.w = 1.0f;
         njPushMatrixEx();
         njUnitMatrix(0);
-        func_00214658(&at);
-        func_00214698((s32 *)p);
-        func_002148A8(&ofs, &ofs);
+        MtxTranslateVec(&at);
+        MtxRotateVec((s32 *)p);
+        MtxTransformFull(&ofs, &ofs);
         njPopMatrixEx();
         x = ofs.x;
         y = ofs.y;

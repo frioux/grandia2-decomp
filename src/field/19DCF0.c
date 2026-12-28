@@ -9,7 +9,7 @@ extern f32 D_0023722C;
 
 s32 func_0019C5A0(s32 type);
 void func_00207828(s32 code, char *note);
-void func_002148A8(f32 *out, f32 *in);
+void MtxTransformFull(f32 *out, f32 *in);
 
 #define sdPlayAtRequest ((s32 (*)(void *))*(s32 *)sdPlayAt_3Slot)
 
@@ -49,7 +49,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
         v.y = y;
         v.z = z;
     }
-    func_002148A8((f32 *)&v, (f32 *)&v);
+    MtxTransformFull((f32 *)&v, (f32 *)&v);
     request.x = v.x;
     request.y = -v.y;
     request.z = v.z - base * (1.0f - D_0023722C);

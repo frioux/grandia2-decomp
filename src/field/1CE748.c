@@ -43,7 +43,7 @@ extern f32 func_001CA870(f32 *a, f32 *b);
 extern s32 FldDirXZToAngle(f32 x, f32 z);
 extern void func_001CED90(Obj1CE748 *o, Cmd1CE748 *c);
 extern f32 VuVecDot(f32 *a, f32 *b);
-extern f32 func_00214870(f32 x);
+extern f32 InvSqrt(f32 x);
 
 /* one frame of a figure's move command: hop or walk to a point, then settle there */
 void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
@@ -76,7 +76,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                             c->state = 3;
                         }
                         inv = near / speed;
-                        s = func_00214870(len) * speed;
+                        s = InvSqrt(len) * speed;
                         if (1.0f <= inv) {
                             fldMoveJumpVelX = d[0] * s;
                             fldMoveJumpVelY = (inv * 8.166667f) + ((to[1] - o->model->pos[1]) / inv);
@@ -129,7 +129,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                     func_001CA6B8(d, c->pos, o->model->pos);
                     d[3] = 0.0f;
                     far = VuVecDot(d, d);
-                    inv = func_00214870(far);
+                    inv = InvSqrt(far);
                     dist = sqrtf(far);
                     if (speed < dist) {
                         s = inv * speed;

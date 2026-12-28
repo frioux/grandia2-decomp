@@ -7,7 +7,7 @@
 /* Transforms a point by the current matrix into its translation row (VU0). */
 
 
-void func_002144A8(s32 x, s32 y, s32 z) {
+void MtxRotateXYZ(s32 x, s32 y, s32 z) {
     f32 m[16];
     f32 unused[16];
     f32 c1 = njSin(x);

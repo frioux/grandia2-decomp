@@ -15,7 +15,7 @@ extern char D_003FE670[];
 extern char D_003FE6A8[];
 extern void scePrintf();
 
-void func_00273BB8(Reg *reg) {
+void th_alphablend(Reg *reg) {
     s32 a = 0;
     u32 b = 1;
     s32 c = 0;

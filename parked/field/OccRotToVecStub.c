@@ -9,7 +9,7 @@ typedef struct Vec4 {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 f32 VuVecDot(Vec4 *, Vec4 *);
-f32 func_00214870(f32);
+f32 InvSqrt(f32);
 
 void OccRotToVecStub(f32 *dir, f32 *angles) {
     Vec4 flat;
@@ -26,7 +26,7 @@ void OccRotToVecStub(f32 *dir, f32 *angles) {
     flat.z = dir[2];
     flat.y = 0.0f;
     flat.w = 0.0f;
-    k = func_00214870(VuVecDot(&flat, &flat));
+    k = InvSqrt(VuVecDot(&flat, &flat));
     if (dir[2] < 0.0f) {
         angles[1] = (((double) ((s32) ((((double) asinf((-dir[0]) * k)) * 65536.0) / 6.283184))) * 360.0) * (1.0 / 65536.0);
     } else

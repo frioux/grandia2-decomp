@@ -11,7 +11,7 @@ extern f32 D_0023B2A0;
 extern s8 D_0023B2B4;
 extern s64 D_002452B8;
 extern s32 D_0023B290;
-extern void func_002147A0();
+extern void MtxSinCos();
 extern s32 func_002220D8();
 
 void func_00225E80(void) {
@@ -180,7 +180,7 @@ void func_00225E80(void) {
             var_s3_4 -= 1;
             temp_f21_3 = (*(f32 *)((u8 *)(var_s0) + 4));
             temp_f20_2 = (*(f32 *)((u8 *)(var_s0) + 0)) * sp14;
-            func_002147A0((s32) sp10, sp18, &sp8);
+            MtxSinCos((s32) sp10, sp18, &sp8);
             temp_f21_4 = temp_f21_3 * sp14;
             *var_s1 = (temp_f20_2 * sp8) + (temp_f21_4 * -sp4) + spC;
             (*(f32 *)((u8 *)(var_s0) + 4)) = (f32) ((temp_f20_2 * sp4) + (temp_f21_4 * sp8) + temp_f31);

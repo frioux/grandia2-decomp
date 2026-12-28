@@ -33,9 +33,9 @@ extern f32 D_0023AF60;
 extern f32 D_0023AF64;
 extern void func_00217490(S2174F0Node *);
 extern void func_002148B0(u8 *);
-extern void func_00214658(u8 *);
-extern void func_00214698(u8 *);
-extern void func_002146B8(u8 *);
+extern void MtxTranslateVec(u8 *);
+extern void MtxRotateVec(u8 *);
+extern void MtxScaleV(u8 *);
 extern void func_0021AE98(s16 *, f32, f32);
 extern void func_0021A5E8(S2174F0Model *);
 
@@ -55,10 +55,10 @@ void func_002174F0(S2174F0Node *node) {
         skip = node->skip;
         D_0023AF1C = node->command;
         if (!(skip & 1)) {
-            func_00214658(((u8 *) node) + 0xC);
+            MtxTranslateVec(((u8 *) node) + 0xC);
         }
         if (!(skip & 2)) {
-            func_00214698(((u8 *) node) + 0x18);
+            MtxRotateVec(((u8 *) node) + 0x18);
         }
         do {
         }
@@ -66,7 +66,7 @@ void func_002174F0(S2174F0Node *node) {
         if (!(skip & 4)) {
             D_0023AF10++;
             pushed = 1;
-            func_002146B8(((u8 *) node) + 0x24);
+            MtxScaleV(((u8 *) node) + 0x24);
         }
         model = node->model;
         D_0023AF60 = node->u;

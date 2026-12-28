@@ -25,7 +25,7 @@ typedef struct Task {
     Pulse pulse;
 } Task;
 
-f32 func_00214870(f32);
+f32 InvSqrt(f32);
 Light *func_00212DB8(void);
 
 #define SINE(x) (*sine)(x)
@@ -52,7 +52,7 @@ void func_001F70A0(Task *o) {
         z = o->pulse.v[2] - l->pos[2];
         len2 = x * x + y * y + z * z;
         speed = p->speed;
-        inv = func_00214870(len2);
+        inv = InvSqrt(len2);
         if (speed < sqrtf(len2)) {
             k = inv * speed;
             l->pos[0] += x * k;

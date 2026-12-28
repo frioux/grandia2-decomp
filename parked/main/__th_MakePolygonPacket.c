@@ -17,7 +17,7 @@ s32 func_0025FF88(s32, M2C_UNK *);                  /* extern */
 M2C_UNK func_002610E8(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_00264210(s32, s32, s32, s32);          /* extern */
 s32 func_00265C50();   /* extern */
-M2C_UNK func_00273BB8(void *, void *, s32, void *); /* extern */
+M2C_UNK th_alphablend(void *, void *, s32, void *); /* extern */
 s32 func_00273E40(void *, M2C_UNK *, void *, s32);  /* extern */
 M2C_UNK scePrintf(M2C_UNK *, s32, M2C_UNK);         /* extern */
 extern M2C_UNK D_002E6B08;
@@ -136,7 +136,7 @@ block_20:
         M2C_FIELD(temp_a3_2, s64 *, 0) = 1;
         M2C_FIELD(temp_a3_2, s64 *, 8) = 0x1A;
         sp0 = temp_a2;
-        func_00273BB8((temp_a2 * 0x10) + &D_820F80, temp_a1, temp_a2, temp_a3_2);
+        th_alphablend((temp_a2 * 0x10) + &D_820F80, temp_a1, temp_a2, temp_a3_2);
         var_a0 = sp0;
         temp_v0 = var_a0 + 1;
         if (temp_s3 != 0) {

@@ -98,7 +98,7 @@ void SndSetVolume(s32 handle, s32 volume, s32 time);
 s32 func_0019E450(void);
 void func_0019CCE0(Emitter *emitter, Vector *position);
 void func_0019CE88(Emitter *emitter, Vector *position);
-void func_002148A8();
+void MtxTransformFull();
 
 void func_0019D180(void) {
     OpenRequest open;
@@ -218,7 +218,7 @@ void func_0019D180(void) {
                 position.z += emitter->jitter[2];
             }
             position.w = 1.0f;
-            func_002148A8(&position, &view, request);
+            MtxTransformFull(&position, &view, request);
             view.w = 0.0f;
             request.handle = emitter->handle;
             x = view.x;

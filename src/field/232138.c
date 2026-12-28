@@ -24,7 +24,7 @@ typedef struct {
 } S2321D8;
 
 extern f32 VuVecDot(f32 *, f32 *);
-extern f32 func_00214870(f32);
+extern f32 InvSqrt(f32);
 
 void func_002321D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     f32 v[4];
@@ -42,7 +42,7 @@ void func_002321D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     v[1] = 0.0f;
     v[2] = z;
     v[3] = 0.0f;
-    length = func_00214870(VuVecDot(v, v));
+    length = InvSqrt(VuVecDot(v, v));
     if (z < 0.0f) {
         *yaw = (asinf(-x * length) * 65536.0) / 6.283184;
     } else if (x < 0.0f) {
@@ -69,7 +69,7 @@ void func_002323D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     v[1] = 0.0f;
     v[2] = z;
     v[3] = 0.0f;
-    length = func_00214870(VuVecDot(v, v));
+    length = InvSqrt(VuVecDot(v, v));
     if (z < 0.0f) {
         *yaw = (asinf(-x * length) * 65536.0) / 6.283184;
     } else if (x < 0.0f) {
@@ -89,7 +89,7 @@ void func_002325D8(f32 x, f32 y, f32 z, s32 *pitch, s32 *yaw) {
         *yaw = 0;
         return;
     }
-    length = func_00214870(x * x + z * z);
+    length = InvSqrt(x * x + z * z);
     if (z < 0.0f) {
         *yaw = (asinf(-x * length) * 65536.0) / 6.283184;
     } else if (x < 0.0f) {

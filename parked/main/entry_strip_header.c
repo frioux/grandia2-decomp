@@ -19,7 +19,7 @@ extern char D_003FDDC8[];
 extern char D_003FDE08[];
 extern void scePrintf(const char *, ...);
 
-Node *func_0026A138(Node *tail) {
+Node *entry_strip_header(Node *tail) {
     Node *node = D_00B72408;
     Node *end = D_00B72408 + 0x708;
     Node *spare;

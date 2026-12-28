@@ -6,7 +6,7 @@ typedef struct  {
     s32 flags;
 } Sprite;
 extern u64 D_00820F80[];
-extern void func_00273BB8(void *);
+extern void th_alphablend(void *);
 extern u64 func_0025FF88(s32);
 extern void func_002610E8();
 
@@ -34,7 +34,7 @@ void func_002640D0(s32 *mode, Sprite *sprite, s32 half) {
     count = 4;
     if (sprite->flags & 4) {
         count = 6;
-        func_00273BB8(packet + 8);
+        th_alphablend(packet + 8);
         blend = 1;
         packet[10] = 0;
         packet[11] = 0x4A;

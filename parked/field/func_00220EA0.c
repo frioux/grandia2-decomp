@@ -23,7 +23,7 @@ typedef struct  {
     s32 texture3;
 } S220418;
 extern S220418Vertex *D_0023A3D4;
-extern void func_002147A0();
+extern void MtxSinCos();
 extern s32 func_002220D8(void);
 
 void func_00220EA0(S220418 *obj) {
@@ -154,7 +154,7 @@ void func_00220EA0(S220418 *obj) {
     for (i = 0; i < 16; i++) {
         px = D_0023A3D4[i].x;
         py = D_0023A3D4[i].y;
-        func_002147A0(turn, sine);
+        MtxSinCos(turn, sine);
         px *= scale;
         py *= scale;
         D_0023A3D4[i].x = ((px * cosine[0]) + (py * (-sine[0]))) + cx;

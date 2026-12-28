@@ -16,7 +16,7 @@ extern char D_003FDD58[];
 extern char D_003FDD78[];
 extern char D_003FDDA0[];
 
-s32 func_00269D98(s32 size) {
+s32 vtxpool_list(s32 size) {
     s32 total;
     B *found;
     B *unused;

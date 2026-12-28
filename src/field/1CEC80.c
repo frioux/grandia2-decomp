@@ -1,11 +1,11 @@
 #include "common.h"
 #include "slots.h"
 
-extern f32 func_00214870(f32 x);
+extern f32 InvSqrt(f32 x);
 
 /* the heading (0x10000 a turn) of a direction on the ground */
 s32 FldDirXZToAngle(f32 x, f32 z) {
-    f32 n = func_00214870(x * x + z * z);
+    f32 n = InvSqrt(x * x + z * z);
 
     z *= n;
     x *= n;

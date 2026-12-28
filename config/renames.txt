@@ -994,3 +994,74 @@ all func_00258A78 njDrawScroll draws the cells of a scroll sheet, between the Ni
 all func_00252A10 mcCheckSync sceMcSync without waiting
 all func_00252A68 mcFormatStart starts formatting a card with sceMcFormat
 all func_00253268 mcReadStart opens a card file and starts reading sectors of it
+field func_00214270 MtxTransform transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+field func_00214400 MtxTransformInPlace MtxTransform of a vector onto itself
+field func_00214410 MtxLoad copies 16 floats into the current matrix
+field func_00214448 MtxSetTranslationVec writes the transformed point into the translation row
+field func_002144A8 MtxRotateXYZ multiplies the current matrix by the rotation of three angles
+field func_00214630 MtxTransScale prints trans_scale
+field func_00214658 MtxTranslateVec calls MtxSetTranslationVec
+field func_00214660 MtxTranslate MtxTranslateVec of x, y, z
+field func_00214698 MtxRotateVec MtxRotateXYZ of three angles in an array
+field func_002146B8 MtxScaleV calls njScaleV
+field func_002146E0 MtxScale prints mtrx_scl
+field func_00214738 MtxPushMatrix prints field/matrix_op_ps2.c [PushMatrix]
+field func_002147A0 MtxSinCos sine and cosine of a 16-bit angle
+field func_00214870 InvSqrt one over the square root
+field func_002148A8 MtxTransformFull MtxTransform with w
+battle func_0015F278 MtxTransform transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+battle func_0015F408 MtxTransformInPlace MtxTransform of a vector onto itself
+battle func_0015F418 MtxLoad copies 16 floats into the current matrix
+battle func_0015F450 MtxSetTranslationVec writes the transformed point into the translation row
+battle func_0015F4B0 MtxRotateXYZ multiplies the current matrix by the rotation of three angles
+battle func_0015F638 MtxTransScale prints trans_scale
+battle func_0015F660 MtxTranslateVec calls MtxSetTranslationVec
+battle func_0015F668 MtxTranslate MtxTranslateVec of x, y, z
+battle func_0015F6A0 MtxRotateVec MtxRotateXYZ of three angles in an array
+battle func_0015F6C0 MtxScaleV calls njScaleV
+battle func_0015F6E8 MtxScale prints mtrx_scl
+battle func_0015F740 MtxPushMatrix prints field/matrix_op_ps2.c [PushMatrix]
+battle func_0015F7A8 MtxSinCos sine and cosine of a 16-bit angle
+battle func_0015F878 InvSqrt one over the square root
+battle func_0015F8B0 MtxTransformFull MtxTransform with w
+title func_00185998 MtxTransform transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+title func_00185B28 MtxTransformInPlace MtxTransform of a vector onto itself
+title func_00185B38 MtxLoad copies 16 floats into the current matrix
+title func_00185B70 MtxSetTranslationVec writes the transformed point into the translation row
+title func_00185BD0 MtxRotateXYZ multiplies the current matrix by the rotation of three angles
+title func_00185D58 MtxTransScale prints trans_scale
+title func_00185D80 MtxTranslateVec calls MtxSetTranslationVec
+title func_00185D88 MtxTranslate MtxTranslateVec of x, y, z
+title func_00185DC0 MtxRotateVec MtxRotateXYZ of three angles in an array
+title func_00185DE0 MtxScaleV calls njScaleV
+title func_00185E08 MtxScale prints mtrx_scl
+title func_00185E60 MtxPushMatrix prints field/matrix_op_ps2.c [PushMatrix]
+title func_00185EC8 MtxSinCos sine and cosine of a 16-bit angle
+ending func_0017D920 MtxTransform transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+ending func_0017DAB0 MtxTransformInPlace MtxTransform of a vector onto itself
+ending func_0017DAC0 MtxLoad copies 16 floats into the current matrix
+ending func_0017DAF8 MtxSetTranslationVec writes the transformed point into the translation row
+ending func_0017DB58 MtxRotateXYZ multiplies the current matrix by the rotation of three angles
+ending func_0017DCE0 MtxTransScale prints trans_scale
+ending func_0017DD08 MtxTranslateVec calls MtxSetTranslationVec
+ending func_0017DD10 MtxTranslate MtxTranslateVec of x, y, z
+ending func_0017DD48 MtxRotateVec MtxRotateXYZ of three angles in an array
+ending func_0017DD68 MtxScaleV calls njScaleV
+ending func_0017DD90 MtxScale prints mtrx_scl
+ending func_0017DDE8 MtxPushMatrix prints field/matrix_op_ps2.c [PushMatrix]
+ending func_0017DE50 MtxSinCos sine and cosine of a 16-bit angle
+ending func_0017DF20 InvSqrt one over the square root
+ending func_0017DF58 MtxTransformFull MtxTransform with w
+all func_00250920 checkSaveArea the name the message it prints gives it
+all func_00250A58 initAlert the name the message it prints gives it
+all func_0025F7E8 videoPktPost the name the message it prints gives it
+all func_00263908 __th_getkeypt_main the name the message it prints gives it
+all func_00267E90 __th_drawentry_opaque the name the message it prints gives it
+all func_00267F40 __th_drawentry_modifier the name the message it prints gives it
+all func_00267FF0 __th_drawentry_trans the name the message it prints gives it
+all func_00269D98 vtxpool_list the name the message it prints gives it
+all func_0026A138 entry_strip_header the name the message it prints gives it
+all func_0026FA68 pvpConv the name the message it prints gives it
+all func_00272F40 thTex_Load_TEXNAME the name the message it prints gives it
+all func_00273BB8 th_alphablend the name the message it prints gives it
+all func_00289668 _sequenceScalableExtension the name the message it prints gives it
