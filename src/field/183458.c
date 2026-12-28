@@ -6,7 +6,7 @@ f32 func_00214870(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void func_00183458(f32 *in, f32 *out) {
+void VecSnapToAxisE(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];

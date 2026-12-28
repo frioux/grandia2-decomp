@@ -3,7 +3,7 @@
 f32 func_00214760(f32 *a, f32 *b); /* dot product */
 f32 func_00214870(f32 x);  /* 1 / sqrt */
 
-void func_00191618(void *arg0) {
+void VecRotateQuarterDir(void *arg0) {
     f32 temp_f0;
 
     temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);

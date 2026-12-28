@@ -3,7 +3,7 @@
 extern f32 func_00214760();
 extern f32 func_00214870(f32);
 
-void func_001808A8(void *arg0) {
+void VecRotateQuarterD(void *arg0) {
     f32 temp_f0;
 
     temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
@@ -11,7 +11,7 @@ void func_001808A8(void *arg0) {
     *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
 }
 
-void func_001808C0(void *arg0) {
+void VecNormalizeD(void *arg0) {
     f32 temp_f0;
     temp_f0 = func_00214870(func_00214760(arg0, arg0));
     *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
