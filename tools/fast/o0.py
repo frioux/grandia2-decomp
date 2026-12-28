@@ -1503,7 +1503,8 @@ class Decompiler:
             return None
         for k in [*range(start, jump_at), *range(goal, join)]:
             op = ins[k][1]
-            if op in STORES or op in ("sdl", "swl", "break", "jr"):
+            if op in STORES or op in ("sdl", "swl", "jr") \
+                    or op == "break" and ins[k - 1][1] not in ("beql", "bnel"):
                 return None
         arms, written = [], []
         for a, b in ((start, jump_at), (goal, join)):
