@@ -51,7 +51,7 @@ extern void func_00141518(Actor *, s32);
 extern void func_00133300(s32);
 extern void SePlay(s32, s32);
 extern void func_00126508(void);
-extern Window *D_001703A0;
+extern Window *btlTargetMenu;
 
 void func_00139318(Actor *actor) {
     Window *w;
@@ -61,14 +61,14 @@ void func_00139318(Actor *actor) {
     Actor *enemy;
     Actor *unit;
     s32 *counter;
-    if (D_001703A0 == 0) {
+    if (btlTargetMenu == 0) {
         w = func_0010F410(0xF8);
         w->state = 0x10;
         w->unk2C = -0.5f;
         w->unk30 = 420.0f;
         w->unk34 = -60.0f;
         w->unkBC = 8;
-        D_001703A0 = w;
+        btlTargetMenu = w;
         w->unk4 = 0;
         w->unkC = 0;
         w->unk8 = 0;
@@ -86,17 +86,17 @@ void func_00139318(Actor *actor) {
                 }
             }
             if (j >= 8) {
-                D_001703A0->quiet = 1;
+                btlTargetMenu->quiet = 1;
             } else {
                 do {
                 }
                 while (0);
-                D_001703A0->quiet = 0;
+                btlTargetMenu->quiet = 0;
             }
         }
         unit = btlUnits;
         rank = unit->rank;
-        counter = D_001703A0->counters;
+        counter = btlTargetMenu->counters;
         for (i = 3; i >= 0; i--) {
             *(counter++) = 0;
             unit += 4;
@@ -108,10 +108,10 @@ void func_00139318(Actor *actor) {
                 *counter = 1;
             }
         }
-        D_001703A0->unk78 = 0;
-        func_00141518(actor, D_001703A0->counters[actor->index]);
+        btlTargetMenu->unk78 = 0;
+        func_00141518(actor, btlTargetMenu->counters[actor->index]);
         func_00133300(actor->index);
-        D_001703A0->unk3C = 2;
+        btlTargetMenu->unk3C = 2;
         SePlay(0x10, 0);
         if (btlOptions.options & 0xF) {
             btlOptions.options &= 0xEF;

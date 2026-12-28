@@ -62,7 +62,7 @@ typedef struct  {
 } View;
 extern Actor btlUnits[];
 extern s32 D_00164ACC;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern s32 D_00161884;
 extern View *btlCameraShot;
@@ -122,7 +122,7 @@ void func_001504E0(Actor *actor) {
                 CameraStart(0, 0, actor, func_00150AA0);
                 SoundSetVolume(0x7E, 0xE0, 0xE6);
                 MessageShow(D_0016B9C8[data->record], 0x28, 0xB4);
-                D_00165640 = 0x82;
+                btlPhase = 0x82;
                 actor->step++;
                 actor->sub = 0;
             }

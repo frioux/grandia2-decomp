@@ -35,7 +35,7 @@ typedef struct {
     u8 pad4[0x1C];
 } Slot00121260;
 
-extern Slot00121260 D_16D4E8[];
+extern Slot00121260 btlSparks[];
 extern u32 __fixunssfsi(f32);
 
 #define FLUSH ((void (*)(Point00121260 *, s32)) *(s32 *)njDrawPolygon3DExSetDataSlot)
@@ -43,7 +43,7 @@ extern u32 __fixunssfsi(f32);
 
 /* Draws the shards of one burst. */
 void func_00121260(s32 slot) {
-    Shard00121260 *shard = D_16D4E8[slot].burst->shards;
+    Shard00121260 *shard = btlSparks[slot].burst->shards;
     Point00121260 point[3];
     Vec00121260 from;
     f32 glow;

@@ -37,7 +37,7 @@ typedef struct  {
     u8 unk148[0x78];
     u32 ailments;
 } Actor;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 D_00165B2C;
 extern s32 D_00165B30;
 extern Pattern *func_00156910(Actor *);
@@ -49,7 +49,7 @@ void func_00156CA8(Actor *actor, s32 opening) {
     f32 roll;
     s32 total;
     s32 i;
-    if (D_00165640 != 0x80) {
+    if (btlPhase != 0x80) {
         return;
     }
     if (D_00165B2C < 4) {

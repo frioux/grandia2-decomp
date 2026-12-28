@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern s32 D_00164AC8;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern f32 btlAverageSpeed;
 extern s32 D_00165C50;
@@ -78,7 +78,7 @@ void func_0011AA18(void *arg0) {
     void *var_s0;
 
     var_f21 = saved_reg_f21;
-    var_a0 = D_00165640;
+    var_a0 = btlPhase;
     if (var_a0 == 0x80) {
         if (btlActingUnit == 0xC) {
             temp_v1 = ((*(u32 *)((u8 *)(arg0) + 0)) * 4) + &D_00165C50;

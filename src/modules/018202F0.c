@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 
 void func_018202F0(s32 a0) {
     register f32 x, y, z;
@@ -39,7 +39,7 @@ void func_018202F0(s32 a0) {
                     M(f32, v4, 0xc) = (M(f32, v4, 0xc) + M(f32, v4, 0x18));
                     M(f32, v4, 0x10) = (M(f32, v4, 0x10) + M(f32, v4, 0x1c));
                     M(f32, v4, 0x14) = (M(f32, v4, 0x14) + M(f32, v4, 0x20));
-                    if (!((*(s32 *)(*(s32 *)D_00108368) != 128) || (M(s32, a0, 0x48) < 64))) {
+                    if (!((*(s32 *)(*(s32 *)btlPhasePtr) != 128) || (M(s32, a0, 0x48) < 64))) {
                         v10 = UnitPartPosition(M(s32, a0, 0x58), 1);
                         {
                             x = *(*(f32 **)&v10)++;

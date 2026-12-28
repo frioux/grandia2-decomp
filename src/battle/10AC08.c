@@ -41,7 +41,7 @@ extern Camera0010AC08 D_00165738;
 extern s32 btlActingUnit;
 extern s32 D_00164ACC;
 extern s32 D_001661AC;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern void func_0011A370(Unit0010AC08 *);
 extern void func_0011A2C8(Unit0010AC08 *, s32);
 extern void func_00136A68(s32);
@@ -102,5 +102,5 @@ void func_0010AC08(void) {
             }
         }
     }
-    D_00165640 = 0x81;
+    btlPhase = 0x81;
 }

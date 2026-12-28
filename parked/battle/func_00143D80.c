@@ -66,7 +66,7 @@ extern Menu *D_00170420;
 extern Save btlOptions;
 extern Screen D_00165DD0;
 extern Unit btlUnits[];
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 D_0016572C;
 extern u8 D_00161AC0[];
 extern void *D_00161AD0;
@@ -92,7 +92,7 @@ void func_00143D80(void) {
     s32 alpha;
     s32 i;
 
-    if ((btlOptions.flags & 0x10) && D_00165640 == 0x80) {
+    if ((btlOptions.flags & 0x10) && btlPhase == 0x80) {
         if (btlOptions.flags & 0xF) {
             Texture(D_00161AC0);
             njQuadTextureStart(1);

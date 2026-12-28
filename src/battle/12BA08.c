@@ -23,7 +23,7 @@ typedef struct {
 } Stage12BA08;
 
 extern Stage12BA08 D_0016D8E8;
-extern u32 D_00108040;
+extern u32 btlFlags;
 extern s32 D_00165D48;
 extern u8 D_0016548D;
 extern char D_00167BF8[];
@@ -52,7 +52,7 @@ void func_0012BA08(void) {
             func_0012B768(stage->root->child->child, stage->indexA);
         }
         njPopMatrixEx();
-        if (D_00108040 & 0x80000) {
+        if (btlFlags & 0x80000) {
             func_00129240();
         }
         DrawViewSet(0);

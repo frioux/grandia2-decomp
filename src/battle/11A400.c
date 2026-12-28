@@ -22,7 +22,7 @@ typedef struct {
 extern s32 btlActingUnit;
 extern s32 D_001656D8;
 extern s32 D_00165C48;
-extern u32 D_00108040;
+extern u32 btlFlags;
 extern Unit0011A400 btlUnits[];
 extern void func_0011A2C8(Unit0011A400 *, s32);
 extern void func_0011A370(Unit0011A400 *);
@@ -42,7 +42,7 @@ void func_0011A400(s32 unit) {
     for (i = 0; i < 12; i++) {
         btlUnits[i].flags &= ~8;
     }
-    if (D_00108040 & 0x800000) {
+    if (btlFlags & 0x800000) {
         btlUnits[unit].unk13C = btlUnits[unit].unk138;
         btlUnits[unit].unk144 = btlUnits[unit].unk140;
     }

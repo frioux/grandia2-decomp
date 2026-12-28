@@ -7,7 +7,7 @@ typedef struct { u8 b[60]; } Block60;
 
 extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 
 void func_019D0488(s32 a0) {
     s32 v4;
@@ -19,7 +19,7 @@ void func_019D0488(s32 a0) {
     s32 v1C;
     f32 v20;
     v8 = M(s32, a0, 0x11c);
-    switch (*(s32 *)(*(s32 *)D_00108368)) {
+    switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
         vC = 0;
         v10 = 0;

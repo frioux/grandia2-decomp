@@ -5,7 +5,7 @@
 extern s32 __fixunssfsi();
 extern s32 D_00161AB8;
 extern s32 btlUnits;
-extern char D_00164B50[];
+extern char btlLight[];
 extern f32 D_00164E58[];
 extern f32 D_001655E8[];
 extern void * UnitPartPosition();
@@ -101,11 +101,11 @@ void func_00125100(void) {
                 (*(f32 *)(sp + 0x78)) = (*(f32 *)((u8 *)(s32)(var_s3) + 0x88)) - (*(f32 *)((u8 *)(s32)(temp_a1_2) + 4));
                 (*(void (**)())njUnitVectorSlot)((sp + 0x70), temp_a1_2);
                 temp_f3 = *(s32 *)0x16D760;
-                temp_f2 = (((*(f32 *)(sp + 0x70)) - (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C))) * temp_f3) + (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C));
-                temp_f1 = (((*(f32 *)(sp + 0x78)) - (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44))) * temp_f3) + (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44));
+                temp_f2 = (((*(f32 *)(sp + 0x70)) - (*(f32 *)((u8 *)(s32)(btlLight) + 0x3C))) * temp_f3) + (*(f32 *)((u8 *)(s32)(btlLight) + 0x3C));
+                temp_f1 = (((*(f32 *)(sp + 0x78)) - (*(f32 *)((u8 *)(s32)(btlLight) + 0x44))) * temp_f3) + (*(f32 *)((u8 *)(s32)(btlLight) + 0x44));
                 (*(f32 *)(sp + 0x70)) = temp_f2;
                 (*(f32 *)(sp + 0x78)) = temp_f1;
-                temp_f0 = (((*(f32 *)(sp + 0x74)) - (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x40))) * temp_f3) + (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x40));
+                temp_f0 = (((*(f32 *)(sp + 0x74)) - (*(f32 *)((u8 *)(s32)(btlLight) + 0x40))) * temp_f3) + (*(f32 *)((u8 *)(s32)(btlLight) + 0x40));
                 (*(f32 *)(sp + 0x74)) = temp_f0;
                 (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x18)) = (f32) (-temp_f1 / temp_f0);
                 (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x10)) = (f32) (-temp_f2 / temp_f0);
@@ -183,13 +183,13 @@ void func_00125100(void) {
                 var_s3 += 0x254;
             }
         } while ((s32) var_s2 < 0xC);
-        (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x18)) = (f32) (-(*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44)) / (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x40)));
-        (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x10)) = (f32) (-(*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C)) / (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x40)));
+        (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x18)) = (f32) (-(*(f32 *)((u8 *)(s32)(btlLight) + 0x44)) / (*(f32 *)((u8 *)(s32)(btlLight) + 0x40)));
+        (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x10)) = (f32) (-(*(f32 *)((u8 *)(s32)(btlLight) + 0x3C)) / (*(f32 *)((u8 *)(s32)(btlLight) + 0x40)));
     } else {
         (*(s32 (**)())njPushMatrixExSlot)();
         (*(s32 (**)())njMultiMatrixSlot)(0, D_00164E58);
-        sp0 = ((s64) ((*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C))));
-        (*(f32 *)(sp + 0x8)) = (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44));
+        sp0 = ((s64) ((*(f32 *)((u8 *)(s32)(btlLight) + 0x3C))));
+        (*(f32 *)(sp + 0x8)) = (*(f32 *)((u8 *)(s32)(btlLight) + 0x44));
         (*(s32 (**)())njUnitVectorSlot)(sp);
         var_f25_2 = 0.0f;
         if ((*(f32 *)(sp + 0x4)) <= -0.999f) {

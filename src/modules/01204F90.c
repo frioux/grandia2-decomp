@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00108370[];
+extern u8 btlLightPtr[];
 
 void func_01204F90(s32 a0) {
     s32 v4;
@@ -59,7 +59,7 @@ void func_01204F90(s32 a0) {
         njColorBlendingMode(1, 6);
         njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
         func_0025DD90(1);
-        *(Block12 *)((u8 *)v50) = M(Block12, *(s32 *)D_00108370, 60);
+        *(Block12 *)((u8 *)v50) = M(Block12, *(s32 *)btlLightPtr, 60);
         njUnitVector(((u8 *)v50));
         func_0025E0A0(v50[0], v50[1], v50[2]);
         func_0025DFA0(1, 1);

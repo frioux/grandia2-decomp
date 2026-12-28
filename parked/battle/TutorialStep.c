@@ -49,7 +49,7 @@ typedef struct {
     s32 unk14;
 } Frame;
 
-extern Frame D_00161808;
+extern Frame btlPads;
 extern s32 D_00161818;
 extern s32 D_00165B30;
 
@@ -100,9 +100,9 @@ void TutorialStep(void) {
                 return;
             }
             t->state = 1;
-            D_00161808.unk14 = 0;
-            D_00161808.unk10 = 0;
-            D_00161808.unk8 = 0;
+            btlPads.unk14 = 0;
+            btlPads.unk10 = 0;
+            btlPads.unk8 = 0;
             t->alpha = 1.0f;
             t->face = 0;
             break;

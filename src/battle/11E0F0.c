@@ -110,7 +110,7 @@ typedef struct {
     Stats11E278 stats;
 } Unit11E278;
 
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern Vec3f *UnitPartPosition(s32, s32);
 extern void func_001205C0(s32, Vec3f *, s32);
 extern void func_001206A8(BattleUnit *, s32, f32, f32, f32);
@@ -123,7 +123,7 @@ extern void func_0011BD68(BattleUnit *, s32, s32, s32);
 void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
     Stats11E278 *stats = &((Unit11E278 *) unit)->stats;
     Vec3f pos;
-    if ((D_00165640 != 0x80) && (damage >= 0)) {
+    if ((btlPhase != 0x80) && (damage >= 0)) {
         return;
     }
     if (stats->hp <= 0) {

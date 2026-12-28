@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 
 void func_018F01B8(s32 a0) {
     s32 v4;
@@ -13,7 +13,7 @@ void func_018F01B8(s32 a0) {
     s32 vC;
     s32 v10;
     f32 v14;
-    switch (*(s32 *)(*(s32 *)D_00108368)) {
+    switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
         vC = 0;
         v8 = 7;

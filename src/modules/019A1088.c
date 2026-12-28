@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 
 void func_019A1088(s32 a0) {
     s32 v4;
@@ -15,7 +15,7 @@ void func_019A1088(s32 a0) {
     s32 v14;
     f32 v18;
     v8 = M(s32, a0, 0x11c);
-    switch (*(s32 *)(*(s32 *)D_00108368)) {
+    switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
         if (!(!(M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) || !(M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x48) < 64))) {
             M(s32, a0, 0x7c) = 3;

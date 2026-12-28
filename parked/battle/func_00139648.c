@@ -27,9 +27,9 @@ typedef struct  {
 extern Actor btlUnits[];
 extern volatile s32 btlUnitMask;
 extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
-extern Targets *D_001703A0;
+extern Targets *btlTargetMenu;
 extern f32 (*njSqrtSlot)(f32);
-extern Targets *D_001703A0;
+extern Targets *btlTargetMenu;
 extern f32 (*njSqrtSlot)(f32);
 
 void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
@@ -52,8 +52,8 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             last = 12;
             break;
         case 3:
-            D_001703A0->count = 13;
-            D_001703A0->actor->target = D_001703A0->actor->index;
+            btlTargetMenu->count = 13;
+            btlTargetMenu->actor->target = btlTargetMenu->actor->index;
             btlUnitMask = 0;
             for (first = 0; first < 4; first++) {
             new_var = btlUnits;
@@ -69,8 +69,8 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             return;
         case 6:
         case 15:
-            D_001703A0->count = 14;
-            D_001703A0->actor->target = func_00159610(D_001703A0->actor, 0, 0x1004);
+            btlTargetMenu->count = 14;
+            btlTargetMenu->actor->target = func_00159610(btlTargetMenu->actor, 0, 0x1004);
             btlUnitMask = 0;
             for (first = (kind == 15) ? (0) : (4); first < 12; first++) {
             if (new_var[first].state >= 0x40) {
@@ -81,34 +81,34 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
         case 8:
         case 10:
         case 12:
-            D_001703A0->count = 1;
-            D_001703A0->cursor = 0;
-            D_001703A0->list[0] = (D_001703A0->actor->target = D_001703A0->actor->index);
+            btlTargetMenu->count = 1;
+            btlTargetMenu->cursor = 0;
+            btlTargetMenu->list[0] = (btlTargetMenu->actor->target = btlTargetMenu->actor->index);
             return;
     }
     temp_new = btlUnits[first].index;
     {
         s32 *list;
-        D_001703A0->count = 0;
-        list = D_001703A0->list;
+        btlTargetMenu->count = 0;
+        list = btlTargetMenu->list;
         for (; first < last; first++) {
             if (mode != 1) {
                 if (btlUnits[first].state >= 0x40) {
                     *(list++) = temp_new;
-                    D_001703A0->count++;
+                    btlTargetMenu->count++;
                 } else
                     if (new_var[first].state >= 2) {
                     *(list++) = temp_new;
-                    D_001703A0->count++;
+                    btlTargetMenu->count++;
                 }
             }
         }
     }
     {
-        s32 *a = D_001703A0->list;
-        for (i = 0; i < (D_001703A0->count - 1); i++, a++) {
+        s32 *a = btlTargetMenu->list;
+        for (i = 0; i < (btlTargetMenu->count - 1); i++, a++) {
             s32 *b = a + 1;
-            for (j = i + 1; j < D_001703A0->count; j++, b++) {
+            for (j = i + 1; j < btlTargetMenu->count; j++, b++) {
                 s32 x = *a;
                 s32 y = *b;
                 if (btlUnits[y].position.x < btlUnits[x].position.x) {
@@ -118,47 +118,47 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             }
         }
     }
-    i = D_001703A0->count;
+    i = btlTargetMenu->count;
     if (mode == 1) {
-        s32 *list = D_001703A0->list;
-        for (i = 0; i < D_001703A0->count; i++, list++) {
-            if (((*list) == D_001703A0->actor->target) && (btlUnits[*list].state == 2)) {
+        s32 *list = btlTargetMenu->list;
+        for (i = 0; i < btlTargetMenu->count; i++, list++) {
+            if (((*list) == btlTargetMenu->actor->target) && (btlUnits[*list].state == 2)) {
                 break;
             }
         }
-        if (i >= D_001703A0->count) {
-            list = D_001703A0->list;
-            for (i = 0; i < D_001703A0->count; i++, list++) {
+        if (i >= btlTargetMenu->count) {
+            list = btlTargetMenu->list;
+            for (i = 0; i < btlTargetMenu->count; i++, list++) {
                 if (btlUnits[*list].state == 2) {
                     break;
                 }
             }
         }
     }
-    if (i < D_001703A0->count) {
-        D_001703A0->cursor = i;
+    if (i < btlTargetMenu->count) {
+        btlTargetMenu->cursor = i;
     } else {
-        s32 *list = D_001703A0->list;
-        for (i = 0; i < D_001703A0->count; i++, list++) {
-            if ((*list) == D_001703A0->actor->target) {
+        s32 *list = btlTargetMenu->list;
+        for (i = 0; i < btlTargetMenu->count; i++, list++) {
+            if ((*list) == btlTargetMenu->actor->target) {
                 break;
             }
         }
-        if (i < D_001703A0->count) {
-            D_001703A0->cursor = i;
+        if (i < btlTargetMenu->count) {
+            btlTargetMenu->cursor = i;
         } else {
             f32 best = 99999.9f;
-            list = D_001703A0->list;
-            for (i = 0; i < D_001703A0->count; i++, list++) {
-                f32 x = new_var[*list].position.x - D_001703A0->actor->position.x;
-                f32 z = btlUnits[*list].position.z - D_001703A0->actor->position.z;
+            list = btlTargetMenu->list;
+            for (i = 0; i < btlTargetMenu->count; i++, list++) {
+                f32 x = new_var[*list].position.x - btlTargetMenu->actor->position.x;
+                f32 z = btlUnits[*list].position.z - btlTargetMenu->actor->position.z;
                 f32 distance = njSqrtSlot((x * x) + (z * z));
                 if (distance < best) {
                     best = distance;
-                    D_001703A0->cursor = i;
+                    btlTargetMenu->cursor = i;
                 }
             }
         }
     }
-    D_001703A0->actor->target = D_001703A0->list[D_001703A0->cursor];
+    btlTargetMenu->actor->target = btlTargetMenu->list[btlTargetMenu->cursor];
 }

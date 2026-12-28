@@ -7,7 +7,7 @@ typedef struct { u8 b[60]; } Block60;
 
 extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 extern u8 D_0010837C[];
 
 void func_01931000(s32 a0) {
@@ -19,7 +19,7 @@ void func_01931000(s32 a0) {
     s32 v18;
     f32 v1C;
     v8 = M(s32, a0, 0x11c);
-    switch (*(s32 *)(*(s32 *)D_00108368)) {
+    switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
         if (*(s32 *)(*(s32 *)D_0010837C)) {
             if (!(M(s32, v8, 0x14) || (M(s32, *(s32 *)btlUnitsPtr, 0x134) > ((M(s32, *(s32 *)btlUnitsPtr, 0x130)) / 2)))) {

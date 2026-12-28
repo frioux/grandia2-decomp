@@ -47,7 +47,7 @@ void BtlHudDraw(void) {
 }
 
 extern s32 D_0016184C;
-extern s32 D_00164B2C;
+extern s32 btlDebugCursor;
 extern u8 D_001682F0[];
 extern u8 D_00168300[];
 extern u8 D_00168308[];
@@ -61,18 +61,18 @@ extern void func_0010E3A8(s32, s32, s32);
 /* Debug menu page that switches the radar, damage and information displays. */
 void DebugDisplayPage(void) {
     if (D_0016184C & 0x10) {
-        if (--D_00164B2C < 0) {
-            D_00164B2C = 3;
+        if (--btlDebugCursor < 0) {
+            btlDebugCursor = 3;
         }
     } else if (D_0016184C & 0x20) {
-        if (++D_00164B2C >= 4) {
-            D_00164B2C = 0;
+        if (++btlDebugCursor >= 4) {
+            btlDebugCursor = 0;
         }
     } else if (D_0016184C & 0xC0) {
-        btlHudHideFlags ^= 1 << D_00164B2C;
+        btlHudHideFlags ^= 1 << btlDebugCursor;
     }
     mPrint(0x10007, D_001682F0);
-    func_0010E350(2, D_00164B2C + 9);
+    func_0010E350(2, btlDebugCursor + 9);
     mPrint(0x40009, D_00168300);
     mPrint(0x4000A, D_00168308);
     mPrint(0x4000B, D_00168310);

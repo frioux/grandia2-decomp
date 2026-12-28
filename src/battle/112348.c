@@ -87,13 +87,13 @@ typedef struct {
     Stats00112348 stats;    /* +0x124 */
 } Unit00112348;
 
-extern Pad00112348 D_00161808[];
+extern Pad00112348 btlPads[];
 extern Unit00112348 btlUnits[];
-extern s32 D_00164B28;
-extern s32 D_00164B2C;
-extern s32 D_00164B30;
+extern s32 btlDebugItem;
+extern s32 btlDebugCursor;
+extern s32 btlDebugUnit;
 extern void func_0010E350(s32, s32);
-extern s32 D_00164B38;
+extern s32 btlDebugColumn;
 extern s32 D_00165B2C;
 extern s32 D_00165B30;
 extern char D_00166C58[];
@@ -156,21 +156,21 @@ extern char D_00166FA0[];
 
 /* Up and down move the cursor over LAST + 1 lines. */
 #define CURSOR(last) \
-    if (D_00161808[1].pressed & 0x10) { \
-        if (--D_00164B2C < 0) { \
-            D_00164B2C = last; \
+    if (btlPads[1].pressed & 0x10) { \
+        if (--btlDebugCursor < 0) { \
+            btlDebugCursor = last; \
         } \
-    } else if (D_00161808[1].pressed & 0x20) { \
-        if (++D_00164B2C >= (last) + 1) { \
-            D_00164B2C = 0; \
+    } else if (btlPads[1].pressed & 0x20) { \
+        if (++btlDebugCursor >= (last) + 1) { \
+            btlDebugCursor = 0; \
         } \
     }
 #define STEP() \
     step = 1.0f; \
-    if (D_00161808[1].held & 4) { \
+    if (btlPads[1].held & 4) { \
         step = 10.0f; \
     } \
-    if (D_00161808[1].pressed & 0x40) { \
+    if (btlPads[1].pressed & 0x40) { \
         step = -step; \
     }
 
@@ -178,37 +178,37 @@ extern char D_00166FA0[];
 void func_00112348(void) {
     Stats00112348 *stats;
 
-    if (D_00161808[1].pressed & 0x20000) {
-        if (--D_00164B30 < 0) {
-            D_00164B30 = 11;
+    if (btlPads[1].pressed & 0x20000) {
+        if (--btlDebugUnit < 0) {
+            btlDebugUnit = 11;
         }
     }
-    if (D_00161808[1].pressed & 0x10000) {
-        if (++D_00164B30 >= 12) {
-            D_00164B30 = 0;
+    if (btlPads[1].pressed & 0x10000) {
+        if (++btlDebugUnit >= 12) {
+            btlDebugUnit = 0;
         }
     }
-    stats = &btlUnits[D_00164B30].stats;
-    if (D_00164B2C == 0) {
-        if (D_00161808[1].pressed & 0x40) {
-            if (--D_00164B28 < 0) {
-                D_00164B28 = 2;
+    stats = &btlUnits[btlDebugUnit].stats;
+    if (btlDebugCursor == 0) {
+        if (btlPads[1].pressed & 0x40) {
+            if (--btlDebugItem < 0) {
+                btlDebugItem = 2;
             }
-            D_00164B2C = 0;
-        } else if (D_00161808[1].pressed & 0x80) {
-            if (++D_00164B28 >= 3) {
-                D_00164B28 = 0;
+            btlDebugCursor = 0;
+        } else if (btlPads[1].pressed & 0x80) {
+            if (++btlDebugItem >= 3) {
+                btlDebugItem = 0;
             }
-            D_00164B2C = 0;
+            btlDebugCursor = 0;
         }
     }
-    switch (D_00164B28) {
+    switch (btlDebugItem) {
     case 0: {
         f32 step;
 
-        CURSOR(18) else if (D_00161808[1].pressed & 0xC0) {
+        CURSOR(18) else if (btlPads[1].pressed & 0xC0) {
             STEP()
-            switch (D_00164B2C) {
+            switch (btlDebugCursor) {
             case 1:
                 stats->unk4 += (s32)step;
                 break;
@@ -265,12 +265,12 @@ void func_00112348(void) {
                 break;
             }
         }
-        if (D_00164B2C == 0) {
+        if (btlDebugCursor == 0) {
             func_0010E350(1, 9);
-        } else if (D_00164B2C < 10) {
-            func_0010E350(1, D_00164B2C + 10);
+        } else if (btlDebugCursor < 10) {
+            func_0010E350(1, btlDebugCursor + 10);
         } else {
-            func_0010E350(0x15, D_00164B2C + 1);
+            func_0010E350(0x15, btlDebugCursor + 1);
         }
         PRINT(0x3000B, D_00166C58, stats->unk4);
         PRINT(0x3000C, D_00166C68, stats->unkC);
@@ -295,9 +295,9 @@ void func_00112348(void) {
     case 1: {
         f32 step;
 
-        CURSOR(11) else if (D_00161808[1].pressed & 0xC0) {
+        CURSOR(11) else if (btlPads[1].pressed & 0xC0) {
             STEP()
-            switch (D_00164B2C) {
+            switch (btlDebugCursor) {
             case 1:
                 stats->unkC8 += step * 0.01f;
                 break;
@@ -328,37 +328,37 @@ void func_00112348(void) {
             case 10:
             case 11:
                 if (0.0f < step) {
-                    if (--D_00164B38 < 0) {
-                        D_00164B38 = 7;
+                    if (--btlDebugColumn < 0) {
+                        btlDebugColumn = 7;
                     }
                 } else {
-                    if (++D_00164B38 >= 8) {
-                        D_00164B38 = 0;
+                    if (++btlDebugColumn >= 8) {
+                        btlDebugColumn = 0;
                     }
                 }
                 break;
             }
         }
-        if (D_00161808[1].pressed & 4) {
-            switch (D_00164B2C) {
+        if (btlPads[1].pressed & 4) {
+            switch (btlDebugCursor) {
             case 10:
-                stats->unk98 ^= 1 << D_00164B38;
+                stats->unk98 ^= 1 << btlDebugColumn;
                 break;
             case 11:
-                stats->unkE0 ^= 1 << D_00164B38;
+                stats->unkE0 ^= 1 << btlDebugColumn;
                 break;
             }
         }
-        if (D_00164B2C == 0) {
+        if (btlDebugCursor == 0) {
             func_0010E350(1, 9);
-        } else if (D_00164B2C < 10) {
-            func_0010E350(1, D_00164B2C + 10);
-        } else if (D_00164B2C == 10) {
+        } else if (btlDebugCursor < 10) {
+            func_0010E350(1, btlDebugCursor + 10);
+        } else if (btlDebugCursor == 10) {
             func_0010E350(0x15, 0xB);
-            PRINT(((0x25 - D_00164B38) << 16) | 0xC, D_00166D78);
-        } else if (D_00164B2C == 11) {
+            PRINT(((0x25 - btlDebugColumn) << 16) | 0xC, D_00166D78);
+        } else if (btlDebugCursor == 11) {
             func_0010E350(0x15, 0xD);
-            PRINT(((0x25 - D_00164B38) << 16) | 0xE, D_00166D78);
+            PRINT(((0x25 - btlDebugColumn) << 16) | 0xE, D_00166D78);
         }
         PRINT(0x3000B, D_00166D80, stats->unkC8);
         PRINT(0x3000C, D_00166D90, stats->unkCC);
@@ -376,12 +376,12 @@ void func_00112348(void) {
         break;
     }
     case 2:
-        if (D_00164B30 < 4) {
+        if (btlDebugUnit < 4) {
             f32 step;
 
-            CURSOR(21) else if (D_00161808[1].pressed & 0xC0) {
+            CURSOR(21) else if (btlPads[1].pressed & 0xC0) {
                 STEP()
-                switch (D_00164B2C) {
+                switch (btlDebugCursor) {
                 case 1:
                     stats->unkA0 += (s32)step;
                     break;
@@ -447,12 +447,12 @@ void func_00112348(void) {
                     break;
                 }
             }
-            if (D_00164B2C == 0) {
+            if (btlDebugCursor == 0) {
                 func_0010E350(1, 9);
-            } else if (D_00164B2C < 10) {
-                func_0010E350(1, D_00164B2C + 10);
+            } else if (btlDebugCursor < 10) {
+                func_0010E350(1, btlDebugCursor + 10);
             } else {
-                func_0010E350(0x15, D_00164B2C + 1);
+                func_0010E350(0x15, btlDebugCursor + 1);
             }
             PRINT(0x3000B, D_00166E20, stats->unkA0);
             PRINT(0x3000C, D_00166E30, stats->unkA4);
@@ -478,9 +478,9 @@ void func_00112348(void) {
         } else {
             f32 step;
 
-            CURSOR(3) else if (D_00161808[1].pressed & 0xC0) {
+            CURSOR(3) else if (btlPads[1].pressed & 0xC0) {
                 STEP()
-                switch (D_00164B2C) {
+                switch (btlDebugCursor) {
                 case 1:
                     stats->unk12C += (s32)step;
                     break;
@@ -508,33 +508,33 @@ void func_00112348(void) {
                     break;
                 }
             }
-            if (D_00164B2C == 0) {
+            if (btlDebugCursor == 0) {
                 func_0010E350(1, 9);
             } else {
-                func_0010E350(1, D_00164B2C + 10);
+                func_0010E350(1, btlDebugCursor + 10);
             }
             PRINT(0x3000B, D_00166F20, stats->unk12C);
             if (D_00165B2C < 4) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F30, D_00165B2C, btlUnits[D_00164B30].unk7C);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F30, D_00165B2C, btlUnits[btlDebugUnit].unk7C);
             } else {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F40, btlUnits[D_00164B30].unk7C);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F40, btlUnits[btlDebugUnit].unk7C);
             }
             if (D_00165B30 < 5) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F50, D_00165B30, btlUnits[D_00164B30].unk74);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F50, D_00165B30, btlUnits[btlDebugUnit].unk74);
             } else {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F60, btlUnits[D_00164B30].unk74);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F60, btlUnits[btlDebugUnit].unk74);
             }
         }
         break;
     }
-    if (btlUnits[D_00164B30].count > 0) {
-        if (D_00164B30 < 4) {
-            PRINT(0x10008, D_00166F70, D_00164B30, btlUnits[D_00164B30].sheet->name);
+    if (btlUnits[btlDebugUnit].count > 0) {
+        if (btlDebugUnit < 4) {
+            PRINT(0x10008, D_00166F70, btlDebugUnit, btlUnits[btlDebugUnit].sheet->name);
         } else {
-            PRINT(0x10008, D_00166F70, D_00164B30, btlUnits[D_00164B30].sheet->name);
+            PRINT(0x10008, D_00166F70, btlDebugUnit, btlUnits[btlDebugUnit].sheet->name);
         }
     } else {
-        PRINT(0x10008, D_00166F88, D_00164B30);
+        PRINT(0x10008, D_00166F88, btlDebugUnit);
     }
-    PRINT(0x30009, D_00166FA0, D_00164B28 + 1);
+    PRINT(0x30009, D_00166FA0, btlDebugItem + 1);
 }

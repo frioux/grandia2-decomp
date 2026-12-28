@@ -23,7 +23,7 @@ typedef struct {
 extern s32 D_00161884;
 extern s32 D_00161894;
 extern s32 btlMoviePlayer;
-extern Screen00114D80 D_16CBB0;
+extern Screen00114D80 btlMovieView;
 
 void func_00114D80(void) {
     Params00114D80 params;
@@ -37,17 +37,17 @@ void func_00114D80(void) {
         }
         while (0);
         (*((void (**)(void *)) func_00256A20_2Slot))(&params);
-        D_16CBB0.unk0 = 0xFF;
+        btlMovieView.unk0 = 0xFF;
         D_00161894 = 1;
-        D_16CBB0.width = 640.0f;
-        D_16CBB0.height = 480.0f;
-        D_16CBB0.scale = 1.0f;
+        btlMovieView.width = 640.0f;
+        btlMovieView.height = 480.0f;
+        btlMovieView.scale = 1.0f;
         btlMoviePlayer = 0;
         do {
-            D_16CBB0.unk4 = 0;
+            btlMovieView.unk4 = 0;
         }
         while (0);
-        D_16CBB0.unk8 = 0;
-        D_16CBB0.unkC = 0;
+        btlMovieView.unk8 = 0;
+        btlMovieView.unkC = 0;
     }
 }

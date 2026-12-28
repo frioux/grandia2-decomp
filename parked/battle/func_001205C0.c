@@ -14,7 +14,7 @@ typedef struct  {
     void (*update)(void);
     void (*draw)(void);
 } Unk16D4E8;
-extern Unk16D4E8 D_0016D4E8[];
+extern Unk16D4E8 btlSparks[];
 extern void *func_0010F410(s32);
 extern void func_00120A80(void);
 extern void SparkDraw(void);
@@ -26,7 +26,7 @@ void func_001205C0(s32 type, Vec3 *pos, s32 arg2) {
     s32 i;
     s32 *work;
     for (i = 0; i < 0x10; i++) {
-        if (D_0016D4E8[i].work == ((void *) 0)) {
+        if (btlSparks[i].work == ((void *) 0)) {
             do {
             }
             while (0);
@@ -34,7 +34,7 @@ void func_001205C0(s32 type, Vec3 *pos, s32 arg2) {
         }
     }
     do {
-        e = (i < 0x10) ? (&D_0016D4E8[i]) : ((void *) 0);
+        e = (i < 0x10) ? (&btlSparks[i]) : ((void *) 0);
     }
     while (0);
     if (e == ((void *) 0)) {

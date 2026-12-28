@@ -32,7 +32,7 @@ typedef struct {
     Vec *position;
 } GateModel;
 
-extern GateModel *D_001703A0;
+extern GateModel *btlTargetMenu;
 extern s32 btlFrameCount;
 extern u32 __fixunssfsi(f32);
 
@@ -67,8 +67,8 @@ void func_0013C110(void) {
     s32 angle;
 
     Begin();
-    njTranslate(0, D_001703A0->position->x, 0.1f, D_001703A0->position->z);
-    ring = &((Gate *)D_001703A0)->ring;
+    njTranslate(0, btlTargetMenu->position->x, 0.1f, btlTargetMenu->position->z);
+    ring = &((Gate *)btlTargetMenu)->ring;
     radius = (f32)ring->radius * ring->scale;
     glow = (njSin((btlFrameCount & 0x3F) << 10) + 1.0f) * 0.5f;
     njColorBlendingMode(0, 8);

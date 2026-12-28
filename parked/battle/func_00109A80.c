@@ -46,7 +46,7 @@ typedef struct  {
     s32 unk6C[6];
     u8 pad84[0x1D0];
 } Stats00109A80;
-extern volatile u32 D_00108040;
+extern volatile u32 btlFlags;
 extern s32 btlStartMode;
 extern Request00109A80 *D_00161804;
 extern u8 btlOptions[];
@@ -118,7 +118,7 @@ void func_00109A80(void) {
                 n++;
             }
         }
-        D_00108040 = 0x240000;
+        btlFlags = 0x240000;
         D_001655C8.pace = (btlOptions[0x53E] & 0x30) >> 4;
         D_001655C8.count = D_00161804->count;
         D_001655C8.kind = btlOptions[0x42A];
@@ -137,18 +137,18 @@ void func_00109A80(void) {
         D_001655C8.count = UtilReadInt(&cursor, 1);
         D_001655C8.kind = UtilReadInt(&cursor, 1);
         D_001655C8.pace = UtilReadInt(&cursor, 1);
-        D_00108040 = 0x40000;
+        btlFlags = 0x40000;
         if (UtilReadInt(&cursor, 1)) {
-            D_00108040 |= 0x200000;
+            btlFlags |= 0x200000;
         }
         if (UtilReadInt(&cursor, 1)) {
-            D_00108040 |= 0x400000;
+            btlFlags |= 0x400000;
         }
         if (UtilReadInt(&cursor, 1)) {
-            D_00108040 |= 0x800000;
+            btlFlags |= 0x800000;
         }
         if (!UtilReadInt(&cursor, 1)) {
-            D_00108040 |= 0x100000;
+            btlFlags |= 0x100000;
         }
         UtilReadInt(&cursor, 1);
         UtilReadInt(&cursor, 1);

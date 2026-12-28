@@ -11,7 +11,7 @@ typedef struct {
     Unk164B9C channels[16];
 } Unk164B50;
 
-extern Unk164B50 D_00164B50;
+extern Unk164B50 btlLight;
 
 void func_00121AB0(s32 i, f32 value) {
     if (i >= 0) {
@@ -21,9 +21,9 @@ void func_00121AB0(s32 i, f32 value) {
             value = 1.0f;
         }
         if (i < 0x10) {
-            D_00164B50.channels[i].volume = value;
+            btlLight.channels[i].volume = value;
         } else {
-            D_00164B50.volume = value;
+            btlLight.volume = value;
         }
     }
 }

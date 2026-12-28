@@ -48,12 +48,12 @@ typedef struct {
     u8 pad124[0x130];
 } Unit001136B0;
 
-extern Pad001136B0 D_00161808[];
+extern Pad001136B0 btlPads[];
 extern Unit001136B0 btlUnits[];
-extern s32 D_00164B28;
-extern s32 D_00164B2C;
-extern s32 D_00164B30;
-extern s32 D_00164B38;
+extern s32 btlDebugItem;
+extern s32 btlDebugCursor;
+extern s32 btlDebugUnit;
+extern s32 btlDebugColumn;
 extern char D_00166D78[];
 extern char D_00167088[];
 extern char D_00167098[];
@@ -85,47 +85,47 @@ void func_001136B0(void) {
     f32 step;
     Unit001136B0 *unit;
 
-    if (D_00161808[1].pressed & 0x20000) {
-        if (--D_00164B30 < 0) {
-            D_00164B30 = 7;
+    if (btlPads[1].pressed & 0x20000) {
+        if (--btlDebugUnit < 0) {
+            btlDebugUnit = 7;
         }
     }
-    if (D_00161808[1].pressed & 0x10000) {
-        if (++D_00164B30 >= 8) {
-            D_00164B30 = 0;
+    if (btlPads[1].pressed & 0x10000) {
+        if (++btlDebugUnit >= 8) {
+            btlDebugUnit = 0;
         }
     }
-    if (D_00164B2C == 0) {
-        if (D_00161808[1].pressed & 0x40) {
-            if (--D_00164B28 < 0) {
-                D_00164B28 = 4;
+    if (btlDebugCursor == 0) {
+        if (btlPads[1].pressed & 0x40) {
+            if (--btlDebugItem < 0) {
+                btlDebugItem = 4;
             }
-            D_00164B2C = 0;
-        } else if (D_00161808[1].pressed & 0x80) {
-            if (++D_00164B28 >= 5) {
-                D_00164B28 = 0;
+            btlDebugCursor = 0;
+        } else if (btlPads[1].pressed & 0x80) {
+            if (++btlDebugItem >= 5) {
+                btlDebugItem = 0;
             }
-            D_00164B2C = 0;
+            btlDebugCursor = 0;
         }
     }
-    attack = &btlUnits[D_00164B30 + 4].sheet->attacks[D_00164B28];
-    if (D_00161808[1].pressed & 0x10) {
-        if (--D_00164B2C < 0) {
-            D_00164B2C = 17;
+    attack = &btlUnits[btlDebugUnit + 4].sheet->attacks[btlDebugItem];
+    if (btlPads[1].pressed & 0x10) {
+        if (--btlDebugCursor < 0) {
+            btlDebugCursor = 17;
         }
-    } else if (D_00161808[1].pressed & 0x20) {
-        if (++D_00164B2C >= 18) {
-            D_00164B2C = 0;
+    } else if (btlPads[1].pressed & 0x20) {
+        if (++btlDebugCursor >= 18) {
+            btlDebugCursor = 0;
         }
-    } else if (D_00161808[1].pressed & 0xC0) {
+    } else if (btlPads[1].pressed & 0xC0) {
         step = 1.0f;
-        if (D_00161808[1].held & 4) {
+        if (btlPads[1].held & 4) {
             step = 10.0f;
         }
-        if (D_00161808[1].pressed & 0x40) {
+        if (btlPads[1].pressed & 0x40) {
             step = -step;
         }
-        switch (D_00164B2C) {
+        switch (btlDebugCursor) {
         case 1:
             attack->unk18 += (s32)step;
             break;
@@ -176,29 +176,29 @@ void func_001136B0(void) {
             break;
         case 17:
             if (0.0f < step) {
-                if (--D_00164B38 < 0) {
-                    D_00164B38 = 7;
+                if (--btlDebugColumn < 0) {
+                    btlDebugColumn = 7;
                 }
             } else {
-                if (++D_00164B38 >= 8) {
-                    D_00164B38 = 0;
+                if (++btlDebugColumn >= 8) {
+                    btlDebugColumn = 0;
                 }
             }
             break;
         }
     }
-    if ((D_00161808[1].pressed & 4) && D_00164B2C == 17) {
-        attack->flags ^= 1 << D_00164B38;
+    if ((btlPads[1].pressed & 4) && btlDebugCursor == 17) {
+        attack->flags ^= 1 << btlDebugColumn;
     }
-    if (D_00164B2C == 0) {
+    if (btlDebugCursor == 0) {
         func_0010E350(1, 9);
-    } else if (D_00164B2C < 10) {
-        func_0010E350(1, D_00164B2C + 10);
-    } else if (D_00164B2C == 17) {
+    } else if (btlDebugCursor < 10) {
+        func_0010E350(1, btlDebugCursor + 10);
+    } else if (btlDebugCursor == 17) {
         func_0010E350(0x15, 0x12);
-        PRINT(((0x25 - D_00164B38) << 16) | 0x13, D_00166D78);
+        PRINT(((0x25 - btlDebugColumn) << 16) | 0x13, D_00166D78);
     } else {
-        func_0010E350(0x15, D_00164B2C + 1);
+        func_0010E350(0x15, btlDebugCursor + 1);
     }
     PRINT(0x3000B, D_00167088, attack->unk18);
     PRINT(0x3000C, D_00167098, attack->unk1A);
@@ -218,10 +218,10 @@ void func_001136B0(void) {
     PRINT(0x170011, D_00167178, attack->unk35);
     ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170012, D_00167188);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1E0012, attack->flags, 8);
-    if (btlUnits[D_00164B30 + 4].count > 0) {
-        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_00167190, D_00164B30 + 4, btlUnits[D_00164B30 + 4].sheet->name);
+    if (btlUnits[btlDebugUnit + 4].count > 0) {
+        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_00167190, btlDebugUnit + 4, btlUnits[btlDebugUnit + 4].sheet->name);
     } else {
-        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_001671A8, D_00164B30 + 4);
+        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_001671A8, btlDebugUnit + 4);
     }
-    PRINT(0x30009, D_001671C0, D_00164B28 + 1);
+    PRINT(0x30009, D_001671C0, btlDebugItem + 1);
 }

@@ -8,7 +8,7 @@ extern s32 __fixdfsi(s32);
 extern s32 __muldf3(s32, s64);
 extern void func_0010E170(void *, f32, f32, f32, f32, f32);
 extern void BtlCamBlend();
-extern s32 D_00108040;
+extern s32 btlFlags;
 extern s32 btlFrameCount;
 extern s32 D_00161890;
 extern s32 btlMoviePlayer;
@@ -43,7 +43,7 @@ void func_00126A10(void) {
     s64 temp_s2;
 
     if (D_00161890 <= 0) {
-        if (D_00108040 & 0xFFFF) {
+        if (btlFlags & 0xFFFF) {
             temp_v0 = (*(s32 *)((u8 *)(&btlCamera) + -0x2898)) - 1;
             (*(s32 *)((u8 *)(&btlCamera) + -0x2898)) = temp_v0;
             if (temp_v0 <= 0) {
@@ -98,7 +98,7 @@ void func_00126A10(void) {
             (*(f32 *)((u8 *)(&btlCameraShot) + 0x20)) = temp_f0_2;
             (*(f32 *)((u8 *)(&D_00165738) + 4)) = temp_f2;
             if (temp_f2 < 5.0f) {
-                if (!(D_00108040 & 0xFFFF)) {
+                if (!(btlFlags & 0xFFFF)) {
                     (*(f32 *)((u8 *)(&D_00165738) + 4)) = 5.0f;
                     (*(f32 *)((u8 *)(&D_00165738) + 0x10)) = (f32) ((*(f32 *)((u8 *)(&btlCameraShot) + 0x18)) - 5.0f);
                 }

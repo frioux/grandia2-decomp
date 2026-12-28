@@ -20,7 +20,7 @@ typedef struct {
     s32 timer;
 } Unk001656D0;
 
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern s32 D_00164E98[];
 extern Unk001656D0 D_001656D0;
@@ -38,7 +38,7 @@ void func_0011B6A0(void) {
     s32 *seen;
     Unit0011B6A0 *unit;
 
-    switch (D_00165640) {
+    switch (btlPhase) {
     case 1:
         func_00146F30();
         break;
@@ -62,7 +62,7 @@ void func_0011B6A0(void) {
         }
         unit++;
     }
-    if (D_001656D0.timer >= 2 && D_00165640 == 0x80 && btlActingUnit == i) {
+    if (D_001656D0.timer >= 2 && btlPhase == 0x80 && btlActingUnit == i) {
         D_001656D0.timer--;
     }
 }
@@ -72,7 +72,7 @@ void func_0011B7E0(void) {
     s32 i;
     BattleUnit *unit;
 
-    switch (D_00165640) {
+    switch (btlPhase) {
     case 0:
         return;
     case 1:

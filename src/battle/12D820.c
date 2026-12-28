@@ -27,7 +27,7 @@ typedef struct {
 } Unit0012D820;
 
 extern Cloud0012D820 D_0016E9D8[];
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern void BattleFree(void *);
 
 /* Ages the motes around a charged unit and starts new ones. */
@@ -56,7 +56,7 @@ void func_0012D820(Unit0012D820 *unit) {
             }
             cloud->wait = 0.0f;
         }
-        if (unit->charge < 2 || unit->level == 0.0f || D_00165640 != 0x80) {
+        if (unit->charge < 2 || unit->level == 0.0f || btlPhase != 0x80) {
             cloud->wait = 0.0f;
             cloud->next = 0x20;
         }

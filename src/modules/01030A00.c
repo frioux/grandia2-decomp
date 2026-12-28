@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 extern u8 D_001083AC[];
 extern u8 D_01045CE0[];
 extern u8 D_01045D00[];
@@ -56,7 +56,7 @@ void func_01030A00(s32 a0) {
             njControl3D(0x100);
         }
     }
-    switch ((*(s32 *)(*(s32 *)D_00108368) < 128)) {
+    switch ((*(s32 *)(*(s32 *)btlPhasePtr) < 128)) {
     case 0:
         njFogDisable();
         njColorBlendingMode(0, 8);

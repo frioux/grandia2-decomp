@@ -52,7 +52,7 @@ typedef struct  {
     s8 doubleCoins;
     s8 doubleGold;
 } Flags;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern Flags btlOptions;
 extern Reward btlReward;
 extern Screen *D_001708FC;
@@ -68,7 +68,7 @@ void func_00147D30(s32 arg) {
     Box *box2;
     Box *box3;
     s32 i;
-    D_00165640 = 2;
+    btlPhase = 2;
     PanelSetValue(4, 0x12, 1);
     if (btlOptions.doubleBonus > 0) {
         btlReward.bonus *= 2;

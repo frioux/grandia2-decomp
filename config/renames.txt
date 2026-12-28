@@ -915,3 +915,18 @@ field D_00236E78 gTextWork the text renderer's working memory
 field D_00236E84 gTextTexInfo the texture descriptions of the rendered text
 field D_00246718 gScriptArgKinds the kind of each argument of the script command being run
 field D_00239834 gFieldPad the main loop stores pad port 1's state here every frame
+battle D_00108040 btlFlags the battle's option flags, toggled by the debug menu
+battle D_00108368 btlPhasePtr the slot of the battle table that holds the address of btlPhase (ExportTableInit)
+battle D_00108370 btlLightPtr the slot of the battle table that holds the address of btlLight (ExportTableInit)
+battle D_00161808 btlPads the controllers as the battle reads them, port 2 works the debug menu
+battle D_00161870 btlReadFile the file being read, while a read runs
+battle D_00164B28 btlDebugItem the battle debug menu's item number, printed from 1
+battle D_00164B2C btlDebugCursor the row the battle debug menu's pages move and switch on
+battle D_00164B30 btlDebugUnit the unit the battle debug menu's pages are showing
+battle D_00164B38 btlDebugColumn the battle debug menu's column
+battle D_00164B50 btlLight the battle's light settings, edited by its debug page
+battle D_00165640 btlPhase what the battle is doing, 0x80 while units act
+battle D_0016CB88 btlMovieParams the settings the battle movie player is created with
+battle D_0016CBB0 btlMovieView the size and scale the battle movie is drawn with
+battle D_0016D4E8 btlSparks the spark slots and their data
+battle D_001703A0 btlTargetMenu the open target selection, its cursor and blink

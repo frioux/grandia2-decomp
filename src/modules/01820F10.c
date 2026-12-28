@@ -4,12 +4,12 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 D_00108360[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 
 void func_01820F10(s32 a0) {
     s32 pad4;
     s32 v8;
-    switch (*(s32 *)(*(s32 *)D_00108368)) {
+    switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
         if (*(s32 *)(*(s32 *)D_00108360) < 5) {
             M(s32, a0, 0x74) = *(s32 *)(*(s32 *)D_00108360);

@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern s32 D_00161B00;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern s32 D_00165E78;
 extern s32 D_00165EA8;
@@ -117,7 +117,7 @@ void func_0011CE28(void *arg0, void *arg1, s32 arg2) {
     void *var_a1;
 
     temp_s0 = arg1 + 0x124;
-    if (D_00165640 == 0x80) {
+    if (btlPhase == 0x80) {
         func_0011E488(sp, arg1,  arg0,  arg1,  arg2);
         if ((*(s32 *)((u8 *)(temp_s0) + 0x10)) <= 0) {
             if ((*(s32 *)(sp + 0x38)) & 0x80) {

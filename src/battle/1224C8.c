@@ -27,10 +27,10 @@ typedef struct {
     Lamp00122550 lamp[16];  /* +0x48 */
 } Light00122550;
 
-extern Light00122550 D_00164B50;
+extern Light00122550 btlLight;
 
 void func_001224C8(void) {
-    Light00122550 *c = &D_00164B50;
+    Light00122550 *c = &btlLight;
     Vec3 v;
 
     func_00257528(1.0f, 1.0f, 1.0f);
@@ -66,7 +66,7 @@ void func_00122550(void) {
     } else {
         func_00257580(1);
     }
-    light = &D_00164B50;
+    light = &btlLight;
     lamps = light->lamp;
     njCnkSetEasyMultiLightSwitch(1, 0);
     r = light->ambient[0];
@@ -125,7 +125,7 @@ void func_00122778(void) {
     } else {
         func_0025DD90(1);
     }
-    light = &D_00164B50;
+    light = &btlLight;
     lamps = light->lamp;
     func_0025E048(1, 0);
     r = light->ambient[0];

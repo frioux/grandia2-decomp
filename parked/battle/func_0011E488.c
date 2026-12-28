@@ -2,7 +2,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00108040;
+extern s32 btlFlags;
 extern s32 D_00161B00;
 extern s32 btlActingUnit;
 extern f32 D_001656D0;
@@ -81,7 +81,7 @@ void func_0011E488(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x41;
     temp_t2 = (*(void **)((u8 *)(arg0) + 0));
     (*(s32 *)((u8 *)(arg0) + 0x3C)) = -1;
-    (*(s32 *)((u8 *)(arg0) + 0x40)) = (s32) (((s32) D_00108040 >> 0x14) & 1);
+    (*(s32 *)((u8 *)(arg0) + 0x40)) = (s32) (((s32) btlFlags >> 0x14) & 1);
     temp_s3 = temp_t2 + 0x124;
     (*(s32 *)((u8 *)(arg0) + 0x18)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x14)) = 0;

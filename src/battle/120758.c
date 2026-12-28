@@ -1,15 +1,6 @@
 #include "common.h"
 #include "slots.h"
-
-extern s32 D_16D4E8;
-
-typedef struct {
-    void *data;
-    s32 unk4;
-    f32 x, y, z;            /* +0x8 */
-    u8 pad14[8];
-    void (*update)(s32);    /* +0x1C */
-} Slot001207F8;
+#include "battle.h"
 
 typedef struct {
     u8 pad0[0x20];
@@ -34,7 +25,6 @@ typedef struct {
     f32 colour[3];          /* +0x2C */
 } Ghost001207F8;
 
-extern Slot001207F8 D_0016D4E8[];
 extern Ghost001207F8 D_0016D6E8;
 extern u8 D_00161AC8[];
 extern void DrawViewSet(s32);
@@ -45,7 +35,7 @@ void func_00120758(void) {
     f32 temp_f1;
     s32 var_s1;
     var_s1 = 0;
-    var_s0 = &D_16D4E8;
+    var_s0 = (s32 *)btlSparks;
     do {
         if ((*((s32 *) (((u8 *) var_s0) + 0))) != 0) {
             (*((s32 (**)(s32)) (((u8 *) var_s0) + 0x18)))(var_s1);
@@ -73,8 +63,8 @@ void func_001207F8(void) {
     Ghost001207F8 *ghost;
 
     for (i = 0; i < 16; i++) {
-        if (D_0016D4E8[i].data != NULL) {
-            D_0016D4E8[i].update(i);
+        if (btlSparks[i].data != NULL) {
+            btlSparks[i].update(i);
         }
     }
     if (D_0016D6E8.fade > 0.0f) {
@@ -133,7 +123,7 @@ extern void BattleFree(void *);
 
 /* Throws out and ages the sparks of one burst, freeing it when all are dead. */
 void func_00120A80(s32 slot) {
-    Burst00120A80 *burst = D_0016D4E8[slot].data;
+    Burst00120A80 *burst = btlSparks[slot].data;
     Spark00120A80 *spark;
     s32 i;
     s32 j;
@@ -144,9 +134,9 @@ void func_00120A80(s32 slot) {
         for (i = 0, spark = burst->sparks; i < 8; i++, spark++) {
             spark->life = 1.0f;
             spark->fade = 1.0f / 60.0f - RANDOM * (0.3f / 60.0f);
-            spark->x = D_0016D4E8[slot].x;
-            spark->y = D_0016D4E8[slot].y;
-            spark->z = D_0016D4E8[slot].z;
+            spark->x = btlSparks[slot].x;
+            spark->y = btlSparks[slot].y;
+            spark->z = btlSparks[slot].z;
             spark->vx = (RANDOM - 0.5f) * 12.0f;
             spark->vy = RANDOM * 8.0f + 4.0f;
             spark->vz = (RANDOM - 0.5f) * 12.0f;
@@ -169,8 +159,8 @@ void func_00120A80(s32 slot) {
             }
         }
         if (j == 8) {
-            BattleFree(D_0016D4E8[slot].data);
-            D_0016D4E8[slot].data = NULL;
+            BattleFree(btlSparks[slot].data);
+            btlSparks[slot].data = NULL;
         }
         break;
     }

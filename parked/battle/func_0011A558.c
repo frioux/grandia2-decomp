@@ -8,7 +8,7 @@ extern void func_0012F400();
 extern void func_0012F5B8();
 extern void func_0012FE20();
 extern void func_0012FEA8();
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern s32 D_00165650;
 extern s32 gItems;
@@ -86,7 +86,7 @@ loop_87:
                                     temp_v1_2 = (*(s16 *)((u8 *)(temp_s0) + 4));
                                     switch (temp_v1_2) { 
                                     case 1:         
-                                        if ((btlActingUnit == 0xC) && (D_00165640 == 0x80)) {
+                                        if ((btlActingUnit == 0xC) && (btlPhase == 0x80)) {
                                             if (gSpecialBattle < 0x65) {
                                                 func_0012F400(arg0, (*(s16 *)((u8 *)(temp_s0) + 6)), sp, 8);
                                             } else {

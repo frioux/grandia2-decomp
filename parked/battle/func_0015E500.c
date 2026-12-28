@@ -50,7 +50,7 @@ typedef struct {
     s32 unk1C0;
 } Circle;
 
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern void *btlReadBuffer;
 extern void func_0015E388(s32, s32);
 extern s32 func_00142C70(void);
@@ -84,7 +84,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
 
     switch (circle->state) {
         case 1:
-            if (actor->unkC0 < 2 || D_00165640 != 0x80) {
+            if (actor->unkC0 < 2 || btlPhase != 0x80) {
                 func_0015E388(actor->index, 5);
             }
             if (circle->fade < 1.0f) {

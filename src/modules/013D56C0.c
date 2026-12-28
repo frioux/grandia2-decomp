@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108370[];
+extern u8 btlLightPtr[];
 
 void func_013D56C0(s32 a0, f32 a1) {
     s32 v8;
@@ -71,7 +71,7 @@ void func_013D56C0(s32 a0, f32 a1) {
     f32 v100;
     f32 v104;
     f32 v108;
-    v8 = *(s32 *)D_00108370;
+    v8 = *(s32 *)btlLightPtr;
     if (0.0f < a1) {
         vC = (a1 * (*(f32 *)a0 - M(f32, v8, 0x14)));
         v10 = (a1 * (M(f32, a0, 0x4) - M(f32, v8, 0x18)));
@@ -87,6 +87,6 @@ void func_013D56C0(s32 a0, f32 a1) {
     }
     func_00257528((M(f32, v8, 0x14) + vC), (M(f32, v8, 0x18) + v10), (M(f32, v8, 0x1c) + v14));
     njCnkSetEasyLightIntensity(((M(f32, v8, 0x10) * *(f32 *)v8) + v18), (M(f32, v8, 0x8) + v1C));
-    njCalcVector(0, ((*(s32 *)D_00108370) + 60), ((u8 *)&v100));
+    njCalcVector(0, ((*(s32 *)btlLightPtr) + 60), ((u8 *)&v100));
     func_00257508(v100, v104, v108);
 }

@@ -78,7 +78,7 @@ typedef struct {
 
 extern Select *D_001703C0;
 extern Cursor D_001703C8;
-extern Pad D_00161808;
+extern Pad btlPads;
 extern Save btlOptions;
 extern s32 D_00164AD8[];
 extern char D_00169260[][0x14];
@@ -178,12 +178,12 @@ s32 func_0013F218(void) {
         }
         cursor = D_001703C8.cursor[D_001703C8.page];
         top = D_001703C8.top[D_001703C8.page];
-        if (D_00161808.held & 0x30000) {
+        if (btlPads.held & 0x30000) {
             if (menu->time < 2) {
                 return 0;
             }
             SePlay(5, 0);
-            if (D_00161808.held & 0x20000) {
+            if (btlPads.held & 0x20000) {
                 do {
                     if (--D_001703C8.page < 0) {
                         D_001703C8.page = D_001703C8.mode == 0 ? 4 : 3;
@@ -207,7 +207,7 @@ s32 func_0013F218(void) {
             menu->width = TextWidth(names[D_001703C8.page], 0xC);
             return 0;
         }
-        if (D_00161808.held & 0x10) {
+        if (btlPads.held & 0x10) {
             if (cursor > 0) {
                 cursor--;
                 if (cursor < top) {
@@ -217,7 +217,7 @@ s32 func_0013F218(void) {
                     }
                 }
             }
-        } else if (D_00161808.held & 0x20) {
+        } else if (btlPads.held & 0x20) {
             count = menu->counts[D_001703C8.page];
             if (cursor < count - 1) {
                 cursor++;
@@ -228,7 +228,7 @@ s32 func_0013F218(void) {
                     }
                 }
             }
-        } else if (D_00161808.held & 0x40) {
+        } else if (btlPads.held & 0x40) {
             if (cursor > 0) {
                 cursor -= 6;
                 top -= 6;
@@ -239,7 +239,7 @@ s32 func_0013F218(void) {
                     top = 0;
                 }
             }
-        } else if (D_00161808.held & 0x80) {
+        } else if (btlPads.held & 0x80) {
             count = menu->counts[D_001703C8.page];
             if (cursor < count - 1) {
                 top += 6;
@@ -260,8 +260,8 @@ s32 func_0013F218(void) {
             menu->unk1C = 0;
             menu->unk20 = 0;
         }
-        if (D_00161808.held & 6) {
-            if (D_00161808.held & 2) {
+        if (btlPads.held & 6) {
+            if (btlPads.held & 2) {
                 SePlay(3, 0);
                 menu->time = 0;
             } else if (menu->counts[D_001703C8.page] != 0 && !(menu->flags[D_001703C8.cursor[D_001703C8.page]] & 0x100)) {

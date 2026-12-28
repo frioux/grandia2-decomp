@@ -25,7 +25,7 @@ typedef struct  {
     f32 fade;
     f32 ambient[3];
 } Nearest00121D60;
-extern Light00121D60 D_00164B50;
+extern Light00121D60 btlLight;
 extern Lamp00121D60 D_00164B98[];
 extern Nearest00121D60 D_16D730;
 extern f32 D_0016D724;
@@ -50,7 +50,7 @@ void func_00121D60(s32 mode, f32 amount) {
     } else {
         func_00257580(1);
     }
-    light = &D_00164B50;
+    light = &btlLight;
     if ((light->level > 0.0f) && (light->sunScale > 0.0f)) {
         if (mode == 1) {
             njCnkSetEasyMultiLightColor(1, ((light->sun[0] * light->sunScale) * light->level) * (1.0f - D_16D730.fade), ((light->sun[1] * light->sunScale) * light->level) * (1.0f - D_16D730.fade), ((light->sun[2] * light->sunScale) * light->level) * (1.0f - D_16D730.fade));

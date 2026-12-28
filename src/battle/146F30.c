@@ -11,7 +11,7 @@ typedef struct {
 extern Actor btlUnits[];
 extern Actor D_00162468[];
 extern s32 D_001655D0;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 D_00165644;
 extern u8 D_0016AB08[];
 extern u8 D_0016AB1C[];
@@ -89,7 +89,7 @@ void func_00146F30(void) {
         break;
     }
     if (func_00146C80() == 1 && D_00165644 == 2) {
-        D_00165640 = 0x80;
+        btlPhase = 0x80;
         D_00165644 = 0;
         func_001331D8(1);
         PanelSetValue(4, 0x10, 1);

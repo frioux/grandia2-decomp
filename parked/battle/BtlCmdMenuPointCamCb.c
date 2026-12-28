@@ -128,14 +128,14 @@ typedef struct  {
     f32 roll;
     f32 distance;
 } View13D708;
-extern Field13D708 *D_001703A0;
+extern Field13D708 *btlTargetMenu;
 
 void BtlCmdMenuPointCamCb(View13D708 *view, Shot13D708 *shot) {
     float new_var;
     float new_var2;
     if (shot->step == 0) {
         Unit13D708 *unit = shot->unit;
-        Spot13D708 *spot = &D_001703A0->spots[D_001703A0->spot];
+        Spot13D708 *spot = &btlTargetMenu->spots[btlTargetMenu->spot];
         f32 *at = unit->position;
         f32 dx = unit->position[0] - spot->x;
         f32 dz = at[2] - spot->z;

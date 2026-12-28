@@ -209,7 +209,7 @@ typedef struct {
     u32 colour[3];
 } View00132948;
 
-extern Light00132948 D_00164B50;
+extern Light00132948 btlLight;
 extern View00132948 D_001655E8;
 extern u8 D_00161AC8[];
 extern f32 D_00164E58[];
@@ -234,7 +234,7 @@ void func_00132948(Group00132948 *group) {
 
     (*(s32 (**)(f32, f32, f32))njCnkSetGaMultiAmbientSlot)(0.2f, 0.2f, 0.2f);
     func_0025DD90(1);
-    light = &D_00164B50;
+    light = &btlLight;
     direction = *(Vec00132948 *)&light->direction;
     ((void (*)(Vec00132948 *)) *(s32 *)njUnitVectorSlot)(&direction);
     func_0025E0A0(direction.x, direction.y, direction.z);

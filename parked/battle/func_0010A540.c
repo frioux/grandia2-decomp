@@ -85,7 +85,7 @@ extern Unit0010A540 btlUnits[];
 extern Party0010A540 *D_00161804;
 extern s8 D_00164F74[];
 extern s32 D_00164AD8[4];
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern Spoils0010A540 btlReward;
 extern Gauge0010A540 D_001656D0;
 extern Save0010A540 btlOptions;
@@ -139,7 +139,7 @@ void func_0010A540(void) {
             D_00164AD8[i] = 0;
         }
     }
-    if (D_00165640 == 2) {
+    if (btlPhase == 2) {
         for (i = 0; (i < 8) && (btlReward.drops[i].count != 0); i++) {
             do {
             }
@@ -163,7 +163,7 @@ void func_0010A540(void) {
         btlOptions.gauge = D_001656D0.gauge;
     }
     *D_00161804->save = btlOptions;
-    if (D_00165640 == 2) {
+    if (btlPhase == 2) {
         func_0010A8F0();
     }
 }

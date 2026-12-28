@@ -37,7 +37,7 @@ typedef struct {
     Ring ring;
 } Gate;
 
-extern Gate *D_001703A0;
+extern Gate *btlTargetMenu;
 extern s32 btlFrameCount;
 extern u32 __fixunssfsi(f32);
 extern double D_00168DF0;
@@ -78,28 +78,28 @@ void func_0013CB10(void) {
     s32 i;
 
     Begin();
-    njTranslate(0, D_001703A0->unit->x, 0.1f, D_001703A0->unit->z);
-    SetYaw(0, (s32)(atan2f(D_001703A0->ring.position->x - D_001703A0->unit->x, D_001703A0->ring.position->z - D_001703A0->unit->z) * 65536.0 / D_00168DF0));
+    njTranslate(0, btlTargetMenu->unit->x, 0.1f, btlTargetMenu->unit->z);
+    SetYaw(0, (s32)(atan2f(btlTargetMenu->ring.position->x - btlTargetMenu->unit->x, btlTargetMenu->ring.position->z - btlTargetMenu->unit->z) * 65536.0 / D_00168DF0));
     pulse = (njSin((btlFrameCount & 0x3F) << 10) + 1.0f) * 0.5f;
-    ring = &D_001703A0->ring;
-    dx = ring->position->x - D_001703A0->unit->x;
-    dz = ring->position->z - D_001703A0->unit->z;
+    ring = &btlTargetMenu->ring;
+    dx = ring->position->x - btlTargetMenu->unit->x;
+    dz = ring->position->z - btlTargetMenu->unit->z;
     if (__builtin_fabsf(dx) < 0.1f) {
         dx = 0.1f;
     }
     if (__builtin_fabsf(dz) < 0.1f) {
         dz = 0.1f;
     }
-    x = (dz * D_001703A0->unit->x / dx - D_001703A0->unit->z) * (dx * dz / (dx * dx + dz * dz));
+    x = (dz * btlTargetMenu->unit->x / dx - btlTargetMenu->unit->z) * (dx * dz / (dx * dx + dz * dz));
     z = -dx / dz * x;
     distance = x * x + z * z;
     length = njSqrt(1690000.0f - distance);
     if (njSqrt(dx * dx + dz * dz) < njSqrt((ring->position->x - x) * (ring->position->x - x) + (ring->position->z - z) * (ring->position->z - z))
-        && njSqrt((D_001703A0->unit->x - x) * (D_001703A0->unit->x - x) + (D_001703A0->unit->z - z) * (D_001703A0->unit->z - z))
+        && njSqrt((btlTargetMenu->unit->x - x) * (btlTargetMenu->unit->x - x) + (btlTargetMenu->unit->z - z) * (btlTargetMenu->unit->z - z))
             < njSqrt((ring->position->x - x) * (ring->position->x - x) + (ring->position->z - z) * (ring->position->z - z))) {
-        length -= njSqrt(D_001703A0->unit->x * D_001703A0->unit->x + D_001703A0->unit->z * D_001703A0->unit->z - distance);
+        length -= njSqrt(btlTargetMenu->unit->x * btlTargetMenu->unit->x + btlTargetMenu->unit->z * btlTargetMenu->unit->z - distance);
     } else {
-        length += njSqrt(D_001703A0->unit->x * D_001703A0->unit->x + D_001703A0->unit->z * D_001703A0->unit->z - (x * x + z * z));
+        length += njSqrt(btlTargetMenu->unit->x * btlTargetMenu->unit->x + btlTargetMenu->unit->z * btlTargetMenu->unit->z - (x * x + z * z));
     }
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);

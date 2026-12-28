@@ -24,17 +24,17 @@ struct Movie {
 
 extern s32 D_00161894;
 extern s32 D_00164B48;          /* 0 running, 1 one frame, 2 paused */
-extern volatile u32 D_00108040;
+extern volatile u32 btlFlags;
 extern volatile s32 D_0016C31C; /* display frames gone by since the last one */
 extern f32 D_0016C320;          /* steps still to run */
-extern Pad D_00161808[2];
+extern Pad btlPads[2];
 extern s32 D_00161890;
 extern s32 D_00161888;
 extern s32 D_0016188C;
 extern s32 btlFrameCount;
 extern s32 D_00161884;
 extern s32 btlStartMode;
-extern void *D_00161870;
+extern void *btlReadFile;
 extern Movie *btlMoviePlayer;
 extern u8 btlOptions[];
 
@@ -90,7 +90,7 @@ s32 func_00109038(void) {
         func_00114ED8();
     }
     if (D_00164B48 != 2) {
-        if (D_00108040 & 0x40000) {
+        if (btlFlags & 0x40000) {
             D_0016C320 += D_0016C31C;
         } else {
             D_0016C320 += 1.0f;
@@ -98,8 +98,8 @@ s32 func_00109038(void) {
     } else {
         D_0016C320 = 1.0f;
     }
-    D_00161808[0] = *((Pad * (*)(s32)) *(s32 *)func_002510F8Slot)(1);
-    D_00161808[1] = *((Pad * (*)(s32)) *(s32 *)func_0025EAD0Slot)(6);
+    btlPads[0] = *((Pad * (*)(s32)) *(s32 *)func_002510F8Slot)(1);
+    btlPads[1] = *((Pad * (*)(s32)) *(s32 *)func_0025EAD0Slot)(6);
     while (D_0016C320 > 0.0f) {
         func_00126A10();
         func_00123750();
@@ -133,10 +133,10 @@ s32 func_00109038(void) {
                 }
             }
         }
-        D_00161808[1].released = 0;
-        D_00161808[1].pressed = 0;
-        D_00161808[0].released = 0;
-        D_00161808[0].pressed = 0;
+        btlPads[1].released = 0;
+        btlPads[1].pressed = 0;
+        btlPads[0].released = 0;
+        btlPads[0].pressed = 0;
         D_0016C320 -= 1.0f;
     }
     if (D_00164B48 != 2) {
@@ -146,11 +146,11 @@ s32 func_00109038(void) {
     {
         Pad *pad = ((Pad * (*)(s32)) *(s32 *)func_002510F8Slot)(1);
 
-        D_00161808[0].pressed = pad->pressed;
-        D_00161808[0].released = pad->released;
+        btlPads[0].pressed = pad->pressed;
+        btlPads[0].released = pad->released;
         pad = ((Pad * (*)(s32)) *(s32 *)func_0025EAD0Slot)(6);
-        D_00161808[1].pressed = pad->pressed;
-        D_00161808[1].released = pad->released;
+        btlPads[1].pressed = pad->pressed;
+        btlPads[1].released = pad->released;
     }
     ((void (*)(void)) *(s32 *)njFogEnableSlot)();
     ((void (*)(s32)) *(s32 *)njTextureFilterModeSlot)(1);
@@ -180,14 +180,14 @@ s32 func_00109038(void) {
     if (D_00161884 < 0) {
         return -1;
     }
-    if (D_00161884 != 0 || ((btlOptions[0x53D] & 0x80) && (D_00161808[1].held & 0x30000) == 0x30000 && (D_00161808[1].pressed & 8))) {
+    if (D_00161884 != 0 || ((btlOptions[0x53D] & 0x80) && (btlPads[1].held & 0x30000) == 0x30000 && (btlPads[1].pressed & 8))) {
         if (btlStartMode == 1) {
-            ((void (*)(void *)) *(s32 *)func_00251F70Slot)(D_00161870);
+            ((void (*)(void *)) *(s32 *)func_00251F70Slot)(btlReadFile);
             func_00108FA8();
             return -1;
         }
         ((void (*)(s32)) *(s32 *)sdStopSlot)(0x7E);
-        ((void (*)(void *)) *(s32 *)func_00251F70Slot)(D_00161870);
+        ((void (*)(void *)) *(s32 *)func_00251F70Slot)(btlReadFile);
         func_00114E50();
         ((void (*)(void)) *(s32 *)njReleaseTextureAllSlot)();
         func_0010F3B0();
@@ -205,7 +205,7 @@ s32 func_00109038(void) {
             return result;
         }
     }
-    if ((D_00161808[1].pressed & 8) && (btlOptions[0x53D] & 0x80)) {
+    if ((btlPads[1].pressed & 8) && (btlOptions[0x53D] & 0x80)) {
         if (D_00164B48 == 0) {
             D_00164B48 = 1;
         } else {
@@ -219,10 +219,10 @@ s32 func_00109038(void) {
             btlMoviePlayer->funcs->pause(btlMoviePlayer, 1);
         }
         D_00164B48 = 2;
-        if (D_00161808[1].pressed & 0x200) {
+        if (btlPads[1].pressed & 0x200) {
             D_00164B48 = 1;
         }
-        if ((D_00161808[1].held & 6) == 6) {
+        if ((btlPads[1].held & 6) == 6) {
             func_0010AC08();
         }
     }
@@ -230,7 +230,7 @@ s32 func_00109038(void) {
         btlFrameCount++;
     }
     if (D_00161894 == 0) {
-        if (D_00108040 & 0x200000) {
+        if (btlFlags & 0x200000) {
             if (D_0016C31C <= 0) {
                 do {
                 } while (D_0016C31C <= 0);
@@ -242,7 +242,7 @@ s32 func_00109038(void) {
                 } while (D_0016C31C <= 0);
             }
     }
-    if (D_00108040 & 0x20000) {
+    if (btlFlags & 0x20000) {
         return ((s32 (*)(void)) *(s32 *)func_0025E1F0_2Slot)();
     }
     return 0;

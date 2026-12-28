@@ -5,7 +5,7 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 extern u8 gSpecialBattlePtr[];
 
 void func_01A40D80(s32 a0) {
@@ -42,7 +42,7 @@ void func_01A40D80(s32 a0) {
         *(s32 *)vC = M(s32, a0, 0xa8);
         M(s32, a0, 0x54)++;
     case 1:
-        if (*(s32 *)(*(s32 *)D_00108368) == 128) {
+        if (*(s32 *)(*(s32 *)btlPhasePtr) == 128) {
             vC = M(s32, a0, 0xa8);
             v10 = M(s32, a0, 0x11c);
             M(s32, a0, 0xa8) = *(s32 *)v10;

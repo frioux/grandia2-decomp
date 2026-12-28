@@ -13,13 +13,13 @@ extern void func_0011A370(s32 *, s32);
 extern void func_00136A68(s32);
 extern void func_00156CA8(s32 *, s32);
 extern s32 func_00159610(s32 *, s32, s32);
-extern s32 D_00108040;
+extern s32 btlFlags;
 extern s32 D_00161888;
 extern s32 D_0016188C;
 extern s32 btlUnits;
 extern s32 D_00164AC8;
 extern s32 D_00164ACC;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern f32 btlAverageSpeed;
 extern s32 D_00165678;
@@ -92,7 +92,7 @@ void func_0011BD68(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_v0 = (*(s32 *)((u8 *)(temp_s0) + 0x10)) - arg1;
     (*(s32 *)((u8 *)(temp_s0) + 0x10)) = temp_v0;
     if (temp_v0 <= 0) {
-        if (D_00108040 & 0x400000) {
+        if (btlFlags & 0x400000) {
             (*(s32 *)((u8 *)(temp_s0) + 0x9C)) = 0;
             (*(s32 *)((u8 *)(temp_s0) + 0x10)) = (s32) (*(s32 *)((u8 *)(temp_s0) + 0xC));
             (*(s32 *)((u8 *)(temp_s0) + 0xF0)) = 0;
@@ -269,12 +269,12 @@ loop_66:
                             }
                         }
                     } else {
-                        var_s5 = &D_00165640;
+                        var_s5 = &btlPhase;
                     }
                     var_s2 = var_s0_4;
                 } else {
                     var_s2 = temp_a0_6;
-                    var_s5 = &D_00165640;
+                    var_s5 = &btlPhase;
                 }
                 var_s1_5 = &btlUnits;
                 var_s0_5 = 0;

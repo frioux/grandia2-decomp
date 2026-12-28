@@ -20,8 +20,8 @@ typedef struct {
     s32 unk4;
 } Help00115C18;
 
-extern Pad00161808 D_00161808;
-extern s32 D_00164B2C;
+extern Pad00161808 btlPads;
+extern s32 btlDebugCursor;
 extern Help00115C18 D_16CBF0;
 extern u8 D_16CBD8[];
 extern Texture001158C0 D_16CBE8;
@@ -44,18 +44,18 @@ void func_00115C18(void) {
     s32 *buffer;
     Help00115C18 *help = &D_16CBF0;
 
-    if (D_00161808.pressed & 0x40) {
-        if (--D_00164B2C < 0) {
-            D_00164B2C = 3;
+    if (btlPads.pressed & 0x40) {
+        if (--btlDebugCursor < 0) {
+            btlDebugCursor = 3;
         }
-    } else if (D_00161808.pressed & 0x80) {
-        if (++D_00164B2C >= 4) {
-            D_00164B2C = 0;
+    } else if (btlPads.pressed & 0x80) {
+        if (++btlDebugCursor >= 4) {
+            btlDebugCursor = 0;
         }
     }
-    if (D_00161808.pressed & 4) {
+    if (btlPads.pressed & 4) {
         if (help->shown == 0) {
-            if (D_00164B2C != 0) {
+            if (btlDebugCursor != 0) {
                 buffer = ((s32 *(*)(s32)) *(s32 *)memAllocSlot)(0x100000);
                 *buffer = 0;
                 ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(&image, buffer, 0x901, 0x400, 0x200);
@@ -65,11 +65,11 @@ void func_00115C18(void) {
                 ((s32 (*)(Texture001158C0 *)) *(s32 *)njLoadTextureSlot)(&D_16CBE8);
                 (*(void (**)(s32 *))memFreeSlot)(buffer);
             }
-        } else if (D_00164B2C == 0) {
+        } else if (btlDebugCursor == 0) {
             (*(void (**)(Texture001158C0 *))njReleaseTextureSlot)(&D_16CBE8);
         }
         help->unk4 = 0;
-        help->shown = D_00164B2C;
+        help->shown = btlDebugCursor;
     }
     MESSAGE(0x10007, D_00167518);
     func_0010E350(2, 10);
@@ -87,7 +87,7 @@ void func_00115C18(void) {
         MESSAGE(0x10008, D_00167558);
         break;
     }
-    switch (D_00164B2C) {
+    switch (btlDebugCursor) {
     case 0:
         MESSAGE(0x4000A, D_00167560);
         break;

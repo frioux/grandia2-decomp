@@ -30,7 +30,7 @@ extern s32 D_00161888;
 extern s32 D_0016188C;
 extern s32 D_00161890;
 extern s32 D_00164B48;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 D_00165644;
 extern s32 btlFrameCount;
 extern s32 D_00165678;
@@ -190,7 +190,7 @@ void func_00108AF0(void) {
     func_00131708();
     func_0012D040();
     func_00147D20();
-    D_00165640 = 1;
+    btlPhase = 1;
     D_0016C31C = 1;
     D_00161888 = 0;
     D_0016188C = 0;

@@ -28,7 +28,7 @@ typedef struct {
     s32 moves[12];
 } Target;
 
-extern Target *D_001703A0;
+extern Target *btlTargetMenu;
 extern u32 D_00161818;
 extern u32 btlUnitMask;
 extern f32 D_00164E98[];
@@ -44,15 +44,15 @@ void func_00139C10(void) {
     u32 bit;
     s32 i;
 
-    if (++D_001703A0->blink >= 0x20) {
-        D_001703A0->blink = 0;
+    if (++btlTargetMenu->blink >= 0x20) {
+        btlTargetMenu->blink = 0;
     }
-    if (D_001703A0->blink < 0x10) {
-        alpha = D_001703A0->blink * 0.03125f;
+    if (btlTargetMenu->blink < 0x10) {
+        alpha = btlTargetMenu->blink * 0.03125f;
     } else {
-        alpha = (0x20 - D_001703A0->blink) * 0.03125f;
+        alpha = (0x20 - btlTargetMenu->blink) * 0.03125f;
     }
-    if (D_001703A0->count >= 0xD) {
+    if (btlTargetMenu->count >= 0xD) {
         {
             Unit *u = &btlUnits[11];
             u32 flags = btlUnitMask;
@@ -64,30 +64,30 @@ void func_00139C10(void) {
         }
         return;
     }
-    chooser = D_001703A0->chooser;
+    chooser = btlTargetMenu->chooser;
     if (D_00161818 & 0x40) {
-        if (--D_001703A0->cursor < 0) {
-            D_001703A0->cursor = D_001703A0->count - 1;
+        if (--btlTargetMenu->cursor < 0) {
+            btlTargetMenu->cursor = btlTargetMenu->count - 1;
         }
     } else if (D_00161818 & 0x80) {
-        if (++D_001703A0->cursor >= D_001703A0->count) {
-            D_001703A0->cursor = 0;
+        if (++btlTargetMenu->cursor >= btlTargetMenu->count) {
+            btlTargetMenu->cursor = 0;
         }
     }
     unit = &btlUnits[chooser->target];
-    if (chooser->target != D_001703A0->units[D_001703A0->cursor]) {
+    if (chooser->target != btlTargetMenu->units[btlTargetMenu->cursor]) {
         SePlay(1, 0);
         alpha = 0.0f;
         {
-            s32 next = D_001703A0->units[D_001703A0->cursor];
+            s32 next = btlTargetMenu->units[btlTargetMenu->cursor];
 
             chooser->target = next;
-            D_001703A0->moved = 3;
+            btlTargetMenu->moved = 3;
             unit = &btlUnits[next];
         }
-        func_00141518(unit, D_001703A0->moves[unit->index]);
-        D_001703A0->position = unit->position;
-        D_001703A0->blink = 0;
+        func_00141518(unit, btlTargetMenu->moves[unit->index]);
+        btlTargetMenu->position = unit->position;
+        btlTargetMenu->blink = 0;
     }
     func_00133320();
     D_00164E98[unit->index] = alpha;

@@ -45,7 +45,7 @@ typedef struct  {
     u8 padDC[0x254 - 0xDC];
 } Unit;
 extern Tutorial *D_00170900;
-extern Pad D_00161808;
+extern Pad btlPads;
 extern Unit btlUnits[];
 extern s32 D_00161884;
 extern s32 D_00161890;
@@ -91,9 +91,9 @@ void TutorialUpdate(void) {
     }
     new_var = tutorial;
     if (new_var->fade >= 2) {
-        D_00161808.released = 0;
-        D_00161808.repeat = 0;
-        D_00161808.pressed = 0;
+        btlPads.released = 0;
+        btlPads.repeat = 0;
+        btlPads.pressed = 0;
     }
     if (tutorial->kind == 2) {
         D_00161890 = 1;
@@ -120,9 +120,9 @@ void TutorialUpdate(void) {
     }
     tutorial->frames = 8;
     if (tutorial->closing > 0) {
-        D_00161808.released = 0;
-        D_00161808.repeat = 0;
-        D_00161808.pressed = 0;
+        btlPads.released = 0;
+        btlPads.repeat = 0;
+        btlPads.pressed = 0;
         if ((--tutorial->closing) <= 0) {
             sdStop(0x7E);
             njWaitVSync();

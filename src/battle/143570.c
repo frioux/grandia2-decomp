@@ -33,7 +33,7 @@ typedef struct {
 extern Menu *D_00170420;
 extern Actor btlUnits[];
 extern Flags btlOptions;
-extern Pad D_00161808;
+extern Pad btlPads;
 extern void BattleFree(void *);
 extern s32 SePlay(s32, s32);
 
@@ -62,32 +62,32 @@ s32 func_00143570(void) {
     }
     if ((u32)(menu->state - 0x10) < 0x10) {
         if (menu->focus < 0x20) {
-            if (D_00161808.pressed & 0x10) {
+            if (btlPads.pressed & 0x10) {
                 SePlay(1, 0);
                 if (--menu->cursor < 0) {
                     menu->cursor = 3;
                 } else if (menu->cursor == 3) {
                     menu->cursor = 7;
                 }
-            } else if (D_00161808.pressed & 0x20) {
+            } else if (btlPads.pressed & 0x20) {
                 SePlay(1, 0);
                 if (++menu->cursor >= 8) {
                     menu->cursor = 4;
                 } else if (menu->cursor == 4) {
                     menu->cursor = 0;
                 }
-            } else if (D_00161808.pressed & 0x40) {
+            } else if (btlPads.pressed & 0x40) {
                 SePlay(1, 0);
                 if ((menu->cursor -= 4) < 0) {
                     menu->cursor += 8;
                 }
-            } else if (D_00161808.pressed & 0x80) {
+            } else if (btlPads.pressed & 0x80) {
                 SePlay(1, 0);
                 if ((menu->cursor += 4) >= 8) {
                     menu->cursor -= 8;
                 }
             }
-            if (D_00161808.pressed & 4) {
+            if (btlPads.pressed & 4) {
                 SePlay(2, 0);
                 if (menu->row >= 2) {
                     menu->values[menu->row - 2] = menu->cursor;
@@ -104,12 +104,12 @@ s32 func_00143570(void) {
                     menu->values[4] = menu->cursor;
                 }
                 menu->focus = 0x20;
-            } else if (D_00161808.pressed & 2) {
+            } else if (btlPads.pressed & 2) {
                 SePlay(3, 0);
                 menu->focus = 0x20;
             }
         } else {
-            if (D_00161808.pressed & 0x10) {
+            if (btlPads.pressed & 0x10) {
                 SePlay(1, 0);
                 if (--menu->row < 0) {
                     if (menu->values[4] == 0) {
@@ -118,7 +118,7 @@ s32 func_00143570(void) {
                         menu->row = 1;
                     }
                 }
-            } else if (D_00161808.pressed & 0x20) {
+            } else if (btlPads.pressed & 0x20) {
                 SePlay(1, 0);
                 menu->row++;
                 if (menu->values[4] == 0) {
@@ -129,7 +129,7 @@ s32 func_00143570(void) {
                     menu->row = 0;
                 }
             }
-            if (D_00161808.pressed & 4) {
+            if (btlPads.pressed & 4) {
                 SePlay(2, 0);
                 if (menu->row == 0) {
                     menu->result = 1;
@@ -142,7 +142,7 @@ s32 func_00143570(void) {
                         menu->cursor = menu->values[4];
                     }
                 }
-            } else if (D_00161808.pressed & 2) {
+            } else if (btlPads.pressed & 2) {
                 SePlay(3, 0);
                 menu->result = -1;
                 menu->state = 0x20;
