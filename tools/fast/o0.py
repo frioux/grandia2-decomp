@@ -2207,6 +2207,8 @@ def rewritten(text, style):
     if "whilenot" in style:     # a test that leaves at the top of an endless loop is its condition
         text = re.sub(r"(?m)^( +)for \(;;\) \{\n +if \((.*)\) (?:\{\n +break;\n +\}|break;)$",
                       r"\1while (!(\2)) {", text)
+    if "orgoto" in style:
+        text = or_goto(text)
     if "postinc" in style:     # `a[n] = x; n++;` as one statement: the address of n is taken first
         text = re.sub(r"(?m)^( +)(\w+)\[(\w+)\] = (.*);\n +\3 = \(\3 \+ 1\);$", r"\1\2[\3++] = \4;", text)
     if "breakfirst" in style:
@@ -2293,6 +2295,25 @@ def break_first(text):
     return "\n".join(lines)
 
 
+def or_goto(text):
+    """`if (a != k) { if (!b) goto L; } body } L:` is `if (a == k || b) { body }`."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        head = re.match(r"( +)if \((\w+) != (\w+)\) \{$", line)
+        if not head or i + 3 >= len(lines):
+            continue
+        skip = re.match(re.escape(head[1]) + r"    if \(!\((.*)\)\) goto (\w+);$", lines[i + 1])
+        if not skip or lines[i + 2] != head[1] + "}":
+            continue
+        label = next((k for k in range(i + 3, len(lines)) if lines[k].strip() == f"{skip[2]}:;"), None)
+        if label is None or lines[label - 1] != head[1][4:] + "}":
+            continue
+        body = ["    " + text for text in lines[i + 3:label - 1]]
+        lines[i:label + 1] = [f"{head[1]}if ({head[2]} == {head[3]} || {skip[1]}) {{", *body, head[1] + "}", lines[label - 1]]
+        return or_goto("\n".join(lines))
+    return text
+
+
 def binary_parts(s):
     """(left, operator, right) of a parenthesised binary expression, or None."""
     if not (s.startswith("(") and balanced(s[1:-1]) and s.endswith(")")):
@@ -2360,7 +2381,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
