@@ -20,36 +20,36 @@ extern void func_00144880(void);
 extern void func_00109A80(void);
 extern void func_00108AF0(void);
 
-#define ALLOC (*(void *(**)(s32))0x1017A8)
+#define ALLOC ((void * (*)(s32)) *(s32 *)0x1017A8)
 
 void func_001085E0(void) {
     if (D_00161800 == 0) {
-        (*(void (**)(void))0x100A50)();
+        ((void (*)(void)) *(s32 *)0x100A50)();
         D_0016C314 = ALLOC(0x100000);
-        (*(void (**)(void *, s32))0x100704)(D_0016C314, 0x4000);
+        ((void (*)(void *, s32)) *(s32 *)0x100704)(D_0016C314, 0x4000);
         D_00161AB0 = ALLOC(0x4400);
-        (*(void (**)(void *, s32))0x100720)(D_00161AB0, 0x100);
-        (*(void (**)(s32, s32))0x101484)(0x100, 6);
+        ((void (*)(void *, s32)) *(s32 *)0x100720)(D_00161AB0, 0x100);
+        ((void (*)(s32, s32)) *(s32 *)0x101484)(0x100, 6);
         func_0010DC80();
     }
     D_0016C310 = ALLOC(0x2000);
-    (*(void (**)(void *, s32, s32))0x100710)(D_0016C310, 0x80, 0);
+    ((void (*)(void *, s32, s32)) *(s32 *)0x100710)(D_0016C310, 0x80, 0);
     D_0016C318 = ALLOC(0x1800);
-    (*(void (**)(void *))0x100718)(D_0016C318);
+    ((void (*)(void *)) *(s32 *)0x100718)(D_0016C318);
     if (D_00161800 == 0) {
         D_00161AFC = ALLOC(0x150);
         D_00161AF4 = ALLOC(0x318);
     }
     D_0016187C = 0;
-    (*(void (**)(void (*)(void)))0x100A3C)(func_001087F0);
+    ((void (*)(void (*)(void))) *(s32 *)0x100A3C)(func_001087F0);
     D_0016189C = 0;
-    (*(void (**)(void (*)(void)))0x10099C)(func_00108818);
-    (*(void (**)(s32, s32))0x103E20)(0x1E, 0xC);
+    ((void (*)(void (*)(void))) *(s32 *)0x10099C)(func_00108818);
+    ((void (*)(s32, s32)) *(s32 *)0x103E20)(0x1E, 0xC);
     ExportTableInit();
     D_00161884 = 0;
     func_00144880();
     if (D_00161884 >= 0) {
-        (*(void (**)(char *))0x100300)(D_00166210);
+        ((void (*)(char *)) *(s32 *)0x100300)(D_00166210);
         D_00161878 = 0;
         func_00109A80();
         if (D_00161884 >= 0) {

@@ -1,4 +1,4 @@
-/* Parked: score 1975. Register numbers in the set up and the order of the corner stores. */
+/* Parked: score 1440. Register numbers in the set up and the order of the corner stores. */
 #include "common.h"
 
 typedef struct {
@@ -58,11 +58,11 @@ void func_0012CA30(void) {
         }
         ground.width = ground.height = splash->mark;
         ground.at = splash->at;
-        (*(void (**)(Ground0012CA30 *, s32, s32))0x100618)(&ground, splash->turn, 0x30);
+        ((void (*)(Ground0012CA30 *, s32, s32)) *(s32 *)0x100618)(&ground, splash->turn, 0x30);
     }
-    (*(s32 (**)(void *))0x100A14)(D_00161AB8);
-    (*(void (**)(s32))0x100A24)(0);
-    (*(void (**)(s32))0x10062C)(1);
+    ((s32 (*)(void *)) *(s32 *)0x100A14)(D_00161AB8);
+    ((void (*)(s32)) *(s32 *)0x100A24)(0);
+    ((void (*)(s32)) *(s32 *)0x10062C)(1);
     quad[0].color = D_001655E8.light[0] + D_001655E8.light[1] + D_001655E8.light[2];
     quad[0].y = quad[1].y = quad[2].y = quad[3].y = 0.01f;
     quad[0].u = quad[0].v = quad[1].u = quad[2].v = 0.0f;
@@ -85,7 +85,7 @@ void func_0012CA30(void) {
         quad[2].z = z;
         quad[3].x = x;
         quad[3].z = z - w;
-        (*(void (**)(Vertex0012CA30 *, s32))0x100628)(quad, 4);
+        ((void (*)(Vertex0012CA30 *, s32)) *(s32 *)0x100628)(quad, 4);
     }
-    (*(void (**)(void))0x100624)();
+    ((void (*)(void)) *(s32 *)0x100624)();
 }

@@ -40,7 +40,7 @@ void func_00135F80(Point00135F80 *out, Frame00135F80 *frame, f32 time, f32 stret
     if (time >= 8.0f) {
         time = 1.0f;
     } else {
-        time = (*(f32 (**)(f32))0x100678)(time);
+        time = ((f32 (*)(f32)) *(s32 *)0x100678)(time);
     }
     x0 = D_00168210[0][i - 1] + (D_00168210[0][i] - D_00168210[0][i - 1]) * time;
     y0 = D_00168210[1][i - 1] + (D_00168210[1][i] - D_00168210[1][i - 1]) * time;

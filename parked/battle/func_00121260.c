@@ -1,4 +1,4 @@
-/* Parked: score 860. The order of the last few stores and two registers. */
+/* Parked: score 252. The order of the last few stores and two registers. */
 #include "common.h"
 
 typedef struct {
@@ -37,8 +37,8 @@ typedef struct {
 extern Slot00121260 D_16D4E8[];
 extern u32 __fixunssfsi(f32);
 
-#define FLUSH (*(void (**)(Point00121260 *, s32))0x1005F8)
-#define TURN (*(s32 (**)(s32, Vec00121260 *, Point00121260 *))0x100414)
+#define FLUSH ((void (*)(Point00121260 *, s32)) *(s32 *)0x1005F8)
+#define TURN ((s32 (*)(s32, Vec00121260 *, Point00121260 *)) *(s32 *)0x100414)
 
 /* Draws the shards of one burst. */
 void func_00121260(s32 slot) {
@@ -51,12 +51,12 @@ void func_00121260(s32 slot) {
     u32 colour;
     s32 i;
 
-    (*(void (**)(s32))0x1005FC)(1);
+    ((void (*)(s32)) *(s32 *)0x1005FC)(1);
     for (i = 11; i >= 0; i--, shard++) {
         if (shard->life > 0.0f) {
-            (*(void (**)(void))0x10087C)();
-            (*(void (**)(s32))0x100A98)(0);
-            (*(void (**)(s32, s32, s32, s32))0x100920)(0, shard->spin[0], shard->spin[1], shard->spin[2]);
+            ((void (*)(void)) *(s32 *)0x10087C)();
+            ((void (*)(s32)) *(s32 *)0x100A98)(0);
+            ((void (*)(s32, s32, s32, s32)) *(s32 *)0x100920)(0, shard->spin[0], shard->spin[1], shard->spin[2]);
             from.y = 0.0f;
             from.x = 0.0f;
             from.z = 15.0f;
@@ -66,7 +66,7 @@ void func_00121260(s32 slot) {
             TURN(0, &from, &point[1]);
             from.x = -12.975f;
             TURN(0, &from, &point[2]);
-            (*(s32 (**)(void))0x10080C)();
+            ((s32 (*)(void)) *(s32 *)0x10080C)();
             y0 = point[0].y;
             y1 = point[1].y;
             y2 = point[2].y;
@@ -94,5 +94,5 @@ void func_00121260(s32 slot) {
             FLUSH(point, 3);
         }
     }
-    (*(void (**)(void))0x1005F4)();
+    ((void (*)(void)) *(s32 *)0x1005F4)();
 }

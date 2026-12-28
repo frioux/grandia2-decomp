@@ -20,12 +20,12 @@ s32 func_00123150(Area123150 *area, Vec3f *point, f32 margin) {
     box[1] = area->top - margin;
     box[4] = area->right + margin;
     box[5] = area->bottom + margin;
-    (*(s32 (**)(void))0x10087C)();
-    (*(void (**)(s32))0x100A98)(0);
-    (*(void (**)(s32, s32))0x100924)(0, -area->angle);
+    ((s32 (*)(void)) *(s32 *)0x10087C)();
+    ((void (*)(s32)) *(s32 *)0x100A98)(0);
+    ((void (*)(s32, s32)) *(s32 *)0x100924)(0, -area->angle);
     local[0] = point->x - area->x;
     local[2] = point->z - area->z;
-    (*(void (**)(s32, f32 *, f32 *))0x100414)(0, local, out);
-    (*(void (**)(void))0x10080C)();
+    ((void (*)(s32, f32 *, f32 *)) *(s32 *)0x100414)(0, local, out);
+    ((void (*)(void)) *(s32 *)0x10080C)();
     return out[0] > box[0] && out[0] < box[4] && out[2] > box[1] && out[2] < box[5];
 }

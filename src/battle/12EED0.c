@@ -1,4 +1,3 @@
-/* Parked: score 270. The load of the model call and its arguments are scheduled differently. */
 #include "common.h"
 
 typedef struct {
@@ -47,19 +46,19 @@ void func_0012EED0(Unit0012EED0 *unit) {
     s32 j;
     s32 index;
 
-    (*(void (**)(s32))0x100594)(0x920);
-    (*(void (**)(u32, s32))0x10097C)(0xFFFFFFFF, 0x800);
-    (*(void (**)(f32, f32))0x1004E0)(0.0f, 1.0f);
+    ((void (*)(s32)) *(s32 *)0x100594)(0x920);
+    ((void (*)(u32, s32)) *(s32 *)0x10097C)(0xFFFFFFFF, 0x800);
+    ((void (*)(f32, f32)) *(s32 *)0x1004E0)(0.0f, 1.0f);
     colour[1] = colour[2] = colour[3] = 0.0f;
     for (i = 1; i <= trail->count; i++) {
         part = (f32)(i - 1) / (f32)(trail->count - 1);
         rest = 1.0f - part;
         colour[0] = trail->from[0] * rest + trail->to[0] * part - 1.0f;
-        (*(void (**)(f32 *))0x100980)(colour);
-        (*(void (**)(f32, f32, f32))0x1004DC)(trail->from[1] * rest + trail->to[1] * part,
+        ((void (*)(f32 *)) *(s32 *)0x100980)(colour);
+        ((void (*)(f32, f32, f32)) *(s32 *)0x1004DC)(trail->from[1] * rest + trail->to[1] * part,
                                               trail->from[2] * rest + trail->to[2] * part,
                                               trail->from[3] * rest + trail->to[3] * part);
-        (*(void (**)(f32, f32, f32))0x1004D8)(0.0f, 1.0f, 0.0f);
+        ((void (*)(f32, f32, f32)) *(s32 *)0x1004D8)(0.0f, 1.0f, 0.0f);
         index = trail->head - i * trail->span / trail->count;
         if (index < 0) {
             index += trail->size;
@@ -75,10 +74,10 @@ void func_0012EED0(Unit0012EED0 *unit) {
         model->scale[0] = pose->scale[0];
         model->scale[1] = pose->scale[1];
         model->scale[2] = pose->scale[2];
-        (*(void (**)(Model0012EED0 *, s32, f32))0x100470)(model, pose->motion, pose->frame);
+        ((void (*)(Model0012EED0 *, s32, f32)) *(s32 *)0x100470)(model, pose->motion, pose->frame);
     }
     colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
-    (*(void (**)(f32 *))0x100980)(colour);
-    (*(void (**)(s32))0x100594)(0x100);
+    ((void (*)(f32 *)) *(s32 *)0x100980)(colour);
+    ((void (*)(s32)) *(s32 *)0x100594)(0x100);
     DrawViewSet(0);
 }

@@ -31,7 +31,7 @@ void func_0012CD08(s32 index) {
     f32 reach;
     s32 i;
 
-    reach = (*(f32 (**)(s32))0x100A44)((s32)(burst->frame * 682.6667f));
+    reach = ((f32 (*)(s32)) *(s32 *)0x100A44)((s32)(burst->frame * 682.6667f));
     for (i = 0; i < 8; i++) {
         Piece12CD08 *piece = burst->piece[i];
 

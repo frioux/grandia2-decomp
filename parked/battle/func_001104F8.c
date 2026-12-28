@@ -21,8 +21,8 @@ void func_001104F8(void) {
     direction.x = view->to.x - view->from.x;
     direction.y = view->to.y - view->from.y;
     direction.z = view->to.z - view->from.z;
-    (*(void (**)(Vec3f *))0x100AA4)(&direction);
+    ((void (*)(Vec3f *)) *(s32 *)0x100AA4)(&direction);
     *(Vec3f *)facing = direction;
     facing[3] = 0.0f;
-    (*(void (**)(Vec3f *, f32 *))0x102228)(&place, facing);
+    ((void (*)(Vec3f *, f32 *)) *(s32 *)0x102228)(&place, facing);
 }

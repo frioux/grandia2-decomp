@@ -1,4 +1,4 @@
-/* Parked: score 2723. Popup set-up; frame and register use still far off. */
+/* Parked: score 2518. Popup set-up; frame and register use still far off. */
 #include "common.h"
 #include "battle.h"
 

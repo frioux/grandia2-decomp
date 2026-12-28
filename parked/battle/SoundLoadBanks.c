@@ -1,4 +1,4 @@
-/* Parked: score 1190. The stores that fill the transfer are scheduled differently. */
+/* Parked: score 757. The stores that fill the transfer are scheduled differently. */
 #include "common.h"
 
 typedef struct {
@@ -46,7 +46,7 @@ void SoundLoadBanks(void) {
 
     D_001657F0 = 0;
     if (D_00161800 == 0) {
-        (*(void (**)(char *))0x100300)(D_00166518);
+        ((void (*)(char *)) *(s32 *)0x100300)(D_00166518);
         for (i = 0; i < 4; i++) {
             if (D_00163708[i].bank != 0) {
                 if (D_001656DC != 0 && D_00163708[i].bank == 3) {
@@ -64,11 +64,11 @@ void SoundLoadBanks(void) {
                 transfer.unk0 = 0;
                 transfer.address = D_00161878;
                 transfer.unkC = 0;
-                (*(void (**)(Transfer0010FA80 *))0x102248)(&transfer);
-                (*(void (**)(void))0x102250)();
+                ((void (*)(Transfer0010FA80 *)) *(s32 *)0x102248)(&transfer);
+                ((void (*)(void)) *(s32 *)0x102250)();
             }
         }
-        (*(void (**)(char *))0x100300)(D_00166520);
+        ((void (*)(char *)) *(s32 *)0x100300)(D_00166520);
         if (func_00144890(D_00161AE0, D_00161878) == 0) {
             return;
         }
@@ -76,20 +76,20 @@ void SoundLoadBanks(void) {
         transfer.data = (void *)D_00161AD8;
         transfer.address = D_00161878;
         transfer.unkC = 0;
-        (*(void (**)(Transfer0010FA80 *))0x102248)(&transfer);
-        (*(void (**)(void))0x102250)();
-        (*(void (**)(char *))0x100300)(D_00166530);
+        ((void (*)(Transfer0010FA80 *)) *(s32 *)0x102248)(&transfer);
+        ((void (*)(void)) *(s32 *)0x102250)();
+        ((void (*)(char *)) *(s32 *)0x100300)(D_00166530);
     }
     D_0016CB38 = 0;
     D_0016CB3C = 0x40;
     D_0016CB44 = 0;
     D_0016CB40 = 0;
     D_0016CB34 = 0;
-    (*(void (**)(f32))0x102204)(10.0f);
+    ((void (*)(f32)) *(s32 *)0x102204)(10.0f);
     channel.volume = 0xFF;
     channel.pitch = 0;
     for (j = 0; j < 0x80; j++) {
         channel.voice = j;
-        (*(void (**)(void *))0x10221C)(&channel);
+        ((void (*)(void *)) *(s32 *)0x10221C)(&channel);
     }
 }

@@ -40,6 +40,6 @@ void func_00130550(s32 unused, s32 slot) {
         d.y += e->base->y;
         d.z += e->base->z;
         e->points[e->index].offset = d;
-        (*(void (**)(Vec3 *))0x100AA4)(&e->points[e->index].offset);
+        ((void (*)(Vec3 *)) *(s32 *)0x100AA4)(&e->points[e->index].offset);
     }
 }

@@ -70,14 +70,14 @@ void func_0011B338(Object0011B338 *object) {
             return;
         }
         if (object->alpha < 1.0f) {
-            (*(void (**)(s32))0x100594)(0x920);
-            (*(void (**)(u32, s32))0x10097C)(0xFFFFFFFF, 0x800);
+            ((void (*)(s32)) *(s32 *)0x100594)(0x920);
+            ((void (*)(u32, s32)) *(s32 *)0x10097C)(0xFFFFFFFF, 0x800);
             colour[1] = colour[2] = colour[3] = 0.0f;
             colour[0] = object->alpha - 1.0f;
-            (*(void (**)(f32 *))0x100980)(colour);
+            ((void (*)(f32 *)) *(s32 *)0x100980)(colour);
         }
         func_0011B920(object->type);
-        (*(void (**)(void *))0x100A14)(object->texture);
+        ((void (*)(void *)) *(s32 *)0x100A14)(object->texture);
 //{
         model = object->model;
 //|
@@ -97,7 +97,7 @@ void func_0011B338(Object0011B338 *object) {
         model->scale = object->scale;
 //}
         if (D_00164ED0 >= 0) {
-            (*(void (**)(s32, f32))0x100970)(object->motion, object->frame);
+            ((void (*)(s32, f32)) *(s32 *)0x100970)(object->motion, object->frame);
             if (!func_00122150(&object->pos, object)) {
                 func_001187E0(object->model);
                 if (D_00164E98[object->type] > 0.0f || (object->flags & 0x10)) {
@@ -110,18 +110,18 @@ void func_0011B338(Object0011B338 *object) {
         } else {
             if (!func_00122150(&object->pos, object)) {
                 if (object->blended == 0) {
-                    (*(void (**)(Model0011B338 *, s32, f32))0x100470)(object->model, object->motion, object->frame);
+                    ((void (*)(Model0011B338 *, s32, f32)) *(s32 *)0x100470)(object->model, object->motion, object->frame);
                 } else {
-                    (*(void (**)(Model0011B338 *, s32, s32, f32))0x10047C)(object->model, object->motion, object->blended, object->frame);
+                    ((void (*)(Model0011B338 *, s32, s32, f32)) *(s32 *)0x10047C)(object->model, object->motion, object->blended, object->frame);
                 }
                 if (D_00164E98[object->type] > 0.0f || (object->flags & 0x10)) {
                     DrawViewSet(0);
                 }
             } else {
                 if (object->blended == 0) {
-                    (*(void (**)(Model0011B338 *, s32, f32))0x100488)(object->model, object->motion, object->frame);
+                    ((void (*)(Model0011B338 *, s32, f32)) *(s32 *)0x100488)(object->model, object->motion, object->frame);
                 } else {
-                    (*(void (**)(Model0011B338 *, s32, s32, f32))0x100494)(object->model, object->motion, object->blended, object->frame);
+                    ((void (*)(Model0011B338 *, s32, s32, f32)) *(s32 *)0x100494)(object->model, object->motion, object->blended, object->frame);
                 }
             }
         }
@@ -129,8 +129,8 @@ void func_0011B338(Object0011B338 *object) {
             func_0012EED0(object);
         }
         colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
-        (*(void (**)(f32 *))0x100980)(colour);
-        (*(void (**)(s32))0x100594)(0x100);
+        ((void (*)(f32 *)) *(s32 *)0x100980)(colour);
+        ((void (*)(s32)) *(s32 *)0x100594)(0x100);
         func_0011B920(object->type);
     }
     if (object->after != NULL) {

@@ -1,4 +1,4 @@
-/* Parked: score 1585. The order of the loads and stores of the light differs. */
+/* Parked: score 1525. The order of the loads and stores of the light differs. */
 #include "common.h"
 
 typedef struct {
@@ -70,7 +70,7 @@ void func_001215C0(void) {
     light->unkC = 1.0f;
     light->unk24 = 1.0f;
     light->unk28 = 1.0f;
-    (*(void (**)(f32 *))0x100AA4)(light->direction);
+    ((void (*)(f32 *)) *(s32 *)0x100AA4)(light->direction);
     for (i = 0; i < 16; i++) {
         light->lamp[i].unk0 = 0;
     }
@@ -93,7 +93,7 @@ void func_001215C0(void) {
     D_00164E58[3] = 0.0f;
     D_00164E58[7] = 0.0f;
     D_00164E58[11] = 0.0f;
-    (*(void (**)(void))0x103308)();
-    (*(void (**)(s32))0x103358)(1);
-    (*(void (**)(f32))0x103360)(10000.0f);
+    ((void (*)(void)) *(s32 *)0x103308)();
+    ((void (*)(s32)) *(s32 *)0x103358)(1);
+    ((void (*)(f32)) *(s32 *)0x103360)(10000.0f);
 }

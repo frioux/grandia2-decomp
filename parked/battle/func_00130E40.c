@@ -6,9 +6,9 @@ extern s32 *D_0016F278[16];
 extern void func_0012FF00(s32 *);
 extern void func_00130658(void);
 
-#define mSetBlend(a, b) (*(void (**)(s32, s32))0x100588)(a, b)
-#define mDrawBegin(a) (*(void (**)(s32))0x1005FC)(a)
-#define mDrawEnd() (*(void (**)(void))0x1005F4)()
+#define mSetBlend(a, b) ((void (*)(s32, s32)) *(s32 *)0x100588)(a, b)
+#define mDrawBegin(a) ((void (*)(s32)) *(s32 *)0x1005FC)(a)
+#define mDrawEnd() ((void (*)(void)) *(s32 *)0x1005F4)()
 
 /* Draws the point trails. */
 void func_00130E40(void) {

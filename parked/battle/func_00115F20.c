@@ -51,8 +51,8 @@ void func_00115F20(void) {
     sprite.uv[2].v = 240;
     sprite.uv[3].u = 160;
     sprite.uv[3].v = 240;
-    (*(void (**)(void *))0x100A14)(D_16CBE8);
-    (*(void (**)(s32))0x100A24)(0);
+    ((void (*)(void *)) *(s32 *)0x100A14)(D_16CBE8);
+    ((void (*)(s32)) *(s32 *)0x100A24)(0);
     if (D_16CBF0.started != 0) {
         for (i = 0; i < 4; i++) {
             sprite.color[i] = 0x80FFFFFF;
@@ -61,7 +61,7 @@ void func_00115F20(void) {
     } else {
         D_16CBF0.started = 1;
     }
-    (*(void (**)(s32))0x1008E4)(0);
+    ((void (*)(s32)) *(s32 *)0x1008E4)(0);
     for (i = 0; i < 4; i++) {
         sprite.color[i] = 0xFFFFFFFF;
     }

@@ -30,13 +30,13 @@ void func_00115A70(void) {
     Quad00115A70 quad;
     s32 i;
 
-    (*(void (**)(s32))0x100A68)(0);
-    (*(s32 (**)(void *))0x100A14)(D_0016CBE8);
-    (*(void (**)(s32))0x100A24)(0);
+    ((void (*)(s32)) *(s32 *)0x100A68)(0);
+    ((s32 (*)(void *)) *(s32 *)0x100A14)(D_0016CBE8);
+    ((void (*)(s32)) *(s32 *)0x100A24)(0);
     switch (fade->state) {
     case 0:
         fade->color = 0xFFFFFFFF;
-        (*(void (**)(s32))0x1008E4)(0);
+        ((void (*)(s32)) *(s32 *)0x1008E4)(0);
         fade->state++;
     case 1:
         if (fade->color > 0xFF606060) {
@@ -99,5 +99,5 @@ void func_00115A70(void) {
         func_0010B130(&quad);
         break;
     }
-    (*(void (**)(s32))0x100A68)(1);
+    ((void (*)(s32)) *(s32 *)0x100A68)(1);
 }

@@ -86,24 +86,24 @@ void func_00108AF0(void) {
     if (D_00161800 == 0) {
         void *spare;
 
-        (*(void (**)(s32 *, s32 *))0x1017B8)(&width, &height);
-        spare = (*(s32 *(**)(s32))0x1017A8)(height + 0xFFDFFFE0);
-        D_00161878 = (*(s32 *(**)(s32))0x1017A8)(0x200000);
-        (*(void (**)(void *))0x101798)(spare);
+        ((void (*)(s32 *, s32 *)) *(s32 *)0x1017B8)(&width, &height);
+        spare = ((s32 * (*)(s32)) *(s32 *)0x1017A8)(height + 0xFFDFFFE0);
+        D_00161878 = ((s32 * (*)(s32)) *(s32 *)0x1017A8)(0x200000);
+        ((void (*)(void *)) *(s32 *)0x101798)(spare);
     } else {
         D_00161878 = D_00161804->buffer;
         D_00161804->buffer = NULL;
     }
-    (*(void (**)(s32))0x100594)(0x100);
-    (*(void (**)(u32, s32))0x10097C)(0xFFFFFFFF, 0);
+    ((void (*)(s32)) *(s32 *)0x100594)(0x100);
+    ((void (*)(u32, s32)) *(s32 *)0x10097C)(0xFFFFFFFF, 0);
     color.r = color.g = color.b = color.a = 1.0f;
-    (*(void (**)(Color108AF0 *))0x100980)(&color);
-    (*(void (**)(s32))0x100A5C)(0);
-    (*(void (**)(s32))0x100A68)(0);
-    (*(void (**)(s32))0x100A64)(3);
-    (*(void (**)(s32))0x100968)(0x80);
-    (*(void (**)(s32))0x100958)(0);
-    (*(void (**)(s32, s32, s32))0x100954)(0, 0, 0);
+    ((void (*)(Color108AF0 *)) *(s32 *)0x100980)(&color);
+    ((void (*)(s32)) *(s32 *)0x100A5C)(0);
+    ((void (*)(s32)) *(s32 *)0x100A68)(0);
+    ((void (*)(s32)) *(s32 *)0x100A64)(3);
+    ((void (*)(s32)) *(s32 *)0x100968)(0x80);
+    ((void (*)(s32)) *(s32 *)0x100958)(0);
+    ((void (*)(s32, s32, s32)) *(s32 *)0x100954)(0, 0, 0);
     gSpecialBattle = 0;
     if (D_00161800 != 0) {
         if (D_00164F50[0x53F] & 1) {

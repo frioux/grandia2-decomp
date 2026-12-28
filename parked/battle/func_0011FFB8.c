@@ -37,10 +37,10 @@ void func_0011FFB8(Spark0011FFB8 *spark) {
     s32 count;
     s32 kind;
 
-    (*(s32 (**)(s32, s32))0x100588)(0, 8);
-    (*(void (**)(s32, s32))0x100588)(1, 10);
-    (*(void (**)(void *))0x100A14)(D_00161AC0);
-    (*(void (**)(s32))0x100884)(1);
+    ((s32 (*)(s32, s32)) *(s32 *)0x100588)(0, 8);
+    ((void (*)(s32, s32)) *(s32 *)0x100588)(1, 10);
+    ((void (*)(void *)) *(s32 *)0x100A14)(D_00161AC0);
+    ((void (*)(s32)) *(s32 *)0x100884)(1);
     color = -0x5F90;
     if (spark->kind >= 5) {
         color = 0xFF70FFA0;
@@ -53,9 +53,9 @@ void func_0011FFB8(Spark0011FFB8 *spark) {
         color = (color & 0xFFFFFF) | ((s32)((128 - spark->time) * 255 * 0.015625f) << 24);
     }
     if (kind == 2 || kind == 5 || kind == 7) {
-        (*(void (**)(s32, u32))0x1009F4)(0x17, color);
+        ((void (*)(s32, u32)) *(s32 *)0x1009F4)(0x17, color);
     } else {
-        (*(void (**)(s32, u32))0x1009F4)(0x18, color);
+        ((void (*)(s32, u32)) *(s32 *)0x1009F4)(0x18, color);
     }
     sprite.flags = 4;
     count = 12;
@@ -67,5 +67,5 @@ void func_0011FFB8(Spark0011FFB8 *spark) {
         sprite.color = bit->color;
         func_001191E8(&sprite, D_001676F0, bit->x, bit->y, bit->z, 0.29411763f);
     }
-    (*(void (**)(void))0x100880)();
+    ((void (*)(void)) *(s32 *)0x100880)();
 }

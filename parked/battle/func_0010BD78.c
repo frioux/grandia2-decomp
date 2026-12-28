@@ -55,7 +55,7 @@ void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *
         }
         for (i = digits; i > 0; i--) {
             sprite->u = sprite->x + font->minus.left;
-            (*(void (**)(Sprite0010BD78 *, f32))0x100600)(sprite, alpha);
+            ((void (*)(Sprite0010BD78 *, f32)) *(s32 *)0x100600)(sprite, alpha);
             sprite->x += font->minus.advance;
         }
     } else if (value <= 0) {
@@ -64,7 +64,7 @@ void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *
             sprite->x -= font->glyph[0].advance;
         }
         sprite->u = sprite->x + font->glyph[0].left;
-        (*(void (**)(Sprite0010BD78 *, f32))0x100600)(sprite, alpha);
+        ((void (*)(Sprite0010BD78 *, f32)) *(s32 *)0x100600)(sprite, alpha);
         sprite->x += font->glyph[0].advance;
     } else {
         first = func_0010BAF0(value, work.v);
@@ -77,7 +77,7 @@ void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *
         for (i = first; i < 8; i++) {
             sprite->uv = font->glyph[work.v[i]].uv;
             sprite->u = sprite->x + font->glyph[work.v[i]].left;
-            (*(void (**)(Sprite0010BD78 *, f32))0x100600)(sprite, alpha);
+            ((void (*)(Sprite0010BD78 *, f32)) *(s32 *)0x100600)(sprite, alpha);
             sprite->x += font->glyph[work.v[i]].advance;
         }
     }

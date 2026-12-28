@@ -21,8 +21,8 @@ void func_00126680(void) {
         D_001656E8.distance = D_16D768.distance;
         return;
     }
-    t = 1.0f - (*(f32 (**)(f32, f32))0x101968)((f32)D_16D768.time / (f32)D_16D768.duration, 3.0f);
-    eased = ((*(f32 (**)(s32))0x100598)((s32)((f32)D_16D768.time / (f32)D_16D768.duration * 32768.0f)) + 1.0f) * 0.5f;
+    t = 1.0f - ((f32 (*)(f32, f32)) *(s32 *)0x101968)((f32)D_16D768.time / (f32)D_16D768.duration, 3.0f);
+    eased = (((f32 (*)(s32)) *(s32 *)0x100598)((s32)((f32)D_16D768.time / (f32)D_16D768.duration * 32768.0f)) + 1.0f) * 0.5f;
     D_001656E8.distance = D_16D768.from_distance + (D_16D768.distance - D_16D768.from_distance) * t;
     D_001656E8.target.x = D_16D768.from.x + (D_16D768.x - D_16D768.from.x) * t;
     D_001656E8.target.y = D_16D768.from.y + (D_16D768.y - D_16D768.from.y) * t;
