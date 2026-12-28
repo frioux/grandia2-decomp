@@ -1,4 +1,4 @@
-/* PARKED at score 2530: constant registers and loop pointers differ; rodata of the four doubles differs. */
+/* PARKED at score 2490: constant registers and loop pointers differ; rodata of the four doubles differs. */
 #include "common.h"
 
 typedef struct {
@@ -151,14 +151,14 @@ void func_00185F28(void) {
                     pitch = 0x4000;
                 } else {
                     if (dirZ < 0.0f) {
-                        yaw = (s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283185307179586);
+                        yaw = (s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184);
                     } else
                         if (dirX < 0.0f) {
-                        yaw = 0x8000 - ((s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283185307179586));
+                        yaw = 0x8000 - ((s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184));
                     } else {
-                        yaw = (-0x8000) - ((s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283185307179586));
+                        yaw = (-0x8000) - ((s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184));
                     }
-                    pitch = (s32) (((*((f32 (**)(f32)) 0x101908))(dirY) * 65536.0) / 6.283185307179586);
+                    pitch = (s32) (((*((f32 (**)(f32)) 0x101908))(dirY) * 65536.0) / 6.283184);
                 }
                 (*((void (**)(void)) 0x10087C))();
                 angle = 0;
