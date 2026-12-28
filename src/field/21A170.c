@@ -1,4 +1,3 @@
-/* score 190 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct S21A170Node {
@@ -47,7 +46,7 @@ void func_0021A170(void) {
     }
     if (D_0023AF5C != 0) {
         node = D_0023AF5C;
-        for (i = 2; i < 5; i++) {
+                for (i = 2; i < 5 && node != 0; i++) {
             body = ((S21A170Body *) (D_0024945C + 8)) + node->index;
             (*((void (**)(s32, s32)) 0x10338C))(i, 1);
             (*((void (**)(s32, f32, f32, f32)) 0x103374))(i, node->pos[0], node->pos[1], node->pos[2]);
@@ -59,14 +58,8 @@ void func_0021A170(void) {
                 (*((void (**)(s32)) 0x10335C))(D_0023AF20);
             } else {
                 (*((void (**)(s32, s32)) 0x10337C))(i, 0);
-                node = node->next;
             }
-            if (node == 0) {
-                do {
-                    break;
-                }
-                while (0);
-            }
+            node = node->next;
         }
     }
     (*((s32 (**)(void)) 0x10087C))();
