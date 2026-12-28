@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 1445 */
+/* score 1425 */
 #include "common.h"
 typedef struct sceSifCmdHdr {
       u32 psize : 8;
@@ -109,7 +109,7 @@ void func_002A7F48(sceSifServeData *sd) {
     void *rec;
     s32 len;
     s32 count;
-    s32 id;
+    u8 id;
     s32 i;
     len = 0;
     rec = sd->func(sd->fno, sd->buff, sd->size);

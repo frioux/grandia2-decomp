@@ -1,4 +1,4 @@
-/* score 710: block layout of the disc status test and the return-2 tails differ. */
+/* score 675: block layout of the disc status test and the return-2 tails differ. */
 #include "common.h"
 
 /* G: 8 */
@@ -111,11 +111,11 @@ s32 func_00277448(void) {
                 s32 x = D_004017A0->voices[D_0040185C].position;
 
                 D_00401838++;
-                D_00401A08 = x;
                 D_00401A2C = x;
                 D_0040186C = 0;
                 D_00401828 = 0;
                 D_00401A04 = x;
+                D_00401A08 = x;
             }
             movInit();
         }

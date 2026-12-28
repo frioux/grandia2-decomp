@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 762 */
+/* score 757 */
 #include "common.h"
 typedef struct _sif_rpc_data {
       void *paddr;
@@ -100,7 +100,7 @@ s32 func_002A9280(s32 arg0, s32 len, void *src, s32 *out) {
     if (sceSifCallRpc(&_sceSifLoadClient, 7, 0, &_sceSifLoadBuf, 0x200, &_sceSifLoadBuf, 8, 0, 0) < 0) {
         return 0xFFFEFFFF;
     }
-    r = _sceSifLoadBuf.module.result;
     *out = _sceSifLoadBuf.module.argLen;
+    r = _sceSifLoadBuf.module.result;
     return r;
 }

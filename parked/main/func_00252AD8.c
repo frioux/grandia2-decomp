@@ -1,4 +1,4 @@
-/* score 1205: the slot and port registers are swapped; the fill of the answer is scheduled differently. */
+/* score 970: the slot and port registers are swapped; the fill of the answer is scheduled differently. */
 #include "common.h"
 
 typedef struct  {
@@ -126,9 +126,9 @@ s32 func_00252AD8(s32 slot, Info *info) {
                         break;
                 }
                 D_002E6530[port].last = st.type;
-                D_002E6530[port].state.type = st.type;
-                D_002E6530[port].state.free = st.free;
                 D_002E6530[port].state.format = st.format;
+                D_002E6530[port].state.free = st.free;
+                D_002E6530[port].state.type = st.type;
                 if (st.type == 2) {
                     func_00254C20(slot, 0x12, 0x41, 0, port);
                 }
@@ -165,9 +165,9 @@ s32 func_00252AD8(s32 slot, Info *info) {
     port = func_002528F0(slot);
     memset(info, 0, 0x38);
     {
-        s32 type = D_002E6530[port].state.type;
         s32 free = D_002E6530[port].state.free;
         s32 format = D_002E6530[port].state.format;
+        s32 type = D_002E6530[port].state.type;
         if (type == 2) {
             Fill(info, free);
             return (format != 0) ? (0) : (-0xFD);

@@ -1,5 +1,5 @@
 /* Third-party library code (newlib): see THIRD_PARTY.md. */
-/* score 830: memcmp; the disc keeps the pointers in a0/a1 and advances the
+/* score 660: memcmp; the disc keeps the pointers in a0/a1 and advances the
  * second with movz. */
 #include "common.h"
 
@@ -11,8 +11,8 @@ s32 func_002AB880(const u8 *s1, const u8 *s2, u32 n) {
             s128 x = *((const s128 *)s1)++;
             s128 y = *(const s128 *)s2;
             asm("pxor %0,%1,%2" : "=r"(d) : "r"(y), "r"(x));
-            asm("pcpyud %0,%1,%2" : "=r"(hi) : "r"(d), "r"(n));
             asm("or %0,%1,%2" : "=r"(hi) : "r"(hi), "r"(d));
+            asm("pcpyud %0,%1,%2" : "=r"(hi) : "r"(d), "r"(n));
             if (hi != 0) {
                 ((const s128 *)s1)--;
                 break;

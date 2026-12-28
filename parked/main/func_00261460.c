@@ -1,4 +1,4 @@
-/* score 770: registers of the header set-up and the order of the zero stores. */
+/* score 660: registers of the header set-up and the order of the zero stores. */
 #include "common.h"
 
 typedef struct {
@@ -60,9 +60,9 @@ void func_00261460(s16 *indices) {
     count = flags & 0x3FFF;
     extra = (flags & 0xC000) >> 14;
     points = D_002E6C0C;
-    D_B891B8.unk18 = 5;
     D_B891B8.unk1C = (D_002E718C << 4) | D_002E7190;
     D_B891B8.unk20 = 0x1000;
+    D_B891B8.unk18 = 5;
     D_B891B8.unk28 = 3;
     D_B891B8.unk10 = 0;
     D_B891B8.unk2C = 0;
@@ -80,12 +80,12 @@ void func_00261460(s16 *indices) {
 
             v->x = p->x;
             v->y = p->y;
+            v++;
             v->z = p->z;
             v->unk20 = 0;
-            v->unk24 = 0;
             v->unk28 = 0;
             v->q = 0.4f;
-            v++;
+            v->unk24 = 0;
         }
         indices += extra;
     }

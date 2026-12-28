@@ -1,4 +1,4 @@
-/* score 720, 42 rows differ: 252 bytes against the disc's 248. */
+/* score 705, 42 rows differ: 252 bytes against the disc's 248. */
 #include "common.h"
 
 typedef struct {
@@ -16,8 +16,8 @@ extern void scePrintf(const char *);
 
 E *func_00267BE8(s32 key) {
     E *e = D_00BB5C18;
-    E *empty = 0;
     s32 used = 0;
+    E *empty = 0;
     s32 i;
 
     for (i = 0; i < 500; i++, e++) {
