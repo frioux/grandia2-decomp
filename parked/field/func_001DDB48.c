@@ -25,7 +25,7 @@ extern s32 D_00239E88;
 void func_001DBCC0(VuVec4 *, VuVec4 *);
 void func_001DBC90(VuVec4 *, f32);
 void func_001DBBD0(VuVec4 *, VuVec4 *, VuVec4 *);
-void func_001DC7C0(VuVec4 *, f32);
+s32 func_001DC7C0(VuVec4 *, f32);
 s32 func_001DE7B8(VuVec4 *, VuVec4 *, f32, Entry *);
 f32 func_001DEEE0(VuVec4 *, Entry *);
 
