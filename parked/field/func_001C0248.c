@@ -5,7 +5,7 @@
 
 extern FieldPad *D_00239834;
 extern u16 D_002397EC;
-extern s8 D_002425C8[];
+extern u8 D_002425C8[];
 extern void MsgPlaySound(s32 sound);
 
 static inline s32 Zero(s32 page, s32 other, s32 zero) {

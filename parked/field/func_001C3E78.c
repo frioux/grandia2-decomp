@@ -1,4 +1,4 @@
-/* Score 1211: right length; registers, operands or order differ. */
+/* Score 1150: right length; registers and the order of the setup differ. */
 #include "common.h"
 
 typedef struct  {
@@ -90,10 +90,10 @@ void func_001C3E78(void) {
     s32 selling = D_00246BCC;
     MovingWindow *window;
     s32 i;
-    window = D_0023848C;
-    sprite.tlist = &D_002397D0;
-    sprite.ang = 0;
     sprite.tanim = D_00238370;
+    sprite.tlist = &D_002397D0;
+    window = D_0023848C;
+    sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;

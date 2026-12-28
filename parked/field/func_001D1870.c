@@ -65,13 +65,11 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
     y = box->y;
     z = box->z;
     if (box->parent != 0) {
-        z += box->parent->z;
         x += box->parent->x;
         y += box->parent->y;
+        z += box->parent->z;
     }
-    sx = 1.0f;
-    sy = 1.0f;
-    sz = 1.0f;
+    sx = sy = sz = 1.0f;
     if (flags & 8) {
         sx = box->scale[0];
         sy = box->scale[1];

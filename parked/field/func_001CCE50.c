@@ -1,4 +1,4 @@
-/* Score 530: right length; registers, operands or order differ. */
+/* Score 160: close; the floor push and the velocity clamp. */
 #include "common.h"
 
 typedef struct  {
@@ -44,32 +44,41 @@ void func_001CCE50(Obj1CCE50 *o) {
     f32 y;
     f32 z;
     f32 flat;
+    f32 speed;
     u32 touch;
     Model1CCE50 *m;
     Model1CCE50 *model;
     Floor1CCE50 *floor;
     model = o->model;
-    if (o->speed > 11.99f) {
+    speed = o->speed;
+    if (speed > 11.99f) {
         func_00213B48();
     }
     if (o->extra != 0) {
         func_001CE748(o, o->extra);
     }
     floor = o->floor;
-    if (((floor != 0) && (floor->type == 0x10)) && (floor->flags & 1)) {
-        do {
+    do {
+        if (((floor != 0) && (floor->type == 0x10)) && (floor->flags & 1)) {
+            do {
+            }
+            while (0);
+            model->pos[0] += floor->move[0];
+            model->pos[1] += floor->move[1];
+            model->pos[2] += floor->move[2];
         }
-        while (0);
-        model->pos[0] += floor->move[0];
-        model->pos[1] += floor->move[1];
-        model->pos[2] += floor->move[2];
     }
+    while (0);
     do {
     }
     while (0);
     if (o->flags & 4) {
-        if ((floor == 0) || (!(o->speed < 0.01f))) {
-            o->velY -= (floor != 0) ? (8.166667f) : (16.333334f);
+        if ((floor == 0) || (!(speed < 0.01f))) {
+            if (floor != 0) {
+                *((volatile f32 *) (&o->velY)) = o->velY - 8.166667f;
+            } else {
+                *((volatile f32 *) (&o->velY)) = o->velY - 16.333334f;
+            }
             if (o->velY < (-200.0f)) {
                 o->velY = -200.0f;
             }
@@ -79,15 +88,19 @@ void func_001CCE50(Obj1CCE50 *o) {
     y = o->velY;
     z = o->velZ;
     len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    do {
+    }
+    while (0);
     o->unk5 = 0;
     if (!(len < 0.01f)) {
+        m = o->model;
         touch = (o->flags >> 10) & 3;
         if (touch & 2) {
             touch |= 4;
         }
         if (touch != 0) {
             D_00239E84 = touch;
-            o->floor = func_001DE748(o->model->pos, &o->velX, 40.0f);
+            o->floor = func_001DE748(m->pos, &o->velX, 40.0f);
             o->unk5 = D_00239E88;
         }
     }
