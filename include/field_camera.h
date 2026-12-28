@@ -48,6 +48,7 @@ typedef struct {
     s32 total;
     s32 period;
     s32 mode;
+    s32 turnDir;        /* turns only, 0 the short way, 1 up, 2 down */
 } CamScrInterpCmd;
 
 /* in place of a value's float bits in a script */
