@@ -1,4 +1,3 @@
-/* PARKED at score 20: two registers swapped in the last three stores. */
 #include "common.h"
 
 typedef struct {
@@ -46,7 +45,6 @@ void func_001A2628(void) {
     }
     D_002397C8.entries = D_00239930;
     D_002397C8.count = 0xA;
-    do {
-        func_001A2048(&D_002397C8);
-    } while (0);
+    func_001A2048(&D_002397C8);
+    NO_TAIL_CALL();
 }
