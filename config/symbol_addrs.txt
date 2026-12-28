@@ -463,3 +463,4 @@ sceMpegGetPicture = 0x00288238; // library, decodes one picture
 sceMpegIsEnd = 0x00288350; // library, the decoder has seen the end of the stream
 sceMpegReset = 0x00288370; // library, resets the decoder
 sceMpegInit = 0x00287F10; // library, sets the decoder library up
+movStop = 0x00277650; // ends the threads, closes the movie's two files and waits for the disc drive to settle
