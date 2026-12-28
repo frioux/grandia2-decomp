@@ -38,6 +38,7 @@ from match import ALIASES, Object, resolver, symbol_table  # noqa: E402
 OUT = ROOT / "build/modules"
 ROM = OUT / "modules.rom"
 INDEX = OUT / "index.json"
+SKEWS = OUT / "skew.txt"
 ASM = ROOT / "asm/modules"
 SRC = ROOT / "src/modules"
 BASE = BY_NAME["modules"].vram
@@ -377,6 +378,8 @@ def split():
              "functions": {f"{a:08X}": {k: g[k] for k in ("size", "instances", "tables", "module")}
                            for a, g in sorted(groups.items())}}
     INDEX.write_text(json.dumps(index))
+    # for g2cc: where, modulo 16, each function's jump tables are
+    SKEWS.write_text("".join(f"{a} {min(f['tables']) % 16}\n" for a, f in index["functions"].items() if f["tables"]))
     total = sum(g["size"] for g in groups.values())
     copies = sum(g["size"] * len(g["instances"]) for g in groups.values())
     print(f"modules: {len(modules)} modules, {len(groups)} different functions ({total} bytes), "

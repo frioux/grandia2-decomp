@@ -71,7 +71,7 @@ image unattended in PCSX2, and `make mod` builds modified code
 
 `make setup` downloads both from
 [decomp.me's compiler archive](https://github.com/decompme/compilers).
-`tools/compile.py` is the recipe. Quirks:
+`tools/fast/g2cc.c` is the recipe. Quirks:
 
 - The compiler's assembly must go through that old `ee-as`: current GNU `as`
   rejects some of it, and fills delay slots and float hazards differently.
