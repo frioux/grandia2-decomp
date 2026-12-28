@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -41,7 +42,7 @@ void func_002252C8(void) {
     S249738 *pos;
 
     func_002249A0();
-    (*(void (**)(s32))0x100A28)(0x1000);
+    njSetTextureNumG(0x1000);
     v[0].u = 0.0f;
     v[0].v = 0.0f;
     v[0].color = 0x7FFFFFFF;
@@ -70,7 +71,7 @@ void func_002252C8(void) {
             v[3].y = pos->y + D_249738[3].y;
             v[3].z = pos->z + D_249738[3].z;
             drawn++;
-            (*(void (**)(S2252C8Vert *, s32, s32))0x100620)(v, 4, 0);
+            njDrawTexture3D(v, 4, 0);
             if (drawn >= 0x11) {
                 break;
             }

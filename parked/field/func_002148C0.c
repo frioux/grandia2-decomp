@@ -1,5 +1,6 @@
 /* score 1332 - 4 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -15,7 +16,7 @@ typedef struct  {
     f32 far;
 } S239DB8;
 extern S239E28 D_00239E28;
-extern volatile S239DB8 D_00239DB8;
+extern volatile S239DB8 camField;
 extern f32 D_002493F8;
 extern f32 D_002493FC;
 extern f32 D_00249400;
@@ -39,12 +40,12 @@ void func_002148C0(void) {
     temp_new = D_00239E28.unk18;
     width /= temp_new;
     height /= temp_new;
-    cosine = (*((f32 (**)()) 0x10192C))((*((f32 (**)(f32)) 0x101910))(width), temp_new);
+    cosine = (*((f32 (**)()) cosfSlot))((*((f32 (**)(f32)) atanfSlot))(width), temp_new);
     D_00249404 = width;
     D_00249400 = 1.0f / cosine;
-    cosine = (*((f32 (**)(f32)) 0x10192C))((*((f32 (**)()) 0x101910))());
+    cosine = cosf((*((f32 (**)()) atanfSlot))());
     D_0024940C = height;
     D_00249408 = 1.0f / cosine;
-    D_00249410 = __builtin_fabsf(D_00239DB8.far);
-    D_00249414 = __builtin_fabsf(D_00239DB8.near);
+    D_00249410 = __builtin_fabsf(camField.far);
+    D_00249414 = __builtin_fabsf(camField.near);
 }

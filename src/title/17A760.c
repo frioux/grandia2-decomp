@@ -1,8 +1,9 @@
 #include "common.h"
-extern void func_0017A198(void);
+#include "slots.h"
+extern void EvtScnrInputUpdate(void);
 
 void func_0017A760(void) {
-    func_0017A198();
+    EvtScnrInputUpdate();
 }
 
 extern u8 *D_0018BA80;
@@ -14,7 +15,7 @@ extern void *func_00185278(s32 size);
 
 void func_0017A768(void) {
     D_0018EF90 = func_00185278(0xC000);
-    (*(void *(**)(void *, s32, s32))0x10199C)(D_0018EF90, 0, 0xC000);
+    (*(void *(**)(void *, s32, s32))memsetSlot)(D_0018EF90, 0, 0xC000);
     {
         u8 *p = D_0018EF90;
 

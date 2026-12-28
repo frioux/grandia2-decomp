@@ -2,6 +2,7 @@
 /* PARKED at score 3985: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 extern s32 D_00236528;
 extern s32 D_0023652C;
@@ -12,7 +13,7 @@ extern s32 D_0023653C;
 extern s32 D_00236540[];
 extern u8 *D_00236E44;
 extern s32 D_00239ED0;
-extern s32 *D_00239ED4;
+extern s32 *evtAreaTable;
 extern char D_0023C508[];
 extern s32 D_00245890;
 extern s32 D_00245894;
@@ -30,8 +31,6 @@ s32 func_001FD688(s32 index);
 s32 func_001FD748(s32 map);
 char *func_00207788(s32 value);
 
-#define debugColour (*(void (**)(u32))0x10081C)
-#define debugTimes (*(void (**)(s32 *, s32 *))0x1017B8)
 
 void DebugMapJumpPage(void) {
     s32 showStep = 0;
@@ -309,7 +308,7 @@ void DebugMapJumpPage(void) {
                 break;
         }
     }
-    if (!(gFieldPad->unkC & 0x200)) {
+    if (!(gFieldPad->down & 0x200)) {
         if (((gFieldPad->pressed & 2) && (FieldGetState() != 1)) && (FieldGetState() != 5)) {
             if (D_00236534 == 2) {
                 if (D_0023652C == D_00236534) {
@@ -321,10 +320,10 @@ void DebugMapJumpPage(void) {
             }
         }
     }
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0xA0002, STR_0023C750);
-    (*((void (**)(s32, const char *)) 0x100818))((D_00236530 + 5) | 0x10000, D_0023C508);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20004, STR_0023C760, gFieldMap);
-    (*((s32 (**)(s32, const char *, ...)) 0x100810))(0x20005, STR_0023C778, D_00236534);
+    njPrint(0xA0002, STR_0023C750);
+    njPrintC((D_00236530 + 5) | 0x10000, D_0023C508);
+    njPrint(0x20004, STR_0023C760, gFieldMap);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x20005, STR_0023C778, D_00236534);
     if (showStep) {
         s32 digits = 0;
         s32 rest = D_002458D4;
@@ -336,14 +335,14 @@ void DebugMapJumpPage(void) {
             }
         }
         if (D_00236528 == 1) {
-            (*((void (**)(s32, const char *)) 0x100818))(((0x12 - digits) << 16) | (D_00236530 + 4), STR_0023C788);
+            njPrintC(((0x12 - digits) << 16) | (D_00236530 + 4), STR_0023C788);
         } else {
-            (*((void (**)(s32, const char *)) 0x100818))(((0x15 - digits) << 16) | (D_00236530 + 4), STR_0023C788);
+            njPrintC(((0x15 - digits) << 16) | (D_00236530 + 4), STR_0023C788);
         }
     }
     if (D_00236534 >= 0) {
         if (D_00236534 < 2) {
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x20006, STR_0023C790, D_00245894);
+            njPrint(0x20006, STR_0023C790, D_00245894);
         } else
             if (D_00236534 == 2) {
             switch (D_0023652C) {
@@ -361,12 +360,12 @@ void DebugMapJumpPage(void) {
                             if ((last & 0xFF00) != (id & 0xFF00)) {
                                 last = id;
                                 if (n == D_00236538) {
-                                    (*((void (**)()) 0x10081C))();
+                                    (*((void (**)()) njPrintColorSlot))();
                                     D_002458C4 = id;
                                 } else {
-                                    (*((void (**)(u32)) 0x10081C))(0xFFC0C0C0);
+                                    njPrintColor(0xFFC0C0C0);
                                 }
-                                (*((void (**)(s32, const char *, ...)) 0x100810))(((((n % 8) * 5) + 2) << 16) | ((n / 8) + 7), STR_0023C7A8, id);
+                                njPrint(((((n % 8) * 5) + 2) << 16) | ((n / 8) + 7), STR_0023C7A8, id);
                                 n++;
                                 D_002458C8++;
                             }
@@ -374,7 +373,7 @@ void DebugMapJumpPage(void) {
                         index++;
                     }
                     while (found != (-1));
-                    (*((void (**)(u32)) 0x10081C))(0xFFC0C0C0);
+                    njPrintColor(0xFFC0C0C0);
                     break;
                 }
                 case 1: {
@@ -391,12 +390,12 @@ void DebugMapJumpPage(void) {
                             } while (0);
                             if ((D_002458C4 & 0xFF00) == (id & 0xFF00)) {
                                 if (n == D_00236538) {
-                                    (*((void (**)(u32)) 0x10081C))(0xFFC00000);
+                                    njPrintColor(0xFFC00000);
                                     D_00245894 = id;
                                 } else {
-                                    (*((void (**)(u32)) 0x10081C))(0xFFC0C0C0);
+                                    njPrintColor(0xFFC0C0C0);
                                 }
-                                (*((void (**)(s32, const char *, ...)) 0x100810))(((((n % 8) * 5) + 2) << 16) | ((n / 8) + 7), STR_0023C7A8, id);
+                                njPrint(((((n % 8) * 5) + 2) << 16) | ((n / 8) + 7), STR_0023C7A8, id);
                                 n++;
                                 D_002458CC++;
                             }
@@ -404,12 +403,12 @@ void DebugMapJumpPage(void) {
                         index++;
                     }
                     while (found != (-1));
-                    (*((void (**)(u32)) 0x10081C))(0xFFC0C0C0);
+                    njPrintColor(0xFFC0C0C0);
                     break;
                 }
                 case 2:
                     if (D_0023652C == D_00236534) {
-                    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20008, STR_0023C7B0, D_002458D0);
+                    njPrint(0x20008, STR_0023C7B0, D_002458D0);
                 }
                     break;
             }
@@ -418,14 +417,14 @@ void DebugMapJumpPage(void) {
     if (D_00236534 != 2) {
         s32 minutes;
         s32 seconds;
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x20008, STR_0023C7B0, D_002458D0);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x20009, STR_0023C7E8, D_00236540[*D_00236E44]);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000A, STR_0023C7F8, *D_00239ED4);
-        (*((void (**)(s32 *, s32 *)) 0x1017B8))(&minutes, &seconds);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000B, STR_0023C808, minutes);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000C, STR_0023C820, seconds);
+        njPrint(0x20008, STR_0023C7B0, D_002458D0);
+        njPrint(0x20009, STR_0023C7E8, D_00236540[*D_00236E44]);
+        njPrint(0x2000A, STR_0023C7F8, *evtAreaTable);
+        func_0025F2C8(&minutes, &seconds);
+        njPrint(0x2000B, STR_0023C808, minutes);
+        njPrint(0x2000C, STR_0023C820, seconds);
     }
     if (D_00239ED0 != 0) {
-        (*((void (**)(s32, const char *)) 0x100818))(0x1000D, func_00207788(D_00239ED0));
+        njPrintC(0x1000D, func_00207788(D_00239ED0));
     }
 }

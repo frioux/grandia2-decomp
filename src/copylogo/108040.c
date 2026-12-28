@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u16 D_0010AC9C;
 extern s32 D_0010AC90;
@@ -18,9 +19,9 @@ s32 func_00108040(s32 arg0) {
     func_001080E0();
     do {
         result = func_001083E0();
-        (*(void (**)(void))0x100AB0)();
+        njWaitVSync();
         if (result == -2) {
-            (*(void (**)(void))0x101708)();
+            func_0025EE20();
         }
     } while (result == 0);
     func_001083A8();

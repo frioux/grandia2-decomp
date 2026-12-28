@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 func_00216C98();
 extern s32 *func_0021E8B0(s32);
@@ -31,7 +32,7 @@ void func_0021EA40(void) {
     s32 temp_v1;
     s32 var_s0;
     s32 var_s1;
-    (*((s32 (**)()) 0x10087C))();
+    (*((s32 (**)()) njPushMatrixExSlot))();
     temp_v1 = *D_0023B140;
     if (temp_v1 > 0) {
         var_s1 = 4;
@@ -46,7 +47,7 @@ void func_0021EA40(void) {
         }
         while (var_s0 != 0);
     }
-    (*((s32 (**)()) 0x10080C))();
+    (*((s32 (**)()) njPopMatrixExSlot))();
 }
 
 typedef struct {
@@ -91,10 +92,10 @@ extern s8 D_0023AF1A;
 extern s32 D_0023AF54;
 extern s32 D_0023AF58;
 extern s8 D_0023AF4C;
-extern void func_00214410(void *);
-extern void func_00214658(void *);
-extern void func_00214698(void *);
-extern void func_002146B8(void *);
+extern void MtxLoad(void *);
+extern void MtxTranslateVec(void *);
+extern void MtxRotateVec(void *);
+extern void MtxScaleV(void *);
 extern S21EAC8Motion *func_00216FB0(S21EAC8Obj *, s16);
 extern s32 func_0021EC18(void *, void *, void *);
 extern void func_0021ED48(void *, void *, void *);
@@ -108,18 +109,18 @@ void func_0021EAC8(S21EAC8 *node) {
     obj = (S21EAC8Obj *)node->sub;
     mask = *(s32 *)((u8 *)obj + 4);
     if (obj->flags & 0x80) {
-        func_00214410(obj->unk7C);
+        MtxLoad(obj->unk7C);
     }
-    (*(s32 (**)(void))0x10087C)();
+    njPushMatrixEx();
     mask = ~mask;
     if (mask & 1) {
-        func_00214658(obj->unk8);
+        MtxTranslateVec(obj->unk8);
     }
     if (mask & 2) {
-        func_00214698(obj->unk14);
+        MtxRotateVec(obj->unk14);
     }
     if (mask & 4) {
-        func_002146B8(obj->unk20);
+        MtxScaleV(obj->unk20);
     }
     found = 0;
     if (obj->flags & 0x400) {
@@ -133,8 +134,8 @@ void func_0021EAC8(S21EAC8 *node) {
         D_0023AF54 = motion->unk0;
         D_0023AF58 = motion->unk8;
         D_0023AF4C = motion->unkA.byte & 0xF;
-        (*(void (**)(S21EAC8Motion *, f32))0x100970)(motion, obj->frame);
+        func_0025CB18(motion, obj->frame);
         func_0021ED48(obj->child, node->target, &node->arg);
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
 }

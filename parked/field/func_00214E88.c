@@ -1,7 +1,7 @@
 /* score 95 - near miss, registers or instruction order differ */
 #include "common.h"
 
-extern void func_00214400(f32 *);
+extern void MtxTransformInPlace(f32 *);
 
 s32 func_00214E88(f32 x, f32 y, f32 z, f32 base, f32 spreadX, f32 slopeX, f32 spreadY, f32 slopeY) {
     f32 v[4];
@@ -11,7 +11,7 @@ s32 func_00214E88(f32 x, f32 y, f32 z, f32 base, f32 spreadX, f32 slopeX, f32 sp
     v[1] = y;
     v[3] = 1.0f;
     v[2] = z;
-    func_00214400(v);
+    MtxTransformInPlace(v);
     side = v[0];
     height = slopeX * base;
     if (side < 0.0f) {

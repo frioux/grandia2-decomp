@@ -1,5 +1,6 @@
 // Parked: score 10. One constant is in another register.
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[2];
@@ -30,7 +31,7 @@ void func_0017A818(s32 port, s32 index) {
     case 5:
         **(s32 **)0x104010 = 3;
 __asm__ volatile("" : : : "$2");
-        if ((*(s32 (**)(s32))0x1002A0)(port) == 0) {
+        if (func_002544E8(port) == 0) {
             if (card->unk4 == 0) {
                 **(s32 **)0x104010 = 2;
             } else {
@@ -67,7 +68,7 @@ __asm__ volatile("" : : : "$2");
     case 3:
     case 4:
     case 5:
-        if ((*(s32 (**)(s32))0x1002A0)(port) == 0) {
+        if (func_002544E8(port) == 0) {
             D_00187B38 = 6;
         }
         break;

@@ -1,6 +1,7 @@
 /* PARKED at score 75 (same length): the registers of out and boxed are swapped, as are a few temporaries. */
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 u8 *MsgFind(u16 id);
 u8 *func_001932F0(u8 *script);
@@ -34,7 +35,7 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed)
         {
           n = length - 2;
         }
-        (*((void *(**)(void *, void *, s32)) 0x1019A0))(out, start + 4, n - 1);
+        (*((void *(**)(void *, void *, s32)) memcpySlot))(out, start + 4, n - 1);
         out[n - 1] = 0;
       }
     }

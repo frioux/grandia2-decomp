@@ -7,7 +7,7 @@ extern char D_003FC000[];
 extern char D_003FC018[];
 extern char D_003FC030[];
 extern void func_00268D38(s32);
-extern s32 D_002E6BA0;
+extern s32 njCurrentMatrix;
 extern s32 D_002E71A4;
 
 s32 func_002573F8(void) {
@@ -39,7 +39,7 @@ void func_00257450(s32 arg0) {
 
     var_a0 = arg0;
     if (var_a0 == 0) {
-        var_a0 = D_002E6BA0;
+        var_a0 = njCurrentMatrix;
     }
     func_00268D38(var_a0);
     D_002E71A4 += 1;

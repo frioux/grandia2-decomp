@@ -12,7 +12,7 @@ typedef struct {
 } Unk12EB70;
 
 extern Unk16E9D8 D_0016E9D8[];
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern void func_0012D250(Unk12EB70 *);
 extern void func_0012D820(Unk12EB70 *);
 extern void func_0012DDF0(Unk12EB70 *);

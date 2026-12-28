@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 scaleX, scaleY;     /* +0x0 */
@@ -29,9 +30,6 @@ typedef struct {
     f32 vx, vy;
 } Turned00118B08;
 
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
-#define SQRT (*(f32 (**)(f32))0x100A4C)
 
 /* Draws a sprite frame at a point, turned if the style says so. */
 void func_00118B08(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32 z) {
@@ -63,7 +61,7 @@ void func_00118B08(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32
         rect.y0 = y - frame->originY * style->scaleY;
         rect.x1 = rect.x0 + frame->width * style->scaleX;
         rect.y1 = rect.y0 + frame->height * style->scaleY;
-        (*(void (**)(Rect00118B08 *, f32))0x100600)(&rect, z);
+        njDrawQuadTexture(&rect, z);
     } else {
         Turned00118B08 turned;
         s32 base;
@@ -83,18 +81,18 @@ void func_00118B08(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32
             turned.v = frame->v0;
             turned.vy = frame->v1 - turned.v;
         }
-        base = (s32)((*(f32 (**)(f32, f32))0x10190C)(-(frame->originX * style->scaleX), -(frame->originY * style->scaleY))
+        base = (s32)(atan2f(-(frame->originX * style->scaleX), -(frame->originY * style->scaleY))
                      * 65536.0 / 6.283184) + style->angle;
-        turned.x = x + SIN(base) * SQRT(frame->originX * style->scaleX * (frame->originX * style->scaleX) +
+        turned.x = x + njSin(base) * njSqrt(frame->originX * style->scaleX * (frame->originX * style->scaleX) +
                                         frame->originY * style->scaleY * (frame->originY * style->scaleY));
-        turned.y = y + COS(base) * SQRT(frame->originX * style->scaleX * (frame->originX * style->scaleX) +
+        turned.y = y + njCos(base) * njSqrt(frame->originX * style->scaleX * (frame->originX * style->scaleX) +
                                         frame->originY * style->scaleY * (frame->originY * style->scaleY));
         turned.z = z;
-        turned.ax = frame->width * style->scaleX * SIN(style->angle + 0x4000);
-        turned.ay = frame->width * style->scaleX * COS(style->angle + 0x4000);
-        turned.bx = frame->height * style->scaleY * SIN(style->angle);
-        turned.by = frame->height * style->scaleY * COS(style->angle);
-        (*(void (**)(Turned00118B08 *))0x100604)(&turned);
+        turned.ax = frame->width * style->scaleX * njSin(style->angle + 0x4000);
+        turned.ay = frame->width * style->scaleX * njCos(style->angle + 0x4000);
+        turned.bx = frame->height * style->scaleY * njSin(style->angle);
+        turned.by = frame->height * style->scaleY * njCos(style->angle);
+        func_00258810(&turned);
     }
 }
 
@@ -135,16 +133,16 @@ void func_00118E78(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32
         vertex[2].x = vertex[3].x = vertex[0].x + frame->width * style->scaleX;
         vertex[1].y = vertex[3].y = vertex[0].y + frame->height * style->scaleY;
     } else {
-        base = (s32)((*(f32 (**)(f32, f32))0x10190C)(-(frame->originX * style->scaleX), -(frame->originY * style->scaleY))
+        base = (s32)(atan2f(-(frame->originX * style->scaleX), -(frame->originY * style->scaleY))
                      * 65536.0 / 6.283184) + style->angle;
-        vertex[0].x = x + SIN(base) * SQRT(frame->originX * style->scaleX * (frame->originX * style->scaleX) +
+        vertex[0].x = x + njSin(base) * njSqrt(frame->originX * style->scaleX * (frame->originX * style->scaleX) +
                                            frame->originY * style->scaleY * (frame->originY * style->scaleY));
-        vertex[0].y = y + COS(base) * SQRT(frame->originX * style->scaleX * (frame->originX * style->scaleX) +
+        vertex[0].y = y + njCos(base) * njSqrt(frame->originX * style->scaleX * (frame->originX * style->scaleX) +
                                            frame->originY * style->scaleY * (frame->originY * style->scaleY));
-        vertex[1].x = frame->height * style->scaleY * SIN(style->angle);
-        vertex[1].y = frame->height * style->scaleY * COS(style->angle);
-        vertex[2].x = frame->width * style->scaleX * SIN(style->angle + 0x4000);
-        vertex[2].y = frame->width * style->scaleX * COS(style->angle + 0x4000);
+        vertex[1].x = frame->height * style->scaleY * njSin(style->angle);
+        vertex[1].y = frame->height * style->scaleY * njCos(style->angle);
+        vertex[2].x = frame->width * style->scaleX * njSin(style->angle + 0x4000);
+        vertex[2].y = frame->width * style->scaleX * njCos(style->angle + 0x4000);
         vertex[3].x = vertex[1].x + vertex[2].x + vertex[0].x;
         vertex[3].y = vertex[1].y + vertex[2].y + vertex[0].y;
         vertex[1].x += vertex[0].x;
@@ -162,5 +160,5 @@ void func_00118E78(Style00118B08 *style, Frame00118B08 *frame, f32 x, f32 y, f32
             v++;
         }
     }
-    (*(void (**)(Vertex00118E78 *, s32, s32, s32))0x100640)(vertex, 4, (*(s32 (**)(void))0x1006F4)(), 1);
+    func_00258EE8(vertex, 4, njGetTextureNum(), 1);
 }

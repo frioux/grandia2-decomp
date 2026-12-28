@@ -1,15 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100588[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100880[];
-extern u8 D_00100884[];
-extern u8 D_001009F4[];
-extern u8 D_00100A14[];
-extern u8 D_00108150[];
 extern u8 D_010A2BD0[];
 
 void func_010A0DC8(s32 a0) {
@@ -31,17 +24,17 @@ void func_010A0DC8(s32 a0) {
     if (M(f32, a0, 0xc) <= 0.0f)
         return;
     v8 = M(s32, a0, 0x120);
-    (*((s32 (**)(s32)) D_00100A14))(M(s32, v8, 0x24) + 12);
+    njSetTexture(M(s32, v8, 0x24) + 12);
     if ((*((s32 *) v8)) == 52) {
-        (*((s32 (**)(void)) D_0010066C))();
-        (*((s32 (**)(s32, s32)) D_00100588))(0, 8);
-        (*((s32 (**)(s32, s32)) D_00100588))(1, 10);
+        njFogDisable();
+        njColorBlendingMode(0, 8);
+        njColorBlendingMode(1, 10);
         v4.w = 0xffffff;
     } else {
         v4.w = 0x6010;
     }
-    (*((s32 (**)(s32)) D_00100884))(1);
-    (*((s32 (**)(s32, s32)) D_001009F4))(0, 0);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0);
     *((s32 *) (&v10[3])) = 0;
     v30 = M(s32, a0, 0x11c) + 4;
     v8 = 0;
@@ -49,13 +42,13 @@ void func_010A0DC8(s32 a0) {
         if ((*((f32 *) v30)) <= 0.0f)
             continue;
         v4.sb[3] = (s32) (((*((f32 *) v30)) * 255.0f) * M(f32, a0, 0xc));
-        (*((s32 (**)(s32, s32)) D_001009F4))(0, v4.w);
+        njSetQuadTexture(0, v4.w);
         v10[0] = (v10[1] = M(f32, v30, 0x4));
         *((s32 *) (&v10[2])) = M(s32, v30, 0x20);
-        (*((s32 (**)(s32, s32, f32, f32, f32, f32)) D_00108150))((u8 *) v10, D_010A2BD0, M(f32, v30, 0x8), M(f32, v30, 0xc) + (M(f32, v30, 0x4) * 104.0f), M(f32, v30, 0x10), 0.0f);
+        func_001191E8((u8 *) v10, D_010A2BD0, M(f32, v30, 0x8), M(f32, v30, 0xc) + (M(f32, v30, 0x4) * 104.0f), M(f32, v30, 0x10), 0.0f);
     }
-    (*((s32 (**)(void)) D_00100880))();
-    (*((s32 (**)(s32, s32)) D_00100588))(0, 8);
-    (*((s32 (**)(s32, s32)) D_00100588))(1, 6);
-    (*((s32 (**)(void)) D_00100670))();
+    njQuadTextureEnd();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njFogEnable();
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00233288(s32 *base, u8 *p, s32 size) {
+void FilePof0Apply(s32 *base, u8 *p, s32 size) {
     u8 *end;
     u8 b;
     u32 c;

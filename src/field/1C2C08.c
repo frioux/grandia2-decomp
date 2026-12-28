@@ -2,6 +2,7 @@
 #include "field_draw.h"
 #include "field_shop.h"
 #include "field_text.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[2];
@@ -16,12 +17,12 @@ typedef struct {
 } ShopData;
 
 /* the pointer is read as a word, which loads it ahead of the arguments */
-#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)0x10199C)
+#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)memsetSlot)
 
 extern s32 D_002388F8[];
 extern s32 D_00238948[];
 extern s32 D_00238968[];
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMenuTextTexList;
 extern s32 D_00238268;
 extern u8 *D_0023A388;
 extern s32 *D_00246C0C;
@@ -44,19 +45,19 @@ void func_001C2C08(s32 screen) {
     s32 i;
     s32 j;
 
-    TextDrawSjisProportional(D_002388F8[1], &D_002397D8, 0xD, 0x80);
-    TextDrawSjisProportional(D_002388F8[3], &D_002397D8, 2, 0x100);
-    TextDrawSjisProportional(D_002388F8[4], &D_002397D8, 0x1B, 0x40);
+    TextDrawSjisProportional(D_002388F8[1], &gMenuTextTexList, 0xD, 0x80);
+    TextDrawSjisProportional(D_002388F8[3], &gMenuTextTexList, 2, 0x100);
+    TextDrawSjisProportional(D_002388F8[4], &gMenuTextTexList, 0x1B, 0x40);
     switch (screen) {
     case 0xA000:
-        TextDrawSjisProportional(D_002388F8[0], &D_002397D8, 0xC, 0x80);
+        TextDrawSjisProportional(D_002388F8[0], &gMenuTextTexList, 0xC, 0x80);
         for (i = 0; i < 3; i++) {
-            TextDrawSjisProportional(D_002388F8[5 + i], &D_002397D8, 0xF + i, 0x80);
+            TextDrawSjisProportional(D_002388F8[5 + i], &gMenuTextTexList, 0xF + i, 0x80);
         }
-        TextDrawSjisProportional(D_002388F8[8], &D_002397D8, 0, 0x200);
+        TextDrawSjisProportional(D_002388F8[8], &gMenuTextTexList, 0, 0x200);
         break;
     case 0xA100:
-        TextDrawSjisProportional(D_002388F8[5], &D_002397D8, 0xC, 0x80);
+        TextDrawSjisProportional(D_002388F8[5], &gMenuTextTexList, 0xC, 0x80);
         D_00246BC8.multiple = 0;
         D_00246BF8[0] = 0;
         D_00246BF8[4] = 0;
@@ -87,7 +88,7 @@ void func_001C2C08(s32 screen) {
                 }
             }
         }
-        render.texture = &D_002397D8;
+        render.texture = &gMenuTextTexList;
         render.page = 0xF;
         render.width = 0x60;
         render.height = 0x18;
@@ -98,12 +99,12 @@ void func_001C2C08(s32 screen) {
             render.text = ((ShopNames *)shop)->names[i];
             func_0019FE38(&render, 8);
         }
-        TextDrawSjisProportional(D_002388F8[9], &D_002397D8, 0x14, 0x80);
-        TextDrawSjisProportional(D_002388F8[10], &D_002397D8, 0, 0x200);
+        TextDrawSjisProportional(D_002388F8[9], &gMenuTextTexList, 0x14, 0x80);
+        TextDrawSjisProportional(D_002388F8[10], &gMenuTextTexList, 0, 0x200);
         func_001C3DC0(D_00238268, category);
         break;
     case 0xA110:
-        render.texture = &D_002397D8;
+        render.texture = &gMenuTextTexList;
         render.page = 0xF;
         render.width = 0x60;
         render.height = 0x18;
@@ -122,7 +123,7 @@ void func_001C2C08(s32 screen) {
     case 0xA120: {
         s32 first = (u32)category < 2;
 
-        render.texture = &D_002397D8;
+        render.texture = &gMenuTextTexList;
         render.page = 0xF;
         render.width = 0x60;
         render.height = 0x18;
@@ -134,35 +135,35 @@ void func_001C2C08(s32 screen) {
             func_0019FE38(&render, 8);
         }
         if (first) {
-            TextDrawSjisProportional(D_002388F8[11], &D_002397D8, 0x19, 0x40);
-            TextDrawSjisProportional(D_002388F8[5], &D_002397D8, 0x1A, 0x40);
+            TextDrawSjisProportional(D_002388F8[11], &gMenuTextTexList, 0x19, 0x40);
+            TextDrawSjisProportional(D_002388F8[5], &gMenuTextTexList, 0x1A, 0x40);
         } else {
-            TextDrawSjisProportional(D_002388F8[5], &D_002397D8, 0x19, 0x40);
-            TextDrawSjisProportional(D_002388F8[18], &D_002397D8, 0x1A, 0x40);
+            TextDrawSjisProportional(D_002388F8[5], &gMenuTextTexList, 0x19, 0x40);
+            TextDrawSjisProportional(D_002388F8[18], &gMenuTextTexList, 0x1A, 0x40);
         }
-        TextDrawSjisProportional(D_002388F8[5], &D_002397D8, 0xC, 0x80);
+        TextDrawSjisProportional(D_002388F8[5], &gMenuTextTexList, 0xC, 0x80);
         break;
     }
     case 0xA130:
-        TextDrawSjisProportional(D_002388F8[11], &D_002397D8, 0xC, 0x80);
+        TextDrawSjisProportional(D_002388F8[11], &gMenuTextTexList, 0xC, 0x80);
         for (i = 0; i < 4; i++) {
-            TextDrawSjisProportional(D_002388F8[12 + i], &D_002397D8, 0xF + i, 0x80);
+            TextDrawSjisProportional(D_002388F8[12 + i], &gMenuTextTexList, 0xF + i, 0x80);
         }
-        TextDrawSjisProportional(D_002388F8[16], &D_002397D8, 1, 0x200);
-        TextDrawSjisProportional(D_002388F8[17], &D_002397D8, 0x15, 0x40);
-        TextDrawSjisProportional(D_002388F8[19], &D_002397D8, 0xB, 0x100);
+        TextDrawSjisProportional(D_002388F8[16], &gMenuTextTexList, 1, 0x200);
+        TextDrawSjisProportional(D_002388F8[17], &gMenuTextTexList, 0x15, 0x40);
+        TextDrawSjisProportional(D_002388F8[19], &gMenuTextTexList, 0xB, 0x100);
         break;
     case 0xA200:
-        TextDrawSjisProportional(D_002388F8[6], &D_002397D8, 0xC, 0x80);
+        TextDrawSjisProportional(D_002388F8[6], &gMenuTextTexList, 0xC, 0x80);
         func_001C2A88();
         for (i = 0; i < 6; i++) {
             if (i == 0) {
-                TextDrawSjis(D_00238948[0], &D_002397D8, 0xF, 0x80);
+                TextDrawSjis(D_00238948[0], &gMenuTextTexList, 0xF, 0x80);
             } else {
-                TextDrawSjisProportional(D_00238948[i], &D_002397D8, 0xF + i, 0x80);
+                TextDrawSjisProportional(D_00238948[i], &gMenuTextTexList, 0xF + i, 0x80);
             }
         }
-        TextDrawSjisProportional(D_00238948[6], &D_002397D8, 0, 0x200);
+        TextDrawSjisProportional(D_00238948[6], &gMenuTextTexList, 0, 0x200);
         func_001C3DC0(D_00238268, sellCategory);
         break;
     case 0xA210:
@@ -171,8 +172,8 @@ void func_001C2C08(s32 screen) {
         MenuDrawItemDescription(D_00246C0C[(sellCategory << 8) + sellSelected], 0);
         break;
     case 0xA220:
-        TextDrawSjisProportional(D_00238968[0], &D_002397D8, 0x19, 0x40);
-        TextDrawSjisProportional(D_00238968[1], &D_002397D8, 0x1A, 0x40);
+        TextDrawSjisProportional(D_00238968[0], &gMenuTextTexList, 0x19, 0x40);
+        TextDrawSjisProportional(D_00238968[1], &gMenuTextTexList, 0x1A, 0x40);
         break;
     }
 }

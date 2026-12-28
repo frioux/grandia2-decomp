@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_0024730C;
 extern s32 FieldHeapAlloc();
@@ -21,7 +22,7 @@ void func_001FF060(void) {
         D_00239514 = FieldHeapAlloc(0x100000);
     }
     if (D_00239590 > 0) {
-        (*((s32 (**)(s32, s32, u32)) 0x1007C0))(D_00239514, D_00239504, ((u32) (((((s32) (D_00239590 - 1)) >> 0xB) + 1) << 0xB)) >> 5);
+        (*((s32 (**)(s32, s32, u32)) func_0025A348Slot))(D_00239514, D_00239504, ((u32) (((((s32) (D_00239590 - 1)) >> 0xB) + 1) << 0xB)) >> 5);
         D_0023959C = D_00239590;
         D_00239510 |= 1;
         D_0023950C = gFieldMap;

@@ -1,5 +1,6 @@
 /* score 60 - near miss */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[4];
@@ -32,9 +33,9 @@ extern f32 D_0023AF60;
 extern f32 D_0023AF64;
 extern void func_00217490(S2174F0Node *);
 extern void func_002148B0(u8 *);
-extern void func_00214658(u8 *);
-extern void func_00214698(u8 *);
-extern void func_002146B8(u8 *);
+extern void MtxTranslateVec(u8 *);
+extern void MtxRotateVec(u8 *);
+extern void MtxScaleV(u8 *);
 extern void func_0021AE98(s16 *, f32, f32);
 extern void func_0021A5E8(S2174F0Model *);
 
@@ -51,14 +52,14 @@ void func_002174F0(S2174F0Node *node) {
         func_002148B0(node->scaleKey);
         pushed = 0;
         D_0023AF50 = node;
-        (*((s32 (**)(void)) 0x10087C))();
+        njPushMatrixEx();
         skip = node->skip;
         D_0023AF1C = node->command;
         if (!(skip & 1)) {
-            func_00214658(((u8 *) node) + 0xC);
+            MtxTranslateVec(((u8 *) node) + 0xC);
         }
         if (!(skip & 2)) {
-            func_00214698(((u8 *) node) + 0x18);
+            MtxRotateVec(((u8 *) node) + 0x18);
         }
         do {
         }
@@ -66,7 +67,7 @@ void func_002174F0(S2174F0Node *node) {
         if (!(skip & 4)) {
             D_0023AF10++;
             pushed = 1;
-            func_002146B8(((u8 *) node) + 0x24);
+            MtxScaleV(((u8 *) node) + 0x24);
         }
         model = node->model;
         D_0023AF60 = node->u;
@@ -83,9 +84,9 @@ void func_002174F0(S2174F0Node *node) {
                 if (((model->depth == 0.0f) || (D_0023AF12 == 0)) || (D_0023AF28[D_0023AF10 & 1]((f32 *) (((u8 *) model) + 8), model->depth) != 0)) {
                     s32 command = (s16) D_0023AF1C;
                     if (((command == 0x2A) || (command == 0x3A)) || (command == 0x22)) {
-                        (*((void (**)(s32)) 0x100594))(0x40200000);
+                        njControl3D(0x40200000);
                         func_0021A5E8(model);
-                        (*((void (**)(s32)) 0x100594))(0x40200000);
+                        njControl3D(0x40200000);
                     } else {
                         func_0021A5E8(model);
                     }
@@ -100,7 +101,7 @@ void func_002174F0(S2174F0Node *node) {
             func_002174F0(node->child);
         }
         D_0023AF10 -= pushed;
-        (*((s32 (**)(void)) 0x10080C))();
+        (*((s32 (**)(void)) njPopMatrixExSlot))();
         node = node->next;
     }
     while (node != 0);

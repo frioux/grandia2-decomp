@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 *D_00236E28; /* the script variables */
+extern u8 *gScriptVars; /* the script variables */
 
-extern u8 D_00236E09;  /* kind of the open box */
-extern u8 *D_00236E24; /* command or character being read */
+extern u8 gMsgBoxKind;  /* kind of the open box */
+extern u8 *gMsgCursor; /* command or character being read */
 void MsgTextClear(s32 arg0);
 void MsgBoxesClose(void);
 void MsgPortraitsInit(void);
@@ -16,10 +16,10 @@ void MsgCloseHook(void) {
 
 /* Ends the message: the script is over and the window and boxes close. */
 void MsgClose(void) {
-    D_00236E24 = (u8 *)-1;
+    gMsgCursor = (u8 *)-1;
     gWin.state = WIN_CLOSED;
     gMsg.flags |= MSG_SCRIPT_DONE;
-    D_00236E09 = 0xFF;
+    gMsgBoxKind = 0xFF;
     MsgTextClear(0);
     if ((gBoxes[0].flags & BOX_CLOSING) || (gBoxes[1].flags & BOX_CLOSING)) {
         MsgBoxesClose();
@@ -34,17 +34,17 @@ void MsgClose(void) {
 u32 ScriptVarRead(u8 width, u16 offset, u32 value) {
     switch (width) {
     case 0:
-        value = D_00236E28[offset];
+        value = gScriptVars[offset];
         break;
     case 1:
-        value = D_00236E28[offset] << 8;
-        value |= D_00236E28[offset + 1];
+        value = gScriptVars[offset] << 8;
+        value |= gScriptVars[offset + 1];
         break;
     case 2:
-        value = D_00236E28[offset] << 24;
-        value |= D_00236E28[offset + 1] << 16;
-        value |= D_00236E28[offset + 2] << 8;
-        value |= D_00236E28[offset + 3];
+        value = gScriptVars[offset] << 24;
+        value |= gScriptVars[offset + 1] << 16;
+        value |= gScriptVars[offset + 2] << 8;
+        value |= gScriptVars[offset + 3];
         break;
     }
     return value;
@@ -56,17 +56,17 @@ s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op) {
 
     switch (width) {
     case 0:
-        variable = D_00236E28[offset];
+        variable = gScriptVars[offset];
         break;
     case 1:
-        variable = D_00236E28[offset] << 8;
-        variable |= D_00236E28[offset + 1];
+        variable = gScriptVars[offset] << 8;
+        variable |= gScriptVars[offset + 1];
         break;
     case 2:
-        variable = D_00236E28[offset] << 24;
-        variable |= D_00236E28[offset + 1] << 16;
-        variable |= D_00236E28[offset + 2] << 8;
-        variable |= D_00236E28[offset + 3];
+        variable = gScriptVars[offset] << 24;
+        variable |= gScriptVars[offset + 1] << 16;
+        variable |= gScriptVars[offset + 2] << 8;
+        variable |= gScriptVars[offset + 3];
         break;
     }
     switch (op) {
@@ -89,17 +89,17 @@ s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op) {
 void ScriptVarWrite(u8 width, u16 offset, u32 value) {
     switch (width) {
     case 0:
-        D_00236E28[offset] = value;
+        gScriptVars[offset] = value;
         break;
     case 1:
-        D_00236E28[offset] = value >> 8;
-        D_00236E28[offset + 1] = value;
+        gScriptVars[offset] = value >> 8;
+        gScriptVars[offset + 1] = value;
         break;
     case 2:
-        D_00236E28[offset] = value >> 24;
-        D_00236E28[offset + 1] = value >> 16;
-        D_00236E28[offset + 2] = value >> 8;
-        D_00236E28[offset + 3] = value;
+        gScriptVars[offset] = value >> 24;
+        gScriptVars[offset + 1] = value >> 16;
+        gScriptVars[offset + 2] = value >> 8;
+        gScriptVars[offset + 3] = value;
         break;
     }
 }

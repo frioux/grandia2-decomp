@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_pad.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -51,23 +52,17 @@ typedef struct Areas {
     Area *areas;
 } Areas;
 
-typedef struct Pad {
-    u8 pad0[0x10];
-    s32 repeat;
-} Pad;
-
-extern Areas *D_00238EF8;
+extern Areas *evtAreas;
 extern s32 D_00238EFC;
 extern s32 D_00238F00;
 extern s32 D_00238F04;
 extern s32 D_00239888;
 extern s32 D_0023988C;
 extern s32 D_002397F4;
-extern Pad *gFieldPad;
 
 void func_001CEDF8(s32);
 Member *func_001CEE38(s32);
-Foe *func_001D51C8(s32);
+Foe *ChrTenantGet(s32);
 Prop *func_0020DD80(s32);
 Member *func_0020D248(s32);
 f32 *func_001CCAD0(void);
@@ -94,16 +89,16 @@ void func_001E0B70(void) {
         return;
     }
     pushed = 0;
-    n = D_00238EF8->count;
+    n = evtAreas->count;
     D_00239888 = 0;
     D_00238F00 = 0;
     D_00238F04 = 0;
     func_001CEDF8(3);
     if (!(D_002397F4 & 1)) {
-        pushed = gFieldPad->repeat & 4;
+        pushed = gFieldPad->pressed & 4;
     }
     for (i = 0; i < n; i++) {
-        a = &D_00238EF8->areas[i];
+        a = &evtAreas->areas[i];
         if (!(a->flags & 1)) {
             a->result = 0;
             continue;
@@ -134,7 +129,7 @@ void func_001E0B70(void) {
                 }
             }
             if (a->check & 2) {
-                for (j = 0; (e = func_001D51C8(j)) != 0; j++) {
+                for (j = 0; (e = ChrTenantGet(j)) != 0; j++) {
                     if ((e->flags & 0x10) && func_001E1200(e->model->pos, a, e->radius)) {
                         hit |= 1;
                         break;
@@ -142,7 +137,7 @@ void func_001E0B70(void) {
                 }
             }
             if (a->check & 4) {
-                for (j = 0; (e = func_001D51C8(j)) != 0; j++) {
+                for (j = 0; (e = ChrTenantGet(j)) != 0; j++) {
                     if (!(e->flags & 0x10) && func_001E1200(e->model->pos, a, e->radius)) {
                         hit |= 1;
                         break;
@@ -229,7 +224,7 @@ void func_001E0B70(void) {
                     }
                 }
             }
-            for (j = 0; (e = func_001D51C8(j)) != 0; j++) {
+            for (j = 0; (e = ChrTenantGet(j)) != 0; j++) {
                 if (func_001E1200(e->model->pos, a, e->radius)) {
                     D_00238F04 |= 1 << j;
                     if (e->model->pressed < 4) {
@@ -246,7 +241,7 @@ void func_001E0B70(void) {
             m->model->pressed--;
         }
     }
-    for (j = 0; (e = func_001D51C8(j)) != 0; j++) {
+    for (j = 0; (e = ChrTenantGet(j)) != 0; j++) {
         if (!((D_00238F04 >> j) & 1) && e->model->pressed != 0) {
             e->model->pressed--;
         }

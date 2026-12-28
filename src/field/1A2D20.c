@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 id[0x15];
@@ -9,7 +10,7 @@ extern u8 *D_00236E48;
 extern u8 D_0023729C;
 extern s8 D_002372BC;
 extern s32 D_0023A354;
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern void *D_0023A398;
 extern s32 D_00246840;
 
@@ -33,12 +34,12 @@ s32 MenuLoadResources(u8 which) {
 
     switch (D_002372BC) {
     case 0:
-        (*(s32 (**)(s32))0x1003A4)(D_0023A354);
+        func_00255838(D_0023A354);
         if (D_0023729C == 0) {
             D_0023729C = 1;
             *D_00236E48 = 1;
             which = 1;
-        } else if ((D_0023A358[0x53E] & 0xF) == 2) {
+        } else if ((gSaveData[0x53E] & 0xF) == 2) {
             D_0023729C = which;
         } else if (D_0023729C != which) {
             D_0023729C = which;
@@ -59,7 +60,7 @@ s32 MenuLoadResources(u8 which) {
             s32 sectors = FieldReadSectors(read);
             void *data = FieldReadData(read);
 
-            (*(void (**)(void *, void *, s32))0x1007B4)(D_0023A398, data, (sectors << 11) >> 5);
+            njMemCopy32(D_0023A398, data, (sectors << 11) >> 5);
             FieldHeapFree(data);
             FieldReadFree(read);
             D_002372BC++;

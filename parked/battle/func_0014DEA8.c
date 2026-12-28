@@ -37,7 +37,7 @@ typedef struct  {
 } Tutorial;
 extern Tutorial *D_00170900;
 extern u8 *D_00161AD4;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern void func_0014E238(s32 *);
 extern void func_0014E528(s32 *);
 extern void func_0013D898(Box *);
@@ -111,7 +111,7 @@ void func_0014DEA8(void) {
             quad.u1 = 0.33203125f;
             quad.v1 = 0.94140625f;
         }
-        swing = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(D_00161880 * 0x600) * 16.0f;
+        swing = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(btlFrameCount * 0x600) * 16.0f;
         quad.x0 = ((inline_fn(box, tutorial) + 8.0f) + 16.0f) - swing;
         quad.y0 = (box->y + (tutorial->line * 26.0f)) + 4.0f;
         quad.x1 = quad.x0 + (2.0f * swing);

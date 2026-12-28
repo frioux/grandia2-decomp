@@ -20,7 +20,7 @@ typedef struct {
 } Member;
 
 extern Entry D_00248580[];
-extern Party D_00239840;
+extern Party gParty;
 extern s32 func_001CBB58(void);
 extern Member *func_001CEE38(s32);
 extern s32 func_0020BB40(s32);
@@ -47,10 +47,10 @@ s32 func_0020D130(s32 id) {
                 s32 j;
 
                 for (j = i; j < count - 1; j++) {
-                    D_00239840.members[j] = D_00239840.members[j + 1];
+                    gParty.members[j] = gParty.members[j + 1];
                 }
-                D_00239840.members[count - 1] = 0;
-                D_00239840.count--;
+                gParty.members[count - 1] = 0;
+                gParty.count--;
             }
         }
         return 0;

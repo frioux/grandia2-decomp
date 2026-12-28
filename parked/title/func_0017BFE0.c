@@ -1,5 +1,6 @@
 /* score 19302: m2c's draft made to compile; the state machine is not hand-written yet */
 #include "common.h"
+#include "slots.h"
 
 extern void func_00179B70();
 extern void func_00179CD8(s32, s32 *, s8 *);
@@ -28,7 +29,7 @@ extern s8 D_00187C18;
 extern s32 D_00187C24;
 extern s32 D_00187C28;
 extern s32 D_00187C50;
-extern void *D_00187C6C;
+extern void *titlePad;
 extern s32 D_00187C70;
 extern s32 D_00187CB8;
 extern s32 *D_0018BA80;
@@ -80,7 +81,7 @@ void func_0017BFE0(void) {
     D_00187B54 = var_s3;
     sp18 = D_00187B64;
     temp_s7 = func_00179FA8(var_s3, D_00187B64);
-    if ((*(s32 (**)(s32))0x1002A0)(var_s3) != 0) {
+    if (func_002544E8(var_s3) != 0) {
         func_0017A818(var_s3, var_s6);
     } else {
         temp_s0 = D_00187CB8;
@@ -126,7 +127,7 @@ block_113:
                 temp_v0_2 = D_00187B6C;
                 if (temp_v0_2 == 0) {
                     func_0017ACC0();
-                    (*(s32 (**)(s32 *, s32, s32))0x10199C)(D_0018BA80, 0, sp10 * 0x3C);
+                    (*(s32 (**)(s32 *, s32, s32))memsetSlot)(D_0018BA80, 0, sp10 * 0x3C);
                 }
                 if (sp10 >= temp_v0_2) {
                     if (func_0017B1C0() == 6) {
@@ -230,7 +231,7 @@ block_70:
             goto block_112;
         default:
             *(s32 *)0x18EF94 = 6;
-            if ((D_00187C28 == 1) && ((*(s32 *)((u8 *)(D_00187C6C) + 8)) & 0x200)) {
+            if ((D_00187C28 == 1) && ((*(s32 *)((u8 *)(titlePad) + 8)) & 0x200)) {
                 temp_v1_4 = *(s32 *)0x18EF9C;
                 var_s1 = temp_v1_4;
                 var_s2_2 = D_0018BA80 + (temp_v1_4 * 0x3C);
@@ -238,7 +239,7 @@ block_70:
                     do {
                         temp_a0_3 = (var_s1 - (*(s32 *)0x18EF9C - 3)) | 0x20000;
                         var_s1 += 1;
-                        (*(s32 (**)(s32, s32 *, s32))0x100810)(temp_a0_3, STR_0018CDE0, *var_s2_2);
+                        (*(s32 (**)(s32, s32 *, s32))njPrintSlot)(temp_a0_3, STR_0018CDE0, *var_s2_2);
                         var_s2_2 += 0x3C;
                     } while (var_s1 < (*(s32 *)0x18EF9C + 6));
                 }
@@ -246,7 +247,7 @@ block_70:
             }
             temp_v1_5 = *var_s2;
             if ((u32) (temp_v1_5 - 1) < 2U) {
-                if ((*(s32 *)((u8 *)(D_00187C6C) + 0x10)) & 2) {
+                if ((*(s32 *)((u8 *)(titlePad) + 0x10)) & 2) {
                     func_0017A760();
                     func_0017A6F8(var_s3);
                     D_00187CB8 = 1;
@@ -279,7 +280,7 @@ block_70:
 block_72:
                     if (var_a1_2 == 0xE800) {
                         if ((temp_v1_5 != 0xFFFFFF01) && (temp_v1_5 != 0xFFFFFF03)) {
-                            temp_a0_4 = (*(s32 *)((u8 *)(D_00187C6C) + 0x10));
+                            temp_a0_4 = (*(s32 *)((u8 *)(titlePad) + 0x10));
                             if (temp_a0_4 & 4) {
                                 if (*((var_s6 * 0x3C) + D_0018BA80) == 0) {
                                     func_0017EB20(D_0018C808, &D_00187C50, 0xA, 0x200);
@@ -315,22 +316,22 @@ block_72:
                                     *(s32 *)0x18EF9C = (s32) (*(s32 *)0x18EF9C - 1);
                                     func_0017C9F0();
                                 }
-                                if ((*(s32 *)((u8 *)(D_00187C6C) + 0x10)) & 0x30) {
+                                if ((*(s32 *)((u8 *)(titlePad) + 0x10)) & 0x30) {
                                     func_00179B70();
                                     func_0017BD20(D_0018BA80 + (var_s6 * 0x3C), &D_0018BA80);
                                 }
                             }
                             goto block_95;
                         }
-                        if ((*(s32 *)((u8 *)(D_00187C6C) + 0x10)) & 0x34) {
+                        if ((*(s32 *)((u8 *)(titlePad) + 0x10)) & 0x34) {
                             func_00179B70();
 block_95:
-                            if (!((*(s32 *)((u8 *)(D_00187C6C) + 0x10)) & 0x34)) {
+                            if (!((*(s32 *)((u8 *)(titlePad) + 0x10)) & 0x34)) {
                                 goto block_97;
                             }
                         } else {
 block_97:
-                            temp_a2 = (*(s32 *)((u8 *)(D_00187C6C) + 0x10));
+                            temp_a2 = (*(s32 *)((u8 *)(titlePad) + 0x10));
                             if (temp_a2 & 2) {
                                 func_00179B70();
                                 **(u32 **)0x104010 = 0;
@@ -348,7 +349,7 @@ block_97:
                             }
                         }
                     } else {
-                        temp_v1_6 = (*(s32 *)((u8 *)(D_00187C6C) + 0x10));
+                        temp_v1_6 = (*(s32 *)((u8 *)(titlePad) + 0x10));
                         if (temp_v1_6 & 0x40) {
                             sp14 = 0;
                             func_00179B70();

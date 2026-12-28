@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     f32 a;
@@ -18,7 +19,7 @@ typedef union {
     } c;
 } Color;
 
-#define njSetConstantMaterial (*(void (**)(Argb *))0x100980)
+#define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
 extern NJS_TEXLIST D_002397C0;
 extern NJS_TEXANIM D_002415D8[];
@@ -64,7 +65,7 @@ void func_001BF0A0(MenuWindow *window, s32 style) {
     argb.b = 1.0f;
     argb.g = 1.0f;
     argb.r = 1.0f;
-    njSetConstantMaterial(&argb);
+    njSetConstantMaterialFn(&argb);
     sprite.tlist = &D_002397C0;
     sprite.tanim = D_002415D8;
     sprite.ang = 0;
@@ -144,5 +145,5 @@ void func_001BF0A0(MenuWindow *window, s32 style) {
     white.b = 1.0f;
     white.g = 1.0f;
     white.r = 1.0f;
-    njSetConstantMaterial(&white);
+    njSetConstantMaterialFn(&white);
 }

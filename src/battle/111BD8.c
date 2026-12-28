@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 unk0[2];
@@ -10,11 +11,11 @@ typedef struct  {
     s16 stickY;             /* +0x1E */
     u32 unk20[5];
 } Pad00111BD8;
-extern volatile u32 D_00108040;
-extern Pad00111BD8 D_00161808[];
-extern s32 D_00164B28;
-extern s32 D_00164B2C;
-extern s32 D_00164B30;
+extern volatile u32 btlFlags;
+extern Pad00111BD8 btlPads[];
+extern s32 btlDebugItem;
+extern s32 btlDebugCursor;
+extern s32 btlDebugUnit;
 extern char D_00166B00[];
 extern char D_00166B10[];
 extern char D_00166B20[];
@@ -25,7 +26,7 @@ extern void func_001136B0(void);
 extern void func_0010E350(s32, s32);
 
 void func_00111BD8(void) {
-    switch (((s32) D_00108040) & 0xFFF0) {
+    switch (((s32) btlFlags) & 0xFFF0) {
         case 0x1210:
             func_00111DE8();
             return;
@@ -36,43 +37,43 @@ void func_00111BD8(void) {
             func_001136B0();
             return;
     }
-    if (D_00161808[1].pressed & 0x10) {
-        if ((--D_00164B2C) < 0) {
-            D_00164B2C = 2;
+    if (btlPads[1].pressed & 0x10) {
+        if ((--btlDebugCursor) < 0) {
+            btlDebugCursor = 2;
         }
     } else
-        if (D_00161808[1].pressed & 0x20) {
-        if ((++D_00164B2C) >= 3) {
-            D_00164B2C = 0;
+        if (btlPads[1].pressed & 0x20) {
+        if ((++btlDebugCursor) >= 3) {
+            btlDebugCursor = 0;
         }
     }
-    if (D_00161808[1].pressed & 4) {
-        switch (D_00164B2C) {
+    if (btlPads[1].pressed & 4) {
+        switch (btlDebugCursor) {
             case 0:
-                D_00164B28 = 0;
-                D_00164B30 = 0;
-                D_00108040 |= 0x1210;
-                D_00164B2C = 0;
+                btlDebugItem = 0;
+                btlDebugUnit = 0;
+                btlFlags |= 0x1210;
+                btlDebugCursor = 0;
                 break;
             case 1:
-                D_00164B28 = 0;
-                D_00164B30 = 0;
-                D_00108040 |= 0x1220;
-                D_00164B2C = 0;
+                btlDebugItem = 0;
+                btlDebugUnit = 0;
+                btlFlags |= 0x1220;
+                btlDebugCursor = 0;
                 break;
             case 2:
-                D_00164B28 = 0;
-                D_00164B30 = 0;
-                D_00108040 |= 0x1230;
-                D_00164B2C = 0;
+                btlDebugItem = 0;
+                btlDebugUnit = 0;
+                btlFlags |= 0x1230;
+                btlDebugCursor = 0;
                 break;
         }
     }
-    (*((s32 (**)(s32, const char *, ...)) 0x100810))(0x10007, D_00166B00);
-    func_0010E350(1, D_00164B2C + 9);
-    (*((s32 (**)(s32, const char *, ...)) 0x100810))(0x30009, D_00166B10);
-    (*((s32 (**)(s32, const char *, ...)) 0x100810))(0x3000A, D_00166B20);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x3000B, D_00166B30);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x10007, D_00166B00);
+    func_0010E350(1, btlDebugCursor + 9);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x30009, D_00166B10);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x3000A, D_00166B20);
+    njPrint(0x3000B, D_00166B30);
 }
 
 typedef struct {
@@ -105,9 +106,9 @@ typedef struct {
     s32 angle;              /* +0x30 */
 } Camera00111DE8;
 
-extern Unit00111DE8 D_00161B18[];
-extern Camera00111DE8 D_001656E8;
-extern s32 D_00165648;
+extern Unit00111DE8 btlUnits[];
+extern Camera00111DE8 btlCameraShot;
+extern s32 btlActingUnit;
 extern char D_00166B40[];
 extern char D_00166B50[];
 extern char D_00166B60[];
@@ -122,13 +123,9 @@ extern char D_00166BE8[];
 extern char D_00166C10[];
 extern char D_00166C20[];
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
-#define SQRT (*(f32 (**)(f32))0x100A4C)
-#define ATAN (*(f32 (**)(f32, f32))0x10190C)
-#define STICK_ANGLE ((s32)(ATAN(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184))
-#define STICK_LENGTH SQRT(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
+#define STICK_ANGLE ((s32)(atan2f(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184))
+#define STICK_LENGTH njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX)
 
 /* The debug menu's page for moving the units about. */
 void func_00111DE8(void) {
@@ -137,41 +134,41 @@ void func_00111DE8(void) {
     f32 sine;
     f32 cosine;
 
-    unit = &D_00161B18[D_00164B30];
-    if (D_00161808[1].held & 0x200) {
-        sine = SIN(STICK_ANGLE - D_001656E8.angle);
-        cosine = COS(STICK_ANGLE - D_001656E8.angle);
+    unit = &btlUnits[btlDebugUnit];
+    if (btlPads[1].held & 0x200) {
+        sine = njSin(STICK_ANGLE - btlCameraShot.angle);
+        cosine = njCos(STICK_ANGLE - btlCameraShot.angle);
         unit->x -= STICK_LENGTH * cosine * 0.0625f;
         unit->z -= STICK_LENGTH * sine * 0.0625f;
     }
-    if (D_00161808[1].pressed & 0x10) {
-        if (--D_00164B2C < 0) {
-            D_00164B2C = 4;
+    if (btlPads[1].pressed & 0x10) {
+        if (--btlDebugCursor < 0) {
+            btlDebugCursor = 4;
         }
-    } else if (D_00161808[1].pressed & 0x20) {
-        if (++D_00164B2C >= 5) {
-            D_00164B2C = 0;
+    } else if (btlPads[1].pressed & 0x20) {
+        if (++btlDebugCursor >= 5) {
+            btlDebugCursor = 0;
         }
-    } else if (D_00161808[1].pressed & 0xC0) {
+    } else if (btlPads[1].pressed & 0xC0) {
         step = 1.0f;
-        if (D_00161808[1].held & 4) {
+        if (btlPads[1].held & 4) {
             step = 10.0f;
         }
-        if (D_00161808[1].pressed & 0x40) {
+        if (btlPads[1].pressed & 0x40) {
             step = -step;
         }
-        switch (D_00164B2C) {
+        switch (btlDebugCursor) {
         case 0:
             if (step < 0.0f) {
-                if (--D_00164B30 < 0) {
-                    D_00164B30 = 11;
+                if (--btlDebugUnit < 0) {
+                    btlDebugUnit = 11;
                 }
             } else {
-                if (++D_00164B30 >= 12) {
-                    D_00164B30 = 0;
+                if (++btlDebugUnit >= 12) {
+                    btlDebugUnit = 0;
                 }
             }
-            unit = &D_00161B18[D_00164B30];
+            unit = &btlUnits[btlDebugUnit];
             break;
         case 1:
             unit->x += step * 10.0f;
@@ -188,8 +185,8 @@ void func_00111DE8(void) {
         }
     }
     PRINT(0x10007, D_00166B40);
-    func_0010E350(1, D_00164B2C + 9);
-    PRINT(0x30009, D_00166B50, D_00164B30);
+    func_0010E350(1, btlDebugCursor + 9);
+    PRINT(0x30009, D_00166B50, btlDebugUnit);
     PRINT(0x3000A, D_00166B60, unit->x);
     PRINT(0x3000B, D_00166B70, unit->y);
     PRINT(0x3000C, D_00166B80, unit->z);
@@ -199,6 +196,6 @@ void func_00111DE8(void) {
     PRINT(0x30011, D_00166BC0, unit->unk50, unit->unk54);
     PRINT(0x170011, D_00166BD8, unit->unk60);
     PRINT(0x30012, D_00166BE8, unit->unkC0, unit->unkC8, unit->unkD0, unit->unkD8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x30013, D_00166C10, unit->unk58);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170013, D_00166C20, D_00165648);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30013, D_00166C10, unit->unk58);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, D_00166C20, btlActingUnit);
 }

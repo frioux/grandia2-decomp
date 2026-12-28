@@ -28,7 +28,7 @@ typedef struct {
 } Panel;
 extern s32 *D_0018C7D0;
 extern Panel *D_0018C7D8;
-extern NJS_TEXLIST D_00187C48;
+extern NJS_TEXLIST titleTexList;
 
 void func_001827E8(void) {
     s32 *uv = D_0018C7D0;
@@ -50,7 +50,7 @@ void func_001827E8(void) {
     panel->unk30 = 1.0f;
     panel->unk6 = 0;
     panel->unk8 = 0;
-    panel->tlist = &D_00187C48;
+    panel->tlist = &titleTexList;
     panel->uv = D_0018C7D0;
     panel->unk14 = 0;
     panel->unk18 = 0;

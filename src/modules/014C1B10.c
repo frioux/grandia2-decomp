@@ -1,11 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_0010818C[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_014C1B10(s32 a0, s32 a1) {
     s32 v8;
@@ -14,7 +13,7 @@ void func_014C1B10(s32 a0, s32 a1) {
     s32 v14;
     s32 v18;
     s32 v1C;
-    M(s32, a1, 0x30) = *(s32 *)(*(s32 *)D_00108338);
+    M(s32, a1, 0x30) = *(s32 *)(*(s32 *)btlUnitMaskPtr);
     M(s32, a1, 0x34) = 0;
     M(s32, a1, 0x38) = 0;
     M(s32, a1, 0x3c) = 0;
@@ -26,22 +25,22 @@ void func_014C1B10(s32 a0, s32 a1) {
     M(s32, a1, 0x4c) = -1;
     v10 = (a1 + 88);
     v14 = (a1 + 0x1d8);
-    (*(s32 (**)(s32, s32, s32))D_0010818C)(v10, 96, 0);
-    (*(s32 (**)(s32, s32, s32))D_0010818C)(v14, 0x1a4, 0);
-    vC = ((*(s32 *)D_001082F8) + 0x1bf0);
-    v8 = *(s32 *)D_001082F8;
+    func_0010C048(v10, 96, 0);
+    func_0010C048(v14, 0x1a4, 0);
+    vC = ((*(s32 *)btlUnitsPtr) + 0x1bf0);
+    v8 = *(s32 *)btlUnitsPtr;
     v1C = 1;
     while (((u32)v8 < vC)) {
         M(s32, v10, 0x4) = 0;
         M(s32, v14, 0x78) = 0;
-        if (((*(s32 *)(*(s32 *)D_00108338)) & v1C)) {
+        if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v1C)) {
             M(s32, a1, 0x44)++;
             M(s32, a1, 0x48)++;
             *(s32 *)v10 = v8;
             M(s32, v10, 0x8) = 0;
-            M(s32, v10, 0xc) = M(s32, v10, 0x14) = ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 255.0f));
+            M(s32, v10, 0xc) = M(s32, v10, 0x14) = ((s32)((((f32)(syRand())) / 32768.0f) * 255.0f));
             M(s32, v10, 0x10) = M(s32, v10, 0x18) = 0;
-            M(s32, v10, 0x1c) = (((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 2e+01f)) + 60);
+            M(s32, v10, 0x1c) = (((s32)((((f32)(syRand())) / 32768.0f) * 2e+01f)) + 60);
             v18 = 0;
             while (v18 < 4) {
                 ((struct { u8 pad[4]; struct { f32 a; u8 p[24]; } e[1]; } *)v14)->e[v18].a = 0.3f;
@@ -52,7 +51,7 @@ void func_014C1B10(s32 a0, s32 a1) {
                 v18 = (v18 + 1);
             }
             M(s32, v14, 0x70) = v8;
-            M(s32, v14, 0x74) = ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 65536.0f));
+            M(s32, v14, 0x74) = ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f));
             M(s32, v14, 0x78) = 0;
             M(s32, v14, 0x80) = 0;
             M(s32, v14, 0x84) = 0;

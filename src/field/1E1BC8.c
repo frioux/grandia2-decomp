@@ -38,14 +38,14 @@ typedef struct EvtAreaTable {
     s32 count;
     EvtArea *areas;
 } EvtAreaTable;
-extern EvtAreaTable *D_00238EF8;
+extern EvtAreaTable *evtAreas;
 static inline void vset(f32 *d, f32 x, f32 y, f32 z) {
     d[0] = x;
     d[1] = y;
     d[2] = z;
 }
 void func_001E1BC8(s32 arg0, EvtArea *arg1) {
-    EvtArea *o = &D_00238EF8->areas[arg0];
+    EvtArea *o = &evtAreas->areas[arg0];
 
     o->state = 1;
     o->id = 0;

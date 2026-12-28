@@ -15,7 +15,7 @@ typedef struct {
     u8 unk218[0x3C];
 } Unit;
 
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 
 s32 func_0015B0B0(s32 which) {
     s32 bonus[4];
@@ -29,7 +29,7 @@ s32 func_0015B0B0(s32 which) {
     bonus[0] = bonus[1] = bonus[2] = bonus[3] = 0;
     pick = 0;
     count = 0;
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->state == 0xA0 && unit->slot < 4) {
             if (which & 1 && unit->command == 0x18) {
                 bonus[unit->slot] += 2;
@@ -46,7 +46,7 @@ s32 func_0015B0B0(s32 which) {
         bonus[1] = bonus[2] = bonus[3] = bonus[0];
     }
     best = which & 0x10 ? -20.0f : 20.0f;
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->state >= 0x40) {
             value = Random() * 0.5f + bonus[i];
             if (which & 1) {

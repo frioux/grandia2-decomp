@@ -13,7 +13,7 @@ typedef struct {
 typedef struct {
     f32 x, y, z;
 } Vec;
-extern M *D_002E6BA0;
+extern M *njCurrentMatrix;
 extern s32 D_002E6BD4;
 extern f32 sqrtf(f32);
 
@@ -24,12 +24,12 @@ static inline f32 root(f32 x) {
     return r;
 }
 
-void func_00256D60(M *m, Vec *in, Vec *out) {
+void njCalcVector(M *m, Vec *in, Vec *out) {
     volatile Vec v;
     f32 x, y, z;
 
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     x = in->x * m->m[0][0] + in->y * m->m[1][0] + in->z * m->m[2][0];
     v.x = x;

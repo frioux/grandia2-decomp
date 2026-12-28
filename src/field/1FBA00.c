@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_001F8B00(void);
 extern s32 func_00207BD8(s32, s32, void *);
@@ -24,13 +25,13 @@ s32 func_001FBA00(s32 arg0) {
     u32 result;
 
     if (file != 0) {
-        (*(void (**)(s32, s32 *)) 0x100354)(file, &info[0]);
-        (*(s32 (**)(s32, s32 *)) 0x100350)(file, &info[1]);
+        func_00254F70(file, &info[0]);
+        func_00254F60(file, &info[1]);
         func_00207BD8(file, info[1], (void *) 0x108000);
-        (*(void (**)(s32)) 0x100308)(file);
+        gdFsClose(file);
         ClearTo((s32 *) ((info[1] << 11) + (s32) program), (s32 *) 0x178000);
-        (*(void (**)(s32)) 0x103E64)(0);
-        (*(void (**)(s32)) 0x103E64)(2);
+        FlushCache(0);
+        FlushCache(2);
         result = program(arg0 | 0x8000, gBattleParams);
         func_001F8B00();
         switch ((result >> 16) & 0xFFF) {

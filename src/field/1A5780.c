@@ -7,14 +7,14 @@ typedef struct {
     u8 pad59[0x13];
 } Member;
 
-extern Member *D_0023A360;
+extern Member *gMembers;
 
 void MenuDrawSetSkill(s32 kind, s32 value, s32 row);
 
 void MenuDrawMemberSets(s32 member, s32 row, s32 count) {
     s32 i;
     s32 n;
-    Member *m = &D_0023A360[member];
+    Member *m = &gMembers[member];
 
     /* the two arms are the same and emit nothing; the disc's registers need
      * them (found by the permuter) */

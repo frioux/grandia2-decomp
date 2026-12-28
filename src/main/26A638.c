@@ -12,7 +12,7 @@ extern void func_0026A358();
 extern void func_0026A400();
 extern void func_00270B40();
 extern void func_00272118();
-extern s32 D_002E7178;
+extern s32 njFadeEnabled;
 extern s32 D_002E750C;
 extern s32 (*D_002E7514)();
 extern s32 D_002E7728;
@@ -38,7 +38,7 @@ void func_0026A638(void) {
     func_00265B30(&D_844F58, D_00845984);
     func_002658E8(&D_BB47B8, D_00BB5758, &D_844F58, D_00845984);
     func_002658A0(&D_8458B8, D_00845988);
-    if (D_002E7178 != 0) {
+    if (njFadeEnabled != 0) {
         func_0026A400();
     }
     D_002E750C = 1;

@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern s32 D_0017FBC0;
+extern s32 endingSndManager;
 
 s32 func_0017BB60(void) {
-    return D_0017FBC0;
+    return endingSndManager;
 }
 
 void func_0017BB70(s32 value) {
-    D_0017FBC0 = value;
+    endingSndManager = value;
 }

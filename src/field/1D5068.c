@@ -3,7 +3,7 @@
 static inline int inline_fn(void *arg0) {
     return (*((s8 *) (((u8 *) arg0) + 0x44))) * 4;
 }
-void func_001D5068(void *arg0, s32 arg1, void *arg2) {
+void ChrTenantAreaGetPoint(void *arg0, s32 arg1, void *arg2) {
     void *temp_a0;
     void *temp_a0_2;
     s32 temp_new;

@@ -1,9 +1,10 @@
 /* Parked: score 10285. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern void func_00134150(void *, s32);
 extern void func_00134198(void *, f32);
-extern s32 D_00161B18;
+extern s32 btlUnits;
 extern s32 D_00161C3C;
 extern f32 D_001656D0;
 extern s32 D_001656DC;
@@ -74,7 +75,7 @@ void func_001342B8(void) {
     var_s3 = 0;
     var_s1 = &D_16F670;
     do {
-        if ((*(s32 *)((u8 *)((&D_00161B18 + (var_s3 * 0x254))) + 0x48)) >= 2) {
+        if ((*(s32 *)((u8 *)((&btlUnits + (var_s3 * 0x254))) + 0x48)) >= 2) {
             temp_v1 = (*(u32 *)((u8 *)(var_s1) + 0));
             switch (temp_v1) {                      
             case 0:                                 
@@ -251,7 +252,7 @@ block_44:
             temp_fp = var_s1 + 0x84;
             var_f20 = 0.0f;
             sp0 = var_s1 + 0x94;
-            temp_s0 = (*(s32 *)((u8 *)((&D_00161B18 + (var_s3 * 0x254))) + 0x1C0));
+            temp_s0 = (*(s32 *)((u8 *)((&btlUnits + (var_s3 * 0x254))) + 0x1C0));
             sp4 = var_s1 + 0xA4;
             func_00134150(temp_s2, temp_s0 & 0x80);
             func_00134150(temp_s4, temp_s0 & 1);
@@ -305,7 +306,7 @@ block_44:
                 if (!(temp_v0_4 & 1)) {
                     temp_v1_6 = *temp_s0_2;
                     temp_f4 = (f32) temp_v1_6;
-                    (*(f32 *)((u8 *)(var_s1) + 0x20)) = (f32) ((((f32) (*(s32 (**)())0x101970)() * 0.000030517578f) - 0.5f) * temp_f4 * 0.625f);
+                    (*(f32 *)((u8 *)(var_s1) + 0x20)) = (f32) ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * temp_f4 * 0.625f);
                     if (temp_v1_6 & 2) {
                         var_f0_7 = (f32) -temp_v1_6 * 0.25f;
                     } else {

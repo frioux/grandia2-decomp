@@ -1,8 +1,9 @@
 /* score 15. One copy of the 180 is kept in $s3 where the disc has $s2. */
 #include "common.h"
+#include "slots.h"
 
-#define COS(x) (*(f32 (**)(f32))0x10192C)(x)
-#define SIN(x) (*(f32 (**)(f32))0x101978)(x)
+#define COS(x) cosf(x)
+#define SIN(x) sinf(x)
 
 /* The place at distance r and the given two angles, in degrees. */
 void func_001DA4A8(f32 *out, f32 r, f32 pitch, f32 turn) {

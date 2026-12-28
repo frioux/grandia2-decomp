@@ -1,1 +1,1 @@
-// Names in COPYLOGO.BIN (name = address;)
+// Names in COPYLOGO.BIN (name = address,)

@@ -24,13 +24,13 @@ M2C_UNK func_00264228(void *, s32);                 /* extern */
 M2C_UNK func_0026D268(s32);                         /* extern */
 M2C_UNK func_00273E40(s32 *, M2C_UNK *, void *, M2C_UNK); /* extern */
 M2C_UNK scePrintf();                  /* extern */
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E8468;
 extern s32 D_002E846C;
 extern s32 D_820E40;
 extern M2C_UNK D_820F80;
-extern M2C_UNK D_B322A8;
+extern M2C_UNK sysHeapNodes;
 
 void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
     u8 sp[0x400];
@@ -442,8 +442,8 @@ block_30:
             if (temp_s4 != NULL) {
                 if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40)) {
                     temp_v1_10 = M2C_FIELD(temp_s4, u32 *, 0x1C);
-                    D_002E7190 = temp_v1_10 & 0xF;
-                    D_002E718C = (temp_v1_10 >> 4) & 0xF;
+                    njBlendDstMode = temp_v1_10 & 0xF;
+                    njBlendSrcMode = (temp_v1_10 >> 4) & 0xF;
                 } else {
                     func_00261130(M2C_FIELD(arg0, u16 *, 0x4C));
                 }
@@ -510,7 +510,7 @@ block_30:
                 func_002640D0(arg0, temp_s4, arg1);
                 temp_t0_4 = M2C_FIELD(temp_s4, s32 *, 0xC);
                 sp4 = temp_t0_4;
-                var_s5 = *((M2C_FIELD(temp_s4, s32 *, 0x24) * 0x10) + &D_B322A8);
+                var_s5 = *((M2C_FIELD(temp_s4, s32 *, 0x24) * 0x10) + &sysHeapNodes);
                 if (temp_t0_4 > 0) {
 loop_56:
                     var_s3 = var_s5 + 0x10;

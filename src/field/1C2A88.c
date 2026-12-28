@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "field_shop.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x3A];
@@ -14,9 +15,9 @@ typedef struct {
     u8 unk0[0x24];
     s8 count[0x400];
 } SaveItems;
-#define sysMemset (((void *(**)(void *, s32, s32))0x10199C)[0])
-extern SaveItems *D_0023A358;
-extern Item *D_0023A368;
+#define sysMemset (((void *(**)(void *, s32, s32))memsetSlot)[0])
+extern SaveItems *gSaveData;
+extern Item *mapModelTable;
 extern s32 (*D_00246C0C)[0x100];
 
 /* sorts the items held into the five lists of the screen */
@@ -26,8 +27,8 @@ void func_001C2A88(void) {
     s8 *count;
     s32 i;
 
-    save = D_0023A358;
-    item = D_0023A368;
+    save = gSaveData;
+    item = mapModelTable;
     D_00246BF8[4] = 0;
     D_00246BF8[3] = 0;
     D_00246BF8[2] = 0;

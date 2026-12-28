@@ -24,7 +24,7 @@ extern volatile s32 D_00401934;
 extern volatile s32 D_00401938;
 extern s32 D_00401A8C;
 extern s32 D_00401A90;
-extern Mouse D_003F9F20;
+extern Mouse dbgPointer;
 extern s32 func_0025F658(Report *);
 
 void func_00291418(void) {
@@ -39,27 +39,27 @@ void func_00291418(void) {
             D_00401934 = buttons;
             D_00401930 = buttons;
         }
-        if (!((D_003F9F20.x == D_00401AC0.dx) && (D_003F9F20.y == D_00401AC0.dy))) {
-            D_003F9F20.x += D_00401AC0.dx;
-            D_003F9F20.moved = 1;
-            D_003F9F20.y += D_00401AC0.dy;
-            if (D_003F9F20.x < 0) {
-                D_003F9F20.x = 0;
+        if (!((dbgPointer.x == D_00401AC0.dx) && (dbgPointer.y == D_00401AC0.dy))) {
+            dbgPointer.x += D_00401AC0.dx;
+            dbgPointer.moved = 1;
+            dbgPointer.y += D_00401AC0.dy;
+            if (dbgPointer.x < 0) {
+                dbgPointer.x = 0;
             } else
-                if (D_003F9F20.x > D_00401A8C) {
-                D_003F9F20.x = D_00401A8C;
+                if (dbgPointer.x > D_00401A8C) {
+                dbgPointer.x = D_00401A8C;
             }
-            if (D_003F9F20.y < 0) {
-                D_003F9F20.y = 0;
+            if (dbgPointer.y < 0) {
+                dbgPointer.y = 0;
             } else
-                if (D_003F9F20.y > D_00401A90) {
-                D_003F9F20.y = D_00401A90;
+                if (dbgPointer.y > D_00401A90) {
+                dbgPointer.y = D_00401A90;
             }
         } else {
-            D_003F9F20.moved = 0;
+            dbgPointer.moved = 0;
         }
     }
-    D_003F9F20.pressed = (D_00401930 & (D_00401930 ^ D_003F9F20.previous)) | pressed;
-    D_003F9F20.buttons = D_00401930;
-    D_003F9F20.previous = D_00401930;
+    dbgPointer.pressed = (D_00401930 & (D_00401930 ^ dbgPointer.previous)) | pressed;
+    dbgPointer.buttons = D_00401930;
+    dbgPointer.previous = D_00401930;
 }

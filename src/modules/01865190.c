@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100470[];
-extern u8 D_00100488[];
-extern u8 D_00100594[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_001080E4[];
-extern u8 D_001080E8[];
 
 void func_01865190(s32 a0) {
     s32 v4;
@@ -21,11 +15,11 @@ void func_01865190(s32 a0) {
     v4 = M(s32, a0, 0x118);
     if (M(f32, a0, 0xc) < 1.0f) {
         if (M(f32, a0, 0xc) <= 0.0f) return;
-        (*(s32 (**)(s32))D_00100594)(0x920);
-        (*(s32 (**)(u32, s32))D_0010097C)(0xffffffff, 0x800);
+        njControl3D(0x920);
+        njSetConstantAttr(0xffffffff, 0x800);
         v10 = (M(f32, a0, 0xc) - 1.0f);
         v14 = v18 = v1C = 0.0f;
-        (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
+        njSetConstantMaterial(((u8 *)&v10));
     }
     M(f32, M(s32, v4, 0x10), 0x8) = (M(f32, a0, 0x80) + M(f32, a0, 0x98));
     M(f32, M(s32, v4, 0x10), 0xc) = (M(f32, a0, 0x84) + M(f32, a0, 0x9c));
@@ -33,13 +27,13 @@ void func_01865190(s32 a0) {
     M(s32, M(s32, v4, 0x10), 0x14) = M(s32, a0, 0xa4);
     M(s32, M(s32, v4, 0x10), 0x18) = M(s32, a0, 0xa8);
     M(s32, M(s32, v4, 0x10), 0x1c) = M(s32, a0, 0xac);
-    if (!((*(s32 (**)(s32, s32))D_001080E4)((a0 + 128), a0))) {
-        (*(s32 (**)(s32, s32, f32))D_00100470)(M(s32, v4, 0x10), M(s32, v4, 0x14), M(f32, a0, 0x38));
-        (*(s32 (**)(s32))D_001080E8)(0);
+    if (!(func_00122150((a0 + 128), a0))) {
+        njCnkEasyDrawMotion(M(s32, v4, 0x10), M(s32, v4, 0x14), M(f32, a0, 0x38));
+        DrawViewSet(0);
     } else {
-        (*(s32 (**)(s32, s32, f32))D_00100488)(M(s32, v4, 0x10), M(s32, v4, 0x14), M(f32, a0, 0x38));
+        njCnkEasyMultiDrawMotion(M(s32, v4, 0x10), M(s32, v4, 0x14), M(f32, a0, 0x38));
     }
     v10 = v14 = v18 = v1C = 1.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
-    (*(s32 (**)(s32))D_00100594)(0x100);
+    njSetConstantMaterial(((u8 *)&v10));
+    njControl3D(0x100);
 }

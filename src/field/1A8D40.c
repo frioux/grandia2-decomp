@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -75,9 +76,9 @@ typedef struct {
     s32 unk664;
 } SaveOptions;
 
-extern DebugOptions D_002372C0;
-extern u16 D_002397EC;
-extern SaveOptions *D_0023A358;
+extern DebugOptions gMenuState;
+extern u16 gMenuPage;
+extern SaveOptions *gSaveData;
 extern u8 *D_0023A3D4;
 extern s32 D_00246800;
 extern s32 D_00246868[8];
@@ -89,34 +90,34 @@ void func_001A58D8(s32 row, s32 value);
 void func_001A8D40(void);
 
 void func_001A8FD8(void) {
-    s32 cursor = D_002372C0.cursor;
-    s32 value = D_002372C0.value;
+    s32 cursor = gMenuState.cursor;
+    s32 value = gMenuState.value;
     s32 i;
 
     if (D_00246800) {
         if (gFieldPad->pressed & 0x80) {
-            D_0023A358->unk660++;
+            gSaveData->unk660++;
         }
         if (gFieldPad->pressed & 0x40) {
-            D_0023A358->unk660--;
+            gSaveData->unk660--;
         }
         if (gFieldPad->pressed & 0x20) {
-            D_0023A358->unk664++;
+            gSaveData->unk664++;
         }
         if (gFieldPad->pressed & 0x10) {
-            D_0023A358->unk664--;
+            gSaveData->unk664--;
         }
-        if (D_0023A358->unk660 < -0xF) {
-            D_0023A358->unk660 = -0xF;
+        if (gSaveData->unk660 < -0xF) {
+            gSaveData->unk660 = -0xF;
         }
-        if (D_0023A358->unk660 > 0xF) {
-            D_0023A358->unk660 = 0xF;
+        if (gSaveData->unk660 > 0xF) {
+            gSaveData->unk660 = 0xF;
         }
-        if (D_0023A358->unk664 < -0xF) {
-            D_0023A358->unk664 = -0xF;
+        if (gSaveData->unk664 < -0xF) {
+            gSaveData->unk664 = -0xF;
         }
-        if (D_0023A358->unk664 > 0xF) {
-            D_0023A358->unk664 = 0xF;
+        if (gSaveData->unk664 > 0xF) {
+            gSaveData->unk664 = 0xF;
         }
         if (gFieldPad->pressed & 4) {
             D_00246800 = 0;
@@ -156,35 +157,35 @@ void func_001A8FD8(void) {
             D_00246800 = value;
         }
         if (value == 0) {
-            D_0023A358->unk660 = 0;
-            D_0023A358->unk664 = 0;
+            gSaveData->unk660 = 0;
+            gSaveData->unk664 = 0;
         }
     }
     if (gFieldPad->pressed & 2) {
         MsgPlaySound(3);
-        D_002397EC = 0xFFFF;
+        gMenuPage = 0xFFFF;
         if (D_00246890 != D_00246868[2]) {
-            (*(void (**)(u8 *, s32, s32))0x10199C)(D_0023A3D4, 0, 0x4000);
-            (*(void (**)(u8 *))0x101784)(D_0023A3D4);
+            (*(void (**)(u8 *, s32, s32))memsetSlot)(D_0023A3D4, 0, 0x4000);
+            func_0025EF90(D_0023A3D4);
             if (D_00246868[2] == 0) {
-                (*(void (**)(s32))0x101788)(0);
-                (*(void (**)(s32))0x102244)(0x4F525453);
+                func_0025EFA0(0);
+                func_0025F630(0x4F525453);
             } else {
-                (*(void (**)(s32))0x101788)(1);
-                (*(void (**)(s32))0x102244)(0x4F4E4F4D);
+                func_0025EFA0(1);
+                func_0025F630(0x4F4E4F4D);
             }
-            (*(void (**)(void))0x101768)();
+            func_0025EF48();
         }
         **(s32 **)0x10400C &= ~1;
         **(s32 **)0x10400C |= D_00246868[1];
         for (i = 0; i < 8; i++) {
             if (D_00246868[i] != 0) {
-                D_0023A358->unk20 |= 1 << i;
+                gSaveData->unk20 |= 1 << i;
             } else {
-                D_0023A358->unk20 &= ~(1 << i);
+                gSaveData->unk20 &= ~(1 << i);
             }
         }
     }
-    D_002372C0.cursor = cursor;
-    D_002372C0.value = value;
+    gMenuState.cursor = cursor;
+    gMenuState.value = value;
 }

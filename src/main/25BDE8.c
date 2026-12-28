@@ -2,21 +2,21 @@
 
 extern char D_003FCDD8[];
 extern void scePrintf(char *);
-extern void func_0025BEA0(s32, s32);
-extern void func_0025BF98(s32, s32, s32, s32);
-extern void func_0025C228(s32, s32);
-extern void func_0025C320(s32, s32);
+extern void njRotateX(s32, s32);
+extern void njRotateXYZ(s32, s32, s32, s32);
+extern void njRotateY(s32, s32);
+extern void njRotateZ(s32, s32);
 
 void njRotateCameraPositionZ(void) {
     scePrintf(D_003FCDD8);
 }
 
-void func_0025BDF8(void *arg0, s32 arg1) {
+void njRotateEx(void *arg0, s32 arg1) {
     if (arg1 == 1) {
-        func_0025C228(0, *(s32 *)((u8 *)(arg0) + 4));
-        func_0025BEA0(0, *(s32 *)((u8 *)(arg0) + 0));
-        func_0025C320(0, *(s32 *)((u8 *)(arg0) + 8));
+        njRotateY(0, *(s32 *)((u8 *)(arg0) + 4));
+        njRotateX(0, *(s32 *)((u8 *)(arg0) + 0));
+        njRotateZ(0, *(s32 *)((u8 *)(arg0) + 8));
         return;
     }
-    func_0025BF98(0, *(s32 *)((u8 *)(arg0) + 0), *(s32 *)((u8 *)(arg0) + 4), *(s32 *)((u8 *)(arg0) + 8));
+    njRotateXYZ(0, *(s32 *)((u8 *)(arg0) + 0), *(s32 *)((u8 *)(arg0) + 4), *(s32 *)((u8 *)(arg0) + 8));
 }

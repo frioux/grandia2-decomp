@@ -1,5 +1,6 @@
 /* Parked: score 7776, 56 bytes longer. Draws the gate's beams; real C, register and stack choices differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -36,23 +37,16 @@ typedef struct {
     Ring ring;
 } Gate;
 
-extern Gate *D_001703A0;
-extern s32 D_00161880;
+extern Gate *btlTargetMenu;
+extern s32 btlFrameCount;
 extern u32 __fixunssfsi(f32);
 extern double D_00168DF0;
 
-#define Begin (*(void (**)(void))0x10087C)
-#define SetOrigin (*(void (**)(s32, f32, f32, f32))0x100A74)
-#define SetYaw (*(void (**)(s32, s32))0x100924)
-#define Atan2 (*(f32 (**)(f32, f32))0x10190C)
-#define Sqrt (*(f32 (**)(f32))0x100A4C)
-#define Cos (*(f32 (**)(s32))0x100A44)
-#define Sin (*(f32 (**)(s32))0x100598)
-#define SetState (*(void (**)(s32, s32))0x100588)
-#define SetDepth (*(void (**)(s32))0x1005FC)
-#define Draw (*(void (**)(Vertex *, s32))0x1005F8)
-#define EndBlend (*(void (**)(void))0x1005F4)
-#define End (*(void (**)(void))0x10080C)
+#define Begin (*(void (**)(void))njPushMatrixExSlot)
+#define SetYaw (*(void (**)(s32, s32))njRotateYSlot)
+#define SetDepth (*(void (**)(s32))njDrawPolygon3DExStartSlot)
+#define Draw (*(void (**)(Vertex *, s32))njDrawPolygon3DExSetDataSlot)
+#define EndBlend (*(void (**)(void))njDrawPolygon3DExEndSlot)
 
 #define COLOR(k) ((__fixunssfsi((k) * ring->alpha * bright) & 0xFF000000) + 0x467F)
 
@@ -84,31 +78,31 @@ void func_0013CB10(void) {
     s32 i;
 
     Begin();
-    SetOrigin(0, D_001703A0->unit->x, 0.1f, D_001703A0->unit->z);
-    SetYaw(0, (s32)(Atan2(D_001703A0->ring.position->x - D_001703A0->unit->x, D_001703A0->ring.position->z - D_001703A0->unit->z) * 65536.0 / D_00168DF0));
-    pulse = (Cos((D_00161880 & 0x3F) << 10) + 1.0f) * 0.5f;
-    ring = &D_001703A0->ring;
-    dx = ring->position->x - D_001703A0->unit->x;
-    dz = ring->position->z - D_001703A0->unit->z;
+    njTranslate(0, btlTargetMenu->unit->x, 0.1f, btlTargetMenu->unit->z);
+    SetYaw(0, (s32)(atan2f(btlTargetMenu->ring.position->x - btlTargetMenu->unit->x, btlTargetMenu->ring.position->z - btlTargetMenu->unit->z) * 65536.0 / D_00168DF0));
+    pulse = (njSin((btlFrameCount & 0x3F) << 10) + 1.0f) * 0.5f;
+    ring = &btlTargetMenu->ring;
+    dx = ring->position->x - btlTargetMenu->unit->x;
+    dz = ring->position->z - btlTargetMenu->unit->z;
     if (__builtin_fabsf(dx) < 0.1f) {
         dx = 0.1f;
     }
     if (__builtin_fabsf(dz) < 0.1f) {
         dz = 0.1f;
     }
-    x = (dz * D_001703A0->unit->x / dx - D_001703A0->unit->z) * (dx * dz / (dx * dx + dz * dz));
+    x = (dz * btlTargetMenu->unit->x / dx - btlTargetMenu->unit->z) * (dx * dz / (dx * dx + dz * dz));
     z = -dx / dz * x;
     distance = x * x + z * z;
-    length = Sqrt(1690000.0f - distance);
-    if (Sqrt(dx * dx + dz * dz) < Sqrt((ring->position->x - x) * (ring->position->x - x) + (ring->position->z - z) * (ring->position->z - z))
-        && Sqrt((D_001703A0->unit->x - x) * (D_001703A0->unit->x - x) + (D_001703A0->unit->z - z) * (D_001703A0->unit->z - z))
-            < Sqrt((ring->position->x - x) * (ring->position->x - x) + (ring->position->z - z) * (ring->position->z - z))) {
-        length -= Sqrt(D_001703A0->unit->x * D_001703A0->unit->x + D_001703A0->unit->z * D_001703A0->unit->z - distance);
+    length = njSqrt(1690000.0f - distance);
+    if (njSqrt(dx * dx + dz * dz) < njSqrt((ring->position->x - x) * (ring->position->x - x) + (ring->position->z - z) * (ring->position->z - z))
+        && njSqrt((btlTargetMenu->unit->x - x) * (btlTargetMenu->unit->x - x) + (btlTargetMenu->unit->z - z) * (btlTargetMenu->unit->z - z))
+            < njSqrt((ring->position->x - x) * (ring->position->x - x) + (ring->position->z - z) * (ring->position->z - z))) {
+        length -= njSqrt(btlTargetMenu->unit->x * btlTargetMenu->unit->x + btlTargetMenu->unit->z * btlTargetMenu->unit->z - distance);
     } else {
-        length += Sqrt(D_001703A0->unit->x * D_001703A0->unit->x + D_001703A0->unit->z * D_001703A0->unit->z - (x * x + z * z));
+        length += njSqrt(btlTargetMenu->unit->x * btlTargetMenu->unit->x + btlTargetMenu->unit->z * btlTargetMenu->unit->z - (x * x + z * z));
     }
-    SetState(0, 8);
-    SetState(1, 10);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
     SetDepth(1);
     bright = pulse * 0.5f + 0.5f;
     v[0].y = v[1].y = v[8].y = v[9].y = 8.0f;
@@ -153,7 +147,7 @@ void func_0013CB10(void) {
     v[0].y = v[8].y = v[6].y = v[4].y = v[2].y = 0.0f;
     v[1].y = v[9].y = v[7].y = v[5].y = v[3].y = 500.0f;
     for (i = 0; i < 2;) {
-        t = (f32)((D_00161880 + (i << 6)) & 0x7F) * 0.009765625f - 0.25f;
+        t = (f32)((btlFrameCount + (i << 6)) & 0x7F) * 0.009765625f - 0.25f;
         if (t < 0.0f) {
             t += 0.25f;
             bright = pulse * 0.5f + 0.5f;
@@ -168,7 +162,7 @@ void func_0013CB10(void) {
             v[2].z = v[3].z = 4.0f;
             v[6].z = v[7].z = -4.0f;
         } else {
-            rise = (1.0f - Sin((s32)(t * 16384.0f))) * length;
+            rise = (1.0f - njCos((s32)(t * 16384.0f))) * length;
             t = 1.0f - t;
             bright = pulse * 0.5f + 0.5f;
             v[0].color = v[8].color = v[6].color = v[4].color = v[2].color = COLOR(t * 4278190080.0f);
@@ -188,8 +182,8 @@ void func_0013CB10(void) {
         Draw(v, 10);
     }
     EndBlend();
-    SetState(0, 8);
-    SetState(1, 6);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     SetDepth(1);
     quad[0].x = quad[2].x = (f32)ring->radius * ring->scale;
     quad[0].z = quad[1].z = 0.0f;
@@ -202,5 +196,5 @@ void func_0013CB10(void) {
     quad[2].color = quad[3].color = 0x40E0;
     Draw(quad, 4);
     EndBlend();
-    End();
+    njPopMatrixEx();
 }

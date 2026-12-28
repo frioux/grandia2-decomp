@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_00222518(f32 *a, f32 *b);
 extern void func_001F7510(void);
@@ -27,9 +28,9 @@ s32 func_001C27C8(void) {
     f32 a;
     f32 b;
 
-    ((void (**)(s32))0x100A68)[0](0);
-    ((void (**)(s32, s32))0x100588)[0](0, 8);
-    ((void (**)(s32, s32))0x100588)[0](1, 6);
+    ((void (**)(s32))njTextureFilterModeSlot)[0](0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     D_002378C0++;
     func_00222518(&a, &b);
     if (gFieldShopOpen != 1) {

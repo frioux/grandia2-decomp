@@ -1,5 +1,6 @@
 /* score 480. The float registers of the three distance tests are numbered differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -23,7 +24,7 @@ typedef struct Area {
     Vec3 a;
     Vec3 b;
 } Area;
-f32 func_00214870(f32);
+f32 InvSqrt(f32);
 
 s32 func_001E16B8(f32 *pos, f32 r, Area *a) {
     Vec4 p;
@@ -58,8 +59,8 @@ s32 func_001E16B8(f32 *pos, f32 r, Area *a) {
     ey = p.y - a->a.y;
     ez = p.z - a->a.z;
     len2 = ((dx * dx) + (dy * dy)) + (dz * dz);
-    inv = func_00214870(len2);
-    len = (*((f32 (**)(f32)) 0x101994))(len2);
+    inv = InvSqrt(len2);
+    len = sqrtf(len2);
     t = (((dx * ex) + (dy * ey)) + (dz * ez)) * inv;
     if (len < t) {
         f32 x = p.x - a->a.x;

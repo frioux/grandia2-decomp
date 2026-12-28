@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_0023A358;
+extern s32 gSaveData;
 extern s32 D_002480C0;
 
 void func_002076E8(void) {
@@ -8,7 +8,7 @@ void func_002076E8(void) {
     s8 *var_v0;
 
     var_a0 = 0x1F;
-    var_v0 = D_0023A358 + 0x614;
+    var_v0 = gSaveData + 0x614;
     do {
         *var_v0 = 0;
         var_a0 -= 1;
@@ -21,7 +21,7 @@ void func_00207720(void) {
     s8 *var_v0;
 
     var_a0 = 7;
-    var_v0 = D_0023A358 + 0x634;
+    var_v0 = gSaveData + 0x634;
     do {
         *var_v0 = 0;
         var_a0 -= 1;

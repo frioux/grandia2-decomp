@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern u8 D_00237238[];
+extern u8 gSndManager[];
 extern f32 D_00237228;
 extern f32 D_0023722C;
 extern s32 D_00246748;
 
 u8 *SndGetManager(void) {
-    return D_00237238;
+    return gSndManager;
 }
 
 void func_0019C270(f32 value) {

@@ -1,5 +1,6 @@
 /* Parked: score 11085. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern void SePlay(s32, void *);
 extern s32 __divdf3(s32, s64);
@@ -12,15 +13,15 @@ extern void func_0011A370(s32 *, s32);
 extern void func_00136A68(s32);
 extern void func_00156CA8(s32 *, s32);
 extern s32 func_00159610(s32 *, s32, s32);
-extern s32 D_00108040;
+extern s32 btlFlags;
 extern s32 D_00161888;
 extern s32 D_0016188C;
-extern s32 D_00161B18;
+extern s32 btlUnits;
 extern s32 D_00164AC8;
 extern s32 D_00164ACC;
-extern s32 D_00165640;
-extern s32 D_00165648;
-extern f32 D_0016564C;
+extern s32 btlPhase;
+extern s32 btlActingUnit;
+extern f32 btlAverageSpeed;
 extern s32 D_00165678;
 extern s32 D_00165738;
 extern s32 D_00165C48;
@@ -91,7 +92,7 @@ void func_0011BD68(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_v0 = (*(s32 *)((u8 *)(temp_s0) + 0x10)) - arg1;
     (*(s32 *)((u8 *)(temp_s0) + 0x10)) = temp_v0;
     if (temp_v0 <= 0) {
-        if (D_00108040 & 0x400000) {
+        if (btlFlags & 0x400000) {
             (*(s32 *)((u8 *)(temp_s0) + 0x9C)) = 0;
             (*(s32 *)((u8 *)(temp_s0) + 0x10)) = (s32) (*(s32 *)((u8 *)(temp_s0) + 0xC));
             (*(s32 *)((u8 *)(temp_s0) + 0xF0)) = 0;
@@ -108,11 +109,11 @@ void func_0011BD68(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         (*(s32 *)((u8 *)(temp_s0) + 0xE4)) = 0;
         (*(s32 *)((u8 *)(arg0) + 0x60)) = 0;
         temp_a1 = (*(s32 *)((u8 *)(arg0) + 4));
-        if ((temp_a1 != 0) && ((*(s32 *)((u8 *)((&D_00161B18 + (temp_a1 * 0x254))) + 0x48)) < 0x40)) {
-            if (D_00165648 == temp_a1) {
+        if ((temp_a1 != 0) && ((*(s32 *)((u8 *)((&btlUnits + (temp_a1 * 0x254))) + 0x48)) < 0x40)) {
+            if (btlActingUnit == temp_a1) {
                 (*(s32 *)((u8 *)(arg0) + 0x60)) = 8;
             }
-        } else if (D_00165648 == 0xC) {
+        } else if (btlActingUnit == 0xC) {
             func_0011A370(arg0, temp_a1);
         } else if (D_00165C48 < 0) {
             D_00165C48 = (*(s32 *)((u8 *)(arg0) + 0));
@@ -151,7 +152,7 @@ void func_0011BD68(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             (*(s32 *)((u8 *)(arg0) + 0x84)) = 0;
             if (temp_v1_3 > 0) {
                 var_s1 = 0;
-                var_s0 = &D_00161B18;
+                var_s0 = &btlUnits;
                 do {
                     temp_a0_2 = (*(s32 *)((u8 *)(var_s0) + 0x48));
                     if ((temp_a0_2 >= 0x40) && ((*(s32 *)((u8 *)(var_s0) + 0x58)) == (*(s32 *)((u8 *)(arg0) + 0)))) {
@@ -203,8 +204,8 @@ block_39:
             }
         } else {
             var_s3 = 7;
-            var_s0_2 = &D_00161B18 + 0x954;
-            var_s1_2 = &D_00161B18 + 0x950;
+            var_s0_2 = &btlUnits + 0x954;
+            var_s1_2 = &btlUnits + 0x950;
             do {
                 if (((*(s32 *)((u8 *)(var_s0_2) + 0x44)) >= 0x40) && ((*(s32 *)((u8 *)(var_s0_2) + 0)) == (*(s32 *)((u8 *)(arg0) + 0)))) {
                     func_0011BD68(var_s1_2, 0x98967F, 0, 0);
@@ -236,7 +237,7 @@ block_39:
             (*(f32 *)((u8 *)(arg0) + 0x40)) = temp_f0_2;
             (*(f32 *)((u8 *)(arg0) + 0x44)) = temp_f0_2;
             if (temp_v0_5 > 0) {
-                var_s0_3 = &D_00161B18;
+                var_s0_3 = &btlUnits;
                 var_s1_3 = 0;
                 do {
                     if (((*(s32 *)((u8 *)(var_s0_3) + 0x48)) >= 0x40) && ((*(s32 *)((u8 *)(var_s0_3) + 0x58)) == (*(s32 *)((u8 *)(arg0) + 0)))) {
@@ -251,12 +252,12 @@ block_39:
                     var_s0_3 += 149;
                 } while (var_s1_3 < 0xC);
             } else {
-                var_s1_4 = &D_00161B18;
+                var_s1_4 = &btlUnits;
                 temp_a0_6 = (*(s32 *)((u8 *)(arg0) + 0x5C));
-                D_001661AC = (__fixdfsi(__divdf3(__muldf3(__extendsfdf2((*(f32 (**)(s32, s32, f32, f32))0x10190C)(temp_a0_5, temp_a1_2, (*(f32 *)((u8 *)(&D_00165738) + 0xC)), (*(f32 *)((u8 *)(&D_00165738) + 0x14)))), 0x81E0 << 0x2F), D_00167690)) - 0x8000) & 0xFFFF;
-                if ((*(s32 *)((u8 *)((&D_00161B18 + (temp_a0_6 * 0x254))) + 0x48)) < 0x40) {
+                D_001661AC = (__fixdfsi(__divdf3(__muldf3(__extendsfdf2((*(f32 (**)(s32, s32, f32, f32))atan2fSlot)(temp_a0_5, temp_a1_2, (*(f32 *)((u8 *)(&D_00165738) + 0xC)), (*(f32 *)((u8 *)(&D_00165738) + 0x14)))), 0x81E0 << 0x2F), D_00167690)) - 0x8000) & 0xFFFF;
+                if ((*(s32 *)((u8 *)((&btlUnits + (temp_a0_6 * 0x254))) + 0x48)) < 0x40) {
                     var_s0_4 = 0;
-                    if ((*(s32 *)((u8 *)(&D_00161B18) + 0x48)) < 0x40) {
+                    if ((*(s32 *)((u8 *)(&btlUnits) + 0x48)) < 0x40) {
                         var_s5 = (s32 *)0x160000;
                         var_s0_4 = 1;
 loop_66:
@@ -268,14 +269,14 @@ loop_66:
                             }
                         }
                     } else {
-                        var_s5 = &D_00165640;
+                        var_s5 = &btlPhase;
                     }
                     var_s2 = var_s0_4;
                 } else {
                     var_s2 = temp_a0_6;
-                    var_s5 = &D_00165640;
+                    var_s5 = &btlPhase;
                 }
-                var_s1_5 = &D_00161B18;
+                var_s1_5 = &btlUnits;
                 var_s0_5 = 0;
                 do {
                     temp_v1_7 = (*(s32 *)((u8 *)(var_s1_5) + 0x48));
@@ -308,12 +309,12 @@ block_84:
             (*(s32 *)((u8 *)(arg0) + 0xE0)) = 1;
             (*(s32 *)((u8 *)(arg0) + 0xC0)) = 0;
             (*(f32 *)((u8 *)(arg0) + 0xC8)) = (f32) ((f32) arg3 * 0.0001f);
-            (*(f32 *)((u8 *)(arg0) + 0xCC)) = (f32) (((f32) (*(s32 *)((u8 *)(arg0) + 0x158)) / D_0016564C) / (((f32) D_00164AC8 * 60.0f) + 240.0f));
+            (*(f32 *)((u8 *)(arg0) + 0xCC)) = (f32) (((f32) (*(s32 *)((u8 *)(arg0) + 0x158)) / btlAverageSpeed) / (((f32) D_00164AC8 * 60.0f) + 240.0f));
             if (((*(s32 *)((u8 *)(arg0) + 0)) >= 4) && ((*(s32 *)((u8 *)(arg0) + 0x74)) >= 5)) {
                 func_00156CA8(arg0, 1);
             }
             func_00117848(1, 0xC0FFFFFF, 0xFFFFFF, 0x10);
-            if (D_00165648 == 0xC) {
+            if (btlActingUnit == 0xC) {
                 D_00161888 = 2;
                 D_0016188C = 0x30;
             }

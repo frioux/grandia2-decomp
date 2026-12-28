@@ -1,55 +1,30 @@
 #include "common.h"
+#include "field_mappath.h"
 
-typedef struct MapPathSmall {
-    f32 x[64];
-    f32 y[64];
-    f32 z[64];
-} MapPathSmall;
-
-typedef struct MapPathBig {
-    f32 x[0x220];
-    f32 y[0x220];
-    f32 z[0x220];
-} MapPathBig;
-
-typedef struct MapPathWork {
-    f32 x[20];
-    f32 y[20];
-    f32 z[20];
-    f32 e[20];
-    f32 c[20];
-    f32 px[0x220];
-    f32 py[0x220];
-    f32 pz[0x220];
-    MapPathSmall small[8];
-    MapPathBig big[8];
-    s16 smallUsed[8];
-    s16 bigUsed[8];
-} MapPathWork;
-extern MapPathWork *D_002390EC;
-extern s32 D_00246F14;
-s32 func_001E4AE0(void) {
+extern MapPathWork *mapPathWork;
+extern s32 mapPathPointCount;
+s32 MapPathStoreBig(void) {
     s32 i;
     s32 slot;
     s32 ret;
 
     slot = -1;
-    if ((u32)(D_00246F14 - 1) >= 0x220) {
+    if ((u32)(mapPathPointCount - 1) >= 0x220) {
         return -2;
     }
     for (i = 0; i < 8; i++) {
-        if (D_002390EC->bigUsed[i] == 0) {
+        if (mapPathWork->bigUsed[i] == 0) {
             slot = i;
             break;
         }
     }
     ret = -1;
     if (slot != -1) {
-        D_002390EC->bigUsed[slot] = D_00246F14;
-        for (i = 0; i < D_00246F14; i++) {
-            D_002390EC->big[slot].x[i] = D_002390EC->px[i];
-            D_002390EC->big[slot].y[i] = D_002390EC->py[i];
-            D_002390EC->big[slot].z[i] = D_002390EC->pz[i];
+        mapPathWork->bigUsed[slot] = mapPathPointCount;
+        for (i = 0; i < mapPathPointCount; i++) {
+            mapPathWork->big[slot].x[i] = mapPathWork->px[i];
+            mapPathWork->big[slot].y[i] = mapPathWork->py[i];
+            mapPathWork->big[slot].z[i] = mapPathWork->pz[i];
         }
         ret = slot;
     }

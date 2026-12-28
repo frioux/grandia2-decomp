@@ -1,10 +1,11 @@
 #include "common.h"
+#include "slots.h"
 
 extern void MsgTick();
 extern void func_0019D180();
 extern void func_001C60A0();
-extern void func_001E3B18();
-extern void func_001F2BE8();
+extern void OccUpdate();
+extern void OccsUpdate();
 extern void func_001F7510();
 extern s32 D_00239424;
 extern u8 D_002397E8;
@@ -13,8 +14,8 @@ extern u8 gFieldShopOpen;
 void FieldStateMap1000(void) {
     func_001F7510();
     func_001C60A0();
-    func_001F2BE8();
-    func_001E3B18();
+    OccsUpdate();
+    OccUpdate();
     func_0019D180();
     if ((gFieldShopOpen == 0) && (D_002397E8 != 2)) {
         MsgTick(2);
@@ -31,7 +32,7 @@ typedef struct {
 extern void MsgBoxesClose(void);
 extern void MsgClose(void);
 extern void MsgPlaySound(s32);
-extern s32 ScriptFlagTest(s32);
+extern s32 EvtScnrFlagGet(s32);
 extern void PartyPickTick(u8 *);
 extern void func_001A3E50(s32);
 extern void func_001AAC68(void);
@@ -50,7 +51,7 @@ extern Pad *gFieldPad;
 extern u16 D_00236CC0;
 extern u8 D_00237168[];
 extern u8 gFieldMenuOpen;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern u32 D_002397F4;
 extern s8 D_002397FD;
 extern u8 D_0023980B;
@@ -66,14 +67,14 @@ s32 FieldStatePlay(void) {
     s32 moved;
     s32 before;
 
-    start = (*(s32 (**)(void)) 0x101828)();
+    start = func_0025F5F8();
     D_0023980B = 0;
     D_0023980B |= (~func_00207658(0x18, 0xC0) >> 5) & 6;
     if (gFieldMenuOpen == 0) {
         /* the loop matches the disc's padding after the branch */
         do {
             D_002397F4 = 0;
-            if (func_002074E8() == 1 || ScriptFlagTest(0x8F0) == 1) {
+            if (func_002074E8() == 1 || EvtScnrFlagGet(0x8F0) == 1) {
                 D_002397F4 |= 3;
             }
         } while (0);
@@ -93,9 +94,9 @@ s32 FieldStatePlay(void) {
             func_001F9DC0();
         }
     }
-    moved = (*(s32 (**)(void)) 0x101828)();
+    moved = func_0025F5F8();
     if (gFieldPad->pressed & 8) {
-        if (!(D_002397FD == 1 && (gFieldPad->held & 0x208) == 0x208) && ScriptFlagTest(0x8F0) == 0) {
+        if (!(D_002397FD == 1 && (gFieldPad->held & 0x208) == 0x208) && EvtScnrFlagGet(0x8F0) == 0) {
             if (gFieldMenuOpen != 0) {
                 goto menu;
             }
@@ -110,12 +111,12 @@ s32 FieldStatePlay(void) {
             {
                 s32 state = FieldGetState();
 
-                if (ScriptFlagTest(0x8F3) == 0 && ScriptFlagTest(0x8C5) == 0 && state == 2 && y == 0.0f) {
-                    if (ScriptFlagTest(0x8F9) != 0) {
+                if (EvtScnrFlagGet(0x8F3) == 0 && EvtScnrFlagGet(0x8C5) == 0 && state == 2 && y == 0.0f) {
+                    if (EvtScnrFlagGet(0x8F9) != 0) {
                         MsgPlaySound(4);
                     } else {
                         gFieldMenuOpen = 1;
-                        D_002397EC = 0xFFFF;
+                        gMenuPage = 0xFFFF;
                         func_001A3E50(1);
                         MsgPlaySound(2);
                     }
@@ -131,13 +132,13 @@ open:
         func_001C27C8();
     }
     PartyPickTick(D_00237168);
-    D_00239E9C = (*(s32 (**)(s32, s32)) 0x1017FC)(moved, (*(s32 (**)(void)) 0x101828)());
-    before = (*(s32 (**)(void)) 0x101828)();
-    D_00239E98 = (*(s32 (**)(s32, s32)) 0x1017FC)(start, before);
+    D_00239E9C = func_0025F5A0(moved, func_0025F5F8());
+    before = func_0025F5F8();
+    D_00239E98 = func_0025F5A0(start, before);
     if (gFieldMenuOpen < 2 && gFieldShopOpen < 2) {
         func_001FA970();
     }
     func_001DA7D0();
-    D_00239E94 = (*(s32 (**)(s32, s32)) 0x1017FC)(before, (*(s32 (**)(void)) 0x101828)());
+    D_00239E94 = func_0025F5A0(before, func_0025F5F8());
     return 0;
 }

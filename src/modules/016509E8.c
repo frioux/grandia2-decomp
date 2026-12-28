@@ -1,28 +1,11 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_001005F4[];
-extern u8 D_001005F8[];
-extern u8 D_001005FC[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100730[];
-extern u8 D_0010096C[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_00100A14[];
-extern u8 D_00100AA4[];
-extern u8 D_00103304[];
-extern u8 D_00103364[];
-extern u8 D_00103370[];
-extern u8 D_001080E8[];
-extern u8 D_00108114[];
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 extern f32 func_016539A8(s32, s32);
 extern f32 func_01653B40(s32, s32);
 extern f32 func_01653C20(s32, s32);
@@ -68,14 +51,14 @@ void func_016509E8(s32 a0) {
     s32 vDC;
     v4 = M(s32, a0, 0x14);
     v8 = (v4 + 48);
-    (*(s32 (**)(void))D_0010066C)();
+    njFogDisable();
     v64 = func_01653B40(v8, M(s32, a0, 0xc));
     v68 = func_01653C20(v8, M(s32, a0, 0xc));
     if (!(!(0.0f < v64) || !(0.0f < v68))) {
         M(f32, M(s32, v4, 0x4), 0x8) = M(f32, M(s32, v4, 0xd0), 0x80);
         switch (M(s32, v8, 0x28)) {
         case 0:
-            M(f32, M(s32, v4, 0x4), 0xc) = (M(f32, v8, 0x2c) + M(f32, (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)(M(s32, v4, 0xd0)), 1), 0x4));
+            M(f32, M(s32, v4, 0x4), 0xc) = (M(f32, v8, 0x2c) + M(f32, UnitPartPosition(*(s32 *)(M(s32, v4, 0xd0)), 1), 0x4));
             break;
         case 1:
         default:
@@ -88,47 +71,47 @@ void func_016509E8(s32 a0) {
         M(s32, v6C, 0x18) = M(s32, v4, 0xec);
         v6C = M(s32, v6C, 0x30);
         M(s32, v6C, 0x18) = M(s32, v4, 0xf0);
-        (*(s32 (**)(s32))D_00100594)(0x8800);
-        (*(s32 (**)(u32, s32))D_0010097C)(0xffffffff, 0x1900);
+        njControl3D(0x8800);
+        njSetConstantAttr(0xffffffff, 0x1900);
         v70[0] = (v68 - 1.0f);
         v70[1] = v70[2] = v70[3] = 0.0f;
-        (*(s32 (**)(s32))D_00100980)(((u8 *)v70));
-        (*(s32 (**)(s32))D_0010096C)(0x2100);
-        (*(s32 (**)(s32))D_00103364)(0);
-        (*(s32 (**)(void))D_00103370)();
-        (*(s32 (**)(s32))D_00100A14)((v4 + 20));
-        (*(s32 (**)(s32))D_00103304)(M(s32, v4, 0x4));
+        njSetConstantMaterial(((u8 *)v70));
+        func_0025CAE8(0x2100);
+        func_0025DD90(0);
+        func_0025DE00();
+        njSetTexture((v4 + 20));
+        njCnkGaMultiDrawObject(M(s32, v4, 0x4));
     }
     v68 = func_016539A8(v8, M(s32, a0, 0xc));
     if (0.0f < v68) {
         *(Block12 *)((u8 *)v70) = M(Block12, M(s32, v4, 0xd0), 128);
         switch (M(s32, v8, 0x28)) {
         case 0:
-            v70[1] = (M(f32, v8, 0x2c) + M(f32, (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)(M(s32, v4, 0xd0)), 1), 0x4));
+            v70[1] = (M(f32, v8, 0x2c) + M(f32, UnitPartPosition(*(s32 *)(M(s32, v4, 0xd0)), 1), 0x4));
             break;
         case 1:
         default:
             v70[1] = M(f32, v8, 0x2c);
             break;
         }
-            vC0[0] = (v70[0] - M(f32, *(s32 *)D_00108314, 0x20));
-            vC0[1] = (v70[1] - M(f32, *(s32 *)D_00108314, 0x24));
-            vC0[2] = (v70[2] - M(f32, *(s32 *)D_00108314, 0x28));
-            (*(s32 (**)(s32))D_00100AA4)(((u8 *)vC0));
-            (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-            (*(s32 (**)(s32, s32))D_00100588)(1, 10);
-            (*(s32 (**)(s32))D_001005FC)(1);
+            vC0[0] = (v70[0] - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+            vC0[1] = (v70[1] - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+            vC0[2] = (v70[2] - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
+            njUnitVector(((u8 *)vC0));
+            njColorBlendingMode(0, 8);
+            njColorBlendingMode(1, 10);
+            njDrawPolygon3DExStart(1);
             v60 = 0;
             vD0 = M(s32, v4, 0x190);
             for (; v60 < M(s32, v4, 0x194); v60 = (v60 + 1), vD0 = (vD0 + 140)) {
                 if (M(s32, v4, 0x198) < 2) {
-                    if (!(0.0f < (*(f32 (**)(s32, s32))D_00100730)(((u8 *)vC0), (vD0 + 92)))) continue;
+                    if (!(0.0f < njInnerProduct(((u8 *)vC0), (vD0 + 92)))) continue;
                 }
                 switch (M(s32, v4, 0x198)) {
                 case 0:
                     v64 = 0.0f;
-                    vD4 = (*(f32 (**)(s32, s32))D_00100730)((v4 + 244), (vD0 + 92));
-                    vD8 = (*(f32 (**)(s32, s32))D_00100730)((v4 + 0x100), (vD0 + 92));
+                    vD4 = njInnerProduct((v4 + 244), (vD0 + 92));
+                    vD8 = njInnerProduct((v4 + 0x100), (vD0 + 92));
                     if (0.0f < vD4) {
                         v64 = (v64 + vD4);
                     }
@@ -141,8 +124,8 @@ void func_016509E8(s32 a0) {
                     break;
                 default:
                     v64 = 0.0f;
-                    vD4 = (*(f32 (**)(s32, s32))D_00100730)((v4 + 244), (vD0 + 92));
-                    vD8 = (*(f32 (**)(s32, s32))D_00100730)((v4 + 0x100), (vD0 + 92));
+                    vD4 = njInnerProduct((v4 + 244), (vD0 + 92));
+                    vD8 = njInnerProduct((v4 + 0x100), (vD0 + 92));
                     v64 = (0.0f < vD4 ? (v64 + vD4) : (v64 - vD4));
                     v64 = (0.0f < vD8 ? (v64 + vD8) : (v64 - vD8));
                     break;
@@ -174,16 +157,16 @@ void func_016509E8(s32 a0) {
                     M(f32, v6C, 0x4) = ((v70[1] + M(f32, vD0, 0x4)) + M(f32, vB0, 0x4));
                     M(f32, v6C, 0x8) = ((v70[2] + M(f32, vD0, 0x8)) + M(f32, vB0, 0x8));
                     M(s32, v6C, 0xc) = vDC;
-                    (*(s32 (**)(s32, s32))D_001005F8)(((u8 *)v80), 3);
+                    njDrawPolygon3DExSetData(((u8 *)v80), 3);
                 }
             }
-        (*(s32 (**)(void))D_001005F4)();
+        njDrawPolygon3DExEnd();
     }
     v70[0] = v70[1] = v70[2] = v70[3] = 1.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)v70));
-    (*(s32 (**)(s32))D_00100594)(0x100);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(s32))D_001080E8)(0);
-    (*(s32 (**)(void))D_00100670)();
+    njSetConstantMaterial(((u8 *)v70));
+    njControl3D(0x100);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    DrawViewSet(0);
+    njFogEnable();
 }

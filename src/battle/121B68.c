@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00164BBC;
 
@@ -20,7 +21,7 @@ typedef struct {
     f32 x, y, z;
 } View121B90;
 
-extern View121B90 D_00164B50;
+extern View121B90 btlLight;
 extern f32 D_0016D724;
 extern u8 D_00164B8C[];
 
@@ -28,14 +29,14 @@ extern u8 D_00164B8C[];
 void DrawViewSet(s32 mode) {
     f32 out[3];
 
-    (*(void (**)(f32, f32, f32))0x1004DC)(D_00164B50.x, D_00164B50.y, D_00164B50.z);
+    njCnkSetEasyLightColor(btlLight.x, btlLight.y, btlLight.z);
     if (mode == 1) {
-        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale, D_00164B50.unk8);
+        njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale, btlLight.unk8);
     } else {
-        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale * D_0016D724, D_00164B50.unk8);
+        njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale * D_0016D724, btlLight.unk8);
     }
-    (*(void (**)(s32, u8 *, f32 *))0x100428)(0, D_00164B8C, out);
-    (*(void (**)(f32, f32, f32))0x1004D8)(out[0], out[1], out[2]);
+    njCalcVector(0, D_00164B8C, out);
+    njCnkSetEasyLight(out[0], out[1], out[2]);
 }
 
 /* DrawViewSet with the second value taken part of the way to two minus itself. */
@@ -43,13 +44,13 @@ void DrawViewSetBlend(s32 mode, f32 t) {
     f32 out[3];
     f32 second;
 
-    (*(void (**)(f32, f32, f32))0x1004DC)(D_00164B50.x, D_00164B50.y, D_00164B50.z);
-    second = (2.0f - D_00164B50.unk8) * t + D_00164B50.unk8;
+    njCnkSetEasyLightColor(btlLight.x, btlLight.y, btlLight.z);
+    second = (2.0f - btlLight.unk8) * t + btlLight.unk8;
     if (mode == 1) {
-        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale, second);
+        njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale, second);
     } else {
-        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale * D_0016D724, second);
+        njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale * D_0016D724, second);
     }
-    (*(void (**)(s32, u8 *, f32 *))0x100428)(0, D_00164B8C, out);
-    (*(void (**)(f32, f32, f32))0x1004D8)(out[0], out[1], out[2]);
+    njCalcVector(0, D_00164B8C, out);
+    njCnkSetEasyLight(out[0], out[1], out[2]);
 }

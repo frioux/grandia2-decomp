@@ -88,9 +88,9 @@ extern s32 D_00236BBC;
 extern s32 D_00246640;
 extern s32 D_00246644;
 
-s32 func_001E3B08(void);
-Occasion *func_001E3AA8(s32 index);
-void func_001E4080(s16 index);
+s32 OccGetCount(void);
+Occasion *OccGet(s32 index);
+void OccWake(s16 index);
 void func_001E40D8(s16 index);
 void func_001E4128(s16 index);
 s32 func_0020DD80(s16 id);
@@ -103,8 +103,8 @@ void ObjGetRotationD(s32 node, Vector *out);
 void ObjGetScaleD(s32 node, Vector *out);
 
 void DebugOccPage(void) {
-    s32 count = func_001E3B08();
-    Occasion *occasion = func_001E3AA8(D_00236BBC);
+    s32 count = OccGetCount();
+    Occasion *occasion = OccGet(D_00236BBC);
     Vector position;
     Vector followed;
 
@@ -147,7 +147,7 @@ void DebugOccPage(void) {
             break;
         case 1:
             if (gFieldPad->held & 0x82) {
-                func_001E4080(D_00236BBC);
+                OccWake(D_00236BBC);
             } else if (gFieldPad->held & 0x40) {
                 func_001E4128(D_00236BBC);
             }
@@ -163,38 +163,38 @@ void DebugOccPage(void) {
             break;
         }
     }
-    DebugPrintf(0xA0002, STR_0023EAC0, func_001E3B08() - 1);
-    DebugPuts((D_00246640 << 16) | D_00246644, STR_0023EAD0);
-    DebugPrintf(0x20004, STR_0023EAD8, D_00236BBC);
-    DebugPrintf(0x20003, STR_0023EAE8, (occasion->id >> 13) & 3);
-    DebugPrintf(0xE0003, STR_0023EAF8, (occasion->id >> 8) & 0x1F);
-    DebugPrintf(0x160003, STR_0023EB00, (u8)occasion->id);
+    njPrint(0xA0002, STR_0023EAC0, OccGetCount() - 1);
+    njPrintC((D_00246640 << 16) | D_00246644, STR_0023EAD0);
+    njPrint(0x20004, STR_0023EAD8, D_00236BBC);
+    njPrint(0x20003, STR_0023EAE8, (occasion->id >> 13) & 3);
+    njPrint(0xE0003, STR_0023EAF8, (occasion->id >> 8) & 0x1F);
+    njPrint(0x160003, STR_0023EB00, (u8)occasion->id);
     if (occasion->flags & 0x10) {
-        DebugPuts(0x20005, STR_0023EB10);
+        njPrintC(0x20005, STR_0023EB10);
     } else {
-        DebugPuts(0x20005, STR_0023EB20);
+        njPrintC(0x20005, STR_0023EB20);
     }
     if (occasion->flags & 0x20) {
-        DebugPuts(0x20006, STR_0023EB30);
+        njPrintC(0x20006, STR_0023EB30);
     } else {
-        DebugPuts(0x20006, STR_0023EB40);
+        njPrintC(0x20006, STR_0023EB40);
     }
-    DebugPrintf(0x20007, STR_0023EB50, occasion->kind);
-    DebugPrintf(0x20008, STR_0023EB60, occasion->unk1A);
-    DebugPrintf(0x20009, STR_0023EB70, occasion->unk1C);
-    DebugPrintf(0x160004, STR_0023EB80, D_00236B90[occasion->type]);
-    DebugPrintf(0x160005, STR_0023EB90, occasion->unk0);
+    njPrint(0x20007, STR_0023EB50, occasion->kind);
+    njPrint(0x20008, STR_0023EB60, occasion->unk1A);
+    njPrint(0x20009, STR_0023EB70, occasion->unk1C);
+    njPrint(0x160004, STR_0023EB80, D_00236B90[occasion->type]);
+    njPrint(0x160005, STR_0023EB90, occasion->unk0);
     if (occasion->flags & 1) {
-        DebugPuts(0x160006, STR_0023EBA0);
+        njPrintC(0x160006, STR_0023EBA0);
     } else {
-        DebugPuts(0x160006, STR_0023EBB0);
+        njPrintC(0x160006, STR_0023EBB0);
     }
     if (occasion->flags & 2) {
-        DebugPuts(0x160007, STR_0023EBC0);
+        njPrintC(0x160007, STR_0023EBC0);
     } else {
-        DebugPuts(0x160007, STR_0023EBD0);
+        njPrintC(0x160007, STR_0023EBD0);
     }
-    DebugPrintf(0x160008, STR_0023EBE0, (s16)occasion->flags);
+    njPrint(0x160008, STR_0023EBE0, (s16)occasion->flags);
     switch (occasion->kind) {
     case 2:
     case 3:
@@ -202,11 +202,11 @@ void DebugOccPage(void) {
         LightData *light = (LightData *)(occasion + 1);
         s32 model = func_0020DD80(light->model);
 
-        DebugPrintf(0x2000C, STR_0023EBF0, light->model);
-        DebugPrintf(0x2000D, STR_0023EC00, light->unk2);
-        DebugPrintf(0x2000E, STR_0023EC10, light->unk3C);
-        DebugPrintf(0x2000F, STR_0023EC20, light->position[0], light->position[1], light->position[2]);
-        DebugPrintf(0x20010, STR_0023EC48, light->target[0], light->target[1], light->target[2]);
+        njPrint(0x2000C, STR_0023EBF0, light->model);
+        njPrint(0x2000D, STR_0023EC00, light->unk2);
+        njPrint(0x2000E, STR_0023EC10, light->unk3C);
+        njPrint(0x2000F, STR_0023EC20, light->position[0], light->position[1], light->position[2]);
+        njPrint(0x20010, STR_0023EC48, light->target[0], light->target[1], light->target[2]);
         if (occasion->flags & 0x100) {
             s32 node = func_00216C98(model, light->bone);
 
@@ -234,7 +234,7 @@ void DebugOccPage(void) {
                 break;
             }
         }
-        DebugPrintf(0x20011, STR_0023EC70, position.x, position.y, position.z);
+        njPrint(0x20011, STR_0023EC70, position.x, position.y, position.z);
         break;
     }
     case 11: {
@@ -252,31 +252,31 @@ void DebugOccPage(void) {
             ObjGetScaleD(node, &followed);
             break;
         }
-        DebugPrintf(0x2000C, STR_0023EC98, follow->unk34, follow->unk36);
-        DebugPrintf(0x2000D, STR_0023EC70, followed.x, followed.y, followed.z);
+        njPrint(0x2000C, STR_0023EC98, follow->unk34, follow->unk36);
+        njPrint(0x2000D, STR_0023EC70, followed.x, followed.y, followed.z);
         break;
     }
     case 15: {
         SwingData *swing = (SwingData *)(occasion + 1);
 
-        DebugPrintf(0x2000C, STR_0023ECB0, swing->unk24);
-        DebugPrintf(0x2000D, STR_0023ECC8, swing->unk2D, swing->unk2E, swing->unk2F);
-        DebugPrintf(0x2000E, STR_0023ECE8, swing->from[0] * 360.0 / 65536.0, swing->from[1] * 360.0 / 65536.0, swing->from[2] * 360.0 / 65536.0);
-        DebugPrintf(0x2000F, STR_0023ED10, swing->to[0] * 360.0 / 65536.0, swing->to[1] * 360.0 / 65536.0, swing->to[2] * 360.0 / 65536.0);
+        njPrint(0x2000C, STR_0023ECB0, swing->unk24);
+        njPrint(0x2000D, STR_0023ECC8, swing->unk2D, swing->unk2E, swing->unk2F);
+        njPrint(0x2000E, STR_0023ECE8, swing->from[0] * 360.0 / 65536.0, swing->from[1] * 360.0 / 65536.0, swing->from[2] * 360.0 / 65536.0);
+        njPrint(0x2000F, STR_0023ED10, swing->to[0] * 360.0 / 65536.0, swing->to[1] * 360.0 / 65536.0, swing->to[2] * 360.0 / 65536.0);
         break;
     }
     case 29: {
         EventData *event = (EventData *)(occasion + 1);
 
-        DebugPrintf(0x2000C, STR_0023ED38, event->unk8, event->unkC);
-        DebugPrintf(0x2000D, STR_0023ED50, event->unkA, event->unkE);
-        DebugPrintf(0x2000E, STR_0023ED68, event->unk10);
-        DebugPrintf(0x2000F, STR_0023ED78, event->unk12);
-        DebugPrintf(0x20010, STR_0023ED88, event->unk14);
-        DebugPrintf(0x20011, STR_0023ED98, event->unk24);
-        DebugPrintf(0x20012, STR_0023EDA8, event->unk34);
-        DebugPrintf(0x20013, STR_0023EDB8, event->unk36);
-        DebugPrintf(0x20014, STR_0023EDC8, event->unk38);
+        njPrint(0x2000C, STR_0023ED38, event->unk8, event->unkC);
+        njPrint(0x2000D, STR_0023ED50, event->unkA, event->unkE);
+        njPrint(0x2000E, STR_0023ED68, event->unk10);
+        njPrint(0x2000F, STR_0023ED78, event->unk12);
+        njPrint(0x20010, STR_0023ED88, event->unk14);
+        njPrint(0x20011, STR_0023ED98, event->unk24);
+        njPrint(0x20012, STR_0023EDA8, event->unk34);
+        njPrint(0x20013, STR_0023EDB8, event->unk36);
+        njPrint(0x20014, STR_0023EDC8, event->unk38);
         break;
     }
     }

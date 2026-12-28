@@ -1,16 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100594[];
-extern u8 D_0010096C[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_00100A14[];
-extern u8 D_00103304[];
-extern u8 D_0010334C[];
-extern u8 D_00103364[];
-extern u8 D_00103370[];
 
 void func_01581E30(s32 a0, s32 a1, s32 a2) {
     s32 padC;
@@ -24,16 +16,16 @@ void func_01581E30(s32 a0, s32 a1, s32 a2) {
     M(f32, M(s32, M(s32, a1, 0xd0), 0x2c), 0x20) = M(f32, a1, 0x374);
     M(f32, M(s32, M(s32, a1, 0xd0), 0x2c), 0x24) = M(f32, a1, 0x370);
     M(f32, M(s32, M(s32, a1, 0xd0), 0x2c), 0x28) = M(f32, a1, 0x374);
-    (*(s32 (**)(s32))D_00100594)(0x8820);
-    (*(s32 (**)(u32, s32))D_0010097C)(0xffffffff, 0x1900);
+    njControl3D(0x8820);
+    njSetConstantAttr(0xffffffff, 0x1900);
     v10 = (M(f32, a1, 0x36c) - 1.0f);
     v14 = v18 = v1C = 0.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
-    (*(s32 (**)(s32))D_0010096C)(0x2100);
-    (*(s32 (**)(f32, f32, f32))D_0010334C)(0.5f, 0.5f, 0.5f);
-    (*(s32 (**)(s32))D_00103364)(0);
-    (*(s32 (**)(void))D_00103370)();
-    (*(s32 (**)(s32))D_00100A14)((a1 + 228));
-    (*(s32 (**)(s32))D_00103304)(M(s32, a1, 0xd0));
-    (*(s32 (**)(s32))D_00103304)(M(s32, M(s32, a1, 0xd0), 0x2c));
+    njSetConstantMaterial(((u8 *)&v10));
+    func_0025CAE8(0x2100);
+    njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
+    func_0025DD90(0);
+    func_0025DE00();
+    njSetTexture((a1 + 228));
+    njCnkGaMultiDrawObject(M(s32, a1, 0xd0));
+    njCnkGaMultiDrawObject(M(s32, M(s32, a1, 0xd0), 0x2c));
 }

@@ -1,8 +1,8 @@
 /* score 6706 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "field_pad.h"
 
 extern s16 D_0023BA78;
-extern void *gFieldPad;
 extern void func_0022F750();
 extern s32 func_00231588();
 extern s16 D_002498B0;

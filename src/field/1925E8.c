@@ -6,14 +6,14 @@ typedef struct {
     s32 word;
 } SavedState;
 
-extern SavedState *D_0023A358;
+extern SavedState *gSaveData;
 
 void SaveWordAdd(s32 amount) {
-    D_0023A358->word += amount;
+    gSaveData->word += amount;
 }
 
 void SaveWordSub(s32 amount) {
-    D_0023A358->word -= amount;
+    gSaveData->word -= amount;
 }
 
 /* Reads a little-endian operand of a script or text code. */

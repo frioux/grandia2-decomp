@@ -1,5 +1,6 @@
 /* score 530 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00249514;
 extern f32 D_00249518[128];
@@ -9,7 +10,7 @@ extern f32 D_0023B168;
 extern f32 D_0023B16C;
 
 inline void (**inline_fn())(s32) {
-    return (void (**)(s32)) 0x1009A8;
+    return (void (**)(s32)) func_0025CCC0Slot;
 }
 
 void func_002221E0(f32 near, f32 lo, f32 far, f32 hi) {
@@ -31,7 +32,7 @@ void func_002221E0(f32 near, f32 lo, f32 far, f32 hi) {
         D_00249518[i] = 0.0f;
     }
     inv = (new_var = 1.0f / far);
-    step = (*((f32 (**)(f32, f32)) 0x101968))(2.0f, 0.0625f);
+    step = (*((f32 (**)(f32, f32)) powfSlot))(2.0f, 0.0625f);
     x = 1.0f;
     for (i = 0; i < 128; i++) {
         new_var = 1.0f / (inv * x);
@@ -52,5 +53,5 @@ void func_002221E0(f32 near, f32 lo, f32 far, f32 hi) {
     for (; i < 128; i++) {
         D_00249518[i] = lo;
     }
-    (*inline_fn())((*((s32 (**)(f32)) 0x100688))(-far));
+    (*inline_fn())(func_002590B0(-far));
 }

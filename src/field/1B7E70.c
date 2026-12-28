@@ -2,17 +2,17 @@
 #include "field_draw.h"
 
 extern void ScriptVarWrite(u8 width, u16 offset, u32 value);
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern u8 *D_00236E18;
-extern u8 *D_00236E84;
+extern u8 *gTextTexInfo;
 extern NJS_TEXANIM *D_00239894;
 extern u8 *D_002378B0;
-extern u8 *D_002378B4;
+extern u8 *evtMsgTileGrid;
 extern u8 *D_002378B8;
 extern void func_001A15B8(void);
 
 void func_001B7E70(void) {
-    ScriptVarWrite(2, 0x120, D_0023A358[0x668] + 1);
+    ScriptVarWrite(2, 0x120, gSaveData[0x668] + 1);
 }
 
 /* the 16x16 cells of the menu's tile sheet, 16 to a row */
@@ -27,9 +27,9 @@ void func_001B7E90(void) {
     p = D_00236E18 + 0x34000;
     D_00239894 = (NJS_TEXANIM *) p;
     p += 0xA00;
-    D_002378B4 = p;
+    evtMsgTileGrid = p;
     p += 0x960;
-    D_00236E84 = p;
+    gTextTexInfo = p;
     p += 0x840;
     D_002378B0 = p;
     p += 0x20;

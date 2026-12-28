@@ -21,7 +21,7 @@ s32 func_0027A968(SdVolumeRequest *request) {
     return 0;
 }
 
-extern s32 D_003F4000[256];
+extern s32 sndVolumeCurve[256];
 extern s32 iopCommand(s32, s32, s32, s32);
 
 typedef struct {
@@ -53,7 +53,7 @@ s32 sdControl(s32 command, SdControlRequest *request) {
         for (i = 0; i < 64; i++) {
             h = sdFindHandle(i);
             if (h != NULL && h->type == 4 && h->state != 0) {
-                iopCommand(0x234, h->bank, D_003F4000[((h->userVolume >> 8) - 1) ^ 0xFF], 0);
+                iopCommand(0x234, h->bank, sndVolumeCurve[((h->userVolume >> 8) - 1) ^ 0xFF], 0);
                 break;
             }
         }

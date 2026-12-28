@@ -5,7 +5,7 @@ extern void scePrintf(char *, ...);
 extern char D_003FE190[];
 
 /* Turn a palette into the order and format the graphics chip wants. */
-s32 func_0026FA68(void *src, u16 format, u16 count, u32 *out) {
+s32 pvpConv(void *src, u16 format, u16 count, u32 *out) {
     u8 c[4];
     u16 *src16;
     u8 *src32;

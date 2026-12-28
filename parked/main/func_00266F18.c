@@ -13,17 +13,17 @@ extern s32 func_00266E48();
 #define M2C_BITWISE(t, e) ((t)(e))
 
 void *__th_get_poly3dpool_buffer(s32, void *, s32, u8 *); /* extern */
-M2C_UNK func_00256C70(M2C_UNK, void *, void *, void *); /* extern */
+M2C_UNK njCalcPoint(M2C_UNK, void *, void *, void *); /* extern */
 M2C_UNK func_00266E48(); /* extern */
-void *func_00267E90();                              /* extern */
-void *func_00267FF0();                              /* extern */
-void *func_0026A138(M2C_UNK);                       /* extern */
+void *__th_drawentry_opaque();                              /* extern */
+void *__th_drawentry_trans();                              /* extern */
+void *entry_strip_header(M2C_UNK);                       /* extern */
 M2C_UNK scePrintf(M2C_UNK *, void *, void *, s32);  /* extern */
-extern void *D_002E6BA0;
+extern void *njCurrentMatrix;
 extern s32 D_002E6BD8;
 extern s32 D_002E7154;
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E7194;
 extern u8 D_002E8468;
 extern u8 D_002E846C;
@@ -93,12 +93,12 @@ void func_00266F18(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     sp8 = M2C_ERROR(0);
     sp10 = arg2;
     sp18 = 0;
-    sp14 = func_0026A138(0);
+    sp14 = entry_strip_header(0);
     temp_t1 = sp4 & 7;
     temp_t0 = M2C_FIELD(sp14, s32 *, 0x18);
     var_s3 = temp_t1 | 8;
     M2C_FIELD(sp14, s32 *, 0x10) = arg0;
-    M2C_FIELD(sp14, s32 *, 0x1C) = (s32) ((D_002E718C * 0x10) | D_002E7190);
+    M2C_FIELD(sp14, s32 *, 0x1C) = (s32) ((njBlendSrcMode * 0x10) | njBlendDstMode);
     M2C_FIELD(sp14, u8 *, 0x16) = (u8) D_002E8468;
     M2C_FIELD(sp14, s32 *, 0x18) = (s32) (temp_t0 | 0x80);
     M2C_FIELD(sp14, u8 *, 0x17) = (u8) D_002E846C;
@@ -345,9 +345,9 @@ block_58:
         scePrintf(STR_003FDB30, temp_a1_2, var_s1, (s32) temp_a3);
     }
     if (sp0 != 0) {
-        var_v0_2 = func_00267FF0();
+        var_v0_2 = __th_drawentry_trans();
     } else {
-        var_v0_2 = func_00267E90();
+        var_v0_2 = __th_drawentry_opaque();
     }
     temp_a1_3 = M2C_FIELD(var_v0_2, s32 *, 0);
     M2C_FIELD(var_v0_2, s32 *, 0) = (s32) (temp_a1_3 | 8);
@@ -363,14 +363,14 @@ block_58:
     }
     M2C_FIELD(var_v0_2, void **, 0x64) = sp18;
     M2C_FIELD(var_v0_2, void **, 0x68) = sp14;
-    M2C_FIELD(var_v0_2, s64 *, 4) = (s64) M2C_FIELD(D_002E6BA0, s64 *, 0);
-    M2C_FIELD(var_v0_2, s64 *, 0xC) = (s64) M2C_FIELD(D_002E6BA0, s64 *, 8);
-    M2C_FIELD(var_v0_2, s64 *, 0x14) = (s64) M2C_FIELD(D_002E6BA0, s64 *, 0x10);
-    M2C_FIELD(var_v0_2, s64 *, 0x1C) = (s64) M2C_FIELD(D_002E6BA0, s64 *, 0x18);
-    M2C_FIELD(var_v0_2, s64 *, 0x24) = (s64) M2C_FIELD(D_002E6BA0, s64 *, 0x20);
-    M2C_FIELD(var_v0_2, s64 *, 0x2C) = (s64) M2C_FIELD(D_002E6BA0, s64 *, 0x28);
-    M2C_FIELD(var_v0_2, s64 *, 0x34) = (s64) M2C_FIELD(D_002E6BA0, s64 *, 0x30);
-    M2C_FIELD(var_v0_2, s64 *, 0x3C) = (s64) M2C_FIELD(D_002E6BA0, s64 *, 0x38);
+    M2C_FIELD(var_v0_2, s64 *, 4) = (s64) M2C_FIELD(njCurrentMatrix, s64 *, 0);
+    M2C_FIELD(var_v0_2, s64 *, 0xC) = (s64) M2C_FIELD(njCurrentMatrix, s64 *, 8);
+    M2C_FIELD(var_v0_2, s64 *, 0x14) = (s64) M2C_FIELD(njCurrentMatrix, s64 *, 0x10);
+    M2C_FIELD(var_v0_2, s64 *, 0x1C) = (s64) M2C_FIELD(njCurrentMatrix, s64 *, 0x18);
+    M2C_FIELD(var_v0_2, s64 *, 0x24) = (s64) M2C_FIELD(njCurrentMatrix, s64 *, 0x20);
+    M2C_FIELD(var_v0_2, s64 *, 0x2C) = (s64) M2C_FIELD(njCurrentMatrix, s64 *, 0x28);
+    M2C_FIELD(var_v0_2, s64 *, 0x34) = (s64) M2C_FIELD(njCurrentMatrix, s64 *, 0x30);
+    M2C_FIELD(var_v0_2, s64 *, 0x3C) = (s64) M2C_FIELD(njCurrentMatrix, s64 *, 0x38);
     M2C_FIELD(var_v0_2, s32 *, 0x44) = (s32) *(s32 *)0x845C68;
     M2C_FIELD(var_v0_2, s32 *, 0x50) = 0x1A;
     M2C_FIELD(var_v0_2, s32 *, 0x48) = (s32) D_002E7154;
@@ -380,6 +380,6 @@ block_58:
         M2C_FIELD(var_v0_2, f32 *, 0x58) = (f32) M2C_FIELD(temp_v1_4, f32 *, 0);
         M2C_FIELD(var_v0_2, f32 *, 0x5C) = (f32) M2C_FIELD(temp_v1_4, f32 *, 4);
         M2C_FIELD(var_v0_2, f32 *, 0x60) = (f32) M2C_FIELD(temp_v1_4, f32 *, 8);
-        func_00256C70(0, temp_a1_4, temp_a1_4, var_v0_2);
+        njCalcPoint(0, temp_a1_4, temp_a1_4, var_v0_2);
     }
 }

@@ -1,5 +1,6 @@
 /* score 569 - the disc keeps the angle step 0x2000 in a saved register */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -15,7 +16,7 @@ typedef struct {
 } S232BD8;
 
 extern s32 *D_0023A3D4;
-extern void func_002147A0(s32, f32 *, f32 *);
+extern void MtxSinCos(s32, f32 *, f32 *);
 typedef union { s32 i; f32 f; } S32Alias;
 
 void func_00232C68(S232BD8Vec *center, s32 color, f32 radius) {
@@ -34,7 +35,7 @@ void func_00232C68(S232BD8Vec *center, s32 color, f32 radius) {
     prim.unk8 = 0;
     angle = 0;
     for (i = 0; i < 9; i++) {
-        func_002147A0(angle, &s, &c);
+        MtxSinCos(angle, &s, &c);
         verts[i].x = center->x + c * radius;
         verts[i].y = center->y;
         verts[i].z = center->z + s * radius;
@@ -42,5 +43,5 @@ void func_00232C68(S232BD8Vec *center, s32 color, f32 radius) {
         angle += 0x2000;
     }
     prim.type = 9;
-    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) 0x1005D8)(&prim, 8, 2);
+    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 8, 2);
 }

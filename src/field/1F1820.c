@@ -44,7 +44,7 @@ typedef struct OccWalk {
     f32 frame;
 } OccWalk;
 
-MotChr *func_001D51C8(s16);
+MotChr *ChrTenantGet(s16);
 MotEnemy *func_0020D248(s16);
 MotEnemy *func_001CEE38(s16);
 void func_001E7620(MotModel *, s32);
@@ -60,7 +60,7 @@ void func_001F1820(OccEntry *o) {
 
     switch (((OccWalk *)((u8 *)(o) + 0x20))->kind) {
     case 1:
-        e = func_001D51C8(s->id);
+        e = ChrTenantGet(s->id);
         break;
     case 2:
     case 3:

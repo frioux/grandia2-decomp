@@ -1,11 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100598[];
-extern u8 D_00100618[];
-extern u8 D_00100980[];
-extern u8 D_00100A44[];
 extern u8 D_014B39A8[];
 
 void func_014B1C80(s32 a0, s32 a1, f32 a2, f32 a3) {
@@ -24,8 +21,8 @@ void func_014B1C80(s32 a0, s32 a1, f32 a2, f32 a3) {
     f32 v40;
     f32 v44;
     f32 v48;
-    v40 = (*(f32 (**)(s32))D_00100598)(((M(s32, a0, 0x20)) * (M(s32, a0, 0x4))));
-    v44 = (*(f32 (**)(s32))D_00100A44)(((M(s32, a0, 0x24)) * (M(s32, a0, 0x4))));
+    v40 = njCos(((M(s32, a0, 0x20)) * (M(s32, a0, 0x4))));
+    v44 = njSin(((M(s32, a0, 0x24)) * (M(s32, a0, 0x4))));
     v48 = (M(f32, a0, 0x28) - ((f32)(M(s32, a0, 0x4))));
     switch (*(s32 *)a0) {
     case 1:
@@ -34,15 +31,15 @@ void func_014B1C80(s32 a0, s32 a1, f32 a2, f32 a3) {
         } else {
             v30 = v34 = v38 = v3C = (v48 / 2e+01f);
         }
-        (*(s32 (**)(s32))D_00100980)(((u8 *)&v30));
+        njSetConstantMaterial(((u8 *)&v30));
         v28 = a1;
         v2C = D_014B39A8;
         v24 = (((s32)((((f32)(M(s32, a0, 0x4))) * v44) * 16383.0f)) & 0xffff);
         v1C = ((v40 * 0.25f) + 0.75f);
         v20 = ((v44 * 0.25f) + 0.75f);
-        v10 = (a2 + ((*(f32 (**)(s32))D_00100598)(M(s32, a0, 0x10)) * M(f32, a0, 0xc)));
+        v10 = (a2 + (njCos(M(s32, a0, 0x10)) * M(f32, a0, 0xc)));
         v14 = M(f32, a0, 0x8);
-        v18 = (a3 + ((*(f32 (**)(s32))D_00100A44)(M(s32, a0, 0x10)) * M(f32, a0, 0xc)));
-        (*(s32 (**)(s32, s32, s32))D_00100618)(((u8 *)&v10), 0, 51);
+        v18 = (a3 + (njSin(M(s32, a0, 0x10)) * M(f32, a0, 0xc)));
+        njDrawSprite3D(((u8 *)&v10), 0, 51);
     }
 }

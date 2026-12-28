@@ -31,7 +31,7 @@ extern s8 D_003E98B0[];
 extern u8 D_003E84A0[][0x40];
 extern u8 D_003E94A0[];
 extern u8 D_BBB450[];
-extern void func_0026FA68(u8 *, s32, s32, u8 *);
+extern void pvpConv(u8 *, s32, s32, u8 *);
 extern void sceGsSetDefLoadImage(u8 *, s16, s32, s32, s32, s32, s32, s32);
 extern void FlushCache(s32);
 extern void sceGsExecLoadImage(u8 *, u8 *);
@@ -68,7 +68,7 @@ void func_00273A88(s32 format, s32 bank) {
             height = 16;
             count = 256;
         }
-        func_0026FA68(D_003E84A0[bank], pal, count, D_003E94A0);
+        pvpConv(D_003E84A0[bank], pal, count, D_003E94A0);
         sceGsSetDefLoadImage(D_BBB450, clut, 1, 0, 0, 0, width, height);
         FlushCache(0);
         disable();

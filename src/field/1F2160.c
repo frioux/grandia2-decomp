@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* brings three angles in degrees into -180..180 */
-void func_001F2160(f32 *angles) {
+void OccWrapDegrees3(f32 *angles) {
     s32 i;
 
     for (i = 0; i < 3; i++) {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma cc 991111-01
 
 typedef struct {
@@ -31,14 +32,14 @@ f32 func_00212198(S212198 *tween) {
             tween->offset = tween->distance * t;
             break;
         case 1:
-            tween->offset = tween->distance * (f32)((-(*(f32 (**)(f32))0x10192C)(t * 3.141592) + 1.0f) * 0.5);
+            tween->offset = tween->distance * (f32)((-cosf(t * 3.141592) + 1.0f) * 0.5);
             break;
         case 2:
-            t = -(*(f32 (**)(f32))0x10192C)(t * 1.570796) + 1.0f;
+            t = -cosf(t * 1.570796) + 1.0f;
             tween->offset = tween->distance * t;
             break;
         case 3:
-            tween->offset = tween->distance * (*(f32 (**)(f32))0x101978)(t * 1.570796);
+            tween->offset = tween->distance * sinf(t * 1.570796);
             break;
         }
     }

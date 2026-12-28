@@ -28,9 +28,9 @@ typedef struct  {
 } Vertex;
 extern s32 D_002E7184;
 extern s32 D_002E7188;
-extern u32 D_002E74F8;
-extern u32 D_002E74FC;
-extern u32 D_002E7500;
+extern u32 njDrawFlags;
+extern u32 njQuadGbix;
+extern u32 njQuadColor;
 extern f32 func_0026A9B8(f32);
 extern f32 func_00258588(f32, f32, f32);
 extern s32 func_00273410(s32);
@@ -68,17 +68,17 @@ void func_002585F8(Rect *r, f32 depth) {
     v[0].z = z;
     v[0].u = r->u0;
     v[0].v = r->v0;
-    v[0].color = D_002E7500;
+    v[0].color = njQuadColor;
     v[1].x = r->x1;
     v[1].y = r->y1;
     v[1].z = func_00258588(r->x0, r->y0, 1.0f / depth);
     v[1].u = r->u1;
     v[1].v = r->v1;
-    v[1].color = D_002E7500;
-    if (D_002E74FC != (-1)) {
-        texture = func_00273410(D_002E74FC);
+    v[1].color = njQuadColor;
+    if (njQuadGbix != (-1)) {
+        texture = func_00273410(njQuadGbix);
     }
-    temp_new = D_002E74F8 & 2;
+    temp_new = njDrawFlags & 2;
     if (texture != 0) {
         __th_PolygonEntry(texture, 4, v, 2, temp_new);
     }
@@ -140,29 +140,29 @@ void func_00258810(Sprite *s) {
     q[0].z = z;
     q[0].u = s->u;
     q[0].v = s->v;
-    q[0].color = D_002E7500;
+    q[0].color = njQuadColor;
     q[1].x = s->x + s->w;
     q[1].y = s->y + s->h;
     q[1].z = z;
     q[1].u = s->u + s->uw;
     q[1].v = s->v + s->vh;
-    q[1].color = D_002E7500;
+    q[1].color = njQuadColor;
     q[2].x = s->x + s->dx;
     q[2].y = s->y + s->dy;
     q[2].z = z;
     q[2].u = s->u + s->uo;
     q[2].v = s->v + s->vo;
-    q[2].color = D_002E7500;
+    q[2].color = njQuadColor;
     q[3].x = s->x + s->w + s->dx;
     q[3].y = s->y + s->h + s->dy;
     q[3].z = z;
     q[3].u = s->u + s->uw + s->uo;
     q[3].v = s->v + s->vh + s->vo;
-    q[3].color = D_002E7500;
-    if (D_002E74FC != -1) {
-        entry = func_00273410(D_002E74FC);
+    q[3].color = njQuadColor;
+    if (njQuadGbix != -1) {
+        entry = func_00273410(njQuadGbix);
     }
     if (entry != 0) {
-        __th_PolygonEntry(entry, 10, q, 4, D_002E74F8 & 2);
+        __th_PolygonEntry(entry, 10, q, 4, njDrawFlags & 2);
     }
 }

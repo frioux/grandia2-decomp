@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void *func_0020D248(s32);
 extern void func_002093F8(void *);
@@ -14,7 +15,7 @@ void func_0020D2D8(void) {
     void *temp_v0;
 
     temp_v0 = func_0020D248(9);
-    (*(s32 (**)(s32))0x1008AC)((*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0x24))) + 0x64)));
+    njReleaseTexture((*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0x24))) + 0x64)));
     (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0x24))) + 0x64)) = 0;
 }
 
@@ -44,7 +45,7 @@ void func_0020D390(void) {
     func_002093F8(&D_0023A1A8);
     for (i = 0; (placed = func_00209F30(i)) != NULL; i++) {
         if (placed->model != NULL) {
-            (*(void (**)(void *)) 0x10077C)(placed->model);
+            (*(void (**)(void *)) njLoadTextureSlot)(placed->model);
         }
     }
 }
@@ -61,7 +62,7 @@ void func_0020D3F8(void) {
     func_002093F8(&D_0023A1A8);
     for (i = 0; (item = func_00209F30(i)) != 0; i++) {
         if (item->data != 0) {
-            (*(void (**)(void *)) 0x1008AC)(item->data);
+            (*(void (**)(void *)) njReleaseTextureSlot)(item->data);
         }
     }
 }
@@ -79,7 +80,7 @@ void func_0020D460(void) {
     func_002093F8(&D_0023A1A8);
     for (i = 0; (item = (Entry *) func_00209F30(i)) != 0; i++) {
         if (item->data != 0) {
-            (*(void (**)(void *)) 0x1008AC)(item->data);
+            (*(void (**)(void *)) njReleaseTextureSlot)(item->data);
         }
         item->used = 0;
     }

@@ -8,6 +8,8 @@
 
 #include "common.h"
 #include "sd.h"
+#include "field_pad.h"
+#include "slots.h"
 
 /* MsgState.flags */
 #define MSG_RUN_ON_REQUEST 0x01
@@ -150,23 +152,12 @@ typedef struct {
 } SndStatus;
 
 /* The sound driver, through the main executable's table at 0x102200. */
-#define sdPrepare (*(s32 (**)(void *))0x102220)
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdPlay (*(s32 (**)(void *))0x102238)
-#define sdStop (*(void (**)(s32))0x102240)
+#define sdPrepare (*(s32 (**)(void *))sdPrepare_3Slot)
 
 /* The C library, through the table at 0x101900. */
-#define sysSprintf (*(s32 (**)(char *, char *, ...))0x101998)
-#define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)
-#define sysMemcpy (*(void *(**)(void *, void *, s32))0x1019A0)
-
-/* The game's controller state: buttons newly pressed this frame at +0x10. */
-typedef struct {
-    u8 pad0[8];
-    s32 held;
-    s32 unkC;
-    s32 pressed;
-} FieldPad;
+#define sysSprintf (*(s32 (**)(char *, char *, ...))sprintfSlot)
+#define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
+#define sysMemcpy (*(void *(**)(void *, void *, s32))memcpySlot)
 
 #define PAD_B 0x02
 #define PAD_A 0x04
@@ -186,7 +177,7 @@ extern MsgPortrait D_00236D10[MSG_PORTRAITS];
 #define gWin D_00236CE8
 #define gChannels D_00236D28
 
-s32 ScriptFlagTest(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);

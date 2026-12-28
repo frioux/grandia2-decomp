@@ -1,5 +1,6 @@
 /* PARKED at score 805: register allocation and instruction order differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 *points;
@@ -20,7 +21,7 @@ typedef struct {
 
 extern u8 *D_0023A3D4; /* drawing work memory */
 extern Character *func_001CEE38(s32);
-extern void func_002147A0(s32, f32 *, f32 *);
+extern void MtxSinCos(s32, f32 *, f32 *);
 
 /* parked: the two output addresses of the sine call are not kept in saved
  * registers */
@@ -34,7 +35,7 @@ void func_0018BA20(Circle *circle) {
     f32 radius;
     f32 height;
     long step = 0x2000;
-    void (**draw)(Lines *, s32, s32) = (void (**)(Lines *, s32, s32))0x1005D8;
+    void (**draw)(Lines *, s32, s32) = (void (**)(Lines *, s32, s32))njDrawLine3DSlot;
     s32 angle = 0;
     s16 i;
 
@@ -46,7 +47,7 @@ void func_0018BA20(Circle *circle) {
     lines.unk8 = 0;
     height = *(f32 *)(func_001CEE38(0)->model + 0xC);
     for (i = 8; i >= 0; i--) {
-        func_002147A0(angle, &sine, &cosine);
+        MtxSinCos(angle, &sine, &cosine);
         angle += step;
         point[0] = circle->center[0] + cosine * radius;
         point[1] = circle->center[1] + height;

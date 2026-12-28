@@ -1,10 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108074[];
-extern u8 D_00108158[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01970488(s32);
 extern s32 func_01970DE8();
 extern s32 func_019711F0();
@@ -23,12 +22,12 @@ void func_01970AE0(s32 a0, s32 a1) {
     switch (a1) {
     case 2:
         M(s32, a0, 0xe8) = func_019721D0;
-        vC = ((*(s32 *)D_001082F8) + 0x950);
+        vC = ((*(s32 *)btlUnitsPtr) + 0x950);
         v8 = 0;
         while (v8 < 8) {
             if (((M(s32, vC, 0x48) >= 64) && (*(s32 *)vC != *(s32 *)a0))) {
                 M(s32, vC, 0x4) = *(s32 *)a0;
-                (*(s32 (**)(s32, s32, s32))D_00108074)(vC, 0x1869f, 0);
+                func_0011E278(vC, 0x1869f, 0);
                 M(s32, vC, 0x4) = 0;
             }
             v8 = (v8 + 1);
@@ -63,6 +62,6 @@ void func_01970AE0(s32 a0, s32 a1) {
         }
         break;
     default:
-        (*(s32 (**)(s32, s32))D_00108158)(a0, a1);
+        ActionSetHandler(a0, a1);
     }
 }

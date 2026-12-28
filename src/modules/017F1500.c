@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100414[];
-extern u8 D_0010080C[];
-extern u8 D_0010087C[];
-extern u8 D_0010091C[];
-extern u8 D_00100924[];
-extern u8 D_00100928[];
-extern u8 D_00100A98[];
 
 void func_017F1500(s32 a0, s32 a1) {
     s32 pad8;
@@ -19,20 +13,20 @@ void func_017F1500(s32 a0, s32 a1) {
     s32 v34;
     v30 = M(s32, a0, 0x10);
     v34 = 0;
-    (*(s32 (**)(void))D_0010087C)();
+    njPushMatrixEx();
     while (v34 < M(s32, a1, 0xc) && v30 >= 0) {
         v10[0] = ((((f32)v34) / ((f32)((u32)(M(s32, a1, 0xc))))) * 2e+01f);
         *(s32 *)&v10[1] = 0;
         *(s32 *)&v10[2] = 0;
-        (*(s32 (**)(s32))D_00100A98)(0);
-        (*(s32 (**)(s32, s32))D_00100928)(0, ((struct { u8 pad[228]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
-        (*(s32 (**)(s32, s32, s32))D_00100414)(0, ((u8 *)v10), ((u8 *)v20));
-        (*(s32 (**)(s32))D_00100A98)(0);
-        (*(s32 (**)(s32, s32))D_0010091C)(0, ((struct { u8 pad[36]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
-        (*(s32 (**)(s32, s32, s32))D_00100414)(0, ((u8 *)v20), ((u8 *)v10));
-        (*(s32 (**)(s32))D_00100A98)(0);
-        (*(s32 (**)(s32, s32))D_00100924)(0, ((struct { u8 pad[132]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
-        (*(s32 (**)(s32, s32, s32))D_00100414)(0, ((u8 *)v10), ((u8 *)v20));
+        njUnitMatrix(0);
+        njRotateZ(0, ((struct { u8 pad[228]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
+        njCalcPoint(0, ((u8 *)v10), ((u8 *)v20));
+        njUnitMatrix(0);
+        njRotateX(0, ((struct { u8 pad[36]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
+        njCalcPoint(0, ((u8 *)v20), ((u8 *)v10));
+        njUnitMatrix(0);
+        njRotateY(0, ((struct { u8 pad[132]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
+        njCalcPoint(0, ((u8 *)v10), ((u8 *)v20));
         *(f32 *)((u8 *)&((struct { u8 b[12]; } *)(*(s32 *)a1))[v34]) = (((struct { u8 pad[0x144]; struct { f32 a; u8 p[8]; } e[1]; } *)a0)->e[v30].a + v20[0]);
         M(f32, (s32)((u8 *)&((struct { u8 b[12]; } *)(*(s32 *)a1))[v34]), 0x4) = (((struct { u8 pad[0x148]; struct { f32 a; u8 p[8]; } e[1]; } *)a0)->e[v30].a + v20[1]);
         M(f32, (s32)((u8 *)&((struct { u8 b[12]; } *)(*(s32 *)a1))[v34]), 0x8) = (((struct { u8 pad[0x14c]; struct { f32 a; u8 p[8]; } e[1]; } *)a0)->e[v30].a + v20[2]);
@@ -48,15 +42,15 @@ void func_017F1500(s32 a0, s32 a1) {
         v10[0] = ((((f32)v34) / ((f32)((u32)(M(s32, a1, 0xc))))) * 2e+01f);
         *(s32 *)&v10[1] = 0;
         *(s32 *)&v10[2] = 0;
-        (*(s32 (**)(s32))D_00100A98)(0);
-        (*(s32 (**)(s32, s32))D_00100928)(0, ((struct { u8 pad[228]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
-        (*(s32 (**)(s32, s32, s32))D_00100414)(0, ((u8 *)v10), ((u8 *)v20));
-        (*(s32 (**)(s32))D_00100A98)(0);
-        (*(s32 (**)(s32, s32))D_0010091C)(0, ((struct { u8 pad[36]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
-        (*(s32 (**)(s32, s32, s32))D_00100414)(0, ((u8 *)v20), ((u8 *)v10));
-        (*(s32 (**)(s32))D_00100A98)(0);
-        (*(s32 (**)(s32, s32))D_00100924)(0, ((struct { u8 pad[132]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
-        (*(s32 (**)(s32, s32, s32))D_00100414)(0, ((u8 *)v10), ((u8 *)v20));
+        njUnitMatrix(0);
+        njRotateZ(0, ((struct { u8 pad[228]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
+        njCalcPoint(0, ((u8 *)v10), ((u8 *)v20));
+        njUnitMatrix(0);
+        njRotateX(0, ((struct { u8 pad[36]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
+        njCalcPoint(0, ((u8 *)v20), ((u8 *)v10));
+        njUnitMatrix(0);
+        njRotateY(0, ((struct { u8 pad[132]; struct { s32 a; } e[1]; } *)a0)->e[v30].a);
+        njCalcPoint(0, ((u8 *)v10), ((u8 *)v20));
         *(f32 *)((u8 *)&((struct { u8 b[12]; } *)(*(s32 *)a1))[v34]) = (((struct { u8 pad[0x144]; struct { f32 a; u8 p[8]; } e[1]; } *)a0)->e[v30].a + v20[0]);
         M(f32, (s32)((u8 *)&((struct { u8 b[12]; } *)(*(s32 *)a1))[v34]), 0x4) = (((struct { u8 pad[0x148]; struct { f32 a; u8 p[8]; } e[1]; } *)a0)->e[v30].a + v20[1]);
         M(f32, (s32)((u8 *)&((struct { u8 b[12]; } *)(*(s32 *)a1))[v34]), 0x8) = (((struct { u8 pad[0x14c]; struct { f32 a; u8 p[8]; } e[1]; } *)a0)->e[v30].a + v20[2]);
@@ -67,5 +61,5 @@ void func_017F1500(s32 a0, s32 a1) {
         v34 = (v34 + 1);
         v30 = (v30 - 1);
     }
-    (*(s32 (**)(void))D_0010080C)();
+    njPopMatrixEx();
 }

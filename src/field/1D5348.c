@@ -17,7 +17,7 @@ typedef struct {
 
 extern struct {
     s32 count;
-} *D_00246D88;
+} *chrTenants;
 extern Obj001D5348 *func_001D5200(s32 index);
 extern s32 func_0021A4C0(s32 kind);
 extern Node001D5348 *func_0021A508(s32 kind);
@@ -27,7 +27,7 @@ extern void func_001D2400(Node001D5348 *node, f32 x, f32 y, f32 z);
 extern void func_001D2378(Node001D5348 *node, f32 x, f32 y);
 
 void func_001D5348(void) {
-    s32 n = D_00246D88->count;
+    s32 n = chrTenants->count;
     s32 i;
 
     for (i = 0; i < n; i++) {

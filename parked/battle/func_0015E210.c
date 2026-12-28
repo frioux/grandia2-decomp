@@ -1,5 +1,6 @@
 /* Parked: score 45, same size. A few registers and the order of the colour stores differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -47,8 +48,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,8 +100,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct  {
     u8 unk0[0x24];
@@ -114,15 +115,15 @@ typedef struct  {
     f32 unk84;
     u8 unk88[0x1CC];
 } Actor;
-extern Effect D_00170910;
+extern Effect btlEffects;
 extern s32 D_00170938[12];
-extern Actor D_00161B18_[12] asm("D_00161B18");
+extern Actor D_00161B18_[12] asm("btlUnits");
 extern void func_0015ED00(s32 i, Actor *actor);
 extern void DrawViewSet(s32 a);
 
 void func_0015E210(void) {
     s32 new_var;
-    Effect *effect = &D_00170910;
+    Effect *effect = &btlEffects;
     f32 colour[4];
     s32 i;
     do {
@@ -133,7 +134,7 @@ void func_0015E210(void) {
         effect->draw--;
         effect->draw();
     }
-    (*((s32 (**)(void)) 0x10066C))();
+    (*((s32 (**)(void)) njFogDisableSlot))();
     for (i = 0; i < 12; i++) {
         if (0 != D_00170938[i]) {
             do {
@@ -146,9 +147,9 @@ void func_0015E210(void) {
         }
     }
     colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
-    (*((s32 (**)(f32 *)) 0x100980))(colour);
-    (*((s32 (**)(s32, s32)) 0x100588))(0, 8);
-    (*((s32 (**)(s32, s32)) 0x100588))(1, 6);
+    (*((s32 (**)(f32 *)) njSetConstantMaterialSlot))(colour);
+    (*((s32 (**)(s32, s32)) njColorBlendingModeSlot))(0, 8);
+    (*((s32 (**)(s32, s32)) njColorBlendingModeSlot))(1, 6);
     DrawViewSet(0);
-    (*((s32 (**)(void)) 0x100670))();
+    (*((s32 (**)(void)) njFogEnableSlot))();
 }

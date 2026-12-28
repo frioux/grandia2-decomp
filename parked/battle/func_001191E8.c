@@ -1,5 +1,6 @@
 /* Parked: score 80. Sprite draw; the angle and a function pointer's address swap saved registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 width;
@@ -50,7 +51,7 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
     uv[2] = *(camera++);
     rect[3] = 0.0f;
     uv[3] = 0.0f;
-    distance = (*((f32 (**)(f32)) 0x101994))(func_0015F768(rect, rect));
+    distance = sqrtf(func_0015F768(rect, rect));
     func_0010D310(rect);
     func_0010D310(uv);
     facing = func_0015F768(rect, uv);
@@ -64,7 +65,7 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
     world[0] = x;
     world[1] = y;
     world[2] = z;
-    (*((void (**)(s32, f32 *, f32 *)) 0x10083C))(0, world, screen);
+    (*((void (**)(s32, f32 *, f32 *)) njProjectScreenSlot))(0, world, screen);
     x = screen[0];
     y = screen[1];
     if (!(sprite->flags & 4)) {
@@ -109,7 +110,7 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
                     rect[1] = y - ((frame->originY * sprite->height) * scale);
                     rect[3] = rect[1] + ((frame->height * sprite->height) * scale);
                 }
-                (*((void (**)(f32 *, f32)) 0x100600))(rect, depth);
+                (*((void (**)(f32 *, f32)) njDrawQuadTextureSlot))(rect, depth);
             } else {
                 quad.uv[3] = (quad.uv[4] = 0.0f);
                 if (sprite->flags & 1) {
@@ -128,21 +129,21 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
                 }
                 quad.depth = depth;
                 if (sprite->flags & 0x10) {
-                    s32 angle = ((s32) (((*((f32 (**)(f32, f32)) 0x10190C))(-(frame->originX * sprite->width), -(frame->originY * sprite->height)) * 65536.0) / 6.283184)) + sprite->angle;
-                    quad.x = x + (((*((f32 (**)(s32)) 0x100A44))(angle) * (*((f32 (**)(f32)) 0x100A4C))(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
-                    quad.y = y + ((((*((f32 (**)(s32)) 0x100598))(angle) * (*((f32 (**)(f32)) 0x100A4C))(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale) * 0.91f);
-                    quad.axes[1] = (((frame->width * sprite->width) * scale) * 0.91f) * (*((f32 (**)(s32)) 0x100598))(sprite->angle + 0x4000);
-                    quad.axes[3] = (((frame->height * sprite->height) * scale) * 0.91f) * (*((f32 (**)(s32)) 0x100598))(sprite->angle);
+                    s32 angle = ((s32) ((atan2f(-(frame->originX * sprite->width), -(frame->originY * sprite->height)) * 65536.0) / 6.283184)) + sprite->angle;
+                    quad.x = x + ((njSin(angle) * njSqrt(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
+                    quad.y = y + (((njCos(angle) * njSqrt(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale) * 0.91f);
+                    quad.axes[1] = (((frame->width * sprite->width) * scale) * 0.91f) * njCos(sprite->angle + 0x4000);
+                    quad.axes[3] = (((frame->height * sprite->height) * scale) * 0.91f) * njCos(sprite->angle);
                 } else {
-                    s32 angle = ((s32) (((*((f32 (**)(f32, f32)) 0x10190C))(-(frame->originX * sprite->width), -(frame->originY * sprite->height)) * 65536.0) / 6.283184)) + sprite->angle;
-                    quad.x = x + (((*((f32 (**)(s32)) 0x100A44))(angle) * (*((f32 (**)(f32)) 0x100A4C))(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
-                    quad.y = y + (((*((f32 (**)(s32)) 0x100598))(angle) * (*((f32 (**)(f32)) 0x100A4C))(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
-                    quad.axes[1] = ((frame->width * sprite->width) * scale) * (*((f32 (**)(s32)) 0x100598))(sprite->angle + 0x4000);
-                    quad.axes[3] = ((frame->height * sprite->height) * scale) * (*((f32 (**)(s32)) 0x100598))(sprite->angle);
+                    s32 angle = ((s32) ((atan2f(-(frame->originX * sprite->width), -(frame->originY * sprite->height)) * 65536.0) / 6.283184)) + sprite->angle;
+                    quad.x = x + ((njSin(angle) * njSqrt(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
+                    quad.y = y + ((njCos(angle) * njSqrt(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
+                    quad.axes[1] = ((frame->width * sprite->width) * scale) * njCos(sprite->angle + 0x4000);
+                    quad.axes[3] = ((frame->height * sprite->height) * scale) * njCos(sprite->angle);
                 }
-                quad.axes[0] = ((frame->width * sprite->width) * scale) * (*((f32 (**)(s32)) 0x100A44))(sprite->angle + 0x4000);
-                quad.axes[2] = ((frame->height * sprite->height) * scale) * (*((f32 (**)(s32)) 0x100A44))(sprite->angle);
-                (*((void (**)(Quad001191E8 *)) 0x100604))(&quad);
+                quad.axes[0] = ((frame->width * sprite->width) * scale) * njSin(sprite->angle + 0x4000);
+                quad.axes[2] = ((frame->height * sprite->height) * scale) * njSin(sprite->angle);
+                (*((void (**)(Quad001191E8 *)) func_00258810Slot))(&quad);
             }
         }
         while (0);

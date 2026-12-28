@@ -3,7 +3,7 @@
 extern void *func_001F6940();
 extern void func_001F76B0(s32, void *);
 
-s16 func_001F7758(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
+s16 FldObjMoveTo(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
     void *temp_v0;
     temp_v0 = func_001F6940();
     *((s8 *) (((u8 *) temp_v0) + 4)) = 0;

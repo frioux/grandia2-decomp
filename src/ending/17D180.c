@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x0, y0, x1, y1, x2, y2, x3, y3;
@@ -8,11 +9,11 @@ typedef struct {
 extern Quad D_001828A0[24];
 
 void func_0017D180(void) {
-    (*(void (**)(void))0x1017A8)();
+    (*(void (**)(void))memAllocSlot)();
 }
 
 void func_0017D1A8(void) {
-    (*(void (**)(void))0x101798)();
+    (*(void (**)(void))memFreeSlot)();
 }
 
 void func_0017D1D0(void) {

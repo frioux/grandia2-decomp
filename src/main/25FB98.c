@@ -8,7 +8,7 @@ void func_0025FB98(void) {
 
 extern void func_0025FCF8(void);
 extern void func_00260B58(void);
-extern void func_0025F7E8(void);
+extern void videoPktPost(void);
 extern void func_00260A80(void);
 extern void func_00260C10(void);
 extern s32 func_002608F8(void);
@@ -29,7 +29,7 @@ void func_0025FBB0(void) {
     func_0025FCF8();
     func_00260B58();
     DisableIntc(2);
-    func_0025F7E8();
+    videoPktPost();
     func_00260A80();
     func_00260C10();
     EnableIntc(2);

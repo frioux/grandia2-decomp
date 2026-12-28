@@ -22,20 +22,20 @@ typedef struct  {
     s32 pad[2];
     Vec pos;
 } Item;
-extern s32 D_002E7168;
+extern s32 njFogEnabled;
 extern s32 D_002E7194;
 extern s32 D_002E7154;
 extern u32 D_002E6BD8;
-extern M *D_002E6BA0;
+extern M *njCurrentMatrix;
 extern s32 D_00845C68;
 extern s32 D_008459C8;
 extern s32 D_00855780;
 extern s32 D_008554F8;
 extern Item **D_00BB8AFC;
-extern void func_00256C70(M *, Vec *, Vec *);
+extern void njCalcPoint(M *, Vec *, Vec *);
 
 void func_00267CE0(P *p, s32 n) {
-    if (D_002E7168 != 0) {
+    if (njFogEnabled != 0) {
         p->flags |= 2;
     }
     if (D_002E6BD8 & 0x10) {
@@ -48,7 +48,7 @@ void func_00267CE0(P *p, s32 n) {
         p->flags |= 0x40;
         p->unk4C = D_002E7194;
     }
-    p->m = *D_002E6BA0;
+    p->m = *njCurrentMatrix;
     p->unk44 = D_00845C68;
     p->unk50 = D_008459C8;
     p->unk48 = D_002E7154;
@@ -64,6 +64,6 @@ void func_00267CE0(P *p, s32 n) {
         p->pos.x = it->pos.x;
         p->pos.y = it->pos.y;
         p->pos.z = it->pos.z;
-        func_00256C70(0, &p->pos, &p->pos);
+        njCalcPoint(0, &p->pos, &p->pos);
     }
 }

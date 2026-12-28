@@ -27,14 +27,14 @@ typedef struct  {
     u16 held;
     u16 unk6[4];
 } Pad;
-extern Pad D_003F9F20;
-extern s32 D_00401924;
-extern s32 D_00401928;
+extern Pad dbgPointer;
+extern s32 dbgCellWidth;
+extern s32 dbgCellHeight;
 extern s32 func_002902E8(s32, s32, u32, u32, s32, s32);
 
 void func_002920F8(Widget *w) {
-    s32 x = (D_003F9F20.x / D_00401924) - w->owner->x;
-    s32 y = (D_003F9F20.y / D_00401928) - w->owner->y;
+    s32 x = (dbgPointer.x / dbgCellWidth) - w->owner->x;
+    s32 y = (dbgPointer.y / dbgCellHeight) - w->owner->y;
     s32 range = w->max - w->min;
     f32 at = (f32) (w->value - w->min) / (f32) range;
     long hit;

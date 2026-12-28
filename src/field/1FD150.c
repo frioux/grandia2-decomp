@@ -46,7 +46,7 @@ extern void func_001D5458(void);
 extern void func_001DB810(void);
 extern void func_001DBF68(void);
 extern void func_001F3B18(void);
-extern void func_001F7658(void);
+extern void FldMoveCmdGlobalFreeAll(void);
 extern void func_001FCF30(void);
 extern void func_001FF168(void);
 extern void func_001FFD98(void);
@@ -67,8 +67,8 @@ extern s32 D_0023A3A4;
 extern SavedPlace *D_0023A3A0;
 extern s32 D_0023B2B8;
 extern void func_001CCB18(Vec *);
-extern void func_001F7AB0(s32, f32);
-extern EntryPoint *func_00204280(s32);
+extern void FldMoveCmdGlobalAdd12(s32, f32);
+extern EntryPoint *MapEntranceFindById(s32);
 extern Actor *func_001CEE38(s32);
 extern void func_001F7988(Actor *, void *, s32, f32);
 extern s32 gFieldAreaChanged;
@@ -115,7 +115,7 @@ s32 FieldMapUnload(void) {
     func_001D3DE0(0);
     func_001D5458();
     func_001CBC70();
-    func_001F7658();
+    FldMoveCmdGlobalFreeAll();
     func_00228760();
     func_0020DB90();
     func_001D3CF8();
@@ -188,10 +188,10 @@ void FieldPlaceAtEntry(void) {
             position.z = D_0023A3A0->position.z;
             func_001CCB18(&position);
         }
-        func_001F7AB0(0x1E, 0.0f);
+        FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         return;
     }
-    entry = func_00204280(gFieldEntry);
+    entry = MapEntranceFindById(gFieldEntry);
     if (entry == NULL) {
         position.x = 0;
         position.y = 0;
@@ -210,13 +210,13 @@ void FieldPlaceAtEntry(void) {
     actor = func_001CEE38(0);
     if (entry->camera >= 0) {
         if (entry->camera == 1) {
-            func_001F7AB0(entry->cameraArg, 0.0f);
+            FldMoveCmdGlobalAdd12(entry->cameraArg, 0.0f);
         }
         if (entry->cameraFrames > 0) {
             func_001F7988(actor, entry->cameraData, 0, entry->cameraFrames);
         }
     } else {
-        func_001F7AB0(0x1E, 0.0f);
+        FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         switch (entry->camera) {
         case -1:
             func_001F7988(actor, entry->cameraData, 0, 20.0f);

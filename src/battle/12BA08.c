@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Node12BA08 Node12BA08;
 
@@ -22,7 +23,7 @@ typedef struct {
 } Stage12BA08;
 
 extern Stage12BA08 D_0016D8E8;
-extern u32 D_00108040;
+extern u32 btlFlags;
 extern s32 D_00165D48;
 extern u8 D_0016548D;
 extern char D_00167BF8[];
@@ -38,25 +39,25 @@ void func_0012BA08(void) {
     Stage12BA08 *stage = &D_0016D8E8;
 
     if (stage->flags & 1) {
-        (*(s32 (**)(void))0x10087C)();
-        (*(void (**)(s32, f32, f32, f32))0x100A74)(0, 0.0f, -5.0f, 0.0f);
+        njPushMatrixEx();
+        njTranslate(0, 0.0f, -5.0f, 0.0f);
         func_001224C8();
-        (*(s32 (**)(void *))0x100A14)(stage->motionA);
+        njSetTexture(stage->motionA);
         func_0012B4E8(stage->model->child, stage->data);
-        (*(s32 (**)(void *))0x100A14)(stage->motionB);
+        njSetTexture(stage->motionB);
         if (stage->root->child->sibling->child != NULL) {
             func_0012B570(stage->root->child->sibling->child, stage->indexB);
         }
         if (stage->root->child->child != NULL) {
             func_0012B768(stage->root->child->child, stage->indexA);
         }
-        (*(void (**)(void))0x10080C)();
-        if (D_00108040 & 0x80000) {
+        njPopMatrixEx();
+        if (btlFlags & 0x80000) {
             func_00129240();
         }
         DrawViewSet(0);
         if (D_00165D48 > 0 && (D_0016548D & 0x40)) {
-            (*(s32 (**)(s32, const char *, ...))0x100810)(0x1E0007, D_00167BF8, D_00165D48);
+            (*(s32 (**)(s32, const char *, ...))njPrintSlot)(0x1E0007, D_00167BF8, D_00165D48);
         }
     }
 }
@@ -107,8 +108,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -159,8 +160,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct  {
     u8 bytes[8];
@@ -169,7 +170,7 @@ typedef struct  {
     u8 pad0[0x20C];
     Name12BB50 *picture;
 } Given12BB50;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern Given12BB50 *D_00161804;
 extern s32 D_0016563C;
@@ -180,7 +181,7 @@ extern s32 ArchiveRead(s32, s32, void *);
 
 void func_0012BB50(void) {
     s32 header[12];
-    if ((D_00161800 != 0) && (gSpecialBattle < 101)) {
+    if ((btlStartMode != 0) && (gSpecialBattle < 101)) {
         if (D_00161804->picture != ((void *) 0)) {
             D_0016D938 = *D_00161804->picture;
             return;

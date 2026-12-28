@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x14];
@@ -89,7 +90,7 @@ void func_001CF5F0(Trail1CF5F0 *trail, Vec1CF5F0 *pos, s32 value) {
     do {
         e->pos.y = pos->y;
         e->pos.z = pos->z;
-        e->length = (*(f32 (**)(f32))0x101994)((px - pos->x) * (px - pos->x) + (pz - pos->z) * (pz - pos->z));
+        e->length = sqrtf((px - pos->x) * (px - pos->x) + (pz - pos->z) * (pz - pos->z));
         trail->head = next;
     } while (0);
 }

@@ -5,9 +5,9 @@
 #include "field_text.h"
 
 extern u16 D_00237292;
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E80;
-extern u8 D_00236DF8[];
+extern u8 gMsgWideFont[];
 
 void TextFill(s32 texture, s32 value, s32 size);
 void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
@@ -33,7 +33,7 @@ void func_001A00D8(TextRender *render, s32 length) {
     if (D_00237292 & 2) {
         TextFill(D_00236E80, 0, render->stride * 0x30);
     } else {
-        TextFill(D_00236E78, 0, render->stride * 0x30);
+        TextFill(gTextWork, 0, render->stride * 0x30);
     }
     if (p == NULL) {
         TextUploadRect(render);
@@ -69,7 +69,7 @@ void func_001A00D8(TextRender *render, s32 length) {
             }
             code = c;
             FontGlyphMargins(&code, &left, &right);
-            D_00236DF8[0] = FontIsHalfWidth(code);
+            gMsgWideFont[0] = FontIsHalfWidth(code);
             if (code == 0x20) {
                 if (column <= 0xEF) {
                     wrap = count & 0xFF;
@@ -80,7 +80,7 @@ void func_001A00D8(TextRender *render, s32 length) {
             if (column != 0) {
                 column -= left;
             }
-            if (D_00236DF8[0] == 0) {
+            if (gMsgWideFont[0] == 0) {
                 width = left + right;
                 count += 2;
                 if ((u32) (width + 3) >= 0x1A) {
@@ -133,7 +133,7 @@ void func_001A00D8(TextRender *render, s32 length) {
             }
             code = c;
             FontGlyphMargins(&code, &left, &right);
-            D_00236DF8[0] = FontIsHalfWidth(code);
+            gMsgWideFont[0] = FontIsHalfWidth(code);
             if (count >= wrap) {
                 if (column <= 0xEF) {
                     column = 0xF0;
@@ -154,7 +154,7 @@ void func_001A00D8(TextRender *render, s32 length) {
                     } else {
                         FontDrawGlyph(code, render->stride, column + row * 0xC, 0);
                     }
-                    if (D_00236DF8[0] == 0) {
+                    if (gMsgWideFont[0] == 0) {
                         width = left + right;
                         count += 2;
                         if ((u32) (width + 3) >= 0x1A) {

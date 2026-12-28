@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x5C];
@@ -14,10 +15,10 @@ s32 func_00179FC0(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = (*(s32 (**)())0x100244)();
+    temp_v0 = (*(s32 (**)())func_00253088Slot)();
     var_v0 = -1;
     if (temp_v0 > 0) {
-        var_v0 = (*(s32 (**)(s32, s32, s32, s32))0x100260)(arg0, arg1, arg2, temp_v0);
+        var_v0 = mcReadStart(arg0, arg1, arg2, temp_v0);
     }
     return var_v0;
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern s32 ScriptFlagTest(s32);
+extern s32 EvtScnrFlagGet(s32);
 extern void TextClear(s32);
 
 void MsgTextClear(s32 arg0) {
@@ -12,7 +12,7 @@ void MsgTextClear(s32 arg0) {
         TextClear(0);
         return;
     }
-    if (ScriptFlagTest(0x8DF) != 0) {
+    if (EvtScnrFlagGet(0x8DF) != 0) {
         TextClear(0);
         return;
     }

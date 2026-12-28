@@ -1,5 +1,6 @@
 #pragma nosched
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -8,13 +9,8 @@ typedef struct {
     s32 unkC;
 } Request;
 
-#define fileOpen (*(void *(**)(s32, s32))0x100038)
-#define fileSectors (*(s32 (**)(void *))0x100018)
-#define fileRead (*(void (**)(void *, s32, void *))0x10003C)
-#define fileState (*(s32 (**)(void *))0x100028)
-#define fileClose (*(void (**)(void *))0x100004)
-#define memAlloc (*(void *(**)(s32))0x1017A8)
-#define memFree (*(void (**)(void *))0x101798)
+#define fileOpen (*(void *(**)(s32, s32))afsOpenSlot)
+#define memAllocFn (*(void *(**)(s32))memAllocSlot)
 
 static inline void sendBank(s32 sound, void *source) {
     Request r;
@@ -23,8 +19,8 @@ static inline void sendBank(s32 sound, void *source) {
     r.unk0 = 0;
     r.sound = sound;
     r.unkC = 0;
-    (*(s32 (**)(Request *))0x102248)(&r);
-    (*(void (**)(void))0x102250)();
+    (*(s32 (**)(Request *))sdLoadBankSlot)(&r);
+    sdFlush();
 }
 
 /* Reads the common sound bank (file 0x82) and hands it to the driver. */
@@ -37,15 +33,15 @@ void SndLoadCommonBank(void) {
     do {
         file = fileOpen(0x82, 0);
     } while (file == 0);
-    size = fileSectors(file);
-    buffer = memAlloc(size << 11);
+    size = afsGetSectors(file);
+    buffer = memAllocFn(size << 11);
     do {
-        fileRead(file, size, buffer);
+        afsRead(file, size, buffer);
         do {
-            state = fileState(file);
+            state = afsGetState(file);
         } while (state == 2);
     } while (state != 3);
-    fileClose(file);
+    afsClose(file);
     sendBank(*(s16 *)buffer, buffer);
     memFree(buffer);
 }

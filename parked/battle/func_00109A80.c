@@ -1,5 +1,6 @@
 /* Parked: score 6345. Loads a battle's setup; the loops keep other registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 words[0x19E];
@@ -45,10 +46,10 @@ typedef struct  {
     s32 unk6C[6];
     u8 pad84[0x1D0];
 } Stats00109A80;
-extern volatile u32 D_00108040;
-extern s32 D_00161800;
+extern volatile u32 btlFlags;
+extern s32 btlStartMode;
 extern Request00109A80 *D_00161804;
-extern u8 D_00164F50[];
+extern u8 btlOptions[];
 extern u8 D_00164F74[];
 extern Setup00109A80 D_001655C8;
 extern u8 D_001655D8[];
@@ -63,8 +64,8 @@ extern char D_00161AE0[];
 extern u8 *D_00161AF4;
 extern u8 *D_00161AFC;
 extern s32 func_00144890(char *name, void *buffer);
-extern s32 func_00109890();
-extern void func_00109988(char **cursor, char *out);
+extern s32 UtilReadInt();
+extern void UtilReadWord(char **cursor, char *out);
 
 void func_00109A80(void) {
     char *cursor;
@@ -80,8 +81,8 @@ void func_00109A80(void) {
     D_001657AC = 0;
     D_001656E0 = 0;
     D_001657B0 = 0;
-    if (D_00161800 != 0) {
-        *((Save00109A80 *) D_00164F50) = *D_00161804->save;
+    if (btlStartMode != 0) {
+        *((Save00109A80 *) btlOptions) = *D_00161804->save;
         for (i = 0; i < 4; i++) {
             D_001655C8.unk10[i] = 0;
         }
@@ -117,91 +118,91 @@ void func_00109A80(void) {
                 n++;
             }
         }
-        D_00108040 = 0x240000;
-        D_001655C8.pace = (D_00164F50[0x53E] & 0x30) >> 4;
+        btlFlags = 0x240000;
+        D_001655C8.pace = (btlOptions[0x53E] & 0x30) >> 4;
         D_001655C8.count = D_00161804->count;
-        D_001655C8.kind = D_00164F50[0x42A];
+        D_001655C8.kind = btlOptions[0x42A];
     } else {
-        file = (*((char *(**)(s32)) 0x1017A8))(0x2000);
+        file = (*((char *(**)(s32)) memAllocSlot))(0x2000);
         if (!func_00144890(D_00166218, file)) {
-            (*((void (**)(void *)) 0x101798))(file);
+            memFree(file);
             return;
         }
         cursor = file;
-        func_00109890(&cursor, 1);
-        func_00109890(&cursor, 1);
-        D_00161AD8 = func_00109890(&cursor, 0);
-        func_00109988(&cursor, D_00161AE0);
-        func_00109890(&cursor, 1);
-        D_001655C8.count = func_00109890(&cursor, 1);
-        D_001655C8.kind = func_00109890(&cursor, 1);
-        D_001655C8.pace = func_00109890(&cursor, 1);
-        D_00108040 = 0x40000;
-        if (func_00109890(&cursor, 1)) {
-            D_00108040 |= 0x200000;
+        UtilReadInt(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        D_00161AD8 = UtilReadInt(&cursor, 0);
+        UtilReadWord(&cursor, D_00161AE0);
+        UtilReadInt(&cursor, 1);
+        D_001655C8.count = UtilReadInt(&cursor, 1);
+        D_001655C8.kind = UtilReadInt(&cursor, 1);
+        D_001655C8.pace = UtilReadInt(&cursor, 1);
+        btlFlags = 0x40000;
+        if (UtilReadInt(&cursor, 1)) {
+            btlFlags |= 0x200000;
         }
-        if (func_00109890(&cursor, 1)) {
-            D_00108040 |= 0x400000;
+        if (UtilReadInt(&cursor, 1)) {
+            btlFlags |= 0x400000;
         }
-        if (func_00109890(&cursor, 1)) {
-            D_00108040 |= 0x800000;
+        if (UtilReadInt(&cursor, 1)) {
+            btlFlags |= 0x800000;
         }
-        if (!func_00109890(&cursor, 1)) {
-            D_00108040 |= 0x100000;
+        if (!UtilReadInt(&cursor, 1)) {
+            btlFlags |= 0x100000;
         }
-        func_00109890(&cursor, 1);
-        func_00109890(&cursor, 1);
-        D_001655C8.unk14[0] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[1] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[2] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[3] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[4] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[5] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[6] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[7] = func_00109890(&cursor, 1);
-        func_00109890(&cursor, 1);
-        D_001655C8.unk10[0] = func_00109890(&cursor, 1);
-        D_001655C8.unk10[1] = func_00109890(&cursor, 1);
-        D_001655C8.unk10[2] = func_00109890(&cursor, 1);
-        D_001655C8.unk10[3] = func_00109890(&cursor, 1);
-        func_00109890(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[0] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[1] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[2] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[3] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[4] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[5] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[6] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[7] = UtilReadInt(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        D_001655C8.unk10[0] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk10[1] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk10[2] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk10[3] = UtilReadInt(&cursor, 1);
+        UtilReadInt(&cursor, 1);
         for (i = 0; i < 4; i++) {
             stats = &D_00161C3C[i];
-            func_00109890(&cursor, 1);
-            stats->unk8 = func_00109890(&cursor, 1);
-            stats->unk3C = func_00109890(&cursor, 1);
-            stats->unk40 = func_00109890(&cursor, 1);
-            stats->unk44 = func_00109890(&cursor, 1);
-            stats->unk48 = func_00109890(&cursor, 1);
-            stats->unk4C = func_00109890(&cursor, 1);
-            stats->unk50 = func_00109890(&cursor, 1);
+            UtilReadInt(&cursor, 1);
+            stats->unk8 = UtilReadInt(&cursor, 1);
+            stats->unk3C = UtilReadInt(&cursor, 1);
+            stats->unk40 = UtilReadInt(&cursor, 1);
+            stats->unk44 = UtilReadInt(&cursor, 1);
+            stats->unk48 = UtilReadInt(&cursor, 1);
+            stats->unk4C = UtilReadInt(&cursor, 1);
+            stats->unk50 = UtilReadInt(&cursor, 1);
             for (j = 0; j < 6; j++) {
-                stats->unk54[j] = func_00109890(&cursor, 0);
-                stats->unk6C[j] = func_00109890(&cursor, 0);
+                stats->unk54[j] = UtilReadInt(&cursor, 0);
+                stats->unk6C[j] = UtilReadInt(&cursor, 0);
             }
-            func_00109890(&cursor, 1);
+            UtilReadInt(&cursor, 1);
         }
-        func_00109890(&cursor, 1);
+        UtilReadInt(&cursor, 1);
         out = D_00161AFC + 0x18;
         for (i = 1; i < 14; i++) {
             for (j = 0; j < 6; j++) {
-                out[0] = func_00109890(&cursor, 0);
-                out[1] = func_00109890(&cursor, 0);
+                out[0] = UtilReadInt(&cursor, 0);
+                out[1] = UtilReadInt(&cursor, 0);
                 out += 4;
             }
-            func_00109890(&cursor, 1);
+            UtilReadInt(&cursor, 1);
         }
-        func_00109890(&cursor, 1);
+        UtilReadInt(&cursor, 1);
         out = D_00161AF4 + 0x48;
         for (i = 1; i < 5; i++) {
-            func_00109890(&cursor, 1);
+            UtilReadInt(&cursor, 1);
             for (k = 0; k < 3; k++) {
                 for (j = 0; j < 6; j++) {
-                    out[0] = func_00109890(&cursor, 0);
-                    out[1] = func_00109890(&cursor, 0);
+                    out[0] = UtilReadInt(&cursor, 0);
+                    out[1] = UtilReadInt(&cursor, 0);
                     out += 4;
                 }
-                func_00109890(&cursor, 1);
+                UtilReadInt(&cursor, 1);
             }
         }
         for (; i < 11; i++) {
@@ -211,29 +212,29 @@ void func_00109A80(void) {
                 out += 4;
             }
         }
-        func_00109890(&cursor, 1);
-        if (func_00109890(&cursor, 1)) {
+        UtilReadInt(&cursor, 1);
+        if (UtilReadInt(&cursor, 1)) {
             do {
-                key = func_00109890(&cursor, 0);
-                id = func_00109890(&cursor, 1);
+                key = UtilReadInt(&cursor, 0);
+                id = UtilReadInt(&cursor, 1);
                 D_00164F74[key] = id;
             }
             while (key != 0);
         } else {
-            D_00164F50[0x24] = 1;
+            btlOptions[0x24] = 1;
         }
-        (*((void (**)(void *)) 0x101798))(file);
-        *((s32 *) D_00164F50) = 0;
-        *((s32 *) (D_00164F50 + 4)) = 1234567;
-        D_00164F50[0x53D] = 0xC0;
-        *((s32 *) (D_00164F50 + 0xC)) = 12345;
-        *((s32 *) (D_00164F50 + 8)) = 12345;
-        D_00164F50[0x23] = 0;
-        *((s32 *) (D_00164F50 + 0x10)) = 0;
-        *((s32 *) (D_00164F50 + 0x14)) = 0;
-        *((s32 *) (D_00164F50 + 0x18)) = 0;
-        *((s32 *) (D_00164F50 + 0x1C)) = 0;
-        *((s32 *) (D_00164F50 + 0x65C)) = 0;
+        memFree(file);
+        *((s32 *) btlOptions) = 0;
+        *((s32 *) (btlOptions + 4)) = 1234567;
+        btlOptions[0x53D] = 0xC0;
+        *((s32 *) (btlOptions + 0xC)) = 12345;
+        *((s32 *) (btlOptions + 8)) = 12345;
+        btlOptions[0x23] = 0;
+        *((s32 *) (btlOptions + 0x10)) = 0;
+        *((s32 *) (btlOptions + 0x14)) = 0;
+        *((s32 *) (btlOptions + 0x18)) = 0;
+        *((s32 *) (btlOptions + 0x1C)) = 0;
+        *((s32 *) (btlOptions + 0x65C)) = 0;
     }
     D_001655C8.unkC = 0;
 }

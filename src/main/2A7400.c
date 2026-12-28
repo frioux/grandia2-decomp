@@ -1,10 +1,10 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-extern void func_002A6DF8();
-extern s32 D_003FA740;
+extern void sceSifExitCmd();
+extern s32 _sceSifRpcInitDone;
 
-void func_002A7400(void) {
-    func_002A6DF8();
-    D_003FA740 = 0;
+void sceSifExitRpc(void) {
+    sceSifExitCmd();
+    _sceSifRpcInitDone = 0;
 }

@@ -17,23 +17,23 @@ extern void func_0018E548(void);
 extern s32 func_0018E580(void);
 extern s32 FieldGetState(void);
 extern void func_00213CA8(s32);
-extern u8 *func_00213D18(s32);
+extern u8 *CamScrGet(s32);
 extern s32 func_00213F20(void);
 
 /* "CameraScript": plays and edits the camera scripts */
 void DebugCameraScriptPage(void) {
     s32 kind;
 
-    D_00236C48 = func_00213D18(D_00236C44);
+    D_00236C48 = CamScrGet(D_00236C44);
     func_0018DA38();
-    DebugPrintf(0xA0002, STR_0023F320);
+    njPrint(0xA0002, STR_0023F320);
     if (FieldGetState() != 2) {
         D_00236C44 = 0;
         D_00236C46 = 0;
         func_0018E548();
         return;
     }
-    DebugPrintf(0x30004, STR_0023F330, D_00236C44);
+    njPrint(0x30004, STR_0023F330, D_00236C44);
     if (D_00236C48 == NULL) {
         if (D_00236C44 > 0) {
             D_00236C44 -= 1;
@@ -41,20 +41,20 @@ void DebugCameraScriptPage(void) {
         return;
     }
     kind = func_00213F20();
-    DebugPrintf(0xC0004, STR_0023F340, D_00236C4C);
-    DebugPrintf(0x180004, STR_0023F350, D_00236C30[kind]);
+    njPrint(0xC0004, STR_0023F340, D_00236C4C);
+    njPrint(0x180004, STR_0023F350, D_00236C30[kind]);
     if (kind == 0 || kind == 3) {
-        DebugPrintf(0x30005, STR_0023F360);
+        njPrint(0x30005, STR_0023F360);
     } else {
-        DebugPrintf(0x30005, STR_0023F368);
+        njPrint(0x30005, STR_0023F368);
     }
-    DebugPrintf(0x30006, STR_0023F370);
-    DebugPrintf(0x30007, STR_0023F378);
+    njPrint(0x30006, STR_0023F370);
+    njPrint(0x30007, STR_0023F378);
     if (func_0018E580() != 0 || kind == 2) {
-        DebugPuts(0x20004, STR_0023F388);
+        njPrintC(0x20004, STR_0023F388);
     }
     if (func_0018E580() == 0) {
-        DebugPuts(0x20007, STR_0023F388);
+        njPrintC(0x20007, STR_0023F388);
     }
     switch (D_00236C46) {
     case 0:
@@ -98,7 +98,7 @@ void DebugCameraScriptPage(void) {
                         D_00236C44 = 0;
                     }
                 }
-                if ((gFieldPad->pressed & 0x80) && func_00213D18(D_00236C44 + 1) != NULL) {
+                if ((gFieldPad->pressed & 0x80) && CamScrGet(D_00236C44 + 1) != NULL) {
                     D_00236C44 += 1;
                 }
                 break;
@@ -129,7 +129,7 @@ void DebugCameraScriptPage(void) {
                 break;
             }
         }
-        DebugPuts(D_00236C58 | 0x20000, STR_0023F390);
+        njPrintC(D_00236C58 | 0x20000, STR_0023F390);
         break;
     case 1:
         CamScriptList();

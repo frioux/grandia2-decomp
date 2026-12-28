@@ -1,10 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00108114[];
 
 void func_016923C8(s32 a0, s32 a1) {
     s32 pad8;
@@ -13,7 +13,7 @@ void func_016923C8(s32 a0, s32 a1) {
     f32 v20;
     if (!(M(s32, a1, 0x8))) {
         *(Block12 *)((u8 *)v10) = M(Block12, M(s32, a1, 0xc), 128);
-        v10[1] = M(f32, (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)(M(s32, a1, 0xc)), 1), 0x4);
+        v10[1] = M(f32, UnitPartPosition(*(s32 *)(M(s32, a1, 0xc)), 1), 0x4);
         v20 = ((M(f32, M(s32, a1, 0xc), 0x70) / -1e+02f) + 3.8f);
         if (v20 < 1.8f) {
             v20 = 1.8f;

@@ -52,7 +52,7 @@ typedef struct  {
     Pack *main;
     Pack *extra;
 } Model;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 *D_00161878[];
 extern PoseTable *D_00161804;
 extern Party *D_00161B04;
@@ -73,7 +73,7 @@ void func_00145D78(Model *model) {
     u8 *third;
     Node *node;
     u32 i;
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         if (ArchiveRead(9, model->id - 1, D_00161878[0]) == 0) {
             return;
         }
@@ -102,7 +102,7 @@ void func_00145D78(Model *model) {
     model->secondMotion = func_0010F748(&second);
     model->secondTexture = PackEntryCopy(D_00161878[0], 3);
     if (model->id == 1) {
-        if (D_00161800 == 0) {
+        if (btlStartMode == 0) {
             if (ArchiveRead(4, 5, D_00161878[0]) == 0) {
                 return;
             }
@@ -131,7 +131,7 @@ void func_00145D78(Model *model) {
         func_0010F7F0(&third, model->buffer);
     } else
         if (model->id == 7) {
-        if ((D_00161800 != 0) && (gItems[D_00161B04->secondWeapon].kind == 0x12)) {
+        if ((btlStartMode != 0) && (gItems[D_00161B04->secondWeapon].kind == 0x12)) {
             if (ArchiveRead(4, 0x65, D_00161878[0]) == 0) {
                 return;
             }

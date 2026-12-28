@@ -16,10 +16,10 @@ typedef struct {
     u8 pad2[0x40];
 } Entry;
 
-extern Entry D_00401E20[];
+extern Entry sndBgmChannels[];
 
-s32 func_00252010(Task *task) {
-    switch (func_00254F88(D_00401E20[task->index].handle)) {
+s32 afsGetState(Task *task) {
+    switch (func_00254F88(sndBgmChannels[task->index].handle)) {
     case 1:
         task->result = 0;
         return 3;

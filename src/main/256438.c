@@ -1,22 +1,22 @@
 #include "common.h"
 
 extern void func_00277338(void);
-extern s32 D_0040A72C;
+extern s32 movCurrentMovie;
 
 void func_00256438(void) {
     func_00277338();
 }
 
 s32 func_00256440(void) {
-    return (u32) (D_0040A72C - 1) < 2U;
+    return (u32) (movCurrentMovie - 1) < 2U;
 }
 
 s32 func_00256458(void) {
-    return D_0040A72C == 2;
+    return movCurrentMovie == 2;
 }
 
 s32 func_00256470(void) {
-    return D_0040A72C;
+    return movCurrentMovie;
 }
 
 extern void func_00277430(s32 *, s32 *);

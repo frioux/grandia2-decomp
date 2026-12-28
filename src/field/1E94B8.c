@@ -63,15 +63,15 @@ void func_001E6920(void *, s32 *);
 void func_001E6EE8(void *, f32 *);
 void func_001E6778(void *, f32 *);
 RotArea *func_001E1B18(s32);
-RotChr *func_001D51C8(s32);
+RotChr *ChrTenantGet(s32);
 RotEnemy *func_0020D248(s16);
 RotEnemy *func_001CEE38(s16);
 RotFlare *func_0021F738(s16);
 void func_00224BD8(s32);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
 void func_00224BE8(f32 *);
-void func_001F1F00(OccEntry *, f32 *);
-void func_001E3F18(OccEntry *);
+void OccInterpVec(OccEntry *, f32 *);
+void OccEnd(OccEntry *);
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
@@ -151,7 +151,7 @@ void func_001E94B8(OccEntry *o) {
             break;
         case 2:
             for (i = 0; i < s->last + 1; i++) {
-                RotChr *c = func_001D51C8(s->id + i);
+                RotChr *c = ChrTenantGet(s->id + i);
                 RotModel *m = c->model;
                 m->rot[0] += s->delta[0];
                 c->angle += s->delta[1];
@@ -199,7 +199,7 @@ void func_001E94B8(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
+        OccInterpVec(o, v);
         switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
         case 0: {
             void *h = func_0020DD80(s->id);
@@ -221,7 +221,7 @@ void func_001E94B8(OccEntry *o) {
             break;
         }
 case 2: {
-            RotChr *c = func_001D51C8(s->id);
+            RotChr *c = ChrTenantGet(s->id);
             RotModel *m = c->model;
             m->rot[0] = (s32)((double)v[0] * 65536.0 / 360.0);
             c->angle = (s32)((double)v[1] * 65536.0 / 360.0);
@@ -247,7 +247,7 @@ case 2: {
             RotFlare *g = func_0021F738(s->id);
             if (g == 0) {
         fail:
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             g->angle += v[2];

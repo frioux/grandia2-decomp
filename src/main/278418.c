@@ -15,7 +15,7 @@ typedef struct {
     s64 a, b;
     s32 c, d;
 } M;
-extern u8 D_003F36E0[];
+extern u8 movVideoDecViBuf[];
 extern void viBufPutTs(u8 *, M *);
 
 void videoDecPutTs(u8 *s, s64 a, s64 b, s32 c, s32 d) {
@@ -25,5 +25,5 @@ void videoDecPutTs(u8 *s, s64 a, s64 b, s32 c, s32 d) {
     m.b = b;
     m.c = c - *(s32 *)(s + 0x48);
     m.d = d;
-    viBufPutTs(D_003F36E0, &m);
+    viBufPutTs(movVideoDecViBuf, &m);
 }

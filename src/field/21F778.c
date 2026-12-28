@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 magic;
@@ -44,12 +45,12 @@ void func_0021F778(s32 id) {
                 if (bg->models[j] != 0) {
                     file = bg->files[j];
                     if (file->magic == 0x4332364C) {
-                        tex = (*((S21F778Tex *(**)(s32)) 0x1017A8))(file->size);
-                        draw = (void (**)(S21F778Tex *, void *)) 0x103E30;
+                        tex = (*((S21F778Tex *(**)(s32)) memAllocSlot))(file->size);
+                        draw = (void (**)(S21F778Tex *, void *)) func_00251D88Slot;
                         (*draw)(tex, file + 1);
                         func_00233A88(tex->buffer);
                         func_00233D00(tex);
-                        (*((void (**)(S21F778Tex *)) 0x101798))(tex);
+                        (*((void (**)(S21F778Tex *)) memFreeSlot))(tex);
                     } else {
                         func_00233D00(file);
                     }
@@ -92,7 +93,7 @@ void func_0021F8C8(s32 id) {
             for (j = 3; j >= 0; j--) {
                 new_var2 = *p;
                 if (new_var2 != 0) {
-                    (*((void (**)(void)) 0x1008BC))();
+                    njReleaseTextureNumG();
                 }
                 p++;
             }

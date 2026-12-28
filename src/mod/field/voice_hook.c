@@ -14,7 +14,7 @@
 extern s32 MsgRequest(u16 id, u8 flag); /* 0 when the message is shown */
 extern void MsgPlaySound(s16 sound);
 extern void MsgTick(void);
-extern u8 *D_00239834; /* the u32 at +16 holds this frame's button presses */
+extern u8 *gFieldPad; /* the u32 at +16 holds this frame's button presses */
 
 #ifdef MOD_VOICE_HOOK
 static s32 hold;
@@ -36,7 +36,7 @@ s32 modMsgRequest(u16 id, u8 flag) {
 void modMsgTick(void) {
 #ifdef MOD_VOICE_HOOK
     if (hold != 0 && --hold == 0) {
-        *(u32 *)(D_00239834 + 16) |= 2;
+        *(u32 *)(gFieldPad + 16) |= 2;
     }
 #endif
     MsgTick();

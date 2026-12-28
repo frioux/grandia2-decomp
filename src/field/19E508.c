@@ -1,11 +1,10 @@
 #include "common.h"
 #include "field_msg.h"
 #include "sd.h"
+#include "slots.h"
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdRelease (*(void (**)(s32))0x102240)
 
 /* Starts or stops the looping sound of `sound`. */
 s32 SndSetLoop(s32 sound, s32 on) {
@@ -13,8 +12,8 @@ s32 SndSetLoop(s32 sound, s32 on) {
     s32 i;
 
     if (sound != 0) {
-        for (i = 0; i < D_00237238.emitterCount; i++) {
-            SndEmitter *e = &D_00237238.emitters[i];
+        for (i = 0; i < gSndManager.emitterCount; i++) {
+            SndEmitter *e = &gSndManager.emitters[i];
 
             if (e->sound == sound) {
                 if (on != 0) {
@@ -34,7 +33,7 @@ s32 SndSetLoop(s32 sound, s32 on) {
                     }
                     sdGetStatus(e->handle, &status);
                     if (status.state > 0) {
-                        sdRelease(e->handle);
+                        sdStop(e->handle);
                     }
                 }
                 return 1;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u16 unk0;
@@ -27,8 +28,8 @@ void func_002045D0(s32 index) {
     slot->unk50 = 0;
 //E
 //{
-    (*(void (**)(u8 *, s32, s32)) 0x10199C)(slot->name, 0, 0x38);
+    (*(void (**)(u8 *, s32, s32)) memsetSlot)(slot->name, 0, 0x38);
 //|
-    (*(s32 (**)(u8 *, s32, s32)) 0x10199C)(slot->name, 0, 0x38);
+    (*(s32 (**)(u8 *, s32, s32)) memsetSlot)(slot->name, 0, 0x38);
 //}
 }

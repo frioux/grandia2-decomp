@@ -16,7 +16,7 @@ void DebugMemoryPage(void) {
     s32 i;
 
     D_00245A28 = D_0023A3D4;
-    DebugPuts(0xA0002, STR_0023DA70);
+    njPrintC(0xA0002, STR_0023DA70);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x40) {
             D_00245A24 -= 1;
@@ -65,10 +65,10 @@ void DebugMemoryPage(void) {
         } while (++j < 8);
         *s = 0;
     }
-    DebugPuts(((D_00245A24 + 0xB) << 16) | 3, STR_0023DA78);
-    DebugPrintf(0x20004, STR_0023DA80, D_00236B14);
-    DebugPuts(0x10006, D_0023DA50);
+    njPrintC(((D_00245A24 + 0xB) << 16) | 3, STR_0023DA78);
+    njPrint(0x20004, STR_0023DA80, D_00236B14);
+    njPrintC(0x10006, D_0023DA50);
     for (i = 0; i < 24; i++) {
-        DebugPrintf((i + 7) | 0x10000, STR_0023DA90, D_00236B14 + i * 8, D_00245A28 + i * 0x680);
+        njPrint((i + 7) | 0x10000, STR_0023DA90, D_00236B14 + i * 8, D_00245A28 + i * 0x680);
     }
 }

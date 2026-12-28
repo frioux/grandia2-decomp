@@ -1,8 +1,7 @@
 /* Parked: score 1750. The victory screen's steps (experience, money and drops); the two message waits share code differently. */
 #include "common.h"
+#include "slots.h"
 
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
 
 typedef struct {
     s32 state;
@@ -55,13 +54,13 @@ typedef struct {
 } Actor;
 
 extern Victory *D_001708FC;
-extern Spoils D_00165680;
-extern Totals D_00164F50;
+extern Spoils btlReward;
+extern Totals btlOptions;
 extern s32 D_00161818;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern s32 D_00161884;
 extern s32 D_001661A8;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern char D_0016ABA0[];
 extern char D_0016ABC8[];
 extern char D_0016ABF0[];
@@ -90,7 +89,7 @@ static inline s32 HasDrop(s32 first, u32 count) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (D_00165680.drops[i].count > 0 && (u32)(D_00165680.drops[i].id - first) < count) {
+        if (btlReward.drops[i].count > 0 && (u32)(btlReward.drops[i].id - first) < count) {
             break;
         }
     }
@@ -121,19 +120,19 @@ void func_00148470(void) {
         case 2:
             if (win->timer >= 0) {
                 if (win->timer >= 0x20) {
-                    f32 t = 1.0f - COS((win->timer - 0x20) << 9);
+                    f32 t = 1.0f - njCos((win->timer - 0x20) << 9);
 
                     win->unk5C = t * 640.0f + 52.0f;
                     win->unk88 = t * 1280.0f + 192.0f;
                 }
                 {
-                    f32 t = 1.0f - COS(win->timer << 8);
+                    f32 t = 1.0f - njCos(win->timer << 8);
 
                     win->unk10 = t * 1280.0f + 48.0f;
                     win->unk14 = t * 2048.0f + 48.0f;
                     win->unk1C = t * 1920.0f + 388.0f;
                 }
-                if (--win->timer < 0 && D_00165680.drops[0].count > 0) {
+                if (--win->timer < 0 && btlReward.drops[0].count > 0) {
                     SePlay(9, 0);
                 }
             } else if (D_00161818 & 4) {
@@ -145,30 +144,30 @@ void func_00148470(void) {
         case 3:
             if (win->timer >= 0) {
                 {
-                    f32 t = 1.0f - SIN(win->timer << 9);
+                    f32 t = 1.0f - njSin(win->timer << 9);
 
                     win->unk84 = win->unk14 = 48.0f - t * 1024.0f;
                 }
                 {
-                    f32 t = 1.0f - COS(win->timer << 9);
+                    f32 t = 1.0f - njCos(win->timer << 9);
 
                     win->timer--;
                     win->unkB0 = win->unk18 = t * 2048.0f + 48.0f;
                 }
             } else {
-                ADD_CLAMP(D_00164F50.money, func_00148210(&win->money, D_00165680.money), 9999999);
-                ADD_CLAMP(D_00164F50.skill, func_00148210(&win->skill, D_00165680.skill), 99999);
-                ADD_CLAMP(D_00164F50.magic, func_00148210(&win->magic, D_00165680.magic), 99999);
-                func_00148288(func_00148210(&win->exp, D_00165680.exp));
-                if (!(D_00161880 & 3) && (win->money > 0 || win->skill > 0 || win->magic > 0 || win->exp > 0)) {
+                ADD_CLAMP(btlOptions.money, func_00148210(&win->money, btlReward.money), 9999999);
+                ADD_CLAMP(btlOptions.skill, func_00148210(&win->skill, btlReward.skill), 99999);
+                ADD_CLAMP(btlOptions.magic, func_00148210(&win->magic, btlReward.magic), 99999);
+                func_00148288(func_00148210(&win->exp, btlReward.exp));
+                if (!(btlFrameCount & 3) && (win->money > 0 || win->skill > 0 || win->magic > 0 || win->exp > 0)) {
                     SePlay(0xC, 0);
                 }
                 if (D_00161818 & 4) {
-                    ADD_CLAMP(D_00164F50.money, win->money, 9999999);
+                    ADD_CLAMP(btlOptions.money, win->money, 9999999);
                     win->money = 0;
-                    ADD_CLAMP(D_00164F50.skill, win->skill, 99999);
+                    ADD_CLAMP(btlOptions.skill, win->skill, 99999);
                     win->skill = 0;
-                    ADD_CLAMP(D_00164F50.magic, win->magic, 99999);
+                    ADD_CLAMP(btlOptions.magic, win->magic, 99999);
                     win->magic = 0;
                     func_00148288(win->exp);
                     win->exp = 0;
@@ -183,11 +182,11 @@ void func_00148470(void) {
         case 4:
             if (--win->timer <= 0) {
                 if (D_001661A8 != 0) {
-                    D_00161B18[win->unkC].unk104 = 0;
+                    btlUnits[win->unkC].unk104 = 0;
                 }
                 for (i = 0; i < 8; i++) {
-                    if (D_00165680.drops[i].count > 0
-                        && ((u32)(D_00165680.drops[i].id - 0x33) < 9 || (u32)(D_00165680.drops[i].id - 0x2BD) < 10)) {
+                    if (btlReward.drops[i].count > 0
+                        && ((u32)(btlReward.drops[i].id - 0x33) < 9 || (u32)(btlReward.drops[i].id - 0x2BD) < 10)) {
                         break;
                     }
                 }
@@ -262,7 +261,7 @@ void func_00148470(void) {
             win->state++;
         case 0x21:
             if (--win->timer <= 0) {
-                (*(void (**)(s32))0x102240)(0x7E);
+                sdStop(0x7E);
                 func_00148158();
                 D_00161884 = 1;
                 return;

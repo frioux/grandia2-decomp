@@ -274,7 +274,7 @@ u32 func_0025E348(P *p, s32 port) {
 extern u8 D_0040D400[];
 s32 scePadGetState(s32, s32);
 s32 scePadInfoMode(s32, s32, s32, s32);
-s32 func_0027D9B0(s32, s32, s32, s32);
+s32 scePadSetMainMode(s32, s32, s32, s32);
 s32 scePadInfoPressMode(s32, s32);
 s32 scePadInfoAct(s32, s32, s32, s32);
 s32 scePadSetActAlign(s32, s32, u8 *);
@@ -321,7 +321,7 @@ void func_0025E478(P *pad, s32 port) {
         }
         pad->state++;
     case 0x29:
-        if (func_0027D9B0(port, 0, 1, 3) == 1) {
+        if (scePadSetMainMode(port, 0, 1, 3) == 1) {
             pad->state++;
         }
         break;

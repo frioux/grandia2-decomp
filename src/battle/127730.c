@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 /* Watches the actor from 640 away for 0x40 frames. */
 void func_00127730(BattleCamera *camera, CameraShot *shot) {
@@ -23,7 +24,7 @@ void func_00127730(BattleCamera *camera, CameraShot *shot) {
 typedef struct {
     f32 position[3];
     u8 padC[0x248];
-} UnitPosition; /* &D_00161B18[i].position, at the unit's stride */
+} UnitPosition; /* &btlUnits[i].position, at the unit's stride */
 
 extern UnitPosition D_00161B98[];
 extern f32 *UnitPartPosition(u32, s32);
@@ -42,7 +43,7 @@ void func_00127798(BattleCamera *camera, CameraShot *shot) {
         actor = shot->actor;
         position = actor->position;
         other = &D_00161B98[actor->target];
-        distance = (*(f32 (**)(f32 *, UnitPosition *))0x1005C4)(position, other);
+        distance = njDistanceP2P(position, other);
         ratio = distance / 320.0f;
         camera->distance = distance * 0.5f + 640.0f;
         scale = ratio + 1.0f;
@@ -76,9 +77,9 @@ void func_001278F0(BattleCamera *camera, CameraShot *shot) {
     camera->z = position[2];
     if (other->position[2] < position[2]) {
         camera->pitch = 0x38E3;
-        camera->yaw = (s32)(((f32 (*)(f32, f32)) *(s32 *)0x10190C)(other->position[0] - actor->position[0], other->position[2] - position[2]) * 65536.0 / 6.283184);
+        camera->yaw = (s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(other->position[0] - actor->position[0], other->position[2] - position[2]) * 65536.0 / 6.283184);
     } else {
         camera->pitch = 0x471C;
-        camera->yaw = (s32)(((f32 (*)(f32, f32)) *(s32 *)0x10190C)(actor->position[0] - other->position[0], position[2] - other->position[2]) * 65536.0 / 6.283184);
+        camera->yaw = (s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(actor->position[0] - other->position[0], position[2] - other->position[2]) * 65536.0 / 6.283184);
     }
 }

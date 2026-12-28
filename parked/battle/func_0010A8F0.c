@@ -34,7 +34,7 @@ typedef struct  {
     Member0010A8F0 *members;
 } Party0010A8F0;
 extern Party0010A8F0 *D_00161804;
-extern s32 D_00165680;
+extern s32 btlReward;
 extern Level0010A8F0 (*D_00161B08)[99];
 
 void func_0010A8F0(void) {
@@ -48,7 +48,7 @@ void func_0010A8F0(void) {
         }
         while (0);
         if (member->hp > 0) {
-            member->experience += D_00165680;
+            member->experience += btlReward;
             if (member->experience < 0) {
                 member->experience = 0;
             } else

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 void MsgPortraitsInit(void) {
     s32 i;
@@ -36,6 +37,6 @@ void MsgPortraitUpload(s32 arg0, s32 index) {
         chunk += *(s32 *)chunk + 4;
     }
     chunk += 0x10;
-    (*(s32 (**)(u8 *))0x100A14)(D_002397B8);
-    (*(s32 (**)(s32, u8 *, s32, s32))0x1008C8)(arg0, chunk, 0x40800000, 0);
+    (*(s32 (**)(u8 *))njSetTextureSlot)(D_002397B8);
+    (*(s32 (**)(s32, u8 *, s32, s32))func_0025B510Slot)(arg0, chunk, 0x40800000, 0);
 }

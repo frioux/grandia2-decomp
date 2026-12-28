@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 pos[4][2];
@@ -13,7 +14,7 @@ typedef struct {
     s32 count;
 } Quad17D278;
 
-#define DRAW (*(void (**)(Quad17D278 *, s32, u32, f32))0x1005E8)
+#define DRAW (*(void (**)(Quad17D278 *, s32, u32, f32))njDrawPolygon2DSlot)
 
 extern u32 D_0017FA04;
 extern s32 D_0017FC34;
@@ -53,7 +54,7 @@ void func_0017D278(void) {
     pos[1][0] = pos[2][0] = 640.0f;
     pos[2][1] = pos[3][1] = 480.0f;
     DRAW(&quad, 4, 0x60, 0.0625f);
-    (*(void (**)(u8 *))0x100A14)(D_0017FC40);
+    (*(void (**)(u8 *))njSetTextureSlot)(D_0017FC40);
     for (i = 0; i < 0x18; i++) {
         quad.pos = D_001828A0[i].pos;
         quad.col = D_001828A0[i].col;
@@ -85,7 +86,7 @@ void func_0017D278(void) {
                 D_001828A0[i].col[3] = D_001828A0[i].col[2] += 0x08000000;
             }
         }
-        (*(void (**)(s32))0x100A24)(i);
+        (*(void (**)(s32))njSetTextureNumSlot)(i);
         DRAW(&quad, 4, 0x80000060, 0.06666667f);
     }
 }

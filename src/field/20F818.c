@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 void func_0020F818(void *arg0, void *arg1) {
     *(s32 *)((u8 *)(arg1) + 0) = (s32) *(s32 *)((u8 *)(arg0) + 0x14);
@@ -49,8 +50,8 @@ typedef struct {
     s32 angle[3];
 } Object;
 
-extern void func_00214738(s32);
-extern void func_002148A8(Vec4 *, Vec4 *);
+extern void MtxPushMatrix(s32);
+extern void MtxTransformFull(Vec4 *, Vec4 *);
 
 /* turns the object about a point, and gives it the same angles */
 void func_0020F8D8(Object *object, Vec *center, f32 *degrees) {
@@ -60,11 +61,11 @@ void func_0020F8D8(Object *object, Vec *center, f32 *degrees) {
     offset.y = object->position.y - center->y;
     offset.z = object->position.z - center->z;
     offset.w = 1.0f;
-    func_00214738(0);
-    (*(void (**)(s32)) 0x100A98)(0);
-    (*(void (**)(s32, s32, s32, s32)) 0x100920)(0, degrees[0] * 65536.0 / 360.0, degrees[1] * 65536.0 / 360.0,
+    MtxPushMatrix(0);
+    njUnitMatrix(0);
+    njRotateXYZ(0, degrees[0] * 65536.0 / 360.0, degrees[1] * 65536.0 / 360.0,
                                                degrees[2] * 65536.0 / 360.0);
-    func_002148A8(&offset, &offset);
+    MtxTransformFull(&offset, &offset);
     object->position.x = offset.x + center->x;
     object->position.y = offset.y + center->y;
     object->position.z = offset.z + center->z;

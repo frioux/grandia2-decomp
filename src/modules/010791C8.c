@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108140[];
 extern u8 D_0107AE10[];
 
 void func_010791C8(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -17,22 +17,22 @@ void func_010791C8(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     switch (a1) {
     case 4:
-        (*(s32 (**)(s32, s32))D_00108140)(0xa4a, 0);
+        SePlayHeld(0xa4a, 0);
         break;
     case 17:
-        (*(s32 (**)(s32, s32))D_00108140)(0xa4b, 0);
+        SePlayHeld(0xa4b, 0);
         break;
     case 40:
-        (*(s32 (**)(s32, s32))D_00108140)(0xa4c, 0);
+        SePlayHeld(0xa4c, 0);
         break;
     case 90:
-        (*(s32 (**)(s32, s32))D_00108140)(0xa4d, 0);
+        SePlayHeld(0xa4d, 0);
         break;
     case 110:
-        (*(s32 (**)(s32, s32))D_00108140)(0xa4e, 0);
+        SePlayHeld(0xa4e, 0);
         break;
     case 115:
-        (*(s32 (**)(s32, s32))D_00108140)(0xa4f, 0);
+        SePlayHeld(0xa4f, 0);
         break;
     }
 }

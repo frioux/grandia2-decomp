@@ -2,7 +2,7 @@
 
 extern f32 func_002112B0(s32);
 
-void func_002113C0(void *arg0, s32 arg1, s32 arg2) {
+void CamScrSetPos(void *arg0, s32 arg1, s32 arg2) {
     f32 temp_f0;
 
     temp_f0 = func_002112B0(arg2);

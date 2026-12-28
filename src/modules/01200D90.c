@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100478[];
-extern u8 D_00100490[];
-extern u8 D_00100594[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_001080E4[];
-extern u8 D_001080E8[];
 
 void func_01200D90(s32 a0) {
     s32 v4;
@@ -23,24 +17,24 @@ void func_01200D90(s32 a0) {
     v8 = M(s32, M(s32, a0, 0x120), 0x24);
     if (((*(s32 *)v4 > 0) && (0.0f < M(f32, v4, 0x4)))) {
         if (((M(f32, a0, 0xc) < 1.0f) || (M(f32, v4, 0x4) < 1.0f))) {
-            (*(s32 (**)(s32))D_00100594)(0x920);
-            (*(s32 (**)(u32, s32))D_0010097C)(0xffffffff, 0x800);
+            njControl3D(0x920);
+            njSetConstantAttr(0xffffffff, 0x800);
             v10 = ((M(f32, a0, 0xc) * M(f32, v4, 0x4)) - 1.0f);
             v14 = v18 = v1C = 0.0f;
-            (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
+            njSetConstantMaterial(((u8 *)&v10));
         }
         M(f32, *(s32 *)v8, 0x8) = M(f32, v4, 0xc);
         M(f32, *(s32 *)v8, 0xc) = M(f32, v4, 0x10);
         M(f32, *(s32 *)v8, 0x10) = M(f32, v4, 0x14);
         M(s32, *(s32 *)v8, 0x18) = M(s32, v4, 0x24);
-        if (!((*(s32 (**)(s32, s32))D_001080E4)((v4 + 12), a0))) {
-            (*(s32 (**)(s32))D_00100478)(*(s32 *)v8);
-            (*(s32 (**)(s32))D_001080E8)(0);
+        if (!(func_00122150((v4 + 12), a0))) {
+            njCnkEasyDrawObject(*(s32 *)v8);
+            DrawViewSet(0);
         } else {
-            (*(s32 (**)(s32))D_00100490)(*(s32 *)v8);
+            njCnkEasyMultiDrawObject(*(s32 *)v8);
         }
         v10 = v14 = v18 = v1C = 1.0f;
-        (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
-        (*(s32 (**)(s32))D_00100594)(0x100);
+        njSetConstantMaterial(((u8 *)&v10));
+        njControl3D(0x100);
     }
 }

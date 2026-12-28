@@ -1,21 +1,22 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern s32 gSpecialBattle;
-extern void func_00126F88(f32 *x, f32 *z, s32 weighted);
+extern void BtlCamCalcUnitsCentre(f32 *x, f32 *z, s32 weighted);
 
 /* The distance from (x, z) to the farthest unit on the field, and which. */
-f32 func_001271C0(s32 *index, f32 x, f32 z) {
+f32 BtlCamFarthestUnitDist(s32 *index, f32 x, f32 z) {
     f32 best = 0.0f;
     s32 i;
     s32 found;
-    BattleUnit *e = D_00161B18;
+    BattleUnit *e = btlUnits;
 
     for (i = 0; i < 0xC; i++, e++) {
         if (e->state >= 0x40) {
             f32 dx = e->position[0] - x;
             f32 dz = e->position[2] - z;
-            f32 d = (*(f32 (**)(f32))0x100A4C)(dx * dx + dz * dz);
+            f32 d = njSqrt(dx * dx + dz * dz);
 
             if (best < d) {
                 best = d;
@@ -31,7 +32,7 @@ f32 func_001271C0(s32 *index, f32 x, f32 z) {
 
 /* The first of the views a player can choose: follows the middle of the
  * fight, weighted to who is acting, a quarter of the way at a time. */
-void func_00127298(BattleCamera *camera, CameraShot *shot) {
+void BtlCamProcOverview(BattleCamera *camera, CameraShot *shot) {
     f32 x;
     f32 z;
     f32 far;
@@ -44,10 +45,10 @@ void func_00127298(BattleCamera *camera, CameraShot *shot) {
         shot->step++;
         shot->timer = 0;
     }
-    func_00126F88(&x, &z, 0);
-    far = func_001271C0(NULL, x, z);
+    BtlCamCalcUnitsCentre(&x, &z, 0);
+    far = BtlCamFarthestUnitDist(NULL, x, z);
     camera->smooth_distance = (camera->smooth_distance + (far + 192.0f - shot->distance - camera->smooth_distance) * 0.05f) * 0.25f;
-    func_00126F88(&x, &z, 1);
+    BtlCamCalcUnitsCentre(&x, &z, 1);
     if (gSpecialBattle != 4 && (u32)(gSpecialBattle - 1) < 9) {
         angle = 0x3F00 - (s32)(z / 150.0f * 512.0f);
         if (angle < 0x3D00) {
@@ -98,7 +99,7 @@ void func_00127298(BattleCamera *camera, CameraShot *shot) {
 }
 
 /* One view of the whole fight, from a little to one side. */
-void func_00127610(BattleCamera *camera, CameraShot *shot) {
+void BtlCamProcOverviewInit(BattleCamera *camera, CameraShot *shot) {
     f32 x;
     f32 z;
     f32 far;
@@ -106,8 +107,8 @@ void func_00127610(BattleCamera *camera, CameraShot *shot) {
 
     if (shot->step == 0) {
         shot->step = 1;
-        func_00126F88(&x, &z, 0);
-        far = func_001271C0(NULL, x, z);
+        BtlCamCalcUnitsCentre(&x, &z, 0);
+        far = BtlCamFarthestUnitDist(NULL, x, z);
         camera->distance = far + 320.0f;
         angle = 0x2E00 - (s32)(z / 150.0f * 2048.0f);
         if (angle < 0x2600) {

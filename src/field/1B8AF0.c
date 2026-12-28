@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x14];
@@ -12,13 +13,13 @@ extern void func_001BF0A0(MenuWindow *window, s32 style);
 extern const MenuWindow D_00240CC0;
 extern void func_001B8C08(void);
 extern const NJS_TEXANIM D_00240CE0;
-extern NJS_TEXLIST D_002397E0;
+extern NJS_TEXLIST gMenuHeadingTexList;
 extern s32 D_002373E4;
 
 void func_001B8AF0(void) {
     D_002378B8->x -= 1.0f;
     D_002378B8->y -= 1.0f;
-    (*(void (**)(Sprite *))0x100608)(D_002378B8);
+    njDrawScroll(D_002378B8);
 }
 
 void func_001B8B40(void) {
@@ -41,7 +42,7 @@ void func_001B8C08(void) {
     NJS_TEXANIM tanim = D_00240CE0;
 
     if (!(D_002373E4 & 0xC0)) {
-        sprite.tlist = &D_002397E0;
+        sprite.tlist = &gMenuHeadingTexList;
         sprite.tanim = &tanim;
         sprite.p.x = window.x + 96.0f - 8.0f;
         sprite.ang = 0;

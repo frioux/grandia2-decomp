@@ -1,22 +1,22 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 *D_00236E28;
+extern u8 *gScriptVars;
 
 void ScriptVarAdd(u8 width, u16 offset, u32 value) {
     switch (width) {
     case 0:
-        D_00236E28[offset] += value;
+        gScriptVars[offset] += value;
         return;
     case 1:
-        D_00236E28[offset] += value >> 8;
-        D_00236E28[offset + 1] += value;
+        gScriptVars[offset] += value >> 8;
+        gScriptVars[offset + 1] += value;
         return;
     case 2:
-        D_00236E28[offset] += value >> 24;
-        D_00236E28[offset + 1] += value >> 16;
-        D_00236E28[offset + 2] += value >> 8;
-        D_00236E28[offset + 3] += value;
+        gScriptVars[offset] += value >> 24;
+        gScriptVars[offset + 1] += value >> 16;
+        gScriptVars[offset + 2] += value >> 8;
+        gScriptVars[offset + 3] += value;
         return;
     }
 }

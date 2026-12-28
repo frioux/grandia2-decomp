@@ -4,7 +4,7 @@ extern f32 *D_00246F24;
 extern f32 *D_00246F28;
 
 /* Solves for the second derivatives of a cubic spline with knots h apart. */
-void func_001E5AB0(s32 h, f32 *y, s32 n, f32 *m) {
+void MapSplineSolve(s32 h, f32 *y, s32 n, f32 *m) {
     s32 i;
     f32 r;
 

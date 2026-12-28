@@ -1,16 +1,16 @@
 #include "common.h"
 
 extern void func_00291678(s32 *);
-extern s32 D_1142090;
+extern s32 dbgWidgets;
 
 void func_00291E00(s32 arg0) {
     s32 *var_s0;
     s32 *var_s1;
     s32 temp_v0;
     s32 var_s2;
-    var_s0 = &D_1142090;
+    var_s0 = &dbgWidgets;
     var_s2 = 0x7F;
-    var_s1 = (s32 *) (((u8 *) (&D_1142090)) + 4);
+    var_s1 = (s32 *) (((u8 *) (&dbgWidgets)) + 4);
     do {
         temp_v0 = *var_s1;
         var_s2 -= 1;

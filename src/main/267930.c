@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_002E6D28, D_008459D0;
+extern s32 njCurrentTextureNum, D_008459D0;
 extern s32 func_002745D8(s32);
 extern void func_00266F18(s32, s32 *, s32, s32, s32, s32);
 
@@ -12,7 +12,7 @@ void func_00267930(s32 *a, s32 b, s32 flags) {
         bit = 1;
     }
     if (flags < 0) {
-        r = func_002745D8(D_002E6D28);
+        r = func_002745D8(njCurrentTextureNum);
     } else {
         r = 0;
     }

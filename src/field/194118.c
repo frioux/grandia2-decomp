@@ -7,9 +7,9 @@ void MsgHighlightClear(void) {
     }
 }
 
-extern u8 D_00236E09; /* kind of the open box */
+extern u8 gMsgBoxKind; /* kind of the open box */
 extern u8 D_00236E0A; /* box kind the request asked for */
-extern s16 D_00236EA4;
+extern s16 gMsgAutoCloseTimer;
 
 /* Opens the text window over the given cells; 1 if it is already open. */
 s32 MsgWindowOpen(u8 left, u8 top, u8 right, u8 bottom, u8 *text) {
@@ -19,10 +19,10 @@ s32 MsgWindowOpen(u8 left, u8 top, u8 right, u8 bottom, u8 *text) {
     result = 1;
     if (gWin.state == WIN_CLOSED) {
     gWin.state = 1;
-    if (D_00236E09 == 1 || D_00236E09 == 2) {
+    if (gMsgBoxKind == 1 || gMsgBoxKind == 2) {
         gWin.flags = WIN_LAYOUT;
-    } else if (D_00236E09 == 0x80) {
-        if (D_00236EA4 != 0) {
+    } else if (gMsgBoxKind == 0x80) {
+        if (gMsgAutoCloseTimer != 0) {
             gWin.flags = 0x1001;
         } else {
             gWin.flags = 0x3001;

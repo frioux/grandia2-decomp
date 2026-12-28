@@ -10,9 +10,9 @@ typedef struct {
     s32 unk18;
 } Box;
 
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E7C;
-extern u8 D_00236DF8;
+extern u8 gMsgWideFont;
 
 void TextFill(s32 texture, s32 value, s32 size);
 void FontCodeFromSjis(u16 *glyph, u16 *sjis);
@@ -29,7 +29,7 @@ void TextDrawSjis(u8 *text, s32 x, s32 y, s32 width) {
         u16 code;
         Box box;
 
-        TextFill(D_00236E78, 0, 0x20000);
+        TextFill(gTextWork, 0, 0x20000);
         TextFill(D_00236E7C, 0, 0x2000);
         while (*text != 0) {
             if ((u8)(*text + 0x7F) < 0x1F || (u8)(*text + 0x20) < 0x1D) {
@@ -41,8 +41,8 @@ void TextDrawSjis(u8 *text, s32 x, s32 y, s32 width) {
             }
             FontCodeFromSjis(&glyph, &code);
             FontDrawGlyph(glyph, width, column * 0xC, 0);
-            D_00236DF8 = FontIsHalfWidth(glyph);
-            if (D_00236DF8 == 0) {
+            gMsgWideFont = FontIsHalfWidth(glyph);
+            if (gMsgWideFont == 0) {
                 column += 2;
             } else {
                 column += 1;

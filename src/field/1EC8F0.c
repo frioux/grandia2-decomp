@@ -41,7 +41,7 @@ typedef struct OccMot {
     s16 loop;
 } OccMot;
 
-MotChr *func_001D51C8(s16);
+MotChr *ChrTenantGet(s16);
 MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
 void func_001E7630(MotModel *, f32);
@@ -97,7 +97,7 @@ void func_001EC8F0(OccEntry *o) {
         func_001E7800(m, 0x400, 0);
         break;
     case 1: {
-        MotChr *c = func_001D51C8(s->id);
+        MotChr *c = ChrTenantGet(s->id);
         c->flags &= ~0x40;
         break;
     }

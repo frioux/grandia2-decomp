@@ -116,7 +116,7 @@ typedef struct {
 
 extern Kind *D_00161B00;
 extern Skill *D_00161B0C;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern void func_0014A520(Unit *, Stats *, Data *);
 
@@ -135,7 +135,7 @@ void func_0014B630(Unit *unit, Source *source, s32 unused) {
     stats->unk118 = kind->unk38;
     stats->unk11C = kind->unk3A;
     stats->data = data;
-    if (D_00161800 != 0 && (u32)(gSpecialBattle - 0x65) >= 5) {
+    if (btlStartMode != 0 && (u32)(gSpecialBattle - 0x65) >= 5) {
         stats->unk3C = data->unk40;
         stats->unk40 = data->unk42;
         stats->unk44 = data->unk44;

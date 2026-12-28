@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u32 *D_00820BA8;
+extern u32 *gsPacketPtr;
 extern s32 D_00820B94;
 
 void func_00260628(u32 *src, s32 n) {
@@ -8,7 +8,7 @@ void func_00260628(u32 *src, s32 n) {
 
     D_00820B94 += n;
     for (i = 0; i < n; i++) {
-        *D_00820BA8++ = *src++;
+        *gsPacketPtr++ = *src++;
     }
 }
 
@@ -19,7 +19,7 @@ void func_00260678(u32 *src, s32 n) {
     D_00820B94 += n;
     for (i = 0; i < n; i++) {
         for (j = 0; j < 3; j++) {
-            *D_00820BA8++ = *src++;
+            *gsPacketPtr++ = *src++;
         }
     }
 }
@@ -31,7 +31,7 @@ void func_002606D8(u32 *src, s32 n) {
     D_00820B94 += n;
     for (i = 0; i < n; i++) {
         for (j = 0; j < 2; j++) {
-            *D_00820BA8++ = *src++;
+            *gsPacketPtr++ = *src++;
         }
     }
 }
@@ -51,11 +51,11 @@ void func_00260738(void) {
 
     func_00260428();
     start = D_00820B80;
-    p = (Qword *) D_00820BA8;
+    p = (Qword *) gsPacketPtr;
     start->w[0] = ((((u8 *) p - (u8 *) start) >> 4) - 1) | 0x10000000;
     D_00820B80 = p;
     p->q = 0;
     start = p + 1;
     p->w[0] = 0x10000000;
-    D_00820BA8 = (u32 *) start;
+    gsPacketPtr = (u32 *) start;
 }

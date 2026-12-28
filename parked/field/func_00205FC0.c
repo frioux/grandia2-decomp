@@ -1,5 +1,6 @@
 /* score 10 - operand order of one addu in the id copy loop */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 state;
@@ -35,7 +36,7 @@ void func_00205FC0(void *unused, s32 slot) {
             for (i = 0; i < 0x20; i++) {
                 s->name[i] = 0;
             }
-            (*((void (**)(u8 *, u8 *, s32)) 0x1019A0))(s->name, D_0023A38C + 0x14, 0x20);
+            (*((void (**)(u8 *, u8 *, s32)) memcpySlot))(s->name, D_0023A38C + 0x14, 0x20);
             s->unk8 = *((s32 *) (D_0023A38C + 0x10));
             new_var = 0xD34;
             s->unk2C = D_0023A38C[new_var];
@@ -54,5 +55,5 @@ void func_00205FC0(void *unused, s32 slot) {
             func_00205BD0(slot + 0x2000, 0);
             break;
     }
-    (*((void (**)(s32, s32, s32)) 0x10199C))(D_002395B8, 0, 0x2400);
+    (*((void (**)(s32, s32, s32)) memsetSlot))(D_002395B8, 0, 0x2400);
 }

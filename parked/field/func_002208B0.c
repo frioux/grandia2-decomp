@@ -1,6 +1,7 @@
 /* score 3971 - the two vertex strip loops use separate field pointers in the original */
 #pragma nosched
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -21,7 +22,7 @@ typedef struct  {
     s32 texture1;
 } S2208B0;
 extern S2208B0Vertex *D_0023A3D4;
-extern void func_002147A0(s32, f32 *, f32 *);
+extern void MtxSinCos(s32, f32 *, f32 *);
 extern s32 func_002220D8(void);
 
 void func_002208B0(S2208B0 *obj) {
@@ -49,7 +50,7 @@ void func_002208B0(S2208B0 *obj) {
     x = obj->x;
     y = obj->y;
     width = obj->width;
-    (*((void (**)(s32)) 0x100A64))(1);
+    (*((void (**)(s32)) njTextureClampSlot))(1);
     y -= 240.0f;
     x -= 320.0f;
     startX = x;
@@ -99,7 +100,7 @@ void func_002208B0(S2208B0 *obj) {
     for (i = 7; i >= 0; i--) {
         px = p->x * scale;
         py = p->y * scale;
-        func_002147A0((s32) angle, &sine, &cosine);
+        MtxSinCos((s32) angle, &sine, &cosine);
         out->x = ((px * cosine) - (py * sine)) + 320.0f;
         p->y = ((px * sine) + (py * cosine)) + 240.0f;
         do {
@@ -109,12 +110,12 @@ void func_002208B0(S2208B0 *obj) {
         p++;
     }
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x10066C))();
+        njFogDisable();
     }
-    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) 0x10061C))(verts, 4, obj->texture0, 0);
-    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) 0x10061C))(second, 4, obj->texture1, 0);
+    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(verts, 4, obj->texture0, 0);
+    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(second, 4, obj->texture1, 0);
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x100670))();
+        njFogEnable();
     }
-    (*((void (**)(s32)) 0x100A64))(0);
+    (*((void (**)(s32)) njTextureClampSlot))(0);
 }

@@ -2,22 +2,22 @@
 
 extern s32 D_00820B90;
 extern s32 D_00820B94;
-extern u32 *D_00820BA8;
+extern u32 *gsPacketPtr;
 
 void func_002605A0(void) {
-    D_00820B90 = (s32)D_00820BA8;
+    D_00820B90 = (s32)gsPacketPtr;
     D_00820B94 = 0;
-    D_00820BA8++;
+    gsPacketPtr++;
 }
 
-/* hand-written: append quadwords to the packet at D_00820BA8 */
+/* hand-written: append quadwords to the packet at gsPacketPtr */
 void func_002605C8(void *src, s32 count) {
     asm volatile(
         ".set noreorder\n"
         "lui $7, 0x82\n"
-        "lui $3, %%hi(D_00820BA8)\n"
+        "lui $3, %%hi(gsPacketPtr)\n"
         "lw $2, 0xB94($7)\n"
-        "addiu $3, $3, %%lo(D_00820BA8)\n"
+        "addiu $3, $3, %%lo(gsPacketPtr)\n"
         "addu $2, $2, $5\n"
         "sw $2, 0xB94($7)\n"
         "lw $2, 0x0($3)\n"

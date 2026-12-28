@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E7C;
 extern s32 D_002467EC;
 
 void TextMapSet(s32 arg0, s32 arg1, s32 arg2, unsigned short arg3) {
     s32 var_t1;
     s16 *temp_new;
-    var_t1 = D_00236E78;
+    var_t1 = gTextWork;
     if (D_002467EC == 1) {
         var_t1 = D_00236E7C;
     }

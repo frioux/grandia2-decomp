@@ -1,10 +1,11 @@
 /* PARKED: score 1282 (880 bytes, the disc's size). The disc keeps the line
  * count and the memcpy addresses on the stack and reloads the upper half of
- * D_00236DF8 and the 0x17 in the loop; here gcc hoists both, so the saved
+ * gMsgWideFont and the 0x17 in the loop; here gcc hoists both, so the saved
  * registers differ. A version with `c` unset on the first pass scores lower
  * (1260) but is wrong. Written with `goto` for the loop it matches the loop
  * body but not the code around it. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -144,16 +145,16 @@ extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
-s32 ScriptFlagTest(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 void SndFree(s32 handle);
-extern u8 D_00236DF8;
-extern u8 *D_00236E20;
-extern u16 D_00236EA4;
-extern u8 *D_0023A358;
+extern u8 gMsgWideFont;
+extern u8 *gMsgBuiltBuffer;
+extern u16 gMsgAutoCloseTimer;
+extern u8 *gSaveData;
 
 void MsgReset(void);
 void MsgBufferAlloc(s32 size);
@@ -201,10 +202,10 @@ void func_00196190(u8 *text, s32 length) {
                     p++;
                     code += (*p) << 8;
                 }
-                D_00236DF8 = FontIsHalfWidth(code);
+                gMsgWideFont = FontIsHalfWidth(code);
                 p++;
                 FontGlyphMargins(&code, &left, &right);
-                if (D_00236DF8 == 0) {
+                if (gMsgWideFont == 0) {
                     s32 left;
                     step = (left + right) + 3;
                     if (step >= 0x1A) {
@@ -252,17 +253,17 @@ void func_00196190(u8 *text, s32 length) {
     while (0);
     size = top | ((((width < width2) ? (width2) : (width)) - 1) & 0x1FFF);
     MsgBufferAlloc(size);
-    (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E20, 0, 0x400);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20, &head, 2);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 2, &size, 2);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 4, text, length);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 4), &next, 2);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 6), &box, 1);
+    (*((void *(**)(void *, s32, s32)) memsetSlot))(gMsgBuiltBuffer, 0, 0x400);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(gMsgBuiltBuffer, &head, 2);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(gMsgBuiltBuffer + 2, &size, 2);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(gMsgBuiltBuffer + 4, text, length);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(gMsgBuiltBuffer + (length + 4), &next, 2);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(gMsgBuiltBuffer + (length + 6), &box, 1);
     if ((D_00236CC0.id == 0xFFFF) || ((D_00236CC0.id & 0xF000) == 0xE000)) {
         MsgReset();
-        D_00236CC0.script = D_00236E20;
+        D_00236CC0.script = gMsgBuiltBuffer;
         D_00236CC0.id = 0xEF00;
-        D_0023A358[0x22] |= 0x80;
-        D_00236EA4 = 0x3C;
+        gSaveData[0x22] |= 0x80;
+        gMsgAutoCloseTimer = 0x3C;
     }
 }

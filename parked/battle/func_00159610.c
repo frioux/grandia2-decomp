@@ -1,5 +1,6 @@
 /* Parked: score 979, same size. Picks an action's target; registers of the two loops over the units differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 index;
@@ -18,7 +19,7 @@ typedef struct {
     s32 chosen;
 } Pick;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern f32 D_00166128[];
 extern void func_00159F08(Pick *, s32, s32);
 extern void func_0015A028(Pick *, s32, s32);
@@ -27,7 +28,7 @@ extern void func_0015A338(Pick *, s32, s32, s32);
 extern void func_0015A538(Pick *, s32, s32, s32, s32);
 extern void func_0015A698(Pick *, s32, s32, s32);
 
-#define Random() ((*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f))
+#define Random() (syRand() * (1.0f / 32768.0f))
 
 s32 func_00159610(Actor *self, s32 mode, s32 range) {
     Pick pick;
@@ -45,14 +46,14 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
     if (self->index >= 4 && mode != 1) {
         total = 0.0f;
         for (i = 0; i < 4; i++) {
-            if (D_00161B18[i].state >= 0x40) {
+            if (btlUnits[i].state >= 0x40) {
                 total += D_00166128[i];
             }
         }
         if (total > 0.0f && Random() <= total) {
             total *= Random();
             for (i = 0; i < 4; i++) {
-                if (D_00161B18[i].state >= 0x40) {
+                if (btlUnits[i].state >= 0x40) {
                     total -= D_00166128[i];
                     if (total <= 0.0f) {
                         break;
@@ -82,7 +83,7 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
     }
     r = Random();
     count = 0;
-    for (j = from, actor = &D_00161B18[from]; j < to; j++, actor++) {
+    for (j = from, actor = &btlUnits[from]; j < to; j++, actor++) {
         if (actor->state >= 0x40) {
             count++;
         }
@@ -91,7 +92,7 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
         return self->index;
     }
     step = 1.0f / count;
-    for (i = from, actor = &D_00161B18[from]; i < to - 1; i++, actor++) {
+    for (i = from, actor = &btlUnits[from]; i < to - 1; i++, actor++) {
         if (actor->state >= 0x40) {
             r -= step;
             if (r <= 0.0f) {
@@ -115,7 +116,7 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
         case 6:
             if (Random() < 0.6f) {
                 i = self->target;
-                if (i >= from && i < to && D_00161B18[i].state >= 0x40) {
+                if (i >= from && i < to && btlUnits[i].state >= 0x40) {
                     return i;
                 }
             }
@@ -218,20 +219,20 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
             func_0015A538(&pick, from, to, 2, 0);
             break;
         case 37:
-            if (D_00161B18[0].state >= 0x40) {
+            if (btlUnits[0].state >= 0x40) {
                 return 0;
             }
             return pick.chosen;
         case 38:
-            i = D_00161B18[pick.chosen].next;
-            if (i > 0 && D_00161B18[i].state >= 0x40) {
+            i = btlUnits[pick.chosen].next;
+            if (i > 0 && btlUnits[i].state >= 0x40) {
                 return i;
             }
             return pick.chosen;
         case 39:
             if (Random() < 0.6f) {
-                i = D_00161B18[pick.chosen].next;
-                if (i > 0 && D_00161B18[i].state >= 0x40) {
+                i = btlUnits[pick.chosen].next;
+                if (i > 0 && btlUnits[i].state >= 0x40) {
                     return i;
                 }
             }

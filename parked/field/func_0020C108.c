@@ -1,5 +1,6 @@
 /* score 1420 - field model loading, order of the early setup stores and table addressing */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -62,9 +63,9 @@ extern s32 func_00207D00(s32, s32);
 extern s32 func_00207BD8(s32, s32, void *);
 extern s32 func_00234088(void *, s32);
 extern void *FieldHeapAlloc(s32);
-extern s32 func_00233048(void *, s32, S20C108File *);
+extern s32 FileChunkParse(void *, s32, S20C108File *);
 extern s32 func_00234278(void *, s32);
-extern S20C108Model *func_00209EE0(void *, s32);
+extern S20C108Model *VuMtxMul(void *, s32);
 extern void *func_00209E78(s32);
 extern S20C108Model *func_00209950(S20C108Model *);
 extern s32 func_001CBBA0(S20C108Object *, S20C108Model *);
@@ -99,25 +100,25 @@ void func_0020C108(void) {
         func_002094E0(heap, ((u8 *) heap) + 0x2000);
         if (i == 1) {
             reader = func_00207D00(D_0023A8B0[1].unk0, D_0023A34C);
-            (*((s32 (**)(s32, s32 *)) 0x100350))(reader, &sectors);
-            (*((s32 (**)(s32, s32 *)) 0x100354))(reader, &size);
+            func_00254F60(reader, &sectors);
+            (*((s32 (**)(s32, s32 *)) func_00254F70Slot))(reader, &size);
             extra = func_00208AE0(sectors << 11);
             D_00248730[1] = (s32) extra;
             D_00248738[1] = size;
             while (func_00207BD8(reader, sectors, extra) != 0) {
             }
-            (*((s32 (**)(s32)) 0x100308))(reader);
+            (*((s32 (**)(s32)) gdFsCloseSlot))(reader);
             func_00234088(extra, size);
         }
         reader = func_00207D00(D_0023A8B0[i].unk4, D_0023A34C);
-        (*((s32 (**)(s32, s32 *)) 0x100350))(reader, &sectors);
-        (*((s32 (**)(s32, s32 *)) 0x100354))(reader, &size);
+        func_00254F60(reader, &sectors);
+        (*((s32 (**)(s32, s32 *)) func_00254F70Slot))(reader, &size);
         data = FieldHeapAlloc(sectors << 11);
         while (func_00207BD8(reader, sectors, data) != 0) {
         }
-        (*((s32 (**)(s32)) 0x100308))(reader);
+        (*((s32 (**)(s32)) gdFsCloseSlot))(reader);
         slot = 0;
-        func_00233048(data, size, D_00248130);
+        FileChunkParse(data, size, D_00248130);
         texture = 0;
         lights = 0;
         for (n = 0; n < D_00248130->count; n++) {
@@ -129,7 +130,7 @@ void func_0020C108(void) {
                 }
             } else
                 if (chunk->magic == 0x4D434A4E) {
-                model = func_00209EE0(chunk->data, texture);
+                model = VuMtxMul(chunk->data, texture);
                 if (i == 0) {
                     model->flags8 = 0;
                 }

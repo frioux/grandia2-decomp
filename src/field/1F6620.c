@@ -1,4 +1,6 @@
 #include "common.h"
+#include "slots.h"
+#include "field_pad.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -31,12 +33,6 @@ typedef struct Item {
     s16 third;
 } Item;
 
-typedef struct Pad {
-    u8 pad0[0x10];
-    s32 pressed;
-} Pad;
-
-extern Pad *gFieldPad;
 extern s32 D_00239368;
 extern s32 D_002471AC;
 extern Item *D_002471B0;
@@ -46,7 +42,7 @@ s32 func_002074E8(void);
 Chr *func_001CEE38(s32);
 Item *func_001F3BD0(s16);
 void func_001F4318(Vec4 *, f32 *, u8 *);
-f32 func_00214760(Vec4 *, Vec4 *);
+f32 VuVecDot(Vec4 *, Vec4 *);
 void SaveCountAdd(s32);
 void MsgItemChoice(s16, s16, s16);
 void SaveWordAdd(s32);
@@ -112,7 +108,7 @@ void func_001F6620(void) {
             continue;
         }
         d.y = 0.0f;
-        dist = (*(f32 (**)(f32))0x101994)(func_00214760(&d, &d));
+        dist = sqrtf(VuVecDot(&d, &d));
         if (dist < radius + reach) {
             if (best < 0.0f) {
                 best = dist;

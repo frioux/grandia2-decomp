@@ -17,13 +17,13 @@ extern s32 D_249300;
 extern s32 D_249328;
 extern void func_00213330();
 extern void func_00213B58();
-extern s32 (*D_00100A98[])(s32 *);
-extern s32 (*D_00100924[])(s32 *, s32);
-extern s32 (*D_00100428[])(s32 *, s32 *, s32 *);
-extern f32 (*D_00100598[])(s32);
-extern f32 (*D_00100A44[])(s32);
+extern s32 (*njUnitMatrixSlot[])(s32 *);
+extern s32 (*njRotateYSlot[])(s32 *, s32);
+extern s32 (*njCalcVectorSlot[])(s32 *, s32 *, s32 *);
+extern f32 (*njCosSlot[])(s32);
+extern f32 (*njSinSlot[])(s32);
 extern f32 (*D_00101994[])(f32);
-extern f32 (*D_00101904[])(f32);
+extern f32 (*acosfSlot[])(f32);
 extern s32 (*D_00101900[])(s32);
 extern s32 (*D_0010095C[])(s32 *, s32, s64, s64);
 extern s32 (*D_00100A04[])(s32 *, s64, s64, s32);
@@ -68,9 +68,9 @@ void func_00213360(u8 *arg0) {
     *((s32 *) (((u8 *) (&D_2492F0)) + 4)) = 0;
     *((s32 *) (((u8 *) (&D_2492F0)) + (-0x6D10))) = 0;
     *((f32 *) (((u8 *) (&D_2492F0)) + 8)) = 1.0f;
-    D_00100A98[0](&D_2492B0);
-    D_00100924[0](&D_2492B0, *((s32 *) (((u8 *) arg0) + 0x58)));
-    D_00100428[0](&D_2492B0, &D_2492F0, &D_249300);
+    njUnitMatrixSlot[0](&D_2492B0);
+    njRotateYSlot[0](&D_2492B0, *((s32 *) (((u8 *) arg0) + 0x58)));
+    njCalcVectorSlot[0](&D_2492B0, &D_2492F0, &D_249300);
     temp_s1 = *((u16 *) (((u8 *) arg0) + 0));
     temp_f21 = *((f32 *) (((u8 *) arg0) + 0x50));
     var_f28 = *((f32 *) (((u8 *) arg0) + 0x44));
@@ -98,9 +98,9 @@ void func_00213360(u8 *arg0) {
     }
     var_v0_2 = temp_s1 & 4;
     if (var_v0 == 0) {
-        *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((((*((f32 *) (((u8 *) (&D_249300)) + (-0x6D00)))) * D_00100598[0](temp_s2 & 0xFFFF)) * temp_f21) + var_f28);
-        *((f32 *) (((u8 *) temp_s4) + 4)) = (f32) ((D_00100A44[0](temp_s2) * temp_f21) + var_f27);
-        *((f32 *) (((u8 *) temp_s4) + 8)) = (f32) ((((*((f32 *) (((u8 *) (&D_249300)) + 8))) * D_00100598[0](temp_s2)) * temp_f21) + var_f29);
+        *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((((*((f32 *) (((u8 *) (&D_249300)) + (-0x6D00)))) * njCosSlot[0](temp_s2 & 0xFFFF)) * temp_f21) + var_f28);
+        *((f32 *) (((u8 *) temp_s4) + 4)) = (f32) ((njSinSlot[0](temp_s2) * temp_f21) + var_f27);
+        *((f32 *) (((u8 *) temp_s4) + 8)) = (f32) ((((*((f32 *) (((u8 *) (&D_249300)) + 8))) * njCosSlot[0](temp_s2)) * temp_f21) + var_f29);
         var_v0_2 = (*((u16 *) (((u8 *) arg0) + 0))) & 4;
     }
     if (var_v0_2 == 0) {
@@ -129,9 +129,9 @@ void func_00213360(u8 *arg0) {
                 var_f2 = -1.0f;
             }
             if (temp_f21_2 > 0.0f) {
-                var_s0_2 = -((s32) ((((double) D_00101904[0](-var_f2)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245060)));
+                var_s0_2 = -((s32) ((((double) acosfSlot[0](-var_f2)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245060)));
             } else {
-                var_s0_2 = (s32) ((((double) D_00101904[0](-var_f2)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245068));
+                var_s0_2 = (s32) ((((double) acosfSlot[0](-var_f2)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245068));
             }
             if (D_00101900[0]((*((s32 *) (((u8 *) arg0) + 0x58))) - var_s0_2) >= 6) {
                 *((s32 *) (((u8 *) arg0) + 0x58)) = var_s0_2;
@@ -144,9 +144,9 @@ void func_00213360(u8 *arg0) {
                 var_f12 = -1.0f;
             }
             if (temp_f26 >= 0.0f) {
-                var_s2 = -((s32) ((((double) D_00101904[0](var_f12)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245070)));
+                var_s2 = -((s32) ((((double) acosfSlot[0](var_f12)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245070)));
             } else {
-                var_s2 = (s32) ((((double) D_00101904[0](var_f12)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245078));
+                var_s2 = (s32) ((((double) acosfSlot[0](var_f12)) * ((s32) (0x81E0 << 0x2F))) / ((s32) D_00245078));
             }
             if (D_00101900[0]((*((s32 *) (((u8 *) arg0) + 0x54))) - var_s2) >= 5) {
                 *((s32 *) (((u8 *) arg0) + 0x54)) = var_s2;

@@ -1,18 +1,19 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 
 
 void SndUpdateSlots(void) {
     s32 i;
     SndStatus status;
 
-    for (i = 0; i < D_00237238.slotCount; i++) {
-        SndSlot *slot = &D_00237238.slots[i];
+    for (i = 0; i < gSndManager.slotCount; i++) {
+        SndSlot *slot = &gSndManager.slots[i];
 
-        if ((*(s32 (**)(s32, SndStatus *))0x10222C)(i, &status) == 0 && status.state == 0 && !(slot->flags & 1)) {
+        if ((*(s32 (**)(s32, SndStatus *))sdGetStatusSlot)(i, &status) == 0 && status.state == 0 && !(slot->flags & 1)) {
             slot->used = 0;
             slot->sound = 0;
         }

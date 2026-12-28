@@ -31,10 +31,10 @@ typedef struct NJS_OBJECT {
 typedef f32 NJS_MATRIX[16];
 
 /* the top of the matrix stack; a null matrix argument means this one */
-extern f32 *D_002E6BA0;
+extern f32 *njCurrentMatrix;
 
-extern f32 func_0025D528(s32 angle); /* sine */
-extern f32 func_00257DD0(s32 angle); /* cosine */
+extern f32 njSin(s32 angle); /* sine */
+extern f32 njCos(s32 angle); /* cosine */
 
 /* turn rows i and j (row numbers times 4) by the angle with sine s, cosine c */
 static __inline__ void njTurnRows(f32 *m, s32 i, s32 j, f32 s, f32 c) {

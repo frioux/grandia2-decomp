@@ -4,7 +4,7 @@ s32 func_00269C68(u32 a) {
     s32 i;
 
     for (i = 0; i < 0x578; i++) {
-        if ((D_00B322A8[i].kind & 2) && (u32)D_00B322A8[i].data + D_00B322A8[i].size == a) {
+        if ((sysHeapNodes[i].kind & 2) && (u32)sysHeapNodes[i].data + sysHeapNodes[i].size == a) {
             return i;
         }
     }
@@ -22,7 +22,7 @@ s32 func_00269CB8(s32 size, s32 *total, HeapNode **best, HeapNode **empty) {
     if (size < 0x200) {
         size = 0x200;
     }
-    for (i = 0, node = D_00B322A8; i < 0x578; i++, node++) {
+    for (i = 0, node = sysHeapNodes; i < 0x578; i++, node++) {
         if (node->kind & 2) {
             if (!(node->kind & 1)) {
                 sum += node->size;

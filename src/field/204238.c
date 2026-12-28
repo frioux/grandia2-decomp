@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 *D_002395B0;
+extern s32 *mapEntrances;
 
 void func_00204238(void) {
-    *D_002395B0 = 0;
+    *mapEntrances = 0;
 }

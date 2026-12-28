@@ -9,7 +9,7 @@ void njPrintPeripheralInfo(void) {
     scePrintf(D_003FCA20);
 }
 
-void func_0025AF58(void) {
+void njPrintSize(void) {
 }
 
 void njProject(void) {
@@ -26,7 +26,7 @@ typedef struct {
 typedef struct {
     f32 x, y, z;
 } Vec;
-extern M *D_002E6BA0;
+extern M *njCurrentMatrix;
 
 typedef struct {
     f32 x, y;
@@ -39,12 +39,12 @@ typedef struct {
 extern S D_002E6B08;
 extern f32 D_002E6BC0, D_002E6BC4;
 
-void func_0025AF80(M *m, Vec *in, Pt *out) {
+void njProjectScreen(M *m, Vec *in, Pt *out) {
     Vec t;
     f32 w;
 
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     t.x = m->m[0][0] * in->x + m->m[1][0] * in->y + m->m[2][0] * in->z + m->m[3][0];
     t.y = m->m[0][1] * in->x + m->m[1][1] * in->y + m->m[2][1] * in->z + m->m[3][1];

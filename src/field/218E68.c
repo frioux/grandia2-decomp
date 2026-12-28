@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -25,7 +26,7 @@ extern f32 D_0023AF38;
 extern f32 D_0023AF40;
 extern f32 D_0023AF44;
 extern f32 D_0023AF48;
-extern void func_002148A8(S218E68Vec *, S218E68Vec *);
+extern void MtxTransformFull(S218E68Vec *, S218E68Vec *);
 
 void func_00218E68(void) {
     S218E68Vec v;
@@ -40,35 +41,35 @@ void func_00218E68(void) {
     v.y = src->position[1];
     v.z = src->position[2];
     v.w = 0.0f;
-    func_002148A8(&v, &v);
+    MtxTransformFull(&v, &v);
     y = v.y;
     z = v.z;
-    (*(void (**)(f32, f32, f32))0x1004D8)(v.x, y, z);
-    (*(void (**)(f32, f32))0x1004E0)(D_0023AF34, D_0023AF38);
-    (*(void (**)(f32, f32, f32))0x1004DC)(D_0023AF40, D_0023AF44, D_0023AF48);
+    njCnkSetEasyLight(v.x, y, z);
+    njCnkSetEasyLightIntensity(D_0023AF34, D_0023AF38);
+    njCnkSetEasyLightColor(D_0023AF40, D_0023AF44, D_0023AF48);
     x = D_0023AF40 * D_0023AF38;
     y = D_0023AF44 * D_0023AF38;
     z = D_0023AF48 * D_0023AF38;
-    (*(void (**)(f32, f32, f32))0x1004E4)(x, y, z);
-    (*(void (**)(f32, f32, f32))0x100518)(x, y, z);
-    (*(void (**)(f32, f32, f32))0x10334C)(x, y, z);
+    njCnkSetEasyMultiAmbient(x, y, z);
+    func_00257948(x, y, z);
+    njCnkSetGaMultiAmbient(x, y, z);
     camera = (f32 *)(D_00249458 + 0x40);
-    (*(void (**)(f32, f32, f32))0x100500)(camera[1], camera[2], camera[3]);
-    (*(void (**)(s32, f32, f32, f32))0x1004EC)(1, src->scale[0] * D_0023AF34, src->scale[1] * D_0023AF34,
+    func_002578B0(camera[1], camera[2], camera[3]);
+    njCnkSetEasyMultiLightColor(1, src->scale[0] * D_0023AF34, src->scale[1] * D_0023AF34,
                                                src->scale[2] * D_0023AF34);
-    (*(void (**)(f32, f32, f32))0x103390)(src->position[0], src->position[1], src->position[2]);
-    (*(void (**)(s32, f32, f32, f32))0x10336C)(1, src->scale[0] * D_0023AF34, src->scale[1] * D_0023AF34,
+    (*(void (**)(f32, f32, f32))func_0025E0A0Slot)(src->position[0], src->position[1], src->position[2]);
+    func_0025DDC0(1, src->scale[0] * D_0023AF34, src->scale[1] * D_0023AF34,
                                                src->scale[2] * D_0023AF34);
     src = (S218E68Source *)(D_0024945C + 0x98);
     if (src->flags & 1) {
-        (*(void (**)(s32))0x103350)(1);
+        func_0025DD20(1);
     } else {
-        (*(void (**)(s32))0x103350)(0);
+        func_0025DD20(0);
     }
-    (*(void (**)(f32, f32, f32))0x103354)(src->scale[0], src->scale[1], src->scale[2]);
-    (*(void (**)(void))0x1004F0)();
-    (*(void (**)(void))0x100524)();
-    (*(void (**)(f32, f32, f32))0x103384)(D_00249470[0], D_00249470[1], D_00249470[2]);
-    (*(void (**)(f32, f32, f32))0x103388)(D_00249460[0], D_00249460[1], D_00249460[2]);
-    (*(void (**)(void))0x103370)();
+    func_0025DD30(src->scale[0], src->scale[1], src->scale[2]);
+    njCnkSetEasyMultiLightMatrices();
+    func_002579A8();
+    func_0025E018(D_00249470[0], D_00249470[1], D_00249470[2]);
+    func_0025E030(D_00249460[0], D_00249460[1], D_00249460[2]);
+    func_0025DE00();
 }

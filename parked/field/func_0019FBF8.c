@@ -12,8 +12,8 @@ typedef struct {
     s32 stride;
     u8 *text;
 } TextRender;
-extern u8 D_00236DF8;
-extern s32 D_00236E78;
+extern u8 gMsgWideFont;
+extern s32 gTextWork;
 extern s32 D_00236E80;
 extern u16 D_00237292;
 
@@ -30,7 +30,7 @@ void func_0019FBF8(TextRender *render, s32 length) {
     if (D_00237292 & 2) {
         TextFill(D_00236E80, 0, render->stride * 0x30);
     } else {
-        TextFill(D_00236E78, 0, render->stride * 0x30);
+        TextFill(gTextWork, 0, render->stride * 0x30);
     }
     if (p == 0) {
         TextUploadRect(render);
@@ -63,8 +63,8 @@ void func_0019FBF8(TextRender *render, s32 length) {
             } else {
                 FontDrawGlyph(code, render->stride, (count + newlines) * 0xC, 0);
             }
-            D_00236DF8 = FontIsHalfWidth(code);
-            if (D_00236DF8 == 0) {
+            gMsgWideFont = FontIsHalfWidth(code);
+            if (gMsgWideFont == 0) {
                 count += 2;
             } else {
                 count++;

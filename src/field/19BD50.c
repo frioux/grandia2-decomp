@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern f32 func_00214760();
-extern f32 func_00214870(f32);
+extern f32 VuVecDot();
+extern f32 InvSqrt(f32);
 
 void VecRotateQuarterDirI(f32 *v) {
     f32 x = -v[2];
@@ -11,7 +11,7 @@ void VecRotateQuarterDirI(f32 *v) {
 }
 
 void VecNormalizeDirI(f32 *v) {
-    f32 scale = func_00214870(func_00214760(v, v));
+    f32 scale = InvSqrt(VuVecDot(v, v));
 
     v[0] *= scale;
     v[1] *= scale;

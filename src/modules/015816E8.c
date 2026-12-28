@@ -1,12 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100594[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100980[];
-extern u8 D_001080E8[];
 extern s32 func_01581CA8(s32, s32, s32);
 extern s32 func_01581E30(s32, s32, s32);
 extern s32 func_01582030(s32, s32, s32);
@@ -25,8 +21,8 @@ void func_015816E8(s32 a0) {
     f32 v1C;
     v4 = M(s32, a0, 0x14);
     v8 = (v4 + 4);
-    (*(s32 (**)(void))D_0010066C)();
-    (*(s32 (**)(s32))D_00100594)(0);
+    njFogDisable();
+    njControl3D(0);
     if (0.0f < M(f32, v4, 0x360)) {
         func_01581CA8(a0, v4, v8);
     }
@@ -49,8 +45,8 @@ void func_015816E8(s32 a0) {
         func_01582798(v4, v8, M(f32, v4, 0x400));
     }
     v10 = v14 = v18 = v1C = 1.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
-    (*(s32 (**)(s32))D_00100594)(0x100);
-    (*(s32 (**)(s32))D_001080E8)(0);
-    (*(s32 (**)(void))D_00100670)();
+    njSetConstantMaterial(((u8 *)&v10));
+    njControl3D(0x100);
+    DrawViewSet(0);
+    njFogEnable();
 }

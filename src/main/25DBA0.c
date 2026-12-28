@@ -6,7 +6,7 @@ extern void func_0025FBB0();
 extern void func_0026A638();
 extern s32 D_002E6AF4;
 
-void func_0025DBA0(void) {
+void njWaitVSync(void) {
     func_0025E810();
     func_00254EA0();
     func_0026A638();

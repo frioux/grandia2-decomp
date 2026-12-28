@@ -56,9 +56,9 @@ typedef struct {
     f32 v[4];
 } Ambient;
 
-extern s32 D_002E6520;
-extern s32 D_002E6524;
-extern SaveWork D_002E6678;
+extern s32 mcScreenState;
+extern s32 mcScreenStep;
+extern SaveWork mcWork;
 extern Colors D_002E65A0;
 extern Lights D_002E65E0;
 extern Lights D_002E6610;
@@ -78,20 +78,20 @@ s32 func_00253540(s32 port, const char *name, void *data, s32 sectors, Stamp *st
     s32 slot;
 
     func_00252888();
-    if (D_002E6520 != 0) {
+    if (mcScreenState != 0) {
         return -1;
     }
-    D_002E6520 = 1;
-    D_002E6524 = 0;
-    D_002E6678.port = func_002528F0(port);
-    D_002E6678.data = data;
-    D_002E6678.size = sectors << 9;
-    D_002E6678.stamp = *stamp;
-    D_002E6678.unk54 = unk;
-    D_002E6678.result = 0;
-    strcpy(D_002E6678.name, name);
-    D_002E6678.path[0] = '/';
-    strcpy(D_002E6678.path + 1, name);
+    mcScreenState = 1;
+    mcScreenStep = 0;
+    mcWork.port = func_002528F0(port);
+    mcWork.data = data;
+    mcWork.size = sectors << 9;
+    mcWork.stamp = *stamp;
+    mcWork.unk54 = unk;
+    mcWork.result = 0;
+    strcpy(mcWork.name, name);
+    mcWork.path[0] = '/';
+    strcpy(mcWork.path + 1, name);
     D_0040A294 = 0;
     {
         char first[4] = STR_003FABA0;

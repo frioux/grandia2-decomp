@@ -3,11 +3,11 @@
 #include "field_shop.h"
 
 extern s32 *D_00246C0C;
-extern MovingWindow *D_0023848C;
+extern MovingWindow *gMovingWindows;
 extern s32 D_00238268;
 extern s32 D_002378C0;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00238370[];
 extern NJS_TEXANIM D_00241DF0;
 extern f32 fabsf(f32 x);
@@ -29,8 +29,8 @@ void func_001C5308(s32 unused, s16 focus) {
 
     category = D_00246BC8.sellCategory;
     selected = D_00246BC8.sellSelected;
-    panel = D_0023848C;
-    sprite.tlist = &D_002397D8;
+    panel = gMovingWindows;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00238370;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -52,7 +52,7 @@ void func_001C5308(s32 unused, s16 focus) {
     if (focus != 0) {
         func_001BBEA8(0x150, 0x18, panel[1].window.x, panel[1].window.y + (selected - D_00238268) * 24);
         sprite.p.x = panel[1].window.x + 365.0f;
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = &D_00241DF0;
         if (D_00238268 > 0) {
             sprite.p.y = panel[1].window.y - 32.0f - fabsf(D_002378C0 % 24 - 12.0f);

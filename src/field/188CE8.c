@@ -81,9 +81,9 @@ void DebugPeripheralPage(void) {
             break;
         }
     }
-    DebugPuts(0x50003, STR_0023E988);
-    DebugPuts((D_0024663C + 4) | 0x10000, STR_0023E998);
-    DebugPrintf(0x50004, STR_0023E9A0, D_00236B80[D_002397F8]);
-    DebugPrintf(0x50005, STR_0023E9C0, func_00213010());
-    DebugPrintf(0x50006, STR_0023E9E0, func_00212FA8());
+    njPrintC(0x50003, STR_0023E988);
+    njPrintC((D_0024663C + 4) | 0x10000, STR_0023E998);
+    njPrint(0x50004, STR_0023E9A0, D_00236B80[D_002397F8]);
+    njPrint(0x50005, STR_0023E9C0, func_00213010());
+    njPrint(0x50006, STR_0023E9E0, func_00212FA8());
 }

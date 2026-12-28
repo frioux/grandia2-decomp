@@ -15,7 +15,7 @@ extern s32 D_002E4FD0;
 extern u8 D_002E4F40[];
 extern void func_00251AA0(s32, u32, s32);
 extern void func_00251AD0(s32, s32, s16, s16, s16);
-extern void func_0025D238(u8 *);
+extern void njSetTexture(u8 *);
 extern void njReLoadRectangleTexturePartNum(s32, s32, s32, R *);
 
 void func_00251C40(u8 *s, s32 x, s32 y) {
@@ -38,6 +38,6 @@ void func_00251C40(u8 *s, s32 x, s32 y) {
     r.v[6] = 0x400;
     r.v[2] = 0;
     r.v[4] = 0;
-    func_0025D238(D_002E4F40);
+    njSetTexture(D_002E4F40);
     njReLoadRectangleTexturePartNum(0, D_002E4FD0, 0x40000000, &r);
 }

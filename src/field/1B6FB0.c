@@ -1,60 +1,60 @@
 #include "common.h"
 
-extern s32 D_00246828;
-extern s32 D_0024682C;
-extern s32 D_00246830;
+extern s32 fldUIntDigitCount;
+extern s32 fldIntDigitCount;
+extern s32 fldIntDigitCountN;
 
-s32 func_001B6FB0(u32 value, u8 *out, u32 divisor) {
+s32 FldUIntToDigits(u32 value, u8 *out, u32 divisor) {
     s32 started = 0;
     u32 digit;
 
     divisor *= 10;
-    D_00246828 = 0;
+    fldUIntDigitCount = 0;
     while (divisor != 0) {
         digit = value / divisor;
         if (digit != 0 || started) {
             started = 1;
-            out[D_00246828++] = digit;
+            out[fldUIntDigitCount++] = digit;
         }
         value -= digit * divisor;
         divisor /= 10;
     }
-    if (D_00246828 == 0) {
+    if (fldUIntDigitCount == 0) {
         out[0] = 0;
-        D_00246828 = 1;
+        fldUIntDigitCount = 1;
     }
-    out[D_00246828] = 0;
-    return D_00246828;
+    out[fldUIntDigitCount] = 0;
+    return fldUIntDigitCount;
 }
 
-s32 func_001B7058(s32 value, u8 *out) {
+s32 FldIntToDigits(s32 value, u8 *out) {
     s32 started = 0;
     s32 divisor = 10000000;
     s32 digit;
 
-    D_0024682C = 0;
+    fldIntDigitCount = 0;
     while (divisor != 0) {
         digit = value / divisor;
         if (digit != 0 || started) {
             started = 1;
-            out[D_0024682C++] = digit < 0 ? -digit : digit;
+            out[fldIntDigitCount++] = digit < 0 ? -digit : digit;
         }
         value -= digit * divisor;
         divisor /= 10;
     }
-    if (D_0024682C == 0) {
+    if (fldIntDigitCount == 0) {
         out[0] = 0;
-        D_0024682C = 1;
+        fldIntDigitCount = 1;
     }
-    out[D_0024682C] = 0;
-    return D_0024682C;
+    out[fldIntDigitCount] = 0;
+    return fldIntDigitCount;
 }
 
-s32 func_001B7110(s32 value, u8 *out, s32 length) {
+s32 FldIntToDigitsN(s32 value, u8 *out, s32 length) {
     s32 quotient;
     s32 i;
 
-    D_00246830 = 0;
+    fldIntDigitCountN = 0;
     while (length != 0) {
         length--;
         quotient = value;
@@ -62,13 +62,13 @@ s32 func_001B7110(s32 value, u8 *out, s32 length) {
             quotient /= 10;
         }
         if (quotient != 0) {
-            out[D_00246830++] = abs(quotient % 10);
+            out[fldIntDigitCountN++] = abs(quotient % 10);
         }
     }
-    if (D_00246830 == 0) {
+    if (fldIntDigitCountN == 0) {
         out[0] = 0;
-        D_00246830 = 1;
+        fldIntDigitCountN = 1;
     }
-    out[D_00246830] = 0;
-    return D_00246830;
+    out[fldIntDigitCountN] = 0;
+    return fldIntDigitCountN;
 }

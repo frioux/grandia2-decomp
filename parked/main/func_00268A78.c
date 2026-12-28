@@ -4,8 +4,8 @@
 typedef struct  {
     f32 m[4][4];
 } M;
-extern M *D_002E6BA0;
-extern void func_0025D860(M *);
+extern M *njCurrentMatrix;
+extern void njUnitMatrix(M *);
 
 typedef struct  {
     f32 w;
@@ -27,9 +27,9 @@ void func_00268A78(M *m, Quat *q) {
     float new_var2;
     f32 sq;
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
-    func_0025D860(m);
+    njUnitMatrix(m);
     w = q->w;
     x = q->x;
     y = q->y;

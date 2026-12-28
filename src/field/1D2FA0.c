@@ -1,15 +1,14 @@
 #include "common.h"
 #include "field_obj.h"
+#include "slots.h"
 
 typedef struct {
     f32 x, y, z, w;
 } Vec4;
 
-void func_00214738(s32 matrix);
-void func_002148A8(Vec4 *out, Vec4 *in);
+void MtxPushMatrix(s32 matrix);
+void MtxTransformFull(Vec4 *out, Vec4 *in);
 
-#define matrixUnit (*(void (**)(s32))0x100A98)
-#define matrixRotate (*(void (**)(s32, s32, s32, s32))0x100920)
 
 /* Turns the node's position about `center` and gives it the same angles. */
 void func_001D2FA0(FieldObj *obj, f32 *center, f32 *deg) {
@@ -19,11 +18,11 @@ void func_001D2FA0(FieldObj *obj, f32 *center, f32 *deg) {
     v.y = obj->pos[1] - center[1];
     v.z = obj->pos[2] - center[2];
     v.w = 1.0f;
-    func_00214738(0);
-    matrixUnit(0);
-    matrixRotate(0, (s32)(deg[0] * 65536.0 / 360.0), (s32)(deg[1] * 65536.0 / 360.0),
+    MtxPushMatrix(0);
+    njUnitMatrix(0);
+    njRotateXYZ(0, (s32)(deg[0] * 65536.0 / 360.0), (s32)(deg[1] * 65536.0 / 360.0),
                  (s32)(deg[2] * 65536.0 / 360.0));
-    func_002148A8(&v, &v);
+    MtxTransformFull(&v, &v);
     obj->pos[0] = v.x + center[0];
     obj->pos[1] = v.y + center[1];
     obj->pos[2] = v.z + center[2];

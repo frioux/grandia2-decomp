@@ -23,6 +23,8 @@ def symbol_table(binary):
     """Addresses of names that don't carry one."""
     names = {}
     paths = [ROOT / "config/symbol_addrs.txt", ROOT / f"config/symbol_addrs.{binary}.txt"]
+    if binary == "modules":     # loaded into the battle, whose names they use
+        paths.insert(1, ROOT / "config/symbol_addrs.battle.txt")
     paths += [ROOT / f"linker_scripts/{binary}.undefined_{kind}.txt" for kind in ("syms_auto", "syms", "funcs")]
     for path in paths:
         if path.exists():

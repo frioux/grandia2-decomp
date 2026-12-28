@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern u32 *D_00238DE8;
+extern u32 *chrTenantAreas;
 
 s32 func_001DB730(u32 arg0) {
     if (arg0 >= 0x9EU) {
-        *D_00238DE8 = 0x9D;
+        *chrTenantAreas = 0x9D;
         return 0;
     }
-    *D_00238DE8 = arg0;
+    *chrTenantAreas = arg0;
     return 1;
 }

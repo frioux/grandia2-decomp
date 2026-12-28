@@ -9,9 +9,9 @@ typedef union {
     f32 value;
     u32 word;
 } ieee_float_shape_type;
-extern f32 D_003FEC10[];
-extern f32 D_003FEC20[];
-extern f32 D_003FEC30[];
+extern f32 atanhi[];
+extern f32 atanlo[];
+extern f32 aT[];
 f32 atanf(f32 x) {
     f32 w, s1, s2, z;
     s32 ix, hx, id;
@@ -21,9 +21,9 @@ f32 atanf(f32 x) {
         if (ix > 0x7f800000)
             return x + x;
         if (hx > 0)
-            return D_003FEC10[3] + D_003FEC20[3];
+            return atanhi[3] + atanlo[3];
         else
-            return -D_003FEC10[3] - D_003FEC20[3];
+            return -atanhi[3] - atanlo[3];
     }
     if (ix < 0x3ee00000) {
         if (ix < 0x31000000) {
@@ -53,12 +53,12 @@ f32 atanf(f32 x) {
     }
     z = x * x;
     w = z * z;
-    s1 = z * (D_003FEC30[0] + w * (D_003FEC30[2] + w * (D_003FEC30[4] + w * (D_003FEC30[6] + w * (D_003FEC30[8] + w * D_003FEC30[10])))));
-    s2 = w * (D_003FEC30[1] + w * (D_003FEC30[3] + w * (D_003FEC30[5] + w * (D_003FEC30[7] + w * D_003FEC30[9]))));
+    s1 = z * (aT[0] + w * (aT[2] + w * (aT[4] + w * (aT[6] + w * (aT[8] + w * aT[10])))));
+    s2 = w * (aT[1] + w * (aT[3] + w * (aT[5] + w * (aT[7] + w * aT[9]))));
     if (id < 0)
         return x - x * (s1 + s2);
     else {
-        z = D_003FEC10[id] - ((x * (s1 + s2) - D_003FEC20[id]) - x);
+        z = atanhi[id] - ((x * (s1 + s2) - atanlo[id]) - x);
         return (hx < 0) ? -z : z;
     }
 }

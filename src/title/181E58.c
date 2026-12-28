@@ -7,7 +7,7 @@ typedef struct {
     u32 pressed;
 } Pad;
 
-extern Pad *D_00187C6C;
+extern Pad *titlePad;
 extern s8 D_00187C18;
 extern s32 D_00187C1C;
 extern u8 D_00187C20;
@@ -17,7 +17,7 @@ extern s32 func_00179B70(s16 arg0);
 extern s32 func_00179CD8(s32 mode);
 
 void func_00181E58(void) {
-    switch (D_00187C6C->pressed) {
+    switch (titlePad->pressed) {
     case 4:
     case 8:
         func_00179B70(2);
@@ -28,7 +28,7 @@ void func_00181E58(void) {
             func_00179CD8(1);
             if (D_00187C28 != 0) {
                 D_00187C24 = 0;
-                if (D_00187C6C->unk8 & 0x200) {
+                if (titlePad->unk8 & 0x200) {
                     D_00187C24 = 0x100000;
                 }
             } else {

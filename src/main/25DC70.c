@@ -73,7 +73,7 @@ void njCnkGaMultiVertexVN(void) {
     scePrintf(D_003FD210);
 }
 
-void func_0025DD00(f32 fparg0, f32 fparg1, f32 fparg2) {
+void njCnkSetGaMultiAmbient(f32 fparg0, f32 fparg1, f32 fparg2) {
     D_002E7518 = fparg0;
     D_002E751C = fparg1;
     D_002E7520 = fparg2;

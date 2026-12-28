@@ -2,7 +2,7 @@
 #include "field_msg.h"
 
 extern s32 D_00236CB8; /* step of the two-sound sequence */
-extern u8 D_00236E8F;  /* waiting for a sound to load */
+extern u8 gMsgSoundWait;  /* waiting for a sound to load */
 extern u16 D_00236E90; /* handle waited on */
 
 /* This file passes the sound number without narrowing it to the s16 the
@@ -45,7 +45,7 @@ void MsgSoundState(void) {
         if (ACTIVE(0)) {
             gChannels[0].handle = SndAllocWord(gChannels[0].sound);
         }
-        D_00236E8F = 1;
+        gMsgSoundWait = 1;
         D_00236E90 = gChannels[0].handle;
         D_00236CB8++;
         break;
@@ -64,7 +64,7 @@ void MsgSoundState(void) {
         if (ACTIVE(1)) {
             gChannels[1].handle = SndAllocWord(gChannels[1].sound);
         }
-        D_00236E8F = 1;
+        gMsgSoundWait = 1;
         D_00236E90 = gChannels[0].handle;
         D_00236CB8++;
         break;

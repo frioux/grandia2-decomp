@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0025CA48(u8 *p, s32 value) {
+void njSetCameraAngle(u8 *p, s32 value) {
     *(s32 *)(p + 0x1C) = value;
 }
 
@@ -9,7 +9,7 @@ typedef struct {
     f32 a, b;
 } S;
 
-void func_0025CA50(S *s, f32 a, f32 b) {
+void njSetCameraDepth(S *s, f32 a, f32 b) {
     s->b = b;
     s->a = a;
     if (s->a < -65535.0f) {

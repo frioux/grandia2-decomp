@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_menu.h"
+#include "slots.h"
 
-#define njCos (*(f32 (**)(s32))0x100A44)
 
 extern void func_00222518(f32 *a, f32 *b);
 extern void func_001C0248(void);
@@ -22,7 +22,7 @@ void func_001C0690(void) {
         return;
     }
     if (wheel->unk4 < 0x10) {
-        wheel->unk34 = (1.0f - njCos(wheel->unk4 << 10)) * -240.0f + 160.0f;
+        wheel->unk34 = (1.0f - njSin(wheel->unk4 << 10)) * -240.0f + 160.0f;
         wheel->unk4++;
     } else {
         wheel->unk2C += 0.0125f;

@@ -1,28 +1,29 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
+#include "field_pad.h"
 
 extern s8 D_00236B7C;
-extern void *D_00239834;
 
 void DebugWindowPage(void) {
     s32 *temp_new;
-    (*((s32 (**)()) 0x10081C))(0xFFC00000, temp_new);
-    (*((s32 (**)(s32, s32 *)) 0x100810))(0x20002, STR_0023DF40);
-    temp_new = (s32 *) (((u8 *) D_00239834) + 8);
+    (*((s32 (**)()) njPrintColorSlot))(0xFFC00000, temp_new);
+    (*((s32 (**)(s32, s32 *)) njPrintSlot))(0x20002, STR_0023DF40);
+    temp_new = (s32 *) (((u8 *) gFieldPad) + 8);
     if ((*temp_new) & 0x200) {
-        if ((*((s32 *) (((u8 *) D_00239834) + 0x10))) & 0x40) {
+        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x40) {
             D_00236B7C = 0;
         }
-        if ((*((s32 *) (((u8 *) D_00239834) + 0x10))) & 0x80) {
+        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x80) {
             D_00236B7C = 1;
         }
     }
     if (D_00236B7C != 0) {
-        (*((s32 (**)(s32, s32 *)) 0x100818))(0x140002, STR_0023DF58);
+        (*((s32 (**)(s32, s32 *)) njPrintCSlot))(0x140002, STR_0023DF58);
     } else {
-        (*((s32 (**)()) 0x100818))(0x140002, STR_0023DF70);
+        (*((s32 (**)()) njPrintCSlot))(0x140002, STR_0023DF70);
     }
-    (*((s32 (**)()) 0x10081C))(0xFFC0C0C0);
+    (*((s32 (**)()) njPrintColorSlot))(0xFFC0C0C0);
 }
 
 typedef struct {
@@ -47,7 +48,7 @@ typedef struct {
     s32 column;
 } Cursor;
 
-extern SaveTotals *D_0023A358;
+extern SaveTotals *gSaveData;
 extern Cursor D_00246608;
 
 /* 10 to the power of n: the step for the digit under the cursor. */
@@ -65,7 +66,7 @@ void func_00186738(void) {
     s32 step;
     s32 n;
     s32 temp;
-    save = D_0023A358;
+    save = gSaveData;
     if (!(gFieldPad->held & 0x200)) {
         if (gFieldPad->pressed & 0x400) {
             D_00246608.row--;

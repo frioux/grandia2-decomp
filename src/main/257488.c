@@ -51,24 +51,24 @@ void func_002574E8(s32 arg0, s32 arg1, f32 fparg0) {
     D_002E71B0 = arg1;
 }
 
-void func_00257508(f32 fparg0, f32 fparg1, f32 fparg2) {
+void njCnkSetEasyLight(f32 fparg0, f32 fparg1, f32 fparg2) {
     D_002E71D0 = fparg0;
     D_002E71D4 = fparg1;
     D_002E71D8 = fparg2;
 }
 
-void func_00257528(f32 fparg0, f32 fparg1, f32 fparg2) {
+void njCnkSetEasyLightColor(f32 fparg0, f32 fparg1, f32 fparg2) {
     D_002E71C4 = fparg0;
     D_002E71C8 = fparg1;
     D_002E71CC = fparg2;
 }
 
-void func_00257548(f32 fparg0, f32 fparg1) {
+void njCnkSetEasyLightIntensity(f32 fparg0, f32 fparg1) {
     D_002E71DC = fparg0;
     D_002E71E0 = fparg1;
 }
 
-void func_00257560(f32 fparg0, f32 fparg1, f32 fparg2) {
+void njCnkSetEasyMultiAmbient(f32 fparg0, f32 fparg1, f32 fparg2) {
     D_002E7384 = fparg0;
     D_002E7388 = fparg1;
     D_002E738C = fparg2;

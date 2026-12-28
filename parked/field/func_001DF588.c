@@ -1,9 +1,10 @@
 /* score 1035. The float registers are numbered differently. */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00246E34;
 
-f32 func_00214870(f32);
+f32 InvSqrt(f32);
 void func_00232C68(f32 *, u32, f32);
 
 /* Keeps a circle of radius r moving by v from pos out of another circle. */
@@ -18,7 +19,7 @@ s32 func_001DF588(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
     x -= c[0];
     z -= c[2];
     oz -= c[2];
-    d = (*(f32 (**)(f32))0x101994)(x * x + z * z);
+    d = sqrtf(x * x + z * z);
     if (d < 0.001f) {
         v[0] = 0.0f;
         v[2] = 0.0f;
@@ -53,7 +54,7 @@ s32 func_001DF588(f32 *c, f32 *v, f32 *pos, f32 radius, f32 r) {
             v[2] = 0.0f;
             return 1;
         }
-        s = func_00214870(s);
+        s = InvSqrt(s);
         k = (x * vx + z * vz) * s;
         if (k > 0.0f) {
             s = s * (sum - k);

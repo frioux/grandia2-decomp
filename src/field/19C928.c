@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -22,11 +23,11 @@ void SndLoadFieldBank(void) {
     s32 file = func_00207D00(D_0023FFB0, D_0023A34C);
     s16 *buffer;
 
-    (*(void (**)(s32, s32 *))0x100354)(file, &position);
-    (*(s32 (**)(s32, s32 *))0x100350)(file, &sectors);
+    func_00254F70(file, &position);
+    func_00254F60(file, &sectors);
     buffer = func_00208B40(sectors << 11);
     func_00207BD8(file, sectors, buffer);
-    (*(void (**)(s32))0x100308)(file);
+    gdFsClose(file);
     {
         s32 sound = *buffer;
         r.source = buffer;
@@ -37,8 +38,8 @@ void SndLoadFieldBank(void) {
         r.unkC = 0;
     }
     do { /* matching quirk */
-        (*(void (**)(Request *))0x102248)(&r);
+        sdLoadBank(&r);
     } while (0);
-    (*(void (**)(void))0x102250)();
+    sdFlush();
     func_00208BF0(buffer);
 }

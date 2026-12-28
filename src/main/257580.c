@@ -15,20 +15,20 @@ typedef struct {
     f32 unk2C;
 } Light;
 
-extern Light D_002E73A8[];
+extern Light njCnkMultiLights[];
 
-void func_00257590(s32 i, f32 x, f32 y, f32 z) {
+void njCnkSetEasyMultiLightColor(s32 i, f32 x, f32 y, f32 z) {
     s32 j;
 
     if (i == 0) {
         for (j = 1; j < 7; j++) {
-            D_002E73A8[j].v1[0] = x;
-            D_002E73A8[j].v1[1] = y;
-            D_002E73A8[j].v1[2] = z;
+            njCnkMultiLights[j].v1[0] = x;
+            njCnkMultiLights[j].v1[1] = y;
+            njCnkMultiLights[j].v1[2] = z;
         }
     } else {
-        D_002E73A8[i].v1[0] = x;
-        D_002E73A8[i].v1[1] = y;
-        D_002E73A8[i].v1[2] = z;
+        njCnkMultiLights[i].v1[0] = x;
+        njCnkMultiLights[i].v1[1] = y;
+        njCnkMultiLights[i].v1[2] = z;
     }
 }

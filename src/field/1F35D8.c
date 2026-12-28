@@ -1,11 +1,12 @@
 #include "common.h"
+#include "slots.h"
 #pragma cc 991111-01
 
 /* The heading in degrees from one place to another. */
 f32 func_001F35D8(f32 *to, f32 *from) {
     f32 x = to[0] - from[0];
     f32 z = to[2] - from[2];
-    f32 r = (*(f32 (**)(f32))0x101904)(x / (*(f32 (**)(f32))0x100A4C)(x * x + z * z));
+    f32 r = acosf(x / njSqrt(x * x + z * z));
     f32 a = (double)r * 180.0 / 3.141592;
 
     if (from[2] > to[2]) {

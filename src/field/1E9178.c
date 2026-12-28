@@ -67,14 +67,14 @@ void *func_00216C98(void *, s32);
 void func_001E7120(void *, f32 *);
 void func_001E69B0(void *, f32 *);
 RotArea *func_001E1B18(s32);
-RotChr *func_001D51C8(s16);
+RotChr *ChrTenantGet(s16);
 RotEnemy *func_0020D248(s16);
 RotEnemy *func_001CEE38(s16);
 RotFlare *func_0021F738(s16);
 void func_00224BD8(s32);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
-void func_001F2160(f32 *);
-void func_001E3F18(OccEntry *);
+void OccWrapDegrees3(f32 *);
+void OccEnd(OccEntry *);
 
 void func_001E9178(OccEntry *o) {
     OccRot *s = (OccRot *)((u8 *)(o) + 0x20);
@@ -128,7 +128,7 @@ void func_001E9178(OccEntry *o) {
             break;
         }
         case 2: {
-            RotChr *c = func_001D51C8(s->id);
+            RotChr *c = ChrTenantGet(s->id);
             if (c == 0) {
                 goto fail;
             }
@@ -159,7 +159,7 @@ void func_001E9178(OccEntry *o) {
             RotFlare *f = func_0021F738(s->id);
             if (f == 0) {
         fail:
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             from = s->from;
@@ -184,7 +184,7 @@ void func_001E9178(OccEntry *o) {
             from = s->from;
             break;
         }
-        func_001F2160(from);
+        OccWrapDegrees3(from);
         s->delta.x = s->to.x - s->from[0];
         s->delta.y = s->to.y - s->from[1];
         s->delta.z = s->to.z - s->from[2];

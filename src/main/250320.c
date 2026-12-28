@@ -2,10 +2,10 @@
 
 extern s32 func_00251EA8(const char *, s32);
 extern void func_00254F60(s32, void *);
-extern void *func_0025F090(s32);
+extern void *memAlloc(s32);
 extern void func_00251F00(s32, s32, void *);
-extern void func_00254D90(s32);
-extern s32 func_00279E30(void *);
+extern void gdFsClose(s32);
+extern s32 SndDriverInit(void *);
 extern void func_0025EF90(void *);
 extern void func_0025EF78(void *);
 extern s32 func_0025EF48(void);
@@ -35,21 +35,21 @@ s32 func_00250320(void) {
         return -1;
     }
     func_00254F60(f, &s.sectors);
-    D_002AF4F0 = func_0025F090(s.sectors << 11);
+    D_002AF4F0 = memAlloc(s.sectors << 11);
     func_00251F00(f, s.sectors, D_002AF4F0);
-    func_00254D90(f);
+    gdFsClose(f);
     f = func_00251EA8(D_003FA8B8, 0);
     if (f == 0) {
         return -1;
     }
     func_00254F60(f, &s.sectors);
-    m = func_0025F090(s.sectors << 11);
+    m = memAlloc(s.sectors << 11);
     func_00251F00(f, s.sectors, m);
-    func_00254D90(f);
+    gdFsClose(f);
     s.mem0 = D_002AF4F0;
     s.mem1 = m;
     s.size = s.sectors << 11;
-    if (func_00279E30(&s) < 0) {
+    if (SndDriverInit(&s) < 0) {
         return -1;
     }
     func_0025EF90(s.info);

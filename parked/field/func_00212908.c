@@ -1,5 +1,6 @@
 /* score 130 - delay slot order of the flag store and the light scale store */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 unk0;
@@ -63,7 +64,7 @@ extern s32 D_00249320;
 extern u8 D_002397FE;
 extern u8 D_00239E28[];
 extern u8 D_0023AEE0[];
-extern s32 D_0023AED8;
+extern s32 camScrState;
 extern s32 D_00249368;
 extern f32 D_0023AF0C;
 extern f32 D_00239E2C;
@@ -76,7 +77,7 @@ extern void *func_001FD830(void);
 extern void func_00213360(S212908Camera *);
 extern void func_00213F30(void);
 extern void func_002125C8(s32);
-extern void func_00207578(s32, s32, s32);
+extern void EvtSystemFlagSet(s32, s32, s32);
 extern void func_00213218(void);
 
 void func_00212908(void) {
@@ -96,14 +97,14 @@ void func_00212908(void) {
     }
     camera = func_00212DB8();
     target = &camera->unk4;
-    (*((void (**)(s32 *)) 0x10070C))(target);
+    njInitCamera(target);
     kind = func_001FCDE8();
     if (kind < 5) {
         S212908Preset *preset = (S212908Preset *) (&D_0023AE70[kind * 5]);
         camera->unk50 = preset->unk0;
         D_0024931C = (preset->pitch * 65536.0) / 360.0;
         D_00249320 = (preset->yaw * 65536.0) / 360.0;
-        (*((void (**)(s32 *, s32)) 0x100960))(target, (s32) ((preset->roll * 65536.0) / 360.0));
+        (*((void (**)(s32 *, s32)) njSetCameraAngleSlot))(target, (s32) ((preset->roll * 65536.0) / 360.0));
         D_002397FE = preset->flags & 1;
     }
     camera->unk0 = 8;
@@ -121,7 +122,7 @@ void func_00212908(void) {
     if (room->flags & 1) {
         D_0024931C = (room->pitch * 65536.0) / 360.0;
         D_00249320 = ((room->pitch + 6.0f) * 65536.0) / 360.0;
-        (*((void (**)(s32 *, s32)) 0x100960))(target, 0xE38);
+        (*((void (**)(s32 *, s32)) njSetCameraAngleSlot))(target, 0xE38);
         func_00212358(camera, room->distance);
         camera->pitch = D_0024931C;
         camera->angle = (room->yaw * 65536.0) / 360.0;
@@ -134,8 +135,8 @@ void func_00212908(void) {
     } else {
         camera->angle = ((D_0023AF0C + room->turn) * 65536.0) / 360.0;
     }
-    (*((void (**)(f32 *)) 0x100A04))(&D_00239E2C);
-    (*((void (**)(s32 *, f32, f32)) 0x100964))(target, -350.0f, -60000.0f);
+    (*((void (**)(f32 *)) njSetScreenSlot))(&D_00239E2C);
+    (*((void (**)(s32 *, f32, f32)) njSetCameraDepthSlot))(target, -350.0f, -60000.0f);
     camera->unk60 = 0;
     camera->unk64 = 0;
     camera->unk68 = 0;
@@ -151,9 +152,9 @@ void func_00212908(void) {
     }
     func_00213F30();
     func_002125C8(1);
-    D_0023AED8 = 0;
-    func_00207578(0x18, 0, 0);
-    func_00207578(0x18, 1, 0);
+    camScrState = 0;
+    EvtSystemFlagSet(0x18, 0, 0);
+    EvtSystemFlagSet(0x18, 1, 0);
     D_00249368 = 0;
     func_00213218();
 }

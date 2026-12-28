@@ -1,5 +1,6 @@
 /* Parked: score 535. score about 400. Actor attack state; motion and events are loaded in the other order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -49,8 +50,8 @@ typedef struct  {
 extern s32 D_0016B958[];
 extern s32 D_001660B8[];
 extern f32 D_00166088[];
-extern s32 D_00165648;
-extern u8 D_00161B18[][0x254];
+extern s32 btlActingUnit;
+extern u8 btlUnits[][0x254];
 extern void SePlay(s32, f32 *);
 extern void func_0011E278(void *, s32, s32);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
@@ -77,8 +78,8 @@ void func_00150E28(Actor *actor) {
                 SePlay(D_0016B958[data->kind - 1] + 8, &actor->x);
                 if (D_001660B8[actor->index] > 0) {
                     if (D_00166088[actor->index] > 0.0f) {
-                        if ((D_00166088[actor->index] >= (((f32) (*((s32 (**)(void)) 0x101970))()) * 0.000030517578125f)) && (D_00165648 == 0xC)) {
-                            func_0011E278(D_00161B18[D_001660B8[actor->index] >> 16], ((f32) (D_001660B8[actor->index] & 0xFFFF)) * 0.1f, 1);
+                        if ((D_00166088[actor->index] >= (((f32) syRand()) * 0.000030517578125f)) && (btlActingUnit == 0xC)) {
+                            func_0011E278(btlUnits[D_001660B8[actor->index] >> 16], ((f32) (D_001660B8[actor->index] & 0xFFFF)) * 0.1f, 1);
                         }
                     }
                     D_001660B8[actor->index] = 0;
@@ -90,8 +91,8 @@ void func_00150E28(Actor *actor) {
                 actor->timer = 0;
             }
             case 1: {
-                f32 x = (*((f32 (**)(s32)) 0x100A44))(actor->angle) * 5.0f;
-                ShakeOffset(actor, x, 0.0f, (*((f32 (**)(s32)) 0x100598))(actor->angle) * 5.0f);
+                f32 x = njSin(actor->angle) * 5.0f;
+                ShakeOffset(actor, x, 0.0f, njCos(actor->angle) * 5.0f);
                 if (actor->timer >= 7) {
                     actor->shakeZ = 0.0f;
                     actor->shakeY = 0.0f;

@@ -25,11 +25,11 @@ extern Packet D_0084DFC8[];
 extern s32 D_002E7380;
 extern f32 D_002E7384, D_002E7388, D_002E738C;
 extern f32 D_002E739C, D_002E73A0, D_002E73A4;
-extern Light D_002E73A8[];
+extern Light njCnkMultiLights[];
 extern s32 D_002E7204;
 extern f32 D_002E7208, D_002E720C, D_002E7210;
 extern f32 D_002E7220, D_002E7224, D_002E7228;
-extern Light D_002E7230[];
+extern Light njCnkGaLights[];
 extern u8 D_002E7108[];
 extern char D_003FDA50[];
 void scePrintf(const char *, ...);
@@ -48,14 +48,14 @@ Packet *__th_get_pkt_light_em_pt(s32 kind) {
     packet->count = 0;
     if (kind == 0x20) {
         for (i = 2; i <= D_002E7380; i++) {
-            if (D_002E73A8[i].flags & 1) {
+            if (njCnkMultiLights[i].flags & 1) {
                 void *light = __th_get_multilight1_pt(i, kind);
                 packet->lights[packet->count++] = light;
             }
         }
         packet->color = __th_get_pkt_rgb_pt(D_002E7384, D_002E7388, D_002E738C);
-        if (D_002E73A8[1].flags & 1) {
-            packet->ambient = __th_get_pkt_rgb_pt(D_002E73A8[1].color[0], D_002E73A8[1].color[1], D_002E73A8[1].color[2]);
+        if (njCnkMultiLights[1].flags & 1) {
+            packet->ambient = __th_get_pkt_rgb_pt(njCnkMultiLights[1].color[0], njCnkMultiLights[1].color[1], njCnkMultiLights[1].color[2]);
             packet->scale = 0.65f;
         } else {
             packet->scale = 0.0f;
@@ -66,14 +66,14 @@ Packet *__th_get_pkt_light_em_pt(s32 kind) {
         packet->direction.z = D_002E73A4;
     } else {
         for (i = 2; i <= D_002E7204; i++) {
-            if (D_002E7230[i].flags == 1) {
+            if (njCnkGaLights[i].flags == 1) {
                 void *light = __th_get_multilight1_pt(i, kind);
                 packet->lights[packet->count++] = light;
             }
         }
         packet->color = __th_get_pkt_rgb_pt(D_002E7208, D_002E720C, D_002E7210);
-        if (D_002E7230[1].flags == 1) {
-            packet->ambient = __th_get_pkt_rgb_pt(D_002E7230[1].color[0], D_002E7230[1].color[1], D_002E7230[1].color[2]);
+        if (njCnkGaLights[1].flags == 1) {
+            packet->ambient = __th_get_pkt_rgb_pt(njCnkGaLights[1].color[0], njCnkGaLights[1].color[1], njCnkGaLights[1].color[2]);
         } else {
             packet->ambient = D_002E7108;
         }

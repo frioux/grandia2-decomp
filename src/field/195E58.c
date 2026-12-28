@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 *D_00236E20;   /* buffer for messages built in memory */
-extern u16 D_00236EA4;   /* frames until the message closes itself */
-extern u8 *D_0023A358;   /* the game's save data */
-extern FieldPad *D_00239834;
+extern u8 *gMsgBuiltBuffer;   /* buffer for messages built in memory */
+extern u16 gMsgAutoCloseTimer;   /* frames until the message closes itself */
+extern u8 *gSaveData;   /* the game's save data */
+extern FieldPad *gFieldPad;
 
 typedef struct {
     u8 c[3];
@@ -18,7 +18,7 @@ void MsgBufferAlloc(void);
 void MsgTextClear(s32);
 /* Declared as returning a value here: the call was compiled that way. */
 s32 TextMeasure(u8 *text, s32 *width, s32 length);
-s32 func_001B7058(s32 value, u8 *digits, s32 size);
+s32 FldIntToDigits(s32 value, u8 *digits, s32 size);
 
 /* Shows a number with a fixed text after it, as message 0xC000. */
 s32 MsgShowNumber(s32 value) {
@@ -38,9 +38,9 @@ s32 MsgShowNumber(s32 value) {
         MsgTextClear(2);
         gMsg.id = MSG_NONE;
         gWin.state = WIN_CLOSED;
-        D_00236EA4 = 0;
+        gMsgAutoCloseTimer = 0;
     }
-    length = func_001B7058(value, digits, 9);
+    length = FldIntToDigits(value, digits, 9);
     for (i = 0; i < length; i++) {
         text[i] = digits[i] + 0x30;
     }
@@ -49,19 +49,19 @@ s32 MsgShowNumber(s32 value) {
     TextMeasure(name, &width, 11);
     size = width | 0x2000;
     MsgBufferAlloc();
-    sysMemset(D_00236E20, 0, 0x400);
-    sysMemcpy(D_00236E20, &head, 2);
-    sysMemcpy(D_00236E20 + 2, &size, 2);
-    sysMemcpy(D_00236E20 + 4, text, length);
-    sysMemcpy(D_00236E20 + (length + 4), name, 12);
+    sysMemset(gMsgBuiltBuffer, 0, 0x400);
+    sysMemcpy(gMsgBuiltBuffer, &head, 2);
+    sysMemcpy(gMsgBuiltBuffer + 2, &size, 2);
+    sysMemcpy(gMsgBuiltBuffer + 4, text, length);
+    sysMemcpy(gMsgBuiltBuffer + (length + 4), name, 12);
     length += 12;
-    sysMemcpy(D_00236E20 + (length + 4), &tail, 3);
-    sysMemcpy(D_00236E20 + (length + 7), &next, 2);
-    sysMemcpy(D_00236E20 + (length + 9), &box, 1);
+    sysMemcpy(gMsgBuiltBuffer + (length + 4), &tail, 3);
+    sysMemcpy(gMsgBuiltBuffer + (length + 7), &next, 2);
+    sysMemcpy(gMsgBuiltBuffer + (length + 9), &box, 1);
     MsgReset();
     gMsg.id = 0xC000;
-    gMsg.script = D_00236E20;
-    D_0023A358[0x22] |= 0x80;
-    D_00239834->pressed &= 0xFFFFFFF9;
+    gMsg.script = gMsgBuiltBuffer;
+    gSaveData[0x22] |= 0x80;
+    gFieldPad->pressed &= 0xFFFFFFF9;
     return MsgPlaySound(9);
 }

@@ -2,6 +2,7 @@
  * address in s0, ours the other way round. */
 #include "field_read.h"
 #include "field_heap.h"
+#include "slots.h"
 
 extern s32 D_0023944C; /* the load's step */
 extern u8 *gBattleParams;
@@ -22,13 +23,13 @@ void FieldBattleLoadTick(void) {
     s32 step = D_0023944C;
 
     if (step == 0) {
-        s32 state = (*(s32 (**)(s32)) 0x10035C)(D_002471DC);
+        s32 state = func_00254F88(D_002471DC);
 
         if (state == 1) {
             D_0023944C = state;
-            (*(void (**)(s32)) 0x100308)(D_002471DC);
+            gdFsClose(D_002471DC);
         } else if (state != 2) {
-            (*(void (**)(s32, s32, s32)) 0x10039C)(D_002471DC, D_002471E4, 0x108000);
+            func_002556F0(D_002471DC, D_002471E4, 0x108000);
         }
     } else if (step == 1) {
         s32 file = *(s32 *) (gBattleParams + 0x1DC);
@@ -40,7 +41,7 @@ void FieldBattleLoadTick(void) {
             s32 sectors = FieldReadSectors(D_002471D8);
             void *data = FieldReadData(D_002471D8);
 
-            (*(void (**)(s32, void *, u32)) 0x1007C0)(D_0023A238, data, (u32) (sectors << 11) >> 5);
+            (*(void (**)(s32, void *, u32)) func_0025A348Slot)(D_0023A238, data, (u32) (sectors << 11) >> 5);
             FieldHeapFree(data);
             FieldReadFree(D_002471D8);
             D_0023944C++;

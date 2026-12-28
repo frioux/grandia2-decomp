@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u8 D_00239DBC[];
 extern u8 D_00239DC8[];
@@ -34,5 +35,5 @@ f32 func_00212F00(s32 arg0) {
     f32 temp_f20;
 
     temp_f20 = D_00239E30 * 0.5f;
-    return temp_f20 * (*(f32 (**)(s32))0x100A60)(0x4000 - (arg0 >> 1));
+    return temp_f20 * njTan(0x4000 - (arg0 >> 1));
 }

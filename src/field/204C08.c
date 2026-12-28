@@ -1,11 +1,12 @@
 #include "common.h"
+#include "slots.h"
 
-extern void func_00204550(s32);
+extern void EvtScnrInputUpdate(s32);
 extern void func_00204B58();
 
 void func_00204C08(s32 arg0) {
     func_00204B58();
-    func_00204550(arg0);
+    EvtScnrInputUpdate(arg0);
 }
 
 typedef struct  {
@@ -26,7 +27,7 @@ extern S204C30Slot *D_002395B4;
 extern s32 D_002395C4;
 extern s32 D_0024738C;
 extern S204C30Info *func_00204360();
-extern void ScriptFlagSet(s32, s32);
+extern void EvtScnrFlagSet(s32, s32);
 extern void func_00204E70(u8, char *);
 
 void func_00204C30(s32 slot, s32 file) {
@@ -34,24 +35,24 @@ void func_00204C30(s32 slot, s32 file) {
     S204C30Info *info;
     D_0024738C++;
     info = func_00204360(slot);
-    ScriptFlagSet(0x8D0, 0);
+    EvtScnrFlagSet(0x8D0, 0);
     switch (D_002395C4) {
         case 2:
-            ScriptFlagSet(0x8D0, 1);
+            EvtScnrFlagSet(0x8D0, 1);
             break;
         case 3:
-            ScriptFlagSet(0x8D0, 1);
+            EvtScnrFlagSet(0x8D0, 1);
             break;
         case 4:
-            ScriptFlagSet(0x8D0, 1);
+            EvtScnrFlagSet(0x8D0, 1);
             break;
         case 5:
-            ScriptFlagSet(0x8D0, 1);
+            EvtScnrFlagSet(0x8D0, 1);
             break;
         case 6:
             break;
         case 7:
-            ScriptFlagSet(0x8D0, 1);
+            EvtScnrFlagSet(0x8D0, 1);
             break;
     }
     switch (D_002395C4) {
@@ -62,7 +63,7 @@ void func_00204C30(s32 slot, s32 file) {
         case 7:
             *(*((volatile s32 **) 0x104010)) = 3;
             do {
-            if ((*((s32 (**)(s32)) 0x1002A0))(slot) == 0) {
+            if (func_002544E8(slot) == 0) {
                 if (info->unk4 == 0) {
                     *(*((s32 **) 0x104010)) = 2;
                 } else {
@@ -111,7 +112,7 @@ void func_00204C30(s32 slot, s32 file) {
         case 4:
         case 5:
         case 7:
-            if ((*((s32 (**)(s32)) 0x1002A0))(slot) == 0) {
+            if (func_002544E8(slot) == 0) {
             D_002395C4 = 6;
         }
             break;

@@ -3,7 +3,7 @@
 
 s32 func_0017C828(s32 handle, s32 sound) {
     SdPlayRequest request = { handle, sound, 0, 0, 0 };
-    s32 error = mSdPlay(&request);
+    s32 error = sdPlay(&request);
 
     if (error == 0) {
         return 0;

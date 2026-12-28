@@ -29,7 +29,7 @@ extern void func_00261308(u32);
 extern void func_00261390(u32);
 extern void func_002613F8(u32);
 extern void func_00261460(s16 *);
-extern Node *func_0026A138(Node *);
+extern Node *entry_strip_header(Node *);
 extern void func_00261998(Node *, s32, f32, s16 *, s32);
 extern void scePrintf(char *, ...);
 
@@ -116,7 +116,7 @@ void func_00262A18(s16 *list, s32 clip) {
                 type = op & 0x7FFF;
                 D_00BB8AFC->flags |= 0x320;
             }
-            node = func_0026A138(D_00BB8AFC->nodes);
+            node = entry_strip_header(D_00BB8AFC->nodes);
             D_00BB8AFC->count++;
             if (D_00BB8AFC->nodes == 0) {
                 D_00BB8AFC->nodes = node;

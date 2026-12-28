@@ -12,31 +12,31 @@ extern void FlushCache(s32 mode);
 extern s32 sceSifCheckStatRpc(void *client);
 extern s32 sceSifGetOtherData(void *receive, void *source, void *destination, s32 size, s32 mode);
 
-extern IopStatus *D_004017A0;
-extern s8 D_00401780; /* a status fetch is in flight */
-extern s8 D_00401782; /* a command batch has been sent */
-extern s8 D_00401783; /* the queued batch holds a file name */
-extern s16 D_00401784; /* next sequence number */
-extern s16 D_00401786; /* DMA id of the batch */
-extern s32 D_00401788; /* commands queued */
-extern s8 D_00401798; /* queue lock */
-extern s32 *D_0040179C; /* configuration block the IOP driver wrote */
-extern void *D_004017A4; /* status block in IOP memory */
-extern s32 D_004017A8; /* command buffer in IOP memory */
-extern s16 D_004017B0; /* sequence number of the batch */
-extern IopCommand *D_004017B4; /* the queue */
-extern u8 D_00DBD080[0x40];
-extern SifDmaTransfer D_00DBD0C0;
+extern IopStatus *sndIopStatus;
+extern s8 sndIopStatusRecvBusy; /* a status fetch is in flight */
+extern s8 sndIopCmdDmaBusy; /* a command batch has been sent */
+extern s8 sndIopStringCmdPending; /* the queued batch holds a file name */
+extern s16 sndIopCmdSeq; /* next sequence number */
+extern s16 sndIopCmdDmaId; /* DMA id of the batch */
+extern s32 sndIopCmdCount; /* commands queued */
+extern s8 sndIopCmdLock; /* queue lock */
+extern s32 *sndIopHeader; /* configuration block the IOP driver wrote */
+extern void *sndIopStatusAddr; /* status block in IOP memory */
+extern s32 sndIopCmdAddr; /* command buffer in IOP memory */
+extern s16 sndIopCmdBatchSeq; /* sequence number of the batch */
+extern IopCommand *sndIopCmdBufPtr; /* the queue */
+extern u8 sndIopStatusRecvData[0x40];
+extern SifDmaTransfer sndIopCmdDmaDesc;
 
-extern FsHandle D_003F2BD0[];
-extern u8 D_003F2C80[0x800];
-extern u8 *D_00401A00; /* scratch memory for reading directories */
-extern s32 D_004017BC; /* handle whose transfer is under way, or negative */
-extern s32 D_004017EC;
-extern s32 D_004017F0;
-extern FsEntry *D_004017FC; /* current directory */
-extern FsEntry *D_00401800;
-extern char D_00DBD5A8[];
+extern FsHandle sndStrmSlots[];
+extern u8 sndFsSectorBuf[0x800];
+extern u8 *sndFsDirBuf; /* scratch memory for reading directories */
+extern s32 sndStrmFetchSlot; /* handle whose transfer is under way, or negative */
+extern s32 sndFsRootDirLsn;
+extern s32 sndFsRootDirSize;
+extern FsEntry *sndFsRootDir; /* current directory */
+extern FsEntry *sndFsCurDir;
+extern char sndFsNameBuf[];
 
 extern s32 strcmp(const char *a, const char *b);
 extern s32 fsOpen(char *path);
@@ -54,7 +54,7 @@ s32 fsFind(char *path, FsInfo *info);
 s32 fsDiscStatus(DiscStatus *status) {
     IopStatus *iop;
 
-    iop = D_004017A0;
+    iop = sndIopStatus;
     if (status != 0) {
         status->state = iop->discState;
         status->error = iop->discError;

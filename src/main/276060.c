@@ -1,9 +1,9 @@
 #include "fs.h"
 /* G: 8 */
 
-extern FsHandle D_003F2BD0[];
-extern u8 D_003F2B80[0x20]; /* the client used to copy from the IOP */
-extern s8 D_004017B8; /* a copy is in flight */
+extern FsHandle sndStrmSlots[];
+extern u8 sndIopRecvData[0x20]; /* the client used to copy from the IOP */
+extern s8 sndIopRecvBusy; /* a copy is in flight */
 
 extern s32 iopCommand(s16 command, s32 a, s32 b, s32 c);
 extern void iopUpdate(void);

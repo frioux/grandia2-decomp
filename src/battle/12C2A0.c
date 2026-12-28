@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern void *D_0016E958[32];
+extern void *ptclBtlDustGroups[32];
 
 s32 func_0012C2A0(void) {
     s32 i;
     s32 *p;
 
     i = 0;
-    p = D_0016E958;
+    p = ptclBtlDustGroups;
     if (*p != 0) {
         do {
             i++;

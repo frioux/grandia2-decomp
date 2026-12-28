@@ -44,7 +44,7 @@ typedef struct {
 extern u8 *D_0023A3D4;
 
 Member *func_001CEE38(s32 index);
-void func_002147A0(s32 angle, f32 *s, f32 *c);
+void MtxSinCos(s32 angle, f32 *s, f32 *c);
 
 void func_0018BB60(f32 *circle, s32 color, f32 height)
 {
@@ -73,7 +73,7 @@ void func_0018BB60(f32 *circle, s32 color, f32 height)
   angle = 0;
   for (i = 0; i < 9; i++)
   {
-    func_002147A0(angle, &s, &c);
+    MtxSinCos(angle, &s, &c);
     angle += 0x2000;
     edges[i].top.x = circle[0] + (c * new_var);
     edges[i].top.y = top;

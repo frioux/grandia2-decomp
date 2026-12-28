@@ -1,5 +1,6 @@
 /* score 3110. The switch dispatch and the registers holding constants differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Part {
     u8 pad0[4];
@@ -136,7 +137,7 @@ void func_001F3C10(void) {
         if (moving) {
             f32 size;
 
-            (*(void (**)(s32))0x100594)(0x2400);
+            njControl3D(0x2400);
             model = item->model;
             size = ((Fig *)model)->size;
             if (50.0f < size) {
@@ -146,7 +147,7 @@ void func_001F3C10(void) {
                 size = 25.0f;
             }
             func_0021BD60(model, size);
-            (*(void (**)(s32))0x100594)(0);
+            njControl3D(0);
         }
     }
 }

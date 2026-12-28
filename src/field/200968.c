@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Desc {
     u16 id;
@@ -37,15 +38,11 @@ typedef struct Holder {
 } Holder;
 
 void *func_0020DD80(s32);
-Holder *func_001D51C8(s32);
+Holder *ChrTenantGet(s32);
 Holder *func_0020D248(s32);
 void func_002183D0(Light *, void *, s32);
 
 #define TURNS(d) ((s32)((double)(d) * 65536.0 / 360.0))
-#define SINE (*(f32 (**)(s32))0x100598)
-#define COSINE (*(f32 (**)(s32))0x100A44)
-#define TANGENT (*(f32 (**)(s32))0x100A60)
-#define SQRT (*(f32 (**)(f32))0x101994)
 
 /* Sets up a light from a map's description of it. */
 void func_00200968(Light *o, Desc *d) {
@@ -64,7 +61,7 @@ void func_00200968(Light *o, Desc *d) {
         follow = func_0020DD80(d->number);
         break;
     case 2:
-        h = func_001D51C8(d->number);
+        h = ChrTenantGet(d->number);
         if (h != 0) {
             follow = h->model;
         }
@@ -86,9 +83,9 @@ void func_00200968(Light *o, Desc *d) {
     o->pos[2] = d->pos[2];
     tilt = d->tilt;
     heading = d->heading;
-    x = COSINE(TURNS(tilt)) * SINE(TURNS(heading));
-    z = SINE(TURNS(tilt)) * SINE(TURNS(heading));
-    y = -TANGENT(TURNS(heading)) * SQRT(x * x + z * z);
+    x = njSin(TURNS(tilt)) * njCos(TURNS(heading));
+    z = njCos(TURNS(tilt)) * njCos(TURNS(heading));
+    y = -njTan(TURNS(heading)) * sqrtf(x * x + z * z);
     o->dir[0] = x;
     o->dir[2] = z;
     o->dir[1] = y;

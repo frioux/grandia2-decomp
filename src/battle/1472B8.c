@@ -6,7 +6,7 @@ typedef struct  {
     s32 used;
     s32 count;
 } Shape;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 D_00165644;
 extern s32 D_001708F8;
 extern void func_0010AF20(Shape *, s32);
@@ -19,7 +19,7 @@ void func_001472B8(void) {
     s32 i;
     s32 *fade = &D_001708F8;
 
-    if (D_00165640 == 1 && D_00165644 == 1) {
+    if (btlPhase == 1 && D_00165644 == 1) {
         func_0010AF20(&shape, 4);
         for (i = 0; i < 4; i++) {
             ((u32 *)*(s32 *)&shape.colours)[i] = 0xFF000000;

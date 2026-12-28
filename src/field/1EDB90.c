@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct OccEntry {
     s16 timer;
@@ -37,12 +38,12 @@ typedef struct TrapStat {
     u8 pad68[4];
 } TrapStat;
 
-extern TrapStat *D_0023A360;
+extern TrapStat *gMembers;
 
 TrapChr *func_001CEE38(s32);
 void func_001C9288(TrapStat *, s32, s32, s32, s32);
 void func_001C8998(TrapStat *, s32, s32, s32);
-void func_001F7B78(s32, s32);
+void FldMoveCmdGlobalAdd22(s32, s32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
 void func_001F7988(void *, f32 *, s32, f32);
@@ -62,8 +63,8 @@ void func_001EDB90(OccEntry *o) {
                 TrapStat *p;
                 f32 rate;
                 hit[i] = 1;
-                p = (TrapStat *)((u8 *)D_0023A360 + (c->id - 1) * 0x6C);
-                (*(void *(**)(void *, void *, s32))0x1019A0)(&st, p, 0x6C);
+                p = (TrapStat *)((u8 *)gMembers + (c->id - 1) * 0x6C);
+                (*(void *(**)(void *, void *, s32))memcpySlot)(&st, p, 0x6C);
                 func_001C9288(&st, 0, 0, 0, 3);
                 func_001C8998(&st, -1, 0, 3);
                 if (p->hp > 0) {
@@ -101,7 +102,7 @@ void func_001EDB90(OccEntry *o) {
                         hit[i] = 2;
                     }
                 }
-                func_001F7B78(i, 0x3C);
+                FldMoveCmdGlobalAdd22(i, 0x3C);
             }
         }
     }
@@ -181,8 +182,8 @@ void func_001EDB90(OccEntry *o) {
                 ang = -0xE000;
                 break;
             }
-            x = -(*(f32 (**)(s32))0x100A44)(ang) * v[2];
-            cs = (*(f32 (**)(s32))0x100598)(ang);
+            x = -njSin(ang) * v[2];
+            cs = njCos(ang);
             v[0] = x;
             v[2] = cs * v[2];
             ((void (*)(void *, f32 *, f32, s32))func_001F7988)(c, v, spd, k);

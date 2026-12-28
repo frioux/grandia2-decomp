@@ -7,14 +7,14 @@ typedef struct {
 } Unk1702E0;
 
 extern void *func_0010F410(s32 size);
-extern Unk1702E0 *D_001702E0[];
+extern Unk1702E0 *btlHudStatusIcons[];
 
 void func_001383A8(s32 *index, void *data) {
-    Unk1702E0 *p = D_001702E0[*index];
+    Unk1702E0 *p = btlHudStatusIcons[*index];
 
     if (data != 0) {
         if (p == 0) {
-            p = D_001702E0[*index] = func_0010F410(sizeof(Unk1702E0));
+            p = btlHudStatusIcons[*index] = func_0010F410(sizeof(Unk1702E0));
         }
         p->data = data;
         p->timer = 0;

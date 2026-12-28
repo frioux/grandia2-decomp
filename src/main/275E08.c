@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sce_sif.h"
 /* G: 8 */
 
 typedef struct SndIopStrmRing {
@@ -40,110 +41,104 @@ typedef struct SndIopStatus {
     u8 unk58[0x28];
     SndIopStrmRing strm[4];
 } SndIopStatus;
-extern SndIopStatus *D_004017A0;
+extern SndIopStatus *sndIopStatus;
 
-typedef struct sceSifDmaData {
-    u32 data;
-    u32 addr;
-    u32 size;
-    u32 mode;
-} sceSifDmaData;
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
-extern s16 D_004017C2;
-extern s16 D_004017C4;
-extern s32 D_004017C8;
-extern s32 D_004017CC;
-extern s32 D_004017D0;
-extern u8 *D_004017E0;
-extern sceSifDmaData D_003F2BA0;
-extern s16 D_00401784;
+extern s16 sndStrmUploadSeq;
+extern s16 sndStrmUploadDmaId;
+extern s32 sndStrmUploadSlot;
+extern s32 sndStrmUploadCount;
+extern s32 sndStrmUploadRemain;
+extern u8 *sndStrmUploadSrc2;
+extern sceSifDmaData sndStrmUploadDmaDesc;
+extern s16 sndIopCmdSeq;
 extern s32 iopCommand(s16 command, s32 a, s32 b, s32 c);
 extern s32 SifDmaStat(s32 id);
 s32 fsPumpWrite();
 s32 fsWrite(s32, s32, s32);
-extern s32 D_004017D4;
+extern s32 sndStrmUploadLastOfs;
 s32 fsWrite(s32 arg0, s32 arg1, s32 arg2) {
     s32 d;
     s16 a1;
     s16 a3;
     s32 n;
 
-    d = D_004017A0->doneSeq - D_004017C2;
+    d = sndIopStatus->doneSeq - sndStrmUploadSeq;
     if (d < -0x7FFF) {
         d += 0x10000;
     }
     if (d < 0) {
         return -0xA;
     }
-    if (fsPumpWrite(D_004017C2) != 0) {
+    if (fsPumpWrite(sndStrmUploadSeq) != 0) {
         return -1;
     }
-    if (D_004017C2 == 0) {
+    if (sndStrmUploadSeq == 0) {
         return -0xB;
     }
-    a1 = D_004017A0->strm[arg0].bufOfs;
-    if (D_004017D4 == a1) {
+    a1 = sndIopStatus->strm[arg0].bufOfs;
+    if (sndStrmUploadLastOfs == a1) {
         return -0xC;
     }
-    a3 = D_004017A0->strm[arg0].bufLen;
-    D_004017C2 = 0;
-    n = D_004017A0->strm[arg0].secNum + arg2;
+    a3 = sndIopStatus->strm[arg0].bufLen;
+    sndStrmUploadSeq = 0;
+    n = sndIopStatus->strm[arg0].secNum + arg2;
     if (a3 < n) {
         return -3;
     }
     n = a3 - a1;
-    D_003F2BA0.data = arg1;
-    D_004017D4 = a1;
-    D_004017D0 = 0;
-    D_003F2BA0.addr = D_004017A0->strm[arg0].bufAdr + (a1 << 11);
+    sndStrmUploadDmaDesc.data = arg1;
+    sndStrmUploadLastOfs = a1;
+    sndStrmUploadRemain = 0;
+    sndStrmUploadDmaDesc.addr = sndIopStatus->strm[arg0].bufAdr + (a1 << 11);
     if (n < arg2) {
         arg2 -= n;
-        D_004017E0 = (u8 *)(arg1 + (n << 11));
-        D_004017D0 = arg2;
+        sndStrmUploadSrc2 = (u8 *)(arg1 + (n << 11));
+        sndStrmUploadRemain = arg2;
     }
-    D_003F2BA0.size = arg2 << 11;
-    D_003F2BA0.mode = 0;
-    D_004017C4 = SifSetDma(&D_003F2BA0, 1);
-    if (D_004017C4 == 0) {
+    sndStrmUploadDmaDesc.size = arg2 << 11;
+    sndStrmUploadDmaDesc.mode = 0;
+    sndStrmUploadDmaId = SifSetDma(&sndStrmUploadDmaDesc, 1);
+    if (sndStrmUploadDmaId == 0) {
         return -2;
     }
-    D_004017C8 = arg0;
-    D_004017CC = arg2;
+    sndStrmUploadSlot = arg0;
+    sndStrmUploadCount = arg2;
     return arg2;
 }
 
 s32 fsPumpWrite() {
-    if (D_004017D0 > 0) {
-        if (D_004017C4 != 0) {
-            if (SifDmaStat(D_004017C4) < 0) {
-                if (iopCommand(0x160, D_004017C8, D_004017CC, 0) <= 0) {
+    if (sndStrmUploadRemain > 0) {
+        if (sndStrmUploadDmaId != 0) {
+            if (SifDmaStat(sndStrmUploadDmaId) < 0) {
+                if (iopCommand(0x160, sndStrmUploadSlot, sndStrmUploadCount, 0) <= 0) {
                     return -3;
                 }
-                D_003F2BA0.data = (u32) D_004017E0;
-                D_004017C2 = D_00401784;
-                D_003F2BA0.addr = D_004017A0->strm[D_004017C8].bufAdr;
-                D_003F2BA0.size = D_004017D0 << 11;
-                D_003F2BA0.mode = 0;
-                D_004017C4 = SifSetDma(&D_003F2BA0, 1);
-                if (D_004017C4 == 0) {
+                sndStrmUploadDmaDesc.data = (u32) sndStrmUploadSrc2;
+                sndStrmUploadSeq = sndIopCmdSeq;
+                sndStrmUploadDmaDesc.addr = sndIopStatus->strm[sndStrmUploadSlot].bufAdr;
+                sndStrmUploadDmaDesc.size = sndStrmUploadRemain << 11;
+                sndStrmUploadDmaDesc.mode = 0;
+                sndStrmUploadDmaId = SifSetDma(&sndStrmUploadDmaDesc, 1);
+                if (sndStrmUploadDmaId == 0) {
                     return -2;
                 }
-                D_004017D0 = 0;
-                D_004017CC = 0;
+                sndStrmUploadRemain = 0;
+                sndStrmUploadCount = 0;
             }
         }
     } else {
-        if (D_004017C4 == 0) {
+        if (sndStrmUploadDmaId == 0) {
             return 0;
         }
-        if (SifDmaStat(D_004017C4) >= 0) {
+        if (SifDmaStat(sndStrmUploadDmaId) >= 0) {
             return 1;
         }
-        if (iopCommand(0x160, D_004017C8, D_004017CC, 0) <= 0) {
+        if (iopCommand(0x160, sndStrmUploadSlot, sndStrmUploadCount, 0) <= 0) {
             return -4;
         }
-        D_004017C4 = 0;
-        D_004017C2 = D_00401784;
+        sndStrmUploadDmaId = 0;
+        sndStrmUploadSeq = sndIopCmdSeq;
         return 0;
     }
     return 1;

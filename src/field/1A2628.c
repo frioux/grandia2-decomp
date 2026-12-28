@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0xC];
@@ -9,8 +10,8 @@ typedef struct {
     s32 count;
 } Menu;
 
-extern s32 D_00236E78; /* texture of the menu parts */
-extern u8 *D_00236E84; /* 0x2C bytes a part */
+extern s32 gTextWork; /* texture of the menu parts */
+extern u8 *gTextTexInfo; /* 0x2C bytes a part */
 extern Menu D_002397C8;
 extern Entry D_00239930[];
 extern Entry D_00239960[];
@@ -30,18 +31,18 @@ static inline s32 button_offset2(s32 i) {
 void MenuSetupStatusLabels(void) {
     s32 i;
 
-    TextFill(D_00236E78, 0, 0x20000);
+    TextFill(gTextWork, 0, 0x20000);
     for (i = 0; i < 4; i++) {
-        (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + i * 0x2C, D_00236E78, 0x8902, 0x200, 0x80);
-        (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239930[i], D_00236E84 + i * 0x2C, 0x88100000 + i, 0x40800000);
+        njSetTextureInfo(gTextTexInfo + i * 0x2C, gTextWork, 0x8902, 0x200, 0x80);
+        njSetTextureName(&D_00239930[i], gTextTexInfo + i * 0x2C, 0x88100000 + i, 0x40800000);
     }
     for (i = 0; i < 2; i++) {
-        (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + button_offset1(i), D_00236E78, 0x8902, 0x100, 0x20);
-        (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239960[i], D_00236E84 + button_offset1(i), 0x88100004 + i, 0x40800000);
+        njSetTextureInfo(gTextTexInfo + button_offset1(i), gTextWork, 0x8902, 0x100, 0x20);
+        njSetTextureName(&D_00239960[i], gTextTexInfo + button_offset1(i), 0x88100004 + i, 0x40800000);
     }
     for (i = 0; i < 4; i++) {
-        (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + button_offset2(i), D_00236E78, 0x8902, 0x20, 0x80);
-        (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239978[i], D_00236E84 + button_offset2(i), 0x88100006 + i, 0x40800000);
+        njSetTextureInfo(gTextTexInfo + button_offset2(i), gTextWork, 0x8902, 0x20, 0x80);
+        njSetTextureName(&D_00239978[i], gTextTexInfo + button_offset2(i), 0x88100006 + i, 0x40800000);
     }
     D_002397C8.entries = D_00239930;
     D_002397C8.count = 0xA;

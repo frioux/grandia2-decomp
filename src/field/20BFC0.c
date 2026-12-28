@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 SndLoadCommonBank();
 extern s32 SndLoadFieldBank();
@@ -24,9 +25,9 @@ void func_0020BFC0(s32 arg0, s32 arg1, s32 arg2) {
     temp_a2 = (s32 *) ((arg1 * 4) + ((u8 *) (&D_0023A8C0)));
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 0)) = arg1;
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 3)) = 1;
-    (*((s32 (**)()) 0x1019AC))(sp, *temp_a2);
-    (*((s32 (**)(void *, s32 *)) 0x1019A8))(sp, STR_00244E88);
-    (*((s32 (**)(s32)) 0x1003A4))(D_0023A34C);
+    strcpy(sp, *temp_a2);
+    (*((s32 (**)(void *, s32 *)) func_0029C1D0Slot))(sp, STR_00244E88);
+    func_00255838(D_0023A34C);
     func_00207950(0x82, sp, &D_248700, 3);
     if (((arg1 == 3) && (func_0020CDE0(2) != 0)) && (func_002075C0(0x19, 3, 1) != 0)) {
         SndLoadFieldBank();

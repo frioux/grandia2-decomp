@@ -1,15 +1,14 @@
 #include "common.h"
+#include "btl_slots.h"
 
-extern u8 D_00100A44[];
-extern u8 D_00101904[];
 
 f32 func_014B0AA8(s32 a0) {
     if (a0 < 24) {
-        return (*(f32 (**)(s32))D_00100A44)((s32)((*(f32 (**)(f32))D_00101904)((f32)a0 / 24.0f - 1.0f) * 65536.0 / 6.283184));
+        return njSin((s32)(acosf((f32)a0 / 24.0f - 1.0f) * 65536.0 / 6.283184));
     } else if (a0 < 80) {
         return 1.0f;
     } else if (a0 < 128) {
-        return (*(f32 (**)(s32))D_00100A44)((s32)((*(f32 (**)(f32))D_00101904)((f32)(a0 - 32) / 48.0f - 1.0f) * 65536.0 / 6.283184));
+        return njSin((s32)(acosf((f32)(a0 - 32) / 48.0f - 1.0f) * 65536.0 / 6.283184));
     } else {
         return 0.0f;
     }

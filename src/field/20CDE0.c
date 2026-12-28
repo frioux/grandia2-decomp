@@ -142,7 +142,7 @@ typedef struct {
 } Party;
 
 extern Entry D_00248580[];
-extern Party D_00239840;
+extern Party gParty;
 extern s32 D_0023A890[];
 extern s32 D_0023A88C;
 extern s32 func_0020CCB0(s32);
@@ -174,7 +174,7 @@ s32 func_0020CF50(s32 id) {
         }
     }
     member = (Member *)func_0020D248(id);
-    count = D_00239840.count;
+    count = gParty.count;
     if (count >= 4) {
         return 0;
     }
@@ -182,17 +182,17 @@ s32 func_0020CF50(s32 id) {
     for (i = 0; i < count; i++) {
         if (key < D_0023A890[((Member *)func_001CEE38(i))->id]) {
             for (j = count - 1; j >= i; j--) {
-                D_00239840.members[j + 1] = D_00239840.members[j];
+                gParty.members[j + 1] = gParty.members[j];
             }
-            D_00239840.members[i] = member;
-            D_00239840.count++;
+            gParty.members[i] = member;
+            gParty.count++;
             return 0;
         }
     }
-    D_00239840.members[count] = member;
-    D_00239840.count++;
+    gParty.members[count] = member;
+    gParty.count++;
     D_0023A88C = 0;
-    at = func_001CF4E8(D_00239840.unk44, 0);
+    at = func_001CF4E8(gParty.unk44, 0);
     {
         PartyModel *model = member->model;
 

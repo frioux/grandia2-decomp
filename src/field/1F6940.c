@@ -19,15 +19,15 @@ typedef struct {
     CharacterSlot slots[1];
 } CharacterPool;
 
-extern CharacterPool *D_002471C0;
-extern u16 D_0023935C;
+extern CharacterPool *fldMoveCmdPool;
+extern u16 fldMoveCmdNextId;
 
 /* takes a free slot of the pool and gives the character the next id */
 Character *func_001F6940(void) {
     s32 i;
 
-    for (i = 0; i < D_002471C0->capacity; i++) {
-        CharacterSlot *slot = &D_002471C0->slots[i];
+    for (i = 0; i < fldMoveCmdPool->capacity; i++) {
+        CharacterSlot *slot = &fldMoveCmdPool->slots[i];
 
         if (slot->used == 0) {
             Character *character;
@@ -35,7 +35,7 @@ Character *func_001F6940(void) {
             slot->character.next = NULL;
             slot->used = 1;
             character = &slot->character;
-            character->id = D_0023935C++;
+            character->id = fldMoveCmdNextId++;
             return &slot->character;
         }
     }

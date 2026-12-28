@@ -28,7 +28,7 @@ typedef struct Chr {
 extern volatile s32 D_00246DA8;
 
 void func_001DA4A8(f32 *, f32, f32, f32);
-s32 func_001D9AA8(Chr *, f32 *, s32, s32);
+s32 ChrTenantMoveToward(Chr *, f32 *, s32, s32);
 
 /* score 1935. Two amounts are kept in registers on the disc, and the sharing of
  * the shared tails differs. */
@@ -161,10 +161,10 @@ s32 func_001D9200(s32 unused, Chr *c, s32 mode, s32 n) {
             }
         }
             if (mode == 3) {
-            func_001D9AA8(c, at, 0x10, 1);
+            ChrTenantMoveToward(c, at, 0x10, 1);
         } else
             if (mode == 4) {
-            func_001D9AA8(c, at, 6, 1);
+            ChrTenantMoveToward(c, at, 6, 1);
         } else
             if (mode == 5) {
             c->vel[0] = 0;

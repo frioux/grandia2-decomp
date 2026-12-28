@@ -1,8 +1,9 @@
 /* Parked: score 8428. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
-extern s32 D_00161B18;
-extern s32 D_00164EC8;
+extern s32 btlUnits;
+extern s32 btlUnitMask;
 extern s32 gItems;
 extern s32 D_00164ECC;
 extern u8 *gPartyMoves;
@@ -113,7 +114,7 @@ s32 func_0010CD10(void *arg0) {
     }
     temp_a1_3 = var_s6 - 1;
     var_s4 = 0;
-    temp_s2 = ((*((s32 *) (((u8 *) arg0) + 0x58))) * 0x254) + (&D_00161B18);
+    temp_s2 = ((*((s32 *) (((u8 *) arg0) + 0x58))) * 0x254) + (&btlUnits);
     if (temp_a1_3 < 0xFU) {
         switch (var_s6) {
             case 1:
@@ -124,7 +125,7 @@ s32 func_0010CD10(void *arg0) {
             case 2:
             case 5:
                 temp_v0 = *((s32 *) (((u8 *) temp_s2) + 0));
-                temp_s0 = (&D_00161B18) + 0x1B18;
+                temp_s0 = (&btlUnits) + 0x1B18;
                 var_s1 = (temp_v0 <= 3) ? (3) : (7);
                 var_s0 = (temp_v0 >= 4) ? (temp_s0 + 0x950) : (temp_s0);
                 if (var_s1 >= 0) {
@@ -132,7 +133,7 @@ s32 func_0010CD10(void *arg0) {
                     if ((*((s32 *) (((u8 *) var_s0) + 0x48))) >= var_s5) {
                         temp_f0 = (*((f32 *) (((u8 *) var_s0) + 0x80))) - (*((f32 *) (((u8 *) temp_s2) + 0x80)));
                         temp_f12 = (*((f32 *) (((u8 *) var_s0) + 0x88))) - (*((f32 *) (((u8 *) temp_s2) + 0x88)));
-                        if ((*((f32 (**)(f32)) 0x100A4C))((temp_f0 * temp_f0) + (temp_f12 * temp_f12)) <= var_f20) {
+                        if (njSqrt((temp_f0 * temp_f0) + (temp_f12 * temp_f12)) <= var_f20) {
                             var_s4 |= 1 << (*((s32 *) (((u8 *) var_s0) + 0)));
                         }
                     }
@@ -145,7 +146,7 @@ s32 func_0010CD10(void *arg0) {
             case 3:
             case 6:
                 temp_v0_2 = *((s32 *) (((u8 *) temp_s2) + 0));
-                temp_s0_2 = (&D_00161B18) + 0x1B18;
+                temp_s0_2 = (&btlUnits) + 0x1B18;
                 var_s1_2 = (temp_v0_2 <= 3) ? (3) : (7);
                 var_s0_2 = (temp_v0_2 >= 4) ? (temp_s0_2 + 0x950) : (temp_s0_2);
                 if (var_s1_2 >= 0) {
@@ -162,11 +163,11 @@ s32 func_0010CD10(void *arg0) {
             case 7:
                 temp_f2 = *((f32 *) (((u8 *) arg0) + 0x80));
                 temp_f3 = *((f32 *) (((u8 *) arg0) + 0x88));
-                temp_s0_3 = (&D_00161B18) + 0x1B18;
+                temp_s0_3 = (&btlUnits) + 0x1B18;
                 sp20 = (*((f32 *) (((u8 *) temp_s2) + 0x80))) - temp_f2;
                 sp28 = (*((f32 *) (((u8 *) temp_s2) + 0x88))) - temp_f3;
                 sp24 = 0;
-                (*((s32 (**)(f32 *, u32, s32, f32, s32, f32)) 0x100AA4))(&sp20, temp_a1_3, temp_a2, temp_f2, 0, temp_f3);
+                (*((s32 (**)(f32 *, u32, s32, f32, s32, f32)) njUnitVectorSlot))(&sp20, temp_a1_3, temp_a2, temp_f2, 0, temp_f3);
                 temp_v0_3 = *((s32 *) (((u8 *) temp_s2) + 0));
                 var_s0_3 = (temp_v0_3 >= 4) ? (temp_s0_3 + 0x950) : (temp_s0_3);
                 var_s1_3 = (temp_v0_3 <= 3) ? (3) : (7);
@@ -179,14 +180,14 @@ s32 func_0010CD10(void *arg0) {
                         sp30 = *((f32 *) (((u8 *) var_s0_3) + 0x80));
                         sp34 = 0;
                         sp38 = *((f32 *) (((u8 *) var_s0_3) + 0x88));
-                        if ((*((f32 (**)(f32 *, void *, s32)) 0x1005C0))(&sp30, sp, 0) <= var_f20) {
+                        if ((*((f32 (**)(f32 *, void *, s32)) njDistanceP2LSlot))(&sp30, sp, 0) <= var_f20) {
                             sp44 = 0;
                             sp40 = (*((f32 *) (((u8 *) var_s0_3) + 0x80))) - (*((f32 *) (((u8 *) arg0) + 0x80)));
                             sp50 = spC;
                             sp54 = sp10;
                             sp58 = sp14;
                             sp48 = (*((f32 *) (((u8 *) var_s0_3) + 0x88))) - (*((f32 *) (((u8 *) arg0) + 0x88)));
-                            if ((*((f32 (**)(f32 *, f32 *)) 0x100730))(&sp40, &sp50) > 0.0f) {
+                            if (njInnerProduct(&sp40, &sp50) > 0.0f) {
                                 var_s4 |= 1 << (*((s32 *) (((u8 *) var_s0_3) + 0)));
                             }
                         }
@@ -202,7 +203,7 @@ s32 func_0010CD10(void *arg0) {
             case 11:
             case 12:
                 if (var_s6 == 0xA) {
-                var_s0_4 = (&D_00161B18) + 0x1B18;
+                var_s0_4 = (&btlUnits) + 0x1B18;
                 var_v0 = temp_a2 > 3;
                 var_a0 = var_s0_4 + 0x950;
                 var_s1_4 = (var_v0 == 0) ? (7) : (3);
@@ -210,7 +211,7 @@ s32 func_0010CD10(void *arg0) {
             }
                 if (var_s6 != 0xC) {
                 temp_v0_4 = *((s32 *) (((u8 *) temp_s2) + 0));
-                var_s0_4 = (&D_00161B18) + 0x1B18;
+                var_s0_4 = (&btlUnits) + 0x1B18;
                 var_a0 = var_s0_4;
                 var_a0 += 0x950;
                 var_v0 = temp_v0_4 < 4;
@@ -218,7 +219,7 @@ s32 func_0010CD10(void *arg0) {
                 block_53:
                 var_s0_5 = (var_v0 == 0) ? (var_a0) : (var_s0_4);
             } else {
-                temp_s0_4 = (&D_00161B18) + 0x1B18;
+                temp_s0_4 = (&btlUnits) + 0x1B18;
                 var_s0_5 = (temp_a2 >= 4) ? (temp_s0_4 + 0x950) : (temp_s0_4);
                 var_s1_4 = (temp_a2 <= 3) ? (3) : (7);
             }
@@ -227,7 +228,7 @@ s32 func_0010CD10(void *arg0) {
                     if ((*((s32 *) (((u8 *) var_s0_5) + 0x48))) >= var_s5) {
                         temp_f0_2 = (*((f32 *) (((u8 *) var_s0_5) + 0x80))) - (*((f32 *) (((u8 *) temp_s2) + 0x80)));
                         temp_f12_2 = (*((f32 *) (((u8 *) var_s0_5) + 0x88))) - (*((f32 *) (((u8 *) temp_s2) + 0x88)));
-                        if ((*((s32 (**)()) 0x100A4C))((temp_f0_2 * temp_f0_2) + (temp_f12_2 * temp_f12_2)) <= var_f20) {
+                        if ((*((s32 (**)()) njSqrtSlot))((temp_f0_2 * temp_f0_2) + (temp_f12_2 * temp_f12_2)) <= var_f20) {
                             var_s4 |= 1 << (*((s32 *) (((u8 *) var_s0_5) + 0)));
                         }
                     }
@@ -238,7 +239,7 @@ s32 func_0010CD10(void *arg0) {
             }
                 break;
             case 13:
-                var_s0_6 = (&D_00161B18) + 0x1B18;
+                var_s0_6 = (&btlUnits) + 0x1B18;
                 var_s1_5 = 0xB;
                 do {
                 if ((*((s32 *) (((u8 *) var_s0_6) + 0x48))) < var_s5) {
@@ -247,7 +248,7 @@ s32 func_0010CD10(void *arg0) {
                     temp_f0_3 = (*((f32 *) (((u8 *) var_s0_6) + 0x80))) - (*((f32 *) (((u8 *) temp_s2) + 0x80)));
                     temp_f12_3 = (*((f32 *) (((u8 *) var_s0_6) + 0x88))) - (*((f32 *) (((u8 *) temp_s2) + 0x88)));
                     var_s1_5 -= 1;
-                    if ((*((s32 (**)()) 0x100A4C))((temp_f0_3 * temp_f0_3) + (temp_f12_3 * temp_f12_3)) <= var_f20) {
+                    if ((*((s32 (**)()) njSqrtSlot))((temp_f0_3 * temp_f0_3) + (temp_f12_3 * temp_f12_3)) <= var_f20) {
                         var_s4 |= 1 << (*((s32 *) (((u8 *) var_s0_6) + 0)));
                     }
                 }
@@ -256,7 +257,7 @@ s32 func_0010CD10(void *arg0) {
             while (var_s1_5 >= 0);
                 break;
             case 15:
-                var_s0_7 = (&D_00161B18) + 0x1B18;
+                var_s0_7 = (&btlUnits) + 0x1B18;
                 var_s1_6 = 0xB;
                 do {
                 var_s1_6 -= 1;
@@ -270,6 +271,6 @@ s32 func_0010CD10(void *arg0) {
         }
     }
     D_00164ECC = (s32) var_s6;
-    D_00164EC8 = var_s4;
+    btlUnitMask = var_s4;
     return var_s4;
 }

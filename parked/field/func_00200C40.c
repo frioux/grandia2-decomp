@@ -8,7 +8,7 @@ typedef struct {
 } ActorRecord;
 
 extern void func_0021A470(s32);
-extern s32 func_0021A488(s32);
+extern s32 FldPointLightGet(s32);
 extern void func_00200968(s32, ActorRecord *);
 
 void func_00200C40(ActorRecord *records, s32 count) {
@@ -26,12 +26,12 @@ void func_00200C40(ActorRecord *records, s32 count) {
             if (record->kind == 0) {
                 empty++;
             } else {
-                func_00200968(func_0021A488(slot++), record);
+                func_00200968(FldPointLightGet(slot++), record);
             }
         }
         if (empty != 0) {
             for (i = 0; i < empty; i++) {
-                func_00200968(func_0021A488(slot++), record);
+                func_00200968(FldPointLightGet(slot++), record);
             }
         }
     }

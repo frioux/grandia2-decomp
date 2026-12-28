@@ -2,6 +2,7 @@
  * after the flag test and keeps the x store ahead of the modulus. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -16,10 +17,10 @@ typedef struct {
 
 extern s8 D_0023718E; /* cursor */
 extern s32 D_00239814;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_002410B8[];
 
-s32 ScriptFlagTest(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 
 void PartyPickDrawCursor(Screen *screen) {
     NJS_SPRITE sprite;
@@ -27,7 +28,7 @@ void PartyPickDrawCursor(Screen *screen) {
     s32 who;
 
     who = screen->member[D_0023718E];
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_002410B8;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -35,12 +36,12 @@ void PartyPickDrawCursor(Screen *screen) {
         Pose *pose = screen->pose[D_0023718E];
 
         if (pose != 0) {
-            if (ScriptFlagTest(0x8F4) != 0 && D_0023718E == 0) {
+            if (EvtScnrFlagGet(0x8F4) != 0 && D_0023718E == 0) {
                 sprite.p.x = pose->position.x + 16.0f;
             } else {
                 sprite.p.x = pose->position.x + 16.0f;
             }
-            sprite.p.y = pose->position.y + 200.0f + (*(f32 (**)(f32))0x100930)(
+            sprite.p.y = pose->position.y + 200.0f + njRoundOff(
                                                               fabsf((f32)((D_00239814 % 72) / 3) - 12.0f));
             sprite.p.z = pose->position.z;
         }
@@ -48,7 +49,7 @@ void PartyPickDrawCursor(Screen *screen) {
     ScreenUnscalePoint(0, &sprite, &point);
     sprite.p.x = point.x;
     sprite.p.y = point.y;
-    if (ScriptFlagTest(0x8F4) != 0 && D_0023718E == 0) {
+    if (EvtScnrFlagGet(0x8F4) != 0 && D_0023718E == 0) {
         sprite.ang = 0;
         sprite.p.x -= 32.0f;
         DrawSprite2D(&sprite, 1, -2.1f, 0x21);

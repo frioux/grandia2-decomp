@@ -16,8 +16,8 @@ s32 func_0026AC48(void *, void *, s32, s32);
 s32 func_0026AEE0(void *, void *, s32, void *);
 s32 func_0026B128(void *, s32 *, void *);
 s32 scePrintf();
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E750C;
 extern s32 D_002E7728;
 extern s32 D_002E8468;
@@ -243,7 +243,7 @@ void __th_PolygonEntry(void *arg0, s32 arg1, void *arg2, s32 arg3) {
             temp_a2_3 = D_00844E88;
             temp_a0_3 = (temp_a2_3 << 5) + ((&D_840388) + 0x10);
             D_00844E88 = temp_a2_3 + 1;
-            *temp_a0_3 = ((*temp_a0_3) | (D_002E718C << 0x1C)) | ((D_002E7190 & 0xF) << 0x18);
+            *temp_a0_3 = ((*temp_a0_3) | (njBlendSrcMode << 0x1C)) | ((njBlendDstMode & 0xF) << 0x18);
             return;
         case 4:
             temp_s0_2 = (&D_840388) + 0x388;

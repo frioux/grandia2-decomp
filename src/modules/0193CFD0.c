@@ -1,13 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100A44[];
-extern u8 D_00101970[];
-extern u8 D_001080C4[];
-extern u8 D_001080D8[];
-extern u8 D_0010813C[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_0193CFD0(s32 a0) {
     s32 v4;
@@ -17,18 +13,18 @@ void func_0193CFD0(s32 a0) {
     v8 = (v4 + 236);
     if (*(f32 *)v8 <= 0.0f) return;
     *(f32 *)v8 = (*(f32 *)v8 - 0.020833334f);
-    M(f32, v8, 0x4) = (((*(f32 (**)(s32))D_00100A44)(((M(s32, v8, 0x8)) * 0x155)) * 2.0f) + 0.5f);
+    M(f32, v8, 0x4) = ((njSin(((M(s32, v8, 0x8)) * 0x155)) * 2.0f) + 0.5f);
     M(s32, v8, 0x8)++;
     if (*(f32 *)v8 <= 0.0f) {
-        (*(s32 (**)(s32))D_001080C4)(M(s32, v8, 0xc));
-        (*(s32 (**)(f32))D_0010813C)(0.0f);
+        func_00121848(M(s32, v8, 0xc));
+        func_001250C8(0.0f);
         vC = 0;
         while (vC < 4) {
-            M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8)) & (-5));
+            M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8)) & (-5));
             vC = (vC + 1);
         }
     } else {
-        (*(s32 (**)(s32, f32))D_001080D8)(M(s32, v8, 0xc), (*(f32 *)v8 * (((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 0.2f) + 0.8f)));
-        (*(s32 (**)(f32))D_0010813C)(*(f32 *)v8);
+        func_00121AB0(M(s32, v8, 0xc), (*(f32 *)v8 * (((((f32)(syRand())) / 32768.0f) * 0.2f) + 0.8f)));
+        func_001250C8(*(f32 *)v8);
     }
 }

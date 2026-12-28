@@ -22,13 +22,13 @@ extern u8 *D_00401A4C;
 extern s32 D_00401A48;
 extern s32 D_00401A50;
 extern s32 *D_00401A54;
-extern s32 D_004017BC;
+extern s32 sndStrmFetchSlot;
 extern char D_004018D8[];
 extern Sound *sdSoundTable;
 extern u8 D_003F4E98[];
 extern u8 D_003F4F80[];
 extern char D_003FE980[];
-extern IopStatus *D_004017A0;
+extern IopStatus *sndIopStatus;
 extern void FlushCache(s32);
 extern void *memcpy(void *, const void *, u32);
 extern s32 func_0029C9D0(const u8 *, const char *, s32);
@@ -51,7 +51,7 @@ s32 sdLoadBank(Request *request) {
     D_00401A4C = request->data;
     D_00401A48 = ((*((s32 *) (request->data + 0xC))) + 0x7FF) / 2048;
     memcpy(D_003F4F80, D_00401A4C, 0x1000);
-    D_004017BC = -0x10;
+    sndStrmFetchSlot = -0x10;
     D_00401A54 = (s32 *) D_003F4F80;
     for (offset = 0x10; offset < 0x1000; offset += 0x10) {
         if (func_0029C9D0(D_00401A4C + offset, D_004018D8, 4) == 0) {
@@ -82,7 +82,7 @@ s32 sdLoadBank(Request *request) {
         return -2;
     }
     iopCommand(0x2D0, D_00401A50, D_00401A48, 0);
-    while (iopUpdate(), D_004017A0->sequence != 10) {
+    while (iopUpdate(), sndIopStatus->sequence != 10) {
         func_00279E00();
     }
     D_004018E0 = 1;

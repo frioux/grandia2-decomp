@@ -30,7 +30,7 @@ extern s32 *D_0024950C;
 extern s32 D_0023A3D4;
 extern s32 D_0023B148;
 extern u8 D_0023B150[];
-extern void func_00233048(s32, s32, s32);
+extern void FileChunkParse(s32, s32, s32);
 extern S21F990Sprite *func_0021F700(s32);
 
 void func_0021F990(s32 base) {
@@ -50,7 +50,7 @@ void func_0021F990(s32 base) {
     D_0023B148 = 1;
     D_00249508 = base;
     D_00249504 = file;
-    func_00233048(base, D_002395A8, (s32) file);
+    FileChunkParse(base, D_002395A8, (s32) file);
     n = D_00249504->count;
     while (n > 0) {
         do {

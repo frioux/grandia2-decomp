@@ -7,10 +7,10 @@ typedef struct {
 } H;
 extern s32 func_00259FA8(H *, u8 *, s32);
 extern void func_00272C20(u8 *, s32, s32, s32);
-extern void *func_00255330(char *, s32);
+extern void *gdFsOpen(char *, s32);
 extern s32 func_00254F70(void *, s32 *);
-extern void func_00255538(void *, s32, u8 *);
-extern void func_00254D90(void *);
+extern void gdFsRead(void *, s32, u8 *);
+extern void gdFsClose(void *);
 extern u8 D_00BBB500[];
 extern char D_003FE4A0[];
 extern void scePrintf(char *, ...);
@@ -29,7 +29,7 @@ s32 func_00272E28(u8 *a, s32 b) {
 
 s32 thTex_fread(char *name) {
     s32 result = 0;
-    void *f = func_00255330(name, 0);
+    void *f = gdFsOpen(name, 0);
     s32 size;
 
     if (f != 0) {
@@ -40,9 +40,9 @@ s32 thTex_fread(char *name) {
                 for (;;) {
                 }
             }
-            func_00255538(f, size >> 11, D_00BBB500);
+            gdFsRead(f, size >> 11, D_00BBB500);
         }
-        func_00254D90(f);
+        gdFsClose(f);
         result = 1;
     }
     return result;

@@ -1,15 +1,15 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 
 s32 SndSetEmitterValue(s32 id, s32 value) {
     s32 i;
     SndEmitter *e;
-    s32 n = D_00237238.emitterCount;
+    s32 n = gSndManager.emitterCount;
 
     for (i = 0; i < n; i++) {
-        e = &D_00237238.emitters[i];
+        e = &gSndManager.emitters[i];
         if (e->sound == id) {
             e->unk6 = value;
             return 1;

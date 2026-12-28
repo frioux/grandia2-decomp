@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 on;
@@ -15,10 +16,10 @@ extern S23B270 D_0023B260;
 extern s8 D_002397FD;
 
 void func_00221DF0(void) {
-    (*((void (**)(s32)) 0x1009A4))(D_0023B17C);
-    (*((void (**)(u8 *, f32, f32)) 0x100694))(D_249518, D_0023B160, D_0023B168);
-    (*((void (**)(u8 *)) 0x1009AC))(D_249518);
-    (*((void (**)(void)) 0x100670))();
+    njSetFogColor(D_0023B17C);
+    (*((void (**)(u8 *, f32, f32)) func_002590D8Slot))(D_249518, D_0023B160, D_0023B168);
+    (*((void (**)(u8 *)) func_0025CCC8Slot))(D_249518);
+    njFogEnable();
     D_0023B270.on = 1;
     D_0023B270.unk8 = 1.25f;
     D_0023B270.unkC = 0;

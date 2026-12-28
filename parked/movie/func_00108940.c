@@ -1,5 +1,6 @@
 // Parked: score 45.
 #include "common.h"
+#include "slots.h"
 #pragma nosched
 
 typedef struct {
@@ -15,12 +16,12 @@ static inline void sendRequest(Request *request, s32 arg0, s32 arg1, s32 arg2) {
     request->unk4 = arg1;
     request->unk0 = arg0;
     request->unk8 = arg2;
-    (*(s32 (**)(Request *))0x10159C)(request);
+    (*(s32 (**)(Request *))func_00256A20_2Slot)(request);
 }
 
 void func_00108940(void) {
     Request request;
 
-    (*(s32 (**)(void *, s32, s32))0x10199C)(&request, 0, 0x20);
+    (*(s32 (**)(void *, s32, s32))memsetSlot)(&request, 0, 0x20);
     sendRequest(&request, 0x38, 5, 2);
 }

@@ -15,8 +15,8 @@ extern u8 D_003F9C80[];
 extern s32 D_004018FC;
 extern s32 D_00401900;
 extern s32 D_00401904;
-extern s32 D_00401924;
-extern s32 D_00401928;
+extern s32 dbgCellWidth;
+extern s32 dbgCellHeight;
 extern s32 func_0028FE98(s32, s32);
 extern s32 func_0028FFC8(s32, s32, s32, s32, s32, u8);
 
@@ -34,7 +34,7 @@ void func_00290110(void) {
 void func_002901C8(u8 *s, s32 x, s32 y, s32 attr) {
     D_00401904 = func_0028FE98(D_00401904, attr);
     while (*s != 0) {
-        D_00401904 = func_0028FFC8(D_00401904, x * D_00401924, y * D_00401928, D_00401924, D_00401928, *s++);
+        D_00401904 = func_0028FFC8(D_00401904, x * dbgCellWidth, y * dbgCellHeight, dbgCellWidth, dbgCellHeight, *s++);
         x++;
     }
 }
@@ -42,7 +42,7 @@ void func_002901C8(u8 *s, s32 x, s32 y, s32 attr) {
 void func_00290250(s32 p, u8 *s, s32 x, s32 y, s32 attr) {
     p = func_0028FE98(p, attr);
     while (*s != 0) {
-        p = func_0028FFC8(p, x * D_00401924, y * D_00401928, D_00401924, D_00401928, *s++);
+        p = func_0028FFC8(p, x * dbgCellWidth, y * dbgCellHeight, dbgCellWidth, dbgCellHeight, *s++);
         x++;
     }
 }

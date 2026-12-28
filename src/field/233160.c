@@ -1,8 +1,8 @@
 #include "common.h"
 
-s32 func_00233160(s32 *, s32);
-void func_00233288(s32 *, u8 *, s32);
-s32 func_00233160(s32 *p, s32 len) {
+s32 FileChunk8Relocate(s32 *, s32);
+void FilePof0Apply(s32 *, u8 *, s32);
+s32 FileChunk8Relocate(s32 *p, s32 len) {
     s32 *end;
     s32 tag;
     s32 size;
@@ -21,7 +21,7 @@ s32 func_00233160(s32 *p, s32 len) {
         qd = q + 2;
         qsize = q[1];
         if (q[0] == 0x30464F50) {
-            func_00233288(p, qd, qsize);
+            FilePof0Apply(p, qd, qsize);
             p = (s32 *)((u8 *)q + (qsize + 8));
         } else {
             p = q;

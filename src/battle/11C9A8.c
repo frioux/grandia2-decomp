@@ -1,9 +1,10 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern void func_0011A2C8(void *, s32);
 extern void func_0012F5B8(s32, f32);
-extern s32 D_00165648[];
+extern s32 btlActingUnit[];
 extern s32 D_001661B0;
 
 void func_0011C9A8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
@@ -20,7 +21,7 @@ void func_0011C9A8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
         var_f1 += 1.0f;
     }
     *((f32 *) (((u8 *) arg0) + 0x68)) = var_f1;
-    if (D_00165648[0] < 0xC) {
+    if (btlActingUnit[0] < 0xC) {
         *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) | 8);
     }
     func_0012F5B8(*((s32 *) (((u8 *) arg0) + 0)), var_f12);
@@ -79,7 +80,7 @@ extern void func_001205C0(s32, f32 *, s32);
 extern void func_001206A8(Unit0011CB08 *, s32, f32, f32, f32);
 extern void func_00117848(s32, s32, s32, s32);
 extern void func_00137438(s32, f32 *);
-extern void func_00138060(s32, f32 *, s32);
+extern void BtlHudDamageNumSpawn(s32, f32 *, s32);
 extern s32 SePlay(s32, f32 *);
 
 /* The sparks, mark and sound of one hit. */
@@ -87,9 +88,9 @@ void func_0011CB08(Reaction0011CB08 *hit) {
     Unit0011CB08 *unit = (Unit0011CB08 *)hit->unit;
     f32 at[3];
 
-    at[0] = unit->x + unit->radius * 0.5f * (*(f32 (**)(s32))0x100A44)(hit->facing);
+    at[0] = unit->x + unit->radius * 0.5f * njSin(hit->facing);
     at[1] = UnitPartPosition(unit->id, 1)[1];
-    at[2] = unit->z + unit->radius * 0.5f * (*(f32 (**)(s32))0x100598)(hit->facing);
+    at[2] = unit->z + unit->radius * 0.5f * njCos(hit->facing);
     if (hit->flags & 0x400) {
         func_0011F6F0(3, unit->id, at, hit->facing);
         func_001205C0(8, at, hit->facing);
@@ -119,7 +120,7 @@ void func_0011CB08(Reaction0011CB08 *hit) {
         }
     }
     if (hit->unkC >= 0) {
-        func_00138060(hit->unkC, at, hit->flags);
+        BtlHudDamageNumSpawn(hit->unkC, at, hit->flags);
         if (hit->unkC == 0) {
             SePlay(0x16, &unit->x);
             return;

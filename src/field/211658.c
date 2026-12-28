@@ -13,7 +13,7 @@ extern f32 D_00249030;
 extern f32 func_002112B0(s32);
 extern void func_00212358(S211658 *, f32);
 
-void func_00211658(S211658 *out, s32 axis, s32 value) {
+void CamScrSetClip(S211658 *out, s32 axis, s32 value) {
     f32 v = func_002112B0(value);
 
     if (value == 0x7FFFFFFF) {

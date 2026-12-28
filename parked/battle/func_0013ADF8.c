@@ -1,7 +1,7 @@
 /* Parked: score 245. The command menu's update (camera, spin, zoom); one branch pair is laid out differently. */
 #include "common.h"
+#include "slots.h"
 
-#define SIN (*(f32 (**)(s32))0x100A44)
 
 typedef struct {
     u8 unk0[0x18];
@@ -55,18 +55,18 @@ typedef struct {
     s8 options;
 } Flags;
 
-extern Menu *D_001703A0;
+extern Menu *btlTargetMenu;
 extern Menu *D_001703A8;
 extern Menu *D_001703B0;
-extern s32 D_00165640;
-extern s32 D_00165648;
-extern Actor D_00161B18[];
-extern Pad D_00161808;
-extern Flags D_00164F50;
+extern s32 btlPhase;
+extern s32 btlActingUnit;
+extern Actor btlUnits[];
+extern Pad btlPads;
+extern Flags btlOptions;
 extern s32 gSpecialBattle;
 extern void func_00126508(void);
 extern void func_0013A110(void);
-extern void func_0013D708(void);
+extern void BtlCmdMenuPointCamCb(void);
 extern void CameraStart(s32, s32, s32, void (*)(void));
 
 static inline void Turn(s32 *remaining, s32 *angle) {
@@ -106,36 +106,36 @@ static inline void Turn(s32 *remaining, s32 *angle) {
 void func_0013ADF8(void) {
     s32 i;
 
-    if (D_001703A0 == 0) {
-        if (D_00165640 != 0x80) {
+    if (btlTargetMenu == 0) {
+        if (btlPhase != 0x80) {
             return;
         }
         if (gSpecialBattle >= 0x65) {
             return;
         }
-        if (D_00165648 < 4 && D_00161B18[D_00165648].unk48 == 0x81) {
+        if (btlActingUnit < 4 && btlUnits[btlActingUnit].unk48 == 0x81) {
             return;
         }
-        if (D_00161808.held & 0x200) {
-            if (D_00164F50.options == 0x11) {
-                D_00164F50.options &= 0xEF;
+        if (btlPads.held & 0x200) {
+            if (btlOptions.options == 0x11) {
+                btlOptions.options &= 0xEF;
                 func_00126508();
             } else {
-                D_00164F50.options = 0x11;
+                btlOptions.options = 0x11;
             }
         }
-        if (D_00164F50.options & 0x10) {
-            Actor *actor = D_00161B18;
+        if (btlOptions.options & 0x10) {
+            Actor *actor = btlUnits;
 
-            if (D_00161808.held & 2) {
-                D_00164F50.options &= 0xEF;
+            if (btlPads.held & 2) {
+                btlOptions.options &= 0xEF;
             }
             for (i = 0; i < 4; i++, actor++) {
                 if (actor->unk48 >= 0x40 && actor->unk1E8 == 0) {
                     break;
                 }
             }
-            if (i < 4 && !(D_00164F50.options & 0xF)) {
+            if (i < 4 && !(btlOptions.options & 0xF)) {
                 return;
             }
             func_00126508();
@@ -143,118 +143,118 @@ void func_0013ADF8(void) {
         }
     } else {
         func_0013A110();
-        if (D_001703A0 == 0) {
+        if (btlTargetMenu == 0) {
             return;
         }
         do {
-            if (D_00161808.pressed & 0x400) {
-                if (D_001703A0->camera <= 0x1FFFF) {
+            if (btlPads.pressed & 0x400) {
+                if (btlTargetMenu->camera <= 0x1FFFF) {
                     CameraStart(6, 0x40, 0, 0);
-                    D_001703A0->camera += 0x20000;
+                    btlTargetMenu->camera += 0x20000;
                 }
-            } else if (D_00161808.released & 0x400) {
-                D_001703A0->camera &= 0xFFF;
+            } else if (btlPads.released & 0x400) {
+                btlTargetMenu->camera &= 0xFFF;
             }
         } while (0);
-        if (D_001703A0->camera <= 0xFFFF) {
-            switch (D_001703A0->camera) {
+        if (btlTargetMenu->camera <= 0xFFFF) {
+            switch (btlTargetMenu->camera) {
                 case 2:
-                    CameraStart(2, 0x40, (s32)D_001703A0->unit, 0);
+                    CameraStart(2, 0x40, (s32)btlTargetMenu->unit, 0);
                     break;
                 case 3:
-                    CameraStart(3, 0x40, (s32)D_001703A0->unit, 0);
+                    CameraStart(3, 0x40, (s32)btlTargetMenu->unit, 0);
                     break;
                 case 8:
-                    CameraStart(8, 0x40, (s32)D_001703A0->unit, 0);
+                    CameraStart(8, 0x40, (s32)btlTargetMenu->unit, 0);
                     break;
                 case 0:
-                    CameraStart(0, 0x40, (s32)D_001703A0->unit, func_0013D708);
+                    CameraStart(0, 0x40, (s32)btlTargetMenu->unit, BtlCmdMenuPointCamCb);
                     break;
             }
-            D_001703A0->camera += 0x10000;
+            btlTargetMenu->camera += 0x10000;
         }
-        if (D_001703A0->state == 0x10) {
-            if (D_001703A0->time < 0x10) {
-                f32 t = 1.0f - SIN(D_001703A0->time << 10);
+        if (btlTargetMenu->state == 0x10) {
+            if (btlTargetMenu->time < 0x10) {
+                f32 t = 1.0f - njSin(btlTargetMenu->time << 10);
 
-                D_001703A0->time++;
-                D_001703A0->y = t * -240.0f + 180.0f;
+                btlTargetMenu->time++;
+                btlTargetMenu->y = t * -240.0f + 180.0f;
             } else {
-                D_001703A0->y = 180.0f;
-                D_001703A0->scroll += 0.25f;
-                if (D_001703A0->scroll > 16.0f) {
-                    D_001703A0->scroll = 0;
+                btlTargetMenu->y = 180.0f;
+                btlTargetMenu->scroll += 0.25f;
+                if (btlTargetMenu->scroll > 16.0f) {
+                    btlTargetMenu->scroll = 0;
                 }
             }
-            if (D_001703A0->spin != 0) {
-                if ((u32)(D_001703A0->spin + 0x200) < 0x401) {
+            if (btlTargetMenu->spin != 0) {
+                if ((u32)(btlTargetMenu->spin + 0x200) < 0x401) {
                     do {
                     } while (0);
-                    D_001703A0->angle = (D_001703A0->kind < 2 ? D_001703A0->index : (D_001703A0->kind - 2) & 3) << 14;
-                    D_001703A0->spin = 0;
-                    if (D_001703A0->rotate == 0) {
-                        D_001703A0->scroll = -1.0f;
+                    btlTargetMenu->angle = (btlTargetMenu->kind < 2 ? btlTargetMenu->index : (btlTargetMenu->kind - 2) & 3) << 14;
+                    btlTargetMenu->spin = 0;
+                    if (btlTargetMenu->rotate == 0) {
+                        btlTargetMenu->scroll = -1.0f;
                     }
                 } else {
-                    Turn(&D_001703A0->spin, &D_001703A0->angle);
+                    Turn(&btlTargetMenu->spin, &btlTargetMenu->angle);
                 }
             }
-            if (D_001703A0->rotate != 0) {
-                if ((u32)(D_001703A0->rotate + 0x200) < 0x401) {
-                    switch (D_001703A0->kind) {
+            if (btlTargetMenu->rotate != 0) {
+                if ((u32)(btlTargetMenu->rotate + 0x200) < 0x401) {
+                    switch (btlTargetMenu->kind) {
                         case 0:
-                            D_001703A0->target = 0;
+                            btlTargetMenu->target = 0;
                             break;
                         case 1:
-                            D_001703A0->target = 0x2020;
+                            btlTargetMenu->target = 0x2020;
                             break;
                         case 2:
-                            D_001703A0->target = 0x8000;
+                            btlTargetMenu->target = 0x8000;
                             break;
                         case 3:
-                            D_001703A0->target = -0x5FE0;
+                            btlTargetMenu->target = -0x5FE0;
                             break;
                     }
-                    D_001703A0->rotate = 0;
-                    if (D_001703A0->spin == 0) {
-                        D_001703A0->scroll = -1.0f;
+                    btlTargetMenu->rotate = 0;
+                    if (btlTargetMenu->spin == 0) {
+                        btlTargetMenu->scroll = -1.0f;
                     }
                 } else {
-                    Turn(&D_001703A0->rotate, &D_001703A0->target);
+                    Turn(&btlTargetMenu->rotate, &btlTargetMenu->target);
                 }
             }
         }
-        if (D_001703A0->state & 0x40) {
-            if (D_00161B18[D_001703A0->unit->unk58].unk0 < 4) {
+        if (btlTargetMenu->state & 0x40) {
+            if (btlUnits[btlTargetMenu->unit->unk58].unk0 < 4) {
                 D_001703A8->unit = (Unit *)((u8 *)D_001703A8->unit + 0x200);
             } else {
                 D_001703B0->unit = (Unit *)((u8 *)D_001703B0->unit - 0x200);
             }
         }
-        switch (D_001703A0->phase) {
+        switch (btlTargetMenu->phase) {
             case 1:
-                D_001703A0->zoom += (1.3f - D_001703A0->zoom) * 0.1f;
-                if (D_001703A0->zoom > 1.2f) {
-                    D_001703A0->phase = 2;
+                btlTargetMenu->zoom += (1.3f - btlTargetMenu->zoom) * 0.1f;
+                if (btlTargetMenu->zoom > 1.2f) {
+                    btlTargetMenu->phase = 2;
                 }
-                D_001703A0->alpha += 0.0625f;
-                if (D_001703A0->alpha > 1.0f) {
-                    D_001703A0->alpha = 1.0f;
+                btlTargetMenu->alpha += 0.0625f;
+                if (btlTargetMenu->alpha > 1.0f) {
+                    btlTargetMenu->alpha = 1.0f;
                 }
                 break;
             case 2:
-                D_001703A0->zoom -= (1.3f - D_001703A0->zoom) * 0.1f;
-                if (D_001703A0->zoom < 1.0f) {
-                    D_001703A0->zoom = 1.0f;
-                    D_001703A0->phase = 3;
+                btlTargetMenu->zoom -= (1.3f - btlTargetMenu->zoom) * 0.1f;
+                if (btlTargetMenu->zoom < 1.0f) {
+                    btlTargetMenu->zoom = 1.0f;
+                    btlTargetMenu->phase = 3;
                 }
                 break;
             case 4:
-                D_001703A0->alpha -= 0.125f;
-                D_001703A0->zoom += 0.1f;
-                if (D_001703A0->alpha < 0.0f) {
-                    D_001703A0->alpha = 0.0f;
-                    D_001703A0->phase = 0;
+                btlTargetMenu->alpha -= 0.125f;
+                btlTargetMenu->zoom += 0.1f;
+                if (btlTargetMenu->alpha < 0.0f) {
+                    btlTargetMenu->alpha = 0.0f;
+                    btlTargetMenu->phase = 0;
                 }
                 break;
         }

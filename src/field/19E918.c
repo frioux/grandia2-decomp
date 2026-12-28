@@ -4,7 +4,7 @@ extern void func_00208BF0(s32);
 extern s32 D_00236E6C;
 extern u16 *D_00236E70; /* character codes by number */
 extern s32 D_00236E74;
-extern s32 D_00236E78;
+extern s32 gTextWork;
 
 void TextFree(s32 arg0) {
     if (arg0 != 0) {
@@ -12,10 +12,10 @@ void TextFree(s32 arg0) {
         func_00208BF0((s32)D_00236E70);
         func_00208BF0(D_00236E74);
     }
-    func_00208BF0(D_00236E78);
+    func_00208BF0(gTextWork);
 }
 
-extern u8 D_00236DF8;   /* the text is single byte */
+extern u8 gMsgWideFont;   /* the text is single byte */
 
 /* The font code of the character at `text`; returns which font it is in. */
 s32 FontCodeFromChar(u16 *out, u16 *text) {
@@ -29,7 +29,7 @@ s32 FontCodeFromChar(u16 *out, u16 *text) {
     } else {
         code = *text;
     }
-    if (D_00236DF8 == 0) {
+    if (gMsgWideFont == 0) {
         *out = D_00236E70[code];
         if ((*out) <= 0x889E) {
             font = 2;

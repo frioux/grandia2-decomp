@@ -7,7 +7,7 @@ typedef struct {
     u8 pad8[0x200];
 } Slot0010A498;
 
-extern Slot0010A498 D_00163A88[];
+extern Slot0010A498 btlEnemies[];
 extern u8 D_001655DC[];
 
 void func_0010A498(void) {
@@ -16,14 +16,14 @@ void func_0010A498(void) {
     u8 *p;
     Slot0010A498 *slot;
     for (i = 0; i < 8; i++) {
-        D_00163A88[i].index = i;
-        D_00163A88[i].code = 0;
+        btlEnemies[i].index = i;
+        btlEnemies[i].code = 0;
     }
     p = D_001655DC;
     for (i = 0; i < 8; i++, p++) {
         do {
             if ((*p) != 0) {
-                slot = D_00163A88;
+                slot = btlEnemies;
                 for (j = 0; j < 8; j++) {
                     if (slot->code == 0) {
                         slot->code = *p;

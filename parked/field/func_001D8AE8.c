@@ -1,5 +1,6 @@
 /* Score 60: one load is a slot early. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -48,7 +49,7 @@ typedef struct {
 } Act001D8AE8;
 
 extern void func_001DA4A8(f32 dist, f32 pitch, f32 yaw, f32 *out);
-extern s32 func_001D9AA8(Act001D8AE8 *o, f32 *pos, s32 arg2, s32 arg3);
+extern s32 ChrTenantMoveToward(Act001D8AE8 *o, f32 *pos, s32 arg2, s32 arg3);
 
 s32 func_001D8AE8(void *arg0, Act001D8AE8 *o, s32 range, s32 arg3) {
     f32 v[4];
@@ -67,7 +68,7 @@ s32 func_001D8AE8(void *arg0, Act001D8AE8 *o, s32 range, s32 arg3) {
         o->unk30 = 0;
         o->unk1C = o->unk2C = (arg3 << 1) + 0x40;
         a = 180 - (s32)(m->ang[1] * 360.0 / 65536.0);
-        r2 = (*(s32 (**)(void))0x101970)() % 90 - 44;
+        r2 = syRand() % 90 - 44;
         o->angle = a - r2;
         o->flags = (o->flags & 0xFBFF) | 0x2000;
     } else {
@@ -77,7 +78,7 @@ s32 func_001D8AE8(void *arg0, Act001D8AE8 *o, s32 range, s32 arg3) {
     o->pos[0] = o->model->pos[0] + v[0] * dist;
     o->pos[1] = 0;
     o->pos[2] = o->model->pos[2] + v[2] * dist;
-    func_001D9AA8(o, o->pos, dist, 1);
+    ChrTenantMoveToward(o, o->pos, dist, 1);
     if (dist == 1.0f || dist == 0.0f) {
         o->unk20 = o->unk18 = 0.1f;
     }

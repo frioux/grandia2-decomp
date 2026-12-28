@@ -13,8 +13,8 @@ typedef struct {
     u8 *text;
 } Box;
 
-extern u8 D_00236DF8;
-extern u8 D_00236DF9;
+extern u8 gMsgWideFont;
+extern u8 gMsgTextColor;
 
 s32 FontIsHalfWidth(u16 code);
 void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
@@ -40,9 +40,9 @@ u8 *TextDrawPage(Box *box, s32 small) {
     box->y = 0;
     if (gWin.flags & WIN_CHOICE) {
         if ((gWin.line >> 1) == gWin.choice) {
-            D_00236DF9 = 0xEF;
+            gMsgTextColor = 0xEF;
         } else {
-            D_00236DF9 = 0xF;
+            gMsgTextColor = 0xF;
         }
     }
     do {
@@ -59,8 +59,8 @@ u8 *TextDrawPage(Box *box, s32 small) {
         }
         three = 3; /* a variable: the codegen depends on it */
         FontDrawGlyph(code, 0x200, gWin.x + box->x, gWin.line * 0xC);
-        D_00236DF8 = FontIsHalfWidth(code);
-        if (D_00236DF8 == 0) {
+        gMsgWideFont = FontIsHalfWidth(code);
+        if (gMsgWideFont == 0) {
             gWin.x = (u32)(left + right + 3) >= 0x1A ? gWin.x + 0x18 : gWin.x + ((u16)left + (u16)right) + three;
         } else {
             gWin.x = (u32)(left + right + three) >= 0xE ? gWin.x + 0xE : gWin.x + ((u16)left + (u16)right) + three;
@@ -71,9 +71,9 @@ u8 *TextDrawPage(Box *box, s32 small) {
             gWin.line += 2;
             if (small != 0) {
                 if ((gWin.line >> 1) == gWin.choice) {
-                    D_00236DF9 = 0xEF;
+                    gMsgTextColor = 0xEF;
                 } else {
-                    D_00236DF9 = 0xF;
+                    gMsgTextColor = 0xF;
                 }
             }
         }

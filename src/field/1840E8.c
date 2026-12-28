@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 gDebugScenarioPage;
 extern void DebugScenarioSelect(void);
@@ -8,7 +9,7 @@ extern void func_00184998(void);
 extern void func_00184C40(s32);
 
 s32 DebugScenarioPage(void) {
-    (*(s32 (**)(s32, char *))0x100810)(0x20002, STR_0023DB00);
+    (*(s32 (**)(s32, char *))njPrintSlot)(0x20002, STR_0023DB00);
     switch (gDebugScenarioPage) {
     case 0:
         DebugScenarioSelect();

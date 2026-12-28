@@ -15,7 +15,7 @@ void njSec(void) {
     scePrintf(D_003FCE70);
 }
 
-void func_0025C598(f32 x, f32 y) {
+void njSetAspect(f32 x, f32 y) {
     D_002E6BC0 = x;
     D_002E6BC4 = y;
     func_0026D240();

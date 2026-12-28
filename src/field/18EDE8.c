@@ -1,12 +1,7 @@
 #include "common.h"
+#include "slots.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
 extern s32 gDebugPage;
 
 inline static u64 DebugFlagBit(u64 v, s32 n) {
@@ -45,7 +40,7 @@ extern Move D_00236C68;
 extern Move D_00236C78;
 extern char D_0023F390[];
 extern Character *func_001D5238(s32);
-extern s32 func_001F7758(Character *, f32 *, s32, f32);
+extern s32 FldObjMoveTo(Character *, f32 *, s32, f32);
 extern s32 func_001F78D0(Object *, f32 *, s32, f32);
 extern s32 FieldGetState(void);
 extern Object *func_0020D248(s32);
@@ -74,7 +69,7 @@ void DebugCharacterMovePage(void) {
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30007, STR_0023F648, move->pos[0]);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30008, STR_0023F658, move->pos[1]);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, STR_0023F668, move->pos[2]);
-    (*(void (**)(s32, const char *, ...))0x100810)(0x3000A, STR_0023F678, move->frames);
+    njPrint(0x3000A, STR_0023F678, move->frames);
     if (!found) {
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, STR_0023F688);
     } else {
@@ -204,7 +199,7 @@ void DebugCharacterMovePage(void) {
                             character->model->position[1] = pos[1];
                             character->model->position[2] = pos[2];
                         } else {
-                            func_001F7758(character, pos, 0, frames);
+                            FldObjMoveTo(character, pos, 0, frames);
                         }
                     } else {
                         if (frames == 0.0f) {

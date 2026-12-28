@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -43,8 +44,8 @@ typedef struct {
 extern u8 *D_00249458;
 extern u8 *D_0024945C;
 extern s32 D_0023AF5C;
-extern void func_002148A8(S219120Vec *, S219120Vec *);
-extern void func_00214410(void *);
+extern void MtxTransformFull(S219120Vec *, S219120Vec *);
+extern void MtxLoad(void *);
 
 void func_00219120(void) {
     S219120Vec v;
@@ -63,7 +64,7 @@ void func_00219120(void) {
     v.y = *(f32 *)(D_0024945C + 0x64);
     v.z = *(f32 *)(D_0024945C + 0x68);
     v.w = 0.0f;
-    func_002148A8(&v, &v);
+    MtxTransformFull(&v, &v);
     *(u16 *)(camera + 0x40) = 1;
     draw = (S219120Draw *)(camera + 0x40);
     *(f32 *)(camera + 0x44) = v.x;
@@ -91,32 +92,32 @@ void func_00219120(void) {
             v.y = src->position[1];
             v.z = src->position[2];
             v.w = 1.0f;
-            func_002148A8(&v, &v);
+            MtxTransformFull(&v, &v);
         } else {
             if (src->flags & 2) {
                 v.x = src->position[0];
                 v.y = src->position[1];
                 v.z = src->position[2];
                 v.w = 1.0f;
-                (*(void (**)(void))0x10087C)();
-                func_00214410(src->target);
-                func_002148A8(&v, &v);
-                (*(void (**)(void))0x10080C)();
+                (*(void (**)(void))njPushMatrixExSlot)();
+                MtxLoad(src->target);
+                MtxTransformFull(&v, &v);
+                njPopMatrixEx();
             } else if (target->flags & 0x80) {
-                (*(void (**)(void))0x10087C)();
-                func_00214410(target->matrix);
+                (*(void (**)(void))njPushMatrixExSlot)();
+                MtxLoad(target->matrix);
                 v.x = src->position[0] + target->offset[0];
                 v.y = src->position[1] + target->offset[1];
                 v.z = src->position[2] + target->offset[2];
                 v.w = 1.0f;
-                func_002148A8(&v, &v);
-                (*(void (**)(void))0x10080C)();
+                MtxTransformFull(&v, &v);
+                njPopMatrixEx();
             } else {
                 v.x = src->position[0] + target->offset[0];
                 v.y = src->position[1] + target->offset[1];
                 v.z = src->position[2] + target->offset[2];
                 v.w = 1.0f;
-                func_002148A8(&v, &v);
+                MtxTransformFull(&v, &v);
             }
         }
         draw->active = 1;

@@ -1,13 +1,14 @@
 #include "common.h"
+#include "slots.h"
 
-extern s32 D_0023BAD0;
+extern s32 mcReqQueue;
 extern void func_00233A28(volatile unsigned long long);
 extern void func_00233CB0(void *);
 extern s32 D_0023BAD4;
 
 void func_00233A88(s32 arg0) {
-    *(s32 *)((u8 *)(&(&D_0023BAD0)[D_0023BAD0]) + 4) = arg0;
-    D_0023BAD0 += 1;
+    *(s32 *)((u8 *)(&(&mcReqQueue)[mcReqQueue]) + 4) = arg0;
+    mcReqQueue += 1;
 }
 
 void func_00233AB0(void) {
@@ -24,7 +25,7 @@ void func_00233AB0(void) {
     temp_s4 = *(*((s32 **) 0x1020C0));
     var_a0 = 0;
     temp_s6 = *(*((s32 **) 0x1020BC));
-    temp_s5 = D_0023BAD0;
+    temp_s5 = mcReqQueue;
     if (temp_s5 > 0) {
         var_v0 = 0 * 4;
         do {
@@ -36,7 +37,7 @@ void func_00233AB0(void) {
                     var_v0_2 = var_s1 * 0x44;
                     temp_s0 = var_v0_2 + temp_s6;
                     if (((*((s32 *) (((u8 *) temp_s0) + 0))) == temp_s3) && ((*((u16 *) (((u8 *) temp_s0) + 0x40))) == 0)) {
-                        (*((s32 (**)(void *)) 0x1008B4))(temp_s0);
+                        njReleaseTextureNum(temp_s0);
                         func_00233CB0(temp_s0);
                     }
                     var_s1 += 1;
@@ -51,7 +52,7 @@ void func_00233AB0(void) {
         }
         while (var_a0 < temp_s5);
     }
-    D_0023BAD0 = 0;
+    mcReqQueue = 0;
     func_00233A28(var_a0);
 }
 
@@ -63,10 +64,10 @@ typedef struct  {
 s32 func_00233BC8(s32 arg0) {
     int new_var;
     s32 i;
-    new_var = ((S23BAD0 *) &D_0023BAD0)->count;
+    new_var = ((S23BAD0 *) &mcReqQueue)->count;
     for (i = 0; i < new_var; i++) {
-        if (((S23BAD0 *) &D_0023BAD0)->ids[i] == arg0) {
-            ((S23BAD0 *) &D_0023BAD0)->ids[i] = 0;
+        if (((S23BAD0 *) &mcReqQueue)->ids[i] == arg0) {
+            ((S23BAD0 *) &mcReqQueue)->ids[i] = 0;
             return 0;
         }
     }

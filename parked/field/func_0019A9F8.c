@@ -36,7 +36,7 @@ Field *func_001FCDD8(void);
 Model *func_001D5238(u8 id);
 Effect *func_0020DDB8(u8 id);
 void PartyPickReset(void);
-s32 func_00207688(s32 a, s32 b);
+s32 FldInputLockSet(s32 a, s32 b);
 
 void func_0019A9F8(Party *party)
 {
@@ -82,5 +82,5 @@ void func_0019A9F8(Party *party)
   }
 
   PartyPickReset();
-  func_00207688(1, new_var2);
+  FldInputLockSet(1, new_var2);
 }

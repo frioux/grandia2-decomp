@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -25,10 +26,10 @@ typedef struct {
 void func_0014FC00(Object *object) {
     Shape *shape = object->work->shape;
 
-    (*(s32 (**)(void))0x10087C)();
-    (*(s32 (**)(s32, f32, f32, f32))0x100A74)(0, shape->x, shape->y, shape->z);
-    (*(s32 (**)(s32, s32))0x100924)(0, object->angle);
-    (*(void (**)(s32, s32))0x10091C)(0, shape->unk48);
-    (*(s32 (**)(void *))0x100478)(shape->model);
-    (*(s32 (**)(void))0x10080C)();
+    njPushMatrixEx();
+    (*(s32 (**)(s32, f32, f32, f32))njTranslateSlot)(0, shape->x, shape->y, shape->z);
+    njRotateY(0, object->angle);
+    njRotateX(0, shape->unk48);
+    njCnkEasyDrawObject(shape->model);
+    (*(s32 (**)(void))njPopMatrixExSlot)();
 }

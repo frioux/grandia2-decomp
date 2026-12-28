@@ -41,7 +41,7 @@ typedef struct OccFoe {
     void *area;
 } OccFoe;
 
-OccChr *func_001D51C8(s32);
+OccChr *ChrTenantGet(s32);
 OccFoe *func_0020D248(s32);
 OccFoe *func_001CEE38(s32);
 void *func_001E1B18(s32);
@@ -49,7 +49,7 @@ s32 func_001F32C8(s32, s32);
 s32 func_001F33D8(s16, s16, s32);
 void func_001E7800(void *, s32, s32);
 void func_001E7620(void *, s32);
-void func_001F7758(void *, f32 *, s32, f32);
+void FldObjMoveTo(void *, f32 *, s32, f32);
 void func_001F78D0(void *, f32 *, s32, f32);
 
 void func_001EEEE0(OccEntry *o) {
@@ -73,7 +73,7 @@ void func_001EEEE0(OccEntry *o) {
     }
     switch (a->target) {
     case 0: {
-        OccChr *c = func_001D51C8(a->id);
+        OccChr *c = ChrTenantGet(a->id);
         OccModel *m;
         if (c == 0 || (m = c->model) == 0) {
             break;
@@ -94,7 +94,7 @@ void func_001EEEE0(OccEntry *o) {
             if (a->mode != 0) {
                 return;
             }
-            func_001F7758(c, a->pos, fl, a->speed);
+            FldObjMoveTo(c, a->pos, fl, a->speed);
             NO_TAIL_CALL();
             return;
         }
@@ -202,7 +202,7 @@ void func_001EEEE0(OccEntry *o) {
         break;
     case 6: {
         OccFoe *lead = func_001CEE38(0);
-        OccChr *c = func_001D51C8(a->id);
+        OccChr *c = ChrTenantGet(a->id);
         if (c != 0) {
             if (lead != 0) {
                 c->model->pos[0] = lead->model->pos[0];

@@ -5,8 +5,8 @@
 typedef struct {
     s32 w[3];
 } Block12;
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 s32 func_01591400(s32 a0, s32 a1, s32 a2) {
     s32 vC;
@@ -18,9 +18,9 @@ s32 func_01591400(s32 a0, s32 a1, s32 a2) {
     v38 = 0;
     v34 = 0;
     v30 = 0;
-    vC = *((s32 *) D_001082F8);
+    vC = *((s32 *) btlUnitsPtr);
     while (v30 < 12) {
-        if ((*((u32 *) (*((s32 *) D_00108338)))) & (1 << v30)) {
+        if ((*((u32 *) (*((s32 *) btlUnitMaskPtr)))) & (1 << v30)) {
             if (!v38) {
                 *((Block12 *) ((u8 *) v20)) = M(Block12, vC, 128);
                 *((Block12 *) ((u8 *) v10)) = *((Block12 *) ((u8 *) v20));

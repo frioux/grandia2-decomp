@@ -1,3 +1,4 @@
+#include "btl_slots.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -8,12 +9,8 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_00100730[];
-extern u8 D_00100AA4[];
-extern u8 D_0010190C[];
-extern u8 D_00108064[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 void func_01241460(s32 a0, s32 a1, s32 a2, s32 a3)
 {
   s32 v10;
@@ -73,13 +70,13 @@ void func_01241460(s32 a0, s32 a1, s32 a2, s32 a3)
   {
     u8 b[8];
   } *) a2)[a3]));
-  v40 = *((s32 *) D_001082F8);
+  v40 = *((s32 *) btlUnitsPtr);
   while (((u32) v10) < v14)
   {
     switch (*((s32 *) v10))
     {
       case 0:
-        if ((*((u32 *) (*((s32 *) D_00108338)))) & (1 << (*((s32 *) v40))))
+        if ((*((u32 *) (*((s32 *) btlUnitMaskPtr)))) & (1 << (*((s32 *) v40))))
       {
         (*((s32 *) v10))++;
       }
@@ -101,8 +98,8 @@ void func_01241460(s32 a0, s32 a1, s32 a2, s32 a3)
         u8 pad[0x88];
         f32 v;
       } *) v40)->v - v28;
-        (*((s32 (**)(s32)) D_00100AA4))((u8 *) (&v30));
-        if ((*((f32 (**)(s32, s32)) D_00100730))((u8 *) (&v30), a1 + 32) <= 0.0f)
+        njUnitVector((u8 *) (&v30));
+        if (njInnerProduct((u8 *) (&v30), a1 + 32) <= 0.0f)
       {
         ((struct 
         {
@@ -120,7 +117,7 @@ void func_01241460(s32 a0, s32 a1, s32 a2, s32 a3)
         s32 v;
       } *) v10)->v)
       {
-        (*((s32 (**)(s32, s32, s32)) D_00108064))(a0, v40, (s32) ((((double) (*((f32 (**)(f32, f32)) D_0010190C))(((struct 
+        func_0011CE28(a0, v40, (s32) ((((double) atan2f(((struct 
         {
           u8 pad[0x80];
           f32 v;

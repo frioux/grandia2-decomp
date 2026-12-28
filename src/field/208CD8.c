@@ -1,4 +1,5 @@
 #include "field_heap.h"
+#include "slots.h"
 
 /* records a block allocated elsewhere */
 void func_00208CD8(void *block) {
@@ -14,8 +15,8 @@ void func_00208D08(void) {
 
     for (i = D_0023A440.count - 1; i >= 0; i--) {
         if (D_0023A440.entries[i].block != NULL) {
-            (*(void (**)(void *)) 0x101798)(D_0023A440.entries[i].block);
-            (*(void (**)(s32 *, s32 *)) 0x1017B8)(&free, &largest);
+            memFree(D_0023A440.entries[i].block);
+            func_0025F2C8(&free, &largest);
         }
         D_0023A440.entries[i].block = NULL;
         D_0023A440.entries[i].size = 0;

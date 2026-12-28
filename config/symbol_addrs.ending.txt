@@ -1,4 +1,4 @@
-// Names in ENDING.BIN (name = address;)
+// Names in ENDING.BIN (name = address,)
 // Software floating point (src/lib/fp-bit.c): GCC's fp-bit.c routines,
 // recognised by their code.
 __pack_d = 0x0017E098;
@@ -34,3 +34,24 @@ __extendsfdf2 = 0x0017F930;
 __thenan_df = 0x00183238;
 __thenan_sf = 0x00183250;
 __muldi3 = 0x0017F970; // called for 64-bit multiplies by __muldf3
+
+// Named by tools/rename.py (config/renames.txt).
+EvtScnrFind = 0x0017D760; // paired with the donor tree's function of this name (same code, 2 pairings)
+EvtMsgGetLine = 0x0017D7C0; // paired with the donor tree's function of this name (same code, 1 pairing)
+endingFade = 0x0017FAB0; // the ending's fade
+endingSndManager = 0x0017FBC0; // the ending program's sound manager, the same layout as the field's
+MtxTransform = 0x0017D920; // transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+MtxTransformInPlace = 0x0017DAB0; // MtxTransform of a vector onto itself
+MtxLoad = 0x0017DAC0; // copies 16 floats into the current matrix
+MtxSetTranslationVec = 0x0017DAF8; // writes the transformed point into the translation row
+MtxRotateXYZ = 0x0017DB58; // multiplies the current matrix by the rotation of three angles
+MtxTransScale = 0x0017DCE0; // prints trans_scale
+MtxTranslateVec = 0x0017DD08; // calls MtxSetTranslationVec
+MtxTranslate = 0x0017DD10; // MtxTranslateVec of x, y, z
+MtxRotateVec = 0x0017DD48; // MtxRotateXYZ of three angles in an array
+MtxScaleV = 0x0017DD68; // calls njScaleV
+MtxScale = 0x0017DD90; // prints mtrx_scl
+MtxPushMatrix = 0x0017DDE8; // prints field/matrix_op_ps2.c [PushMatrix]
+MtxSinCos = 0x0017DE50; // sine and cosine of a 16-bit angle
+InvSqrt = 0x0017DF20; // one over the square root
+MtxTransformFull = 0x0017DF58; // MtxTransform with w

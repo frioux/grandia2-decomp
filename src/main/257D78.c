@@ -15,7 +15,7 @@ void njCombination(void) {
     scePrintf(D_003FC290);
 }
 
-void func_00257D98(s32 arg0) {
+void njControl3D(s32 arg0) {
     if (arg0 & 0x40000000) {
         D_002E7150 ^= arg0 & 0x3FF00000;
         return;
@@ -23,6 +23,6 @@ void func_00257D98(s32 arg0) {
     D_002E6BD8 = arg0;
 }
 
-f32 func_00257DD0(s32 x) {
+f32 njCos(s32 x) {
     return cosf(x * 6.283184 / 65536.0);
 }

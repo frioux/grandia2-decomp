@@ -6,7 +6,7 @@ extern s32 func_0025EE58(void *, s32);
 extern s32 func_0025EE40(void);
 extern void func_0025EE48(void);
 extern void func_00251C28(void *, s32, s32, s32);
-extern void func_0025AE08(s32, const char *);
+extern void njPrintC(s32, const char *);
 extern void *D_002E4FD0;
 extern char D_003FAB00[];
 
@@ -33,6 +33,6 @@ void func_00251AD0(u8 *font, void *text, s16 c, s16 x, s16 y) {
         }
         func_0025EE48();
     } else {
-        func_0025AE08(0xA0003, D_003FAB00);
+        njPrintC(0xA0003, D_003FAB00);
     }
 }

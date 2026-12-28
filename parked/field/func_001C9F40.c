@@ -23,14 +23,14 @@ typedef struct {
 
 extern Set1C9F40 *D_0023A380;
 extern Skill1C9F40 *D_0023A37C;
-extern Pack1C9F40 *D_0023A358;
+extern Pack1C9F40 *gSaveData;
 extern s32 ScriptVarCompare(s32 a, s32 b, s32 value, s32 op);
 
 /* raise the level of a member's skill */
 s32 func_001C9F40(s16 member, s16 slot) {
     Set1C9F40 *set = &D_0023A380[member + 1];
     Skill1C9F40 *skill = &D_0023A37C[set->slot[slot].skill];
-    Pack1C9F40 *pack = D_0023A358;
+    Pack1C9F40 *pack = gSaveData;
     s32 level = set->slot[slot].level;
     if (level >= 5) {
         return -1;

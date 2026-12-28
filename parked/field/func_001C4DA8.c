@@ -97,12 +97,12 @@ typedef struct  {
 } Number;
 extern NJS_TEXANIM D_00238370[];
 extern NJS_TEXANIM D_002410E0[];
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
-extern MovingWindow *D_0023848C;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
+extern MovingWindow *gMovingWindows;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
-extern Chara *D_0023A360;
+extern Chara *gMembers;
 extern s32 *D_00246C0C;
 extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
@@ -121,7 +121,7 @@ void func_001C4DA8(void) {
     NJS_SPRITE sprite;
     Chara chara[2];
     Number number;
-    MovingWindow *window = D_0023848C;
+    MovingWindow *window = gMovingWindows;
     s32 category = D_00246BC8.category;
     s32 selected = D_00246BC8.selected;
     s32 multiple = D_00246BC8.multiple;
@@ -130,7 +130,7 @@ void func_001C4DA8(void) {
     s32 k;
     s32 member;
     s32 change;
-    sprite.tlist = &D_002397D8;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00238370;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -153,7 +153,7 @@ void func_001C4DA8(void) {
         member = D_002373A0[i];
         k = 0;
         if (func_001C8838(member, D_00246C0C[(category << 8) + selected]) != 0) {
-            Chara *source = &D_0023A360[member];
+            Chara *source = &gMembers[member];
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[1], source, 0x6C);
             func_001C9288(&chara[0], 0, 0, 0, 3);
@@ -165,7 +165,7 @@ void func_001C4DA8(void) {
             number.digits = 3;
             number.wide = 0;
             for (; k < 4; k++) {
-                sprite.tlist = &D_002397D0;
+                sprite.tlist = &gMenuTexList;
                 sprite.tanim = D_002410E0;
                 sprite.p.x = (window[4].window.x + 120.0f) + (i * 120);
                 sprite.p.y = (window[4].window.y + (k * 24)) + 4.0f;
@@ -203,7 +203,7 @@ void func_001C4DA8(void) {
                         break;
                 }
                 if (change != 0) {
-                    sprite.tlist = &D_002397D8;
+                    sprite.tlist = &gMenuTextTexList;
                     sprite.tanim = D_00238370;
                     DrawSprite2D(&sprite, 5, -16.0f, 0x22);
                     sprite.p.x += 24.0f;

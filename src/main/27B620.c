@@ -6,11 +6,11 @@ extern void iopUpdate();
 extern void func_00279E00();
 extern void func_0027B068();
 
-s32 func_0027B620(void) {
+s32 sdLoading(void) {
     return D_004018E0;
 }
 
-void func_0027B628(void) {
+void sdFlush(void) {
     if (D_004018E0 != 0) {
         do {
             iopUpdate();

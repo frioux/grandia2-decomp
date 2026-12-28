@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 CamScriptNextCommand(s32);
 extern s32 D_00236C48;
@@ -39,7 +40,7 @@ typedef struct {
     s32 arg[6];
 } Command;
 
-#define Name(buffer, name) (*(void (**)(char *, const char *))0x101998)(buffer, name)
+#define Name(buffer, name) (*(void (**)(char *, const char *))sprintfSlot)(buffer, name)
 
 /* writes a camera script command as text and returns the one after it */
 u8 *func_0018DA98(char *buffer, Command *command) {

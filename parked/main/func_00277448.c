@@ -26,15 +26,15 @@ extern Info D_00401850;
 extern s32 D_00401858;
 extern s32 D_0040185C;
 extern s32 D_00401824;
-extern s8 D_00401781;
+extern s8 sndMovieStreaming;
 extern s32 D_0040186C;
 extern s32 D_00401828;
 extern s32 D_00401A04;
 extern s32 D_00401A08;
 extern s32 D_00401A2C;
-extern IopStatus *D_004017A0;
+extern IopStatus *sndIopStatus;
 extern char D_011406C0[];
-extern u8 D_003F3698[];
+extern u8 movVideoDec[];
 extern u8 D_00F75E80[];
 extern s32 fsDiscStatus(s32);
 extern s32 fsFind(char *, Info *);
@@ -71,10 +71,10 @@ s32 func_00277448(void) {
         goto bump;
     case 3:
         if (D_00401824 != 0) {
-            if (D_004017A0->skip != 0) {
+            if (sndIopStatus->skip != 0) {
                 D_00401824 = -0x40;
             }
-            if (D_004017A0->stop > 0) {
+            if (sndIopStatus->stop > 0) {
                 D_00401824 = -0x41;
             }
             if (D_00401824 < 0) {
@@ -96,7 +96,7 @@ s32 func_00277448(void) {
             fsClose(D_0040185C);
             return 0;
         }
-        D_00401781 = -1;
+        sndMovieStreaming = -1;
         if (D_00401824 != 0) {
             iopCommand(0x300, D_00401858, D_0040185C, 3);
         } else {
@@ -106,9 +106,9 @@ s32 func_00277448(void) {
         D_00401838++;
         return 2;
     case 6:
-        if (D_004017A0->count >= 2) {
+        if (sndIopStatus->count >= 2) {
             {
-                s32 x = D_004017A0->voices[D_0040185C].position;
+                s32 x = sndIopStatus->voices[D_0040185C].position;
 
                 D_00401838++;
                 D_00401A2C = x;
@@ -122,6 +122,6 @@ s32 func_00277448(void) {
     two:
         return 2;
     default:
-        return func_00277798(D_003F3698, D_00F75E80);
+        return func_00277798(movVideoDec, D_00F75E80);
     }
 }

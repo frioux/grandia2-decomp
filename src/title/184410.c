@@ -1,10 +1,10 @@
 #include "common.h"
 #pragma nosched
 #include "field_msg.h"
+#include "slots.h"
 
 s32 func_00183958(s32 type);
 
-#define sdSetVolume (*(s32 (**)(void *))0x10221C)
 
 /* Sets a handle's volume, capped by the sound type's limit. */
 s32 func_00184410(s32 handle, s32 volume, s32 time) {

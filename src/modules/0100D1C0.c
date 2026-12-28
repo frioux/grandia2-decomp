@@ -1,12 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_001080C4[];
-extern u8 D_001080D8[];
-extern u8 D_00108140[];
-extern u8 D_001081E8[];
 extern s32 func_0100DFB8(s32);
 
 void func_0100D1C0(s32 a0) {
@@ -32,7 +28,7 @@ void func_0100D1C0(s32 a0) {
                 ((struct { u8 pad[236]; struct { s32 a; u8 p[4]; } e[1]; } *)v4)->e[(vC + 1)].a = 1;
                 M(s32, v4, 0x6c)++;
                 if (M(s32, v4, 0x6c) == 6) {
-                    (*(s32 (**)(s32, s32))D_00108140)(0x864, 0);
+                    SePlayHeld(0x864, 0);
                     M(s32, v4, 0xe4) = 1;
                     M(s32, v4, 0xe8) = 0;
                 }
@@ -47,7 +43,7 @@ void func_0100D1C0(s32 a0) {
         if (1.0f < M(f32, v4, 0x74)) {
             M(f32, v4, 0x74) = 1.0f;
         }
-        (*(s32 (**)(s32, f32))D_001080D8)(M(s32, v4, 0x70), M(f32, v4, 0x74));
+        func_00121AB0(M(s32, v4, 0x70), M(f32, v4, 0x74));
     }
     if (M(s32, v4, 0xe4) > 0) {
         switch (M(s32, v4, 0xe4)) {
@@ -65,10 +61,10 @@ void func_0100D1C0(s32 a0) {
             if (M(f32, v4, 0xe8) <= 0.0f) {
                 M(s32, v4, 0xe8) = 0;
                 M(s32, v4, 0xe4) = 0;
-                (*(s32 (**)(s32))D_001080C4)(M(s32, v4, 0x70));
+                func_00121848(M(s32, v4, 0x70));
                 M(s32, v4, 0x70) = -1;
             } else {
-                (*(s32 (**)(s32, f32))D_001080D8)(M(s32, v4, 0x70), M(f32, v4, 0xe8));
+                func_00121AB0(M(s32, v4, 0x70), M(f32, v4, 0xe8));
             }
             vC = (v4 + 236);
             v8 = 0;
@@ -79,13 +75,13 @@ void func_0100D1C0(s32 a0) {
             }
             break;
         }
-        (*(s32 (**)(s32, s32, s32))D_001081E8)(M(s32, v4, 0xc), 0, 4);
+        func_00117C88(M(s32, v4, 0xc), 0, 4);
     }
     if (!(((M(s32, v4, 0x6c) <= 0) || !(0.0f < M(f32, v4, 0xf0))) || !(M(s32, v4, 0xe4) < 3))) {
         v10 = (((f32)(M(s32, v4, 0x6c))) * 0.33f);
         for (; 0.0f < v10; v10 = (v10 - 1.0f)) {
             if (!(1.0f <= v10)) {
-                if (!((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) < v10)) continue;
+                if (!((((f32)(syRand())) / 32768.0f) < v10)) continue;
             }
             func_0100DFB8(a0);
         }

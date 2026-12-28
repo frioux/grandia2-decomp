@@ -38,17 +38,17 @@ typedef struct EvtAreaTable {
     s32 count;
     EvtArea *areas;
 } EvtAreaTable;
-extern EvtAreaTable *D_00238EF8;
-s32 func_001E20D0(s32 i) {
+extern EvtAreaTable *evtAreas;
+s32 EvtAreaGetResult(s32 i) {
     EvtArea *o;
 
     if (i < 0) {
         return 0;
     }
-    if (i > D_00238EF8->count) {
+    if (i > evtAreas->count) {
         return 0;
     }
-    o = &D_00238EF8->areas[i];
+    o = &evtAreas->areas[i];
     if (!(o->flags & 1)) {
         return o->result & 0xFE;
     }

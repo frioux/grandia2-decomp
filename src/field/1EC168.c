@@ -36,12 +36,12 @@ typedef struct OccAlpha {
 } OccAlpha;
 
 AlphaModel *func_0020DD80(s16);
-AlphaChr *func_001D51C8(s16);
+AlphaChr *ChrTenantGet(s16);
 AlphaChr *func_0020D248(s16);
 s32 func_00224B78(void);
 void func_00224B88(s16);
-void func_001E3F18(OccEntry *);
-void func_001F1F00(OccEntry *, f32 *);
+void OccEnd(OccEntry *);
+void OccInterpVec(OccEntry *, f32 *);
 
 void func_001EC168(OccEntry *obj) {
     OccAlpha *s = (OccAlpha *)((u8 *)(obj) + 0x20);
@@ -57,7 +57,7 @@ void func_001EC168(OccEntry *obj) {
         }
         break;
     case 1:
-        e = func_001D51C8(s->id);
+        e = ChrTenantGet(s->id);
         if (e != 0) {
             h = e->model;
             if (h != 0) {
@@ -79,7 +79,7 @@ void func_001EC168(OccEntry *obj) {
         break;
     }
     if (val == -1) {
-        func_001E3F18(obj);
+        OccEnd(obj);
         return;
     }
     switch (s->ease) {

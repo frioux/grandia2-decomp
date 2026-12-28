@@ -3,12 +3,12 @@
 typedef struct  {
     u8 pad[0x6C];
 } Member1C8878;
-extern Member1C8878 *D_0023A360;
+extern Member1C8878 *gMembers;
 extern Member1C8878 *func_001C8998(Member1C8878 *member, s8 slot, s32 item, s32 mode);
 extern Member1C8878 *func_001C9288(Member1C8878 *member, s16 slot, s32 item, s32 arg3, s32 mode);
 
 void func_001C8878(s32 mode, s32 index) {
-    Member1C8878 *p = D_0023A360;
+    Member1C8878 *p = gMembers;
     s32 i;
 
     p += index;
@@ -24,7 +24,7 @@ void func_001C8878(s32 mode, s32 index) {
         }
         break;
     }
-    p = D_0023A360;
+    p = gMembers;
     p += index;
     if (mode != 0) {
         for (i = 0; i < 6; i++) {

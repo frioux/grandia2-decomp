@@ -1,14 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_sif.h"
 
-typedef struct _sif_rpc_data {
-    void *paddr;
-    u32 pid;
-    s32 tid;
-    u32 mode;
-} sceSifRpcData;
-typedef void (*sceSifEndFunc)(void *);
-typedef void *(*sceSifRpcFunc)(u32 fno, void *data, s32 size);
 struct _sif_serve_data;
 
 typedef struct _sif_client_data {
@@ -42,33 +35,6 @@ typedef struct _sif_serve_data {
     struct _sif_queue_data *base;
 } sceSifServeData;
 
-typedef struct _sif_queue_data {
-    s32 key;
-    s32 active;
-    struct _sif_serve_data *link;
-    struct _sif_serve_data *start;
-    struct _sif_serve_data *end;
-    struct _sif_queue_data *next;
-} sceSifQueueData;
-
-typedef union sceSifLoadBuf {
-    struct {
-        s32 result;
-        s32 argLen;
-        char path[0xFC];
-        char args[0xFC];
-    } module;
-    struct {
-        s32 addr;
-        s32 type;
-        union {
-            u8 b;
-            u16 h;
-            u32 w;
-        } value;
-    } val;
-    u8 raw[0x200];
-} sceSifLoadBuf;
 extern sceSifLoadBuf _sceSifLoadBuf;
 extern sceSifClientData _sceSifLoadClient;
 struct _sif_queue_data;
@@ -107,23 +73,17 @@ typedef struct sceSifResetPkt {
       s32 arg;
       char name[0x50];
 } sceSifResetPkt;
-typedef struct sceSifDmaData {
-      u32 data;       
-      u32 addr;       
-      u32 size;
-      u32 mode;
-} sceSifDmaData;
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 extern sceSifResetPkt D_114CB40;
-void func_002A4D30(void);
+void sceSifStopDma(void);
 s32 SifGetReg(u32);
 void sceSifWriteBackDCache(void *, s32);
 s32 SifSetReg(s32, s32);
-s32 func_002A99B0(char *arg0, s32 arg1) {
+s32 sceSifResetIop(char *arg0, s32 arg1) {
     sceSifDmaData dma;
     s32 addr;
     s32 i;
-    func_002A4D30();
+    sceSifStopDma();
     addr = SifGetReg(0x80000000);
     D_114CB40.arg = arg1;
     for (i = 0; arg0[i] != 0; i++) {

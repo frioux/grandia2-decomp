@@ -10,7 +10,7 @@ typedef struct {
     s32 unk18;
 } Box;
 
-extern s32 D_0018BA8C;
+extern s32 titleTextWork;
 extern s32 D_0018BA90;
 extern u8 D_00187C68;
 
@@ -29,7 +29,7 @@ void func_0017E998(u8 *text, s32 x, s32 y, s32 width) {
         u16 code;
         Box box;
 
-        func_0017F1C0(D_0018BA8C, 0, 0x20000);
+        func_0017F1C0(titleTextWork, 0, 0x20000);
         func_0017F1C0(D_0018BA90, 0, 0x2000);
         while (*text != 0) {
             if ((u8)(*text + 0x7F) < 0x1F || (u8)(*text + 0x20) < 0x1D) {

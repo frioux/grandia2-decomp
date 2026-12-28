@@ -17,17 +17,14 @@
 
 #include "common.h"
 #include "sd.h"
+#include "slots.h"
 
 #define sdSoundTable sdSoundTable /* GR2.IDX, by its address */
 extern SdSound *sdSoundTable;
 
 /* The sound driver, through the main executable's table at 0x102200;
  * SdStatus and the SD_* states are sd.h's. */
-#define sdPrepare (*(s32 (**)(void *))0x102220)
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdPlay (*(s32 (**)(void *))0x102238)
-#define sdStop (*(void (**)(s32))0x102240)
-#define sdSetVolume (*(s32 (**)(void *))0x10221C)
+#define sdPrepare (*(s32 (**)(void *))sdPrepare_3Slot)
 
 #define VOICE_CHANNEL 1      /* the stream channel of the game's voices */
 #define VOICE_VOLUME 248     /* what the scripts give their voice lines */
@@ -78,7 +75,7 @@ extern struct {
         u8 pad1[3];
         s32 duration;
     } channel[2];
-} *D_004017A0; /* the IOP's state as copied to the EE */
+} *sndIopStatus; /* the IOP's state as copied to the EE */
 extern s32 iopCommand(s32 command, s32 a, s32 b, s32 c);                   /* iopCommand */
 extern s32 vblankCount(void);                                               /* vblankCount */
 
@@ -322,7 +319,7 @@ static void setLengths(void) {
         SdHandle *h = sdFindHandle(handle);
 
         if (h->voice == 1) {
-            h->duration = D_004017A0->channel[VOICE_CHANNEL].duration;
+            h->duration = sndIopStatus->channel[VOICE_CHANNEL].duration;
         }
     }
 }

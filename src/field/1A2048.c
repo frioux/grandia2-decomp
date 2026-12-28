@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -10,12 +11,12 @@ typedef struct {
 extern s32 D_00239890;
 
 s32 func_001A2048(s32 arg) {
-    Status *status = (*(Status * (**)(void))0x1006F0)();
+    Status *status = (*(Status * (**)(void))func_00259440Slot)();
     s32 tries = 0;
     s32 result;
 
     while (1) {
-        result = (*(s32 (**)(s32))0x10077C)(arg);
+        result = njLoadTexture(arg);
         if (status->unk8 != 0) {
             return -1;
         }
@@ -30,6 +31,6 @@ s32 func_001A2048(s32 arg) {
             break;
         }
     }
-    (*(void (**)(s32, s32))0x100684)(D_00239890, 0x200);
+    func_002590A8(D_00239890, 0x200);
     return result;
 }

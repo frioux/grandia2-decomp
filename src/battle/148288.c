@@ -32,7 +32,7 @@ typedef struct {
 } Screen;
 
 extern Screen *D_001708FC;
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern Level *D_00161B08;
 extern void SePlay(s32, f32 *);
 
@@ -41,13 +41,13 @@ void func_00148288(s32 amount) {
     Unit *unit;
     s32 i;
 
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         Level *next;
 
         if (unit->state > 0 && unit->hp > 0) {
             s32 level = unit->level;
 
-            next = &D_00161B08[level + (*D_00161B18[i].record - 1) * 0x63];
+            next = &D_00161B08[level + (*btlUnits[i].record - 1) * 0x63];
             unit->experience += amount;
             if (unit->experience < 0) {
                 unit->experience = 0;

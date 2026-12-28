@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 extern s32 gDebugScenarioCursor;
 extern s32 gDebugScenarioPage;
@@ -25,12 +26,12 @@ void DebugScenarioSelect(void) {
             gDebugScenarioPage = gDebugScenarioCursor + 1;
         }
     }
-    DebugPuts((gDebugScenarioCursor + 5) | 0x20000, D_0023DB30);
-    DebugPuts(0x30005, STR_0023DB38);
-    DebugPuts(0x30006, STR_0023DB48);
-    DebugPuts(0x30007, STR_0023DB58);
-    DebugPuts(0x30008, STR_0023DB68);
-    DebugPuts(0x30009, STR_0023DB80);
+    njPrintC((gDebugScenarioCursor + 5) | 0x20000, D_0023DB30);
+    njPrintC(0x30005, STR_0023DB38);
+    njPrintC(0x30006, STR_0023DB48);
+    njPrintC(0x30007, STR_0023DB58);
+    njPrintC(0x30008, STR_0023DB68);
+    njPrintC(0x30009, STR_0023DB80);
 }
 
 typedef struct {
@@ -57,13 +58,12 @@ void MsgClose(void);
 s32 MsgRequest(u16 id, u8 box);
 void TextClear(s32 a);
 
-#define debugColour (*(void (**)(u32))0x10081C)
 
 void func_00184320(void) {
     s32 value = ScriptVarRead(1, 8);
     s32 step;
 
-    DebugPrintf(0x10003, STR_0023DB98);
+    njPrint(0x10003, STR_0023DB98);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x80) {
             D_00236B26--;
@@ -157,32 +157,32 @@ void func_00184320(void) {
         }
     }
     ScriptVarWrite(1, 8, value);
-    DebugPrintf(0x10005, STR_0023DBA8, ((Sticks *)gFieldPad)->leftX, ((Sticks *)gFieldPad)->leftY);
-    DebugPrintf(0x10006, STR_0023DBC0, ((Sticks *)gFieldPad)->rightX, ((Sticks *)gFieldPad)->rightY);
-    DebugPrintf(0x10007, STR_0023DBD8, gFieldPad->held);
-    DebugPrintf(0x10008, STR_0023DBE8, gFieldPad->pressed);
-    DebugPrintf(0x10009, STR_0023DBF8, D_0023728C);
-    DebugPrintf(0x1000A, STR_0023DC08, D_0023728E);
-    DebugPrintf(0x1000B, STR_0023DC18, value);
-    DebugPrintf(0x1000C, STR_0023DC28, D_00236B24);
-    debugColour(0xFFC0C000);
-    DebugPrintf(((0xF - D_00236B26) << 16) | (0xD - D_00236B38), STR_0023DC38);
-    debugColour(0xFFC0C000);
+    njPrint(0x10005, STR_0023DBA8, ((Sticks *)gFieldPad)->leftX, ((Sticks *)gFieldPad)->leftY);
+    njPrint(0x10006, STR_0023DBC0, ((Sticks *)gFieldPad)->rightX, ((Sticks *)gFieldPad)->rightY);
+    njPrint(0x10007, STR_0023DBD8, gFieldPad->held);
+    njPrint(0x10008, STR_0023DBE8, gFieldPad->pressed);
+    njPrint(0x10009, STR_0023DBF8, D_0023728C);
+    njPrint(0x1000A, STR_0023DC08, D_0023728E);
+    njPrint(0x1000B, STR_0023DC18, value);
+    njPrint(0x1000C, STR_0023DC28, D_00236B24);
+    njPrintColor(0xFFC0C000);
+    njPrint(((0xF - D_00236B26) << 16) | (0xD - D_00236B38), STR_0023DC38);
+    njPrintColor(0xFFC0C000);
     switch (D_00236B3C) {
     case 0:
-        DebugPuts(0x1000D, STR_0023DC40);
+        njPrintC(0x1000D, STR_0023DC40);
         break;
     case 1:
-        DebugPuts(0x1000D, STR_0023DC48);
+        njPrintC(0x1000D, STR_0023DC48);
         break;
     case 2:
-        DebugPuts(0x1000D, STR_0023DC58);
+        njPrintC(0x1000D, STR_0023DC58);
         if (D_00236CC0 == 0xFFFF) {
             D_00236B3C = 3;
         }
         break;
     case 3:
-        DebugPuts(0x1000D, STR_0023DC60);
+        njPrintC(0x1000D, STR_0023DC60);
         break;
     default:
         if (D_00236CC0 == 0xFFFF) {
@@ -190,5 +190,5 @@ void func_00184320(void) {
         }
         break;
     }
-    debugColour(0xFFC0C0C0);
+    njPrintColor(0xFFC0C0C0);
 }

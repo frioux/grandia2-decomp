@@ -1,14 +1,6 @@
 #include "common.h"
-
-extern s32 D_16D4E8;
-
-typedef struct {
-    void *data;
-    s32 unk4;
-    f32 x, y, z;            /* +0x8 */
-    u8 pad14[8];
-    void (*update)(s32);    /* +0x1C */
-} Slot001207F8;
+#include "slots.h"
+#include "battle.h"
 
 typedef struct {
     u8 pad0[0x20];
@@ -33,7 +25,6 @@ typedef struct {
     f32 colour[3];          /* +0x2C */
 } Ghost001207F8;
 
-extern Slot001207F8 D_0016D4E8[];
 extern Ghost001207F8 D_0016D6E8;
 extern u8 D_00161AC8[];
 extern void DrawViewSet(s32);
@@ -44,7 +35,7 @@ void func_00120758(void) {
     f32 temp_f1;
     s32 var_s1;
     var_s1 = 0;
-    var_s0 = &D_16D4E8;
+    var_s0 = (s32 *)btlSparks;
     do {
         if ((*((s32 *) (((u8 *) var_s0) + 0))) != 0) {
             (*((s32 (**)(s32)) (((u8 *) var_s0) + 0x18)))(var_s1);
@@ -72,17 +63,17 @@ void func_001207F8(void) {
     Ghost001207F8 *ghost;
 
     for (i = 0; i < 16; i++) {
-        if (D_0016D4E8[i].data != NULL) {
-            D_0016D4E8[i].update(i);
+        if (btlSparks[i].data != NULL) {
+            btlSparks[i].update(i);
         }
     }
     if (D_0016D6E8.fade > 0.0f) {
         ghost = &D_0016D6E8;
-        (*(void (**)(s32))0x100594)(0x920);
-        (*(void (**)(u32, s32))0x10097C)(0xFFFFFFFF, 0x800);
+        njControl3D(0x920);
+        njSetConstantAttr(0xFFFFFFFF, 0x800);
         colour[1] = colour[2] = colour[3] = 0.0f;
         colour[0] = ghost->fade - 1.0f;
-        (*(void (**)(f32 *))0x100980)(colour);
+        njSetConstantMaterial(colour);
         model = ghost->object->model;
         model->place[0] = ghost->place[0];
         model->turn[0] = ghost->turn[0];
@@ -91,26 +82,26 @@ void func_001207F8(void) {
         model->place[2] = ghost->place[2];
         model->turn[2] = ghost->turn[2];
         if (ghost->flags & 2) {
-            (*(s32 (**)(void *))0x100A14)(D_00161AC8);
+            njSetTexture(D_00161AC8);
         } else {
-            (*(s32 (**)(void *))0x100A14)(ghost->object->texture);
+            njSetTexture(ghost->object->texture);
         }
         if (ghost->flags & 1) {
-            (*(void (**)(f32, f32, f32))0x1004DC)(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
-            (*(void (**)(f32, f32))0x1004E0)(0.0f, 1.0f);
-            (*(void (**)(f32, f32, f32))0x1004D8)(0.0f, 0.0f, 1.0f);
-            (*(void (**)(void *, s32, f32))0x100470)(ghost->object->model, ghost->motion, ghost->frame);
+            njCnkSetEasyLightColor(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
+            njCnkSetEasyLightIntensity(0.0f, 1.0f);
+            njCnkSetEasyLight(0.0f, 0.0f, 1.0f);
+            njCnkEasyDrawMotion(ghost->object->model, ghost->motion, ghost->frame);
             DrawViewSet(0);
         } else {
-            (*(void (**)(s32))0x1004E8)(1);
-            (*(void (**)(s32, s32))0x1004FC)(1, 0);
-            (*(void (**)(f32, f32, f32))0x1004E4)(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
-            (*(void (**)(void))0x1004F0)();
-            (*(void (**)(void *, s32, f32))0x100488)(ghost->object->model, ghost->motion, ghost->frame);
+            func_00257580(1);
+            njCnkSetEasyMultiLightSwitch(1, 0);
+            njCnkSetEasyMultiAmbient(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
+            njCnkSetEasyMultiLightMatrices();
+            njCnkEasyMultiDrawMotion(ghost->object->model, ghost->motion, ghost->frame);
         }
         white[0] = white[1] = white[2] = white[3] = 1.0f;
-        (*(void (**)(f32 *))0x100980)(white);
-        (*(void (**)(s32))0x100594)(0x100);
+        njSetConstantMaterial(white);
+        njControl3D(0x100);
     }
 }
 
@@ -128,11 +119,11 @@ typedef struct {
 
 extern void BattleFree(void *);
 
-#define RANDOM ((f32)(*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f))
+#define RANDOM ((f32)syRand() * (1.0f / 32768.0f))
 
 /* Throws out and ages the sparks of one burst, freeing it when all are dead. */
 void func_00120A80(s32 slot) {
-    Burst00120A80 *burst = D_0016D4E8[slot].data;
+    Burst00120A80 *burst = btlSparks[slot].data;
     Spark00120A80 *spark;
     s32 i;
     s32 j;
@@ -143,9 +134,9 @@ void func_00120A80(s32 slot) {
         for (i = 0, spark = burst->sparks; i < 8; i++, spark++) {
             spark->life = 1.0f;
             spark->fade = 1.0f / 60.0f - RANDOM * (0.3f / 60.0f);
-            spark->x = D_0016D4E8[slot].x;
-            spark->y = D_0016D4E8[slot].y;
-            spark->z = D_0016D4E8[slot].z;
+            spark->x = btlSparks[slot].x;
+            spark->y = btlSparks[slot].y;
+            spark->z = btlSparks[slot].z;
             spark->vx = (RANDOM - 0.5f) * 12.0f;
             spark->vy = RANDOM * 8.0f + 4.0f;
             spark->vz = (RANDOM - 0.5f) * 12.0f;
@@ -168,8 +159,8 @@ void func_00120A80(s32 slot) {
             }
         }
         if (j == 8) {
-            BattleFree(D_0016D4E8[slot].data);
-            D_0016D4E8[slot].data = NULL;
+            BattleFree(btlSparks[slot].data);
+            btlSparks[slot].data = NULL;
         }
         break;
     }

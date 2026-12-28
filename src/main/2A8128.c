@@ -2,15 +2,15 @@
 #include "common.h"
 
 extern void *sceSifGetNextRequest(void *queue);
-extern void func_002A7F48(void *server);
+extern void sceSifExecRequest(void *server);
 extern void SleepThread(void);
 
-void func_002A8128(void *queue) {
+void sceSifRpcLoop(void *queue) {
     void *server;
 
     while (1) {
         while ((server = sceSifGetNextRequest(queue)) != 0) {
-            func_002A7F48(server);
+            sceSifExecRequest(server);
         }
         SleepThread();
     }

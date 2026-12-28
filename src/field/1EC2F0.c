@@ -36,12 +36,12 @@ typedef struct OccAlpha {
 } OccAlpha;
 
 AlphaModel *func_0020DD80(s32);
-AlphaChr *func_001D51C8(s32);
+AlphaChr *ChrTenantGet(s32);
 AlphaChr *func_0020D248(s16);
 s32 func_00224B78(void);
 void func_00224B88(s16);
-void func_001E3F18(OccEntry *);
-void func_001F1F00(OccEntry *, f32 *);
+void OccEnd(OccEntry *);
+void OccInterpVec(OccEntry *, f32 *);
 
 void func_001EC2F0(OccEntry *obj) {
     OccAlpha *a = (OccAlpha *)((u8 *)(obj) + 0x20);
@@ -66,7 +66,7 @@ void func_001EC2F0(OccEntry *obj) {
             break;
         case 1:
             for (i = 0; i < a->last + 1; i++) {
-                AlphaChr *e = func_001D51C8(a->id + i);
+                AlphaChr *e = ChrTenantGet(a->id + i);
                 if (e != 0) {
                     e->model->alpha = e->model->alpha + v[0];
                 }
@@ -88,13 +88,13 @@ void func_001EC2F0(OccEntry *obj) {
     case 2:
     case 3:
     case 4:
-        func_001F1F00(obj, v);
+        OccInterpVec(obj, v);
         switch (((OccAlpha *)((u8 *)(obj) + 0x20))->target) {
         case 0:
             func_0020DD80(a->id)->alpha = v[0];
             break;
         case 1:
-            func_001D51C8(a->id)->model->alpha = v[0];
+            ChrTenantGet(a->id)->model->alpha = v[0];
             break;
         case 2:
             func_0020D248(a->id)->model2->alpha = v[0];

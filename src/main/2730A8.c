@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002730A8(u32 arg0) {
+s32 BtlChrTexRemap(u32 arg0) {
     s32 temp_a0;
 
     temp_a0 = (arg0 >> 0x10) & 0x7F00;
@@ -63,18 +63,18 @@ typedef struct {
     u32 id;
     u8 pad[0x40];
 } T;
-extern T *D_002E6D1C;
-extern u32 D_002E6D20;
+extern T *njTexMemList;
+extern u32 njTexMemCount;
 extern u8 D_002E8488[][0x800];
 
 u8 *func_002731A8(u32 id) {
     u32 i;
 
-    if (D_002E6D1C == 0) {
+    if (njTexMemList == 0) {
         return 0;
     }
-    for (i = 0; i < D_002E6D20; i++) {
-        if (D_002E6D1C[i].id == id) {
+    for (i = 0; i < njTexMemCount; i++) {
+        if (njTexMemList[i].id == id) {
             return D_002E8488[i];
         }
     }

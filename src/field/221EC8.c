@@ -1,19 +1,10 @@
 #include "common.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 flags;
-    u8 padC[0xC];
-    u16 buttons;
-    u16 pressed;
-    s16 unk1C;
-    s16 turn;
-} S221EC8Pad;
 typedef struct  {
     s32 active;
     f32 level;
 } S221DB0;
-extern S221EC8Pad *gFieldPad;
 extern s32 D_0023B258;
 extern u16 D_00236CEA;
 extern s32 func_002074E8(void);
@@ -23,9 +14,9 @@ void func_00221EC8(void) {
     S221DB0 *e;
     int new_var;
     D_0023B258++;
-    new_var = gFieldPad->flags;
+    new_var = gFieldPad->held;
     new_var = gFieldPad->turn | new_var;
-    if ((new_var | (gFieldPad->buttons | gFieldPad->pressed)) | gFieldPad->unk1C) {
+    if ((new_var | (gFieldPad->buttons | gFieldPad->buttonsPressed)) | gFieldPad->unk1C) {
         if (gFieldPad->turn) {
             D_0023B258 = 0;
         } else {

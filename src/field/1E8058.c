@@ -52,11 +52,11 @@ void func_001E70E0(void *, f32 *);
 void func_001E6970(void *, f32 *);
 void *func_001E1B18(s16);
 void func_001E7890(void *, f32 *);
-void *func_0021A488(s16);
+void *FldPointLightGet(s16);
 void func_001E79F0(void *, f32 *);
 MoveFlare *func_0021F738(s16);
 MoveArea *func_001F3BD0(s16);
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 void func_00224BD8(s32);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
 s32 SndAlloc(s16);
@@ -106,7 +106,7 @@ void func_001E8058(OccEntry *o) {
             break;
         }
         case 3: {
-            void *l = func_0021A488(s->id);
+            void *l = FldPointLightGet(s->id);
             if (l == 0) {
                 goto fail;
             }
@@ -126,7 +126,7 @@ void func_001E8058(OccEntry *o) {
             a = func_001F3BD0(s->id);
             if (a == 0) {
         fail:
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             p = a->model;

@@ -43,7 +43,7 @@ extern void func_00260A08(void *, s32);
 extern void func_00260A40(void);
 extern s32 thTex_Get_ClutPt(s32, s32);
 extern void func_00273A88(s32, s32);
-extern void func_00273BB8(Qword *);
+extern void th_alphablend(Qword *);
 
 /* Send a texture to the GS if it is not the current one, and set its registers. */
 s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
@@ -159,7 +159,7 @@ s32 func_00273E40(Tex *t, Qword *pkt, s32 *pos, u32 clut, s32 flags) {
         pkt[n].lo.d = 0;
         n++;
     }
-    func_00273BB8(&pkt[n]);
+    th_alphablend(&pkt[n]);
     n++;
     switch (D_002E8474) {
     case 1:

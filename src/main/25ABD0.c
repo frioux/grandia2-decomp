@@ -3,9 +3,9 @@
 extern s32 D_002E715C;
 extern char D_003FC9D0[];
 extern void scePrintf(const char *);
-extern s32 D_002E6BA0;
-extern s32 D_002E6CD0;
-extern s32 func_0025ABF0(s32);
+extern s32 njCurrentMatrix;
+extern s32 njMatrixStackDepth;
+extern s32 njPopMatrix(s32);
 
 void func_0025ABD0(s32 value) {
     D_002E715C = value;
@@ -15,24 +15,24 @@ void njPolygonCullingSize(void) {
     scePrintf(D_003FC9D0);
 }
 
-s32 func_0025ABF0(s32 arg0) {
-    if (D_002E6CD0 == arg0) {
+s32 njPopMatrix(s32 arg0) {
+    if (njMatrixStackDepth == arg0) {
         return 0;
     }
-    D_002E6CD0 -= arg0;
-    D_002E6BA0 -= arg0 << 6;
+    njMatrixStackDepth -= arg0;
+    njCurrentMatrix -= arg0 << 6;
     return 1;
 }
 
-s32 func_0025AC30(void) {
-    return func_0025ABF0(1);
+s32 njPopMatrixEx(void) {
+    return njPopMatrix(1);
 }
 
 extern s32 D_002E6AF4;
 extern char D_0040B850[];
 extern char D_003FC9E8[];
 extern s32 strlen(const char *);
-extern s32 func_0029DF80(s32);
+extern s32 toupper(s32);
 
 void func_0025AC50(s32 pos, const char *str) {
     s32 i;
@@ -41,7 +41,7 @@ void func_0025AC50(s32 pos, const char *str) {
     D_0040B850[D_002E6AF4++] = pos >> 16;
     D_0040B850[D_002E6AF4++] = pos - 1;
     for (i = 0; i < len + 1; i++) {
-        D_0040B850[D_002E6AF4++] = func_0029DF80(*str++);
+        D_0040B850[D_002E6AF4++] = toupper(*str++);
     }
     if (D_002E6AF4 >= 0x800) {
         scePrintf(D_003FC9E8);

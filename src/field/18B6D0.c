@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 extern s32 D_00236BD8;
 extern s32 D_00236BDC;
@@ -31,9 +32,9 @@ void DebugBorderPage(void) {
             }
         }
     }
-    DebugPuts(0xA0002, STR_0023EEE8);
-    DebugPuts((D_00236BDC + 5) | 0x10000, STR_0023EEF8);
-    DebugPrintf(0x20005, STR_0023EF00, D_00236BD0[D_00236BC8]);
+    njPrintC(0xA0002, STR_0023EEE8);
+    njPrintC((D_00236BDC + 5) | 0x10000, STR_0023EEF8);
+    njPrint(0x20005, STR_0023EF00, D_00236BD0[D_00236BC8]);
 }
 
 typedef struct {
@@ -82,5 +83,5 @@ void func_0018B820(Line *line) {
         color[i].value = 0xFFC0C0C0;
     }
         strip.count.value = line->count;
-    (*(void (**)(Strip *, s32, s32)) 0x1005D8)(&strip, strip.count.value - 1, 2);
+    (*(void (**)(Strip *, s32, s32)) njDrawLine3DSlot)(&strip, strip.count.value - 1, 2);
 }

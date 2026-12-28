@@ -13,8 +13,8 @@ typedef struct {
 } TextState;
 
 extern TextState D_00236CE8;
-extern u8 D_00236DF8; /* wide font */
-extern s32 D_00236E78;
+extern u8 gMsgWideFont; /* wide font */
+extern s32 gTextWork;
 extern s32 D_00236E7C;
 
 s32 FontIsHalfWidth(s32 code);
@@ -30,7 +30,7 @@ s32 TextDrawLine(Line *line) {
     u8 *text = line->text;
     u16 code;
 
-    TextFill(D_00236E78, 0, line->width * 0x30);
+    TextFill(gTextWork, 0, line->width * 0x30);
     TextFill(D_00236E7C, 0, 0x600);
     do {
 
@@ -43,8 +43,8 @@ s32 TextDrawLine(Line *line) {
         }
         FontDrawGlyph(code, line->width, column * 0xC, row * 0x18);
         count++;
-        D_00236DF8 = FontIsHalfWidth(code);
-        if (!D_00236DF8) {
+        gMsgWideFont = FontIsHalfWidth(code);
+        if (!gMsgWideFont) {
             column += 2;
         } else {
             column++;

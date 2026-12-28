@@ -11,19 +11,19 @@ typedef struct {
     u8 pad138[0x11C];
 } Unit0011A370;
 
-extern s32 D_00165648;
-extern Unit0011A370 D_00161B18[];
+extern s32 btlActingUnit;
+extern Unit0011A370 btlUnits[];
 extern void func_00138F68(void);
 
 void func_0011A370(Unit0011A370 *unit) {
     s32 i;
     Unit0011A370 *other;
 
-    if (D_00165648 == 0xC) {
+    if (btlActingUnit == 0xC) {
         unit->flags |= 8;
-        D_00165648 = unit->id;
+        btlActingUnit = unit->id;
         func_00138F68();
-        other = D_00161B18;
+        other = btlUnits;
         for (i = 11; i >= 0; i--) {
             if (other->timer <= 0 && other->state >= 2) {
                 other->flags |= 8;

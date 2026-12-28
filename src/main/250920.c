@@ -16,17 +16,17 @@ extern void func_002544B0(void *);
 extern void func_002507F0(void);
 extern void func_002530E0(s32, s32, s32, s32);
 extern s32 func_002508A0(void);
-extern void func_00250A58(void);
-extern void func_0025C5B0(s32, s32, s32);
+extern void initAlert(void);
+extern void njSetBackColor(s32, s32, s32);
 extern void func_00250C18(s32);
 extern void func_00250C20(s32);
 extern void func_00250C10(void);
-extern void func_0025DBA0(void);
+extern void njWaitVSync(void);
 extern void func_002544E8(s32);
 extern Pad *func_002510F8(s32);
-extern void func_00252A10(void);
+extern void mcCheckSync(void);
 
-void func_00250920(void) {
+void checkSaveArea(void) {
     s32 r;
     Pad *pad;
 
@@ -34,8 +34,8 @@ void func_00250920(void) {
     func_002544B0(func_002507F0);
     func_002530E0(0, 0, 0, 0);
     if (func_002508A0() != 8) {
-        func_00250A58();
-        func_0025C5B0(0, 0, 0);
+        initAlert();
+        njSetBackColor(0, 0, 0);
         r = func_002508A0();
         func_00250C18(r);
         goto top;
@@ -52,7 +52,7 @@ void func_00250920(void) {
             goto quit;
         }
         {
-            func_0025DBA0();
+            njWaitVSync();
         top:
             func_002544E8(0);
             pad = func_002510F8(0);
@@ -68,5 +68,5 @@ void func_00250920(void) {
         func_00250C10();
     }
     func_002544B0(0);
-    func_00252A10();
+    mcCheckSync();
 }

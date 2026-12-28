@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_map.h"
+#include "slots.h"
 
 extern s32 D_0023952C;
 extern s32 D_00239524;
@@ -19,7 +20,7 @@ extern s32 FieldReadState(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern s32 FieldReadFree(s32 read);
-extern void func_00233048(void *, s32, s32);
+extern void FileChunkParse(void *, s32, s32);
 extern void func_002093F8(void *);
 
 s32 func_002002A0(s32);
@@ -50,12 +51,12 @@ s32 func_001FF1C0(void) {
             if (packed->magic == PACKED_MAGIC) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldHeapAlloc(sectors << 11);
-                (*(s32 (**)(void *, void *))0x103E30)(buffer, packed->data);
+                func_00251D88(buffer, packed->data);
                 FieldHeapFree(packed);
             }
             D_00239508 = buffer;
             D_00247308 = D_0023A3D4;
-            func_00233048(buffer, D_00239594, D_00247308);
+            FileChunkParse(buffer, D_00239594, D_00247308);
             func_002093F8(&D_00239ED8);
         }
         FieldReadFree(handle);
@@ -73,12 +74,12 @@ s32 func_001FF1C0(void) {
             if (packed->magic == PACKED_MAGIC) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldHeapAlloc(sectors << 11);
-                (*(s32 (**)(void *, void *))0x103E30)(buffer, packed->data);
+                func_00251D88(buffer, packed->data);
                 FieldHeapFree(packed);
             }
             D_00239500 = buffer;
             D_00247308 = D_0023A3D4;
-            func_00233048(buffer, D_0023958C, D_00247308);
+            FileChunkParse(buffer, D_0023958C, D_00247308);
             func_002093F8(&D_0023A1A8);
         }
         FieldReadFree(handle);

@@ -17,14 +17,14 @@ s32 func_0025FF88(s32, M2C_UNK *);                  /* extern */
 M2C_UNK func_002610E8(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_00264210(s32, s32, s32, s32);          /* extern */
 s32 func_00265C50();   /* extern */
-M2C_UNK func_00273BB8(void *, void *, s32, void *); /* extern */
+M2C_UNK th_alphablend(void *, void *, s32, void *); /* extern */
 s32 func_00273E40(void *, M2C_UNK *, void *, s32);  /* extern */
 M2C_UNK scePrintf(M2C_UNK *, s32, M2C_UNK);         /* extern */
 extern M2C_UNK D_002E6B08;
 extern s32 D_002E7184;
 extern s32 D_002E7188;
-extern u32 D_002E718C;
-extern s32 D_002E7190;
+extern u32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern M2C_UNK D_820F80;
 
 void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -83,14 +83,14 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     sp4 = 1;
     temp_a3 = (arg3 >> 0xA) & 1;
     sp0 = 0;
-    if (temp_t2 == D_002E718C) {
-        if (temp_t1 != D_002E7190) {
+    if (temp_t2 == njBlendSrcMode) {
+        if (temp_t1 != njBlendDstMode) {
             goto block_4;
         }
     } else {
 block_4:
-        D_002E718C = temp_t2;
-        D_002E7190 = temp_t1;
+        njBlendSrcMode = temp_t2;
+        njBlendDstMode = temp_t1;
     }
     if (arg0 != NULL) {
         if (arg0 != *(void **)0x8459D4) {
@@ -136,7 +136,7 @@ block_20:
         M2C_FIELD(temp_a3_2, s64 *, 0) = 1;
         M2C_FIELD(temp_a3_2, s64 *, 8) = 0x1A;
         sp0 = temp_a2;
-        func_00273BB8((temp_a2 * 0x10) + &D_820F80, temp_a1, temp_a2, temp_a3_2);
+        th_alphablend((temp_a2 * 0x10) + &D_820F80, temp_a1, temp_a2, temp_a3_2);
         var_a0 = sp0;
         temp_v0 = var_a0 + 1;
         if (temp_s3 != 0) {

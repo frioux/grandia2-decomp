@@ -36,8 +36,8 @@ extern Packet D_00820D00;
 extern u8 D_00820F80[];
 extern s32 D_00845C68;
 extern s32 D_008459D4;
-extern s32 D_002E7190;
-extern s32 D_002E718C;
+extern s32 njBlendDstMode;
+extern s32 njBlendSrcMode;
 extern s32 D_002E8468;
 extern s32 D_002E846C;
 extern char D_003FD878[];
@@ -90,8 +90,8 @@ void func_00264228(Model *m, s32 clip) {
         func_00261130(m->format);
     } else {
         u32 clamp = mesh->clamp;
-        D_002E718C = (clamp >> 4) & 0xF;
-        D_002E7190 = clamp & 0xF;
+        njBlendSrcMode = (clamp >> 4) & 0xF;
+        njBlendDstMode = clamp & 0xF;
     }
     flags = mesh->flags;
     if (((((s32) flags) >> 2) & 1) != clip) {

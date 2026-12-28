@@ -1,13 +1,13 @@
 #include "common.h"
+#include "slots.h"
 
-#define STRNCMP (*(s32 (**)(s8 *, char *, s32))0x1019B0)
 /* sets `var` from a value of "ON" or "OFF" */
 #define FLAG(var, skip)                               \
     text = func_001854A8(func_001852F8(text + skip), &word); \
-    if (STRNCMP(word, STR_0018EE50, 2) == 0) {    \
+    if (strncmp(word, STR_0018EE50, 2) == 0) {    \
         var = 1;                                      \
     }                                                 \
-    if (STRNCMP(word, STR_0018EE58, 3) == 0) {    \
+    if (strncmp(word, STR_0018EE58, 3) == 0) {    \
         var = 0;                                      \
     }                                                 \
     text = func_00185510(text)
@@ -40,13 +40,13 @@ void func_00185548(void) {
         if (file == 0) {
             return;
         }
-        (*(s32 (**)(s32, s32 *))0x100354)(file, &size);
-        (*(s32 (**)(s32, s32 *))0x100350)(file, &sectors);
+        (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, &size);
+        func_00254F60(file, &sectors);
         if (buf == NULL) {
             buf = func_00185278(sectors << 11);
         }
         result = func_001850A8(file, sectors, buf);
-        (*(s32 (**)(s32))0x100308)(file);
+        (*(s32 (**)(s32))gdFsCloseSlot)(file);
     } while (result != 0);
     end = buf + size;
     for (text = buf; text < end;) {
@@ -61,7 +61,7 @@ void func_00185548(void) {
             }
             break;
         case '[':
-            if (STRNCMP(text, STR_0018EE30, 0xE) == 0) {
+            if (strncmp(text, STR_0018EE30, 0xE) == 0) {
                 text += 0xF;
             } else {
                 while (*text++ != '\n') {
@@ -73,13 +73,13 @@ void func_00185548(void) {
             }
             break;
         default:
-            if (STRNCMP(text, STR_0018EE40, 0xF) == 0) {
+            if (strncmp(text, STR_0018EE40, 0xF) == 0) {
                 FLAG(D_0018CA58, 0xF);
-            } else if (STRNCMP(text, STR_0018EE60, 0xA) == 0) {
+            } else if (strncmp(text, STR_0018EE60, 0xA) == 0) {
                 FLAG(D_0018CA59, 0xA);
-            } else if (STRNCMP(text, STR_0018EE70, 5) == 0) {
+            } else if (strncmp(text, STR_0018EE70, 5) == 0) {
                 FLAG(D_00187C28, 5);
-            } else if (STRNCMP(text, STR_0018EE78, 9) == 0) {
+            } else if (strncmp(text, STR_0018EE78, 9) == 0) {
                 FLAG(D_0018CA5A, 9);
             } else {
                 while (*text++ != '\n') {

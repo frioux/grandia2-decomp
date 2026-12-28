@@ -1,9 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010805C[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01640DB8();
 extern f32 func_01641D80(s32, s32);
 
@@ -27,7 +27,7 @@ void func_01640F48(s32 a0, s32 a1) {
         return;
     }
     if (M(s32, a1, 0xc) == M(s32, vC, 0x34)) {
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 150, (((M(s32, M(s32, a1, 0x18), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), func_01640DB8);
+        CameraStart(0, 150, (((M(s32, M(s32, a1, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_01640DB8);
         return;
     }
     v18 = (a0 + 128);

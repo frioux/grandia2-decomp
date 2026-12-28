@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 state;
@@ -13,7 +14,7 @@ typedef struct {
 extern Unk16CC10 D_16CC10;
 extern void func_00117960(void);
 
-#define SET_STATE ((void (**)(s32, s32))0x100588)
+#define SET_STATE ((void (**)(s32, s32))njColorBlendingModeSlot)
 
 void func_00117890(void) {
     if (D_16CC10.state != 0) {

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern MovingWindow *D_0023848C;
+extern MovingWindow *gMovingWindows;
 
 void func_001C00E0(s32 index, s32 side, s32 style) {
-    MovingWindow *moving = D_0023848C;
+    MovingWindow *moving = gMovingWindows;
     moving += index;
 
     for (; moving->frames != 0; moving->frames--) {

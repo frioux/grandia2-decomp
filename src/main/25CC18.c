@@ -9,7 +9,7 @@ extern char D_003FCEE0[];
 extern char D_003FCEF0[];
 extern char D_003FCF08[];
 extern s32 D_002E717C;
-extern s32 D_002E716C;
+extern s32 njFogColor;
 
 void njSetCurrentMotion(void) {
     scePrintf(D_003FCE90);
@@ -43,6 +43,6 @@ void func_0025CC88(s32 value) {
     D_002E717C = value;
 }
 
-void func_0025CC98(u32 arg0) {
-    D_002E716C = ((arg0 & 0xFF) << 0x10) | (arg0 & 0xFF00) | ((arg0 >> 0x10) & 0xFF);
+void njSetFogColor(u32 arg0) {
+    njFogColor = ((arg0 & 0xFF) << 0x10) | (arg0 & 0xFF00) | ((arg0 >> 0x10) & 0xFF);
 }

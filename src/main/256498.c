@@ -82,7 +82,7 @@ typedef struct  {
 extern Config D_0040A738;
 extern Table **D_0040A71C;
 extern s32 D_0040B820;
-extern s32 D_0040A72C;
+extern s32 movCurrentMovie;
 extern s32 D_0040A724;
 extern void func_00256350(void);
 extern void func_00256358(void);
@@ -113,7 +113,7 @@ Table **func_00256558(Config *config) {
     {
         s32 flag;
         /* stored here and again below, to match the order the disc stores in */
-        D_0040A72C = 0;
+        movCurrentMovie = 0;
         flag = D_0040A738.unk20;
         table = *D_0040A71C;
         D_0040B820 = flag;
@@ -136,7 +136,7 @@ Table **func_00256558(Config *config) {
         table->handlers[16] = func_002564C0;
         D_0040B820 = flag;
     }
-    D_0040A724 = (D_0040A72C = 0);
+    D_0040A724 = (movCurrentMovie = 0);
     func_00277360(0.0f, 0.0f);
     func_00277378(config->x, config->y);
     func_00277390(0.0f);

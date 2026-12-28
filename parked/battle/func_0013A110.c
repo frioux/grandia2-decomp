@@ -1,5 +1,6 @@
 /* Parked: score 2925, same size. The command menu input; real C, registers of the choice and menu pointer differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x10];
@@ -86,8 +87,8 @@ typedef struct {
     u8 unk24[0x2C];
 } Stat;
 
-extern Menu *D_001703A0;
-extern Pad D_00161808;
+extern Menu *btlTargetMenu;
+extern Pad btlPads;
 extern u32 D_00161818;
 extern Stat *D_00161B00;
 extern Unit D_00161B98[];
@@ -107,7 +108,6 @@ extern s32 func_00143570(void);
 extern s32 func_0014DBA0(s32);
 extern void func_0015A8C0(Actor *);
 
-#define Random (*(s32 (**)(void))0x101970)
 
 void func_0013A110(void) {
     Actor *actor;
@@ -117,146 +117,146 @@ void func_0013A110(void) {
     s32 next;
     s32 result;
 
-    switch (D_001703A0->kind) {
+    switch (btlTargetMenu->kind) {
     case 0x10:
-        if (D_00161808.pressed & 0xC0) {
+        if (btlPads.pressed & 0xC0) {
             SePlay(1, 0);
-            if (D_00161808.pressed & 0x40) {
-                if (D_001703A0->choice < 4) {
-                    next = D_001703A0->choice + 1;
-                    if (D_001703A0->page <= 1) {
-                        next = D_001703A0->choice - 1;
+            if (btlPads.pressed & 0x40) {
+                if (btlTargetMenu->choice < 4) {
+                    next = btlTargetMenu->choice + 1;
+                    if (btlTargetMenu->page <= 1) {
+                        next = btlTargetMenu->choice - 1;
                     }
-                    D_001703A0->choice = next & 3;
+                    btlTargetMenu->choice = next & 3;
                 } else {
-                    next = D_001703A0->choice + 1;
-                    if (D_001703A0->page <= 1) {
-                        next = D_001703A0->choice - 1;
+                    next = btlTargetMenu->choice + 1;
+                    if (btlTargetMenu->page <= 1) {
+                        next = btlTargetMenu->choice - 1;
                     }
-                    D_001703A0->choice = next | 4;
+                    btlTargetMenu->choice = next | 4;
                 }
-                next = D_001703A0->angle + 0x4000;
-                if (D_001703A0->page <= 1) {
-                    next = D_001703A0->angle - 0x4000;
+                next = btlTargetMenu->angle + 0x4000;
+                if (btlTargetMenu->page <= 1) {
+                    next = btlTargetMenu->angle - 0x4000;
                 }
-                D_001703A0->angle = next;
+                btlTargetMenu->angle = next;
             } else {
-                if (D_001703A0->choice < 4) {
-                    next = D_001703A0->choice - 1;
-                    if (D_001703A0->page <= 1) {
-                        next = D_001703A0->choice + 1;
+                if (btlTargetMenu->choice < 4) {
+                    next = btlTargetMenu->choice - 1;
+                    if (btlTargetMenu->page <= 1) {
+                        next = btlTargetMenu->choice + 1;
                     }
-                    D_001703A0->choice = next & 3;
+                    btlTargetMenu->choice = next & 3;
                 } else {
-                    next = D_001703A0->choice - 1;
-                    if (D_001703A0->page <= 1) {
-                        next = D_001703A0->choice + 1;
+                    next = btlTargetMenu->choice - 1;
+                    if (btlTargetMenu->page <= 1) {
+                        next = btlTargetMenu->choice + 1;
                     }
-                    D_001703A0->choice = next | 4;
+                    btlTargetMenu->choice = next | 4;
                 }
-                next = D_001703A0->angle - 0x4000;
-                if (D_001703A0->page <= 1) {
-                    next = D_001703A0->angle + 0x4000;
+                next = btlTargetMenu->angle - 0x4000;
+                if (btlTargetMenu->page <= 1) {
+                    next = btlTargetMenu->angle + 0x4000;
                 }
-                D_001703A0->angle = next;
+                btlTargetMenu->angle = next;
             }
-            if (D_001703A0->angle < -0x10000) {
-                D_001703A0->angle += 0x10000;
-            } else if (D_001703A0->angle > 0x10000) {
-                D_001703A0->angle -= 0x10000;
+            if (btlTargetMenu->angle < -0x10000) {
+                btlTargetMenu->angle += 0x10000;
+            } else if (btlTargetMenu->angle > 0x10000) {
+                btlTargetMenu->angle -= 0x10000;
             }
-        } else if (D_00161808.pressed & 0x30) {
+        } else if (btlPads.pressed & 0x30) {
             SePlay(1, 0);
-            if (!(D_001703A0->page & 1)) {
-                if (D_00161808.pressed & 0x20) {
-                    next = D_001703A0->choice - 4;
-                    if (D_001703A0->page == 0) {
-                        next = D_001703A0->choice + 4;
+            if (!(btlTargetMenu->page & 1)) {
+                if (btlPads.pressed & 0x20) {
+                    next = btlTargetMenu->choice - 4;
+                    if (btlTargetMenu->page == 0) {
+                        next = btlTargetMenu->choice + 4;
                     }
-                    D_001703A0->choice = next;
-                    D_001703A0->page++;
-                    D_001703A0->slide += 8224.0f;
+                    btlTargetMenu->choice = next;
+                    btlTargetMenu->page++;
+                    btlTargetMenu->slide += 8224.0f;
                 } else {
-                    if (D_001703A0->choice < 4) {
-                        next = D_001703A0->choice - 2;
-                        if (D_001703A0->page == 0) {
-                            next = D_001703A0->choice + 2;
+                    if (btlTargetMenu->choice < 4) {
+                        next = btlTargetMenu->choice - 2;
+                        if (btlTargetMenu->page == 0) {
+                            next = btlTargetMenu->choice + 2;
                         }
-                        D_001703A0->choice = next & 3;
+                        btlTargetMenu->choice = next & 3;
                     } else {
-                        next = D_001703A0->choice - 2;
-                        if (D_001703A0->page == 0) {
-                            next = D_001703A0->choice + 2;
+                        next = btlTargetMenu->choice - 2;
+                        if (btlTargetMenu->page == 0) {
+                            next = btlTargetMenu->choice + 2;
                         }
-                        D_001703A0->choice = next | 4;
+                        btlTargetMenu->choice = next | 4;
                     }
-                    D_001703A0->page--;
-                    D_001703A0->slide += -24544.0f;
+                    btlTargetMenu->page--;
+                    btlTargetMenu->slide += -24544.0f;
                 }
             } else {
-                if (D_00161808.pressed & 0x20) {
-                    if (D_001703A0->choice < 4) {
-                        next = D_001703A0->choice - 2;
-                        if (D_001703A0->page == 1) {
-                            next = D_001703A0->choice + 2;
+                if (btlPads.pressed & 0x20) {
+                    if (btlTargetMenu->choice < 4) {
+                        next = btlTargetMenu->choice - 2;
+                        if (btlTargetMenu->page == 1) {
+                            next = btlTargetMenu->choice + 2;
                         }
-                        D_001703A0->choice = next & 3;
+                        btlTargetMenu->choice = next & 3;
                     } else {
-                        next = D_001703A0->choice - 2;
-                        if (D_001703A0->page == 1) {
-                            next = D_001703A0->choice + 2;
+                        next = btlTargetMenu->choice - 2;
+                        if (btlTargetMenu->page == 1) {
+                            next = btlTargetMenu->choice + 2;
                         }
-                        D_001703A0->choice = next | 4;
+                        btlTargetMenu->choice = next | 4;
                     }
-                    D_001703A0->page++;
-                    D_001703A0->slide += 24544.0f;
+                    btlTargetMenu->page++;
+                    btlTargetMenu->slide += 24544.0f;
                 } else {
-                    next = D_001703A0->choice + 4;
-                    if (D_001703A0->page == 1) {
-                        next = D_001703A0->choice - 4;
+                    next = btlTargetMenu->choice + 4;
+                    if (btlTargetMenu->page == 1) {
+                        next = btlTargetMenu->choice - 4;
                     }
-                    D_001703A0->choice = next;
-                    D_001703A0->page--;
-                    D_001703A0->slide += -8224.0f;
+                    btlTargetMenu->choice = next;
+                    btlTargetMenu->page--;
+                    btlTargetMenu->slide += -8224.0f;
                 }
             }
-            D_001703A0->page &= 3;
-            if (D_001703A0->slide > 0x10000) {
-                D_001703A0->slide -= 0x10000;
-            } else if (D_001703A0->slide < -0x10000) {
-                D_001703A0->slide += 0x10000;
+            btlTargetMenu->page &= 3;
+            if (btlTargetMenu->slide > 0x10000) {
+                btlTargetMenu->slide -= 0x10000;
+            } else if (btlTargetMenu->slide < -0x10000) {
+                btlTargetMenu->slide += 0x10000;
             }
         }
-        D_001703A0->choice &= 7;
-        if (D_00161808.pressed & 4) {
-            if (gSpecialBattle < 101 || func_0014DBA0(D_001703A0->choice) != 0) {
-                if (D_001703A0->choice == 7 && D_001703A0->noEscape == 0) {
+        btlTargetMenu->choice &= 7;
+        if (btlPads.pressed & 4) {
+            if (gSpecialBattle < 101 || func_0014DBA0(btlTargetMenu->choice) != 0) {
+                if (btlTargetMenu->choice == 7 && btlTargetMenu->noEscape == 0) {
                     SePlay(8, 0);
                 } else {
                     SePlay(2, 0);
                 }
-                switch (D_001703A0->page) {
+                switch (btlTargetMenu->page) {
                 case 0:
-                    D_001703A0->slideTo = 0;
+                    btlTargetMenu->slideTo = 0;
                     break;
                 case 1:
-                    D_001703A0->slideTo = 0x2020;
+                    btlTargetMenu->slideTo = 0x2020;
                     break;
                 case 2:
-                    D_001703A0->slideTo = 0x8000;
+                    btlTargetMenu->slideTo = 0x8000;
                     break;
                 case 3:
-                    D_001703A0->slideTo = -0x5FE0;
+                    btlTargetMenu->slideTo = -0x5FE0;
                     break;
                 }
-                if (D_001703A0->page < 2) {
-                    D_001703A0->turn = D_001703A0->choice << 14;
+                if (btlTargetMenu->page < 2) {
+                    btlTargetMenu->turn = btlTargetMenu->choice << 14;
                 } else {
-                    D_001703A0->turn = ((D_001703A0->choice - 2) & 3) << 14;
+                    btlTargetMenu->turn = ((btlTargetMenu->choice - 2) & 3) << 14;
                 }
-                D_001703A0->angle = 0;
-                D_001703A0->slide = 0;
-                switch (D_001703A0->choice) {
+                btlTargetMenu->angle = 0;
+                btlTargetMenu->slide = 0;
+                switch (btlTargetMenu->choice) {
                 case 0:
                     func_00139648(4, 0);
                     func_00139E18(0x40);
@@ -272,9 +272,9 @@ void func_0013A110(void) {
                     func_00139E18(0x23);
                     break;
                 case 4:
-                    func_0011A2C8(D_001703A0->actor, 0x84);
-                    if (D_001703A0->actor->data->kind == 3) {
-                        D_001656D0[0] += (f32)Random() * (1.0f / 32768.0f) * 3.0f + 2.0f;
+                    func_0011A2C8(btlTargetMenu->actor, 0x84);
+                    if (btlTargetMenu->actor->data->kind == 3) {
+                        D_001656D0[0] += (f32)syRand() * (1.0f / 32768.0f) * 3.0f + 2.0f;
                     }
                     func_00139E18(0);
                     break;
@@ -285,16 +285,16 @@ void func_0013A110(void) {
                     func_00139E18(0x26);
                     break;
                 case 7:
-                    if (D_001703A0->noEscape != 0) {
-                        func_0011A2C8(D_001703A0->actor, 0x88);
+                    if (btlTargetMenu->noEscape != 0) {
+                        func_0011A2C8(btlTargetMenu->actor, 0x88);
                         func_00139E18(0);
                     }
                     break;
                 }
             }
         }
-        if ((D_00161808.pressed & 0x20000) && (D_0016548D & 0x80)) {
-            actor = D_001703A0->actor;
+        if ((btlPads.pressed & 0x20000) && (D_0016548D & 0x80)) {
+            actor = btlTargetMenu->actor;
             actor->orderType = 1;
             actor->speed = 1.0f;
             func_0011A2C8(actor, 0x80);
@@ -309,15 +309,15 @@ void func_0013A110(void) {
             func_00139E18(0x10);
             break;
         case 3:
-            func_0011A2C8(D_001703A0->actor, 0x87);
+            func_0011A2C8(btlTargetMenu->actor, 0x87);
             func_00139E18(0);
             break;
         case 1:
         case 2:
             if (result == 1) {
-                D_001703A0->cost = gPartyMoves[D_001703A0->actor->move].cost;
-                range = gPartyMoves[D_001703A0->actor->move].range;
-                move = &gPartyMoves[D_001703A0->actor->move];
+                btlTargetMenu->cost = gPartyMoves[btlTargetMenu->actor->move].cost;
+                range = gPartyMoves[btlTargetMenu->actor->move].range;
+                move = &gPartyMoves[btlTargetMenu->actor->move];
                 if ((move->flags & 0x80) && (move->target < 5 || move->target == 8)) {
                     func_00139648(range, 1);
                 } else {
@@ -325,10 +325,10 @@ void func_0013A110(void) {
                 }
                 func_00139E18(0x43);
             } else {
-                data = (u8 *)gItems + gItems[D_001703A0->actor->move].data;
-                D_001703A0->cost = *(s16 *)(data + 4);
+                data = (u8 *)gItems + gItems[btlTargetMenu->actor->move].data;
+                btlTargetMenu->cost = *(s16 *)(data + 4);
                 range = *(s8 *)(data + 1);
-                data = (u8 *)gItems + gItems[D_001703A0->actor->move].data;
+                data = (u8 *)gItems + gItems[btlTargetMenu->actor->move].data;
                 if ((*(s8 *)(data + 0x16) & 0x80) && (*(s8 *)data < 5 || *(s8 *)data == 8)) {
                     func_00139648(range, 1);
                 } else {
@@ -343,14 +343,14 @@ void func_0013A110(void) {
             case 10:
             case 12:
             case 13:
-                D_001703A0->targeting = 1;
-                D_001703A0->unk84 = 0;
-                D_001703A0->unk88 = 0;
-                D_001703A0->target = &D_00161B98[*(s32 *)((u8 *)D_001703A0->actor + 0x58)];
+                btlTargetMenu->targeting = 1;
+                btlTargetMenu->unk84 = 0;
+                btlTargetMenu->unk88 = 0;
+                btlTargetMenu->target = &D_00161B98[*(s32 *)((u8 *)btlTargetMenu->actor + 0x58)];
                 if (range == 7) {
-                    D_001703A0->ally = 1;
+                    btlTargetMenu->ally = 1;
                 } else {
-                    D_001703A0->ally = 0;
+                    btlTargetMenu->ally = 0;
                 }
                 break;
             }
@@ -363,8 +363,8 @@ void func_0013A110(void) {
             func_00139E18(0x10);
             break;
         case 1:
-            if ((D_00164F73 & 0xF) || D_001703A0->actor->charged != 0) {
-                func_0015A8C0(D_001703A0->actor);
+            if ((D_00164F73 & 0xF) || btlTargetMenu->actor->charged != 0) {
+                func_0015A8C0(btlTargetMenu->actor);
                 func_00139E18(0);
             } else {
                 func_00139E18(0x10);
@@ -380,13 +380,13 @@ void func_0013A110(void) {
             func_00139E18(0x10);
         } else if (D_00161818 & 4) {
             SePlay(2, 0);
-            if (D_001703A0->kind == 0x40) {
-                func_0011A2C8(D_001703A0->actor, 0x85);
+            if (btlTargetMenu->kind == 0x40) {
+                func_0011A2C8(btlTargetMenu->actor, 0x85);
             } else {
-                func_0011A2C8(D_001703A0->actor, 0x86);
+                func_0011A2C8(btlTargetMenu->actor, 0x86);
             }
-            if (D_001703A0->actor->data->kind == 3) {
-                D_001656D0[0] += (f32)Random() * (1.0f / 32768.0f) * 2.0f + 1.0f;
+            if (btlTargetMenu->actor->data->kind == 3) {
+                D_001656D0[0] += (f32)syRand() * (1.0f / 32768.0f) * 2.0f + 1.0f;
             }
             func_00139E18(0);
         }
@@ -395,14 +395,14 @@ void func_0013A110(void) {
         func_00139C10();
         if (D_00161818 & 2) {
             SePlay(3, 0);
-            D_001703A0->busy = 2;
+            btlTargetMenu->busy = 2;
             func_00139E18(0x23);
         } else if (D_00161818 & 4) {
             SePlay(2, 0);
-            if (D_001703A0->actor->move >= 0x3D) {
-                func_0011A2C8(D_001703A0->actor, 0xA1);
+            if (btlTargetMenu->actor->move >= 0x3D) {
+                func_0011A2C8(btlTargetMenu->actor, 0xA1);
             } else {
-                func_0011A2C8(D_001703A0->actor, 0xA0);
+                func_0011A2C8(btlTargetMenu->actor, 0xA0);
             }
             func_00139E18(0);
         }
@@ -411,40 +411,40 @@ void func_0013A110(void) {
         func_00139C10();
         if (D_00161818 & 2) {
             SePlay(3, 0);
-            D_001703A0->busy = 2;
+            btlTargetMenu->busy = 2;
             func_00139E18(0x22);
         } else if (D_00161818 & 4) {
             SePlay(2, 0);
-            func_0011A2C8(D_001703A0->actor, 0xA3);
+            func_0011A2C8(btlTargetMenu->actor, 0xA3);
             func_00139E18(0);
         }
         break;
     case 0x45:
-        if (++D_001703A0->timer >= 0x30) {
-            D_001703A0->timer = 0;
+        if (++btlTargetMenu->timer >= 0x30) {
+            btlTargetMenu->timer = 0;
         }
-        if (D_00161808.pressed & 0x40) {
+        if (btlPads.pressed & 0x40) {
             SePlay(1, 0);
-            if (--D_001703A0->spot < 0) {
-                D_001703A0->spot = 4;
+            if (--btlTargetMenu->spot < 0) {
+                btlTargetMenu->spot = 4;
             }
-            D_001703A0->busy = 0;
-        } else if (D_00161808.pressed & 0x80) {
+            btlTargetMenu->busy = 0;
+        } else if (btlPads.pressed & 0x80) {
             SePlay(1, 0);
-            if (++D_001703A0->spot >= 5) {
-                D_001703A0->spot = 0;
+            if (++btlTargetMenu->spot >= 5) {
+                btlTargetMenu->spot = 0;
             }
-            D_001703A0->busy = 0;
+            btlTargetMenu->busy = 0;
         }
-        if (D_00161808.pressed & 2) {
+        if (btlPads.pressed & 2) {
             SePlay(3, 0);
             func_00139E18(0x10);
-        } else if (D_00161808.pressed & 4) {
+        } else if (btlPads.pressed & 4) {
             SePlay(2, 0);
-            actor = D_001703A0->actor;
+            actor = btlTargetMenu->actor;
             actor->orderType = 1;
-            actor->x = D_001703A0->spots[D_001703A0->spot].x;
-            actor->z = D_001703A0->spots[D_001703A0->spot].z;
+            actor->x = btlTargetMenu->spots[btlTargetMenu->spot].x;
+            actor->z = btlTargetMenu->spots[btlTargetMenu->spot].z;
             actor->flags |= 0x10;
             actor->speed = D_00161B00[actor->data->kind - 1].speed * 0.0001f;
             func_0011A2C8(actor, 0x80);

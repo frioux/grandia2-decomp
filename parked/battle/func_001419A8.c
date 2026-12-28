@@ -1,5 +1,6 @@
 /* Parked: score 2794, 12 bytes longer. Draws a member's battle status window; real C, registers and a few stack stores differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x20];
@@ -124,7 +125,7 @@ typedef struct {
 } Window;
 
 extern Window *D_001703F8;
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern u8 D_00161AC0[];
 extern void *D_00161AD0;
 extern void *D_00161AD4;
@@ -153,12 +154,9 @@ extern void func_0013D898(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))0x100A14)
-#define Blend (*(void (**)(s32))0x100884)
-#define Color (*(void (**)(s32, u32))0x1009F4)
-#define DrawBanner (*(void (**)(Banner *))0x100604)
-#define DrawRect (*(void (**)(Rect *, f32))0x100600)
-#define Flush (*(void (**)(void))0x100880)
+#define Texture (*(void (**)(void *))njSetTextureSlot)
+#define DrawBanner (*(void (**)(Banner *))func_00258810Slot)
+#define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
 #define SCALE 0.625f
 
 void func_001419A8(void) {
@@ -189,8 +187,8 @@ void func_001419A8(void) {
     color |= (s32)(box->alpha * 255.0f) << 24;
     Texture(w->texture);
     sheet = &actor->sheet;
-    Blend(1);
-    Color(0, color);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, color);
     if (actor->id >= 4) {
         banner.w = 0.75f;
         banner.ax = 216.0f;
@@ -204,7 +202,7 @@ void func_001419A8(void) {
         banner.z = SCALE;
         DrawBanner(&banner);
     }
-    Color(1, color);
+    njSetQuadTexture(1, color);
     rect.uv.u1 = 0.84375f;
     rect.uv.v1 = 0.75f;
     rect.uv.u0 = 0.0f;
@@ -215,7 +213,7 @@ void func_001419A8(void) {
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
     Texture(D_00161AC0);
-    Color(4, color);
+    njSetQuadTexture(4, color);
     rect.uv = D_0016A448[0];
     rect.x0 = box->x + 84.0f;
     rect.x1 = rect.x0 + 12.0f;
@@ -249,27 +247,27 @@ void func_001419A8(void) {
     scale.unkC = 0;
     scale.sx = 1.0f;
     scale.sy = 1.0f;
-    Color(3, color);
+    njSetQuadTexture(3, color);
     func_00118B08(&scale, D_001694F8, box->x + 224.0f - 80.0f, box->y + 104.0f - 16.0f, SCALE);
-    if (D_00161B18[actor->target].id < 4) {
+    if (btlUnits[actor->target].id < 4) {
         Texture(D_00161AD4);
-        Color(3, color);
-        func_00118B08(&scale, &D_001695B8[D_00161B18[actor->target].data->kind], box->x + 224.0f, box->y + 104.0f, SCALE);
+        njSetQuadTexture(3, color);
+        func_00118B08(&scale, &D_001695B8[btlUnits[actor->target].data->kind], box->x + 224.0f, box->y + 104.0f, SCALE);
     } else {
-        Color(1, color);
-        func_00118B08(&scale, &D_001696B8[D_00161B18[actor->target].data->foe], box->x + 224.0f, box->y + 104.0f, SCALE);
+        njSetQuadTexture(1, color);
+        func_00118B08(&scale, &D_001696B8[btlUnits[actor->target].data->foe], box->x + 224.0f, box->y + 104.0f, SCALE);
     }
     Texture(D_00161AD4);
-    Color(3, color);
+    njSetQuadTexture(3, color);
     func_00118B08(&scale, D_00168090, box->x + 4.0f, box->y + 8.0f, SCALE);
     if (actor->id < 4) {
         func_00118B08(&scale, &D_00168090[1], box->x + 4.0f, box->y + 8.0f + 24.0f, SCALE);
         func_00118B08(&scale, &D_00168090[2], box->x + 4.0f, box->y + 8.0f + 48.0f, SCALE);
     }
     if (sheet->bonusE4 != 0) {
-        Color(1, color);
+        njSetQuadTexture(1, color);
         func_00118B08(&scale, D_00169518, box->x + 152.0f, box->y + 0.0f, SCALE);
-        Color(3, color);
+        njSetQuadTexture(3, color);
         if (sheet->bonusE4 >= 0) {
             func_00118B08(&scale, D_0016A298, box->x + 152.0f + 36.0f, box->y + 0.0f, SCALE);
             func_00118B08(&scale, D_0016A298 - 14 + sheet->bonusE4, box->x + 152.0f + 48.0f, box->y + 0.0f, SCALE);
@@ -279,9 +277,9 @@ void func_001419A8(void) {
         }
     }
     if (sheet->bonusE8 != 0) {
-        Color(1, color);
+        njSetQuadTexture(1, color);
         func_00118B08(&scale, D_00169538, box->x + 152.0f + 56.0f, box->y + 0.0f, SCALE);
-        Color(3, color);
+        njSetQuadTexture(3, color);
         if (sheet->bonusE8 >= 0) {
             func_00118B08(&scale, D_0016A298, box->x + 152.0f + 92.0f, box->y + 0.0f, SCALE);
             func_00118B08(&scale, D_0016A298 - 14 + sheet->bonusE8, box->x + 152.0f + 104.0f, box->y + 0.0f, SCALE);
@@ -291,9 +289,9 @@ void func_001419A8(void) {
         }
     }
     if (sheet->bonusEC != 0) {
-        Color(1, color);
+        njSetQuadTexture(1, color);
         func_00118B08(&scale, D_00169558, box->x + 152.0f, box->y + 0.0f + 32.0f, SCALE);
-        Color(3, color);
+        njSetQuadTexture(3, color);
         if (sheet->bonusEC >= 0) {
             func_00118B08(&scale, D_0016A298, box->x + 152.0f + 36.0f, box->y + 0.0f + 32.0f, SCALE);
             func_00118B08(&scale, D_0016A298 - 14 + sheet->bonusEC, box->x + 152.0f + 48.0f, box->y + 0.0f + 32.0f, SCALE);
@@ -303,9 +301,9 @@ void func_001419A8(void) {
         }
     }
     if (sheet->bonusF0 != 0) {
-        Color(1, color);
+        njSetQuadTexture(1, color);
         func_00118B08(&scale, D_00169578, box->x + 152.0f + 56.0f, box->y + 0.0f + 32.0f, SCALE);
-        Color(3, color);
+        njSetQuadTexture(3, color);
         if (sheet->bonusF0 >= 0) {
             func_00118B08(&scale, D_0016A298, box->x + 152.0f + 92.0f, box->y + 0.0f + 32.0f, SCALE);
             func_00118B08(&scale, D_0016A298 - 14 + sheet->bonusF0, box->x + 152.0f + 104.0f, box->y + 0.0f + 32.0f, SCALE);
@@ -314,7 +312,7 @@ void func_001419A8(void) {
             func_00118B08(&scale, D_0016A2B8 - 15 - sheet->bonusF0, box->x + 152.0f + 104.0f, box->y + 0.0f + 32.0f, SCALE);
         }
     }
-    Color(1, color);
+    njSetQuadTexture(1, color);
     off = 0.0f;
     status = sheet->status;
     if (status & 0x91) {
@@ -351,11 +349,11 @@ void func_001419A8(void) {
         func_00118B08(&scale, D_001681F0, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
     }
     if (actor->id < 4) {
-        Color(2, color);
+        njSetQuadTexture(2, color);
         func_00118B08(&scale, &D_0016AF98[actor->data->kind], box->x + w->slide, 268.0f, SCALE);
     } else if (sheet->charge > 0xFFFF) {
         Texture(D_00161AC0);
-        Color(1, color);
+        njSetQuadTexture(1, color);
         func_00118B08(&scale, D_00169598, box->x + 164.0f, box->y + 60.0f, SCALE);
         if (sheet->charge > 0x1FFFF) {
             func_00118B08(&scale, D_00169598, box->x + 164.0f + 28.0f, box->y + 60.0f, SCALE);
@@ -364,7 +362,7 @@ void func_001419A8(void) {
             }
         }
     }
-    Flush();
+    njQuadTextureEnd();
     if (actor->id < 4) {
         Texture(D_00161AD0);
         v[1].u = v[1].v = v[0].u = 1.0f;
@@ -384,7 +382,7 @@ void func_001419A8(void) {
         rgba.c.b = 0x80;
         rgba.c.a = box->alpha * 128.0f;
         v[2].color = v[5].color = v[4].color = v[3].color = rgba.word;
-        (*(void (**)(s32))0x100A24)(actor->id);
-        (*(void (**)(Vertex *, s32, s32, s32))0x10061C)(v, 6, (*(s32 (**)(void))0x1006F4)(), 1);
+        (*(void (**)(s32))njSetTextureNumSlot)(actor->id);
+        (*(void (**)(Vertex *, s32, s32, s32))njDrawTextureSlot)(v, 6, njGetTextureNum(), 1);
     }
 }

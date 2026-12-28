@@ -64,7 +64,7 @@ typedef struct {
     s32 sema;
 } ReadDone;
 
-extern s32 D_003FA744;
+extern s32 _sceFsInitDone;
 extern s32 D_003FA748;
 extern ReadArgs D_0114B880;
 extern s32 D_0114C4C0[];
@@ -72,7 +72,7 @@ extern u8 D_0114C500[];
 extern u8 D_0114C690[];
 extern ReadDone D_0114C6C0;
 extern void func_002A8220(void);
-extern s32 func_002A8228(void);
+extern s32 sceFsInit(void);
 extern FileSlot *func_002A81D8(u32);
 extern s32 func_002A8210(s32, s32);
 extern void func_002A8218(void);
@@ -85,7 +85,7 @@ s32 func_002A88B0(s32 handle, void *buf, s32 size) {
     s32 nowait = 0;
     FileSlot *slot = func_002A81D8(handle);
     s32 result;
-    if (D_003FA744 == 0) {
+    if (_sceFsInitDone == 0) {
         return -1;
     }
     if (func_002A8210(2, slot->flags) != 0) {
@@ -133,7 +133,7 @@ s32 func_002A8A58(s32 handle, u32 buf, s32 size) {
     s32 head;
     s32 i;
 
-    if (D_003FA744 == 0) {
+    if (_sceFsInitDone == 0) {
         return -1;
     }
     if (func_002A8210(3, slot->flags) != 0) {
@@ -186,8 +186,8 @@ s32 func_002A8C40(s32 handle, s32 cmd, void *arg) {
     FileSlot *slot = func_002A81D8(handle);
     s32 result;
 
-    if (D_003FA744 == 0) {
-        func_002A8228();
+    if (_sceFsInitDone == 0) {
+        sceFsInit();
     }
     if (cmd != 1 && func_002A8210(5, slot->flags) != 0) {
         return -0x10;

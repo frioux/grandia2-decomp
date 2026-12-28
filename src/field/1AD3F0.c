@@ -15,7 +15,7 @@ typedef struct {
 } Places;
 
 extern Places D_00240198;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 
 void func_001BF0A0(Place *place, s32 arg);
 void func_001BF8F8(Place *place, s32 arg);
@@ -24,7 +24,7 @@ void func_001B9070(void);
 void func_001AD3F0(void) {
     Places places = D_00240198;
 
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0:
         func_001BF0A0(&places.place[0], 0);
         func_001BF8F8(&places.place[4], 0);
@@ -34,7 +34,7 @@ void func_001AD3F0(void) {
     case 0x120:
         func_001BF0A0(&places.place[2], 0);
         func_001B9070();
-        if (D_002397EC != 0x110) {
+        if (gMenuPage != 0x110) {
             func_001BF0A0(&places.place[1], 0);
         }
         break;

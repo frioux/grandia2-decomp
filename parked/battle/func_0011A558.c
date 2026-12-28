@@ -3,13 +3,13 @@
 
 extern void SePlay();
 extern void func_0011BA80();
-extern void func_0012C2D8();
+extern void PtclBtlDustSpawn();
 extern void func_0012F400();
 extern void func_0012F5B8();
 extern void func_0012FE20();
 extern void func_0012FEA8();
-extern s32 D_00165640;
-extern s32 D_00165648;
+extern s32 btlPhase;
+extern s32 btlActingUnit;
 extern s32 D_00165650;
 extern s32 gItems;
 extern s32 gPartyMoves;
@@ -68,7 +68,7 @@ loop_87:
                                             var_s0_2 = temp_s0 + 2;
                                         }
                                     } else {
-                                        func_0012C2D8(0x80, 0, (*(f32 *)((u8 *)(arg0) + 0x80)), (*(f32 *)((u8 *)(arg0) + 0x88)));
+                                        PtclBtlDustSpawn(0x80, 0, (*(f32 *)((u8 *)(arg0) + 0x80)), (*(f32 *)((u8 *)(arg0) + 0x88)));
                                         var_s0_2 = temp_s0 + 2;
                                     }
                                 } else {
@@ -86,7 +86,7 @@ loop_87:
                                     temp_v1_2 = (*(s16 *)((u8 *)(temp_s0) + 4));
                                     switch (temp_v1_2) { 
                                     case 1:         
-                                        if ((D_00165648 == 0xC) && (D_00165640 == 0x80)) {
+                                        if ((btlActingUnit == 0xC) && (btlPhase == 0x80)) {
                                             if (gSpecialBattle < 0x65) {
                                                 func_0012F400(arg0, (*(s16 *)((u8 *)(temp_s0) + 6)), sp, 8);
                                             } else {

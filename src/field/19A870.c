@@ -45,7 +45,7 @@ Party *func_001FCDD8();
 Effect *func_0020DDB8(u8 index);
 Object *func_0020D248(s32);
 s32 func_002075C0(s32, s32, s32);
-void func_00207688(s32, s32);
+void FldInputLockSet(s32, s32);
 
 void PartyPickOpen(Screen *screen) {
     u32 i;
@@ -91,5 +91,5 @@ void PartyPickOpen(Screen *screen) {
             D_0023718F++;
         }
     }
-    func_00207688(0, 1);
+    FldInputLockSet(0, 1);
 }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     MenuWindow windows[7];
@@ -49,17 +50,17 @@ typedef struct {
 } Entry;
 
 extern const Layout D_00240238;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_002373A0[];
-extern MovingWindow *D_0023848C;
-extern u16 D_002397EC;
-extern Member *D_0023A360;
-extern Item *D_0023A368;
+extern MovingWindow *gMovingWindows;
+extern u16 gMenuPage;
+extern Member *gMembers;
+extern Item *mapModelTable;
 extern Set *D_0023A374;
 extern Entry *D_0023A37C;
 extern Row *D_0023A380;
 
-#define sysMemcpy (*(void *(**)(void *, void *, s32))0x1019A0)
+#define sysMemcpy (*(void *(**)(void *, void *, s32))memcpySlot)
 
 void func_001B9070(void);
 void func_001BF0A0(MenuWindow *window, s32 style);
@@ -70,16 +71,16 @@ s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 void func_001AE230(void) {
     Layout layout = D_00240238;
     MovingWindow moving;
-    MovingWindow *panels = D_0023848C;
-    s32 index = D_002372C0[0x1C / 4];
-    Member *member = D_0023A360;
-    s32 id = D_002373A0[D_002372C0[0x18 / 4]];
+    MovingWindow *panels = gMovingWindows;
+    s32 index = gMenuState[0x1C / 4];
+    Member *member = gMembers;
+    s32 id = D_002373A0[gMenuState[0x18 / 4]];
 
     member += id;
-    if (D_002397EC != 0x1100) {
+    if (gMenuPage != 0x1100) {
         func_001B9070();
     }
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0x1000:
         func_001BF0A0(&layout.windows[0], 0);
         break;
@@ -95,8 +96,8 @@ void func_001AE230(void) {
         func_001BF0A0(&layout.windows[4], 0);
         break;
     }
-    if (D_002397EC != 0x1000) {
-        Item *item = D_0023A368;
+    if (gMenuPage != 0x1000) {
+        Item *item = mapModelTable;
         Set *set = D_0023A374;
         Entry *entry = D_0023A37C;
         Row *row = D_0023A380;

@@ -1,10 +1,7 @@
 /* Sony PS2 SDK library code (libmpeg; its decoder follows MSSG mpeg2decode): see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mpeg.h"
 
-typedef struct SceMpegStrType {
-    u64 pattern;
-    u64 mask;
-} SceMpegStrType;
 extern SceMpegStrType _sceMpegStrTypeTable[10];
 u64 _sceMpegStrTypeToId(u32 i, u64 v) {
     u64 r;

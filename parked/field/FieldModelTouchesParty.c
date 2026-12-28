@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -68,7 +69,7 @@ s32 FieldModelTouchesParty(Model *model) {
             func_001F4318(&delta, model->position, member->body->position);
             height = delta.y;
             delta.w = 0;
-            distance = (*(f32 (**)(f32)) 0x101994)(delta.x * delta.x + delta.z * delta.z);
+            distance = sqrtf(delta.x * delta.x + delta.z * delta.z);
             if (!(radius + reach < fabsf(height + model->heading - 90.0f)) && distance < radius + 40.0f) {
                 mask |= 1 | (1 << (i + 4));
             }

@@ -8,12 +8,12 @@ typedef struct GphWipe {
     s8 state;
     s8 frame;
 } GphWipe;
-extern GphWipe D_002497D8;
+extern GphWipe gphWipe;
 void func_00229B20(void) {
-    D_002497D8.active = 0;
-    D_002497D8.type = 0;
-    D_002497D8.dir = 0;
-    D_002497D8.mode = 0;
-    D_002497D8.frame = 0;
-    D_002497D8.state = 0;
+    gphWipe.active = 0;
+    gphWipe.type = 0;
+    gphWipe.dir = 0;
+    gphWipe.mode = 0;
+    gphWipe.frame = 0;
+    gphWipe.state = 0;
 }

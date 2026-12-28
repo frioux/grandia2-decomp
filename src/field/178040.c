@@ -4,7 +4,6 @@
 
 extern void func_001780D8();
 extern s32 D_00236400;
-extern void *D_00239834;
 extern s32 D_0023BD00;
 
 void DebugTestModePage(void) {

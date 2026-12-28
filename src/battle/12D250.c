@@ -16,7 +16,7 @@ typedef struct {
 } Unk12D250;
 
 extern Unk16E9D8 D_0016E9D8[];
-extern s32 D_00165640;
+extern s32 btlPhase;
 
 void func_0012D250(Unk12D250 *p) {
     Unk16E9D8 *s = &D_0016E9D8[p->id];
@@ -40,7 +40,7 @@ void func_0012D250(Unk12D250 *p) {
         }
         break;
     }
-    if (p->unkC0 >= 2 && p->unkC8 != 0.0f && D_00165640 == 0x80) {
+    if (p->unkC0 >= 2 && p->unkC8 != 0.0f && btlPhase == 0x80) {
         return;
     }
     s->flags |= 0x100;

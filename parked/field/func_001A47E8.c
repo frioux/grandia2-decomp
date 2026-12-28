@@ -23,9 +23,9 @@ typedef struct  {
 } Save;
 extern s32 D_00246900;
 extern s32 D_00246A70;
-extern Save *D_0023A358;
-extern Item *D_0023A368;
-extern Member *D_0023A360;
+extern Save *gSaveData;
+extern Item *mapModelTable;
+extern Member *gMembers;
 extern s32 D_0023739C[];
 extern s32 D_002373A0[];
 extern s32 D_2468C0[];
@@ -47,8 +47,8 @@ void func_001A47E8(void) {
     D_00246900 = 0;
     skill = D_246908;
     weapon = D_2468C0;
-    save = D_0023A358;
-    item = D_0023A368;
+    save = gSaveData;
+    item = mapModelTable;
     ((s32 (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468C0, 0, 0x20);
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468E0, -1, 0x20);
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_246908, 0, 0x28);
@@ -66,14 +66,14 @@ void func_001A47E8(void) {
         }
     }
     for (i = 0, k = 0; i < D_0023739C[0]; i++, k++) {
-        s16 id = D_0023A360[D_002373A0[k]].weapon;
+        s16 id = gMembers[D_002373A0[k]].weapon;
         if ((id != 0) && (D_00246900 < 8)) {
             *(weapon++) = id;
             D_00246900++;
         }
     }
     {
-        Member *m = D_0023A360;
+        Member *m = gMembers;
         for (i = 0; i < 7; i++, m++) {
             for (j = 0; j < 6; j++) {
                 for (k = 0; k < 10; k++) {
@@ -87,8 +87,8 @@ void func_001A47E8(void) {
     func_001A46B0(D_00246900, D_2468C0, j);
     func_001A46B0(D_00246A70, D_246908);
     for (i = 0, k = 0; i < D_0023739C[0]; i++, k++) {
-        if (D_0023A360[D_002373A0[k]].weapon != 0) {
-            long id = D_0023A360[D_002373A0[k]].weapon;
+        if (gMembers[D_002373A0[k]].weapon != 0) {
+            long id = gMembers[D_002373A0[k]].weapon;
             for (j = 0; j < D_00246900; j++) {
                 if (id == D_2468C0[j]) {
                     do {

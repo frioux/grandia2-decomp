@@ -1,5 +1,6 @@
 /* Parked: score 140. A skill that swaps the weapon model; three stores and a load are in another order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -78,7 +79,7 @@ typedef struct  {
 } CharacterStats;
 extern Item *gItems;
 extern CharacterStats *D_00161B00;
-extern s32 *D_00161874;
+extern s32 *btlReadBuffer;
 extern void func_0011A370(Actor *actor);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
 extern void CameraStart(s32 a, s32 b, Actor *actor, void (*f)(void));
@@ -207,7 +208,7 @@ void func_00153228(Actor *actor) {
             case 2:
                 if (actor->unk4C == 1) {
                 if (work->sound >= 0) {
-                    u8 *entry = PackEntry(D_00161874, 0);
+                    u8 *entry = PackEntry(btlReadBuffer, 0);
                     BattleFree(func_0010F748(&entry));
                     func_0011BA20(actor->index);
                     func_0010D5D8(&data->unk8, &data->unk30, data->unk28);
@@ -219,13 +220,13 @@ void func_00153228(Actor *actor) {
                 if (actor->unk4C == 2) {
                 if (work->sound >= 0) {
                     Model *model;
-                    (*((void (**)(void *)) 0x100A14))(actor->texture);
+                    (*((void (**)(void *)) njSetTextureSlot))(actor->texture);
                     model = data->model;
-                    (*((void (**)(u32, u8 *, s32, s32)) 0x1008C8))(model->unk4, PackEntry(D_00161874, 1) + 0x20, 0x40000000, 0);
+                    (*((void (**)(u32, u8 *, s32, s32)) func_0025B510Slot))(model->unk4, PackEntry(btlReadBuffer, 1) + 0x20, 0x40000000, 0);
                     do {
                     }
                     while (0);
-                    BattleFree(D_00161874);
+                    BattleFree(btlReadBuffer);
                 }
                 actor->step++;
                 actor->unk3C = 0.5f;

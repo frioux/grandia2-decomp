@@ -1,10 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100598[];
-extern u8 D_00108050[];
-extern u8 D_0010819C[];
 
 void func_010E2080(s32 a0) {
     s32 v4;
@@ -28,7 +26,7 @@ void func_010E2080(s32 a0) {
             }
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            M(f32, a0, 0x38) = (*(f32 (**)(s32, s32, s32))D_0010819C)(a0, 2, 0);
+            M(f32, a0, 0x38) = func_0010C130(a0, 2, 0);
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x3c) = 0;
             M(f32, a0, 0xb8) = 0.1f;
@@ -37,10 +35,10 @@ void func_010E2080(s32 a0) {
         case 1:
             if (M(s32, a0, 0x4c) < 64) {
             } else if (M(s32, a0, 0x4c) < 96) {
-                M(f32, a0, 0xb8) = (0.55f - ((*(f32 (**)(s32))D_00100598)(((s32)((((f32)(M(s32, a0, 0x4c))) - 64.0f) * 1024.0f))) * 0.45f));
+                M(f32, a0, 0xb8) = (0.55f - (njCos(((s32)((((f32)(M(s32, a0, 0x4c))) - 64.0f) * 1024.0f))) * 0.45f));
             } else {
                 M(f32, a0, 0xb8) = 1.0f;
-                (*(s32 (**)(s32, s32))D_00108050)(a0, 64);
+                func_0011A2C8(a0, 64);
             }
             break;
         }

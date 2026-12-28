@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern s16 *D_002378B4;
+extern s16 *evtMsgTileGrid;
 
 void func_001B7F60(void) {
     s16 *var_v0;
     s32 var_v1;
 
     var_v1 = 0x4AF;
-    var_v0 = D_002378B4;
+    var_v0 = evtMsgTileGrid;
     do {
         *var_v0 = 0;
         var_v1 -= 1;
@@ -16,7 +16,7 @@ void func_001B7F60(void) {
 }
 
 /* draws a window frame with a title row: corners, edges and the fill tile */
-void func_001B7F98(s32 left, s32 top, s32 right, s32 bottom) {
+void EvtMsgTileFramePlain(s32 left, s32 top, s32 right, s32 bottom) {
     s32 x;
     s32 y;
     s32 tile;
@@ -58,7 +58,7 @@ void func_001B7F98(s32 left, s32 top, s32 right, s32 bottom) {
             if (tile == 0) {
                 tile = 0x60;
             }
-            D_002378B4[y * 40 + x] = tile;
+            evtMsgTileGrid[y * 40 + x] = tile;
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u16 unk0;
@@ -17,11 +18,11 @@ typedef struct {
     Motion001D7870 *motions[4];
 } Act001D7870;
 
-extern s32 func_001D9F08(Act001D7870 *o, f32 *pos, s32 arg2);
-extern void func_001D5068(Act001D7870 *o, s32 motion, f32 *pos);
-extern s32 func_001D9AA8(Act001D7870 *o, f32 *pos, s32 arg2, s32 arg3);
+extern s32 ChrTenantFindAreaPoint(Act001D7870 *o, f32 *pos, s32 arg2);
+extern void ChrTenantAreaGetPoint(Act001D7870 *o, s32 motion, f32 *pos);
+extern s32 ChrTenantMoveToward(Act001D7870 *o, f32 *pos, s32 arg2, s32 arg3);
 
-s32 func_001D7870(void *arg0, Act001D7870 *o, s32 mode, s32 arg3) {
+s32 ChrTenantOpWalkToPoint(void *arg0, Act001D7870 *o, s32 mode, s32 arg3) {
     f32 pos[3];
     f32 unused[3];
     s32 motion;
@@ -34,18 +35,18 @@ s32 func_001D7870(void *arg0, Act001D7870 *o, s32 mode, s32 arg3) {
             if (o->motions[o->area]->count == 0) {
                 motion = 1;
             } else {
-                motion = (*(s32 (**)(void))0x101970)() % o->motions[o->area]->count + 1;
+                motion = syRand() % o->motions[o->area]->count + 1;
             }
             break;
         case 8:
-            motion = func_001D9F08(o, pos, 0);
+            motion = ChrTenantFindAreaPoint(o, pos, 0);
             break;
         case 9:
-            motion = func_001D9F08(o, pos, 1);
+            motion = ChrTenantFindAreaPoint(o, pos, 1);
             break;
         }
-        func_001D5068(o, motion, o->pos);
+        ChrTenantAreaGetPoint(o, motion, o->pos);
     }
     o->angle = o->value * 360.0 / 65536.0;
-    return func_001D9AA8(o, o->pos, arg3, 1);
+    return ChrTenantMoveToward(o, o->pos, arg3, 1);
 }

@@ -4,7 +4,7 @@ extern void func_001D55A8(void *, s32, s32, f32, f32);
 extern void func_001D5650(void *);
 extern s32 func_001D6F60(s16, s32);
 
-void func_001D71E0(void *arg0, s32 arg1) {
+void ChrTenantAiSetMode(void *arg0, s32 arg1) {
     u16 temp_s1;
     temp_s1 = arg1 & 0xFFFF;
     if (!(((temp_s1 != 2) || ((*((u16 *) (((u8 *) arg0) + 4))) != temp_s1)) && (!((*((u16 *) (((u8 *) arg0) + 8))) & 0x40))))

@@ -1,10 +1,6 @@
 /* PARKED at score 1457: 1830: the item menu screen; same length; which saved registers hold the slot pointer and the 0x4100 constant, and the order of the loads at entry, differ */
 #include "common.h"
-
-typedef struct {
-    u8 pad0[0x10];
-    s32 pressed;
-} Pad;
+#include "field_pad.h"
 
 typedef struct {
     s8 used;
@@ -12,12 +8,11 @@ typedef struct {
     u16 flag;
 } ItemSlot;
 
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_002373A0[];
 extern s32 D_0023739C;
 extern u32 D_002373E4;
-extern u16 D_002397EC;
-extern Pad *gFieldPad;
+extern u16 gMenuPage;
 extern u8 *D_0023A380;
 extern s32 D_002467FC;
 extern s32 D_00246900;
@@ -50,19 +45,19 @@ void func_001A7450(void) {
     s32 id;
     ItemSlot *slots;
 
-    line = D_002372C0[0x19];
-    other = D_002372C0[0x1A];
-    third = D_002372C0[0x1C];
-    line3 = D_002372C0[0x1D];
-    line2 = D_002372C0[0x1B];
+    line = gMenuState[0x19];
+    other = gMenuState[0x1A];
+    third = gMenuState[0x1C];
+    line3 = gMenuState[0x1D];
+    line2 = gMenuState[0x1B];
     oldLine3 = line3;
     oldOther = other;
     oldThird = third;
-    member = D_002372C0[0x18];
+    member = gMenuState[0x18];
     id = D_002373A0[member];
     slots = (ItemSlot *)(D_0023A380 + (id * 0x18 + 0x18));
 
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0x4000:
         if (gFieldPad->pressed & 4) {
             do {
@@ -71,12 +66,12 @@ void func_001A7450(void) {
             MsgPlaySound(2);
             do {
             } while (0);
-            D_002397EC += 0x10;
+            gMenuPage += 0x10;
             func_001C0000(0, 2, 1);
             func_001C0000(1, 3, 1);
         } else if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC = 0xFFFF;
+            gMenuPage = 0xFFFF;
         } else {
             if (gFieldPad->pressed & 0x40) {
                 member--;
@@ -85,10 +80,10 @@ void func_001A7450(void) {
                 member++;
             }
             if (gFieldPad->pressed & 0x10000) {
-                D_002397EC = 0x4200;
+                gMenuPage = 0x4200;
             }
             if (gFieldPad->pressed & 0x20000) {
-                D_002397EC = 0x4100;
+                gMenuPage = 0x4100;
             }
             if (gFieldPad->pressed & 0x300C0) {
                 MsgPlaySound(1);
@@ -113,7 +108,7 @@ void func_001A7450(void) {
             }
         } else if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x10;
+            gMenuPage -= 0x10;
             func_001C00E0(0, 3, 2);
             func_001C00E0(1, 2, 2);
             D_002373E4 &= ~2;
@@ -189,19 +184,19 @@ void func_001A7450(void) {
     case 0x4100:
         if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC = 0xFFFF;
+            gMenuPage = 0xFFFF;
         } else if (gFieldPad->pressed & 0x30000) {
             MsgPlaySound(1);
             if (gFieldPad->pressed & 0x10000) {
-                D_002397EC = 0x4000;
+                gMenuPage = 0x4000;
             }
             if (gFieldPad->pressed & 0x20000) {
-                D_002397EC = 0x4200;
+                gMenuPage = 0x4200;
             }
         } else if (D_00246A70 != 0) {
             if (gFieldPad->pressed & 4) {
                 MsgPlaySound(2);
-                D_002397EC += 0x10;
+                gMenuPage += 0x10;
                 func_001C0000(1, 3, 1);
                 func_001C0000(2, 2, 1);
             } else {
@@ -236,7 +231,7 @@ void func_001A7450(void) {
             }
         } else if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x10;
+            gMenuPage -= 0x10;
             func_001C00E0(1, 2, 2);
             func_001C00E0(2, 3, 2);
         } else {
@@ -285,19 +280,19 @@ void func_001A7450(void) {
     case 0x4200:
         if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC = 0xFFFF;
+            gMenuPage = 0xFFFF;
         } else if (gFieldPad->pressed & 0x30000) {
             MsgPlaySound(1);
             if (gFieldPad->pressed & 0x10000) {
-                D_002397EC = 0x4100;
+                gMenuPage = 0x4100;
             }
             if (gFieldPad->pressed & 0x20000) {
-                D_002397EC = 0x4000;
+                gMenuPage = 0x4000;
             }
         } else if (D_00246900 != 0) {
             if (gFieldPad->pressed & 4) {
                 MsgPlaySound(2);
-                D_002397EC += 0x10;
+                gMenuPage += 0x10;
                 func_001C0000(1, 3, 1);
                 func_001C0000(2, 2, 1);
             } else {
@@ -332,7 +327,7 @@ void func_001A7450(void) {
             }
         } else if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x10;
+            gMenuPage -= 0x10;
             func_001C00E0(1, 2, 2);
             func_001C00E0(2, 3, 2);
         } else {
@@ -402,15 +397,15 @@ void func_001A7450(void) {
         }
         break;
     }
-    if ((D_002397EC == 0x4000 || D_002397EC == 0x4100 || D_002397EC == 0x4200) && (gFieldPad->pressed & 0x30000)) {
+    if ((gMenuPage == 0x4000 || gMenuPage == 0x4100 || gMenuPage == 0x4200) && (gFieldPad->pressed & 0x30000)) {
         third = 0;
         other = 0;
         member = 0;
     }
-    D_002372C0[0x18] = member;
-    D_002372C0[0x19] = line;
-    D_002372C0[0x1A] = other;
-    D_002372C0[0x1B] = line2;
-    D_002372C0[0x1C] = third;
-    D_002372C0[0x1D] = line3;
+    gMenuState[0x18] = member;
+    gMenuState[0x19] = line;
+    gMenuState[0x1A] = other;
+    gMenuState[0x1B] = line2;
+    gMenuState[0x1C] = third;
+    gMenuState[0x1D] = line3;
 }

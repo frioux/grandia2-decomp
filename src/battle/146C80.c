@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     s32 character;
@@ -14,7 +15,7 @@ typedef struct {
 extern s32 D_0017042C;
 extern s32 D_00170430;
 extern void *D_00161878;
-extern Party D_00163708[];
+extern Party btlParty[];
 extern Enemy D_00163268[];
 extern s32 func_00146230(Party *member);
 extern s32 func_00146AF0(Enemy *enemy);
@@ -23,8 +24,8 @@ extern void func_00108AB8(void);
 
 s32 func_00146C80(void) {
     if (D_0017042C < 4) {
-        if (D_00163708[D_0017042C].character != 0) {
-            if (func_00146230(&D_00163708[D_0017042C]) != 0) {
+        if (btlParty[D_0017042C].character != 0) {
+            if (func_00146230(&btlParty[D_0017042C]) != 0) {
                 D_0017042C++;
             }
         } else {
@@ -42,7 +43,7 @@ s32 func_00146C80(void) {
         func_00145708();
         if (D_00170430 == 0) {
             D_0017042C++;
-            (*(void (**)(void *))0x101798)(D_00161878);
+            memFree(D_00161878);
             D_00161878 = 0;
             func_00108AB8();
             return 1;

@@ -1,5 +1,6 @@
 // score 1715: 12 bytes short; the disc keeps one more address in a saved register and picks the next program with movn
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;
@@ -54,8 +55,8 @@ extern void SndSetVolume(s32, s32, s32);
 extern s32 SndAlloc(s16);
 extern void SndPlay(s32, s32);
 extern void SndFree(s32);
-extern void ScriptFlagSet(u16, s32);
-extern s32 ScriptFlagTest(s32);
+extern void EvtScnrFlagSet(u16, s32);
+extern s32 EvtScnrFlagGet(s32);
 extern void SndLoadGroupBank(s32);
 extern void SndResumeAmbient(void);
 extern s32 SndAmbientTick(void);
@@ -64,8 +65,8 @@ extern void SndSaveAmbientAndStop(void);
 extern void func_001A15B8(void);
 extern void func_001A1E50(s32);
 extern void func_001A2980(s32);
-extern void func_001F7AB0(s32, f32);
-extern void func_001F7B78(s32, s32);
+extern void FldMoveCmdGlobalAdd12(s32, f32);
+extern void FldMoveCmdGlobalAdd22(s32, s32);
 extern void func_001F8B00(void);
 extern void func_001FADD8(void);
 extern void func_001FB120(void);
@@ -98,7 +99,7 @@ extern s8 gFieldExit;
 extern s8 gFieldNextProgram;
 extern void *D_0023A238;
 extern s32 D_0023A350;
-extern SaveData *D_0023A358;
+extern SaveData *gSaveData;
 extern s32 D_002471E8;
 extern s32 D_002471EC;
 extern s32 D_002471F0;
@@ -117,18 +118,18 @@ void FieldStateBattle(void) {
         D_0023944C = 0;
         func_00207618(0x1A, 7, 1);
         func_001FB120();
-        (*(void (**)(s32 *, s32 *)) 0x1017B8)(&D_002471E8, &D_002471EC);
+        func_0025F2C8(&D_002471E8, &D_002471EC);
         func_0021F540();
-        if (++D_0023A358->battles > 9999998) {
-            D_0023A358->battles = 9999999;
+        if (++gSaveData->battles > 9999998) {
+            gSaveData->battles = 9999999;
         }
         func_001A1E50(6);
         func_001FF168();
         func_001FF118();
         func_0020D2D8();
-        (*(void (**)(s32 *, s32 *)) 0x1017B8)(&D_002471E8, &D_002471EC);
-        D_0023A238 = (*(void *(**)(s32)) 0x1017A8)(0x200000);
-        (*(void (**)(s32 *, s32 *)) 0x1017B8)(&D_002471E8, &D_002471EC);
+        func_0025F2C8(&D_002471E8, &D_002471EC);
+        D_0023A238 = (*(void *(**)(s32)) memAllocSlot)(0x200000);
+        func_0025F2C8(&D_002471E8, &D_002471EC);
         if (D_002471E8 != D_002471EC) {
             func_001FADD8();
         }
@@ -168,7 +169,7 @@ void FieldStateBattle(void) {
     case 3:
         func_00234790();
         func_00233A28();
-        (*(void (**)(s32 *, s32 *)) 0x1017B8)(&D_002471F0, &D_002471F4);
+        func_0025F2C8(&D_002471F0, &D_002471F4);
         {
             s32 changed = 0;
 
@@ -182,7 +183,7 @@ void FieldStateBattle(void) {
                 func_001FADD8();
             }
         }
-        (*(void (**)(s32)) 0x100A3C)(0);
+        njSetVSyncFunction(0);
         FieldBattleRun();
         func_00213330();
         SndLoadGroupBank(D_00237234);
@@ -200,17 +201,17 @@ void FieldStateBattle(void) {
                 gFieldExit = 1;
                 gFieldNextProgram = 3;
                 for (i = 9; i >= 0; i--) {
-                    (*(void (**)(void)) 0x103E04)();
+                    func_00250720();
                 }
                 return;
             }
         }
-        if (ScriptFlagTest(0x8F0) != 1 && ScriptFlagTest(0x8DF) != 1) {
-            func_001F7B78(0, 0x3C);
-            func_001F7B78(1, 0x3C);
-            func_001F7B78(2, 0x3C);
-            func_001F7B78(3, 0x3C);
-            func_001F7AB0(0x1E, 0.0f);
+        if (EvtScnrFlagGet(0x8F0) != 1 && EvtScnrFlagGet(0x8DF) != 1) {
+            FldMoveCmdGlobalAdd22(0, 0x3C);
+            FldMoveCmdGlobalAdd22(1, 0x3C);
+            FldMoveCmdGlobalAdd22(2, 0x3C);
+            FldMoveCmdGlobalAdd22(3, 0x3C);
+            FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         }
         func_002220E8();
         func_00207618(0x1A, 7, 2);
@@ -221,12 +222,12 @@ void FieldStateBattle(void) {
         MonsterGroup *group;
 
         i = 0;
-        (*(void (**)(s32, s32)) 0x103E20)(0xF, 6);
+        (*(void (**)(s32, s32)) func_002510C0_4Slot)(0xF, 6);
         SndResumeAmbient();
         func_00233A28();
         func_001A15B8();
         func_001A2980(0);
-        (*(void (**)(s32)) 0x1003A4)(D_0023A350);
+        (*(void (**)(s32)) func_00255838Slot)(D_0023A350);
         enemy = 0;
         group = gBattleEncounter->group;
         D_00239454 = 0;
@@ -253,11 +254,11 @@ void FieldStateBattle(void) {
         if (D_00239454 == 0) {
             gBattleEncounter->flags &= ~3;
             if (group->flag != 0) {
-                ScriptFlagSet(group->flag <= 1000 ? (u16) group->flag + 0xF80 : (u16) group->flag + 0x618, 1);
+                EvtScnrFlagSet(group->flag <= 1000 ? (u16) group->flag + 0xF80 : (u16) group->flag + 0x618, 1);
             }
         } else {
-            if (++D_0023A358->wins > 9999998) {
-                D_0023A358->wins = 9999999;
+            if (++gSaveData->wins > 9999998) {
+                gSaveData->wins = 9999999;
             }
         }
         D_00239450++;

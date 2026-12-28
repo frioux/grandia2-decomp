@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern u8 D_00239DB8[];
+extern u8 camField[];
 extern s32 D_00249368;
 
 u8 *func_00212DB8(void) {
-    return D_00239DB8;
+    return camField;
 }
 
 void func_00212DC8(s32 arg0, s32 arg1) {

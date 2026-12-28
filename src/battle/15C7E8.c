@@ -18,7 +18,7 @@ typedef struct {
     u8 pad218[0x254 - 0x218];
 } Actor;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 D_00164AC8;
 extern s32 func_0015BD28(Actor *);
 extern s32 func_0015BC90(Actor *, s32, f32);
@@ -111,7 +111,7 @@ void func_0015C7E8(Actor *actor) {
     }
     if (actor->stats[1] == 0) {
         for (i = 0; i < 4; i++) {
-            if (D_00161B18[i].state == 0xA0 && D_00161B18[i].move == 0x12) {
+            if (btlUnits[i].state == 0xA0 && btlUnits[i].move == 0x12) {
                 break;
             }
         }

@@ -44,26 +44,26 @@ typedef struct  {
     s32 unk64;
     Node *node;
 } Entry;
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E8468;
 extern s32 D_002E846C;
 extern u32 D_002E6BD8;
-extern Matrix *D_002E6BA0;
+extern Matrix *njCurrentMatrix;
 extern s32 D_002E7154;
 extern s32 D_00845C68;
-extern Node *func_0026A138(Node *);
+extern Node *entry_strip_header(Node *);
 extern void *__th_get_poly3dpool_buffer(s32);
 extern void func_00265BC8(u8 *, u8 *, u8 *, u8 *);
 extern void func_002689E0(f32 *, f32 *);
-extern void func_0025D860(f32 *);
-extern Entry *func_00267FF0(void);
-extern Entry *func_00267E90(void);
-extern void func_00256C70(void *, f32 *, f32 *);
+extern void njUnitMatrix(f32 *);
+extern Entry *__th_drawentry_trans(void);
+extern Entry *__th_drawentry_opaque(void);
+extern void njCalcPoint(void *, f32 *, f32 *);
 
 void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     Sprite *sprite = draw->sprite;
-    Node *node = func_0026A138(0);
+    Node *node = entry_strip_header(0);
     s32 prim = 0xC;
     s16 *c;
     u32 flags;
@@ -72,7 +72,7 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     u8 color[4];
     Entry *entry;
     node->texture = texture;
-    node->blend = (D_002E718C << 4) | D_002E7190;
+    node->blend = (njBlendSrcMode << 4) | njBlendDstMode;
     flags = node->flags;
     node->src = D_002E8468;
     c = sprite->cells[cell];
@@ -127,12 +127,12 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     if ((draw->flags & 1) && sprite->matrix) {
         func_002689E0(v + 16, sprite->matrix);
     } else {
-        func_0025D860(v + 16);
+        njUnitMatrix(v + 16);
     }
     if (draw->flags & 0x20) {
-        entry = func_00267FF0();
+        entry = __th_drawentry_trans();
     } else {
-        entry = func_00267E90();
+        entry = __th_drawentry_opaque();
     }
     entry->flags |= 8;
     if (D_002E6BD8 & 0x10) {
@@ -143,7 +143,7 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     }
     entry->unk64 = 1;
     entry->node = node;
-    entry->matrix = *D_002E6BA0;
+    entry->matrix = *njCurrentMatrix;
     entry->unk48 = D_002E7154;
     entry->kind = 0x1A;
     entry->unk44 = D_00845C68;
@@ -151,6 +151,6 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
         entry->pos[0] = sprite->x;
         entry->pos[1] = sprite->y;
         entry->pos[2] = sprite->z;
-        func_00256C70(0, entry->pos, entry->pos);
+        njCalcPoint(0, entry->pos, entry->pos);
     }
 }

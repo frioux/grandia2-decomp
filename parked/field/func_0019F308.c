@@ -21,7 +21,7 @@ typedef struct {
 } Pen;
 
 extern Pen D_00236CE8;
-extern u8 D_00236DF8;
+extern u8 gMsgWideFont;
 
 s32 FontIsHalfWidth(u16 code);
 void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
@@ -56,9 +56,9 @@ u8 *func_0019F308(Box *box) {
         box->u = D_00236CE8.x;
         box->v = D_00236CE8.row * 0xC;
         FontDrawGlyph(code, 0x200, box->u, box->v);
-        D_00236DF8 = FontIsHalfWidth(code);
+        gMsgWideFont = FontIsHalfWidth(code);
         D_00236CE8.x = 0;
-        if (D_00236DF8 == 0) {
+        if (gMsgWideFont == 0) {
             if (left + right + 3 >= 0x1AU) {
                 D_00236CE8.x += 0x18;
             } else {

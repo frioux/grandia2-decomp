@@ -16,7 +16,7 @@ s16 func_001F7B20(s32 arg0) {
     return *(s16 *)((u8 *)(temp_v0) + 0);
 }
 
-s16 func_001F7B78(s32 arg0, s32 arg1) {
+s16 FldMoveCmdGlobalAdd22(s32 arg0, s32 arg1) {
     void *temp_v0;
     temp_v0 = func_001F6940();
     *((s32 *) (((u8 *) temp_v0) + 0xC)) = arg1;

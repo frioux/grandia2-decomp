@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef union {
     s32 all;
@@ -37,5 +38,5 @@ void func_001BBEA8(s32 width, s32 height, f32 x, f32 y) {
     poly.p[1].x = poly.p[2].x = right;
     poly.p[0].y = poly.p[1].y = y;
     poly.p[2].y = poly.p[3].y = bottom;
-    (*(void (**)(NJS_POINT2COL *, s32, f32, u32))0x1005E8)(&poly, 4, -16.1f, 0x60);
+    njDrawPolygon2D(&poly, 4, -16.1f, 0x60);
 }

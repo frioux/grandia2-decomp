@@ -26,7 +26,7 @@ typedef struct WarpCam {
     f32 yaw;
 } WarpCam;
 
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern s32 D_00239E10;
 extern f32 D_0023AF0C;
 
@@ -80,7 +80,7 @@ void func_001E7E50(OccEntry *o) {
             func_00228030();
         }
         func_00223798();
-        D_0023A358[0x668] = s->point;
+        gSaveData[0x668] = s->point;
         FieldMapRequest(s->map, s->entry);
     }
 }

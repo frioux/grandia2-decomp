@@ -1,6 +1,7 @@
 /* PARKED at score 180: registers for the four coordinates and one extra nop
  * after the width test. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 image;
@@ -21,12 +22,12 @@ typedef struct  {
     s32 bufWidth;
 } Transfer;
 extern u8 D_00236CE8;
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E7C;
 extern s32 D_00236E80;
 extern u16 D_00237292;
 
-s32 ScriptFlagTest(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 
 void TextUploadRect(Line *line) {
     Transfer t;
@@ -53,11 +54,11 @@ void TextUploadRect(Line *line) {
     do {
     }
     while (0);
-    (*((s32 (**)()) 0x100A14))();
+    (*((s32 (**)()) njSetTextureSlot))();
     if (D_00237292 & 2) {
-        (*((s32 (**)(s32, s32, s32, Transfer *)) 0x1008C0))(line->dest, D_00236E80, 0x40000000, &t);
+        (*((s32 (**)(s32, s32, s32, Transfer *)) njReLoadRectangleTexturePartNumSlot))(line->dest, D_00236E80, 0x40000000, &t);
     } else {
-        (*((s32 (**)(s32, s32, s32, Transfer *)) 0x1008C0))(line->dest, D_00236E78, 0x40000000, &t);
+        (*((s32 (**)(s32, s32, s32, Transfer *)) njReLoadRectangleTexturePartNumSlot))(line->dest, gTextWork, 0x40000000, &t);
     }
     if ((D_00236CE8 != 0xFF) && (!(D_00237292 & 2))) {
         t.width = 0x20;
@@ -67,10 +68,10 @@ void TextUploadRect(Line *line) {
         t.dstX = 0;
         t.dstY = 0;
         t.bufWidth = 0x20;
-        if (ScriptFlagTest(0x8DF)) {
-            (*((s32 (**)(s32, s32, s32, Transfer *)) 0x1008C0))(line->dest + 2, D_00236E7C, 0x40000000, &t);
+        if (EvtScnrFlagGet(0x8DF)) {
+            (*((s32 (**)(s32, s32, s32, Transfer *)) njReLoadRectangleTexturePartNumSlot))(line->dest + 2, D_00236E7C, 0x40000000, &t);
         } else {
-            (*((s32 (**)(s32, s32, s32, Transfer *)) 0x1008C0))(line->dest + 6, D_00236E7C, 0x40000000, &t);
+            (*((s32 (**)(s32, s32, s32, Transfer *)) njReLoadRectangleTexturePartNumSlot))(line->dest + 6, D_00236E7C, 0x40000000, &t);
         }
     }
 }

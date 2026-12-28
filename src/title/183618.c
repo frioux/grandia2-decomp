@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_0018C9B0;
+extern s32 titleSndManager;
 extern f32 D_0018C9A0;
 extern f32 D_0018C9A4;
 extern u8 D_0017FBC0[];
@@ -9,7 +9,7 @@ extern f32 D_0017FBB4;
 extern s32 D_0018F078;
 
 s32 *func_00183618(void) {
-    return &D_0018C9B0;
+    return &titleSndManager;
 }
 
 void func_00183628(f32 value) {

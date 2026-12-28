@@ -14,7 +14,7 @@ typedef struct {
     s32 index;
     s32 unk8;
 } Current;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Current D_00165DD0;
 extern s32 func_0010CD10();
 
@@ -32,9 +32,9 @@ void func_00133300(s32 arg0) {
 }
 
 void func_00133320(void) {
-    s32 n = D_00161B18[D_00165DD0.index].next;
+    s32 n = btlUnits[D_00165DD0.index].next;
 
-    if (n >= 4 && (&D_00161B18[n])->unk74 <= 4) {
-        D_00165DD0.unk8 = func_0010CD10(&D_00161B18[n]);
+    if (n >= 4 && (&btlUnits[n])->unk74 <= 4) {
+        D_00165DD0.unk8 = func_0010CD10(&btlUnits[n]);
     }
 }

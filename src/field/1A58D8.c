@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_pad.h"
 
 extern s32 D_246868;
 
@@ -6,13 +7,6 @@ void func_001A58D8(s32 arg0, s32 arg1) {
     *((s32 *) ((arg0 * 4) + ((u8 *) (&D_246868)))) = arg1;
 }
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
 extern s32 gDebugPage;
 
 inline static u64 DebugFlagBit(u64 v, s32 n) {
@@ -36,13 +30,13 @@ typedef struct  {
     u8 pad2[0x1D - 2];
     u8 unk1D;
 } ItemData;
-extern ItemPage D_002372C0;
+extern ItemPage gMenuState;
 extern s32 *D_00237398;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 D_002373E4;
-extern u16 D_002397EC;
-extern u8 *D_0023A368;
+extern u16 gMenuPage;
+extern u8 *mapModelTable;
 extern s32 D_00246834;
 extern s32 D_002468A8[];
 
@@ -55,15 +49,15 @@ void func_001C00E0(s32 a, s32 b, s32 c);
 s32 func_001C8360();
 
 void func_001A58F0(void) {
-    s32 page = D_002372C0.page;
-    s32 row = D_002372C0.row;
-    s32 who = D_002372C0.who;
-    ItemEntry *entry = (ItemEntry *) D_0023A368;
+    s32 page = gMenuState.page;
+    s32 row = gMenuState.row;
+    s32 who = gMenuState.who;
+    ItemEntry *entry = (ItemEntry *) mapModelTable;
     s32 result;
     u16 mode;
     entry += D_00237398[(page << 8) + row];
-    mode = D_002397EC;
-    switch (D_002397EC) {
+    mode = gMenuPage;
+    switch (gMenuPage) {
         case 0:
             if (gFieldPad->pressed & 0x20000) {
             page--;
@@ -152,7 +146,7 @@ void func_001A58F0(void) {
             MenuDrawItemList(D_00246834, 0x10, page, 3);
         }
             if (gFieldPad->pressed & 0x6F0) {
-            if (row != D_002372C0.row) {
+            if (row != gMenuState.row) {
                 MsgPlaySound(1);
                 D_002373E4 |= 0x80;
                 break;
@@ -163,21 +157,21 @@ void func_001A58F0(void) {
             if ((entry->unk48 != 0xFFFFFFFF) && (((entry->kind == 1) || (entry->kind == 3)) || (entry->kind == 0xD))) {
                 ItemData *data;
                 MsgPlaySound(2);
-                data = (ItemData *) (D_0023A368 + entry->unk48);
+                data = (ItemData *) (mapModelTable + entry->unk48);
                 if (data->unk1 == 3) {
-                    D_002397EC = 0x110;
+                    gMenuPage = 0x110;
                 } else
                     if (entry->kind == 3) {
                     if (((data->unk1D >= 0x3F) && (data->unk1D <= 0x41)) || (data->unk1D == 0x48)) {
-                        D_002397EC = 0x100;
+                        gMenuPage = 0x100;
                     } else {
-                        D_002397EC = 0x120;
+                        gMenuPage = 0x120;
                     }
                 } else
                     if (entry->kind == 0xD) {
-                    D_002397EC = 0x130;
+                    gMenuPage = 0x130;
                 } else {
-                    D_002397EC = 0x100;
+                    gMenuPage = 0x100;
                 }
             } else {
                 MsgPlaySound(4);
@@ -186,7 +180,7 @@ void func_001A58F0(void) {
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
             D_00246834 = 0;
-            D_002397EC = 0xFFFF;
+            gMenuPage = 0xFFFF;
         }
             break;
         case 0x100:
@@ -200,20 +194,20 @@ void func_001A58F0(void) {
             } else {
                 MsgPlaySound(0xA);
                 if (result == 0) {
-                    if (D_002397EC != 0x130) {
+                    if (gMenuPage != 0x130) {
                         func_001C00E0(0, 3, 2);
                     }
-                    D_002397EC = 0;
+                    gMenuPage = 0;
                     row--;
                 }
             }
         } else
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            if (D_002397EC != 0x130) {
+            if (gMenuPage != 0x130) {
                 func_001C00E0(0, 3, 2);
             }
-            D_002397EC = 0;
+            gMenuPage = 0;
         } else {
             if (gFieldPad->pressed & 0x80) {
                 who++;
@@ -227,7 +221,7 @@ void func_001A58F0(void) {
             if (who >= D_0023739C) {
                 who = 0;
             }
-            if ((gFieldPad->pressed & 0xC0) && (D_002397EC != 0x130)) {
+            if ((gFieldPad->pressed & 0xC0) && (gMenuPage != 0x130)) {
                 if (D_0023739C >= 2) {
                     MsgPlaySound(1);
                     func_001C00E0(0, 3, 2);
@@ -239,7 +233,7 @@ void func_001A58F0(void) {
         }
             break;
     }
-    D_002372C0.page = page;
-    D_002372C0.row = row;
-    D_002372C0.who = who;
+    gMenuState.page = page;
+    gMenuState.row = row;
+    gMenuState.who = who;
 }

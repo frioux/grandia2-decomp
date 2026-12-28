@@ -1,10 +1,10 @@
 #include "common.h"
 
 /* the menu's window tiles, 40 to a row */
-extern s16 *D_002378B4;
-extern void func_001B82E8(s32 x, s32 y, s32 kind);
+extern s16 *evtMsgTileGrid;
+extern void EvtMsgTilePut(s32 x, s32 y, s32 kind);
 
-void func_001B8098(s32 left, s32 top, s32 right, s32 bottom) {
+void EvtMsgTileRectClear(s32 left, s32 top, s32 right, s32 bottom) {
     s32 x;
     s32 y;
 
@@ -12,13 +12,13 @@ void func_001B8098(s32 left, s32 top, s32 right, s32 bottom) {
         s32 row = y * 40;
 
         for (x = left; x <= right; x++) {
-            D_002378B4[row + x] = 0;
+            evtMsgTileGrid[row + x] = 0;
         }
     }
 }
 
 /* a window frame: corners 1, 2, 5, 6, edges 3, 4, 7 and fill 8 */
-void func_001B8100(s32 left, s32 top, s32 right, s32 bottom) {
+void EvtMsgTileFrame(s32 left, s32 top, s32 right, s32 bottom) {
     s32 x;
     s32 y;
     s32 kind;
@@ -51,7 +51,7 @@ void func_001B8100(s32 left, s32 top, s32 right, s32 bottom) {
                     kind = y != bottom ? 0 : 8;
                 }
             }
-            func_001B82E8(x, y, kind);
+            EvtMsgTilePut(x, y, kind);
         }
     }
 }

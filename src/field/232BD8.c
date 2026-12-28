@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -36,5 +37,5 @@ void func_00232BD8(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
     verts[1].z = b->z;
     ((S232BD8Color *) colors)[1].i = color;
     prim.type = 2;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 1, 0);
+    (*(void (**)(S232BD8 *, s32, s32))njDrawLine3DSlot)(&prim, 1, 0);
 }

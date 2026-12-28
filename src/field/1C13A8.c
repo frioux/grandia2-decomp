@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "field_shop.h"
+#include "slots.h"
 
 typedef struct {
     void *addr;
@@ -13,9 +14,9 @@ struct NJS_TEXLIST {
     u32 count;
 };
 
-#define njSetTexturePath (*(void (**)(void *, void *, s32, s32, s32))0x100A18)
-#define njSetTextureName (*(void (**)(TexName *, void *, u32, u32))0x100A20)
-#define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)
+#define njSetTexturePath (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)
+#define njSetTextureNameFn (*(void (**)(TexName *, void *, u32, u32))njSetTextureNameSlot)
+#define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
 
 extern void *FieldHeapAlloc(s32 size);
 extern void TextFill(void *file, s32 offset, s32 size);
@@ -26,14 +27,14 @@ extern void MenuBuildPartyOrder(void);
 extern void func_001B89F8(s32 arg);
 extern void func_001C3388(u32 preset);
 extern void func_001C3698(u32 preset);
-extern u8 *D_00236E78;
-extern u8 *D_00236E84;
+extern u8 *gTextWork;
+extern u8 *gTextTexInfo;
 extern s32 D_002378C0;
 extern s8 D_00238488;
-extern NJS_TEXLIST D_002397D8;
-extern TexName D_00239B70[];
+extern NJS_TEXLIST gMenuTextTexList;
+extern TexName gMenuTextTexNames[];
 extern u8 *D_0023A3A8;
-extern u8 *D_0023848C;
+extern u8 *gMovingWindows;
 extern u8 *D_00246BC0;
 extern u8 *D_00246C0C;
 extern u8 *D_00246C10;
@@ -48,26 +49,26 @@ s32 func_001C13A8(void) {
         func_001A1E50(0x10);
         D_002378C0 = 0;
         MenuBuildPartyOrder();
-        TextFill(D_00236E78, 0, 0x20000);
+        TextFill(gTextWork, 0, 0x20000);
         for (i = 0; i < 2; i++) {
-            njSetTexturePath(D_00236E84 + i * 0x2C, D_00236E78, 0x8902, 0x200, 0x20);
-            njSetTextureName(&D_00239B70[i], D_00236E84 + i * 0x2C, 0x89100000 + i, 0x40800000);
+            njSetTexturePath(gTextTexInfo + i * 0x2C, gTextWork, 0x8902, 0x200, 0x20);
+            njSetTextureNameFn(&gMenuTextTexNames[i], gTextTexInfo + i * 0x2C, 0x89100000 + i, 0x40800000);
         }
         for (i = 0; i < 10; i++) {
-            njSetTexturePath(D_00236E84 + (i + 2) * 0x2C, D_00236E78, 0x8902, 0x100, 0x20);
-            njSetTextureName(&D_00239B70[i + 2], D_00236E84 + (i + 2) * 0x2C, 0x89100002 + i, 0x40800000);
+            njSetTexturePath(gTextTexInfo + (i + 2) * 0x2C, gTextWork, 0x8902, 0x100, 0x20);
+            njSetTextureNameFn(&gMenuTextTexNames[i + 2], gTextTexInfo + (i + 2) * 0x2C, 0x89100002 + i, 0x40800000);
         }
         for (i = 0; i < 9; i++) {
-            njSetTexturePath(D_00236E84 + (i + 12) * 0x2C, D_00236E78, 0x8902, 0x80, 0x20);
-            njSetTextureName(&D_00239B70[i + 12], D_00236E84 + (i + 12) * 0x2C, 0x8910000C + i, 0x40800000);
+            njSetTexturePath(gTextTexInfo + (i + 12) * 0x2C, gTextWork, 0x8902, 0x80, 0x20);
+            njSetTextureNameFn(&gMenuTextTexNames[i + 12], gTextTexInfo + (i + 12) * 0x2C, 0x8910000C + i, 0x40800000);
         }
         for (i = 0; i < 7; i++) {
-            njSetTexturePath(D_00236E84 + (i + 21) * 0x2C, D_00236E78, 0x8902, 0x40, 0x20);
-            njSetTextureName(&D_00239B70[i + 21], D_00236E84 + (i + 21) * 0x2C, 0x89100015 + i, 0x40800000);
+            njSetTexturePath(gTextTexInfo + (i + 21) * 0x2C, gTextWork, 0x8902, 0x40, 0x20);
+            njSetTextureNameFn(&gMenuTextTexNames[i + 21], gTextTexInfo + (i + 21) * 0x2C, 0x89100015 + i, 0x40800000);
         }
-        D_002397D8.textures = D_00239B70;
-        D_002397D8.count = 0x1C;
-        func_001A2048(&D_002397D8);
+        gMenuTextTexList.textures = gMenuTextTexNames;
+        gMenuTextTexList.count = 0x1C;
+        func_001A2048(&gMenuTextTexList);
         D_00238488 += 1;
         break;
     case 3:
@@ -84,7 +85,7 @@ s32 func_001C13A8(void) {
         p += 0x1400;
         D_0023A3A8 = p;
         p += 0xE0;
-        D_0023848C = p;
+        gMovingWindows = p;
         p += 0x140;
         D_00246BC0 = p;
         D_00238488++;

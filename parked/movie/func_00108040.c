@@ -1,5 +1,6 @@
 // Parked: score 835.
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[4];
@@ -70,7 +71,7 @@ s32 func_00108040(s32 arg0) {
     s32 i;
 
     func_001098E8();
-    (*(void (**)(char *))0x103E40)(STR_0010C810);
+    (*(void (**)(char *))scePrintfSlot)(STR_0010C810);
     D_0010CB94 = 0;
     D_0010CB88 = arg0 & 0x7FFF;
     D_0010CB8C = arg0 & 0x8000;
@@ -87,9 +88,9 @@ s32 func_00108040(s32 arg0) {
         D_0010D0F8[i] = 0;
     }
     if (D_0010B280[D_0010CB88].unkC == 0) {
-        (*(void (**)(char *))0x100300)(STR_0010C820);
+        (*(void (**)(char *))func_00254CD0Slot)(STR_0010C820);
     } else {
-        (*(void (**)(char *))0x100300)(STR_0010C828);
+        (*(void (**)(char *))func_00254CD0Slot)(STR_0010C828);
     }
     if (D_0010CB8C == 0) {
         func_001087B0();
@@ -101,42 +102,42 @@ s32 func_00108040(s32 arg0) {
         D_0010CB9A = 0xB;
     }
     if (D_0010B280[D_0010CB88].id == D_0010CB9A) {
-        D_0010D0B8 = (*(void *(**)(s32))0x1017A8)(0x100800);
+        D_0010D0B8 = (*(void *(**)(s32))memAllocSlot)(0x100800);
         if (D_0010D0B8 != NULL) {
             if (D_0010CB8C == 0) {
-                (*(void (**)(void *, s32))0x100720)(D_0010CC40, 0x10);
-                (*(void (**)(void *, s32))0x100724)(D_0010D0B8, 0x100800);
+                (*(void (**)(void *, s32))njInitTextureSlot)(D_0010CC40, 0x10);
+                njInitTextureBuffer(D_0010D0B8, 0x100800);
             }
-            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(D_0010CC10, D_0010D0F8, 0x101, 8, 8);
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(D_0010D080, D_0010CC10, 0, 0x40800000);
-            (*(void (**)(void *, char *, s32, s32))0x100A20)(D_0010D080 + 0xC, STR_0010C830, 1, 0x800000);
-            D_0010D0BC = (*(s32 (**)(void *))0x10077C)(D_0010BC88);
+            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(D_0010CC10, D_0010D0F8, 0x101, 8, 8);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(D_0010D080, D_0010CC10, 0, 0x40800000);
+            (*(void (**)(void *, char *, s32, s32))njSetTextureNameSlot)(D_0010D080 + 0xC, STR_0010C830, 1, 0x800000);
+            D_0010D0BC = (*(s32 (**)(void *))njLoadTextureSlot)(D_0010BC88);
             if (D_0010D0BC == -1) {
-                (*(void (**)(void *))0x101798)(D_0010D0B8);
-                (*(void (**)(void))0x101708)();
+                memFree(D_0010D0B8);
+                func_0025EE20();
             }
-            (*(void (**)(void *))0x100A14)(D_0010BC88);
+            (*(void (**)(void *))njSetTextureSlot)(D_0010BC88);
         } else {
-            (*(void (**)(void))0x101708)();
+            func_0025EE20();
         }
     } else {
-        D_0010D0B8 = (*(void *(**)(s32))0x1017A8)(0x1000);
+        D_0010D0B8 = (*(void *(**)(s32))memAllocSlot)(0x1000);
         if (D_0010D0B8 != NULL) {
             if (D_0010CB8C == 0) {
-                (*(void (**)(void *, s32))0x100720)(D_0010CC40, 0x10);
-                (*(void (**)(void *, s32))0x100724)(D_0010D0B8, 0x1000);
+                (*(void (**)(void *, s32))njInitTextureSlot)(D_0010CC40, 0x10);
+                njInitTextureBuffer(D_0010D0B8, 0x1000);
             }
-            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(D_0010CC10, D_0010D0F8, 0x101, 8, 8);
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(D_0010D080, D_0010CC10, 0, 0x40800000);
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(D_0010D080 + 0xC, D_0010CC10, 1, 0x40800000);
-            D_0010D0BC = (*(s32 (**)(void *))0x10077C)(D_0010BC88);
+            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(D_0010CC10, D_0010D0F8, 0x101, 8, 8);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(D_0010D080, D_0010CC10, 0, 0x40800000);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(D_0010D080 + 0xC, D_0010CC10, 1, 0x40800000);
+            D_0010D0BC = (*(s32 (**)(void *))njLoadTextureSlot)(D_0010BC88);
             if (D_0010D0BC == -1) {
-                (*(void (**)(void *))0x101798)(D_0010D0B8);
-                (*(void (**)(void))0x101708)();
+                memFree(D_0010D0B8);
+                func_0025EE20();
             }
-            (*(void (**)(void *))0x100A14)(D_0010BC88);
+            (*(void (**)(void *))njSetTextureSlot)(D_0010BC88);
         } else {
-            (*(void (**)(void))0x101708)();
+            func_0025EE20();
         }
     }
     if (D_0010B280[D_0010CB88].unk9 == 0) {
@@ -151,22 +152,22 @@ s32 func_00108040(s32 arg0) {
         }
     }
     for (;;) {
-        (*(void (**)(void))0x102230)();
+        sdUpdate();
         if (func_00108DB8() < 0) {
             break;
         }
-        (*(void (**)(void))0x103E04)();
-        (*(void (**)(void))0x100AB0)();
+        func_00250720();
+        njWaitVSync();
     }
-    (*(void (**)(void))0x100AB0)();
+    njWaitVSync();
     if (D_0010C4E4 != NULL) {
         D_0010C4E4->vtbl->stop(D_0010C4E4);
         D_0010C4E4->vtbl->destroy(D_0010C4E4);
-        (*(void (**)(void *))0x101798)(D_0010D0D0.buffer);
+        memFree(D_0010D0D0.buffer);
         D_0010C4E4 = NULL;
-        (*(void (**)(void))0x10152C)();
-        (*(void (**)(void))0x103E04)();
-        (*(void (**)(void))0x100AB0)();
+        func_00256810();
+        func_00250720();
+        njWaitVSync();
     }
     ((volatile s32 *)D_0010BC84)[0] = 0xF1F;
     ((volatile s32 *)D_0010BC84)[5] = 0xF0F;
@@ -174,18 +175,18 @@ s32 func_00108040(s32 arg0) {
     ((volatile s32 *)D_0010BC84)[1] = 0xF0F;
     ((volatile s32 *)D_0010BC84)[2] = 0xF1F;
     ((volatile s32 *)D_0010BC84)[3] = 0xF0F;
-    (*(s32 (**)(void))0x101538)();
+    (*(s32 (**)(void))func_00256910Slot)();
     if (D_0010B280[D_0010CB88].id == D_0010CB9A) {
-        (*(void (**)(void *))0x101798)(D_0010D0B8);
-        (*(s32 (**)(void *))0x1008AC)(D_0010BC88);
+        memFree(D_0010D0B8);
+        (*(s32 (**)(void *))njReleaseTextureSlot)(D_0010BC88);
     } else {
-        (*(void (**)(void *))0x101798)(D_0010D0B8);
-        (*(s32 (**)(void *))0x1008AC)(D_0010BC88);
+        memFree(D_0010D0B8);
+        (*(s32 (**)(void *))njReleaseTextureSlot)(D_0010BC88);
     }
     if (D_0010CB8C == 0) {
         func_00108998();
     }
-    (*(void (**)(void))0x100AB0)();
+    njWaitVSync();
     if (D_0010CB8C != 0) {
         D_0010CB90 = (u8)D_0010CB90;
         if (D_0010CB90 == 3) {

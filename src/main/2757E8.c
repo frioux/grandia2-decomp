@@ -1,13 +1,13 @@
 #include "fs.h"
 /* G: 8 */
 
-extern IopStatus *D_004017A0;
-extern s32 D_004017BC;
-extern s32 D_004017F4;
-extern void *D_00401800; /* current directory */
-extern void *D_003F2BB0[7];
-extern FsHandle D_003F2BD0[];
-extern char D_003F2C40[];
+extern IopStatus *sndIopStatus;
+extern s32 sndStrmFetchSlot;
+extern s32 sndFsDirStackDepth;
+extern void *sndFsCurDir; /* current directory */
+extern void *sndFsDirStack[7];
+extern FsHandle sndStrmSlots[];
+extern char sndStrmLastName[];
 
 extern s32 fsFind(char *path, FsInfo *info);
 extern s32 fsAvailable(s32 handle, void *info);
@@ -16,30 +16,30 @@ extern s32 fsStartTransfer(u32 handle, u8 *destination, s32 sectors);
 extern s32 fsPumpTransfer(u32 handle);
 extern s32 fsTransferDone(void);
 extern s32 fsFetch(u8 *source, u8 *destination, s32 size);
-extern u8 D_004017B9;
-extern s16 D_004017C0;
-extern u8 *D_004017DC;
-extern s32 D_004017E4;
-extern s32 D_004017E8;
+extern u8 sndStrmFetchWrapped;
+extern s16 sndIopWaitSeq;
+extern u8 *sndStrmFetchDst2;
+extern s32 sndStrmFetchCount;
+extern s32 sndStrmFetchRemain;
 
 s32 fsTell(u32 handle) {
     if (handle >= 4) {
         return -2;
     }
-    if (D_003F2BD0[handle].busy != 0) {
-        return D_003F2BD0[handle].position;
+    if (sndStrmSlots[handle].busy != 0) {
+        return sndStrmSlots[handle].position;
     }
     return -2;
 }
 
 s32 fsClose(u32 handle) {
-    if (handle < 4 && D_003F2BD0[handle].busy != 0) {
+    if (handle < 4 && sndStrmSlots[handle].busy != 0) {
         if (iopCommand(0x120, handle, 0, 0) == 0) {
             return -1;
         }
-        D_003F2BD0[handle].size = 0;
-        D_003F2BD0[handle].busy = 0;
-        D_004017BC = -0x10;
+        sndStrmSlots[handle].size = 0;
+        sndStrmSlots[handle].busy = 0;
+        sndStrmFetchSlot = -0x10;
         return fsAvailable(handle, 0);
     }
     return -2;
@@ -49,11 +49,11 @@ s32 fsSeek(u32 handle, s32 sector) {
     if (handle >= 4) {
         return -2;
     }
-    if (D_003F2BD0[handle].busy != 0) {
-        if (D_003F2BD0[handle].size < sector << 11) {
+    if (sndStrmSlots[handle].busy != 0) {
+        if (sndStrmSlots[handle].size < sector << 11) {
             return -4;
         }
-        D_003F2BD0[handle].position = sector;
+        sndStrmSlots[handle].position = sector;
         return sector;
     }
     return -2;
@@ -67,19 +67,19 @@ s32 fsRead(u32 handle, s32 sectors) {
     if (sectors <= 0) {
         return -4;
     }
-    if (D_003F2BD0[handle].busy == 0) {
+    if (sndStrmSlots[handle].busy == 0) {
         return -2;
     }
-    if (D_003F2BD0[handle].size + 0x800 < (D_003F2BD0[handle].position + sectors) << 11) {
+    if (sndStrmSlots[handle].size + 0x800 < (sndStrmSlots[handle].position + sectors) << 11) {
         return -4;
     }
-    if (D_004017A0->files[handle].state >= 2) {
+    if (sndIopStatus->files[handle].state >= 2) {
         return -7;
     }
-    if (iopCommand(0x101, handle, D_003F2BD0[handle].lba + D_003F2BD0[handle].position, sectors) == 0) {
+    if (iopCommand(0x101, handle, sndStrmSlots[handle].lba + sndStrmSlots[handle].position, sectors) == 0) {
         return -6;
     }
-    D_003F2BD0[handle].position += sectors;
+    sndStrmSlots[handle].position += sectors;
     return 0;
 }
 

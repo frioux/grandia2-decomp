@@ -35,7 +35,7 @@ extern s32 D_00239E0C;
 extern s32 D_00239E10;
 VisModel *func_0020DD80(s32);
 VisPart *func_00216C98(VisModel *, s32);
-s32 func_001E20D0(s32);
+s32 EvtAreaGetResult(s32);
 
 void func_001EE010(OccEntry *o) {
     OccVis *s = (OccVis *)((u8 *)(o) + 0x20);
@@ -47,7 +47,7 @@ void func_001EE010(OccEntry *o) {
 
     show = 1;
     if (s->occ >= 0) {
-        if (func_001E20D0(s->occ) & 1) {
+        if (EvtAreaGetResult(s->occ) & 1) {
             show = 0;
         }
     }

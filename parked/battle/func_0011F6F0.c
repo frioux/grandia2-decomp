@@ -1,5 +1,6 @@
 /* Parked: score 20 (levers). */
 #include "common.h"
+#include "slots.h"
 #pragma nosched
 
 typedef struct {
@@ -40,6 +41,6 @@ void func_0011F6F0(s32 type, s32 slot, Vec3 *pos, s32 arg3) {
     e->unk18 = arg3;
     e->unk4 = 0;
     e->work = (void *) 0;
-    e->rand = (s32) (((*((s32 (**)(void)) 0x101970))() * 0.000030517578125f) * 65535.0f);
+    e->rand = (s32) ((syRand() * 0.000030517578125f) * 65535.0f);
     e->pos = *pos;
 }

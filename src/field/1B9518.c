@@ -27,8 +27,8 @@ extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXANIM D_00237FC0[];
 extern NJS_TEXLIST D_002397B8;
 extern NJS_TEXLIST D_002397C0;
-extern NJS_TEXLIST D_002397D0;
-extern s32 ScriptFlagTest(u16 flag);
+extern NJS_TEXLIST gMenuTexList;
+extern s32 EvtScnrFlagGet(u16 flag);
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
 /* a member's face, level and state at one place on the screen */
@@ -43,7 +43,7 @@ void func_001B9518(MemberPlace *place, s32 state, s32 member, s32 level) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    if (ScriptFlagTest(0x8DF)) {
+    if (EvtScnrFlagGet(0x8DF)) {
         state = 0;
     }
     anims.anim[0].texid = member;
@@ -55,7 +55,7 @@ void func_001B9518(MemberPlace *place, s32 state, s32 member, s32 level) {
     sprite.p.x = place->x;
     sprite.p.y = place->y + 72.0f;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_002414A8;
     sprite.p.x = place->x + 4.0f;
     sprite.p.y = place->y + 80.0f;
@@ -70,7 +70,7 @@ void func_001B9518(MemberPlace *place, s32 state, s32 member, s32 level) {
     number.color = 0;
     number.suffix = 0;
     func_001BE838(&sprite, &number);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237FC0;
     switch (place->side) {
     case 0:

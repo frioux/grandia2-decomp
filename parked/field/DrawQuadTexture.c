@@ -1,6 +1,7 @@
 /* Score 150: same size; the order of the loads and multiplies differs. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -21,5 +22,5 @@ void DrawQuadTexture(QuadTexture *quad, f32 pri) {
     quad->x2 = x2 * x;
     quad->y2 = y2 * y;
     quad->y1 = y1 * y;
-    (*(void (**)(QuadTexture *, f32))0x100A04)(quad, pri);
+    (*(void (**)(QuadTexture *, f32))njSetScreenSlot)(quad, pri);
 }

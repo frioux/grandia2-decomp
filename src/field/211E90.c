@@ -119,7 +119,7 @@ typedef struct {
     s32 unk20;
 } S212000Src;
 
-void func_00212000(S212000 *out, S212000In *in, S212000Src *src) {
+void CamScrPersInterpStart(S212000 *out, S212000In *in, S212000Src *src) {
     if (in->from == 0x7FFFFFFF) {
         out->from = src->unk20 * 360.0 / 65536.0;
     } else {

@@ -87,13 +87,13 @@ typedef struct  {
     f32 pacing;
     u8 unk250[4];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 D_00164AC8;
-extern s32 D_00165648;
-extern f32 D_0016564C;
+extern s32 btlActingUnit;
+extern f32 btlAverageSpeed;
 extern void func_0011A2C8(Actor *actor, s32 command);
 extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
-extern s32 func_0012A0C8(Actor *actor, Vec3 *goal, s32 flags, f32 step, f32 near);
+extern s32 BtlUnitMoveToward(Actor *actor, Vec3 *goal, s32 flags, f32 step, f32 near);
 extern void func_0012A5B0(Actor *actor, s32 model, s32 flags, f32 timer);
 extern s32 func_0010C1B0(Actor *actor);
 extern void func_0010C908(Actor *actor, f32 frames);
@@ -114,7 +114,7 @@ inline static void SetMotion(Actor *actor, Motion *motion, s32 sound, s32 flags,
 }
 
 void func_00156F70(Actor *actor) {
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     ActorData *data = actor->data;
     f32 dx;
     f32 dz;
@@ -122,10 +122,10 @@ void func_00156F70(Actor *actor) {
         case 0:
             switch (actor->step) {
             case 0:
-                actor->speed = (((f32) actor->quickness) / D_0016564C) / ((((f32) D_00164AC8) * 60.0f) + 240.0f);
+                actor->speed = (((f32) actor->quickness) / btlAverageSpeed) / ((((f32) D_00164AC8) * 60.0f) + 240.0f);
                 if ((actor->target < 4) || (target->kind < 0x40)) {
                 actor->target = func_00159610(actor, 0, 0x1004);
-                target = &D_00161B18[actor->target];
+                target = &btlUnits[actor->target];
             }
                 dx = actor->position.x - actor->goal.x;
                 dz = actor->position.z - actor->goal.z;
@@ -140,7 +140,7 @@ void func_00156F70(Actor *actor) {
             case 1:
                 actor->timer--;
                 if ((!(actor->pace <= 0.0f)) && (actor->timer > 0)) {
-                if (!func_0012A0C8(actor, &actor->goal, 3, (actor->range * 9.6f) * ((D_00165648 == 0xC) ? (actor->pacing) : (0.01f)), 10.0f)) {
+                if (!BtlUnitMoveToward(actor, &actor->goal, 3, (actor->range * 9.6f) * ((btlActingUnit == 0xC) ? (actor->pacing) : (0.01f)), 10.0f)) {
                     return;
                 }
             }
@@ -159,7 +159,7 @@ void func_00156F70(Actor *actor) {
                 random = ((s32 (*)(void)) (*((s32 *) 0x101970)))();
                 frames = actor->motion->frames;
                 func_0010C908(actor, ((f32 (*)(f32)) (*((s32 *) 0x10193C)))((frames - 2.0f) * (random * (1.0f / 32768.0f))));
-                actor->speed = (((f32) actor->quickness) / D_0016564C) / ((((f32) D_00164AC8) * 60.0f) + 240.0f);
+                actor->speed = (((f32) actor->quickness) / btlAverageSpeed) / ((((f32) D_00164AC8) * 60.0f) + 240.0f);
                 actor->unk4C = 0;
                 actor->step++;
             }

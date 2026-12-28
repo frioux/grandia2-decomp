@@ -1,11 +1,12 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
     f32 y;
 } Point00117578;
 
-#define DRAW(p) ((*(void (**)(Point00117578 *))0x100604)(p))
+#define DRAW(p) ((*(void (**)(Point00117578 *))func_00258810Slot)(p))
 
 void func_00117578(Point00117578 *p, s32 flags) {
     DRAW(p);

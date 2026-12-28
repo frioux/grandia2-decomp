@@ -1,18 +1,18 @@
 #include "common.h"
 
-extern s32 *D_00239ED4;
+extern s32 *evtAreaTable;
 
-void func_0020DEB8(void) {
+void EvtAreaClearAllMoves(void) {
     s32 temp_a1;
     s32 var_a0;
     u8 *new_var;
     void *temp_v0;
-    temp_a1 = *D_00239ED4;
+    temp_a1 = *evtAreaTable;
     var_a0 = 0;
     if (temp_a1 > 0) {
   do { } while (0);
         do {
-            new_var = ((u8 *) (&D_00239ED4[var_a0])) + 4;
+            new_var = ((u8 *) (&evtAreaTable[var_a0])) + 4;
             temp_v0 = *((void **) new_var);
             var_a0 += 1;
             if (temp_v0 != 0) {

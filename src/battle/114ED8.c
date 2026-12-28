@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Player00114E50 Player00114E50;
 
@@ -15,7 +16,7 @@ struct Player00114E50 {
 };
 
 extern s32 D_00161894;
-extern Player00114E50 *D_00161898;
+extern Player00114E50 *btlMoviePlayer;
 extern void *D_0016CB9C;
 extern void BattleFree(void *);
 
@@ -23,15 +24,15 @@ void func_00114ED8(void) {
     s32 status;
 
     if (D_00161894 != 0) {
-        (*(void (**)(void))0x1015F8)();
-        (*(void (**)(void))0x10152C)();
-        if (D_00161898 != 0) {
-            status = D_00161898->funcs->getStatus(D_00161898);
+        func_00256BB8();
+        func_00256810();
+        if (btlMoviePlayer != 0) {
+            status = btlMoviePlayer->funcs->getStatus(btlMoviePlayer);
             if ((u32)(status - 3) < 2) {
-                D_00161898->funcs->stop(D_00161898);
-                D_00161898->funcs->destroy(D_00161898);
+                btlMoviePlayer->funcs->stop(btlMoviePlayer);
+                btlMoviePlayer->funcs->destroy(btlMoviePlayer);
                 BattleFree(D_0016CB9C);
-                D_00161898 = 0;
+                btlMoviePlayer = 0;
             }
         }
     }

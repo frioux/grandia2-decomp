@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_002045D0();
 extern s32 D_002395B4;
@@ -15,7 +16,7 @@ s32 func_00204868(s32 arg0, s32 arg1, s32 arg2) {
         case 1:
             if (arg2 == 0) {
             *((s16 *) (((u8 *) temp_s0) + 0)) = arg1;
-            if ((*((s32 (**)()) 0x10023C))(arg0, temp_s0 + 0x14) == 0) {
+            if (func_00252AD8(arg0, temp_s0 + 0x14) == 0) {
                 *((s16 *) (((u8 *) temp_s0) + 2)) = arg1;
             }
             *((s32 *) (((u8 *) temp_s0) + 4)) = 0;
@@ -29,7 +30,7 @@ s32 func_00204868(s32 arg0, s32 arg1, s32 arg2) {
             *((s32 *) (((u8 *) temp_s0) + 0x4C)) = 0;
             break;
         default:
-            (*((s32 (**)()) 0x10023C))(arg0, temp_s0 + 0x14);
+            func_00252AD8(arg0, temp_s0 + 0x14);
             *((s32 *) (((u8 *) temp_s0) + 4)) = arg2;
             break;
     }

@@ -26,7 +26,7 @@ s16 func_001F7988(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
     return *(s16 *)((u8 *)(temp_v0) + 0);
 }
 
-s16 func_001F7A48(s32 arg0, s32 arg1) {
+s16 FldMoveCmdGlobalAdd11(s32 arg0, s32 arg1) {
     void *temp_v0;
     temp_v0 = func_001F6940();
     *((s32 *) (((u8 *) temp_v0) + 0xC)) = arg0;
@@ -40,7 +40,7 @@ s16 func_001F7A48(s32 arg0, s32 arg1) {
     return *((s16 *) (((u8 *) temp_v0) + 0));
 }
 
-s16 func_001F7AB0(s32 arg0, f32 fparg0) {
+s16 FldMoveCmdGlobalAdd12(s32 arg0, f32 fparg0) {
     void *temp_v0;
     temp_v0 = func_001F6940();
     *((f32 *) (((u8 *) temp_v0) + 0x10)) = fparg0;

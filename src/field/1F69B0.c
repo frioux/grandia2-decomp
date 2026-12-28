@@ -13,11 +13,11 @@ typedef struct Character {
     struct Character *next;
 } Character;
 
-extern Character *D_002471C8;
+extern Character *fldMoveCmdGlobalList;
 
 /* sets the state of the characters with an id to 2 */
-s32 func_001F69B8(s16 id) {
-    Character *character = D_002471C8;
+s32 FldMoveCmdGlobalCancel(s16 id) {
+    Character *character = fldMoveCmdGlobalList;
 
     if (character == NULL) {
         return 0;

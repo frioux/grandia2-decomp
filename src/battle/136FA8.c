@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -41,22 +42,20 @@ typedef struct  {
 typedef struct  {
     u8 unk0[0x20];
 } Sprite;
-extern Gauge D_0016FF50[];
-extern Actor D_00161B18[];
+extern Gauge btlHudUnitGauges[];
+extern Actor btlUnits[];
 extern Sprite D_00168380[];
 extern Sprite D_001684C0;
 extern s32 *UnitPartPosition(s32, s32);
 extern s32 func_0010BAF0(s32, s32 *);
-extern void func_0010E080(s32, s32 *, Point *);
+extern void UtilWorldToScreen(s32, s32 *, Point *);
 extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
 
-#define SetColor (*(void (**)(s32, u32))0x1009F4)
-#define DrawQuad (*(void (**)(Quad *, f32))0x100600)
-#define Sin (*(f32 (**)(s32))0x100A44)
+#define DrawQuad (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)
 
 /* Draws each unit's health bar and the number floating off it. */
 void func_00136FA8(void) {
-    Gauge *gauge = D_0016FF50;
+    Gauge *gauge = btlHudUnitGauges;
     Point screen;
     Quad quad;
     Glyph glyph;
@@ -64,10 +63,10 @@ void func_00136FA8(void) {
     s32 i;
     Actor *actors;
     for (i = 0; i < 12; i++, gauge++) {
-        if (((gauge->amount >= 0) && (D_00161B18[i].alpha > 0.0f)) && (D_00161B18[i].flags & 1)) {
-            SetColor(0, (((s32) (D_00161B18[i].alpha * 255.0f)) << 24) | 0xFFFFFF);
-            actors = D_00161B18;
-            func_0010E080(0, UnitPartPosition(i, 1), &screen);
+        if (((gauge->amount >= 0) && (btlUnits[i].alpha > 0.0f)) && (btlUnits[i].flags & 1)) {
+            njSetQuadTexture(0, (((s32) (btlUnits[i].alpha * 255.0f)) << 24) | 0xFFFFFF);
+            actors = btlUnits;
+            UtilWorldToScreen(0, UnitPartPosition(i, 1), &screen);
             screen.x -= 41.0f;
             screen.y += 48.0f;
             if ((gauge->bar > 0) || (gauge->visible > 0)) {
@@ -105,7 +104,7 @@ void func_00136FA8(void) {
                 glyph.unk8 = 0;
                 glyph.unkC = 0;
                 glyph.width = ((rest * rest) * 4.0f) + 1.0f;
-                glyph.height = gauge->pop * (Sin(gauge->time << 12) + 1.0f);
+                glyph.height = gauge->pop * (njSin(gauge->time << 12) + 1.0f);
                 n = func_0010BAF0(gauge->amount, digits);
                 x = screen.x - ((((8 - n) * 16.0f) * glyph.width) * 0.5f);
                 for (; n < 8; n++) {

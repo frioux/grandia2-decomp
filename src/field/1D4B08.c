@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -50,7 +51,7 @@ typedef struct {
 
 extern Point1D4B08 *func_001CF4E8(Trail1D4B08 *trail, s32 index);
 extern f32 func_001CF528(Trail1D4B08 *trail, s32 from, s32 to);
-extern s32 func_001CEC80(f32 x, f32 z);
+extern s32 FldDirXZToAngle(f32 x, f32 z);
 extern void func_001D39B0(Model1D4B08 *model);
 
 /* move the followers of a line along its trail */
@@ -147,8 +148,8 @@ void func_001D4B08(Obj1D4B08 *o) {
 
             dy = p->y - m->y;
             m->floor = p->floor;
-            if ((*(f32 (**)(f32))0x101994)(dx * dx + dz * dz) >= 1.0f) {
-                m->heading = (func_001CEC80(dx, dz) - 0x8000) & 0xFFFF;
+            if (sqrtf(dx * dx + dz * dz) >= 1.0f) {
+                m->heading = (FldDirXZToAngle(dx, dz) - 0x8000) & 0xFFFF;
                 m->flags &= 0xFEFF;
             }
             m->x += dx;

@@ -43,24 +43,24 @@ u8 *MsgCommandJump(u8 *p) {
 }
 
 /* The interpreter's working copy of the message's state. */
-extern u8 D_00236DF8;  /* wide font */
-extern u8 D_00236DF9;  /* text color */
+extern u8 gMsgWideFont;  /* wide font */
+extern u8 gMsgTextColor;  /* text color */
 extern u8 D_00236DFB;  /* window state the script waits on */
 extern u8 D_00236DFC;  /* script done */
 extern u8 D_00236E08;  /* saved portrait */
 extern u8 D_00236E0A;  /* forced box */
-extern u8 *D_00236E24; /* command or character being read */
+extern u8 *gMsgCursor; /* command or character being read */
 
 void MsgRunCommands(void);
 
 static inline void msgLoad(void) {
     D_00236DFC = (gMsg.flags >> 1) & 1;
-    D_00236DF8 = (gMsg.flags >> 2) & 1;
-    D_00236DF9 = gMsg.savedColor;
+    gMsgWideFont = (gMsg.flags >> 2) & 1;
+    gMsgTextColor = gMsg.savedColor;
     D_00236E08 = gMsg.savedPortrait;
     D_00236DFB = gMsg.savedWait;
     D_00236E0A = gMsg.forcedBox;
-    D_00236E24 = gMsg.script;
+    gMsgCursor = gMsg.script;
 }
 
 void MsgStepScript(s32 runOnRequest) {
@@ -81,11 +81,11 @@ void MsgStepScript(s32 runOnRequest) {
                 gMsg.flags &= 0xF8;
             }
             gMsg.flags |= D_00236DFC << 1;
-            gMsg.flags |= D_00236DF8 << 2;
-            gMsg.savedColor = D_00236DF9;
+            gMsg.flags |= gMsgWideFont << 2;
+            gMsg.savedColor = gMsgTextColor;
             gMsg.savedPortrait = D_00236E08;
             gMsg.savedWait = D_00236DFB;
-            gMsg.script = D_00236E24;
+            gMsg.script = gMsgCursor;
         }
     }
 }

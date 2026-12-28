@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s8 kind;
@@ -43,9 +44,9 @@ void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
     s32 i;
     s32 j;
     set = D_0023A380;
-    (*((s32 (**)()) 0x10199C))(&gain, 0, 0x22);
+    (*((s32 (**)()) memsetSlot))(&gain, 0, 0x22);
     if (e->base != 0) {
-        e->power = (e->power * ((e->base + e->spread) * 0.01f)) * (((((f32) (*((s32 (**)(void)) 0x101970))()) * 0.000030517578125f) * 0.2f) + 0.9f);
+        e->power = (e->power * ((e->base + e->spread) * 0.01f)) * (((((f32) syRand()) * 0.000030517578125f) * 0.2f) + 0.9f);
     }
     gain.tag = e->tag;
     if (e->kind == 1) {

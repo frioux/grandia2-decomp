@@ -12,7 +12,7 @@ extern char D_003FDBB0[];
 extern char D_003FDBE0[];
 extern void scePrintf(char *, ...);
 
-E *func_00267E90(void) {
+E *__th_drawentry_opaque(void) {
     E *e;
 
     if (D_00B891EC >= 0x640) {

@@ -1,5 +1,6 @@
 /* score 280 - same size, register allocation and instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct S21ED48 {
     u16 flags;
@@ -15,9 +16,9 @@ typedef struct S21ED48 {
 extern s32 D_0023AF58;
 extern s32 D_0023AF54;
 extern s8 D_0023AF4C;
-extern void func_00214658(u8 *);
-extern void func_00214698(u8 *);
-extern void func_002146B8(u8 *);
+extern void MtxTranslateVec(u8 *);
+extern void MtxRotateVec(u8 *);
+extern void MtxScaleV(u8 *);
 extern s32 func_002177A0(S21ED48 *, s32, s32);
 
 s32 func_0021ED48(S21ED48 *node, S21ED48 *target, void *arg) {
@@ -37,33 +38,33 @@ retry:
             node = node->link;
             goto retry;
         }
-        (*((void (**)(void)) 0x10087C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
         state = node->state;
         if (state & 0x40) {
             if (!(state & 1)) {
-                func_00214658(node->unkC);
+                MtxTranslateVec(node->unkC);
             }
             if (!(state & 2)) {
-                func_00214698(node->unk18);
+                MtxRotateVec(node->unk18);
             }
             if (!(state & 4)) {
-                func_002146B8(node->unk24);
+                MtxScaleV(node->unk24);
             }
         } else {
             func_002177A0(node, D_0023AF58, D_0023AF54);
-            (*((void (**)(void)) 0x100974))();
+            func_0025CB38();
             D_0023AF54 += D_0023AF4C * 8;
         }
         if (node == target) {
-            (*((void (**)(void *)) 0x1006C0))(arg);
-            (*((void (**)(void)) 0x10080C))();
+            (*((void (**)(void *)) njGetMatrixSlot))(arg);
+            njPopMatrixEx();
             return 1;
         }
         if ((node->child != 0) && (func_0021ED48(node->child, target, arg) == 1)) {
-            (*((void (**)(void)) 0x10080C))();
+            njPopMatrixEx();
             return 1;
         }
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         do {
         }
         while (0);

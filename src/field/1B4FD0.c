@@ -3,7 +3,7 @@
 
 extern NJS_TEXANIM D_00240B18;
 extern NJS_TEXLIST D_002397B8;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_00238038[];
 extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXANIM D_00241378[];
@@ -24,12 +24,12 @@ void func_001B4FD0(NJS_POINT2 pos, s32 unused, s32 icon, s32 value) {
     DrawSprite2D(&sprite, 0, -16.0f, 0x22);
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00238038;
     sprite.p.x += 52.0f;
     sprite.p.y += 8.0f;
     DrawSprite2D(&sprite, icon, -15.9f, 0x22);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_002414A8;
     sprite.p.y += 24.0f;
     DrawSprite2D(&sprite, 6, -15.9f, 0x22);

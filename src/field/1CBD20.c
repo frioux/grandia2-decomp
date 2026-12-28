@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[3];
@@ -72,7 +73,7 @@ void func_001CBD20(void) {
     m->unk38 = 1;
     m->unk40 = 0;
     if (m->handle != 0) {
-        (*(void (**)(s32))0x1008AC)(m->handle);
+        (*(void (**)(s32))njReleaseTextureSlot)(m->handle);
         m->handle = 0;
     }
     found = func_0021A4C0(0xFF);

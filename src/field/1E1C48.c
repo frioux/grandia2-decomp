@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -35,9 +36,9 @@ typedef struct Area {
 void func_001E0850(Vec4 *, f32 *);
 void func_001E07E0(Vec4 *, Vec4 *, f32 *);
 void func_001E0760(Vec4 *, Vec4 *, Vec4 *);
-void func_00214658(Vec4 *);
-void func_00214698(s32 *);
-void func_002146B8(f32 *);
+void MtxTranslateVec(Vec4 *);
+void MtxRotateVec(s32 *);
+void MtxScaleV(f32 *);
 void func_00232880(void *, void *, u32);
 void func_00232BD8(Vec4 *, Vec4 *, u32);
 void func_00232C68(void *, u32, f32);
@@ -68,15 +69,15 @@ s32 func_001E1C48(Area *o) {
     switch (o->kind) {
     case 0:
         if (o->flags & 4) {
-            (*(void (**)(void))0x10087C)();
+            (*(void (**)(void))njPushMatrixExSlot)();
             func_001E0850(&offset, o->offset);
-            func_00214658(&pos);
-            func_00214698(o->turn);
+            MtxTranslateVec(&pos);
+            MtxRotateVec(o->turn);
             if (o->flags & 8) {
-                func_002146B8(o->scale);
+                MtxScaleV(o->scale);
             }
             func_00232880(o->offset, o->size, color);
-            (*(void (**)(void))0x10080C)();
+            njPopMatrixEx();
         } else if (o->flags & 8) {
             size.x = o->size[0] * o->scale[0];
             size.y = o->size[1] * o->scale[0];
@@ -118,15 +119,15 @@ s32 func_001E1C48(Area *o) {
         break;
     case 3:
         if (o->flags & 4) {
-            (*(void (**)(void))0x10087C)();
+            (*(void (**)(void))njPushMatrixExSlot)();
             func_001E0850(&offset, o->offset);
-            func_00214658(&pos);
-            func_00214698(o->turn);
+            MtxTranslateVec(&pos);
+            MtxRotateVec(o->turn);
             if (o->flags & 8) {
-                func_002146B8(o->scale);
+                MtxScaleV(o->scale);
             }
             func_00232C68(o->offset, color, o->radius);
-            (*(void (**)(void))0x10080C)();
+            njPopMatrixEx();
         } else if (o->flags & 8) {
             s = o->scale[0];
             size.x = o->size[0] * s;

@@ -2,7 +2,7 @@
 #include "field_msg.h"
 #include "battle.h"
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 extern void func_0019DE20(s32, s32, s32);
 
 void SndFadeOutSlots(void) {
@@ -11,7 +11,7 @@ void SndFadeOutSlots(void) {
     SndSlot *slot;
 
     for (i = 0; i < 0x40; i++) {
-        slot = &D_00237238.slots[i];
+        slot = &gSndManager.slots[i];
         if (slot->used != 0) {
             if (mSdGetStatus(i, &status) != -3) {
                 switch (status.type) {

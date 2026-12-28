@@ -1,13 +1,13 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 s32 SndSlotAlloc(void) {
     s32 i;
 
-    for (i = 0; i < D_00237238.slotCount; i++) {
-        if (D_00237238.slots[i].used == 0) {
-            D_00237238.slots[i].used = 1;
+    for (i = 0; i < gSndManager.slotCount; i++) {
+        if (gSndManager.slots[i].used == 0) {
+            gSndManager.slots[i].used = 1;
             return i;
         }
     }

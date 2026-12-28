@@ -1,13 +1,11 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108064[];
-extern u8 D_00108114[];
-extern u8 D_001081D8[];
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
-extern u8 D_00108368[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
+extern u8 btlPhasePtr[];
 
 void func_018202F0(s32 a0) {
     register f32 x, y, z;
@@ -17,7 +15,7 @@ void func_018202F0(s32 a0) {
     s32 v10;
     s32 v14;
     s32 v18;
-    if (*(s32 *)(*(s32 *)D_0010833C) == 12) {
+    if (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12) {
         v4 = M(s32, a0, 0x11c);
         v8 = 0;
         for (; v8 < 4; v8 = (v8 + 1), v4 = (v4 + 68)) {
@@ -25,7 +23,7 @@ void func_018202F0(s32 a0) {
                 if (M(f32, v4, 0x4) < 1.0f) {
                     M(f32, v4, 0x4) = (M(f32, v4, 0x4) - 0.0625f);
                     if (M(f32, v4, 0x4) <= 0.0f) {
-                        (*(s32 (**)(s32))D_001081D8)(M(s32, v4, 0x3c));
+                        func_001304C8(M(s32, v4, 0x3c));
                         *(s32 *)v4 = 0;
                         continue;
                     }
@@ -41,8 +39,8 @@ void func_018202F0(s32 a0) {
                     M(f32, v4, 0xc) = (M(f32, v4, 0xc) + M(f32, v4, 0x18));
                     M(f32, v4, 0x10) = (M(f32, v4, 0x10) + M(f32, v4, 0x1c));
                     M(f32, v4, 0x14) = (M(f32, v4, 0x14) + M(f32, v4, 0x20));
-                    if (!((*(s32 *)(*(s32 *)D_00108368) != 128) || (M(s32, a0, 0x48) < 64))) {
-                        v10 = (*(s32 (**)(s32, s32))D_00108114)(M(s32, a0, 0x58), 1);
+                    if (!((*(s32 *)(*(s32 *)btlPhasePtr) != 128) || (M(s32, a0, 0x48) < 64))) {
+                        v10 = UnitPartPosition(M(s32, a0, 0x58), 1);
                         {
                             x = *(*(f32 **)&v10)++;
                             y = *(*(f32 **)&v10)++;
@@ -53,7 +51,7 @@ void func_018202F0(s32 a0) {
                             z -= *(f32 *)v10;
                             vC = x * x + y * y + z * z;
                         }
-                        v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+                        v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
                         if ((M(f32, v10, 0x70) * M(f32, v10, 0x70)) > vC) {
                             v14 = M(s32, a0, 0x48);
                             v18 = M(s32, a0, 0x74);
@@ -62,7 +60,7 @@ void func_018202F0(s32 a0) {
                             if (M(s32, v4, 0x40)) {
                                 M(s32, v10, 0x60) = ((M(s32, v10, 0x60)) | 1);
                             }
-                            (*(s32 (**)(s32, s32, s32))D_00108064)(a0, v10, (((M(s32, v4, 0x24)) + 0x8000) & 0xffff));
+                            func_0011CE28(a0, v10, (((M(s32, v4, 0x24)) + 0x8000) & 0xffff));
                             M(s32, a0, 0x48) = v14;
                             M(s32, a0, 0x74) = v18;
                             if (1.0f <= M(f32, v4, 0x4)) {

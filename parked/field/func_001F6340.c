@@ -1,5 +1,6 @@
 /* score 1965. The switching of bit 4 and the order of saved registers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -45,12 +46,12 @@ typedef struct Item {
 extern s32 D_002397F4;
 
 Chr *func_001CEE38(s32);
-s32 func_001E0B60(void);
+s32 EvtAreaGetCount(void);
 Area *func_001E1B18(s32);
 Item *func_001F3BD0(s16);
 void func_001F4318(Vec4 *, f32 *, u8 *);
 Model *func_0020DD80(s32);
-f32 func_00214760(Vec4 *, Vec4 *);
+f32 VuVecDot(Vec4 *, Vec4 *);
 void *SndAlloc(s32);
 void SndPlayAt(void *, s32, u8 *);
 
@@ -80,7 +81,7 @@ void func_001F6340(void) {
         range = radius + item->radius;
         func_001F4318(&d, pos, item->model + 8);
         d.w = 0.0f;
-        dist = (*(f32 (**)(f32))0x101994)(func_00214760(&d, &d));
+        dist = sqrtf(VuVecDot(&d, &d));
         if (dist < range) {
             if (!(item->state & 2)) {
                 if (!(D_002397F4 & 1)) {
@@ -112,7 +113,7 @@ void func_001F6340(void) {
             continue;
         }
         if (item->kind == 3 && (item->state & 1)) {
-            s32 n = func_001E0B60();
+            s32 n = EvtAreaGetCount();
             s32 k;
 
             for (k = 0; k < n; k++) {

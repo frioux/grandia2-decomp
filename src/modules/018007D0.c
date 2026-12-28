@@ -1,19 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100478[];
-extern u8 D_001004D8[];
-extern u8 D_001004DC[];
-extern u8 D_001004E0[];
-extern u8 D_00100594[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_00100A14[];
-extern u8 D_001080E8[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_018007D0(s32 a0) {
     s32 v4;
@@ -24,32 +14,32 @@ void func_018007D0(s32 a0) {
     s32 v24;
     v4 = M(s32, a0, 0x14);
     if (0.0f < M(f32, v4, 0x4)) {
-        (*(s32 (**)(s32))D_00100594)(0x920);
-        (*(s32 (**)(u32, s32))D_0010097C)(0xffffffff, 0x800);
+        njControl3D(0x920);
+        njSetConstantAttr(0xffffffff, 0x800);
         v10[0] = (M(f32, v4, 0x4) + -1.0f);
         v10[1] = v10[2] = v10[3] = 0.0f;
-        (*(s32 (**)(s32))D_00100980)(((u8 *)v10));
-        (*(s32 (**)(void))D_0010066C)();
-        (*(s32 (**)(f32, f32, f32))D_001004DC)(1.0f, 1.0f, 1.0f);
-        (*(s32 (**)(f32, f32))D_001004E0)(0.0f, 1.0f);
-        (*(s32 (**)(f32, f32, f32))D_001004D8)(0.0f, 1.0f, 0.0f);
-        (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0xc));
-        v24 = ((*(s32 *)D_001082F8) + (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 0x950 : 0));
+        njSetConstantMaterial(((u8 *)v10));
+        njFogDisable();
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightIntensity(0.0f, 1.0f);
+        njCnkSetEasyLight(0.0f, 1.0f, 0.0f);
+        njSetTexture(M(s32, v4, 0xc));
+        v24 = ((*(s32 *)btlUnitsPtr) + (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 0x950 : 0));
         v20 = (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 8 : 4);
         while (v20 > 0) {
             if (M(s32, v24, 0x48) >= 64) {
                 M(f32, M(s32, v4, 0x8), 0x8) = M(f32, v24, 0x80);
                 M(s32, M(s32, v4, 0x8), 0xc) = 0;
                 M(f32, M(s32, v4, 0x8), 0x10) = M(f32, v24, 0x88);
-                (*(s32 (**)(s32))D_00100478)(M(s32, v4, 0x8));
+                njCnkEasyDrawObject(M(s32, v4, 0x8));
             }
             v20 = (v20 - 1);
             v24 = (v24 + 0x254);
         }
-        (*(s32 (**)(void))D_00100670)();
+        njFogEnable();
         v10[0] = v10[1] = v10[2] = v10[3] = 1.0f;
-        (*(s32 (**)(s32))D_00100980)(((u8 *)v10));
-        (*(s32 (**)(s32))D_00100594)(0x100);
-        (*(s32 (**)(s32))D_001080E8)(0);
+        njSetConstantMaterial(((u8 *)v10));
+        njControl3D(0x100);
+        DrawViewSet(0);
     }
 }

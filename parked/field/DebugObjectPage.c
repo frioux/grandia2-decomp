@@ -1,6 +1,7 @@
 /* PARKED at score 1195: the block that reads the part's flags is placed
  * differently, and some registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -85,7 +86,7 @@ void DebugObjectPage(void) {
     resetPart = 0;
     D_00236ADC = D_00239802;
     D_00236AE0 = D_00239803;
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0xA0002, STR_0023D710);
+    njPrint(0xA0002, STR_0023D710);
     object = DebugFindModel(D_00236AC4, D_00236AC8);
     if (object != ((void *) 0)) {
         part = func_0021C850(object, D_00236ACC);
@@ -246,31 +247,31 @@ void DebugObjectPage(void) {
             D_00236AD8 = 0;
         }
     }
-    (*((void (**)(s32, const char *)) 0x100818))((D_00236AD0 + 4) | 0x10000, STR_0023D720);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20004, STR_0023D728, D_00236AE8[D_00236AC4]);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20005, STR_0023D738, D_00236AC8);
+    njPrintC((D_00236AD0 + 4) | 0x10000, STR_0023D720);
+    njPrint(0x20004, STR_0023D728, D_00236AE8[D_00236AC4]);
+    njPrint(0x20005, STR_0023D738, D_00236AC8);
     if (object != ((void *) 0)) {
         if (D_00236AD4 != 0) {
             object->flags &= ~8;
         } else {
             object->flags |= 8;
         }
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x20006, STR_0023D748, D_00236AF8[D_00236AD4]);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x20007, STR_0023D758, object->unk30);
+        njPrint(0x20006, STR_0023D748, D_00236AF8[D_00236AD4]);
+        njPrint(0x20007, STR_0023D758, object->unk30);
         if (D_00236AC0 < 3) {
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x140005, STR_0023D768, object->unk2);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x140006, STR_0023D778, object->pos.x, object->pos.y, object->pos.z);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x140007, STR_0023D798, (object->rot.x * 360.0) / 65536.0, (object->rot.y * 360.0) / 65536.0, (object->rot.z * 360.0) / 65536.0);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x140008, STR_0023D7B8, object->scale.x, object->scale.y, object->scale.z);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x140009, STR_0023D7D8, object->flags);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000A, STR_0023D7E8, object->unk32);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000B, STR_0023D7F8, object->unk54.x);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000C, STR_0023D808, object->unk54.y);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000D, STR_0023D818, object->unk54.z);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000E, STR_0023D828, object->unk60);
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000F, STR_0023D838, object->unk36);
+            njPrint(0x140005, STR_0023D768, object->unk2);
+            njPrint(0x140006, STR_0023D778, object->pos.x, object->pos.y, object->pos.z);
+            njPrint(0x140007, STR_0023D798, (object->rot.x * 360.0) / 65536.0, (object->rot.y * 360.0) / 65536.0, (object->rot.z * 360.0) / 65536.0);
+            njPrint(0x140008, STR_0023D7B8, object->scale.x, object->scale.y, object->scale.z);
+            njPrint(0x140009, STR_0023D7D8, object->flags);
+            njPrint(0x14000A, STR_0023D7E8, object->unk32);
+            njPrint(0x14000B, STR_0023D7F8, object->unk54.x);
+            njPrint(0x14000C, STR_0023D808, object->unk54.y);
+            njPrint(0x14000D, STR_0023D818, object->unk54.z);
+            njPrint(0x14000E, STR_0023D828, object->unk60);
+            njPrint(0x14000F, STR_0023D838, object->unk36);
         }
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000B, STR_0023D848, D_00236ACC);
+        njPrint(0x2000B, STR_0023D848, D_00236ACC);
         if (part != ((void *) 0)) {
             Vec3 size;
             Angle3 offset;
@@ -279,21 +280,21 @@ void DebugObjectPage(void) {
             } else {
                 part->flags |= 8;
             }
-            (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000C, STR_0023D748, D_00236AF8[D_00236AD8]);
+            njPrint(0x2000C, STR_0023D748, D_00236AF8[D_00236AD8]);
             if (D_00236AC0 >= 3) {
-                (*((void (**)(s32, const char *, ...)) 0x100810))(0x140005, STR_0023D768, part->unk2);
-                (*((void (**)(s32, const char *, ...)) 0x100810))(0x140006, STR_0023D858, part->pos.x, part->pos.y, part->pos.z);
-                (*((void (**)(s32, const char *, ...)) 0x100810))(0x140007, STR_0023D878, (part->rot.x * 360.0) / 65536.0, (part->rot.y * 360.0) / 65536.0, (part->rot.z * 360.0) / 65536.0);
-                (*((void (**)(s32, const char *, ...)) 0x100810))(0x140008, STR_0023D898, part->scale.x, part->scale.y, part->scale.z);
-                (*((void (**)(s32, const char *, ...)) 0x100810))(0x140009, STR_0023D8B8, part->flags);
-                (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000A, STR_0023D8C8, part->unk38);
+                njPrint(0x140005, STR_0023D768, part->unk2);
+                njPrint(0x140006, STR_0023D858, part->pos.x, part->pos.y, part->pos.z);
+                njPrint(0x140007, STR_0023D878, (part->rot.x * 360.0) / 65536.0, (part->rot.y * 360.0) / 65536.0, (part->rot.z * 360.0) / 65536.0);
+                njPrint(0x140008, STR_0023D898, part->scale.x, part->scale.y, part->scale.z);
+                njPrint(0x140009, STR_0023D8B8, part->flags);
+                njPrint(0x14000A, STR_0023D8C8, part->unk38);
                 {
                     DebugMotion *motion = part->motion;
                     if (motion != ((void *) 0)) {
-                        (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000B, STR_0023D8D8, motion->unk8);
-                        (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000C, STR_0023D8E8, motion->unkC);
-                        (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000D, STR_0023D8F8, motion->unk10);
-                        (*((void (**)(s32, const char *, ...)) 0x100810))(0x14000E, STR_0023D908, motion->unk14);
+                        njPrint(0x14000B, STR_0023D8D8, motion->unk8);
+                        njPrint(0x14000C, STR_0023D8E8, motion->unkC);
+                        njPrint(0x14000D, STR_0023D8F8, motion->unk10);
+                        njPrint(0x14000E, STR_0023D908, motion->unk14);
                     }
                 }
             }
@@ -304,11 +305,11 @@ void DebugObjectPage(void) {
                 size.z = f;
             }
             offset.z = (offset.y = (offset.x = 0));
-            (*((void (**)(void)) 0x10087C))();
-            (*((void (**)(Vec3 *)) 0x100A7C))(&object->pos);
-            (*((void (**)(Angle3 *, s32)) 0x100908))(&object->rot, 0);
+            (*((void (**)(void)) njPushMatrixExSlot))();
+            (*((void (**)(Vec3 *)) njTranslateVSlot))(&object->pos);
+            (*((void (**)(Angle3 *, s32)) njRotateExSlot))(&object->rot, 0);
             func_00232880(&object->unk54, &size, 0xFFC0C0C0);
-            (*((void (**)(void)) 0x10080C))();
+            njPopMatrixEx();
         }
     }
 }

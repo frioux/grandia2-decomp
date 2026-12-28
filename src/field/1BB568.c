@@ -24,9 +24,9 @@ typedef struct {
 extern u16 D_00236CC0;
 extern MapArrow D_002381D0[8];
 extern NJS_TEXANIM D_002410B8[];
-extern NJS_TEXLIST D_002397D0;
-extern FieldState D_002372C0;
-extern u16 D_002397EC;
+extern NJS_TEXLIST gMenuTexList;
+extern FieldState gMenuState;
+extern u16 gMenuPage;
 extern s32 D_002378C0;
 
 /* draws the map's arrows, each pointing its way and bobbing */
@@ -38,7 +38,7 @@ void func_001BB568(void) {
     if (D_00236CC0 == 0xFFFF) {
         return;
     }
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
@@ -47,24 +47,24 @@ void func_001BB568(void) {
         if (D_002381D0[i].kind == 0xFFFF || D_002381D0[i].unk7 == -1) {
             continue;
         }
-        if (D_002397EC == 0xFFFF || D_002381D0[i].kind == 0) {
+        if (gMenuPage == 0xFFFF || D_002381D0[i].kind == 0) {
             continue;
         }
         if (!D_002381D0[i].always) {
-            if (D_002381D0[i].event != D_002397EC) {
+            if (D_002381D0[i].event != gMenuPage) {
                 continue;
             }
             if (D_002381D0[i].event == 0x4210) {
-                if ((D_002381D0[i].value & 0xF) != D_002372C0.step / 6 + 1) {
+                if ((D_002381D0[i].value & 0xF) != gMenuState.step / 6 + 1) {
                     continue;
                 }
-                if (((D_002381D0[i].value & 0xF0) >> 4) != D_002372C0.floor + 1) {
+                if (((D_002381D0[i].value & 0xF0) >> 4) != gMenuState.floor + 1) {
                     continue;
                 }
             }
         }
         if (D_002381D0[i].always == 1) {
-            if (D_002372C0.done[D_002397EC >> 12][D_002381D0[i].event] != D_002381D0[i].value) {
+            if (gMenuState.done[gMenuPage >> 12][D_002381D0[i].event] != D_002381D0[i].value) {
                 continue;
             }
         }

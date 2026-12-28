@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void FieldBattleParamsFill(s32);
 extern void FieldSetState(s32);
@@ -31,9 +32,9 @@ void func_001FB120(void) {
     if (file != 0) {
         s32 *word;
 
-        (*(void (**)(s32, s32 *)) 0x100354)(file, &D_002471E0);
-        (*(void (**)(s32, s32 *)) 0x100350)(D_002471DC, &D_002471E4);
-        (*(void (**)(s32, s32, s32)) 0x10039C)(D_002471DC, D_002471E4, 0x108000);
+        func_00254F70(file, &D_002471E0);
+        (*(void (**)(s32, s32 *)) func_00254F60Slot)(D_002471DC, &D_002471E4);
+        func_002556F0(D_002471DC, D_002471E4, 0x108000);
         ClearTo((s32 *) ((D_002471E4 << 11) + 0x108000), (s32 *) 0x178000);
     }
 }

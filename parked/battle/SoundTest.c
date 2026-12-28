@@ -1,6 +1,7 @@
 /* Parked: score 640. The high halves of the string addresses get each other's registers. */
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0[2];
@@ -27,9 +28,9 @@ typedef struct {
     s32 unk10;
 } StatusSoundTest;
 
-extern PadSoundTest D_00161808[];
-extern s32 D_00164B2C;
-extern PickSoundTest D_00164B38;
+extern PadSoundTest btlPads[];
+extern s32 btlDebugCursor;
+extern PickSoundTest btlDebugColumn;
 extern char D_00166540[];
 extern char D_00166550[];
 extern char D_00166558[];
@@ -44,7 +45,7 @@ extern char D_001665D8[];
 extern void func_0010E350(s32, s32);
 extern void MusicPlayStream(s32 sound);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 
 /* The debug screen that plays sounds and streams by number. */
 void SoundTest(void) {
@@ -54,73 +55,73 @@ void SoundTest(void) {
     s32 i;
     s32 line;
 
-    if (D_00164B2C >= 0x100) {
-        number = !(D_00164B2C & 0xFF) ? D_00164B38.sound : D_00164B38.stream;
-        if (D_00161808[1].pressed & 0x10) {
+    if (btlDebugCursor >= 0x100) {
+        number = !(btlDebugCursor & 0xFF) ? btlDebugColumn.sound : btlDebugColumn.stream;
+        if (btlPads[1].pressed & 0x10) {
             weight = 1;
-            for (i = D_00164B38.digit; i > 0; i--) {
+            for (i = btlDebugColumn.digit; i > 0; i--) {
                 weight *= 10;
             }
             number += weight;
             while (number >= 10000) {
                 number -= 10000;
             }
-        } else if (D_00161808[1].pressed & 0x20) {
+        } else if (btlPads[1].pressed & 0x20) {
             weight = 1;
-            for (i = D_00164B38.digit; i > 0; i--) {
+            for (i = btlDebugColumn.digit; i > 0; i--) {
                 weight *= 10;
             }
             number -= weight;
             while (number < 0) {
                 number += 10000;
             }
-        } else if (D_00161808[1].pressed & 0x40) {
-            if (++D_00164B38.digit >= 4) {
-                D_00164B2C -= 0x100;
+        } else if (btlPads[1].pressed & 0x40) {
+            if (++btlDebugColumn.digit >= 4) {
+                btlDebugCursor -= 0x100;
             }
-        } else if (D_00161808[1].pressed & 0x80) {
-            if (--D_00164B38.digit < 0) {
-                D_00164B38.digit = 0;
+        } else if (btlPads[1].pressed & 0x80) {
+            if (--btlDebugColumn.digit < 0) {
+                btlDebugColumn.digit = 0;
             }
         }
-        if (!*(u8 *)&D_00164B2C) {
-            D_00164B38.sound = number;
+        if (!*(u8 *)&btlDebugCursor) {
+            btlDebugColumn.sound = number;
         } else {
-            D_00164B38.stream = number;
+            btlDebugColumn.stream = number;
         }
     } else {
-        if (D_00161808[1].pressed & 0x10) {
-            if (--D_00164B2C < 0) {
-                D_00164B2C = 3;
+        if (btlPads[1].pressed & 0x10) {
+            if (--btlDebugCursor < 0) {
+                btlDebugCursor = 3;
             }
-        } else if (D_00161808[1].pressed & 0x20) {
-            if (++D_00164B2C >= 4) {
-                D_00164B2C = 0;
+        } else if (btlPads[1].pressed & 0x20) {
+            if (++btlDebugCursor >= 4) {
+                btlDebugCursor = 0;
             }
-        } else if (D_00161808[1].pressed & 0x80) {
-            if (D_00164B2C == 0 || D_00164B2C == 2) {
-                D_00164B2C += 0x100;
-                D_00164B38.digit = 3;
+        } else if (btlPads[1].pressed & 0x80) {
+            if (btlDebugCursor == 0 || btlDebugCursor == 2) {
+                btlDebugCursor += 0x100;
+                btlDebugColumn.digit = 3;
             }
         }
     }
-    if (D_00161808[1].pressed & 4) {
-        switch (*(u8 *)&D_00164B2C) {
+    if (btlPads[1].pressed & 4) {
+        switch (*(u8 *)&btlDebugCursor) {
         case 0:
             mSdStop(0x7F);
             *(s32 *)&status = 0x7F;
-            status.sound = D_00164B38.sound;
+            status.sound = btlDebugColumn.sound;
             status.unk8 = 0;
             status.unkC = 0;
             status.unk10 = 0;
-            if (!((s32 (*)(void *)) *(s32 *)0x102238)(&status)) {
+            if (!((s32 (*)(void *)) *(s32 *)sdPlaySlot)(&status)) {
                 break;
             }
         case 1:
             mSdStop(0x7F);
             break;
         case 2:
-            MusicPlayStream(D_00164B38.stream);
+            MusicPlayStream(btlDebugColumn.stream);
             break;
         case 3:
             mSdStop(0x7E);
@@ -128,32 +129,32 @@ void SoundTest(void) {
         }
     }
     PRINT(0x10007, D_00166540);
-    line = (u8)D_00164B2C;
+    line = (u8)btlDebugCursor;
     if (line < 2) {
         func_0010E350(1, line + 9);
     } else {
         func_0010E350(1, line + 0xE);
     }
-    if (D_00164B2C == 0x100) {
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(((0x10 - D_00164B38.digit) << 16) | 0xA, D_00166550);
-    } else if (D_00164B2C == 0x102) {
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(((0x10 - D_00164B38.digit) << 16) | 0x11, D_00166550);
+    if (btlDebugCursor == 0x100) {
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(((0x10 - btlDebugColumn.digit) << 16) | 0xA, D_00166550);
+    } else if (btlDebugCursor == 0x102) {
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(((0x10 - btlDebugColumn.digit) << 16) | 0x11, D_00166550);
     }
-    PRINT(0x30009, D_00166558, D_00164B38.sound);
+    PRINT(0x30009, D_00166558, btlDebugColumn.sound);
     PRINT(0x3000A, D_00166568);
-    PRINT(0x30010, D_00166578, D_00164B38.stream);
+    PRINT(0x30010, D_00166578, btlDebugColumn.stream);
     PRINT(0x30011, D_00166568);
     mSdGetStatus(0x7F, &status);
     PRINT(0x180009, D_00166588, status.sound);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x18000A, D_00166598, status.unk8);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x18000A, D_00166598, status.unk8);
     PRINT(0x18000B, D_001665A8, status.a);
     PRINT(0x18000C, D_001665B8, status.b);
     PRINT(0x18000D, D_001665C8, status.c);
     PRINT(0x18000E, D_001665D8, status.d);
     mSdGetStatus(0x7E, &status);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x180010, D_00166588, status.sound);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x180010, D_00166588, status.sound);
     PRINT(0x180011, D_00166598, status.unk8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x180012, D_001665A8, status.a);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x180012, D_001665A8, status.a);
     PRINT(0x180013, D_001665B8, status.b);
     PRINT(0x180014, D_001665C8, status.c);
     PRINT(0x180015, D_001665D8, status.d);

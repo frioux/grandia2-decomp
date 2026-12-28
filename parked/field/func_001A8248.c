@@ -140,7 +140,7 @@ extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
-s32 ScriptFlagTest(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
@@ -171,16 +171,16 @@ typedef struct  {
 typedef struct  {
     Skill skill[6];
 } Set;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_002373A0[];
 extern s32 D_002373E4;
 extern s32 D_0023739C;
-extern u16 D_002397EC;
-extern s32 D_002397E0;
+extern u16 gMenuPage;
+extern s32 gMenuHeadingTexList;
 extern s32 D_002388E4;
-extern FieldPad *D_00239834;
-extern Member *D_0023A360;
-extern Item *D_0023A368;
+extern FieldPad *gFieldPad;
+extern Member *gMembers;
+extern Item *mapModelTable;
 extern Set *D_0023A378;
 extern s32 D_00246908[];
 extern u8 D_00246930[][8][4];
@@ -198,28 +198,28 @@ Member *func_001C9288(Member *member, s16 slot, s16 item, s16 column, s32 mode);
 void MsgPlaySound(s32 sound);
 
 void func_001A8248(void) {
-    s32 who = D_002372C0[0x78 / 4];
-    s32 slot = D_002372C0[0x7C / 4];
-    s32 row = D_002372C0[0x80 / 4];
+    s32 who = gMenuState[0x78 / 4];
+    s32 slot = gMenuState[0x7C / 4];
+    s32 row = gMenuState[0x80 / 4];
     s32 *new_var;
-    s32 column = D_002372C0[0x84 / 4];
-    s32 mode = D_002372C0[0x88 / 4];
+    s32 column = gMenuState[0x84 / 4];
+    s32 mode = gMenuState[0x88 / 4];
     s32 id = D_002373A0[who];
-    Member *member = D_0023A360;
-    Item *items = D_0023A368;
+    Member *member = gMembers;
+    Item *items = mapModelTable;
     Set *sets = D_0023A378;
     member += id;
-    switch (D_002397EC) {
+    switch (gMenuPage) {
         new_var = (s32 *) 0x246A70;
         case 0x5000: {
-            s32 pressed = D_00239834->pressed;
+            s32 pressed = gFieldPad->pressed;
             if (pressed & 4) {
                 if (member->count == 0) {
                     MsgPlaySound(4);
                 } else {
                     MsgPlaySound(2);
                     slot = 0;
-                    D_002397EC += 0x100;
+                    gMenuPage += 0x100;
                     func_001C00E0(0, 3, 2);
                     func_001C0000(1, 2, 1);
                     func_001C0000(2, 3, 1);
@@ -227,7 +227,7 @@ void func_001A8248(void) {
             } else
                 if (pressed & 2) {
                 MsgPlaySound(3);
-                D_002397EC = 0xFFFF;
+                gMenuPage = 0xFFFF;
                 func_001BFDD0();
             } else {
                 if (pressed & 0x80) {
@@ -256,14 +256,14 @@ void func_001A8248(void) {
             break;
         }
         case 0x5100: {
-            s32 pressed = D_00239834->pressed;
+            s32 pressed = gFieldPad->pressed;
             if (pressed & 4) {
                 if (mode == 0) {
                     if ((*((s32 *) 0x246A70)) == 0) {
                         MsgPlaySound(4);
                     } else {
                         MsgPlaySound(2);
-                        D_002397EC += 0x100;
+                        gMenuPage += 0x100;
                         func_001C00E0(1, 4, 2);
                         func_001C00E0(2, 2, 2);
                         func_001C0000(2, 3, 1);
@@ -277,22 +277,22 @@ void func_001A8248(void) {
                     result = func_001C9288(member, slot, 0, 0, 1);
                     func_001A47E8();
                     MenuDrawMemberSets(id, 4, result->count);
-                    TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
+                    TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
                 }
             } else
                 if (pressed & 2) {
                 MsgPlaySound(3);
-                D_002397EC -= 0x100;
+                gMenuPage -= 0x100;
                 func_001C00E0(1, 3, 2);
                 func_001C00E0(2, 2, 2);
                 func_001C0000(0, 2, 1);
             } else
                 if (pressed & 0xC0) {
                 MsgPlaySound(1);
-                if (D_00239834->pressed & 0x40) {
+                if (gFieldPad->pressed & 0x40) {
                     mode = 0;
                 }
-                if (D_00239834->pressed & 0x80) {
+                if (gFieldPad->pressed & 0x80) {
                     mode = 1;
                 }
             } else
@@ -333,7 +333,7 @@ void func_001A8248(void) {
                         func_001C00E0(2, 2, 2);
                         func_001C0000(1, 2, 1);
                         func_001C0000(2, 3, 1);
-                        member = D_0023A360;
+                        member = gMembers;
                         id = D_002373A0[who];
                         do {
                         }
@@ -349,7 +349,7 @@ void func_001A8248(void) {
                         if (member->kind[slot] != 0) {
                             MenuDrawSetSkillName(member->kind[slot], member->value[slot]);
                         } else {
-                            TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
+                            TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
                         }
                     }
                 }
@@ -357,7 +357,7 @@ void func_001A8248(void) {
             break;
         }
         case 0x5200: {
-            s32 pressed = D_00239834->pressed;
+            s32 pressed = gFieldPad->pressed;
             if (pressed & 4) {
                 if (!(D_00246930[row][column][0] != 0xFF)) {
                     s32 item = D_00246908[row];
@@ -367,7 +367,7 @@ void func_001A8248(void) {
                     } else {
                         func_001C9288(member, slot, D_00246908[row], column, 1);
                         func_001A47E8();
-                        D_002397EC = 0x5100;
+                        gMenuPage = 0x5100;
                         MsgPlaySound(2);
                         func_001C00E0(1, 4, 1);
                     }
@@ -377,7 +377,7 @@ void func_001A8248(void) {
             } else
                 if (pressed & 2) {
                 MsgPlaySound(3);
-                D_002397EC -= 0x100;
+                gMenuPage -= 0x100;
                 func_001C00E0(1, 4, 1);
             } else {
                 s32 old;
@@ -397,7 +397,7 @@ void func_001A8248(void) {
                     MsgPlaySound(1);
                     D_002373E4 |= 0x80;
                 }
-                pressed = D_00239834->pressed;
+                pressed = gFieldPad->pressed;
                 old = row;
                 if (pressed & 0x80) {
                     row++;
@@ -427,9 +427,9 @@ void func_001A8248(void) {
             break;
         }
     }
-    D_002372C0[0x88 / 4] = mode;
-    D_002372C0[0x78 / 4] = who;
-    D_002372C0[0x7C / 4] = slot;
-    D_002372C0[0x80 / 4] = row;
-    D_002372C0[0x84 / 4] = column;
+    gMenuState[0x88 / 4] = mode;
+    gMenuState[0x78 / 4] = who;
+    gMenuState[0x7C / 4] = slot;
+    gMenuState[0x80 / 4] = row;
+    gMenuState[0x84 / 4] = column;
 }

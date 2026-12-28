@@ -2,6 +2,8 @@
  * registers of dx/dz and of the two loop counters, and a few orderings,
  * differ. */
 #include "common.h"
+#include "slots.h"
+#include "field_pad.h"
 
 typedef struct {
     f32 x;
@@ -55,8 +57,7 @@ extern void func_001CCE50(Member *m);
 extern void func_001CD188(Member *m);
 extern void func_001CD498(s32 arg0);
 extern s32 func_0020D248(s32 arg0);
-extern u8 D_00239DB8[];
-extern s32 gFieldPad;
+extern u8 camField[];
 extern Party *D_00246D60;
 
 void func_001CC400(Party *arg0) {
@@ -88,7 +89,7 @@ void func_001CC400(Party *arg0) {
             case 0:
             case 3:
             case 4:
-                func_001CD670(gFieldPad, D_00239DB8);
+                func_001CD670(gFieldPad, camField);
                 break;
             case 2:
                 func_001CDE88(m, 0);
@@ -103,7 +104,7 @@ void func_001CC400(Party *arg0) {
         dy = p->y - m->model->pos[1];
         dx = p->x - m->model->pos[0];
         dz = p->z - m->model->pos[2];
-        (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
+        sqrtf((dx * dx) + (dz * dz));
         if ((D_00246D60->flags & 1) || (m->speed >= 0.1f)) {
             func_001CF5F0(D_00246D60->trail, m->model->pos, m->model->floor);
             moving = 1;
@@ -166,7 +167,7 @@ void func_001CC400(Party *arg0) {
                         dx = px - m->model->pos[0];
                         dy = py - m->model->pos[1];
                         dz = pz - m->model->pos[2];
-                        dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
+                        dist = sqrtf((dx * dx) + (dz * dz));
                         if (dist < 0.1f) {
                             if ((--place) == 0) {
                                 goto next;
@@ -178,7 +179,7 @@ void func_001CC400(Party *arg0) {
                             dx = px - m->model->pos[0];
                             dy = py - m->model->pos[1];
                             dz = pz - m->model->pos[2];
-                            dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
+                            dist = sqrtf((dx * dx) + (dz * dz));
                         }
                         if (dist <= move) {
                             move -= dist;
@@ -190,7 +191,7 @@ void func_001CC400(Party *arg0) {
                                     dx = p->x - px;
                                     dz = p->z - pz;
                                     dy = p->y - py;
-                                    dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
+                                    dist = sqrtf((dx * dx) + (dz * dz));
                                     if (move < dist) {
                                         break;
                                     }

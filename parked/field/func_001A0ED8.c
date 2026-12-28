@@ -3,9 +3,9 @@
  * glyph address is added up in another order. */
 #include "common.h"
 
-extern u8 D_00236DF9;
+extern u8 gMsgTextColor;
 extern u8 *D_00236E6C;
-extern u16 *D_00236E78;
+extern u16 *gTextWork;
 extern u16 *D_00236E7C;
 extern u16 *D_00236E80;
 extern u16 D_0023728C;
@@ -46,7 +46,7 @@ void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
         total = 0x240;
     }
     D_0023728C = 0;
-    switch (D_00236DF9 & 0xF) {
+    switch (gMsgTextColor & 0xF) {
         case 0:
             D_0023728C = 6;
             break;
@@ -85,7 +85,7 @@ void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
             break;
     }
     D_0023728E = 0;
-    switch (D_00236DF9 & 0xF0) {
+    switch (gMsgTextColor & 0xF0) {
         case 0x00:
             D_0023728E = 6;
             break;
@@ -145,7 +145,7 @@ void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
         end = D_00236E80;
         p = (base + y) + x;
     } else {
-        base = D_00236E78;
+        base = gTextWork;
         end = D_00236E7C;
         p = (base + y) + x;
     }
@@ -174,7 +174,7 @@ void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
                 }
                 switch (D_00237290) {
                     case 1:
-                        if ((under >= D_00236E78) && (under < D_002467F0)) {
+                        if ((under >= gTextWork) && (under < D_002467F0)) {
                         *under = 0xF000;
                         if ((*(p - 1)) != D_0023728C) {
                             *(p - 1) = 0xF000;
@@ -190,7 +190,7 @@ void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
                         }
                     }
                     case 0:
-                        if ((drop >= D_00236E78) && (drop < D_002467F0)) {
+                        if ((drop >= gTextWork) && (drop < D_002467F0)) {
                         *drop = 0xF000;
                     }
                         break;

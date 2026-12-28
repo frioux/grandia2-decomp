@@ -39,7 +39,7 @@ typedef struct {
 extern StreamSlot D_401B20[];
 extern FileRecord D_401E38[];
 extern void strcpy(char *, const char *);
-extern FileEntry *func_00255330(char *, s32);
+extern FileEntry *gdFsOpen(char *, s32);
 
 StreamSlot *func_002522D8(const char *name) {
     StreamSlot *slot = D_401B20;
@@ -61,7 +61,7 @@ StreamSlot *func_002522D8(const char *name) {
         FileEntry **e = &D_401E38[id].entry;
         FileInfo *info;
 
-        *e = func_00255330(D_401E38[id].name, 0);
+        *e = gdFsOpen(D_401E38[id].name, 0);
         if (*e == 0) {
             return 0;
         }

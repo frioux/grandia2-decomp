@@ -1,0 +1,1085 @@
+all func_00253380 OccLoad paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00266490 _cleanup paired with the donor tree's function of this name (same code, 6 pairings)
+all func_00268560 _exit paired with the donor tree's function of this name (same code, 3 pairings)
+all func_002729F8 MapModelAttachEffects paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002730A8 BtlChrTexRemap paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00276A88 MovGsSpriteFlat paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00278390 videoDecSetStream paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00278470 videoDecInputCount paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00278490 videoDecInputSpaceCount paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002784C8 videoDecFlush paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00278598 videoDecIsFlushed paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00278760 mpegNodata paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00278798 mpegStopDMA paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002787C0 mpegRestartDMA paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002787E8 mpegBackground paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00278830 mpegTS paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00278878 videoDecCopy2area paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002789B0 videoDecProceedAudio paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00279E30 SndDriverInit paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027B9F0 SndPcmMonitorOff paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027BA50 SndPcmMonitorOn paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027C020 SndIniReadLine paired with the donor tree's function of this name (same code, 2 pairings)
+all func_0027C130 audioDecCreate paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027C218 _sceDmaBzero paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027C278 sceDmaReset paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027D9B0 scePadSetMainMode paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027EF60 acosf paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00288330 sceMpegGetDecodeMode paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00288360 sceMpegIsRefBuffEmpty paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00288AD0 _sceMpegResetMpeg2Flag paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00288AE0 _outputLastFrameOfSequence paired with the donor tree's function of this name (same code, 2 pairings)
+all func_0028CE08 _sliceHeader paired with the donor tree's function of this name (same code, 2 pairings)
+all func_0028D600 _pictureDisplayExtension paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00294A48 _sceCdSemaExit paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00294BD8 _sceCdPOffInit paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00295010 _sceCdCheckNCmd paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00295DA8 sceCdSync paired with the donor tree's function of this name (same code, 3 pairings)
+all func_00295E48 sceCdSyncS paired with the donor tree's function of this name (same code, 4 pairings)
+all func_00295EB8 _sceCdCheckSCmd paired with the donor tree's function of this name (same code, 5 pairings)
+all func_00296508 sceCdGetReadPos paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00297BF0 _sceMcGetInfoApdx paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00297E68 _sceMcChdirApdx paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002985C8 __do_global_ctors paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00298678 __main paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0029DCE8 strtof paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A2838 setlocale paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A3E00 __sread paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A3F50 __sclose paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A44A0 _close_r paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A45B8 _read_r paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A4770 AddDmacHandler paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A4D30 sceSifStopDma paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A5190 kill paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A5DC0 sceTtyWrite paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A60A0 _sceSioPutRawChar paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A6188 _sceSioPutChar paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A6B10 sceSifGetSreg paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A6B58 sceSifInitCmd paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A6DF8 sceSifExitCmd paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A7400 sceSifExitRpc paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A7F48 sceSifExecRequest paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A8128 sceSifRpcLoop paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A8228 sceFsInit paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A83D8 sceFsReset paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A9248 sceSifLoadFileReset paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A9798 sceSifLoadElfPart paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A99B0 sceSifResetIop paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A9AE0 sceSifIsAliveIop paired with the donor tree's function of this name (same code, 1 pairing)
+all D_002E6D18 gphLightList what the donor tree's code calls it at the same places of 2 paired functions
+all D_002E8484 mapModelCount what the donor tree's code calls it at the same places of 2 paired functions
+all D_003EAB00 sndPcmBuf what the donor tree's code calls it at the same places of 3 paired functions
+all D_003F2B80 sndIopRecvData what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F2BA0 sndStrmUploadDmaDesc what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F2BB0 sndFsDirStack what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F2BD0 sndStrmSlots what the donor tree's code calls it at the same places of 9 paired functions
+all D_003F2C40 sndStrmLastName what the donor tree's code calls it at the same places of 1 paired function
+all D_003F2C80 sndFsSectorBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_003F3680 movVoBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_003F3698 movVideoDec what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F36E0 movVideoDecViBuf what the donor tree's code calls it at the same places of 3 paired functions
+all D_003F3800 sndPanTable what the donor tree's code calls it at the same places of 1 paired function
+all D_003F4000 sndVolumeCurve what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F4C00 sndListenerPos what the donor tree's code calls it at the same places of 3 paired functions
+all D_003F4C10 sndListenerDir what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F4D00 sndSeVoiceVol what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F4D60 sndSeVoiceTimer what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F4DC0 sndSeVoiceState what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8980 _sceDmaChanTable what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F89A8 _sceDmaDebugMode what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8AC0 _sceGsMskPath3Clear what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D58 f_code what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F8D68 intra_dc_precision what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D78 concealment_motion_vectors what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F8D7C intra_vlc_format what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D84 chroma_420_type what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D8C composite_display_flag what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D90 v_axis what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D94 field_sequence what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D9C burst_amplitude what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8DF8 True_Framenum what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8E00 quantizer_scale_code what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F9474 q_scale_type what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9478 alternate_scan what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9480 intra_slice what the donor tree's code calls it at the same places of 1 paired function
+all D_003F952C temporal_reference_wrap what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9530 temporal_reference_old what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F40 _sceCdDebug what the donor tree's code calls it at the same places of 9 paired functions
+all D_003F9F44 _sceCdSCmdNum what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F48 _sceCdNCmdNum what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F9F4C _sceCdCbThreadId what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F9F50 _sceCdNCmdSema what the donor tree's code calls it at the same places of 5 paired functions
+all D_003F9F54 _sceCdSCmdSema what the donor tree's code calls it at the same places of 8 paired functions
+all D_003F9F58 _sceCdCbSema what the donor tree's code calls it at the same places of 4 paired functions
+all D_003F9F5C _sceCdNCmdBusy what the donor tree's code calls it at the same places of 4 paired functions
+all D_003F9F64 _sceCdInitBusy what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F6C _sceCdNCmdBind what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F74 _sceCdSCmdBind what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F80 _sceCdInitBind what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F84 _sceCdInitCount what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F8C sceCdCbfunc what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F9F94 sceCdCbfunc_num what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9FB4 __do_global_dtors_p what the donor tree's code calls it at the same places of 1 paired function
+all D_003FA724 _sceLibkernelVersionNo what the donor tree's code calls it at the same places of 2 paired functions
+all D_003FA728 _sceTtyInitDone what the donor tree's code calls it at the same places of 2 paired functions
+all D_003FA740 _sceSifRpcInitDone what the donor tree's code calls it at the same places of 1 paired function
+all D_003FA744 _sceFsInitDone what the donor tree's code calls it at the same places of 1 paired function
+all D_003FEC10 atanhi what the donor tree's code calls it at the same places of 1 paired function
+all D_003FEC20 atanlo what the donor tree's code calls it at the same places of 1 paired function
+all D_003FEC30 aT what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF108 __powf_bp what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF110 __powf_dp_h what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF118 __powf_dp_l what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF18C __powf_inf what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF6C8 init_jkf what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF6D8 PIo2f what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF7C8 __scalbn_tiny what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF7D0 __scalbn_huge what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFB00 _sceGsStoreImageDmaTimeoutStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFB38 _sceGsStoreImageGsTimeoutStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFB68 _sceGsStoreImageRecvTimeoutStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFBA8 _sceGsStoreImageVif1TimeoutStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFE18 _sceMpegSecondFieldMissingStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFE38 _sceMpegErrorFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_00400188 _sceMpegOddFieldPicturesStr what the donor tree's code calls it at the same places of 1 paired function
+all D_004001A8 _sceMpegPicStructureStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400258 _sceCdSearchFileBindErrStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400278 _sceCdSearchCallFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_00400290 _sceCdSearchNameFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004002A0 _sceCdSearchSizeFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004002B0 _sceCdSearchLbnFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004002C8 _sceCdNCmdSemaFailFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004002F0 _sceCdNCmdBindErrStr what the donor tree's code calls it at the same places of 1 paired function
+all D_004003A8 _sceCdNCmdWaitStr what the donor tree's code calls it at the same places of 1 paired function
+all D_004003B8 _sceCdSCmdWaitStr what the donor tree's code calls it at the same places of 1 paired function
+all D_004003C8 _sceCdSCmdSemaFailFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004003F0 _sceCdSCmdBindErrStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400408 _sceCdInitBindErrFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_00400428 _sceCdExitStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400438 _sceCdDiskReadyStartStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400448 _sceCdDiskReadyBindErrStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400468 _sceCdDiskReadyEndStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00401078 __mprec_bigtens what the donor tree's code calls it at the same places of 2 paired functions
+all D_004010A0 __mprec_tinytens what the donor tree's code calls it at the same places of 1 paired function
+all D_00401780 sndIopStatusRecvBusy what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401781 sndMovieStreaming what the donor tree's code calls it at the same places of 1 paired function
+all D_00401782 sndIopCmdDmaBusy what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401783 sndIopStringCmdPending what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401784 sndIopCmdSeq what the donor tree's code calls it at the same places of 3 paired functions
+all D_00401786 sndIopCmdDmaId what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401788 sndIopCmdCount what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401798 sndIopCmdLock what the donor tree's code calls it at the same places of 1 paired function
+all D_0040179C sndIopHeader what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017A0 sndIopStatus what the donor tree's code calls it at the same places of 15 paired functions
+all D_004017A4 sndIopStatusAddr what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017A8 sndIopCmdAddr what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017AC sndIopHeaderWord14 what the donor tree's code calls it at the same places of 1 paired function
+all D_004017B0 sndIopCmdBatchSeq what the donor tree's code calls it at the same places of 1 paired function
+all D_004017B4 sndIopCmdBufPtr what the donor tree's code calls it at the same places of 4 paired functions
+all D_004017B8 sndIopRecvBusy what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017B9 sndStrmFetchWrapped what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017BC sndStrmFetchSlot what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017C0 sndIopWaitSeq what the donor tree's code calls it at the same places of 4 paired functions
+all D_004017C2 sndStrmUploadSeq what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017C4 sndStrmUploadDmaId what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017C8 sndStrmUploadSlot what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017CC sndStrmUploadCount what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017D0 sndStrmUploadRemain what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017D4 sndStrmUploadLastOfs what the donor tree's code calls it at the same places of 1 paired function
+all D_004017DC sndStrmFetchDst2 what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017E0 sndStrmUploadSrc2 what the donor tree's code calls it at the same places of 1 paired function
+all D_004017E4 sndStrmFetchCount what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017E8 sndStrmFetchRemain what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017EC sndFsRootDirLsn what the donor tree's code calls it at the same places of 1 paired function
+all D_004017F0 sndFsRootDirSize what the donor tree's code calls it at the same places of 1 paired function
+all D_004017F4 sndFsDirStackDepth what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017FC sndFsRootDir what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401800 sndFsCurDir what the donor tree's code calls it at the same places of 3 paired functions
+all D_004018A0 movSeqEndCode what the donor tree's code calls it at the same places of 1 paired function
+all D_004018A8 sndPcmMonitorOff what the donor tree's code calls it at the same places of 2 paired functions
+all D_004018A9 sndPaused what the donor tree's code calls it at the same places of 2 paired functions
+all D_004018B0 sndListenerAngle what the donor tree's code calls it at the same places of 2 paired functions
+all D_004018E4 sndFindHandleLock what the donor tree's code calls it at the same places of 1 paired function
+all D_004018E5 sndHandleStopLock what the donor tree's code calls it at the same places of 1 paired function
+all D_00401A00 sndFsDirBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_00401AC8 __CTOR_LIST__ what the donor tree's code calls it at the same places of 1 paired function
+all D_00401AD8 errno what the donor tree's code calls it at the same places of 5 paired functions
+all D_00401E20 sndBgmChannels what the donor tree's code calls it at the same places of 2 paired functions
+all D_004096F0 threadGp what the donor tree's code calls it at the same places of 2 paired functions
+all D_00DBD000 sysIopRpcSendData what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD080 sndIopStatusRecvData what the donor tree's code calls it at the same places of 2 paired functions
+all D_00DBD0C0 sndIopCmdDmaDesc what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD100 sysIopRpcRecvBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD180 sndIopCmdBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD580 sysIopRpcClient what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD5A8 sndFsNameBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_011464C0 _sceCdThreadId what the donor tree's code calls it at the same places of 5 paired functions
+all D_011464C8 _sceCdThreadStatus what the donor tree's code calls it at the same places of 4 paired functions
+all D_011464F8 _sceCdCbThreadParam what the donor tree's code calls it at the same places of 1 paired function
+all D_01146540 _sceCdNCmdRecvBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01146640 _sceCdSearchFileBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01146780 _sceCdSearchFileRecvBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_011467C0 _sceCdNCmdClient what the donor tree's code calls it at the same places of 3 paired functions
+all D_011467E8 _sceCdSearchFileClient what the donor tree's code calls it at the same places of 1 paired function
+all D_01147920 _sceCdSCmdClient what the donor tree's code calls it at the same places of 5 paired functions
+all D_01147970 _sceCdDiskReadyClient what the donor tree's code calls it at the same places of 1 paired function
+all D_01147A10 _sceCdInitSendBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01147A20 _sceCdDiskReadySendBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01147B40 _sceMcClient what the donor tree's code calls it at the same places of 7 paired functions
+all D_01147B68 _sceMcGetInfoType what the donor tree's code calls it at the same places of 1 paired function
+all D_01147B6C _sceMcGetInfoFree what the donor tree's code calls it at the same places of 1 paired function
+all D_01147B70 _sceMcGetInfoFormat what the donor tree's code calls it at the same places of 1 paired function
+all D_01147BC0 _sceMcCmdArg what the donor tree's code calls it at the same places of 6 paired functions
+all D_01148040 _sceMcRecvInfoBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01148100 _sceMcCurDirBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01149100 _sceMcRecvBuf what the donor tree's code calls it at the same places of 13 paired functions
+all D_01149140 __main_initialized what the donor tree's code calls it at the same places of 1 paired function
+all D_01149EA0 _sceSifCmdDataIopBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_0114C6B8 _sceFsIopVersion what the donor tree's code calls it at the same places of 1 paired function
+battle func_00109890 UtilReadInt paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00109988 UtilReadWord paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0010B188 UtilHsvToRgb paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0010B528 BtlSegIntersect paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0010B770 BtlCircleSegIntersect paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0010E080 UtilWorldToScreen paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00124B28 EnvFlareDrawSprite paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00124C80 EnvFlareDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00126680 BtlCamBlend paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00126F88 BtlCamCalcUnitsCentre paired with the donor tree's function of this name (same code, 3 pairings)
+battle func_001271C0 BtlCamFarthestUnitDist paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_00127298 BtlCamProcOverview paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00127610 BtlCamProcOverviewInit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00127B48 BtlCamProcTargets paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00127DF8 BtlCamProcBehindUnit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00127EF8 BtlCamProcChaseUnit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00129058 BtlUnitMoveClamped paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00129A08 BtlPathAvoidHeading paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0012A0C8 BtlUnitMoveToward paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C1D8 PtclBtlDustInit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C240 PtclBtlDustAlloc paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C2D8 PtclBtlDustSpawn paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C918 PtclBtlDustUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012CCA0 PtclBtlDustCloudUpdate paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0012CD08 PtclBtlDustRingUpdate paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0012CE48 PtclBtlDustSprayUpdate paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0012F618 FxTraceUnitUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00130550 FxTraceSparkUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00130DC8 FxTraceUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00132630 BtlDropCoinsUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00133200 IpPanelDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_001333A0 IpGaugeUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00134C80 IpGaugeDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00136210 BtlHudDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00136438 BtlHudDmgInit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00136E70 BtlHudGaugeUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00138060 BtlHudDamageNumSpawn paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00138FF8 BtlHudDmgUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00139080 BtlHudDmgDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0013D708 BtlCmdMenuPointCamCb paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_001474A0 BtlStartCamDefault paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00147500 BtlStartCamDefaultZoom paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_001475B0 BtlStartCamSurprised paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00147790 BtlStartCamForestall paired with the donor tree's function of this name (same code, 1 pairing)
+battle D_0016D760 envShadowLightBlend what the donor tree's code calls it at the same places of 1 paired function
+battle D_0016D958 ptclBtlDustPool what the donor tree's code calls it at the same places of 3 paired functions
+battle D_0016E958 ptclBtlDustGroups what the donor tree's code calls it at the same places of 5 paired functions
+battle D_0016F668 btlHudHideFlags what the donor tree's code calls it at the same places of 1 paired function
+battle D_0016F950 btlHudDamageNums what the donor tree's code calls it at the same places of 2 paired functions
+battle D_0016FF50 btlHudUnitGauges what the donor tree's code calls it at the same places of 2 paired functions
+battle D_001700A0 btlHudEnemyComboPopups what the donor tree's code calls it at the same places of 1 paired function
+battle D_001701C0 btlHudPartyComboPopups what the donor tree's code calls it at the same places of 1 paired function
+battle D_001702E0 btlHudStatusIcons what the donor tree's code calls it at the same places of 1 paired function
+battle D_00170310 btlHudStatChanges what the donor tree's code calls it at the same places of 1 paired function
+ending func_0017D760 EvtScnrFind paired with the donor tree's function of this name (same code, 2 pairings)
+ending func_0017D7C0 EvtMsgGetLine paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00192308 EvtScnrFlagSet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_00192360 EvtScnrFlagGet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001B6FB0 FldUIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B7058 FldIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B7110 FldIntToDigitsN paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B7F98 EvtMsgTileFramePlain paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B8098 EvtMsgTileRectClear paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B8100 EvtMsgTileFrame paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B8228 EvtMsgTileLine paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B82E8 EvtMsgTilePut paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001CDAE8 ChrLadderStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001CE748 FldObjMoveCmdUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001CEC80 FldDirXZToAngle paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D5068 ChrTenantAreaGetPoint paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001D5100 ChrTenantSetArea paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D5168 ChrTenantAiRestart paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001D51C8 ChrTenantGet paired with the donor tree's function of this name (same code, 7 pairings)
+field func_001D57C8 ChrTenantTrackSetCount paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001D6FD0 ChrTenantCheckLeaveArea paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001D71E0 ChrTenantAiSetMode paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001D72C8 ChrTenantAiUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D7870 ChrTenantOpWalkToPoint paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D9AA8 ChrTenantMoveToward paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001D9F08 ChrTenantFindAreaPoint paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001DB398 ChrTenantCanSeeLeader paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DB768 ChrTenantAreaContains paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DB8D8 MapWallAllocCylinder paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001DDDC8 MapBorderSlide paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DDF58 MapPolyResolve paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DE7B8 MapPolyHitTest paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DEC60 MapPolyWallSlide paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DEEE0 MapPolyHeightAt paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001DF030 MapPolyNearestVertexHeight paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001DF380 MapBorderSlideWall paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E0B50 EvtAreaSetCount paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E20D0 EvtAreaGetResult paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001E3970 EvtAreaClearMove paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3A98 OccSetCount paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3AC8 OccFindById paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3B18 OccUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E3ED8 OccCallBegin paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3F18 OccEnd paired with the donor tree's function of this name (same code, 12 pairings)
+field func_001E3F70 OccCallForwardStart paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3FB0 OccCallForward paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3FF0 OccCallBackwardStart paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4030 OccCallBackward paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4080 OccWake paired with the donor tree's function of this name (same code, 4 pairings)
+field func_001E42A8 OccMapJumpRequest paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E4440 OccMoveEnd paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E46D0 OccPathEnd paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E4710 OccPartPairBegin paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E4838 OccShakeBegin paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E4898 MapPathBuild paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001E49E8 MapPathStoreSmall paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4AE0 MapPathStoreBig paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4BD8 MapPathTessellate paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4E80 MapPathSplineResample paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E5448 MapSplineEval paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E58C0 MapSplineStepLengths paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E5AB0 MapSplineSolve paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E5D88 MapPathLinearResample paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E7798 ChrMotGetLastFrame paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EA350 OccScaleForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EA8F8 OccScaleBackwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EAD08 OccSwitchForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ECDD8 OccPartFlipStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ECF08 OccPartFlipUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED008 OccPathForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED0D8 OccPathForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED450 OccPartPairForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED508 OccPartPairForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED860 OccPartPairBackward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EE2B8 OccShakeForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EE7C0 OccObjParamForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EE890 OccObjParamForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EEB30 OccChrFlagForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EFDE8 OccLightForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F00A0 OccLightUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F0B78 OccAlphaPulseForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F0CE8 OccAlphaPulseForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F0FC8 OccPartCollapseForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F10E8 OccPartCollapseForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F1340 OccPartCollapseBackward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F1600 OccMotionTimedForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F1AD0 OccChrFlagsForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F1F00 OccInterpVec paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F2040 OccEase paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001F2160 OccWrapDegrees3 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F22D8 OccPartTreeSetFlags paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F23B0 OccRandSpread paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F2B10 OccsAlloc paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F2B68 OccsGet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F2B88 OccsFindById paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F2BC8 OccsSetCount paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F2BE8 OccsUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F3008 OccsWake paired with the donor tree's function of this name (same code, 4 pairings)
+field func_001F30C0 OccsSleep paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F3110 OccsWakeById paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F3170 OccCondCheck paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001F36E0 OccRotToVecStub paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F3990 OccVecToRotStub paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F5A88 FldMoveCmdPoolClear paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F69B8 FldMoveCmdGlobalCancel paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F6A60 FldObjMoveCmdRemoveById paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7658 FldMoveCmdGlobalFreeAll paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7758 FldObjMoveTo paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F7A48 FldMoveCmdGlobalAdd11 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7AB0 FldMoveCmdGlobalAdd12 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7B78 FldMoveCmdGlobalAdd22 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7BE0 FldMoveCmdGlobalAdd23 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7C30 FldMoveCmdGlobalAdd31 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7ED8 FldMoveCmdGlobalAdd24 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00201170 OccConvertRecords paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00201FE8 OccsLoad paired with the donor tree's function of this name (same code, 1 pairing)
+field func_002020F8 EvtAreaLoad paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00202808 ChrTenantTrackLoad paired with the donor tree's function of this name (same code, 1 pairing)
+field func_002028F0 ChrTenantSetFlagsFromDef paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00203378 MapWallBuildCylinders paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00203778 FldSndEmitterLoad paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00204280 MapEntranceFindById paired with the donor tree's function of this name (same code, 2 pairings)
+field func_00204550 EvtScnrInputUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00207490 FldMemAlloc paired with the donor tree's function of this name (same code, 10 pairings)
+field func_00207578 EvtSystemFlagSet paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00207688 FldInputLockSet paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00209EE0 VuMtxMul paired with the donor tree's function of this name (same code, 2 pairings)
+field func_0020DEB8 EvtAreaClearAllMoves paired with the donor tree's function of this name (same code, 1 pairing)
+field func_0020DF10 EvtAreaDebugDrawAll paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00210500 CamScrExec paired with the donor tree's function of this name (same code, 1 pairing)
+field func_002113C0 CamScrSetPos paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00211658 CamScrSetClip paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00212000 CamScrPersInterpStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_002124A8 CamScrPathStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00212650 CamAngleWrap180 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00213D18 CamScrGet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_00213D58 CamScrUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00214760 VuVecDot paired with the donor tree's function of this name (same code, 2 pairings)
+field func_0021A488 FldPointLightGet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_00233048 FileChunkParse paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00233160 FileChunk8Relocate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00233210 FileChunk8List paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00233288 FilePof0Apply paired with the donor tree's function of this name (same code, 3 pairings)
+field D_00237430 evtMsgTilePieceTable what the donor tree's code calls it at the same places of 1 paired function
+field D_00237458 evtMsgTileMergeTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002378A0 evtMsgTileJunctionTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002378B4 evtMsgTileGrid what the donor tree's code calls it at the same places of 4 paired functions
+field D_00238C90 vuMtxPool what the donor tree's code calls it at the same places of 1 paired function
+field D_00238DEC mapWallList what the donor tree's code calls it at the same places of 2 paired functions
+field D_00238EEC mapBorderHitList what the donor tree's code calls it at the same places of 1 paired function
+field D_00238FC0 occBeginTable what the donor tree's code calls it at the same places of 1 paired function
+field D_00239058 occEndTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002390EC mapPathWork what the donor tree's code calls it at the same places of 8 paired functions
+field D_002390F0 occForwardStartTable what the donor tree's code calls it at the same places of 1 paired function
+field D_00239188 occForwardTable what the donor tree's code calls it at the same places of 1 paired function
+field D_00239220 occBackwardStartTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002392B8 occBackwardTable what the donor tree's code calls it at the same places of 1 paired function
+field D_0023934C occsTable what the donor tree's code calls it at the same places of 10 paired functions
+field D_0023935C fldMoveCmdNextId what the donor tree's code calls it at the same places of 1 paired function
+field D_0023953C fldPathTable what the donor tree's code calls it at the same places of 3 paired functions
+field D_00239540 fldPathNodeData what the donor tree's code calls it at the same places of 1 paired function
+field D_002395AC fldPathCount what the donor tree's code calls it at the same places of 1 paired function
+field D_00239DB8 camField what the donor tree's code calls it at the same places of 1 paired function
+field D_00239E88 mapPolyHitFlags what the donor tree's code calls it at the same places of 1 paired function
+field D_00239ED4 evtAreaTable what the donor tree's code calls it at the same places of 3 paired functions
+field D_0023A368 mapModelTable what the donor tree's code calls it at the same places of 1 paired function
+field D_0023BAD0 mcReqQueue what the donor tree's code calls it at the same places of 1 paired function
+field D_00246828 fldUIntDigitCount what the donor tree's code calls it at the same places of 1 paired function
+field D_0024682C fldIntDigitCount what the donor tree's code calls it at the same places of 1 paired function
+field D_00246830 fldIntDigitCountN what the donor tree's code calls it at the same places of 1 paired function
+field D_00246CC8 fldMoveJumpVelX what the donor tree's code calls it at the same places of 1 paired function
+field D_00246CCC fldMoveJumpVelY what the donor tree's code calls it at the same places of 1 paired function
+field D_00246CD0 fldMoveJumpVelZ what the donor tree's code calls it at the same places of 1 paired function
+field D_00246CD8 chrLadderWork what the donor tree's code calls it at the same places of 1 paired function
+field D_00246F10 mapPathCtrlCount what the donor tree's code calls it at the same places of 2 paired functions
+field D_00246F14 mapPathPointCount what the donor tree's code calls it at the same places of 4 paired functions
+field D_00246F18 mapSplineSecondDeriv what the donor tree's code calls it at the same places of 1 paired function
+field D_00246F2C mapSplineStepLengths what the donor tree's code calls it at the same places of 1 paired function
+field D_00246F30 occObjParamSlots what the donor tree's code calls it at the same places of 1 paired function
+field D_00246F50 occLightSaveSlots what the donor tree's code calls it at the same places of 1 paired function
+field D_002471C0 fldMoveCmdPool what the donor tree's code calls it at the same places of 2 paired functions
+field D_002471C8 fldMoveCmdGlobalList what the donor tree's code calls it at the same places of 5 paired functions
+field D_00249314 camScrTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002497D8 gphWipe what the donor tree's code calls it at the same places of 2 paired functions
+title func_0017A198 EvtScnrInputUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+title func_0017DCF0 FldIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00256C00 njAddVector Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00256C70 njCalcPoint Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00256D60 njCalcVector Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257140 njCnkEasyDrawModel Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257170 njCnkEasyDrawMotion Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002571B8 njCnkEasyDrawObject Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002571F8 njCnkEasyDrawShapeMotion Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257270 njCnkEasyMultiDrawModel Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002572A0 njCnkEasyMultiDrawMotion Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002572E8 njCnkEasyMultiDrawObject Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257320 njCnkEasyMultiDrawShapeMotion Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002573C0 njCnkModDrawObject Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257548 njCnkSetEasyLightIntensity Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257560 njCnkSetEasyMultiAmbient Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257590 njCnkSetEasyMultiLightColor Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002575F8 njCnkSetEasyMultiLightMatrices Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257808 njCnkSetEasyMultiLightSwitch Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257BA0 njCnkSimpleDrawModel Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257BF0 njCnkSimpleDrawObject Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257C50 njCnkSimpleMultiDrawModel Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257CA0 njCnkSimpleMultiDrawObject Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257D58 njColorBlendingMode Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257D98 njControl3D Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00257DD0 njCos Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258030 njDistanceP2L Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258138 njDistanceP2P Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258268 njDrawLine2D Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258280 njDrawLine3D Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002582C0 njDrawPolygon Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002582E0 njDrawPolygon2D Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258338 njDrawPolygon3DExEnd Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258358 njDrawPolygon3DExSetData Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258368 njDrawPolygon3DExStart Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258C10 njDrawSprite3D Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258C70 njDrawTexture Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258CE0 njDrawTexture3D Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258D38 njDrawTexture3DExEnd Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258D58 njDrawTexture3DExSetData Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258DB0 njDrawTexture3DExStart Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258F88 njDrawTriangle2D Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00258FF0 njFadeDisable Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259000 njFadeEnable Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259020 njFogDisable Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259030 njFogEnable Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259050 njFraction Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259270 njGetMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002592E0 njGetPlaneNormal Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259450 njGetTextureNum Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002594E8 njInitCamera Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259550 njInitMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002595B0 njInitSystem Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002595D8 njInitTexture Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259660 njInitTextureBuffer Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259688 njInitVertexBuffer Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_00259690 njInnerProduct Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_002596C0 njInvertMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A028 njLoadTexture Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A2F8 njMalloc Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A318 njMemCopy Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A320 njMemCopy16 Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A328 njMemCopy2 Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A330 njMemCopy32 Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A338 njMemCopy4 Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A340 njMemCopy8 Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A3E0 njMultiMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025A910 njOuterProduct Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025ABF0 njPopMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AC30 njPopMatrixEx Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AD40 njPrint Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025ADA0 njPrintB Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AE08 njPrintC Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AE10 njPrintColor Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AE18 njPrintD Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AE80 njPrintF Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AEE0 njPrintH Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AF58 njPrintSize Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025AF80 njProjectScreen Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B178 njPushMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B268 njPushMatrixEx Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B288 njQuadTextureEnd Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B2A8 njQuadTextureStart Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B2F8 njQuaternion Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B630 njReleaseTexture Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B6A8 njReleaseTextureAll Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B6B0 njReleaseTextureNum Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B718 njReleaseTextureNumG Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025B878 njRotate Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025BCF0 njRotateCameraPositionX Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025BD70 njRotateCameraPositionY Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025BDF8 njRotateEx Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025BEA0 njRotateX Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025BF98 njRotateXYZ Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C228 njRotateY Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C320 njRotateZ Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C428 njRoundOff Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C450 njScale Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C4F8 njScaleV Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C520 njScalor Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C598 njSetAspect Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C5B0 njSetBackColor Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C5D0 njSetBorderColor Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025C5F0 njSetCamera Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025CA48 njSetCameraAngle Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025CA50 njSetCameraDepth Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025CB60 njSetConstantAttr Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025CB78 njSetConstantMaterial Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025CC98 njSetFogColor Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025CF28 njSetMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025CF60 njSetPaletteBankNum Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D010 njSetPaletteMode Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D100 njSetQuadTextureColor Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D128 njSetQuadTextureG Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D168 njSetScreen Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D190 njSetScreenDist Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D238 njSetTexture Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D248 njSetTextureInfo Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D268 njSetTextureName Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D368 njSetTextureNum Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D398 njSetTextureNumG Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D420 njSetVSyncFunction Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D528 njSin Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D588 njSqrt Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D600 njTan Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D650 njTextureClamp Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D660 njTextureFilterMode Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D670 njTextureFlip Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D680 njTextureShadingMode Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D690 njTranslate Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D780 njTranslateV Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D7C8 njTransposeMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D860 njUnitMatrix Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D920 njUnitVector Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025D9B0 njUserClipping Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025DBA0 njWaitVSync Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025DC00 njCnkGaMultiDrawModel Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025DC30 njCnkGaMultiDrawObject Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025DD00 njCnkSetGaMultiAmbient Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
+all func_0025F638 syRand the C library rand() in 15 bits, in the system layer (syMalloc and friends)
+all gphLightList njCurrentTexList what njSetTexture stores and the texture functions read
+all func_0025F000 memFree the overlays call its slot memFree or FREE; frees what func_0025F090 allocates
+all func_0025F090 memAlloc the overlays call its slot memAlloc or mAlloc
+all func_0027B620 sdLoading the battle calls its slot sdLoading, among the sd driver interface
+all func_0027B628 sdFlush the battle calls its slot sdFlush, among the sd driver interface
+all func_0029DF80 toupper newlib toupper, by its code; the overlays call its slot that way
+all func_0029A310 isdigit newlib isdigit, by its code; the overlays call its slot that way
+all func_0029A2E0 isxdigit newlib isxdigit, by its code; the overlays call its slot that way
+all func_0027F060 asinf libm arcsine
+all func_00299FD0 abs integer absolute value
+all func_002583A0 njDrawQuadTexture the overlays call its slot that way; the Ninja quad texture draw
+all D_00100404 njAddVectorSlot the slot of the main executable's tables that calls njAddVector
+all D_00100414 njCalcPointSlot the slot of the main executable's tables that calls njCalcPoint
+all D_00100428 njCalcVectorSlot the slot of the main executable's tables that calls njCalcVector
+all D_00100470 njCnkEasyDrawMotionSlot the slot of the main executable's tables that calls njCnkEasyDrawMotion
+all D_00100478 njCnkEasyDrawObjectSlot the slot of the main executable's tables that calls njCnkEasyDrawObject
+all D_00100488 njCnkEasyMultiDrawMotionSlot the slot of the main executable's tables that calls njCnkEasyMultiDrawMotion
+all D_00100490 njCnkEasyMultiDrawObjectSlot the slot of the main executable's tables that calls njCnkEasyMultiDrawObject
+all D_001004D8 func_00257508Slot the slot of the main executable's tables that calls func_00257508
+all D_001004DC func_00257528Slot the slot of the main executable's tables that calls func_00257528
+all D_001004E0 njCnkSetEasyLightIntensitySlot the slot of the main executable's tables that calls njCnkSetEasyLightIntensity
+all D_001004E4 njCnkSetEasyMultiAmbientSlot the slot of the main executable's tables that calls njCnkSetEasyMultiAmbient
+all D_001004E8 func_00257580Slot the slot of the main executable's tables that calls func_00257580
+all D_001004EC njCnkSetEasyMultiLightColorSlot the slot of the main executable's tables that calls njCnkSetEasyMultiLightColor
+all D_001004F0 njCnkSetEasyMultiLightMatricesSlot the slot of the main executable's tables that calls njCnkSetEasyMultiLightMatrices
+all D_001004F4 func_00257740Slot the slot of the main executable's tables that calls func_00257740
+all D_001004F8 func_002577A8Slot the slot of the main executable's tables that calls func_002577A8
+all D_001004FC njCnkSetEasyMultiLightSwitchSlot the slot of the main executable's tables that calls njCnkSetEasyMultiLightSwitch
+all D_00100500 func_002578B0Slot the slot of the main executable's tables that calls func_002578B0
+all D_00100504 func_002578D0Slot the slot of the main executable's tables that calls func_002578D0
+all D_00100518 func_00257948Slot the slot of the main executable's tables that calls func_00257948
+all D_0010051C func_00257968Slot the slot of the main executable's tables that calls func_00257968
+all D_00100520 func_00257978Slot the slot of the main executable's tables that calls func_00257978
+all D_00100524 func_002579A8Slot the slot of the main executable's tables that calls func_002579A8
+all D_00100530 func_00257B48Slot the slot of the main executable's tables that calls func_00257B48
+all D_00100538 func_00257B88Slot the slot of the main executable's tables that calls func_00257B88
+all D_00100564 njCnkSimpleMultiDrawObjectSlot the slot of the main executable's tables that calls njCnkSimpleMultiDrawObject
+all D_00100588 njColorBlendingModeSlot the slot of the main executable's tables that calls njColorBlendingMode
+all D_00100594 njControl3DSlot the slot of the main executable's tables that calls njControl3D
+all D_00100598 njCosSlot the slot of the main executable's tables that calls njCos
+all D_001005C0 njDistanceP2LSlot the slot of the main executable's tables that calls njDistanceP2L
+all D_001005C4 njDistanceP2PSlot the slot of the main executable's tables that calls njDistanceP2P
+all D_001005F4 njDrawPolygon3DExEndSlot the slot of the main executable's tables that calls njDrawPolygon3DExEnd
+all D_001005F8 njDrawPolygon3DExSetDataSlot the slot of the main executable's tables that calls njDrawPolygon3DExSetData
+all D_001005FC njDrawPolygon3DExStartSlot the slot of the main executable's tables that calls njDrawPolygon3DExStart
+all D_00100618 njDrawSprite3DSlot the slot of the main executable's tables that calls njDrawSprite3D
+all D_0010061C njDrawTextureSlot the slot of the main executable's tables that calls njDrawTexture
+all D_00100620 njDrawTexture3DSlot the slot of the main executable's tables that calls njDrawTexture3D
+all D_00100624 njDrawTexture3DExEndSlot the slot of the main executable's tables that calls njDrawTexture3DExEnd
+all D_00100628 njDrawTexture3DExSetDataSlot the slot of the main executable's tables that calls njDrawTexture3DExSetData
+all D_0010062C njDrawTexture3DExStartSlot the slot of the main executable's tables that calls njDrawTexture3DExStart
+all D_00100630 func_00258DE8Slot the slot of the main executable's tables that calls func_00258DE8
+all D_00100634 func_00258E40Slot the slot of the main executable's tables that calls func_00258E40
+all D_00100638 func_00258E60Slot the slot of the main executable's tables that calls func_00258E60
+all D_0010063C func_00258EB0Slot the slot of the main executable's tables that calls func_00258EB0
+all D_0010064C func_00258FA0Slot the slot of the main executable's tables that calls func_00258FA0
+all D_0010066C njFogDisableSlot the slot of the main executable's tables that calls njFogDisable
+all D_00100670 njFogEnableSlot the slot of the main executable's tables that calls njFogEnable
+all D_001006C0 njGetMatrixSlot the slot of the main executable's tables that calls njGetMatrix
+all D_001006F4 njGetTextureNumSlot the slot of the main executable's tables that calls njGetTextureNum
+all D_00100730 njInnerProductSlot the slot of the main executable's tables that calls njInnerProduct
+all D_0010077C njLoadTextureSlot the slot of the main executable's tables that calls njLoadTexture
+all D_001007B4 njMemCopy32Slot the slot of the main executable's tables that calls njMemCopy32
+all D_001007B8 njMemCopy4Slot the slot of the main executable's tables that calls njMemCopy4
+all D_0010080C njPopMatrixExSlot the slot of the main executable's tables that calls njPopMatrixEx
+all D_0010083C njProjectScreenSlot the slot of the main executable's tables that calls njProjectScreen
+all D_0010087C njPushMatrixExSlot the slot of the main executable's tables that calls njPushMatrixEx
+all D_00100880 njQuadTextureEndSlot the slot of the main executable's tables that calls njQuadTextureEnd
+all D_00100884 njQuadTextureStartSlot the slot of the main executable's tables that calls njQuadTextureStart
+all D_001008AC njReleaseTextureSlot the slot of the main executable's tables that calls njReleaseTexture
+all D_001008C8 func_0025B510Slot the slot of the main executable's tables that calls func_0025B510
+all D_001008F4 njRotateSlot the slot of the main executable's tables that calls njRotate
+all D_0010091C njRotateXSlot the slot of the main executable's tables that calls njRotateX
+all D_00100920 njRotateXYZSlot the slot of the main executable's tables that calls njRotateXYZ
+all D_00100924 njRotateYSlot the slot of the main executable's tables that calls njRotateY
+all D_00100928 njRotateZSlot the slot of the main executable's tables that calls njRotateZ
+all D_00100938 njScaleSlot the slot of the main executable's tables that calls njScale
+all D_00100944 njScalorSlot the slot of the main executable's tables that calls njScalor
+all D_0010096C func_0025CAE8Slot the slot of the main executable's tables that calls func_0025CAE8
+all D_0010097C njSetConstantAttrSlot the slot of the main executable's tables that calls njSetConstantAttr
+all D_00100980 njSetConstantMaterialSlot the slot of the main executable's tables that calls njSetConstantMaterial
+all D_001009D0 njSetMatrixSlot the slot of the main executable's tables that calls njSetMatrix
+all D_001009F4 njSetQuadTextureSlot the slot of the main executable's tables that calls njSetQuadTexture
+all D_00100A14 njSetTextureSlot the slot of the main executable's tables that calls njSetTexture
+all D_00100A18 njSetTextureInfoSlot the slot of the main executable's tables that calls njSetTextureInfo
+all D_00100A20 njSetTextureNameSlot the slot of the main executable's tables that calls njSetTextureName
+all D_00100A24 njSetTextureNumSlot the slot of the main executable's tables that calls njSetTextureNum
+all D_00100A44 njSinSlot the slot of the main executable's tables that calls njSin
+all D_00100A4C njSqrtSlot the slot of the main executable's tables that calls njSqrt
+all D_00100A74 njTranslateSlot the slot of the main executable's tables that calls njTranslate
+all D_00100A98 njUnitMatrixSlot the slot of the main executable's tables that calls njUnitMatrix
+all D_00100AA4 njUnitVectorSlot the slot of the main executable's tables that calls njUnitVector
+all D_00101524 func_00256758Slot the slot of the main executable's tables that calls func_00256758
+all D_001015AC func_00256A78Slot the slot of the main executable's tables that calls func_00256A78
+all D_001015B8 func_00256A90Slot the slot of the main executable's tables that calls func_00256A90
+all D_001015BC func_00256AB8Slot the slot of the main executable's tables that calls func_00256AB8
+all D_001015C0 func_00256AE8Slot the slot of the main executable's tables that calls func_00256AE8
+all D_001015C8 func_00256B00Slot the slot of the main executable's tables that calls func_00256B00
+all D_001015CC func_00256B08Slot the slot of the main executable's tables that calls func_00256B08
+all D_001015D0 func_00256B10Slot the slot of the main executable's tables that calls func_00256B10
+all D_001015E0 func_00256B38Slot the slot of the main executable's tables that calls func_00256B38
+all D_001015F4 func_00256BB0Slot the slot of the main executable's tables that calls func_00256BB0
+all D_00101798 memFreeSlot the slot of the main executable's tables that calls memFree
+all D_001017A8 memAllocSlot the slot of the main executable's tables that calls memAlloc
+all D_00101904 acosfSlot the slot of the main executable's tables that calls acosf
+all D_00101908 asinfSlot the slot of the main executable's tables that calls asinf
+all D_0010190C atan2fSlot the slot of the main executable's tables that calls atan2f
+all D_00101910 atanfSlot the slot of the main executable's tables that calls atanf
+all D_0010193C floorfSlot the slot of the main executable's tables that calls floorf
+all D_0010195C logfSlot the slot of the main executable's tables that calls logf
+all D_00101968 powfSlot the slot of the main executable's tables that calls powf
+all D_00101970 syRandSlot the slot of the main executable's tables that calls syRand
+all D_0010222C sdGetStatusSlot the slot of the main executable's tables that calls sdGetStatus
+all D_00102240 sdStopSlot the slot of the main executable's tables that calls sdStop
+all D_00103304 njCnkGaMultiDrawObjectSlot the slot of the main executable's tables that calls njCnkGaMultiDrawObject
+all D_0010334C njCnkSetGaMultiAmbientSlot the slot of the main executable's tables that calls njCnkSetGaMultiAmbient
+all D_00103350 func_0025DD20Slot the slot of the main executable's tables that calls func_0025DD20
+all D_00103364 func_0025DD90Slot the slot of the main executable's tables that calls func_0025DD90
+all D_00103368 func_0025DDA0Slot the slot of the main executable's tables that calls func_0025DDA0
+all D_0010336C func_0025DDC0Slot the slot of the main executable's tables that calls func_0025DDC0
+all D_00103370 func_0025DE00Slot the slot of the main executable's tables that calls func_0025DE00
+all D_0010337C func_0025DFA0Slot the slot of the main executable's tables that calls func_0025DFA0
+all D_00103380 func_0025DFF8Slot the slot of the main executable's tables that calls func_0025DFF8
+all D_00103390 func_0025E0A0Slot the slot of the main executable's tables that calls func_0025E0A0
+all D_00103394 func_0025E0B8Slot the slot of the main executable's tables that calls func_0025E0B8
+battle D_00108050 func_0011A2C8Slot the slot of the battle table that calls func_0011A2C8 (ExportTableInit)
+battle D_00108054 func_0011A370Slot the slot of the battle table that calls func_0011A370 (ExportTableInit)
+battle D_00108058 func_0011A400Slot the slot of the battle table that calls func_0011A400 (ExportTableInit)
+battle D_0010805C CameraStartSlot the slot of the battle table that calls CameraStart (ExportTableInit)
+battle D_00108060 func_00125CE0Slot the slot of the battle table that calls func_00125CE0 (ExportTableInit)
+battle D_00108064 func_0011CE28Slot the slot of the battle table that calls func_0011CE28 (ExportTableInit)
+battle D_00108068 func_0011E418Slot the slot of the battle table that calls func_0011E418 (ExportTableInit)
+battle D_0010806C func_0011DEB0Slot the slot of the battle table that calls func_0011DEB0 (ExportTableInit)
+battle D_00108070 UnitHitReactionSlot the slot of the battle table that calls UnitHitReaction (ExportTableInit)
+battle D_00108074 func_0011E278Slot the slot of the battle table that calls func_0011E278 (ExportTableInit)
+battle D_00108078 func_0011E0F0Slot the slot of the battle table that calls func_0011E0F0 (ExportTableInit)
+battle D_0010807C func_001206A8Slot the slot of the battle table that calls func_001206A8 (ExportTableInit)
+battle D_00108080 PtclBtlDustSpawnSlot the slot of the battle table that calls PtclBtlDustSpawn (ExportTableInit)
+battle D_00108084 func_0011BA80Slot the slot of the battle table that calls func_0011BA80 (ExportTableInit)
+battle D_00108088 func_0012BD10Slot the slot of the battle table that calls func_0012BD10 (ExportTableInit)
+battle D_0010808C func_0012BD38Slot the slot of the battle table that calls func_0012BD38 (ExportTableInit)
+battle D_00108090 func_00117848Slot the slot of the battle table that calls func_00117848 (ExportTableInit)
+battle D_00108094 func_0012B4D0Slot the slot of the battle table that calls func_0012B4D0 (ExportTableInit)
+battle D_00108098 func_00131F40Slot the slot of the battle table that calls func_00131F40 (ExportTableInit)
+battle D_0010809C func_0012ECA0Slot the slot of the battle table that calls func_0012ECA0 (ExportTableInit)
+battle D_001080A0 func_0012ED98Slot the slot of the battle table that calls func_0012ED98 (ExportTableInit)
+battle D_001080A4 BtlUnitMoveTowardSlot the slot of the battle table that calls BtlUnitMoveToward (ExportTableInit)
+battle D_001080A8 func_0012A5B0Slot the slot of the battle table that calls func_0012A5B0 (ExportTableInit)
+battle D_001080AC func_0012A490Slot the slot of the battle table that calls func_0012A490 (ExportTableInit)
+battle D_001080B0 BtlUnitMoveClampedSlot the slot of the battle table that calls BtlUnitMoveClamped (ExportTableInit)
+battle D_001080B4 func_0011F6F0Slot the slot of the battle table that calls func_0011F6F0 (ExportTableInit)
+battle D_001080B8 PanelSetValueSlot the slot of the battle table that calls PanelSetValue (ExportTableInit)
+battle D_001080BC func_001332E0Slot the slot of the battle table that calls func_001332E0 (ExportTableInit)
+battle D_001080C0 func_001217A0Slot the slot of the battle table that calls func_001217A0 (ExportTableInit)
+battle D_001080C4 func_00121848Slot the slot of the battle table that calls func_00121848 (ExportTableInit)
+battle D_001080C8 func_001218A8Slot the slot of the battle table that calls func_001218A8 (ExportTableInit)
+battle D_001080CC func_00121920Slot the slot of the battle table that calls func_00121920 (ExportTableInit)
+battle D_001080D0 func_00121A38Slot the slot of the battle table that calls func_00121A38 (ExportTableInit)
+battle D_001080D4 func_00121A68Slot the slot of the battle table that calls func_00121A68 (ExportTableInit)
+battle D_001080D8 func_00121AB0Slot the slot of the battle table that calls func_00121AB0 (ExportTableInit)
+battle D_001080DC func_00121B18Slot the slot of the battle table that calls func_00121B18 (ExportTableInit)
+battle D_001080E0 func_00121B68Slot the slot of the battle table that calls func_00121B68 (ExportTableInit)
+battle D_001080E4 func_00122150Slot the slot of the battle table that calls func_00122150 (ExportTableInit)
+battle D_001080E8 DrawViewSetSlot the slot of the battle table that calls DrawViewSet (ExportTableInit)
+battle D_001080EC func_00123488Slot the slot of the battle table that calls func_00123488 (ExportTableInit)
+battle D_001080F0 EffectLoadSlot the slot of the battle table that calls EffectLoad (ExportTableInit)
+battle D_001080F4 func_0015E058Slot the slot of the battle table that calls func_0015E058 (ExportTableInit)
+battle D_001080F8 func_0015E388Slot the slot of the battle table that calls func_0015E388 (ExportTableInit)
+battle D_001080FC func_0010F410Slot the slot of the battle table that calls func_0010F410 (ExportTableInit)
+battle D_00108100 BattleFreeSlot the slot of the battle table that calls BattleFree (ExportTableInit)
+battle D_00108104 func_0010F748Slot the slot of the battle table that calls func_0010F748 (ExportTableInit)
+battle D_00108108 func_0010F878Slot the slot of the battle table that calls func_0010F878 (ExportTableInit)
+battle D_0010810C PackEntrySlot the slot of the battle table that calls PackEntry (ExportTableInit)
+battle D_00108110 PackEntryCopySlot the slot of the battle table that calls PackEntryCopy (ExportTableInit)
+battle D_00108114 UnitPartPositionSlot the slot of the battle table that calls UnitPartPosition (ExportTableInit)
+battle D_00108118 func_00118688Slot the slot of the battle table that calls func_00118688 (ExportTableInit)
+battle D_0010811C func_00118738Slot the slot of the battle table that calls func_00118738 (ExportTableInit)
+battle D_00108120 func_00114D80Slot the slot of the battle table that calls func_00114D80 (ExportTableInit)
+battle D_00108124 func_00114E50Slot the slot of the battle table that calls func_00114E50 (ExportTableInit)
+battle D_00108128 func_00114FF0Slot the slot of the battle table that calls func_00114FF0 (ExportTableInit)
+battle D_0010812C func_0012D148Slot the slot of the battle table that calls func_0012D148 (ExportTableInit)
+battle D_00108138 func_00125098Slot the slot of the battle table that calls func_00125098 (ExportTableInit)
+battle D_0010813C func_001250C8Slot the slot of the battle table that calls func_001250C8 (ExportTableInit)
+battle D_00108140 SePlayHeldSlot the slot of the battle table that calls SePlayHeld (ExportTableInit)
+battle D_00108150 func_001191E8Slot the slot of the battle table that calls func_001191E8 (ExportTableInit)
+battle D_00108158 ActionSetHandlerSlot the slot of the battle table that calls ActionSetHandler (ExportTableInit)
+battle D_0010815C func_00156CA8Slot the slot of the battle table that calls func_00156CA8 (ExportTableInit)
+battle D_00108160 func_00158A78Slot the slot of the battle table that calls func_00158A78 (ExportTableInit)
+battle D_00108164 func_0014E698Slot the slot of the battle table that calls func_0014E698 (ExportTableInit)
+battle D_00108168 func_001564E8Slot the slot of the battle table that calls func_001564E8 (ExportTableInit)
+battle D_00108174 func_0010AFD0Slot the slot of the battle table that calls func_0010AFD0 (ExportTableInit)
+battle D_00108178 func_0010B058Slot the slot of the battle table that calls func_0010B058 (ExportTableInit)
+battle D_00108188 BtlCircleSegIntersectSlot the slot of the battle table that calls BtlCircleSegIntersect (ExportTableInit)
+battle D_0010818C func_0010C048Slot the slot of the battle table that calls func_0010C048 (ExportTableInit)
+battle D_00108190 KeyListFindSlot the slot of the battle table that calls KeyListFind (ExportTableInit)
+battle D_00108194 func_0010C1B0Slot the slot of the battle table that calls func_0010C1B0 (ExportTableInit)
+battle D_00108198 func_0010C748Slot the slot of the battle table that calls func_0010C748 (ExportTableInit)
+battle D_0010819C func_0010C130Slot the slot of the battle table that calls func_0010C130 (ExportTableInit)
+battle D_001081A0 func_0010C908Slot the slot of the battle table that calls func_0010C908 (ExportTableInit)
+battle D_001081A4 func_0010C988Slot the slot of the battle table that calls func_0010C988 (ExportTableInit)
+battle D_001081A8 func_00159610Slot the slot of the battle table that calls func_00159610 (ExportTableInit)
+battle D_001081AC func_0010C460Slot the slot of the battle table that calls func_0010C460 (ExportTableInit)
+battle D_001081B4 func_0010D370Slot the slot of the battle table that calls func_0010D370 (ExportTableInit)
+battle D_001081B8 func_0010D8F0Slot the slot of the battle table that calls func_0010D8F0 (ExportTableInit)
+battle D_001081BC func_0010D5D8Slot the slot of the battle table that calls func_0010D5D8 (ExportTableInit)
+battle D_001081C0 func_0010D790Slot the slot of the battle table that calls func_0010D790 (ExportTableInit)
+battle D_001081C4 ShakeOffsetSlot the slot of the battle table that calls ShakeOffset (ExportTableInit)
+battle D_001081C8 func_0012F400Slot the slot of the battle table that calls func_0012F400 (ExportTableInit)
+battle D_001081CC func_0012F5B8Slot the slot of the battle table that calls func_0012F5B8 (ExportTableInit)
+battle D_001081D4 PointTrailCreateSlot the slot of the battle table that calls PointTrailCreate (ExportTableInit)
+battle D_001081D8 func_001304C8Slot the slot of the battle table that calls func_001304C8 (ExportTableInit)
+battle D_001081DC func_00130518Slot the slot of the battle table that calls func_00130518 (ExportTableInit)
+battle D_001081E0 func_00117BC8Slot the slot of the battle table that calls func_00117BC8 (ExportTableInit)
+battle D_001081E8 func_00117C88Slot the slot of the battle table that calls func_00117C88 (ExportTableInit)
+battle D_001081EC func_00117D18Slot the slot of the battle table that calls func_00117D18 (ExportTableInit)
+battle D_001081F0 func_00117EE8Slot the slot of the battle table that calls func_00117EE8 (ExportTableInit)
+battle D_001081F4 MessageShowSlot the slot of the battle table that calls MessageShow (ExportTableInit)
+battle D_001081FC func_0012E220Slot the slot of the battle table that calls func_0012E220 (ExportTableInit)
+battle D_00108200 func_00138B18Slot the slot of the battle table that calls func_00138B18 (ExportTableInit)
+battle D_00108214 func_00126978Slot the slot of the battle table that calls func_00126978 (ExportTableInit)
+battle D_00108218 func_001269F8Slot the slot of the battle table that calls func_001269F8 (ExportTableInit)
+battle D_0010821C func_00136A68Slot the slot of the battle table that calls func_00136A68 (ExportTableInit)
+battle D_00108220 func_00156718Slot the slot of the battle table that calls func_00156718 (ExportTableInit)
+battle D_00108224 func_00158C98Slot the slot of the battle table that calls func_00158C98 (ExportTableInit)
+battle D_00108228 SoundSetVolumeSlot the slot of the battle table that calls SoundSetVolume (ExportTableInit)
+battle D_0010822C SePlaySlot the slot of the battle table that calls SePlay (ExportTableInit)
+battle D_00108230 BankLoadAsyncSlot the slot of the battle table that calls BankLoadAsync (ExportTableInit)
+battle D_00108234 func_0010DB10Slot the slot of the battle table that calls func_0010DB10 (ExportTableInit)
+battle D_00108238 func_0010DB98Slot the slot of the battle table that calls func_0010DB98 (ExportTableInit)
+battle D_0010823C SePlayExSlot the slot of the battle table that calls SePlayEx (ExportTableInit)
+battle D_00108240 VoicePlayStreamSlot the slot of the battle table that calls VoicePlayStream (ExportTableInit)
+battle D_00108244 VoicePlayStoredSlot the slot of the battle table that calls VoicePlayStored (ExportTableInit)
+battle D_00108248 ArchiveReadAsyncSlot the slot of the battle table that calls ArchiveReadAsync (ExportTableInit)
+battle D_0010824C ArchiveReadSlot the slot of the battle table that calls ArchiveRead (ExportTableInit)
+battle D_001082E4 gItemsPtr the slot of the battle table that holds the address of gItems (ExportTableInit)
+battle D_001082EC gPartyMovesPtr the slot of the battle table that holds the address of gPartyMoves (ExportTableInit)
+battle D_0010836C gSpecialBattlePtr the slot of the battle table that holds the address of gSpecialBattle (ExportTableInit)
+battle D_00161B18 btlUnits the twelve fighters of 0x254 bytes each (BattleUnit), the party first
+battle D_00163708 btlParty the four party records of 0xE0 bytes that BattleLoad passes to the character modules (docs/battle-modules.md)
+battle D_00163A88 btlEnemies the enemy records BattleLoad passes to the enemy modules (docs/battle-modules.md)
+battle D_001656E8 btlCameraShot the camera director, a CameraShot
+battle D_0016D768 btlCamera the camera move in progress, a BattleCamera
+battle D_00164EC8 btlUnitMask bit i is set while unit i is in the fight (likely)
+battle D_00165648 btlActingUnit the index of the unit taking its turn, 12 for none
+battle D_00161874 btlReadBuffer the buffer the last ArchiveReadAsync read into (docs/battle-voice.md)
+battle D_00161B14 btlMoveVoices the table of lines said with a move, by actor and move (docs/battle-voice.md)
+battle D_00161880 btlFrameCount counts up and drives the battle's blinking and waving effects
+battle D_0016187C btlVblankCount the interrupt handler func_001087F0 increments it
+battle D_00164F50 btlOptions option bits the debug menu sets
+battle D_00161898 btlMoviePlayer the player of the battle's movie, stopped with movStop
+battle D_0016564C btlAverageSpeed the mean of the units' speeds, the divisor of their pace
+battle D_00165680 btlReward the experience, gold, coins and bonus won, summed over the beaten enemies
+battle D_00161800 btlStartMode what the battle was entered with
+battle D_001664F8 btlCharacterBanks the bank numbers of the characters' sound banks (docs/battle-voice.md)
+battle D_00170910 btlEffects the effect records, one per running effect module (docs/battle-modules.md)
+battle D_001082DC btlVblankCountPtr the slot of the battle table that holds the address of btlVblankCount (ExportTableInit)
+battle D_001082E0 btlFrameCountPtr the slot of the battle table that holds the address of btlFrameCount (ExportTableInit)
+battle D_001082F0 btlOptionsPtr the slot of the battle table that holds the address of btlOptions (ExportTableInit)
+battle D_001082F8 btlUnitsPtr the slot of the battle table that holds the address of btlUnits (ExportTableInit)
+battle D_00108304 btlPartyPtr the slot of the battle table that holds the address of btlParty (ExportTableInit)
+battle D_00108308 btlEnemiesPtr the slot of the battle table that holds the address of btlEnemies (ExportTableInit)
+battle D_00108314 btlCameraShotPtr the slot of the battle table that holds the address of btlCameraShot (ExportTableInit)
+battle D_00108318 btlMoviePlayerPtr the slot of the battle table that holds the address of btlMoviePlayer (ExportTableInit)
+battle D_00108320 btlAverageSpeedPtr the slot of the battle table that holds the address of btlAverageSpeed (ExportTableInit)
+battle D_00108338 btlUnitMaskPtr the slot of the battle table that holds the address of btlUnitMask (ExportTableInit)
+battle D_0010833C btlActingUnitPtr the slot of the battle table that holds the address of btlActingUnit (ExportTableInit)
+battle D_00108350 btlStartModePtr the slot of the battle table that holds the address of btlStartMode (ExportTableInit)
+battle D_0010835C btlRewardPtr the slot of the battle table that holds the address of btlReward (ExportTableInit)
+battle D_00108384 btlReadBufferPtr the slot of the battle table that holds the address of btlReadBuffer (ExportTableInit)
+battle D_001083A0 btlMoveVoicesPtr the slot of the battle table that holds the address of btlMoveVoices (ExportTableInit)
+all D_00B322A8 sysHeapNodes the 0x578 nodes (HeapNode) of the main memory heap (include/draw_heap.h)
+field D_002397D0 gMenuTexList the texture list the menu and shop sprites are drawn from
+field D_002397D8 gMenuTextTexList the texture list of the text the menu pages render into textures
+field D_002397E0 gMenuHeadingTexList the texture list of the menu's four rendered headings
+field D_00239B70 gMenuTextTexNames the entries of gMenuTextTexList
+field D_00239D80 gMenuHeadingTexNames the entries of gMenuHeadingTexList
+field D_002397EC gMenuPage which menu page is open, the high nibble is the menu
+field D_0023A358 gSaveData the save data, its flags and item counts
+field D_0023A360 gMembers the party members' records, one per character
+field D_00239840 gParty the party's count and order
+field D_0023848C gMovingWindows the menu's sliding and fading windows (MovingWindow)
+field D_0024596C gDebugLight the light the debug menu's light page edits
+field D_002372C0 gMenuState the field menu's cursor state, rows, pages and who is chosen
+field D_00237238 gSndManager the field sound manager (SndManager, include/field_msg.h)
+field D_00236E24 gMsgCursor the next byte of script or text being read
+field D_00236E28 gScriptVars the script variables and flags
+field D_00236E20 gMsgBuiltBuffer buffer for a message script built in memory
+field D_00236DF9 gMsgTextColor the colour of the text being drawn
+field D_00236DF8 gMsgWideFont the text being drawn uses the wide font
+field D_00236E09 gMsgBoxKind kind of the box that is open, the operand of code 0x17
+field D_00236E8F gMsgSoundWait set while the message waits for a sound to load
+field D_00236E96 gMsgCharDelay frames per character of the text speed
+field D_00236E98 gMsgLineDelay frames per line
+field D_00236EA0 gMsgScriptWait frames the script still waits
+field D_00236EA4 gMsgAutoCloseTimer frames until the message closes itself
+field D_00236E0C gMsgNotedTimer frames until the noted message is closed
+field D_00236E0E gMsgNotedId the id of that message
+field D_00236E78 gTextWork the text renderer's working memory
+field D_00236E84 gTextTexInfo the texture descriptions of the rendered text
+field D_00246718 gScriptArgKinds the kind of each argument of the script command being run
+field D_00239834 gFieldPad the main loop stores pad port 1's state here every frame
+battle D_00108040 btlFlags the battle's option flags, toggled by the debug menu
+battle D_00108368 btlPhasePtr the slot of the battle table that holds the address of btlPhase (ExportTableInit)
+battle D_00108370 btlLightPtr the slot of the battle table that holds the address of btlLight (ExportTableInit)
+battle D_00161808 btlPads the controllers as the battle reads them, port 2 works the debug menu
+battle D_00161870 btlReadFile the file being read, while a read runs
+battle D_00164B28 btlDebugItem the battle debug menu's item number, printed from 1
+battle D_00164B2C btlDebugCursor the row the battle debug menu's pages move and switch on
+battle D_00164B30 btlDebugUnit the unit the battle debug menu's pages are showing
+battle D_00164B38 btlDebugColumn the battle debug menu's column
+battle D_00164B50 btlLight the battle's light settings, edited by its debug page
+battle D_00165640 btlPhase what the battle is doing, 0x80 while units act
+battle D_0016CB88 btlMovieParams the settings the battle movie player is created with
+battle D_0016CBB0 btlMovieView the size and scale the battle movie is drawn with
+battle D_0016D4E8 btlSparks the spark slots and their data
+battle D_001703A0 btlTargetMenu the open target selection, its cursor and blink
+all D_002E6BA0 njCurrentMatrix the matrix the nj functions use when passed a null matrix
+all D_002E6CD0 njMatrixStackDepth njPopMatrix counts it down as it moves the current matrix back
+all D_002E6CCC njMatrixStackSize njInitMatrix stores the stack size here
+all D_002E718C njBlendSrcMode njColorBlendingMode stores the source mode (mode 0) here
+all D_002E7190 njBlendDstMode njColorBlendingMode stores the destination mode here
+all D_002E74F8 njDrawFlags bit flags the quad, polygon and texture Start and End functions set
+all D_002E74FC njQuadGbix the texture of the quad being drawn, set with njSetQuadTextureG
+all D_002E7500 njQuadColor the colour of the quad texture, halved alpha
+all D_002E6C20 njConstantAttrAnd njSetConstantAttr's first mask
+all D_002E6C24 njConstantAttrOr njSetConstantAttr's second mask
+all D_002E6C28 njConstantMaterial the argb njSetConstantMaterial stores
+all D_002E716C njFogColor njSetFogColor stores it with red and blue swapped
+all D_002E7168 njFogEnabled set by njFogEnable and cleared by njFogDisable
+all D_002E7178 njFadeEnabled set by njFadeEnable and cleared by njFadeDisable
+all D_002E6D1C njTexMemList the NJS_TEXMEMLIST array of njInitTexture
+all D_002E6D20 njTexMemCount its length
+all D_002E6D28 njCurrentTextureNum the texture njSetTextureNum chose
+all D_00401924 dbgCellWidth the debug console's character cell width
+all D_00401928 dbgCellHeight the debug console's character cell height
+all D_003F9F20 dbgPointer the debug console's pointer position, in pixels
+all D_01142090 dbgWidgets the debug console's widgets, each owned by a window
+all D_01144090 dbgMenus the debug console's menus
+all D_011415D0 dbgWindows the debug console's windows, a z-ordered list
+all D_002E6678 mcWork the memory card code's state, port and result
+all D_002E6520 mcScreenState the memory card screen's state
+all D_002E6524 mcScreenStep the step within it
+all D_0040FB00 gsDoubleBuffer the sceGsDBuff the display is set up with
+all D_0040FD30 gsDoubleBuffer2 the second sceGsDBuff
+all D_00820BA8 gsPacketPtr where the next word of the packet being built goes
+all D_002E73A8 njCnkMultiLights the easy multi lights the njCnkSetEasyMultiLight functions set
+all D_002E7230 njCnkGaLights the lights the njCnkSetGaMultiLight functions set
+all D_0040A72C movCurrentMovie the movie playing, -1 for none
+all D_01147500 _sceCdSCmdRecvBuf libcdvd's receive buffer of the S command calls, read uncached
+all D_01147BF0 _sceMcCmdName libmc's send buffer of the calls that pass a path
+title D_0018C9B0 titleSndManager the title program's sound manager, the same layout as the field's
+title D_00187C6C titlePad the controller as the title program reads it
+title D_0018CFA8 titleScreenScale the screen scales, indexed like the field's gScreenScale
+title D_00187C10 titleScreenScaleIndex which of them is in use
+title D_00187B08 titleFade the title screen's fade
+title D_00187C48 titleTexList the texture list the title sprites are drawn from
+title D_00189F20 titleTextTexList the texture list of the text the title menu renders
+title D_0018BA8C titleTextWork the text renderer's working memory
+ending D_0017FBC0 endingSndManager the ending program's sound manager, the same layout as the field's
+ending D_0017FAB0 endingFade the ending's fade
+all func_00252480 afsOpen opens an entry of an AFS partition and returns a file handle (callers pass partition and entry)
+all func_00251F70 afsClose closes a file of afsOpen
+all func_00252610 afsRead starts reading a file of afsOpen (sectors into a buffer)
+all func_00252010 afsGetState the state of that read, 3 when it is done
+all func_00251FD8 afsGetSectors the size in sectors, which callers allocate the buffer with
+all func_002520E0 afsLoadPartition reads the table of an AFS archive into one of the partitions
+all func_00255330 gdFsOpen opens a file of the disc by name, as the Dreamcast GD filesystem call of the same shape
+all func_00255538 gdFsRead reads sectors of a gdFsOpen file
+all func_00254D90 gdFsClose closes it
+all func_00257508 njCnkSetEasyLight stores the easy light's direction, callers pass (0, 0, 1)
+all func_00257528 njCnkSetEasyLightColor stores three floats that callers pass a colour to
+all func_002578F0 njCnkSetSimpleLight the simple drawer's counterpart of njCnkSetEasyLight, by the same address order
+all func_00257910 njCnkSetSimpleLightColor the counterpart of njCnkSetEasyLightColor
+all func_00257930 njCnkSetSimpleLightIntensity the counterpart of njCnkSetEasyLightIntensity (two floats)
+all func_00257740 njCnkSetEasyMultiLightPoint writes one multi light's position, 0 writes all
+all func_002577A8 njCnkSetEasyMultiLightRange writes one multi light's two range floats, 0 writes all
+all func_00258A78 njDrawScroll draws the cells of a scroll sheet, between the Ninja draw functions in name order
+all func_00252A10 mcCheckSync sceMcSync without waiting
+all func_00252A68 mcFormatStart starts formatting a card with sceMcFormat
+all func_00253268 mcReadStart opens a card file and starts reading sectors of it
+field func_00214270 MtxTransform transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+field func_00214400 MtxTransformInPlace MtxTransform of a vector onto itself
+field func_00214410 MtxLoad copies 16 floats into the current matrix
+field func_00214448 MtxSetTranslationVec writes the transformed point into the translation row
+field func_002144A8 MtxRotateXYZ multiplies the current matrix by the rotation of three angles
+field func_00214630 MtxTransScale prints trans_scale
+field func_00214658 MtxTranslateVec calls MtxSetTranslationVec
+field func_00214660 MtxTranslate MtxTranslateVec of x, y, z
+field func_00214698 MtxRotateVec MtxRotateXYZ of three angles in an array
+field func_002146B8 MtxScaleV calls njScaleV
+field func_002146E0 MtxScale prints mtrx_scl
+field func_00214738 MtxPushMatrix prints field/matrix_op_ps2.c [PushMatrix]
+field func_002147A0 MtxSinCos sine and cosine of a 16-bit angle
+field func_00214870 InvSqrt one over the square root
+field func_002148A8 MtxTransformFull MtxTransform with w
+battle func_0015F278 MtxTransform transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+battle func_0015F408 MtxTransformInPlace MtxTransform of a vector onto itself
+battle func_0015F418 MtxLoad copies 16 floats into the current matrix
+battle func_0015F450 MtxSetTranslationVec writes the transformed point into the translation row
+battle func_0015F4B0 MtxRotateXYZ multiplies the current matrix by the rotation of three angles
+battle func_0015F638 MtxTransScale prints trans_scale
+battle func_0015F660 MtxTranslateVec calls MtxSetTranslationVec
+battle func_0015F668 MtxTranslate MtxTranslateVec of x, y, z
+battle func_0015F6A0 MtxRotateVec MtxRotateXYZ of three angles in an array
+battle func_0015F6C0 MtxScaleV calls njScaleV
+battle func_0015F6E8 MtxScale prints mtrx_scl
+battle func_0015F740 MtxPushMatrix prints field/matrix_op_ps2.c [PushMatrix]
+battle func_0015F7A8 MtxSinCos sine and cosine of a 16-bit angle
+battle func_0015F878 InvSqrt one over the square root
+battle func_0015F8B0 MtxTransformFull MtxTransform with w
+title func_00185998 MtxTransform transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+title func_00185B28 MtxTransformInPlace MtxTransform of a vector onto itself
+title func_00185B38 MtxLoad copies 16 floats into the current matrix
+title func_00185B70 MtxSetTranslationVec writes the transformed point into the translation row
+title func_00185BD0 MtxRotateXYZ multiplies the current matrix by the rotation of three angles
+title func_00185D58 MtxTransScale prints trans_scale
+title func_00185D80 MtxTranslateVec calls MtxSetTranslationVec
+title func_00185D88 MtxTranslate MtxTranslateVec of x, y, z
+title func_00185DC0 MtxRotateVec MtxRotateXYZ of three angles in an array
+title func_00185DE0 MtxScaleV calls njScaleV
+title func_00185E08 MtxScale prints mtrx_scl
+title func_00185E60 MtxPushMatrix prints field/matrix_op_ps2.c [PushMatrix]
+title func_00185EC8 MtxSinCos sine and cosine of a 16-bit angle
+ending func_0017D920 MtxTransform transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
+ending func_0017DAB0 MtxTransformInPlace MtxTransform of a vector onto itself
+ending func_0017DAC0 MtxLoad copies 16 floats into the current matrix
+ending func_0017DAF8 MtxSetTranslationVec writes the transformed point into the translation row
+ending func_0017DB58 MtxRotateXYZ multiplies the current matrix by the rotation of three angles
+ending func_0017DCE0 MtxTransScale prints trans_scale
+ending func_0017DD08 MtxTranslateVec calls MtxSetTranslationVec
+ending func_0017DD10 MtxTranslate MtxTranslateVec of x, y, z
+ending func_0017DD48 MtxRotateVec MtxRotateXYZ of three angles in an array
+ending func_0017DD68 MtxScaleV calls njScaleV
+ending func_0017DD90 MtxScale prints mtrx_scl
+ending func_0017DDE8 MtxPushMatrix prints field/matrix_op_ps2.c [PushMatrix]
+ending func_0017DE50 MtxSinCos sine and cosine of a 16-bit angle
+ending func_0017DF20 InvSqrt one over the square root
+ending func_0017DF58 MtxTransformFull MtxTransform with w
+all func_00250920 checkSaveArea the name the message it prints gives it
+all func_00250A58 initAlert the name the message it prints gives it
+all func_0025F7E8 videoPktPost the name the message it prints gives it
+all func_00263908 __th_getkeypt_main the name the message it prints gives it
+all func_00267E90 __th_drawentry_opaque the name the message it prints gives it
+all func_00267F40 __th_drawentry_modifier the name the message it prints gives it
+all func_00267FF0 __th_drawentry_trans the name the message it prints gives it
+all func_00269D98 vtxpool_list the name the message it prints gives it
+all func_0026A138 entry_strip_header the name the message it prints gives it
+all func_0026FA68 pvpConv the name the message it prints gives it
+all func_00272F40 thTex_Load_TEXNAME the name the message it prints gives it
+all func_00273BB8 th_alphablend the name the message it prints gives it
+all func_00289668 _sequenceScalableExtension the name the message it prints gives it
+field D_00238F68 occTable the room's occasions, a count and 0x78-byte records (OccSetCount)
+field D_00238EF8 evtAreas the room's event areas, their count first (EvtAreaSetCount)
+field D_00246D88 chrTenants the room's characters, a count and records (ChrTenantGet)
+field D_00238DE8 chrTenantAreas the characters' areas, a count and 0x68-byte records
+field D_00238C9C chrTenantTracks the characters' walking tracks, a count and 0xC6-byte records (ChrTenantTrackSetCount)
+field D_002395B0 mapEntrances the map's entrances, a count and 0x2C-byte records (MapEntranceFindById)
+field D_0023AED8 camScrState what CamScrUpdate is doing with the camera script
+field func_001DB6A0 ChrTenantAreaSetCount allocates chrTenantAreas
+field func_001DB6F8 ChrTenantAreaGet an entry of chrTenantAreas
+field func_001D5740 ChrTenantTrackAlloc allocates chrTenantTracks
+field func_001D5798 ChrTenantTrackGet an entry of chrTenantTracks
+field func_002041E0 MapEntranceSetCount allocates mapEntrances
+field func_00204248 MapEntranceGet an entry of mapEntrances
+field func_001E3AA8 OccGet an entry of occTable
+field func_001E3B08 OccGetCount the count of occTable
+field func_001E0B60 EvtAreaGetCount the count of evtAreas
+field ScriptFlagSet EvtScnrFlagSet the donor tree's name for it, kept over the second one
+field ScriptFlagTest EvtScnrFlagGet the donor tree's name for it, kept over the second one

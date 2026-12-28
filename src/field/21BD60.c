@@ -84,7 +84,7 @@ typedef struct  {
     s16 count;
 } S239840;
 extern u8 D_0023980B;
-extern S239840 D_00239840;
+extern S239840 gParty;
 extern s32 D_00239E5C;
 extern S21BF10Member *func_001CEE38(s32);
 extern void func_0021B808(S21BF10Body *, f32);
@@ -96,7 +96,7 @@ void func_0021BF10(void) {
     if (!(D_0023980B & 1)) {
         return;
     }
-    for (i = 0; i < D_00239840.count; i++) {
+    for (i = 0; i < gParty.count; i++) {
         member = func_001CEE38(i);
         if (member == 0) {
             continue;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma cc 991111-01
 
 typedef struct {
@@ -87,7 +88,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
         }
         area->centerX = sumX;
         area->centerZ = sumZ;
-        area->radius = (*((f32 (**)(f32)) 0x101994))(radius);
+        area->radius = sqrtf(radius);
         func_001DB830(node);
     }
 }

@@ -20,8 +20,8 @@ extern volatile s32 D_0040FF68;
 extern volatile s32 D_002E70C8;
 extern s32 D_002E70CC;
 extern s32 D_002E70D4;
-extern u8 D_0040FB00[];
-extern u8 D_0040FD30[];
+extern u8 gsDoubleBuffer[];
+extern u8 gsDoubleBuffer2[];
 
 s32 SleepThread(void);
 s32 func_00260F98(s32, s32);
@@ -44,10 +44,10 @@ void func_0025FA38(void) {
             }
         }
         if (D_002E70C8) {
-            func_00285A20(D_0040FB00, 0);
-            func_00285A20(D_0040FD30, 0);
+            func_00285A20(gsDoubleBuffer, 0);
+            func_00285A20(gsDoubleBuffer2, 0);
         } else {
-            func_00285A20(D_0040FB00, D_0040FF68);
+            func_00285A20(gsDoubleBuffer, D_0040FF68);
         }
         func_00260D00();
         D_002E70CC = D_002E70D4;

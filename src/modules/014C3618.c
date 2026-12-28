@@ -1,12 +1,12 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00100A4C[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_014C3618(s32 a0, s32 a1) {
     s32 pad8;
@@ -20,11 +20,11 @@ void func_014C3618(s32 a0, s32 a1) {
     s32 v40;
     if (!(M(s32, a1, 0x8))) {
         v3C = 0;
-        v34 = ((*(s32 *)D_001082F8) + 0x1bf0);
-        v30 = *(s32 *)D_001082F8;
+        v34 = ((*(s32 *)btlUnitsPtr) + 0x1bf0);
+        v30 = *(s32 *)btlUnitsPtr;
         v40 = 1;
         while (((u32)v30 < v34)) {
-            if (((*(s32 *)(*(s32 *)D_00108338)) & v40)) {
+            if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v40)) {
                 if (!v3C) {
                     *(Block12 *)((u8 *)v20) = M(Block12, v30, 128);
                     *(Block12 *)((u8 *)v10) = *(Block12 *)((u8 *)v20);
@@ -56,7 +56,7 @@ void func_014C3618(s32 a0, s32 a1) {
         v20[0] = (v20[0] - v10[0]);
         v20[1] = (v20[1] - v10[1]);
         v20[2] = (v20[2] - v10[2]);
-        M(f32, a0, 0x58) = (*(f32 (**)(f32))D_00100A4C)((((v20[0] * v20[0]) + (v20[1] * v20[1])) + (v20[2] * v20[2])));
+        M(f32, a0, 0x58) = njSqrt((((v20[0] * v20[0]) + (v20[1] * v20[1])) + (v20[2] * v20[2])));
         if (M(f32, a0, 0x58) < 8e+02f) {
             M(f32, a0, 0x58) = 8e+02f;
         }

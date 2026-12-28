@@ -13,7 +13,7 @@ typedef struct Grid {
 
 extern Grid *D_0023948C;
 
-f32 func_001F23B0(f32);
+f32 OccRandSpread(f32);
 
 /* Starts the grid of points that the screen is broken into, one of four ways. */
 void func_001FBF90(s32 mode) {
@@ -39,8 +39,8 @@ void func_001FBF90(s32 mode) {
     case 1:
         for (i = 0; i < 15; i++) {
             for (j = 0; j < 20; j++) {
-                D_0023948C->speed[i][j].x = func_001F23B0(5.0f) * 2.0f;
-                D_0023948C->speed[i][j].y = func_001F23B0(5.0f) * 2.0f;
+                D_0023948C->speed[i][j].x = OccRandSpread(5.0f) * 2.0f;
+                D_0023948C->speed[i][j].y = OccRandSpread(5.0f) * 2.0f;
                 D_0023948C->from[i][j].x = D_0023948C->speed[i][j].x;
                 D_0023948C->from[i][j].y = D_0023948C->speed[i][j].y;
             }
@@ -49,8 +49,8 @@ void func_001FBF90(s32 mode) {
     case 2:
         for (i = 0; i < 15; i++) {
             for (j = 0; j < 20; j++) {
-                D_0023948C->speed[i][j].x = func_001F23B0(5.0f);
-                D_0023948C->speed[i][j].y = func_001F23B0(5.0f) - 3.0f;
+                D_0023948C->speed[i][j].x = OccRandSpread(5.0f);
+                D_0023948C->speed[i][j].y = OccRandSpread(5.0f) - 3.0f;
                 D_0023948C->from[i][j].x = D_0023948C->speed[i][j].x;
                 D_0023948C->from[i][j].y = D_0023948C->speed[i][j].y;
             }
@@ -59,10 +59,10 @@ void func_001FBF90(s32 mode) {
     case 3:
         for (i = 0; i < 15; i++) {
             for (j = 0; j < 20; j++) {
-                D_0023948C->from[i][j].x = func_001F23B0(6.0f);
-                D_0023948C->from[i][j].y = func_001F23B0(6.0f);
-                D_0023948C->speed[i][j].x = func_001F23B0(4.0f);
-                D_0023948C->speed[i][j].y = func_001F23B0(4.0f);
+                D_0023948C->from[i][j].x = OccRandSpread(6.0f);
+                D_0023948C->from[i][j].y = OccRandSpread(6.0f);
+                D_0023948C->speed[i][j].x = OccRandSpread(4.0f);
+                D_0023948C->speed[i][j].y = OccRandSpread(4.0f);
             }
         }
         break;

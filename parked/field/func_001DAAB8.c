@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -71,13 +72,13 @@ typedef struct Game {
 
 extern s32 D_00238D58[];
 extern s32 D_00238D98[];
-extern Game *D_0023A358;
+extern Game *gSaveData;
 
 Voices *SndGetManager(void);
-s32 func_001D6FD0(Chr *, s32);
+s32 ChrTenantCheckLeaveArea(Chr *, s32);
 void func_001DAA18(s32);
 void func_001DAA68(s32);
-s32 func_001D72C8(Chr *, s32);
+s32 ChrTenantAiUpdate(Chr *, s32);
 s32 func_001D6D30(Model *, s16);
 s32 func_00216D88(Model *);
 Leader *func_001CEE38(s32);
@@ -101,7 +102,7 @@ static inline void forget(s32 *slot, Voices *v) {
 void func_001DAAB8(Chr *c, s32 motion) {
     Vec4 d;
     Vec4 unused;
-    Game *g = D_0023A358;
+    Game *g = gSaveData;
     Leader *p;
     Voices *v;
     Model *m;
@@ -113,7 +114,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
     v = SndGetManager();
     forget(&D_00238D58[k], v);
     forget(&D_00238D98[k], v);
-    if ((c->state != 0 && (c->flags2 & 2)) || func_001D6FD0(c, motion)) {
+    if ((c->state != 0 && (c->flags2 & 2)) || ChrTenantCheckLeaveArea(c, motion)) {
         c->step = 0;
         c->turn = -1;
         c->wait = 0;
@@ -126,7 +127,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
         c->vel[2] = 0;
     }
     if (c->state == 0) {
-        func_001D72C8(c, c->set[c->style].motion[0]);
+        ChrTenantAiUpdate(c, c->set[c->style].motion[0]);
         return;
     }
     if (c->state == 3) {
@@ -140,11 +141,11 @@ void func_001DAAB8(Chr *c, s32 motion) {
                 c->step = 0;
                 c->flags &= 0xFFBF;
                 c->wait = 0;
-                func_001D72C8(c, c->set[c->style].motion[3]);
+                ChrTenantAiUpdate(c, c->set[c->style].motion[3]);
             }
         } else {
             c->flags &= 0xFFBF;
-            func_001D72C8(c, c->set[c->style].motion[3]);
+            ChrTenantAiUpdate(c, c->set[c->style].motion[3]);
         }
     } else {
         c->speed = 0;
@@ -155,8 +156,8 @@ void func_001DAAB8(Chr *c, s32 motion) {
         d.x = p->model->pos[0] - c->model->pos[0];
         d.y = p->model->pos[1] - c->model->pos[1];
         d.z = p->model->pos[2] - c->model->pos[2];
-        len = (*(f32 (**)(Vec4 *, Vec4 *))0x100730)(&d, &d);
-        len = (*(f32 (**)(f32))0x100A4C)(len);
+        len = (*(f32 (**)(Vec4 *, Vec4 *))njInnerProductSlot)(&d, &d);
+        len = njSqrt(len);
         if (c->state == 2 && c->wait > 0) {
             motion = c->set[c->style].motion[c->state];
             if (c->step == 0xC) {
@@ -230,7 +231,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
         } else {
             c->state = 1;
             c->flags &= 0xFFBF;
-            func_001D72C8(c, c->set[c->style].motion[1]);
+            ChrTenantAiUpdate(c, c->set[c->style].motion[1]);
         }
     }
     if (c->flags & 0x40) {

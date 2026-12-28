@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_text.h"
 
-extern s32 D_002397E0;
+extern s32 gMenuHeadingTexList;
 extern s32 D_002388E4;
 
 void func_0019FE38(TextRender *render, s32 length);
@@ -15,16 +15,16 @@ typedef struct {
     u8 pad4C[4];
 } Item;
 
-extern Item *D_0023A368;
-extern u16 D_002397EC;
+extern Item *mapModelTable;
+extern u16 gMenuPage;
 extern s32 D_00239830;
-extern s32 D_002397D8;
-extern u8 D_00236DF9; /* text colour */
+extern s32 gMenuTextTexList;
+extern u8 gMsgTextColor; /* text colour */
 
 void MenuDrawEntryName(u8 *entry) {
     TextRender r;
 
-    r.texture = &D_002397E0;
+    r.texture = &gMenuHeadingTexList;
     r.page = 0;
     r.width = 0x200;
     r.height = 0x18;
@@ -35,26 +35,26 @@ void MenuDrawEntryName(u8 *entry) {
     if (entry[0xC] != 0) {
         func_0019FE38(&r, 0x20);
     } else {
-        TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
     }
 }
 
 void MenuDrawItemName(s32 item, s32 page) {
     TextRender r;
-    Item *e = D_0023A368;
+    Item *e = mapModelTable;
 
     e += item;
-    if (D_002397EC == 0) {
+    if (gMenuPage == 0) {
         if (e->target != 0xFFFFFFFF && (e->type == 1 || e->type == 3 || e->type == 0xD)) {
-            D_00236DF9 = 0xF;
+            gMsgTextColor = 0xF;
         } else {
-            D_00236DF9 = 0xE;
+            gMsgTextColor = 0xE;
         }
     }
     if (D_00239830 != -1 && (D_00239830 & 0xFF) == 0) {
-        D_00236DF9 = 0xE;
+        gMsgTextColor = 0xE;
     }
-    r.texture = &D_002397D8;
+    r.texture = &gMenuTextTexList;
     r.page = page;
     r.width = 0xD8;
     r.height = 0x18;
@@ -63,7 +63,7 @@ void MenuDrawItemName(s32 item, s32 page) {
     r.stride = 0x100;
     r.text = e;
     func_0019FE38(&r, 0x12);
-    D_00236DF9 = 0xF;
+    gMsgTextColor = 0xF;
 }
 
 extern s32 D_002468A8[];

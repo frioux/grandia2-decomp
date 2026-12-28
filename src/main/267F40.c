@@ -12,7 +12,7 @@ extern char D_003FDC10[];
 extern char D_003FDC40[];
 extern void scePrintf(char *, ...);
 
-E *func_00267F40(void) {
+E *__th_drawentry_modifier(void) {
     E *e;
 
     if (D_00B891EC >= 0x640) {

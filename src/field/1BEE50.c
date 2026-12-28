@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u32 tag;
@@ -12,7 +13,7 @@ typedef struct {
     Chunk chunks[1];
 } ChunkList;
 
-#define mMemCopy32 (((void (**)(s32 *, void *, s32))0x1007B4)[0])
+#define mMemCopy32 (((void (**)(s32 *, void *, s32))njMemCopy32Slot)[0])
 
 extern void *FieldHeapAlloc(s32 size);
 extern s32 FieldHeapFree(void *block);
@@ -21,7 +22,7 @@ extern s32 FieldReadState(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadFree(s32 read);
-extern s32 func_00233048(void *data, s32 sectors, s32 arg);
+extern s32 FileChunkParse(void *data, s32 sectors, s32 arg);
 extern s32 func_001BD3C8(s32 arg);
 extern s32 func_001BD3F0(s32 a, s32 b, s32 c);
 
@@ -63,7 +64,7 @@ s32 func_001BEE50(void) {
         FieldHeapFree(data);
         FieldReadFree(read);
         D_00246AC8 = (ChunkList *)D_0023A3D4;
-        func_00233048(D_00236E38, sectors, D_0023A3D4);
+        FileChunkParse(D_00236E38, sectors, D_0023A3D4);
         {
             ChunkList *list = D_00246AC8;
 

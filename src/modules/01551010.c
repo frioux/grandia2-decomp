@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100588[];
-extern u8 D_00100598[];
-extern u8 D_00100634[];
-extern u8 D_00100638[];
-extern u8 D_0010063C[];
-extern u8 D_00100A24[];
-extern u8 D_00100A44[];
 extern s32 func_01551B60(s32, s32, f32, f32);
 
 #define v10 ((u8 *)&verts + 0)
@@ -47,10 +41,10 @@ void func_01551010(s32 a0) {
     f32 v3DC;
     union { u32 w; f32 f; } quad3e0[4][6];
     f32 v440[4];
-    (*(s32 (**)(s32))D_00100A24)(1);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
-    (*(s32 (**)(s32))D_0010063C)(1);
+    njSetTextureNum(1);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+    func_00258EB0(1);
     v8 = (a0 + 4);
     v4 = 0;
     while (v4 < 17) {
@@ -72,8 +66,8 @@ void func_01551010(s32 a0) {
                 v3D4.w = 0xffffff;
                 v3D4.sb[3] = ((s32)(M(f32, v8, 0x28) * 2.4e+02f));
                 verts.p[v3D0.w].a[5].w = v3D4.w;
-                v3D8 = (*(f32 (**)(s32))D_00100A44)((v3D0.w * 0x1000));
-                v3DC = (*(f32 (**)(s32))D_00100598)((v3D0.w * 0x1000));
+                v3D8 = njSin((v3D0.w * 0x1000));
+                v3DC = njCos((v3D0.w * 0x1000));
                 verts.p[v3D0.w].a[0].f = (M(f32, v8, 0x1c) + (((M(f32, v8, 0x10) * 1.25f) * v3D8) * M(f32, v8, 0x30)));
                 verts.p[v3D0.w].a[2].f = (M(f32, v8, 0x24) + (((M(f32, v8, 0x10) * 1.25f) * v3DC) * M(f32, v8, 0x30)));
                 verts.v[((v3D0.w * 2) + 1)].a[0].f = (M(f32, v8, 0x1c) + (((((M(f32, v8, 0x10) * 1.25f) + 1e+02f) * v3D8) * M(f32, v8, 0x30)) * M(f32, v8, 0x30)));
@@ -82,7 +76,7 @@ void func_01551010(s32 a0) {
                 v3D0.w = (v3D0.w + 1);
             }
             v3B0 = v30;
-            (*(s32 (**)(s32, s32))D_00100638)(((u8 *)v10), 34);
+            func_00258E60(((u8 *)v10), 34);
         }
         v4 = (v4 + 1);
         v8 = (v8 + 64);
@@ -97,8 +91,8 @@ void func_01551010(s32 a0) {
                 v3D0.w = 0xffffff;
                 v3D0.sb[3] = ((s32)(M(f32, v8, 0x28) * 64.0f));
                 verts.p[v3D4.w].a[5].w = v3D0.w;
-                v3DC = (*(f32 (**)(s32))D_00100A44)((v3D4.w * 0x1000));
-                v3D8 = (*(f32 (**)(s32))D_00100598)((v3D4.w * 0x1000));
+                v3DC = njSin((v3D4.w * 0x1000));
+                v3D8 = njCos((v3D4.w * 0x1000));
                 verts.p[v3D4.w].a[0].f = (M(f32, v8, 0x1c) + ((v3DC * M(f32, v8, 0x10)) * M(f32, v8, 0x38)));
                 verts.p[v3D4.w].a[2].f = (M(f32, v8, 0x24) + ((v3D8 * M(f32, v8, 0x10)) * M(f32, v8, 0x38)));
                 verts.v[((v3D4.w * 2) + 1)].a[0].f = (M(f32, v8, 0x1c) + (((M(f32, v8, 0x10) * 1.1f) * v3DC) * M(f32, v8, 0x38)));
@@ -107,16 +101,16 @@ void func_01551010(s32 a0) {
                 v3D4.w = (v3D4.w + 1);
             }
             v3B0 = v30;
-            (*(s32 (**)(s32, s32))D_00100638)(((u8 *)v10), 34);
+            func_00258E60(((u8 *)v10), 34);
         }
         v4 = (v4 + 1);
         v8 = (v8 + 64);
     }
-    (*(s32 (**)(void))D_00100634)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(s32))D_00100A24)(0);
-    (*(s32 (**)(s32))D_0010063C)(1);
+    func_00258E40();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njSetTextureNum(0);
+    func_00258EB0(1);
     v3D0.w = (a0 + 4);
     v440[0] = 0.25f;
     v440[1] = -1.0f;
@@ -132,15 +126,15 @@ void func_01551010(s32 a0) {
             v400 = v41C = M(f32, v3D0.w, 0x20);
             v3E0[0] = M(f32, v3D0.w, 0x1c);
             v3E0[2] = M(f32, v3D0.w, 0x24);
-            v418 = (M(f32, v3D0.w, 0x1c) + ((*(f32 (**)(s32))D_00100A44)(M(s32, v3D0.w, 0x18)) * M(f32, v3D0.w, 0x10)));
-            v420 = (M(f32, v3D0.w, 0x24) + ((*(f32 (**)(s32))D_00100598)(M(s32, v3D0.w, 0x18)) * M(f32, v3D0.w, 0x10)));
+            v418 = (M(f32, v3D0.w, 0x1c) + (njSin(M(s32, v3D0.w, 0x18)) * M(f32, v3D0.w, 0x10)));
+            v420 = (M(f32, v3D0.w, 0x24) + (njCos(M(s32, v3D0.w, 0x18)) * M(f32, v3D0.w, 0x10)));
             v8 = 1;
             while (v8 < 5) {
                 v3E0[1] = (M(f32, v3D0.w, 0x20) + M(f32, v3D0.w, 0x14));
                 v3FC = v418;
                 v404 = v420;
-                v418 = (M(f32, v3D0.w, 0x1c) + ((*(f32 (**)(s32))D_00100A44)((s32)((u8 *)&((struct { u8 b[0x4000]; } *)(M(s32, v3D0.w, 0x18)))[v8])) * M(f32, v3D0.w, 0x10)));
-                v420 = (M(f32, v3D0.w, 0x24) + ((*(f32 (**)(s32))D_00100598)((s32)((u8 *)&((struct { u8 b[0x4000]; } *)(M(s32, v3D0.w, 0x18)))[v8])) * M(f32, v3D0.w, 0x10)));
+                v418 = (M(f32, v3D0.w, 0x1c) + (njSin((s32)((u8 *)&((struct { u8 b[0x4000]; } *)(M(s32, v3D0.w, 0x18)))[v8])) * M(f32, v3D0.w, 0x10)));
+                v420 = (M(f32, v3D0.w, 0x24) + (njCos((s32)((u8 *)&((struct { u8 b[0x4000]; } *)(M(s32, v3D0.w, 0x18)))[v8])) * M(f32, v3D0.w, 0x10)));
                 func_01551B60(((u8 *)v3E0), ((u8 *)v440), M(f32, v3D0.w, 0x8), M(f32, v3D0.w, 0xc));
                 v3E0[1] = (M(f32, v3D0.w, 0x20) - M(f32, v3D0.w, 0x14));
                 func_01551B60(((u8 *)v3E0), ((u8 *)v440), M(f32, v3D0.w, 0x8), M(f32, v3D0.w, 0xc));
@@ -150,5 +144,5 @@ void func_01551010(s32 a0) {
         v3D4.w = (v3D4.w + 1);
         v3D0.w = (v3D0.w + 64);
     }
-    (*(s32 (**)(void))D_00100634)();
+    func_00258E40();
 }

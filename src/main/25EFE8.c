@@ -19,7 +19,7 @@ extern s32 D_002E6AFC;
 extern s32 D_002E6B00;
 extern void func_0029A410(void *);
 
-void func_0025F000(void *ptr) {
+void memFree(void *ptr) {
     s32 i;
 
     for (i = 0; i < 0x400; i++) {

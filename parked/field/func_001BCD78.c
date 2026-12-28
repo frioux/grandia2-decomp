@@ -56,7 +56,7 @@ extern s8 D_002397FD;
 #define FLAG D_002397FD
 #define FLAG D_002397FD
 extern Saved *D_0023A35C;
-extern Member *D_0023A360;
+extern Member *gMembers;
 extern Level *D_0023A364;
 extern s32 D_0023A3A4;
 extern s32 func_00206898(void);
@@ -71,7 +71,7 @@ void func_001BCD78(void) {
     s32 j;
     s32 exp;
 
-    for (i = 0, member = D_0023A360, saved = D_0023A35C; i < 13; saved++, i++, member++) {
+    for (i = 0, member = gMembers, saved = D_0023A35C; i < 13; saved++, i++, member++) {
         exp = saved->exp;
         {
             u16 *name = D_00238978[i].name;

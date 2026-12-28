@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 func_00208AE0(s32);
 extern s32 func_0020E648();
@@ -54,13 +55,13 @@ void func_0020E758(u8 *data, s32 size) {
             func_00233D00(chunk);
         }
         if (chunk->magic == 0x4332364C) {
-            tex = (*((S20E758Tex *(**)(s32)) 0x1017A8))(chunk->value);
-            (*((void (**)(S20E758Tex *, void *)) 0x103E30))(tex, chunk + 1);
+            tex = (*((S20E758Tex *(**)(s32)) memAllocSlot))(chunk->value);
+            (*((void (**)(S20E758Tex *, void *)) func_00251D88Slot))(tex, chunk + 1);
             n = D_0023A918.count;
             D_0023A918.count = n + 1;
             D_0023A918.ids[n] = tex->buffer;
             func_00233D00(tex);
-            (*((void (**)(S20E758Tex *)) 0x101798))(tex);
+            (*((void (**)(S20E758Tex *)) memFreeSlot))(tex);
         }
         data = (data + chunk->size) + 8;
     }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 active;
@@ -9,19 +10,19 @@ typedef struct {
     f32 step;
 } Fade17FAB0;
 
-extern Fade17FAB0 D_0017FAB0;
+extern Fade17FAB0 endingFade;
 
 void func_00179438(s32 mode) {
     switch (mode) {
     case 0:
-        D_0017FAB0.active = 1;
-        D_0017FAB0.step = -0.06f;
-        D_0017FAB0.target = 0.0f;
+        endingFade.active = 1;
+        endingFade.step = -0.06f;
+        endingFade.target = 0.0f;
         break;
     case 1:
-        D_0017FAB0.active = mode;
-        D_0017FAB0.target = 1.0f;
-        D_0017FAB0.step = 0.02f;
+        endingFade.active = mode;
+        endingFade.target = 1.0f;
+        endingFade.step = 0.02f;
         break;
     }
 }
@@ -38,7 +39,7 @@ typedef struct {
     f32 q;
     u32 color;
 } Vertex1794A0;
-extern Fade17FAB0 D_0017FAB0;
+extern Fade17FAB0 endingFade;
 
 typedef struct {
     u8 unk0[0x2000];
@@ -53,14 +54,14 @@ void func_001794A0(Flash1794A0 *f) {
     u32 color;
     f32 q;
     if (f->active != 0) {
-        if (D_0017FAB0.alpha != D_0017FAB0.target) {
-            D_0017FAB0.alpha += D_0017FAB0.step;
+        if (endingFade.alpha != endingFade.target) {
+            endingFade.alpha += endingFade.step;
         }
-        if (D_0017FAB0.alpha >= 1.0f) {
-            D_0017FAB0.alpha = 1.0f;
+        if (endingFade.alpha >= 1.0f) {
+            endingFade.alpha = 1.0f;
         }
-        if (D_0017FAB0.alpha <= 0.0f) {
-            D_0017FAB0.alpha = 0.0f;
+        if (endingFade.alpha <= 0.0f) {
+            endingFade.alpha = 0.0f;
         }
         p = D_0018285C;
         v = p->v;
@@ -88,11 +89,11 @@ void func_001794A0(Flash1794A0 *f) {
             p->v[3].q = q;
             p->v[3].color = color;
             if (alpha == 0xFF) {
-                (*((s32 (**)(Vertex1794A0 *, s32, s32)) 0x1005E4))(v, 4, 0);
+                (*((s32 (**)(Vertex1794A0 *, s32, s32)) njDrawPolygonSlot))(v, 4, 0);
             } else {
-                (*((void (**)(s32, s32)) 0x100588))(0, 8);
-                (*((void (**)(s32, s32)) 0x100588))(1, 6);
-                (*((s32 (**)(Vertex1794A0 *, s32, s32)) 0x1005E4))(v, 4, 1);
+                njColorBlendingMode(0, 8);
+                njColorBlendingMode(1, 6);
+                (*((s32 (**)(Vertex1794A0 *, s32, s32)) njDrawPolygonSlot))(v, 4, 1);
             }
         }
     }

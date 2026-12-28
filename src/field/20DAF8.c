@@ -2,13 +2,13 @@
 
 extern void func_002093F8();
 extern s32 func_002094E0();
-extern s32 *D_00239ED4;
+extern s32 *evtAreaTable;
 extern s32 D_00239ED8;
 extern s32 D_248B58;
 
 s32 func_0020DAF8(s32 arg0) {
     s32 *new_var;
-    D_00239ED4 = &D_248B58;
+    evtAreaTable = &D_248B58;
     new_var = ((u8 *) (&D_248B58)) + (-0x74A8);
     new_var = &D_248B58;
     *((s32 *) new_var) = 0;

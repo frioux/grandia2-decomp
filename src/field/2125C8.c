@@ -16,7 +16,7 @@ typedef struct {
     f32 unk5C;
 } S239DB8;
 
-extern S239DB8 D_00239DB8;
+extern S239DB8 camField;
 extern S239DB8 D_248F98;
 extern S239DB8 D_249008;
 
@@ -33,14 +33,14 @@ void func_002125C8(s32 arg0) {
     default:
         return;
     }
-    dst->unk44 = D_00239DB8.unk44;
-    dst->unk54 = D_00239DB8.unk54;
-    dst->unk48 = D_00239DB8.unk48;
-    dst->unk58 = D_00239DB8.unk58;
-    dst->unk4C = D_00239DB8.unk4C;
-    dst->unk1C = D_00239DB8.unk1C;
-    dst->unk50 = D_00239DB8.unk50;
-    dst->unk5C = D_00239DB8.unk5C;
-    dst->unk24 = D_00239DB8.unk24;
-    dst->unk28 = D_00239DB8.unk28;
+    dst->unk44 = camField.unk44;
+    dst->unk54 = camField.unk54;
+    dst->unk48 = camField.unk48;
+    dst->unk58 = camField.unk58;
+    dst->unk4C = camField.unk4C;
+    dst->unk1C = camField.unk1C;
+    dst->unk50 = camField.unk50;
+    dst->unk5C = camField.unk5C;
+    dst->unk24 = camField.unk24;
+    dst->unk28 = camField.unk28;
 }

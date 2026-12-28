@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_00236DF8;
+extern u8 gMsgWideFont;
 
 u8 FontIsHalfWidth(u16);
 void FontGlyphMargins(u16 *, s32 *, s32 *);
@@ -20,11 +20,11 @@ void TextMeasure(u8 *p, s32 *x, u32 count) {
                 code += *s++ << 8;
             }
             FontGlyphMargins(&code, &left, &width);
-            D_00236DF8 = FontIsHalfWidth(code);
+            gMsgWideFont = FontIsHalfWidth(code);
             if (*x != 0) {
                 *x -= left;
             }
-            if (D_00236DF8 == 0) {
+            if (gMsgWideFont == 0) {
                 if ((u32)(left + width + 3) >= 0x18) {
                     *x += 0x18;
                 } else {

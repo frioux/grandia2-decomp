@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -21,8 +22,8 @@ typedef struct  {
     s32 extra;
 } Obj1CD498;
 extern s32 D_00239E84;
-extern u8 D_00239E88;
-extern void func_001CE748(Obj1CD498 *o, s32 extra);
+extern u8 mapPolyHitFlags;
+extern void FldObjMoveCmdUpdate(Obj1CD498 *o, s32 extra);
 extern s32 func_001DE748(f32 *pos, f32 *vel, f32 radius);
 extern void func_001CCBE0(Obj1CD498 *o, f32 speed);
 extern void func_001CCDA0(Obj1CD498 *o);
@@ -36,12 +37,12 @@ void func_001CD498(Obj1CD498 *o) {
     u32 touch;
     Model1CD498 *m;
     if (o->extra != 0) {
-        func_001CE748(o, o->extra);
+        FldObjMoveCmdUpdate(o, o->extra);
     }
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     do {
     }
     while (0);
@@ -66,7 +67,7 @@ void func_001CD498(Obj1CD498 *o) {
             if (touch != 0) {
                 D_00239E84 = touch;
                 o->floor = func_001DE748(o->model->pos, &o->velX, 40.0f);
-                o->unk5 = D_00239E88;
+                o->unk5 = mapPolyHitFlags;
             }
         }
     }
@@ -76,7 +77,7 @@ void func_001CD498(Obj1CD498 *o) {
     m->pos[2] += o->velZ;
     if (o->mode != 2) {
         func_001CCBE0(o, len);
-        (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+        sqrtf((x * x) + (z * z));
         func_001CCDA0(o);
         func_001CB900(o->model);
     } else {

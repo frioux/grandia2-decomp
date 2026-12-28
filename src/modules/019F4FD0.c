@@ -1,17 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_0010222C[];
-extern u8 D_00108100[];
-extern u8 D_00108104[];
-extern u8 D_0010810C[];
-extern u8 D_00108110[];
-extern u8 D_00108240[];
-extern u8 D_00108248[];
-extern u8 D_001082F8[];
-extern u8 D_00108384[];
+extern u8 btlUnitsPtr[];
+extern u8 btlReadBufferPtr[];
 
 void func_019F4FD0(s32 a0) {
     s32 v4;
@@ -22,35 +15,35 @@ void func_019F4FD0(s32 a0) {
     switch (M(s32, v4, 0x8)) {
     case 1:
         v8 = M(s32, a0, 0x11c);
-        vC = ((*(s32 *)D_001082F8) + ((*(s32 *)(M(s32, a0, 0x11c))) * 0x254));
-        (*(s32 (**)(s32))D_00108240)(*(s16 *)(({ register s32 b = M(s32, v8, 0x97c); b; }) + ({ ((((M(s32, vC, 0x78)) - 1) * 4) + ((((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f) < 0.5f ? 0 : 2)); })));
+        vC = ((*(s32 *)btlUnitsPtr) + ((*(s32 *)(M(s32, a0, 0x11c))) * 0x254));
+        VoicePlayStream(*(s16 *)(({ register s32 b = M(s32, v8, 0x97c); b; }) + ({ ((((M(s32, vC, 0x78)) - 1) * 4) + ((((f32)syRand()) / 32768.0f) < 0.5f ? 0 : 2)); })));
         M(s32, v4, 0x8)++;
         break;
     case 2:
         switch (*(s32 *)(M(s32, a0, 0x11c))) {
         case 5:
-            (*(s32 (**)(s32, s32, s32))D_00108248)(6, 154, 0);
+            ArchiveReadAsync(6, 154, 0);
             break;
         case 6:
-            (*(s32 (**)(s32, s32, s32))D_00108248)(6, 155, 0);
+            ArchiveReadAsync(6, 155, 0);
             break;
         case 7:
-            (*(s32 (**)(s32, s32, s32))D_00108248)(6, 156, 0);
+            ArchiveReadAsync(6, 156, 0);
             break;
         }
         M(s32, v4, 0x8)++;
         break;
     case 3:
-        if ((*(s32 (**)(s32, s32, s32))D_00108248)(0, 0, 0)) {
-            vC = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 0);
-            *(s32 *)v4 = (*(s32 (**)(s32))D_00108104)(((u8 *)&vC));
-            M(s32, v4, 0x4) = (*(s32 (**)(s32, s32))D_00108110)(*(s32 *)(*(s32 *)D_00108384), 1);
-            (*(s32 (**)(s32))D_00108100)(*(s32 *)(*(s32 *)D_00108384));
+        if (ArchiveReadAsync(0, 0, 0)) {
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
+            *(s32 *)v4 = func_0010F748(((u8 *)&vC));
+            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0x8)++;
         }
         break;
     case 4:
-        (*(s32 (**)(s32, s32))D_0010222C)(125, ((u8 *)v10));
+        sdGetStatus(125, ((u8 *)v10));
         if (v10[0] == 2) {
             M(s32, v4, 0x8) = 0;
         }

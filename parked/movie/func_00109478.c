@@ -1,5 +1,6 @@
 // Parked: score 1210.
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[4];
@@ -134,15 +135,15 @@ void func_00109478(void) {
             }
             if (draw) {
                 drawLine(D_0010BED8[i].x, D_0010BED8[i].y, D_0010BED8[i].line);
-                (*((void (**)(s32)) 0x100594))(4);
-                (*((void (**)(u32, s32)) 0x10097C))(0xFFFFFFFFu, 0x100000);
+                njControl3D(4);
+                njSetConstantAttr(0xFFFFFFFFu, 0x100000);
                 D_0010D0C0.a = D_0010BED8[i].alpha;
                 D_0010D0C0.r = 1.0f;
                 D_0010D0C0.b = 1.0f;
                 D_0010D0C0.g = 1.0f;
-                (*((void (**)(Color *)) 0x100980))(&D_0010D0C0);
-                (*((void (**)(Sprite *, f32, s32, s32)) 0x100614))(&D_0010D098, 0.0f, 0, 0x22);
-                (*((void (**)(s32)) 0x100594))(0);
+                (*((void (**)(Color *)) njSetConstantMaterialSlot))(&D_0010D0C0);
+                (*((void (**)(Sprite *, f32, s32, s32)) njDrawSprite2DSlot))(&D_0010D098, 0.0f, 0, 0x22);
+                njControl3D(0);
             }
         }
     }

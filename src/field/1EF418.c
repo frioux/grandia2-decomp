@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct OccEntry {
     s16 timer;
@@ -44,7 +45,7 @@ typedef struct OccFoe {
     s32 moves;
 } OccFoe;
 
-OccChr *func_001D51C8(s32);
+OccChr *ChrTenantGet(s32);
 OccFoe *func_0020D248(s32);
 OccFoe *func_001CEE38(s32);
 s32 func_001F33D8(s16, s16, s32);
@@ -60,7 +61,7 @@ void func_001EF418(OccEntry *o) {
 
     switch (((OccChrMove *)((u8 *)(o) + 0x20))->target) {
     case 0: {
-        OccChr *c = func_001D51C8(a->id);
+        OccChr *c = ChrTenantGet(a->id);
         switch (a->mode) {
         case 0:
             if (c->moves != 0) {
@@ -151,7 +152,7 @@ void func_001EF418(OccEntry *o) {
         v[0] += lead->model->pos[0] - c->model->pos[0];
         v[1] += lead->model->pos[1] - c->model->pos[1];
         v[2] += lead->model->pos[2] - c->model->pos[2];
-        d = (*(f32 (**)(f32))0x101994)(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+        d = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
         if (d < a->speed) {
             c->flags &= ~0x40;
             func_001F33D8(1, 0xCE, 1);

@@ -11,13 +11,13 @@ typedef struct Area70Table {
     Area70 *areas;
 } Area70Table;
 
-extern Area70Table *D_00238EF8;
+extern Area70Table *evtAreas;
 
 void func_001E11B0(void) {
     s32 i;
-    s32 n = D_00238EF8->count;
+    s32 n = evtAreas->count;
     for (i = 0; i < n; i++) {
-        s32 *v = (s32 *)((u8 *)D_00238EF8->areas + i * 0x70 + 0x20);
+        s32 *v = (s32 *)((u8 *)evtAreas->areas + i * 0x70 + 0x20);
         *v++ = 0;
         *v++ = 0;
         *v = 0;

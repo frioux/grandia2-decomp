@@ -2,7 +2,7 @@
 
 extern s32 func_0020DD80(s16);
 
-void func_001EA8F8(void *arg0) {
+void OccScaleBackwardStart(void *arg0) {
     void *temp_s0;
     temp_s0 = arg0 + 0x20;
     if (func_0020DD80(*((s16 *) (((u8 *) temp_s0) + 4))) == 0) {

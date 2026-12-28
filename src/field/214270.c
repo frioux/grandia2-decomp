@@ -1,7 +1,7 @@
 #include "common.h"
 #include "battle.h"
 
-void func_00214270(f32 *in, f32 *out, s32 full) {
+void MtxTransform(f32 *in, f32 *out, s32 full) {
     f32 v[4];
     f32 *m = **(f32 ***)0x10200C;
 

@@ -1,5 +1,6 @@
 // Parked: score 955. The second parameter is moved to another register at entry.
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00187C28;
 extern s32 D_0018BA80;
@@ -8,10 +9,10 @@ void func_0017AD90(void) {
     s32 new_var;
     new_var = D_0018BA80;
     if (D_00187C28 != 0) {
-        (*((s32 (**)(s32, s32, s32)) 0x10199C))(new_var, 0, 0x564);
+        (*((s32 (**)(s32, s32, s32)) memsetSlot))(new_var, 0, 0x564);
         return;
     }
-    (*((s32 (**)()) 0x10199C))(new_var, 0, 0x258);
+    (*((s32 (**)()) memsetSlot))(new_var, 0, 0x258);
 }
 
 typedef struct {
@@ -54,7 +55,7 @@ void func_0017ADF0(s32 unused, s32 slot) {
                     *p-- = 0;
                 }
             }
-            (*(void (**)(char *, char *, s32))0x1019A0)(s->name, D_0018BA84->name, 0x20);
+            (*(void (**)(char *, char *, s32))memcpySlot)(s->name, D_0018BA84->name, 0x20);
             s->time = D_0018BA84->time;
             s->unk2C = D_0018BA84->unkD34;
             s->unk35 = D_0018BA84->unkD3E;
@@ -72,5 +73,5 @@ void func_0017ADF0(s32 unused, s32 slot) {
         func_0017AAD8(slot + 0x2000, 0);
         break;
     }
-    (*(void (**)(s32, s32, s32))0x10199C)(D_00187B2C, 0, 0x2400);
+    (*(void (**)(s32, s32, s32))memsetSlot)(D_00187B2C, 0, 0x2400);
 }

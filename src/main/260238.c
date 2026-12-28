@@ -17,7 +17,7 @@ extern s32 D_00420170;
 extern s32 D_002E70D4;
 extern volatile s32 D_002E70C8;
 extern u8 D_004202C0[];
-extern u8 D_004096F0[];
+extern u8 threadGp[];
 extern void func_0025FF98(void), func_0025FA38(void);
 extern s32 func_002608F8(void);
 extern s32 CreateThread(ThreadParam *);
@@ -43,7 +43,7 @@ void func_00260238(void) {
     p.stack = D_004202C0;
     p.stackSize = 0x800;
     p.priority = 1;
-    p.gp = D_004096F0;
+    p.gp = threadGp;
     p.option = 0;
     id = CreateThread(&p);
     D_00420170 = id;

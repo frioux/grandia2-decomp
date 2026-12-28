@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[8];
@@ -10,7 +11,7 @@ typedef struct {
 
 extern NJS_TEXLIST D_00187C60;
 extern NJS_TEXANIM D_0018C180[];
-extern Pad *D_00187C6C;
+extern Pad *titlePad;
 extern s32 D_00187A84;
 extern s32 D_00187A88;
 extern u32 D_00187A94;
@@ -28,10 +29,10 @@ extern void func_00182008(NJS_SPRITE *sprite);
 extern s32 func_00179B70(s16 arg0);
 extern s32 func_00179CD8(s32 mode);
 
-#define Draw (*(s32 (**)(NJS_SPRITE *, s32, f32, u32))0x100614)
-#define SetColor (*(void (**)(s32))0x10081C)
-#define Print (*(void (**)(s32, char *))0x100818)
-#define Format (*(void (**)(char *, char *, s32))0x101998)
+#define Draw (*(s32 (**)(NJS_SPRITE *, s32, f32, u32))njDrawSprite2DSlot)
+#define SetColor (*(void (**)(s32))njPrintColorSlot)
+#define Print (*(void (**)(s32, char *))njPrintCSlot)
+#define Format (*(void (**)(char *, char *, s32))sprintfSlot)
 
 void func_00182138(void) {
     NJS_SPRITE sprite;
@@ -75,7 +76,7 @@ void func_00182138(void) {
 }
 
 void func_00182318(void) {
-    if (D_00187C6C->pressed & 4) {
+    if (titlePad->pressed & 4) {
         func_00179B70(2);
         if (D_00187C1C == 0) {
             D_00187C24 = 0;
@@ -94,19 +95,19 @@ void func_00182318(void) {
             func_00179CD8(1);
         }
     }
-    if (D_00187C6C->pressed & 2) {
+    if (titlePad->pressed & 2) {
         func_00179B70(3);
         D_00187C20 = 1;
         D_00187C1C = 2;
     }
     if (D_00187C1C == 2) {
-        if ((D_00187C6C->pressed & 0x40) && (D_00187C6C->held & 0x200)) {
+        if ((titlePad->pressed & 0x40) && (titlePad->held & 0x200)) {
             func_00179B70(1);
             if (D_00187A94 != 0) {
                 D_00187A94--;
             }
         }
-        if ((D_00187C6C->pressed & 0x80) && (D_00187C6C->held & 0x200)) {
+        if ((titlePad->pressed & 0x80) && (titlePad->held & 0x200)) {
             func_00179B70(1);
             if (D_00187A94 < 0x80) {
                 D_00187A94++;

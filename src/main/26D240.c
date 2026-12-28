@@ -24,7 +24,7 @@ extern f32 D_002E76A8[];
 extern f32 D_002E76E8[];
 extern void func_0026CB20(f32 *, f32 *, f32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_002605A0(void);
-extern void func_0025D7C8(f32 *);
+extern void njTransposeMatrix(f32 *);
 extern void func_002605C8(void *, s32);
 extern void func_00260828(s32);
 
@@ -47,11 +47,11 @@ void func_0026D268(View *v) {
                   D_002E7184 + 2048.0f - 320.0f + v->cx, D_002E7188 + 2048.0f - 240.0f + v->cy,
                   1.0f, 65500.0f, v->fov, v->far);
     func_002605A0();
-    func_0025D7C8(D_002E7668);
+    njTransposeMatrix(D_002E7668);
     func_002605C8(D_002E7668, 4);
-    func_0025D7C8(D_002E76A8);
+    njTransposeMatrix(D_002E76A8);
     func_002605C8(D_002E76A8, 4);
-    func_0025D7C8(D_002E76E8);
+    njTransposeMatrix(D_002E76E8);
     func_002605C8(D_002E76E8, 4);
     func_00260828(0x6C);
 }

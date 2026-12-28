@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 face; /* 0xFF: none */
@@ -22,7 +23,7 @@ typedef struct {
     f32 b;
 } Argb;
 
-#define njSetConstantMaterial (*(void (**)(Argb *))0x100980)
+#define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
 extern Speaker D_00236D10[3];
 extern SpeakerAnims D_00240D90;
@@ -43,7 +44,7 @@ void func_001B90D0(void) {
     argb.b = 1.0f;
     argb.g = 1.0f;
     argb.r = 1.0f;
-    njSetConstantMaterial(&argb);
+    njSetConstantMaterialFn(&argb);
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

@@ -1,13 +1,7 @@
 /* PARKED at score 2565: same length; which saved registers hold two address halves and the two floats differs. */
 #include "common.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
 extern s32 gDebugPage;
 
 inline static u64 DebugFlagBit(u64 v, s32 n) {

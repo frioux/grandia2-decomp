@@ -1,4 +1,4 @@
-/* 625: attr stays in a2 on the disc and is shifted as 64 bits (dsrl); compare func_00258C10. */
+/* 625: attr stays in a2 on the disc and is shifted as 64 bits (dsrl); compare njDrawSprite3D. */
 #include "common.h"
 
 typedef struct {

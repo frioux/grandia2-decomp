@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -27,8 +28,8 @@ typedef struct  {
     s32 extra;
 } Obj1CD188;
 extern s32 D_00239E84;
-extern u8 D_00239E88;
-extern void func_001CE748(Obj1CD188 *o, s32 extra);
+extern u8 mapPolyHitFlags;
+extern void FldObjMoveCmdUpdate(Obj1CD188 *o, s32 extra);
 extern Floor1CD188 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
 extern void func_001CCBE0(Obj1CD188 *o, f32 speed);
 extern void func_001CCDA0(Obj1CD188 *o);
@@ -43,7 +44,7 @@ void func_001CD188(Obj1CD188 *o) {
     u32 touch;
     Model1CD188 *m;
     if (o->extra != 0) {
-        func_001CE748(o, o->extra);
+        FldObjMoveCmdUpdate(o, o->extra);
     }
     if (o->mode == 1) {
         Floor1CD188 *floor = o->floor;
@@ -60,7 +61,7 @@ void func_001CD188(Obj1CD188 *o) {
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     o->unk5 = 0;
     if (o->mode == 1) {
         if (o->flags & 4) {
@@ -80,7 +81,7 @@ void func_001CD188(Obj1CD188 *o) {
         x = o->velX;
         y = o->velY;
         z = o->velZ;
-        len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+        len = sqrtf(((x * x) + (y * y)) + (z * z));
         if (!(len < 0.01f)) {
             touch = (o->flags >> 10) & 3;
             if (touch & 2) {
@@ -89,7 +90,7 @@ void func_001CD188(Obj1CD188 *o) {
             if (touch != 0) {
                 D_00239E84 = touch;
                 o->floor = func_001DE748(o->model->pos, &o->velX, 40.0f);
-                o->unk5 = D_00239E88;
+                o->unk5 = mapPolyHitFlags;
             }
         }
     }
@@ -99,8 +100,8 @@ void func_001CD188(Obj1CD188 *o) {
     o->model->pos[0] += o->velX;
     o->model->pos[1] += o->velY;
     o->model->pos[2] += o->velZ;
-    o->speed = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
-    len = (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+    o->speed = sqrtf(((x * x) + (y * y)) + (z * z));
+    len = sqrtf((x * x) + (z * z));
     func_001CCBE0(o, len);
     func_001CCDA0(o);
     func_001CB900(o->model);

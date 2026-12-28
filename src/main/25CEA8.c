@@ -10,7 +10,7 @@ extern char D_003FCF98[];
 extern char D_003FCFB0[];
 extern char D_003FCFC8[];
 extern void func_002694B8(s32);
-extern s32 D_002E6BA0;
+extern s32 njCurrentMatrix;
 
 void njSetLight(void) {
     scePrintf(D_003FCF28);
@@ -44,12 +44,12 @@ void njSetLightRange(void) {
     scePrintf(D_003FCFC8);
 }
 
-void func_0025CF28(s32 arg0) {
+void njSetMatrix(s32 arg0) {
     s32 var_a0;
 
     var_a0 = arg0;
     if (var_a0 == 0) {
-        var_a0 = D_002E6BA0;
+        var_a0 = njCurrentMatrix;
     }
     func_002694B8(var_a0);
 }

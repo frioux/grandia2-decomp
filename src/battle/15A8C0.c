@@ -20,7 +20,7 @@ typedef struct {
     u8 options;
 } Flags;
 
-extern Flags D_00164F50;
+extern Flags btlOptions;
 extern s32 D_001656D8[];
 extern void func_0015D9B8(Actor *);
 extern s32 func_00159610(Actor *, s32, s32);
@@ -53,12 +53,12 @@ void func_0015A8C0(Actor *actor) {
         }
         return;
     }
-    if (!(D_00164F50.options & 0x10)) {
+    if (!(btlOptions.options & 0x10)) {
         func_0011A370(actor);
         func_0011A2C8(actor, 0x81);
         return;
     }
-    low = D_00164F50.options & 0xF;
+    low = btlOptions.options & 0xF;
     if (low == 0) {
         if (actor->behaviour == 0) {
             func_0011A370(actor);

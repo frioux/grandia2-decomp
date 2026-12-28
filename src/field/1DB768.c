@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_001DB768(f32 *p, f32 *box) {
+s32 ChrTenantAreaContains(f32 *p, f32 *box) {
     f32 x0 = box[0];
     f32 z0 = box[1];
     f32 x1 = box[2];

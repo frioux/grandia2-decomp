@@ -20,7 +20,7 @@ extern void func_00182AB8(s32, f32, s32);
 extern void func_00182B50();
 extern s32 D_00187B64;
 extern s32 D_00187B68;
-extern s32 D_00187C48;
+extern s32 titleTexList;
 extern s32 D_00187C50;
 extern s32 D_00187C70;
 extern s32 D_00187CB8;
@@ -136,12 +136,12 @@ void func_0017CE88(void) {
     D_00187B68 += 1;
     sp1C = &D_0018BF60;
     sp104 = (*(s32 *)((u8 *)(&D_00187C70) + 4));
-    sp18 = &D_00187C48;
+    sp18 = &titleTexList;
     sp10 = 1.0f;
     sp14 = 0;
     spC = 1.0f;
     sp8 = 0;
-    func_0017FDE8(&sp20, 0, &D_00187C48, &D_00187B64);
+    func_0017FDE8(&sp20, 0, &titleTexList, &D_00187B64);
     func_00180640(&sp3C, 0);
     func_00180640(&sp58, 0);
     func_00180640(&sp74, 0);
@@ -194,7 +194,7 @@ void func_0017CE88(void) {
     sp0 = temp_f0_2;
     temp_s0 = func_0017B1A0(temp_fp);
     temp_a0_2 = (*(u16 *)((u8 *)(temp_s0) + 0x26));
-    sp18 = &D_00187C48;
+    sp18 = &titleTexList;
     sp1C = &D_0018D130;
     func_00180BE0(temp_a0_2 >> 1, sp, 2, 4, 0xC1800000);
     temp_f0_3 = temp_f0_2 + 28.0f;
@@ -233,7 +233,7 @@ void func_0017CE88(void) {
             var_s3 = 0;
             var_s1 = 0;
 loop_25:
-            sp18 = &D_00187C48;
+            sp18 = &titleTexList;
             sp1C = &D_0018D130;
             sp0 = (*(s32 *)(sp + 0x2C));
             if (temp_s0_2 == 1) {

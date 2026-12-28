@@ -1,5 +1,6 @@
 /* Parked: score 95. The first loop multiplies into v1 where the disc uses v0. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 ident[16];
@@ -73,7 +74,7 @@ void *func_0015FAC8(u8 *file) {
     names = file + section->offset;
     for (k = 0; k < elf->shnum; k++) {
         section = (ElfSection *)(file + (elf->shentsize * k + elf->shoff));
-        if ((*(s32 (**)(void *, void *, s32))0x1019B0)(D_0016C248, names + section->name, 5) == 0) {
+        if ((*(s32 (**)(void *, void *, s32))strncmpSlot)(D_0016C248, names + section->name, 5) == 0) {
             u8 *rels = file + section->offset;
 
             for (j = 0; j < section->size / section->entsize; j++) {
