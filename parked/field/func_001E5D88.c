@@ -49,19 +49,10 @@ s32 func_001E5D88(SegIn *in, SegOut *out, s32 n) {
         if (d < 1.0f) {
             d = 1.0f;
         }
-//{
         dx = dx / d;
         dy = dy / d;
         dz = dz / d;
         if (d >= 1.0) {
-//|
-        dx /= d;
-        dy /= d;
-        dz /= d;
-        if (d >= 1.0) {
-//|
-        if (dx /= d, dy /= d, dz /= d, d >= 1.0) {
-//}
             cnt = (s32)(d + 0.5) + 1;
             for (k = 1; k < cnt; k++) {
                 out->x[j] = px + dx * k;
