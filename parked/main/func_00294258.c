@@ -1,4 +1,4 @@
-/* score 1030: the disc keeps a separate copy of the entry pointer for each field. */
+/* score 1020: the disc keeps a separate copy of the entry pointer for each field. */
 #include "common.h"
 
 typedef struct Menu {
@@ -37,8 +37,8 @@ Menu *func_00294258(char *title, char **labels, s32 *flags, s32 count, u32 width
     h = height;
     D_01144090[i].type = type;
     D_01144090[i].title = title;
-    D_01144090[i].labels = labels;
     D_01144090[i].flags = flags;
+    D_01144090[i].labels = labels;
     D_01144090[i].count = count;
     D_01144090[i].unk10 = 0;
     D_01144090[i].unk30 = 0;

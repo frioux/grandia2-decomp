@@ -1,4 +1,4 @@
-/* score 1310: register choice for the two texture words and their shared bits. */
+/* score 510: register choice for the two texture words and their shared bits. */
 #include "common.h"
 
 /* G: 8 */
@@ -17,11 +17,11 @@ u64 *func_0028FE98(u64 *p, s64 alpha) {
     second |= (u64)alpha << 56;
     first |= 1UL << 63;
     high = 0xD000UL << 19;
-    first |= ((u64)D_00401900 << 37) | high;
     first |= 1UL << 52;
     second |= ((u64)D_00401900 << 37) | high;
     second |= 1UL << 52;
     p[0] = 0x1000000000000009UL;
+    first |= ((u64)D_00401900 << 37) | high;
     p[1] = 0xE;
     p[2] = 0;
     p[3] = 0x3F;

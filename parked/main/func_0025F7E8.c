@@ -1,5 +1,6 @@
-/* score 270: the disc puts the shift of the second unsigned conversion elsewhere. */
+/* score 1015: the disc puts the shift of the second unsigned conversion elsewhere. */
 #include "common.h"
+#pragma cc 991111-01
 
 extern u8 D_0040FF70[];
 extern s32 D_002E6B00;
@@ -57,12 +58,12 @@ void func_0025F7E8(void) {
     }
 //|
     {
-        u32 a = D_002E70C0;
+        s32 a = D_002E70C0;
         u32 b;
 
         cpu = a * 100.0f / 9765.625f;
-        b = D_002E70C4;
         gpu = b * 100.0f / 9765.625f;
+        b = D_002E70C4;
     }
 //|
     cpu = 100.0f * D_002E70C0 / 9765.625f;

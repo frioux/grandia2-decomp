@@ -44,11 +44,11 @@ typedef struct {
     s32 unkC;
     void *unk10;
 } Pkt;
-s32 AddDmacHandler(s32, void *, s32);
+s32 func_002A4770(s32, void *, s32);
 void FlushCache(s32);
-void sceSifSetDChain(void);
-s32 sceSifSetReg(u32, u32);
-u32 sceSifGetReg(u32);
+void SifSetDChain(void);
+s32 SifSetReg(u32, u32);
+u32 SifGetReg(u32);
 s32 EnableDmac(s32);
 void DIntr(void);
 void EIntr(void);
@@ -90,23 +90,23 @@ void func_002A6B58(void) {
         *(volatile u32 *)0x1000E010 = i;
     }
     if (!(*(volatile u32 *)0x1000C000 & 0x100)) {
-        sceSifSetDChain();
+        SifSetDChain();
     }
-    _sceSifCmdDmacHandlerId = AddDmacHandler(5, _sceSifCmdIntrHandler, 0);
+    _sceSifCmdDmacHandlerId = func_002A4770(5, _sceSifCmdIntrHandler, 0);
     EnableDmac(5);
-    v = sceSifGetReg(0x80000000);
+    v = SifGetReg(0x80000000);
     _sceSifCmdData.iopbuf = (void *)v;
     if (v != 0) {
         _sceSifCmdInitPkt.buf = _sceSifCmdPktBuf;
         sceSifSendCmd(0x80000000, &_sceSifCmdInitPkt, 0x14, 0, 0, 0);
         return;
     }
-    while (!(sceSifGetReg(4) & 0x20000)) {
+    while (!(SifGetReg(4) & 0x20000)) {
     }
-    v = sceSifGetReg(2);
+    v = SifGetReg(2);
     _sceSifCmdData.iopbuf = (void *)v;
-    sceSifSetReg(0x80000000, v);
-    sceSifSetReg(0x80000001, (u32)&_sceSifCmdData);
+    SifSetReg(0x80000000, v);
+    SifSetReg(0x80000001, (u32)&_sceSifCmdData);
     _sceSifCmdInitPkt.buf = _sceSifCmdPktBuf;
     _sceSifCmdInitPkt.hdr.opt = 0;
     sceSifSendCmd(0x80000002, &_sceSifCmdInitPkt, 0x14, 0, 0, 0);

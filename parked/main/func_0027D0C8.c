@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 860 */
+/* score 840 */
 #include "common.h"
 
 typedef struct _sif_rpc_data {
@@ -195,9 +195,9 @@ s32 func_0027D0C8(s32 port, s32 slot, u8 *addr) {
     if (sceSifCallRpc(&_scePadClient, 1, 0, r, 0x80, r, 0x80, 0, 0) < 0) {
         return 0;
     }
+    _scePadPortTable[port][slot].dmaId = 0;
     _scePadPortTable[port][slot].open = 1;
     D_01140880[port][slot].count = 0;
-    _scePadPortTable[port][slot].dmaId = 0;
     _scePadPortTable[port][slot].iopAddr = (u8 *)r->port.iopAddr;
     _scePadPortTable[port][slot].padArea = (ScePadData *)addr;
     _scePadPortTable[port][slot].actBuf = &D_01140880[port][slot];

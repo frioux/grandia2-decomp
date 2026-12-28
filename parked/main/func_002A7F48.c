@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 1445 */
+/* score 1425 */
 #include "common.h"
 typedef struct sceSifCmdHdr {
       u32 psize : 8;
@@ -14,7 +14,7 @@ typedef struct sceSifDmaData {
       u32 size;
       u32 mode;
 } sceSifDmaData;
-u32 sceSifSetDma(sceSifDmaData *sdd, s32 len);
+u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 typedef struct _sif_rpc_data {
       void *paddr;
       u32 pid;
@@ -109,7 +109,7 @@ void func_002A7F48(sceSifServeData *sd) {
     void *rec;
     s32 len;
     s32 count;
-    s32 id;
+    u8 id;
     s32 i;
     len = 0;
     rec = sd->func(sd->fno, sd->buff, sd->size);
@@ -152,7 +152,7 @@ void func_002A7F48(sceSifServeData *sd) {
     dmat[count].mode = 0;
     count++;
     do {
-        id = sceSifSetDma(dmat, count);
+        id = SifSetDma(dmat, count);
         if (id == 0) {
             for (i = 0x100000; i != -1; i--) {
             }

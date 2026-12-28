@@ -1,4 +1,4 @@
-/* score 290: the queue head is read later and the delay slot after it is found empty. */
+/* score 285: the queue head is read later and the delay slot after it is found empty. */
 /* volatile in delay slots */
 #include "common.h"
 
@@ -33,12 +33,12 @@ inline static void disable(void) {
 void sceSifRegisterRpc(Server *server, u32 command, void *function, void *buffer, void *cancel, void *cancel_buffer, Queue *queue) {
     Server *last;
     Server *temp_new;
+    server->command = command;
     disable();
     server->next = 0;
     server->link = 0;
     server->cancel = cancel;
     server->cancel_buffer = cancel_buffer;
-    server->command = command;
     server->function = function;
     server->buffer = buffer;
     server->queue = queue;

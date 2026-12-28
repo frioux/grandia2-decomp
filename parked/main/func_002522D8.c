@@ -1,4 +1,4 @@
-/* score 1030: the addresses of the record's name, entry and info are formed differently. */
+/* score 905: the addresses of the record's name, entry and info are formed differently. */
 #include "common.h"
 
 typedef struct {
@@ -71,8 +71,8 @@ StreamSlot *func_002522D8(const char *name) {
         slot->unk1 = 0;
         slot->entry = *e;
     }
-    slot->id = id;
     slot->size = slot->entry->size;
+    slot->id = id;
     slot->unk18 = 0;
     slot->sectors = (slot->size + 0x7FF) >> 11;
     return slot;

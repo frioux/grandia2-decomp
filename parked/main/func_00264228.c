@@ -1,4 +1,4 @@
-/* score 800: register assignment in the batch loop and the view-changed flag differ. */
+/* score 410: register assignment in the batch loop and the view-changed flag differ. */
 #include "common.h"
 
 typedef struct  {
@@ -71,8 +71,8 @@ void func_00264228(Model *m, s32 clip) {
     size = 5;
     if (D_00845C68 != m->view) {
         D_00845C68 = m->view;
-        D_00820D00.changed = 1;
         changed = 1;
+        D_00820D00.changed = 1;
     } else {
         D_00820D00.changed = 0;
         changed = 0;
@@ -90,8 +90,8 @@ void func_00264228(Model *m, s32 clip) {
         func_00261130(m->format);
     } else {
         u32 clamp = mesh->clamp;
-        D_002E7190 = clamp & 0xF;
         D_002E718C = (clamp >> 4) & 0xF;
+        D_002E7190 = clamp & 0xF;
     }
     flags = mesh->flags;
     if (((((s32) flags) >> 2) & 1) != clip) {

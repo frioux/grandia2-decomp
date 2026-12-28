@@ -37,3 +37,12 @@ void func_00260A40(void) {
     D_00820B98 = 0;
     D_00820BA8 = p;
 }
+
+extern s32 D_00820B98;
+
+s32 func_00260A70(void) {
+    s32 ret;
+
+    D_00820B98 = 0;
+    return ret;
+}

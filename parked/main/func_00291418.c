@@ -1,4 +1,4 @@
-/* score 165: order of the button words written for each report. */
+/* score 60: order of the button words written for each report. */
 #include "common.h"
 /* G: 8 */
 
@@ -34,15 +34,15 @@ void func_00291418(void) {
         buttons = D_00401AC0.buttons;
         {
             s32 down = buttons & (buttons ^ D_00401934);
-            D_00401934 = buttons;
             pressed |= down;
-            D_00401930 = buttons;
             D_00401938 = down;
+            D_00401934 = buttons;
+            D_00401930 = buttons;
         }
         if (!((D_003F9F20.x == D_00401AC0.dx) && (D_003F9F20.y == D_00401AC0.dy))) {
             D_003F9F20.x += D_00401AC0.dx;
-            D_003F9F20.y += D_00401AC0.dy;
             D_003F9F20.moved = 1;
+            D_003F9F20.y += D_00401AC0.dy;
             if (D_003F9F20.x < 0) {
                 D_003F9F20.x = 0;
             } else

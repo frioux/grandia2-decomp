@@ -1,5 +1,6 @@
-/* score 735: the disc does not hoist the address of the next field out of the loop. */
+/* score 585: the disc does not hoist the address of the next field out of the loop. */
 #include "common.h"
+#pragma oldas
 
 typedef struct {
     s32 unk0;
@@ -8,7 +9,7 @@ typedef struct {
     s32 flags;
     s32 x;
     s32 y;
-    s32 w;
+    s64 w;
     s32 h;
     s32 title;
 } Window;

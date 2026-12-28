@@ -1,4 +1,4 @@
-/* score 1410: load order when the node is set up, and register choice around the matrix copy. */
+/* score 850: load order when the node is set up, and register choice around the matrix copy. */
 #include "common.h"
 
 typedef struct  {
@@ -12,7 +12,7 @@ typedef struct  {
     u8 pad20[4];
     s32 unk24;
     u8 pad28[8];
-    u32 *packet;
+    u32 packet;
 } Node;
 typedef struct  {
     f32 x;
@@ -144,8 +144,8 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     entry->unk64 = 1;
     entry->node = node;
     entry->matrix = *D_002E6BA0;
-    entry->kind = 0x1A;
     entry->unk48 = D_002E7154;
+    entry->kind = 0x1A;
     entry->unk44 = D_00845C68;
     if (node->flags & 4) {
         entry->pos[0] = sprite->x;

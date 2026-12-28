@@ -1,5 +1,5 @@
-/* score 380: the order of some divisions and two sums. */
 #include "common.h"
+#pragma cc 991111-01
 
 typedef f32 Matrix[4][4];
 
