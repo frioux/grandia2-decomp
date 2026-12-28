@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 2352 */
+/* score 2162 */
 #include "common.h"
 typedef struct sceSifCmdHdr {
       u32 psize : 8;

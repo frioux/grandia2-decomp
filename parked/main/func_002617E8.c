@@ -1,4 +1,4 @@
-/* score about 1900: the addressing of the previous corner (-0x24 from the current one) differs. */
+/* score 1845: the addressing of the previous corner (-0x24 from the current one) differs. */
 #include "common.h"
 
 typedef struct {

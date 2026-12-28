@@ -1,4 +1,4 @@
-/* score about 2500: register allocation of the clamps and the packet addresses. */
+/* score 2895: register allocation of the clamps and the packet addresses. */
 #include "common.h"
 
 extern u64 D_00820F80[];

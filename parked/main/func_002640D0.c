@@ -1,4 +1,4 @@
-/* score about 1850: register choice for the packet and the order of the constant stores. */
+/* score 1485: register choice for the packet and the order of the constant stores. */
 #include "common.h"
 
 typedef struct  {
