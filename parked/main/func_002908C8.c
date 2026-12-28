@@ -1,0 +1,46 @@
+/* score 250: the set-up of the corners is scheduled differently. */
+#include "common.h"
+/* G: 8 */
+
+extern s32 D_00401908;
+extern s32 D_0040190C;
+
+u64 *func_002908C8(u64 *packet, s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b) {
+    s32 x1 = (x + 0x800) - (D_00401908 >> 1);
+    s32 y1 = ((y >> 1) + 0x800) - (D_0040190C >> 2);
+    s32 x2 = (x1 + w) << 4;
+    s32 y2 = (y1 + (h >> 1)) << 4;
+    s32 temp_new;
+    x1 <<= 0x2;
+    y1 <<= 4;
+    packet[0] = 0x1000000000000003UL;
+    packet[1] = 0xE;
+    packet[2] = 0x5900000064UL;
+    packet[3] = 0x42;
+    packet[4] = 0x30000;
+    packet[5] = 0x47;
+    packet[6] = 1;
+    packet[7] = 0x1A;
+    packet[8] = 0x40A3400000000001UL;
+    packet[9] = 0x4141;
+    ((u32 *) packet)[20] = 0xFF;
+    ((u32 *) packet)[21] = 0x40;
+    ((u32 *) packet)[22] = 0x20;
+    ((u32 *) packet)[23] = 0x80;
+    x1 <<= 0x2;
+    y1 <<= 4;
+    ((u32 *) packet)[24] = x1;
+    ((u32 *) packet)[25] = y1;
+    ((u32 *) packet)[26] = 0xFFFFFF;
+    ((u32 *) packet)[27] = 0;
+    ((u32 *) packet)[28] = r;
+    ((u32 *) packet)[29] = g;
+    ((u32 *) packet)[30] = b;
+    ((u32 *) packet)[31] = 0x3F;
+    ((u32 *) packet)[32] = x2;
+    ((u32 *) packet)[33] = y2;
+    ((u32 *) packet)[34] = 0xFFFFFF;
+    ((u32 *) packet)[35] = 0;
+    temp_new = packet + 18;
+    return temp_new;
+}
