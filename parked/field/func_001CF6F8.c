@@ -1,4 +1,5 @@
-/* Score 575: the constant 5 and the stride 20 are hoisted differently. */
+/* Score 210: right length; which registers hold the looked-up object and its
+ * model, and one loop-bound instruction. */
 #include "common.h"
 
 typedef struct {
@@ -49,8 +50,9 @@ void func_001CF6F8(void) {
             f32 step;
             s32 k;
             s32 end;
-            o->follow = 5;
-            end = place + 5;
+            k = 5;
+            o->follow = k;
+            end = place + k;
             dx = to[0] - from[0];
             dz = to[1] - from[1];
             step = (*(f32 (**)(f32))0x101994)((((dx / 5.0f) * (dx / 5.0f)) + ((dz / 5.0f) * (dz / 5.0f))) + ((dz / 5.0f) * (dz / 5.0f)));
