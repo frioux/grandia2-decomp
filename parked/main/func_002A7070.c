@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 775: register choice in the copy of the packet and the reloads of its code word. */
+/* score 280: registers of the packet pointer and of the handler function. */
 #include "common.h"
 
 typedef struct {
@@ -42,20 +42,24 @@ s32 func_002A7070(void) {
     CmdData *data = &D_01149E98;
 
     __asm__ volatile("ei");
-    source = (s128 *) data->packet;
-    size = ((Header *) source)->psize;
-    if (size == 0) {
-        return 0;
+    {
+        volatile Header *p = (volatile Header *) data->packet;
+
+        size = p->psize;
+        if (size == 0) {
+            return 0;
+        }
+        size = (size + 0xF) / 16;
+        p->psize = 0;
+        source = (s128 *) p;
     }
-    size = (size + 0xF) / 16;
-    *(u8 *) source = 0;
     copy = packet;
     for (i = 0; i < size; i++) {
         *copy++ = *source++;
     }
     iSifSetDChain();
     if (((volatile Header *) packet)->code < 0) {
-        s32 code = ((Header *) packet)->code & 0x7FFFFFFF;
+        s32 code = ((volatile Header *) packet)->code & 0x7FFFFFFF;
 
         if (code < data->systemCount) {
             handler = &data->system[code];
@@ -64,8 +68,10 @@ s32 func_002A7070(void) {
             }
         }
     } else {
-        if (((Header *) packet)->code < data->userCount) {
-            handler = &data->user[((Header *) packet)->code];
+        s32 code = ((volatile Header *) packet)->code;
+
+        if (code < data->userCount) {
+            handler = &data->user[code];
             if (handler->function != 0) {
                 handler->function(packet, handler->data);
             }
