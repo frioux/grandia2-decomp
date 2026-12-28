@@ -1,4 +1,4 @@
-/* Score 1450: 8 instructions longer than the disc. */
+/* Score 240: only the order of the two index multiplications differs. */
 #include "common.h"
 
 typedef struct  {

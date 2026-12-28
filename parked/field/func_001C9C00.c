@@ -1,9 +1,9 @@
-/* Score 305: right length; registers, operands or order differ. */
+/* Score 50: the registers of the skill table and the running total are swapped. */
 #include "common.h"
 
 typedef struct {
     u8 pad0[0x44];
-    s32 book;
+    u32 book;
     u8 pad48[8];
 } Item1C9C00;
 
@@ -49,10 +49,11 @@ s32 func_001C9C00(s16 id, s16 slot) {
     s32 i;
     s32 level;
     s32 cost;
-    if (((unsigned long) items[id].book) == (-1)) {
+    cost = items[id].book;
+    if (cost == 0xFFFFFFFF) {
         return -1;
     }
-    set = &sets[((Book1C9C00 *) (((u8 *) items) + items[id].book))->index];
+    set = &sets[((Book1C9C00 *) (((u8 *) items) + cost))->index];
     skill = &skills[set->slot[slot].skill];
     total = 0;
     for (i = 0; i < 18; i++) {
