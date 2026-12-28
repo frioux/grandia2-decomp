@@ -232,7 +232,8 @@ class Engine:
                     pass            # not a string: the compiler will say so
             data = text.encode()
             nosched = int(bool(compile_py.NOSCHED.search(text))) \
-                + 2 * (compile_py.optimisation(text, self.binary.name) == "-O0")
+                + 2 * (compile_py.optimisation(text, self.binary.name) == "-O0") \
+                + 4 * bool(compile_py.SLOT_VOLATILE.search(text))
             out.append(f"J {job} {g} {nosched} {len(data)} {' '.join(names)}\n")
             self._write("".join(out).encode() + data)
             self.process.stdin.flush()

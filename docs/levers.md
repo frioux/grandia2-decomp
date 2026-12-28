@@ -30,6 +30,11 @@ in the source:
 A float instruction that gcc itself put in a slot is moved back in front of its
 branch (not for a branch-likely, which annuls the slot).
 
+Part of the library code does have volatile loads in slots (libcdvd's N
+commands load the semaphore in `SignalSema`'s slot, `sceGsSyncPath` its
+registers). Such a file says `#pragma slot_volatile` on a line of its own, which
+lifts that one row for it.
+
 gcc marks a volatile access with a commented `.set volatile`, so a hardware
 register written just before a call needs only its `volatile` type: no `asm`
 barrier. If something else was set up before the store (an argument), the
