@@ -33,3 +33,62 @@ top:
         func_002345F0(node->next, arg1);
     }
 }
+
+typedef struct {
+    s32 unk0;
+    u8 pad4[0x3C];
+    u16 refs;
+} S234328Tex;
+
+typedef struct {
+    u8 pad0[8];
+    S234328Tex *tex;
+} S234278Entry;
+
+typedef struct {
+    S234278Entry *entries;
+    s32 count;
+} S234278;
+
+typedef struct {
+    u8 pad0[0x2C];
+    void *tree;
+    u8 pad30[0x34];
+    S234278 *set;
+} S2346A8;
+
+extern S234328Tex *func_00234328(s32);
+void func_002345F0(S2345F0 *, s32);
+
+s32 func_002346A8(S2346A8 *obj, s32 oldId, s32 newId) {
+    S234278 *set;
+    S234278Entry *entry;
+    S234328Tex *oldTex;
+    S234328Tex *newTex;
+    s32 i;
+
+    if (obj != 0) {
+        set = obj->set;
+        oldTex = func_00234328(oldId);
+        if (oldTex == 0) {
+            return 0;
+        }
+        for (i = 0; i < set->count; i++) {
+            entry = &set->entries[i];
+            if (entry->tex == oldTex) {
+                newTex = func_00234328(newId);
+                if (newTex == 0) {
+                    return 0;
+                }
+                entry->tex = newTex;
+                if (oldTex->refs != 0) {
+                    oldTex->refs--;
+                }
+                newTex->refs++;
+                func_002345F0((S2345F0 *)obj->tree, i);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
