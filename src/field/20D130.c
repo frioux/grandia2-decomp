@@ -53,6 +53,7 @@ s32 func_0020D130(s32 id) {
                 D_00239840.count--;
             }
         }
+        return 0;
     }
     return 0;
 }

@@ -17,7 +17,7 @@ s32 func_00234188(u8 *p, s32 size) {
             func_00233D00(p);
         }
         if (((S234188 *)p)->tag == 0x4332364C) {
-            buf = (void *)(*(s32 (**)(s32))0x1017A8)(((S234188 *)p)->data);
+                        buf = (void *)(*(s32 (**)(s32))0x1017A8)(((S234188 *)p)->data);
             (*(void (**)(void *, u8 *))0x103E30)(buf, p + 0xC);
             func_00233D00(buf);
             (*(void (**)(void *))0x101798)(buf);
