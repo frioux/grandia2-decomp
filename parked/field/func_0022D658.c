@@ -1,4 +1,4 @@
-/* score 85 - near miss, loop induction base and fp register order */
+/* score 70 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -30,9 +30,11 @@ void func_0022D658(void) {
     u32 i;
     S23B6A8 *q;
     S23B6A8 *base;
+    int new_var2;
     f32 w;
+    new_var2 = 0;
     base = D_0023B6A8;
-    for (i = 0; i < 3; i++) {
+    for (i = new_var2; i < 3; i++) {
         new_var = &D_0023B7C8[i];
         q = base;
         do {
@@ -43,7 +45,9 @@ void func_0022D658(void) {
         }
         while (q < (&base[12]));
     }
-    w = ((D_00249860->unk4 * D_00249860->unkC) * 2.2745099f) + 30.0f;
+    w = D_00249860->unk4;
+    w = w * D_00249860->unkC;
+    w = (w * 2.2745099f) + 30.0f;
     D_0023B528[6].x = w;
     D_0023B528[7].x = w;
     (*((void (**)(S23B528 *, s32, s32)) 0x1005E4))(&D_0023B528[4], 4, 1);

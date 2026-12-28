@@ -1,4 +1,4 @@
-/* score 10 - same size, a few registers or instructions in another order */
+/* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -44,6 +44,7 @@ void func_0021B808(S21B808 *obj) {
     S21B808Part *part;
     s32 index;
     f32 time;
+    void (*new_var3)(void);
     f32 v[4];
     s32 *new_var;
     f32 half;
@@ -79,8 +80,8 @@ void func_0021B808(S21B808 *obj) {
     model->position[1] = v[1] - part->height;
     new_var = (s32 *) 0x10080C;
     model->position[2] = v[2];
-    (*(s32 (**)(void)) 0x10080C)();
-    ((void (*)(void)) (*((s32 *) 0x10087C)))();
+    (new_var3 = (void (*)(void)) (*((s32 *) 0x10087C)))();
+    (*((s32 (**)(void)) 0x10080C))();
     ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, model->position);
     ((void (*)(s32, s32, s32, s32)) (*((s32 *) 0x100920)))(0, model->unk14, model->unk18, model->unk1C);
     half = (obj->size * 0.025f) * 0.5f;

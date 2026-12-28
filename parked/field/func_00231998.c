@@ -1,4 +1,4 @@
-/* score 1015 - 1 instructions fewer than the disc, so the shape of the code differs */
+/* score 725 - colour constant and store order */
 #include "common.h"
 
 typedef struct {
