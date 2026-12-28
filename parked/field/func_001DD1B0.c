@@ -40,8 +40,8 @@ extern AreaList *D_00238EF0;
 
 s32 func_001E0B60(void);
 Area *func_001E1B18(s32);
-void func_00214448(Vec4 *);
-void func_002144A8(s32, s32, s32);
+void FieldMatrixTranslate(Vec4 *);
+void FieldMatrixRotate(s32, s32, s32);
 void func_002148A8(Vec4 *, Vec4 *);
 
 /* Lists the solid areas near a sphere. */
@@ -76,8 +76,8 @@ void func_001DD1B0(f32 *pos, f32 r) {
                 ofs.z = a->ofs[2];
                 ofs.w = 1.0f;
                 (*(void (**)(s32))0x100A98)(0);
-                func_00214448(&at);
-                func_002144A8(a->rot[0], a->rot[1], a->rot[2]);
+                FieldMatrixTranslate(&at);
+                FieldMatrixRotate(a->rot[0], a->rot[1], a->rot[2]);
                 func_002148A8(&ofs, &ofs);
                 x = ofs.x;
                 y = ofs.y;

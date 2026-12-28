@@ -4,9 +4,9 @@ extern f32 D_00249480[4];
 extern s32 D_00239E0C;
 extern u8 *D_0023AF50;
 extern void func_002148A8(f32 *, f32 *);
-extern void func_00214658(f32 *);
+extern void FieldNodeTranslate(f32 *);
 extern void func_002146B0(s32, s32, s32);
-extern void func_002146B8(u8 *);
+extern void FieldNodeScale(u8 *);
 #pragma cc 991111-01
 
 void func_0021AC10(s32 flat) {
@@ -24,7 +24,7 @@ void func_0021AC10(s32 flat) {
     v[2] = 0.0f;
     func_002148A8(v, v);
     (*(void (**)(s32))0x100A98)(0);
-    func_00214658(v);
+    FieldNodeTranslate(v);
     x = D_00249480[0];
     y = v[1];
     z = v[2];
@@ -39,5 +39,5 @@ void func_0021AC10(s32 flat) {
         func_002146B0(-pitch, 0, 0);
         func_002146B0(0, yaw, 0);
     }
-    func_002146B8(D_0023AF50 + 0x24);
+    FieldNodeScale(D_0023AF50 + 0x24);
 }

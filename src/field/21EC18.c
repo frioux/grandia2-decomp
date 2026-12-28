@@ -1,41 +1,28 @@
 #include "common.h"
+#include "field_node.h"
 #pragma oldas
 
-typedef struct S21EC18 {
-    u16 flags;
-    u8 pad2[2];
-    s32 state;
-    struct S21EC18 *link;
-    u8 unkC[0xC];
-    u8 unk18[0xC];
-    u8 unk24[0xC];
-    struct S21EC18 *child;
-    struct S21EC18 *next;
-} S21EC18;
-extern void func_00214658(u8 *);
-extern void func_00214698(u8 *);
-extern void func_002146B8(u8 *);
 
-s32 func_0021EC18(S21EC18 *node, S21EC18 *target, void *arg) {
+s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, void *arg) {
     s32 state;
     void (*pop)(void);
     retry:
     do {
         state = node->state;
-        if (node->flags & 0x1000) {
-            node = node->link;
+        if (node->flags & FIELD_NODE_BOUNDS) {
+            node = node->u.link;
             goto retry;
         }
 
         (*((void (**)(void)) 0x10087C))();
         if (!(state & 1)) {
-            func_00214658(node->unkC);
+            FieldNodeTranslate(node->pos);
         }
         if (!(state & 2)) {
-            func_00214698(node->unk18);
+            FieldNodeRotate(node->angle);
         }
         if (!(state & 4)) {
-            func_002146B8(node->unk24);
+            FieldNodeScale(node->scale);
         }
         if (node == target) {
             ((void (*)(void *)) *(s32 *) 0x1006C0)(arg);
@@ -43,7 +30,7 @@ s32 func_0021EC18(S21EC18 *node, S21EC18 *target, void *arg) {
             pop();
             return 1;
         }
-        if (node->child != 0 && func_0021EC18(node->child, target, arg) == 1) {
+        if (node->child != 0 && FieldNodeGetMatrix(node->child, target, arg) == 1) {
             pop = *(void (**)(void)) 0x10080C;
             pop();
             return 1;

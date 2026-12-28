@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_00214448(void);
+extern void FieldMatrixTranslate(void);
 
-void func_00214658(void) {
-    func_00214448();
+void FieldNodeTranslate(void) {
+    FieldMatrixTranslate();
 }

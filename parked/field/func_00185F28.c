@@ -57,7 +57,7 @@ s32 func_0019C2F8(void);
 SoundSource *func_0019C2C0(s32 index);
 void func_00232880(Vector *position, Vector *size, u32 colour);
 void func_00232BD8(Vector *from, Vector *to, u32 colour);
-void func_00214658(Vector *position);
+void FieldNodeTranslate(Vector *position);
 void func_002146B0(s32 pitch, s32 yaw, s32 roll);
 void func_002147A0(s32 angle, f32 *sine, f32 *cosine);
 void func_002148A8(Vertex *out, Vertex *in);
@@ -161,7 +161,7 @@ void func_00185F28(void) {
                 }
                 (*((void (**)()) 0x10087C))(i);
                 angle = 0;
-                func_00214658(&position);
+                FieldNodeTranslate(&position);
                 func_002146B0(pitch, yaw, 0);
                 for (i = 0; i < 17; i++) {
                     func_002147A0(angle, &sine, &cosine);

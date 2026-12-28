@@ -1,15 +1,15 @@
 #include "common.h"
 
-extern void func_002144A8(void);
+extern void FieldMatrixRotate(void);
 extern void func_00214630(f32, f32, f32);
 extern s32 D_002450E0;
 extern s32 D_002450F0;
 
 void func_002146B0(void) {
-    func_002144A8();
+    FieldMatrixRotate();
 }
 
-void func_002146B8(void) {
+void FieldNodeScale(void) {
     (*(void (**)(void))0x10093C)();
 }
 

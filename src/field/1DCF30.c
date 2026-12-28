@@ -34,8 +34,8 @@ typedef struct Box {
 extern Vec4 D_00238DF8[];
 extern Vec4 D_00246E78[];
 
-void func_00214448(f32 *);
-void func_002144A8(s32, s32, s32);
+void FieldMatrixTranslate(f32 *);
+void FieldMatrixRotate(s32, s32, s32);
 void func_00214630(f32, f32, f32);
 void func_002148A8(Vec4 *, Vec4 *);
 void func_001DCDF8(Box *, s32, s32, s32);
@@ -67,10 +67,10 @@ void func_001DCF30(Box *o) {
     pos.y = y;
     pos.z = z;
     (*(void (**)(s32))0x100A98)(0);
-    func_00214448(&pos.x);
+    FieldMatrixTranslate(&pos.x);
     if (flags & 4) {
-        func_002144A8(o->rx, o->ry, o->rz);
-        func_00214448(o->offset);
+        FieldMatrixRotate(o->rx, o->ry, o->rz);
+        FieldMatrixTranslate(o->offset);
     }
     {
         f32 sx = o->scale[0];

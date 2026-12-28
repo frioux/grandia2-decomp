@@ -53,11 +53,11 @@ extern s32 (*D_0023AF28[2])(f32 *, f32);
 extern void func_002170A0(void);
 extern void func_002148B0();
 extern void func_00214410();
-extern void func_00214658();
-extern void func_00214698();
-extern void func_002146B8();
+extern void FieldNodeTranslate();
+extern void FieldNodeRotate();
+extern void FieldNodeScale();
 extern S216FB0 *func_00217028(S217190 *, s32);
-extern void func_002174F0(void *);
+extern void FieldNodeDraw(void *);
 extern void func_002178F0();
 extern u8 func_00219428(f32 *, f32);
 extern void func_00219698(void);
@@ -93,14 +93,14 @@ void func_00217190(S217190 *obj) {
             func_00214410(obj->child);
         }
         if (!(mask & 1)) {
-            func_00214658(obj->unk8);
+            FieldNodeTranslate(obj->unk8);
         }
         if (!(mask & 2)) {
-            func_00214698(obj->unk14);
+            FieldNodeRotate(obj->unk14);
         }
         if (!(mask & 4)) {
             D_0023AF10 = 1;
-            func_002146B8(obj->unk20);
+            FieldNodeScale(obj->unk20);
         }
         found = 0;
         if (flags & 0x400) {
@@ -132,7 +132,7 @@ void func_00217190(S217190 *obj) {
                     func_00219698();
                     func_002148B0(obj->matrix);
                     if (!found) {
-                        func_002174F0(obj->matrix);
+                        FieldNodeDraw(obj->matrix);
                     } else {
                         D_0023AF54 = frames[0];
                         D_0023AF58 = ((S216FB0 *) frames)->unk8;

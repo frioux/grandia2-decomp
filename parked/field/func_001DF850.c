@@ -25,8 +25,8 @@ extern f32 D_00246DF8[4];
 extern f32 D_00246E08[4];
 extern f32 D_00246E18[4];
 
-void func_00214448(f32 *);
-void func_002144A8(s32, s32, s32);
+void FieldMatrixTranslate(f32 *);
+void FieldMatrixRotate(s32, s32, s32);
 void func_002148A8(f32 *, f32 *);
 f32 func_00214870(f32);
 
@@ -111,8 +111,8 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
             p = put(D_00246DF8, nx, ny, nz);
             p[2] = 0;
             (*(void (**)(s32))0x100A98)(0);
-            func_00214448(D_00246E18);
-            func_002144A8(o->turn[0], o->turn[1], o->turn[2]);
+            FieldMatrixTranslate(D_00246E18);
+            FieldMatrixRotate(o->turn[0], o->turn[1], o->turn[2]);
             func_002148A8(D_00246DF8, D_00246DF8);
             GET(p, D_00246DF8, nx, ny, nz);
             func_002148A8(D_00246E08, D_00246DF8);

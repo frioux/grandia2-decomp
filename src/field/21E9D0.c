@@ -92,12 +92,12 @@ extern s32 D_0023AF54;
 extern s32 D_0023AF58;
 extern s8 D_0023AF4C;
 extern void func_00214410(void *);
-extern void func_00214658(void *);
-extern void func_00214698(void *);
-extern void func_002146B8(void *);
+extern void FieldNodeTranslate(void *);
+extern void FieldNodeRotate(void *);
+extern void FieldNodeScale(void *);
 extern S21EAC8Motion *func_00216FB0(S21EAC8Obj *, s16);
-extern s32 func_0021EC18(void *, void *, void *);
-extern void func_0021ED48(void *, void *, void *);
+extern s32 FieldNodeGetMatrix(void *, void *, void *);
+extern void FieldNodeGetMotionMatrix(void *, void *, void *);
 
 void func_0021EAC8(S21EAC8 *node) {
     S21EAC8Obj *obj;
@@ -113,13 +113,13 @@ void func_0021EAC8(S21EAC8 *node) {
     (*(s32 (**)(void))0x10087C)();
     mask = ~mask;
     if (mask & 1) {
-        func_00214658(obj->unk8);
+        FieldNodeTranslate(obj->unk8);
     }
     if (mask & 2) {
-        func_00214698(obj->unk14);
+        FieldNodeRotate(obj->unk14);
     }
     if (mask & 4) {
-        func_002146B8(obj->unk20);
+        FieldNodeScale(obj->unk20);
     }
     found = 0;
     if (obj->flags & 0x400) {
@@ -127,14 +127,14 @@ void func_0021EAC8(S21EAC8 *node) {
         found = motion != 0;
     }
     if (!found) {
-        func_0021EC18(obj->child, node->target, &node->arg);
+        FieldNodeGetMatrix(obj->child, node->target, &node->arg);
     } else {
         D_0023AF1A = (motion->unkA.half >> 6) & 3;
         D_0023AF54 = motion->unk0;
         D_0023AF58 = motion->unk8;
         D_0023AF4C = motion->unkA.byte & 0xF;
         (*(void (**)(S21EAC8Motion *, f32))0x100970)(motion, obj->frame);
-        func_0021ED48(obj->child, node->target, &node->arg);
+        FieldNodeGetMotionMatrix(obj->child, node->target, &node->arg);
     }
     (*(void (**)(void))0x10080C)();
 }

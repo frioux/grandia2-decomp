@@ -24,8 +24,8 @@ typedef struct  {
     f32 size[3];
 } Box1D15A8;
 extern f32 D_00238AA8[6][4];
-extern void func_00214658(f32 *v);
-extern void func_00214698(u8 *rot);
+extern void FieldNodeTranslate(f32 *v);
+extern void FieldNodeRotate(u8 *rot);
 extern void func_002148A8(f32 *v, f32 *out);
 
 f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
@@ -103,8 +103,8 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
             c[3] = 1.0f;
             v[3] = 0;
             (*((void (**)(s32)) 0x100A98))(0);
-            func_00214658(c);
-            func_00214698(box->rot);
+            FieldNodeTranslate(c);
+            FieldNodeRotate(box->rot);
             func_002148A8(v, v);
             func_002148A8(w, w);
             px = w[0];

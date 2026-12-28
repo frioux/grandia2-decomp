@@ -30,8 +30,8 @@ typedef f32 Vec1D1B78[4];
 extern Vec1D1B78 *D_0023A3D4;
 extern Vec1D1B78 D_00238B10[8];
 extern void func_00214660(f32 x, f32 y, f32 z);
-extern void func_00214698(u8 *rot);
-extern void func_002146B8(u8 *angle);
+extern void FieldNodeRotate(u8 *rot);
+extern void FieldNodeScale(u8 *angle);
 extern void func_002148A8(f32 *v, f32 *out);
 extern Thing1D1B78 *D_00246D84;
 extern s32 func_001E0B60(void);
@@ -71,9 +71,9 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
     }
     func_00214660(x, y, z);
     if (turned) {
-        func_00214698(box->rot);
+        FieldNodeRotate(box->rot);
     }
-    func_002146B8(box->angle);
+    FieldNodeScale(box->angle);
     sx = box->size[0] * 0.5f - 20.0f;
     sy = box->size[1] * 0.5f - 20.0f;
     sz = box->size[2] * 0.5f - 20.0f;

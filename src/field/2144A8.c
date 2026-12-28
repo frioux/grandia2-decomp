@@ -10,7 +10,7 @@
 #define mA (*(f32 (**)(s32))0x100A44)
 #define mB (*(f32 (**)(s32))0x100598)
 
-void func_002144A8(s32 x, s32 y, s32 z) {
+void FieldMatrixRotate(s32 x, s32 y, s32 z) {
     f32 m[16];
     f32 unused[16];
     f32 c1 = mA(x);

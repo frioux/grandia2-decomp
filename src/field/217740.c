@@ -26,9 +26,9 @@ typedef struct {
 
 extern s8 D_0023AF1A;
 extern u8 D_249418[];
-extern void func_00214658();
-extern void func_00214698();
-extern void func_002146B8();
+extern void FieldNodeTranslate();
+extern void FieldNodeRotate();
+extern void FieldNodeScale();
 
 void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
     s32 v[4];
@@ -41,7 +41,7 @@ void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
             (*(void (**)(s32 *, s32))0x1006B0)(v, mode);
             p = v;
         }
-        func_00214658(p);
+        FieldNodeTranslate(p);
     }
     if (mask & 2) {
         p = obj->unk18;
@@ -49,14 +49,14 @@ void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
             (*(void (**)(s32 *, s32))0x1006A8)(v, mode);
             p = v;
         }
-        func_00214698(p);
+        FieldNodeRotate(p);
     }
     if (mask & 0x2000) {
         if (*args++ != 0) {
             (*(void (**)(u8 *, s32))0x1006A4)(D_249418, 0);
             (*(void (**)(u8 *))0x100888)(D_249418);
         } else {
-            func_00214698(obj->unk18);
+            FieldNodeRotate(obj->unk18);
         }
     }
     if (mask & 4) {
@@ -65,7 +65,7 @@ void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
             (*(void (**)(s32 *, s32))0x1006AC)(v, mode);
             p = v;
         }
-        func_002146B8(p);
+        FieldNodeScale(p);
     }
 }
 
@@ -121,13 +121,13 @@ void func_002178F0(s32 arg) {
         D_0023AF1C = node->mode;
         if (mask & 0x40) {
             if (!(mask & 1)) {
-                func_00214658(node->unkC);
+                FieldNodeTranslate(node->unkC);
             }
             if (!(mask & 2)) {
-                func_00214698(node->unk18);
+                FieldNodeRotate(node->unk18);
             }
             if (!(mask & 4)) {
-                func_002146B8(node->unk24);
+                FieldNodeScale(node->unk24);
             }
             model = node->model;
         } else {
