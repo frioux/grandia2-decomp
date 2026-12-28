@@ -30,7 +30,7 @@ void func_0012E358(BattleUnit *unit) {
     colour[2] = 0.0f;
     colour[1] = 1.0f;
     colour[0] = 1.0f;
-    (*(void (**)(s32, u32))0x1009F4)(4, (__fixunssfsi(*(f32 *)&unit->pad8[4] * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
+    (*(void (**)(s32, u32))0x1009F4)(4, (__fixunssfsi(unit->unkC * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
     shape = D_00167DE8 + mark->frame * 0x20;
     height = func_00118688(unit->id);
     height += UnitPartPosition(unit->id, 1)[1];

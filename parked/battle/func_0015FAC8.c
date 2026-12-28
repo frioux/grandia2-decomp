@@ -62,12 +62,50 @@ void *func_0015FAC8(u8 *file) {
     u32 j;
     s32 k;
 
-    for (i = 0; i < elf->phnum; i++) {
+    //{
+for (i = 0; i < elf->phnum; i++) {
+//|
+for (i = 0; elf->phnum > i; i++) {
+//|
+for (i = 0; i != elf->phnum; i++) {
+//}
         ElfProgram *program = (ElfProgram *)(file + (elf->phentsize * i + elf->phoff));
 
+//{
         if (program->type == 1 && program->filesz != 0) {
             text = file + program->offset;
         }
+//|
+        if (program->type == 1) {
+            if (program->filesz != 0) {
+                text = file + program->offset;
+            }
+        }
+//|
+        switch (program->type) {
+        case 1:
+            if (program->filesz != 0) {
+                text = file + program->offset;
+            }
+            break;
+        }
+//|
+        if (program->type != 1 || program->filesz == 0) {
+            continue;
+        }
+        text = file + program->offset;
+//|
+        {
+            s32 type = program->type;
+            if (type == 1 && program->filesz != 0) {
+                text = file + program->offset;
+            }
+        }
+//|
+        if (program->type == (1) && program->filesz > 0) {
+            text = file + program->offset;
+        }
+//}
     }
     section = (ElfSection *)(file + (elf->shentsize * elf->shstrndx + elf->shoff));
     names = file + section->offset;

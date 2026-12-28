@@ -21,12 +21,14 @@ extern Actor D_00161B18[];
 extern Actor D_00162468[];
 
 void func_0014C908(void) {
+//P
     Actor *new_var;
     Actor *actor;
     Actor *other;
     f32 best;
     s32 i;
     s32 j;
+//E
     for (actor = D_00162468, i = 4; i < 12; actor++, i++) {
         if (actor->state >= 0x40) {
             best = 99999.9f;

@@ -133,7 +133,7 @@ void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
     if (damage >= 0) {
         if (!(flags & 2)) {
             func_001205C0(1, &pos, unit->facing);
-            if (!((*((s32 *) (&unit->pad8[0]))) & 0x20)) {
+            if (!(unit->flags & 0x20)) {
                 func_001206A8(unit, 0, 1.0f, 0.0f, 0.0f);
             }
         }
