@@ -16,6 +16,26 @@ typedef struct {
 
 extern S22A810Vert *D_0023A3D4;
 
+static inline void Strip(S22A810Vert *v, f32 y) {
+    v[0].color = 0;
+    v[1].color = 0;
+    v[2].color = 0;
+    v[3].color = 0;
+    v[0].x = 0.0f;
+    v[0].y = y;
+    v[0].z = 0.75f;
+    v[1].x = 0.0f;
+    v[1].y = y + 240.0f;
+    v[1].z = 0.75f;
+    v[2].x = 640.0f;
+    v[2].y = y;
+    v[2].z = 0.75f;
+    v[3].x = 640.0f;
+    v[3].y = y + 240.0f;
+    v[3].z = 0.75f;
+    (*(void (**)(S22A810Vert *, s32, s32))0x1005E4)(v, 4, 0);
+}
+
 void func_00229EB0(S22A810 *gauge) {
     S22A810Vert *v;
     f32 width;
@@ -51,38 +71,6 @@ void func_00229EB0(S22A810 *gauge) {
         bottom = y1 - width * dir;
         top = y0 + width * dir;
     }
-    v[0].color = 0;
-    v[1].color = 0;
-    v[2].color = 0;
-    v[3].color = 0;
-    v[0].z = 0.75f;
-    v[1].z = 0.75f;
-    v[2].x = 640.0f;
-    v[2].z = 0.75f;
-    v[3].x = 640.0f;
-    v[3].z = 0.75f;
-    v[0].x = 0.0f;
-    v[1].x = 0.0f;
-    v[2].y = top;
-    v[3].y = top + 240.0f;
-    v[0].y = top;
-    v[1].y = top + 240.0f;
-    (*(void (**)(S22A810Vert *, s32, s32))0x1005E4)(v, 4, 0);
-    v[0].color = 0;
-    v[1].color = 0;
-    v[2].color = 0;
-    v[3].color = 0;
-    v[2].y = bottom;
-    v[3].x = 640.0f;
-    v[3].z = 0.75f;
-    v[0].y = bottom;
-    v[0].z = 0.75f;
-    v[1].z = 0.75f;
-    v[2].x = 640.0f;
-    v[2].z = 0.75f;
-    v[0].x = 0.0f;
-    v[1].x = 0.0f;
-    v[3].y = bottom + 240.0f;
-    v[1].y = bottom + 240.0f;
-    (*(void (**)(S22A810Vert *, s32, s32))0x1005E4)(v, 4, 0);
+    Strip(v, top);
+    Strip(v, bottom);
 }
