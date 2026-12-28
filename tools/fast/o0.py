@@ -204,6 +204,7 @@ class Decompiler:
         self.gotos = set()
         self.labelled = {}
         self.copies = None
+        self.unaligned = set()
         self.blocks = set()     # sizes of the structs copied
         for _, offset, t in function.params:
             self.slots[offset] = t
@@ -552,6 +553,8 @@ class Decompiler:
         pieces, self.copies = self.copies, None
         dst, src = pieces["dst"], pieces["src"]
         size = pieces["size"]
+        if pieces.get("bytes"):
+            self.unaligned.add(size)
         kind = f"Block{size}"
         self.blocks.add(size)
         d = self.text(E("bin", "+", dst[0], K(dst[1]), t="ptr")) if dst[1] else self.wrap(dst[0])
@@ -917,7 +920,9 @@ class Decompiler:
                     break
         if not c:
             self.copies = {"dst": (base, offset), "src": (src, src_offset), "size": size}
+            self.copies["bytes"] = op == "swl"
         else:
+            c["bytes"] = c["bytes"] or op == "swl"
             low = min(c["dst"][1], offset)
             c["size"] = max(c["dst"][1] + c["size"], offset + size) - low
             c["dst"] = (c["dst"][0], low)
@@ -1849,7 +1854,9 @@ class Decompiler:
         if any("M(" in line for line in body):
             lines += ["#define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)", ""]
         for size in sorted(self.blocks):
-            lines += [f"typedef struct {{ s32 w[{size // 4}]; }} Block{size};", ""]
+            # a last word moved unaligned (swl) says the struct has no alignment
+            member = f"u8 b[{size}]" if size in self.unaligned else f"s32 w[{size // 4}]"
+            lines += [f"typedef struct {{ {member}; }} Block{size};", ""]
         if externs:
             lines += externs + [""]
         lines.append(f"{returns} {self.f.name}({', '.join(params) or 'void'}) {{")
@@ -2084,7 +2091,14 @@ def shared_tail(body):
     return out + [body[-1]] + tail
 
 
-FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+def post_copies(text):
+    """`*d = *s; s = s + n; d = d + n;` of blocks is `*d++ = *s++` of pointers."""
+    return re.sub(r"\*\(Block(\d+) \*\)(\w+) = \*\(Block\1 \*\)(\w+);\n"
+                  r"(\s*)\3 = \(\3 \+ \1\);\n\s*\2 = \(\2 \+ \1\);",
+                  r"*(*(Block\1 **)&\2)++ = *(*(Block\1 **)&\3)++;", text)
+
+
+FLAGS = ["postcopy", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
@@ -2113,7 +2127,8 @@ class Source:
     def decompile(self, name, style=()):
         lines = self.functions[name][1]
         function = Function(name, lines, self.tables, self.data, self.libgcc.get(name, {}))
-        return Decompiler(function, style).run()
+        text = Decompiler(function, style).run()
+        return post_copies(text) if "postcopy" in style else text
 
     def candidate(self, name, style):
         """(C, None) under one set of flags, or (None, why not)."""
