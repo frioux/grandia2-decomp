@@ -1,4 +1,4 @@
-/* Score 175: right length; registers, operands or order differ. */
+/* Score 110: registers of the item table. */
 #include "common.h"
 
 typedef struct {
