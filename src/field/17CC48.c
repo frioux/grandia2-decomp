@@ -1,17 +1,6 @@
 #include "common.h"
+#include "field_debug.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
-extern s32 gDebugPage;
-
-inline static u64 DebugFlagBit(u64 v, s32 n) {
-    return (v >> n) & 1;
-}
 typedef struct  {
     s32 code;
     char *name;
@@ -44,9 +33,10 @@ void DebugDiscStatusPage(void) {
     }
     (*((void (**)(s32, const char *)) 0x100818))(0x20005, STR_0023CA18);
     for (D_00245930 = 0; D_00245930 < 5; D_00245930++) {
-        name = func_00179D28(D_002458D8[D_00245930], D_00236598, 10);
-        if (name != 0) {
-            (*((void (**)(s32, const char *)) 0x100818))((((D_00245930 * 8) + 5) << 16) | 6, name);
+        char *text = func_00179D28(D_002458D8[D_00245930], D_00236598, 10);
+
+        if (text != 0) {
+            (*((void (**)(s32, const char *)) 0x100818))((((D_00245930 * 8) + 5) << 16) | 6, text);
         }
     }
     D_0024591C = (*((s32 (**)(s32)) 0x10035C))((*((s32 (**)(void)) 0x100360))());
@@ -58,9 +48,10 @@ void DebugDiscStatusPage(void) {
     }
     (*((void (**)(s32, const char *)) 0x100818))(0x20007, STR_0023CA28);
     for (D_00245930 = 0; D_00245930 < 5; D_00245930++) {
-        name = func_00179D28(D_002458F0[D_00245930], D_002365E8, 4);
-        if (name != 0) {
-            (*((void (**)()) 0x100818))((((D_00245930 * 10) + 5) << 16) | 8, 0);
+        char *text = func_00179D28(D_002458F0[D_00245930], D_002365E8, 4);
+
+        if (text != 0) {
+            (*((void (**)(s32, const char *)) 0x100818))((((D_00245930 * 10) + 5) << 16) | 8, text);
         }
     }
     file = (*((s32 (**)(void)) 0x10036C))();
