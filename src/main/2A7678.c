@@ -90,7 +90,7 @@ typedef struct sceSifRpcCtrl {
     s32 rdata_table_idx;
     sceSifQueueData *active_queue;
 } sceSifRpcCtrl;
-extern sceSifRpcCtrl D_0114B840;
+extern sceSifRpcCtrl _sceSifRpcData;
 
 typedef struct SemaParam {
     s32 currentCount;
@@ -104,9 +104,9 @@ struct _sif_queue_data;
 struct _sif_receive_data;
 struct _sif_serve_data;
 struct sceSifCmdHdr;
-void func_002A74D0(void *);
+void _rpc_free_packet(void *);
 s32 sceSifGetOtherData(struct _sif_receive_data *, s32, s32, s32, u32);
-u32 func_002A6FF0(s32, s32, s32, s32, s32, s32);
+u32 sceSifSendCmd(s32, s32, s32, s32, s32, s32);
 typedef struct Item {
     u8 pad0[0x10];
     s32 flags;
@@ -117,7 +117,7 @@ typedef struct Item {
     s32 arg2;
     s32 arg3;
 } Item;
-Item *func_002A7428(void *);
+Item *_rpc_get_packet(void *);
 s32 CreateSema(SemaParam *);
 s32 DeleteSema(s32);
 s32 WaitSema(s32);
@@ -125,7 +125,7 @@ s32 sceSifGetOtherData(sceSifReceiveData *c, s32 arg1, s32 arg2, s32 arg3, u32 f
     SemaParam sp;
     Item *it;
 
-    it = func_002A7428(&D_0114B840);
+    it = _rpc_get_packet(&_sceSifRpcData);
     if (it == ((void *)0)) {
         return -1;
     }
@@ -140,11 +140,11 @@ s32 sceSifGetOtherData(sceSifReceiveData *c, s32 arg1, s32 arg2, s32 arg3, u32 f
         sp.maxCount = 1;
         sp.initCount = 0;
         if ((c->rpcd.tid = CreateSema(&sp)) < 0) {
-            func_002A74D0(it);
+            _rpc_free_packet(it);
             return -3;
         }
-        if (func_002A6FF0(0x8000000C, it, 0x40, 0, 0, 0) == 0) {
-            func_002A74D0(it);
+        if (sceSifSendCmd(0x8000000C, it, 0x40, 0, 0, 0) == 0) {
+            _rpc_free_packet(it);
             DeleteSema(c->rpcd.tid);
             return -2;
         }
@@ -153,8 +153,8 @@ s32 sceSifGetOtherData(sceSifReceiveData *c, s32 arg1, s32 arg2, s32 arg3, u32 f
         return 0;
     } else {
         c->rpcd.tid = -1;
-        if (func_002A6FF0(0x8000000C, it, 0x40, 0, 0, 0) == 0) {
-            func_002A74D0(it);
+        if (sceSifSendCmd(0x8000000C, it, 0x40, 0, 0, 0) == 0) {
+            _rpc_free_packet(it);
             return -2;
         }
         return 0;

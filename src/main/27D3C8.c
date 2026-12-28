@@ -1,8 +1,8 @@
 #include "common.h"
 
 struct ScePadData;
-struct ScePadData *func_0027D368(s32, s32);
-s32 func_0027D3C8(s32, s32);
+struct ScePadData *_scePadGetDmaStr(s32, s32);
+s32 scePadGetFrameCount(s32, s32);
 
 typedef struct ScePadData {
     u8 data[32];
@@ -50,10 +50,10 @@ typedef struct ScePadPort {
     s32 unk14;
     s32 unk18;
 } ScePadPort;
-extern ScePadPort D_01140790[2][4];
-s32 func_0027D3C8(s32 a, s32 b) {
-    if (D_01140790[a][b].open == 0) {
+extern ScePadPort _scePadPortTable[2][4];
+s32 scePadGetFrameCount(s32 a, s32 b) {
+    if (_scePadPortTable[a][b].open == 0) {
         return 0;
     }
-    return func_0027D368(a, b)->frame;
+    return _scePadGetDmaStr(a, b)->frame;
 }

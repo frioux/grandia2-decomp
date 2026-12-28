@@ -10,10 +10,10 @@ typedef union {
     double value;
     u64 value_raw;
 } FLO_union_type;
-void func_00298828(FLO_union_type *, fp_number_type *);
-fp_number_type *func_002988C8(fp_number_type *, fp_number_type *, fp_number_type *);
-double func_002986F8(fp_number_type *);
-double func_00298B60(double arg_a, double arg_b) {
+void __unpack_d(FLO_union_type *, fp_number_type *);
+fp_number_type *_fpadd_parts_d(fp_number_type *, fp_number_type *, fp_number_type *);
+double __pack_d(fp_number_type *);
+double dpsub(double arg_a, double arg_b) {
     fp_number_type a;
     fp_number_type b;
     fp_number_type tmp;
@@ -22,9 +22,9 @@ double func_00298B60(double arg_a, double arg_b) {
 
     au.value = arg_a;
     bu.value = arg_b;
-    func_00298828(&au, &a);
-    func_00298828(&bu, &b);
+    __unpack_d(&au, &a);
+    __unpack_d(&bu, &b);
     b.sign ^= 1;
-    res = func_002988C8(&a, &b, &tmp);
-    return func_002986F8(res);
+    res = _fpadd_parts_d(&a, &b, &tmp);
+    return __pack_d(res);
 }

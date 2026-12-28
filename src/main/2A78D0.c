@@ -83,7 +83,7 @@ typedef struct sceSifRpcCtrl {
     s32 rdata_table_idx;
     sceSifQueueData *active_queue;
 } sceSifRpcCtrl;
-extern sceSifRpcCtrl D_0114B840;
+extern sceSifRpcCtrl _sceSifRpcData;
 
 typedef struct SemaParam {
     s32 currentCount;
@@ -96,8 +96,8 @@ typedef struct SemaParam {
 struct _sif_queue_data;
 struct _sif_serve_data;
 struct sceSifCmdHdr;
-void func_002A74D0(void *);
-u32 func_002A6FF0(s32, s32, s32, s32, s32, s32);
+void _rpc_free_packet(void *);
+u32 sceSifSendCmd(s32, s32, s32, s32, s32, s32);
 typedef struct Item {
     u8 pad0[0x10];
     s32 flags;
@@ -115,7 +115,7 @@ typedef struct {
     u8 pad14[0x10];
     s32 x24;
 } Client;
-Item *func_002A7428(void *);
+Item *_rpc_get_packet(void *);
 s32 CreateSema(SemaParam *);
 s32 DeleteSema(s32);
 s32 WaitSema(s32);
@@ -125,7 +125,7 @@ s32 sceSifBindRpc(Client *c, s32 arg1, u32 flags) {
 
     c->x10 = 0;
     c->x24 = 0;
-    it = func_002A7428(&D_0114B840);
+    it = _rpc_get_packet(&_sceSifRpcData);
     if (it == ((void *)0)) {
         return -1;
     }
@@ -138,11 +138,11 @@ s32 sceSifBindRpc(Client *c, s32 arg1, u32 flags) {
         sp.maxCount = 1;
         sp.initCount = 0;
         if ((c->sema = CreateSema(&sp)) < 0) {
-            func_002A74D0(it);
+            _rpc_free_packet(it);
             return -3;
         }
-        if (func_002A6FF0(0x80000009, it, 0x40, 0, 0, 0) == 0) {
-            func_002A74D0(it);
+        if (sceSifSendCmd(0x80000009, it, 0x40, 0, 0, 0) == 0) {
+            _rpc_free_packet(it);
             DeleteSema(c->sema);
             return -2;
         }
@@ -151,8 +151,8 @@ s32 sceSifBindRpc(Client *c, s32 arg1, u32 flags) {
         return 0;
     } else {
         c->sema = -1;
-        if (func_002A6FF0(0x80000009, it, 0x40, 0, 0, 0) == 0) {
-            func_002A74D0(it);
+        if (sceSifSendCmd(0x80000009, it, 0x40, 0, 0, 0) == 0) {
+            _rpc_free_packet(it);
             return -2;
         }
         return 0;

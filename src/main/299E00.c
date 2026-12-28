@@ -15,12 +15,12 @@ typedef struct {
         u32 ll;
     } fraction;
 } fp_number_type;
-void func_00299500(f32 *, fp_number_type *);
-s32 func_00299E00(f32 arg_a) {
+void __unpack_f(f32 *, fp_number_type *);
+s32 fptosi(f32 arg_a) {
     fp_number_type a;
     s32 tmp;
 
-    func_00299500(&arg_a, &a);
+    __unpack_f(&arg_a, &a);
 
     if ((((&a)->class ^ CLASS_ZERO) == 0)) {
         return 0;

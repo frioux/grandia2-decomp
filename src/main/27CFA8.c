@@ -149,25 +149,25 @@ typedef union ScePadRpcBuf {
     } vref;
     u8 raw[0x80];
 } ScePadRpcBuf;
-extern sceSifClientData D_01140740[2];
-extern ScePadPort D_01140790[2][4];
-extern ScePadRpcBuf D_01140A80;
+extern sceSifClientData _scePadClient[2];
+extern ScePadPort _scePadPortTable[2][4];
+extern ScePadRpcBuf _scePadRpcBuf;
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, s32, s32);
-s32 func_0027CFA8(s32 arg0) {
+s32 _scePadPortInit(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        D_01140790[0][i].open = 0;
-        D_01140790[0][i].unk18 = 0;
-        D_01140790[0][i].unk14 = 0;
-        D_01140790[1][i].open = 0;
-        D_01140790[1][i].unk18 = 0;
-        D_01140790[1][i].unk14 = 0;
+        _scePadPortTable[0][i].open = 0;
+        _scePadPortTable[0][i].unk18 = 0;
+        _scePadPortTable[0][i].unk14 = 0;
+        _scePadPortTable[1][i].open = 0;
+        _scePadPortTable[1][i].unk18 = 0;
+        _scePadPortTable[1][i].unk14 = 0;
     }
-    D_01140A80.port.command = 0x10;
-    D_01140A80.port.mode = 0;
-    if (sceSifCallRpc(&D_01140740, 1, 0, &D_01140A80, 0x80, &D_01140A80, 0x80, 0, 0) < 0) {
+    _scePadRpcBuf.port.command = 0x10;
+    _scePadRpcBuf.port.mode = 0;
+    if (sceSifCallRpc(&_scePadClient, 1, 0, &_scePadRpcBuf, 0x80, &_scePadRpcBuf, 0x80, 0, 0) < 0) {
         return 0;
     }
-    return D_01140A80.port.result;
+    return _scePadRpcBuf.port.result;
 }

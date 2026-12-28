@@ -1,8 +1,8 @@
 #include "common.h"
 
 typedef union { f32 value; u32 word; } ieee_float_shape_type;
-extern f32 D_003FF0EC;
-f32 func_002819E8(f32 x) {
+extern f32 __logf_minf;
+f32 __ieee754_logf(f32 x) {
     f32 hfsq, f, s, z, R, w, t1, t2, dk;
     s32 k, ix, i, j;
 
@@ -11,7 +11,7 @@ f32 func_002819E8(f32 x) {
     k = 0;
     if (ix < 0x00800000) {
         if ((ix & 0x7fffffff) == 0) {
-            return D_003FF0EC;
+            return __logf_minf;
         }
         if (ix < 0) {
             return (x - x) / 0.0f;

@@ -10,7 +10,7 @@ typedef struct {
     u8 *start;
     u8 *end;
 } BitStream;
-void func_0028E950(BitStream *bs, s32 n) {
+void _sceMpegBsFlushBits(BitStream *bs, s32 n) {
     bs->buf <<= n;
     bs->bits -= n;
     while (bs->bits <= 56) {

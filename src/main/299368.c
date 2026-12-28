@@ -8,7 +8,7 @@ typedef struct {
     s32 sign;
     s32 pad[6];
 } Num160A98;
-extern void func_002986F8(void *);
+extern void __pack_d(void *);
 typedef struct {
     s32 a, b, c;
     s32 pad;
@@ -23,5 +23,5 @@ void func_00299368(s32 a, s32 b, s32 c, s64 d) {
     args.b = b;
     args.c = c;
     args.d = d;
-    func_002986F8(&args);
+    __pack_d(&args);
 }

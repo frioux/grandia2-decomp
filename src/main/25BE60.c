@@ -1,25 +1,25 @@
 #include "ninja.h"
 
 extern char D_003FCDF8[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern char D_003FCE08[];
 extern char D_003FCE20[];
 extern char D_003FCE30[];
 
 void njRotateLightX(void) {
-    func_002A6A80(D_003FCDF8);
+    scePrintf(D_003FCDF8);
 }
 
 void njRotateLightXYZ(void) {
-    func_002A6A80(D_003FCE08);
+    scePrintf(D_003FCE08);
 }
 
 void njRotateLightY(void) {
-    func_002A6A80(D_003FCE20);
+    scePrintf(D_003FCE20);
 }
 
 void njRotateLightZ(void) {
-    func_002A6A80(D_003FCE30);
+    scePrintf(D_003FCE30);
 }
 
 void func_0025BEA0(f32 *m, s32 angle) {

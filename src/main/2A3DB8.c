@@ -9,7 +9,7 @@ struct
     s32 msw;
 } parts;
 } ieee_double_shape_type;
-s32 func_002A3DB8(double x) {
+s32 isinf(double x) {
 s32 hx;
 s32 lx;
 {

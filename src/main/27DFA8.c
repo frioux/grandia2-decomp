@@ -102,14 +102,14 @@ typedef union ScePadRpcBuf {
     } vref;
     u8 raw[0x80];
 } ScePadRpcBuf;
-extern sceSifClientData D_01140740[2];
-extern ScePadRpcBuf D_01140A80;
+extern sceSifClientData _scePadClient[2];
+extern ScePadRpcBuf _scePadRpcBuf;
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *);
-s32 func_0027DFA8(s32 arg0) {
-    D_01140A80.port.port = arg0;
-    D_01140A80.port.command = 13;
-    if (sceSifCallRpc(D_01140740, 1, 0, &D_01140A80, 0x80, &D_01140A80, 0x80, 0, 0) < 0) {
+s32 scePadGetSlotMax(s32 arg0) {
+    _scePadRpcBuf.port.port = arg0;
+    _scePadRpcBuf.port.command = 13;
+    if (sceSifCallRpc(_scePadClient, 1, 0, &_scePadRpcBuf, 0x80, &_scePadRpcBuf, 0x80, 0, 0) < 0) {
         return 0;
     }
-    return D_01140A80.port.result;
+    return _scePadRpcBuf.port.result;
 }

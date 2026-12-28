@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_002A4E90(s32, void *);
-void func_002A9C98(s32 arg0) {
-    func_002A4E90(2, &arg0);
+void Deci2Call(s32, void *);
+void sceDeci2Close(s32 arg0) {
+    Deci2Call(2, &arg0);
 }

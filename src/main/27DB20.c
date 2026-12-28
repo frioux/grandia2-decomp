@@ -102,19 +102,19 @@ typedef union ScePadRpcBuf {
     } vref;
     u8 raw[0x80];
 } ScePadRpcBuf;
-extern sceSifClientData D_01140740[2];
-extern ScePadRpcBuf D_01140A80;
+extern sceSifClientData _scePadClient[2];
+extern ScePadRpcBuf _scePadRpcBuf;
 struct ScePadVrefParam;
 struct _sif_queue_data;
 struct _sif_serve_data;
-s32 func_0027DB20(s32, s32, u8 *);
-s32 func_0027D548(s32, s32, s32);
+s32 scePadSetActAlign(s32, s32, u8 *);
+s32 scePadSetReqState(s32, s32, s32);
 s32 sceSifCallRpc(void *, s32, s32, ScePadRpcBuf *, s32, ScePadRpcBuf *, s32, void *, void *);
-s32 func_0027DB20(s32 arg0, s32 arg1, u8 *arg2) {
+s32 scePadSetActAlign(s32 arg0, s32 arg1, u8 *arg2) {
     s32 i;
     ScePadRpcBuf *b;
 
-    b = &D_01140A80;
+    b = &_scePadRpcBuf;
 
     b->actAlign.command = 8;
     b->actAlign.port = arg0;
@@ -122,11 +122,11 @@ s32 func_0027DB20(s32 arg0, s32 arg1, u8 *arg2) {
     for (i = 0; i < 6; i++) {
         b->actAlign.align[i] = arg2[i];
     }
-    if (sceSifCallRpc(D_01140740, 1, 0, b, 0x80, b, 0x80, ((void *)0), ((void *)0)) < 0) {
+    if (sceSifCallRpc(_scePadClient, 1, 0, b, 0x80, b, 0x80, ((void *)0), ((void *)0)) < 0) {
         return 0;
     }
     if (b->actAlign.result == 1) {
-        func_0027D548(arg0, arg1, 2);
+        scePadSetReqState(arg0, arg1, 2);
     }
     return b->actAlign.result;
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern char D_003FC5C8[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern s32 D_002E715C;
 extern s32 D_002E7164;
 extern u8 D_002E718C;
@@ -15,7 +15,7 @@ extern u8 D_002E8478;
 extern u8 D_002E847C;
 
 void njGetPlaneNormal2(void) {
-    func_002A6A80(D_003FC5C8);
+    scePrintf(D_003FC5C8);
 }
 
 void func_00259380(void *arg0) {

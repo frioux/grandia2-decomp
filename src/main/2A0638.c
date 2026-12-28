@@ -8,8 +8,8 @@ typedef struct Bigint {
     s32 wds;
     u32 x[1];
 } Bigint;
-s32 func_002A3560(Bigint *, Bigint *);
-s32 func_002A0638(Bigint *b, Bigint *S) {
+s32 __mcmp(Bigint *, Bigint *);
+s32 quorem(Bigint *b, Bigint *S) {
     s32 n;
     s32 borrow, y;
     u32 carry, q, ys;
@@ -48,7 +48,7 @@ s32 func_002A0638(Bigint *b, Bigint *S) {
             b->wds = n;
         }
     }
-    if (func_002A3560(b, S) >= 0) {
+    if (__mcmp(b, S) >= 0) {
         q++;
         borrow = 0;
         carry = 0;

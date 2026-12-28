@@ -3,7 +3,7 @@
 extern s32 func_002A4F80(s32, s32, s32);
 extern s32 D_00401AD8;
 
-s32 func_002A4440(s32 *reentError, s32 arg1, s32 arg2, s32 arg3) {
+s32 _write_r(s32 *reentError, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
     s32 error;
     D_00401AD8 = 0;

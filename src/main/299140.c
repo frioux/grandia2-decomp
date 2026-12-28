@@ -6,7 +6,7 @@ typedef struct {
     s32 normal_exp;
     u64 fraction;
 } fp_number_type;
-s64 func_002986F8(fp_number_type *);
+s64 __pack_d(fp_number_type *);
 s64 litodp(s32 arg_a) {
     fp_number_type in;
 
@@ -29,5 +29,5 @@ s64 litodp(s32 arg_a) {
             in.normal_exp -= 1;
         }
     }
-    return func_002986F8(&in);
+    return __pack_d(&in);
 }

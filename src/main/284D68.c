@@ -7,7 +7,7 @@ typedef union {
         u32 msw;
     } parts;
 } ieee_double_shape_type;
-s32 func_00284D68(double x) {
+s32 isnan(double x) {
     s32 hx, lx;
     do { ieee_double_shape_type ew_u; ew_u.value = ( x); (hx) = ew_u.parts.msw; ( lx) = ew_u.parts.lsw; } while (0);
     hx &= 0x7fffffff;

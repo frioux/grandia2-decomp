@@ -97,27 +97,27 @@ typedef struct SceMpegPicture {
     s32 displayVerticalSize;
     u8 pad64[4];
 } SceMpegPicture;
-extern sceMpeg *D_003F8B9C;
+extern sceMpeg *_sceMpegCurMp;
 struct SceMpegPicture;
 struct sceMpeg;
-s32 func_0028DD18(struct SceMpegPicture *);
-void func_00288CC8(s32);
-s32 func_0029C0D0(char *, const char *, ...);
-extern char D_004001C8[];
-s32 func_0028DD18(SceMpegPicture *arg0) {
+s32 _sceMpegCheckImageBuf(struct SceMpegPicture *);
+void _sceMpegError(s32);
+s32 sprintf(char *, const char *, ...);
+extern char _sceMpegBufTooSmallFmt[];
+s32 _sceMpegCheckImageBuf(SceMpegPicture *arg0) {
     char buf[0x100];
     SceMpegSys *m;
     s32 ok;
 
-    m = D_003F8B9C->sys;
+    m = _sceMpegCurMp->sys;
     if (m->imageHeight != 0) {
         ok = m->imageWidth >= arg0->width && m->imageHeight >= arg0->height;
     } else {
         ok = m->imageSize >= arg0->mbWidth * arg0->mbHeight;
     }
     if (!ok) {
-        func_0029C0D0(buf, D_004001C8, arg0->width, arg0->height);
-        func_00288CC8(buf);
+        sprintf(buf, _sceMpegBufTooSmallFmt, arg0->width, arg0->height);
+        _sceMpegError(buf);
     }
     return ok;
 }

@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern s32 D_003F9F90;
+extern s32 _sceCdCbCmd;
 
-void func_00294910(s32);
-void func_002946C0(s32 *);
+void _sceCdAlignReadBuffer(s32);
+void _sceCdGenericCallback(s32 *);
 typedef struct {
     s32 n0;
     s32 n1;
@@ -12,7 +12,7 @@ typedef struct {
     u8 buf0[0x40];
     u8 buf1[0x40];
 } Xfer;
-void func_00294910(s32 arg0) {
+void _sceCdAlignReadBuffer(s32 arg0) {
     Xfer *p;
     s32 i;
     u8 *d;
@@ -30,5 +30,5 @@ void func_00294910(s32 arg0) {
             d[i] = p->buf1[i];
         }
     }
-    func_002946C0(&D_003F9F90);
+    _sceCdGenericCallback(&_sceCdCbCmd);
 }

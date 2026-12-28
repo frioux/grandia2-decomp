@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_002A5BA8(void *arg0) {
+void _sceTtyQueuePush(void *arg0) {
     void *temp_a0;
     *((s32 *) (((u8 *) arg0) + 4)) = (s32) ((*((s32 *) (((u8 *) arg0) + 4))) + 1);
     temp_a0 = (*((void **) (((u8 *) arg0) + 0xC))) + 1;

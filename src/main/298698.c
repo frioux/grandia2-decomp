@@ -8,7 +8,7 @@ typedef union {
     DWstruct s;
     s64 ll;
 } DWunion;
-s64 func_00298698(s64 u, s64 v) {
+s64 __muldi3(s64 u, s64 v) {
     DWunion w;
     DWunion uu, vv;
 

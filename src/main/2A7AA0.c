@@ -83,7 +83,7 @@ typedef struct sceSifRpcCtrl {
     s32 rdata_table_idx;
     sceSifQueueData *active_queue;
 } sceSifRpcCtrl;
-extern sceSifRpcCtrl D_0114B840;
+extern sceSifRpcCtrl _sceSifRpcData;
 
 typedef struct SemaParam {
     s32 currentCount;
@@ -96,8 +96,8 @@ typedef struct SemaParam {
 struct _sif_queue_data;
 struct _sif_serve_data;
 struct sceSifCmdHdr;
-void func_002A74D0(void *);
-u32 func_002A6FF0(s32, s32, s32, s32, s32, s32);
+void _rpc_free_packet(void *);
+u32 sceSifSendCmd(s32, s32, s32, s32, s32, s32);
 typedef struct Client Client;
 typedef struct Call {
     u8 pad0[0x14];
@@ -123,17 +123,17 @@ struct Client {
     union { void *p; s32 i; } endparam;
     s32 server;
 };
-Call *func_002A7428(void *);
+Call *_rpc_get_packet(void *);
 s32 CreateSema(SemaParam *);
 s32 DeleteSema(s32);
 s32 WaitSema(s32);
-void func_002A7190(void *, s32);
+void sceSifWriteBackDCache(void *, s32);
 s32 sceSifCallRpc(Client *c, s32 rpc_number, u32 mode, void *send, s32 ssize, void *recv, s32 rsize, void *endfunc, void *endparam) {
     SemaParam sp;
     Call *call;
     s32 id;
 
-    call = func_002A7428(&D_0114B840);
+    call = _rpc_get_packet(&_sceSifRpcData);
     if (call == ((void *)0)) {
         return -1;
     }
@@ -151,13 +151,13 @@ s32 sceSifCallRpc(Client *c, s32 rpc_number, u32 mode, void *send, s32 ssize, vo
     call->client = (s32)c;
     if (!(mode & 2)) {
         if (send == recv) {
-            func_002A7190(send, ssize < rsize ? rsize : ssize);
+            sceSifWriteBackDCache(send, ssize < rsize ? rsize : ssize);
         } else {
             if (ssize > 0) {
-                func_002A7190(send, ssize);
+                sceSifWriteBackDCache(send, ssize);
             }
             if (rsize > 0) {
-                func_002A7190(recv, rsize);
+                sceSifWriteBackDCache(recv, rsize);
             }
         }
     }
@@ -168,22 +168,22 @@ s32 sceSifCallRpc(Client *c, s32 rpc_number, u32 mode, void *send, s32 ssize, vo
             call->rmode = 1;
         }
         c->sema = -1;
-        if (func_002A6FF0(0x8000000A, call, 0x40, send, c->buff, ssize) != 0) {
+        if (sceSifSendCmd(0x8000000A, call, 0x40, send, c->buff, ssize) != 0) {
             return 0;
         }
-        func_002A74D0(call);
+        _rpc_free_packet(call);
         return -2;
     }
     sp.maxCount = 1;
     sp.initCount = 0;
     if ((c->sema = CreateSema(&sp)) < 0) {
-        func_002A74D0(call);
+        _rpc_free_packet(call);
         return -3;
     }
     call->rmode = 1;
-    if (func_002A6FF0(0x8000000A, call, 0x40, send, c->buff, ssize) == 0) {
+    if (sceSifSendCmd(0x8000000A, call, 0x40, send, c->buff, ssize) == 0) {
         DeleteSema(c->sema);
-        func_002A74D0(call);
+        _rpc_free_packet(call);
         return -2;
     }
     WaitSema(c->sema);

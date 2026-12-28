@@ -30,8 +30,8 @@ typedef struct sceDmaChan {
     void *sadr;
     u32 p8[3];
 } sceDmaChan;
-extern sceDmaChan *D_003FA2A4;
-void func_002A1EA0(sceDmaChan *, s32);
+extern sceDmaChan *_impure_ptr;
+void _free_r(sceDmaChan *, s32);
 void func_0029A410(s32 arg0) {
-    func_002A1EA0(D_003FA2A4, arg0);
+    _free_r(_impure_ptr, arg0);
 }

@@ -1,26 +1,26 @@
 #include "common.h"
 
-void func_002A60D8(s32);
-void func_002A9E08(s32, s32);
-extern s32 D_003FA734;
-extern char D_01149D40[];
-void func_002A60D8(s32 c) {
+void _sceKputsPutChar(s32);
+void kputs(s32, s32);
+extern s32 _scePrintfLinePos;
+extern char _scePrintfLineBuf[];
+void _sceKputsPutChar(s32 c) {
     s32 n;
 
-    n = D_003FA734;
+    n = _scePrintfLinePos;
     if (n >= 0x7E) {
-        D_003FA734 = 0;
-        D_01149D40[0x7F] = 0;
-        func_002A9E08(D_01149D40, n);
-        n = D_003FA734;
+        _scePrintfLinePos = 0;
+        _scePrintfLineBuf[0x7F] = 0;
+        kputs(_scePrintfLineBuf, n);
+        n = _scePrintfLinePos;
     }
     if (c == '\n') {
-        D_003FA734 = 0;
-        D_01149D40[n] = c;
-        D_01149D40[n + 1] = 0;
-        func_002A9E08(D_01149D40, n);
+        _scePrintfLinePos = 0;
+        _scePrintfLineBuf[n] = c;
+        _scePrintfLineBuf[n + 1] = 0;
+        kputs(_scePrintfLineBuf, n);
         return;
     }
-    D_003FA734 = n + 1;
-    D_01149D40[n] = c;
+    _scePrintfLinePos = n + 1;
+    _scePrintfLineBuf[n] = c;
 }

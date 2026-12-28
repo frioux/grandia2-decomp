@@ -1,7 +1,7 @@
 #include "common.h"
 
-u32 func_0028EAD8(void *, s32);
-s32 func_0028E930(u64 *, s32);
+u32 _sceMpegBsGetPtr(void *, s32);
+s32 _sceMpegBsShowBits(u64 *, s32);
 
 typedef enum { CB_0 } CbEnum;
 typedef struct {
@@ -43,10 +43,10 @@ typedef struct {
     s32 x40;
     u8 pad44[0xC];
 } Hdr;
-void func_0028E8F8(Bs *, u32, s32, s32);
-s32 func_002877C8(Bs *, Hdr *);
-s32 func_00287988(Bs *, u64 *);
-s32 func_002873C0(Mpeg *mp, u32 a1, s32 size, s32 a3, s32 a4) {
+void _sceMpegBsInit(Bs *, u32, s32, s32);
+s32 _sceMpegPackHeader(Bs *, Hdr *);
+s32 _sceMpegPesPacket(Bs *, u64 *);
+s32 sceMpegDemuxPssRing(Mpeg *mp, u32 a1, s32 size, s32 a3, s32 a4) {
     Bs bsbuf;
     Hdr hdr;
     CbData cbd;
@@ -65,7 +65,7 @@ s32 func_002873C0(Mpeg *mp, u32 a1, s32 size, s32 a3, s32 a4) {
     i = 0;
     s = mp->sub;
     ents = s->ents;
-    func_0028E8F8(&bsbuf, a1, a3, a4);
+    _sceMpegBsInit(&bsbuf, a1, a3, a4);
     bs = &bsbuf;
     result = 0;
     while (defFunc == ((void *)0) && i < s->count) {
@@ -76,20 +76,20 @@ s32 func_002873C0(Mpeg *mp, u32 a1, s32 size, s32 a3, s32 a4) {
         i++;
     }
     for (;;) {
-        if (func_0028E930(bs, 32) == 0x1BA) {
-            func_002877C8(bs, hp);
+        if (_sceMpegBsShowBits(bs, 32) == 0x1BA) {
+            _sceMpegPackHeader(bs, hp);
         }
-        while (func_0028E930(bs, 24) == 1 && func_0028E930(bs, 32) != 0x1BA &&
-            func_0028E930(bs, 32) != 0x1B9 && bs->pos < size * 8 && ret != 0) {
-            func_00287988(bs, &hp->code);
+        while (_sceMpegBsShowBits(bs, 24) == 1 && _sceMpegBsShowBits(bs, 32) != 0x1BA &&
+            _sceMpegBsShowBits(bs, 32) != 0x1B9 && bs->pos < size * 8 && ret != 0) {
+            _sceMpegPesPacket(bs, &hp->code);
             if (size * 8 < bs->pos) {
                 continue;
             }
             for (i = 0; i < s->count; i++) {
                 if (ents[i].key == (hp->code & ents[i].mask)) {
                     cbd.type = 6;
-                    cbd.x4 = func_0028EAD8(bs, hp->x40);
-                    cbd.x8 = func_0028EAD8(bs, hp->x38);
+                    cbd.x4 = _sceMpegBsGetPtr(bs, hp->x40);
+                    cbd.x8 = _sceMpegBsGetPtr(bs, hp->x38);
                     cbd.xC = hp->x3C;
                     cbd.x10 = hp->x28;
                     cbd.x18 = hp->x30;
@@ -99,8 +99,8 @@ s32 func_002873C0(Mpeg *mp, u32 a1, s32 size, s32 a3, s32 a4) {
             }
             if (i == s->count && defFunc != ((void *)0)) {
                 cbd.type = 6;
-                cbd.x4 = func_0028EAD8(bs, hp->x40);
-                cbd.x8 = func_0028EAD8(bs, hp->x38);
+                cbd.x4 = _sceMpegBsGetPtr(bs, hp->x40);
+                cbd.x8 = _sceMpegBsGetPtr(bs, hp->x38);
                 cbd.xC = hp->x3C;
                 cbd.x10 = hp->x28;
                 cbd.x18 = hp->x30;
@@ -110,7 +110,7 @@ s32 func_002873C0(Mpeg *mp, u32 a1, s32 size, s32 a3, s32 a4) {
                 result = bs->pos >> 3;
             }
         }
-        if (size * 8 < bs->pos || func_0028E930(bs, 32) != 0x1BA) {
+        if (size * 8 < bs->pos || _sceMpegBsShowBits(bs, 32) != 0x1BA) {
             break;
         }
     }

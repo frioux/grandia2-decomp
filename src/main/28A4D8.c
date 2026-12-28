@@ -25,30 +25,30 @@ typedef struct SceMpegMbSlots {
     s32 cur;
     s32 unk284;
 } SceMpegMbSlots;
-extern u32 D_003F8B98;
-extern SceMpegMbSlots D_003F91B8;
-void func_00288CC8(s32);
-void func_0028A4D8(s32);
-s32 func_0028B378(u8 *, s32, s32);
+extern u32 _sceMpegSprPred;
+extern SceMpegMbSlots _sceMpegMbSlots;
+void _sceMpegError(s32);
+void _sceMpegFinishMacroblock(s32);
+s32 _addBlock(u8 *, s32, s32);
 s32 func_0028B3D8(u8 *, s32);
-extern u8 D_003FFFE8[];
-void func_0028A4D8(s32 arg0) {
+extern u8 _sceMpegIntraSkipMbStr[];
+void _sceMpegFinishMacroblock(s32 arg0) {
     s32 i;
 
-    if (D_003F91B8.slot[arg0].predPending != 0) {
-        for (i = 0; i < D_003F91B8.slot[arg0].predCount; i++) {
-            D_003F91B8.slot[arg0].predFuncA[i](&D_003F91B8.slot[arg0].predArgA[i]);
-            D_003F91B8.slot[arg0].predFuncB[i](&D_003F91B8.slot[arg0].predArgB[i]);
+    if (_sceMpegMbSlots.slot[arg0].predPending != 0) {
+        for (i = 0; i < _sceMpegMbSlots.slot[arg0].predCount; i++) {
+            _sceMpegMbSlots.slot[arg0].predFuncA[i](&_sceMpegMbSlots.slot[arg0].predArgA[i]);
+            _sceMpegMbSlots.slot[arg0].predFuncB[i](&_sceMpegMbSlots.slot[arg0].predArgB[i]);
         }
     }
-    if (D_003F91B8.slot[arg0].intra != 0 && D_003F91B8.slot[arg0].skipped != 0) {
-        func_00288CC8(D_003FFFE8);
+    if (_sceMpegMbSlots.slot[arg0].intra != 0 && _sceMpegMbSlots.slot[arg0].skipped != 0) {
+        _sceMpegError(_sceMpegIntraSkipMbStr);
     }
-    if (D_003F91B8.slot[arg0].intra != 0) {
-        func_0028B3D8(D_003F91B8.slot[arg0].dst, D_003F91B8.slot[arg0].blockBuf);
-    } else if (D_003F91B8.slot[arg0].skipped != 0) {
-        func_0028B3D8(D_003F91B8.slot[arg0].dst, D_003F8B98);
+    if (_sceMpegMbSlots.slot[arg0].intra != 0) {
+        func_0028B3D8(_sceMpegMbSlots.slot[arg0].dst, _sceMpegMbSlots.slot[arg0].blockBuf);
+    } else if (_sceMpegMbSlots.slot[arg0].skipped != 0) {
+        func_0028B3D8(_sceMpegMbSlots.slot[arg0].dst, _sceMpegSprPred);
     } else {
-        func_0028B378(D_003F91B8.slot[arg0].dst, D_003F8B98, D_003F91B8.slot[arg0].blockBuf);
+        _addBlock(_sceMpegMbSlots.slot[arg0].dst, _sceMpegSprPred, _sceMpegMbSlots.slot[arg0].blockBuf);
     }
 }

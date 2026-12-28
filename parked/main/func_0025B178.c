@@ -8,12 +8,12 @@ extern M *D_002E6BA0;
 extern s32 D_002E6CCC;
 extern s32 D_002E6CD0;
 extern char D_003FCB98[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 
 s32 func_0025B178(M *m) {
     M *src;
     if (D_002E6CD0 >= D_002E6CCC) {
-        func_002A6A80(D_003FCB98);
+        scePrintf(D_003FCB98);
         return 0;
     }
     src = m;

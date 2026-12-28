@@ -11,8 +11,8 @@ typedef struct {
     s32 unk24;
     s32 unk28;
 } S;
-void func_0028E950(S *, s32);
-void func_0028E8F8(S *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void _sceMpegBsFlushBits(S *, s32);
+void _sceMpegBsInit(S *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->unk8 = arg1;
     arg0->unkC = arg1;
     arg0->unk0 = 0;
@@ -21,5 +21,5 @@ void func_0028E8F8(S *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->unk20 = arg2;
     arg0->unk24 = arg2 + arg3;
     arg0->unk28 = arg3;
-    func_0028E950(arg0, 0);
+    _sceMpegBsFlushBits(arg0, 0);
 }

@@ -12,7 +12,7 @@ typedef struct {
 extern E D_00BB5C18[500];
 extern s32 D_00BB8AF8;
 extern char D_003FDB70[], D_003FDB90[];
-extern void func_002A6A80(const char *);
+extern void scePrintf(const char *);
 
 E *func_00267BE8(s32 key) {
     E *e = D_00BB5C18;
@@ -36,7 +36,7 @@ E *func_00267BE8(s32 key) {
         }
     }
     if (D_00BB8AF8 >= 500) {
-        func_002A6A80(D_003FDB70);
+        scePrintf(D_003FDB70);
     } else if (empty != 0) {
         empty->flags = 7;
         empty->age = 0;
@@ -47,7 +47,7 @@ E *func_00267BE8(s32 key) {
         empty->unk8 = 0;
         return empty;
     } else {
-        func_002A6A80(D_003FDB90);
+        scePrintf(D_003FDB90);
     }
     return 0;
 }

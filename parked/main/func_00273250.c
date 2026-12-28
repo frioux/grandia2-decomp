@@ -10,7 +10,7 @@ typedef struct {
     s32 size;
 } T;
 extern s32 func_00273208(s32, u8 *);
-extern void func_002A6A80(const char *, s32, s32, s32, s32);
+extern void scePrintf(const char *, s32, s32, s32, s32);
 extern char D_003FE590[];
 
 u8 *func_00273250(T *t, u8 *p, s32 *flag) {
@@ -36,7 +36,7 @@ u8 *func_00273250(T *t, u8 *p, s32 *flag) {
                 q += 0x200;
                 break;
             }
-            func_002A6A80(D_003FE590, t->size, 0x840, 0x900, 0xC00);
+            scePrintf(D_003FE590, t->size, 0x840, 0x900, 0xC00);
         }
         break;
     case 0x1000:
@@ -49,7 +49,7 @@ u8 *func_00273250(T *t, u8 *p, s32 *flag) {
             } else if (t->size == 0xC00) {
                 q += 0x400;
             } else {
-                func_002A6A80(D_003FE590, t->size, 0x840, 0x900, 0xC00);
+                scePrintf(D_003FE590, t->size, 0x840, 0x900, 0xC00);
             }
         }
         break;

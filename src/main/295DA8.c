@@ -54,7 +54,7 @@ extern volatile s32 D_003F9F5C;
 extern sceSifClientData D_011467C0;
 struct _sif_queue_data;
 struct _sif_serve_data;
-void func_00294618(u16);
+void _sceCdSleep(u16);
 s32 func_00295DA8(s32);
 void printf(s32, ...);
 s32 sceSifCheckStatRpc(void *);
@@ -65,7 +65,7 @@ s32 func_00295DA8(s32 arg0) {
             printf(D_004003A8);
         }
         while (D_003F9F5C != 0 || sceSifCheckStatRpc(&D_011467C0) != 0) {
-            func_00294618(0x3C);
+            _sceCdSleep(0x3C);
         }
         return 0;
     }

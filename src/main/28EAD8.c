@@ -1,6 +1,6 @@
 #include "common.h"
 
-u32 func_0028EAD8(void *arg0, s32 arg1) {
+u32 _sceMpegBsGetPtr(void *arg0, s32 arg1) {
     u32 var_v1;
 
     var_v1 = *(s32 *)((u8 *)(arg0) + 8) + (arg1 >> 3);

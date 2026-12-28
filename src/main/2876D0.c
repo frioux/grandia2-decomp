@@ -80,11 +80,11 @@ typedef struct SceMpegStrType {
     u64 pattern;
     u64 mask;
 } SceMpegStrType;
-extern SceMpegStrType D_003F8AD0[10];
+extern SceMpegStrType _sceMpegStrTypeTable[10];
 struct sceMpeg;
-u64 func_00287138(u32, u64);
-s32 func_002876D0(struct sceMpeg *, u32, u64, void *, void *);
-s32 func_002876D0(sceMpeg *obj, u32 reg, u64 data, void *a3, void *a4) {
+u64 _sceMpegStrTypeToId(u32, u64);
+s32 sceMpegAddStrCallback(struct sceMpeg *, u32, u64, void *, void *);
+s32 sceMpegAddStrCallback(sceMpeg *obj, u32 reg, u64 data, void *a3, void *a4) {
     SceMpegSys *s;
     SceMpegStrCallback *e;
     u64 key;
@@ -94,7 +94,7 @@ s32 func_002876D0(sceMpeg *obj, u32 reg, u64 data, void *a3, void *a4) {
     ret = 0;
     s = obj->sys;
     e = s->strCallbacks;
-    key = func_00287138(reg, data);
+    key = _sceMpegStrTypeToId(reg, data);
     for (i = 0; i < s->strCallbackCount; i++) {
         if (key == e[i].key) {
             ret = (s32)e[i].func;
@@ -106,7 +106,7 @@ s32 func_002876D0(sceMpeg *obj, u32 reg, u64 data, void *a3, void *a4) {
         e[i].key = key;
         e[i].data = a4;
         e[i].func = a3;
-        e[i].mask = D_003F8AD0[reg].mask;
+        e[i].mask = _sceMpegStrTypeTable[reg].mask;
     }
     return ret;
 }

@@ -11,8 +11,8 @@ typedef struct {
     u32 x24;
     s32 x28;
 } S479180;
-void func_0028E950(S479180 *, s32);
-void func_0028EA80(S479180 *arg0, s32 arg1) {
+void _sceMpegBsFlushBits(S479180 *, s32);
+void _sceMpegBsSkipBytes(S479180 *arg0, s32 arg1) {
     arg0->x0 = 0;
     arg0->x10 = 0;
     arg0->x18 += arg1 * 8;
@@ -20,5 +20,5 @@ void func_0028EA80(S479180 *arg0, s32 arg1) {
     if (arg0->xC >= arg0->x24) {
         arg0->xC -= arg0->x28;
     }
-    func_0028E950(arg0, 0);
+    _sceMpegBsFlushBits(arg0, 0);
 }

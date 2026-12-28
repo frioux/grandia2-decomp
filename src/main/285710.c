@@ -2,6 +2,6 @@
 
 extern u8 D_003F8A90[];
 
-u8 *func_00285710(void) {
+u8 *sceGsGetGParam(void) {
     return D_003F8A90;
 }

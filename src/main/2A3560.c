@@ -5,7 +5,7 @@ typedef struct _Bigint {
     s32 _k, _maxwds, _sign, _wds;
     u32 _x[1];
 } _Bigint;
-s32 func_002A3560(_Bigint *a, _Bigint *b) {
+s32 __mcmp(_Bigint *a, _Bigint *b) {
     u32 *xa, *xa0, *xb, *xb0;
     s32 i, j;
 

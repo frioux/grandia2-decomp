@@ -2,9 +2,9 @@
 
 struct __sFILE;
 struct _reent;
-void func_002A1CF0(struct _reent *);
-s32 func_002A0528(struct __sFILE *);
-void func_002A1EA0(struct _reent *, void *);
+void __sinit(struct _reent *);
+s32 __swsetup(struct __sFILE *);
+void _free_r(struct _reent *, void *);
 
 struct _reent;
 
@@ -98,15 +98,15 @@ struct _reent {
     struct _glue __sglue;
     FILE __sf[3];
 };
-extern struct _reent *D_003FA2A4;
-void func_002A2890(FILE *);
-s32 func_002A0528(FILE *fp) {
+extern struct _reent *_impure_ptr;
+void __smakebuf(FILE *);
+s32 __swsetup(FILE *fp) {
     if (fp->_data == ((void *)0)) {
-        fp->_data = D_003FA2A4;
+        fp->_data = _impure_ptr;
     }
     do {
         if (!fp->_data->__sdidinit) {
-            func_002A1CF0(fp->_data);
+            __sinit(fp->_data);
         }
     } while (0);
     if ((fp->_flags & 8) == 0) {
@@ -116,7 +116,7 @@ s32 func_002A0528(FILE *fp) {
         if (fp->_flags & 4) {
             if (fp->_ub._base != ((void *)0)) {
                 if (fp->_ub._base != fp->_ubuf) {
-                    func_002A1EA0(fp->_data, fp->_ub._base);
+                    _free_r(fp->_data, fp->_ub._base);
                 }
                 fp->_ub._base = ((void *)0);
             }
@@ -127,7 +127,7 @@ s32 func_002A0528(FILE *fp) {
         fp->_flags |= 8;
     }
     if (fp->_bf._base == ((void *)0)) {
-        func_002A2890(fp);
+        __smakebuf(fp);
     }
     if (fp->_flags & 1) {
         fp->_w = 0;

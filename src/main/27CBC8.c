@@ -32,9 +32,9 @@ typedef struct sceDmaChan {
 } sceDmaChan;
 struct sceDmaChan;
 s32 printf(const char *, ...);
-s32 func_0027CBC8(volatile struct sceDmaChan *, void *, s32, s32);
-extern char D_003FE9F8[];
-s32 func_0027CBC8(volatile sceDmaChan *d, void *addr, s32 mode, s32 timeout) {
+s32 sceDmaWatch(volatile struct sceDmaChan *, void *, s32, s32);
+extern char _sceDmaSyncTimeoutStr[];
+s32 sceDmaWatch(volatile sceDmaChan *d, void *addr, s32 mode, s32 timeout) {
     if (mode == 1) {
         return d->madr < addr;
     }
@@ -43,7 +43,7 @@ s32 func_0027CBC8(volatile sceDmaChan *d, void *addr, s32 mode, s32 timeout) {
     }
     while (d->madr < addr) {
         if (--timeout < 0) {
-            printf(D_003FE9F8);
+            printf(_sceDmaSyncTimeoutStr);
             {
                 tD_CHCR c = d->chcr, t;
 

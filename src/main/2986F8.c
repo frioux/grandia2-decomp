@@ -41,7 +41,7 @@ static __inline__ int fp_isinf(fp_number_type *x) {
 static __inline__ int fp_iszero(fp_number_type *x) {
     return x->class == CLASS_ZERO;
 }
-FLO_type func_002986F8(fp_number_type *src) {
+FLO_type __pack_d(fp_number_type *src) {
     FLO_union_type dst;
     fractype fraction = src->fraction.ll;
     int sign = src->sign;

@@ -9,11 +9,11 @@ typedef struct SemaParam {
     u32 option;
 } SemaParam;
 s32 CreateSema(SemaParam *);
-void func_002A5688(s32, void (*)(), s32);
+void SetAlarm(s32, void (*)(), s32);
 void WaitSema(s32);
 void DeleteSema(s32);
-void func_00294610();
-void func_00294618(u16 arg0) {
+void _sceCdSleepAlarmHandler();
+void _sceCdSleep(u16 arg0) {
     SemaParam param;
     s32 sema;
 
@@ -21,7 +21,7 @@ void func_00294618(u16 arg0) {
     param.initCount = 0;
     param.option = 0;
     sema = CreateSema(&param);
-    func_002A5688(arg0, func_00294610, sema);
+    SetAlarm(arg0, _sceCdSleepAlarmHandler, sema);
     WaitSema(sema);
     DeleteSema(sema);
 }

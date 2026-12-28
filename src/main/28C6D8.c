@@ -75,16 +75,16 @@ typedef struct sceMpeg {
     s64 flags2nd;
     SceMpegSys *sys;
 } sceMpeg;
-extern sceMpeg *D_003F8B9C;
+extern sceMpeg *_sceMpegCurMp;
 struct sceMpeg;
-void func_00288490(s32);
-void func_0028C6D8(void);
-void func_0028C6D8(void) {
+void _sceMpegCallNodata(s32);
+void _sceMpegIpuWait(void);
+void _sceMpegIpuWait(void) {
     s32 i = 0;
 
     while ((*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000) {
         if (i++ > 5000) {
-            func_00288490((s32)D_003F8B9C);
+            _sceMpegCallNodata((s32)_sceMpegCurMp);
             i = 0;
         }
     }

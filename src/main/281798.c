@@ -4,12 +4,12 @@ typedef union {
     f32 value;
     u32 word;
 } ieee_float_shape_type;
-extern const f32 D_003FF0B8[];
-f32 func_00281798(f32 x, f32 y) {
+extern const f32 Zero[];
+f32 __ieee754_fmodf(f32 x, f32 y) {
     s32 n, hx, hy, hz, ix, iy, sx, i;
 
-    do {                                      ieee_float_shape_type gf_u;           gf_u.value = ( x);                     (hx) = gf_u.word;                  } while (0);
-    do {                                      ieee_float_shape_type gf_u;           gf_u.value = ( y);                     (hy) = gf_u.word;                  } while (0);
+    do { ieee_float_shape_type gf_u; gf_u.value = ( x); (hx) = gf_u.word; } while (0);
+    do { ieee_float_shape_type gf_u; gf_u.value = ( y); (hy) = gf_u.word; } while (0);
     sx = hx & 0x80000000;
     hx ^= sx;
     hy &= 0x7fffffff;
@@ -18,7 +18,7 @@ f32 func_00281798(f32 x, f32 y) {
         return (x * y) / (x * y);
     if (hx < hy) return x;
     if (hx == hy)
-        return D_003FF0B8[(u32)sx >> 31];
+        return Zero[(u32)sx >> 31];
 
     if (hx < 0x00800000) {
         for (ix = -126, i = (hx << 8); i > 0; i <<= 1) ix -= 1;
@@ -48,7 +48,7 @@ f32 func_00281798(f32 x, f32 y) {
             hx = hx + hx;
         } else {
             if (hz == 0)
-                return D_003FF0B8[(u32)sx >> 31];
+                return Zero[(u32)sx >> 31];
             hx = hz + hz;
         }
     }
@@ -58,18 +58,18 @@ f32 func_00281798(f32 x, f32 y) {
     }
 
     if (hx == 0)
-        return D_003FF0B8[(u32)sx >> 31];
+        return Zero[(u32)sx >> 31];
     while (hx < 0x00800000) {
         hx = hx + hx;
         iy -= 1;
     }
     if (iy >= -126) {
         hx = ((hx - 0x00800000) | ((iy + 127) << 23));
-        do {                                      ieee_float_shape_type sf_u;           sf_u.word = ( hx | sx);                      (x) = sf_u.value;                 } while (0);
+        do { ieee_float_shape_type sf_u; sf_u.word = ( hx | sx); (x) = sf_u.value; } while (0);
     } else {
         n = -126 - iy;
         hx >>= n;
-        do {                                      ieee_float_shape_type sf_u;           sf_u.word = ( hx | sx);                      (x) = sf_u.value;                 } while (0);
+        do { ieee_float_shape_type sf_u; sf_u.word = ( hx | sx); (x) = sf_u.value; } while (0);
     }
     return x;
 }

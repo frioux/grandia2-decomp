@@ -75,32 +75,32 @@ typedef struct sceMpeg {
     s64 flags2nd;
     SceMpegSys *sys;
 } sceMpeg;
-extern sceMpeg *D_003F8B9C;
-extern s32 D_003F8BE4;
-extern u32 D_003F9458;
-extern s32 D_003F945C;
-extern s32 D_003F94C8[16];
+extern sceMpeg *_sceMpegCurMp;
+extern s32 _sceMpegBitsStale;
+extern u32 _sceMpegBfr;
+extern s32 _sceMpegIncnt;
+extern s32 _sceMpegIpuCmdInvalidatesBfr[16];
 struct sceMpeg;
-void func_00288490(s32);
-s64 func_0028C780(void);
-u32 func_0028C9E8(s32);
+void _sceMpegCallNodata(s32);
+s64 _sceMpegIpuReadCmd(void);
+u32 _showBits(s32);
 static inline void ipu_wait(void) {
     s32 i = 0;
 
     while ((*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000) {
         if (i++ > 5000) {
-            func_00288490((s32)D_003F8B9C);
+            _sceMpegCallNodata((s32)_sceMpegCurMp);
             i = 0;
         }
     }
 }
-u32 func_0028C9E8(s32 n) {
-    if (D_003F8BE4 != 0 || D_003F945C < n) {
+u32 _showBits(s32 n) {
+    if (_sceMpegBitsStale != 0 || _sceMpegIncnt < n) {
         ipu_wait();
         *(volatile u32 *)0x10002000 = 0x40000000;
-        D_003F8BE4 = D_003F94C8[4];
-        D_003F9458 = func_0028C780();
-        D_003F945C = 32;
+        _sceMpegBitsStale = _sceMpegIpuCmdInvalidatesBfr[4];
+        _sceMpegBfr = _sceMpegIpuReadCmd();
+        _sceMpegIncnt = 32;
     }
-    return D_003F9458 >> (32 - n);
+    return _sceMpegBfr >> (32 - n);
 }

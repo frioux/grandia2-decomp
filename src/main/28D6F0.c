@@ -1,31 +1,31 @@
 #include "common.h"
 
-extern s32 D_003F8DC4;
-extern s32 D_003F8DC8;
-extern s32 D_003F8DCC;
-extern s32 D_003F8DD0;
-extern s32 D_003F8DD4;
-extern s32 D_003F8DD8;
+extern s32 copyright_flag;
+extern s32 copyright_identifier;
+extern s32 original_or_copy;
+extern s32 copyright_number_1;
+extern s32 copyright_number_2;
+extern s32 copyright_number_3;
 
-void func_0028D6F0(void);
-u32 func_0028CC38(s32);
-void func_0028D6F0(void) {
+void _copyrightExtension(void);
+u32 _getBits(s32);
+void _copyrightExtension(void) {
     s32 *p;
 
-    p = &D_003F8DC4;
-    *p = func_0028CC38(1);
-    p = &D_003F8DC8;
-    *p = func_0028CC38(8);
-    p = &D_003F8DCC;
-    *p = func_0028CC38(1);
-    func_0028CC38(7);
-    func_0028CC38(1);
-    p = &D_003F8DD0;
-    *p = func_0028CC38(0x14);
-    func_0028CC38(1);
-    p = &D_003F8DD4;
-    *p = func_0028CC38(0x16);
-    func_0028CC38(1);
-    p = &D_003F8DD8;
-    *p = func_0028CC38(0x16);
+    p = &copyright_flag;
+    *p = _getBits(1);
+    p = &copyright_identifier;
+    *p = _getBits(8);
+    p = &original_or_copy;
+    *p = _getBits(1);
+    _getBits(7);
+    _getBits(1);
+    p = &copyright_number_1;
+    *p = _getBits(0x14);
+    _getBits(1);
+    p = &copyright_number_2;
+    *p = _getBits(0x16);
+    _getBits(1);
+    p = &copyright_number_3;
+    *p = _getBits(0x16);
 }

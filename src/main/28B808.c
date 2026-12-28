@@ -1,21 +1,21 @@
 #include "common.h"
 
-extern s32 D_003F8CC8;
-extern s32 D_003F9470;
+extern s32 Fault_Flag;
+extern s32 MPEG2_Flag;
 
-void func_0028CB20(u32);
-s32 func_0028B808(void);
-void func_00288C98(s32, s32);
-s32 func_0028C830(s32);
-u32 func_0028C9E8(s32);
-extern u8 D_00400020[];
-s32 func_0028B808(void) {
+void _flushBuffer(u32);
+s32 _getMacroblockAddressIncrement(void);
+void _sceMpegErrorf(s32, s32);
+s32 _sceMpegIpuVdec(s32);
+u32 _showBits(s32);
+extern u8 _sceMpegMbAddrIncFmt[];
+s32 _getMacroblockAddressIncrement(void) {
     s32 val = 0;
     u32 code;
     s32 cont;
 
     do {
-        code = func_0028C830(0);
+        code = _sceMpegIpuVdec(0);
         switch (code) {
         case 0x22:
             cont = 1;
@@ -26,15 +26,15 @@ s32 func_0028B808(void) {
             break;
         case 0:
             {
-                u32 v = func_0028C9E8(11);
-                if (D_003F9470 != 0 && v == 15) {
-                    func_0028CB20(11);
+                u32 v = _showBits(11);
+                if (MPEG2_Flag != 0 && v == 15) {
+                    _flushBuffer(11);
                     cont = 1;
                     break;
                 }
             }
-            func_00288C98(D_00400020, code);
-            D_003F8CC8 = 1;
+            _sceMpegErrorf(_sceMpegMbAddrIncFmt, code);
+            Fault_Flag = 1;
             return 1;
         default:
             val += code;

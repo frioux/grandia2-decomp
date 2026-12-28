@@ -28,7 +28,7 @@ static __inline__ int fp_isinf(fp_number_type *x) {
 static __inline__ int fp_iszero(fp_number_type *x) {
     return x->class == CLASS_ZERO;
 }
-int func_00299BE0(fp_number_type *a, fp_number_type *b) {
+int __fpcmp_parts_f(fp_number_type *a, fp_number_type *b) {
     if (fp_isnan(a) || fp_isnan(b)) {
         return 1;
     }

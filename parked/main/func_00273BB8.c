@@ -13,7 +13,7 @@ extern s32 D_002E7190;
 extern char D_003FE640[];
 extern char D_003FE670[];
 extern char D_003FE6A8[];
-extern void func_002A6A80();
+extern void scePrintf();
 
 void func_00273BB8(Reg *reg) {
     s32 a = 0;
@@ -38,7 +38,7 @@ void func_00273BB8(Reg *reg) {
             d = 2;
             c = 2;
         } else {
-            func_002A6A80(D_003FE640, D_002E7190);
+            scePrintf(D_003FE640, D_002E7190);
         }
     } else if (D_002E718C == 11) {
         if (D_002E7190 == 9) {
@@ -47,10 +47,10 @@ void func_00273BB8(Reg *reg) {
             c = 2;
             b = 0;
         } else {
-            func_002A6A80(D_003FE670, D_002E7190);
+            scePrintf(D_003FE670, D_002E7190);
         }
     } else {
-        func_002A6A80(D_003FE6A8, 0);
+        scePrintf(D_003FE6A8, 0);
     }
     reg->unk8 = 0x42;
     reg->reg = number;

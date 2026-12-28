@@ -1,11 +1,11 @@
 #include "common.h"
 
 extern char D_003FC990[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern f32 sqrtf(f32);
 
 void njOpenBinary(void) {
-    func_002A6A80(D_003FC990);
+    scePrintf(D_003FC990);
 }
 
 f32 func_0025A910(f32 *a, f32 *b, f32 *out) {

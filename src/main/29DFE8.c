@@ -2,7 +2,7 @@
 
 struct __sFILE;
 s32 read(s32, s32, s32);
-s32 func_0029E0A0(struct __sFILE *, s32, s32);
+s32 vfprintf(struct __sFILE *, s32, s32);
 s32 write(s32, s32, s32);
 typedef struct {
     u8 *p;
@@ -20,8 +20,8 @@ typedef struct {
     s32 data;
     u8 pad58[0x60 - 0x58];
 } File;
-s32 func_002A1A20(File *);
-s32 func_0029DFE8(File *fp, const char *fmt, void *ap) {
+s32 fflush(File *);
+s32 __sbprintf(File *fp, const char *fmt, void *ap) {
     s32 ret;
     File fake;
     u8 buf[0x400];
@@ -34,8 +34,8 @@ s32 func_0029DFE8(File *fp, const char *fmt, void *ap) {
     fake.base = fake.p = buf;
     fake.size = fake.w = sizeof(buf);
     fake.lbfsize = 0;
-    ret = func_0029E0A0(&fake, fmt, ap);
-    if (ret >= 0 && func_002A1A20(&fake)) {
+    ret = vfprintf(&fake, fmt, ap);
+    if (ret >= 0 && fflush(&fake)) {
         ret = -1;
     }
     if (fake.flags & 0x40) {

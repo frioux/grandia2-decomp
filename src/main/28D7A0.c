@@ -1,45 +1,45 @@
 #include "common.h"
 
-extern void func_00288CC8(s32 *);
-extern s32 func_0028B918(s32);
-extern s32 D_003F8CDC;
-extern s32 D_003F8D6C;
+extern void _sceMpegError(s32 *);
+extern s32 _pictureData(s32);
+extern s32 Second_Field;
+extern s32 picture_structure;
 typedef struct {
     u8 pad0[0x28];
     s32 unk28;
 } Stream;
-extern Stream *D_003F8E04;
-extern Stream *D_003F8E08;
-extern Stream *D_003F8E0C;
+extern Stream *_sceMpegCurFrame;
+extern Stream *_sceMpegCurTop;
+extern Stream *_sceMpegCurBottom;
 extern s32 D_00400188;
 extern s32 D_004001A8;
 
-s32 func_0028D7A0(s32 arg0) {
+s32 _decodePictureData(s32 arg0) {
     s32 result;
     Stream *stream;
 
-    if (D_003F8D6C == 3) {
-        if (D_003F8CDC != 0) {
-            func_00288CC8(&D_00400188);
-            D_003F8CDC = 0;
+    if (picture_structure == 3) {
+        if (Second_Field != 0) {
+            _sceMpegError(&D_00400188);
+            Second_Field = 0;
         }
     }
-    switch (D_003F8D6C) {
+    switch (picture_structure) {
     case 3:
-        stream = D_003F8E04;
+        stream = _sceMpegCurFrame;
         break;
     case 1:
-        stream = D_003F8E08;
+        stream = _sceMpegCurTop;
         break;
     case 2:
-        stream = D_003F8E0C;
+        stream = _sceMpegCurBottom;
         break;
     default:
-        stream = D_003F8E04;
-        func_00288CC8(&D_004001A8);
+        stream = _sceMpegCurFrame;
+        _sceMpegError(&D_004001A8);
         break;
     }
-    result = func_0028B918(arg0);
+    result = _pictureData(arg0);
     if (result != 0) {
         stream->unk28 = 1;
     }

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern char D_003FD080[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern s32 D_002E715C;
 extern s32 D_002E7164;
 extern s32 D_002E718C;
@@ -15,7 +15,7 @@ extern s32 D_002E8478;
 extern s32 D_002E847C;
 
 void njSetSizeYUV420(void) {
-    func_002A6A80(D_003FD080);
+    scePrintf(D_003FD080);
 }
 
 void func_0025D1B0(void *arg0) {

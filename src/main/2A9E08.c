@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_002A4E90(s32, s32 *);
-void func_002A9E08(s32 arg0, s32 arg1) {
-    func_002A4E90(0x10, &arg0);
+void Deci2Call(s32, s32 *);
+void kputs(s32 arg0, s32 arg1) {
+    Deci2Call(0x10, &arg0);
 }

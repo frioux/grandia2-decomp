@@ -12,7 +12,7 @@ extern char D_003FE338[];
 extern s32 func_00270A58(s32, s32, s32);
 extern void func_00271F28(void);
 extern void func_002720D8(void);
-extern void func_002A6A80(char *, ...);
+extern void scePrintf(char *, ...);
 
 void func_00272130(void) {
     s32 i;
@@ -23,7 +23,7 @@ void func_00272130(void) {
     func_00271F28();
     D_00DBCE58 = func_00270A58(0x200, 0x200, 0);
     if (D_00DBCE58 == 0xFFFFFFFD) {
-        func_002A6A80(D_003FE338, 0xFFFFFFFD, 0xFFFFFFFD);
+        scePrintf(D_003FE338, 0xFFFFFFFD, 0xFFFFFFFD);
         for (;;) {
         }
     }

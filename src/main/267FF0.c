@@ -11,7 +11,7 @@ extern E *D_00BB47B8[];
 extern s32 D_002E7150;
 extern char D_003FDC70[];
 extern char D_003FDC98[];
-extern void func_002A6A80(char *, ...);
+extern void scePrintf(char *, ...);
 extern E *func_00267F40(void);
 
 E *func_00267FF0(void) {
@@ -23,11 +23,11 @@ E *func_00267FF0(void) {
         return e;
     }
     if (D_00B891EC >= 0x640) {
-        func_002A6A80(D_003FDC70, D_00B891EC);
+        scePrintf(D_003FDC70, D_00B891EC);
         return D_00BB47B8[0];
     }
     if (D_00BB5758 >= 0x3E8) {
-        func_002A6A80(D_003FDC98, D_00BB5758);
+        scePrintf(D_003FDC98, D_00BB5758);
         return D_00BB47B8[0x3E7];
     }
     e = &D_00B891F0[D_00B891EC++];

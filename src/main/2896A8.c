@@ -5,6 +5,6 @@ typedef struct {
     u8 *p;
 } Obj;
 void func_0028EB08(void *);
-void func_002896A8(Obj *arg0) {
+void _sceMpegDefaultStopDMA(Obj *arg0) {
     func_0028EB08(arg0->p + 0x4C);
 }

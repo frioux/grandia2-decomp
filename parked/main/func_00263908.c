@@ -15,7 +15,7 @@ typedef struct { u32 time; u8 pad[4]; } K8;
 extern s32 D_002E71A4;
 extern s32 D_00BB8B00;
 extern s32 func_002637E0(Motion *, s32);
-extern void func_002A6A80(const char *, ...);
+extern void scePrintf(const char *, ...);
 extern char D_003FD7B8[], D_003FD7F8[], D_003FD828[];
 
 #define SEARCH(T)                                                    \
@@ -91,13 +91,13 @@ s32 func_00263908(Motion *m, s32 type, f32 t, void **prev, void **next) {
                     SEARCH(K8)
                 } else if (type == 0x10 || type == 0x20) {
                     if (count > 0x2710) {
-                        func_002A6A80(D_003FD7B8, count);
-                        func_002A6A80(D_003FD7F8, m, m->data, node, idx, ((s32 *)m->data)[1], m->unk8, m->flags, n);
+                        scePrintf(D_003FD7B8, count);
+                        scePrintf(D_003FD7F8, m, m->data, node, idx, ((s32 *)m->data)[1], m->unk8, m->flags, n);
                         return 0;
                     }
                     SEARCH(K8)
                 } else {
-                    func_002A6A80(D_003FD828, type);
+                    scePrintf(D_003FD828, type);
                 }
             }
         }

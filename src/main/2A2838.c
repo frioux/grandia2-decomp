@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern s32 func_002A27A0(s32, s32, s32);
-extern s32 D_003FA2A4;
+extern s32 _setlocale_r(s32, s32, s32);
+extern s32 _impure_ptr;
 
 s32 func_002A2838(s32 arg0, s32 arg1) {
-    return func_002A27A0(D_003FA2A4, arg0, arg1);
+    return _setlocale_r(_impure_ptr, arg0, arg1);
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_002A2F38(u32);
-s32 func_002A2FC0(u32 *);
+s32 hi0bits(u32);
+s32 lo0bits(u32 *);
 typedef struct Bigint {
     struct Bigint *next;
     s32 k;
@@ -14,8 +14,8 @@ typedef union {
     s64 d;
     u32 i[2];
 } DU;
-Bigint *func_002A2C00(void *, s32);
-Bigint *func_002A3970(void *ptr, s64 _d, s32 *e, s32 *bits) {
+Bigint *Balloc(void *, s32);
+Bigint *d2b(void *ptr, s64 _d, s32 *e, s32 *bits) {
     DU d;
     Bigint *b;
     s32 de;
@@ -26,7 +26,7 @@ Bigint *func_002A3970(void *ptr, s64 _d, s32 *e, s32 *bits) {
     u32 z;
 
     d.d = _d;
-    b = func_002A2C00(ptr, 1);
+    b = Balloc(ptr, 1);
     x = b->x;
     z = d.i[1] & 0xFFFFF;
     d.i[1] &= 0x7FFFFFFF;
@@ -34,7 +34,7 @@ Bigint *func_002A3970(void *ptr, s64 _d, s32 *e, s32 *bits) {
         z |= 0x100000;
     }
     if ((y = d.i[0]) != 0) {
-        if ((k = func_002A2FC0(&y)) != 0) {
+        if ((k = lo0bits(&y)) != 0) {
             x[0] = y | z << (32 - k);
             z >>= k;
         } else {
@@ -42,7 +42,7 @@ Bigint *func_002A3970(void *ptr, s64 _d, s32 *e, s32 *bits) {
         }
         i = b->wds = (x[1] = z) ? 2 : 1;
     } else {
-        k = func_002A2FC0(&z);
+        k = lo0bits(&z);
         x[0] = z;
         i = b->wds = 1;
         k += 32;
@@ -52,7 +52,7 @@ Bigint *func_002A3970(void *ptr, s64 _d, s32 *e, s32 *bits) {
         *bits = 53 - k;
     } else {
         *e = de - 1023 - 52 + 1 + k;
-        *bits = 32 * i - func_002A2F38(x[i - 1]);
+        *bits = 32 * i - hi0bits(x[i - 1]);
     }
     return b;
 }

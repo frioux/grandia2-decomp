@@ -2,10 +2,10 @@
 
 struct __sFILE;
 struct _reent;
-void func_002A1CF0(struct _reent *);
-s32 func_002A3C40(struct __sFILE *);
-void func_002A1EA0(struct _reent *, void *);
-s32 func_002A3C20(void);
+void __sinit(struct _reent *);
+s32 __srefill(struct __sFILE *);
+void _free_r(struct _reent *, void *);
+s32 lflush(void);
 
 struct _reent;
 
@@ -99,16 +99,16 @@ struct _reent {
     struct _glue __sglue;
     FILE __sf[3];
 };
-extern struct _reent *D_003FA2A4;
-s32 func_002A1A20(FILE *);
-s32 func_002A2708(struct _reent *, s32 (*)(FILE *));
-void func_002A2890(FILE *);
-s32 func_002A3C40(FILE *fp) {
+extern struct _reent *_impure_ptr;
+s32 fflush(FILE *);
+s32 _fwalk(struct _reent *, s32 (*)(FILE *));
+void __smakebuf(FILE *);
+s32 __srefill(FILE *fp) {
     do {
         if (fp->_data == 0)
-            fp->_data = D_003FA2A4;
+            fp->_data = _impure_ptr;
         if (!fp->_data->__sdidinit)
-            func_002A1CF0(fp->_data);
+            __sinit(fp->_data);
     } while (0);
 
     fp->_r = 0;
@@ -118,7 +118,7 @@ s32 func_002A3C40(FILE *fp) {
         if ((fp->_flags & 0x10) == 0)
             return -1;
         if (fp->_flags & 0x8) {
-            if (func_002A1A20(fp))
+            if (fflush(fp))
                 return -1;
             fp->_flags &= ~0x8;
             fp->_w = 0;
@@ -128,7 +128,7 @@ s32 func_002A3C40(FILE *fp) {
     } else {
         if (fp->_ub._base != ((void *)0)) {
             if (fp->_ub._base != fp->_ubuf)
-                func_002A1EA0(fp->_data, fp->_ub._base);
+                _free_r(fp->_data, fp->_ub._base);
             fp->_ub._base = ((void *)0);
             if ((fp->_r = fp->_ur) != 0) {
                 fp->_p = fp->_up;
@@ -138,10 +138,10 @@ s32 func_002A3C40(FILE *fp) {
     }
 
     if (fp->_bf._base == ((void *)0))
-        func_002A2890(fp);
+        __smakebuf(fp);
 
     if (fp->_flags & (0x1 | 0x2))
-        (void)func_002A2708(fp->_data, func_002A3C20);
+        (void)_fwalk(fp->_data, lflush);
     fp->_p = fp->_bf._base;
     fp->_r = (*fp->_read)(fp->_cookie, (char *)fp->_p, fp->_bf._size);
     fp->_flags &= ~0x2000;

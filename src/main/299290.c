@@ -15,11 +15,11 @@ typedef struct {
         u64 ll;
     } fraction;
 } fp_number_type;
-void func_00298828(double *, fp_number_type *);
-u32 func_00299290(double arg_a) {
+void __unpack_d(double *, fp_number_type *);
+u32 dptoul(double arg_a) {
     fp_number_type a;
 
-    func_00298828(&arg_a, &a);
+    __unpack_d(&arg_a, &a);
 
     if ((((&a)->class ^ CLASS_ZERO) == 0)) {
         return 0;

@@ -97,9 +97,9 @@ typedef struct SceMpegPicture {
     s32 displayVerticalSize;
     u8 pad64[4];
 } SceMpegPicture;
-extern sceMpeg *D_003F8B9C;
-extern s32 D_003F8D6C;
-void func_0028DDB8(SceMpegPicture *img) {
+extern sceMpeg *_sceMpegCurMp;
+extern s32 picture_structure;
+void _sceMpegCopyRaw8(SceMpegPicture *img) {
     SceMpegSys *st;
     u32 src;
     u32 dst;
@@ -111,10 +111,10 @@ void func_0028DDB8(SceMpegPicture *img) {
     s32 i;
     s32 j;
 
-    st = D_003F8B9C->sys;
+    st = _sceMpegCurMp->sys;
     src = img->addr & 0x0FFFFFFF;
     dst = st->imageAddr & 0x0FFFFFFF;
-    if (D_003F8D6C == 3 || st->imageHeight == 0) {
+    if (picture_structure == 3 || st->imageHeight == 0) {
         size = img->mbHeight * 0x180;
         qwc = size >> 4;
         if (st->imageHeight != 0) {

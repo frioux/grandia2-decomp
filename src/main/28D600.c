@@ -1,39 +1,39 @@
 #include "common.h"
 
-extern s32 func_0028CC38(s32);
-extern s32 D_003F8D08;
-extern s32 D_003F8D6C;
-extern s32 D_003F8D70;
-extern s32 D_003F8D80;
-extern s32 D_003F8DA8;
-extern s32 D_003F8DB8;
+extern s32 _getBits(s32);
+extern s32 progressive_sequence;
+extern s32 picture_structure;
+extern s32 top_field_first;
+extern s32 repeat_first_field;
+extern s32 frame_center_horizontal_offset;
+extern s32 frame_center_vertical_offset;
 
 void func_0028D600(void) {
     s32 temp_s0;
     s32 var_s1;
     s32 var_s2;
-    if (D_003F8D08 != 0) {
-        if (D_003F8D80 != 0) {
-            var_s2 = (D_003F8D70 != 0) ? (3) : (2);
+    if (progressive_sequence != 0) {
+        if (repeat_first_field != 0) {
+            var_s2 = (top_field_first != 0) ? (3) : (2);
         } else {
             goto block_4;
         }
     } else
-        if (D_003F8D6C != 3) {
+        if (picture_structure != 3) {
         block_4:
         var_s2 = 1;
     } else {
-        var_s2 = (D_003F8D80 != 0) ? (D_003F8D6C) : (2);
+        var_s2 = (repeat_first_field != 0) ? (picture_structure) : (2);
     }
     var_s1 = 0;
     if (var_s2 > 0) {
         do {
             temp_s0 = var_s1 * 4;
             var_s1 += 1;
-            *((s32 *) (temp_s0 + ((u8 *) (&D_003F8DA8)))) = func_0028CC38(0x10);
-            func_0028CC38(1);
-            *((s32 *) (temp_s0 + ((u8 *) (&D_003F8DB8)))) = func_0028CC38(0x10);
-            func_0028CC38(1);
+            *((s32 *) (temp_s0 + ((u8 *) (&frame_center_horizontal_offset)))) = _getBits(0x10);
+            _getBits(1);
+            *((s32 *) (temp_s0 + ((u8 *) (&frame_center_vertical_offset)))) = _getBits(0x10);
+            _getBits(1);
         }
         while (var_s1 < var_s2);
     }

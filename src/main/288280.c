@@ -13,13 +13,13 @@ typedef struct {
     u8 pad[0x40];
     C *c;
 } O;
-s16 func_00288618(O *);
-s32 func_00288280(O *arg0, u32 arg1, s32 arg2) {
+s16 _sceMpegDecodeNextPicture(O *);
+s32 sceMpegGetPictureRAW8(O *arg0, u32 arg1, s32 arg2) {
     C *c = arg0->c;
     c->fE4 = arg2;
     c->fD8 = (arg1 & 0x0FFFFFFF) | 0x20000000;
     c->fB0 = 0;
     c->fE0 = 0;
     c->fDC = 0;
-    return func_00288618(arg0);
+    return _sceMpegDecodeNextPicture(arg0);
 }

@@ -1,8 +1,8 @@
 #include "common.h"
 
-void func_00289A08(s32, s32, s32, s32, s32 *, s32 *, s32 *);
-s32 func_002896D0(s32, s32, s32, s32, s32 *, s32 *, s32 *);
-void func_00288C98(s32, s32);
+void _formPredictions(s32, s32, s32, s32, s32 *, s32 *, s32 *);
+s32 _motionCompensation(s32, s32, s32, s32, s32 *, s32 *, s32 *);
+void _sceMpegErrorf(s32, s32);
 
 typedef struct {
     s32 f0;
@@ -26,16 +26,16 @@ typedef struct {
     u8 pad4[0xC];
     s32 f10;
 } Frame;
-extern s32 D_003F8B94;
-extern s32 D_003F8CC8;
-extern s32 D_003F8CE8;
-extern s32 D_003F8D6C;
-extern Frame *D_003F8E04;
-extern Frame *D_003F8E08;
-extern Frame *D_003F8E0C;
-extern SlotTable D_003F91B8;
-extern u8 D_003FFF60[];
-s32 func_002896D0(s32 MBA, s32 dct, s32 mbType, s32 motionType, s32 *pmv, s32 *mvfs, s32 *dmvector) {
+extern s32 _sceMpegRefDmaTags;
+extern s32 Fault_Flag;
+extern s32 mb_width;
+extern s32 picture_structure;
+extern Frame *_sceMpegCurFrame;
+extern Frame *_sceMpegCurTop;
+extern Frame *_sceMpegCurBottom;
+extern SlotTable _sceMpegMbSlots;
+extern u8 _sceMpegInvalidMotionTypeFmt[];
+s32 _motionCompensation(s32 MBA, s32 dct, s32 mbType, s32 motionType, s32 *pmv, s32 *mvfs, s32 *dmvector) {
     s32 x;
     s32 y;
     s32 bx;
@@ -47,50 +47,50 @@ s32 func_002896D0(s32 MBA, s32 dct, s32 mbType, s32 motionType, s32 *pmv, s32 *m
     u64 *p;
     Frame *f;
 
-    x = MBA % D_003F8CE8;
-    y = MBA / D_003F8CE8;
+    x = MBA % mb_width;
+    y = MBA / mb_width;
     bx = x * 16;
     by = y * 16;
     intra = mbType & 1;
     if (intra) {
         while ((*(volatile u32 *)0x1000D400 >> 8) & 1) {
         }
-        D_003F91B8.e[D_003F91B8.cur].f138 = 0;
+        _sceMpegMbSlots.e[_sceMpegMbSlots.cur].f138 = 0;
     } else {
         if ((u32)(motionType - 1) >= 3) {
-            func_00288C98((s32)D_003FFF60, motionType);
-            D_003F8CC8 = 1;
+            _sceMpegErrorf((s32)_sceMpegInvalidMotionTypeFmt, motionType);
+            Fault_Flag = 1;
             return 0;
         }
-        func_00289A08(bx, by, mbType, motionType, pmv, mvfs, dmvector);
+        _formPredictions(bx, by, mbType, motionType, pmv, mvfs, dmvector);
         while ((*(volatile u32 *)0x1000D400 >> 8) & 1) {
         }
-        n = D_003F91B8.e[D_003F91B8.cur].count;
-        p = (u64 *)((D_003F8B94 & 0x0FFFFFFF) | 0x20000000);
+        n = _sceMpegMbSlots.e[_sceMpegMbSlots.cur].count;
+        p = (u64 *)((_sceMpegRefDmaTags & 0x0FFFFFFF) | 0x20000000);
         for (i = 0; i < n; i++) {
             id = (i == n - 1) ? 0 : 3;
-            p[0] = ((u64)(D_003F91B8.e[D_003F91B8.cur].a8[i] & 0x0FFFFFFF) << 32) | 0x30000030;
-            p[2] = ((u64)(D_003F91B8.e[D_003F91B8.cur].a18[i] & 0x0FFFFFFF) << 32) | ((u64)id << 28) | 0x30;
+            p[0] = ((u64)(_sceMpegMbSlots.e[_sceMpegMbSlots.cur].a8[i] & 0x0FFFFFFF) << 32) | 0x30000030;
+            p[2] = ((u64)(_sceMpegMbSlots.e[_sceMpegMbSlots.cur].a18[i] & 0x0FFFFFFF) << 32) | ((u64)id << 28) | 0x30;
             p += 4;
         }
         __asm__ volatile("sync");
-        *(volatile u32 *)0x1000D480 = D_003F91B8.e[D_003F91B8.cur].f0;
-        *(volatile u32 *)0x1000D430 = D_003F8B94;
+        *(volatile u32 *)0x1000D480 = _sceMpegMbSlots.e[_sceMpegMbSlots.cur].f0;
+        *(volatile u32 *)0x1000D430 = _sceMpegRefDmaTags;
         *(volatile u32 *)0x1000D420 = 0;
         *(volatile u32 *)0x1000D400 = 0x105;
-        D_003F91B8.e[D_003F91B8.cur].f138 = 1;
+        _sceMpegMbSlots.e[_sceMpegMbSlots.cur].f138 = 1;
     }
     if (dct == 1 && (mbType & 2)) {
-        D_003F91B8.e[D_003F91B8.cur].f134 = dct;
+        _sceMpegMbSlots.e[_sceMpegMbSlots.cur].f134 = dct;
     } else {
-        D_003F91B8.e[D_003F91B8.cur].f134 = 0;
+        _sceMpegMbSlots.e[_sceMpegMbSlots.cur].f134 = 0;
     }
-    D_003F91B8.e[D_003F91B8.cur].f130 = intra;
-    if (D_003F8D6C == 3) {
-        D_003F91B8.e[D_003F91B8.cur].f128 = D_003F8E04->f0 + (x * D_003F8E04->f10 + y) * 0x180;
+    _sceMpegMbSlots.e[_sceMpegMbSlots.cur].f130 = intra;
+    if (picture_structure == 3) {
+        _sceMpegMbSlots.e[_sceMpegMbSlots.cur].f128 = _sceMpegCurFrame->f0 + (x * _sceMpegCurFrame->f10 + y) * 0x180;
     } else {
-        f = (D_003F8D6C == 2) ? D_003F8E0C : D_003F8E08;
-        D_003F91B8.e[D_003F91B8.cur].f128 = f->f0 + (x * f->f10 + y) * 0x180;
+        f = (picture_structure == 2) ? _sceMpegCurBottom : _sceMpegCurTop;
+        _sceMpegMbSlots.e[_sceMpegMbSlots.cur].f128 = f->f0 + (x * f->f10 + y) * 0x180;
     }
     return 1;
 }

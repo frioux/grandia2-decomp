@@ -32,7 +32,7 @@ typedef struct {
 extern E *D_002E6D1C;
 extern u32 D_002E6D20;
 extern char D_003FC630[];
-extern void func_002A6A80(const char *, u32, s32);
+extern void scePrintf(const char *, u32, s32);
 
 void func_002595D8(E *items, u32 count) {
     u32 i;
@@ -41,7 +41,7 @@ void func_002595D8(E *items, u32 count) {
     D_002E6D1C = items;
     D_002E6D20 = count;
     if (count > 0x200) {
-        func_002A6A80(D_003FC630, count, 0x200);
+        scePrintf(D_003FC630, count, 0x200);
     }
     for (i = 0; i < count; i++) {
         D_002E6D1C[i].id = -1;

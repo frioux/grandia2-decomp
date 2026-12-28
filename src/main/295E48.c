@@ -53,7 +53,7 @@ extern s32 D_003F9F40;
 extern sceSifClientData D_01147920;
 struct _sif_queue_data;
 struct _sif_serve_data;
-void func_00294618(u16);
+void _sceCdSleep(u16);
 s32 func_00295E48(s32);
 void printf(s32, ...);
 s32 sceSifCheckStatRpc(void *);
@@ -64,7 +64,7 @@ s32 func_00295E48(s32 arg0) {
             printf(D_004003B8);
         }
         while (sceSifCheckStatRpc(&D_01147920) != 0) {
-            func_00294618(0x78);
+            _sceCdSleep(0x78);
         }
         return 0;
     }

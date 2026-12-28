@@ -6,8 +6,8 @@ typedef struct _Bigint {
     u32 _x[1];
 } _Bigint;
 struct _reent;
-_Bigint *func_002A2C00(struct _reent *, s32);
-_Bigint *func_002A30B8(struct _reent *ptr, _Bigint *a, _Bigint *b) {
+_Bigint *Balloc(struct _reent *, s32);
+_Bigint *mult(struct _reent *ptr, _Bigint *a, _Bigint *b) {
     _Bigint *c;
     s32 k, wa, wb, wc;
     u32 carry, y, z;
@@ -25,7 +25,7 @@ _Bigint *func_002A30B8(struct _reent *ptr, _Bigint *a, _Bigint *b) {
     wc = wa + wb;
     if (wc > a->_maxwds)
         k++;
-    c = func_002A2C00(ptr, k);
+    c = Balloc(ptr, k);
     for (x = c->_x, xa = x + wc; x < xa; x++)
         *x = 0;
     xa = a->_x;

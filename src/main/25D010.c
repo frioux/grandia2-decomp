@@ -6,7 +6,7 @@ extern s32 D_002E6D28;
 extern u32 D_002E7500;
 extern u32 D_002E74FC;
 extern char D_003FD050[];
-extern void func_002A6A80(char *, s32);
+extern void scePrintf(char *, s32);
 
 void func_0025D010(s32 value) {
     D_002E7198 = value;
@@ -43,7 +43,7 @@ void njSetQuadTexture(s32 tex, u32 color) {
 
     D_002E6D28 = tex;
     if (p == 0) {
-        func_002A6A80(D_003FD050, tex);
+        scePrintf(D_003FD050, tex);
         for (;;) {
         }
     }

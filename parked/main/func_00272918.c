@@ -11,7 +11,7 @@ extern Slot *D_002E6D1C;
 extern u32 D_002E6D20;
 extern u32 D_002E6E34;
 extern char D_003FE458[];
-extern void func_002A6A80(const char *);
+extern void scePrintf(const char *);
 
 Slot *func_00272918(u32 gbix) {
     u32 i;
@@ -36,6 +36,6 @@ Slot *func_00272918(u32 gbix) {
             return s;
         }
     }
-    func_002A6A80(D_003FE458);
+    scePrintf(D_003FE458);
     return 0;
 }

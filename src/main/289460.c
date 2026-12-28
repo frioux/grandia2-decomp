@@ -1,52 +1,52 @@
 #include "common.h"
 
-extern s32 D_003F8CE0;
-extern s32 D_003F8CE4;
-extern s32 D_003F8CF8;
-extern s32 D_003F8CFC;
-extern s32 D_003F8D04;
-extern s32 D_003F8D08;
-extern s32 D_003F8D0C;
-extern s32 D_003F8D10;
-extern s32 D_003F8D14;
-extern s32 D_003F8D18;
-extern s32 D_003F9470;
+extern s32 horizontal_size;
+extern s32 vertical_size;
+extern s32 bit_rate_value;
+extern s32 vbv_buffer_size;
+extern s32 profile_and_level_indication;
+extern s32 progressive_sequence;
+extern s32 chroma_format;
+extern s32 low_delay;
+extern s32 frame_rate_extension_n;
+extern s32 frame_rate_extension_d;
+extern s32 MPEG2_Flag;
 
-u32 func_0028CC38(s32);
-void func_00288CC8(s32);
-void func_0028B438(s32);
-void func_00289460(void);
-extern char D_003FFE60[];
-extern char D_003FFE88[];
-void func_00289460(void) {
+u32 _getBits(s32);
+void _sceMpegError(s32);
+void _sceMpegSetIpuMp1(s32);
+void _sequenceExtension(void);
+extern char _sceMpegChromaFormatStr[];
+extern char _sceMpegProfileLevelStr[];
+void _sequenceExtension(void) {
     u32 v;
     u32 a;
     u32 b;
     u32 c;
     u32 d;
 
-    D_003F9470 = 1;
-    func_0028B438(0);
-    v = func_0028CC38(0x1C);
+    MPEG2_Flag = 1;
+    _sceMpegSetIpuMp1(0);
+    v = _getBits(0x1C);
     a = (v >> 1) & 0xFFF;
     b = (v >> 13) & 3;
     c = (v >> 15) & 3;
-    D_003F8D0C = (v >> 17) & 3;
-    if (D_003F8D0C != 1) {
-        func_00288CC8(D_003FFE60);
+    chroma_format = (v >> 17) & 3;
+    if (chroma_format != 1) {
+        _sceMpegError(_sceMpegChromaFormatStr);
     }
-    D_003F8D08 = (v >> 19) & 1;
-    D_003F8D04 = v >> 20;
-    v = func_0028CC38(0x10);
-    D_003F8D18 = v & 0x1F;
-    D_003F8D14 = (v >> 5) & 3;
-    D_003F8D10 = (v >> 7) & 1;
+    progressive_sequence = (v >> 19) & 1;
+    profile_and_level_indication = v >> 20;
+    v = _getBits(0x10);
+    frame_rate_extension_d = v & 0x1F;
+    frame_rate_extension_n = (v >> 5) & 3;
+    low_delay = (v >> 7) & 1;
     d = v >> 8;
-    if (D_003F8D04 != 0x48 && D_003F8D04 != 0x58) {
-        func_00288CC8(D_003FFE88);
+    if (profile_and_level_indication != 0x48 && profile_and_level_indication != 0x58) {
+        _sceMpegError(_sceMpegProfileLevelStr);
     }
-    D_003F8CE0 = (c << 12) | (D_003F8CE0 & 0xFFF);
-    D_003F8CE4 = (b << 12) | (D_003F8CE4 & 0xFFF);
-    D_003F8CF8 += a << 18;
-    D_003F8CFC += d << 10;
+    horizontal_size = (c << 12) | (horizontal_size & 0xFFF);
+    vertical_size = (b << 12) | (vertical_size & 0xFFF);
+    bit_rate_value += a << 18;
+    vbv_buffer_size += d << 10;
 }

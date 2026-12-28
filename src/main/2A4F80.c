@@ -1,13 +1,13 @@
 #include "common.h"
 
 extern s32 func_002A5DC0(s32, s32);
-extern s32 func_002A5FE0();
+extern s32 sceTtyInit();
 extern s32 D_003FA728;
 
 s32 func_002A4F80(s32 arg0, s32 arg1, s32 arg2) {
     if (((u32) (arg0 - 1)) < 2U) {
         if (D_003FA728 == 0) {
-            if (func_002A5FE0() != 0) {
+            if (sceTtyInit() != 0) {
                 D_003FA728 = 1;
                 goto block_4;
             }

@@ -2,7 +2,7 @@
 
 struct __sFILE;
 struct _reent;
-void func_002A1CF0(struct _reent *);
+void __sinit(struct _reent *);
 struct __sbuf {
     u8 *_base;
     s32 _size;
@@ -42,19 +42,19 @@ struct _reent {
     u8 pad3C[0x1D8 - 0x3C];
     struct _glue __sglue;
 };
-struct _glue *func_002A1B80(struct _reent *, s32);
-FILE *func_002A1BF0(struct _reent *d) {
+struct _glue *__sfmoreglue(struct _reent *, s32);
+FILE *__sfp(struct _reent *d) {
     register FILE *fp;
     register s32 n;
     register struct _glue *g;
 
     if (!d->__sdidinit)
-        func_002A1CF0(d);
+        __sinit(d);
     for (g = &d->__sglue;; g = g->_next) {
         for (fp = g->_iobs, n = g->_niobs; --n >= 0; fp++)
             if (fp->_flags == 0)
                 goto found;
-        if (g->_next == ((void *)0) && (g->_next = func_002A1B80(d, 4)) == ((void *)0))
+        if (g->_next == ((void *)0) && (g->_next = __sfmoreglue(d, 4)) == ((void *)0))
             break;
     }
     d->_errno = 12;

@@ -8,7 +8,7 @@ typedef struct {
     u8 buf0[0x40];
     u8 buf1[0x40];
 } Xfer;
-void func_00297860(s32 arg0) {
+void _sceMcReadFixAlign(s32 arg0) {
     Xfer *p;
     s32 i;
     u8 *d;

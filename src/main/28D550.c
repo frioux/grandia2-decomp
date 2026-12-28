@@ -1,34 +1,34 @@
 #include "common.h"
 
-extern s32 D_003F9460;
-extern s32 D_003F9464;
+extern s32 load_intra_quantizer_matrix;
+extern s32 load_non_intra_quantizer_matrix;
 
-u32 func_0028CC38(s32);
-void func_0028D550(void);
-void func_00288CC8(s32);
-void func_0028C6A8(u32);
-void func_0028C6D8(void);
-extern u8 D_00400130[];
-extern u8 D_00400158[];
-void func_0028D550(void) {
+u32 _getBits(s32);
+void _quantMatrixExtension(void);
+void _sceMpegError(s32);
+void _sceMpegIpuCmd(u32);
+void _sceMpegIpuWait(void);
+extern u8 _sceMpegLoadChromaIntraQmStr[];
+extern u8 _sceMpegLoadChromaNonIntraQmStr[];
+void _quantMatrixExtension(void) {
     s32 *p;
 
-    p = &D_003F9460;
-    if ((*p = func_0028CC38(1)) != 0) {
-        func_0028C6D8();
-        func_0028C6A8(0x50000000);
-        func_0028C6D8();
+    p = &load_intra_quantizer_matrix;
+    if ((*p = _getBits(1)) != 0) {
+        _sceMpegIpuWait();
+        _sceMpegIpuCmd(0x50000000);
+        _sceMpegIpuWait();
     }
-    p = &D_003F9464;
-    if ((*p = func_0028CC38(1)) != 0) {
-        func_0028C6D8();
-        func_0028C6A8(0x58000000);
-        func_0028C6D8();
+    p = &load_non_intra_quantizer_matrix;
+    if ((*p = _getBits(1)) != 0) {
+        _sceMpegIpuWait();
+        _sceMpegIpuCmd(0x58000000);
+        _sceMpegIpuWait();
     }
-    if (func_0028CC38(1) != 0) {
-        func_00288CC8(D_00400130);
+    if (_getBits(1) != 0) {
+        _sceMpegError(_sceMpegLoadChromaIntraQmStr);
     }
-    if (func_0028CC38(1) != 0) {
-        func_00288CC8(D_00400158);
+    if (_getBits(1) != 0) {
+        _sceMpegError(_sceMpegLoadChromaNonIntraQmStr);
     }
 }

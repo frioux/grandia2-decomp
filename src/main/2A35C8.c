@@ -8,18 +8,18 @@ typedef struct Bigint {
     s32 wds;
     u32 x[1];
 } Bigint;
-Bigint *func_002A2C00(void *, s32);
-s32 func_002A3560(Bigint *, Bigint *);
-Bigint *func_002A35C8(void *ptr, Bigint *a, Bigint *b) {
+Bigint *Balloc(void *, s32);
+s32 __mcmp(Bigint *, Bigint *);
+Bigint *__mdiff(void *ptr, Bigint *a, Bigint *b) {
     Bigint *c;
     s32 i, wa, wb;
     s32 borrow, y;
     u32 *xa, *xae, *xb, *xbe, *xc;
     s32 z;
 
-    i = func_002A3560(a, b);
+    i = __mcmp(a, b);
     if (!i) {
-        c = func_002A2C00(ptr, 0);
+        c = Balloc(ptr, 0);
         c->wds = 1;
         c->x[0] = 0;
         return c;
@@ -32,7 +32,7 @@ Bigint *func_002A35C8(void *ptr, Bigint *a, Bigint *b) {
     } else {
         i = 0;
     }
-    c = func_002A2C00(ptr, a->k);
+    c = Balloc(ptr, a->k);
     c->sign = i;
     wa = a->wds;
     xa = a->x;

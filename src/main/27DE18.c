@@ -46,13 +46,13 @@ typedef struct ScePadPort {
     s32 unk14;
     s32 unk18;
 } ScePadPort;
-extern ScePadPort D_01140790[2][4];
+extern ScePadPort _scePadPortTable[2][4];
 struct ScePadData;
-s32 func_0027DE18(s32, s32);
-s32 func_0027DCB0(s32, s32, s32);
-s32 func_0027DE18(s32 arg0, s32 arg1) {
-    if (D_01140790[arg0][arg1].open == 0) {
+s32 scePadExitPressMode(s32, s32);
+s32 scePadSetButtonInfo(s32, s32, s32);
+s32 scePadExitPressMode(s32 arg0, s32 arg1) {
+    if (_scePadPortTable[arg0][arg1].open == 0) {
         return 0;
     }
-    return func_0027DCB0(arg0, arg1, 0);
+    return scePadSetButtonInfo(arg0, arg1, 0);
 }

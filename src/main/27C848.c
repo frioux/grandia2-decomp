@@ -17,15 +17,15 @@ typedef struct {
     u8 pad4[0x1C];
     s32 unk20;
 } Obj;
-extern char D_003FE9F8[];
-void func_0027C848(Obj *arg0) {
+extern char _sceDmaSyncTimeoutStr[];
+void sceDmaRecv(Obj *arg0) {
     s32 i;
     Bits v;
 
     i = 0x1000000;
     while (*(volatile u32 *)&arg0->u.w & 0x100) {
         if (--i < 0) {
-            printf(D_003FE9F8);
+            printf(_sceDmaSyncTimeoutStr);
             v = arg0->u.b;
             if (v.lock) {
                 Bits t;

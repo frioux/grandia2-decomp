@@ -1,40 +1,40 @@
 #include "common.h"
 
-extern s32 D_003F8D38;
-extern s32 D_003F8D3C;
-extern s32 D_003F8D40;
-extern s32 D_003F8D44;
-extern s32 D_003F8D48;
-extern s32 D_003F8D4C;
-extern s32 D_003F8D50;
+extern s32 temporal_reference;
+extern s32 picture_coding_type;
+extern s32 vbv_delay;
+extern s32 full_pel_forward_vector;
+extern s32 forward_f_code;
+extern s32 full_pel_backward_vector;
+extern s32 backward_f_code;
 
-void func_0028D070(void);
-void func_0028D350(void);
-u32 func_0028CC38(s32);
-void func_0028CFA0(void);
-void func_0028D388(void);
-void func_0028CFA0(void) {
+void _extensionAndUserData(void);
+void _extraBitInformation(void);
+u32 _getBits(s32);
+void _pictureHeader(void);
+void _updateTemporalReferenceTackingData(void);
+void _pictureHeader(void) {
     s32 *p;
 
-    p = &D_003F8D38;
-    *p = func_0028CC38(0xA);
-    p = &D_003F8D3C;
-    *p = func_0028CC38(3);
-    p = &D_003F8D40;
-    *p = func_0028CC38(0x10);
-    if (D_003F8D3C == 2 || D_003F8D3C == 3) {
-        p = &D_003F8D44;
-        *p = func_0028CC38(1);
-        p = &D_003F8D48;
-        *p = func_0028CC38(3);
+    p = &temporal_reference;
+    *p = _getBits(0xA);
+    p = &picture_coding_type;
+    *p = _getBits(3);
+    p = &vbv_delay;
+    *p = _getBits(0x10);
+    if (picture_coding_type == 2 || picture_coding_type == 3) {
+        p = &full_pel_forward_vector;
+        *p = _getBits(1);
+        p = &forward_f_code;
+        *p = _getBits(3);
     }
-    if (D_003F8D3C == 3) {
-        p = &D_003F8D4C;
-        *p = func_0028CC38(1);
-        p = &D_003F8D50;
-        *p = func_0028CC38(3);
+    if (picture_coding_type == 3) {
+        p = &full_pel_backward_vector;
+        *p = _getBits(1);
+        p = &backward_f_code;
+        *p = _getBits(3);
     }
-    func_0028D350();
-    func_0028D070();
-    func_0028D388();
+    _extraBitInformation();
+    _extensionAndUserData();
+    _updateTemporalReferenceTackingData();
 }

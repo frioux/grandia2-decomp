@@ -1,18 +1,18 @@
 #include "common.h"
 
-void func_002A6A48(s32, ...);
+void _sceSioPrintf(s32, ...);
 typedef struct { u8 type; u8 val; } Cmd;
 typedef struct { s32 idx; s32 pad; Cmd cmds[512]; } CmdQueue;
-extern s32 D_01149570;
-extern char D_004010C8[];
+extern s32 _sceKernelHelperSema;
+extern char _sceKernelHelperErrStr[];
 s32 WaitSema(s32);
 void RotateThreadReadyQueue(u8);
 void WakeupThread(u8);
 void SuspendThread(u8);
-void func_002A5820(CmdQueue *q) {
+void topThread(CmdQueue *q) {
     s32 i;
     for (;;) {
-        WaitSema(D_01149570);
+        WaitSema(_sceKernelHelperSema);
         i = q->idx & 0x1FF;
         q->idx = i + 1;
         switch (q->cmds[i].type) {
@@ -26,7 +26,7 @@ void func_002A5820(CmdQueue *q) {
             SuspendThread(q->cmds[i].val);
             break;
         default:
-            func_002A6A48(D_004010C8);
+            _sceSioPrintf(_sceKernelHelperErrStr);
             break;
         }
     }

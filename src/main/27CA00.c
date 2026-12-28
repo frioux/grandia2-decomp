@@ -8,8 +8,8 @@ typedef struct {
     u8 pad14[0xC];
     s32 unk20;
 } Chan;
-extern u8 D_003FE9F8[];
-void func_0027CA00(Chan *ch, s32 arg1, s32 arg2) {
+extern u8 _sceDmaSyncTimeoutStr[];
+void sceDmaRecvI(Chan *ch, s32 arg1, s32 arg2) {
     s32 n;
     s32 v;
     s32 w;
@@ -17,7 +17,7 @@ void func_0027CA00(Chan *ch, s32 arg1, s32 arg2) {
     n = 0x1000000;
     while (ch->flags & 0x100) {
         if (--n < 0) {
-            printf(D_003FE9F8);
+            printf(_sceDmaSyncTimeoutStr);
             v = ch->flags;
             if (((u32)v >> 8) & 1) {
                 do {

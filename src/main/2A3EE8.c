@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002A4558(s32 *, s32, s32, s32);
+s32 _lseek_r(s32 *, s32, s32, s32);
 typedef struct {
     u8 pad0[0xC];
     u16 flags;
@@ -9,10 +9,10 @@ typedef struct {
     s32 x50;
     s32 x54;
 } S8AED8;
-s64 func_002A3EE8(S8AED8 *arg0, s32 arg1, s32 arg2) {
+s64 __sseek(S8AED8 *arg0, s32 arg1, s32 arg2) {
     s64 ret;
 
-    ret = func_002A4558(arg0->x54, arg0->xE, arg1, arg2);
+    ret = _lseek_r(arg0->x54, arg0->xE, arg1, arg2);
     if (ret == -1) {
         arg0->flags &= 0xEFFF;
     } else {

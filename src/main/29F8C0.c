@@ -1,23 +1,23 @@
 #include "common.h"
 
 struct __sFILE;
-char *func_002A03C8(char *, char *);
-s32 func_002A3C40(struct __sFILE *);
-double func_00299FE8(const char *);
-s64 func_0029DF48(s32, s32, s32);
-s64 func_002A4190(s32, s32, s32);
-s32 func_002A42B8(s32, struct __sFILE *);
+char *__sccl(char *, char *);
+s32 __srefill(struct __sFILE *);
+double atof(const char *);
+s64 strtol(s32, s32, s32);
+s64 strtoul(s32, s32, s32);
+s32 ungetc(s32, struct __sFILE *);
 typedef struct {
     u8 *_p;
     s32 _r;
 } FILE;
 typedef u32 size_t;
 typedef u64 u_long;
-extern const char D_00400DF1[];
-extern const s16 D_00400980[];
-size_t func_002A1D80(void *, size_t, size_t, FILE *);
+extern const char ctypeTable[];
+extern const s16 basefix[];
+size_t fread(void *, size_t, size_t, FILE *);
 f32 dptofp(double) __attribute__((const));
-s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
+s32 __svfscanf(FILE *fp, const char *fmt0, char *ap) {
     char *fmt = (char *) fmt0;
     s32 c;
     size_t width;
@@ -49,11 +49,11 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
         fmt += nbytes;
         if (wc == 0)
             return nassigned;
-        if (nbytes == 1 && ((D_00400DF1)[(unsigned) (wc)] & 8)) {
+        if (nbytes == 1 && ((ctypeTable)[(unsigned) (wc)] & 8)) {
             for (;;) {
-                if ((fp->_r <= 0 && func_002A3C40(fp)))
+                if ((fp->_r <= 0 && __srefill(fp)))
                     return nassigned;
-                if (!((D_00400DF1)[(unsigned) (*fp->_p)] & 8))
+                if (!((ctypeTable)[(unsigned) (*fp->_p)] & 8))
                     break;
                 nread++, fp->_r--, fp->_p++;
             }
@@ -72,7 +72,7 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
         literal:
             lptr = fmt - nbytes;
             for (n = 0; n < nbytes; ++n) {
-                if ((fp->_r <= 0 && func_002A3C40(fp)))
+                if ((fp->_r <= 0 && __srefill(fp)))
                     goto input_failure;
                 if (*fp->_p != *lptr)
                     goto match_failure;
@@ -112,13 +112,13 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
             flags |= 0x01;
         case 'd':
             c = 3;
-            ccfn = (u_long (*)()) func_0029DF48;
+            ccfn = (u_long (*)()) strtol;
             base = 10;
             break;
 
         case 'i':
             c = 3;
-            ccfn = (u_long (*)()) func_0029DF48;
+            ccfn = (u_long (*)()) strtol;
             base = 0;
             break;
 
@@ -126,13 +126,13 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
             flags |= 0x01;
         case 'o':
             c = 3;
-            ccfn = func_002A4190;
+            ccfn = strtoul;
             base = 8;
             break;
 
         case 'u':
             c = 3;
-            ccfn = func_002A4190;
+            ccfn = strtoul;
             base = 10;
             break;
 
@@ -140,7 +140,7 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
         case 'x':
             flags |= 0x100;
             c = 3;
-            ccfn = func_002A4190;
+            ccfn = strtoul;
             base = 16;
             break;
 
@@ -157,7 +157,7 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
             break;
 
         case '[':
-            fmt = func_002A03C8(ccltab, fmt);
+            fmt = __sccl(ccltab, fmt);
             flags |= 0x20;
             c = 1;
             break;
@@ -170,7 +170,7 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
         case 'p':
             flags |= 0x10 | 0x100;
             c = 3;
-            ccfn = func_002A4190;
+            ccfn = strtoul;
             base = 16;
             break;
 
@@ -193,23 +193,23 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
             return (-1);
 
         default:
-            if (((D_00400DF1)[(unsigned) (c)] & 1))
+            if (((ctypeTable)[(unsigned) (c)] & 1))
                 flags |= 0x01;
             c = 3;
-            ccfn = (u_long (*)()) func_0029DF48;
+            ccfn = (u_long (*)()) strtol;
             base = 10;
             break;
         }
 
-        if ((fp->_r <= 0 && func_002A3C40(fp)))
+        if ((fp->_r <= 0 && __srefill(fp)))
             goto input_failure;
 
         if ((flags & 0x20) == 0) {
-            while (((D_00400DF1)[(unsigned) (*fp->_p)] & 8)) {
+            while (((ctypeTable)[(unsigned) (*fp->_p)] & 8)) {
                 nread++;
                 if (--fp->_r > 0)
                     fp->_p++;
-                else if (func_002A3C40(fp))
+                else if (__srefill(fp))
                     goto input_failure;
             }
         }
@@ -226,7 +226,7 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
                         sum += n;
                         width -= n;
                         fp->_p += n;
-                        if (func_002A3C40(fp)) {
+                        if (__srefill(fp)) {
                             if (sum == 0)
                                 goto input_failure;
                             break;
@@ -240,7 +240,7 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
                 }
                 nread += sum;
             } else {
-                size_t r = func_002A1D80((void *) ((ap) += 8, *( char * *) ((ap) - 8)), 1, width, fp);
+                size_t r = fread((void *) ((ap) += 8, *( char * *) ((ap) - 8)), 1, width, fp);
                 if (r == 0)
                     goto input_failure;
                 nread += r;
@@ -257,7 +257,7 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
                     n++, fp->_r--, fp->_p++;
                     if (--width == 0)
                         break;
-                    if ((fp->_r <= 0 && func_002A3C40(fp))) {
+                    if ((fp->_r <= 0 && __srefill(fp))) {
                         if (n == 0)
                             goto input_failure;
                         break;
@@ -272,7 +272,7 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
                     *p++ = *fp->_p++;
                     if (--width == 0)
                         break;
-                    if ((fp->_r <= 0 && func_002A3C40(fp))) {
+                    if ((fp->_r <= 0 && __srefill(fp))) {
                         if (p == p0)
                             goto input_failure;
                         break;
@@ -292,22 +292,22 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
                 width = ~0;
             if (flags & 0x08) {
                 n = 0;
-                while (!((D_00400DF1)[(unsigned) (*fp->_p)] & 8)) {
+                while (!((ctypeTable)[(unsigned) (*fp->_p)] & 8)) {
                     n++, fp->_r--, fp->_p++;
                     if (--width == 0)
                         break;
-                    if ((fp->_r <= 0 && func_002A3C40(fp)))
+                    if ((fp->_r <= 0 && __srefill(fp)))
                         break;
                 }
                 nread += n;
             } else {
                 p0 = p = ((ap) += 8, *( char * *) ((ap) - 8));
-                while (!((D_00400DF1)[(unsigned) (*fp->_p)] & 8)) {
+                while (!((ctypeTable)[(unsigned) (*fp->_p)] & 8)) {
                     fp->_r--;
                     *p++ = *fp->_p++;
                     if (--width == 0)
                         break;
-                    if ((fp->_r <= 0 && func_002A3C40(fp)))
+                    if ((fp->_r <= 0 && __srefill(fp)))
                         break;
                 }
                 *p = 0;
@@ -342,13 +342,13 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
                 case '5':
                 case '6':
                 case '7':
-                    base = D_00400980[base];
+                    base = basefix[base];
                     flags &= ~(0x40 | 0x100 | 0x80);
                     goto ok;
 
                 case '8':
                 case '9':
-                    base = D_00400980[base];
+                    base = basefix[base];
                     if (base <= 8)
                         break;
                     flags &= ~(0x40 | 0x100 | 0x80);
@@ -393,18 +393,18 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
                 *p++ = c;
                 if (--fp->_r > 0)
                     fp->_p++;
-                else if (func_002A3C40(fp))
+                else if (__srefill(fp))
                     break;
             }
             if (flags & 0x80) {
                 if (p > buf)
-                    (void) func_002A42B8(*--p, fp);
+                    (void) ungetc(*--p, fp);
                 goto match_failure;
             }
             c = p[-1];
             if (c == 'x' || c == 'X') {
                 --p;
-                func_002A42B8(c, fp);
+                ungetc(c, fp);
             }
             if ((flags & 0x08) == 0) {
                 u_long res;
@@ -475,27 +475,27 @@ s32 func_0029F8C0(FILE *fp, const char *fmt0, char *ap) {
                 *p++ = c;
                 if (--fp->_r > 0)
                     fp->_p++;
-                else if (func_002A3C40(fp))
+                else if (__srefill(fp))
                     break;
             }
             if (flags & 0x80) {
                 if (flags & 0x200) {
                     while (p > buf)
-                        func_002A42B8(*--p, fp);
+                        ungetc(*--p, fp);
                     goto match_failure;
                 }
                 c = *--p;
                 if (c != 'e' && c != 'E') {
-                    (void) func_002A42B8(c, fp);
+                    (void) ungetc(c, fp);
                     c = *--p;
                 }
-                (void) func_002A42B8(c, fp);
+                (void) ungetc(c, fp);
             }
             if ((flags & 0x08) == 0) {
                 double res;
 
                 *p = 0;
-                res = func_00299FE8(buf);
+                res = atof(buf);
                 if (flags & 0x01) {
                     dp = ((ap) += 8, *( double * *) ((ap) - 8));
                     *dp = res;

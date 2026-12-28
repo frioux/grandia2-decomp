@@ -2,7 +2,7 @@
 
 struct __sFILE;
 struct _reent;
-s32 func_002A3C40(struct __sFILE *);
+s32 __srefill(struct __sFILE *);
 struct __sbuf {
     u8 *_base;
     s32 _size;
@@ -31,7 +31,7 @@ typedef struct __sFILE {
     struct _reent *_data;
 } FILE;
 void *memcpy(void *, const void *, u32);
-u32 func_002A1D80(void *buf, u32 size, u32 count, FILE *fp) {
+u32 fread(void *buf, u32 size, u32 count, FILE *fp) {
     register u32 resid;
     register char *p;
     register s32 r;
@@ -48,7 +48,7 @@ u32 func_002A1D80(void *buf, u32 size, u32 count, FILE *fp) {
         fp->_p += r;
         p += r;
         resid -= r;
-        if (func_002A3C40(fp)) {
+        if (__srefill(fp)) {
             return (total - resid) / size;
         }
     }

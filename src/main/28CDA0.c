@@ -1,18 +1,18 @@
 #include "common.h"
 
-void func_0028CB20(u32);
-void func_0028CDA0(void);
-void func_0028C6D8(void);
-u32 func_0028C9E8(s32);
-void func_0028CDA0(void) {
+void _flushBuffer(u32);
+void _nextStartCode(void);
+void _sceMpegIpuWait(void);
+u32 _showBits(s32);
+void _nextStartCode(void) {
     s32 n;
 
-    func_0028C6D8();
+    _sceMpegIpuWait();
     n = -(*(volatile s32 *)0x10002020 & 7) & 7;
     if (n != 0) {
-        func_0028CB20(n);
+        _flushBuffer(n);
     }
-    while (func_0028C9E8(0x18) != 1) {
-        func_0028CB20(8);
+    while (_showBits(0x18) != 1) {
+        _flushBuffer(8);
     }
 }

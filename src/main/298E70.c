@@ -41,9 +41,9 @@ static __inline__ int fp_isinf(fp_number_type *x) {
 static __inline__ int fp_iszero(fp_number_type *x) {
     return x->class == CLASS_ZERO;
 }
-extern fp_number_type D_01149148;
-void func_00298828(FLO_union_type *, fp_number_type *);
-FLO_type func_002986F8(fp_number_type *);
+extern fp_number_type __thenan_df;
+void __unpack_d(FLO_union_type *, fp_number_type *);
+FLO_type __pack_d(fp_number_type *);
 static __inline__ fp_number_type *_fpdiv_parts(fp_number_type *a, fp_number_type *b) {
     fractype bit;
     fractype numerator;
@@ -61,7 +61,7 @@ static __inline__ fp_number_type *_fpdiv_parts(fp_number_type *a, fp_number_type
 
     if (fp_isinf(a) || fp_iszero(a)) {
         if (a->class == b->class)
-            return &D_01149148;
+            return &__thenan_df;
         return a;
     }
 
@@ -107,15 +107,15 @@ static __inline__ fp_number_type *_fpdiv_parts(fp_number_type *a, fp_number_type
         return (a);
     }
 }
-FLO_type func_00298E70(FLO_type arg_a, FLO_type arg_b) {
+FLO_type dpdiv(FLO_type arg_a, FLO_type arg_b) {
     fp_number_type a;
     fp_number_type b;
     fp_number_type *res;
 
-    func_00298828((FLO_union_type *)&arg_a, &a);
-    func_00298828((FLO_union_type *)&arg_b, &b);
+    __unpack_d((FLO_union_type *)&arg_a, &a);
+    __unpack_d((FLO_union_type *)&arg_b, &b);
 
     res = _fpdiv_parts(&a, &b);
 
-    return func_002986F8(res);
+    return __pack_d(res);
 }

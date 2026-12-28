@@ -62,7 +62,7 @@ extern s32 func_0027BD40(SdHandle *h);
 extern s32 func_0027BE70(s32 channel, s32 key, s32 *sectors);
 extern void func_0029AFB0(char *, ...);
 extern s32 func_0029C9D0(void *, void *, s32);
-extern void func_002A6A80(char *, ...);
+extern void scePrintf(char *, ...);
 
 /* Prepares a sound according to its type in the sound table. */
 s32 sdPrepare(SdPrepareRequest *request) {
@@ -179,7 +179,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
         i = 0;
         do {
             if (*list >= 7001) {
-                func_002A6A80(D_003FE9A0, *list, ((SdBankHeader *)((u32)&D_003F4F90[-4] | 0x20000000))->sound);
+                scePrintf(D_003FE9A0, *list, ((SdBankHeader *)((u32)&D_003F4F90[-4] | 0x20000000))->sound);
             } else {
                 D_004018E8[*list].type |= ~0x7F;
                 value = sample->duration;
@@ -225,7 +225,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
         h->handle = request->handle;
         break;
     marked:
-        func_002A6A80(D_003FE980, header->sound);
+        scePrintf(D_003FE980, header->sound);
         break;
     case 10:
     case 11:

@@ -26,13 +26,13 @@ typedef struct {
 
 extern void func_00288AD0();
 extern void func_00288BB8();
-extern s32 D_003F8CC4;
-extern Stream *D_003F8BC0;
-extern Stream *D_003F8BC4;
-extern Stream *D_003F8BCC;
-extern Stream *D_003F8BD0;
-extern Stream *D_003F8BD8;
-extern Stream *D_003F8BDC;
+extern s32 _sceMpegBitstreamFramenum;
+extern Stream *_sceMpegFwdRefFrame;
+extern Stream *_sceMpegBwdRefFrame;
+extern Stream *_sceMpegFwdRefTop;
+extern Stream *_sceMpegBwdRefTop;
+extern Stream *_sceMpegFwdRefBottom;
+extern Stream *_sceMpegBwdRefBottom;
 
 void func_00288330(Decoder *d, s32 *a, s32 *b, s32 *c) {
     State *state = d->state;
@@ -50,7 +50,7 @@ s32 func_00288360(Decoder *d) {
     return d->state->unk4 == 0;
 }
 
-void func_00288370(Decoder *d) {
+void sceMpegReset(Decoder *d) {
     State *state = d->state;
 
     state->unk0 = 0;
@@ -60,28 +60,28 @@ void func_00288370(Decoder *d) {
     state->unk80 = -1;
     state->unkAC = 0;
     func_00288BB8();
-    D_003F8CC4 = 0;
+    _sceMpegBitstreamFramenum = 0;
     func_00288AD0();
 }
 
-s32 func_002883B0(void) {
-    if (D_003F8BC0 != 0) {
-        D_003F8BC0->unk28 = 0;
+s32 sceMpegClearRefBuff(void) {
+    if (_sceMpegFwdRefFrame != 0) {
+        _sceMpegFwdRefFrame->unk28 = 0;
     }
-    if (D_003F8BCC != 0) {
-        D_003F8BCC->unk28 = 0;
+    if (_sceMpegFwdRefTop != 0) {
+        _sceMpegFwdRefTop->unk28 = 0;
     }
-    if (D_003F8BD8 != 0) {
-        D_003F8BD8->unk28 = 0;
+    if (_sceMpegFwdRefBottom != 0) {
+        _sceMpegFwdRefBottom->unk28 = 0;
     }
-    if (D_003F8BC4 != 0) {
-        D_003F8BC4->unk28 = 0;
+    if (_sceMpegBwdRefFrame != 0) {
+        _sceMpegBwdRefFrame->unk28 = 0;
     }
-    if (D_003F8BD0 != 0) {
-        D_003F8BD0->unk28 = 0;
+    if (_sceMpegBwdRefTop != 0) {
+        _sceMpegBwdRefTop->unk28 = 0;
     }
-    if (D_003F8BDC != 0) {
-        D_003F8BDC->unk28 = 0;
+    if (_sceMpegBwdRefBottom != 0) {
+        _sceMpegBwdRefBottom->unk28 = 0;
     }
     return 1;
 }

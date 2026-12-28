@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002A7030(s32, s32, s32, s32, s32, s32);
+s32 isceSifSendCmd(s32, s32, s32, s32, s32, s32);
 typedef struct {
     u8 pad0[8];
     s32 w8;
@@ -17,21 +17,21 @@ typedef struct {
     s32 w28;
     s32 w2C;
 } Pkt;
-Pkt *func_002A74F0(s32);
-Info *func_002A77D0(s32, s32);
-void func_002A7820(Pkt *src, s32 arg1) {
+Pkt *_rpc_get_fpacket(s32);
+Info *search_svdata(s32, s32);
+void _request_bind(Pkt *src, s32 arg1) {
     Pkt *p;
     Info *info;
     s32 a;
     s32 b;
 
-    p = func_002A74F0(arg1);
+    p = _rpc_get_fpacket(arg1);
     b = src->w14;
     a = src->w1C;
     p->w1C = a;
     p->w14 = b;
     p->w20 = 0x80000009;
-    info = func_002A77D0(src->w20, arg1);
+    info = search_svdata(src->w20, arg1);
     if (info == ((void *)0)) {
         p->info = 0;
         p->w28 = 0;
@@ -41,5 +41,5 @@ void func_002A7820(Pkt *src, s32 arg1) {
         p->w28 = info->w8;
         p->w2C = info->w14;
     }
-    func_002A7030(0x80000008, p, 0x40, 0, 0, 0);
+    isceSifSendCmd(0x80000008, p, 0x40, 0, 0, 0);
 }

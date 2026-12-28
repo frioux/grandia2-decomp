@@ -1,13 +1,13 @@
 #include "common.h"
 
-s32 func_0028D7A0(s32, s32);
-void func_0028D880(s32, s32);
-s32 func_0028CE78(void);
-void func_00288490(s32);
-s32 func_0028D938(s32);
-extern s32 D_003F8CC4;
-extern s32 D_003F8CDC;
-extern s32 D_003F8D6C;
+s32 _decodePictureData(s32, s32);
+void _frameReorder(s32, s32);
+s32 _getHeader(void);
+void _sceMpegCallNodata(s32);
+s32 _updatePictureBuffers(s32);
+extern s32 _sceMpegBitstreamFramenum;
+extern s32 Second_Field;
+extern s32 picture_structure;
 typedef struct {
     s32 f0;
     s32 f4;
@@ -23,8 +23,8 @@ typedef struct {
     u8 pad2[0x40 - 0xC];
     St *f40;
 } Obj;
-s32 func_00288A60(Obj *);
-s32 func_002888F0(Obj *arg0, s32 arg1, s32 arg2) {
+s32 _sceMpegOutputLastFrame(Obj *);
+s32 _decodeFieldPictures(Obj *arg0, s32 arg1, s32 arg2) {
     s32 flag;
     s32 ret;
     s32 t;
@@ -33,7 +33,7 @@ s32 func_002888F0(Obj *arg0, s32 arg1, s32 arg2) {
 
     flag = 0;
     st = arg0->f40;
-    D_003F8CDC = 0;
+    Second_Field = 0;
     if (arg2 == -1 || arg1 < arg2) {
         flag = 1;
     }
@@ -41,36 +41,36 @@ s32 func_002888F0(Obj *arg0, s32 arg1, s32 arg2) {
         arg0->f8 = 0;
         st->f8 = 1;
     }
-    if (func_0028D938(0) != 0 && flag != 0) {
-        func_0028D7A0(D_003F8CC4, st->f4);
+    if (_updatePictureBuffers(0) != 0 && flag != 0) {
+        _decodePictureData(_sceMpegBitstreamFramenum, st->f4);
     }
-    D_003F8CDC = 1;
-    if (func_0028CE78() == 0) {
-        func_00288A60(arg0);
+    Second_Field = 1;
+    if (_getHeader() == 0) {
+        _sceMpegOutputLastFrame(arg0);
         st->f0 = 1;
         return 0;
     }
     t = (st->fD4 != 1) ? 1 : 2;
-    if (D_003F8D6C != t) {
+    if (picture_structure != t) {
         return -1;
     }
     ret = 0;
     t2 = 0;
-    if (func_0028D938(1) != 0) {
+    if (_updatePictureBuffers(1) != 0) {
         t2 = 1;
     }
     if (t2 != 0 && flag != 0) {
-        if (func_0028D7A0(D_003F8CC4, st->f4) != 0) {
+        if (_decodePictureData(_sceMpegBitstreamFramenum, st->f4) != 0) {
             ret = 1;
         }
     }
-    func_0028D880(D_003F8CC4, st->f4);
-    D_003F8CDC = 0;
-    arg0->f8 = D_003F8CC4 - st->fAC;
-    D_003F8CC4++;
+    _frameReorder(_sceMpegBitstreamFramenum, st->f4);
+    Second_Field = 0;
+    arg0->f8 = _sceMpegBitstreamFramenum - st->fAC;
+    _sceMpegBitstreamFramenum++;
     st->f4++;
     if (flag == 0) {
-        func_00288490(arg0);
+        _sceMpegCallNodata(arg0);
     }
     return ret;
 }

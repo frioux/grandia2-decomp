@@ -1,6 +1,6 @@
 #include "common.h"
 
-char *func_002A03C8(char *tab, char *fmt) {
+char *__sccl(char *tab, char *fmt) {
     s32 c;
     s32 n;
     s32 v;

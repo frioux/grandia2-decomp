@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_002A2CA8(void *arg0, void *arg1) {
+void Bfree(void *arg0, void *arg1) {
     void **temp_v0;
 
     if (arg1 != 0) {

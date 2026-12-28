@@ -25,41 +25,41 @@ typedef struct SceMpegMbSlots {
     s32 cur;
     s32 unk284;
 } SceMpegMbSlots;
-extern SceMpegMbSlots D_003F91B8;
-extern s32 D_003F8CE8;
-extern s32 D_003F8CEC;
-extern s32 D_003F8D6C;
-s32 func_0028B918(s32);
-s32 func_0028B460(void);
-void func_00288CC8(s32);
-void func_0028A4D8(s32);
-void func_0028C6D8(void);
-s32 func_0028BB68(s32, s32);
-extern u8 D_00400058[];
-s32 func_0028B918(s32 arg0) {
+extern SceMpegMbSlots _sceMpegMbSlots;
+extern s32 mb_width;
+extern s32 mb_height;
+extern s32 picture_structure;
+s32 _pictureData(s32);
+s32 _sceMpegCheckBdec(void);
+void _sceMpegError(s32);
+void _sceMpegFinishMacroblock(s32);
+void _sceMpegIpuWait(void);
+s32 _slice(s32, s32);
+extern u8 _sceMpegSkipPictureStr[];
+s32 _pictureData(s32 arg0) {
     s32 n;
     s32 r;
 
-    n = D_003F8CE8 * D_003F8CEC;
-    D_003F91B8.cur = 0;
-    D_003F91B8.unk284 = 0;
-    if (D_003F8D6C != 3) {
+    n = mb_width * mb_height;
+    _sceMpegMbSlots.cur = 0;
+    _sceMpegMbSlots.unk284 = 0;
+    if (picture_structure != 3) {
         n >>= 1;
     }
     do {
-        r = func_0028BB68(arg0, n);
+        r = _slice(arg0, n);
     } while (r == 1 || r == 3);
-    func_0028C6D8();
-    if (func_0028B460() == 0) {
+    _sceMpegIpuWait();
+    if (_sceMpegCheckBdec() == 0) {
         r = 2;
     }
     while ((*(volatile u32 *)0x1000D400 >> 8) & 1) {
     }
     if (r == 0) {
-        func_0028A4D8(D_003F91B8.cur == 0);
+        _sceMpegFinishMacroblock(_sceMpegMbSlots.cur == 0);
     }
     if ((u32)(r - 1) < 2) {
-        func_00288CC8(D_00400058);
+        _sceMpegError(_sceMpegSkipPictureStr);
     }
     return r == 0;
 }

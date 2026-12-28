@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern char D_003FC048[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern char D_003FC068[];
 extern char D_003FC080[];
 extern char D_003FC098[];
@@ -24,19 +24,19 @@ extern f32 D_002E7388;
 extern f32 D_002E738C;
 
 void njCnkMotionTransformZXY(void) {
-    func_002A6A80(D_003FC048);
+    scePrintf(D_003FC048);
 }
 
 void njCnkMotionTranslate(void) {
-    func_002A6A80(D_003FC068);
+    scePrintf(D_003FC068);
 }
 
 void njCnkPreLightModel(void) {
-    func_002A6A80(D_003FC080);
+    scePrintf(D_003FC080);
 }
 
 void njCnkPreLightObject(void) {
-    func_002A6A80(D_003FC098);
+    scePrintf(D_003FC098);
 }
 
 void func_002574C8(f32 fparg0, f32 fparg1, f32 fparg2) {

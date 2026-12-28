@@ -75,12 +75,12 @@ typedef struct sceMpeg {
     s64 flags2nd;
     SceMpegSys *sys;
 } sceMpeg;
-extern sceMpeg *D_003F8B9C;
+extern sceMpeg *_sceMpegCurMp;
 struct sceMpeg;
-void func_0028E450(u32, s32);
-void func_0028C6A8(u32);
-void func_00288440(sceMpeg *, s32 *);
-void func_0028E450(u32 addr, s32 qwc) {
+void _sceMpegCscSingle(u32, s32);
+void _sceMpegIpuCmd(u32);
+void _sceMpegDoCallback(sceMpeg *, s32 *);
+void _sceMpegCscSingle(u32 addr, s32 qwc) {
     s32 cmd[8];
     s32 n;
 
@@ -90,9 +90,9 @@ void func_0028E450(u32 addr, s32 qwc) {
     *(volatile u32 *)0x1000B010 = addr & 0x0FFFFFFF;
     *(volatile u32 *)0x1000B020 = n;
     *(volatile u32 *)0x1000B000 = 0x100;
-    func_0028C6A8(qwc | 0x70000000);
+    _sceMpegIpuCmd(qwc | 0x70000000);
     cmd[0] = 4;
-    func_00288440(D_003F8B9C, cmd);
+    _sceMpegDoCallback(_sceMpegCurMp, cmd);
     while ((*(volatile u32 *)0x1000B000 >> 8) & 1) {
     }
     while (*(volatile s32 *)0x10002010 < 0) {

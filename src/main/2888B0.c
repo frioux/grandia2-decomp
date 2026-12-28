@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern s32 D_003F8D6C;
+extern s32 picture_structure;
 
-s32 func_00288788(void);
-s32 func_002888F0(s32, s32, s32);
-s32 func_002888B0(s32 arg0, s32 arg1, s32 arg2) {
-    if (D_003F8D6C != 3) {
-        return func_002888F0(arg0, arg1, arg2);
+s32 _decodeFramePicture(void);
+s32 _decodeFieldPictures(s32, s32, s32);
+s32 _decodePicture(s32 arg0, s32 arg1, s32 arg2) {
+    if (picture_structure != 3) {
+        return _decodeFieldPictures(arg0, arg1, arg2);
     }
-    return func_00288788();
+    return _decodeFramePicture();
 }

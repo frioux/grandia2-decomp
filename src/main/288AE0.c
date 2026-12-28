@@ -1,22 +1,22 @@
 #include "common.h"
 
-extern void func_00288CC8(s32 *, s32);
-extern void func_0028E178(s32, s32);
-extern void func_0028E290(s32, s32, s32);
-extern s32 D_003F8BC4;
-extern s32 D_003F8BD0;
-extern s32 D_003F8BDC;
-extern s32 D_003F8CDC;
-extern s32 D_003F8D6C;
+extern void _sceMpegError(s32 *, s32);
+extern void _writeFrame(s32, s32);
+extern void _writeFieldPair(s32, s32, s32);
+extern s32 _sceMpegBwdRefFrame;
+extern s32 _sceMpegBwdRefTop;
+extern s32 _sceMpegBwdRefBottom;
+extern s32 Second_Field;
+extern s32 picture_structure;
 extern s32 D_003FFE18;
 
 void func_00288AE0(s32 arg0) {
-    if (D_003F8CDC != 0) {
-        func_00288CC8(&D_003FFE18, arg0);
-    } else if (D_003F8D6C == 3) {
-        func_0028E178(D_003F8BC4, arg0 - 1);
+    if (Second_Field != 0) {
+        _sceMpegError(&D_003FFE18, arg0);
+    } else if (picture_structure == 3) {
+        _writeFrame(_sceMpegBwdRefFrame, arg0 - 1);
     } else {
-        func_0028E290(D_003F8BD0, D_003F8BDC, arg0 - 1);
+        _writeFieldPair(_sceMpegBwdRefTop, _sceMpegBwdRefBottom, arg0 - 1);
     }
-    D_003F8CDC = 0;
+    Second_Field = 0;
 }

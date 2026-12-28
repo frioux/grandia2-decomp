@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0028C360(s32 *pred, s32 r_size, s32 motion_code, s32 motion_residual, s32 full_pel_vector) {
+void _decodeMotionVector(s32 *pred, s32 r_size, s32 motion_code, s32 motion_residual, s32 full_pel_vector) {
     s32 lim, vec;
 
     lim = 16 << r_size;

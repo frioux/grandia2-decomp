@@ -7,7 +7,7 @@ typedef union {
         u32 msw;
     } parts;
 } ieee_double_shape_type;
-double func_002855B8(double x, double y) {
+double copysign(double x, double y) {
     u32 hx, hy;
     double r;
     do { ieee_double_shape_type gh_u; gh_u.value = ( x); (hx) = gh_u.parts.msw; } while (0);

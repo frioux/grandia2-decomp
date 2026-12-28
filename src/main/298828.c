@@ -32,7 +32,7 @@ typedef union {
         unsigned int sign : 1 __attribute__((packed));
     } bits;
 } FLO_union_type;
-void func_00298828(FLO_union_type *src, fp_number_type *dst) {
+void __unpack_d(FLO_union_type *src, fp_number_type *dst) {
     fractype fraction;
     int exp;
     int sign;

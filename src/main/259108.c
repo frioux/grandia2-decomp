@@ -1,20 +1,20 @@
 #include "common.h"
 
 extern char D_003FC4B0[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern char D_003FC4C0[];
 extern char D_003FC4D8[];
 
 void njGetAction(void) {
-    func_002A6A80(D_003FC4B0);
+    scePrintf(D_003FC4B0);
 }
 
 void njGetCameraAction(void) {
-    func_002A6A80(D_003FC4C0);
+    scePrintf(D_003FC4C0);
 }
 
 void njGetCameraMotion(void) {
-    func_002A6A80(D_003FC4D8);
+    scePrintf(D_003FC4D8);
 }
 
 extern s32 func_00268EE8(s32, f32 *, s32);

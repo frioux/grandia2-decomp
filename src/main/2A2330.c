@@ -2,7 +2,7 @@
 
 struct __sFILE;
 struct _reent;
-s32 func_002A0528(struct __sFILE *);
+s32 __swsetup(struct __sFILE *);
 typedef u32 size_t;
 struct __sbuf {
     u8 *_base;
@@ -40,10 +40,10 @@ struct __suio {
     s32 uio_iovcnt;
     s32 uio_resid;
 };
-s32 func_002A1A20(FILE *);
-void *func_002A2AFC(void *, const void *, size_t);
-void *func_002A2A1C(const void *, s32, size_t);
-s32 func_002A2330(register FILE *fp, register struct __suio *uio) {
+s32 fflush(FILE *);
+void *memmove(void *, const void *, size_t);
+void *memchr(const void *, s32, size_t);
+s32 __sfvwrite(register FILE *fp, register struct __suio *uio) {
     register size_t len;
     register const char *p;
     register struct __siov *iov;
@@ -54,14 +54,14 @@ s32 func_002A2330(register FILE *fp, register struct __suio *uio) {
     if ((len = uio->uio_resid) == 0)
         return 0;
 
-    if (((((fp)->_flags & 0x8) == 0 || (fp)->_bf._base == ((void *)0)) && func_002A0528(fp)))
+    if (((((fp)->_flags & 0x8) == 0 || (fp)->_bf._base == ((void *)0)) && __swsetup(fp)))
         return -1;
 
     iov = uio->uio_iov;
     len = 0;
     if (fp->_flags & 0x2) {
         do {
-            while (len == 0) {             ;;                p = iov->iov_base;         len = iov->iov_len;         iov++;                 };
+            while (len == 0) { ;; p = iov->iov_base; len = iov->iov_len; iov++; };
             w = (*(s32 (*)(void *, const char *, s32))fp->_write)(fp->_cookie, p, ((len) < ( 1024) ? (len) : ( 1024)));
             if (w <= 0)
                 goto err;
@@ -70,19 +70,19 @@ s32 func_002A2330(register FILE *fp, register struct __suio *uio) {
         } while ((uio->uio_resid -= w) != 0);
     } else if ((fp->_flags & 0x1) == 0) {
         do {
-            while (len == 0) {             ;;                p = iov->iov_base;         len = iov->iov_len;         iov++;                 };
+            while (len == 0) { ;; p = iov->iov_base; len = iov->iov_len; iov++; };
             w = fp->_w;
             if (fp->_flags & 0x200) {
                 if (len < w)
                     w = len;
-                (void)func_002A2AFC((void *)fp->_p, (void *)p, (size_t)(w));
+                (void)memmove((void *)fp->_p, (void *)p, (size_t)(w));
                 fp->_w -= w;
                 fp->_p += w;
                 w = len;
             } else if (fp->_p > fp->_bf._base && len > w) {
-                (void)func_002A2AFC((void *)fp->_p, (void *)p, (size_t)(w));
+                (void)memmove((void *)fp->_p, (void *)p, (size_t)(w));
                 fp->_p += w;
-                if (func_002A1A20(fp))
+                if (fflush(fp))
                     goto err;
             } else if (len >= (w = fp->_bf._size)) {
                 w = (*(s32 (*)(void *, const char *, s32))fp->_write)(fp->_cookie, p, w);
@@ -90,7 +90,7 @@ s32 func_002A2330(register FILE *fp, register struct __suio *uio) {
                     goto err;
             } else {
                 w = len;
-                (void)func_002A2AFC((void *)fp->_p, (void *)p, (size_t)(w));
+                (void)memmove((void *)fp->_p, (void *)p, (size_t)(w));
                 fp->_w -= w;
                 fp->_p += w;
             }
@@ -100,18 +100,18 @@ s32 func_002A2330(register FILE *fp, register struct __suio *uio) {
     } else {
         nlknown = 0;
         do {
-            while (len == 0) {             nlknown = 0;                p = iov->iov_base;         len = iov->iov_len;         iov++;                 };
+            while (len == 0) { nlknown = 0; p = iov->iov_base; len = iov->iov_len; iov++; };
             if (!nlknown) {
-                nl = func_002A2A1C((void *)p, '\n', len);
+                nl = memchr((void *)p, '\n', len);
                 nldist = nl ? nl + 1 - p : len + 1;
                 nlknown = 1;
             }
             s = ((len) < ( nldist) ? (len) : ( nldist));
             w = fp->_w + fp->_bf._size;
             if (fp->_p > fp->_bf._base && s > w) {
-                (void)func_002A2AFC((void *)fp->_p, (void *)p, (size_t)(w));
+                (void)memmove((void *)fp->_p, (void *)p, (size_t)(w));
                 fp->_p += w;
-                if (func_002A1A20(fp))
+                if (fflush(fp))
                     goto err;
             } else if (s >= (w = fp->_bf._size)) {
                 w = (*(s32 (*)(void *, const char *, s32))fp->_write)(fp->_cookie, p, w);
@@ -119,12 +119,12 @@ s32 func_002A2330(register FILE *fp, register struct __suio *uio) {
                     goto err;
             } else {
                 w = s;
-                (void)func_002A2AFC((void *)fp->_p, (void *)p, (size_t)(w));
+                (void)memmove((void *)fp->_p, (void *)p, (size_t)(w));
                 fp->_w -= w;
                 fp->_p += w;
             }
             if ((nldist -= w) == 0) {
-                if (func_002A1A20(fp))
+                if (fflush(fp))
                     goto err;
                 nlknown = 0;
             }

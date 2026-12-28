@@ -2,7 +2,7 @@
 
 extern f32 D_002E7180;
 extern char D_003FC418[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern void func_0025B630(s32);
 extern s32 D_002E6D18;
 
@@ -14,7 +14,7 @@ void func_00258FB8(void) {
 }
 
 void njExitSystem(void) {
-    func_002A6A80(D_003FC418);
+    scePrintf(D_003FC418);
 }
 
 void func_00258FD0(void) {

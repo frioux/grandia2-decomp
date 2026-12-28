@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002A2F38(u32);
+s32 hi0bits(u32);
 typedef struct _Bigint {
     struct _Bigint *_next;
     s32 _k, _maxwds, _sign, _wds;
@@ -10,7 +10,7 @@ union double_union {
     double d;
     u32 i[2];
 };
-double func_002A37F0(_Bigint *a, s32 *e) {
+double b2d(_Bigint *a, s32 *e) {
     u32 *xa, *xa0, w, y, z;
     s32 k;
     union double_union d;
@@ -18,7 +18,7 @@ double func_002A37F0(_Bigint *a, s32 *e) {
     xa0 = a->_x;
     xa = xa0 + a->_wds;
     y = *--xa;
-    k = func_002A2F38(y);
+    k = hi0bits(y);
     *e = 32 - k;
     if (k < 11) {
         (d .i[1]) = 0x3ff00000 | y >> (11 - k);

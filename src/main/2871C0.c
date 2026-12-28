@@ -4,8 +4,8 @@ typedef struct SceMpegStrType {
     u64 pattern;
     u64 mask;
 } SceMpegStrType;
-extern SceMpegStrType D_003F8AD0[10];
-s32 func_002871C0(u32 *arg0, s32 *arg1, u64 arg2) {
+extern SceMpegStrType _sceMpegStrTypeTable[10];
+s32 _sceMpegIdToStrType(u32 *arg0, s32 *arg1, u64 arg2) {
     SceMpegStrType *e;
     s32 found;
     u32 i;
@@ -13,7 +13,7 @@ s32 func_002871C0(u32 *arg0, s32 *arg1, u64 arg2) {
     u64 r;
     u64 n;
 
-    e = D_003F8AD0;
+    e = _sceMpegStrTypeTable;
     found = 0;
     for (i = 0; i < 10 && found == 0; i++, e++) {
         switch (e->mask) {

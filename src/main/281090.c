@@ -1,26 +1,26 @@
 #include "common.h"
 
-f32 func_00281090(f32, f32);
-f32 func_0027E2E0(f32);
+f32 __ieee754_atan2f(f32, f32);
+f32 atanf(f32);
 f32 func_0027E748(f32);
 typedef union {
     f32 value;
     u32 word;
 } ieee_float_shape_type;
-extern const f32 D_003FF04C;
-f32 func_00281090(f32 y, f32 x) {
+extern const f32 __atan2f_mzero;
+f32 __ieee754_atan2f(f32 y, f32 x) {
     f32 z;
     s32 k, m, hx, hy, ix, iy;
 
-    do {                                        ieee_float_shape_type gf_u;             gf_u.value = ( x);                       (hx) = gf_u.word;                    } while (0);
+    do { ieee_float_shape_type gf_u; gf_u.value = ( x); (hx) = gf_u.word; } while (0);
     ix = hx & 0x7fffffff;
-    do {                                        ieee_float_shape_type gf_u;             gf_u.value = ( y);                       (hy) = gf_u.word;                    } while (0);
+    do { ieee_float_shape_type gf_u; gf_u.value = ( y); (hy) = gf_u.word; } while (0);
     iy = hy & 0x7fffffff;
     if (ix > 0x7f800000 || iy > 0x7f800000) {
         return x + y;
     }
     if (hx == 0x3f800000) {
-        return func_0027E2E0(y);
+        return atanf(y);
     }
     m = ((hy >> 31) & 1) | ((hx >> 30) & 2);
 
@@ -55,7 +55,7 @@ f32 func_00281090(f32 y, f32 x) {
             case 0:
                 return 0.0f;
             case 1:
-                return D_003FF04C;
+                return __atan2f_mzero;
             case 2:
                 return 3.1415925026e+00f + 1.0e-30f;
             case 3:
@@ -73,15 +73,15 @@ f32 func_00281090(f32 y, f32 x) {
     } else if (hx < 0 && k < -60) {
         z = 0.0;
     } else {
-        z = func_0027E2E0(func_0027E748(y / x));
+        z = atanf(func_0027E748(y / x));
     }
     switch (m) {
     case 0:
         return z;
     case 1: {
         u32 zh;
-        do {                                        ieee_float_shape_type gf_u;             gf_u.value = ( z);                       (zh) = gf_u.word;                    } while (0);
-        do {                                        ieee_float_shape_type sf_u;             sf_u.word = ( zh ^ 0x80000000);                        (z) = sf_u.value;                   } while (0);
+        do { ieee_float_shape_type gf_u; gf_u.value = ( z); (zh) = gf_u.word; } while (0);
+        do { ieee_float_shape_type sf_u; sf_u.word = ( zh ^ 0x80000000); (z) = sf_u.value; } while (0);
     }
         return z;
     case 2:

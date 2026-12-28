@@ -2,9 +2,9 @@
 
 struct __sFILE;
 struct _reent;
-void func_002A1EA0(struct _reent *, void *);
-s32 func_0029C008(s32 *, s32);
-void func_0029A420(void *, u32);
+void _free_r(struct _reent *, void *);
+s32 _sbrk_r(s32 *, s32);
+void malloc_extend_top(void *, u32);
 
 struct _reent;
 
@@ -118,45 +118,45 @@ struct malloc_chunk {
     struct malloc_chunk *fd;
     struct malloc_chunk *bk;
 };
-extern struct malloc_chunk *D_003FA2A8[128 * 2 + 2];
-extern unsigned long D_003FA6B8;
-extern char *D_003FA6C0;
-extern unsigned long D_003FA6C8;
-extern unsigned long D_003FA6D0;
-extern struct mallinfo D_003FA6D8;
+extern struct malloc_chunk *__malloc_av_[128 * 2 + 2];
+extern unsigned long __malloc_top_pad;
+extern char *__malloc_sbrk_base;
+extern unsigned long __malloc_max_sbrked_mem;
+extern unsigned long __malloc_max_total_mem;
+extern struct mallinfo __malloc_current_mallinfo;
 typedef struct malloc_chunk *mchunkptr;
-void func_0029A420(void *reent_ptr, u32 nb) {
+void malloc_extend_top(void *reent_ptr, u32 nb) {
     char *brk;
     u32 front_misalign;
     u32 correction;
     char *new_brk;
     u32 top_size;
-    mchunkptr old_top = (D_003FA2A8[2]);
+    mchunkptr old_top = (__malloc_av_[2]);
     u32 old_top_size = old_top->size & ~3;
     char *old_end = (char *)old_top + old_top_size;
-    u32 sbrk_size = nb + D_003FA6B8 + 16;
+    u32 sbrk_size = nb + __malloc_top_pad + 16;
     u64 pagesz = 4096;
 
-    if (D_003FA6C0 != (char *)-1) {
+    if (__malloc_sbrk_base != (char *)-1) {
         sbrk_size = (sbrk_size + (pagesz - 1)) & ~(pagesz - 1);
     }
 
-    brk = func_0029C008(reent_ptr, sbrk_size);
+    brk = _sbrk_r(reent_ptr, sbrk_size);
 
-    if (brk == (char *)-1 || (brk < old_end && old_top != ((mchunkptr)D_003FA2A8))) {
+    if (brk == (char *)-1 || (brk < old_end && old_top != ((mchunkptr)__malloc_av_))) {
         return;
     }
 
-    D_003FA6D8.arena += sbrk_size;
+    __malloc_current_mallinfo.arena += sbrk_size;
 
     if (brk == old_end) {
         top_size = sbrk_size + old_top_size;
-        (D_003FA2A8[2])->size = top_size | 1;
+        (__malloc_av_[2])->size = top_size | 1;
     } else {
-        if (D_003FA6C0 == (char *)-1) {
-            D_003FA6C0 = brk;
+        if (__malloc_sbrk_base == (char *)-1) {
+            __malloc_sbrk_base = brk;
         } else {
-            D_003FA6D8.arena += brk - old_end;
+            __malloc_current_mallinfo.arena += brk - old_end;
         }
 
         front_misalign = (u32)(brk + 8) & 15;
@@ -169,20 +169,20 @@ void func_0029A420(void *reent_ptr, u32 nb) {
 
         correction += pagesz - ((u32)(brk + sbrk_size) & (pagesz - 1));
 
-        new_brk = func_0029C008(reent_ptr, correction);
+        new_brk = _sbrk_r(reent_ptr, correction);
         if (new_brk == (char *)-1) {
             return;
         }
 
-        D_003FA6D8.arena += correction;
+        __malloc_current_mallinfo.arena += correction;
 
-        (D_003FA2A8[2]) = (mchunkptr)brk;
+        (__malloc_av_[2]) = (mchunkptr)brk;
         top_size = new_brk - brk + correction;
-        (D_003FA2A8[2])->size = top_size | 1;
+        (__malloc_av_[2])->size = top_size | 1;
 
-        if (old_top != ((mchunkptr)D_003FA2A8)) {
+        if (old_top != ((mchunkptr)__malloc_av_)) {
             if (old_top_size < 16) {
-                (D_003FA2A8[2])->size = 1;
+                (__malloc_av_[2])->size = 1;
                 return;
             }
             old_top_size = (old_top_size - 12) & ~15;
@@ -190,15 +190,15 @@ void func_0029A420(void *reent_ptr, u32 nb) {
             ((mchunkptr)((char *)old_top + old_top_size))->size = 5;
             ((mchunkptr)((char *)old_top + old_top_size + 4))->size = 5;
             if (old_top_size >= 16) {
-                func_002A1EA0(reent_ptr, (char *)old_top + 8);
+                _free_r(reent_ptr, (char *)old_top + 8);
             }
         }
     }
 
-    if ((u64)D_003FA6D8.arena > D_003FA6C8) {
-        D_003FA6C8 = D_003FA6D8.arena;
+    if ((u64)__malloc_current_mallinfo.arena > __malloc_max_sbrked_mem) {
+        __malloc_max_sbrked_mem = __malloc_current_mallinfo.arena;
     }
-    if ((u64)D_003FA6D8.arena > D_003FA6D0) {
-        D_003FA6D0 = D_003FA6D8.arena;
+    if ((u64)__malloc_current_mallinfo.arena > __malloc_max_total_mem) {
+        __malloc_max_total_mem = __malloc_current_mallinfo.arena;
     }
 }

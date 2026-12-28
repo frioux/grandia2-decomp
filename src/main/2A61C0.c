@@ -4,7 +4,7 @@ typedef union {
     double d;
     u64 l;
 } DU;
-s32 func_002A61C0(double x) {
+s32 _scePrintfDoubleToInt(double x) {
     DU u;
     s64 e;
     u64 m;

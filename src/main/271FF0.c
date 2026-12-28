@@ -25,7 +25,7 @@ void func_00272000(u32 *key) {
 
 extern char D_003FE2F0[];
 extern char D_003FE318[];
-extern void func_002A6A80(char *, ...);
+extern void scePrintf(char *, ...);
 extern E *func_00271F90(u32);
 
 E *thTexMan_Entry(u32 key) {
@@ -33,7 +33,7 @@ E *thTexMan_Entry(u32 key) {
     E *slot;
 
     if (key == 0xFFFFFFFF) {
-        func_002A6A80(D_003FE2F0, 0xFFFFFFFF);
+        scePrintf(D_003FE2F0, 0xFFFFFFFF);
         return 0;
     }
     e = func_00271F90(key);
@@ -42,7 +42,7 @@ E *thTexMan_Entry(u32 key) {
     }
     slot = func_00271F90(0xFFFFFFFF);
     if (slot == 0) {
-        func_002A6A80(D_003FE318, D_002E8480);
+        scePrintf(D_003FE318, D_002E8480);
         return D_00DBB540;
     }
     slot->unk0 = key;

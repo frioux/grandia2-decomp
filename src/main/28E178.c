@@ -2,12 +2,12 @@
 
 struct SceMpegPicture;
 struct sceMpeg;
-s32 func_0028DD18(struct SceMpegPicture *);
-void func_0028DDB8(struct SceMpegPicture *);
-void func_0028E7A0(struct SceMpegPicture *);
-void func_0028DFE0(struct SceMpegPicture *, s64 *, s64 *, s64 *);
-void func_0028DFA8(void);
-void func_0028E178(struct SceMpegPicture *);
+s32 _sceMpegCheckImageBuf(struct SceMpegPicture *);
+void _sceMpegCopyRaw8(struct SceMpegPicture *);
+void _sceMpegCsc(struct SceMpegPicture *);
+void _sceMpegGetTimeStamp(struct SceMpegPicture *, s64 *, s64 *, s64 *);
+void _sceMpegSetPictureReady(void);
+void _writeFrame(struct SceMpegPicture *);
 
 typedef struct sceIpuDmaEnv {
     u32 d4madr;
@@ -106,15 +106,15 @@ typedef struct SceMpegPicture {
     s32 displayVerticalSize;
     u8 pad64[4];
 } SceMpegPicture;
-extern sceMpeg *D_003F8B9C;
-extern u32 D_003F9538[16];
-void func_0028E178(SceMpegPicture *a) {
+extern sceMpeg *_sceMpegCurMp;
+extern u32 _sceMpegFieldCountTable[16];
+void _writeFrame(SceMpegPicture *a) {
     SceMpegSys *s;
 
-    s = D_003F8B9C->sys;
-    func_0028DFE0(a, &D_003F8B9C->pts, &D_003F8B9C->dts, &D_003F8B9C->flags);
-    s->lastPts = D_003F8B9C->pts;
-    s->fieldCount = D_003F9538[(s32)(D_003F8B9C->flags >> 5) & 0xF];
+    s = _sceMpegCurMp->sys;
+    _sceMpegGetTimeStamp(a, &_sceMpegCurMp->pts, &_sceMpegCurMp->dts, &_sceMpegCurMp->flags);
+    s->lastPts = _sceMpegCurMp->pts;
+    s->fieldCount = _sceMpegFieldCountTable[(s32)(_sceMpegCurMp->flags >> 5) & 0xF];
     s->displayWidth = a->displayHorizontalSize;
     s->displayHeight = a->displayVerticalSize;
     s->frameCenterOffset[0] = a->frameCenterOffset[0];
@@ -123,16 +123,16 @@ void func_0028E178(SceMpegPicture *a) {
     s->frameCenterOffset[3] = a->frameCenterOffset[3];
     s->frameCenterOffset[4] = a->frameCenterOffset[4];
     s->frameCenterOffset[5] = a->frameCenterOffset[5];
-    if (func_0028DD18(a) == 0) {
+    if (_sceMpegCheckImageBuf(a) == 0) {
         return;
     }
     if (a->ref != 1) {
         return;
     }
     if (s->outputCsc != 0) {
-        func_0028E7A0(a);
+        _sceMpegCsc(a);
     } else {
-        func_0028DDB8(a);
+        _sceMpegCopyRaw8(a);
     }
-    func_0028DFA8();
+    _sceMpegSetPictureReady();
 }

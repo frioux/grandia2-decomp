@@ -6,10 +6,10 @@ typedef struct {
     s32 normal_exp;
     u32 fraction;
 } fp_number_type;
-f32 func_002993F0(fp_number_type *);
-void func_00299500(f32 *, fp_number_type *);
-extern fp_number_type D_01149160;
-f32 func_00299A80(f32 arg_a, f32 arg_b) {
+f32 __pack_f(fp_number_type *);
+void __unpack_f(f32 *, fp_number_type *);
+extern fp_number_type __thenan_sf;
+f32 fpdiv(f32 arg_a, f32 arg_b) {
     fp_number_type a;
     fp_number_type b;
     fp_number_type *res;
@@ -21,8 +21,8 @@ f32 func_00299A80(f32 arg_a, f32 arg_b) {
     u32 denominator;
     u32 quotient;
 
-    func_00299500(&arg_a, &a);
-    func_00299500(&arg_b, &b);
+    __unpack_f(&arg_a, &a);
+    __unpack_f(&arg_b, &b);
 
     pa = &a;
     pb = &b;
@@ -41,7 +41,7 @@ f32 func_00299A80(f32 arg_a, f32 arg_b) {
     }
     if (t) {
         if (pa->class == b.class) {
-            res = &D_01149160;
+            res = &__thenan_sf;
             goto done;
         }
         res = pa;
@@ -87,5 +87,5 @@ f32 func_00299A80(f32 arg_a, f32 arg_b) {
     pa->fraction = quotient;
     res = pa;
 done:
-    return func_002993F0(res);
+    return __pack_f(res);
 }

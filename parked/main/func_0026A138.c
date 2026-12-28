@@ -17,7 +17,7 @@ extern Node *D_00B891AC;
 extern s32 D_00B891B0;
 extern char D_003FDDC8[];
 extern char D_003FDE08[];
-extern void func_002A6A80(const char *, ...);
+extern void scePrintf(const char *, ...);
 
 Node *func_0026A138(Node *tail) {
     Node *node = D_00B72408;
@@ -32,7 +32,7 @@ Node *func_0026A138(Node *tail) {
         }
     }
     if (D_00B891A8 >= 0x708) {
-        func_002A6A80(D_003FDDC8, D_00B891B0);
+        scePrintf(D_003FDDC8, D_00B891B0);
         D_00B891B0++;
         return node;
     }
@@ -64,6 +64,6 @@ Node *func_0026A138(Node *tail) {
     if (spare != 0) {
         return spare;
     }
-    func_002A6A80(D_003FDE08, D_00B891A8);
+    scePrintf(D_003FDE08, D_00B891A8);
     return tail;
 }

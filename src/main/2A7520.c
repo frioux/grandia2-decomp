@@ -8,10 +8,10 @@ typedef struct {
     E *items;
     s32 count;
 } T;
-E *func_002A74F0(T *, s32);
-E *func_002A7520(T *arg0, s32 arg1) {
+E *_rpc_get_fpacket(T *, s32);
+E *_rpc_get_fpacket2(T *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= arg0->count) {
-        return func_002A74F0(arg0, arg1);
+        return _rpc_get_fpacket(arg0, arg1);
     }
     return &arg0->items[arg1];
 }

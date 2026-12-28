@@ -2,12 +2,12 @@
 
 struct SceMpegPicture;
 struct sceMpeg;
-s32 func_0028DD18(struct SceMpegPicture *);
-void func_0028DDB8(struct SceMpegPicture *);
-void func_0028E7A0(struct SceMpegPicture *);
-void func_0028DFE0(struct SceMpegPicture *, s64 *, s64 *, s64 *);
-void func_0028DFA8(void);
-void func_0028E290(struct SceMpegPicture *, struct SceMpegPicture *);
+s32 _sceMpegCheckImageBuf(struct SceMpegPicture *);
+void _sceMpegCopyRaw8(struct SceMpegPicture *);
+void _sceMpegCsc(struct SceMpegPicture *);
+void _sceMpegGetTimeStamp(struct SceMpegPicture *, s64 *, s64 *, s64 *);
+void _sceMpegSetPictureReady(void);
+void _writeFieldPair(struct SceMpegPicture *, struct SceMpegPicture *);
 
 typedef struct sceIpuDmaEnv {
     u32 d4madr;
@@ -106,15 +106,15 @@ typedef struct SceMpegPicture {
     s32 displayVerticalSize;
     u8 pad64[4];
 } SceMpegPicture;
-extern sceMpeg *D_003F8B9C;
-extern s32 D_003F8D6C;
-void func_0028E290(SceMpegPicture *a, SceMpegPicture *b) {
+extern sceMpeg *_sceMpegCurMp;
+extern s32 picture_structure;
+void _writeFieldPair(SceMpegPicture *a, SceMpegPicture *b) {
     SceMpegSys *s;
     SceMpegPicture *first, *second;
     s32 flag = 0;
 
-    s = D_003F8B9C->sys;
-    if (D_003F8D6C == 2) {
+    s = _sceMpegCurMp->sys;
+    if (picture_structure == 2) {
         first = a;
         second = b;
         flag = 0x40;
@@ -122,21 +122,21 @@ void func_0028E290(SceMpegPicture *a, SceMpegPicture *b) {
         first = b;
         second = a;
     }
-    func_0028DFE0(first, &D_003F8B9C->pts, &D_003F8B9C->dts, &D_003F8B9C->flags);
-    s->lastPts = D_003F8B9C->pts;
+    _sceMpegGetTimeStamp(first, &_sceMpegCurMp->pts, &_sceMpegCurMp->dts, &_sceMpegCurMp->flags);
+    s->lastPts = _sceMpegCurMp->pts;
     s->fieldCount = 1;
-    func_0028DFE0(second, &D_003F8B9C->pts2nd, &D_003F8B9C->dts2nd, &D_003F8B9C->flags2nd);
-    s->lastPts = D_003F8B9C->pts2nd;
+    _sceMpegGetTimeStamp(second, &_sceMpegCurMp->pts2nd, &_sceMpegCurMp->dts2nd, &_sceMpegCurMp->flags2nd);
+    s->lastPts = _sceMpegCurMp->pts2nd;
     s->fieldCount = 1;
     s->displayWidth = first->displayHorizontalSize;
-    D_003F8B9C->flags |= flag;
-    D_003F8B9C->flags2nd |= flag;
+    _sceMpegCurMp->flags |= flag;
+    _sceMpegCurMp->flags2nd |= flag;
     s->displayHeight = first->displayVerticalSize;
     s->frameCenterOffset[0] = first->frameCenterOffset[0];
     s->frameCenterOffset[1] = second->frameCenterOffset[1];
     s->frameCenterOffset[3] = first->frameCenterOffset[3];
     s->frameCenterOffset[4] = second->frameCenterOffset[4];
-    if (func_0028DD18(a) == 0) {
+    if (_sceMpegCheckImageBuf(a) == 0) {
         return;
     }
     if (a->ref != 1) {
@@ -147,10 +147,10 @@ void func_0028E290(SceMpegPicture *a, SceMpegPicture *b) {
     }
     a->mbHeight *= 2;
     if (s->outputCsc != 0) {
-        func_0028E7A0(a);
+        _sceMpegCsc(a);
     } else {
-        func_0028DDB8(a);
+        _sceMpegCopyRaw8(a);
     }
     a->mbHeight >>= 1;
-    func_0028DFA8();
+    _sceMpegSetPictureReady();
 }

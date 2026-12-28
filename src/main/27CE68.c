@@ -49,24 +49,24 @@ typedef struct _sif_queue_data {
     struct _sif_serve_data *end;
     struct _sif_queue_data *next;
 } sceSifQueueData;
-extern s32 D_003F8A40;
-extern s32 D_003F8A44;
-extern sceSifClientData D_01140740[2];
+extern s32 _scePadInitDone;
+extern s32 _scePadDebugPrint;
+extern sceSifClientData _scePadClient[2];
 struct _sif_queue_data;
 struct _sif_serve_data;
-s32 func_0027CFA8(s32);
+s32 _scePadPortInit(s32);
 s32 printf(const char *, ...);
-s32 func_0027E010(void);
-s32 func_0027CE68(s32);
+s32 scePadGetPortMax(void);
+s32 scePadInit(s32);
 s32 sceSifBindRpc(sceSifClientData *, u32, s32);
-s32 func_0027CE68(s32 mode) {
+s32 scePadInit(s32 mode) {
     s32 i;
     s32 ver;
 
-    D_003F8A40 = 1;
+    _scePadInitDone = 1;
     while (1) {
-        sceSifBindRpc(&D_01140740[0], 0x80000100, 0);
-        if (D_01140740[0].serve != 0)
+        sceSifBindRpc(&_scePadClient[0], 0x80000100, 0);
+        if (_scePadClient[0].serve != 0)
             break;
         i = 0x10000;
         do {
@@ -74,21 +74,21 @@ s32 func_0027CE68(s32 mode) {
         } while (i != -1);
     }
     while (1) {
-        sceSifBindRpc(&D_01140740[1], 0x80000101, 0);
-        if (D_01140740[1].serve != 0)
+        sceSifBindRpc(&_scePadClient[1], 0x80000101, 0);
+        if (_scePadClient[1].serve != 0)
             break;
         i = 0x10000;
         do {
             i--;
         } while (i != -1);
     }
-    ver = func_0027E010();
+    ver = scePadGetPortMax();
     if ((ver >> 8) != 4) {
-        if (D_003F8A44 != 0) {
+        if (_scePadDebugPrint != 0) {
             printf(STR_003FEB00);
             printf(STR_003FEB28, 4, 0, ver >> 8, ver & 0xFF);
         }
         return 0;
     }
-    return func_0027CFA8(mode);
+    return _scePadPortInit(mode);
 }

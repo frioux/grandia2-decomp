@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern char D_003FD228[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern char D_003FD248[];
 extern char D_003FD268[];
 extern char D_003FD288[];
@@ -12,39 +12,39 @@ extern char D_003FD310[];
 extern char D_003FD340[];
 
 void njCnkSetGaMultiSpotLight(void) {
-    func_002A6A80(D_003FD228);
+    scePrintf(D_003FD228);
 }
 
 void njCnkSetGaMultiSpotLightAlpha(void) {
-    func_002A6A80(D_003FD248);
+    scePrintf(D_003FD248);
 }
 
 void njCnkSetGaMultiSpotLightAngle(void) {
-    func_002A6A80(D_003FD268);
+    scePrintf(D_003FD268);
 }
 
 void njCnkSetGaMultiSpotLightColor(void) {
-    func_002A6A80(D_003FD288);
+    scePrintf(D_003FD288);
 }
 
 void njCnkSetGaMultiSpotLightMatrices(void) {
-    func_002A6A80(D_003FD2A8);
+    scePrintf(D_003FD2A8);
 }
 
 void njCnkSetGaMultiSpotLightPoint(void) {
-    func_002A6A80(D_003FD2D0);
+    scePrintf(D_003FD2D0);
 }
 
 void njCnkSetGaMultiSpotLightRange(void) {
-    func_002A6A80(D_003FD2F0);
+    scePrintf(D_003FD2F0);
 }
 
 void njCnkSetGaMultiSpotLightSpecularIntensity(void) {
-    func_002A6A80(D_003FD310);
+    scePrintf(D_003FD310);
 }
 
 void njCnkSetGaMultiSpotLightVector(void) {
-    func_002A6A80(D_003FD340);
+    scePrintf(D_003FD340);
 }
 
 void func_0025E170(void) {
@@ -230,7 +230,7 @@ typedef struct {
     s8 rx, ry, lx, ly;
     u8 press[12];
 } P;
-extern s32 func_0027D418(s32, s32, u8 *);
+extern s32 scePadRead(s32, s32, u8 *);
 
 static inline s32 dead(s8 v) {
     return v < 0 ? -v : v;
@@ -240,7 +240,7 @@ u32 func_0025E348(P *p, s32 port) {
     u8 buf[0x20];
     s32 i;
 
-    if (func_0027D418(port, 0, buf) == 0) {
+    if (scePadRead(port, 0, buf) == 0) {
         return 0;
     }
     if (buf[0] == 0) {

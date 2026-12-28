@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern s32 D_003FA2A4;
-extern void func_002A1CD0(s32);
+extern s32 _impure_ptr;
+extern void _cleanup_r(s32);
 
 void func_002A1CE0(void) {
-    func_002A1CD0(D_003FA2A4);
+    _cleanup_r(_impure_ptr);
 }

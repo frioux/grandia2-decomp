@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern s32 D_003F9470;
+extern s32 MPEG2_Flag;
 
 void func_00288AD0(void);
-void func_0028B438(s32);
+void _sceMpegSetIpuMp1(s32);
 void func_00288AD0(void) {
-    D_003F9470 = 0;
-    func_0028B438(1);
+    MPEG2_Flag = 0;
+    _sceMpegSetIpuMp1(1);
 }

@@ -4,7 +4,7 @@ typedef union {
     double d;
     u32 L[2];
 } U;
-double func_002A3758(double x) {
+double ulp(double x) {
     s32 L;
     U a;
     U ux;

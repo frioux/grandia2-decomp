@@ -1,36 +1,36 @@
 #include "common.h"
 
-s32 func_002826D0(f32, f32 *);
-f32 func_00283D10(f32, f32);
-f32 func_002847B8(f32, f32, int);
-f32 func_0027E660(f32);
+s32 __ieee754_rem_pio2f(f32, f32 *);
+f32 __kernel_cosf(f32, f32);
+f32 __kernel_sinf(f32, f32, int);
+f32 cosf(f32);
 typedef union {
     f32 value;
     u32 word;
 } ieee_float_shape_type;
-f32 func_0027E660(f32 x) {
+f32 cosf(f32 x) {
     f32 y[2];
     f32 z = 0.0f;
     s32 n;
     s32 ix;
 
-    do {                                      ieee_float_shape_type gf_u;           gf_u.value = ( x);                     (ix) = gf_u.word;                  } while (0);
+    do { ieee_float_shape_type gf_u; gf_u.value = ( x); (ix) = gf_u.word; } while (0);
     ix &= 0x7FFFFFFF;
     if (ix <= 0x3F490FD8) {
-        return func_00283D10(x, z);
+        return __kernel_cosf(x, z);
     } else if (ix > 0x7F7FFFFF) {
         return x - x;
     } else {
-        n = func_002826D0(x, y);
+        n = __ieee754_rem_pio2f(x, y);
         switch (n & 3) {
         case 0:
-            return func_00283D10(y[0], y[1]);
+            return __kernel_cosf(y[0], y[1]);
         case 1:
-            return -func_002847B8(y[0], y[1], 1);
+            return -__kernel_sinf(y[0], y[1], 1);
         case 2:
-            return -func_00283D10(y[0], y[1]);
+            return -__kernel_cosf(y[0], y[1]);
         default:
-            return func_002847B8(y[0], y[1], 1);
+            return __kernel_sinf(y[0], y[1], 1);
         }
     }
 }

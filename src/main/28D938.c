@@ -97,34 +97,34 @@ typedef struct SceMpegPicture {
     s32 displayVerticalSize;
     u8 pad64[4];
 } SceMpegPicture;
-extern sceMpeg *D_003F8B9C;
-extern SceMpegPicture *D_003F8BC0;
-extern SceMpegPicture *D_003F8BC4;
-extern SceMpegPicture *D_003F8BC8;
-extern SceMpegPicture *D_003F8BCC;
-extern SceMpegPicture *D_003F8BD0;
-extern SceMpegPicture *D_003F8BD4;
-extern SceMpegPicture *D_003F8BD8;
-extern SceMpegPicture *D_003F8BDC;
-extern SceMpegPicture *D_003F8BE0;
-extern SceMpegPicture *D_003F8E04;
-extern SceMpegPicture *D_003F8E08;
-extern SceMpegPicture *D_003F8E0C;
-extern s64 D_003F9448;
-extern s64 D_003F9450;
-extern s32 D_003F8D08;
-extern s32 D_003F8D30;
-extern s32 D_003F8D34;
-extern s32 D_003F8D3C;
-extern s32 D_003F8D6C;
-extern s32 D_003F8D70;
-extern s32 D_003F8D80;
-extern s32 D_003F8D88;
-extern s32 D_003F8DA8[3];
-extern s32 D_003F8DB8[3];
-extern s32 D_003F8DF0;
-extern s32 D_003F8DF4;
-s32 func_0028D938(s32 second) {
+extern sceMpeg *_sceMpegCurMp;
+extern SceMpegPicture *_sceMpegFwdRefFrame;
+extern SceMpegPicture *_sceMpegBwdRefFrame;
+extern SceMpegPicture *_sceMpegAuxFrame;
+extern SceMpegPicture *_sceMpegFwdRefTop;
+extern SceMpegPicture *_sceMpegBwdRefTop;
+extern SceMpegPicture *_sceMpegAuxTop;
+extern SceMpegPicture *_sceMpegFwdRefBottom;
+extern SceMpegPicture *_sceMpegBwdRefBottom;
+extern SceMpegPicture *_sceMpegAuxBottom;
+extern SceMpegPicture *_sceMpegCurFrame;
+extern SceMpegPicture *_sceMpegCurTop;
+extern SceMpegPicture *_sceMpegCurBottom;
+extern s64 _sceMpegPicPts;
+extern s64 _sceMpegPicDts;
+extern s32 progressive_sequence;
+extern s32 display_horizontal_size;
+extern s32 display_vertical_size;
+extern s32 picture_coding_type;
+extern s32 picture_structure;
+extern s32 top_field_first;
+extern s32 repeat_first_field;
+extern s32 progressive_frame;
+extern s32 frame_center_horizontal_offset[3];
+extern s32 frame_center_vertical_offset[3];
+extern s32 closed_gop;
+extern s32 broken_link;
+s32 _updatePictureBuffers(s32 second) {
     SceMpegSys *m;
     SceMpegPicture *p;
     SceMpegPicture *tmp;
@@ -133,37 +133,37 @@ s32 func_0028D938(s32 second) {
     s32 lim;
     s32 ps;
 
-    m = D_003F8B9C->sys;
+    m = _sceMpegCurMp->sys;
     p = ((void *)0);
     ret = 0;
-    ps = D_003F8D6C;
+    ps = picture_structure;
     lim = (ps == 3) ? 2 : 4;
-    if (D_003F8D3C == 3) {
-        D_003F8E04 = D_003F8BC8;
-        D_003F8E08 = D_003F8BD4;
-        D_003F8E0C = D_003F8BE0;
+    if (picture_coding_type == 3) {
+        _sceMpegCurFrame = _sceMpegAuxFrame;
+        _sceMpegCurTop = _sceMpegAuxTop;
+        _sceMpegCurBottom = _sceMpegAuxBottom;
         if (m->countI + m->countP >= lim) {
             m->unkE8 = 0;
-            D_003F8DF4 = 0;
-            D_003F8DF0 = 0;
+            broken_link = 0;
+            closed_gop = 0;
         }
-        if ((m->unkE8 != 0 || D_003F8DF4 != 0) && D_003F8DF0 == 0) {
-            D_003F8BC0->ref = 0;
-            D_003F8BCC->ref = 0;
-            D_003F8BD8->ref = 0;
+        if ((m->unkE8 != 0 || broken_link != 0) && closed_gop == 0) {
+            _sceMpegFwdRefFrame->ref = 0;
+            _sceMpegFwdRefTop->ref = 0;
+            _sceMpegFwdRefBottom->ref = 0;
         }
         m->unkE8 = 0;
-        D_003F8DF4 = 0;
-        if (D_003F8D6C == 3) {
-            if (D_003F8BC0->ref == 1 || D_003F8DF0 != 0) {
-                if (D_003F8BC4->ref == 1) {
+        broken_link = 0;
+        if (picture_structure == 3) {
+            if (_sceMpegFwdRefFrame->ref == 1 || closed_gop != 0) {
+                if (_sceMpegBwdRefFrame->ref == 1) {
                     ret = 1;
                 }
             }
         } else {
-            if ((D_003F8BCC->ref == 1 && D_003F8BD8->ref == 1) || D_003F8DF0 != 0) {
-                if (D_003F8BD0->ref == 1) {
-                    if (D_003F8BDC->ref == 1) {
+            if ((_sceMpegFwdRefTop->ref == 1 && _sceMpegFwdRefBottom->ref == 1) || closed_gop != 0) {
+                if (_sceMpegBwdRefTop->ref == 1) {
+                    if (_sceMpegBwdRefBottom->ref == 1) {
                         ret = 1;
                     }
                 }
@@ -171,58 +171,58 @@ s32 func_0028D938(s32 second) {
         }
     } else {
         if (!second) {
-            tmp = D_003F8BC0;
-            D_003F8BC0 = D_003F8BC4;
-            D_003F8BC4 = tmp;
-            tmp = D_003F8BCC;
-            D_003F8BCC = D_003F8BD0;
-            D_003F8BD0 = tmp;
-            tmp = D_003F8BD8;
-            D_003F8BD8 = D_003F8BDC;
-            D_003F8BDC = tmp;
+            tmp = _sceMpegFwdRefFrame;
+            _sceMpegFwdRefFrame = _sceMpegBwdRefFrame;
+            _sceMpegBwdRefFrame = tmp;
+            tmp = _sceMpegFwdRefTop;
+            _sceMpegFwdRefTop = _sceMpegBwdRefTop;
+            _sceMpegBwdRefTop = tmp;
+            tmp = _sceMpegFwdRefBottom;
+            _sceMpegFwdRefBottom = _sceMpegBwdRefBottom;
+            _sceMpegBwdRefBottom = tmp;
         }
-        D_003F8E04 = D_003F8BC4;
-        D_003F8E08 = D_003F8BD0;
-        D_003F8E0C = D_003F8BDC;
-        if (D_003F8D6C == 3) {
-            if (D_003F8D3C != 2 || D_003F8BC0->ref == 1) {
+        _sceMpegCurFrame = _sceMpegBwdRefFrame;
+        _sceMpegCurTop = _sceMpegBwdRefTop;
+        _sceMpegCurBottom = _sceMpegBwdRefBottom;
+        if (picture_structure == 3) {
+            if (picture_coding_type != 2 || _sceMpegFwdRefFrame->ref == 1) {
                 ret = 1;
             }
         } else {
-            sel = (D_003F8D6C == 1) ? D_003F8BDC : D_003F8BD0;
-            if (D_003F8D3C != 2 || (second && sel->ref == 1)
-                || (D_003F8BCC->ref == 1 && D_003F8BD8->ref == 1)) {
+            sel = (picture_structure == 1) ? _sceMpegBwdRefBottom : _sceMpegBwdRefTop;
+            if (picture_coding_type != 2 || (second && sel->ref == 1)
+                || (_sceMpegFwdRefTop->ref == 1 && _sceMpegFwdRefBottom->ref == 1)) {
                 ret = 1;
             }
         }
     }
-    switch (D_003F8D6C) {
+    switch (picture_structure) {
     case 3:
-        p = D_003F8E04;
+        p = _sceMpegCurFrame;
         break;
     case 1:
-        p = D_003F8E08;
+        p = _sceMpegCurTop;
         break;
     case 2:
-        p = D_003F8E0C;
+        p = _sceMpegCurBottom;
         break;
     }
-    p->pts = D_003F9448;
-    p->dts = D_003F9450;
-    p->pictureCodingType = D_003F8D3C;
-    p->pictureStructure = D_003F8D6C;
-    p->progressiveSequence = D_003F8D08;
-    p->progressiveFrame = D_003F8D88;
-    p->topFieldFirst = D_003F8D70;
-    p->repeatFirstField = D_003F8D80;
+    p->pts = _sceMpegPicPts;
+    p->dts = _sceMpegPicDts;
+    p->pictureCodingType = picture_coding_type;
+    p->pictureStructure = picture_structure;
+    p->progressiveSequence = progressive_sequence;
+    p->progressiveFrame = progressive_frame;
+    p->topFieldFirst = top_field_first;
+    p->repeatFirstField = repeat_first_field;
     p->ref = 0;
-    p->frameCenterOffset[0] = D_003F8DA8[0];
-    p->frameCenterOffset[1] = D_003F8DA8[1];
-    p->frameCenterOffset[2] = D_003F8DA8[2];
-    p->frameCenterOffset[3] = D_003F8DB8[0];
-    p->frameCenterOffset[4] = D_003F8DB8[1];
-    p->frameCenterOffset[5] = D_003F8DB8[2];
-    p->displayHorizontalSize = D_003F8D30;
-    p->displayVerticalSize = D_003F8D34;
+    p->frameCenterOffset[0] = frame_center_horizontal_offset[0];
+    p->frameCenterOffset[1] = frame_center_horizontal_offset[1];
+    p->frameCenterOffset[2] = frame_center_horizontal_offset[2];
+    p->frameCenterOffset[3] = frame_center_vertical_offset[0];
+    p->frameCenterOffset[4] = frame_center_vertical_offset[1];
+    p->frameCenterOffset[5] = frame_center_vertical_offset[2];
+    p->displayHorizontalSize = display_horizontal_size;
+    p->displayVerticalSize = display_vertical_size;
     return ret;
 }

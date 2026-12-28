@@ -12,7 +12,7 @@ typedef struct {
     u8 pad[0x40];
     Table *table;
 } Obj;
-s32 func_00288440(Obj *arg0, s32 *arg1) {
+s32 _sceMpegDoCallback(Obj *arg0, s32 *arg1) {
     s32 ret = 0;
     Table *t;
     if (arg0 != ((void *)0)) {

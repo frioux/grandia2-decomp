@@ -15,9 +15,9 @@ typedef struct {
     u64 display;
     u64 bgcolor;
 } DispEnv;
-Info *func_00285710(void);
-void func_00286BD8(DispEnv *disp) {
-    if (func_00285710()->unk6 == 1) {
+Info *sceGsGetGParam(void);
+void sceGsPutDispEnv(DispEnv *disp) {
+    if (sceGsGetGParam()->unk6 == 1) {
         *(volatile u64 *)0x12000000 = disp->pmode;
         *(volatile u64 *)0x12000070 = disp->dispfb;
         *(volatile u64 *)0x12000080 = disp->display;

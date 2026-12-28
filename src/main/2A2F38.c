@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002A2F38(u32 x) {
+s32 hi0bits(u32 x) {
     s32 n = 0;
     if (!(x & 0xFFFF0000)) {
         n = 0x10;

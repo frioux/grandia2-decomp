@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0029F7E0(char *p0, s32 exp, s32 fmtch) {
+s32 exponent(char *p0, s32 exp, s32 fmtch) {
     register char *p, *t;
     char expbuf[308];
 

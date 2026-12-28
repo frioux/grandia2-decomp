@@ -1,9 +1,9 @@
 #include "common.h"
 
 struct ScePadData;
-struct ScePadData *func_0027D368(s32, s32);
-void func_0027CD38(s32, s32);
-s32 func_0027DA68(s32, s32, u8 *);
+struct ScePadData *_scePadGetDmaStr(s32, s32);
+void _scePadSendActDirect(s32, s32);
+s32 scePadSetActDirect(s32, s32, u8 *);
 
 typedef struct ScePadData {
     u8 data[32];
@@ -51,20 +51,20 @@ typedef struct ScePadPort {
     s32 unk14;
     s32 unk18;
 } ScePadPort;
-extern ScePadPort D_01140790[2][4];
-s32 func_0027DA68(s32 arg0, s32 arg1, u8 *arg2) {
+extern ScePadPort _scePadPortTable[2][4];
+s32 scePadSetActDirect(s32 arg0, s32 arg1, u8 *arg2) {
     ScePadActBuf *pkt;
     s32 i;
 
-    if (func_0027D368(arg0, arg1)->currentTask != 1) {
+    if (_scePadGetDmaStr(arg0, arg1)->currentTask != 1) {
         return 0;
     }
-    pkt = D_01140790[arg0][arg1].actBuf;
+    pkt = _scePadPortTable[arg0][arg1].actBuf;
     for (i = 0; i < 6; i++) {
         pkt->data[i] = arg2[i];
     }
     pkt->unk8 = 6;
     pkt->unk4 = 1;
-    func_0027CD38(arg0, arg1);
+    _scePadSendActDirect(arg0, arg1);
     return 1;
 }

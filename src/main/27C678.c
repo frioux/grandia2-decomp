@@ -22,14 +22,14 @@ typedef struct {
     u32 p2[3];
     void *tadr;
 } DmaChan;
-extern char D_003FE9F8[];
-void func_0027C678(DmaChan *d, void *addr, u32 size) {
+extern char _sceDmaSyncTimeoutStr[];
+void sceDmaSendN(DmaChan *d, void *addr, u32 size) {
     s32 timeout = 0x1000000;
     tD_CHCR w;
 
     while (w = d->chcr, w.STR) {
         if (--timeout < 0) {
-            printf(D_003FE9F8);
+            printf(_sceDmaSyncTimeoutStr);
             {
                 tD_CHCR c = d->chcr, t;
 

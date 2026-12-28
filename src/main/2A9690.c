@@ -49,36 +49,36 @@ typedef struct _sif_queue_data {
     struct _sif_serve_data *end;
     struct _sif_queue_data *next;
 } sceSifQueueData;
-extern char D_0114C908[];
-extern sceSifClientData D_0114CB00;
+extern char _sceSifLoadBufPath[];
+extern sceSifClientData _sceSifLoadClient;
 struct _sif_queue_data;
 struct _sif_serve_data;
-s32 func_002A9690(s32, s32, s32 *, s32);
-s32 func_002A90E0(void);
-s32 func_002A91E0(void);
-unsigned int func_0029CB88(u8 *, s32, s32);
+s32 _sceSifLoadElfPart(s32, s32, s32 *, s32);
+s32 _sceSifLoadFileInit(void);
+s32 _sceSifLoadFileVersionMismatch(void);
+unsigned int strncpy(u8 *, s32, s32);
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, s32, s32);
-s32 func_002A9690(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+s32 _sceSifLoadElfPart(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     u8 *p;
 
-    if (func_002A90E0() < 0) {
+    if (_sceSifLoadFileInit() < 0) {
         return 0xFFFF0000;
     }
-    if (func_002A91E0() != 0) {
+    if (_sceSifLoadFileVersionMismatch() != 0) {
         return 0xFFFEFFFC;
     }
-    func_0029CB88(D_0114C908, arg0, 0xFC);
-    p = D_0114C908 - 8;
+    strncpy(_sceSifLoadBufPath, arg0, 0xFC);
+    p = _sceSifLoadBufPath - 8;
     p[0x103] = 0;
-    func_0029CB88(D_0114C908 + 0xFC, arg1, 0xFC);
+    strncpy(_sceSifLoadBufPath + 0xFC, arg1, 0xFC);
     p[0x1FF] = 0;
-    if (sceSifCallRpc(&D_0114CB00, arg3, 0, p, 0x200, p, 0x10, 0, 0) < 0) {
+    if (sceSifCallRpc(&_sceSifLoadClient, arg3, 0, p, 0x200, p, 0x10, 0, 0) < 0) {
         return 0xFFFEFFFF;
     }
-    if (*(s32 *)(D_0114C908 - 8) == 0) {
+    if (*(s32 *)(_sceSifLoadBufPath - 8) == 0) {
         return 0xFFFEFFFD;
     }
-    arg2[0] = *(s32 *)(D_0114C908 - 8);
+    arg2[0] = *(s32 *)(_sceSifLoadBufPath - 8);
     arg2[1] = ((s32 *)p)[1];
     return 0;
 }

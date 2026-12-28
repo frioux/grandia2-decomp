@@ -1,6 +1,6 @@
 #include "common.h"
 
-u32 func_0028EE58(s32 arg0, s32 arg1) {
+u32 sceIpuSync(s32 arg0, s32 arg1) {
     u32 r = 0;
 
     switch (arg0) {

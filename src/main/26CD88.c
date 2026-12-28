@@ -11,7 +11,7 @@ extern f32 D_002E6BB8;
 extern f32 D_002E6BBC;
 extern f32 D_002E6B08[];
 extern char D_003FE020[];
-extern void func_002A6A80(const char *);
+extern void scePrintf(const char *);
 
 E *__th_get_pkt_screen_idx(void) {
     E *e = D_00845B50;
@@ -24,7 +24,7 @@ E *__th_get_pkt_screen_idx(void) {
         }
     }
     if (D_00845B48 + 1 >= 0xA) {
-        func_002A6A80(D_003FE020);
+        scePrintf(D_003FE020);
         for (;;) {
         }
     }

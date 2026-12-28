@@ -6,11 +6,11 @@ extern s32 D_003F9F4C;
 extern s32 D_003F9F50;
 extern s32 D_003F9F54;
 extern s32 D_003F9F58;
-extern s32 D_003F9F90;
+extern s32 _sceCdCbCmd;
 
 void func_00294A48(void) {
     if (D_003F9F4C != 0) {
-        D_003F9F90 = (double) (-1);
+        _sceCdCbCmd = (double) (-1);
   do { } while (0); /* needed to match: it stops a store being moved */
         SignalSema(D_003F9F58);
     }

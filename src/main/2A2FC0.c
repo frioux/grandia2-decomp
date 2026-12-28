@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002A2FC0(u32 *y) {
+s32 lo0bits(u32 *y) {
     s32 k;
     u32 x = *y;
 

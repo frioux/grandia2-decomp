@@ -1,33 +1,33 @@
 #include "common.h"
 
-extern s32 D_003F8D1C;
-extern s32 D_003F8D20;
-extern s32 D_003F8D24;
-extern s32 D_003F8D28;
-extern s32 D_003F8D2C;
-extern s32 D_003F8D30;
-extern s32 D_003F8D34;
+extern s32 video_format;
+extern s32 color_description;
+extern s32 color_primaries;
+extern s32 transfer_characteristics;
+extern s32 matrix_coefficients;
+extern s32 display_horizontal_size;
+extern s32 display_vertical_size;
 
-u32 func_0028CC38(s32);
-void func_002895C8(void);
-void func_002895C8(void) {
+u32 _getBits(s32);
+void _sequenceDisplayExtension(void);
+void _sequenceDisplayExtension(void) {
     s32 *p;
     s32 *q;
 
-    p = &D_003F8D1C;
-    q = &D_003F8D20;
-    *p = func_0028CC38(3);
-    if ((*q = func_0028CC38(1)) != 0) {
-        p = &D_003F8D24;
-        *p = func_0028CC38(8);
-        q = &D_003F8D28;
-        *q = func_0028CC38(8);
-        p = &D_003F8D2C;
-        *p = func_0028CC38(8);
+    p = &video_format;
+    q = &color_description;
+    *p = _getBits(3);
+    if ((*q = _getBits(1)) != 0) {
+        p = &color_primaries;
+        *p = _getBits(8);
+        q = &transfer_characteristics;
+        *q = _getBits(8);
+        p = &matrix_coefficients;
+        *p = _getBits(8);
     }
-    p = &D_003F8D30;
-    *p = func_0028CC38(0xE);
-    q = &D_003F8D34;
-    func_0028CC38(1);
-    *q = func_0028CC38(0xE);
+    p = &display_horizontal_size;
+    *p = _getBits(0xE);
+    q = &display_vertical_size;
+    _getBits(1);
+    *q = _getBits(0xE);
 }

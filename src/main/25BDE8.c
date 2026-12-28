@@ -1,14 +1,14 @@
 #include "common.h"
 
 extern char D_003FCDD8[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern void func_0025BEA0(s32, s32);
 extern void func_0025BF98(s32, s32, s32, s32);
 extern void func_0025C228(s32, s32);
 extern void func_0025C320(s32, s32);
 
 void njRotateCameraPositionZ(void) {
-    func_002A6A80(D_003FCDD8);
+    scePrintf(D_003FCDD8);
 }
 
 void func_0025BDF8(void *arg0, s32 arg1) {

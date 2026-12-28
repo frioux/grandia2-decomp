@@ -14,16 +14,16 @@ typedef struct {
     void *rbuf;
     TtyQueue *q;
 } TtyState;
-extern TtyState D_01149A90;
-void func_002A5BE8(TtyQueue *);
-s32 func_002A5F10(char *buf, s32 len) {
+extern TtyState _sceTtyState;
+void _sceTtyQueuePop(TtyQueue *);
+s32 sceTtyRead(char *buf, s32 len) {
     s32 i;
 
     for (i = 0; i < len; i++) {
-        while (D_01149A90.q->count == 0) {
+        while (_sceTtyState.q->count == 0) {
         }
-        buf[i] = *D_01149A90.q->rp;
-        func_002A5BE8(D_01149A90.q);
+        buf[i] = *_sceTtyState.q->rp;
+        _sceTtyQueuePop(_sceTtyState.q);
         if (buf[i] == '\n' || buf[i] == '\r') {
             return i + 1;
         }

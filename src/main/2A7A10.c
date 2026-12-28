@@ -37,8 +37,8 @@ typedef struct {
     s32 unk30;
     Node *node;
 } Src;
-void func_002A59D0(s32, Node *, List *);
-void func_002A7A10(Src *arg0) {
+void iWakeupThread(s32, Node *, List *);
+void _request_call(Src *arg0) {
     Node *n;
     List *l;
 
@@ -59,6 +59,6 @@ void func_002A7A10(Src *arg0) {
     n->unk30 = arg0->unk30;
     n->unk34 = arg0->unk10;
     if (l->unk0 >= 0 && l->unk4 == 0) {
-        func_002A59D0(l->unk0, n, l);
+        iWakeupThread(l->unk0, n, l);
     }
 }

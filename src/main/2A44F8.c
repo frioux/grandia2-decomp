@@ -3,7 +3,7 @@
 extern s32 func_002A5170(s32, s32);
 extern s32 D_00401AD8;
 
-s32 func_002A44F8(s32 *arg0, s32 arg1, s32 arg2) {
+s32 _fstat_r(s32 *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
     D_00401AD8 = 0;

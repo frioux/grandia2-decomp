@@ -15,7 +15,7 @@ typedef struct {
     u8 pad[0x28];
     G0048ED30 *list;
 } S0048ED30;
-N0048ED30 *func_002A77D0(s32 arg0, S0048ED30 *arg1) {
+N0048ED30 *search_svdata(s32 arg0, S0048ED30 *arg1) {
     G0048ED30 *g;
     N0048ED30 *n;
 

@@ -10,7 +10,7 @@ typedef struct  {
 extern B D_00B322A8[];
 extern s32 D_00B37A28;
 extern s32 func_00269CB8(s32, s32 *, B **, B **);
-extern void func_002A6A80();
+extern void scePrintf();
 extern char D_003FDD18[];
 extern char D_003FDD58[];
 extern char D_003FDD78[];
@@ -25,7 +25,7 @@ s32 func_00269D98(s32 size) {
     s32 rest;
     index = func_00269CB8(size, &total, &found, &unused);
     if (found == 0) {
-        func_002A6A80(D_003FDD18, total, size);
+        scePrintf(D_003FDD18, total, size);
         return 0;
     }
     old = found->size;
@@ -54,8 +54,8 @@ s32 func_00269D98(s32 size) {
                     found->flags |= 4;
                 }
                 if (rest < 0) {
-                    func_002A6A80(D_003FDD58, rest);
-                    func_002A6A80(D_003FDD78, old, size, found->pos, found->size, found->used, found->flags, unused->size, unused->used, unused->flags);
+                    scePrintf(D_003FDD58, rest);
+                    scePrintf(D_003FDD78, old, size, found->pos, found->size, found->used, found->flags, unused->size, unused->used, unused->flags);
                 }
             }
         } else {
@@ -69,7 +69,7 @@ s32 func_00269D98(s32 size) {
     found->flags |= 1;
     D_00B37A28++;
     if (found->pos >= ((s32) D_00B322A8)) {
-        func_002A6A80(D_003FDDA0, index);
+        scePrintf(D_003FDDA0, index);
     }
     return index;
 }

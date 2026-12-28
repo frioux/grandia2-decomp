@@ -4,7 +4,7 @@ extern f32 func_0026AA10(f32);
 extern u32 D_00840380;
 extern u8 D_0082CB00[];
 extern char D_003FDE40[];
-extern void func_002A6A80(char *, ...);
+extern void scePrintf(char *, ...);
 
 void func_0026AAD0(void *arg0, s32 arg1) {
     s32 var_s1;
@@ -25,7 +25,7 @@ u8 *__th_get_polyvtx_buff_pt(u32 size) {
     u8 *start;
     u32 used = D_00840380;
     if ((used + size) > 0x1387F) {
-        func_002A6A80(D_003FDE40, used, size, 0x13880);
+        scePrintf(D_003FDE40, used, size, 0x13880);
         for (;;) {
         }
     }

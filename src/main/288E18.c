@@ -1,14 +1,14 @@
 #include "common.h"
 
 struct sceMpeg;
-void func_0028D070(void);
-u32 func_0028CC38(s32);
-void func_00288F70(struct sceMpeg *);
-void func_00288CC8(s32);
-void func_0028C6A8(u32);
-void func_0028C6D8(void);
-void func_002893A0(s32, s32);
-void func_00288E18(void);
+void _extensionAndUserData(void);
+u32 _getBits(s32);
+void _initializeSequence(struct sceMpeg *);
+void _sceMpegError(s32);
+void _sceMpegIpuCmd(u32);
+void _sceMpegIpuWait(void);
+void _sceMpegLoadDefaultQm(s32, s32);
+void _sequenceHeader(void);
 
 typedef struct sceIpuDmaEnv {
     u32 d4madr;
@@ -85,54 +85,54 @@ typedef struct sceMpeg {
     s64 flags2nd;
     SceMpegSys *sys;
 } sceMpeg;
-extern sceMpeg *D_003F8B9C;
-extern u8 D_003F8C80[64];
-extern u8 D_003F8C40[64];
-extern s32 D_003F8CE0;
-extern s32 D_003F8CE4;
-extern s32 D_003F8CF0;
-extern s32 D_003F8CF4;
-extern s32 D_003F8CF8;
-extern s32 D_003F8CFC;
-extern s32 D_003F8D00;
-extern s32 D_003F9460;
-extern s32 D_003F9464;
-extern char D_003FFE48[];
-void func_00288E18(void) {
+extern sceMpeg *_sceMpegCurMp;
+extern u8 _sceMpegDefNonIntraQuantMatrix[64];
+extern u8 default_intra_quantizer_matrix[64];
+extern s32 horizontal_size;
+extern s32 vertical_size;
+extern s32 aspect_ratio_information;
+extern s32 frame_rate_code;
+extern s32 bit_rate_value;
+extern s32 vbv_buffer_size;
+extern s32 constrained_parameters_flag;
+extern s32 load_intra_quantizer_matrix;
+extern s32 load_non_intra_quantizer_matrix;
+extern char _sceMpegVerticalSizeStr[];
+void _sequenceHeader(void) {
     u32 v;
     s32 t;
     u32 *p;
 
-    D_003F8B9C->sys->firstFieldStructure = 0;
-    v = func_0028CC38(0x20);
-    D_003F8CF4 = v & 0xF;
-    D_003F8CF0 = (v >> 4) & 0xF;
+    _sceMpegCurMp->sys->firstFieldStructure = 0;
+    v = _getBits(0x20);
+    frame_rate_code = v & 0xF;
+    aspect_ratio_information = (v >> 4) & 0xF;
     t = (v >> 8) & 0xFFF;
-    D_003F8CE4 = t;
-    D_003F8CE0 = v >> 20;
+    vertical_size = t;
+    horizontal_size = v >> 20;
     if (t > 0xAF0) {
-        func_00288CC8(D_003FFE48);
+        _sceMpegError(_sceMpegVerticalSizeStr);
     }
-    v = func_0028CC38(0x1E);
-    D_003F8D00 = v & 1;
-    D_003F8CFC = (v >> 1) & 0x3FF;
-    D_003F8CF8 = v >> 12;
-    p = &D_003F9460;
-    if ((*p = func_0028CC38(1)) != 0) {
-        func_0028C6D8();
-        func_0028C6A8(0x50000000);
-        func_0028C6D8();
+    v = _getBits(0x1E);
+    constrained_parameters_flag = v & 1;
+    vbv_buffer_size = (v >> 1) & 0x3FF;
+    bit_rate_value = v >> 12;
+    p = &load_intra_quantizer_matrix;
+    if ((*p = _getBits(1)) != 0) {
+        _sceMpegIpuWait();
+        _sceMpegIpuCmd(0x50000000);
+        _sceMpegIpuWait();
     } else {
-        func_002893A0(0x50000000, D_003F8C40);
+        _sceMpegLoadDefaultQm(0x50000000, default_intra_quantizer_matrix);
     }
-    p = &D_003F9464;
-    if ((*p = func_0028CC38(1)) != 0) {
-        func_0028C6D8();
-        func_0028C6A8(0x58000000);
-        func_0028C6D8();
+    p = &load_non_intra_quantizer_matrix;
+    if ((*p = _getBits(1)) != 0) {
+        _sceMpegIpuWait();
+        _sceMpegIpuCmd(0x58000000);
+        _sceMpegIpuWait();
     } else {
-        func_002893A0(0x58000000, D_003F8C80);
+        _sceMpegLoadDefaultQm(0x58000000, _sceMpegDefNonIntraQuantMatrix);
     }
-    func_0028D070();
-    func_00288F70(D_003F8B9C);
+    _extensionAndUserData();
+    _initializeSequence(_sceMpegCurMp);
 }

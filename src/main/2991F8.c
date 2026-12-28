@@ -13,7 +13,7 @@ typedef union {
     double value;
     u64 value_raw;
 } FLO_union_type;
-void func_00298828(FLO_union_type *, fp_number_type *);
+void __unpack_d(FLO_union_type *, fp_number_type *);
 static __inline__ s32 fp_iszero(fp_number_type *x) {
     return x->class == 2;
 }
@@ -23,13 +23,13 @@ static __inline__ s32 fp_isnan(fp_number_type *x) {
 static __inline__ s32 fp_isinf(fp_number_type *x) {
     return x->class == 4;
 }
-s32 func_002991F8(double arg_a) {
+s32 dptoli(double arg_a) {
     fp_number_type a;
     FLO_union_type au;
     s32 tmp;
 
     au.value = arg_a;
-    func_00298828(&au, &a);
+    __unpack_d(&au, &a);
     if (fp_iszero(&a)) {
         return 0;
     }

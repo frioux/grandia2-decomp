@@ -2,8 +2,8 @@
 
 struct __sFILE;
 struct _reent;
-void func_002A1CF0(struct _reent *);
-s32 func_0029E0A0(struct __sFILE *, s32, s32);
+void __sinit(struct _reent *);
+s32 vfprintf(struct __sFILE *, s32, s32);
 
 struct _reent;
 
@@ -97,16 +97,16 @@ struct _reent {
     struct _glue __sglue;
     FILE __sf[3];
 };
-extern struct _reent *D_003FA2A4;
-s32 func_0029E118(struct _reent *, FILE *, s32, s32);
-s32 func_0029E0A0(FILE *obj, s32 arg1, s32 arg2) {
+extern struct _reent *_impure_ptr;
+s32 _vfprintf_r(struct _reent *, FILE *, s32, s32);
+s32 vfprintf(FILE *obj, s32 arg1, s32 arg2) {
     do {
         if (obj->_data == ((void *)0)) {
-            obj->_data = D_003FA2A4;
+            obj->_data = _impure_ptr;
         }
     } while (0);
     if (obj->_data->__sdidinit == 0) {
-        func_002A1CF0(obj->_data);
+        __sinit(obj->_data);
     }
-    return func_0029E118(obj->_data, obj, arg1, arg2);
+    return _vfprintf_r(obj->_data, obj, arg1, arg2);
 }

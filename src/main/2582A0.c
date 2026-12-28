@@ -1,17 +1,17 @@
 #include "common.h"
 
 extern char D_003FC368[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern char D_003FC378[];
 extern void __th_PolygonEntry(s32, s32, s32, s32, s32);
 extern void func_002581D8(s32, s32, s32, s32);
 
 void njDrawPoint2D(void) {
-    func_002A6A80(D_003FC368);
+    scePrintf(D_003FC368);
 }
 
 void njDrawPoint3D(void) {
-    func_002A6A80(D_003FC378);
+    scePrintf(D_003FC378);
 }
 
 void func_002582C0(s32 a, s32 b, s32 c) {

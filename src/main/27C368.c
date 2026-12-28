@@ -12,11 +12,11 @@ typedef struct sceDmaEnv {
     void *rbadr;
     u32 rbmsk;
 } sceDmaEnv;
-extern u8 D_003F89E8[];
-extern u8 D_003F89F8[];
-extern u8 D_003F8A08[];
-extern sceDmaEnv D_003F8A18;
-s32 func_0027C368(sceDmaEnv *env) {
+extern u8 _sceDmaStsTable[];
+extern u8 _sceDmaStdTable[];
+extern u8 _sceDmaMfdTable[];
+extern sceDmaEnv _sceDmaEnv;
+s32 sceDmaPutEnv(sceDmaEnv *env) {
     u32 ctrl = *(volatile u32 *)0x1000E000;
     u32 pcr = *(volatile u32 *)0x1000E020;
     u32 sqwc = *(volatile u32 *)0x1000E030;
@@ -35,9 +35,9 @@ s32 func_0027C368(sceDmaEnv *env) {
     if (env->rcycle >= 7) {
         return -4;
     }
-    ctrl = (ctrl & 0xFFFFFFCF) | (D_003F89E8[env->sts] << 4);
-    ctrl = (ctrl & 0xFFFFFF3F) | (D_003F89F8[env->std] << 6);
-    ctrl = (ctrl & 0xFFFFFFF3) | (D_003F8A08[env->mfd] << 2);
+    ctrl = (ctrl & 0xFFFFFFCF) | (_sceDmaStsTable[env->sts] << 4);
+    ctrl = (ctrl & 0xFFFFFF3F) | (_sceDmaStdTable[env->std] << 6);
+    ctrl = (ctrl & 0xFFFFFFF3) | (_sceDmaMfdTable[env->mfd] << 2);
     if (env->rcycle) {
         ctrl |= 2;
         ctrl = (ctrl & 0xFFFFFCFF) | ((env->rcycle - 1) << 8);
@@ -53,6 +53,6 @@ s32 func_0027C368(sceDmaEnv *env) {
     *(volatile u32 *)0x1000E030 = sqwc;
     *(void *volatile *)0x1000E050 = rbor;
     *(volatile u32 *)0x1000E040 = rbsr;
-    D_003F8A18 = *env;
+    _sceDmaEnv = *env;
     return 0;
 }

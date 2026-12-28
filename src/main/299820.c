@@ -30,21 +30,21 @@ typedef union {
         unsigned int sign : 1 __attribute__((packed));
     } bits;
 } FLO_union_type;
-void func_00299500(FLO_union_type *, fp_number_type *);
-fp_number_type *func_00299590(fp_number_type *, fp_number_type *, fp_number_type *);
-FLO_type func_002993F0(fp_number_type *);
-FLO_type func_00299820(FLO_type arg_a, FLO_type arg_b) {
+void __unpack_f(FLO_union_type *, fp_number_type *);
+fp_number_type *_fpadd_parts_f(fp_number_type *, fp_number_type *, fp_number_type *);
+FLO_type __pack_f(fp_number_type *);
+FLO_type fpsub(FLO_type arg_a, FLO_type arg_b) {
     fp_number_type a;
     fp_number_type b;
     fp_number_type tmp;
     fp_number_type *res;
 
-    func_00299500((FLO_union_type *)&arg_a, &a);
-    func_00299500((FLO_union_type *)&arg_b, &b);
+    __unpack_f((FLO_union_type *)&arg_a, &a);
+    __unpack_f((FLO_union_type *)&arg_b, &b);
 
     b.sign ^= 1;
 
-    res = func_00299590(&a, &b, &tmp);
+    res = _fpadd_parts_f(&a, &b, &tmp);
 
-    return func_002993F0(res);
+    return __pack_f(res);
 }

@@ -8,8 +8,8 @@ extern void func_00260408(void), func_002604D8(void), func_00260808(void);
 extern s8 *func_00290250(s8 *, s8 *, s32, s32, s32);
 extern s8 *func_00290338(s8 *);
 extern void func_00260530(s8 *, s32);
-extern s32 func_0029C6E4(s8 *);
-extern void func_002A6A80(const char *);
+extern s32 strlen(s8 *);
+extern void scePrintf(const char *);
 extern char D_003FD1D0[];
 
 void func_0025DA68(void) {
@@ -27,12 +27,12 @@ void func_0025DA68(void) {
 
             end = func_00290250(D_0040C250, s, x, y, 7);
             func_00260530(D_0040C250, (end - D_0040C250) >> 4);
-            i += func_0029C6E4(s);
+            i += strlen(s);
         }
         end = func_00290338(D_0040C250);
         n = (end - D_0040C250) >> 4;
         if (n >= 0x100) {
-            func_002A6A80(D_003FD1D0);
+            scePrintf(D_003FD1D0);
         }
         func_00260530(D_0040C250, n);
         func_00260808();

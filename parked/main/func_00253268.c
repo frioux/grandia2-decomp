@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern s32 func_002528F0();
-extern s32 func_00297620(s32, s32, void *, s32);
+extern s32 sceMcOpen(s32, s32, void *, s32);
 extern void func_00297B08();
 extern s32 func_002978F0(s32, void *, s32);
 extern s32 func_00297740(s32);
@@ -16,7 +16,7 @@ void func_00253268(void *a, void *b, void *dst, s32 sectors) {
     s32 h;
     s32 size;
     func_00297B08(0, &status[0], &status[1], fd);
-    while (func_00297620(fd, 0, b, 1) != 0) {
+    while (sceMcOpen(fd, 0, b, 1) != 0) {
         func_00297B08(0, &status[0], &status[1]);
     }
     do {

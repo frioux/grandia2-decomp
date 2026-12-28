@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void *D_003F8B9C;
+extern void *_sceMpegCurMp;
 
 void func_002884E0(s32 arg0) {
-    *(s32 *)((u8 *)(*(void **)((u8 *)(D_003F8B9C) + 0x40)) + 0xD8) = arg0;
+    *(s32 *)((u8 *)(*(void **)((u8 *)(_sceMpegCurMp) + 0x40)) + 0xD8) = arg0;
 }
 
 s32 func_002884F8(void *arg0) {

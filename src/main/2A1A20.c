@@ -2,7 +2,7 @@
 
 struct __sFILE;
 struct _reent;
-void func_002A1CF0(struct _reent *);
+void __sinit(struct _reent *);
 struct __sbuf {
     u8 *_base;
     s32 _size;
@@ -35,20 +35,20 @@ struct _reent {
     u8 pad4[0x34];
     s32 __sdidinit;
 };
-extern struct _reent *D_003FA2A4;
-s32 func_002A2708(struct _reent *, s32 (*)(FILE *));
-s32 func_002A1A20(register FILE *fp) {
+extern struct _reent *_impure_ptr;
+s32 _fwalk(struct _reent *, s32 (*)(FILE *));
+s32 fflush(register FILE *fp) {
     register u8 *p;
     register s32 n, t;
 
     if (fp == ((void *)0))
-        return func_002A2708(D_003FA2A4, func_002A1A20);
+        return _fwalk(_impure_ptr, fflush);
 
     do {
         if (fp->_data == 0)
-            fp->_data = D_003FA2A4;
+            fp->_data = _impure_ptr;
         if (!fp->_data->__sdidinit)
-            func_002A1CF0(fp->_data);
+            __sinit(fp->_data);
     } while (0);
 
     t = fp->_flags;

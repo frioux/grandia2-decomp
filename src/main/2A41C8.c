@@ -14,14 +14,14 @@ typedef struct {
     void *data;
 } FILE_;
 void memcpy(u8 *, u8 *, s32);
-u8 *func_0029A678(void *, s32);
-u8 *func_0029BA98(void *, u8 *, s32);
-s32 func_002A41C8(FILE_ *fp) {
+u8 *_malloc_r(void *, s32);
+u8 *_realloc_r(void *, u8 *, s32);
+s32 __submore(FILE_ *fp) {
     s32 i;
     u8 *p;
 
     if (fp->ub.base == fp->ubuf) {
-        if ((p = func_0029A678(fp->data, 1024)) == ((void *)0)) {
+        if ((p = _malloc_r(fp->data, 1024)) == ((void *)0)) {
             return -1;
         }
         fp->ub.base = p;
@@ -34,7 +34,7 @@ s32 func_002A41C8(FILE_ *fp) {
         return 0;
     }
     i = fp->ub.size;
-    p = func_0029BA98(fp->data, fp->ub.base, i << 1);
+    p = _realloc_r(fp->data, fp->ub.base, i << 1);
     if (p == ((void *)0)) {
         return -1;
     }

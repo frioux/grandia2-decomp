@@ -1,12 +1,12 @@
 #include "common.h"
 
 extern char D_003FBDB0[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern s32 D_002E7184;
 extern s32 D_002E7188;
 
 void njAddMatrix(void) {
-    func_002A6A80(D_003FBDB0);
+    scePrintf(D_003FBDB0);
 }
 
 void func_00256C00(void *arg0, void *arg1) {

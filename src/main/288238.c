@@ -13,7 +13,7 @@ typedef struct {
     u8 pad[0x40];
     Sub *sub;
 } Obj;
-s32 func_00288618(Obj *);
+s32 _sceMpegDecodeNextPicture(Obj *);
 s32 func_00288238(Obj *arg0, s32 arg1, s32 arg2) {
     Sub *s = arg0->sub;
     arg1 = (arg1 & 0x0FFFFFFF) | 0x20000000;
@@ -22,5 +22,5 @@ s32 func_00288238(Obj *arg0, s32 arg1, s32 arg2) {
     s->unkE4 = arg2;
     s->unkE0 = 0;
     s->unkDC = 0;
-    return func_00288618(arg0);
+    return _sceMpegDecodeNextPicture(arg0);
 }

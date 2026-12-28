@@ -75,44 +75,44 @@ typedef struct sceMpeg {
     s64 flags2nd;
     SceMpegSys *sys;
 } sceMpeg;
-extern sceMpeg *D_003F8B9C;
-extern s64 D_003F9448;
-extern s64 D_003F9450;
-extern s32 D_003F8D3C;
+extern sceMpeg *_sceMpegCurMp;
+extern s64 _sceMpegPicPts;
+extern s64 _sceMpegPicDts;
+extern s32 picture_coding_type;
 struct sceMpeg;
-u32 func_0028CC38(s32);
-s32 func_0028CE78(void);
-void func_0028D468(void);
-void func_0028CDA0(void);
-void func_0028CFA0(void);
-void func_00288E18(void);
+u32 _getBits(s32);
+s32 _getHeader(void);
+void _groupOfPicturesHeader(void);
+void _nextStartCode(void);
+void _pictureHeader(void);
+void _sequenceHeader(void);
 typedef struct {
     s32 mode;
     s64 a;
     s64 b;
 } Req;
-s32 func_00288440(sceMpeg *, Req *);
-s32 func_0028CE78(void) {
+s32 _sceMpegDoCallback(sceMpeg *, Req *);
+s32 _getHeader(void) {
     Req r;
 
     for (;;) {
-        func_0028CDA0();
-        switch (func_0028CC38(32)) {
+        _nextStartCode();
+        switch (_getBits(32)) {
         case 0x1B3:
-            func_00288E18();
+            _sequenceHeader();
             break;
         case 0x1B8:
-            func_0028D468();
+            _groupOfPicturesHeader();
             break;
         case 0x100:
-            func_0028CFA0();
+            _pictureHeader();
             r.mode = 5;
             r.a = -1;
             r.b = -1;
-            func_00288440(D_003F8B9C, &r);
-            D_003F9448 = r.a;
-            D_003F9450 = r.b;
-            return D_003F8D3C;
+            _sceMpegDoCallback(_sceMpegCurMp, &r);
+            _sceMpegPicPts = r.a;
+            _sceMpegPicDts = r.b;
+            return picture_coding_type;
         case 0x1B7:
             return 0;
         }

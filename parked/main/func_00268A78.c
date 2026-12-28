@@ -13,8 +13,8 @@ typedef struct  {
     f32 y;
     f32 z;
 } Quat;
-extern s64 func_00299F90(f32);
-extern s64 func_0027EE50(s64);
+extern s64 __extendsfdf2(f32);
+extern s64 sqrt(s64);
 extern f32 dptofp(s64);
 
 void func_00268A78(M *m, Quat *q) {
@@ -35,8 +35,8 @@ void func_00268A78(M *m, Quat *q) {
     y = q->y;
     z = q->z;
     sq = (((w * w) + (x * x)) + (y * y)) + (z * z);
-    func_00299F90(sq);
-    s = 1.0f / dptofp(func_0027EE50(func_00299F90(sq)));
+    __extendsfdf2(sq);
+    s = 1.0f / dptofp(sqrt(__extendsfdf2(sq)));
     w *= s;
     x *= s;
     y *= s;

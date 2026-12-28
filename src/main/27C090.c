@@ -3,7 +3,7 @@
 extern f32 D_00401708;
 extern f32 D_0040170C;
 extern f32 D_00401710;
-extern f32 func_0027E2E0(f32);
+extern f32 atanf(f32);
 
 /* Direction of (x, z) in 1/256 turns. */
 u8 sdAngle(f32 x, f32 z) {
@@ -12,7 +12,7 @@ u8 sdAngle(f32 x, f32 z) {
     if (z == 0.0f) {
         z = D_00401708;
     }
-    angle = func_0027E2E0(-x / z);
+    angle = atanf(-x / z);
     if (z < 0.0f) {
         angle += D_0040170C;
     }

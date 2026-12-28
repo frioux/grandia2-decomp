@@ -13,8 +13,8 @@ typedef struct {
     u8 pad[0x40];
     Ctx *ctx;
 } Obj;
-void func_00288618(Obj *, s32, s32, s32, s32);
-void func_002882C8(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void _sceMpegDecodeNextPicture(Obj *, s32, s32, s32, s32);
+void sceMpegGetPictureRAW8xy(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Ctx *c;
     s32 size = arg2 * arg3;
     arg2 *= 16;
@@ -27,6 +27,6 @@ void func_002882C8(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     c->w = arg2;
     do {
         c->b0 = 0;
-        func_00288618(arg0, arg1, arg2, arg3, size);
+        _sceMpegDecodeNextPicture(arg0, arg1, arg2, arg3, size);
     } while (0);
 }

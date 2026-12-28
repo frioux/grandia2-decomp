@@ -1,18 +1,18 @@
 #include "common.h"
 
 extern char D_003FC278[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern char D_003FC290[];
 extern s32 D_002E6BD8;
 extern s32 D_002E7150;
-extern f32 func_0027E660(f32);
+extern f32 cosf(f32);
 
 void njColorClampMode(void) {
-    func_002A6A80(D_003FC278);
+    scePrintf(D_003FC278);
 }
 
 void njCombination(void) {
-    func_002A6A80(D_003FC290);
+    scePrintf(D_003FC290);
 }
 
 void func_00257D98(s32 arg0) {
@@ -24,5 +24,5 @@ void func_00257D98(s32 arg0) {
 }
 
 f32 func_00257DD0(s32 x) {
-    return func_0027E660(x * 6.283184 / 65536.0);
+    return cosf(x * 6.283184 / 65536.0);
 }

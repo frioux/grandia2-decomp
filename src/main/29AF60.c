@@ -1,7 +1,7 @@
 #include "common.h"
 
-void func_0029AF60(void) {
+void __malloc_lock(void) {
 }
 
-void func_0029AF68(void) {
+void __malloc_unlock(void) {
 }

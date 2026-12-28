@@ -41,7 +41,7 @@ typedef struct {
     u64 trxdir;
     u64 trxdiraddr;
 } StoreImage;
-s32 func_00286018(StoreImage *sp, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h) {
+s32 sceGsSetDefStoreImage(StoreImage *sp, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h) {
     sp->vifcode[0] = 0;
     sp->vifcode[1] = 0x06008000;
     sp->vifcode[2] = 0x13000000;

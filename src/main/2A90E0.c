@@ -68,29 +68,29 @@ typedef union sceSifLoadBuf {
     } val;
     u8 raw[0x200];
 } sceSifLoadBuf;
-extern s32 D_003FA754;
-extern sceSifLoadBuf D_0114C900;
-extern sceSifClientData D_0114CB00;
-extern u8 D_0114CB28[4];
+extern s32 _sceSifLoadBindState;
+extern sceSifLoadBuf _sceSifLoadBuf;
+extern sceSifClientData _sceSifLoadClient;
+extern u8 _sceSifLoadIopVersion[4];
 s32 sceSifBindRpc(sceSifClientData *, s32, s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, s32, s32, void *, s32, s32, s32);
 typedef struct {
     u8 b[4];
 } B4;
-s32 func_002A90E0(void) {
+s32 _sceSifLoadFileInit(void) {
     s32 i;
 
-    if (D_003FA754 < 0) {
+    if (_sceSifLoadBindState < 0) {
     retry:
-        if (sceSifBindRpc(&D_0114CB00, 0x80000006, 0) < 0) {
+        if (sceSifBindRpc(&_sceSifLoadClient, 0x80000006, 0) < 0) {
             return -1;
         }
-        if (D_0114CB00.serve != 0) {
-            D_003FA754 = 0;
-            if (sceSifCallRpc(&D_0114CB00, 0xFF, 0, 0, 0, &D_0114C900, 4, 0, 0) < 0) {
+        if (_sceSifLoadClient.serve != 0) {
+            _sceSifLoadBindState = 0;
+            if (sceSifCallRpc(&_sceSifLoadClient, 0xFF, 0, 0, 0, &_sceSifLoadBuf, 4, 0, 0) < 0) {
                 return 0xFFFEFFFF;
             }
-            *(B4 *)D_0114CB28 = *(B4 *)&D_0114C900;
+            *(B4 *)_sceSifLoadIopVersion = *(B4 *)&_sceSifLoadBuf;
             return 0;
         }
         i = 0x100000;

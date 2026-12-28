@@ -6,10 +6,10 @@ typedef struct {
     s32 normal_exp;
     u32 fraction;
 } fp_number_type;
-f32 func_002993F0(fp_number_type *);
-void func_00299500(f32 *, fp_number_type *);
-extern fp_number_type D_01149160;
-f32 func_00299888(f32 arg_a, f32 arg_b) {
+f32 __pack_f(fp_number_type *);
+void __unpack_f(f32 *, fp_number_type *);
+extern fp_number_type __thenan_sf;
+f32 fpmul(f32 arg_a, f32 arg_b) {
     fp_number_type a;
     fp_number_type b;
     fp_number_type tmp;
@@ -24,8 +24,8 @@ f32 func_00299888(f32 arg_a, f32 arg_b) {
 
     au = arg_a;
     bu = arg_b;
-    func_00299500(&au, &a);
-    func_00299500(&bu, &b);
+    __unpack_f(&au, &a);
+    __unpack_f(&bu, &b);
     pt = &tmp;
 
     t = a.class < 2;
@@ -44,7 +44,7 @@ f32 func_00299888(f32 arg_a, f32 arg_b) {
     if (t) {
         t = b.class == 2;
     if (t) {
-            res = &D_01149160;
+            res = &__thenan_sf;
             goto done;
         }
         a.sign = a.sign != b.sign;
@@ -55,7 +55,7 @@ f32 func_00299888(f32 arg_a, f32 arg_b) {
     if (t) {
         t = a.class == 2;
     if (t) {
-            res = &D_01149160;
+            res = &__thenan_sf;
             goto done;
         }
         b.sign = a.sign != b.sign;
@@ -107,5 +107,5 @@ f32 func_00299888(f32 arg_a, f32 arg_b) {
     pt->class = 3;
     res = pt;
 done:
-    return func_002993F0(res);
+    return __pack_f(res);
 }

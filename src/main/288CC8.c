@@ -75,22 +75,22 @@ typedef struct sceMpeg {
     s64 flags2nd;
     SceMpegSys *sys;
 } sceMpeg;
-extern sceMpeg *D_003F8B9C;
+extern sceMpeg *_sceMpegCurMp;
 struct sceMpeg;
-void func_00288CC8(s32);
-void func_00288C88(s32);
+void _sceMpegError(s32);
+void _sceMpegPrintError(s32);
 typedef struct {
     s32 a;
     s32 b;
 } Arg;
-void func_00288440(sceMpeg *, Arg *);
-void func_00288CC8(s32 arg0) {
+void _sceMpegDoCallback(sceMpeg *, Arg *);
+void _sceMpegError(s32 arg0) {
     Arg s;
-    if (D_003F8B9C != ((void *)0) && D_003F8B9C->sys != ((void *)0) && D_003F8B9C->sys->callbacks[0].func != 0) {
+    if (_sceMpegCurMp != ((void *)0) && _sceMpegCurMp->sys != ((void *)0) && _sceMpegCurMp->sys->callbacks[0].func != 0) {
         s.b = arg0;
         s.a = 0;
-        func_00288440(D_003F8B9C, &s);
+        _sceMpegDoCallback(_sceMpegCurMp, &s);
     } else {
-        func_00288C88(arg0);
+        _sceMpegPrintError(arg0);
     }
 }

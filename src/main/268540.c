@@ -65,7 +65,7 @@ void func_00268560(NJS_OBJECT *object) {
 }
 
 extern char D_003FDCC8[];
-extern void func_002A6A80(const char *, ...);
+extern void scePrintf(const char *, ...);
 extern s32 func_0025B178(f32 *);
 extern s32 func_00268D38(f32 *, NJS_OBJECT *, s32);
 extern s32 func_0025ABF0(s32);
@@ -77,7 +77,7 @@ void func_00268700(NJS_OBJECT *object, s32 clip) {
     s32 moved;
 
     if (object == 0) {
-        func_002A6A80(D_003FDCC8, D_002E71A4, 0, clip);
+        scePrintf(D_003FDCC8, D_002E71A4, 0, clip);
         D_002E71A4++;
         D_00BB8B00++;
         return;

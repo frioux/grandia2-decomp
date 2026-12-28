@@ -21,7 +21,7 @@ typedef struct {
     f32 z;
     u32 attr;
 } P;
-extern void func_002A6A80(const char *, ...);
+extern void scePrintf(const char *, ...);
 extern void __th_PolygonEntry(s32, s32, P *, s32, s32);
 extern char D_003FC3E8[];
 
@@ -30,7 +30,7 @@ void njDrawSprite2D(A *a, s32 i, u32 attr, f32 z) {
     T *t = &(*a->list)[a->items[i].tex];
 
     if (t->tex == 0) {
-        func_002A6A80(D_003FC3E8, (*a->list)->unk4, (*a->list)->unk0);
+        scePrintf(D_003FC3E8, (*a->list)->unk4, (*a->list)->unk0);
         for (;;) {
         }
     }

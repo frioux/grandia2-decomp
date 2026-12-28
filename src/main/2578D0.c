@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern char D_003FC0B0[];
-extern void func_002A6A80(char *);
+extern void scePrintf(char *);
 extern f32 D_002E71F0;
 extern f32 D_002E71F4;
 extern f32 D_002E71F8;
@@ -18,7 +18,7 @@ void func_002578D8(void) {
 }
 
 void njCnkSetMotionCallback(void) {
-    func_002A6A80(D_003FC0B0);
+    scePrintf(D_003FC0B0);
 }
 
 void func_002578F0(f32 fparg0, f32 fparg1, f32 fparg2) {

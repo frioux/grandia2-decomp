@@ -25,15 +25,15 @@ typedef struct SceMpegMbSlots {
     s32 cur;
     s32 unk284;
 } SceMpegMbSlots;
-extern u8 *D_003F8B90;
-extern SceMpegMbSlots D_003F91B8;
-void func_00288B68(void);
-void func_0028B438(s32);
-void func_00288B68(void) {
-    func_0028B438(1);
-    D_003F91B8.slot[0].predBuf =  D_003F8B90;
-    D_003F91B8.slot[0].blockBuf = (u32)(D_003F8B90 + 0x1800);
-    D_003F91B8.slot[1].predBuf =  D_003F8B90 + 0x1B00;
-    D_003F91B8.slot[1].blockBuf = (u32)(D_003F8B90 + 0x3300);
-    D_003F91B8.cur = 0;
+extern u8 *_sceMpegSprWork;
+extern SceMpegMbSlots _sceMpegMbSlots;
+void _sceMpegInitMbBuf(void);
+void _sceMpegSetIpuMp1(s32);
+void _sceMpegInitMbBuf(void) {
+    _sceMpegSetIpuMp1(1);
+    _sceMpegMbSlots.slot[0].predBuf = _sceMpegSprWork;
+    _sceMpegMbSlots.slot[0].blockBuf = (u32)(_sceMpegSprWork + 0x1800);
+    _sceMpegMbSlots.slot[1].predBuf = _sceMpegSprWork + 0x1B00;
+    _sceMpegMbSlots.slot[1].blockBuf = (u32)(_sceMpegSprWork + 0x3300);
+    _sceMpegMbSlots.cur = 0;
 }

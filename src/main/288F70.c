@@ -104,75 +104,75 @@ typedef struct SceMpegPicture {
     s32 displayVerticalSize;
     u8 pad64[4];
 } SceMpegPicture;
-extern SceMpegPicture D_003F8E10;
-extern SceMpegPicture D_003F8E78;
-extern SceMpegPicture D_003F8EE0;
-extern SceMpegPicture D_003F8F48;
-extern SceMpegPicture D_003F8FB0;
-extern SceMpegPicture D_003F9018;
-extern SceMpegPicture D_003F9080;
-extern SceMpegPicture D_003F90E8;
-extern SceMpegPicture D_003F9150;
-extern s32 D_003F8CCC;
-extern s32 D_003F8CD0;
-extern s32 D_003F8CD4;
-extern s32 D_003F8CD8;
-extern s32 D_003F8CE0;
-extern s32 D_003F8CE4;
-extern s32 D_003F8CE8;
-extern s32 D_003F8CEC;
-extern s32 D_003F8D08;
-extern s32 D_003F8D0C;
-extern s32 D_003F8D2C;
-extern s32 D_003F8D6C;
-extern s32 D_003F8D74;
-extern s32 D_003F8D88;
-extern s32 D_003F9470;
+extern SceMpegPicture _sceMpegPicFrame0;
+extern SceMpegPicture _sceMpegPicFrame1;
+extern SceMpegPicture _sceMpegPicFrame2;
+extern SceMpegPicture _sceMpegPicTop0;
+extern SceMpegPicture _sceMpegPicTop1;
+extern SceMpegPicture _sceMpegPicTop2;
+extern SceMpegPicture _sceMpegPicBottom0;
+extern SceMpegPicture _sceMpegPicBottom1;
+extern SceMpegPicture _sceMpegPicBottom2;
+extern s32 Coded_Picture_Width;
+extern s32 Coded_Picture_Height;
+extern s32 Chroma_Width;
+extern s32 Chroma_Height;
+extern s32 horizontal_size;
+extern s32 vertical_size;
+extern s32 mb_width;
+extern s32 mb_height;
+extern s32 progressive_sequence;
+extern s32 chroma_format;
+extern s32 matrix_coefficients;
+extern s32 picture_structure;
+extern s32 frame_pred_frame_dct;
+extern s32 progressive_frame;
+extern s32 MPEG2_Flag;
 struct SceMpegHeap;
 struct SceMpegPicture;
 struct sceMpeg;
-void func_00288F70(struct sceMpeg *);
-void func_00288588(struct SceMpegHeap *);
-void *func_00288598(void *, u32, s32);
-void func_00288DF8(void *, s32, s32);
-void func_002892B8(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
-void func_00288F70(sceMpeg *arg0) {
+void _initializeSequence(struct sceMpeg *);
+void _sceMpegHeapRelease(struct SceMpegHeap *);
+void *_sceMpegHeapAlloc(void *, u32, s32);
+void _sceMpegSetPicBufSize(void *, s32, s32);
+void _sceMpegSetPicBufAddr(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
+void _initializeSequence(sceMpeg *arg0) {
     SceMpegSys *in;
     u32 size;
 
     in = arg0->sys;
-    if (D_003F9470 == 0) {
-        D_003F8D08 = 1;
-        D_003F8D0C = 1;
-        D_003F8D88 = 1;
-        D_003F8D6C = 3;
-        D_003F8D74 = 1;
-        D_003F8D2C = 5;
+    if (MPEG2_Flag == 0) {
+        progressive_sequence = 1;
+        chroma_format = 1;
+        progressive_frame = 1;
+        picture_structure = 3;
+        frame_pred_frame_dct = 1;
+        matrix_coefficients = 5;
     }
-    D_003F8CE8 = (D_003F8CE0 + 15) >> 4;
-    D_003F8CEC = (D_003F9470 != 0 && D_003F8D08 == 0) ? ((D_003F8CE4 + 31) >> 5) * 2 : (D_003F8CE4 + 15) >> 4;
-    D_003F8CCC = D_003F8CE8 * 16;
-    D_003F8CD0 = D_003F8CEC * 16;
-    if (D_003F8CCC != arg0->width || D_003F8CD0 != arg0->height) {
-        arg0->width = D_003F8CCC;
-        arg0->height = D_003F8CD0;
-        D_003F8CD4 = D_003F8CCC >> 1;
-        D_003F8CD8 = D_003F8CD0 >> 1;
-        size = (u32)(D_003F8CCC * 0x180 * D_003F8CD0) >> 8;
-        func_00288588((void *)(in + 1));
-        in->frameBuf[0] = func_00288598((void *)(in + 1), size, 0x40);
-        in->frameBuf[1] = func_00288598((void *)(in + 1), size, 0x40);
-        in->frameBuf[2] = func_00288598((void *)(in + 1), size, 0x40);
-        func_002892B8(&D_003F8E10, &D_003F8E78, &D_003F8EE0, &D_003F8F48, &D_003F8FB0, &D_003F9018,
-                    &D_003F9080, &D_003F90E8, &D_003F9150, in->frameBuf[0], in->frameBuf[1], in->frameBuf[2]);
-        func_00288DF8(&D_003F8E10, D_003F8CCC, D_003F8CD0);
-        func_00288DF8(&D_003F8E78, D_003F8CCC, D_003F8CD0);
-        func_00288DF8(&D_003F8EE0, D_003F8CCC, D_003F8CD0);
-        func_00288DF8(&D_003F8F48, D_003F8CCC, D_003F8CD0 / 2);
-        func_00288DF8(&D_003F8FB0, D_003F8CCC, D_003F8CD0 / 2);
-        func_00288DF8(&D_003F9018, D_003F8CCC, D_003F8CD0 / 2);
-        func_00288DF8(&D_003F9080, D_003F8CCC, D_003F8CD0 / 2);
-        func_00288DF8(&D_003F90E8, D_003F8CCC, D_003F8CD0 / 2);
-        func_00288DF8(&D_003F9150, D_003F8CCC, D_003F8CD0 / 2);
+    mb_width = (horizontal_size + 15) >> 4;
+    mb_height = (MPEG2_Flag != 0 && progressive_sequence == 0) ? ((vertical_size + 31) >> 5) * 2 : (vertical_size + 15) >> 4;
+    Coded_Picture_Width = mb_width * 16;
+    Coded_Picture_Height = mb_height * 16;
+    if (Coded_Picture_Width != arg0->width || Coded_Picture_Height != arg0->height) {
+        arg0->width = Coded_Picture_Width;
+        arg0->height = Coded_Picture_Height;
+        Chroma_Width = Coded_Picture_Width >> 1;
+        Chroma_Height = Coded_Picture_Height >> 1;
+        size = (u32)(Coded_Picture_Width * 0x180 * Coded_Picture_Height) >> 8;
+        _sceMpegHeapRelease((void *)(in + 1));
+        in->frameBuf[0] = _sceMpegHeapAlloc((void *)(in + 1), size, 0x40);
+        in->frameBuf[1] = _sceMpegHeapAlloc((void *)(in + 1), size, 0x40);
+        in->frameBuf[2] = _sceMpegHeapAlloc((void *)(in + 1), size, 0x40);
+        _sceMpegSetPicBufAddr(&_sceMpegPicFrame0, &_sceMpegPicFrame1, &_sceMpegPicFrame2, &_sceMpegPicTop0, &_sceMpegPicTop1, &_sceMpegPicTop2,
+                    &_sceMpegPicBottom0, &_sceMpegPicBottom1, &_sceMpegPicBottom2, in->frameBuf[0], in->frameBuf[1], in->frameBuf[2]);
+        _sceMpegSetPicBufSize(&_sceMpegPicFrame0, Coded_Picture_Width, Coded_Picture_Height);
+        _sceMpegSetPicBufSize(&_sceMpegPicFrame1, Coded_Picture_Width, Coded_Picture_Height);
+        _sceMpegSetPicBufSize(&_sceMpegPicFrame2, Coded_Picture_Width, Coded_Picture_Height);
+        _sceMpegSetPicBufSize(&_sceMpegPicTop0, Coded_Picture_Width, Coded_Picture_Height / 2);
+        _sceMpegSetPicBufSize(&_sceMpegPicTop1, Coded_Picture_Width, Coded_Picture_Height / 2);
+        _sceMpegSetPicBufSize(&_sceMpegPicTop2, Coded_Picture_Width, Coded_Picture_Height / 2);
+        _sceMpegSetPicBufSize(&_sceMpegPicBottom0, Coded_Picture_Width, Coded_Picture_Height / 2);
+        _sceMpegSetPicBufSize(&_sceMpegPicBottom1, Coded_Picture_Width, Coded_Picture_Height / 2);
+        _sceMpegSetPicBufSize(&_sceMpegPicBottom2, Coded_Picture_Width, Coded_Picture_Height / 2);
     }
 }

@@ -2,9 +2,9 @@
 
 struct __sFILE;
 struct _reent;
-void func_002A1CD0(s32);
-s32 func_002A44F8(s32 *, s32, s32);
-s32 func_002A5168(s32);
+void _cleanup_r(s32);
+s32 _fstat_r(s32 *, s32, s32);
+s32 isatty(s32);
 struct __sbuf {
     u8 *_base;
     s32 _size;
@@ -41,9 +41,9 @@ struct stat {
     u32 st_mode;
     u8 pad8[0x60];
 };
-void *func_0029A678(struct _reent *, u32);
-s32 func_002A3EE8();
-void func_002A2890(register FILE *fp) {
+void *_malloc_r(struct _reent *, u32);
+s32 __sseek();
+void __smakebuf(register FILE *fp) {
     register u32 size, couldbetty;
     register void *p;
     struct stat st;
@@ -53,29 +53,29 @@ void func_002A2890(register FILE *fp) {
         fp->_bf._size = 1;
         return;
     }
-    if (fp->_file < 0 || func_002A44F8(fp->_data, fp->_file, &st) < 0) {
+    if (fp->_file < 0 || _fstat_r(fp->_data, fp->_file, &st) < 0) {
         couldbetty = 0;
         size = 1024;
         fp->_flags |= 0x800;
     } else {
         couldbetty = (st.st_mode & 0170000) == 0020000;
         size = 1024;
-        if ((st.st_mode & 0170000) == 0100000 && fp->_seek == func_002A3EE8) {
+        if ((st.st_mode & 0170000) == 0100000 && fp->_seek == __sseek) {
             fp->_flags |= 0x400;
             fp->_blksize = 1024;
         } else
             fp->_flags |= 0x800;
     }
-    if ((p = func_0029A678(fp->_data, size)) == ((void *)0)) {
+    if ((p = _malloc_r(fp->_data, size)) == ((void *)0)) {
         fp->_flags |= 0x2;
         fp->_bf._base = fp->_p = fp->_nbuf;
         fp->_bf._size = 1;
     } else {
-        fp->_data->__cleanup = func_002A1CD0;
+        fp->_data->__cleanup = _cleanup_r;
         fp->_flags |= 0x80;
         fp->_bf._base = fp->_p = (u8 *)p;
         fp->_bf._size = size;
-        if (couldbetty && func_002A5168(fp->_file))
+        if (couldbetty && isatty(fp->_file))
             fp->_flags |= 0x1;
     }
 }

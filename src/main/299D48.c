@@ -8,8 +8,8 @@ typedef struct {
         u32 ll;
     } fraction;
 } fp_number_type;
-f32 func_002993F0(fp_number_type *);
-f32 func_00299D48(s32 arg_a) {
+f32 __pack_f(fp_number_type *);
+f32 sitofp(s32 arg_a) {
     fp_number_type in;
 
     in.class = 3;
@@ -31,5 +31,5 @@ f32 func_00299D48(s32 arg_a) {
             in.normal_exp -= 1;
         }
     }
-    return func_002993F0(&in);
+    return __pack_f(&in);
 }

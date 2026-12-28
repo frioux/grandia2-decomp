@@ -25,14 +25,14 @@ extern s32 D_002E7558[];
 extern f32 D_002E75C0[], D_002E75D0[], D_002E75E0[];
 extern Vec D_002E7620[];
 extern char D_003FD910[];
-extern void func_002A6A80(const char *, s32);
+extern void scePrintf(const char *, s32);
 extern u32 __th_get_pkt_rgb_pt(f32, f32, f32);
 
 L *__th_get_gamultilight_pt(s32 n) {
     L *l;
 
     if (D_00845C78 >= 0x4B0) {
-        func_002A6A80(D_003FD910, 0x4B0);
+        scePrintf(D_003FD910, 0x4B0);
         return D_00845C80;
     }
     l = &D_00845C80[D_00845C78++];

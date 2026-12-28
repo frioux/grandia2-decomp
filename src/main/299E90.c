@@ -39,11 +39,11 @@ static __inline__ int fp_isinf(fp_number_type *x) {
 static __inline__ int fp_iszero(fp_number_type *x) {
     return x->class == CLASS_ZERO;
 }
-void func_00299500(FLO_union_type *, fp_number_type *);
-USItype func_00299E90(FLO_type arg_a) {
+void __unpack_f(FLO_union_type *, fp_number_type *);
+USItype fptoui(FLO_type arg_a) {
     fp_number_type a;
 
-    func_00299500((FLO_union_type *)&arg_a, &a);
+    __unpack_f((FLO_union_type *)&arg_a, &a);
     if (fp_iszero(&a))
         return 0;
     if (fp_isnan(&a))

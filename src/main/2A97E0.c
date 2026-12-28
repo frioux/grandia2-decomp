@@ -68,34 +68,34 @@ typedef union sceSifLoadBuf {
     } val;
     u8 raw[0x200];
 } sceSifLoadBuf;
-extern sceSifLoadBuf D_0114C900;
-extern sceSifClientData D_0114CB00;
+extern sceSifLoadBuf _sceSifLoadBuf;
+extern sceSifClientData _sceSifLoadClient;
 struct _sif_queue_data;
 struct _sif_serve_data;
-s32 func_002A90E0(void);
-s32 func_002A97E0(s32, void *, u32);
+s32 _sceSifLoadFileInit(void);
+s32 sceSifIopGetVal(s32, void *, u32);
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *);
-s32 func_002A97E0(s32 arg0, void *arg1, u32 arg2) {
-    if (func_002A90E0() < 0) {
+s32 sceSifIopGetVal(s32 arg0, void *arg1, u32 arg2) {
+    if (_sceSifLoadFileInit() < 0) {
         return 0xFFFF0000;
     }
     if (arg2 >= 3) {
         goto err;
     }
-    D_0114C900.val.addr = arg0;
-    D_0114C900.val.type = arg2;
-    if (sceSifCallRpc(&D_0114CB00, 3, 0, &D_0114C900, 0x20, &D_0114C900, 0x20, ((void *)0), ((void *)0)) < 0) {
+    _sceSifLoadBuf.val.addr = arg0;
+    _sceSifLoadBuf.val.type = arg2;
+    if (sceSifCallRpc(&_sceSifLoadClient, 3, 0, &_sceSifLoadBuf, 0x20, &_sceSifLoadBuf, 0x20, ((void *)0), ((void *)0)) < 0) {
         return 0xFFFEFFFF;
     }
     if (arg2 == 0) {
-        *(u8 *)arg1 = *(u8 *)&D_0114C900;
+        *(u8 *)arg1 = *(u8 *)&_sceSifLoadBuf;
     } else if (arg2 == 1) {
-        *(u16 *)arg1 = *(u16 *)&D_0114C900;
+        *(u16 *)arg1 = *(u16 *)&_sceSifLoadBuf;
     } else if (arg2 != 2) {
     err:
         return 0xFFFEFFFE;
     } else {
-        *(u32 *)arg1 = D_0114C900.val.addr;
+        *(u32 *)arg1 = _sceSifLoadBuf.val.addr;
     }
     return 0;
 }

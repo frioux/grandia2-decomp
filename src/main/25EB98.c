@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_0027CE68(s32);
+extern void scePadInit(s32);
 extern void func_0027D0C8(s32, s32, s32 *);
 extern void memset(s32 *, s32, s32);
 extern s32 D_40D408;
@@ -17,7 +17,7 @@ void func_0025EB98(void) {
     s32 var_s2;
     var_s2 = 0;
     memset(&D_40D5E8, 0, 0xD0);
-    func_0027CE68(0);
+    scePadInit(0);
     var_s1 = &D_40D5E8;
     var_s0 = &D_40D408;
     var_s4 = &D_40D6C0;

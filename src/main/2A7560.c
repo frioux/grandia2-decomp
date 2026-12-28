@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_002A74D0(void *);
+void _rpc_free_packet(void *);
 typedef struct {
     s32 u0;
     u8 pad4[4];
@@ -20,8 +20,8 @@ typedef struct {
     s32 b;
     s32 c;
 } Msg;
-void func_002A4A90(s32);
-void func_002A7560(Msg *arg0) {
+void iSignalSema(s32);
+void _request_end(Msg *arg0) {
     Sub *s;
 
     switch (arg0->cmd) {
@@ -42,8 +42,8 @@ void func_002A7560(Msg *arg0) {
     }
     s = arg0->sub;
     if (s->u8_ >= 0) {
-        func_002A4A90(s->u8_);
+        iSignalSema(s->u8_);
     }
-    func_002A74D0(s->u0);
+    _rpc_free_packet(s->u0);
     s->u0 = 0;
 }

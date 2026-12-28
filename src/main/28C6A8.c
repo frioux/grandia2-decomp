@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern s32 D_003F8BE4;
-extern s32 D_003F94C8[16];
+extern s32 _sceMpegBitsStale;
+extern s32 _sceMpegIpuCmdInvalidatesBfr[16];
 
-void func_0028C6A8(u32 arg0) {
+void _sceMpegIpuCmd(u32 arg0) {
     *(volatile u32 *)0x10002000 = arg0;
-    D_003F8BE4 = D_003F94C8[arg0 >> 28];
+    _sceMpegBitsStale = _sceMpegIpuCmdInvalidatesBfr[arg0 >> 28];
 }

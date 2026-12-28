@@ -13,7 +13,7 @@ extern void func_00255538(void *, s32, u8 *);
 extern void func_00254D90(void *);
 extern u8 D_00BBB500[];
 extern char D_003FE4A0[];
-extern void func_002A6A80(char *, ...);
+extern void scePrintf(char *, ...);
 
 s32 func_00272E28(u8 *a, s32 b) {
     H h;
@@ -36,7 +36,7 @@ s32 thTex_fread(char *name) {
         size = 0;
         if (func_00254F70(f, &size) != 0) {
             if (size > 0x100020) {
-                func_002A6A80(D_003FE4A0, size, 0x100020);
+                scePrintf(D_003FE4A0, size, 0x100020);
                 for (;;) {
                 }
             }

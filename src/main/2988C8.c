@@ -31,8 +31,8 @@ static __inline__ int fp_isinf(fp_number_type *x) {
 static __inline__ int fp_iszero(fp_number_type *x) {
     return x->class == CLASS_ZERO;
 }
-extern fp_number_type D_01149148;
-fp_number_type *func_002988C8(fp_number_type *a, fp_number_type *b, fp_number_type *tmp) {
+extern fp_number_type __thenan_df;
+fp_number_type *_fpadd_parts_d(fp_number_type *a, fp_number_type *b, fp_number_type *tmp) {
     intfrac tfraction;
     int a_normal_exp;
     int b_normal_exp;
@@ -47,7 +47,7 @@ fp_number_type *func_002988C8(fp_number_type *a, fp_number_type *b, fp_number_ty
     }
     if (fp_isinf(a)) {
         if (fp_isinf(b) && a->sign != b->sign)
-            return &D_01149148;
+            return &__thenan_df;
         return a;
     }
     if (fp_isinf(b)) {

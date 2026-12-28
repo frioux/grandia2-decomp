@@ -4,11 +4,11 @@ typedef union {
     f32 value;
     u32 word;
 } ieee_float_shape_type;
-f32 func_0027E768(f32 x) {
+f32 floorf(f32 x) {
     s32 i0, j0;
     u32 i;
 
-    do {         ieee_float_shape_type gf_u;         gf_u.value = ( x);         (i0) = gf_u.word;     } while (0);
+    do { ieee_float_shape_type gf_u; gf_u.value = ( x); (i0) = gf_u.word; } while (0);
     j0 = ((i0 >> 23) & 0xff) - 0x7f;
     if (j0 < 23) {
         if (j0 < 0) {
@@ -38,6 +38,6 @@ f32 func_0027E768(f32 x) {
             return x;
         }
     }
-    do {         ieee_float_shape_type sf_u;         sf_u.word = ( i0);         (x) = sf_u.value;     } while (0);
+    do { ieee_float_shape_type sf_u; sf_u.word = ( i0); (x) = sf_u.value; } while (0);
     return x;
 }

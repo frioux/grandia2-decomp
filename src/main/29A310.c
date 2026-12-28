@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s8 D_00400DF1;
+extern s8 ctypeTable;
 
 s32 func_0029A310(s32 arg0) {
-    return (*(arg0 + (&D_00400DF1))) & 4;
+    return (*(arg0 + (&ctypeTable))) & 4;
 }

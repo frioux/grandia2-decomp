@@ -55,27 +55,27 @@ typedef struct ScePadPort {
     s32 unk14;
     s32 unk18;
 } ScePadPort;
-extern s32 D_003F8A44;
-extern ScePadPort D_01140790[2][4];
+extern s32 _scePadDebugPrint;
+extern ScePadPort _scePadPortTable[2][4];
 struct ScePadData;
-void func_0027CD38(s32, s32);
+void _scePadSendActDirect(s32, s32);
 s32 printf(const char *, ...);
 void func_002A5320(void *, void *);
-void func_0027CD38(s32 port, s32 slot) {
+void _scePadSendActDirect(s32 port, s32 slot) {
     sceSifDmaData dma[16];
     s32 *buf;
     s32 id;
     u8 *dst;
 
-    buf = &D_01140790[port][slot].actBuf->count;
-    if (SifDmaStat(D_01140790[port][slot].dmaId) >= 0) {
-        if (D_003F8A44 != 0) {
+    buf = &_scePadPortTable[port][slot].actBuf->count;
+    if (SifDmaStat(_scePadPortTable[port][slot].dmaId) >= 0) {
+        if (_scePadDebugPrint != 0) {
             printf(STR_003FEAB8);
         }
         return;
     }
     (*buf)++;
-    dst = D_01140790[port][slot].iopAddr + ((*buf & 1) << 5);
+    dst = _scePadPortTable[port][slot].iopAddr + ((*buf & 1) << 5);
     func_002A5320(buf, (u8 *)buf + 0x20);
     dma[0].data = (u32)buf;
     dma[0].addr = (u32)dst;
@@ -83,9 +83,9 @@ void func_0027CD38(s32 port, s32 slot) {
     dma[0].mode = 0;
     id = SifSetDma(dma, 1);
     if (id == 0) {
-        if (D_003F8A44 != 0) {
+        if (_scePadDebugPrint != 0) {
             printf(STR_003FEAB8);
         }
     }
-    D_01140790[port][slot].dmaId = id;
+    _scePadPortTable[port][slot].dmaId = id;
 }
