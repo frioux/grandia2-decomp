@@ -3,6 +3,11 @@
 Measured with ee-gcc 2.9-ee-991111 `-O2` on this code base. `tools/fast/levers.py`
 tries all of them; this is what to try by hand, and in which order.
 
+Some of its rewrites are not behaviour-preserving (another argument, another
+width, a hoisted load): each such step is printed with `[may change behaviour]`.
+At score 0 the bytes are the proof. A better score short of that is not: read
+those steps against the disassembly before keeping the C.
+
 ## Files built without the first scheduling pass
 
 Part of the original was compiled with `-fno-schedule-insns`. A file says so
