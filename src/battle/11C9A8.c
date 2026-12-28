@@ -1,4 +1,5 @@
 #include "common.h"
+#include "battle.h"
 
 extern void func_0011A2C8(void *, s32);
 extern void func_0012F5B8(s32, f32);
@@ -48,4 +49,81 @@ void func_0011C9A8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
         *((s32 *) (((u8 *) arg0) + 0xE0)) = (s32) (*((s32 *) (((u8 *) arg0) + 0x50)));
     }
     func_0011A2C8(arg0, arg2);
+}
+
+typedef struct {
+    s32 unk0;
+    BattleUnit *unit;
+    s32 facing;             /* +0x8 */
+    s32 unkC;
+    s32 action;             /* +0x10 */
+    u8 pad14[0xC];
+    s32 flags;              /* +0x20 */
+    u8 pad24[0x18];
+    s32 unk3C;
+} Reaction0011CB08;
+
+typedef struct {
+    s32 id;
+    s32 unk4;
+    u32 flags8;             /* +0x8 */
+    u8 padC[0x64];
+    f32 radius;             /* +0x70 */
+    u8 pad74[0xC];
+    f32 x, y, z;            /* +0x80 */
+} Unit0011CB08;
+
+extern f32 *UnitPartPosition(s32, s32);
+extern void func_0011F6F0(s32, s32, f32 *, s32);
+extern void func_001205C0(s32, f32 *, s32);
+extern void func_001206A8(Unit0011CB08 *, s32, f32, f32, f32);
+extern void func_00117848(s32, s32, s32, s32);
+extern void func_00137438(s32, f32 *);
+extern void func_00138060(s32, f32 *, s32);
+extern s32 SePlay(s32, f32 *);
+
+/* The sparks, mark and sound of one hit. */
+void func_0011CB08(Reaction0011CB08 *hit) {
+    Unit0011CB08 *unit = (Unit0011CB08 *)hit->unit;
+    f32 at[3];
+
+    at[0] = unit->x + unit->radius * 0.5f * (*(f32 (**)(s32))0x100A44)(hit->facing);
+    at[1] = UnitPartPosition(unit->id, 1)[1];
+    at[2] = unit->z + unit->radius * 0.5f * (*(f32 (**)(s32))0x100598)(hit->facing);
+    if (hit->flags & 0x400) {
+        func_0011F6F0(3, unit->id, at, hit->facing);
+        func_001205C0(8, at, hit->facing);
+        if (hit->unkC >= 0) {
+            func_00117848(1, 0xC00080FF, 0x80FF, 0x10);
+        }
+    } else {
+        if (hit->unkC >= 0) {
+            func_00137438(hit->unkC, (f32 *)unit);
+        } else if (hit->unkC == -1) {
+            func_00137438(0, (f32 *)unit);
+        }
+        if (hit->action != 0x45) {
+            func_0011F6F0(1, unit->id, at, hit->facing);
+            if (!(unit->flags8 & 0x20)) {
+                func_001206A8(unit, 0, 1.0f, 0.0f, 0.0f);
+            }
+        }
+        if (hit->unk3C >= 0) {
+            func_001205C0(hit->unk3C + 2, at, hit->facing);
+        } else {
+            func_001205C0(1, at, hit->facing);
+        }
+        if (hit->flags & 0x200) {
+            SePlay(0x19, &unit->x);
+            func_00117848(1, 0xC0FF0000, 0xFF0000, 0x10);
+        }
+    }
+    if (hit->unkC >= 0) {
+        func_00138060(hit->unkC, at, hit->flags);
+        if (hit->unkC == 0) {
+            SePlay(0x16, &unit->x);
+            return;
+        }
+    }
+    SePlay(0x17, &unit->x);
 }

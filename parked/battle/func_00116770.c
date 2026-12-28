@@ -1,3 +1,4 @@
+/* Parked: score 740. */
 #include "common.h"
 
 void func_00116770(u8 *glyphs, u16 *image, s32 offset, s32 width, f32 advance) {

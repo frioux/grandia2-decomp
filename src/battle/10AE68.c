@@ -1,6 +1,6 @@
-/* Parked: score 120 (levers). */
 #include "common.h"
 #include "battle.h"
+#pragma oldas
 
 typedef struct {
     s32 unk0[3];
@@ -13,9 +13,13 @@ typedef struct {
     s32 count;
 } List10AE68;
 
+/* Makes room for `count` items and their drawing order. */
 void func_0010AE68(List10AE68 *list, s32 count) {
-    list->items = ((void *(**)()) 0x1017A8)[0](count * (sizeof(Item10AE68)), count, 0);
-    list->order = ((void *(**)(s32)) 0x1017A8)[0](count * 4);
+    s32 order;
+
+    list->items = (Item10AE68 *)(*(s32 (**)(s32))0x1017A8)(count * sizeof(Item10AE68));
+    order = (*(s32 (**)(s32))0x1017A8)(count * 4);
     list->count = count;
+    list->order = (void **)order;
     list->used = 0;
 }

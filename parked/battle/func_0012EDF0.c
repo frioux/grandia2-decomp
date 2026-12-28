@@ -1,4 +1,4 @@
-/* Parked: score 255 (permuter). The disc keeps the trail pointer in other
+/* Parked: score 100 (permuter). The disc keeps the trail pointer in other
  * registers and loads the motion earlier. */
 #include "common.h"
 
@@ -37,28 +37,26 @@ typedef struct  {
     u8 unkB0[4];
     Vec rotation;
 } Object;
-extern Trail *D_00165DA0;
+extern Trail *D_00165DA0[];
 
 void func_0012EDF0(Object *object) {
-    Trail *new_var2;
     Sample *sample;
-    int new_var;
-    new_var2 = D_00165DA0;
-    if ((++D_00165DA0->head) >= D_00165DA0->size) {
-        new_var = 0;
-        D_00165DA0->head = new_var;
+    s16 temp_new;
+    if ((++D_00165DA0[0]->head) >= D_00165DA0[0]->size) {
+        D_00165DA0[0]->head = 0;
     }
-    sample = &new_var2->samples[new_var2->head];
+    sample = &D_00165DA0[0]->samples[D_00165DA0[0]->head];
     sample->position = object->position;
     sample->rotation = object->rotation;
     sample->unk18 = object->unkA4;
     sample->motion = object->motion;
-    sample->unk1C = object->unkA8;
+    sample->unk1C = temp_new;
     sample->frame = object->frame;
+    temp_new = object->unkA8;
     sample->unk20 = object->unkAC;
-    if ((new_var2->full == 0) && (new_var2->head & 1)) {
-        if ((++new_var2->count) >= (new_var2->size - 1)) {
-            new_var2->full = 1;
+    if ((D_00165DA0[0]->full == 0) && (D_00165DA0[0]->head & 1)) {
+        if ((++D_00165DA0[0]->count) >= (D_00165DA0[0]->size - 1)) {
+            D_00165DA0[0]->full = 1;
         }
     }
 }

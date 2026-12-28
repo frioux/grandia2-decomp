@@ -1,4 +1,3 @@
-/* Parked: the permuter's best so far. */
 #include "common.h"
 
 typedef struct  {
@@ -18,12 +17,11 @@ void func_0010D370(Unit0010D370 *unit, s32 mode, f32 speed) {
     Unit0010D370 *other;
     u32 bit;
     if (mode == 7) {
-        other = D_00161B18;
-        for (i = 11; i >= 0; i--) {
-            if (other->state > 0) {
-                other->speed = speed;
+        Unit0010D370 *p;
+        for (p = D_00161B18, i = 11; i >= 0; i--, p++) {
+            if (p->state > 0) {
+                p->speed = speed;
             }
-            other++;
         }
     } else
         if (unit != 0) {
