@@ -63,7 +63,6 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
     Member1C84F8 *other = &D_0023A360[target];
     Skill1C84F8 *skill = D_0023A37C;
     s16 cost;
-    s32 kind;
     set += book;
     skill += set->slot[slot].skill;
     if (set->slot[slot].level == 0) {
@@ -88,26 +87,26 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
                 use.unk7 = skill->unk36;
                 (*((void (**)(Stats1C84F8 *, s32, s32)) 0x10199C))(&stats, 0, sizeof(Stats1C84F8));
                 func_001C8E60(member, &stats);
-                kind = set->slot[slot].skill;
-                if (kind < 5) {
+                book = set->slot[slot].skill;
+                if (book < 5) {
                     use.unk8 = skill->power * stats.v[0];
                 } else
-                    if (kind < 10) {
+                    if (book < 10) {
                     use.unk8 = skill->power * stats.v[1];
                 } else
-                    if (kind < 16) {
+                    if (book < 16) {
                     use.unk8 = skill->power * stats.v[5];
                 } else
-                    if (kind < 21) {
+                    if (book < 21) {
                     use.unk8 = skill->power * stats.v[2];
                 } else
-                    if (kind < 25) {
+                    if (book < 25) {
                     use.unk8 = skill->power * stats.v[6];
                 } else
-                    if (kind < 30) {
+                    if (book < 30) {
                     use.unk8 = skill->power * stats.v[3];
                 } else
-                    if (kind < 36) {
+                    if (book < 36) {
                     use.unk8 = skill->power * stats.v[7];
                 } else {
                     use.unk8 = skill->power * stats.v[4];

@@ -27,25 +27,28 @@ extern s32 ScriptVarCompare(s32 a, s32 b, s32 value, s32 op);
 
 /* raise the level of a member's skill */
 s32 func_001C9F40(s16 member, s16 slot) {
+    unsigned short new_var;
     Set1C9F40 *set = &D_0023A380[member + 1];
     Skill1C9F40 *skill = &D_0023A37C[set->slot[slot].skill];
+    int new_var2;
     Pack1C9F40 *pack = D_0023A358;
     s32 level = set->slot[slot].level;
     s16 *cost;
-
     if (level >= 5) {
         return -1;
     }
-    cost = skill->cost;
-    if (pack->points < cost[level]) {
+    ;
+    if (pack->points < skill->cost[level]) {
+        new_var2 = -1;
+        return new_var2;
+    }
+    if (ScriptVarCompare(1, 8, (u16) set->slot[slot].need, 4) != 0) {
         return -1;
     }
-    if (ScriptVarCompare(1, 8, (u16)set->slot[slot].need, 4) != 0) {
-        return -1;
-    }
-    pack->points -= cost[set->slot[slot].level];
+    new_var = 3;
+    pack->points -= skill->cost[set->slot[slot].level];
     set->slot[slot].level++;
-    if (member == 3) {
+    if (member == new_var) {
         D_0023A380[7].slot[slot].level++;
     }
     return 1;

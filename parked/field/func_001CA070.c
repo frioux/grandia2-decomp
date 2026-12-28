@@ -26,73 +26,72 @@ f32 func_001CA070(s32 index, s32 magic) {
     Member1CA070 *member = D_0023A360;
     u32 i;
     s32 id;
-
+    Item1CA070 **new_var;
     D_00246C80 = 1.0f;
     member += index;
-    for (i = 0; (s32)i < 6; i++) {
+    for (i = 0; ((s32) i) < 6; i++) {
         switch (i) {
-        case 0:
-            id = member->wear[0];
-            break;
-        case 1:
-            id = member->wear[1];
-            break;
-        case 2:
-            id = member->wear[2];
-            break;
-        case 3:
-            id = member->wear[3];
-            break;
-        case 4:
-            id = member->wear[4];
-            break;
-        case 5:
-            id = member->wear[5];
-            break;
+            case 0:
+                id = member->wear[0];
+                break;
+            case 1:
+                id = member->wear[1];
+                break;
+            case 2:
+                id = member->wear[2];
+                break;
+            case 3:
+                id = member->wear[3];
+                break;
+            case 4:
+                id = member->wear[4];
+                break;
+            case 5:
+                id = member->wear[5];
+                break;
         }
-        if (id != -1) {
-            Item1CA070 *item = D_0023A368;
+        new_var = &D_0023A368;
+        if (id != (-1)) {
+            Item1CA070 *item = *new_var;
             Item1CA070 *items = item;
             Book1CA070 *book;
-
             item += id;
-            book = (Book1CA070 *)((u8 *)items + item->book);
-
+            book = (Book1CA070 *) (((u8 *) items) + item->book);
             if (magic == 0) {
                 switch (book->kind) {
-                case 0x6A:
-                    D_00246C80 -= 0.05f;
-                    break;
-                case 0x6B:
-                    D_00246C80 -= 0.1f;
-                    break;
-                case 0x6C:
-                    D_00246C80 -= 0.15f;
-                    break;
-                case 0x6D:
-                    D_00246C80 -= 0.2f;
-                    break;
-                case 0x6E:
-                    D_00246C80 -= 0.25f;
-                    break;
+                    case 0x6A:
+                        D_00246C80 -= 0.05f;
+                        break;
+                    case 0x6B:
+                        D_00246C80 -= 0.1f;
+                        break;
+                    case 0x6C:
+                        D_00246C80 -= 0.15f;
+                        break;
+                    case 0x6D:
+                        D_00246C80 -= 0.2f;
+                        break;
+                    case 0x6E:
+                        D_00246C80 -= 0.25f;
+                        break;
                 }
             } else {
                 switch (book->kind) {
-                case 0x65:
-                    D_00246C80 -= 0.05f;
-                    break;
-                case 0x66:
-                    D_00246C80 -= 0.1f;
-                    break;
-                case 0x67:
-                    D_00246C80 -= 0.15f;
-                    break;
-                case 0x68:
-                    D_00246C80 -= 0.2f;
-                    break;
-                case 0x69:
-                    D_00246C80 -= 0.25f;
-                    break;
+                    case 0x65:
+                        D_00246C80 -= 0.05f;
+                        break;
+                    case 0x66:
+                        D_00246C80 -= 0.1f;
+                        break;
+                    case 0x67:
+                        D_00246C80 -= 0.15f;
+                        break;
+                    case 0x68:
+                        D_00246C80 -= 0.2f;
+                        break;
+                    case 0x69:
+                        D_00246C80 -= 0.25f;
+                        break;
                 }
             }
         }

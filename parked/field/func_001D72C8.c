@@ -66,12 +66,17 @@ static inline void Rearm(Act1D72C8 *o) {
 /* run the script of an object's state */
 void func_001D72C8(Act1D72C8 *o, Script1D72C8 *script) {
     f32 unused[4];
-
+    int new_var;
     if (o->sub != 0) {
-        if (o->mode == 1 || o->mode == 3) {
-            if (--o->sub->timer <= 0) {
-                func_001D6F60(o->sub->sound, o->model->pos);
-                Rearm(o);
+        if ((o->mode == 1) || (o->mode == 3)) {
+            if ((--o->sub->timer) <= 0) {
+                if (o) {
+                    func_001D6F60(o->sub->sound, o->model->pos);
+                    Rearm(o);
+                } else {
+                    func_001D6F60(o->sub->sound, o->model->pos);
+                    Rearm(o);
+                }
             }
         }
     }
@@ -97,21 +102,20 @@ void func_001D72C8(Act1D72C8 *o, Script1D72C8 *script) {
         s16 arg2;
         s16 arg3;
         s32 running;
-
         goto body;
-advance:
+        advance:
         o->state = 0;
         o->pc++;
-        if ((s8)o->pc < 32) {
+        if (((s8) o->pc) < 32) {
             goto check;
         }
-        if (o->mode == 0 || o->mode == 3) {
+        if ((o->mode == 0) || (o->mode == 3)) {
             o->mode = 1;
             o->pc = 0;
             Rearm(o);
             return;
         }
-        if ((u16)(o->mode - 1) < 2) {
+        if (((u16) (o->mode - 1)) < 2) {
             if (o->mode == 2) {
                 if (o->sub != 0) {
                     func_001D5650(o);
@@ -126,15 +130,16 @@ advance:
         Rearm(o);
         o->mode = 1;
         return;
-check:
-        if (D_00238D18[ops[(s8)o->pc * 3]] != 1) {
+        check:
+        if (D_00238D18[ops[((s8) o->pc) * 3]] != 1) {
             return;
         }
-body:
-        op = ops[(s8)o->pc * 3];
-        arg2 = args2[(s8)o->pc * 3];
-        arg3 = args3[(s8)o->pc * 3];
-        if (op >= 30 || op < 0) {
+        body:
+        op = ops[((s8) o->pc) * 3];
+        new_var = 0;
+        arg2 = args2[((s8) o->pc) * 3];
+        arg3 = args3[((s8) o->pc) * 3];
+        if ((op >= 30) || (op < new_var)) {
             return;
         }
         if (D_00238CA0[op] == 0) {

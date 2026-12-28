@@ -31,6 +31,7 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
     f32 py;
     f32 v[4];
     f32 w[4];
+    f32 new_var;
     f32 c[4];
     f32 x;
     f32 y;
@@ -120,10 +121,11 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
         d = ((*(p++)) - px) * nx;
         d += (p[0] - py) * ny;
         d += (p[1] - pz) * nz;
-        if (d < (-40.0f)) {
+        new_var = d;
+        if (new_var < (-40.0f)) {
             continue;
         }
-        if (reach < d) {
+        if (reach < new_var) {
             r = 0.0f;
             break;
         }
@@ -132,7 +134,7 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
             r = 0.0f;
             break;
         }
-        r = d;
+        r = new_var;
     }
     (*((void (**)(void)) 0x10080C))();
     return r;

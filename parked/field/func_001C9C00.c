@@ -48,11 +48,10 @@ s32 func_001C9C00(s16 id, s16 slot) {
     s32 i;
     s32 level;
     s32 cost;
-
-    if (items[id].book == -1) {
+    if (((unsigned long) items[id].book) == (-1)) {
         return -1;
     }
-    set = &sets[((Book1C9C00 *)((u8 *)items + items[id].book))->index];
+    set = &sets[((Book1C9C00 *) (((u8 *) items) + items[id].book))->index];
     skill = &skills[set->slot[slot].skill];
     total = 0;
     for (i = 0; i < 18; i++) {

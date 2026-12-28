@@ -28,6 +28,7 @@ extern void func_00207688(s32 arg0, s32 arg1);
 /* start a climb between two points */
 void func_001CDAE8(Vec1CDAE8 *ends, f32 angle) {
     Obj1CDAE8 *lead = func_001CEE38(0);
+    float new_var;
     Model1CDAE8 *m;
     s32 i;
     s32 step;
@@ -35,7 +36,6 @@ void func_001CDAE8(Vec1CDAE8 *ends, f32 angle) {
     f32 top;
     double a;
     double b;
-
     if (lead->mode == 2) {
         return;
     }
@@ -55,10 +55,11 @@ void func_001CDAE8(Vec1CDAE8 *ends, f32 angle) {
             D_00246CD8[i].z = ends[i].z;
         }
     }
-    D_00246D08 = angle * 65536.0 / 360.0;
+    D_00246D08 = (angle * 65536.0) / 360.0;
     h = m->height;
+    new_var = D_00246CD8[0].y - h;
     top = D_00246CD8[1].y;
-    a = D_00246CD8[0].y - h;
+    a = new_var;
     if (a < 0) {
         a = 0 - a;
     }
@@ -74,6 +75,7 @@ void func_001CDAE8(Vec1CDAE8 *ends, f32 angle) {
         lead = func_001CEE38(i);
         if (lead != 0) {
             lead->delay = i * step;
+  do { } while (0);
             lead->mode = 2;
             lead->state = 0;
         }

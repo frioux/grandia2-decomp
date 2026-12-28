@@ -25,41 +25,45 @@ extern void SndPlayAt(s32 handle, s32 sound, f32 *pos);
 
 /* the sound of a footstep */
 void func_001CCCA8(Obj1CCCA8 *o) {
+    int new_var;
     s32 limit;
     s8 step;
     f32 speed;
-
     if (!(o->flags & 1)) {
         return;
     }
-    speed = o->speed;
+    if (o->model) {
+        speed = o->speed;
+    } else {
+        speed = o->speed;
+    }
     if (!(speed < 0.1f)) {
-    limit = 0xC;
-    if (speed < 11.99f) {
-        limit = 0x10;
-    }
-    if (o->unk6 == 2) {
         limit = 0xC;
-    }
-    if (limit < step) {
-        s32 sound;
-        s32 handle;
-
-        if (o->unk28 == 0) {
-            return;
+        if (speed < 11.99f) {
+            limit = 0x10;
         }
-        if (D_00239888 == 0) {
-            sound = D_00238A70;
-        } else {
-            sound = D_0023988C + 0x3E8;
+        new_var = o->unk6 == 2;
+        if (new_var) {
+            limit = 0xC;
         }
-        handle = SndAlloc(sound);
-        if (handle >= 0) {
-            SndPlayAt(handle, sound, o->model->pos);
+        if (limit < step) {
+            s32 sound;
+            s32 handle;
+            if (o->unk28 == 0) {
+                return;
+            }
+            if (D_00239888 == 0) {
+                sound = D_00238A70;
+            } else {
+                sound = D_0023988C + 0x3E8;
+            }
+            handle = SndAlloc(sound);
+            if (handle >= 0) {
+                SndPlayAt(handle, sound, o->model->pos);
+            }
+            step = 0;
         }
-        step = 0;
-    }
-    step++;
-    o->step = step;
+        step++;
+        o->step = step;
     }
 }
