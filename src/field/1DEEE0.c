@@ -1,6 +1,5 @@
-#pragma cc 991111-01
-/* score 10. A branch delay slot and one compare are filled differently. */
 #include "common.h"
+#pragma cc 991111-01
 
 typedef struct VuVec3 {
     f32 x;
@@ -48,7 +47,7 @@ f32 func_001DEEE0(VuVec3 *a, MapPolyTri *p) {
     dz = a->z - p->v0[2];
     if (an >= 0.6427876f) {
         h = (-((nx * dx) + (nz * dz))) / ny;
-        return y + h;
+        return h + y;
     }
     z = 0.0f;
     if (an < 0.17f) {
