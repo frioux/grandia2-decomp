@@ -112,6 +112,7 @@ class Function:
                 ops = [o.strip() for o in m.group(4).split(",")] if m.group(4) else []
                 self.ins.append((int(m.group(1), 16), m.group(3), ops))
         self.signed_divisions()
+        self.compared_ternaries()
         self.frame()
 
     def signed_divisions(self):
@@ -127,6 +128,25 @@ class Function:
                 ins[i + 2] = (a, "nop", [])
                 ins[i + 3] = (at, "sdiv", sra_ops)
                 del self.labels[ops[-1].removeprefix(".L")]
+
+    def compared_ternaries(self):
+        """`x < (c ? a : b)` as a condition: each arm compares and jumps by
+        itself. Back into one comparison of `c ? x < a : x < b`."""
+        ins = self.ins
+        for i in range(len(ins) - 13):
+            ops = [ins[k][1] for k in range(i, i + 14)]
+            if ops[:12] != ["slti", "bnez", "nop", "b", "nop", "slti", "bnez", "nop", "b", "nop", "b", "nop"]:
+                continue
+            yes, no = ins[i + 1][2][-1], ins[i + 6][2][-1]
+            if yes != no or self.labels.get(ins[i + 3][2][-1].removeprefix(".L")) != i + 10 \
+                    or self.labels.get(ins[i + 8][2][-1].removeprefix(".L")) != i + 10 \
+                    or self.labels.get(yes.removeprefix(".L")) != i + 12:
+                continue
+            join = f"J{ins[i][0]:08X}"
+            self.labels[join] = i + 6
+            ins[i + 1] = (ins[i + 1][0], "b", [".L" + join])
+            for k in (i + 3, i + 8):
+                ins[k] = (ins[k][0], "nop", [])
 
     def frame(self):
         saves, i = [], 0
@@ -1544,6 +1564,11 @@ class Decompiler:
         value = E("?:", condition, x, y, t=t, seq=condition.seq)
         if found := "noconv" not in self.style and (self.conversion(x, y) or self.conversion(y, x)) or self.hoist(condition, x, y):
             value = found
+        if register.startswith("$v") and x.kind == y.kind == "cmp" and x.a[0] == y.a[0] == "<" \
+                and x.a[1] is y.a[1] and x.a[2].kind == y.a[2].kind == "k":
+            # v < (c ? a : b): v waits in a saved register while c is tested
+            limit = E("?:", condition, x.a[2], y.a[2], t="s32", seq=condition.seq)
+            value = E("cmp", "<", x.a[1], limit, t=x.t, seq=x.seq)
         state.write(register, value)
         return join
 
