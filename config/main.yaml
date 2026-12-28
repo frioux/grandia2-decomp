@@ -336,7 +336,6 @@ segments:
       - [0x00F608, c, 25F608]
       - [0x00F7E8, asm, 25F7E8]
       - [0x00FA10, c, 25FA10]
-      - [0x00FA38, asm, 25FA38]
       - [0x00FB98, c, 25FB98]
       - [0x00FCF8, asm, 25FCF8]
       - [0x00FF88, c, 25FF88]
