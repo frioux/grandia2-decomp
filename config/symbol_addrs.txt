@@ -1053,3 +1053,5 @@ _sceMpegCscState = 0x003F9580;
 _sceIpuInitIqMatrix = 0x003F95A0;
 _sceIpuInitVqClut = 0x003F95F0;
 _sceMpegIpuToTags = 0x01140D00;
+// by the command byte the helper thread (topThread) reads, 2 = SuspendThread
+iSuspendThread = 0x002A5AE8;
