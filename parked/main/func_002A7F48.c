@@ -14,7 +14,7 @@ typedef struct sceSifDmaData {
       u32 size;
       u32 mode;
 } sceSifDmaData;
-u32 sceSifSetDma(sceSifDmaData *sdd, s32 len);
+u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 typedef struct _sif_rpc_data {
       void *paddr;
       u32 pid;
@@ -152,7 +152,7 @@ void func_002A7F48(sceSifServeData *sd) {
     dmat[count].mode = 0;
     count++;
     do {
-        id = sceSifSetDma(dmat, count);
+        id = SifSetDma(dmat, count);
         if (id == 0) {
             for (i = 0x100000; i != -1; i--) {
             }
