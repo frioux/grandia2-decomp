@@ -181,6 +181,12 @@ piece of that:
 - Post-increment (`*d++ = *s++`) and indexing compile differently; try both.
 - Some files were built without the first scheduling pass: `#pragma nosched`
   (`docs/levers.md`).
+- Hand-written library code (`memchr`, the cache routines) is only 4-aligned:
+  a function followed inside its padding by the next one goes in a file with
+  `/* unpadded text */` on a line of its own, which ends its `.text` at the
+  last function's end (`decomp.py add` sees this and writes the line). A piece
+  or file named by an address ending in 4 or C is 4-aligned (the Makefile and
+  `g2cc`).
 - A function needing small data gets `/* G: 8 */` on a line of its own in its
   file.
 

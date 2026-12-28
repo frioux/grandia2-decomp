@@ -97,3 +97,94 @@ void func_0011F9C0(Unk16D2C8 *e) {
         ((void (*)(Unk10F748 *)) *(s32 *)0x103304)(D_0016D4D8);
     }
 }
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 size;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    s32 angle;
+    s32 spin;
+} Spark0011FAC0;
+typedef struct {
+    s32 kind;
+    s32 state;
+    s32 age;
+    s32 padC;
+    Spark0011FAC0 *sparks;
+    u8 pad14[0xC];
+    f32 x;
+    f32 y;
+    f32 z;
+} Burst0011FAC0;
+extern void *func_0010F410(s32 size);
+extern void BattleFree(void *memory);
+
+#define RANDOM() (((s32 (*)(void))*(s32 *)0x101970)() * (1.0f / 32768.0f))
+
+/* Throws a burst of sparks and fades it over 128 frames. */
+void func_0011FAC0(Burst0011FAC0 *burst) {
+    Spark0011FAC0 *spark;
+    f32 rate;
+    s32 i;
+    switch (burst->state) {
+    case 0:
+            if (burst->kind == 2 || burst->kind == 5 || burst->kind == 7) {
+            spark = (burst->sparks = func_0010F410(16 * (sizeof(Spark0011FAC0))));
+            for (i = 16; i > 0; i--, spark++) {
+                spark->vx = (RANDOM() - 0.5f) * 6.0f;
+                spark->vy = ((RANDOM() - 0.5f) * 6.0f) + 8.0f;
+                spark->vz = (RANDOM() - 0.5f) * 6.0f;
+                spark->size = RANDOM() + 1.0f;
+                spark->angle = 0;
+                spark->x = burst->x + (spark->vx * 8.0f);
+                spark->y = (burst->y + (spark->vy * 2.0f)) - 30.0f;
+                spark->z = burst->z + (spark->vz * 8.0f);
+                spark->spin = (s32) ((RANDOM() - 0.5f) * 16384.0f);
+            }
+        } else {
+            spark = (burst->sparks = func_0010F410(12 * (sizeof(Spark0011FAC0))));
+            for (i = 12; i > 0; i--, spark++) {
+                spark->vx = (RANDOM() - 0.5f) * 3.0f;
+                spark->vy = ((RANDOM() - 0.5f) * 3.0f) + 4.5f;
+                spark->vz = (RANDOM() - 0.5f) * 3.0f;
+                spark->size = (RANDOM() + 1.0f) * 0.6f;
+                spark->angle = 0;
+                spark->x = burst->x + (spark->vx * 8.0f);
+                spark->y = (burst->y + (spark->vy * 2.0f)) - 30.0f;
+                spark->z = burst->z + (spark->vz * 8.0f);
+                spark->spin = (s32) ((RANDOM() - 0.5f) * 16384.0f);
+            }
+        }
+            burst->age = 0;
+            burst->state++;
+    case 1:
+            rate = ((f32) (0x80 - burst->age)) * 0.0078125f;
+            spark = burst->sparks;
+            if (burst->kind == 2 || burst->kind == 5 || burst->kind == 7) {
+            for (i = 16; i > 0; i--, spark++) {
+                spark->vy -= 0.2f;
+                spark->x += spark->vx * rate;
+                spark->y += spark->vy * rate;
+                spark->z += spark->vz * rate;
+                spark->angle += (s32) (((f32) spark->spin) * rate);
+            }
+        } else {
+            for (i = 12; i > 0; i--, spark++) {
+                spark->vy -= 0.1f;
+                spark->x += spark->vx * rate;
+                spark->y += spark->vy * rate;
+                spark->z += spark->vz * rate;
+                spark->angle += (s32) (((f32) spark->spin) * rate);
+            }
+        }
+            if ((++burst->age) >= 0x80) {
+            burst->kind = 0;
+            BattleFree(burst->sparks);
+        }
+            break;
+    }
+}

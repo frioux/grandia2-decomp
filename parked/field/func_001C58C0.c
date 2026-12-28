@@ -1,260 +1,239 @@
-/* Score 17144: m2c draft, only repaired until it compiles. Types and control
-   flow are not worked out yet. */
+/* Score 910: opens the picture of places, a step a frame. Same size and shape;
+ * the registers of the list and the open flags and the order of a few stores
+ * differ. */
 #include "common.h"
+#include "field_draw.h"
 
-#define M2C_FIELD(base, type, offset) (*(type)((u8 *)(base) + (offset)))
-#define M2C_UNK s32
-#define M2C_ERROR(msg) 0
-#ifndef NULL
-#define NULL 0
-#endif
+typedef struct {
+    void *texture;
+    s32 page;
+    s32 width;
+    s32 height;
+    s32 x;
+    s32 y;
+    s32 stride;
+    void *text;
+} TextRender;
 
-s32 FieldHeapAlloc();
-M2C_UNK FieldHeapFree(s32);                         /* extern */
-s32 FieldReadData(s32);                             /* extern */
-M2C_UNK FieldReadFree(s32);                         /* extern */
-s32 FieldReadSectors(s32, s8 *);                    /* extern */
-s32 FieldReadStart(M2C_UNK, M2C_UNK, s32 *(*)(s32, f32 *, M2C_UNK, M2C_UNK)); /* extern */
-s32 FieldReadState(s32);                            /* extern */
-s32 MsgTextCopy(s32, s32 *, M2C_UNK);               /* extern */
-s32 ScriptVarRead(M2C_UNK, M2C_UNK);                /* extern */
-s32 func_0019FE38();
-M2C_UNK func_001A2048(M2C_UNK *);                   /* extern */
-M2C_UNK func_001A3E50(M2C_UNK, s8 *);               /* extern */
-extern s8 D_00236DF9;
-extern s32 D_00236E58;
-extern s32 D_00236E78;
-extern s32 D_00236E84;
-extern s8 D_00237290;
-extern M2C_UNK D_00238490;
-extern s32 D_00238610;
+typedef struct {
+    void *filename;
+    u32 attr;
+    u32 texaddr;
+} TexName;
+
+typedef struct {
+    TexName *textures;
+    u32 count;
+} TexList;
+typedef f32 Spot[8][2];
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 toX;
+    f32 toY;
+} Scroll;
+
+typedef struct {
+    NJS_POINT2 trail[16];
+    NJS_POINT2 target;
+    NJS_POINT2 base;
+} Cursor;
+
+extern s8 D_00238625;
+extern s32 D_0023A354;
 extern f32 D_00238614;
 extern f32 D_00238618;
 extern f32 D_0023861C;
 extern f32 D_00238620;
-extern s8 D_00238625;
-extern s32 *D_00238628;
-extern M2C_UNK D_00238630;
-extern M2C_UNK D_002397D8;
-extern M2C_UNK D_00239B70;
-extern s32 D_0023A354;
-extern M2C_UNK D_246C38;
-extern M2C_UNK D_246C50;
-extern M2C_UNK D_246C60;
+extern s32 D_00238610;
+extern u8 *D_00238628;
+extern Cursor D_00238630;
+extern Spot D_00238490[];
+extern u8 D_00237290;
+extern u8 *D_00236E58;
+extern u8 D_00236DF9;
+extern volatile s32 D_00236E78;
+extern u8 *D_00236E84;
+extern TexName D_00239B70[];
+extern TexList D_002397D8;
+extern s32 *D_00246C18;
+extern s32 *D_00246C1C;
+extern s32 *D_00246C20;
+extern s32 D_00246C24;
+extern s32 D_00246C28;
+extern u32 D_00246C2C;
+extern volatile s32 D_00246C30;
+extern Scroll D_00246C38;
+extern s32 D_00246C48;
+extern s32 D_00246C50[];
+extern s32 D_00246C60[];
+extern void *FieldHeapAlloc(s32 size);
+extern s32 FieldHeapFree(void *block);
+extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
+extern s32 FieldReadState(s32 read);
+extern s32 FieldReadSectors(s32 read);
+extern void *FieldReadData(s32 read);
+extern s32 FieldReadFree(s32 read);
+extern s32 ScriptVarRead(s32 arg0, s32 var);
+extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
+extern void func_0019FE38();
+extern s32 func_001A2048(TexList *list);
+extern s32 func_001A3E50(s32 flag);
 
 s32 func_001C58C0(void) {
-    s32 sp40;
-    M2C_UNK *sp90;
-    s32 sp94;
-    s32 sp98;
-    s32 sp9C;
-    s32 spA0;
-    s32 spA4;
-    s32 spA8;
-    s32 *spAC;
-    s32 spF0;
-    M2C_UNK *var_s2;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    s32 *temp_s2;
-    s32 *var_a0;
-    s32 *var_s2_2;
-    s32 *var_s3;
-    s32 *var_s3_2;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 temp_a2;
-    s32 temp_s1;
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s0_4;
-    s32 var_s1;
-    s32 var_s4;
-    s32 var_v0;
-    s32 var_v0_2;
-    u8 *var_v0_3;
-
-    spF0 = 0;
+    u8 before[0x40];
+    s32 count = 0;
+    f32 zero;
+    s32 i;
+    s32 n;
+    s32 *list;
+    s32 *open;
     switch (D_00238625) {
-    case 0:
-        (*(M2C_UNK (**)(s32))0x1003A4)(D_0023A354);
-        D_00238614 = 0.5f;
-        D_0023861C = 0.0f;
-        D_00238620 = 1.0f;
-        *(f32 *)0x240004 = 0.0f;
-        *(s32 *)0x246C48 = 0;
-        *(s32 *)0x246C30 = 1;
-        *(f32 *)0x246C38 = 0.0f;
-        D_00238618 = 0.0f;
-        *(s32 **)0x246C18 = FieldHeapAlloc(0x40, &D_00238620, 0x240000, 0x240000);
-        *(s32 **)0x246C1C = FieldHeapAlloc(0x40);
-        *(s32 **)0x246C20 = FieldHeapAlloc(0x40);
-        (*(M2C_UNK (**)())0x10199C)(*(s32 **)0x246C18, 0, 0x40);
-        (*(M2C_UNK (**)())0x10199C)(*(s32 **)0x246C1C, 0, 0x40);
-        (*(M2C_UNK (**)())0x10199C)(*(s32 **)0x246C20, 0, 0x40);
-        *(s32 *)0x246C28 = 0;
-        *(s32 *)0x246C24 = 0;
-        *(s32 *)0x246C2C = ScriptVarRead(1, 0x104);
-        D_00237290 = 1;
-        D_00238625 = (u8) D_00238625 + 1;
-        break;
-    case 1:
-        *(s32 *)0x246C50 = FieldReadStart(0xA3, 0, FieldHeapAlloc);
-        D_00238625 = (u8) D_00238625 + 1;
-    default:
-        break;
-    case 2:
-        temp_s3 = *(((D_00238625 - 2) * 4) + &D_246C50);
-        if (FieldReadState(temp_s3) == 2) {
-            temp_s1 = FieldReadSectors(temp_s3, &D_00238625) << 0xB;
-            temp_s2 = FieldHeapAlloc(temp_s1);
-            temp_v0 = FieldReadData(temp_s3);
-            (*(M2C_UNK (**)(s32 *, s32, s32))0x1007B4)(temp_s2, temp_v0, temp_s1 >> 5);
-            FieldHeapFree(temp_v0);
-            D_00238628 = temp_s2;
-            FieldReadFree(temp_s3);
-            D_00238625 = (u8) D_00238625 + 1;
+        case 0:
+            (*(s32 (**)(s32))0x1003A4)(D_0023A354);
+            D_00246C48 = 0;
+            D_00246C30 = 1;
+            D_00238618 = (D_00246C38.x = (D_0023861C = (D_00246C38.y = 0.0f)));
+            D_00238614 = 0.5f;
+            D_00238620 = 1.0f;
+            D_00246C18 = FieldHeapAlloc(0x40);
+            D_00246C1C = FieldHeapAlloc(0x40);
+            D_00246C20 = FieldHeapAlloc(0x40);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(D_00246C18, 0, 0x40);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(D_00246C1C, 0, 0x40);
+            (*(s32 (**)(s32 *, s32, s32))0x10199C)(D_00246C20, 0, 0x40);
+            D_00246C28 = 0;
+            D_00246C24 = 0;
+            D_00246C2C = ScriptVarRead(1, 0x104);
+            D_00237290 = 1;
+            D_00238625++;
+            break;
+        case 1:
+            D_00246C50[0] = FieldReadStart(0xA3, 0, FieldHeapAlloc);
+            D_00238625++;
+            break;
+        case 2: {
+            s32 read = D_00246C50[D_00238625 - 2];
+            s32 size;
+            void *copy;
+            void *data;
+            if (FieldReadState(read) != 2) {
+                break;
+            }
+            size = FieldReadSectors(read) << 11;
+            copy = FieldHeapAlloc(size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(copy, data, size >> 5);
+            FieldHeapFree(data);
+            D_00238628 = copy;
+            FieldReadFree(read);
+            D_00238625++;
+            break;
         }
-        break;
-    case 3:
-        D_00238625 = (u8) D_00238625 + 1;
-        break;
-    case 4:
-        D_00238625 = (u8) D_00238625 + 1;
-        break;
-    case 5:
-        var_s0 = 0;
-        var_s2 = &D_00239B70;
-        var_s1 = 0;
-        do {
-            (*(M2C_UNK (**)(s32, s32, M2C_UNK, M2C_UNK))0x100A18)(D_00236E84 + var_s1, D_00236E78, 0x8902, 0x200);
-            (*(M2C_UNK (**)(M2C_UNK *, s32, s32, M2C_UNK))0x100A20)(var_s2, D_00236E84 + var_s1, var_s0 + 0x8A100000, 0x40800000);
-            var_s0 += 1;
-            var_s2 += 0xC;
-            var_s1 += 0x2C;
-        } while (var_s0 < 0x10);
-        M2C_FIELD(&D_002397D8, M2C_UNK **, 0) = &D_00239B70;
-        M2C_FIELD(&D_002397D8, s32 *, 4) = 0x10;
-        func_001A2048(&D_002397D8);
-        D_00238625 = (u8) D_00238625 + 1;
-        break;
-    case 6:
-        var_s3 = *(s32 *)(s32)0x246C18;
-        var_s2_2 = *(s32 *)(s32)0x246C1C;
-        var_s0_2 = 0;
-        var_s4 = 1;
-        do {
-            temp_a0 = (s32) ((var_s0_2 > -1) ? var_s0_2 : (var_s0_2 + 3)) >> 2;
-            if (((s32) *(s32 *)((s32)D_00236E58 + temp_a0) >> (7 - ((var_s0_2 * 2) & 7))) & 1) {
-                *var_s3 = var_s0_2;
-                var_s3 += 4;
-                if (((s32) *(s32 *)((s32)D_00236E58 + temp_a0) >> (7 - (var_s4 & 7))) & 1) {
-                    *var_s2_2 = 1;
+        case 3:
+            D_00238625++;
+            break;
+        case 4:
+            D_00238625++;
+            break;
+        case 5:
+            for (i = 0; i < 16; i++) {
+            (*(s32 (**)(u8 *, s32, s32, s32, s32))0x100A18)(D_00236E84 + (i * 0x2C), D_00236E78, 0x8902, 0x200, 0x20);
+            (*(s32 (**)(TexName *, u8 *, u32, s32))0x100A20)(&D_00239B70[i], D_00236E84 + (i * 0x2C), 0x8A100000 + i, 0x40800000);
+        }
+            D_002397D8.textures = D_00239B70;
+            D_002397D8.count = 16;
+            func_001A2048(&D_002397D8);
+            D_00238625++;
+            break;
+            found:
+        D_00238630.target.x = D_00238630.base.x = D_00238630.trail[0].x = D_00238630.trail[0].x + (D_00246C60[i] * 6);
+            goto done;
+        case 6:
+            list = D_00246C18;
+            open = D_00246C1C;
+            for (i = 0; i < 8; i++) {
+            if ((D_00236E58[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
+                u8 buf[0x50];
+                TextRender render;
+                u8 after[0x40];
+                *(list++) = i;
+                if ((D_00236E58[i / 4] >> (7 - (((i * 2) + 1) & 7))) & 1) {
+                    *open = 1;
                     D_00236DF9 = 0xF;
                 } else {
-                    *var_s2_2 = 0;
+                    *open = 0;
                     D_00236DF9 = 0xE;
                 }
-                var_s2_2 += 4;
-                (*(s32 (**)())0x10199C)(&sp40, 0, 0x40, 7);
-                temp_a1 = MsgTextCopy((var_s0_2 - 0x1FFF) & 0xFFFF, &sp40, 1);
-                temp_a0_2 = temp_a1 * 0x18;
-                sp94 = *(s32 *)(s32)0x246C24;
-                *(s32 *)((*(s32 *)(s32)0x246C28 * 4) + &D_246C60) = temp_a1;
-                sp98 = temp_a0_2;
-                spA8 = 0x200;
-                sp90 = &D_002397D8;
-                sp9C = 0x18;
-                spA0 = 0;
-                spA4 = 0;
-                spAC = &sp40;
-                func_0019FE38(&sp90, temp_a1, 0x200, &D_246C60);
-                *(s32 *)(s32)0x246C24 = (s32) (*(s32 *)(s32)0x246C24 + 1);
-                *(s32 *)(s32)0x246C28 = (s32) (*(s32 *)(s32)0x246C28 + 1);
-            }
-            var_s0_2 += 1;
-            var_s4 += 2;
-        } while (var_s0_2 < 8);
-        var_s0_3 = 0;
-        var_v0_2 = -1 < 0;
-        do {
-            if (((s32) *(s32 *)((s32)D_00236E58 + ((s32) ((var_v0_2 != 0) ? var_s0_3 : (var_s0_3 + 3)) >> 2)) >> (7 - ((var_s0_3 * 2) & 7))) & 1) {
-                D_00236DF9 = 0x3F;
-                (*(s32 (**)())0x10199C)(&sp40, 0, 0x40);
-                temp_a1_2 = MsgTextCopy((var_s0_3 - 0x1FFF) & 0xFFFF, &sp40, 1);
-                temp_v1 = temp_a1_2 * 0x18;
-                sp90 = &D_002397D8;
-                sp94 = spF0 + 8;
-                sp9C = 0x18;
-                spA0 = 0;
-                spF0 += 1;
-                sp98 = temp_v1;
-                spA4 = 0;
-                spA8 = 0x200;
-                spAC = &sp40;
-                func_0019FE38(&sp90, temp_a1_2);
-            }
-            var_s0_3 += 1;
-            var_v0_2 = var_s0_3 > -1;
-        } while (var_s0_3 < 8);
-        D_00236DF9 = 0xF;
-        M2C_FIELD(&D_246C38, f32 *, 4) = 0.0f;
-        *(s32 *)(s32)0x246C38 = 0.0f;
-        M2C_FIELD(&D_246C38, f32 *, 0xC) = 0.0f;
-        M2C_FIELD(&D_246C38, f32 *, 8) = 0.0f;
-        D_00238610 = 0;
-        temp_f0 = (*(s32 *)((*(s32 *)(s32)0x246C2C * 8) + ((ScriptVarRead(1, 0x102) & 0xF) << 6) + &D_00238490) - *(s32 *)(s32)0x246C38) - 0.0f;
-        M2C_FIELD(&D_00238630, f32 *, 0x88) = temp_f0;
-        M2C_FIELD(&D_00238630, f32 *, 0) = temp_f0;
-        M2C_FIELD(&D_00238630, f32 *, 0x80) = temp_f0;
-        temp_a2 = *(s32 *)(s32)0x246C2C;
-        var_s3_2 = *(s32 *)(s32)0x246C18;
-        var_a1 = 0;
-        temp_f0_2 = (M2C_FIELD((&D_00238490 + ((temp_a2 * 8) + ((ScriptVarRead(1, 0x102) & 0xF) << 6))), f32 *, 4) - M2C_FIELD(&D_246C38, f32 *, 4)) - 80.0f;
-        M2C_FIELD(&D_00238630, f32 *, 0x8C) = temp_f0_2;
-        M2C_FIELD(&D_00238630, f32 *, 4) = temp_f0_2;
-        M2C_FIELD(&D_00238630, f32 *, 0x84) = temp_f0_2;
-        if (*(s32 *)(s32)0x246C24 > 0) {
-            var_a0 = *(s32 *)(s32)0x246C1C;
-loop_25:
-            if ((*var_s3_2 != temp_a2) || (*var_a0 == 0)) {
-                var_a1 += 1;
-                var_s3_2 += 4;
-                var_a0 += 4;
-                if (var_a1 < *(s32 *)(s32)0x246C24) {
-                    goto loop_25;
-                }
-            } else {
-                temp_f1 = M2C_FIELD(&D_00238630, f32 *, 0) + (f32) (*((var_a1 * 4) + &D_246C60) * 6);
-                M2C_FIELD(&D_00238630, f32 *, 0x80) = temp_f1;
-                M2C_FIELD(&D_00238630, f32 *, 0) = temp_f1;
-                M2C_FIELD(&D_00238630, f32 *, 0x88) = temp_f1;
+                open++;
+                (*(void (**)(s32 *, s32, s32))0x10199C)(buf, 0, 0x40);
+                n = MsgTextCopy(i - 0x1FFF, buf, 1);
+                D_00246C60[D_00246C28] = n;
+                render.page = D_00246C24;
+                render.width = n * 0x18;
+                render.texture = &D_002397D8;
+                render.stride = 0x200;
+                render.height = 0x18;
+                render.x = 0;
+                render.y = 0;
+                render.text = buf;
+                func_0019FE38(&render, n);
+                D_00246C24++;
+                D_00246C28++;
             }
         }
-        var_s0_4 = 0xE;
-        var_v0_3 = &D_00238630 + 8;
-        do {
-            var_s0_4 -= 1;
-            M2C_FIELD(var_v0_3, f32 *, 0) = (f32) M2C_FIELD(&D_00238630, f32 *, 0);
-            M2C_FIELD(var_v0_3, f32 *, 4) = (f32) M2C_FIELD(&D_00238630, f32 *, 4);
-            var_v0_3 += 8;
-        } while (var_s0_4 >= 0);
-        D_00238625 = (u8) D_00238625 + 1;
-        break;
+            for (i = 0; i < 8; i++) {
+            if ((D_00236E58[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
+                u8 buf[0x50];
+                TextRender render;
+                u8 after[0x40];
+                D_00236DF9 = 0x3F;
+                (*(void (**)(s32 *, s32, s32))0x10199C)(buf, 0, 0x40);
+                n = MsgTextCopy(i - 0x1FFF, buf, 1);
+                render.texture = &D_002397D8;
+                render.page = count + 8;
+                render.width = n * 0x18;
+                render.height = 0x18;
+                render.x = 0;
+                render.y = 0;
+                render.stride = 0x200;
+                render.text = buf;
+                func_0019FE38(&render, n);
+                count++;
+            }
+        }
+            D_00236DF9 = 0xF;
+            zero = 0.0f;
+            D_00246C38.y = zero;
+            D_00246C38.x = zero;
+            D_00246C38.toY = zero;
+            D_00246C38.toX = zero;
+            D_00238610 = 0;
+            D_00238630.base.x = D_00238630.target.x = D_00238630.trail[0].x = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - D_00246C38.x) - zero;
+            D_00238630.base.y = D_00238630.target.y = D_00238630.trail[0].y = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - D_00246C38.y) - 80.0f;
+            list = D_00246C18;
+            open = D_00246C1C;
+            do {
+        }
+        while (0);
+            for (i = 0; i < D_00246C24; i++, list++) {
+            if (((*list) == D_00246C2C) && (open[i] != 0)) {
+                goto found;
+            }
+        }
+            done:
+        for (i = 1; i < 16; i++) {
+            D_00238630.trail[i].x = D_00238630.trail[0].x;
+            D_00238630.trail[i].y = D_00238630.trail[0].y;
+        }
+            D_00238625++;
+            break;
     }
-    var_v0 = 0;
     if (D_00238625 == 7) {
         D_00238625 = 0;
-        func_001A3E50(0, &D_00238625);
-        var_v0 = 1;
+        func_001A3E50(0);
+        return 1;
     }
-    return var_v0;
+    return 0;
 }
