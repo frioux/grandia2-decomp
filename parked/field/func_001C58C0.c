@@ -209,24 +209,14 @@ s32 func_001C58C0(void) {
         D_00238630.target.x = D_00238630.base.x = D_00238630.trail[0].x = D_00238630.trail[0].x + (D_00246C60[i] * 6);
             goto done;
         case 6:
-            //{
             list = D_00246C18;
             open = D_00246C1C;
-            //|
-            open = D_00246C1C;
-            list = D_00246C18;
-            //}
             for (i = 0; i < 8; i++) {
             if ((D_00236E58[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
                 u8 buf[0x50];
                 TextRender render;
                 u8 after[0x40];
-                //{
                 *(list++) = i;
-                //|
-                *list = i;
-                list++;
-                //}
                 if ((D_00236E58[i / 4] >> (7 - (((i * 2) + 1) & 7))) & 1) {
                     *open = 1;
                     D_00236DF9 = 0xF;
@@ -234,11 +224,7 @@ s32 func_001C58C0(void) {
                     *open = 0;
                     D_00236DF9 = 0xE;
                 }
-                //{
                 open++;
-                //|
-                open += 1;
-                //}
                 (*((void (**)(s32 *, s32, s32)) 0x10199C))(buf, 0, 0x40);
                 n = MsgTextCopy(i - 0x1FFF, buf, 1);
                 D_00246C60[D_00246C28] = n;
