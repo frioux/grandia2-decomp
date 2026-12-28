@@ -1,4 +1,3 @@
-/* score 670: the delay slot of the last case test, and the padding of the hang loop that follows from it. */
 #include "common.h"
 /* G: 8 */
 
@@ -14,7 +13,17 @@ extern void func_0025A338(void *, void *, s32);
 void njSetPaletteData(s32 mode, s32 offset, s32 count, void *data) {
     s32 i;
     u32 *entries;
-    if ((mode & 0xFF) != 2 && (mode & 0xFF) != 0 && (mode & 0xFF) != 1 && (mode & 0xFF) != 6) {
+    switch (mode & 0xFF) {
+    case 0:
+    case 1:
+        i = 1;
+        break;
+    case 2:
+        i = 2;
+        break;
+    case 6:
+        break;
+    default:
         scePrintf(D_003FE718, D_002E7198[0]);
         for (;;) {
         }
