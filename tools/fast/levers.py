@@ -205,6 +205,7 @@ def contains(node, kinds):
 # description; the levers in UNSAFE always can.
 
 MAY = " [may change behaviour]"
+SAFE = False  # --safe: leave those rewrites out
 
 def decl_order(unit):
     """order of local declarations"""
@@ -1192,6 +1193,8 @@ def variants(unit, g):
     for lever in LEVERS:
         try:
             for description in lever(unit):
+                if SAFE and (lever in UNSAFE or description.endswith(MAY)):
+                    continue
                 yield lever.__name__, description + (MAY if lever in UNSAFE else ""), unit.render(), g
         except (AttributeError, AssertionError, TypeError, ValueError, KeyError, IndexError) as e:
             # a shape this lever didn't expect (the unit is parsed afresh for each base)
@@ -1232,7 +1235,8 @@ class Search:
                 continue
             ours, theirs = self.code.get((text, g), ((), ()))
             wrong = wrong_constants(ours, theirs) if ours else []
-            repairs = (("repair_constants", d + MAY, unit.render(), g) for d in repair_constants(unit, wrong))
+            repairs = (("repair_constants", d + MAY, unit.render(), g) for d in repair_constants(unit, wrong)
+                       if not SAFE)
             for lever, description, new, new_g in itertools.chain(repairs, variants(unit, g)):
                 if (new, new_g) in self.seen:
                     continue
@@ -1286,7 +1290,10 @@ def main():
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--keep", type=int, default=4)
     ap.add_argument("-j", type=int)
+    ap.add_argument("--safe", action="store_true", help="only rewrites that cannot change what the C does")
     args = ap.parse_args()
+    global SAFE
+    SAFE = args.safe
 
     if not core.can_compile():
         path = Path(args.source) if args.source else core.source_of(args.binary, args.func)
