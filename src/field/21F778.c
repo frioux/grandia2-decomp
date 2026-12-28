@@ -61,3 +61,44 @@ void func_0021F778(s32 id) {
         }
     }
 }
+
+typedef struct  {
+    u8 unk0[2];
+    s16 id;
+    u8 unk4;
+    u8 flags;
+    u8 pad6[0x16];
+    s32 handles[4];
+} S21F8C8;
+
+void func_0021F8C8(s32 id) {
+    s32 n = *D_0024950C;
+    s32 i = 0;
+    s32 *new_var3;
+    s32 *new_var;
+    s32 mask = -2;
+    S21F8C8 *e;
+    s32 *p;
+    s32 j;
+    s32 new_var2;
+    while (i < n) {
+        new_var2 = i++;
+        e = (S21F8C8 *) func_0021F700(new_var2);
+        if ((e->flags & 1) && (e->id == id)) {
+            new_var3 = e->handles;
+            if (1) {
+            }
+            p = new_var3;
+            for (j = 3; j >= 0; j--) {
+                new_var2 = *p;
+                if (new_var2 != 0) {
+                    (*((void (**)(void)) 0x1008BC))();
+                }
+                p++;
+            }
+            new_var = &mask;
+            e->flags &= *new_var;
+            break;
+        }
+    }
+}

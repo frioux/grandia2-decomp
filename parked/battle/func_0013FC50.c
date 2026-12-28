@@ -1,4 +1,4 @@
-/* Parked: score 70922. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 70922. m2c draft made to compile, not worked on by hand. Do not trust its logic, one call has lost its argument. */
 #include "common.h"
 
 extern s32 D_00161880;

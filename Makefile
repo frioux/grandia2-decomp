@@ -58,11 +58,15 @@ check: split
 -include $(BINARIES:%=linker_scripts/%.d)
 
 # Code is only 8-aligned (functions), where the assembler would say 16; so are
-# the pieces .rodata is cut into around the C files that own some of it.
+# the pieces .rodata is cut into around the C files that own some of it. A piece
+# can start 4 past such a boundary (after hand-written library code; its name,
+# the address, ends in 4 or C): it is 4-aligned, and the ".align 3" lines splat
+# puts in front of functions would pad it wrongly.
+UNALIGNED = $(filter %4 %C,$*)
 $(BUILD)/asm/%.o: asm/%.s
 	@mkdir -p $(dir $@)
-	$(AS) $(ASFLAGS) -o $@ $<
-	$(if $(findstring /data/,$@),,$(OBJCOPY) --set-section-alignment .text=8 $@)
+	$(if $(UNALIGNED),sed '/^\.align 3$$/d' $< | $(AS) $(ASFLAGS) -o $@ -,$(AS) $(ASFLAGS) -o $@ $<)
+	$(if $(findstring /data/,$@),,$(OBJCOPY) --set-section-alignment .text=$(if $(UNALIGNED),4,8) $@)
 	$(if $(findstring .rodata.o,$@),$(OBJCOPY) --set-section-alignment .rodata=8 $@)
 
 # the compiler is tools/fast/g2cc.c; tools/compile.py builds it the same way,
