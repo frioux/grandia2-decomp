@@ -2234,7 +2234,7 @@ segments:
       - [0x0BBA88, c, 233A88]
       - [0x0BBBC8, asm, 233BC8]
       - [0x0BBCB0, c, 233CB0]
-      - [0x0BBD00, asm, 233D00]
+      - [0x0BC088, asm, 234088]
       - [0x0BC5F0, c, 2345F0]
       - [0x0BC790, c, 234790]
       - [0x0BC850, asm, 234850]
