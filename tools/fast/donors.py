@@ -328,7 +328,7 @@ class Donor:
         """The chunks `func` needs, in order: functions it calls as prototypes,
         data as externs."""
         common = common_names()
-        take, queue = {}, [func]
+        take, values, queue = {}, {}, [func]
         seen = {func}
         while queue:
             name = queue.pop()
@@ -350,14 +350,36 @@ class Donor:
                             " " + chunk[chunk.index("{"):]
                 elif not chunk.lstrip().startswith(("typedef", "struct", "union", "enum")) or \
                         re.match(r"\s*(struct|union)\s+\w+\s+[\w*]", chunk):
-                    # a constant nothing loads was folded into the code
-                    if not re.match(r"\s*static\s+const\b", chunk) or set(names) & referenced:
+                    # a constant nothing loads was folded into the code, and
+                    # its definition would give the file .rodata of its own
+                    folded = constants_of(chunk)
+                    if folded and not set(folded) & referenced:
+                        values.update(folded)
+                        chunk = ""
+                    else:
                         chunk = as_extern(chunk, names, self.functions)
                 take[i] = chunk
                 for n in needs - seen:
                     seen.add(n)
                     queue.append(n)
-        return "\n".join(take[i] for i in sorted(take))
+        return rename("\n".join(take[i] for i in sorted(take) if take[i]), values)
+
+
+CONSTANTS = re.compile(r"\s*static\s+const\s+([\w ]+?)\s+(\w+\s*=[^{}\[\]\"]+);\s*$")
+
+
+def constants_of(chunk):
+    """name -> value of a `static const` declaration of numbers, else {}."""
+    if not (m := CONSTANTS.match(chunk)):
+        return {}
+    single = m.group(1) in ("float", "f32")
+    found = {}
+    for part in m.group(2).split(","):
+        name, value = (x.strip() for x in part.split("=", 1))
+        if re.fullmatch(r"-?[\d.]+(e[-+]?\d+)?", value):
+            value += "f" if single and ("." in value or "e" in value) else ""
+        found[name] = value if re.fullmatch(r"[\w.+]+", value) else f"({value})"
+    return found
 
 
 def as_extern(chunk, names, functions):
