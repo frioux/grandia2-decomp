@@ -3,14 +3,14 @@
   {
    "name": "SLUS_201.94",
    "functions": 2354,
-   "matched_functions": 2206,
+   "matched_functions": 2212,
    "code": 370904,
-   "matched_code": 270952,
+   "matched_code": 273680,
    "game": {
     "functions": 1530,
-    "matched_functions": 1421,
+    "matched_functions": 1425,
     "code": 196224,
-    "matched_code": 108892
+    "matched_code": 110860
    },
    "libraries": {
     "newlib libc": {
@@ -39,9 +39,9 @@
     },
     "libmpeg and libipu": {
      "functions": 142,
-     "matched_functions": 138,
+     "matched_functions": 139,
      "code": 32372,
-     "matched_code": 30540
+     "matched_code": 30972
     },
     "libkernl": {
      "functions": 138,
@@ -63,9 +63,9 @@
     },
     "libcdvd": {
      "functions": 50,
-     "matched_functions": 47,
+     "matched_functions": 48,
      "code": 11572,
-     "matched_code": 10180
+     "matched_code": 10508
     },
     "libdma": {
      "functions": 21,
