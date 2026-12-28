@@ -210,6 +210,15 @@ names (`D_XXXXXXXX`, `func_XXXXXXXX`, slot addresses) get the new ones. A name n
 `tools/c_syms.py` gives the linker the address of any name in the symbol files
 that C uses and nothing defines.
 
+## Shared types
+
+A struct that several files use goes in a header, not in each file:
+`include/battle.h` (units, cameras, sparks), `field_occ.h` (occasion actions),
+`field_chr.h`, `field_gph.h`, `field_mappath.h`, `field_pad.h`,
+`snd_manager.h` and `sce_*.h` (Sony's library structures). Look there before
+declaring one, and keep a local variant only when a file does not match with
+the shared one.
+
 ## Modules
 
 `docs/translation-units.md` proposes where the original source files begin
