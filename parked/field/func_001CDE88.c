@@ -1,4 +1,4 @@
-/* Score 1541: a member of the party hops between the two levels of a
+/* Score 1471: a member of the party hops between the two levels of a
  * ladder. Control flow and data are worked out; register allocation of the
  * floats and a few loads differ. */
 #include "common.h"
@@ -279,9 +279,12 @@ void func_001CDE88(Member *m, s32 order) {
                 heading = D_00246D08;
             }
             angle = (heading * 6.283184) * 0.0000152587890625;
-            zero = 0.0f;
+            do {
+            }
+            while (0);
             s = (*(f32 (**)(f32))0x101978)(angle);
             c = (*(f32 (**)(f32))0x10192C)(angle);
+            zero = 0.0f;
             func_001CB8D8(m->model, 2, zero);
             m->model->flags |= 0x800;
             if (order == 0) {
@@ -304,6 +307,9 @@ void func_001CDE88(Member *m, s32 order) {
                 m->flags |= 0x800;
             }
             if (m->moving == 0) {
+                do {
+                }
+                while (0);
                 if (order == 0) {
                     m->flags |= 0x800;
                 }

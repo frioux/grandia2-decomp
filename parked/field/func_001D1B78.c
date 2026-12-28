@@ -1,13 +1,14 @@
-/* Score 1200: the collision loops; register use differs. */
+/* Score 1110: the collision loops; register use differs. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 pad0[8];
     f32 x;
     f32 y;
     f32 z;
 } Parent1D1B78;
-typedef struct  {
+
+typedef struct {
     u8 pad0[7];
     s8 flags;
     u8 pad8[4];
@@ -22,7 +23,8 @@ typedef struct  {
     u8 angle[0xC];
     f32 size[3];
 } Box1D1B78;
-typedef struct  {
+
+typedef struct {
     u8 pad0[5];
     s8 kind;
 } Thing1D1B78;
@@ -54,9 +56,8 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
     s32 i;
     s32 j;
     s32 n;
-
     (*(void (**)(void))0x10087C)();
-    (*(void (**)(s32))0x100A98)(0);
+    (*(s32 (**)(s32))0x100A98)(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;
@@ -65,22 +66,22 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
     y = box->y;
     z = box->z;
     if (box->parent != 0) {
-        z += box->parent->z;
         x += box->parent->x;
         y += box->parent->y;
+        z += box->parent->z;
     }
     func_00214660(x, y, z);
     if (turned) {
         func_00214698(box->rot);
     }
     func_002146B8(box->angle);
-    sx = box->size[0] * 0.5f - 20.0f;
-    sy = box->size[1] * 0.5f - 20.0f;
-    sz = box->size[2] * 0.5f - 20.0f;
+    sy = (box->size[1] * 0.5f) - 20.0f;
+    sz = (box->size[2] * 0.5f) - 20.0f;
+    sx = (box->size[0] * 0.5f) - 20.0f;
     for (i = 0; i < 8; i++) {
         v[3] = 1.0f;
         p = D_00238B10[i];
-        v[0] = *p++;
+        v[0] = *(p++);
         v[1] = p[0];
         v[2] = p[1];
         v[0] *= sx;
@@ -90,7 +91,8 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
             v[0] += box->offset[0];
             do {
                 v[1] += box->offset[1];
-            } while (0);
+            }
+            while (0);
             v[2] += box->offset[2];
         }
         func_002148A8(v, points[i]);
@@ -100,9 +102,12 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
             Thing1D1B78 *t = func_001E1B18(j);
-                if (t->kind == 2 && t != D_00246D84) {
-                    func_001DF7C8(out, arg0, t, 18.0f);
-                }
+            do {
+            }
+            while (0);
+            if ((t->kind == 2) && (t != D_00246D84)) {
+                func_001DF7C8(out, arg0, t, 18.0f);
+            }
         }
         out += 4;
     }

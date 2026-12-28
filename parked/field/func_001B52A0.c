@@ -1,6 +1,7 @@
-/* Score 919: the screen with the experience gauge. 8 bytes short: the disc
- * keeps separate argument setup in the two branches that place the button
- * marks; two saved registers are swapped. */
+/* Score 795: the screen with the experience gauge. Built with the 991111
+ * compiler. 20 bytes short: the disc keeps separate argument setup in the
+ * two branches that place the button marks. */
+#pragma cc 991111-01
 #include "common.h"
 #include "field_draw.h"
 
@@ -171,8 +172,10 @@ void func_001B52A0(void) {
             gauge.y = windows.window[0].y + 312.0f - 6.0f;
             gauge.width = windows.window[0].width * ratio;
             gauge.height = 30.0f;
-            gauge.color[0] = gauge.color[1] = 0x80800000;
-            gauge.color[2] = gauge.color[3] = 0x80804000;
+            gauge.color[0] = 0x80800000;
+            gauge.color[1] = 0x80800000;
+            gauge.color[2] = 0x80804000;
+            gauge.color[3] = 0x80804000;
             func_001BC248(&gauge);
             sprite.p.x = windows.window[0].x + 336.0f + 144.0f;
             sprite.p.y = windows.window[0].y + 312.0f - 4.0f;

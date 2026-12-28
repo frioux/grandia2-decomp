@@ -1,4 +1,4 @@
-/* Score 1840: the currency code is sign-extended at each use in the disc. */
+/* Score 1680: the currency code is sign-extended at each use in the disc. */
 #include "common.h"
 
 typedef struct {
@@ -52,40 +52,49 @@ s32 func_001C9D80(s16 id, s16 slot) {
     s32 i;
     s32 level;
     u8 currency;
-
     pack = D_0023A358;
     skills = D_0023A384;
     if (items[id].book == 0xFFFFFFFF) {
         goto fail;
     }
-    set = &sets[((Book1C9D80 *)((u8 *)items + items[id].book))->index];
+    set = &sets[((Book1C9D80 *) (((u8 *) items) + items[id].book))->index];
     skill = &skills[set->slot[slot].skill];
     total = 0;
     for (i = 0; i < 6; i++) {
         total += set->slot[i].level;
     }
-    level = set->slot[slot].level;
+    do {
+        do {
+            level = set->slot[slot].level;
+        }
+        while (0);
+    }
+    while (0);
     if (level >= 5) {
         goto fail;
     }
     do {
         currency = skill->currency;
-    } while (0);
-    if ((s8)currency == 1 && pack->points8 < skill->cost[level]) {
-        goto fail;
     }
-    if ((s8)currency == 2 && pack->pointsC < skill->cost[set->slot[slot].level]) {
+    while (0);
+    do {
+        if ((((s8) currency) == 1) && (pack->points8 < skill->cost[level])) {
+            goto fail;
+        }
+    }
+    while (0);
+    if ((((s8) currency) == 2) && (pack->pointsC < skill->cost[set->slot[slot].level])) {
         goto fail;
     }
     if (total < set->slot[slot].need) {
-    fail:
+        fail:
         return -1;
     }
-    if ((s8)currency == 1) {
+    if (((s8) currency) == 1) {
         pack->points8 -= skill->cost[set->slot[slot].level];
         currency = skill->currency;
     }
-    if ((s8)currency == 2) {
+    if (((s8) currency) == 2) {
         pack->pointsC -= skill->cost[set->slot[slot].level];
     }
     set->slot[slot].level++;

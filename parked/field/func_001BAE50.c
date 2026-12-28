@@ -1,77 +1,14 @@
-/* Score 1967: 1 instructions shorter than the disc. */
-/* Score about 2200, 4 bytes short: control flow and calls match; the prologue's order and registers differ. */
+/* Score 1947: 1 instructions shorter than the disc. */
 #include "common.h"
+#include "field_draw.h"
 
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-} NJS_POINT3;
-typedef struct  {
-    f32 x;
-    f32 y;
-} NJS_POINT2;
-typedef struct NJS_TEXLIST NJS_TEXLIST;
-typedef struct  {
-    s16 sx;
-    s16 sy;
-    s16 cx;
-    s16 cy;
-    s16 u1;
-    s16 v1;
-    s16 u2;
-    s16 v2;
-    s16 texid;
-    u16 attr;
-} NJS_TEXANIM;
-typedef struct  {
-    NJS_POINT3 p;
-    f32 sx;
-    f32 sy;
-    s32 ang;
-    NJS_TEXLIST *tlist;
-    NJS_TEXANIM *tanim;
-} NJS_SPRITE;
-typedef struct  {
-    NJS_POINT2 *p;
-    void *col;
-    void *tex;
-    u32 num;
-} NJS_POINT2COL;
-typedef struct  {
-    f32 unk0;
-    f32 unk4;
-    f32 x;
-    f32 y;
-    f32 spriteY;
-} ScreenScale;
-extern ScreenScale gScreenScale[];
-extern s32 gScreenScaleIndex;
-
-typedef struct  {
-    s32 unk0;
-    s32 width;
-    s32 height;
-    f32 x;
-    f32 y;
-    f32 alpha;
-    f32 pri;
-} MenuWindow;
-typedef struct  {
-    MenuWindow window;
-    f32 dx;
-    f32 dy;
-    s32 frames;
-} MovingWindow;
-void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
-void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);
-s32 SplitDigits(s32 value, u8 *digits);
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     u16 name;
 } SpellPlace;
-typedef struct  {
+
+typedef struct {
     s32 value;
     s32 digits;
     s32 padding;
@@ -80,15 +17,18 @@ typedef struct  {
     s32 wide;
     s32 suffix;
 } Number;
-typedef struct  {
+
+typedef struct {
     s8 spell;
     s8 rank;
     s16 need;
 } Step;
-typedef struct  {
+
+typedef struct {
     Step step[18];
 } SpellTree;
-typedef struct  {
+
+typedef struct {
     u8 unk0;
     s8 icon;
     u8 unk2[0x12];
@@ -97,14 +37,17 @@ typedef struct  {
     s16 cost[5];
     u8 unk42[0x2A];
 } Spell;
-typedef struct  {
+
+typedef struct {
     u8 unk0[0x44];
     s32 tree;
     u8 unk48[8];
 } Item;
-typedef struct  {
+
+typedef struct {
     NJS_TEXANIM anim[2];
 } Bars;
+
 extern Item *D_0023A368;
 extern SpellTree *D_0023A374;
 extern Spell *D_0023A37C;
@@ -131,7 +74,6 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
     Bars bars;
     s32 total;
     s32 i;
-
     items = D_0023A368;
     number.padding = 1;
     number.wide = 1;
@@ -147,6 +89,9 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
             total += tree->step[i].rank;
         }
         D_00237A60[1].texid = place->name;
+        do {
+        }
+        while (0);
         sprite.tlist = &D_002397D8;
         do {
         }
@@ -202,7 +147,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
             sprite.p.x = place->x + 240.0f;
             sprite.p.y = place->y;
             if ((D_002397EC & 0xF000) != 0x4000) {
-                func_001BE7E0((*((f32 (**)(f32)) 0x10193C))((spell->points * func_001CA070(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
+                func_001BE7E0((*(f32 (**)(f32))0x10193C)((spell->points * func_001CA070(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
             } else {
                 func_001BE7E0(spell->points, &sprite, -16.0f, 1, 2);
             }

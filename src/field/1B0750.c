@@ -1,0 +1,232 @@
+#include "common.h"
+#include "field_draw.h"
+
+/* the status screen: a member's figures, resistances, elements or skills,
+ * and experience */
+
+typedef struct {
+    MenuWindow window[9];
+} Windows;
+
+typedef struct {
+    MovingWindow members;
+    MovingWindow skills;
+    MovingWindow list;
+} Screen;
+
+typedef struct {
+    u8 pad0[0x12];
+    s8 level;
+    u8 pad13;
+    s32 exp;
+    s32 next;
+    u8 pad1C[0xC];
+    s16 stat[6];
+    s16 resist[4];
+    u8 pad3C[4];
+    s16 element[6];
+    s8 count;
+    s8 equipped[6];
+    s8 slot[0x19];
+} Member;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    u16 name;
+    s16 mode;
+    s16 mark;
+} SkillPlace;
+
+extern Windows D_002404B8;
+extern s32 D_002372C0[];
+extern s32 D_0023739C;
+extern s32 D_002373A0[];
+extern s32 D_002373C0[];
+extern s32 D_002378C0;
+extern Member *D_0023A360;
+extern Screen *D_0023848C;
+extern u16 D_002397EC;
+extern NJS_TEXANIM D_00237C88[];
+extern NJS_TEXANIM D_00237FC0[];
+extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM D_00241D60[];
+extern NJS_TEXANIM D_00241DF0[];
+extern NJS_TEXLIST D_002397D0;
+extern void func_001B9518(SkillPlace *place, s32 state, s32 member, s32 level);
+extern void func_001B97F0(s32 member, f32 x, f32 y);
+extern void func_001B9CB8(Member *member, f32 x, f32 y);
+extern void func_001B9E58(Member *member, f32 x, f32 y);
+extern void func_001BA9B8(SkillPlace *place, s32 id, s32 level);
+extern void func_001BB378(s32 value, s32 name, f32 x, f32 y);
+extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void func_001BBD20(s32 n, f32 x, f32 y);
+extern void func_001BBEA8(s32 width, s32 height, f32 x, f32 y);
+extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
+extern void func_001C8998(Member *member, s8 slot, s32 item, s32 mode);
+extern void func_001C9288(Member *member, s16 slot, s32 item, s16 arg3, s32 mode);
+
+void func_001B0750(void) {
+    NJS_SPRITE sprite;
+    Windows windows = D_002404B8;
+    Member copy;
+    SkillPlace place;
+    s32 who;
+    s32 page;
+    s32 id;
+    s32 state;
+    Member *m;
+    Screen *screen;
+    s32 value;
+    f32 x;
+    s32 i;
+    s32 j;
+    who = D_002372C0[0x48 / 4];
+    m = D_0023A360;
+    page = D_002372C0[0x4C / 4];
+    screen = D_0023848C;
+    id = D_002373A0[who];
+    state = D_002373C0[who];
+    m += id;
+    sprite.tlist = &D_002397D0;
+    sprite.tanim = D_00237C88;
+    sprite.ang = 0;
+    sprite.sx = 1.0f;
+    sprite.sy = 1.0f;
+    sprite.p.z = 0.0f;
+    if (D_002397EC == 0x3000) {
+        func_001BBD20(3, windows.window[7].x, windows.window[7].y - 56.0f);
+        func_001BBC70(D_00237C88, 1, windows.window[7].x + 48.0f, (windows.window[7].y - 48.0f) - 4.0f);
+        func_001BBC70(D_00237C88, 3, windows.window[7].x + 24.0f, windows.window[7].y);
+        func_001BBCC8(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
+        func_001BBCC8(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+        func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f));
+        func_001B97F0(id, screen->members.window.x + 24.0f, windows.window[8].y);
+        func_001B9CB8(m, screen->members.window.x + 24.0f, windows.window[8].y + 72.0f);
+    } else {
+        func_001BBD20(3, 32.0f, 40.0f);
+        func_001BBC70(D_00237C88, 1, 70.0f, 44.0f);
+        func_001BBC70(D_00237C88, 5, windows.window[1].x + 24.0f, windows.window[1].y + 1.0f);
+        func_001BBEA8((page) ? (0x48) : (0x6C), 0x18, (windows.window[1].x + 24.0f) + ((page * 12.0f) * 10.0f), windows.window[1].y + 1.0f);
+        place.mode = 0;
+        place.x = screen->skills.window.x;
+        place.y = screen->skills.window.y;
+        func_001B9518(&place, state, who, m->level);
+        if (D_0023739C > 1) {
+            func_001BBCC8(D_00241DF0, 0, (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
+            func_001BBCC8(D_00241DF0, 1, (screen->skills.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f), screen->skills.window.y - 56.0f);
+        }
+        (*(void (**)(void *, void *, s32))0x1019A0)(&copy, m, sizeof(Member));
+        func_001C9288(&copy, 0, 0, 0, 3);
+        func_001C8998(&copy, -1, 0, 3);
+        func_001B97F0(id, screen->skills.window.x + 120.0f, windows.window[0].y);
+        func_001B9CB8(&copy, screen->skills.window.x + 120.0f, windows.window[0].y + 72.0f);
+        D_00237C88[2].texid = 1;
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 3; j++) {
+                func_001BBC70(D_00237C88, 2, (screen->skills.window.x + (i * 144.0f)) + 12.0f, ((screen->skills.window.y + 144.0f) + (j * 24.0f)) - 4.0f);
+                sprite.tlist = &D_002397D0;
+                D_00237C88[2].texid++;
+                sprite.tanim = D_002410E0;
+sprite.p.x = (screen->skills.window.x + (i * 144.0f)) + 12.0f;
+sprite.p.y = ((screen->skills.window.y + 144.0f) + (j * 24.0f)) - 4.0f;
+sprite.p.x += 60.0f;
+                switch (j + (i * 3)) {
+                    case 0:
+                        func_001BE7E0(copy.stat[0], &sprite, -16.0f, 1, 3);
+                        break;
+                    case 1:
+                        func_001BE7E0(copy.stat[2], &sprite, -16.0f, 1, 3);
+                        break;
+                    case 2:
+                        func_001BE7E0(copy.stat[4], &sprite, -16.0f, 1, 3);
+                        break;
+                    case 3:
+                        func_001BE7E0(copy.stat[1], &sprite, -16.0f, 1, 3);
+                        break;
+                    case 4:
+                        func_001BE7E0(copy.stat[3], &sprite, -16.0f, 1, 3);
+                        break;
+                    case 5:
+                        func_001BE7E0(copy.stat[5], &sprite, -16.0f, 1, 3);
+                        break;
+                }
+            }
+        }
+        if (page == 0) {
+            for (i = 0; i < 6; i++) {
+                switch (i) {
+                    case 0:
+                        value = m->element[0];
+                        break;
+                    case 1:
+                        value = m->element[1];
+                        break;
+                    case 2:
+                        value = m->element[2];
+                        break;
+                    case 3:
+                        value = m->element[3];
+                        break;
+                    case 4:
+                        value = m->element[4];
+                        break;
+                    case 5:
+                        value = m->element[5];
+                        break;
+                }
+                func_001BB378(value, i + 14, windows.window[1].x, (windows.window[1].y + 48.0f) + (i * 24));
+            }
+            for (i = 0; i < 2; i++) {
+                for (j = 0; j < 2; j++) {
+                    func_001BBC70(D_00237C88, 2, (windows.window[1].x + (j * 144.0f)) + 12.0f, ((windows.window[1].y + 216.0f) + (i * 24.0f)) - 4.0f);
+                    sprite.tlist = &D_002397D0;
+                    D_00237C88[2].texid++;
+                    sprite.tanim = D_002410E0;
+                    sprite.p.x = ((windows.window[1].x + (j * 144.0f)) + 12.0f) + 60.0f;
+                    sprite.p.y = ((windows.window[1].y + 216.0f) + (i * 24.0f)) - 4.0f;
+                    switch (j + (i * 2)) {
+                        case 0:
+                            func_001BE7E0(copy.resist[0], &sprite, -16.0f, 1, 3);
+                            break;
+                        case 1:
+                            func_001BE7E0(copy.resist[1], &sprite, -16.0f, 1, 3);
+                            break;
+                        case 2:
+                            func_001BE7E0(copy.resist[2], &sprite, -16.0f, 1, 3);
+                            break;
+                        case 3:
+                            func_001BE7E0(copy.resist[3], &sprite, -16.0f, 1, 3);
+                            break;
+                    }
+                }
+            }
+            func_001B9E58(&copy, windows.window[1].x, (windows.window[1].y + 288.0f) - 4.0f);
+        } else {
+            place.name = 14;
+            place.x = windows.window[1].x;
+            place.mode = 0;
+            place.y = (windows.window[1].y + 48.0f) + 4.0f;
+            for (i = 0; i < m->count; i++) {
+                func_001BA9B8(&place, m->equipped[i], m->slot[i]);
+                place.y += 48.0f;
+                place.name++;
+            }
+        }
+        func_001BBC70(D_00237C88, 3, windows.window[2].x + 36.0f, windows.window[2].y);
+        sprite.p.x = (windows.window[2].x + 120.0f) + 12.0f;
+        sprite.p.y = windows.window[2].y;
+        sprite.tlist = &D_002397D0;
+        sprite.tanim = D_002410E0;
+        func_001BE7E0(m->exp, &sprite, -16.0f, 1, 7);
+        func_001BBCC8(D_002410E0, 17, (windows.window[2].x + 216.0f) + 12.0f, windows.window[2].y);
+        func_001BBC70(D_00237C88, 4, windows.window[2].x + 24.0f, windows.window[2].y + 24.0f);
+        sprite.p.x = (windows.window[2].x + 120.0f) + 12.0f;
+        sprite.p.y = windows.window[2].y + 24.0f;
+        sprite.tlist = &D_002397D0;
+        sprite.tanim = D_002410E0;
+        func_001BE7E0(m->next, &sprite, -16.0f, 1, 7);
+        func_001BBCC8(D_002410E0, 17, (windows.window[2].x + 216.0f) + 12.0f, windows.window[2].y + 24.0f);
+    }
+}

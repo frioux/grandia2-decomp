@@ -1,4 +1,4 @@
-/* Score 1255: walks the party along the leader's trail. Structure matches; the
+/* Score 1230: walks the party along the leader's trail. Structure matches; the
  * registers of dx/dz and of the two loop counters, and a few orderings,
  * differ. */
 #include "common.h"
@@ -199,8 +199,8 @@ void func_001CC400(Party *arg0) {
                                     }
                                     while (0);
                                     move -= dist;
-                                    pz = p->z;
                                     py = p->y;
+                                    pz = p->z;
                                 }
                                 while ((--place) != 0);
                             } else {
@@ -209,15 +209,15 @@ void func_001CC400(Party *arg0) {
                             }
                             if (!(dist < 0.01f)) {
                                 dist = move / dist;
-                                dz *= dist;
                                 dx *= dist;
                                 dy *= dist;
+                                dz *= dist;
                                 pz += dz;
                                 px += dx;
                                 py += dy;
-                                dz = pz - m->model->pos[2];
                                 dx = px - m->model->pos[0];
                                 dy = py - m->model->pos[1];
+                                dz = pz - m->model->pos[2];
                             } else {
                                 dy = 0.0f;
                                 if (!moving) {

@@ -1,6 +1,7 @@
-/* Score 3045: works out a member's figures from the skills in the six
+/* Score 2980: works out a member's figures from the skills in the six
  * places. Logic complete; the original keeps the three tables' addresses in
  * saved registers, which this does not, and the registers differ. */
+#pragma cc 991111-01
 #include "common.h"
 /* G: 8 */
 

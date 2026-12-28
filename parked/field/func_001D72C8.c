@@ -1,4 +1,4 @@
-/* Score 825: 2 instructions shorter than the disc. */
+/* Score 735: 2 instructions shorter than the disc. */
 #include "common.h"
 
 typedef struct {
@@ -42,9 +42,7 @@ typedef struct {
     Sub1D72C8 *sub;
     Script1D72C8 *table[5][5];
 } Act1D72C8;
-
 typedef s32 (*Command1D72C8Fn)(Script1D72C8 *script, Act1D72C8 *o, s32 arg2, s32 arg3);
-
 extern s16 D_00238D18[];
 extern Command1D72C8Fn D_00238CA0[];
 extern void func_001D6F60(s32 sound, f32 *pos);
@@ -54,17 +52,14 @@ extern s32 func_001D6FD0(Act1D72C8 *o, Script1D72C8 *script);
 extern void func_001D5650(Act1D72C8 *o);
 extern void func_001D55A8(Act1D72C8 *o, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
 
-static inline void Rearm(Act1D72C8 *o) {
+inline static void Rearm(Act1D72C8 *o) {
     Sub1D72C8 *p = o->sub;
-
     if (p != 0) {
         s32 base = p->base;
-
-        p->timer = p->range == 0 ? base : base + (*(s32 (**)(void))0x101970)() % o->sub->range;
+        p->timer = (p->range == 0) ? (base) : (base + ((*(s32 (**)(void))0x101970)() % o->sub->range));
     }
 }
 
-/* run the script of an object's state */
 void func_001D72C8(Act1D72C8 *o, Script1D72C8 *script) {
     f32 unused[4];
     int new_var;
@@ -75,6 +70,9 @@ void func_001D72C8(Act1D72C8 *o, Script1D72C8 *script) {
                     func_001D6F60(o->sub->sound, o->model->pos);
                     Rearm(o);
                 } else {
+                    do {
+                    }
+                    while (0);
                     func_001D6F60(o->sub->sound, o->model->pos);
                     Rearm(o);
                 }
@@ -95,6 +93,9 @@ void func_001D72C8(Act1D72C8 *o, Script1D72C8 *script) {
             }
         }
     }
+    do {
+    }
+    while (0);
     {
         s16 *ops = &script->commands[0].op;
         s16 *args2 = &script->commands[0].arg2;
