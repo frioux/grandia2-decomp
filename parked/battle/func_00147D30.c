@@ -1,4 +1,4 @@
-/* Parked: score 735. 4 bytes long; the store order of the three boxes differs. */
+/* Parked: score 530 (permuter). */
 #include "common.h"
 
 typedef struct  {
@@ -90,17 +90,19 @@ void func_00147D30(s32 arg) {
     screen->slide[3] = 1024.0f;
     screen->bonus = D_00165680.bonus;
     screen->slide[0] = 1024.0f;
+    screen->unkC = arg;
     screen->slide[1] = 1024.0f;
     screen->coins = D_00165680.coins;
     screen->slide[2] = 1024.0f;
     screen->gold = D_00165680.gold;
     for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
-        if (unit->state > 0)
+        if (unit->state > 0) {
             if (unit->level >= 0x63) {
-            screen->left[i] = 0;
-        } else {
-            s32 record = (*D_00161B18[i].record) - 1;
-            screen->left[i] = D_00161B08[(record * 0x63) + unit->level].experience - unit->experience;
+                screen->left[i] = 0;
+            } else {
+                s32 record = (*D_00161B18[i].record) - 1;
+                screen->left[i] = D_00161B08[(record * 0x63) + unit->level].experience - unit->experience;
+            }
         } else {
             screen->left[i] = 0;
         }
@@ -132,9 +134,9 @@ void func_00147D30(s32 arg) {
     box->scale = 1.0f;
     box->unk18 = 0;
     box = &screen->boxes[2];
+    box->colors[0] = (box->colors[1] = 0xE0000020);
     box->width = 544.0f;
     box->colors[2] = 0xA04020A0;
-    box->colors[0] = (box->colors[1] = 0xE0000020);
     box->colors[3] = 0xA04020A0;
     box->height = 176.0f;
     box->x = 1024.0f;
