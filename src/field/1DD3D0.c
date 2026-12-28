@@ -1,4 +1,3 @@
-/* score 120. A move and a jump delay slot are swapped. */
 #include "common.h"
 
 typedef struct Vec3 {
@@ -30,7 +29,7 @@ typedef struct TriList {
 
 extern TriList *D_00238EE8;
 
-void func_00232C68(void *, u32, f32);
+void func_00232C68(void *, s32, f32);
 void func_00232F68(Vec3 *, Vec4 *, Vec4 *, u32);
 
 /* Debug drawing of the listed triangles and three lines. */
