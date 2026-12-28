@@ -1,14 +1,7 @@
 #include "common.h"
 #include "battle.h"
+#include "snd_manager.h"
 
-typedef struct {
-    s8 used;
-    u8 unk1;
-    s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
-} SoundSlot;
 typedef struct {
     s8 state;
     s8 kind;

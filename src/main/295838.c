@@ -1,5 +1,6 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_cd.h"
 
 /* volatile in delay slots */
 
@@ -7,12 +8,6 @@ typedef struct {
     u32 header[9];
     void *serve;
 } sceSifClientData;
-typedef struct {
-    u8 trycount;
-    u8 spindlctrl;
-    u8 datapattern;
-    u8 pad;
-} sceCdRMode;
 typedef struct {
     u32 lsn;
     u32 sectors;

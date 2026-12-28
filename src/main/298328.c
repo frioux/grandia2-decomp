@@ -1,18 +1,11 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mc.h"
 
 typedef struct {
     u32 header[9];
     void *serve;
 } sceSifClientData;
-typedef struct {
-    s32 port;
-    s32 slot;
-    s32 flags;
-    s32 maxent;
-    void *table;
-    char name[0x400];
-} McName;
 typedef struct {
     u8 create[8];
     u8 modify[8];
@@ -23,12 +16,6 @@ typedef struct {
     u32 pdaAplNo;
     char name[32];
 } McDir;
-typedef struct {
-    s32 result;
-    s32 mcservVersion;
-    s32 mcmanVersion;
-} McRecv;
-
 extern s32 _sceMcCmdNo;
 extern sceSifClientData _sceMcClient;
 extern McName _sceMcCmdName;

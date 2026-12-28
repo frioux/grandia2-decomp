@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_gph.h"
 
 void func_001F52B0(void *arg0, void *arg1) {
     *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 0xC);
@@ -11,11 +12,6 @@ void func_001F52D0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg2 = *(f32 *)((u8 *)(arg0) + 0x10);
     *arg3 = *(f32 *)((u8 *)(arg0) + 0x14);
 }
-
-typedef struct {
-    u8 pad0[0x18];
-    s32 angle[3];
-} Turned18;
 
 void func_001F52F0(Turned18 *object, f32 *degrees) {
     degrees[0] = object->angle[0] * 360.0 / 65536.0;

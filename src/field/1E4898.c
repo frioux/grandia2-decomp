@@ -1,35 +1,9 @@
 #include "common.h"
+#include "field_mappath.h"
 
 s32 MapPathStoreBig(void);
 s32 MapPathStoreSmall(void);
 void MapPathTessellate(void);
-
-typedef struct MapPathSmall {
-    f32 x[64];
-    f32 y[64];
-    f32 z[64];
-} MapPathSmall;
-
-typedef struct MapPathBig {
-    f32 x[0x220];
-    f32 y[0x220];
-    f32 z[0x220];
-} MapPathBig;
-
-typedef struct MapPathWork {
-    f32 x[20];
-    f32 y[20];
-    f32 z[20];
-    f32 e[20];
-    f32 c[20];
-    f32 px[0x220];
-    f32 py[0x220];
-    f32 pz[0x220];
-    MapPathSmall small[8];
-    MapPathBig big[8];
-    s16 smallUsed[8];
-    s16 bigUsed[8];
-} MapPathWork;
 
 typedef struct MapPathNode {
     f32 x;

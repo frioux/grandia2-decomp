@@ -1,5 +1,6 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mc.h"
 
 typedef struct ThreadParam {
     s32 status;
@@ -15,15 +16,6 @@ typedef struct ThreadParam {
     s32 waitId;
     s32 wakeupCount;
 } ThreadParam;
-
-typedef struct SemaParam {
-    s32 currentCount;
-    s32 maxCount;
-    s32 initCount;
-    s32 numWaitThreads;
-    u32 attr;
-    u32 option;
-} SemaParam;
 
 typedef struct {
     s32 unk0;

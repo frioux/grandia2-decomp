@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_occ.h"
+#include "field_gph.h"
 #pragma nosched
 
 typedef struct GphPart {
@@ -43,7 +44,6 @@ struct GphModel *func_0020DD80(s32);
 void OccPartPairForward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
-typedef s32 IVECTOR[3];
 typedef f32 FMATRIX[4][4] __attribute__((aligned(16)));
 
 typedef struct OccSound {

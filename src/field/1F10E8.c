@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_gph.h"
 #pragma cc 991111-01
 
 typedef struct GphPart {
@@ -42,7 +43,6 @@ void OccPartCollapseForward(u8 *);
 f32 OccRandSpread(f32);
 
 typedef f32 FVECTOR[3];
-typedef s32 IVECTOR[3];
 typedef f32 FMATRIX[4][4] __attribute__((aligned(16)));
 
 typedef struct OccPartCollapse {

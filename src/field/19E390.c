@@ -1,14 +1,7 @@
 #include "common.h"
 #include "slots.h"
+#include "snd_manager.h"
 
-typedef struct {
-    s8 used;
-    u8 unk1;
-    s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
-} SoundSlot;
 typedef struct {
     s8 state;
     u8 unk1;
@@ -16,12 +9,6 @@ typedef struct {
     u8 unk3;
     s32 unk4;
 } SoundStatus;
-typedef struct {
-    s32 voiceCount;
-    u8 *voices;
-    s32 slotCount;
-    SoundSlot *slots;
-} SoundWork;
 extern SoundWork gSndManager;
 
 s32 func_0019E390(void) {

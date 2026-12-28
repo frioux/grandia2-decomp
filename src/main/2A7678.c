@@ -1,6 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 #include "sce_sif.h"
+#include "sce_mc.h"
 
 struct _sif_serve_data;
 
@@ -44,14 +45,6 @@ typedef struct _sif_serve_data {
 
 extern sceSifRpcCtrl _sceSifRpcData;
 
-typedef struct SemaParam {
-    s32 currentCount;
-    s32 maxCount;
-    s32 initCount;
-    s32 numWaitThreads;
-    u32 attr;
-    u32 option;
-} SemaParam;
 struct _sif_queue_data;
 struct _sif_receive_data;
 struct _sif_serve_data;

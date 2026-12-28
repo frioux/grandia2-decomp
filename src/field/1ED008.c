@@ -1,5 +1,7 @@
 #include "common.h"
 #include "field_occ.h"
+#include "field_chr.h"
+#include "field_mappath.h"
 
 struct OccCond;
 struct OccEntry;
@@ -106,42 +108,8 @@ typedef struct OccEntry {
     OccParams params;
 } OccEntry;
 
-typedef struct FldPath {
-    s16 id;
-    s16 nodeStart;
-    s16 nodeCount;
-    s16 eventStart;
-    s16 eventCount;
-    u8 padA[2];
-} FldPath;
 extern FldPath *fldPathTable;
 
-typedef struct MapPathSmall {
-    f32 x[64];
-    f32 y[64];
-    f32 z[64];
-} MapPathSmall;
-
-typedef struct MapPathBig {
-    f32 x[0x220];
-    f32 y[0x220];
-    f32 z[0x220];
-} MapPathBig;
-
-typedef struct MapPathWork {
-    f32 x[20];
-    f32 y[20];
-    f32 z[20];
-    f32 e[20];
-    f32 c[20];
-    f32 px[0x220];
-    f32 py[0x220];
-    f32 pz[0x220];
-    MapPathSmall small[8];
-    MapPathBig big[8];
-    s16 smallUsed[8];
-    s16 bigUsed[8];
-} MapPathWork;
 extern MapPathWork *mapPathWork;
 s32 MapPathBuild(FldPath *);
 void OccPathForwardStart(OccEntry *o) {

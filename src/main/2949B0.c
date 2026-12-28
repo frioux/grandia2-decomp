@@ -1,16 +1,8 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_mc.h"
 
 /* volatile in delay slots */
-typedef struct SemaParam {
-    s32 currentCount;
-    s32 maxCount;
-    s32 initCount;
-    s32 numWaitThreads;
-    u32 attr;
-    u32 option;
-} SemaParam;
-
 extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdSCmdSema;
 extern volatile s32 _sceCdCbSema;

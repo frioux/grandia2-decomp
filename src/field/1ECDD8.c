@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_occ.h"
+#include "field_gph.h"
 
 typedef struct GphPart {
     s32 unk0;
@@ -24,7 +25,6 @@ struct GphModel *func_0020DD80(s32);
 void OccEnd(struct OccEntry *);
 void OccPartFlipStart(struct OccEntry *);
 typedef f32 FVECTOR[3];
-typedef s32 IVECTOR[3];
 typedef f32 FMATRIX[4][4];
 typedef struct OccSound {
     f32 pos[3];
