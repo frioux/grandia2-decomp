@@ -1,4 +1,4 @@
-/* parked (score 420, 12 bytes short): the two table copies and the list
+/* parked (score 360, 12 bytes short): the two table copies and the list
  * setup are scheduled differently */
 #include "common.h"
 #include "field_debug.h"
@@ -108,14 +108,16 @@ void func_001870B0(void) {
     Skill *skill = (Skill *) D_0023A368;
     SkillSet *set = D_0023A358;
     s32 line = 0xC;
+    void (*print)(s32, const char *, ...);
     skill += D_00236B64;
     list.unk14 = 0;
+    print = (void (*)(s32, const char *, ...))(*((s32 *) 0x100810));
     list.unk8 = 0;
     list.unk18 = D_002397D8;
     list.unkC = 1.0f;
     list.unk10 = 1.0f;
     list.items = (char **) items.item;
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20005, STR_0023E118, D_00236B64);
+    print(0x20005, STR_0023E118, D_00236B64);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x160006, STR_0023E128, set->level[D_00236B64]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20008, STR_0023E138, skill->unk3A);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20009, STR_0023E148, skill->unk3B);

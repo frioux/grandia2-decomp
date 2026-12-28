@@ -1,4 +1,4 @@
-/* PARKED at score 230 (same length): the registers of out and boxed are swapped, as are a few temporaries. */
+/* PARKED at score 115 (same length): the registers of out and boxed are swapped, as are a few temporaries. */
 #include "common.h"
 #include "field_msg.h"
 
@@ -14,7 +14,8 @@ s32 MsgTextCopy(u16 id, char *out, s32 boxed) {
     u8 code;
 
     message = MsgFind(id);
-    if (message != (u8 *)-1) {
+    start = (u8 *)-1;
+    if (message != start) {
         gWin.flags &= ~WIN_PAGE_DONE;
         script = func_001932F0(message);
         if (*script < 3) {

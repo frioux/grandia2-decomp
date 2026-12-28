@@ -1,4 +1,4 @@
-/* PARKED at score 320: same size; v0/v1 swapped around the two-byte glyph read
+/* PARKED at score 240: same size; v0/v1 swapped around the two-byte glyph read
  * and the wide-font test, and one branch-likely differs. */
 #include "common.h"
 
@@ -45,7 +45,8 @@ void func_0019FBF8(TextRender *render, s32 length) {
     if (length > 0) {
         do {
             if ((p[1] >= 0xF0) && ((count + 1) < length)) {
-                code = p[1] & 0xFF;
+                s8 high = p[1] & 0xFF;
+                code = high;
                 code = p[0] | (code << 8);
                 p += 2;
             } else
