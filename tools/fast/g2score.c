@@ -626,10 +626,47 @@ static char *slot_rules(char *text, size_t *len, int later) {
     return out;
 }
 
+/* The instruction that reads what an mtc1 just wrote stays in front of the
+ * return (compile.py's slot_rules()). Returns the new text. */
+static char *return_after_mtc1(char *text, size_t *len) {
+    char *out = NULL;
+    size_t size = 0;
+    FILE *f = open_memstream(&out, &size);
+    if (!f) return text;
+    const char *end = text + *len;
+    char reg[8], moved[8] = "";
+    for (const char *line = text; line < end;) {
+        const char *next = memchr(line, '\n', end - line);
+        next = next ? next + 1 : end;
+        size_t n = next - line;
+        if (*moved && n == 6 && !strncmp(line, "\t#nop\n", 6)) {
+            fwrite(line, 1, n, f);
+            line = next;
+            continue;
+        }
+        if (*moved && uses_register(line, end, moved) && end - next >= 7 && !strncmp(next, "\tj\t$31\n", 7)) {
+            fwrite(line, 1, n, f);
+            fputs("\t.set\tnoreorder\n\tj\t$31\n\tnop\n\t.set\treorder\n", f);
+            line = next + 7;
+            *moved = 0;
+            continue;
+        }
+        fwrite(line, 1, n, f);
+        *moved = 0;
+        if (!strncmp(line, "\tmtc1\t$", 7) && moved_register(line, n, reg) && reg[1] == 'f') strcpy(moved, reg);
+        line = next;
+    }
+    fclose(f);
+    free(text);
+    *len = size;
+    return out;
+}
+
 /* All of compile.py's fixups(). */
 static char *fixups(char *text, size_t *len, int later) {
     text = hazard_nops(text, len);
     text = slot_rules(text, len, later);
+    text = return_after_mtc1(text, len);
     return double_then_branch(text, len);
 }
 

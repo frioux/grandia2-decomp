@@ -22,7 +22,9 @@ an `mflo` in front of a `jal` with a `nop` in its slot, or the `dsll32` of a
 ## Files compiled with the later compiler
 
 Most of libm comes from `#pragma cc 991111-01`, a later build of the same
-ee-gcc 2.9. Where `fabsf` is a call, the file also needs `#pragma nobuiltin`.
+ee-gcc 2.9. Where `fabsf` is a call, the file also needs `#pragma nobuiltin`. This
+compiler writes the two `nop`s in front of a divide itself, so the fix-ups do
+not add them.
 
 ## What is never in a delay slot
 
@@ -41,6 +43,9 @@ in the source:
 The same file adds the `nop` the original assembler put between an `mtc1` or
 `mfc1` and a branch that reads the register moved, where gcc had filled the
 branch's delay slot (as it does after a `c.cond.s`).
+
+An instruction reading the register an `mtc1` just wrote is not moved into the
+slot of the return.
 
 A float instruction that gcc itself put in a slot is moved back in front of its
 branch (not for a branch-likely, which annuls the slot).

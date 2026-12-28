@@ -143,6 +143,8 @@ def slot_rules(assembly):
     assembly = re.sub(rf"(\t\.set\tnoreorder\n\t\.set\tnomacro\n)(\t(?:j|jr|jal|jalr|(?!break\t)b\w*){likely}\t.*\n)"
                       rf"({NOSLOT})", lambda m: f"{m[3]}{m[1]}{m[2]}\tnop\n", assembly)
     # and the assembler is kept from moving one into the slot itself
+    assembly = re.sub(r"(\tmtc1\t\$\w+,(\$f\d+)\n(?:\t#nop\n)?\t[a-z][\w.]*\t[^\n]*\2(?!\d)[^\n]*\n)(\tj\t\$31\n)",
+                      "\\1\t.set\tnoreorder\n\\3\tnop\n\t.set\treorder\n", assembly)
     return re.sub(rf"^({STAYS})({BRANCH})", "\\1\t.set\tnoreorder\n\\2\tnop\n\t.set\treorder\n",
                   assembly, flags=re.M)
 
