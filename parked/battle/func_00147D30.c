@@ -30,8 +30,8 @@ typedef struct  {
     s32 state;
     u8 unk4[8];
     s32 unkC;
-    f32 slide[4];
     s32 experience;
+    f32 slide[4];
     s32 bonus;
     s32 coins;
     s32 gold;
@@ -111,11 +111,13 @@ void func_00147D30(s32 arg) {
     box = &screen->boxes[0];
     box->width = 544.0f;
     box->height = 104.0f;
+//P
     box->x = 48.0f;
     box->scale = 1.0f;
     box->unk18 = 0;
     box->colors[0] = (box->colors[1] = 0xE0000020);
     box->unk14 = -1.58f;
+//E
     box->y = 1024.0f;
     box->colors[3] = 0xA04020A0;
     box->colors[2] = 0xA04020A0;

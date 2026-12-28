@@ -1,4 +1,4 @@
-/* Parked: score 145 (permuter). */
+/* Parked: score 30 (permuter). */
 #include "common.h"
 
 typedef struct  {
@@ -56,9 +56,9 @@ void func_00150C58(Actor *actor) {
                 D_001660B8[actor->index] = 0;
                 new_var = motion->frames;
                 actor->motion = motion;
-                actor->unk30 = events;
                 actor->unk34 = events;
                 actor->frame = (actor->last = 0.0f);
+                actor->unk30 = events;
                 actor->last = (actor->end = new_var - 1.0f);
                 actor->speed = 1.0f;
                 actor->unk30 = (actor->unk34 = 0);

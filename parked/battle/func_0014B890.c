@@ -1,4 +1,4 @@
-/* Parked: m2c draft made to compile. */
+/* Parked: score 8906. m2c draft made to compile (levers only), not yet worked on by hand. */
 #include "common.h"
 
 extern s32 func_0014B378();

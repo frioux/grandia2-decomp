@@ -1,4 +1,4 @@
-/* Parked: score 1420. Plays an object's two motions; the set-up stores are ordered differently. */
+/* Parked: score 1430. Plays an object's two motions; the set-up stores are ordered differently. */
 #include "common.h"
 #include "battle.h"
 

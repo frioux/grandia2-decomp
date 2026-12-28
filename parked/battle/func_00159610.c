@@ -1,4 +1,4 @@
-/* Parked: m2c draft made to compile. */
+/* Parked: score 17679. m2c draft made to compile (levers only), not yet worked on by hand. */
 #include "common.h"
 
 extern u8 jtbl_0016BFE0[];

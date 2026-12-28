@@ -1,4 +1,4 @@
-/* Parked: m2c draft made to compile. */
+/* Parked: score 11940. m2c draft made to compile (levers only), not yet worked on by hand. */
 #include "common.h"
 static f32 saved_reg_f22;
 

@@ -1,4 +1,4 @@
-/* Parked: score 1530. Differs in the order of the motion reset stores and how its zero is stored. */
+/* Parked: score 335. Differs in the order of the motion reset stores and how its zero is stored. */
 #include "common.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
@@ -114,9 +114,9 @@ void func_00152E28(Actor *actor) {
         switch (actor->sub) {
         case 0:
             actor->flags |= 4;
+            actor->unk34 = 0;
             SetMotion(actor, data->motion, data->unk88, 0.0f);
             func_0010C908(actor, func_0010C130(actor, 0x401, 0));
-            actor->unk34 = 0;
             actor->unk30 = 0;
             actor->last = actor->end = (f32)actor->motion->frames - 1.0f;
             actor->sub++;

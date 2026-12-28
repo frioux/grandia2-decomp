@@ -1,4 +1,4 @@
-/* Parked: score 305 (permuter). A creature's hit reaction; the order of the animation set-up stores differs. */
+/* Parked: score 140 (permuter). A creature's hit reaction; the order of the animation set-up stores differs. */
 #include "common.h"
 
 typedef struct  {
@@ -60,11 +60,11 @@ void func_00152B18(Actor *actor) {
                 actor->anim = record->anim;
                 new_var = actor->anim->length;
                 actor->loop = record->loop;
-                actor->frame = (actor->end = 0.0f);
                 actor->loopStart = record->loop;
+                actor->loopStart = 0;
+                actor->frame = (actor->end = 0.0f);
                 actor->end = new_var - 1.0f;
                 actor->step++;
-                actor->loopStart = 0;
                 actor->unk84 = 0;
                 actor->timer = 0;
                 do {
@@ -73,8 +73,8 @@ void func_00152B18(Actor *actor) {
                 actor->last = actor->end;
             case 1:
                 if (actor->timer >= 10) {
-                actor->step++;
                 actor->offset[2] = (actor->offset[1] = (actor->offset[0] = 0.0f));
+                actor->step++;
             } else {
                 ShakeOffset(actor, (5.0f - (actor->timer * 0.5f)) * ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(actor->angle), 0.0f, (5.0f - (actor->timer * 0.5f)) * ((f32 (*)(s32)) (*((s32 *) 0x100598)))(actor->angle));
             }

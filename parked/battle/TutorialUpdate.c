@@ -1,4 +1,4 @@
-/* Parked: score 60. One store (the mark mode) comes earlier than in the disc. */
+/* Parked: score 40. One store (the mark mode) comes earlier than in the disc. */
 #include "common.h"
 
 typedef struct {
@@ -8,9 +8,9 @@ typedef struct {
 } TutorialGauge;
 
 typedef struct {
-    s32 mode;
-    s32 timer;
     s32 unk8;
+    s32 timer;
+    s32 mode;
     f32 x;
     f32 y;
     f32 width;

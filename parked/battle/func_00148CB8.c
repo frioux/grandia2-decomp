@@ -1,4 +1,4 @@
-/* Parked: m2c draft made to compile. */
+/* Parked: score 60357. m2c draft made to compile (levers only), not yet worked on by hand. */
 #include "common.h"
 
 extern u8 D_00161AC0;

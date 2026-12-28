@@ -1,4 +1,4 @@
-/* Parked: m2c draft made to compile. */
+/* Parked: score 17006. m2c draft made to compile (levers only), not yet worked on by hand. */
 #include "common.h"
 typedef struct U U;
 struct U { s32 unk0; u8 p4[0xC]; struct U *unk10; s32 unk14; u8 p18[0x30]; s32 unk48; u8 p4C[0x18]; s32 unk64; u8 p68[0xB8]; s32 unk120; u8 p124[0x18]; s32 unk13C; u8 p140[0x4]; s32 unk144; u8 p148[0x2C]; s32 unk174; u8 p178[0x48]; s32 unk1C0; u8 end[0x254-0x1C4]; };
