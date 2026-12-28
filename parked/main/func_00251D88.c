@@ -2,10 +2,13 @@
 #include "common.h"
 
 void func_00251D88(u8 *dst, const u8 *src) {
-    u8 *end = dst + ((u32) ((((src[0] << 24) | (src[1] << 0x8)) | (src[2] << 0x10)) | src[3]));
+    u8 *end = dst;
     const u8 *in = src + 4;
     s32 bits = 0;
     s32 control;
+    s32 temp_new;
+    temp_new = src[2];
+    end += (u32) ((((src[0] << 24) | (src[1] << 0x10)) | (temp_new << 0x8)) | src[3]);
     while (dst < end) {
         s32 value;
         if ((--bits) <= 0) {
