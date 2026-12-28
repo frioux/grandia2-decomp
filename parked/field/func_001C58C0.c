@@ -2,72 +2,9 @@
  * the registers of the list and the open flags and the order of a few stores
  * differ. */
 #include "common.h"
+#include "field_draw.h"
 
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-} NJS_POINT3;
-typedef struct  {
-    f32 x;
-    f32 y;
-} NJS_POINT2;
-typedef struct NJS_TEXLIST NJS_TEXLIST;
-typedef struct  {
-    s16 sx;
-    s16 sy;
-    s16 cx;
-    s16 cy;
-    s16 u1;
-    s16 v1;
-    s16 u2;
-    s16 v2;
-    s16 texid;
-    u16 attr;
-} NJS_TEXANIM;
-typedef struct  {
-    NJS_POINT3 p;
-    f32 sx;
-    f32 sy;
-    s32 ang;
-    NJS_TEXLIST *tlist;
-    NJS_TEXANIM *tanim;
-} NJS_SPRITE;
-typedef struct  {
-    NJS_POINT2 *p;
-    void *col;
-    void *tex;
-    u32 num;
-} NJS_POINT2COL;
-typedef struct  {
-    f32 unk0;
-    f32 unk4;
-    f32 x;
-    f32 y;
-    f32 spriteY;
-} ScreenScale;
-extern ScreenScale gScreenScale[];
-extern s32 gScreenScaleIndex;
-
-typedef struct  {
-    s32 unk0;
-    s32 width;
-    s32 height;
-    f32 x;
-    f32 y;
-    f32 alpha;
-    f32 pri;
-} MenuWindow;
-typedef struct  {
-    MenuWindow window;
-    f32 dx;
-    f32 dy;
-    s32 frames;
-} MovingWindow;
-void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
-void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);
-s32 SplitDigits(s32 value, u8 *digits);
-typedef struct  {
+typedef struct {
     void *texture;
     s32 page;
     s32 width;
@@ -77,27 +14,32 @@ typedef struct  {
     s32 stride;
     void *text;
 } TextRender;
-typedef struct  {
+
+typedef struct {
     void *filename;
     u32 attr;
     u32 texaddr;
 } TexName;
-typedef struct  {
+
+typedef struct {
     TexName *textures;
     u32 count;
 } TexList;
 typedef f32 Spot[8][2];
-typedef struct  {
+
+typedef struct {
     f32 x;
     f32 y;
     f32 toX;
     f32 toY;
 } Scroll;
-typedef struct  {
+
+typedef struct {
     NJS_POINT2 trail[16];
     NJS_POINT2 target;
     NJS_POINT2 base;
 } Cursor;
+
 extern s8 D_00238625;
 extern s32 D_0023A354;
 extern f32 D_00238614;
@@ -149,7 +91,7 @@ s32 func_001C58C0(void) {
     s32 *open;
     switch (D_00238625) {
         case 0:
-            (*((s32 (**)(s32)) 0x1003A4))(D_0023A354);
+            (*(s32 (**)(s32))0x1003A4)(D_0023A354);
             D_00246C48 = 0;
             D_00246C30 = 1;
             D_00238618 = (D_00246C38.x = (D_0023861C = (D_00246C38.y = 0.0f)));
@@ -158,9 +100,9 @@ s32 func_001C58C0(void) {
             D_00246C18 = FieldHeapAlloc(0x40);
             D_00246C1C = FieldHeapAlloc(0x40);
             D_00246C20 = FieldHeapAlloc(0x40);
-            (*((void (**)(s32 *, s32, s32)) 0x10199C))(D_00246C18, 0, 0x40);
-            (*((void (**)(s32 *, s32, s32)) 0x10199C))(D_00246C1C, 0, 0x40);
-            (*((s32 (**)(s32 *, s32, s32)) 0x10199C))(D_00246C20, 0, 0x40);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(D_00246C18, 0, 0x40);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(D_00246C1C, 0, 0x40);
+            (*(s32 (**)(s32 *, s32, s32))0x10199C)(D_00246C20, 0, 0x40);
             D_00246C28 = 0;
             D_00246C24 = 0;
             D_00246C2C = ScriptVarRead(1, 0x104);
@@ -182,7 +124,7 @@ s32 func_001C58C0(void) {
             size = FieldReadSectors(read) << 11;
             copy = FieldHeapAlloc(size);
             data = FieldReadData(read);
-            (*((void (**)(s32 *, void *, s32)) 0x1007B4))(copy, data, size >> 5);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(copy, data, size >> 5);
             FieldHeapFree(data);
             D_00238628 = copy;
             FieldReadFree(read);
@@ -197,8 +139,8 @@ s32 func_001C58C0(void) {
             break;
         case 5:
             for (i = 0; i < 16; i++) {
-            (*((s32 (**)(u8 *, s32, s32, s32, s32)) 0x100A18))(D_00236E84 + (i * 0x2C), D_00236E78, 0x8902, 0x200, 0x20);
-            (*((s32 (**)(TexName *, u8 *, u32, s32)) 0x100A20))(&D_00239B70[i], D_00236E84 + (i * 0x2C), 0x8A100000 + i, 0x40800000);
+            (*(s32 (**)(u8 *, s32, s32, s32, s32))0x100A18)(D_00236E84 + (i * 0x2C), D_00236E78, 0x8902, 0x200, 0x20);
+            (*(s32 (**)(TexName *, u8 *, u32, s32))0x100A20)(&D_00239B70[i], D_00236E84 + (i * 0x2C), 0x8A100000 + i, 0x40800000);
         }
             D_002397D8.textures = D_00239B70;
             D_002397D8.count = 16;
@@ -225,7 +167,7 @@ s32 func_001C58C0(void) {
                     D_00236DF9 = 0xE;
                 }
                 open++;
-                (*((void (**)(s32 *, s32, s32)) 0x10199C))(buf, 0, 0x40);
+                (*(void (**)(s32 *, s32, s32))0x10199C)(buf, 0, 0x40);
                 n = MsgTextCopy(i - 0x1FFF, buf, 1);
                 D_00246C60[D_00246C28] = n;
                 render.page = D_00246C24;
@@ -247,7 +189,7 @@ s32 func_001C58C0(void) {
                 TextRender render;
                 u8 after[0x40];
                 D_00236DF9 = 0x3F;
-                (*((void (**)(s32 *, s32, s32)) 0x10199C))(buf, 0, 0x40);
+                (*(void (**)(s32 *, s32, s32))0x10199C)(buf, 0, 0x40);
                 n = MsgTextCopy(i - 0x1FFF, buf, 1);
                 render.texture = &D_002397D8;
                 render.page = count + 8;

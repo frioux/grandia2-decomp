@@ -1,85 +1,24 @@
-/* Score 430: the equipment screen. Structure matches; the order of a few loads
- * and of the sprite stores in the figure loop differ. */
+/* Score 345: the equipment screen. Same size; the two loads and stores that set
+ * the figure's x in the loop, and three branch offsets, differ. */
 #include "common.h"
+#include "field_draw.h"
 
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-} NJS_POINT3;
-typedef struct  {
-    f32 x;
-    f32 y;
-} NJS_POINT2;
-typedef struct NJS_TEXLIST NJS_TEXLIST;
-typedef struct  {
-    s16 sx;
-    s16 sy;
-    s16 cx;
-    s16 cy;
-    s16 u1;
-    s16 v1;
-    s16 u2;
-    s16 v2;
-    s16 texid;
-    u16 attr;
-} NJS_TEXANIM;
-typedef struct  {
-    NJS_POINT3 p;
-    f32 sx;
-    f32 sy;
-    s32 ang;
-    NJS_TEXLIST *tlist;
-    NJS_TEXANIM *tanim;
-} NJS_SPRITE;
-typedef struct  {
-    NJS_POINT2 *p;
-    void *col;
-    void *tex;
-    u32 num;
-} NJS_POINT2COL;
-typedef struct  {
-    f32 unk0;
-    f32 unk4;
-    f32 x;
-    f32 y;
-    f32 spriteY;
-} ScreenScale;
-extern ScreenScale gScreenScale[];
-extern s32 gScreenScaleIndex;
-
-typedef struct  {
-    s32 unk0;
-    s32 width;
-    s32 height;
-    f32 x;
-    f32 y;
-    f32 alpha;
-    f32 pri;
-} MenuWindow;
-typedef struct  {
-    MenuWindow window;
-    f32 dx;
-    f32 dy;
-    s32 frames;
-} MovingWindow;
-void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
-void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);
-s32 SplitDigits(s32 value, u8 *digits);
-typedef struct  {
+typedef struct {
     u8 pad0[0x12];
     s8 level;
     u8 pad13[0x21];
     s16 stat[4];
     u8 pad3C[0x30];
 } Member;
-typedef struct  {
+
+typedef struct {
     f32 x;
     f32 y;
     s16 unk8;
     s16 side;
 } MemberPlace;
-typedef struct  {
+
+typedef struct {
     s32 value;
     s32 digits;
     s32 padding;
@@ -88,20 +27,24 @@ typedef struct  {
     s32 wide;
     s32 suffix;
 } Number;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x28];
     MovingWindow items;
     MovingWindow info;
     u8 pad78[0x28];
     MovingWindow help;
 } Screen;
-typedef struct  {
+
+typedef struct {
     MenuWindow window[10];
 } Windows;
-typedef struct  {
+
+typedef struct {
     s16 id;
     s16 unk2;
 } Item;
+
 extern Windows D_00240300;
 extern s32 D_002372C0[];
 extern s32 D_002373A0[];
@@ -128,20 +71,24 @@ extern void func_001BFD38(MovingWindow *window, s32 style);
 
 void func_001AF0A8(void) {
     Windows windows = D_00240300;
-    Screen *screen = D_0023848C;
+    Screen *screen;
     NJS_SPRITE sprite;
     MemberPlace place;
     Member buf[2];
     Number number;
     MovingWindow w;
-    s32 who = D_002372C0[0x30 / 4];
-    s32 slot = D_002372C0[0x34 / 4];
-    s32 row = D_002372C0[0x38 / 4];
+    s32 who;
+    s32 slot;
+    s32 row;
     Member *m = D_0023A360;
     s32 state;
     s32 i;
     s32 diff;
     f32 step;
+    who = D_002372C0[0x30 / 4];
+    slot = D_002372C0[0x34 / 4];
+    row = D_002372C0[0x38 / 4];
+    screen = D_0023848C;
     m += D_002373A0[who];
     state = D_002373C0[who];
     switch (D_002397EC) {
@@ -163,11 +110,11 @@ void func_001AF0A8(void) {
             place.y = screen->items.window.y;
             place.side = 0;
             func_001B9518(&place, state, who, m->level);
-            (*((void (**)(void *, void *, s32)) 0x1019A0))(&buf[0], m, sizeof(Member));
+            (*(void (**)(void *, void *, s32))0x1019A0)(&buf[0], m, sizeof(Member));
             func_001C9288(&buf[0], 0, 0, 0, 3);
             func_001C8998(&buf[0], -1, 0, 3);
             if (D_002397EC == 0x2200) {
-            (*((void (**)(void *, void *, s32)) 0x1019A0))(&buf[1], m, sizeof(Member));
+            (*(s32 (**)(void *, void *, s32))0x1019A0)(&buf[1], m, sizeof(Member));
             func_001C9288(&buf[1], 0, 0, 0, 3);
             func_001C8998(&buf[1], slot, D_00237398[(slot << 8) + row].id, 0);
         }
@@ -178,7 +125,7 @@ void func_001AF0A8(void) {
             sprite.tlist = &D_002397D0;
             sprite.tanim = D_002410E0;
             D_00237BE8[2].texid++;
-            sprite.p.x += 60.0f;
+            sprite.p.x = *(volatile f32 *)&sprite.p.x + 60.0f;
             sprite.p.y = screen->items.window.y + (i * 0x18);
             switch (i) {
                 case 0:
@@ -241,16 +188,16 @@ void func_001AF0A8(void) {
             func_001B9E58(&buf[0], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
         }
             if (D_002397EC == 0x2100) {
-            (*((void (**)(void *, void *, s32)) 0x1019A0))(&w, &screen->info, sizeof(MovingWindow));
+            (*(void (**)(void *, void *, s32))0x1019A0)(&w, &screen->info, sizeof(MovingWindow));
             w.window.height = 0;
             w.window.y += 40.0f;
             func_001BFD38(&w, 0);
         }
-            (*((void (**)(void *, void *, s32)) 0x1019A0))(&w, &screen->items, sizeof(MovingWindow));
+            (*(void (**)(void *, void *, s32))0x1019A0)(&w, &screen->items, sizeof(MovingWindow));
             w.window.height = 0;
             w.window.y += 112.0f;
             func_001BFD38(&w, 0);
-            (*((void (**)(void *, void *, s32)) 0x1019A0))(&w, &screen->help, sizeof(MovingWindow));
+            (*(void (**)(void *, void *, s32))0x1019A0)(&w, &screen->help, sizeof(MovingWindow));
             w.window.height = 0;
             w.window.y += 40.0f;
             func_001BFD38(&w, 0);

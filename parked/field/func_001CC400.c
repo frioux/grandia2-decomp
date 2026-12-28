@@ -3,30 +3,34 @@
  * differ. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
     s32 floor;
     f32 length;
 } Point;
-typedef struct  {
+
+typedef struct {
     s32 head;
     u32 count;
 } Trail;
-typedef struct  {
+
+typedef struct {
     u8 pad0[1];
     u8 flags;
     u8 pad2[0x42];
     Trail *trail;
 } Party;
-typedef struct  {
+
+typedef struct {
     u8 pad0[8];
     f32 pos[3];
     u8 pad14[0x24];
     s16 floor;
 } Model;
-typedef struct  {
+
+typedef struct {
     u8 pad0[6];
     s16 kind;
     u16 flags;
@@ -37,6 +41,7 @@ typedef struct  {
     s32 heading;
     Model *model;
 } Member;
+
 extern Party *func_001CBB48(void);
 extern s16 func_001CBB58(void);
 extern Member *func_001CEE38(s32 index);
@@ -98,7 +103,7 @@ void func_001CC400(Party *arg0) {
         dy = p->y - m->model->pos[1];
         dx = p->x - m->model->pos[0];
         dz = p->z - m->model->pos[2];
-        (*((f32 (**)(f32)) 0x101994))((dx * dx) + (dz * dz));
+        (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
         if ((D_00246D60->flags & 1) || (m->speed >= 0.1f)) {
             func_001CF5F0(D_00246D60->trail, m->model->pos, m->model->floor);
             moving = 1;
@@ -161,7 +166,7 @@ void func_001CC400(Party *arg0) {
                         dx = px - m->model->pos[0];
                         dy = py - m->model->pos[1];
                         dz = pz - m->model->pos[2];
-                        dist = (*((f32 (**)(f32)) 0x101994))((dx * dx) + (dz * dz));
+                        dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
                         if (dist < 0.1f) {
                             if ((--place) == 0) {
                                 goto next;
@@ -173,7 +178,7 @@ void func_001CC400(Party *arg0) {
                             dx = px - m->model->pos[0];
                             dy = py - m->model->pos[1];
                             dz = pz - m->model->pos[2];
-                            dist = (*((f32 (**)(f32)) 0x101994))((dx * dx) + (dz * dz));
+                            dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
                         }
                         if (dist <= move) {
                             move -= dist;
@@ -185,7 +190,7 @@ void func_001CC400(Party *arg0) {
                                     dx = p->x - px;
                                     dz = p->z - pz;
                                     dy = p->y - py;
-                                    dist = (*((f32 (**)(f32)) 0x101994))((dx * dx) + (dz * dz));
+                                    dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
                                     if (move < dist) {
                                         break;
                                     }
