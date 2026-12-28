@@ -43,9 +43,9 @@ extern Skill1C9D80 *D_0023A384;
 
 s32 func_001C9D80(s16 id, s16 slot) {
     Item1C9D80 *items = D_0023A368;
-    Pack1C9D80 *pack = D_0023A358;
+    Pack1C9D80 *pack;
     Set1C9D80 *sets = D_0023A378;
-    Skill1C9D80 *skills = D_0023A384;
+    Skill1C9D80 *skills;
     Set1C9D80 *set;
     Skill1C9D80 *skill;
     s32 total;
@@ -53,6 +53,8 @@ s32 func_001C9D80(s16 id, s16 slot) {
     s32 level;
     u8 currency;
 
+    pack = D_0023A358;
+    skills = D_0023A384;
     if (items[id].book == 0xFFFFFFFF) {
         goto fail;
     }

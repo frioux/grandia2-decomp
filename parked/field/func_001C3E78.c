@@ -86,13 +86,14 @@ void func_001C3E78(void) {
     NJS_SPRITE sprite;
     f32 a;
     f32 b;
-    SaveItems *save = D_0023A358;
+    SaveItems *save;
     s32 selling = D_00246BCC;
-    MovingWindow *window;
+    MovingWindow *window = D_0023848C;
     s32 i;
+
     sprite.tanim = D_00238370;
+    save = D_0023A358;
     sprite.tlist = &D_002397D0;
-    window = D_0023848C;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

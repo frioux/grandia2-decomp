@@ -42,8 +42,8 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
     f32 sx;
     f32 sy;
     f32 sz;
-    f32 px;
     f32 py;
+    f32 px;
     f32 pz;
     f32 nx;
     f32 ny;
@@ -56,6 +56,7 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
     s32 hits;
     s32 turned;
     s32 r = 1;
+
     turned = 1;
     if (!(flags & 4)) {
         turned = 0;
