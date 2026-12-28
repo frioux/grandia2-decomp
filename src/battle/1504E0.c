@@ -1,4 +1,3 @@
-/* Parked: score 380. */
 #include "common.h"
 
 typedef struct  {
@@ -65,7 +64,7 @@ extern s32 D_00164ACC;
 extern s32 D_00165640;
 extern s32 D_00165648;
 extern s32 D_00161884;
-extern View *D_001656E8;
+extern View D_001656E8;
 extern s32 D_0016B978[];
 extern u8 D_0016B9C8[][0x28];
 extern void func_0010C1B0(Actor *);
@@ -160,14 +159,14 @@ void func_001504E0(Actor *actor) {
                 VoicePlayStored();
                 SetMotion(actor, data->charge, data->chargeArg, 0.0f);
                 actor->timer = 0;
-                actor->goal.x = D_001656E8->x;
+                actor->goal.x = D_001656E8.x;
                 actor->sub++;
                 actor->goal.y = 0;
                 do {
             }
             while (0);
                 do {
-                actor->goal.z = D_001656E8->z;
+                actor->goal.z = D_001656E8.z;
             }
             while (0);
             case 1:

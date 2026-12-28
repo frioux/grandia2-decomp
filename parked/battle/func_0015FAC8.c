@@ -63,16 +63,44 @@ void *func_0015FAC8(u8 *file) {
     s32 k;
 
     for (i = 0; i < elf->phnum; i++) {
+//{
         ElfProgram *program = (ElfProgram *)(file + (elf->phentsize * i + elf->phoff));
+//|
+        ElfProgram *program = (ElfProgram *)(elf->phentsize * i + elf->phoff + file);
+//|
+        ElfProgram *program = (ElfProgram *)((elf->phentsize * i + elf->phoff) + (u32)file);
+//|
+        ElfProgram *program = (ElfProgram *)&file[elf->phentsize * i + elf->phoff];
+//}
 
+//{
         if (program->type == 1 && program->filesz != 0) {
+//|
+        if (1 == program->type && program->filesz != 0) {
+//}
+//{
             text = file + program->offset;
+//|
+            text = program->offset + file;
+//}
         }
     }
+//{
     section = (ElfSection *)(file + (elf->shentsize * elf->shstrndx + elf->shoff));
+//|
+    section = (ElfSection *)(elf->shentsize * elf->shstrndx + elf->shoff + file);
+//|
+    section = (ElfSection *)&file[elf->shentsize * elf->shstrndx + elf->shoff];
+//}
     names = file + section->offset;
     for (k = 0; k < elf->shnum; k++) {
+//{
         section = (ElfSection *)(file + (elf->shentsize * k + elf->shoff));
+//|
+        section = (ElfSection *)(elf->shentsize * k + elf->shoff + file);
+//|
+        section = (ElfSection *)&file[elf->shentsize * k + elf->shoff];
+//}
         if ((*(s32 (**)(void *, void *, s32))0x1019B0)(D_0016C248, names + section->name, 5) == 0) {
             u8 *rels = file + section->offset;
 
