@@ -23,17 +23,20 @@ f32 func_00212198(S212198 *tween) {
     }
     tween->wait--;
     if (tween->wait <= 0) {
+//P
         t = (f32)tween->time / (f32)tween->duration;
         tween->wait = tween->period;
+//E
         switch (tween->mode) {
         case 0:
             tween->offset = tween->distance * t;
             break;
         case 1:
-            tween->offset = tween->distance * (f32)((1.0f - (*(f32 (**)(f32))0x10192C)(t * 3.141592)) * 0.5);
+            tween->offset = tween->distance * (f32)((-(*(f32 (**)(f32))0x10192C)(t * 3.141592) + 1.0f) * 0.5);
             break;
         case 2:
-            tween->offset = tween->distance * (1.0f - (*(f32 (**)(f32))0x10192C)(t * 1.570796));
+            t = -(*(f32 (**)(f32))0x10192C)(t * 1.570796) + 1.0f;
+            tween->offset = tween->distance * t;
             break;
         case 3:
             tween->offset = tween->distance * (*(f32 (**)(f32))0x101978)(t * 1.570796);
