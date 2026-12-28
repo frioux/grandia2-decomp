@@ -1622,7 +1622,7 @@ class Decompiler:
         found = walk(x, y)
         return found and found[0]
 
-    def compare_chain(self, i, state):
+    def compare_chain(self, i, state, follow=True):
         """A switch on few or scattered values: tests of one register, which
         stays loaded, then a jump to the default. ({label: values}, value
         expression, default, where the tests end) or None."""
@@ -1697,7 +1697,7 @@ class Decompiler:
                     taken, fall = (under, over) if below else (over, under)
                     if less is None or below is None:
                         taken = fall = (None, None)
-                    if tests(goal) and not (ins[goal][1] == "b" and None not in taken):
+                    if tests(goal) and not (ins[goal][1] == "b" and (not follow or None not in taken)):
                         paths.append((goal, *taken))
                     else:
                         ranges.append((goal, *taken))
@@ -1739,6 +1739,8 @@ class Decompiler:
         if value.kind in ("cmp", "not", "&&", "||", "dpcmp") \
                 or "nochain" in self.style and [len(v) for v in cases.values()] == [1]:
             return None
+        if follow and min(cases) < finished:     # the default is a jump of its own, not more tests
+            return self.compare_chain(i, state, False)
         state.fresh.pop(register, None)
         return cases, value, default, finished
 
