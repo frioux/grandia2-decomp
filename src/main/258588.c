@@ -83,3 +83,86 @@ void func_002585F8(Rect *r, f32 depth) {
         __th_PolygonEntry(texture, 4, v, 2, temp_new);
     }
 }
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+    f32 h;
+    f32 dx;
+    f32 dy;
+    f32 unk1C;
+    f32 u;
+    f32 v;
+    f32 uw;
+    f32 vh;
+    f32 uo;
+    f32 vo;
+} Sprite;
+
+/* Draw a textured quad in screen coordinates, unless none of it shows. */
+void func_00258810(Sprite *s) {
+    Vertex q[4];
+    f32 ox = (f32)D_002E7184 + 2048.0f;
+    f32 x = s->x;
+    f32 y = s->y;
+    f32 x1 = x + s->w;
+    f32 y1 = y + s->h;
+    f32 x2 = x1 + s->dx;
+    f32 y2 = y1 + s->dy;
+    f32 oy;
+    f32 z;
+    s32 entry = 0;
+
+    if (x + ox < 0.0f || x2 + ox > 4095.9375f) {
+        return;
+    }
+    oy = (f32)D_002E7188 + 2048.0f;
+    if (y + oy < 0.0f || y2 + oy > 4095.9375f) {
+        return;
+    }
+    if (x < 0.0f && x2 < 0.0f) {
+        return;
+    }
+    if (y < 0.0f && y2 < 0.0f) {
+        return;
+    }
+    if (x > 640.0f && x2 > 640.0f) {
+        return;
+    }
+    if (y > 480.0f && y2 > 480.0f) {
+        return;
+    }
+    z = func_0026A9B8(s->z);
+    q[0].x = s->x;
+    q[0].y = s->y;
+    q[0].z = z;
+    q[0].u = s->u;
+    q[0].v = s->v;
+    q[0].color = D_002E7500;
+    q[1].x = s->x + s->w;
+    q[1].y = s->y + s->h;
+    q[1].z = z;
+    q[1].u = s->u + s->uw;
+    q[1].v = s->v + s->vh;
+    q[1].color = D_002E7500;
+    q[2].x = s->x + s->dx;
+    q[2].y = s->y + s->dy;
+    q[2].z = z;
+    q[2].u = s->u + s->uo;
+    q[2].v = s->v + s->vo;
+    q[2].color = D_002E7500;
+    q[3].x = s->x + s->w + s->dx;
+    q[3].y = s->y + s->h + s->dy;
+    q[3].z = z;
+    q[3].u = s->u + s->uw + s->uo;
+    q[3].v = s->v + s->vh + s->vo;
+    q[3].color = D_002E7500;
+    if (D_002E74FC != -1) {
+        entry = func_00273410(D_002E74FC);
+    }
+    if (entry != 0) {
+        __th_PolygonEntry(entry, 10, q, 4, D_002E74F8 & 2);
+    }
+}
