@@ -1,4 +1,4 @@
-/* score 250: the set-up of the corners is scheduled differently. */
+/* score 245: the set-up of the corners is scheduled differently. */
 #include "common.h"
 /* G: 8 */
 
@@ -6,7 +6,7 @@ extern s32 D_00401908;
 extern s32 D_0040190C;
 
 u64 *func_002908C8(u64 *packet, s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b) {
-    s32 x1 = (x + 0x800) - (D_00401908 >> 1);
+    s32 x1 = (u8)(x + 0x800) - (D_00401908 >> 1);
     s32 y1 = ((y >> 1) + 0x800) - (D_0040190C >> 2);
     s32 x2 = (x1 + w) << 4;
     s32 y2 = (y1 + (h >> 1)) << 4;
@@ -32,7 +32,7 @@ u64 *func_002908C8(u64 *packet, s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b) {
     ((u32 *) packet)[24] = x1;
     ((u32 *) packet)[25] = y1;
     ((u32 *) packet)[26] = 0xFFFFFF;
-    ((u32 *) packet)[27] = 0;
+    (u32)((u32 *) packet)[27] = 0;
     ((u32 *) packet)[28] = r;
     ((u32 *) packet)[29] = g;
     ((u32 *) packet)[30] = b;
