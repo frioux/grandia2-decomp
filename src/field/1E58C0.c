@@ -5,7 +5,7 @@ extern f32 *D_00246F2C;
 f32 func_001E5448(s32, f32 *, s32, f32 *, s32);
 
 /* The length of each step of a spline, for moving along it at a set speed. */
-void func_001E58C0(s32 h, f32 **y, s32 n, f32 **m) {
+void MapSplineStepLengths(s32 h, f32 **y, s32 n, f32 **m) {
     f32 px, py, pz;
     f32 x, yy, z;
     f32 dx, dy, dz;

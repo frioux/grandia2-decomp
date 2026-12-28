@@ -53,7 +53,7 @@ typedef struct CamScrPath {
 
     s16 frame;
 } CamScrPath;
-s32 func_001E4898(FldPath *);
+s32 MapPathBuild(FldPath *);
 void func_002124A8(CamScrPath *arg0, s16 arg1) {
     s32 i;
     s32 found;
@@ -66,7 +66,7 @@ void func_002124A8(CamScrPath *arg0, s16 arg1) {
             break;
         }
     }
-    if (found < 0 || (r = func_001E4898(&D_0023953C[found])) < 0) {
+    if (found < 0 || (r = MapPathBuild(&D_0023953C[found])) < 0) {
         arg0->active = 0;
         return;
     }

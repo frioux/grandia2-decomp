@@ -90,10 +90,10 @@ void func_0019E508(u8, u8);
 void func_0019F220(DigitDraw *draw);
 void func_001A08A8(s32, s32, s32);
 s32 func_001B7058(s32 value, u8 *digits, s32 size);
-ActorAnim *func_001E3AC8(s32 actor);
-void func_001E4248(s16 actor);
-s8 *func_001F2B88(s32 actor);
-void func_001F3110(s16 actor);
+ActorAnim *OccFindById(s32 actor);
+void OccWakeById(s16 actor);
+s8 *OccsFindById(s32 actor);
+void OccsWakeById(s16 actor);
 
 /* `next` is what MsgReadChar read ahead; it is not used. */
 void MsgPageCode(u8 code, u16 next) {
@@ -128,15 +128,15 @@ void MsgPageCode(u8 code, u16 next) {
         arg[1] = *p++;
         switch (arg[0]) {
         case 0:
-            func_001E4248(D_00236E12 + arg[1]);
+            OccWakeById(D_00236E12 + arg[1]);
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 1:
-            func_001F3110(D_00236E12 + arg[1]);
+            OccsWakeById(D_00236E12 + arg[1]);
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 2: {
-            ActorAnim *anim = func_001E3AC8(D_00236E12 + arg[1]);
+            ActorAnim *anim = OccFindById(D_00236E12 + arg[1]);
 
             if (anim != NULL && (anim->flags & 0x10)) {
                 p -= 3;
@@ -147,7 +147,7 @@ void MsgPageCode(u8 code, u16 next) {
             break;
         }
         case 3: {
-            s8 *busy = func_001F2B88(D_00236E12 + arg[1]);
+            s8 *busy = OccsFindById(D_00236E12 + arg[1]);
 
             if (busy != NULL && *busy) {
                 p -= 3;

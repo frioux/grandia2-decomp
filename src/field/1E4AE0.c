@@ -28,7 +28,7 @@ typedef struct MapPathWork {
 } MapPathWork;
 extern MapPathWork *D_002390EC;
 extern s32 D_00246F14;
-s32 func_001E4AE0(void) {
+s32 MapPathStoreBig(void) {
     s32 i;
     s32 slot;
     s32 ret;

@@ -2,7 +2,7 @@
 
 extern void *D_0023934C[];
 
-void func_001F3008(s16 arg0) {
+void OccsWake(s16 arg0) {
     s32 temp_a2;
     void *temp_a1;
     void *temp_v0;

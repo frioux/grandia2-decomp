@@ -84,17 +84,17 @@ typedef struct Chr {
 } Chr;
 
 extern OccsTable *D_0023934C;
-s32 func_001F3170(OccCond *);
-s32 func_001E41B8(s32);
+s32 OccCondCheck(OccCond *);
+s32 OccIsActive(s32);
 Chr *func_001CEE38(s32);
 EvtArea *func_001E1B18(s16);
 f32 func_001F35D8(f32 *, f32 *);
-void func_001E4080(s16);
-void func_001F3008(s16);
+void OccWake(s16);
+void OccsWake(s16);
 void func_00207828(s32, s32);
 s32 func_001E20D0(s16);
 
-void func_001F2BE8(void) {
+void OccsUpdate(void) {
     s32 i;
     s32 j;
     s32 idx;
@@ -111,7 +111,7 @@ void func_001F2BE8(void) {
             case 0:
                 break;
             case 1:
-                if (func_001F3170(&it->cond) == 0) {
+                if (OccCondCheck(&it->cond) == 0) {
                     it->state = 0;
                     it->flags &= ~0x10;
                     break;
@@ -127,7 +127,7 @@ void func_001F2BE8(void) {
                         }
                         break;
                     } else if (it->cmds[idx].op == 2) {
-                        if (func_001E41B8(it->cmds[idx].arg) != 0) {
+                        if (OccIsActive(it->cmds[idx].arg) != 0) {
                             break;
                         }
                         idx++;
@@ -136,7 +136,7 @@ void func_001F2BE8(void) {
                         if (it->cmds[a].op != 0x101) {
                             idx++;
                         } else {
-                            if (func_001E41B8(it->cmds[a].arg) != 0) {
+                            if (OccIsActive(it->cmds[a].arg) != 0) {
                                 break;
                             }
                             idx++;
@@ -152,9 +152,9 @@ void func_001F2BE8(void) {
                         }
                         idx++;
                     } else if (it->cmds[idx].op == 0x101) {
-                        func_001E4080(it->cmds[idx++].arg);
+                        OccWake(it->cmds[idx++].arg);
                     } else if (it->cmds[idx].op == 0x102) {
-                        func_001F3008(it->cmds[idx++].arg);
+                        OccsWake(it->cmds[idx++].arg);
                     } else if (it->cmds[idx].op == 0) {
                         idx++;
                     } else {
@@ -181,9 +181,9 @@ void func_001F2BE8(void) {
                 break;
             }
         } else {
-            if ((it->flags & 0x82) == 2 && func_001F3170(&it->cond) == 1) {
+            if ((it->flags & 0x82) == 2 && OccCondCheck(&it->cond) == 1) {
                 it->flags |= 0x80;
-                func_001F3008(i);
+                OccsWake(i);
             }
             a = func_001E20D0(it->areaId);
             found = 0;
@@ -198,7 +198,7 @@ void func_001F2BE8(void) {
                     }
                 }
                 if (!found) {
-                    func_001F3008(i);
+                    OccsWake(i);
                 } else {
                     func_001E1B18(it->areaId)->result &= ~1;
                 }

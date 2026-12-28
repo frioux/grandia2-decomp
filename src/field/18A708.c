@@ -88,11 +88,11 @@ extern s32 D_00236BBC;
 extern s32 D_00246640;
 extern s32 D_00246644;
 
-s32 func_001E3B08(void);
-Occasion *func_001E3AA8(s32 index);
-void func_001E4080(s16 index);
-void func_001E40D8(s16 index);
-void func_001E4128(s16 index);
+s32 OccGetCount(void);
+Occasion *OccGet(s32 index);
+void OccWake(s16 index);
+void OccStopLoop(s16 index);
+void OccSleep(s16 index);
 s32 func_0020DD80(s16 id);
 s32 func_00216C98(s32 model, s16 bone);
 void func_00189878(s32 model, Vector *out);
@@ -103,8 +103,8 @@ void func_0018A028(s32 node, Vector *out);
 void func_0018A200(s32 node, Vector *out);
 
 void DebugOccPage(void) {
-    s32 count = func_001E3B08();
-    Occasion *occasion = func_001E3AA8(D_00236BBC);
+    s32 count = OccGetCount();
+    Occasion *occasion = OccGet(D_00236BBC);
     Vector position;
     Vector followed;
 
@@ -147,23 +147,23 @@ void DebugOccPage(void) {
             break;
         case 1:
             if (gFieldPad->held & 0x82) {
-                func_001E4080(D_00236BBC);
+                OccWake(D_00236BBC);
             } else if (gFieldPad->held & 0x40) {
-                func_001E4128(D_00236BBC);
+                OccSleep(D_00236BBC);
             }
             D_00246640 = 1;
             D_00246644 = 5;
             break;
         case 2:
             if (gFieldPad->held & 2) {
-                func_001E40D8(D_00236BBC);
+                OccStopLoop(D_00236BBC);
             }
             D_00246640 = 1;
             D_00246644 = 6;
             break;
         }
     }
-    DebugPrintf(0xA0002, STR_0023EAC0, func_001E3B08() - 1);
+    DebugPrintf(0xA0002, STR_0023EAC0, OccGetCount() - 1);
     DebugPuts((D_00246640 << 16) | D_00246644, STR_0023EAD0);
     DebugPrintf(0x20004, STR_0023EAD8, D_00236BBC);
     DebugPrintf(0x20003, STR_0023EAE8, (occasion->id >> 13) & 3);

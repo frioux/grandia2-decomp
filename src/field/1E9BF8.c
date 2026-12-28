@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001E9BF8(u16 *arg0) {
+void OccRotateBackwardStart(u16 *arg0) {
     void *temp_a1;
     temp_a1 = (u16 *) (((u8 *) arg0) + 0x20);
     *arg0 = *((u16 *) (((u8 *) temp_a1) + 0xA));

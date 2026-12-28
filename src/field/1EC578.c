@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef struct MotModel {
     u8 pad0[0x32];
@@ -20,14 +21,6 @@ typedef struct MotChr {
     MotModel *model2;
 } MotChr;
 
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
 typedef struct OccMot {
     s16 target;
     s16 id;
@@ -45,22 +38,22 @@ MotModel *func_0020DD80(s16);
 MotChr *func_001D51C8(s16);
 MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 void func_001E7620(MotModel *, s32);
 void func_001E7800(MotModel *, s32, s32);
 f32 func_001E7798(MotModel *);
 void func_001E7630(MotModel *, f32);
 
-void func_001EC578(OccEntry *o) {
-    OccMot *s = (OccMot *)((u8 *)(o) + 0x20);
+void OccMotionForwardStart(OccEntry *o) {
+    OccMot *s = (OccMot *)o->params.raw;
     MotModel *m;
     MotChr *e;
 
-    switch (((OccMot *)((u8 *)(o) + 0x20))->target) {
+    switch (((OccMot *)o->params.raw)->target) {
     case 0:
         m = func_0020DD80(s->id);
         if (m == 0) {
-            func_001E3F18(o);
+            OccEnd(o);
             return;
         }
         break;
@@ -69,7 +62,7 @@ void func_001EC578(OccEntry *o) {
         {
             MotModel *t;
             if (e == 0 || (t = e->model) == 0) {
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             m = t;
@@ -84,14 +77,14 @@ void func_001EC578(OccEntry *o) {
             e = func_001CEE38(s->id);
         }
         if (e == 0) {
-            func_001E3F18(o);
+            OccEnd(o);
             return;
         }
         m = e->model2;
         e->flags |= 0x40;
         break;
     default:
-        func_001E3F18(o);
+        OccEnd(o);
         return;
     }
     if (o->flags & 0x800) {

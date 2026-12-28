@@ -41,7 +41,7 @@ FogMap *func_001FCDD8(void);
 void func_00222148(s32);
 void func_002221E0(f32, f32, f32, f32);
 
-void func_001F0920(OccEntry *o) {
+void OccStateSetForward(OccEntry *o) {
     OccFogTween *s = (OccFogTween *) (((u8 *) o) + 0x20);
     f32 range[4];
     f32 z[4];

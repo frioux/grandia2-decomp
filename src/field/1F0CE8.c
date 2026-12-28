@@ -50,8 +50,8 @@ struct FldMoveCmd;
 struct ChrObj *func_0020D248(s32);
 struct ChrObj *func_001D51C8(u32);
 struct GphModel *func_0020DD80(s32);
-void func_001F0CE8(u8 *);
-f32 func_001F2040(s32, f32);
+void OccAlphaPulseForward(u8 *);
+f32 OccEase(s32, f32);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -226,7 +226,7 @@ typedef struct OccAlphaPulse {
     s16 frame;
     s16 delta[8];
 } OccAlphaPulse;
-void func_001F0CE8(u8 *arg0) {
+void OccAlphaPulseForward(u8 *arg0) {
     OccAlphaPulse *a = (( OccAlphaPulse *)((u8 *)(arg0) + 0x20));
     f32 t;
     s32 i;
@@ -238,7 +238,7 @@ void func_001F0CE8(u8 *arg0) {
             a->phase = 1;
             a->frame = a->hold;
         } else {
-            t = func_001F2040(a->ease, (f32)a->frame / (f32)a->timeIn);
+            t = OccEase(a->ease, (f32)a->frame / (f32)a->timeIn);
         }
         break;
     case 1:
@@ -257,7 +257,7 @@ void func_001F0CE8(u8 *arg0) {
         if (++a->frame >= a->timeOut) {
             a->phase = 4;
         } else {
-            t = func_001F2040(a->ease, (f32)a->frame / (f32)a->timeOut);
+            t = OccEase(a->ease, (f32)a->frame / (f32)a->timeOut);
         }
         break;
     case 4:

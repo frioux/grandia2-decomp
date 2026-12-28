@@ -22,7 +22,7 @@ UvPart *func_0021C850(void *, s32);
 UvPart *func_00216C98(void *, s32);
 void func_001E7828(UvPart *, s32, s32);
 
-void func_001F0330(u8 *arg0) {
+void OccUvScrollForward(u8 *arg0) {
     OccUv *a = (OccUv *)(arg0 + 0x20);
     void *m;
     s32 i;

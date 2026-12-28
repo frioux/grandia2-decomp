@@ -3,7 +3,7 @@
 extern s32 D_002390EC;
 extern s32 *D_00238F68;
 
-void func_001E3A48(void) {
+void MapPathClearSlots(void) {
     s32 var_v0;
     void *var_v1;
 
@@ -17,10 +17,10 @@ void func_001E3A48(void) {
     } while (var_v0 >= 0);
 }
 
-void func_001E3A88(void) {
+void OccClearCount(void) {
     *D_00238F68 = 0;
 }
 
-void func_001E3A98(s32 arg0) {
+void OccSetCount(s32 arg0) {
     *D_00238F68 = arg0;
 }

@@ -11,7 +11,7 @@ typedef struct {
 } ObjectList;
 extern ObjectList *D_0023934C;
 
-void func_001F3070(s16 arg0) {
+void OccsStopLoop(s16 arg0) {
     u16 temp_v1;
     void *temp_a0;
 
@@ -24,7 +24,7 @@ void func_001F3070(s16 arg0) {
     }
 }
 
-void func_001F30C0(s16 arg0) {
+void OccsSleep(s16 arg0) {
     u16 temp_v1;
     void *temp_a0;
 
@@ -38,14 +38,14 @@ void func_001F30C0(s16 arg0) {
     }
 }
 
-extern void func_001F3008(s16);
+extern void OccsWake(s16);
 
-void func_001F3110(s16 id) {
+void OccsWakeById(s16 id) {
     s32 i;
 
     for (i = 0; i < D_0023934C->count; i++) {
         if (D_0023934C->objects[i].id == id) {
-            func_001F3008(i);
+            OccsWake(i);
             break;
         }
     }
@@ -74,7 +74,7 @@ typedef struct {
 extern s32 func_001F32C8(s32, s32);
 extern u8 *D_00236E44;
 
-s32 func_001F3170(Condition *condition) {
+s32 OccCondCheck(Condition *condition) {
     s32 results[4];
 
     if (condition->kind == 0) {

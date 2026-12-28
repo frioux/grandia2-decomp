@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccMove {
     s16 target;
@@ -56,14 +49,14 @@ void *func_0021A488(s16);
 void func_001E79F0(void *, f32 *);
 MoveFlare *func_0021F738(s16);
 MoveArea *func_001F3BD0(s16);
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 void func_00224BD8(s32);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
 s32 SndAlloc(s16);
 void SndPlay(s32, s16);
 
-void func_001E8058(OccEntry *o) {
-    OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
+void OccMoveForwardStart(OccEntry *o) {
+    OccMove *s = (OccMove *)o->params.raw;
     void *m;
     MovePos *p;
     MoveFlare *f;
@@ -81,7 +74,7 @@ void func_001E8058(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
             m = func_0020DD80(s->id);
             if (m == 0) {
@@ -126,7 +119,7 @@ void func_001E8058(OccEntry *o) {
             a = func_001F3BD0(s->id);
             if (a == 0) {
         fail:
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             p = a->model;

@@ -3,7 +3,7 @@
 extern s32 func_00207490(s32);
 extern void *D_0023934C[];
 
-void func_001F2B10(s32 arg0) {
+void OccsAlloc(s32 arg0) {
     s32 temp_v0;
     *((s32 *) (((u8 *) D_0023934C[0]) + 0)) = arg0;
     if (arg0 != 0) {

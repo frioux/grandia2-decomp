@@ -36,9 +36,9 @@ extern void func_00202808(void *, s32);
 extern void func_001D3CA0(s32);
 extern void func_002030B8(void *, s32);
 extern void func_00200C40(void *, s32);
-extern void func_001E39F0(s32);
+extern void OccAlloc(s32);
 extern void func_00201170(void *, s32);
-extern void func_001F2B10(s32);
+extern void OccsAlloc(s32);
 extern void func_00201FE8(void *, s32);
 extern void func_001E0AC8(s32);
 extern void func_002020F8(void *, s32);
@@ -91,12 +91,12 @@ void FieldMapSetup(void) {
     }
 
     n = gFieldMapData->count28;
-    func_001E39F0(n);
+    OccAlloc(n);
     D_00239554 = PTR(gFieldMapData->ofs2C);
     func_00201170(D_00239554, n);
 
     n = gFieldMapData->count30;
-    func_001F2B10(n);
+    OccsAlloc(n);
     D_00239558 = PTR(gFieldMapData->ofs34);
     func_00201FE8(D_00239558, n);
 

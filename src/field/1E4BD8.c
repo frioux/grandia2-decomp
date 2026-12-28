@@ -30,7 +30,7 @@ extern MapPathWork *D_002390EC;
 extern s32 D_00246F10;
 extern s32 D_00246F14;
 s32 func_001E4E80(f32 **, f32 **, s32);
-void func_001E4BD8(void);
+void MapPathTessellate(void);
 typedef struct {
     f32 *x;
     f32 *y;
@@ -43,7 +43,7 @@ typedef struct {
     f32 *z;
 } SegOut;
 s32 func_001E5D88(SegIn *, SegOut *, s32);
-void func_001E4BD8(void) {
+void MapPathTessellate(void) {
     SegIn si;
     SegOut so;
     MapPathWork *w;

@@ -9,7 +9,7 @@ typedef struct {
 extern void func_00229B20(Sound *);
 extern void func_00229AF8(s16, s16, s16);
 
-void func_001F1420(u8 *object) {
+void OccWipeForward(u8 *object) {
     Sound *sound = (Sound *) (object + 0x20);
 
     if (sound->kind >= 2) {

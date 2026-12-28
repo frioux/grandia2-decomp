@@ -3,7 +3,7 @@
 extern s32 func_001E1B18(s16);
 extern void func_001E3970(s32);
 
-void func_001E46D0(s32 arg0) {
+void OccPathEnd(s32 arg0) {
     s32 temp_v0;
     void *temp_a0;
 

@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccWarp {
     s16 map;
@@ -40,8 +33,8 @@ void func_00228030(void);
 void func_00223798(void);
 void FieldMapRequest(s32, s32);
 
-void func_001E7E50(OccEntry *o) {
-    OccWarp *s = (OccWarp *)((u8 *)(o) + 0x20);
+void OccMapJumpForward(OccEntry *o) {
+    OccWarp *s = (OccWarp *)o->params.raw;
     if (--s->wait > 0) {
         switch ((o->flags & 0x100) ? s->battle : 1) {
         case 0:

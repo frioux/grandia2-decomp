@@ -24,11 +24,11 @@ extern s32 D_00236BC0;     /* row */
 extern s32 D_00236BC4;     /* entry shown */
 extern s32 D_00246648;     /* cursor line */
 extern s32 D_0024664C;     /* and column */
-extern void func_001E40D8(s16);
+extern void OccStopLoop(s16);
 extern Occlusion *func_001F2B68(s32);
 extern s32 func_001F2BD8(void);
-extern void func_001F3008(s16);
-extern void func_001F30C0(s16);
+extern void OccsWake(s16);
+extern void OccsSleep(s16);
 
 /* "OCCS": shows one occlusion entry and switches it */
 void DebugOccsPage(void) {
@@ -73,16 +73,16 @@ void DebugOccsPage(void) {
                     break;
                 case 1:
                     if (gFieldPad->held & 0x82) {
-                        func_001F3008(D_00236BC4);
+                        OccsWake(D_00236BC4);
                     } else if (gFieldPad->held & 0x40) {
-                        func_001F30C0(D_00236BC4);
+                        OccsSleep(D_00236BC4);
                     }
                     D_00246648 = 1;
                     D_0024664C = 5;
                     break;
                 case 2:
                     if (gFieldPad->held & 2) {
-                        func_001E40D8(D_00236BC4);
+                        OccStopLoop(D_00236BC4);
                     }
                     D_00246648 = 1;
                     D_0024664C = 6;

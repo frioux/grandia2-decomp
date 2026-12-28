@@ -1,21 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccTrap {
-    s16 damage;
-    s16 knock;
-    s16 dir;
-    s16 size;
-    f32 depth;
-    s16 mask;
-} OccTrap;
+#include "field_occ.h"
 
 typedef struct TrapChr {
     u8 pad0[2];
@@ -47,8 +31,8 @@ s32 SndAlloc(s32);
 void SndPlay(s32, s32);
 void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 
-void func_001EDB90(OccEntry *o) {
-    OccTrap *s = (OccTrap *)((u8 *)(o) + 0x20);
+void OccTrapForward(OccEntry *o) {
+    OccTrap *s = (OccTrap *)o->params.raw;
     s32 hit[4];
     s32 i;
     TrapChr *c;

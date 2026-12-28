@@ -21,8 +21,8 @@ typedef union {
 #define KH(o) (*(u16 *)(pkt + (o)))
 #define FLAGS KH(0x16)
 
-u8 *func_001E3AA8(s32);
-void func_001E3A98(s32);
+u8 *OccGet(s32);
+void OccSetCount(s32);
 
 /* Turns a map's records into the packets the field works with. */
 void func_00201170(u8 *base, s32 count) {
@@ -34,7 +34,7 @@ void func_00201170(u8 *base, s32 count) {
 
     for (i = 0; i < count; i++) {
         s = base + i * 0x5C;
-        pkt = func_001E3AA8(i);
+        pkt = OccGet(i);
         KH(0x2) = 0;
         KH(0x4) = SH(0x40);
         KH(0x18) = SH(0x44);
@@ -543,5 +543,5 @@ void func_00201170(u8 *base, s32 count) {
             break;
         }
     }
-    func_001E3A98(count);
+    OccSetCount(count);
 }

@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccScale {
     s16 target;
@@ -49,12 +42,12 @@ void func_001E6B88(void *, f32 *);
 void func_001E6940(void *, f32 *);
 ScaleArea *func_001E1B18(s32);
 ScaleFlare *func_0021F738(s16);
-void func_001F1F00(OccEntry *, f32 *);
+void OccInterpVec(OccEntry *, f32 *);
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-void func_001EA960(OccEntry *o) {
-    OccScale *s = (OccScale *)((u8 *)(o) + 0x20);
+void OccScaleBackward(OccEntry *o) {
+    OccScale *s = (OccScale *)o->params.raw;
     Vec4 v;
     void *model;
     ScaleArea *a;
@@ -131,8 +124,8 @@ void func_001EA960(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
-        switch (((OccScale *)((u8 *)(o) + 0x20))->target) {
+        OccInterpVec(o, v);
+        switch (((OccScale *)o->params.raw)->target) {
         case 0: {
             void *h = func_0020DD80(s->id);
             if (o->flags & 0x100) {

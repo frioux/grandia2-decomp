@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccRot {
     s16 target;
@@ -70,8 +63,8 @@ RotFlare *func_0021F738(s16);
 void func_00224BD8(s32);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
 void func_00224BE8(f32 *);
-void func_001F1F00(OccEntry *, f32 *);
-void func_001E3F18(OccEntry *);
+void OccInterpVec(OccEntry *, f32 *);
+void OccEnd(OccEntry *);
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
@@ -79,9 +72,9 @@ static inline s32 DegToAng(f32 x) {
     return (s32)((double)x * 65536.0 / 360.0);
 }
 
-void func_001E9C20(OccEntry *o) {
+void OccRotateBackward(OccEntry *o) {
     RotChr *c;
-    OccRot *s = (OccRot *)((u8 *)(o) + 0x20);
+    OccRot *s = (OccRot *)o->params.raw;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -103,7 +96,7 @@ void func_001E9C20(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccRot *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 model = func_0020DD80(s->id);
@@ -195,8 +188,8 @@ void func_001E9C20(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
-        switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
+        OccInterpVec(o, v);
+        switch (((OccRot *)o->params.raw)->target) {
         case 0: {
             void *h = func_0020DD80(s->id);
             if (o->flags & 0x100) {
@@ -243,7 +236,7 @@ case 2: {
             RotFlare *g = func_0021F738(s->id);
             if (g == 0) {
         fail:
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             g->angle += v[2];

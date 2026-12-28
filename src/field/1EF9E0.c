@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccFog {
     s32 color;
@@ -39,8 +32,8 @@ void func_00222148(s32);
 void func_002221E0(f32, f32, f32, f32);
 Haze *func_00221DC0(s32);
 
-void func_001EF9E0(OccEntry *o) {
-    OccFog *s = (OccFog *)((u8 *)(o) + 0x20);
+void OccFogFadeForward(OccEntry *o) {
+    OccFog *s = (OccFog *)o->params.raw;
     s32 color;
     f32 r;
     s32 cr, cg, cb;

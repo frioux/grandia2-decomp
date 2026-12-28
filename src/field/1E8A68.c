@@ -1,14 +1,7 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
 
 typedef struct OccMove {
     s16 target;
@@ -61,7 +54,7 @@ void func_00224BD8(s32);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
 void func_00224BE8(f32 *);
 void func_00224DA8(f32 *);
-void func_001F1F00(OccEntry *, f32 *);
+void OccInterpVec(OccEntry *, f32 *);
 
 /* The delta as the original code treats it: stores to it may change the
  * s16 fields too. */
@@ -70,8 +63,8 @@ typedef union VecU {
     s16 h[6];
 } VecU;
 
-void func_001E8A68(OccEntry *o) {
-    OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
+void OccMoveBackward(OccEntry *o) {
+    OccMove *s = (OccMove *)o->params.raw;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -113,8 +106,8 @@ void func_001E8A68(OccEntry *o) {
                     if (p != 0) {
                         func_001E70E0(p, v);
                         for (k = 0; k < 3; k++) {
-                            if (((OccMove *)((u8 *)(o) + 0x20))->delta[k] != 0.0f) {
-                                v[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                            if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
+                                v[k] -= ((OccMove *)o->params.raw)->delta[k];
                             }
                         }
                         func_001E6EB8(p, v);
@@ -126,8 +119,8 @@ void func_001E8A68(OccEntry *o) {
                     if (m != 0) {
                         func_001E6970(m, v);
                         for (k = 0; k < 3; k++) {
-                            if (((OccMove *)((u8 *)(o) + 0x20))->delta[k] != 0.0f) {
-                                v[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                            if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
+                                v[k] -= ((OccMove *)o->params.raw)->delta[k];
                             }
                         }
                         func_001E6700(m, v);
@@ -141,8 +134,8 @@ void func_001E8A68(OccEntry *o) {
                 if (m != 0) {
                     func_001E7890(m, v);
                     for (k = 0; k < 3; k++) {
-                        if (((OccMove *)((u8 *)(o) + 0x20))->delta[k] != 0.0f) {
-                            v[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                        if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
+                            v[k] -= ((OccMove *)o->params.raw)->delta[k];
                         }
                     }
                     func_001E7850(m, v);
@@ -155,8 +148,8 @@ void func_001E8A68(OccEntry *o) {
                 if (m != 0) {
                     func_001E79F0(m, v);
                     for (k = 0; k < 3; k++) {
-                        if (((OccMove *)((u8 *)(o) + 0x20))->delta[k] != 0.0f) {
-                            v[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                        if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
+                            v[k] -= ((OccMove *)o->params.raw)->delta[k];
                         }
                     }
                     func_001E79D0(m, v);
@@ -166,7 +159,7 @@ void func_001E8A68(OccEntry *o) {
         case 4:
             f = func_0021F738(s->id);
             for (k = 0; k < 2; k++) {
-                f->pos[k] -= ((OccMove *)((u8 *)(o) + 0x20))->delta[k];
+                f->pos[k] -= ((OccMove *)o->params.raw)->delta[k];
             }
             break;
         case 5:
@@ -208,8 +201,8 @@ void func_001E8A68(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        OccInterpVec(o, v);
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
         {
             void *h = func_0020DD80(s->id);

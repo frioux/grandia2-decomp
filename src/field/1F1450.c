@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct CamState {
     f32 v[16];
@@ -29,13 +22,13 @@ void func_00223CC0(void *, s32);
 void func_00223798(void);
 
 void func_001F1450(OccEntry *o) {
-    OccCam *s = (OccCam *)((u8 *)(o) + 0x20);
+    OccCam *s = (OccCam *)o->params.raw;
     CamState cam;
     f32 extra[12];
     s32 i;
     s32 v;
 
-    switch (((OccCam *)((u8 *)(o) + 0x20))->kind) {
+    switch (((OccCam *)o->params.raw)->kind) {
     case 0:
         func_002226B0((u8 *)o + 0x24);
         if (s->frames > 0) {

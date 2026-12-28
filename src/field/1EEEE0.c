@@ -1,24 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccChrMove {
-    s16 target;
-    s16 id;
-    f32 pos[3];
-    f32 speed;
-    s16 yaw;
-    s16 mode;
-    s16 time;
-    s16 area;
-    f32 vel[3];
-} OccChrMove;
+#include "field_occ.h"
 
 typedef struct OccModel {
     u8 pad0[8];
@@ -52,8 +33,8 @@ void func_001E7620(void *, s32);
 void FldObjMoveTo(void *, f32 *, s32, f32);
 void FldObjMoveToDirect(void *, f32 *, s32, f32);
 
-void func_001EEEE0(OccEntry *o) {
-    OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
+void OccChrMoveForwardStart(OccEntry *o) {
+    OccChrMove *a = (OccChrMove *)o->params.raw;
     s32 fl;
     s32 i;
     f32 f;

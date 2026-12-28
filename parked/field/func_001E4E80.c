@@ -6,7 +6,7 @@ extern f32 *D_00246F18[3];
 extern f32 *D_00246F2C;
 
 void func_001E5AB0(s32, f32 *, s32, f32 *);
-void func_001E58C0(s32, f32 **, s32, f32 **, s32);
+void MapSplineStepLengths(s32, f32 **, s32, f32 **, s32);
 f32 func_001E5448(s32, f32 *, s32, f32 *, s32);
 
 inline static double dabs(double x) {
@@ -58,7 +58,7 @@ s32 func_001E4E80(f32 **in, f32 **out, s32 n) {
     for (i = 0; i < 3; i++) {
         func_001E5AB0(step, in[i], n, D_00246F18[i]);
     }
-    func_001E58C0(step, in, n, D_00246F18, 0);
+    MapSplineStepLengths(step, in, n, D_00246F18, 0);
     o = 0;
     for (i = 0; i < nm1; i++) {
         pos = 0.0f;

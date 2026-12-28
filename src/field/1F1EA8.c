@@ -12,7 +12,7 @@ typedef struct {
 
 extern void func_00224F30(s16, s16 *);
 
-void func_001F1EA8(Command *command) {
+void OccLensFlareForward(Command *command) {
     Setting *setting = &command->setting;
     s16 values[4];
 

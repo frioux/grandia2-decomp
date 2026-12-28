@@ -2,7 +2,7 @@
 
 extern s32 D_002392B8;
 
-void func_001E4030(void *arg0) {
+void OccCallBackward(void *arg0) {
     s32 (*temp_v0)();
     temp_v0 = *((s32 *) (((*((s16 *) (((u8 *) arg0) + 0x18))) * 4) + ((u8 *) (&D_002392B8))));
     if (temp_v0 == 0) {

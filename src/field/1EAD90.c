@@ -1,26 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccSwitch {
-    s16 target;
-    s16 mode;
-    s16 id;
-    s16 part;
-    s16 last;
-    u8 padA[2];
-    s16 interval;
-    s16 ramp;
-    s16 sound;
-    s16 cur;
-    s16 wait;
-} OccSwitch;
+#include "field_occ.h"
 
 typedef struct SwPart {
     u8 pad0[4];
@@ -95,12 +74,12 @@ SwNear *func_0019C2C0(s32);
 SwLight *func_0021A488(s32);
 void func_001E7A40(SwLight *);
 void func_001E7A50(SwLight *);
-void func_001E4080(s16);
-void func_001E40D8(s16);
-void func_001E4128(s16);
-void func_001F3008(s16);
-void func_001F3070(s16);
-void func_001F30C0(s16);
+void OccWake(s16);
+void OccStopLoop(s16);
+void OccSleep(s16);
+void OccsWake(s16);
+void OccsStopLoop(s16);
+void OccsSleep(s16);
 SwChr *func_001D51C8(s32);
 SwEnemy *func_0020D248(s32);
 s32 func_002220B0();
@@ -113,8 +92,8 @@ SwItem *func_001F3BD0(s16);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
 void func_00224BC8(s16);
 
-void func_001EAD90(OccEntry *o) {
-    OccSwitch *s = (OccSwitch *)((u8 *)(o) + 0x20);
+void OccSwitchForward(OccEntry *o) {
+    OccSwitch *s = (OccSwitch *)o->params.raw;
     s32 i;
     SwModel *c;
     SwChr *m;
@@ -134,7 +113,7 @@ void func_001EAD90(OccEntry *o) {
 
     switch (s->mode) {
     case 0:
-        switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccSwitch *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 c = func_0020DD80(s->id);
@@ -190,12 +169,12 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 4:
             for (i = 0; i <= s->last; i++) {
-                func_001E40D8(s->id + i);
+                OccStopLoop(s->id + i);
             }
             break;
         case 5:
             for (i = 0; i <= s->last; i++) {
-                func_001F3070(s->id + i);
+                OccsStopLoop(s->id + i);
             }
             break;
         case 6:
@@ -248,12 +227,12 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 8:
             for (i = 0; i <= s->last; i++) {
-                func_001E4128(s->id + i);
+                OccSleep(s->id + i);
             }
             break;
         case 9:
             for (i = 0; i <= s->last; i++) {
-                func_001F30C0(s->id + i);
+                OccsSleep(s->id + i);
             }
             break;
         case 10:
@@ -319,7 +298,7 @@ void func_001EAD90(OccEntry *o) {
         }
         break;
     case 1:
-        switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccSwitch *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 SwModel *c = func_0020DD80(s->id);
@@ -371,12 +350,12 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 4:
             for (i = 0; i <= s->last; i++) {
-                func_001E4080(s->id + i);
+                OccWake(s->id + i);
             }
             break;
         case 5:
             for (i = 0; i <= s->last; i++) {
-                func_001F3008(s->id + i);
+                OccsWake(s->id + i);
             }
             break;
         case 6:

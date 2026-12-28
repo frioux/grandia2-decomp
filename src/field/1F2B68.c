@@ -18,7 +18,7 @@ Entry98 *func_001F2B68(s32 index) {
     return &D_0023934C->entries[index];
 }
 
-Entry98 *func_001F2B88(s32 id) {
+Entry98 *OccsFindById(s32 id) {
     s32 i;
 
     for (i = 0; i < D_0023934C->count; i++) {

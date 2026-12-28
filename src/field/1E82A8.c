@@ -1,14 +1,7 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
 
 typedef struct OccMove {
     s16 target;
@@ -61,7 +54,7 @@ void func_00224BD8(s32);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
 void func_00224BE8(f32 *);
 void func_00224DA8(f32 *);
-void func_001F1F00(OccEntry *, f32 *);
+void OccInterpVec(OccEntry *, f32 *);
 
 static inline void AddAccel(f32 *d, f32 *accel) {
     s32 k;
@@ -79,8 +72,8 @@ typedef union VecU {
     s16 h[6];
 } VecU;
 
-void func_001E82A8(OccEntry *o) {
-    OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
+void OccMoveForward(OccEntry *o) {
+    OccMove *s = (OccMove *)o->params.raw;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -104,7 +97,7 @@ void func_001E82A8(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 model = func_0020DD80(s->id);
@@ -219,8 +212,8 @@ void *p = func_00216C98(model, i);
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        OccInterpVec(o, v);
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
         {
             void *h = func_0020DD80(s->id);

@@ -3,7 +3,7 @@
 extern s32 func_001E1B18(s32);
 extern void func_001E3970(s32);
 
-void func_001E4440(void *arg0) {
+void OccMoveEnd(void *arg0) {
     s32 temp_v0;
     s32 var_s0;
     void *temp_s1;

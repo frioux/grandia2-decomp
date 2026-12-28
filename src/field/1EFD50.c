@@ -3,7 +3,7 @@
 extern s32 func_0020DD80(s16);
 extern s32 func_002346A8(s32, u32, s32);
 
-void func_001EFD50(void *arg0) {
+void OccMiscBackward(void *arg0) {
     s32 temp_a0;
     u32 temp_a1;
     void *temp_s0;

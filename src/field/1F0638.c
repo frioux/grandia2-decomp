@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccOnce {
     s16 kind;
@@ -63,8 +56,8 @@ void func_0022C0A8(void);
 void func_0022FAE0(void);
 OnceFlags *func_001CBB48(void);
 
-void func_001F0638(OccEntry *o) {
-    OccOnce *s = (OccOnce *)((u8 *)(o) + 0x20);
+void OccStateSetForwardStart(OccEntry *o) {
+    OccOnce *s = (OccOnce *)o->params.raw;
     s32 i;
     OnceChr *e;
     OnceFlags *p;
@@ -76,7 +69,7 @@ void func_001F0638(OccEntry *o) {
     s32 cr, cg, cb;
 
     o->timer = 0;
-    switch (((OccOnce *)((u8 *)(o) + 0x20))->kind) {
+    switch (((OccOnce *)o->params.raw)->kind) {
     case 0:
         if ((u16)(s->type - 4) < 3) {
             func_001F33D8(s->type, s->id, s->on);

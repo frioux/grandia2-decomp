@@ -295,11 +295,11 @@ void func_001C9288(Member *m, s32 a, s32 b, s32 c, s32 d);
 void func_001D5100(s32 a, u8 b);
 s32 func_001D5238(u8 a);
 s32 func_001D5278(u16 a, u8 b);
-u8 *func_001E3AC8(s32 id);
-void func_001E4248(s16 id);
-void func_001E42A8(s32 id, u16 a, u16 b);
-s8 *func_001F2B88(s32 id);
-void func_001F3110(s16 id);
+u8 *OccFindById(s32 id);
+void OccWakeById(s16 id);
+void OccMapJumpRequest(s32 id, u16 a, u16 b);
+s8 *OccsFindById(s32 id);
+void OccsWakeById(s16 id);
 void FldMoveCmdGlobalAdd11(s32 a, s32 b);
 void FldMoveCmdGlobalAdd12(s32 a, f32 b);
 s32 func_001FB0E8(s32 arg);
@@ -380,13 +380,13 @@ void MsgRunCommands(void) {
                 b[1] = *(D_00236E24++);
                 switch (b[0]) {
                 case 0:
-                    func_001E4248(D_00236E12 + b[1]);
+                    OccWakeById(D_00236E12 + b[1]);
                     return;
                 case 1:
-                    func_001F3110(D_00236E12 + b[1]);
+                    OccsWakeById(D_00236E12 + b[1]);
                     return;
                 case 2: {
-                    u8 *actor = func_001E3AC8(D_00236E12 + b[1]);
+                    u8 *actor = OccFindById(D_00236E12 + b[1]);
                     if ((actor != ((void *) 0)) && ((*((u16 *) (actor + 0x16))) & 0x10)) {
                         D_00236E24 -= 3;
                         return;
@@ -394,7 +394,7 @@ void MsgRunCommands(void) {
                     break;
                 }
                 case 3: {
-                    s8 *busy = func_001F2B88(D_00236E12 + b[1]);
+                    s8 *busy = OccsFindById(D_00236E12 + b[1]);
                     if ((busy != ((void *) 0)) && ((*busy) != 0)) {
                         D_00236E24 -= 3;
                         return;
@@ -629,9 +629,9 @@ void MsgRunCommands(void) {
                 if (b[0] == 0) {
                 func_001956E8(0xFF);
                 if (w[0] != 0) {
-                    func_001E42A8(D_00236E12 + w[0], w[1], w[2]);
+                    OccMapJumpRequest(D_00236E12 + w[0], w[1], w[2]);
                 } else {
-                    func_001E42A8(0, w[1], w[2]);
+                    OccMapJumpRequest(0, w[1], w[2]);
                 }
             }
                 break;

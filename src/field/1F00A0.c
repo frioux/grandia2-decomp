@@ -37,12 +37,12 @@ typedef struct {
 } Command;
 
 extern Camera *func_0021A488(s16);
-extern void func_001F1F00(Command *, Vec *);
+extern void OccInterpVec(Command *, Vec *);
 extern void func_001F36E0(Vec *, Vec *);
 extern void func_001F3990(Vec *, Vec *);
 
 /* Moves or places part of a camera, as a script command says. */
-void func_001F00A0(Command *command) {
+void OccLightUpdate(Command *command) {
     Change *change = &command->change;
     Camera *camera = func_0021A488(change->unk4);
     Vec value;
@@ -89,7 +89,7 @@ void func_001F00A0(Command *command) {
         }
         break;
     case 1 ... 4:
-        func_001F1F00(command, &value);
+        OccInterpVec(command, &value);
         switch (command->change.kind) {
         case 0:
             camera->position.x = value.x;

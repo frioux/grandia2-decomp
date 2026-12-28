@@ -1,8 +1,8 @@
 #include "common.h"
 
-s32 func_001E4AE0(void);
-s32 func_001E49E8(void);
-void func_001E4BD8(void);
+s32 MapPathStoreBig(void);
+s32 MapPathStoreSmall(void);
+void MapPathTessellate(void);
 
 typedef struct MapPathSmall {
     f32 x[64];
@@ -49,7 +49,7 @@ typedef struct {
     s16 start;
     s16 count;
 } Req;
-s32 func_001E4898(Req *arg0) {
+s32 MapPathBuild(Req *arg0) {
     s32 i;
     s32 r, r2, ret;
     MapPathNode *p;
@@ -67,18 +67,18 @@ s32 func_001E4898(Req *arg0) {
             i++;
         } while (i < D_00246F10);
     }
-    func_001E4BD8();
+    MapPathTessellate();
     D_00246F10 = 0;
     if ((u32)(D_00246F14 - 1) >= 0x220) return -1;
     if (D_00246F14 < 0x41) {
-        r = func_001E49E8();
+        r = MapPathStoreSmall();
         if (r < 0) {
-            r = func_001E4AE0();
+            r = MapPathStoreBig();
             if (r < 0) return -1;
             r |= 0x10000;
         }
     } else {
-        r = func_001E4AE0();
+        r = MapPathStoreBig();
         if (r < 0) return -1;
         r |= 0x10000;
     }

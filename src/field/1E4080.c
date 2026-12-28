@@ -2,7 +2,7 @@
 
 extern void *D_00238F68;
 
-void func_001E4080(s16 arg0) {
+void OccWake(s16 arg0) {
     void *temp_a0;
 
     if ((arg0 >= 0) && (arg0 < *(s32 *)((u8 *)(D_00238F68) + 0))) {
@@ -14,7 +14,7 @@ void func_001E4080(s16 arg0) {
     }
 }
 
-void func_001E40D8(s16 arg0) {
+void OccStopLoop(s16 arg0) {
     u16 temp_v1;
     void *temp_a0;
 
@@ -27,7 +27,7 @@ void func_001E40D8(s16 arg0) {
     }
 }
 
-void func_001E4128(s16 arg0) {
+void OccSleep(s16 arg0) {
     u16 temp_v1;
     void *temp_a0;
 
@@ -41,7 +41,7 @@ void func_001E4128(s16 arg0) {
     }
 }
 
-s32 func_001E4178(s16 arg0) {
+s32 OccIsSleeping(s16 arg0) {
     if (arg0 < *(s32 *)((u8 *)(D_00238F68) + 0)) {
         return *(s16 *)((u8 *)(((arg0 * 0x78) + *(s32 *)((u8 *)(D_00238F68) + 4))) + 2) == 0;
     }

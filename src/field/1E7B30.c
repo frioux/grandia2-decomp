@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccExit {
     u8 pad0[4];
@@ -36,7 +29,7 @@ typedef struct ExitChr {
 
 extern s32 D_00239424;
 
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 ExitChr *func_001CEE38(s32);
 s32 func_001F33D8(s16, s16, s32);
 void FldMoveCmdGlobalAdd23(void);
@@ -49,15 +42,15 @@ void SndPlay(s32, s32);
 void func_00207688(s32, s32);
 void FldObjMoveToDirect(ExitChr *, f32 *, s32, f32);
 
-void func_001E7B30(OccEntry *o) {
-    OccExit *s = (OccExit *)((u8 *)(o) + 0x20);
+void OccMapJumpForwardStart(OccEntry *o) {
+    OccExit *s = (OccExit *)o->params.raw;
     ExitChr *e;
     s32 type;
     s32 time;
     f32 pos[3];
 
     if (D_00239424 < 10) {
-        func_001E3F18(o);
+        OccEnd(o);
         return;
     }
     e = func_001CEE38(0);

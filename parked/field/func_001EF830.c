@@ -37,7 +37,7 @@ void func_00222178(s32 *);
 void func_00222400(f32 *, f32 *, f32 *, f32 *);
 Haze *func_00221DC0(s32);
 
-void func_001EF830(OccEntry *o) {
+void OccFogFadeForwardStart(OccEntry *o) {
     OccFog *s = (OccFog *) (((u8 *) o) + 0x20);
     f32 range[4];
     f32 z[4];

@@ -1,7 +1,7 @@
 /* score 20. Case 2 uses other float registers for the negation. */
 #include "common.h"
 
-f32 func_001F2040(s32 type, f32 t) {
+f32 OccEase(s32 type, f32 t) {
     switch (type) {
     case 0:
         return t;
