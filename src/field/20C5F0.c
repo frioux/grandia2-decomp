@@ -1,11 +1,10 @@
-/* score 60; only the order of the last two stores (slot kind and state reset) differs */
 #include "common.h"
 
 extern s32 D_0023A3D4;
 extern s32 D_0023A8E8;
 extern s32 D_0023A34C;
 extern s32 D_00248130;
-extern s32 D_00239E58;
+extern void *D_00239E58;
 extern s32 D_00239E5C;
 extern char D_00244E90[];
 extern u8 D_248700[];
@@ -60,7 +59,7 @@ s32 func_0020C5F0(void) {
         func_00233048(data, size << 11, D_00248130);
         D_0023A8E8 = 0;
         D_00239E5C = 2;
-        D_00239E58 = ((s32 *)D_00248130)[2];
+        D_00239E58 = ((void **) D_00248130)[2];
         return 1;
     }
     return 0;
