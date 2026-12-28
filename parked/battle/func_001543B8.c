@@ -1,4 +1,4 @@
-/* Parked: score 1150, 4 bytes short. An enemy attack state machine (approach, strike, return); motion store order. */
+/* Parked: score 970, 4 bytes short. An enemy attack state machine (approach, strike, return); motion store order. */
 #include "common.h"
 
 typedef struct {

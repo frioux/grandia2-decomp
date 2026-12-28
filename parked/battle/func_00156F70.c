@@ -1,4 +1,4 @@
-/* Parked: score 1935. Runs up and strikes in a chain; the actor and its target are held in each other's registers. */
+/* Parked: score 1815. Runs up and strikes in a chain; the actor and its target are held in each other's registers. */
 #include "common.h"
 
 typedef struct  {

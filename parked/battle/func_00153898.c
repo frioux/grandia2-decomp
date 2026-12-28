@@ -1,4 +1,4 @@
-/* Parked: score 1380, same size. The repeating version of the enemy attack state machine; motion store order. */
+/* Parked: score 765, same size. The repeating version of the enemy attack state machine; motion store order. */
 #include "common.h"
 
 typedef struct {

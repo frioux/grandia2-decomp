@@ -1,4 +1,4 @@
-/* Parked: score 1050, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
+/* Parked: score 930, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
 #include "common.h"
 
 typedef struct {

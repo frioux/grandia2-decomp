@@ -1,4 +1,4 @@
-/* Parked: score 580. A thrown weapon attack (state machine with the flying model); the motion reset and two struct copies use other registers. */
+/* Parked: score 460. A thrown weapon attack (state machine with the flying model); the motion reset and two struct copies use other registers. */
 #include "common.h"
 
 typedef struct {

@@ -1,4 +1,4 @@
-/* Parked: score 600. A boss attack's state machine; registers of the loop counters and a few stores differ. */
+/* Parked: score 520. A boss attack's state machine; registers of the loop counters and a few stores differ. */
 #include "common.h"
 
 typedef struct {

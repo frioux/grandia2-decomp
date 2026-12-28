@@ -1,4 +1,4 @@
-/* Parked: score 800, same size. An item throw state machine; float registers of the cast rate, store order of the motion reset. */
+/* Parked: score 460, same size. An item throw state machine; float registers of the cast rate, store order of the motion reset. */
 #include "common.h"
 
 typedef struct {
