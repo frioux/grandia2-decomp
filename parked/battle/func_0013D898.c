@@ -1,129 +1,135 @@
-/* Parked: score 16763. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 3670. Draws a window's shaded back, corners and edges; the vertex set-up is scheduled differently. */
 #include "common.h"
 
-extern s32 __fixunssfsi();
-extern s32 D_00161AB8;
+typedef struct  {
+    f32 width;
+    f32 height;
+    f32 x;
+    f32 y;
+    f32 alpha;
+    f32 depth;
+    s32 style;
+    u32 colors[4];
+} Window;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+    u32 color;
+} Vertex;
+typedef struct  {
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+    f32 u0;
+    f32 v0;
+    f32 u1;
+    f32 v1;
+} Quad;
+extern u8 D_00161AB8[];
+extern u32 __fixunssfsi(f32);
 
-void func_0013D898(void *arg0) {
-    u8 sp[96];
-    f32 sp40;
-    f32 sp44;
-    f32 sp48;
-    f32 sp4C;
-    f32 sp50;
-    f32 sp54;
-    f32 sp58;
-    f32 sp5C;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f0_5;
-    f32 temp_f0_6;
-    f32 temp_f0_7;
-    f32 temp_f0_8;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f1_3;
-    f32 temp_f21;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f5;
-    f32 temp_f5_2;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 temp_f7;
-    s32 temp_s3;
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 temp_v1_3;
-    s16 temp_v1_4;
-    temp_f7 = *((f32 *) (((u8 *) arg0) + 0x10));
-    if (!(temp_f7 <= 0.0f)) {
-        temp_v1 = *((u32 *) (((u8 *) arg0) + 0x1C));
-        temp_f6 = *((f32 *) (((u8 *) arg0) + 8));
-        temp_f5 = *((f32 *) (((u8 *) arg0) + 0xC));
-        temp_f3 = (temp_f6 + (*((f32 *) (((u8 *) arg0) + 0)))) + 2.0f;
-        temp_f2 = (temp_f5 + (*((f32 *) (((u8 *) arg0) + 4)))) + 2.0f;
-        temp_f6_2 = temp_f6 - 2.0f;
-        temp_f5_2 = temp_f5 - 2.0f;
-        temp_f4 = (-1.0f) / (*((f32 *) (((u8 *) arg0) + 0x14)));
-        temp_v1_2 = *((u32 *) (((u8 *) arg0) + 0x20));
-        temp_v1_3 = *((u32 *) (((u8 *) arg0) + 0x24));
-        temp_v1_4 = *((u32 *) (((u8 *) arg0) + 0x28));
-        (*((s32 (**)()) 0x1005E4))(sp, 4, 1, temp_f6_2, temp_f5_2, temp_f4, (temp_v1 & 0xFFFFFF) | (((s32) (((f32) (temp_v1 >> 0x18)) * temp_f7)) << 0x18), temp_f3, temp_f5_2, temp_f4, (temp_v1_2 & 0xFFFFFF) | (((s32) (((f32) (temp_v1_2 >> 0x18)) * temp_f7)) << 0x18), temp_f6_2, temp_f2, temp_f4, (temp_v1_3 & 0xFFFFFF) | (((s32) (((f32) (temp_v1_3 >> 0x18)) * temp_f7)) << 0x18), temp_f3, temp_f2, temp_f4, (temp_v1_4 & 0xFFFFFF) | (((s32) (((f32) (temp_v1_4 >> 0x18)) * temp_f7)) << 0x18));
-        (*((s32 (**)()) 0x100A14))(&D_00161AB8);
-        (*((s32 (**)()) 0x100884))(1);
-        temp_f21 = (-1.0f) / ((*((f32 *) (((u8 *) arg0) + 0x14))) + 0.01f);
-        temp_s3 = __fixunssfsi((*((f32 *) (((u8 *) arg0) + 0x10))) * 4.27819e9f) | 0xFFFFFF;
-        (*((s32 (**)()) 0x1009F4))((*((s32 *) (((u8 *) arg0) + 0x18))) + 0x21, temp_s3);
-        temp_f0 = (*((f32 *) (((u8 *) arg0) + 8))) - 8.0f;
-        temp_f1 = (*((f32 *) (((u8 *) arg0) + 0xC))) - 8.0f;
-        sp54 = 0.01f;
-        sp50 = 0.01f;
-        sp5C = 0.5f;
-        sp58 = 0.5f;
-        sp40 = temp_f0;
-        sp48 = temp_f0 + 16.0f;
-        sp4C = temp_f1 + 16.0f;
-        sp44 = temp_f1;
-        (*((s32 (**)()) 0x100600))(&sp40, temp_f21);
-        temp_f0_2 = sp40 + (*((f32 *) (((u8 *) arg0) + 0)));
-        sp50 = 0.5f;
-        sp58 = 1.0f;
-        sp40 = temp_f0_2;
-        sp48 = temp_f0_2 + 16.0f;
-        (*((s32 (**)()) 0x100600))(&sp40, temp_f21);
-        temp_f0_3 = sp44 + (*((f32 *) (((u8 *) arg0) + 4)));
-        sp5C = 1.0f;
-        sp54 = 0.5f;
-        sp44 = temp_f0_3;
-        sp4C = temp_f0_3 + 16.0f;
-        (*((s32 (**)()) 0x100600))(&sp40, temp_f21);
-        temp_f0_4 = (*((f32 *) (((u8 *) arg0) + 8))) - 8.0f;
-        sp50 = 0.0f;
-        sp58 = 0.5f;
-        sp40 = temp_f0_4;
-        sp48 = temp_f0_4 + 16.0f;
-        (*((s32 (**)()) 0x100600))(&sp40, temp_f21);
-        sp50 = 0.01f;
-        sp54 = 0.01f;
-        sp5C = 0.99f;
-        sp58 = 0.99f;
-        (*((s32 (**)()) 0x1009F4))((*((s32 *) (((u8 *) arg0) + 0x18))) + 0x22, temp_s3);
-        temp_f2_2 = *((f32 *) (((u8 *) arg0) + 0));
-        temp_f1_2 = (*((f32 *) (((u8 *) arg0) + 8))) + 8.0f;
-        temp_f0_5 = (*((f32 *) (((u8 *) arg0) + 0xC))) - 16.0f;
-        sp40 = temp_f1_2;
-        sp44 = temp_f0_5;
-        sp58 = (temp_f2_2 - 16.0f) * 0.0625f;
-        sp4C = temp_f0_5 + 16.0f;
-        sp48 = (temp_f1_2 + temp_f2_2) - 16.0f;
-        (*((s32 (**)()) 0x100600))(&sp40, temp_f21);
-        (*((s32 (**)()) 0x1009F4))((*((s32 *) (((u8 *) arg0) + 0x18))) + 0x23, temp_s3);
-        temp_f0_6 = sp44 + ((*((f32 *) (((u8 *) arg0) + 4))) + 16.0f);
-        sp44 = temp_f0_6;
-        sp4C = temp_f0_6 + 16.0f;
-        (*((s32 (**)()) 0x100600))(&sp40, temp_f21);
-        (*((s32 (**)()) 0x1009F4))((*((s32 *) (((u8 *) arg0) + 0x18))) + 0x24, temp_s3);
-        temp_f2_3 = *((f32 *) (((u8 *) arg0) + 4));
-        temp_f1_3 = (*((f32 *) (((u8 *) arg0) + 0xC))) + 8.0f;
-        temp_f0_7 = (*((f32 *) (((u8 *) arg0) + 8))) - 16.0f;
-        sp58 = 0.99f;
-        sp44 = temp_f1_3;
-        sp40 = temp_f0_7;
-        sp5C = (temp_f2_3 - 16.0f) * 0.0625f;
-        sp48 = temp_f0_7 + 16.0f;
-        sp4C = (temp_f1_3 + temp_f2_3) - 16.0f;
-        (*((s32 (**)()) 0x100600))(&sp40, temp_f21);
-        (*((s32 (**)()) 0x1009F4))((*((s32 *) (((u8 *) arg0) + 0x18))) + 0x25, temp_s3);
-        temp_f0_8 = sp40 + ((*((f32 *) (((u8 *) arg0) + 0))) + 16.0f);
-        sp40 = temp_f0_8;
-        sp48 = temp_f0_8 + 16.0f;
-        (*((s32 (**)()) 0x100600))(&sp40, temp_f21);
-        (*((s32 (**)()) 0x100880))();
+inline static u32 Fade(u32 color, f32 alpha) {
+    return (color & 0xFFFFFF) | (((s32) (((s32) (color >> 24)) * alpha)) << 24);
+}
+
+void func_0013D898(Window *window) {
+    Vertex vertex[4];
+    Quad quad;
+    f32 z;
+    u32 color;
+    if (window->alpha <= 0.0f) {
+        return;
     }
+    {
+        f32 left = window->x - 2.0f;
+        f32 top = window->y - 2.0f;
+        f32 right = (window->width + window->x) + 2.0f;
+        f32 bottom = (window->y + window->height) + 2.0f;
+        z = (-1.0f) / window->depth;
+        vertex[0].x = left;
+        vertex[0].y = top;
+        vertex[0].z = z;
+        vertex[0].color = Fade(window->colors[0], window->alpha);
+        vertex[1].x = right;
+        do {
+        }
+        while (0);
+        vertex[1].y = top;
+        vertex[1].z = z;
+        vertex[1].color = Fade(window->colors[1], window->alpha);
+        vertex[2].x = left;
+        vertex[2].y = bottom;
+        vertex[2].z = z;
+        do {
+            vertex[2].color = Fade(window->colors[2], window->alpha);
+        }
+        while (0);
+        vertex[3].x = right;
+        vertex[3].y = bottom;
+        vertex[3].z = z;
+        vertex[3].color = Fade(window->colors[3], window->alpha);
+    }
+    ((void (*)(Vertex *, s32, s32)) (*((s32 *) 0x1005E4)))(vertex, 4, 1);
+    ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_00161AB8);
+    ((void (*)(s32)) (*((s32 *) 0x100884)))(1);
+    do {
+    }
+    while (0);
+    z = (-1.0f) / (window->depth + 0.01f);
+    color = __fixunssfsi(window->alpha * 4278190080.0f) | 0xFFFFFF;
+    ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(window->style + 0x21, color);
+    quad.x0 = window->x - 8.0f;
+    quad.y0 = window->y - 8.0f;
+    quad.x1 = quad.x0 + 16.0f;
+    quad.y1 = quad.y0 + 16.0f;
+    quad.u0 = 0.01f;
+    quad.v0 = 0.01f;
+    quad.u1 = 0.5f;
+    quad.v1 = 0.5f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
+    quad.x0 += window->width;
+    quad.x1 = quad.x0 + 16.0f;
+    quad.u0 = 0.5f;
+    quad.u1 = 1.0f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
+    quad.y0 += window->height;
+    quad.y1 = quad.y0 + 16.0f;
+    quad.v0 = 0.5f;
+    quad.v1 = 1.0f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
+    quad.x0 = window->x - 8.0f;
+    quad.x1 = quad.x0 + 16.0f;
+    quad.u0 = 0.0f;
+    quad.u1 = 0.5f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
+    quad.u0 = 0.01f;
+    quad.v0 = 0.01f;
+    quad.u1 = 0.99f;
+    quad.v1 = 0.99f;
+    ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(window->style + 0x22, color);
+    quad.x0 = window->x + 8.0f;
+    quad.y0 = window->y - 16.0f;
+    quad.x1 = (quad.x0 + window->width) - 16.0f;
+    quad.y1 = quad.y0 + 16.0f;
+    quad.u1 = (window->width - 16.0f) * 0.0625f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
+    ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(window->style + 0x23, color);
+    quad.y0 += window->height + 16.0f;
+    quad.y1 = quad.y0 + 16.0f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
+    ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(window->style + 0x24, color);
+    quad.x0 = window->x - 16.0f;
+    quad.y0 = window->y + 8.0f;
+    quad.x1 = quad.x0 + 16.0f;
+    quad.y1 = (quad.y0 + window->height) - 16.0f;
+    quad.u1 = 0.99f;
+    quad.v1 = (window->height - 16.0f) * 0.0625f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
+    ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(window->style + 0x25, color);
+    quad.x0 += window->width + 16.0f;
+    quad.x1 = quad.x0 + 16.0f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
+    ((void (*)(void)) (*((s32 *) 0x100880)))();
 }
