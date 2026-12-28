@@ -18,7 +18,7 @@ extern void func_00181A08(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 extern NJS_TEXANIM D_0018CF60;
 extern NJS_TEXANIM D_0018CF78;
 extern NJS_TEXLIST D_00187C38;
-extern NJS_TEXLIST D_00187C48;
+extern NJS_TEXLIST titleTexList;
 extern NJS_TEXANIM D_0018D130;
 
 void func_00180D38(NJS_SPRITE *sprite, Counter180D38 *item) {
@@ -108,7 +108,7 @@ void func_00180D38(NJS_SPRITE *sprite, Counter180D38 *item) {
             copy.sx = 1.0f;
             copy.sy = 1.0f;
             copy.ang = 0;
-            copy.tlist = &D_00187C48;
+            copy.tlist = &titleTexList;
             copy.tanim = &D_0018D130;
             func_00181A08(&copy, *p, item->pri, 0x22);
         } else {

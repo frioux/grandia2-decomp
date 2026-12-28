@@ -19,7 +19,7 @@ typedef struct {
     f32 pri;
 } Window180640;
 
-extern NJS_TEXLIST D_00187C48;
+extern NJS_TEXLIST titleTexList;
 extern NJS_TEXANIM D_0018D628;
 extern void func_00181A08(NJS_SPRITE *, s32, f32, u32);
 
@@ -39,7 +39,7 @@ void func_00180640(Window180640 *w) {
     tint.r = 1.0f;
     (*(void (**)(Argb180640 *))njSetConstantMaterialSlot)(&tint);
     width = w->width;
-    sprite.tlist = &D_00187C48;
+    sprite.tlist = &titleTexList;
     sprite.tanim = &D_0018D628;
     sprite.ang = 0;
     sprite.p.z = 0;

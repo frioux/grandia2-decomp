@@ -11,7 +11,7 @@ typedef struct {
 
 extern NJS_TEXLIST D_00187C60;
 extern NJS_TEXANIM D_0018C180[];
-extern Pad *D_00187C6C;
+extern Pad *titlePad;
 extern s32 D_00187A84;
 extern s32 D_00187A88;
 extern u32 D_00187A94;
@@ -76,7 +76,7 @@ void func_00182138(void) {
 }
 
 void func_00182318(void) {
-    if (D_00187C6C->pressed & 4) {
+    if (titlePad->pressed & 4) {
         func_00179B70(2);
         if (D_00187C1C == 0) {
             D_00187C24 = 0;
@@ -95,19 +95,19 @@ void func_00182318(void) {
             func_00179CD8(1);
         }
     }
-    if (D_00187C6C->pressed & 2) {
+    if (titlePad->pressed & 2) {
         func_00179B70(3);
         D_00187C20 = 1;
         D_00187C1C = 2;
     }
     if (D_00187C1C == 2) {
-        if ((D_00187C6C->pressed & 0x40) && (D_00187C6C->held & 0x200)) {
+        if ((titlePad->pressed & 0x40) && (titlePad->held & 0x200)) {
             func_00179B70(1);
             if (D_00187A94 != 0) {
                 D_00187A94--;
             }
         }
-        if ((D_00187C6C->pressed & 0x80) && (D_00187C6C->held & 0x200)) {
+        if ((titlePad->pressed & 0x80) && (titlePad->held & 0x200)) {
             func_00179B70(1);
             if (D_00187A94 < 0x80) {
                 D_00187A94++;

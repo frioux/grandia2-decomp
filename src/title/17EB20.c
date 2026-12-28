@@ -11,7 +11,7 @@ typedef struct {
 } Rect179D18;
 
 extern u8 D_00187C68;
-extern s32 D_0018BA8C;
+extern s32 titleTextWork;
 extern s32 D_0018BA90;
 void func_0017E4E8(u16 *, u16 *);
 u8 func_0017E5B8(u16);
@@ -29,7 +29,7 @@ void func_0017EB20(u8 *p, s32 arg1, s32 arg2, s32 arg3) {
     s32 x = 0;
 
     if (p != 0) {
-        func_0017F1C0(D_0018BA8C, 0, 0x20000);
+        func_0017F1C0(titleTextWork, 0, 0x20000);
         func_0017F1C0(D_0018BA90, 0, 0x2000);
         while (*p != 0) {
             if ((u8)(*p + 0x7F) < 0x1F || (u8)(*p + 0x20) < 0x1D) {

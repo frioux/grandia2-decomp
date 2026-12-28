@@ -21,7 +21,7 @@ typedef struct  {
     s32 unk18;
 } Box17E8A0;
 extern u16 D_00187B76;
-extern s32 D_0018BA8C;
+extern s32 titleTextWork;
 extern s32 D_0018BA94;
 
 void func_0017E8A0(Rect17E8A0 *r) {
@@ -51,6 +51,6 @@ void func_0017E8A0(Rect17E8A0 *r) {
     if (D_00187B76 & 2) {
         (*(s32 (**)(s32, s32, s32, Box17E8A0 *))njReLoadRectangleTexturePartNumSlot)(r->unk4, D_0018BA94, 0x40000000, &rect);
     } else {
-        (*(s32 (**)(s32, s32, s32, Box17E8A0 *))njReLoadRectangleTexturePartNumSlot)(r->unk4, D_0018BA8C, 0x40000000, &rect);
+        (*(s32 (**)(s32, s32, s32, Box17E8A0 *))njReLoadRectangleTexturePartNumSlot)(r->unk4, titleTextWork, 0x40000000, &rect);
     }
 }

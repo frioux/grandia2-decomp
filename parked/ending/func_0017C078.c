@@ -61,7 +61,7 @@ typedef struct {
 extern f32 D_0017FBB0;
 extern f32 D_0017FBB4;
 extern s32 D_0017FBB8;
-extern Work183BC8 D_0017FBC0;
+extern Work183BC8 endingSndManager;
 extern s32 func_0017BB80();
 extern void func_0017C898(s32, s32, s32);
 extern s32 func_0017CEE0(void);
@@ -83,7 +83,7 @@ void func_0017C078(void) {
     f32 x;
     f32 y;
     f32 z;
-    s32 count = D_0017FBC0.count;
+    s32 count = endingSndManager.count;
     s32 handle;
     s32 i;
     s32 j;
@@ -101,7 +101,7 @@ void func_0017C078(void) {
         return;
     }
     for (i = 0; i < count; i++) {
-        voice = &D_0017FBC0.voices[i];
+        voice = &endingSndManager.voices[i];
         if (!(voice->flags & 1)) {
             continue;
         }
@@ -119,9 +119,9 @@ void func_0017C078(void) {
                 continue;
             }
             func_0017C898(voice->handle, voice->volume, 0);
-            D_0017FBC0.slots[handle].used = 1;
-            D_0017FBC0.slots[handle].unk1 = 1;
-            D_0017FBC0.slots[handle].sound = voice->sound;
+            endingSndManager.slots[handle].used = 1;
+            endingSndManager.slots[handle].unk1 = 1;
+            endingSndManager.slots[handle].sound = voice->sound;
             voice->state = 1;
             voice->time = 0;
         }

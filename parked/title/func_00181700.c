@@ -15,14 +15,14 @@ typedef struct  {
     u8 unk8[0xC];
 } Scale181700;
 extern Scale181700 D_0018CFB0[];
-extern s32 D_00187C10;
+extern s32 titleScreenScaleIndex;
 
 void func_00181700(Shape181700 *shape, s32 shadow, f32 pri, f32 dx) {
     Point points[4];
     Point *old = shape->points;
     float new_var;
-    f32 sx = D_0018CFB0[D_00187C10].x;
-    f32 sy = D_0018CFB0[D_00187C10].y;
+    f32 sx = D_0018CFB0[titleScreenScaleIndex].x;
+    f32 sy = D_0018CFB0[titleScreenScaleIndex].y;
     s32 i;
     {
         Point *d;

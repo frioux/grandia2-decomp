@@ -22,7 +22,7 @@ typedef struct {
     s32 slotCount;
     SoundSlot *slots;
 } SoundWork;
-extern SoundWork D_0017FBC0;
+extern SoundWork endingSndManager;
 extern s32 D_00183224;
 extern s32 D_00183228;
 extern s32 D_0018322C;
@@ -33,8 +33,8 @@ void func_0017CB08(void) {
     SoundStatus status;
     SoundSlot *slot;
 
-    for (i = 0; i < D_0017FBC0.slotCount; i++) {
-        slot = &D_0017FBC0.slots[i];
+    for (i = 0; i < endingSndManager.slotCount; i++) {
+        slot = &endingSndManager.slots[i];
         if (slot->used != 0) {
             mSdGetStatus(i, &status);
             if (status.state > 0) {
@@ -45,7 +45,7 @@ void func_0017CB08(void) {
                         D_00183224 = slot->sound;
                         D_0018322C = (status.unk4 >> 8) - 1;
                     }
-                } else if (!(D_0017FBC0.slots[i].unk1 & 1)) {
+                } else if (!(endingSndManager.slots[i].unk1 & 1)) {
                     slot->used = 0;
                     slot->sound = 0;
                 }

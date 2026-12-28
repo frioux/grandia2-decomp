@@ -15,7 +15,7 @@ typedef struct {
 } List17B830;
 
 extern Item17B830 D_00189EC0[];
-extern List17B830 D_00189F20;
+extern List17B830 titleTextTexList;
 extern u8 *D_0018BA88;
 extern s32 func_0017B390();
 extern s32 func_00184F48();
@@ -58,8 +58,8 @@ void func_0017B830(void) {
         (*(void (**)(Item17B830 *, Tex17B830 *, u32, u32))njSetTextureNameSlot)(&D_00189EC0[i], &tex[i], 0x8B000000 + i, 0x40800000);
         p += size - 8;
     }
-    D_00189F20.items = D_00189EC0;
-    D_00189F20.count = 7;
-    func_0017B390(&D_00189F20);
+    titleTextTexList.items = D_00189EC0;
+    titleTextTexList.count = 7;
+    func_0017B390(&titleTextTexList);
     func_001852A0(D_0018BA88);
 }

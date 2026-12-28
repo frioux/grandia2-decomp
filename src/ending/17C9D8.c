@@ -22,17 +22,17 @@ typedef struct {
     s32 slotCount;
     SoundSlot *slots;
 } SoundWork;
-extern SoundWork D_0017FBC0;
+extern SoundWork endingSndManager;
 
 void func_0017C9D8(s32 handle) {
     SoundSlot *slot;
     SoundSlot *entry;
 
-    if (handle >= 0 && handle < D_0017FBC0.slotCount) {
-        slot = &D_0017FBC0.slots[handle];
+    if (handle >= 0 && handle < endingSndManager.slotCount) {
+        slot = &endingSndManager.slots[handle];
         if (slot->used != 0) {
             slot->used = 0;
-            entry = (SoundSlot *)(handle * 8 + (s32)D_0017FBC0.slots);
+            entry = (SoundSlot *)(handle * 8 + (s32)endingSndManager.slots);
             entry->unk1 = 0;
             entry->sound = 0;
             mSdStop(handle);

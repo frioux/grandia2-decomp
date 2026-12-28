@@ -964,3 +964,13 @@ all D_002E7230 njCnkGaLights the lights the njCnkSetGaMultiLight functions set
 all D_0040A72C movCurrentMovie the movie playing, -1 for none
 all D_01147500 _sceCdSCmdRecvBuf libcdvd's receive buffer of the S command calls, read uncached
 all D_01147BF0 _sceMcCmdName libmc's send buffer of the calls that pass a path
+title D_0018C9B0 titleSndManager the title program's sound manager, the same layout as the field's
+title D_00187C6C titlePad the controller as the title program reads it
+title D_0018CFA8 titleScreenScale the screen scales, indexed like the field's gScreenScale
+title D_00187C10 titleScreenScaleIndex which of them is in use
+title D_00187B08 titleFade the title screen's fade
+title D_00187C48 titleTexList the texture list the title sprites are drawn from
+title D_00189F20 titleTextTexList the texture list of the text the title menu renders
+title D_0018BA8C titleTextWork the text renderer's working memory
+ending D_0017FBC0 endingSndManager the ending program's sound manager, the same layout as the field's
+ending D_0017FAB0 endingFade the ending's fade

@@ -18,15 +18,15 @@ typedef struct {
     Entry *entries;
 } List;
 
-extern List D_0018C9B0;
+extern List titleSndManager;
 
 s32 func_00184B18(s32 id, s32 loop) {
     s32 status[4];
     s32 i;
 
     if (id != 0) {
-        for (i = 0; i < D_0018C9B0.count; i++) {
-            Entry *e = &D_0018C9B0.entries[i];
+        for (i = 0; i < titleSndManager.count; i++) {
+            Entry *e = &titleSndManager.entries[i];
 
             if (e->id == id) {
                 if (loop != 0) {

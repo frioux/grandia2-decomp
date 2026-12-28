@@ -21,13 +21,13 @@ typedef struct {
     s32 slotCount;
     SoundSlot *slots;
 } SoundWork;
-extern SoundWork D_0017FBC0;
+extern SoundWork endingSndManager;
 s32 func_0017BB80(void) {
     s32 i;
 
-    for (i = 0; i < D_0017FBC0.slotCount; i++) {
-        if (D_0017FBC0.slots[i].used == 0) {
-            D_0017FBC0.slots[i].used = 1;
+    for (i = 0; i < endingSndManager.slotCount; i++) {
+        if (endingSndManager.slots[i].used == 0) {
+            endingSndManager.slots[i].used = 1;
             return i;
         }
     }

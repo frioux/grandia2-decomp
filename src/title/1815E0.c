@@ -20,8 +20,8 @@ typedef struct {
     f32 bottom;
 } Mode;
 
-extern Mode D_0018CFA8[];
-extern s32 D_00187C10;
+extern Mode titleScreenScale[];
+extern s32 titleScreenScaleIndex;
 
 void func_001815E0(Shape *shape, s32 arg1, s32 arg2) {
     Point *point = shape->points;
@@ -31,8 +31,8 @@ void func_001815E0(Shape *shape, s32 arg1, s32 arg2) {
         f32 x = point->x;
         f32 y = point->y;
 //P
-        x *= D_0018CFA8[D_00187C10].x;
-        y *= D_0018CFA8[D_00187C10].top;
+        x *= titleScreenScale[titleScreenScaleIndex].x;
+        y *= titleScreenScale[titleScreenScaleIndex].top;
 //E
         point->y = y;
         point->x = x;
@@ -48,8 +48,8 @@ void func_00181670(Shape *shape, s32 arg1, s32 arg2) {
         f32 x = point->x;
         f32 y = point->y;
 //P
-        x *= D_0018CFA8[D_00187C10].x;
-        y *= D_0018CFA8[D_00187C10].bottom;
+        x *= titleScreenScale[titleScreenScaleIndex].x;
+        y *= titleScreenScale[titleScreenScaleIndex].bottom;
 //E
         point->y = y;
         point->x = x;

@@ -13,7 +13,7 @@ typedef struct {
     u32 pressed;
 } Pad;
 
-extern Pad *D_00187C6C;
+extern Pad *titlePad;
 extern u32 D_00187A90;
 extern s32 D_00187C1C;
 extern s8 D_00187C18;
@@ -28,7 +28,7 @@ extern s32 func_00179CD8(s32 mode);
 void func_00181C30(void) {
     s32 i;
 
-    if (D_00187C6C->pressed & 8) {
+    if (titlePad->pressed & 8) {
         func_00179B70(2);
         for (i = 0; i < 2; i++) {
             s32 id = func_00179FA8(i)->unk4C;

@@ -55,7 +55,7 @@ typedef struct  {
     s32 unk0;
     s32 unk4;
 } FileInfo;
-extern SoundWork D_0017FBC0;
+extern SoundWork endingSndManager;
 extern char D_00183080[];
 extern char D_00183088[];
 extern void func_0017B438(char *);
@@ -86,15 +86,15 @@ s32 func_0017BEB0(void) {
         for (j = 0; j < 20; j++) {
             njWaitVSync();
         }
-        D_0017FBC0.voiceCount = 0;
+        endingSndManager.voiceCount = 0;
     } else {
-        D_0017FBC0.voiceCount = 0;
+        endingSndManager.voiceCount = 0;
     }
-    D_0017FBC0.voices = func_0017D180(0x1B00);
-    D_0017FBC0.slots = func_0017D180(0x800);
-    D_0017FBC0.slotCount = 0x40;
+    endingSndManager.voices = func_0017D180(0x1B00);
+    endingSndManager.slots = func_0017D180(0x800);
+    endingSndManager.slotCount = 0x40;
     for (i = 0; i < 0x100; i++) {
-        slot = &D_0017FBC0.slots[i];
+        slot = &endingSndManager.slots[i];
         slot->used = 0;
         slot->unk1 = 0;
         slot->sound = 0;
@@ -102,10 +102,10 @@ s32 func_0017BEB0(void) {
         slot->unk5 = 0;
         slot->unk6 = 0;
     }
-    D_0017FBC0.entryCount = 0x10;
+    endingSndManager.entryCount = 0x10;
     for (i = 0; i < 0x10; i++) {
-        D_0017FBC0.entries[i].key = -1;
-        D_0017FBC0.entries[i].unk2 = 0;
+        endingSndManager.entries[i].key = -1;
+        endingSndManager.entries[i].unk2 = 0;
     }
     return 0;
 }

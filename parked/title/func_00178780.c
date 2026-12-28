@@ -30,7 +30,7 @@ extern s32 D_00187ACC;
 extern s32 D_00187AD0;
 extern s32 D_00187AD4;
 extern Slots178780 D_00187AF0;
-extern View178780 D_00187B08;
+extern View178780 titleFade;
 extern void *D_00187B20;
 extern u8 D_00187C60[];
 extern s32 D_00187C70[4][3];
@@ -115,12 +115,12 @@ void func_00178780(void) {
             D_00187C70[i][j] = 0;
         }
     }
-    D_00187B08.unk0 = 1;
-    D_00187B08.unk14 = -0.06f;
-    D_00187B08.unk8 = 1.25f;
-    D_00187B08.unk4 = 1.0f;
-    D_00187B08.unkC = 0;
-    D_00187B08.unk10 = 0;
-    func_0017DE50(0xFF, D_00187A90, &D_00187B08, D_00187C70);
+    titleFade.unk0 = 1;
+    titleFade.unk14 = -0.06f;
+    titleFade.unk8 = 1.25f;
+    titleFade.unk4 = 1.0f;
+    titleFade.unkC = 0;
+    titleFade.unk10 = 0;
+    func_0017DE50(0xFF, D_00187A90, &titleFade, D_00187C70);
     njFadeDisable();
 }

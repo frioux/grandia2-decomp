@@ -36,7 +36,7 @@ extern s32 D_0017FA74;
 extern s32 D_0017FA78;
 extern s32 D_0017FA7C;
 extern Sound17FA98 D_0017FA98;
-extern Fade17FAB0 D_0017FAB0;
+extern Fade17FAB0 endingFade;
 extern void *D_0017FAC8;
 extern s32 D_0017FC34;
 extern u8 D_0017FC38[];
@@ -99,12 +99,12 @@ void func_00178740(void) {
     D_0017FA98.unk0 = func_0017C640(0x6C1);
     func_00178FA8();
     func_001796F8();
-    D_0017FAB0.active = 1;
-    D_0017FAB0.alpha = 1.0f;
-    D_0017FAB0.depth = -1.0f;
-    D_0017FAB0.step = -0.15f;
-    D_0017FAB0.color = 0;
-    D_0017FAB0.target = 0.0f;
-    func_0017D1D0(&D_0017FAB0);
+    endingFade.active = 1;
+    endingFade.alpha = 1.0f;
+    endingFade.depth = -1.0f;
+    endingFade.step = -0.15f;
+    endingFade.color = 0;
+    endingFade.target = 0.0f;
+    func_0017D1D0(&endingFade);
     njFadeDisable();
 }

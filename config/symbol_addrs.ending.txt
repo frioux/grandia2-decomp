@@ -38,3 +38,5 @@ __muldi3 = 0x0017F970; // called for 64-bit multiplies by __muldf3
 // Named by tools/rename.py (config/renames.txt).
 EvtScnrFind = 0x0017D760; // paired with the donor tree's function of this name (same code, 2 pairings)
 EvtMsgGetLine = 0x0017D7C0; // paired with the donor tree's function of this name (same code, 1 pairing)
+endingFade = 0x0017FAB0; // the ending's fade
+endingSndManager = 0x0017FBC0; // the ending program's sound manager, the same layout as the field's

@@ -23,13 +23,13 @@ extern s32 D_00187A8C;
 extern u32 D_00187A90;
 extern NJS_SPRITE D_00187A98;
 extern s32 D_00187AF0;
-extern Fade178F70 D_00187B08;
+extern Fade178F70 titleFade;
 extern s8 D_00187C18;
 extern u8 D_00187C20;
 extern s32 D_00187C24;
 extern s32 D_00187C28;
-extern Pad *D_00187C6C;
-extern u8 D_00189F20[];
+extern Pad *titlePad;
+extern u8 titleTextTexList[];
 extern s32 D_0018EF80;
 
 extern void func_00178E58(void);
@@ -78,17 +78,17 @@ s32 func_00178F70(void) {
         func_001843A0(D_00187AF0, 0x6BC);
         func_00184410(D_00187AF0, 0xFF, 0);
     }
-    D_00187C6C = func_002510F8(1);
+    titlePad = func_002510F8(1);
     if (func_001852E8() != 0) {
         pad = func_0025EAD0(6);
     }
     if (func_001852E8() != 0 && (pad->held & 0x202) && (pad->pressed & 8)) {
         D_00187C28 = ~D_00187C28 & 1;
     }
-    if (D_00187C6C->pressed != 0) {
+    if (titlePad->pressed != 0) {
         D_00187A80 = 0;
     }
-    func_00179D40(&D_00187B08);
+    func_00179D40(&titleFade);
     func_00179CB8(&kind, &fade);
     switch (D_00187C20) {
     case 0x0:
@@ -151,7 +151,7 @@ s32 func_00178F70(void) {
         }
         break;
     case 0x7:
-        if (D_00187C6C->pressed & 8) {
+        if (titlePad->pressed & 8) {
             D_00187C20 = 0xF7;
             D_00187C18 = -1;
             func_00179CD8(1);
@@ -160,7 +160,7 @@ s32 func_00178F70(void) {
         func_0017E230(0);
         break;
     case 0x8:
-        if (D_00187C6C->pressed & 8) {
+        if (titlePad->pressed & 8) {
             D_00187C20 = 0xF8;
             D_00187C18 = -1;
             func_00179CD8(1);
@@ -228,7 +228,7 @@ s32 func_00178F70(void) {
                 }
             }
             if ((u8)(D_00187C20 + 9) < 2) {
-                (*(void (**)(u8 *))njReleaseTextureSlot)(D_00189F20);
+                (*(void (**)(u8 *))njReleaseTextureSlot)(titleTextTexList);
             }
             if (D_00187C20 == 0xF3) {
                 func_0017B370();

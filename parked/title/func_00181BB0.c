@@ -14,8 +14,8 @@ typedef struct {
     f32 bottom;
 } Mode;
 
-extern Mode D_0018CFA8[];
-extern s32 D_00187C10;
+extern Mode titleScreenScale[];
+extern s32 titleScreenScaleIndex;
 
 
 typedef struct {
@@ -29,8 +29,8 @@ void func_00181BB0(Box *box) {
     f32 maxx = box->max.x;
     f32 miny = box->min.y;
     f32 maxy = box->max.y;
-    f32 sx = D_0018CFA8[D_00187C10].x;
-    f32 sy = D_0018CFA8[D_00187C10].top;
+    f32 sx = titleScreenScale[titleScreenScaleIndex].x;
+    f32 sy = titleScreenScale[titleScreenScaleIndex].top;
     minx *= sx;
     maxx *= sx;
     miny *= sy;

@@ -11,9 +11,9 @@ typedef struct {
     s32 unkC;
 } Unk00187B08;
 
-extern Unk00187B08 D_0017FAB0;
+extern Unk00187B08 endingFade;
 
 void func_00179400(s32 a, f32 b) {
-    D_0017FAB0.unkC = a;
-    D_0017FAB0.unk4 = b;
+    endingFade.unkC = a;
+    endingFade.unk4 = b;
 }

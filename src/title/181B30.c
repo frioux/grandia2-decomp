@@ -13,8 +13,8 @@ typedef struct {
     f32 bottom;
 } Mode;
 
-extern Mode D_0018CFA8[];
-extern s32 D_00187C10;
+extern Mode titleScreenScale[];
+extern s32 titleScreenScaleIndex;
 
 void func_00181B30(s32 arg0, s32 arg1, Point *point) {
     (*(void (**)(void))njProjectScreenSlot)();
@@ -22,8 +22,8 @@ void func_00181B30(s32 arg0, s32 arg1, Point *point) {
         f32 x = point->x;
         f32 y = point->y;
 
-        x /= D_0018CFA8[D_00187C10].x;
-        y /= D_0018CFA8[D_00187C10].bottom;
+        x /= titleScreenScale[titleScreenScaleIndex].x;
+        y /= titleScreenScale[titleScreenScaleIndex].bottom;
         point->x = x;
         point->y = y;
     }

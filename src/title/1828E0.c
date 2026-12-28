@@ -9,7 +9,7 @@ typedef struct {
 } Sprite;
 
 extern Sprite *D_0018C7D8;
-extern NJS_TEXLIST D_00187C48;
+extern NJS_TEXLIST titleTexList;
 extern NJS_TEXLIST D_00187C50;
 extern NJS_TEXANIM D_0018D050;
 extern NJS_TEXANIM D_0018D7F8;
@@ -40,7 +40,7 @@ void func_00182988(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n) {
     NJS_SPRITE sprite;
 
     sprite.p.x = x;
-    sprite.tlist = &D_00187C48;
+    sprite.tlist = &titleTexList;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -53,7 +53,7 @@ void func_00182988(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n) {
 void func_001829E0(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
-    sprite.tlist = &D_00187C48;
+    sprite.tlist = &titleTexList;
     sprite.ang = 0;
     sprite.tanim = &D_0018D050;
     sprite.sx = 1.0f;
@@ -68,7 +68,7 @@ void func_00182A58(s32 n, f32 x, f32 y, f32 scale) {
     NJS_SPRITE sprite;
 
     sprite.p.x = x;
-    sprite.tlist = &D_00187C48;
+    sprite.tlist = &titleTexList;
     sprite.ang = 0;
     sprite.tanim = &D_0018DE40;
     sprite.sx = scale;
@@ -82,7 +82,7 @@ void func_00182AB8(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     sprite.ang = 0;
-    sprite.tlist = &D_00187C48;
+    sprite.tlist = &titleTexList;
     sprite.tanim = &D_0018D7F8;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
