@@ -165,7 +165,7 @@ static int is_branch(const char *line, int likely) {
 }
 
 /* Sony's libraries were assembled by an assembler that did move volatile loads
- * and stores into delay slots: a file of theirs says so on a line of its own. */
+ * and stores (and ei) into delay slots: a file of theirs says so on a line of its own. */
 __attribute__((unused))
 static int volatile_slots_marked(const char *code) {
     static const char mark[] = "/* volatile in delay slots */";
@@ -218,7 +218,7 @@ static char *slot_rules(char *text, size_t *len, int volatile_slots, int later) 
             fwrite(line, 1, next - line, f);
         }
         stays = no_slot(line) || (!volatile_slots && !strncmp(line, unmark, sizeof unmark - 1)) ||
-                (ei && !strncmp(line + strspn(line, " \t"), "#NO_APP\n", 8));
+                (!volatile_slots && ei && !strncmp(line + strspn(line, " \t"), "#NO_APP\n", 8));
         ei = !strncmp(line, "\tei\n", 4);
         line = next;
     }
