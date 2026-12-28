@@ -13,6 +13,12 @@ in a loop `p = p->next` goes through a temporary; a value is loaded later than
 your C loads it. Seen so far in `BATTLE.BIN`'s sound requests and tree walks.
 `tools/fast/sweep.py <bin> --nosched --redo` retries everything this way.
 
+## Files assembled with the 1999 assembler
+
+Some library code was assembled with the older `as` (`#pragma oldas`). Signs:
+an `mflo` in front of a `jal` with a `nop` in its slot, or the `dsll32` of a
+`dli` in front of a `jal`, where the default assembler moves it into the slot.
+
 ## What is never in a delay slot
 
 ee-gcc 2.96's `as` (and sometimes gcc) puts into a branch's delay slot things
@@ -26,6 +32,10 @@ in the source:
 | `cvt.s.w`, `cvt.w.s`, `trunc.w.s`, after `mtc1` or not | none of the 2770 conversions on the disc is in a slot |
 | `ei` | game code needs it; the only 3 of 48 in a slot are in Sony's library code (`libkernl`), which this rule would not match |
 | volatile loads and stores | the files that match with it |
+
+The same file adds the `nop` the original assembler put between an `mtc1` or
+`mfc1` and a branch that reads the register moved, where gcc had filled the
+branch's delay slot (as it does after a `c.cond.s`).
 
 A float instruction that gcc itself put in a slot is moved back in front of its
 branch (not for a branch-likely, which annuls the slot).

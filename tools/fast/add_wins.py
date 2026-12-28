@@ -28,7 +28,7 @@ from binaries import BY_NAME  # noqa: E402
 from decomp import ROOT, add, asm_functions  # noqa: E402
 
 
-MARKER = re.compile(r'/\* G: \d+ \*/|#pragma nosched|#include "[^"]+"')
+MARKER = re.compile(r'/\* G: \d+ \*/|#pragma nosched|#pragma oldas|#include "[^"]+"')
 
 
 NOTE = re.compile(r"/\*.*: see THIRD_PARTY\.md\. \*/")

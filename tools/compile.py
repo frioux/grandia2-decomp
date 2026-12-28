@@ -12,6 +12,9 @@ without the first scheduling pass, which shows as struct stores staying in
 source order ahead of the call's address load: `#pragma nosched` does that (a
 pragma, not a comment, so that it survives the preprocessor in the permuter
 and the levers).
+Some library files were assembled with the 1999 assembler, which leaves delay
+slots empty where the later one moves `dli`'s second half or an `mflo` into
+them: `#pragma oldas`.
 
 A string literal the file owns is written STR_XXXXXXXX (its address on the
 disc), so that no game text is in the source: the definition is read from the
@@ -30,9 +33,12 @@ from binaries import BY_NAME
 ROOT = Path(__file__).resolve().parent.parent
 CC = ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc"
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
+# the 1999 assembler, for the files that say `#pragma oldas`
+OLD_AS = ROOT / "tools/compilers/ee-gcc2.9-991111/ee/bin/as"
 
 
 NOSCHED = re.compile(r"^#pragma nosched$", re.M)
+OLDAS = re.compile(r"^#pragma oldas$", re.M)
 
 
 def optimisation(text, binary):
@@ -90,9 +96,19 @@ def double_then_branch(match):
 
 
 def hazard_nops(assembly):
-    """gcc leaves the nop a float compare needs to its assembler, which this one
-    does not add in front of a branch whose delay slot gcc has filled."""
-    return re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
+    """gcc leaves the nop a float compare or a move to or from the coprocessor
+    needs to its assembler, which this one does not add in front of a branch
+    whose delay slot gcc has filled. The original's did: after a c.cond.s, and
+    after an mtc1 or mfc1 when the first instruction of that noreorder block
+    uses the register moved."""
+    assembly = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
+    return MOVE_HAZARD.sub(lambda m: m[1] + "\tnop\n", assembly)
+
+
+# mtc1 writes its second operand, mfc1 its first
+MOVE_HAZARD = re.compile(
+    r"(\t(?:mtc1\t\$\w+,|mfc1\t(?=\$))(\$\w+).*\n)(?:\t#nop\n)?"
+    r"(?=\t\.set\tnoreorder\n(?:\t\.set\tnomacro\n)?\t[a-z][\w.]*\t[^\n#]*\2(?![\w]))")
 
 
 DIVIDE = r"\t(?:div|sqrt|rsqrt)\.s\t.*\n"
@@ -158,7 +174,7 @@ def compile_c(source, out, skew=None, binary=None, flags=(), objcopy=True):
     # built without optimisation, the original was assembled for debugging,
     # which leaves delay slots empty
     quiet = ["-g"] if optimisation(code_c, binary or source.parent.name) == "-O0" else []
-    subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, *quiet, asm, "-o", out], check=True)
+    subprocess.run([OLD_AS if OLDAS.search(code_c) else AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, *quiet, asm, "-o", out], check=True)
     if not objcopy:
         return
     # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.

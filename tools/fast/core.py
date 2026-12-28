@@ -176,7 +176,7 @@ class Engine:
         self.work = tempfile.mkdtemp(prefix="g2fast-", dir=tmp or tmp_root())
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
-             "-c", str(CC1), "-a", str(AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
+             "-c", str(CC1), "-a", str(AS), "-A", str(compile_py.OLD_AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
              *(["-k", str(keep)] if keep else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.lock = threading.Lock()
         self.sent = set()
@@ -232,7 +232,8 @@ class Engine:
                     pass            # not a string: the compiler will say so
             data = text.encode()
             nosched = int(bool(compile_py.NOSCHED.search(text))) \
-                + 2 * (compile_py.optimisation(text, self.binary.name) == "-O0")
+                + 2 * (compile_py.optimisation(text, self.binary.name) == "-O0") \
+                + 4 * bool(compile_py.OLDAS.search(text))
             out.append(f"J {job} {g} {nosched} {len(data)} {' '.join(names)}\n")
             self._write("".join(out).encode() + data)
             self.process.stdin.flush()

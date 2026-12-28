@@ -3,7 +3,7 @@
  * as the two compiler processes allow. Python generates candidates; everything
  * that happens per candidate happens here.
  *
- *   g2score -j N -I includedir -w workdir -c cc1 -a ee-as -i image -v vram
+ *   g2score -j N -I includedir -w workdir -c cc1 -a ee-as [-A old-as] -i image -v vram
  *
  * stdin:
  *   S <name> <hexaddr>                        a symbol the linker would know
@@ -21,6 +21,7 @@
  * Build: make fast   (core.py also does it whenever this file changes)
  */
 #define _GNU_SOURCE
+#include <ctype.h>
 #include <elf.h>
 #include <fcntl.h>
 #include <pthread.h>
@@ -38,6 +39,7 @@
 extern char **environ;
 
 static const char *cc1, *as, *incdir, *workdir, *keepdir;
+static const char *oldas;     /* for `#pragma oldas` files */
 static unsigned char *image;
 static size_t image_size;
 static uint32_t vram;
@@ -419,13 +421,44 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
     free(mask); free(theirs);
 }
 
-/* gcc leaves the nop a float compare needs to its assembler, which ee-as does
- * not add in front of a branch whose delay slot gcc has filled: hazard_nops()
- * of tools/compile.py, which tools/fast/selftest.py holds this to. Frees
- * `text`; returns the new text and its length. */
+/* The register an mtc1 (its second operand) or mfc1 (its first) line writes,
+ * copied to `reg`; false for any other line. */
+static int moved_register(const char *line, size_t n, char reg[8]) {
+    const char *p;
+    if (n > 6 && !strncmp(line, "\tmfc1\t$", 7)) {
+        p = line + 6;
+    } else if (n > 6 && !strncmp(line, "\tmtc1\t$", 7)) {
+        p = memchr(line + 6, ',', n - 6);
+        if (!p || p[1] != '$') return 0;
+        p++;
+    } else {
+        return 0;
+    }
+    size_t k = 1;
+    while (p + k < line + n && k < 7 && (isalnum((unsigned char)p[k]) || p[k] == '_')) k++;
+    memcpy(reg, p, k);
+    reg[k] = 0;
+    return k > 1;
+}
+
+/* Whether the instruction line at `line` mentions the register. */
+static int uses_register(const char *line, const char *stop, const char *reg) {
+    size_t k = strlen(reg);
+    if (line + 2 > stop || line[0] != '\t' || !islower((unsigned char)line[1])) return 0;
+    for (const char *p = line + 1; p + k <= stop && *p != '\n' && *p != '#'; p++)
+        if (!strncmp(p, reg, k) && (p + k == stop || (!isalnum((unsigned char)p[k]) && p[k] != '_')))
+            return 1;
+    return 0;
+}
+
+/* gcc leaves the nop a float compare or a move to or from the coprocessor
+ * needs to its assembler, which ee-as does not add in front of a branch whose
+ * delay slot gcc has filled: hazard_nops() of tools/compile.py, which
+ * tools/fast/selftest.py holds this to. Frees `text`; returns the new text and
+ * its length. */
 static char *hazard_nops(char *text, size_t *len) {
-    /* the text never grows: "\t#nop\n" becomes "\tnop\n" */
-    char *out = xalloc(NULL, *len + 1), *at = out;
+    /* a move gains at most a "\tnop\n", less than its own line */
+    char *out = xalloc(NULL, 2 * *len + 1), *at = out;
     int compared = 0;
     for (const char *line = text, *stop = text + *len; line < stop;) {
         const char *end = memchr(line, '\n', stop - line);
@@ -442,6 +475,20 @@ static char *hazard_nops(char *text, size_t *len) {
         if (n > 3 && !strncmp(line, "\tc.", 3)) {
             const char *dot = memchr(line + 3, '.', n - 3);
             compared = dot && !strncmp(dot, ".s\t", 3);
+        }
+        char reg[8];
+        if (moved_register(line, n, reg)) {
+            const char *next = end;
+            if (stop - next >= 6 && !strncmp(next, "\t#nop\n", 6)) next += 6;
+            if (stop - next >= 16 && !strncmp(next, "\t.set\tnoreorder\n", 16)) {
+                const char *branch = next + 16;
+                if (stop - branch >= 14 && !strncmp(branch, "\t.set\tnomacro\n", 14)) branch += 14;
+                if (uses_register(branch, stop, reg)) {
+                    memcpy(at, "\tnop\n", 5);
+                    at += 5;
+                    end = next;
+                }
+            }
         }
         line = end;
     }
@@ -742,7 +789,7 @@ static void process(struct job *j, int worker) {
 
     /* built without optimisation, the original was assembled for debugging,
      * which leaves delay slots empty */
-    char *aargv[] = {(char *)as, "-EL", "-mcpu=r5900", "-mabi=eabi", g, s, "-o", o, j->nosched & 2 ? "-g" : NULL, NULL};
+    char *aargv[] = {(char *)(j->nosched & 4 && oldas ? oldas : as), "-EL", "-mcpu=r5900", "-mabi=eabi", g, s, "-o", o, j->nosched & 2 ? "-g" : NULL, NULL};
     unsigned char *obj = NULL;
     struct object ob = {0};
     size_t osize = 0;
@@ -750,7 +797,7 @@ static void process(struct job *j, int worker) {
     int have_base = 0;
     for (int pass = 0; pass < 2; pass++) {
         unlink(o);
-        if (run(as, aargv, e)) {
+        if (run(aargv[0], aargv, e)) {
             char *message = read_file(e, NULL);
             fail(j, message);
             free(message);
@@ -816,7 +863,7 @@ static void *worker(void *arg) {
 int main(int argc, char **argv) {
     int threads = 1, opt;
     const char *image_path = NULL;
-    while ((opt = getopt(argc, argv, "j:I:w:c:a:i:v:k:F")) != -1) {
+    while ((opt = getopt(argc, argv, "j:I:w:c:a:A:i:v:k:F")) != -1) {
         if (opt == 'F') return fix_stdin();
         else if (opt == 'k') keepdir = optarg;
         else if (opt == 'j') threads = atoi(optarg);
@@ -824,12 +871,13 @@ int main(int argc, char **argv) {
         else if (opt == 'w') workdir = optarg;
         else if (opt == 'c') cc1 = optarg;
         else if (opt == 'a') as = optarg;
+        else if (opt == 'A') oldas = optarg;
         else if (opt == 'i') image_path = optarg;
         else if (opt == 'v') vram = strtoul(optarg, NULL, 16);
     }
     if (image_path) image = (unsigned char *)read_file(image_path, &image_size);
     if (!incdir || !workdir || !cc1 || !as || !image || threads < 1) {
-        fputs("usage: g2score -j N -I include -w workdir -c cc1 -a ee-as -i image -v vram\n", stderr);
+        fputs("usage: g2score -j N -I include -w workdir -c cc1 -a ee-as [-A old-as] -i image -v vram\n", stderr);
         return 2;
     }
     maxqueue = 4 * threads;

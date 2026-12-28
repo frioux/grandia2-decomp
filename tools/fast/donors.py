@@ -50,7 +50,8 @@ from match import ALIASES  # noqa: E402
 
 OUT = core.ROOT / "build/donors"
 SHIPPED = "../donor-src"        # on the build machine, from the checkout
-VARIANTS = ("", "#pragma nosched\n", "/* G: 8 */\n", "/* G: 8 */\n#pragma nosched\n")
+VARIANTS = tuple(oldas + rest for oldas in ("", "#pragma oldas\n")
+                 for rest in ("", "#pragma nosched\n", "/* G: 8 */\n", "/* G: 8 */\n#pragma nosched\n"))
 NEAR = 300
 # what the compiler calls on its own
 HELPERS = {*ALIASES, "__muldi3", "__divdi3", "__moddi3", "__udivdi3", "__umoddi3", "__fixdfdi", "__fixunsdfdi",
