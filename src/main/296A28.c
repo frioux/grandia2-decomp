@@ -1,0 +1,36 @@
+/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
+#include "common.h"
+
+typedef struct {
+    u32 header[9];
+    void *serve;
+} sceSifClientData;
+
+#define UNCACHED(p) ((u32)(p) | 0x20000000)
+extern s32 D_003F9F54;
+extern s32 D_01147500[];
+extern sceSifClientData D_01147920;
+extern s32 D_01147A40;
+s32 func_00295EB8(s32);
+s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
+void sceSifWriteBackDCache(void *, s32);
+void SignalSema(s32);
+
+s32 func_00296A28(s32 arg0) {
+    s32 r;
+    s32 *p;
+
+    if (func_00295EB8(0x23) == 0) {
+        return -1;
+    }
+    p = &D_01147A40;
+    *p = arg0;
+    sceSifWriteBackDCache(p, 4);
+    if (sceSifCallRpc(&D_01147920, 0x23, 0, p, 4, D_01147500, 4, NULL, NULL) < 0) {
+        SignalSema(D_003F9F54);
+        return -1;
+    }
+    r = *(s32 *)UNCACHED(D_01147500);
+    SignalSema(D_003F9F54);
+    return r;
+}
