@@ -735,7 +735,8 @@ def inline_temp(unit):
             continue
         assignment, parent, slot = sets[0]
         m = re.fullmatch(r"(\w+)\[(\d+)\]", slot or "")
-        if not m:
+        # putting `x + 1` where x is read, inside itself, would make a loop of the tree
+        if not m or d.name in names_in(assignment.rvalue):
             continue
         uses = [(n, p, s) for n, p, s in walk(func.body) if isinstance(n, A.ID) and n.name == d.name
                 and n is not assignment.lvalue
