@@ -1,5 +1,3 @@
-/* near (score 60): the disc subtracts for the distance one store earlier.
- * 0x211E90 is the same over the position (0x4..0xC). Needs dpadd. */
 #include "common.h"
 
 typedef struct {
@@ -49,6 +47,7 @@ extern f32 func_002112B0(s32);
 extern Actor *func_001CEE38(s32);
 extern void func_0020F620(void *, Vec *);
 
+/* Sets up a scripted turn about one axis. */
 void func_00211790(Tween *tween, s32 axis, TweenSource *source, Turned *current) {
     Vec other;
 
@@ -65,7 +64,7 @@ void func_00211790(Tween *tween, s32 axis, TweenSource *source, Turned *current)
             break;
         }
     } else {
-    tween->from = func_002112B0(source->from);
+        tween->from = func_002112B0(source->from);
     }
     if (source->to == TWEEN_LEADER) {
         func_0020F620(func_001CEE38(0)->object, &other);
@@ -81,13 +80,14 @@ void func_00211790(Tween *tween, s32 axis, TweenSource *source, Turned *current)
             break;
         }
     } else {
-    tween->to = func_002112B0(source->to);
+        tween->to = func_002112B0(source->to);
     }
     tween->unk8 = source->unkC;
     tween->unkC = source->unk10;
-    tween->unk24 = 0;
     tween->unk10 = source->unk14;
-    tween->unk20 = tween->unk18 = 1;
-    tween->unk1C = 0;
+    tween->unk18 = 1;
     tween->distance = tween->to - tween->from;
+    tween->unk20 = 1;
+    tween->unk1C = 0;
+    *(f32 *) &tween->unk24 = 0.0f;
 }

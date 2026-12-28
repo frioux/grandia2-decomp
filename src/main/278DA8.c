@@ -31,7 +31,7 @@ typedef struct ViBuf {
 } ViBuf;
 void WaitSema(s32);
 void SignalSema(s32);
-void func_00278DA8(ViBuf *arg0, u8 **ptr1, s32 *len1, u8 **ptr2, s32 *len2) {
+void viBufBeginPut(ViBuf *arg0, u8 **ptr1, s32 *len1, u8 **ptr2, s32 *len2) {
     s32 off;
     s32 avail;
     s32 room;

@@ -1,3 +1,4 @@
+/* score 400: same size as the disc, different instructions. */
 #include "common.h"
 
 typedef struct {
@@ -44,19 +45,18 @@ extern void func_00136438(void);
 
 void func_001330D0(void) {
     s32 i;
+    Unk16F670 *e;
 
     D_0016F668 = 0x100E;
     func_00136438();
+    e = D_0016F670;
     for (i = 0; i < 4; i++) {
-        Unk16F670 *e = &D_0016F670[i];
-
         e->id = 1;
         e->value = 1;
         e->unkC = 0;
         e->x = i * 160.0f + 8.0f;
         e->y = -80.0f;
-        e->unk20[1] = 0.0f;
-        e->unk20[0] = 0.0f;
+        e->unk20[0] = e->unk20[1] = 0.0f;
         e->unk20[4] = 0.0f;
         e->unk20[3] = 0.0f;
         e->unk20[2] = 0.0f;
@@ -69,6 +69,7 @@ void func_001330D0(void) {
         e->slots[1].unk0 = 0;
         e->slots[0].unk0 = 0;
         D_00165DE8[i] = 0;
+        e++;
     }
     D_00165DD0.unk14 = 128.0f;
     D_00165DD0.unk4 = 4;

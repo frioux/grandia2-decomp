@@ -12,9 +12,9 @@ s32 func_00278390(void) {
     return 1;
 }
 
-extern void func_00278DA8(void *);
+extern void viBufBeginPut(void *);
 void func_002783B0(u8 *p) {
-    func_00278DA8(p + 0x48);
+    viBufBeginPut(p + 0x48);
 }
 
 extern void func_00278E90(void *);

@@ -1,8 +1,7 @@
-/* PARKED: 75.6%. The disc also keeps 3 and 2 in saved registers (one more saved register); otherwise register choice and reload form of the state variable. */
+/* PARKED: score 415, 808 bytes against the disc's 800. */
 /* G: 8 */
 #include "common.h"
 #include "sd.h"
-
 
 extern SdSound *D_004018E8; /* GR2.IDX */
 
@@ -38,6 +37,7 @@ extern s32 func_0027BD40(SdHandle *h);
 extern s32 func_0027BED0(SdHandle *h, s32 gain);
 
 /* The driver's tick, once a vertical blank. */
+
 void sdTick(void) {
     SdHandle *h;
     u8 state;
@@ -52,28 +52,18 @@ void sdTick(void) {
     if (D_004018A9 != 0) {
         return;
     }
-    for (i = 63; i >= 0; i--, h++) {
-        state = h->state;
-        if ((s8)state == 3) {
+    for (i = 0; i < 64; i++, h++) {
+        if (h->state == 3) {
             h->position++;
             if (h->duration > 0 && h->position >= h->duration) {
                 func_0027BD40(h);
-                state = h->state;
             }
         }
-        if (h->type == 4 && (s8)state > 0) {
-            switch ((s8)state) {
-            default:
-                if ((s8)D_004017A0->entry[h->bank].state == 0xB) {
-                    h->state = -1;
-                    state = -1;
-                    D_003F2BD0[h->bank + 2].open = 0;
-                }
-                break;
+        if (h->type == 4 && h->state > 0) {
+            switch (h->state) {
             case 1:
                 if ((u32)(D_004017A0->entry[h->bank].state - 3) < 3) {
                     h->state = 2;
-                    state = 2;
                 }
                 break;
             case 2:
@@ -83,17 +73,20 @@ void sdTick(void) {
                 }
                 if (h->sample != 0) {
                     if (func_00274FD0(0x218, h->bank, 0, 0) != 0) {
-                        state = 3;
                         h->sample = 2;
                         h->state = 3;
-                    } else {
-                        state = h->state;
                     }
+                }
+                break;
+            default:
+                if ((s8)D_004017A0->entry[h->bank].state == 0xB) {
+                    h->state = -1;
+                    D_003F2BD0[h->bank + 2].open = 0;
                 }
                 break;
             }
         }
-        if ((s8)state != 0) {
+        if (h->state != 0) {
             gain = h->gain;
             if (gain < h->target) {
                 gain += D_003F4400[h->fadeIndex];
@@ -107,7 +100,7 @@ void sdTick(void) {
                     gain = h->gain;
                 }
             }
-            if (h->target < gain) {
+            if (h->target < h->gain) {
                 gain = gain * D_003F4800[h->fadeIndex] / 10000 * D_003F4800[h->fadeIndex] / 10000;
                 if (gain < h->target) {
                     gain = h->target;

@@ -1,59 +1,35 @@
-#include "common.h"
+#include "fs.h"
 
-typedef struct SndFsDirEntry {
-    s8 name[14];
-    s16 flags;
-    s32 lsn;
-    s32 size;
-    struct SndFsDirEntry *child;
-    s32 unk1C;
-} SndFsDirEntry;
+/* One ISO 9660 directory record into an entry of the tree. */
+void fsParseRecord(u8 *record, FsEntry *entry);
 
-typedef struct {
-    u8 pad0[6];
-    s8 lsn0;
-    u8 lsn1;
-    u8 lsn2;
-    u8 lsn3;
-    u8 padA[0xE - 0xA];
-    s8 size0;
-    u8 size1;
-    u8 size2;
-    u8 size3;
-    u8 pad12[0x19 - 0x12];
-    u8 flags;
-    u8 pad1A[0x20 - 0x1A];
-    s8 namelen;
-    s8 name[1];
-} DirRec;
-void fsParseRecord(DirRec *rec, SndFsDirEntry *e) {
+void fsParseRecord(u8 *record, FsEntry *entry) {
     s32 i;
-    s8 *p;
-
-    for (i = 13, p = &e->name[13]; i >= 0; i--, p--) {
+    char *p;
+    for (i = 13, p = &entry->name[13]; i >= 0; i--, p--) {
         *p = 0;
     }
-    for (i = 0; i < rec->namelen; i++) {
-        e->name[i] = *(i + rec->name);
-        if (e->name[i] == 0) {
+    for (i = 0; i < (s8) record[0x20]; i++) {
+        entry->name[i] = *(i + (s8 *) &record[0x21]);
+        if (entry->name[i] == 0) {
             break;
         }
-        if (e->name[i] == ';') {
-            e->name[i] = 0;
+        if (entry->name[i] == ';') {
+            entry->name[i] = 0;
             break;
         }
     }
-    i = rec->lsn0 << 24;
-    i += rec->lsn1 << 16;
-    i += rec->lsn2 << 8;
-    i += rec->lsn3;
-    e->lsn = i;
-    i = rec->size0 << 24;
-    i += rec->size1 << 16;
-    i += rec->size2 << 8;
-    i += rec->size3;
-    e->size = i;
-    e->flags = (s8)rec->flags;
-    e->child = ((void *)0);
-    e->unk1C = 0;
+    i = (s8) record[6] << 24;
+    i += record[7] << 16;
+    i += record[8] << 8;
+    i += record[9];
+    entry->lba = i;
+    i = (s8) record[0xE] << 24;
+    i += record[0xF] << 16;
+    i += record[0x10] << 8;
+    i += record[0x11];
+    entry->size = i;
+    entry->type = (s8) record[0x19];
+    entry->children = 0;
+    entry->unk1C = 0;
 }

@@ -5,7 +5,7 @@ typedef struct {
     volatile s32 count;
 } Q;
 
-void func_00279DE0(Q *q) {
+void voBufDecCount(Q *q) {
     if (q->count > 0) {
         q->count--;
     }

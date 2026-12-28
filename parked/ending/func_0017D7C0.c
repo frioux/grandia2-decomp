@@ -1,3 +1,4 @@
+/* score 175: same size as the disc, different instructions. */
 #include "common.h"
 
 extern u8 *func_0017D760(u16);
@@ -9,6 +10,7 @@ s32 func_0017D7C0(s32 page, char *out) {
     u8 *start;
     s32 length;
     u8 c;
+    u32 code;
 
     text = func_0017D760(0x1000);
     if (text != (u8 *)-1) {
@@ -19,30 +21,29 @@ s32 func_0017D7C0(s32 page, char *out) {
         text += 2;
         length = 1;
         start = text;
-        while (1) {
-            c = *text;
-            if (current == page && c < 0x20) {
+        for (;;) {
+            if (current == page && *text < 0x20) {
                 lines++;
             }
-            text++;
-            if (c == 0x1F) {
+            if (*text == 0x1F) {
                 if (current == page) {
                     break;
                 }
                 current++;
-                start = text;
                 length = 1;
+                start = text + 1;
             }
-            if (c == 0x17) {
-                if (*text++ == 0) {
-                    break;
-                }
+            if (*text++ == 0x17 && *text++ == 0) {
+                break;
             }
             length++;
         }
-        length--;
-        (*(void (**)(char *, u8 *, s32))0x1019A0)(out, start, length);
-        out[length] = 0;
+        {
+            s32 k = length - 1;
+
+            (*(void (**)(char *, u8 *, s32))0x1019A0)(out, start, k);
+            out[k] = 0;
+        }
     } else {
         *out = 0;
     }

@@ -1,6 +1,13 @@
 #include "common.h"
 
-extern void func_001B82E8(s32, s32, s32);
+extern u16 D_00236CC0;
+extern u16 *D_002378B4;
+extern s8 D_00237408[];
+extern s8 D_00237430[];
+extern s8 D_00237458[];
+extern s8 D_002378A0[];
+
+void func_001B82E8(s32 x, s32 y, u16 kind);
 
 void func_001B8228(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_a0;
@@ -30,4 +37,131 @@ void func_001B8228(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             while (arg2 >= var_s0_2);
         }
     }
+}
+
+/* Writes one cell of the 40 wide tile map and reshapes it and its four
+   neighbours to join up. */
+void func_001B82E8(s32 x, s32 y, u16 kind) {
+    u16 c, s0, up, down, left, right, m;
+    u16 w;
+    s32 hi;
+
+    hi = ((D_00236CC0 & 0xF000) == 0xE000) ? 0x40 : 0;
+    c = D_002378B4[y * 40 + x];
+    if (c >= 0x21) c = 0x21;
+    c = D_00237408[c];
+    if (c == 0) {
+        s0 = kind;
+    } else {
+        up = D_002378B4[y * 40 + x - 40];
+        down = D_002378B4[y * 40 + x + 40];
+        left = D_002378B4[y * 40 + x - 1];
+        right = D_002378B4[y * 40 + x + 1];
+        s0 = D_00237458[c + kind * 33];
+        if (up >= 0x21) up = 0x21;
+        if (down >= 0x21) down = 0x21;
+        if (left >= 0x21) left = 0x21;
+        if (right >= 0x21) right = 0x21;
+        up = D_00237408[up];
+        down = D_00237408[down];
+        left = D_00237408[left];
+        if (s0 == 0xFFFF) s0 = kind;
+        if (c == 0x21) s0 = kind;
+        right = D_00237408[right];
+        if (s0 == 0x13) {
+            m = up == 0x11;
+            if (down == 0x11) m |= 2;
+            if (left == 0x12) m |= 4;
+            if (right == 0x12) m |= 8;
+            s0 = D_002378A0[m];
+        }
+        if (s0 == 0x12) {
+            if (up == 0x11) s0 = 0x10;
+            if (s0 == 0x12) {
+                if (down == 0x11) s0 = 0xF;
+                if (s0 == 0x12) {
+                    if (left == 0x11) left = 0xE;
+                    if (left == 0x17) left = 0x10;
+                    if (left == 0x15) left = 0xF;
+                    if (left == 0xD) left = 0x13;
+                    if (right == 0x11) right = 0xD;
+                    if (right == 0x16) right = 0x10;
+                    if (right == 0x14) right = 0xF;
+                    if (right == 0xE) right = 0x13;
+                }
+            }
+        }
+        if (s0 == 0x11) {
+            if (up == 0x12) up = 0xF;
+            if (up == 0x17) up = 0xD;
+            if (up == 0x16) up = 0xE;
+            if (up == 0x10) up = 0x13;
+            if (down == 0x12) down = 0x10;
+            if (down == 0x15) down = 0xD;
+            if (down == 0x14) down = 0xE;
+            if (down == 0xF) down = 0x13;
+            if (left == 0x12) s0 = 0xE;
+            if (s0 == 0x11) {
+                if (right == 0x12) s0 = 0xD;
+            }
+        }
+        if (s0 == 0xB) {
+            if (up == 0x21) s0 = 0xF;
+        }
+        if (s0 == 0xC) {
+            if (down == 0x21) s0 = 0x10;
+        }
+        if (s0 == 9) {
+            if (left == 0x21) s0 = 0xE;
+        }
+        if (s0 == 0xA) {
+            if (right == 0x21) s0 = 0xD;
+        }
+        up = D_00237430[up];
+        down = D_00237430[down];
+        left = D_00237430[left];
+        right = D_00237430[right];
+        if (up == 0x21) up = 0x60;
+        if (down == 0x21) down = 0x60;
+        if (left == 0x21) left = 0x60;
+        if (right == 0x21) right = 0x60;
+        D_002378B4[y * 40 + x - 40] = up;
+        D_002378B4[y * 40 + x + 40] = down;
+        D_002378B4[y * 40 + x - 1] = left;
+        D_002378B4[y * 40 + x + 1] = right;
+    }
+    if (s0 == 0x21) {
+        s0 = 0x60;
+    } else if (s0 == 0) {
+        s0 = 0x60;
+    } else {
+        s0 = D_00237430[s0];
+    }
+    w = D_00236CC0 & 0xF000;
+    if (w == 0xE000) {
+        up = D_002378B4[y * 40 + x - 40];
+        left = D_002378B4[y * 40 + x - 1];
+        if ((D_00236CC0 & 0xF000) == w && s0 != 0 && s0 != 0x60) {
+            up -= 0x40;
+            left -= 0x40;
+        }
+        if (s0 == 7) {
+            if (up == 1) s0 = 0x11;
+        } else if (s0 == 8) {
+            if (up == 2) s0 = 0x13;
+        } else if (s0 == 5) {
+            if (left == 1) s0 = 0x10;
+        } else if (s0 == 6) {
+            if (left == 3) s0 = 0x14;
+        } else if (s0 == 2) {
+            if (left == 5) D_002378B4[y * 40 + x - 1] = hi + 0x12;
+        } else if (s0 == 3) {
+            if (up == 7) D_002378B4[y * 40 + x - 40] = hi + 0x15;
+        } else if (s0 == 4) {
+            if (up == 8) D_002378B4[y * 40 + x - 40] = hi + 0x17;
+            if (left == 6) D_002378B4[y * 40 + x - 1] = hi + 0x16;
+        }
+        if (s0 != 0 && s0 != 0x60) s0 += hi;
+    }
+    D_002378B4[y * 40 + x] = s0;
 }

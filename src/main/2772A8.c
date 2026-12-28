@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00279DE0(s32 *);
+extern void voBufDecCount(s32 *);
 extern s32 D_003F3680[];
 extern volatile s32 D_0040180C;
 extern volatile s32 D_00401804;
@@ -10,7 +10,7 @@ extern volatile s32 D_00401818;
 
 s32 func_002772A8(void) {
     if (D_0040180C != 0) {
-        func_00279DE0(&D_003F3680[0]);
+        voBufDecCount(&D_003F3680[0]);
         D_0040180C = 0;
     }
     return 0;

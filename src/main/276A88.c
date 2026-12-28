@@ -16,3 +16,9 @@ u32 *func_00276A88(u32 *dst, Rect *r, u32 color) {
     p = gsSetXyz(p, r->x + r->w, r->y + r->h, 0);
     return p;
 }
+
+/* Writes a DMA tag; gives where the data after it goes. */
+u32 *gsDmaTag(u64 *p, u32 spr, u32 addr, u32 irq, u32 id, u32 pce, u32 qwc) {
+    p[0] = ((u64)spr << 63) | ((u64)(addr & 0xFFFFFFF0) << 32) | ((u64)irq << 31) | ((u64)id << 28) | ((u64)pce << 26) | (u64)qwc;
+    return ((u32 *)p) + 4;
+}
