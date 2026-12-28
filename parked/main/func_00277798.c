@@ -1,4 +1,4 @@
-/* score 575: the two endless waits after a time-out load the address in another register; else it matches. */
+/* score 265: two nops of the waits and the branch distances that follow from them. */
 #include "common.h"
 /* G: 8 */
 
@@ -127,9 +127,8 @@ s32 func_00277798(VideoDec *vd, Ring *ring) {
             if (n == 0) {
                 if ((++D_00401A20) > 0x27100) {
                     func_00278408(D_003F3698);
-do {
-    n = (s32)D_0007FFFF;
-} while (n != 0);
+                    for (n = 0x80000; n != 0; n--) {
+                    }
                     D_00401A1C = -3;
                     return 0;
                 }
@@ -148,9 +147,8 @@ do {
             if (getsize == 0) {
             if ((++D_00401A20) > 0x186A0) {
                 func_00278408(D_003F3698);
-do {
-    n = (s32)D_0007FFFF;
-} while (n != 0);
+                    for (n = 0x80000; n != 0; n--) {
+                    }
                 D_00401A1C = -4;
                 return 0;
             }
