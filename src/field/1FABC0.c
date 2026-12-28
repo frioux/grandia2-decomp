@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_light.h"
 
 extern void func_00233CB0(s32);
 extern s32 func_002343D8(s32);
@@ -13,8 +14,8 @@ void func_001FABC0(void) {
     }
 }
 
-void func_001FAC10(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0x28)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x2C)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x30)) = fparg2;
+void func_001FAC10(FieldLight *light, f32 x, f32 y, f32 z) {
+    light->unk28[0] = x;
+    light->unk28[1] = y;
+    light->unk28[2] = z;
 }

@@ -40,7 +40,7 @@ MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
 void OccEnd(OccEntry *);
 void func_001E7620(MotModel *, s32);
-void func_001E7800(MotModel *, s32, s32);
+void Node2SetFlagsMove(MotModel *, s32, s32);
 f32 func_001E7798(MotModel *);
 void func_001E7630(MotModel *, f32);
 
@@ -97,20 +97,20 @@ void OccMotionForwardStart(OccEntry *o) {
             }
             func_001E7620(m, n);
         }
-        func_001E7800(m, 0x400, 1);
-        func_001E7800(m, 0x1000, 1);
+        Node2SetFlagsMove(m, 0x400, 1);
+        Node2SetFlagsMove(m, 0x1000, 1);
         if (o->flags & 0x100) {
-            func_001E7800(m, 0x200, 1);
-            func_001E7800(m, 0x800, 0);
+            Node2SetFlagsMove(m, 0x200, 1);
+            Node2SetFlagsMove(m, 0x800, 0);
         } else {
-            func_001E7800(m, 0x200, 0);
-            func_001E7800(m, 0x800, 1);
+            Node2SetFlagsMove(m, 0x200, 0);
+            Node2SetFlagsMove(m, 0x800, 1);
         }
         s->length = func_001E7798(m);
         if (o->flags & 0x200) {
             s->frame = s->length;
-            func_001E7800(m, 0x200, 1);
-            func_001E7800(m, 0x800, 0);
+            Node2SetFlagsMove(m, 0x200, 1);
+            Node2SetFlagsMove(m, 0x800, 0);
         } else {
             s->frame = 0;
         }
@@ -131,17 +131,17 @@ void OccMotionForwardStart(OccEntry *o) {
             }
             func_001E7620(m, n);
         }
-        func_001E7800(m, 0xC00, 1);
-        func_001E7800(m, 0x1000, 0);
+        Node2SetFlagsMove(m, 0xC00, 1);
+        Node2SetFlagsMove(m, 0x1000, 0);
         if (o->flags & 0x100) {
-            func_001E7800(m, 0x200, 1);
+            Node2SetFlagsMove(m, 0x200, 1);
         } else {
-            func_001E7800(m, 0x200, 0);
+            Node2SetFlagsMove(m, 0x200, 0);
         }
         s->length = func_001E7798(m);
         if (o->flags & 0x200) {
             s->frame = s->length;
-            func_001E7800(m, 0x200, 1);
+            Node2SetFlagsMove(m, 0x200, 1);
         } else {
             s->frame = 0;
         }

@@ -26,7 +26,7 @@ typedef struct EvtArea {
     u16 start;
     s16 count;
     f32 pos[3];
-    s32 move[3];
+    f32 move[3];               /* the last step of pos */
     f32 ofs[3];
     s32 rot[3];
     f32 scale[3];

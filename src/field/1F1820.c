@@ -42,7 +42,7 @@ MotEnemy *func_0020D248(s16);
 MotEnemy *func_001CEE38(s16);
 void func_001E7620(MotModel *, s32);
 void func_001E7630(MotModel *, f32);
-void func_001E7800(MotModel *, s32, s32);
+void Node2SetFlagsMove(MotModel *, s32, s32);
 
 void OccMotionTimedForward(OccEntry *o) {
     OccWalk *s = (OccWalk *)o->params.raw;
@@ -94,7 +94,7 @@ void OccMotionTimedForward(OccEntry *o) {
         }
         func_001E7620(m, n);
         func_001E7630(m, 0.0f);
-        func_001E7800(m, 0x1000, 1);
+        Node2SetFlagsMove(m, 0x1000, 1);
         o->timer = 0;
     } else {
         func_001E7630(m, s->frame);

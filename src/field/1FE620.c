@@ -5,8 +5,8 @@ void func_001FE620(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
-void func_001FE628(void *arg0, s32 *arg1) {
-    *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
+void func_001FE628(FieldObj2 *node, s32 *value) {
+    *value = node->unk36;
 }
 
 void Node2SetPosMap(FieldObj2 *node, f32 *pos) {

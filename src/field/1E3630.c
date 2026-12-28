@@ -13,7 +13,7 @@ void Node2MulScaleXYZEvt(FieldObj2 *node, f32 x, f32 y, f32 z) {
     node->scl[2] *= z;
 }
 
-void func_001E3690(void *arg0, s16 arg1, f32 fparg0) {
-    *((s16 *) (((u8 *) arg0) + 0x38)) = arg1;
-    *((f32 *) (((u8 *) arg0) + 0x40)) = fparg0;
+void Node2SetMotionEvt(FieldObj2 *node, s16 motion, f32 frame) {
+    node->motion = motion;
+    node->frame = frame;
 }

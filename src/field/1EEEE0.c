@@ -28,7 +28,7 @@ OccFoe *func_001CEE38(s32);
 void *EvtAreaGet(s32);
 s32 func_001F32C8(s32, s32);
 s32 func_001F33D8(s16, s16, s32);
-void func_001E7800(void *, s32, s32);
+void Node2SetFlagsMove(void *, s32, s32);
 void func_001E7620(void *, s32);
 void FldObjMoveTo(void *, f32 *, s32, f32);
 void FldObjMoveToDirect(void *, f32 *, s32, f32);
@@ -156,8 +156,8 @@ void OccChrMoveForwardStart(OccEntry *o) {
         if (func_001F32C8(1, 0xCE) == 0) {
             if (a->speed > 0.0f) {
                 c->flags |= 0x40;
-                func_001E7800(c->model, 0x1C00, 1);
-                func_001E7800(c->model, 0x300, 0);
+                Node2SetFlagsMove(c->model, 0x1C00, 1);
+                Node2SetFlagsMove(c->model, 0x300, 0);
                 if (o->flags & 0x100) {
                     func_001E7620(c->model, 4);
                     NO_TAIL_CALL();

@@ -72,8 +72,8 @@ void EvtAreaDisable(void *);
 s32 EvtAreaIsEnabled(void *);
 SwNear *func_0019C2C0(s32);
 SwLight *func_0021A488(s32);
-void func_001E7A40(SwLight *);
-void func_001E7A50(SwLight *);
+void FieldLightEnableMove(SwLight *);
+void FieldLightDisableMove(SwLight *);
 void OccWake(s16);
 void OccStopLoop(s16);
 void OccSleep(s16);
@@ -163,7 +163,7 @@ void OccSwitchForward(OccEntry *o) {
             for (i = 0; i <= s->last; i++) {
                 SwLight *h = func_0021A488(s->id + i);
                 if (h != 0) {
-                    func_001E7A50(h);
+                    FieldLightDisableMove(h);
                 }
             }
             break;
@@ -344,7 +344,7 @@ void OccSwitchForward(OccEntry *o) {
             for (i = 0; i <= s->last; i++) {
                 SwLight *h = func_0021A488(s->id + i);
                 if (h != 0) {
-                    func_001E7A40(h);
+                    FieldLightEnableMove(h);
                 }
             }
             break;
@@ -551,9 +551,9 @@ void OccSwitchForward(OccEntry *o) {
                 SwLight *h = func_0021A488(s->id + i);
                 if (h != 0) {
                     if (h->bits & 1) {
-                        func_001E7A50(h);
+                        FieldLightDisableMove(h);
                     } else {
-                        func_001E7A40(h);
+                        FieldLightEnableMove(h);
                     }
                 }
             }

@@ -384,9 +384,9 @@ extern PathEvent *D_00239544;
 
 void NodeSetPosDeltaPath(GphModel *, f32 *);
 void *EvtAreaGet(s16);
-void func_001E7850(void *, f32 *);
+void EvtAreaSetPosMove(void *, f32 *);
 void *func_0021A488(s16);
-void func_001E79D0(void *, f32 *);
+void FieldLightSetPosMove(void *, f32 *);
 void *func_001D51C8(s16);
 void *func_0020D248(s16);
 void *func_001CEE38(s16);
@@ -425,7 +425,7 @@ void OccPathForward(OccEntry *o) {
     case 1: {
         void *m = EvtAreaGet(s->id);
         if (m != 0) {
-            func_001E7850(m, v);
+            EvtAreaSetPosMove(m, v);
         }
         break;
     }
@@ -434,7 +434,7 @@ void OccPathForward(OccEntry *o) {
     case 3: {
         void *m = func_0021A488(s->id);
         if (m != 0) {
-            func_001E79D0(m, v);
+            FieldLightSetPosMove(m, v);
         }
         break;
     }

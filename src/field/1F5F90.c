@@ -60,7 +60,7 @@ extern s32 func_001D3E08(void);
 extern Actor *func_001D51C8(s32);
 extern void VecSubDirCond(Vec4 *, f32 *, f32 *);
 extern f32 func_00214760(Vec4 *, Vec4 *);
-extern void func_001F57E0(Model *, s32, f32);
+extern void Node2SetMotionCond(Model *, s32, f32);
 extern void func_001DA0C0(Actor *);
 extern void MsgRequest(u16, s32);
 extern s32 func_00192360(s32);
@@ -132,9 +132,9 @@ void FieldTalk(void) {
         actor->unk20 = 0;
         actor->speed[0] = 0;
         if (actor->type & 2) {
-            func_001F57E0(actor->model, 6, actor->speed[1]);
+            Node2SetMotionCond(actor->model, 6, actor->speed[1]);
         } else {
-            func_001F57E0(actor->model, 5, actor->speed[1]);
+            Node2SetMotionCond(actor->model, 5, actor->speed[1]);
         }
         actor->model->frame = 0;
         actor->flags |= 0x140;
@@ -155,9 +155,9 @@ void FieldTalk(void) {
             actor->heading = gFieldTalkHeading;
             actor->model->heading = (gFieldTalkHeading - 0x8000) & 0xFFFF;
             if (actor->type & 2) {
-                func_001F57E0(actor->model, 4, 0.0f);
+                Node2SetMotionCond(actor->model, 4, 0.0f);
             } else {
-                func_001F57E0(actor->model, 1, 0.0f);
+                Node2SetMotionCond(actor->model, 1, 0.0f);
             }
             gFieldTalkActor = NULL;
             D_0023A358[0x22] &= 0xFE;

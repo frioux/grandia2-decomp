@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 EvtAreaGet(s16);
-extern void func_001E3970(s32);
+extern void EvtAreaStopOcc(s32);
 
 void OccPathEnd(s32 arg0) {
     s32 temp_v0;
@@ -11,7 +11,7 @@ void OccPathEnd(s32 arg0) {
     if (*(s16 *)((u8 *)(temp_a0) + 2) == 1) {
         temp_v0 = EvtAreaGet(*(s16 *)((u8 *)(temp_a0) + 4));
         if (temp_v0 != 0) {
-            func_001E3970(temp_v0);
+            EvtAreaStopOcc(temp_v0);
         }
     }
 }

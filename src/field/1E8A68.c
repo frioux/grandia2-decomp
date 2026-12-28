@@ -43,11 +43,11 @@ void Node2SetPosPath(void *, f32 *);
 void NodeGetPosPath(void *, f32 *);
 void NodeSetPosDeltaPath(void *, f32 *);
 void *EvtAreaGet(s32);
-void func_001E7890(void *, f32 *);
-void func_001E7850(void *, f32 *);
+void EvtAreaGetPosMove(void *, f32 *);
+void EvtAreaSetPosMove(void *, f32 *);
 void *func_0021A488(s32);
-void func_001E79F0(void *, f32 *);
-void func_001E79D0(void *, f32 *);
+void FieldLightGetPosMove(void *, f32 *);
+void FieldLightSetPosMove(void *, f32 *);
 MoveFlare *func_0021F738(s16);
 MoveArea *func_001F3BD0(s16);
 void func_00224BD8(s32);
@@ -132,13 +132,13 @@ void OccMoveBackward(OccEntry *o) {
             for (i = 0; i <= s->last; i++) {
                 void *m = EvtAreaGet(s->id + i);
                 if (m != 0) {
-                    func_001E7890(m, v);
+                    EvtAreaGetPosMove(m, v);
                     for (k = 0; k < 3; k++) {
                         if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
                             v[k] -= ((OccMove *)o->params.raw)->delta[k];
                         }
                     }
-                    func_001E7850(m, v);
+                    EvtAreaSetPosMove(m, v);
                 }
             }
             break;
@@ -146,13 +146,13 @@ void OccMoveBackward(OccEntry *o) {
             for (i = 0; i <= s->last; i++) {
                 void *m = func_0021A488(s->id + i);
                 if (m != 0) {
-                    func_001E79F0(m, v);
+                    FieldLightGetPosMove(m, v);
                     for (k = 0; k < 3; k++) {
                         if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
                             v[k] -= ((OccMove *)o->params.raw)->delta[k];
                         }
                     }
-                    func_001E79D0(m, v);
+                    FieldLightSetPosMove(m, v);
                 }
             }
             break;
@@ -214,12 +214,12 @@ void OccMoveBackward(OccEntry *o) {
             break;
         }
         case 1:
-            func_001E7850(EvtAreaGet(s->id), v);
+            EvtAreaSetPosMove(EvtAreaGet(s->id), v);
             break;
         case 2:
             break;
         case 3:
-            func_001E79D0(func_0021A488(s->id), v);
+            FieldLightSetPosMove(func_0021A488(s->id), v);
             break;
         case 4:
             f = func_0021F738(s->id);

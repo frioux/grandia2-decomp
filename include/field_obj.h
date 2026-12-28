@@ -21,6 +21,14 @@ typedef struct {
     f32 pos[3];
     s32 ang[3];
     f32 scl[3];
+    u8 unk30[2];
+    u16 flags;
+    u8 unk34[2];
+    u8 unk36;
+    u8 unk37;
+    s16 motion;
+    u8 unk3A[6];
+    f32 frame;
 } FieldObj2;
 
 /* A node that remembers the last step of its position. */

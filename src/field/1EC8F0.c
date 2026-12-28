@@ -38,7 +38,7 @@ MotChr *func_001D51C8(s16);
 MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
 void func_001E7630(MotModel *, f32);
-void func_001E7800(MotModel *, s32, s32);
+void Node2SetFlagsMove(MotModel *, s32, s32);
 
 void OccMotionForward(OccEntry *o) {
     OccMot *s = (OccMot *)o->params.raw;
@@ -87,7 +87,7 @@ void OccMotionForward(OccEntry *o) {
     }
     switch (s->target) {
     case 0:
-        func_001E7800(m, 0x400, 0);
+        Node2SetFlagsMove(m, 0x400, 0);
         break;
     case 1: {
         MotChr *c = func_001D51C8(s->id);
@@ -104,9 +104,9 @@ void OccMotionForward(OccEntry *o) {
         e->flags &= ~0x40;
         break;
     }
-    func_001E7800(m, 0x1000, 1);
-    func_001E7800(m, 0x800, 1);
-    func_001E7800(m, 0x100, 0);
-    func_001E7800(m, 0x200, 0);
+    Node2SetFlagsMove(m, 0x1000, 1);
+    Node2SetFlagsMove(m, 0x800, 1);
+    Node2SetFlagsMove(m, 0x100, 0);
+    Node2SetFlagsMove(m, 0x200, 0);
     NO_TAIL_CALL();
 }

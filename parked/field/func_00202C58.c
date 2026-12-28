@@ -82,7 +82,7 @@ Place *ChrTenantAreaGet(s32);
 void *func_001D5798(s32);
 Set *func_001D52B8(void);
 Model *func_00202A00(s16);
-void func_001FED90(Model *, f32, s32);
+void Node2SetMotionMap(Model *, f32, s32);
 
 /* Sets up an enemy from its description in the map. */
 void func_00202C58(Obj *o, Desc *d) {
@@ -131,9 +131,9 @@ void func_00202C58(Obj *o, Desc *d) {
         m->id = d->id + 1000;
         m->heading = o->heading + 0x8000;
         if (o->unkA & 2) {
-            func_001FED90(m, 0.0f, 4);
+            Node2SetMotionMap(m, 0.0f, 4);
         } else {
-            func_001FED90(m, 0.0f, 1);
+            Node2SetMotionMap(m, 0.0f, 1);
         }
         p = o->places[0];
         set = o->set;

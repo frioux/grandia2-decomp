@@ -1,20 +1,18 @@
 #include "common.h"
+#include "field_vec.h"
 
-extern f32 func_00214760();
-extern f32 func_00214870(f32);
+/* Turns the vector a quarter turn in the ground plane. */
+void VecPerpendicularDirWall(f32 *v) {
+    f32 x = -v[2];
 
-void func_001E05A0(void *arg0) {
-    f32 temp_f0;
-
-    temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0);
-    *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
+    v[2] = v[0];
+    v[0] = x;
 }
 
-void VecNormalizeDirWall(void *arg0) {
-    f32 temp_f0;
-    temp_f0 = func_00214870(func_00214760(arg0, arg0));
-    *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) * temp_f0);
+void VecNormalizeDirWall(f32 *v) {
+    f32 scale = func_00214870(func_00214760(v, v));
+
+    v[0] *= scale;
+    v[1] *= scale;
+    v[2] *= scale;
 }

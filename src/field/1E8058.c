@@ -44,9 +44,9 @@ void *func_00216C98(void *, s16);
 void Node2GetPosPath(void *, f32 *);
 void NodeGetPosPath(void *, f32 *);
 void *EvtAreaGet(s16);
-void func_001E7890(void *, f32 *);
+void EvtAreaGetPosMove(void *, f32 *);
 void *func_0021A488(s16);
-void func_001E79F0(void *, f32 *);
+void FieldLightGetPosMove(void *, f32 *);
 MoveFlare *func_0021F738(s16);
 MoveArea *func_001F3BD0(s16);
 void OccEnd(OccEntry *);
@@ -95,7 +95,7 @@ void OccMoveForwardStart(OccEntry *o) {
             if (e == 0) {
                 goto fail;
             }
-            func_001E7890(e, s->from);
+            EvtAreaGetPosMove(e, s->from);
             break;
         }
         case 3: {
@@ -103,7 +103,7 @@ void OccMoveForwardStart(OccEntry *o) {
             if (l == 0) {
                 goto fail;
             }
-            func_001E79F0(l, s->from);
+            FieldLightGetPosMove(l, s->from);
             break;
         }
         case 4:

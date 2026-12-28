@@ -224,7 +224,7 @@ MotChr *func_001D51C8(s16);
 MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
 void func_001E7620(MotModel *, s32);
-void func_001E7800(MotModel *, s32, s32);
+void Node2SetFlagsMove(MotModel *, s32, s32);
 f32 func_001E7798(MotModel *);
 void func_001E7630(MotModel *, f32);
 
@@ -277,8 +277,8 @@ void OccMotionTimedForwardStart(OccEntry *obj) {
         }
         func_001E7620(m, n);
     }
-    func_001E7800(m, 0xC00, 1);
-    func_001E7800(m, 0x1000, 0);
+    Node2SetFlagsMove(m, 0xC00, 1);
+    Node2SetFlagsMove(m, 0x1000, 0);
     a->length = func_001E7798(m);
     a->frame.i = 0;
     func_001E7630(m, a->frame.f);

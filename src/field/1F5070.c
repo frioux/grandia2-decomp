@@ -5,8 +5,8 @@ void func_001F5070(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
-void func_001F5078(void *arg0, s32 *arg1) {
-    *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
+void func_001F5078(FieldObj2 *node, s32 *value) {
+    *value = node->unk36;
 }
 
 void Node2SetPosCond(FieldObj2 *node, f32 *pos) {

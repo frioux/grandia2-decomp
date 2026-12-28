@@ -1,19 +1,20 @@
 #include "common.h"
+#include "field_obj.h"
 
-void func_001F59D0(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
-        return;
+void Node2SetFlagsCond(FieldObj2 *node, s32 mask, s32 on) {
+    if (on) {
+        node->flags |= mask;
+    } else {
+        node->flags &= ~mask;
     }
-    *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
 }
 
-void func_001F59F8(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
-        return;
+void Node2SetMotionFlagsCond(FieldObj2 *node, s32 mask, s32 on) {
+    if (on) {
+        node->motion |= mask;
+    } else {
+        node->motion &= ~mask;
     }
-    *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
 }
 
 #include "field_movecmd.h"
