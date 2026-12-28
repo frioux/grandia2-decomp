@@ -10,9 +10,9 @@ typedef struct {
     s32 unk18;
 } Box;
 
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E7C;
-extern u8 D_00236DF8;
+extern u8 gMsgWideFont;
 
 void func_001A08A8(s32 texture, s32 value, s32 size);
 void func_0019EA08(u16 *glyph, u16 *sjis);
@@ -29,7 +29,7 @@ void func_0019F878(u8 *text, s32 x, s32 y, s32 width) {
         u16 code;
         Box box;
 
-        func_001A08A8(D_00236E78, 0, 0x20000);
+        func_001A08A8(gTextWork, 0, 0x20000);
         func_001A08A8(D_00236E7C, 0, 0x2000);
         while (*text != 0) {
             if ((u8)(*text + 0x7F) < 0x1F || (u8)(*text + 0x20) < 0x1D) {
@@ -41,8 +41,8 @@ void func_0019F878(u8 *text, s32 x, s32 y, s32 width) {
             }
             func_0019EA08(&glyph, &code);
             func_001A0908(glyph, width, column * 0xC, 0);
-            D_00236DF8 = func_0019EBB8(glyph);
-            if (D_00236DF8 == 0) {
+            gMsgWideFont = func_0019EBB8(glyph);
+            if (gMsgWideFont == 0) {
                 column += 2;
             } else {
                 column += 1;

@@ -27,7 +27,7 @@ typedef struct {
     s32 voiceCount;
     Voice *voices;
 } VoiceWork;
-extern VoiceWork D_00237238;
+extern VoiceWork gSndManager;
 
 extern void func_0019DE20(s32, s32, s32);
 extern void func_0019C4C8(s32, s32);
@@ -36,10 +36,10 @@ void func_0019DE98(s32 bank, s32 volume, s32 time) {
     s32 i;
     SoundStatus status;
     Voice *voice;
-    s32 count = D_00237238.voiceCount;
+    s32 count = gSndManager.voiceCount;
 
     for (i = 0; i < count; i++) {
-        voice = &D_00237238.voices[i];
+        voice = &gSndManager.voices[i];
         mSdGetStatus(voice->handle, &status);
         if (status.bank == bank) {
             voice->volume = volume;

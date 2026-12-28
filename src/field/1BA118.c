@@ -11,8 +11,8 @@ typedef struct {
     u8 unk4C[4];
 } Item;
 extern Item *mapModelTable;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00237A60[];
 extern NJS_TEXANIM D_00241848;
 
@@ -30,8 +30,8 @@ typedef struct {
     s32 wide;
     s32 unk18;
 } Number;
-extern SaveItems *D_0023A358;
-extern u16 D_002397EC;
+extern SaveItems *gSaveData;
+extern u16 gMenuPage;
 extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
@@ -42,7 +42,7 @@ void func_001BA118(s32 item, s32 count, f32 x, f32 y) {
     s32 index = item;
 
     if (index != 0) {
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = &D_00241848;
         sprite.ang = 0;
         sprite.sx = 1.0f;
@@ -54,7 +54,7 @@ void func_001BA118(s32 item, s32 count, f32 x, f32 y) {
         DrawSprite2D(&sprite, items->icon, -16.0f, 0x22);
         sprite.p.x = x + 32.0f;
         D_00237A60[1].texid = count;
-        sprite.tlist = &D_002397D8;
+        sprite.tlist = &gMenuTextTexList;
         sprite.p.y = y;
         sprite.tanim = D_00237A60;
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
@@ -65,7 +65,7 @@ void func_001BA118(s32 item, s32 count, f32 x, f32 y) {
 void func_001BA210(s32 item, s32 value, f32 x, f32 y) {
     NJS_SPRITE sprite;
     Number number;
-    SaveItems *save = D_0023A358;
+    SaveItems *save = gSaveData;
     Item *items = mapModelTable;
     s8 *count;
     Item *entry;
@@ -79,7 +79,7 @@ void func_001BA210(s32 item, s32 value, f32 x, f32 y) {
         number.wide = 0;
         number.unk18 = 3;
         entry = &items[item];
-        if (D_002397EC == 0) {
+        if (gMenuPage == 0) {
             if (items[item].unk48 != 0xFFFFFFFF) {
                 if (items[item].type == 1) {
                     number.unk10 = 0;
@@ -94,7 +94,7 @@ void func_001BA210(s32 item, s32 value, f32 x, f32 y) {
         } else {
             number.unk10 = 0;
         }
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.ang = 0;
         sprite.sx = 1.0f;
         sprite.sy = 1.0f;

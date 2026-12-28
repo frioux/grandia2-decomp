@@ -22,15 +22,15 @@ typedef struct {
     s32 slotCount;
     SoundSlot *slots;
 } SoundWork;
-extern SoundWork D_00237238;
+extern SoundWork gSndManager;
 
 
 s32 func_0019E450(void) {
     s32 i;
     SoundStatus status;
 
-    for (i = 0; i < D_00237238.slotCount; i++) {
-        if (D_00237238.slots[i].used != 0) {
+    for (i = 0; i < gSndManager.slotCount; i++) {
+        if (gSndManager.slots[i].used != 0) {
             if ((*(s32 (**)(s32, SoundStatus *))sdGetStatusSlot)(i, &status) != -3 && (s8)status.unk1 == 4) {
                 return i;
             }

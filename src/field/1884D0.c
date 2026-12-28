@@ -55,11 +55,11 @@ typedef struct {
 } Member;
 
 extern s32 D_00246630; /* member shown */
-extern Member *D_0023A360;
+extern Member *gMembers;
 
 /* prints one party member's saved data */
 void func_001884D0(void) {
-    Member *member = D_0023A360;
+    Member *member = gMembers;
     s32 line = 0x14;
     s32 i;
 

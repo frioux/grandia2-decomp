@@ -13,8 +13,8 @@ typedef struct {
 } TextState;
 
 extern TextState D_00236CE8;
-extern u8 D_00236DF8; /* wide font */
-extern s32 D_00236E78;
+extern u8 gMsgWideFont; /* wide font */
+extern s32 gTextWork;
 extern s32 D_00236E7C;
 
 s32 func_0019EBB8(s32 code);
@@ -30,7 +30,7 @@ s32 func_0019F040(Line *line) {
     u8 *text = line->text;
     u16 code;
 
-    func_001A08A8(D_00236E78, 0, line->width * 0x30);
+    func_001A08A8(gTextWork, 0, line->width * 0x30);
     func_001A08A8(D_00236E7C, 0, 0x600);
     do {
 
@@ -43,8 +43,8 @@ s32 func_0019F040(Line *line) {
         }
         func_001A0908(code, line->width, column * 0xC, row * 0x18);
         count++;
-        D_00236DF8 = func_0019EBB8(code);
-        if (!D_00236DF8) {
+        gMsgWideFont = func_0019EBB8(code);
+        if (!gMsgWideFont) {
             column += 2;
         } else {
             column++;

@@ -2,7 +2,7 @@
 
 extern s32 D_002372A0;
 extern u8 D_002372A4;
-extern u8 D_002397D8[];
+extern u8 gMenuTextTexList[];
 extern void func_0019FA00(u8 *, u8 *, s32, s32);
 
 /* draws a menu text line by line, putting the chosen number at each "%d" */
@@ -16,7 +16,7 @@ s32 func_002049D0(u8 *text) {
     for (c = *text; c != 0; c = *text) {
         if ((s8) c == '\n') {
             *out = 0;
-            func_0019FA00(line, D_002397D8, lines, 0x200);
+            func_0019FA00(line, gMenuTextTexList, lines, 0x200);
             text++;
             out = line;
             lines = next;
@@ -33,7 +33,7 @@ s32 func_002049D0(u8 *text) {
         }
     }
     *out = 0;
-    func_0019FA00(line, D_002397D8, lines, 0x200);
+    func_0019FA00(line, gMenuTextTexList, lines, 0x200);
     D_002372A0 = next;
     return next;
 }

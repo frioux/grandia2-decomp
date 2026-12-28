@@ -55,8 +55,8 @@ extern NJS_TEXANIM D_00241D60[];
 extern NJS_TEXANIM D_00242178[];
 extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXLIST D_002397C0;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
 /* one skill's row: its name, its ranks and what the next one costs */
@@ -94,13 +94,13 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.p.z = 0.0f;
-    sprite.tlist = &D_002397D8;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00237A60;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     if (item->tree == -1) {
         return;
     }
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     if (total < tree->step[level].need) {
         if (place->mode == 2) {
             sprite.p.y = place->y + 24.0f;
@@ -136,7 +136,7 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
         }
     }
     if (place->mode != 0 && place->mark != -1) {
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = D_00241D60;
         sprite.p.x = place->x + 240.0f - 12.0f;
         sprite.p.y = place->y;

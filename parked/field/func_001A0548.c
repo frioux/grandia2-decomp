@@ -3,6 +3,7 @@
  * order in the set-up and the second picture. */
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
 typedef struct  {
     s32 handle;
@@ -130,12 +131,6 @@ typedef struct  {
         s16 unk2;
     } voices[16];
 } SndManager;
-typedef struct  {
-    u8 pad0[8];
-    s32 held;
-    s32 unkC;
-    s32 pressed;
-} FieldPad;
 extern MsgState D_00236CC0;
 extern MsgWindow D_00236CE8;
 extern MsgChannel D_00236D28[11];

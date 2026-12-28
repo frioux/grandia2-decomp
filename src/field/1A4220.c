@@ -2,8 +2,8 @@
 #include "field_text.h"
 
 extern s32 *D_00237398;
-extern s32 D_002397D8;
-extern s32 D_002397E0;
+extern s32 gMenuTextTexList;
+extern s32 gMenuHeadingTexList;
 extern u8 gFieldMenuOpen;
 extern u8 *mapModelTable;
 
@@ -20,9 +20,9 @@ void func_001A4248(s32 row, s32 page) {
 
     entry += row * 0x50;
     if (gFieldMenuOpen != 0 && page == 0) {
-        r.texture = &D_002397E0;
+        r.texture = &gMenuHeadingTexList;
     } else {
-        r.texture = &D_002397D8;
+        r.texture = &gMenuTextTexList;
     }
     r.page = page;
     r.width = 0x1E0;

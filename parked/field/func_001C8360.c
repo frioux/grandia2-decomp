@@ -40,18 +40,18 @@ typedef struct {
     s8 count[0x654];
 } Pack1C8360;
 
-extern Pack1C8360 *D_0023A358;
+extern Pack1C8360 *gSaveData;
 extern Item1C8360 *mapModelTable;
-extern Member1C8360 *D_0023A360;
+extern Member1C8360 *gMembers;
 extern s32 func_001C7F50(Use1C8360 *use, s32 member);
 extern void func_001C6DE8(Use1C8360 *use, s32 member);
 
 /* use an item of the pack on a member */
 s32 func_001C8360(s16 id, s32 member) {
     Use1C8360 use;
-    Pack1C8360 *pack = D_0023A358;
+    Pack1C8360 *pack = gSaveData;
     Item1C8360 *item = &mapModelTable[id];
-    Member1C8360 *m = &D_0023A360[member];
+    Member1C8360 *m = &gMembers[member];
 #define count pack->count
     Effect1C8360 *effect;
     s32 rate;

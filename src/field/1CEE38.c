@@ -6,14 +6,14 @@ typedef struct {
     void *items[1];
 } List1CEE38;
 
-extern List1CEE38 D_00239840;
+extern List1CEE38 gParty;
 
 s32 func_001CEE38(s32 i) {
     if (i < 0) {
         return 0;
     }
-    if (i >= D_00239840.count) {
+    if (i >= gParty.count) {
         return 0;
     }
-    return (s32)D_00239840.items[i];
+    return (s32)gParty.items[i];
 }

@@ -104,12 +104,12 @@ typedef struct  {
 extern s8 *D_0023A380;
 extern SkillInfo *D_0023A37C;
 extern NJS_TEXANIM D_00237A60[];
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00241FA8[];
 extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXANIM D_002410E0[];
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 extern f32 func_001CA070(s32 member, s32 arg);
 extern s32 func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
@@ -158,7 +158,7 @@ ScriptVarCompare(1, 8, skill->flag, 4) != 0
         return;
     }
     info += skill->kind;
-    sprite.tlist = &D_002397D8;
+    sprite.tlist = &gMenuTextTexList;
     sprite.sy = 1.0f;
     sprite.ang = 0;
     sprite.p.z = 0.0f;
@@ -168,7 +168,7 @@ ScriptVarCompare(1, 8, skill->flag, 4) != 0
     D_00237A60[1].texid = pos->frame;
     sprite.p.y = pos->y;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.p.x = pos->x;
     sprite.tanim = D_00241FA8;
     sprite.p.y = pos->y;
@@ -192,7 +192,7 @@ ScriptVarCompare(1, 8, skill->flag, 4) != 0
     sprite.tanim = D_002410E0;
     sprite.p.x = pos->x + 240.0f;
     sprite.p.y = pos->y;
-    if ((D_002397EC & 0xF000) == 0x4000) {
+    if ((gMenuPage & 0xF000) == 0x4000) {
         func_001BE7E0((s32) floorf(
 (info->cost * func_001CA070(member, 1)) + 0.001f
 ), -16.0f, &sprite, 1, 2);

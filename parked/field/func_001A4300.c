@@ -9,13 +9,13 @@ typedef struct  {
     u32 effect;
     u8 pad48[8];
 } Item;
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern Item *mapModelTable;
 extern s32 *D_00237398[];
 extern s32 D_002468A8[6];
 
 void func_001A4300(s32 flag) {
-    u8 *save = D_0023A358;
+    u8 *save = gSaveData;
     Item *item = mapModelTable;
     s8 *held;
     s32 i;

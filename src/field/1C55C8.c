@@ -55,7 +55,7 @@ typedef struct {
     u8 pad44[0xC];
 } Item1C5698;
 
-extern Pack1C5698 *D_0023A358;
+extern Pack1C5698 *gSaveData;
 extern Item1C5698 *mapModelTable;
 extern s32 *D_00246C0C;
 extern Pack1C5698 *D_0023A3A8;
@@ -63,7 +63,7 @@ extern Pack1C5698 *D_0023A3A8;
 /* buy a number of a shop's item, or only ask how many the party has */
 s32 func_001C5698(s32 shop, s32 slot, s32 ask, s32 number) {
     Pack1C5698 copy;
-    Pack1C5698 *pack = D_0023A358;
+    Pack1C5698 *pack = gSaveData;
     Item1C5698 *items = mapModelTable;
     u32 cost;
     s32 index;

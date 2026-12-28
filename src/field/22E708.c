@@ -38,8 +38,8 @@ void func_0022E708(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 D_00236E0C; /* frames until the noted message is closed */
-extern u16 D_00236E0E; /* that message's id */
+extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
+extern u16 gMsgNotedId; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);

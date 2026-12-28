@@ -99,7 +99,7 @@ extern s8 gFieldExit;
 extern s8 gFieldNextProgram;
 extern void *D_0023A238;
 extern s32 D_0023A350;
-extern SaveData *D_0023A358;
+extern SaveData *gSaveData;
 extern s32 D_002471E8;
 extern s32 D_002471EC;
 extern s32 D_002471F0;
@@ -120,8 +120,8 @@ void FieldStateBattle(void) {
         func_001FB120();
         func_0025F2C8(&D_002471E8, &D_002471EC);
         func_0021F540();
-        if (++D_0023A358->battles > 9999998) {
-            D_0023A358->battles = 9999999;
+        if (++gSaveData->battles > 9999998) {
+            gSaveData->battles = 9999999;
         }
         func_001A1E50(6);
         func_001FF168();
@@ -257,8 +257,8 @@ void FieldStateBattle(void) {
                 EvtScnrFlagSet(group->flag <= 1000 ? (u16) group->flag + 0xF80 : (u16) group->flag + 0x618, 1);
             }
         } else {
-            if (++D_0023A358->wins > 9999998) {
-                D_0023A358->wins = 9999999;
+            if (++gSaveData->wins > 9999998) {
+                gSaveData->wins = 9999999;
             }
         }
         D_00239450++;

@@ -3,7 +3,7 @@
 #include "field_msg.h"
 #include "slots.h"
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 extern char D_0023FFE0[];
 extern f32 D_00239E08;
 extern f32 D_0023722C;

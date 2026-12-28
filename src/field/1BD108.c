@@ -13,13 +13,13 @@ typedef struct {
     u8 count[0x400];
 } SaveItems;
 extern s32 D_0023A3A4;
-extern SaveItems *D_0023A358;
+extern SaveItems *gSaveData;
 extern Item *mapModelTable;
 extern s8 D_002397FD;
 extern s32 func_002068D8(void);
 
 void func_001BD108(void) {
-    SaveItems *save = D_0023A358;
+    SaveItems *save = gSaveData;
     Item *item = mapModelTable;
     s32 i;
 

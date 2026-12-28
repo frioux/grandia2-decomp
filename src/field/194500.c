@@ -2,12 +2,12 @@
 #include "field_msg.h"
 #include "slots.h"
 
-extern u8 *D_00236E24; /* command or character being read */
+extern u8 *gMsgCursor; /* command or character being read */
 
 /* Reads a character of one or two bytes; returns how many. */
 s32 MsgReadChar(u16 *out) {
     s32 length = 1;
-    u8 *p = D_00236E24;
+    u8 *p = gMsgCursor;
     u16 c = *p++;
 
     *out = c;
@@ -15,13 +15,13 @@ s32 MsgReadChar(u16 *out) {
         *out = c | (*p++ << 8);
         length = 2;
     }
-    D_00236E24 = p;
+    gMsgCursor = p;
     return length;
 }
 
 /*
  * The page-text control codes (below 0x20) that MsgLayout meets
- * (docs/voice-hooks.md, "Page codes"). D_00236E24 is the byte after the code.
+ * (docs/voice-hooks.md, "Page codes"). gMsgCursor is the byte after the code.
  */
 
 /* What the font functions take. */
@@ -53,16 +53,16 @@ typedef struct {
     u8 pad8[10];
 } PortraitRecord;
 
-extern u8 D_00236DF9;    /* text color */
-extern u8 D_00236E09;    /* kind of the open box */
+extern u8 gMsgTextColor;    /* text color */
+extern u8 gMsgBoxKind;    /* kind of the open box */
 extern u16 D_00236E12;   /* animation bank */
-extern u8 *D_00236E24;   /* the byte being read */
-extern s32 D_00236E78;
+extern u8 *gMsgCursor;   /* the byte being read */
+extern s32 gTextWork;
 extern s32 D_00236E7C;
 extern u8 D_00236E8E;    /* fast-forwarding */
-extern u8 D_00236E8F;    /* waiting for a sound to load */
+extern u8 gMsgSoundWait;    /* waiting for a sound to load */
 extern u16 D_00236E90;   /* channel waited on */
-extern u16 D_00236E96;   /* text speed, frames a step */
+extern u16 gMsgCharDelay;   /* text speed, frames a step */
 extern u16 D_00237292;
 extern u8 D_002397C8[];
 extern MsgFade D_00236DC8;
@@ -107,7 +107,7 @@ void MsgPageCode(u8 code, u16 next) {
     u8 unused[0x120]; /* frame space nothing here touches */
     u16 digit[8];
     MsgFade *fade = &D_00236DC8;
-    u8 *p = D_00236E24;
+    u8 *p = gMsgCursor;
 
     switch (code) {
     /* end of the message: close once dismissed */
@@ -141,7 +141,7 @@ void MsgPageCode(u8 code, u16 next) {
 
             if (anim != NULL && (anim->flags & 0x10)) {
                 p -= 3;
-                D_00236E24 = p;
+                gMsgCursor = p;
                 gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
                 return;
             }
@@ -152,7 +152,7 @@ void MsgPageCode(u8 code, u16 next) {
 
             if (busy != NULL && *busy) {
                 p -= 3;
-                D_00236E24 = p;
+                gMsgCursor = p;
                 gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
                 return;
             }
@@ -197,9 +197,9 @@ void MsgPageCode(u8 code, u16 next) {
 
     /* save data operations; kind 3 draws variable 0x120 in digits */
     case 0x13:
-        arg[0] = *D_00236E24++;
+        arg[0] = *gMsgCursor++;
         if (arg[0] != 3) {
-            D_00236E24 = MsgReadU32(D_00236E24, number);
+            gMsgCursor = MsgReadU32(gMsgCursor, number);
         }
         switch (arg[0]) {
         case 0:
@@ -248,14 +248,14 @@ void MsgPageCode(u8 code, u16 next) {
             break;
         case 1:
             gChannels[arg[0]].handle = ((s32 (*)(u16))SndAlloc)(value[0]);
-            D_00236E8F = 1;
+            gMsgSoundWait = 1;
             D_00236E90 = gChannels[arg[0]].handle;
             return;
         case 2:
             sdGetStatus(gChannels[arg[0]].handle, &status);
             if (status.state == SD_LOADING) {
-                D_00236E8F = 1;
-                D_00236E24 -= 6;
+                gMsgSoundWait = 1;
+                gMsgCursor -= 6;
                 D_00236E90 = gChannels[arg[0]].handle;
                 return;
             }
@@ -270,7 +270,7 @@ void MsgPageCode(u8 code, u16 next) {
             } else {
                 SndSetVolume(gChannels[arg[0]].handle, arg[2], 0);
             }
-            D_00236E8F = 0;
+            gMsgSoundWait = 0;
             break;
         case 3:
             if (gChannels[arg[0]].handle != -1) {
@@ -280,7 +280,7 @@ void MsgPageCode(u8 code, u16 next) {
             }
             break;
         case 4:
-            D_00236E8F = 1;
+            gMsgSoundWait = 1;
             D_00236E90 = gChannels[arg[0]].handle;
             return;
         }
@@ -334,7 +334,7 @@ void MsgPageCode(u8 code, u16 next) {
             }
         }
         if (arg[0] != 0x20 && arg[0] != 0) {
-            func_001A08A8(D_00236E78, 0, 0x20000);
+            func_001A08A8(gTextWork, 0, 0x20000);
             func_001A08A8(D_00236E7C, 0, 0x2000);
         }
         if (arg[0] == 0) {
@@ -345,10 +345,10 @@ void MsgPageCode(u8 code, u16 next) {
             func_001952A0();
         } else if (arg[0] == 0x80) {
             MsgSystemBox();
-        } else if (D_00236E09 != 0xFF) {
+        } else if (gMsgBoxKind != 0xFF) {
             MsgNextSpeaker(arg[0]);
         }
-        D_00236E09 = arg[0];
+        gMsgBoxKind = arg[0];
         break;
 
     /* portrait: side, face */
@@ -365,7 +365,7 @@ void MsgPageCode(u8 code, u16 next) {
     /* page complete, dismissed without a button */
     case 0x1B:
         gWin.flags |= 0x8000 | WIN_PAGE_DONE | WIN_PAUSE;
-        if (D_00236E09 == 2) {
+        if (gMsgBoxKind == 2) {
             MsgArrowShow(1, 0);
         } else {
             MsgArrowShow(1, 1);
@@ -376,7 +376,7 @@ void MsgPageCode(u8 code, u16 next) {
     case 0x1C:
         arg[0] = *p++;
         if (arg[0] == 0) {
-            D_00236E96 = 0;
+            gMsgCharDelay = 0;
             D_00236E8E |= 3;
             gWin.flags = (gWin.flags & ~WIN_TIMER) | WIN_LAYOUT;
         } else {
@@ -387,9 +387,9 @@ void MsgPageCode(u8 code, u16 next) {
                 break;
             }
             if (arg[0] == 0xFF) {
-                D_00236E96 = 1;
+                gMsgCharDelay = 1;
             } else {
-                D_00236E96 = arg[0];
+                gMsgCharDelay = arg[0];
             }
         }
         break;
@@ -420,7 +420,7 @@ void MsgPageCode(u8 code, u16 next) {
             }
             if (stream.state != 0) {
                 p -= 4;
-                D_00236E24 = p;
+                gMsgCursor = p;
                 gWin.flags |= WIN_TIMER | WIN_PAUSE;
                 return;
             }
@@ -430,12 +430,12 @@ void MsgPageCode(u8 code, u16 next) {
     /* text color */
     case 0x1E:
         arg[0] = *p++;
-        D_00236DF9 = arg[0];
+        gMsgTextColor = arg[0];
         break;
 
     case 0x1F:
         MsgNewLine();
         break;
     }
-    D_00236E24 = p;
+    gMsgCursor = p;
 }

@@ -4,6 +4,7 @@
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+#include "field_pad.h"
 
 typedef struct {
     u8 pad0[0x44];
@@ -21,7 +22,7 @@ extern s8 D_00239800;
 extern Camera camField;
 extern u16 gFieldMap;
 extern s32 FieldGetState(void);
-extern DebugPad *func_00206718(s32);
+extern FieldPad *func_00206718(s32);
 extern s32 func_00207758(void);
 extern void DebugErrorPage(void);
 extern void DebugMem2Page(void);
@@ -68,7 +69,7 @@ extern s32 DebugScenarioPage(void);
 /* The debug menu, run by the main loop before the field itself. Pad port 2
  * works the menu: every page reads gFieldPad, which points at it meanwhile. */
 void FieldDebugMenu(void) {
-    DebugPad *pad;
+    FieldPad *pad;
     s32 area;
     if (FieldGetState() == 0) {
         gFieldPad->held = 0;

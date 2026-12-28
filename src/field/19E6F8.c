@@ -2,7 +2,7 @@
 #include "field_msg.h"
 #include "slots.h"
 
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 
 extern s32 D_002467DC; /* sound number of the background sound; 0: none */
 extern s32 D_002467E0; /* its handle */
@@ -15,8 +15,8 @@ void func_0019E6F8(void) {
     s32 found = 0;
     s32 i;
 
-    for (i = 0; i < D_00237238.count; i++) {
-        SndSlot *slot = &D_00237238.slots[i];
+    for (i = 0; i < gSndManager.count; i++) {
+        SndSlot *slot = &gSndManager.slots[i];
 
         if (slot->used != 0) {
             sdGetStatus(i, &status);
@@ -29,7 +29,7 @@ void func_0019E6F8(void) {
                         D_002467E4 = (status.unk4 >> 8) - 1;
                     }
                 } else {
-                    if (!(D_00237238.slots[i].flags & 1)) {
+                    if (!(gSndManager.slots[i].flags & 1)) {
                         slot->used = 0;
                         slot->sound = 0;
                     }

@@ -10,7 +10,7 @@ extern s32 func_002068B8();
 extern s32 func_002068C8();
 extern u8 D_0023729C;
 extern s8 D_002397FD;
-extern void *D_0023A358[];
+extern void *gSaveData[];
 extern s32 D_0023A3A0;
 extern s32 D_0023A3A4;
 
@@ -20,7 +20,7 @@ void func_001BD1D0(void) {
     s32 temp_v0_3;
     s32 temp_v0_4;
     void *temp_s0;
-    temp_s0 = D_0023A358[0];
+    temp_s0 = gSaveData[0];
     if ((*((s32 (**)()) func_0025EF30Slot))() == 2) {
         EvtScnrFlagSet(0x8CA, 1);
     }
@@ -49,19 +49,19 @@ void func_001BD1D0(void) {
         func_001BD108();
         if (D_002397FD == 1) {
             temp_v0_2 = func_002068A8(1);
-            *((s32 *) (((u8 *) D_0023A358[0]) + 4)) = temp_v0_2;
+            *((s32 *) (((u8 *) gSaveData[0]) + 4)) = temp_v0_2;
             if (temp_v0_2 > 0x98967E) {
-                *((s32 *) (((u8 *) D_0023A358[0]) + 4)) = 0x98967F;
+                *((s32 *) (((u8 *) gSaveData[0]) + 4)) = 0x98967F;
             }
             temp_v0_3 = func_002068B8();
-            *((s32 *) (((u8 *) D_0023A358[0]) + 8)) = temp_v0_3;
+            *((s32 *) (((u8 *) gSaveData[0]) + 8)) = temp_v0_3;
             if (temp_v0_3 > 0x1869E) {
-                *((s32 *) (((u8 *) D_0023A358[0]) + 8)) = 0x1869F;
+                *((s32 *) (((u8 *) gSaveData[0]) + 8)) = 0x1869F;
             }
             temp_v0_4 = func_002068C8();
-            *((s32 *) (((u8 *) D_0023A358[0]) + 0xC)) = temp_v0_4;
+            *((s32 *) (((u8 *) gSaveData[0]) + 0xC)) = temp_v0_4;
             if (temp_v0_4 > 0x1869E) {
-                *((s32 *) (((u8 *) D_0023A358[0]) + 0xC)) = 0x1869F;
+                *((s32 *) (((u8 *) gSaveData[0]) + 0xC)) = 0x1869F;
             }
         }
     }

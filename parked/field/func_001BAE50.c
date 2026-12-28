@@ -115,9 +115,9 @@ extern NJS_TEXANIM D_00241FA8[];
 extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXLIST D_002397C0;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
-extern u16 D_002397EC;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
+extern u16 gMenuPage;
 extern f32 func_001CA070();
 extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
@@ -148,7 +148,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
             total += tree->step[i].rank;
         }
         D_00237A60[1].texid = place->name;
-        sprite.tlist = &D_002397D8;
+        sprite.tlist = &gMenuTextTexList;
         do {
         }
         while (0);
@@ -161,7 +161,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
         sprite.p.z = 0.0f;
         sprite.tanim = D_00237A60;
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         if (total < tree->step[level].need) {
             bars = D_00240E58;
             sprite.p.x = place->x + 240.0f;
@@ -202,7 +202,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
             sprite.tanim = D_002410E0;
             sprite.p.x = place->x + 240.0f;
             sprite.p.y = place->y;
-            if ((D_002397EC & 0xF000) != 0x4000) {
+            if ((gMenuPage & 0xF000) != 0x4000) {
                 func_001BE7E0(floorf((spell->points * func_001CA070(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
             } else {
                 func_001BE7E0(spell->points, &sprite, -16.0f, 1, 2);

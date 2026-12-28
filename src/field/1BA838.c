@@ -35,12 +35,12 @@ typedef struct {
     u16 texid;
 } Row;
 
-extern Member *D_0023A360;
+extern Member *gMembers;
 extern Item *mapModelTable;
 extern SkillTable *D_0023A378;
 extern Effect *D_0023A384;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00237A60[];
 extern NJS_TEXANIM D_00242178;
 
@@ -48,7 +48,7 @@ extern NJS_TEXANIM D_00242178;
  * one */
 void func_001BA838(Row *row, s32 member, s32 slot) {
     NJS_SPRITE sprite;
-    Member *m = D_0023A360;
+    Member *m = gMembers;
     Item *items = mapModelTable;
     SkillTable *tables = D_0023A378;
     Effect *effect = D_0023A384;
@@ -63,7 +63,7 @@ void func_001BA838(Row *row, s32 member, s32 slot) {
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
-    sprite.tlist = &D_002397D8;
+    sprite.tlist = &gMenuTextTexList;
     sprite.p.x = row->x + 24.0f;
     sprite.p.y = row->y;
     sprite.p.z = 0.0f;
@@ -71,7 +71,7 @@ void func_001BA838(Row *row, s32 member, s32 slot) {
     D_00237A60[1].texid = row->texid;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     if (items->unk44 != 0xFFFFFFFF) {
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = &D_00242178;
         sprite.p.x = row->x;
         sprite.p.y = row->y;

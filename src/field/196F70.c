@@ -1,12 +1,13 @@
 #include "common.h"
 #include "field_msg.h"
+#include "field_pad.h"
 
 extern u8 D_00236DFB;    /* window state the script waits on */
-extern u8 D_00236E8F;    /* waiting for a sound to load */
+extern u8 gMsgSoundWait;    /* waiting for a sound to load */
 extern u16 D_00236E90;   /* handle waited on */
 extern u8 D_00236E94;    /* lay out more text once it has loaded */
-extern f32 D_00236EA0;   /* script wait, in frames */
-extern u8 *D_0023A358;   /* the game's save data */
+extern f32 gMsgScriptWait;   /* script wait, in frames */
+extern u8 *gSaveData;   /* the game's save data */
 
 void MsgBoxesClose(void);
 void MsgPortraitsInit(void);
@@ -18,16 +19,16 @@ void MsgScriptTick(void) {
     SdStatus status;
 
     if (EvtScnrFlagGet(0x8CA)) {
-        if (D_00236EA0 > 0) {
-            D_00236EA0 -= 1.2f;
+        if (gMsgScriptWait > 0) {
+            gMsgScriptWait -= 1.2f;
             return;
         }
-        D_00236EA0 = 0;
-    } else if (D_00236EA0 != 0) {
-        D_00236EA0 -= 1.0f;
+        gMsgScriptWait = 0;
+    } else if (gMsgScriptWait != 0) {
+        gMsgScriptWait -= 1.0f;
         return;
     }
-    if (D_00236E8F) {
+    if (gMsgSoundWait) {
         sdGetStatus(gChannels[D_00236E90].handle, &status);
         if (status.state == SD_LOADING) {
             return;
@@ -36,7 +37,7 @@ void MsgScriptTick(void) {
             if (D_00236E94) {
                 gWin.flags = (gWin.flags & ~WIN_TIMER) | WIN_LAYOUT;
             }
-            D_00236E8F = 0;
+            gMsgSoundWait = 0;
         }
     }
     if (gMsg.id != MSG_NONE) {
@@ -56,14 +57,13 @@ void MsgScriptTick(void) {
             MsgStepScript(1);
         }
     } else {
-        D_0023A358[0x22] &= 0x7F;
+        gSaveData[0x22] &= 0x7F;
     }
 }
 
 extern u8 gFieldMenuOpen;
 extern s32 D_00239424;
-extern u16 D_00236EA4; /* frames until the message closes itself */
-extern FieldPad *D_00239834;
+extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
 
 void func_001956E8(s32 arg0);
 void MsgBoxesClose(void);
@@ -105,12 +105,12 @@ s32 MsgRequest(u16 id, u8 box) {
         gMsg.id = MSG_NONE;
         gWin.state = WIN_CLOSED;
     }
-    D_0023A358[0x22] &= 0x7F;
+    gSaveData[0x22] &= 0x7F;
     script = MsgFind(id);
     if ((u32)script == 0xFFFFFFFF) {
         result = 3;
     } else {
-        D_00239834->pressed = 0;
+        gFieldPad->pressed = 0;
         MsgReset();
         gMsg.id = id;
         gMsg.forcedBox = box;
@@ -118,7 +118,7 @@ s32 MsgRequest(u16 id, u8 box) {
         gWin.flags = 0;
         result = 0;
         if ((id & 0xF000) == 0xE000) {
-            D_00236EA4 = 60;
+            gMsgAutoCloseTimer = 60;
         }
     }
     return result;

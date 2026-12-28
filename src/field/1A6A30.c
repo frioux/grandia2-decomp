@@ -15,13 +15,13 @@ typedef struct {
     u8 pad4C[0x6C - 0x4C];
 } Member;
 
-extern EquipPage D_002372C0;
+extern EquipPage gMenuState;
 extern s32 *D_00237398;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 D_002373E4;
-extern u16 D_002397EC;
-extern Member *D_0023A360;
+extern u16 gMenuPage;
+extern Member *gMembers;
 extern s32 D_00246838;
 extern s32 D_002468A8[];
 
@@ -36,28 +36,28 @@ void func_001C00E0(s32 a, s32 b, s32 c);
 s32 func_001C8998(Member *member, s8 slot, s16 item, s32 flag);
 
 void func_001A6A30(void) {
-    s32 who = D_002372C0.who;
-    s32 slot = D_002372C0.slot;
-    s32 row = D_002372C0.row;
+    s32 who = gMenuState.who;
+    s32 slot = gMenuState.slot;
+    s32 row = gMenuState.row;
     s32 index = D_002373A0[who];
     s32 item = D_00237398[(slot << 8) + row];
-    s32 answer = D_002372C0.answer;
-    Member *member = D_0023A360;
+    s32 answer = gMenuState.answer;
+    Member *member = gMembers;
     s16 worn;
 
     member += index;
 
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0x2000:
         if (gFieldPad->pressed & 4) {
             MsgPlaySound(2);
-            D_002397EC += 0x100;
+            gMenuPage += 0x100;
             func_001C00E0(0, 3, 2);
             func_001C0000(1, 2, 1);
             func_001C0000(2, 3, 1);
         } else if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC = 0xFFFF;
+            gMenuPage = 0xFFFF;
         } else {
             if (gFieldPad->pressed & 0x80) {
                 who++;
@@ -89,7 +89,7 @@ void func_001A6A30(void) {
                 if (D_002468A8[slot] != 0) {
                     MsgPlaySound(2);
                     row = 0;
-                    D_002397EC += 0x100;
+                    gMenuPage += 0x100;
                     func_001C00E0(2, 2, 2);
                     func_001C00E0(3, 2, 1);
                     func_001C0000(4, 3, 1);
@@ -133,7 +133,7 @@ void func_001A6A30(void) {
             }
         } else if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x100;
+            gMenuPage -= 0x100;
             func_001C0000(0, 2, 1);
             func_001C00E0(1, 3, 2);
             func_001C00E0(2, 2, 2);
@@ -186,7 +186,7 @@ void func_001A6A30(void) {
                     }
                 }
             }
-            if (who != D_002372C0.who || slot != D_002372C0.slot) {
+            if (who != gMenuState.who || slot != gMenuState.slot) {
                 MsgPlaySound(1);
                 D_002373E4 |= 0x80;
             }
@@ -196,14 +196,14 @@ void func_001A6A30(void) {
         if (gFieldPad->pressed & 4) {
             MsgPlaySound(2);
             func_001C8998(member, slot, item, 1);
-            D_002397EC -= 0x100;
+            gMenuPage -= 0x100;
             func_001C00E0(4, 2, 2);
             func_001C00E0(3, 3, 2);
             func_001C0000(2, 3, 1);
             func_001A47E8();
         } else if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x100;
+            gMenuPage -= 0x100;
             func_001C00E0(4, 2, 2);
             func_001C00E0(3, 3, 2);
             func_001C0000(2, 3, 1);
@@ -247,7 +247,7 @@ void func_001A6A30(void) {
                 func_001A40E0(row, 8, slot, 0xE);
             }
             if (gFieldPad->pressed & 0xF0) {
-                if (row != D_002372C0.row) {
+                if (row != gMenuState.row) {
                     MsgPlaySound(1);
                     D_002373E4 |= 0x80;
                 } else {
@@ -257,8 +257,8 @@ void func_001A6A30(void) {
         }
         break;
     }
-    D_002372C0.who = who;
-    D_002372C0.slot = slot;
-    D_002372C0.row = row;
-    D_002372C0.answer = answer;
+    gMenuState.who = who;
+    gMenuState.slot = slot;
+    gMenuState.row = row;
+    gMenuState.answer = answer;
 }

@@ -35,8 +35,8 @@ typedef struct  {
     s32 coin;
     s32 point;
 } Pack1C7F50;
-extern Pack1C7F50 *D_0023A358;
-extern Member1C7F50 *D_0023A360;
+extern Pack1C7F50 *gSaveData;
+extern Member1C7F50 *gMembers;
 extern Purse1C7F50 *D_0023A3A8;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
@@ -45,7 +45,7 @@ extern s32 func_001C9288(Member1C7F50 *member, s32 slot, s32 item, s32 column, s
 s32 func_001C7F50(Effect1C7F50 *e, s32 who) {
     s32 targets[4];
     Member1C7F50 now;
-    Pack1C7F50 *pack = D_0023A358;
+    Pack1C7F50 *pack = gSaveData;
     Member1C7F50 *member;
     Gain1C7F50 *gain;
     s32 count;
@@ -89,7 +89,7 @@ s32 func_001C7F50(Effect1C7F50 *e, s32 who) {
         return 0;
     }
     for (i = 0; i < count; i++) {
-        member = &D_0023A360[targets[i]];
+        member = &gMembers[targets[i]];
         gain = &D_0023A3A8->gain[targets[i]];
         (*((s32 (**)(Member1C7F50 *, Member1C7F50 *, s32)) memcpySlot))(&now, member, sizeof(Member1C7F50));
         func_001C9288(&now, 0, 0, 0, 3);

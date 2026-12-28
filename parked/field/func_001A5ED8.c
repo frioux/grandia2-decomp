@@ -45,12 +45,12 @@ typedef struct {
     Entry entry[6];
 } EntryList;
 
-extern ItemPage D_002372C0;
+extern ItemPage gMenuState;
 extern s32 D_002373A0[];
 extern s32 D_0023739C;
 extern s32 D_002373E4;
-extern u16 D_002397EC;
-extern Member *D_0023A360;
+extern u16 gMenuPage;
+extern Member *gMembers;
 extern u8 *mapModelTable;
 extern u8 *D_0023A374;
 extern Skill *D_0023A37C;
@@ -69,12 +69,12 @@ void func_001C00E0(s32 a, s32 b, s32 c);
 s32 func_001C84F8(s16 who, u8 kind, s16 row, s32 target);
 
 void func_001A5ED8(void) {
-    s32 who = D_002372C0.who;
-    s32 row = D_002372C0.row;
-    s32 other = D_002372C0.other;
+    s32 who = gMenuState.who;
+    s32 row = gMenuState.row;
+    s32 other = gMenuState.other;
     s32 index = D_002373A0[who];
     s32 target = D_002373A0[other];
-    Member *member = &D_0023A360[index];
+    Member *member = &gMembers[index];
     EntryList *list = &D_0023A380[index + 1];
     Skill *skill = D_0023A37C;
     Entry *table = (Entry *) D_0023A374;
@@ -97,7 +97,7 @@ void func_001A5ED8(void) {
     }
     do {
     } while (0);
-    switch (D_002397EC) {
+    switch (gMenuPage) {
         case 0x1000:
             if (gFieldPad->pressed & 4) {
             if (member->flags & 0xA0) {
@@ -105,7 +105,7 @@ void func_001A5ED8(void) {
             } else {
                 MsgPlaySound(2);
                 row = 6;
-                D_002397EC += 0x100;
+                gMenuPage += 0x100;
                 func_001C00E0(0, 3, 2);
                 func_001C0000(1, 2, 1);
                 func_001C0000(2, 3, 1);
@@ -116,7 +116,7 @@ void func_001A5ED8(void) {
         } else
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC = 0xFFFF;
+            gMenuPage = 0xFFFF;
             func_001BFDD0();
         } else {
             if (gFieldPad->pressed & 0x80) {
@@ -236,7 +236,7 @@ void func_001A5ED8(void) {
                 do {
                 }
                 while (0);
-                member = &D_0023A360[index];
+                member = &gMembers[index];
                 if (!(member->flags & 0xA0)) {
                     break;
                 }
@@ -253,7 +253,7 @@ void func_001A5ED8(void) {
                     who = 0;
                 }
             }
-            if (who != D_002372C0.who) {
+            if (who != gMenuState.who) {
                 MsgPlaySound(1);
                 row = 0;
                 func_001C00E0(1, 3, 2);
@@ -292,10 +292,10 @@ void func_001A5ED8(void) {
                 func_001C00E0(1, 3, 2);
                 func_001C00E0(2, 2, 2);
                 if (skill->target == 3) {
-                    D_002397EC += 0x20;
+                    gMenuPage += 0x20;
                     func_001C0000(0, 2, 1);
                 } else {
-                    D_002397EC += 0x10;
+                    gMenuPage += 0x10;
                     func_001C0000(0, 2, 1);
                 }
             } else {
@@ -304,7 +304,7 @@ void func_001A5ED8(void) {
         } else
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x100;
+            gMenuPage -= 0x100;
             func_001C0000(0, 2, 1);
             func_001C00E0(1, 3, 2);
             func_001C00E0(2, 2, 2);
@@ -320,7 +320,7 @@ void func_001A5ED8(void) {
         } else
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x10;
+            gMenuPage -= 0x10;
             func_001C00E0(0, 3, 2);
             func_001C0000(1, 2, 1);
             func_001C0000(2, 3, 1);
@@ -354,7 +354,7 @@ void func_001A5ED8(void) {
         }
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x20;
+            gMenuPage -= 0x20;
             func_001C00E0(0, 3, 2);
             func_001C0000(1, 2, 1);
             func_001C0000(2, 3, 1);
@@ -379,7 +379,7 @@ void func_001A5ED8(void) {
         }
             break;
     }
-    D_002372C0.who = who;
-    D_002372C0.row = row;
-    D_002372C0.other = other;
+    gMenuState.who = who;
+    gMenuState.row = row;
+    gMenuState.other = other;
 }

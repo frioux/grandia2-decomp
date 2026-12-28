@@ -1,13 +1,13 @@
 /* Not matching yet: score 315. Differences left: the disc keeps 0x7C (not the
- * address of D_00236DF8) in s8, reloads `code` after storing it, and uses
+ * address of gMsgWideFont) in s8, reloads `code` after storing it, and uses
  * other temporaries for the width sum. */
 #include "common.h"
 #include "field_text.h"
 
 extern u16 D_00237292;
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E80;
-extern u8 D_00236DF8[];
+extern u8 gMsgWideFont[];
 
 void func_001A08A8(s32 texture, s32 value, s32 size);
 void func_001A0908(u16 code, s32 stride, s32 x, s32 y);
@@ -28,7 +28,7 @@ void func_0019FE38(TextRender *render, s32 length) {
     if (D_00237292 & 2) {
         func_001A08A8(D_00236E80, 0, render->stride * 0x30);
     } else {
-        func_001A08A8(D_00236E78, 0, render->stride * 0x30);
+        func_001A08A8(gTextWork, 0, render->stride * 0x30);
     }
     if (p == ((void *) 0)) {
         func_0019EEA0(render);
@@ -71,9 +71,9 @@ void func_0019FE38(TextRender *render, s32 length) {
                 } else {
                     func_001A0908(code, render->stride, column + (row * 0xC), 0);
                 }
-                D_00236DF8[0] = func_0019EBB8(code);
+                gMsgWideFont[0] = func_0019EBB8(code);
                 c = 3;
-                if (D_00236DF8[0] == 0) {
+                if (gMsgWideFont[0] == 0) {
                     width = left + right;
                     count += 2;
                     if (((u32) (width + c)) >= 0x1A) {

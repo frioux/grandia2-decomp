@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
 typedef struct {
     f32 x;
@@ -42,13 +43,7 @@ typedef struct {
     Model *model;
 } Member; /* one of the party */
 
-typedef struct {
-    u8 pad0[0x10];
-    u32 pressed;
-} Pad;
-
-extern Pad *D_00239834;
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern u8 D_00236CC2;
 extern Actor *gFieldTalkActor;
 extern s32 gFieldTalkHeading; /* where the actor was facing */
@@ -109,7 +104,7 @@ void FieldTalk(void) {
     if (func_002075C0(0x1E, 4, 1) != 0) {
         return;
     }
-    if (func_002074E8() == 0 && (D_00239834->pressed & 4)) {
+    if (func_002074E8() == 0 && (gFieldPad->pressed & 4)) {
         Actor *actor = FieldFindTalkTarget();
         s32 i;
 
@@ -145,7 +140,7 @@ void FieldTalk(void) {
         }
         gFieldTalkActor = actor;
         actor->model->heading = (actor->heading - 0x8000) & 0xFFFF;
-        D_0023A358[0x22] |= 1;
+        gSaveData[0x22] |= 1;
         MsgRequest(actor->message, 0);
         gFieldTalkTurning = 1;
     } else if (func_002074E8() == 0) {
@@ -161,7 +156,7 @@ void FieldTalk(void) {
                 func_001F57E0(actor->model, 1, 0.0f);
             }
             gFieldTalkActor = NULL;
-            D_0023A358[0x22] &= 0xFE;
+            gSaveData[0x22] &= 0xFE;
             func_001CEE38(0);
         }
     } else if (gFieldTalkActor != NULL && EvtScnrFlagGet(0x8F0) == 0 && !(D_00236CC2 & 2) && gFieldTalkTurning != 0) {

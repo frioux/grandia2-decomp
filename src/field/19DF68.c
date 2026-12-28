@@ -22,17 +22,17 @@ typedef struct {
     s32 slotCount;
     SoundSlot *slots;
 } SoundWork;
-extern SoundWork D_00237238;
+extern SoundWork gSndManager;
 
 void SndFree(s32 handle) {
     SoundSlot *slot;
     SoundSlot *entry;
 
-    if (handle >= 0 && handle < D_00237238.slotCount) {
-        slot = &D_00237238.slots[handle];
+    if (handle >= 0 && handle < gSndManager.slotCount) {
+        slot = &gSndManager.slots[handle];
         if (slot->used != 0) {
             slot->used = 0;
-            entry = (SoundSlot *)(handle * 8 + (s32)D_00237238.slots);
+            entry = (SoundSlot *)(handle * 8 + (s32)gSndManager.slots);
             entry->unk1 = 0;
             entry->sound = 0;
             mSdStop(handle);

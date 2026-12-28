@@ -16,9 +16,9 @@ typedef struct {
     s32 count;
 } Menu;
 
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern Menu D_002397C0;
-extern Menu D_002397D0;
+extern Menu gMenuTexList;
 extern Sprite D_00239900[];
 extern Sprite D_00239A50[];
 
@@ -67,7 +67,7 @@ void func_001A2110(void) {
     for (i = 0; i < 4; i++) {
         FieldHeapFree(buffer[i]);
     }
-    if ((D_0023A358[0x53E] & 0xF) != 2) {
+    if ((gSaveData[0x53E] & 0xF) != 2) {
         for (i = 0; i < 5; i++) {
             s32 file = func_00207A38(0xA1, i + 6);
             s32 sectors = (*((s32 (**)(s32)) func_00251FD8Slot))(file);
@@ -91,9 +91,9 @@ void func_001A2110(void) {
             }
             (*((void (**)(Sprite *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_00239A50[i], &texture[i], 0x89000000 + i, 0x40800000);
         }
-        D_002397D0.entries = D_00239A50;
-        D_002397D0.count = 5;
-        func_001A2048(&D_002397D0);
+        gMenuTexList.entries = D_00239A50;
+        gMenuTexList.count = 5;
+        func_001A2048(&gMenuTexList);
         for (i = 0; i < 5; i++) {
             FieldHeapFree(buffer[i]);
         }

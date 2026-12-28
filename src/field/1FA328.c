@@ -1,18 +1,11 @@
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
 s32 func_001FA328(void) {
     return 0;
 }
 
-typedef struct {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} Pad;
-
-extern Pad *gFieldPad2;
 extern s8 D_002397FD;
 extern void EvtSystemFlagSet(s32, s32, s32);
 extern s32 func_002075C0(s32, s32, s32);
@@ -52,7 +45,7 @@ extern s32 D_00239440;
 /* One frame of the field: docs/binaries.md. */
 s32 FieldFrameTick(void) {
     s32 state;
-    Pad *pad;
+    FieldPad *pad;
 
     (*(s32 (**)(void)) sdUpdateSlot)();
     func_00222188();

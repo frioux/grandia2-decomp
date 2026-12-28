@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -32,12 +33,6 @@ typedef struct Item {
     s16 third;
 } Item;
 
-typedef struct Pad {
-    u8 pad0[0x10];
-    s32 pressed;
-} Pad;
-
-extern Pad *gFieldPad;
 extern s32 D_00239368;
 extern s32 D_002471AC;
 extern Item *D_002471B0;

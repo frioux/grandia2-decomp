@@ -1,15 +1,15 @@
 #include "common.h"
 #include "field_msg.h"
+#include "field_pad.h"
 
-extern u8 *D_00236E24; /* command or character being read */
+extern u8 *gMsgCursor; /* command or character being read */
 extern u8 D_00236E08[];
-extern u8 D_00236E09;  /* kind of the open box */
+extern u8 gMsgBoxKind;  /* kind of the open box */
 extern u8 D_00236E8E;  /* fast-forwarding */
-extern u8 D_00236E8F;  /* waiting for a sound to load */
+extern u8 gMsgSoundWait;  /* waiting for a sound to load */
 extern u8 D_00236E9A;  /* state of the advance-by-itself count */
 extern u16 D_00236E9C; /* frames before a full page advances by itself */
-extern s16 D_00236EA4; /* frames before the message closes itself */
-extern FieldPad *D_00239834;
+extern s16 gMsgAutoCloseTimer; /* frames before the message closes itself */
 
 void MsgLayout(void);
 void MsgClose(void);
@@ -29,10 +29,10 @@ void MsgUpdate(void) {
     if (gWin.state == WIN_CLOSED) {
         return;
     }
-    if (D_00236E9A != 2 && !D_00236E8E && !D_00236E8F && !(gWin.flags & WIN_EVENT_PAGE)
+    if (D_00236E9A != 2 && !D_00236E8E && !gMsgSoundWait && !(gWin.flags & WIN_EVENT_PAGE)
         && !EvtScnrFlagGet(0x8F2) && !EvtScnrFlagGet(0x8F5) && !(gWin.flags & WIN_PAGE_DONE)
-        && !(gWin.flags & WIN_CHOICE) && !(gWin.flags & WIN_EVENT) && (D_00239834->pressed & PAD_B)) {
-        D_00239834->pressed &= 0xFFFFFFFD;
+        && !(gWin.flags & WIN_CHOICE) && !(gWin.flags & WIN_EVENT) && (gFieldPad->pressed & PAD_B)) {
+        gFieldPad->pressed &= 0xFFFFFFFD;
         gWin.flags = (gWin.flags | WIN_TIMER) & ~WIN_LAYOUT;
         gWin.timer = 2.0f;
         D_00236E8E |= 1;
@@ -45,7 +45,7 @@ void MsgUpdate(void) {
             gWin.timer = D_00236E9C + 1;
         } else {
             D_00236E9A = 0;
-            if (D_00236E09 == 2) {
+            if (gMsgBoxKind == 2) {
                 MsgArrowShow(1, 0);
             } else {
                 MsgArrowShow(1, 1);
@@ -70,7 +70,7 @@ void MsgUpdate(void) {
             if (D_00236E9A == 2) {
                 gWin.flags |= WIN_PAGE_DONE;
                 D_00236E9A = 0;
-                if (D_00236E09 == 2) {
+                if (gMsgBoxKind == 2) {
                     MsgArrowShow(1, 0);
                 } else {
                     MsgArrowShow(1, 1);
@@ -80,25 +80,25 @@ void MsgUpdate(void) {
     }
     if (gWin.flags & WIN_LAYOUT) {
         gWin.flags &= ~WIN_LAYOUT;
-        D_00236E24 = gWin.text;
+        gMsgCursor = gWin.text;
         MsgLayout();
-        gWin.text = D_00236E24;
+        gWin.text = gMsgCursor;
     }
     if (gWin.flags & WIN_CHOICE) {
         if (gWin.flags & WIN_PAGE_DONE) {
-            if ((D_00239834->pressed & PAD_UP) && gWin.choice != 0) {
+            if ((gFieldPad->pressed & PAD_UP) && gWin.choice != 0) {
                 MsgPlaySound(1);
                 gWin.choice--;
                 func_001956E8(2);
                 MsgChoiceRedraw();
             }
-            if ((D_00239834->pressed & PAD_DOWN) && gWin.choice < gWin.choiceCount - 1) {
+            if ((gFieldPad->pressed & PAD_DOWN) && gWin.choice < gWin.choiceCount - 1) {
                 MsgPlaySound(1);
                 gWin.choice++;
                 func_001956E8(2);
                 MsgChoiceRedraw();
             }
-            if (D_00239834->pressed & PAD_A) {
+            if (gFieldPad->pressed & PAD_A) {
                 ScriptVarWrite(2, 0x120, gWin.choice + 1);
                 if (gWin.flags & WIN_CLOSING) {
                     gWin.flags = 0;
@@ -120,7 +120,7 @@ void MsgUpdate(void) {
     } else if (gWin.flags & WIN_EVENT) {
         if (!(gWin.flags & WIN_TIMER)) {
             if (gWin.flags & WIN_PAGE_DONE) {
-                if ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || (D_00239834->pressed & (PAD_A | PAD_B))) {
+                if ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || (gFieldPad->pressed & (PAD_A | PAD_B))) {
                     if (gWin.flags & WIN_CLOSING) {
                         /* the loop emits nothing but keeps the address of
                            gWin.state apart, as the disc has it */
@@ -137,7 +137,7 @@ void MsgUpdate(void) {
                         if (gWin.flags & WIN_WIDE_PAGE) {
                             gWin.flags &= ~WIN_WIDE_PAGE;
                         }
-                        MsgBoxSetup(D_00236E09 - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
+                        MsgBoxSetup(gMsgBoxKind - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
                         gWin.rect[0] = rect[0];
                         gWin.rect[1] = rect[1];
                         gWin.x = 0;
@@ -149,34 +149,34 @@ void MsgUpdate(void) {
                 gWin.flags |= WIN_LAYOUT;
             }
         }
-    } else if (D_00236EA4 != 0) {
-        if (--D_00236EA4 == 0) {
+    } else if (gMsgAutoCloseTimer != 0) {
+        if (--gMsgAutoCloseTimer == 0) {
             MsgClose();
         }
     } else if (gWin.flags & WIN_PAGE_DONE) {
         if ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || EvtScnrFlagGet(0x8F2)
-            || (D_00239834->pressed & (PAD_A | PAD_B))) {
+            || (gFieldPad->pressed & (PAD_A | PAD_B))) {
             if (!(gWin.flags & (WIN_NO_ARROW | WIN_AUTO))) {
                 EvtScnrFlagGet(0x8F2);
             }
             if (gWin.flags & WIN_CLOSING) {
                 gWin.state = WIN_CLOSED;
                 gWin.flags = 0;
-                if (D_00236E09 == 1) {
+                if (gMsgBoxKind == 1) {
                     func_001956E8(0);
                 } else {
                     func_001956E8(2);
                 }
-                D_00236E09 = 0xFF;
+                gMsgBoxKind = 0xFF;
             } else {
                 if (gWin.flags & WIN_WIDE_PAGE) {
                     gWin.flags &= ~WIN_WIDE_PAGE;
-                    MsgBoxClose(D_00236E09);
-                    MsgBoxSetup(D_00236E09 - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
+                    MsgBoxClose(gMsgBoxKind);
+                    MsgBoxSetup(gMsgBoxKind - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
                 }
                 gWin.flags = (gWin.flags & ~(WIN_AUTO | WIN_PAGE_DONE)) | WIN_LAYOUT;
                 if (!(gWin.flags & WIN_EVENT_PAGE) && !(gWin.flags & 0x8000)) {
-                    if (D_00236E09 == 1) {
+                    if (gMsgBoxKind == 1) {
                         func_001956E8(0);
                     } else {
                         func_001956E8(2);

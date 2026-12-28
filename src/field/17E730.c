@@ -1,21 +1,21 @@
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+#include "field_pad.h"
 
 extern s32 D_0023664C;
 extern s8 D_00239801;
-extern void *D_00239834;
 
 void DebugNindowsPage(void) {
     s32 (*temp_a2)();
     s32 temp_a0;
     s32 var_v1;
     (*((s32 (**)()) njPrintCSlot))(0xA0002, STR_0023CE70, temp_a2);
-    if ((*((s32 *) (((u8 *) D_00239834) + 8))) & 0x200) {
-        if ((*((s32 *) (((u8 *) D_00239834) + 0x10))) & 0x10) {
+    if ((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x200) {
+        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x10) {
             D_0023664C -= 1;
         }
-        temp_a0 = *((s32 *) (((u8 *) D_00239834) + 0x10));
+        temp_a0 = *((s32 *) (((u8 *) gFieldPad) + 0x10));
         if (temp_a0 & 0x20) {
             D_0023664C += 1;
         }

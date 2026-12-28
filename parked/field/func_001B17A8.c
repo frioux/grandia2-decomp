@@ -33,17 +33,17 @@ M2C_UNK func_001BBF78(M2C_UNK, M2C_UNK, f32, f32);  /* extern */
 M2C_UNK func_001BE7E0(s32, void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_001C9B80(s32, M2C_UNK *, f32, f32, M2C_UNK *, M2C_UNK *); /* extern */
 s32 func_001C9D00(s32, f32, f32, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK D_002372C0;
+extern M2C_UNK gMenuState;
 extern s32 D_0023739C;
 extern s32 D_002373A0;
 extern M2C_UNK D_002373C0;
 extern s32 D_002373E4;
 extern s32 D_002378C0;
 extern M2C_UNK D_00237D18;
-extern void *D_0023848C;
-extern M2C_UNK D_002397D0;
-extern u16 D_002397EC;
-extern s32 D_0023A360;
+extern void *gMovingWindows;
+extern M2C_UNK gMenuTexList;
+extern u16 gMenuPage;
+extern s32 gMembers;
 extern s32 mapModelTable;
 extern s32 D_0023A374;
 extern void *D_0023A37C;
@@ -167,37 +167,37 @@ void func_001B17A8(void) {
             var_t0 += 0x20;
         } while (var_t1 != (&D_002406D0 + 0xC0));
     }
-    temp_lo = (s32) M2C_FIELD(&D_002372C0, s32 *, 0x74) / 6;
-    sp198 = M2C_FIELD(&D_002372C0, s32 *, 0x74);
-    sp184 = M2C_FIELD(&D_002372C0, s32 *, 0x60);
-    sp188 = M2C_FIELD(&D_002372C0, s32 *, 0x64);
-    sp18C = M2C_FIELD(&D_002372C0, s32 *, 0x68);
-    sp190 = M2C_FIELD(&D_002372C0, s32 *, 0x6C);
-    sp194 = M2C_FIELD(&D_002372C0, s32 *, 0x70);
+    temp_lo = (s32) M2C_FIELD(&gMenuState, s32 *, 0x74) / 6;
+    sp198 = M2C_FIELD(&gMenuState, s32 *, 0x74);
+    sp184 = M2C_FIELD(&gMenuState, s32 *, 0x60);
+    sp188 = M2C_FIELD(&gMenuState, s32 *, 0x64);
+    sp18C = M2C_FIELD(&gMenuState, s32 *, 0x68);
+    sp190 = M2C_FIELD(&gMenuState, s32 *, 0x6C);
+    sp194 = M2C_FIELD(&gMenuState, s32 *, 0x70);
     *var_t0 = *var_t1;
-    temp_s4 = D_0023848C;
+    temp_s4 = gMovingWindows;
     temp_s5 = D_0023A374;
     temp_s6 = mapModelTable;
-    sp19C = *((M2C_FIELD(&D_002372C0, s32 *, 0x60) * 4) + &D_002373C0);
+    sp19C = *((M2C_FIELD(&gMenuState, s32 *, 0x60) * 4) + &D_002373C0);
     sp180 = D_0023A37C;
     sp170 = M2C_FIELD(&D_002406C0, s64 *, 0);
     sp178 = M2C_FIELD(&D_002406C0, s32 *, 8);
-    temp_fp = (&D_002373A0)[M2C_FIELD(&D_002372C0, s32 *, 0x60)];
+    temp_fp = (&D_002373A0)[M2C_FIELD(&gMenuState, s32 *, 0x60)];
     sp1A0 = temp_lo;
-    if (!(D_002397EC & 0xF0)) {
+    if (!(gMenuPage & 0xF0)) {
         temp_hi = (s32) D_002378C0 % 24;
-        func_001BBCC8(&D_00241DF0, 0, temp_hi, temp_lo, (((f32) (*(sp1A8 + ((u32) (D_002397EC & 0xF00) >> 6)) * 0x30) + 328.0f) - 24.0f) - fabsf((f32) temp_hi - 12.0f), 0x42400000);
+        func_001BBCC8(&D_00241DF0, 0, temp_hi, temp_lo, (((f32) (*(sp1A8 + ((u32) (gMenuPage & 0xF00) >> 6)) * 0x30) + 328.0f) - 24.0f) - fabsf((f32) temp_hi - 12.0f), 0x42400000);
         temp_hi_2 = (s32) D_002378C0 % 24;
-        func_001BBCC8(&D_00241DF0, 1, temp_hi_2, M2C_BITWISE(s32, ((f32) (*(sp1A8 + ((u32) (D_002397EC & 0xF00) >> 6)) * 0x30) + 328.0f + 24.0f + fabsf((f32) temp_hi_2 - 12.0f))), 48.0f);
+        func_001BBCC8(&D_00241DF0, 1, temp_hi_2, M2C_BITWISE(s32, ((f32) (*(sp1A8 + ((u32) (gMenuPage & 0xF00) >> 6)) * 0x30) + 328.0f + 24.0f + fabsf((f32) temp_hi_2 - 12.0f))), 48.0f);
     }
-    switch (D_002397EC) {                           /* irregular */
+    switch (gMenuPage) {                           /* irregular */
     case 0x4000:
         func_001BBC70(&D_00237D18, 5, sp2C + 24.0f, sp30 + 1.0f);
         if (EvtScnrFlagGet(0x8DF) != 0) {
             spFA = -1;
             spF0 = sp2C + 24.0f + 0.0f;
             spF4 = sp30 + 48.0f;
-            func_001B9518(&spF0, 0, sp184, M2C_FIELD((D_0023A360 + (D_002373A0 * 0x6C)), s8 *, 0x12));
+            func_001B9518(&spF0, 0, sp184, M2C_FIELD((gMembers + (D_002373A0 * 0x6C)), s8 *, 0x12));
         } else {
             var_s1 = 0;
             if (D_0023739C > 0) {
@@ -206,7 +206,7 @@ void func_001B17A8(void) {
                     spFA = -1;
                     temp_a1 = temp_fp_2;
                     spF0 = sp2C + 24.0f + (f32) (var_s1 * 0x78);
-                    temp_s0 = D_0023A360 + (temp_fp_2 * 0x6C);
+                    temp_s0 = gMembers + (temp_fp_2 * 0x6C);
                     spF4 = sp30 + 48.0f;
                     temp_a2 = var_s1;
                     var_s1 += 1;
@@ -217,7 +217,7 @@ void func_001B17A8(void) {
         func_001BBF78(0x64, 0x64, (sp2C + 24.0f + (f32) (sp184 * 0x78)) - 4.0f, (sp30 + 48.0f) - 4.0f);
         return;
     case 0x4010:
-        temp_s0_2 = D_0023A360 + (temp_fp * 0x6C);
+        temp_s0_2 = gMembers + (temp_fp * 0x6C);
         func_001BBC70(&D_00237D18, 0xB, M2C_FIELD(temp_s4, f32 *, 0x34) + 24.0f, M2C_FIELD(temp_s4, f32 *, 0x38) + 1.0f);
         spFA = 0;
         spF0 = M2C_FIELD(temp_s4, f32 *, 0xC);
@@ -293,7 +293,7 @@ block_65:
         temp_s0_3 = temp_s5_2 + &D_246908;
         func_001BA118(*temp_s0_3, 2, M2C_FIELD(temp_s4, f32 *, 0x5C) + 24.0f, M2C_FIELD(temp_s4, f32 *, 0x60));
         func_001BBC70(&D_00237D18, 9, M2C_FIELD(temp_s4, f32 *, 0x5C) + 24.0f, M2C_FIELD(temp_s4, f32 *, 0x60) + 24.0f);
-        func_001BE7E0(func_001C9D00(*temp_s0_3, M2C_FIELD(temp_s4, f32 *, 0x5C) + 168.0f, M2C_FIELD(temp_s4, f32 *, 0x60) + 24.0f, &D_002397D0, &D_002410E0), sp, 1, 2, 0xC1800000);
+        func_001BE7E0(func_001C9D00(*temp_s0_3, M2C_FIELD(temp_s4, f32 *, 0x5C) + 168.0f, M2C_FIELD(temp_s4, f32 *, 0x60) + 24.0f, &gMenuTexList, &D_002410E0), sp, 1, 2, 0xC1800000);
         func_001BBC70(&D_00237D18, 7, M2C_FIELD(temp_s4, f32 *, 0x5C) + 12.0f, (M2C_FIELD(temp_s4, f32 *, 0x60) + 72.0f) - 2.0f);
         func_001BBC70(&D_00237D18, 8, M2C_FIELD(temp_s4, f32 *, 0x5C) + 12.0f, (M2C_FIELD(temp_s4, f32 *, 0x60) + 96.0f) - 2.0f);
         spF0 = M2C_FIELD(temp_s4, f32 *, 0x34);
@@ -401,7 +401,7 @@ loop_57:
         temp_s0_5 = temp_s3 + &D_2468C0;
         func_001BA398(*temp_s0_5, 2, M2C_FIELD(temp_s4, f32 *, 0x5C) + 24.0f, M2C_FIELD(temp_s4, f32 *, 0x60));
         func_001BBC70(&D_00237D18, 9, M2C_FIELD(temp_s4, f32 *, 0x5C) + 24.0f, M2C_FIELD(temp_s4, f32 *, 0x60) + 24.0f);
-        func_001BE7E0(func_001C9B80(*temp_s0_5, &D_002410E0, M2C_FIELD(temp_s4, f32 *, 0x5C) + 168.0f, M2C_FIELD(temp_s4, f32 *, 0x60) + 24.0f, &D_002397D0, &D_002410E0), sp, 1, 2, 0xC1800000);
+        func_001BE7E0(func_001C9B80(*temp_s0_5, &D_002410E0, M2C_FIELD(temp_s4, f32 *, 0x5C) + 168.0f, M2C_FIELD(temp_s4, f32 *, 0x60) + 24.0f, &gMenuTexList, &D_002410E0), sp, 1, 2, 0xC1800000);
         temp_a1_3 = *(temp_s3 + &D_2468E0);
         if (temp_a1_3 != -1) {
             if (temp_a1_3 >= 7) {

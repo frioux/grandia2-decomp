@@ -1,20 +1,14 @@
 /* parked, score 65: registers only (the disc keeps the address of gFieldPad in a3) */
 #include "common.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
 extern s32 gDebugPage;
 
 typedef struct  {
     u8 pad0[0x24];
     u8 count[800];
 } SaveCounts;
-extern SaveCounts *D_0023A358;
+extern SaveCounts *gSaveData;
 extern s32 D_00236B64;
 extern s8 D_00246600;
 extern s32 D_00246610;
@@ -22,9 +16,9 @@ extern void func_001A3FE0(s32, s32);
 
 void func_00186F10(void)
 {
-  DebugPad *new_var;
+  FieldPad *new_var;
   int new_var2;
-  SaveCounts *save = D_0023A358;
+  SaveCounts *save = gSaveData;
   new_var = gFieldPad;
   new_var2 = new_var->pressed;
   new_var2 = new_var2 & 0x40;

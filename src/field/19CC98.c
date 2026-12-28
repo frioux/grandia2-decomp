@@ -12,15 +12,15 @@ typedef struct {
     Entry *entries;
 } Table;
 
-extern Table D_00237238;
+extern Table gSndManager;
 
 s32 func_0019CC98(s32 id, s32 value) {
     s32 i;
     Entry *e;
-    s32 n = D_00237238.count;
+    s32 n = gSndManager.count;
 
     for (i = 0; i < n; i++) {
-        e = &D_00237238.entries[i];
+        e = &gSndManager.entries[i];
         if (e->id == id) {
             e->value = value;
             return 1;

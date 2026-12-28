@@ -307,7 +307,7 @@ void DebugMapJumpPage(void) {
                 break;
         }
     }
-    if (!(gFieldPad->unkC & 0x200)) {
+    if (!(gFieldPad->down & 0x200)) {
         if (((gFieldPad->pressed & 2) && (FieldGetState() != 1)) && (FieldGetState() != 5)) {
             if (D_00236534 == 2) {
                 if (D_0023652C == D_00236534) {

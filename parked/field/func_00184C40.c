@@ -8,7 +8,7 @@ typedef struct {
     u8 flags[1];
 } SaveData;
 
-extern SaveData *D_0023A358;
+extern SaveData *gSaveData;
 extern s32 D_00236B28;
 extern s32 D_00236B2C;
 extern s32 D_00236B30;
@@ -27,7 +27,7 @@ void func_00184C40(u8 mode) {
     char *s;
     s32 step;
     s32 k;
-    save = D_0023A358;
+    save = gSaveData;
     njPrintColor(0xFFC0C0C0);
     njPrintC(0xA0002, STR_0023DDB8);
     switch (mode) {

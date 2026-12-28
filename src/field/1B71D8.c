@@ -4,7 +4,7 @@
 extern s32 func_001B74C0();
 extern s32 func_001FCDE8();
 extern u16 D_00236CC0;
-extern s16 D_00236EA4;
+extern s16 gMsgAutoCloseTimer;
 
 /* the entries found on this map, at most eight */
 typedef struct {
@@ -36,7 +36,7 @@ void func_001B71D8(void) {
                 }
             } else {
 block_8:
-                D_00236EA4 = 0;
+                gMsgAutoCloseTimer = 0;
             }
         }
     }
@@ -77,7 +77,7 @@ typedef struct {
 
 extern Unk1B73A8 *D_0023A394;
 extern s32 D_0023A39C;
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern void EvtScnrFlagSet(u16 flag, s32 value);
 
 void func_001B73A8(void) {
@@ -85,7 +85,7 @@ void func_001B73A8(void) {
     s32 i;
 
     EvtScnrFlagSet(0x8F7, 0);
-    D_0023A358[0x669] = 0;
+    gSaveData[0x669] = 0;
     D_002373F8.count = 0;
     for (i = 0; i < 8; i++) {
         EvtScnrFlagSet(0x860 + i, 0);
@@ -98,7 +98,7 @@ void func_001B73A8(void) {
             entry++;
             continue;
         }
-        if (D_0023A358[0x668] == entry->unk0) {
+        if (gSaveData[0x668] == entry->unk0) {
             D_002373F8.list[D_002373F8.count] = i;
             D_002373F8.count++;
         }

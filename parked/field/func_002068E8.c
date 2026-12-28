@@ -10,7 +10,7 @@ extern s8 D_002396F1;
 extern s8 D_002397FD;
 extern s8 D_00239800;
 extern s8 D_00239808;
-extern Save *D_0023A358;
+extern Save *gSaveData;
 extern s32 D_0023A3A4;
 extern s8 D_002473F0[];
 extern void func_001F5AF0(s32);
@@ -42,14 +42,14 @@ void func_002068E8(void) {
     EvtSystemFlagSet(0x19, 7, D_002397FD);
     if (!(D_0023A3A4 & 1)) {
         if (D_0023A3A4 & 0x10) {
-            D_0023A358->members = 0;
+            gSaveData->members = 0;
         } else {
             func_001F5AF0(D_002396F1);
             do {
             }
             while (0);
             for (i = 0; i < 4; i++) {
-                D_0023A358->members |= 1 << (8 - D_002473F0[i]);
+                gSaveData->members |= 1 << (8 - D_002473F0[i]);
             }
         }
     }

@@ -33,14 +33,14 @@ typedef struct {
 
 extern Layout D_002405F8;
 extern Icons D_002406C0;
-extern MenuState D_002372C0;
+extern MenuState gMenuState;
 extern s32 D_002373A0[];
-extern MovingWindow *D_0023848C;
+extern MovingWindow *gMovingWindows;
 extern s8 *D_0023A380;
 extern SkillInfo *D_0023A37C;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_00237D18[];
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern s32 D_00246814; /* the screen drawn last */
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 extern void func_001BBBC8(s32 n, f32 x, f32 y);
@@ -69,19 +69,19 @@ void func_001B1288(void) {
     sprite.p.z = 0.0f;
     sprite.tanim = D_00237D18;
     set = D_0023A380;
-    sprite.tlist = &D_002397D0;
-    line = D_002372C0.line;
-    windows = D_0023848C;
+    sprite.tlist = &gMenuTexList;
+    line = gMenuState.line;
+    windows = gMovingWindows;
     info = D_0023A37C;
-    member = D_002373A0[D_002372C0.page];
+    member = D_002373A0[gMenuState.page];
     icons = D_002406C0;
-    if (D_002397EC != 0x4000 || D_00246814 != D_002397EC) {
+    if (gMenuPage != 0x4000 || D_00246814 != gMenuPage) {
         func_001BBD20(4, 32.0f, 40.0f);
         func_001BBC70(D_00237D18, 1, 70.0f, 44.0f);
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
     }
-    D_00246814 = D_002397EC;
-    if ((D_002397EC & 0xF0) == 0) {
+    D_00246814 = gMenuPage;
+    if ((gMenuPage & 0xF0) == 0) {
         sprite.tanim = D_00237D18;
         sprite.p.x = 70.0f;
         sprite.p.y = 48.0f;
@@ -90,7 +90,7 @@ void func_001B1288(void) {
             DrawSprite2D(&sprite, icons.icon[i] + 2, -16.0f, 0x22);
         }
     }
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0x4010: {
         Skill *skill;
 

@@ -101,7 +101,7 @@ typedef struct  {
 extern Windows D_00240198;
 extern Vec2f D_00240228;
 extern Six D_00240230;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_002373A0[];
 extern s32 D_002373C0[];
 extern s32 *D_00237398;
@@ -114,10 +114,10 @@ extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXANIM D_00241848[];
 extern NJS_TEXANIM D_00241D60[];
 extern NJS_TEXANIM D_00241DF0[];
-extern NJS_TEXLIST D_002397D0;
-extern Window *D_0023848C;
-extern u16 D_002397EC;
-extern Fighter *D_0023A360;
+extern NJS_TEXLIST gMenuTexList;
+extern Window *gMovingWindows;
+extern u16 gMenuPage;
+extern Fighter *gMembers;
 extern u8 *mapModelTable;
 extern s32 D_002468A8[];
 
@@ -147,18 +147,18 @@ void func_001AD598(void) {
     s32 member;
     s32 icon;
     Fighter *fighter;
-    s32 index = D_002372C0[1];
+    s32 index = gMenuState[1];
     Window *win;
     ItemExtra *extra;
     s32 i;
-    cursor = D_002372C0[2];
-    bank = D_002372C0[0];
-    win = D_0023848C;
+    cursor = gMenuState[2];
+    bank = gMenuState[0];
+    win = gMovingWindows;
     icon = D_002373C0[cursor];
     member = D_002373A0[cursor];
-    fighter = &D_0023A360[member];
+    fighter = &gMembers[member];
     sprite.tanim = D_00237AA0;
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.ang = 0;
@@ -176,8 +176,8 @@ void func_001AD598(void) {
         }
     }
     sprite.tanim = D_00237AA0;
-    sprite.tlist = &D_002397D0;
-    switch (D_002397EC) {
+    sprite.tlist = &gMenuTexList;
+    switch (gMenuPage) {
         case 0:
             func_001BBD20(0, 32.0f, 40.0f);
             func_001BBC70(D_00237AA0, 1, 70.0f, 44.0f);
@@ -203,7 +203,7 @@ void func_001AD598(void) {
             func_001BBCC8(D_00241DF0, 1, ((tabs.x + 24.0f) + ((bank * 24.0f) * 2.0f)) + fabsf((D_002378C0 % 24) - 12.0f), tabs.y);
             sprite.p.x = wins.w[0].x + 216.0f;
             sprite.p.y = wins.w[0].y;
-            sprite.tlist = &D_002397D0;
+            sprite.tlist = &gMenuTexList;
             sprite.tanim = D_002410E0;
             if (D_002468A8[bank] != 0) {
             func_001BE7E0(index + 1, &sprite, 1, 3, -16.0f);
@@ -250,7 +250,7 @@ void func_001AD598(void) {
             func_001BBD20(0, wins.w[2].x, wins.w[2].y - 56.0f);
             func_001BBC70(D_00237AA0, 1, wins.w[2].x + 48.0f, (wins.w[2].y - 48.0f) - 4.0f);
             func_001BA210(D_00237398[(bank << 8) + index], 2, wins.w[2].x, wins.w[2].y);
-            if (D_002397EC == 0x130) {
+            if (gMenuPage == 0x130) {
             if ((extra->unk1D == 0x3D) || (extra->unk1D == 0x4A)) {
                 func_001BBD98(4, 272.0f, 288.0f, 0.75f);
             }
@@ -263,7 +263,7 @@ void func_001AD598(void) {
             func_001BBCC8(D_00241D60, icon, win->x, win->y - 48.0f);
             func_001BBCC8(D_00237FC0, icon, win->x + 32.0f, win->y - 48.0f);
             func_001BBCC8(D_00241DF0, 2, (cursor * 148.0f) + 40.0f, 120.0f - fabsf((D_002378C0 % 24) - 12.0f));
-            if (D_002397EC == 0x110) {
+            if (gMenuPage == 0x110) {
                 for (i = 0; i < D_0023739C; i++) {
                     if (i != cursor) {
                         func_001BBCC8(D_00241DF0, 2, (i * 148.0f) + 40.0f, 120.0f);
@@ -273,7 +273,7 @@ void func_001AD598(void) {
                 D_00237AA0[3].texid = 1;
                 func_001BBC70(D_00237AA0, 3, wins.w[1].x + 24.0f, wins.w[1].y);
             }
-            switch (D_002397EC) {
+            switch (gMenuPage) {
                 case 0x100:
                 case 0x110:
                     func_001B97F0(member, win->x + 24.0f, win->y);

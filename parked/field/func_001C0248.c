@@ -2,9 +2,9 @@
 #include "common.h"
 #include "field_menu.h"
 #include "field_msg.h"
+#include "field_pad.h"
 
-extern FieldPad *D_00239834;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern u8 D_002425C8[];
 extern void MsgPlaySound(s32 sound);
 
@@ -28,9 +28,9 @@ void func_001C0248(void) {
     if (D_00237938.state != 0x10) {
         return;
     }
-    if (D_00239834->pressed & 0xC0) {
+    if (gFieldPad->pressed & 0xC0) {
         MsgPlaySound(1);
-        if (D_00239834->pressed & 0x40) {
+        if (gFieldPad->pressed & 0x40) {
             s32 choice = D_00237938.choice;
 
             if (choice < 4) {
@@ -59,10 +59,10 @@ void func_001C0248(void) {
             D_00237938.turn -= 0x10000;
         }
     }
-    if (D_00239834->pressed & 0x30) {
+    if (gFieldPad->pressed & 0x30) {
         MsgPlaySound(1);
         if (!(D_00237938.page & 1)) {
-            if (D_00239834->pressed & 0x20) {
+            if (gFieldPad->pressed & 0x20) {
                 D_00237938.choice = Zero(D_00237938.page++, D_00237938.choice - 4, D_00237938.choice + 4);
                 D_00237938.spin += 8224.0f;
             } else {
@@ -75,7 +75,7 @@ void func_001C0248(void) {
                 D_00237938.spin += -24544.0f;
             }
         } else {
-            if (D_00239834->pressed & 0x20) {
+            if (gFieldPad->pressed & 0x20) {
                 if (D_00237938.choice < 4) {
                     D_00237938.choice = One(D_00237938.page, D_00237938.choice - 2, D_00237938.choice + 2) & 3;
                 } else {
@@ -96,7 +96,7 @@ void func_001C0248(void) {
         }
     }
     D_00237938.choice &= 7;
-    if (D_00239834->pressed & 4) {
+    if (gFieldPad->pressed & 4) {
         MsgPlaySound(2);
         switch (D_00237938.page) {
         case 0:
@@ -119,6 +119,6 @@ void func_001C0248(void) {
         }
         D_00237938.turn = 0;
         D_00237938.spin = 0;
-        D_002397EC = D_002425C8[D_00237938.choice] << 12;
+        gMenuPage = D_002425C8[D_00237938.choice] << 12;
     }
 }

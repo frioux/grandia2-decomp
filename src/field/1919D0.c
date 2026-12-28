@@ -42,8 +42,8 @@ void VecSnapToAxis(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 D_00236E0C; /* frames until the noted message is closed */
-extern u16 D_00236E0E; /* that message's id */
+extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
+extern u16 gMsgNotedId; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
@@ -74,16 +74,16 @@ void MsgTick(void) {
             return;
         }
     }
-    if (D_00236E0C != 0) {
-        D_00236E0C--;
-        if (D_00236E0C == 0) {
-            if (gMsg.id == D_00236E0E) {
+    if (gMsgNotedTimer != 0) {
+        gMsgNotedTimer--;
+        if (gMsgNotedTimer == 0) {
+            if (gMsg.id == gMsgNotedId) {
                 MsgClose();
             }
-            D_00236E0E = MSG_NONE;
+            gMsgNotedId = MSG_NONE;
         } else if (gMsg.id == MSG_NONE) {
-            D_00236E0C = 0;
-            D_00236E0E = gMsg.id;
+            gMsgNotedTimer = 0;
+            gMsgNotedId = gMsg.id;
         }
     }
     func_00191D40();

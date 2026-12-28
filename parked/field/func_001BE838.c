@@ -14,7 +14,7 @@ typedef struct {
 } Number;
 
 extern NJS_TEXLIST D_002397C0;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXANIM D_00242300;
 extern NJS_TEXANIM D_00242318;
@@ -110,7 +110,7 @@ void func_001BE838(NJS_SPRITE *sprite, Number *number) {
         if (number->wide == 2) {
             copy.p.x = sprite->p.x;
             copy.p.y = sprite->p.y;
-            copy.tlist = &D_002397D0;
+            copy.tlist = &gMenuTexList;
             copy.tanim = D_002410E0;
             copy.ang = 0;
             copy.sx = 1.0f;

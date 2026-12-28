@@ -1,5 +1,6 @@
 /* score 17197 - compiling draft, switch structure not yet matched */
 #include "common.h"
+#include "field_pad.h"
 
 s32 ScriptVarRead();
 s32 ScriptVarWrite();
@@ -29,7 +30,6 @@ extern s32 D_0023BA28;
 extern s32 D_249888;
 extern s32 D_2498B8;
 extern s32 D_2498F8;
-extern void *gFieldPad;
 
 s16 func_0022FB20(void) {
     s32 *var_v0;

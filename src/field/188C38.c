@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern void func_00186C88(void);
 extern void func_001870B0(void);
 extern void func_001884D0(void);
 
 void func_00188C38(void) {
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0xFFFF:
         func_00186C88();
         break;

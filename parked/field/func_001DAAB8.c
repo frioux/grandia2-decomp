@@ -72,7 +72,7 @@ typedef struct Game {
 
 extern s32 D_00238D58[];
 extern s32 D_00238D98[];
-extern Game *D_0023A358;
+extern Game *gSaveData;
 
 Voices *func_0019C260(void);
 s32 ChrTenantCheckLeaveArea(Chr *, s32);
@@ -102,7 +102,7 @@ static inline void forget(s32 *slot, Voices *v) {
 void func_001DAAB8(Chr *c, s32 motion) {
     Vec4 d;
     Vec4 unused;
-    Game *g = D_0023A358;
+    Game *g = gSaveData;
     Leader *p;
     Voices *v;
     Model *m;

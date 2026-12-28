@@ -24,17 +24,17 @@ M2C_UNK func_001BBEA8(M2C_UNK, M2C_UNK, f32, f32);  /* extern */
 s32 func_001BE7E0();
 M2C_UNK func_001C8998(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_001C9288(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_002372C0;
+extern M2C_UNK gMenuState;
 extern s32 D_0023739C;
 extern M2C_UNK D_002373A0;
 extern M2C_UNK D_002373C0;
 extern s32 D_002378C0;
 extern M2C_UNK D_00237C88;
 extern M2C_UNK D_00237FC0;
-extern void *D_0023848C;
-extern M2C_UNK D_002397D0;
-extern u16 D_002397EC;
-extern s32 D_0023A360;
+extern void *gMovingWindows;
+extern M2C_UNK gMenuTexList;
+extern u16 gMenuPage;
+extern s32 gMembers;
 extern M2C_UNK D_002404B8;
 extern M2C_UNK D_002410E0;
 extern M2C_UNK D_00241D60;
@@ -123,18 +123,18 @@ void func_001B0750(void) {
             var_a3 += 0x20;
         } while (var_t0 != (&D_002404B8 + 0xE0));
     }
-    sp1A0 = M2C_FIELD(&D_002372C0, s32 *, 0x4C);
-    temp_s1 = M2C_FIELD(&D_002372C0, s32 *, 0x48);
+    sp1A0 = M2C_FIELD(&gMenuState, s32 *, 0x4C);
+    temp_s1 = M2C_FIELD(&gMenuState, s32 *, 0x48);
     M2C_FIELD(var_a3, s64 *, 0) = (s64) M2C_FIELD(var_t0, s64 *, 0);
     M2C_FIELD(var_a3, s64 *, 8) = (s64) M2C_FIELD(var_t0, s64 *, 8);
     M2C_FIELD(var_a3, s64 *, 0x10) = (s64) M2C_FIELD(var_t0, s64 *, 0x10);
     M2C_FIELD(var_a3, s32 *, 0x18) = (s32) M2C_FIELD(var_t0, s32 *, 0x18);
     temp_a0 = temp_s1 * 4;
     temp_s7 = *(temp_a0 + &D_002373A0);
-    temp_s3 = D_0023848C;
-    temp_s4 = D_0023A360 + (temp_s7 * 0x6C);
+    temp_s3 = gMovingWindows;
+    temp_s4 = gMembers + (temp_s7 * 0x6C);
     temp_s0 = *(temp_a0 + &D_002373C0);
-    if (D_002397EC == 0x3000) {
+    if (gMenuPage == 0x3000) {
         func_001BBD20(3, 0x3000, &D_002373C0, var_a3, spF0, spF4 - 56.0f);
         func_001BBC70(&D_00237C88, 1, spF0 + 48.0f, (spF4 - 48.0f) - 4.0f);
         func_001BBC70(&D_00237C88, 3, spF0 + 24.0f, spF4);
@@ -295,9 +295,9 @@ block_47:
         }
     }
     func_001BBC70(&D_00237C88, 3, (s32)&D_002410E0, sp64 + 36.0f, sp68);
-    func_001BE7E0((s16) M2C_FIELD(temp_s4, s32 *, 0x14), sp, 1, 7, 0xC1800000, sp64 + 120.0f + 12.0f, sp68, &D_002397D0, &D_002410E0);
+    func_001BE7E0((s16) M2C_FIELD(temp_s4, s32 *, 0x14), sp, 1, 7, 0xC1800000, sp64 + 120.0f + 12.0f, sp68, &gMenuTexList, &D_002410E0);
     func_001BBCC8(&D_002410E0, 0x11, sp64 + 216.0f + 12.0f, sp68);
     func_001BBC70(&D_00237C88, 4, sp64 + 24.0f, sp68 + 24.0f);
-    func_001BE7E0((s16) M2C_FIELD(temp_s4, s32 *, 0x18), sp, 1, 7, 0xC1800000, sp64 + 120.0f + 12.0f, sp68 + 24.0f, &D_002397D0, &D_002410E0);
+    func_001BE7E0((s16) M2C_FIELD(temp_s4, s32 *, 0x18), sp, 1, 7, 0xC1800000, sp64 + 120.0f + 12.0f, sp68 + 24.0f, &gMenuTexList, &D_002410E0);
     func_001BBCC8(&D_002410E0, 0x11, sp64 + 216.0f + 12.0f, sp68 + 24.0f);
 }

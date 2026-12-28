@@ -43,7 +43,7 @@ extern Entry *D_0023A384;
 extern Set *D_0023A378;
 extern s32 D_002388E4;
 extern s32 D_002388EC;
-extern s32 D_002397E0;
+extern s32 gMenuHeadingTexList;
 
 void func_0019FE38(TextRender *render, s32 length);
 void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
@@ -77,11 +77,11 @@ void func_001A5618(s32 id, s32 index) {
     }
     if (id != -1 || index != id) {
         if (total < set->skill[index].limit) {
-            func_0019FA00(D_002388EC, &D_002397E0, 0, 0x200);
+            func_0019FA00(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
         } else {
             TextRender r;
 
-            r.texture = &D_002397E0;
+            r.texture = &gMenuHeadingTexList;
             r.page = 0;
             r.width = 0x1E0;
             r.height = 0x18;
@@ -92,6 +92,6 @@ void func_001A5618(s32 id, s32 index) {
             func_0019FE38(&r, 0x28);
         }
     } else {
-        func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+        func_0019FA00(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
     }
 }

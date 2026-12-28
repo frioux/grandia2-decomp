@@ -13,7 +13,7 @@ typedef struct {
 } ResistOrder;
 
 extern ResistOrder D_00240E38;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_00241E68[];
 extern NJS_TEXANIM D_00241FA8[];
 extern NJS_TEXANIM D_002414A8[];
@@ -26,7 +26,7 @@ void func_001B9E58(Fighter *fighter, f32 x, f32 y) {
     ResistOrder order = D_00240E38;
     s32 i;
 
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00241E68;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

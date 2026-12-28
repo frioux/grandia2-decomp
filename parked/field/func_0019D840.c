@@ -4,8 +4,8 @@
 #include "field_msg.h"
 #include "slots.h"
 
-extern SndManager D_00237238;
-extern SndSlot *D_00237244; /* D_00237238.slots */
+extern SndManager gSndManager;
+extern SndSlot *D_00237244; /* gSndManager.slots */
 extern s32 D_002467DC;      /* sound number of the background sound; 0: none */
 extern s32 D_002467E0;      /* its handle */
 extern s32 D_002467E4;      /* its volume */
@@ -37,10 +37,10 @@ s32 func_0019D840(s32 handle, s32 sound) {
     if (error == 0) {
         SndSetVolume(handle, 0xFF, 0);
         {
-            SndSlot *slot = (SndSlot *) ((handle * 8) + ((s32) D_00237238.slots));
+            SndSlot *slot = (SndSlot *) ((handle * 8) + ((s32) gSndManager.slots));
             slot->used = 1;
         }
-        D_00237238.slots[handle].sound = sound;
+        gSndManager.slots[handle].sound = sound;
         return handle;
     }
     do {

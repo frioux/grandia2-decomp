@@ -1,16 +1,9 @@
 #include "common.h"
-
-typedef struct {
-    u8 pad0[8];
-    u32 held;
-    u8 padC[4];
-    u32 pressed;
-} Pad1C6968;
+#include "field_pad.h"
 
 typedef f32 Spot1C6968[8][2];
 
 extern s8 D_002397FD;
-extern Pad1C6968 *gFieldPad;
 extern s32 D_00239424;
 extern f32 D_00238614;
 extern u8 *D_00238628;

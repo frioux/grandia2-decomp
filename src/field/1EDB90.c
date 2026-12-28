@@ -38,7 +38,7 @@ typedef struct TrapStat {
     u8 pad68[4];
 } TrapStat;
 
-extern TrapStat *D_0023A360;
+extern TrapStat *gMembers;
 
 TrapChr *func_001CEE38(s32);
 void func_001C9288(TrapStat *, s32, s32, s32, s32);
@@ -63,7 +63,7 @@ void func_001EDB90(OccEntry *o) {
                 TrapStat *p;
                 f32 rate;
                 hit[i] = 1;
-                p = (TrapStat *)((u8 *)D_0023A360 + (c->id - 1) * 0x6C);
+                p = (TrapStat *)((u8 *)gMembers + (c->id - 1) * 0x6C);
                 (*(void *(**)(void *, void *, s32))memcpySlot)(&st, p, 0x6C);
                 func_001C9288(&st, 0, 0, 0, 3);
                 func_001C8998(&st, -1, 0, 3);

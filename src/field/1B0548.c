@@ -12,9 +12,9 @@ typedef struct {
 } MenuLayout;
 #define sysMemcpy (((void *(**)(void *, void *, s32))memcpySlot)[0])
 extern MenuLayout D_002404B8;
-extern MenuState D_002372C0;
-extern u16 D_002397EC;
-extern MovingWindow *D_0023848C;
+extern MenuState gMenuState;
+extern u16 gMenuPage;
+extern MovingWindow *gMovingWindows;
 extern void func_001B9070(void);
 extern void func_001BF0A0(MenuWindow *window, s32 style);
 extern void func_001BF8F8(MenuWindow *window, s32 style);
@@ -23,10 +23,10 @@ extern void func_001BFD38(MovingWindow *window, s32 style);
 void func_001B0548(void) {
     MenuLayout layout = D_002404B8;
     MovingWindow moving;
-    s32 hidden = D_002372C0.unk4C;
-    MovingWindow *panels = D_0023848C;
+    s32 hidden = gMenuState.unk4C;
+    MovingWindow *panels = gMovingWindows;
 
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0x3000:
         func_001B9070();
         func_001BF0A0(&layout.windows[7], 0);

@@ -22,7 +22,7 @@ typedef struct  {
     s32 bufWidth;
 } Transfer;
 extern u8 D_00236CE8;
-extern s32 D_00236E78;
+extern s32 gTextWork;
 extern s32 D_00236E7C;
 extern s32 D_00236E80;
 extern u16 D_00237292;
@@ -58,7 +58,7 @@ void func_0019EEA0(Line *line) {
     if (D_00237292 & 2) {
         (*((s32 (**)(s32, s32, s32, Transfer *)) njReLoadRectangleTexturePartNumSlot))(line->dest, D_00236E80, 0x40000000, &t);
     } else {
-        (*((s32 (**)(s32, s32, s32, Transfer *)) njReLoadRectangleTexturePartNumSlot))(line->dest, D_00236E78, 0x40000000, &t);
+        (*((s32 (**)(s32, s32, s32, Transfer *)) njReLoadRectangleTexturePartNumSlot))(line->dest, gTextWork, 0x40000000, &t);
     }
     if ((D_00236CE8 != 0xFF) && (!(D_00237292 & 2))) {
         t.width = 0x20;

@@ -3,6 +3,7 @@
  * differ. */
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
 typedef struct {
     f32 x;
@@ -57,7 +58,6 @@ extern void func_001CD188(Member *m);
 extern void func_001CD498(s32 arg0);
 extern s32 func_0020D248(s32 arg0);
 extern u8 camField[];
-extern s32 gFieldPad;
 extern Party *D_00246D60;
 
 void func_001CC400(Party *arg0) {

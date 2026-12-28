@@ -21,7 +21,7 @@ typedef struct {
 } Pen;
 
 extern Pen D_00236CE8;
-extern u8 D_00236DF8;
+extern u8 gMsgWideFont;
 
 s32 func_0019EBB8(u16 code);
 void func_0019EBC8(u16 *code, s32 *left, s32 *right);
@@ -56,9 +56,9 @@ u8 *func_0019F308(Box *box) {
         box->u = D_00236CE8.x;
         box->v = D_00236CE8.row * 0xC;
         func_001A0908(code, 0x200, box->u, box->v);
-        D_00236DF8 = func_0019EBB8(code);
+        gMsgWideFont = func_0019EBB8(code);
         D_00236CE8.x = 0;
-        if (D_00236DF8 == 0) {
+        if (gMsgWideFont == 0) {
             if (left + right + 3 >= 0x1AU) {
                 D_00236CE8.x += 0x18;
             } else {

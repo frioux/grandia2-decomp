@@ -38,8 +38,8 @@ typedef struct {
 } Anims;
 
 extern Anims D_002428B0;
-extern NJS_TEXLIST *D_002397D8[];
-extern NJS_TEXLIST *D_002397D0[];
+extern NJS_TEXLIST *gMenuTextTexList[];
+extern NJS_TEXLIST *gMenuTexList[];
 extern NJS_TEXANIM D_002421B8[];
 extern Cursor D_00238630;
 extern u8 D_00238624;
@@ -165,7 +165,7 @@ void func_001C6300(void) {
         D_00238610++;
     }
 
-    sprite.tlist = (NJS_TEXLIST *)D_002397D8;
+    sprite.tlist = (NJS_TEXLIST *)gMenuTextTexList;
     sprite.tanim = anims.anim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -195,7 +195,7 @@ void func_001C6300(void) {
     color.g = D_0023861C;
     color.b = D_00238620;
     njSetConstantMaterialFn(&color);
-    sprite.tlist = (NJS_TEXLIST *)D_002397D0;
+    sprite.tlist = (NJS_TEXLIST *)gMenuTexList;
     sprite.tanim = D_002421B8;
     sprite.p.x = D_00238630.trail[0].x;
     sprite.p.y = D_00238630.trail[0].y;

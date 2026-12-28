@@ -16,8 +16,8 @@ typedef struct {
 
 #define sysMemcpy (((s32 (**)(void *, void *, s32))memcpySlot)[0])
 
-extern Member *D_0023A360;
-extern NJS_TEXLIST D_002397D0;
+extern Member *gMembers;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_002410E0[];
 extern void func_001C9288(Member *member, s32 a, s32 b, s32 c, s32 d);
 extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
@@ -30,10 +30,10 @@ void func_001B97F0(s32 index, f32 x, f32 y) {
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_002410E0;
     sprite.p.z = 0.0f;
-    sysMemcpy(&member, &D_0023A360[index], sizeof(Member));
+    sysMemcpy(&member, &gMembers[index], sizeof(Member));
     func_001C9288(&member, 0, 0, 0, 3);
     sprite.p.x = x;
     sprite.p.y = y;

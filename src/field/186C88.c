@@ -19,14 +19,14 @@ typedef struct {
     s32 column;
 } Cursor;
 
-extern SaveStatus *D_0023A358;
+extern SaveStatus *gSaveData;
 extern Cursor D_00246608;
 extern char D_0023E0D8[]; /* cursor mark */
 extern s32 func_001BEDE0(void); /* seconds since the save was loaded */
 
 /* prints the save data's counters and play time, with the edit cursor */
 void func_00186C88(void) {
-    SaveStatus *status = D_0023A358;
+    SaveStatus *status = gSaveData;
     u32 seconds;
 
     seconds = status->playFrames + func_001BEDE0() * 30;

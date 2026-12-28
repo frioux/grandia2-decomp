@@ -37,7 +37,7 @@ typedef struct {
 } Pack1C9D80;
 
 extern Item1C9D80 *mapModelTable;
-extern Pack1C9D80 *D_0023A358;
+extern Pack1C9D80 *gSaveData;
 extern Set1C9D80 *D_0023A378;
 extern Skill1C9D80 *D_0023A384;
 
@@ -53,7 +53,7 @@ s32 func_001C9D80(s16 id, s16 slot) {
     s32 level;
     u8 currency;
 
-    pack = D_0023A358;
+    pack = gSaveData;
     skills = D_0023A384;
     if (items[id].book == 0xFFFFFFFF) {
         goto fail;

@@ -42,14 +42,14 @@ typedef struct {
 
 extern s8 D_002372B9;
 extern s8 D_002372BA;
-extern PageData D_002372C0;
+extern PageData gMenuState;
 extern void *D_00236E38;
 extern void *D_00237398;
-extern void *D_0023848C;
+extern void *gMovingWindows;
 extern void *D_002395B8;
 extern void *D_002395BC;
 extern void *D_002395C0;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern s32 D_0023A354;
 extern void *D_0023A390;
 extern void *D_0023A3A8;
@@ -97,7 +97,7 @@ s32 func_001A1880(void) {
         func_00255838(D_0023A354);
         func_001BD3F0(4, 0, 1);
         func_001A4540();
-        if ((D_002397EC & 0xF000) != 0xE000) {
+        if ((gMenuPage & 0xF000) != 0xE000) {
             func_001A47E8();
             D_00246A74 = FieldHeapAlloc(0x8000);
             (*(s32 (**)(void *, s32, s32))memsetSlot)(D_00246A74, 0, 0x8000);
@@ -106,7 +106,7 @@ s32 func_001A1880(void) {
 
                 D_0023A3A8 = p;
                 p += 0xE0;
-                D_0023848C = p;
+                gMovingWindows = p;
                 p += 0x140;
                 D_00237398 = p;
                 p += 0x1800;
@@ -130,16 +130,16 @@ s32 func_001A1880(void) {
                 p += 0x5004;
                 D_0023A3B0 = p;
             }
-            func_00204AE0(D_002372C0.unkC8);
+            func_00204AE0(gMenuState.unkC8);
             D_0023A3A8 = 0;
         }
-        (*(s32 (**)(void *, s32, s32))memsetSlot)(&D_002372C0, 0, 0xC0);
+        (*(s32 (**)(void *, s32, s32))memsetSlot)(&gMenuState, 0, 0xC0);
         D_00246834 = 0;
         D_00246838 = 0;
         D_002372B9++;
         break;
     case 1:
-        if ((D_002397EC & 0xF000) != 0xE000) {
+        if ((gMenuPage & 0xF000) != 0xE000) {
             done = func_001BEE50();
         } else {
             done = func_001A1658();
@@ -149,7 +149,7 @@ s32 func_001A1880(void) {
         }
         break;
     case 2:
-        if ((D_002397EC & 0xF000) != 0xE000) {
+        if ((gMenuPage & 0xF000) != 0xE000) {
             func_001C01D8();
         }
         D_002372B9++;
@@ -160,7 +160,7 @@ s32 func_001A1880(void) {
         }
         break;
     case 4:
-        if ((D_002397EC & 0xF000) != 0xE000) {
+        if ((gMenuPage & 0xF000) != 0xE000) {
             func_001A2980(1);
             done = 1;
         } else {
@@ -177,7 +177,7 @@ s32 func_001A1880(void) {
             func_001A2810();
         }
         func_001A2F70();
-        if ((D_002397EC & 0xF000) == 0xE000) {
+        if ((gMenuPage & 0xF000) == 0xE000) {
             func_001A3138();
             func_00205E10(0);
         }

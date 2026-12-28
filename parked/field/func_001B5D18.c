@@ -21,17 +21,17 @@ M2C_UNK func_001BBEA8(M2C_UNK, M2C_UNK, f32, f32);  /* extern */
 M2C_UNK func_001BE7E0(s32, void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_001BEDE0(s32, M2C_UNK, M2C_UNK *, s64);    /* extern */
 extern s32 D_00237298;
-extern M2C_UNK D_002372C0;
+extern M2C_UNK gMenuState;
 extern s32 D_0023739C;
 extern M2C_UNK D_002373A0;
 extern s32 D_002378C0;
 extern M2C_UNK D_00237EA8;
-extern M2C_UNK D_002397D0;
-extern M2C_UNK D_002397D8;
-extern M2C_UNK D_002397E0;
-extern u16 D_002397EC;
-extern s32 *D_0023A358;
-extern s32 D_0023A360;
+extern M2C_UNK gMenuTexList;
+extern M2C_UNK gMenuTextTexList;
+extern M2C_UNK gMenuHeadingTexList;
+extern u16 gMenuPage;
+extern s32 *gSaveData;
+extern s32 gMembers;
 extern s32 *D_0023A390;
 extern M2C_UNK D_00240B50;
 extern M2C_UNK D_00240BC0;
@@ -114,9 +114,9 @@ void func_001B5D18(void) {
             var_a1 += 0x20;
         } while (var_v1 != (&D_00240B50 + 0x60));
     } else {
-        var_s4 = &D_0023A360;
-        var_s5 = &D_002397E0;
-        var_s6 = &D_002397D8;
+        var_s4 = &gMembers;
+        var_s5 = &gMenuHeadingTexList;
+        var_s6 = &gMenuTextTexList;
         var_s3 = &D_00237298;
         do {
             M2C_FIELD(var_a1, s64 *, 0) = (s64) M2C_FIELD(var_v1, s64 *, 0);
@@ -129,19 +129,19 @@ void func_001B5D18(void) {
     }
     M2C_FIELD(var_a1, s64 *, 0) = (s64) M2C_FIELD(var_v1, s64 *, 0);
     M2C_FIELD(var_a1, s64 *, 8) = (s64) M2C_FIELD(var_v1, s64 *, 8);
-    temp_s0 = D_0023A358;
+    temp_s0 = gSaveData;
     spC0 = M2C_FIELD(&D_00240BC0, s64 *, 0);
     spC8 = M2C_FIELD(&D_00240BC0, s64 *, 8);
     spD0 = M2C_FIELD(&D_00240BC0, s64 *, 0x10);
     spD8 = M2C_FIELD(&D_00240BC0, s64 *, 0x18);
-    sp18 = &D_002397D0;
+    sp18 = &gMenuTexList;
     sp1C = &D_00237EA8;
     sp10 = 1.0f;
     sp14 = 0;
     spC = 1.0f;
     sp8 = 0;
-    spE0 = M2C_FIELD(&D_002372C0, s32 *, 0xC0);
-    if ((D_002397EC == 0xE800) || (D_002397EC == 0xE810)) {
+    spE0 = M2C_FIELD(&gMenuState, s32 *, 0xC0);
+    if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
         var_s2 = 0;
         temp_v1 = (spE0 * 0x3C) + D_0023A390;
         D_0023739C = 0;
@@ -155,7 +155,7 @@ void func_001B5D18(void) {
             var_s2 += 1;
         } while (var_s2 < 8);
     } else {
-        var_s0 = ((s32) *temp_s0 / 30) + func_001BEDE0(M2C_FIELD(&D_002372C0, s32 *, 0xC0), 0xE800, &D_00240BC0, M2C_FIELD(&D_00240BC0, s64 *, 0x18));
+        var_s0 = ((s32) *temp_s0 / 30) + func_001BEDE0(M2C_FIELD(&gMenuState, s32 *, 0xC0), 0xE800, &D_00240BC0, M2C_FIELD(&D_00240BC0, s64 *, 0x18));
     }
     sp18 = var_s5;
     sp1C = &D_00237EA8;
@@ -168,7 +168,7 @@ void func_001B5D18(void) {
     var_s2_2 = 0;
     if (D_0023739C > 0) {
         do {
-            if ((D_002397EC == 0xE800) || (D_002397EC == 0xE810)) {
+            if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
                 var_t0 = *((var_s2_2 * 4) + &D_002373A0);
                 var_a3 = M2C_FIELD(((spE0 * 0x3C) + D_0023A390 + var_t0), s8 *, 0x2D);
             } else {
@@ -210,10 +210,10 @@ block_61:
                 var_s6_2 = 0;
                 var_s5_2 = 0;
 loop_38:
-                sp18 = &D_002397D0;
+                sp18 = &gMenuTexList;
                 sp1C = &D_002410E0;
                 sp0 = sp2C;
-                if (D_002397EC & 1) {
+                if (gMenuPage & 1) {
                     var_f1 = (f32) var_s5_2;
                 } else {
                     var_f1 = (f32) var_s6_2;
@@ -224,7 +224,7 @@ loop_38:
                 func_001BBC70(&D_00237EA8, 8, sp0 + 12.0f, sp4);
                 temp_v0_2 = ((*(s32 *)(s32)0x24683C + var_s2_3) * 0x3C) + D_0023A390;
                 if (M2C_FIELD(temp_v0_2, s32 *, 0) == 0) {
-                    if (D_002397EC & 1) {
+                    if (gMenuPage & 1) {
                         var_f1_2 = (f32) var_s5_2;
                     } else {
                         var_f1_2 = (f32) var_s6_2;
@@ -232,7 +232,7 @@ loop_38:
                     sp4 = sp30 + 48.0f + var_f1_2;
                     func_001B4E10((u32) M2C_FIELD(temp_v0_2, u32 *, 8) / 30U, sp2C + 456.0f + 12.0f, sp4);
                 }
-                if (D_002397EC & 1) {
+                if (gMenuPage & 1) {
                     var_s1 = &sp90;
                     var_s3_2 = 0;
                     var_s0_2 = 0;
@@ -279,7 +279,7 @@ block_56:
                     }
                 }
                 temp_v0_4 = *(s32 *)(s32)0x24683C;
-                if (D_002397EC & 1) {
+                if (gMenuPage & 1) {
                     func_001BBEA8(0x240, 0x48, sp2C, sp30 + 48.0f + (f32) ((spE0 - temp_v0_4) * 0x48));
                 } else {
                     func_001BBEA8(0x240, 0x18, sp2C, sp30 + 48.0f + (f32) ((spE0 - temp_v0_4) * 0x18));

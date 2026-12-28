@@ -3,6 +3,7 @@
  * order of a few operands differ. */
 #include "common.h"
 #include "field_draw.h"
+#include "field_pad.h"
 
 typedef struct {
     NJS_TEXANIM anim[9];
@@ -34,14 +35,6 @@ typedef struct {
 } View;
 
 typedef struct {
-    u8 pad0[0x10];
-    s32 held;
-    u8 pad14[4];
-    u16 stickX;
-    u16 stickY;
-} Pad;
-
-typedef struct {
     u8 pad0[0x14];
     f32 velX;
     f32 velY;
@@ -55,15 +48,14 @@ typedef struct {
 
 extern Anims D_00240BE0;
 extern Place *D_0023A394;
-extern Party *D_0023A358;
+extern Party *gSaveData;
 extern PlaceList D_002373F8;
 extern NJS_SPRITE *D_00239DB4;
 extern View camField;
-extern Pad *gFieldPad;
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
 extern u16 D_00236CC0;
-extern s16 D_00236EA4;
+extern s16 gMsgAutoCloseTimer;
 extern u8 *D_00236E1C;
 extern s32 D_00239424;
 extern f32 D_00246A7C;
@@ -98,14 +90,14 @@ s32 func_001B74C0(void) {
     s32 i;
     Actor *actor;
     if ((EvtScnrFlagGet(0x8C5) || (FieldGetState() != 2)) || gFieldMenuOpen) {
-        D_00236EA4 = 0;
+        gMsgAutoCloseTimer = 0;
         return -1;
     }
     if ((((gFieldShopOpen || (func_001FCDE8() == 1)) || EvtScnrFlagGet(0x8F3)) || EvtScnrFlagGet(0x8F0)) || EvtScnrFlagGet(0x8F7)) {
         return -1;
     }
     if ((D_00236CC0 != 0xFFFF) && ((D_00236CC0 & 0xF000) != 0xE000)) {
-        D_00236EA4 = 0;
+        gMsgAutoCloseTimer = 0;
         return -1;
     }
     ((void (*)(s32)) (*((s32 *) 0x100A68)))(0);
@@ -127,7 +119,7 @@ s32 func_001B74C0(void) {
         }
         return 1;
     }
-    place += D_002373F8.index[D_0023A358->place];
+    place += D_002373F8.index[gSaveData->place];
     at = func_001CCAD0();
     x = at[0];
     z = -at[2];
@@ -141,20 +133,20 @@ s32 func_001B74C0(void) {
             i = 0;
             do {
                 do {
-                    D_0023A358->place++;
+                    gSaveData->place++;
                 }
                 while (0);
-                if (D_0023A358->place >= D_002373F8.count) {
-                    D_0023A358->place = 0;
+                if (gSaveData->place >= D_002373F8.count) {
+                    gSaveData->place = 0;
                 }
-                if (!EvtScnrFlagGet((u16) (D_0023A358->place + 0x860))) {
+                if (!EvtScnrFlagGet((u16) (gSaveData->place + 0x860))) {
                     break;
                 }
             }
             while ((++i) < D_002373F8.count);
         }
         place = D_0023A394;
-        place += D_002373F8.index[D_0023A358->place];
+        place += D_002373F8.index[gSaveData->place];
         D_002373F0 = 99999.0f;
     }
     way.x = place->x - x;
@@ -186,7 +178,7 @@ s32 func_001B74C0(void) {
         length = MsgTextCopy(place->name - 0x3000, D_00236E1C, 0);
         if (length != 0) {
             func_00196190(D_00236E1C, length);
-            D_00236EA4 = 60;
+            gMsgAutoCloseTimer = 60;
         }
     }
     if (func_001FCDE8() >= 2) {
@@ -224,7 +216,7 @@ s32 func_001B74C0(void) {
             if (EvtScnrFlagGet((u16) (i + 0x860))) {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 6, -16.0f, 0x21);
         } else
-            if (i == D_0023A358->place) {
+            if (i == gSaveData->place) {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 5, -16.0f, 0x21);
         } else {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 2, -16.0f, 0x21);

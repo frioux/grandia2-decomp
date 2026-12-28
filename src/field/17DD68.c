@@ -46,7 +46,7 @@ extern s32 D_00236644;
 extern s32 D_00236648;
 extern s8 D_00239804;
 extern u8 D_0023980C;
-extern Party D_00239840;
+extern Party gParty;
 extern char D_0023C0F8[];
 extern char D_0023C100[];
 extern char D_0023C108[];
@@ -94,7 +94,7 @@ void DebugPartyPage(void) {
             s32 count;
 
             D_0023663C = 1;
-            count = D_00239840.count;
+            count = gParty.count;
             if (pressed & 0x40) {
                 count--;
             }
@@ -107,7 +107,7 @@ void DebugPartyPage(void) {
             if (count > 10) {
                 count = 10;
             }
-            D_00239840.count = count;
+            gParty.count = count;
             break;
         }
         case 2: {
@@ -167,8 +167,8 @@ void DebugPartyPage(void) {
                 }
             }
             if (gFieldPad->pressed & 0x80) {
-                if (++D_00236640 >= D_00239840.count) {
-                    D_00236640 = D_00239840.count - 1;
+                if (++D_00236640 >= gParty.count) {
+                    D_00236640 = gParty.count - 1;
                 }
             }
             break;
@@ -215,7 +215,7 @@ void DebugPartyPage(void) {
     njPrint(0xA0002, STR_0023CC88);
     njPrintC((D_0023663C + 5) | 0x10000, D_0023C168);
     njPrint(0x20005, STR_0023CC90, D_00236490[D_0023980C & 1]);
-    njPrint(0x20006, STR_0023CCA0, D_00239840.count);
+    njPrint(0x20006, STR_0023CCA0, gParty.count);
     njPrint(0x20007, STR_0023CCB0, names[D_00239804]);
     njPrint(0x20008, STR_0023CCC0, member->model->x, member->model->y, member->model->z);
     njPrint(0x20009, STR_0023CCE0, member->unk28);

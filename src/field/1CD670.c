@@ -35,9 +35,9 @@ typedef struct {
     s32 floor;
 } Obj1CD670;
 
-extern Pack1CD670 *D_0023A358;
+extern Pack1CD670 *gSaveData;
 extern s32 D_002397F8;
-extern s8 D_00239840;
+extern s8 gParty;
 extern s32 D_002397F4;
 extern s8 D_002397FD;
 extern s32 D_00238A68;
@@ -60,7 +60,7 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
     Obj1CD670 *o;
 
     run = (pad->held & 2) != 0 ? still : 0;
-    run ^= D_0023A358->flags & 1;
+    run ^= gSaveData->flags & 1;
     x = 0.0f;
     y = 0.0f;
     speed = 0.0f;
@@ -125,7 +125,7 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
         }
     }
     o = func_001CEE38(0);
-    if (D_00239840 == 1) {
+    if (gParty == 1) {
         still = 1;
     }
     if (o->pose == 4) {

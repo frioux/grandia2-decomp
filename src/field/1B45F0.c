@@ -18,9 +18,9 @@ typedef struct {
 
 extern MenuAnims D_00240948;
 extern Unused D_00240A38;
-extern NJS_TEXLIST D_002397D0;
-extern MovingWindow *D_0023848C;
-extern MenuState D_002372C0;
+extern NJS_TEXLIST gMenuTexList;
+extern MovingWindow *gMovingWindows;
+extern MenuState gMenuState;
 extern s32 D_00246818; /* the screen drawn last */
 extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
@@ -31,13 +31,13 @@ void func_001B45F0(s32 chosen) {
     NJS_SPRITE sprite;
     Unused unused = D_00240A38;
     MenuAnims anims = D_00240948;
-    s32 current = D_002372C0.current;
-    MovingWindow *window = D_0023848C;
+    s32 current = gMenuState.current;
+    MovingWindow *window = gMovingWindows;
     s32 i;
     s32 j;
 
     njSetPaletteBankNumG(0x89000002, 0);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = anims.anim;
     sprite.ang = 0;
     sprite.sx = 1.0f;

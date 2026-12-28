@@ -9,7 +9,7 @@ typedef struct  {
     u16 unk8;
     u16 count;
 } Palette;
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern u8 *D_0023A3D4;
 
 s32 func_00207A38(s32, s32);
@@ -20,7 +20,7 @@ void func_001A23F0(void) {
     Palette palette;
     s32 i;
     (*((void (**)(s32)) njSetPaletteModeSlot))(6);
-    if ((D_0023A358[0x53E] & 0xF) != 2) {
+    if ((gSaveData[0x53E] & 0xF) != 2) {
         for (i = 0; i < 2; i++) {
             u8 *buffer = D_0023A3D4;
             s32 file = func_00207A38(0xA1, i);

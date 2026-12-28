@@ -12,9 +12,9 @@ typedef struct {
     Slot slots[6];
 } Row;
 
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_002373A0[];
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern Row *D_0023A380;
 extern s32 D_002468C0[];
 extern s32 D_00246908[];
@@ -29,15 +29,15 @@ void func_001A5618(s32 member, s32 index);
 void func_001A5818(s32 member, s32 arg1, s32 arg2);
 
 void func_001A8070(void) {
-    s32 offset = D_002372C0[0x74 / 4];
-    s32 row2 = D_002372C0[0x68 / 4];
-    s32 index = D_002372C0[0x6C / 4];
-    s32 member = D_002373A0[D_002372C0[0x60 / 4]];
-    s32 row3 = D_002372C0[0x70 / 4];
+    s32 offset = gMenuState[0x74 / 4];
+    s32 row2 = gMenuState[0x68 / 4];
+    s32 index = gMenuState[0x6C / 4];
+    s32 member = D_002373A0[gMenuState[0x60 / 4]];
+    s32 row3 = gMenuState[0x70 / 4];
     Row *row = D_0023A380;
-    s32 slot = D_002372C0[0x64 / 4];
+    s32 slot = gMenuState[0x64 / 4];
     row += member + 1;
-    switch (D_002397EC) {
+    switch (gMenuPage) {
         case 0x4010:
             func_001A5180(member, 4);
             func_001A50D0(row->slots[slot].unk0, row->slots[slot].unk2);

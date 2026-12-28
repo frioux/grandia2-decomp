@@ -8,7 +8,7 @@ extern s16 D_00236C50;     /* line */
 extern s16 D_00236C52;     /* command picked */
 extern s16 D_00236C54;     /* argument shown */
 extern s16 D_00236C56;     /* argument count */
-extern s8 D_00246718[];    /* argument kinds */
+extern s8 gScriptArgKinds[];    /* argument kinds */
 extern u8 *D_00246720;     /* the command being edited */
 extern u8 D_246650[];      /* lines changed */
 extern char D_0023F390[];
@@ -46,7 +46,7 @@ void CamScriptList(void) {
             if (D_00236C56 > 0) {
                 editable = 0;
                 for (i = 0; i < 8; i++) {
-                    if ((u8)D_00246718[i] < 2) {
+                    if ((u8)gScriptArgKinds[i] < 2) {
                         editable = 1;
                         break;
                     }

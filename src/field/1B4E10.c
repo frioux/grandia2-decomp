@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_002410E0[];
 extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 
@@ -9,7 +9,7 @@ extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 d
 void func_001B4E10(s32 time, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.ang = 0;
     sprite.tanim = D_002410E0;
     sprite.sy = sprite.sx = 1.0f;

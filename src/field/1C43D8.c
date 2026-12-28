@@ -17,11 +17,11 @@ typedef struct {
 
 extern s32 *D_00246C0C;
 extern s32 D_00239830;
-extern SaveItems *D_0023A358;
+extern SaveItems *gSaveData;
 extern Item *mapModelTable;
-extern MovingWindow *D_0023848C;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
+extern MovingWindow *gMovingWindows;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00238370[];
 extern NJS_TEXANIM D_002410E0[];
 extern void func_001BA118(s32 item, s32 count, f32 x, f32 y);
@@ -38,9 +38,9 @@ void func_001C43D8(void) {
     s32 sellCategory = D_00246BC8.sellCategory;
     s32 sellSelected = D_00246BC8.sellSelected;
     s32 stack = D_00246BC8.stack;
-    SaveItems *save = D_0023A358;
+    SaveItems *save = gSaveData;
     Item *item = mapModelTable;
-    MovingWindow *panel = D_0023848C;
+    MovingWindow *panel = gMovingWindows;
     u32 price;
     s32 id;
     f32 x;
@@ -73,13 +73,13 @@ void func_001C43D8(void) {
     x = panel[2].window.x;
     y = panel[2].window.y;
     func_001BA118(id, 9, x + 48.0f, y);
-    sprite.tlist = &D_002397D8;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00238370;
     sprite.sy = sprite.sx = 1.0f;
     sprite.p.x = x + 336.0f;
     sprite.p.y = y;
     DrawSprite2D(&sprite, 10, -16.0f, 0x22);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_002410E0;
     sprite.p.x = x + 384.0f + 12.0f;
     func_001BE7E0(price, &sprite, -16.0f, 1, 7);

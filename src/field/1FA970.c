@@ -6,7 +6,7 @@
 extern s32 D_0023947C;
 extern s8 D_00239809;
 extern s32 D_00239824;
-extern u8 D_00239840[];
+extern u8 gParty[];
 extern u8 camField[];
 extern u8 D_0023A2C8[];
 extern u8 D_0023A308[];
@@ -45,7 +45,7 @@ void func_001FA970(void) {
         func_0021B7B8();
         njControl3D(0);
         func_0021B7B8();
-        func_001CBF68(D_00239840);
+        func_001CBF68(gParty);
         func_001D3E98();
         func_001F3C10();
         CamFollowRequest(D_00239824);

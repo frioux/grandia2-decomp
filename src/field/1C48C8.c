@@ -2,10 +2,10 @@
 #include "field_draw.h"
 #include "field_shop.h"
 
-extern MovingWindow *D_0023848C;
+extern MovingWindow *gMovingWindows;
 extern NJS_TEXANIM D_00238370[];
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00241DF0;
 extern void func_001C3E78(void);
 extern void func_001C39D8(void);
@@ -20,10 +20,10 @@ extern void func_001C4630(NJS_POINT2 pos, u16 category, s16 index, s16 row);
 
 void func_001C48C8(void) {
     NJS_SPRITE sprite;
-    MovingWindow *panel = D_0023848C;
+    MovingWindow *panel = gMovingWindows;
     s32 i;
 
-    sprite.tlist = &D_002397D8;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00238370;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -41,7 +41,7 @@ void func_001C48C8(void) {
     sprite.sx = 0.75f;
     sprite.sy = 0.75f;
     sprite.p.x = panel->window.x;
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = &D_00241DF0;
     sprite.p.y = panel->window.y + D_00246BC8.line * 24;
     DrawSprite2D(&sprite, 5, -16.0f, 0x22);
@@ -61,8 +61,8 @@ void func_001C4A28(s32 unused, s16 focus) {
 
     category = D_00246BC8.category;
     selected = D_00246BC8.selected;
-    panel = D_0023848C;
-    sprite.tlist = &D_002397D8;
+    panel = gMovingWindows;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00238370;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -84,7 +84,7 @@ void func_001C4A28(s32 unused, s16 focus) {
     if (focus != 0) {
         func_001BBEA8(0x150, 0x18, panel[1].window.x, panel[1].window.y + (selected - D_00238268) * 24);
         sprite.p.x = panel[1].window.x + 365.0f;
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = &D_00241DF0;
         if (D_00238268 > 0) {
             sprite.p.y = panel[1].window.y - 32.0f - fabsf(D_002378C0 % 24 - 12.0f);

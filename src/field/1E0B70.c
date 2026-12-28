@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_pad.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -51,11 +52,6 @@ typedef struct Areas {
     Area *areas;
 } Areas;
 
-typedef struct Pad {
-    u8 pad0[0x10];
-    s32 repeat;
-} Pad;
-
 extern Areas *D_00238EF8;
 extern s32 D_00238EFC;
 extern s32 D_00238F00;
@@ -63,7 +59,6 @@ extern s32 D_00238F04;
 extern s32 D_00239888;
 extern s32 D_0023988C;
 extern s32 D_002397F4;
-extern Pad *gFieldPad;
 
 void func_001CEDF8(s32);
 Member *func_001CEE38(s32);
@@ -100,7 +95,7 @@ void func_001E0B70(void) {
     D_00238F04 = 0;
     func_001CEDF8(3);
     if (!(D_002397F4 & 1)) {
-        pushed = gFieldPad->repeat & 4;
+        pushed = gFieldPad->pressed & 4;
     }
     for (i = 0; i < n; i++) {
         a = &D_00238EF8->areas[i];

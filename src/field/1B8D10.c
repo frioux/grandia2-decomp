@@ -18,10 +18,10 @@ typedef struct {
 
 extern Windows D_00240CF8;
 extern Anims D_00240D30;
-extern SaveTotals *D_0023A358;
+extern SaveTotals *gSaveData;
 extern NJS_TEXANIM D_002410E0[];
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397E0;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuHeadingTexList;
 extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void func_001BF0A0(MenuWindow *window, s32 style);
 
@@ -29,7 +29,7 @@ extern void func_001BF0A0(MenuWindow *window, s32 style);
 void func_001B8D10(s32 which) {
     NJS_SPRITE sprite;
     Windows windows = D_00240CF8;
-    SaveTotals *save = D_0023A358;
+    SaveTotals *save = gSaveData;
     Anims anims = D_00240D30;
     s32 i;
 
@@ -41,10 +41,10 @@ void func_001B8D10(s32 which) {
     for (i = 0; i < 3; i++) {
         sprite.tanim = anims.anim;
         sprite.p.x = windows.window[which].x;
-        sprite.tlist = &D_002397E0;
+        sprite.tlist = &gMenuHeadingTexList;
         sprite.p.y = windows.window[which].y + i * 24.0f;
         DrawSprite2D(&sprite, i, -16.0f, 0x22);
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
         sprite.tanim = D_002410E0;
         sprite.p.x = windows.window[which].x + 216.0f - 6.0f;
         DrawSprite2D(&sprite, i + 22, -16.0f, 0x22);

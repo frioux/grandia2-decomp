@@ -16,7 +16,7 @@ typedef struct {
     s8 count[0x400];
 } SaveItems;
 #define sysMemset (((void *(**)(void *, s32, s32))memsetSlot)[0])
-extern SaveItems *D_0023A358;
+extern SaveItems *gSaveData;
 extern Item *mapModelTable;
 extern s32 (*D_00246C0C)[0x100];
 
@@ -27,7 +27,7 @@ void func_001C2A88(void) {
     s8 *count;
     s32 i;
 
-    save = D_0023A358;
+    save = gSaveData;
     item = mapModelTable;
     D_00246BF8[4] = 0;
     D_00246BF8[3] = 0;

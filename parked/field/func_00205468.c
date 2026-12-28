@@ -5,10 +5,10 @@
 
 extern u16 *D_00236E40;
 extern s32 camField;
-extern void *D_0023A358;
+extern void *gSaveData;
 extern s8 D_002397FD;
 extern s16 D_0023982C;
-extern u8 * D_0023A360;
+extern u8 * gMembers;
 extern u8 * D_0023A374;
 extern u8 * D_0023A378;
 extern u8 * D_0023A380;
@@ -71,46 +71,46 @@ void func_00205468(u8 *arg0) {
     u8 *var_v1_2;
 
     temp_v0 = (*(s32 *)((u8 *)(arg0) + 0x10));
-    (*(s32 *)((u8 *)(D_0023A358) + 0)) = temp_v0;
+    (*(s32 *)((u8 *)(gSaveData) + 0)) = temp_v0;
     if (temp_v0 > 0x066FF2E2) {
-        (*(s32 *)((u8 *)(D_0023A358) + 0)) = 0x066FF2E2;
+        (*(s32 *)((u8 *)(gSaveData) + 0)) = 0x066FF2E2;
     }
-    (*(s32 *)((u8 *)(D_0023A358) + 4)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x40));
+    (*(s32 *)((u8 *)(gSaveData) + 4)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x40));
     temp_a3 = (*(u16 *)((u8 *)(arg0) + 0x5C));
-    (*(s32 *)((u8 *)(D_0023A358) + 8)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x44));
+    (*(s32 *)((u8 *)(gSaveData) + 8)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x44));
     temp_t0 = *(s32 **)0x10400C;
-    (*(s32 *)((u8 *)(D_0023A358) + 0xC)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x48));
+    (*(s32 *)((u8 *)(gSaveData) + 0xC)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x48));
     D_0023982C = (s16) (*(u16 *)((u8 *)(arg0) + 0x34));
-    (*(s32 *)((u8 *)(D_0023A358) + 0x10)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x4C));
-    (*(s32 *)((u8 *)(D_0023A358) + 0x14)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x50));
-    (*(u16 *)((u8 *)(D_0023A358) + 0x20)) = temp_a3;
-    (*(s32 *)((u8 *)(D_0023A358) + 0x18)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x54));
-    (*(s32 *)((u8 *)(D_0023A358) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x58));
+    (*(s32 *)((u8 *)(gSaveData) + 0x10)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x4C));
+    (*(s32 *)((u8 *)(gSaveData) + 0x14)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x50));
+    (*(u16 *)((u8 *)(gSaveData) + 0x20)) = temp_a3;
+    (*(s32 *)((u8 *)(gSaveData) + 0x18)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x54));
+    (*(s32 *)((u8 *)(gSaveData) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x58));
     *temp_t0 = (*temp_t0 & ~1) | ((temp_a3 & 2) != 0);
     (*(s32 *)((u8 *)(&camField) + 0x54)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x6C));
     (*(s32 *)((u8 *)(&camField) + 0x58)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x70));
     (*(s32 *)((u8 *)(&camField) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x74));
-    (*(s32 *)((u8 *)(D_0023A358) + 0x660)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x78));
-    (*(s32 *)((u8 *)(D_0023A358) + 0x664)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x7C));
-    (*(u8 *)((u8 *)(D_0023A358) + 0x23)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x82));
+    (*(s32 *)((u8 *)(gSaveData) + 0x660)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x78));
+    (*(s32 *)((u8 *)(gSaveData) + 0x664)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x7C));
+    (*(u8 *)((u8 *)(gSaveData) + 0x23)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x82));
     if ((*(s8 *)((u8 *)(arg0) + 0x37C)) == 0) {
-        sp30 = D_0023A358 + 0x634;
+        sp30 = gSaveData + 0x634;
         var_t0 = 0;
         sp20 = arg0 + 0xE44;
-        var_t7 = D_0023A358 + 0x24;
-        sp34 = D_0023A358 + 0x63C;
+        var_t7 = gSaveData + 0x24;
+        sp34 = gSaveData + 0x63C;
         var_a1 = arg0 + 0x834;
         sp28 = arg0 + 0xE4C;
-        var_s3 = D_0023A358 + 0x424;
-        sp14 = D_0023A358 + 0x564;
+        var_s3 = gSaveData + 0x424;
+        sp14 = gSaveData + 0x564;
         var_s1 = arg0 + 0xC34;
-        sp1C = D_0023A358 + 0x574;
-        var_s5 = D_0023A358 + 0x524;
-        sp24 = D_0023A358 + 0x614;
+        sp1C = gSaveData + 0x574;
+        var_s5 = gSaveData + 0x524;
+        sp24 = gSaveData + 0x614;
         var_s2 = arg0 + 0xD34;
         sp18 = arg0 + 0xE24;
-        var_s7 = D_0023A358 + 0x544;
-        sp10 = D_0023A358 + 0x64C;
+        var_s7 = gSaveData + 0x544;
+        sp10 = gSaveData + 0x64C;
         var_s4 = arg0 + 0xD54;
         sp2C = arg0 + 0xE5C;
         var_s6 = arg0 + 0xD74;
@@ -118,7 +118,7 @@ void func_00205468(u8 *arg0) {
         var_v0 = 0 * 0x6C;
         do {
             temp_a3_2 = arg0 + var_v0;
-            var_a2 = &D_0023A360[var_v0];
+            var_a2 = &gMembers[var_v0];
             var_a0 = temp_a3_2 + 0x88;
             temp_v1 = temp_a3_2 + 0xE8;
             if (((s32) var_a0 | (s32) var_a2) & 7) {
@@ -154,23 +154,23 @@ void func_00205468(u8 *arg0) {
             var_v0 = var_t0 * 0x6C;
         } while (var_t0 < 7);
     } else {
-        sp14 = D_0023A358 + 0x564;
+        sp14 = gSaveData + 0x564;
         var_t0_2 = 0;
-        sp1C = D_0023A358 + 0x574;
-        var_t7 = D_0023A358 + 0x24;
-        sp24 = D_0023A358 + 0x614;
+        sp1C = gSaveData + 0x574;
+        var_t7 = gSaveData + 0x24;
+        sp24 = gSaveData + 0x614;
         var_a1 = arg0 + 0x834;
         sp18 = arg0 + 0xE24;
-        var_s3 = D_0023A358 + 0x424;
-        sp30 = D_0023A358 + 0x634;
+        var_s3 = gSaveData + 0x424;
+        sp30 = gSaveData + 0x634;
         var_s1 = arg0 + 0xC34;
         sp20 = arg0 + 0xE44;
-        var_s5 = D_0023A358 + 0x524;
-        sp34 = D_0023A358 + 0x63C;
+        var_s5 = gSaveData + 0x524;
+        sp34 = gSaveData + 0x63C;
         var_s2 = arg0 + 0xD34;
         sp28 = arg0 + 0xE4C;
-        var_s7 = D_0023A358 + 0x544;
-        sp10 = D_0023A358 + 0x64C;
+        var_s7 = gSaveData + 0x544;
+        sp10 = gSaveData + 0x64C;
         var_s4 = arg0 + 0xD54;
         sp2C = arg0 + 0xE5C;
         var_s6 = arg0 + 0xD74;
@@ -178,7 +178,7 @@ void func_00205468(u8 *arg0) {
         var_v0_3 = 0 * 0x6C;
         do {
             temp_a3_3 = arg0 + var_v0_3;
-            var_a2_2 = &D_0023A360[var_v0_3];
+            var_a2_2 = &gMembers[var_v0_3];
             var_a0_2 = temp_a3_3 + 0x88;
             temp_v1_4 = temp_a3_3 + 0xE8;
             if (((s32) var_a0_2 | (s32) var_a2_2) & 7) {
@@ -255,8 +255,8 @@ void func_00205468(u8 *arg0) {
         (*(s64 *)((u8 *)(temp_v0_4) + 0x10)) = (s64) (*(s64 *)((u8 *)(var_v1_2) + 0x10));
         var_v1_2 += 0x18;
     } while (var_t0_4 >= 0);
-    (*(u8 *)((u8 *)(D_0023A358) + 0x668)) = (u8) (*(u8 *)((u8 *)(arg0) + 0xE70));
-    (*(f32 *)((u8 *)(D_0023A358) + 0x65C)) = (f32) (*(f32 *)((u8 *)(arg0) + 0xE6C));
+    (*(u8 *)((u8 *)(gSaveData) + 0x668)) = (u8) (*(u8 *)((u8 *)(arg0) + 0xE70));
+    (*(f32 *)((u8 *)(gSaveData) + 0x65C)) = (f32) (*(f32 *)((u8 *)(arg0) + 0xE6C));
     (*(s32 (**)())memcpySlot)(var_t7, var_a1, 0x400, 0x48);
     (*(s32 (**)())memcpySlot)(var_s3, var_s1, 0x100);
     (*(s32 (**)())memcpySlot)(var_s5, var_s2, 0x20);

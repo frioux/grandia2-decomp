@@ -4,7 +4,7 @@
 extern s16 D_00236C46;     /* editor mode */
 extern s16 D_00236C54;     /* argument shown */
 extern s16 D_00236C56;     /* argument count */
-extern s8 D_00246718[];    /* argument kinds */
+extern s8 gScriptArgKinds[];    /* argument kinds */
 extern u8 *D_00246720;     /* the command being edited */
 extern char D_0023F390[];
 
@@ -31,7 +31,7 @@ void CamScriptEditArg(void) {
             D_00236C46 = 1;
         }
         if (step != 0) {
-            switch (D_00246718[D_00236C54]) {
+            switch (gScriptArgKinds[D_00236C54]) {
             case 0:
                 *(f32 *)(D_00246720 + D_00236C54 * 4 + 4) += step;
                 break;

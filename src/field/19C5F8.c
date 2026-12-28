@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
 typedef struct {
     s16 key;
@@ -10,8 +11,6 @@ typedef struct {
     Entry17FBD0 entries[0x100];
 } Table17FBD0;
 extern Table17FBD0 D_00237248;
-
-
 
 s32 func_0019C5F8(void) {
     s32 i;
@@ -150,12 +149,6 @@ typedef struct  {
         s16 unk2;
     } voices[16];
 } SndManager;
-typedef struct  {
-    u8 pad0[8];
-    s32 held;
-    s32 unkC;
-    s32 pressed;
-} FieldPad;
 extern MsgState D_00236CC0;
 extern MsgWindow D_00236CE8;
 extern MsgChannel D_00236D28[11];
@@ -177,7 +170,7 @@ typedef struct  {
     } source;
     s32 unkC;
 } Request;
-extern SndManager D_00237238;
+extern SndManager gSndManager;
 extern char D_0023FFA8[];
 extern s32 D_0023A34C;
 
@@ -215,12 +208,12 @@ s32 func_0019C648(void) {
             func_0019C808(*((s16 *) (member + 2)));
         }
     }
-    D_00237238.unk0 = 0;
-    D_00237238.unk4 = (s32) func_00208AE0(0x1B00);
-    D_00237238.slots = func_00208AE0(0x800);
-    D_00237238.count = 0x40;
+    gSndManager.unk0 = 0;
+    gSndManager.unk4 = (s32) func_00208AE0(0x1B00);
+    gSndManager.slots = func_00208AE0(0x800);
+    gSndManager.count = 0x40;
     for (i = 0; i < 0x100; i++) {
-        SndSlot *slot = &D_00237238.slots[i];
+        SndSlot *slot = &gSndManager.slots[i];
         slot->used = 0;
         slot->flags = 0;
         slot->sound = 0;
@@ -229,7 +222,7 @@ s32 func_0019C648(void) {
         slot->unk6 = 0;
     }
     {
-        SndManager *m = &D_00237238;
+        SndManager *m = &gSndManager;
 
         m->unk10 = 0x10;
         for (i = 0; i < 16; i++) {

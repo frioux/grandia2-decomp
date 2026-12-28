@@ -26,13 +26,13 @@ typedef struct {
 extern NJS_TEXANIM D_00242870;
 extern NJS_TEXANIM D_002410E0[];
 extern NJS_TEXLIST D_002397B8;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern MemberSlot *D_00246BC0;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 D_002378C0;
 extern s32 D_00239830;
-extern Chara *D_0023A360;
+extern Chara *gMembers;
 extern s32 *D_00246C0C;
 extern void func_001C3980(void);
 extern s32 func_001C8838(s32 member, s32 item);
@@ -74,7 +74,7 @@ void func_001C39D8(void) {
         anim.texid = i;
         DrawSprite2D(&sprite, 0, -16.0f, 0x22);
         if (D_00239830 & 0xFF) {
-            sprite.tlist = &D_002397D0;
+            sprite.tlist = &gMenuTexList;
             sprite.tanim = D_002410E0;
             if ((D_00239830 & 0xF00) == 0x100) {
                 index = D_00246BC8.selected;
@@ -84,7 +84,7 @@ void func_001C39D8(void) {
                 index += D_00246BC8.sellCategory << 8;
             }
             if (func_001C8838(member, D_00246C0C[index]) != 0) {
-                Chara *source = &D_0023A360[member];
+                Chara *source = &gMembers[member];
 
                 sysMemcpy(&chara[0], source, 0x6C);
                 sysMemcpy(&chara[1], source, 0x6C);

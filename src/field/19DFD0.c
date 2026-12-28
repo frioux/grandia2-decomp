@@ -22,21 +22,21 @@ typedef struct {
     s32 slotCount;
     SoundSlot *slots;
 } SoundWork;
-extern SoundWork D_00237238;
+extern SoundWork gSndManager;
 
 void func_0019DFD0(void) {
     SoundSlot *slot;
     s32 i;
     SoundStatus status;
 
-    for (i = 0; i < D_00237238.slotCount; i++) {
-        if (D_00237238.slots[i].used != 0) {
+    for (i = 0; i < gSndManager.slotCount; i++) {
+        if (gSndManager.slots[i].used != 0) {
             if (mSdGetStatus(i, &status) != -3) {
                 mSdStop(i);
             }
         }
-        D_00237238.slots[i].used = 0;
-        slot = (SoundSlot *)(i * 8 + (s32)D_00237238.slots);
+        gSndManager.slots[i].used = 0;
+        slot = (SoundSlot *)(i * 8 + (s32)gSndManager.slots);
         slot->unk1 = 0;
         slot->sound = 0;
     }

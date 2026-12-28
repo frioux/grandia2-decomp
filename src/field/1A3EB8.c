@@ -2,7 +2,7 @@
 #include "field_text.h"
 #include "slots.h"
 
-extern s32 D_002397E0;
+extern s32 gMenuHeadingTexList;
 extern s32 D_002388E4;
 
 s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
@@ -17,7 +17,7 @@ void func_001A3EB8(void) {
 
     sysMemset(text, 0, 0x20);
     MsgTextCopy(0xE000, text, 0);
-    r.texture = &D_002397E0;
+    r.texture = &gMenuHeadingTexList;
     r.page = 0;
     r.width = 0x200;
     r.height = 0x18;
@@ -28,6 +28,6 @@ void func_001A3EB8(void) {
     if (text[0] != 0) {
         func_0019F040(&r);
     } else {
-        func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+        func_0019FA00(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
     }
 }

@@ -17,7 +17,7 @@ typedef struct {
     Entry *entries;
 } Table;
 
-extern Table D_00237238;
+extern Table gSndManager;
 
 
 /* Starts or stops the looping sound of `sound`. */
@@ -26,8 +26,8 @@ s32 func_0019E508(s32 sound, s32 on) {
     s32 i;
 
     if (sound != 0) {
-        for (i = 0; i < D_00237238.count; i++) {
-            Entry *e = &D_00237238.entries[i];
+        for (i = 0; i < gSndManager.count; i++) {
+            Entry *e = &gSndManager.entries[i];
 
             if (e->sound == sound) {
                 if (on != 0) {

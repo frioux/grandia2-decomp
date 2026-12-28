@@ -18,13 +18,13 @@ typedef struct {
     u8 kind;
 } Book1CA070;
 
-extern Member1CA070 *D_0023A360;
+extern Member1CA070 *gMembers;
 extern Item1CA070 *mapModelTable;
 extern f32 D_00246C80;
 
 /* the rate the worn things leave of a cost */
 f32 func_001CA070(s32 index, s32 magic) {
-    Member1CA070 *member = D_0023A360;
+    Member1CA070 *member = gMembers;
     u32 i;
     Item1CA070 **new_var;
     D_00246C80 = 1.0f;

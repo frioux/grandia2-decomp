@@ -23,7 +23,7 @@ typedef struct {
     /* 0x69 */ u8 unk69[3];
 } DebugMember; /* 0x6C */
 
-extern DebugMember *D_0023A360;
+extern DebugMember *gMembers;
 extern s32 D_00246628[];
 
 /* 10 to the power of n: the step for the digit under the cursor. */
@@ -38,7 +38,7 @@ static inline s32 Pow10(s32 n) {
 
 void func_00187920(void) {
     s8 widths[23] = STR_0023E4F0;
-    DebugMember *members = D_0023A360;
+    DebugMember *members = gMembers;
     DebugMember *member;
     s32 place;
     s32 digit;

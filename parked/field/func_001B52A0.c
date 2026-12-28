@@ -37,13 +37,13 @@ typedef struct {
 } Record;
 
 extern Windows D_00240B50;
-extern s32 D_002372C0[];
+extern s32 gMenuState[];
 extern s32 D_00237298;
 extern u8 D_002373E0;
 extern NJS_TEXANIM D_00237EA8[];
 extern NJS_TEXANIM D_002410E0[];
-extern NJS_TEXLIST D_002397D0;
-extern u16 D_002397EC;
+extern NJS_TEXLIST gMenuTexList;
+extern u16 gMenuPage;
 extern s32 *D_0023A390;
 extern s32 D_0024681C;
 extern s32 D_00246820;
@@ -80,15 +80,15 @@ void func_001B52A0(void) {
     s32 i;
     s32 x;
 
-    choice = D_002372C0[0xC4 / 4];
-    member = D_002372C0[0xC8 / 4];
+    choice = gMenuState[0xC4 / 4];
+    member = gMenuState[0xC8 / 4];
     D_00246820++;
     if (D_00246824 != 0 && D_00246820 >= 15) {
         func_001B51A8(0);
         D_00246824 = 0;
     }
     info = func_00204360(member);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237EA8;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -129,16 +129,16 @@ void func_001B52A0(void) {
     sprite.p.x = windows.window[0].x + 336.0f + 132.0f - 72.0f;
     sprite.p.y = windows.window[0].y + 4.0f;
     record = func_002066E8(member);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_002410E0;
     func_001BE7E0(record->unk26 >> 1, &sprite, -16.0f, 2, 4);
     sprite.p.x += 28.0f;
     DrawSprite2D(&sprite, 12, -16.0f, 0x22);
     sprite.p.x += 12.0f;
     func_001BE7E0(record->unk22 >> 1, &sprite, -16.0f, 2, 4);
-    if ((D_002397EC & 0xF0) == 0x10 || (D_002397EC & 0xF0) == 0x20) {
+    if ((gMenuPage & 0xF0) == 0x10 || (gMenuPage & 0xF0) == 0x20) {
         func_001BBC70(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
-        if (D_002397EC == 0xE810) {
+        if (gMenuPage == 0xE810) {
             offset = 432.0f;
         } else {
             offset = 384.0f;
@@ -149,7 +149,7 @@ void func_001B52A0(void) {
     } else if (D_00237298 == 0) {
         if (*D_0023A390 != 1 && *D_0023A390 != 2 && *D_0023A390 != 4 && *D_0023A390 != 3) {
             func_001BBC70(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
-            if (!(D_002397EC & 2)) {
+            if (!(gMenuPage & 2)) {
                 func_001BBCC8(D_002410E0, 30, windows.window[0].x + 480.0f, windows.window[0].y + 312.0f - 4.0f);
                 func_001BBC70(D_00237EA8, 12, windows.window[0].x + 432.0f, windows.window[0].y + 312.0f - 4.0f);
             }
@@ -176,7 +176,7 @@ void func_001B52A0(void) {
             func_001BC248(&gauge);
             sprite.p.x = windows.window[0].x + 336.0f + 144.0f;
             sprite.p.y = windows.window[0].y + 312.0f - 4.0f;
-            sprite.tlist = &D_002397D0;
+            sprite.tlist = &gMenuTexList;
             sprite.tanim = D_002410E0;
             func_001BE7E0(ratio * 100.0f, &sprite, -16.0f, 1, 3);
             DrawSprite2D(&sprite, 12, -16.0f, 0x22);

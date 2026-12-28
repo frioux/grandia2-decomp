@@ -2,6 +2,7 @@
 #define FIELD_DEBUG_H
 
 #include "slots.h"
+#include "field_pad.h"
 
 /*
  * The field's debug menu (FIELD.BIN 0x178000-0x191000, docs/binaries.md).
@@ -9,16 +10,6 @@
  * table at 0x100800; a position is (row << 16) | column. The pointers are
  * declared void: with a result the compiler picks other registers.
  */
-
-/* a controller as the main loop reads it */
-typedef struct {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed; /* went down this frame */
-} DebugPad;
-
-extern DebugPad *gFieldPad; /* port 1, read every frame by the main loop */
 
 /*
  * The page shown, category << 8 | item. 0 is the top menu, 0x100 and 0x200 the

@@ -19,11 +19,11 @@ s32 func_001BC3B0(s32 arg0, s32 arg1) {
 }
 
 extern u8 *D_00236E18;
-extern u8 *D_00236E78;
+extern u8 *gTextWork;
 extern u8 *D_002395B4;
 extern u8 *D_00239DB4;
 extern u8 *D_00236E1C;
-extern u8 *D_00236E20;
+extern u8 *gMsgBuiltBuffer;
 extern u8 *D_00236E3C;
 
 void func_001BC430(void) {
@@ -32,7 +32,7 @@ void func_001BC430(void) {
     D_00236E18 = FieldHeapAlloc(0x40000);
     (*(void *(**)(void *, s32, u32))memsetSlot)(D_00236E18, 0, 0x40000);
     p = D_00236E18;
-    D_00236E78 = p;
+    gTextWork = p;
     p += 0x2D000;
     D_002395B4 = p;
     p += 0x400;
@@ -40,7 +40,7 @@ void func_001BC430(void) {
     p += 0x400;
     D_00236E1C = p;
     p += 0x400;
-    D_00236E20 = p;
+    gMsgBuiltBuffer = p;
     p += 0x400;
     D_00236E3C = p;
 }

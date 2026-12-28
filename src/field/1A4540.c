@@ -13,7 +13,7 @@ typedef struct {
 extern s32 D_0023739C; /* entries in the list */
 extern s32 D_002373A0[];
 extern s32 D_002373C0[];
-extern Party D_00239840;
+extern Party gParty;
 
 s32 EvtScnrFlagGet(s32 flag);
 s32 ScriptVarRead(s32 kind, s32 index);
@@ -32,7 +32,7 @@ void func_001A4540(void) {
         return;
     }
     seen = 0;
-    for (i = 0; seen < D_00239840.count; i++) {
+    for (i = 0; seen < gParty.count; i++) {
         member = func_001CEE38(i);
         if (member != NULL) {
             seen++;

@@ -2,14 +2,8 @@
  * differently, and some registers. */
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
 extern s32 gDebugPage;
 
 inline static u64 DebugFlagBit(u64 v, s32 n) {

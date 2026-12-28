@@ -2,11 +2,11 @@
 #include "field_msg.h"
 
 extern u8 D_00236DFB;  /* window state the script waits on */
-extern u8 D_00236E09;  /* kind of the open box */
+extern u8 gMsgBoxKind;  /* kind of the open box */
 extern u8 D_00236E0A;  /* forced box */
-extern u8 *D_00236E24; /* command or character being read */
+extern u8 *gMsgCursor; /* command or character being read */
 extern u8 D_00236E8E;  /* fast-forwarding */
-extern u16 D_00236E96; /* frames per character */
+extern u16 gMsgCharDelay; /* frames per character */
 extern u8 D_00236E9A;
 
 /* Declared as returning values here: the calls were compiled that way. */
@@ -21,37 +21,37 @@ s32 MsgSkipPage(void) {
     u8 c;
 
     D_00236E8E = 0;
-    D_00236E96 = 1;
+    gMsgCharDelay = 1;
     D_00236E9A = 0;
     gWin.flags &= 0xF3FF;
     if (gWin.flags & WIN_CHOICE) {
-        gWin.choiceText = D_00236E24;
-        D_00236E24--;
-        c = *D_00236E24++;
+        gWin.choiceText = gMsgCursor;
+        gMsgCursor--;
+        c = *gMsgCursor++;
         D_00236DFB = 0;
         gWin.choiceCount = c >> 5;
         gWin.rect[0] = rect[0];
         gWin.rect[1] = rect[1];
-        func_00194148(rect[0], rect[1], rect[2], rect[3], D_00236E24);
-        p = D_00236E24;
+        func_00194148(rect[0], rect[1], rect[2], rect[3], gMsgCursor);
+        p = gMsgCursor;
         while (*p++ != 0x17 || *p++ != 0) {
         }
-        D_00236E24 = p;
+        gMsgCursor = p;
     } else {
         if (D_00236E0A == 0) {
-            func_00192D30(D_00236E09 - 1, &rect[0], &rect[1], &rect[2], &rect[3], 0, 0, &rect[4]);
+            func_00192D30(gMsgBoxKind - 1, &rect[0], &rect[1], &rect[2], &rect[3], 0, 0, &rect[4]);
         } else {
-            p = D_00236E24;
+            p = gMsgCursor;
             func_00192D30(D_00236E0A, &rect[0], &rect[1], &rect[2], &rect[3],
                           p[1] >> 5, p[0] | ((p[1] & 0x1F) << 8), &rect[4]);
         }
-        func_00194148(rect[0], rect[1], rect[2], rect[3], D_00236E24);
-        p = D_00236E24;
+        func_00194148(rect[0], rect[1], rect[2], rect[3], gMsgCursor);
+        p = gMsgCursor;
         D_00236DFB = 0;
         while (*p++ != 0x17 || *p != 0) {
         }
         p++;
-        D_00236E24 = p;
+        gMsgCursor = p;
         do {
             gWin.flags &= 0xF4DF;
         } while (0);

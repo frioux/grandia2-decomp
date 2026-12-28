@@ -22,7 +22,7 @@ typedef struct {
 extern s32 D_002388F8[];
 extern s32 D_00238948[];
 extern s32 D_00238968[];
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMenuTextTexList;
 extern s32 D_00238268;
 extern u8 *D_0023A388;
 extern s32 *D_00246C0C;
@@ -45,19 +45,19 @@ void func_001C2C08(s32 screen) {
     s32 i;
     s32 j;
 
-    func_0019FA00(D_002388F8[1], &D_002397D8, 0xD, 0x80);
-    func_0019FA00(D_002388F8[3], &D_002397D8, 2, 0x100);
-    func_0019FA00(D_002388F8[4], &D_002397D8, 0x1B, 0x40);
+    func_0019FA00(D_002388F8[1], &gMenuTextTexList, 0xD, 0x80);
+    func_0019FA00(D_002388F8[3], &gMenuTextTexList, 2, 0x100);
+    func_0019FA00(D_002388F8[4], &gMenuTextTexList, 0x1B, 0x40);
     switch (screen) {
     case 0xA000:
-        func_0019FA00(D_002388F8[0], &D_002397D8, 0xC, 0x80);
+        func_0019FA00(D_002388F8[0], &gMenuTextTexList, 0xC, 0x80);
         for (i = 0; i < 3; i++) {
-            func_0019FA00(D_002388F8[5 + i], &D_002397D8, 0xF + i, 0x80);
+            func_0019FA00(D_002388F8[5 + i], &gMenuTextTexList, 0xF + i, 0x80);
         }
-        func_0019FA00(D_002388F8[8], &D_002397D8, 0, 0x200);
+        func_0019FA00(D_002388F8[8], &gMenuTextTexList, 0, 0x200);
         break;
     case 0xA100:
-        func_0019FA00(D_002388F8[5], &D_002397D8, 0xC, 0x80);
+        func_0019FA00(D_002388F8[5], &gMenuTextTexList, 0xC, 0x80);
         D_00246BC8.multiple = 0;
         D_00246BF8[0] = 0;
         D_00246BF8[4] = 0;
@@ -88,7 +88,7 @@ void func_001C2C08(s32 screen) {
                 }
             }
         }
-        render.texture = &D_002397D8;
+        render.texture = &gMenuTextTexList;
         render.page = 0xF;
         render.width = 0x60;
         render.height = 0x18;
@@ -99,12 +99,12 @@ void func_001C2C08(s32 screen) {
             render.text = ((ShopNames *)shop)->names[i];
             func_0019FE38(&render, 8);
         }
-        func_0019FA00(D_002388F8[9], &D_002397D8, 0x14, 0x80);
-        func_0019FA00(D_002388F8[10], &D_002397D8, 0, 0x200);
+        func_0019FA00(D_002388F8[9], &gMenuTextTexList, 0x14, 0x80);
+        func_0019FA00(D_002388F8[10], &gMenuTextTexList, 0, 0x200);
         func_001C3DC0(D_00238268, category);
         break;
     case 0xA110:
-        render.texture = &D_002397D8;
+        render.texture = &gMenuTextTexList;
         render.page = 0xF;
         render.width = 0x60;
         render.height = 0x18;
@@ -123,7 +123,7 @@ void func_001C2C08(s32 screen) {
     case 0xA120: {
         s32 first = (u32)category < 2;
 
-        render.texture = &D_002397D8;
+        render.texture = &gMenuTextTexList;
         render.page = 0xF;
         render.width = 0x60;
         render.height = 0x18;
@@ -135,35 +135,35 @@ void func_001C2C08(s32 screen) {
             func_0019FE38(&render, 8);
         }
         if (first) {
-            func_0019FA00(D_002388F8[11], &D_002397D8, 0x19, 0x40);
-            func_0019FA00(D_002388F8[5], &D_002397D8, 0x1A, 0x40);
+            func_0019FA00(D_002388F8[11], &gMenuTextTexList, 0x19, 0x40);
+            func_0019FA00(D_002388F8[5], &gMenuTextTexList, 0x1A, 0x40);
         } else {
-            func_0019FA00(D_002388F8[5], &D_002397D8, 0x19, 0x40);
-            func_0019FA00(D_002388F8[18], &D_002397D8, 0x1A, 0x40);
+            func_0019FA00(D_002388F8[5], &gMenuTextTexList, 0x19, 0x40);
+            func_0019FA00(D_002388F8[18], &gMenuTextTexList, 0x1A, 0x40);
         }
-        func_0019FA00(D_002388F8[5], &D_002397D8, 0xC, 0x80);
+        func_0019FA00(D_002388F8[5], &gMenuTextTexList, 0xC, 0x80);
         break;
     }
     case 0xA130:
-        func_0019FA00(D_002388F8[11], &D_002397D8, 0xC, 0x80);
+        func_0019FA00(D_002388F8[11], &gMenuTextTexList, 0xC, 0x80);
         for (i = 0; i < 4; i++) {
-            func_0019FA00(D_002388F8[12 + i], &D_002397D8, 0xF + i, 0x80);
+            func_0019FA00(D_002388F8[12 + i], &gMenuTextTexList, 0xF + i, 0x80);
         }
-        func_0019FA00(D_002388F8[16], &D_002397D8, 1, 0x200);
-        func_0019FA00(D_002388F8[17], &D_002397D8, 0x15, 0x40);
-        func_0019FA00(D_002388F8[19], &D_002397D8, 0xB, 0x100);
+        func_0019FA00(D_002388F8[16], &gMenuTextTexList, 1, 0x200);
+        func_0019FA00(D_002388F8[17], &gMenuTextTexList, 0x15, 0x40);
+        func_0019FA00(D_002388F8[19], &gMenuTextTexList, 0xB, 0x100);
         break;
     case 0xA200:
-        func_0019FA00(D_002388F8[6], &D_002397D8, 0xC, 0x80);
+        func_0019FA00(D_002388F8[6], &gMenuTextTexList, 0xC, 0x80);
         func_001C2A88();
         for (i = 0; i < 6; i++) {
             if (i == 0) {
-                func_0019F878(D_00238948[0], &D_002397D8, 0xF, 0x80);
+                func_0019F878(D_00238948[0], &gMenuTextTexList, 0xF, 0x80);
             } else {
-                func_0019FA00(D_00238948[i], &D_002397D8, 0xF + i, 0x80);
+                func_0019FA00(D_00238948[i], &gMenuTextTexList, 0xF + i, 0x80);
             }
         }
-        func_0019FA00(D_00238948[6], &D_002397D8, 0, 0x200);
+        func_0019FA00(D_00238948[6], &gMenuTextTexList, 0, 0x200);
         func_001C3DC0(D_00238268, sellCategory);
         break;
     case 0xA210:
@@ -172,8 +172,8 @@ void func_001C2C08(s32 screen) {
         func_001A4190(D_00246C0C[(sellCategory << 8) + sellSelected], 0);
         break;
     case 0xA220:
-        func_0019FA00(D_00238968[0], &D_002397D8, 0x19, 0x40);
-        func_0019FA00(D_00238968[1], &D_002397D8, 0x1A, 0x40);
+        func_0019FA00(D_00238968[0], &gMenuTextTexList, 0x19, 0x40);
+        func_0019FA00(D_00238968[1], &gMenuTextTexList, 0x1A, 0x40);
         break;
     }
 }

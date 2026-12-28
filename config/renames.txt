@@ -885,3 +885,33 @@ battle D_0010835C btlRewardPtr the slot of the battle table that holds the addre
 battle D_00108384 btlReadBufferPtr the slot of the battle table that holds the address of btlReadBuffer (ExportTableInit)
 battle D_001083A0 btlMoveVoicesPtr the slot of the battle table that holds the address of btlMoveVoices (ExportTableInit)
 all D_00B322A8 sysHeapNodes the 0x578 nodes (HeapNode) of the main memory heap (include/draw_heap.h)
+field D_002397D0 gMenuTexList the texture list the menu and shop sprites are drawn from
+field D_002397D8 gMenuTextTexList the texture list of the text the menu pages render into textures
+field D_002397E0 gMenuHeadingTexList the texture list of the menu's four rendered headings
+field D_00239B70 gMenuTextTexNames the entries of gMenuTextTexList
+field D_00239D80 gMenuHeadingTexNames the entries of gMenuHeadingTexList
+field D_002397EC gMenuPage which menu page is open, the high nibble is the menu
+field D_0023A358 gSaveData the save data, its flags and item counts
+field D_0023A360 gMembers the party members' records, one per character
+field D_00239840 gParty the party's count and order
+field D_0023848C gMovingWindows the menu's sliding and fading windows (MovingWindow)
+field D_0024596C gDebugLight the light the debug menu's light page edits
+field D_002372C0 gMenuState the field menu's cursor state, rows, pages and who is chosen
+field D_00237238 gSndManager the field sound manager (SndManager, include/field_msg.h)
+field D_00236E24 gMsgCursor the next byte of script or text being read
+field D_00236E28 gScriptVars the script variables and flags
+field D_00236E20 gMsgBuiltBuffer buffer for a message script built in memory
+field D_00236DF9 gMsgTextColor the colour of the text being drawn
+field D_00236DF8 gMsgWideFont the text being drawn uses the wide font
+field D_00236E09 gMsgBoxKind kind of the box that is open, the operand of code 0x17
+field D_00236E8F gMsgSoundWait set while the message waits for a sound to load
+field D_00236E96 gMsgCharDelay frames per character of the text speed
+field D_00236E98 gMsgLineDelay frames per line
+field D_00236EA0 gMsgScriptWait frames the script still waits
+field D_00236EA4 gMsgAutoCloseTimer frames until the message closes itself
+field D_00236E0C gMsgNotedTimer frames until the noted message is closed
+field D_00236E0E gMsgNotedId the id of that message
+field D_00236E78 gTextWork the text renderer's working memory
+field D_00236E84 gTextTexInfo the texture descriptions of the rendered text
+field D_00246718 gScriptArgKinds the kind of each argument of the script command being run
+field D_00239834 gFieldPad the main loop stores pad port 1's state here every frame

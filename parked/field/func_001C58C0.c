@@ -53,11 +53,11 @@ extern Cursor D_00238630;
 extern Spot D_00238490[];
 extern u8 D_00237290;
 extern u8 *D_00236E58;
-extern u8 D_00236DF9;
-extern volatile s32 D_00236E78;
-extern u8 *D_00236E84;
-extern TexName D_00239B70[];
-extern TexList D_002397D8;
+extern u8 gMsgTextColor;
+extern volatile s32 gTextWork;
+extern u8 *gTextTexInfo;
+extern TexName gMenuTextTexNames[];
+extern TexList gMenuTextTexList;
 extern s32 *D_00246C18;
 extern s32 *D_00246C1C;
 extern s32 *D_00246C20;
@@ -140,12 +140,12 @@ s32 func_001C58C0(void) {
             break;
         case 5:
             for (i = 0; i < 16; i++) {
-            (*(s32 (**)(u8 *, s32, s32, s32, s32))njSetTextureInfoSlot)(D_00236E84 + (i * 0x2C), D_00236E78, 0x8902, 0x200, 0x20);
-            (*(s32 (**)(TexName *, u8 *, u32, s32))njSetTextureNameSlot)(&D_00239B70[i], D_00236E84 + (i * 0x2C), 0x8A100000 + i, 0x40800000);
+            (*(s32 (**)(u8 *, s32, s32, s32, s32))njSetTextureInfoSlot)(gTextTexInfo + (i * 0x2C), gTextWork, 0x8902, 0x200, 0x20);
+            (*(s32 (**)(TexName *, u8 *, u32, s32))njSetTextureNameSlot)(&gMenuTextTexNames[i], gTextTexInfo + (i * 0x2C), 0x8A100000 + i, 0x40800000);
         }
-            D_002397D8.textures = D_00239B70;
-            D_002397D8.count = 16;
-            func_001A2048(&D_002397D8);
+            gMenuTextTexList.textures = gMenuTextTexNames;
+            gMenuTextTexList.count = 16;
+            func_001A2048(&gMenuTextTexList);
             D_00238625++;
             break;
             found:
@@ -162,10 +162,10 @@ s32 func_001C58C0(void) {
                 *(list++) = i;
                 if ((D_00236E58[i / 4] >> (7 - (((i * 2) + 1) & 7))) & 1) {
                     *open = 1;
-                    D_00236DF9 = 0xF;
+                    gMsgTextColor = 0xF;
                 } else {
                     *open = 0;
-                    D_00236DF9 = 0xE;
+                    gMsgTextColor = 0xE;
                 }
                 open++;
                 (*(void (**)(s32 *, s32, s32))memsetSlot)(buf, 0, 0x40);
@@ -173,7 +173,7 @@ s32 func_001C58C0(void) {
                 D_00246C60[D_00246C28] = n;
                 render.page = D_00246C24;
                 render.width = n * 0x18;
-                render.texture = &D_002397D8;
+                render.texture = &gMenuTextTexList;
                 render.stride = 0x200;
                 render.height = 0x18;
                 render.x = 0;
@@ -189,10 +189,10 @@ s32 func_001C58C0(void) {
                 u8 buf[0x50];
                 TextRender render;
                 u8 after[0x40];
-                D_00236DF9 = 0x3F;
+                gMsgTextColor = 0x3F;
                 (*(void (**)(s32 *, s32, s32))memsetSlot)(buf, 0, 0x40);
                 n = MsgTextCopy(i - 0x1FFF, buf, 1);
-                render.texture = &D_002397D8;
+                render.texture = &gMenuTextTexList;
                 render.page = count + 8;
                 render.width = n * 0x18;
                 render.height = 0x18;
@@ -204,7 +204,7 @@ s32 func_001C58C0(void) {
                 count++;
             }
         }
-            D_00236DF9 = 0xF;
+            gMsgTextColor = 0xF;
             zero = 0.0f;
             D_00246C38.y = zero;
             D_00246C38.x = zero;

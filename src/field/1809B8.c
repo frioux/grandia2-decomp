@@ -39,8 +39,8 @@ void func_001809B8(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 D_00236E0C; /* frames until the noted message is closed */
-extern u16 D_00236E0E; /* that message's id */
+extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
+extern u16 gMsgNotedId; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
@@ -120,7 +120,7 @@ void DebugSoundPage(void) {
     showStep = 0;
     sound = &(**(DebugSound ***)0x104000)[D_0023670C];
     if (gFieldPad->held & 0x200) {
-        if (gFieldPad->unkC & 0x10000) {
+        if (gFieldPad->down & 0x10000) {
             if (gFieldPad->pressed & 0x10) {
                 D_002459A4--;
             }

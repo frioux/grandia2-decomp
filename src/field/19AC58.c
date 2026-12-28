@@ -17,7 +17,7 @@ typedef struct {
 
 extern s8 D_0023718E; /* cursor */
 extern s32 D_00239814;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_002410B8[];
 
 s32 EvtScnrFlagGet(s32 flag);
@@ -28,7 +28,7 @@ void func_0019AC58(Screen *screen) {
     s32 who;
 
     who = screen->member[D_0023718E];
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_002410B8;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

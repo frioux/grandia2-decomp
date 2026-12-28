@@ -17,11 +17,11 @@ typedef struct {
     s32 unk4C;
 } CardInfo;
 extern s32 D_00237298;
-extern PageData D_002372C0;
+extern PageData gMenuState;
 extern void *D_00237398;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern s8 D_002397FD;
 extern s32 D_0023A38C;
 extern CardEntry *D_0023A390;
@@ -50,11 +50,11 @@ s32 func_0020D130(s32 id);
 
 void func_001AA3C8(void) {
     s32 unused[4];
-    s32 page = D_002372C0.page;
+    s32 page = gMenuState.page;
     s32 count = D_002397FD ? 0x17 : 0xA;
     CardEntry *entry = D_0023A390;
-    s32 answer = D_002372C0.answer;
-    s32 row = D_002372C0.row;
+    s32 answer = gMenuState.answer;
+    s32 row = gMenuState.row;
     s32 oldPage = page;
     CardInfo *info = func_00204360(page);
     s32 i;
@@ -82,7 +82,7 @@ void func_001AA3C8(void) {
             if ((entry->state != 0xFFFFFF01) && (info->unk4C != 1)) {
                 D_00237298 = 1;
             }
-            if (D_002397EC == 0xE800) {
+            if (gMenuPage == 0xE800) {
                 if (gFieldPad->pressed & 0x20) {
                     row++;
                 }
@@ -132,7 +132,7 @@ void func_001AA3C8(void) {
                 if (gFieldPad->pressed & 4) {
                     if (D_0023A390[row].state == 0) {
                         MsgPlaySound(2);
-                        D_002397EC = 0xE810;
+                        gMenuPage = 0xE810;
                     } else {
                         MsgPlaySound(4);
                     }
@@ -179,17 +179,17 @@ void func_001AA3C8(void) {
                             func_0020CF50(D_002373A0[i]);
                         }
                     }
-                    D_002397EC = 0xE800;
+                    gMenuPage = 0xE800;
                 }
                 if (gFieldPad->pressed & 2) {
                     MsgPlaySound(3);
-                    D_002397EC = 0xE800;
+                    gMenuPage = 0xE800;
                 }
             }
             break;
     }
-    D_002372C0.answer = answer;
-    D_002372C0.row = row;
-    D_002372C0.page = page;
+    gMenuState.answer = answer;
+    gMenuState.row = row;
+    gMenuState.page = page;
     func_00204C30(page, row);
 }

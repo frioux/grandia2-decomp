@@ -36,7 +36,7 @@ typedef struct  {
 } S23A8EC;
 extern S248580 D_00248580[];
 extern S239F20 D_00239F20[];
-extern S239840 D_00239840;
+extern S239840 gParty;
 extern S23A8EC *D_0023A8EC;
 extern u8 *D_00238AA0;
 extern u8 *D_00248570;
@@ -101,7 +101,7 @@ void func_0020B870(void) {
     }
     D_00248578 = D_00248570 + 0xB3C00;
     D_00238AA0 = func_00208AE0(0x2600, buf);
-    D_00239840.unk44 = func_001CF490(D_00238AA0);
+    gParty.unk44 = func_001CF490(D_00238AA0);
     for (i = 0; i < 5; i++) {
         D_00239F20[i].unk0 = 2;
         D_00239F20[i].unk4 = 4;

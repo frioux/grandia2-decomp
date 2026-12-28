@@ -22,7 +22,7 @@ M2C_UNK func_001BBBC8(s8, void *, M2C_UNK, M2C_UNK); /* extern */
 s32 func_001BBCC8();
 M2C_UNK func_001BBEA8(s32, M2C_UNK, f32, f32);      /* extern */
 M2C_UNK func_001BE7E0(s32, void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_002372C0;
+extern M2C_UNK gMenuState;
 extern s32 D_00237398;
 extern s32 D_0023739C;
 extern M2C_UNK D_002373A0;
@@ -31,11 +31,11 @@ extern s32 D_002373E4;
 extern s32 D_002378C0;
 extern M2C_UNK D_00237BE8;
 extern M2C_UNK D_00237FC0;
-extern void *D_0023848C;
-extern M2C_UNK D_002397D0;
-extern M2C_UNK D_002397D8;
-extern u16 D_002397EC;
-extern s32 D_0023A360;
+extern void *gMovingWindows;
+extern M2C_UNK gMenuTexList;
+extern M2C_UNK gMenuTextTexList;
+extern u16 gMenuPage;
+extern s32 gMembers;
 extern void *mapModelTable;
 extern M2C_UNK D_00240300;
 extern M2C_UNK D_002410E0;
@@ -115,30 +115,30 @@ void func_001AF778(void) {
             var_a3 += 0x20;
         } while (var_t0 != (&D_00240300 + 0x100));
     }
-    sp144 = M2C_FIELD(&D_002372C0, s32 *, 0x3C);
-    temp_s0 = M2C_FIELD(&D_002372C0, s32 *, 0x30);
-    temp_s7 = M2C_FIELD(&D_002372C0, u32 *, 0x34);
+    sp144 = M2C_FIELD(&gMenuState, s32 *, 0x3C);
+    temp_s0 = M2C_FIELD(&gMenuState, s32 *, 0x30);
+    temp_s7 = M2C_FIELD(&gMenuState, u32 *, 0x34);
     temp_a0 = temp_s0 * 4;
-    sp140 = M2C_FIELD(&D_002372C0, s32 *, 0x38);
+    sp140 = M2C_FIELD(&gMenuState, s32 *, 0x38);
     M2C_FIELD(var_a3, s64 *, 0) = (s64) M2C_FIELD(var_t0, s64 *, 0);
     M2C_FIELD(var_a3, s64 *, 8) = (s64) M2C_FIELD(var_t0, s64 *, 8);
     M2C_FIELD(var_a3, s64 *, 0x10) = (s64) M2C_FIELD(var_t0, s64 *, 0x10);
     temp_s6 = *(temp_a0 + &D_002373A0);
-    temp_s2 = D_0023848C;
-    sp18 = &D_002397D0;
+    temp_s2 = gMovingWindows;
+    sp18 = &gMenuTexList;
     sp10 = 1.0f;
     sp1C = &D_00237BE8;
     sp14 = 0;
     spC = 1.0f;
     sp8 = 0;
     temp_s5 = *(temp_a0 + &D_002373C0);
-    temp_s4 = D_0023A360 + (temp_s6 * 0x6C);
-    switch (D_002397EC) {                           /* switch 1; irregular */
+    temp_s4 = gMembers + (temp_s6 * 0x6C);
+    switch (gMenuPage) {                           /* switch 1; irregular */
     case 0x2000:                                    /* switch 1 */
         sp0 = sp2C;
         sp4 = sp30 - 56.0f;
         DrawSprite2D(sp, 0, 0x22, var_a3, 0xC1800000);
-        sp18 = &D_002397D8;
+        sp18 = &gMenuTextTexList;
         sp1C = &D_00237BE8;
         sp0 = sp2C + 48.0f;
         sp4 = (sp30 - 48.0f) - 4.0f;
@@ -202,15 +202,15 @@ block_31:
     case 0x2200:                                    /* switch 1 */
         /* fallthrough */
     case 0x2100:                                    /* switch 1 */
-        if (D_002397EC != 0x2100) {
+        if (gMenuPage != 0x2100) {
             sp0 = M2C_FIELD(temp_s2, f32 *, 0xAC);
-            sp18 = &D_002397D8;
+            sp18 = &gMenuTextTexList;
             M2C_FIELD(&D_00237BE8, u16 *, 0x74) = (u16) (temp_s7 + 8);
             sp1C = &D_00237BE8;
             temp_fp = temp_s7 * 4;
             sp4 = M2C_FIELD(temp_s2, f32 *, 0xB0);
             DrawSprite2D(sp, 5, 0x22, var_a3, 0xC1800000);
-            sp18 = &D_002397D0;
+            sp18 = &gMenuTexList;
             sp1C = &D_002410E0;
             temp_f0 = M2C_FIELD(temp_s2, f32 *, 0xAC) + 168.0f + 12.0f;
             var_s1_2 = 0;
@@ -284,7 +284,7 @@ loop_61:
                 sp4 = M2C_FIELD(temp_s2, f32 *, 0x38) - 56.0f;
                 DrawSprite2D(sp, 1, 0x22, (M2C_UNK *) temp_hi_2, 0xC1700000);
             }
-            sp18 = &D_002397D8;
+            sp18 = &gMenuTextTexList;
             sp1C = &D_00237BE8;
             sp0 = M2C_FIELD(temp_s2, f32 *, 0x5C) + 48.0f;
             sp4 = M2C_FIELD(temp_s2, f32 *, 0x60) + 1.0f;
@@ -346,11 +346,11 @@ loop_61:
         }
         break;
     }
-    if (D_002397EC != 0x2000) {
+    if (gMenuPage != 0x2000) {
         func_001B8C08();
         if (D_002373E4 & 0x40) {
             D_002373E4 &= 0xFFFFFFBF;
-            if (D_002397EC == 0x2100) {
+            if (gMenuPage == 0x2100) {
                 switch (temp_s7) {                  /* switch 5 */
                 case 0:                             /* switch 5 */
                     var_s3 = M2C_FIELD(temp_s4, s16 *, 0x40);
@@ -372,16 +372,16 @@ loop_61:
                     break;
                 }
                 func_001A4190(var_s3, 0, &D_002373E4);
-            } else if (D_002397EC == 0x2200) {
+            } else if (gMenuPage == 0x2200) {
                 func_001A4220(temp_s7, sp140, &D_002373E4);
             }
         } else if (D_002373E4 & 0x80) {
             D_002373E4 = (D_002373E4 & 0xFFFFFF7F) | 0x40;
         }
-        if (D_002397EC != 0x2000) {
+        if (gMenuPage != 0x2000) {
             var_a1 = mapModelTable;
             var_lo = var_a1;
-            if (D_002397EC == 0x2100) {
+            if (gMenuPage == 0x2100) {
                 switch (temp_s7) {                  /* switch 6 */
                 case 0:                             /* switch 6 */
                     var_s3 = M2C_FIELD(temp_s4, s16 *, 0x40);
@@ -407,7 +407,7 @@ loop_61:
                     goto block_109;
                 }
             } else {
-                if (D_002397EC == 0x2200) {
+                if (gMenuPage == 0x2200) {
                     var_a1 = (s32)0x50;
                     var_lo += *(s32 *)((((temp_s7 << 8) + sp140) * 4) + D_00237398) * 0x50;
                 }

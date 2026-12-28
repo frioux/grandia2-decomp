@@ -37,14 +37,14 @@ typedef struct {
     u16 unk24;
     u8 pad26[2];
 } Delta1C7DE8;
-extern Member1C7DE8 *D_0023A360;
+extern Member1C7DE8 *gMembers;
 extern Pack1C7DE8 *D_0023A3A8;
 extern void func_001C9288(Member1C7DE8 *member, s32 slot, s32 item, s32 arg3, s32 mode);
 
 /* works out a party member's stats with a list of changes, keeping them for the menu */
 void func_001C7DE8(s32 index, u16 *d) {
     Member1C7DE8 copy;
-    Member1C7DE8 *member = D_0023A360;
+    Member1C7DE8 *member = gMembers;
     Stats1C7DE8 *stats;
 
     member += index;

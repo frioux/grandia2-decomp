@@ -10,7 +10,7 @@ void MsgBoxesInit(void) {
     }
 }
 
-extern u8 D_00236E09; /* kind of the open box */
+extern u8 gMsgBoxKind; /* kind of the open box */
 extern u8 D_00236E8E; /* fast-forwarding */
 void MsgPortraitsInit(void);
 void MsgBoxesApply(void);
@@ -24,7 +24,7 @@ void MsgPageDismiss(void) {
             if (gWin.flags & WIN_CLOSING) {
                 gWin.flags = 0;
                 gWin.state = WIN_CLOSED;
-                D_00236E09 = 0xFF;
+                gMsgBoxKind = 0xFF;
                 MsgPortraitsInit();
             } else {
                 if (gWin.flags & WIN_WIDE_PAGE) {

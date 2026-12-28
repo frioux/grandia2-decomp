@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_pad.h"
 
 extern void MsgTick();
 extern void func_0019D180();
@@ -28,7 +29,7 @@ extern void func_0022FB20();
 extern s32 D_00239424;
 extern u8 D_002397E8;
 extern u8 gFieldShopOpen;
-extern s8 D_00239840;
+extern s8 gParty;
 extern u8 D_00239ECC;
 
 void FieldPlayFrame(void) {
@@ -37,13 +38,13 @@ void FieldPlayFrame(void) {
         D_00239ECC += 1;
         func_0022C0E8();
         func_0022FB20();
-        func_001CBEF0(&D_00239840);
+        func_001CBEF0(&gParty);
         func_001D4F90();
         EvtAreaDebugDrawAll();
         OccsUpdate();
         OccUpdate();
         func_00222998();
-        func_001CC400(&D_00239840);
+        func_001CC400(&gParty);
         func_001E0B70();
         FieldTalk();
         func_001F6620();
@@ -60,16 +61,16 @@ void FieldPlayFrame(void) {
             MsgTick(2);
         }
         if (func_002074E8() != 0) {
-            if (D_00239840 == 0) {
-                D_00239840 = 1;
+            if (gParty == 0) {
+                gParty = 1;
                 temp_v0 = func_001CEE38(0);
                 *((s32 *) (((u8 *) temp_v0) + 0x14)) = 0;
                 *((s32 *) (((u8 *) temp_v0) + 0x18)) = 0;
                 *((s32 *) (((u8 *) temp_v0) + 0x1C)) = 0;
             }
         } else
-            if (D_00239840 == 1) {
-            D_00239840 = 0;
+            if (gParty == 1) {
+            gParty = 0;
         }
         func_001E11B0();
         EvtAreaClearAllMoves();
@@ -77,17 +78,10 @@ void FieldPlayFrame(void) {
     }
 }
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 down;
-    u32 pressed;
-} Pad;
-extern Pad *D_00239834;
 extern s8 D_002397FF;
 
 void func_001F9DC0(void) {
-    if ((D_00239834->held & 0x200) && (D_00239834->pressed & 0x400)) {
+    if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 0x400)) {
         if (D_002397FF == 1) {
             D_002397FF = 0;
         } else {
@@ -95,11 +89,11 @@ void func_001F9DC0(void) {
         }
     }
     if (D_002397FF == 0) {
-        if (D_00239834->down & 0x200) {
+        if (gFieldPad->down & 0x200) {
             FieldPlayFrame();
             return;
         }
-    } else if (D_00239834->pressed & 4) {
+    } else if (gFieldPad->pressed & 4) {
         FieldPlayFrame();
     }
 }

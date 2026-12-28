@@ -7,7 +7,7 @@ extern void MsgScriptTick();
 extern void func_00191CC8();
 extern void func_00194118();
 extern s32 func_00208B40(s32);
-extern s32 D_00236E20;
+extern s32 gMsgBuiltBuffer;
 
 void func_00191D40(void) {
     MsgScriptTick();
@@ -22,7 +22,7 @@ void func_00191D70(void) {
 }
 
 void func_00191D90(void) {
-    if (D_00236E20 == 0) {
-        D_00236E20 = func_00208B40(0x400);
+    if (gMsgBuiltBuffer == 0) {
+        gMsgBuiltBuffer = func_00208B40(0x400);
     }
 }

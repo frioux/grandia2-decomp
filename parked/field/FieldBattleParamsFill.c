@@ -85,10 +85,10 @@ extern BattleParams *gBattleParams;
 extern s32 D_00236E6C;
 extern s32 D_00236E74;
 extern u8 D_002397B8[];
-extern u8 D_002397D0[];
-extern void *D_0023A358;
+extern u8 gMenuTexList[];
+extern void *gSaveData;
 extern s32 D_0023A35C;
-extern s32 D_0023A360;
+extern s32 gMembers;
 extern s32 D_0023A364;
 extern s32 mapModelTable;
 extern s32 D_0023A374;
@@ -157,11 +157,11 @@ void FieldBattleParamsFill(Encounter *encounter) {
             gBattleParams->sounds[i] = sound->unk4;
         }
     }
-    gBattleParams->save = D_0023A358;
+    gBattleParams->save = gSaveData;
     gBattleParams->unk1D4 = D_002397B8;
-    gBattleParams->unk1D8 = D_002397D0;
+    gBattleParams->unk1D8 = gMenuTexList;
     gBattleParams->data[0] = D_0023A35C;
-    gBattleParams->data[1] = D_0023A360;
+    gBattleParams->data[1] = gMembers;
     gBattleParams->data[2] = D_0023A364;
     gBattleParams->data[3] = mapModelTable;
     gBattleParams->data[4] = D_0023A374;

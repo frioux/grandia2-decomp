@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
 extern void MsgTick();
 extern void func_0019D180();
@@ -23,12 +24,6 @@ void FieldStateMap1000(void) {
     D_00239424 += 1;
 }
 
-typedef struct {
-    u8 pad0[8];
-    u32 held;
-    u32 down;
-    u32 pressed;
-} Pad;
 extern void MsgBoxesClose(void);
 extern void MsgClose(void);
 extern void MsgPlaySound(s32);
@@ -47,11 +42,10 @@ extern s32 func_00207658(s32, s32);
 extern s32 func_002076D0(s32);
 extern void func_00213B68(void);
 extern void func_00222518(f32 *, f32 *);
-extern Pad *gFieldPad;
 extern u16 D_00236CC0;
 extern u8 D_00237168[];
 extern u8 gFieldMenuOpen;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern u32 D_002397F4;
 extern s8 D_002397FD;
 extern u8 D_0023980B;
@@ -116,7 +110,7 @@ s32 FieldStatePlay(void) {
                         MsgPlaySound(4);
                     } else {
                         gFieldMenuOpen = 1;
-                        D_002397EC = 0xFFFF;
+                        gMenuPage = 0xFFFF;
                         func_001A3E50(1);
                         MsgPlaySound(2);
                     }

@@ -15,19 +15,19 @@ typedef struct {
     Entry *entries;
 } Table;
 
-extern Table D_00237238;
+extern Table gSndManager;
 
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 
 
 void func_0019D0D0(void) {
     s32 i;
-    s32 n = D_00237238.count;
+    s32 n = gSndManager.count;
     u8 unused[0x20]; /* the frame has room for it */
     SdStatus status;
 
     for (i = 0; i < n; i++) {
-        Entry *e = &D_00237238.entries[i];
+        Entry *e = &gSndManager.entries[i];
 
         if ((e->flags & 1) && e->handle != -1) {
             sdGetStatus(e->handle, &status);

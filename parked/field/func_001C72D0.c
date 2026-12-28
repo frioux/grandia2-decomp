@@ -47,9 +47,9 @@ typedef struct {
 } Member;
 
 extern Purse *D_0023A3A8;
-extern Party *D_0023A358;
-extern Member *D_0023A360;
-extern u16 D_002397EC;
+extern Party *gSaveData;
+extern Member *gMembers;
+extern u16 gMenuPage;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 func_001C7298(s32 left);
@@ -58,14 +58,14 @@ extern void func_001C9288(Member *member, s16 slot, s32 item, s16 level, s32 mod
 void func_001C72D0(s32 all) {
     Member copy;
     s32 list[8];
-    Party *party = D_0023A358;
+    Party *party = gSaveData;
     s32 count;
     s32 i;
     s32 who;
     s32 n;
     Member *m;
     Gain *g;
-    if ((D_0023A3A8 == 0) || ((D_002397EC & 0xF000) == 0xE000)) {
+    if ((D_0023A3A8 == 0) || ((gMenuPage & 0xF000) == 0xE000)) {
         return;
     }
     if (all) {
@@ -142,7 +142,7 @@ void func_001C72D0(s32 all) {
     }
     for (i = 0; i < count; i++) {
         who = list[i];
-        m = D_0023A360;
+        m = gMembers;
         m += who;
         g = &D_0023A3A8->gain[who];
         if (all) {

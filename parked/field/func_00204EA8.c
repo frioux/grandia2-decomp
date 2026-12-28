@@ -10,8 +10,8 @@ extern s32 D_00236D28;
 extern u16 *D_00236E40;
 extern u8 D_002397FD;
 extern s32 camField;
-extern void *D_0023A358;
-extern s32 D_0023A360;
+extern void *gSaveData;
+extern s32 gMembers;
 extern s32 D_0023A374;
 extern s32 D_0023A378;
 extern s32 D_0023A380;
@@ -65,7 +65,7 @@ void func_00204EA8(u8 *arg0) {
     u8 *var_a0;
     u8 *var_a0_3;
 
-    temp_s2 = D_0023A358;
+    temp_s2 = gSaveData;
     sp58 = temp_s2 + 0x524;
     sp64 = temp_s2 + 0x544;
     sp44 = temp_s2 + 0x564;
@@ -129,7 +129,7 @@ void func_00204EA8(u8 *arg0) {
     (*(u8 *)((u8 *)(arg0) + 0x82)) = (u8) (*(u8 *)((u8 *)(temp_s2) + 0x23));
     var_v0 = 0 * 0x6C;
     do {
-        var_a1 = var_v0 + D_0023A360;
+        var_a1 = var_v0 + gMembers;
         var_a0 = arg0 + var_v0 + 0x88;
         temp_v0_2 = var_a1 + 0x60;
         if ((var_a1 | (s32) var_a0) & 7) {

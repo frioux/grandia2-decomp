@@ -16,13 +16,13 @@ extern u32 D_00239828;    /* the map in play */
 #include "mod_voice.h"
 
 extern u32 D_00239494;    /* the map being loaded */
-extern u8 *D_00236E24;    /* the byte of page text being read */
+extern u8 *gMsgCursor;    /* the byte of page text being read */
 extern u8 *D_00236E34;    /* the map's message data */
 #ifdef MOD_VOICE_TEST
-extern u8 *D_00236E28;    /* the game flags */
+extern u8 *gScriptVars;    /* the game flags */
 #endif
-extern FieldPad *D_00239834;
-extern u16 D_00236EA4; /* frames until the message closes itself */
+extern FieldPad *gFieldPad;
+extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
 extern void MsgTick(void);
 extern void MsgLayout(void);
 extern void MsgClose(void);
@@ -58,7 +58,7 @@ static s32 fromMap(void) {
 
 /* hook: MsgLayout = modMsgLayout */
 void modMsgLayout(void) {
-    u32 offset = D_00236E24 - D_00236E34;
+    u32 offset = gMsgCursor - D_00236E34;
     s32 map = D_00239828;
 
 #ifdef MOD_VOICE_TEST
@@ -118,7 +118,7 @@ void modMsgTick(void) {
         voiceGame = 0;
     }
     if (voiceAuto != 0) {
-        D_00236E28[ADVANCE_FLAG >> 3] |= 1 << (~ADVANCE_FLAG & 7);
+        gScriptVars[ADVANCE_FLAG >> 3] |= 1 << (~ADVANCE_FLAG & 7);
         voiceAuto = 0;
     }
 #endif
@@ -128,14 +128,14 @@ void modMsgTick(void) {
      * lets it go. A page can be completed and left within one MsgTick, so
      * this is decided before it is complete. */
     if (playing != 0 && gWin.state != WIN_CLOSED && !(gWin.flags & WIN_CHOICE)
-        && !(D_00239834->pressed & (PAD_A | PAD_B)) && clipRunning()) {
+        && !(gFieldPad->pressed & (PAD_A | PAD_B)) && clipRunning()) {
         holding = 1;
         hidden = gWin.flags & (WIN_NO_ARROW | WIN_AUTO);
         gWin.flags &= ~hidden;
     }
     /* area titles and the like close themselves after a count */
-    if (playing != 0 && D_00236EA4 == 1 && clipRunning()) {
-        D_00236EA4 = 2;
+    if (playing != 0 && gMsgAutoCloseTimer == 1 && clipRunning()) {
+        gMsgAutoCloseTimer = 2;
     }
     MsgTick();
     setLengths();

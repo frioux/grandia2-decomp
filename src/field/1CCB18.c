@@ -24,7 +24,7 @@ typedef struct {
 extern struct {
     u8 pad0[0x44];
     Trail1CCB18 *trail;
-} D_00239840;
+} gParty;
 
 extern Obj1CCB18 *func_001CEE38(s32 index);
 
@@ -51,7 +51,7 @@ void func_001CCB18(f32 *pos) {
         m->pos[1] = y;
         m->pos[2] = z;
     }
-    trail = D_00239840.trail;
+    trail = gParty.trail;
     for (i = 0; i <= trail->count; i++) {
         Entry1CCB18 *p = &trail->entries[i];
 

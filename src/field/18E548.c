@@ -7,7 +7,7 @@ typedef struct {
 
 extern s8 D_246650[200]; /* the edited command's text */
 extern s16 D_00236C56; /* arguments of the command being edited */
-extern s8 D_00246718[8]; /* and each one's kind */
+extern s8 gScriptArgKinds[8]; /* and each one's kind */
 
 void func_0018E548(void) {
     s32 i;
@@ -34,7 +34,7 @@ void CamScriptArgKinds(Command *command) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        D_00246718[i] = -1;
+        gScriptArgKinds[i] = -1;
     }
     switch (command->opcode) {
     case 0x10001:
@@ -44,39 +44,39 @@ void CamScriptArgKinds(Command *command) {
         D_00236C56 = 0;
         break;
     case 0x10015:
-        D_00246718[0] = func_0018E998(command->arg[0], 0);
+        gScriptArgKinds[0] = func_0018E998(command->arg[0], 0);
         D_00236C56 = 1;
         break;
     case 0x10021:
     case 0x10022:
     case 0x10046:
     case 0x10047:
-        D_00246718[0] = func_0018E998(command->arg[0], 1);
+        gScriptArgKinds[0] = func_0018E998(command->arg[0], 1);
         D_00236C56 = 1;
         break;
     case 0x10011:
     case 0x10012:
     case 0x10013:
     case 0x10014:
-        D_00246718[0] = func_0018E998(command->arg[0], 0);
-        D_00246718[1] = func_0018E998(command->arg[1], 0);
-        D_00246718[2] = func_0018E998(command->arg[2], 0);
+        gScriptArgKinds[0] = func_0018E998(command->arg[0], 0);
+        gScriptArgKinds[1] = func_0018E998(command->arg[1], 0);
+        gScriptArgKinds[2] = func_0018E998(command->arg[2], 0);
         D_00236C56 = 3;
         break;
     case 0x10061:
     case 0x10062:
-        D_00246718[0] = func_0018E998(command->arg[0], 1);
-        D_00246718[1] = func_0018E998(command->arg[1], 0);
-        D_00246718[2] = func_0018E998(command->arg[2], 0);
-        D_00246718[3] = func_0018E998(command->arg[3], 0);
+        gScriptArgKinds[0] = func_0018E998(command->arg[0], 1);
+        gScriptArgKinds[1] = func_0018E998(command->arg[1], 0);
+        gScriptArgKinds[2] = func_0018E998(command->arg[2], 0);
+        gScriptArgKinds[3] = func_0018E998(command->arg[3], 0);
         D_00236C56 = 4;
         break;
     case 0x10023:
-        D_00246718[0] = func_0018E998(command->arg[0], 0);
-        D_00246718[1] = func_0018E998(command->arg[1], 0);
-        D_00246718[2] = func_0018E998(command->arg[2], 0);
-        D_00246718[3] = func_0018E998(command->arg[3], 1);
-        D_00246718[4] = func_0018E998(command->arg[4], 1);
+        gScriptArgKinds[0] = func_0018E998(command->arg[0], 0);
+        gScriptArgKinds[1] = func_0018E998(command->arg[1], 0);
+        gScriptArgKinds[2] = func_0018E998(command->arg[2], 0);
+        gScriptArgKinds[3] = func_0018E998(command->arg[3], 1);
+        gScriptArgKinds[4] = func_0018E998(command->arg[4], 1);
         D_00236C56 = 5;
         break;
     case 0x10031:
@@ -88,22 +88,22 @@ void CamScriptArgKinds(Command *command) {
     case 0x10052:
     case 0x10053:
     case 0x10054:
-        D_00246718[0] = func_0018E998(command->arg[0], 0);
-        D_00246718[1] = func_0018E998(command->arg[1], 0);
-        D_00246718[2] = func_0018E998(command->arg[2], 1);
-        D_00246718[3] = func_0018E998(command->arg[3], 1);
-        D_00246718[4] = func_0018E998(command->arg[4], 1);
+        gScriptArgKinds[0] = func_0018E998(command->arg[0], 0);
+        gScriptArgKinds[1] = func_0018E998(command->arg[1], 0);
+        gScriptArgKinds[2] = func_0018E998(command->arg[2], 1);
+        gScriptArgKinds[3] = func_0018E998(command->arg[3], 1);
+        gScriptArgKinds[4] = func_0018E998(command->arg[4], 1);
         D_00236C56 = 5;
         break;
     case 0x10034:
     case 0x10035:
     case 0x10036:
-        D_00246718[0] = func_0018E998(command->arg[0], 0);
-        D_00246718[1] = func_0018E998(command->arg[1], 0);
-        D_00246718[2] = func_0018E998(command->arg[2], 1);
-        D_00246718[3] = func_0018E998(command->arg[3], 1);
-        D_00246718[4] = func_0018E998(command->arg[4], 1);
-        D_00246718[5] = func_0018E998(command->arg[5], 1);
+        gScriptArgKinds[0] = func_0018E998(command->arg[0], 0);
+        gScriptArgKinds[1] = func_0018E998(command->arg[1], 0);
+        gScriptArgKinds[2] = func_0018E998(command->arg[2], 1);
+        gScriptArgKinds[3] = func_0018E998(command->arg[3], 1);
+        gScriptArgKinds[4] = func_0018E998(command->arg[4], 1);
+        gScriptArgKinds[5] = func_0018E998(command->arg[5], 1);
         D_00236C56 = 6;
         break;
     }

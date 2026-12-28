@@ -43,7 +43,7 @@ void func_0018D748(void) {
 
 extern s16 D_00236C56;
 extern s32 *D_00246720;
-extern s8 D_00246718[];
+extern s8 gScriptArgKinds[];
 extern void CamScriptFormatArg(char *, s32, s32);
 
 /* lists the values being edited, one a line */
@@ -55,7 +55,7 @@ void func_0018D8E0(void) {
 
     for (i = 0; i < D_00236C56; i++) {
         (*(void (**)(char *, const char *, ...))sprintfSlot)(line, STR_0023F3A0, i + 1);
-        CamScriptFormatArg(value, values[i + 1], D_00246718[i]);
+        CamScriptFormatArg(value, values[i + 1], gScriptArgKinds[i]);
         (*(void (**)(char *, char *))func_0029C1D0Slot)(line, value);
         njPrint((i + 0x18) | 0x30000, line);
     }

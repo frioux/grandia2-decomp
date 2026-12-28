@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern s32 *D_0023848C;
+extern s32 *gMovingWindows;
 
 void func_001BFDD0(void) {
     s32 *var_v0;
     s32 var_v1;
 
     var_v1 = 7;
-    var_v0 = D_0023848C;
+    var_v0 = gMovingWindows;
     do {
         *var_v0 = 0;
         var_v1 -= 1;

@@ -1,14 +1,8 @@
 /* PARKED at score 7125: which address halves and locals get saved registers differs. */
 #include "common.h"
 #include "slots.h"
+#include "field_pad.h"
 
-typedef struct  {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
 extern s32 gDebugPage;
 
 inline static u64 DebugFlagBit(u64 v, s32 n) {
@@ -19,7 +13,7 @@ extern u16 D_00236CC0;
 extern s32 D_00236DC8;
 extern u32 D_002373E4;
 extern f32 D_0023796C;
-extern u16 D_002397EC;
+extern u16 gMenuPage;
 extern s8 D_002397FD;
 extern s32 D_00239890;
 extern u8 gFieldMenuOpen;
@@ -70,7 +64,7 @@ s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 
 void func_001AAC68(void) {
-    s32 state = D_002397EC;
+    s32 state = gMenuPage;
     s32 held = gFieldPad->held;
     s32 pressed = gFieldPad->pressed;
     f32 time;
@@ -103,7 +97,7 @@ void func_001AAC68(void) {
                 func_002590A8(D_00239890, 0x200);
                 func_001A3E50(0);
                 gFieldMenuOpen = 0;
-                D_002397EC = 0xFFFF;
+                gMenuPage = 0xFFFF;
                 if (EvtScnrFlagGet(0x8DF) == 0) {
                     func_0019D0D0();
                 }
@@ -140,15 +134,15 @@ void func_001AAC68(void) {
             func_001B6A58();
             func_001B8AF0();
             do {
-                if ((D_002397EC & 0xF000) == 0xE000) {
+                if ((gMenuPage & 0xF000) == 0xE000) {
                     func_001B6778();
                 }
             }
             while (0);
-            if (D_002397EC == 0x4000) {
+            if (gMenuPage == 0x4000) {
                 func_001B1760();
             }
-            if (D_002397EC == 0x6000) {
+            if (gMenuPage == 0x6000) {
                 func_001B4948();
             }
         } else
@@ -156,7 +150,7 @@ void func_001AAC68(void) {
             D_002373E4 &= ~4;
             func_001B6A58();
             func_001B8AF0();
-            if ((D_002397EC & 0xF000) == 0x4000) {
+            if ((gMenuPage & 0xF000) == 0x4000) {
                 func_001A8070();
             }
         } else {
@@ -166,19 +160,19 @@ void func_001AAC68(void) {
                 func_00188BF8();
                 func_001B8AF0();
             } else {
-                if ((D_002397EC & 0xF000) != 0xE000) {
+                if ((gMenuPage & 0xF000) != 0xE000) {
                     func_001C72D0(0);
                 }
                 func_001AA908();
                 if (fade == 0.0f) {
-                    switch (D_002397EC) {
+                    switch (gMenuPage) {
                         case 0xFFFF:
                             func_001C0690();
                             if ((!(D_0023796C < 160.0f)) && (fade == 0.0f)) {
                             if (gFieldPad->pressed & 4) {
                                 gFieldMenuOpen = 0x63;
                                 func_001BFE08();
-                                switch (D_002397EC & 0xF000) {
+                                switch (gMenuPage & 0xF000) {
                                     case 0x1000:
                                     case 0x2000:
                                     case 0x3000:
@@ -275,12 +269,12 @@ void func_001AAC68(void) {
                             break;
                     }
                 }
-                if (D_002397EC != state) {
+                if (gMenuPage != state) {
                     func_001B6A58();
                     func_001B8AF0();
                     D_00246810 = 1;
                     D_002373E4 = 0;
-                    if ((D_002397EC & 0xF000) == 0xE000) {
+                    if ((gMenuPage & 0xF000) == 0xE000) {
                         func_001B6778();
                     }
                     func_001C72D0(1);

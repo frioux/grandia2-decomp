@@ -1,20 +1,20 @@
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
+#include "field_pad.h"
 
 extern s8 D_00236B7C;
-extern void *D_00239834;
 
 void DebugWindowPage(void) {
     s32 *temp_new;
     (*((s32 (**)()) njPrintColorSlot))(0xFFC00000, temp_new);
     (*((s32 (**)(s32, s32 *)) njPrintSlot))(0x20002, STR_0023DF40);
-    temp_new = (s32 *) (((u8 *) D_00239834) + 8);
+    temp_new = (s32 *) (((u8 *) gFieldPad) + 8);
     if ((*temp_new) & 0x200) {
-        if ((*((s32 *) (((u8 *) D_00239834) + 0x10))) & 0x40) {
+        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x40) {
             D_00236B7C = 0;
         }
-        if ((*((s32 *) (((u8 *) D_00239834) + 0x10))) & 0x80) {
+        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x80) {
             D_00236B7C = 1;
         }
     }
@@ -48,7 +48,7 @@ typedef struct {
     s32 column;
 } Cursor;
 
-extern SaveTotals *D_0023A358;
+extern SaveTotals *gSaveData;
 extern Cursor D_00246608;
 
 /* 10 to the power of n: the step for the digit under the cursor. */
@@ -66,7 +66,7 @@ void func_00186738(void) {
     s32 step;
     s32 n;
     s32 temp;
-    save = D_0023A358;
+    save = gSaveData;
     if (!(gFieldPad->held & 0x200)) {
         if (gFieldPad->pressed & 0x400) {
             D_00246608.row--;

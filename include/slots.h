@@ -1410,7 +1410,7 @@
 #define func_0025EAC0_2Slot 0x10160C
 #define func_0025EAC8_2Slot 0x101610
 #define func_0025EAD0Slot 0x101614
-#define func_0025EAD0 (*(Pad * (**)(s32))func_0025EAD0Slot)
+#define func_0025EAD0 (*(void * (**)(s32))func_0025EAD0Slot)
 #define func_0025EB38_2Slot 0x101618
 #define func_0025EB40_2Slot 0x10161C
 #define func_0025EB48_2Slot 0x101620
@@ -1875,7 +1875,7 @@
 #define func_00250720 (*(void (**)(void))func_00250720Slot)
 #define func_002510C0_4Slot 0x103E20
 #define func_002510F8Slot 0x103E24
-#define func_002510F8 (*(Pad * (**)(s32))func_002510F8Slot)
+#define func_002510F8 (*(void * (**)(s32))func_002510F8Slot)
 #define func_00251D88Slot 0x103E30
 #define func_00251D88 (*(s32 (**)(void *, void *))func_00251D88Slot)
 #define func_00250730Slot 0x103E34

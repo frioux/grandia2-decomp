@@ -10,7 +10,7 @@ extern u8 *D_00236E48;
 extern u8 D_0023729C;
 extern s8 D_002372BC;
 extern s32 D_0023A354;
-extern u8 *D_0023A358;
+extern u8 *gSaveData;
 extern void *D_0023A398;
 extern s32 D_00246840;
 
@@ -39,7 +39,7 @@ s32 func_001A2D20(u8 which) {
             D_0023729C = 1;
             *D_00236E48 = 1;
             which = 1;
-        } else if ((D_0023A358[0x53E] & 0xF) == 2) {
+        } else if ((gSaveData[0x53E] & 0xF) == 2) {
             D_0023729C = which;
         } else if (D_0023729C != which) {
             D_0023729C = which;

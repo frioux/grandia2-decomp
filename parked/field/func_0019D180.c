@@ -83,7 +83,7 @@ typedef struct  {
     u8 pad4C[4];
     f32 distance;
 } Camera;
-extern Emitters D_00237238;
+extern Emitters gSndManager;
 extern f32 D_00237228;
 extern f32 D_0023722C[];
 extern s32 D_00237230;
@@ -116,7 +116,7 @@ void func_0019D180(void) {
     s32 j;
     f32 base;
     listener = func_001CEE38(0);
-    count = D_00237238.count;
+    count = gSndManager.count;
     facing.z = 1.0f;
     origin.x = 0.0f;
     origin.y = 0.0f;
@@ -128,7 +128,7 @@ void func_0019D180(void) {
     base = camField.distance;
     if (D_00246748 != 0) {
         for (i = 0; i < count; i++) {
-            Emitter *emitter = &D_00237238.emitters[i];
+            Emitter *emitter = &gSndManager.emitters[i];
             f32 x;
             f32 y;
             f32 z;
@@ -152,9 +152,9 @@ void func_0019D180(void) {
                     continue;
                 }
                 SndSetVolume(emitter->handle, emitter->volume, 0);
-                D_00237238.voices[handle].playing = 1;
-                D_00237238.voices[handle].used = 1;
-                D_00237238.voices[handle].sound = emitter->sound;
+                gSndManager.voices[handle].playing = 1;
+                gSndManager.voices[handle].used = 1;
+                gSndManager.voices[handle].sound = emitter->sound;
                 emitter->state = 1;
                 emitter->timer = 0;
             }
