@@ -1,4 +1,3 @@
-/* Parked: score 95 (permuter). */
 #include "common.h"
 
 typedef struct  {
@@ -42,7 +41,11 @@ s32 func_0015AC90(s32 mask) {
                 if (move->kind == 3) {
                     return 0;
                 }
-                covered[actor->target] = 1;
+                if (move) {
+                    covered[actor->target] = 1;
+                } else {
+                    covered[actor->target] = 1;
+                }
             }
         }
     }
