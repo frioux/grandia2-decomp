@@ -1,4 +1,4 @@
-/* Score 300: the disc copies the parameter for the list head before saving it. */
+/* Score 180: the disc copies the parameter for the list head before saving it. */
 #include "common.h"
 
 extern s32 *D_00246D88;
@@ -18,12 +18,12 @@ u8 *func_001D3BC8(u8 *mem) {
     s32 *head;
     u8 *area;
 
+    head[0] = 0;
+    head[1] = 0;
     D_00246D88 = head = (s32 *)mem;
     mem += 0x800;
     D_00246D90 = (s32 *)mem;
-    head[0] = 0;
     *D_00246D90 = 0;
-    head[1] = 0;
     mem += 0x1000;
     func_002093F8(&D_0023A1A8);
     D_0023A1A8.unk0 = 0x10;

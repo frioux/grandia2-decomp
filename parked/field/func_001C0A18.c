@@ -1,0 +1,240 @@
+/* Score 1837: draws the wheel of places: the ring of markers, the party's
+ * figures on it and the pointer to the chosen one. Data and control flow are
+ * worked out; the order of a few loads and of the pointer's stores differ. */
+#include "common.h"
+#include "field_draw.h"
+
+typedef struct {
+    f32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 chosen;
+    NJS_POINT2 at;
+    s32 unk18;
+    s32 unk1C;
+    s32 turn;
+    s32 unk24;
+    s32 spin;
+    f32 pulse;
+    f32 width;
+    f32 height;
+} Wheel;
+
+typedef struct {
+    f32 unk0;
+    f32 x1;
+    f32 y1;
+    f32 x2;
+    f32 y2;
+} Quad;
+
+typedef struct {
+    s32 unk0;
+    f32 unk4;
+    f32 x1;
+    f32 y1;
+} Surface;
+
+typedef struct {
+    u16 id;
+    u8 pad2[4];
+    s8 kind;
+    s8 unk7;
+    s8 unk8;
+    u8 pad9;
+    s16 place;
+    u8 padC[6];
+} Marker;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    u32 color;
+} Corner;
+
+typedef struct {
+    f32 offset[8];
+} Offsets;
+
+typedef struct {
+    f32 m[16];
+} Matrix;
+
+extern Wheel D_00237938;
+extern Surface D_00239E28;
+extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXANIM D_00241000[];
+extern NJS_TEXANIM D_002410B8[];
+extern Marker D_002381D0[8];
+extern s8 D_002425C8[];
+extern Offsets D_002425D0;
+extern s32 D_002378C0;
+extern void *D_00238264;
+extern s32 func_00192360(s32 flag);
+extern void DrawQuadTexture(Quad *quad);
+extern void DrawSpriteScaled(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
+
+void func_001C0A18(void) {
+    NJS_POINT2 pos;
+    Quad quad;
+    Matrix matrix;
+    NJS_SPRITE sprite;
+    NJS_POINT3 light;
+    Quad window;
+    s32 i;
+    s32 n;
+    quad.unk0 = D_00239E28.unk4;
+    quad.x1 = D_00239E28.x1;
+    quad.y1 = D_00239E28.y1;
+    quad.x2 = D_00237938.width;
+    quad.y2 = D_00237938.height + 64.0f;
+    DrawQuadTexture(&quad);
+    ((void (*)(Matrix *)) (*((s32 *) 0x10070C)))(&matrix);
+    ((void (*)(Matrix *, s32)) (*((s32 *) 0x100960)))(&matrix, 0x6000);
+    ((void (*)(Matrix *, f32, f32, f32)) (*((s32 *) 0x100A78)))(&matrix, 0.0f, 0.0f, 16.0f);
+    ((void (*)(Matrix *, s32)) (*((s32 *) 0x1008F8)))(&matrix, (D_00237938.turn - 0x1010) & 0xFFFF);
+    ((void (*)(Matrix *, s32)) (*((s32 *) 0x100900)))(&matrix, D_00237938.spin);
+    ((void (*)(Matrix *, f32, f32, f32)) (*((s32 *) 0x1007FC)))(&matrix, 0.0f, 0.0f, 0.0f);
+    if (((D_00237938.turn - 0x5010) & 0xFFFF) <= 0x8000) {
+        ((void (*)(Matrix *, s32)) (*((s32 *) 0x1008F0)))(&matrix, 0x8000);
+    }
+    ((void (*)(Matrix *)) (*((s32 *) 0x10095C)))(&matrix);
+    sprite.tlist = &D_002397D0;
+    sprite.tanim = D_00241000;
+    sprite.ang = 0;
+    if (((D_00237938.unk1C == 0) && (D_00237938.unk24 == 0)) && (0.0f <= D_00237938.pulse)) {
+        f32 size;
+        sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(D_00237938.chosen << 14) * 4.0f;
+        sprite.p.y = (D_00237938.chosen < 4) ? (3.0f) : (-3.0f);
+        sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(D_00237938.chosen << 14) * 4.0f;
+        ScreenUnscalePoint(0, &sprite, &pos);
+        D_00237938.at.x = pos.x;
+        D_00237938.at.y = pos.y;
+        sprite.p.x = pos.x;
+        sprite.p.y = pos.y;
+        if (D_00237938.pulse < 0.4f) {
+            size = D_00237938.pulse + 1.5f;
+        } else {
+            size = (0.8f - D_00237938.pulse) + 1.5f;
+        }
+        sprite.sx = size;
+        do {
+        }
+        while (0);
+        sprite.sy = size;
+        DrawSpriteScaled(&sprite, D_002425C8[D_00237938.chosen], -2.2f, 0x32);
+    }
+    sprite.sy = (sprite.sx = 0.12f);
+    for (i = 0; i < 4; i++) {
+        sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(i << 14) * 4.0f;
+        sprite.p.y = 3.0f;
+        sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(i << 14) * 4.0f;
+        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, D_002425C8[i], 0x12);
+        if (((((D_00237938.chosen == 0) && (i == 0)) || ((D_00237938.chosen == 1) && (i == 1))) || ((D_00237938.chosen == 2) && (i == 2))) || ((D_00237938.chosen == 3) && (i == 3))) {
+            ScreenUnscalePoint(0, &sprite, &pos);
+            D_00237938.at.x = pos.x;
+            D_00237938.at.y = pos.y;
+        }
+        sprite.p.y = -3.0f;
+        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, D_002425C8[i + 4], 0x12);
+        if (((((D_00237938.chosen == 4) && (i == 0)) || ((D_00237938.chosen == 5) && (i == 1))) || ((D_00237938.chosen == 6) && (i == 2))) || ((D_00237938.chosen == 7) && (i == 3))) {
+            ScreenUnscalePoint(0, &sprite, &pos);
+            D_00237938.at.x = pos.x;
+            D_00237938.at.y = pos.y;
+        }
+    }
+    if (func_00192360(0x8DF)) {
+        sprite.sx = (sprite.sy = 1.0f);
+        for (n = 0; n < 8; n++) {
+            s32 angle;
+            s8 kind;
+            if (((D_002381D0[n].id == 0xFFFF) || (D_002381D0[n].unk8 != 0)) || (D_002381D0[n].unk7 == (-1))) {
+                continue;
+            }
+            sprite.tanim = D_002410B8;
+            sprite.tlist = &D_002397D0;
+            angle = (D_002381D0[n].place & 3) << 14;
+            sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(angle) * 3.5f;
+            sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(angle) * 3.5f;
+            if (D_002381D0[n].place >= 4) {
+                sprite.p.y = -9.0f;
+            } else {
+                sprite.p.y = 9.0f;
+            }
+            kind = D_002381D0[n].kind;
+            if (kind == 1) {
+                sprite.p.x += __builtin_fabsf((D_002378C0 % 24) - 12) / 6.0f;
+            }
+            if (kind == 0) {
+                sprite.p.y += __builtin_fabsf((D_002378C0 % 24) - 12) / 6.0f;
+            }
+            if (((u32) (((u16) D_00237938.turn) - 0x4000)) > 0x8000) {
+                sprite.ang = -0x4000;
+            } else {
+                sprite.ang = 0x4000;
+            }
+            ScreenUnscalePoint(0, &sprite, &pos);
+            sprite.p.x = pos.x;
+            sprite.p.y = pos.y;
+            if (D_002381D0[n].place == D_00237938.chosen) {
+                DrawSpriteScaled(&sprite, 0, -2.2f, 0x33);
+            } else {
+                DrawSpriteScaled(&sprite, 0, -250.0f, 0x33);
+            }
+        }
+    }
+    ((void (*)(f32, f32, f32)) (*((s32 *) 0x10334C)))(0.2f, 0.2f, 0.2f);
+    ((void (*)(s32)) (*((s32 *) 0x103364)))(1);
+    light.x = 0;
+    light.y = -0.3f;
+    light.z = 0.8f;
+    ((void (*)(NJS_POINT3 *)) (*((s32 *) 0x100AA4)))(&light);
+    ((void (*)(f32, f32, f32)) (*((s32 *) 0x103390)))(light.x, light.y, light.z);
+    ((void (*)(s32, f32, f32, f32)) (*((s32 *) 0x10336C)))(1, 1.0f, 1.0f, 1.0f);
+    ((void (*)(s32, s32)) (*((s32 *) 0x10337C)))(1, 0);
+    ((void (*)(s32, f32)) (*((s32 *) 0x103380)))(1, 1.0f);
+    ((void (*)(s32, f32)) (*((s32 *) 0x103368)))(1, 1.0f);
+    ((void (*)(s32)) (*((s32 *) 0x103350)))(0);
+    ((void (*)(s32)) (*((s32 *) 0x103394)))(0);
+    ((void (*)(void)) (*((s32 *) 0x103370)))();
+    ((void (*)(void *)) (*((s32 *) 0x103304)))(D_00238264);
+    ((void (*)(s32)) (*((s32 *) 0x100A68)))(0);
+    window.unk0 = D_00239E28.unk4;
+    window.x1 = D_00239E28.x1;
+    window.y1 = D_00239E28.y1;
+    window.x2 = 320.0f;
+    window.y2 = 240.0f;
+    DrawQuadTexture(&window);
+    if (D_00237938.unk4 >= 8) {
+        Corner corner[3];
+        Offsets offsets;
+        s32 n;
+        ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
+        ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 10);
+        do {
+        }
+        while (0);
+        corner[0].x = D_00237938.at.x;
+        corner[0].y = D_00237938.at.y - 16.0f;
+        offsets = D_002425D0;
+        n = D_002425C8[D_00237938.chosen];
+        do {
+        }
+        while (0);
+        corner[1].x = offsets.offset[n] + 416.0f;
+        corner[0].color = 0xFFA0A0C0;
+        corner[1].y = 276.0f;
+        do {
+            corner[1].color = 0xFF000070;
+        }
+        while (0);
+        corner[2].y = 276.0f;
+        corner[2].color = 0xFF000070;
+        corner[2].x = (corner[1].x + 120.0f) - (2.0f * offsets.offset[n]);
+        corner[0].z = (corner[1].z = (corner[2].z = 0.03125f));
+        ((void (*)(Corner *, s32, s32)) (*((s32 *) 0x1005E4)))(corner, 3, 1);
+        ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
+        ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 6);
+    }
+}

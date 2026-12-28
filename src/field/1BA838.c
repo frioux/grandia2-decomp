@@ -1,5 +1,3 @@
-/* Score 111: right length; registers, operands or order differ. */
-/* Score about 110: the order of the sprite set-up stores before the first draw. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -46,30 +44,31 @@ extern NJS_TEXLIST D_002397D8;
 extern NJS_TEXANIM D_00237A60[];
 extern NJS_TEXANIM D_00242178;
 
+/* one line of a member's skills: the frame, and the effect's icon if there is
+ * one */
 void func_001BA838(Row *row, s32 member, s32 slot) {
     NJS_SPRITE sprite;
-    Member *m = &D_0023A360[member];
+    Member *m = D_0023A360;
     Item *items = D_0023A368;
     SkillTable *tables = D_0023A378;
     Effect *effect = D_0023A384;
-    u8 *data = (u8 *)items;
-
+    u8 *data = (u8 *) items;
+    m += member;
     items = &items[m->equipped[slot]];
     if (items->unk44 != 0xFFFFFFFF) {
-        Skill *skill = (Skill *)(data + items->unk44);
-
+        Skill *skill = (Skill *) (data + items->unk44);
         tables = &tables[skill->table];
         effect = &effect[tables->effect[m->slot[slot] * 4]];
     }
-    D_00237A60[1].texid = row->texid;
-    sprite.p.y = row->y;
-    sprite.tlist = &D_002397D8;
-    sprite.p.x = row->x + 24.0f;
+    sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
+    sprite.tlist = &D_002397D8;
+    sprite.p.x = row->x + 24.0f;
+    sprite.p.y = row->y;
     sprite.p.z = 0.0f;
-    sprite.ang = 0;
     sprite.tanim = D_00237A60;
+    D_00237A60[1].texid = row->texid;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     if (items->unk44 != 0xFFFFFFFF) {
         sprite.tlist = &D_002397D0;
