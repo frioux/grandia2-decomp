@@ -995,3 +995,4 @@ labs = 0x0029A328;
 ldiv = 0x0029A340;
 qsort = 0x0029B000;
 strstr = 0x0029CD48;
+_strtod_r = 0x0029CDB8;

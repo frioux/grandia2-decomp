@@ -36,17 +36,13 @@ ROOT = Path(__file__).resolve().parent.parent
 CC = ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc"
 # the later build of the same compiler, for `#pragma cc 991111-01`
 CC_01 = ROOT / "tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc"
-# the later build of the same compiler, for `#pragma cc 991111-01`
-CC_01 = ROOT / "tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc"
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 # the 1999 assembler, for the files that say `#pragma oldas`
-OLD_AS = ROOT / "tools/compilers/ee-gcc2.9-991111/ee/bin/as"
+OLD_AS = ROOT / "tools/compilers/ee-gcc2.9-991111-01/ee/bin/as"
 
 
 NOSCHED = re.compile(r"^#pragma nosched$", re.M)
 OLDAS = re.compile(r"^#pragma oldas$", re.M)
-LATER_CC = re.compile(r"^#pragma cc 991111-01$", re.M)
-NOBUILTIN = re.compile(r"^#pragma nobuiltin$", re.M)
 LATER_CC = re.compile(r"^#pragma cc 991111-01$", re.M)
 NOBUILTIN = re.compile(r"^#pragma nobuiltin$", re.M)
 
