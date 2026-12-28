@@ -95,7 +95,7 @@ extern void func_0019DFD0(void);
 extern void func_001F8380(s32);
 extern void func_001FADA8(void);
 extern void func_00204338(void);
-extern void func_00208D08(void);
+extern void FieldHeapFreeAll(void);
 extern s32 D_00239374;
 extern s32 D_00239378;
 
@@ -108,7 +108,7 @@ void func_001F94E8(void) {
     func_001FADA8();
     func_0019DFD0();
     (*(void (**)(s32 *, s32 *)) 0x1017B8)(&info[0], &info[1]);
-    func_00208D08();
+    FieldHeapFreeAll();
     (*(void (**)(s32 *, s32 *)) 0x1017B8)(&info[0], &info[1]);
     if (info[0] != D_00239374) {
         func_001F8380(1);

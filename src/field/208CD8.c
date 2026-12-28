@@ -1,13 +1,13 @@
 #include "field_heap.h"
 
 /* records a block allocated elsewhere */
-void func_00208CD8(void *block) {
+void FieldHeapRecord(void *block) {
     D_0023A440.entries[D_0023A440.count].block = block;
     D_0023A440.entries[D_0023A440.count].size = 0;
     D_0023A440.count++;
 }
 
-void func_00208D08(void) {
+void FieldHeapFreeAll(void) {
     s32 i;
     s32 free;
     s32 largest;
