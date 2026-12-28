@@ -1,4 +1,5 @@
-/* PARKED at score 4055: register allocation and instruction order differ. */
+#pragma oldas
+/* PARKED at score 3985: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
