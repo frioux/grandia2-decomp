@@ -1,4 +1,4 @@
-/* PARKED: score 1906 (880 bytes, the disc's size). The disc keeps the line
+/* PARKED: score 1599 (880 bytes, the disc's size). The disc keeps the line
  * count and the memcpy addresses on the stack and reloads the upper half of
  * D_00236DF8 and the 0x17 in the loop; here gcc hoists both, so the saved
  * registers differ. A version with `c` unset on the first pass scores lower
@@ -19,7 +19,7 @@ void func_0019EBC8(u16 *code, s32 *left, s32 *right);
 void func_00196190(u8 *text, s32 length) {
     u16 code;
     u16 head = 0x8017;
-    u16 size;
+    s16 size;
     u16 next = 0x17;
     u8 box = 2;
     s16 width;
@@ -48,7 +48,7 @@ void func_00196190(u8 *text, s32 length) {
                 }
                 break;
             } else {
-                    s32 left;
+                s32 left;
                 code = p[0];
                 if (p[1] >= 0xF0) {
                     p++;
@@ -58,13 +58,13 @@ void func_00196190(u8 *text, s32 length) {
                 p++;
                 func_0019EBC8(&code, &left, &right);
                 if (D_00236DF8 == 0) {
-                        s32 left;
+                    s32 left;
                     step = (left + right) + 3;
                     if (step >= 0x1A) {
                         step = 0x18;
                     }
                 } else {
-                        s32 left;
+                    s32 left;
                     step = (left + right) + 3;
                     if (step >= 0xE) {
                         step = 0xE;
@@ -100,6 +100,9 @@ void func_00196190(u8 *text, s32 length) {
         while (i < length);
     }
     top = lines << 13;
+    do {
+    }
+    while (0);
     size = top | ((((width < width2) ? (width2) : (width)) - 1) & 0x1FFF);
     func_00191D90(size);
     (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E20, 0, 0x400);
