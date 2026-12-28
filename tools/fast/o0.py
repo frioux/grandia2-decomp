@@ -2202,6 +2202,8 @@ def rewritten(text, style):
     if "chain" in style:        # b = a = value, of structures
         text = re.sub(r"(?m)^( +)(M\(Block\d+, \w+, \w+\)) = (.+);\n +(M\(Block\d+, \w+, \w+\)) = \2;$",
                       r"\1\4 = \2 = \3;", text)
+    if "emptythen" in style:    # `if (a) {} else if (b)`: the empty arm jumps to the end of the chain
+        text = re.sub(r"(?m)^( +)if \((.*)\) (?:break|continue);\n\1if \(", r"\1if (\2) {\n\1} else if (", text)
     if "blockindex" in style:   # a structure copied from an element: its address is worked out first
         text = re.sub(r"(?m)(= )M\(Block(\d+), (\w+), (\w+)\);$",
                       lambda m: f"{m[1]}((Block{m[2]} *){m[3]})[{int(m[4], 0) // int(m[2])}];"
@@ -2334,7 +2336,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
