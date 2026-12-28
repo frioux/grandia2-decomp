@@ -1,4 +1,4 @@
-/* Parked: score 650. The rising numbers over units; float registers of the sums and a few loads differ. */
+/* Parked: score 630. The rising numbers over units; float registers of the sums and a few loads differ. */
 #include "common.h"
 
 typedef struct  {
@@ -116,8 +116,8 @@ void func_00137500(void) {
                 f32 dx = (popup->screen.x + popup->push.x) - (sumX / count);
                 f32 length = (*((f32 (**)(f32)) 0x100A4C))((dx * dx) + (dy * dy));
                 if (length > 1.0f) {
-                    popup->push.y += 2.0f * (dy / length);
                     popup->push.x += 2.0f * (dx / length);
+                    popup->push.y += 2.0f * (dy / length);
                 } else {
                     popup->push.y -= 2.0f;
                 }

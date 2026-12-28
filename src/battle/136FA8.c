@@ -54,7 +54,7 @@ extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
 #define DrawQuad (*(void (**)(Quad *, f32))0x100600)
 #define Sin (*(f32 (**)(s32))0x100A44)
 
-/* Draws each unit\'s health bar and the number floating off it. */
+/* Draws each unit's health bar and the number floating off it. */
 void func_00136FA8(void) {
     Gauge *gauge = D_0016FF50;
     Point screen;
