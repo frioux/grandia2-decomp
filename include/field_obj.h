@@ -19,6 +19,7 @@ typedef struct {
     u32 unk0[3];
     f32 pos[3];
     s32 ang[3];
+    f32 scl[3];
 } FieldObj2;
 
 #endif

@@ -1,13 +1,9 @@
 #include "common.h"
-
-typedef struct {
-    u8 pad0[0x18];
-    s32 angle[3];
-} Turned18;
+#include "field_obj.h"
 
 
-void ObjSetRotationXYZD(Turned18 *object, f32 x, f32 y, f32 z) {
-    object->angle[0] = x * 65536.0 / 360.0;
-    object->angle[1] = y * 65536.0 / 360.0;
-    object->angle[2] = z * 65536.0 / 360.0;
+void ObjSetRotationXYZD(FieldObj2 *o, f32 x, f32 y, f32 z) {
+    o->ang[0] = x * 65536.0 / 360.0;
+    o->ang[1] = y * 65536.0 / 360.0;
+    o->ang[2] = z * 65536.0 / 360.0;
 }

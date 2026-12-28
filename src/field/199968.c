@@ -1,13 +1,14 @@
 #include "common.h"
+#include "ninja.h"
 
-void ObjGetPosition(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 8);
-    *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0xC);
-    *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x10);
+void ObjGetPosition(NJS_OBJECT *o, NJS_VECTOR *pos) {
+    pos->x = o->pos.x;
+    pos->y = o->pos.y;
+    pos->z = o->pos.z;
 }
 
-void ObjGetPositionXYZ(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 8);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 0xC);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0x10);
+void ObjGetPositionXYZ(NJS_OBJECT *o, f32 *x, f32 *y, f32 *z) {
+    *x = o->pos.x;
+    *y = o->pos.y;
+    *z = o->pos.z;
 }
