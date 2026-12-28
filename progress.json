@@ -3,14 +3,14 @@
   {
    "name": "SLUS_201.94",
    "functions": 2350,
-   "matched_functions": 1482,
+   "matched_functions": 1486,
    "code": 370900,
-   "matched_code": 79668,
+   "matched_code": 80480,
    "game": {
     "functions": 1530,
-    "matched_functions": 1341,
+    "matched_functions": 1345,
     "code": 196232,
-    "matched_code": 72452
+    "matched_code": 73264
    },
    "libraries": {
     "newlib libc": {
@@ -101,29 +101,29 @@
   },
   {
    "name": "FIELD.BIN",
-   "functions": 3458,
-   "matched_functions": 2731,
-   "code": 772700,
-   "matched_code": 303064,
+   "functions": 3459,
+   "matched_functions": 2797,
+   "code": 772696,
+   "matched_code": 320036,
    "game": {
-    "functions": 3458,
-    "matched_functions": 2731,
-    "code": 772700,
-    "matched_code": 303064
+    "functions": 3459,
+    "matched_functions": 2797,
+    "code": 772696,
+    "matched_code": 320036
    },
    "libraries": {}
   },
   {
    "name": "BATTLE.BIN",
    "functions": 678,
-   "matched_functions": 313,
+   "matched_functions": 358,
    "code": 364156,
-   "matched_code": 43252,
+   "matched_code": 59292,
    "game": {
     "functions": 647,
-    "matched_functions": 282,
+    "matched_functions": 327,
     "code": 357764,
-    "matched_code": 36860
+    "matched_code": 52900
    },
    "libraries": {
     "libgcc": {
@@ -137,14 +137,14 @@
   {
    "name": "GR2TITLE.BIN",
    "functions": 290,
-   "matched_functions": 198,
+   "matched_functions": 202,
    "code": 63440,
-   "matched_code": 21776,
+   "matched_code": 22672,
    "game": {
     "functions": 259,
-    "matched_functions": 167,
+    "matched_functions": 171,
     "code": 57048,
-    "matched_code": 15384
+    "matched_code": 16280
    },
    "libraries": {
     "libgcc": {
@@ -240,12 +240,12 @@
  ],
  "modules": {
   "functions": 1616,
-  "matched_functions": 1061,
+  "matched_functions": 1414,
   "code": 1636060,
-  "matched_code": 623652,
+  "matched_code": 1214176,
   "all_functions": 5819,
-  "all_matched_functions": 2687,
+  "all_matched_functions": 5449,
   "all_code": 2784160,
-  "all_matched_code": 887536
+  "all_matched_code": 2175616
  }
 }
