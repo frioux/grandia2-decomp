@@ -1,4 +1,3 @@
-/* score 120: the entry flags and their low seven bits swap registers. */
 #include "common.h"
 /* G: 8 */
 
@@ -67,7 +66,7 @@ s32 sdLoadBank(Request *request) {
     sound = sdSoundTable;
     do {
         u8 v = sound->flags;
-        s32 low = v & 0x7F;
+        u8 low = v & 0x7F;
 
         if (low == 5 && (sound->bank & 0xF) == D_00401A50) {
             do {

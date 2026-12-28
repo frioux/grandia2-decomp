@@ -1,4 +1,4 @@
-/* score 140: the order of the stores that fill the matrix of a singular input, and one argument set later. */
+/* score 60: the first argument of the copy is set after the division here, before it on the disc. */
 #include "common.h"
 
 f32 func_00257E80(f32 *);
@@ -15,8 +15,7 @@ s32 func_002596C0(f32 *o) {
     }
     det = func_00257E80(o);
     if (det == 0.0f) {
-        o[15] = D_003FC668;
-        o[14] = o[13] = o[12] = o[11] = o[10] = o[9] = o[8] = o[7] = o[6] = o[5] = o[4] = o[3] = o[2] = o[1] = o[0] = D_003FC668;
+        o[15] = o[14] = o[13] = o[12] = o[11] = o[10] = o[9] = o[8] = o[7] = o[6] = o[5] = o[4] = o[3] = o[2] = o[1] = o[0] = D_003FC668;
         return 0;
     }
     inv = 1.0f / det;
