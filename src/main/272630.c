@@ -62,3 +62,35 @@ void thBitBlt_Entry(s32 *tex, void *pixels) {
     }
     memcpy(D_DBBEA0[slot].data, pixels, size);
 }
+
+typedef struct {
+    u32 key;
+    void *data;
+    s32 flags;
+} Entry;
+
+extern Entry D_00DBBEA0[];
+extern u32 D_002E8484;
+extern void func_0025F000(void *);
+
+/* Release an entry and move the last one into its place. */
+void func_00272820(u32 index) {
+    u32 last;
+
+    if (index < D_002E8484) {
+        D_00DBBEA0[index].key = 0xFFFFFFFF;
+        func_0025F000(D_00DBBEA0[index].data);
+        D_00DBBEA0[index].data = 0;
+        D_00DBBEA0[index].flags = 0;
+        last = D_002E8484 - 1;
+        if (index < last) {
+            D_00DBBEA0[index].key = D_00DBBEA0[last].key;
+            D_00DBBEA0[index].data = D_00DBBEA0[last].data;
+            D_00DBBEA0[last].data = 0;
+            D_00DBBEA0[index].flags = D_00DBBEA0[last].flags;
+            D_00DBBEA0[last].key = 0xFFFFFFFF;
+            D_00DBBEA0[last].flags = 0;
+        }
+        D_002E8484 = last;
+    }
+}
