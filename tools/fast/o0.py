@@ -235,7 +235,7 @@ class Decompiler:
                 state.calls.remove(call)
         return value
 
-    def address(self, state, operand):
+    def address(self, state, operand, grouped=False):
         """(base expression, offset) of a memory operand."""
         if m := re.fullmatch(r"%lo\((\w+)(?: \+ (0x\w+))?\)\((\$\w+)\)", operand):
             state.fresh.pop(m.group(3), None)
@@ -247,10 +247,15 @@ class Decompiler:
         if m.group(2) in ("$fp", "$sp"):
             return E("fp", 0), offset
         base = self.get(state, m.group(2))
+        if base.kind == "bin" and base.a[0] == "+" and offset < 0:
+            # lui, addu, negative offset: the assembler's way past 0x7fff
+            for high, rest in ((base.a[1], base.a[2]), (base.a[2], base.a[1])):
+                if high.kind == "k" and high.a[0] and not high.a[0] & 0xFFFF and rest.kind != "k":
+                    return rest, high.a[0] + offset
         if base.kind == "k":
             return K(0), signed(base.a[0] & 0xFFFFFFFF) + offset
         if base.kind == "bin" and base.a[0] == "+" and base.a[2].kind == "k" and base.a[2].a[0] >= 0 \
-                and "keepadd" not in self.style and (not offset or "foldadd" in self.style or not (
+                and "keepadd" not in self.style and not grouped and (not offset or "foldadd" in self.style or not (
                     base.a[1].kind == "load" and base.a[1].a[0].kind == "sym")):
             # (an access at an offset from a sum was written as a member of a pointer
             # expression: one member chain would have been a single offset)
@@ -352,6 +357,9 @@ class Decompiler:
             op, x, y = e.a
             if e.t == "ptr":
                 return self.pointer(e)
+            # shifting what a routine returned takes a copy of it first; multiplying does not
+            if op == "<<" and x.kind == "cast" and x.a[0] == "u32" and y.kind == "k":
+                op, y = "*", K(1 << y.a[0])
             # gcc turns a - (b + k) into (a - k) - b
             if op == "-" and x.kind == "bin" and x.a[0] == "-" and x.a[2].kind == "k" and y.kind != "k" \
                     and "minus" not in self.style:
@@ -578,7 +586,9 @@ class Decompiler:
     def store(self, state, out, op, ops):
         t = STORES[op]
         value = self.get(state, ops[0])
-        base, offset = self.address(state, ops[1])
+        # a store through a sum of its own (addiu, then a store): a member of a
+        # structure inside the one pointed to, or "grouped" would have folded it
+        base, offset = self.address(state, ops[1], grouped="grouped" in self.style)
         if op == "swc1" and value.kind == "bits" and value.a[0].kind == "cast":
             # an int made from a float and stored without leaving the FPU
             t, value = "s32", value.a[0]
@@ -1010,6 +1020,8 @@ class Decompiler:
             return E("cast", "s32", wide(x), t="s32", seq=seq)
         if name == "litodp":
             return E("cast", "double", x, t="f64", seq=seq)
+        if name == "fptoui":
+            return E("cast", "u32", x, t="u32", seq=seq)
         if name == "dpcmp":
             return E("dpcmp", wide(x), wide(args[1]), seq=seq)
         raise Give("libgcc " + name)
@@ -1188,7 +1200,7 @@ class Decompiler:
             raise Give("backward branch outside a loop")
         nxt = i + 2 if i + 1 < len(self.f.ins) and self.f.ins[i + 1][1] == "nop" else i + 1
         self.flush(state, out)
-        if found := self.compare_chain(i, state):
+        if found := self.compare_chain(i, state) or self.one_range(i, goal, nxt, state):
             return self.cases(found, end, out, ctx)
         if "nograph" not in self.style and (found := self.graph(i, jump, goal, nxt, end, state)):
             return self.then(*found, end, out, ctx)
@@ -1596,18 +1608,25 @@ class Decompiler:
                 or op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register
 
         ins = self.f.ins
-        if test(i)[0] != "beq" and ins[i][1] not in ("bltz", "bgez", "blez", "bgtz"):
+        start = i
+        # a tree that begins with a limit: `slti t, value, N; beqz t, ...`
+        limit = ins[i - 1][1] == "slti" and ins[i][1] in ("beqz", "beq") and ins[i][2][0] == ins[i - 1][2][0]
+        if limit:
+            start, register = i - 1, ins[i - 1][2][1]
+        elif test(i)[0] != "beq" and ins[i][1] not in ("bltz", "bgez", "blez", "bgtz"):
             return None
-        register = ins[i][2][0]
+        else:
+            register = ins[i][2][0]
         value = state.reg.get(register)
-        if value is None or ins[i][1] != "beq" and ins[i][1] != "beqz" and value.kind not in ("load", "var"):
+        if value is None or (limit or ins[i][1] != "beq" and ins[i][1] != "beqz") and value.kind not in ("load", "var"):
             return None
         cases, default, finished = {}, None, i
-        paths = [i]
+        # each path of the tree knows what the value can still be: [low, high)
+        paths = [(start, None, None)]
+        ranges, ends, jumps = [], [], []
         constants = {r: e.a[0] for r, e in state.reg.items() if e.kind == "k"}
-        first = True
         while paths:
-            p = paths.pop(0)
+            p, low, high = paths.pop(0)
             while True:
                 if p >= self.f.end:
                     return None
@@ -1626,31 +1645,85 @@ class Decompiler:
                 elif op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register and p + 1 < self.f.end \
                         and ins[p + 1][1] in ("beqz", "bnez") or op in ("bltz", "bgez", "blez", "bgtz") \
                         and ops[0] == register:
-                    if op.startswith("s"):
+                    # the values on the branch taken, and on the one falling through
+                    less = None
+                    if op == "slti":
+                        less = int(ops[2], 0)
                         p += 1
-                    goal = self.target(p)
-                    if tests(goal):
-                        paths.append(goal)
-                    elif default not in (None, goal):
-                        return None
+                        below = ins[p][1] == "bnez"
+                    elif op.startswith("s"):
+                        p += 1
+                        below = None
                     else:
-                        default = goal
+                        less, below = {"bltz": (0, True), "bgez": (0, False),
+                                       "blez": (1, True), "bgtz": (1, False)}[op]
+                    goal = self.target(p)
+                    under = (low, less if high is None or less is not None and less < high else high)
+                    over = (less if low is None or less is not None and less > low else low, high)
+                    taken, fall = (under, over) if below else (over, under)
+                    if less is None or below is None:
+                        taken = fall = (None, None)
+                    if tests(goal) and not (ins[goal][1] == "b" and None not in taken):
+                        paths.append((goal, *taken))
+                    else:
+                        ranges.append((goal, *taken))
+                    low, high = fall
                     p += 2
                 elif op in ("b", "j"):
-                    if default not in (None, self.target(p)):
-                        return None
-                    default = self.target(p)
+                    ends.append((self.target(p), low, high))
+                    jumps.append(p)
                     finished = max(finished, p + 2)
                     break
                 else:
                     return None
-        if default is None or not cases:
+        # the default is where the values without limits go
+        open_ends = {goal for goal, low, high in ends + ranges if low is None or high is None}
+        if len(open_ends) == 2:
+            # a default that only breaks: reached by a jump, or walked through
+            for body in list(open_ends):
+                if ins[body][1] == "b" and self.target(body) in open_ends:
+                    other = self.target(body)
+                    ends = [(body if goal == other else goal, low, high) for goal, low, high in ends]
+                    ranges = [(body if goal == other else goal, low, high) for goal, low, high in ranges]
+                    open_ends = {body}
+                    finished = max([p + 2 for p in jumps if p != body], default=i)
+                    break
+        if len(open_ends) > 1:
+            return None
+        default = open_ends.pop() if open_ends else ends[0][0] if ends else None
+        listed = {n for values in cases.values() for n in values}
+        for goal, low, high in ends + ranges:
+            if goal != default:
+                if low is None or high is None or high - low > 8:
+                    return None
+                values = [n for n in range(low, high) if n not in listed]
+                if values:
+                    cases.setdefault(goal, []).extend(values)
+                    listed.update(values)
+        if default is None or not cases or limit and sum(map(len, cases.values())) < 3:
             return None
         if value.kind in ("cmp", "not", "&&", "||", "dpcmp") \
-                or "nochain" in self.style and list(cases.values()) == [[0]]:
+                or "nochain" in self.style and [len(v) for v in cases.values()] == [1]:
             return None
         state.fresh.pop(register, None)
         return cases, value, default, finished
+
+    def one_range(self, i, goal, nxt, state):
+        """A switch whose only cases are one range: `slti N, beqz default;
+        slti M, bnez default; b body` on one loaded value."""
+        ins = self.f.ins
+        at = [k for k in range(nxt, self.f.end) if ins[k][1] != "nop"][:3]
+        if len(at) < 3 or ins[i][1] not in ("beq", "beqz") or ins[i - 1][1] != "slti" \
+                or [ins[at[0]][1], ins[at[1]][1], ins[at[2]][1]] not in (["slti", "bnez", "b"], ["slti", "bne", "b"]):
+            return None
+        register, high = ins[i - 1][2][1], int(ins[i - 1][2][2], 0)
+        value, low = state.reg.get(register), int(ins[at[0]][2][2], 0)
+        body = self.target(at[2])
+        if ins[at[0]][2][1] != register or value is None or value.kind not in ("load", "var") \
+                or self.target(at[1]) != goal or body != at[2] + 2 or not low < high <= low + 8:
+            return None
+        state.fresh.pop(register, None)
+        return {body: list(range(low, high))}, value, goal, body
 
     def cases(self, found, end, out, ctx):
         cases, value, default, first = found
@@ -1779,6 +1852,9 @@ class Decompiler:
         for where in self.gotos:
             if f"L{where}" not in written and (where == self.f.end or self.after(where) == self.f.end):
                 body.append(f"L{where}:;")
+            elif f"L{where}" not in written:
+                # no statement starts there: a jump to the very next instruction
+                body = [line.replace(f"goto L{where};", f"goto L{where}; L{where}:;") for line in body]
         return self.render(body)
 
     def render(self, body):
@@ -2123,6 +2199,31 @@ def rewritten(text, style):
         text = re.sub(r"(?m)^    u8 pad\w+;\n", "", text)
     if "short" in style:        # the shifts of a conversion to short
         text = re.sub(r"\(\(\(\(s32\)\((.+?)\)\) \* 0x10000\) >> 16\)", r"((s16)(\1))", text)
+    if "chain" in style:        # b = a = value, of structures
+        text = re.sub(r"(?m)^( +)(M\(Block\d+, \w+, \w+\)) = (.+);\n +(M\(Block\d+, \w+, \w+\)) = \2;$",
+                      r"\1\4 = \2 = \3;", text)
+    if "emptythen" in style:    # `if (a) {} else if (b)`: the empty arm jumps to the end of the chain
+        text = re.sub(r"(?m)^( +)if \((.*)\) (?:break|continue);\n\1if \(", r"\1if (\2) {\n\1} else if (", text)
+    if "whilenot" in style:     # a test that leaves at the top of an endless loop is its condition
+        text = re.sub(r"(?m)^( +)for \(;;\) \{\n +if \((.*)\) (?:\{\n +break;\n +\}|break;)$",
+                      r"\1while (!(\2)) {", text)
+    if "swapcmp" in style:     # `v > x` and `x < v` load their sides in the order written
+        text = re.sub(r"(?m)^( +)(while|if) \(!\(\(u32\)(.*) < (\w+)\)\) \{$", r"\1\2 (!(\4 > (u32)\3)) {", text)
+    if "ptrdiff" in style:     # a shifted difference of addresses was a difference of pointers
+        text = re.sub(r"\(\((\w+) - (\([^()]*\)|\w+)\) >> ([123])\)",
+                      lambda m: f"(({['s16', 's32', 'long long'][int(m[3]) - 1]} *){m[1]} - ({['s16', 's32', 'long long'][int(m[3]) - 1]} *){m[2]})",
+                      text)
+    if "times" in style:       # a big element is a product, shifted before the base is loaded
+        text = re.sub(r"\(s32\)\(\(u8 \*\)&\(\(struct \{ u8 b\[(0x[0-9a-f]+|\d+)\]; \} \*\)\((M\(s32, \w+, \w+\))\)\)\[(\w+)\]\)",
+                      r"(((\3) * \1) + \2)", text)
+    if "labelfirst" in style:  # a label ahead of `default:` costs no `nop`
+        text = re.sub(r"(?m)^( +)default:\n( +)(L\w+):;$", r"\2\3:;\n\1default:", text)
+    if "orgoto" in style:
+        text = or_goto(text)
+    if "postinc" in style:     # `a[n] = x; n++;` as one statement: the address of n is taken first
+        text = re.sub(r"(?m)^( +)(\w+)\[(\w+)\] = (.*);\n +\3 = \(\3 \+ 1\);$", r"\1\2[\3++] = \4;", text)
+    if "breakfirst" in style:
+        text = break_first(text)
     if "blockindex" in style:   # a structure copied from an element: its address is worked out first
         text = re.sub(r"(?m)(= )M\(Block(\d+), (\w+), (\w+)\);$",
                       lambda m: f"{m[1]}((Block{m[2]} *){m[3]})[{int(m[4], 0) // int(m[2])}];"
@@ -2138,6 +2239,8 @@ def rewritten(text, style):
         else:
             text = members(text)
     if "increment" in style:
+        # a signed member counted up is loaded unsigned
+        text = re.sub(r"(?m)^( +)M\(s(8|16), (.+?)\) = \(\(M\(u\2, \3\)\) ([+-]) 1\);$", r"\1M(s\2, \3)\4\4;", text)
         text = re.sub(r"(?m)^( +)(\*\(\w+ \*\).+?|M\(.+?\)) = \(\(\2\) ([+-]) 1\);$", r"\1(\2)\3\3;", text)
     if "uconst" in style:       # a constant with the top bit set, built unsigned
         text = re.sub(r"M\(s32, (.*\) = 0x[89a-f][0-9a-f]{7};)$", r"M(u32, \1", text, flags=re.M)
@@ -2183,6 +2286,42 @@ def members_in_registers(text):
         new = f"(({{ register s32 b = {m[2]}; b; }}) + ({{ ({text[m.end():end - 1]}) * {m[1]}; }}))"
         start = m.start() - 5 if text[:m.start()].endswith("(s32)") else m.start()
         text = text[:start] + new + text[end + 1:]
+    return text
+
+
+def break_first(text):
+    """A loop whose whole body is one `if` leaves first: `if (!c) break;`."""
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        head = re.match(r"( +)while \(.*\) \{$", lines[i])
+        if head and i + 1 < len(lines):
+            inner = head[1] + "    "
+            test = re.match(re.escape(inner) + r"if \((.*)\) \{$", lines[i + 1])
+            end = next((k for k in range(i + 2, len(lines)) if lines[k] in (inner + "}", inner + "} else {")), None)
+            if test and end and lines[end] == inner + "}" and end + 1 < len(lines) and lines[end + 1] == head[1] + "}":
+                body = [line[4:] for line in lines[i + 2:end]]
+                lines[i + 1:end + 1] = [inner + f"if (!({test[1]})) break;", *body]
+        i += 1
+    return "\n".join(lines)
+
+
+def or_goto(text):
+    """`if (a != k) { if (!b) goto L; } body } L:` is `if (a == k || b) { body }`."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        head = re.match(r"( +)if \((\w+) != (\w+)\) \{$", line)
+        if not head or i + 3 >= len(lines):
+            continue
+        skip = re.match(re.escape(head[1]) + r"    if \(!\((.*)\)\) goto (\w+);$", lines[i + 1])
+        if not skip or lines[i + 2] != head[1] + "}":
+            continue
+        label = next((k for k in range(i + 3, len(lines)) if lines[k].strip() == f"{skip[2]}:;"), None)
+        if label is None or lines[label - 1] != head[1][4:] + "}":
+            continue
+        body = ["    " + text for text in lines[i + 3:label - 1]]
+        lines[i:label + 1] = [f"{head[1]}if ({head[2]} == {head[3]} || {skip[1]}) {{", *body, head[1] + "}", lines[label - 1]]
+        return or_goto("\n".join(lines))
     return text
 
 
@@ -2253,7 +2392,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "labelfirst", "ptrdiff", "times", "swapcmp", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
