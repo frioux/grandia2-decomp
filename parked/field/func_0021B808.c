@@ -79,7 +79,7 @@ void func_0021B808(S21B808 *obj) {
     model->position[1] = v[1] - part->height;
     new_var = (s32 *) 0x10080C;
     model->position[2] = v[2];
-    ((void (*)(void)) (*new_var))();
+    (*(s32 (**)(void)) 0x10080C)();
     ((void (*)(void)) (*((s32 *) 0x10087C)))();
     ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, model->position);
     ((void (*)(s32, s32, s32, s32)) (*((s32 *) 0x100920)))(0, model->unk14, model->unk18, model->unk1C);
