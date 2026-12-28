@@ -1,4 +1,4 @@
-/* PARKED: one nop short after the call. */
+#pragma oldas
 #pragma nosched
 #include "common.h"
 

@@ -1,7 +1,5 @@
-/* PARKED at score 130: register allocation and instruction order differ. */
+#pragma oldas
 #include "common.h"
-/* parked, score 165: the disc leaves a nop in the delay slot of the first call */
-
 extern s32 D_00236460;
 extern s8 D_00239808;
 extern s8 D_0023980E;
