@@ -100,21 +100,17 @@ extern void func_0010C908(Actor *actor, f32 frames);
 extern void func_00156CA8(Actor *actor, s32 kind);
 
 inline static void SetMotion(Actor *actor, Motion *motion, s32 sound, s32 flags, f32 start) {
-    u32 frames;
-
+    u32 frames = motion->frames;
     if (start < 0.0f) {
         start = 0.0f;
     }
-//P
     actor->unk34 = flags;
     actor->unk30 = flags;
     actor->sound = sound;
     actor->last = start;
     actor->frame = start;
-    actor->motion = motion;
-    frames = actor->motion->frames;
-//E
     actor->end = ((f32) frames) - 1.0f;
+    actor->motion = motion;
 }
 
 void func_00156F70(Actor *actor) {
