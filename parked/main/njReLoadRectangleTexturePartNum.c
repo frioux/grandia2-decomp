@@ -1,4 +1,4 @@
-/* score 385: the disc picks the line length with movz on a copy of the width. */
+/* score 250: the two copies of the width are made in another order. */
 #include "common.h"
 
 /* G: 8 */
@@ -62,8 +62,11 @@ s32 njReLoadRectangleTexturePartNum(u32 number, u8 *data, s32 unused, Rect *rect
         format = tex->format;
         kind = func_00273DF0(tex->group);
         stride = func_00273CF8(&tex->pad18);
+        line = rect->width;
+        if (!line) {
+            line = stride;
+        }
         width = rect->width;
-        line = width ? width : stride;
         switch (format & 0x7F00) {
         case 0x100:
         case 0x300:
@@ -96,7 +99,8 @@ s32 njReLoadRectangleTexturePartNum(u32 number, u8 *data, s32 unused, Rect *rect
     saved24 = tex->unk24;
     saved28 = tex->unk28;
     saved2C = tex->unk2C;
-    thTex_Load_Conv(tex, data + from, (width << 16) | (from & 0xFFFF), image + to, rect);
+    thTex_Load_Conv(tex, data + from, (rect->width << 16) | (from & 0xFFFF), image + to, rect);
+// | (from & 0xFFFF), image + to, rect);
     tex->unk24 = saved24;
     tex->unk28 = saved28;
     tex->unk2C = saved2C;
