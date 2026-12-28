@@ -1,4 +1,4 @@
-/* Not matching yet: score 1930. Differences left: not analysed beyond register
+/* Not matching yet: score 1910. Differences left: not analysed beyond register
  * allocation and the loop layout; written for behaviour. `count` is unset for
  * a `kind` above 2, as on the disc. */
 #include "common.h"
@@ -31,6 +31,7 @@ void func_001A2048(Sheet *sheet);
 #define setTexlist (*(void (**)(Texlist *, Texture *, s32, s32))0x100A20)
 
 void func_001A2980(s32 kind) {
+    s32 size;
     Texture textures[8];
     s32 count;
     s32 used;
@@ -61,7 +62,6 @@ void func_001A2980(s32 kind) {
         s32 *row = D_002373C0;
         s32 n = 0;
         do {
-            s32 size;
             p += 4;
             size = *((s32 *) p);
             if (((*row) * 2) == n) {
@@ -116,7 +116,6 @@ void func_001A2980(s32 kind) {
         while (n < 0x30);
     } else {
         for (i = 6; i >= 0; i--) {
-            s32 size;
             s32 attr;
             s32 width;
             s32 height;
