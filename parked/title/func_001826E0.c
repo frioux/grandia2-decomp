@@ -1,24 +1,23 @@
-/* Parked: score 1402. The disc keeps the addresses of the two globals in saved registers. */
+/* Parked: score 855. The two 16s are in saved registers in the disc. */
 #include "common.h"
 #include "field_draw.h"
 
-extern void * volatile D_0018C7D0;
-extern void * volatile D_0018C7D8;
+extern void * D_0018C7D0;
+extern void * D_0018C7D8;
 extern NJS_TEXANIM D_0018A3D8[8][16];
 extern void *func_00185278(s32 size);
 
 void func_001826E0(void) {
     s32 i;
     s32 j;
+    void *block;
     s32 w;
     s32 h;
 
-    D_0018C7D0 = func_00185278(0x20);
-    D_0018C7D8 = func_00185278(0x74);
-//P
     w = 16;
     h = 16;
-//E
+    D_0018C7D0 = block = func_00185278(0x20);
+    D_0018C7D8 = block = func_00185278(0x74);
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 16; j++) {
             D_0018A3D8[i][j].sx = w;
