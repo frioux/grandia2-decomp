@@ -1,4 +1,4 @@
-/* Score 1150: right length; registers and the order of the setup differ. */
+/* Score 330: two saved registers swapped (the save data and the selling flag), and the order of the setup. */
 #include "common.h"
 
 typedef struct  {
@@ -115,7 +115,11 @@ void func_001C3E78(void) {
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
         D_00238370[2].texid = 13;
         sprite.p.x = window[1].window.x + 120.0f;
-        sprite.p.y = ((D_00239830 != 0x30) ? (window[1].window.y) : (window[2].window.y)) - 48.0f;
+        if (D_00239830 != 0x30) {
+            sprite.p.y = window[1].window.y - 48.0f;
+        } else {
+            sprite.p.y = window[2].window.y - 48.0f;
+        }
         do {
         }
         while (0);
