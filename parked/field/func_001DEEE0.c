@@ -1,4 +1,4 @@
-/* score 240. A branch delay slot and one compare are filled differently. */
+/* score 135. A branch delay slot and one compare are filled differently. */
 #include "common.h"
 
 typedef struct VuVec3 {
@@ -6,7 +6,6 @@ typedef struct VuVec3 {
     f32 y;
     f32 z;
 } VuVec3;
-
 typedef struct MapPolyTri {
     s32 kind;
     f32 v0[3];
@@ -15,9 +14,7 @@ typedef struct MapPolyTri {
     f32 normal[3];
 } MapPolyTri;
 
-/* The height of a triangle's plane under a point, held within its corners on
- * steep ones. */
-static inline f32 Max(f32 a, f32 b) {
+inline static f32 Max(f32 a, f32 b) {
     if (a < b) {
         a = b;
     }
@@ -25,9 +22,20 @@ static inline f32 Max(f32 a, f32 b) {
 }
 
 f32 func_001DEEE0(VuVec3 *a, MapPolyTri *p) {
-    f32 ny, an, dz, z, dx, lo, hi, nx, nz, y, h, mx, mn;
-    s32 unused[4]; /* the original frame has room for it */
-
+    f32 ny;
+    f32 an;
+    f32 dz;
+    f32 z;
+    f32 dx;
+    f32 lo;
+    f32 hi;
+    f32 nx;
+    f32 nz;
+    f32 y;
+    f32 h;
+    f32 mx;
+    f32 mn;
+    s32 unused[4];
     ny = p->normal[1];
     dx = a->x - p->v0[0];
     lo = p->e1[1];
@@ -37,10 +45,9 @@ f32 func_001DEEE0(VuVec3 *a, MapPolyTri *p) {
     nz = p->normal[2];
     y = p->v0[1];
     dz = a->z - p->v0[2];
-
     if (an >= 0.6427876f) {
-        h = -(nx * dx + nz * dz) / ny;
-        return h + y;
+        h = (-((nx * dx) + (nz * dz))) / ny;
+        return y + h;
     }
     z = 0.0f;
     if (an < 0.17f) {
@@ -53,7 +60,7 @@ f32 func_001DEEE0(VuVec3 *a, MapPolyTri *p) {
         }
         return h + y;
     }
-    h = -(nx * dx + nz * dz) / ny;
+    h = (-((nx * dx) + (nz * dz))) / ny;
     mx = z;
     if (z < lo) {
         mx = lo;

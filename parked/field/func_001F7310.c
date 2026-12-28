@@ -1,4 +1,4 @@
-/* score 2705. The colour unpacking and the pointer registers differ. */
+/* score 2640. The colour unpacking and the pointer registers differ. */
 #include "common.h"
 
 typedef struct Part {
@@ -10,7 +10,6 @@ typedef struct Part {
     f32 g;
     f32 b;
 } Part;
-
 typedef struct Anim {
     Part *part;
     s32 color;
@@ -18,7 +17,6 @@ typedef struct Anim {
     f32 to;
     s16 time;
 } Anim;
-
 typedef struct Gimmick {
     u8 unk0[3];
     s8 kind;
@@ -28,9 +26,10 @@ typedef struct Gimmick {
     Anim anim;
 } Gimmick;
 
-static inline void SetColor(Part *p, s32 c, f32 a) {
-    f32 r, g, b;
-
+inline static void SetColor(Part *p, s32 c, f32 a) {
+    f32 r;
+    f32 g;
+    f32 b;
     p->flags |= 0x40;
     r = c & 0xFF;
     c >>= 8;
@@ -43,64 +42,67 @@ static inline void SetColor(Part *p, s32 c, f32 a) {
     p->r = b;
 }
 
-/* Runs one frame of a part fading in a colour, once or back and forth. */
 void func_001F7310(Gimmick *g) {
     switch (g->kind) {
-    case 1: {
-        Anim *a = &g->anim;
-        Part *p = a->part;
-        s32 state = g->state;
-
-        if (state == 0) {
-            if (!(p->flags & 0x40)) {
+        case 1: {
+            Anim *a = &g->anim;
+            Part *p = a->part;
+            s32 state = g->state;
+            if (state == 0) {
+                if (!(p->flags & 0x40)) {
+                    g->state++;
+                    SetColor(p, a->color, a->from);
+                }
+            } else
+                if ((a->time == 0) || (state == 2)) {
+                p->flags &= ~0x40;
+                g->state = 3;
+            } else {
+                f32 d = a->time;
+                a->time--;
+                p->alpha += (a->to - p->alpha) / d;
+            }
+            break;
+        }
+        case 2: {
+            Anim *a = &g->anim;
+            Part *p = a->part;
+            s32 state = g->state;
+            if (state == 0) {
                 g->state++;
-                SetColor(p, a->color, a->from);
-            }
-        } else if (a->time == 0 || state == 2) {
-            p->flags &= ~0x40;
-            g->state = 3;
-        } else {
-            f32 d = a->time;
-
-            a->time--;
-            p->alpha += (a->to - p->alpha) / d;
-        }
-        break;
-    }
-    case 2: {
-        Anim *a = &g->anim;
-        Part *p = a->part;
-        s32 state = g->state;
-
-        if (state == 0) {
-            g->state++;
-            if (!(p->flags & 0x40)) {
-                SetColor(p, a->color, a->from);
-            }
-        } else if (a->time == 0 || state == 1) {
-            p->flags &= ~0x40;
-            g->state = 3;
-        } else {
-            f32 sign = 1.0f;
-            f32 to, from, v;
-
-            to = a->to;
-            if (g->flags & 0x10) {
-                sign = -1.0f;
-            }
-            from = a->from;
-            v = p->alpha + sign * ((to - from) * 0.25f);
-            if (to <= v) {
-                g->flags |= 0x10;
+                do {
+                    if (!(p->flags & 0x40)) {
+                        SetColor(p, a->color, a->from);
+                    }
+                }
+                while (0);
+            } else
+                if ((a->time == 0) || (state == 1)) {
+                p->flags &= ~0x40;
+                g->state = 3;
+            } else {
+                f32 sign = 1.0f;
+                f32 to;
+                f32 from;
+                f32 v;
+                to = a->to;
+                if (g->flags & 0x10) {
+                    sign = -1.0f;
+                }
                 from = a->from;
+                v = p->alpha;
+                v += sign * ((to - from) * 0.25f);
+                if (to <= v) {
+                    g->flags |= 0x10;
+                    from = a->from;
+                }
+                if (v <= from) {
+                    g->flags &= ~0x10;
+                }
+                p->alpha = v;
+                a->time--;
             }
-            if (v <= from) {
-                g->flags &= ~0x10;
-            }
-            p->alpha = v;
-            a->time--;
+            break;
         }
-        break;
-    }
     }
 }

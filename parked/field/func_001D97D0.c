@@ -1,18 +1,15 @@
-/* score 170. One store is in a delay slot here and before the call on the disc. */
+/* score 120. One store is in a delay slot here and before the call on the disc. */
 #include "common.h"
 
-static inline f32 fabsf(f32 x) {
+inline static f32 fabsf(f32 x) {
     f32 r;
-
-    __asm__ volatile("abs.s %0, %1" : "=f"(r) : "f"(x));
+    asm volatile("abs.s %0, %1" : "=f"(r) : "f"(x));
     return r;
 }
-
 typedef struct Model {
     u8 pad0[0x18];
     s32 turn;
 } Model;
-
 typedef struct Chr {
     u8 pad0[8];
     u16 flags;
@@ -28,54 +25,55 @@ typedef struct Chr {
     s16 time;
 } Chr;
 
-#define TURNS(d) ((s32)((double)(d) * 65536.0 / 360.0))
-
-/* Turns a character towards an angle, a step of speed degrees a frame. */
 s32 func_001D97D0(s32 unused, Chr *c, s32 target, s32 speed) {
-    s32 d, dir;
-    s32 unused[8]; /* the frame has room for them */
-
+    s32 d;
+    s32 dir;
+    s32 unused[8];
     if (c->time > 0) {
         c->time--;
-        c->dir = (TURNS(c->step) + c->dir) & 0xFFFF;
+        c->dir = (((s32) ((((double) c->step) * 65536.0) / 360.0)) + c->dir) & 0xFFFF;
         return 1;
     }
     if (c->state == 0x1C) {
         c->flags |= 0x80;
         c->state = 0;
         c->time = 0;
-        c->model->turn = TURNS(target - 180) & 0xFFFF;
-        c->dir = TURNS(target) & 0xFFFF;
+        c->model->turn = ((s32) ((((double) (target - 180)) * 65536.0) / 360.0)) & 0xFFFF;
+        c->dir = ((s32) ((((double) target) * 65536.0) / 360.0)) & 0xFFFF;
         return 0;
     }
     if (speed == 0) {
         c->state = 0;
         c->time = 0;
-        c->model->turn = TURNS(target - 180) & 0xFFFF;
-        c->dir = TURNS(target) & 0xFFFF;
+        c->model->turn = ((s32) ((((double) (target - 180)) * 65536.0) / 360.0)) & 0xFFFF;
+        c->dir = ((s32) ((((double) target) * 65536.0) / 360.0)) & 0xFFFF;
         return 0;
     }
     dir = c->dir;
     c->state = 0x1C;
     c->flags &= ~0x80;
-    d = target - (s32)((double)dir * 360.0 / 65536.0);
+    d = target - ((s32) ((((double) dir) * 360.0) / 65536.0));
     while (d > 360) {
         d -= 360;
     }
-    while (d < -360) {
+    while (d < (-360)) {
         d += 360;
     }
     if (d > 180) {
         d -= 360;
-    } else if (d < -180) {
+    } else
+        if (d < (-180)) {
         d += 360;
     }
-    c->time = __builtin_fabsf((f32)(d / speed));
-    c->dir = (dir + TURNS(d % speed)) & 0xFFFF;
+    c->time = __builtin_fabsf((f32) (d / speed));
+    c->dir = (dir + ((s32) ((((double) (d % speed)) * 65536.0) / 360.0))) & 0xFFFF;
     if (d > 0) {
         c->step = speed;
     } else {
         c->step = -speed;
     }
+    do {
+    }
+    while (0);
     return 1;
 }

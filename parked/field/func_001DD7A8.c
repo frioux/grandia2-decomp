@@ -1,3 +1,4 @@
+/* score 670. */
 #include "common.h"
 
 typedef struct Vec4 {
@@ -6,7 +7,6 @@ typedef struct Vec4 {
     f32 z;
     f32 w;
 } __attribute__((aligned(16))) Vec4;
-
 extern u8 *D_0023A3D4;
 extern s32 *D_00238EE8;
 extern s32 *D_00238EEC;
@@ -15,25 +15,18 @@ extern s32 D_00239E84;
 extern s32 D_00239E88;
 extern s32 D_00246E34;
 
-void func_001DBCC0(Vec4 *, f32 *);
-void func_001DBC90(Vec4 *, f32);
-void func_001DBBD0(Vec4 *, Vec4 *, f32 *);
-void func_001DCD40(Vec4 *, f32);
-void func_001DC7C0(Vec4 *, f32);
-void func_001DD1B0(Vec4 *, f32);
-void func_001DD3D0(Vec4 *, Vec4 *, Vec4 *, f32, f32);
+s32 func_001DBCC0(Vec4 *, f32 *);
+s32 func_001DBC90(Vec4 *, f32);
+s32 func_001DBBD0(Vec4 *, Vec4 *, f32 *);
+s32 func_001DCD40(Vec4 *, f32);
+s32 func_001DC7C0(Vec4 *, f32);
+s32 func_001DD1B0(Vec4 *, f32);
+s32 func_001DD3D0(Vec4 *, Vec4 *, Vec4 *, f32, f32);
 void *func_001DE358(Vec4 *, Vec4 *, f32);
 s32 func_001DDDC8(Vec4 *, Vec4 *, f32);
 void *func_001DE580(Vec4 *, Vec4 *, f32);
 void *func_001DDF58(Vec4 *, Vec4 *, f32);
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
-
-/* score about 600. The pointer to the move is in another register, and a few
- * instructions are ordered otherwise. */
-
-/* Moves a sphere of radius r from pos, changing the move for what is in the
- * way, and returns the kind of the ground it ends on. */
 void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     Vec4 mid;
     Vec4 from;
@@ -86,6 +79,9 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     }
     done = 0;
     count = 0;
+    do {
+    }
+    while (0);
     if (D_00239E84 & 4) {
         count = func_001DE358(&step, &from, r) != 0;
     }
