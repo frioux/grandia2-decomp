@@ -79,7 +79,7 @@ typedef struct sceSifRpcCtrl {
     sceSifQueueData *active_queue;
 } sceSifRpcCtrl;
 extern sceSifRpcCtrl _sceSifRpcData;
-extern volatile s32 D_003FA740;
+extern volatile s32 _sceSifRpcInitDone;
 extern u8 D_114A040[];
 extern u8 D_114A840[];
 extern u8 D_114B040[];
@@ -88,8 +88,8 @@ void _request_end(void *);
 void _request_bind(void *, s32);
 void _request_call(void *, s32);
 void _request_rdata(void *, s32);
-void func_002A6B58(void);
-s32 func_002A6B10(s32);
+void sceSifInitCmd(void);
+s32 sceSifGetSreg(s32);
 void sceSifAddCmdHandler(u32, void *, void *);
 u32 sceSifSendCmd(u32, void *, s32, void *, void *, s32);
 s32 SifGetReg(u32);
@@ -107,13 +107,13 @@ static inline void disable(void) {
 void sceSifInitRpc(s32 mode) {
     u8 *table;
     disable();
-    if (D_003FA740 != 0) {
+    if (_sceSifRpcInitDone != 0) {
         __asm__ volatile("ei");
         return;
     }
-    D_003FA740 = 1;
+    _sceSifRpcInitDone = 1;
     __asm__ volatile("ei");
-    func_002A6B58();
+    sceSifInitCmd();
     disable();
     table = D_114A040;
     _sceSifRpcData.pkt_table = (void *) (((u32) table) | 0x20000000);
@@ -139,7 +139,7 @@ void sceSifInitRpc(s32 mode) {
         cmd->opt = 1;
         sceSifSendCmd(0x80000002, cmd, 0x10, 0, 0, 0);
     }
-    while (func_002A6B10(0) == 0) {
+    while (sceSifGetSreg(0) == 0) {
     }
     SifSetReg(0x80000002, 1);
 }

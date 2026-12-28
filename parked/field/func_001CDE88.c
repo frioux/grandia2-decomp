@@ -44,7 +44,7 @@ extern s8 D_00238A90[];
 extern s32 D_00238A9C;
 extern void *D_00239884;
 extern f32 D_00246CB0[];
-extern Vec D_00246CD8[];
+extern Vec chrLadderWork[];
 extern s32 D_00246D08;
 extern void func_001CB8D8(Model *model, s32 motion, f32 time);
 extern void func_001CB8E8(Model *model, s32 motion);
@@ -54,8 +54,8 @@ extern void func_001CDD18(Model *model, s32 from, s32 to, Vec *out, f32 fromArg,
 extern void *func_001CF4E8(void *trail, s32 back);
 extern void func_001F78D0(Member *m, void *to, s32 flags, f32 time);
 extern void func_001F7988(Member *m, void *to, s32 flags, f32 time);
-extern void func_001F7C30(Vec *position, f32 time);
-extern void func_00207688(s32 arg0, s32 arg1);
+extern void FldMoveCmdGlobalAdd31(Vec *position, f32 time);
+extern void FldInputLockSet(s32 arg0, s32 arg1);
 extern s32 func_00212DB8(void);
 extern void func_00212DC8(s32 arg0, s32 arg1);
 extern void func_00216848(Model *model, s32 arg1, s32 frame, f32 *out, f32 time);
@@ -86,8 +86,8 @@ void func_001CDE88(Member *m, s32 order) {
             func_001CB8E8(m->model, 1);
         {
             f32 base = m->model->pos.y;
-            f32 upper = D_00246CD8[0].y;
-            f32 lower = D_00246CD8[1].y;
+            f32 upper = chrLadderWork[0].y;
+            f32 lower = chrLadderWork[1].y;
             double a;
             double b;
             d = upper - base;
@@ -129,7 +129,7 @@ void func_001CDE88(Member *m, s32 order) {
                 angle = -40.0f;
                 which = 0;
             }
-            p = &D_00246CD8[which];
+            p = &chrLadderWork[which];
             at.x = p->x + (angle * s);
             at.y = p->y;
             at.z = p->z + (angle * c);
@@ -166,7 +166,7 @@ void func_001CDE88(Member *m, s32 order) {
                     at.y = model->pos.y + 180.0f;
                     at.z = model->pos.z;
                     func_00212DC8(0, 1);
-                    func_001F7C30(&at, 5.0f);
+                    FldMoveCmdGlobalAdd31(&at, 5.0f);
                 }
             } else {
                 func_001CB8E8(model, 5);
@@ -196,11 +196,11 @@ void func_001CDE88(Member *m, s32 order) {
         }
             model = m->model;
             y = model->pos.y;
-            low = D_00246CD8[1].y;
+            low = chrLadderWork[1].y;
             do {
         }
         while (0);
-            top = D_00246CD8[0].y;
+            top = chrLadderWork[0].y;
             if (D_00238A9C == 0) {
             if (y == top) {
                 m->state++;
@@ -230,7 +230,7 @@ void func_001CDE88(Member *m, s32 order) {
                         at.y = at.y + (model->pos.y + 180.0f);
                         at.z = at.z + model->pos.z;
                         func_00212DC8(0, 1);
-                        func_001F7C30(&at, 5.0f);
+                        FldMoveCmdGlobalAdd31(&at, 5.0f);
                     }
                     break;
                 }
@@ -317,7 +317,7 @@ void func_001CDE88(Member *m, s32 order) {
                 m->state = 0;
                 m->unkA = 0;
                 if (order == (func_001CBB58() - 1)) {
-                    func_00207688(0, 0);
+                    FldInputLockSet(0, 0);
                 }
             } else {
                 m->timer++;

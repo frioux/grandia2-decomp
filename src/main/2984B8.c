@@ -20,9 +20,9 @@ typedef struct {
 } McRecv;
 
 extern s32 _sceMcCmdNo;
-extern sceSifClientData D_01147B40;
+extern sceSifClientData _sceMcClient;
 extern McName D_01147BF0;
-extern McRecv D_01149100;
+extern McRecv _sceMcRecvBuf;
 char *strncpy(char *, const char *, u32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 
@@ -32,14 +32,14 @@ s32 sceMcGetEntSpace(s32 port, s32 slot, const char *name) {
     if (_sceMcCmdNo != 0) {
         return _sceMcCmdNo;
     }
-    if (D_01147B40.serve == 0) {
+    if (_sceMcClient.serve == 0) {
         return -100;
     }
     D_01147BF0.port = port;
     D_01147BF0.slot = slot;
     strncpy(D_01147BF0.name, name, 0x3FF);
     D_01147BF0.name[0x3FF] = 0;
-    ret = sceSifCallRpc(&D_01147B40, 0x12, 1, &D_01147BF0, 0x414, &D_01149100, 4, NULL, NULL);
+    ret = sceSifCallRpc(&_sceMcClient, 0x12, 1, &D_01147BF0, 0x414, &_sceMcRecvBuf, 4, NULL, NULL);
     if (ret == 0) {
         _sceMcCmdNo = 0x12;
     }

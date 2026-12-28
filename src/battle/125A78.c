@@ -9,16 +9,16 @@ f32 func_00125A78(void) {
     return s / c * 0.57735026f;
 }
 
-extern void func_00127298(BattleCamera *, CameraShot *);
+extern void BtlCamProcOverview(BattleCamera *, CameraShot *);
 extern void func_00127A20(BattleCamera *, CameraShot *);
-extern void func_00127EF8(BattleCamera *, CameraShot *);
-extern void func_00127DF8(BattleCamera *, CameraShot *);
+extern void BtlCamProcChaseUnit(BattleCamera *, CameraShot *);
+extern void BtlCamProcBehindUnit(BattleCamera *, CameraShot *);
 extern void func_00127730(BattleCamera *, CameraShot *);
 extern void func_00127798(BattleCamera *, CameraShot *);
 extern void func_001278F0(BattleCamera *, CameraShot *);
 extern void func_00127A58(BattleCamera *, CameraShot *);
-extern void func_00127610(BattleCamera *, CameraShot *);
-extern void func_00127B48(BattleCamera *, CameraShot *);
+extern void BtlCamProcOverviewInit(BattleCamera *, CameraShot *);
+extern void BtlCamProcTargets(BattleCamera *, CameraShot *);
 
 /* Starts camera shot `kind`, moving there from the current view over `time`
  * frames; with `shot` given, `kind` 0 keeps it. */
@@ -58,13 +58,13 @@ void CameraStart(s32 kind, s32 time, BattleUnit *actor, void (*shot)(BattleCamer
             camera->shot = func_00127A20;
             break;
         case 2:
-            camera->shot = func_00127EF8;
+            camera->shot = BtlCamProcChaseUnit;
             break;
         case 3:
-            camera->shot = func_00127DF8;
+            camera->shot = BtlCamProcBehindUnit;
             break;
         default:
-            camera->shot = func_00127298;
+            camera->shot = BtlCamProcOverview;
             break;
         }
         break;
@@ -84,10 +84,10 @@ void CameraStart(s32 kind, s32 time, BattleUnit *actor, void (*shot)(BattleCamer
         camera->shot = func_00127A20;
         break;
     case 7:
-        camera->shot = func_00127610;
+        camera->shot = BtlCamProcOverviewInit;
         break;
     case 8:
-        camera->shot = func_00127B48;
+        camera->shot = BtlCamProcTargets;
         break;
     }
 }

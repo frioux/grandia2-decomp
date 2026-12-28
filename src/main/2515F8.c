@@ -8,7 +8,7 @@ void func_002515F8(s32 value) {
 
 extern void func_00250720(void);
 extern void func_00251760(void);
-extern void func_00251808(void);
+extern void BtlHudUpdate(void);
 extern s32 func_002518A0(void);
 extern void func_00251918(void);
 extern void func_002519F8(void);
@@ -58,7 +58,7 @@ s32 func_00251608(s32 mode) {
     if (choice == -1) {
         choice = 0;
     }
-    func_00251808();
+    BtlHudUpdate();
     if (D_002E6190 == 1) {
         func_0025EE20();
     }

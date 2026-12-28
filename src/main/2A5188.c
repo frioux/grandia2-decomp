@@ -8,7 +8,7 @@ s32 func_002A5188(void) {
     return 0x1;
 }
 
-s32 func_002A5190(s32 arg0, s32 arg1) {
+s32 kill(s32 arg0, s32 arg1) {
     if (arg0 == 1) {
         Exit(arg1);
     }

@@ -8,10 +8,10 @@ typedef struct {
     I *items;
     u32 count;
 } L;
-extern L *D_002E6D18;
+extern L *gphLightList;
 
 s32 func_002745D8(u32 n) {
-    L *list = D_002E6D18;
+    L *list = gphLightList;
 
     /* one shared "return 0" in front of the body, as on the disc */
     if (list == 0) {

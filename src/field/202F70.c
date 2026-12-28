@@ -54,7 +54,7 @@ typedef struct Desc {
 } Desc;
 
 void func_001D5650(Obj *);
-void func_002028F0(Obj *, Desc *);
+void ChrTenantSetFlagsFromDef(Obj *, Desc *);
 void func_00202A70(s32, Obj *, Desc *);
 void func_001CF6A8(s32, f32 *, s32);
 
@@ -77,7 +77,7 @@ void func_00202F70(Obj *o, Desc *d) {
         o->move[3] = 0.0f;
         o->unkB4 = 0;
         o->unkB8 = 0;
-        func_002028F0(o, d);
+        ChrTenantSetFlagsFromDef(o, d);
         set = o->set;
         func_00202A70(1, o, d);
         m = set->model;

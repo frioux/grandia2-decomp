@@ -16,7 +16,7 @@ s32 func_0027C1D8(s32 *arg0) {
     return 0;
 }
 
-void func_0027C218(s8 *arg0, s32 arg1) {
+void _sceDmaBzero(s8 *arg0, s32 arg1) {
     s32 var_v0;
     s8 *var_a0;
 

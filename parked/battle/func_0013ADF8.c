@@ -66,7 +66,7 @@ extern Flags D_00164F50;
 extern s32 gSpecialBattle;
 extern void func_00126508(void);
 extern void func_0013A110(void);
-extern void func_0013D708(void);
+extern void BtlCmdMenuPointCamCb(void);
 extern void CameraStart(s32, s32, s32, void (*)(void));
 
 static inline void Turn(s32 *remaining, s32 *angle) {
@@ -168,7 +168,7 @@ void func_0013ADF8(void) {
                     CameraStart(8, 0x40, (s32)D_001703A0->unit, 0);
                     break;
                 case 0:
-                    CameraStart(0, 0x40, (s32)D_001703A0->unit, func_0013D708);
+                    CameraStart(0, 0x40, (s32)D_001703A0->unit, BtlCmdMenuPointCamCb);
                     break;
             }
             D_001703A0->camera += 0x10000;

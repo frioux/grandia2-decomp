@@ -43,7 +43,7 @@ typedef struct {
 extern S23B18C *D_0023B18C;
 extern f32 D_0023B1AC;
 extern S223830Cam *func_00212DB8(void);
-extern f32 func_001F23B0(f32);
+extern f32 OccRandSpread(f32);
 extern s32 func_00224278(Vec223958 *, f32 *);
 
 void func_00223958(s32 i) {
@@ -57,9 +57,9 @@ void func_00223958(s32 i) {
     e->active = 1;
     e->unk3 = 4;
     cam = func_00212DB8();
-    pos.x = cam->x + func_001F23B0(D_0023B1AC);
+    pos.x = cam->x + OccRandSpread(D_0023B1AC);
     pos.y = cam->y;
-    pos.z = cam->z + func_001F23B0(D_0023B1AC);
+    pos.z = cam->z + OccRandSpread(D_0023B1AC);
     if (func_00224278(&pos, ground) == 1) {
         e->x = pos.x;
         e->y = ground[0] + 1.0f;

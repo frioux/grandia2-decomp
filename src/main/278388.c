@@ -7,7 +7,7 @@ void func_00278388(void) {
     func_00288318();
 }
 
-s32 func_00278390(void) {
+s32 videoDecSetStream(void) {
     sceMpegAddStrCallback();
     return 1;
 }

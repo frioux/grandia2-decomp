@@ -44,7 +44,7 @@ typedef struct  {
     s32 script;
 } Obj1D4518;
 extern s32 D_00239E84;
-extern s32 D_00239E88;
+extern s32 mapPolyHitFlags;
 extern void func_001D4088(s32 script);
 extern Floor1D4518 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
 extern void func_001CF5F0(void *trail, f32 *pos, s32 frame);
@@ -106,8 +106,8 @@ void func_001D4518(Obj1D4518 *o) {
         if (touch != 0) {
             D_00239E84 = touch;
             o->floor = func_001DE748(o->model->pos, o->vel, o->radius);
-            o->touched = D_00239E88;
-            if (D_00239E88 & 4) {
+            o->touched = mapPolyHitFlags;
+            if (mapPolyHitFlags & 4) {
                 o->vel[0] = 0.0f;
                 o->vel[1] = 0.0f;
                 o->vel[2] = 0.0f;

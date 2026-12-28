@@ -28,7 +28,7 @@ typedef struct  {
 } S2189B8Setting;
 extern u8 *D_00236E44;
 extern u8 *func_001FCDD8(void);
-extern S2189B8Light *func_0021A488(s32);
+extern S2189B8Light *FldPointLightGet(s32);
 extern void func_00218330(f32, f32, f32);
 extern void func_00218380(f32, f32, f32);
 
@@ -48,7 +48,7 @@ void func_002189B8(void) {
     if (base == 0) {
         return;
     }
-    light = func_0021A488(0);
+    light = FldPointLightGet(0);
     setting = &base[index];
     light->enabled = setting->flags & 1;
     light->range = setting->range0;
@@ -57,7 +57,7 @@ void func_002189B8(void) {
     light->colour[2] = setting->colour0[2];
     pitch = setting->pitch;
     yaw = setting->yaw;
-    light = func_0021A488(1);
+    light = FldPointLightGet(1);
     {
         u64 bits = setting->flags;
         light->enabled = (bits & 2) >> 1;
@@ -75,7 +75,7 @@ void func_002189B8(void) {
     light->colour[0] = setting->colour1[0];
     light->colour[1] = setting->colour1[1];
     light->colour[2] = setting->colour1[2];
-    light = func_0021A488(2);
+    light = FldPointLightGet(2);
     new_var = (unsigned long) setting->flags;
     light->enabled = (new_var >> 2) & 1;
     light->range = setting->colour2[0];

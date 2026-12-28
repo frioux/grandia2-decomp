@@ -2,7 +2,7 @@
 
 extern void *D_00238F68;
 
-void func_001E4080(s16 arg0) {
+void OccWake(s16 arg0) {
     void *temp_a0;
 
     if ((arg0 >= 0) && (arg0 < *(s32 *)((u8 *)(D_00238F68) + 0))) {

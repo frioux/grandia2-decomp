@@ -11,7 +11,7 @@ extern s32 _getMacroblockAddressIncrement();
 extern s32 _showBits(s32);
 extern void _flushBuffer(s32);
 extern void _nextStartCode();
-extern s32 func_0028CE08();
+extern s32 _sliceHeader();
 extern s32 Fault_Flag;
 extern s32 mb_width;
 extern s32 _sceMpegDcReset;
@@ -28,7 +28,7 @@ s32 _sliceA0(s32 arg0, s32 *arg1, s32 *arg2, Info *info) {
         return 2;
     }
     _flushBuffer(0x20);
-    temp_s2 = func_0028CE08();
+    temp_s2 = _sliceHeader();
     temp_v0_2 = _getMacroblockAddressIncrement();
     *arg2 = temp_v0_2;
     if (Fault_Flag != 0) {

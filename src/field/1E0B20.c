@@ -15,7 +15,7 @@ void func_001E0B40(void) {
     *D_00238EF8 = 0;
 }
 
-void func_001E0B50(s32 arg0) {
+void EvtAreaSetCount(s32 arg0) {
     *D_00238EF8 = arg0;
 }
 

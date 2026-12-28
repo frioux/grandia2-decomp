@@ -36,7 +36,7 @@ extern M2C_UNK D_002397D0;
 extern M2C_UNK D_002397D8;
 extern u16 D_002397EC;
 extern s32 D_0023A360;
-extern void *D_0023A368;
+extern void *mapModelTable;
 extern M2C_UNK D_00240300;
 extern M2C_UNK D_002410E0;
 extern M2C_UNK D_00241D60;
@@ -379,7 +379,7 @@ loop_61:
             D_002373E4 = (D_002373E4 & 0xFFFFFF7F) | 0x40;
         }
         if (D_002397EC != 0x2000) {
-            var_a1 = D_0023A368;
+            var_a1 = mapModelTable;
             var_lo = var_a1;
             if (D_002397EC == 0x2100) {
                 switch (temp_s7) {                  /* switch 6 */
@@ -414,7 +414,7 @@ loop_61:
 block_109:
                 temp_v1 = M2C_FIELD(var_lo, s32 *, 0x48);
                 if (temp_v1 != 0xFFFFFFFF) {
-                    func_001BBBC8(M2C_FIELD((D_0023A368 + temp_v1), s8 *, 1), var_a1, 0x42200000, 0x43CC0000);
+                    func_001BBBC8(M2C_FIELD((mapModelTable + temp_v1), s8 *, 1), var_a1, 0x42200000, 0x43CC0000);
                 } else {
                     func_001BBBC8(0, var_a1, 0x42200000, 0x43CC0000);
                 }

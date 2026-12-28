@@ -42,7 +42,7 @@ Chr *func_001CEE38(s32);
 
 /* Says whether an enemy can see the leader: in range and inside its field of
  * view. */
-s32 func_001DB398(Obj *o) {
+s32 ChrTenantCanSeeLeader(Obj *o) {
     Vec4 d;
     Model *p;
     f32 ax, az, dist, facing, len, angle, diff;

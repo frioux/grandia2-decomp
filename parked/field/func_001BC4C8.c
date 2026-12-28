@@ -32,7 +32,7 @@ extern void *D_0023A380;
 extern void *D_0023A37C;
 extern void *D_0023A378;
 extern void *D_0023A384;
-extern void *D_0023A368;
+extern void *mapModelTable;
 extern void *D_00236E6C;
 extern void *D_00236E70;
 extern void *D_00236E74;
@@ -194,7 +194,7 @@ s32 func_001BC4C8(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
             FieldHeapFree(data);
-            D_0023A368 = buffer;
+            mapModelTable = buffer;
             FieldReadFree(read);
             D_002378BC++;
         }

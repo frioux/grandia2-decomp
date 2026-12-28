@@ -7,7 +7,7 @@ typedef struct {
 } Vector;
 
 /* the unit vector of the angles (in degrees) `angles->x` and `angles->y` */
-void func_001F3990(Vector *angles, Vector *out) {
+void OccVecToRotStub(Vector *angles, Vector *out) {
     s32 yaw = (s32) (angles->x * 65536.0 / 360.0);
     s32 pitch = (s32) (angles->y * 65536.0 / 360.0);
     f32 a = (*(f32 (**)(s32)) 0x100A44)(pitch);

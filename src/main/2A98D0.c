@@ -115,15 +115,15 @@ typedef struct sceSifDmaData {
 } sceSifDmaData;
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 extern sceSifResetPkt D_114CB40;
-void func_002A4D30(void);
+void sceSifStopDma(void);
 s32 SifGetReg(u32);
 void sceSifWriteBackDCache(void *, s32);
 s32 SifSetReg(s32, s32);
-s32 func_002A99B0(char *arg0, s32 arg1) {
+s32 sceSifResetIop(char *arg0, s32 arg1) {
     sceSifDmaData dma;
     s32 addr;
     s32 i;
-    func_002A4D30();
+    sceSifStopDma();
     addr = SifGetReg(0x80000000);
     D_114CB40.arg = arg1;
     for (i = 0; arg0[i] != 0; i++) {

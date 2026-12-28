@@ -52,7 +52,7 @@ extern s32 D_00245960;
 extern s32 D_00245964;
 extern DebugLight *D_0024596C;
 
-f32 func_00214760(LightVector *a, LightVector *b);
+f32 VuVecDot(LightVector *a, LightVector *b);
 f32 func_00214870(f32 value);
 void func_00218330(f32 r, f32 g, f32 b);
 void func_00218348(f32 *r, f32 *g, f32 *b);
@@ -60,7 +60,7 @@ void func_00218380(f32 r, f32 g, f32 b);
 void func_00218398(f32 *r, f32 *g, f32 *b);
 s32 func_0021A460(void);
 void func_0021A470(s32 count);
-DebugLight *func_0021A488(s32 index);
+DebugLight *FldPointLightGet(s32 index);
 f32 fabsf(f32 x);
 
 #define AbsInt (*(s32 (**)(s32))0x101900)
@@ -86,7 +86,7 @@ void DebugLightPage(void) {
     if (D_00236694 >= func_0021A460()) {
         D_00236694 = func_0021A460();
     }
-    D_0024596C = func_0021A488(D_00236694);
+    D_0024596C = FldPointLightGet(D_00236694);
     {
         f32 y = -D_0024596C->dy;
         f32 x = D_0024596C->dx;
@@ -103,7 +103,7 @@ void DebugLightPage(void) {
             v[1].y = 0.0f;
             v[1].z = z;
             v[1].w = 0.0f;
-            scale = func_00214870(func_00214760(&v[1], &v[1]));
+            scale = func_00214870(VuVecDot(&v[1], &v[1]));
             if (z < 0.0f) {
                 D_00245964 = RADIANS_TO_ANGLE(ASin(x * scale));
             } else if (mx < 0.0f) {
@@ -174,7 +174,7 @@ void DebugLightPage(void) {
                     v[1].y = 0.0f;
                     v[1].z = z;
                     v[1].w = 0.0f;
-                    scale = func_00214870(func_00214760(&v[1], &v[1]));
+                    scale = func_00214870(VuVecDot(&v[1], &v[1]));
                     if (z < 0.0f) {
                         D_00245964 = RADIANS_TO_ANGLE(ASin(x * scale));
                     } else if (mx < 0.0f) {

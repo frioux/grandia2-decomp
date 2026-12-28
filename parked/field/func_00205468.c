@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern u16 *D_00236E40;
-extern s32 D_00239DB8;
+extern s32 camField;
 extern void *D_0023A358;
 extern s8 D_002397FD;
 extern s16 D_0023982C;
@@ -13,7 +13,7 @@ extern u8 * D_0023A378;
 extern u8 * D_0023A380;
 extern s32 D_0023A3A4;
 extern s32 FieldMapRequest();
-extern s32 func_00192360();
+extern s32 EvtScnrFlagGet();
 
 void func_00205468(u8 *arg0) {
     u8 *sp10;
@@ -86,9 +86,9 @@ void func_00205468(u8 *arg0) {
     (*(s32 *)((u8 *)(D_0023A358) + 0x18)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x54));
     (*(s32 *)((u8 *)(D_0023A358) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x58));
     *temp_t0 = (*temp_t0 & ~1) | ((temp_a3 & 2) != 0);
-    (*(s32 *)((u8 *)(&D_00239DB8) + 0x54)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x6C));
-    (*(s32 *)((u8 *)(&D_00239DB8) + 0x58)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x70));
-    (*(s32 *)((u8 *)(&D_00239DB8) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x74));
+    (*(s32 *)((u8 *)(&camField) + 0x54)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x6C));
+    (*(s32 *)((u8 *)(&camField) + 0x58)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x70));
+    (*(s32 *)((u8 *)(&camField) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x74));
     (*(s32 *)((u8 *)(D_0023A358) + 0x660)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x78));
     (*(s32 *)((u8 *)(D_0023A358) + 0x664)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x7C));
     (*(u8 *)((u8 *)(D_0023A358) + 0x23)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x82));
@@ -269,5 +269,5 @@ void func_00205468(u8 *arg0) {
     if (!(D_0023A3A4 & 1)) {
         FieldMapRequest((s32) *D_00236E40, -1);
     }
-    D_002397FD = func_00192360(0x8C8);
+    D_002397FD = EvtScnrFlagGet(0x8C8);
 }

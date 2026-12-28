@@ -3,7 +3,7 @@
 extern s32 func_0020DD80();
 extern void *func_00216C98(s32, u8);
 
-void func_001E4838(void *arg0) {
+void OccShakeBegin(void *arg0) {
     s32 temp_v0;
     u8 *new_var;
     void *temp_v0_3;

@@ -15,7 +15,7 @@ typedef struct {
     u32 fade;   /* 0..255, index into the fade rate tables */
 } SdVolumeRequest;
 
-extern s32 D_003F4000[256];
+extern s32 sndVolumeCurve[256];
 
 s32 sdSetVolume(SdVolumeRequest *request) {
     SdHandle *h;
@@ -31,7 +31,7 @@ s32 sdSetVolume(SdVolumeRequest *request) {
         return -9;
     }
     h->userVolume = (request->volume + 1) << 8;
-    h->target = D_003F4000[request->volume ^ 0xFF];
+    h->target = sndVolumeCurve[request->volume ^ 0xFF];
     h->fadeIndex = request->fade;
     return 0;
 }

@@ -20,7 +20,7 @@ extern void func_00260F60(s32);
 extern s32 func_00260F98(s32, s32);
 extern void func_00261020(s32, u8 *);
 extern s32 func_00260340(s32);
-extern void func_002A4770();
+extern void AddDmacHandler();
 extern void func_002A5620(s32);
 
 void func_00260EC8(void) {
@@ -34,6 +34,6 @@ void func_00260EC8(void) {
     D_00820B9C = -1;
     D_00420B08 = -1;
     D_00420B00 = 0;
-    func_002A4770(1, func_00260340, 0);
+    AddDmacHandler(1, func_00260340, 0);
     func_002A5620(1);
 }

@@ -90,7 +90,7 @@ extern s32 D_00246644;
 
 s32 func_001E3B08(void);
 Occasion *func_001E3AA8(s32 index);
-void func_001E4080(s16 index);
+void OccWake(s16 index);
 void func_001E40D8(s16 index);
 void func_001E4128(s16 index);
 s32 func_0020DD80(s16 id);
@@ -147,7 +147,7 @@ void DebugOccPage(void) {
             break;
         case 1:
             if (gFieldPad->held & 0x82) {
-                func_001E4080(D_00236BBC);
+                OccWake(D_00236BBC);
             } else if (gFieldPad->held & 0x40) {
                 func_001E4128(D_00236BBC);
             }

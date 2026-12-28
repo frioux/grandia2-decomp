@@ -19,7 +19,7 @@ typedef struct Character {
 extern Character *func_001F6940(void);
 extern void func_001F6AF8(Character *);
 
-s16 func_001F7BE0(void) {
+s16 FldMoveCmdGlobalAdd23(void) {
     Character *character = func_001F6940();
 
     character->state = 0;
@@ -31,7 +31,7 @@ s16 func_001F7BE0(void) {
     return character->id;
 }
 
-s16 func_001F7C30(f32 *position, f32 arg1) {
+s16 FldMoveCmdGlobalAdd31(f32 *position, f32 arg1) {
     Character *character = func_001F6940();
     character->group = 3;
     character->state = 0;

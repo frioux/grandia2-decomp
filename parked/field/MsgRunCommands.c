@@ -145,7 +145,7 @@ extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
-s32 func_00192360(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 SndManager *func_0019C260(void);
 s32 SndAlloc(s16 sound);
 void SndPlay(s32 handle, s16 sound);
@@ -268,7 +268,7 @@ u32 ScriptVarRead(u8 width, u16 offset);
 void ScriptVarWrite(u8 width, u16 offset, u32 value);
 void ScriptVarClear(s8 arg);
 u8 *MsgVarCommand(u8 *p, s32 width);
-void func_00192308(s32 flag, s32 value);
+void EvtScnrFlagSet(s32 flag, s32 value);
 void func_001925E8(s32 arg);
 void func_00192600(s32 arg);
 void MsgChoiceBegin(void);
@@ -287,21 +287,21 @@ void func_001A2628(void);
 void func_001A3E50(s32 a);
 void func_001B74A8(s32 arg);
 void func_001B7E70(void);
-void func_001B7F60(void);
+void EvtMsgTileGridClear(void);
 s32 func_001C8838(s32 member, u16 arg);
 void func_001C8878(u8 a, s32 member);
 void func_001C8998(Member *m, s32 a, u16 b, s32 c);
 void func_001C9288(Member *m, s32 a, s32 b, s32 c, s32 d);
-void func_001D5100(s32 a, u8 b);
-s32 func_001D5238(u8 a);
+void ChrTenantSetArea(s32 a, u8 b);
+s32 ChrTenantFindById(u8 a);
 s32 func_001D5278(u16 a, u8 b);
-u8 *func_001E3AC8(s32 id);
+u8 *OccFindById(s32 id);
 void func_001E4248(s16 id);
-void func_001E42A8(s32 id, u16 a, u16 b);
-s8 *func_001F2B88(s32 id);
-void func_001F3110(s16 id);
-void func_001F7A48(s32 a, s32 b);
-void func_001F7AB0(s32 a, f32 b);
+void OccMapJumpRequest(s32 id, u16 a, u16 b);
+s8 *OccsFindById(s32 id);
+void OccsWakeById(s16 id);
+void FldMoveCmdGlobalAdd11(s32 a, s32 b);
+void FldMoveCmdGlobalAdd12(s32 a, f32 b);
 s32 func_001FB0E8(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
@@ -349,12 +349,12 @@ void MsgRunCommands(void) {
                     w[1] = w[0] & 0x1FFF;
                     b[1] = flag;
                     if (flag != 0) {
-                        if (func_00192360(w[1]) == 0) {
+                        if (EvtScnrFlagGet(w[1]) == 0) {
                             D_00236E24 -= 4;
                             return;
                         }
                     } else
-                        if (func_00192360(w[1]) != 0) {
+                        if (EvtScnrFlagGet(w[1]) != 0) {
                         D_00236E24 -= 4;
                         return;
                     }
@@ -383,10 +383,10 @@ void MsgRunCommands(void) {
                     func_001E4248(D_00236E12 + b[1]);
                     return;
                 case 1:
-                    func_001F3110(D_00236E12 + b[1]);
+                    OccsWakeById(D_00236E12 + b[1]);
                     return;
                 case 2: {
-                    u8 *actor = func_001E3AC8(D_00236E12 + b[1]);
+                    u8 *actor = OccFindById(D_00236E12 + b[1]);
                     if ((actor != ((void *) 0)) && ((*((u16 *) (actor + 0x16))) & 0x10)) {
                         D_00236E24 -= 3;
                         return;
@@ -394,7 +394,7 @@ void MsgRunCommands(void) {
                     break;
                 }
                 case 3: {
-                    s8 *busy = func_001F2B88(D_00236E12 + b[1]);
+                    s8 *busy = OccsFindById(D_00236E12 + b[1]);
                     if ((busy != ((void *) 0)) && ((*busy) != 0)) {
                         D_00236E24 -= 3;
                         return;
@@ -412,7 +412,7 @@ void MsgRunCommands(void) {
                     found = func_001D5278(w[0], c);
                 }
                 if (found != 0) {
-                    func_001D5100(found, b[0]);
+                    ChrTenantSetArea(found, b[0]);
                 }
                 break;
             }
@@ -450,7 +450,7 @@ void MsgRunCommands(void) {
                     b[1] = *(D_00236E24++);
                     b[2] = *(D_00236E24++);
                     ScriptVarWrite(0, 0x120, b[1]);
-                    func_001FB0E8(func_001D5238(b[2]));
+                    func_001FB0E8(ChrTenantFindById(b[2]));
                     D_00236E24 += 2;
                     return;
                 case 6:
@@ -523,12 +523,12 @@ void MsgRunCommands(void) {
                 func_001B74A8(b[1]);
             } else
                 if (b[0] == 4) {
-                func_001F7A48(0, 0);
-                func_001F7AB0(30, 0.0f);
+                FldMoveCmdGlobalAdd11(0, 0);
+                FldMoveCmdGlobalAdd12(30, 0.0f);
             } else
                 if (b[0] == 5) {
-                func_001F7A48(0, 0);
-                func_001F7AB0(30, 1.0f);
+                FldMoveCmdGlobalAdd11(0, 0);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             } else
                 if (b[0] == 6) {
                 func_001B7E70();
@@ -629,9 +629,9 @@ void MsgRunCommands(void) {
                 if (b[0] == 0) {
                 func_001956E8(0xFF);
                 if (w[0] != 0) {
-                    func_001E42A8(D_00236E12 + w[0], w[1], w[2]);
+                    OccMapJumpRequest(D_00236E12 + w[0], w[1], w[2]);
                 } else {
-                    func_001E42A8(0, w[1], w[2]);
+                    OccMapJumpRequest(0, w[1], w[2]);
                 }
             }
                 break;
@@ -775,8 +775,8 @@ void MsgRunCommands(void) {
                 }
                     D_0023A358->vars[0x3B] = 1;
                     D_0023A358->vars[0x2C4] = 1;
-                    func_00192308(0x8DD, 0);
-                    func_00192308(0x8DF, 1);
+                    EvtScnrFlagSet(0x8DD, 0);
+                    EvtScnrFlagSet(0x8DF, 1);
                     D_0023A358->unk4 = 0;
                     D_0023A358->unk8 = 2000;
                     D_0023A358->unkC = 2000;
@@ -804,7 +804,7 @@ void MsgRunCommands(void) {
                     D_00236DB8.unk6[i] = -1;
                     D_00236DB8.unkA[i] = -1;
                 }
-                    func_00192308(0x8DD, 0);
+                    EvtScnrFlagSet(0x8DD, 0);
                     break;
                 case 0x02: {
                     b[0] = ScriptVarRead(0, 0x11C);
@@ -820,7 +820,7 @@ void MsgRunCommands(void) {
                         m->unk4D[i] = 0;
                         m->unk53[i] = 0;
                     }
-                    func_00192308(0x8DF, 0);
+                    EvtScnrFlagSet(0x8DF, 0);
                     func_001A1E50(0x10);
                     func_001A2628();
                     ScriptVarWrite(0, 0x11C, 0);
@@ -831,8 +831,8 @@ void MsgRunCommands(void) {
                     gFieldMenuOpen = 3;
                     D_00239834->held = 0;
                     D_00239834->pressed = 0;
-                    func_00192308(0x8DE, 0);
-                    func_00192308(0x8DD, 0);
+                    EvtScnrFlagSet(0x8DE, 0);
+                    EvtScnrFlagSet(0x8DD, 0);
                     break;
                 case 0x10:
                     b[1] = *(D_00236E24++);
@@ -894,14 +894,14 @@ void MsgRunCommands(void) {
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                     D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
                     if (b[0] == 0x20) {
-                    func_00192308(0x8DE, 1);
+                    EvtScnrFlagSet(0x8DE, 1);
                     D_00236DB8.unk0 |= w[0];
                     D_00236DB8.unk2 |= w[1];
                 } else {
                     D_00236DB8.unk0 &= ~w[0];
                     D_00236DB8.unk2 &= ~w[1];
                     if ((D_00236DB8.unk0 == 0) && (D_00236DB8.unk2 == 0)) {
-                        func_00192308(0x8DE, 0);
+                        EvtScnrFlagSet(0x8DE, 0);
                     }
                 }
                     break;
@@ -917,7 +917,7 @@ void MsgRunCommands(void) {
                             break;
                         }
                     }
-                    func_00192308(0x8DD, 1);
+                    EvtScnrFlagSet(0x8DD, 1);
                     break;
             }
                 break;
@@ -936,7 +936,7 @@ void MsgRunCommands(void) {
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                 if (D_00236D28[b[0]].handle != (-1)) {
                 (*((s32 (**)(s32, SdStatus *)) 0x10222C))(D_00236D28[b[0]].handle, &stream);
-                if (func_00192360(0x8CA)) {
+                if (EvtScnrFlagGet(0x8CA)) {
                     if (((f32) (stream.position * 1.2)) < w[0]) {
                         if (stream.state != 0) {
                             D_00236E24 -= 4;
@@ -958,17 +958,17 @@ void MsgRunCommands(void) {
                 if (b[0] != 0x80) {
                 func_0019EB10(0);
                 func_0019EB10(1);
-                if (!func_00192360(0x8DF)) {
+                if (!EvtScnrFlagGet(0x8DF)) {
                     func_0019EB10(2);
                     func_0019EB10(3);
                 }
             }
                 if (b[0] == 1) {
-                func_001B7F60();
+                EvtMsgTileGridClear();
                 func_001A08A8(D_00236E78, 0, 0x10000);
             } else
                 if (b[0] != 0x20) {
-                func_001B7F60();
+                EvtMsgTileGridClear();
                 func_001A08A8(D_00236E78, 0, 0x20000);
             }
                 if (b[0] == 0) {

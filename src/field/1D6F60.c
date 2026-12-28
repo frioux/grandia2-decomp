@@ -55,10 +55,10 @@ typedef struct {
     u8 pad50[0x50];
     Motion1D6FD0 *motions[4];
 } Act1D6FD0;
-extern void func_001D71E0(Act1D6FD0 *o, s32 state);
+extern void ChrTenantAiSetMode(Act1D6FD0 *o, s32 state);
 
 /* turns a figure back once its next step would leave the box of its motion */
-s32 func_001D6FD0(Act1D6FD0 *o) {
+s32 ChrTenantCheckLeaveArea(Act1D6FD0 *o) {
     f32 v[4];
     f32 x;
     f32 z;
@@ -94,7 +94,7 @@ s32 func_001D6FD0(Act1D6FD0 *o) {
         }
     }
     if (((o->state != 4) && (o->state != 8)) && (o->state != 10)) {
-        func_001D71E0(o, 3);
+        ChrTenantAiSetMode(o, 3);
         {
             Sub1D6FD0 *p = o->sub;
 

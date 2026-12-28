@@ -20,7 +20,7 @@ typedef struct Vec4 {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 
-f32 func_00214760(Vec4 *, Vec4 *);
+f32 VuVecDot(Vec4 *, Vec4 *);
 f32 func_00214870(f32);
 
 /* Sets the velocity towards a place on the ground, at most n a frame; says
@@ -33,8 +33,8 @@ s32 func_001D9DC8(Mover *o, f32 *tgt, s32 n, s32 k) {
     d.y = 0.0f;
     d.z = tgt[2] - o->model->pos[2];
     d.w = 0.0f;
-    inv = func_00214870(func_00214760(&d, &d));
-    len = (*(f32 (**)(f32))0x101994)(func_00214760(&d, &d));
+    inv = func_00214870(VuVecDot(&d, &d));
+    len = (*(f32 (**)(f32))0x101994)(VuVecDot(&d, &d));
     if ((f32)n < len) {
         o->speed = n;
         o->vel[0] = d.x * inv * n * k;

@@ -87,9 +87,9 @@ extern void func_0010C988(Vec2 *, s32);
 extern void func_0011CE28(Actor *, Actor *, s32);
 extern void func_0011E418(Actor *);
 extern void func_001206A8(Actor *, s32, f32, f32, f32);
-extern void func_00129058(Actor *, f32, f32);
+extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern void func_0012A5B0(Actor *, s32, s32, f32);
-extern void func_0012C2D8(s32, s32, f32, f32);
+extern void PtclBtlDustSpawn(s32, s32, f32, f32);
 extern void func_00138B18(Actor *);
 extern s32 KeyListFind(Actor *, s32, s32);
 extern void SePlay(s32, Vec3 *);
@@ -174,7 +174,7 @@ void func_00151EE8(Actor *actor) {
                     HEADING();
                     if (actor->time < 0x10) {
                         if (actor->time < 6 && !(actor->time & 1)) {
-                            func_0012C2D8(2, 0, actor->position.x, actor->position.z);
+                            PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
                         }
                         func_0012A5B0(actor, actor->angle + 0x4000, 3, actor->side * (1.0f - SIN(actor->time << 10)));
                         if (actor->time < 4) {
@@ -230,7 +230,7 @@ void func_00151EE8(Actor *actor) {
                         (*(void (**)(void))0x10087C)();
                         far *= 0.05f;
                         for (i = 19; i >= 0; i--) {
-                            func_00129058(actor, SIN(actor->angle) * far, COS(actor->angle) * far);
+                            BtlUnitMoveClamped(actor, SIN(actor->angle) * far, COS(actor->angle) * far);
                         }
                         (*(void (**)(void))0x10080C)();
                     } else {

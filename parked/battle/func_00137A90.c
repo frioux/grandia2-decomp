@@ -30,14 +30,14 @@ typedef struct  {
 typedef struct  {
     u8 unk0[0x20];
 } Sprite;
-extern Popup D_0016F950[];
+extern Popup btlHudDamageNums[];
 extern Sprite D_00168320;
 extern Sprite D_00168340;
 extern Sprite D_00168360;
 extern Sprite D_001684E0[];
 extern Sprite D_001685E0[];
 extern Sprite D_00168620;
-extern void func_0010E080(s32, Vec *, Point *);
+extern void UtilWorldToScreen(s32, Vec *, Point *);
 extern s32 func_0010BAF0(s32, s32 *);
 extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
 
@@ -45,7 +45,7 @@ void func_00137A90(void) {
     Glyph glyph;
     s32 digits[8];
     s32 i;
-    Popup *popup = D_0016F950;
+    Popup *popup = btlHudDamageNums;
     glyph.unk8 = 0;
     glyph.unkC = 0;
     for (i = 0; i < 32; i++, popup++) {
@@ -57,7 +57,7 @@ void func_00137A90(void) {
         if ((popup->kind == 0) || (popup->time < 0)) {
             continue;
         }
-        func_0010E080(0, &popup->world, &popup->screen);
+        UtilWorldToScreen(0, &popup->world, &popup->screen);
         color = -1;
         popup->screen.y += 64.0f;
         if ((popup->kind & 0xF) <= 3) {

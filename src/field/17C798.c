@@ -14,8 +14,8 @@ extern s32 D_002397F0;
 extern s32 D_0023981C;
 extern s32 D_00239820;
 extern char D_0023C168[]; /* the cursor mark */
-extern void func_00192308(s32, s32);
-extern s32 func_00192360(s32);
+extern void EvtScnrFlagSet(s32, s32);
+extern s32 EvtScnrFlagGet(s32);
 
 /* "DISP": switches for what is drawn */
 void DebugDispPage(void) {
@@ -98,10 +98,10 @@ void DebugDispPage(void) {
             break;
         case 8:
             if (gFieldPad->pressed & 0xC0) {
-                if (func_00192360(0x8D8) != 0) {
-                    func_00192308(0x8D8, 0);
+                if (EvtScnrFlagGet(0x8D8) != 0) {
+                    EvtScnrFlagSet(0x8D8, 0);
                 } else {
-                    func_00192308(0x8D8, 1);
+                    EvtScnrFlagSet(0x8D8, 1);
                 }
             }
             break;
@@ -116,7 +116,7 @@ void DebugDispPage(void) {
     DebugPrintf(0x2000A, STR_0023C8E8, D_00236490[(flags >> 3) & 1]);
     DebugPrintf(0x2000B, STR_0023C8F8, D_00236490[D_0023980A & 1]);
     DebugPrintf(0x2000C, STR_0023C910, D_002397F0);
-    flag = func_00192360(0x8D8);
+    flag = EvtScnrFlagGet(0x8D8);
     DebugPrintf(0x2000D, STR_0023C920, D_00236490[flag & 1]);
     DebugPrintf(0x2000E, STR_0023C930, D_0023981C);
     DebugPrintf(0x2000F, STR_0023C948, D_00239820);

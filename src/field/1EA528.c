@@ -49,7 +49,7 @@ void func_001E6B88(void *, f32 *);
 void func_001E6940(void *, f32 *);
 ScaleArea *func_001E1B18(s32);
 ScaleFlare *func_0021F738(s16);
-void func_001F1F00(OccEntry *, f32 *);
+void OccInterpVec(OccEntry *, f32 *);
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
@@ -130,7 +130,7 @@ void func_001EA528(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
+        OccInterpVec(o, v);
         switch (((OccScale *)((u8 *)(o) + 0x20))->target) {
         case 0: {
             void *h = func_0020DD80(s->id);

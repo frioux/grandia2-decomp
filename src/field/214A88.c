@@ -22,7 +22,7 @@ s32 func_00214B68(void) {
 }
 
 extern void func_002148A8(f32 *, f32 *);
-extern f32 func_00214760(f32 *, f32 *);
+extern f32 VuVecDot(f32 *, f32 *);
 extern f32 D_00249400;
 extern f32 D_00249404;
 extern f32 D_00249408;
@@ -50,7 +50,7 @@ s32 func_00214B88(f32 *pos, f32 half) {
     z = v[2];
     ax = __builtin_fabsf(v[0]);
     ay = __builtin_fabsf(v[1]);
-    half *= (*(f32 (**)(f32))0x101994)(func_00214760(corner, corner));
+    half *= (*(f32 (**)(f32))0x101994)(VuVecDot(corner, corner));
     if (z + half < 0.0f) {
         return 0;
     }
@@ -89,7 +89,7 @@ s32 func_00214D08(f32 *pos, f32 half) {
     z = v[2];
     ax = __builtin_fabsf(v[0]);
     ay = __builtin_fabsf(v[1]);
-    half *= (*(f32 (**)(f32))0x101994)(func_00214760(corner, corner));
+    half *= (*(f32 (**)(f32))0x101994)(VuVecDot(corner, corner));
     if (z + half < 0.0f) {
         return 0;
     }

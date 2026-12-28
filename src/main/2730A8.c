@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002730A8(u32 arg0) {
+s32 BtlChrTexRemap(u32 arg0) {
     s32 temp_a0;
 
     temp_a0 = (arg0 >> 0x10) & 0x7F00;

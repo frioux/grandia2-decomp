@@ -49,10 +49,10 @@ struct FldMoveCmd;
 struct OccCond;
 struct OccEntry;
 struct ChrObj *func_0020D248(s32);
-struct ChrObj *func_001D51C8(u32);
+struct ChrObj *ChrTenantGet(u32);
 struct GphModel *func_0020DD80(s32);
-void func_001F0B78(s16 *);
-void func_001E3F18(struct OccEntry *);
+void OccAlphaPulseForwardStart(s16 *);
+void OccEnd(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -689,7 +689,7 @@ typedef struct OccEntry {
     u16 unk1E;
     OccParams params;
 } OccEntry;
-void func_001F0B78(s16 *arg0) {
+void OccAlphaPulseForwardStart(s16 *arg0) {
     OccEntry *obj = (OccEntry *)arg0;
     OccAlphaPulse *a = (( OccAlphaPulse *)((u8 *)(obj) + 0x20));
     s32 i;
@@ -702,14 +702,14 @@ void func_001F0B78(s16 *arg0) {
             m = func_0020DD80(a->id + i);
             break;
         case 1:
-            m = *(GphModel **)((u8 *)func_001D51C8(a->id + i) + 0xC);
+            m = *(GphModel **)((u8 *)ChrTenantGet(a->id + i) + 0xC);
             break;
         case 2:
             m = *(GphModel **)((u8 *)func_0020D248(a->id + i) + 0x24);
             break;
         }
         if (m == ((void *)0)) {
-            func_001E3F18(obj);
+            OccEnd(obj);
             return;
         }
         if (obj->flags & 0x200) {

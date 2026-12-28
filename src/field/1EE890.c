@@ -38,7 +38,7 @@ struct GphPart *func_00216C98(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
 struct GphModel *func_0020DD80(s32);
-void func_001EE890(struct OccEntry *);
+void OccObjParamForward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -468,7 +468,7 @@ typedef struct OccQuake {
     f32 strength;
     s32 time;
 } OccQuake;
-extern f32 D_00246F30[];
+extern f32 occObjParamSlots[];
 
 typedef union OccParams {
     u8 raw[0x58];
@@ -526,7 +526,7 @@ typedef struct OccEntry {
 } OccEntry;
 
 void func_0021C900(GphModel *, s32);
-void func_001EE890(OccEntry *o) {
+void OccObjParamForward(OccEntry *o) {
     OccObjParam *s = (( OccObjParam *)((u8 *)(o) + 0x20));
     GphModel *m;
     s32 i;
@@ -552,13 +552,13 @@ void func_001EE890(OccEntry *o) {
         }
         case 2: {
             GphModel *e = func_0020DD80((( OccObjParam *)((u8 *)(o) + 0x20))->id);
-            D_00246F30[s->slot] = e->cullSphere[3];
+            occObjParamSlots[s->slot] = e->cullSphere[3];
             e->cullSphere[3] = s->value;
             break;
         }
         case 3: {
             GphModel *e = func_0020DD80((( OccObjParam *)((u8 *)(o) + 0x20))->id);
-            e->cullSphere[3] = D_00246F30[s->slot];
+            e->cullSphere[3] = occObjParamSlots[s->slot];
             break;
         }
         }

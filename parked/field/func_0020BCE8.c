@@ -37,9 +37,9 @@ extern void func_00207AB0(s32, s32, void *);
 extern s32 func_00207AF8(s32);
 extern void *func_00208910(S248584 *, s32);
 extern void func_002093F8(S239F20 *);
-extern void func_00233048(void *, s32, S20BCE8File *);
+extern void FileChunkParse(void *, s32, S20BCE8File *);
 extern u32 *func_00209E78(s32);
-extern S20BCE8Object *func_00209EE0(void *, s32);
+extern S20BCE8Object *VuMtxMul(void *, s32);
 extern s32 func_00234278(void *);
 
 S20BCE8Object *func_0020BCE8(s32 noTexture, s32 unused, s32 index) {
@@ -64,7 +64,7 @@ S20BCE8Object *func_0020BCE8(s32 noTexture, s32 unused, s32 index) {
     (*((void (**)(s32)) 0x100004))(file);
     file = 0;
     func_002093F8(&D_00239F20[index]);
-    func_00233048(buffer, sectors << 11, D_00248130);
+    FileChunkParse(buffer, sectors << 11, D_00248130);
     handle = 0;
     next = D_00248130->chunks;
     end = next + D_00248130->count;
@@ -78,7 +78,7 @@ S20BCE8Object *func_0020BCE8(s32 noTexture, s32 unused, s32 index) {
             chunk = next++;
         }
         if (chunk->tag == 0x4D434A4E) {
-            object = func_00209EE0(chunk->data, handle);
+            object = VuMtxMul(chunk->data, handle);
             object->texture = texture;
             object->parts = (S20BCE8Part *) func_00209E78(0x20);
             object->unk10 = func_00209E78(0x20);

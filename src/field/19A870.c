@@ -40,12 +40,12 @@ extern s8 D_0023718C;
 extern s8 D_0023718D;
 extern u8 D_0023718F;
 
-Actor *func_001D5238(u8 index);
+Actor *ChrTenantFindById(u8 index);
 Party *func_001FCDD8();
 Effect *func_0020DDB8(u8 index);
 Object *func_0020D248(s32);
 s32 func_002075C0(s32, s32, s32);
-void func_00207688(s32, s32);
+void FldInputLockSet(s32, s32);
 
 void func_0019A870(Screen *screen) {
     u32 i;
@@ -66,7 +66,7 @@ void func_0019A870(Screen *screen) {
             u8 *slot = D_00237128 + who;
 
             if (screen->mode == 0) {
-                Actor *actor = func_001D5238(party->member[*slot].index);
+                Actor *actor = ChrTenantFindById(party->member[*slot].index);
 
                 if (actor != 0) {
                     Effect *effect;
@@ -91,5 +91,5 @@ void func_0019A870(Screen *screen) {
             D_0023718F++;
         }
     }
-    func_00207688(0, 1);
+    FldInputLockSet(0, 1);
 }

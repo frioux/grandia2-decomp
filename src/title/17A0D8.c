@@ -28,7 +28,7 @@ void func_0017A100(s32 arg0) {
     }
 }
 
-s32 func_0017A198(s32 arg0) {
+s32 EvtScnrInputUpdate(s32 arg0) {
     void *temp_s1;
     temp_s1 = D_00187B28 + (arg0 * 0x5C);
     if (((*((s32 *) (((u8 *) temp_s1) + 0x50))) != 0) && ((*((s32 (**)(s32)) 0x1002A0))(arg0) == 0)) {

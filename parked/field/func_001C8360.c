@@ -40,7 +40,7 @@ typedef struct {
 } Pack1C8360;
 
 extern Pack1C8360 *D_0023A358;
-extern Item1C8360 *D_0023A368;
+extern Item1C8360 *mapModelTable;
 extern Member1C8360 *D_0023A360;
 extern s32 func_001C7F50(Use1C8360 *use, s32 member);
 extern void func_001C6DE8(Use1C8360 *use, s32 member);
@@ -49,14 +49,14 @@ extern void func_001C6DE8(Use1C8360 *use, s32 member);
 s32 func_001C8360(s16 id, s32 member) {
     Use1C8360 use;
     Pack1C8360 *pack = D_0023A358;
-    Item1C8360 *item = &D_0023A368[id];
+    Item1C8360 *item = &mapModelTable[id];
     Member1C8360 *m = &D_0023A360[member];
 #define count pack->count
     Effect1C8360 *effect;
     s32 rate;
 
     if (count[id] != 0 && item->effect != 0xFFFFFFFF) {
-        effect = (Effect1C8360 *)((u8 *)D_0023A368 + item->effect);
+        effect = (Effect1C8360 *)((u8 *)mapModelTable + item->effect);
         if (effect->kind == 1 && (m->status & 0x80)) {
             if (!(effect->unk16 & 0x80)) {
                 return -1;

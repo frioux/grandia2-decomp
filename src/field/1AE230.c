@@ -54,7 +54,7 @@ extern s32 D_002373A0[];
 extern MovingWindow *D_0023848C;
 extern u16 D_002397EC;
 extern Member *D_0023A360;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern Set *D_0023A374;
 extern Entry *D_0023A37C;
 extern Row *D_0023A380;
@@ -96,7 +96,7 @@ void func_001AE230(void) {
         break;
     }
     if (D_002397EC != 0x1000) {
-        Item *item = D_0023A368;
+        Item *item = mapModelTable;
         Set *set = D_0023A374;
         Entry *entry = D_0023A37C;
         Row *row = D_0023A380;

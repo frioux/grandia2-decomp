@@ -3,7 +3,7 @@
 extern void func_001A08A8(s32, s32, s32);
 extern s32 D_00236E78;
 extern s32 D_00236E7C;
-extern s32 func_00192360(s32);
+extern s32 EvtScnrFlagGet(s32);
 extern s32 D_002397C8;
 
 void func_0019EAD8(void) {
@@ -14,7 +14,7 @@ void func_0019EAD8(void) {
 void func_0019EB10(s32 arg0) {
     (*(s32 (**)(s32 *))0x100A14)(&D_002397C8);
     (*(s32 (**)(s32, s32, s32, s32))0x1008C8)(arg0, D_00236E78, 0x40000000, 0);
-    if (func_00192360(0x8DF) != 0) {
+    if (EvtScnrFlagGet(0x8DF) != 0) {
         (*(s32 (**)())0x1008C8)(arg0 + 2, D_00236E7C, 0x40000000, 0);
         return;
     }

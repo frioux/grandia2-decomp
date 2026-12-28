@@ -28,7 +28,7 @@ typedef struct {
     s32 width;
 } Rect;
 
-extern TexList *D_002E6D18[];
+extern TexList *gphLightList[];
 extern Tex *func_002745D8(u32);
 extern u8 *thTex_Get_Image(Tex *);
 extern s32 func_00273DF0(s32);
@@ -53,7 +53,7 @@ s32 njReLoadRectangleTexturePartNum(u32 number, u8 *data, s32 unused, Rect *rect
     u32 saved28;
     u32 saved2C;
 
-    if (!D_002E6D18[0] || number >= D_002E6D18[0]->count) {
+    if (!gphLightList[0] || number >= gphLightList[0]->count) {
         return -1;
     }
     tex = func_002745D8(number);

@@ -20,8 +20,8 @@ struct GphPart *func_00216C98(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
 struct GphModel *func_0020DD80(s32);
-void func_001E3F18(struct OccEntry *);
-void func_001ECDD8(struct OccEntry *);
+void OccEnd(struct OccEntry *);
+void OccPartFlipStart(struct OccEntry *);
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
 typedef f32 FMATRIX[4][4];
@@ -461,7 +461,7 @@ typedef struct OccEntry {
     OccParams params;
 } OccEntry;
 
-void func_001ECDD8(OccEntry *o) {
+void OccPartFlipStart(OccEntry *o) {
     OccPartFlip *s = (OccPartFlip *) (((u8 *) o) + 0x20);
     s32 i;
     GphPart *n;
@@ -470,7 +470,7 @@ void func_001ECDD8(OccEntry *o) {
     }
     while (0);
     if (s->model == 0) {
-        func_001E3F18(o);
+        OccEnd(o);
         return;
     }
     s->wait = s->period + 1;
@@ -497,5 +497,5 @@ void func_001ECDD8(OccEntry *o) {
         }
         i++;
     }
-    ((s32 (*)(OccEntry *)) func_001E3F18)(o);
+    ((s32 (*)(OccEntry *)) OccEnd)(o);
 }

@@ -27,15 +27,15 @@ typedef struct {
     Pair pairs[32];
 } Slot;
 
-extern Slot *func_001F2B68(s32);
-extern void func_001F2BC8(s32);
+extern Slot *OccsGet(s32);
+extern void OccsSetCount(s32);
 
-void func_00201FE8(MapRecord94 *records, s32 count) {
+void OccsLoad(MapRecord94 *records, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {
         MapRecord94 *from = &records[i];
-        Slot *to = func_001F2B68(i);
+        Slot *to = OccsGet(i);
         s32 j;
 
         to->unk0 = 0;
@@ -50,5 +50,5 @@ void func_00201FE8(MapRecord94 *records, s32 count) {
             to->pairs[j].b = from->second[j];
         }
     }
-    func_001F2BC8(i);
+    OccsSetCount(i);
 }

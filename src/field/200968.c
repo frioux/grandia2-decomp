@@ -37,7 +37,7 @@ typedef struct Holder {
 } Holder;
 
 void *func_0020DD80(s32);
-Holder *func_001D51C8(s32);
+Holder *ChrTenantGet(s32);
 Holder *func_0020D248(s32);
 void func_002183D0(Light *, void *, s32);
 
@@ -64,7 +64,7 @@ void func_00200968(Light *o, Desc *d) {
         follow = func_0020DD80(d->number);
         break;
     case 2:
-        h = func_001D51C8(d->number);
+        h = ChrTenantGet(d->number);
         if (h != 0) {
             follow = h->model;
         }

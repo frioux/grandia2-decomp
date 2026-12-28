@@ -6,7 +6,7 @@ extern s32 D_16D938;
 extern s32 D_16D940;
 extern char D_001656E8[];
 extern f32 D_00165CE8[];
-extern void func_0010E080(void *, void *, f32 *);
+extern void UtilWorldToScreen(void *, void *, f32 *);
 extern void func_00118B08(void *, void *, f32, f32, f32);
 
 void func_0012BD50(void) {
@@ -33,7 +33,7 @@ void func_0012BD50(void) {
     sp14 = 0;
     (*(f32 *)(sp + 0x10)) = temp_f1;
     (*(f32 *)(sp + 0x18)) = (*(f32 *)((u8 *)(D_001656E8) + 0x1C)) + ((*(f32 (**)())0x100598)((*(s32 *)((u8 *)(D_001656E8) + 0x30))) * 8192.0f);
-    func_0010E080(0, (sp + 0x10), sp);
+    UtilWorldToScreen(0, (sp + 0x10), sp);
     if ((*(s32 *)((u8 *)(&D_16D938) + -0x26C8)) != 0) {
         (*(s32 (**)())0x100A14)(&D_16D938);
         (*(void (**)())0x100884)(0);

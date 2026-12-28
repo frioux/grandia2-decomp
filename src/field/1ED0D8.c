@@ -56,7 +56,7 @@ struct EvtArea *EvtAreaGet(s32);
 void EvtAreaSetPos(struct EvtArea *, f32 *);
 s32 FldCalcYaw(f32 *, f32 *);
 struct GphModel *func_0020DD80(s32);
-void func_001ED0D8(struct OccEntry *);
+void OccPathForward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -860,24 +860,24 @@ typedef struct PathHead {
     s16 unkA;
 } PathHead;
 
-extern PathWork *D_002390EC;
-extern PathHead *D_0023953C;
+extern PathWork *mapPathWork;
+extern PathHead *fldPathTable;
 extern PathEvent *D_00239544;
 
 void func_001E6700(GphModel *, f32 *);
 void *func_001E1B18(s16);
 void func_001E7850(void *, f32 *);
-void *func_0021A488(s16);
+void *FldPointLightGet(s16);
 void func_001E79D0(void *, f32 *);
-void *func_001D51C8(s16);
+void *ChrTenantGet(s16);
 void *func_0020D248(s16);
 void *func_001CEE38(s16);
-void func_001F7758(void *, f32 *, s32, f32);
+void FldObjMoveTo(void *, f32 *, s32, f32);
 void func_001F78D0(void *, f32 *, s32, f32);
-void func_001E4080(s16);
-void func_001F3008(s16);
+void OccWake(s16);
+void OccsWake(s16);
 
-void func_001ED0D8(OccEntry *o) {
+void OccPathForward(OccEntry *o) {
     OccPath *s = (OccPath *)((u8 *)(o) + 0x20);
     f32 v[3];
     void *t;
@@ -888,13 +888,13 @@ void func_001ED0D8(OccEntry *o) {
     s32 i;
 
     if (s->big == 0) {
-        v[0] = D_002390EC->small[s->slot].x[s->frame];
-        v[1] = D_002390EC->small[s->slot].y[s->frame];
-        v[2] = D_002390EC->small[s->slot].z[s->frame];
+        v[0] = mapPathWork->small[s->slot].x[s->frame];
+        v[1] = mapPathWork->small[s->slot].y[s->frame];
+        v[2] = mapPathWork->small[s->slot].z[s->frame];
     } else {
-        v[0] = D_002390EC->big[s->slot].x[s->frame];
-        v[1] = D_002390EC->big[s->slot].y[s->frame];
-        v[2] = D_002390EC->big[s->slot].z[s->frame];
+        v[0] = mapPathWork->big[s->slot].x[s->frame];
+        v[1] = mapPathWork->big[s->slot].y[s->frame];
+        v[2] = mapPathWork->big[s->slot].z[s->frame];
     }
     switch (s->target) {
     case 0: {
@@ -914,21 +914,21 @@ void func_001ED0D8(OccEntry *o) {
     case 2:
         break;
     case 3: {
-        void *m = func_0021A488(s->id);
+        void *m = FldPointLightGet(s->id);
         if (m != 0) {
             func_001E79D0(m, v);
         }
         break;
     }
     case 4:
-        t = func_001D51C8(s->id);
+        t = ChrTenantGet(s->id);
         if (t != 0 && (c = *(GphModel **)((u8 *)t + 0xC)) != 0) {
             if (o->flags & 0x800) {
                 c->pos[0] = v[0];
                 c->pos[1] = v[1];
                 c->pos[2] = v[2];
             } else {
-                func_001F7758(t, v, 0, 8000.0f);
+                FldObjMoveTo(t, v, 0, 8000.0f);
             }
         }
         break;
@@ -952,7 +952,7 @@ void func_001ED0D8(OccEntry *o) {
         }
         break;
     }
-    q = &D_0023953C[s->path];
+    q = &fldPathTable[s->path];
     if (q->eventCount > 0) {
         base = &D_00239544[q->eventStart];
         for (i = 0; i < q->eventCount; i++) {
@@ -969,10 +969,10 @@ void func_001ED0D8(OccEntry *o) {
                     }
                     break;
                 case 1:
-                    func_001E4080(ev->arg);
+                    OccWake(ev->arg);
                     break;
                 case 2:
-                    func_001F3008(ev->arg);
+                    OccsWake(ev->arg);
                     break;
                 }
                 break;
@@ -982,9 +982,9 @@ void func_001ED0D8(OccEntry *o) {
     s->frame++;
     if (o->timer == 0) {
         if (s->big == 0) {
-            D_002390EC->smallUsed[s->slot] = 0;
+            mapPathWork->smallUsed[s->slot] = 0;
         } else {
-            D_002390EC->bigUsed[s->slot] = 0;
+            mapPathWork->bigUsed[s->slot] = 0;
         }
     }
 }

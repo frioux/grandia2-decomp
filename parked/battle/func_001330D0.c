@@ -39,14 +39,14 @@ extern Unk16F670 D_0016F670[];
 extern s32 D_00165DE8[];
 extern volatile Unk165DD0 D_00165DD0;
 extern Unk16F940 D_0016F940;
-extern s32 D_0016F668;
-extern void func_00136438(void);
+extern s32 btlHudHideFlags;
+extern void BtlHudDmgInit(void);
 
 void func_001330D0(void) {
     s32 i;
     Unk16F670 *e;
-    D_0016F668 = 0x100E;
-    func_00136438();
+    btlHudHideFlags = 0x100E;
+    BtlHudDmgInit();
     e = D_0016F670;
     for (i = 0; i < 4; i++) {
         e->id = 1;

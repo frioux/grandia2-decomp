@@ -2,17 +2,17 @@
 
 struct OccCond;
 struct OccEntry;
-s32 func_001E20D0(s32);
+s32 EvtAreaGetResult(s32);
 s32 func_001F32C8(s32, s32);
-void func_001E4030(struct OccEntry *);
-void func_001E3FF0(struct OccEntry *);
-void func_001E3ED8(struct OccEntry *);
-void func_001E3FB0(struct OccEntry *);
-void func_001E3F70(struct OccEntry *);
-s32 func_001F3170(struct OccCond *);
-void func_001E3F18(struct OccEntry *);
-void func_001E3B18(void);
-void func_001E4080(s16);
+void OccCallBackward(struct OccEntry *);
+void OccCallBackwardStart(struct OccEntry *);
+void OccCallBegin(struct OccEntry *);
+void OccCallForward(struct OccEntry *);
+void OccCallForwardStart(struct OccEntry *);
+s32 OccCondCheck(struct OccCond *);
+void OccEnd(struct OccEntry *);
+void OccUpdate(void);
+void OccWake(s16);
 
 typedef struct OccCondTerm {
     s16 type;
@@ -499,7 +499,7 @@ typedef struct OccTable {
 } OccTable;
 extern OccTable *D_00238F68;
 extern s16 D_00238F70[];
-void func_001E3B18(void) {
+void OccUpdate(void) {
     s32 pass;
     s32 i;
     OccEntry *e;
@@ -520,7 +520,7 @@ void func_001E3B18(void) {
                 case 0:
                     break;
                 case 1:
-                    if (func_001F3170(&e->cond) == 0) {
+                    if (OccCondCheck(&e->cond) == 0) {
                         e->state = 0;
                         e->flags &= ~(0x10 | 0x20);
                         break;
@@ -535,7 +535,7 @@ void func_001E3B18(void) {
                     }
                     e->state = 3;
                     e->timer = e->unk1C;
-                    func_001E3ED8(e);
+                    OccCallBegin(e);
                     if (!(e->flags & 0x10)) {
                         break;
                     }
@@ -547,24 +547,24 @@ void func_001E3B18(void) {
                         break;
                     }
                     e->state = 4;
-                    func_001E3F70(e);
+                    OccCallForwardStart(e);
                     if (e->flags & 0x10) {
                         if (e->timer > 0) {
                             e->timer--;
-                            func_001E3FB0(e);
+                            OccCallForward(e);
                         } else {
-                            func_001E3F18(e);
+                            OccEnd(e);
                         }
                     }
                     break;
                 case 4:
                     if (e->timer > 0) {
                         e->timer--;
-                        func_001E3FB0(e);
+                        OccCallForward(e);
                         break;
                     }
                     if (e->flags & 0x40) {
-                        r2 = func_001E20D0(e->unk6);
+                        r2 = EvtAreaGetResult(e->unk6);
                         if (((r2 & 0xF) >> 1) == 3 && (r2 & 1)) {
                             break;
                         }
@@ -577,7 +577,7 @@ void func_001E3B18(void) {
                         e->timer = e->unk1C;
                         goto state3;
                     }
-                    func_001E3F18(e);
+                    OccEnd(e);
                     break;
                 case 5:
                 state5:
@@ -586,11 +586,11 @@ void func_001E3B18(void) {
                         break;
                     }
                     e->state = 6;
-                    func_001E3FF0(e);
+                    OccCallBackwardStart(e);
                 case 6:
                     if (e->timer > 0) {
                         e->timer--;
-                        func_001E4030(e);
+                        OccCallBackward(e);
                         break;
                     }
                     if ((e->flags & 0x1) && !(e->flags & 0x20)) {
@@ -598,7 +598,7 @@ void func_001E3B18(void) {
                         e->timer = e->unk1C;
                         goto state3;
                     }
-                    func_001E3F18(e);
+                    OccEnd(e);
                     break;
                 default:
                     e->state = 0;
@@ -608,15 +608,15 @@ void func_001E3B18(void) {
             } else {
 
                 if ((*(u32 *)((u8 *)e + 0x14) & 0x820000) == 0x20000
-                    && func_001F3170(&e->cond) == 1) {
+                    && OccCondCheck(&e->cond) == 1) {
                     e->flags |= 0x80;
-                    func_001E4080(i);
+                    OccWake(i);
                 }
-                r = func_001E20D0(e->unk6);
+                r = EvtAreaGetResult(e->unk6);
                 if (e->kind == 12) {
                     if (r & 0xF0) {
                         *(u16 *)&e->params.raw[0xC] = r >> 4;
-                        func_001E4080(i);
+                        OccWake(i);
                     }
                 } else {
                     switch ((r & 0xE) >> 1) {
@@ -625,12 +625,12 @@ void func_001E3B18(void) {
                     case 3:
                     case 4:
                         if (r & 1) {
-                            func_001E4080(i);
+                            OccWake(i);
                         }
                         break;
                     case 2:
                         if (r & 1) {
-                            func_001E4080(i);
+                            OccWake(i);
                         }
                         break;
                     }

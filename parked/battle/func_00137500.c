@@ -20,16 +20,16 @@ typedef struct  {
     Point screen;
     Point push;
 } Popup;
-extern Popup D_0016F950[];
+extern Popup btlHudDamageNums[];
 extern s32 D_00165648;
-extern void func_0010E080();
+extern void UtilWorldToScreen();
 
 inline static f32 Abs(f32 value) {
     return __builtin_fabsf(value);
 }
 
 void func_00137500(void) {
-    Popup *popup = D_0016F950;
+    Popup *popup = btlHudDamageNums;
     s32 i;
     s32 j;
     for (i = 0; i < 32; i++, popup++) {
@@ -80,7 +80,7 @@ void func_00137500(void) {
             f32 sumY;
             sumY = 0.0f;
             do {
-                func_0010E080(0, &popup->world, &popup->screen, 0);
+                UtilWorldToScreen(0, &popup->world, &popup->screen, 0);
             }
             while (0);
             sumX = sumY;
@@ -99,9 +99,9 @@ void func_00137500(void) {
                 width = popup->scale * 12.0f;
             }
             for (j = 0; j < 32; j++) {
-                if (((j != i) && (D_0016F950[j].kind != 0)) && (D_0016F950[j].time >= 0)) {
-                    f32 x = D_0016F950[j].screen.x + D_0016F950[j].push.x;
-                    f32 y = (D_0016F950[j].screen.y + D_0016F950[j].push.y) + D_0016F950[j].rise;
+                if (((j != i) && (btlHudDamageNums[j].kind != 0)) && (btlHudDamageNums[j].time >= 0)) {
+                    f32 x = btlHudDamageNums[j].screen.x + btlHudDamageNums[j].push.x;
+                    f32 y = (btlHudDamageNums[j].screen.y + btlHudDamageNums[j].push.y) + btlHudDamageNums[j].rise;
                     f32 dy = (((popup->screen.y + popup->push.y) + popup->rise) - y) * ((popup->scale * 24.0f) / width);
                     f32 dx = (popup->screen.x + popup->push.x) - x;
                     if ((*((f32 (**)(f32)) 0x100A4C))((dx * dx) + (dy * dy)) < width) {

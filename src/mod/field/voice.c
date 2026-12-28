@@ -83,14 +83,14 @@ void modMsgClose(void) {
 
 /* Game flags as they are, except that while a page is to be held MsgUpdate
  * reads the advance flag clear. */
-/* hook: func_00192360 = modTestFlag */
+/* hook: EvtScnrFlagGet = modTestFlag */
 s32 modTestFlag(s32 flag) {
     u32 caller = (u32)__builtin_return_address(0);
 
     if (holding && (flag & 0xFFFF) == ADVANCE_FLAG && caller > (u32)MsgUpdate && caller < (u32)MsgLayout) {
         return 0;
     }
-    return func_00192360(flag);
+    return EvtScnrFlagGet(flag);
 }
 
 /* hook: MsgTick = modMsgTick */
@@ -146,7 +146,7 @@ void modMsgTick(void) {
     }
     /* count the pages that are waiting only because of the clip */
     if (holding && gWin.state != WIN_CLOSED && (gWin.flags & WIN_PAGE_DONE)
-        && ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || func_00192360(ADVANCE_FLAG))) {
+        && ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || EvtScnrFlagGet(ADVANCE_FLAG))) {
         if (!held) {
             held = 1;
             voiceStatus.holds++;

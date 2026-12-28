@@ -11,7 +11,7 @@ s32 func_0021A470(s32 arg0) {
     return arg0;
 }
 
-void *func_0021A488(s32 arg0) {
+void *FldPointLightGet(s32 arg0) {
     s8 *temp_v1;
     temp_v1 = *((s32 **) 0x24945C);
     if ((arg0 >= (*(*((s32 **) 0x24945C)))) || (arg0 < 0)) {

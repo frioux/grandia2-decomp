@@ -79,7 +79,7 @@ extern void func_001205C0(s32, f32 *, s32);
 extern void func_001206A8(Unit0011CB08 *, s32, f32, f32, f32);
 extern void func_00117848(s32, s32, s32, s32);
 extern void func_00137438(s32, f32 *);
-extern void func_00138060(s32, f32 *, s32);
+extern void BtlHudDamageNumSpawn(s32, f32 *, s32);
 extern s32 SePlay(s32, f32 *);
 
 /* The sparks, mark and sound of one hit. */
@@ -119,7 +119,7 @@ void func_0011CB08(Reaction0011CB08 *hit) {
         }
     }
     if (hit->unkC >= 0) {
-        func_00138060(hit->unkC, at, hit->flags);
+        BtlHudDamageNumSpawn(hit->unkC, at, hit->flags);
         if (hit->unkC == 0) {
             SePlay(0x16, &unit->x);
             return;

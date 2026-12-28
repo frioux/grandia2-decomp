@@ -17,7 +17,7 @@ s32 sceCdStStop(void) {
     return sceCdStream(0, 0, NULL, 3, &D_003F9F98);
 }
 
-extern s32 D_003F9F40;
+extern s32 _sceCdDebug;
 void printf();
 void sceSifWriteBackDCache(void *, s32);
 extern char D_00400518[];
@@ -31,7 +31,7 @@ s32 sceCdStRead(u32 sectors, void *buf, u32 mode, s32 *error) {
     s32 done;
     s32 size;
 
-    if (D_003F9F40 > 0) {
+    if (_sceCdDebug > 0) {
         do {
             printf(D_00400518, sectors, mode);
         } while (0);
@@ -54,12 +54,12 @@ s32 sceCdStRead(u32 sectors, void *buf, u32 mode, s32 *error) {
             done += n;
             if (mode != 0) {
                 got = mode;
-                if (D_003F9F40 > 0) {
+                if (_sceCdDebug > 0) {
                     printf(D_00400548, done, n, sectors, mode);
                 }
             }
         } while (done != sectors && (mode == 0 || n != 0));
-        if (D_003F9F40 > 0) {
+        if (_sceCdDebug > 0) {
             printf(D_00400590);
         }
         *error = got;

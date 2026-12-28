@@ -16,14 +16,14 @@ void func_00269548(void) {
     s32 i;
     HeapNode *node;
 
-    node = D_00B322A8;
+    node = btlUnits;
     for (i = 0; i < 0x578; i++) {
         func_00269530((s32 *)node);
         node++;
     }
-    node = D_00B322A8;
+    node = btlUnits;
     D_00B37A28 = 0;
-    D_00B322A8[0].data = D_00855800;
+    btlUnits[0].data = D_00855800;
     node->kind = 2;
     node->size = 0x2DCAA8;
     node->extra = 0;

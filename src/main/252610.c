@@ -14,15 +14,15 @@ typedef struct {
     u8 pad[0xA];
     s32 index;
 } O;
-extern E D_401E20[];
+extern E sndBgmChannels[];
 
 void func_00252610(O *o, s32 arg1, s32 arg2) {
     o->state = 2;
     if (arg2 != 0) {
-        func_002556F0(D_401E20[o->index].stream);
+        func_002556F0(sndBgmChannels[o->index].stream);
         NO_TAIL_CALL();
         return;
     }
-    func_00255680(D_401E20[o->index].stream);
+    func_00255680(sndBgmChannels[o->index].stream);
     NO_TAIL_CALL();
 }

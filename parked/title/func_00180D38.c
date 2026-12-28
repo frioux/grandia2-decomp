@@ -12,7 +12,7 @@ typedef struct {
     s32 sign;
 } Counter180D38;
 
-extern s32 func_0017DCF0();
+extern s32 FldIntToDigits();
 extern s32 func_0017DD98();
 extern void func_00181A08(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 extern NJS_TEXANIM D_0018CF60;
@@ -82,7 +82,7 @@ void func_00180D38(NJS_SPRITE *sprite, Counter180D38 *item) {
     p = digits;
     switch (item->kind) {
     case 0:
-        n = func_0017DCF0(item->value, p, item->width);
+        n = FldIntToDigits(item->value, p, item->width);
         break;
     case 1:
     case 2:

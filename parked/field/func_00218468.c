@@ -15,7 +15,7 @@ typedef struct  {
 extern s32 *D_0024945C[];
 extern volatile s32 D_00249458;
 extern s32 func_00208AE0(s32);
-extern S218468Light *func_0021A488();
+extern S218468Light *FldPointLightGet();
 extern void func_00217BA8(S218468Light *, f32, f32, f32);
 extern void func_00217BC0();
 extern void func_00217C00(S218468Light *, f32, f32, f32);
@@ -32,7 +32,7 @@ void func_00218468(void) {
     D_00249458 = func_00208AE0(0x784);
     D_0024945C[0][0] = 7;
     D_0024945C[0][1] = 0x40;
-    light = func_0021A488(0);
+    light = FldPointLightGet(0);
     light->id = 1;
     light->type = 0;
     light->enabled = 1;
@@ -45,7 +45,7 @@ void func_00218468(void) {
     func_00217BA8(light, 1.0f, 1.0f, 1.0f);
     func_00217C68(light, 400.0f, 1000.0f);
     func_00217C58(light, 10.0f, 30.0f);
-    light = func_0021A488(1);
+    light = FldPointLightGet(1);
     light->unk44 = 0;
     light->enabled = 1;
     light->type = 2;
@@ -66,7 +66,7 @@ void func_00218468(void) {
     light->unk44 = 0;
     func_00217C68(light, 400.0f, 5000.0f);
     func_00217C58(light, 10.0f, 30.0f);
-    light = func_0021A488(2);
+    light = FldPointLightGet(2);
     light->enabled = 1;
     light->type = 1;
     light->id = 3;
@@ -81,7 +81,7 @@ void func_00218468(void) {
     D_0024945C[0][0] = 0x40;
     i = 3;
     do {
-        light = func_0021A488(i, direction);
+        light = FldPointLightGet(i, direction);
         i++;
         light->id = i;
         light->enabled = 0;

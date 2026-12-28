@@ -2,13 +2,13 @@
 #include "common.h"
 
 extern void MsgTextCopy();
-extern void func_00192308();
+extern void EvtScnrFlagSet();
 extern s32 func_001BEDE0();
 extern void *func_001CCAD0();
 extern s32 D_00236D28;
 extern u16 *D_00236E40;
 extern u8 D_002397FD;
-extern s32 D_00239DB8;
+extern s32 camField;
 extern void *D_0023A358;
 extern s32 D_0023A360;
 extern s32 D_0023A374;
@@ -117,12 +117,12 @@ void func_00204EA8(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x58)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x1C));
     temp_v0 = func_001CCAD0((*(u16 *)((u8 *)(&D_00236D28) + 4)));
     (*(f32 *)((u8 *)(arg0) + 0x60)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0));
-    (*(s32 *)((u8 *)(arg0) + 0x6C)) = (s32) (*(s32 *)((u8 *)(&D_00239DB8) + 0x54));
+    (*(s32 *)((u8 *)(arg0) + 0x6C)) = (s32) (*(s32 *)((u8 *)(&camField) + 0x54));
     var_a2_3 = 0;
     (*(f32 *)((u8 *)(arg0) + 0x64)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 4));
-    (*(s32 *)((u8 *)(arg0) + 0x70)) = (s32) (*(s32 *)((u8 *)(&D_00239DB8) + 0x58));
+    (*(s32 *)((u8 *)(arg0) + 0x70)) = (s32) (*(s32 *)((u8 *)(&camField) + 0x58));
     (*(f32 *)((u8 *)(arg0) + 0x68)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 8));
-    (*(s32 *)((u8 *)(arg0) + 0x74)) = (s32) (*(s32 *)((u8 *)(&D_00239DB8) + 0x1C));
+    (*(s32 *)((u8 *)(arg0) + 0x74)) = (s32) (*(s32 *)((u8 *)(&camField) + 0x1C));
     (*(s32 *)((u8 *)(arg0) + 0x78)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x660));
     (*(s32 *)((u8 *)(arg0) + 0x7C)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x664));
     (*(u8 *)((u8 *)(arg0) + 0x82)) = (u8) (*(u8 *)((u8 *)(temp_s2) + 0x23));
@@ -207,7 +207,7 @@ void func_00204EA8(u8 *arg0) {
     } while (var_a2_5 < 0xAU);
     (*(f32 *)((u8 *)(arg0) + 0xE6C)) = (f32) (*(f32 *)((u8 *)(temp_s2) + 0x65C));
     (*(u8 *)((u8 *)(arg0) + 0xE70)) = (u8) (*(u8 *)((u8 *)(temp_s2) + 0x668));
-    func_00192308(0x8C8, D_002397FD, var_a2_5, &D_0023A378);
+    EvtScnrFlagSet(0x8C8, D_002397FD, var_a2_5, &D_0023A378);
     (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0x834, temp_s5, 0x400);
     (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xC34, temp_fp, 0x100);
     (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xD34, sp58, 0x20);

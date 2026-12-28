@@ -41,7 +41,7 @@ extern BattleUnit D_001634B4[]; /* D_00161B18[11] */
 extern f32 func_00118688(u32);
 
 /* Frames every unit in the fight. */
-void func_00127B48(BattleCamera *camera, CameraShot *shot) {
+void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
     f32 min_x;
     f32 max_x;
     f32 min_z;
@@ -134,7 +134,7 @@ void func_00127B48(BattleCamera *camera, CameraShot *shot) {
 
 /* The view from behind a party member: turns after them once they face more
  * than a sixteenth of a turn away. */
-void func_00127DF8(BattleCamera *camera, CameraShot *shot) {
+void BtlCamProcBehindUnit(BattleCamera *camera, CameraShot *shot) {
     s32 delta;
     f32 *position;
 

@@ -1,14 +1,14 @@
 #include "common.h"
 extern s32 D_0018EF90;
 extern void func_001852A0(s32);
-extern void func_0017A198(s32);
+extern void EvtScnrInputUpdate(s32);
 extern void func_0017A7E0();
 
 void func_0017A7E0(void) {
     func_001852A0(D_0018EF90);
 }
 
-void func_0017A7F0(s32 arg0) {
+void EvtScnrPadUpdate(s32 arg0) {
     func_0017A7E0();
-    func_0017A198(arg0);
+    EvtScnrInputUpdate(arg0);
 }

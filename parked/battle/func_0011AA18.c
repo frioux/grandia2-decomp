@@ -20,7 +20,7 @@ extern s32 func_0011C588(void *, s32);
 extern void func_0011E278(void *, s32, s32);
 extern void func_0012EB70(void *);
 extern void func_0012EDF0(void *);
-extern void func_00138060(s32, void *, s32);
+extern void BtlHudDamageNumSpawn(s32, void *, s32);
 extern void func_001387B0(s32 *, void *);
 
 void func_0011AA18(void *arg0) {
@@ -274,7 +274,7 @@ block_82:
                     }
                     temp_a0 = (*(u32 *)((u8 *)(arg0) + 0));
                     temp_s0 = (s32) ((f32) temp_a1_3 * *(s32 *)((temp_a0 * 4) + &D_001660E8));
-                    func_00138060(temp_s0, UnitPartPosition(temp_a0, 1), 2);
+                    BtlHudDamageNumSpawn(temp_s0, UnitPartPosition(temp_a0, 1), 2);
                     SePlay(0xA, arg0 + 0x80);
                 }
             }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0017DCF0(s32 value, s8 *digits) {
+s32 FldIntToDigits(s32 value, s8 *digits) {
     u8 n = 0;
     s32 started = 0;
     s32 div = 10000000;

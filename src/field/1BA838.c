@@ -36,7 +36,7 @@ typedef struct {
 } Row;
 
 extern Member *D_0023A360;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern SkillTable *D_0023A378;
 extern Effect *D_0023A384;
 extern NJS_TEXLIST D_002397D0;
@@ -49,7 +49,7 @@ extern NJS_TEXANIM D_00242178;
 void func_001BA838(Row *row, s32 member, s32 slot) {
     NJS_SPRITE sprite;
     Member *m = D_0023A360;
-    Item *items = D_0023A368;
+    Item *items = mapModelTable;
     SkillTable *tables = D_0023A378;
     Effect *effect = D_0023A384;
     u8 *data = (u8 *) items;

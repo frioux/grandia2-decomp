@@ -17,7 +17,7 @@ void MsgStepScript(s32 fromRequest);
 void MsgScriptTick(void) {
     SdStatus status;
 
-    if (func_00192360(0x8CA)) {
+    if (EvtScnrFlagGet(0x8CA)) {
         if (D_00236EA0 > 0) {
             D_00236EA0 -= 1.2f;
             return;
@@ -76,7 +76,7 @@ s32 MsgRequest(u16 id, u8 box) {
     u8 *script;
     s32 result;
 
-    if (func_00192360(0x8C5) != 0) {
+    if (EvtScnrFlagGet(0x8C5) != 0) {
         busy = 1;
     }
     if (gFieldMenuOpen != 0) {

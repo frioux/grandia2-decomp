@@ -21,7 +21,7 @@ typedef struct Chr {
     u8 pad0[0x24];
     Model *model;
 } Chr;
-extern s32 D_00239E88;
+extern s32 mapPolyHitFlags;
 
 s32 func_001D3E08(void);
 Obj *func_001D5200(s32);
@@ -59,7 +59,7 @@ s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
                 if (2.0f < __builtin_fabsf((dz * dz) + (dx * dx))) {
                     hit = func_001DF588(m->pos, v, pos, 40.0f, r);
                     if (hit) {
-                        D_00239E88 |= 4;
+                        mapPolyHitFlags |= 4;
                     }
                 }
             }
@@ -88,7 +88,7 @@ s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
         }
         hit = func_001DF588(m->pos, v, pos, 40.0f, r);
         if (hit) {
-            D_00239E88 |= 4;
+            mapPolyHitFlags |= 4;
         }
     }
     return hit;

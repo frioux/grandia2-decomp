@@ -58,7 +58,7 @@ extern Place *D_0023A394;
 extern Party *D_0023A358;
 extern PlaceList D_002373F8;
 extern NJS_SPRITE *D_00239DB4;
-extern View D_00239DB8;
+extern View camField;
 extern Pad *gFieldPad;
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
@@ -69,7 +69,7 @@ extern s32 D_00239424;
 extern f32 D_00246A7C;
 extern f32 D_002373EC;
 extern f32 D_002373F0;
-extern s32 func_00192360(s32 flag);
+extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 FieldGetState(void);
 extern s32 func_001FCDE8(void);
 extern Camera *func_001FCDD8(void);
@@ -97,11 +97,11 @@ s32 func_001B74C0(void) {
     s32 turn;
     s32 i;
     Actor *actor;
-    if ((func_00192360(0x8C5) || (FieldGetState() != 2)) || gFieldMenuOpen) {
+    if ((EvtScnrFlagGet(0x8C5) || (FieldGetState() != 2)) || gFieldMenuOpen) {
         D_00236EA4 = 0;
         return -1;
     }
-    if ((((gFieldShopOpen || (func_001FCDE8() == 1)) || func_00192360(0x8F3)) || func_00192360(0x8F0)) || func_00192360(0x8F7)) {
+    if ((((gFieldShopOpen || (func_001FCDE8() == 1)) || EvtScnrFlagGet(0x8F3)) || EvtScnrFlagGet(0x8F0)) || EvtScnrFlagGet(0x8F7)) {
         return -1;
     }
     if ((D_00236CC0 != 0xFFFF) && ((D_00236CC0 & 0xF000) != 0xE000)) {
@@ -118,7 +118,7 @@ s32 func_001B74C0(void) {
     for (i = 0; i < 16; i++) {
         D_00239DB4[i].tanim = anims.anim;
     }
-    D_00239DB4[12].ang = D_00239DB8.heading - ((s32) ((func_001FCDD8()->angle * 65536.0) / 360.0));
+    D_00239DB4[12].ang = camField.heading - ((s32) ((func_001FCDD8()->angle * 65536.0) / 360.0));
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[12], 7, -16.1f, 0x21);
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[13], 8, -16.2f, 0x21);
     if (D_002373F8.count == 0) {
@@ -131,7 +131,7 @@ s32 func_001B74C0(void) {
     at = func_001CCAD0();
     x = at[0];
     z = -at[2];
-    D_00239DB4[0].ang = D_00239DB8.heading;
+    D_00239DB4[0].ang = camField.heading;
     func_00222518(&stickX, &stickY);
     if (((gFieldPad->held & 0x208) == 0x200) && (stickY == 0.0f)) {
         if ((D_00236CC0 & 0xF000) == 0xE000) {
@@ -147,7 +147,7 @@ s32 func_001B74C0(void) {
                 if (D_0023A358->place >= D_002373F8.count) {
                     D_0023A358->place = 0;
                 }
-                if (!func_00192360((u16) (D_0023A358->place + 0x860))) {
+                if (!EvtScnrFlagGet((u16) (D_0023A358->place + 0x860))) {
                     break;
                 }
             }
@@ -221,7 +221,7 @@ s32 func_001B74C0(void) {
         if (i >= D_002373F8.count) {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 6, -16.0f, 0x21);
         } else
-            if (func_00192360((u16) (i + 0x860))) {
+            if (EvtScnrFlagGet((u16) (i + 0x860))) {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 6, -16.0f, 0x21);
         } else
             if (i == D_0023A358->place) {

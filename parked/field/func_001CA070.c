@@ -19,7 +19,7 @@ typedef struct {
 } Book1CA070;
 
 extern Member1CA070 *D_0023A360;
-extern Item1CA070 *D_0023A368;
+extern Item1CA070 *mapModelTable;
 extern f32 D_00246C80;
 
 /* the rate the worn things leave of a cost */
@@ -50,7 +50,7 @@ f32 func_001CA070(s32 index, s32 magic) {
                 magic = member->wear[5];
                 break;
         }
-        new_var = &D_0023A368;
+        new_var = &mapModelTable;
         if (magic != (-1)) {
             Item1CA070 *item = *new_var;
             Item1CA070 *items = item;

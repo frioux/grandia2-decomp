@@ -2,7 +2,7 @@
 
 struct OccCond;
 struct OccsEntry;
-void func_001E4080(s16);
+void OccWake(s16);
 void func_001E4248(s16);
 typedef struct OccCondTerm {
     s16 type;
@@ -39,7 +39,7 @@ void func_001E4248(s16 id) {
     i = 0;
     while (i < D_00238F68->count) {
         if (((OccsEntry *) ((i * 0x78) + ((u32) D_00238F68->items)))->id == id) {
-            func_001E4080(i);
+            OccWake(i);
             break;
         }
         i++;

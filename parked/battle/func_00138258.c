@@ -12,10 +12,10 @@ typedef struct {
     f32 z;
 } Vec3f;
 
-extern Status *D_001702E0[];
+extern Status *btlHudStatusIcons[];
 extern u8 D_00168860[][0x20];
 extern Vec3f *UnitPartPosition(u32, s32);
-extern void func_0010E080(s32, Vec3f *, f32 *);
+extern void UtilWorldToScreen(s32, Vec3f *, f32 *);
 extern void func_00118B08(f32 *, void *, f32, f32, f32);
 
 void func_00138258(void) {
@@ -27,12 +27,12 @@ void func_00138258(void) {
     color[2] = 0;
     color[3] = 0;
     for (i = 0; i < 12; i++) {
-        Status *status = D_001702E0[i];
+        Status *status = btlHudStatusIcons[i];
 
         if (status != 0 && status->frames >= 0 && status->kind < 8) {
             f32 alpha;
 
-            func_0010E080(0, UnitPartPosition(i, 1), screen);
+            UtilWorldToScreen(0, UnitPartPosition(i, 1), screen);
             screen[1] -= 64.0f;
             alpha = 1.0f - status->frames / 160.0f;
             color[0] = color[1] = alpha;

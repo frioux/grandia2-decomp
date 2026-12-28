@@ -17,14 +17,14 @@ extern void func_0018E548(void);
 extern s32 func_0018E580(void);
 extern s32 FieldGetState(void);
 extern void func_00213CA8(s32);
-extern u8 *func_00213D18(s32);
+extern u8 *CamScrGet(s32);
 extern s32 func_00213F20(void);
 
 /* "CameraScript": plays and edits the camera scripts */
 void DebugCameraScriptPage(void) {
     s32 kind;
 
-    D_00236C48 = func_00213D18(D_00236C44);
+    D_00236C48 = CamScrGet(D_00236C44);
     func_0018DA38();
     DebugPrintf(0xA0002, STR_0023F320);
     if (FieldGetState() != 2) {
@@ -98,7 +98,7 @@ void DebugCameraScriptPage(void) {
                         D_00236C44 = 0;
                     }
                 }
-                if ((gFieldPad->pressed & 0x80) && func_00213D18(D_00236C44 + 1) != NULL) {
+                if ((gFieldPad->pressed & 0x80) && CamScrGet(D_00236C44 + 1) != NULL) {
                     D_00236C44 += 1;
                 }
                 break;

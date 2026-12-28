@@ -9,14 +9,14 @@ typedef struct {
     s32 count;
     Object *objects;
 } ObjectList;
-extern ObjectList *D_0023934C;
+extern ObjectList *occsTable;
 
 void func_001F3070(s16 arg0) {
     u16 temp_v1;
     void *temp_a0;
 
-    if ((arg0 >= 0) && (arg0 < D_0023934C->count)) {
-        temp_a0 = (arg0 * 0x98) + (s32)D_0023934C->objects;
+    if ((arg0 >= 0) && (arg0 < occsTable->count)) {
+        temp_a0 = (arg0 * 0x98) + (s32)occsTable->objects;
         temp_v1 = *(u16 *)((u8 *)(temp_a0) + 6);
         if (temp_v1 & 0x10) {
             *(u16 *)((u8 *)(temp_a0) + 6) = (u16) (temp_v1 | 0x20);
@@ -24,12 +24,12 @@ void func_001F3070(s16 arg0) {
     }
 }
 
-void func_001F30C0(s16 arg0) {
+void OccsSleep(s16 arg0) {
     u16 temp_v1;
     void *temp_a0;
 
-    if ((arg0 >= 0) && (arg0 < D_0023934C->count)) {
-        temp_a0 = (arg0 * 0x98) + (s32)D_0023934C->objects;
+    if ((arg0 >= 0) && (arg0 < occsTable->count)) {
+        temp_a0 = (arg0 * 0x98) + (s32)occsTable->objects;
         temp_v1 = *(u16 *)((u8 *)(temp_a0) + 6);
         if (temp_v1 & 0x10) {
             *(s8 *)((u8 *)(temp_a0) + 0) = 0;
@@ -38,14 +38,14 @@ void func_001F30C0(s16 arg0) {
     }
 }
 
-extern void func_001F3008(s16);
+extern void OccsWake(s16);
 
-void func_001F3110(s16 id) {
+void OccsWakeById(s16 id) {
     s32 i;
 
-    for (i = 0; i < D_0023934C->count; i++) {
-        if (D_0023934C->objects[i].id == id) {
-            func_001F3008(i);
+    for (i = 0; i < occsTable->count; i++) {
+        if (occsTable->objects[i].id == id) {
+            OccsWake(i);
             break;
         }
     }
@@ -74,7 +74,7 @@ typedef struct {
 extern s32 func_001F32C8(s32, s32);
 extern u8 *D_00236E44;
 
-s32 func_001F3170(Condition *condition) {
+s32 OccCondCheck(Condition *condition) {
     s32 results[4];
 
     if (condition->kind == 0) {

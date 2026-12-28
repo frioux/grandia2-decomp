@@ -2,8 +2,8 @@
 
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
-extern void func_001E4080(s32);
-extern void func_001F3008(s32);
+extern void OccWake(s32);
+extern void OccsWake(s32);
 
 typedef struct {
     s8 type;
@@ -30,10 +30,10 @@ void func_001F8000(CueList *list) {
             SndPlay(SndAlloc(cue->id), cue->id);
             break;
         case 2:
-            func_001E4080(cue->id);
+            OccWake(cue->id);
             break;
         case 3:
-            func_001F3008(cue->id);
+            OccsWake(cue->id);
             break;
         case 4:
             SndPlay(SndAlloc(0x191), 0x191);

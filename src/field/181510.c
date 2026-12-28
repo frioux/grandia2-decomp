@@ -81,7 +81,7 @@ extern s32 D_00239420;
 extern s8 D_00239806;
 extern s8 D_0023980E;
 extern s32 D_00239890;
-extern u8 D_00239DB8[];
+extern u8 camField[];
 extern DebugDisplay D_00239E28;
 extern s32 D_002459E0;
 extern s32 D_002459E4;
@@ -271,7 +271,7 @@ void DebugDisplayModePage(void) {
                 D_00239E28.screen = screen;
                 D_00239E28.flags = D_00236AB0;
                 D_00236AB4 = D_00236AB0;
-                func_00213360(D_00239DB8);
+                func_00213360(camField);
                 D_0023980E = 0xC;
                 if (D_00239E28.screen.f[1] == 640.0f) {
                     D_0023980E = 0xE;

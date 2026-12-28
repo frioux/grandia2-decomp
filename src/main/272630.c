@@ -24,12 +24,12 @@ typedef struct {
     s32 size;
 } TexSlot;
 
-extern void func_0025F000(void *);
+extern void EffSpawnModelEffects(void *);
 extern void *func_0025F090(s32);
 extern s32 func_00272AB8(s32);
 extern void *memcpy(void *, const void *, s32);
 extern void scePrintf(const char *, ...);
-extern u32 D_002E8484;
+extern u32 mapModelCount;
 extern TexSlot D_DBBEA0[];
 extern char D_003FE428[];
 
@@ -42,16 +42,16 @@ void thBitBlt_Entry(s32 *tex, void *pixels) {
     size = func_00272630((s32) tex);
     if (slot != -1) {
         if (D_DBBEA0[slot].size < size) {
-            func_0025F000(D_DBBEA0[slot].data);
+            EffSpawnModelEffects(D_DBBEA0[slot].data);
         } else {
             alloc = 0;
         }
     } else {
-        if (D_002E8484 < 0x14F) {
-            slot = D_002E8484++;
+        if (mapModelCount < 0x14F) {
+            slot = mapModelCount++;
         } else {
-            scePrintf(D_003FE428, D_002E8484 + 1);
-            D_002E8484++;
+            scePrintf(D_003FE428, mapModelCount + 1);
+            mapModelCount++;
             return;
         }
     }
@@ -70,19 +70,19 @@ typedef struct {
 } Entry;
 
 extern Entry D_00DBBEA0[];
-extern u32 D_002E8484;
-extern void func_0025F000(void *);
+extern u32 mapModelCount;
+extern void EffSpawnModelEffects(void *);
 
 /* Release an entry and move the last one into its place. */
 void func_00272820(u32 index) {
     u32 last;
 
-    if (index < D_002E8484) {
+    if (index < mapModelCount) {
         D_00DBBEA0[index].key = 0xFFFFFFFF;
-        func_0025F000(D_00DBBEA0[index].data);
+        EffSpawnModelEffects(D_00DBBEA0[index].data);
         D_00DBBEA0[index].data = 0;
         D_00DBBEA0[index].flags = 0;
-        last = D_002E8484 - 1;
+        last = mapModelCount - 1;
         if (index < last) {
             D_00DBBEA0[index].key = D_00DBBEA0[last].key;
             D_00DBBEA0[index].data = D_00DBBEA0[last].data;
@@ -91,6 +91,6 @@ void func_00272820(u32 index) {
             D_00DBBEA0[last].key = 0xFFFFFFFF;
             D_00DBBEA0[last].flags = 0;
         }
-        D_002E8484 = last;
+        mapModelCount = last;
     }
 }

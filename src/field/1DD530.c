@@ -25,7 +25,7 @@ typedef struct Line {
 } Line;
 
 extern EntryList *D_00238EE8;
-extern NearList *D_00238EEC;
+extern NearList *mapBorderHitList;
 extern Line *D_00238EF0;
 extern u8 *D_0023A3D4;
 
@@ -34,8 +34,8 @@ void func_001DBC90(VuVec4 *, f32);
 void func_001DBBD0(VuVec4 *, VuVec4 *, VuVec4 *);
 s32 func_001DCD40(VuVec4 *, f32);
 s32 func_001DC7C0(VuVec4 *, f32);
-s32 func_001DE7B8(VuVec4 *, VuVec4 *, f32, Entry *);
-f32 func_001DEEE0(VuVec4 *, Entry *);
+s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, Entry *);
+f32 MapPolyHeightAt(VuVec4 *, Entry *);
 
 /* The height of the floor under a place. */
 f32 func_001DD530(VuVec4 *pos) {
@@ -72,9 +72,9 @@ f32 func_001DD530(VuVec4 *pos) {
     step.w = zero;
     r = (*(f32 (**)(f32))0x101994)(down.x * down.x + down.y * down.y + down.z * down.z) * 0.5f + one;
     D_00238EE8 = (EntryList *)(D_0023A3D4 + 0x4000);
-    D_00238EEC = (NearList *)(D_0023A3D4 + 0x14000);
+    mapBorderHitList = (NearList *)(D_0023A3D4 + 0x14000);
     D_00238EF0 = (Line *)(D_0023A3D4 + 0x24000);
-    D_00238EEC->count = 0;
+    mapBorderHitList->count = 0;
     func_001DCD40(&half, r);
     D_00238EE8->count = 0;
     func_001DC7C0(&half, r);
@@ -82,8 +82,8 @@ f32 func_001DD530(VuVec4 *pos) {
     for (i = 0; i < n; i++) {
         Entry *t = &D_00238EE8->items[i];
 
-        if (func_001DE7B8(&from, &step, 10.0f, t)) {
-            f32 h = func_001DEEE0(&to, t);
+        if (MapPolyHitTest(&from, &step, 10.0f, t)) {
+            f32 h = MapPolyHeightAt(&to, t);
 
             if (height <= h) {
                 height = h;

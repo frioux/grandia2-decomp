@@ -14,7 +14,7 @@ typedef struct {
 
 extern Camera0010E080 D_001656E8;
 
-void func_0010E080(void *arg0, Vec0010E080 *point, f32 *out) {
+void UtilWorldToScreen(void *arg0, Vec0010E080 *point, f32 *out) {
     Vec0010E080 from;
     Vec0010E080 to;
 

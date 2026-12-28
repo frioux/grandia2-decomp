@@ -75,11 +75,11 @@ typedef struct Obj {
     s32 unkB8;
 } Obj;
 
-void func_002028F0(Obj *, Desc *);
+void ChrTenantSetFlagsFromDef(Obj *, Desc *);
 void func_00202A70(s32, Obj *, Desc *);
 void func_001CF6A8(s32, f32 *, u16);
 Place *func_001DB6F8(s32);
-void *func_001D5798(s32);
+void *ChrTenantTrackGet(s32);
 Set *func_001D52B8(void);
 Model *func_00202A00(s16);
 void func_001FED90(Model *, f32, s32);
@@ -105,7 +105,7 @@ void func_00202C58(Obj *o, Desc *d) {
     o->unkB4 = 0;
     o->unkB8 = 0;
     o->unk4A = d->unk6;
-    func_002028F0(o, d);
+    ChrTenantSetFlagsFromDef(o, d);
     o->set = 0;
     o->unk6 = 0;
     for (i = 0; i < 4; i++) {
@@ -113,7 +113,7 @@ void func_00202C58(Obj *o, Desc *d) {
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 5; j++) {
-            o->links[i][j] = func_001D5798(d->slots[i].link[j]);
+            o->links[i][j] = ChrTenantTrackGet(d->slots[i].link[j]);
         }
     }
     if (o->flags & 0x10) {

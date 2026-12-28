@@ -80,7 +80,7 @@ void RemoveIntcHandler(void) {
     __asm__ volatile("addiu $3,$0,0x11\n\tsyscall");
 }
 
-void func_002A4770(void) {
+void AddDmacHandler(void) {
     __asm__ volatile("addiu $3,$0,0x12\n\tsyscall");
 }
 
@@ -448,7 +448,7 @@ void func_002A4D20(void) {
     __asm__ volatile("addiu $3,$0,-0x6A\n\tsyscall");
 }
 
-void func_002A4D30(void) {
+void sceSifStopDma(void) {
     __asm__ volatile("addiu $3,$0,0x6B\n\tsyscall");
 }
 
@@ -552,10 +552,10 @@ void func_002A4EC0(void) {
     __asm__ volatile("addiu $3,$0,0x7F\n\tsyscall");
 }
 
-extern s32 D_003FA728;
+extern s32 _sceTtyInitDone;
 void sceTtyInit(void);
 
 void func_002A4ED0(void) {
-    D_003FA728 = 0;
+    _sceTtyInitDone = 0;
     sceTtyInit();
 }

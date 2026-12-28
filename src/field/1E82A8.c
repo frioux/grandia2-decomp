@@ -52,7 +52,7 @@ void func_001E6700(void *, f32 *);
 void *func_001E1B18(s32);
 void func_001E7890(void *, f32 *);
 void func_001E7850(void *, f32 *);
-void *func_0021A488(s32);
+void *FldPointLightGet(s32);
 void func_001E79F0(void *, f32 *);
 void func_001E79D0(void *, f32 *);
 MoveFlare *func_0021F738(s16);
@@ -61,7 +61,7 @@ void func_00224BD8(s32);
 void func_00224B10(s16 *, s16 *, f32 *, f32 *);
 void func_00224BE8(f32 *);
 void func_00224DA8(f32 *);
-void func_001F1F00(OccEntry *, f32 *);
+void OccInterpVec(OccEntry *, f32 *);
 
 static inline void AddAccel(f32 *d, f32 *accel) {
     s32 k;
@@ -154,7 +154,7 @@ void *p = func_00216C98(model, i);
             break;
         case 3:
             for (i = 0; i <= s->last; i++) {
-                void *m = func_0021A488(s->id + i);
+                void *m = FldPointLightGet(s->id + i);
                 if (m != 0) {
                     func_001E79F0(m, v);
                     for (k = 0; k < 3; k++) {
@@ -219,7 +219,7 @@ void *p = func_00216C98(model, i);
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
+        OccInterpVec(o, v);
         switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
         case 0:
         {
@@ -237,7 +237,7 @@ void *p = func_00216C98(model, i);
         case 2:
             break;
         case 3:
-            func_001E79D0(func_0021A488(s->id), v);
+            func_001E79D0(FldPointLightGet(s->id), v);
             break;
         case 4:
             f = func_0021F738(s->id);

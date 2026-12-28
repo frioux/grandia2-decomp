@@ -28,7 +28,7 @@ typedef struct {
     Attach args;
 } Command;
 
-extern Actor *func_001D51C8(s32);
+extern Actor *ChrTenantGet(s32);
 extern Slot *func_0020D248(s32);
 extern void *func_0020DD80(s32);
 extern void func_0021E940(void *, s32, Prop *);
@@ -49,7 +49,7 @@ void func_001F0520(Command *command) {
         }
         break;
     case 1: {
-        Actor *actor = func_001D51C8(args->owner);
+        Actor *actor = ChrTenantGet(args->owner);
 
         if (actor == 0) {
             return;

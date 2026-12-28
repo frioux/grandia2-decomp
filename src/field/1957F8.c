@@ -36,7 +36,7 @@ typedef struct {
     u8 b[3];
 } ChoiceTail;
 
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern ChoiceTail D_0023FCE0;
 extern u8 *D_00236E20; /* buffer for messages built in memory */
 extern u16 D_00236EA4; /* frames until the message closes itself */
@@ -88,12 +88,12 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     for (i = 0; i < 3; i++) {
         if (items[i] != 0) {
             j = 0;
-            if (D_0023A368[items[i]].name[0] == 0x20) {
-                while (((++j) < 0x12) && (D_0023A368[items[i]].name[j] == 0x20)) {
+            if (mapModelTable[items[i]].name[0] == 0x20) {
+                while (((++j) < 0x12) && (mapModelTable[items[i]].name[j] == 0x20)) {
                 }
             }
             for (; j < 0x12; j++) {
-                text[i][length[i]++] = D_0023A368[items[i]].name[j];
+                text[i][length[i]++] = mapModelTable[items[i]].name[j];
                 count[i]++;
             }
         }

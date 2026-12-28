@@ -32,13 +32,13 @@ typedef struct {
     u8 unk0[0x20];
 } Sprite;
 
-extern Popup *D_00170310[];
+extern Popup *btlHudStatChanges[];
 extern Unit D_00161B18[];
 extern Sprite D_001687C0[];
 extern Sprite D_00168840;
 extern Sprite D_00168680[];
 extern void *UnitPartPosition(s32, s32);
-extern void func_0010E080(s32, void *, Vec2f *);
+extern void UtilWorldToScreen(s32, void *, Vec2f *);
 extern void func_00118B08(Style *, Sprite *, f32, f32, f32);
 
 void func_00138558(void) {
@@ -52,10 +52,10 @@ void func_00138558(void) {
     style.height = 1.0f;
     style.width = 1.0f;
     for (i = 0; i < 12; i++) {
-        Popup *popup = D_00170310[i];
+        Popup *popup = btlHudStatChanges[i];
 
         if (popup != 0 && D_00161B18[i].state >= 0x40 && popup->timer >= 0 && popup->stat < 4) {
-            func_0010E080(0, UnitPartPosition(i, 1), &screen);
+            UtilWorldToScreen(0, UnitPartPosition(i, 1), &screen);
             screen.x += 32.0f;
             screen.y += 16.0f;
             SLOT(void (*)(s32, u32), 0x1009F4)(0, 0xFFFFFFFF);

@@ -22,10 +22,10 @@ typedef union {
 #define FLAGS KH(0x16)
 
 u8 *func_001E3AA8(s32);
-void func_001E3A98(s32);
+void OccSetCount(s32);
 
 /* Turns a map's records into the packets the field works with. */
-void func_00201170(u8 *base, s32 count) {
+void OccConvertRecords(u8 *base, s32 count) {
     s32 i;
     s32 j;
     u16 v;
@@ -543,5 +543,5 @@ void func_00201170(u8 *base, s32 count) {
             break;
         }
     }
-    func_001E3A98(count);
+    OccSetCount(count);
 }

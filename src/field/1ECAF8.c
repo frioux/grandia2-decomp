@@ -54,10 +54,10 @@ typedef struct RootStep {
 } RootStep;
 
 MotModel *func_0020DD80(s16);
-MotChr *func_001D51C8(s16);
+MotChr *ChrTenantGet(s16);
 MotEnemy *func_0020D248(s16);
 MotEnemy *func_001CEE38(s16);
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 void func_001E7800(MotModel *, s32, s32);
 void func_00232148(MotModel *, s16, f32, RootStep *);
 void func_002002A0(s16);
@@ -88,7 +88,7 @@ void func_001ECAF8(OccEntry *o) {
             }
             goto fail;
         case 1:
-            e = func_001D51C8(s->id);
+            e = ChrTenantGet(s->id);
             if (e != 0) {
                 MotModel *t = e->model;
                 if (t != 0) {
@@ -110,7 +110,7 @@ void func_001ECAF8(OccEntry *o) {
             }
         default:
         fail:
-            func_001E3F18(o);
+            OccEnd(o);
             return;
         }
         switch (s->op) {

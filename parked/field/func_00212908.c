@@ -72,11 +72,11 @@ extern s16 func_001FCDE8(void);
 extern S212908Camera *func_00212DB8(void);
 extern f32 func_00212F00(s32);
 extern void func_00212358(S212908Camera *, f32);
-extern void *func_001FD830(void);
+extern void *MapEntranceGetCurrent(void);
 extern void func_00213360(S212908Camera *);
 extern void func_00213F30(void);
 extern void func_002125C8(s32);
-extern void func_00207578(s32, s32, s32);
+extern void EvtSystemFlagSet(s32, s32, s32);
 extern void func_00213218(void);
 
 void func_00212908(void) {
@@ -140,7 +140,7 @@ void func_00212908(void) {
     camera->unk64 = 0;
     camera->unk68 = 0;
     func_00213360(camera);
-    extra = func_001FD830();
+    extra = MapEntranceGetCurrent();
     if ((extra != 0) && (!((*((u16 *) (extra + 2))) & 1))) {
         camera->angle = ((*((f32 *) (extra + 0x10))) * 65536.0) / 360.0;
     }
@@ -152,8 +152,8 @@ void func_00212908(void) {
     func_00213F30();
     func_002125C8(1);
     D_0023AED8 = 0;
-    func_00207578(0x18, 0, 0);
-    func_00207578(0x18, 1, 0);
+    EvtSystemFlagSet(0x18, 0, 0);
+    EvtSystemFlagSet(0x18, 1, 0);
     D_00249368 = 0;
     func_00213218();
 }

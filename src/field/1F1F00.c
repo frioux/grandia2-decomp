@@ -490,9 +490,9 @@ struct VuVec3;
 struct OccCond;
 struct OccEntry;
 struct VuVec3;
-f32 func_001F2040(s32, f32);
-void func_001F1F00(struct OccEntry *, struct VuVec3 *);
-void func_001F1F00(OccEntry *a, VuVec3 *out) {
+f32 OccEase(s32, f32);
+void OccInterpVec(struct OccEntry *, struct VuVec3 *);
+void OccInterpVec(OccEntry *a, VuVec3 *out) {
     OccTween *m = (( OccTween *)((u8 *)(a) + 0x20));
     f32 t;
 
@@ -521,7 +521,7 @@ void func_001F1F00(OccEntry *a, VuVec3 *out) {
     } else {
         return;
     }
-    t = func_001F2040(m->ease - 1, (f32)m->count / (f32)m->time);
+    t = OccEase(m->ease - 1, (f32)m->count / (f32)m->time);
     out->x = m->from[0] + m->delta.f[0] * t;
     out->y = m->from[1] + m->delta.f[1] * t;
     out->z = m->from[2] + m->delta.f[2] * t;

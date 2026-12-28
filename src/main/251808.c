@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00258FD0();
+extern void IpPanelUpdate();
 extern void func_0025B6A8();
 extern void njStopDisplay();
 extern void func_0025AE08(s32, s32 *);
@@ -11,8 +11,8 @@ extern s32 D_002E6190;
 extern s32 D_002E6198;
 extern s32 D_003FAAF8;
 
-void func_00251808(void) {
-    func_00258FD0();
+void BtlHudUpdate(void) {
+    IpPanelUpdate();
     njStopDisplay();
     func_0025B6A8();
 }

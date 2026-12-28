@@ -52,7 +52,7 @@ void func_00223798(void) {
 extern f32 D_0023B1AC;
 extern f32 D_0023B1A4;
 extern S223830Cam *func_00212DB8(void);
-extern f32 func_001F23B0(f32);
+extern f32 OccRandSpread(f32);
 
 void func_00223830(s32 i) {
     S223830Cam *cam = func_00212DB8();
@@ -62,9 +62,9 @@ void func_00223830(s32 i) {
     D_0023B188[i].active = 1;
     e = &D_0023B184[i];
     pos = &e->pos;
-    e->pos.x = cam->x + func_001F23B0(D_0023B1AC);
+    e->pos.x = cam->x + OccRandSpread(D_0023B1AC);
     pos->y = cam->y + D_0023B1A4;
-    pos->z = cam->z + func_001F23B0(D_0023B1AC);
+    pos->z = cam->z + OccRandSpread(D_0023B1AC);
     e->prev.x = e->pos.x;
     e->prev.y = pos->y;
     e->prev.z = pos->z;

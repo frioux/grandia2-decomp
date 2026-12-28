@@ -115,7 +115,7 @@ extern Vec3f *UnitPartPosition(s32, s32);
 extern void func_001205C0(s32, Vec3f *, s32);
 extern void func_001206A8(BattleUnit *, s32, f32, f32, f32);
 extern void func_0012E4A0(BattleUnit *);
-extern void func_00138060(s32, Vec3f *, s32);
+extern void BtlHudDamageNumSpawn(s32, Vec3f *, s32);
 extern u32 SePlay(s32, f32 *);
 extern void func_0011BD68(BattleUnit *, s32, s32, s32);
 
@@ -141,7 +141,7 @@ void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
             func_0012E4A0(unit);
         }
         if (flags & 1) {
-            func_00138060(damage, &pos, 5);
+            BtlHudDamageNumSpawn(damage, &pos, 5);
         }
         SePlay(0x17, unit->position);
         if (!(stats->status & 6)) {
@@ -156,7 +156,7 @@ void func_0011E278(BattleUnit *unit, s32 damage, s32 flags) {
             stats->hp = stats->max_hp;
         }
         if (flags & 1) {
-            func_00138060(-damage, &pos, 1);
+            BtlHudDamageNumSpawn(-damage, &pos, 1);
         }
         SePlay(0xA, unit->position);
         return;

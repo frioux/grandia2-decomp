@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00192308(s32, s32);
+extern void EvtScnrFlagSet(s32, s32);
 extern void func_001BCD78();
 extern void func_001BD108();
 extern void func_00205468(s32);
@@ -21,7 +21,7 @@ void func_001BD1D0(void) {
     void *temp_s0;
     temp_s0 = D_0023A358[0];
     if ((*((s32 (**)()) 0x10175C))() == 2) {
-        func_00192308(0x8CA, 1);
+        EvtScnrFlagSet(0x8CA, 1);
     }
     func_001BCD78();
     if (D_0023A3A4 & 1) {
@@ -33,7 +33,7 @@ void func_001BD1D0(void) {
             *((s32 *) (((u8 *) temp_s0) + 0x1C)) = 0x98967F;
         }
         if ((*((s32 (**)()) 0x10175C))() == 2) {
-            func_00192308(0x8CA, 1);
+            EvtScnrFlagSet(0x8CA, 1);
         }
     } else
         if (D_0023A3A4 & 0x10) {

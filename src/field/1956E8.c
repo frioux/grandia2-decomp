@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern s32 func_00192360(s32);
+extern s32 EvtScnrFlagGet(s32);
 extern void func_0019EAD8(s32);
 
 void func_001956E8(s32 arg0) {
@@ -12,7 +12,7 @@ void func_001956E8(s32 arg0) {
         func_0019EAD8(0);
         return;
     }
-    if (func_00192360(0x8DF) != 0) {
+    if (EvtScnrFlagGet(0x8DF) != 0) {
         func_0019EAD8(0);
         return;
     }

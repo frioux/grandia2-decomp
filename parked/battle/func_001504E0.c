@@ -78,9 +78,9 @@ extern void MessageClose(void);
 extern void func_0011A2C8(Actor *, s32);
 extern void VoicePlayStream(s32);
 extern void VoicePlayStored(void);
-extern void func_0012A0C8(Actor *, f32 *, s32, f32, f32);
+extern void BtlUnitMoveToward(Actor *, f32 *, s32, f32, f32);
 extern void func_0012F5B8(s32);
-extern void func_001332E0(s32);
+extern void IpGaugeSetShown(s32);
 extern void func_00117848(s32, s32, s32, s32);
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
@@ -161,7 +161,7 @@ void func_001504E0(Actor *actor) {
             }
             while (0);
             case 1:
-                func_0012A0C8(actor, &actor->goal.x, 2, (actor->speedStat * 9.6f) * ((D_00165648 == 0xC) ? (actor->scale) : (0.01f)), 10.0f);
+                BtlUnitMoveToward(actor, &actor->goal.x, 2, (actor->speedStat * 9.6f) * ((D_00165648 == 0xC) ? (actor->scale) : (0.01f)), 10.0f);
                 if (actor->timer == 0x1E) {
                 Actor *other = D_00161B18;
                 for (i = 3; i >= 0; i--) {
@@ -176,7 +176,7 @@ void func_001504E0(Actor *actor) {
                     }
                     other++;
                 }
-                func_001332E0(0);
+                IpGaugeSetShown(0);
             } else
                 if (actor->timer == 0x3C) {
                 func_00117848(1, 0, 0xFF000000, 0x78);

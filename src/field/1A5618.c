@@ -38,7 +38,7 @@ typedef struct {
     u8 *text;
 } TextRender;
 
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern Entry *D_0023A384;
 extern Set *D_0023A378;
 extern s32 D_002388E4;
@@ -51,7 +51,7 @@ void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
 /* Draws the name of the skill in slot `index` of skill `id`'s set (or entry
  * `index` when `id` is -1), or a placeholder while the set's points are short. */
 void func_001A5618(s32 id, s32 index) {
-    Item *item = D_0023A368;
+    Item *item = mapModelTable;
     Set *set = D_0023A378;
     Entry *entry = D_0023A384;
     u8 *base = (u8 *) item;

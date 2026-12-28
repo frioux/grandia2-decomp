@@ -38,8 +38,8 @@ struct GphPart *func_00216C98(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
 struct GphModel *func_0020DD80(s32);
-void func_001E3F18(struct OccEntry *);
-void func_001EE2B8(struct OccEntry *);
+void OccEnd(struct OccEntry *);
+void OccShakeForwardStart(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -533,7 +533,7 @@ static inline s32 MaxOf2(s32 a, s32 b) {
     return a > b ? a : b;
 }
 
-void func_001EE2B8(OccEntry *o) {
+void OccShakeForwardStart(OccEntry *o) {
     OccShake *s = (( OccShake *)((u8 *)(o) + 0x20));
     GphModel *e;
     s32 i;
@@ -542,7 +542,7 @@ void func_001EE2B8(OccEntry *o) {
 
     e = func_0020DD80((( OccShake *)((u8 *)(o) + 0x20))->id);
     if (e == ((void *)0)) {
-        func_001E3F18(o);
+        OccEnd(o);
         return;
     }
     if (s->part != 0) {

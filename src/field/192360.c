@@ -9,7 +9,7 @@ typedef struct {
     u8 flags[1];
 } SaveData;
 
-s32 func_00192360(s32 arg0) {
+s32 EvtScnrFlagGet(s32 arg0) {
     u32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;

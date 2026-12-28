@@ -23,7 +23,7 @@ typedef struct  {
     f32 z;
     f32 angle;
 } S249768;
-extern s32 D_00239DB8[];
+extern s32 camField[];
 extern S249768 D_00249768;
 extern void *D_0023B184;
 extern void *D_0023B188;
@@ -106,5 +106,5 @@ void func_002226B0(S2226B0 *obj) {
     D_00249768.x = camera->position[0];
     D_00249768.y = camera->position[1];
     D_00249768.z = camera->position[2];
-    D_00249768.angle = (((double) D_00239DB8[0x16]) * 360.0) / 65536.0;
+    D_00249768.angle = (((double) camField[0x16]) * 360.0) / 65536.0;
 }

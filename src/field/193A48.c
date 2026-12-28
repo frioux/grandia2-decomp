@@ -20,7 +20,7 @@ void MsgArrowShow(s32 show, s32 which);
 void ScriptVarWrite(s32 size, s32 var, s32 value);
 void func_001956E8(s32 arg);
 void MsgBoxSetup(u8 kind, u8 *left, u8 *top, u8 *right, u8 *bottom, s32 a, s32 b, u8 *c);
-s32 func_001B8098(u8 left, u8 top, u8 right, u8 bottom);
+s32 EvtMsgTileRectClear(u8 left, u8 top, u8 right, u8 bottom);
 
 /* The window's frame: fast-forward, the text timer, choices and page waits. */
 void MsgUpdate(void) {
@@ -30,7 +30,7 @@ void MsgUpdate(void) {
         return;
     }
     if (D_00236E9A != 2 && !D_00236E8E && !D_00236E8F && !(gWin.flags & WIN_EVENT_PAGE)
-        && !func_00192360(0x8F2) && !func_00192360(0x8F5) && !(gWin.flags & WIN_PAGE_DONE)
+        && !EvtScnrFlagGet(0x8F2) && !EvtScnrFlagGet(0x8F5) && !(gWin.flags & WIN_PAGE_DONE)
         && !(gWin.flags & WIN_CHOICE) && !(gWin.flags & WIN_EVENT) && (D_00239834->pressed & PAD_B)) {
         D_00239834->pressed &= 0xFFFFFFFD;
         gWin.flags = (gWin.flags | WIN_TIMER) & ~WIN_LAYOUT;
@@ -53,7 +53,7 @@ void MsgUpdate(void) {
         }
     }
     if (gWin.flags & WIN_TIMER) {
-        if (func_00192360(0x8CA)) {
+        if (EvtScnrFlagGet(0x8CA)) {
             if (gWin.timer > 0.0) {
                 gWin.timer -= 1.2;
             } else {
@@ -102,7 +102,7 @@ void MsgUpdate(void) {
                 ScriptVarWrite(2, 0x120, gWin.choice + 1);
                 if (gWin.flags & WIN_CLOSING) {
                     gWin.flags = 0;
-                    func_001B8098(gBoxes[1].left, gBoxes[1].top, gBoxes[1].right, gBoxes[1].bottom);
+                    EvtMsgTileRectClear(gBoxes[1].left, gBoxes[1].top, gBoxes[1].right, gBoxes[1].bottom);
                     gWin.state = WIN_CLOSED;
                 } else {
                     gWin.flags = (gWin.flags & ~(WIN_CHOICE | WIN_PAGE_DONE)) | WIN_LAYOUT;
@@ -154,10 +154,10 @@ void MsgUpdate(void) {
             MsgClose();
         }
     } else if (gWin.flags & WIN_PAGE_DONE) {
-        if ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || func_00192360(0x8F2)
+        if ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || EvtScnrFlagGet(0x8F2)
             || (D_00239834->pressed & (PAD_A | PAD_B))) {
             if (!(gWin.flags & (WIN_NO_ARROW | WIN_AUTO))) {
-                func_00192360(0x8F2);
+                EvtScnrFlagGet(0x8F2);
             }
             if (gWin.flags & WIN_CLOSING) {
                 gWin.state = WIN_CLOSED;

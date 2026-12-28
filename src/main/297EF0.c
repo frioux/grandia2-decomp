@@ -20,14 +20,14 @@ typedef struct {
 } McRecv;
 
 extern s32 _sceMcCmdNo;
-extern sceSifClientData D_01147B40;
+extern sceSifClientData _sceMcClient;
 extern McName D_01147BF0;
-extern char D_01148100[];
-extern McRecv D_01149100;
+extern char _sceMcCurDirBuf[];
+extern McRecv _sceMcRecvBuf;
 char *strncpy(char *, const char *, u32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void sceSifWriteBackDCache(void *, s32);
-void func_00297E68(s32);
+void _sceMcChdirApdx(s32);
 
 s32 sceMcChdir(s32 port, s32 slot, const char *name, char *cwd) {
     s32 ret;
@@ -35,16 +35,16 @@ s32 sceMcChdir(s32 port, s32 slot, const char *name, char *cwd) {
     if (_sceMcCmdNo != 0) {
         return _sceMcCmdNo;
     }
-    if (D_01147B40.serve == 0) {
+    if (_sceMcClient.serve == 0) {
         return -100;
     }
     D_01147BF0.port = port;
-    D_01147BF0.table = D_01148100;
+    D_01147BF0.table = _sceMcCurDirBuf;
     D_01147BF0.slot = slot;
     strncpy(D_01147BF0.name, name, 0x3FF);
     D_01147BF0.name[0x3FF] = 0;
-    sceSifWriteBackDCache(D_01148100, 0x400);
-    ret = sceSifCallRpc(&D_01147B40, 0xC, 1, &D_01147BF0, 0x414, &D_01149100, 4, func_00297E68, cwd);
+    sceSifWriteBackDCache(_sceMcCurDirBuf, 0x400);
+    ret = sceSifCallRpc(&_sceMcClient, 0xC, 1, &D_01147BF0, 0x414, &_sceMcRecvBuf, 4, _sceMcChdirApdx, cwd);
     if (ret == 0) {
         _sceMcCmdNo = 0xC;
     }

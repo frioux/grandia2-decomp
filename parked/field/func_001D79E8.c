@@ -39,10 +39,10 @@ typedef struct {
 
 extern Chr001D79E8 *func_001CEE38(s32 index);
 extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
-extern s32 func_001D9AA8(Act001D79E8 *o, f32 *pos, s32 arg2, s32 arg3);
+extern s32 ChrTenantMoveToward(Act001D79E8 *o, f32 *pos, s32 arg2, s32 arg3);
 
-extern s32 func_001D9F08(Act001D79E8 *o, f32 *pos, s32 arg2);
-extern void func_001D5068(Act001D79E8 *o, s32 motion, f32 *pos);
+extern s32 ChrTenantFindAreaPoint(Act001D79E8 *o, f32 *pos, s32 arg2);
+extern void ChrTenantAreaGetPoint(Act001D79E8 *o, s32 motion, f32 *pos);
 
 #define DIFF_TO(r, a, b) \
     if ((b) >= 0) { \
@@ -80,13 +80,13 @@ s32 func_001D79E8(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
             }
             break;
         case 8:
-            motion = func_001D9F08(o, v, 0);
+            motion = ChrTenantFindAreaPoint(o, v, 0);
             break;
         case 9:
-            motion = func_001D9F08(o, v, 1);
+            motion = ChrTenantFindAreaPoint(o, v, 1);
             break;
         }
-        func_001D5068(o, motion, o->pos);
+        ChrTenantAreaGetPoint(o, motion, o->pos);
         m = o->model;
         d[0] = o->pos[0] - m->pos[0];
         d[1] = 0;
@@ -129,14 +129,14 @@ s32 func_001D79E8(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
         o->flags |= 0x400;
     }
     if (o->flags & 0x2000) {
-        r = func_001D9AA8(o, o->pos, __builtin_fabsf(o->unk28), 1);
+        r = ChrTenantMoveToward(o, o->pos, __builtin_fabsf(o->unk28), 1);
         if (r == 0) {
             r = 1;
             o->flags = (o->flags & 0xDFFF) | 0x400;
             o->unk6 &= 0xFFFD;
         }
     } else {
-        r = func_001D9AA8(o, o->pos, __builtin_fabsf(o->unk28), 1);
+        r = ChrTenantMoveToward(o, o->pos, __builtin_fabsf(o->unk28), 1);
     }
     o->angle = o->value * 360.0 / 65536.0;
     return r;

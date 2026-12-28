@@ -6,14 +6,14 @@ extern void func_001F6CD0(void *);
 extern void func_001F70A0(void *);
 extern void func_001F7310(void *);
 extern u8 gFieldMenuOpen;
-extern void *D_002471C8;
+extern void *fldMoveCmdGlobalList;
 
 void func_001F7510(void) {
     s8 temp_v1;
     void *temp_v0;
     void *var_s0;
     void *var_s2;
-    var_s0 = D_002471C8;
+    var_s0 = fldMoveCmdGlobalList;
     var_s2 = 0;
     if (var_s0 != 0) {
         do {
@@ -41,7 +41,7 @@ void func_001F7510(void) {
             if ((*((s8 *) (((u8 *) var_s0) + 4))) == 3) {
                 temp_v0 = *((void **) (((u8 *) var_s0) + 0x24));
                 if (var_s2 == 0) {
-                    D_002471C8 = temp_v0;
+                    fldMoveCmdGlobalList = temp_v0;
                 } else {
                     *((void **) (((u8 *) var_s2) + 0x24)) = temp_v0;
                 }
@@ -55,14 +55,14 @@ void func_001F7510(void) {
     }
 }
 
-void func_001F7658(void) {
+void FldMoveCmdGlobalFreeAll(void) {
     void *temp_v0;
     void *var_s0;
-    temp_v0 = D_002471C8;
+    temp_v0 = fldMoveCmdGlobalList;
     if (temp_v0 != 0) {
         var_s0 = *((void **) (((u8 *) temp_v0) + 0x24));
         func_001F69B0(temp_v0);
-        D_002471C8 = 0;
+        fldMoveCmdGlobalList = 0;
         if (var_s0 != 0) {
             do {
                 func_001F69B0(var_s0);

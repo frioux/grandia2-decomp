@@ -23,7 +23,7 @@ s32 func_00204248(s32 index) {
     return (s32) D_002395B0->entries + index * 0x2C;
 }
 
-EntryPoint *func_00204280(u16 id) {
+EntryPoint *MapEntranceFindById(u16 id) {
     EntryTable *table = D_002395B0;
     u32 count = table->count;
     EntryPoint *entry = table->entries;

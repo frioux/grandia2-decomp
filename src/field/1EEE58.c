@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_001CDAE8(void *, f32);
+extern void ChrLadderStart(void *, f32);
 extern void *func_001CEE38(s32);
 
 void func_001EEE58(s32 arg0) {
@@ -31,7 +31,7 @@ void func_001EEE58(s32 arg0) {
     }
     while (var_s0 < 4);
     if (var_s1 == 0) {
-        func_001CDAE8(temp_s2, *((f32 *) (new_var3 + 0x18)));
+        ChrLadderStart(temp_s2, *((f32 *) (new_var3 + 0x18)));
         if (1) {
         }
     }

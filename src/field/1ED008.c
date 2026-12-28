@@ -2,8 +2,8 @@
 
 struct OccCond;
 struct OccEntry;
-void func_001E3F18(struct OccEntry *);
-void func_001ED008(struct OccEntry *);
+void OccEnd(struct OccEntry *);
+void OccPathForwardStart(struct OccEntry *);
 
 typedef struct OccCondTerm {
     s16 type;
@@ -493,7 +493,7 @@ typedef struct FldPath {
     s16 eventCount;
     u8 padA[2];
 } FldPath;
-extern FldPath *D_0023953C;
+extern FldPath *fldPathTable;
 
 typedef struct MapPathSmall {
     f32 x[64];
@@ -521,27 +521,27 @@ typedef struct MapPathWork {
     s16 smallUsed[8];
     s16 bigUsed[8];
 } MapPathWork;
-extern MapPathWork *D_002390EC;
-s32 func_001E4898(FldPath *);
-void func_001ED008(OccEntry *o) {
+extern MapPathWork *mapPathWork;
+s32 MapPathBuild(FldPath *);
+void OccPathForwardStart(OccEntry *o) {
     OccPath *s = (( OccPath *)((u8 *)(o) + 0x20));
     s32 r;
 
-    r = func_001E4898(&D_0023953C[(( OccPath *)((u8 *)(o) + 0x20))->path]);
+    r = MapPathBuild(&fldPathTable[(( OccPath *)((u8 *)(o) + 0x20))->path]);
     if (r < 0) {
-        func_001E3F18(o);
+        OccEnd(o);
         return;
     }
     if (r & 0x10000) {
         r &= 0xFF;
         s->big = 1;
         s->slot = r;
-        o->timer = D_002390EC->bigUsed[r];
+        o->timer = mapPathWork->bigUsed[r];
     } else {
         r &= 0xFF;
         s->big = 0;
         s->slot = r;
-        o->timer = D_002390EC->smallUsed[r];
+        o->timer = mapPathWork->smallUsed[r];
     }
     s->frame = 0;
     s->wait = 0;

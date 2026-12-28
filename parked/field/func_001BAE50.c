@@ -105,7 +105,7 @@ typedef struct  {
 typedef struct  {
     NJS_TEXANIM anim[2];
 } Bars;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern SpellTree *D_0023A374;
 extern Spell *D_0023A37C;
 extern NJS_TEXANIM D_00237A60[];
@@ -132,7 +132,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
     s32 total;
     s32 i;
 
-    items = D_0023A368;
+    items = mapModelTable;
     number.padding = 1;
     number.wide = 1;
     tree = D_0023A374;

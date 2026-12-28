@@ -19,7 +19,7 @@ extern s32 D_00239814;
 extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXANIM D_002410B8[];
 
-s32 func_00192360(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 
 void func_0019AC58(Screen *screen) {
     NJS_SPRITE sprite;
@@ -35,7 +35,7 @@ void func_0019AC58(Screen *screen) {
         Pose *pose = screen->pose[D_0023718E];
 
         if (pose != 0) {
-            if (func_00192360(0x8F4) != 0 && D_0023718E == 0) {
+            if (EvtScnrFlagGet(0x8F4) != 0 && D_0023718E == 0) {
                 sprite.p.x = pose->position.x + 16.0f;
             } else {
                 sprite.p.x = pose->position.x + 16.0f;
@@ -48,7 +48,7 @@ void func_0019AC58(Screen *screen) {
     ScreenUnscalePoint(0, &sprite, &point);
     sprite.p.x = point.x;
     sprite.p.y = point.y;
-    if (func_00192360(0x8F4) != 0 && D_0023718E == 0) {
+    if (EvtScnrFlagGet(0x8F4) != 0 && D_0023718E == 0) {
         sprite.ang = 0;
         sprite.p.x -= 32.0f;
         DrawSprite2D(&sprite, 1, -2.1f, 0x21);

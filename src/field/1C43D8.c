@@ -18,7 +18,7 @@ typedef struct {
 extern s32 *D_00246C0C;
 extern s32 D_00239830;
 extern SaveItems *D_0023A358;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern MovingWindow *D_0023848C;
 extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXLIST D_002397D8;
@@ -39,7 +39,7 @@ void func_001C43D8(void) {
     s32 sellSelected = D_00246BC8.sellSelected;
     s32 stack = D_00246BC8.stack;
     SaveItems *save = D_0023A358;
-    Item *item = D_0023A368;
+    Item *item = mapModelTable;
     MovingWindow *panel = D_0023848C;
     u32 price;
     s32 id;
@@ -85,7 +85,7 @@ void func_001C43D8(void) {
     func_001BE7E0(price, &sprite, -16.0f, 1, 7);
     DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     if (item->unk48 != 0xFFFFFFFF) {
-        func_001BBBC8(*((s8 *)D_0023A368 + item->unk48 + 1), x, y + 24.0f);
+        func_001BBBC8(*((s8 *)mapModelTable + item->unk48 + 1), x, y + 24.0f);
     } else {
         func_001BBBC8(0, x, y + 24.0f);
     }

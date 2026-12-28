@@ -10,9 +10,9 @@ typedef struct {
 } Actor0012A5B0;
 
 extern f32 D_0016D7F8[];
-extern void func_0012C2D8(s32, Actor0012A5B0 *, f32, f32);
+extern void PtclBtlDustSpawn(s32, Actor0012A5B0 *, f32, f32);
 extern void ActorPushApart(Actor0012A5B0 *, f32 *, f32 *);
-extern void func_00129058(Actor0012A5B0 *, f32, f32);
+extern void BtlUnitMoveClamped(Actor0012A5B0 *, f32, f32);
 
 /* Walks an actor one step towards `angle`, raising dust on the ground. */
 void func_0012A5B0(Actor0012A5B0 *actor, s32 angle, s32 flags, f32 speed) {
@@ -24,10 +24,10 @@ void func_0012A5B0(Actor0012A5B0 *actor, s32 angle, s32 flags, f32 speed) {
 
         if ((*until -= speed) < 0.0f) {
             if (actor->flags64 & 1) {
-                func_0012C2D8(0x81, actor, actor->x, actor->z);
+                PtclBtlDustSpawn(0x81, actor, actor->x, actor->z);
                 *until = 100.0f;
             } else {
-                func_0012C2D8(1, NULL, actor->x, actor->z);
+                PtclBtlDustSpawn(1, NULL, actor->x, actor->z);
                 *until = 66.6f;
             }
         }
@@ -37,7 +37,7 @@ void func_0012A5B0(Actor0012A5B0 *actor, s32 angle, s32 flags, f32 speed) {
         ActorPushApart(actor, &push[0], &push[1]);
     }
     if (flags & 1) {
-        func_00129058(actor, speed * (*(f32 (**)(s32))0x100A44)(angle) + push[0],
+        BtlUnitMoveClamped(actor, speed * (*(f32 (**)(s32))0x100A44)(angle) + push[0],
                       speed * (*(f32 (**)(s32))0x100598)(angle) + push[1]);
     } else {
         actor->x += speed * (*(f32 (**)(s32))0x100A44)(angle) + push[0];

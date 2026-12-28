@@ -4,7 +4,7 @@
 
 extern volatile s32 D_00401804, D_00401808, D_00401810, D_00401818, D_0040180C, D_00401894;
 extern s32 D_00401830;
-extern char D_003F3680[];
+extern char movVoBuf[];
 extern s32 *voBufGetTag(const char *, s32 *);
 
 /* G: 8 */
@@ -17,7 +17,7 @@ s32 movVblank(s32 flag) {
         return 0;
     }
     D_00401808++;
-    slot = voBufGetTag(D_003F3680, &frame);
+    slot = voBufGetTag(movVoBuf, &frame);
     if (slot == 0) {
         D_00401818++;
         return 0;

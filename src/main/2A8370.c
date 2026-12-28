@@ -2,25 +2,25 @@
 #include "common.h"
 
 extern s32 func_002AB880(s32 *, s32 *, s32);
-extern s32 D_003FA724;
+extern s32 _sceLibkernelVersionNo;
 extern s32 *D_003FA74C;
-extern s32 D_114C6B8;
+extern s32 _sceFsIopVersion;
 extern void memset(s32 *, s32, s32);
-extern s32 D_003FA744;
+extern s32 _sceFsInitDone;
 
 s32 func_002A8370(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    if (func_002AB880(&D_114C6B8, &D_003FA724, 4) != 0) {
-        var_s0 = func_002AB880(&D_114C6B8, D_003FA74C, 4) != 0;
+    if (func_002AB880(&_sceFsIopVersion, &_sceLibkernelVersionNo, 4) != 0) {
+        var_s0 = func_002AB880(&_sceFsIopVersion, D_003FA74C, 4) != 0;
     }
     return var_s0;
 }
 
-s32 func_002A83D8(void) {
-    D_003FA744 = 0;
-    memset(&D_114C6B8, 0, 4);
+s32 sceFsReset(void) {
+    _sceFsInitDone = 0;
+    memset(&_sceFsIopVersion, 0, 4);
     return 0;
 }
 
@@ -49,7 +49,7 @@ extern OpenArgs D_0114B880;
 extern s32 D_0114C4C0[];
 extern u8 D_0114C690[];
 extern FileSlot D_0114C590[];
-extern s32 func_002A8228();
+extern s32 sceFsInit();
 extern s32 func_002A8210(s32, s32);
 extern void func_002A8218();
 extern void func_002A8220(void);
@@ -63,8 +63,8 @@ s32 func_002A8410(const char *name, s32 flags, ...) {
     s32 mode;
     s32 i;
     s32 result;
-    if (D_003FA744 == 0) {
-        func_002A8228();
+    if (_sceFsInitDone == 0) {
+        sceFsInit();
     }
     if (func_002A8370() != 0) {
         return 0xFFFEFFFC;
@@ -109,7 +109,7 @@ s32 func_002A85D0(s32 handle) {
     FileSlot *slot = func_002A81D8(handle);
     s32 result;
 
-    if (D_003FA744 == 0) {
+    if (_sceFsInitDone == 0) {
         return -1;
     }
     if (func_002A8210(1, 0) != 0) {
@@ -137,7 +137,7 @@ s32 func_002A86C8(s32 handle, s32 offset, s32 whence) {
     FileSlot *slot = func_002A81D8(handle);
     s32 result;
 
-    if (D_003FA744 == 0) {
+    if (_sceFsInitDone == 0) {
         return -1;
     }
     if (func_002A8210(4, slot->flags) != 0) {

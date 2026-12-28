@@ -7,7 +7,7 @@ extern void func_002595D8(s32 *, s32);
 extern void func_00259660(s32, s32);
 extern void func_0025A028(s32 *);
 extern void func_0025D268(s32 *, s32 *, s32, s32);
-extern void func_0025F000(s32);
+extern void EffSpawnModelEffects(s32);
 extern s32 func_0025F090(s32);
 extern s32 D_002AF3A8;
 extern s32 D_002B3550;
@@ -31,5 +31,5 @@ void func_00250698(void) {
     func_00251E60(&D_003FA8E0);
     func_0025D268(&D_002B3550, &D_003FA8E8, 0, 0x800000);
     func_0025A028(&D_002AF3A8);
-    func_0025F000(D_002B35A4);
+    EffSpawnModelEffects(D_002B35A4);
 }

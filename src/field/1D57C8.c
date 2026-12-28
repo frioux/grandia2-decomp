@@ -20,7 +20,7 @@ typedef struct ChrTenantTrackPool {
     ChrTenantTrack *tracks;
 } ChrTenantTrackPool;
 extern ChrTenantTrackPool *D_00238C9C;
-void func_001D57C8(s32 n) {
+void ChrTenantTrackSetCount(s32 n) {
     if (n < 0x40) {
         D_00238C9C->count = n;
     } else {

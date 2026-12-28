@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_002E6D18;
+extern s32 gphLightList;
 
 void func_0025D238(s32 value) {
-    D_002E6D18 = value;
+    gphLightList = value;
 }

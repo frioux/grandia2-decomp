@@ -32,14 +32,14 @@ typedef struct {
     s32 points;
 } Pack1C9C00;
 
-extern Item1C9C00 *D_0023A368;
+extern Item1C9C00 *mapModelTable;
 extern Pack1C9C00 *D_0023A358;
 extern Set1C9C00 *D_0023A374;
 extern Skill1C9C00 *D_0023A37C;
 
 /* raise the level of a skill in a skill book */
 s32 func_001C9C00(s16 id, s16 slot) {
-    Item1C9C00 *items = D_0023A368;
+    Item1C9C00 *items = mapModelTable;
     Pack1C9C00 *pack = D_0023A358;
     Set1C9C00 *sets = D_0023A374;
     Skill1C9C00 *skills = D_0023A37C;

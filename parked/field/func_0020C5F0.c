@@ -16,7 +16,7 @@ extern s32 func_00207A38(s32, s32);
 extern void func_00207AB0(s32, s32, s32);
 extern s32 func_00207AF8(s32);
 extern void func_00234188(s32, s32);
-extern void func_00233048(s32, s32, s32);
+extern void FileChunkParse(s32, s32, s32);
 extern s32 FieldHeapAlloc(s32);
 
 s32 func_0020C5F0(void) {
@@ -57,7 +57,7 @@ s32 func_0020C5F0(void) {
         while (func_00207AF8(file) != 3) {
         }
         (*(void (**)(s32))0x100004)(file);
-        func_00233048(data, size << 11, D_00248130);
+        FileChunkParse(data, size << 11, D_00248130);
         D_0023A8E8 = 0;
         D_00239E5C = 2;
         D_00239E58 = ((s32 *)D_00248130)[2];

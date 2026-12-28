@@ -42,7 +42,7 @@ typedef struct {
     s32 points;
 } Save;
 
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern Member *D_0023A360;
 extern Entry *D_0023A37C;
 extern Set *D_0023A374;
@@ -60,8 +60,8 @@ void func_001A4BB0(s32 id, s32 index, s32 line, s32 member) {
     Member *m = D_0023A360;
     Set *set = D_0023A374;
     Entry *entry = D_0023A37C;
-    Item *item = D_0023A368;
-    u8 *base = (u8 *) D_0023A368;
+    Item *item = mapModelTable;
+    u8 *base = (u8 *) mapModelTable;
     s32 total;
     s32 i;
 
@@ -140,7 +140,7 @@ extern s32 D_002397E0;
 
 void func_001A4E50(s32 id, s32 index)
 {
-  Item *item = D_0023A368;
+  Item *item = mapModelTable;
   Set *set = D_0023A374;
   Entry *entry = D_0023A37C;
   u8 *base = (u8 *) item;
@@ -152,7 +152,7 @@ void func_001A4E50(s32 id, s32 index)
     item += id;
     if (item->link != 0xFFFFFFFF)
     {
-      next = (Link *) ((u8 *) D_0023A368 + item->link);
+      next = (Link *) ((u8 *) mapModelTable + item->link);
     }
     set += next->set;
     total = 0;

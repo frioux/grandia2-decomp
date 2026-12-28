@@ -17,7 +17,7 @@ typedef struct sceSifDmaData {
 } sceSifDmaData;
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 u32 iSifSetDma(sceSifDmaData *sdd, s32 len);
-extern u32 D_01149EA0;
+extern u32 _sceSifCmdDataIopBuf;
 void sceSifWriteBackDCache(void *, s32);
 u32 _sceSifSendCmd(s32 cid, s32 mode, sceSifCmdHdr *pkt, s32 pktsize, void *src, u32 dest, s32 size) {
     sceSifDmaData dma[2];
@@ -43,7 +43,7 @@ u32 _sceSifSendCmd(s32 cid, s32 mode, sceSifCmdHdr *pkt, s32 pktsize, void *src,
         pkt->dest = 0;
     }
     dma[n].data = (u32)pkt;
-    dma[n].addr = D_01149EA0;
+    dma[n].addr = _sceSifCmdDataIopBuf;
     dma[n].size = pktsize;
     pkt->fcode = cid;
     pkt->psize = pktsize;

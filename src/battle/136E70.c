@@ -18,13 +18,13 @@ typedef struct {
 } Actor;
 
 extern Actor D_00161B18[];
-extern Unk16FF50 D_0016FF50[12];
+extern Unk16FF50 btlHudUnitGauges[12];
 
-void func_00136E70(void) {
+void BtlHudGaugeUpdate(void) {
     s32 i;
     f32 target;
 
-    Unk16FF50 *p = D_0016FF50;
+    Unk16FF50 *p = btlHudUnitGauges;
 
     for (i = 0; i < 12; i++, p++) {
         if (p->count < 0) {

@@ -7,7 +7,7 @@ extern u8 *D_00236E18;
 extern u8 *D_00236E84;
 extern NJS_TEXANIM *D_00239894;
 extern u8 *D_002378B0;
-extern u8 *D_002378B4;
+extern u8 *evtMsgTileGrid;
 extern u8 *D_002378B8;
 extern void func_001A15B8(void);
 
@@ -27,7 +27,7 @@ void func_001B7E90(void) {
     p = D_00236E18 + 0x34000;
     D_00239894 = (NJS_TEXANIM *) p;
     p += 0xA00;
-    D_002378B4 = p;
+    evtMsgTileGrid = p;
     p += 0x960;
     D_00236E84 = p;
     p += 0x840;

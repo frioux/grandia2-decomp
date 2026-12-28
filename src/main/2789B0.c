@@ -2,7 +2,7 @@
 
 extern void func_00278020();
 
-s32 func_002789B0(void) {
+s32 videoDecProceedAudio(void) {
     func_00278020();
     return 0;
 }

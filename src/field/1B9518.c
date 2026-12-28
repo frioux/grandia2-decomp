@@ -28,7 +28,7 @@ extern NJS_TEXANIM D_00237FC0[];
 extern NJS_TEXLIST D_002397B8;
 extern NJS_TEXLIST D_002397C0;
 extern NJS_TEXLIST D_002397D0;
-extern s32 func_00192360(u16 flag);
+extern s32 EvtScnrFlagGet(u16 flag);
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
 /* a member's face, level and state at one place on the screen */
@@ -43,7 +43,7 @@ void func_001B9518(MemberPlace *place, s32 state, s32 member, s32 level) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    if (func_00192360(0x8DF)) {
+    if (EvtScnrFlagGet(0x8DF)) {
         state = 0;
     }
     anims.anim[0].texid = member;

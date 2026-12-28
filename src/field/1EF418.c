@@ -44,7 +44,7 @@ typedef struct OccFoe {
     s32 moves;
 } OccFoe;
 
-OccChr *func_001D51C8(s32);
+OccChr *ChrTenantGet(s32);
 OccFoe *func_0020D248(s32);
 OccFoe *func_001CEE38(s32);
 s32 func_001F33D8(s16, s16, s32);
@@ -60,7 +60,7 @@ void func_001EF418(OccEntry *o) {
 
     switch (((OccChrMove *)((u8 *)(o) + 0x20))->target) {
     case 0: {
-        OccChr *c = func_001D51C8(a->id);
+        OccChr *c = ChrTenantGet(a->id);
         switch (a->mode) {
         case 0:
             if (c->moves != 0) {

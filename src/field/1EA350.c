@@ -562,7 +562,7 @@ typedef struct Fog {
     f32 unkC;
 } Fog;
 
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 GphModel *func_0020DD80(s16);
 GphPart *func_00216C98(GphModel *, s32);
 EvtArea *func_001E1B18(s16);
@@ -570,7 +570,7 @@ Fog *func_0021F738(s16);
 void func_001E72F8(GphPart *, f32 *);
 void func_001E6B88(GphModel *, f32 *);
 
-void func_001EA350(OccEntry *obj) {
+void OccScaleForwardStart(OccEntry *obj) {
     OccTween *s = (OccTween *)((u8 *)(obj) + 0x20);
     GphModel *e;
     GphPart *e2;
@@ -593,13 +593,13 @@ void func_001EA350(OccEntry *obj) {
         case 0:
             e = func_0020DD80(s->id);
             if (e == 0) {
-                func_001E3F18(obj);
+                OccEnd(obj);
                 return;
             }
             if (obj->flags & 0x100) {
                 e2 = func_00216C98(e, s->part);
                 if (e2 == 0) {
-                    func_001E3F18(obj);
+                    OccEnd(obj);
                     return;
                 }
                 func_001E72F8(e2, s->from);
@@ -610,7 +610,7 @@ void func_001EA350(OccEntry *obj) {
         case 1:
             e3 = func_001E1B18(s->id);
             if (e3 == 0) {
-                func_001E3F18(obj);
+                OccEnd(obj);
                 return;
             }
             s->from[0] = e3->scale[0];
@@ -620,7 +620,7 @@ void func_001EA350(OccEntry *obj) {
         case 2:
             e4 = func_0021F738(s->id);
             if (e4 == 0) {
-                func_001E3F18(obj);
+                OccEnd(obj);
                 return;
             }
             s->from[0] = e4->unkC;

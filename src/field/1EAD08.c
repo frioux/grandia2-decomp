@@ -480,7 +480,7 @@ typedef struct OccEntry {
     u16 unk1E;
     OccParams params;
 } OccEntry;
-void func_001EAD08(OccEntry *obj) {
+void OccSwitchForwardStart(OccEntry *obj) {
     OccSwitch *s = (( OccSwitch *)((u8 *)(obj) + 0x20));
 
     switch (s->mode) {

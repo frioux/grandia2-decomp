@@ -11,7 +11,7 @@ typedef struct {
 } List;
 extern List D_0040B830;
 extern E D_0040B838;
-extern List *D_002E6D18;
+extern List *gphLightList;
 extern s32 D_002E6D28;
 extern s32 func_00273410(void);
 
@@ -25,6 +25,6 @@ s32 func_0025D398(void) {
     D_0040B838.unk8 = entry;
     D_0040B830.count = 1;
     D_002E6D28 = 0;
-    D_002E6D18 = &D_0040B830;
+    gphLightList = &D_0040B830;
     return 1;
 }

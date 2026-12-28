@@ -215,10 +215,10 @@ extern ScePadRpcBuf _scePadRpcBuf;
 struct ScePadVrefParam;
 struct _sif_queue_data;
 struct _sif_serve_data;
-s32 func_0027D9B0(s32, s32, s32, s32);
+s32 scePadSetMainMode(s32, s32, s32, s32);
 s32 scePadSetReqState(s32, s32, s32);
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, s32, s32);
-s32 func_0027D9B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 scePadSetMainMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     _scePadRpcBuf.mainMode.offs = arg2;
     _scePadRpcBuf.mainMode.lock = arg3;
     _scePadRpcBuf.mainMode.port = arg0;

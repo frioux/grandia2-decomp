@@ -31,7 +31,7 @@ typedef struct  {
     s32 angle1;
 } Turned;
 extern f32 func_002112B0(s32);
-extern f32 func_00212650(f32);
+extern f32 CamAngleWrap180(f32);
 extern s32 D_00248FEC;
 extern s32 D_00248FF0;
 extern s32 D_00248FB4;
@@ -49,7 +49,7 @@ void func_00211900(Tween *tween, s32 axis, TweenSource *source, Turned *current)
                 break;
             case 1:
                 do {
-                tween->from = func_00212650((current->angle1 * 360.0) / 65536.0);
+                tween->from = CamAngleWrap180((current->angle1 * 360.0) / 65536.0);
             }
             while (0);
                 break;
@@ -60,7 +60,7 @@ void func_00211900(Tween *tween, s32 axis, TweenSource *source, Turned *current)
     } else {
         tween->from = func_002112B0(source->from);
         if (axis == 1) {
-            tween->from = func_00212650(tween->from);
+            tween->from = CamAngleWrap180(tween->from);
         }
     }
     if (source->to == 0x7FFFFFFB) {
@@ -91,7 +91,7 @@ void func_00211900(Tween *tween, s32 axis, TweenSource *source, Turned *current)
     } else {
         tween->to = func_002112B0(source->to);
         if (axis == 1) {
-            tween->to = func_00212650(tween->to);
+            tween->to = CamAngleWrap180(tween->to);
         }
     }
     tween->unk8 = source->unkC;

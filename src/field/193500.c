@@ -13,7 +13,7 @@ s32 MsgNameCopy(s32 face, char *name) {
     u8 *script;
     u8 *p;
     u32 code;
-    if (func_00192360(0x8F9) != 0) {
+    if (EvtScnrFlagGet(0x8F9) != 0) {
         script = MsgFind(0x1101);
     } else {
         script = MsgFind(0x1100);

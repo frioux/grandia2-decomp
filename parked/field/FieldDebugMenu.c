@@ -17,7 +17,7 @@ extern s32 D_0023646C;   /* the camera's unk54 while the target is shown */
 extern u8 D_002397E8;
 extern s8 D_002397FF;
 extern s8 D_00239800;
-extern Camera D_00239DB8;
+extern Camera camField;
 extern u16 gFieldMap;
 extern s32 FieldGetState(void);
 extern DebugPad *func_00206718(s32);
@@ -85,15 +85,15 @@ void FieldDebugMenu(void) {
     }
     if ((gDebugMode == 0) && ((gFieldPad->held & 0x404) == 0x404)) {
         if (D_0023646C == 0) {
-            D_0023646C = D_00239DB8.unk54;
+            D_0023646C = camField.unk54;
         }
-        D_00239DB8.unk54 = 0x3FED;
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30004, STR_0023C080, D_00239DB8.target[0]);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30005, STR_0023C090, D_00239DB8.target[1]);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30006, STR_0023C0A0, D_00239DB8.target[2]);
+        camField.unk54 = 0x3FED;
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30004, STR_0023C080, camField.target[0]);
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30005, STR_0023C090, camField.target[1]);
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30006, STR_0023C0A0, camField.target[2]);
     } else
         if (D_0023646C != 0) {
-        D_00239DB8.unk54 = D_0023646C;
+        camField.unk54 = D_0023646C;
         D_0023646C = 0;
     }
     if ((D_00239800 != 0) && (gDebugMode == 0)) {

@@ -16,11 +16,11 @@ typedef struct {
     u8 pad[0xA];
     s32 index;
 } O;
-extern E D_401E20[];
+extern E sndBgmChannels[];
 
 void func_00251F70(O *o) {
     if (o != 0) {
-        func_00254D90(D_401E20[o->index].unk38);
+        func_00254D90(sndBgmChannels[o->index].unk38);
         o->unk0 = 0;
     }
 }

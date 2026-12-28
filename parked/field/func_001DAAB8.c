@@ -74,10 +74,10 @@ extern s32 D_00238D98[];
 extern Game *D_0023A358;
 
 Voices *func_0019C260(void);
-s32 func_001D6FD0(Chr *, s32);
+s32 ChrTenantCheckLeaveArea(Chr *, s32);
 void func_001DAA18(s32);
 void func_001DAA68(s32);
-s32 func_001D72C8(Chr *, s32);
+s32 ChrTenantAiUpdate(Chr *, s32);
 s32 func_001D6D30(Model *, s16);
 s32 func_00216D88(Model *);
 Leader *func_001CEE38(s32);
@@ -113,7 +113,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
     v = func_0019C260();
     forget(&D_00238D58[k], v);
     forget(&D_00238D98[k], v);
-    if ((c->state != 0 && (c->flags2 & 2)) || func_001D6FD0(c, motion)) {
+    if ((c->state != 0 && (c->flags2 & 2)) || ChrTenantCheckLeaveArea(c, motion)) {
         c->step = 0;
         c->turn = -1;
         c->wait = 0;
@@ -126,7 +126,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
         c->vel[2] = 0;
     }
     if (c->state == 0) {
-        func_001D72C8(c, c->set[c->style].motion[0]);
+        ChrTenantAiUpdate(c, c->set[c->style].motion[0]);
         return;
     }
     if (c->state == 3) {
@@ -140,11 +140,11 @@ void func_001DAAB8(Chr *c, s32 motion) {
                 c->step = 0;
                 c->flags &= 0xFFBF;
                 c->wait = 0;
-                func_001D72C8(c, c->set[c->style].motion[3]);
+                ChrTenantAiUpdate(c, c->set[c->style].motion[3]);
             }
         } else {
             c->flags &= 0xFFBF;
-            func_001D72C8(c, c->set[c->style].motion[3]);
+            ChrTenantAiUpdate(c, c->set[c->style].motion[3]);
         }
     } else {
         c->speed = 0;
@@ -230,7 +230,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
         } else {
             c->state = 1;
             c->flags &= 0xFFBF;
-            func_001D72C8(c, c->set[c->style].motion[1]);
+            ChrTenantAiUpdate(c, c->set[c->style].motion[1]);
         }
     }
     if (c->flags & 0x40) {

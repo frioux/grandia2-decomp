@@ -18,7 +18,7 @@ void func_00191D90(void);
 void func_001956E8(s32);
 /* Declared as returning a value here: the call was compiled that way. */
 s32 func_0019EC30(u8 *text, s32 *width, s32 length);
-s32 func_001B7058(s32 value, u8 *digits, s32 size);
+s32 FldIntToDigits(s32 value, u8 *digits, s32 size);
 
 /* Shows a number with a fixed text after it, as message 0xC000. */
 s32 MsgShowNumber(s32 value) {
@@ -40,7 +40,7 @@ s32 MsgShowNumber(s32 value) {
         gWin.state = WIN_CLOSED;
         D_00236EA4 = 0;
     }
-    length = func_001B7058(value, digits, 9);
+    length = FldIntToDigits(value, digits, 9);
     for (i = 0; i < length; i++) {
         text[i] = digits[i] + 0x30;
     }

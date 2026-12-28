@@ -4,14 +4,14 @@
 #define njSetBlendMode (((void (**)(s32, s32))0x100588)[0])
 #define njTextureShading (((void (**)(s32))0x100A68)[0])
 
-extern u16 *D_002378B4;
+extern u16 *evtMsgTileGrid;
 extern NJS_TEXLIST D_002397C0;
 extern NJS_TEXANIM *D_00239894;
 
 /* draws the grid of background tiles, a run of equal tiles as one wide sprite */
 void func_001B8838(void) {
     NJS_SPRITE sprite;
-    u16 *tiles = D_002378B4;
+    u16 *tiles = evtMsgTileGrid;
     u8 x;
     u8 y;
     s32 n;

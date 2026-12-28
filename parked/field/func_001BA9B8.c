@@ -46,7 +46,7 @@ typedef struct {
     u8 unk48[8];
 } Item;
 
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern SkillTree *D_0023A378;
 extern Skill *D_0023A384;
 extern NJS_TEXANIM D_00237A60[];
@@ -72,7 +72,7 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     s32 i;
 
     item = &items[id];
-    items = D_0023A368;
+    items = mapModelTable;
     number.padding = 1;
     number.wide = 1;
     number.suffix = 0;

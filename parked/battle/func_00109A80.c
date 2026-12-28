@@ -63,8 +63,8 @@ extern char D_00161AE0[];
 extern u8 *D_00161AF4;
 extern u8 *D_00161AFC;
 extern s32 func_00144890(char *name, void *buffer);
-extern s32 func_00109890();
-extern void func_00109988(char **cursor, char *out);
+extern s32 UtilReadInt();
+extern void UtilReadWord(char **cursor, char *out);
 
 void func_00109A80(void) {
     char *cursor;
@@ -128,80 +128,80 @@ void func_00109A80(void) {
             return;
         }
         cursor = file;
-        func_00109890(&cursor, 1);
-        func_00109890(&cursor, 1);
-        D_00161AD8 = func_00109890(&cursor, 0);
-        func_00109988(&cursor, D_00161AE0);
-        func_00109890(&cursor, 1);
-        D_001655C8.count = func_00109890(&cursor, 1);
-        D_001655C8.kind = func_00109890(&cursor, 1);
-        D_001655C8.pace = func_00109890(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        D_00161AD8 = UtilReadInt(&cursor, 0);
+        UtilReadWord(&cursor, D_00161AE0);
+        UtilReadInt(&cursor, 1);
+        D_001655C8.count = UtilReadInt(&cursor, 1);
+        D_001655C8.kind = UtilReadInt(&cursor, 1);
+        D_001655C8.pace = UtilReadInt(&cursor, 1);
         D_00108040 = 0x40000;
-        if (func_00109890(&cursor, 1)) {
+        if (UtilReadInt(&cursor, 1)) {
             D_00108040 |= 0x200000;
         }
-        if (func_00109890(&cursor, 1)) {
+        if (UtilReadInt(&cursor, 1)) {
             D_00108040 |= 0x400000;
         }
-        if (func_00109890(&cursor, 1)) {
+        if (UtilReadInt(&cursor, 1)) {
             D_00108040 |= 0x800000;
         }
-        if (!func_00109890(&cursor, 1)) {
+        if (!UtilReadInt(&cursor, 1)) {
             D_00108040 |= 0x100000;
         }
-        func_00109890(&cursor, 1);
-        func_00109890(&cursor, 1);
-        D_001655C8.unk14[0] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[1] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[2] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[3] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[4] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[5] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[6] = func_00109890(&cursor, 1);
-        D_001655C8.unk14[7] = func_00109890(&cursor, 1);
-        func_00109890(&cursor, 1);
-        D_001655C8.unk10[0] = func_00109890(&cursor, 1);
-        D_001655C8.unk10[1] = func_00109890(&cursor, 1);
-        D_001655C8.unk10[2] = func_00109890(&cursor, 1);
-        D_001655C8.unk10[3] = func_00109890(&cursor, 1);
-        func_00109890(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[0] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[1] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[2] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[3] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[4] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[5] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[6] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk14[7] = UtilReadInt(&cursor, 1);
+        UtilReadInt(&cursor, 1);
+        D_001655C8.unk10[0] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk10[1] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk10[2] = UtilReadInt(&cursor, 1);
+        D_001655C8.unk10[3] = UtilReadInt(&cursor, 1);
+        UtilReadInt(&cursor, 1);
         for (i = 0; i < 4; i++) {
             stats = &D_00161C3C[i];
-            func_00109890(&cursor, 1);
-            stats->unk8 = func_00109890(&cursor, 1);
-            stats->unk3C = func_00109890(&cursor, 1);
-            stats->unk40 = func_00109890(&cursor, 1);
-            stats->unk44 = func_00109890(&cursor, 1);
-            stats->unk48 = func_00109890(&cursor, 1);
-            stats->unk4C = func_00109890(&cursor, 1);
-            stats->unk50 = func_00109890(&cursor, 1);
+            UtilReadInt(&cursor, 1);
+            stats->unk8 = UtilReadInt(&cursor, 1);
+            stats->unk3C = UtilReadInt(&cursor, 1);
+            stats->unk40 = UtilReadInt(&cursor, 1);
+            stats->unk44 = UtilReadInt(&cursor, 1);
+            stats->unk48 = UtilReadInt(&cursor, 1);
+            stats->unk4C = UtilReadInt(&cursor, 1);
+            stats->unk50 = UtilReadInt(&cursor, 1);
             for (j = 0; j < 6; j++) {
-                stats->unk54[j] = func_00109890(&cursor, 0);
-                stats->unk6C[j] = func_00109890(&cursor, 0);
+                stats->unk54[j] = UtilReadInt(&cursor, 0);
+                stats->unk6C[j] = UtilReadInt(&cursor, 0);
             }
-            func_00109890(&cursor, 1);
+            UtilReadInt(&cursor, 1);
         }
-        func_00109890(&cursor, 1);
+        UtilReadInt(&cursor, 1);
         out = D_00161AFC + 0x18;
         for (i = 1; i < 14; i++) {
             for (j = 0; j < 6; j++) {
-                out[0] = func_00109890(&cursor, 0);
-                out[1] = func_00109890(&cursor, 0);
+                out[0] = UtilReadInt(&cursor, 0);
+                out[1] = UtilReadInt(&cursor, 0);
                 out += 4;
             }
-            func_00109890(&cursor, 1);
+            UtilReadInt(&cursor, 1);
         }
-        func_00109890(&cursor, 1);
+        UtilReadInt(&cursor, 1);
         out = D_00161AF4 + 0x48;
         for (i = 1; i < 5; i++) {
-            func_00109890(&cursor, 1);
+            UtilReadInt(&cursor, 1);
             for (k = 0; k < 3; k++) {
                 for (j = 0; j < 6; j++) {
-                    out[0] = func_00109890(&cursor, 0);
-                    out[1] = func_00109890(&cursor, 0);
+                    out[0] = UtilReadInt(&cursor, 0);
+                    out[1] = UtilReadInt(&cursor, 0);
                     out += 4;
                 }
-                func_00109890(&cursor, 1);
+                UtilReadInt(&cursor, 1);
             }
         }
         for (; i < 11; i++) {
@@ -211,11 +211,11 @@ void func_00109A80(void) {
                 out += 4;
             }
         }
-        func_00109890(&cursor, 1);
-        if (func_00109890(&cursor, 1)) {
+        UtilReadInt(&cursor, 1);
+        if (UtilReadInt(&cursor, 1)) {
             do {
-                key = func_00109890(&cursor, 0);
-                id = func_00109890(&cursor, 1);
+                key = UtilReadInt(&cursor, 0);
+                id = UtilReadInt(&cursor, 1);
                 D_00164F74[key] = id;
             }
             while (key != 0);

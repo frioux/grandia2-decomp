@@ -36,13 +36,13 @@ typedef struct {
     s32 pointsC;
 } Pack1C9D80;
 
-extern Item1C9D80 *D_0023A368;
+extern Item1C9D80 *mapModelTable;
 extern Pack1C9D80 *D_0023A358;
 extern Set1C9D80 *D_0023A378;
 extern Skill1C9D80 *D_0023A384;
 
 s32 func_001C9D80(s16 id, s16 slot) {
-    Item1C9D80 *items = D_0023A368;
+    Item1C9D80 *items = mapModelTable;
     Pack1C9D80 *pack;
     Set1C9D80 *sets = D_0023A378;
     Skill1C9D80 *skills;

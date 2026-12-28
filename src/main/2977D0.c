@@ -23,9 +23,9 @@ typedef struct {
 } McRecv;
 
 extern s32 _sceMcCmdNo;
-extern sceSifClientData D_01147B40;
-extern McParam D_01147BC0;
-extern McRecv D_01149100;
+extern sceSifClientData _sceMcClient;
+extern McParam _sceMcCmdArg;
+extern McRecv _sceMcRecvBuf;
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 
 s32 sceMcSeek(s32 fd, s32 offset, s32 origin) {
@@ -34,13 +34,13 @@ s32 sceMcSeek(s32 fd, s32 offset, s32 origin) {
     if (_sceMcCmdNo != 0) {
         return _sceMcCmdNo;
     }
-    if (D_01147B40.serve == 0) {
+    if (_sceMcClient.serve == 0) {
         return -100;
     }
-    D_01147BC0.fd = fd;
-    D_01147BC0.offset = offset;
-    D_01147BC0.origin = origin;
-    ret = sceSifCallRpc(&D_01147B40, 4, 1, &D_01147BC0, 0x30, &D_01149100, 4, NULL, NULL);
+    _sceMcCmdArg.fd = fd;
+    _sceMcCmdArg.offset = offset;
+    _sceMcCmdArg.origin = origin;
+    ret = sceSifCallRpc(&_sceMcClient, 4, 1, &_sceMcCmdArg, 0x30, &_sceMcRecvBuf, 4, NULL, NULL);
     if (ret == 0) {
         _sceMcCmdNo = 4;
     }

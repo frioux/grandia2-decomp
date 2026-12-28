@@ -21,7 +21,7 @@ void func_001E3930(void *arg0, void *arg1) {
     *((f32 *) (((u8 *) arg0) + 0x1C)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0x1C))) + temp_f5);
 }
 
-void func_001E3970(void *arg0) {
+void EvtAreaClearMove(void *arg0) {
     *((s32 *) (((u8 *) arg0) + 0x20)) = 0;
     *((s32 *) (((u8 *) arg0) + 0x24)) = 0;
     *((s32 *) (((u8 *) arg0) + 0x28)) = 0;

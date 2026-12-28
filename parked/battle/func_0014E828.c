@@ -87,7 +87,7 @@ extern f32 D_0016564C;
 extern void func_0011A2C8(Actor *actor, s32 command);
 extern void func_0011A370(Actor *actor);
 extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
-extern s32 func_0012A0C8(Actor *actor, Vec3 *goal, s32 flags, f32 step, f32 near);
+extern s32 BtlUnitMoveToward(Actor *actor, Vec3 *goal, s32 flags, f32 step, f32 near);
 extern void func_0012A5B0(Actor *actor, s32 model, s32 flags, f32 timer);
 extern void func_0010C1B0(Actor *actor);
 extern void func_0015A8C0(Actor *actor);
@@ -156,7 +156,7 @@ void func_0014E828(Actor *actor) {
         case 1:
             actor->timer--;
             if (!(actor->pace <= 0.0f) && actor->timer > 0) {
-                if (!func_0012A0C8(actor, &actor->goal, 3, actor->range * 9.6f * (D_00165648 == 0xC ? actor->pacing : 0.01f), 10.0f)) {
+                if (!BtlUnitMoveToward(actor, &actor->goal, 3, actor->range * 9.6f * (D_00165648 == 0xC ? actor->pacing : 0.01f), 10.0f)) {
                     return;
                 }
             }

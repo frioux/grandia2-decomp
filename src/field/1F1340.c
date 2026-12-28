@@ -40,7 +40,7 @@ struct OccCond;
 struct OccEntry;
 struct VuVec3;
 struct GphModel *func_0020DD80(s32);
-void func_001F1340(s16 *);
+void OccPartCollapseBackward(s16 *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -533,7 +533,7 @@ typedef struct OccEntry {
 } OccEntry;
 
 void func_001E6EB8(GphPart *, VuVec3 *);
-void func_001F1340(s16 *arg0) {
+void OccPartCollapseBackward(s16 *arg0) {
     OccEntry *obj = (OccEntry *)arg0;
     OccPartCollapse *a = (( OccPartCollapse *)((u8 *)(obj) + 0x20));
     VuVec3 v;

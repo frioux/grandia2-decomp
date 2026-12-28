@@ -140,7 +140,7 @@ extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
-s32 func_00192360(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 SndManager *func_0019C260(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
@@ -180,7 +180,7 @@ extern s32 D_002397E0;
 extern s32 D_002388E4;
 extern FieldPad *D_00239834;
 extern Member *D_0023A360;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern Set *D_0023A378;
 extern s32 D_00246908[];
 extern u8 D_00246930[][8][4];
@@ -206,7 +206,7 @@ void func_001A8248(void) {
     s32 mode = D_002372C0[0x88 / 4];
     s32 id = D_002373A0[who];
     Member *member = D_0023A360;
-    Item *items = D_0023A368;
+    Item *items = mapModelTable;
     Set *sets = D_0023A378;
     member += id;
     switch (D_002397EC) {

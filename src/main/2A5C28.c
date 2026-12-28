@@ -85,7 +85,7 @@ extern u8 _sceTtySendBuf[];
 extern s32 sceDeci2ReqSend(s32, s8);
 extern void sceDeci2Poll(s32);
 
-s32 func_002A5DC0(const char *buf, s32 len) {
+s32 sceTtyWrite(const char *buf, s32 len) {
     s32 size = 0;
     s32 written = 0;
     u8 *packet;

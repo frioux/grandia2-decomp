@@ -35,7 +35,7 @@ typedef struct  {
 } View0012CA30;
 extern u8 D_00167C08[];
 extern u8 D_00161AB8[];
-extern Splash0012CA30 D_0016D958[];
+extern Splash0012CA30 ptclBtlDustPool[];
 extern View0012CA30 D_001655E8;
 extern u32 __fixunssfsi(f32);
 
@@ -50,7 +50,7 @@ void func_0012CA30(void) {
     ground.texture = D_00161AB8;
     ground.uv = D_00167C08;
     ground.unk14 = 0;
-    for (i = 0x7F, splash = D_0016D958; i >= 0; i--, splash++) {
+    for (i = 0x7F, splash = ptclBtlDustPool; i >= 0; i--, splash++) {
         if (splash->size <= 0.0f) {
             continue;
         }
@@ -65,7 +65,7 @@ void func_0012CA30(void) {
     quad[0].y = (quad[1].y = (quad[2].y = (quad[3].y = 0.01f)));
     quad[0].u = (quad[0].v = (quad[1].u = (quad[2].v = 0.0f)));
     quad[1].v = (quad[2].u = (quad[3].u = (quad[3].v = 1.0f)));
-    for (i = 0x7F, splash = D_0016D958; i >= 0; i--, splash++) {
+    for (i = 0x7F, splash = ptclBtlDustPool; i >= 0; i--, splash++) {
         if (splash->size <= 0.0f) {
             continue;
         }

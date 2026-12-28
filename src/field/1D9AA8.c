@@ -26,13 +26,13 @@ typedef struct Chr {
     s32 area;
 } Chr;
 
-f32 func_00214760(Vec4 *, Vec4 *);
+f32 VuVecDot(Vec4 *, Vec4 *);
 f32 func_00214870(f32);
 
 #define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
 
 /* Sets a character's velocity towards a place, at most n a frame. */
-s32 func_001D9AA8(Chr *c, f32 *tgt, s32 n, s32 k) {
+s32 ChrTenantMoveToward(Chr *c, f32 *tgt, s32 n, s32 k) {
     Vec4 d;
     f32 *pos;
     f32 sq, len;
@@ -52,7 +52,7 @@ s32 func_001D9AA8(Chr *c, f32 *tgt, s32 n, s32 k) {
     d.z = tgt[2] - pos[2];
     d.w = 0.0f;
     if (c->flags & 0x2000) {
-        sq = func_00214760(&d, &d);
+        sq = VuVecDot(&d, &d);
         inv = func_00214870(sq);
         len = SQRT(sq);
         if (n < len) {
@@ -99,7 +99,7 @@ s32 func_001D9AA8(Chr *c, f32 *tgt, s32 n, s32 k) {
         c->vel[2] = d.z;
         return 0;
     }
-    sq = func_00214760(&d, &d);
+    sq = VuVecDot(&d, &d);
     inv = func_00214870(sq);
     len = SQRT(sq);
     if (!(c->flags & 4)) {

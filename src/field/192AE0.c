@@ -19,7 +19,7 @@ void MsgPageDismiss(void) {
     s32 unused[2];
     s32 i;
 
-    if (func_00192360(0x8D8) != 0) {
+    if (EvtScnrFlagGet(0x8D8) != 0) {
         if (gWin.flags & WIN_PAGE_DONE) {
             if (gWin.flags & WIN_CLOSING) {
                 gWin.flags = 0;
@@ -50,9 +50,9 @@ void MsgPageDismiss(void) {
     }
 }
 
-void func_001B7F98(u8 left, u8 top, u8 right, u8 bottom);
-void func_001B8098(u8 left, u8 top, u8 right, u8 bottom);
-void func_001B8100(u8 left, u8 top, u8 right, u8 bottom);
+void EvtMsgTileFramePlain(u8 left, u8 top, u8 right, u8 bottom);
+void EvtMsgTileRectClear(u8 left, u8 top, u8 right, u8 bottom);
+void EvtMsgTileFrame(u8 left, u8 top, u8 right, u8 bottom);
 
 /* Removes the boxes marked for it, then creates the new ones. */
 void MsgBoxesApply(void) {
@@ -63,7 +63,7 @@ void MsgBoxesApply(void) {
         if (gBoxes[i].kind != 0xFF && (gBoxes[i].flags & BOX_NEW) && (gBoxes[i].flags & BOX_REMOVE)) {
             gBoxes[i].kind = 0xFF;
             gBoxes[i].flags = 0;
-            func_001B8098(gBoxes[i].left, gBoxes[i].top, gBoxes[i].right, gBoxes[i].bottom);
+            EvtMsgTileRectClear(gBoxes[i].left, gBoxes[i].top, gBoxes[i].right, gBoxes[i].bottom);
         }
     }
     for (i = 0; i < 2; i++) {
@@ -75,9 +75,9 @@ void MsgBoxesApply(void) {
             bottom = gBoxes[i].bottom;
             kind = gBoxes[i].kind;
             if (kind == 3) {
-                func_001B7F98(left, top, right, bottom);
+                EvtMsgTileFramePlain(left, top, right, bottom);
             } else {
-                func_001B8100(left, top, right, bottom);
+                EvtMsgTileFrame(left, top, right, bottom);
             }
         }
     }

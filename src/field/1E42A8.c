@@ -3,8 +3,8 @@
 struct OccCond;
 struct OccEntry;
 void FieldMapRequest(s32, s32);
-struct OccEntry *func_001E3AC8(s32);
-s32 func_001E42A8(s32, s32, s32);
+struct OccEntry *OccFindById(s32);
+s32 OccMapJumpRequest(s32, s32, s32);
 void func_001E4248(s16);
 
 typedef struct OccCondTerm {
@@ -486,7 +486,7 @@ typedef struct OccEntry {
     u16 unk1E;
     OccParams params;
 } OccEntry;
-s32 func_001E42A8(s32 id, s32 mapNo, s32 entrance) {
+s32 OccMapJumpRequest(s32 id, s32 mapNo, s32 entrance) {
     OccEntry *o;
     OccMapJump *args;
 
@@ -494,7 +494,7 @@ s32 func_001E42A8(s32 id, s32 mapNo, s32 entrance) {
         FieldMapRequest(mapNo, entrance);
         return -1;
     }
-    o = func_001E3AC8(id);
+    o = OccFindById(id);
     if (o->kind != 1) {
         return -1;
     }

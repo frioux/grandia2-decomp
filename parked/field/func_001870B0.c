@@ -93,7 +93,7 @@ typedef struct {
 extern s32 D_00236B64; /* skill shown */
 extern s32 D_00246610; /* which of its two records */
 extern SkillSet *D_0023A358;
-extern u8 *D_0023A368; /* the skill file */
+extern u8 *mapModelTable; /* the skill file */
 extern u8 D_002397D8[];
 extern Items D_0023E0E0;
 extern Help D_0023E0F8;
@@ -105,7 +105,7 @@ void func_001870B0(void) {
     List list;
     Items items = D_0023E0E0;
     Help help = D_0023E0F8;
-    Skill *skill = (Skill *) D_0023A368;
+    Skill *skill = (Skill *) mapModelTable;
     SkillSet *set = D_0023A358;
     s32 line = 0xC;
     void (*print)(s32, const char *, ...);
@@ -127,7 +127,7 @@ void func_001870B0(void) {
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x160009, STR_0023E188, skill->effect);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000A, STR_0023E1A0, skill->motion);
     if (D_00246610 == 0) {
-        SkillEffect *effect = (SkillEffect *) (D_0023A368 + skill->effect);
+        SkillEffect *effect = (SkillEffect *) (mapModelTable + skill->effect);
         ((void (*)(u32)) (*((s32 *) 0x10081C)))(0xFFC0C000);
         ((void (*)(s32, const char *)) (*((s32 *) 0x100818)))(0x2000C, STR_0023E1B8);
         line = 0xE;
@@ -159,7 +159,7 @@ void func_001870B0(void) {
         }
     }
     if (D_00246610 != 0) {
-        SkillMotion *motion = (SkillMotion *) (D_0023A368 + skill->motion);
+        SkillMotion *motion = (SkillMotion *) (mapModelTable + skill->motion);
         ((void (*)(u32)) (*((s32 *) 0x10081C)))(0xFFC0C000);
         ((void (*)(s32, const char *)) (*((s32 *) 0x100818)))(line | 0x20000, STR_0023E380);
         line += 0x1;

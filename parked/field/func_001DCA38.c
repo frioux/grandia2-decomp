@@ -34,7 +34,7 @@ typedef struct NearList {
     Near items[1];
 } NearList;
 
-extern NearList *D_00238EEC;
+extern NearList *mapBorderHitList;
 
 #define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
 
@@ -98,12 +98,12 @@ void func_001DCA38(Border *b, Point *pos, f32 r) {
             d = __builtin_fabsf(d);
         }
         {
-            Near *n = &D_00238EEC->items[D_00238EEC->count];
+            Near *n = &mapBorderHitList->items[mapBorderHitList->count];
 
             n->kind = 1;
             n->dist = d;
             n->wall.p0 = p0;
-            D_00238EEC->count++;
+            mapBorderHitList->count++;
             n->wall.len = len;
             n->wall.dx = ex * inv;
             n->wall.dz = ez * inv;

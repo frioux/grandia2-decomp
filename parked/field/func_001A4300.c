@@ -10,13 +10,13 @@ typedef struct  {
     u8 pad48[8];
 } Item;
 extern u8 *D_0023A358;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern s32 *D_00237398[];
 extern s32 D_002468A8[6];
 
 void func_001A4300(s32 flag) {
     u8 *save = D_0023A358;
-    Item *item = D_0023A368;
+    Item *item = mapModelTable;
     s8 *held;
     s32 i;
     D_002468A8[0] = (D_002468A8[1] = (D_002468A8[2] = (D_002468A8[3] = (D_002468A8[4] = (D_002468A8[5] = 0)))));
@@ -50,7 +50,7 @@ void func_001A4300(s32 flag) {
                 }
             } else {
                 u32 effect = item->effect;
-                if ((effect != 0xFFFFFFFF) && ((((u8 *) D_0023A368)[effect] >> (flag - 1)) & 1)) {
+                if ((effect != 0xFFFFFFFF) && ((((u8 *) mapModelTable)[effect] >> (flag - 1)) & 1)) {
                     switch ((s8) (item->category - 4)) {
                         case 0:
                             D_00237398[0][D_002468A8[0]++] = i;

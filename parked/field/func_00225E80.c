@@ -2,7 +2,7 @@
 #pragma cc 991111-01
 #include "common.h"
 
-extern s32 D_00239DB8;
+extern s32 camField;
 extern f32 *D_0023A3D4;
 extern f32 D_0023B298;
 extern f32 D_0023B29C;
@@ -75,13 +75,13 @@ void func_00225E80(void) {
         temp_s2 = 0xFBC0 << 0x2E;
         temp_f26 = temp_f27 / temp_f29;
         var_s3 = 3;
-        sp10 = (f32) -(*(s32 *)((u8 *)(&D_00239DB8) + 0x1C));
+        sp10 = (f32) -(*(s32 *)((u8 *)(&camField) + 0x1C));
         temp_f31 = temp_f29 * 0.5f;
-        temp_f25 = ((f32) (((0.0) - (((((((double)(s32) ((*(s32 *)((u8 *)(&D_00239DB8) + 0x58))))) * ((s32) temp_s1))) * ((s32) temp_s2))))));
+        temp_f25 = ((f32) (((0.0) - (((((((double)(s32) ((*(s32 *)((u8 *)(&camField) + 0x58))))) * ((s32) temp_s1))) * ((s32) temp_s2))))));
         spC = temp_f27 * 0.5f;
-        temp_f22 = ((f32) (((((((double)(s32) ((*(s32 *)((u8 *)(&D_00239DB8) + 0x54))))) * ((s32) temp_s1))) * ((s32) temp_s2))));
-        temp_f0 = ((f32) (((((((double)(s32) ((*(s32 *)((u8 *)(&D_00239DB8) + 0x20))))) * ((s32) temp_s1))) * ((s32) temp_s2))));
-        sp14 = (*(f32 *)((u8 *)(&D_00239DB8) + 0x5C));
+        temp_f22 = ((f32) (((((((double)(s32) ((*(s32 *)((u8 *)(&camField) + 0x54))))) * ((s32) temp_s1))) * ((s32) temp_s2))));
+        temp_f0 = ((f32) (((((((double)(s32) ((*(s32 *)((u8 *)(&camField) + 0x20))))) * ((s32) temp_s1))) * ((s32) temp_s2))));
+        sp14 = (*(f32 *)((u8 *)(&camField) + 0x5C));
         temp_f20 = (f32) D_0023B2B4;
         temp_f1 = 360.0f / temp_f20;
         temp_f25_2 = temp_f0 / temp_f1;

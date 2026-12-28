@@ -20,12 +20,12 @@ typedef struct {
     Piece0012CE48 *piece[4]; /* +0x24 */
 } Burst0012CE48;
 
-extern Burst0012CE48 *D_0016E958[];
+extern Burst0012CE48 *ptclBtlDustGroups[];
 extern void BattleFree(void *);
 
 /* Moves the four pieces of a burst, and frees it after twenty-four frames. */
-void func_0012CE48(s32 index) {
-    Burst0012CE48 *burst = D_0016E958[index];
+void PtclBtlDustSprayUpdate(s32 index) {
+    Burst0012CE48 *burst = ptclBtlDustGroups[index];
     Piece0012CE48 *piece;
     s32 i;
     s32 j;
@@ -49,7 +49,7 @@ void func_0012CE48(s32 index) {
                 *(s32 *)burst->piece[j] = 0;
             }
         }
-        BattleFree(D_0016E958[index]);
-        D_0016E958[index] = NULL;
+        BattleFree(ptclBtlDustGroups[index]);
+        ptclBtlDustGroups[index] = NULL;
     }
 }

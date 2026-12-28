@@ -18,12 +18,12 @@ typedef struct {
     Character *other;
 } Owner;
 
-extern Character *D_002471C8;
+extern Character *fldMoveCmdGlobalList;
 extern void func_001F69B0(Character *);
 
 s32 func_001F6A20(s32 group, s32 member) {
     Character *character;
-    for (character = D_002471C8; character != ((void *) 0); character = character->next) {
+    for (character = fldMoveCmdGlobalList; character != ((void *) 0); character = character->next) {
         if ((character->group == group) && (character->member == member)) {
             character->state = 2;
         }
@@ -32,7 +32,7 @@ s32 func_001F6A20(s32 group, s32 member) {
 }
 
 /* takes the node with `id` out of the owner's list and frees it */
-s32 func_001F6A60(Owner *owner, s16 id) {
+s32 FldObjMoveCmdRemoveById(Owner *owner, s16 id) {
     Character **head = owner->kind == 0x14 ? &owner->first : &owner->other;
     Character *last = *head;
     Character *node;
@@ -58,10 +58,10 @@ s32 func_001F6A60(Owner *owner, s16 id) {
 
 /* adds to the end of the list */
 void func_001F6AF8(Character *node) {
-    Character *last = D_002471C8;
+    Character *last = fldMoveCmdGlobalList;
 
     if (last == NULL) {
-        D_002471C8 = node;
+        fldMoveCmdGlobalList = node;
         return;
     }
     while (last->next != NULL) {

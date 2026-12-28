@@ -61,7 +61,7 @@ extern s32 gSpecialBattle;
 extern void func_00138B18(Actor *actor);
 extern void func_001206A8(Actor *actor, s32 kind, f32 r, f32 g, f32 b);
 extern s32 SePlay(s32 sound, Vec3 *position);
-extern void func_0012C2D8(s32 a, s32 b, f32 x, f32 z);
+extern void PtclBtlDustSpawn(s32 a, s32 b, f32 x, f32 z);
 extern s32 func_0012A5B0(Actor *actor, s32 angle, s32 flags, f32 distance);
 extern void func_0011E418(Actor *actor);
 extern void func_0010C988(Point *out, s32 kind);
@@ -137,7 +137,7 @@ void func_00158210(Actor *actor) {
             }
             case 1:
                 if ((actor->unk4C < 6) && (!(actor->unk4C & 1))) {
-                func_0012C2D8(2, 0, actor->position.x, actor->position.z);
+                PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
             }
             {
                 s32 angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))((&D_00161B18[actor->target])->position.x - actor->position.x, (&D_00161B18[actor->target])->position.z - actor->position.z) * 65536.0) / 6.283184);

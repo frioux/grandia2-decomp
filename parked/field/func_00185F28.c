@@ -49,7 +49,7 @@ typedef struct  {
     f32 unk0;
     Point target;
 } Camera;
-extern Camera D_00239DB8;
+extern Camera camField;
 extern Screen D_00239E28;
 extern Vertex D_00246560[];
 
@@ -141,9 +141,9 @@ void func_00185F28(void) {
                 end.y = position.y + (dirY * length);
                 end.z = position.z + (dirZ * length);
                 func_00232BD8(&position, &end, 0xFF00C000);
-                end.x = D_00239DB8.target.x;
-                end.y = D_00239DB8.target.y;
-                end.z = D_00239DB8.target.z;
+                end.x = camField.target.x;
+                end.y = camField.target.y;
+                end.z = camField.target.z;
                 func_00232BD8(&position, &end, 0xFFC0C0C0);
                 if (fabsf(dirY) > 0.999999f) {
                     pitch = 0x4000;

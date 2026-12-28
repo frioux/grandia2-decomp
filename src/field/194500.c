@@ -89,11 +89,11 @@ void func_0019DE98(u8, u8, u8);
 void func_0019E508(u8, u8);
 void func_0019F220(DigitDraw *draw);
 void func_001A08A8(s32, s32, s32);
-s32 func_001B7058(s32 value, u8 *digits, s32 size);
-ActorAnim *func_001E3AC8(s32 actor);
+s32 FldIntToDigits(s32 value, u8 *digits, s32 size);
+ActorAnim *OccFindById(s32 actor);
 void func_001E4248(s16 actor);
-s8 *func_001F2B88(s32 actor);
-void func_001F3110(s16 actor);
+s8 *OccsFindById(s32 actor);
+void OccsWakeById(s16 actor);
 
 /* `next` is what MsgReadChar read ahead; it is not used. */
 void MsgPageCode(u8 code, u16 next) {
@@ -132,11 +132,11 @@ void MsgPageCode(u8 code, u16 next) {
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 1:
-            func_001F3110(D_00236E12 + arg[1]);
+            OccsWakeById(D_00236E12 + arg[1]);
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 2: {
-            ActorAnim *anim = func_001E3AC8(D_00236E12 + arg[1]);
+            ActorAnim *anim = OccFindById(D_00236E12 + arg[1]);
 
             if (anim != NULL && (anim->flags & 0x10)) {
                 p -= 3;
@@ -147,7 +147,7 @@ void MsgPageCode(u8 code, u16 next) {
             break;
         }
         case 3: {
-            s8 *busy = func_001F2B88(D_00236E12 + arg[1]);
+            s8 *busy = OccsFindById(D_00236E12 + arg[1]);
 
             if (busy != NULL && *busy) {
                 p -= 3;
@@ -214,7 +214,7 @@ void MsgPageCode(u8 code, u16 next) {
             s32 i;
 
             number[0] = ScriptVarRead(2, 0x120);
-            func_001B7058(number[0], digits, 7);
+            FldIntToDigits(number[0], digits, 7);
             draw.surface = D_002397C8;
             for (i = 0; digits[i] != 0; i++) {
                 if (gBoxes[0].kind != 0xFF) {
@@ -410,7 +410,7 @@ void MsgPageCode(u8 code, u16 next) {
 
             p = MsgReadU16(p, &value[0]);
             sdGetStatus(gChannels[arg[0]].handle, &stream);
-            if (func_00192360(0x8CA)) {
+            if (EvtScnrFlagGet(0x8CA)) {
                 if (!((f32)(stream.position * 1.2) < value[0])) {
                     break;
                 }

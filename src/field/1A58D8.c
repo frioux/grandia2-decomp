@@ -42,7 +42,7 @@ extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 D_002373E4;
 extern u16 D_002397EC;
-extern u8 *D_0023A368;
+extern u8 *mapModelTable;
 extern s32 D_00246834;
 extern s32 D_002468A8[];
 
@@ -58,7 +58,7 @@ void func_001A58F0(void) {
     s32 page = D_002372C0.page;
     s32 row = D_002372C0.row;
     s32 who = D_002372C0.who;
-    ItemEntry *entry = (ItemEntry *) D_0023A368;
+    ItemEntry *entry = (ItemEntry *) mapModelTable;
     s32 result;
     u16 mode;
     entry += D_00237398[(page << 8) + row];
@@ -163,7 +163,7 @@ void func_001A58F0(void) {
             if ((entry->unk48 != 0xFFFFFFFF) && (((entry->kind == 1) || (entry->kind == 3)) || (entry->kind == 0xD))) {
                 ItemData *data;
                 MsgPlaySound(2);
-                data = (ItemData *) (D_0023A368 + entry->unk48);
+                data = (ItemData *) (mapModelTable + entry->unk48);
                 if (data->unk1 == 3) {
                     D_002397EC = 0x110;
                 } else

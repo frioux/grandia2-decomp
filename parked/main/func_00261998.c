@@ -22,7 +22,7 @@ extern s32 D_002E7190;
 extern s32 D_002E71B4;
 extern u8 D_002E8468;
 extern u8 D_002E846C;
-extern M2C_UNK D_B322A8;
+extern M2C_UNK btlUnits;
 
 void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
     s32 unksp44;
@@ -289,7 +289,7 @@ block_25:
     var_s2_4 = 0;
     temp_v0 = func_00269D98(sp84, var_a1, var_a2, var_a3);
     M2C_FIELD(sp70, s32 *, 0x24) = temp_v0;
-    var_s7 = *((temp_v0 * 0x10) + &D_B322A8);
+    var_s7 = *((temp_v0 * 0x10) + &btlUnits);
     M2C_FIELD(sp70, s32 *, 0xC) = sp80;
     sp88 = var_s7;
     if (sp80 != 0) {

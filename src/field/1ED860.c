@@ -39,7 +39,7 @@ struct GphPart *func_00216C98(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
 struct GphModel *func_0020DD80(s32);
-void func_001ED860(struct OccEntry *);
+void OccPartPairBackward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -531,7 +531,7 @@ void func_001E70E0(GphPart *, f32 *);
 void func_001E6EB8(GphPart *, f32 *);
 void func_001E72F8(GphPart *, f32 *);
 void func_001E70B0(GphPart *, f32 *);
-void func_001ED860(OccEntry *o) {
+void OccPartPairBackward(OccEntry *o) {
     OccPartPair *s = (( OccPartPair *)((u8 *)(o) + 0x20));
     GphPart *nodes[2];
     GphModel *e;

@@ -32,13 +32,13 @@ extern f32 D_002471BC;
 
 Chr *func_001CEE38(s32);
 Chr *func_0020D248(s32);
-void func_00207578(s32, s32, s32);
+void EvtSystemFlagSet(s32, s32, s32);
 void func_00227B20(f32 *, Model *, s32);
 s32 func_001FCDE8(void);
 u8 *func_001CBB48(void);
 void func_00212DC8(s32, s32);
 void func_00222518(f32 *, f32 *);
-void func_00207688(s32, s32);
+void FldInputLockSet(s32, s32);
 
 /* One frame of a script's effect on the party. */
 void func_001F6CD0(Task *o) {
@@ -51,7 +51,7 @@ void func_001F6CD0(Task *o) {
     case 1:
         if (o->time < 0) {
             o->state = 3;
-            func_00207578(0x19, 1, 1);
+            EvtSystemFlagSet(0x19, 1, 1);
         } else {
             c = func_001CEE38(0);
             h = func_0020D248(9);
@@ -141,9 +141,9 @@ void func_001F6CD0(Task *o) {
     case 4:
         func_00222518(&v[0], &v[1]);
         if (o->state != 2 && 0.5f < v[1]) {
-            func_00207688(0, 1);
+            FldInputLockSet(0, 1);
         } else {
-            func_00207688(0, 0);
+            FldInputLockSet(0, 0);
             o->state = 3;
         }
         break;

@@ -34,3 +34,8 @@ __extendsfdf2 = 0x00187958;
 __thenan_df = 0x0018F128;
 __thenan_sf = 0x0018F140;
 __muldi3 = 0x00187998; // called for 64-bit multiplies by __muldf3
+
+// Named by tools/rename.py (config/renames.txt).
+EvtScnrInputUpdate = 0x0017A198; // paired with the donor tree's function of this name (same code, 1 pairing)
+EvtScnrPadUpdate = 0x0017A7F0; // paired with the donor tree's function of this name (same code, 1 pairing)
+FldIntToDigits = 0x0017DCF0; // paired with the donor tree's function of this name (same code, 1 pairing)

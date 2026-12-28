@@ -38,7 +38,7 @@ void func_001A93E8(void);
 CardInfo *func_00204360(s32 page);
 void func_00204AE0(s32 page);
 void func_00204B48(s32 page);
-void func_00204C08(s32 page);
+void EvtScnrPadUpdate(s32 page);
 void func_00204C30(s32 page, s32 row);
 void func_00205468(s32 value);
 void func_00205FC0(s32 page, s32 row);
@@ -138,7 +138,7 @@ void func_001AA3C8(void) {
                 }
                 if (gFieldPad->pressed & 2) {
                     MsgPlaySound(3);
-                    func_00204C08(oldPage);
+                    EvtScnrPadUpdate(oldPage);
                     func_00188CE8();
                     func_001A3E50(1);
                     gFieldMenuOpen = 3;
@@ -167,7 +167,7 @@ void func_001AA3C8(void) {
                         func_002065E8();
                         func_00205468(D_0023A38C);
                         D_00237298 = 1;
-                        func_00204C08(page);
+                        EvtScnrPadUpdate(page);
                         func_00188CE8();
                         func_001A1E50(1);
                         heap = D_00237398;

@@ -30,7 +30,7 @@ typedef struct  {
     Arc *arc;
 } File;
 extern H D_00401B20[];
-extern File D_00401E20[];
+extern File sndBgmChannels[];
 extern s32 func_00255330(char *, u8 *);
 extern void func_00254D90(s32);
 extern s32 func_00255768();
@@ -38,15 +38,15 @@ extern s32 func_00255768();
 H *func_00252480(s32 n, s32 item) {
     H *h;
     s32 i;
-    if ((D_00401E20[n].arc != 0) && (item < D_00401E20[n].arc->count)) {
-        s32 f = func_00255330(D_00401E20[n].name, D_00401E20[n].dir);
+    if ((sndBgmChannels[n].arc != 0) && (item < sndBgmChannels[n].arc->count)) {
+        s32 f = func_00255330(sndBgmChannels[n].name, sndBgmChannels[n].dir);
         if (f != 0) {
-            D_00401E20[n].handle = f;
+            sndBgmChannels[n].handle = f;
             do {
             }
             while (0);
-            if (func_00255768(f, (D_00401E20[n].arc->items[item].offset + 0x7FF) >> 11) != 0) {
-                func_00254D90(D_00401E20[n].handle);
+            if (func_00255768(f, (sndBgmChannels[n].arc->items[item].offset + 0x7FF) >> 11) != 0) {
+                func_00254D90(sndBgmChannels[n].handle);
                 return 0;
             }
             h = D_00401B20;
@@ -61,9 +61,9 @@ H *func_00252480(s32 n, s32 item) {
             }
             h->used = 1;
             h->unk1 = 0;
-            h->size = D_00401E20[n].arc->items[item].size;
+            h->size = sndBgmChannels[n].arc->items[item].size;
             h->index = n;
-            h->handle = D_00401E20[n].handle;
+            h->handle = sndBgmChannels[n].handle;
             h->sectors = (h->size + 0x7FF) >> 11;
             h->pos = 0;
             return h;

@@ -49,7 +49,7 @@ typedef struct {
 extern Chr001D80C0 *func_001CEE38(s32 index);
 extern s16 D_00239842;
 extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
-extern s32 func_001D9AA8(Act001D80C0 *o, f32 *pos, s32 arg2, s32 arg3);
+extern s32 ChrTenantMoveToward(Act001D80C0 *o, f32 *pos, s32 arg2, s32 arg3);
 
 s32 func_001D80C0(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
     f32 unused[2][4];
@@ -100,5 +100,5 @@ s32 func_001D80C0(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
         }
     }
     o->angle = o->value * 360.0 / 65536.0;
-    return func_001D9AA8(o, o->pos, arg3, 1);
+    return ChrTenantMoveToward(o, o->pos, arg3, 1);
 }

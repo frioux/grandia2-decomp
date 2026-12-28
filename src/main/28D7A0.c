@@ -12,8 +12,8 @@ typedef struct {
 extern Stream *_sceMpegCurFrame;
 extern Stream *_sceMpegCurTop;
 extern Stream *_sceMpegCurBottom;
-extern s32 D_00400188;
-extern s32 D_004001A8;
+extern s32 _sceMpegOddFieldPicturesStr;
+extern s32 _sceMpegPicStructureStr;
 
 s32 _decodePictureData(s32 arg0) {
     s32 result;
@@ -21,7 +21,7 @@ s32 _decodePictureData(s32 arg0) {
 
     if (picture_structure == 3) {
         if (Second_Field != 0) {
-            _sceMpegError(&D_00400188);
+            _sceMpegError(&_sceMpegOddFieldPicturesStr);
             Second_Field = 0;
         }
     }
@@ -37,7 +37,7 @@ s32 _decodePictureData(s32 arg0) {
         break;
     default:
         stream = _sceMpegCurFrame;
-        _sceMpegError(&D_004001A8);
+        _sceMpegError(&_sceMpegPicStructureStr);
         break;
     }
     result = _pictureData(arg0);

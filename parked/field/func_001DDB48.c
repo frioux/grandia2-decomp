@@ -20,14 +20,14 @@ typedef struct EntryList {
 extern EntryList *D_00238EE8;
 extern u8 *D_0023A3D4;
 extern s32 D_00239E84;
-extern s32 D_00239E88;
+extern s32 mapPolyHitFlags;
 
 void func_001DBCC0(VuVec4 *, VuVec4 *);
 void func_001DBC90(VuVec4 *, f32);
 void func_001DBBD0(VuVec4 *, VuVec4 *, VuVec4 *);
 s32 func_001DC7C0(VuVec4 *, f32);
-s32 func_001DE7B8(VuVec4 *, VuVec4 *, f32, Entry *);
-f32 func_001DEEE0(VuVec4 *, Entry *);
+s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, Entry *);
+f32 MapPolyHeightAt(VuVec4 *, Entry *);
 
 static inline void Take(EntryList *list) {
     list->count = 0;
@@ -63,14 +63,14 @@ s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
     D_00238EE8 = (EntryList *)(D_0023A3D4 + 0x4000);
     *(volatile s32 *)D_00238EE8 = 0;
     func_001DC7C0(&half, 100.0f);
-    D_00239E88 = 0;
+    mapPolyHitFlags = 0;
     if (D_00239E84 & 1) {
         n = D_00238EE8->count;
         for (i = 0; i < n; i++) {
             Entry *t = &D_00238EE8->items[i];
 
-            if (func_001DE7B8(&from, &step, 10.0f, t)) {
-                f32 h = func_001DEEE0(&to, t);
+            if (MapPolyHitTest(&from, &step, 10.0f, t)) {
+                f32 h = MapPolyHeightAt(&to, t);
 
                 if (ABS(h - to.y) < 0.01f) {
                     v->y = 0.0f;

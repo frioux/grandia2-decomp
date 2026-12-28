@@ -224,18 +224,18 @@ typedef struct ChrEnemy {
     u8 *model;
 } ChrEnemy;
 
-Chr *func_001D51C8(s16);
+Chr *ChrTenantGet(s16);
 ChrEnemy *func_0020D248(s16);
 ChrEnemy *func_001CEE38(s16);
 
-void func_001F1AD0(u8 *arg0) {
+void OccChrFlagsForward(u8 *arg0) {
     OccChrFlags *a = (OccChrFlags *)((u8 *)(arg0) + 0x20);
     Chr *o;
     ChrEnemy *p;
 
     switch (a->target) {
     case 0:
-        o = func_001D51C8(a->id);
+        o = ChrTenantGet(a->id);
         if (o == 0) {
             break;
         }

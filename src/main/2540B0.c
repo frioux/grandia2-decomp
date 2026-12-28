@@ -65,7 +65,7 @@ extern s32 func_00253C40(const char *, const void *, s32);
 extern s32 func_00253ED0(const char *, void **, s32 *);
 extern s32 func_00254C20(s32, s32, s32, s32);
 extern s32 func_00254C58(s32, s32, s32, s32);
-extern s32 func_0025F000(void *);
+extern s32 EffSpawnModelEffects(void *);
 
 /* Run the steps of saving the game, one call of one of them at a time. */
 s32 func_002541C0(void) {
@@ -105,7 +105,7 @@ s32 func_002541C0(void) {
         case 6:
             D_002E6658 = func_00253C40(D_002E6650, D_0040A280, D_0040A284);
             if (D_002E665C != D_002E6520) {
-            func_0025F000(D_0040A280);
+            EffSpawnModelEffects(D_0040A280);
             D_0040A280 = 0;
         }
             break;
@@ -130,7 +130,7 @@ s32 func_002541C0(void) {
     func_00254C58(D_002E6678.port, 0xC, D_0040A294, (D_002E6678.size / 300) + 0x35);
     if (D_002E6658 != 0) {
         if (D_0040A280 != 0) {
-            func_0025F000(D_0040A280);
+            EffSpawnModelEffects(D_0040A280);
         }
         func_00254C20(D_002E6678.port, 0xC, D_002E6658, 0);
         D_002E6520 = 0;

@@ -24,7 +24,7 @@ typedef struct  {
 extern s32 D_00246900;
 extern s32 D_00246A70;
 extern Save *D_0023A358;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern Member *D_0023A360;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
@@ -47,7 +47,7 @@ void func_001A47E8(void) {
     D_00246900 = 0;
     skill = D_246908;
     weapon = D_2468C0;
-    item = D_0023A368;
+    item = mapModelTable;
     save = D_0023A358;
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468C0, 0, 0x20);
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468E0, -1, 0x20);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00204550(void);
+extern void EvtScnrInputUpdate(void);
 extern void func_001A3E50(s32);
 extern s32 D_00237298;
 extern u8 gFieldMenuOpen;
@@ -8,7 +8,7 @@ extern u16 D_002397EC;
 extern void func_00204AE0(s32);
 
 void func_00204B48(void) {
-    func_00204550();
+    EvtScnrInputUpdate();
 }
 
 void func_00204B50(void) {

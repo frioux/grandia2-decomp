@@ -10,7 +10,7 @@ extern s32 __th_get_pkt_light_ga_pt(void);
 extern void func_0025A3E0(void *, void *);
 extern void func_002694B8(void *, void *);
 
-void func_00266490(s32 type) {
+void _cleanup(s32 type) {
     D_008459C8 = type;
     D_00BB8B00 = 0;
     switch (type) {

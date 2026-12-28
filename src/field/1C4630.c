@@ -32,7 +32,7 @@ typedef struct {
 #define sysMemcpy (((void *(**)(void *, void *, s32))0x1019A0)[0])
 
 extern SaveItems *D_0023A358;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern ShopData *D_0023A388;
 extern u8 D_00239830;
 extern NJS_TEXLIST D_002397D0;
@@ -49,7 +49,7 @@ void func_001C4630(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     NJS_SPRITE sprite;
     Number number;
     SaveItems *save = D_0023A358;
-    Item *items = D_0023A368;
+    Item *items = mapModelTable;
     ShopData *shop = D_0023A388;
     s8 *held = FieldHeapAlloc(0x400);
     s8 *count;

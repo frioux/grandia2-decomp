@@ -30,7 +30,7 @@ extern void func_00251F00(void *, s32, void *);
 extern void func_00254D90(void *);
 extern s32 func_00250FC0(const char *, char *, s32 *);
 extern void *func_0025F090(s32);
-extern void func_0025F000(void *);
+extern void EffSpawnModelEffects(void *);
 extern char *strstr(const char *, const char *);
 extern s32 sscanf(const char *, const char *, ...);
 
@@ -76,5 +76,5 @@ void func_00250DE0(void) {
             }
         }
     }
-    func_0025F000(text);
+    EffSpawnModelEffects(text);
 }

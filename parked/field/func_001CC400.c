@@ -55,7 +55,7 @@ extern void func_001CCE50(Member *m);
 extern void func_001CD188(Member *m);
 extern void func_001CD498(s32 arg0);
 extern s32 func_0020D248(s32 arg0);
-extern u8 D_00239DB8[];
+extern u8 camField[];
 extern s32 gFieldPad;
 extern Party *D_00246D60;
 
@@ -88,7 +88,7 @@ void func_001CC400(Party *arg0) {
             case 0:
             case 3:
             case 4:
-                func_001CD670(gFieldPad, D_00239DB8);
+                func_001CD670(gFieldPad, camField);
                 break;
             case 2:
                 func_001CDE88(m, 0);

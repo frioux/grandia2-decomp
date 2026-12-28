@@ -20,7 +20,7 @@ extern s32 func_00254F88(void *);
 extern s32 func_002556F0(void *, s32, void *);
 extern void func_00254D90(void *);
 extern void *func_0025F090(s32);
-extern void func_0025F000(void *);
+extern void EffSpawnModelEffects(void *);
 
 /* Read a whole file into a new buffer, a step per call. */
 s32 func_00253ED0(const char *name, void **buffer, s32 *size) {
@@ -48,7 +48,7 @@ s32 func_00253ED0(const char *name, void **buffer, s32 *size) {
         if (status <= 0) {
         fail:
             func_00254D90(D_002E6678.file);
-            func_0025F000(*buffer);
+            EffSpawnModelEffects(*buffer);
             *buffer = 0;
             D_002E6678.result = -0xF8;
             return -0xF8;
@@ -60,7 +60,7 @@ s32 func_00253ED0(const char *name, void **buffer, s32 *size) {
             r = 0;
         } else {
             if (r == 5) {
-                func_0025F000(*buffer);
+                EffSpawnModelEffects(*buffer);
                 *buffer = 0;
                 D_002E6678.result = -0xF8;
                 r = -0xF8;

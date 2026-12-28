@@ -21,7 +21,7 @@ typedef struct {
     Area1D5100 *areas[4];
 } Obj1D5100;
 
-void func_001D5100(Obj1D5100 *a, s32 idx) {
+void ChrTenantSetArea(Obj1D5100 *a, s32 idx) {
     Area1D5100 *m;
     Model1D5100 *p;
     if (idx == 0xFF) {

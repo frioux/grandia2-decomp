@@ -15,7 +15,7 @@ typedef struct {
     u8 pad4C[4];
 } Item;
 
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern u16 D_002397EC;
 extern s32 D_00239830;
 extern s32 D_002397D8;
@@ -41,7 +41,7 @@ void func_001A3F60(u8 *entry) {
 
 void func_001A3FE0(s32 item, s32 page) {
     TextRender r;
-    Item *e = D_0023A368;
+    Item *e = mapModelTable;
 
     e += item;
     if (D_002397EC == 0) {

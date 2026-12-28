@@ -22,13 +22,13 @@ typedef struct MapWallList {
     s32 count;
     MapWall *items[1024];
 } MapWallList;
-extern MapWallList *D_00238DEC;
-s32 func_001DB880(s32 arg0) {
+extern MapWallList *mapWallList;
+s32 MapWallGet(s32 arg0) {
     if (arg0 < 0) {
         return 0;
     }
-    if (arg0 >= D_00238DEC->count) {
+    if (arg0 >= mapWallList->count) {
         return 0;
     }
-    return (s32)D_00238DEC->items[arg0];
+    return (s32)mapWallList->items[arg0];
 }

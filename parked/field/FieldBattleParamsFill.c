@@ -75,7 +75,7 @@ typedef struct {
     MonsterGroup *group;
 } Encounter;
 
-extern s32 func_00192360(u16);
+extern s32 EvtScnrFlagGet(u16);
 extern Actor *func_001CEE38(s32);
 extern u8 *func_001FCDD8(void);
 extern Model *func_0020ED18(s32);
@@ -90,7 +90,7 @@ extern void *D_0023A358;
 extern s32 D_0023A35C;
 extern s32 D_0023A360;
 extern s32 D_0023A364;
-extern s32 D_0023A368;
+extern s32 mapModelTable;
 extern s32 D_0023A374;
 extern s32 D_0023A378;
 extern s32 D_0023A37C;
@@ -110,7 +110,7 @@ void FieldBattleParamsFill(Encounter *encounter) {
     for (i = 0; i < 4; i++) {
         Actor *actor = func_001CEE38(i);
 
-        if (actor != 0 && func_00192360(actor->id + 0x84F) == 0) {
+        if (actor != 0 && EvtScnrFlagGet(actor->id + 0x84F) == 0) {
             gBattleParams->members[count].id = actor->id;
             gBattleParams->members[count].model = actor->body->info->unk4;
             gBattleParams->members[count].motion = actor->body->info->unk8;
@@ -163,7 +163,7 @@ void FieldBattleParamsFill(Encounter *encounter) {
     gBattleParams->data[0] = D_0023A35C;
     gBattleParams->data[1] = D_0023A360;
     gBattleParams->data[2] = D_0023A364;
-    gBattleParams->data[3] = D_0023A368;
+    gBattleParams->data[3] = mapModelTable;
     gBattleParams->data[4] = D_0023A374;
     gBattleParams->data[5] = D_0023A378;
     gBattleParams->data[6] = D_0023A37C;

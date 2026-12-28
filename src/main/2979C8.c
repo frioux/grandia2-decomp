@@ -23,9 +23,9 @@ typedef struct {
 } McRecv;
 
 extern s32 _sceMcCmdNo;
-extern sceSifClientData D_01147B40;
-extern McParam D_01147BC0;
-extern McRecv D_01149100;
+extern sceSifClientData _sceMcClient;
+extern McParam _sceMcCmdArg;
+extern McRecv _sceMcRecvBuf;
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void FlushCache(s32);
 
@@ -39,29 +39,29 @@ s32 sceMcWrite(s32 fd, u8 *buf, s32 size) {
     if (_sceMcCmdNo != 0) {
         return _sceMcCmdNo;
     }
-    if (D_01147B40.serve == 0) {
+    if (_sceMcClient.serve == 0) {
         return -100;
     }
-    D_01147BC0.fd = fd;
+    _sceMcCmdArg.fd = fd;
     if (size <= 16) {
-        D_01147BC0.origin = size;
-        D_01147BC0.size = 0;
-        D_01147BC0.buffer = 0;
+        _sceMcCmdArg.origin = size;
+        _sceMcCmdArg.size = 0;
+        _sceMcCmdArg.buffer = 0;
     } else {
         a = (u32)(buf - 1) & ~0xF;
         b = (u32)buf - 16;
         n = a - b;
-        D_01147BC0.buffer = buf + n;
-        D_01147BC0.size = size - n;
+        _sceMcCmdArg.buffer = buf + n;
+        _sceMcCmdArg.size = size - n;
         do {
         } while (0);
-        D_01147BC0.origin = n;
+        _sceMcCmdArg.origin = n;
     }
-    for (i = 0; i < D_01147BC0.origin; i++) {
-        D_01147BC0.data[i] = buf[i];
+    for (i = 0; i < _sceMcCmdArg.origin; i++) {
+        _sceMcCmdArg.data[i] = buf[i];
     }
     FlushCache(0);
-    ret = sceSifCallRpc(&D_01147B40, 6, 1, &D_01147BC0, 0x30, &D_01149100, 4, NULL, NULL);
+    ret = sceSifCallRpc(&_sceMcClient, 6, 1, &_sceMcCmdArg, 0x30, &_sceMcRecvBuf, 4, NULL, NULL);
     if (ret == 0) {
         _sceMcCmdNo = 6;
     }

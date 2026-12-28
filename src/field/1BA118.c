@@ -10,7 +10,7 @@ typedef struct {
     s32 unk48;
     u8 unk4C[4];
 } Item;
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXLIST D_002397D8;
 extern NJS_TEXANIM D_00237A60[];
@@ -38,7 +38,7 @@ extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
 void func_001BA118(s32 item, s32 count, f32 x, f32 y) {
     NJS_SPRITE sprite;
-    Item *items = D_0023A368;
+    Item *items = mapModelTable;
     s32 index = item;
 
     if (index != 0) {
@@ -66,7 +66,7 @@ void func_001BA210(s32 item, s32 value, f32 x, f32 y) {
     NJS_SPRITE sprite;
     Number number;
     SaveItems *save = D_0023A358;
-    Item *items = D_0023A368;
+    Item *items = mapModelTable;
     s8 *count;
     Item *entry;
 

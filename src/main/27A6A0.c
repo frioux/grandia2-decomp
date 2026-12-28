@@ -2,7 +2,7 @@
 #include "sd.h"
 /* G: 8 */
 
-extern IopStatus *D_004017A0;
+extern IopStatus *sndIopStatus;
 extern s32 sdRelease(SdHandle *handle);
 
 s32 func_0027A6A0(void) {
@@ -50,7 +50,7 @@ s32 sdGetStatus(s32 handle, SdStatus *status) {
         status->result = h->voice;
         break;
     case 4:
-        status->result = D_004017A0->sound[h->bank].state;
+        status->result = sndIopStatus->sound[h->bank].state;
         break;
     }
     return 0;

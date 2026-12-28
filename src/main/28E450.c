@@ -144,7 +144,7 @@ extern Transfer D_003F9580;
 extern s32 D_003F9578;
 extern char D_004001F8[];
 
-s32 func_002A4770(s32, void *, s32);
+s32 AddDmacHandler(s32, void *, s32);
 s32 func_002A5620(s32);
 s32 func_002A55B8(s32);
 s32 RemoveDmacHandler(s32, s32);
@@ -163,7 +163,7 @@ void _sceMpegCscMulti(u8 *data, s32 size) {
     D_003F9580.limit = new_var;
     while ((*((volatile s32 *) 0x10002010)) < 0) {
     }
-    id = func_002A4770(3, _sceMpegCscFromHandler, 0);
+    id = AddDmacHandler(3, _sceMpegCscFromHandler, 0);
     *((volatile u32 *) 0x1000E010) = 8;
     func_002A5620(3);
     *((volatile u32 *) 0x1000B010) = ((u32) data) & 0xFFFFFFF;

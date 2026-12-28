@@ -42,13 +42,13 @@ typedef struct OccMot {
 } OccMot;
 
 MotModel *func_0020DD80(s16);
-MotChr *func_001D51C8(s16);
+MotChr *ChrTenantGet(s16);
 MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 void func_001E7620(MotModel *, s32);
 void func_001E7800(MotModel *, s32, s32);
-f32 func_001E7798(MotModel *);
+f32 ChrMotGetLastFrame(MotModel *);
 void func_001E7630(MotModel *, f32);
 
 void func_001EC578(OccEntry *o) {
@@ -60,16 +60,16 @@ void func_001EC578(OccEntry *o) {
     case 0:
         m = func_0020DD80(s->id);
         if (m == 0) {
-            func_001E3F18(o);
+            OccEnd(o);
             return;
         }
         break;
     case 1:
-        e = func_001D51C8(s->id);
+        e = ChrTenantGet(s->id);
         {
             MotModel *t;
             if (e == 0 || (t = e->model) == 0) {
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             m = t;
@@ -84,14 +84,14 @@ void func_001EC578(OccEntry *o) {
             e = func_001CEE38(s->id);
         }
         if (e == 0) {
-            func_001E3F18(o);
+            OccEnd(o);
             return;
         }
         m = e->model2;
         e->flags |= 0x40;
         break;
     default:
-        func_001E3F18(o);
+        OccEnd(o);
         return;
     }
     if (o->flags & 0x800) {
@@ -113,7 +113,7 @@ void func_001EC578(OccEntry *o) {
             func_001E7800(m, 0x200, 0);
             func_001E7800(m, 0x800, 1);
         }
-        s->length = func_001E7798(m);
+        s->length = ChrMotGetLastFrame(m);
         if (o->flags & 0x200) {
             s->frame = s->length;
             func_001E7800(m, 0x200, 1);
@@ -145,7 +145,7 @@ void func_001EC578(OccEntry *o) {
         } else {
             func_001E7800(m, 0x200, 0);
         }
-        s->length = func_001E7798(m);
+        s->length = ChrMotGetLastFrame(m);
         if (o->flags & 0x200) {
             s->frame = s->length;
             func_001E7800(m, 0x200, 1);

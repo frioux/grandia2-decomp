@@ -41,13 +41,13 @@ typedef struct  {
 typedef struct  {
     u8 unk0[0x20];
 } Sprite;
-extern Gauge D_0016FF50[];
+extern Gauge btlHudUnitGauges[];
 extern Actor D_00161B18[];
 extern Sprite D_00168380[];
 extern Sprite D_001684C0;
 extern s32 *UnitPartPosition(s32, s32);
 extern s32 func_0010BAF0(s32, s32 *);
-extern void func_0010E080(s32, s32 *, Point *);
+extern void UtilWorldToScreen(s32, s32 *, Point *);
 extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
 
 #define SetColor (*(void (**)(s32, u32))0x1009F4)
@@ -56,7 +56,7 @@ extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
 
 /* Draws each unit's health bar and the number floating off it. */
 void func_00136FA8(void) {
-    Gauge *gauge = D_0016FF50;
+    Gauge *gauge = btlHudUnitGauges;
     Point screen;
     Quad quad;
     Glyph glyph;
@@ -67,7 +67,7 @@ void func_00136FA8(void) {
         if (((gauge->amount >= 0) && (D_00161B18[i].alpha > 0.0f)) && (D_00161B18[i].flags & 1)) {
             SetColor(0, (((s32) (D_00161B18[i].alpha * 255.0f)) << 24) | 0xFFFFFF);
             actors = D_00161B18;
-            func_0010E080(0, UnitPartPosition(i, 1), &screen);
+            UtilWorldToScreen(0, UnitPartPosition(i, 1), &screen);
             screen.x -= 41.0f;
             screen.y += 48.0f;
             if ((gauge->bar > 0) || (gauge->visible > 0)) {

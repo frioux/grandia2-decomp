@@ -16,12 +16,12 @@ typedef struct  {
     u32 header[9];
     void *serve;
 } sceSifClientData;
-extern s32 D_003F9F40;
-extern s32 D_003F9F64;
+extern s32 _sceCdDebug;
+extern s32 _sceCdInitBusy;
 extern sceSifClientData D_011465A0;
 extern s32 D_011465C8;
 
-s32 func_00294BD8(void);
+s32 _sceCdPOffInit(void);
 void _sceCdGenericCallback(s32 *);
 void printf(const char *, ...);
 void sceSifInitRpc(s32);
@@ -29,15 +29,15 @@ s32 sceSifBindRpc(sceSifClientData *, u32, s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 extern char D_00400238[];
 
-s32 func_00294BD8(void) {
+s32 _sceCdPOffInit(void) {
     s32 n;
     s32 i;
     sceSifInitRpc(0);
-    if (D_003F9F64 < 0) {
+    if (_sceCdInitBusy < 0) {
         n = 0;
         while (1) {
             if (sceSifBindRpc(&D_011465A0, 0x80000596, 0) < 0) {
-                if (D_003F9F40 > 0) {
+                if (_sceCdDebug > 0) {
                     printf(D_00400238);
                 }
                 for (i = 0x100000; i != (-1); i--) {
@@ -54,7 +54,7 @@ s32 func_00294BD8(void) {
             }
         }
         do {
-            D_003F9F64 = 0;
+            _sceCdInitBusy = 0;
         } while (0);
     }
     D_011465C8 = 0xB;

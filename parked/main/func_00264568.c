@@ -30,7 +30,7 @@ extern s32 D_002E8468;
 extern s32 D_002E846C;
 extern s32 D_820E40;
 extern M2C_UNK D_820F80;
-extern M2C_UNK D_B322A8;
+extern M2C_UNK btlUnits;
 
 void func_00264568(void *arg0, s32 arg1, s64 arg2, void *arg3) {
     u8 sp[0x400];
@@ -510,7 +510,7 @@ block_30:
                 func_002640D0(arg0, temp_s4, arg1);
                 temp_t0_4 = M2C_FIELD(temp_s4, s32 *, 0xC);
                 sp4 = temp_t0_4;
-                var_s5 = *((M2C_FIELD(temp_s4, s32 *, 0x24) * 0x10) + &D_B322A8);
+                var_s5 = *((M2C_FIELD(temp_s4, s32 *, 0x24) * 0x10) + &btlUnits);
                 if (temp_t0_4 > 0) {
 loop_56:
                     var_s3 = var_s5 + 0x10;

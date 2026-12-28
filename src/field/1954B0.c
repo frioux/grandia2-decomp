@@ -45,7 +45,7 @@ void MsgPageEnd(void) {
             MsgArrowShow(1, 1);
         }
     }
-    if (func_00192360(0x8F2) != 0) {
+    if (EvtScnrFlagGet(0x8F2) != 0) {
         func_001956E8(0xFF);
     }
     D_00236E8E = 0;

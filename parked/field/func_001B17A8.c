@@ -11,7 +11,7 @@
 #endif
 
 M2C_UNK DrawSprite2D(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32); /* extern */
-s32 func_00192360(M2C_UNK);                         /* extern */
+s32 EvtScnrFlagGet(M2C_UNK);                         /* extern */
 M2C_UNK func_001A4248(s32, M2C_UNK);                /* extern */
 M2C_UNK func_001A4E50(s32, s32);                    /* extern */
 M2C_UNK func_001A50D0(s8, u16, s32, s32 *);         /* extern */
@@ -44,7 +44,7 @@ extern void *D_0023848C;
 extern M2C_UNK D_002397D0;
 extern u16 D_002397EC;
 extern s32 D_0023A360;
-extern s32 D_0023A368;
+extern s32 mapModelTable;
 extern s32 D_0023A374;
 extern void *D_0023A37C;
 extern s32 D_0023A380;
@@ -177,7 +177,7 @@ void func_001B17A8(void) {
     *var_t0 = *var_t1;
     temp_s4 = D_0023848C;
     temp_s5 = D_0023A374;
-    temp_s6 = D_0023A368;
+    temp_s6 = mapModelTable;
     sp19C = *((M2C_FIELD(&D_002372C0, s32 *, 0x60) * 4) + &D_002373C0);
     sp180 = D_0023A37C;
     sp170 = M2C_FIELD(&D_002406C0, s64 *, 0);
@@ -193,7 +193,7 @@ void func_001B17A8(void) {
     switch (D_002397EC) {                           /* irregular */
     case 0x4000:
         func_001BBC70(&D_00237D18, 5, sp2C + 24.0f, sp30 + 1.0f);
-        if (func_00192360(0x8DF) != 0) {
+        if (EvtScnrFlagGet(0x8DF) != 0) {
             spFA = -1;
             spF0 = sp2C + 24.0f + 0.0f;
             spF4 = sp30 + 48.0f;
@@ -222,7 +222,7 @@ void func_001B17A8(void) {
         spFA = 0;
         spF0 = M2C_FIELD(temp_s4, f32 *, 0xC);
         spF4 = M2C_FIELD(temp_s4, f32 *, 0x10);
-        if (func_00192360(0x8DF) != 0) {
+        if (EvtScnrFlagGet(0x8DF) != 0) {
             func_001B9518(&spF0, D_002373A0, sp184, M2C_FIELD(temp_s0_2, s8 *, 0x12));
         } else if (D_002373E4 & 2) {
             func_001B9518(&spF0, sp19C, sp184 + 4, M2C_FIELD(temp_s0_2, s8 *, 0x12));
@@ -372,7 +372,7 @@ loop_57:
             temp_t0 = sp198 * 4;
             var_a2 = 0;
             var_s6 = sp198 < 6;
-            temp_s5_3 = (M2C_FIELD((D_0023A368 + temp_a2_5), u8 *, 0x1A) * 0x48) + temp_s5;
+            temp_s5_3 = (M2C_FIELD((mapModelTable + temp_a2_5), u8 *, 0x1A) * 0x48) + temp_s5;
             temp_a3 = temp_s5_3 + 2;
             var_a0 = temp_s5_3;
             sp180 += *(temp_s5_3 + temp_t0) * 0x6C;

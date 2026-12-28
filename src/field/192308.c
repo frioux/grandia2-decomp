@@ -2,7 +2,7 @@
 
 extern s32 D_00236E28;
 
-void func_00192308(s32 arg0, s32 arg1) {
+void EvtScnrFlagSet(s32 arg0, s32 arg1) {
     s32 temp_v1;
     u32 temp_a0;
     u32 temp_a0_2;

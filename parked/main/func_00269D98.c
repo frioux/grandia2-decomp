@@ -7,7 +7,7 @@ typedef struct  {
     s32 flags;
     s32 used;
 } B;
-extern B D_00B322A8[];
+extern B btlUnits[];
 extern s32 D_00B37A28;
 extern s32 func_00269CB8(s32, s32 *, B **, B **);
 extern void scePrintf();
@@ -68,7 +68,7 @@ s32 func_00269D98(s32 size) {
     }
     found->flags |= 1;
     D_00B37A28++;
-    if (found->pos >= ((s32) D_00B322A8)) {
+    if (found->pos >= ((s32) btlUnits)) {
         scePrintf(D_003FDDA0, index);
     }
     return index;

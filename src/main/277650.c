@@ -8,7 +8,7 @@ extern s32 D_00401828;
 extern s32 D_0040182C;
 extern s32 D_00401858;
 extern s32 D_0040185C;
-extern s8 D_00401781;
+extern s8 sndMovieStreaming;
 extern u8 D_003F3750[];
 extern void movTerm(void);
 extern s32 sceGsSyncPath(s32, s32);
@@ -51,7 +51,7 @@ s32 movStop(void) {
             }
             D_00401828 = 0;
         }
-        D_00401781 = 0;
+        sndMovieStreaming = 0;
         while (sceGsSyncPath(1, 0) != 0) {
         }
         if (D_00401A04 > 0) {

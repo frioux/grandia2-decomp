@@ -15,7 +15,7 @@ typedef struct  {
     f32 far;
 } S239DB8;
 extern S239E28 D_00239E28;
-extern volatile S239DB8 D_00239DB8;
+extern volatile S239DB8 camField;
 extern f32 D_002493F8;
 extern f32 D_002493FC;
 extern f32 D_00249400;
@@ -45,6 +45,6 @@ void func_002148C0(void) {
     cosine = (*((f32 (**)(f32)) 0x10192C))((*((f32 (**)()) 0x101910))());
     D_0024940C = height;
     D_00249408 = 1.0f / cosine;
-    D_00249410 = __builtin_fabsf(D_00239DB8.far);
-    D_00249414 = __builtin_fabsf(D_00239DB8.near);
+    D_00249410 = __builtin_fabsf(camField.far);
+    D_00249414 = __builtin_fabsf(camField.near);
 }

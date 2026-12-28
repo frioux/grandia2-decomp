@@ -33,7 +33,7 @@ extern s32 _sceKernelHelperThreadId;
 extern s32 _sceKernelHelperSema;
 extern TtyQueue _sceKernelHelperQueue;
 extern u8 _sceKernelHelperStack[];
-extern u8 D_004096F0[];
+extern u8 threadGp[];
 void topThread(void *);
 s32 CreateSema(SemaParam *);
 s32 DeleteSema(s32);
@@ -57,7 +57,7 @@ s32 InitThread(void) {
     tp.entry = topThread;
     tp.stack = _sceKernelHelperStack;
     tp.stackSize = 0x400;
-    tp.gpReg = D_004096F0;
+    tp.gpReg = threadGp;
     tp.initPriority = 0;
     _sceKernelHelperThreadId = CreateThread(&tp);
     if (_sceKernelHelperThreadId < 0) {

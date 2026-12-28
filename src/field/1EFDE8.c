@@ -8,10 +8,10 @@ struct OccCond;
 struct OccEntry;
 struct VuVec3;
 struct VuVec4;
-struct FldLightRec *func_0021A488(s16);
-void func_001E3F18(struct OccEntry *);
-void func_001EFDE8(s16 *);
-void func_001F36E0(void *, void *);
+struct FldLightRec *FldPointLightGet(s16);
+void OccEnd(struct OccEntry *);
+void OccLightForwardStart(s16 *);
+void OccRotToVecStub(void *, void *);
 
 typedef f32 FVECTOR[3];
 
@@ -525,22 +525,22 @@ typedef struct {
     f32 unk1C;
     f32 unk20;
 } Mark;
-extern Mark D_00246F50[];
-void func_001EFDE8(s16 *arg0) {
+extern Mark occLightSaveSlots[];
+void OccLightForwardStart(s16 *arg0) {
     OccEntry *obj = (OccEntry *)arg0;
     OccTween *a = (( OccTween *)((u8 *)(obj) + 0x20));
     VuVec4 r;
     GphLight *e;
     Mark *m;
 
-    e = func_0021A488(a->id);
+    e = FldPointLightGet(a->id);
     if (e == ((void *)0)) {
-        func_001E3F18(obj);
+        OccEnd(obj);
         return;
     }
     m = ((void *)0);
     if (a->save == 1 && a->id < 16) {
-        m = &D_00246F50[a->id];
+        m = &occLightSaveSlots[a->id];
     }
     obj->timer = a->time;
     switch (a->ease) {
@@ -581,7 +581,7 @@ void func_001EFDE8(s16 *arg0) {
             r.x = -e->dir[0];
             r.y = -e->dir[1];
             r.z = -e->dir[2];
-            func_001F36E0(&r, a->from);
+            OccRotToVecStub(&r, a->from);
             if (m != ((void *)0)) {
                 m->unk1C = a->from[0];
                 m->unk20 = a->from[1];
@@ -589,7 +589,7 @@ void func_001EFDE8(s16 *arg0) {
             break;
         }
         if (a->save == 2 && a->id < 16) {
-            m = &D_00246F50[a->id];
+            m = &occLightSaveSlots[a->id];
             switch (a->target) {
             case 0:
                 a->to.f[0] = m->pos.x;

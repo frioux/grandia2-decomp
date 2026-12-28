@@ -39,8 +39,8 @@ struct OccCond;
 struct OccEntry;
 struct GphModel *func_0020DD80(s32);
 void SndPlay(s32, s32);
-void func_001E3F18(struct OccEntry *);
-void func_001ED450(struct OccEntry *);
+void OccEnd(struct OccEntry *);
+void OccPartPairForwardStart(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -534,7 +534,7 @@ static inline GphPart *OccFindPart(GphModel *m, s32 id) {
     return func_00216C98(m, id);
 }
 
-void func_001ED450(OccEntry *o) {
+void OccPartPairForwardStart(OccEntry *o) {
     OccPartPair *s = (OccPartPair *)((u8 *)(o) + 0x20);
     s32 unused[4];
     GphModel *r;
@@ -543,7 +543,7 @@ void func_001ED450(OccEntry *o) {
 
     r = func_0020DD80(((OccPartPair *)((u8 *)(o) + 0x20))->id);
     if (r == 0 || OccFindPart(r, s->part[0]) == 0) {
-        func_001E3F18(o);
+        OccEnd(o);
     } else {
         o->timer = s->count;
         s->done[0] = 0;

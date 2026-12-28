@@ -2,7 +2,7 @@
 #include "battle.h"
 
 extern void BattleFree(void *);
-extern void func_00132630();
+extern void BtlDropCoinsUpdate();
 extern void func_00132D48(void *);
 extern void *D_16F528;
 
@@ -21,7 +21,7 @@ void func_00132410(void) {
         var_s1 -= 1;
         if (temp_v1 != 0) {
             if ((*((s32 *) (((u8 *) temp_v1) + 0))) < 3) {
-                func_00132630(temp_v1);
+                BtlDropCoinsUpdate(temp_v1);
             } else {
                 func_00132D48(temp_v1);
             }
@@ -107,7 +107,7 @@ typedef struct {
 extern s32 SePlay(s32, s32);
 
 /* Tumbles the coins until they lie flat. */
-void func_00132630(Task00132630 *task) {
+void BtlDropCoinsUpdate(Task00132630 *task) {
     s32 count = 12;
     Coin00132630 *coin = task->coins;
     f32 f;

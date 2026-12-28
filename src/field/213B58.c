@@ -37,7 +37,7 @@ extern void func_00212D90(void);
 extern void func_00213218(void);
 extern void func_00213290(s32, s32);
 extern void func_00213AA8(s32);
-extern void func_00213D58(void);
+extern void CamScrUpdate(void);
 extern void func_00213F30(void);
 
 void func_00213BF8(void) {
@@ -54,7 +54,7 @@ void func_00213BF8(void) {
     } while (0);
     func_00213290(gFieldPad, cam);
     func_00213AA8(cam);
-    func_00213D58();
+    CamScrUpdate();
     if (D_0023980D != 0 && !(D_00249368 & 2)) {
         func_00213F30();
     }

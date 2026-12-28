@@ -10,7 +10,7 @@ extern s32 D_002E7090;
 extern s32 D_002E70D4;
 extern s32 D_002E70DC;
 extern s32 D_002E8480;
-extern s32 D_002E8484;
+extern s32 mapModelCount;
 extern char D_003FD560[];
 extern char D_003FD590[];
 extern char D_003FD5B0[];
@@ -73,7 +73,7 @@ void func_0025F7E8(void) {
         func_0025AD40(0x240002, D_003FD590, D_002E70D4, D_002E6B00 / 1024, func_00270E90());
         func_0025AD40(0x480002, D_003FD5B0, D_002E8480);
         func_0025AD40(0x240003, D_003FD5B8, cpu, gpu, (0x80000 - D_002E70DC) / 256);
-        func_0025AD40(0x470003, D_003FD5D8, D_002E8484);
+        func_0025AD40(0x470003, D_003FD5D8, mapModelCount);
     }
     func_0025DA68();
 }

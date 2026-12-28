@@ -5,7 +5,7 @@ extern void func_0025EE20();
 extern s32 D_002AF390;
 extern char D_003FA8C0[];
 extern char D_003FA8D0[];
-extern void func_00298678(void);
+extern void __main(void);
 extern void func_0025F668(void);
 extern void func_00250460(void);
 extern void func_002500C8(void);
@@ -25,7 +25,7 @@ void func_00250598(void) {
 void func_002505B8(void) {
     u32 arg = 0;
 
-    func_00298678();
+    __main();
     func_0025F668();
     printf(D_003FA8C0);
     func_00250460();

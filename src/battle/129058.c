@@ -11,7 +11,7 @@ typedef struct {
 
 /* The disc keeps this constant at 0x167B90. */
 
-void func_00129058(Unk129058 *p, f32 dx, f32 dz) {
+void BtlUnitMoveClamped(Unk129058 *p, f32 dx, f32 dz) {
     f32 x = p->x + dx;
     f32 z = p->z + dz;
     f32 over;

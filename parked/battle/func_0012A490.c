@@ -31,7 +31,7 @@ typedef struct  {
 extern Actor D_00161B18[];
 extern u8 *D_00161B00;
 extern s32 D_00165648;
-extern void func_0012A0C8(Actor *self, f32 *position, s32 mode, s32 i, f32 speed, f32 height);
+extern void BtlUnitMoveToward(Actor *self, f32 *position, s32 mode, s32 i, f32 speed, f32 height);
 
 void func_0012A490(Actor *self) {
     f32 scale = 0.01f;
@@ -57,7 +57,7 @@ void func_0012A490(Actor *self) {
     }
     temp_new = self->unk15C;
     do {
-        func_0012A0C8(self, position, 3, target, (temp_new * 9.6f) * scale, radius + height);
+        BtlUnitMoveToward(self, position, 3, target, (temp_new * 9.6f) * scale, radius + height);
     }
     while (0);
 }

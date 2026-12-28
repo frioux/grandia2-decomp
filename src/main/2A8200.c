@@ -28,21 +28,21 @@ typedef struct {
     void *serve;
 } ClientData;
 
-extern s32 D_003FA744;
+extern s32 _sceFsInitDone;
 extern s32 D_0114C4C0[];
 extern u8 D_0114C500[];
 extern ClientData D_0114C690;
 typedef struct {
     u8 bytes[4];
 } Version;
-extern Version D_0114C6B8;
+extern Version _sceFsIopVersion;
 extern FileSlot D_0114C590[];
 extern void sceSifInitRpc(s32);
 extern s32 sceSifBindRpc(ClientData *, s32, s32);
 extern void sceSifWriteBackDCache(void *, s32);
 extern s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *);
 
-s32 func_002A8228(void) {
+s32 sceFsInit(void) {
     FileSlot *slot;
     s32 i;
 
@@ -64,7 +64,7 @@ s32 func_002A8228(void) {
     if (sceSifCallRpc(&D_0114C690, 0xFF, 0, 0, 0, D_0114C4C0, 4, 0, 0) < 0) {
         return 0xFFFEFFFF;
     }
-    D_0114C6B8 = *(Version *) ((u32) D_0114C4C0 | 0x20000000);
-    D_003FA744 = 1;
+    _sceFsIopVersion = *(Version *) ((u32) D_0114C4C0 | 0x20000000);
+    _sceFsInitDone = 1;
     return 0;
 }

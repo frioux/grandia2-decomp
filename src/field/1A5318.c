@@ -36,7 +36,7 @@ typedef struct {
     s32 pointsC;
 } Save;
 
-extern Item *D_0023A368;
+extern Item *mapModelTable;
 extern Entry *D_0023A384;
 extern Set *D_0023A378;
 extern Save *D_0023A358;
@@ -50,7 +50,7 @@ void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
 
 void func_001A5318(s32 id, s32 index, s32 line) {
     Save *save = D_0023A358;
-    Item *item = D_0023A368;
+    Item *item = mapModelTable;
     Set *set = D_0023A378;
     Entry *entry = D_0023A384;
     s32 total;
@@ -61,7 +61,7 @@ void func_001A5318(s32 id, s32 index, s32 line) {
         if (item->link == 0xFFFFFFFF) {
             func_0019FA00(D_002388E0[0], &D_002397D8, line, 0x100);
         }
-        set += ((Link *) ((u8 *) D_0023A368 + item->link))->set;
+        set += ((Link *) ((u8 *) mapModelTable + item->link))->set;
         total = 0;
         for (i = 0; i < 6; i++) {
             total += set->skill[i].rank;

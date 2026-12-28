@@ -44,7 +44,7 @@ extern Vec3f *UnitPartPosition(s32, s32);
 
 extern void CameraStart();
 
-void func_00147790(CameraView *view, CameraShot *shot) {
+void BtlStartCamForestall(CameraView *view, CameraShot *shot) {
     f32 t;
 
     switch (shot->state) {

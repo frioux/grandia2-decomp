@@ -9,8 +9,8 @@ struct GphPart;
 struct OccCond;
 struct OccEntry;
 struct GphModel *func_0020DD80(s32);
-void func_001E3F18(struct OccEntry *);
-void func_001EE7C0(struct OccEntry *);
+void OccEnd(struct OccEntry *);
+void OccObjParamForwardStart(struct OccEntry *);
 
 typedef f32 FVECTOR[4] __attribute__((aligned(16)));
 typedef s32 IVECTOR[4] __attribute__((aligned(16)));
@@ -609,7 +609,7 @@ typedef struct GphModel {
     u8 pad78[8];
     GphMotSlot motion[2];
 } GphModel;
-void func_001EE7C0(OccEntry *o) {
+void OccObjParamForwardStart(OccEntry *o) {
     OccObjParam *s = (( OccObjParam *)((u8 *)(o) + 0x20));
     GphModel *e;
 
@@ -619,7 +619,7 @@ void func_001EE7C0(OccEntry *o) {
         case 1:
             e = func_0020DD80((( OccObjParam *)((u8 *)(o) + 0x20))->id);
             if (e == ((void *)0)) {
-                func_001E3F18(o);
+                OccEnd(o);
                 return;
             }
             s->saved = *(f32 *)((u8 *)e + 0x60);

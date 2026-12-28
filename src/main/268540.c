@@ -16,7 +16,7 @@ extern void func_0025C4F8(NJS_VECTOR *);
 extern void func_0025AC30(void);
 
 /* draw a model tree (the walk behind njDrawObject) */
-void func_00268560(NJS_OBJECT *object) {
+void _exit(NJS_OBJECT *object) {
     u32 flags;
     s32 draw;
     s32 clip;
@@ -34,7 +34,7 @@ void func_00268560(NJS_OBJECT *object) {
                 func_00268310(object->model, 0, flags);
             }
             if (!(flags & 0x10)) {
-                func_00268560(object->child);
+                _exit(object->child);
             }
         } else {
             func_0025B268();
@@ -56,7 +56,7 @@ void func_00268560(NJS_OBJECT *object) {
                 clip = func_00268310(object->model, 0, flags);
             }
             if (!(flags & 0x10) && !((flags & 0x100) && clip)) {
-                func_00268560(object->child);
+                _exit(object->child);
             }
             func_0025AC30();
         }

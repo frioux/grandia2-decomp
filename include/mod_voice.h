@@ -78,7 +78,7 @@ extern struct {
         u8 pad1[3];
         s32 duration;
     } channel[2];
-} *D_004017A0; /* the IOP's state as copied to the EE */
+} *sndIopStatus; /* the IOP's state as copied to the EE */
 extern s32 iopCommand(s32 command, s32 a, s32 b, s32 c);                   /* iopCommand */
 extern s32 vblankCount(void);                                               /* vblankCount */
 
@@ -322,7 +322,7 @@ static void setLengths(void) {
         SdHandle *h = sdFindHandle(handle);
 
         if (h->voice == 1) {
-            h->duration = D_004017A0->channel[VOICE_CHANNEL].duration;
+            h->duration = sndIopStatus->channel[VOICE_CHANNEL].duration;
         }
     }
 }

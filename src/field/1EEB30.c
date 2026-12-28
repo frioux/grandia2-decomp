@@ -47,7 +47,7 @@ struct FldHpGauge;
 struct FldMoveCmd;
 struct OccCond;
 struct OccEntry;
-void func_001EEB30(struct OccEntry *);
+void OccChrFlagForward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -701,17 +701,17 @@ typedef struct ChrEnemy {
     u8 *model;
 } ChrEnemy;
 
-Chr *func_001D51C8(s16);
+Chr *ChrTenantGet(s16);
 ChrEnemy *func_0020D248(s16);
-void func_001D71E0(Chr *, s32);
+void ChrTenantAiSetMode(Chr *, s32);
 void func_001FB0E8(Chr *);
 void func_001D56C0(Chr *);
-void func_001EEB30(OccEntry *o) {
+void OccChrFlagForward(OccEntry *o) {
     OccChrFlag *s = (OccChrFlag *)((u8 *)(o) + 0x20);
 
     switch (((OccChrFlag *)((u8 *)(o) + 0x20))->target) {
     case 0: {
-        Chr *e = func_001D51C8(s->id);
+        Chr *e = ChrTenantGet(s->id);
         if (e == 0) {
             break;
         }
@@ -721,7 +721,7 @@ void func_001EEB30(OccEntry *o) {
             NO_TAIL_CALL();
             break;
         case 1:
-            func_001D71E0(e, s->aiMode);
+            ChrTenantAiSetMode(e, s->aiMode);
             NO_TAIL_CALL();
             break;
         case 2:

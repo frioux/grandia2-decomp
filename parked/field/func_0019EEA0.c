@@ -26,7 +26,7 @@ extern s32 D_00236E7C;
 extern s32 D_00236E80;
 extern u16 D_00237292;
 
-s32 func_00192360(s32 flag);
+s32 EvtScnrFlagGet(s32 flag);
 
 void func_0019EEA0(Line *line) {
     Transfer t;
@@ -67,7 +67,7 @@ void func_0019EEA0(Line *line) {
         t.dstX = 0;
         t.dstY = 0;
         t.bufWidth = 0x20;
-        if (func_00192360(0x8DF)) {
+        if (EvtScnrFlagGet(0x8DF)) {
             (*((s32 (**)(s32, s32, s32, Transfer *)) 0x1008C0))(line->dest + 2, D_00236E7C, 0x40000000, &t);
         } else {
             (*((s32 (**)(s32, s32, s32, Transfer *)) 0x1008C0))(line->dest + 6, D_00236E7C, 0x40000000, &t);

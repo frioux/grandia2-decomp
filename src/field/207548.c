@@ -22,7 +22,7 @@ s32 FieldGetState(void) {
     return gFieldState;
 }
 
-void func_00207578(s32 index, s32 bit, s32 value) {
+void EvtSystemFlagSet(s32 index, s32 bit, s32 value) {
     if (index >= 0) {
         if (index < 0x21) {
             D_0023A358->flags[index] = (D_0023A358->flags[index] & ~(1 << bit)) | (value << bit);

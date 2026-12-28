@@ -57,13 +57,13 @@ extern s32 func_002075C0(s32, s32, s32);
 extern s32 func_002074E8(void);
 extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
-extern Actor *func_001D51C8(s32);
+extern Actor *ChrTenantGet(s32);
 extern void func_001F4318(Vec4 *, f32 *, f32 *);
-extern f32 func_00214760(Vec4 *, Vec4 *);
+extern f32 VuVecDot(Vec4 *, Vec4 *);
 extern void func_001F57E0(Model *, s32, f32);
 extern void func_001DA0C0(Actor *);
 extern void MsgRequest(u16, s32);
-extern s32 func_00192360(s32);
+extern s32 EvtScnrFlagGet(s32);
 extern s32 func_001DA1E0(f32 *);
 
 /* the nearest actor the leader is touching that has something to say */
@@ -78,7 +78,7 @@ Actor *FieldFindTalkTarget(void) {
     Vec4 delta;
 
     for (i = 0; i < count; i++) {
-        Actor *actor = func_001D51C8(i);
+        Actor *actor = ChrTenantGet(i);
 
         u16 flags = actor->flags;
 
@@ -90,7 +90,7 @@ Actor *FieldFindTalkTarget(void) {
 
             func_001F4318(&delta, leader->model->position, actor->model->position);
             delta.w = 0;
-            distance = (*(f32 (**)(f32)) 0x101994)(func_00214760(&delta, &delta));
+            distance = (*(f32 (**)(f32)) 0x101994)(VuVecDot(&delta, &delta));
             if (distance < reach + other && distance < best) {
                 best = distance;
                 nearest = actor;
@@ -163,7 +163,7 @@ void FieldTalk(void) {
             D_0023A358[0x22] &= 0xFE;
             func_001CEE38(0);
         }
-    } else if (gFieldTalkActor != NULL && func_00192360(0x8F0) == 0 && !(D_00236CC2 & 2) && gFieldTalkTurning != 0) {
+    } else if (gFieldTalkActor != NULL && EvtScnrFlagGet(0x8F0) == 0 && !(D_00236CC2 & 2) && gFieldTalkTurning != 0) {
         gFieldTalkTurning = func_001DA1E0(gFieldTalkActor->model->position);
     }
 }

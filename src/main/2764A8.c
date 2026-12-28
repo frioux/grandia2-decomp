@@ -1,9 +1,9 @@
 #include "fs.h"
 /* G: 8 */
 
-extern FsHandle D_003F2BD0[];
-extern u8 D_003F2B80[0x20]; /* the client used to copy from the IOP */
-extern s8 D_004017B8; /* a copy is in flight */
+extern FsHandle sndStrmSlots[];
+extern u8 sndIopRecvData[0x20]; /* the client used to copy from the IOP */
+extern s8 sndIopRecvBusy; /* a copy is in flight */
 
 extern s32 iopCommand(s16 command, s32 a, s32 b, s32 c);
 extern void iopUpdate(void);
@@ -15,7 +15,7 @@ extern s32 sceSifCheckStatRpc(void *client);
 extern s32 sceSifGetOtherData(void *receive, void *source, void *destination, s32 size, s32 mode);
 
 s32 fsTransferDone(void) {
-    if (D_004017B8 != 0 && sceSifCheckStatRpc(D_003F2B80) != 0) {
+    if (sndIopRecvBusy != 0 && sceSifCheckStatRpc(sndIopRecvData) != 0) {
         return 0;
     }
     return 1;
@@ -27,11 +27,11 @@ s32 fsFetch(u8 *source, u8 *destination, s32 size) {
     if (size <= 0) {
         return -0xD;
     }
-    result = sceSifGetOtherData(D_003F2B80, source, destination, size, 1);
+    result = sceSifGetOtherData(sndIopRecvData, source, destination, size, 1);
     if (result == 0) {
-        D_004017B8 = 1;
+        sndIopRecvBusy = 1;
     } else {
-        D_004017B8 = 0;
+        sndIopRecvBusy = 0;
     }
     return result;
 }

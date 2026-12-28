@@ -56,7 +56,7 @@ extern Actor D_00161B18[];
 extern s32 D_00165648;
 extern s32 D_001661AC;
 extern void func_0012F5B8(s32);
-extern s32 func_0012A0C8(Actor *, Vec *, s32, f32, f32);
+extern s32 BtlUnitMoveToward(Actor *, Vec *, s32, f32, f32);
 extern void func_0012A5B0(Actor *, s32, s32, f32);
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
@@ -93,7 +93,7 @@ void func_0014EFB0(Actor *actor) {
             actor->step++;
         }
         case 1:
-            if (func_0012A0C8(actor, &actor->goal, 3, actor->speedStat * 9.6f * (D_00165648 == 0xC ? actor->scale : 0.01f), 200.0f) != 0 || actor->timer >= 0x81) {
+            if (BtlUnitMoveToward(actor, &actor->goal, 3, actor->speedStat * 9.6f * (D_00165648 == 0xC ? actor->scale : 0.01f), 200.0f) != 0 || actor->timer >= 0x81) {
                 actor->step = 0;
                 actor->state++;
             }

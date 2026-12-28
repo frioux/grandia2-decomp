@@ -11,24 +11,24 @@ typedef struct SemaParam {
     u32 option;
 } SemaParam;
 
-extern volatile s32 D_003F9F50;
-extern volatile s32 D_003F9F54;
-extern volatile s32 D_003F9F58;
-extern volatile s32 D_003F9F5C;
+extern volatile s32 _sceCdNCmdSema;
+extern volatile s32 _sceCdSCmdSema;
+extern volatile s32 _sceCdCbSema;
+extern volatile s32 _sceCdNCmdBusy;
 void _sceCdSemaInit(void);
 s32 CreateSema(SemaParam *);
 
 void _sceCdSemaInit(void) {
     SemaParam a;
 
-    if (D_003F9F50 == -1 || D_003F9F54 == -1) {
+    if (_sceCdNCmdSema == -1 || _sceCdSCmdSema == -1) {
         a.option = 0;
         a.initCount = 1;
         a.maxCount = 1;
-        D_003F9F50 = CreateSema(&a);
-        D_003F9F54 = CreateSema(&a);
+        _sceCdNCmdSema = CreateSema(&a);
+        _sceCdSCmdSema = CreateSema(&a);
         a.initCount = 0;
-        D_003F9F58 = CreateSema(&a);
-        D_003F9F5C = 0;
+        _sceCdCbSema = CreateSema(&a);
+        _sceCdNCmdBusy = 0;
     }
 }

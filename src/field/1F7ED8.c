@@ -3,7 +3,7 @@
 extern void *func_001F6940();
 extern void func_001F6AF8(void *);
 
-s16 func_001F7ED8(void) {
+s16 FldMoveCmdGlobalAdd24(void) {
     void *temp_v0;
 
     temp_v0 = func_001F6940();

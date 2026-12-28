@@ -3,7 +3,7 @@
 
 extern void SePlay();
 extern void func_0011BA80();
-extern void func_0012C2D8();
+extern void PtclBtlDustSpawn();
 extern void func_0012F400();
 extern void func_0012F5B8();
 extern void func_0012FE20();
@@ -68,7 +68,7 @@ loop_87:
                                             var_s0_2 = temp_s0 + 2;
                                         }
                                     } else {
-                                        func_0012C2D8(0x80, 0, (*(f32 *)((u8 *)(arg0) + 0x80)), (*(f32 *)((u8 *)(arg0) + 0x88)));
+                                        PtclBtlDustSpawn(0x80, 0, (*(f32 *)((u8 *)(arg0) + 0x80)), (*(f32 *)((u8 *)(arg0) + 0x88)));
                                         var_s0_2 = temp_s0 + 2;
                                     }
                                 } else {

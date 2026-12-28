@@ -6,7 +6,7 @@ typedef struct {
     s32 mask;
 } Unk1702E0;
 
-extern Unk1702E0 *D_001702E0[12];
+extern Unk1702E0 *btlHudStatusIcons[12];
 extern s32 D_00165648;
 extern void BattleFree(void *block);
 
@@ -15,7 +15,7 @@ void func_00138128(void) {
     Unk1702E0 *p;
 
     for (i = 0; i < 12; i++) {
-        p = D_001702E0[i];
+        p = btlHudStatusIcons[i];
         if (p != 0) {
             if (p->timer < 0) {
                 if (D_00165648 != 12) {
@@ -35,8 +35,8 @@ void func_00138128(void) {
                     } while (p->state < 8 && !((p->mask >> p->state) & 1));
                 }
             } else {
-                BattleFree(D_001702E0[i]);
-                D_001702E0[i] = 0;
+                BattleFree(btlHudStatusIcons[i]);
+                btlHudStatusIcons[i] = 0;
             }
         }
     }

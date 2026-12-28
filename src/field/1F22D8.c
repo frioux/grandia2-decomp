@@ -11,7 +11,7 @@ typedef struct Node {
 } Node;
 
 /* sets (0), clears (1) or toggles (2) flags of a node and all under it */
-void func_001F22D8(Node *node, u32 flags, s32 operation) {
+void OccPartTreeSetFlags(Node *node, u32 flags, s32 operation) {
     Node *child;
     Node *sibling;
 
@@ -36,9 +36,9 @@ void func_001F22D8(Node *node, u32 flags, s32 operation) {
         return;
     }
     if (child != NULL) {
-        func_001F22D8(child, flags, operation);
+        OccPartTreeSetFlags(child, flags, operation);
     }
     if (sibling != NULL) {
-        func_001F22D8(sibling, flags, operation);
+        OccPartTreeSetFlags(sibling, flags, operation);
     }
 }

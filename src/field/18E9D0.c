@@ -6,7 +6,7 @@ extern u16 D_00236C5C; /* frames */
 extern s32 D_00239458; /* effect */
 extern char D_0023F330[];
 extern void func_0018ED60(void);
-extern void func_001F7AB0(s32, f32);
+extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern s32 FieldBattleTransitionTick(void);
 extern s32 FieldGetState(void);
 
@@ -26,7 +26,7 @@ void DebugEncountEffectPage(void) {
                 func_0018ED60();
             }
             if (D_00236C5A == 1) {
-                func_001F7AB0(0, 0.0f);
+                FldMoveCmdGlobalAdd12(0, 0.0f);
             }
         } else if (gFieldPad->held & 0x200) {
             if (gFieldPad->pressed & 0x40) {

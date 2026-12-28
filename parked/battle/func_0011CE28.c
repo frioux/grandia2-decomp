@@ -23,7 +23,7 @@ extern void func_0011CD30();
 extern void func_0011E488();
 extern void func_0011F6F0();
 extern void func_00137438();
-extern void func_00138060();
+extern void BtlHudDamageNumSpawn();
 extern void func_001387B0();
 
 void func_0011CE28(void *arg0, void *arg1, s32 arg2) {
@@ -497,7 +497,7 @@ block_174:
                                         (*(s32 *)((u8 *)(arg0) + 0x134)) = temp_v1_15;
                                     }
                                 }
-                                func_00138060(temp_s1_2, UnitPartPosition((*(u32 *)((u8 *)(arg0) + 0)), 1), 1);
+                                BtlHudDamageNumSpawn(temp_s1_2, UnitPartPosition((*(u32 *)((u8 *)(arg0) + 0)), 1), 1);
                                 SePlay(0xA, arg1 + 0x80);
                             }
                             temp_f1_5 = *(((*(u32 *)((u8 *)(arg0) + 0)) * 4) + &D_00165ED8);
@@ -525,7 +525,7 @@ block_174:
                                         (*(s32 *)((u8 *)(arg0) + 0x13C)) = temp_v1_17;
                                     }
                                 }
-                                func_00138060(temp_s1_3, UnitPartPosition((*(u32 *)((u8 *)(arg0) + 0)), 1), 2);
+                                BtlHudDamageNumSpawn(temp_s1_3, UnitPartPosition((*(u32 *)((u8 *)(arg0) + 0)), 1), 2);
                                 SePlay(0xA, arg1 + 0x80);
                             }
                             var_a0_2 = (s8 *)3;
@@ -549,7 +549,7 @@ block_174:
                                         (*(s32 *)((u8 *)(arg0) + 0x134)) = temp_v1_19;
                                     }
                                 }
-                                func_00138060(temp_s1_4, UnitPartPosition((*(u32 *)((u8 *)(arg0) + 0)), 1), 1);
+                                BtlHudDamageNumSpawn(temp_s1_4, UnitPartPosition((*(u32 *)((u8 *)(arg0) + 0)), 1), 1);
                                 SePlay(0xA, arg1 + 0x80);
                                 goto block_219;
                             }
@@ -581,7 +581,7 @@ block_174:
                                 var_a1 = UnitPartPosition((*(u32 *)((u8 *)(arg0) + 0)), 1);
                                 var_a2 = 2;
 block_218:
-                                func_00138060(var_a0, var_a1, var_a2);
+                                BtlHudDamageNumSpawn(var_a0, var_a1, var_a2);
                                 SePlay(0xA, arg1 + 0x80);
                             } else {
 block_219:

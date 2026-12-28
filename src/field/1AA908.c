@@ -22,8 +22,8 @@ extern s32 D_00237944;
 extern u16 D_002397EC;
 extern s8 D_002425C8[];
 
-s32 func_00192360(s32 flag);
-void func_00192308(s32 flag, s32 value);
+s32 EvtScnrFlagGet(s32 flag);
+void EvtScnrFlagSet(s32 flag, s32 value);
 
 /* Removes from this frame's buttons those that the running script does not
  * allow, and forgets the script's marks once the allowed one is used. */
@@ -51,61 +51,61 @@ void func_001AA908(void) {
     } else {
         D_00239834->pressed = buttons & 0xF0;
     }
-    if (func_00192360(0x8DF) != 0 && D_00239834->pressed != 0) {
+    if (EvtScnrFlagGet(0x8DF) != 0 && D_00239834->pressed != 0) {
         D_00239834->pressed &= ~2;
-        func_00192308(0x8DB, 0);
-        func_00192308(0x8DA, 0);
+        EvtScnrFlagSet(0x8DB, 0);
+        EvtScnrFlagSet(0x8DA, 0);
         if (D_00236CE8 == 1 || (D_00236CD1 & 4)) {
             D_00239834->pressed = 0;
             return;
         }
-        if (func_00192360(0x8DE) != 0) {
+        if (EvtScnrFlagGet(0x8DE) != 0) {
             s32 mask;
 
-            func_00192308(0x8DB, 0);
+            EvtScnrFlagSet(0x8DB, 0);
             mask = D_00236DB8.buttons | ((D_00236DB8.directions & 0xF) << 8) | ((D_00236DB8.directions & 0xF0) << 0xC);
             if (D_00239834->pressed & mask) {
                 D_00239834->pressed &= ~mask;
-                func_00192308(0x8DB, 1);
+                EvtScnrFlagSet(0x8DB, 1);
             }
         }
-        if (func_00192360(0x8DD) != 0 && (D_00239834->pressed & 4)) {
+        if (EvtScnrFlagGet(0x8DD) != 0 && (D_00239834->pressed & 4)) {
             if (D_00236DB8.screen == D_002397EC) {
                 if (D_00236DB8.screen == 0xFFFF) {
                     if (D_00236DB8.row[0] == D_002425C8[D_00237944]) {
-                        func_00192308(0x8DA, 1);
+                        EvtScnrFlagSet(0x8DA, 1);
                         D_00239834->pressed &= 4;
                     } else {
-                        func_00192308(0x8DB, 1);
-                        func_00192308(0x8DA, 0);
+                        EvtScnrFlagSet(0x8DB, 1);
+                        EvtScnrFlagSet(0x8DA, 0);
                     }
                 } else {
                     for (i = 0; i < 4; i++) {
                         if (D_00236DB8.slot[i] != -1) {
                             if (D_002372C0[D_00236DB8.screen >> 12][D_00236DB8.slot[i]] == D_00236DB8.row[i]) {
-                                func_00192308(0x8DA, 1);
+                                EvtScnrFlagSet(0x8DA, 1);
                             } else {
-                                func_00192308(0x8DB, 1);
-                                func_00192308(0x8DA, 0);
+                                EvtScnrFlagSet(0x8DB, 1);
+                                EvtScnrFlagSet(0x8DA, 0);
                                 break;
                             }
                         }
                     }
                 }
             } else {
-                func_00192308(0x8DB, 1);
-                func_00192308(0x8DA, 0);
+                EvtScnrFlagSet(0x8DB, 1);
+                EvtScnrFlagSet(0x8DA, 0);
             }
         }
-        if (func_00192360(0x8DB) != 0) {
+        if (EvtScnrFlagGet(0x8DB) != 0) {
             D_00239834->pressed &= ~4;
         }
-        if (func_00192360(0x8DA) != 0) {
+        if (EvtScnrFlagGet(0x8DA) != 0) {
             for (i = 0; i < 4; i++) {
                 D_00236DB8.slot[i] = -1;
                 D_00236DB8.row[i] = -1;
             }
-            func_00192308(0x8DD, 0);
+            EvtScnrFlagSet(0x8DD, 0);
         }
     }
 }

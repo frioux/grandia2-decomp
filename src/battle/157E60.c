@@ -64,7 +64,7 @@ extern void SePlay(s32, f32 *);
 extern void func_0011A370(Actor *);
 extern void CameraStart(s32, s32, Actor *, s32);
 extern void SoundSetVolume(s32, s32, s32);
-extern void func_001332E0(s32);
+extern void IpGaugeSetShown(s32);
 extern void func_0011A400(s32);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
 extern void func_0012A5B0(Actor *, s32, s32, f32);
@@ -86,7 +86,7 @@ void func_00157E60(Actor *actor) {
                 }
                 if (D_00164ACC <= 0) {
                     SoundSetVolume(0x7E, 0x80, 0xF0);
-                    func_001332E0(0);
+                    IpGaugeSetShown(0);
                 }
             }
             actor->timer = 0;

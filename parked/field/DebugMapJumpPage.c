@@ -11,7 +11,7 @@ extern s32 D_0023653C;
 extern s32 D_00236540[];
 extern u8 *D_00236E44;
 extern s32 D_00239ED0;
-extern s32 *D_00239ED4;
+extern s32 *evtAreaTable;
 extern char D_0023C508[];
 extern s32 D_00245890;
 extern s32 D_00245894;
@@ -419,7 +419,7 @@ void DebugMapJumpPage(void) {
         s32 seconds;
         (*((void (**)(s32, const char *, ...)) 0x100810))(0x20008, STR_0023C7B0, D_002458D0);
         (*((void (**)(s32, const char *, ...)) 0x100810))(0x20009, STR_0023C7E8, D_00236540[*D_00236E44]);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000A, STR_0023C7F8, *D_00239ED4);
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000A, STR_0023C7F8, *evtAreaTable);
         (*((void (**)(s32 *, s32 *)) 0x1017B8))(&minutes, &seconds);
         (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000B, STR_0023C808, minutes);
         (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000C, STR_0023C820, seconds);

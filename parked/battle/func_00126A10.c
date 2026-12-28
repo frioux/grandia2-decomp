@@ -6,7 +6,7 @@ extern s32 __extendsfdf2(f32);
 extern s32 __fixdfsi(s32);
 extern s32 __muldf3(s32, s64);
 extern void func_0010E170(void *, f32, f32, f32, f32, f32);
-extern void func_00126680();
+extern void BtlCamBlend();
 extern s32 D_00108040;
 extern s32 D_00161880;
 extern s32 D_00161890;
@@ -50,7 +50,7 @@ void func_00126A10(void) {
             }
         } else if (D_00164B48 != 2) {
             (*(s32 (**)())((u8 *)(&D_16D768) + 8))(&D_16D768, &D_001656E8);
-            func_00126680();
+            BtlCamBlend();
         }
     }
     if ((*(s32 *)((u8 *)(&D_001656E8) + 0)) & 0x2000) {

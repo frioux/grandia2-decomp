@@ -51,7 +51,7 @@ extern s32 D_0023739C;
 extern s32 D_002373E4;
 extern u16 D_002397EC;
 extern Member *D_0023A360;
-extern u8 *D_0023A368;
+extern u8 *mapModelTable;
 extern u8 *D_0023A374;
 extern Skill *D_0023A37C;
 extern EntryList *D_0023A380;
@@ -87,8 +87,8 @@ void func_001A5ED8(void) {
     } while (0);
     if ((member->item != 0) && (row >= 6)) {
         do {
-            if (((Item *) D_0023A368)[member->item].offset != 0xFFFFFFFF) {
-                extra = (ItemExtra *) (D_0023A368 + ((Item *) D_0023A368)[member->item].offset);
+            if (((Item *) mapModelTable)[member->item].offset != 0xFFFFFFFF) {
+                extra = (ItemExtra *) (mapModelTable + ((Item *) mapModelTable)[member->item].offset);
                 table += extra->kind * 18;
                 skill += table[row - 6].flag;
             }
@@ -262,11 +262,11 @@ void func_001A5ED8(void) {
                 func_001C0000(2, 3, 1);
                 list = &D_0023A380[index + 1];
                 if (member->item != 0) {
-                    if (((Item *) D_0023A368)[member->item].offset != 0xFFFFFFFF) {
+                    if (((Item *) mapModelTable)[member->item].offset != 0xFFFFFFFF) {
                         row = 6;
                         do {
                         } while (0);
-                        extra = (ItemExtra *) (D_0023A368 + ((Item *) D_0023A368)[member->item].offset);
+                        extra = (ItemExtra *) (mapModelTable + ((Item *) mapModelTable)[member->item].offset);
                         do {
                         } while (0);
                         skill = D_0023A37C;

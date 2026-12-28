@@ -1,0 +1,506 @@
+all func_00251808 BtlHudUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00253380 OccLoad paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00258FD0 IpPanelUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0025CAD0 CamFollowRequest paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0025F000 EffSpawnModelEffects paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00266490 _cleanup paired with the donor tree's function of this name (same code, 6 pairings)
+all func_00268560 _exit paired with the donor tree's function of this name (same code, 3 pairings)
+all func_002729F8 MapModelAttachEffects paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002730A8 BtlChrTexRemap paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00276A88 MovGsSpriteFlat paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00278390 videoDecSetStream paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00278470 videoDecInputCount paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00278490 videoDecInputSpaceCount paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002784C8 videoDecFlush paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00278598 videoDecIsFlushed paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00278760 mpegNodata paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00278798 mpegStopDMA paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002787C0 mpegRestartDMA paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002787E8 mpegBackground paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00278830 mpegTS paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00278878 videoDecCopy2area paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002789B0 videoDecProceedAudio paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00279E30 SndDriverInit paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027A968 SndCheckFadeParams paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027B9F0 SndPcmMonitorOff paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027BA50 SndPcmMonitorOn paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027C020 SndIniReadLine paired with the donor tree's function of this name (same code, 2 pairings)
+all func_0027C130 audioDecCreate paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027C218 _sceDmaBzero paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027C278 sceDmaReset paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027D9B0 scePadSetMainMode paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0027EF60 acosf paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00288330 sceMpegGetDecodeMode paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00288360 sceMpegIsRefBuffEmpty paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00288AD0 _sceMpegResetMpeg2Flag paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00288AE0 _outputLastFrameOfSequence paired with the donor tree's function of this name (same code, 2 pairings)
+all func_0028CE08 _sliceHeader paired with the donor tree's function of this name (same code, 2 pairings)
+all func_0028D600 _pictureDisplayExtension paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00294A48 _sceCdSemaExit paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00294BD8 _sceCdPOffInit paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00295010 _sceCdCheckNCmd paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00295DA8 sceCdSync paired with the donor tree's function of this name (same code, 3 pairings)
+all func_00295E48 sceCdSyncS paired with the donor tree's function of this name (same code, 4 pairings)
+all func_00295EB8 _sceCdCheckSCmd paired with the donor tree's function of this name (same code, 5 pairings)
+all func_00296508 sceCdGetReadPos paired with the donor tree's function of this name (same code, 1 pairing)
+all func_00297BF0 _sceMcGetInfoApdx paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00297E68 _sceMcChdirApdx paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002985C8 __do_global_ctors paired with the donor tree's function of this name (same code, 2 pairings)
+all func_00298678 __main paired with the donor tree's function of this name (same code, 1 pairing)
+all func_0029DCE8 strtof paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A2838 setlocale paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A3E00 __sread paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A3F50 __sclose paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A44A0 _close_r paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A45B8 _read_r paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A4770 AddDmacHandler paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A4D30 sceSifStopDma paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A5190 kill paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A5DC0 sceTtyWrite paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A60A0 _sceSioPutRawChar paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A6188 _sceSioPutChar paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A6B10 sceSifGetSreg paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A6B58 sceSifInitCmd paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A6DF8 sceSifExitCmd paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A7400 sceSifExitRpc paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A7F48 sceSifExecRequest paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A8128 sceSifRpcLoop paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A8228 sceFsInit paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A83D8 sceFsReset paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A9248 sceSifLoadFileReset paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A9798 sceSifLoadElfPart paired with the donor tree's function of this name (same code, 1 pairing)
+all func_002A99B0 sceSifResetIop paired with the donor tree's function of this name (same code, 2 pairings)
+all func_002A9AE0 sceSifIsAliveIop paired with the donor tree's function of this name (same code, 1 pairing)
+all D_002E6D18 gphLightList what the donor tree's code calls it at the same places of 2 paired functions
+all D_002E7160 camFollowReqFlag what the donor tree's code calls it at the same places of 1 paired function
+all D_002E7164 camFollowReqValue what the donor tree's code calls it at the same places of 1 paired function
+all D_002E8484 mapModelCount what the donor tree's code calls it at the same places of 2 paired functions
+all D_003EAB00 sndPcmBuf what the donor tree's code calls it at the same places of 3 paired functions
+all D_003F2B80 sndIopRecvData what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F2BA0 sndStrmUploadDmaDesc what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F2BB0 sndFsDirStack what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F2BD0 sndStrmSlots what the donor tree's code calls it at the same places of 9 paired functions
+all D_003F2C40 sndStrmLastName what the donor tree's code calls it at the same places of 1 paired function
+all D_003F2C80 sndFsSectorBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_003F3680 movVoBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_003F3698 movVideoDec what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F36E0 movVideoDecViBuf what the donor tree's code calls it at the same places of 3 paired functions
+all D_003F3800 sndPanTable what the donor tree's code calls it at the same places of 1 paired function
+all D_003F4000 sndVolumeCurve what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F4C00 sndListenerPos what the donor tree's code calls it at the same places of 3 paired functions
+all D_003F4C10 sndListenerDir what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F4D00 sndSeVoiceVol what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F4D60 sndSeVoiceTimer what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F4DC0 sndSeVoiceState what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8980 _sceDmaChanTable what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F89A8 _sceDmaDebugMode what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8AC0 _sceGsMskPath3Clear what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D58 f_code what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F8D68 intra_dc_precision what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D78 concealment_motion_vectors what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F8D7C intra_vlc_format what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D84 chroma_420_type what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D8C composite_display_flag what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D90 v_axis what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D94 field_sequence what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8D9C burst_amplitude what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8DF8 True_Framenum what the donor tree's code calls it at the same places of 1 paired function
+all D_003F8E00 quantizer_scale_code what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F9474 q_scale_type what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9478 alternate_scan what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9480 intra_slice what the donor tree's code calls it at the same places of 1 paired function
+all D_003F952C temporal_reference_wrap what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9530 temporal_reference_old what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F40 _sceCdDebug what the donor tree's code calls it at the same places of 9 paired functions
+all D_003F9F44 _sceCdSCmdNum what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F48 _sceCdNCmdNum what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F9F4C _sceCdCbThreadId what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F9F50 _sceCdNCmdSema what the donor tree's code calls it at the same places of 5 paired functions
+all D_003F9F54 _sceCdSCmdSema what the donor tree's code calls it at the same places of 8 paired functions
+all D_003F9F58 _sceCdCbSema what the donor tree's code calls it at the same places of 4 paired functions
+all D_003F9F5C _sceCdNCmdBusy what the donor tree's code calls it at the same places of 4 paired functions
+all D_003F9F64 _sceCdInitBusy what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F6C _sceCdNCmdBind what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F74 _sceCdSCmdBind what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F80 _sceCdInitBind what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F84 _sceCdInitCount what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9F8C sceCdCbfunc what the donor tree's code calls it at the same places of 2 paired functions
+all D_003F9F94 sceCdCbfunc_num what the donor tree's code calls it at the same places of 1 paired function
+all D_003F9FB4 __do_global_dtors_p what the donor tree's code calls it at the same places of 1 paired function
+all D_003FA724 _sceLibkernelVersionNo what the donor tree's code calls it at the same places of 2 paired functions
+all D_003FA728 _sceTtyInitDone what the donor tree's code calls it at the same places of 2 paired functions
+all D_003FA740 _sceSifRpcInitDone what the donor tree's code calls it at the same places of 1 paired function
+all D_003FA744 _sceFsInitDone what the donor tree's code calls it at the same places of 1 paired function
+all D_003FEC10 atanhi what the donor tree's code calls it at the same places of 1 paired function
+all D_003FEC20 atanlo what the donor tree's code calls it at the same places of 1 paired function
+all D_003FEC30 aT what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF108 __powf_bp what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF110 __powf_dp_h what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF118 __powf_dp_l what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF18C __powf_inf what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF6C8 init_jkf what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF6D8 PIo2f what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF7C8 __scalbn_tiny what the donor tree's code calls it at the same places of 1 paired function
+all D_003FF7D0 __scalbn_huge what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFB00 _sceGsStoreImageDmaTimeoutStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFB38 _sceGsStoreImageGsTimeoutStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFB68 _sceGsStoreImageRecvTimeoutStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFBA8 _sceGsStoreImageVif1TimeoutStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFE18 _sceMpegSecondFieldMissingStr what the donor tree's code calls it at the same places of 1 paired function
+all D_003FFE38 _sceMpegErrorFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_00400188 _sceMpegOddFieldPicturesStr what the donor tree's code calls it at the same places of 1 paired function
+all D_004001A8 _sceMpegPicStructureStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400258 _sceCdSearchFileBindErrStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400278 _sceCdSearchCallFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_00400290 _sceCdSearchNameFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004002A0 _sceCdSearchSizeFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004002B0 _sceCdSearchLbnFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004002C8 _sceCdNCmdSemaFailFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004002F0 _sceCdNCmdBindErrStr what the donor tree's code calls it at the same places of 1 paired function
+all D_004003A8 _sceCdNCmdWaitStr what the donor tree's code calls it at the same places of 1 paired function
+all D_004003B8 _sceCdSCmdWaitStr what the donor tree's code calls it at the same places of 1 paired function
+all D_004003C8 _sceCdSCmdSemaFailFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_004003F0 _sceCdSCmdBindErrStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400408 _sceCdInitBindErrFmt what the donor tree's code calls it at the same places of 1 paired function
+all D_00400428 _sceCdExitStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400438 _sceCdDiskReadyStartStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400448 _sceCdDiskReadyBindErrStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00400468 _sceCdDiskReadyEndStr what the donor tree's code calls it at the same places of 1 paired function
+all D_00401078 __mprec_bigtens what the donor tree's code calls it at the same places of 2 paired functions
+all D_004010A0 __mprec_tinytens what the donor tree's code calls it at the same places of 1 paired function
+all D_00401780 sndIopStatusRecvBusy what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401781 sndMovieStreaming what the donor tree's code calls it at the same places of 1 paired function
+all D_00401782 sndIopCmdDmaBusy what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401783 sndIopStringCmdPending what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401784 sndIopCmdSeq what the donor tree's code calls it at the same places of 3 paired functions
+all D_00401786 sndIopCmdDmaId what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401788 sndIopCmdCount what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401798 sndIopCmdLock what the donor tree's code calls it at the same places of 1 paired function
+all D_0040179C sndIopHeader what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017A0 sndIopStatus what the donor tree's code calls it at the same places of 15 paired functions
+all D_004017A4 sndIopStatusAddr what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017A8 sndIopCmdAddr what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017AC sndIopHeaderWord14 what the donor tree's code calls it at the same places of 1 paired function
+all D_004017B0 sndIopCmdBatchSeq what the donor tree's code calls it at the same places of 1 paired function
+all D_004017B4 sndIopCmdBufPtr what the donor tree's code calls it at the same places of 4 paired functions
+all D_004017B8 sndIopRecvBusy what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017B9 sndStrmFetchWrapped what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017BC sndStrmFetchSlot what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017C0 sndIopWaitSeq what the donor tree's code calls it at the same places of 4 paired functions
+all D_004017C2 sndStrmUploadSeq what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017C4 sndStrmUploadDmaId what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017C8 sndStrmUploadSlot what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017CC sndStrmUploadCount what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017D0 sndStrmUploadRemain what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017D4 sndStrmUploadLastOfs what the donor tree's code calls it at the same places of 1 paired function
+all D_004017DC sndStrmFetchDst2 what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017E0 sndStrmUploadSrc2 what the donor tree's code calls it at the same places of 1 paired function
+all D_004017E4 sndStrmFetchCount what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017E8 sndStrmFetchRemain what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017EC sndFsRootDirLsn what the donor tree's code calls it at the same places of 1 paired function
+all D_004017F0 sndFsRootDirSize what the donor tree's code calls it at the same places of 1 paired function
+all D_004017F4 sndFsDirStackDepth what the donor tree's code calls it at the same places of 2 paired functions
+all D_004017FC sndFsRootDir what the donor tree's code calls it at the same places of 2 paired functions
+all D_00401800 sndFsCurDir what the donor tree's code calls it at the same places of 3 paired functions
+all D_004018A0 movSeqEndCode what the donor tree's code calls it at the same places of 1 paired function
+all D_004018A8 sndPcmMonitorOff what the donor tree's code calls it at the same places of 2 paired functions
+all D_004018A9 sndPaused what the donor tree's code calls it at the same places of 2 paired functions
+all D_004018B0 sndListenerAngle what the donor tree's code calls it at the same places of 2 paired functions
+all D_004018E4 sndFindHandleLock what the donor tree's code calls it at the same places of 1 paired function
+all D_004018E5 sndHandleStopLock what the donor tree's code calls it at the same places of 1 paired function
+all D_00401A00 sndFsDirBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_00401AC8 __CTOR_LIST__ what the donor tree's code calls it at the same places of 1 paired function
+all D_00401AD8 errno what the donor tree's code calls it at the same places of 5 paired functions
+all D_00401E20 sndBgmChannels what the donor tree's code calls it at the same places of 2 paired functions
+all D_004096F0 threadGp what the donor tree's code calls it at the same places of 2 paired functions
+all D_00B322A8 btlUnits what the donor tree's code calls it at the same places of 2 paired functions
+all D_00DBD000 sysIopRpcSendData what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD080 sndIopStatusRecvData what the donor tree's code calls it at the same places of 2 paired functions
+all D_00DBD0C0 sndIopCmdDmaDesc what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD100 sysIopRpcRecvBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD180 sndIopCmdBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD580 sysIopRpcClient what the donor tree's code calls it at the same places of 1 paired function
+all D_00DBD5A8 sndFsNameBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_011464C0 _sceCdThreadId what the donor tree's code calls it at the same places of 5 paired functions
+all D_011464C8 _sceCdThreadStatus what the donor tree's code calls it at the same places of 4 paired functions
+all D_011464F8 _sceCdCbThreadParam what the donor tree's code calls it at the same places of 1 paired function
+all D_01146540 _sceCdNCmdRecvBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01146640 _sceCdSearchFileBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01146780 _sceCdSearchFileRecvBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_011467C0 _sceCdNCmdClient what the donor tree's code calls it at the same places of 3 paired functions
+all D_011467E8 _sceCdSearchFileClient what the donor tree's code calls it at the same places of 1 paired function
+all D_01147920 _sceCdSCmdClient what the donor tree's code calls it at the same places of 5 paired functions
+all D_01147970 _sceCdDiskReadyClient what the donor tree's code calls it at the same places of 1 paired function
+all D_01147A10 _sceCdInitSendBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01147A20 _sceCdDiskReadySendBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01147B40 _sceMcClient what the donor tree's code calls it at the same places of 7 paired functions
+all D_01147B68 _sceMcGetInfoType what the donor tree's code calls it at the same places of 1 paired function
+all D_01147B6C _sceMcGetInfoFree what the donor tree's code calls it at the same places of 1 paired function
+all D_01147B70 _sceMcGetInfoFormat what the donor tree's code calls it at the same places of 1 paired function
+all D_01147BC0 _sceMcCmdArg what the donor tree's code calls it at the same places of 6 paired functions
+all D_01148040 _sceMcRecvInfoBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01148100 _sceMcCurDirBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_01149100 _sceMcRecvBuf what the donor tree's code calls it at the same places of 13 paired functions
+all D_01149140 __main_initialized what the donor tree's code calls it at the same places of 1 paired function
+all D_01149EA0 _sceSifCmdDataIopBuf what the donor tree's code calls it at the same places of 1 paired function
+all D_0114C6B8 _sceFsIopVersion what the donor tree's code calls it at the same places of 1 paired function
+battle func_00109890 UtilReadInt paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00109988 UtilReadWord paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0010B188 UtilHsvToRgb paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0010B528 BtlSegIntersect paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0010B770 BtlCircleSegIntersect paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0010E080 UtilWorldToScreen paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00124B28 EnvFlareDrawSprite paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00124C80 EnvFlareDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_001250C8 EnvShadowSetLightBlend paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00126680 BtlCamBlend paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00126F88 BtlCamCalcUnitsCentre paired with the donor tree's function of this name (same code, 3 pairings)
+battle func_001271C0 BtlCamFarthestUnitDist paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_00127298 BtlCamProcOverview paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00127610 BtlCamProcOverviewInit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00127B48 BtlCamProcTargets paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00127DF8 BtlCamProcBehindUnit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00127EF8 BtlCamProcChaseUnit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00129058 BtlUnitMoveClamped paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00129A08 BtlPathAvoidHeading paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0012A0C8 BtlUnitMoveToward paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C1D8 PtclBtlDustInit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C240 PtclBtlDustAlloc paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C2A0 PtclBtlDustGroupFindFree paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C2D8 PtclBtlDustSpawn paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012C918 PtclBtlDustUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012CC70 PtclBtlDustPuffUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0012CCA0 PtclBtlDustCloudUpdate paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0012CD08 PtclBtlDustRingUpdate paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0012CE48 PtclBtlDustSprayUpdate paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_0012F618 FxTraceUnitUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00130550 FxTraceSparkUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00130DC8 FxTraceUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00132630 BtlDropCoinsUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00133200 IpPanelDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_001332E0 IpGaugeSetShown paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_001333A0 IpGaugeUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00134C80 IpGaugeDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00136210 BtlHudDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00136438 BtlHudDmgInit paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00136E70 BtlHudGaugeUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00138060 BtlHudDamageNumSpawn paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00138FF8 BtlHudDmgUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00139080 BtlHudDmgDraw paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_0013D708 BtlCmdMenuPointCamCb paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_001474A0 BtlStartCamDefault paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00147500 BtlStartCamDefaultZoom paired with the donor tree's function of this name (same code, 2 pairings)
+battle func_001475B0 BtlStartCamSurprised paired with the donor tree's function of this name (same code, 1 pairing)
+battle func_00147790 BtlStartCamForestall paired with the donor tree's function of this name (same code, 1 pairing)
+battle D_0016D760 envShadowLightBlend what the donor tree's code calls it at the same places of 1 paired function
+battle D_0016D958 ptclBtlDustPool what the donor tree's code calls it at the same places of 3 paired functions
+battle D_0016E958 ptclBtlDustGroups what the donor tree's code calls it at the same places of 5 paired functions
+battle D_0016F668 btlHudHideFlags what the donor tree's code calls it at the same places of 1 paired function
+battle D_0016F950 btlHudDamageNums what the donor tree's code calls it at the same places of 2 paired functions
+battle D_0016FF50 btlHudUnitGauges what the donor tree's code calls it at the same places of 2 paired functions
+battle D_001700A0 btlHudEnemyComboPopups what the donor tree's code calls it at the same places of 1 paired function
+battle D_001701C0 btlHudPartyComboPopups what the donor tree's code calls it at the same places of 1 paired function
+battle D_001702E0 btlHudStatusIcons what the donor tree's code calls it at the same places of 1 paired function
+battle D_00170310 btlHudStatChanges what the donor tree's code calls it at the same places of 1 paired function
+ending func_0017D760 EvtScnrFind paired with the donor tree's function of this name (same code, 2 pairings)
+ending func_0017D7C0 EvtMsgGetLine paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00192308 EvtScnrFlagSet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_00192360 EvtScnrFlagGet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001B6FB0 FldUIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B7058 FldIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B7110 FldIntToDigitsN paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B7F60 EvtMsgTileGridClear paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B7F98 EvtMsgTileFramePlain paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B8098 EvtMsgTileRectClear paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B8100 EvtMsgTileFrame paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B8228 EvtMsgTileLine paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001B82E8 EvtMsgTilePut paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001CDAE8 ChrLadderStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001CE748 FldObjMoveCmdUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001CEC80 FldDirXZToAngle paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D3DC8 VuMtxPoolReset paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D5068 ChrTenantAreaGetPoint paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001D5100 ChrTenantSetArea paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D5168 ChrTenantAiRestart paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001D51C8 ChrTenantGet paired with the donor tree's function of this name (same code, 7 pairings)
+field func_001D5238 ChrTenantFindById paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D5798 ChrTenantTrackGet paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D57C8 ChrTenantTrackSetCount paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001D6FD0 ChrTenantCheckLeaveArea paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001D71E0 ChrTenantAiSetMode paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001D72C8 ChrTenantAiUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D7870 ChrTenantOpWalkToPoint paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D9140 ChrTenantOpRestartAi paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001D9AA8 ChrTenantMoveToward paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001D9F08 ChrTenantFindAreaPoint paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001DB398 ChrTenantCanSeeLeader paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DB730 ChrTenantAreaSetCount paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DB768 ChrTenantAreaContains paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DB880 MapWallGet paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DB8D8 MapWallAllocCylinder paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001DDDC8 MapBorderSlide paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DDF58 MapPolyResolve paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DE7B8 MapPolyHitTest paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DEC60 MapPolyWallSlide paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001DEEE0 MapPolyHeightAt paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001DF030 MapPolyNearestVertexHeight paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001DF380 MapBorderSlideWall paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E0B50 EvtAreaSetCount paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E1B90 EvtAreaFindByIdNoResult paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E20D0 EvtAreaGetResult paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001E3970 EvtAreaClearMove paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3A48 MapPathClearSlots paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E3A98 OccSetCount paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3AC8 OccFindById paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3B18 OccUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E3ED8 OccCallBegin paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3F18 OccEnd paired with the donor tree's function of this name (same code, 12 pairings)
+field func_001E3F70 OccCallForwardStart paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3FB0 OccCallForward paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E3FF0 OccCallBackwardStart paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4030 OccCallBackward paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4080 OccWake paired with the donor tree's function of this name (same code, 4 pairings)
+field func_001E42A8 OccMapJumpRequest paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E4440 OccMoveEnd paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E46D0 OccPathEnd paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E4710 OccPartPairBegin paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E4838 OccShakeBegin paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E4898 MapPathBuild paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001E49E8 MapPathStoreSmall paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4AE0 MapPathStoreBig paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4BD8 MapPathTessellate paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E4E80 MapPathSplineResample paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E5448 MapSplineEval paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E58C0 MapSplineStepLengths paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001E5AB0 MapSplineSolve paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E5D88 MapPathLinearResample paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E7798 ChrMotGetLastFrame paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001E9BF8 OccRotateBackwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EA350 OccScaleForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EA8F8 OccScaleBackwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EAD08 OccSwitchForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ECDD8 OccPartFlipStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ECF08 OccPartFlipUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED008 OccPathForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED0D8 OccPathForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED450 OccPartPairForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED508 OccPartPairForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001ED860 OccPartPairBackward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EE298 OccCamScriptForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EE2B8 OccShakeForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EE7C0 OccObjParamForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EE890 OccObjParamForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EEB30 OccChrFlagForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001EFDE8 OccLightForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F00A0 OccLightUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F0B78 OccAlphaPulseForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F0CE8 OccAlphaPulseForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F0FC8 OccPartCollapseForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F10E8 OccPartCollapseForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F1340 OccPartCollapseBackward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F1600 OccMotionTimedForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F1AD0 OccChrFlagsForward paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F1F00 OccInterpVec paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F2040 OccEase paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001F2160 OccWrapDegrees3 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F22D8 OccPartTreeSetFlags paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F23B0 OccRandSpread paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F2B10 OccsAlloc paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F2B68 OccsGet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F2B88 OccsFindById paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F2BC8 OccsSetCount paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F2BE8 OccsUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F3008 OccsWake paired with the donor tree's function of this name (same code, 4 pairings)
+field func_001F30C0 OccsSleep paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F3110 OccsWakeById paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F3170 OccCondCheck paired with the donor tree's function of this name (same code, 3 pairings)
+field func_001F36E0 OccRotToVecStub paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F3990 OccVecToRotStub paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F5A88 FldMoveCmdPoolClear paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F69B8 FldMoveCmdGlobalCancel paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F6A60 FldObjMoveCmdRemoveById paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7658 FldMoveCmdGlobalFreeAll paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7758 FldObjMoveTo paired with the donor tree's function of this name (same code, 2 pairings)
+field func_001F7A48 FldMoveCmdGlobalAdd11 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7AB0 FldMoveCmdGlobalAdd12 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7B78 FldMoveCmdGlobalAdd22 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7BE0 FldMoveCmdGlobalAdd23 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7C30 FldMoveCmdGlobalAdd31 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001F7ED8 FldMoveCmdGlobalAdd24 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_001FD830 MapEntranceGetCurrent paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00201170 OccConvertRecords paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00201FE8 OccsLoad paired with the donor tree's function of this name (same code, 1 pairing)
+field func_002020F8 EvtAreaLoad paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00202808 ChrTenantTrackLoad paired with the donor tree's function of this name (same code, 1 pairing)
+field func_002028F0 ChrTenantSetFlagsFromDef paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00203378 MapWallBuildCylinders paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00203778 FldSndEmitterLoad paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00204280 MapEntranceFindById paired with the donor tree's function of this name (same code, 2 pairings)
+field func_00204550 EvtScnrInputUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00204C08 EvtScnrPadUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00207490 FldMemAlloc paired with the donor tree's function of this name (same code, 10 pairings)
+field func_00207578 EvtSystemFlagSet paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00207688 FldInputLockSet paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00209EE0 VuMtxMul paired with the donor tree's function of this name (same code, 2 pairings)
+field func_0020DEB8 EvtAreaClearAllMoves paired with the donor tree's function of this name (same code, 1 pairing)
+field func_0020DF10 EvtAreaDebugDrawAll paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00210500 CamScrExec paired with the donor tree's function of this name (same code, 1 pairing)
+field func_002113C0 CamScrSetPos paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00211658 CamScrSetClip paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00212000 CamScrPersInterpStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_002124A8 CamScrPathStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00212650 CamAngleWrap180 paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00213D18 CamScrGet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_00213D58 CamScrUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00214760 VuVecDot paired with the donor tree's function of this name (same code, 2 pairings)
+field func_0021A488 FldPointLightGet paired with the donor tree's function of this name (same code, 2 pairings)
+field func_00229AF8 GphWipeStart paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00229B20 GphWipeStop paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00233048 FileChunkParse paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00233160 FileChunk8Relocate paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00233210 FileChunk8List paired with the donor tree's function of this name (same code, 1 pairing)
+field func_00233288 FilePof0Apply paired with the donor tree's function of this name (same code, 3 pairings)
+field D_00237430 evtMsgTilePieceTable what the donor tree's code calls it at the same places of 1 paired function
+field D_00237458 evtMsgTileMergeTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002378A0 evtMsgTileJunctionTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002378B4 evtMsgTileGrid what the donor tree's code calls it at the same places of 4 paired functions
+field D_00238C90 vuMtxPool what the donor tree's code calls it at the same places of 1 paired function
+field D_00238DEC mapWallList what the donor tree's code calls it at the same places of 2 paired functions
+field D_00238EEC mapBorderHitList what the donor tree's code calls it at the same places of 1 paired function
+field D_00238FC0 occBeginTable what the donor tree's code calls it at the same places of 1 paired function
+field D_00239058 occEndTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002390EC mapPathWork what the donor tree's code calls it at the same places of 8 paired functions
+field D_002390F0 occForwardStartTable what the donor tree's code calls it at the same places of 1 paired function
+field D_00239188 occForwardTable what the donor tree's code calls it at the same places of 1 paired function
+field D_00239220 occBackwardStartTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002392B8 occBackwardTable what the donor tree's code calls it at the same places of 1 paired function
+field D_0023934C occsTable what the donor tree's code calls it at the same places of 10 paired functions
+field D_0023935C fldMoveCmdNextId what the donor tree's code calls it at the same places of 1 paired function
+field D_0023953C fldPathTable what the donor tree's code calls it at the same places of 3 paired functions
+field D_00239540 fldPathNodeData what the donor tree's code calls it at the same places of 1 paired function
+field D_002395AC fldPathCount what the donor tree's code calls it at the same places of 1 paired function
+field D_00239DB8 camField what the donor tree's code calls it at the same places of 1 paired function
+field D_00239E88 mapPolyHitFlags what the donor tree's code calls it at the same places of 1 paired function
+field D_00239ED4 evtAreaTable what the donor tree's code calls it at the same places of 3 paired functions
+field D_0023A368 mapModelTable what the donor tree's code calls it at the same places of 1 paired function
+field D_0023BAD0 mcReqQueue what the donor tree's code calls it at the same places of 1 paired function
+field D_00246828 fldUIntDigitCount what the donor tree's code calls it at the same places of 1 paired function
+field D_0024682C fldIntDigitCount what the donor tree's code calls it at the same places of 1 paired function
+field D_00246830 fldIntDigitCountN what the donor tree's code calls it at the same places of 1 paired function
+field D_00246CC8 fldMoveJumpVelX what the donor tree's code calls it at the same places of 1 paired function
+field D_00246CCC fldMoveJumpVelY what the donor tree's code calls it at the same places of 1 paired function
+field D_00246CD0 fldMoveJumpVelZ what the donor tree's code calls it at the same places of 1 paired function
+field D_00246CD8 chrLadderWork what the donor tree's code calls it at the same places of 1 paired function
+field D_00246F10 mapPathCtrlCount what the donor tree's code calls it at the same places of 2 paired functions
+field D_00246F14 mapPathPointCount what the donor tree's code calls it at the same places of 4 paired functions
+field D_00246F18 mapSplineSecondDeriv what the donor tree's code calls it at the same places of 1 paired function
+field D_00246F2C mapSplineStepLengths what the donor tree's code calls it at the same places of 1 paired function
+field D_00246F30 occObjParamSlots what the donor tree's code calls it at the same places of 1 paired function
+field D_00246F50 occLightSaveSlots what the donor tree's code calls it at the same places of 1 paired function
+field D_002471C0 fldMoveCmdPool what the donor tree's code calls it at the same places of 2 paired functions
+field D_002471C8 fldMoveCmdGlobalList what the donor tree's code calls it at the same places of 5 paired functions
+field D_00249314 camScrTable what the donor tree's code calls it at the same places of 1 paired function
+field D_002497D8 gphWipe what the donor tree's code calls it at the same places of 2 paired functions
+title func_0017A198 EvtScnrInputUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+title func_0017A7F0 EvtScnrPadUpdate paired with the donor tree's function of this name (same code, 1 pairing)
+title func_0017DCF0 FldIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)

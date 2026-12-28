@@ -21,7 +21,7 @@ typedef struct GphModel {
 struct GphPart *func_00216C98(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-void func_001ECF08(struct OccEntry *);
+void OccPartFlipUpdate(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -507,7 +507,7 @@ typedef struct OccEntry {
     OccParams params;
 } OccEntry;
 
-void func_001ECF08(OccEntry *o) {
+void OccPartFlipUpdate(OccEntry *o) {
     OccPartFlip *s = (( OccPartFlip *)((u8 *)(o) + 0x20));
     s32 i;
     GphPart *n;

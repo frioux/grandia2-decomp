@@ -45,7 +45,7 @@ extern s32 D_002E718C;
 extern s32 D_002E7190;
 extern Point *D_002E6C0C;
 extern Draw D_B891B8;
-extern MeshSlot D_B322A8[];
+extern MeshSlot btlUnits[];
 
 void func_00261460(s16 *indices) {
     s32 count;
@@ -68,7 +68,7 @@ void func_00261460(s16 *indices) {
     D_B891B8.unk2C = 0;
     indices++;
     D_B891B8.unk24 = func_00269D98(count * 0x90 + 0x10);
-    mesh = D_B322A8[D_B891B8.unk24].mesh;
+    mesh = btlUnits[D_B891B8.unk24].mesh;
     mesh->type = 1;
     D_B891B8.unkC = 1;
     mesh->tag = 0x56545848;

@@ -20,7 +20,7 @@ typedef struct {
 
 extern void CameraStart(s32 a, s32 b, s32 c, s32 d);
 
-void func_00147500(Camera *camera, Script *script) {
+void BtlStartCamDefaultZoom(Camera *camera, Script *script) {
     f32 t;
 
     switch (script->step) {

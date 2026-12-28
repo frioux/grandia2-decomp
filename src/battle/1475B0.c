@@ -22,7 +22,7 @@ typedef struct {
 
 extern void CameraStart();
 
-void func_001475B0(CameraView *view, CameraShot *shot) {
+void BtlStartCamSurprised(CameraView *view, CameraShot *shot) {
     switch (shot->state) {
     case 0:
         shot->timer = 0;

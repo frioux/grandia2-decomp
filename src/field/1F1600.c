@@ -697,17 +697,17 @@ typedef struct MotChr {
     MotModel *model2;
 } MotChr;
 
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 MotModel *func_0020DD80(s16);
-MotChr *func_001D51C8(s16);
+MotChr *ChrTenantGet(s16);
 MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
 void func_001E7620(MotModel *, s32);
 void func_001E7800(MotModel *, s32, s32);
-f32 func_001E7798(MotModel *);
+f32 ChrMotGetLastFrame(MotModel *);
 void func_001E7630(MotModel *, f32);
 
-void func_001F1600(OccEntry *obj) {
+void OccMotionTimedForwardStart(OccEntry *obj) {
     OccMotionTimed *a = (OccMotionTimed *)((u8 *)(obj) + 0x20);
     MotModel *m;
     MotChr *o;
@@ -716,14 +716,14 @@ void func_001F1600(OccEntry *obj) {
     case 0:
         m = func_0020DD80(a->id);
         if (m == 0) {
-            func_001E3F18(obj);
+            OccEnd(obj);
             return;
         }
         break;
     case 1:
-        o = func_001D51C8(a->id);
+        o = ChrTenantGet(a->id);
         if (o == 0) {
-            func_001E3F18(obj);
+            OccEnd(obj);
             return;
         }
         m = o->model;
@@ -737,14 +737,14 @@ void func_001F1600(OccEntry *obj) {
             o = func_001CEE38(a->id);
         }
         if (o == 0) {
-            func_001E3F18(obj);
+            OccEnd(obj);
             return;
         }
         m = o->model2;
         o->flags |= 0x40;
         break;
     default:
-        func_001E3F18(obj);
+        OccEnd(obj);
         return;
     }
     {
@@ -758,7 +758,7 @@ void func_001F1600(OccEntry *obj) {
     }
     func_001E7800(m, 0xC00, 1);
     func_001E7800(m, 0x1000, 0);
-    a->length = func_001E7798(m);
+    a->length = ChrMotGetLastFrame(m);
     a->frame.i = 0;
     func_001E7630(m, a->frame.f);
     a->model = (s32)m;

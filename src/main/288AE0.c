@@ -9,11 +9,11 @@ extern s32 _sceMpegBwdRefTop;
 extern s32 _sceMpegBwdRefBottom;
 extern s32 Second_Field;
 extern s32 picture_structure;
-extern s32 D_003FFE18;
+extern s32 _sceMpegSecondFieldMissingStr;
 
-void func_00288AE0(s32 arg0) {
+void _outputLastFrameOfSequence(s32 arg0) {
     if (Second_Field != 0) {
-        _sceMpegError(&D_003FFE18, arg0);
+        _sceMpegError(&_sceMpegSecondFieldMissingStr, arg0);
     } else if (picture_structure == 3) {
         _writeFrame(_sceMpegBwdRefFrame, arg0 - 1);
     } else {

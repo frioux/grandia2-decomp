@@ -83,18 +83,18 @@ typedef struct Chr {
     ModelPos *model;
 } Chr;
 
-extern OccsTable *D_0023934C;
-s32 func_001F3170(OccCond *);
+extern OccsTable *occsTable;
+s32 OccCondCheck(OccCond *);
 s32 func_001E41B8(s32);
 Chr *func_001CEE38(s32);
 EvtArea *func_001E1B18(s16);
 f32 func_001F35D8(f32 *, f32 *);
-void func_001E4080(s16);
-void func_001F3008(s16);
+void OccWake(s16);
+void OccsWake(s16);
 void func_00207828(s32, s32);
-s32 func_001E20D0(s16);
+s32 EvtAreaGetResult(s16);
 
-void func_001F2BE8(void) {
+void OccsUpdate(void) {
     s32 i;
     s32 j;
     s32 idx;
@@ -104,14 +104,14 @@ void func_001F2BE8(void) {
     Chr *e;
     EvtArea *o;
 
-    for (i = 0; i < D_0023934C->count; i++) {
-        it = &D_0023934C->items[i];
+    for (i = 0; i < occsTable->count; i++) {
+        it = &occsTable->items[i];
         if (it->flags & 0x10) {
             switch (it->state) {
             case 0:
                 break;
             case 1:
-                if (func_001F3170(&it->cond) == 0) {
+                if (OccCondCheck(&it->cond) == 0) {
                     it->state = 0;
                     it->flags &= ~0x10;
                     break;
@@ -152,9 +152,9 @@ void func_001F2BE8(void) {
                         }
                         idx++;
                     } else if (it->cmds[idx].op == 0x101) {
-                        func_001E4080(it->cmds[idx++].arg);
+                        OccWake(it->cmds[idx++].arg);
                     } else if (it->cmds[idx].op == 0x102) {
-                        func_001F3008(it->cmds[idx++].arg);
+                        OccsWake(it->cmds[idx++].arg);
                     } else if (it->cmds[idx].op == 0) {
                         idx++;
                     } else {
@@ -181,16 +181,16 @@ void func_001F2BE8(void) {
                 break;
             }
         } else {
-            if ((it->flags & 0x82) == 2 && func_001F3170(&it->cond) == 1) {
+            if ((it->flags & 0x82) == 2 && OccCondCheck(&it->cond) == 1) {
                 it->flags |= 0x80;
-                func_001F3008(i);
+                OccsWake(i);
             }
-            a = func_001E20D0(it->areaId);
+            a = EvtAreaGetResult(it->areaId);
             found = 0;
             if (a & 1) {
                 if (it->flags & 4) {
-                    for (j = 0; j < D_0023934C->count; j++) {
-                        OccsEntry *p = &D_0023934C->items[j];
+                    for (j = 0; j < occsTable->count; j++) {
+                        OccsEntry *p = &occsTable->items[j];
                         if ((p->flags & 0x14) == 0x14 && i != j) {
                             found = 1;
                             break;
@@ -198,7 +198,7 @@ void func_001F2BE8(void) {
                     }
                 }
                 if (!found) {
-                    func_001F3008(i);
+                    OccsWake(i);
                 } else {
                     func_001E1B18(it->areaId)->result &= ~1;
                 }

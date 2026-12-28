@@ -86,7 +86,7 @@ extern Emitters D_00237238;
 extern f32 D_00237228;
 extern f32 D_0023722C[];
 extern s32 D_00237230;
-extern Camera D_00239DB8;
+extern Camera camField;
 extern s32 D_00246748;
 extern s32 D_002467E8;
 extern double D_0023FFD0;
@@ -124,7 +124,7 @@ void func_0019D180(void) {
     facing.y = 0.0f;
     (*((void (**)(Point *, Point *)) 0x102228))(&origin, &facing);
     (*((void (**)(f32)) 0x102204))(D_00237228);
-    base = D_00239DB8.distance;
+    base = camField.distance;
     if (D_00246748 != 0) {
         for (i = 0; i < count; i++) {
             Emitter *emitter = &D_00237238.emitters[i];
@@ -208,7 +208,7 @@ void func_0019D180(void) {
                 }
             }
             if (emitter->height > 0) {
-                f32 level = ((D_00239DB8.y - D_00239DB8.floor) * 0.25f) + D_00239DB8.floor;
+                f32 level = ((camField.y - camField.floor) * 0.25f) + camField.floor;
                 position.y = level - ((level - position.y) / (*((f32 (**)(f32, f32)) 0x101968))(2.0f, (f32) emitter->height));
             }
             if (emitter->flags & 8) {

@@ -6,7 +6,7 @@ extern s32 D_0023947C;
 extern s8 D_00239809;
 extern s32 D_00239824;
 extern u8 D_00239840[];
-extern u8 D_00239DB8[];
+extern u8 camField[];
 extern u8 D_0023A2C8[];
 extern u8 D_0023A308[];
 extern void func_0018BCE8(void);
@@ -34,7 +34,7 @@ void func_001FA970(void) {
     if (D_0023947C == 0 && func_00207778() == 0) {
         func_001B71D8();
         func_00212E10();
-        func_00213360(D_00239DB8);
+        func_00213360(camField);
         (*(void (**)(u8 *)) 0x1006C0)(D_0023A2C8);
         (*(void (**)(u8 *, u8 *)) 0x1009D0)(D_0023A308, D_0023A2C8);
         (*(s32 (**)(u8 *)) 0x100734)(D_0023A308);

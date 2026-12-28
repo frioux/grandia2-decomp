@@ -484,7 +484,7 @@ typedef struct OccTable {
     OccEntry *items;
 } OccTable;
 extern OccTable *D_00238F68;
-OccEntry *func_001E3AC8(s32 id) {
+OccEntry *OccFindById(s32 id) {
     s32 n;
     s32 i;
     OccEntry *e;

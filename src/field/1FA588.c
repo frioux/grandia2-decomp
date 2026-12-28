@@ -3,8 +3,8 @@
 extern void MsgTick();
 extern void func_0019D180();
 extern void func_001C60A0();
-extern void func_001E3B18();
-extern void func_001F2BE8();
+extern void OccUpdate();
+extern void OccsUpdate();
 extern void func_001F7510();
 extern s32 D_00239424;
 extern u8 D_002397E8;
@@ -13,8 +13,8 @@ extern u8 gFieldShopOpen;
 void FieldStateMap1000(void) {
     func_001F7510();
     func_001C60A0();
-    func_001F2BE8();
-    func_001E3B18();
+    OccsUpdate();
+    OccUpdate();
     func_0019D180();
     if ((gFieldShopOpen == 0) && (D_002397E8 != 2)) {
         MsgTick(2);
@@ -31,7 +31,7 @@ typedef struct {
 extern void MsgBoxesClose(void);
 extern void MsgClose(void);
 extern void MsgPlaySound(s32);
-extern s32 func_00192360(s32);
+extern s32 EvtScnrFlagGet(s32);
 extern void func_0019AB38(u8 *);
 extern void func_001A3E50(s32);
 extern void func_001AAC68(void);
@@ -73,7 +73,7 @@ s32 FieldStatePlay(void) {
         /* the loop matches the disc's padding after the branch */
         do {
             D_002397F4 = 0;
-            if (func_002074E8() == 1 || func_00192360(0x8F0) == 1) {
+            if (func_002074E8() == 1 || EvtScnrFlagGet(0x8F0) == 1) {
                 D_002397F4 |= 3;
             }
         } while (0);
@@ -95,7 +95,7 @@ s32 FieldStatePlay(void) {
     }
     moved = (*(s32 (**)(void)) 0x101828)();
     if (gFieldPad->pressed & 8) {
-        if (!(D_002397FD == 1 && (gFieldPad->held & 0x208) == 0x208) && func_00192360(0x8F0) == 0) {
+        if (!(D_002397FD == 1 && (gFieldPad->held & 0x208) == 0x208) && EvtScnrFlagGet(0x8F0) == 0) {
             if (gFieldMenuOpen != 0) {
                 goto menu;
             }
@@ -110,8 +110,8 @@ s32 FieldStatePlay(void) {
             {
                 s32 state = FieldGetState();
 
-                if (func_00192360(0x8F3) == 0 && func_00192360(0x8C5) == 0 && state == 2 && y == 0.0f) {
-                    if (func_00192360(0x8F9) != 0) {
+                if (EvtScnrFlagGet(0x8F3) == 0 && EvtScnrFlagGet(0x8C5) == 0 && state == 2 && y == 0.0f) {
+                    if (EvtScnrFlagGet(0x8F9) != 0) {
                         MsgPlaySound(4);
                     } else {
                         gFieldMenuOpen = 1;

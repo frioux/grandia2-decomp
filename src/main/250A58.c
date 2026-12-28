@@ -13,8 +13,8 @@ extern void *func_0025F090(s32);
 extern void func_00259660(void *, s32);
 extern void func_0025D268(u8 *, char *, s32, s32);
 extern s32 func_0025A028(u8 *);
-extern void func_0025F000(void *);
-extern void func_00258FD0(void);
+extern void EffSpawnModelEffects(void *);
+extern void IpPanelUpdate(void);
 extern void func_0025D238(u8 *);
 
 void func_00250A58(void) {
@@ -55,10 +55,10 @@ void func_00250A58(void) {
     func_0025D268(D_002B35D8[2], D_003FA978, 2, 0x800000);
     func_0025D268(D_002B35D8[3], D_003FA988, 3, 0x800000);
     if (func_0025A028(D_002AF460) == -1) {
-        func_0025F000(D_002B3628);
-        func_00258FD0();
+        EffSpawnModelEffects(D_002B3628);
+        IpPanelUpdate();
     } else {
-        func_0025F000(D_002B3628);
+        EffSpawnModelEffects(D_002B3628);
         func_0025D238(D_002AF460);
     }
 }

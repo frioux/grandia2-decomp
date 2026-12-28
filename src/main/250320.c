@@ -5,7 +5,7 @@ extern void func_00254F60(s32, void *);
 extern void *func_0025F090(s32);
 extern void func_00251F00(s32, s32, void *);
 extern void func_00254D90(s32);
-extern s32 func_00279E30(void *);
+extern s32 SndDriverInit(void *);
 extern void func_0025EF90(void *);
 extern void func_0025EF78(void *);
 extern s32 func_0025EF48(void);
@@ -49,7 +49,7 @@ s32 func_00250320(void) {
     s.mem0 = D_002AF4F0;
     s.mem1 = m;
     s.size = s.sectors << 11;
-    if (func_00279E30(&s) < 0) {
+    if (SndDriverInit(&s) < 0) {
         return -1;
     }
     func_0025EF90(s.info);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_0023934C;
+extern s32 occsTable;
 extern s32 D_00247190;
 extern s32 D_00247194;
 extern s32 D_00247198;
@@ -34,7 +34,7 @@ void func_001F2AD0(void *arg0) {
 
 s32 func_001F2AE0(s32 arg0) {
     D_00247190 = arg0;
-    D_0023934C = arg0;
+    occsTable = arg0;
     D_00247194 = arg0;
     D_00247198 = arg0 + 0x9800;
     return arg0 + 0x9800;

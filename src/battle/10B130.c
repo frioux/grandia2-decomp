@@ -26,7 +26,7 @@ typedef union {
     } part;
 } Colour0010B188;
 
-u32 func_0010B188(s32 hue, f32 saturation, f32 value) {
+u32 UtilHsvToRgb(s32 hue, f32 saturation, f32 value) {
     Colour0010B188 colour;
     f32 angle;
     f32 part;

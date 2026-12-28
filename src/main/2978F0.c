@@ -23,10 +23,10 @@ typedef struct {
 } McRecv;
 
 extern s32 _sceMcCmdNo;
-extern sceSifClientData D_01147B40;
-extern McParam D_01147BC0;
-extern u8 D_01148040[];
-extern McRecv D_01149100;
+extern sceSifClientData _sceMcClient;
+extern McParam _sceMcCmdArg;
+extern u8 _sceMcRecvInfoBuf[];
+extern McRecv _sceMcRecvBuf;
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void sceSifWriteBackDCache(void *, s32);
 void _sceMcReadFixAlign(s32);
@@ -37,16 +37,16 @@ s32 sceMcRead(s32 fd, void *buf, s32 size) {
     if (_sceMcCmdNo != 0) {
         return _sceMcCmdNo;
     }
-    if (D_01147B40.serve == 0) {
+    if (_sceMcClient.serve == 0) {
         return -100;
     }
-    D_01147BC0.fd = fd;
-    D_01147BC0.buffer = buf;
-    D_01147BC0.size = size;
-    D_01147BC0.param = D_01148040;
+    _sceMcCmdArg.fd = fd;
+    _sceMcCmdArg.buffer = buf;
+    _sceMcCmdArg.size = size;
+    _sceMcCmdArg.param = _sceMcRecvInfoBuf;
     sceSifWriteBackDCache(buf, size);
-    sceSifWriteBackDCache(D_01148040, 0xC0);
-    ret = sceSifCallRpc(&D_01147B40, 5, 1, &D_01147BC0, 0x30, &D_01149100, 4, _sceMcReadFixAlign, D_01148040);
+    sceSifWriteBackDCache(_sceMcRecvInfoBuf, 0xC0);
+    ret = sceSifCallRpc(&_sceMcClient, 5, 1, &_sceMcCmdArg, 0x30, &_sceMcRecvBuf, 4, _sceMcReadFixAlign, _sceMcRecvInfoBuf);
     if (ret == 0) {
         _sceMcCmdNo = 5;
     }

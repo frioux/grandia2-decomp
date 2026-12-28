@@ -1,8 +1,8 @@
 #include "common.h"
-extern void func_0017A198(void);
+extern void EvtScnrInputUpdate(void);
 
 void func_0017A760(void) {
-    func_0017A198();
+    EvtScnrInputUpdate();
 }
 
 extern u8 *D_0018BA80;

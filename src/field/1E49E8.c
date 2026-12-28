@@ -26,30 +26,30 @@ typedef struct MapPathWork {
     s16 smallUsed[8];
     s16 bigUsed[8];
 } MapPathWork;
-extern MapPathWork *D_002390EC;
-extern s32 D_00246F14;
-s32 func_001E49E8(void) {
+extern MapPathWork *mapPathWork;
+extern s32 mapPathPointCount;
+s32 MapPathStoreSmall(void) {
     s32 i;
     s32 slot;
     s32 ret;
 
     slot = -1;
-    if ((u32)(D_00246F14 - 1) >= 0x40) {
+    if ((u32)(mapPathPointCount - 1) >= 0x40) {
         return -2;
     }
     for (i = 0; i < 8; i++) {
-        if (D_002390EC->smallUsed[i] == 0) {
+        if (mapPathWork->smallUsed[i] == 0) {
             slot = i;
             break;
         }
     }
     ret = -1;
     if (slot != -1) {
-        D_002390EC->smallUsed[slot] = D_00246F14;
-        for (i = 0; i < D_00246F14; i++) {
-            D_002390EC->small[slot].x[i] = D_002390EC->px[i];
-            D_002390EC->small[slot].y[i] = D_002390EC->py[i];
-            D_002390EC->small[slot].z[i] = D_002390EC->pz[i];
+        mapPathWork->smallUsed[slot] = mapPathPointCount;
+        for (i = 0; i < mapPathPointCount; i++) {
+            mapPathWork->small[slot].x[i] = mapPathWork->px[i];
+            mapPathWork->small[slot].y[i] = mapPathWork->py[i];
+            mapPathWork->small[slot].z[i] = mapPathWork->pz[i];
         }
         ret = slot;
     }

@@ -22,7 +22,7 @@ typedef struct OccAnim {
 } OccAnim;
 
 void *func_0020DD80(s32);
-void func_001E3F18(OccEntry *);
+void OccEnd(OccEntry *);
 void func_002346A8(void *, s32, s32, s32);
 
 void func_001EFBD8(OccEntry *o) {
@@ -34,7 +34,7 @@ void func_001EFBD8(OccEntry *o) {
     s32 last;
 
     if (m == 0) {
-        func_001E3F18(o);
+        OccEnd(o);
         return;
     }
     o->timer = 1;

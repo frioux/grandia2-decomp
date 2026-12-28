@@ -22,7 +22,7 @@ struct GphPart *func_00216C98(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
 struct GphModel *func_0020DD80(s32);
-void func_001E4710(struct OccEntry *);
+void OccPartPairBegin(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef s32 IVECTOR[3];
@@ -507,7 +507,7 @@ typedef struct OccEntry {
     u16 unk1E;
     OccParams params;
 } OccEntry;
-void func_001E4710(OccEntry *obj) {
+void OccPartPairBegin(OccEntry *obj) {
     OccPartPair *s = &obj->params.partPair;
     GphPart *list[2];
     GphModel *e;

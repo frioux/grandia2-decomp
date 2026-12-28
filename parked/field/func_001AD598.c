@@ -118,7 +118,7 @@ extern NJS_TEXLIST D_002397D0;
 extern Window *D_0023848C;
 extern u16 D_002397EC;
 extern Fighter *D_0023A360;
-extern u8 *D_0023A368;
+extern u8 *mapModelTable;
 extern s32 D_002468A8[];
 
 f32 fabsf(f32 x);
@@ -166,9 +166,9 @@ void func_001AD598(void) {
     if (index != (-1)) {
         s32 item = D_00237398[(bank << 8) + index];
         if (item != 0) {
-            ItemData *data = (ItemData *) (D_0023A368 + (item * 0x50));
+            ItemData *data = (ItemData *) (mapModelTable + (item * 0x50));
             if (data->offset != (-1)) {
-                extra = (ItemExtra *) (D_0023A368 + data->offset);
+                extra = (ItemExtra *) (mapModelTable + data->offset);
                 func_001BBBC8(extra->unk1, 40.0f, 408.0f);
             } else {
                 func_001BBBC8(0, 40.0f, 408.0f);

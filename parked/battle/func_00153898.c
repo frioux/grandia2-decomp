@@ -119,7 +119,7 @@ extern void func_0010C988(Vec2 *, s32);
 extern void func_0011A2C8(Actor *, s32);
 extern void func_0011CE28(Actor *, Actor *, s32);
 extern void func_001206A8(Actor *, s32, f32, f32, f32);
-extern void func_00129058(Actor *, f32, f32);
+extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern s32 func_0012A490(Actor *);
 extern void func_0012A5B0(Actor *, s32, s32, f32);
 extern void func_0012E220(Actor *, f32);
@@ -224,7 +224,7 @@ void func_00153898(Actor *actor) {
                             (*(void (**)(void))0x10087C)();
                             step *= 0.1f;
                             for (i = 9; i >= 0; i--) {
-                                func_00129058(actor, SIN(actor->angle) * step, COS(actor->angle) * step);
+                                BtlUnitMoveClamped(actor, SIN(actor->angle) * step, COS(actor->angle) * step);
                             }
                             (*(void (**)(void))0x10080C)();
                             func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);

@@ -33,7 +33,7 @@ typedef struct {
 extern u8 D_00237128[];
 extern s8 D_0023718C;
 
-Actor *func_001D5238(u8 index);
+Actor *ChrTenantFindById(u8 index);
 Party *func_001FCDD8();
 void *func_0020DDB8(u8 index);
 void func_0019B038(s32 state, void *pose, void *effect);
@@ -59,7 +59,7 @@ void func_0019AE38(Screen *screen) {
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
         u8 *slot = D_00237128 + who;
-        Actor *actor = func_001D5238(party->member[*slot].index);
+        Actor *actor = ChrTenantFindById(party->member[*slot].index);
 
         if (actor != 0) {
             void *pose = actor->pose;

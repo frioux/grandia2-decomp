@@ -9,8 +9,8 @@ extern void func_001D4E18();
 extern void func_001D4F90();
 extern void func_001E0B70();
 extern void func_001E11B0();
-extern void func_001E3B18();
-extern void func_001F2BE8();
+extern void OccUpdate();
+extern void OccsUpdate();
 extern void FieldMonsterContact();
 extern void FieldTalk();
 extern void func_001F6340();
@@ -18,8 +18,8 @@ extern void func_001F6620();
 extern void func_001F7510();
 extern s32 func_002074E8();
 extern s32 func_00207778();
-extern void func_0020DEB8();
-extern void func_0020DF10();
+extern void EvtAreaClearAllMoves();
+extern void EvtAreaDebugDrawAll();
 extern void func_00213BF8();
 extern void func_00222998();
 extern void func_002288A8();
@@ -39,9 +39,9 @@ void FieldPlayFrame(void) {
         func_0022FB20();
         func_001CBEF0(&D_00239840);
         func_001D4F90();
-        func_0020DF10();
-        func_001F2BE8();
-        func_001E3B18();
+        EvtAreaDebugDrawAll();
+        OccsUpdate();
+        OccUpdate();
         func_00222998();
         func_001CC400(&D_00239840);
         func_001E0B70();
@@ -72,7 +72,7 @@ void FieldPlayFrame(void) {
             D_00239840 = 0;
         }
         func_001E11B0();
-        func_0020DEB8();
+        EvtAreaClearAllMoves();
         D_00239424 += 1;
     }
 }
@@ -114,18 +114,18 @@ extern void FieldPlaceAtEntry(void);
 extern s32 MsgRequest(s32, s32);
 extern s32 MsgRunBuiltin(void);
 extern void SndReleaseAll(void);
-extern s32 func_00192308(s32, s32);
+extern s32 EvtScnrFlagSet(s32, s32);
 extern void func_0019CA20(void);
 extern void func_0019E5E8(void);
 extern s32 func_001A2D20(u8);
 extern s32 func_001B73A8(void);
 extern void func_001CBD20(void);
 extern void func_001D5348(void);
-extern void func_001E3A48(void);
+extern void MapPathClearSlots(void);
 extern s32 func_001F3FD8(void);
-extern void func_001F5A88(void);
+extern void FldMoveCmdPoolClear(void);
 extern void func_001F7B20(s32);
-extern void func_001F7ED8(void);
+extern void FldMoveCmdGlobalAdd24(void);
 extern s32 func_001FCDE8(void);
 extern void FieldSetState(s32);
 extern s32 func_002075C0(s32, s32, s32);
@@ -151,7 +151,7 @@ s32 FieldStateMapChange(void) {
 
     switch (D_00239428) {
     case 0:
-        func_00192308(0x8C5, 0);
+        EvtScnrFlagSet(0x8C5, 0);
         func_00207618(0x1A, 7, 4);
         func_0019E5E8();
         D_00239810 = 0;
@@ -215,7 +215,7 @@ s32 FieldStateMapChange(void) {
         D_00239428++;
         break;
     case 9:
-        func_001F5A88();
+        FldMoveCmdPoolClear();
         func_001CBD20();
         func_001D5348();
         FieldPlaceAtEntry();
@@ -223,7 +223,7 @@ s32 FieldStateMapChange(void) {
         func_002189B8();
         func_00212908();
         func_00222438();
-        func_001E3A48();
+        MapPathClearSlots();
         D_00239428 = 0;
         MsgTick();
         MsgRequest(0xE000, 0);
@@ -253,7 +253,7 @@ s32 FieldStateMapChange(void) {
         FieldSetState(2);
         func_00207618(0x1A, 7, 0);
         D_0023A3A4 = 0;
-        func_001F7ED8();
+        FldMoveCmdGlobalAdd24();
         break;
     }
     return 0;
@@ -268,7 +268,7 @@ extern s32 D_0023943C;
 s32 FieldStateMapChange1000(void) {
     switch (D_00239434) {
     case 0:
-        func_00192308(0x8C5, 0);
+        EvtScnrFlagSet(0x8C5, 0);
         func_00207618(0x1A, 7, 4);
         func_0019E5E8();
         FieldMapUnload();

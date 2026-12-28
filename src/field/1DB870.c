@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 *D_00238DEC;
+extern s32 *mapWallList;
 
 s32 func_001DB870(void) {
-    return *D_00238DEC;
+    return *mapWallList;
 }

@@ -11,7 +11,7 @@ typedef struct {
 
 extern Unk165DD0 D_00165DD0;
 
-void func_001333A0(void) {
+void IpGaugeUpdate(void) {
     s32 n;
     Unk165DD0 *s;
 

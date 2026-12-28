@@ -56,7 +56,7 @@ extern void func_0015DF58(void);
 extern void func_001392C0(void);
 extern void func_0011F670(void);
 extern void func_00120588(void);
-extern void func_0012C1D8(void);
+extern void PtclBtlDustInit(void);
 extern void func_0013D840(void);
 extern void func_001330D0(void);
 extern void func_001158A0(void);
@@ -174,7 +174,7 @@ void func_00108AF0(void) {
     func_001392C0();
     func_0011F670();
     func_00120588();
-    func_0012C1D8();
+    PtclBtlDustInit();
     func_0013D840();
     if (D_00161884 < 0) {
         return;

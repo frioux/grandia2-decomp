@@ -47,7 +47,7 @@ typedef struct {
 } Act001D8990;
 
 extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
-extern s32 func_001D9AA8(Act001D8990 *o, f32 *pos, s32 arg2, s32 arg3);
+extern s32 ChrTenantMoveToward(Act001D8990 *o, f32 *pos, s32 arg2, s32 arg3);
 
 s32 func_001D8990(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
     f32 v[4];
@@ -76,6 +76,6 @@ s32 func_001D8990(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
     o->pos[0] = m->pos[0] + v[0] * dist;
     o->pos[1] = m->pos[1];
     o->pos[2] = m->pos[2] + v[2] * dist;
-    func_001D9AA8(o, o->pos, range, 1);
+    ChrTenantMoveToward(o, o->pos, range, 1);
     return 1;
 }

@@ -33,7 +33,7 @@ typedef struct {
     s32 heading;
 } Act1D4088;
 
-extern f32 func_00214760(f32 *a, f32 *b);
+extern f32 VuVecDot(f32 *a, f32 *b);
 extern f32 func_00214870(f32 x);
 extern void func_001D3988(Model1D4088 *model, s32 motion);
 extern f32 func_001D2920(f32 *a, f32 *b);
@@ -67,7 +67,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 v[1] = to[1] - m->y;
                 v[3] = 0.0f;
                 v[2] = to[2] - m->z;
-                len = func_00214760(v, v);
+                len = VuVecDot(v, v);
                 frames = (*(f32 (**)(f32))0x101994)(len) / speed;
                 rise = frames * 8.166667f + (to[1] - o->model->y) / frames;
                 k = func_00214870(len) * speed;
@@ -104,7 +104,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 v[1] = to[1] - m->y;
                 v[3] = 0.0f;
                 v[2] = to[2] - m->z;
-                len = func_00214760(v, v);
+                len = VuVecDot(v, v);
                 inv = func_00214870(len);
                 dist = (*(f32 (**)(f32))0x101994)(len);
                 if (speed < dist) {

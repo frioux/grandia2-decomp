@@ -59,7 +59,7 @@ extern f32 D_002457AC;
 extern f32 D_002457B0;
 
 Member *func_001CEE38(s32 index);
-Light *func_0021A488(s32 type);
+Light *FldPointLightGet(s32 type);
 void func_001781D8(Light *light, f32 x, f32 y, f32 z);
 
 #define njSin (*(f32 (**)(f32))0x101978)
@@ -214,7 +214,7 @@ void DebugLightTestPage(void) {
     pos.x = model->pos.x + D_00245780 + D_0024578C * njCos(D_002457B0 * D_002457A0);
     pos.z = model->pos.z + D_00245788 + D_00245790 * njSin(D_002457B0 * D_002457A0);
     pos.y = model->pos.y + D_00245784 + D_00245794 * njSin(D_002457B0 * D_002457A4);
-    light = func_0021A488(3);
+    light = FldPointLightGet(3);
     light->flags |= 1;
     light->scale = njSin(D_00245798 * D_002457A8) + 1.0f;
     light->pos.x = pos.x;
