@@ -1,24 +1,22 @@
 #include "common.h"
-
-extern s32 D_00238EFC;
-extern s32 *D_00238EF8;
+#include "field_evtarea.h"
 
 s32 EvtAreaGetUse(void) {
     return D_00238EFC;
 }
 
-void EvtAreaSetUse(s32 value) {
-    D_00238EFC = value;
+void EvtAreaSetUse(s32 use) {
+    D_00238EFC = use;
 }
 
 void EvtAreaClearCount(void) {
-    *D_00238EF8 = 0;
+    D_00238EF8->count = 0;
 }
 
-void EvtAreaSetCount(s32 arg0) {
-    *D_00238EF8 = arg0;
+void EvtAreaSetCount(s32 count) {
+    D_00238EF8->count = count;
 }
 
 s32 EvtAreaGetCount(void) {
-    return *D_00238EF8;
+    return D_00238EF8->count;
 }

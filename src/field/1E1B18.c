@@ -1,10 +1,9 @@
 #include "common.h"
+#include "field_evtarea.h"
 
-extern void *D_00238EF8;
-
-s32 EvtAreaGet(s32 arg0) {
-    if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(D_00238EF8) + 0))) {
-        return 0;
+EvtArea *EvtAreaGet(s32 index) {
+    if (index < 0 || index >= D_00238EF8->count) {
+        return NULL;
     }
-    return *(s32 *)((u8 *)(D_00238EF8) + 4) + (arg0 * 0x70);
+    return &D_00238EF8->areas[index];
 }

@@ -1,18 +1,19 @@
 #include "common.h"
+#include "field_evtarea.h"
 
-extern s32 func_00207490(s32);
-extern void *D_00238EF8[];
+extern void *func_00207490(s32 size);
 
-void EvtAreaAlloc(s32 arg0) {
-    s32 temp_v0;
-    *((s32 *) (((u8 *) D_00238EF8[0]) + 0)) = arg0;
-    if (arg0 != 0) {
-        temp_v0 = func_00207490(arg0 * 0x70);
-        if (temp_v0 != 0) {
-            *((s32 *) (((u8 *) D_00238EF8[0]) + 4)) = temp_v0;
+void EvtAreaAlloc(s32 count) {
+    EvtArea *areas;
+
+    D_00238EF8->count = count;
+    if (count != 0) {
+        areas = func_00207490(count * sizeof(EvtArea));
+        if (areas != NULL) {
+            D_00238EF8->areas = areas;
             return;
         }
-        *((s32 *) (((u8 *) D_00238EF8[0]) + 0)) = 0;
-        *((s32 *) (((u8 *) D_00238EF8[0]) + 4)) = 0;
+        D_00238EF8->count = 0;
+        D_00238EF8->areas = NULL;
     }
 }
