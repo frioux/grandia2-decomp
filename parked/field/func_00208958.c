@@ -1,7 +1,7 @@
-// score 270: disc loads next into the aligned register in a delay slot; a beq where ours is beql
+/* score 15 - near miss, registers or instruction order differ */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     u8 *base;
     u32 next;
     u32 end;
@@ -10,17 +10,18 @@ typedef struct {
 u32 func_00208958(Arena *arena, s32 size) {
     u32 from = arena->next;
     u32 result;
-
-    if (from & 3) {
-        from = (from & ~3) + 4;
+    u32 new_var;
+    new_var = from;
+    if (new_var & 3) {
+        from = (from & (~3)) + 4;
     }
     {
         u32 to = from + size;
-
         result = to < arena->end;
         if (result != 0) {
             arena->next = to;
-            result = from;
+            new_var = from;
+            result = new_var;
         }
     }
     return result;

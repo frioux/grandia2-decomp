@@ -1,4 +1,4 @@
-/* score 385 - same size, register allocation and instruction order differ */
+/* score 325 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -49,8 +49,8 @@ void func_002174F0(S2174F0Node *node) {
         }
         func_002148B0(node->scaleKey);
         pushed = 0;
-        (*((s32 (**)(void)) 0x10087C))();
         D_0023AF50 = node;
+        (*((s32 (**)(void)) 0x10087C))();
         do {
         }
         while (0);
@@ -72,7 +72,7 @@ void func_002174F0(S2174F0Node *node) {
         }
         while (0);
         D_0023AF64 = node->v;
-        model = node->model;
+        model = (*node).model;
         if (D_0023AF1C & 0x80) {
             if ((model != 0) && (model->keys != 0)) {
                 func_0021AE98(model->keys, node->u, node->v);

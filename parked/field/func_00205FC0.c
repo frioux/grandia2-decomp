@@ -1,4 +1,4 @@
-/* score 310 - same size, register allocation and instruction order differ */
+/* score 205 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -24,17 +24,21 @@ extern void func_00205BD0(s32, s32);
 
 void func_00205FC0(void *unused, s32 slot) {
     S23A390 *s = D_0023A390;
+    S23A390 *new_var2;
     s32 i;
+    int new_var;
     s += slot;
     switch (s->state) {
+        new_var2 = s;
         case 0:
             if (func_00205B70(D_0023A38C) == 0) {
             for (i = 0x1F; i >= 0; i--) {
                 s->name[i] = 0;
             }
-            (*((void (**)(u8 *, u8 *, s32)) 0x1019A0))(s->name, D_0023A38C + 0x14, 0x20);
+            (*((void (**)(u8 *, u8 *, s32)) 0x1019A0))(new_var2->name, D_0023A38C + 0x14, 0x20);
             s->unk8 = *((s32 *) (D_0023A38C + 0x10));
-            s->unk2C = D_0023A38C[0xD34];
+            new_var = 0xD34;
+            s->unk2C = D_0023A38C[new_var];
             s->unk35 = D_0023A38C[0xD3E];
             for (i = 0; i < 8; i++) {
                 s->ids[i] = D_0023A38C[(i * 0x6C) + 0x9A];

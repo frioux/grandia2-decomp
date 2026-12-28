@@ -1,4 +1,4 @@
-/* score 355 - assignment of pitch and yaw to saved float registers and the flag shift width */
+/* score 235 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -42,9 +42,10 @@ void func_002189B8(void) {
     f32 yaw;
     f32 x;
     f32 y;
+    short new_var;
     f32 z;
     index = *D_00236E44;
-    base = *(S2189B8Setting **)(func_001FCDD8() + 0x4C);
+    base = *((S2189B8Setting **) (func_001FCDD8() + 0x4C));
     if (base == 0) {
         return;
     }
@@ -58,7 +59,7 @@ void func_002189B8(void) {
     pitch = setting->pitch;
     yaw = setting->yaw;
     light = func_0021A488(1);
-    light->enabled = (u16)setting->flags >> 1 & 1;
+    light->enabled = (((u16) setting->flags) >> 1) & 1;
     x = (*((f32 (**)(s32)) 0x100A44))((s32) ((yaw * 65536.0) / 360.0));
     x = x * (*((f32 (**)(s32)) 0x100598))((s32) ((pitch * 65536.0) / 360.0));
     z = (*((f32 (**)(s32)) 0x100598))((s32) ((yaw * 65536.0) / 360.0));
@@ -74,7 +75,8 @@ void func_002189B8(void) {
     light->colour[1] = setting->colour1[1];
     light->colour[2] = setting->colour1[2];
     light = func_0021A488(2);
-    light->enabled = (((unsigned long) setting->flags) >> 2) & 1;
+    new_var = (unsigned long) setting->flags;
+    light->enabled = (new_var >> 2) & 1;
     light->range = setting->colour2[0];
     light->colour[0] = setting->colour2[1];
     light->colour[1] = setting->colour2[2];

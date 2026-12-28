@@ -1,4 +1,4 @@
-/* score 125 - same size, a few registers or instructions in another order */
+/* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -26,7 +26,11 @@ void func_00221EC8(void) {
     D_0023B258++;
     temp_new = gFieldPad->flags;
     if (((gFieldPad->turn | temp_new) | (gFieldPad->buttons | gFieldPad->pressed)) | gFieldPad->unk1C) {
-        D_0023B258 = 0;
+        if (gFieldPad->turn) {
+            D_0023B258 = 0;
+        } else {
+            D_0023B258 = 0;
+        }
     }
     if ((func_002074E8() != 0) && (!(D_00236CEA & 8))) {
         D_0023B258 = 0;

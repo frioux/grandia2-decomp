@@ -1,4 +1,4 @@
-/* score 420 - same size, register allocation and instruction order differ */
+/* score 155 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -41,12 +41,13 @@ void func_00229D58(S22A810 *gauge) {
     sy = D_0023B2F8[row].y;
     bx = D_0023B2F8[row].dx;
     by = D_0023B2F8[row].dy;
+    left = 0.0f;
     v = D_0023A3D4;
     if (640.0f <= width) {
         width = 640.0f;
         gauge->state = 2;
     }
-    if (amount == 0.0f) {
+    if (amount == left) {
         left = bx;
         top = by;
     } else {

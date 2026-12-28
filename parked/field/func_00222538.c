@@ -1,4 +1,4 @@
-/* score 410 - 1 instructions fewer than the disc, so the shape of the code differs */
+/* score 315 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -17,23 +17,29 @@ extern S222538Vert *D_0023A3D4;
 extern s32 D_0023B174;
 
 void func_00222538(S222538 *fade) {
+    int new_var3;
+    unsigned int new_var2;
     S222538Vert *v;
     f32 z;
+    void (**new_var)(s32, s32);
     s32 color;
     if (fade->active == 0) {
         return;
     }
     v = D_0023A3D4;
+    new_var2 = 3;
     D_0023B174 = fade->level * 255.0f;
     if (D_0023B174 == 0) {
         return;
     }
-    if (D_0023B174 >= 0x100) {
+    color = 0x100;
+    if (D_0023B174 >= color) {
         D_0023B174 = 0xFF;
     }
     z = 1.0f / fade->z;
+    new_var3 = 0xFF;
     color = (D_0023B174 << 24) | fade->rgb;
-    v[3].y = 480.0f;
+    v[new_var2].y = 480.0f;
     v[3].x = 640.0f;
     v[3].color = color;
     v[3].z = z;
@@ -55,11 +61,12 @@ void func_00222538(S222538 *fade) {
     v[2].y = 0.0f;
     v[2].z = z;
     v[2].color = color;
-    if (D_0023B174 == 0xFF) {
+    if (D_0023B174 == new_var3) {
         (*((void (**)(S222538Vert *, s32, s32)) 0x1005E4))(v, 4, 0);
     } else {
-        (*((void (**)(s32, s32)) 0x100588))(0, 8);
-        (*((void (**)(s32, s32)) 0x100588))(1, 6);
+        new_var = (void (**)(s32, s32)) 0x100588;
+        (*new_var)(0, 8);
+        (*new_var)(1, 6);
         (*((void (**)(S222538Vert *, s32, s32)) 0x1005E4))(v, 4, 1);
     }
 }
