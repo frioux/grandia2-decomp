@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* Parked: score 10405. What one hit does, as real C; one saved register too many and the order of loads differ. */
+/* Parked: score 9785. What one hit does, as real C; one saved register too many and the order of loads differ. */
 
 typedef struct {
     s32 offset0[17];
@@ -162,7 +162,7 @@ typedef struct {
     s32 action;                 /* +0x44 */
 } Hit0011E488;
 
-extern volatile u32 D_00108040;
+extern volatile s32 D_00108040;
 extern Move0011E488 *D_00161B00;
 extern s32 D_00165648;
 extern f32 D_001656D0;
@@ -235,20 +235,20 @@ void func_0011E488(Hit0011E488 *hit) {
                 Gear0011E488 *gear = (Gear0011E488 *) ((u8 *) gItems + gItems[offence->gear].data);
 
                 if (gear->weight[0] != 0) {
-                    hit->element = 0;
                     damage = gear->weight[0] * defence->resist[0];
+                    hit->element = 0;
                 } else if (gear->weight[1] != 0) {
-                    hit->element = 1;
                     damage = gear->weight[1] * defence->resist[1];
+                    hit->element = 1;
                 } else if (gear->weight[2] != 0) {
-                    hit->element = 2;
                     damage = gear->weight[2] * defence->resist[2];
+                    hit->element = 2;
                 } else if (gear->weight[3] != 0) {
-                    hit->element = 3;
                     damage = gear->weight[3] * defence->resist[3];
+                    hit->element = 3;
                 } else if (gear->weight[4] != 0) {
-                    hit->element = 4;
                     damage = gear->weight[4] * defence->resist[4];
+                    hit->element = 4;
                 }
                 if (gear->element == target->models->kind) {
                     guard = 0.0f;
