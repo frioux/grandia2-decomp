@@ -1,5 +1,5 @@
-/* PARKED at score 350: the disc rematerialises the upper half of
- * D_0024588C at each use (it gets no saved register), ours keeps it in s2. */
+#pragma cc 991111-01
+/* PARKED at score 40, late compiler: one pair of registers swapped. */
 #include "common.h"
 #include "field_debug.h"
 

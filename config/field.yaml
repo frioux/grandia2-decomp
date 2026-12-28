@@ -431,7 +431,6 @@ segments:
       - [0x02C7E8, asm, 1A47E8]
       - [0x02CB88, c, 1A4B88]
       - [0x02CBB0, c, 1A4BB0]
-      - [0x02CE50, asm, 1A4E50]
       - [0x02CFC8, c, 1A4FC8]
       - [0x02D040, c, 1A5040]
       - [0x02D318, c, 1A5318]

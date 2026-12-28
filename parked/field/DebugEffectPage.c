@@ -1,5 +1,5 @@
-/* PARKED at score 520: the clear colour is split into other registers, and
- * two string addresses are formed at other points. */
+#pragma cc 991111-01
+/* PARKED at score 40, late compiler: one pair of registers swapped. */
 #include "common.h"
 #include "field_debug.h"
 

@@ -1,9 +1,14 @@
-/* parked, score 850: registers and order in the copy loop */
+/* PARKED at score 180: the load of the draw routine's first argument sits on the other side of the decrement. */
 #include "common.h"
 
 typedef struct {
     f32 x, y, z;
 } Point;
+
+typedef union {
+    u32 value;
+    u8 bytes[4];
+} Colour;
 
 typedef struct {
     s32 count;
@@ -25,17 +30,21 @@ extern u8 *D_0023A3D4; /* scratch memory */
 void func_0018B820(Line *line) {
     Strip strip;
     s32 i;
-    Point *temp_new;
-    strip.color = (u32 *) D_0023A3D4;
+    Colour *color = (Colour *) D_0023A3D4;
+    Point *out;
+
+    strip.color = (u32 *) color;
+    out = (Point *) (color + line->count);
+    strip.point = out;
     strip.unk8 = 0;
-    temp_new = (Point *) (D_0023A3D4 + (line->count * 4));
-    strip.point = temp_new;
     for (i = 0; i < line->count; i++) {
-        strip.point[i].x = line->point[i].x;
-        strip.point[i].y = line->point[i].y;
-        strip.point[i].z = line->point[i].z;
-        strip.color[i] = 0xFFC0C0C0;
+        out[i].x = line->point[i].x;
+        out[i].y = line->point[i].y;
+        out[i].z = line->point[i].z;
+        color[i].value = 0xFFC0C0C0;
     }
-    strip.count = line->count;
-    ((void (*)()) (*((s32 *) 0x1005D8)))(&strip, strip.count - 1, 2, temp_new);
+    do {
+        strip.count = line->count;
+    } while (0);
+    (*(void (**)(Strip *, s32, s32)) 0x1005D8)(&strip, strip.count - 1, 2);
 }

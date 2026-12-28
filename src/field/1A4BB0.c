@@ -133,3 +133,63 @@ void func_001A4BB0(s32 id, s32 index, s32 line, s32 member) {
     }
     D_00236DF9 = 0xF;
 }
+
+extern s32 D_002388E4;
+extern s32 D_002388EC;
+extern s32 D_002397E0;
+
+void func_001A4E50(s32 id, s32 index)
+{
+  Item *item = D_0023A368;
+  Set *set = D_0023A374;
+  Entry *entry = D_0023A37C;
+  u8 *base = (u8 *) item;
+  Link *next;
+  s32 total;
+  s32 i;
+  if (id != (-1))
+  {
+    item += id;
+    if (item->link != 0xFFFFFFFF)
+    {
+      next = (Link *) ((u8 *) D_0023A368 + item->link);
+    }
+    set += next->set;
+    total = 0;
+    for (i = 0; i < 18; i++)
+    {
+      total += set->skill[i].rank;
+    }
+
+    entry += set->skill[index].entry;
+  }
+  else
+    if (index != id)
+  {
+    entry += index;
+  }
+  if ((id != (-1)) || (index != id))
+  {
+    if ((id != (-1)) && (total < set->skill[index].limit))
+    {
+      func_0019FA00(D_002388EC, &D_002397E0, 0, 0x200);
+    }
+    else
+    {
+      TextRender r;
+      r.texture = &D_002397E0;
+      r.page = 0;
+      r.width = 0x1E0;
+      r.height = 0x18;
+      r.x = 0;
+      r.y = 0;
+      r.stride = 0x200;
+      r.text = (u8 *) entry + 0x44;
+      func_0019FE38(&r, 0x28);
+    }
+  }
+  else
+  {
+    func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+  }
+}
