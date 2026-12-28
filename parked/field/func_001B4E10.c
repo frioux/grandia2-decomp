@@ -1,4 +1,4 @@
-/* Score 60: one `daddu a1,sp,zero` sits a slot early in the first call. */
+/* Score 60: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 

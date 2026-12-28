@@ -1,4 +1,4 @@
-/* Score 1211, same size and nearly the same code: the order of the prologue and sprite set-up stores. */
+/* Score 1211: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct  {

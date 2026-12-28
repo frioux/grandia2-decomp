@@ -1,4 +1,4 @@
-/* Score 1880, same size and frame: only the schedule at the top of the members' loop and one branch at its end differ. */
+/* Score 1880: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 

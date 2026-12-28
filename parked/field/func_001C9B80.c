@@ -1,3 +1,4 @@
+/* Score 1400: 8 instructions longer than the disc. */
 #include "common.h"
 
 typedef struct {
@@ -52,9 +53,7 @@ s32 func_001C9B80(s32 member) {
 //}
     total = 0;
     for (i = 0; i < 18; i++) {
-            total += p[1];
-            p += 4;
-        }
+        total += rows->slots[i].value;
     }
     return total;
 }

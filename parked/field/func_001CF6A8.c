@@ -1,3 +1,4 @@
+/* Score 190: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct {
@@ -21,13 +22,11 @@ void func_001CF6A8(Trail1CF6A8 *trail, Vec1CF6A8 *pos, s32 value) {
     u32 i;
 
     for (i = 0; i < trail->count; i++) {
-//P
         e->unkC = value;
         e->pos.x = pos->x;
         e->pos.y = pos->y;
         e->unk10 = 0;
         e->pos.z = pos->z;
-//E
         e++;
     }
     trail->head = 0;

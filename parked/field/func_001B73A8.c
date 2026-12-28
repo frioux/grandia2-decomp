@@ -1,4 +1,4 @@
-/* Score 5: the mismatch branch of the second test lands one instruction early (the disc skips the reload of the count). */
+/* Score 5: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct {

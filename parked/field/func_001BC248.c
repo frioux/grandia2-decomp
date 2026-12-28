@@ -1,4 +1,4 @@
-/* Score 597, 8 bytes short: colour loads and the rectangle's stores are scheduled differently. The colours go through a union (that brings the disc's reloads of poly.col). */
+/* Score 597: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 

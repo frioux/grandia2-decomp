@@ -1,4 +1,4 @@
-/* Score 1830, same size: two loads of the list and line come out in the other order, and two spill slots are swapped. */
+/* Score 1830: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 #include "field_shop.h"

@@ -1,3 +1,4 @@
+/* Score 1480: 9 instructions shorter than the disc. */
 #include "common.h"
 /* G: 8 */
 

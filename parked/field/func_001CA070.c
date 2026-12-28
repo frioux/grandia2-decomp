@@ -1,3 +1,4 @@
+/* Score 175: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct {

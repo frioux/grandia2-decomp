@@ -1,3 +1,4 @@
+/* Score 30: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct {
@@ -24,26 +25,14 @@ void func_001CCDA0(Obj1CCDA0 *o) {
         f32 z = o->unk1C;
 
         if ((*(f32 (**)(f32))0x101994)(x * x + z * z) > 0.5f) {
-//{
             s32 a = func_001CEC80(x, z);
-            Model1CCDA0 *m = o->model;
+            Model1CCDA0 *m;
+            s32 v;
 
+            m = o->model;
             o->heading = a;
-            m->ang = (a - 0x8000) & 0xFFFF;
-//|
-            s32 a = func_001CEC80(x, z);
-            s32 b = (a - 0x8000) & 0xFFFF;
-
-            o->heading = a;
-            o->model->ang = b;
-//|
-            o->heading = func_001CEC80(x, z);
-            o->model->ang = (o->heading - 0x8000) & 0xFFFF;
-//|
-            s32 a = func_001CEC80(x, z);
-
-            o->model->ang = ((o->heading = a) - 0x8000) & 0xFFFF;
-//}
+            v = (a - 0x8000) & 0xFFFF;
+            m->ang = v;
             return;
         }
     }

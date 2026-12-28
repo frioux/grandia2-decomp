@@ -1,3 +1,4 @@
+/* Score 1964: 3 instructions shorter than the disc. */
 #include "common.h"
 
 typedef struct {

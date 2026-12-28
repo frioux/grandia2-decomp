@@ -1,4 +1,4 @@
-/* Score 390-450: the address of the icon table is formed and stored earlier on the disc; the multiply uses v1. */
+/* Score 450: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 

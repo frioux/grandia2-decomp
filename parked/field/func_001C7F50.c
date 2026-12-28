@@ -1,3 +1,4 @@
+/* Score 1721: right length; registers, operands or order differ, jump table differs. */
 #include "common.h"
 
 typedef struct  {

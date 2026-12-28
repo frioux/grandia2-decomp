@@ -1,4 +1,4 @@
-/* Score 1080: the order of the pointer arithmetic and stores before the first call. */
+/* Score 1080: right length; registers, operands or order differ. */
 #include "common.h"
 
 extern s32 *D_00246D88;

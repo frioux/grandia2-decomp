@@ -1,4 +1,4 @@
-/* Score 335: the registers hoisted across the loop differ (the flagx27s page against the name tablex27s). Needs its jump table (0x240F10). */
+/* Score 335: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct {

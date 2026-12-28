@@ -1,3 +1,4 @@
+/* Score 2248: 2 instructions shorter than the disc. */
 /* Score about 2250, 8 bytes short: the disc keeps 0.0 in a saved float register for the quads' corners; the rest is register choice. */
 #include "common.h"
 #include "field_draw.h"

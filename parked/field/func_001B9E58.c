@@ -1,4 +1,4 @@
-/* Score 2155: 8 bytes short in the second loop; the registers of its two pointers are swapped. */
+/* Score 2155: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 

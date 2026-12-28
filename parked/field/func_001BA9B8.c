@@ -1,4 +1,4 @@
-/* Score 3416, 20 bytes short: control flow and calls match; the prologue's order and the register for the list's address differ. */
+/* Score 3416: 5 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 

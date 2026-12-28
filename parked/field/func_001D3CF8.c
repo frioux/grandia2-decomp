@@ -1,3 +1,4 @@
+/* Score 60: right length; registers, operands or order differ. */
 #include "common.h"
 
 extern struct  {

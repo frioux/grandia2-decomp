@@ -1,4 +1,4 @@
-/* Score 425, same size: register choice and the order of the layout fields' loads. */
+/* Score 425: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct  {

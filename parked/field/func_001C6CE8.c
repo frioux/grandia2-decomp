@@ -1,3 +1,4 @@
+/* Score 689: 1 instructions shorter than the disc. */
 #include "common.h"
 
 extern f32 func_00214760(f32 *a, f32 *b);

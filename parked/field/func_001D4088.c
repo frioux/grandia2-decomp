@@ -1,3 +1,4 @@
+/* Score 3117: 3 instructions shorter than the disc. */
 #include "common.h"
 
 typedef struct {
@@ -48,15 +49,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
         return;
     }
     m = o->model;
-//{
     for (;;) {
-//|
-    do {
-//|
-    while (1) {
-//|
-    for (;; step = step->next) {
-//}
     for (;;) {
         s32 type = step->type;
 
@@ -176,7 +169,6 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
             return;
         }
     }
-//{
     step = step->next;
     if (step == 0) {
         return;
@@ -185,22 +177,4 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
         return;
     }
     }
-//|
-    step = step->next;
-    } while (step != 0 && (step->flags & 1));
-//|
-    step = step->next;
-    if (step != 0) {
-        if (step->flags & 1) {
-            continue;
-        }
-    }
-    break;
-    }
-//|
-    if (step->next == 0 || !(step->next->flags & 1)) {
-        return;
-    }
-    }
-//}
 }

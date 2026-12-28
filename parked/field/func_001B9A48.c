@@ -1,5 +1,6 @@
-/* Score 320, same size: the order of the prologue and set-up. Needs its jump table (0x240E20). */
+/* Score 320: right length; registers, operands or order differ. */
 /* G: 8 */
+#include "common.h"
 
 typedef struct  {
     f32 x;

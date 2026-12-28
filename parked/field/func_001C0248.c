@@ -1,4 +1,4 @@
-/* Score 845: the two-way choices compile to movn/movz with the operands in other registers. */
+/* Score 845: 1 instructions longer than the disc. */
 #include "common.h"
 #include "field_menu.h"
 #include "field_msg.h"

@@ -1,4 +1,4 @@
-/* Score 1940, 8 bytes short: control flow and calls match; the set-up order and registers differ, and sprite.tlist is stored after the first test on the disc, not inside it. */
+/* Score 1940: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 

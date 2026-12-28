@@ -1,4 +1,4 @@
-/* Score 1990, same size: the registers of the two animation lists and the order of the last bar's arguments differ. */
+/* Score 1990: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 

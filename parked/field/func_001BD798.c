@@ -1,4 +1,4 @@
-/* Score 3639, 24 bytes short: control flow and calls match; -16.0 is kept in a saved register where the disc loads it for each call, and the first stores are ordered differently. */
+/* Score 3639: 6 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 

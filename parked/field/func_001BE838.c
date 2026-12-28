@@ -1,4 +1,4 @@
-/* Score 360-500, same size: the sprite's list is stored between the two animation copies on the disc. Needs its jump table (0x242330). */
+/* Score 360: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 

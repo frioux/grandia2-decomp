@@ -1,4 +1,4 @@
-/* Score 125, same size: only where k = 0 lands against the first copy. */
+/* Score 125: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct  {
