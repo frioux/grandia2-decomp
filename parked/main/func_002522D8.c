@@ -1,4 +1,4 @@
-/* score 905: the addresses of the record's name, entry and info are formed differently. */
+/* score 100: the slot pointer and the record offset trade s1 and s2. */
 #include "common.h"
 
 typedef struct {
@@ -58,22 +58,21 @@ StreamSlot *func_002522D8(const char *name) {
     id = i + 0x100;
     strcpy(D_401E38[id].name, name);
     {
+        FileEntry *f = func_00255330(D_401E38[id].name, 0);
         FileEntry **e = &D_401E38[id].entry;
-        FileInfo *info;
 
-        *e = func_00255330(D_401E38[id].name, 0);
-        if (*e == 0) {
-            return 0;
-        }
-        info = &D_401E38[id].info;
-        *info = *(*e)->dir->info;
-        slot->used = 1;
-        slot->unk1 = 0;
-        slot->entry = *e;
-    }
+        *e = f;
+        if (f != 0) {
+            *&D_401E38[id].info = *(*e)->dir->info;
+            slot->used = 1;
+            slot->unk1 = 0;
+            slot->entry = *e;
     slot->size = slot->entry->size;
     slot->id = id;
     slot->unk18 = 0;
     slot->sectors = (slot->size + 0x7FF) >> 11;
     return slot;
+        }
+    }
+    return 0;
 }
