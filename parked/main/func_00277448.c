@@ -1,4 +1,4 @@
-/* score 675: block layout of the disc status test and the return-2 tails differ. */
+/* score 325: the return of the disc status test is laid out out of line. */
 #include "common.h"
 
 /* G: 8 */
@@ -49,24 +49,26 @@ extern s32 func_00277798(u8 *, u8 *);
 s32 func_00277448(void) {
     switch (D_00401838) {
     case 1:
-        goto next;
+        D_00401838++;
+        return 2;
     case 2:
         if (fsDiscStatus(0) & 0x21) {
     case 0:
+        none:
             return 0;
         }
         D_00401848 = fsFind(D_011406C0, &D_00401850);
         if (D_00401848 < 0) {
-            return 0;
+goto none;
         }
         D_00401858 = fsOpen(D_011406C0);
         if (D_00401858 < 0) {
-            return 0;
+goto none;
         }
         D_0040185C = fsOpen(D_011406C0);
         if (D_0040185C < 0) {
             fsClose(D_00401858);
-            return 0;
+goto none;
         }
         goto bump;
     case 3:
@@ -81,7 +83,8 @@ s32 func_00277448(void) {
                 goto close;
             }
         }
-        goto next;
+        D_00401838++;
+        return 2;
     case 4:
         if (D_00401824 != 0 && iopCommand(0x208, 1, 0, 0) == 0) {
             goto two;
