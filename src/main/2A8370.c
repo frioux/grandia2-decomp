@@ -23,3 +23,72 @@ s32 func_002A83D8(void) {
     memset(&D_114C6B8, 0, 4);
     return 0;
 }
+
+typedef char *va_list;
+typedef struct  {
+    s32 flags;
+    s32 mode;
+    char name[0x400];
+} OpenArgs;
+typedef struct  {
+    s32 fd;
+    s32 flags;
+    s32 unk8[2];
+} FileSlot;
+extern OpenArgs D_0114B880;
+extern s32 D_0114C4C0[];
+extern u8 D_0114C690[];
+extern FileSlot D_0114C590[];
+extern s32 func_002A8228();
+extern s32 func_002A8210(s32, s32);
+extern void func_002A8218();
+extern FileSlot *func_002A8168(void);
+extern s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *);
+
+s32 func_002A8410(const char *name, s32 flags, ...) {
+    OpenArgs *packet = &D_0114B880;
+    FileSlot *slot;
+    s32 mode;
+    s32 i;
+    s32 result;
+    if (D_003FA744 == 0) {
+        func_002A8228();
+    }
+    if (func_002A8370() != 0) {
+        return 0xFFFEFFFC;
+    }
+    if (func_002A8210(0, 0) != 0) {
+        return -0x10;
+    }
+    slot = func_002A8168();
+    if (slot == 0) {
+        func_002A8218();
+        return -0x13;
+    }
+    mode = *(s32 *) ((va_list) __builtin_next_arg(flags) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8));
+    for (i = 0; i < 0x400; i++) {
+        if ((packet->name[i] = name[i]) == 0) {
+            break;
+        }
+    }
+    if (i == 0x400) {
+        packet->name[0x3FF] = 0;
+        i = 0x3FF;
+    }
+    packet->mode = mode;
+    packet->flags = flags & 0x0FFFFFFF;
+    if (sceSifCallRpc(D_0114C690, 0, 0,
+        &D_0114B880, i + 9, D_0114C4C0, 4, 0, 0) < 0) {
+        func_002A8218();
+        return -1;
+    }
+    result = *((s32 *) (((u32) D_0114C4C0) | 0x20000000));
+    func_002A8218();
+    if (result < 0) {
+        slot->flags = 0;
+        return result;
+    }
+    slot->fd = result;
+    slot->flags |= flags;
+    return slot - D_0114C590;
+}
