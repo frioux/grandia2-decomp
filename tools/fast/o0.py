@@ -2204,6 +2204,8 @@ def rewritten(text, style):
                       r"\1\4 = \2 = \3;", text)
     if "emptythen" in style:    # `if (a) {} else if (b)`: the empty arm jumps to the end of the chain
         text = re.sub(r"(?m)^( +)if \((.*)\) (?:break|continue);\n\1if \(", r"\1if (\2) {\n\1} else if (", text)
+    if "breakfirst" in style:
+        text = break_first(text)
     if "blockindex" in style:   # a structure copied from an element: its address is worked out first
         text = re.sub(r"(?m)(= )M\(Block(\d+), (\w+), (\w+)\);$",
                       lambda m: f"{m[1]}((Block{m[2]} *){m[3]})[{int(m[4], 0) // int(m[2])}];"
@@ -2267,6 +2269,23 @@ def members_in_registers(text):
         start = m.start() - 5 if text[:m.start()].endswith("(s32)") else m.start()
         text = text[:start] + new + text[end + 1:]
     return text
+
+
+def break_first(text):
+    """A loop whose whole body is one `if` leaves first: `if (!c) break;`."""
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        head = re.match(r"( +)while \(.*\) \{$", lines[i])
+        if head and i + 1 < len(lines):
+            inner = head[1] + "    "
+            test = re.match(re.escape(inner) + r"if \((.*)\) \{$", lines[i + 1])
+            end = next((k for k in range(i + 2, len(lines)) if lines[k] in (inner + "}", inner + "} else {")), None)
+            if test and end and lines[end] == inner + "}" and end + 1 < len(lines) and lines[end + 1] == head[1] + "}":
+                body = [line[4:] for line in lines[i + 2:end]]
+                lines[i + 1:end + 1] = [inner + f"if (!({test[1]})) break;", *body]
+        i += 1
+    return "\n".join(lines)
 
 
 def binary_parts(s):
@@ -2336,7 +2355,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "breakfirst", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
