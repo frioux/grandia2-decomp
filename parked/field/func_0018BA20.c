@@ -1,4 +1,4 @@
-/* PARKED at score 1485: register allocation and instruction order differ. */
+/* PARKED at score 1095: register allocation and instruction order differ. */
 #include "common.h"
 
 typedef struct {
@@ -33,6 +33,8 @@ void func_0018BA20(Circle *circle) {
     u32 *color;
     f32 radius;
     f32 height;
+    long step = 0x2000;
+    void (**draw)(Lines *, s32, s32) = (void (**)(Lines *, s32, s32))0x1005D8;
     s32 angle = 0;
     s16 i;
 
@@ -45,7 +47,7 @@ void func_0018BA20(Circle *circle) {
     height = *(f32 *)(func_001CEE38(0)->model + 0xC);
     for (i = 8; i >= 0; i--) {
         func_002147A0(angle, &sine, &cosine);
-        angle += 0x2000;
+        angle += step;
         point[0] = circle->center[0] + cosine * radius;
         point[1] = circle->center[1] + height;
         point[2] = circle->center[2] + sine * radius;
@@ -55,8 +57,8 @@ void func_0018BA20(Circle *circle) {
         point += 3;
         color++;
     }
-    lines.count = 9;
+    lines.count = (angle = 9);
     do {
     } while (0);
-    (*(void (**)(Lines *, s32, s32))0x1005D8)(&lines, 8, 2);
+    (*draw)(&lines, 8, 2);
 }
