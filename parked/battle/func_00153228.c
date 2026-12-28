@@ -1,220 +1,265 @@
-/* Parked: score 16670. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 140. A skill that swaps the weapon model; three stores and a load are in another order. */
 #include "common.h"
 
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3;
+typedef struct  {
+    s32 unk0;
+    u32 frames;
+} Motion;
+typedef struct  {
+    Motion *motion;
+    s32 motionFlags;
+    s32 sound;
+    s32 busy;
+} Work;
+typedef struct  {
+    u8 unk0[4];
+    u32 unk4;
+} Model;
+typedef struct  {
+    s32 character;
+    u8 unk4[4];
+    void *unk8;
+    u8 unkC[0x1C];
+    void *unk28;
+    u8 unk2C[4];
+    void *unk30;
+    u8 unk34[4];
+    Motion *motion;
+    u8 unk3C[0x34];
+    s32 motionFlags;
+    u8 unk74[0x64];
+    Model *model;
+} ActorData;
+typedef struct  {
+    s32 index;
+    u8 unk4[0x20];
+    void *texture;
+    Motion *motion;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    f32 frame;
+    f32 unk3C;
+    f32 last;
+    f32 end;
+    u8 unk48[4];
+    s32 unk4C;
+    s32 state;
+    s32 step;
+    u8 unk58[0x20];
+    s32 move;
+    u8 unk7C[4];
+    Vec3 position;
+    Vec3 goal;
+    u8 unk98[0x28];
+    s32 charge;
+    u8 unkC4[4];
+    f32 unkC8;
+    f32 unkCC;
+    u8 unkD0[0x48];
+    Work *work;
+    u8 unk11C[4];
+    ActorData *data;
+} Actor;
+typedef struct  {
+    u8 unk0[0x3E];
+    s8 kind;
+    u8 unk3F[0x11];
+} Item;
+typedef struct  {
+    u8 unk0[0x1E];
+    s16 weight;
+    u8 unk20[0x30];
+} CharacterStats;
+extern Item *gItems;
+extern CharacterStats *D_00161B00;
 extern s32 *D_00161874;
-extern s32 D_00161B00;
-extern u8 *gItems;
-extern s32 BattleFree();
-extern s32 CameraStart();
-extern s32 KeyListFind();
-extern s32 MessageShow();
+extern void func_0011A370(Actor *actor);
+extern void MessageShow(u8 *text, s32 length, s32 frames);
+extern void CameraStart(s32 a, s32 b, Actor *actor, void (*f)(void));
+extern void func_00153840(void);
+extern Work *func_0010F410(s32 size);
+extern void func_00153748(Actor *actor);
+extern void func_001537E0(Actor *actor);
+extern s32 KeyListFind(Actor *actor, s32 key, s32 *value);
 extern u8 *PackEntry();
-extern s32 func_0010D5D8();
-extern s32 func_0010DB98();
-extern s32 *func_0010F410();
-extern s32 *func_0010F748();
-extern s32 func_0010F7F0();
-extern s32 func_0011A2C8();
-extern s32 func_0011A370();
-extern s32 func_0011A400();
-extern s32 func_0011BA20();
-extern s32 func_00153748();
-extern s32 func_001537E0();
-extern s32 func_00153840();
+extern void *func_0010F748(u8 **stream);
+extern void BattleFree(void *block);
+extern void func_0011BA20(s32 index);
+extern void func_0010D5D8(void *a, void *b, void *c);
+extern void func_0010F7F0(u8 **stream, void *model);
+extern void func_0010DB98(void *model, u32 data);
+extern void func_0011A2C8(Actor *actor, s32 command);
+extern void func_0011A400(s32 index);
 
-void func_00153228(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u8 sp[16];
-    f32 temp_f0;
-    f32 var_f1;
-    f32 var_f1_2;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_v0;
-    s32 temp_v0_4;
-    s32 temp_v1;
-    s32 temp_v1_4;
-    s32 var_v0;
-    s8 temp_v1_5;
-    s8 temp_v1_6;
-    u8 *temp_s0;
-    u8 *temp_s0_2;
-    u8 *temp_s1;
-    u8 *temp_s3;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
-    u8 *temp_v0_5;
-    u8 *temp_v1_2;
-    u8 *temp_v1_3;
-    u8 *var_s0;
-    s16 temp_new;
-    var_s0 = *((void **) (((u8 *) arg0) + 0x118));
-    temp_a0 = *((s32 *) (((u8 *) arg0) + 0x50));
-    temp_s3 = *((void **) (((u8 *) arg0) + 0x120));
-    temp_new = ((u8 *) arg0) + 0x4C;
-    switch (temp_a0) {
+inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
+    u32 frames = motion->frames;
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
+    actor->unk34 = flags;
+    actor->unk30 = flags;
+    actor->last = start;
+    actor->frame = start;
+    actor->motion = motion;
+    actor->end = ((f32) frames) - 1.0f;
+}
+
+void func_00153228(Actor *actor) {
+    Work *work = actor->work;
+    ActorData *data = actor->data;
+    switch (actor->state) {
         case 0:
-            *((f32 *) (((u8 *) arg0) + 0xC8)) = 0.0f;
-            *((f32 *) (((u8 *) arg0) + 0xCC)) = 0.0f;
-            func_0011A370(arg0);
-            MessageShow(gItems + ((*((s32 *) (((u8 *) arg0) + 0x78))) * 0x50), 0x12, 0xB4);
-            CameraStart(0, 0, arg0, func_00153840);
-            block_15:
-        *((s32 *) (((u8 *) arg0) + 0x54)) = 0;
-            *((s32 *) (((u8 *) arg0) + 0x50)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x50))) + 1);
-            return;
+            actor->unkC8 = (actor->unkCC = 0.0f);
+            func_0011A370(actor);
+            MessageShow((u8 *) (&gItems[actor->move]), 0x12, 0xB4);
+            CameraStart(0, 0, actor, func_00153840);
+            actor->step = 0;
+            actor->state++;
+            break;
         case 1:
-            temp_v0 = *((s32 *) (((u8 *) arg0) + 0x54));
-            switch (temp_v0) {
+            switch (actor->step) {
             case 0:
-                temp_v0_2 = func_0010F410(0x10);
-                var_s0 = temp_v0_2;
-                *((void **) (((u8 *) arg0) + 0x118)) = temp_v0_2;
-                *((s32 *) (((u8 *) var_s0) + 0xC)) = 1;
-                *((s32 *) temp_new) = 0;
-                *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
+                work = func_0010F410(0x10);
+                actor->work = work;
+                actor->unk4C = 0;
+                work->busy = 1;
+                actor->step++;
             case 1:
-                func_00153748(arg0);
-                if ((*((s32 *) (((u8 *) var_s0) + 0xC))) == 0) {
-                if ((*((s32 *) temp_new)) >= 0x10) {
-                    goto block_15;
-                }
+                func_00153748(actor);
+                if ((work->busy == 0) && (actor->unk4C >= 0x10)) {
+                actor->step = 0;
+                actor->state++;
             }
                 break;
         }
             break;
         case 2:
-            temp_v1 = *((s32 *) (((u8 *) arg0) + 0x0));
-            switch (temp_v1) {
-            default:
-                break;
-                if (temp_v1 != temp_a0) {
-                if (temp_v1 != 3) {
-                } else
-                    if ((*((f32 *) (((u8 *) arg0) + 0x38))) == (*((f32 *) (((u8 *) arg0) + 0x40)))) {
-                    temp_v0_3 = *((void **) (((u8 *) temp_s3) + 0x38));
-                    temp_v1_2 = *((void **) (((u8 *) temp_s3) + 0x70));
-                    temp_a0_2 = *((s32 *) (((u8 *) temp_v0_3) + 4));
-                    *((void **) (((u8 *) arg0) + 0x30)) = temp_v1_2;
-                    *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                    *((void **) (((u8 *) arg0) + 0x28)) = temp_v0_3;
-                    *((void **) (((u8 *) arg0) + 0x34)) = temp_v1_2;
-                    *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                    if (temp_a0_2 >= 0) {
-                        var_f1 = (f32) temp_a0_2;
-                    } else {
-                        var_f1 = 2.0f * ((f32) ((temp_a0_2 & 1) | (((u32) temp_a0_2) >> 1)));
-                    }
-                    *((s32 *) (((u8 *) arg0) + 0xC0)) = 1;
-                    *((f32 *) (((u8 *) arg0) + 0x44)) = (f32) (var_f1 - 1.0f);
-                    *((f32 *) (((u8 *) arg0) + 0xC8)) = (f32) (((f32) (*((s16 *) (((u8 *) (((*((s32 *) (((u8 *) temp_s3) + 0))) * 0x50) + D_00161B00)) + (-0x32))))) * 0.0001f);
-                    *((s64 *) (((u8 *) arg0) + 0x8C)) = (s64) (*((s64 *) (((u8 *) arg0) + 0x80)));
-                    *((s32 *) (((u8 *) arg0) + 0x94)) = (s32) (*((s32 *) (((u8 *) arg0) + 0x88)));
-                    func_0011A2C8(arg0, 0x80);
-                    func_0011A400(*((s32 *) (((u8 *) arg0) + 0)));
-                    CameraStart(1, 0x40, 0, 0);
-                    BattleFree(*((void **) (((u8 *) var_s0) + 0)));
-                    BattleFree(*((void **) (((u8 *) var_s0) + 4)));
-                    BattleFree(*((void **) (((u8 *) arg0) + 0x118)));
-                }
-            } else {
-                temp_v0_4 = *((s32 *) temp_new);
-                if (temp_v0_4 == 1) {
-                    if ((*((s32 *) (((u8 *) var_s0) + 8))) >= 0) {
-                        temp_s0 = temp_s3 + 8;
-                        temp_s1 = temp_s3 + 0x30;
-                        BattleFree(func_0010F748(sp, PackEntry(D_00161874, 0)));
-                        func_0011BA20(*((s32 *) (((u8 *) arg0) + 0)));
-                        func_0010D5D8(temp_s0, temp_s1, *((s32 *) (((u8 *) temp_s3) + 0x28)));
-                        func_0010F7F0(sp, *((void **) (((u8 *) temp_s3) + 0x30)));
-                        func_0010DB98(*((void **) (((u8 *) temp_s3) + 0x30)), *((s32 *) (((u8 *) (*((void **) (((u8 *) temp_s3) + 0xD8)))) + 4)));
-                        func_0010D5D8(temp_s0, temp_s1, *((s32 *) (((u8 *) temp_s3) + 0x28)));
-                    }
-                } else
-                    if (temp_v0_4 == temp_v1) {
-                    if ((*((s32 *) (((u8 *) var_s0) + 8))) >= 0) {
-                        (*((s32 (**)()) 0x100A14))(*((s32 *) (((u8 *) arg0) + 0x24)));
-                        temp_s0_2 = *((void **) (((u8 *) temp_s3) + 0xD8));
-                        (*((s32 (**)()) 0x1008C8))(*((s32 *) (((u8 *) temp_s0_2) + 4)), PackEntry(D_00161874, 1) + 0x20, 0x40000000, 0);
-                        BattleFree(D_00161874);
-                    }
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
-                    *((f32 *) (((u8 *) arg0) + 0x3C)) = 0.5f;
-                }
-            }
-                break;
+            switch (actor->step) {
             case 0:
-                temp_v0_5 = *((void **) (((u8 *) var_s0) + 0));
-                temp_v1_3 = *((void **) (((u8 *) var_s0) + 4));
-                temp_a0_3 = *((s32 *) (((u8 *) temp_v0_5) + 4));
-                *((void **) (((u8 *) arg0) + 0x30)) = temp_v1_3;
-                *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                *((void **) (((u8 *) arg0) + 0x28)) = temp_v0_5;
-                *((s32 *) (((u8 *) arg0) + 0x2C)) = 0;
-                *((void **) (((u8 *) arg0) + 0x34)) = temp_v1_3;
-                *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                if (temp_a0_3 >= 0) {
-                var_f1_2 = (f32) temp_a0_3;
-            } else {
-                var_f1_2 = 2.0f * ((f32) ((temp_a0_3 & 1) | (((u32) temp_a0_3) >> 1)));
-            }
-                temp_v1_4 = *((s32 *) (((u8 *) temp_s3) + 0));
-                temp_f0 = var_f1_2 - 1.0f;
-                *((void **) (((u8 *) arg0) + 0x34)) = 0;
-                *((f32 *) (((u8 *) arg0) + 0x40)) = temp_f0;
-                *((f32 *) (((u8 *) arg0) + 0x44)) = temp_f0;
-                if (temp_v1_4 == 1) {
-                *((s32 *) (((u8 *) var_s0) + 0xC)) = 1;
-                temp_v1_5 = *((s8 *) (((u8 *) (((*((s32 *) (((u8 *) arg0) + 0x78))) * 0x50) + gItems)) + 0x3E));
-                if (temp_v1_5 == 1) {
-                    var_v0 = 2;
-                    goto block_38;
-                }
-                if (temp_v1_5 != 0xE) {
-                    var_v0 = -1;
-                    if (temp_v1_5 != 0xF) {
-                        goto block_37;
+                {
+                    Motion *motion = work->motion;
+                    s32 flags = work->motionFlags;
+                    f32 start = 0.0f;
+                    u32 frames = motion->frames;
+
+                    if (start < 0.0f) {
+                        start = 0.0f;
                     }
-                    goto block_34;
+                    actor->unk2C = 0;
+                    actor->unk34 = flags;
+                    actor->unk30 = flags;
+                    actor->last = start;
+                    actor->frame = start;
+                    actor->motion = motion;
+                    actor->end = (f32)frames - 1.0f;
                 }
-                goto block_36;
-            }
-                var_v0 = -1;
-                if (temp_v1_4 == 7) {
-                *((s32 *) (((u8 *) var_s0) + 0xC)) = 1;
-                temp_v1_6 = *((s8 *) (((u8 *) (((*((s32 *) (((u8 *) arg0) + 0x78))) * 0x50) + gItems)) + 0x3E));
-                if (temp_v1_6 == 0x12) {
-                    block_34:
-                    *((s32 *) (((u8 *) var_s0) + 8)) = 0;
+                actor->unk34 = 0;
+                actor->last = actor->end;
+                if (data->character == 1) {
+                work->busy = 1;
+                if (gItems[actor->move].kind == 1) {
+                    work->sound = 2;
+                } else
+                    if (gItems[actor->move].kind == 0xE) {
+                    work->sound = 1;
+                } else
+                    if (gItems[actor->move].kind == 0xF) {
+                    work->sound = 0;
                 } else {
-                    var_v0 = -1;
-                    if (temp_v1_6 == 0x13) {
-                        block_36:
-                        *((s32 *) (((u8 *) var_s0) + 8)) = 1;
-                    } else {
-                        goto block_37;
-                    }
+                    work->busy = 0;
+                    work->sound = -1;
+                }
+            } else
+                if (data->character == 7) {
+                work->busy = 1;
+                if (gItems[actor->move].kind == 0x12) {
+                    work->sound = 0;
+                } else
+                    if (gItems[actor->move].kind == 0x13) {
+                    work->sound = 1;
+                } else {
+                    work->busy = 0;
+                    work->sound = -1;
                 }
             } else {
-                block_37:
-                *((s32 *) (((u8 *) var_s0) + 0xC)) = 0;
-                block_38:
-                *((s32 *) (((u8 *) var_s0) + 8)) = var_v0;
+                work->busy = 0;
+                work->sound = -1;
             }
-                *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
+                actor->step++;
             case 1:
-                if ((*((s32 *) (((u8 *) var_s0) + 8))) >= 0) {
-                func_001537E0(arg0);
+                if (work->sound >= 0) {
+                func_001537E0(actor);
             }
-                if (KeyListFind((s32) arg0, 3, 0) != 0) {
-                *((f32 *) (((u8 *) arg0) + 0x3C)) = 0.0f;
+                if (KeyListFind(actor, 3, 0)) {
+                actor->unk3C = 0.0f;
             }
-                if ((*((s32 *) (((u8 *) var_s0) + 0xC))) == 0) {
-                if ((*((f32 *) (((u8 *) arg0) + 0x3C))) == 0.0f) {
-                    *((s32 *) temp_new) = 0;
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
-                    return;
+                if ((work->busy == 0) && (actor->unk3C == 0.0f)) {
+                actor->unk4C = 0;
+                actor->step++;
+            }
+                break;
+            case 2:
+                if (actor->unk4C == 1) {
+                if (work->sound >= 0) {
+                    u8 *entry = PackEntry(D_00161874, 0);
+                    BattleFree(func_0010F748(&entry));
+                    func_0011BA20(actor->index);
+                    func_0010D5D8(&data->unk8, &data->unk30, data->unk28);
+                    func_0010F7F0(&entry, data->unk30);
+                    func_0010DB98(data->unk30, data->model->unk4);
+                    func_0010D5D8(&data->unk8, &data->unk30, data->unk28);
                 }
+            } else
+                if (actor->unk4C == 2) {
+                if (work->sound >= 0) {
+                    Model *model;
+                    (*((void (**)(void *)) 0x100A14))(actor->texture);
+                    model = data->model;
+                    (*((void (**)(u32, u8 *, s32, s32)) 0x1008C8))(model->unk4, PackEntry(D_00161874, 1) + 0x20, 0x40000000, 0);
+                    do {
+                    }
+                    while (0);
+                    BattleFree(D_00161874);
+                }
+                actor->step++;
+                actor->unk3C = 0.5f;
+            }
+                break;
+            case 3:
+                if (actor->frame == actor->last) {
+                {
+                    Motion *motion = data->motion;
+                    s32 flags = data->motionFlags;
+                    u32 frames = motion->frames;
+                    f32 start = 0.0f;
+                    if (start < 0.0f) {
+                        start = 0.0f;
+                    }
+                    actor->unk30 = flags;
+                    actor->frame = start;
+                    do {
+                    }
+                    while (0);
+                    actor->motion = motion;
+                    actor->unk34 = flags;
+                    actor->last = start;
+                    actor->end = ((f32) frames) - 1.0f;
+                }
+                actor->charge = 1;
+                actor->unkC8 = D_00161B00[data->character - 1].weight * 0.0001f;
+                actor->goal = actor->position;
+                func_0011A2C8(actor, 0x80);
+                func_0011A400(actor->index);
+                CameraStart(1, 0x40, 0, 0);
+                BattleFree(work->motion);
+                BattleFree((void *) work->motionFlags);
+                BattleFree(actor->work);
             }
                 break;
         }
