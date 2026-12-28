@@ -29,8 +29,8 @@ typedef struct  {
     u8 unk20[4];
     s32 count;
     s32 unk28[4];
-    s32 choice;
     f32 marks[4];
+    s32 choice;
     Box boxes[2];
 } Menu;
 typedef struct  {
@@ -81,8 +81,8 @@ void func_00143348(void) {
     box->colors[2] = (box->colors[3] = 0xA04020A0);
     box->y = 144.0f;
     box->unk10 = 0;
-    box->unk18 = 0;
     box = &menu->boxes[1];
+    box->unk18 = 0;
     box->width = 272.0f;
     box->colors[2] = 0xA04020A0;
     box->height = 144.0f;
@@ -90,8 +90,8 @@ void func_00143348(void) {
     box->y = 160.0f;
     box->unk14 = -1.8f;
     box->unk18 = 5;
+    box->colors[1] = 0xE0000020;
     box->colors[0] = 0xE0000020;
     box->unk10 = 0;
-    box->colors[1] = 0xE0000020;
     box->colors[3] = 0xA04020A0;
 }

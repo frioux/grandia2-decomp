@@ -6,12 +6,10 @@ typedef struct {
 } Vec;
 
 typedef struct {
-//P
     u8 unk0[0x3C];
     s32 unk74;
     u8 unk40[0x34];
     u32 *unk3C;
-//E
 } Record;
 
 typedef struct {

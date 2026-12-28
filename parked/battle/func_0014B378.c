@@ -34,8 +34,8 @@ typedef struct  {
     u8 unk34[0x18];
     u8 skill;
     u8 unk4D[0x1A];
-    u8 unk67;
     u8 unk68;
+    u8 unk67;
     u8 unk69[3];
 } Sheet;
 typedef struct  {
@@ -93,11 +93,13 @@ void func_0014B378(Actor *actor, Member *member) {
         sheet->sp = 0;
         sheet->stats[0] = 0;
         new_var = 1;
+//P
         sheet->stats[new_var] = 0;
         sheet->stats[2] = 0;
         sheet->stats[3] = 0;
         sheet->stats[4] = 0;
         sheet->stats[5] = 0;
+//E
         row = D_00161B08[member->id - new_var];
         while (exp >= row->exp) {
             row++;

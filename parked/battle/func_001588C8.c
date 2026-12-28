@@ -33,13 +33,13 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0x28];
+    s32 marks;
     Motion *motion;
     s32 events;
-    s32 marks;
     s32 marks2;
-    f32 frame;
-    f32 speed;
     f32 last;
+    f32 speed;
+    f32 frame;
     f32 end;
     u8 unk48[0xC];
     s32 step;
@@ -66,8 +66,8 @@ void func_001588C8(Actor *actor) {
             Motion *motion = data->motion;
 
             actor->motion = motion;
-            actor->events = data->events;
             actor->marks = data->marks;
+            actor->events = data->events;
             actor->marks2 = data->marks;
             actor->frame = actor->last = 0.0f;
             actor->end = motion->frames - 1.0f;
@@ -89,8 +89,8 @@ void func_001588C8(Actor *actor) {
     case 1:
         func_0010C1B0(actor);
         if (actor->charge <= 0.0f) {
-            actor->charge = 0.0f;
             actor->rate = 0.0f;
+            actor->charge = 0.0f;
             func_0011A2C8(actor, 0xA5);
         }
         break;
