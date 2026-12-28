@@ -1,12 +1,12 @@
-/* Score 3416: 5 instructions shorter than the disc. */
+/* Score 2873: 5 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 
 typedef struct {
     f32 x;
     f32 y;
-    u16 name; /* texture of the skill's name */
-    s16 mode; /* 1: with the mark; 2: with the mark and the next cost */
+    u16 name;
+    s16 mode;
     s16 mark;
 } SkillPlace;
 
@@ -23,7 +23,7 @@ typedef struct {
 typedef struct {
     s8 skill;
     s8 rank;
-    s8 need; /* ranks taken before this one opens */
+    s8 need;
     s8 unk3;
 } Step;
 
@@ -42,7 +42,7 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0x44];
-    s32 tree; /* -1: none */
+    s32 tree;
     u8 unk48[8];
 } Item;
 
@@ -59,7 +59,6 @@ extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXLIST D_002397D8;
 extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
 
-/* one skill's row: its name, its ranks and what the next one costs */
 void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     NJS_SPRITE sprite;
     Number number;
@@ -70,7 +69,6 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     NJS_TEXANIM bar;
     s32 total;
     s32 i;
-
     item = &items[id];
     items = D_0023A368;
     number.padding = 1;
@@ -79,8 +77,11 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     skill = D_0023A384;
     number.pri = -16.0f;
     tree = D_0023A378;
-    if (item->tree != -1) {
-        tree = &D_0023A378[((u8 *)items + item->tree)[0x1A]];
+    if (item->tree != (-1)) {
+        tree = &D_0023A378[(((u8 *) items) + item->tree)[0x1A]];
+        do {
+        }
+        while (0);
         total = 0;
         for (i = 0; i < 6; i++) {
             total += tree->step[i].rank;
@@ -97,15 +98,21 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     sprite.tlist = &D_002397D8;
     sprite.tanim = D_00237A60;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-    if (item->tree == -1) {
-        return;
+    do {
+        if (item->tree == (-1)) {
+            return;
+        }
     }
+    while (0);
     sprite.tlist = &D_002397D0;
     if (total < tree->step[level].need) {
         if (place->mode == 2) {
             sprite.p.y = place->y + 24.0f;
             sprite.p.x = place->x + 216.0f;
             bar = D_00240E40;
+            do {
+            }
+            while (0);
             sprite.tlist = &D_002397C0;
             sprite.tanim = &bar;
             for (i = 0; i < 4; i++) {
@@ -135,21 +142,22 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
             DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         }
     }
-    if (place->mode != 0 && place->mark != -1) {
+    if ((place->mode != 0) && (place->mark != (-1))) {
         sprite.tlist = &D_002397D0;
         sprite.tanim = D_00241D60;
-        sprite.p.x = place->x + 240.0f - 12.0f;
+        sprite.p.x = (place->x + 240.0f) - 12.0f;
         sprite.p.y = place->y;
         DrawSprite2D(&sprite, place->mark, -16.0f, 0x22);
     }
-    if (place->mode == 2 && tree->step[level].rank != 5) {
+    if ((place->mode == 2) && (tree->step[level].rank != 5)) {
         sprite.p.x = place->x + 216.0f;
         sprite.p.y = place->y + 24.0f;
         number.value = skill->cost[tree->step[level].rank];
         number.digits = 4;
         if (skill->color == 1) {
             number.color = skill->color;
-        } else if (skill->color == 2) {
+        } else
+            if (skill->color == 2) {
             number.color = skill->color;
         }
         func_001BE838(&sprite, &number);

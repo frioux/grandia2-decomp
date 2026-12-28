@@ -1,4 +1,4 @@
-/* Score 1830: 2 instructions shorter than the disc. */
+/* Score 1685: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -20,15 +20,13 @@ typedef struct {
     u8 unk0[0x17];
     s8 help;
     u8 unk18[0x54];
-} SkillInfo; /* 108 bytes */
+} SkillInfo;
 
 typedef struct {
     u8 unk0[0x60];
     s32 page;
     s32 line;
 } MenuState;
-
-#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
 
 extern Layout D_002405F8;
 extern Icons D_002406C0;
@@ -40,7 +38,7 @@ extern SkillInfo *D_0023A37C;
 extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXANIM D_00237D18[];
 extern u16 D_002397EC;
-extern s32 D_00246814; /* the screen drawn last */
+extern volatile s32 D_00246814;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 extern void func_001BBBC8(s32 n, f32 x, f32 y);
 extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
@@ -49,7 +47,6 @@ extern void func_001BF0A0(MenuWindow *window, s32 style);
 extern void func_001BF8F8(MenuWindow *window, s32 style);
 extern void func_001BFD38(MovingWindow *window, s32 style);
 
-/* the skill screen: its title, the page icons and the help under the list */
 void func_001B1288(void) {
     Layout layout = D_002405F8;
     NJS_SPRITE sprite;
@@ -61,7 +58,6 @@ void func_001B1288(void) {
     s32 member;
     s32 line;
     s32 i;
-
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.ang = 0;
@@ -71,65 +67,70 @@ void func_001B1288(void) {
     sprite.tlist = &D_002397D0;
     line = D_002372C0.line;
     windows = D_0023848C;
-    info = D_0023A37C;
     member = D_002373A0[D_002372C0.page];
+    info = D_0023A37C;
     icons = D_002406C0;
-    if (D_002397EC != 0x4000 || D_00246814 != D_002397EC) {
+    if ((D_002397EC != 0x4000) || (D_00246814 != D_002397EC)) {
         func_001BBD20(4, 32.0f, 40.0f);
         func_001BBC70(D_00237D18, 1, 70.0f, 44.0f);
         sprite.tlist = &D_002397D0;
     }
+    do {
+    }
+    while (0);
     D_00246814 = D_002397EC;
     if ((D_002397EC & 0xF0) == 0) {
         sprite.tanim = D_00237D18;
         sprite.p.x = 70.0f;
         sprite.p.y = 48.0f;
         for (i = 0; i < 3; i++) {
-            sprite.p.x = i * 48 + 328.0f;
+            sprite.p.x = (i * 48) + 328.0f;
             DrawSprite2D(&sprite, icons.icon[i] + 2, -16.0f, 0x22);
         }
     }
     switch (D_002397EC) {
-    case 0x4010: {
-        Skill *skill;
-
-        set += member * 24 + 0x18;
-        skill = (Skill *)set + line;
-        info += skill->kind;
-        if (ScriptVarCompare(1, 8, skill->flag, 3) != 0) {
-            func_001BBBC8(info->help, 40.0f, 408.0f);
+        case 0x4010: {
+            Skill *skill;
+            set += (member * 24) + 0x18;
+            skill = ((Skill *) set) + line;
+            info += skill->kind;
+            if (ScriptVarCompare(1, 8, skill->flag, 3) != 0) {
+                func_001BBBC8(info->help, 40.0f, 408.0f);
+            }
+            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
+            do {
+            }
+            while (0);
+            moving.window.y += 40.0f;
+            moving.window.height = 0;
+            func_001BFD38(&moving, 0);
+            break;
         }
-        sysMemcpy(&moving, &windows[1], sizeof(MovingWindow));
-        moving.window.y += 40.0f;
-        moving.window.height = 0;
-        func_001BFD38(&moving, 0);
-        break;
-    }
-    case 0x4110:
-        sysMemcpy(&moving, &windows[1], sizeof(MovingWindow));
-        moving.window.y += 40.0f;
-        moving.window.height = 0;
-        func_001BFD38(&moving, 0);
-        sysMemcpy(&moving, &windows[2], sizeof(MovingWindow));
-        moving.window.y += 64.0f;
-        moving.window.height = 0;
-        func_001BFD38(&moving, 0);
-        break;
-    case 0x4000:
-    case 0x4100:
-    case 0x4200:
-        func_001BF0A0(&layout.windows[0], 0);
-        func_001BF8F8(&layout.windows[3], 0);
-        break;
-    case 0x4210:
-        sysMemcpy(&moving, &windows[1], sizeof(MovingWindow));
-        moving.window.y += 40.0f;
-        moving.window.height = 0;
-        func_001BFD38(&moving, 0);
-        sysMemcpy(&moving, &windows[2], sizeof(MovingWindow));
-        moving.window.y += 64.0f;
-        moving.window.height = 0;
-        func_001BFD38(&moving, 0);
-        break;
+        case 0x4110:
+            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
+            moving.window.y += 40.0f;
+            moving.window.height = 0;
+            func_001BFD38(&moving, 0);
+            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[2], sizeof(MovingWindow));
+            moving.window.y += 64.0f;
+            moving.window.height = 0;
+            func_001BFD38(&moving, 0);
+            break;
+        case 0x4000:
+        case 0x4100:
+        case 0x4200:
+            func_001BF0A0(&layout.windows[0], 0);
+            func_001BF8F8(&layout.windows[3], 0);
+            break;
+        case 0x4210:
+            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
+            moving.window.y += 40.0f;
+            moving.window.height = 0;
+            func_001BFD38(&moving, 0);
+            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[2], sizeof(MovingWindow));
+            moving.window.y += 64.0f;
+            moving.window.height = 0;
+            func_001BFD38(&moving, 0);
+            break;
     }
 }

@@ -1,6 +1,7 @@
-/* Score 919: the screen with the experience gauge. 8 bytes short: the disc
+/* Score 799: the screen with the experience gauge. 8 bytes short: the disc
  * keeps separate argument setup in the two branches that place the button
  * marks; two saved registers are swapped. */
+#pragma cc 991111-01
 #include "common.h"
 #include "field_draw.h"
 

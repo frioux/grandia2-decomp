@@ -1,7 +1,7 @@
-/* Score 570: right length; registers, operands or order differ. */
+/* Score 550: right length; registers, operands or order differ. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 id;
     u8 kind;
     u16 unk2;
@@ -10,15 +10,18 @@ typedef struct  {
     u8 unk7;
     u16 unk8;
 } Use1C84F8;
-typedef struct  {
+
+typedef struct {
     s8 skill;
     s8 level;
     u8 pad2[2];
 } Slot1C84F8;
-typedef struct  {
+
+typedef struct {
     Slot1C84F8 slot[18];
 } Set1C84F8;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x14];
     s16 cost;
     u8 id;
@@ -33,7 +36,8 @@ typedef struct  {
     s16 power;
     u8 pad44[0x28];
 } Skill1C84F8;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x22];
     s16 mp;
     u8 pad24[2];
@@ -44,9 +48,11 @@ typedef struct  {
     u8 status;
     u8 pad68[4];
 } Member1C84F8;
-typedef struct  {
+
+typedef struct {
     s32 v[8];
 } Stats1C84F8;
+
 extern Set1C84F8 *D_0023A374;
 extern Member1C84F8 *D_0023A360;
 extern Skill1C84F8 *D_0023A37C;
@@ -71,7 +77,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
     }
     if (slot < 0x3D) {
         if ((D_002397EC & 0xF000) != 0x4000) {
-            cost = (s32) (*((f32 (**)(f32)) 0x10193C))((skill->cost * func_001CA070(who, 0)) + 0.001f);
+            cost = (s32) (*(f32 (**)(f32))0x10193C)((skill->cost * func_001CA070(who, 0)) + 0.001f);
         } else {
             cost = skill->cost;
         }
@@ -82,11 +88,11 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
             if (target != (-1)) {
                 use.id = skill->id;
                 use.kind = skill->kind;
-                use.unk2 = skill->unk18 + member->unk32;
+                use.unk2 = member->unk32 + skill->unk18;
                 use.unk4 = skill->unk1A;
                 use.unk6 = skill->unk30;
                 use.unk7 = skill->unk36;
-                (*((s32 (**)(Stats1C84F8 *, s32, s32)) 0x10199C))(&stats, 0, sizeof(Stats1C84F8));
+                (*(s32 (**)(Stats1C84F8 *, s32, s32))0x10199C)(&stats, 0, sizeof(Stats1C84F8));
                 func_001C8E60(member, &stats);
                 book = set->slot[slot].skill;
                 if (book < 5) {
@@ -128,7 +134,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
         while (0);
     } else {
         if ((D_002397EC & 0xF000) != 0x4000) {
-            cost = (s32) (*((f32 (**)(f32)) 0x10193C))((skill->cost * func_001CA070(who, 1)) + 0.001f);
+            cost = (s32) (*(f32 (**)(f32))0x10193C)((skill->cost * func_001CA070(who, 1)) + 0.001f);
         } else {
             cost = skill->cost;
         }

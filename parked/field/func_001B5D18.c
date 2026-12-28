@@ -1,4 +1,4 @@
-/* Score 1340: the list of saved games, with each one's place, time and
+/* Score 1320: the list of saved games, with each one's place, time and
  * party. Same size; hoisted addresses and registers differ. */
 #include "common.h"
 #include "field_draw.h"
@@ -112,6 +112,9 @@ void func_001B5D18(void) {
             who = D_002373A0[i];
             level = D_0023A360[who].level;
         }
+        do {
+        }
+        while (0);
         pos.x = (windows.window[0].x + 48.0f) + (i * 132.0f);
         pos.y = windows.window[0].y + 240.0f;
         func_001B4FD0(pos, i, who, level);

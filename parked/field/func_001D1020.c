@@ -1,7 +1,7 @@
-/* Score 2603: 5 instructions longer than the disc. */
+/* Score 2530: 5 instructions longer than the disc. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 pad0[8];
     f32 pos[3];
     u8 pad14[0x1E];
@@ -15,7 +15,8 @@ typedef struct  {
     u8 pad4C[4];
     f32 moveZ;
 } Model1D1020;
-typedef struct  {
+
+typedef struct {
     u8 pad0[6];
     u16 lock;
     u16 flags;
@@ -24,16 +25,19 @@ typedef struct  {
     s32 heading;
     Model1D1020 *model;
 } Obj1D1020;
-typedef struct  {
+
+typedef struct {
     u8 pad0[5];
     s8 kind;
     u8 pad6[6];
     Model1D1020 *model;
 } Thing1D1020;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x10];
     u32 pressed;
 } Pad1D1020;
+
 extern s32 D_00238B08;
 extern Pad1D1020 *gFieldPad;
 extern s32 D_00246D64;
@@ -52,10 +56,10 @@ extern s32 func_001D1DF0(f32 *at, Thing1D1020 *box);
 extern s32 func_001D2078(f32 *at, Thing1D1020 *box);
 extern s32 func_001D1B78(f32 *at, Thing1D1020 *box);
 extern s32 func_001CEC80(f32 x, f32 z);
-extern void func_001F7810(Obj1D1020 *o, f32 *v, s32 arg2, f32 arg3);
+extern s32 func_001F7810(Obj1D1020 *o, f32 *v, s32 arg2, f32 arg3);
 extern s32 func_00216D88(Model1D1020 *model);
 extern s32 SndAlloc(s32 id);
-extern void SndPlayAt(s32 voice, s32 id, f32 *pos);
+extern s32 SndPlayAt(s32 voice, s32 id, f32 *pos);
 
 void func_001D1020(Obj1D1020 *o) {
     f32 v[4];
@@ -167,7 +171,7 @@ void func_001D1020(Obj1D1020 *o) {
             if (func_001D2078(p, D_00246D84) != 0) {
                 func_001D1B78(p, D_00246D84);
                 if (0.001f < (__builtin_fabsf(p[0]) + __builtin_fabsf(p[2]))) {
-                    len = (*((f32 (**)(f32)) 0x101994))((p[0] * p[0]) + (p[2] * p[2]));
+                    len = (*(f32 (**)(f32))0x101994)((p[0] * p[0]) + (p[2] * p[2]));
                     o->vel[0] = D_00246D74[0] * len;
                     o->vel[2] = D_00246D7C * len;
                     m = D_00246D68;
@@ -181,12 +185,18 @@ void func_001D1020(Obj1D1020 *o) {
                     }
                 }
             }
-            D_00238B08 = 3;
+            do {
+                D_00238B08 = 3;
+            }
+            while (0);
             D_00246D64 = 0;
         } else {
             o->vel[2] = 0.0f;
             o->vel[0] = 0.0f;
-            o->vel[1] = 0.0f;
+            do {
+                o->vel[1] = 0.0f;
+            }
+            while (0);
         }
             break;
         case 3:

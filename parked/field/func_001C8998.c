@@ -1,7 +1,7 @@
-/* Score 6970: 12 instructions shorter than the disc, jump table differs. */
+/* Score 6345: 12 instructions shorter than the disc, jump table differs. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 pad0[0x28];
     u16 baseHp;
     u16 baseMp;
@@ -18,14 +18,16 @@ typedef struct  {
     s8 bonus[5];
     u8 ward;
 } Member1C8998;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x3A];
     u8 type;
     u8 pad3B[9];
     u32 data;
     u8 pad48[8];
 } Item1C8998;
-typedef struct  {
+
+typedef struct {
     u8 pad0[2];
     u16 hp;
     u16 mp;
@@ -35,10 +37,12 @@ typedef struct  {
     u8 bonus[5];
     u8 ward;
 } Gear1C8998;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x24];
     s8 count[1];
 } Pack1C8998;
+
 extern Item1C8998 *D_0023A368;
 extern Pack1C8998 *D_0023A358;
 
@@ -135,10 +139,13 @@ Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
     m->sp = (sp = m->baseSp);
     m->ap = (ap = m->baseAp);
     b0 = 0;
+    b4 = 0;
     b1 = 0;
+    do {
+    }
+    while (0);
     b2 = 0;
     b3 = 0;
-    b4 = 0;
     m->bonus[0] = 0;
     m->bonus[4] = 0;
     m->bonus[1] = 0;
@@ -173,6 +180,9 @@ Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
             }
             while (0);
             m->hp = hp;
+            do {
+            }
+            while (0);
             mp += gear->mp;
             m->mp = mp;
             sp += gear->sp;
@@ -180,11 +190,20 @@ Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
             ap += gear->ap;
             m->ap = ap;
             if (i != 0) {
-                b0 += gear->bonus[0];
+                do {
+                    b0 += gear->bonus[0];
+                }
+                while (0);
+                do {
+                }
+                while (0);
                 m->bonus[0] = b0;
                 b4 += gear->bonus[4];
                 m->bonus[4] = b4;
-                b1 += gear->bonus[1];
+                do {
+                    b1 += gear->bonus[1];
+                }
+                while (0);
                 m->bonus[1] = b1;
                 b2 += gear->bonus[2];
                 m->bonus[2] = b2;
@@ -213,31 +232,46 @@ Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
     if (b0 < (-10)) {
         m->bonus[0] = -10;
     }
-    if (b4 > 10) {
-        m->bonus[4] = 10;
-        b4 = 10;
+    do {
+        if (b4 > 10) {
+            m->bonus[4] = 10;
+            b4 = 10;
+        }
     }
+    while (0);
     if (b4 < (-10)) {
         m->bonus[4] = -10;
     }
-    if (b1 > 10) {
-        m->bonus[1] = 10;
-        b1 = 10;
+    do {
+        do {
+            if (b1 > 10) {
+                m->bonus[1] = 10;
+                b1 = 10;
+            }
+        }
+        while (0);
     }
+    while (0);
     if (b1 < (-10)) {
         m->bonus[1] = -10;
     }
-    if (b2 > 10) {
-        m->bonus[2] = 10;
-        b2 = 10;
+    do {
+        if (b2 > 10) {
+            m->bonus[2] = 10;
+            b2 = 10;
+        }
     }
+    while (0);
     if (b2 < (-10)) {
         m->bonus[2] = -10;
     }
-    if (b3 > 10) {
-        m->bonus[3] = 10;
-        b3 = 10;
+    do {
+        if (b3 > 10) {
+            m->bonus[3] = 10;
+            b3 = 10;
+        }
     }
+    while (0);
     if (b3 < (-10)) {
         m->bonus[3] = -10;
     }

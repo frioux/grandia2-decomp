@@ -1,4 +1,4 @@
-/* Score 1880: right length; registers, operands or order differ. */
+/* Score 1145: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -26,8 +26,6 @@ typedef struct {
     s32 cursor;
 } MenuState;
 
-#define njSetTextureColor ((void (*)(u32, s32))*(s32 *)0x1009E0)
-
 extern Faces D_002408B8;
 extern MenuAnims D_00240948;
 extern NJS_TEXLIST D_002397B8;
@@ -42,7 +40,6 @@ extern u16 D_002397EC;
 extern void func_001BBEA8(s32 width, s32 height, f32 x, f32 y);
 extern void func_001B45F0(s32 chosen);
 
-/* the list of who to look at: the whole party and each member, then the chosen screen */
 void func_001B40B0(void) {
     NJS_SPRITE sprite;
     Faces faces = D_002408B8;
@@ -54,11 +51,10 @@ void func_001B40B0(void) {
     s32 member;
     Chara *chara;
     s32 i;
-
     cursor = D_002372C0.cursor;
     party = D_0023A358;
     window = D_0023848C;
-    njSetTextureColor(0x89000002, 0);
+    ((void (*)(u32, s32)) (*((s32 *) 0x1009E0)))(0x89000002, 0);
     sprite.tlist = &D_002397D0;
     sprite.tanim = anims.anim;
     sprite.sx = 1.0f;
@@ -66,7 +62,7 @@ void func_001B40B0(void) {
     sprite.sy = 1.0f;
     sprite.ang = 0;
     if (window->window.unk0 != 0) {
-        func_001BBEA8(128, 32, window->window.x + 96.0f, window->window.y + cursor * 40);
+        func_001BBEA8(128, 32, window->window.x + 96.0f, window->window.y + (cursor * 40));
         if (D_002397EC == 0x6000) {
             for (i = 0; i < 5; i++) {
                 pri[i] = -16.0f;
@@ -90,32 +86,35 @@ void func_001B40B0(void) {
         DrawSprite2D(&sprite, (party->style & 0xF) + 2, pri[0], 0x22);
         for (i = 0; i < D_0023739C; i++) {
             sprite.p.x = window->window.x;
-            sprite.p.y = window->window.y + (i + 1) * 40;
+            sprite.p.y = window->window.y + ((i + 1) * 40);
             member = D_002373A0[i];
             chara = &D_0023A360[member];
             sprite.tlist = &D_002397B8;
             sprite.tanim = faces.anim;
-            faces.anim[member].texid = i;
+            do {
+                faces.anim[member].texid = i;
+            }
+            while (0);
             DrawSprite2D(&sprite, member, pri[i + 1], 0x22);
             sprite.p.x = window->window.x + 96.0f;
             sprite.tlist = &D_002397D0;
             sprite.tanim = anims.anim;
-            sprite.p.y = window->window.y + (i + 1) * 40;
+            sprite.p.y = window->window.y + ((i + 1) * 40);
             DrawSprite2D(&sprite, (chara->style & 0xF) + 2, pri[i + 1], 0x22);
         }
     }
     switch (D_002397EC) {
-    case 0x6000:
-        func_001B45F0(0);
-        break;
-    case 0x6100:
-        func_001B45F0(0x10);
-        break;
-    case 0x6110:
-        func_001B45F0(0x11);
-        break;
-    case 0x6200:
-        func_001B45F0(0x20);
-        break;
+        case 0x6000:
+            func_001B45F0(0);
+            break;
+        case 0x6100:
+            func_001B45F0(0x10);
+            break;
+        case 0x6110:
+            func_001B45F0(0x11);
+            break;
+        case 0x6200:
+            func_001B45F0(0x20);
+            break;
     }
 }
