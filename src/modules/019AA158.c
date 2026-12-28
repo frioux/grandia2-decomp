@@ -1,4 +1,3 @@
-/* score 2765 (5480 bytes, disc 5528); o0.py's reading, not yet hand-finished */
 #include "common.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
@@ -406,17 +405,17 @@ void func_019AA158(s32 a0) {
                 (*(s32 (**)(s32, s32))D_001015C0)(*(s32 *)(*(s32 *)D_00108318), 4);
                 v10 = 0;
                 while (v10 < 8) {
-                    ((struct { s32 e[1]; } *)&v20)->e[v10] = 0;
+                    ((struct { s32 e[256]; } *)v20)->e[v10] = 0;
                     v10 = (v10 + 1);
                 }
                 v10 = 8;
                 while (v10 < 16) {
-                    ((struct { f32 e[1]; } *)&v20)->e[v10] = (((f32)(v10 - 8)) / 8.0f);
+                    ((struct { f32 e[256]; } *)v20)->e[v10] = (((f32)(v10 - 8)) / 8.0f);
                     v10 = (v10 + 1);
                 }
                 v10 = 16;
                 while (v10 < 0x100) {
-                    ((struct { f32 e[1]; } *)&v20)->e[v10] = 1.0f;
+                    ((struct { f32 e[256]; } *)v20)->e[v10] = 1.0f;
                     v10 = (v10 + 1);
                 }
                 (*(s32 (**)(s32, s32, s32))D_001015AC)(*(s32 *)(*(s32 *)D_00108318), 0, ((u8 *)v20));
@@ -469,20 +468,20 @@ void func_019AA158(s32 a0) {
                     v10 = 0;
                     while (v10 < 4) {
                         ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v10].a = v10;
-                        ((struct { f32 e[1]; } *)&v20)->e[v10] = (((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f);
+                        ((struct { f32 e[256]; } *)v20)->e[v10] = (((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f);
                         v10 = (v10 + 1);
                     }
                     v10 = 0;
                     while (v10 < 3) {
                         v420 = (v10 + 1);
                         while (v420 < 4) {
-                            if (((struct { f32 e[1]; } *)&v20)->e[v10] < ((struct { f32 e[1]; } *)&v20)->e[v420]) {
+                            if (((struct { f32 e[256]; } *)v20)->e[v10] < ((struct { f32 e[256]; } *)v20)->e[v420]) {
                                 v424 = ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v10].a;
                                 ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v10].a = ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v420].a;
                                 ((struct { u8 pad[72]; struct { s32 a; } e[1]; } *)v4)->e[v420].a = v424;
-                                v428 = ((struct { f32 e[1]; } *)&v20)->e[v10];
-                                ((struct { f32 e[1]; } *)&v20)->e[v10] = ((struct { f32 e[1]; } *)&v20)->e[v420];
-                                ((struct { f32 e[1]; } *)&v20)->e[v420] = v428;
+                                v428 = ((struct { f32 e[256]; } *)v20)->e[v10];
+                                ((struct { f32 e[256]; } *)v20)->e[v10] = ((struct { f32 e[256]; } *)v20)->e[v420];
+                                ((struct { f32 e[256]; } *)v20)->e[v420] = v428;
                             }
                             v420 = (v420 + 1);
                         }
