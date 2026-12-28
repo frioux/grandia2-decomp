@@ -1,0 +1,154 @@
+#include "common.h"
+
+typedef struct OccEntry {
+    s16 timer;
+    s16 state;
+    u8 pad4[0x12];
+    u16 flags;
+    u8 pad18[8];
+} OccEntry;
+
+typedef struct OccExit {
+    u8 pad0[4];
+    s16 type;
+    s16 time;
+    s16 dir;
+    u8 padA[2];
+    f32 x;
+    f32 z;
+    s8 snd1;
+    s8 snd2;
+    s16 wait;
+    s16 count;
+} OccExit;
+
+typedef struct ExitModel {
+    u8 pad0[8];
+    f32 pos[3];
+} ExitModel;
+
+typedef struct ExitChr {
+    u8 pad0[0x14];
+    f32 vel[3];
+    u8 pad20[4];
+    ExitModel *model;
+} ExitChr;
+
+extern s32 D_00239424;
+
+void func_001E3F18(OccEntry *);
+ExitChr *func_001CEE38(s32);
+s32 func_001F33D8(s16, s16, s32);
+void func_001F7BE0(void);
+s32 func_002075C0(s32, s32, s32);
+void func_0020D248(s32);
+void func_001F7A48(s32, s32);
+void func_001F7AB0(s32, f32);
+s32 SndAlloc(s32);
+void SndPlay(s32, s32);
+void func_00207688(s32, s32);
+void func_001F78D0(ExitChr *, f32 *, s32, f32);
+
+void func_001E7B30(OccEntry *o) {
+    OccExit *s = (OccExit *)((u8 *)(o) + 0x20);
+    ExitChr *e;
+    s32 type;
+    s32 time;
+    f32 pos[3];
+
+    if (D_00239424 < 10) {
+        func_001E3F18(o);
+        return;
+    }
+    e = func_001CEE38(0);
+    func_001F33D8(1, 0xC5, 1);
+    func_001F7BE0();
+    s->snd1 = 0;
+    s->snd2 = 0;
+    if (o->flags & 0x400) {
+        if (func_002075C0(0x19, 2, 1) != 0) {
+            func_001F33D8(1, 0xCD, 0);
+            s->snd1 = 1;
+        }
+        if (func_002075C0(0x19, 1, 1) != 0) {
+            func_001F33D8(1, 0xCE, 0);
+            s->snd2 = 1;
+            func_0020D248(9);
+        }
+    } else {
+        s->snd1 = 0;
+        s->snd2 = 0;
+    }
+    if (o->flags & 0x100) {
+        time = s->time;
+        type = s->type;
+    } else {
+        time = 0x1E;
+        type = 1;
+    }
+    o->timer = time + 2;
+    s->wait = time + 2;
+    s->count = 0;
+    switch (type) {
+    case 0:
+        break;
+    case 1:
+        func_001F7A48(0, 0);
+        func_001F7AB0(time, 1.0f);
+        break;
+    case 2:
+        func_001F7A48(0xFFFFFF, 0);
+        func_001F7AB0(time, 1.0f);
+        break;
+    case 3:
+        s->wait = 2;
+        SndPlay(SndAlloc(0xF), 0xF);
+        return;
+    }
+    func_00207688(0, 1);
+    e->vel[0] = 0;
+    e->vel[1] = 0;
+    e->vel[2] = 0;
+    pos[0] = e->model->pos[0];
+    pos[1] = e->model->pos[1];
+    pos[2] = e->model->pos[2];
+    switch (s->dir) {
+    case 1:
+        pos[2] -= 1000.0f;
+        break;
+    case 2:
+        pos[0] -= 1000.0f;
+        pos[2] -= 1000.0f;
+        break;
+    case 3:
+        pos[0] -= 1000.0f;
+        break;
+    case 4:
+        pos[0] -= 1000.0f;
+        pos[2] += 1000.0f;
+        break;
+    case 5:
+        pos[2] += 1000.0f;
+        break;
+    case 6:
+        pos[0] += 1000.0f;
+        pos[2] += 1000.0f;
+        break;
+    case 7:
+        pos[0] += 1000.0f;
+        break;
+    case 8:
+        pos[0] += 1000.0f;
+        pos[2] -= 1000.0f;
+        break;
+    case 9:
+        pos[0] = s->x;
+        pos[2] = s->z;
+        break;
+    case 0:
+        break;
+    }
+    if (s->dir != 0) {
+        func_001F78D0(e, pos, 0, 10.0f);
+    }
+}
