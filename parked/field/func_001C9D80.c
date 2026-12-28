@@ -1,9 +1,9 @@
-/* Score 2080: 4 instructions shorter than the disc. */
+/* Score 1895: the currency code is sign-extended at each use in the disc. */
 #include "common.h"
 
 typedef struct {
     u8 pad0[0x44];
-    s32 book;
+    u32 book;
     u8 pad48[8];
 } Item1C9D80;
 
@@ -53,8 +53,8 @@ s32 func_001C9D80(s16 id, s16 slot) {
     s32 level;
     u8 currency;
 
-    if (items[id].book == -1) {
-        return -1;
+    if (items[id].book == 0xFFFFFFFF) {
+        goto fail;
     }
     set = &sets[((Book1C9D80 *)((u8 *)items + items[id].book))->index];
     skill = &skills[set->slot[slot].skill];
@@ -64,16 +64,19 @@ s32 func_001C9D80(s16 id, s16 slot) {
     }
     level = set->slot[slot].level;
     if (level >= 5) {
-        return -1;
+        goto fail;
     }
-    currency = skill->currency;
+    do {
+        currency = skill->currency;
+    } while (0);
     if ((s8)currency == 1 && pack->points8 < skill->cost[level]) {
-        return -1;
+        goto fail;
     }
     if ((s8)currency == 2 && pack->pointsC < skill->cost[set->slot[slot].level]) {
-        return -1;
+        goto fail;
     }
     if (total < set->slot[slot].need) {
+    fail:
         return -1;
     }
     if ((s8)currency == 1) {
