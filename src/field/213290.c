@@ -1,4 +1,3 @@
-/* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
 
 extern s8 D_002397FE;
@@ -7,13 +6,12 @@ extern s32 D_0023AED4;
 extern s32 D_0024931C;
 extern s32 D_00249320;
 
-typedef struct  {
+typedef struct {
     u8 pad0[0x54];
     s32 pitch;
 } S213290;
 
-volatile long long func_00213290(s32 arg0, S213290 *arg1) {
-    int new_var;
+void func_00213290(s32 arg0, S213290 *arg1) {
     f32 rate = D_0023AEFC;
     if (D_002397FE == 1) {
         s32 max = D_00249320;
@@ -21,15 +19,16 @@ volatile long long func_00213290(s32 arg0, S213290 *arg1) {
         s32 mode = D_0023AED4;
         s32 step = (max - min) / rate;
         s32 v = arg1->pitch;
+        s32 d;
         if (mode == 1) {
-            v += ((max - v) > 0) * step;
-            new_var = max < v;
-            if (new_var) {
+            d = max - v;
+            v += (d > 0) * step;
+            if (max < v) {
                 v = max;
             }
         } else {
-            new_var = v - min;
-            if (new_var > 0) {
+            d = v - min;
+            if (d > 0) {
                 v -= step;
             }
             if (v < min) {

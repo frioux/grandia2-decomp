@@ -1,4 +1,3 @@
-/* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -38,10 +37,8 @@ extern void func_00216848(S21B808 *, s32, s32, f32, S23B040 *);
 extern void func_002148A8(f32 *, f32 *);
 extern S21B808Part *func_0021C850(S21B808 *, s32);
 extern s32 func_00214B68(f32 *, f32);
-extern f32 func_001DD530(f32 *);
 
-void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
-    float new_var;
+void func_0021B808(S21B808 *obj) {
     S21B808Model *model;
     S21B808Part *part;
     s32 index;
@@ -49,6 +46,7 @@ void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
     f32 v[4];
     f32 half;
     s32 visible;
+    f32 new_var2;
     if (obj == 0) {
         return;
     }
@@ -67,40 +65,32 @@ void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
     func_00214698(D_0023B040.to);
     func_00216848(obj, 1, index, time, &D_0023B040);
     func_00214658(D_0023B040.from);
-    index = 2;
     func_00214698(D_0023B040.to);
     v[0] = 0.0f;
     v[1] = 0.0f;
-    v[index] = 0.0f;
+    v[2] = 0.0f;
     v[3] = 1.0f;
     func_002148A8(v, v);
     part = func_0021C850(obj, 1);
     model->position[0] = v[0];
     model->unk18 = D_0023B058 + 0x8000;
-    model->position[1] = (v[1] - part->height) - 120.0f;
-    model->position[index] = v[index];
-    ((void (*)(void)) (*((s32 *) 0x10087C)))();
-    (*((s32 (**)(void)) 0x10080C))();
+    model->position[1] = v[1] - part->height;
+    model->position[2] = v[2];
+    ((void (*)(void)) (*((s32 *) 0x10080C)))();
+    ((s32 (*)(void)) (*((s32 *) 0x10087C)))();
     ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, model->position);
     ((void (*)(s32, s32, s32, s32)) (*((s32 *) 0x100920)))(0, model->unk14, model->unk18, model->unk1C);
     half = (obj->size * 0.025f) * 0.5f;
     ((s32 (*)(s32, f32, f32, f32)) (*((s32 *) 0x100938)))(0, half, half, half);
-    (*((s32 (**)(void)) 0x10080C))();
+    ((s32 (*)(void)) (*((s32 *) 0x10080C)))();
     v[0] = 0.0f;
     v[1] = 0.0f;
-    new_var = obj->size * 0.025f;
-    v[index] = 0.0f;
+    v[2] = 0.0f;
+    visible = func_00214B68(model->position, obj->size);
+    new_var2 = obj->size;
     model->scale[1] = 1.0f;
-    half = new_var;
-    half *= 0.5f;
-    model->scale[index] = (model->scale[0] = half);
-    if (useGround) {
-        f32 ground = func_001DD530(obj->from);
-        if (1) {
-        }
-        model->position[1] -= obj->from[1] - ground;
-    }
-    visible = func_00214B68(model->position, radius);
+    half = (new_var2 * 0.025f) * 0.5f;
+    model->scale[2] = (model->scale[0] = half);
     if (visible) {
         ((void (*)(S21B808Model *)) (*((s32 *) 0x1004A4)))(model);
     }

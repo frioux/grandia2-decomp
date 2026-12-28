@@ -1,5 +1,6 @@
-/* score 60 - near miss */
 #include "common.h"
+
+/* score 60 - near miss */
 
 typedef struct  {
     u8 pad0[4];
@@ -39,7 +40,6 @@ extern void func_0021AE98(s16 *, f32, f32);
 extern void func_0021A5E8(S2174F0Model *);
 
 void func_002174F0(S2174F0Node *node) {
-    S2174F0Node **new_var;
     S2174F0Model *model;
     s32 skip;
     s32 pushed;
@@ -60,24 +60,23 @@ void func_002174F0(S2174F0Node *node) {
         if (!(skip & 2)) {
             func_00214698(((u8 *) node) + 0x18);
         }
-        do {
-        }
-        while (0);
         if (!(skip & 4)) {
             D_0023AF10++;
             pushed = 1;
             func_002146B8(((u8 *) node) + 0x24);
         }
-        model = node->model;
-        D_0023AF60 = node->u;
-        D_0023AF64 = node->v;
+        {
+            f32 u = node->u;
+            f32 v = node->v;
+            D_0023AF60 = u;
+            D_0023AF64 = v;
+        }
         if (((u16) D_0023AF1C) & 0x80) {
-            new_var = &node;
-            if ((model != 0) && (model->keys != 0)) {
-                func_0021AE98(node->model->keys, (*new_var)->u, node->v);
-                model = node->model;
+            if (node->model != 0 && node->model->keys != 0) {
+                func_0021AE98(node->model->keys, D_0023AF60, D_0023AF64);
             }
         }
+        model = node->model;
         do {
             if ((!(skip & 8)) && (model != 0)) {
                 if (((model->depth == 0.0f) || (D_0023AF12 == 0)) || (D_0023AF28[D_0023AF10 & 1]((f32 *) (((u8 *) model) + 8), model->depth) != 0)) {

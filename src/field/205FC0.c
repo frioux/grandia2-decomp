@@ -1,4 +1,3 @@
-/* score 10 - operand order of one addu in the id copy loop */
 #include "common.h"
 
 typedef struct  {
@@ -11,11 +10,14 @@ typedef struct  {
     u8 unk35;
     u8 pad36[6];
 } S23A390;
-typedef struct  {
-    u8 pad0[0x9A];
+typedef struct {
     u8 id;
-    u8 pad9B[0x6C - 1];
+    u8 pad1[0x6B];
 } S205FC0Member;
+typedef struct {
+    u8 pad0[0x9A];
+    S205FC0Member members[8];
+} S205FC0Save;
 extern S23A390 *D_0023A390;
 extern u8 *D_0023A38C;
 extern s32 D_002395B8;
@@ -41,7 +43,7 @@ void func_00205FC0(void *unused, s32 slot) {
             s->unk2C = D_0023A38C[new_var];
             s->unk35 = D_0023A38C[0xD3E];
             for (i = 0; i < 8; i++) {
-                                s->ids[i] = D_0023A38C[0x9A + i * 0x6C];
+                                s->ids[i] = ((S205FC0Save *) D_0023A38C)->members[i].id;
             }
         } else {
             s->state = -0xBF;
