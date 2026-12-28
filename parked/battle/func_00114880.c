@@ -1,4 +1,4 @@
-/* Parked: score 868. Two saved registers are swapped and the corner stores are in another order. */
+/* Parked: score 788. Two saved registers are swapped and the corner stores are in another order. */
 #include "common.h"
 
 typedef struct  {
@@ -106,5 +106,8 @@ void func_00114880(void) {
         corner[3].x = 608.0f;
         corner[3].y = 448.0f;
     }
-    (*((void (**)(Corner00114880 *, s32, s32, s32)) 0x10061C))(corner, 4, texture->unk0, 1);
+    do {
+        (*((void (**)(Corner00114880 *, s32, s32, s32)) 0x10061C))(corner, 4, texture->unk0, 1);
+    }
+    while (0);
 }
