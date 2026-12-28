@@ -17,4 +17,6 @@ typedef struct {
 
 extern HeapList D_0023A440;
 
+void *func_00207490(s32 size); /* allocates a block */
+
 #endif
