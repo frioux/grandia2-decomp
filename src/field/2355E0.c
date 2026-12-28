@@ -204,7 +204,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
 
 
 
-USItype func_002355E0(FLO_type arg_a) {
+USItype dptoul(FLO_type arg_a) {
         fp_number_type a;
         D_00234B78((FLO_union_type *)&arg_a, &a);
         if (iszero(&a)) {

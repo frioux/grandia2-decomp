@@ -63,6 +63,7 @@ void func_00200F88(MapRecord20 *records, s32 count) {
         }
         to->dirX = -(*(f32 (**)(f32)) 0x101978)(angle * 3.14159265358979 / 180.0) * 10.0f;
         to->dirY = zero;
-        to->dirZ = -(*(f32 (**)(f32)) 0x10192C)(angle * 3.14159265358979 / 180.0) * 10.0f;
+        zero = angle;
+        to->dirZ = -(*(f32 (**)(f32)) 0x10192C)(zero * 3.14159265358979 / 180.0) * 10.0f;
     }
 }
