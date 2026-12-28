@@ -2098,7 +2098,74 @@ def post_copies(text):
                   r"*(*(Block\1 **)&\2)++ = *(*(Block\1 **)&\3)++;", text)
 
 
-FLAGS = ["postcopy", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+def binary_parts(s):
+    """(left, operator, right) of a parenthesised binary expression, or None."""
+    if not (s.startswith("(") and balanced(s[1:-1]) and s.endswith(")")):
+        return None
+    depth, inner = 0, s[1:-1]
+    for i, c in enumerate(inner):
+        depth += (c == "(") - (c == ")")
+        if depth == 0 and c == " " and inner[i + 1:i + 3] in ("* ", "/ ", "+ ", "- "):
+            return inner[:i], inner[i + 1], inner[i + 3:]
+    return None
+
+
+def balanced(s):
+    depth = 0
+    for c in s:
+        depth += (c == "(") - (c == ")")
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def factored(cond, yes, no):
+    """`c ? x * a : x * b` as the source wrote it, `x * (c ? a : b)`: the
+    compiler moves what is applied to a conditional into both its arms."""
+    p, q = binary_parts(yes), binary_parts(no)
+    if p and q and p[1] == q[1]:
+        if p[2] == q[2]:
+            return f"({factored(cond, p[0], q[0])} {p[1]} {p[2]})"
+        if p[0] == q[0]:
+            return f"({p[0]} {p[1]} {factored(cond, p[2], q[2])})"
+    return f"({cond} ? {yes} : {no})"
+
+
+def factor_conditionals(text):
+    at = 0
+    while (at := text.find(" ? ", at)) >= 0:
+        # the parenthesis around this conditional, and its colon
+        depth, start = 0, at
+        while start > 0:
+            start -= 1
+            if text[start] == ")":
+                depth += 1
+            elif text[start] == "(":
+                if not depth:
+                    break
+                depth -= 1
+        depth, colon, end = 0, None, at + 3
+        while end < len(text):
+            c = text[end]
+            if c == "(":
+                depth += 1
+            elif c == ")":
+                if not depth:
+                    break
+                depth -= 1
+            elif not depth and colon is None and text.startswith(" : ", end):
+                colon = end
+            end += 1
+        if colon is not None and end < len(text):
+            new = factored(text[start + 1:at], text[at + 3:colon], text[colon + 3:end])
+            if not new.startswith(f"({text[start + 1:at]} ? "):
+                text = text[:start] + new + text[end + 1:]
+                at = start
+        at += 1
+    return text
+
+
+FLAGS = ["factor", "postcopy", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
@@ -2128,6 +2195,8 @@ class Source:
         lines = self.functions[name][1]
         function = Function(name, lines, self.tables, self.data, self.libgcc.get(name, {}))
         text = Decompiler(function, style).run()
+        if "factor" in style:
+            text = factor_conditionals(text)
         return post_copies(text) if "postcopy" in style else text
 
     def candidate(self, name, style):
