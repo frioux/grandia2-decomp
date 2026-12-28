@@ -1,4 +1,4 @@
-/* score 705, 42 rows differ: 252 bytes against the disc's 248. */
+/* score 375: register numbers; the disc keeps the pool count in a register more than we do. */nst the disc's 248. */
 #include "common.h"
 
 typedef struct {
@@ -10,17 +10,18 @@ typedef struct {
     s32 age;
 } E;
 extern E D_00BB5C18[500];
-extern s32 D_00BB8AF8;
+extern volatile s32 D_00BB8AF8;
 extern char D_003FDB70[], D_003FDB90[];
 extern void scePrintf(const char *);
 
 E *func_00267BE8(s32 key) {
     E *e = D_00BB5C18;
-    s32 used = 0;
     E *empty = 0;
-    s32 i;
+    s32 used = 0;
+    s32 i = 0;
+    s32 count;
 
-    for (i = 0; i < 500; i++, e++) {
+    for (; i < 500; i++, e++) {
         if (e->flags & 1) {
             if (e->key == key && !(e->flags & 0x20)) {
                 e->flags = (e->flags | 2) & ~4;
@@ -35,20 +36,25 @@ E *func_00267BE8(s32 key) {
             break;
         }
     }
-    if (D_00BB8AF8 >= 500) {
-        scePrintf(D_003FDB70);
-    } else if (empty != 0) {
-        empty->flags = 7;
-        empty->age = 0;
-        empty->unk10 = 0;
-        empty->unk4 = 0;
-        D_00BB8AF8++;
-        empty->key = key;
-        empty->unk8 = 0;
-        return empty;
-    } else {
-        scePrintf(D_003FDB90);
-    }
-    return 0;
-}
+    {
+        const char *msg;
 
+        count = D_00BB8AF8;
+        if (count >= 500) {
+            msg = D_003FDB70;
+        } else if (empty != 0) {
+            empty->flags = 7;
+            empty->age = 0;
+            empty->unk10 = 0;
+            empty->unk4 = 0;
+            D_00BB8AF8 = count + 1;
+            empty->key = key;
+            empty->unk8 = 0;
+            return empty;
+        } else {
+            msg = D_003FDB90;
+        }
+        scePrintf(msg);
+        return 0;
+    }
+}
