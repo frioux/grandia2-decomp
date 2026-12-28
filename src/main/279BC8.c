@@ -8,7 +8,7 @@ typedef struct {
     s32 count;
 } Q;
 
-s32 func_00279BC8(Q *q, s32 base, s32 mem, s32 n) {
+s32 voBufCreate(Q *q, s32 base, s32 mem, s32 n) {
     s32 i;
 
     q->unk10 = 0;

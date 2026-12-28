@@ -18,8 +18,8 @@
 #include "common.h"
 #include "sd.h"
 
-#define sdSoundTable D_004018E8 /* GR2.IDX, by its address */
-extern SdSound *D_004018E8;
+#define sdSoundTable sdSoundTable /* GR2.IDX, by its address */
+extern SdSound *sdSoundTable;
 
 /* The sound driver, through the main executable's table at 0x102200;
  * SdStatus and the SD_* states are sd.h's. */
@@ -65,12 +65,12 @@ typedef struct {
     u32 clip;  /* sector in the pack | sectors << 20 */
 } PackEntry;
 
-extern u32 D_003F5F80[];  /* STZ.IDX in memory */
+extern u32 sdStzIndex[];  /* STZ.IDX in memory */
 extern s32 D_004018EC;    /* first sector of GR2.STZ */
-extern s32 func_002754C8(char *path, u32 *info);                              /* fsFind */
-extern s32 func_00275340(char *path, void *to, s32 first, s32 sectors);      /* fsReadPart */
-extern s32 func_0027BB50(s32 channel);                                        /* sdFindStream */
-extern SdHandle *func_0027BAB0(s32 handle);                                   /* sdFindHandle */
+extern s32 fsFind(char *path, u32 *info);                              /* fsFind */
+extern s32 fsReadPart(char *path, void *to, s32 first, s32 sectors);      /* fsReadPart */
+extern s32 sdFindStream(s32 channel);                                        /* sdFindStream */
+extern SdHandle *sdFindHandle(s32 handle);                                   /* sdFindHandle */
 extern struct {
     u8 pad0[0x40];
     struct {
@@ -79,8 +79,8 @@ extern struct {
         s32 duration;
     } channel[2];
 } *D_004017A0; /* the IOP's state as copied to the EE */
-extern s32 func_00274FD0(s32 command, s32 a, s32 b, s32 c);                   /* iopCommand */
-extern s32 func_00260330(void);                                               /* vblankCount */
+extern s32 iopCommand(s32 command, s32 a, s32 b, s32 c);                   /* iopCommand */
+extern s32 vblankCount(void);                                               /* vblankCount */
 
 static char PACK_NAME[] = "VOICE.PAK";
 
@@ -118,7 +118,7 @@ u32 voiceLogCount;
 static void note(s32 kind, u32 value) {
     u32 *entry = voiceLog[voiceLogCount++ & 255];
 
-    entry[0] = func_00260330();
+    entry[0] = vblankCount();
     entry[1] = kind | NOTE_MESSAGE << 16;
     entry[2] = value;
     entry[3] = NOTE_WINDOW;
@@ -133,7 +133,7 @@ static void stop(void) {
         playing = 0;
         voiceStatus.playing = 0;
         voiceStatus.stops++;
-        voiceStatus.stopped = func_00260330();
+        voiceStatus.stopped = vblankCount();
         note('P', voiceStatus.offset);
     }
 }
@@ -146,13 +146,13 @@ static s32 readIndex(s32 map) {
 
     if (packSector == 0) {
         packSector = -1;
-        if (func_002754C8(PACK_NAME, info) >= 0) {
+        if (fsFind(PACK_NAME, info) >= 0) {
             packSector = info[0];
         }
     }
     entryCount = 0;
     indexMap = -1;
-    if (packSector < 0 || func_00275340(PACK_NAME, pack, 0, 2) != 2) {
+    if (packSector < 0 || fsReadPart(PACK_NAME, pack, 0, 2) != 2) {
         return 0;
     }
     if (header->magic != PACK_MAGIC) {
@@ -165,7 +165,7 @@ static s32 readIndex(s32 map) {
             u32 sector = header->map[i].sector;
             s32 sectors = (count * sizeof(PackEntry) + SECTOR - 1) / SECTOR;
 
-            if (count > MAX_ENTRIES || func_00275340(PACK_NAME, pack, sector, sectors) != sectors) {
+            if (count > MAX_ENTRIES || fsReadPart(PACK_NAME, pack, sector, sectors) != sectors) {
                 return 0;
             }
             entryCount = count;
@@ -178,9 +178,9 @@ static s32 readIndex(s32 map) {
 }
 
 static s32 loadIndex(s32 map) {
-    u32 before = func_00260330();
+    u32 before = vblankCount();
     s32 result = readIndex(map);
-    u32 blanks = func_00260330() - before;
+    u32 blanks = vblankCount() - before;
 
     voiceStatus.loads++;
     if (blanks > voiceStatus.loadBlanks) {
@@ -232,7 +232,7 @@ static void start(u32 clip) {
     s32 other, saved, result;
 
     stop();
-    other = func_0027BB50(VOICE_CHANNEL);
+    other = sdFindStream(VOICE_CHANNEL);
     if (other != -1 && other != VOICE_HANDLE) {
         note('B', other);
         return; /* the game is playing a voice of its own */
@@ -250,8 +250,8 @@ static void start(u32 clip) {
     sound->u.key = STREAM_KEY;
     /* the driver finds a stream by number, as (entry's sector, next one's
      * less that) from the start of GR2.STZ */
-    D_003F5F80[STREAM_SLOT] = (u32)STREAM_KEY << 20;
-    D_003F5F80[STREAM_SLOT + 1] = clip >> 20;
+    sdStzIndex[STREAM_SLOT] = (u32)STREAM_KEY << 20;
+    sdStzIndex[STREAM_SLOT + 1] = clip >> 20;
     saved = D_004018EC;
     D_004018EC = packSector + (clip & 0xFFFFF);
     request.handle = VOICE_HANDLE;
@@ -268,7 +268,7 @@ static void start(u32 clip) {
      * which may still show what was on it before, and cuts the clip off
      * there. Keep it from doing that; setLengths gives it the right one. */
     {
-        SdHandle *h = func_0027BAB0(VOICE_HANDLE);
+        SdHandle *h = sdFindHandle(VOICE_HANDLE);
 
         h->voice = 1; /* the length is taken */
         h->duration = -1;
@@ -277,16 +277,16 @@ static void start(u32 clip) {
     sdSetVolume(&request); /* {handle, volume, fade time} */
     /* the IOP keeps a channel's last volume, and the driver only sends one
      * that changes */
-    func_00274FD0(0x234, VOICE_CHANNEL, 10000, 0);
+    iopCommand(0x234, VOICE_CHANNEL, 10000, 0);
     request.sound = soundNumber;
     sdPlay(&request); /* starts it as soon as it has loaded */
     playing = clip;
-    deadline = func_00260330() + (clip >> 20) * SECTOR_BLANKS + HOLD_MARGIN;
+    deadline = vblankCount() + (clip >> 20) * SECTOR_BLANKS + HOLD_MARGIN;
     note('S', voiceStatus.offset);
     voiceStatus.clip = clip;
     voiceStatus.playing = 1;
     voiceStatus.starts++;
-    voiceStatus.started = func_00260330();
+    voiceStatus.started = vblankCount();
 }
 
 /* Whether `playing` is still being loaded or heard. */
@@ -297,7 +297,7 @@ static s32 __attribute__((unused)) clipRunning(void) {
     status.result = 0;
     sdGetStatus(VOICE_HANDLE, &status);
     return status.state >= SD_LOADING && status.state <= SD_PLAYING && status.result < 10
-        && (s32)(deadline - func_00260330()) > 0;
+        && (s32)(deadline - vblankCount()) > 0;
 }
 
 /* Some blanks after a clip starts the IOP's copy of the channel is of its
@@ -308,7 +308,7 @@ static s32 __attribute__((unused)) clipRunning(void) {
  * while a clip of ours is on it, and would cut its line short. For a while
  * afterwards, keep that one's length at what the IOP reports now. */
 static void setLengths(void) {
-    u32 now = func_00260330();
+    u32 now = vblankCount();
     s32 handle;
 
     if (playing != 0) {
@@ -317,9 +317,9 @@ static void setLengths(void) {
     if (lastOurs == 0 || now - lastOurs > GUARD_BLANKS) {
         return;
     }
-    handle = func_0027BB50(VOICE_CHANNEL);
+    handle = sdFindStream(VOICE_CHANNEL);
     if (handle != -1 && (handle != VOICE_HANDLE || now - voiceStatus.started > SETTLE_BLANKS)) {
-        SdHandle *h = func_0027BAB0(handle);
+        SdHandle *h = sdFindHandle(handle);
 
         if (h->voice == 1) {
             h->duration = D_004017A0->channel[VOICE_CHANNEL].duration;

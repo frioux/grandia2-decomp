@@ -9,7 +9,7 @@ s32 func_00278018(void) {
 void func_00278020(void) {
 }
 
-s32 func_00278028(u8 *d0, s32 n0, u8 *d1, s32 n1, u8 *s0, s32 m0, u8 *s1, s32 m1) {
+s32 copy2area(u8 *d0, s32 n0, u8 *d1, s32 n1, u8 *s0, s32 m0, u8 *s1, s32 m1) {
     if (n0 + n1 < m0 + m1) {
         return 0;
     } else {

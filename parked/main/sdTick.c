@@ -1,9 +1,9 @@
-/* PARKED: score 415, 808 bytes against the disc's 800. */
+/* score 10: two upper halves of addresses come out in each other's registers. */
 /* G: 8 */
 #include "common.h"
 #include "sd.h"
 
-extern SdSound *D_004018E8; /* GR2.IDX */
+extern SdSound *sdSoundTable; /* GR2.IDX */
 
 /* The IOP's state as copied to the EE, 8 bytes per stream channel or bank. */
 typedef struct {
@@ -27,14 +27,14 @@ extern s32 D_003F4400[];  /* fade step by rate */
 extern s32 D_003F4800[];  /* fade factor by rate */
 extern s32 D_003F4D60[24];
 extern s8 D_003F4DC0[24];
-extern SdHandle D_003F6F80[64];
+extern SdHandle sdHandles[64];
 extern SdIopStatus *D_004017A0;
 extern s8 D_004018A9;     /* paused */
 extern s32 D_004018AC;    /* driver running */
-extern s32 func_00274FD0(s32, s32, s32, s32);
+extern s32 iopCommand(s32, s32, s32, s32);
 extern void func_0027B068(void);
-extern s32 func_0027BD40(SdHandle *h);
-extern s32 func_0027BED0(SdHandle *h, s32 gain);
+extern s32 sdRelease(SdHandle *h);
+extern s32 sdSendVolume(SdHandle *h, s32 gain);
 
 /* The driver's tick, once a vertical blank. */
 
@@ -44,7 +44,7 @@ void sdTick(void) {
     s32 gain;
     s32 i;
 
-    h = D_003F6F80;
+    h = sdHandles;
     if (D_004018AC == 0) {
         return;
     }
@@ -56,7 +56,7 @@ void sdTick(void) {
         if (h->state == 3) {
             h->position++;
             if (h->duration > 0 && h->position >= h->duration) {
-                func_0027BD40(h);
+                sdRelease(h);
             }
         }
         if (h->type == 4 && h->state > 0) {
@@ -72,7 +72,7 @@ void sdTick(void) {
                     h->duration = D_004017A0->entry[h->bank].duration;
                 }
                 if (h->sample != 0) {
-                    if (func_00274FD0(0x218, h->bank, 0, 0) != 0) {
+                    if (iopCommand(0x218, h->bank, 0, 0) != 0) {
                         h->sample = 2;
                         h->state = 3;
                     }
@@ -94,34 +94,33 @@ void sdTick(void) {
                 if (gain > h->target) {
                     gain = h->target;
                 }
-                if (func_0027BED0(h, gain) != 0) {
+                if (sdSendVolume(h, gain) != 0) {
                     h->gain = gain;
-                } else {
-                    gain = h->gain;
                 }
             }
-            if (h->target < h->gain) {
+            if (h->gain > h->target) {
                 gain = gain * D_003F4800[h->fadeIndex] / 10000 * D_003F4800[h->fadeIndex] / 10000;
                 if (gain < h->target) {
                     gain = h->target;
                 }
-                if (func_0027BED0(h, gain) != 0) {
+                if (sdSendVolume(h, gain) != 0) {
                     h->gain = gain;
                 }
             }
         }
     }
     for (i = 0; i < 24; i++) {
+        s32 *timer = &D_003F4D60[i];
         if (D_003F4DC0[i] < 0) {
-            D_003F4DC0[i]++;
+            D_003F4DC0[i] += 1;
         }
-        if (D_003F4D60[i] > 0) {
-            D_003F4D60[i]--;
-            if (D_003F4DC0[i] > 0 && D_003F4D60[i] == 0) {
-                if (func_00274FD0(0x220, i, 0, 0) != 0) {
+        if (*timer > 0) {
+            (*timer)--;
+            if (D_003F4DC0[i] > 0 && *timer == 0) {
+                if (iopCommand(0x220, i, 0, 0) != 0) {
                     D_003F4DC0[i] = -10;
                 } else {
-                    D_003F4D60[i] = 1;
+                    *timer = 1;
                 }
             }
         }

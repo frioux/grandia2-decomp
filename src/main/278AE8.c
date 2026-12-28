@@ -2,9 +2,9 @@
 
 struct MovTimeStamp;
 struct ViBuf;
-void func_00278AC0(s64 *, u32, s32, s32);
-void func_00278A68(s32);
-s32 func_00278AE8(struct ViBuf *, u32, u32, s32, struct MovTimeStamp *, s32);
+void scTag2(s64 *, u32, s32, s32);
+void setD4Chcr(s32);
+s32 viBufCreate(struct ViBuf *, u32, u32, s32, struct MovTimeStamp *, s32);
 
 typedef struct MovTimeStamp {
     s64 pts;
@@ -45,7 +45,7 @@ typedef struct SemaParam {
     u32 option;
 } SemaParam;
 s32 CreateSema(SemaParam *);
-s32 func_00278AE8(ViBuf *p, u32 base, u32 tags, s32 n, MovTimeStamp *items, s32 nitems) {
+s32 viBufCreate(ViBuf *p, u32 base, u32 tags, s32 n, MovTimeStamp *items, s32 nitems) {
     SemaParam sema;
     s32 i;
     MovTimeStamp *it;
@@ -98,18 +98,18 @@ s32 func_00278AE8(ViBuf *p, u32 base, u32 tags, s32 n, MovTimeStamp *items, s32 
     sema.maxCount = 1;
     p->sema = CreateSema(&sema);
     for (i = 0; i < p->n; i++) {
-        func_00278AC0(tags + i * 0x10, base + i * 0x800, 3, 0x80);
+        scTag2(tags + i * 0x10, base + i * 0x800, 3, 0x80);
     }
     mask = 0x0FFFFFFF;
     enw = (volatile u32 *)0x1000F590;
-    func_00278AC0(tags + i * 0x10, tags & mask, 2, 0);
+    scTag2(tags + i * 0x10, tags & mask, 2, 0);
     b = (u32)p->data;
     t = (u32)p->tag;
     *(volatile u32 *)0x1000B420 = 0;
     *(volatile u32 *)0x1000B410 = b & mask;
     *(volatile u32 *)0x1000B430 = t & mask;
     *enw = 0x10000;
-    func_00278A68(5);
+    setD4Chcr(5);
     *enw = 0;
     __asm__ volatile("sync");
     return 1;

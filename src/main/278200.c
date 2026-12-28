@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_00278200(void *arg0, void **arg1) {
+s32 readBufBeginGet(void *arg0, void **arg1) {
     s32 temp_a0;
     s32 temp_a2;
 
@@ -17,7 +17,7 @@ typedef struct  {
     s32 left;
 } B;
 
-void func_00278248(B *b, s32 n) {
+void readBufEndGet(B *b, s32 n) {
     s32 take = b->left;
     s32 have = take;
     s32 m;

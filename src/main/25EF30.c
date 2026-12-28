@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 D_002E6AF8;
-extern void func_0027A990(s32, s32 *);
+extern void sdControl(s32, s32 *);
 extern s32 D_40DAC0;
 
 s32 func_0025EF30(void) {
@@ -45,7 +45,7 @@ s32 func_0025EF90(s32 arg0) {
 
 s32 func_0025EFA0(s32 arg0) {
     D_40DAC0 = arg0 == 1;
-    func_0027A990(0x100, &D_40DAC0);
+    sdControl(0x100, &D_40DAC0);
     D_002E6AF8 = arg0;
     return 0;
 }

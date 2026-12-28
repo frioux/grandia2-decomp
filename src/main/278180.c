@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00278180(void) {
+void readBufDelete(void) {
 }
 
 typedef struct {
@@ -10,7 +10,7 @@ typedef struct {
     s32 size;
 } Ring;
 
-s32 func_00278188(Ring *ring, u8 **out) {
+s32 readBufBeginPut(Ring *ring, u8 **out) {
     s32 space = ring->size - ring->write;
 
     if (space != 0) {
@@ -19,7 +19,7 @@ s32 func_00278188(Ring *ring, u8 **out) {
     return space;
 }
 
-void func_002781B8(Ring *ring, s32 n) {
+void readBufEndPut(Ring *ring, s32 n) {
     s32 size = ring->size;
     s32 write = ring->write;
     s32 space = size - write;

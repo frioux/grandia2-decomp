@@ -6,7 +6,7 @@
 #include "common.h"
 #include "sd.h"
 
-extern SdSound *D_004018E8; /* GR2.IDX */
+extern SdSound *sdSoundTable; /* GR2.IDX */
 
 typedef struct {
     s32 handle;
@@ -52,17 +52,17 @@ extern SdIopStatus *D_004017A0;
 extern s32 D_004017BC;
 extern char D_004018D8[];
 extern s32 D_004018EC; /* first sector of GR2.STZ */
-extern s32 func_00274FD0(s32, s32, s32, s32);
-extern void func_00274E10(void);
-extern s32 func_00275A10(s32, void *, s32);
-extern void func_00275A98(s32, void *, s32);
-extern s32 func_00275BE0(s32, s32);
-extern s32 func_002764A8(void);
+extern s32 iopCommand(s32, s32, s32, s32);
+extern void iopUpdate(void);
+extern s32 fsTransfer(s32, void *, s32);
+extern void fsStartTransfer(s32, void *, s32);
+extern s32 fsAvailable(s32, s32);
+extern s32 fsTransferDone(void);
 extern void func_00279E00(void);
-extern s32 func_0027BB50(s32 channel);
-extern s32 func_0027BD40(SdHandle *h);
-extern s32 func_0027BE70(s32 channel, s32 key, s32 *sectors);
-extern void func_0029AFB0(char *, ...);
+extern s32 sdFindStream(s32 channel);
+extern s32 sdRelease(SdHandle *h);
+extern s32 sdFindStz(s32 channel, s32 key, s32 *sectors);
+extern void printf(char *, ...);
 extern s32 func_0029C9D0(void *, void *, s32);
 extern void scePrintf(char *, ...);
 
@@ -86,7 +86,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
     if (request->sound == -1) {
         type = 9;
     } else {
-        sound = &D_004018E8[request->sound];
+        sound = &sdSoundTable[request->sound];
         type = sound->type & 0x7F;
     }
     switch ((s8)type) {
@@ -96,18 +96,18 @@ s32 sdPrepare(SdPrepareRequest *request) {
             return -3;
         }
         if (D_003F2BD0[(s8)sound->bank + 2].open != 0) {
-            other = func_0027BB50((s8)sound->bank);
+            other = sdFindStream((s8)sound->bank);
             if (other < 0) {
-                func_00274FD0(0x228, (s8)sound->bank, 0, 0);
+                iopCommand(0x228, (s8)sound->bank, 0, 0);
             } else {
-                func_0027BD40(sdFindHandle(other));
+                sdRelease(sdFindHandle(other));
             }
         }
         D_003F2BD0[(s8)sound->bank + 2].open = 1;
         if (h->state > 0) {
             return -2;
         }
-        entry = func_0027BE70((s8)sound->bank, sound->u.key, &value);
+        entry = sdFindStz((s8)sound->bank, sound->u.key, &value);
         if (entry == -4) {
     unknown:
     default:
@@ -116,7 +116,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
         if ((s8)sound->bank >= 2) {
             return -2;
         }
-        if (func_00274FD0(0x208, (s8)sound->bank, (entry & 0xFFFFF) + D_004018EC, value) != 0) {
+        if (iopCommand(0x208, (s8)sound->bank, (entry & 0xFFFFF) + D_004018EC, value) != 0) {
         h->state = 1;
         h->type = type;
         h->sample = 0;
@@ -135,30 +135,30 @@ s32 sdPrepare(SdPrepareRequest *request) {
         break;
     case 9:
         if (request->sectors < 2) {
-            func_0029AFB0(D_003FE970, request->sectors);
+            printf(D_003FE970, request->sectors);
             for (;;) {
             }
         }
         for (;;) {
-            count = func_00275BE0(request->sector, 0);
+            count = fsAvailable(request->sector, 0);
             if (!(request->sectors < 8 ? count < 2 : count < 8)) {
                 break;
             }
             func_00279E00();
-            func_00274E10();
+            iopUpdate();
         }
-        func_00275A98(request->sector, D_003F4F80, 2);
+        fsStartTransfer(request->sector, D_003F4F80, 2);
         do {
             for (i = 0xFFF; i >= 0; i--) {
             }
-        } while (func_002764A8() != 1);
+        } while (fsTransferDone() != 1);
         D_004017BC = -0x10;
-        if (func_00275A10(request->sector, D_003F4F80, 1) <= 0) {
+        if (fsTransfer(request->sector, D_003F4F80, 1) <= 0) {
             return -0xA;
         }
         header = (SdBankHeader *)((u32)D_003F4F80 | 0x20000000);
         request->sound = header->sound;
-        sound = &D_004018E8[header->sound];
+        sound = &sdSoundTable[header->sound];
         for (i = 0x10; i < 0x1000; i += 0x10) {
             if (func_0029C9D0(&D_003F4F80[i], D_004018D8, 4) == 0) {
                 goto marked;
@@ -166,7 +166,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
         }
         bank = sound->bank & 0xF;
         D_003F4E98[bank] = 0;
-        s = D_004018E8;
+        s = sdSoundTable;
         while (1) {
             if ((s->type & 0x7F) == 5 && (s->bank & 0xF) == bank) {
                 s->type &= 0x7F;
@@ -177,27 +177,27 @@ s32 sdPrepare(SdPrepareRequest *request) {
             s++;
         }
         if (request->handle < 0) {
-            func_00274FD0(0x20B, 0, bank, 0);
+            iopCommand(0x20B, 0, bank, 0);
             return 0;
         }
         i = 0;
-        func_00274FD0(0x20A, request->sector, bank, request->sectors);
+        iopCommand(0x20A, request->sector, bank, request->sectors);
         list = (u32 *)((u32)D_003F4F90 | 0x20000000);
         sample = (SdBankSample *)((u32)&D_003F4F90[0x7F0 / 4] | 0x20000000);
         do {
             if (*list >= 7001) {
                 scePrintf(D_003FE9A0, *list, ((SdBankHeader *)((u32)&D_003F4F90[-4] | 0x20000000))->sound);
             } else {
-                D_004018E8[*list].type |= ~0x7F;
+                sdSoundTable[*list].type |= ~0x7F;
                 value = sample->duration;
                 if (value <= 0) {
                     value = 0;
                 } else {
                     value &= 0xFFFF;
                 }
-                D_004018E8[*list].u.key = value | ((sample->volume & 0x7FFF) << 16);
-                D_004018E8[*list].sample = i;
-                D_004018E8[*list].bank = bank;
+                sdSoundTable[*list].u.key = value | ((sample->volume & 0x7FFF) << 16);
+                sdSoundTable[*list].sample = i;
+                sdSoundTable[*list].bank = bank;
             }
             i++;
             list++;
@@ -207,7 +207,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
         if (D_004017A0->bank[bank] != 2) {
             do {
                 func_00279E00();
-                func_00274E10();
+                iopUpdate();
             } while (D_004017A0->bank[bank] != 2);
         }
         return bank;

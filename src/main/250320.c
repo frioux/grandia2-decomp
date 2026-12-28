@@ -9,7 +9,7 @@ extern s32 func_00279E30(void *);
 extern void func_0025EF90(void *);
 extern void func_0025EF78(void *);
 extern s32 func_0025EF48(void);
-extern void func_0027A990(s32, void *);
+extern void sdControl(s32, void *);
 extern char D_003FA8B0[];
 extern char D_003FA8B8[];
 extern void *D_002AF4F0;
@@ -60,6 +60,6 @@ s32 func_00250320(void) {
     } else {
         s.flag = 1;
     }
-    func_0027A990(0x100, &s.flag);
+    sdControl(0x100, &s.flag);
     return 0;
 }

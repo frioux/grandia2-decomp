@@ -3,7 +3,7 @@
 #include "sd.h"
 
 
-extern SdSound *D_004018E8; /* GR2.IDX */
+extern SdSound *sdSoundTable; /* GR2.IDX */
 
 typedef struct {
     s32 handle; /* 9: restart the handle first */
@@ -23,10 +23,10 @@ extern s32 D_003F4D60[24];
 extern s8 D_003F4DC0[24];
 extern s32 D_003F4DD8[24];
 extern SdHandle *D_003F4E38[24];
-extern s32 func_00274FD0(s32, s32, s32, s32);
-extern s32 func_0027BC28(s32 loudness);
-extern s32 func_0027BD40(SdHandle *h);
-extern void func_0027BF98(s32 base, s32 gain, s32 volume, s32 pan, s32 *left, s32 *right);
+extern s32 iopCommand(s32, s32, s32, s32);
+extern s32 sdAllocVoice(s32 loudness);
+extern s32 sdRelease(SdHandle *h);
+extern void sdPanVolume(s32 base, s32 gain, s32 volume, s32 pan, s32 *left, s32 *right);
 
 void func_0027A198(SdHandle *h) {
 }
@@ -51,7 +51,7 @@ s32 sdPlay(SdPlayRequest *request) {
     if (h == NULL) {
         return -7;
     }
-    sound = &D_004018E8[request->sound];
+    sound = &sdSoundTable[request->sound];
     {
         s32 b = sound->bank;
 
@@ -65,7 +65,7 @@ s32 sdPlay(SdPlayRequest *request) {
                 return -2;
             }
             if (request->volume >= 256) {
-                if (func_0027BD40(h) < 0) {
+                if (sdRelease(h) < 0) {
                     return -2;
                 }
                 return -8;
@@ -74,11 +74,11 @@ s32 sdPlay(SdPlayRequest *request) {
                 s16 v = sound->u.s.volume;
                 base = v & 0x7FFF;
             }
-            func_0027BF98(base < 10001 ? base : 10000, h->gain, request->volume, request->pan, &left, &right);
+            sdPanVolume(base < 10001 ? base : 10000, h->gain, request->volume, request->pan, &left, &right);
             pitch = h->volume - request->volume;
             pitch = h->doppler * pitch + 0x10000;
             if (pitch != h->pitch || h->left != left || h->right != right) {
-                func_00274FD0(0x238, (h->voice << 24) | pitch, (bank << 16) | (s8)h->sample, (left << 16) | right);
+                iopCommand(0x238, (h->voice << 24) | pitch, (bank << 16) | (s8)h->sample, (left << 16) | right);
                 h->pitch = pitch;
                 h->left = left;
                 D_003F4D00[h->voice] = left + right;
@@ -121,8 +121,8 @@ s32 sdPlay(SdPlayRequest *request) {
             if (base > 10000) {
                 base = 10000;
             }
-            func_0027BF98(base, h->gain, request->volume, request->pan, &left, &right);
-            voice = func_0027BC28(left + right);
+            sdPanVolume(base, h->gain, request->volume, request->pan, &left, &right);
+            voice = sdAllocVoice(left + right);
             if (voice < 0) {
                 return -7;
             }
@@ -135,7 +135,7 @@ s32 sdPlay(SdPlayRequest *request) {
             h->pan = request->pan;
             h->sound = request->sound;
             h->pitch = 0x10000;
-            if (func_00274FD0(0x210, voice, (bank << 16) | (s8)h->sample, (left << 16) | right) != 0) {
+            if (iopCommand(0x210, voice, (bank << 16) | (s8)h->sample, (left << 16) | right) != 0) {
             h->left = left;
             h->right = right;
             h->position = 0;

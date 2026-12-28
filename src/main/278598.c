@@ -1,4 +1,5 @@
 #include "common.h"
+/* G: 8 */
 
 extern s32 func_00278470();
 extern s32 func_00288360(s32);
@@ -22,18 +23,60 @@ typedef struct  {
     volatile s32 count;
 } Q;
 extern Q D_003F3680;
-extern s32 func_00278C88(u8 *);
-extern s32 func_00279C20(Q *);
-extern s32 sceMpegGetPicture(S *);
-extern s32 func_00277CB8(void);
-extern s32 func_00278420(S *, s32);
+extern s32 viBufReset(u8 *);
+extern s32 voBufReset(Q *);
+extern s32 decBs0(void *);
+extern s32 switchThread(void);
+extern s32 videoDecSetState(S *, s32);
 
-void func_002785E0(S *s) {
-    func_00278C88(((u8 *) s) + 0x48);
-    func_00279C20(&D_003F3680);
-    sceMpegGetPicture(s);
+void videoDecMain(S *s) {
+    viBufReset(((u8 *) s) + 0x48);
+    voBufReset(&D_003F3680);
+    decBs0(s);
     while ((D_003F3680.count != 0) && (s->unkA8 != 1)) {
-        func_00277CB8();
+        switchThread();
     }
-    func_00278420(s, 3);
+    videoDecSetState(s, 3);
+}
+
+extern s32 D_00401898;
+extern s32 videoDecGetState(void *);
+extern s32 sceMpegGetPicture(void *, u8 *, s32);
+extern s32 sceMpegIsEnd(void *);
+extern u8 *voBufGetData(u8 *);
+extern void movErrMessage(const char *);
+extern void voBufIncCount(u8 *);
+extern void sceMpegReset(void *);
+
+typedef struct {
+    s32 width;
+    s32 height;
+    s32 frameCount;
+} Mpeg;
+
+s32 decBs0(void *arg) {
+    Mpeg *mp = arg;
+    s32 ret;
+    u8 *v;
+
+    ret = 1;
+    while (sceMpegIsEnd(mp) == 0) {
+        if (videoDecGetState(mp) == 1) {
+            ret = -1;
+            break;
+        }
+        while ((v = voBufGetData((u8 *)&D_003F3680)) == 0) {
+            switchThread();
+        }
+        if (sceMpegGetPicture(mp, v, 0x230) < 0) {
+            movErrMessage(STR_003FE918);
+        }
+        if (mp->frameCount == 0 || D_00401898 != 0) {
+            D_00401898 = 0;
+        }
+        voBufIncCount((u8 *)&D_003F3680);
+        switchThread();
+    }
+    sceMpegReset(mp);
+    return ret;
 }

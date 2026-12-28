@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00279C18(void) {
+void voBufDelete(void) {
 }
 
 typedef struct {
@@ -9,7 +9,7 @@ typedef struct {
     volatile s32 unk10;
 } Q;
 
-s32 func_00279C20(Q *q) {
+s32 voBufReset(Q *q) {
     q->unk10 = 0;
     q->unkC = 0;
     return 0;
