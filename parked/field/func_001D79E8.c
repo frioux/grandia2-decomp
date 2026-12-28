@@ -59,6 +59,7 @@ s32 func_001D79E8(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
     f32 len;
     f32 y;
     f32 n;
+    f32 step;
     f32 t;
     s32 r;
     Model001D79E8 *m;
@@ -106,8 +107,9 @@ s32 func_001D79E8(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
                 v[0] = DIFF(o->pos[1], y);
                 v[0] = __builtin_fabsf(v[0]);
             }
+            step = 16.333334f;
             t = 0;
-            while (v[0] > 16.333334f) {
+            while (v[0] > step) {
                 t += 1.0f;
                 v[0] = v[0] - t * 16.333334f;
             }

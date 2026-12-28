@@ -1,0 +1,119 @@
+#include "common.h"
+
+typedef struct  {
+    u8 pad0[8];
+    f32 pos[3];
+} Model1CD188;
+typedef struct  {
+    s16 type;
+    u8 pad2[5];
+    u8 flags;
+    u8 pad8[0x18];
+    f32 move[3];
+} Floor1CD188;
+typedef struct  {
+    u8 pad0[5];
+    u8 unk5;
+    s16 mode;
+    u16 flags;
+    u8 padA[6];
+    f32 speed;
+    f32 velX;
+    f32 velY;
+    f32 velZ;
+    s32 heading;
+    Model1CD188 *model;
+    Floor1CD188 *floor;
+    s32 extra;
+} Obj1CD188;
+extern s32 D_00239E84;
+extern u8 D_00239E88;
+extern void func_001CE748(Obj1CD188 *o, s32 extra);
+extern Floor1CD188 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
+extern void func_001CCBE0(Obj1CD188 *o, f32 speed);
+extern void func_001CCDA0(Obj1CD188 *o);
+extern void func_001CCCA8(Obj1CD188 *o);
+extern void func_001CB900(Model1CD188 *model);
+
+void func_001CD188(Obj1CD188 *o) {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 len;
+    u32 touch;
+    Model1CD188 *m;
+    if (o->extra != 0) {
+        func_001CE748(o, o->extra);
+    }
+    if (o->mode == 1) {
+        Floor1CD188 *floor = o->floor;
+        do {
+            if ((floor != 0) && (floor->type == 0x10)) {
+                m = o->model;
+                m->pos[0] += floor->move[0];
+                m->pos[1] += floor->move[1];
+                m->pos[2] += floor->move[2];
+            }
+        }
+        while (0);
+    }
+    x = o->velX;
+    y = o->velY;
+    z = o->velZ;
+    len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    o->unk5 = 0;
+    if (o->mode == 1) {
+        if (o->flags & 4) {
+            if ((o->floor != 0) && (len < 0.01f)) {
+                o->velY = 0;
+            } else {
+                do {
+                    o->velY -= (o->velY == 0.0f) ? (8.166667f) : (16.333334f);
+                }
+                while (0);
+                if (o->velY < (-200.0f)) {
+                    o->velY = -200.0f;
+                }
+            }
+        }
+        x = o->velX;
+        y = o->velY;
+        z = o->velZ;
+        len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+        if (!(len < 0.01f)) {
+            touch = (o->flags >> 10) & 3;
+            if (touch & 2) {
+                touch |= 4;
+            }
+            if (touch != 0) {
+                D_00239E84 = touch;
+                o->floor = func_001DE748(o->model->pos, &o->velX, 40.0f);
+                o->unk5 = D_00239E88;
+            }
+        }
+    }
+    m = o->model;
+    x = o->velX;
+    y = o->velY;
+    z = o->velZ;
+    m->pos[0] += o->velX;
+    m->pos[1] += o->velY;
+    m->pos[2] += o->velZ;
+    o->speed = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    len = (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+    func_001CCBE0(o, len);
+    func_001CCDA0(o);
+    func_001CB900(o->model);
+    if (o->mode == 1) {
+        func_001CCCA8(o);
+    }
+    if ((o->floor != 0) && (o->extra == 0)) {
+        if (len > 0.5f) {
+            o->velX *= 0.5f;
+            o->velZ *= 0.5f;
+        } else {
+            o->velX = 0;
+            o->velZ = 0;
+        }
+    }
+}
