@@ -2,11 +2,11 @@
 
 extern volatile s32 D_002378C0; /* cleared before the page draws */
 extern u8 gFieldMenuOpen;
-extern u16 D_002397EC; /* which menu page is open: the high nibble is the menu */
+extern u16 gMenuPage; /* which menu page is open: the high nibble is the menu */
 
 void func_001BFE08(void);
 void func_001AB5B0(void);
-void func_001ACB40(void);
+void MenuDrawCardPage(void);
 void func_001AB630(void);
 void func_001AB920(void);
 void func_001ABB90(void);
@@ -24,7 +24,7 @@ void func_001ACFB8(void) {
     if (gFieldMenuOpen == 0) {
         return;
     }
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0xFFFF:
         func_001BFE08();
         func_001AB5B0();
@@ -83,7 +83,7 @@ void func_001ACFB8(void) {
     case 0xE020:
     case 0xE800:
     case 0xE810:
-        func_001ACB40();
+        MenuDrawCardPage();
         break;
     }
 }

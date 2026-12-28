@@ -152,7 +152,7 @@ typedef struct {
 /* The sound driver, through the main executable's table at 0x102200. */
 #define sdPrepare (*(s32 (**)(void *))0x102220)
 #define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdPlay (*(s32 (**)(void *))0x102238)
+#define sdPlay ((s32 (*)(void *))*(s32 *)0x102238) /* read as a word: after the request's stores */
 #define sdStop (*(void (**)(s32))0x102240)
 
 /* The C library, through the table at 0x101900. */
