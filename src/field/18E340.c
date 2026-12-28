@@ -3,21 +3,15 @@
 
 extern void CamScriptFormatArg(char *, s32, s32);
 
-void func_0018E340(s32 arg0, s32 arg1, s32 arg2) {
-    char sp[16];
-    CamScriptFormatArg(sp, arg1, arg2);
-    (*((s32 (**)(s32, s32 *)) func_0029C1D0Slot))(arg0, sp);
-    if (arg2 & 2) {
-        if (arg2) {
-            func_0029C1D0(arg0, STR_0023F4A8);
-            return;
-        } else {
-            func_0029C1D0(arg0, STR_0023F4A8);
-            return;
-        }
-    }
-    if (arg2 & 4) {
-        func_0029C1D0(arg0, STR_0023F4B0);
+void func_0018E340(s32 buffer, s32 value, s32 kind) {
+    char text[16];
+
+    CamScriptFormatArg(text, value, kind);
+    (*(s32 (**)(s32, char *))func_0029C1D0Slot)(buffer, text);
+    if (kind & 2) {
+        (*(s32 (**)(s32, char *))func_0029C1D0Slot)(buffer, STR_0023F4A8);
+    } else if (kind & 4) {
+        (*(s32 (**)(s32, char *))func_0029C1D0Slot)(buffer, STR_0023F4B0);
     }
 }
 

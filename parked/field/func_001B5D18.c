@@ -12,7 +12,7 @@
 
 M2C_UNK DrawSprite2D(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_001A14E8(s32, s32);                    /* extern */
-M2C_UNK func_001A4718(s32, s32 *, M2C_UNK);         /* extern */
+M2C_UNK MenuSortByRank(s32, s32 *, M2C_UNK);         /* extern */
 M2C_UNK func_001B4E10(u32, f32, f32);               /* extern */
 M2C_UNK func_001B4FD0(s64, s32, s32, s8);           /* extern */
 M2C_UNK func_001BBC70(M2C_UNK *, M2C_UNK, f32, f32); /* extern */
@@ -247,7 +247,7 @@ loop_38:
                         }
                         var_s0_2 += 1;
                     } while (var_s0_2 < 8);
-                    func_001A4718(var_s3_2, var_s1, 7);
+                    MenuSortByRank(var_s3_2, var_s1, 7);
                     var_s0_3 = 0;
                     if (var_s3_2 > 0) {
                         do {

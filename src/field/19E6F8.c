@@ -10,12 +10,12 @@ extern s32 D_002467E4; /* its volume */
 
 
 /* Stops the sounds of the map and remembers the background sound. */
-void func_0019E6F8(void) {
+void SndSaveAmbientAndStop(void) {
     SdStatus status;
     s32 found = 0;
     s32 i;
 
-    for (i = 0; i < gSndManager.count; i++) {
+    for (i = 0; i < gSndManager.slotCount; i++) {
         SndSlot *slot = &gSndManager.slots[i];
 
         if (slot->used != 0) {

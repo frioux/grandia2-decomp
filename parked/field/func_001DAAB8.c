@@ -74,7 +74,7 @@ extern s32 D_00238D58[];
 extern s32 D_00238D98[];
 extern Game *gSaveData;
 
-Voices *func_0019C260(void);
+Voices *SndGetManager(void);
 s32 ChrTenantCheckLeaveArea(Chr *, s32);
 void func_001DAA18(s32);
 void func_001DAA68(s32);
@@ -111,7 +111,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
     s32 frame = (s32)c->model->frame;
     s32 mood;
 
-    v = func_0019C260();
+    v = SndGetManager();
     forget(&D_00238D58[k], v);
     forget(&D_00238D98[k], v);
     if ((c->state != 0 && (c->flags2 & 2)) || ChrTenantCheckLeaveArea(c, motion)) {

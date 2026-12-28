@@ -1,5 +1,4 @@
 #include "common.h"
-#include "field_pad.h"
 
 extern void MsgTick();
 extern void func_0019D180();
@@ -78,6 +77,13 @@ void FieldPlayFrame(void) {
     }
 }
 
+typedef struct  {
+    u8 pad0[8];
+    u32 held;
+    u32 down;
+    u32 pressed;
+} Pad;
+extern Pad *gFieldPad;
 extern s8 D_002397FF;
 
 void func_001F9DC0(void) {
@@ -110,8 +116,8 @@ extern s32 MsgRunBuiltin(void);
 extern void SndReleaseAll(void);
 extern s32 EvtScnrFlagSet(s32, s32);
 extern void func_0019CA20(void);
-extern void func_0019E5E8(void);
-extern s32 func_001A2D20(u8);
+extern void SndFadeOutSlots(void);
+extern s32 MenuLoadResources(u8);
 extern s32 func_001B73A8(void);
 extern void func_001CBD20(void);
 extern void func_001D5348(void);
@@ -147,7 +153,7 @@ s32 FieldStateMapChange(void) {
     case 0:
         EvtScnrFlagSet(0x8C5, 0);
         func_00207618(0x1A, 7, 4);
-        func_0019E5E8();
+        SndFadeOutSlots();
         D_00239810 = 0;
         D_00239430 = 0;
         D_00239428++;
@@ -199,7 +205,7 @@ s32 FieldStateMapChange(void) {
         }
         D_00239428++;
     case 7:
-        if (func_001A2D20(*D_00236E48) == 0) {
+        if (MenuLoadResources(*D_00236E48) == 0) {
             break;
         }
         D_00239428++;
@@ -264,7 +270,7 @@ s32 FieldStateMapChange1000(void) {
     case 0:
         EvtScnrFlagSet(0x8C5, 0);
         func_00207618(0x1A, 7, 4);
-        func_0019E5E8();
+        SndFadeOutSlots();
         FieldMapUnload();
         D_00239810 = 0;
         D_0023943C = 0;
@@ -296,7 +302,7 @@ s32 FieldStateMapChange1000(void) {
             MsgTick();
             break;
         }
-        if (func_001A2D20(*D_00236E48) == 0) {
+        if (MenuLoadResources(*D_00236E48) == 0) {
             break;
         }
         D_00239434++;

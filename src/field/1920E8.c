@@ -1,41 +1,22 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern s32 gScriptVars;
+extern u8 *gScriptVars;
 
-void func_001920E8(s32 arg0, s32 arg1, u32 arg2) {
-    s32 temp_a0;
-    s32 temp_t0;
-    u8 *temp_a0_3;
-    u8 *temp_v1;
-    u8 *temp_v1_2;
-    void *temp_a0_2;
-    void *temp_a0_4;
-    void *temp_v1_3;
-    void *temp_v1_4;
-
-    temp_a0 = arg0 & 0xFF;
-    temp_t0 = arg1 & 0xFFFF;
-    switch (temp_a0) {                              
+void ScriptVarAdd(u8 width, u16 offset, u32 value) {
+    switch (width) {
     case 0:
-        temp_v1 = gScriptVars + temp_t0;
-        *temp_v1 += arg2;
+        gScriptVars[offset] += value;
         return;
     case 1:
-        temp_v1_2 = gScriptVars + temp_t0;
-        *temp_v1_2 += arg2 >> 8;
-        temp_a0_2 = temp_t0 + gScriptVars;
-        *(u8 *)((u8 *)(temp_a0_2) + 1) = (u8) (*(u8 *)((u8 *)(temp_a0_2) + 1) + arg2);
+        gScriptVars[offset] += value >> 8;
+        gScriptVars[offset + 1] += value;
         return;
     case 2:
-        temp_a0_3 = gScriptVars + temp_t0;
-        *temp_a0_3 += arg2 >> 0x18;
-        temp_v1_3 = temp_t0 + gScriptVars;
-        *(u8 *)((u8 *)(temp_v1_3) + 1) = (u8) (*(u8 *)((u8 *)(temp_v1_3) + 1) + (arg2 >> 0x10));
-        temp_a0_4 = temp_t0 + gScriptVars;
-        *(u8 *)((u8 *)(temp_a0_4) + 2) = (u8) (*(u8 *)((u8 *)(temp_a0_4) + 2) + (arg2 >> 8));
-        temp_v1_4 = temp_t0 + gScriptVars;
-        *(u8 *)((u8 *)(temp_v1_4) + 3) = (u8) (*(u8 *)((u8 *)(temp_v1_4) + 3) + arg2);
+        gScriptVars[offset] += value >> 24;
+        gScriptVars[offset + 1] += value >> 16;
+        gScriptVars[offset + 2] += value >> 8;
+        gScriptVars[offset + 3] += value;
         return;
     }
 }
@@ -48,7 +29,7 @@ void ScriptVarWrite(u8 width, u16 offset, u32 value);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 
 /* A script's variable command: a u16 of operation (top 3 bits) and offset,
- * then an operand of `width`'s size. 0 writes, 1 is func_001920E8, the rest
+ * then an operand of `width`'s size. 0 writes, 1 is ScriptVarAdd, the rest
  * compare and are skipped once the condition is false. */
 u8 *MsgVarCommand(u8 *p, s8 width) {
     u16 word;
@@ -77,7 +58,7 @@ u8 *MsgVarCommand(u8 *p, s8 width) {
         ScriptVarWrite(width, offset, value);
         break;
     case 1:
-        ((void (*)(u8, u16, u32))func_001920E8)(width, offset, value);
+        ScriptVarAdd(width, offset, value);
         break;
     default:
         if (D_00236DFD == 1) {

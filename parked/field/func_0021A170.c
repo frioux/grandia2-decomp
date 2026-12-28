@@ -1,4 +1,4 @@
-/* score 295 - near miss, registers or instruction order differ */
+/* score 190 - near miss, registers or instruction order differ */
 #include "common.h"
 #include "slots.h"
 
@@ -60,10 +60,13 @@ void func_0021A170(void) {
                 func_0025DD60(D_0023AF20);
             } else {
                 func_0025DFA0(i, 0);
+                node = node->next;
             }
-            node = node->next;
             if (node == 0) {
-  do { break; } while (0);
+                do {
+                    break;
+                }
+                while (0);
             }
         }
     }

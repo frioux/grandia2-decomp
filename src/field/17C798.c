@@ -26,7 +26,7 @@ void DebugDispPage(void) {
     D_00236558 = D_00239803;
     D_00236554 = D_00239802;
     flags = D_0023980C;
-    njPrint(0xA0002, STR_0023C898);
+    DebugPrintf(0xA0002, STR_0023C898);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_00236550 -= 1;
@@ -107,17 +107,17 @@ void DebugDispPage(void) {
             break;
         }
     }
-    njPrintC((D_00236550 + 5) | 0x10000, D_0023C168);
-    njPrint(0x20006, STR_0023C8A8, D_00236490[D_00239800 & 1]);
+    DebugPuts((D_00236550 + 5) | 0x10000, D_0023C168);
+    DebugPrintf(0x20006, STR_0023C8A8, D_00236490[D_00239800 & 1]);
     D_0023980C = flags;
-    njPrint(0x20007, STR_0023C8B8, D_00236490[flags & 1]);
-    njPrint(0x20008, STR_0023C8C8, D_00236490[(flags >> 1) & 1]);
-    njPrint(0x20009, STR_0023C8D8, D_00236490[(flags >> 2) & 1]);
-    njPrint(0x2000A, STR_0023C8E8, D_00236490[(flags >> 3) & 1]);
-    njPrint(0x2000B, STR_0023C8F8, D_00236490[D_0023980A & 1]);
-    njPrint(0x2000C, STR_0023C910, D_002397F0);
+    DebugPrintf(0x20007, STR_0023C8B8, D_00236490[flags & 1]);
+    DebugPrintf(0x20008, STR_0023C8C8, D_00236490[(flags >> 1) & 1]);
+    DebugPrintf(0x20009, STR_0023C8D8, D_00236490[(flags >> 2) & 1]);
+    DebugPrintf(0x2000A, STR_0023C8E8, D_00236490[(flags >> 3) & 1]);
+    DebugPrintf(0x2000B, STR_0023C8F8, D_00236490[D_0023980A & 1]);
+    DebugPrintf(0x2000C, STR_0023C910, D_002397F0);
     flag = EvtScnrFlagGet(0x8D8);
-    njPrint(0x2000D, STR_0023C920, D_00236490[flag & 1]);
-    njPrint(0x2000E, STR_0023C930, D_0023981C);
-    njPrint(0x2000F, STR_0023C948, D_00239820);
+    DebugPrintf(0x2000D, STR_0023C920, D_00236490[flag & 1]);
+    DebugPrintf(0x2000E, STR_0023C930, D_0023981C);
+    DebugPrintf(0x2000F, STR_0023C948, D_00239820);
 }

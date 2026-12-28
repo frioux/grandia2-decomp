@@ -3,7 +3,7 @@
 extern void *func_001CEE38(s32);
 extern void *gFieldPad[];
 
-void func_00179D58(void) {
+void DebugMoveLeaderHeight(void) {
     void *temp_a0;
     void *temp_v0;
     void *temp_v0_2;

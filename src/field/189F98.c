@@ -1,19 +1,21 @@
 #include "common.h"
+#include "field_obj.h"
+#include "ninja.h"
 
-void func_00189F98(void *arg0, void *arg1) {
-    *(s32 *)((u8 *)(arg0) + 0x18) = (s32) *(s32 *)((u8 *)(arg1) + 0);
-    *(s32 *)((u8 *)(arg0) + 0x1C) = (s32) *(s32 *)((u8 *)(arg1) + 4);
-    *(s32 *)((u8 *)(arg0) + 0x20) = (s32) *(s32 *)((u8 *)(arg1) + 8);
+void ObjSetAngleD(FieldObj2 *o, s32 *ang) {
+    o->ang[0] = ang[0];
+    o->ang[1] = ang[1];
+    o->ang[2] = ang[2];
 }
 
-void func_00189FB8(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0x24) = (f32) *(f32 *)((u8 *)(arg1) + 0);
-    *(f32 *)((u8 *)(arg0) + 0x28) = (f32) *(f32 *)((u8 *)(arg1) + 4);
-    *(f32 *)((u8 *)(arg0) + 0x2C) = (f32) *(f32 *)((u8 *)(arg1) + 8);
+void ObjSetScaleD(FieldObj2 *o, NJS_VECTOR *scl) {
+    o->scl[0] = scl->x;
+    o->scl[1] = scl->y;
+    o->scl[2] = scl->z;
 }
 
-void func_00189FD8(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0x24)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x28)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x2C)) = fparg2;
+void ObjSetScaleXYZD(FieldObj2 *o, f32 x, f32 y, f32 z) {
+    o->scl[0] = x;
+    o->scl[1] = y;
+    o->scl[2] = z;
 }

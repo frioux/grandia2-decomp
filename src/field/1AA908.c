@@ -1,5 +1,9 @@
 #include "common.h"
-#include "field_pad.h"
+
+typedef struct {
+    u8 pad0[0x10];
+    u32 pressed;
+} Pad;
 
 typedef struct {
     u16 buttons;     /* buttons a script has turned off */
@@ -9,6 +13,7 @@ typedef struct {
     s8 row[4];
 } Allowed;
 
+extern Pad *gFieldPad;
 extern u8 D_00236CD1;
 extern u8 D_00236CE8;
 extern Allowed D_00236DB8;

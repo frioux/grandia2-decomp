@@ -10,7 +10,7 @@ void SndReleaseAll(void) {
     SdStatus status;
     s32 i;
 
-    for (i = 0; i < gSndManager.count; i++) {
+    for (i = 0; i < gSndManager.slotCount; i++) {
         if (gSndManager.slots[i].used != 0) {
             sdGetStatus(i, &status);
             if (status.state > 0) {

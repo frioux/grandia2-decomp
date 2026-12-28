@@ -1,6 +1,5 @@
 #include "common.h"
 #include "field_msg.h"
-#include "field_pad.h"
 
 extern u8 D_00236DFB;    /* window state the script waits on */
 extern u8 gMsgSoundWait;    /* waiting for a sound to load */
@@ -64,8 +63,9 @@ void MsgScriptTick(void) {
 extern u8 gFieldMenuOpen;
 extern s32 D_00239424;
 extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
+extern FieldPad *gFieldPad;
 
-void func_001956E8(s32 arg0);
+void MsgTextClear(s32 arg0);
 void MsgBoxesClose(void);
 void MsgClose(void);
 void MsgReset(void);
@@ -100,7 +100,7 @@ s32 MsgRequest(u16 id, u8 box) {
         MsgClose();
     }
     if ((gMsg.id & 0xF000) == 0xE000) {
-        func_001956E8(2);
+        MsgTextClear(2);
         MsgBoxesClose();
         gMsg.id = MSG_NONE;
         gWin.state = WIN_CLOSED;

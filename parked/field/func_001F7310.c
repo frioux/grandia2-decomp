@@ -1,4 +1,5 @@
-/* score 2640. The colour unpacking and the pointer registers differ. */
+#pragma nosched
+/* score 2020. The colour unpacking and the pointer registers differ. */
 #include "common.h"
 
 typedef struct Part {

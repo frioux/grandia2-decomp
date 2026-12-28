@@ -54,8 +54,8 @@ extern Camera camField;
 extern Screen D_00239E28;
 extern Vertex D_00246560[];
 
-s32 func_0019C2F8(void);
-SoundSource *func_0019C2C0(s32 index);
+s32 SndGetEmitterCount(void);
+SoundSource *SndGetEmitter(s32 index);
 void func_00232880(Vector *position, Vector *size, u32 colour);
 void func_00232BD8(Vector *from, Vector *to, u32 colour);
 void MtxTranslateVec(Vector *position);
@@ -74,7 +74,7 @@ void func_00185F28(void) {
     Vector unused1;
     Vector end;
     Vector up;
-    s32 count = func_0019C2F8();
+    s32 count = SndGetEmitterCount();
     s32 i;
     s32 j;
     s32 angle;
@@ -86,7 +86,7 @@ void func_00185F28(void) {
         return;
     }
     for (i = 0; i < count; i++) {
-        SoundSource *source = func_0019C2C0(i);
+        SoundSource *source = SndGetEmitter(i);
         if (source->parent != ((void *) 0)) {
             position.x = source->parent->position.x;
             position.y = source->parent->position.y;

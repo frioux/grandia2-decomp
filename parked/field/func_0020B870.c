@@ -1,4 +1,4 @@
-/* score 1050 - same size, register allocation and instruction order differ */
+/* score 925 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -77,7 +77,6 @@ void func_0020B870(void) {
     e->unk4 = buf;
     e->unk8 = buf;
     buf += 0x24000;
-    e->unk0 = 0;
     e->unkC = buf;
     e->unk10 = buf;
     e->unk14 = buf;
@@ -86,6 +85,7 @@ void func_0020B870(void) {
     e->unk18 = buf;
     e->unk2 = 0;
     e->unk3 = 0;
+    e->unk0 = 0;
     for (i = 2; i < 5; i++) {
         D_00248580[i].unk4 = buf;
         D_00248580[i].unk8 = buf;

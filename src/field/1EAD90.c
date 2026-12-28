@@ -92,7 +92,7 @@ void *func_001E1B18(s32);
 void func_001E2128(void *);
 void func_001E2138(void *);
 s32 func_001E2148(void *);
-SwNear *func_0019C2C0(s32);
+SwNear *SndGetEmitter(s32);
 SwLight *FldPointLightGet(s32);
 void func_001E7A40(SwLight *);
 void func_001E7A50(SwLight *);
@@ -171,7 +171,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 2:
             for (i = 0; i <= s->last; i++) {
-                SwNear *h = func_0019C2C0(s->id + i);
+                SwNear *h = SndGetEmitter(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
                     (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->id, (s8 *)v0);
@@ -356,7 +356,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 2:
             for (i = 0; i <= s->last; i++) {
-                SwNear *h = func_0019C2C0(s->id + i);
+                SwNear *h = SndGetEmitter(s->id + i);
                 if (h != 0) {
                     h->flags |= 1;
                 }
@@ -554,7 +554,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 2:
             for (i = 0; i <= s->last; i++) {
-                SwNear *h = func_0019C2C0(s->id + i);
+                SwNear *h = SndGetEmitter(s->id + i);
                 if (h != 0) {
                     if (h->flags & 1) {
                         h->flags = (s16)h->flags & ~1;

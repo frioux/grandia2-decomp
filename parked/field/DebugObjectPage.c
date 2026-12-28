@@ -2,8 +2,14 @@
  * differently, and some registers. */
 #include "common.h"
 #include "slots.h"
-#include "field_pad.h"
 
+typedef struct  {
+    u8 pad0[8];
+    u32 held;
+    u32 unkC;
+    u32 pressed;
+} DebugPad;
+extern DebugPad *gFieldPad;
 extern s32 gDebugPage;
 
 inline static u64 DebugFlagBit(u64 v, s32 n) {
@@ -67,7 +73,7 @@ extern char *D_00236AF8[];
 extern s8 D_00239802;
 extern s8 D_00239803;
 
-DebugObject *func_00182338(s32 kind, s32 id);
+DebugObject *DebugFindModel(s32 kind, s32 id);
 DebugPart *func_0021C850(DebugObject *object, s32 index);
 void func_00232880(Vec3 *pos, Vec3 *size, s32 color);
 
@@ -81,7 +87,7 @@ void DebugObjectPage(void) {
     D_00236ADC = D_00239802;
     D_00236AE0 = D_00239803;
     njPrint(0xA0002, STR_0023D710);
-    object = func_00182338(D_00236AC4, D_00236AC8);
+    object = DebugFindModel(D_00236AC4, D_00236AC8);
     if (object != ((void *) 0)) {
         part = func_0021C850(object, D_00236ACC);
         D_00236AD8 = 0;
@@ -220,7 +226,7 @@ void DebugObjectPage(void) {
                 break;
         }
     }
-    object = func_00182338(D_00236AC4, D_00236AC8);
+    object = DebugFindModel(D_00236AC4, D_00236AC8);
     if (object != ((void *) 0)) {
         part = func_0021C850(object, D_00236ACC);
     } else {

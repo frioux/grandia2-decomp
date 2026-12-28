@@ -53,9 +53,9 @@ extern s32 D_002388E0[];
 extern s32 gMenuTextTexList;
 
 void func_0019FE38(TextRender *render, s32 length);
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
-void func_001A4BB0(s32 id, s32 index, s32 line, s32 member) {
+void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
     Save *save = gSaveData;
     Member *m = gMembers;
     Set *set = D_0023A374;
@@ -114,7 +114,7 @@ void func_001A4BB0(s32 id, s32 index, s32 line, s32 member) {
             if (gMenuPage == 0x1100) {
                 gMsgTextColor = 0xE;
             }
-            func_0019FA00(D_002388E0[0], &gMenuTextTexList, line, 0x100);
+            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
         } else {
             TextRender r;
     
@@ -129,7 +129,7 @@ void func_001A4BB0(s32 id, s32 index, s32 line, s32 member) {
             func_0019FE38(&r, 0x12);
         }
     } else {
-        func_0019FA00(D_002388E0[1], &gMenuTextTexList, line, 0x100);
+        TextDrawSjisProportional(D_002388E0[1], &gMenuTextTexList, line, 0x100);
     }
     gMsgTextColor = 0xF;
 }
@@ -172,7 +172,7 @@ void func_001A4E50(s32 id, s32 index)
   {
     if ((id != (-1)) && (total < set->skill[index].limit))
     {
-      func_0019FA00(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
+      TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
     }
     else
     {
@@ -190,6 +190,6 @@ void func_001A4E50(s32 id, s32 index)
   }
   else
   {
-    func_0019FA00(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+    TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
   }
 }

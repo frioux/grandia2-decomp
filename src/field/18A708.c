@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_debug.h"
 
-void func_0018A708(void *arg0, s32 arg1, s32 arg2) {
+void ObjSetFlagsC(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
         return;
@@ -95,12 +95,12 @@ void func_001E40D8(s16 index);
 void func_001E4128(s16 index);
 s32 func_0020DD80(s16 id);
 s32 func_00216C98(s32 model, s16 bone);
-void func_00189878(s32 model, Vector *out);
-void func_001898B8(s32 model, Vector *out);
-void func_00189A90(s32 model, Vector *out);
-void func_00189FE8(s32 node, Vector *out);
-void func_0018A028(s32 node, Vector *out);
-void func_0018A200(s32 node, Vector *out);
+void ObjGetPositionC(s32 model, Vector *out);
+void ObjGetRotationC(s32 model, Vector *out);
+void ObjGetScaleC(s32 model, Vector *out);
+void ObjGetPositionD(s32 node, Vector *out);
+void ObjGetRotationD(s32 node, Vector *out);
+void ObjGetScaleD(s32 node, Vector *out);
 
 void DebugOccPage(void) {
     s32 count = OccGetCount();
@@ -212,25 +212,25 @@ void DebugOccPage(void) {
 
             switch (occasion->kind) {
             case 2:
-                func_00189FE8(node, &position);
+                ObjGetPositionD(node, &position);
                 break;
             case 3:
-                func_0018A028(node, &position);
+                ObjGetRotationD(node, &position);
                 break;
             case 4:
-                func_0018A200(node, &position);
+                ObjGetScaleD(node, &position);
                 break;
             }
         } else {
             switch (occasion->kind) {
             case 2:
-                func_00189878(model, &position);
+                ObjGetPositionC(model, &position);
                 break;
             case 3:
-                func_001898B8(model, &position);
+                ObjGetRotationC(model, &position);
                 break;
             case 4:
-                func_00189A90(model, &position);
+                ObjGetScaleC(model, &position);
                 break;
             }
         }
@@ -243,13 +243,13 @@ void DebugOccPage(void) {
 
         switch (follow->axis) {
         case 0:
-            func_0018A028(node, &followed);
+            ObjGetRotationD(node, &followed);
             break;
         case 1:
-            func_00189FE8(node, &followed);
+            ObjGetPositionD(node, &followed);
             break;
         case 2:
-            func_0018A200(node, &followed);
+            ObjGetScaleD(node, &followed);
             break;
         }
         njPrint(0x2000C, STR_0023EC98, follow->unk34, follow->unk36);

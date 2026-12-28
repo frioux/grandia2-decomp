@@ -57,11 +57,11 @@ extern void SndPlay(s32, s32);
 extern void SndFree(s32);
 extern void EvtScnrFlagSet(u16, s32);
 extern s32 EvtScnrFlagGet(s32);
-extern void func_0019CB00(s32);
-extern void func_0019DB18(void);
-extern s32 func_0019DB70(void);
-extern s32 func_0019E450(void);
-extern void func_0019E6F8(void);
+extern void SndLoadGroupBank(s32);
+extern void SndResumeAmbient(void);
+extern s32 SndAmbientTick(void);
+extern s32 SndGetStreamHandle(void);
+extern void SndSaveAmbientAndStop(void);
 extern void func_001A15B8(void);
 extern void func_001A1E50(s32);
 extern void func_001A2980(s32);
@@ -113,8 +113,8 @@ void FieldStateBattle(void) {
 
     switch (D_00239450) {
     case 0:
-        func_0019E6F8();
-        SndSetVolume(func_0019E450(), 0, 10);
+        SndSaveAmbientAndStop();
+        SndSetVolume(SndGetStreamHandle(), 0, 10);
         D_0023944C = 0;
         func_00207618(0x1A, 7, 1);
         func_001FB120();
@@ -160,7 +160,7 @@ void FieldStateBattle(void) {
         if (--D_002471F8 > 0) {
             break;
         }
-        SndFree(func_0019E450());
+        SndFree(SndGetStreamHandle());
         D_00238D56 = 0;
         gBattleParams->files = D_0023A238;
         D_0023944C = 0;
@@ -186,7 +186,7 @@ void FieldStateBattle(void) {
         njSetVSyncFunction(0);
         FieldBattleRun();
         func_00213330();
-        func_0019CB00(D_00237234);
+        SndLoadGroupBank(D_00237234);
         func_002347F0();
         func_001F8B00();
         D_0023A238 = 0;
@@ -223,7 +223,7 @@ void FieldStateBattle(void) {
 
         i = 0;
         (*(void (**)(s32, s32)) func_002510C0_4Slot)(0xF, 6);
-        func_0019DB18();
+        SndResumeAmbient();
         func_00233A28();
         func_001A15B8();
         func_001A2980(0);
@@ -277,7 +277,7 @@ void FieldStateBattle(void) {
         func_0020D320();
         D_00239450++;
     case 8:
-        if (func_0019DB70() != 0) {
+        if (SndAmbientTick() != 0) {
             D_00239450 = 0;
             func_00207618(0x1A, 7, 0);
             FieldSetState(2);

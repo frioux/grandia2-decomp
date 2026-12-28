@@ -1,4 +1,4 @@
-/* PARKED near score 870-1100: registers only in the loops, plus two
+/* PARKED near score 640-1100: registers only in the loops, plus two
  * instructions the disc has in the prologue and the party loops. */
 #include "common.h"
 
@@ -26,7 +26,7 @@ extern s32 D_00246A70;
 extern Save *gSaveData;
 extern Item *mapModelTable;
 extern Member *gMembers;
-extern s32 D_0023739C;
+extern s32 D_0023739C[];
 extern s32 D_002373A0[];
 extern s32 D_2468C0[];
 extern s32 D_2468E0[];
@@ -39,17 +39,17 @@ void func_001A47E8(void) {
     Item *item;
     Save *save;
     s32 *weapon;
-    s32 *skill;
     s32 i;
+    s32 *skill;
     s32 j;
     s32 k;
     D_00246A70 = 0;
     D_00246900 = 0;
     skill = D_246908;
     weapon = D_2468C0;
-    item = mapModelTable;
     save = gSaveData;
-    ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468C0, 0, 0x20);
+    item = mapModelTable;
+    ((s32 (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468C0, 0, 0x20);
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_2468E0, -1, 0x20);
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_246908, 0, 0x28);
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_246930, -1, 0x140);
@@ -65,7 +65,7 @@ void func_001A47E8(void) {
             }
         }
     }
-    for (i = 0, k = 0; i < D_0023739C; i++, k++) {
+    for (i = 0, k = 0; i < D_0023739C[0]; i++, k++) {
         s16 id = gMembers[D_002373A0[k]].weapon;
         if ((id != 0) && (D_00246900 < 8)) {
             *(weapon++) = id;
@@ -78,7 +78,7 @@ void func_001A47E8(void) {
             for (j = 0; j < 6; j++) {
                 for (k = 0; k < 10; k++) {
                     if ((m->skill[j] == D_246908[k]) && (m->skill[j] != 0)) {
-                        D_246930[k][m->slot[j]] = i;
+                        D_246930[k][(((union { __typeof__(m->slot[j]) v; char b; } *) &(m->slot[j]))->v)] = i;
                     }
                 }
             }
@@ -86,7 +86,7 @@ void func_001A47E8(void) {
     }
     func_001A46B0(D_00246900, D_2468C0, j);
     func_001A46B0(D_00246A70, D_246908);
-    for (i = 0, k = 0; i < D_0023739C; i++, k++) {
+    for (i = 0, k = 0; i < D_0023739C[0]; i++, k++) {
         if (gMembers[D_002373A0[k]].weapon != 0) {
             long id = gMembers[D_002373A0[k]].weapon;
             for (j = 0; j < D_00246900; j++) {

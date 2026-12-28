@@ -1,12 +1,11 @@
-/* score 905 - same size, register allocation and instruction order differ */
+/* score 705 - near miss, registers or instruction order differ */
 #include "common.h"
 #include "slots.h"
 
-typedef struct {
+typedef struct  {
     u8 pad0[0x44];
     f32 position[3];
 } S219AF8Camera;
-
 typedef struct S219AF8Item {
     u8 pad0[2];
     s16 part;
@@ -20,29 +19,25 @@ typedef struct S219AF8Item {
     u8 pad34[4];
     struct S219AF8Item *next;
 } S219AF8Item;
-
-typedef struct {
+typedef struct  {
     u8 pad0[0x1C];
     f32 ry;
     f32 rx;
     u8 pad24[0x24];
 } S219AF8Part;
-
-typedef struct {
+typedef struct  {
     u8 pad0[8];
     S219AF8Part parts[1];
 } S219AF8Model;
-
 extern S219AF8Camera *D_00249458;
 extern u8 *D_0024945C;
 extern s8 D_0023AF16;
 extern s16 D_0023AF1E;
 extern f32 D_0023AF34;
 extern f32 D_0023AF38;
-
 extern S219AF8Item *D_0023AF5C;
 
-typedef struct {
+typedef struct  {
     u8 pad0[3];
     u8 flags;
     u8 pad4[0x24];
@@ -61,11 +56,10 @@ void func_00219698(void) {
     f32 angle;
     S219698Source *src;
     S219AF8Item *item;
-
     scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
-    src = (S219698Source *)(D_0024945C + 0x50);
-    dir = (f32 *)D_0024945C;
-    visible = ((u8 *)dir)[0x53] & 1;
+    src = (S219698Source *) (D_0024945C + 0x50);
+    dir = (f32 *) D_0024945C;
+    visible = ((u8 *) dir)[0x53] & 1;
     njCnkSetEasyLightIntensity(scale, D_0023AF38);
     njCnkSetEasyLightColor(dir[30], dir[31], dir[32]);
     x = src->scale[0] * scale;
@@ -76,14 +70,14 @@ void func_00219698(void) {
     count = 1;
     if (D_0023AF5C != 0) {
         njPushMatrixEx();
+        count = 0x6C;
         matrix = 2;
         njUnitMatrix(0);
         {
             S219AF8Camera *camera = D_00249458;
-
-            x = *(f32 *)((u8 *)camera + 0x68);
-            y = *(f32 *)((u8 *)camera + 0x6C);
-            z = *(f32 *)((u8 *)camera + 0x70);
+            x = *((f32 *) (((u8 *) camera) + 0x68));
+            y = *((f32 *) (((u8 *) camera) + count));
+            z = *((f32 *) (((u8 *) camera) + 0x70));
             njCnkSetEasyMultiLightColor(1, x * scale, y * scale, z * scale);
             func_002578B0(camera->position[0], camera->position[1], camera->position[2]);
         }
@@ -91,8 +85,7 @@ void func_00219698(void) {
         item = D_0023AF5C;
         if (item != 0) {
             do {
-            S219AF8Part *part = &((S219AF8Model *)D_0024945C)->parts[item->part];
-
+                S219AF8Part *part = &((S219AF8Model *) D_0024945C)->parts[item->part];
                 count++;
                 njCnkSetEasyMultiLightPoint(matrix, item->x, item->y, item->z);
                 njCnkSetEasyMultiLightRange(matrix, part->ry, part->rx);
@@ -107,7 +100,8 @@ void func_00219698(void) {
                     break;
                 }
                 item = item->next;
-            } while (item != 0);
+            }
+            while (item != 0);
         }
         func_00257580(count);
         matrix = 2;
@@ -116,8 +110,7 @@ void func_00219698(void) {
         item = D_0023AF5C;
         if (item != 0) {
             do {
-            S219AF8Part *part = &((S219AF8Model *)D_0024945C)->parts[item->part];
-
+                S219AF8Part *part = &((S219AF8Model *) D_0024945C)->parts[item->part];
                 func_0025DF40(matrix, item->x, item->y, item->z);
                 func_0025DF70(matrix, part->ry, part->rx);
                 angle = item->angle;
@@ -131,11 +124,11 @@ void func_00219698(void) {
                     break;
                 }
                 item = item->next;
-            } while (item != 0);
+            }
+            while (item != 0);
         }
     } else {
-        njCnkSetEasyLight(D_00249458->position[0], D_00249458->position[1],
-                                              D_00249458->position[2]);
+        njCnkSetEasyLight((*D_00249458).position[0], D_00249458->position[1], D_00249458->position[2]);
     }
     njPushMatrixEx();
     njUnitMatrix(0);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001804E0(f32 *r, f32 *a, f32 *b) {
+void VecAddDirD(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
     r[0] = a[1] + b[1];

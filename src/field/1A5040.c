@@ -50,31 +50,31 @@ extern s32 gMenuTextTexList;
 extern s32 D_002388EC;
 extern s32 gMenuHeadingTexList;
 
-void func_001A3FE0(s16 item, s32 row);
+void MenuDrawItemName(s16 item, s32 row);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 void func_0019FE38(TextRender *render, s32 length);
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
-void func_001A4BB0(s32 id, s32 index, s32 line, s32 member);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
+void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member);
 
-void func_001A5040(s32 member, s32 row) {
+void MenuDrawEquipment(s32 member, s32 row) {
     Member *m = &gMembers[member];
 
-    func_001A3FE0(m->item[0], row++);
-    func_001A3FE0(m->item[1], row++);
-    func_001A3FE0(m->item[2], row++);
-    func_001A3FE0(m->item[3], row++);
-    func_001A3FE0(m->item[4], row++);
-    func_001A3FE0(m->item[5], row);
+    MenuDrawItemName(m->item[0], row++);
+    MenuDrawItemName(m->item[1], row++);
+    MenuDrawItemName(m->item[2], row++);
+    MenuDrawItemName(m->item[3], row++);
+    MenuDrawItemName(m->item[4], row++);
+    MenuDrawItemName(m->item[5], row);
 }
 
 /* Draws the name of entry `index`, or a placeholder while variable 8 does not
  * pass the comparison with `value`. */
-void func_001A50D0(s32 index, u16 value) {
+void MenuDrawSkillName(s32 index, u16 value) {
     Entry *entry = D_0023A37C;
 
     entry += index;
     if (ScriptVarCompare(1, 8, value, 4) != 0) {
-        func_0019FA00(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
+        TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
     } else {
         TextRender r;
 
@@ -92,7 +92,7 @@ void func_001A50D0(s32 index, u16 value) {
 
 /* Lists the six skills of `member` from text line `line` on, greying the ones
  * whose next rank costs more than the points held. */
-void func_001A5180(s32 member, s32 line) {
+void MenuDrawSkills(s32 member, s32 line) {
     Row *row = D_0023A380;
     Save *save = gSaveData;
     s32 i;
@@ -116,11 +116,11 @@ void func_001A5180(s32 member, s32 line) {
             gMsgTextColor = 0xE;
         }
         if (row->slot[i].entry == 0 || ScriptVarCompare(1, 8, row->slot[i].value, 4) != 0) {
-            func_0019FA00(D_002388E0[1], &gMenuTextTexList, line++, 0x100);
+            TextDrawSjisProportional(D_002388E0[1], &gMenuTextTexList, line++, 0x100);
         } else if (row->slot[i].rank == 0) {
-            func_0019FA00(D_002388E0[0], &gMenuTextTexList, line++, 0x100);
+            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line++, 0x100);
         } else {
-            func_001A4BB0(-1, row->slot[i].entry, line++, member);
+            MenuDrawSlotEntry(-1, row->slot[i].entry, line++, member);
         }
     }
     gMsgTextColor = 0xF;

@@ -30,7 +30,7 @@ void func_00207AB0(s32 file, s32 sectors, void *buffer);
 s32 func_00207AF8(s32 file);
 
 /* Loads the sound bank of the group `id` belongs to. */
-s32 func_0019CB00(s32 id) {
+s32 SndLoadGroupBank(s32 id) {
     s32 group = (id >> 8) & 0xFF;
     s32 found = 0;
     s32 i;
@@ -64,7 +64,7 @@ s32 func_0019CB00(s32 id) {
     r.unk0 = 0;
     r.source = buffer;
     r.unkC = 0;
-    do {
+    do { /* matching quirk */
         sdLoadBank(&r);
     } while (0);
     sdFlush();

@@ -7,7 +7,7 @@ f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void func_00190C58(f32 *in, f32 *out) {
+void VecSnapToAxisH(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];
@@ -45,8 +45,8 @@ extern u16 gMsgNotedId; /* that message's id */
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void func_00191D40(void);
-void func_00191D70(void);
+void MsgFrameUpdate(void);
+void MsgFrameDraw(void);
 
 typedef struct {
     u8 pad0[8];
@@ -104,4 +104,24 @@ void DebugIconPage(void) {
         z = icon->at->z;
         njPrint(0x2000A, STR_0023FB70, x, y, z);
     }
+}
+s32 FileLoadByName(char *name, s32 mode, void *to) {
+    union {
+        s32 words[4];
+        char bytes[16];
+    } info; /* a union, or the third argument is copied later */
+    s32 failed;
+    s32 file;
+    s32 result;
+
+    file = (*(s32 (**)(char *, s32))gdFsOpenSlot)(name, mode);
+    result = -1;
+    if (file != 0) {
+        (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, info.words);
+        info.words[0] = (info.words[0] + 0x7FF) >> 11;
+        failed = (*(s32 (**)(s32, s32, void *))gdFsReadSlot)(file, info.words[0], to);
+        (*(s32 (**)(s32))gdFsCloseSlot)(file);
+        result = failed ? -2 : 0;
+    }
+    return result;
 }

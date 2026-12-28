@@ -25,7 +25,7 @@ extern Words28 D_0023FBC8;
 
 /* Loads picture `index` of the chunked block at D_0023A398 (chunk: tag, size,
  * data) after its first chunk. */
-void func_001926C8(s32 arg0, s32 index) {
+void MsgPortraitUpload(s32 arg0, s32 index) {
     Words28 unused = D_0023FBC8;
     u8 *chunk = D_0023A398;
     s32 i;

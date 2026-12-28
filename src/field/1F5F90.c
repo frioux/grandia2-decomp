@@ -1,6 +1,5 @@
 #include "common.h"
 #include "slots.h"
-#include "field_pad.h"
 
 typedef struct {
     f32 x;
@@ -43,6 +42,12 @@ typedef struct {
     Model *model;
 } Member; /* one of the party */
 
+typedef struct {
+    u8 pad0[0x10];
+    u32 pressed;
+} Pad;
+
+extern Pad *gFieldPad;
 extern u8 *gSaveData;
 extern u8 D_00236CC2;
 extern Actor *gFieldTalkActor;

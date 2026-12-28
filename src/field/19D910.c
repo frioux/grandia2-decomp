@@ -3,7 +3,7 @@
 
 extern SndManager gSndManager;
 
-s32 func_0019C318(void);
+s32 SndSlotAlloc(void);
 extern SndSlot *D_00237244; /* gSndManager.slots */
 
 s32 func_0019D840(s32 handle, s32 sound);
@@ -16,9 +16,9 @@ s32 SndAlloc(s32 sound) {
     s32 i;
     s32 free;
 
-    for (i = 0; i < gSndManager.count; i++) {
+    for (i = 0; i < gSndManager.slotCount; i++) {
         SndSlot *slot = (SndSlot *)((s32)gSndManager.slots + i * 8);
-        do {
+        do { /* matching quirk */
         } while (0); /* emits nothing; the disc's registers need it */
         if (slot->used != 0 && slot->sound == sound) {
             if (slot->flags & 1) {
@@ -33,7 +33,7 @@ s32 SndAlloc(s32 sound) {
             }
         }
     }
-    free = func_0019C318();
+    free = SndSlotAlloc();
     if (free == -1) {
         func_00207828(0x70000, 0);
         return -1;
@@ -43,7 +43,7 @@ s32 SndAlloc(s32 sound) {
 
 
 /* The same for a given handle. */
-s32 func_0019DA48(s32 handle, s32 sound) {
+s32 SndAssign(s32 handle, s32 sound) {
     SdStatus status;
     s32 i; /* never set: the copy of SndAlloc this is kept its loop variable */
     SndSlot *slot = (SndSlot *)((s32)D_00237244 + handle * 8);

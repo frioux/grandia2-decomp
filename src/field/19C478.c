@@ -3,7 +3,7 @@
 
 extern Table17FBD0 D_00237248;
 
-s32 func_0019C478(s32 key) {
+s32 SndLimitFind(s32 key) {
     s32 i;
     Table17FBD0 *t = &D_00237248;
 

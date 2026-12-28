@@ -1,4 +1,4 @@
-/* Not matching yet: score 1550. Differences left: not analysed beyond register
+/* Not matching yet: score 1170. Differences left: not analysed beyond register
  * allocation and the loop layout; written for behaviour. `count` is unset for
  * a `kind` above 2, as on the disc. */
 #include "common.h"
@@ -21,7 +21,7 @@ extern u8 *D_0023A398;
 extern Sheet D_002397B8;
 extern Texlist D_002398A0[];
 
-void func_001A4540(void);
+void MenuBuildPartyOrder(void);
 void func_001A1E50(s32 arg0);
 void func_001A2048(Sheet *sheet);
 
@@ -32,7 +32,7 @@ void func_001A2980(s32 kind) {
     s32 used;
     u8 *p;
     s32 i;
-    func_001A4540();
+    MenuBuildPartyOrder();
     switch (kind) {
         case 0:
             count = 6;
@@ -45,16 +45,16 @@ void func_001A2980(s32 kind) {
             break;
     }
     for (i = D_0023739C; i < count; i++) {
-        D_002373A0[i] = D_002373A0[i - 1] + 1;
-        D_002373C0[i] = D_002373C0[i - 1] + 1;
+        D_002373A0[i] = (((union { __typeof__(D_002373A0[i - 1]) v; char b; } *) &(D_002373A0[i - 1]))->v) + 1;
+        D_002373C0[i] = (*(volatile __typeof__(D_002373C0[i - 1]) *) &(D_002373C0[i - 1])) + 1;
     }
     used = 0;
     func_001A1E50(4);
     do {
     }
     while (0);
-    p = D_0023A398;
     p += 4;
+    p = D_0023A398;
     p += (*((s32 *) p)) + 4;
     if (kind != 2) {
         s32 *row = D_002373C0;

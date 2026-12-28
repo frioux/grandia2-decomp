@@ -94,7 +94,7 @@ voice mod:
   program returns only when the battle is over. A clip that is playing when a
   battle starts has to be stopped by the mod (`func_001FB0E8` 0x1FB0E8 is
   the point). The battle also takes its own sound bank: step 3 reloads the
-  field's with `func_0019CB00` afterwards.
+  field's with `SndLoadGroupBank` afterwards.
 - Every map change stops all the field's sounds (`SndReleaseAll`, step 1 of the
   transition).
 - The frame rate the field assumes comes from game flag 0x8CA (see below); the

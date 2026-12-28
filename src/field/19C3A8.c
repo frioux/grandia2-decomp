@@ -1,31 +1,24 @@
 #include "common.h"
+#include "field_msg.h"
 #include "slots.h"
-#include "snd_manager.h"
 
-extern s8 *D_0018C9BC;
 
-typedef struct {
-    s8 state;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
-extern SoundWork gSndManager;
+extern SndManager gSndManager;
 
-void func_0019C3A8(void) {
+
+void SndUpdateSlots(void) {
     s32 i;
-    SoundStatus status;
+    SndStatus status;
 
     for (i = 0; i < gSndManager.slotCount; i++) {
-        SoundSlot *slot = &gSndManager.slots[i];
+        SndSlot *slot = &gSndManager.slots[i];
 
-        if ((*(s32 (**)(s32, SoundStatus *))sdGetStatusSlot)(i, &status) == 0 && status.state == 0 && !(slot->unk1 & 1)) {
+        if ((*(s32 (**)(s32, SndStatus *))sdGetStatusSlot)(i, &status) == 0 && status.state == 0 && !(slot->flags & 1)) {
             slot->used = 0;
             slot->sound = 0;
         }
         slot->state = status.state;
-        slot->unk5 = status.unk2;
+        slot->unk5 = status.bank;
         slot->unk6 = 0;
         if (status.unk4 > 0) {
             slot->unk6 = (status.unk4 >> 8) - 1;

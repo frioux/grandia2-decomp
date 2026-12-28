@@ -79,7 +79,7 @@ extern u8 D_00236E08[];
 extern u8 gMsgBoxKind; /* kind of the open box */
 void MsgBoxSetup(s32 type, u8 *left, u8 *top, u8 *right, u8 *bottom, u8 mode, u16 value, u8 *vars);
 void MsgEventBoxDraw(u8 left, u8 top, u8 right, u8 bottom);
-void func_0019EAD8(s32 arg);
+void TextClear(s32 arg);
 void MsgArrowShow(u16 kind, u16 where);
 
 u8 *MsgEventBoxBegin(u8 *script) {
@@ -94,7 +94,7 @@ u8 *MsgEventBoxBegin(u8 *script) {
             high = *script++;
             MsgBoxSetup(3, &rect[0], &rect[1], &rect[2], &rect[3], high >> 5, low | ((high & 0x1F) << 8), D_00236E08);
             MsgEventBoxDraw(rect[0], rect[1], rect[2], rect[3]);
-            func_0019EAD8(2);
+            TextClear(2);
             gWin.rect[0] = rect[0];
             gWin.flags = (gWin.flags & ~WIN_EVENT_PAGE) | WIN_EVENT;
             gWin.rect[1] = rect[1];

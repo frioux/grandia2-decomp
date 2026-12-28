@@ -2,10 +2,10 @@
 
 extern u8 gMsgWideFont;
 
-u8 func_0019EBB8(u16);
-void func_0019EBC8(u16 *, s32 *, s32 *);
+u8 FontIsHalfWidth(u16);
+void FontGlyphMargins(u16 *, s32 *, s32 *);
 
-void func_0019EC30(u8 *p, s32 *x, u32 count) {
+void TextMeasure(u8 *p, s32 *x, u32 count) {
     u16 code;
     s32 left;
     s32 width;
@@ -19,8 +19,8 @@ void func_0019EC30(u8 *p, s32 *x, u32 count) {
             if (*s >= 0xF0) {
                 code += *s++ << 8;
             }
-            func_0019EBC8(&code, &left, &width);
-            gMsgWideFont = func_0019EBB8(code);
+            FontGlyphMargins(&code, &left, &width);
+            gMsgWideFont = FontIsHalfWidth(code);
             if (*x != 0) {
                 *x -= left;
             }

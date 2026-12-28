@@ -1,4 +1,4 @@
-/* PARKED at score 1095: register allocation and instruction order differ. */
+/* PARKED at score 805: register allocation and instruction order differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -51,15 +51,11 @@ void func_0018BA20(Circle *circle) {
         angle += step;
         point[0] = circle->center[0] + cosine * radius;
         point[1] = circle->center[1] + height;
-        point[2] = circle->center[2] + sine * radius;
-        do {
-        } while (0);
+        ((union { __typeof__(point[2]) v; char b; } *) &(point[2]))->v = circle->center[2] + sine * radius;
         *color = 0xFFC0C0C0;
         point += 3;
         color++;
     }
-    lines.count = (angle = 9);
-    do {
-    } while (0);
+    ((union { __typeof__(lines.count) v; char b; } *) &(lines.count))->v = (angle = 9);
     (*draw)(&lines, 8, 2);
 }

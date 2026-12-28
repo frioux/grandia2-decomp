@@ -2,7 +2,7 @@
 
 extern s32 gSndManager;
 
-s32 func_0019C2C0(s32 arg0) {
+s32 SndGetEmitter(s32 arg0) {
     if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(&gSndManager) + 0))) {
         return 0;
     }

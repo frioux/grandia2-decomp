@@ -1,4 +1,4 @@
-/* PARKED at score 3940: register allocation and instruction order differ. */
+/* PARKED at score 3935: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -58,11 +58,11 @@ extern EntryList *D_0023A380;
 
 void MsgPlaySound(s32 sound);
 s32 ScriptVarCompare(s32 a, s32 b, u16 var, s32 op);
-void func_001A3FE0(s16 item, s32 flag);
+void MenuDrawItemName(s16 item, s32 flag);
 void func_001A4E50(s32 item, s32 row);
-void func_001A4FC8(s32 item, s32 line, s32 count, s32 who);
-void func_001A50D0(s8 flag, u16 var);
-void func_001A5180(s32 who, s32 count);
+void MenuDrawSlotColumn(s32 item, s32 line, s32 count, s32 who);
+void MenuDrawSkillName(s8 flag, u16 var);
+void MenuDrawSkills(s32 who, s32 count);
 void func_001BFDD0(void);
 void func_001C0000(s32 a, s32 b, s32 c);
 void func_001C00E0(s32 a, s32 b, s32 c);
@@ -76,8 +76,8 @@ void func_001A5ED8(void) {
     s32 target = D_002373A0[other];
     Member *member = &gMembers[index];
     EntryList *list = &D_0023A380[index + 1];
-    Skill *skill = D_0023A37C;
-    Entry *table = (Entry *) D_0023A374;
+    Skill *skill = (*(volatile __typeof__(D_0023A37C) *) &(D_0023A37C));
+    Entry *table = (Entry *) (*(volatile __typeof__(D_0023A374) *) &(D_0023A374));
     ItemExtra *extra;
     s32 oldRow = row;
     s32 next;
@@ -176,9 +176,9 @@ void func_001A5ED8(void) {
                 if (row >= 6) {
                     row -= 6;
                     if (row < 6) {
-                        func_001A5180(index, 3);
+                        MenuDrawSkills(index, 3);
                     } else {
-                        func_001A4FC8(member->item, (row / 6) - 1, 3, index);
+                        MenuDrawSlotColumn(member->item, (row / 6) - 1, 3, index);
                     }
                 }
             }
@@ -187,7 +187,7 @@ void func_001A5ED8(void) {
             if (member->item != 0) {
                 if ((row / 6) < 3) {
                     row += 6;
-                    func_001A4FC8(member->item, (row / 6) - 1, 3, index);
+                    MenuDrawSlotColumn(member->item, (row / 6) - 1, 3, index);
                 }
             }
         }
@@ -274,13 +274,13 @@ void func_001A5ED8(void) {
                         skill += table[0].flag;
                     }
                 }
-                func_001A3FE0(member->item, 2);
+                MenuDrawItemName(member->item, 2);
                 if (row >= 6) {
-                    func_001A4FC8(member->item, (row / 6) - 1, 3, D_002373A0[who]);
+                    MenuDrawSlotColumn(member->item, (row / 6) - 1, 3, D_002373A0[who]);
                     func_001A4E50(member->item, row - 6);
                 } else {
-                    func_001A5180(index, 3);
-                    func_001A50D0(list->entry[row].flag, list->entry[row].var);
+                    MenuDrawSkills(index, 3);
+                    MenuDrawSkillName(list->entry[row].flag, list->entry[row].var);
                 }
             } else {
                 MsgPlaySound(4);

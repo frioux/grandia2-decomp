@@ -56,7 +56,7 @@ s32 ScriptVarRead(s32 width, s32 var);
 void ScriptVarWrite(s32 width, s32 var, s32 value);
 void MsgClose(void);
 s32 MsgRequest(u16 id, u8 box);
-void func_0019EAD8(s32 a);
+void TextClear(s32 a);
 
 
 void func_00184320(void) {
@@ -147,7 +147,7 @@ void func_00184320(void) {
                 MsgClose();
             } else if (MsgRequest(D_00236B24, 0) == 0) {
                 D_00236B3C = 2;
-                func_0019EAD8(1);
+                TextClear(1);
             } else {
                 D_00236B3C = 1;
             }

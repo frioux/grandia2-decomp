@@ -1,4 +1,5 @@
-// Parked: score 545.
+// Parked: score 385.
+/* volatile in delay slots */
 #include "common.h"
 #include "slots.h"
 

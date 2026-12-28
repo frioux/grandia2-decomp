@@ -38,14 +38,15 @@ def code_words(text):
     return set(re.findall(r"[A-Za-z_]\w*", re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"', " ", text, flags=re.S)))
 
 
-def convert(text, header, addresses, usual):
-    """Until nothing more changes: a macro giving way can free a name."""
-    while (new := rewrite(text, header, addresses, usual)) != text:
+def convert(text, header, addresses, usual, shared=False):
+    """Until nothing more changes: a macro giving way can free a name.
+    `shared` is a header, whose own macros other files call by name."""
+    while (new := rewrite(text, header, addresses, usual, shared)) != text:
         text = new
     return text
 
 
-def rewrite(text, header, addresses, usual):
+def rewrite(text, header, addresses, usual, shared):
     original = text
     # a literal address that is cast to a table of functions
     def slot(m):
@@ -64,7 +65,7 @@ def rewrite(text, header, addresses, usual):
             continue
         patterns = call(f"{name}Slot")
         # a file's own macro for the slot gives way to the header's
-        for pattern in patterns:
+        for pattern in [] if shared else patterns:
             for m in list(re.finditer(rf"^#define (\w+) +\(?{pattern.pattern}\)?[ \t]*\n", text, re.M)):
                 own = m[1]
                 if flat(m["ret"] + m["args"]) != usual[name]:
@@ -73,6 +74,9 @@ def rewrite(text, header, addresses, usual):
                 if own != name and name in code_words(rest):
                     continue
                 text = re.sub(rf"\b{own}\b", name, rest) if own != name else rest
+
+        if shared:
+            continue
 
         def collapse(m):
             return name if flat(m["ret"] + m["args"]) == usual[name] else m[0]
@@ -125,7 +129,7 @@ def main():
         if path.parent.name == "modules":
             new = convert(old, "btl_slots.h", btl, btl_usual)
         else:
-            new = convert(old, "slots.h", addresses, usual)
+            new = convert(old, "slots.h", addresses, usual, path.suffix == ".h")
         if new != old:
             path.write_text(new, errors="surrogateescape")
             changed += 1

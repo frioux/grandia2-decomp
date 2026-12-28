@@ -6,7 +6,7 @@ extern u8 *func_0020D248(s32);
 extern u8 *func_0020DD80(s32);
 
 /* the model of a character, object or effect, by kind and number */
-u8 *func_00182338(s32 kind, s32 id) {
+u8 *DebugFindModel(s32 kind, s32 id) {
     u8 *model;
     u8 *owner;
 

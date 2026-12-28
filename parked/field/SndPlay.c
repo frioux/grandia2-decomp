@@ -1,3 +1,4 @@
+/* PARKED at score 20. */
 #pragma nosched
 #include "common.h"
 #include "field_msg.h"
@@ -8,7 +9,7 @@ extern char D_0023FFE0[];
 extern f32 D_00239E08;
 extern f32 D_0023722C;
 
-s32 func_0019C5A0(s32 type);
+s32 SndLimitGet(s32 type);
 void func_00207828(s32 code, char *note);
 void MtxTransformFull(f32 *out, f32 *in);
 
@@ -41,7 +42,9 @@ s32 SndPlay(s32 handle, s32 sound) {
         bad++;
     }
     if (bad) {
-func_00207828(0x70002, D_0023FFE0);
+        /* score 20: with a 64-bit second argument the disc only differs in
+         * the order of the two lui */
+        ((void (*)(s32, s64))func_00207828)(0x70002, (s32)D_0023FFE0);
         return -1;
     }
     request[1] = sound;

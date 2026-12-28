@@ -11,8 +11,6 @@ void func_00179CC0(void) {
     if (D_00236460 != 0) {
         func_0021CEA0(100.0);
     }
-    do {
-    } while (0);
     njPrintSize(D_0023980E);
     if (D_00239808 == 1) {
         func_0017E898();

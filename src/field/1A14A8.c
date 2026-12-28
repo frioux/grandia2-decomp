@@ -4,7 +4,7 @@ extern s32 gTextWork;
 extern s32 D_00236E7C;
 extern s32 D_002467EC;
 
-void func_001A14A8(s32 arg0, s32 arg1, s32 arg2, unsigned short arg3) {
+void TextMapSet(s32 arg0, s32 arg1, s32 arg2, unsigned short arg3) {
     s32 var_t1;
     s16 *temp_new;
     var_t1 = gTextWork;

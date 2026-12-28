@@ -1,4 +1,4 @@
-/* parked (score 360, 12 bytes short): the two table copies and the list
+/* parked (score 240, 12 bytes short): the two table copies and the list
  * setup are scheduled differently */
 #include "common.h"
 #include "field_debug.h"
@@ -115,8 +115,8 @@ void func_001870B0(void) {
     list.unk8 = 0;
     list.unk18 = gMenuTextTexList;
     list.unkC = 1.0f;
-    list.unk10 = 1.0f;
     list.items = (char **) items.item;
+    list.unk10 = 1.0f;
     print(0x20005, STR_0023E118, D_00236B64);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x160006, STR_0023E128, set->level[D_00236B64]);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20008, STR_0023E138, skill->unk3A);

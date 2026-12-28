@@ -6,7 +6,8 @@
 config/renames.txt holds one rename to a line, `scope old new evidence`. With
 no arguments every line is applied again, which is how to fix files that were
 written under the old names (run it after a merge). With arguments the line is
-appended first; `rename.py -f FILE` appends the lines of a file.
+appended first; `rename.py -f FILE` appends the lines of a file. `old` may also
+be a name, to replace one with another.
 
 scope is where `old` means this address: `all` (the main executable and the
 slot tables, seen from everywhere) or an overlay, whose addresses other
@@ -25,6 +26,8 @@ LOG = ROOT / "config/renames.txt"
 SCOPES = ("all", "main", "field", "battle", "title", "movie", "ending", "copylogo")
 OVERLAYS = SCOPES[2:]
 ADDRESS = re.compile(r"(?:func|D)_([0-9A-F]{8})$")
+# `extern type name;` or `extern type name[];` on a line of its own
+EXTERN = re.compile(r"^(?P<declaration>extern [\w \t*]*?\b(?P<name>[A-Za-z_]\w*)(?:\[\w]*\])*);[^\n]*\n", re.M)
 
 
 def symbol_file(scope):
@@ -113,6 +116,47 @@ def replace(paths, renames):
     return changed
 
 
+def declared(header, seen):
+    """name -> declaration of the externs of a header and what it includes."""
+    path = ROOT / "include" / header
+    found = {}
+    if header not in seen and path.exists():
+        seen.add(header)
+        text = path.read_text(errors="surrogateescape")
+        for inner in re.findall(r'^#include "([^"]+)"', text, re.M):
+            found.update(declared(inner, seen))
+        for m in EXTERN.finditer(text):
+            found[m["name"]] = " ".join(m["declaration"].split())
+    return found
+
+
+def unshadow(paths, names):
+    """Drop a file's own declaration of a renamed thing that a header it
+    includes, or an earlier line, declares another way: the two would not
+    compile together. Two spellings of one address are how this happens."""
+    changed = 0
+    for path in paths:
+        if path.suffix != ".c":
+            continue
+        text = path.read_text(errors="surrogateescape")
+        seen, found = set(), {}
+        for header in re.findall(r'^#include "([^"]+)"', text, re.M):
+            found.update(declared(header, seen))
+
+        def keep(m):
+            name = m["name"]
+            if name not in names:
+                return m[0]
+            # the header's declaration, else the file's first one
+            own = " ".join(m["declaration"].split())
+            return "" if found.setdefault(name, own) != own else m[0]
+        new = EXTERN.sub(keep, text)
+        if new != text:
+            path.write_text(new, errors="surrogateescape")
+            changed += 1
+    return changed
+
+
 def main():
     args = sys.argv[1:]
     lines = LOG.read_text().splitlines() if LOG.exists() else []
@@ -136,7 +180,9 @@ def main():
         renames = scopes.setdefault(scope, {})
         if old in renames and renames[old][0] != name:
             sys.exit(f"rename.py: {scope} {old} has two names, {renames[old][0]} and {name}")
-        if targets.setdefault((scope, name), old) != old:
+        # `old` may be a name someone else gave: two names of one address can
+        # both be replaced by a third, two addresses cannot take one name
+        if ADDRESS.match(old) and targets.setdefault((scope, name), old) != old:
             sys.exit(f"rename.py: {scope} {name} names both {targets[scope, name]} and {old}")
         renames[old] = (name, evidence)
     for scope, renames in scopes.items():
@@ -152,7 +198,9 @@ def main():
 
     # a doc's address name is unambiguous only if one program's sources use it
     changed = sum(replace(sources(scope), renames) for scope, renames in scopes.items())
-    changed += replace((ROOT / "docs").glob("*.md"), scopes.get("all", {}))
+    # but a name that is replaced is one anywhere
+    words = {o: r for renames in scopes.values() for o, r in renames.items() if not ADDRESS.match(o)}
+    changed += replace((ROOT / "docs").glob("*.md"), {**words, **scopes.get("all", {})})
     for scope, renames in scopes.items():
         path = symbol_file(scope)
         text = path.read_text()
@@ -168,6 +216,17 @@ def main():
             if path.stem in renames:
                 path.rename(path.with_name(f"{renames[path.stem][0]}.c"))
                 changed += 1
+    for scope, renames in scopes.items():
+        changed += unshadow(sources(scope), {name for name, _ in renames.values()})
+    # two people naming one thing is what a merge brings
+    for path in sorted((ROOT / "config").glob("symbol_addrs*.txt")):
+        names = {}
+        for name, address in re.findall(r"^(\w+) = 0x([0-9A-Fa-f]+);", path.read_text(), re.M):
+            names.setdefault(int(address, 16), []).append(name)
+        for address, both in names.items():
+            if len(both) > 1:
+                print(f"rename.py: {path.name} 0x{address:08X} has two names, {' and '.join(both)}: "
+                      "add `scope dropped-name kept-name evidence`")
     total = sum(map(len, scopes.values()))
     print(f"rename.py: {total} names, {changed} files changed")
 

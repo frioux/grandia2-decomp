@@ -1,33 +1,19 @@
 #include "common.h"
+#include "field_msg.h"
 #include "sd.h"
 #include "slots.h"
 
-typedef struct {
-    s16 sound;
-    u8 pad2[2];
-    s16 handle;
-    s16 unk6;
-    u8 pad8[4];
-    u16 flags;
-    u8 padE[0x5E];
-} Entry;
-
-typedef struct {
-    s32 count;
-    Entry *entries;
-} Table;
-
-extern Table gSndManager;
+extern SndManager gSndManager;
 
 
 /* Starts or stops the looping sound of `sound`. */
-s32 func_0019E508(s32 sound, s32 on) {
+s32 SndSetLoop(s32 sound, s32 on) {
     SdStatus status;
     s32 i;
 
     if (sound != 0) {
-        for (i = 0; i < gSndManager.count; i++) {
-            Entry *e = &gSndManager.entries[i];
+        for (i = 0; i < gSndManager.emitterCount; i++) {
+            SndEmitter *e = &gSndManager.emitters[i];
 
             if (e->sound == sound) {
                 if (on != 0) {

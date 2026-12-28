@@ -112,6 +112,7 @@ class Function:
                 ops = [o.strip() for o in m.group(4).split(",")] if m.group(4) else []
                 self.ins.append((int(m.group(1), 16), m.group(3), ops))
         self.signed_divisions()
+        self.compared_ternaries()
         self.frame()
 
     def signed_divisions(self):
@@ -127,6 +128,25 @@ class Function:
                 ins[i + 2] = (a, "nop", [])
                 ins[i + 3] = (at, "sdiv", sra_ops)
                 del self.labels[ops[-1].removeprefix(".L")]
+
+    def compared_ternaries(self):
+        """`x < (c ? a : b)` as a condition: each arm compares and jumps by
+        itself. Back into one comparison of `c ? x < a : x < b`."""
+        ins = self.ins
+        for i in range(len(ins) - 13):
+            ops = [ins[k][1] for k in range(i, i + 14)]
+            if ops[:12] != ["slti", "bnez", "nop", "b", "nop", "slti", "bnez", "nop", "b", "nop", "b", "nop"]:
+                continue
+            yes, no = ins[i + 1][2][-1], ins[i + 6][2][-1]
+            if yes != no or self.labels.get(ins[i + 3][2][-1].removeprefix(".L")) != i + 10 \
+                    or self.labels.get(ins[i + 8][2][-1].removeprefix(".L")) != i + 10 \
+                    or self.labels.get(yes.removeprefix(".L")) != i + 12:
+                continue
+            join = f"J{ins[i][0]:08X}"
+            self.labels[join] = i + 6
+            ins[i + 1] = (ins[i + 1][0], "b", [".L" + join])
+            for k in (i + 3, i + 8):
+                ins[k] = (ins[k][0], "nop", [])
 
     def frame(self):
         saves, i = [], 0
@@ -1491,6 +1511,19 @@ class Decompiler:
             value = E("?:", condition, k, K(0), t="s32", seq=condition.seq)
             state.write(ins[start][2][0], E("bin", "+", old, value, t=old.t, seq=old.seq))
             return goal
+        if goal == start + 1 and goal <= end and ins[start][1] == "neg.s" and ins[start][2][0] == ins[start][2][1] \
+                and (old := state.reg.get(ins[start][2][0])) is not None and old.kind != "call":
+            # c ? v : -v, with v worked out before the test
+            condition = self.jump_condition(state, i)
+            value = E("?:", condition, old, E("un", "-", old, t="f32", seq=old.seq), t="f32", seq=condition.seq)
+            state.write(ins[start][2][0], value)
+            return goal
+        if goal == start + 1 and goal <= end and ins[start][1] == "daddu" and ins[start][2][1:] == ["$zero", "$zero"] \
+                and (old := state.reg.get(ins[start][2][0])) is not None and old.kind == "k":
+            # c ? k : 0, with k loaded before the test
+            condition = self.jump_condition(state, i)
+            state.write(ins[start][2][0], E("?:", condition, old, K(0), t="s32", seq=condition.seq))
+            return goal
         if not start < goal < end:
             return None
         jump_at = goal - 1
@@ -1503,11 +1536,13 @@ class Decompiler:
             return None
         for k in [*range(start, jump_at), *range(goal, join)]:
             op = ins[k][1]
-            if op in STORES or op in ("sdl", "swl", "break", "jr"):
+            if op in STORES or op in ("sdl", "swl", "jr") \
+                    or op == "break" and ins[k - 1][1] not in ("beql", "bnel"):
                 return None
         arms, written = [], []
         for a, b in ((start, jump_at), (goal, join)):
             probe = state.copy()
+            probe.calls = []    # the pending ones are not the arm's to write out
             before = probe.count
             said = []
             k = a
@@ -1536,6 +1571,11 @@ class Decompiler:
         value = E("?:", condition, x, y, t=t, seq=condition.seq)
         if found := "noconv" not in self.style and (self.conversion(x, y) or self.conversion(y, x)) or self.hoist(condition, x, y):
             value = found
+        if register.startswith("$v") and x.kind == y.kind == "cmp" and x.a[0] == y.a[0] == "<" \
+                and x.a[1] is y.a[1] and x.a[2].kind == y.a[2].kind == "k":
+            # v < (c ? a : b): v waits in a saved register while c is tested
+            limit = E("?:", condition, x.a[2], y.a[2], t="s32", seq=condition.seq)
+            value = E("cmp", "<", x.a[1], limit, t=x.t, seq=x.seq)
         state.write(register, value)
         return join
 
@@ -1587,9 +1627,40 @@ class Decompiler:
                 arms = (b.a[2], K(0)) if flip else (K(0), b.a[2])
                 return E("bin", b.a[0], a, E("?:", condition, *arms, t="s32", seq=condition.seq), t=b.t, seq=a.seq)
         found = walk(x, y)
-        return found and found[0]
+        if found:
+            return found[0]
 
-    def compare_chain(self, i, state):
+        # a factor worked out before the test: the arms differ in one leaf of
+        # trees built on the same value
+        shared = []
+
+        def common(x, y):
+            if x is y:
+                shared.append(x.kind in ("bin", "cast", "un"))
+                return x
+            if x.kind == y.kind and x.kind in ("cast", "un") and x.a[0] == y.a[0]:
+                inner = common(x.a[1], y.a[1])
+                return inner and E(x.kind, x.a[0], inner, t=x.t, seq=x.seq)
+            if x.kind == y.kind == "bin" and x.a[0] == y.a[0]:
+                op, a, k = x.a
+                _, b, m = y.a
+                if op in ("*", "+") and self.text(a) != self.text(b) and self.text(k) != self.text(m) \
+                        and (self.text(a) == self.text(m) or self.text(k) == self.text(b)):
+                    b, m = m, b         # the arm was folded with its operands swapped
+                if a is b or self.text(a) == self.text(b):
+                    left, right = common(a, b) if a is b else a, common(k, m)
+                    return right and E("bin", op, left, right, t=x.t, seq=x.seq)
+                if self.text(k) == self.text(m):
+                    left = common(a, b)
+                    return left and E("bin", op, left, k, t=x.t, seq=x.seq)
+            if "factor" not in self.style or x.kind == "call" or y.kind == "call":
+                return None
+            return E("?:", condition, x, y, t=x.t, seq=condition.seq)
+
+        value = common(x, y) if "factor" in self.style else None
+        return value if value is not None and any(shared) else None
+
+    def compare_chain(self, i, state, follow=True):
         """A switch on few or scattered values: tests of one register, which
         stays loaded, then a jump to the default. ({label: values}, value
         expression, default, where the tests end) or None."""
@@ -1603,7 +1674,8 @@ class Decompiler:
                 p += 1
             op, ops = test(p)
             if op in ("addiu", "ori", "daddiu", "lui"):
-                return op == "lui" and not ops[1].startswith("%") or op != "lui" and ops[1] == "$zero"
+                return op == "lui" and not ops[1].startswith("%") and ins[p + 1][1] in ("ori", "beq", "slt", "sltu") \
+                    or op != "lui" and ops[1] == "$zero"
             return op in ("b", "j") or op in ("beq", "bltz", "bgez", "blez", "bgtz") and ops[0] == register \
                 or op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register
 
@@ -1663,7 +1735,7 @@ class Decompiler:
                     taken, fall = (under, over) if below else (over, under)
                     if less is None or below is None:
                         taken = fall = (None, None)
-                    if tests(goal) and not (ins[goal][1] == "b" and None not in taken):
+                    if tests(goal) and not (ins[goal][1] == "b" and (not follow or None not in taken)):
                         paths.append((goal, *taken))
                     else:
                         ranges.append((goal, *taken))
@@ -1705,6 +1777,8 @@ class Decompiler:
         if value.kind in ("cmp", "not", "&&", "||", "dpcmp") \
                 or "nochain" in self.style and [len(v) for v in cases.values()] == [1]:
             return None
+        if follow and min(cases) < finished:     # the default is a jump of its own, not more tests
+            return self.compare_chain(i, state, False)
         state.fresh.pop(register, None)
         return cases, value, default, finished
 
@@ -2207,6 +2281,12 @@ def rewritten(text, style):
     if "whilenot" in style:     # a test that leaves at the top of an endless loop is its condition
         text = re.sub(r"(?m)^( +)for \(;;\) \{\n +if \((.*)\) (?:\{\n +break;\n +\}|break;)$",
                       r"\1while (!(\2)) {", text)
+    if "signpick" in style:    # `y * (c ? -1 : 1)` comes out as a choice between y and -y
+        text = re.sub(r"\((\(?[\w &]+\)?) \? \((M\(f32, \w+, \w+\)) \* -1\.0f\) : \2\)", r"(\2 * (\1 ? -1.0f : 1.0f))", text)
+    if "floatstep" in style:   # a float stepped by one is `++` or `--`
+        text = re.sub(r"(?m)^( +)(M\(f32, \w+, \w+\)) = \(\2 ([+-]) 1\.0f\);$", lambda m: f"{m[1]}{m[2]}{m[3] * 2};", text)
+    if "countfirst" in style:  # `i < p->n`: the counter is loaded first
+        text = re.sub(r"(?<![\w.>-])(M\(\w+, \w+, \w+\)) (>|<=) (v\w+)\b", lambda m: f"{m[3]} {'<' if m[2] == '>' else '>='} {m[1]}", text)
     if "swapcmp" in style:     # `v > x` and `x < v` load their sides in the order written
         text = re.sub(r"(?m)^( +)(while|if) \(!\(\(u32\)(.*) < (\w+)\)\) \{$", r"\1\2 (!(\4 > (u32)\3)) {", text)
     if "ptrdiff" in style:     # a shifted difference of addresses was a difference of pointers
@@ -2392,7 +2472,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "labelfirst", "ptrdiff", "times", "swapcmp", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "labelfirst", "ptrdiff", "times", "swapcmp", "signpick", "factor", "countfirst", "floatstep", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 

@@ -17,10 +17,10 @@ extern s32 gTextWork;
 extern s32 D_00236E80;
 extern u16 D_00237292;
 
-u8 func_0019EBB8(s32 code);
-void func_0019EEA0(TextRender *render);
-void func_001A08A8(s32 texture, s32 value, s32 size);
-void func_001A0908(s32 code, s32 stride, s32 x, s32 y);
+u8 FontIsHalfWidth(s32 code);
+void TextUploadRect(TextRender *render);
+void TextFill(s32 texture, s32 value, s32 size);
+void FontDrawGlyph(s32 code, s32 stride, s32 x, s32 y);
 
 void func_0019FBF8(TextRender *render, s32 length) {
     s32 newlines = 0;
@@ -28,12 +28,12 @@ void func_0019FBF8(TextRender *render, s32 length) {
     u8 *p = render->text;
     s32 code;
     if (D_00237292 & 2) {
-        func_001A08A8(D_00236E80, 0, render->stride * 0x30);
+        TextFill(D_00236E80, 0, render->stride * 0x30);
     } else {
-        func_001A08A8(gTextWork, 0, render->stride * 0x30);
+        TextFill(gTextWork, 0, render->stride * 0x30);
     }
     if (p == 0) {
-        func_0019EEA0(render);
+        TextUploadRect(render);
         return;
     }
     while ((p[0] == 0x20) && (p[1] < 0xF0)) {
@@ -59,11 +59,11 @@ void func_0019FBF8(TextRender *render, s32 length) {
                 break;
             }
             if (D_00237292 & 2) {
-                func_001A0908(code, render->stride, (count * 0xC) + render->x, 0);
+                FontDrawGlyph(code, render->stride, (count * 0xC) + render->x, 0);
             } else {
-                func_001A0908(code, render->stride, (count + newlines) * 0xC, 0);
+                FontDrawGlyph(code, render->stride, (count + newlines) * 0xC, 0);
             }
-            gMsgWideFont = func_0019EBB8(code);
+            gMsgWideFont = FontIsHalfWidth(code);
             if (gMsgWideFont == 0) {
                 count += 2;
             } else {
@@ -79,5 +79,5 @@ void func_0019FBF8(TextRender *render, s32 length) {
     if (D_00237292 & 2) {
         render->x = 0;
     }
-    func_0019EEA0(render);
+    TextUploadRect(render);
 }

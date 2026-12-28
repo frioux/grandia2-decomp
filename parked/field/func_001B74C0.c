@@ -3,7 +3,6 @@
  * order of a few operands differ. */
 #include "common.h"
 #include "field_draw.h"
-#include "field_pad.h"
 
 typedef struct {
     NJS_TEXANIM anim[9];
@@ -35,6 +34,14 @@ typedef struct {
 } View;
 
 typedef struct {
+    u8 pad0[0x10];
+    s32 held;
+    u8 pad14[4];
+    u16 stickX;
+    u16 stickY;
+} Pad;
+
+typedef struct {
     u8 pad0[0x14];
     f32 velX;
     f32 velY;
@@ -52,6 +59,7 @@ extern Party *gSaveData;
 extern PlaceList D_002373F8;
 extern NJS_SPRITE *D_00239DB4;
 extern View camField;
+extern Pad *gFieldPad;
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
 extern u16 D_00236CC0;

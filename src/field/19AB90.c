@@ -11,7 +11,7 @@ typedef struct {
     s32 value[1];
 } List;
 
-void func_0019AB90(List *list) {
+void PartyPickInput(List *list) {
     if (gMsg.id == MSG_NONE) {
         if (gFieldPad->pressed & 0x40) {
             if ((s8)--D_0023718E < 0) {

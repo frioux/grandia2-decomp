@@ -9,8 +9,8 @@ extern u8 *gSaveData;
 extern s32 D_00246868[];
 extern s32 D_00246888[];
 
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
-void func_0019F878(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawSjis(s32 file, void *slot, s32 offset, s32 size);
 void func_001A58B0(s32 who);
 
 void func_001AC9C0(void) {
@@ -18,11 +18,11 @@ void func_001AC9C0(void) {
     s32 i;
     s32 line;
 
-    func_0019FA00(D_00238794, &gMenuTextTexList, 0, 0x100);
+    TextDrawSjisProportional(D_00238794, &gMenuTextTexList, 0, 0x100);
     for (i = 0, line = 1; i < 4; i++, line += 3) {
-        func_0019FA00(D_002388B0[i * 3], &gMenuTextTexList, line, 0x100);
-        func_0019FA00(D_002388B0[i * 3 + 1], &gMenuTextTexList, line + 1, 0x100);
-        func_0019F878(D_002388B0[i * 3 + 2], &gMenuTextTexList, line + 2, 0x100);
+        TextDrawSjisProportional(D_002388B0[i * 3], &gMenuTextTexList, line, 0x100);
+        TextDrawSjisProportional(D_002388B0[i * 3 + 1], &gMenuTextTexList, line + 1, 0x100);
+        TextDrawSjis(D_002388B0[i * 3 + 2], &gMenuTextTexList, line + 2, 0x100);
     }
     func_001A58B0(who);
     for (i = 0; i < 4; i++) {

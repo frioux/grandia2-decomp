@@ -33,8 +33,8 @@ void MsgPlaySound(s32 sound);
 void func_00188CE8(void);
 void func_001A1E50(s32 value);
 void func_001A3E50(s32 value);
-void func_001A3F60(u8 *entry);
-void func_001A4540(void);
+void MenuDrawEntryName(u8 *entry);
+void MenuBuildPartyOrder(void);
 void func_001A93E8(void);
 CardInfo *func_00204360(s32 page);
 void func_00204AE0(s32 page);
@@ -69,13 +69,13 @@ void func_001AA3C8(void) {
                 func_00205FC0(page, i);
                 if ((entry->state == 0xFFFFFF01) || (entry->state == 0xFFFFFF03)) {
                     D_00237298 = 0;
-                    func_001A3F60((u8 *)&D_0023A390[row]);
+                    MenuDrawEntryName((u8 *)&D_0023A390[row]);
                     return;
                 }
                 entry++;
             }
             func_001A93E8();
-            func_001A3F60((u8 *)&D_0023A390[row]);
+            MenuDrawEntryName((u8 *)&D_0023A390[row]);
             D_00237298 = 0;
             break;
         default:
@@ -121,7 +121,7 @@ void func_001AA3C8(void) {
                 }
                 if (gFieldPad->pressed & 0x30) {
                     MsgPlaySound(1);
-                    func_001A3F60((u8 *)&D_0023A390[row]);
+                    MenuDrawEntryName((u8 *)&D_0023A390[row]);
                 }
                 if (gFieldPad->pressed & 0x30000) {
                     MsgPlaySound(1);
@@ -158,7 +158,7 @@ void func_001AA3C8(void) {
                 if (gFieldPad->pressed & 4) {
                     MsgPlaySound(2);
                     if (answer == 0) {
-                        func_001A4540();
+                        MenuBuildPartyOrder();
                         for (i = 0; i < D_0023739C; i++) {
                             func_0020D130(D_002373A0[i]);
                         }
@@ -174,7 +174,7 @@ void func_001AA3C8(void) {
                         heap = D_00237398;
                         gFieldMenuOpen = 0;
                         FieldHeapFree(heap);
-                        func_001A4540();
+                        MenuBuildPartyOrder();
                         for (i = 0; i < D_0023739C; i++) {
                             func_0020CF50(D_002373A0[i]);
                         }

@@ -7,7 +7,7 @@ void func_0019AFC8(s32 arg0, s32 arg1, s32 arg2) {
     int new_var;
     void *temp_v0_2;
     if (arg0 != 0) {
-        new_var = 4;
+        new_var = 4; /* matching quirk: keeps the two arms apart */
         new_var2 = arg2;
         if (new_var2 != 0) {
             temp_v0_2 = func_00216C98();
@@ -33,14 +33,14 @@ extern s32 D_00237134; /* frames into the phase */
 extern s32 D_00237138; /* times the phase has played */
 extern u8 D_00236EB0[];
 
-void func_0019A608(Pose *pose, s16 motion, f32 blend);
+void ObjSetMotion(Pose *pose, s16 motion, f32 blend);
 void func_0019BB28(u8 *record, Pose *pose, s32 arg, f32 frame);
 s32 func_00216D88(Pose *pose);
 void func_00222518(s32 *a, f32 *b);
 
 /* Plays motions 1, 2, 3 (three times), 4, 3 (four times), 4 on `pose` and then
  * repeats the last two. `state` 0 starts over. */
-void func_0019B038(s32 state, Pose *pose, s32 arg) {
+void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
     s32 a;
     f32 b;
 
@@ -51,7 +51,7 @@ void func_0019B038(s32 state, Pose *pose, s32 arg) {
     switch (D_00237130) {
     case 0:
         if (D_00237134 == 0) {
-            func_0019A608(pose, 1, 0.0f);
+            ObjSetMotion(pose, 1, 0.0f);
         }
         D_00237134++;
         func_00222518(&a, &b);
@@ -62,7 +62,7 @@ void func_0019B038(s32 state, Pose *pose, s32 arg) {
         break;
     case 1:
         if (D_00237134 == 0) {
-            func_0019A608(pose, 2, 0.0f);
+            ObjSetMotion(pose, 2, 0.0f);
         }
         func_0019BB28(D_00236EB0, pose, arg, pose->unk40);
         if (func_00216D88(pose) == 0) {
@@ -73,7 +73,7 @@ void func_0019B038(s32 state, Pose *pose, s32 arg) {
         D_00237130++;
     case 2:
         if (D_00237134 == 0) {
-            func_0019A608(pose, 3, 0.0f);
+            ObjSetMotion(pose, 3, 0.0f);
         }
         if (func_00216D88(pose) == 0) {
             D_00237134++;
@@ -88,7 +88,7 @@ void func_0019B038(s32 state, Pose *pose, s32 arg) {
         D_00237130++;
     case 3:
         if (D_00237134 == 0) {
-            func_0019A608(pose, 4, 0.0f);
+            ObjSetMotion(pose, 4, 0.0f);
         }
         if (func_00216D88(pose) == 0) {
             D_00237134++;
@@ -98,7 +98,7 @@ void func_0019B038(s32 state, Pose *pose, s32 arg) {
         D_00237130++;
     case 4:
         if (D_00237134 == 0) {
-            func_0019A608(pose, 3, 0.0f);
+            ObjSetMotion(pose, 3, 0.0f);
         }
         if (func_00216D88(pose) == 0) {
             D_00237134++;
@@ -113,7 +113,7 @@ void func_0019B038(s32 state, Pose *pose, s32 arg) {
         D_00237130++;
     case 5:
         if (D_00237134 == 0) {
-            func_0019A608(pose, 4, 0.0f);
+            ObjSetMotion(pose, 4, 0.0f);
         }
         if (func_00216D88(pose) == 0) {
             D_00237134++;
@@ -131,8 +131,8 @@ extern s32 D_00237144;
 extern u8 D_00236ED0[];
 extern u8 D_00236F30[];
 
-/* As func_0019B038, with the second records and state. */
-void func_0019B2A0(s32 state, Pose *pose, s32 arg) {
+/* As PartyPickMotionA, with the second records and state. */
+void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
     s32 a;
     f32 b;
 
@@ -143,7 +143,7 @@ void func_0019B2A0(s32 state, Pose *pose, s32 arg) {
     switch (D_0023713C) {
     case 0:
         if (D_00237140 == 0) {
-            func_0019A608(pose, 1, 0.0f);
+            ObjSetMotion(pose, 1, 0.0f);
         }
         D_00237140++;
         func_00222518(&a, &b);
@@ -154,7 +154,7 @@ void func_0019B2A0(s32 state, Pose *pose, s32 arg) {
         break;
     case 1:
         if (D_00237140 == 0) {
-            func_0019A608(pose, 2, 0.0f);
+            ObjSetMotion(pose, 2, 0.0f);
         }
         func_0019BB28(D_00236ED0, pose, arg, pose->unk40);
         if (func_00216D88(pose) == 0) {
@@ -165,7 +165,7 @@ void func_0019B2A0(s32 state, Pose *pose, s32 arg) {
         D_0023713C++;
     case 2:
         if (D_00237140 == 0) {
-            func_0019A608(pose, 3, 0.0f);
+            ObjSetMotion(pose, 3, 0.0f);
         }
         func_0019BB28(D_00236F30, pose, arg, pose->unk40);
         if (func_00216D88(pose) == 0) {
@@ -181,7 +181,7 @@ void func_0019B2A0(s32 state, Pose *pose, s32 arg) {
         D_0023713C++;
     case 3:
         if (D_00237140 == 0) {
-            func_0019A608(pose, 4, 0.0f);
+            ObjSetMotion(pose, 4, 0.0f);
         }
         if (func_00216D88(pose) == 0) {
             D_00237140++;
@@ -191,7 +191,7 @@ void func_0019B2A0(s32 state, Pose *pose, s32 arg) {
         D_0023713C++;
     case 4:
         if (D_00237140 == 0) {
-            func_0019A608(pose, 3, 0.0f);
+            ObjSetMotion(pose, 3, 0.0f);
         }
         func_0019BB28(D_00236F30, pose, arg, pose->unk40);
         if (func_00216D88(pose) == 0) {
@@ -207,7 +207,7 @@ void func_0019B2A0(s32 state, Pose *pose, s32 arg) {
         D_0023713C++;
     case 5:
         if (D_00237140 == 0) {
-            func_0019A608(pose, 4, 0.0f);
+            ObjSetMotion(pose, 4, 0.0f);
         }
         if (func_00216D88(pose) == 0) {
             D_00237140++;
@@ -225,8 +225,8 @@ extern s32 D_00237150;
 extern u8 D_00236F80[];
 extern u8 D_00236FE8[];
 
-/* As func_0019B038, with the third records and state. */
-void func_0019B540(s32 state, Pose *pose, s32 arg) {
+/* As PartyPickMotionA, with the third records and state. */
+void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
     s32 a;
     f32 b;
 
@@ -237,7 +237,7 @@ void func_0019B540(s32 state, Pose *pose, s32 arg) {
     switch (D_00237148) {
     case 0:
         if (D_0023714C == 0) {
-            func_0019A608(pose, 1, 0.0f);
+            ObjSetMotion(pose, 1, 0.0f);
         }
         D_0023714C++;
         func_00222518(&a, &b);
@@ -248,7 +248,7 @@ void func_0019B540(s32 state, Pose *pose, s32 arg) {
         break;
     case 1:
         if (D_0023714C == 0) {
-            func_0019A608(pose, 2, 0.0f);
+            ObjSetMotion(pose, 2, 0.0f);
         }
         func_0019BB28(D_00236F80, pose, arg, pose->unk40);
         if (func_00216D88(pose) == 0) {
@@ -260,7 +260,7 @@ void func_0019B540(s32 state, Pose *pose, s32 arg) {
         D_00237148++;
     case 2:
         if (D_0023714C == 0) {
-            func_0019A608(pose, 3, 0.0f);
+            ObjSetMotion(pose, 3, 0.0f);
         }
         func_0019BB28(D_00236FE8, pose, arg, pose->unk40);
         if (func_00216D88(pose) == 0) {
@@ -276,7 +276,7 @@ void func_0019B540(s32 state, Pose *pose, s32 arg) {
         D_00237148++;
     case 3:
         if (D_0023714C == 0) {
-            func_0019A608(pose, 4, 0.0f);
+            ObjSetMotion(pose, 4, 0.0f);
         }
         if (func_00216D88(pose) == 0) {
             D_0023714C++;
@@ -286,7 +286,7 @@ void func_0019B540(s32 state, Pose *pose, s32 arg) {
         D_00237148++;
     case 4:
         if (D_0023714C == 0) {
-            func_0019A608(pose, 3, 0.0f);
+            ObjSetMotion(pose, 3, 0.0f);
         }
         func_0019BB28(D_00236FE8, pose, arg, pose->unk40);
         if (func_00216D88(pose) == 0) {
@@ -302,7 +302,7 @@ void func_0019B540(s32 state, Pose *pose, s32 arg) {
         D_00237148++;
     case 5:
         if (D_0023714C == 0) {
-            func_0019A608(pose, 4, 0.0f);
+            ObjSetMotion(pose, 4, 0.0f);
         }
         if (func_00216D88(pose) == 0) {
             D_0023714C++;

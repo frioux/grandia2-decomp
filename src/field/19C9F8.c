@@ -4,11 +4,11 @@
 extern SndManager gSndManager;
 extern s32 D_00246748;
 
-void func_0019C5F8(void);
+void SndLimitClear(void);
 
-void func_0019C9F8(void) {
-    gSndManager.count = 0x40;
+void SndManagerReset(void) {
+    gSndManager.slotCount = 0x40;
     D_00246748 = 1;
-    gSndManager.unk0 = 0;
-    func_0019C5F8();
+    gSndManager.emitterCount = 0;
+    SndLimitClear();
 }

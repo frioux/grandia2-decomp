@@ -1,4 +1,4 @@
-/* score 780 - register choice for the two display flags and block placement */
+/* score 710 - near miss, registers or instruction order differ */
 #include "common.h"
 #include "slots.h"
 
@@ -31,15 +31,13 @@ extern void func_0021A890(S21A5E8 *, s32);
 extern s32 func_00219428(f32 *, f32);
 extern void func_00219A90(s32, s32);
 
-void func_0021A5E8(S21A5E8 *obj) {
+unsigned int func_0021A5E8(S21A5E8 *obj) {
+    f32 new_var;
     s32 type;
-    s32 keep;
+    int keep;
     type = (obj->type != 0) ? (*obj->type) : (0);
     D_0023AF18 = D_0023AF13;
-    D_0023AF20 = 0;
-    keep = 0;
-    D_0023AFE8 = 0;
-    D_0023AF1E = 0;
+    D_0023AF1E = (D_0023AFE8 = (keep = (D_0023AF20 = 0)));
     if (D_0023AF11 == 0) {
         do {
             if (D_0023AF18 != 3) {
@@ -48,7 +46,8 @@ void func_0021A5E8(S21A5E8 *obj) {
                 if (D_0023AF5C != 0) {
                     D_0023AF19 = 1;
                 }
-                if (type == 0x2A) {
+                keep = 0x2A;
+                if (type == keep) {
                     D_0023AF19 = 4;
                     keep = 1;
                     D_0023AF18 = 2;
@@ -61,7 +60,8 @@ void func_0021A5E8(S21A5E8 *obj) {
         while (0);
     } else {
         njCnkSetEasyLightIntensity(0.0f, D_0023AF6C + D_0023AF38);
-        njCnkSetEasyLightColor(D_0023AF70, D_0023AF74, D_0023AF78);
+        new_var = D_0023AF70;
+        njCnkSetEasyLightColor(new_var, D_0023AF74, D_0023AF78);
         D_0023AF1C = 0;
         D_0023AF19 = 0;
     }

@@ -19,11 +19,11 @@ struct NJS_TEXLIST {
 #define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
 
 extern void *FieldHeapAlloc(s32 size);
-extern void func_001A08A8(void *file, s32 offset, s32 size);
+extern void TextFill(void *file, s32 offset, s32 size);
 extern void func_001A1E50(s32 arg);
 extern s32 func_001A2048(NJS_TEXLIST *list);
 extern void func_001A2980(s32 arg);
-extern void func_001A4540(void);
+extern void MenuBuildPartyOrder(void);
 extern void func_001B89F8(s32 arg);
 extern void func_001C3388(u32 preset);
 extern void func_001C3698(u32 preset);
@@ -48,8 +48,8 @@ s32 func_001C13A8(void) {
     case 2:
         func_001A1E50(0x10);
         D_002378C0 = 0;
-        func_001A4540();
-        func_001A08A8(gTextWork, 0, 0x20000);
+        MenuBuildPartyOrder();
+        TextFill(gTextWork, 0, 0x20000);
         for (i = 0; i < 2; i++) {
             njSetTexturePath(gTextTexInfo + i * 0x2C, gTextWork, 0x8902, 0x200, 0x20);
             njSetTextureNameFn(&gMenuTextTexNames[i], gTextTexInfo + i * 0x2C, 0x89100000 + i, 0x40800000);

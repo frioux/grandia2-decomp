@@ -1,7 +1,7 @@
-/* score 765 - one register copy of the flare pointer and the colour register */
-#pragma cc 991111-01
+/* score 260 - near miss, registers or instruction order differ */
 #include "common.h"
 
+#pragma cc 991111-01
 typedef struct  {
     f32 x;
     f32 y;
@@ -62,8 +62,10 @@ void func_00224FC0(void) {
                 } else {
                     r = flare->distance * scale;
                 }
-                x = ((r * sine) - (cosine * 0.0f)) + 319.0f;
-                y = ((r * cosine) + (sine * 0.0f)) + 239.0f;
+                x = (r * sine) - (cosine * 0.0f);
+                y = (r * cosine) + (sine * 0.0f);
+                x += 319.0f;
+                y += 239.0f;
                 colour = (s32) (flare->alpha * fade);
                 colour = (colour << 24) + 0xFFFFFF;
                 h = flare->size;

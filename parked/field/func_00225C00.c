@@ -1,4 +1,4 @@
-/* score 840 - 1 instructions more than the disc, so the shape of the code differs */
+/* score 595 - near miss, registers or instruction order differ */
 #include "common.h"
 #include "slots.h"
 
@@ -58,7 +58,8 @@ void func_00225C00(s32 arg0) {
     while (chunk < end) {
         if (chunk->tag == 0x48545344) {
             S225C00Setting *setting = (S225C00Setting *) (chunk->data + (index * 8));
-            if (setting->flags & 1) {
+            loaded = setting->flags;
+            if (loaded & 1) {
                 D_0023B2B4 = ((u8 *) setting)[2];
                 D_0023B2A0 = 0.5f - setting->unk4;
             }

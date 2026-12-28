@@ -1,4 +1,4 @@
-/* score 710 - near miss, registers or instruction order differ */
+/* score 580 - near miss, registers or instruction order differ */
 #include "common.h"
 #include "slots.h"
 
@@ -49,8 +49,7 @@ void func_00218468(void) {
     light = FldPointLightGet(1);
     light->unk44 = 0;
     light->enabled = 1;
-    light->type = 2;
-    light->id = 2;
+    light->type = (light->id = 2);
     func_00217BA8(light, 1.0f, 1.0f, 1.0f);
     light->range = 0.7f;
     light->unk24 = 0.0f;

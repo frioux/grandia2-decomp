@@ -10,7 +10,7 @@ extern Motion *func_00216FB0(Animated *, s16);
 
 /* holds the motion on its last frame */
 
-f32 func_0018A6A0(Animated *object) {
+f32 ObjMotionLastFrameC(Animated *object) {
     Motion *motion = func_00216FB0(object, object->motion);
 
     if (motion == NULL) {

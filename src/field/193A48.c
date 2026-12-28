@@ -1,6 +1,5 @@
 #include "common.h"
 #include "field_msg.h"
-#include "field_pad.h"
 
 extern u8 *gMsgCursor; /* command or character being read */
 extern u8 D_00236E08[];
@@ -10,6 +9,7 @@ extern u8 gMsgSoundWait;  /* waiting for a sound to load */
 extern u8 D_00236E9A;  /* state of the advance-by-itself count */
 extern u16 D_00236E9C; /* frames before a full page advances by itself */
 extern s16 gMsgAutoCloseTimer; /* frames before the message closes itself */
+extern FieldPad *gFieldPad;
 
 void MsgLayout(void);
 void MsgClose(void);
@@ -18,7 +18,7 @@ void MsgChoiceRedraw(void);
 void MsgBoxClose(u8 kind);
 void MsgArrowShow(s32 show, s32 which);
 void ScriptVarWrite(s32 size, s32 var, s32 value);
-void func_001956E8(s32 arg);
+void MsgTextClear(s32 arg);
 void MsgBoxSetup(u8 kind, u8 *left, u8 *top, u8 *right, u8 *bottom, s32 a, s32 b, u8 *c);
 s32 EvtMsgTileRectClear(u8 left, u8 top, u8 right, u8 bottom);
 
@@ -89,13 +89,13 @@ void MsgUpdate(void) {
             if ((gFieldPad->pressed & PAD_UP) && gWin.choice != 0) {
                 MsgPlaySound(1);
                 gWin.choice--;
-                func_001956E8(2);
+                MsgTextClear(2);
                 MsgChoiceRedraw();
             }
             if ((gFieldPad->pressed & PAD_DOWN) && gWin.choice < gWin.choiceCount - 1) {
                 MsgPlaySound(1);
                 gWin.choice++;
-                func_001956E8(2);
+                MsgTextClear(2);
                 MsgChoiceRedraw();
             }
             if (gFieldPad->pressed & PAD_A) {
@@ -113,7 +113,7 @@ void MsgUpdate(void) {
                     gWin.choiceCount = 0;
                 }
                 MsgBoxClose(1);
-                func_001956E8(2);
+                MsgTextClear(2);
                 D_00236E8E = 0;
             }
         }
@@ -128,10 +128,10 @@ void MsgUpdate(void) {
                             gWin.flags = 0;
                         } while (0);
                         gWin.state = WIN_CLOSED;
-                        func_001956E8(0xFF);
+                        MsgTextClear(0xFF);
                     } else {
                         gWin.flags = (gWin.flags & ~(WIN_AUTO | WIN_EVENT | WIN_PAGE_DONE)) | WIN_LAYOUT;
-                        func_001956E8(0xFF);
+                        MsgTextClear(0xFF);
                         MsgBoxClose(0);
                         MsgBoxClose(1);
                         if (gWin.flags & WIN_WIDE_PAGE) {
@@ -163,9 +163,9 @@ void MsgUpdate(void) {
                 gWin.state = WIN_CLOSED;
                 gWin.flags = 0;
                 if (gMsgBoxKind == 1) {
-                    func_001956E8(0);
+                    MsgTextClear(0);
                 } else {
-                    func_001956E8(2);
+                    MsgTextClear(2);
                 }
                 gMsgBoxKind = 0xFF;
             } else {
@@ -177,9 +177,9 @@ void MsgUpdate(void) {
                 gWin.flags = (gWin.flags & ~(WIN_AUTO | WIN_PAGE_DONE)) | WIN_LAYOUT;
                 if (!(gWin.flags & WIN_EVENT_PAGE) && !(gWin.flags & 0x8000)) {
                     if (gMsgBoxKind == 1) {
-                        func_001956E8(0);
+                        MsgTextClear(0);
                     } else {
-                        func_001956E8(2);
+                        MsgTextClear(2);
                     }
                 }
                 D_00236E8E = 0;

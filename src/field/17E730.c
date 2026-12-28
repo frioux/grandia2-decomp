@@ -1,7 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
 #include "slots.h"
-#include "field_pad.h"
 
 extern s32 D_0023664C;
 extern s8 D_00239801;
@@ -58,7 +57,7 @@ extern u32 D_00239E90;
 extern u32 D_00239E94;
 extern u32 D_00239E98;
 extern DmaTimes D_0023A240;
-extern s32 func_00178DD0(void);
+extern s32 DebugGetMode(void);
 
 /* prints the frame times in milliseconds, colored by how bad they are */
 void func_0017E898(void) {
@@ -78,7 +77,7 @@ void func_0017E898(void) {
     gs += ((f32)
 func_0025F548((&D_0023A240)->unk34)
 ) / 333.33f;
-    if (func_00178DD0() == 1) {
+    if (DebugGetMode() == 1) {
         x = 0x1B;
         y = 0x1C;
     } else {
@@ -86,7 +85,7 @@ func_0025F548((&D_0023A240)->unk34)
         y = ((D_00236470 / 3) * 12) + 4;
     }
     njPrint((x << 16) | y, STR_0023CE98, frame);
-    do {
+    do { /* matching quirk */
         if (cpu > 40.0f) {
             color = 0;
         } else
@@ -103,7 +102,7 @@ func_0025F548((&D_0023A240)->unk34)
     while (0);
     njPrintColor(D_00236650[color]);
     njPrint((x << 16) | (y + 1), STR_0023CEB0, cpu);
-    do {
+    do { /* matching quirk */
         if (vu > 70.0f) {
             color = 0;
         } else
@@ -120,7 +119,7 @@ func_0025F548((&D_0023A240)->unk34)
     while (0);
     njPrintColor(D_00236650[color]);
     njPrint((x << 16) | (y + 2), STR_0023CEC8, vu);
-    do {
+    do { /* matching quirk */
         if (gs > 90.0f) {
             color = 0;
         } else

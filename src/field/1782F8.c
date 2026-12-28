@@ -1,19 +1,20 @@
 #include "common.h"
+#include "field_light.h"
 #include "field_debug.h"
 #include "slots.h"
 
-void func_001782F8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 4);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 8);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0xC);
+void LightGetPositionXYZ(FieldLight *light, f32 *x, f32 *y, f32 *z) {
+    *x = light->pos[0];
+    *y = light->pos[1];
+    *z = light->pos[2];
 }
 
-void func_00178318(void *arg0) {
-    *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) | 1);
+void LightOn(FieldLight *light) {
+    light->flags |= 1;
 }
 
-void func_00178328(void *arg0) {
-    *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) & 0xFE);
+void LightOff(FieldLight *light) {
+    light->flags &= ~1;
 }
 
 typedef struct {
@@ -61,7 +62,7 @@ extern f32 D_002457B0;
 
 Member *func_001CEE38(s32 index);
 Light *FldPointLightGet(s32 type);
-void func_001781D8(Light *light, f32 x, f32 y, f32 z);
+void LightSetColor(Light *light, f32 x, f32 y, f32 z);
 
 
 void DebugLightTestPage(void) {
@@ -221,7 +222,7 @@ void DebugLightTestPage(void) {
     x = D_0024579C * sinf(D_002457B0 * D_002457AC) + 1.0f;
     y = D_0024579C * cosf(D_002457B0 * D_002457AC) + 1.0f;
     z = sinf(D_002457B0 * D_002457AC);
-    func_001781D8(light, x, y, D_0024579C * (z - cosf(D_002457B0 * D_002457AC)) + 1.0f);
+    LightSetColor(light, x, y, D_0024579C * (z - cosf(D_002457B0 * D_002457AC)) + 1.0f);
     (*(void (**)(char *))njSetTextureSlot)(D_00236420);
     njSetTextureNum(0);
     D_00236440[0].x = pos.x;
@@ -233,18 +234,18 @@ void DebugLightTestPage(void) {
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 1);
     if (!(gFieldPad->held & 0x400)) {
-        njPrintC((D_0023641C + 5) | 0x10000, STR_0023BD78);
-        njPrint(0x20005, STR_0023BD80, D_00245780);
-        njPrint(0x20006, STR_0023BD90, D_00245784);
-        njPrint(0x20007, STR_0023BDA0, D_00245788);
-        njPrint(0x20008, STR_0023BDB0, D_0024578C);
-        njPrint(0x20009, STR_0023BDC0, D_00245790);
-        njPrint(0x2000A, STR_0023BDD0, D_00245794);
-        njPrint(0x2000C, STR_0023BDE0, D_002457A4);
-        njPrint(0x2000B, STR_0023BDF0, D_002457A0);
-        njPrint(0x2000D, STR_0023BE00, D_00245798);
-        njPrint(0x2000E, STR_0023BDE0, D_002457A8);
-        njPrint(0x2000F, STR_0023BE10, D_0024579C);
-        njPrint(0x20010, STR_0023BDE0, D_002457AC);
+        DebugPuts((D_0023641C + 5) | 0x10000, STR_0023BD78);
+        DebugPrintf(0x20005, STR_0023BD80, D_00245780);
+        DebugPrintf(0x20006, STR_0023BD90, D_00245784);
+        DebugPrintf(0x20007, STR_0023BDA0, D_00245788);
+        DebugPrintf(0x20008, STR_0023BDB0, D_0024578C);
+        DebugPrintf(0x20009, STR_0023BDC0, D_00245790);
+        DebugPrintf(0x2000A, STR_0023BDD0, D_00245794);
+        DebugPrintf(0x2000C, STR_0023BDE0, D_002457A4);
+        DebugPrintf(0x2000B, STR_0023BDF0, D_002457A0);
+        DebugPrintf(0x2000D, STR_0023BE00, D_00245798);
+        DebugPrintf(0x2000E, STR_0023BDE0, D_002457A8);
+        DebugPrintf(0x2000F, STR_0023BE10, D_0024579C);
+        DebugPrintf(0x20010, STR_0023BDE0, D_002457AC);
     }
 }

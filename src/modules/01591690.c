@@ -1,0 +1,69 @@
+#include "common.h"
+#include "btl_slots.h"
+
+#define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
+
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
+
+s32 func_01591690(f32 a0, f32 a1) {
+    s32 v8;
+    s32 vC;
+    s32 v10;
+    s32 v14;
+    s32 pad18;
+    s32 pad1C;
+    struct { s32 e[12]; } s;
+    s32 v50;
+    s32 v54;
+    s32 v58;
+    s32 v5C;
+    s32 v60;
+    v14 = 0;
+    v50 = ((u8 *)s.e);
+    vC = ((*(s32 *)btlUnitsPtr) + 0x1bf0);
+    v8 = *(s32 *)btlUnitsPtr;
+    v10 = 1;
+    while ((u32)v8 < vC) {
+        if (!(!((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v10) || !(!(M(f32, v8, 0x80) == a0) || !(M(f32, v8, 0x88) == a1)))) {
+            *(s32 *)v50 = ((s32)((((double)atan2f((M(f32, v8, 0x80) - a0), (M(f32, v8, 0x88) - a1))) * 65536.0) / 6.283184));
+            v50 = (v50 + 4);
+            v14 = (v14 + 1);
+        }
+        v8 = (v8 + 0x254);
+        v10 = (v10 << 1);
+    }
+    switch (v14) {
+    case 0:
+    case 1:
+        return ((((s32)((((f32)syRand()) / 32768.0f) * 16384.0f)) + 0x6000) & 0xffff);
+    case 2:
+        return ((s.e[0] + 0x1000) & 0xffff);
+    default:
+        v54 = 0;
+        while ((v14 - 1) > v54) {
+            v58 = (v54 + 1);
+            while (v58 < v14) {
+                if (s.e[v58] < s.e[v54]) {
+                    v60 = s.e[v54];
+                    s.e[v54] = s.e[v58];
+                    s.e[v58] = v60;
+                }
+                v58 = (v58 + 1);
+            }
+            v54 = (v54 + 1);
+        }
+        s.e[v14] = (s.e[0] + 0x10000);
+        v60 = (s.e[1] - s.e[0]);
+        v5C = 0;
+        v54 = 1;
+        while (v54 < v14) {
+            if (((s.e[(v54 + 1)]) - (s.e[v54])) > v60) {
+                v60 = ((s.e[(v54 + 1)]) - (s.e[v54]));
+                v5C = v54;
+            }
+            v54 = (v54 + 1);
+        }
+        return (((((s.e[v5C]) + (s.e[(v5C + 1)])) / 2) + 0x8000) & 0xffff);
+    }
+}

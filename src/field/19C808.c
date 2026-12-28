@@ -24,7 +24,7 @@ static inline void sendBank(s32 sound, void *source) {
 }
 
 /* Reads the common sound bank (file 0x82) and hands it to the driver. */
-void func_0019C808(void) {
+void SndLoadCommonBank(void) {
     void *file;
     s32 size;
     void *buffer;

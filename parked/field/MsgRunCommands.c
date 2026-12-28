@@ -13,7 +13,6 @@
  * form, constant-address and array declarations of gMembers, and nosched. */
 #include "common.h"
 #include "slots.h"
-#include "field_pad.h"
 
 typedef struct  {
     s32 handle;
@@ -135,6 +134,12 @@ typedef struct  {
     s32 count;
     SndSlot *slots;
 } SndManager;
+typedef struct  {
+    u8 pad0[8];
+    s32 held;
+    s32 unkC;
+    s32 pressed;
+} FieldPad;
 extern MsgState D_00236CC0;
 extern MsgWindow D_00236CE8;
 extern MsgChannel D_00236D28[11];
@@ -142,7 +147,7 @@ extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
 s32 EvtScnrFlagGet(s32 flag);
-SndManager *func_0019C260(void);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s16 sound);
 void SndPlay(s32 handle, s16 sound);
 void SndSetVolume(s32 handle, s32 volume, s32 time);
@@ -217,6 +222,7 @@ extern u8 gFieldShopOpen;
 extern u16 gMenuPage;
 extern u8 gFieldExit;
 extern s32 D_00239830;
+extern FieldPad *gFieldPad;
 extern u8 gFieldNextProgram;
 
 typedef struct  {
@@ -264,21 +270,21 @@ void ScriptVarWrite(u8 width, u16 offset, u32 value);
 void ScriptVarClear(s8 arg);
 u8 *MsgVarCommand(u8 *p, s32 width);
 void EvtScnrFlagSet(s32 flag, s32 value);
-void func_001925E8(s32 arg);
-void func_00192600(s32 arg);
+void SaveWordAdd(s32 arg);
+void SaveWordSub(s32 arg);
 void MsgChoiceBegin(void);
 void MsgPageEnd(void);
-void func_001956E8(s32 arg);
+void MsgTextClear(s32 arg);
 void MsgSkipPage(s32 arg);
-void func_0019A870(MsgShopArgs *args);
+void PartyPickOpen(MsgShopArgs *args);
 void func_0019A9F8(MsgShopArgs *args);
-void func_0019DE98(u8 a, u8 b, u8 c);
-void func_0019E508(u8 a, s32 b);
-void func_0019EAD8(s32 arg);
-void func_0019EB10(s32 arg);
-void func_001A08A8(s32 a, s32 b, s32 c);
+void SndSetBankVolume(u8 a, u8 b, u8 c);
+void SndSetLoop(u8 a, s32 b);
+void TextClear(s32 arg);
+void TextUpload(s32 arg);
+void TextFill(s32 a, s32 b, s32 c);
 void func_001A1E50(s32 arg);
-void func_001A2628(void);
+void MenuSetupStatusLabels(void);
 void func_001A3E50(s32 a);
 void func_001B74A8(s32 arg);
 void func_001B7E70(void);
@@ -435,7 +441,7 @@ void MsgRunCommands(void) {
                     D_00237168.unk8 = *(gMsgCursor++);
                     D_00237168.unkC = *(gMsgCursor++);
                     D_00237168.unk10 = *(gMsgCursor++);
-                    func_0019A870(&D_00237168);
+                    PartyPickOpen(&D_00237168);
                     return;
                 case 4:
                     func_0019A9F8(&D_00237168);
@@ -622,7 +628,7 @@ void MsgRunCommands(void) {
                 gMsgCursor = MsgReadU16(gMsgCursor, &w[1]);
                 gMsgCursor = MsgReadU16(gMsgCursor, &w[2]);
                 if (b[0] == 0) {
-                func_001956E8(0xFF);
+                MsgTextClear(0xFF);
                 if (w[0] != 0) {
                     OccMapJumpRequest(D_00236E12 + w[0], w[1], w[2]);
                 } else {
@@ -658,10 +664,10 @@ void MsgRunCommands(void) {
                     SaveWordToVar();
                     break;
                 case 1:
-                    func_001925E8(value[0]);
+                    SaveWordAdd(value[0]);
                     break;
                 case 2:
-                    func_00192600(value[0]);
+                    SaveWordSub(value[0]);
                     break;
             }
                 break;
@@ -731,10 +737,10 @@ void MsgRunCommands(void) {
                 }
                     break;
                 case 1:
-                    func_0019DE98(b[1], b[2], b[3]);
+                    SndSetBankVolume(b[1], b[2], b[3]);
                     break;
                 case 2:
-                    func_0019E508(b[1], b[2] & 1);
+                    SndSetLoop(b[1], b[2] & 1);
                     break;
             }
                 break;
@@ -817,7 +823,7 @@ void MsgRunCommands(void) {
                     }
                     EvtScnrFlagSet(0x8DF, 0);
                     func_001A1E50(0x10);
-                    func_001A2628();
+                    MenuSetupStatusLabels();
                     ScriptVarWrite(0, 0x11C, 0);
                     break;
                 }
@@ -949,22 +955,22 @@ void MsgRunCommands(void) {
                 break;
             case 0x17:
                 b[0] = *(gMsgCursor++);
-                func_0019EAD8(0);
+                TextClear(0);
                 if (b[0] != 0x80) {
-                func_0019EB10(0);
-                func_0019EB10(1);
+                TextUpload(0);
+                TextUpload(1);
                 if (!EvtScnrFlagGet(0x8DF)) {
-                    func_0019EB10(2);
-                    func_0019EB10(3);
+                    TextUpload(2);
+                    TextUpload(3);
                 }
             }
                 if (b[0] == 1) {
                 func_001B7F60();
-                func_001A08A8(gTextWork, 0, 0x10000);
+                TextFill(gTextWork, 0, 0x10000);
             } else
                 if (b[0] != 0x20) {
                 func_001B7F60();
-                func_001A08A8(gTextWork, 0, 0x20000);
+                TextFill(gTextWork, 0, 0x20000);
             }
                 if (b[0] == 0) {
                 MsgPageEnd();

@@ -22,7 +22,7 @@ void func_001FA330(void) {
     }
 }
 
-extern void func_0019C3A8(void);
+extern void SndUpdateSlots(void);
 extern void func_001A8CB0(void);
 extern void FieldDebugMenu(void);
 extern void func_001F7510(void);
@@ -94,7 +94,7 @@ s32 FieldFrameTick(void) {
         FieldStateMap1000();
         break;
     }
-    func_0019C3A8();
+    SndUpdateSlots();
     func_00221FF0();
     func_00207E90();
     return 0;

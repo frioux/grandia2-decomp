@@ -17,21 +17,21 @@ extern u8 gMsgWideFont; /* wide font */
 extern s32 gTextWork;
 extern s32 D_00236E7C;
 
-s32 func_0019EBB8(s32 code);
-void func_0019EEA0(Line *line);
-void func_001A08A8(s32, s32, s32);
-void func_001A0908(u16 glyph, s32 width, s32 x, s32 y);
+s32 FontIsHalfWidth(s32 code);
+void TextUploadRect(Line *line);
+void TextFill(s32, s32, s32);
+void FontDrawGlyph(u16 glyph, s32 width, s32 x, s32 y);
 
 /* Draws one line of `line->text` and returns the number of characters in it. */
-s32 func_0019F040(Line *line) {
+s32 TextDrawLine(Line *line) {
     u8 count = 0;
     s32 row = 0;
     s32 column = 0;
     u8 *text = line->text;
     u16 code;
 
-    func_001A08A8(gTextWork, 0, line->width * 0x30);
-    func_001A08A8(D_00236E7C, 0, 0x600);
+    TextFill(gTextWork, 0, line->width * 0x30);
+    TextFill(D_00236E7C, 0, 0x600);
     do {
 
         if (text[1] >= 0xF0) {
@@ -41,9 +41,9 @@ s32 func_0019F040(Line *line) {
         } else {
             code = *text++;
         }
-        func_001A0908(code, line->width, column * 0xC, row * 0x18);
+        FontDrawGlyph(code, line->width, column * 0xC, row * 0x18);
         count++;
-        gMsgWideFont = func_0019EBB8(code);
+        gMsgWideFont = FontIsHalfWidth(code);
         if (!gMsgWideFont) {
             column += 2;
         } else {
@@ -70,6 +70,6 @@ s32 func_0019F040(Line *line) {
             break;
         }
     } while (*text >= 0x20 && !(D_00236CE8.flags & 8));
-    func_0019EEA0(line);
+    TextUploadRect(line);
     return count;
 }

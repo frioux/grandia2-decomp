@@ -26,11 +26,11 @@ extern s32 D_00246838;
 extern s32 D_002468A8[];
 
 void MsgPlaySound(s32 sound);
-void func_001A40E0(s32 top, s32 count, s32 page, s32 flag);
-void func_001A4190(s32 a, s32 b);
-void func_001A4300(s32 who);
+void MenuDrawItemList(s32 top, s32 count, s32 page, s32 flag);
+void MenuDrawItemDescription(s32 a, s32 b);
+void MenuBuildItemLists(s32 who);
 void func_001A47E8(void);
-void func_001A5040(s32 member, s32 value);
+void MenuDrawEquipment(s32 member, s32 value);
 s32 func_001C0000(s32 a, s32 b, s32 c);
 void func_001C00E0(s32 a, s32 b, s32 c);
 s32 func_001C8998(Member *member, s8 slot, s16 item, s32 flag);
@@ -121,9 +121,9 @@ void func_001A6A30(void) {
                 if (worn != 0) {
                     MsgPlaySound(3);
                     func_001C8998(member, slot, 0, 1);
-                    func_001A5040(index, 0xE);
-                    func_001A4190(0, 0);
-                    func_001A4300(index + 1);
+                    MenuDrawEquipment(index, 0xE);
+                    MenuDrawItemDescription(0, 0);
+                    MenuBuildItemLists(index + 1);
                     func_001A47E8();
                 } else {
                     MsgPlaySound(4);
@@ -176,7 +176,7 @@ void func_001A6A30(void) {
                     if (D_0023739C >= 2) {
                         D_002373E4 |= 0x20;
                         index = D_002373A0[who];
-                        func_001A4300(index + 1);
+                        MenuBuildItemLists(index + 1);
                         func_001C00E0(1, 3, 2);
                         func_001C00E0(2, 2, 2);
                         func_001C0000(1, 2, 1);
@@ -222,11 +222,11 @@ void func_001A6A30(void) {
             }
             if (row >= D_00246838 + 8) {
                 D_00246838++;
-                func_001A40E0(D_00246838, 8, slot, 0xE);
+                MenuDrawItemList(D_00246838, 8, slot, 0xE);
             }
             if (row < D_00246838) {
                 D_00246838--;
-                func_001A40E0(D_00246838, 8, slot, 0xE);
+                MenuDrawItemList(D_00246838, 8, slot, 0xE);
             }
             if (gFieldPad->pressed & 0x80) {
                 row += 8;
@@ -236,7 +236,7 @@ void func_001A6A30(void) {
                     row = D_002468A8[slot] - 8;
                 }
                 D_00246838 = row;
-                func_001A40E0(row, 8, slot, 0xE);
+                MenuDrawItemList(row, 8, slot, 0xE);
             }
             if (gFieldPad->pressed & 0x40) {
                 row -= 8;
@@ -244,7 +244,7 @@ void func_001A6A30(void) {
                     row = 0;
                 }
                 D_00246838 = row;
-                func_001A40E0(row, 8, slot, 0xE);
+                MenuDrawItemList(row, 8, slot, 0xE);
             }
             if (gFieldPad->pressed & 0xF0) {
                 if (row != gMenuState.row) {

@@ -2,7 +2,7 @@
 
 extern s32 D_246BF8[];
 extern s32 *D_00246C0C;
-extern void func_001A3FE0(s32 handle, s32 n);
+extern void MenuDrawItemName(s32 handle, s32 n);
 
 void func_001C3DC0(s32 first, s32 group) {
     s32 i;
@@ -16,7 +16,7 @@ void func_001C3DC0(s32 first, s32 group) {
         }
         n = 0;
         for (i = first; i < end; i++) {
-            func_001A3FE0(D_00246C0C[group * 0x100 + i], 3 + n++);
+            MenuDrawItemName(D_00246C0C[group * 0x100 + i], 3 + n++);
         }
     }
 }

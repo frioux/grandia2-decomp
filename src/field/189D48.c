@@ -1,13 +1,14 @@
 #include "common.h"
+#include "ninja.h"
 
-void func_00189D48(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0x20) = (f32) (*(f32 *)((u8 *)(arg0) + 0x20) * *(f32 *)((u8 *)(arg1) + 0));
-    *(f32 *)((u8 *)(arg0) + 0x24) = (f32) (*(f32 *)((u8 *)(arg0) + 0x24) * *(f32 *)((u8 *)(arg1) + 4));
-    *(f32 *)((u8 *)(arg0) + 0x28) = (f32) (*(f32 *)((u8 *)(arg0) + 0x28) * *(f32 *)((u8 *)(arg1) + 8));
+void ObjScaleByC(NJS_OBJECT *o, NJS_VECTOR *s) {
+    o->scl.x *= s->x;
+    o->scl.y *= s->y;
+    o->scl.z *= s->z;
 }
 
-void func_00189D80(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *(f32 *)((u8 *)(arg0) + 0x20) = (f32) (*(f32 *)((u8 *)(arg0) + 0x20) * fparg0);
-    *(f32 *)((u8 *)(arg0) + 0x24) = (f32) (*(f32 *)((u8 *)(arg0) + 0x24) * fparg1);
-    *(f32 *)((u8 *)(arg0) + 0x28) = (f32) (*(f32 *)((u8 *)(arg0) + 0x28) * fparg2);
+void ObjScaleByXYZC(NJS_OBJECT *o, f32 x, f32 y, f32 z) {
+    o->scl.x *= x;
+    o->scl.y *= y;
+    o->scl.z *= z;
 }

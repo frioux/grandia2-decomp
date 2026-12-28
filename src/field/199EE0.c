@@ -2,8 +2,8 @@
 #include "field_obj.h"
 
 /* Sets the node's angles from degrees. */
-void ObjSetRotationB(FieldObj2 *out, f32 *deg) {
-    out->ang[0] = (s32)(deg[0] * 65536.0 / 360.0);
-    out->ang[1] = (s32)(deg[1] * 65536.0 / 360.0);
-    out->ang[2] = (s32)(deg[2] * 65536.0 / 360.0);
+void ObjSetRotationB(FieldObj2 *o, f32 *degrees) {
+    o->ang[0] = degrees[0] * 65536.0 / 360.0;
+    o->ang[1] = degrees[1] * 65536.0 / 360.0;
+    o->ang[2] = degrees[2] * 65536.0 / 360.0;
 }

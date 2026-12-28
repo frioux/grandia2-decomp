@@ -9,11 +9,8 @@ typedef struct {
     u8 flags[1];
 } SaveData;
 
-s32 EvtScnrFlagGet(s32 arg0) {
-    u32 temp_a0;
-
-    temp_a0 = arg0 & 0xFFFF;
-    return ((s32) *(gScriptVars + (temp_a0 >> 3)) >> (~temp_a0 & 7)) & 1;
+s32 EvtScnrFlagGet(u16 flag) {
+    return (gScriptVars[flag >> 3] >> (~flag & 7)) & 1;
 }
 
 /* Sets a flag of the save data's second flag array. */

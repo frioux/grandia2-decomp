@@ -1,8 +1,8 @@
 #include "common.h"
-#include "field_gph.h"
+#include "field_obj.h"
 
-void func_0018A028(Turned18 *object, f32 *degrees) {
-    degrees[0] = object->angle[0] * 360.0 / 65536.0;
-    degrees[1] = object->angle[1] * 360.0 / 65536.0;
-    degrees[2] = object->angle[2] * 360.0 / 65536.0;
+void ObjGetRotationD(FieldObj2 *o, f32 *degrees) {
+    degrees[0] = o->ang[0] * 360.0 / 65536.0;
+    degrees[1] = o->ang[1] * 360.0 / 65536.0;
+    degrees[2] = o->ang[2] * 360.0 / 65536.0;
 }

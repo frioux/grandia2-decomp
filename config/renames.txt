@@ -1081,3 +1081,5 @@ field func_00204248 MapEntranceGet an entry of mapEntrances
 field func_001E3AA8 OccGet an entry of occTable
 field func_001E3B08 OccGetCount the count of occTable
 field func_001E0B60 EvtAreaGetCount the count of evtAreas
+field ScriptFlagSet EvtScnrFlagSet the donor tree's name for it, kept over the second one
+field ScriptFlagTest EvtScnrFlagGet the donor tree's name for it, kept over the second one

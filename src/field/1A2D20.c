@@ -26,7 +26,7 @@ void func_001A2980(s32);
 
 /* Loads and builds the menu's resources for `which` over several frames,
  * returning 1 when there is nothing left to do. */
-s32 func_001A2D20(u8 which) {
+s32 MenuLoadResources(u8 which) {
     u8 unused[0x570];
     Table table = D_002400C0;
     s32 i;

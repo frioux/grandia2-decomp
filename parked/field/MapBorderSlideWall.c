@@ -1,4 +1,5 @@
-/* score 1360. Float registers and the order around the wall end differ. */
+#pragma cc 991111-01
+/* score 1100. Float registers and the order around the wall end differ. */
 #include "common.h"
 
 typedef struct VuVec3 {

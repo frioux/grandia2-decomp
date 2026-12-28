@@ -1,3 +1,5 @@
+#pragma nosched
+/* score 910. */
 #include "common.h"
 
 typedef struct {

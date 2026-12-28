@@ -23,10 +23,10 @@ typedef struct {
 extern Pen D_00236CE8;
 extern u8 gMsgWideFont;
 
-s32 func_0019EBB8(u16 code);
-void func_0019EBC8(u16 *code, s32 *left, s32 *right);
-void func_0019EEA0(Box *box);
-void func_001A0908(u16 code, s32 stride, s32 x, s32 y);
+s32 FontIsHalfWidth(u16 code);
+void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
+void TextUploadRect(Box *box);
+void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
 
 u8 *func_0019F308(Box *box) {
     u16 code;
@@ -49,14 +49,14 @@ u8 *func_0019F308(Box *box) {
             code = p[0];
             p++;
         }
-        func_0019EBC8(&code, &left, &right);
+        FontGlyphMargins(&code, &left, &right);
         if (D_00236CE8.x != 0) {
             D_00236CE8.x -= left;
         }
         box->u = D_00236CE8.x;
         box->v = D_00236CE8.row * 0xC;
-        func_001A0908(code, 0x200, box->u, box->v);
-        gMsgWideFont = func_0019EBB8(code);
+        FontDrawGlyph(code, 0x200, box->u, box->v);
+        gMsgWideFont = FontIsHalfWidth(code);
         D_00236CE8.x = 0;
         if (gMsgWideFont == 0) {
             if (left + right + 3 >= 0x1AU) {
@@ -83,6 +83,6 @@ u8 *func_0019F308(Box *box) {
     box->height = 0x4A;
     box->u = 0;
     box->v = 0;
-    func_0019EEA0(box);
+    TextUploadRect(box);
     return p;
 }

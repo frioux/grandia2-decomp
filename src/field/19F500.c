@@ -16,12 +16,12 @@ typedef struct {
 extern u8 gMsgWideFont;
 extern u8 gMsgTextColor;
 
-s32 func_0019EBB8(u16 code);
-void func_0019EBC8(u16 *code, s32 *left, s32 *right);
-void func_0019EEA0(Box *box);
-void func_001A0908(u16 code, s32 stride, s32 x, s32 y);
+s32 FontIsHalfWidth(u16 code);
+void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
+void TextUploadRect(Box *box);
+void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
 
-u8 *func_0019F500(Box *box, s32 small) {
+u8 *TextDrawPage(Box *box, s32 small) {
     int three;
     u16 code;
     s32 left;
@@ -53,13 +53,13 @@ u8 *func_0019F500(Box *box, s32 small) {
         } else {
             code = *p++;
         }
-        func_0019EBC8(&code, &left, &right);
+        FontGlyphMargins(&code, &left, &right);
         if (gWin.x != 0) {
             gWin.x -= left;
         }
         three = 3; /* a variable: the codegen depends on it */
-        func_001A0908(code, 0x200, gWin.x + box->x, gWin.line * 0xC);
-        gMsgWideFont = func_0019EBB8(code);
+        FontDrawGlyph(code, 0x200, gWin.x + box->x, gWin.line * 0xC);
+        gMsgWideFont = FontIsHalfWidth(code);
         if (gMsgWideFont == 0) {
             gWin.x = (u32)(left + right + 3) >= 0x1A ? gWin.x + 0x18 : gWin.x + ((u16)left + (u16)right) + three;
         } else {
@@ -111,6 +111,6 @@ u8 *func_0019F500(Box *box, s32 small) {
             break;
         }
     } while (!(*(s32 *)&gWin & 0xA0000));
-    func_0019EEA0(box);
+    TextUploadRect(box);
     return p;
 }

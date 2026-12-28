@@ -46,7 +46,7 @@ extern s32 D_00238754;
 extern s32 D_00238758;
 extern s32 D_00238760;
 extern s32 func_002049D0(s32);
-extern void func_0019FA00(s32, void *, s32, s32);
+extern void TextDrawSjisProportional(s32, void *, s32, s32);
 extern void func_0019FE38(S205BD0 *, s32);
 
 void func_00205BD0(s32 id, s32 slot) {
@@ -69,36 +69,36 @@ void func_00205BD0(s32 id, s32 slot) {
             func_002049D0(D_0023873C);
             break;
         case 0x3000:
-            func_0019FA00(D_00238740, gMenuTextTexList, page, 0x200);
+            TextDrawSjisProportional(D_00238740, gMenuTextTexList, page, 0x200);
             break;
         case 0x4000:
-            func_0019FA00(D_00238744, gMenuTextTexList, page, 0x200);
+            TextDrawSjisProportional(D_00238744, gMenuTextTexList, page, 0x200);
             break;
         case 0x5000:
-            func_0019FA00(D_00238748, gMenuTextTexList, page, 0x200);
+            TextDrawSjisProportional(D_00238748, gMenuTextTexList, page, 0x200);
             break;
         case 0x6000:
             func_002049D0(D_0023874C);
-            func_0019FA00(D_00238708, gMenuTextTexList, 0xB, 0x80);
+            TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0x7000:
             func_002049D0(D_00238750);
-            func_0019FA00(D_00238708, gMenuTextTexList, 0xB, 0x80);
+            TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0x8000:
             func_002049D0(D_00238754);
             break;
         case 0x9000:
-            func_0019FA00(D_00238758, gMenuTextTexList, page, 0x200);
-            func_0019FA00(D_00238708, gMenuTextTexList, 0xB, 0x80);
+            TextDrawSjisProportional(D_00238758, gMenuTextTexList, page, 0x200);
+            TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0xA000:
             func_002049D0(D_00238760);
-            func_0019FA00(D_00238708, gMenuTextTexList, 0xB, 0x80);
+            TextDrawSjisProportional(D_00238708, gMenuTextTexList, 0xB, 0x80);
             break;
         case 0xB000:
             func_002049D0(D_002386C0[14]);
-            func_0019FA00(D_002386C0[18], gMenuTextTexList, 0xB, 0x80);
+            TextDrawSjisProportional(D_002386C0[18], gMenuTextTexList, 0xB, 0x80);
             break;
         default:
             r.width = 0x1B0;
@@ -152,15 +152,15 @@ void func_00205E10(s32 kind) {
             break;
         case 4:
             func_002049D0(D_002386C0[27]);
-            func_0019FA00(D_002386C0[24], gMenuTextTexList, 0, 0x200);
+            TextDrawSjisProportional(D_002386C0[24], gMenuTextTexList, 0, 0x200);
             break;
         case 5:
             func_002049D0(D_002386C0[27]);
-            func_0019FA00(D_002386C0[25], gMenuTextTexList, 0, 0x200);
+            TextDrawSjisProportional(D_002386C0[25], gMenuTextTexList, 0, 0x200);
             break;
         case 6:
             func_002049D0(D_002386C0[27]);
-            func_0019FA00(D_002386C0[26], gMenuTextTexList, 0, 0x200);
+            TextDrawSjisProportional(D_002386C0[26], gMenuTextTexList, 0, 0x200);
             break;
     }
 }

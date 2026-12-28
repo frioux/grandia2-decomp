@@ -19,12 +19,12 @@ void DebugMem2Page(void) {
     s32 count;
     Entry *e;
 
-    njPrintC(0xA0002, STR_0023DA98);
+    DebugPuts(0xA0002, STR_0023DA98);
     count = D_0023A440.count;
     e = D_0023A440.entry;
     for (i = 0; i < count && e->name != 0; i++, e++) {
-        njPrint((i + 5) | 0x20000, STR_0023DAA0, e->name);
-        njPrint((i + 5) | 0x110000, STR_0023DAB0, e->value);
+        DebugPrintf((i + 5) | 0x20000, STR_0023DAA0, e->name);
+        DebugPrintf((i + 5) | 0x110000, STR_0023DAB0, e->value);
     }
 }
 
@@ -85,10 +85,7 @@ void DebugFileModePage(void) {
             D_00245A3C = D_00236B18;
             if ((count >= D_00236B18) && (D_00245A38[D_00236B18].kind != 0)) {
                 func_00255240(D_00245A38[D_00236B18].name, D_00245A30);
-                do {
-                    (*((s32 (**)(void *)) func_00255838Slot))(D_00245A30);
-                }
-                while (0);
+                (*((s32 (**)(void *)) func_00255838Slot))(D_00245A30);
                 UseListing();
             }
         }

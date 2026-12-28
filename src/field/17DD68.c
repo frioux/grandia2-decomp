@@ -212,33 +212,33 @@ void DebugPartyPage(void) {
     while (member == NULL) {
         member = func_001CEE38(--D_00236640);
     }
-    njPrint(0xA0002, STR_0023CC88);
-    njPrintC((D_0023663C + 5) | 0x10000, D_0023C168);
-    njPrint(0x20005, STR_0023CC90, D_00236490[D_0023980C & 1]);
-    njPrint(0x20006, STR_0023CCA0, gParty.count);
-    njPrint(0x20007, STR_0023CCB0, names[D_00239804]);
-    njPrint(0x20008, STR_0023CCC0, member->model->x, member->model->y, member->model->z);
-    njPrint(0x20009, STR_0023CCE0, member->unk28);
-    njPrint(0x2000A, STR_0023CCF0, D_00236490[D_00236634]);
-    njPrint(0x2000B, STR_0023CD08, D_00236490[func_001F5B00()]);
-    njPrint(0x2000C, STR_0023CD18, D_00236640);
-    njPrint(0x2000D, STR_0023CD28, member->unk2);
-    njPrint(0x2000E, STR_0023CD38, member->unk6);
-    njPrint(0x2000F, STR_0023CD48, member->flags);
-    njPrint(0x20010, STR_0023CD58, member->unk10);
-    njPrint(0x160010, STR_0023CD68, member->unkA);
-    njPrint(0x20011, STR_0023CD70, member->unk14, member->unk18, member->unk1C);
-    njPrint(0x20012, STR_0023CD90, (f32)(member->angle * 360.0 / 65536.0));
-    njPrint(0x20013, STR_0023CDA0, member->unk4);
+    DebugPrintf(0xA0002, STR_0023CC88);
+    DebugPuts((D_0023663C + 5) | 0x10000, D_0023C168);
+    DebugPrintf(0x20005, STR_0023CC90, D_00236490[D_0023980C & 1]);
+    DebugPrintf(0x20006, STR_0023CCA0, gParty.count);
+    DebugPrintf(0x20007, STR_0023CCB0, names[D_00239804]);
+    DebugPrintf(0x20008, STR_0023CCC0, member->model->x, member->model->y, member->model->z);
+    DebugPrintf(0x20009, STR_0023CCE0, member->unk28);
+    DebugPrintf(0x2000A, STR_0023CCF0, D_00236490[D_00236634]);
+    DebugPrintf(0x2000B, STR_0023CD08, D_00236490[func_001F5B00()]);
+    DebugPrintf(0x2000C, STR_0023CD18, D_00236640);
+    DebugPrintf(0x2000D, STR_0023CD28, member->unk2);
+    DebugPrintf(0x2000E, STR_0023CD38, member->unk6);
+    DebugPrintf(0x2000F, STR_0023CD48, member->flags);
+    DebugPrintf(0x20010, STR_0023CD58, member->unk10);
+    DebugPrintf(0x160010, STR_0023CD68, member->unkA);
+    DebugPrintf(0x20011, STR_0023CD70, member->unk14, member->unk18, member->unk1C);
+    DebugPrintf(0x20012, STR_0023CD90, (f32)(member->angle * 360.0 / 65536.0));
+    DebugPrintf(0x20013, STR_0023CDA0, member->unk4);
     {
         PartyModel *model = member->model;
 
-        njPrint(0x20014, STR_0023CDB0, model->unk38);
-        njPrint(0x110014, STR_0023CDC0, model->unk40);
-        njPrint(0x20015, STR_0023CDD0, model->unk32);
+        DebugPrintf(0x20014, STR_0023CDB0, model->unk38);
+        DebugPrintf(0x110014, STR_0023CDC0, model->unk40);
+        DebugPrintf(0x20015, STR_0023CDD0, model->unk32);
     }
-    njPrint(0x110015, STR_0023CDE0, member->unk5);
-    njPrintC(0x20017, STR_0023CDF0);
-    njPrint(0x20018, STR_0023CE00, D_00236644);
-    njPrint(0x20019, STR_0023CE10, sides[D_00236648]);
+    DebugPrintf(0x110015, STR_0023CDE0, member->unk5);
+    DebugPuts(0x20017, STR_0023CDF0);
+    DebugPrintf(0x20018, STR_0023CE00, D_00236644);
+    DebugPrintf(0x20019, STR_0023CE10, sides[D_00236648]);
 }

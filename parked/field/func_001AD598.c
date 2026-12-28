@@ -1,4 +1,4 @@
-/* PARKED at score 4585: 6598: the item list screen; the bank and row are kept in registers where the disc spills them */
+/* PARKED at score 4555: 6598: the item list screen; the bank and row are kept in registers where the disc spills them */
 #include "common.h"
 
 typedef struct  {
@@ -122,7 +122,7 @@ extern u8 *mapModelTable;
 extern s32 D_002468A8[];
 
 f32 fabsf(f32 x);
-void func_001A4220(s32 bank, s32 index);
+void MenuDrawListedItemDescription(s32 bank, s32 index);
 void func_001B8C08();
 void func_001B97F0(s32 member, f32 x, f32 y);
 void func_001B9A48(s32 member, s32 n, f32 x, f32 y);
@@ -152,7 +152,7 @@ void func_001AD598(void) {
     ItemExtra *extra;
     s32 i;
     cursor = gMenuState[2];
-    bank = gMenuState[0];
+    bank = (((union { __typeof__(gMenuState[0]) v; char b; } *) &(gMenuState[0]))->v);
     win = gMovingWindows;
     icon = D_002373C0[cursor];
     member = D_002373A0[cursor];
@@ -236,7 +236,7 @@ void func_001AD598(void) {
             func_001B8C08(i);
             if (D_002373E4 & 0x40) {
                 D_002373E4 &= ~0x40;
-                func_001A4220(bank, index);
+                MenuDrawListedItemDescription(bank, index);
             } else
                 if (D_002373E4 & 0x80) {
                 D_002373E4 = (D_002373E4 & (~0x80)) | 0x40;

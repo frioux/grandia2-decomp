@@ -11,9 +11,9 @@
 #endif
 
 s32 DrawSprite2D();
-M2C_UNK func_0019FA00(s32, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_001A5618(s8, s8);                      /* extern */
-M2C_UNK func_001A5780(s32, M2C_UNK, s8);            /* extern */
+M2C_UNK TextDrawSjisProportional(s32, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK MenuDrawSetSkillName(s8, s8);                      /* extern */
+M2C_UNK MenuDrawMemberSets(s32, M2C_UNK, s8);            /* extern */
 M2C_UNK func_001B8C08();                            /* extern */
 M2C_UNK func_001BA118(s32, M2C_UNK, f32, f32);      /* extern */
 M2C_UNK func_001BA838(f32 *, s32, s32);             /* extern */
@@ -161,7 +161,7 @@ void func_001B3528(void) {
             D_002373E4 = (D_002373E4 & 0xFFFFFFDF) | 0x10;
         } else if (D_002373E4 & 0x10) {
             var_f20 = (f32) temp_s1;
-            func_001A5780(temp_s5, 4, M2C_FIELD(temp_s4, s8 *, 0x4C));
+            MenuDrawMemberSets(temp_s5, 4, M2C_FIELD(temp_s4, s8 *, 0x4C));
             D_002373E4 &= 0xFFFFFFEF;
         } else {
 block_25:
@@ -246,7 +246,7 @@ block_25:
                 D_002373E4 = (D_002373E4 & 0xFFFFFFDF) | 0x10;
             } else if (D_002373E4 & 0x10) {
                 var_f20_2 = (f32) temp_s6;
-                func_001A5780(temp_s5, 4, M2C_FIELD(temp_s4, s8 *, 0x4C));
+                MenuDrawMemberSets(temp_s5, 4, M2C_FIELD(temp_s4, s8 *, 0x4C));
                 D_002373E4 &= 0xFFFFFFEF;
             } else {
 block_42:
@@ -261,12 +261,12 @@ block_42:
                 temp_v0_2 = temp_s4 + temp_s6;
                 temp_a0_2 = M2C_FIELD(temp_v0_2, s8 *, 0x4D);
                 if (temp_a0_2 == 0) {
-                    func_0019FA00(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+                    TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
                 } else {
-                    func_001A5618(temp_a0_2, M2C_FIELD(temp_v0_2, s8 *, 0x53));
+                    MenuDrawSetSkillName(temp_a0_2, M2C_FIELD(temp_v0_2, s8 *, 0x53));
                 }
             } else if (gMenuPage == 0x5200) {
-                func_001A5618((s8) *((temp_fp * 4) + &D_246908), (s8) sp130);
+                MenuDrawSetSkillName((s8) *((temp_fp * 4) + &D_246908), (s8) sp130);
             }
         } else if (D_002373E4 & 0x80) {
             D_002373E4 = (D_002373E4 & 0xFFFFFF7F) | 0x40;

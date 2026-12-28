@@ -7,7 +7,7 @@ extern char D_0023BE60[]; /* the cursor mark */
 extern s32 gDebugMenu1Cursor;
 extern s32 gDebugMenu2Cursor;
 
-s32 func_00178DD0(void) {
+s32 DebugGetMode(void) {
     return D_00236468;
 }
 

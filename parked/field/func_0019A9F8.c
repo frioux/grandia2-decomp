@@ -1,7 +1,7 @@
-/* PARKED at score 950: register allocation and instruction order differ. */
+/* PARKED at score 900: register allocation and instruction order differ. */
 #include "common.h"
 
-/* PARKED at score 1570: the disc clears the three flag bits with three separate ands. */
+/* PARKED at score 900: the disc clears the three flag bits with three separate ands. */
 
 typedef struct {
     s32 hidden;
@@ -35,20 +35,25 @@ extern u8 D_00237128[]; /* slot of each member */
 Field *func_001FCDD8(void);
 Model *func_001D5238(u8 id);
 Effect *func_0020DDB8(u8 id);
-void func_0019A848(void);
-void FldInputLockSet(s32 a, s32 b);
+void PartyPickReset(void);
+s32 FldInputLockSet(s32 a, s32 b);
 
 void func_0019A9F8(Party *party)
 {
   Field *info = func_001FCDD8();
   s32 new_var;
-  u32 i;
   int new_var2;
+  u32 i;
   new_var2 = 0;
   for (i = new_var2; i < 4; i++)
   {
+    do {} while (0);
     party->shown[i] = new_var2;
+    do {
+    do {
     new_var = party->hidden;
+    } while (0);
+    } while (0);
     if (party->member[i] == 0xFF)
     {
       continue;
@@ -60,19 +65,22 @@ void func_0019A9F8(Party *party)
       if (model != new_var2)
       {
         Effect *effect;
+        do {} while (0);
         model->bit0 = new_var2;
         model->bit1 = new_var2;
-        model->bit6 = new_var2;
+        do {
         model->dirty = 1;
+        } while (0);
+        model->bit6 = new_var2;
         effect = func_0020DDB8(info->model[*slot][new_var2]);
         if (effect != new_var2)
         {
-          effect->flags |= 8;
+          (((union { __typeof__((*(volatile __typeof__(effect->flags) *) &(effect->flags))) v; char b; } *) &(effect->flags))->v) |= 8;
         }
       }
     }
   }
 
-  func_0019A848();
+  PartyPickReset();
   FldInputLockSet(1, new_var2);
 }

@@ -1,6 +1,5 @@
 #include "common.h"
 #include "slots.h"
-#include "field_pad.h"
 
 extern void MsgTick();
 extern void func_0019D180();
@@ -24,11 +23,17 @@ void FieldStateMap1000(void) {
     D_00239424 += 1;
 }
 
+typedef struct {
+    u8 pad0[8];
+    u32 held;
+    u32 down;
+    u32 pressed;
+} Pad;
 extern void MsgBoxesClose(void);
 extern void MsgClose(void);
 extern void MsgPlaySound(s32);
 extern s32 EvtScnrFlagGet(s32);
-extern void func_0019AB38(u8 *);
+extern void PartyPickTick(u8 *);
 extern void func_001A3E50(s32);
 extern void func_001AAC68(void);
 extern void func_001C27C8(void);
@@ -42,6 +47,7 @@ extern s32 func_00207658(s32, s32);
 extern s32 func_002076D0(s32);
 extern void func_00213B68(void);
 extern void func_00222518(f32 *, f32 *);
+extern Pad *gFieldPad;
 extern u16 D_00236CC0;
 extern u8 D_00237168[];
 extern u8 gFieldMenuOpen;
@@ -125,7 +131,7 @@ open:
     } else if (gFieldShopOpen != 0) {
         func_001C27C8();
     }
-    func_0019AB38(D_00237168);
+    PartyPickTick(D_00237168);
     D_00239E9C = func_0025F5A0(moved, func_0025F5F8());
     before = func_0025F5F8();
     D_00239E98 = func_0025F5A0(start, before);

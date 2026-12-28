@@ -1,4 +1,5 @@
-/* score 1935. The frame is 32 bytes short; the count of points is bumped earlier on the disc. */
+#pragma cc 991111-01
+/* score 1850. The frame is 32 bytes short; the count of points is bumped earlier on the disc. */
 #include "common.h"
 #include "slots.h"
 

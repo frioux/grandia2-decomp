@@ -1,8 +1,8 @@
-/* score 885 - 1 instructions fewer than the disc, so the shape of the code differs */
-#pragma cc 991111-01
+/* score 365 - near miss, registers or instruction order differ */
 #include "common.h"
 #include "field_pad.h"
 
+#pragma cc 991111-01
 typedef struct  {
     u8 pad0[0x58];
     s32 heading;
@@ -24,43 +24,42 @@ f32 func_00214108(void) {
     f32 angle;
     f32 edge;
     f32 over;
-    f32 scale;
     mode = func_001FCDE8();
     limits = func_001FCDD8();
     angle = (func_00212DB8()->heading * 360.0) / 65536.0;
-    scale = 1.0f;
+    edge = 1.0f;
     if ((mode != 4) && (!(limits->flags & 0x10))) {
-        return scale;
+        return edge;
     }
     if (gFieldPad->pressed > gFieldPad->buttons) {
         edge = limits->max;
         do {
         }
         while (0);
-        if ((edge < limits->min) && (0.0f <= angle)) {
+        if ((edge < limits->min) && (angle >= 0.0f)) {
             angle -= 360.0f;
         }
         if (angle < edge) {
             over = edge - angle;
         } else {
-            return scale;
+            return edge;
         }
     } else {
         edge = limits->min;
         do {
-            if ((limits->max < edge) && (angle < 0.0f)) {
+            if ((limits->max < limits->min) && (angle < 0.0f)) {
                 angle += 360.0f;
             }
         }
         while (0);
-        if (edge < angle) {
+        if (limits->min < angle) {
             over = angle - edge;
         } else {
-            return scale;
+            return limits->min;
         }
     }
     if (over < 20.0f) {
-        scale = over / 20.0f;
+        edge = over / 20.0f;
     }
-    return scale;
+    return edge;
 }

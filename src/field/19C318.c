@@ -1,15 +1,8 @@
 #include "common.h"
-#include "snd_manager.h"
+#include "field_msg.h"
 
-typedef struct {
-    s8 state;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
-extern SoundWork gSndManager;
-s32 func_0019C318(void) {
+extern SndManager gSndManager;
+s32 SndSlotAlloc(void) {
     s32 i;
 
     for (i = 0; i < gSndManager.slotCount; i++) {

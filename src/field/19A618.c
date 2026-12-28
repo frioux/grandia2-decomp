@@ -1,15 +1,18 @@
 #include "common.h"
+#include "field_obj.h"
+#include "field_obj.h"
+#include "field_obj.h"
 
-void func_0019A618(u8 *p, s16 value) {
-    *(s16 *)(p + 0x38) = value;
+void ObjSetMotionNumber(FieldModel *model, s16 motion) {
+    model->motion = motion;
 }
 
-f32 func_0019A620(u8 *p) {
-    return *(f32 *)(p + 0x40);
+f32 ObjGetMotionFrame(FieldModel *model) {
+    return model->frame;
 }
 
-void func_0019A628(u8 *p, f32 value) {
-    *(f32 *)(p + 0x40) = value;
+void ObjSetMotionFrame(FieldModel *model, f32 frame) {
+    model->frame = frame;
 }
 
 typedef struct {
@@ -29,7 +32,7 @@ typedef struct {
 Found *func_00216FB0(void *item, s16 key);
 
 /* Keeps the animation frame inside its motion. */
-void func_0019A630(Item *item) {
+void ObjMotionHoldEnd(Item *item) {
     Found *f = func_00216FB0(item, item->key);
     f32 end;
 

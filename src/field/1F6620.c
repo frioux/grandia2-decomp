@@ -44,8 +44,8 @@ Item *func_001F3BD0(s16);
 void func_001F4318(Vec4 *, f32 *, u8 *);
 f32 VuVecDot(Vec4 *, Vec4 *);
 void SaveCountAdd(s32);
-void func_00195828(s16, s16, s16);
-void func_001925E8(s32);
+void MsgItemChoice(s16, s16, s16);
+void SaveWordAdd(s32);
 void MsgShowNumber(s32);
 void MsgRequest(s32, s32);
 void SaveFlagWrite(s32, s32);
@@ -134,12 +134,12 @@ void func_001F6620(void) {
                 if (found->third != 0) {
                     SaveCountAdd(found->third);
                 }
-                func_00195828(found->what, found->second, found->third);
+                MsgItemChoice(found->what, found->second, found->third);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;
                 break;
             case 1:
-                func_001925E8(found->what);
+                SaveWordAdd(found->what);
                 MsgShowNumber(found->what);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;
