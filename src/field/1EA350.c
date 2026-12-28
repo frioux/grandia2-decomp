@@ -88,8 +88,8 @@ GphModel *func_0020DD80(s16);
 GphPart *func_00216C98(GphModel *, s32);
 EvtArea *EvtAreaGet(s16);
 Fog *func_0021F738(s16);
-void func_001E72F8(GphPart *, f32 *);
-void func_001E6B88(GphModel *, f32 *);
+void Node2GetScalePath(GphPart *, f32 *);
+void NodeGetScalePath(GphModel *, f32 *);
 
 void OccScaleForwardStart(OccEntry *obj) {
     OccTween *s = (OccTween *)((u8 *)(obj) + 0x20);
@@ -123,9 +123,9 @@ void OccScaleForwardStart(OccEntry *obj) {
                     OccEnd(obj);
                     return;
                 }
-                func_001E72F8(e2, s->from);
+                Node2GetScalePath(e2, s->from);
             } else {
-                func_001E6B88(e, s->from);
+                NodeGetScalePath(e, s->from);
             }
             break;
         case 1:

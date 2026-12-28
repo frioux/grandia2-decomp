@@ -49,12 +49,12 @@ typedef struct RotFlare {
 
 void *func_0020DD80(s32);
 void *func_00216C98(void *, s32);
-void func_001E72D8(void *, s32 *);
-void func_001E7090(void *, s32 *);
-void func_001E6B68(void *, s32 *);
-void func_001E6920(void *, s32 *);
-void func_001E6EE8(void *, f32 *);
-void func_001E6778(void *, f32 *);
+void Node2GetAnglePath(void *, s32 *);
+void Node2SetAnglePath(void *, s32 *);
+void NodeGetAnglePath(void *, s32 *);
+void NodeSetAnglePath(void *, s32 *);
+void Node2SetAngleDegPath(void *, f32 *);
+void NodeSetAngleDegPath(void *, f32 *);
 RotArea *EvtAreaGet(s32);
 RotChr *func_001D51C8(s32);
 RotEnemy *func_0020D248(s16);
@@ -106,26 +106,26 @@ void OccRotateForward(OccEntry *o) {
                 for (i = s->part; i <= s->last; i++) {
                     void *p = func_00216C98(model, i);
                     if (p != 0) {
-                        func_001E72D8(p, (s32 *)v);
+                        Node2GetAnglePath(p, (s32 *)v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0) {
                                 ((s32 *)v)[k] += s->delta[k];
                             }
                         }
-                        func_001E7090(p, (s32 *)v);
+                        Node2SetAnglePath(p, (s32 *)v);
                     }
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
                     void *n = func_0020DD80(s->id + i);
                     if (n != 0) {
-                        func_001E6B68(n, (s32 *)v);
+                        NodeGetAnglePath(n, (s32 *)v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0) {
                                 ((s32 *)v)[k] += s->delta[k];
                             }
                         }
-                        func_001E6920(n, (s32 *)v);
+                        NodeSetAnglePath(n, (s32 *)v);
                     }
                 }
             }
@@ -197,9 +197,9 @@ void OccRotateForward(OccEntry *o) {
         case 0: {
             void *h = func_0020DD80(s->id);
             if (o->flags & 0x100) {
-                func_001E6EE8(func_00216C98(h, s->part), v);
+                Node2SetAngleDegPath(func_00216C98(h, s->part), v);
             } else {
-                func_001E6778(h, v);
+                NodeSetAngleDegPath(h, v);
             }
             break;
         }

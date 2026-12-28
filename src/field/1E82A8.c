@@ -38,10 +38,10 @@ typedef struct MoveFlare {
 
 void *func_0020DD80(s32);
 void *func_00216C98(void *, s32);
-void func_001E70E0(void *, f32 *);
-void func_001E6EB8(void *, f32 *);
-void func_001E6970(void *, f32 *);
-void func_001E6700(void *, f32 *);
+void Node2GetPosPath(void *, f32 *);
+void Node2SetPosPath(void *, f32 *);
+void NodeGetPosPath(void *, f32 *);
+void NodeSetPosDeltaPath(void *, f32 *);
 void *EvtAreaGet(s32);
 void func_001E7890(void *, f32 *);
 void func_001E7850(void *, f32 *);
@@ -107,26 +107,26 @@ void OccMoveForward(OccEntry *o) {
                 for (i = s->part; i <= s->last; i++) {
 void *p = func_00216C98(model, i);
                     if (p != 0) {
-                        func_001E70E0(p, v);
+                        Node2GetPosPath(p, v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0.0f) {
                                 v[k] += s->delta[k];
                             }
                         }
-                        func_001E6EB8(p, v);
+                        Node2SetPosPath(p, v);
                     }
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
                     void *m = func_0020DD80(s->id + i);
                     if (m != 0) {
-                        func_001E6970(m, v);
+                        NodeGetPosPath(m, v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0.0f) {
                                 v[k] += s->delta[k];
                             }
                         }
-                        func_001E6700(m, v);
+                        NodeSetPosDeltaPath(m, v);
                     }
                 }
             }
@@ -218,9 +218,9 @@ void *p = func_00216C98(model, i);
         {
             void *h = func_0020DD80(s->id);
             if (o->flags & 0x100) {
-                func_001E6EB8(func_00216C98(h, s->part), v);
+                Node2SetPosPath(func_00216C98(h, s->part), v);
             } else {
-                func_001E6700(h, v);
+                NodeSetPosDeltaPath(h, v);
             }
             break;
         }

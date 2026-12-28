@@ -1,30 +1,28 @@
 #include "common.h"
+#include "field_obj.h"
 
-void func_001F52B0(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 0xC);
-    *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0x10);
-    *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x14);
+void Node2GetPosCond(FieldObj2 *node, f32 *pos) {
+    pos[0] = node->pos[0];
+    pos[1] = node->pos[1];
+    pos[2] = node->pos[2];
 }
 
-void func_001F52D0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 0xC);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 0x10);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0x14);
+void Node2GetPosXYZCond(FieldObj2 *node, f32 *x, f32 *y, f32 *z) {
+    *x = node->pos[0];
+    *y = node->pos[1];
+    *z = node->pos[2];
 }
 
-typedef struct {
-    u8 pad0[0x18];
-    s32 angle[3];
-} Turned18;
-
-void func_001F52F0(Turned18 *object, f32 *degrees) {
-    degrees[0] = object->angle[0] * 360.0 / 65536.0;
-    degrees[1] = object->angle[1] * 360.0 / 65536.0;
-    degrees[2] = object->angle[2] * 360.0 / 65536.0;
+/* The node's angles in degrees. */
+void Node2GetAngleDegCond(FieldObj2 *node, f32 *deg) {
+    deg[0] = node->ang[0] * 360.0 / 65536.0;
+    deg[1] = node->ang[1] * 360.0 / 65536.0;
+    deg[2] = node->ang[2] * 360.0 / 65536.0;
 }
 
-void func_001F53C0(Turned18 *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->angle[0] * 360.0 / 65536.0;
-    *y = object->angle[1] * 360.0 / 65536.0;
-    *z = object->angle[2] * 360.0 / 65536.0;
+/* The same into three values. */
+void Node2GetAngleDegXYZCond(FieldObj2 *node, f32 *x, f32 *y, f32 *z) {
+    *x = node->ang[0] * 360.0 / 65536.0;
+    *y = node->ang[1] * 360.0 / 65536.0;
+    *z = node->ang[2] * 360.0 / 65536.0;
 }

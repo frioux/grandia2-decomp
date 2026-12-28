@@ -1,13 +1,9 @@
 #include "common.h"
+#include "field_obj.h"
 
-typedef struct {
-    u8 pad0[0x18];
-    s32 angle[3];
-} Turned18;
-
-
-void func_001FE738(Turned18 *object, f32 x, f32 y, f32 z) {
-    object->angle[0] = x * 65536.0 / 360.0;
-    object->angle[1] = y * 65536.0 / 360.0;
-    object->angle[2] = z * 65536.0 / 360.0;
+/* The same from three values. */
+void Node2SetAngleDegXYZMap(FieldObj2 *node, f32 x, f32 y, f32 z) {
+    node->ang[0] = (s32)(x * 65536.0 / 360.0);
+    node->ang[1] = (s32)(y * 65536.0 / 360.0);
+    node->ang[2] = (s32)(z * 65536.0 / 360.0);
 }

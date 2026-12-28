@@ -59,7 +59,7 @@ typedef struct OccPartCollapse {
     s16 pos[12][3];
 } OccPartCollapse;
 
-void func_001E6EB8(GphPart *, f32 *);
+void Node2SetPosPath(GphPart *, f32 *);
 void OccPartCollapseForward(u8 *arg0) {
     OccPartCollapse *a = (( OccPartCollapse *)((u8 *)(arg0) + 0x20));
     f32 v[3];
@@ -105,6 +105,6 @@ void OccPartCollapseForward(u8 *arg0) {
                 v[k] += func_001F23B0(a->jitter[k]);
             }
         }
-        func_001E6EB8(func_00216C98(m, i), v);
+        Node2SetPosPath(func_00216C98(m, i), v);
     }
 }

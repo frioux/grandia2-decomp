@@ -382,7 +382,7 @@ extern PathWork *D_002390EC;
 extern PathHead *D_0023953C;
 extern PathEvent *D_00239544;
 
-void func_001E6700(GphModel *, f32 *);
+void NodeSetPosDeltaPath(GphModel *, f32 *);
 void *EvtAreaGet(s16);
 void func_001E7850(void *, f32 *);
 void *func_0021A488(s16);
@@ -418,7 +418,7 @@ void OccPathForward(OccEntry *o) {
     case 0: {
         GphModel *m = func_0020DD80(s->id);
         if (m != 0) {
-            func_001E6700(m, v);
+            NodeSetPosDeltaPath(m, v);
         }
         break;
     }

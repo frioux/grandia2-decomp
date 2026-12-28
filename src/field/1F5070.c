@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_obj.h"
 
 void func_001F5070(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
@@ -8,16 +9,16 @@ void func_001F5078(void *arg0, s32 *arg1) {
     *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
 }
 
-void func_001F5088(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) *(f32 *)((u8 *)(arg1) + 0);
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) *(f32 *)((u8 *)(arg1) + 4);
-    *(f32 *)((u8 *)(arg0) + 0x14) = (f32) *(f32 *)((u8 *)(arg1) + 8);
+void Node2SetPosCond(FieldObj2 *node, f32 *pos) {
+    node->pos[0] = pos[0];
+    node->pos[1] = pos[1];
+    node->pos[2] = pos[2];
 }
 
-void func_001F50A8(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0xC)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x10)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x14)) = fparg2;
+void Node2SetPosXYZCond(FieldObj2 *node, f32 x, f32 y, f32 z) {
+    node->pos[0] = x;
+    node->pos[1] = y;
+    node->pos[2] = z;
 }
 
 typedef struct {
@@ -25,14 +26,16 @@ typedef struct {
     s32 angle[3];
 } Turned18;
 
-void func_001F50B8(Turned18 *object, f32 *degrees) {
-    object->angle[0] = degrees[0] * 65536.0 / 360.0;
-    object->angle[1] = degrees[1] * 65536.0 / 360.0;
-    object->angle[2] = degrees[2] * 65536.0 / 360.0;
+/* Sets the node's angles from degrees. */
+void Node2SetAngleDegCond(FieldObj2 *node, f32 *deg) {
+    node->ang[0] = (s32)(deg[0] * 65536.0 / 360.0);
+    node->ang[1] = (s32)(deg[1] * 65536.0 / 360.0);
+    node->ang[2] = (s32)(deg[2] * 65536.0 / 360.0);
 }
 
-void func_001F5188(Turned18 *object, f32 x, f32 y, f32 z) {
-    object->angle[0] = x * 65536.0 / 360.0;
-    object->angle[1] = y * 65536.0 / 360.0;
-    object->angle[2] = z * 65536.0 / 360.0;
+/* The same from three values. */
+void Node2SetAngleDegXYZCond(FieldObj2 *node, f32 x, f32 y, f32 z) {
+    node->ang[0] = (s32)(x * 65536.0 / 360.0);
+    node->ang[1] = (s32)(y * 65536.0 / 360.0);
+    node->ang[2] = (s32)(z * 65536.0 / 360.0);
 }

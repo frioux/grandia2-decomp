@@ -36,10 +36,10 @@ typedef struct ScaleFlare {
 
 void *func_0020DD80(s32);
 void *func_00216C98(void *, s32);
-void func_001E72F8(void *, f32 *);
-void func_001E70B0(void *, f32 *);
-void func_001E6B88(void *, f32 *);
-void func_001E6940(void *, f32 *);
+void Node2GetScalePath(void *, f32 *);
+void Node2SetScalePath(void *, f32 *);
+void NodeGetScalePath(void *, f32 *);
+void NodeSetScalePath(void *, f32 *);
 ScaleArea *EvtAreaGet(s32);
 ScaleFlare *func_0021F738(s16);
 void OccInterpVec(OccEntry *, f32 *);
@@ -72,26 +72,26 @@ void OccScaleForward(OccEntry *o) {
                 for (i = s->part; i <= s->last; i++) {
                     void *p = func_00216C98(model, i);
                     if (p != 0) {
-                        func_001E72F8(p, v);
+                        Node2GetScalePath(p, v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0.0f) {
                                 v[k] += s->delta[k];
                             }
                         }
-                        func_001E70B0(p, v);
+                        Node2SetScalePath(p, v);
                     }
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
                     void *n = func_0020DD80(s->id + i);
                     if (n != 0) {
-                        func_001E6B88(n, v);
+                        NodeGetScalePath(n, v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0.0f) {
                                 v[k] += s->delta[k];
                             }
                         }
-                        func_001E6940(n, v);
+                        NodeSetScalePath(n, v);
                     }
                 }
             }
@@ -128,9 +128,9 @@ void OccScaleForward(OccEntry *o) {
         case 0: {
             void *h = func_0020DD80(s->id);
             if (o->flags & 0x100) {
-                func_001E70B0(func_00216C98(h, s->part), v);
+                Node2SetScalePath(func_00216C98(h, s->part), v);
             } else {
-                func_001E6940(h, v);
+                NodeSetScalePath(h, v);
             }
             break;
         }

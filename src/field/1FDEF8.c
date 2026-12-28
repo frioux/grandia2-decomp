@@ -1,13 +1,9 @@
 #include "common.h"
+#include "field_obj.h"
 
-/* an object with its angle as three binary degrees (0x10000 to a turn) */
-typedef struct {
-    u8 pad0[0x14];
-    s32 angle[3];
-} Turned;
-
-void func_001FDEF8(Turned *object, f32 *degrees) {
-    object->angle[0] = degrees[0] * 65536.0 / 360.0;
-    object->angle[1] = degrees[1] * 65536.0 / 360.0;
-    object->angle[2] = degrees[2] * 65536.0 / 360.0;
+/* Sets the node's angles from degrees. */
+void NodeSetAngleDegMap(FieldObj *node, f32 *deg) {
+    node->ang[0] = (s32)(deg[0] * 65536.0 / 360.0);
+    node->ang[1] = (s32)(deg[1] * 65536.0 / 360.0);
+    node->ang[2] = (s32)(deg[2] * 65536.0 / 360.0);
 }

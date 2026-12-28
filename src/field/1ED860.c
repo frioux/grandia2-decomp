@@ -47,12 +47,12 @@ typedef f32 FMATRIX[4][4] __attribute__((aligned(16)));
 
 #include "field_occ.h"
 
-void func_001E72D8(GphPart *, s32 *);
-void func_001E7090(GphPart *, s32 *);
-void func_001E70E0(GphPart *, f32 *);
-void func_001E6EB8(GphPart *, f32 *);
-void func_001E72F8(GphPart *, f32 *);
-void func_001E70B0(GphPart *, f32 *);
+void Node2GetAnglePath(GphPart *, s32 *);
+void Node2SetAnglePath(GphPart *, s32 *);
+void Node2GetPosPath(GphPart *, f32 *);
+void Node2SetPosPath(GphPart *, f32 *);
+void Node2GetScalePath(GphPart *, f32 *);
+void Node2SetScalePath(GphPart *, f32 *);
 void OccPartPairBackward(OccEntry *o) {
     OccPartPair *s = (( OccPartPair *)((u8 *)(o) + 0x20));
     GphPart *nodes[2];
@@ -86,7 +86,7 @@ void OccPartPairBackward(OccEntry *o) {
             switch (s->mode) {
             case 0: {
                 s32 v[4];
-                func_001E72D8(nodes[i], v);
+                Node2GetAnglePath(nodes[i], v);
                 for (j = 0; j < 3; j++) {
                     if (s->step.i[j] != 0) {
                         if (i == 0) {
@@ -96,12 +96,12 @@ void OccPartPairBackward(OccEntry *o) {
                         }
                     }
                 }
-                func_001E7090(nodes[i], v);
+                Node2SetAnglePath(nodes[i], v);
                 break;
             }
             case 1: {
                 f32 v[4];
-                func_001E70E0(nodes[i], v);
+                Node2GetPosPath(nodes[i], v);
                 for (j = 0; j < 3; j++) {
                     if (s->step.f[j] != 0.0f) {
                         if (i == 0) {
@@ -111,18 +111,18 @@ void OccPartPairBackward(OccEntry *o) {
                         }
                     }
                 }
-                func_001E6EB8(nodes[i], v);
+                Node2SetPosPath(nodes[i], v);
                 break;
             }
             case 2: {
                 f32 v[4];
-                func_001E72F8(nodes[i], v);
+                Node2GetScalePath(nodes[i], v);
                 for (j = 0; j < 3; j++) {
                     if (s->step.f[j] != 0.0f) {
                         v[j] -= s->step.f[j];
                     }
                 }
-                func_001E70B0(nodes[i], v);
+                Node2SetScalePath(nodes[i], v);
                 break;
             }
             }

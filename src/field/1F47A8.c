@@ -68,6 +68,6 @@ static inline void MoveTo(Mover *mover, f32 x, f32 y, f32 z) {
     mover->position.z = z;
 }
 
-void func_001F48D0(Mover *mover, Vec *to) {
+void NodeSetPosDeltaCond(Mover *mover, Vec *to) {
     MoveTo(mover, to->x, to->y, to->z);
 }

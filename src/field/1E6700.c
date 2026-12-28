@@ -1,20 +1,16 @@
 #include "common.h"
+#include "field_obj.h"
 
-typedef struct {
-    u8 pad0[8];
-    f32 x, y, z;
-    u8 pad14[0x34];
-    f32 dx, dy, dz;
-} Mover;
-
-void func_001E6700(Mover *m, f32 *pos) {
+/* Sets the position and keeps the step it took. */
+void NodeSetPosDeltaPath(FieldObjMoved *node, f32 *pos) {
     f32 x = pos[0];
     f32 y = pos[1];
     f32 z = pos[2];
-    m->dx = x - m->x;
-    m->dy = y - m->y;
-    m->dz = z - m->z;
-    m->x = x;
-    m->y = y;
-    m->z = z;
+
+    node->delta[0] = x - node->pos[0];
+    node->delta[1] = y - node->pos[1];
+    node->delta[2] = z - node->pos[2];
+    node->pos[0] = x;
+    node->pos[1] = y;
+    node->pos[2] = z;
 }

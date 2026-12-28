@@ -54,7 +54,7 @@ typedef struct VuVec3 {
 
 #include "field_occ.h"
 
-void func_001E6EB8(GphPart *, VuVec3 *);
+void Node2SetPosPath(GphPart *, VuVec3 *);
 void OccPartCollapseBackward(s16 *arg0) {
     OccEntry *obj = (OccEntry *)arg0;
     OccPartCollapse *a = (( OccPartCollapse *)((u8 *)(obj) + 0x20));
@@ -77,7 +77,7 @@ void OccPartCollapseBackward(s16 *arg0) {
                 v.y = 0.0f;
                 v.z = 0.0f;
             }
-            func_001E6EB8(func_00216C98(m, i), &v);
+            Node2SetPosPath(func_00216C98(m, i), &v);
         }
     }
 }

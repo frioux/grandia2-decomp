@@ -1,31 +1,32 @@
 #include "common.h"
+#include "field_obj.h"
 
-void func_001E3358(void *arg0, void *arg1) {
-    *(s32 *)((u8 *)(arg1) + 0) = (s32) *(s32 *)((u8 *)(arg0) + 0x18);
-    *(s32 *)((u8 *)(arg1) + 4) = (s32) *(s32 *)((u8 *)(arg0) + 0x1C);
-    *(s32 *)((u8 *)(arg1) + 8) = (s32) *(s32 *)((u8 *)(arg0) + 0x20);
+void Node2GetAngleEvt(FieldObj2 *node, s32 *ang) {
+    ang[0] = node->ang[0];
+    ang[1] = node->ang[1];
+    ang[2] = node->ang[2];
 }
 
-void func_001E3378(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 0x24);
-    *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0x28);
-    *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x2C);
+void Node2GetScaleEvt(FieldObj2 *node, f32 *scl) {
+    scl[0] = node->scl[0];
+    scl[1] = node->scl[1];
+    scl[2] = node->scl[2];
 }
 
-void func_001E3398(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 0x24);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 0x28);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0x2C);
+void Node2GetScaleXYZEvt(FieldObj2 *node, f32 *x, f32 *y, f32 *z) {
+    *x = node->scl[0];
+    *y = node->scl[1];
+    *z = node->scl[2];
 }
 
-void func_001E33B8(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) (*(f32 *)((u8 *)(arg0) + 0xC) + *(f32 *)((u8 *)(arg1) + 0));
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) (*(f32 *)((u8 *)(arg0) + 0x10) + *(f32 *)((u8 *)(arg1) + 4));
-    *(f32 *)((u8 *)(arg0) + 0x14) = (f32) (*(f32 *)((u8 *)(arg0) + 0x14) + *(f32 *)((u8 *)(arg1) + 8));
+void Node2AddPosEvt(FieldObj2 *node, f32 *move) {
+    node->pos[0] += move[0];
+    node->pos[1] += move[1];
+    node->pos[2] += move[2];
 }
 
-void func_001E33F0(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) (*(f32 *)((u8 *)(arg0) + 0xC) + fparg0);
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) (*(f32 *)((u8 *)(arg0) + 0x10) + fparg1);
-    *(f32 *)((u8 *)(arg0) + 0x14) = (f32) (*(f32 *)((u8 *)(arg0) + 0x14) + fparg2);
+void Node2AddPosXYZEvt(FieldObj2 *node, f32 x, f32 y, f32 z) {
+    node->pos[0] += x;
+    node->pos[1] += y;
+    node->pos[2] += z;
 }

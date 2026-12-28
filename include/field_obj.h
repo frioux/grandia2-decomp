@@ -12,6 +12,7 @@ typedef struct {
     void *model;
     f32 pos[3];
     s32 ang[3]; /* 0x10000 is a turn */
+    f32 scl[3];
 } FieldObj;
 
 /* A second kind of node, with the same members four bytes further on. */
@@ -19,6 +20,16 @@ typedef struct {
     u32 unk0[3];
     f32 pos[3];
     s32 ang[3];
+    f32 scl[3];
 } FieldObj2;
+
+/* A node that remembers the last step of its position. */
+typedef struct {
+    u32 flags;
+    void *model;
+    f32 pos[3];
+    u8 pad14[0x34];
+    f32 delta[3];
+} FieldObjMoved;
 
 #endif

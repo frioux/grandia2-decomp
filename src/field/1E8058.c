@@ -41,8 +41,8 @@ typedef struct MoveCam {
 
 void *func_0020DD80(s16);
 void *func_00216C98(void *, s16);
-void func_001E70E0(void *, f32 *);
-void func_001E6970(void *, f32 *);
+void Node2GetPosPath(void *, f32 *);
+void NodeGetPosPath(void *, f32 *);
 void *EvtAreaGet(s16);
 void func_001E7890(void *, f32 *);
 void *func_0021A488(s16);
@@ -85,9 +85,9 @@ void OccMoveForwardStart(OccEntry *o) {
                 if (part == 0) {
                     goto fail;
                 }
-                func_001E70E0(part, s->from);
+                Node2GetPosPath(part, s->from);
             } else {
-                func_001E6970(m, s->from);
+                NodeGetPosPath(m, s->from);
             }
             break;
         case 1: {

@@ -57,8 +57,8 @@ typedef struct RotFlare {
 
 void *func_0020DD80(s32);
 void *func_00216C98(void *, s32);
-void func_001E7120(void *, f32 *);
-void func_001E69B0(void *, f32 *);
+void Node2GetAngleDegPath(void *, f32 *);
+void NodeGetAngleDegPath(void *, f32 *);
 RotArea *EvtAreaGet(s32);
 RotChr *func_001D51C8(s16);
 RotEnemy *func_0020D248(s16);
@@ -102,10 +102,10 @@ void OccRotateForwardStart(OccEntry *o) {
                     goto fail;
                 }
                 from = s->from;
-                func_001E7120(p, from);
+                Node2GetAngleDegPath(p, from);
             } else {
                 from = s->from;
-                func_001E69B0(m, from);
+                NodeGetAngleDegPath(m, from);
             }
             break;
         }

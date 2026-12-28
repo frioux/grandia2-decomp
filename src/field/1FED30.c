@@ -1,15 +1,16 @@
 #include "common.h"
+#include "field_obj.h"
 
-void func_001FED30(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0x24) = (f32) (*(f32 *)((u8 *)(arg0) + 0x24) * *(f32 *)((u8 *)(arg1) + 0));
-    *(f32 *)((u8 *)(arg0) + 0x28) = (f32) (*(f32 *)((u8 *)(arg0) + 0x28) * *(f32 *)((u8 *)(arg1) + 4));
-    *(f32 *)((u8 *)(arg0) + 0x2C) = (f32) (*(f32 *)((u8 *)(arg0) + 0x2C) * *(f32 *)((u8 *)(arg1) + 8));
+void Node2MulScaleMap(FieldObj2 *node, f32 *scl) {
+    node->scl[0] *= scl[0];
+    node->scl[1] *= scl[1];
+    node->scl[2] *= scl[2];
 }
 
-void func_001FED68(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *(f32 *)((u8 *)(arg0) + 0x24) = (f32) (*(f32 *)((u8 *)(arg0) + 0x24) * fparg0);
-    *(f32 *)((u8 *)(arg0) + 0x28) = (f32) (*(f32 *)((u8 *)(arg0) + 0x28) * fparg1);
-    *(f32 *)((u8 *)(arg0) + 0x2C) = (f32) (*(f32 *)((u8 *)(arg0) + 0x2C) * fparg2);
+void Node2MulScaleXYZMap(FieldObj2 *node, f32 x, f32 y, f32 z) {
+    node->scl[0] *= x;
+    node->scl[1] *= y;
+    node->scl[2] *= z;
 }
 
 void func_001FED90(void *arg0, s16 arg1, f32 fparg0) {
