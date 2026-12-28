@@ -143,7 +143,7 @@ extern void func_0011A2C8(Caster *, s32);
 extern void func_0012D148(Caster *);
 extern void func_0010C1B0(Caster *);
 
-inline static void SetMotion(Caster *actor, Motion *motion, s32 flags, f32 start) {
+static inline void SetMotion(Caster *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
     if (start < 0.0f) {
         start = 0.0f;

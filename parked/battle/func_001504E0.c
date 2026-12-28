@@ -82,7 +82,7 @@ extern void func_0012F5B8(s32);
 extern void func_001332E0(s32);
 extern void func_00117848(s32, s32, s32, s32);
 
-inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
+static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
     if (start < 0.0f) {
         start = 0.0f;

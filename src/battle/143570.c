@@ -1,4 +1,3 @@
-/* Parked: score 165. The battle options menu input; only the order of the two stores on the way out differs. */
 #include "common.h"
 
 typedef struct {
@@ -61,7 +60,7 @@ s32 func_00143570(void) {
         D_00170420 = 0;
         return menu->result;
     }
-    if (menu->state - 0x10 < 0x10) {
+    if ((u32)(menu->state - 0x10) < 0x10) {
         if (menu->focus < 0x20) {
             if (D_00161808.pressed & 0x10) {
                 SePlay(1, 0);
@@ -133,8 +132,8 @@ s32 func_00143570(void) {
             if (D_00161808.pressed & 4) {
                 SePlay(2, 0);
                 if (menu->row == 0) {
-                    menu->state = 0x20;
                     menu->result = 1;
+                    menu->state = 0x20;
                 } else {
                     menu->focus = 0;
                     if (menu->row >= 2) {
@@ -145,8 +144,8 @@ s32 func_00143570(void) {
                 }
             } else if (D_00161808.pressed & 2) {
                 SePlay(3, 0);
-                menu->state = 0x20;
                 menu->result = -1;
+                menu->state = 0x20;
             }
         }
     }
