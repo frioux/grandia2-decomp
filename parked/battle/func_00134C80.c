@@ -1,5 +1,6 @@
-/* Parked: score 64488. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 64298. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#pragma cc 991111-01
 
 extern f32 D_16F940(s32, s32 *, s32);
 extern s32 __adddf3(s32, s32);

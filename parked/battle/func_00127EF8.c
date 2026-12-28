@@ -1,5 +1,6 @@
-/* Parked: score 530. Registers in the first frames. */
+/* Parked: score 470. Registers in the first frames. */
 #include "common.h"
+#pragma oldas
 
 typedef struct  {
     s32 handle;
