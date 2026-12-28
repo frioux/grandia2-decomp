@@ -12,13 +12,13 @@ grep -il "third-party library code\|PS2 SDK library code" src/*/*.c src/lib/*.h
 
 | Library | Files | License |
 | --- | ---: | --- |
-| libgcc (GCC 2.95 `libgcc2.c`, `config/fp-bit.c`) | 147 | GPL v2 or later, with each file's own linking exception (below) |
-| newlib libc (stdio, stdlib, `mprec`/`strtod`, malloc, locale, reent, ctype) | 77 | per file: UC Berkeley (two forms), David M. Gay, or newlib's default Cygnus notice |
-| newlib libm (fdlibm-derived) | 33 | Sun Microsystems fdlibm notice |
+| libgcc (GCC 2.95 `libgcc2.c`, `config/fp-bit.c`) | 135 | GPL v2 or later, with each file's own linking exception (below) |
+| newlib libc (stdio, stdlib, `mprec`/`strtod`, malloc, locale, reent, ctype) | 100 | per file: UC Berkeley (two forms), David M. Gay, or newlib's default Cygnus notice |
+| newlib libm (fdlibm-derived) | 58 | Sun Microsystems fdlibm notice |
 | Sony libmpeg's decoder, which follows MSSG `mpeg2decode` | 63 | Sony: proprietary; MSSG: its own notice (below) |
-| Other Sony PS2 SDK libraries (libkernl, libgraph, libdma, libpad, libmc, libcdvd, libipu, libvu0, the rest of libmpeg, crt0) | 176 | proprietary, no public source |
+| Other Sony PS2 SDK libraries (libkernl, libgraph, libdma, libpad, libmc, libcdvd, libipu, libvu0, the rest of libmpeg, crt0) | 264 | proprietary, no public source |
 
-Of the 496 files, 402 are in the main executable (with its share of libgcc),
+Of the 620 files, 526 are in the main executable (with its share of libgcc),
 30 are battle modules' copies of libgcc, 34 are in FIELD, and the other 30
 are the overlays' copies of libgcc and the shared sources in `src/lib/`. In
 four of them (`src/battle/15FD18.c`, `src/movie/1097D8.c`,
@@ -95,7 +95,7 @@ Boston, MA 02111-1307, USA.  */
 ```
 
 `config/fp-bit.c` (the soft-float routines, which Sony's ee-gcc names
-`dpadd`, `fpmul`, `litodp`, ...: 112 files), GCC 2.95.2:
+`dpadd`, `fpmul`, `litodp`, ...: 100 files), GCC 2.95.2:
 
 ```
 /* This is a software floating point library which can be used instead of
@@ -184,12 +184,12 @@ the Free Software Foundation, 59 Temple Place - Suite 330,
 Boston, MA 02111-1307, USA.  */
 ```
 
-Distributing these 147 files means distributing them under the GPL (the
+Distributing these 135 files means distributing them under the GPL (the
 exceptions cover linking the compiled code, not the source).
 
 ## fdlibm (newlib libm)
 
-All 33 libm files (the `e_`/`ef_`, `k_`, `s_`/`sf_`, `w_`/`wf_` files and
+All 58 libm files (the `e_`/`ef_`, `k_`, `s_`/`sf_`, `w_`/`wf_` files and
 `s_matherr.c`) carry this notice, as in newlib 1.8.2's `libm/math/k_cos.c`.
 Some files (`ef_rem_pio2.c`, `ef_atan2.c`, `wf_asin.c`, `wf_atan2.c`) have
 one more empty ` *` line before the closing `*/`; the float (`f`) files add a
@@ -212,11 +212,11 @@ ian@cygnus.com." above it.
 ## newlib libc
 
 newlib is a collection of files under several notices, listed in its
-`COPYING.NEWLIB`; each file's own header decides. For the 77 libc files here
+`COPYING.NEWLIB`; each file's own header decides. For the 100 libc files here
 (newlib 1.8.2 paths under `newlib/libc/`):
 
 - The short University of California notice, as in `stdio/fflush.c`
-  (27 files): `stdio/fflush.c`, `findfp.c`, `fread.c`, `fvwrite.c`,
+  (28 files): `stdio/fflush.c`, `fprintf.c`, `findfp.c`, `fread.c`, `fvwrite.c`,
   `fwalk.c`, `makebuf.c`, `refill.c`, `sprintf.c`, `sscanf.c`, `stdio.c`,
   `ungetc.c`, `vfscanf.c`, `vsprintf.c`, `wsetup.c`:
 
@@ -240,7 +240,8 @@ newlib is a collection of files under several notices, listed in its
 ```
 
 - The four-clause University of California notice, with its advertising
-  clause (10 files): `stdio/vfprintf.c` (`vfprintf`, `_vfprintf_r`,
+  clause (13 files): `stdlib/div.c`, `ldiv.c`,
+  `qsort.c` (its 1992, 1993 wording); `stdio/vfprintf.c` (`vfprintf`, `_vfprintf_r`,
   `__sprint`, `__sbprintf`, `cvt`, `exponent`) as quoted;
   `stdlib/strtol.c` without the "This code is derived from software
   contributed to Berkeley by Chris Torek." sentence (and its `*` line);
@@ -285,7 +286,7 @@ newlib is a collection of files under several notices, listed in its
  */
 ```
 
-- David M. Gay's notice (20 files): `stdlib/mprec.c`, `dtoa.c`, `strtod.c`
+- David M. Gay's notice (22 files): `stdlib/mprec.c`, `dtoa.c`, `strtod.c`
   (and `strtof`, see above):
 
 ```
@@ -309,8 +310,10 @@ newlib is a collection of files under several notices, listed in its
  ***************************************************************/
 ```
 
-- No notice of their own, so `COPYING.NEWLIB`'s default applies (20 files):
-  `stdlib/mlock.c`, `rand.c`, `realloc.c`, `mallocr.c`; `stdio/printf.c`;
+- No notice of their own, so `COPYING.NEWLIB`'s default applies (37 files):
+  `stdlib/abs.c`, `atof.c`, `atoi.c`, `atol.c`, `bsearch.c`, `calloc.c`,
+  `labs.c`, `malloc.c`; `string/strstr.c`; `errno/errno.c`;
+  `ctype/isalnum.c`, `isalpha.c`, `isdigit.c`; `stdlib/mlock.c`, `rand.c`, `realloc.c`, `mallocr.c`; `stdio/printf.c`;
   `locale/locale.c`; `reent/closer.c`, `fstatr.c`, `lseekr.c`, `readr.c`,
   `sbrkr.c`, `writer.c`; `ctype/toupper.c`; and one Cygnus addition to libm,
   `libm/math/s_isinf.c`, which carries no Sun notice:
@@ -335,7 +338,8 @@ IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
 WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 ```
 
-  `mallocr.c` (`_realloc_r`, `_free_r`, `_malloc_trim_r`: 3 files) is Doug
+  `mallocr.c` (`_realloc_r`, `_free_r`, `_malloc_trim_r`,
+  `_malloc_r`, `malloc_extend_top`: 5 files) is Doug
   Lea's malloc 2.6.4, whose header says:
 
 ```
