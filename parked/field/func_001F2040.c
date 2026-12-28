@@ -1,19 +1,16 @@
+/* score 20. Case 2 uses other float registers for the negation. */
 #include "common.h"
 
-extern f32 sinf(f32);
-
-/* the easing curves: ease 1 and 2 are cosines, 3 a sine */
-f32 func_001F2040(s32 curve, f32 t) {
-    switch (curve) {
+f32 func_001F2040(s32 type, f32 t) {
+    switch (type) {
+    case 0:
+        return t;
     case 1:
-        t = (f32) ((-(*(f32 (**)(f32)) 0x10192C)((f32) (t * 3.14159265358979)) + 1.0f) * 0.5);
-        break;
+        return (f32)((double)(-(*(f32 (**)(f32))0x10192C)((f32)(t * 3.141592)) + 1.0f) * 0.5);
     case 2:
-        t = -(*(f32 (**)(f32)) 0x10192C)((f32) (t * 1.5707963267948966)) + 1.0f;
-        break;
+        return -(*(f32 (**)(f32))0x10192C)((f32)(t * 1.570796)) + 1.0f;
     case 3:
-        t = (*(f32 (**)(f32)) 0x101978)((f32) (t * 1.5707963267948966));
-        break;
+        return (*(f32 (**)(f32))0x101978)((f32)(t * 1.570796));
     }
     return t;
 }
