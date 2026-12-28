@@ -1,46 +1,26 @@
-/* score 125 */
+/* score 45 - near miss, registers or instruction order differ */
 #include "common.h"
 
-typedef struct OccCondTerm {
-    s16 type;
-    s16 id;
-    s16 value;
-} OccCondTerm;
-
-typedef struct OccCond {
-    u16 op;
-    OccCondTerm terms[2];
-} OccCond;
-
-typedef struct OccsCmd {
-    s16 op;
-    s16 arg;
-} OccsCmd;
-typedef struct OccsEntry {
-    s8 state;
-    s8 idx;
-    s16 id;
-    s16 timer;
-    u16 flags;
-    s16 areaId;
-    OccCond cond;
-    OccsCmd cmds[32];
-} OccsEntry;
-
-typedef struct OccsTable {
+typedef struct  {
+    s16 unk0;
+    s16 unk2;
+    u8 pad4[0x38];
+} S21F738;
+typedef struct  {
     s32 count;
-    OccsEntry *items;
-} OccsTable;
-extern OccsTable *D_0024950C;
-OccsEntry *func_0021F738(s32 id) {
-    s32 n;
-    s32 i;
-    OccsEntry *e;
+    S21F738 entries[1];
+} S24950C;
+extern S24950C *D_0024950C;
 
-    n = D_0024950C->count;
-    for (i = 0; i < n; i++) {
-        e = &D_0024950C->items[i];
-        if (e->id == id) return e;
+S21F738 *func_0021F738(s32 arg0) {
+    S24950C *t = D_0024950C;
+    s32 i;
+    S21F738 *e;
+    for (i = 0; i < t->count; i++, e++) {
+        if (e->unk2 == arg0) {
+            ;
+            return t->entries;
+        }
     }
-    return ((void *)0);
+    return 0;
 }

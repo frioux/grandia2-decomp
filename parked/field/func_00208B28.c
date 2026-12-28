@@ -1,3 +1,4 @@
+/* score 10 - same size, a few registers or instructions in another order */
 /* operand order of the addu. */
 #pragma nosched
 #include "common.h"
