@@ -78,17 +78,18 @@ void func_001BD798(void) {
     NJS_TEXANIM anim = D_00240F80;
     NJS_POINT2COL poly;
     NJS_POINT2 points[4];
-    u32 colors[4];
     s32 tex[4];
+    u32 colors[4];
     Gradient gradient;
     Argb material;
-    Panel *panel = D_00237978;
+    Panel *panel;
     s32 i;
     s32 index;
     s32 member;
     Record *record;
 
     InitPoly(&poly, points, colors, tex);
+    panel = D_00237978;
     material.b = material.g = material.r = material.a = 1.0f;
     njSetConstantMaterial(&material);
     sprite.tlist = &D_002397D0;

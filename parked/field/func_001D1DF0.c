@@ -42,7 +42,7 @@ extern s32 func_001E1200(f32 *point, Thing1D1B78 *thing, f32 radius);
 s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     f32 v[4];
     Vec1D1B78 *points = D_0023A3D4;
-    s32 flag = box->flags;
+    s32 flag;
     f32 *out = points[0];
     s32 turned;
     f32 *p;
@@ -57,6 +57,7 @@ s32 func_001D1DF0(f32 *at, Box1D1B78 *box) {
     s32 n;
     s32 hit;
 
+    flag = box->flags;
     (*(void (**)(void))0x10087C)();
     (*(void (**)(s32))0x100A98)(0);
     turned = 0;

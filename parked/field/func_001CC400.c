@@ -30,7 +30,7 @@ void func_001CC400(u8 *arg0) {
     f32 saved_reg_f27;
     f32 saved_reg_f22;
     s32 saved_reg_s2;
-    s32 sp0;
+    s32 sp0 = func_001CBB58();
     s32 sp4;
     f32 temp_f20;
     f32 temp_f20_2;
@@ -75,7 +75,6 @@ void func_001CC400(u8 *arg0) {
     var_f27 = saved_reg_f27;
     var_fp = 0;
     *(s32 *)0x246D60 = func_001CBB48();
-    sp0 = func_001CBB58();
     temp_v0 = func_001CEE38(0);
     if ((temp_v0 != NULL) && (M2C_FIELD(temp_v0, u16 *, 8) & 2)) {
         temp_v1 = M2C_FIELD(temp_v0, s16 *, 6);

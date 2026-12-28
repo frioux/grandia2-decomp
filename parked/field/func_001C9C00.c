@@ -1,4 +1,4 @@
-/* Score 50: the registers of the skill table and the running total are swapped. */
+/* Score 10: the operand order of one address addition. */
 #include "common.h"
 
 typedef struct {
@@ -44,7 +44,6 @@ s32 func_001C9C00(s16 id, s16 slot) {
     Set1C9C00 *sets = D_0023A374;
     Skill1C9C00 *skills = D_0023A37C;
     Set1C9C00 *set;
-    Skill1C9C00 *skill;
     s32 total;
     s32 i;
     s32 level;
@@ -54,7 +53,7 @@ s32 func_001C9C00(s16 id, s16 slot) {
         return -1;
     }
     set = &sets[((Book1C9C00 *) (((u8 *) items) + cost))->index];
-    skill = &skills[set->slot[slot].skill];
+    skills = &skills[set->slot[slot].skill];
     total = 0;
     for (i = 0; i < 18; i++) {
         total += set->slot[i].level;
@@ -63,7 +62,7 @@ s32 func_001C9C00(s16 id, s16 slot) {
     if (level >= 5) {
         return -1;
     }
-    cost = skill->cost[level];
+    cost = skills->cost[level];
     if (pack->points < cost) {
         return -1;
     }

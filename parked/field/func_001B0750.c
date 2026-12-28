@@ -54,8 +54,8 @@ void func_001B0750(void) {
     u8 sp[0x200];
     s32 sp148;
     s32 sp30;
-    s32 sp48;
     s32 sp4C;
+    s32 sp48;
     s32 sp110;
     s32 spF4;
     s32 saved_reg_s6;

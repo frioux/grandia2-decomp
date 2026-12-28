@@ -67,10 +67,10 @@ void func_001B1288(void) {
     sprite.ang = 0;
     sprite.p.z = 0.0f;
     sprite.tanim = D_00237D18;
+    set = D_0023A380;
     sprite.tlist = &D_002397D0;
     line = D_002372C0.line;
     windows = D_0023848C;
-    set = D_0023A380;
     info = D_0023A37C;
     member = D_002373A0[D_002372C0.page];
     icons = D_002406C0;

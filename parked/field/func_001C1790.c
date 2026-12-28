@@ -42,7 +42,7 @@ void func_001C1790(void) {
     s32 sp4;
     s32 sp8;
     s32 spC;
-    s32 sp10;
+    s32 sp10 = M2C_FIELD(&D_246BC8, s32 *, 0x28);
     s32 sp20;
     M2C_UNK *var_a0;
     M2C_UNK *var_a0_2;
@@ -67,7 +67,7 @@ void func_001C1790(void) {
     s32 temp_a2_2;
     s32 temp_a3;
     s32 temp_a3_2;
-    s32 temp_fp;
+    s32 temp_fp = *((spC * 4) + &D_002373A0);
     s32 temp_s0;
     s32 temp_s0_3;
     s32 temp_s3;
@@ -108,10 +108,8 @@ void func_001C1790(void) {
     u8 *temp_v1_3;
 
     spC = M2C_FIELD(&D_246BC8, s32 *, 0x1C);
-    sp10 = M2C_FIELD(&D_246BC8, s32 *, 0x28);
     temp_a0 = *(s32 *)0x246BC8;
     sp0 = temp_a0;
-    temp_fp = *((spC * 4) + &D_002373A0);
     sp4 = M2C_FIELD(&D_246BC8, s32 *, 4);
     temp_a2 = temp_fp * 0x6C;
     var_s2 = M2C_FIELD(&D_246BC8, s32 *, 0x10);
