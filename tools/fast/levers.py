@@ -1128,11 +1128,13 @@ class Search:
         self.tried = 0
         self.best = None        # (score, chain, source, g)
         self.seen = set()
-        self.wrong = {}         # (source, g) -> numbers to repair
+        # (source, g) -> (our code, the disc's), to find numbers to repair in;
+        # worked out only for what is taken further, as it is slow
+        self.code = {}
         start = []
         for text in texts:
             result = engine.evaluate(text, [name], self.g)[name]
-            self.wrong[text, self.g] = wrong_constants(result.ours, result.theirs) if result.ours else []
+            self.code[text, self.g] = result.ours, result.theirs
             start.append((result.score, (), text, self.g))
         start.sort(key=lambda c: c[0])
         self.base = start[0][0]
@@ -1146,8 +1148,9 @@ class Search:
                 unit = Unit(text, self.name)
             except Exception:       # noqa: B902 - pycparser can't read every draft
                 continue
-            repairs = (("repair_constants", d, unit.render(), g)
-                       for d in repair_constants(unit, self.wrong.get((text, g), [])))
+            ours, theirs = self.code.get((text, g), ((), ()))
+            wrong = wrong_constants(ours, theirs) if ours else []
+            repairs = (("repair_constants", d, unit.render(), g) for d in repair_constants(unit, wrong))
             for lever, description, new, new_g in itertools.chain(repairs, variants(unit, g)):
                 if (new, new_g) in self.seen:
                     continue
@@ -1179,7 +1182,7 @@ class Search:
                 key = tuple(result.ours)
                 entry = (result.score, chain, text, g)
                 if result.score < beam[-1][0]:      # it may be taken further
-                    self.wrong[text, g] = wrong_constants(result.ours, result.theirs)
+                    self.code[text, g] = result.ours, result.theirs
                 # one representative of each piece of code, the shortest chain
                 if key not in digests or (len(chain), chain) < (len(digests[key][1]), digests[key][1]):
                     digests[key] = entry
