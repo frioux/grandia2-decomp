@@ -1,4 +1,4 @@
-/* Parked: score 1068. Two saved registers are swapped and the corner stores are in another order. */
+/* Parked: score 868. Two saved registers are swapped and the corner stores are in another order. */
 #include "common.h"
 
 typedef struct  {
@@ -72,15 +72,15 @@ void func_00114880(void) {
         }
     }
     texture = (*(*((Texture00114880 ***) 0x1020BC))) + D_00164B30;
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_00167398);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_00167398);
     image = &texture->image;
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001673A0, D_00164B30, *(*((u32 **) 0x1020C0)));
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_001673B0, texture->unk0);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_001673C0, texture->unk4);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001673D0, texture->unk10);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000D, D_001673E0, image->width);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000E, D_001673F0, image->height);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000F, D_00167400, texture->loaded);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001673A0, D_00164B30, *(*((u32 **) 0x1020C0)));
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_001673B0, texture->unk0);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_001673C0, texture->unk4);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001673D0, texture->unk10);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000D, D_001673E0, image->width);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000E, D_001673F0, image->height);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000F, D_00167400, texture->loaded);
     if (texture->loaded == 0) {
         return;
     }

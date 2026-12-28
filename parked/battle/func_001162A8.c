@@ -1,4 +1,4 @@
-/* Parked: score 2180. The quad stores reload their pointers in another order. */
+/* Parked: score 2160. The quad stores reload their pointers in another order. */
 #include "common.h"
 
 typedef struct  {
@@ -73,7 +73,7 @@ void func_001162A8(void) {
             D_16CBF0.dy += D_16CBF0.frame * 0.25f;
             D_16CBF0.dx += D_16CBF0.frame * 0.0625f;
             (*((void (**)(void *)) 0x100A14))(D_0016CBE8);
-            (*((void (**)(s32)) 0x100A24))(0);
+            (*((s32 (**)(s32)) 0x100A24))(0);
             func_0010B0B0(&quad, 5);
             for (i = 0; i < 5; i++) {
             ((u32 *) quad.color)[i] = ~(D_16CBF0.frame << 26);

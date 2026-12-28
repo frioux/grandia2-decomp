@@ -1,4 +1,4 @@
-/* Parked: score 7443. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 7408. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
 
 extern s32 D_00165D08;
@@ -36,7 +36,7 @@ void func_0012BD50(void) {
     func_0010E080(0, (sp + 0x10), sp);
     if ((*(s32 *)((u8 *)(&D_16D938) + -0x26C8)) != 0) {
         (*(s32 (**)())0x100A14)(&D_16D938);
-        (*(s32 (**)())0x100884)(0);
+        (*(void (**)())0x100884)(0);
         (*(s32 (**)())0x1009F4)(0, ((((((saved_reg_s0 | 0xFF000000) & 0xFF00FFFF) | (((s32) ((*(f32 *)((u8 *)(&D_16D940) + 4)) * 255.0f * (*(f32 *)((u8 *)(&D_16D940) + -0x26C0))) & 0xFF) << 0x10)) & 0xFFFF00FF) | (((s32) ((*(f32 *)((u8 *)(&D_16D940) + 8)) * 255.0f * (*(f32 *)((u8 *)(&D_16D940) + -0x26C0))) & 0xFF) << 8)) & ~0xFF) | ((s32) ((*(f32 *)((u8 *)(&D_16D940) + 0xC)) * 255.0f * (*(f32 *)((u8 *)(&D_16D940) + -0x26C0))) & 0xFF), 0xFFFF00FF, -0x100);
     }
     sp2C = 0;

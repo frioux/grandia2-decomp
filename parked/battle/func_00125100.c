@@ -1,4 +1,4 @@
-/* Parked: score 24995. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 24835. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
 
 extern s32 __fixunssfsi();
@@ -77,7 +77,7 @@ void func_00125100(void) {
 
     (*(s32 (**)())0x100A14)(&D_00161AB8);
     (*(s32 (**)())0x100A24)(0);
-    (*(s32 (**)())0x10062C)(1);
+    (*(void (**)())0x10062C)(1);
     if (*(f32 *)0x16D760 != 0.0f) {
         (*(f32 *)(sp + 0x28)) = 1.0f;
         (*(f32 *)(sp + 0x40)) = 0.0f;
@@ -98,7 +98,7 @@ void func_00125100(void) {
                 (*(f32 *)(sp + 0x70)) = (*(f32 *)((u8 *)(s32)(var_s3) + 0x80)) - (*(f32 *)((u8 *)(s32)(temp_a1) + 0));
                 (*(f32 *)(sp + 0x74)) = (*(f32 *)((u8 *)(s32)(var_s3) + 0x84)) - (*(f32 *)((u8 *)(s32)(temp_a1) + 4));
                 (*(f32 *)(sp + 0x78)) = (*(f32 *)((u8 *)(s32)(var_s3) + 0x88)) - (*(f32 *)((u8 *)(s32)(temp_a1_2) + 4));
-                (*(s32 (**)())0x100AA4)((sp + 0x70), temp_a1_2);
+                (*(void (**)())0x100AA4)((sp + 0x70), temp_a1_2);
                 temp_f3 = *(s32 *)0x16D760;
                 temp_f2 = (((*(f32 *)(sp + 0x70)) - (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C))) * temp_f3) + (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C));
                 temp_f1 = (((*(f32 *)(sp + 0x78)) - (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44))) * temp_f3) + (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44));
@@ -126,7 +126,7 @@ void func_00125100(void) {
                     var_f24 = 1.0f;
                 }
                 (*(s32 (**)())0x10087C)();
-                (*(s32 (**)())0x1007E8)(0, D_00164E58);
+                (*(void (**)())0x1007E8)(0, D_00164E58);
                 if (temp_s0 != 0) {
                     var_s2 += 1;
                     var_s0 = temp_s0 + 0x10;
