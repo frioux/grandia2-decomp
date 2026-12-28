@@ -1,0 +1,86 @@
+// Parked: score 505. The fields of the transfer request and the pointers of the last loop are set up in another order.
+#include "common.h"
+
+typedef struct  {
+    s32 unk0;
+    s32 size;
+} File183A00;
+typedef struct  {
+    u8 a;
+    u8 b;
+    s16 c;
+    u8 e;
+    u8 f;
+    s16 g;
+} Voice183A00;
+typedef struct  {
+    s16 id;
+    s16 time;
+} Request183A00;
+typedef struct  {
+    s32 unk0;
+    u8 *buffer;
+    s32 volume;
+    Voice183A00 *voices;
+    s32 count;
+    Request183A00 requests[16];
+} Sound183A00;
+typedef struct  {
+    s32 kind;
+    s32 addr;
+    s32 size;
+    s32 data;
+} Dma183A00;
+extern Sound183A00 D_0018C9B0;
+extern s32 func_00185190();
+extern File183A00 *func_00185168();
+extern u8 *func_00185278(s32);
+
+s32 func_00183A00(void) {
+    File183A00 *file;
+    s32 i;
+    s32 j;
+    func_00185190(STR_0018EE10);
+    file = func_00185168(STR_0018EE18, 0);
+    if (file != ((void *) 0)) {
+        s32 unused[4];
+        Dma183A00 dma;
+        s32 size;
+        s32 data;
+        (*((void (**)(File183A00 *, s32 *)) 0x100354))(file, &size);
+        (*((void (**)(File183A00 *, s32 *)) 0x100350))(file, &data);
+        dma.kind = 0;
+        dma.data = data;
+        dma.size = file->size;
+        dma.addr = -1;
+        (*((s32 (**)(File183A00 *, s32)) 0x100398))(file, data);
+        (*((void (**)(Dma183A00 *)) 0x102220))(&dma);
+        (*((void (**)(File183A00 *)) 0x100308))(file);
+        for (i = 0; i < 0x14; i++) {
+            (*((void (**)(void)) 0x100AB0))();
+        }
+    }
+    D_0018C9B0.unk0 = 0;
+    D_0018C9B0.buffer = func_00185278(0x1B00);
+    D_0018C9B0.voices = (Voice183A00 *) func_00185278(0x800);
+    D_0018C9B0.volume = 0x40;
+    for (j = 0; j < 0x100; j++) {
+        Voice183A00 *voice = &D_0018C9B0.voices[j];
+        voice->g = 0;
+        voice->a = 0;
+        voice->b = 0;
+        voice->c = 0;
+        voice->f = 0;
+        voice->e = 0;
+    }
+    D_0018C9B0.count = 0x10;
+    {
+        s16 *p = &D_0018C9B0.requests[0].id;
+        s16 *q = &D_0018C9B0.requests[0].time;
+        for (j = 0; j < 0x10; j++, p += 2, q += 2) {
+            *p = -1;
+            *q = 0;
+        }
+    }
+    return 0;
+}
