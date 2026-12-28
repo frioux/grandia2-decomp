@@ -16,7 +16,7 @@ s32 SndAlloc(s32 sound) {
     s32 i;
     s32 free;
 
-    for (i = 0; i < D_00237238.count; i++) {
+    for (i = 0; i < D_00237238.slotCount; i++) {
         SndSlot *slot = (SndSlot *)((s32)D_00237238.slots + i * 8);
         do {
         } while (0); /* emits nothing; the disc's registers need it */

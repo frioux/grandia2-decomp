@@ -15,7 +15,7 @@ void func_0019E6F8(void) {
     s32 found = 0;
     s32 i;
 
-    for (i = 0; i < D_00237238.count; i++) {
+    for (i = 0; i < D_00237238.slotCount; i++) {
         SndSlot *slot = &D_00237238.slots[i];
 
         if (slot->used != 0) {
