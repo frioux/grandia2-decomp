@@ -1,4 +1,4 @@
-/* Parked: score about 2000. Random pick among matching units; loop registers differ. */
+/* Parked: score 2040. score about 2000. Random pick among matching units; loop registers differ. */
 #include "common.h"
 #include "battle.h"
 

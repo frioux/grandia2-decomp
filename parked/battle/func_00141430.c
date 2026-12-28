@@ -1,13 +1,13 @@
-/* Parked: score 160 (levers). */
+/* Parked: score 140 (levers). */
 #include "common.h"
 
 
 typedef struct {
     u8 pad0[0x1C];
-    u32 colorA;
     u32 colorB;
-    u32 shadeA;
+    u32 colorA;
     u32 shadeB;
+    u32 shadeA;
 } Tint141430;
 
 typedef struct {
@@ -37,8 +37,8 @@ void func_00141430(Tint141430 *arg0, Actor141430 *arg1) {
                 do {
             }
             while (0);
-                arg0->colorB = 0x80A03030;
                 arg0->shadeB = 0xC0200000;
+                arg0->colorB = 0x80A03030;
                 break;
             case 5:
                 arg0->colorA = 0x80808020;
