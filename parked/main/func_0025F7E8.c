@@ -1,5 +1,6 @@
 /* score 270: the disc puts the shift of the second unsigned conversion elsewhere. */
 #include "common.h"
+#pragma cc 991111-01
 
 extern u8 D_0040FF70[];
 extern s32 D_002E6B00;

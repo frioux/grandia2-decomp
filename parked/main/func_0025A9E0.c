@@ -1,5 +1,6 @@
 /* score 310: the disc does not put the third division in the branch delay slot. */
 #include "common.h"
+#pragma nobuiltin
 
 typedef struct {
     f32 x;

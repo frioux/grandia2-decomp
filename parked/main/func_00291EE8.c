@@ -1,5 +1,6 @@
 /* score 1000: the two dragging branches share less of their tail than here. */
 #include "common.h"
+#pragma cc 991111-01
 /* G: 8 */
 
 typedef struct  {

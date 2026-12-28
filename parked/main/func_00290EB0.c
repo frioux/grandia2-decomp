@@ -1,5 +1,6 @@
 /* score 735: the disc does not hoist the address of the next field out of the loop. */
 #include "common.h"
+#pragma oldas
 
 typedef struct {
     s32 unk0;
