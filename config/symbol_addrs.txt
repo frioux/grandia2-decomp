@@ -973,3 +973,6 @@ iEnableDmac = 0x002A57A0;
 iDisableDmac = 0x002A57C0;
 iReleaseAlarm = 0x002A5800;
 iSetAlarm = 0x002A57E0;
+__ieee754_acosf = 0x002808C0;
+__ieee754_asinf = 0x00280CF0;
+__kernel_rem_pio2f = 0x00283E68;

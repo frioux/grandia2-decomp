@@ -1,9 +1,10 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
-/* score 125 */
+#pragma cc 991111-01
 #include "common.h"
 
 f32 __ieee754_log10f(f32);
 f32 __ieee754_logf(f32);
+extern const f32 D_003FF104;
 typedef union {
     f32 value;
     u32 word;
@@ -17,7 +18,7 @@ f32 __ieee754_log10f(f32 x) {
     k = 0;
     if (hx < 0x00800000) {
         if (((hx & 0x7fffffff)) == 0)
-            return -3.3554432000e+07f / 0.0f;
+            return D_003FF104;
         if (hx < 0) return (x - x) / 0.0f;
         k -= 25;
         x *= 3.3554432000e+07f;

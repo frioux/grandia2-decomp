@@ -36,6 +36,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CC = ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc"
 # the later build of the same compiler, for `#pragma cc 991111-01`
 CC_01 = ROOT / "tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc"
+# the later build of the same compiler, for `#pragma cc 991111-01`
+CC_01 = ROOT / "tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc"
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 # the 1999 assembler, for the files that say `#pragma oldas`
 OLD_AS = ROOT / "tools/compilers/ee-gcc2.9-991111/ee/bin/as"
@@ -43,6 +45,8 @@ OLD_AS = ROOT / "tools/compilers/ee-gcc2.9-991111/ee/bin/as"
 
 NOSCHED = re.compile(r"^#pragma nosched$", re.M)
 OLDAS = re.compile(r"^#pragma oldas$", re.M)
+LATER_CC = re.compile(r"^#pragma cc 991111-01$", re.M)
+NOBUILTIN = re.compile(r"^#pragma nobuiltin$", re.M)
 LATER_CC = re.compile(r"^#pragma cc 991111-01$", re.M)
 NOBUILTIN = re.compile(r"^#pragma nobuiltin$", re.M)
 
@@ -150,10 +154,14 @@ def divide_nops(assembly):
     return re.sub(rf"^{DIVIDE}", lambda m: "\tnop\n\tnop\n" + m[0], assembly, flags=re.M)
 
 
-def fixups(assembly):
+def fixups(assembly, later=False):
     """What is done to the compiler's assembly before it is assembled (except
     the jump tables). tools/fast/g2score.c does the same in C."""
-    assembly = divide_nops(slot_rules(hazard_nops(assembly)))
+    assembly = slot_rules(hazard_nops(assembly))
+    # the later compiler writes the two nops itself (and so knows that a divide
+    # does not go in a delay slot)
+    if not later:
+        assembly = divide_nops(assembly)
     # the original assembler leaves a branch after a double loaded from memory
     # with an empty delay slot; this one moves the load into it
     return re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, assembly)
@@ -178,7 +186,7 @@ def compile_c(source, out, skew=None, binary=None, flags=(), objcopy=True):
              *(["-fno-builtin"] if NOBUILTIN.search(code) else [])]
     subprocess.run([CC_01 if LATER_CC.search(code) else CC, optimisation(code, binary or source.parent.name), *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    code = fixups(asm.read_text(errors="surrogateescape"))
+    code = fixups(asm.read_text(errors="surrogateescape"), bool(LATER_CC.search(code_c)))
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     # built without optimisation, the original was assembled for debugging,

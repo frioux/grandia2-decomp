@@ -1,12 +1,12 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 
-s32 func_00283E68(f32 *, f32 *, s32, s32, s32, const s32 *);
+s32 __kernel_rem_pio2f(f32 *, f32 *, s32, s32, s32, const s32 *);
 f32 floorf(f32);
 f32 scalbnf(f32, s32);
 extern const s32 D_003FF6C8[];
 extern const f32 D_003FF6D8[];
-s32 func_00283E68(f32 *x, f32 *y, s32 e0, s32 nx, s32 prec, const s32 *ipio2) {
+s32 __kernel_rem_pio2f(f32 *x, f32 *y, s32 e0, s32 nx, s32 prec, const s32 *ipio2) {
     s32 jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
     f32 z, fw, f[20], fq[20], q[20];
 

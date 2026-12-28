@@ -1,6 +1,6 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
-/* score 5 */
 #include "common.h"
+#pragma cc 991111-01
 
 typedef union {
     f32 value;

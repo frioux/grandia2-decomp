@@ -2,7 +2,7 @@
 #include "common.h"
 
 s32 *__errno(void);
-f32 func_002808C0(f32);
+f32 __ieee754_acosf(f32);
 f32 func_0027EF60(f32);
 f32 func_0027E748(f32);
 s32 isnanf(f32);
@@ -24,7 +24,7 @@ f32 func_0027EF60(f32 x) {
     f32 z;
     struct exception exc;
 
-    z = func_002808C0(x);
+    z = __ieee754_acosf(x);
     if (_LIB_VERSION == -1 || isnanf(x)) return z;
     if (func_0027E748(x) > 1.0f) {
         exc.type = 1;

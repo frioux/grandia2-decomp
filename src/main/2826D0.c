@@ -2,7 +2,7 @@
 #include "common.h"
 
 s32 __ieee754_rem_pio2f(f32, f32 *);
-s32 func_00283E68(f32 *, f32 *, s32, s32, s32, const s32 *);
+s32 __kernel_rem_pio2f(f32 *, f32 *, s32, s32, s32, const s32 *);
 f32 func_0027E748(f32);
 typedef union {
     f32 value;
@@ -100,7 +100,7 @@ s32 __ieee754_rem_pio2f(f32 x, f32 *y) {
     tx[2] = z;
     nx = 3;
     while (tx[nx - 1] == 0.0000000000e+00f) nx--;
-    n = func_00283E68(tx, y, e0, nx, 2, D_003FF190);
+    n = __kernel_rem_pio2f(tx, y, e0, nx, 2, D_003FF190);
     if (hx < 0) {
         y[0] = -y[0];
         y[1] = -y[1];
