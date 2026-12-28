@@ -24,7 +24,7 @@ static inline f32 root(f32 x) {
     return r;
 }
 
-void func_00256D60(M *m, Vec *in, Vec *out) {
+void njCalcVector(M *m, Vec *in, Vec *out) {
     volatile Vec v;
     f32 x, y, z;
 

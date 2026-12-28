@@ -8,7 +8,7 @@ u8 *func_00259440(void) {
     return D_002E6E40;
 }
 
-u32 func_00259450(void) {
+u32 njGetTextureNum(void) {
     s32 *p = func_002745D8(D_002E6D28);
 
     if (p != 0) {

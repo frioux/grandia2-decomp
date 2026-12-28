@@ -18,10 +18,10 @@ extern u32 D_002E73D8;
 extern f32 D_002E7390, D_002E7394, D_002E7398;
 extern f32 D_002E739C, D_002E73A0, D_002E73A4;
 extern E D_002E73A8[];
-extern void func_00256D60(M *, Vec *, Vec *);
-extern void func_00256C70(M *, Vec *, Vec *);
+extern void njCalcVector(M *, Vec *, Vec *);
+extern void njCalcPoint(M *, Vec *, Vec *);
 
-void func_002575F8(void) {
+void njCnkSetEasyMultiLightMatrices(void) {
     Vec v;
     Vec w;
     E *e;
@@ -31,7 +31,7 @@ void func_002575F8(void) {
         v.x = D_002E7390;
         v.y = D_002E7394;
         v.z = D_002E7398;
-        func_00256D60(0, &v, &v);
+        njCalcVector(0, &v, &v);
         D_002E739C = v.x;
         D_002E73A0 = v.y;
         D_002E73A4 = v.z;
@@ -46,7 +46,7 @@ void func_002575F8(void) {
             w.x = e->local.x;
             w.y = e->local.y;
             w.z = e->local.z;
-            func_00256C70(0, &w, &w);
+            njCalcPoint(0, &w, &w);
             e->world.x = w.x;
             e->world.y = w.y;
             e->world.z = w.z;

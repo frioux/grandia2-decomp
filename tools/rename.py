@@ -75,6 +75,8 @@ def record(scope, renames):
         if new in known:
             if known[new] != address:
                 sys.exit(f"rename.py: {new} is already 0x{known[new]:08X}, not 0x{address:08X}")
+            if old in at:       # a name that has been replaced
+                lines[at.pop(old)] = None
             continue
         line = f"{new} = 0x{address:08X}; // {evidence}"
         if old in at:
@@ -85,7 +87,7 @@ def record(scope, renames):
     if added and "// Named by tools/rename.py (config/renames.txt)." not in lines:
         lines += ["", "// Named by tools/rename.py (config/renames.txt)."]
     lines += [line for _, line in sorted(added)]
-    path.write_text("".join(f"{x}\n" for x in lines))
+    path.write_text("".join(f"{x}\n" for x in lines if x is not None))
 
 
 def replace(paths, renames):
@@ -137,6 +139,13 @@ def main():
             sys.exit(f"rename.py: {scope} {name} names both {targets[scope, name]} and {old}")
         renames[old] = (name, evidence)
     for scope, renames in scopes.items():
+        # a later line may rename a name: go straight to the last
+        for old, (name, evidence) in renames.items():
+            seen = {old}
+            while name in renames and name not in seen:
+                seen.add(name)
+                name, evidence = renames[name]
+            renames[old] = (name, evidence)
         record(scope, renames)
     LOG.write_text("".join(f"{x}\n" for x in lines))
 

@@ -13,7 +13,7 @@ void func_002595A0(s32 value) {
     D_002E71B4 = value;
 }
 
-void func_002595B0(void) {
+void njInitSystem(void) {
     D_002E6C0C = 0;
     func_00269700();
     D_0040B844 = 0;
@@ -34,7 +34,7 @@ extern u32 D_002E6D20;
 extern char D_003FC630[];
 extern void scePrintf(const char *, u32, s32);
 
-void func_002595D8(E *items, u32 count) {
+void njInitTexture(E *items, u32 count) {
     u32 i;
     E *p;
 

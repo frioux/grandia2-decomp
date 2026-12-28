@@ -2,7 +2,7 @@
 
 extern s16 D_002E7504, D_002E7506, D_002E7508, D_002E750A;
 
-void func_0025D9B0(s32 on, f32 *r) {
+void njUserClipping(s32 on, f32 *r) {
     if (on == 0) {
         D_002E7504 = 0;
         D_002E7508 = 0;

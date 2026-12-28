@@ -8,10 +8,10 @@ void njFlipFrameBuffer(void) {
     scePrintf(D_003FC428);
 }
 
-void func_00259020(void) {
+void njFogDisable(void) {
     D_002E7168 = 0;
 }
 
-void func_00259030(void) {
+void njFogEnable(void) {
     D_002E7168 = 1;
 }

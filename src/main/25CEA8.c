@@ -44,7 +44,7 @@ void njSetLightRange(void) {
     scePrintf(D_003FCFC8);
 }
 
-void func_0025CF28(s32 arg0) {
+void njSetMatrix(s32 arg0) {
     s32 var_a0;
 
     var_a0 = arg0;

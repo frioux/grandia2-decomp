@@ -16,7 +16,7 @@ extern f32 D_002E6BC0[];
 extern f32 D_002E6BC4[];
 extern f32 D_002E6BB8[];
 extern s32 D_002E6D1C[];
-extern s32 gphLightList[];
+extern s32 njCurrentTexList[];
 extern s32 D_002E6BA4[];
 extern s32 D_002E6BA0[];
 extern f32 D_002E6CD8[];
@@ -98,7 +98,7 @@ void func_00269700(void) {
     D_002E6D1C[0] = 0;
     D_002E6CD0[0] = 0;
     D_002E6BC0[0] = 1.0f;
-    gphLightList[0] = 0;
+    njCurrentTexList[0] = 0;
     D_002E6BA4[0] = 0;
     D_002E6BA0[0] = 0;
     D_002E6E40[2] = 0;

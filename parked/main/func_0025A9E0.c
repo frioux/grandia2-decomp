@@ -13,8 +13,8 @@ typedef struct  {
     f32 m[6];
 } Camera;
 extern f32 sqrtf(f32);
-extern f32 func_0025D528(s32);
-extern f32 func_00257DD0(s32);
+extern f32 njSin(s32);
+extern f32 njCos(s32);
 
 void func_0025A9E0(Camera *c, f32 tx, f32 ty, f32 tz) {
     f32 flat;
@@ -76,8 +76,8 @@ void func_0025A9E0(Camera *c, f32 tx, f32 ty, f32 tz) {
         }
         while (0);
     }
-    sinRoll = func_0025D528(c->roll);
-    cosRoll = func_00257DD0(c->roll);
+    sinRoll = njSin(c->roll);
+    cosRoll = njCos(c->roll);
     c->m[0] = ((sinYaw * sinPitch) * sinRoll) - (cosYaw * cosRoll);
     c->m[1] = (-cosPitch) * sinRoll;
     c->m[2] = (sinYaw * cosRoll) - ((cosYaw * sinPitch) * sinRoll);

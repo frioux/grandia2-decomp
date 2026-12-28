@@ -12,7 +12,7 @@ void njCnkSetUvScroll(void) {
     scePrintf(D_003FC0C8);
 }
 
-void func_00257BA0(s32 arg0) {
+void njCnkSimpleDrawModel(s32 arg0) {
     _cleanup(0x1E);
     func_00268540(arg0, 0);
 }

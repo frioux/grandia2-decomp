@@ -9,11 +9,11 @@ s32 func_00268540(void *a, s32 b) {
 
 extern s32 D_002E71A4;
 extern s32 D_00BB8B00;
-extern s32 func_0025B268(void); /* s32: the register choice needs it */
-extern void func_0025D780(NJS_VECTOR *);
-extern void func_0025BDF8(s32 *, u32);
-extern void func_0025C4F8(NJS_VECTOR *);
-extern void func_0025AC30(void);
+extern s32 njPushMatrixEx(void); /* s32: the register choice needs it */
+extern void njTranslateV(NJS_VECTOR *);
+extern void njRotateEx(s32 *, u32);
+extern void njScaleV(NJS_VECTOR *);
+extern void njPopMatrixEx(void);
 
 /* draw a model tree (the walk behind njDrawObject) */
 void _exit(NJS_OBJECT *object) {
@@ -37,19 +37,19 @@ void _exit(NJS_OBJECT *object) {
                 _exit(object->child);
             }
         } else {
-            func_0025B268();
+            njPushMatrixEx();
             if (!(flags & 1)) {
-                func_0025D780(&object->pos);
+                njTranslateV(&object->pos);
             }
             if (!(flags & 2)) {
                 clip = flags & 0x20;
-                func_0025BDF8(object->ang, clip);
+                njRotateEx(object->ang, clip);
             }
             if (!(flags & 4)) {
                 if (object->scl.x == 0.0f || object->scl.y == 0.0f || object->scl.z == 0.0f) {
                     draw = 0;
                 } else {
-                    func_0025C4F8(&object->scl);
+                    njScaleV(&object->scl);
                 }
             }
             if (!(flags & 8) && draw) {
@@ -58,7 +58,7 @@ void _exit(NJS_OBJECT *object) {
             if (!(flags & 0x10) && !((flags & 0x100) && clip)) {
                 _exit(object->child);
             }
-            func_0025AC30();
+            njPopMatrixEx();
         }
         object = object->sibling;
     } while (object != 0);
@@ -66,9 +66,9 @@ void _exit(NJS_OBJECT *object) {
 
 extern char D_003FDCC8[];
 extern void scePrintf(const char *, ...);
-extern s32 func_0025B178(f32 *);
+extern s32 njPushMatrix(f32 *);
 extern s32 func_00268D38(f32 *, NJS_OBJECT *, s32);
-extern s32 func_0025ABF0(s32);
+extern s32 njPopMatrix(s32);
 
 /* draw a model tree while a motion is running */
 void func_00268700(NJS_OBJECT *object, s32 clip) {
@@ -83,20 +83,20 @@ void func_00268700(NJS_OBJECT *object, s32 clip) {
         return;
     }
     flags = object->evalflags;
-    func_0025B178(0);
+    njPushMatrix(0);
     moved = func_00268D38(D_002E6BA0, object, 0);
     if ((flags & 7) != 7 && !moved) {
         if (!(flags & 1)) {
-            func_0025D780(&object->pos);
+            njTranslateV(&object->pos);
         }
         if (!(flags & 2)) {
-            func_0025BDF8(object->ang, flags & 0x20);
+            njRotateEx(object->ang, flags & 0x20);
         }
         if (!(flags & 4)) {
             if (object->scl.x == 0.0f || object->scl.y == 0.0f || object->scl.z == 0.0f) {
                 draw = 0;
             } else {
-                func_0025C4F8(&object->scl);
+                njScaleV(&object->scl);
             }
         }
     }
@@ -108,7 +108,7 @@ void func_00268700(NJS_OBJECT *object, s32 clip) {
     if (!(flags & 0x10)) {
         func_00268700(object->child, clip);
     }
-    func_0025ABF0(1);
+    njPopMatrix(1);
     if (object->sibling != 0) {
         func_00268700(object->sibling, clip);
     }

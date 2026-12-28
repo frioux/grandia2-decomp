@@ -32,7 +32,7 @@ extern s32 D_008459C8;
 extern s32 D_00855780;
 extern s32 D_008554F8;
 extern Item **D_00BB8AFC;
-extern void func_00256C70(M *, Vec *, Vec *);
+extern void njCalcPoint(M *, Vec *, Vec *);
 
 void func_00267CE0(P *p, s32 n) {
     if (D_002E7168 != 0) {
@@ -64,6 +64,6 @@ void func_00267CE0(P *p, s32 n) {
         p->pos.x = it->pos.x;
         p->pos.y = it->pos.y;
         p->pos.z = it->pos.z;
-        func_00256C70(0, &p->pos, &p->pos);
+        njCalcPoint(0, &p->pos, &p->pos);
     }
 }

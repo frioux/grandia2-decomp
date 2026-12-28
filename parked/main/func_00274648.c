@@ -40,7 +40,7 @@ extern char D_003FE788[];
 extern char D_003FE798[];
 extern Pad *func_0025EAD0();
 extern s32 scePrintf();
-extern void func_00258C70(Vertex *, s32, s32, s32);
+extern void njDrawTexture(Vertex *, s32, s32, s32);
 
 void func_00274648(void) {
     Vertex q[4];
@@ -138,6 +138,6 @@ void func_00274648(void) {
     q[3].color = 0xFFFFFFFF;
     page = D_002E6D1C[D_003E99F0].page;
     D_002E6D1C[D_003E99F0].page = D_003E99F8;
-    func_00258C70(q, 4, D_002E6D1C[D_003E99F0].id, 0);
+    njDrawTexture(q, 4, D_002E6D1C[D_003E99F0].id, 0);
     D_002E6D1C[D_003E99F0].page = page;
 }

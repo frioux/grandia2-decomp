@@ -20,7 +20,7 @@ typedef struct {
 extern M D_002E6CD8;
 extern M *D_002E6BA0;
 
-void func_0025D860(M *m) {
+void njUnitMatrix(M *m) {
     if (m == 0) {
         m = D_002E6BA0;
     }

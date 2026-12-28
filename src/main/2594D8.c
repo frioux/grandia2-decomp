@@ -23,7 +23,7 @@ typedef struct {
     f32 unk3C;
 } C;
 
-void func_002594E8(C *c) {
+void njInitCamera(C *c) {
     c->a.x = c->a.y = c->a.z = 0.0f;
     c->b.x = c->b.y = 0.0f;
     c->b.z = -1.0f;

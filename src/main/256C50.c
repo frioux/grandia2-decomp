@@ -19,7 +19,7 @@ typedef struct {
     f32 x, y, z;
 } Vec;
 extern M *D_002E6BA0;
-void func_00256C70(M *m, Vec *in, Vec *out) {
+void njCalcPoint(M *m, Vec *in, Vec *out) {
     Vec v;
 
     if (m == 0) {

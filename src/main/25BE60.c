@@ -22,9 +22,9 @@ void njRotateLightZ(void) {
     scePrintf(D_003FCE30);
 }
 
-void func_0025BEA0(f32 *m, s32 angle) {
-    f32 s = func_0025D528(angle);
-    f32 c = func_00257DD0(angle);
+void njRotateX(f32 *m, s32 angle) {
+    f32 s = njSin(angle);
+    f32 c = njCos(angle);
 
     if (m == 0) {
         m = D_002E6BA0;
@@ -32,22 +32,22 @@ void func_0025BEA0(f32 *m, s32 angle) {
     njTurnRowsWhole(m, 4, 8, s, c);
 }
 
-void func_0025BF98(f32 *m, s32 x, s32 y, s32 z) {
+void njRotateXYZ(f32 *m, s32 x, s32 y, s32 z) {
     f32 s;
 
     if (m == 0) {
         m = D_002E6BA0;
     }
     if (z) {
-        s = func_0025D528(z);
-        njTurnRows(m, 0, 4, s, func_00257DD0(z));
+        s = njSin(z);
+        njTurnRows(m, 0, 4, s, njCos(z));
     }
     if (y) {
-        s = func_0025D528(y);
-        njTurnRowsY(m, s, func_00257DD0(y));
+        s = njSin(y);
+        njTurnRowsY(m, s, njCos(y));
     }
     if (x) {
-        s = func_0025D528(x);
-        njTurnRows(m, 4, 8, s, func_00257DD0(x));
+        s = njSin(x);
+        njTurnRows(m, 4, 8, s, njCos(x));
     }
 }

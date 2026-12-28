@@ -56,10 +56,10 @@ extern Node *func_0026A138(Node *);
 extern void *__th_get_poly3dpool_buffer(s32);
 extern void func_00265BC8(u8 *, u8 *, u8 *, u8 *);
 extern void func_002689E0(f32 *, f32 *);
-extern void func_0025D860(f32 *);
+extern void njUnitMatrix(f32 *);
 extern Entry *func_00267FF0(void);
 extern Entry *func_00267E90(void);
-extern void func_00256C70(void *, f32 *, f32 *);
+extern void njCalcPoint(void *, f32 *, f32 *);
 
 void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     Sprite *sprite = draw->sprite;
@@ -127,7 +127,7 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     if ((draw->flags & 1) && sprite->matrix) {
         func_002689E0(v + 16, sprite->matrix);
     } else {
-        func_0025D860(v + 16);
+        njUnitMatrix(v + 16);
     }
     if (draw->flags & 0x20) {
         entry = func_00267FF0();
@@ -151,6 +151,6 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
         entry->pos[0] = sprite->x;
         entry->pos[1] = sprite->y;
         entry->pos[2] = sprite->z;
-        func_00256C70(0, entry->pos, entry->pos);
+        njCalcPoint(0, entry->pos, entry->pos);
     }
 }

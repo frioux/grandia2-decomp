@@ -7,6 +7,6 @@ void njForwardCameraPosition(void) {
     scePrintf(D_003FC440);
 }
 
-f32 func_00259050(f32 x) {
+f32 njFraction(f32 x) {
     return x - (s32)x;
 }

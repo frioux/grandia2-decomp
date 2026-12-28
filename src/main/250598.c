@@ -13,7 +13,7 @@ extern void func_00250DE0(void);
 extern void func_00250678(void);
 extern void func_00250920(void);
 extern u32 LoadProgram(s32, s32);
-extern void func_0025AE08(s32, char *);
+extern void njPrintC(s32, char *);
 extern void func_00250598(void);
 extern int printf(const char *, ...);
 
@@ -38,7 +38,7 @@ void func_002505B8(void) {
         D_002AF390 = arg & 0xFFFF;
         arg >>= 16;
         if (arg == 0xFFFF) {
-            func_0025AE08(0x20002, D_003FA8D0);
+            njPrintC(0x20002, D_003FA8D0);
             break;
         }
     }

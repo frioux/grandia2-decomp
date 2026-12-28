@@ -15,7 +15,7 @@ void njCnkSimpleMultiDrawMotionLink(void) {
     scePrintf(D_003FC178);
 }
 
-void func_00257CA0(s32 a) {
+void njCnkSimpleMultiDrawObject(s32 a) {
     func_0025CAF8(0, 0.0f);
     _cleanup(34);
     _exit(a);

@@ -38,7 +38,7 @@ typedef struct  {
     f32 z;
 } Vec;
 
-void func_002592E0(Vec *tri, Vec *normal) {
+void njGetPlaneNormal(Vec *tri, Vec *normal) {
     Vec a;
     Vec b;
     f32 normalX;

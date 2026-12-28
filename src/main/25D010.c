@@ -8,7 +8,7 @@ extern u32 D_002E74FC;
 extern char D_003FD050[];
 extern void scePrintf(char *, s32);
 
-void func_0025D010(s32 value) {
+void njSetPaletteMode(s32 value) {
     D_002E7198 = value;
 }
 

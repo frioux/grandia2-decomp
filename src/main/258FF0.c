@@ -2,10 +2,10 @@
 
 extern s32 D_002E7178;
 
-void func_00258FF0(void) {
+void njFadeDisable(void) {
     D_002E7178 = 0;
 }
 
-void func_00259000(void) {
+void njFadeEnable(void) {
     D_002E7178 = 1;
 }

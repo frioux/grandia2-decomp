@@ -11,12 +11,12 @@ void njCnkEasyDrawShapeMotionLink(void) {
     scePrintf(D_003FBF50);
 }
 
-void func_00257270(s32 arg0) {
+void njCnkEasyMultiDrawModel(s32 arg0) {
     _cleanup(0x20);
     func_00268540(arg0, 0);
 }
 
-void func_002572A0(s32 arg0, s32 arg1) {
+void njCnkEasyMultiDrawMotion(s32 arg0, s32 arg1) {
     func_0025CAF8(arg1);
     _cleanup(0x20);
     func_00268700(arg0, 0);

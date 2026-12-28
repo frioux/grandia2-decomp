@@ -8,8 +8,8 @@ extern volatile s32 D_002AF38C;
 extern u32 func_0025EF40(void);
 extern void func_00250C98(s32, s32, s32);
 extern void func_00256A58(void);
-extern void func_0025C598(f32, f32);
-extern void func_0025D420(void (*)(void));
+extern void njSetAspect(f32, f32);
+extern void njSetVSyncFunction(void (*)(void));
 extern void func_00250738(void);
 extern void func_00250320(void);
 
@@ -45,11 +45,11 @@ void func_00250460(void) {
     }
     func_00250C98(mode, 0, 1);
     func_00256A58();
-    func_0025C598(1.0f, aspect);
-    func_0025D420(func_00250738);
+    njSetAspect(1.0f, aspect);
+    njSetVSyncFunction(func_00250738);
     func_00250320();
     D_002AF38C = 0;
     while (D_002AF38C < 6) {
     }
-    func_0025D420(0);
+    njSetVSyncFunction(0);
 }

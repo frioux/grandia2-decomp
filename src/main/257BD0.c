@@ -15,7 +15,7 @@ void njCnkSimpleDrawMotionLink(void) {
     scePrintf(D_003FC0F8);
 }
 
-void func_00257BF0(s32 a) {
+void njCnkSimpleDrawObject(s32 a) {
     func_0025CAF8(0, 0.0f);
     _cleanup(30);
     func_00268700(a, 0);

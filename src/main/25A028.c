@@ -7,7 +7,7 @@ typedef struct {
 extern s32 D_002E6D1C;
 extern void func_00272F40(void *);
 
-s32 func_0025A028(List *list) {
+s32 njLoadTexture(List *list) {
     u8 *p = list->unk0;
     u32 i;
 

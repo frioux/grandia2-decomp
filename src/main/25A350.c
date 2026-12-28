@@ -53,7 +53,7 @@ typedef struct {
     f32 m[16];
 } Matrix;
 
-void func_0025A3E0(f32 *m, f32 *b) {
+void njMultiMatrix(f32 *m, f32 *b) {
     Matrix a;
     f32 *d;
 

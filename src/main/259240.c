@@ -19,6 +19,6 @@ void njGetLightMotion(void) {
 
 extern void *D_002E6BA0;
 extern void func_002694B8(void *, void *);
-void func_00259270(void *a) {
+void njGetMatrix(void *a) {
     func_002694B8(a, D_002E6BA0);
 }

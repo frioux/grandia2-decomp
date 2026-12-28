@@ -3,7 +3,7 @@
 extern char D_0040D250[];
 extern void func_0025AC50(s32, char *);
 
-void func_0025ADA0(s32 a, u32 v, s32 n) {
+void njPrintB(s32 a, u32 v, s32 n) {
     s32 i;
     s32 one = 1; /* this and the two equal arms are what give the disc's loop */
 

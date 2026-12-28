@@ -44,7 +44,7 @@ void njCollisionCheckSS(void) {
     scePrintf(D_003FC260);
 }
 
-void func_00257D58(s32 arg0, s32 arg1) {
+void njColorBlendingMode(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         D_002E718C = arg1;
         return;

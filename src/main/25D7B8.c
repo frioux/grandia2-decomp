@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern void func_0025D690(f32, f32, f32);
+extern void njTranslate(f32, f32, f32);
 
 void func_0025D7B8(s32 unused, f32 *v) {
-    func_0025D690(v[0], v[1], v[2]);
+    njTranslate(v[0], v[1], v[2]);
 }
 
 extern f32 *D_002E6BA0;
 
-void func_0025D7C8(f32 *m) {
+void njTransposeMatrix(f32 *m) {
     f32 t01, t02, t03, t12, t13, t23;
 
     if (m == 0) {

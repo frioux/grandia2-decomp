@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 gphLightList;
+extern s32 njCurrentTexList;
 
-void func_0025D238(s32 value) {
-    gphLightList = value;
+void njSetTexture(s32 value) {
+    njCurrentTexList = value;
 }

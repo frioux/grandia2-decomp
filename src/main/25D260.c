@@ -27,7 +27,7 @@ extern Slot *func_00272918(u32);
 extern void func_00272C20(u32 *, u32, u32, u32);
 extern void func_00273470(u32 *, u32 **);
 
-void func_0025D268(Entry *entry, u32 *data, u32 gbix, u32 attr) {
+void njSetTextureName(Entry *entry, u32 *data, u32 gbix, u32 attr) {
     PvrHeader header;
     u32 number[4];
     u8 *pixels = (u8 *)data;

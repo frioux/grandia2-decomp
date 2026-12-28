@@ -13,6 +13,6 @@ void njDrawPolygon3DEx(void) {
     scePrintf(D_003FC3A0);
 }
 
-void func_00258338(void) {
+void njDrawPolygon3DExEnd(void) {
     D_002E74F8 &= 0xFFFFFFEF;
 }

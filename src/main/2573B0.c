@@ -10,7 +10,7 @@ void njCnkModDrawModel(void) {
     scePrintf(D_003FBFB8);
 }
 
-void func_002573C0(s32 a) {
+void njCnkModDrawObject(s32 a) {
     func_0025CAF8(0, 0.0f);
     _cleanup(18);
     _exit(a);

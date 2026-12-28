@@ -14,11 +14,11 @@ void njDrawPoint3D(void) {
     scePrintf(D_003FC378);
 }
 
-void func_002582C0(s32 a, s32 b, s32 c) {
+void njDrawPolygon(s32 a, s32 b, s32 c) {
     __th_PolygonEntry(0, 1, a, b, c != 0 ? 2 : 0);
 }
 
-void func_002582E0(s32 a, s32 b, s32 c) {
+void njDrawPolygon2D(s32 a, s32 b, s32 c) {
     s32 type = 3;
 
     if (!(c & 0x20)) {

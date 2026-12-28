@@ -15,7 +15,7 @@ typedef struct {
 } Vec;
 extern M *D_002E6BA0;
 
-void func_0025C450(M *m, f32 x, f32 y, f32 z) {
+void njScale(M *m, f32 x, f32 y, f32 z) {
     if (m == 0) {
         m = D_002E6BA0;
     }

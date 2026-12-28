@@ -15,7 +15,7 @@ extern void func_002519F8(void);
 extern void func_00251C40(void *, s32, s32);
 extern s32 func_00254EB8(void);
 extern void func_00255678(void);
-extern void func_0025DBA0(void);
+extern void njWaitVSync(void);
 extern void func_0025EE20(void);
 extern s32 D_002E6190;
 extern char D_003FAA68[], D_003FAA90[], D_003FAAB8[], D_003FAAD8[];
@@ -36,7 +36,7 @@ s32 func_00251608(s32 mode) {
     }
     while (1) {
         choice = func_002518A0();
-        func_0025DBA0();
+        njWaitVSync();
         func_00250720();
         if (choice == -1) {
             break;

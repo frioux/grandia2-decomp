@@ -6,7 +6,7 @@ typedef struct {
 } E;
 extern E D_002E73A8[];
 
-void func_00257808(s32 n, s32 on) {
+void njCnkSetEasyMultiLightSwitch(s32 n, s32 on) {
     s32 i;
 
     if (n == 0) {

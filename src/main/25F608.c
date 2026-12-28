@@ -20,7 +20,7 @@ void func_0025F628(void) {
 void func_0025F630(void) {
 }
 
-s32 func_0025F638(void) {
+s32 syRand(void) {
     return func_0029BA38() & 0x7FFF;
 }
 

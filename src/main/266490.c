@@ -7,7 +7,7 @@ extern s32 D_008554F8;
 extern s32 __th_get_pkt_light_e_idx(s32);
 extern s32 __th_get_pkt_light_em_pt(s32);
 extern s32 __th_get_pkt_light_ga_pt(void);
-extern void func_0025A3E0(void *, void *);
+extern void njMultiMatrix(void *, void *);
 extern void func_002694B8(void *, void *);
 
 void _cleanup(s32 type) {
@@ -31,6 +31,6 @@ void _cleanup(s32 type) {
 void func_00266518(void *arg0, void *arg1) {
     u8 sp[64];
     func_002694B8(sp, arg0);
-    func_0025A3E0(arg1, sp);
+    njMultiMatrix(arg1, sp);
     func_002694B8(arg0, arg1);
 }

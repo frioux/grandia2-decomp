@@ -6,23 +6,23 @@ extern s32 D_002E846C;
 extern s32 D_002E8474;
 extern void *D_002E6BA0;
 
-void func_0025D650(s32 value) {
+void njTextureClamp(s32 value) {
     D_002E8468 = value;
 }
 
-void func_0025D660(s32 value) {
+void njTextureFilterMode(s32 value) {
     D_002E8464 = value;
 }
 
-void func_0025D670(s32 value) {
+void njTextureFlip(s32 value) {
     D_002E846C = value;
 }
 
-void func_0025D680(s32 value) {
+void njTextureShadingMode(s32 value) {
     D_002E8474 = value;
 }
 
-void func_0025D690(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void njTranslate(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     void *var_a0;
 
     var_a0 = arg0;

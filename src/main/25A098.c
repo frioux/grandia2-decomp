@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 func_00272F40(s32, u32);
-extern void *gphLightList;
+extern void *njCurrentTexList;
 
 s32 func_0025A098(void) {
     return 0x1;
@@ -9,16 +9,16 @@ s32 func_0025A098(void) {
 
 s32 func_0025A0A0(u32 arg0) {
     s32 var_v0;
-    if (gphLightList) {
+    if (njCurrentTexList) {
         var_v0 = -1;
     } else {
         var_v0 = -1;
     }
-    if (gphLightList != 0) {
-        if (arg0 >= ((u32) (*((u32 *) (((u8 *) gphLightList) + 4))))) {
+    if (njCurrentTexList != 0) {
+        if (arg0 >= ((u32) (*((u32 *) (((u8 *) njCurrentTexList) + 4))))) {
             return -1;
         }
-        var_v0 = func_00272F40((*((s32 *) (((u8 *) gphLightList) + 0))) + (arg0 * 0xC), arg0);
+        var_v0 = func_00272F40((*((s32 *) (((u8 *) njCurrentTexList) + 0))) + (arg0 * 0xC), arg0);
         return var_v0;
     }
     return var_v0;

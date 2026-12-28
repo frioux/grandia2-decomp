@@ -16,12 +16,12 @@ void func_0025DBF0(s32 value) {
     D_002E750C = value;
 }
 
-void func_0025DC00(s32 arg0) {
+void njCnkGaMultiDrawModel(s32 arg0) {
     _cleanup(0x18);
     func_00268540(arg0, 0);
 }
 
-void func_0025DC30(s32 a) {
+void njCnkGaMultiDrawObject(s32 a) {
     func_0025CAF8(0, 0.0f);
     _cleanup(24);
     func_00268700(a, 0);

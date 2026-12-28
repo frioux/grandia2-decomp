@@ -32,7 +32,7 @@ static inline void disable(void) {
 }
 
 /* int with no value: with void the -1 lands in another register */
-s32 func_0025D420(void (*handler)(void)) {
+s32 njSetVSyncFunction(void (*handler)(void)) {
     if (handler != 0) {
         disable();
         if (D_0040B844 == 0) {

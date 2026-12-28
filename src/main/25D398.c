@@ -11,11 +11,11 @@ typedef struct {
 } List;
 extern List D_0040B830;
 extern E D_0040B838;
-extern List *gphLightList;
+extern List *njCurrentTexList;
 extern s32 D_002E6D28;
 extern s32 func_00273410(void);
 
-s32 func_0025D398(void) {
+s32 njSetTextureNumG(void) {
     s32 entry = func_00273410();
 
     if (entry == 0) {
@@ -25,6 +25,6 @@ s32 func_0025D398(void) {
     D_0040B838.unk8 = entry;
     D_0040B830.count = 1;
     D_002E6D28 = 0;
-    gphLightList = &D_0040B830;
+    njCurrentTexList = &D_0040B830;
     return 1;
 }

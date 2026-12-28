@@ -20,7 +20,7 @@ typedef struct {
 } Line;
 extern f32 sqrtf(f32);
 
-f32 func_00258030(Vec *p, Line *l, Vec *out) {
+f32 njDistanceP2L(Vec *p, Line *l, Vec *out) {
     f32 t;
     f32 dx, dy, dz;
 

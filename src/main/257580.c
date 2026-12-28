@@ -17,7 +17,7 @@ typedef struct {
 
 extern Light D_002E73A8[];
 
-void func_00257590(s32 i, f32 x, f32 y, f32 z) {
+void njCnkSetEasyMultiLightColor(s32 i, f32 x, f32 y, f32 z) {
     s32 j;
 
     if (i == 0) {

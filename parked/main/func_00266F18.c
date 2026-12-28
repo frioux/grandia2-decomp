@@ -13,7 +13,7 @@ extern s32 func_00266E48();
 #define M2C_BITWISE(t, e) ((t)(e))
 
 void *__th_get_poly3dpool_buffer(s32, void *, s32, u8 *); /* extern */
-M2C_UNK func_00256C70(M2C_UNK, void *, void *, void *); /* extern */
+M2C_UNK njCalcPoint(M2C_UNK, void *, void *, void *); /* extern */
 M2C_UNK func_00266E48(); /* extern */
 void *func_00267E90();                              /* extern */
 void *func_00267FF0();                              /* extern */
@@ -380,6 +380,6 @@ block_58:
         M2C_FIELD(var_v0_2, f32 *, 0x58) = (f32) M2C_FIELD(temp_v1_4, f32 *, 0);
         M2C_FIELD(var_v0_2, f32 *, 0x5C) = (f32) M2C_FIELD(temp_v1_4, f32 *, 4);
         M2C_FIELD(var_v0_2, f32 *, 0x60) = (f32) M2C_FIELD(temp_v1_4, f32 *, 8);
-        func_00256C70(0, temp_a1_4, temp_a1_4, var_v0_2);
+        njCalcPoint(0, temp_a1_4, temp_a1_4, var_v0_2);
     }
 }

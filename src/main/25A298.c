@@ -33,6 +33,6 @@ void njLoadTextureYUV420NumG(void) {
     scePrintf(D_003FC8C0);
 }
 
-s32 func_0025A2F8(void) {
+s32 njMalloc(void) {
     return func_0025F090();
 }

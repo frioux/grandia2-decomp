@@ -27,7 +27,7 @@ typedef struct  {
 } Arg;
 extern void func_00266A08(s32, s32, Arg *, List *);
 
-void func_00258C10(Anim *anim, s32 index, s32 attr) {
+void njDrawSprite3D(Anim *anim, s32 index, s32 attr) {
     Arg arg;
     f32 depth = anim->depth;
     Sprite *sprite = &anim->sprites[index];

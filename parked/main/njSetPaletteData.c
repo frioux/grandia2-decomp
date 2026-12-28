@@ -8,8 +8,8 @@ extern s32 D_003E98F0[];
 extern u32 D_003E84A0[];
 extern char D_003FE718[];
 extern void scePrintf(char *, ...);
-extern void func_0025A328(void *, void *, s32);
-extern void func_0025A338(void *, void *, s32);
+extern void njMemCopy2(void *, void *, s32);
+extern void njMemCopy4(void *, void *, s32);
 
 void njSetPaletteData(s32 mode, s32 offset, s32 count, void *data) {
     s32 i;
@@ -25,8 +25,8 @@ void njSetPaletteData(s32 mode, s32 offset, s32 count, void *data) {
     }
     entries = D_003E84A0 + offset;
     if (mode != 6) {
-        func_0025A328(entries, data, count);
+        njMemCopy2(entries, data, count);
     } else {
-        func_0025A338(entries, data, count);
+        njMemCopy4(entries, data, count);
     }
 }

@@ -23,7 +23,7 @@ extern void func_002604D8(void);
 extern void func_00260530(void *, s32);
 extern void func_00260808(void);
 extern s32 func_00270E90(void);
-extern void func_0025AD40(s32, const char *, ...);
+extern void njPrint(s32, const char *, ...);
 extern void func_0025DA68(void);
 
 /* Send the debug text overlay, with the frame's timing figures. */
@@ -70,10 +70,10 @@ void func_0025F7E8(void) {
     gpu = 100.0f * D_002E70C4 / 9765.625f;
 //}
     if (D_002E7090 != 0) {
-        func_0025AD40(0x240002, D_003FD590, D_002E70D4, D_002E6B00 / 1024, func_00270E90());
-        func_0025AD40(0x480002, D_003FD5B0, D_002E8480);
-        func_0025AD40(0x240003, D_003FD5B8, cpu, gpu, (0x80000 - D_002E70DC) / 256);
-        func_0025AD40(0x470003, D_003FD5D8, mapModelCount);
+        njPrint(0x240002, D_003FD590, D_002E70D4, D_002E6B00 / 1024, func_00270E90());
+        njPrint(0x480002, D_003FD5B0, D_002E8480);
+        njPrint(0x240003, D_003FD5B8, cpu, gpu, (0x80000 - D_002E70DC) / 256);
+        njPrint(0x470003, D_003FD5D8, mapModelCount);
     }
     func_0025DA68();
 }

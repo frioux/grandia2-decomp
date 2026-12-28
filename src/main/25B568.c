@@ -75,7 +75,7 @@ typedef struct  {
 } L;
 extern s32 func_00272B68(u8 *, s32);
 
-s32 func_0025B630(L *l) {
+s32 njReleaseTexture(L *l) {
     u32 i;
     for (i = 0; i < l->count; i++) {
         func_00272B68(l->list[i].tex, 0);

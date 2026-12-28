@@ -10,7 +10,7 @@ extern s32 D_002E6CD0;
 extern char D_003FCB98[];
 extern void scePrintf(char *);
 
-s32 func_0025B178(M *m) {
+s32 njPushMatrix(M *m) {
     M *src;
     if (D_002E6CD0 >= D_002E6CCC) {
         scePrintf(D_003FCB98);

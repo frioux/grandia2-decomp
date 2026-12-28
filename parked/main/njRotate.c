@@ -17,8 +17,8 @@ typedef struct NJS_OBJECT {
 } NJS_OBJECT;
 typedef f32 NJS_MATRIX[16];
 extern f32 *D_002E6BA0;
-extern f32 func_0025D528(s32 angle);
-extern f32 func_00257DD0(s32 angle);
+extern f32 njSin(s32 angle);
+extern f32 njCos(s32 angle);
 
 inline static void njTurnRows(f32 *m, s32 i, s32 j, f32 s, f32 c) {
     f32 t;
@@ -89,13 +89,13 @@ inline static void njTurnRowsWholeY(f32 *m, f32 s, f32 c) {
     m[10] = (b2 * c) + (a2 * s);
     m[11] = (b3 * c) + (a3 * s);
 }
-extern f32 func_0025D588(f32);
+extern f32 njSqrt(f32);
 
-void func_0025B878(f32 *m, NJS_VECTOR *v, s32 angle) {
+void njRotate(f32 *m, NJS_VECTOR *v, s32 angle) {
     f32 x = v->x;
     f32 y = v->y;
     f32 z = v->z;
-    f32 d = func_0025D588((y * y) + (z * z));
+    f32 d = njSqrt((y * y) + (z * z));
     f32 s1;
     f32 c1;
     f32 s2;
@@ -134,8 +134,8 @@ void func_0025B878(f32 *m, NJS_VECTOR *v, s32 angle) {
     do {
     }
     while (0);
-    s = func_0025D528(angle);
-    c = func_00257DD0(angle);
+    s = njSin(angle);
+    c = njCos(angle);
     njTurnRows(m, 0, 4, s, c);
     njTurnRowsWhole(m, 8, 0, -s2, c2);
     njTurnRows(m, 4, 8, s1, c1);
