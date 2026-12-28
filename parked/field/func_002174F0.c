@@ -69,22 +69,9 @@ void func_002174F0(S2174F0Node *node) {
             func_002146B8(((u8 *) node) + 0x24);
         }
         model = node->model;
-//{
         D_0023AF60 = node->u;
         D_0023AF64 = node->v;
-//|
-        D_0023AF64 = node->v;
-        D_0023AF60 = node->u;
-//}
-//{
         if (((u16) D_0023AF1C) & 0x80) {
-//|
-        if (D_0023AF1C & 0x80) {
-//|
-        if (*(volatile u16 *) &D_0023AF1C & 0x80) {
-//|
-        if (((s16) D_0023AF1C) & 0x80) {
-//}
             new_var = &node;
             if ((model != 0) && (model->keys != 0)) {
                 func_0021AE98(node->model->keys, (*new_var)->u, node->v);
