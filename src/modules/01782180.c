@@ -1,4 +1,3 @@
-/* score 865: the disc keeps v0 free, so every temporary is one register up */
 #include "common.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
@@ -14,7 +13,7 @@ void func_01782180(s32 a0) {
         if (*(s32 *)v8 <= 0) continue;
         M(s32, v8, 0x18) = ((M(s32, v8, 0x18)) - 64);
         M(s32, v8, 0x20) = ((M(s32, v8, 0x20)) + 32);
-        M(s32, v8, 0x1c) = (vC & 1 ? ((M(s32, v8, 0x1c)) + 64) : ((M(s32, v8, 0x1c)) - 64));
+        M(s32, v8, 0x1c) += vC & 1 ? 64 : -64;
         switch (*(s32 *)v8) {
         case 1:
             M(f32, v8, 0x4) = (M(f32, v8, 0x4) + 0.00625f);
