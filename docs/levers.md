@@ -26,6 +26,15 @@ ee-gcc 2.9. Where `fabsf` is a call, the file also needs `#pragma nobuiltin`. Th
 compiler writes the two `nop`s in front of a divide itself, so the fix-ups do
 not add them.
 
+## A function followed within its padding
+
+gcc's functions start on 8 bytes and `ee-as` pads an object's `.text`. Some
+hand-written library routines start 4 past such a boundary, straight after the
+function before them. That function's file says `/* unpadded text */` on a line
+of its own (`g2cc` cuts `.text` at the end of the last function), and the piece
+that follows, named by its address, is linked 4-aligned (the Makefile drops
+splat's `.align 3` lines from it, as they count from the piece's start).
+
 ## What is never in a delay slot
 
 ee-gcc 2.96's `as` (and sometimes gcc) puts into a branch's delay slot things

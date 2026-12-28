@@ -1,4 +1,4 @@
-/* score 0, not placed: a lone instruction follows within the alignment of this object. */
+/* unpadded text */
 #include "common.h"
 
 /* hand-written: write back the data cache lines holding size bytes at address,

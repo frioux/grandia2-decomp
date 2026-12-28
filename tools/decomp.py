@@ -259,7 +259,12 @@ def add(binary, name, functions, join=True):
     address, body = lookup(functions, name)
     b = BY_NAME[binary]
     start = address - b.vram
-    end = (start + size_of(body) + 7) & ~7
+    end = start + size_of(body)
+    image = (ROOT / "disc" / ("main.rom" if binary == "main" else b.path)).read_bytes()
+    # hand-written code: the next function can follow inside what would be padding
+    unpadded = start % 8 != 0 or any(image[end:(end + 7) & ~7])
+    if not unpadded:
+        end = (end + 7) & ~7
     path = ROOT / f"config/{binary}.yaml"
     lines = path.read_text().splitlines(True)
     found = [(i, int(m.group(1), 16), m.group(2), m.group(3))
@@ -276,7 +281,7 @@ def add(binary, name, functions, join=True):
     if start > seg_start:
         new.append((seg_start, "asm", seg_name))
     previous = found[k - 1] if k else None
-    if join and start == seg_start and previous and previous[2] == "c":
+    if join and start % 8 == 0 and start == seg_start and previous and previous[2] == "c":
         c_name = previous[3]
     else:
         c_name = f"{address:X}"
@@ -290,6 +295,8 @@ def add(binary, name, functions, join=True):
     source.parent.mkdir(parents=True, exist_ok=True)
     if not source.exists():
         source.write_text('#include "common.h"\n')
+    if unpadded and (text := source.read_text()).find("/* unpadded text */\n") < 0:
+        source.write_text("/* unpadded text */\n" + text)
     print(f"{name}: write it in {source.relative_to(ROOT)}")
 
 
