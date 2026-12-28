@@ -2163,6 +2163,22 @@ def registered(text):
                 base = text[at + 2:end]
                 text = (text[:at + 1] + f"({{ register s32 b = {base}; b; }}) + ({{ {index}; }})" + text[last + 1:])
         at += 1
+    return members_in_registers(text)
+
+
+def members_in_registers(text):
+    """An element of an array that is a member, the same way."""
+    opening = re.compile(r"\(\(u8 \*\)&\(\(struct \{ struct \{ u8 b\[(\w+)\]; \} e\[1\]; \} \*\)(\w+)\)->e\[")
+    while m := opening.search(text):
+        depth, end = 1, m.end()
+        while end < len(text) and depth:
+            depth += (text[end] == "[") - (text[end] == "]")
+            end += 1
+        if depth or not text.startswith(")", end):
+            return text
+        new = f"(({{ register s32 b = {m[2]}; b; }}) + ({{ ({text[m.end():end - 1]}) * {m[1]}; }}))"
+        start = m.start() - 5 if text[:m.start()].endswith("(s32)") else m.start()
+        text = text[:start] + new + text[end + 1:]
     return text
 
 
