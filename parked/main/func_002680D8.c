@@ -1,11 +1,11 @@
-/* score 1675, 40 rows differ: 396 bytes against the disc's 424. */
+/* score 130, 40 rows differ: 396 bytes against the disc's 424. */
 #include "common.h"
 
 typedef struct N {
     u8 pad0[0x14];
     s16 attr;
     u8 pad16[2];
-    s32 flags;
+    u32 flags;
     u8 pad1C[0x10];
     struct N *next;
 } N;
@@ -26,7 +26,7 @@ typedef struct {
 } P;
 extern T *D_00BB8AFC;
 extern u32 D_002E6BD8;
-extern u16 D_002E6C20, D_002E6C24;
+extern s16 D_002E6C20, D_002E6C24;
 extern s32 D_002E7650;
 extern s32 D_008459C8;
 extern P *func_00267FF0(void);

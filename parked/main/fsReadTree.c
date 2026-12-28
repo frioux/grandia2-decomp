@@ -1,4 +1,4 @@
-/* levers best, score 2615. */
+/* levers best, score 2595. */
 #include "common.h"
 /* G: 8 */
 
@@ -160,9 +160,9 @@ s32 fsReadTree(s32 lba, s32 size, FsEntry *out) {
                     entry->name[1] = 0;
                 }
                 if (count == 1) {
-                    entry->name[2] = 0;
                     entry->name[1] = '.';
                     entry->name[0] = '.';
+                    entry->name[2] = 0;
                 }
                 entry++;
                 record += length;

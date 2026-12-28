@@ -1,4 +1,4 @@
-/* score 2412: the disc keeps the address of one mark string in a saved register and picks the other marks with movz. */
+/* score 2327: the disc keeps the address of one mark string in a saved register and picks the other marks with movz. */
 #include "common.h"
 
 /* G: 8 */
@@ -38,7 +38,7 @@ void func_002934A8(Menu *m) {
     char line[0x60];
     char blank[0x60];
     s32 column = 1;
-    s32 indent;
+    u8 indent;
     s32 half;
     s32 gap;
     s32 i;
@@ -52,7 +52,7 @@ void func_002934A8(Menu *m) {
     }
     window = m->window;
     box = m->box;
-    box->y = window->y + m->dy;
+    box->y = m->dy + window->y;
     box->x = window->x + m->dx;
     box->w = m->width;
     box->h = m->height;

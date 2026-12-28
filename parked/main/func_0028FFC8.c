@@ -1,4 +1,4 @@
-/* score 1590: the constants are kept in other registers and the stores come in another order. */
+/* score 1560: the constants are kept in other registers and the stores come in another order. */
 #include "common.h"
 /* G: 8 */
 
@@ -25,24 +25,24 @@ u32 *func_0028FFC8(u32 *packet, s32 x, s32 y, s32 width, s32 height, u8 ch) {
     packet[6] = 0;
     packet[7] = 0;
     packet[8] = 0xFF;
-    packet[9] = 0x40;
     packet[10] = 0x20;
-    packet[11] = 0x80;
+    packet[14] = 0xFFFFFF;
+    packet[9] = 0x40;
+    packet[17] = (row << 7) + 0x80;
     packet[12] = x0 << 4;
     packet[13] = y0 << 4;
-    packet[14] = 0xFFFFFF;
+    packet[11] = 0x80;
     packet[15] = 0;
     packet[16] = temp_new;
-    packet[17] = (row << 7) + 0x80;
     packet[18] = 0;
     packet[19] = 0;
     packet[20] = 0xFF;
+    packet[26] = 0xFFFFFF;
     packet[21] = 0xFF;
     packet[22] = 0xFF;
     packet[23] = 0x80;
     packet[24] = (x0 + width) << 4;
     packet[25] = (y0 + height) << 4;
-    packet[26] = 0xFFFFFF;
     packet[27] = 0;
     return packet + 28;
 }

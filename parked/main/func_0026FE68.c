@@ -1,4 +1,4 @@
-/* permuter best, score 6200 (it may carry permuter constructs). */
+/* permuter best, score 6015 (it may carry permuter constructs). */
 #include "common.h"
 
 typedef struct  {
@@ -21,16 +21,16 @@ s32 func_0026FE68(s32 width, s32 height, u8 *src, u8 *dst) {
     u8 out[0x100];
     s32 columns = width / 32;
     s32 rows = height / 16;
-    s32 x;
+    s16 x;
     s32 y;
     u32 cell;
     u8 (*new_var)[0x100];
     memset(in, 0, 0x100);
-    new_var = &in;
     memset(out, 0, 0x100);
+    new_var = &in;
     for (y = 0; y < rows; y++) {
         for (x = 0; x < columns; x++) {
-            cell = D_002E7F30[(y * columns) + x];
+            cell = D_002E7F30[(columns * y) + x];
             readBlock(*new_var, src, x, (short) y, 0x40);
             func_0026FC50(in, out);
             writeBlock(out, dst, cell, 0x100);

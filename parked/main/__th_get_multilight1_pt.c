@@ -1,4 +1,4 @@
-/* score 1687: the disc recomputes the light entry address for each group of fields and keeps the base and offset in saved registers. */
+/* score 1502: the disc recomputes the light entry address for each group of fields and keeps the base and offset in saved registers. */
 #include "common.h"
 
 typedef struct {
@@ -41,12 +41,12 @@ Packet *__th_get_multilight1_pt(s32 index, s32 kind) {
     packet = &D_00845C80[D_00845C78++];
     {
         Light *l = kind == 0x20 ? &D_002E73A8[index] : &D_002E7230[index];
-        packet->unk0 = l->unk28;
-        packet->unk4 = l->unk2C;
         packet->color = __th_get_pkt_rgb_pt(l->color[0], l->color[1], l->color[2]);
+        packet->unk4 = l->unk2C;
+        packet->unk0 = l->unk28;
         packet->unk10 = l->unk1C;
         packet->unk14 = l->unk20;
-        packet->unk18 = l->unk24;
+        { s32 tmp_ = l->unk24; packet->unk18 = tmp_; }
     }
     packet->unk8 = 1.0f;
     return packet;

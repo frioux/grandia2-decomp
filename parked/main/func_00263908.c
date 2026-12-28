@@ -1,4 +1,4 @@
-/* score 4135, 190 rows differ: 1620 bytes against the disc's 1624. */
+/* score 4115, 190 rows differ: 1620 bytes against the disc's 1624. */
 #include "common.h"
 
 typedef struct {
@@ -75,8 +75,8 @@ s32 func_00263908(Motion *m, s32 type, f32 t, void **prev, void **next) {
             }
             case 5: {
                 Mk5 *p = &((Mk5 *)m->data)[node];
-                count = p->count[idx];
                 keys = p->keys[idx];
+                count = p->count[idx];
                 break;
             }
             }

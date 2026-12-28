@@ -1,4 +1,4 @@
-/* score 26646: a compiling draft from the disc's code, not yet worked on. */
+/* score 22744: a compiling draft from the disc's code, not yet worked on. */
 #include "common.h"
 extern s32 func_00255940();
 extern s32 func_002604D8();
@@ -159,8 +159,8 @@ block_9:
         }
         M2C_FIELD(var_s1, s64 *, 0) = var_v0;
         M2C_FIELD(var_s1, s64 *, 8) = 0x47;
-        temp_s1_4 = var_s1 + 0x10;
         M2C_FIELD(temp_s1_4, s64 *, 8) = 0x1A;
+        temp_s1_4 = var_s1 + 0x10;
         M2C_FIELD(var_s1, s64 *, 0x10) = 1;
         temp_v1 = *(s32 *)0x40B820;
         temp_s1_5 = temp_s1_4 + 0x10;
@@ -191,9 +191,9 @@ block_15:
         func_00260808();
         var_a2 = 0;
         temp_f28 = (2048.0f - (f32) D_0040188C) + D_00401874;
+        temp_f27 = (2048.0f - (f32) D_00401890) + D_00401878;
         temp_f22 = D_0040187C / (f32) arg1;
         temp_f23 = D_00401880 / (f32) arg2;
-        temp_f27 = (2048.0f - (f32) D_00401890) + D_00401878;
         if (sp4 > 0) {
             temp_f29 = (f32) sp8;
             sp40 = sp8 << 8;
@@ -238,14 +238,14 @@ loop_19:
                 }
                 M2C_FIELD(&D_40A760, s64 *, -0x58A0) = (s64) ((0x10000000 << 0x20) | 2);
                 M2C_FIELD(&D_40A760, s64 *, 8) = 0xE;
-                temp_s1_11 = &D_40A760 + 0x10;
                 M2C_FIELD(temp_s1_11, s64 *, 8) = 0x3F;
                 M2C_FIELD(&D_40A760, s64 *, 0x10) = 0;
                 temp_s1_12 = temp_s1_11 + 0x10;
-                M2C_FIELD(temp_s1_11, s64 *, 0x10) = (s64) (sp28 | (sp30 | ((sp10 >> 0x20) << 0xE)) | (0x8500 << 0x13));
-                M2C_FIELD(temp_s1_12, s64 *, 8) = 6;
                 temp_s1_13 = temp_s1_12 + 0x10;
+                temp_s1_11 = &D_40A760 + 0x10;
+                M2C_FIELD(temp_s1_11, s64 *, 0x10) = (s64) (sp28 | (sp30 | ((sp10 >> 0x20) << 0xE)) | (0x8500 << 0x13));
                 M2C_FIELD(temp_s1_12, s64 *, 0x10) = (s64) ((0xC0AE4000 << 0x20) | 1);
+                M2C_FIELD(temp_s1_12, s64 *, 8) = 6;
                 M2C_FIELD(temp_s1_13, s64 *, 8) = (s64) ((((0x4134 << 0x10) | 0x1341) << 0x10) | 0x3413);
                 temp_s1_14 = temp_s1_13 + 0x10;
                 M2C_FIELD(temp_s1_13, s32 *, 0x10) = func_00255940(sp30, 0x3F000000);
@@ -253,10 +253,10 @@ loop_19:
                 M2C_FIELD(temp_s1_14, s32 *, 8) = 0;
                 M2C_FIELD(temp_s1_14, s32 *, 0xC) = 0;
                 temp_s1_15 = temp_s1_14 + 0x10;
-                M2C_FIELD(temp_s1_14, s32 *, 0x10) = (s32) *(s32 *)0x40B7E0;
                 M2C_FIELD(temp_s1_15, s32 *, 4) = (s32) M2C_FIELD(&D_40B7E0, s32 *, 4);
                 M2C_FIELD(temp_s1_15, s32 *, 8) = (s32) M2C_FIELD(&D_40B7E0, s32 *, 8);
                 M2C_FIELD(temp_s1_15, s32 *, 0xC) = (s32) M2C_FIELD(&D_40B7E0, s32 *, 0xC);
+                M2C_FIELD(temp_s1_14, s32 *, 0x10) = (s32) *(s32 *)0x40B7E0;
                 temp_s1_16 = temp_s1_15 + 0x10;
                 M2C_FIELD(temp_s1_15, s32 *, 0x10) = func_00255940(M2C_BITWISE(s64, (temp_f28 + (temp_f26 * 16.0f * temp_f22))));
                 M2C_FIELD(temp_s1_16, s32 *, 4) = func_00255940(M2C_BITWISE(s64, (temp_f27 + ((f32) var_s3 * temp_f23 * temp_f29))));
@@ -283,19 +283,19 @@ block_29:
                 M2C_FIELD(temp_s1_17, s32 *, 0xC) = 0;
                 temp_s1_18 = temp_s1_17 + 0x10;
                 M2C_FIELD(temp_s1_17, s32 *, 0x10) = (s32) M2C_FIELD(&D_40B7E0, s32 *, 0x10);
-                temp_f21 = temp_f28 + (temp_f26 * 16.0f * temp_f22);
                 M2C_FIELD(temp_s1_18, s32 *, 4) = (s32) M2C_FIELD(&D_40B7E0, s32 *, 0x14);
                 M2C_FIELD(temp_s1_18, s32 *, 8) = (s32) M2C_FIELD(&D_40B7E0, s32 *, 0x18);
                 M2C_FIELD(temp_s1_18, s32 *, 0xC) = (s32) M2C_FIELD(&D_40B7E0, s32 *, 0x1C);
                 temp_s1_19 = temp_s1_18 + 0x10;
                 M2C_FIELD(temp_s1_18, s32 *, 0x10) = func_00255940(M2C_BITWISE(s64, (temp_f21 + (temp_f22 * 16.0f))));
+                temp_f21 = temp_f28 + (temp_f26 * 16.0f * temp_f22);
                 temp_f20 = temp_f27 + ((f32) var_s3 * temp_f23 * temp_f29);
-                temp_v0_4 = func_00255940(M2C_BITWISE(s64, temp_f20));
                 M2C_FIELD(temp_s1_19, s32 *, 8) = temp_s4;
-                M2C_FIELD(temp_s1_19, s32 *, 0xC) = 0;
                 M2C_FIELD(temp_s1_19, s32 *, 4) = temp_v0_4;
                 temp_s1_20 = temp_s1_19 + 0x10;
                 M2C_FIELD(temp_s1_19, s32 *, 0x10) = func_00255940(0x3F000000);
+                temp_v0_4 = func_00255940(M2C_BITWISE(s64, temp_f20));
+                M2C_FIELD(temp_s1_19, s32 *, 0xC) = 0;
                 M2C_FIELD(temp_s1_20, s32 *, 8) = 0;
                 M2C_FIELD(temp_s1_20, s32 *, 4) = sp40;
                 M2C_FIELD(temp_s1_20, s32 *, 0xC) = 0;
@@ -326,8 +326,8 @@ block_35:
                     var_f12_2 = 0x41800000;
                 }
                 M2C_FIELD(temp_s1_22, s32 *, 0x10) = func_00255940(var_f12_2);
-                M2C_FIELD(temp_s1_23, s32 *, 8) = 0;
                 M2C_FIELD(temp_s1_23, s32 *, 4) = sp40;
+                M2C_FIELD(temp_s1_23, s32 *, 8) = 0;
                 M2C_FIELD(temp_s1_23, s32 *, 0xC) = 0;
                 temp_s1_24 = temp_s1_23 + 0x10;
                 M2C_FIELD(temp_s1_23, s32 *, 0x10) = (s32) M2C_FIELD(&D_40B7E0, s32 *, 0x30);
@@ -354,8 +354,8 @@ block_35:
         M2C_FIELD(&D_40A760, s64 *, -0x58A0) = (s64) ((0x10000000 << 0x20) | 0x8001);
         M2C_FIELD(&D_40A760, s64 *, 8) = 0xE;
         temp_s1_26 = &D_40A760 + 0x10;
-        M2C_FIELD(temp_s1_26, s64 *, 8) = 0x7F;
         M2C_FIELD(&D_40A760, s64 *, 0x10) = 0;
+        M2C_FIELD(temp_s1_26, s64 *, 8) = 0x7F;
         func_002604D8(&D_40A760);
         ; /* m2c: not converted */
         func_00260808();

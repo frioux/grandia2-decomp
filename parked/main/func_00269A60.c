@@ -28,8 +28,8 @@ void func_00269A60(u16 x0, u16 x1, u16 y0, u16 y1) {
     D_0084598E = y0;
     D_00845992 = y1;
     D_0084598C = x0;
-    D_00845990 = x1;
     packet[1] = 0xE;
+    D_00845990 = x1;
     rect[0] = left | (right << 16);
     packet[3] = 0x40;
     func_002610E8(packet, 2);

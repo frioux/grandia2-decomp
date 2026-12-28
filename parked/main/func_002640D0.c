@@ -21,12 +21,12 @@ void func_002640D0(s32 *mode, Sprite *sprite, s32 half) {
         packet[0] = (loops | (((u64) 1) << 15)) | (((u64) 1) << 60);
     }
     packet[1] = 0xE;
+    packet[5] = 0x3B;
     packet[3] = 0x47;
     packet[2] = 0x5000D;
-    packet[5] = 0x3B;
-    color[1] = 0x80;
-    color[0] = (half) ? (0) : (0x80);
     packet[7] = 0x1A;
+    color[0] = (half) ? (0) : (0x80);
+    color[1] = 0x80;
     packet[6] = 1;
     do {
     }

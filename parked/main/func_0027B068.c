@@ -1,4 +1,4 @@
-/* score 2054: register allocation of the DMA setup and the constants of the fill loop differ. */
+/* score 1369: register allocation of the DMA setup and the constants of the fill loop differ. */
 #include "common.h"
 /* G: 8 */
 
@@ -73,8 +73,8 @@ void func_0027B068(void) {
             if (size > 0x40000) {
             size = 0x40000;
         }
-            D_01140700.size = size;
             D_01140700.destination = D_004017A0->buffer;
+            D_01140700.size = size;
             D_01140700.mode = 0;
             D_00401A40 = SifSetDma(&D_01140700, 1);
             do {

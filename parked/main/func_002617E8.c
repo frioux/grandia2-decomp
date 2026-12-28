@@ -26,8 +26,8 @@ s32 func_002617E8(Vertex *v) {
             }
         } else if (dx <= -3.0f) {
             while (u - x <= -3.0f) {
-                u += 5.12f;
                 v[-1].x = u;
+                u += 5.12f;
             }
         }
         if (dy >= 3.0f) {
@@ -37,8 +37,8 @@ s32 func_002617E8(Vertex *v) {
             }
         } else if (dy <= -3.0f) {
             while (t - y <= -3.0f) {
-                t += 5.12f;
                 v[-1].y = t;
+                t += 5.12f;
             }
         }
         return 1;
