@@ -1,4 +1,4 @@
-/* score 160 - near miss, registers or instruction order differ */
+/* score 110 - near miss, the zero field store and one float register */
 #include "common.h"
 
 typedef struct  {
@@ -20,7 +20,6 @@ void func_00232F68(S232BD8Vec *a, S232BD8Vec *b, S232BD8Vec *c, s32 color) {
     S232BD8Vec *verts = (S232BD8Vec *) (colors + 4);
     prim.verts = (S232BD8Vec *) (colors + 4);
     prim.colors = colors;
-    prim.unk8 = 0;
     colors[0] = color;
     colors[1] = color;
     colors[2] = color;
