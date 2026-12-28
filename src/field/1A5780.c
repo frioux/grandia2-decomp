@@ -9,9 +9,9 @@ typedef struct {
 
 extern Member *D_0023A360;
 
-void func_001A5318(s32 kind, s32 value, s32 row);
+void MenuDrawSetSkill(s32 kind, s32 value, s32 row);
 
-void func_001A5780(s32 member, s32 row, s32 count) {
+void MenuDrawMemberSets(s32 member, s32 row, s32 count) {
     s32 i;
     s32 n;
     Member *m = &D_0023A360[member];
@@ -25,6 +25,6 @@ void func_001A5780(s32 member, s32 row, s32 count) {
     }
     for (i = 0; i < n; i++) {
         Member *p = m;
-        func_001A5318(m->kind[i], p->value[i], row++);
+        MenuDrawSetSkill(m->kind[i], p->value[i], row++);
     }
 }

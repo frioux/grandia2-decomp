@@ -6,7 +6,7 @@ f32 func_00214870(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void func_00185A18(f32 *in, f32 *out) {
+void VecSnapToAxisF(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];
@@ -44,8 +44,8 @@ extern u16 D_00236E0E; /* that message's id */
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void func_00191D40(void);
-void func_00191D70(void);
+void MsgFrameUpdate(void);
+void MsgFrameDraw(void);
 
 typedef struct {
     u8 pad0[2];
@@ -65,8 +65,8 @@ extern s32 D_00236B4C; /* row */
 extern s32 D_00236B50; /* first listed */
 extern s32 D_00236B54; /* cursor line */
 extern s32 D_2465F0[];
-extern Motion *func_0019C2C0(s32);
-extern s32 func_0019C2F8(void);
+extern Motion *SndGetEmitter(s32);
+extern s32 SndGetEmitterCount(void);
 
 static __inline__ s32 Listed(s32 index, s32 count) {
     return index < count;
@@ -119,7 +119,7 @@ void DebugMotionPage(void) {
             break;
         }
     }
-    count = func_0019C2F8();
+    count = SndGetEmitterCount();
     DebugPuts(0x20003, STR_0023DDF8);
     DebugPrintf(0xF0003, STR_0023DE08, count);
     DebugPuts((D_00236B54 + 4) | 0x10000, STR_0023DE18);
@@ -129,7 +129,7 @@ void DebugMotionPage(void) {
     for (i = 0; i < 4 && Listed(D_00236B50 + i, count); i++) {
         s32 line = i * 5 + 7;
 
-        motion = func_0019C2C0(D_00236B50 + i);
+        motion = SndGetEmitter(D_00236B50 + i);
         if (motion != NULL) {
             (*(void (**)(s16, s32 *))0x10222C)(motion->id, D_2465F0);
             DebugPrintf(line | 0x20000, STR_0023DE40, D_00236B50 + i);

@@ -79,16 +79,16 @@ void MsgNewLine(void);
 void MsgSystemBox(void);
 void MsgNextSpeaker();
 void MsgArrowShow(u16 kind, u16 where);
-void func_001925E8(s32 value);
-void func_00192600(s32 value);
+void SaveWordAdd(s32 value);
+void SaveWordSub(s32 value);
 void func_00193978(void);
 void func_001952A0(void);
 u8 *func_001953A0(u8 *p);
 void func_00195518(void);
-void func_0019DE98(u8, u8, u8);
-void func_0019E508(u8, u8);
-void func_0019F220(DigitDraw *draw);
-void func_001A08A8(s32, s32, s32);
+void SndSetBankVolume(u8, u8, u8);
+void SndSetLoop(u8, u8);
+void TextDrawAtCursor(DigitDraw *draw);
+void TextFill(s32, s32, s32);
 s32 func_001B7058(s32 value, u8 *digits, s32 size);
 ActorAnim *func_001E3AC8(s32 actor);
 void func_001E4248(s16 actor);
@@ -205,10 +205,10 @@ void MsgPageCode(u8 code, u16 next) {
             SaveWordToVar();
             break;
         case 1:
-            func_001925E8(number[0]);
+            SaveWordAdd(number[0]);
             break;
         case 2:
-            func_00192600(number[0]);
+            SaveWordSub(number[0]);
             break;
         case 3: {
             s32 i;
@@ -221,12 +221,12 @@ void MsgPageCode(u8 code, u16 next) {
                     draw.layer = 0;
                     digit[0] = digits[i] + 0x30;
                     draw.text = digit;
-                    func_0019F220(&draw);
+                    TextDrawAtCursor(&draw);
                 } else if (gBoxes[1].kind != 0xFF) {
                     draw.layer = 1;
                     digit[0] = digits[i] + 0x30;
                     draw.text = digit;
-                    func_0019F220(&draw);
+                    TextDrawAtCursor(&draw);
                 }
                 gWin.x += 0x18;
             }
@@ -296,10 +296,10 @@ void MsgPageCode(u8 code, u16 next) {
             SndSetVolume(gChannels[arg[1]].handle, arg[2], arg[3]);
             break;
         case 1:
-            func_0019DE98(arg[1], arg[2], arg[3]);
+            SndSetBankVolume(arg[1], arg[2], arg[3]);
             break;
         case 2:
-            func_0019E508(arg[1], arg[2] & 1);
+            SndSetLoop(arg[1], arg[2] & 1);
             break;
         }
         break;
@@ -333,8 +333,8 @@ void MsgPageCode(u8 code, u16 next) {
             }
         }
         if (arg[0] != 0x20 && arg[0] != 0) {
-            func_001A08A8(D_00236E78, 0, 0x20000);
-            func_001A08A8(D_00236E7C, 0, 0x2000);
+            TextFill(D_00236E78, 0, 0x20000);
+            TextFill(D_00236E7C, 0, 0x2000);
         }
         if (arg[0] == 0) {
             func_00195518();
@@ -410,7 +410,7 @@ void MsgPageCode(u8 code, u16 next) {
 
             p = MsgReadU16(p, &value[0]);
             sdGetStatus(gChannels[arg[0]].handle, &stream);
-            if (func_00192360(0x8CA)) {
+            if (ScriptFlagTest(0x8CA)) {
                 if (!((f32)(stream.position * 1.2) < value[0])) {
                     break;
                 }

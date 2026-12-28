@@ -1,33 +1,21 @@
 #include "common.h"
+#include "field_msg.h"
 #include "sd.h"
 
-typedef struct {
-    u8 pad0[4];
-    s16 handle;
-    u8 pad6[6];
-    u16 flags;
-    u8 padE[0x5E];
-} Entry;
-
-typedef struct {
-    s32 count;
-    Entry *entries;
-} Table;
-
-extern Table D_00237238;
+extern SndManager D_00237238;
 
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 
 #define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
 
-void func_0019D0D0(void) {
+void SndRestoreEmitters(void) {
     s32 i;
-    s32 n = D_00237238.count;
+    s32 n = D_00237238.emitterCount;
     u8 unused[0x20]; /* the frame has room for it */
     SdStatus status;
 
     for (i = 0; i < n; i++) {
-        Entry *e = &D_00237238.entries[i];
+        SndEmitter *e = &D_00237238.emitters[i];
 
         if ((e->flags & 1) && e->handle != -1) {
             sdGetStatus(e->handle, &status);

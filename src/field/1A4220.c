@@ -7,14 +7,14 @@ extern s32 D_002397E0;
 extern u8 gFieldMenuOpen;
 extern u8 *D_0023A368;
 
-void func_001A4190(s32 arg0, s32 arg1);
+void MenuDrawItemDescription(s32 arg0, s32 arg1);
 void func_001A00D8(TextRender *render, s32 length);
 
-void func_001A4220(s32 bank, s32 index) {
-    func_001A4190(D_00237398[bank * 256 + index], 0);
+void MenuDrawListedItemDescription(s32 bank, s32 index) {
+    MenuDrawItemDescription(D_00237398[bank * 256 + index], 0);
 }
 
-void func_001A4248(s32 row, s32 page) {
+void MenuDrawItemHelp(s32 row, s32 page) {
     TextRender r;
     u8 *entry = D_0023A368;
 

@@ -138,8 +138,8 @@ extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
-s32 func_00192360(s32 flag);
-SndManager *func_0019C260(void);
+s32 ScriptFlagTest(s32 flag);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
@@ -191,7 +191,7 @@ void func_001A0548(void) {
     if (gFieldShopOpen != 0) {
         return;
     }
-    do {
+    do { /* matching quirk */
     }
     while (0);
     (*((s32 (**)(s32)) 0x100A68))(0);
@@ -250,7 +250,7 @@ void func_001A0548(void) {
             draw.pos.x = v[0].x;
             v[3].x += 504.0f;
             draw.pos.y = v[0].y;
-            if (func_00192360(0x8DF)) {
+            if (ScriptFlagTest(0x8DF)) {
                 icons.icon[1].frame = frame + 2;
             } else {
                 icons.icon[1].frame = frame + 6;

@@ -19,8 +19,8 @@ extern Pad *D_00239834;
 extern Member *D_0023A360;
 
 void MsgPlaySound(s32 sound);
-void func_001A5040(s32 id, s32 line);
-void func_001A5780(s32 id, s32 line, s32 kind);
+void MenuDrawEquipment(s32 id, s32 line);
+void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 void func_001BFDD0(void);
 void func_001C0000(s32 a, s32 b, s32 c);
 void func_001C00E0(s32 a, s32 b, s32 c);
@@ -92,10 +92,10 @@ void func_001A7160(void) {
                     m = D_0023A360;
                     m += id;
                     if (tab == 0) {
-                        func_001A5040(id, 0xE);
+                        MenuDrawEquipment(id, 0xE);
                     }
                     if (tab == 1) {
-                        func_001A5780(id, 0xE, m->unk4C);
+                        MenuDrawMemberSets(id, 0xE, m->unk4C);
                     }
                     func_001C00E0(1, 3, 2);
                     func_001C0000(1, 2, 1);
@@ -112,10 +112,10 @@ void func_001A7160(void) {
             if (D_00239834->pressed & 0xC0) {
                 MsgPlaySound(1);
                 if (tab == 0) {
-                    func_001A5040(id, 0xE);
+                    MenuDrawEquipment(id, 0xE);
                 }
                 if (tab == 1) {
-                    func_001A5780(id, 0xE, m->unk4C);
+                    MenuDrawMemberSets(id, 0xE, m->unk4C);
                 }
             }
         }

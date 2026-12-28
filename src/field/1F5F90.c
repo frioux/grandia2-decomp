@@ -63,7 +63,7 @@ extern f32 func_00214760(Vec4 *, Vec4 *);
 extern void func_001F57E0(Model *, s32, f32);
 extern void func_001DA0C0(Actor *);
 extern void MsgRequest(u16, s32);
-extern s32 func_00192360(s32);
+extern s32 ScriptFlagTest(s32);
 extern s32 func_001DA1E0(f32 *);
 
 /* the nearest actor the leader is touching that has something to say */
@@ -163,7 +163,7 @@ void FieldTalk(void) {
             D_0023A358[0x22] &= 0xFE;
             func_001CEE38(0);
         }
-    } else if (gFieldTalkActor != NULL && func_00192360(0x8F0) == 0 && !(D_00236CC2 & 2) && gFieldTalkTurning != 0) {
+    } else if (gFieldTalkActor != NULL && ScriptFlagTest(0x8F0) == 0 && !(D_00236CC2 & 2) && gFieldTalkTurning != 0) {
         gFieldTalkTurning = func_001DA1E0(gFieldTalkActor->model->position);
     }
 }

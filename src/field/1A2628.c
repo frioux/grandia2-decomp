@@ -16,7 +16,7 @@ extern Entry D_00239930[];
 extern Entry D_00239960[];
 extern Entry D_00239978[];
 
-void func_001A08A8(s32 texture, s32 value, s32 size);
+void TextFill(s32 texture, s32 value, s32 size);
 void func_001A2048(Menu *menu);
 
 static inline s32 button_offset1(s32 i) {
@@ -27,10 +27,10 @@ static inline s32 button_offset2(s32 i) {
     return (i + 6) * 0x2C;
 }
 
-void func_001A2628(void) {
+void MenuSetupStatusLabels(void) {
     s32 i;
 
-    func_001A08A8(D_00236E78, 0, 0x20000);
+    TextFill(D_00236E78, 0, 0x20000);
     for (i = 0; i < 4; i++) {
         (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + i * 0x2C, D_00236E78, 0x8902, 0x200, 0x80);
         (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239930[i], D_00236E84 + i * 0x2C, 0x88100000 + i, 0x40800000);

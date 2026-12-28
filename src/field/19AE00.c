@@ -3,7 +3,7 @@
 extern void MsgRequest(u16, s32);
 extern u16 D_00237190;
 
-void func_0019AE00(void) {
+void PartyPickRunMessage(void) {
     if (D_00237190 != 0) {
         MsgRequest(D_00237190, 0);
         D_00237190 = 0;
@@ -36,15 +36,15 @@ extern s8 D_0023718C;
 Actor *func_001D5238(u8 index);
 Party *func_001FCDD8();
 void *func_0020DDB8(u8 index);
-void func_0019B038(s32 state, void *pose, void *effect);
-void func_0019B2A0(s32 state, void *pose, void *effect);
-void func_0019B540(s32 state, void *pose, void *effect);
-void func_0019B7E8(s32 state, void *pose, void *effect);
-void func_0019B988(s32 state, void *pose, void *effect);
+void PartyPickMotionA(s32 state, void *pose, void *effect);
+void PartyPickMotionB(s32 state, void *pose, void *effect);
+void PartyPickMotionC(s32 state, void *pose, void *effect);
+void PartyPickMotionD(s32 state, void *pose, void *effect);
+void PartyPickMotionE(s32 state, void *pose, void *effect);
 
 /* Runs the motion of each of the four members on the screen. The first call
  * starts them over. */
-void func_0019AE38(Screen *screen) {
+void PartyPickAnimate(Screen *screen) {
     s32 state;
     s32 i;
     Party *party;
@@ -68,19 +68,19 @@ void func_0019AE38(Screen *screen) {
             if (pose != 0 && effect != 0) {
                 switch (who) {
                 case 1:
-                    func_0019B038(state, pose, effect);
+                    PartyPickMotionA(state, pose, effect);
                     break;
                 case 2:
-                    func_0019B2A0(state, pose, effect);
+                    PartyPickMotionB(state, pose, effect);
                     break;
                 case 4:
-                    func_0019B540(state, pose, effect);
+                    PartyPickMotionC(state, pose, effect);
                     break;
                 case 5:
-                    func_0019B7E8(state, pose, effect);
+                    PartyPickMotionD(state, pose, effect);
                     break;
                 case 6:
-                    func_0019B988(state, pose, effect);
+                    PartyPickMotionE(state, pose, effect);
                     break;
                 }
             }

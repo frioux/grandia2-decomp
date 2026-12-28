@@ -5,23 +5,23 @@ extern void MsgSoundState();
 extern void MsgUpdate();
 extern void MsgScriptTick();
 extern void func_00191CC8();
-extern void func_00194118();
+extern void MsgHighlightClear();
 extern s32 func_00208B40(s32);
 extern s32 D_00236E20;
 
-void func_00191D40(void) {
+void MsgFrameUpdate(void) {
     MsgScriptTick();
     MsgUpdate();
     MsgPageDismiss();
     MsgSoundState();
 }
 
-void func_00191D70(void) {
-    func_00194118();
+void MsgFrameDraw(void) {
+    MsgHighlightClear();
     func_00191CC8();
 }
 
-void func_00191D90(void) {
+void MsgBufferAlloc(void) {
     if (D_00236E20 == 0) {
         D_00236E20 = func_00208B40(0x400);
     }

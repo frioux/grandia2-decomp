@@ -4,11 +4,11 @@
 extern SndManager D_00237238;
 extern s32 D_00246748;
 
-void func_0019C5F8(void);
+void SndLimitClear(void);
 
-void func_0019C9F8(void) {
-    D_00237238.count = 0x40;
+void SndManagerReset(void) {
+    D_00237238.slotCount = 0x40;
     D_00246748 = 1;
-    D_00237238.unk0 = 0;
-    func_0019C5F8();
+    D_00237238.emitterCount = 0;
+    SndLimitClear();
 }

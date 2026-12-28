@@ -12,7 +12,7 @@
 
 M2C_UNK DrawSprite2D(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_001A4E50(s16, s32);                    /* extern */
-M2C_UNK func_001A50D0(s8, u16);                     /* extern */
+M2C_UNK MenuDrawSkillName(s8, u16);                     /* extern */
 M2C_UNK func_001B8C08();                            /* extern */
 M2C_UNK func_001B9518(f32 *, s32, s32, s8);         /* extern */
 M2C_UNK func_001B97F0(s32, f32, f32);               /* extern */
@@ -202,7 +202,7 @@ void func_001AE5A0(void) {
                 func_001A4E50(M2C_FIELD(temp_fp, s16 *, 0x4A), temp_s5 - 6);
             } else {
                 temp_v1_3 = D_0023A380 + ((temp_s7 * 0x18) + 0x18) + (temp_s5 * 4);
-                func_001A50D0(M2C_FIELD(temp_v1_3, s8 *, 0), M2C_FIELD(temp_v1_3, u16 *, 2));
+                MenuDrawSkillName(M2C_FIELD(temp_v1_3, s8 *, 0), M2C_FIELD(temp_v1_3, u16 *, 2));
             }
         } else if (D_002373E4 & 0x80) {
             D_002373E4 = (D_002373E4 & 0xFFFFFF7F) | 0x40;

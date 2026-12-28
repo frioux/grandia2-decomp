@@ -28,8 +28,8 @@ static inline void channelStop(s32 channel) {
     SndSlot *slot;
 
     if (gChannels[channel].handle != -1) {
-        slot = &func_0019C260()->slots[gChannels[channel].handle];
-        if (slot->unk4 != 0 && slot->sound == gChannels[channel].sound) {
+        slot = &SndGetManager()->slots[gChannels[channel].handle];
+        if (slot->state != 0 && slot->sound == gChannels[channel].sound) {
             SndFree(gChannels[channel].handle);
             gChannels[channel].handle = -1;
             gChannels[channel].sound = -1;

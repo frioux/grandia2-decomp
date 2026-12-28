@@ -9,11 +9,11 @@ extern s32 D_00236E78;
 extern s32 D_00236E80;
 extern u8 D_00236DF8[];
 
-void func_001A08A8(s32 texture, s32 value, s32 size);
-void func_001A0908(u16 code, s32 stride, s32 x, s32 y);
-s32 func_0019EBB8(u16 code);
-void func_0019EBC8(u16 *code, s32 *left, s32 *right);
-void func_0019EEA0(TextRender *render);
+void TextFill(s32 texture, s32 value, s32 size);
+void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
+s32 FontIsHalfWidth(u16 code);
+void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
+void TextUploadRect(TextRender *render);
 
 void func_001A00D8(TextRender *render, s32 length) {
     u8 unused[80];
@@ -31,12 +31,12 @@ void func_001A00D8(TextRender *render, s32 length) {
     u8 *q = p;
 
     if (D_00237292 & 2) {
-        func_001A08A8(D_00236E80, 0, render->stride * 0x30);
+        TextFill(D_00236E80, 0, render->stride * 0x30);
     } else {
-        func_001A08A8(D_00236E78, 0, render->stride * 0x30);
+        TextFill(D_00236E78, 0, render->stride * 0x30);
     }
     if (p == NULL) {
-        func_0019EEA0(render);
+        TextUploadRect(render);
         return;
     }
     while (p[0] == 0x20 && p[1] < 0xF0) {
@@ -68,8 +68,8 @@ void func_001A00D8(TextRender *render, s32 length) {
                 }
             }
             code = c;
-            func_0019EBC8(&code, &left, &right);
-            D_00236DF8[0] = func_0019EBB8(code);
+            FontGlyphMargins(&code, &left, &right);
+            D_00236DF8[0] = FontIsHalfWidth(code);
             if (code == 0x20) {
                 if (column <= 0xEF) {
                     wrap = count & 0xFF;
@@ -132,8 +132,8 @@ void func_001A00D8(TextRender *render, s32 length) {
                 }
             }
             code = c;
-            func_0019EBC8(&code, &left, &right);
-            D_00236DF8[0] = func_0019EBB8(code);
+            FontGlyphMargins(&code, &left, &right);
+            D_00236DF8[0] = FontIsHalfWidth(code);
             if (count >= wrap) {
                 if (column <= 0xEF) {
                     column = 0xF0;
@@ -150,9 +150,9 @@ void func_001A00D8(TextRender *render, s32 length) {
                         column -= left;
                     }
                     if (D_00237292 & 2) {
-                        func_001A0908(code, render->stride, column * 0xC + render->x, 0);
+                        FontDrawGlyph(code, render->stride, column * 0xC + render->x, 0);
                     } else {
-                        func_001A0908(code, render->stride, column + row * 0xC, 0);
+                        FontDrawGlyph(code, render->stride, column + row * 0xC, 0);
                     }
                     if (D_00236DF8[0] == 0) {
                         width = left + right;
@@ -182,5 +182,5 @@ void func_001A00D8(TextRender *render, s32 length) {
     if (D_00237292 & 2) {
         render->x = 0;
     }
-    func_0019EEA0(render);
+    TextUploadRect(render);
 }

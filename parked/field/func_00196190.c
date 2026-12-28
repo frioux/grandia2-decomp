@@ -144,8 +144,8 @@ extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
-s32 func_00192360(s32 flag);
-SndManager *func_0019C260(void);
+s32 ScriptFlagTest(s32 flag);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
@@ -156,9 +156,9 @@ extern u16 D_00236EA4;
 extern u8 *D_0023A358;
 
 void MsgReset(void);
-void func_00191D90(s32 size);
-s32 func_0019EBB8(u16 code);
-void func_0019EBC8(u16 *code, s32 *left, s32 *right);
+void MsgBufferAlloc(s32 size);
+s32 FontIsHalfWidth(u16 code);
+void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
 
 void func_00196190(u8 *text, s32 length) {
     u16 code;
@@ -201,9 +201,9 @@ void func_00196190(u8 *text, s32 length) {
                     p++;
                     code += (*p) << 8;
                 }
-                D_00236DF8 = func_0019EBB8(code);
+                D_00236DF8 = FontIsHalfWidth(code);
                 p++;
-                func_0019EBC8(&code, &left, &right);
+                FontGlyphMargins(&code, &left, &right);
                 if (D_00236DF8 == 0) {
                     s32 left;
                     step = (left + right) + 3;
@@ -251,7 +251,7 @@ void func_00196190(u8 *text, s32 length) {
     }
     while (0);
     size = top | ((((width < width2) ? (width2) : (width)) - 1) & 0x1FFF);
-    func_00191D90(size);
+    MsgBufferAlloc(size);
     (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E20, 0, 0x400);
     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20, &head, 2);
     (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 2, &size, 2);

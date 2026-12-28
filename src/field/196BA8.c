@@ -1,8 +1,8 @@
 #include "common.h"
 #include "field_msg.h"
 
-f32 func_00196BA8(void *arg0, void *arg1) {
-    return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8));
+f32 VecDotB(f32 *a, f32 *b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
 f32 func_00214870(f32 x);

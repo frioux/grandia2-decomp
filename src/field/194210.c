@@ -33,7 +33,7 @@ s32 MsgReadChar(u16 *c, u16 *next);
 void MsgBoxTextClear();
 void MsgPageCode(u8 code, u16 next);
 u8 *func_0019F308(TextDraw *draw);
-u8 *func_0019F500(TextDraw *draw, s32 small);
+u8 *TextDrawPage(TextDraw *draw, s32 small);
 
 /*
  * Lays out page text from D_00236E24 until the step is over: one character
@@ -76,7 +76,7 @@ void MsgLayout(void) {
             if (D_00236E8E || (gWin.flags & 0x3000)) {
                 D_00236E24 -= length;
                 draw.text = D_00236E24;
-                D_00236E24 = func_0019F500(&draw, 0);
+                D_00236E24 = TextDrawPage(&draw, 0);
             } else if ((gWin.flags & WIN_CHOICE) || (gWin.flags & WIN_EVENT)) {
                 if (gWin.flags & WIN_EVENT) {
                     if (D_00236E8C) {
@@ -88,7 +88,7 @@ void MsgLayout(void) {
                 gWin.flags &= ~WIN_PAGE_DONE;
                 D_00236E24 -= length;
                 draw.text = D_00236E24;
-                D_00236E24 = func_0019F500(&draw, 1);
+                D_00236E24 = TextDrawPage(&draw, 1);
             } else {
                 D_00236E24 -= length;
                 draw.text = D_00236E24;

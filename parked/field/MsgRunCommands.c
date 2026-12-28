@@ -145,8 +145,8 @@ extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
-s32 func_00192360(s32 flag);
-SndManager *func_0019C260(void);
+s32 ScriptFlagTest(s32 flag);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s16 sound);
 void SndPlay(s32 handle, s16 sound);
 void SndSetVolume(s32 handle, s32 volume, s32 time);
@@ -268,22 +268,22 @@ u32 ScriptVarRead(u8 width, u16 offset);
 void ScriptVarWrite(u8 width, u16 offset, u32 value);
 void ScriptVarClear(s8 arg);
 u8 *MsgVarCommand(u8 *p, s32 width);
-void func_00192308(s32 flag, s32 value);
-void func_001925E8(s32 arg);
-void func_00192600(s32 arg);
+void ScriptFlagSet(s32 flag, s32 value);
+void SaveWordAdd(s32 arg);
+void SaveWordSub(s32 arg);
 void MsgChoiceBegin(void);
 void MsgPageEnd(void);
-void func_001956E8(s32 arg);
+void MsgTextClear(s32 arg);
 void MsgSkipPage(s32 arg);
-void func_0019A870(MsgShopArgs *args);
+void PartyPickOpen(MsgShopArgs *args);
 void func_0019A9F8(MsgShopArgs *args);
-void func_0019DE98(u8 a, u8 b, u8 c);
-void func_0019E508(u8 a, s32 b);
-void func_0019EAD8(s32 arg);
-void func_0019EB10(s32 arg);
-void func_001A08A8(s32 a, s32 b, s32 c);
+void SndSetBankVolume(u8 a, u8 b, u8 c);
+void SndSetLoop(u8 a, s32 b);
+void TextClear(s32 arg);
+void TextUpload(s32 arg);
+void TextFill(s32 a, s32 b, s32 c);
 void func_001A1E50(s32 arg);
-void func_001A2628(void);
+void MenuSetupStatusLabels(void);
 void func_001A3E50(s32 a);
 void func_001B74A8(s32 arg);
 void func_001B7E70(void);
@@ -349,12 +349,12 @@ void MsgRunCommands(void) {
                     w[1] = w[0] & 0x1FFF;
                     b[1] = flag;
                     if (flag != 0) {
-                        if (func_00192360(w[1]) == 0) {
+                        if (ScriptFlagTest(w[1]) == 0) {
                             D_00236E24 -= 4;
                             return;
                         }
                     } else
-                        if (func_00192360(w[1]) != 0) {
+                        if (ScriptFlagTest(w[1]) != 0) {
                         D_00236E24 -= 4;
                         return;
                     }
@@ -440,7 +440,7 @@ void MsgRunCommands(void) {
                     D_00237168.unk8 = *(D_00236E24++);
                     D_00237168.unkC = *(D_00236E24++);
                     D_00237168.unk10 = *(D_00236E24++);
-                    func_0019A870(&D_00237168);
+                    PartyPickOpen(&D_00237168);
                     return;
                 case 4:
                     func_0019A9F8(&D_00237168);
@@ -627,7 +627,7 @@ void MsgRunCommands(void) {
                 D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
                 D_00236E24 = MsgReadU16(D_00236E24, &w[2]);
                 if (b[0] == 0) {
-                func_001956E8(0xFF);
+                MsgTextClear(0xFF);
                 if (w[0] != 0) {
                     func_001E42A8(D_00236E12 + w[0], w[1], w[2]);
                 } else {
@@ -663,10 +663,10 @@ void MsgRunCommands(void) {
                     SaveWordToVar();
                     break;
                 case 1:
-                    func_001925E8(value[0]);
+                    SaveWordAdd(value[0]);
                     break;
                 case 2:
-                    func_00192600(value[0]);
+                    SaveWordSub(value[0]);
                     break;
             }
                 break;
@@ -736,10 +736,10 @@ void MsgRunCommands(void) {
                 }
                     break;
                 case 1:
-                    func_0019DE98(b[1], b[2], b[3]);
+                    SndSetBankVolume(b[1], b[2], b[3]);
                     break;
                 case 2:
-                    func_0019E508(b[1], b[2] & 1);
+                    SndSetLoop(b[1], b[2] & 1);
                     break;
             }
                 break;
@@ -775,8 +775,8 @@ void MsgRunCommands(void) {
                 }
                     D_0023A358->vars[0x3B] = 1;
                     D_0023A358->vars[0x2C4] = 1;
-                    func_00192308(0x8DD, 0);
-                    func_00192308(0x8DF, 1);
+                    ScriptFlagSet(0x8DD, 0);
+                    ScriptFlagSet(0x8DF, 1);
                     D_0023A358->unk4 = 0;
                     D_0023A358->unk8 = 2000;
                     D_0023A358->unkC = 2000;
@@ -804,7 +804,7 @@ void MsgRunCommands(void) {
                     D_00236DB8.unk6[i] = -1;
                     D_00236DB8.unkA[i] = -1;
                 }
-                    func_00192308(0x8DD, 0);
+                    ScriptFlagSet(0x8DD, 0);
                     break;
                 case 0x02: {
                     b[0] = ScriptVarRead(0, 0x11C);
@@ -820,9 +820,9 @@ void MsgRunCommands(void) {
                         m->unk4D[i] = 0;
                         m->unk53[i] = 0;
                     }
-                    func_00192308(0x8DF, 0);
+                    ScriptFlagSet(0x8DF, 0);
                     func_001A1E50(0x10);
-                    func_001A2628();
+                    MenuSetupStatusLabels();
                     ScriptVarWrite(0, 0x11C, 0);
                     break;
                 }
@@ -831,8 +831,8 @@ void MsgRunCommands(void) {
                     gFieldMenuOpen = 3;
                     D_00239834->held = 0;
                     D_00239834->pressed = 0;
-                    func_00192308(0x8DE, 0);
-                    func_00192308(0x8DD, 0);
+                    ScriptFlagSet(0x8DE, 0);
+                    ScriptFlagSet(0x8DD, 0);
                     break;
                 case 0x10:
                     b[1] = *(D_00236E24++);
@@ -894,14 +894,14 @@ void MsgRunCommands(void) {
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                     D_00236E24 = MsgReadU16(D_00236E24, &w[1]);
                     if (b[0] == 0x20) {
-                    func_00192308(0x8DE, 1);
+                    ScriptFlagSet(0x8DE, 1);
                     D_00236DB8.unk0 |= w[0];
                     D_00236DB8.unk2 |= w[1];
                 } else {
                     D_00236DB8.unk0 &= ~w[0];
                     D_00236DB8.unk2 &= ~w[1];
                     if ((D_00236DB8.unk0 == 0) && (D_00236DB8.unk2 == 0)) {
-                        func_00192308(0x8DE, 0);
+                        ScriptFlagSet(0x8DE, 0);
                     }
                 }
                     break;
@@ -917,7 +917,7 @@ void MsgRunCommands(void) {
                             break;
                         }
                     }
-                    func_00192308(0x8DD, 1);
+                    ScriptFlagSet(0x8DD, 1);
                     break;
             }
                 break;
@@ -936,7 +936,7 @@ void MsgRunCommands(void) {
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                 if (D_00236D28[b[0]].handle != (-1)) {
                 (*((s32 (**)(s32, SdStatus *)) 0x10222C))(D_00236D28[b[0]].handle, &stream);
-                if (func_00192360(0x8CA)) {
+                if (ScriptFlagTest(0x8CA)) {
                     if (((f32) (stream.position * 1.2)) < w[0]) {
                         if (stream.state != 0) {
                             D_00236E24 -= 4;
@@ -954,22 +954,22 @@ void MsgRunCommands(void) {
                 break;
             case 0x17:
                 b[0] = *(D_00236E24++);
-                func_0019EAD8(0);
+                TextClear(0);
                 if (b[0] != 0x80) {
-                func_0019EB10(0);
-                func_0019EB10(1);
-                if (!func_00192360(0x8DF)) {
-                    func_0019EB10(2);
-                    func_0019EB10(3);
+                TextUpload(0);
+                TextUpload(1);
+                if (!ScriptFlagTest(0x8DF)) {
+                    TextUpload(2);
+                    TextUpload(3);
                 }
             }
                 if (b[0] == 1) {
                 func_001B7F60();
-                func_001A08A8(D_00236E78, 0, 0x10000);
+                TextFill(D_00236E78, 0, 0x10000);
             } else
                 if (b[0] != 0x20) {
                 func_001B7F60();
-                func_001A08A8(D_00236E78, 0, 0x20000);
+                TextFill(D_00236E78, 0, 0x20000);
             }
                 if (b[0] == 0) {
                 MsgPageEnd();

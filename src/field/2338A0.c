@@ -43,8 +43,8 @@ extern u16 D_00236E0E; /* that message's id */
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void func_00191D40(void);
-void func_00191D70(void);
+void MsgFrameUpdate(void);
+void MsgFrameDraw(void);
 
 extern void *FieldHeapAlloc(s32);
 extern void *D_00239890;

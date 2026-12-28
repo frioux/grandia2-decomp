@@ -4,7 +4,7 @@ extern s32 D_0023739C; /* number of choices; -1: none */
 extern s32 D_002373A0[];
 extern s32 D_002467F8; /* the one drawn */
 
-s32 func_00192360(s32 flag);
+s32 ScriptFlagTest(s32 flag);
 
 #define rand (*(s32 (**)(void))0x101970)
 
@@ -18,9 +18,9 @@ s32 func_001A17C0(void) {
     }
     D_002467F8 = n;
     if (n >= D_0023739C) {
-        if (func_00192360(0x8CD) != 0) {
+        if (ScriptFlagTest(0x8CD) != 0) {
             D_002467F8 = 8;
-        } else if (func_00192360(0x8CE) != 0) {
+        } else if (ScriptFlagTest(0x8CE) != 0) {
             D_002467F8 = 7;
         } else {
             D_002467F8 = 0;
@@ -63,16 +63,16 @@ extern u8 *D_00246A74;
 extern u8 *D_00246A78;
 
 void *FieldHeapAlloc(s32 size);
-s32 func_00192360(s32 flag);
-void func_0019D020(void);
+s32 ScriptFlagTest(s32 flag);
+void SndFadeOutEmitters(void);
 s32 func_001A1658(void);
 void func_001A1E50(s32 value);
-void func_001A2810(void);
+void MenuSetupShopLabels(void);
 void func_001A2980(s32 value);
-s32 func_001A2D20(u8 which);
-void func_001A2F70(void);
-void func_001A3138(void);
-void func_001A4540(void);
+s32 MenuLoadResources(u8 which);
+void MenuSetupCommandLabels(void);
+void MenuSetupScreenLabels(void);
+void MenuBuildPartyOrder(void);
 void func_001A47E8(void);
 void func_001ACFB8(void);
 s32 func_001BD3F0(s32 a, s32 b, s32 c);
@@ -91,12 +91,12 @@ s32 func_001A1880(void) {
     func_00222518(&sin, &cos);
     switch (D_002372B9) {
     case 0:
-        if (!func_00192360(0x8DF)) {
-            func_0019D020();
+        if (!ScriptFlagTest(0x8DF)) {
+            SndFadeOutEmitters();
         }
         (*(s32 (**)(s32))0x1003A4)(D_0023A354);
         func_001BD3F0(4, 0, 1);
-        func_001A4540();
+        MenuBuildPartyOrder();
         if ((D_002397EC & 0xF000) != 0xE000) {
             func_001A47E8();
             D_00246A74 = FieldHeapAlloc(0x8000);
@@ -164,7 +164,7 @@ s32 func_001A1880(void) {
             func_001A2980(1);
             done = 1;
         } else {
-            done = func_001A2D20(0x63);
+            done = MenuLoadResources(0x63);
         }
         if (done) {
             D_002372BA = 0;
@@ -173,12 +173,12 @@ s32 func_001A1880(void) {
         break;
     case 5:
         func_001A1E50(0x10);
-        if (func_00192360(0x8DF)) {
-            func_001A2810();
+        if (ScriptFlagTest(0x8DF)) {
+            MenuSetupShopLabels();
         }
-        func_001A2F70();
+        MenuSetupCommandLabels();
         if ((D_002397EC & 0xF000) == 0xE000) {
-            func_001A3138();
+            MenuSetupScreenLabels();
             func_00205E10(0);
         }
         func_001ACFB8();

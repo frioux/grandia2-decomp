@@ -2,8 +2,8 @@
 
 extern s32 FieldMapRequest(s32, s32);
 extern void ScriptVarsBind(void);
-extern void func_0019C648(void);
-extern s32 func_0019E888(void);
+extern void SndInit(void);
+extern s32 TextInit(void);
 extern void func_001B7278(void);
 extern void func_001B7E90(void);
 extern s32 func_001BC4C8(void);
@@ -32,7 +32,7 @@ extern s32 D_0023A3C8[];
 void FieldStateBoot(void) {
     switch (D_002393F8) {
     case 0:
-        func_0019C648();
+        SndInit();
         func_001F9090();
         D_002393F8++;
         break;
@@ -42,7 +42,7 @@ void FieldStateBoot(void) {
         }
         D_002393F8++;
     case 2:
-        func_0019E888();
+        TextInit();
         D_002393F8++;
         break;
     case 3:
@@ -91,7 +91,7 @@ void FieldStateBoot(void) {
     }
 }
 
-extern void func_0019DFD0(void);
+extern void SndStopAll(void);
 extern void func_001F8380(s32);
 extern void func_001FADA8(void);
 extern void func_00204338(void);
@@ -106,7 +106,7 @@ void func_001F94E8(void) {
 
     func_00204338();
     func_001FADA8();
-    func_0019DFD0();
+    SndStopAll();
     (*(void (**)(s32 *, s32 *)) 0x1017B8)(&info[0], &info[1]);
     func_00208D08();
     (*(void (**)(s32 *, s32 *)) 0x1017B8)(&info[0], &info[1]);

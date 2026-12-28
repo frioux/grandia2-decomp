@@ -46,11 +46,11 @@ extern s32 D_002388EC;
 extern s32 D_002397E0;
 
 void func_0019FE38(TextRender *render, s32 length);
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 /* Draws the name of the skill in slot `index` of skill `id`'s set (or entry
  * `index` when `id` is -1), or a placeholder while the set's points are short. */
-void func_001A5618(s32 id, s32 index) {
+void MenuDrawSetSkillName(s32 id, s32 index) {
     Item *item = D_0023A368;
     Set *set = D_0023A378;
     Entry *entry = D_0023A384;
@@ -77,7 +77,7 @@ void func_001A5618(s32 id, s32 index) {
     }
     if (id != -1 || index != id) {
         if (total < set->skill[index].limit) {
-            func_0019FA00(D_002388EC, &D_002397E0, 0, 0x200);
+            TextDrawSjisProportional(D_002388EC, &D_002397E0, 0, 0x200);
         } else {
             TextRender r;
 
@@ -92,6 +92,6 @@ void func_001A5618(s32 id, s32 index) {
             func_0019FE38(&r, 0x28);
         }
     } else {
-        func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
     }
 }

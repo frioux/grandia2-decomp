@@ -5,13 +5,13 @@ extern u8 *D_00236E28; /* the script variables */
 
 extern u8 D_00236E09;  /* kind of the open box */
 extern u8 *D_00236E24; /* command or character being read */
-void func_001956E8(s32 arg0);
+void MsgTextClear(s32 arg0);
 void MsgBoxesClose(void);
 void MsgPortraitsInit(void);
 void MsgPageDismiss(void);
-void func_00191DC8(void);
+void MsgCloseHook(void);
 
-void func_00191DC8(void) {
+void MsgCloseHook(void) {
 }
 
 /* Ends the message: the script is over and the window and boxes close. */
@@ -20,13 +20,13 @@ void MsgClose(void) {
     gWin.state = WIN_CLOSED;
     gMsg.flags |= MSG_SCRIPT_DONE;
     D_00236E09 = 0xFF;
-    func_001956E8(0);
+    MsgTextClear(0);
     if ((gBoxes[0].flags & BOX_CLOSING) || (gBoxes[1].flags & BOX_CLOSING)) {
         MsgBoxesClose();
         MsgPortraitsInit();
         MsgPageDismiss();
     }
-    func_00191DC8();
+    MsgCloseHook();
 }
 
 /* The value of the variable of 1, 2 or 4 bytes at `offset`. The third

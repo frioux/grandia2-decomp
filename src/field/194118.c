@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 
-void func_00194118(void) {
+void MsgHighlightClear(void) {
     if (gWin.state != WIN_CLOSED && (gWin.flags & WIN_HIGHLIGHT)) {
         gWin.flags &= ~WIN_HIGHLIGHT;
     }

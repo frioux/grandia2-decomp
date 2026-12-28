@@ -27,15 +27,15 @@ extern s8 D_00246810;
 void MsgPlaySound(s32 sound);
 void MsgTick(void);
 s32 ScriptVarRead(s32 width, s32 var);
-s32 func_00178DD0(void);
+s32 DebugGetMode(void);
 void func_00188B48(void);
 void func_00188BF8(void);
 void func_00188C38(void);
-s32 func_00192360(s32 flag);
-void func_0019D0D0(void);
+s32 ScriptFlagTest(s32 flag);
+void SndRestoreEmitters(void);
 s32 func_001A1880(void);
 s32 func_001A1CC8(void);
-void func_001A3138(void);
+void MenuSetupScreenLabels(void);
 void func_001A3E50(s32 a);
 void func_001A58F0(void);
 void func_001A5ED8(void);
@@ -103,8 +103,8 @@ void func_001AAC68(void) {
                 func_001A3E50(0);
                 gFieldMenuOpen = 0;
                 D_002397EC = 0xFFFF;
-                if (func_00192360(0x8DF) == 0) {
-                    func_0019D0D0();
+                if (ScriptFlagTest(0x8DF) == 0) {
+                    SndRestoreEmitters();
                 }
             }
         } else {
@@ -122,7 +122,7 @@ void func_001AAC68(void) {
         if (gFieldMenuOpen == 0x63) {
             func_001B6A58();
             func_001B8AF0();
-            func_001A3138();
+            MenuSetupScreenLabels();
             func_001ACFB8();
             gFieldMenuOpen = 2;
             return;
@@ -159,7 +159,7 @@ void func_001AAC68(void) {
                 func_001A8070();
             }
         } else {
-            if ((func_00178DD0() != 0) && (D_00236B7C != 0)) {
+            if ((DebugGetMode() != 0) && (D_00236B7C != 0)) {
                 func_00188B48();
                 func_00188C38();
                 func_00188BF8();
@@ -203,7 +203,7 @@ void func_001AAC68(void) {
                                 gFieldPad->held = 0;
                                 gFieldPad->pressed = 0;
                             }
-                            if (((func_00178DD0() != 0) && (D_002397FD != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
+                            if (((DebugGetMode() != 0) && (D_002397FD != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
                                 func_001A3E50(1);
                                 if (gFieldPad->held & 0x200) {
                                     func_00204B60(0);

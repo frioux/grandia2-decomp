@@ -13,7 +13,7 @@ extern u8 * D_0023A378;
 extern u8 * D_0023A380;
 extern s32 D_0023A3A4;
 extern s32 FieldMapRequest();
-extern s32 func_00192360();
+extern s32 ScriptFlagTest();
 
 void func_00205468(u8 *arg0) {
     u8 *sp10;
@@ -269,5 +269,5 @@ void func_00205468(u8 *arg0) {
     if (!(D_0023A3A4 & 1)) {
         FieldMapRequest((s32) *D_00236E40, -1);
     }
-    D_002397FD = func_00192360(0x8C8);
+    D_002397FD = ScriptFlagTest(0x8C8);
 }

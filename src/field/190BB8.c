@@ -5,7 +5,7 @@ f32 func_00214870(f32 x);  /* 1 / sqrt */
 
 
 
-void func_00190BB8(f32 *r, f32 *a, f32 *b) {
+void VecCrossH(f32 *r, f32 *a, f32 *b) {
     r += 2;
     *r-- = a[0] * b[1] - a[1] * b[0];
     *r-- = a[2] * b[0] - a[0] * b[2];

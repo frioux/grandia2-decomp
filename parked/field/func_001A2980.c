@@ -20,7 +20,7 @@ extern u8 *D_0023A398;
 extern Sheet D_002397B8;
 extern Texlist D_002398A0[];
 
-void func_001A4540(void);
+void MenuBuildPartyOrder(void);
 void func_001A1E50(s32 arg0);
 void func_001A2048(Sheet *sheet);
 
@@ -31,7 +31,7 @@ void func_001A2980(s32 kind) {
     s32 used;
     u8 *p;
     s32 i;
-    func_001A4540();
+    MenuBuildPartyOrder();
     switch (kind) {
         case 0:
             count = 6;

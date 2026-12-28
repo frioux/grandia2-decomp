@@ -17,7 +17,7 @@ void MsgStepScript(s32 fromRequest);
 void MsgScriptTick(void) {
     SdStatus status;
 
-    if (func_00192360(0x8CA)) {
+    if (ScriptFlagTest(0x8CA)) {
         if (D_00236EA0 > 0) {
             D_00236EA0 -= 1.2f;
             return;
@@ -65,7 +65,7 @@ extern s32 D_00239424;
 extern u16 D_00236EA4; /* frames until the message closes itself */
 extern FieldPad *D_00239834;
 
-void func_001956E8(s32 arg0);
+void MsgTextClear(s32 arg0);
 void MsgBoxesClose(void);
 void MsgClose(void);
 void MsgReset(void);
@@ -76,7 +76,7 @@ s32 MsgRequest(u16 id, u8 box) {
     u8 *script;
     s32 result;
 
-    if (func_00192360(0x8C5) != 0) {
+    if (ScriptFlagTest(0x8C5) != 0) {
         busy = 1;
     }
     if (gFieldMenuOpen != 0) {
@@ -100,7 +100,7 @@ s32 MsgRequest(u16 id, u8 box) {
         MsgClose();
     }
     if ((gMsg.id & 0xF000) == 0xE000) {
-        func_001956E8(2);
+        MsgTextClear(2);
         MsgBoxesClose();
         gMsg.id = MSG_NONE;
         gWin.state = WIN_CLOSED;

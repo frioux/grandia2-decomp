@@ -19,13 +19,13 @@ extern Menu D_002397E0;
 extern Entry D_00239D80[];
 extern s32 D_00238768[];
 
-void func_001A08A8(s32 texture, s32 value, s32 size);
+void TextFill(s32 texture, s32 value, s32 size);
 void func_001A2048(Menu *menu);
-void func_0019FA00(s32 text, Menu *window, s32 line, s32 flags);
+void TextDrawSjisProportional(s32 text, Menu *window, s32 line, s32 flags);
 void func_001B89F8(s32 arg);
 
-void func_001A2F70(void) {
-    func_001A08A8(D_00236E78, 0, 0x20000);
+void MenuSetupCommandLabels(void) {
+    TextFill(D_00236E78, 0, 0x20000);
     (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84, D_00236E78, 0x8902, 0x200, 0x20);
     (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239D80[0], D_00236E84, 0x89180000, 0x40800000);
     (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + 2, D_00236E78, 0x8902, 0x100, 0x20);
@@ -37,9 +37,9 @@ void func_001A2F70(void) {
     D_002397E0.entries = D_00239D80;
     D_002397E0.count = 4;
     func_001A2048(&D_002397E0);
-    func_0019FA00(D_00238768[0], &D_002397E0, 1, 0x80);
-    func_0019FA00(D_00238768[1], &D_002397E0, 2, 0x100);
-    func_0019FA00(D_00238768[2], &D_002397E0, 3, 0x100);
+    TextDrawSjisProportional(D_00238768[0], &D_002397E0, 1, 0x80);
+    TextDrawSjisProportional(D_00238768[1], &D_002397E0, 2, 0x100);
+    TextDrawSjisProportional(D_00238768[2], &D_002397E0, 3, 0x100);
     func_001B89F8(0);
 }
 
@@ -52,10 +52,10 @@ extern Entry D_00239B70[];
 
 void func_001A1E50(s32 a);
 
-void func_001A3138(void) {
+void MenuSetupScreenLabels(void) {
     s32 i;
 
-    func_001A08A8(D_00236E78, 0, 0x20000);
+    TextFill(D_00236E78, 0, 0x20000);
     func_001A1E50(0x81);
     D_002397D8.entries = D_00239B70;
     switch (D_002397EC) {
@@ -248,7 +248,7 @@ void func_001A3138(void) {
         D_002397D8.count = 16;
         break;
     }
-    do {
+    do { /* matching quirk */
         func_001A2048(&D_002397D8);
     } while (0);
 }

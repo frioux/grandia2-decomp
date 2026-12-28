@@ -21,7 +21,7 @@ typedef struct  {
 extern List1D4E18 *D_00246D88;
 extern u8 D_0023980C;
 extern u16 D_00236CC0;
-extern s32 func_00192360(s32 flag);
+extern s32 ScriptFlagTest(s32 flag);
 extern void func_001DAAB8(Obj1D4E18 *o, void *script);
 extern void func_001D72C8(Obj1D4E18 *o, void *script);
 extern void func_001D4518(Obj1D4E18 *o);
@@ -40,14 +40,14 @@ void func_001D4E18(void) {
             continue;
         }
         if (o->unk4C != 0) {
-            if (func_00192360(0x8C2) != 0) {
+            if (ScriptFlagTest(0x8C2) != 0) {
                 continue;
             }
             if (D_00236CC0 == 0xC000) {
                 continue;
             }
         } else {
-            if (func_00192360(0x8C3) != 0) {
+            if (ScriptFlagTest(0x8C3) != 0) {
                 continue;
             }
         }

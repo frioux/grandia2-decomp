@@ -12,7 +12,7 @@ typedef struct {
 
 Found *func_00216FB0(void *item, s16 key);
 
-f32 func_0019A790(Item *item) {
+f32 ObjMotionLastFrame(Item *item) {
     Found *f = func_00216FB0(item, item->key);
 
     if (f == 0) {

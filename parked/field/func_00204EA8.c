@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern void MsgTextCopy();
-extern void func_00192308();
+extern void ScriptFlagSet();
 extern s32 func_001BEDE0();
 extern void *func_001CCAD0();
 extern s32 D_00236D28;
@@ -207,7 +207,7 @@ void func_00204EA8(u8 *arg0) {
     } while (var_a2_5 < 0xAU);
     (*(f32 *)((u8 *)(arg0) + 0xE6C)) = (f32) (*(f32 *)((u8 *)(temp_s2) + 0x65C));
     (*(u8 *)((u8 *)(arg0) + 0xE70)) = (u8) (*(u8 *)((u8 *)(temp_s2) + 0x668));
-    func_00192308(0x8C8, D_002397FD, var_a2_5, &D_0023A378);
+    ScriptFlagSet(0x8C8, D_002397FD, var_a2_5, &D_0023A378);
     (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0x834, temp_s5, 0x400);
     (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xC34, temp_fp, 0x100);
     (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xD34, sp58, 0x20);

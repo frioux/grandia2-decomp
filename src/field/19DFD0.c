@@ -1,33 +1,13 @@
 #include "common.h"
+#include "field_msg.h"
 #include "battle.h"
 
-typedef struct {
-    s8 used;
-    u8 unk1;
-    s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
-} SoundSlot;
-typedef struct {
-    s8 state;
-    s8 kind;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
-typedef struct {
-    s32 voiceCount;
-    u8 *voices;
-    s32 slotCount;
-    SoundSlot *slots;
-} SoundWork;
-extern SoundWork D_00237238;
+extern SndManager D_00237238;
 
-void func_0019DFD0(void) {
-    SoundSlot *slot;
+void SndStopAll(void) {
+    SndSlot *slot;
     s32 i;
-    SoundStatus status;
+    SndStatus status;
 
     for (i = 0; i < D_00237238.slotCount; i++) {
         if (D_00237238.slots[i].used != 0) {
@@ -36,8 +16,8 @@ void func_0019DFD0(void) {
             }
         }
         D_00237238.slots[i].used = 0;
-        slot = (SoundSlot *)(i * 8 + (s32)D_00237238.slots);
-        slot->unk1 = 0;
+        slot = (SndSlot *)(i * 8 + (s32)D_00237238.slots);
+        slot->flags = 0;
         slot->sound = 0;
     }
 }

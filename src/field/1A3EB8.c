@@ -5,12 +5,12 @@ extern s32 D_002397E0;
 extern s32 D_002388E4;
 
 s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
-void func_0019F040(TextRender *render);
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawLine(TextRender *render);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 #define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)
 
-void func_001A3EB8(void) {
+void MenuDrawHelp(void) {
     TextRender r;
     u8 text[0x20];
 
@@ -25,8 +25,8 @@ void func_001A3EB8(void) {
     r.stride = 0x200;
     r.text = text;
     if (text[0] != 0) {
-        func_0019F040(&r);
+        TextDrawLine(&r);
     } else {
-        func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
     }
 }

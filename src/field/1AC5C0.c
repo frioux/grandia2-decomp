@@ -25,13 +25,13 @@ extern u8 *D_0023A358;
 extern s32 D_00238790;
 extern s32 D_00246908[];
 
-void func_0019FA00(s32 text, u8 *window, s32 line, s32 flags);
-void func_0019F878(s32 text, u8 *window, s32 line, s32 flags);
-void func_001A3EB8(void);
-void func_001A3FE0(s32 member, s32 row);
-void func_001A5318(s8 arg0, s8 arg1, s32 arg2);
-void func_001A5618(s32 member, s32 index);
-void func_001A5780(s32 id, s32 line, s32 kind);
+void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
+void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
+void MenuDrawHelp(void);
+void MenuDrawItemName(s32 member, s32 row);
+void MenuDrawSetSkill(s8 arg0, s8 arg1, s32 arg2);
+void MenuDrawSetSkillName(s32 member, s32 index);
+void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 void func_001A5818(s32 member, s32 arg1, s32 arg2);
 void func_001A5888(s32 kind);
 
@@ -46,31 +46,31 @@ void func_001AC5C0(void) {
     m += member;
     switch (D_002397EC) {
     case 0x5000:
-        func_0019FA00(D_0023878C, D_002397D8, 0, 0x100);
-        func_0019FA00(D_002387D8, D_002397D8, 1, 0x100);
-        func_001A5780(member, 4, m->unk4C);
-        func_001A3EB8();
+        TextDrawSjisProportional(D_0023878C, D_002397D8, 0, 0x100);
+        TextDrawSjisProportional(D_002387D8, D_002397D8, 1, 0x100);
+        MenuDrawMemberSets(member, 4, m->unk4C);
+        MenuDrawHelp();
         break;
     case 0x5100:
         for (i = 0; i < 6; i++) {
-            func_0019FA00(D_002387A0[i], D_002397D8, i + 0xC, 0x40);
+            TextDrawSjisProportional(D_002387A0[i], D_002397D8, i + 0xC, 0x40);
         }
-        func_0019F878(D_00238818[1], D_002397D8, 1, 0x100);
+        TextDrawSjis(D_00238818[1], D_002397D8, 1, 0x100);
         for (i = 0; i < 3; i++) {
-            func_0019FA00(D_00238840[i + 2], D_002397D8, i + 0x12, 0x80);
+            TextDrawSjisProportional(D_00238840[i + 2], D_002397D8, i + 0x12, 0x80);
         }
-        func_001A5780(member, 4, m->unk4C);
+        MenuDrawMemberSets(member, 4, m->unk4C);
         if (m->unk4D[slot] != 0) {
-            func_001A5618(m->unk4D[slot], m->unk53[slot]);
+            MenuDrawSetSkillName(m->unk4D[slot], m->unk53[slot]);
         } else {
-            func_0019FA00(D_002388E4, D_002397E0, 0, 0x200);
+            TextDrawSjisProportional(D_002388E4, D_002397E0, 0, 0x200);
         }
         break;
     case 0x5200:
-        func_001A5318(m->unk4D[slot], m->unk53[slot], 2);
-        func_001A3FE0(D_00246908[row], 3);
+        MenuDrawSetSkill(m->unk4D[slot], m->unk53[slot], 2);
+        MenuDrawItemName(D_00246908[row], 3);
         func_001A5818(D_00246908[row], 0, 4);
-        func_001A5618(D_00246908[row], index);
+        MenuDrawSetSkillName(D_00246908[row], index);
         break;
     }
 }
@@ -85,7 +85,7 @@ void func_001AC880(void) {
     m += D_002373A0[who - 1];
     switch (mode) {
     case 0x6000:
-        func_0019FA00(D_00238790, &D_002397D8, 0, 0x80);
+        TextDrawSjisProportional(D_00238790, &D_002397D8, 0, 0x80);
         if (who == 0) {
             func_001A5888(9);
         } else {

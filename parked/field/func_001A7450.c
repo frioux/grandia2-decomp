@@ -28,8 +28,8 @@ extern s32 D_00246908[];
 void MsgPlaySound(s32 sound);
 s32 ScriptVarCompare(s32 width, s32 op, s32 var, s32 value);
 void func_001A4E50(s32 id, s32 line);
-void func_001A4FC8(s32 id, s32 page, s32 a, s32 b);
-void func_001A5180(s32 id, s32 a);
+void MenuDrawSlotColumn(s32 id, s32 page, s32 a, s32 b);
+void MenuDrawSkills(s32 id, s32 a);
 void func_001A5818(s32 id, s32 a, s32 b);
 void func_001C0000(s32 a, s32 b, s32 c);
 void func_001C00E0(s32 a, s32 b, s32 c);
@@ -105,7 +105,7 @@ void func_001A7450(void) {
         if (gFieldPad->pressed & 4) {
             if (func_001C9F40(id, line) == 1) {
                 MsgPlaySound(0xD);
-                func_001A5180(id, 4);
+                MenuDrawSkills(id, 4);
                 D_002467FC = 0;
                 D_002373E4 |= 2;
             } else {
@@ -326,7 +326,7 @@ void func_001A7450(void) {
         if (gFieldPad->pressed & 4) {
             if (func_001C9C00(D_002468C0[third], line3) == 1) {
                 MsgPlaySound(0xD);
-                func_001A4FC8(D_002468C0[third], line3 / 6, 4, -1);
+                MenuDrawSlotColumn(D_002468C0[third], line3 / 6, 4, -1);
             } else {
                 MsgPlaySound(4);
             }
@@ -354,13 +354,13 @@ void func_001A7450(void) {
             if (gFieldPad->pressed & 0x40) {
                 if (line3 >= 6) {
                     line3 -= 6;
-                    func_001A4FC8(D_002468C0[third], line3 / 6, 4, -1);
+                    MenuDrawSlotColumn(D_002468C0[third], line3 / 6, 4, -1);
                     func_001A4E50(D_002468C0[third], line3);
                 }
             } else if (gFieldPad->pressed & 0x80) {
                 if ((line3 / 6) * 6 + 6 < 0x12) {
                     line3 += 6;
-                    func_001A4FC8(D_002468C0[third], line3 / 6, 4, -1);
+                    MenuDrawSlotColumn(D_002468C0[third], line3 / 6, 4, -1);
                     func_001A4E50(D_002468C0[third], line3);
                 }
             }

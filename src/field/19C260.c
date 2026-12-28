@@ -5,7 +5,7 @@ extern f32 D_00237228;
 extern f32 D_0023722C;
 extern s32 D_00246748;
 
-u8 *func_0019C260(void) {
+u8 *SndGetManager(void) {
     return D_00237238;
 }
 

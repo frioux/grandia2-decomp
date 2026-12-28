@@ -52,7 +52,7 @@ extern char D_0023C100[];
 extern char D_0023C108[];
 extern char D_0023C168[];
 
-void func_00192308(s32 flag, s32 value);
+void ScriptFlagSet(s32 flag, s32 value);
 PartyMember *func_001CEE38(s32 index);
 void func_001DBF20(s32 on);
 void func_001F5AF0(s32 on);
@@ -195,10 +195,10 @@ void DebugPartyPage(void) {
             if (gFieldPad->pressed & 2) {
                 if (D_00236648) {
                     func_0020CF50(D_00236644);
-                    func_00192308((u16)(D_00236644 + 0x7FF), 1);
+                    ScriptFlagSet((u16)(D_00236644 + 0x7FF), 1);
                 } else {
                     func_0020D130(D_00236644);
-                    func_00192308((u16)(D_00236644 + 0x7FF), 0);
+                    ScriptFlagSet((u16)(D_00236644 + 0x7FF), 0);
                 }
             }
             break;
