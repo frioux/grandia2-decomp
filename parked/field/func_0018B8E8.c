@@ -1,4 +1,4 @@
-/* parked: the two vertex writes of the fence interleave differently */
+/* PARKED at score 230: parked: the two vertex writes of the fence interleave differently */
 #include "common.h"
 
 typedef struct {
@@ -30,11 +30,10 @@ extern Actor *func_001CEE38(s32);
 void func_0018B8E8(Line *line, s32 color, f32 height) {
     Strip strip;
     u8 *scratch = D_0023A3D4;
-    Point *out = (Point *)(scratch + line->count * 8);
-    u32 *tint = (u32 *)scratch;
+    u32 *tint = (u32 *) scratch;
+    Point *out = (Point *) (scratch + (line->count * 8));
     f32 y = func_001CEE38(0)->at->y;
     s32 i;
-
     strip.point = out;
     strip.color = tint;
     strip.unk8 = 0;
@@ -42,14 +41,17 @@ void func_0018B8E8(Line *line, s32 color, f32 height) {
         out->x = line->point[i].x;
         out->y = y + height;
         out->z = line->point[i].z;
-        *tint++ = color;
+        *(tint++) = color;
         out++;
         out->x = line->point[i].x;
         out->y = y - height;
         out->z = line->point[i].z;
-        *tint++ = color;
-        out++;
+        *(tint++) = color;
+        do {
+            out++;
+        }
+        while (0);
     }
     strip.count = line->count * 2;
-    (*(void (**)(Strip *, s32, s32))0x10064C)(&strip, strip.count - 2, ((color >> 24) & 0xFF) != 0xFF ? 0x62 : 0x22);
+    ((void (*)(Strip *, s32, s32)) (*((s32 *) 0x10064C)))(&strip, strip.count - 2, (((color >> 24) & 0xFF) != 0xFF) ? (0x62) : (0x22));
 }

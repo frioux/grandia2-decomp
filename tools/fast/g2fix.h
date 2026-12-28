@@ -164,16 +164,19 @@ static int is_branch(const char *line, int likely) {
     return 1;
 }
 
+/* whether a line of `code` is exactly `mark` */
+static int marked(const char *code, const char *mark) {
+    size_t n = strlen(mark);
+    for (const char *line = code; line; line = strchr(line, '\n'), line = line ? line + 1 : NULL)
+        if (!strncmp(line, mark, n) && (!line[n] || line[n] == '\n' || line[n] == '\r')) return 1;
+    return 0;
+}
+
 /* Sony's libraries were assembled by an assembler that did move volatile loads
  * and stores (and ei) into delay slots: a file of theirs says so on a line of its own. */
 __attribute__((unused))
 static int volatile_slots_marked(const char *code) {
-    static const char mark[] = "/* volatile in delay slots */";
-    for (const char *line = code; line; line = strchr(line, '\n'), line = line ? line + 1 : NULL)
-        if (!strncmp(line, mark, sizeof mark - 1) &&
-            (!line[sizeof mark - 1] || line[sizeof mark - 1] == '\n' || line[sizeof mark - 1] == '\r'))
-            return 1;
-    return 0;
+    return marked(code, "/* volatile in delay slots */");
 }
 
 /* What the original assembler never had in a branch delay slot (where gcc and

@@ -1,3 +1,4 @@
+/* Score 1967: 1 instructions shorter than the disc. */
 /* Score about 2200, 4 bytes short: control flow and calls match; the prologue's order and registers differ. */
 #include "common.h"
 
@@ -124,14 +125,14 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
     NJS_SPRITE sprite;
     Number number;
     Item *items;
-    Item *item;
+    Item *item = &items[id];
     SpellTree *tree;
     Spell *spell;
     Bars bars;
     s32 total;
     s32 i;
+
     items = D_0023A368;
-    item = &items[id];
     number.padding = 1;
     number.wide = 1;
     tree = D_0023A374;

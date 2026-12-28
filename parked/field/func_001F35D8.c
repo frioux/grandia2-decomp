@@ -1,25 +1,21 @@
 #include "common.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Point;
+/* score 120. The disc loads the arctangent routine after the first subtraction. */
 
-/* the heading from `to` to `from`, in degrees */
-f32 func_001F35D8(Point *from, Point *to) {
-    f32 dx = from->x - to->x;
-    f32 dz = from->z - to->z;
-    f32 length = (*(f32 (**)(f32)) 0x100A4C)(dx * dx + dz * dz);
-    f32 angle = (f32) ((*(f32 (**)(f32)) 0x101904)(dx / length) * 180.0 / 3.14159265358979);
+/* The heading in degrees from one place to another. */
+f32 func_001F35D8(f32 *to, f32 *from) {
+    f32 x = to[0] - from[0];
+    f32 z = to[2] - from[2];
+    f32 r = (*(f32 (**)(f32))0x101904)(x / (*(f32 (**)(f32))0x100A4C)(x * x + z * z));
+    f32 a = (double)r * 180.0 / 3.141592;
 
-    if (to->z > from->z) {
-        angle = angle - 90.0f;
-        if (angle < 0.0f) {
-            angle += 360.0f;
+    if (from[2] > to[2]) {
+        a -= 90.0f;
+        if (a < 0.0f) {
+            a += 360.0f;
         }
     } else {
-        angle = 270.0f - angle;
+        a = 270.0f - a;
     }
-    return angle;
+    return a;
 }

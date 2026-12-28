@@ -1,0 +1,89 @@
+/* Parked: score 140 (permuter). A creature's hit reaction; the order of the animation set-up stores differs. */
+#include "common.h"
+
+typedef struct  {
+    u8 unk0[4];
+    u32 length;
+} Anim;
+typedef struct  {
+    u8 unk0[0x54];
+    Anim *anim;
+    u8 unk58[0x34];
+    s32 loop;
+} Record;
+typedef struct  {
+    s32 index;
+    u8 unk4[0x24];
+    Anim *anim;
+    u8 unk2C[4];
+    s32 loop;
+    s32 loopStart;
+    f32 frame;
+    u8 unk3C[4];
+    f32 end;
+    f32 last;
+    u8 unk48[4];
+    s32 timer;
+    s32 state;
+    s32 step;
+    u8 unk58[0x2C];
+    s32 unk84;
+    u8 unk88[0x10];
+    f32 offset[3];
+    u8 unkA4[4];
+    s32 angle;
+    u8 unkAC[0x74];
+    Record *record;
+    u8 unk124[0x130];
+} Actor;
+extern Actor D_00161B18[];
+extern f32 D_00166088[];
+extern s32 D_001660B8[];
+extern s32 D_00165648;
+extern void func_0011E278(Actor *, s32, s32);
+extern void func_0011E418(Actor *);
+extern void ShakeOffset(Actor *, f32, f32, f32);
+
+void func_00152B18(Actor *actor) {
+    Record *record = actor->record;
+    u32 new_var;
+    if (actor->state == 0) {
+        switch (actor->step) {
+            case 0:
+                if (D_001660B8[actor->index] > 0) {
+                if (((D_00166088[actor->index] > 0.0f) && (D_00166088[actor->index] >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) && (D_00165648 == 0xC)) {
+                    s32 mark = D_001660B8[actor->index];
+                    func_0011E278(&D_00161B18[mark >> 16], (s32) ((mark & 0xFFFF) * 0.1f), 1);
+                }
+                D_001660B8[actor->index] = 0;
+            }
+                actor->anim = record->anim;
+                new_var = actor->anim->length;
+                actor->loop = record->loop;
+                actor->loopStart = record->loop;
+                actor->loopStart = 0;
+                actor->frame = (actor->end = 0.0f);
+                actor->end = new_var - 1.0f;
+                actor->step++;
+                actor->unk84 = 0;
+                actor->timer = 0;
+                do {
+            }
+            while (0);
+                actor->last = actor->end;
+            case 1:
+                if (actor->timer >= 10) {
+                actor->offset[2] = (actor->offset[1] = (actor->offset[0] = 0.0f));
+                actor->step++;
+            } else {
+                ShakeOffset(actor, (5.0f - (actor->timer * 0.5f)) * ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(actor->angle), 0.0f, (5.0f - (actor->timer * 0.5f)) * ((f32 (*)(s32)) (*((s32 *) 0x100598)))(actor->angle));
+            }
+                break;
+            case 2:
+                if (actor->frame == actor->end) {
+                func_0011E418(actor);
+            }
+                break;
+        }
+    }
+}

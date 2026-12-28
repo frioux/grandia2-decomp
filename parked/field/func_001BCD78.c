@@ -1,4 +1,4 @@
-/* Score 335: the registers hoisted across the loop differ (the flagx27s page against the name tablex27s). Needs its jump table (0x240F10). */
+/* Score 250: registers in the party set-up loops. */
 #include "common.h"
 
 typedef struct {
@@ -73,8 +73,12 @@ void func_001BCD78(void) {
 
     for (i = 0, member = D_0023A360, saved = D_0023A35C; i < 13; saved++, i++, member++) {
         exp = saved->exp;
-        for (j = 0; j < 9; j++) {
-            member->name[j] = D_00238978[i].name[j];
+        {
+            u16 *name = D_00238978[i].name;
+
+            for (j = 0; j < 9; j++) {
+                member->name[j] = name[j];
+            }
         }
         level = D_0023A364;
         if (i < 7) {

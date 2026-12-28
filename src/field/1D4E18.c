@@ -1,0 +1,74 @@
+#include "common.h"
+
+typedef struct  {
+    u8 pad0[2];
+    u16 kind;
+    u16 motion;
+    u8 pad6[2];
+    u16 flags;
+    u16 flagsA;
+    u8 padC[0x38];
+    s8 area;
+    u8 pad45[7];
+    s32 unk4C;
+    void *table[5][5];
+    u8 padB4[8];
+} Obj1D4E18;
+typedef struct  {
+    s32 count;
+    Obj1D4E18 *objs;
+} List1D4E18;
+extern List1D4E18 *D_00246D88;
+extern u8 D_0023980C;
+extern u16 D_00236CC0;
+extern s32 func_00192360(s32 flag);
+extern void func_001DAAB8(Obj1D4E18 *o, void *script);
+extern void func_001D72C8(Obj1D4E18 *o, void *script);
+extern void func_001D4518(Obj1D4E18 *o);
+
+void func_001D4E18(void) {
+    s32 i;
+    if (!(D_0023980C & 2)) {
+        return;
+    }
+    for (i = 0; i < D_00246D88->count; i++) {
+        Obj1D4E18 *o = &D_00246D88->objs[i];
+        if (!(o->flags & 0x1000)) {
+            continue;
+        }
+        if (!(o->flags & 2)) {
+            continue;
+        }
+        if (o->unk4C != 0) {
+            if (func_00192360(0x8C2) != 0) {
+                continue;
+            }
+            if (D_00236CC0 == 0xC000) {
+                continue;
+            }
+        } else {
+            if (func_00192360(0x8C3) != 0) {
+                continue;
+            }
+        }
+        if (!(o->flags & 0x20)) {
+            continue;
+        }
+        if ((o->flagsA & 1) && !(o->flags & 0x100)) {
+            void *script = o->table[o->area][o->motion];
+
+            if (script != 0) {
+                do {
+                    if ((o->kind & 0xF0) == 0xF0) {
+                        func_001DAAB8(o, script);
+                    } else {
+                        func_001D72C8(o, script);
+                    }
+                } while (0);
+            }
+        }
+        if (o->flags & 0x20) {
+            func_001D4518(o);
+        }
+    }
+}

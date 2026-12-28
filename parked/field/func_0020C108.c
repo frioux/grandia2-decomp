@@ -1,0 +1,179 @@
+/* score 1420 - field model loading, order of the early setup stores and table addressing */
+#include "common.h"
+
+typedef struct  {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    u8 pad18[0x30];
+} S20C108Anim;
+typedef struct  {
+    u32 magic;
+    void *data;
+    s32 pad;
+} S20C108Chunk;
+typedef struct  {
+    s32 count;
+    S20C108Chunk chunks[1];
+} S20C108File;
+typedef struct  {
+    s32 id;
+    void *data;
+    s32 unk8;
+    s32 unkC;
+} S20C108Slot;
+typedef struct  {
+    u8 pad0[8];
+    s32 flags8;
+    S20C108Slot *slots;
+    void *unk10;
+    void *unk14;
+    void *unk18;
+    u8 pad1C[0x38];
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    f32 unk60;
+} S20C108Model;
+typedef struct  {
+    u8 pad0[8];
+    u16 flags;
+    u8 padA[0x2A];
+} S20C108Object;
+typedef struct  {
+    s32 unk0;
+    s32 unk4;
+} S20C108Pair;
+extern S20C108File *D_0023A3D4;
+extern S20C108File *D_00248130;
+extern S20C108Anim D_0023A118[2];
+extern S20C108Pair D_0023A8B0[];
+extern s32 D_0023A34C;
+extern S20C108Object D_00248698[];
+extern s32 D_00248730[];
+extern s32 D_00248738[];
+extern s32 func_002093F8(S20C108Anim *);
+extern void *func_00208AE0();
+extern s32 func_002094E0(void *, void *);
+extern s32 func_00207D00(s32, s32);
+extern s32 func_00207BD8(s32, s32, void *);
+extern s32 func_00234088(void *, s32);
+extern void *FieldHeapAlloc(s32);
+extern s32 func_00233048(void *, s32, S20C108File *);
+extern s32 func_00234278(void *, s32);
+extern S20C108Model *func_00209EE0(void *, s32);
+extern void *func_00209E78(s32);
+extern S20C108Model *func_00209950(S20C108Model *);
+extern s32 func_001CBBA0(S20C108Object *, S20C108Model *);
+
+void func_0020C108(void) {
+    s32 i;
+    S20C108Anim *anim;
+    void *heap;
+    s32 reader;
+    s32 sectors;
+    s32 size;
+    u8 *data;
+    u8 *extra;
+    S20C108Model *model;
+    s32 n;
+    s32 slot;
+    s32 texture;
+    void *lights;
+    S20C108Model *finished;
+    S20C108Object *object;
+    D_00248130 = D_0023A3D4;
+    for (i = 0; i < 2; i++) {
+        anim = &D_0023A118[i];
+        func_002093F8(anim);
+        anim->unk0 = 2;
+        anim->unk14 = 5;
+        anim->unk4 = 4;
+        anim->unkC = 0x32;
+        anim->unk10 = 0x44;
+        anim->unk8 = 0x32;
+        heap = func_00208AE0(0x2000, anim);
+        func_002094E0(heap, ((u8 *) heap) + 0x2000);
+        if (i == 1) {
+            reader = func_00207D00(D_0023A8B0[1].unk0, D_0023A34C);
+            (*((s32 (**)(s32, s32 *)) 0x100350))(reader, &sectors);
+            (*((s32 (**)(s32, s32 *)) 0x100354))(reader, &size);
+            extra = func_00208AE0(sectors << 11);
+            D_00248730[1] = (s32) extra;
+            D_00248738[1] = size;
+            while (func_00207BD8(reader, sectors, extra) != 0) {
+            }
+            (*((s32 (**)(s32)) 0x100308))(reader);
+            func_00234088(extra, size);
+        }
+        reader = func_00207D00(D_0023A8B0[i].unk4, D_0023A34C);
+        (*((s32 (**)(s32, s32 *)) 0x100350))(reader, &sectors);
+        (*((s32 (**)(s32, s32 *)) 0x100354))(reader, &size);
+        data = FieldHeapAlloc(sectors << 11);
+        while (func_00207BD8(reader, sectors, data) != 0) {
+        }
+        (*((s32 (**)(s32)) 0x100308))(reader);
+        slot = 0;
+        func_00233048(data, size, D_00248130);
+        texture = 0;
+        lights = 0;
+        for (n = 0; n < D_00248130->count; n++) {
+            S20C108Chunk *chunk = &D_00248130->chunks[n];
+            if (chunk->magic == 0x4C584947) {
+                lights = chunk->data;
+                if (i == 1) {
+                    texture = func_00234278(lights, 1);
+                }
+            } else
+                if (chunk->magic == 0x4D434A4E) {
+                model = func_00209EE0(chunk->data, texture);
+                if (i == 0) {
+                    model->flags8 = 0;
+                }
+                model->unk18 = lights;
+                model->slots = func_00209E78(0x20);
+                model->unk10 = func_00209E78(0x20);
+                texture = 0;
+            } else {
+                do {
+                    if (chunk->magic == 0x5F53434D) {
+                        if ((*((s16 *) chunk->data)) != 0) {
+                            model->unk14 = chunk->data;
+                        } else {
+                            model->unk14 = 0;
+                        }
+                    }
+                }
+                while (0);
+                if (chunk->magic == 0x4D444D4E) {
+                    model->slots[slot].data = chunk->data;
+                    model->slots[slot].id = slot + 1;
+                    slot++;
+                    model->slots[slot].data = 0;
+                    model->slots[slot].id = 0;
+                }
+            }
+        }
+        for (n = slot; n < 0x10; n++) {
+            model->slots[n].id = 0xFF;
+            model->slots[n].unkC = 0;
+            model->slots[n].data = 0;
+            model->slots[n].unk8 = 0;
+        }
+        model->slots[16].id = 0;
+        model->slots[16].unkC = 0;
+        model->slots[16].data = 0;
+        model->slots[16].unk8 = 0;
+        finished = func_00209950(model);
+        object = &D_00248698[i];
+        func_001CBBA0(object, finished);
+        finished->unk54 = 0;
+        finished->unk60 = 180.0f;
+        object->flags &= 0xFFF9;
+        finished->unk58 = 0;
+        finished->unk5C = 0;
+    }
+}

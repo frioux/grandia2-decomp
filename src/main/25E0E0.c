@@ -225,10 +225,13 @@ void func_0025E340(void) {
 }
 
 typedef struct {
-    s32 unk0;
+    s16 state;
+    s16 kind;
     u16 buttons;
     s8 rx, ry, lx, ly;
     u8 press[12];
+    u8 pad16[2];
+    s32 connected;
 } P;
 extern s32 scePadRead(s32, s32, u8 *);
 
@@ -266,4 +269,146 @@ u32 func_0025E348(P *p, s32 port) {
         }
     }
     return buf[1] >> 4;
+}
+
+extern u8 D_0040D400[];
+s32 scePadGetState(s32, s32);
+s32 scePadInfoMode(s32, s32, s32, s32);
+s32 func_0027D9B0(s32, s32, s32, s32);
+s32 scePadInfoPressMode(s32, s32);
+s32 scePadInfoAct(s32, s32, s32, s32);
+s32 scePadSetActAlign(s32, s32, u8 *);
+s32 scePadEnterPressMode(s32, s32);
+s32 scePadGetReqState(s32, s32);
+
+/* step the set-up of a controller and read it */
+void func_0025E478(P *pad, s32 port) {
+    s32 state;
+    s32 mode;
+    s32 current;
+    s32 i;
+    s32 kind;
+
+    state = scePadGetState(port, 0);
+    if (state == 0) {
+        pad->state = 0;
+    }
+    switch (pad->state) {
+    case 0:
+        if (state != 6 && state != 2) {
+            pad->connected = 0;
+            break;
+        }
+        pad->connected = 1;
+        mode = scePadInfoMode(port, 0, 1, 0);
+        if (mode == 0) {
+            break;
+        }
+        current = scePadInfoMode(port, 0, 2, 0);
+        if (current > 0) {
+            mode = current;
+        }
+        if (mode == 4) {
+            pad->state = 0x28;
+        } else if (mode == 7) {
+            pad->state = 0x46;
+        }
+        break;
+    case 0x28:
+        if (scePadInfoMode(port, 0, 2, 0) == 0) {
+            pad->state = 0x63;
+            break;
+        }
+        pad->state++;
+    case 0x29:
+        if (func_0027D9B0(port, 0, 1, 3) == 1) {
+            pad->state++;
+        }
+        break;
+    case 0x2A:
+        if (scePadGetState(port, 0) != 5) {
+            pad->state = 0;
+        }
+        break;
+    case 0x46:
+        if (scePadInfoPressMode(port, 0) == 1) {
+            pad->state = 0x4C;
+            break;
+        }
+        if (scePadInfoAct(port, 0, -1, 0) == 0) {
+            pad->state = 0x63;
+        }
+        D_0040D400[0] = 0;
+        D_0040D400[1] = 1;
+        for (i = 2; i < 6; i++) {
+            D_0040D400[i] = 0xFF;
+        }
+        if (scePadSetActAlign(port, 0, D_0040D400) != 0) {
+            pad->state++;
+        }
+        break;
+    case 0x47:
+        if (scePadGetState(port, 0) != 5) {
+            pad->state = 0x63;
+        }
+        break;
+    case 0x4C:
+        if (scePadEnterPressMode(port, 0) == 1) {
+            pad->state++;
+        }
+        break;
+    case 0x4D:
+        if (scePadGetReqState(port, 0) == 1) {
+            pad->state--;
+        }
+        if (scePadGetReqState(port, 0) == 0) {
+            pad->state = 0x63;
+        }
+        break;
+    default:
+        if (state != 6 && state != 2) {
+            break;
+        }
+        kind = func_0025E348(pad, port);
+        if (kind == 0) {
+            break;
+        }
+        if (pad->kind != 0 && pad->kind != kind) {
+            pad->state = 0;
+            kind = 0;
+        }
+        pad->kind = kind;
+        if (pad->state == 0) {
+            break;
+        }
+        if (kind != 7 && kind != 5) {
+            if (pad->buttons & 0x1000) {
+                pad->ly = -0x80;
+            } else if (pad->buttons & 0x4000) {
+                pad->ly = 0x7F;
+            } else {
+                pad->ly = 0;
+            }
+            if (pad->buttons & 0x8000) {
+                pad->lx = -0x80;
+            } else if (pad->buttons & 0x2000) {
+                pad->lx = 0x7F;
+            } else {
+                pad->lx = 0;
+            }
+        }
+        if (scePadInfoPressMode(port, 0) != 1) {
+            if (pad->buttons & 4) {
+                pad->press[8] = 0xFF;
+            } else {
+                pad->press[8] = 0;
+            }
+            if (pad->buttons & 8) {
+                pad->press[9] = 0xFF;
+            } else {
+                pad->press[9] = 0;
+            }
+        }
+        break;
+    }
 }

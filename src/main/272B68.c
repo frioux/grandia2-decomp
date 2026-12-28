@@ -39,3 +39,113 @@ s32 func_00272B68(T *t, s32 force) {
     func_00272B10(t->id);
     return 1;
 }
+
+typedef struct {
+    u32 flags;
+    s32 unk4;
+    u32 wrap;
+    s32 width;
+    s32 height;
+    u32 size;
+    s32 bits;
+} Texture;
+
+extern u32 func_002730E8(Texture *);
+
+/* Describe a texture from its format code. */
+void func_00272C20(Texture *t, u32 format, s32 width, s32 height) {
+    s32 type;
+    u32 mode;
+    s32 bits;
+
+    t->width = width;
+    t->height = height;
+    t->flags = format << 16;
+    if (format & 0x1000) {
+        t->flags |= 3;
+    } else {
+        t->flags |= 2;
+    }
+    bits = 0;
+    switch (format & 0xFF) {
+    case 1:
+        type = 1;
+        mode = 0x08000000;
+        break;
+    case 0:
+    case 5:
+        type = 1;
+        mode = 0;
+        break;
+    case 2:
+    case 6:
+        type = 3;
+        mode = 0x10000000;
+        break;
+    case 3:
+        type = 2;
+        mode = 0x18000000;
+        break;
+    case 4:
+        type = 2;
+        mode = 0x20000000;
+        break;
+    }
+    switch (format & 0x7F00) {
+    case 0x100:
+        bits = 4;
+        break;
+    case 0x200:
+        bits = 5;
+        break;
+    case 0x300:
+        bits = 8;
+        break;
+    case 0x600:
+        bits = 0x21;
+        mode = 0x28000000;
+        type = 5;
+        break;
+    case 0x500:
+        bits = 0x20;
+        mode = 0x28000000;
+        type = 5;
+        break;
+    case 0x800:
+        bits = 0x21;
+        mode = 0x30000000;
+        type = 4;
+        break;
+    case 0x700:
+        bits = 0x20;
+        mode = 0x30000000;
+        type = 4;
+        break;
+    case 0x900:
+        break;
+    case 0xB00:
+        bits = 0x10;
+        break;
+    case 0x1000:
+        bits = 8;
+        break;
+    case 0x400:
+        bits = 9;
+        break;
+    case 0xD00:
+        bits = 4;
+        break;
+    case 0xE00:
+        break;
+    case 0xF00:
+        bits = 1;
+        break;
+    case 0x1100:
+        bits = 9;
+        break;
+    }
+    t->unk4 = type;
+    t->wrap = mode;
+    t->bits = bits;
+    t->size = func_002730E8(t);
+}

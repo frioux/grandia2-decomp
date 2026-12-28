@@ -45,3 +45,13 @@ void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
 void func_00191D40(void);
 void func_00191D70(void);
+
+extern s32 D_0023B290;
+extern s32 D_00249788;
+
+void func_00225AC0(void) {
+    if (D_0023B290 != 0) {
+        (*(s32 (**)(s32))0x1008BC)(D_00249788);
+        D_0023B290 = 0;
+    }
+}

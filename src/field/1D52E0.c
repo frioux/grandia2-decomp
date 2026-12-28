@@ -1,0 +1,37 @@
+#include "common.h"
+
+typedef struct CmdD52E0 {
+    u8 pad0[0x24];
+    struct CmdD52E0 *next;
+} CmdD52E0;
+
+typedef struct {
+    u8 pad0[0xB8];
+    CmdD52E0 *cmds;
+} OwnerD52E0;
+
+extern void func_001F69B0(void *);
+
+void func_001D52E0(OwnerD52E0 *o, CmdD52E0 *n) {
+    CmdD52E0 *cur;
+    CmdD52E0 *prev;
+
+    if (o->cmds == n) {
+        o->cmds = n->next;
+        func_001F69B0(n);
+        return;
+    }
+    prev = 0;
+    cur = o->cmds;
+    goto loop;
+found:
+    prev->next = cur->next;
+    ((s32 (*)(CmdD52E0 *))func_001F69B0)(cur);
+    return;
+loop:
+    if (cur == 0) return;
+    if (cur == n) goto found;
+    prev = cur;
+    cur = cur->next;
+    goto loop;
+}

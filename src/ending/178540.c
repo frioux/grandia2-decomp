@@ -33,3 +33,33 @@ void func_00178540(f32 *in, f32 *out) {
         *out = 1.0f;
     }
 }
+
+extern s32 D_0017FA00;
+extern s32 D_0017FC24;
+extern volatile s32 D_0017FC2C;
+
+void func_0017E078(void);
+void func_00178740(void);
+void func_00178A30(void);
+s32 func_00178CF0(void);
+
+s32 func_00178668(void) {
+    s32 done;
+
+    func_0017E078();
+    (*(void (**)(s32))0x100958)(0);
+    func_00178740();
+    D_0017FA00 = 0;
+    do {
+        D_0017FC2C = 0;
+        done = func_00178CF0();
+        if ((D_0017FC2C == 0) && (D_0017FC2C == 0)) {
+            while (D_0017FC2C == 0) {
+            }
+        }
+        (*(void (**)(void))0x103E04)();
+        (*(void (**)(void))0x100AB0)();
+    } while (done == 0);
+    func_00178A30();
+    return D_0017FC24;
+}

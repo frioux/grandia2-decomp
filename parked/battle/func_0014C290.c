@@ -1,0 +1,287 @@
+/* Parked: score 9153. Creates and places the enemies; loop registers and the order of the loads differ. */
+#include "common.h"
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3;
+
+typedef struct {
+    f32 x;
+    f32 z;
+} Point;
+
+typedef struct {
+    s32 unk0;
+    u32 frames;
+} Motion;
+
+typedef struct Actor Actor;
+
+typedef struct {
+    s32 id;
+    u8 unk4[4];
+    s32 unk8;
+    s32 unkC;
+    u8 unk10[4];
+    void (*setup)(Actor *actor, s32 command);
+    u8 unk18[0x10];
+    Motion *motion;
+    u8 unk2C[0x10];
+    s32 sound;
+    u8 unk40[0x10];
+    s32 motionFlags;
+    u8 unk54[0x32];
+    s16 weight;
+    u8 unk88[0x1C];
+    s16 speed;
+    u8 unkA6[0x162];
+} Record;
+
+struct Actor {
+    s32 index;
+    u8 unk4[4];
+    s32 unk8;
+    f32 alpha;
+    Vec3 unk10;
+    f32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    Motion *motion;
+    s32 sound;
+    s32 unk30;
+    s32 unk34;
+    f32 frame;
+    f32 unk3C;
+    f32 last;
+    f32 end;
+    s32 kind;
+    u8 unk4C[4];
+    s32 state;
+    s32 step;
+    u8 unk58[8];
+    s32 flags;
+    s32 unk64;
+    u8 unk68[4];
+    s32 timer;
+    f32 speed;
+    s32 unk74;
+    u8 unk78[8];
+    Vec3 position;
+    Vec3 goal;
+    u8 unk98[0xC];
+    s32 unkA4;
+    s32 unkA8;
+    s32 unkAC;
+    s32 unkB0;
+    f32 unkB4;
+    f32 unkB8;
+    f32 unkBC;
+    s32 charge;
+    f32 unkC4;
+    f32 unkC8;
+    u8 unkCC[4];
+    f32 unkD0;
+    f32 unkD4;
+    s32 unkD8;
+    s32 unkDC;
+    s32 unkE0;
+    u8 unkE4[8];
+    s32 unkEC;
+    s32 unkF0;
+    s32 unkF4;
+    s32 unkF8;
+    s32 unkFC;
+    s32 unk100;
+    s32 unk104;
+    u8 unk108[0x18];
+    Record *data;
+    u8 unk124[0x130];
+};
+
+typedef struct {
+    u8 unk0[8];
+    s32 rank;
+    u8 unkC[8];
+    u8 ids[8];
+} Encounter;
+
+extern Encounter D_001655C8;
+extern Actor D_00162468[];
+extern Record D_00163A88[];
+extern s32 D_00164ACC;
+extern s32 D_00164AD4;
+extern s32 D_00164AF8[];
+extern s32 gSpecialBattle;
+extern void func_0014BF38(Actor *actor, Record *record);
+
+#define Random (*(s32 (**)(void))0x101970)
+
+static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
+    u32 frames = motion->frames;
+
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
+    actor->unk34 = flags;
+    actor->last = start;
+    actor->frame = start;
+    actor->unk30 = flags;
+    actor->motion = motion;
+    actor->end = (f32)frames - 1.0f;
+}
+
+/* Creates the enemies of an encounter, places them and orders their turns. */
+void func_0014C290(Point *places) {
+    s32 order[8];
+    f32 weight[8];
+    f32 base;
+    s32 i;
+    s32 j;
+    s32 count;
+    s32 total;
+
+    count = 0;
+    for (i = 0; i < 8; i++) {
+        if (D_001655C8.ids[i]) {
+            Actor *actor = &D_00162468[count];
+            Record *record;
+
+            record = D_00163A88;
+            for (j = 0; j < 8; j++, record++) {
+                if (record->id == D_001655C8.ids[i]) {
+                    break;
+                }
+            }
+            if (j >= 8) {
+                break;
+            }
+            actor->unk8 = 5;
+            actor->data = &D_00163A88[j];
+            {
+                Motion *motion = record->motion;
+                s32 flags = record->motionFlags;
+                s32 sound = record->sound;
+                s32 a = record->unk8;
+                s32 b = record->unkC;
+                u32 frames = motion->frames;
+
+                actor->unk20 = a;
+                actor->unk30 = flags;
+                actor->motion = motion;
+                actor->sound = sound;
+                actor->unk24 = b;
+                actor->unk34 = flags;
+                actor->end = (f32)frames - 1.0f;
+                actor->last = 0.0f;
+                actor->frame = 0.0f;
+            }
+            actor->unk3C = 0.5f;
+            actor->frame = 0.0f;
+            actor->last = 0.0f;
+            actor->end = 0.0f;
+            actor->kind = 0x80;
+            actor->step = 0;
+            actor->state = 0;
+            actor->unk100 = 0;
+            actor->unk104 = 0;
+            record->setup(actor, 0x80);
+            actor->speed = record->speed;
+            actor->unkEC = 0;
+            actor->state = 1;
+            D_00164AF8[actor->index] = 0;
+            actor->unkF0 = 0;
+            actor->unkF4 = 0;
+            actor->unkF8 = 0;
+            actor->unkFC = 0;
+            actor->unkDC = 0x80;
+            actor->unkE0 = 0;
+            actor->unkAC = 0;
+            actor->unkA4 = 0;
+            actor->unkA8 = 0;
+            actor->unkB0 = 0;
+            actor->unkB4 = actor->unkB8 = actor->unkBC = 1.0f;
+            actor->unk10.x = actor->unk10.y = actor->unk10.z = actor->unk1C = 0.0f;
+            actor->alpha = 1.0f;
+            actor->charge = 0;
+            actor->unkD0 = 0.0f;
+            actor->unkD4 = 1.0f;
+            actor->unkD8 = 0;
+            actor->flags = 0;
+            actor->unk64 = 0;
+            actor->timer = 0;
+            actor->unk74 = 5;
+            func_0014BF38(actor, record);
+            count++;
+        }
+    }
+    D_00164AD4 = count;
+    D_00164ACC = count;
+    if (gSpecialBattle) {
+        for (i = 0; i < count; i++) {
+            Actor *actor = &D_00162468[i];
+
+            actor->position.x = actor->goal.x = places[i].x;
+            actor->position.y = actor->goal.y = 0.0f;
+            actor->position.z = actor->goal.z = places[i].z;
+        }
+    } else {
+        for (i = 0; i < count; i++) {
+            order[i] = i;
+        }
+        for (i = 0; i < D_00164ACC; i++) {
+            for (j = i + 1; j < D_00164ACC; j++) {
+                if (Random() * (1.0f / 32768.0f) < 0.5f) {
+                    s32 swap = order[j];
+
+                    order[j] = order[i];
+                    order[i] = swap;
+                }
+            }
+        }
+        for (i = 0; i < D_00164ACC; i++) {
+            Actor *actor = &D_00162468[i];
+
+            actor->position.x = actor->goal.x = places[order[i]].x;
+            actor->position.y = actor->goal.y = 0.0f;
+            actor->position.z = actor->goal.z = places[order[i]].z;
+        }
+    }
+    total = 0;
+    for (i = 0; i < D_00164ACC; i++) {
+        total += D_00162468[i].data->weight;
+        order[i] = i;
+    }
+    for (i = 0; i < D_00164ACC; i++) {
+        weight[i] = (f32)D_00162468[i].data->weight / (f32)total * (Random() * (1.0f / 32768.0f));
+    }
+    for (i = 0; i < D_00164ACC - 1; i++) {
+        for (j = i + 1; j < D_00164ACC; j++) {
+            if (weight[order[i]] < weight[order[j]]) {
+                s32 first = order[i];
+                s32 second = order[j];
+
+                order[i] = second;
+                order[j] = first;
+            }
+        }
+    }
+    switch (D_001655C8.rank) {
+    case 0:
+        base = 0.3f;
+        break;
+    case 1:
+        base = 0.5f;
+        break;
+    case 2:
+        base = 0.1f;
+        break;
+    }
+    for (i = 0; i < D_00164ACC; i++) {
+        Actor *actor = &D_00162468[order[i]];
+
+        actor->unkC8 = 0.5f / D_00164ACC * i + base;
+        actor->unkC4 = 200.0f - actor->unkC8 * 200.0f;
+    }
+}

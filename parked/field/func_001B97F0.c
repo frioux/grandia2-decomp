@@ -1,4 +1,4 @@
-/* Score 390-450: the address of the icon table is formed and stored earlier on the disc; the multiply uses v1. */
+/* Score 390: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -13,7 +13,7 @@ typedef struct {
     u8 unk28[0x44];
 } Member;
 
-#define sysMemcpy (((void *(**)(void *, void *, s32))0x1019A0)[0])
+#define sysMemcpy (((s32 (**)(void *, void *, s32))0x1019A0)[0])
 
 extern Member *D_0023A360;
 extern NJS_TEXLIST D_002397D0;
@@ -26,11 +26,11 @@ void func_001B97F0(s32 index, f32 x, f32 y) {
     Member member;
     NJS_SPRITE sprite;
 
-    sprite.tlist = &D_002397D0;
-    sprite.tanim = D_002410E0;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
+    sprite.tlist = &D_002397D0;
+    sprite.tanim = D_002410E0;
     sprite.p.z = 0.0f;
     sysMemcpy(&member, &D_0023A360[index], sizeof(Member));
     func_001C9288(&member, 0, 0, 0, 3);

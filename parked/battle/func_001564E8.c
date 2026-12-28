@@ -1,4 +1,4 @@
-/* Parked: score 525. The disc zeroes frame and frame2 with swc1 and leaves the slot of
+/* Parked: score 360. The disc zeroes frame and frame2 with swc1 and leaves the slot of
  * the branch after the conversion empty; ours uses sw zero. */
 #include "common.h"
 

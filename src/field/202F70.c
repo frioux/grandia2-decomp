@@ -1,0 +1,107 @@
+#include "common.h"
+
+typedef struct Model {
+    u8 pad0[8];
+    f32 pos[3];
+    u8 pad14[4];
+    s32 heading;
+} Model;
+
+typedef struct Part {
+    Model *model;
+    u8 pad4[0xC];
+} Part;
+
+typedef struct Set {
+    u8 pad0[0x1C];
+    Model *model;
+    u8 pad20[0xC];
+    Part parts[2];
+    u8 pad4C[8];
+    s32 shadow;
+} Set;
+
+typedef struct Place {
+    u8 pad0[0x14];
+    f32 x;
+    f32 y;
+    f32 z;
+} Place;
+
+typedef struct Obj {
+    u8 pad0[4];
+    s16 time;
+    u8 pad6[2];
+    u16 flags;
+    u8 padA[2];
+    Model *model;
+    u8 pad10[4];
+    f32 move[4];
+    s32 heading;
+    u8 pad28[0x1C];
+    s8 place;
+    u8 pad45[7];
+    Set *set;
+    u8 pad50[0x50];
+    Place *places[5];
+    s32 unkB4;
+    s32 unkB8;
+} Obj;
+
+typedef struct Desc {
+    u8 pad0[0xC];
+    f32 turn;
+} Desc;
+
+void func_001D5650(Obj *);
+void func_002028F0(Obj *, Desc *);
+void func_00202A70(s32, Obj *, Desc *);
+void func_001CF6A8(s32, f32 *, s32);
+
+/* Puts an enemy back at its place as its description says. */
+void func_00202F70(Obj *o, Desc *d) {
+    Set *set;
+    Model *m;
+    Part *part;
+    Place *p;
+    s32 shadow;
+    s32 i;
+
+    if (o->flags & 0x10) {
+        func_001D5650(o);
+        o->time = 0;
+        o->heading = (double)d->turn * 65536.0 / 360.0;
+        o->move[0] = 0.0f;
+        o->move[1] = 0.0f;
+        o->move[2] = 0.0f;
+        o->move[3] = 0.0f;
+        o->unkB4 = 0;
+        o->unkB8 = 0;
+        func_002028F0(o, d);
+        set = o->set;
+        func_00202A70(1, o, d);
+        m = set->model;
+        shadow = set->shadow;
+        m->heading = 0x8000 + o->heading;
+        o->model = m;
+        p = o->places[o->place];
+        m->pos[0] = p->x;
+        m->pos[1] = p->y;
+        m->pos[2] = p->z;
+        o->move[1] = 0.0f;
+        o->move[2] = 0.0f;
+        o->move[3] = 0.0f;
+        part = (Part *)((u8 *)set + 0x2C);
+        for (i = 2; i >= 0; i--, part++) {
+            if (part->model != 0) {
+                part->model->pos[0] = m->pos[0];
+                part->model->pos[1] = m->pos[1];
+                part->model->pos[2] = m->pos[2];
+            }
+        }
+        if (shadow != 0) {
+            func_001CF6A8(shadow, m->pos, 0);
+            NO_TAIL_CALL();
+        }
+    }
+}

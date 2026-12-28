@@ -1,3 +1,4 @@
+// Parked: score 45.
 #include "common.h"
 #pragma nosched
 
@@ -10,10 +11,10 @@ typedef struct {
 } Request;
 
 static inline void sendRequest(Request *request, s32 arg0, s32 arg1, s32 arg2) {
-    request->unk0 = arg0;
-    request->unk4 = arg1;
-    request->unk8 = arg2;
     request->unkC = arg2;
+    request->unk4 = arg1;
+    request->unk0 = arg0;
+    request->unk8 = arg2;
     (*(s32 (**)(Request *))0x10159C)(request);
 }
 

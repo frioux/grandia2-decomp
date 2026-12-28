@@ -45,3 +45,17 @@ void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
 void func_00191D40(void);
 void func_00191D70(void);
+
+extern void *FieldHeapAlloc(s32);
+extern void *D_00239890;
+
+void func_002339C8(s32 arg0) {
+    void *new_var3;
+    void (*new_var2)(void *, s32);
+    void (*new_var)(s32, s32);
+    D_00239890 = (new_var3 = FieldHeapAlloc(0x8800));
+    new_var2 = *((void (**)(void *, s32)) 0x100720);
+    new_var2(D_00239890, 0x200);
+    new_var = *((void (**)(s32, s32)) 0x100724);
+    new_var(arg0, 0x1000);
+}

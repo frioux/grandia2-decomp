@@ -1,4 +1,5 @@
-/* Score about 2250, 8 bytes short: the disc keeps 0.0 in a saved float register for the quads' corners; the rest is register choice. */
+/* Score 1688: one saved float register and the quad setup order differ. */
+/* Score 1688: one saved float register and the quad setup order differ. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -78,17 +79,17 @@ void func_001BB850(Spotlight *light) {
     }
     njSetTexture(&D_002397C0);
     njSetTextureColor(3, color);
-    if (light->frames > 0) {
+    if (light->frames <= 0) {
+        halfHeight = light->halfHeight;
+        y = light->y;
+        x = light->x;
+        halfWidth = light->halfWidth;
+    } else {
         rate = (njSin(light->frames << 11) + 1.0f) * 0.5f;
         x = (light->x - light->fromX) * rate + light->fromX;
         y = (light->y - light->fromY) * rate + light->fromY;
         halfWidth = (light->halfWidth - light->fromHalfWidth) * rate + light->fromHalfWidth;
         halfHeight = (light->halfHeight - light->fromHalfHeight) * rate + light->fromHalfHeight;
-    } else {
-        halfHeight = light->halfHeight;
-        y = light->y;
-        x = light->x;
-        halfWidth = light->halfWidth;
     }
     top = y - halfHeight;
     bottom = y + halfHeight;

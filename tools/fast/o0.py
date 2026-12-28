@@ -204,6 +204,7 @@ class Decompiler:
         self.gotos = set()
         self.labelled = {}
         self.copies = None
+        self.unaligned = set()
         self.blocks = set()     # sizes of the structs copied
         for _, offset, t in function.params:
             self.slots[offset] = t
@@ -552,6 +553,8 @@ class Decompiler:
         pieces, self.copies = self.copies, None
         dst, src = pieces["dst"], pieces["src"]
         size = pieces["size"]
+        if pieces.get("bytes"):
+            self.unaligned.add(size)
         kind = f"Block{size}"
         self.blocks.add(size)
         d = self.text(E("bin", "+", dst[0], K(dst[1]), t="ptr")) if dst[1] else self.wrap(dst[0])
@@ -917,7 +920,9 @@ class Decompiler:
                     break
         if not c:
             self.copies = {"dst": (base, offset), "src": (src, src_offset), "size": size}
+            self.copies["bytes"] = op == "swl"
         else:
+            c["bytes"] = c["bytes"] or op == "swl"
             low = min(c["dst"][1], offset)
             c["size"] = max(c["dst"][1] + c["size"], offset + size) - low
             c["dst"] = (c["dst"][0], low)
@@ -1715,7 +1720,9 @@ class Decompiler:
             values = [n + low for n, e in enumerate(entries) if e == a]
             body = self.block(a, b, dict(ctx, brk=finish, tail=False))
             cases.append((values, a == default, body))
-        out.append(f"switch ({self.text(index)}) {{")
+        head = f"switch ({self.text(index)}) {{"
+        self.flush(state, out)          # a call made before the switch
+        out.append(head)
         for values, is_default, body in cases:
             out.extend(f"case {number(v)}:" for v in values)
             if is_default:
@@ -1849,7 +1856,9 @@ class Decompiler:
         if any("M(" in line for line in body):
             lines += ["#define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)", ""]
         for size in sorted(self.blocks):
-            lines += [f"typedef struct {{ s32 w[{size // 4}]; }} Block{size};", ""]
+            # a last word moved unaligned (swl) says the struct has no alignment
+            member = f"u8 b[{size}]" if size in self.unaligned else f"s32 w[{size // 4}]"
+            lines += [f"typedef struct {{ {member}; }} Block{size};", ""]
         if externs:
             lines += externs + [""]
         lines.append(f"{returns} {self.f.name}({', '.join(params) or 'void'}) {{")
@@ -2084,7 +2093,167 @@ def shared_tail(body):
     return out + [body[-1]] + tail
 
 
-FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+def post_copies(text):
+    """`*d = *s; s = s + n; d = d + n;` of blocks is `*d++ = *s++` of pointers."""
+    return re.sub(r"\*\(Block(\d+) \*\)(\w+) = \*\(Block\1 \*\)(\w+);\n"
+                  r"(\s*)\3 = \(\3 \+ \1\);\n\s*\2 = \(\2 \+ \1\);",
+                  r"*(*(Block\1 **)&\2)++ = *(*(Block\1 **)&\3)++;", text)
+
+
+def remainders(text):
+    """`x - x / n * n` is `x % n`."""
+    return re.sub(r"\((\(.+?\)|\w+) - \(\(\1 / (\d+)\) \* \2\)\)", r"(\1 % \2)", text)
+
+
+def members(text):
+    """`*(Block *)(p + n)` as the member it is, on either side of a copy."""
+    return re.sub(r"\*\(Block(\d+) \*\)\((\w+|\(M\([^()]*(?:\([^()]*\))?[^()]*\)\)) \+ (\d+)\)", r"M(Block\1, \2, \3)", text)
+
+
+def rewritten(text, style):
+    """The readings that are easier to make in the text than on the way there."""
+    text = remainders(text)
+    if "factor" in style:
+        text = factor_conditionals(text)
+    if "postcopy" in style:
+        text = post_copies(text)
+    if "wide" in style:         # a narrow local is loaded and stored as a word
+        text = re.sub(r"(?m)^(    )(?:u16|s16|u8|s8) (v\w+;)$", r"\1s32 \2", text)
+    if "nopad" in style:
+        text = re.sub(r"(?m)^    u8 pad\w+;\n", "", text)
+    if "short" in style:        # the shifts of a conversion to short
+        text = re.sub(r"\(\(\(\(s32\)\((.+?)\)\) \* 0x10000\) >> 16\)", r"((s16)(\1))", text)
+    if "blockindex" in style:   # a structure copied from an element: its address is worked out first
+        text = re.sub(r"(?m)(= )M\(Block(\d+), (\w+), (\w+)\);$",
+                      lambda m: f"{m[1]}((Block{m[2]} *){m[3]})[{int(m[4], 0) // int(m[2])}];"
+                      if int(m[4], 0) % int(m[2]) == 0 else m[0], text)
+    if "register" in style:     # a table pointer held in a register across a call in the index
+        text = registered(text)
+    if "braced" in style:       # an angle from a macro: evaluated before the load of what it is added to
+        text = re.sub(r"\(\((\w+) \+ (0x[0-9a-f]+)\) \+ \((M\((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*\))\)\)",
+                      r"(\3 + ({ \1 + \2; }))", text)
+    if "member" in style or "lmember" in style:
+        if "lmember" in style:      # the right side only
+            text = re.sub(r"(?m)( = )(.*Block.*)$", lambda m: m[1] + members(m[2]), text)
+        else:
+            text = members(text)
+    if "increment" in style:
+        text = re.sub(r"(?m)^( +)(\*\(\w+ \*\).+?|M\(.+?\)) = \(\(\2\) ([+-]) 1\);$", r"\1(\2)\3\3;", text)
+    if "uconst" in style:       # a constant with the top bit set, built unsigned
+        text = re.sub(r"M\(s32, (.*\) = 0x[89a-f][0-9a-f]{7};)$", r"M(u32, \1", text, flags=re.M)
+    return text
+
+
+def closing(text, at):
+    """Where the parenthesis opened at `at` closes, or None."""
+    depth = 0
+    for i in range(at, len(text)):
+        depth += (text[i] == "(") - (text[i] == ")")
+        if not depth:
+            return i
+    return None
+
+
+def registered(text):
+    """`((M(s32, p, o)) + (index with a call))` with the pointer loaded into a
+    register first: `({ register s32 b = M(..); b; }) + ({ index; })`."""
+    at = 0
+    while (at := text.find("((M(s32, ", at)) >= 0:
+        end = closing(text, at + 1)
+        if end is not None and text.startswith(" + (", end + 1):
+            last = closing(text, end + 4)
+            index = text[end + 4:last + 1] if last is not None else ""
+            if "(**)" in index:
+                base = text[at + 2:end]
+                text = (text[:at + 1] + f"({{ register s32 b = {base}; b; }}) + ({{ {index}; }})" + text[last + 1:])
+        at += 1
+    return members_in_registers(text)
+
+
+def members_in_registers(text):
+    """An element of an array that is a member, the same way."""
+    opening = re.compile(r"\(\(u8 \*\)&\(\(struct \{ struct \{ u8 b\[(\w+)\]; \} e\[1\]; \} \*\)(\w+)\)->e\[")
+    while m := opening.search(text):
+        depth, end = 1, m.end()
+        while end < len(text) and depth:
+            depth += (text[end] == "[") - (text[end] == "]")
+            end += 1
+        if depth or not text.startswith(")", end):
+            return text
+        new = f"(({{ register s32 b = {m[2]}; b; }}) + ({{ ({text[m.end():end - 1]}) * {m[1]}; }}))"
+        start = m.start() - 5 if text[:m.start()].endswith("(s32)") else m.start()
+        text = text[:start] + new + text[end + 1:]
+    return text
+
+
+def binary_parts(s):
+    """(left, operator, right) of a parenthesised binary expression, or None."""
+    if not (s.startswith("(") and balanced(s[1:-1]) and s.endswith(")")):
+        return None
+    depth, inner = 0, s[1:-1]
+    for i, c in enumerate(inner):
+        depth += (c == "(") - (c == ")")
+        if depth == 0 and c == " " and inner[i + 1:i + 3] in ("* ", "/ ", "+ ", "- "):
+            return inner[:i], inner[i + 1], inner[i + 3:]
+    return None
+
+
+def balanced(s):
+    depth = 0
+    for c in s:
+        depth += (c == "(") - (c == ")")
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def factored(cond, yes, no):
+    """`c ? x * a : x * b` as the source wrote it, `x * (c ? a : b)`: the
+    compiler moves what is applied to a conditional into both its arms."""
+    p, q = binary_parts(yes), binary_parts(no)
+    if p and q and p[1] == q[1]:
+        if p[2] == q[2]:
+            return f"({factored(cond, p[0], q[0])} {p[1]} {p[2]})"
+        if p[0] == q[0]:
+            return f"({p[0]} {p[1]} {factored(cond, p[2], q[2])})"
+    return f"({cond} ? {yes} : {no})"
+
+
+def factor_conditionals(text):
+    at = 0
+    while (at := text.find(" ? ", at)) >= 0:
+        # the parenthesis around this conditional, and its colon
+        depth, start = 0, at
+        while start > 0:
+            start -= 1
+            if text[start] == ")":
+                depth += 1
+            elif text[start] == "(":
+                if not depth:
+                    break
+                depth -= 1
+        depth, colon, end = 0, None, at + 3
+        while end < len(text):
+            c = text[end]
+            if c == "(":
+                depth += 1
+            elif c == ")":
+                if not depth:
+                    break
+                depth -= 1
+            elif not depth and colon is None and text.startswith(" : ", end):
+                colon = end
+            end += 1
+        if colon is not None and end < len(text):
+            new = factored(text[start + 1:at], text[at + 3:colon], text[colon + 3:end])
+            if not new.startswith(f"({text[start + 1:at]} ? "):
+                text = text[:start] + new + text[end + 1:]
+                at = start
+        at += 1
+    return text
+
+
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
@@ -2113,7 +2282,7 @@ class Source:
     def decompile(self, name, style=()):
         lines = self.functions[name][1]
         function = Function(name, lines, self.tables, self.data, self.libgcc.get(name, {}))
-        return Decompiler(function, style).run()
+        return rewritten(Decompiler(function, style).run(), style)
 
     def candidate(self, name, style):
         """(C, None) under one set of flags, or (None, why not)."""

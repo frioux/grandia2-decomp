@@ -1,4 +1,4 @@
-/* Score 1830, same size: two loads of the list and line come out in the other order, and two spill slots are swapped. */
+/* Score 1830: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 #include "field_shop.h"
@@ -20,7 +20,7 @@ typedef struct {
     s32 unk14;
 } MemberSlot;
 
-#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
 
 extern NJS_TEXANIM D_00242870;
 extern NJS_TEXANIM D_002410E0[];

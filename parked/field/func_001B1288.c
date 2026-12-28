@@ -1,4 +1,4 @@
-/* Score 1940, 8 bytes short: control flow and calls match; the set-up order and registers differ, and sprite.tlist is stored after the first test on the disc, not inside it. */
+/* Score 1830: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -28,7 +28,7 @@ typedef struct {
     s32 line;
 } MenuState;
 
-#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
 
 extern Layout D_002405F8;
 extern Icons D_002406C0;
@@ -67,10 +67,10 @@ void func_001B1288(void) {
     sprite.ang = 0;
     sprite.p.z = 0.0f;
     sprite.tanim = D_00237D18;
+    set = D_0023A380;
     sprite.tlist = &D_002397D0;
     line = D_002372C0.line;
     windows = D_0023848C;
-    set = D_0023A380;
     info = D_0023A37C;
     member = D_002373A0[D_002372C0.page];
     icons = D_002406C0;

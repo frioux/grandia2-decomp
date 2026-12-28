@@ -1,0 +1,132 @@
+/* score 390 - register allocation around the part table (the code and offsets match) */
+#include "common.h"
+
+typedef struct  {
+    u32 tag;
+    void *data;
+    s32 unk8;
+} S20BCE8Chunk;
+typedef struct  {
+    s32 count;
+    S20BCE8Chunk chunks[1];
+} S20BCE8File;
+typedef struct  {
+    s32 id;
+    void *model;
+    void *unk8;
+    void *unkC;
+} S20BCE8Part;
+typedef struct  {
+    u8 pad0[0xC];
+    S20BCE8Part *parts;
+    void *unk10;
+    s16 *motion;
+    void *texture;
+} S20BCE8Object;
+typedef struct  {
+    u8 pad0[0x1C];
+} S248584;
+typedef struct  {
+    u8 pad0[0x48];
+} S239F20;
+extern S248584 D_00248584[];
+extern S239F20 D_00239F20[];
+extern S20BCE8File *D_00248130;
+extern s32 func_00207A38(s32, s32);
+extern void func_00207AB0(s32, s32, void *);
+extern s32 func_00207AF8(s32);
+extern void *func_00208910(S248584 *, s32);
+extern void func_002093F8(S239F20 *);
+extern void func_00233048(void *, s32, S20BCE8File *);
+extern u32 *func_00209E78(s32);
+extern S20BCE8Object *func_00209EE0(void *, s32);
+extern s32 func_00234278(void *);
+
+S20BCE8Object *func_0020BCE8(s32 noTexture, s32 unused, s32 index) {
+    s32 file;
+    s32 sectors;
+    void *buffer;
+    S20BCE8Chunk *chunk;
+    S20BCE8Chunk *end;
+    S20BCE8Chunk *next;
+    S20BCE8Object *object;
+    S20BCE8Part *part;
+    S20BCE8Part *parts;
+    void *texture;
+    s32 handle;
+    s32 i;
+    file = func_00207A38(0x82, 2);
+    sectors = (*((s32 (**)(s32)) 0x100018))(file);
+    buffer = func_00208910(&D_00248584[index], sectors << 11);
+    func_00207AB0(file, sectors, buffer);
+    while (func_00207AF8(file) != 3) {
+    }
+    (*((void (**)(s32)) 0x100004))(file);
+    file = 0;
+    func_002093F8(&D_00239F20[index]);
+    func_00233048(buffer, sectors << 11, D_00248130);
+    handle = 0;
+    next = D_00248130->chunks;
+    end = next + D_00248130->count;
+    chunk = next++;
+    while (chunk < end) {
+        if (chunk->tag == 0x4C584947) {
+            texture = chunk->data;
+            if (noTexture == 0) {
+                handle = func_00234278(texture);
+            }
+            chunk = next++;
+        }
+        if (chunk->tag == 0x4D434A4E) {
+            object = func_00209EE0(chunk->data, handle);
+            object->texture = texture;
+            object->parts = (S20BCE8Part *) func_00209E78(0x20);
+            object->unk10 = func_00209E78(0x20);
+            handle = 0;
+            chunk = next++;
+        }
+        if (chunk->tag == 0x5F53434D) {
+            s16 *motion = chunk->data;
+            if ((*motion) == 0) {
+                object->motion = 0;
+            } else {
+                object->motion = motion;
+            }
+            chunk = next++;
+        }
+        if (chunk->tag == 0x4D444D4E) {
+            parts = object->parts;
+            part = parts;
+            part += file;
+            part->id = file + 1;
+            part->model = chunk->data;
+            chunk = next++;
+            if (chunk->tag == 0x4D53534E) {
+                part->unk8 = chunk->data;
+                chunk = next++;
+            }
+            if (chunk->tag == 0x544D4147) {
+                part->unkC = chunk->data;
+                chunk = next++;
+            }
+            part++;
+            file++;
+            part->id = 0;
+            part->model = 0;
+            part->unk8 = 0;
+        }
+    }
+    parts = object->parts;
+    for (i = file; i < 16; i++) {
+        parts[i].id = 0xFF;
+        parts[i].model = 0;
+        parts[i].unk8 = 0;
+        parts[i].unkC = 0;
+    }
+    part = parts + 16;
+    part->id = 0;
+    part->model = 0;
+    part->unk8 = 0;
+    part->unkC = 0;
+    return object;
+}

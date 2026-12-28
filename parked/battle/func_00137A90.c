@@ -1,0 +1,141 @@
+/* Parked: score 615. Draws the rising numbers and their words; a few registers and the order of two stores differ. */
+#include "common.h"
+
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+typedef struct  {
+    f32 x;
+    f32 y;
+} Point;
+typedef struct  {
+    s32 kind;
+    s32 time;
+    s32 value;
+    Vec world;
+    f32 rise;
+    f32 scale;
+    Point screen;
+    Point push;
+} Popup;
+typedef struct  {
+    f32 width;
+    f32 height;
+    s32 unk8;
+    s32 unkC;
+    u8 unk10[0x10];
+} Glyph;
+typedef struct  {
+    u8 unk0[0x20];
+} Sprite;
+extern Popup D_0016F950[];
+extern Sprite D_00168320;
+extern Sprite D_00168340;
+extern Sprite D_00168360;
+extern Sprite D_001684E0[];
+extern Sprite D_001685E0[];
+extern Sprite D_00168620;
+extern void func_0010E080(s32, Vec *, Point *);
+extern s32 func_0010BAF0(s32, s32 *);
+extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
+
+void func_00137A90(void) {
+    Glyph glyph;
+    s32 digits[8];
+    s32 i;
+    Popup *popup = D_0016F950;
+    glyph.unk8 = 0;
+    glyph.unkC = 0;
+    for (i = 0; i < 32; i++, popup++) {
+        s32 color;
+        f32 x;
+        f32 y;
+        s32 n;
+        s32 kind;
+        if ((popup->kind == 0) || (popup->time < 0)) {
+            continue;
+        }
+        func_0010E080(0, &popup->world, &popup->screen);
+        color = -1;
+        popup->screen.y += 64.0f;
+        if ((popup->kind & 0xF) <= 3) {
+            color = 0xFFE0C000;
+        }
+        if (popup->time >= 0x21) {
+            color = (color & 0xFFFFFF) | (((s32) (((64.0f - popup->time) * 0.03125f) * 255.0f)) << 24);
+        }
+        (*((void (**)(s32, u32)) 0x1009F4))(0, color);
+        if (popup->kind & 0x2000) {
+            if (popup->time < 0x20) {
+                glyph.width = 1.3f;
+            } else {
+                glyph.height = (glyph.width = popup->scale + 0.3f);
+            }
+            y = popup->screen.y + popup->rise;
+            glyph.height = popup->scale;
+        } else {
+            glyph.width = (glyph.height = popup->scale);
+            y = (popup->screen.y + popup->rise) - (popup->scale * 12.0f);
+        }
+        n = func_0010BAF0(popup->value, digits);
+        x = popup->screen.x - ((((8 - n) * 15.0f) * glyph.width) * 0.5f);
+        color |= 0xFF;
+        for (; n < 8; n++) {
+            func_00118B08(&glyph, &D_001684E0[digits[n]], x + popup->push.x, y + popup->push.y, 0.45454545f);
+            x += glyph.width * 15.0f;
+        }
+        (*((void (**)(u32)) 0x1009F8))(color | 0xFFFF00);
+        kind = popup->kind & 0xF;
+        if (((u32) (kind - 2)) < 2) {
+            func_00118B08(&glyph, &D_001685E0[kind], x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
+        } else
+            if (popup->kind & 0x4000) {
+            func_00118B08(&glyph, &D_00168620, x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
+        }
+        if (popup->kind & 0x200) {
+            if (popup->time < 10) {
+                f32 t = popup->time * 0.1f;
+                glyph.height = t;
+                glyph.width = (((1.0f - t) * (1.0f - t)) * 4.0f) + 1.0f;
+            } else {
+                glyph.height = 1.0f;
+                glyph.width = 1.0f;
+            }
+            func_00118B08(&glyph, &D_00168320, popup->screen.x, popup->screen.y - 48.0f, 0.45454545f);
+        }
+        if ((popup->kind & 0x100) && (popup->time >= 5)) {
+            if (popup->time < 0x18) {
+                f32 t = (popup->time - 4) * 0.05f;
+                glyph.height = 1.0f;
+                glyph.width = t * t;
+            } else {
+                glyph.height = 1.0f;
+                glyph.width = 1.0f;
+            }
+            func_00118B08(&glyph, &D_00168340, popup->screen.x, popup->screen.y, 0.45454545f);
+        } else
+            if (popup->kind & 0x800) {
+            if (popup->time < 48.0f) {
+                u32 fade = 0xFFFFFFFF;
+                f32 top;
+                if (popup->time >= 0x21) {
+                    fade = (((s32) (((48.0f - popup->time) * 0.0625f) * 255.0f)) << 24) | 0xFFFFFF;
+                }
+                (*((void (**)(u32)) 0x1009F8))(fade);
+                glyph.height = 1.0f;
+                glyph.width = 1.0f;
+                top = popup->screen.y;
+                if ((popup->time < 0x18) && (popup->time & 1)) {
+                    if (popup->time & 2) {
+                        top += ((24.0f - (popup->time & 0xFC)) / 24.0f) * 32.0f;
+                    } else {
+                        top -= ((24.0f - (popup->time & 0xFC)) / 24.0f) * 32.0f;
+                    }
+                }
+                func_00118B08(&glyph, &D_00168360, popup->screen.x, top, 0.45454545f);
+            }
+        }
+    }
+}

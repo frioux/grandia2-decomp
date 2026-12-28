@@ -1,4 +1,5 @@
-/* Score 1211, same size and nearly the same code: the order of the prologue and sprite set-up stores. */
+/* Score 75: two saved registers swapped (the save data and the selling flag) and the order of the two argument
+   set-ups before the first call. The if with two identical arms is there for register allocation. */
 #include "common.h"
 
 typedef struct  {
@@ -86,14 +87,15 @@ void func_001C3E78(void) {
     NJS_SPRITE sprite;
     f32 a;
     f32 b;
-    SaveItems *save = D_0023A358;
+    SaveItems *save;
     s32 selling = D_00246BCC;
-    MovingWindow *window;
+    MovingWindow *window = D_0023848C;
     s32 i;
-    window = D_0023848C;
+
+    sprite.tanim = D_00238370;
+    save = D_0023A358;
     sprite.tlist = &D_002397D0;
     sprite.ang = 0;
-    sprite.tanim = D_00238370;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
@@ -114,7 +116,11 @@ void func_001C3E78(void) {
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
         D_00238370[2].texid = 13;
         sprite.p.x = window[1].window.x + 120.0f;
-        sprite.p.y = ((D_00239830 != 0x30) ? (window[1].window.y) : (window[2].window.y)) - 48.0f;
+        if (D_00239830 != 0x30) {
+            sprite.p.y = window[1].window.y - 48.0f;
+        } else {
+            sprite.p.y = window[2].window.y - 48.0f;
+        }
         do {
         }
         while (0);
@@ -128,8 +134,13 @@ void func_001C3E78(void) {
     sprite.tlist = &D_002397D8;
     sprite.tanim = D_00238370;
     if ((D_00239830 == 0) || (selling != 0)) {
-        sprite.p.x = window[2].window.x + 48.0f;
-        sprite.p.y = window[2].window.y;
+        if (window || D_00239830) {
+            sprite.p.x = window[2].window.x + 48.0f;
+            sprite.p.y = window[2].window.y;
+        } else {
+            sprite.p.x = window[2].window.x + 48.0f;
+            sprite.p.y = window[2].window.y;
+        }
     } else {
         sprite.p.x = window[2].window.x + 96.0f;
         sprite.p.y = window[2].window.y + 24.0f;
