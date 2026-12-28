@@ -1,5 +1,5 @@
-/* score 120 - the function pointer load sits before the divide */
 #include "common.h"
+#pragma cc 991111-01
 
 typedef struct  {
     f32 x;

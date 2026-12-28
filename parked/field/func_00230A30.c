@@ -1,4 +1,4 @@
-/* score 5708 - companion slot animation, first attempt */
+/* score 5433 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -42,6 +42,9 @@ void func_00230A30(void) {
     f32 v[3];
     void *p;
     s32 temp_new;
+    do {
+    }
+    while (0);
     range = D_0023B970;
     range += (D_0023B8DA < 3) ? (0) : ((D_0023B8DA >= 6) ? (1) : (2));
     temp_new = range->wait;
@@ -59,7 +62,13 @@ void func_00230A30(void) {
         } else
             if (slot->target < slot->x) {
             slot->x -= slot->speed;
+            do {
+            }
+            while (0);
             if (slot->x < slot->target) {
+                do {
+                }
+                while (0);
                 slot->x = slot->target;
             }
         } else

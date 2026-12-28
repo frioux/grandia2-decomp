@@ -1,5 +1,5 @@
-/* score 170 - 1 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
+#pragma cc 991111-01
 
 typedef struct {
     f32 from;
