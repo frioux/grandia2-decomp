@@ -1,61 +1,64 @@
-/* Parked: score 1052. One register short of the disc, the pointer into a line is not kept over the call. */
+/* Parked: score 500. One register short of the disc, the pointer into a line is not kept over the call. */
 #include "common.h"
 
 typedef struct Node0012ABE0 Node0012ABE0;
 struct Node0012ABE0 {
     u8 pad0[8];
-    f32 x;                  /* +0x8 */
+    f32 x;
     u8 padC[4];
-    f32 z;                  /* +0x10 */
+    f32 z;
     u8 pad14[4];
-    s32 colour;             /* +0x18 */
+    s32 colour;
     u8 pad1C[4];
-    f32 width;              /* +0x20 */
+    f32 width;
     u8 pad24[4];
-    f32 depth;              /* +0x28 */
-    Node0012ABE0 *child;    /* +0x2C */
-    Node0012ABE0 *next;     /* +0x30 */
+    f32 depth;
+    Node0012ABE0 *child;
+    Node0012ABE0 *next;
 };
-
-typedef struct {
-    f32 x0, z0, x1, z1;
+typedef struct  {
+    f32 x0;
+    f32 z0;
+    f32 x1;
+    f32 z1;
 } Box0012ABE0;
-
-typedef struct {
+typedef struct  {
     s32 unk0;
-    s32 colour;             /* +0x4 */
-    f32 x0, z0, x1, z1;     /* +0x8 */
-    f32 x, z;               /* +0x18 */
+    s32 colour;
+    f32 x0;
+    f32 z0;
+    f32 x1;
+    f32 z1;
+    f32 x;
+    f32 z;
 } Part0012ABE0;
-
-typedef struct {
+typedef struct  {
     u8 pad0[0xC];
-    Part0012ABE0 part;      /* +0xC */
+    Part0012ABE0 part;
 } Line0012ABE0;
-
-typedef struct {
+typedef struct  {
     s32 unk0;
-    Node0012ABE0 *below;    /* +0x4 */
-    Node0012ABE0 *above;    /* +0x8 */
+    Node0012ABE0 *below;
+    Node0012ABE0 *above;
     u8 padC[0x10];
-    s32 belowCount;         /* +0x1C */
-    Box0012ABE0 *belowBoxes;/* +0x20 */
-    s32 lineCount;          /* +0x24 */
-    Line0012ABE0 *lines;    /* +0x28 */
-    s32 boxCount;           /* +0x2C */
-    Box0012ABE0 *boxes;     /* +0x30 */
+    s32 belowCount;
+    Box0012ABE0 *belowBoxes;
+    s32 lineCount;
+    Line0012ABE0 *lines;
+    s32 boxCount;
+    Box0012ABE0 *boxes;
 } Ground0012ABE0;
-
-typedef struct {
-    f32 x, y, z, w;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
 } Corner0012ABE0;
-
 extern Ground0012ABE0 D_16D8E8;
-extern void *func_0010F410(s32);
-extern void func_0010D470(Node0012ABE0 *, Corner0012ABE0 *, Corner0012ABE0 *);
+extern void *func_0010F410();
+extern void func_0010D470();
 extern void func_0012A910(Node0012ABE0 *, Line0012ABE0 *);
 
-/* Makes the boxes and lines the ground checks use, from the map's nodes. */
 void func_0012ABE0(void) {
     Node0012ABE0 *node;
     Box0012ABE0 *box;
@@ -70,28 +73,27 @@ void func_0012ABE0(void) {
     Corner0012ABE0 high1;
     Corner0012ABE0 low2;
     Corner0012ABE0 high2;
-
     count = 0;
-    for (node = D_16D8E8.below->child; node != NULL; node = node->next) {
+    for (node = D_16D8E8.below->child; node != ((void *) 0); node = node->next) {
         count++;
     }
     D_16D8E8.belowCount = count;
-    D_16D8E8.belowBoxes = func_0010F410(count * sizeof(Box0012ABE0));
+    D_16D8E8.belowBoxes = func_0010F410(count * (sizeof(Box0012ABE0)), node);
     count = 0;
-    for (node = D_16D8E8.above->child->child; node != NULL; node = node->next) {
+    for (node = D_16D8E8.above->child->child; node != ((void *) 0); node = node->next) {
         count++;
     }
     D_16D8E8.lineCount = count;
     if (count > 0) {
-        D_16D8E8.lines = func_0010F410(count * sizeof(Line0012ABE0));
+        D_16D8E8.lines = func_0010F410(count * (sizeof(Line0012ABE0)));
     }
     count = 0;
-    for (node = D_16D8E8.above->child->next->child; node != NULL; node = node->next) {
+    for (node = D_16D8E8.above->child->next->child; node != ((void *) 0); node = node->next) {
         count++;
     }
     D_16D8E8.boxCount = count;
     if (count > 0) {
-        D_16D8E8.boxes = func_0010F410(count * sizeof(Box0012ABE0));
+        D_16D8E8.boxes = func_0010F410(count * (sizeof(Box0012ABE0)));
     }
     node = D_16D8E8.below->child;
     box = D_16D8E8.belowBoxes;
@@ -104,8 +106,8 @@ void func_0012ABE0(void) {
     }
     if (D_16D8E8.lineCount > 0) {
         line = D_16D8E8.lines;
-        for (j = 0, node = D_16D8E8.above->child->child; node != NULL && j < D_16D8E8.lineCount; node = node->next) {
-            func_0010D470(node, &low1, &high1);
+        for (j = 0, node = D_16D8E8.above->child->child; (node != ((void *) 0)) && (j < D_16D8E8.lineCount); node = node->next) {
+            func_0010D470(node, &low1, &high1, i);
             j++;
             line->part.colour = node->colour;
             line->part.x0 = low1.x * node->width;

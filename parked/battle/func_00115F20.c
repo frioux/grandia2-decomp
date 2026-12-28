@@ -1,27 +1,24 @@
+/* Parked: score 2650. */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     f32 x;
     f32 y;
 } Vec00115F20;
-
-typedef struct {
+typedef struct  {
     s16 u;
     s16 v;
 } Uv00115F20;
-
-typedef struct {
+typedef struct  {
     Vec00115F20 *pos;
     u32 *color;
     Uv00115F20 *uv;
     s32 count;
 } Sprite00115F20;
-
-typedef struct {
+typedef struct  {
     s32 state;
     s32 started;
 } Unk16CBF0;
-
 extern Unk16CBF0 D_16CBF0;
 extern u8 D_16CBE8[];
 extern void func_0010B0B0(Sprite00115F20 *, s32);
@@ -31,8 +28,7 @@ extern void func_0010DEB8(Sprite00115F20 *, s32, s32, f32);
 void func_00115F20(void) {
     Sprite00115F20 sprite;
     Vec00115F20 *pos;
-    s32 i;
-
+    u16 i;
     func_0010B0B0(&sprite, 4);
     pos = sprite.pos;
     pos[0].x = 0.0f;
@@ -48,11 +44,17 @@ void func_00115F20(void) {
     sprite.uv[1].u = 160;
     sprite.uv[1].v = 0;
     sprite.uv[2].u = 0;
-    sprite.uv[2].v = 240;
+    do {
+        sprite.uv[2].v = 240;
+    }
+    while (0);
     sprite.uv[3].u = 160;
+    do {
+    }
+    while (0);
     sprite.uv[3].v = 240;
-    ((void (*)(void *)) *(s32 *)0x100A14)(D_16CBE8);
-    ((void (*)(s32)) *(s32 *)0x100A24)(0);
+    ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_16CBE8);
+    ((void (*)()) (*((s32 *) 0x100A24)))(0, i);
     if (D_16CBF0.started != 0) {
         for (i = 0; i < 4; i++) {
             sprite.color[i] = 0x80FFFFFF;
@@ -61,7 +63,7 @@ void func_00115F20(void) {
     } else {
         D_16CBF0.started = 1;
     }
-    ((void (*)(s32)) *(s32 *)0x1008E4)(0);
+    ((void (*)()) (*((s32 *) 0x1008E4)))(0, 0);
     for (i = 0; i < 4; i++) {
         sprite.color[i] = 0xFFFFFFFF;
     }

@@ -60,3 +60,141 @@ void func_0012BA08(void) {
         }
     }
 }
+
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} SdPlayRequest;
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    f32 position[3];
+} SdPlayAtRequest;
+typedef struct  {
+    s32 handle;
+    s32 volume;
+    s32 time;
+} SdVolumeRequest;
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+    s32 unkC;
+} SdStreamRequest;
+typedef struct  {
+    s32 unk0;
+    s32 bank;
+    void *data;
+    s32 unkC;
+} SdBankRequest;
+typedef struct  {
+    u32 id;
+    s32 gone;
+    u8 pad8[0x40];
+    s32 state;
+    u8 pad4C[0xC];
+    u32 target;
+    u8 pad5C[0x24];
+    f32 position[3];
+    u8 pad8C[0x1C];
+    s32 facing;
+    u8 padAC[0x14];
+    s32 action;
+    u8 padC4[4];
+    f32 gauge;
+    u8 padCC[0x254 - 0xCC];
+} BattleUnit;
+extern BattleUnit D_00161B18[];
+extern u32 D_00164EC8;
+
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+typedef struct BattleCamera BattleCamera;
+typedef struct CameraShot CameraShot;
+struct BattleCamera {
+    s32 time;
+    s32 duration;
+    void (*shot)(BattleCamera *, CameraShot *);
+    Vec3f from;
+    Vec3f from_offset;
+    s32 from_pitch;
+    s32 from_yaw;
+    s32 from_roll;
+    f32 from_distance;
+    f32 x;
+    f32 y;
+    f32 z;
+    Vec3f offset;
+    s32 pitch;
+    s32 yaw;
+    s32 roll;
+    f32 distance;
+    Vec3f smooth_offset;
+    u8 pad68[0xC];
+    s32 smooth_pitch;
+    s32 smooth_yaw;
+    s32 unk7C;
+    f32 smooth_distance;
+};
+struct CameraShot {
+    s32 kind;
+    s32 timer;
+    s32 step;
+    BattleUnit *actor;
+    s32 unk10;
+    Vec3f target;
+    Vec3f offset;
+    s32 pitch;
+    s32 yaw;
+    s32 roll;
+    f32 distance;
+    s32 fov;
+    f32 unk40;
+    s32 view;
+    s32 view_unit;
+};
+extern CameraShot D_001656E8;
+extern BattleCamera D_16D768;
+
+typedef struct  {
+    u8 bytes[8];
+} Name12BB50;
+typedef struct  {
+    u8 pad0[0x20C];
+    Name12BB50 *picture;
+} Given12BB50;
+extern s32 D_00161800;
+extern s32 gSpecialBattle;
+extern Given12BB50 *D_00161804;
+extern s32 D_0016563C;
+extern void *D_00161878;
+extern Name12BB50 D_0016D938;
+extern u8 D_0016D928[];
+extern s32 ArchiveRead(s32, s32, void *);
+
+void func_0012BB50(void) {
+    s32 header[12];
+    if ((D_00161800 != 0) && (gSpecialBattle < 101)) {
+        if (D_00161804->picture != ((void *) 0)) {
+            D_0016D938 = *D_00161804->picture;
+            return;
+        }
+        *((s32 *) (&D_0016D938)) = 0;
+    } else
+        if (D_0016563C < 0x80) {
+        *((s32 *) (&D_0016D938)) = 0;
+    } else
+        if (ArchiveRead(8, D_0016563C, D_00161878) != 0) {
+        ((void (*)(s32 *, void *, s32, s32, s32)) (*((s32 *) 0x100A18)))(header, D_00161878, 0, 0, 0);
+        ((s32 (*)(u8 *, s32 *, s32, s32)) (*((s32 *) 0x100A20)))(D_0016D928, header, 0, 0x40000000);
+        *((u8 **) (&D_0016D938)) = D_0016D928;
+        ((s32 *) (&D_0016D938))[1] = 1;
+        ((s32 (*)(Name12BB50 *)) (*((s32 *) 0x10077C)))(&D_0016D938);
+    }
+}

@@ -36,23 +36,8 @@ void func_00124C80(void) {
         return;
     }
     func_0010E080(0, &D_00164B80, screen);
-//{
     scale = SQRT((screen[0] - 320.0f) * (screen[0] - 320.0f) + (screen[1] - 240.0f) * (screen[1] - 240.0f)) / 200.0f;
-//|
-    scale = SQRT((screen[0] - 320.0f) * (screen[0] - 320.0f) + (screen[1] - 240.0f) * (screen[1] - 240.0f));
-    scale /= 200.0f;
-//|
-    {
-        f32 away = SQRT((screen[0] - 320.0f) * (screen[0] - 320.0f) + (screen[1] - 240.0f) * (screen[1] - 240.0f));
-
-        scale = away / 200.0f;
-    }
-//}
-//{
     if (screen[0] < 0.0f) {
-//|
-    if (0.0f > screen[0]) {
-//}
         screen[0] = 0.0f - screen[0];
     } else if (640.0f < screen[0]) {
         screen[0] = screen[0] - 640.0f;

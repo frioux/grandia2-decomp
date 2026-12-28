@@ -1,3 +1,4 @@
+/* Parked: score 230. */
 #include "common.h"
 
 typedef struct Root001182E8 {

@@ -1,45 +1,41 @@
-/* Parked: score 1921. The table and the glyph pointers land in other registers and one is hoisted. */
+/* Parked: score 1486. The table and the glyph pointers land in other registers and one is hoisted. */
 #include "common.h"
 
-typedef struct {
-    f32 x, y, z, w;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
 } Spot0010BD78;
-
-typedef struct {
-    f32 x, y;               /* +0x0 */
-    f32 u;                  /* +0x8 */
-    f32 v;                  /* +0xC */
-    Spot0010BD78 uv;        /* +0x10 */
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 u;
+    f32 v;
+    Spot0010BD78 uv;
 } Sprite0010BD78;
-
-typedef struct {
+typedef struct  {
     f32 left;
     f32 top;
-    f32 advance;            /* +0x8 */
+    f32 advance;
     f32 pad;
-    Spot0010BD78 uv;        /* +0x10 */
+    Spot0010BD78 uv;
 } Glyph0010BD78;
-
-typedef struct {
+typedef struct  {
     Glyph0010BD78 glyph[10];
-    Glyph0010BD78 minus;    /* +0x140 */
+    Glyph0010BD78 minus;
 } Font0010BD78;
-
-typedef struct {
+typedef struct  {
     s32 v[8];
 } Table0010BD78;
-
 extern Table0010BD78 D_00166318;
 extern s32 func_0010BAF0(s32, s32 *);
 
-/* Draws a number with its digits from `font`, at least `digits` wide. */
 void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *font, f32 alpha) {
     Table0010BD78 work;
     s32 negative;
     s32 first;
     s32 i;
-    Glyph0010BD78 *glyph;
-
     sprite->v = sprite->y + font->glyph[0].top;
     if (digits < 0) {
         negative = 1;
@@ -51,33 +47,39 @@ void func_0010BD78(s32 value, s32 digits, Sprite0010BD78 *sprite, Font0010BD78 *
     if (value >= work.v[digits - 1]) {
         sprite->uv = font->minus.uv;
         if (negative) {
-            sprite->x -= digits * font->minus.advance;
+            sprite->x -= font->minus.advance * digits;
         }
         for (i = digits; i > 0; i--) {
             sprite->u = sprite->x + font->minus.left;
-            ((void (*)(Sprite0010BD78 *, f32)) *(s32 *)0x100600)(sprite, alpha);
+            ((void (*)(Sprite0010BD78 *, f32)) (*((s32 *) 0x100600)))(sprite, alpha);
             sprite->x += font->minus.advance;
         }
-    } else if (value <= 0) {
+    } else
+        if (value <= 0) {
         sprite->uv = font->glyph[0].uv;
         if (negative) {
-            sprite->x -= font->glyph[0].advance;
+            do {
+                sprite->x -= font->glyph[0].advance;
+            }
+            while (0);
         }
         sprite->u = sprite->x + font->glyph[0].left;
-        ((void (*)(Sprite0010BD78 *, f32)) *(s32 *)0x100600)(sprite, alpha);
+        ((void (*)(Sprite0010BD78 *, f32)) (*((s32 *) 0x100600)))(sprite, alpha);
         sprite->x += font->glyph[0].advance;
     } else {
         first = func_0010BAF0(value, work.v);
         if (negative) {
             for (i = first; i < 8; i++) {
-                glyph = &font->glyph[work.v[i]];
-                sprite->x -= glyph->advance;
+                do {
+                }
+                while (0);
+                sprite->x -= (&font->glyph[work.v[i]])->advance;
             }
         }
         for (i = first; i < 8; i++) {
             sprite->uv = font->glyph[work.v[i]].uv;
-            sprite->u = sprite->x + font->glyph[work.v[i]].left;
-            ((void (*)(Sprite0010BD78 *, f32)) *(s32 *)0x100600)(sprite, alpha);
+            sprite->u = font->glyph[work.v[i]].left + sprite->x;
+            ((void (*)(Sprite0010BD78 *, f32)) (*((s32 *) 0x100600)))(sprite, alpha);
             sprite->x += font->glyph[work.v[i]].advance;
         }
     }

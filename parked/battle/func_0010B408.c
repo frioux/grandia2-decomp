@@ -7,40 +7,16 @@
 
 /* A colour as hue (16 bits of a turn), saturation and value. */
 void func_0010B408(u32 colour, s32 *hue, f32 *saturation, f32 *value) {
-//P
     s32 r = colour & 0xFF;
     u32 g = (colour >> 8) & 0xFF;
     u32 b = (colour >> 16) & 0xFF;
-//E
     s32 high;
     s32 delta;
     f32 h;
 
-//{
     high = MAX(g, b);
     high = MAX(high, r);
-//|
-    high = MAX(r, (s32)MAX(g, b));
-//|
-    high = g < b ? b : g;
-    if (high < r) {
-        high = r;
-    }
-//}
-//{
     delta = high - MIN(r, (s32)MIN(b, g));
-//|
-    delta = high - MIN((s32)MIN(b, g), r);
-//|
-    {
-        s32 low = b < g ? b : g;
-
-        if (r < low) {
-            low = r;
-        }
-        delta = high - low;
-    }
-//}
     *value = (f32)high / 255.0f;
     if (high == 0 || delta == 0) {
         *saturation = 0.0f;

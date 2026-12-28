@@ -1,21 +1,120 @@
-/* Parked: score 480. The loop over the units keeps its pointer 8 past the unit. */
+/* Parked: score 415. The loop over the units keeps its pointer 8 past the unit. */
 #include "common.h"
-#include "battle.h"
+/* G: 8 */
 
-typedef struct {
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} SdPlayRequest;
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    f32 position[3];
+} SdPlayAtRequest;
+typedef struct  {
+    s32 handle;
+    s32 volume;
+    s32 time;
+} SdVolumeRequest;
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+    s32 unkC;
+} SdStreamRequest;
+typedef struct  {
+    s32 unk0;
+    s32 bank;
+    void *data;
+    s32 unkC;
+} SdBankRequest;
+typedef struct  {
+    u32 id;
+    s32 gone;
+    u8 pad8[0x40];
+    s32 state;
+    u8 pad4C[0xC];
+    u32 target;
+    u8 pad5C[0x24];
+    f32 position[3];
+    u8 pad8C[0x1C];
+    s32 facing;
+    u8 padAC[0x14];
+    s32 action;
+    u8 padC4[4];
+    f32 gauge;
+    u8 padCC[0x254 - 0xCC];
+} BattleUnit;
+extern BattleUnit D_00161B18[];
+extern u32 D_00164EC8;
+
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+typedef struct BattleCamera BattleCamera;
+typedef struct CameraShot CameraShot;
+struct BattleCamera {
+    s32 time;
+    s32 duration;
+    void (*shot)(BattleCamera *, CameraShot *);
+    Vec3f from;
+    Vec3f from_offset;
+    s32 from_pitch;
+    s32 from_yaw;
+    s32 from_roll;
+    f32 from_distance;
+    f32 x;
+    f32 y;
+    f32 z;
+    Vec3f offset;
+    s32 pitch;
+    s32 yaw;
+    s32 roll;
+    f32 distance;
+    Vec3f smooth_offset;
+    u8 pad68[0xC];
+    s32 smooth_pitch;
+    s32 smooth_yaw;
+    s32 unk7C;
+    f32 smooth_distance;
+};
+struct CameraShot {
+    s32 kind;
+    s32 timer;
+    s32 step;
+    BattleUnit *actor;
+    s32 unk10;
+    Vec3f target;
+    Vec3f offset;
+    s32 pitch;
+    s32 yaw;
+    s32 roll;
+    f32 distance;
+    s32 fov;
+    f32 unk40;
+    s32 view;
+    s32 view_unit;
+};
+extern CameraShot D_001656E8;
+extern BattleCamera D_16D768;
+
+typedef struct  {
     s32 id;
-    u32 partner;            /* +0x4 */
-    u32 flags;              /* +0x8 */
+    u32 partner;
+    u32 flags;
     u8 pad[0x248];
 } Unit00123488;
-
-typedef struct {
+typedef struct  {
     s32 flags;
     f32 now;
     f32 step;
     f32 target;
 } Dim00123488;
-
 extern Unit00123488 D_00161B18_[] asm("D_00161B18");
 extern Dim00123488 D_0016D720;
 extern s32 D_0016189C;
@@ -23,14 +122,11 @@ extern void func_0012B4D0(s32);
 extern void func_0012BD28(f32);
 extern s32 func_0010CD10(Unit00123488 *);
 
-/* Starts the darkening of the stage, keeping `unit`, its partner and whom it
- * aims at lit. */
 void func_00123488(Unit00123488 *unit, s32 flags, s32 frames, f32 target) {
     s32 i;
     u32 bit;
     s32 aimed;
     Unit00123488 *other;
-
     D_0016D720.target = target;
     D_0016D720.flags = flags;
     if (flags & 0x10) {
@@ -47,7 +143,7 @@ void func_00123488(Unit00123488 *unit, s32 flags, s32 frames, f32 target) {
         for (i = 0; i < 12; i++) {
             D_00161B18_[i].flags &= ~0x10;
         }
-        if (unit != NULL) {
+        if (unit != ((void *) 0)) {
             unit->flags |= 0x10;
             if (unit->partner != 0) {
                 D_00161B18_[unit->partner].flags |= 0x10;
@@ -62,8 +158,8 @@ void func_00123488(Unit00123488 *unit, s32 flags, s32 frames, f32 target) {
                 }
             }
         }
-        D_0016D720.step = (D_0016D720.target - D_0016D720.now) / (f32)frames;
+        D_0016D720.step = (D_0016D720.target - D_0016D720.now) / ((f32) frames);
     } else {
-        D_0016D720.step = (1.0f - D_0016D720.now) / (f32)frames;
+        D_0016D720.step = (1.0f - D_0016D720.now) / ((f32) frames);
     }
 }

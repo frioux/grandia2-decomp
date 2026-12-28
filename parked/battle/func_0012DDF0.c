@@ -42,48 +42,14 @@ void func_0012DDF0(Unit0012DDF0 *unit) {
     if (D_0016EAA8[unit->id][2].state > 0 || D_0016EAA8[unit->id][3].state > 0) {
         y += 40.0f;
     }
-//{
     func_0012DCD0(&D_0016EAA8[unit->id][4], y);
-//|
-    func_0012DCD0(D_0016EAA8[unit->id] + 4, y);
-//}
-//{
     if (D_0016EAA8[unit->id][4].state > 0) {
         y += 40.0f;
     }
-//|
-    if (D_0016EAA8[unit->id][4].state > 0) {
-        y += 40.0f;
-    }
-//}
-//{
     func_0012DCD0(&D_0016EAA8[unit->id][5], y);
     if (D_0016EAA8[unit->id][5].state > 0) {
         y += 40.0f;
     }
     func_0012DCD0(&D_0016EAA8[unit->id][6], y);
-//|
-    {
-        Fade0012DDF0 *fade = &D_0016EAA8[unit->id][5];
-
-        func_0012DCD0(fade, y);
-    }
-    if (D_0016EAA8[unit->id][5].state > 0) {
-        y += 40.0f;
-    }
-    func_0012DCD0(&D_0016EAA8[unit->id][6], y);
-//|
-    func_0012DCD0(D_0016EAA8[unit->id] + 4 + 1, y);
-    if (D_0016EAA8[unit->id][5].state > 0) {
-        y += 40.0f;
-    }
-    func_0012DCD0(D_0016EAA8[unit->id] + 4 + 2, y);
-//|
-    func_0012DCD0(&D_0016EAA8[unit->id][5], y);
-    if (D_0016EAA8[unit->id][5].state >= 1) {
-        y = y + 40.0f;
-    }
-    func_0012DCD0(&D_0016EAA8[unit->id][6], y);
-//}
     NO_TAIL_CALL();
 }
