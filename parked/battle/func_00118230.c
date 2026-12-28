@@ -1,4 +1,4 @@
-/* Parked: the permuter's best so far. */
+/* Parked: score 20 (decomp-permuter's best; its temporaries are not the source's). */
 #include "common.h"
 
 typedef struct  {
@@ -25,6 +25,8 @@ void func_00118230(void) {
     void **out;
     loaded = D_16CC30;
     i = 11;
+    count++;
+    count--;
     do {
         *(loaded++) = 0;
     }
