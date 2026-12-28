@@ -3,14 +3,14 @@
   {
    "name": "SLUS_201.94",
    "functions": 2354,
-   "matched_functions": 2194,
+   "matched_functions": 2206,
    "code": 370904,
-   "matched_code": 263300,
+   "matched_code": 270952,
    "game": {
     "functions": 1530,
-    "matched_functions": 1412,
+    "matched_functions": 1421,
     "code": 196224,
-    "matched_code": 103040
+    "matched_code": 108892
    },
    "libraries": {
     "newlib libc": {
@@ -21,9 +21,9 @@
     },
     "libkernl, SIF and fileio": {
      "functions": 141,
-     "matched_functions": 129,
+     "matched_functions": 130,
      "code": 20024,
-     "matched_code": 16944
+     "matched_code": 17248
     },
     "libgcc soft double": {
      "functions": 31,
@@ -39,9 +39,9 @@
     },
     "libmpeg and libipu": {
      "functions": 142,
-     "matched_functions": 137,
+     "matched_functions": 138,
      "code": 32372,
-     "matched_code": 29224
+     "matched_code": 30540
     },
     "libkernl": {
      "functions": 138,
@@ -57,9 +57,9 @@
     },
     "libpad": {
      "functions": 30,
-     "matched_functions": 28,
+     "matched_functions": 29,
      "code": 4972,
-     "matched_code": 4308
+     "matched_code": 4488
     },
     "libcdvd": {
      "functions": 50,
@@ -108,14 +108,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3459,
-   "matched_functions": 3152,
+   "matched_functions": 3174,
    "code": 772696,
-   "matched_code": 496124,
+   "matched_code": 504020,
    "game": {
     "functions": 3425,
-    "matched_functions": 3118,
+    "matched_functions": 3140,
     "code": 766012,
-    "matched_code": 489440
+    "matched_code": 497336
    },
    "libraries": {
     "libgcc": {
@@ -135,14 +135,14 @@
   {
    "name": "BATTLE.BIN",
    "functions": 673,
-   "matched_functions": 472,
+   "matched_functions": 473,
    "code": 364156,
-   "matched_code": 146716,
+   "matched_code": 147012,
    "game": {
     "functions": 638,
-    "matched_functions": 437,
+    "matched_functions": 438,
     "code": 357444,
-    "matched_code": 140004
+    "matched_code": 140300
    },
    "libraries": {
     "libgcc": {
@@ -290,12 +290,12 @@
  ],
  "modules": {
   "functions": 1616,
-  "matched_functions": 1504,
+  "matched_functions": 1563,
   "code": 1636060,
-  "matched_code": 1397256,
+  "matched_code": 1502508,
   "all_functions": 5819,
-  "all_matched_functions": 5668,
+  "all_matched_functions": 5749,
   "all_code": 2784160,
-  "all_matched_code": 2471860
+  "all_matched_code": 2600952
  }
 }
