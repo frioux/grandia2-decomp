@@ -1609,7 +1609,7 @@ class Decompiler:
         value = state.reg.get(register)
         if value is None or ins[i][1] != "beq" and ins[i][1] != "beqz" and value.kind not in ("load", "var"):
             return None
-        cases, default, finished = {}, None, i
+        cases, default, finished, low = {}, None, i, None
         paths = [i]
         constants = {r: e.a[0] for r, e in state.reg.items() if e.kind == "k"}
         first = True
@@ -1633,10 +1633,18 @@ class Decompiler:
                 elif op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register and p + 1 < self.f.end \
                         and ins[p + 1][1] in ("beqz", "bnez") or op in ("bltz", "bgez", "blez", "bgtz") \
                         and ops[0] == register:
+                    less = int(ops[2], 0) if op.startswith("slti") else None
                     if op.startswith("s"):
                         p += 1
                     goal = self.target(p)
-                    if tests(goal):
+                    if op == "bltz":
+                        low = 0
+                    if less is not None and low is not None and ins[p][1] == "bnez" and goal != default \
+                            and low < less <= low + 8 and (not tests(goal) or ins[goal][1] == "b"
+                                                          and self.target(goal) == default):
+                        # `case 0: case 1:` with nothing below them in the tree
+                        cases.setdefault(goal, []).extend(range(low, less))
+                    elif tests(goal):
                         paths.append(goal)
                     elif default not in (None, goal):
                         return None
