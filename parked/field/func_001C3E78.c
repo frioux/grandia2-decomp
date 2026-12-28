@@ -1,4 +1,5 @@
-/* Score 330: two saved registers swapped (the save data and the selling flag), and the order of the setup. */
+/* Score 75: two saved registers swapped (the save data and the selling flag) and the order of the two argument
+   set-ups before the first call. The if with two identical arms is there for register allocation. */
 #include "common.h"
 
 typedef struct  {
@@ -133,8 +134,13 @@ void func_001C3E78(void) {
     sprite.tlist = &D_002397D8;
     sprite.tanim = D_00238370;
     if ((D_00239830 == 0) || (selling != 0)) {
-        sprite.p.x = window[2].window.x + 48.0f;
-        sprite.p.y = window[2].window.y;
+        if (window || D_00239830) {
+            sprite.p.x = window[2].window.x + 48.0f;
+            sprite.p.y = window[2].window.y;
+        } else {
+            sprite.p.x = window[2].window.x + 48.0f;
+            sprite.p.y = window[2].window.y;
+        }
     } else {
         sprite.p.x = window[2].window.x + 96.0f;
         sprite.p.y = window[2].window.y + 24.0f;
