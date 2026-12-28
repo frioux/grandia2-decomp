@@ -2207,6 +2207,8 @@ def rewritten(text, style):
     if "whilenot" in style:     # a test that leaves at the top of an endless loop is its condition
         text = re.sub(r"(?m)^( +)for \(;;\) \{\n +if \((.*)\) (?:\{\n +break;\n +\}|break;)$",
                       r"\1while (!(\2)) {", text)
+    if "postinc" in style:     # `a[n] = x; n++;` as one statement: the address of n is taken first
+        text = re.sub(r"(?m)^( +)(\w+)\[(\w+)\] = (.*);\n +\3 = \(\3 \+ 1\);$", r"\1\2[\3++] = \4;", text)
     if "breakfirst" in style:
         text = break_first(text)
     if "blockindex" in style:   # a structure copied from an element: its address is worked out first
@@ -2358,7 +2360,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
