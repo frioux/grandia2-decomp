@@ -82,8 +82,8 @@ extra instruction. `make check` stays the judge.
 | `tools/fast/variants.py <bin> <func>` | every combination of the alternatives and statement orders you mark in the C (below) | seconds |
 | `tools/permute.py <bin> <func> [--minutes N]` | decomp-permuter, random search | see below |
 | `tools/fast/sweep.py <bin> --minutes N` | m2c draft, levers, permuter for everything still in assembly | thousands of functions per run |
-| `tools/remote.sh --host make fast-test` | the engine against `compile.py` on every C file | 20 s |
-| `tools/fast/o0.py modules` | decompile code built without optimisation (the battle modules) and keep what matches; `--show <func>` prints one, `--cluster` groups the near misses by their first differing operations (take the biggest group and teach it the shape) | 90 s |
+| `tools/remote.sh --host make fast-test` | the engine against the build's compiler (`g2cc`) on every C file | 5 s |
+| `tools/fast/o0.py modules` | decompile code built without optimisation (the battle modules) and keep what matches; `--show <func>` prints one, `--cluster` groups the near misses by their first differing operations (take the biggest group and teach it the shape) | 5 s |
 | `tools/fast/round.sh modules [minutes] --no-permute` | the modules' round: `o0.py`'s readings, levers on the near ones, `make check`, twins | about 15 min |
 | `tools/fast/lines.py --verify` | check that line info (used by `check.py --diff`) leaves the code alone | 30 s |
 | `tools/fast/twins.py <bin>...` | reuse matched C for copies of a function, and near-copies (other constants and offsets), from any program (then `add_wins.py <bin> --dir build/twins/<bin>`) | 10 s |
@@ -117,10 +117,11 @@ d = 2;
 ```
 
 The engine is `tools/fast/g2score.c` (`make fast`; built on first use): it
-runs cc1 and `ee-as` directly, reads the object and scores it in C. It repeats
-`compile.py`'s assembly fix-ups; `tools/remote.sh --host make fast-test`
-compiles every C file both ways and fails if they differ (run it after touching
-either). Jobs
+runs cc1 and `ee-as` directly, reads the object and scores it in C. The build
+compiles with `tools/fast/g2cc.c` (`tools/compile.py` is a wrapper around it),
+which shares the engine's assembly fix-ups (`tools/fast/g2fix.h`);
+`tools/remote.sh --host make fast-test` compiles every C file both ways and
+fails if they differ (run it after touching any of the three). Jobs
 default to half the cores (`-j`, or `FAST_JOBS`).
 
 ## Jump tables and strings (`.rodata`)
@@ -134,11 +135,11 @@ piece of that:
   C file itself says nothing. The entries between are `rodata` pieces that
   still come from the disc; `decomp.py rodata` regenerates them.
 - **Strings** the file owns are written `STR_XXXXXXXX` (the address of the
-  string on the disc). `tools/compile.py` defines them from the disc at build
+  string on the disc). `tools/fast/g2cc.c` defines them from the disc at build
   time. **Never write the text itself**: it is game data.
 - **Jump tables** need nothing: a `switch` compiles to one. The draft includes
   it. A file whose piece starts 8 past a 16-byte boundary has its tables padded
-  by `compile.py`, which reads the config entry.
+  by `g2cc`, which reads the config entry.
 - A string that other code elsewhere also uses (or that is far from the rest
   of the function's) is not the file's: `extern char D_XXXXXXXX[];`. `diff`
   shows this as "references disagree".
@@ -164,6 +165,9 @@ piece of that:
   (`return f();` in a function with a non-void return type; give the callee one
   too) or put `NO_TAIL_CALL();` (an empty `asm`, `include/common.h`) after the
   call. Prefer the first where it fits.
+- Sony's libraries were assembled with volatile loads and stores allowed in
+  delay slots: a library file that needs it has `/* volatile in delay slots */`
+  on a line of its own.
 - A `switch` gets a table only when its cases are dense enough; a table that
   covers values with no code of their own means those cases are listed in the
   source (`case 3: case 4: break;`).

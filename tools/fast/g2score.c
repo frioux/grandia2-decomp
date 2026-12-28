@@ -34,6 +34,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include "g2fix.h"
+
 #define FAILED 1000000
 #define GP 0x4096F0u
 extern char **environ;
@@ -44,12 +46,6 @@ static const char *latercc1;  /* for `#pragma cc 991111-01` files */
 static unsigned char *image;
 static size_t image_size;
 static uint32_t vram;
-
-static void *xalloc(void *p, size_t n) {
-    p = realloc(p, n ? n : 1);
-    if (!p) { fputs("g2score: out of memory\n", stderr); exit(1); }
-    return p;
-}
 
 /* ---- names and targets ------------------------------------------------- */
 
@@ -422,277 +418,6 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
     free(mask); free(theirs);
 }
 
-/* The register an mtc1 (its second operand) or mfc1 (its first) line writes,
- * copied to `reg`; false for any other line. */
-static int moved_register(const char *line, size_t n, char reg[8]) {
-    const char *p;
-    if (n > 6 && !strncmp(line, "\tmfc1\t$", 7)) {
-        p = line + 6;
-    } else if (n > 6 && !strncmp(line, "\tmtc1\t$", 7)) {
-        p = memchr(line + 6, ',', n - 6);
-        if (!p || p[1] != '$') return 0;
-        p++;
-    } else {
-        return 0;
-    }
-    size_t k = 1;
-    while (p + k < line + n && k < 7 && (isalnum((unsigned char)p[k]) || p[k] == '_')) k++;
-    memcpy(reg, p, k);
-    reg[k] = 0;
-    return k > 1;
-}
-
-/* Whether the instruction line at `line` mentions the register. */
-static int uses_register(const char *line, const char *stop, const char *reg) {
-    size_t k = strlen(reg);
-    if (line + 2 > stop || line[0] != '\t' || !islower((unsigned char)line[1])) return 0;
-    for (const char *p = line + 1; p + k <= stop && *p != '\n' && *p != '#'; p++)
-        if (!strncmp(p, reg, k) && (p + k == stop || (!isalnum((unsigned char)p[k]) && p[k] != '_')))
-            return 1;
-    return 0;
-}
-
-/* Whether `line` starts labels, then a noreorder block led by a bc1 branch. */
-static int labelled_bc1(const char *line, const char *stop) {
-    int labels = 0;
-    while (stop - line > 2 && !strncmp(line, "$L", 2)) {
-        const char *end = memchr(line, '\n', stop - line);
-        if (!end || end[-1] != ':') return 0;
-        line = end + 1;
-        labels++;
-    }
-    if (!labels || stop - line < 16 || strncmp(line, "\t.set\tnoreorder\n", 16)) return 0;
-    line += 16;
-    if (stop - line >= 14 && !strncmp(line, "\t.set\tnomacro\n", 14)) line += 14;
-    return stop - line >= 4 && !strncmp(line, "\tbc1", 4);
-}
-
-/* gcc leaves the nop a float compare or a move to or from the coprocessor
- * needs to its assembler, which ee-as does not add in front of a branch whose
- * delay slot gcc has filled: hazard_nops() of tools/compile.py, which
- * tools/fast/selftest.py holds this to. Frees `text`; returns the new text and
- * its length. */
-static char *hazard_nops(char *text, size_t *len) {
-    /* a move gains at most a "\tnop\n", less than its own line */
-    char *out = xalloc(NULL, 2 * *len + 1), *at = out;
-    int compared = 0;
-    for (const char *line = text, *stop = text + *len; line < stop;) {
-        const char *end = memchr(line, '\n', stop - line);
-        end = end ? end + 1 : stop;
-        size_t n = end - line;
-        if (compared && !strncmp(line, "\t#nop\n", 6) && !strncmp(end, "\t.set\tnoreorder\n", 16)) {
-            memcpy(at, "\tnop\n", 5);
-            at += 5;
-        } else {
-            memcpy(at, line, n);
-            at += n;
-        }
-        compared = 0;
-        if (n > 3 && !strncmp(line, "\tc.", 3)) {
-            const char *dot = memchr(line + 3, '.', n - 3);
-            compared = dot && !strncmp(dot, ".s\t", 3);
-        }
-        /* gcc says nothing where a label stands between the compare and its branch */
-        if (compared && labelled_bc1(end, stop)) {
-            memcpy(at, "\tnop\n", 5);
-            at += 5;
-            compared = 0;
-        }
-        char reg[8];
-        if (moved_register(line, n, reg)) {
-            const char *next = end;
-            if (stop - next >= 6 && !strncmp(next, "\t#nop\n", 6)) next += 6;
-            if (stop - next >= 16 && !strncmp(next, "\t.set\tnoreorder\n", 16)) {
-                const char *branch = next + 16;
-                if (stop - branch >= 14 && !strncmp(branch, "\t.set\tnomacro\n", 14)) branch += 14;
-                if (uses_register(branch, stop, reg)) {
-                    memcpy(at, "\tnop\n", 5);
-                    at += 5;
-                    end = next;
-                }
-            }
-        }
-        line = end;
-    }
-    *at = 0;
-    *len = at - out;
-    free(text);
-    return out;
-}
-
-/* The original assembler leaves a branch after a double loaded from memory
- * (li.d of a value with low bits set) with an empty delay slot; this one moves
- * the load into it (compile.py does the same). Returns the new text. */
-static char *double_then_branch(char *text, size_t *len) {
-    if (!strstr(text, "\tli.d\t")) return text;
-    char *out = NULL;
-    size_t size = 0;
-    FILE *f = open_memstream(&out, &size);
-    if (!f) return text;
-    const char *end = text + *len;
-    for (const char *line = text; line < end;) {
-        const char *next = memchr(line, '\n', end - line);
-        next = next ? next + 1 : end;
-        const char *after = next < end ? memchr(next, '\n', end - next) : NULL;
-        const char *comma;
-        union { double d; uint64_t u; } value;
-        if (after && !strncmp(line, "\tli.d\t$", 7) && !strncmp(next, "\tb\t", 3) &&
-            (comma = memchr(line, ',', next - line)) && (value.d = strtod(comma + 1, NULL), (uint32_t)value.u)) {
-            fputs("\t.set\tnoreorder\n", f);
-            fwrite(line, 1, after + 1 - line, f);
-            fputs("\tnop\n\t.set\treorder\n", f);
-            line = after + 1;
-            continue;
-        }
-        fwrite(line, 1, next - line, f);
-        line = next;
-    }
-    fclose(f);
-    free(text);
-    *len = size;
-    return out;
-}
-
-static int is_divide(const char *line) {
-    return !strncmp(line, "\tdiv.s\t", 7) || !strncmp(line, "\tsqrt.s\t", 8) || !strncmp(line, "\trsqrt.s\t", 9);
-}
-
-/* The float instructions never in a delay slot: divides and conversions. */
-static int no_slot(const char *line) {
-    return is_divide(line) || !strncmp(line, "\tcvt.s.w\t", 9) || !strncmp(line, "\tcvt.w.s\t", 9) ||
-           !strncmp(line, "\ttrunc.w.s\t", 11);
-}
-
-/* A jump or branch line; with `likely` false, not one that annuls its slot. */
-static int is_branch(const char *line, int likely) {
-    static const char *const annuls[] = {"bc1fl", "bc1tl", "beql", "bnel", "blezl", "bgtzl", "bltzl", "bgezl"};
-    if (line[0] != '\t' || (line[1] != 'j' && line[1] != 'b') || !strncmp(line, "\tbreak\t", 7)) return 0;
-    const char *tab = line + 1;
-    while (*tab && *tab != '\t' && *tab != '\n') tab++;
-    if (*tab != '\t') return 0;
-    size_t n = tab - line - 1;
-    if (line[1] == 'j') return (n == 1) || (n == 2 && line[2] == 'r') || (n == 3 && !strncmp(line + 2, "al", 2)) ||
-                               (n == 4 && !strncmp(line + 2, "alr", 3));
-    for (size_t i = 0; !likely && i < sizeof annuls / sizeof *annuls; i++)
-        if (strlen(annuls[i]) == n && !strncmp(line + 1, annuls[i], n)) return 0;
-    return 1;
-}
-
-/* What the original assembler never had in a branch delay slot, and the two
- * nops in front of every float divide and square root: slot_rules() and
- * divide_nops() of tools/compile.py. Returns the new text. */
-static char *slot_rules(char *text, size_t *len, int later) {
-    static const char open[] = "\t.set\tnoreorder\n\t.set\tnomacro\n";
-    static const char unmark[] = "\t#.set\tnovolatile\n";
-    char *out = NULL;
-    size_t size = 0;
-    FILE *f = open_memstream(&out, &size);
-    if (!f) return text;
-    const char *end = text + *len;
-    int stays = 0, ei = 0; /* the line before must not move into a slot; was an ei */
-    for (const char *line = text; line < end;) {
-        const char *next = memchr(line, '\n', end - line);
-        next = next ? next + 1 : end;
-        if (!strncmp(line, open, sizeof open - 1)) {
-            const char *branch = line + sizeof open - 1;
-            const char *slot = branch < end ? memchr(branch, '\n', end - branch) : NULL;
-            const char *after = slot ? memchr(slot + 1, '\n', end - slot - 1) : NULL;
-            if (after && is_branch(branch, 0) && no_slot(slot + 1)) {
-                if (!later && is_divide(slot + 1)) fputs("\tnop\n\tnop\n", f);
-                fwrite(slot + 1, 1, after - slot, f);
-                fwrite(line, 1, slot + 1 - line, f);
-                fputs("\tnop\n", f);
-                line = after + 1;
-                stays = ei = 0;
-                continue;
-            }
-        }
-        if (!later && is_divide(line)) fputs("\tnop\n\tnop\n", f);
-        if (stays && is_branch(line, 1)) {
-            fputs("\t.set\tnoreorder\n", f);
-            fwrite(line, 1, next - line, f);
-            fputs("\tnop\n\t.set\treorder\n", f);
-        } else {
-            fwrite(line, 1, next - line, f);
-        }
-        stays = no_slot(line) || !strncmp(line, unmark, sizeof unmark - 1) ||
-                (ei && !strncmp(line + strspn(line, " \t"), "#NO_APP\n", 8));
-        ei = !strncmp(line, "\tei\n", 4);
-        line = next;
-    }
-    fclose(f);
-    free(text);
-    *len = size;
-    return out;
-}
-
-/* The instruction that reads what an mtc1 just wrote stays in front of the
- * return (compile.py's slot_rules()). Returns the new text. */
-static char *return_after_mtc1(char *text, size_t *len) {
-    char *out = NULL;
-    size_t size = 0;
-    FILE *f = open_memstream(&out, &size);
-    if (!f) return text;
-    const char *end = text + *len;
-    char reg[8], moved[8] = "";
-    for (const char *line = text; line < end;) {
-        const char *next = memchr(line, '\n', end - line);
-        next = next ? next + 1 : end;
-        size_t n = next - line;
-        if (*moved && n == 6 && !strncmp(line, "\t#nop\n", 6)) {
-            fwrite(line, 1, n, f);
-            line = next;
-            continue;
-        }
-        if (*moved && uses_register(line, end, moved) && end - next >= 7 && !strncmp(next, "\tj\t$31\n", 7)) {
-            fwrite(line, 1, n, f);
-            fputs("\t.set\tnoreorder\n\tj\t$31\n\tnop\n\t.set\treorder\n", f);
-            line = next + 7;
-            *moved = 0;
-            continue;
-        }
-        fwrite(line, 1, n, f);
-        *moved = 0;
-        if (!strncmp(line, "\tmtc1\t$", 7) && moved_register(line, n, reg) && reg[1] == 'f') strcpy(moved, reg);
-        line = next;
-    }
-    fclose(f);
-    free(text);
-    *len = size;
-    return out;
-}
-
-/* All of compile.py's fixups(). */
-static char *fixups(char *text, size_t *len, int later) {
-    text = hazard_nops(text, len);
-    text = slot_rules(text, len, later);
-    text = return_after_mtc1(text, len);
-    return double_then_branch(text, len);
-}
-
-/* Jump tables are 16-aligned in the original files; in a piece of .rodata that
- * starts `skew` bytes past such a boundary they pad differently (compile.py
- * does the same). Returns 0 if there is nothing to change. */
-static int align_tables(const char *path, const char *text, size_t len, int skew) {
-    const char *first = memmem(text, len, "\t.rdata\n", 8);
-    if (!first || !memmem(text, len, "\t.align\t4\n", 10)) return 0;
-    FILE *f = fopen(path, "wb");
-    if (!f) return 0;
-    int labelled = 0;
-    for (const char *line = text; line < text + len;) {
-        const char *end = memchr(line, '\n', text + len - line);
-        end = end ? end + 1 : text + len;
-        if (!strncmp(line, "\t.align\t4\n", 10))
-            fprintf(f, "\t.align\t2\n\t.space\t(0-(%d+.-$Lrodata_start))&15\n", skew);
-        else
-            fwrite(line, 1, end - line, f);
-        if (!labelled && !strncmp(line, "\t.rdata\n", 8)) fputs("$Lrodata_start:\n", f), labelled = 1;
-        line = end;
-    }
-    fclose(f);
-    return 1;
-}
-
 /* ---- jobs ---------------------------------------------------------------- */
 
 struct job { long id; int g, nosched, nfunc; char **funcs; char *src; size_t len; struct job *next; };
@@ -721,14 +446,14 @@ static char *read_file(const char *path, size_t *len) {
     return data;
 }
 
-/* -F: the assembly fix-ups alone, stdin to stdout, for the self-test */
-static int fix_stdin(void) {
+/* -F: the assembly fix-ups alone, stdin to stdout, for lines.py */
+static int fix_stdin(int volatile_slots, int later) {
     size_t len = 0, cap = 1 << 16, got;
     char *text = xalloc(NULL, cap);
     while ((got = fread(text + len, 1, cap - len - 1, stdin)) > 0)
         if ((len += got) + 1 == cap) text = xalloc(text, cap *= 2);
     text[len] = 0;
-    text = fixups(text, &len, 0);
+    text = fixups(text, &len, volatile_slots, later);
     fwrite(text, 1, len, stdout);
     free(text);
     return 0;
@@ -802,7 +527,7 @@ static void process(struct job *j, int worker) {
 
     char *argv[NDEF + 16];
     int n = 0;
-    argv[n++] = (char *)(j->nosched & 8 && latercc1 ? latercc1 : cc1);
+    argv[n++] = (char *)(j->nosched & 16 && latercc1 ? latercc1 : cc1);
     argv[n++] = c;
     argv[n++] = g;
     for (size_t i = 0; i < NDEF; i++) argv[n++] = (char *)defines[i];
@@ -810,7 +535,7 @@ static void process(struct job *j, int worker) {
     argv[n++] = (char *)incdir;
     argv[n++] = j->nosched & 2 ? "-O0" : "-O2";
     if (j->nosched & 1) argv[n++] = "-fno-schedule-insns";
-    if (j->nosched & 16) argv[n++] = "-fno-builtin";
+    if (j->nosched & 32) argv[n++] = "-fno-builtin";
     argv[n++] = "-o";
     argv[n++] = s;
     argv[n] = NULL;
@@ -824,7 +549,7 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
-    asmtext = fixups(asmtext, &len, j->nosched & 8);
+    asmtext = fixups(asmtext, &len, j->nosched & 4, j->nosched & 16);
     FILE *fixed = fopen(s, "wb");
     if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
     fclose(fixed);
@@ -851,7 +576,7 @@ static void process(struct job *j, int worker) {
 
     /* built without optimisation, the original was assembled for debugging,
      * which leaves delay slots empty */
-    char *aargv[] = {(char *)(j->nosched & 4 && oldas ? oldas : as), "-EL", "-mcpu=r5900", "-mabi=eabi", g, s, "-o", o, j->nosched & 2 ? "-g" : NULL, NULL};
+    char *aargv[] = {(char *)(j->nosched & 8 && oldas ? oldas : as), "-EL", "-mcpu=r5900", "-mabi=eabi", g, s, "-o", o, j->nosched & 2 ? "-g" : NULL, NULL};
     unsigned char *obj = NULL;
     struct object ob = {0};
     size_t osize = 0;
@@ -925,8 +650,10 @@ static void *worker(void *arg) {
 int main(int argc, char **argv) {
     int threads = 1, opt;
     const char *image_path = NULL;
-    while ((opt = getopt(argc, argv, "j:I:w:c:C:a:A:i:v:k:F")) != -1) {
-        if (opt == 'F') return fix_stdin();
+    int later = 0;
+    while ((opt = getopt(argc, argv, "j:I:w:c:C:a:A:i:v:k:FWL")) != -1) {
+        if (opt == 'L') { later = 1; continue; }
+        if (opt == 'F' || opt == 'W') return fix_stdin(opt == 'W', later);
         else if (opt == 'k') keepdir = optarg;
         else if (opt == 'j') threads = atoi(optarg);
         else if (opt == 'I') incdir = optarg;

@@ -1,4 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
+/* volatile in delay slots */
 #include "common.h"
 
 extern s32 Coded_Picture_Width;
@@ -21,4 +22,32 @@ void _sceMpegSetPicBufAddr(u32 *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
     *a6 = unc(y + n);
     *a7 = unc(u + n);
     *a8 = unc(v + n);
+}
+
+typedef struct {
+    s32 type;
+    u8 pad[0x1C];
+} SceMpegCbData;
+
+extern s32 *_sceMpegCurMp;
+void _sceMpegDoCallback(s32 *, SceMpegCbData *);
+void _sceMpegIpuWait(void);
+void _sceMpegIpuCmd(u32);
+
+
+void _sceMpegLoadDefaultQm(u32 cmd, u32 addr) {
+    SceMpegCbData data;
+
+    data.type = 2;
+    _sceMpegDoCallback(_sceMpegCurMp, &data);
+    _sceMpegIpuWait();
+    *(volatile u32 *)0x10002000 = 0;
+    _sceMpegIpuWait();
+    *(volatile u32 *)0x1000B410 = addr & 0x0FFFFFFF;
+    *(volatile u32 *)0x1000B420 = 4;
+    *(volatile u32 *)0x1000B400 = 0x101;
+    _sceMpegIpuCmd(cmd);
+    _sceMpegIpuWait();
+    data.type = 3;
+    _sceMpegDoCallback(_sceMpegCurMp, &data);
 }

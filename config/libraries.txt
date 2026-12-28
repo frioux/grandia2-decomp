@@ -22,8 +22,8 @@ main 0027C218 0027CD38 libdma
 main 0027CD38 0027E0E0 libpad
 main 0027E0E0 00285600 libm
 main 00285600 00287138 libgraph
-main 00287138 0028F188 libmpeg and libipu
-main 0028F188 0028FE98 libvu0 (likely)
+main 00287138 0028F158 libmpeg and libipu
+main 0028F158 0028FE98 libvu0
 main 00294610 00297388 libcdvd
 main 00297388 00298570 libmc
 # __do_global_dtors, __do_global_ctors and __main of libgcc2.c

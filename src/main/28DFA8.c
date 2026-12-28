@@ -3,7 +3,7 @@
 
 extern void *_sceMpegCurMp;
 extern s32 _sceMpegBitstreamFramenum;
-extern s32 D_003F9440;
+extern s32 _sceMpegPictureDone;
 
 void _sceMpegSetPictureReady(void) {
     void *temp_a0;
@@ -12,5 +12,5 @@ void _sceMpegSetPictureReady(void) {
         *((s32 *) (((u8 *) temp_a0) + 0xAC)) = (s32) _sceMpegBitstreamFramenum;
         *((s32 *) (((u8 *) temp_a0) + 8)) = 2;
     }
-    D_003F9440 = 1;
+    _sceMpegPictureDone = 1;
 }

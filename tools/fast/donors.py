@@ -163,7 +163,7 @@ def compile_donor(job):
     with tempfile.TemporaryDirectory(dir=core.tmp_root()) as work:
         head = path.read_text(errors="replace")[:2000]
         flags = [f for group in re.findall(r"/\*\s*cflags:\s*([^*]*?)\s*\*/", head) for f in group.split()]
-        run = subprocess.run([compile_py.CC, "-E", "-P", "-DPERMUTER", "-I", tree / "include", "-I", tree / "src",
+        run = subprocess.run([core.ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc", "-E", "-P", "-DPERMUTER", "-I", tree / "include", "-I", tree / "src",
                               "-iquote", path.parent, path], capture_output=True, text=True, errors="replace")
         if run.returncode:
             return path, None, {}
