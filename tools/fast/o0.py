@@ -2123,6 +2123,10 @@ def rewritten(text, style):
         text = re.sub(r"(?m)^    u8 pad\w+;\n", "", text)
     if "short" in style:        # the shifts of a conversion to short
         text = re.sub(r"\(\(\(\(s32\)\((.+?)\)\) \* 0x10000\) >> 16\)", r"((s16)(\1))", text)
+    if "blockindex" in style:   # a structure copied from an element: its address is worked out first
+        text = re.sub(r"(?m)(= )M\(Block(\d+), (\w+), (\w+)\);$",
+                      lambda m: f"{m[1]}((Block{m[2]} *){m[3]})[{int(m[4], 0) // int(m[2])}];"
+                      if int(m[4], 0) % int(m[2]) == 0 else m[0], text)
     if "register" in style:     # a table pointer held in a register across a call in the index
         text = registered(text)
     if "braced" in style:       # an angle from a macro: evaluated before the load of what it is added to
@@ -2249,7 +2253,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
