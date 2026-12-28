@@ -1,4 +1,4 @@
-/* PARKED: score 3152 (880 bytes, the disc's size). The disc keeps the line
+/* PARKED: score 2295 (880 bytes, the disc's size). The disc keeps the line
  * count and the memcpy addresses on the stack and reloads the upper half of
  * D_00236DF8 and the 0x17 in the loop; here gcc hoists both, so the saved
  * registers differ. A version with `c` unset on the first pass scores lower
@@ -37,10 +37,18 @@ void func_00196190(u8 *text, s32 length) {
     i = 0;
     width2 = 0;
     lines = 1;
-    c = *p;
+    do {
+        c = *p;
+    }
+    while (0);
     if (length > 0) {
         do {
-            if (c >= 0x20) {
+            if (c < 0x20) {
+                if (!(width & 0xF)) {
+                    width += 4;
+                }
+                break;
+            } else {
                 code = p[0];
                 if (p[1] >= 0xF0) {
                     p++;
@@ -84,11 +92,6 @@ void func_00196190(u8 *text, s32 length) {
                         break;
                     }
                 }
-            } else {
-                if (!(width & 0xF)) {
-                    width += 4;
-                }
-                break;
             }
             i++;
         }
@@ -97,16 +100,16 @@ void func_00196190(u8 *text, s32 length) {
     top = lines << 13;
     size = top | ((((width < width2) ? (width2) : (width)) - 1) & 0x1FFF);
     func_00191D90(size);
-    sysMemset(D_00236E20, 0, 0x400);
-    sysMemcpy(D_00236E20, &head, 2);
-    sysMemcpy(D_00236E20 + 2, &size, 2);
-    sysMemcpy(D_00236E20 + 4, text, length);
-    sysMemcpy(D_00236E20 + (length + 4), &next, 2);
-    sysMemcpy(D_00236E20 + (length + 6), &box, 1);
-    if ((gMsg.id == 0xFFFF) || ((gMsg.id & 0xF000) == 0xE000)) {
+    (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E20, 0, 0x400);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20, &head, 2);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 2, &size, 2);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 4, text, length);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 4), &next, 2);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 6), &box, 1);
+    if ((D_00236CC0.id == 0xFFFF) || ((D_00236CC0.id & 0xF000) == 0xE000)) {
         MsgReset();
-        gMsg.script = D_00236E20;
-        gMsg.id = 0xEF00;
+        D_00236CC0.script = D_00236E20;
+        D_00236CC0.id = 0xEF00;
         D_0023A358[0x22] |= 0x80;
         D_00236EA4 = 0x3C;
     }

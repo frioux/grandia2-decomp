@@ -1,4 +1,4 @@
-/* PARKED at score 2030: instruction for instruction the same length; the
+/* PARKED at score 1825: instruction for instruction the same length; the
  * glyph code and one address are kept in each other's registers, and the
  * glyph address is added up in another order. */
 #include "common.h"
@@ -30,11 +30,10 @@ void func_001A0908(s32 code, s32 pitch, s32 x, s32 y) {
     s32 j;
     u8 bits;
     s32 work[8];
-
     if (x >= 504.0f) {
         D_002467EC = 1;
         x = 0;
-        y = (D_00237292 & 0x8000) ? 0x68 : y;
+        y = (D_00237292 & 0x8000) ? (0x68) : (y);
         pitch = 0x20;
     } else {
         D_002467EC = 0;
@@ -48,86 +47,86 @@ void func_001A0908(s32 code, s32 pitch, s32 x, s32 y) {
     }
     D_0023728C = 0;
     switch (D_00236DF9 & 0xF) {
-    case 0:
-        D_0023728C = 6;
-        break;
-    case 1:
-        D_0023728C = 0xF00A;
-        break;
-    case 2:
-        D_0023728C = 0xF000;
-        break;
-    case 3:
-        D_0023728C = 0x800A;
-        break;
-    case 10:
-        D_0023728C = 0xFCC0;
-        break;
-    case 11:
-        D_0023728C = 0xFB55;
-        break;
-    case 12:
-        D_0023728C = 0xF4AC;
-        break;
-    case 13:
-        D_0023728C = 0xF8CA;
-        break;
-    case 14:
-        D_0023728C = 0xF666;
-        break;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 15:
-        D_0023728C = 0xFCCC;
-        break;
+        case 0:
+            D_0023728C = 6;
+            break;
+        case 1:
+            D_0023728C = 0xF00A;
+            break;
+        case 2:
+            D_0023728C = 0xF000;
+            break;
+        case 3:
+            D_0023728C = 0x800A;
+            break;
+        case 10:
+            D_0023728C = 0xFCC0;
+            break;
+        case 11:
+            D_0023728C = 0xFB55;
+            break;
+        case 12:
+            D_0023728C = 0xF4AC;
+            break;
+        case 13:
+            D_0023728C = 0xF8CA;
+            break;
+        case 14:
+            D_0023728C = 0xF666;
+            break;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 15:
+            D_0023728C = 0xFCCC;
+            break;
     }
     D_0023728E = 0;
     switch (D_00236DF9 & 0xF0) {
-    case 0x00:
-        D_0023728E = 6;
-        break;
-    case 0x10:
-        D_0023728E = 0xF00A;
-        break;
-    case 0x20:
-        D_0023728E = 0xF000;
-        break;
-    case 0x30:
-        D_0023728E = 0x800A;
-        break;
-    case 0xA0:
-        D_0023728E = 0xFCC0;
-        break;
-    case 0xB0:
-        D_0023728E = 0xFB55;
-        break;
-    case 0xC0:
-        D_0023728E = 0xF4AC;
-        break;
-    case 0xD0:
-        D_0023728E = 0xF8CA;
-        break;
-    case 0xE0:
-        D_0023728E = 0xF666;
-        break;
-    case 0x40:
-    case 0x50:
-    case 0x60:
-    case 0x70:
-    case 0x80:
-    case 0x90:
-    case 0xF0:
-        D_0023728E = 0xFCCC;
-        break;
+        case 0x00:
+            D_0023728E = 6;
+            break;
+        case 0x10:
+            D_0023728E = 0xF00A;
+            break;
+        case 0x20:
+            D_0023728E = 0xF000;
+            break;
+        case 0x30:
+            D_0023728E = 0x800A;
+            break;
+        case 0xA0:
+            D_0023728E = 0xFCC0;
+            break;
+        case 0xB0:
+            D_0023728E = 0xFB55;
+            break;
+        case 0xC0:
+            D_0023728E = 0xF4AC;
+            break;
+        case 0xD0:
+            D_0023728E = 0xF8CA;
+            break;
+        case 0xE0:
+            D_0023728E = 0xF666;
+            break;
+        case 0x40:
+        case 0x50:
+        case 0x60:
+        case 0x70:
+        case 0x80:
+        case 0x90:
+        case 0xF0:
+            D_0023728E = 0xFCCC;
+            break;
     }
     if (c >= 0x100) {
-        src = D_00236E6C + ((c & 0xFF) - 0x20) * (total >> 3) + (((c & 0xF00) >> 8) + 1) * ((total >> 3) * 0xD0);
+        src = (D_00236E6C + (((c & 0xFF) - 0x20) * (total >> 3))) + ((((c & 0xF00) >> 8) + 1) * ((total >> 3) * 0xD0));
     } else {
-        src = D_00236E6C + (c - 0x20) * (total >> 3);
+        src = D_00236E6C + ((c - 0x20) * (total >> 3));
     }
     work[0] = pitch;
     column = 0;
@@ -136,89 +135,90 @@ void func_001A0908(s32 code, s32 pitch, s32 x, s32 y) {
     if (D_00237292 & 2) {
         base = D_00236E80;
         end = D_002467F0;
-        p = base + y + x;
-    } else if (D_002467EC == 1) {
+        p = (base + y) + x;
+    } else
+        if (D_002467EC == 1) {
         base = D_00236E7C;
         end = D_00236E80;
-        p = base + y + x;
+        p = (base + y) + x;
     } else {
         base = D_00236E78;
         end = D_00236E7C;
-        p = base + y + x;
+        p = (base + y) + x;
     }
     switch (D_00237290) {
-    case 0:
-        {
-            u16 *below = p + pitch + 1;
-
+        case 0: {
+            u16 *below = (p + pitch) + 1;
             under = p;
             drop = below;
         }
-        break;
-    case 1:
-        drop = p + 2;
-        under = p + pitch * 2;
-        break;
-    default:
-        under = p;
-        drop = under;
-        break;
+            break;
+        case 1:
+            drop = p + 2;
+            under = p + (pitch * 2);
+            break;
+        default:
+            under = p;
+            drop = under;
+            break;
     }
-    if (total != 0) {
-        do {
-            bits = *src++;
-            for (j = 0; j < 8; j++) {
-                if (bits & 0x80) {
-                    if (p >= base && p < end) {
-                        *p = D_0023728C;
-                    }
-                    switch (D_00237290) {
+    while (total != 0) {
+        bits = *(src++);
+        for (j = 0; j < 8; j++) {
+            if (bits & 0x80) {
+                if ((p >= base) && (p < end)) {
+                    *p = D_0023728C;
+                }
+                switch (D_00237290) {
                     case 1:
-                        if (under >= D_00236E78 && under < D_002467F0) {
-                            *under = 0xF000;
-                            if (*(p - 1) != D_0023728C) {
-                                *(p - 1) = 0xF000;
-                            }
-                            if (*(p + 1) != D_0023728C) {
-                                *(p + 1) = 0xF000;
-                            }
-                            if (*(p - pitch) != D_0023728C) {
-                                *(p - pitch) = 0xF000;
-                            }
-                            if (*(p + pitch) != D_0023728C) {
-                                *(p + pitch) = 0xF000;
-                            }
+                        if ((under >= D_00236E78) && (under < D_002467F0)) {
+                        *under = 0xF000;
+                        if ((*(p - 1)) != D_0023728C) {
+                            *(p - 1) = 0xF000;
                         }
-                    case 0:
-                        if (drop >= D_00236E78 && drop < D_002467F0) {
-                            *drop = 0xF000;
+                        if ((*(p + 1)) != D_0023728C) {
+                            *(p + 1) = 0xF000;
                         }
-                        break;
+                        if ((*(p - pitch)) != D_0023728C) {
+                            *(p - pitch) = 0xF000;
+                        }
+                        if ((*(p + pitch)) != D_0023728C) {
+                            *(p + pitch) = 0xF000;
+                        }
                     }
-                } else if (p >= base && p < end) {
-                    if (c == 0x20 || *p == 0) {
+                    case 0:
+                        if ((drop >= D_00236E78) && (drop < D_002467F0)) {
+                        *drop = 0xF000;
+                    }
+                        break;
+                }
+            } else
+                if ((p >= base) && (p < end)) {
+                do {
+                    if ((c == 0x20) || ((*p) == 0)) {
                         *p = D_0023728E;
                     }
                 }
-                i++;
-                bits <<= 1;
-                if (i >= total) {
-                    break;
-                }
-                column++;
-                p++;
-                drop++;
-                under++;
-                if (column >= width) {
-                    p -= width;
-                    drop -= width;
-                    under -= width;
-                    column = 0;
-                    p += pitch;
-                    drop += pitch;
-                    under += pitch;
-                }
+                while (0);
             }
-        } while (i < total);
+            i++;
+            bits <<= 1;
+            if (i >= total) {
+                break;
+            }
+            column++;
+            p++;
+            drop++;
+            under++;
+            if (column >= width) {
+                p -= width;
+                drop -= width;
+                under -= width;
+                column = 0;
+                p += pitch;
+                drop += pitch;
+                under += pitch;
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-/* PARKED: score 435 (the disc is 1584 bytes). Differences: which of v1/a1
+/* PARKED: score 30 (the disc is 1584 bytes). Differences: which of v1/a1
  * holds the values stored when an 0xExxx message is dropped, and the order of
  * the instructions that build the newline's address after the first and second
  * lines. */
@@ -34,7 +34,7 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     s32 length[3];
     s32 count[3];
     u32 width[4];
-    u8 text[3][NAME_SIZE];
+    u8 text[3][0x12];
     s16 items[3];
     u8 newline = 0x1F;
     u16 head = 0x8017;
@@ -46,7 +46,6 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     s32 i;
     s32 j;
     s32 offset;
-
     items[0] = item0;
     items[1] = item1;
     items[2] = item2;
@@ -60,20 +59,20 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     size = 0;
     text[0][0] = 0x22;
     count[0] = 1;
-    if ((gMsg.id & 0xF000) == 0xE000) {
+    if ((D_00236CC0.id & 0xF000) == 0xE000) {
         func_001956E8(2);
-        gMsg.id = MSG_NONE;
-        gWin.state = WIN_CLOSED;
+        D_00236CC0.id = 0xFFFF;
+        D_00236CE8.state = 0xFF;
         D_00236EA4 = 0;
     }
     for (i = 0; i < 3; i++) {
         if (items[i] != 0) {
             j = 0;
             if (D_0023A368[items[i]].name[0] == 0x20) {
-                while (++j < NAME_SIZE && D_0023A368[items[i]].name[j] == 0x20) {
+                while (((++j) < 0x12) && (D_0023A368[items[i]].name[j] == 0x20)) {
                 }
             }
-            for (; j < NAME_SIZE; j++) {
+            for (; j < 0x12; j++) {
                 text[i][length[i]++] = D_0023A368[items[i]].name[j];
                 count[i]++;
             }
@@ -102,41 +101,40 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     if (width[3] < width[2]) {
         width[3] = width[2];
     }
-    func_0019EC30((u8 *)label, &width[3], 11);
+    func_0019EC30((u8 *) label, &width[3], 11);
     offset = 5;
     size |= width[3];
     func_00191D90();
-    sysMemset(D_00236E20, 0, 0x400);
-    sysMemcpy(D_00236E20, &head, 2);
-    sysMemcpy(D_00236E20 + 2, &size, 2);
-    sysMemcpy(D_00236E20 + 4, text[0], length[0]);
-    sysMemcpy(D_00236E20 + (length[0] + 4), (u8 *)label, 11);
+    ((void *(*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_00236E20, 0, 0x400);
+    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(D_00236E20, &head, 2);
+    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(D_00236E20 + 2, &size, 2);
+    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(D_00236E20 + 4, text[0], length[0]);
+    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(D_00236E20 + (length[0] + 4), (u8 *) label, 11);
     {
         u8 *end = D_00236E20 + (length[0] + 15);
-
         length[0] += 11;
-        sysMemcpy(end, &newline, 1);
+        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(end, &newline, 1);
     }
     if (items[1] != 0) {
         offset = 6;
-        sysMemcpy(D_00236E20 + 5 + length[0], text[1], length[1]);
-        sysMemcpy(D_00236E20 + length[1] + (length[0] + 5), (u8 *)label, 11);
+        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((D_00236E20 + 5) + length[0], text[1], length[1]);
+        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((D_00236E20 + length[1]) + (length[0] + 5), (u8 *) label, 11);
         length[1] += 11;
-        sysMemcpy(D_00236E20 + length[1] + (length[0] + 5), &newline, 1);
+        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((D_00236E20 + length[1]) + (length[0] + 5), &newline, 1);
     }
     if (items[2] != 0) {
-        sysMemcpy(D_00236E20 + length[1] + (length[0] + offset), text[2], length[2]);
-        sysMemcpy(D_00236E20 + offset + length[0] + length[1] + length[2], (u8 *)label, 11);
+        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((D_00236E20 + length[1]) + (length[0] + offset), text[2], length[2]);
+        ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((D_00236E20 + offset) + length[0]) + length[1]) + length[2], (u8 *) label, 11);
         length[2] += 11;
     }
-    sysMemcpy(D_00236E20 + offset + length[0] + length[1] + length[2], tail.b, 3);
+    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((D_00236E20 + offset) + length[0]) + length[1]) + length[2], tail.b, 3);
     offset += 3;
-    sysMemcpy(D_00236E20 + offset + length[0] + length[1] + length[2], &next, 2);
+    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((D_00236E20 + offset) + length[0]) + length[1]) + length[2], &next, 2);
     offset += 2;
-    sysMemcpy(D_00236E20 + offset + length[0] + length[1] + length[2], &box, 1);
+    ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((D_00236E20 + offset) + length[0]) + length[1]) + length[2], &box, 1);
     MsgReset();
-    gMsg.id = 0xC000;
-    gMsg.script = D_00236E20;
+    D_00236CC0.id = 0xC000;
+    D_00236CC0.script = D_00236E20;
     D_0023A358[0x22] |= 0x80;
     D_00239834->pressed &= 0xFFFFFFF9;
     MsgPlaySound(9);

@@ -1,4 +1,4 @@
-/* PARKED at score 1435: the disc walks the picture header with an unfolded
+/* PARKED at score 1280: the disc walks the picture header with an unfolded
  * pointer (four additions) where this compiles to fixed offsets. */
 #include "common.h"
 
@@ -37,31 +37,28 @@ void func_001A2110(void) {
     void *buffer[8];
     Texture texture[8];
     s32 i;
-
     for (i = 0; i < 4; i++) {
         s32 file = func_00207A38(0xA1, i + 2);
-        s32 sectors = FileSectors(file);
-
+        s32 sectors = (*((s32 (**)(s32)) 0x100018))(file);
         buffer[i] = FieldHeapAlloc(sectors << 11);
         func_00207AB0(file, sectors, buffer[i]);
         while (func_00207AF8(file) != 3) {
         }
-        FileClose(file);
+        (*((void (**)(s32)) 0x100004))(file);
         {
-            u8 *p = (u8 *) buffer[i] + 0x18;
+            u8 *p = ((u8 *) buffer[i]) + 0x18;
             s32 format;
             s16 width;
             s16 height;
-
-            format = *(s32 *) p;
+            format = *((s32 *) p);
             p += 4;
-            width = *(s16 *) p;
+            width = *((s16 *) p);
             p += 2;
-            height = *(s16 *) p;
+            height = *((s16 *) p);
             p += 2;
-            TextureLoad(&texture[i], p, format | 0x8000, width, height);
+            (*((s32 (**)()) 0x100A18))(&texture[i], p, format | 0x8000, width);
         }
-        SpriteSet(&D_00239900[i], &texture[i], 0x88000000 + i, 0x40800000);
+        (*((void (**)(Sprite *, Texture *, s32, s32)) 0x100A20))(&D_00239900[i], &texture[i], 0x88000000 + i, 0x40800000);
     }
     D_002397C0.entries = D_00239900;
     D_002397C0.count = 4;
@@ -72,28 +69,26 @@ void func_001A2110(void) {
     if ((D_0023A358[0x53E] & 0xF) != 2) {
         for (i = 0; i < 5; i++) {
             s32 file = func_00207A38(0xA1, i + 6);
-            s32 sectors = FileSectors(file);
-
+            s32 sectors = (*((s32 (**)(s32)) 0x100018))(file);
             buffer[i] = FieldHeapAlloc(sectors << 11);
             func_00207AB0(file, sectors, buffer[i]);
             while (func_00207AF8(file) != 3) {
             }
-            FileClose(file);
+            (*((void (**)()) 0x100004))(file, texture);
             {
-                u8 *p = (u8 *) buffer[i] + 0x18;
+                u8 *p = ((u8 *) buffer[i]) + 0x18;
                 s32 format;
                 s16 width;
                 s16 height;
-
-                format = *(s32 *) p;
+                format = *((s32 *) p);
                 p += 4;
-                width = *(s16 *) p;
+                width = *((s16 *) p);
                 p += 2;
-                height = *(s16 *) p;
+                height = *((s16 *) p);
                 p += 2;
-                TextureLoad(&texture[i], p, format | 0x8000, width, height);
+                (*((void (**)(Texture *, void *, s32, s32, s32)) 0x100A18))(&texture[i], p, format | 0x8000, width, height);
             }
-            SpriteSet(&D_00239A50[i], &texture[i], 0x89000000 + i, 0x40800000);
+            (*((void (**)(Sprite *, Texture *, s32, s32)) 0x100A20))(&D_00239A50[i], &texture[i], 0x89000000 + i, 0x40800000);
         }
         D_002397D0.entries = D_00239A50;
         D_002397D0.count = 5;

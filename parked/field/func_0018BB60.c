@@ -1,4 +1,4 @@
-/* PARKED at score ~2200: the loop keeps the vertex and colour addresses in
+/* PARKED at score 1525: the loop keeps the vertex and colour addresses in
  * other registers. */
 #include "common.h"
 
@@ -50,7 +50,6 @@ void func_0018BB60(f32 *circle, s32 color, f32 height) {
     Strip strip;
     f32 s;
     f32 c;
-    f32 radius;
     Vec3 *v;
     s32 *col;
     Edge *edges;
@@ -60,10 +59,8 @@ void func_0018BB60(f32 *circle, s32 color, f32 height) {
     f32 y;
     s32 angle;
     s32 i;
-
-    edges = (Edge *)(D_0023A3D4 + 0x80);
-    colors = (EdgeColor *)D_0023A3D4;
-    radius = circle[3];
+    edges = (Edge *) (D_0023A3D4 + 0x80);
+    colors = (EdgeColor *) D_0023A3D4;
     y = func_001CEE38(0)->model->pos.y;
     top = y + height;
     bottom = y - height;
@@ -75,14 +72,17 @@ void func_0018BB60(f32 *circle, s32 color, f32 height) {
         func_002147A0(angle, &s, &c);
         angle += 0x2000;
         edges[i].top.y = top;
-        edges[i].top.x = circle[0] + c * radius;
-        edges[i].top.z = circle[2] + s * radius;
+        edges[i].top.x = circle[0] + (c * circle[3]);
+        edges[i].top.z = circle[2] + (s * circle[3]);
         colors[i].top = color;
-        edges[i].bottom.x = circle[0] + c * radius;
+        edges[i].bottom.x = circle[0] + (c * circle[3]);
+        do {
+        }
+        while (0);
         edges[i].bottom.y = bottom;
-        edges[i].bottom.z = circle[2] + s * radius;
+        edges[i].bottom.z = circle[2] + (s * circle[3]);
         colors[i].bottom = color;
     }
     strip.count = 0x12;
-    (*(void (**)(Strip *, s32, s32))0x10064C)(&strip, 0x10, ((color >> 24) & 0xFF) == 0xFF ? 0x22 : 0x62);
+    ((void (*)(Strip *, s32, s32)) (*((s32 *) 0x10064C)))(&strip, 0x10, (((color >> 24) & 0xFF) == 0xFF) ? (0x22) : (0x62));
 }
