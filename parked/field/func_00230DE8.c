@@ -1,4 +1,4 @@
-/* score 665 - register choice for the effect object pointer */
+/* score 490 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -35,6 +35,7 @@ void func_00230DE8(void) {
     S249914 *obj;
     f32 *p;
     f32 range;
+    float new_var;
     f32 dx;
     f32 dy;
     f32 dz;
@@ -42,19 +43,18 @@ void func_00230DE8(void) {
         return;
     }
     switch (D_00249918) {
-        case 0:
-            do {
+        case 0: {
             if (D_0024991A > 0) {
                 D_0024991A--;
                 break;
             }
         }
-        while (0);
             range = func_00231540(3.0f);
             obj = D_00249914;
             obj->y = 300.0f;
             obj->x = 4360.0f;
-            if (range < 1.0f) {
+            new_var = 1.0f;
+            if (range < new_var) {
             obj->z = 1000.0f;
         } else
             if (range < 2.0f) {
@@ -112,12 +112,12 @@ void func_00230DE8(void) {
             break;
         case 3:
             D_00249920[1] += -4.0f;
-            obj = D_00249914;
-            obj->x += D_00249920[0];
-            obj->y += D_00249920[1];
-            obj->z += D_00249920[2];
-            if (obj->y < (-500.0f)) {
-            obj->flags |= 8;
+            ;
+            D_00249914->x += D_00249920[0];
+            D_00249914->y += D_00249920[1];
+            D_00249914->z += D_00249920[2];
+            if (D_00249914->y < (-500.0f)) {
+            D_00249914->flags |= 8;
             D_00249918 = 0;
             D_0024991A = D_0023B9A0[D_0023B8DA] + func_00231540(30.0f);
         }
