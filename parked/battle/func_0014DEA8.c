@@ -113,8 +113,8 @@ void func_0014DEA8(void) {
         }
         swing = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(D_00161880 * 0x600) * 16.0f;
         quad.x0 = ((inline_fn(box, tutorial) + 8.0f) + 16.0f) - swing;
-        quad.x1 = quad.x0 + (2.0f * swing);
         quad.y0 = (box->y + (tutorial->line * 26.0f)) + 4.0f;
+        quad.x1 = quad.x0 + (2.0f * swing);
         quad.y1 = quad.y0 + 32.0f;
         ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, 100.0f / 65.0f);
     }

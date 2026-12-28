@@ -111,14 +111,12 @@ void func_00147D30(s32 arg) {
     box = &screen->boxes[0];
     box->width = 544.0f;
     box->height = 104.0f;
-//P
-    box->x = 48.0f;
-    box->scale = 1.0f;
     box->unk18 = 0;
     box->colors[0] = (box->colors[1] = 0xE0000020);
     box->unk14 = -1.58f;
-//E
     box->y = 1024.0f;
+    box->x = 48.0f;
+    box->scale = 1.0f;
     box->colors[3] = 0xA04020A0;
     box->colors[2] = 0xA04020A0;
     box = &screen->boxes[1];
@@ -138,12 +136,12 @@ void func_00147D30(s32 arg) {
     box = &screen->boxes[2];
     box->colors[0] = (box->colors[1] = 0xE0000020);
     box->width = 544.0f;
-    box->colors[2] = 0xA04020A0;
     box->colors[3] = 0xA04020A0;
+    box->colors[2] = 0xA04020A0;
     box->height = 176.0f;
     box->x = 1024.0f;
     box->y = 192.0f;
-    box->unk14 = -1.58f;
     box->scale = 1.0f;
+    box->unk14 = -1.58f;
     box->unk18 = 0;
 }

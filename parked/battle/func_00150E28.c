@@ -8,10 +8,10 @@ typedef struct  {
 typedef struct  {
     s32 index;
     u8 unk4[0x24];
-    Motion *motion;
-    s32 unk2C;
     s32 unk30;
+    s32 unk2C;
     s32 unk34;
+    Motion *motion;
     f32 frame;
     f32 speed;
     f32 last;
@@ -38,8 +38,8 @@ typedef struct  {
 struct ActorData {
     s32 kind;
     u8 unk4[0x4C];
-    Motion *motion[14];
     s32 events[14];
+    Motion *motion[14];
 };
 typedef struct  {
     u8 unk0[8];

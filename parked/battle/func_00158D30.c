@@ -1,135 +1,159 @@
-/* Parked: score 5734. m2c draft made to compile (levers only), not yet worked on by hand. */
-#include "common.h"
+/* Parked: score 490. Casting a skill: the two motion resets load their arguments in another order. */
 
-extern s32 KeyListFind(void *, s32, s32);
-extern s32 UnitHitReaction(void *, s32, s32, s32);
-extern s32 __divdf3(s32, s64);
-extern s32 __extendsfdf2(f32);
-extern s32 __fixdfsi();
-extern s32 __muldf3(s32, s64);
-extern s32 func_0010C1B0(void *, s32, s32);
-extern s32 func_0010C748(void *);
-extern s32 func_0010C988(void *, s32, s32);
-extern s32 func_0011A2C8(void *, s32);
-extern s32 func_0011CE28(void *, void *, s32);
-extern s32 func_0012A490(void *);
-extern s32 func_0012E220(void *, s32, f32);
-extern s32 func_00158A78(void *, s32);
-extern s32 D_00161B18;
-extern s64 D_0016BFA0;
-extern s64 D_0016BFA8;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+typedef struct  {
+    f32 x;
+    f32 z;
+} Point;
+typedef struct  {
+    s32 unk0;
+    u32 frames;
+} Motion;
+typedef struct  {
+    u8 unk0[0x28];
+    s16 time;
+    u8 unk2A[8];
+    s8 element;
+    s8 strength;
+    u8 unk34[8];
+} Skill;
+typedef struct  {
+    u8 unk0[0x2C];
+    Motion *start;
+    u8 unk30[4];
+    Motion *cast;
+    u8 unk38[8];
+    s32 startSound;
+    u8 unk44[4];
+    s32 castSound;
+    u8 unk4C[8];
+    s32 startArg;
+    u8 unk58[4];
+    s32 castArg;
+    u8 unk60[0x7C];
+    Skill skills[4];
+} ActorData;
+typedef struct  {
+    u8 unk0[0x28];
+    Motion *motion;
+    s32 sound;
+    s32 unk30;
+    s32 unk34;
+    f32 frame;
+    f32 speed;
+    f32 last;
+    f32 end;
+    u8 unk48[8];
+    s32 state;
+    s32 step;
+    s32 target;
+    u8 unk5C[4];
+    s32 flags;
+    u8 unk64[8];
+    s32 timer;
+    u8 unk70[4];
+    s32 skill;
+    u8 unk78[8];
+    Vec position;
+    Vec goal;
+    u8 unk98[0x28];
+    s32 work;
+    u8 unkC4[4];
+    f32 charge;
+    u8 unkCC[0x54];
+    ActorData *data;
+    u8 unk124[0x130];
+} Actor;
+extern Actor D_00161B18[];
 extern s32 gSpecialBattle;
+extern s32 func_00158A78(Actor *);
+extern s32 func_0012A490(Actor *);
+extern void func_0012E220(Actor *, s32, f32);
+extern void func_0010C1B0(Actor *);
+extern s32 KeyListFind(Actor *, s32, s32);
+extern s32 func_0010C748(Actor *);
+extern void UnitHitReaction(Actor *, s32, s32, f32);
+extern void func_0011CE28(Actor *, Actor *, s32);
+extern void func_0010C988(Point *, s32);
+extern void func_0011A2C8(Actor *, s32);
 
-void func_00158D30(void *arg0, s32 arg1) {
-    u8 sp[16];
-    f32 temp_f0;
-    f32 var_f1;
-    f32 var_f1_2;
-    u32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 temp_a2_2;
-    s32 temp_v0_2;
-    s32 temp_v1;
-    s32 var_a1;
-    u8 *temp_s1;
-    u8 *temp_s2;
-    u8 *temp_s3;
-    u8 *temp_v0;
-    u8 *temp_v1_2;
-    var_a1 = arg1;
-    temp_a2 = *((s32 *) (((u8 *) arg0) + 0x50));
-    temp_s3 = *((void **) (((u8 *) arg0) + 0x120));
-    temp_s1 = ((*((s32 *) (((u8 *) arg0) + 0x58))) * 0x254) + (&D_00161B18);
-    switch (temp_a2) {
+inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, s32 sound, f32 start) {
+    u32 frames = motion->frames;
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
+    actor->motion = motion;
+    actor->unk34 = flags;
+    actor->unk30 = flags;
+    actor->sound = sound;
+    actor->last = start;
+    actor->frame = start;
+    actor->end = ((f32) frames) - 1.0f;
+}
+
+void func_00158D30(Actor *actor) {
+    Actor *target = &D_00161B18[actor->target];
+    ActorData *data = actor->data;
+    Point point;
+    switch (actor->state) {
         case 0:
-            temp_a2_2 = *((s32 *) (((u8 *) arg0) + 0x54));
-            switch (temp_a2_2) {
+            switch (actor->step) {
             case 0:
-                if (func_00158A78(arg0, temp_a2_2) != 0) {
-                temp_v0 = *((void **) (((u8 *) temp_s3) + 0x2C));
-                temp_v1 = *((s32 *) (((u8 *) temp_s3) + 0x54));
-                *((void **) (((u8 *) arg0) + 0x28)) = temp_v0;
-                temp_a0 = *((s32 *) (((u8 *) temp_v0) + 4));
-                *((s32 *) (((u8 *) arg0) + 0x30)) = temp_v1;
-                *((s32 *) (((u8 *) arg0) + 0x2C)) = (s32) (*((s32 *) (((u8 *) temp_s3) + 0x40)));
-                *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                *((s32 *) (((u8 *) arg0) + 0x34)) = temp_v1;
-                *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                if (temp_a0 >= 0) {
-                    var_f1 = (f32) temp_a0;
-                } else {
-                    var_f1 = 2.0f * ((f32) ((temp_a0 & 1) | (((u32) temp_a0) >> 1)));
-                }
-                *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
-                *((f32 *) (((u8 *) arg0) + 0x44)) = (f32) (var_f1 - 1.0f);
-                case 1:
-                    if (func_0012A490(arg0) != 0) {
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
-                }
-                temp_v0_2 = (*((s32 *) (((u8 *) arg0) + 0x6C))) - 1;
-                *((s32 *) (((u8 *) arg0) + 0x6C)) = temp_v0_2;
-                if (temp_v0_2 <= 0) {
-                    func_0012E220(arg0, 0x3C, ((f32) (*((s16 *) (((u8 *) (((*((s32 *) (((u8 *) arg0) + 0x74))) * 0x3C) + temp_s3)) + 0x104)))) * 0.0001f);
-                }
+                if (func_00158A78(actor) == 0) {
+                break;
             }
-                return;
+                SetMotion(actor, data->start, data->startArg, data->startSound, 0.0f);
+                actor->step++;
+            case 1:
+                if (func_0012A490(actor) != 0) {
+                actor->step++;
+            }
+                if ((--actor->timer) <= 0) {
+                func_0012E220(actor, 0x1, data->skills[actor->skill].time * 0.0001f);
+            }
+                break;
             case 2:
-                temp_v1_2 = *((void **) (((u8 *) temp_s3) + 0x34));
-                *((void **) (((u8 *) arg0) + 0x28)) = temp_v1_2;
-                temp_a0_2 = *((s32 *) (((u8 *) temp_s3) + 0x5C));
-                *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) | 1);
-                var_a1 = *((s32 *) (((u8 *) temp_v1_2) + 4));
-                *((s32 *) (((u8 *) arg0) + 0x30)) = temp_a0_2;
-                *((s32 *) (((u8 *) arg0) + 0x2C)) = (s32) (*((s32 *) (((u8 *) temp_s3) + 0x48)));
-                *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                *((s32 *) (((u8 *) arg0) + 0x34)) = temp_a0_2;
-                *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                if (var_a1 >= 0) {
-                var_f1_2 = (f32) var_a1;
-            } else {
-                var_f1_2 = 2.0f * ((f32) ((var_a1 & 1) | (((u32) var_a1) >> 1)));
-            }
-                *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) (temp_a2_2 + 1);
-                temp_f0 = var_f1_2 - 1.0f;
-                *((s32 *) (((u8 *) arg0) + 0x34)) = 0;
-                *((f32 *) (((u8 *) arg0) + 0x40)) = temp_f0;
-                *((f32 *) (((u8 *) arg0) + 0x44)) = temp_f0;
+                actor->flags |= 1;
+                actor->last = actor->end;
+                SetMotion(actor, data->cast, data->castArg, data->castSound, 0.0f);
+                actor->step++;
+                actor->unk34 = 0;
             case 3:
-                func_0010C1B0(arg0, var_a1, temp_a2_2);
-                if (KeyListFind(arg0, 3, 0) != 0) {
-                if (func_0010C748(arg0) != 0) {
-                    temp_s2 = temp_s3 + (((*((s32 *) (((u8 *) arg0) + 0x74))) * 0x3C) + 0xDC);
-                    temp_a1 = __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*((f32 (**)()) 0x10190C))((*((f32 *) (((u8 *) arg0) + 0x80))) - (*((f32 *) (((u8 *) temp_s1) + 0x80))), (*((f32 *) (((u8 *) arg0) + 0x88))) - (*((f32 *) (((u8 *) temp_s1) + 0x88))))), 0x81E0 << 0x2F), D_0016BFA0));
-                    if ((*((s8 *) (((u8 *) temp_s2) + 0x33))) > 0) {
-                        UnitHitReaction(temp_s1, temp_a1, (((*((s8 *) (((u8 *) temp_s2) + 0x32))) + 1) << 8) | 3, 0);
-                    } else {
-                        UnitHitReaction(temp_s1, temp_a1, 3, 0);
-                    }
+                func_0010C1B0(actor);
+                if ((KeyListFind(actor, 3, 0) != 0) && (func_0010C748(actor) != 0)) {
+                Skill *skill = &data->skills[actor->skill];
+                s32 angle = (s32) (((*((f32 (**)(f32, f32)) 0x10190C))(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184);
+                if (skill->strength > 0) {
+                    UnitHitReaction(target, angle, ((skill->element + 1) << 8) | 3, 0.0f);
+                } else {
+                    UnitHitReaction(target, angle, 3, 0.0f);
                 }
             }
-                if (KeyListFind(arg0, 1, 0) != 0) {
-                if (func_0010C748(arg0) != 0) {
-                    func_0011CE28(arg0, temp_s1, __fixdfsi());
+                if (KeyListFind(actor, 1, 0) != 0) {
+                if (func_0010C748(actor) != 0) {
+                    func_0011CE28(actor, target, (s32) (((*((f32 (**)(f32, f32)) 0x10190C))(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184));
                 }
-                *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) & 0xFFFFFFFE);
-                *((s32 *) (((u8 *) arg0) + 0x50)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x50))) + 1);
-                *((s32 *) (((u8 *) arg0) + 0xC0)) = 1;
-                *((s32 *) (((u8 *) arg0) + 0x54)) = 1;
-                *((f32 *) (((u8 *) arg0) + 0xC8)) = (f32) (((f32) (*((s16 *) (((u8 *) (((*((s32 *) (((u8 *) arg0) + 0x74))) * 0x3C) + temp_s3)) + 0x104)))) * 0.0001f);
+                actor->flags &= 0xFFFFFFFE;
+                actor->state++;
+                actor->work = 1;
+                actor->charge = data->skills[actor->skill].time * 0.0001f;
+                actor->step = 1;
             }
                 break;
         }
             break;
         case 1:
-            if (((*((s32 *) (((u8 *) arg0) + 0x54))) == 0) || ((*((f32 *) (((u8 *) arg0) + 0x38))) == (*((f32 *) (((u8 *) arg0) + 0x40))))) {
+            if ((actor->step == 0) || (actor->frame == actor->last)) {
             if (gSpecialBattle < 0x65) {
-                func_0010C988(sp, 1, temp_a2);
-                *((f32 *) (((u8 *) arg0) + 0x8C)) = *((s32 *) (sp + 0x0));
-                *((f32 *) (((u8 *) arg0) + 0x94)) = *((s32 *) (sp + 0x4));
+                func_0010C988(&point, 1);
+                actor->goal.x = point.x;
+                actor->goal.z = point.z;
             }
-            func_0011A2C8(arg0, 0x80);
+            func_0011A2C8(actor, 0x80);
         }
             break;
     }
