@@ -21,9 +21,9 @@ void func_00181B30(s32 arg0, s32 arg1, Point *point) {
         f32 x = point->x;
         f32 y = point->y;
 
-        y /= D_0018CFA8[D_00187C10].bottom;
         x /= D_0018CFA8[D_00187C10].x;
-        point->y = y;
+        y /= D_0018CFA8[D_00187C10].bottom;
         point->x = x;
+        point->y = y;
     }
 }
