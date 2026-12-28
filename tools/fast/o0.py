@@ -1200,7 +1200,7 @@ class Decompiler:
             raise Give("backward branch outside a loop")
         nxt = i + 2 if i + 1 < len(self.f.ins) and self.f.ins[i + 1][1] == "nop" else i + 1
         self.flush(state, out)
-        if found := self.compare_chain(i, state):
+        if found := self.compare_chain(i, state) or self.one_range(i, goal, nxt, state):
             return self.cases(found, end, out, ctx)
         if "nograph" not in self.style and (found := self.graph(i, jump, goal, nxt, end, state)):
             return self.then(*found, end, out, ctx)
@@ -1672,6 +1672,23 @@ class Decompiler:
         state.fresh.pop(register, None)
         return cases, value, default, finished
 
+    def one_range(self, i, goal, nxt, state):
+        """A switch whose only cases are one range: `slti N, beqz default;
+        slti M, bnez default; b body` on one loaded value."""
+        ins = self.f.ins
+        at = [k for k in range(nxt, self.f.end) if ins[k][1] != "nop"][:3]
+        if len(at) < 3 or ins[i][1] not in ("beq", "beqz") or ins[i - 1][1] != "slti" \
+                or [ins[at[0]][1], ins[at[1]][1], ins[at[2]][1]] not in (["slti", "bnez", "b"], ["slti", "bne", "b"]):
+            return None
+        register, high = ins[i - 1][2][1], int(ins[i - 1][2][2], 0)
+        value, low = state.reg.get(register), int(ins[at[0]][2][2], 0)
+        body = self.target(at[2])
+        if ins[at[0]][2][1] != register or value is None or value.kind not in ("load", "var") \
+                or self.target(at[1]) != goal or body != at[2] + 2 or not low < high <= low + 8:
+            return None
+        state.fresh.pop(register, None)
+        return {body: list(range(low, high))}, value, goal, body
+
     def cases(self, found, end, out, ctx):
         cases, value, default, first = found
         starts = sorted(cases)
@@ -1799,6 +1816,9 @@ class Decompiler:
         for where in self.gotos:
             if f"L{where}" not in written and (where == self.f.end or self.after(where) == self.f.end):
                 body.append(f"L{where}:;")
+            elif f"L{where}" not in written:
+                # no statement starts there: a jump to the very next instruction
+                body = [line.replace(f"goto L{where};", f"goto L{where}; L{where}:;") for line in body]
         return self.render(body)
 
     def render(self, body):
