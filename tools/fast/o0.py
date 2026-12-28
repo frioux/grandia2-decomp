@@ -1620,7 +1620,35 @@ class Decompiler:
                 arms = (b.a[2], K(0)) if flip else (K(0), b.a[2])
                 return E("bin", b.a[0], a, E("?:", condition, *arms, t="s32", seq=condition.seq), t=b.t, seq=a.seq)
         found = walk(x, y)
-        return found and found[0]
+        if found:
+            return found[0]
+
+        # a factor worked out before the test: the arms differ in one leaf of
+        # trees built on the same value
+        shared = []
+
+        def common(x, y):
+            if x is y:
+                shared.append(x.kind in ("bin", "cast", "un"))
+                return x
+            if x.kind == y.kind and x.kind in ("cast", "un") and x.a[0] == y.a[0]:
+                inner = common(x.a[1], y.a[1])
+                return inner and E(x.kind, x.a[0], inner, t=x.t, seq=x.seq)
+            if x.kind == y.kind == "bin" and x.a[0] == y.a[0]:
+                op, a, k = x.a
+                _, b, m = y.a
+                if a is b or self.text(a) == self.text(b):
+                    left, right = common(a, b) if a is b else a, common(k, m)
+                    return right and E("bin", op, left, right, t=x.t, seq=x.seq)
+                if self.text(k) == self.text(m):
+                    left = common(a, b)
+                    return left and E("bin", op, left, k, t=x.t, seq=x.seq)
+            if "factor" not in self.style or x.kind == "call" or y.kind == "call":
+                return None
+            return E("?:", condition, x, y, t=x.t, seq=condition.seq)
+
+        value = common(x, y) if "factor" in self.style else None
+        return value if value is not None and any(shared) else None
 
     def compare_chain(self, i, state, follow=True):
         """A switch on few or scattered values: tests of one register, which
@@ -2430,7 +2458,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "labelfirst", "ptrdiff", "times", "swapcmp", "signpick", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "labelfirst", "ptrdiff", "times", "swapcmp", "signpick", "factor", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
