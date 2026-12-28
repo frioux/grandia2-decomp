@@ -1,4 +1,4 @@
-/* Score 80: right length; registers, operands or order differ. */
+/* Score 45: two float registers swapped in the second loop. */
 #include "common.h"
 
 typedef struct {
@@ -110,7 +110,7 @@ s32 func_001D79E8(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
             }
             step = 16.333334f;
             t = 0;
-            while (v[0] > step) {
+            while (v[0] > *&step) {
                 t += 1.0f;
                 v[0] = v[0] - t * 16.333334f;
             }
