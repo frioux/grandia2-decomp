@@ -1,4 +1,4 @@
-/* PARKED at score 197: registers for the four coordinates and one extra nop
+/* PARKED at score 180: registers for the four coordinates and one extra nop
  * after the width test. */
 #include "common.h"
 
@@ -44,11 +44,11 @@ void func_0019EEA0(Line *line) {
     } else {
         t.width = width;
     }
-    t.height = line->height;
+    ((union { __typeof__(t.height) v; char b; } *) &(t.height))->v = line->height;
     t.srcX = line->x;
     t.srcY = line->y;
     t.dstY = line->y;
-    t.dstX = line->x;
+    ((union { __typeof__(t.dstX) v; char b; } *) &(t.dstX))->v = line->x;
     t.bufWidth = line->limit;
     do {
     }
