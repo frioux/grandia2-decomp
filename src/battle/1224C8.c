@@ -265,3 +265,67 @@ s32 func_00122A10(Box00122A10 *box) {
     func_00122550();
     return 1;
 }
+
+extern void func_00122778(void);
+extern f32 D_0016D724;
+
+/* The same, keeping the lamps already picked unless they have faded out. */
+s32 func_00122D90(Box00122A10 *box) {
+    s32 nearest[3];
+    f32 distance[3];
+    Lamp00122150 *lamp;
+    f32 reach;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 hit;
+
+    if (D_0016D74C > 0) {
+        {
+            s32 *n = nearest;
+            f32 *d = distance;
+
+            for (j = 0; j < 3; j++) {
+                *n++ = 16;
+                *d++ = 99999.9f;
+            }
+        }
+        for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
+            if ((lamp->flags & 0x30000) == 0x30000 && lamp->level > 0.0f && lamp->fade > 0.0f) {
+                hit = 0;
+                reach = SQRT(lamp->reach[1] * lamp->reach[1] - lamp->place[1] * lamp->place[1]);
+                if (box->x0 <= lamp->place[0] && lamp->place[0] <= box->x1) {
+                    if (box->z0 - reach <= lamp->place[2] && lamp->place[2] <= box->z1 + reach) {
+                        hit = 1;
+                    }
+                } else if (lamp->place[2] >= box->z0 && lamp->place[2] <= box->z1) {
+                    if (box->x0 - reach <= lamp->place[0] && lamp->place[0] <= box->x1 + reach) {
+                        hit = 1;
+                    }
+                } else if (SQRT((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
+                                (lamp->place[2] - box->z0) * (lamp->place[2] - box->z0)) < reach ||
+                           SQRT((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
+                                (lamp->place[2] - box->z1) * (lamp->place[2] - box->z1)) < reach ||
+                           SQRT((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
+                                (lamp->place[2] - box->z1) * (lamp->place[2] - box->z1)) < reach ||
+                           SQRT((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
+                                (lamp->place[2] - box->z0) * (lamp->place[2] - box->z0)) < reach) {
+                    hit = 1;
+                }
+                if (hit == 1) {
+                    KEEP(lamp->place[1]);
+                }
+            }
+        }
+        D_16D730.index[0] = nearest[0];
+        D_16D730.index[1] = nearest[1];
+        D_16D730.index[2] = nearest[2];
+    } else if (1.0f <= D_0016D724) {
+        return 0;
+    }
+    if (D_16D730.index[0] == 16 && 1.0f <= D_0016D724) {
+        return 0;
+    }
+    func_00122778();
+    return 1;
+}
