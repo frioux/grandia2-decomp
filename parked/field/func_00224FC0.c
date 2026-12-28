@@ -62,9 +62,10 @@ void func_00224FC0(void) {
                 } else {
                     r = flare->distance * scale;
                 }
-                x = ((r * sine) - (cosine * 0.0f)) + 319.0f;
+                x = (r * sine) - (cosine * 0.0f);
                 y = (r * cosine) + (sine * 0.0f);
-                y = y + 239.0f;
+                x += 319.0f;
+                y += 239.0f;
                 colour = (s32) (flare->alpha * fade);
                 colour = (colour << 24) + 0xFFFFFF;
                 h = flare->size;
