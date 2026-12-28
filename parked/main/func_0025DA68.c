@@ -1,4 +1,4 @@
-/* score 550, 15 rows differ: 316 bytes against the disc's 312. */
+/* score 430: where the address of the second buffer is formed around the loop. */
 #include "common.h"
 
 extern s32 D_002E6AF4;
@@ -17,10 +17,11 @@ void func_0025DA68(void) {
     s8 *end;
     s32 n;
 
+    i = 0;
     if (D_002E6AF4 != 0) {
         func_00260408();
         func_002604D8();
-        for (i = 0; i < D_002E6AF4;) {
+        while (i < D_002E6AF4) {
             s32 x = D_0040B850[i++];
             s32 y = D_0040B850[i++];
             s8 *s = &D_0040B850[i++];
