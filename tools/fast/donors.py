@@ -168,8 +168,14 @@ def compile_donor(job):
         if run.returncode:
             return path, None, {}
         text = run.stdout
+        # the donor's own choice of toolchain, in this repository's words
+        own = "".join(pragma for comment, pragma in (("cc: ee-gcc2.9-991111-01", "#pragma cc 991111-01\n"),
+                                                     ("as: ee-gcc2.9-991111", "#pragma oldas\n"),
+                                                     ("-fno-builtin", "#pragma nobuiltin\n"))
+                      if re.search(rf"/\*[^*]*{re.escape(comment)}", head))
         found = {}
-        for v, marker in enumerate(VARIANTS):
+        variants = VARIANTS + tuple(own + rest for rest in VARIANTS[:4] if own)
+        for v, marker in enumerate(variants):
             source, obj = Path(work) / f"v{v}.c", Path(work) / f"v{v}.o"
             source.write_text(marker + text)
             try:
@@ -177,13 +183,14 @@ def compile_donor(job):
                     saved = os.dup(2)
                     os.dup2(quiet.fileno(), 2)
                     try:
-                        compile_py.compile_c(source, obj, skew=0, binary="main", flags=flags, objcopy=False)
+                        compile_py.compile_c(source, obj, skew=0, binary="main",
+                                             flags=[f for f in flags if f != "-fno-builtin"], objcopy=False)
                     finally:
                         os.dup2(saved, 2)
                         os.close(saved)
             except (subprocess.CalledProcessError, SystemExit, OSError):
                 return path, None, {}
-            found[v] = read_object(obj.read_bytes())
+            found[marker] = read_object(obj.read_bytes())
         return path, text, found
 
 
@@ -202,7 +209,7 @@ def library(tree, jobs):
                 continue
             file = str(path.relative_to(tree))
             texts[file] = text
-            for name in found.get(0, {}):
+            for name in found.get("", {}):
                 seen = set()
                 for v in found:
                     if name in found[v]:
@@ -555,7 +562,7 @@ class Candidate:
         self.text = None
         if text is not None and re.search(rf"\b{func}\([^;{{]*\)\s*\{{", text):
             text = tidy(text)
-            self.text = f'#include "common.h"\n{VARIANTS[variant]}\n{text}\n'
+            self.text = f'#include "common.h"\n{variant}\n{text}\n'
         # a name on both sides must be at the same address
         self.consistent = not self.clashes and all(
             target.known.get(at, s) == s and target.by_name.get(s, at) == at

@@ -19,6 +19,11 @@ Some library code was assembled with the older `as` (`#pragma oldas`). Signs:
 an `mflo` in front of a `jal` with a `nop` in its slot, or the `dsll32` of a
 `dli` in front of a `jal`, where the default assembler moves it into the slot.
 
+## Files compiled with the later compiler
+
+Most of libm comes from `#pragma cc 991111-01`, a later build of the same
+ee-gcc 2.9. Where `fabsf` is a call, the file also needs `#pragma nobuiltin`.
+
 ## What is never in a delay slot
 
 ee-gcc 2.96's `as` (and sometimes gcc) puts into a branch's delay slot things

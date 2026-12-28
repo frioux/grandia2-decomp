@@ -3,7 +3,7 @@
  * as the two compiler processes allow. Python generates candidates; everything
  * that happens per candidate happens here.
  *
- *   g2score -j N -I includedir -w workdir -c cc1 -a ee-as [-A old-as] -i image -v vram
+ *   g2score -j N -I includedir -w workdir -c cc1 [-C later-cc1] -a ee-as [-A old-as] -i image -v vram
  *
  * stdin:
  *   S <name> <hexaddr>                        a symbol the linker would know
@@ -40,6 +40,7 @@ extern char **environ;
 
 static const char *cc1, *as, *incdir, *workdir, *keepdir;
 static const char *oldas;     /* for `#pragma oldas` files */
+static const char *latercc1;  /* for `#pragma cc 991111-01` files */
 static unsigned char *image;
 static size_t image_size;
 static uint32_t vram;
@@ -764,7 +765,7 @@ static void process(struct job *j, int worker) {
 
     char *argv[NDEF + 16];
     int n = 0;
-    argv[n++] = (char *)cc1;
+    argv[n++] = (char *)(j->nosched & 8 && latercc1 ? latercc1 : cc1);
     argv[n++] = c;
     argv[n++] = g;
     for (size_t i = 0; i < NDEF; i++) argv[n++] = (char *)defines[i];
@@ -772,10 +773,11 @@ static void process(struct job *j, int worker) {
     argv[n++] = (char *)incdir;
     argv[n++] = j->nosched & 2 ? "-O0" : "-O2";
     if (j->nosched & 1) argv[n++] = "-fno-schedule-insns";
+    if (j->nosched & 16) argv[n++] = "-fno-builtin";
     argv[n++] = "-o";
     argv[n++] = s;
     argv[n] = NULL;
-    if (run(cc1, argv, e)) {
+    if (run(argv[0], argv, e)) {
         char *message = read_file(e, NULL);
         fail(j, message);
         free(message);
@@ -790,6 +792,8 @@ static void process(struct job *j, int worker) {
     if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
     fclose(fixed);
     uint64_t key = fnv(g, strlen(g), 14695981039346656037ULL);
+    /* the same assembly makes another object with another assembler */
+    key = fnv((char *)&j->nosched, sizeof j->nosched, key);
     for (int i = 0; i < j->nfunc; i++) key = fnv(j->funcs[i], strlen(j->funcs[i]) + 1, key);
     for (char *line = asmtext; line < asmtext + len;) {
         char *end = memchr(line, '\n', asmtext + len - line);
@@ -884,7 +888,7 @@ static void *worker(void *arg) {
 int main(int argc, char **argv) {
     int threads = 1, opt;
     const char *image_path = NULL;
-    while ((opt = getopt(argc, argv, "j:I:w:c:a:A:i:v:k:F")) != -1) {
+    while ((opt = getopt(argc, argv, "j:I:w:c:C:a:A:i:v:k:F")) != -1) {
         if (opt == 'F') return fix_stdin();
         else if (opt == 'k') keepdir = optarg;
         else if (opt == 'j') threads = atoi(optarg);
@@ -893,12 +897,13 @@ int main(int argc, char **argv) {
         else if (opt == 'c') cc1 = optarg;
         else if (opt == 'a') as = optarg;
         else if (opt == 'A') oldas = optarg;
+        else if (opt == 'C') latercc1 = optarg;
         else if (opt == 'i') image_path = optarg;
         else if (opt == 'v') vram = strtoul(optarg, NULL, 16);
     }
     if (image_path) image = (unsigned char *)read_file(image_path, &image_size);
     if (!incdir || !workdir || !cc1 || !as || !image || threads < 1) {
-        fputs("usage: g2score -j N -I include -w workdir -c cc1 -a ee-as [-A old-as] -i image -v vram\n", stderr);
+        fputs("usage: g2score -j N -I include -w workdir -c cc1 [-C later-cc1] -a ee-as [-A old-as] -i image -v vram\n", stderr);
         return 2;
     }
     maxqueue = 4 * threads;

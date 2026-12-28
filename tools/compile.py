@@ -14,7 +14,9 @@ pragma, not a comment, so that it survives the preprocessor in the permuter
 and the levers).
 Some library files were assembled with the 1999 assembler, which leaves delay
 slots empty where the later one moves `dli`'s second half or an `mflo` into
-them: `#pragma oldas`.
+them: `#pragma oldas`. Most of libm was compiled by the later build of the
+compiler, `#pragma cc 991111-01`, and some of it with `-fno-builtin` (fabsf
+is then a call), `#pragma nobuiltin`.
 
 A string literal the file owns is written STR_XXXXXXXX (its address on the
 disc), so that no game text is in the source: the definition is read from the
@@ -32,6 +34,8 @@ from binaries import BY_NAME
 
 ROOT = Path(__file__).resolve().parent.parent
 CC = ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc"
+# the later build of the same compiler, for `#pragma cc 991111-01`
+CC_01 = ROOT / "tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc"
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 # the 1999 assembler, for the files that say `#pragma oldas`
 OLD_AS = ROOT / "tools/compilers/ee-gcc2.9-991111/ee/bin/as"
@@ -39,6 +43,8 @@ OLD_AS = ROOT / "tools/compilers/ee-gcc2.9-991111/ee/bin/as"
 
 NOSCHED = re.compile(r"^#pragma nosched$", re.M)
 OLDAS = re.compile(r"^#pragma oldas$", re.M)
+LATER_CC = re.compile(r"^#pragma cc 991111-01$", re.M)
+NOBUILTIN = re.compile(r"^#pragma nobuiltin$", re.M)
 
 
 def optimisation(text, binary):
@@ -168,8 +174,9 @@ def compile_c(source, out, skew=None, binary=None, flags=(), objcopy=True):
         header = Path(out).with_suffix(".str.h")
         header.write_text(strings(used, binary or source.parent.name))
         include = ["-include", header]
-    flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else [])]
-    subprocess.run([CC, optimisation(code, binary or source.parent.name), *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
+    flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else []),
+             *(["-fno-builtin"] if NOBUILTIN.search(code) else [])]
+    subprocess.run([CC_01 if LATER_CC.search(code) else CC, optimisation(code, binary or source.parent.name), *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
     code = fixups(asm.read_text(errors="surrogateescape"))
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),

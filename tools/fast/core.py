@@ -30,6 +30,11 @@ from binaries import BY_NAME  # noqa: E402
 from match import symbol_table  # noqa: E402
 
 CC1 = ROOT / "tools/compilers/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1"
+CC1_01 = ROOT / "tools/compilers/ee-gcc2.9-991111-01/lib/gcc-lib/ee/2.9-ee-991111-01/cc1"
+
+
+def cc1_of(text):
+    return CC1_01 if compile_py.LATER_CC.search(text) else CC1
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 SOURCE = ROOT / "tools/fast/g2score.c"
 ENGINE = ROOT / "build/fast/g2score"
@@ -176,7 +181,7 @@ class Engine:
         self.work = tempfile.mkdtemp(prefix="g2fast-", dir=tmp or tmp_root())
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
-             "-c", str(CC1), "-a", str(AS), "-A", str(compile_py.OLD_AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
+             "-c", str(CC1), "-C", str(CC1_01), "-a", str(AS), "-A", str(compile_py.OLD_AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
              *(["-k", str(keep)] if keep else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.lock = threading.Lock()
         self.sent = set()
@@ -233,7 +238,9 @@ class Engine:
             data = text.encode()
             nosched = int(bool(compile_py.NOSCHED.search(text))) \
                 + 2 * (compile_py.optimisation(text, self.binary.name) == "-O0") \
-                + 4 * bool(compile_py.OLDAS.search(text))
+                + 4 * bool(compile_py.OLDAS.search(text)) \
+                + 8 * bool(compile_py.LATER_CC.search(text)) \
+                + 16 * bool(compile_py.NOBUILTIN.search(text))
             out.append(f"J {job} {g} {nosched} {len(data)} {' '.join(names)}\n")
             self._write("".join(out).encode() + data)
             self.process.stdin.flush()

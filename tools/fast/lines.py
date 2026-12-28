@@ -35,9 +35,10 @@ def assemble(text, g, debug, work, opt="-O2"):
     source.write_text(text)
     out = Path(work) / "a.s"
     # as the engine runs cc1: no driver
-    command = [core.CC1, "-quiet", source, f"-G{g}", "-I", core.ROOT / "include", opt, *DEFINES,
+    command = [core.cc1_of(text), "-quiet", source, f"-G{g}", "-I", core.ROOT / "include", opt, *DEFINES,
                *(["-g"] if debug else []),
-               *(["-fno-schedule-insns"] if compile_py.NOSCHED.search(text) else []), "-o", out]
+               *(["-fno-schedule-insns"] if compile_py.NOSCHED.search(text) else []),
+               *(["-fno-builtin"] if compile_py.NOBUILTIN.search(text) else []), "-o", out]
     subprocess.run(command, check=True, capture_output=True)
     assembly = out.read_text(errors="surrogateescape")
     if debug:
