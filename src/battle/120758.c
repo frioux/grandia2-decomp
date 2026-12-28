@@ -3,8 +3,10 @@
 extern s32 D_16D4E8;
 
 typedef struct {
-    s32 used;
-    u8 pad4[0x18];
+    void *data;
+    s32 unk4;
+    f32 x, y, z;            /* +0x8 */
+    u8 pad14[8];
     void (*update)(s32);    /* +0x1C */
 } Slot001207F8;
 
@@ -70,7 +72,7 @@ void func_001207F8(void) {
     Ghost001207F8 *ghost;
 
     for (i = 0; i < 16; i++) {
-        if (D_0016D4E8[i].used != 0) {
+        if (D_0016D4E8[i].data != NULL) {
             D_0016D4E8[i].update(i);
         }
     }
@@ -109,5 +111,66 @@ void func_001207F8(void) {
         white[0] = white[1] = white[2] = white[3] = 1.0f;
         (*(void (**)(f32 *))0x100980)(white);
         (*(void (**)(s32))0x100594)(0x100);
+    }
+}
+
+typedef struct {
+    f32 life;
+    f32 fade;
+    f32 x, y, z;            /* +0x8 */
+    f32 vx, vy, vz;         /* +0x14 */
+} Spark00120A80;
+
+typedef struct {
+    s32 state;
+    Spark00120A80 sparks[8];
+} Burst00120A80;
+
+extern void BattleFree(void *);
+
+#define RANDOM ((f32)(*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f))
+
+/* Throws out and ages the sparks of one burst, freeing it when all are dead. */
+void func_00120A80(s32 slot) {
+    Burst00120A80 *burst = D_0016D4E8[slot].data;
+    Spark00120A80 *spark;
+    s32 i;
+    s32 j;
+    Spark00120A80 *other;
+
+    switch (burst->state) {
+    case 0:
+        for (i = 0, spark = burst->sparks; i < 8; i++, spark++) {
+            spark->life = 1.0f;
+            spark->fade = 1.0f / 60.0f - RANDOM * (0.3f / 60.0f);
+            spark->x = D_0016D4E8[slot].x;
+            spark->y = D_0016D4E8[slot].y;
+            spark->z = D_0016D4E8[slot].z;
+            spark->vx = (RANDOM - 0.5f) * 12.0f;
+            spark->vy = RANDOM * 8.0f + 4.0f;
+            spark->vz = (RANDOM - 0.5f) * 12.0f;
+        }
+        burst->state++;
+    case 1:
+        for (j = 0, other = burst->sparks; j < 8; j++, other++) {
+            other->life -= other->fade;
+            if (other->life < 0.0f) {
+                other->life = 0.0f;
+            }
+            other->vy -= 0.25f;
+            other->x += other->vx * other->life * other->life;
+            other->y += other->vy * other->life * other->life;
+            other->z += other->vz * other->life * other->life;
+        }
+        for (j = 0, other = burst->sparks; j < 8; j++, other++) {
+            if (other->life > 0.0f) {
+                break;
+            }
+        }
+        if (j == 8) {
+            BattleFree(D_0016D4E8[slot].data);
+            D_0016D4E8[slot].data = NULL;
+        }
+        break;
     }
 }
