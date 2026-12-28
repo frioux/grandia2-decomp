@@ -1,4 +1,4 @@
-/* score 110 - float register choices differ */
+/* score 95 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -27,6 +27,7 @@ void func_00229D58(S22A810 *gauge) {
     S22A810Vert *v;
     f32 left;
     f32 top;
+    float new_var;
     f32 sx;
     f32 sy;
     f32 bx;
@@ -55,14 +56,15 @@ void func_00229D58(S22A810 *gauge) {
         top = by + ((width * sy) * 0.75f);
     }
     v[0].color = 0;
+    new_var = top + 480.0f;
     v[1].color = 0;
     v[2].color = 0;
     v[3].color = 0;
     v[0].x = left;
     v[0].y = top;
     v[0].z = 0.75f;
-    v[1].x = left + 640.0f;
-    v[1].y = top + 480.0f;
+    v[1].x = left;
+    v[1].y = new_var;
     v[1].z = 0.75f;
     v[2].x = left + 640.0f;
     v[2].y = top - 480.0f;
