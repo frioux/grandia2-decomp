@@ -1,4 +1,4 @@
-/* Score 360: right length; registers, operands or order differ. */
+/* Score 325: registers of the hoisted loads before the loop. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -32,6 +32,7 @@ void func_001BE838(NJS_SPRITE *sprite, Number *number) {
     s32 i;
     s32 length;
     u8 *d;
+    s32 suffix;
 
     tlist = sprite->tlist;
     tanim = sprite->tanim;
@@ -65,7 +66,7 @@ void func_001BE838(NJS_SPRITE *sprite, Number *number) {
             break;
         }
     }
-    if (number->suffix == 3) {
+    if (suffix == 3) {
         sprite->tanim = &wide;
         sprite->tanim->u1 = 0xB4;
         sprite->tanim->u2 = 0xC0;
