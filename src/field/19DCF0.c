@@ -1,5 +1,3 @@
-/* PARKED at score 220: the disc stores sound and handle before it loads v.x
- * and multiplies; ours does both a few slots later, with other FPU registers. */
 #include "common.h"
 #include "field_msg.h"
 
@@ -13,7 +11,7 @@ void func_00207828(s32 code, char *note);
 void func_002148A8(f32 *out, f32 *in);
 
 #define sdPlayRequest (*(s32 (**)(void *))0x102238)
-#define sdPlayAtRequest (*(s32 (**)(void *))0x10223C)
+#define sdPlayAtRequest ((s32 (*)(void *))*(s32 *)0x10223C)
 #define sdSetVolume (*(s32 (**)(void *))0x10221C)
 
 typedef struct {
