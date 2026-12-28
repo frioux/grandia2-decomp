@@ -16,4 +16,9 @@ RUN python3 -m venv /opt/venv && \
         "https://github.com/matt-kempster/m2c/archive/${M2C_COMMIT}.tar.gz"
 ENV PATH="/opt/venv/bin:${PATH}"
 
+# for the build's own tools written in C (tools/fast/g2cc.c)
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gcc libc6-dev && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /grandia2

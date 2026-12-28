@@ -60,10 +60,17 @@ $(BUILD)/asm/%.o: asm/%.s
 	$(if $(findstring /data/,$@),,$(OBJCOPY) --set-section-alignment .text=8 $@)
 	$(if $(findstring .rodata.o,$@),$(OBJCOPY) --set-section-alignment .rodata=8 $@)
 
-C_HEADERS := $(wildcard include/*.h)
-$(BUILD)/src/%.o: src/%.c tools/compile.py $(C_HEADERS)
+# the compiler is tools/fast/g2cc.c; tools/compile.py builds it the same way,
+# one per C library, as the build machine shares this tree with the container
+G2CC := $(BUILD)/tools/$(shell getconf GNU_LIBC_VERSION | tr ' ' -)/g2cc
+$(G2CC): tools/fast/g2cc.c tools/fast/g2fix.h
 	@mkdir -p $(dir $@)
-	python3 tools/compile.py $< $@
+	gcc -O2 -Wall -o $@ $<
+
+C_HEADERS := $(wildcard include/*.h)
+$(BUILD)/src/%.o: src/%.c $(G2CC) $(C_HEADERS)
+	@mkdir -p $(dir $@)
+	$(G2CC) $< $@
 
 $(BUILD)/assets/%.o: assets/%.bin
 	@mkdir -p $(dir $@)
@@ -115,11 +122,11 @@ clean:
 # same build as one command.
 
 fast: $(BUILD)/fast/g2score
-$(BUILD)/fast/g2score: tools/fast/g2score.c
+$(BUILD)/fast/g2score: tools/fast/g2score.c tools/fast/g2fix.h
 	@mkdir -p $(dir $@)
 	gcc -O2 -Wall -pthread -o $@ $<
 
-# hold the engine to tools/compile.py (tools/remote.sh --host make fast-test)
+# hold the engine to the build's compiler (tools/remote.sh --host make fast-test)
 fast-test:
 	python3 -B tools/fast/selftest.py
 
