@@ -1,4 +1,4 @@
-/* score 95 - near miss, registers or instruction order differ */
+/* score 110 - float register choices differ */
 #include "common.h"
 
 typedef struct  {
@@ -25,24 +25,15 @@ extern S22A810Vert *D_0023A3D4;
 
 void func_00229D58(S22A810 *gauge) {
     S22A810Vert *v;
-    f32 left;
+    f32 amount = gauge->amount;
+    f32 width = amount * 20.0f;
+    s32 row = ((gauge->kind * 4) & 4) + (gauge->frame & 3);
+    f32 sx = D_0023B2F8[row].x;
+    f32 sy = D_0023B2F8[row].y;
+    f32 bx = D_0023B2F8[row].dx;
+    f32 by = D_0023B2F8[row].dy;
+    f32 left = 0.0f;
     f32 top;
-    float new_var;
-    f32 sx;
-    f32 sy;
-    f32 bx;
-    f32 by;
-    f32 width;
-    f32 amount;
-    s32 row;
-    amount = gauge->amount;
-    width = amount * 20.0f;
-    row = ((gauge->kind * 4) & 4) + (gauge->frame & 3);
-    sx = D_0023B2F8[row].x;
-    sy = D_0023B2F8[row].y;
-    bx = D_0023B2F8[row].dx;
-    by = D_0023B2F8[row].dy;
-    left = 0.0f;
     v = D_0023A3D4;
     if (640.0f <= width) {
         width = 640.0f;
@@ -56,15 +47,14 @@ void func_00229D58(S22A810 *gauge) {
         top = by + ((width * sy) * 0.75f);
     }
     v[0].color = 0;
-    new_var = top + 480.0f;
     v[1].color = 0;
     v[2].color = 0;
     v[3].color = 0;
     v[0].x = left;
     v[0].y = top;
     v[0].z = 0.75f;
-    v[1].x = left;
-    v[1].y = new_var;
+    v[1].x = left + 640.0f;
+    v[1].y = top + 480.0f;
     v[1].z = 0.75f;
     v[2].x = left + 640.0f;
     v[2].y = top - 480.0f;
