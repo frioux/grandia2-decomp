@@ -1,4 +1,4 @@
-/* parked, score 770: the constant 0x680 and the string address halves sit in other
+/* parked, score 475: the constant 0x680 and the string address halves sit in other
  * registers in the dump loop. */
 #include "common.h"
 #include "field_debug.h"
@@ -30,7 +30,7 @@ void DebugMemoryPage(void) {
         if (D_00245A24 < 0) {
             D_00245A24 = 4;
         }
-        D_00236B14 += (0x10 << ((4 - D_00245A24) * 4)) * ({ s32 d = (gFieldPad->pressed & 0x10) != 0; if (gFieldPad->pressed & 0x20) d = -1; d; });
+        D_00236B14 += (0x10 << ((4 - D_00245A24) * 4)) * ({ s32 d = 0; if (gFieldPad->pressed & 0x10) d = 1; if (gFieldPad->pressed & 0x20) d = -1; d; });
     }
     D_00236B14 &= 0xFFFFFF;
     p = D_00236B14 | 0x8C000000;
