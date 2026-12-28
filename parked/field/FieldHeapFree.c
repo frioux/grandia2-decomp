@@ -13,7 +13,7 @@ typedef struct {
 
 extern HeapList D_0023A440;
 
-void func_00208BF0(void *block) {
+void FieldHeapFree(void *block) {
     s32 i;
     s32 j;
     s32 count;

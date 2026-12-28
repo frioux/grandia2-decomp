@@ -28,11 +28,7 @@ void func_00200C40(ActorRecord *records, s32 count) {
             }
         }
         if (empty != 0) {
-//{
-            for (i = empty; i > 0; i--) {
-//|
             for (i = 0; i < empty; i++) {
-//}
                 func_00200968(func_0021A488(slot++), record);
             }
         }

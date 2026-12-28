@@ -1,0 +1,172 @@
+#include "common.h"
+
+typedef struct {
+    u16 year;
+    u8 month;
+    u8 day;
+    u8 hour;
+    u8 minute;
+    u8 second;
+    u8 unk7;
+    u8 unk8;
+} RtcDate;
+
+extern void func_001F8B00(void);
+extern void func_001F8CF8(void);
+extern void func_001F8DF8(void);
+extern void func_001F9010(void);
+extern void func_001F9128(void);
+extern void FieldSetState(s32);
+extern void func_002339C8(s32);
+extern s32 D_00239370;
+extern s32 D_00239420;
+extern u8 D_0023980E;
+
+/* the field's start: sets everything up and enters state 0 */
+void func_001F91E8(void) {
+    RtcDate date;
+    s32 seed;
+
+    D_00239370 = 1;
+    func_001F8DF8();
+    func_001F8B00();
+    (*(void (**)(RtcDate *)) 0x1017D4)(&date);
+//{
+    seed = date.year + date.unk8 + (date.hour + date.second) + ((date.month + date.day) + (date.minute + date.unk7));
+//|
+    seed = (date.year + date.unk8) + (date.hour + date.second) + ((date.minute + date.unk7) + (date.month + date.day));
+//|
+    seed = date.year + date.unk8 + date.hour + date.second + ((date.month + date.day) + (date.minute + date.unk7));
+//|
+    seed = date.year + date.unk8 + (date.hour + date.second) + (date.month + date.day + date.minute + date.unk7);
+//|
+    seed = date.unk8 + date.year + (date.hour + date.second) + ((date.month + date.day) + (date.minute + date.unk7));
+//|
+    seed = (date.unk8 + date.year) + (date.hour + date.second) + ((date.minute + date.unk7) + (date.month + date.day));
+//|
+    seed = date.unk8 + date.year + date.hour + date.second + ((date.month + date.day) + (date.minute + date.unk7));
+//|
+    seed = date.unk8 + date.year + (date.hour + date.second) + (date.month + date.day + date.minute + date.unk7);
+//|
+    seed = date.year + date.unk8 + (date.second + date.hour) + ((date.month + date.day) + (date.minute + date.unk7));
+//|
+    seed = (date.year + date.unk8) + (date.second + date.hour) + ((date.minute + date.unk7) + (date.month + date.day));
+//|
+    seed = date.year + date.unk8 + date.second + date.hour + ((date.month + date.day) + (date.minute + date.unk7));
+//|
+    seed = date.year + date.unk8 + (date.second + date.hour) + (date.month + date.day + date.minute + date.unk7);
+//|
+    seed = date.unk8 + date.year + (date.second + date.hour) + ((date.month + date.day) + (date.minute + date.unk7));
+//|
+    seed = (date.unk8 + date.year) + (date.second + date.hour) + ((date.minute + date.unk7) + (date.month + date.day));
+//|
+    seed = date.unk8 + date.year + date.second + date.hour + ((date.month + date.day) + (date.minute + date.unk7));
+//|
+    seed = date.unk8 + date.year + (date.second + date.hour) + (date.month + date.day + date.minute + date.unk7);
+//|
+    seed = date.year + date.unk8 + (date.hour + date.second) + ((date.month + date.day) + (date.unk7 + date.minute));
+//|
+    seed = (date.year + date.unk8) + (date.hour + date.second) + ((date.unk7 + date.minute) + (date.month + date.day));
+//|
+    seed = date.year + date.unk8 + date.hour + date.second + ((date.month + date.day) + (date.unk7 + date.minute));
+//|
+    seed = date.year + date.unk8 + (date.hour + date.second) + (date.month + date.day + date.unk7 + date.minute);
+//|
+    seed = date.unk8 + date.year + (date.hour + date.second) + ((date.month + date.day) + (date.unk7 + date.minute));
+//|
+    seed = (date.unk8 + date.year) + (date.hour + date.second) + ((date.unk7 + date.minute) + (date.month + date.day));
+//|
+    seed = date.unk8 + date.year + date.hour + date.second + ((date.month + date.day) + (date.unk7 + date.minute));
+//|
+    seed = date.unk8 + date.year + (date.hour + date.second) + (date.month + date.day + date.unk7 + date.minute);
+//|
+    seed = date.year + date.unk8 + (date.second + date.hour) + ((date.month + date.day) + (date.unk7 + date.minute));
+//|
+    seed = (date.year + date.unk8) + (date.second + date.hour) + ((date.unk7 + date.minute) + (date.month + date.day));
+//|
+    seed = date.year + date.unk8 + date.second + date.hour + ((date.month + date.day) + (date.unk7 + date.minute));
+//|
+    seed = date.year + date.unk8 + (date.second + date.hour) + (date.month + date.day + date.unk7 + date.minute);
+//|
+    seed = date.unk8 + date.year + (date.second + date.hour) + ((date.month + date.day) + (date.unk7 + date.minute));
+//|
+    seed = (date.unk8 + date.year) + (date.second + date.hour) + ((date.unk7 + date.minute) + (date.month + date.day));
+//|
+    seed = date.unk8 + date.year + date.second + date.hour + ((date.month + date.day) + (date.unk7 + date.minute));
+//|
+    seed = date.unk8 + date.year + (date.second + date.hour) + (date.month + date.day + date.unk7 + date.minute);
+//|
+    seed = date.year + date.unk8 + (date.hour + date.second) + ((date.day + date.month) + (date.minute + date.unk7));
+//|
+    seed = (date.year + date.unk8) + (date.hour + date.second) + ((date.minute + date.unk7) + (date.day + date.month));
+//|
+    seed = date.year + date.unk8 + date.hour + date.second + ((date.day + date.month) + (date.minute + date.unk7));
+//|
+    seed = date.year + date.unk8 + (date.hour + date.second) + (date.day + date.month + date.minute + date.unk7);
+//|
+    seed = date.unk8 + date.year + (date.hour + date.second) + ((date.day + date.month) + (date.minute + date.unk7));
+//|
+    seed = (date.unk8 + date.year) + (date.hour + date.second) + ((date.minute + date.unk7) + (date.day + date.month));
+//|
+    seed = date.unk8 + date.year + date.hour + date.second + ((date.day + date.month) + (date.minute + date.unk7));
+//|
+    seed = date.unk8 + date.year + (date.hour + date.second) + (date.day + date.month + date.minute + date.unk7);
+//|
+    seed = date.year + date.unk8 + (date.second + date.hour) + ((date.day + date.month) + (date.minute + date.unk7));
+//|
+    seed = (date.year + date.unk8) + (date.second + date.hour) + ((date.minute + date.unk7) + (date.day + date.month));
+//|
+    seed = date.year + date.unk8 + date.second + date.hour + ((date.day + date.month) + (date.minute + date.unk7));
+//|
+    seed = date.year + date.unk8 + (date.second + date.hour) + (date.day + date.month + date.minute + date.unk7);
+//|
+    seed = date.unk8 + date.year + (date.second + date.hour) + ((date.day + date.month) + (date.minute + date.unk7));
+//|
+    seed = (date.unk8 + date.year) + (date.second + date.hour) + ((date.minute + date.unk7) + (date.day + date.month));
+//|
+    seed = date.unk8 + date.year + date.second + date.hour + ((date.day + date.month) + (date.minute + date.unk7));
+//|
+    seed = date.unk8 + date.year + (date.second + date.hour) + (date.day + date.month + date.minute + date.unk7);
+//|
+    seed = date.year + date.unk8 + (date.hour + date.second) + ((date.day + date.month) + (date.unk7 + date.minute));
+//|
+    seed = (date.year + date.unk8) + (date.hour + date.second) + ((date.unk7 + date.minute) + (date.day + date.month));
+//|
+    seed = date.year + date.unk8 + date.hour + date.second + ((date.day + date.month) + (date.unk7 + date.minute));
+//|
+    seed = date.year + date.unk8 + (date.hour + date.second) + (date.day + date.month + date.unk7 + date.minute);
+//|
+    seed = date.unk8 + date.year + (date.hour + date.second) + ((date.day + date.month) + (date.unk7 + date.minute));
+//|
+    seed = (date.unk8 + date.year) + (date.hour + date.second) + ((date.unk7 + date.minute) + (date.day + date.month));
+//|
+    seed = date.unk8 + date.year + date.hour + date.second + ((date.day + date.month) + (date.unk7 + date.minute));
+//|
+    seed = date.unk8 + date.year + (date.hour + date.second) + (date.day + date.month + date.unk7 + date.minute);
+//|
+    seed = date.year + date.unk8 + (date.second + date.hour) + ((date.day + date.month) + (date.unk7 + date.minute));
+//|
+    seed = (date.year + date.unk8) + (date.second + date.hour) + ((date.unk7 + date.minute) + (date.day + date.month));
+//|
+    seed = date.year + date.unk8 + date.second + date.hour + ((date.day + date.month) + (date.unk7 + date.minute));
+//|
+    seed = date.year + date.unk8 + (date.second + date.hour) + (date.day + date.month + date.unk7 + date.minute);
+//|
+    seed = date.unk8 + date.year + (date.second + date.hour) + ((date.day + date.month) + (date.unk7 + date.minute));
+//|
+    seed = (date.unk8 + date.year) + (date.second + date.hour) + ((date.unk7 + date.minute) + (date.day + date.month));
+//|
+    seed = date.unk8 + date.year + date.second + date.hour + ((date.day + date.month) + (date.unk7 + date.minute));
+//|
+    seed = date.unk8 + date.year + (date.second + date.hour) + (date.day + date.month + date.unk7 + date.minute);
+//}
+    (*(void (**)(s32)) 0x101980)(seed);
+    (*(void (**)(s32)) 0x101980)(seed);
+    func_001F9010();
+    FieldSetState(0);
+    func_002339C8(D_00239420);
+    (*(void (**)(s32, s32, s32)) 0x100714)(0, 0, 0);
+    (*(void (**)(u16)) 0x100830)((s8) D_0023980E);
+    func_001F8CF8();
+    func_001F9128();
+}

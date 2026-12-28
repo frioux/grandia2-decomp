@@ -8,18 +8,18 @@ typedef struct {
 extern Script *D_0023A358;
 
 extern s32 D_002473FC;
-extern s32 D_00247400;
+extern s32 gFieldState;
 
 void func_00207548(s32 arg0) {
     D_002473FC = arg0;
 }
 
-void func_00207558(s32 arg0) {
-    D_00247400 = arg0;
+void FieldSetState(s32 arg0) {
+    gFieldState = arg0;
 }
 
-s32 func_00207568(void) {
-    return D_00247400;
+s32 FieldGetState(void) {
+    return gFieldState;
 }
 
 void func_00207578(s32 index, s32 bit, s32 value) {

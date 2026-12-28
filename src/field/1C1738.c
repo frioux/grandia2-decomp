@@ -6,7 +6,7 @@ extern void func_001A2980(s32);
 extern void func_001A3E50(s32);
 extern void func_001C72D0(s32);
 extern void func_00208BF0();
-extern s8 D_002397EA;
+extern s8 gFieldShopOpen;
 extern s32 D_00239830;
 extern s32 D_00246C10[];
 
@@ -17,6 +17,6 @@ void func_001C1738(void) {
     func_001A1E50(1);
     func_001A2628();
     D_00239830 = -1;
-    D_002397EA = 0;
+    gFieldShopOpen = 0;
     func_00208BF0(D_00246C10[0]);
 }

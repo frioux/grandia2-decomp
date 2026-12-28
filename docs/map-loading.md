@@ -27,14 +27,18 @@ high byte groups maps into areas: changing it reloads extra data.
 1. **Request**: `FieldMapRequest(map, entry)` 0x1FD150 (matched). It sets the
    variables above and returns. A number with no archive is refused
    (`func_001FD7D8`).
-2. **Transition**: one of two state machines runs, each called once a frame
-   (read):
-   - `func_001F9E48`, step in 0x239428: entering the field;
-   - `func_001FA178`, step in 0x239434: changing map while in it.
+2. **Transition**: `FieldMapRequest` also sets the field's state, and the
+   frame tick runs one of two state machines, once a frame (both matched, in
+   `src/field/1F9C38.c`):
+   - state 1, `FieldStateMapChange` 0x1F9E48, step in 0x239428: maps outside
+     0x1000 to 0x1FFF, at start-up and between maps alike;
+   - state 5, `FieldStateMapChange1000` 0x1FA178, step in 0x239434: maps 0x1000
+     to 0x1FFF.
 
-   Their step 0 starts a fade. Step 1 waits ten frames, calls
-   `FieldMapUnload` once, then calls `FieldMapLoadTick` every frame until it
-   returns 1.
+   Step 0 sets game flag 0x8C5's value to 0 and starts a fade (state 5 also
+   calls `FieldMapUnload` here). Step 1 waits ten frames, then stops all sounds
+   (`SndReleaseAll`), calls `FieldMapUnload` once, and calls `FieldMapLoadTick`
+   every frame until it returns 1.
 3. **Unload**: `FieldMapUnload` 0x1FD208 (matched) resets the field's
    subsystems. When files are going to be read it also empties the map arena
    (`func_001FCF30`) and frees two blocks of the old map (`func_001FF168`).
@@ -45,12 +49,25 @@ high byte groups maps into areas: changing it reloads extra data.
    - step 2, when the area changed, calls `func_0019CB00(map & 0xFF00)`;
    - step 3 calls `MsgMapReset` (clears the script variables of the map),
      sets `gFieldMap` and returns 1.
-5. **Start**: the later steps of the transition (read). Entering the field:
-   message 0x1000 of the map is requested (step 2) and run to its end (steps
-   3 to 4), then steps 5 to 7 wait on other loads, step 8 requests message
-   0x1001, and step 9 places the player at `gFieldEntry` (`FieldPlaceAtEntry`, matched) and
-   requests message 0xE000. A map change does the same two requests in its
-   steps 2 and 4.
+5. **Start**: the later steps of the transition (matched).
+
+| step | state 1 (`FieldStateMapChange`) | state 5 (`FieldStateMapChange1000`) |
+|---|---|---|
+| 2 | requests message 0x1000 of the new map | the same |
+| 3 | `MsgTick` until that message ends, then `MsgRunBuiltin` | `MsgTick` until it ends, then waits for `func_001A2D20` |
+| 4 | `MsgTick` until the built-in message ends | requests message 0x1001 |
+| 5 | waits for `func_00225B28` | waits for `func_001C58C0` (the screen's own loading), then state 6 |
+| 6 | waits for `func_0021FC10` | |
+| 7 | waits for `func_001A2D20` (party data) | |
+| 8 | requests message 0x1001 | |
+| 9 | places the player at `gFieldEntry` (`FieldPlaceAtEntry`), requests message 0xE000, clears the program argument, enters state 2 and fades in | |
+
+Messages 0x1000 and 0x1001 are therefore the map's entry scripts, run before
+the player is placed; 0x1000 runs to its end while the screen is still faded.
+
+A script asks for a map with code 0x10 (`func_001E42A8`): with first operand 0
+it calls `FieldMapRequest` directly; otherwise it stores the destination in a
+map object (a door), which changes map when it has done its part.
 
 ## `FieldMapLoad` (0x1FF450, matched)
 
@@ -95,7 +112,7 @@ the sections hold is not worked out.
 ## Where to hook per-map loading
 
 **After `FieldMapLoadTick` returns 1.** Hook the function (its two callers are
-in `func_001F9E48` and `func_001FA178`), call the original, and act when it
+`FieldStateMapChange` and `FieldStateMapChange1000`), call the original, and act when it
 returns 1:
 
 - `gFieldMap` is the new map;

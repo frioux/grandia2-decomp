@@ -15,7 +15,7 @@ extern void func_0018D8E0(void);
 extern void func_0018DA38(void);
 extern void func_0018E548(void);
 extern s32 func_0018E580(void);
-extern s32 func_00207568(void);
+extern s32 FieldGetState(void);
 extern void func_00213CA8(s32);
 extern u8 *func_00213D18(s32);
 extern s32 func_00213F20(void);
@@ -27,7 +27,7 @@ void DebugCameraScriptPage(void) {
     D_00236C48 = func_00213D18(D_00236C44);
     func_0018DA38();
     DebugPrintf(0xA0002, STR_0023F320);
-    if (func_00207568() != 2) {
+    if (FieldGetState() != 2) {
         D_00236C44 = 0;
         D_00236C46 = 0;
         func_0018E548();

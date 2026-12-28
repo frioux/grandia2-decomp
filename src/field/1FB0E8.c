@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern void func_001FADE0(s32);
-extern void func_00207558(s32);
-extern s32 D_00239448;
+extern void FieldBattleParamsFill(s32);
+extern void FieldSetState(s32);
+extern s32 gBattleEncounter;
 
 void func_001FB0E8(s32 arg0) {
-    func_00207558(3);
-    func_001FADE0(arg0);
-    D_00239448 = arg0;
+    FieldSetState(3);
+    FieldBattleParamsFill(arg0);
+    gBattleEncounter = arg0;
 }
 
 extern char D_00244630[];
@@ -36,4 +36,11 @@ void func_001FB120(void) {
         (*(void (**)(s32, s32, s32)) 0x10039C)(D_002471DC, D_002471E4, 0x108000);
         ClearTo((s32 *) ((D_002471E4 << 11) + 0x108000), (s32 *) 0x178000);
     }
+}
+
+extern u8 *gBattleParams;
+
+/* runs the battle overlay, loaded at 0x108000 */
+void FieldBattleRun(void) {
+    (*(void (*)(s32, u8 *)) 0x108000)(1, gBattleParams);
 }

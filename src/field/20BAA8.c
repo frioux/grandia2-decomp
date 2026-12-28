@@ -24,3 +24,38 @@ void func_0020BAA8(s32 arg0) {
         while (((s32) var_a0) < ((s32) ((&D_248580) + 0x8C)));
     }
 }
+
+typedef struct {
+    s8 kind;
+    s8 used;
+    u8 pad2[0x1A];
+} Entry;
+extern Entry D_00248580[];
+
+s32 func_0020BB40(s32 kind) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        if (D_00248580[i].used != 0 && D_00248580[i].kind == kind) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+s32 func_0020BB88(s32 kind) {
+    s32 i;
+
+    if (kind == 1) {
+        return 0;
+    }
+    if (kind == 2) {
+        return 1;
+    }
+    for (i = 2; i < 5; i++) {
+        if (D_00248580[i].used != 1) {
+            return i;
+        }
+    }
+    return -1;
+}

@@ -7,18 +7,18 @@ extern s32 D_00239458; /* effect */
 extern char D_0023F330[];
 extern void func_0018ED60(void);
 extern void func_001F7AB0(s32, f32);
-extern s32 func_001FBB88(void);
-extern s32 func_00207568(void);
+extern s32 FieldBattleTransitionTick(void);
+extern s32 FieldGetState(void);
 
 /* "EncountEffect": plays the effects that lead into a battle */
 void DebugEncountEffectPage(void) {
     s32 frames;
 
     DebugPrintf(0xA0002, STR_0023F540);
-    if (func_00207568() == 2) {
+    if (FieldGetState() == 2) {
         DebugPrintf(0x30004, D_0023F330, D_00239458);
         if (D_00236C5A == 0) {
-            D_00236C5A = func_001FBB88();
+            D_00236C5A = FieldBattleTransitionTick();
             frames = D_00236C5C + 1;
             D_00236C5C = frames;
             DebugPrintf(0x30005, STR_0023F550, (s16)frames);

@@ -1,0 +1,72 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[8];
+    s32 unk8;
+    u8 padC[0xC];
+    s32 unk18;
+} Animation;
+
+typedef struct {
+    u8 pad0[8];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad14[0x28];
+    Animation *animation;
+    u8 pad40[0x24];
+    s32 buffer;
+} Model;
+
+typedef struct {
+    u8 pad0[0x24];
+    Model *model;
+} Slot;
+
+typedef struct {
+    u8 data[0x48];
+} Area;
+
+extern Area D_00239F20[];
+extern s32 D_00248724;
+extern s32 D_00248728;
+extern void func_002093F8(Area *);
+extern s32 func_0020BB40(s32);
+extern void func_0020CBE0(void);
+extern void func_0020CF50(s32);
+extern void func_0020D130(s32);
+extern Slot *func_0020D248(s32);
+extern void func_00234088(s32, s32);
+extern s32 func_00234278(s32);
+
+/* swaps the party member shown in place of another, keeping its position */
+s32 func_0020CE58(s32 from, s32 to) {
+    Slot *slot = func_0020D248(from);
+
+    if (slot != 0) {
+        Model *model = slot->model;
+        f32 z;
+        f32 x;
+        f32 y;
+        Model *next;
+        s32 buffer;
+
+        z = model->z;
+        x = model->x;
+        y = model->y;
+        func_0020D130(from);
+        func_0020CBE0();
+        func_0020CF50(to);
+        func_00234088(D_00248724, D_00248728);
+        slot = func_0020D248(to);
+        func_002093F8(&D_00239F20[func_0020BB40(to)]);
+        next = slot->model;
+        buffer = func_00234278(next->animation->unk18);
+        next->buffer = buffer;
+        next->animation->unk8 = buffer;
+        next->z = z;
+        next->x = x;
+        next->y = y;
+    }
+    return 0;
+}

@@ -4,7 +4,7 @@
 #include "field_heap.h"
 
 extern s32 D_0023944C; /* the load's step */
-extern u8 *D_00239444;
+extern u8 *gBattleParams;
 extern s32 D_0023A238;
 extern s32 D_002471D8;
 extern s32 D_002471DC;
@@ -18,40 +18,22 @@ extern void FieldReadFree(s32 id);
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
 
-void func_001FB228(void) {
-//{
+void FieldBattleLoadTick(void) {
     s32 step = D_0023944C;
-//|
-    register s32 step = D_0023944C;
-//|
-    s32 step;
-
-    step = D_0023944C;
-//}
 
     if (step == 0) {
         s32 state = (*(s32 (**)(s32)) 0x10035C)(D_002471DC);
 
         if (state == 1) {
-//{
             D_0023944C = state;
-//|
-            D_0023944C = 1;
-//|
-            D_0023944C++;
-//}
             (*(void (**)(s32)) 0x100308)(D_002471DC);
         } else if (state != 2) {
             (*(void (**)(s32, s32, s32)) 0x10039C)(D_002471DC, D_002471E4, 0x108000);
         }
     } else if (step == 1) {
-        s32 file = *(s32 *) (D_00239444 + 0x1DC);
+        s32 file = *(s32 *) (gBattleParams + 0x1DC);
 
-//{
         D_002471D8 = FieldReadStart(7, file ? file : step, FieldHeapAlloc);
-//|
-        D_002471D8 = FieldReadStart(7, file ? file : 1, FieldHeapAlloc);
-//}
         D_0023944C++;
     } else if (step == 2) {
         if (FieldReadState(D_002471D8) == 2) {

@@ -18,7 +18,7 @@ extern s16 D_00236C84; /* cursor row */
 extern char D_0023F360[];
 extern char D_0023F368[];
 extern char D_0023F390[]; /* the cursor mark */
-extern s32 func_00207568(void);
+extern s32 FieldGetState(void);
 extern void func_002226B0(RainSetup *);
 extern void func_00223798(void);
 extern void func_00223A40(RainSetup *, RainState *);
@@ -33,7 +33,7 @@ void DebugRainPage(void) {
     RainCounts counts;
 
     DebugPrintf(0xA0002, STR_0023F6F0);
-    if (func_00207568() == 2) {
+    if (FieldGetState() == 2) {
         func_00223A40(&setup, &state);
         func_00223C70(&counts);
         if (setup.value[0] <= 0.0f) {
@@ -127,7 +127,7 @@ typedef struct {
 extern s16 D_00236C86; /* cursor row */
 extern s16 D_00236C88; /* flare */
 extern char D_0023F390[]; /* the cursor mark */
-extern s32 func_00207568(void);
+extern s32 FieldGetState(void);
 extern void func_00224B10(u16 *, u16 *, FlareSetup *, FlareSize *);
 extern s16 func_00224B78(void);
 extern void func_00224B88(s16);
@@ -152,7 +152,7 @@ void DebugFlarePage(void) {
     func_00224B10(&mask, &on, &setup, &size);
     level = func_00224B78();
     DebugPrintf(0xA0002, STR_0023F8C0);
-    if (func_00207568() == 2) {
+    if (FieldGetState() == 2) {
         DebugPuts(D_00236C86 | 0x20000, D_0023F390);
         DebugPrintf(0x30005, STR_0023F8D0, (s16)on);
         DebugPrintf(0x30006, STR_0023F8E0, level);

@@ -60,7 +60,7 @@ void MsgScriptTick(void) {
     }
 }
 
-extern u8 D_002397E9;
+extern u8 gFieldMenuOpen;
 extern s32 D_00239424;
 extern u16 D_00236EA4; /* frames until the message closes itself */
 extern FieldPad *D_00239834;
@@ -79,7 +79,7 @@ s32 MsgRequest(u16 id, u8 box) {
     if (func_00192360(0x8C5) != 0) {
         busy = 1;
     }
-    if (D_002397E9 != 0) {
+    if (gFieldMenuOpen != 0) {
         busy = 1;
     }
     if (gMsg.id != MSG_NONE) {
