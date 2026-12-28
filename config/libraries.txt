@@ -11,7 +11,15 @@
 
 # the EE kernel's system call stubs (named from their syscall numbers)
 main 002A4640 002A4EE0 libkernl
+# __do_global_dtors, __do_global_ctors and __main of libgcc2.c
+field 00234920 00234A48 libgcc startup
+battle 0015FD18 0015FE60 libgcc startup
+title 00185F80 001860C0 libgcc startup
+movie 001097D8 00109908 libgcc startup
+ending 0017DF58 0017E098 libgcc startup
+copylogo 00108750 00108878 libgcc startup
 # GCC's libgcc: software floating point and the 64-bit multiply (src/lib)
+field 00234A48 00236380 libgcc
 battle 0015FE60 00161798 libgcc
 title 001860C0 001879F8 libgcc
 movie 00109908 0010B240 libgcc
