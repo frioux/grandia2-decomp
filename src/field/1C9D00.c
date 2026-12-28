@@ -1,4 +1,3 @@
-/* Score 155: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct {
@@ -30,16 +29,18 @@ s32 func_001C9D00(s32 member) {
     s32 i;
 
     {
+        Member001C9D00 *entry;
+        u8 *data;
         Item001C9D00 *it;
 
-        item = D_0023A368[member].item;
+        entry = &D_0023A368[member];
+        data = (u8 *)D_0023A368;
+        item = entry->item;
         if (item == 0xFFFFFFFF) {
             return -1;
         }
         total = 0;
-        it = (Item001C9D00 *)((u8 *)D_0023A368 + item);
-        do {
-        } while (0);
+        it = (Item001C9D00 *)(data - (-item));
         rows += it->kind;
     }
     for (i = 0; i < 6; i++) {

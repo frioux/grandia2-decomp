@@ -1,4 +1,3 @@
-/* Score 440: 2 instructions shorter than the disc. */
 #include "common.h"
 
 typedef struct  {
@@ -68,10 +67,11 @@ void func_001CD188(Obj1CD188 *o) {
             if ((o->floor != 0) && (len < 0.01f)) {
                 o->velY = 0;
             } else {
-                do {
-                    o->velY -= (o->velY == 0.0f) ? (8.166667f) : (16.333334f);
+                if (o->velY == 0.0f) {
+                    *(volatile f32 *)&o->velY = o->velY - 8.166667f;
+                } else {
+                    *(volatile f32 *)&o->velY = o->velY - 16.333334f;
                 }
-                while (0);
                 if (o->velY < (-200.0f)) {
                     o->velY = -200.0f;
                 }
@@ -93,13 +93,12 @@ void func_001CD188(Obj1CD188 *o) {
             }
         }
     }
-    m = o->model;
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    m->pos[0] += o->velX;
-    m->pos[1] += o->velY;
-    m->pos[2] += o->velZ;
+    o->model->pos[0] += o->velX;
+    o->model->pos[1] += o->velY;
+    o->model->pos[2] += o->velZ;
     o->speed = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
     len = (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
     func_001CCBE0(o, len);

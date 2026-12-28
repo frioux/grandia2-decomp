@@ -44,22 +44,6 @@ typedef struct  {
 } Act1D6FD0;
 extern void func_001D71E0(Act1D6FD0 *o, s32 state);
 
-inline static void Rearm(Act1D6FD0 *o) {
-    Sub1D6FD0 *p = o->sub;
-    if (p != 0) {
-        s32 base;
-        s32 value;
-
-        base = p->base;
-        if (p->range == 0) {
-            value = base;
-        } else {
-            value = base + (*((s32 (**)(void)) 0x101970))() % o->sub->range;
-        }
-        p->timer = value;
-    }
-}
-
 s32 func_001D6FD0(Act1D6FD0 *o) {
     f32 v[4];
     f32 x;
@@ -100,7 +84,22 @@ s32 func_001D6FD0(Act1D6FD0 *o) {
     while (0);
     if (((o->state != 4) && (o->state != 8)) && (o->state != 10)) {
         func_001D71E0(o, 3);
-        Rearm(o);
+        {
+            Sub1D6FD0 *p = o->sub;
+
+            if (p != 0) {
+                s32 base;
+                s32 value;
+
+                base = p->base;
+                if (p->range == 0) {
+                    value = base;
+                } else {
+                    value = base + (*((s32 (**)(void)) 0x101970))() % o->sub->range;
+                }
+                p->timer = value;
+            }
+        }
         o->velY = (o->velZ = 0.0f);
         o->velX = 0.0f;
         o->heading = (o->angle * 65536.0) / 360.0;

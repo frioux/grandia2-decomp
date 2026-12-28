@@ -61,3 +61,52 @@ void func_001CCB18(f32 *pos) {
     }
     trail->head = 0;
 }
+
+typedef struct  {
+    u8 pad0[0x32];
+    u16 flags;
+} Model1CCBE0;
+typedef struct  {
+    u8 pad0[4];
+    s8 state;
+    u8 pad5[3];
+    u16 flags;
+    u8 padA[0x1A];
+    Model1CCBE0 *model;
+    s32 unk28;
+} Obj1CCBE0;
+extern void func_001CB8E8(Model1CCBE0 *model, s32 motion);
+
+void func_001CCBE0(Obj1CCBE0 *o, f32 speed) {
+    Model1CCBE0 *m;
+    if (o->flags & 0x40) {
+        return;
+    }
+    if (o->state == 4) {
+        if (o->unk28 != 0) {
+            o->state = 1;
+        }
+        return;
+    }
+    goto start;
+walk:
+    if (speed < 11.99f) {
+        o->state = 2;
+        func_001CB8E8(m, 2);
+        NO_TAIL_CALL();
+    } else {
+        o->state = 3;
+        func_001CB8E8(m, 3);
+        NO_TAIL_CALL();
+    }
+    return;
+start:
+    m = o->model;
+    m->flags |= 0xC00;
+    if (!(speed < 0.1f)) {
+        goto walk;
+    }
+    o->state = 1;
+    func_001CB8E8(m, 1);
+    NO_TAIL_CALL();
+}

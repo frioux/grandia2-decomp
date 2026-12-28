@@ -50,6 +50,7 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
     f32 speed;
     f32 len;
     f32 dist;
+    f32 near;
     f32 steps;
     f32 s;
     f32 inv;
@@ -71,11 +72,11 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
                     d[1] = 0.0f;
                     d[3] = 0.0f;
                     len = func_00214760(d, d);
-                    dist = (*(f32 (**)(f32))0x101994)(len);
-                    if (dist < 1.0f) {
+                    near = (*(f32 (**)(f32))0x101994)(len);
+                    if (near < 1.0f) {
                         c->state = 3;
                     }
-                    steps = dist / speed;
+                    steps = near / speed;
                     s = func_00214870(len) * speed;
                     if (1.0f <= steps) {
                         D_00246CC8 = d[0] * s;
@@ -170,7 +171,7 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
                 o->flags &= 0xFF7F;
             }
                 if (speed <= 0.0f) {
-                o->speed = o->vel[0] = o->vel[1] = o->vel[2] = 0.0f;
+                o->speed = o->vel[2] = o->vel[1] = o->vel[0] = 0.0f;
                 o->flags |= 0x80;
                 c->state = 3;
             } else {
