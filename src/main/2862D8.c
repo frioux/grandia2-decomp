@@ -2,6 +2,8 @@
 /* score 175 */
 #include "common.h"
 
+#pragma slot_volatile
+
 s32 printf(const char *, ...);
 typedef unsigned int u128 __attribute__((mode(TI)));
 typedef struct {
