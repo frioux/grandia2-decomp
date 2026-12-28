@@ -1,4 +1,4 @@
-/* score 25 - near miss, registers or instruction order differ */
+/* score 20 - one zero store order differs */
 #include "common.h"
 
 typedef struct  {
@@ -33,15 +33,14 @@ void func_0020B7F8(void) {
         if (slot != 0) {
             Animation *animation = slot->model->animation;
             Vector *extra = &animation->block->extra;
-            Vector *vector;
-            extra->unk0 = (extra->unk8 = 0);
             extra->unkC = 0;
+            extra->unk0 = 0;
+            extra->unk8 = 0;
             extra->unk4 = 0;
-            vector = (extra = animation->vector);
-            vector->unkC = 0;
-            vector->unk0 = 0;
-            vector->unk4 = 0;
-            vector->unk8 = 0;
+            extra = animation->vector;
+            extra->unk0 = 0;
+            extra->unk4 = 0;
+            extra->unk8 = 0;
             extra->unkC = 0;
         }
     }

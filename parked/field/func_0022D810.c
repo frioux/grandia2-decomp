@@ -1,4 +1,4 @@
-/* score 5 - near miss, one register operand differs */
+/* score 70 - the 319 constant and t swap saved float registers */
 #include "common.h"
 
 typedef struct  {
@@ -15,15 +15,15 @@ void func_0022D810(void) {
     S23B528Vert *v;
     f32 t;
     f32 x;
+    f32 k;
     s32 alpha;
     s32 color;
     s32 max;
     float new_var;
     if (D_00249826 < 31) {
         t = D_00249826;
-        new_var = 319.0f - (t * 10.0f);
         v = D_0023B528;
-        x = new_var;
+        x = 319.0f - (t * 10.0f);
         v[2].x = x;
         v[3].x = x;
         alpha = func_002361E0(__builtin_fabsf(t * 10.0f) * 0.8f);
@@ -35,10 +35,12 @@ void func_0022D810(void) {
         color -= alpha << 16;
         v[2].color = color;
         v[3].color = color;
-        x = (v[23].x = t);
-        x = 319.0f - (x * (new_var = -10.0f));
+        
+        x = 319.0f - (t * -10.0f);
+
         v[22].x = x;
-        alpha = func_002361E0(__builtin_fabsf(t * new_var) * 0.8f);
+        v[23].x = x;
+        alpha = func_002361E0(__builtin_fabsf(t * -10.0f) * 0.8f);
         if (((u32) alpha) >= 0x100) {
             alpha = 0xFF;
         }

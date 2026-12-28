@@ -1,7 +1,6 @@
-/* score 725 - colour constant and store order */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     f32 x;
     f32 y;
     f32 z;
@@ -10,7 +9,6 @@ typedef struct {
 
 void func_00231998(f32 x, f32 y, f32 z) {
     S231998 v[4];
-
     v[0].color = -1;
     v[1].color = -1;
     v[2].color = -1;
@@ -27,5 +25,5 @@ void func_00231998(f32 x, f32 y, f32 z) {
     v[3].x = x;
     v[3].y = y - 25.0f;
     v[3].z = z - 25.0f;
-    (*(void (**)(S231998 *, s32, s32))0x1005F0)(v, 4, 0);
+    ((void (*)(S231998 *, s32, s32)) (*((s32 *) 0x1005F0)))(v, 4, 0);
 }

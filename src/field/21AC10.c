@@ -1,4 +1,3 @@
-/* score 60 - same size, a few registers or instructions in another order */
 #include "common.h"
 
 extern f32 D_00249480[4];
@@ -8,6 +7,7 @@ extern void func_002148A8(f32 *, f32 *);
 extern void func_00214658(f32 *);
 extern void func_002146B0(s32, s32, s32);
 extern void func_002146B8(u8 *);
+#pragma cc 991111-01
 
 void func_0021AC10(s32 flat) {
     f32 *v = D_00249480;

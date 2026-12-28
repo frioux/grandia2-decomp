@@ -1,4 +1,4 @@
-/* score 2558 - near miss, registers or instruction order differ */
+/* score 410 - order of the tail copies */
 #include "common.h"
 
 typedef struct Node {
@@ -20,13 +20,34 @@ typedef struct Node {
 } Node;
 extern Node *func_00209408(void);
 
-inline void CopyNode(Node *node, Node *source);
-
 Node *func_00209BC0(Node *source) {
     Node *first = func_00209408();
-    volatile int new_var;
-    Node *new_var2;
     Node *node = first;
-  do { while (CopyNode(node, source), (source->child != ((void *) new_var)) && ((node->child = func_00209BC0(source->child), new_var)), source->sibling != ((void *) new_var)) { source = source->sibling; (new_var2 = node)->sibling = func_00209408(); node = node->sibling; } } while (new_var = 0);
+
+    for (;;) {
+        node->unkC = source->unkC;
+        node->unk4 = source->unk4;
+        node->unk10 = source->unk10;
+        node->unk18 = source->unk18;
+        node->unk14 = source->unk14;
+        node->unk1C = source->unk1C;
+        node->child = 0;
+        node->sibling = 0;
+        node->unk28 = source->unk28;
+        node->unk20 = source->unk20;
+        node->unk2C = source->unk2C;
+        node->unk24 = source->unk24;
+        node->unk38 = source->unk38;
+        node->unk8 = source->unk8;
+        if (source->child != 0) {
+            node->child = func_00209BC0(source->child);
+        }
+        if (source->sibling == 0) {
+            break;
+        }
+        source = source->sibling;
+        node->sibling = func_00209408();
+        node = node->sibling;
+    }
     return first;
 }

@@ -1,4 +1,4 @@
-/* score 7330 - one of the backdrop strip renderers, loop pointer and register shape differ */
+/* score 7145 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -102,11 +102,11 @@ void func_00220EA0(S220418 *obj) {
         u += 1.0f;
         p += 2;
     }
-    x = x0;
     y = y0 + 512.0f;
     u = 0.0f;
     p = p;
     third = p;
+    x = x0;
     for (i = 1; i >= 0; i--) {
         p[0].x = x;
         p[0].y = y;
@@ -147,6 +147,9 @@ void func_00220EA0(S220418 *obj) {
         p += 2;
     }
     temp_new = px * sine[0];
+    do {
+    }
+    while (0);
     for (i = 0; i < 16; i++) {
         px = D_0023A3D4[i].x;
         py = D_0023A3D4[i].y;

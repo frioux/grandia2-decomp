@@ -1,4 +1,4 @@
-/* score 775 - saved float register assignment for the constants */
+/* score 710 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -89,7 +89,10 @@ void func_00218468(void) {
         light->type = 3;
         func_00217C00(light, 0.0f, -1.0f, 0.0f);
         func_00217CB8(light, 0.0f, 300.0f, 0.0f);
-        func_00217BA8(light, 1.0f, 1.0f, 1.0f);
+        do {
+            func_00217BA8(light, 1.0f, 1.0f, 1.0f);
+        }
+        while (0);
         func_00217C68(light, 400.0f, 5000.0f);
         func_00217C58(light, 10.0f, 30.0f);
         light->range = 0.7f;

@@ -1,4 +1,4 @@
-/* score 2687 - save request builder, stack layout and locals differ */
+/* score 2502 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -54,7 +54,7 @@ s32 func_00206218(s32 port, s32 file) {
     D_0023A38C[0xE71] = chapter;
     length = 9;
     entry = D_0023A38C + 0x14;
-    (*((void (**)()) 0x1019AC))(name, D_00244AD8, port);
+    (*((s32 (**)()) 0x1019AC))(name, D_00244AD8, port);
     while (length < 0x20) {
         if (entry[1] >= 0xF0) {
             next = entry[1];
@@ -79,7 +79,10 @@ s32 func_00206218(s32 port, s32 file) {
         }
     }
     (*((void (**)(void *, u8 *)) 0x1019AC))(&request, D_00244AE8);
-    (*((void (**)(void *, char *)) 0x1019AC))(request.path + 0x12, name);
+    do {
+        (*((void (**)(void *, char *)) 0x1019AC))(request.path + 0x12, name);
+    }
+    while (0);
     (*((void (**)(void *, void *, s32)) 0x1019A0))(request.path + 0x34, title, 0x10);
     request.data = data;
     request.size = 0xE84;
@@ -93,9 +96,12 @@ s32 func_00206218(s32 port, s32 file) {
         result = (*((s32 (**)(s32, void *)) 0x100268))(D_002395B8, &request);
         if (result >= 0) {
             result = func_002043E0(port, name2, (char *) D_002395B8, result);
-            if (result == 0) {
-                D_002395C4 = 2;
+            do {
+                if (result == 0) {
+                    D_002395C4 = 2;
+                }
             }
+            while (0);
         }
         return result;
     }

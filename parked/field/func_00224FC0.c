@@ -1,4 +1,5 @@
 /* score 765 - one register copy of the flare pointer and the colour register */
+#pragma cc 991111-01
 #include "common.h"
 
 typedef struct  {

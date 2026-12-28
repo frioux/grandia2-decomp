@@ -1,4 +1,4 @@
-/* score 3140 - 11 instructions fewer than the disc, so the shape of the code differs */
+/* score X - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {

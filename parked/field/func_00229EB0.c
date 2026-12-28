@@ -1,23 +1,21 @@
-/* score 2410 - 2 instructions fewer than the disc, so the shape of the code differs */
+/* score 1830 - near miss, registers or instruction order differ */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     f32 x;
     f32 y;
     f32 z;
     s32 color;
 } S22A810Vert;
-
-typedef struct {
+typedef struct  {
     u8 pad0[3];
     s8 kind;
     u8 state;
     s8 amount;
 } S22A810;
-
 extern S22A810Vert *D_0023A3D4;
 
-static inline void Strip(S22A810Vert *v, f32 y) {
+inline static void Strip(S22A810Vert *v, f32 y) {
     v[0].color = 0;
     v[1].color = 0;
     v[2].color = 0;
@@ -34,7 +32,7 @@ static inline void Strip(S22A810Vert *v, f32 y) {
     v[3].x = 640.0f;
     v[3].y = y + 240.0f;
     v[3].z = 0.75f;
-    (*(void (**)(S22A810Vert *, s32, s32))0x1005E4)(v, 4, 0);
+    (*((void (**)(S22A810Vert *, s32, s32)) 0x1005E4))(v, 4, 0);
 }
 
 void func_00229EB0(S22A810 *gauge) {
@@ -47,7 +45,6 @@ void func_00229EB0(S22A810 *gauge) {
     f32 top;
     f32 bottom;
     s32 kind;
-
     amount = gauge->amount;
     kind = gauge->kind;
     width = amount * 20.0f;
@@ -69,9 +66,15 @@ void func_00229EB0(S22A810 *gauge) {
         top = y0;
         bottom = y1;
     } else {
-        bottom = y1 - width * dir;
-        top = y0 + width * dir;
+        bottom = y1 - (width * dir);
+        do {
+        }
+        while (0);
+        top = y0 + (width * dir);
     }
     Strip(v, top);
-    Strip(v, bottom);
+    do {
+        Strip(v, bottom);
+    }
+    while (0);
 }

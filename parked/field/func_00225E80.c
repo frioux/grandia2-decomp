@@ -1,4 +1,5 @@
 /* score 8432 - compiling draft, structure and types not yet matched */
+#pragma cc 991111-01
 #include "common.h"
 
 extern s32 D_00239DB8;

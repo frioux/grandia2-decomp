@@ -1,4 +1,3 @@
-/* score 10 - operand order of the last index addu */
 #include "common.h"
 
 extern s32 *D_00249314;
@@ -14,5 +13,8 @@ u8 *func_00213CD0(s32 index) {
     if (index < 0) {
         return 0;
     }
-    return (u8 *) base + p[index + 1];
+    {
+        s32 *e = &p[index];
+        return (u8 *) base + e[1];
+    }
 }

@@ -1,4 +1,3 @@
-/* score 1140 - 1 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {
@@ -15,6 +14,10 @@ typedef struct {
 } S232BD8;
 
 extern s32 *D_0023A3D4;
+typedef union {
+    s32 i;
+    f32 f;
+} S232BD8Color;
 
 void func_00232BD8(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
     S232BD8 prim;
@@ -27,11 +30,11 @@ void func_00232BD8(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
     prim.unk8 = 0;
     verts[0].y = a->y;
     verts[0].z = a->z;
-    colors[0] = color;
+    ((S232BD8Color *) colors)[0].i = color;
     verts[1].x = b->x;
     verts[1].y = b->y;
     verts[1].z = b->z;
-    colors[1] = color;
+    ((S232BD8Color *) colors)[1].i = color;
     prim.type = 2;
     (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 1, 0);
 }

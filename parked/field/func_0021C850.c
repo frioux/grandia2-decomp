@@ -17,15 +17,13 @@ extern S21C850 *D_002494B0[];
 
 S21C850 *func_0021C850(S21C850Obj *obj, s32 index) {
     S21C850 *node = obj->root;
-    s32 i;
     s32 depth = 0;
+    s32 i;
     if (node == 0) {
         return 0;
     }
     for (i = 0; i < index; i++) {
         if (node->type == 0x1001) {
-            node->type++;
-            node->type--;
             node = node->link;
         }
         if (node->child != 0) {
@@ -35,10 +33,10 @@ S21C850 *func_0021C850(S21C850Obj *obj, s32 index) {
             while ((node->next == 0) && (depth > 0)) {
                 node = D_002494B0[--depth];
             }
-            node = node->next;
-            if (node == 0) {
+            if (node->next == 0) {
                 return 0;
             }
+            node = node->next;
         }
     }
     if (node->type == 0x1001) {

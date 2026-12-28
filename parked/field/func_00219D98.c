@@ -1,4 +1,4 @@
-/* score 860 - register reuse of the item pointer for the camera vector */
+/* score 725 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -33,7 +33,7 @@ extern u8 *D_0024945C;
 extern s8 D_0023AF16;
 extern s16 D_0023AF1E;
 extern f32 D_0023AF34;
-extern f32 D_0023AF38;
+extern volatile f32 D_0023AF38;
 extern S219AF8Item *D_0023AF5C;
 
 typedef struct  {
@@ -56,6 +56,9 @@ void func_00219D98(s32 mode) {
     f32 scale;
     s32 matrix;
     S219AF8Item *item;
+    do {
+    }
+    while (0);
     scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
     if (mode != 2) {
         (*((void (**)(f32, f32)) 0x100514))(scale, D_0023AF38);
