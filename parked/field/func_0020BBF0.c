@@ -6,9 +6,10 @@ extern s32 D_00248728;
 extern s32 func_00207A38(s32, s32);
 extern void func_00207AB0(s32, s32, s32);
 extern s32 func_00207AF8(s32);
-extern void func_00234088(s32, s32);
+extern s32 func_00234088(s32, s32);
 
 void func_0020BBF0(s32 keep) {
+    s32 unused[4];
     s32 file;
     s32 sectors;
     int new_var;
@@ -36,6 +37,6 @@ void func_0020BBF0(s32 keep) {
     (*((void (**)(s32)) 0x100004))(file);
     if (keep == new_var) {
         func_00234088(buffer, size);
-        (*((void (**)(s32)) 0x101798))(buffer);
+        (*((s32 (**)(s32)) 0x101798))(buffer);
     }
 }

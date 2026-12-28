@@ -1,170 +1,146 @@
-/* Parked: score 23243. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 455. Loads a special battle's textures and gives each enemy its tables; the store order around the texture calls differs. */
 #include "common.h"
 
+typedef struct {
+    s32 name;
+    u8 unk4[0x28];
+} Image;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Header;
+
+typedef struct {
+    u8 data[0xC];
+} Texture;
+
+typedef struct {
+    s32 unk0;
+    u8 unk4[0x14];
+    void *script;
+    u8 unk1C[8];
+    s32 unk24;
+    u8 unk28[0xC];
+    s32 unk34;
+    Texture textures[5];
+    Texture *list;
+    s32 count;
+    u8 unk7C[0x2C];
+    s32 unkA8;
+    u8 unkAC[0x2C];
+    s32 unkD8;
+} Tutorial;
+
+typedef struct {
+    u8 data[0x78];
+} Block78;
+
+typedef struct {
+    u8 data[0x3C];
+} Block3C;
+
+typedef struct {
+    s32 kind;
+    u8 unk4[0x60];
+    Block78 unk64;
+    Block3C unkDC;
+    Block3C unk118;
+    Block3C unk154;
+    Block3C unk190;
+    Block3C unk1CC;
+} Enemy;
+
+typedef struct {
+    u8 unk0[0x48];
+    s32 unk48;
+    u8 unk4C[0xD4];
+    s32 unk120;
+    u8 unk124[0x130];
+} Actor;
+
 extern s32 *D_00161878;
-extern s32 *ArchiveRead(s32, s32, void *);
-extern s32 D_00162468;
-extern char D_00163A88[];
-extern u8 *PackEntry(s32 *, s32);
-extern s32 *PackEntryCopy(s32 *, s32);
-extern s32 *func_0010F410(s32);
-extern s32 func_0014BF38(void *, s32);
+extern Tutorial *D_00170900;
+extern s32 ArchiveRead(s32, s32, void *);
+extern Actor D_00162468[];
+extern Enemy D_00163A88[8];
+extern u8 *PackEntry(void *, s32);
+extern void *PackEntryCopy(void *, s32);
+extern void *func_0010F410(s32);
+extern void func_0014BF38(void *, s32);
 extern s32 gSpecialBattle;
 
 void TutorialLoad(void) {
-    u8 sp[192];
-    s32 sp2C;
-    s32 sp58;
-    s32 sp90;
-    s32 spA0;
-    s32 spB0;
-    s32 spB4;
-    s32 *temp_v1;
-    s32 *temp_v1_2;
-    s32 *var_s0_2;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 var_s1_2;
-    s32 var_s2;
-    s8 *var_a0;
-    s8 *var_s0;
-    s8 *var_s1;
-    u8 *temp_v0_2;
-    u8 *temp_v0_7;
-    u8 *var_v1;
-    u8 *temp_v0;
-    u8 *temp_v0_3;
-    s32 *temp_new;
-    *((void **) 0x170900) = 0;
-    temp_new = (s32 *) (((u8 *) var_s0) + 0);
+    Image images[3];
+    Header header1;
+    Header header2;
+    s32 magic1;
+    s32 magic2;
+    Tutorial *tutorial;
+    s32 *pixels;
+    u32 *flags;
+    Enemy *enemy;
+    Actor *actor;
+    s32 i;
+    s32 j;
+
+    D_00170900 = 0;
     if (gSpecialBattle >= 0x65) {
-        (*((s32 (**)()) 0x101980))(0);
-        temp_v0 = func_0010F410(0xE8);
-        *((void **) 0x170900) = temp_v0;
+        (*(void (**)(s32))0x101980)(0);
+        tutorial = func_0010F410(0xE8);
+        D_00170900 = tutorial;
         if (ArchiveRead(2, 0xF, D_00161878) != 0) {
-            *((void **) (((u8 *) temp_v0) + 0x18)) = PackEntryCopy(D_00161878, gSpecialBattle - 0x65);
-            temp_v0_2 = (*((u8 *(**)()) 0x1017A8))(0x8000);
-            *temp_v0_2 = 0;
-            (*((s32 (**)()) 0x100A18))(sp, temp_v0_2, 0x8902, 0x200);
-            temp_v0_3 = temp_v0 + 0x38;
-            *((s32 *) (((u8 *) temp_v0) + 0x78)) = 5;
-            *((void **) (((u8 *) temp_v0) + 0x74)) = temp_v0_3;
-            (*((s32 (**)()) 0x100A20))(temp_v0_3, sp, 0xF6, 0x40800000);
-            (*((s32 (**)()) 0x100A20))(temp_v0 + 0x44, sp, 0xF7, 0x40800000);
-            (*((s32 (**)()) 0x100A20))(temp_v0 + 0x50, sp, 0xF8, 0x40800000);
-            (*((s32 (**)()) 0x100A18))(&sp2C, PackEntry(D_00161878, 5), 0, 0);
-            temp_v0_4 = (*((s32 (**)()) 0x100778))(&sp90, &spB0, sp2C);
-            temp_v1 = temp_v0_4 - 8;
-            if (temp_v0_4 != 0) {
-                *temp_v1 |= 0x8000;
+            tutorial->script = PackEntryCopy(D_00161878, gSpecialBattle - 0x65);
+            pixels = (*(s32 *(**)(s32))0x1017A8)(0x8000);
+            *pixels = 0;
+            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[0], pixels, 0x8902, 0x200, 0x20);
+            tutorial->count = 5;
+            tutorial->list = tutorial->textures;
+            (*(void (**)(void *, void *, s32, s32))0x100A20)(tutorial->list, &images[0], 0xF6, 0x40800000);
+            (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[1], &images[0], 0xF7, 0x40800000);
+            (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[2], &images[0], 0xF8, 0x40800000);
+            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[1], PackEntry(D_00161878, 5), 0, 0, 0);
+            flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header1, &magic1, images[1].name);
+            if (flags != 0) {
+                flags -= 2;
+                *flags |= 0x8000;
             }
-            (*((s32 (**)()) 0x100A20))(temp_v0 + 0x5C, &sp2C, 0, 0x40000000);
-            (*((s32 (**)()) 0x100A18))(&sp58, PackEntry(D_00161878, 6), 0, 0);
-            temp_v0_5 = (*((s32 (**)()) 0x100778))(&spA0, &spB4, sp2C);
-            temp_v1_2 = temp_v0_5 - 8;
-            if (temp_v0_5 != 0) {
-                *temp_v1_2 |= 0x8000;
+            (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[3], &images[1], 0, 0x40000000);
+            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[2], PackEntry(D_00161878, 6), 0, 0, 0);
+            flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header2, &magic2, images[1].name);
+            if (flags != 0) {
+                flags -= 2;
+                *flags |= 0x8000;
             }
-            var_s2 = 0;
-            (*((s32 (**)()) 0x100A20))(temp_v0 + 0x68, &sp58, 0, 0x40000000);
-            (*((s32 (**)()) 0x10077C))(temp_v0 + 0x74);
-            (*((s32 (**)()) 0x101798))(temp_v0_2);
-            var_s0 = D_00163A88;
-            do {
-                if ((*temp_new) != 0) {
-                    var_v1 = PackEntry(D_00161878, 0xF - ((gSpecialBattle - 0x65) * 2));
-                    var_a0 = var_s0 + 0x64;
-                    if ((((s32) var_v1) | ((s32) var_a0)) & 7) {
-                        var_s2 += 1;
-                        var_s1 = var_s0 + 0x208;
-                        do {
-                            *((s64 *) (((u8 *) var_a0) + 0)) = (s64) (*((s64 *) (((u8 *) var_v1) + 0)));
-                            *((s64 *) (((u8 *) var_a0) + 8)) = (s64) (*((s64 *) (((u8 *) var_v1) + 8)));
-                            *((s64 *) (((u8 *) var_a0) + 0x10)) = (s64) (*((s64 *) (((u8 *) var_v1) + 0x10)));
-                            *((s64 *) (((u8 *) var_a0) + 0x18)) = (s64) (*((s64 *) (((u8 *) var_v1) + 0x18)));
-                            var_v1 += 0x20;
-                            var_a0 += 0x20;
-                        }
-                        while (var_v1 != (var_v1 + 0x60));
-                    } else {
-                        var_s2 += 1;
-                        var_s1 = var_s0 + 0x208;
-                        do {
-                            *((s64 *) (((u8 *) var_a0) + 0)) = (s64) (*((s64 *) (((u8 *) var_v1) + 0)));
-                            *((s64 *) (((u8 *) var_a0) + 8)) = (s64) (*((s64 *) (((u8 *) var_v1) + 8)));
-                            *((s64 *) (((u8 *) var_a0) + 0x10)) = (s64) (*((s64 *) (((u8 *) var_v1) + 0x10)));
-                            *((s64 *) (((u8 *) var_a0) + 0x18)) = (s64) (*((s64 *) (((u8 *) var_v1) + 0x18)));
-                            var_v1 += 0x20;
-                            var_a0 += 0x20;
-                        }
-                        while (var_v1 != (var_v1 + 0x60));
+            (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[4], &images[2], 0, 0x40000000);
+            (*(void (**)(void *))0x10077C)(&tutorial->list);
+            (*(void (**)(void *))0x101798)(pixels);
+            enemy = D_00163A88;
+            for (i = 0; i < 8; i++, enemy++) {
+                if (enemy->kind != 0) {
+                    enemy->unk64 = *(Block78 *)PackEntry(D_00161878, 0xF - (gSpecialBattle - 0x65) * 2);
+                    {
+                        Block3C *source = (Block3C *)PackEntry(D_00161878, 0x10 - (gSpecialBattle - 0x65) * 2);
+
+                        enemy->unkDC = source[0];
+                        enemy->unk118 = source[1];
+                        enemy->unk154 = source[2];
+                        enemy->unk190 = source[3];
+                        enemy->unk1CC = source[4];
                     }
-                    *((s64 *) (((u8 *) var_a0) + 0)) = (s64) (*((s64 *) (((u8 *) var_v1) + 0)));
-                    *((s64 *) (((u8 *) var_a0) + 8)) = (s64) (*((s64 *) (((u8 *) var_v1) + 8)));
-                    *((s64 *) (((u8 *) var_a0) + 0x10)) = (s64) (*((s64 *) (((u8 *) var_v1) + 0x10)));
-                    temp_v0_7 = PackEntry(D_00161878, 0x10 - ((gSpecialBattle - 0x65) * 2));
-                    *((s64 *) (((u8 *) var_s0) + 0xDC)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0)));
-                    *((s64 *) (((u8 *) var_s0) + 0xE4)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 8)));
-                    *((s64 *) (((u8 *) var_s0) + 0xEC)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x10)));
-                    *((s64 *) (((u8 *) var_s0) + 0xF4)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x18)));
-                    *((s64 *) (((u8 *) var_s0) + 0xFC)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x20)));
-                    *((s64 *) (((u8 *) var_s0) + 0x104)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x28)));
-                    *((s64 *) (((u8 *) var_s0) + 0x10C)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x30)));
-                    *((s32 *) (((u8 *) var_s0) + 0x114)) = M2C_UNALIGNED32(*((s32 *) (((u8 *) temp_v0_7) + 0x38)));
-                    *((s64 *) (((u8 *) var_s0) + 0x118)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x3C)));
-                    *((s64 *) (((u8 *) var_s0) + 0x120)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x44)));
-                    *((s64 *) (((u8 *) var_s0) + 0x128)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x4C)));
-                    *((s64 *) (((u8 *) var_s0) + 0x130)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x54)));
-                    *((s64 *) (((u8 *) var_s0) + 0x138)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x5C)));
-                    *((s64 *) (((u8 *) var_s0) + 0x140)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x64)));
-                    *((s64 *) (((u8 *) var_s0) + 0x148)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x6C)));
-                    *((s32 *) (((u8 *) var_s0) + 0x150)) = M2C_UNALIGNED32(*((s32 *) (((u8 *) temp_v0_7) + 0x74)));
-                    *((s64 *) (((u8 *) var_s0) + 0x154)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x78)));
-                    *((s64 *) (((u8 *) var_s0) + 0x15C)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x80)));
-                    *((s64 *) (((u8 *) var_s0) + 0x164)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x88)));
-                    *((s64 *) (((u8 *) var_s0) + 0x16C)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x90)));
-                    *((s64 *) (((u8 *) var_s0) + 0x174)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x98)));
-                    *((s64 *) (((u8 *) var_s0) + 0x17C)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xA0)));
-                    *((s64 *) (((u8 *) var_s0) + 0x184)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xA8)));
-                    *((s32 *) (((u8 *) var_s0) + 0x18C)) = M2C_UNALIGNED32(*((s32 *) (((u8 *) temp_v0_7) + 0xB0)));
-                    *((s64 *) (((u8 *) var_s0) + 0x190)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xB4)));
-                    *((s64 *) (((u8 *) var_s0) + 0x198)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xBC)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1A0)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xC4)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1A8)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xCC)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1B0)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xD4)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1B8)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xDC)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1C0)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xE4)));
-                    *((s32 *) (((u8 *) var_s0) + 0x1C8)) = M2C_UNALIGNED32(*((s32 *) (((u8 *) temp_v0_7) + 0xEC)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1CC)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xF0)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1D4)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0xF8)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1DC)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x100)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1E4)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x108)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1EC)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x110)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1F4)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x118)));
-                    *((s64 *) (((u8 *) var_s0) + 0x1FC)) = (s64) (*((s64 *) (((u8 *) temp_v0_7) + 0x120)));
-                    *((s32 *) (((u8 *) var_s0) + 0x204)) = M2C_UNALIGNED32(*((s32 *) (((u8 *) temp_v0_7) + 0x128)));
-                } else {
-                    var_s2 += 1;
-                    var_s1 = var_s0 + 0x208;
                 }
-                var_s0 = var_s1;
             }
-            while (var_s2 < 8);
-            var_s1_2 = 7;
-            var_s0_2 = &D_00162468;
-            do {
-                if ((*((s32 *) (((u8 *) var_s0_2) + 0x48))) > 0) {
-                    func_0014BF38(var_s0_2, *((s32 *) (((u8 *) var_s0_2) + 0x120)));
+            actor = D_00162468;
+            for (j = 7; j >= 0; j--, actor++) {
+                if (actor->unk48 > 0) {
+                    func_0014BF38(actor, actor->unk120);
                 }
-                var_s1_2 -= 1;
-                var_s0_2 += 0x254;
             }
-            while (var_s1_2 >= 0);
-            *((s32 *) (((u8 *) temp_v0) + 0x34)) = 0;
-            *((s32 *) (((u8 *) temp_v0) + 0)) = 0;
-            *((s32 *) (((u8 *) temp_v0) + 0x24)) = 0;
-            *((s32 *) (((u8 *) temp_v0) + 0xA8)) = 0;
-            *((s32 *) (((u8 *) temp_v0) + 0xD8)) = 0;
+            tutorial->unk34 = 0;
+            tutorial->unk0 = 0;
+            tutorial->unk24 = 0;
+            tutorial->unkA8 = tutorial->unkD8 = 0;
         }
     }
 }

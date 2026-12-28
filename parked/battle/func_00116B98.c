@@ -1,4 +1,4 @@
-/* Parked: score 3645. The font's glyph decoder; register allocation and the widest path's loop differ. */
+/* Parked: score 4525. The font's glyph decoder; register allocation and the widest path's loop differ. */
 #include "common.h"
 
 extern u8 *D_0016CC04;
@@ -14,8 +14,6 @@ s32 func_00116B98(u16 code, u8 *out) {
     s32 y;
     s32 i;
     u8 bits;
-    s32 temp_new;
-    temp_new = left + width;
     if (c < 0xD0) {
         left = D_0016CC08[c * 2];
         width = D_0016CC08[(c * 2) + 1];
@@ -28,7 +26,7 @@ s32 func_00116B98(u16 code, u8 *out) {
                 if (left >= 0x10) {
                     glyph += 2;
                     bits = (*glyph) << left;
-                    end = temp_new;
+                    end = left + width;
                     for (x = left; (x < end) && (x < 0x18); x++) {
                         *(out++) = (bits & 0x80) ? (0xFF) : (0);
                         bits <<= 1;
@@ -38,7 +36,7 @@ s32 func_00116B98(u16 code, u8 *out) {
                     if (left >= 8) {
                     glyph++;
                     bits = (*glyph) << left;
-                    end = temp_new;
+                    end = left + width;
                     for (x = left; (x < end) && (x < 0x10); x++) {
                         *(out++) = (bits & 0x80) ? (0xFF) : (0);
                         bits <<= 1;
@@ -52,7 +50,7 @@ s32 func_00116B98(u16 code, u8 *out) {
                     glyph++;
                 } else {
                     bits = (*glyph) << left;
-                    end = temp_new;
+                    end = left + width;
                     for (x = left; (x < end) && (x < 8); x++) {
                         *(out++) = (bits & 0x80) ? (0xFF) : (0);
                         bits <<= 1;
