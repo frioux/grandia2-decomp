@@ -1,4 +1,3 @@
-/* Score 785: 2 instructions longer than the disc. */
 #include "common.h"
 
 typedef struct {
@@ -67,14 +66,14 @@ s32 func_001C6968(void) {
             count = D_00246C24;
             list = D_00246C18;
             open = D_00246C1C;
-            for (i = 0; i < count; i++, list++) {
-                if (*list == D_00246C2C && open[i] != 0) {
+            for (j = 0; j < count; list++, j++) {
+                if (*list == D_00246C2C && open[j] != 0) {
                     goto found;
                 }
             }
         done:
             if (D_00246C48 == 1) {
-                return 1;
+                goto out;
             }
             goto fail;
         } else {
@@ -92,12 +91,12 @@ s32 func_001C6968(void) {
                 dir = 4;
             }
             if (dir == 0) {
-                return 1;
+                goto out;
             }
             open = D_00246C1C;
             for (k = 0; k < 4; k++) {
                 list = D_00246C18;
-                next = D_00238628[(ScriptVarRead(1, 0x102) << 7) + k + D_00246C2C * 16 + dir * 4 - 4];
+                next = D_00238628[(dir * 4 + D_00246C2C * 16) + ((ScriptVarRead(1, 0x102) << 7) + k) - 4];
                 if (next == 0xFF) {
                     break;
                 }
@@ -123,5 +122,6 @@ s32 func_001C6968(void) {
             D_00238610 = 0;
         }
     }
+out:
     return 1;
 }
