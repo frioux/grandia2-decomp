@@ -1,0 +1,539 @@
+#include "common.h"
+
+typedef struct {
+    u32 unk0[2];
+    u32 held;
+    u32 unkC;
+    u32 pressed;
+    u32 unk14[8];
+} Pad00112348;
+
+typedef struct {
+    u8 pad0[0x4];
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    u8 pad3C[0x18];
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    s32 unk70;
+    s32 unk74;
+    s32 unk78;
+    s32 unk7C;
+    s32 unk80;
+    s32 unk84;
+    s32 unk88;
+    s32 unk8C;
+    s32 unk90;
+    s32 unk94;
+    s32 unk98;
+    u8 pad9C[0x4];
+    s32 unkA0;
+    s32 unkA4;
+    s32 unkA8;
+    s32 unkAC;
+    s32 unkB0;
+    s32 unkB4;
+    s32 unkB8;
+    s32 unkBC;
+    s32 unkC0;
+    u8 padC4[0x4];
+    f32 unkC8;
+    s32 unkCC;
+    s32 unkD0;
+    s32 unkD4;
+    s32 unkD8;
+    s32 unkDC;
+    s32 unkE0;
+    u8 padE4[0x2C];
+    s32 unk110;
+    s32 unk114;
+    u8 pad118[0x4];
+    s32 unk11C;
+    u8 pad120[0xC];
+    s32 unk12C;
+} Stats00112348;
+
+typedef struct {
+    s32 name;
+} Sheet00112348;
+
+typedef struct {
+    u8 pad0[0x48];
+    s32 count;              /* +0x48 */
+    u8 pad4C[0x28];
+    s32 unk74;
+    u8 pad78[4];
+    s32 unk7C;
+    u8 pad80[0xA0];
+    Sheet00112348 *sheet;   /* +0x120 */
+    Stats00112348 stats;    /* +0x124 */
+} Unit00112348;
+
+extern Pad00112348 D_00161808[];
+extern Unit00112348 D_00161B18[];
+extern s32 D_00164B28;
+extern s32 D_00164B2C;
+extern s32 D_00164B30;
+extern void func_0010E350(s32, s32);
+extern s32 D_00164B38;
+extern s32 D_00165B2C;
+extern s32 D_00165B30;
+extern char D_00166C58[];
+extern char D_00166C68[];
+extern char D_00166C78[];
+extern char D_00166C88[];
+extern char D_00166C98[];
+extern char D_00166CA8[];
+extern char D_00166CB8[];
+extern char D_00166CC8[];
+extern char D_00166CD8[];
+extern char D_00166CE8[];
+extern char D_00166CF8[];
+extern char D_00166D08[];
+extern char D_00166D18[];
+extern char D_00166D28[];
+extern char D_00166D38[];
+extern char D_00166D48[];
+extern char D_00166D58[];
+extern char D_00166D68[];
+extern char D_00166D78[];
+extern char D_00166D80[];
+extern char D_00166D90[];
+extern char D_00166DA0[];
+extern char D_00166DB0[];
+extern char D_00166DC0[];
+extern char D_00166DD0[];
+extern char D_00166DE0[];
+extern char D_00166DF0[];
+extern char D_00166E00[];
+extern char D_00166E10[];
+extern char D_00166E18[];
+extern char D_00166E20[];
+extern char D_00166E30[];
+extern char D_00166E40[];
+extern char D_00166E50[];
+extern char D_00166E60[];
+extern char D_00166E70[];
+extern char D_00166E80[];
+extern char D_00166E90[];
+extern char D_00166EA0[];
+extern char D_00166EB0[];
+extern char D_00166EC0[];
+extern char D_00166ED0[];
+extern char D_00166EE0[];
+extern char D_00166EF0[];
+extern char D_00166F00[];
+extern char D_00166F10[];
+extern char D_00166F20[];
+extern char D_00166F30[];
+extern char D_00166F40[];
+extern char D_00166F50[];
+extern char D_00166F60[];
+extern char D_00166F70[];
+extern char D_00166F88[];
+extern char D_00166FA0[];
+
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+#define BITS ((s32 (*)(s32, s32, s32)) *(s32 *)0x100814)
+
+/* Up and down move the cursor over LAST + 1 lines. */
+#define CURSOR(last) \
+    if (D_00161808[1].pressed & 0x10) { \
+        if (--D_00164B2C < 0) { \
+            D_00164B2C = last; \
+        } \
+    } else if (D_00161808[1].pressed & 0x20) { \
+        if (++D_00164B2C >= (last) + 1) { \
+            D_00164B2C = 0; \
+        } \
+    }
+#define STEP() \
+    step = 1.0f; \
+    if (D_00161808[1].held & 4) { \
+        step = 10.0f; \
+    } \
+    if (D_00161808[1].pressed & 0x40) { \
+        step = -step; \
+    }
+
+/* The debug menu's pages for a unit's numbers. */
+void func_00112348(void) {
+    Stats00112348 *stats;
+
+    if (D_00161808[1].pressed & 0x20000) {
+        if (--D_00164B30 < 0) {
+            D_00164B30 = 11;
+        }
+    }
+    if (D_00161808[1].pressed & 0x10000) {
+        if (++D_00164B30 >= 12) {
+            D_00164B30 = 0;
+        }
+    }
+    stats = &D_00161B18[D_00164B30].stats;
+    if (D_00164B2C == 0) {
+        if (D_00161808[1].pressed & 0x40) {
+            if (--D_00164B28 < 0) {
+                D_00164B28 = 2;
+            }
+            D_00164B2C = 0;
+        } else if (D_00161808[1].pressed & 0x80) {
+            if (++D_00164B28 >= 3) {
+                D_00164B28 = 0;
+            }
+            D_00164B2C = 0;
+        }
+    }
+    switch (D_00164B28) {
+    case 0: {
+        f32 step;
+
+        CURSOR(18) else if (D_00161808[1].pressed & 0xC0) {
+            STEP()
+            switch (D_00164B2C) {
+            case 1:
+                stats->unk4 += (s32)step;
+                break;
+            case 2:
+                stats->unkC += (s32)step * 10;
+                break;
+            case 3:
+                stats->unk10 += (s32)step * 10;
+                break;
+            case 4:
+                stats->unk14 += (s32)step * 10;
+                break;
+            case 5:
+                stats->unk18 += (s32)step * 10;
+                break;
+            case 6:
+                stats->unk1C += (s32)step * 10;
+                break;
+            case 7:
+                stats->unk20 += (s32)step * 10;
+                break;
+            case 8:
+                stats->unk24 += (s32)step;
+                break;
+            case 9:
+                stats->unk28 += (s32)step;
+                break;
+            case 10:
+                stats->unk2C += (s32)step;
+                break;
+            case 11:
+                stats->unk30 += (s32)step;
+                break;
+            case 12:
+                stats->unk34 += (s32)step;
+                break;
+            case 13:
+                stats->unk38 += (s32)step;
+                break;
+            case 14:
+                stats->unk84 += (s32)step;
+                break;
+            case 15:
+                stats->unk88 += (s32)step;
+                break;
+            case 16:
+                stats->unk8C += (s32)step;
+                break;
+            case 17:
+                stats->unk90 += (s32)step;
+                break;
+            case 18:
+                stats->unk94 += (s32)step;
+                break;
+            }
+        }
+        if (D_00164B2C == 0) {
+            func_0010E350(1, 9);
+        } else if (D_00164B2C < 10) {
+            func_0010E350(1, D_00164B2C + 10);
+        } else {
+            func_0010E350(0x15, D_00164B2C + 1);
+        }
+        PRINT(0x3000B, D_00166C58, stats->unk4);
+        PRINT(0x3000C, D_00166C68, stats->unkC);
+        PRINT(0x3000D, D_00166C78, stats->unk10);
+        PRINT(0x3000E, D_00166C88, stats->unk14);
+        PRINT(0x3000F, D_00166C98, stats->unk18);
+        PRINT(0x30010, D_00166CA8, stats->unk1C);
+        PRINT(0x30011, D_00166CB8, stats->unk20);
+        PRINT(0x30012, D_00166CC8, stats->unk24);
+        PRINT(0x30013, D_00166CD8, stats->unk28);
+        PRINT(0x17000B, D_00166CE8, stats->unk2C);
+        PRINT(0x17000C, D_00166CF8, stats->unk30);
+        PRINT(0x17000D, D_00166D08, stats->unk34);
+        PRINT(0x17000E, D_00166D18, stats->unk38);
+        PRINT(0x17000F, D_00166D28, stats->unk84);
+        PRINT(0x170010, D_00166D38, stats->unk88);
+        PRINT(0x170011, D_00166D48, stats->unk8C);
+        PRINT(0x170012, D_00166D58, stats->unk90);
+        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170013, D_00166D68, stats->unk94);
+        break;
+    }
+    case 1: {
+        f32 step;
+
+        CURSOR(11) else if (D_00161808[1].pressed & 0xC0) {
+            STEP()
+            switch (D_00164B2C) {
+            case 1:
+                stats->unkC8 += step * 0.01f;
+                break;
+            case 2:
+                stats->unkCC += (s32)step;
+                break;
+            case 3:
+                stats->unkD0 += (s32)step;
+                break;
+            case 4:
+                stats->unk110 += (s32)step;
+                break;
+            case 5:
+                stats->unk114 += (s32)step;
+                break;
+            case 6:
+                stats->unk11C += (s32)step;
+                break;
+            case 7:
+                stats->unkD4 += (s32)step;
+                break;
+            case 8:
+                stats->unkD8 += (s32)step;
+                break;
+            case 9:
+                stats->unkDC += (s32)step;
+                break;
+            case 10:
+            case 11:
+                if (0.0f < step) {
+                    if (--D_00164B38 < 0) {
+                        D_00164B38 = 7;
+                    }
+                } else {
+                    if (++D_00164B38 >= 8) {
+                        D_00164B38 = 0;
+                    }
+                }
+                break;
+            }
+        }
+        if (D_00161808[1].pressed & 4) {
+            switch (D_00164B2C) {
+            case 10:
+                stats->unk98 ^= 1 << D_00164B38;
+                break;
+            case 11:
+                stats->unkE0 ^= 1 << D_00164B38;
+                break;
+            }
+        }
+        if (D_00164B2C == 0) {
+            func_0010E350(1, 9);
+        } else if (D_00164B2C < 10) {
+            func_0010E350(1, D_00164B2C + 10);
+        } else if (D_00164B2C == 10) {
+            func_0010E350(0x15, 0xB);
+            PRINT(((0x25 - D_00164B38) << 16) | 0xC, D_00166D78);
+        } else if (D_00164B2C == 11) {
+            func_0010E350(0x15, 0xD);
+            PRINT(((0x25 - D_00164B38) << 16) | 0xE, D_00166D78);
+        }
+        PRINT(0x3000B, D_00166D80, stats->unkC8);
+        PRINT(0x3000C, D_00166D90, stats->unkCC);
+        PRINT(0x3000D, D_00166DA0, stats->unkD0);
+        PRINT(0x3000E, D_00166DB0, stats->unk110);
+        PRINT(0x3000F, D_00166DC0, stats->unk114);
+        PRINT(0x30010, D_00166DD0, stats->unk11C);
+        PRINT(0x30011, D_00166DE0, stats->unkD4);
+        PRINT(0x30012, D_00166DF0, stats->unkD8);
+        PRINT(0x30013, D_00166E00, stats->unkDC);
+        PRINT(0x17000B, D_00166E10);
+        ((void (*)(s32, s32, s32)) *(s32 *)0x100814)(0x1E000B, stats->unk98, 8);
+        PRINT(0x17000D, D_00166E18);
+        ((void (*)(s32, s32, s32)) *(s32 *)0x100814)(0x1E000D, stats->unkE0, 8);
+        break;
+    }
+    case 2:
+        if (D_00164B30 < 4) {
+            f32 step;
+
+            CURSOR(21) else if (D_00161808[1].pressed & 0xC0) {
+                STEP()
+                switch (D_00164B2C) {
+                case 1:
+                    stats->unkA0 += (s32)step;
+                    break;
+                case 2:
+                    stats->unkA4 += (s32)step;
+                    break;
+                case 3:
+                    stats->unkA8 += (s32)step;
+                    break;
+                case 4:
+                    stats->unkAC += (s32)step;
+                    break;
+                case 5:
+                    stats->unkB0 += (s32)step;
+                    break;
+                case 6:
+                    stats->unkB4 += (s32)step;
+                    break;
+                case 7:
+                    stats->unkB8 += (s32)step;
+                    break;
+                case 8:
+                    stats->unkBC += (s32)step;
+                    break;
+                case 9:
+                    stats->unkC0 += (s32)step;
+                    break;
+                case 10:
+                    stats->unk54 += (s32)step;
+                    break;
+                case 11:
+                    stats->unk6C += (s32)step;
+                    break;
+                case 12:
+                    stats->unk58 += (s32)step;
+                    break;
+                case 13:
+                    stats->unk70 += (s32)step;
+                    break;
+                case 14:
+                    stats->unk5C += (s32)step;
+                    break;
+                case 15:
+                    stats->unk74 += (s32)step;
+                    break;
+                case 16:
+                    stats->unk60 += (s32)step;
+                    break;
+                case 17:
+                    stats->unk78 += (s32)step;
+                    break;
+                case 18:
+                    stats->unk64 += (s32)step;
+                    break;
+                case 19:
+                    stats->unk7C += (s32)step;
+                    break;
+                case 20:
+                    stats->unk68 += (s32)step;
+                    break;
+                case 21:
+                    stats->unk80 += (s32)step;
+                    break;
+                }
+            }
+            if (D_00164B2C == 0) {
+                func_0010E350(1, 9);
+            } else if (D_00164B2C < 10) {
+                func_0010E350(1, D_00164B2C + 10);
+            } else {
+                func_0010E350(0x15, D_00164B2C + 1);
+            }
+            PRINT(0x3000B, D_00166E20, stats->unkA0);
+            PRINT(0x3000C, D_00166E30, stats->unkA4);
+            PRINT(0x3000D, D_00166E40, stats->unkA8);
+            PRINT(0x3000E, D_00166E50, stats->unkAC);
+            PRINT(0x3000F, D_00166E60, stats->unkB0);
+            PRINT(0x30010, D_00166E70, stats->unkB4);
+            PRINT(0x30011, D_00166E80, stats->unkB8);
+            PRINT(0x30012, D_00166E90, stats->unkBC);
+            PRINT(0x30013, D_00166EA0, stats->unkC0);
+            PRINT(0x17000B, D_00166EB0, stats->unk54);
+            PRINT(0x17000C, D_00166EC0, stats->unk6C);
+            PRINT(0x17000D, D_00166ED0, stats->unk58);
+            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x17000E, D_00166EC0, stats->unk70);
+            PRINT(0x17000F, D_00166EE0, stats->unk5C);
+            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170010, D_00166EC0, stats->unk74);
+            PRINT(0x170011, D_00166EF0, stats->unk60);
+            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170012, D_00166EC0, stats->unk78);
+            PRINT(0x170013, D_00166F00, stats->unk64);
+            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170014, D_00166EC0, stats->unk7C);
+            PRINT(0x170015, D_00166F10, stats->unk68);
+            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170016, D_00166EC0, stats->unk80);
+        } else {
+            f32 step;
+
+            CURSOR(3) else if (D_00161808[1].pressed & 0xC0) {
+                STEP()
+                switch (D_00164B2C) {
+                case 1:
+                    stats->unk12C += (s32)step;
+                    break;
+                case 2:
+                    if (step < 0.0f) {
+                        if (--D_00165B2C < 0) {
+                            D_00165B2C = 4;
+                        }
+                    } else {
+                        if (++D_00165B2C >= 5) {
+                            D_00165B2C = 0;
+                        }
+                    }
+                    break;
+                case 3:
+                    if (step < 0.0f) {
+                        if (--D_00165B30 < 0) {
+                            D_00165B30 = 5;
+                        }
+                    } else {
+                        if (++D_00165B30 >= 6) {
+                            D_00165B30 = 0;
+                        }
+                    }
+                    break;
+                }
+            }
+            if (D_00164B2C == 0) {
+                func_0010E350(1, 9);
+            } else {
+                func_0010E350(1, D_00164B2C + 10);
+            }
+            PRINT(0x3000B, D_00166F20, stats->unk12C);
+            if (D_00165B2C < 4) {
+                ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000C, D_00166F30, D_00165B2C, D_00161B18[D_00164B30].unk7C);
+            } else {
+                ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000C, D_00166F40, D_00161B18[D_00164B30].unk7C);
+            }
+            if (D_00165B30 < 5) {
+                ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000D, D_00166F50, D_00165B30, D_00161B18[D_00164B30].unk74);
+            } else {
+                ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000D, D_00166F60, D_00161B18[D_00164B30].unk74);
+            }
+        }
+        break;
+    }
+    if (D_00161B18[D_00164B30].count > 0) {
+        if (D_00164B30 < 4) {
+            PRINT(0x10008, D_00166F70, D_00164B30, D_00161B18[D_00164B30].sheet->name);
+        } else {
+            PRINT(0x10008, D_00166F70, D_00164B30, D_00161B18[D_00164B30].sheet->name);
+        }
+    } else {
+        PRINT(0x10008, D_00166F88, D_00164B30);
+    }
+    PRINT(0x30009, D_00166FA0, D_00164B28 + 1);
+}

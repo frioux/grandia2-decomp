@@ -1,3 +1,4 @@
+/* Parked: score 975. */
 #include "common.h"
 
 typedef struct {
@@ -6,20 +7,20 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0x3C];
-    u32 *unk3C;
-    u8 unk40[0x34];
     s32 unk74;
+    u8 unk40[0x34];
+    u32 *unk3C;
 } Record;
 
 typedef struct {
     u8 unk0[0x28];
-    u32 *motion;
-    u8 unk2C[4];
-    s32 unk30;
     s32 unk34;
+    u8 unk2C[4];
+    u32 *motion;
+    f32 unk40;
+    s32 unk30;
     f32 unk38;
     u8 unk3C[4];
-    f32 unk40;
     f32 unk44;
     u8 unk48[4];
     s32 unk4C;

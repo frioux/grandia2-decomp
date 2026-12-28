@@ -27,14 +27,12 @@ void func_00137438(s32 amount, Unit137438 *unit) {
     s32 hits = bar->hits;
 
     if (hits <= 0) {
-//P
         bar->total = 0;
         hits = 0;
-        bar->from_hp = unit->hp;
         bar->unkC = 0;
         bar->hits = 0;
         bar->timer = 0;
-//E
+        bar->from_hp = unit->hp;
         bar->width = (f32)(unit->max_hp - unit->hp) / (f32)unit->max_hp * 76.0f + 4.0f;
     }
     if (amount >= 0) {

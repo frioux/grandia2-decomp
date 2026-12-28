@@ -1,0 +1,254 @@
+/* Score 410: loads the menus' files, a few into one buffer, then eleven of
+ * the archive, one a frame. Same size; the register of the address in each
+ * store of a buffer, and the registers holding the two constants of the case
+ * that looks twice, differ. */
+#include "common.h"
+
+typedef struct {
+    void *block;
+    s32 size;
+} HeapEntry;
+
+typedef struct {
+    s32 count;
+    HeapEntry entries[1];
+} HeapList;
+
+extern HeapList D_0023A440;
+extern s8 D_002378BC;
+extern s32 D_00246A88;
+extern s32 D_00246A8C;
+extern s32 D_00246A90;
+extern s32 D_00246A98[11];
+extern s32 D_0023A354;
+extern s32 D_0023A398;
+extern void *D_0023A358;
+extern void *D_0023A360[];
+extern s32 D_00236E88;
+extern void *D_0023A35C;
+extern void *D_0023A364;
+extern void *D_0023A374;
+extern void *D_0023A380;
+extern void *D_0023A37C;
+extern void *D_0023A378;
+extern void *D_0023A384;
+extern void *D_0023A368;
+extern void *D_00236E6C;
+extern void *D_00236E70;
+extern void *D_00236E74;
+extern void *FieldHeapAlloc(s32 size);
+extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
+extern s32 FieldReadState(s32 read);
+extern s32 FieldReadSectors(s32 read);
+extern void *FieldReadData();
+extern s32 FieldReadFree(s32 read);
+extern void *func_00208AE0(s32 size);
+extern s32 func_001BC430(void);
+extern s32 func_001BC3B0(char *name, s32 arg1);
+
+s32 func_001BC4C8(void) {
+    s32 read;
+    void *data;
+    void *buffer;
+    s32 unused[8];
+    switch (D_002378BC) {
+        case 0:
+            D_00246A88 = (s32) func_00208AE0(0x118);
+            D_00246A8C = 0xA0;
+            D_00246A90 = 0;
+            func_001BC430();
+            D_0023A398 = (s32) func_00208AE0(0x49000);
+            D_0023A358 = func_00208AE0(0x678);
+            D_0023A360[0] = func_00208AE0(0x57C);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(D_0023A358, 0, 0x678);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(D_0023A360[0], 0, 0x57C);
+            (*(s32 (**)(s32))0x1003A4)(D_0023A354);
+            func_001BC3B0(STR_00240E80, 0xB);
+            func_001BC3B0(STR_00240E90, 0xC);
+            func_001BC3B0(STR_00240EA0, 0x15);
+            func_001BC3B0(STR_00240EB0, 1);
+            func_001BC3B0(STR_00240EC0, 9);
+            D_002378BC++;
+            break;
+        case 1:
+            D_00246A98[0] = FieldReadStart(0xA0, 0, FieldHeapAlloc);
+            D_00246A98[1] = FieldReadStart(0xA0, 1, FieldHeapAlloc);
+            D_00246A98[2] = FieldReadStart(0xA0, 2, FieldHeapAlloc);
+            D_00246A98[3] = FieldReadStart(0xA0, 3, FieldHeapAlloc);
+            D_00246A98[4] = FieldReadStart(0xA0, 4, FieldHeapAlloc);
+            D_00246A98[5] = FieldReadStart(0xA0, 5, FieldHeapAlloc);
+            D_00246A98[6] = FieldReadStart(0xA0, 6, FieldHeapAlloc);
+            D_00246A98[7] = FieldReadStart(0xA0, 7, FieldHeapAlloc);
+            D_00246A98[8] = FieldReadStart(0xA0, 8, FieldHeapAlloc);
+            D_00246A98[9] = FieldReadStart(0xA0, 9, FieldHeapAlloc);
+            D_00246A98[10] = FieldReadStart(0xA0, 10, FieldHeapAlloc);
+            D_002378BC++;
+            break;
+        case 2:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_0023A35C = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 3:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_0023A364 = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 4:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_0023A374 = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 5:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_0023A380 = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 6:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_0023A37C = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 7:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_0023A378 = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 8:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            data = FieldReadData();
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_0023A384 = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 9:
+            if (FieldReadState(D_00246A98[D_002378BC - 2]) != 2) {
+            break;
+        }
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_0023A368 = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 10:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(buffer, 0, size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_00236E6C = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 11:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(buffer, 0, size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_00236E70 = buffer;
+            D_00236E88 = size;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+        case 12:
+            read = D_00246A98[D_002378BC - 2];
+            if (FieldReadState(read) == 2) {
+            s32 size;
+            size = FieldReadSectors(read) << 11;
+            buffer = func_00208AE0(size);
+            (*(void (**)(s32 *, s32, s32))0x10199C)(buffer, 0, size);
+            data = FieldReadData(read);
+            (*(void (**)(s32 *, void *, s32))0x1007B4)(buffer, data, size >> 5);
+            FieldHeapFree(data);
+            D_00236E74 = buffer;
+            FieldReadFree(read);
+            D_002378BC++;
+        }
+            break;
+    }
+    if (D_002378BC == 0xD) {
+        D_002378BC = 0;
+        return 1;
+    }
+    return 0;
+}

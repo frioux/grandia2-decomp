@@ -1,5 +1,6 @@
-/* Score 320, same size: the order of the prologue and set-up. Needs its jump table (0x240E20). */
+/* Score 260: right length; registers and order differ. */
 /* G: 8 */
+#include "common.h"
 
 typedef struct  {
     f32 x;
@@ -80,15 +81,17 @@ extern void func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 d
 
 void func_001B9A48(s32 index, s32 label, f32 x, f32 y) {
     Member member;
+    Member *source;
     NJS_SPRITE sprite;
     NJS_TEXANIM anim = D_00240E00;
     s32 column;
     s32 row;
     sprite.ang = 0;
+    source = &D_0023A360[index];
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    ((void *(**)(void *, void *, s32)) 0x1019A0)[0](&member, &D_0023A360[index], sizeof(Member));
+    ((s32 (**)(void *, void *, s32)) 0x1019A0)[0](&member, source, sizeof(Member));
     func_001C9288(&member, 0, 0, 0, 3);
     anim.texid = label;
     for (column = 0; column < 2; column++) {

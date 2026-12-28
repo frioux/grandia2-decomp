@@ -49,9 +49,11 @@ rsync -au "$host:$dir/config/" "$repo/config/"
 rsync -au "$host:$dir/src/" "$repo/src/"
 # and drop what was deleted there (decomp.py remove), if it is as it was sent
 remote=$(ssh "$host" "cd '$dir' && find src -name '*.c'")
-printf '%s\n' "$pushed" | while read -r sum size file; do
-    if [ -n "$file" ] && ! printf '%s\n' "$remote" | grep -qxF "$file" \
-            && [ "$(cd "$repo" && cksum "$file" 2>/dev/null)" = "$sum $size $file" ]; then
+# (only the files gone there are looped over; a process per source file is slow)
+printf '%s\n' "$pushed" | THERE="$remote" awk 'BEGIN {
+        n = split(ENVIRON["THERE"], a, "\n"); for (i = 1; i <= n; i++) there[a[i]] = 1
+    } NF == 3 && !($3 in there)' | while read -r sum size file; do
+    if [ "$(cd "$repo" && cksum "$file" 2>/dev/null)" = "$sum $size $file" ]; then
         rm "$repo/$file"
     fi
 done

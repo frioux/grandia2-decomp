@@ -1,4 +1,4 @@
-/* Not matching yet: score 3605. Differences left: not analysed beyond register
+/* Not matching yet: score 1005. Differences left: not analysed beyond register
  * allocation and block layout; written for behaviour. */
 #include "common.h"
 #include "field_msg.h"
@@ -59,234 +59,324 @@ void func_001C00E0(s32 a, s32 b, s32 c);
 Member *func_001C9288(Member *member, s16 slot, s16 item, s16 column, s32 mode);
 void MsgPlaySound(s32 sound);
 
-void func_001A8248(void) {
-    s32 who = D_002372C0[0x78 / 4];
-    s32 slot = D_002372C0[0x7C / 4];
-    s32 row = D_002372C0[0x80 / 4];
-    s32 column = D_002372C0[0x84 / 4];
-    s32 mode = D_002372C0[0x88 / 4];
-    s32 id = D_002373A0[who];
-    Member *member = &D_0023A360[id];
-    Item *items = D_0023A368;
-    Set *sets = D_0023A378;
-
-    switch (D_002397EC) {
-    case 0x5000: {
-        s32 pressed = D_00239834->pressed;
-
-        if (pressed & 4) {
-            if (member->count == 0) {
-                MsgPlaySound(4);
-            } else {
-                MsgPlaySound(2);
-                slot = 0;
-                D_002397EC += 0x100;
-                func_001C00E0(0, 3, 2);
-                func_001C0000(1, 2, 1);
-                func_001C0000(2, 3, 1);
-            }
-        } else if (pressed & 2) {
-            MsgPlaySound(3);
-            D_002397EC = 0xFFFF;
-            func_001BFDD0();
-        } else {
-            if (pressed & 0x80) {
-                who++;
-            }
-            if (pressed & 0x40) {
-                who--;
-            }
-            if (who < 0) {
-                who = D_0023739C - 1;
-            }
-            if (who >= D_0023739C) {
-                who = 0;
-            }
-            if (pressed & 0xC0) {
-                if (D_0023739C < 2) {
-                    MsgPlaySound(4);
-                } else {
-                    MsgPlaySound(1);
-                    D_002373E4 |= 0x20;
-                    func_001C00E0(0, 3, 2);
-                    func_001C0000(0, 2, 1);
-                }
-            }
+void func_001A8248(void)
+{
+  s32 who = D_002372C0[0x78 / 4];
+  s32 slot = D_002372C0[0x7C / 4];
+  s32 row = D_002372C0[0x80 / 4];
+  s32 *new_var;
+  s32 column = D_002372C0[0x84 / 4];
+  s32 mode = D_002372C0[0x88 / 4];
+  s32 id = D_002373A0[who];
+  Member *member = &D_0023A360[id];
+  Item *items = D_0023A368;
+  Set *sets = D_0023A378;
+  switch (D_002397EC)
+  {
+    new_var = (s32 *) 0x246A70;
+    case 0x5000:
+    {
+      s32 pressed = D_00239834->pressed;
+      if (pressed & 4)
+      {
+        if (member->count == 0)
+        {
+          MsgPlaySound(4);
         }
-        break;
+        else
+        {
+          MsgPlaySound(2);
+          slot = 0;
+          D_002397EC += 0x100;
+          func_001C00E0(0, 3, 2);
+          func_001C0000(1, 2, 1);
+          func_001C0000(2, 3, 1);
+        }
+      }
+      else
+        if (pressed & 2)
+      {
+        MsgPlaySound(3);
+        D_002397EC = 0xFFFF;
+        func_001BFDD0();
+      }
+      else
+      {
+        if (pressed & 0x80)
+        {
+          who++;
+        }
+        if (pressed & 0x40)
+        {
+          who--;
+        }
+        if (who < 0)
+        {
+          who = D_0023739C - 1;
+        }
+        if (who >= D_0023739C)
+        {
+          who = 0;
+        }
+        if (pressed & 0xC0)
+        {
+          if (D_0023739C < 2)
+          {
+            MsgPlaySound(4);
+          }
+          else
+          {
+            MsgPlaySound(1);
+            D_002373E4 |= 0x20;
+            func_001C00E0(0, 3, 2);
+            func_001C0000(0, 2, 1);
+          }
+        }
+      }
+      break;
     }
-    case 0x5100: {
-        s32 pressed = D_00239834->pressed;
 
-        if (pressed & 4) {
-            if (mode == 0) {
-                if (*(s32 *) 0x246A70 == 0) {
-                    MsgPlaySound(4);
-                } else {
-                    MsgPlaySound(2);
-                    D_002397EC += 0x100;
-                    func_001C00E0(1, 4, 2);
-                    func_001C00E0(2, 2, 2);
-                    func_001C0000(2, 3, 1);
-                }
-            } else if (member->kind[slot] == 0) {
-                MsgPlaySound(4);
-            } else {
-                Member *result;
-
-                MsgPlaySound(3);
-                result = func_001C9288(member, slot, 0, 0, 1);
-                func_001A47E8();
-                func_001A5780(id, 4, result->count);
-                func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
-            }
-        } else if (pressed & 2) {
-            MsgPlaySound(3);
-            D_002397EC -= 0x100;
+    case 0x5100:
+    {
+      s32 pressed = D_00239834->pressed;
+      if (pressed & 4)
+      {
+        if (mode == 0)
+        {
+          if ((*((s32 *) 0x246A70)) == 0)
+          {
+            MsgPlaySound(4);
+          }
+          else
+          {
+            MsgPlaySound(2);
+            D_002397EC += 0x100;
+            func_001C00E0(1, 4, 2);
+            func_001C00E0(2, 2, 2);
+            func_001C0000(2, 3, 1);
+          }
+        }
+        else
+          if (member->kind[slot] == 0)
+        {
+          MsgPlaySound(4);
+        }
+        else
+        {
+          Member *result;
+          MsgPlaySound(3);
+          result = func_001C9288(member, slot, 0, 0, 1);
+          func_001A47E8();
+          func_001A5780(id, 4, result->count);
+          func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+        }
+      }
+      else
+        if (pressed & 2)
+      {
+        MsgPlaySound(3);
+        D_002397EC -= 0x100;
+        func_001C00E0(1, 3, 2);
+        func_001C00E0(2, 2, 2);
+        func_001C0000(0, 2, 1);
+      }
+      else
+        if (pressed & 0xC0)
+      {
+        MsgPlaySound(1);
+        if (D_00239834->pressed & 0x40)
+        {
+          mode = 0;
+        }
+        if (D_00239834->pressed & 0x80)
+        {
+          mode = 1;
+        }
+      }
+      else
+        if (pressed & 0x30)
+      {
+        if (pressed & 0x10)
+        {
+          slot--;
+        }
+        if (pressed & 0x20)
+        {
+          slot++;
+        }
+        if (slot < 0)
+        {
+          slot = member->count - 1;
+        }
+        if (slot >= member->count)
+        {
+          slot = 0;
+        }
+        MsgPlaySound(1);
+        D_002373E4 |= 0x80;
+      }
+      else
+      {
+        if (pressed & 0x10000)
+        {
+          who++;
+        }
+        if (pressed & 0x20000)
+        {
+          who--;
+        }
+        if (who < 0)
+        {
+          who = D_0023739C - 1;
+        }
+        if (who >= D_0023739C)
+        {
+          who = 0;
+        }
+        if (pressed & 0x30000)
+        {
+          if (D_0023739C < 2)
+          {
+            MsgPlaySound(4);
+          }
+          else
+          {
+            MsgPlaySound(1);
             func_001C00E0(1, 3, 2);
             func_001C00E0(2, 2, 2);
-            func_001C0000(0, 2, 1);
-        } else if (pressed & 0xC0) {
-            MsgPlaySound(1);
-            if (D_00239834->pressed & 0x40) {
-                mode = 0;
+            func_001C0000(1, 2, 1);
+            func_001C0000(2, 3, 1);
+            member = D_0023A360;
+            id = D_002373A0[who];
+            do
+            {
             }
-            if (D_00239834->pressed & 0x80) {
-                mode = 1;
+            while (0);
+            member += id;
+            if (slot < 0)
+            {
+              slot = member->count - 1;
             }
-        } else if (pressed & 0x30) {
-            if (pressed & 0x10) {
-                slot--;
+            if (slot >= member->count)
+            {
+              slot = 0;
             }
-            if (pressed & 0x20) {
-                slot++;
+            D_002373E4 |= 0x20;
+            if (member->kind[slot] != 0)
+            {
+              func_001A5618(member->kind[slot], member->value[slot]);
             }
-            if (slot < 0) {
-                slot = member->count - 1;
+            else
+            {
+              func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
             }
-            if (slot >= member->count) {
-                slot = 0;
-            }
-            MsgPlaySound(1);
-            D_002373E4 |= 0x80;
-        } else {
-            if (pressed & 0x10000) {
-                who++;
-            }
-            if (pressed & 0x20000) {
-                who--;
-            }
-            if (who < 0) {
-                who = D_0023739C - 1;
-            }
-            if (who >= D_0023739C) {
-                who = 0;
-            }
-            if (pressed & 0x30000) {
-                if (D_0023739C < 2) {
-                    MsgPlaySound(4);
-                } else {
-                    MsgPlaySound(1);
-                    func_001C00E0(1, 3, 2);
-                    func_001C00E0(2, 2, 2);
-                    func_001C0000(1, 2, 1);
-                    func_001C0000(2, 3, 1);
-                    member = D_0023A360;
-                    id = D_002373A0[who];
-                    member += id;
-                    if (slot < 0) {
-                        slot = member->count - 1;
-                    }
-                    if (slot >= member->count) {
-                        slot = 0;
-                    }
-                    D_002373E4 |= 0x20;
-                    if (member->kind[slot] != 0) {
-                        func_001A5618(member->kind[slot], member->value[slot]);
-                    } else {
-                        func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
-                    }
-                }
-            }
+          }
         }
-        break;
+      }
+      break;
     }
-    case 0x5200: {
-        s32 pressed = D_00239834->pressed;
 
-        if (pressed & 4) {
-            if (D_00246930[row][column][0] != 0xFF) {
-                MsgPlaySound(4);
-            } else {
-                s32 item = D_00246908[row];
-                Set *set = sets + ((Link *) ((u8 *) items + items[item].link))->set;
-
-                if (set->skill[column].rank == 0) {
-                    MsgPlaySound(4);
-                } else {
-                    func_001C9288(member, slot, D_00246908[row], column, 1);
-                    func_001A47E8();
-                    D_002397EC = 0x5100;
-                    MsgPlaySound(2);
-                    func_001C00E0(1, 4, 1);
-                }
-            }
-        } else if (pressed & 2) {
-            MsgPlaySound(3);
-            D_002397EC -= 0x100;
+    case 0x5200:
+    {
+      s32 pressed = D_00239834->pressed;
+      if (pressed & 4)
+      {
+        if (!(D_00246930[row][column][0] != 0xFF))
+        {
+          s32 item = D_00246908[row];
+          Set *set = sets + ((Link *) (((u8 *) items) + items[item].link))->set;
+          if (set->skill[column].rank == 0)
+          {
+            MsgPlaySound(4);
+          }
+          else
+          {
+            func_001C9288(member, slot, D_00246908[row], column, 1);
+            func_001A47E8();
+            D_002397EC = 0x5100;
+            MsgPlaySound(2);
             func_001C00E0(1, 4, 1);
-        } else {
-            s32 old;
-
-            if (pressed & 0x20) {
-                column++;
-            }
-            if (pressed & 0x10) {
-                column--;
-            }
-            if (column >= 6) {
-                column = 0;
-            }
-            if (column < 0) {
-                column = 5;
-            }
-            if (pressed & 0x30) {
-                MsgPlaySound(1);
-                D_002373E4 |= 0x80;
-            }
-            pressed = D_00239834->pressed;
-            old = row;
-            if (pressed & 0x80) {
-                row++;
-            }
-            if (pressed & 0x40) {
-                row--;
-            }
-            if (row < 0) {
-                row = *(s32 *) 0x246A70 - 1;
-            }
-            if (row >= *(s32 *) 0x246A70) {
-                row = 0;
-            }
-            if (pressed & 0xC0) {
-                if (old == row) {
-                    MsgPlaySound(4);
-                } else {
-                    MsgPlaySound(1);
-                    func_001A3FE0(D_00246908[row], 3);
-                    func_001A5818(D_00246908[row], 0, 4);
-                    func_001A5618(D_00246908[row], column);
-                    func_001C00E0(2, 2, 2);
-                    func_001C0000(2, 3, 1);
-                }
-            }
+          }
         }
-        break;
+        else
+        {
+          MsgPlaySound(4);
+        }
+      }
+      else
+        if (pressed & 2)
+      {
+        MsgPlaySound(3);
+        D_002397EC -= 0x100;
+        func_001C00E0(1, 4, 1);
+      }
+      else
+      {
+        s32 old;
+        if (pressed & 0x20)
+        {
+          column++;
+        }
+        if (pressed & 0x10)
+        {
+          column--;
+        }
+        if (column >= 6)
+        {
+          column = 0;
+        }
+        if (column < 0)
+        {
+          column = 5;
+        }
+        if (pressed & 0x30)
+        {
+          MsgPlaySound(1);
+          D_002373E4 |= 0x80;
+        }
+        pressed = D_00239834->pressed;
+        old = row;
+        if (pressed & 0x80)
+        {
+          row++;
+        }
+        if (pressed & 0x40)
+        {
+          row--;
+        }
+        if (row < 0)
+        {
+          row = (*((s32 *) 0x246A70)) - 1;
+        }
+        if (row >= (*new_var))
+        {
+          row = 0;
+        }
+        if (pressed & 0xC0)
+        {
+          if (old != row)
+          {
+            MsgPlaySound(1);
+            func_001A3FE0(D_00246908[row], 3);
+            func_001A5818(D_00246908[row], 0, 4);
+            func_001A5618(D_00246908[row], column);
+            func_001C00E0(2, 2, 2);
+            func_001C0000(2, 3, 1);
+          }
+          else
+          {
+            MsgPlaySound(4);
+          }
+        }
+      }
+      break;
     }
-    }
-    D_002372C0[0x88 / 4] = mode;
-    D_002372C0[0x78 / 4] = who;
-    D_002372C0[0x7C / 4] = slot;
-    D_002372C0[0x80 / 4] = row;
-    D_002372C0[0x84 / 4] = column;
+
+  }
+
+  D_002372C0[0x88 / 4] = mode;
+  D_002372C0[0x78 / 4] = who;
+  D_002372C0[0x7C / 4] = slot;
+  D_002372C0[0x80 / 4] = row;
+  D_002372C0[0x84 / 4] = column;
 }

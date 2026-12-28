@@ -84,3 +84,185 @@ void func_00114FF0(s32 file, s32 type) {
         D_00161898->funcs->start(D_00161898, file);
     }
 }
+
+typedef struct {
+    u32 unk0[2];
+    u32 held;
+    u32 unkC;
+    u32 pressed;
+    u32 unk14[8];
+} Pad001151D0;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    f32 x;                  /* +0x8 */
+    f32 y;                  /* +0xC */
+    f32 width;              /* +0x10 */
+    f32 height;             /* +0x14 */
+    f32 scale;              /* +0x18 */
+} Screen001151D0;
+
+typedef struct {
+    s32 file;
+    s32 type;
+} Movie001151D0;
+
+extern Pad001151D0 D_00161808[];
+extern s32 D_00164B2C;
+extern s32 D_00164B30;
+extern s32 D_00165C40;
+extern Movie001151D0 D_00167410[];
+extern Screen001151D0 D_16CBB0;
+extern char D_00167420[];
+extern char D_00167430[];
+extern char D_00167450[];
+extern char D_00167468[];
+extern char D_00167478[];
+extern char D_00167488[];
+extern char D_00167498[];
+extern char D_001674A8[];
+extern char D_001674B8[];
+extern char D_001674C8[];
+extern char D_001674D8[];
+extern void func_00114D80(void);
+extern void func_00114E50(void);
+extern void func_0010E350(s32, s32);
+
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+#define CORNER(n, px, py) \
+    ((void (*)(Player00114E50 *, s32, f32, f32, f32)) *(s32 *)0x1015EC)(D_00161898, n, px, py, D_16CBB0.scale)
+
+/* The debug menu's movie player. */
+void func_001151D0(void) {
+    f32 step;
+    s32 status;
+
+    if (D_00161808[1].pressed & 0x10) {
+        if (--D_00164B2C < 0) {
+            D_00164B2C = 8;
+        }
+    } else if (D_00161808[1].pressed & 0x20) {
+        if (++D_00164B2C >= 9) {
+            D_00164B2C = 0;
+        }
+    } else if (D_00161808[1].pressed & 0xC0) {
+        step = 1.0f;
+        if (D_00161808[1].held & 4) {
+            step = 10.0f;
+        }
+        if (D_00161808[1].pressed & 0x40) {
+            step = -step;
+        }
+        switch (D_00164B2C) {
+        case 0:
+            if (D_00161894 == 0) {
+                func_00114D80();
+            } else {
+                func_00114E50();
+            }
+            break;
+        case 1:
+            if (step < 0.0f) {
+                if (--D_00164B30 < 0) {
+                    D_00164B30 = 0;
+                }
+            } else {
+                if (++D_00164B30 > 0) {
+                    D_00164B30 = 0;
+                }
+            }
+            break;
+        case 2:
+            D_16CBB0.unk0 = (s32)((f32)D_16CBB0.unk0 + step);
+            if (D_16CBB0.unk0 < 0) {
+                D_16CBB0.unk0 = 0;
+            } else if (D_16CBB0.unk0 >= 0x100) {
+                D_16CBB0.unk0 = 0xFF;
+            }
+            break;
+        case 3:
+            D_16CBB0.unk4 = (s32)((f32)D_16CBB0.unk4 + step);
+            if (D_16CBB0.unk4 < 0) {
+                D_16CBB0.unk4 = 0;
+            } else if (D_16CBB0.unk4 >= 0x100) {
+                D_16CBB0.unk4 = 0xFF;
+            }
+            break;
+        case 4:
+            D_16CBB0.x += step;
+            break;
+        case 5:
+            D_16CBB0.y += step;
+            break;
+        case 6:
+            D_16CBB0.scale += step * 10.0f;
+            if (D_16CBB0.scale < 1.0f) {
+                D_16CBB0.scale = 1.0f;
+            }
+            break;
+        case 7:
+            D_16CBB0.width += step;
+            break;
+        case 8:
+            D_16CBB0.height += step;
+            break;
+        }
+        if (D_00161898 != 0) {
+            ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015B8)(D_00161898, D_16CBB0.unk0);
+            ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015BC)(D_00161898, D_16CBB0.unk4);
+            CORNER(0, D_16CBB0.x, D_16CBB0.y);
+            CORNER(1, D_16CBB0.x + D_16CBB0.width, D_16CBB0.y);
+            CORNER(2, D_16CBB0.x, D_16CBB0.y + D_16CBB0.height);
+            CORNER(3, D_16CBB0.x + D_16CBB0.width, D_16CBB0.y + D_16CBB0.height);
+        }
+    }
+    if (D_00161894 == 0) {
+        D_00164B2C = 0;
+    }
+    if (D_00161808[1].pressed & 4) {
+        switch (D_00164B2C) {
+        case 0:
+            if (D_00161894 == 0) {
+                func_00114D80();
+            } else {
+                func_00114E50();
+            }
+            break;
+        case 1:
+            func_00114FF0(D_00167410[D_00164B30].file, D_00167410[D_00164B30].type);
+            D_00165C40 = 1;
+            break;
+        }
+    }
+    PRINT(0x10007, D_00167420);
+    func_0010E350(1, D_00164B2C + 9);
+    if (D_00161894 == 0) {
+        PRINT(0x30009, D_00167430);
+    } else {
+        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x30009, D_00167450);
+        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000A, D_00167468, D_00164B30, D_00167410[D_00164B30].file);
+        PRINT(0x3000B, D_00167478, D_16CBB0.unk0);
+        PRINT(0x3000C, D_00167488, D_16CBB0.unk4);
+        PRINT(0x3000D, D_00167498, D_16CBB0.x);
+        PRINT(0x3000E, D_001674A8, D_16CBB0.y);
+        PRINT(0x3000F, D_001674B8, D_16CBB0.scale);
+        PRINT(0x30010, D_001674C8, D_16CBB0.width);
+        PRINT(0x30011, D_001674D8, D_16CBB0.height);
+    }
+    if (D_00161898 != 0) {
+        status = D_00161898->funcs->getStatus(D_00161898);
+        if (D_00165C40 > 0 && status == 2) {
+            if (++D_00165C40 >= 16) {
+                D_00161898->funcs->setLoop(D_00161898, 0);
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015B8)(D_00161898, D_16CBB0.unk0);
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015BC)(D_00161898, D_16CBB0.unk4);
+                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)0x1015C8)(D_00161898, D_16CBB0.x, D_16CBB0.y);
+                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)0x1015CC)(D_00161898, D_16CBB0.width, D_16CBB0.height);
+                ((void (*)(Player00114E50 *, f32)) *(s32 *)0x1015D0)(D_00161898, D_16CBB0.scale);
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015F4)(D_00161898, 1);
+                D_00165C40 = 0;
+            }
+        }
+    }
+}

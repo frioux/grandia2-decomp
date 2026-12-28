@@ -26,3 +26,36 @@ void func_00213B68(void) {
         func_00212D90();
     }
 }
+
+extern s32 D_002397F4;
+extern s32 D_00249368;
+extern s8 D_0023980D;
+extern s32 gFieldPad;
+
+extern s32 func_00212DB8(void);
+extern void func_00212D90(void);
+extern void func_00213218(void);
+extern void func_00213290(s32, s32);
+extern void func_00213AA8(s32);
+extern void func_00213D58(void);
+extern void func_00213F30(void);
+
+void func_00213BF8(void) {
+    s32 cam = func_00212DB8();
+
+    do {
+        if (D_002397F4 & 2) {
+            func_00213218();
+            break;
+        }
+        if (!(D_00249368 & 2)) {
+            func_00212D90();
+        }
+    } while (0);
+    func_00213290(gFieldPad, cam);
+    func_00213AA8(cam);
+    func_00213D58();
+    if (D_0023980D != 0 && !(D_00249368 & 2)) {
+        func_00213F30();
+    }
+}

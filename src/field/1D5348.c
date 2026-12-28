@@ -1,0 +1,56 @@
+#include "common.h"
+
+typedef struct {
+    u16 unk0;
+    s16 kind;
+    u8 pad4[8];
+    s32 unkC;
+} Obj001D5348;
+
+typedef struct {
+    u8 pad0[3];
+    u8 flags;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} Node001D5348;
+
+extern struct {
+    s32 count;
+} *D_00246D88;
+extern Obj001D5348 *func_001D5200(s32 index);
+extern s32 func_0021A4C0(s32 kind);
+extern Node001D5348 *func_0021A508(s32 kind);
+extern void func_002183D0(Node001D5348 *node, s32 arg1, s32 arg2);
+extern void func_001D23B0(Node001D5348 *node, f32 near, f32 far);
+extern void func_001D2400(Node001D5348 *node, f32 x, f32 y, f32 z);
+extern void func_001D2378(Node001D5348 *node, f32 x, f32 y);
+
+void func_001D5348(void) {
+    s32 n = D_00246D88->count;
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        Obj001D5348 *o = func_001D5200(i);
+        Node001D5348 *node;
+
+        if (o == 0) {
+            break;
+        }
+        if (o->kind < 0xF0) {
+            continue;
+        }
+        if (func_0021A4C0(o->kind) != 0) {
+            continue;
+        }
+        node = func_0021A508(o->kind);
+        node->flags |= 1;
+        func_002183D0(node, o->unkC, 1);
+        node->unk4 = 0;
+        node->unk8 = 0;
+        node->unkC = 0;
+        func_001D23B0(node, 100.0f, 500.0f);
+        func_001D2400(node, 0.0f, 0.0f, 0.0f);
+        func_001D2378(node, 1.0f, 0.0f);
+    }
+}

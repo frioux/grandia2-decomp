@@ -1,4 +1,4 @@
-/* parked, score ~1000: registers and order in the copy loop */
+/* parked, score 850: registers and order in the copy loop */
 #include "common.h"
 
 typedef struct {
@@ -25,10 +25,11 @@ extern u8 *D_0023A3D4; /* scratch memory */
 void func_0018B820(Line *line) {
     Strip strip;
     s32 i;
-
-    strip.color = (u32 *)D_0023A3D4;
+    Point *temp_new;
+    strip.color = (u32 *) D_0023A3D4;
     strip.unk8 = 0;
-    strip.point = (Point *)(D_0023A3D4 + line->count * 4);
+    temp_new = (Point *) (D_0023A3D4 + (line->count * 4));
+    strip.point = temp_new;
     for (i = 0; i < line->count; i++) {
         strip.point[i].x = line->point[i].x;
         strip.point[i].y = line->point[i].y;
@@ -36,5 +37,5 @@ void func_0018B820(Line *line) {
         strip.color[i] = 0xFFC0C0C0;
     }
     strip.count = line->count;
-    (*(void (**)(Strip *, s32, s32))0x1005D8)(&strip, strip.count - 1, 2);
+    ((void (*)()) (*((s32 *) 0x1005D8)))(&strip, strip.count - 1, 2, temp_new);
 }

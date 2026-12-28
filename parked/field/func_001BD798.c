@@ -1,4 +1,4 @@
-/* Score 3639, 24 bytes short: control flow and calls match; -16.0 is kept in a saved register where the disc loads it for each call, and the first stores are ordered differently. */
+/* Score 3625: 6 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -50,7 +50,7 @@ static inline void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) 
 }
 
 #define njSetConstantMaterial (*(void (**)(Argb *))0x100980)
-#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
 
 extern NJS_TEXANIM D_00240F80;
 extern Panel D_00237978[];
@@ -78,17 +78,18 @@ void func_001BD798(void) {
     NJS_TEXANIM anim = D_00240F80;
     NJS_POINT2COL poly;
     NJS_POINT2 points[4];
-    u32 colors[4];
     s32 tex[4];
+    u32 colors[4];
     Gradient gradient;
     Argb material;
-    Panel *panel = D_00237978;
+    Panel *panel;
     s32 i;
     s32 index;
     s32 member;
     Record *record;
 
     InitPoly(&poly, points, colors, tex);
+    panel = D_00237978;
     material.b = material.g = material.r = material.a = 1.0f;
     njSetConstantMaterial(&material);
     sprite.tlist = &D_002397D0;

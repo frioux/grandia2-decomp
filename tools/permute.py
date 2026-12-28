@@ -10,8 +10,9 @@ makes random small edits, each compiled and scored by g2score
 0 only scores the C as it is).
 
 Prints `RESULT ZERO|BETTER|NONE` with the scores, the best candidate's source
-diff, and saves it to build/permute/<binary>/<func>/best.c. Confirm a zero the
-usual way (decomp.py add / diff, make check).
+diff, and saves it to build/permute/<binary>/<func>/best.c, which is written as
+soon as anything beats the start (a run cut short leaves it; the next run keeps
+it as best.previous.c). Confirm a zero the usual way (decomp.py add / diff, make check).
 
 decomp-permuter is fetched into build/fast/vendor/ on first use. The directory
 build/permute/<binary>/<func>/ is a normal permuter directory (base.c,
@@ -59,8 +60,12 @@ def setup(binary, func, path):
     assembler = "-g" if compile_py.optimisation(text, binary.name) == "-O0" else ""
 
     d = ROOT / f"build/permute/{binary.name}/{func}"
+    # an earlier run's best stays, as best.previous.c
+    kept = [p.read_text() for p in (d / "best.c", d / "best.previous.c") if p.exists()][:1]
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
+    if kept:
+        (d / "best.previous.c").write_text(kept[0])
     (d / "base.c").write_text(strip_other_fns(csource.preprocess(text), func))
     (d / "settings.toml").write_text(f'func_name = "{func}"\ncompiler_type = "gcc"\n')
     (d / "job.json").write_text(json.dumps({"binary": binary.name, "func": func, "g": g}))
@@ -139,6 +144,23 @@ def outputs(d):
     return sorted(found)
 
 
+def save_best(d, g, base):
+    """Write the best candidate so far to best.c, so that a run cut short still
+    leaves it; returns its (score, directory), or None if nothing beats `base`."""
+    found = outputs(d)
+    if not found or found[0][0] >= base:
+        return None
+    try:
+        source = (found[0][1] / "source.c").read_text()
+        if source.rstrip().endswith("}"):       # not cut off mid-write
+            part = d / "best.c.part"
+            part.write_text(csource.with_marker(csource.clean(source), g))
+            part.replace(d / "best.c")
+    except OSError:
+        pass
+    return found[0]
+
+
 def run(d, minutes, jobs, seed_args=()):
     """Run the permuter on a set-up directory for up to `minutes`.
 
@@ -150,7 +172,8 @@ def run(d, minutes, jobs, seed_args=()):
     command = [sys.executable, "-u", str(Path(__file__).resolve()), "--permuter-main", str(d), "-j", str(jobs),
                "--stop-on-zero", "--best-only", *seed_args]
     start = time.time()
-    began = None
+    began = base = None
+    saved = 0
     try:
         with open(log, "w") as out:
             child = subprocess.Popen(command, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, start_new_session=True,
@@ -162,10 +185,13 @@ def run(d, minutes, jobs, seed_args=()):
                     now = time.time()
                     # the clock starts once the base is scored
                     if deadline is None:
-                        if "base score = " in log.read_text(errors="replace"):
-                            began, deadline = now, now + minutes * 60
+                        if m := re.search(r"base score = (\d+)", log.read_text(errors="replace")):
+                            began, deadline, base = now, now + minutes * 60, int(m.group(1))
                         elif now - start > 120:
                             deadline = now
+                    elif base is not None and now - saved >= 2:
+                        saved = now
+                        save_best(d, job["g"], base)
                     if deadline is not None and now >= deadline:
                         break
             finally:
@@ -180,16 +206,13 @@ def run(d, minutes, jobs, seed_args=()):
         raise RuntimeError(f"the permuter could not parse or compile {job['func']}:\n{text[-2000:]}")
     base = int(m.group(1))
     iterations = re.findall(r"iteration (\d+)", text)
-    best = outputs(d)
-    best = best[0] if best and best[0][0] < base else None
+    best = save_best(d, job["g"], base)
     for _, path in outputs(d)[3:]:
         shutil.rmtree(path)
     result = {"base": base, "best": best[0] if best else base, "output": None,
               "iterations": int(iterations[-1]) if iterations else 0, "seconds": time.time() - (began or start)}
     if best:
         result["output"] = best[1]
-        text = csource.with_marker(csource.clean((best[1] / "source.c").read_text()), job["g"])
-        (d / "best.c").write_text(text)
     return result
 
 

@@ -87,3 +87,60 @@ void func_00120298(Unk16D2C8 *e) {
         ((void (*)(Unk10F748 *)) *(s32 *)0x103304)(D_0016D4E0);
     }
 }
+
+typedef struct {
+    s32 state;
+    u8 unk4[0x28];
+} Slot;
+
+typedef struct {
+    u8 pad0[0x2C];
+    void *object;
+} Model001203A0;
+
+extern Slot D_0016D2C8[];
+extern Model001203A0 *D_0016D4D8;
+extern void func_00117C88(void *, s16, s16);
+extern void func_0011F7E0(Slot *);
+extern void func_0011FAC0(Slot *);
+
+/* Runs the effects in the twelve slots; the textures the two kinds share are
+ * scrolled once a frame. */
+void func_001203A0(void) {
+    Slot *slot = D_0016D2C8;
+    s32 scrolledModel = 0;
+    s32 scrolledOther = 0;
+    s32 i;
+
+    for (i = 0; i < 12; i++, slot++) {
+        if (slot->state != 0) {
+            switch (slot->state) {
+            case 1:
+                func_0011F7E0(slot);
+                if (!scrolledModel) {
+                    func_00117C88(D_0016D4D8->object, 0, -4);
+                    scrolledModel = 1;
+                }
+                break;
+            case 2:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                func_0011FAC0(slot);
+                break;
+            case 3:
+                func_00120180(slot);
+                if (!scrolledOther) {
+                    func_00117C88(D_0016D4E0, 0, 0x10);
+                    scrolledOther = 1;
+                }
+                break;
+            default:
+                slot->state = 0;
+                break;
+            }
+        }
+    }
+}

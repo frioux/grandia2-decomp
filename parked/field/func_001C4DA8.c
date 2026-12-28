@@ -1,4 +1,4 @@
-/* Score 125, same size: only where k = 0 lands against the first copy. */
+/* Score 125: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct  {
@@ -154,8 +154,8 @@ void func_001C4DA8(void) {
         k = 0;
         if (func_001C8838(member, D_00246C0C[(category << 8) + selected]) != 0) {
             Chara *source = &D_0023A360[member];
-            ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
-            ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[1], source, 0x6C);
+            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
+            ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[1], source, 0x6C);
             func_001C9288(&chara[0], 0, 0, 0, 3);
             func_001C9288(&chara[1], 0, 0, 0, 3);
             func_001C8998(&chara[0], -1, 0, 3);

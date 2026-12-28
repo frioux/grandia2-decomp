@@ -1,8 +1,9 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 1445 */
+/* score 275: the byte count is kept in another register, which shifts the allocation. */
 #include "common.h"
 
 typedef unsigned int u128 __attribute__((mode(TI)));
+
 typedef struct {
     u64 NLOOP : 15;
     u64 EOP : 1;
@@ -13,22 +14,9 @@ typedef struct {
     u64 FLG : 2;
     u64 NREG : 4;
     u64 REGS0 : 4;
-    u64 REGS1 : 4;
-    u64 REGS2 : 4;
-    u64 REGS3 : 4;
-    u64 REGS4 : 4;
-    u64 REGS5 : 4;
-    u64 REGS6 : 4;
-    u64 REGS7 : 4;
-    u64 REGS8 : 4;
-    u64 REGS9 : 4;
-    u64 REGS10 : 4;
-    u64 REGS11 : 4;
-    u64 REGS12 : 4;
-    u64 REGS13 : 4;
-    u64 REGS14 : 4;
-    u64 REGS15 : 4;
+    u64 REGS : 60;
 } GifTag;
+
 typedef struct {
     GifTag giftag0;
     u64 bitbltbuf;
@@ -42,59 +30,57 @@ typedef struct {
     GifTag giftag1;
 } LoadImage;
 
-void printf(const char *, ...);
 extern char D_003FF9A0[];
+void printf(const char *, ...);
 
-s32 sceGsSetDefLoadImage(LoadImage *sp, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h) {
-    s32 size;
+s32 sceGsSetDefLoadImage(LoadImage *lp, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h) {
+    s32 nqw = 0;
 
-    size = 0;
     switch (dpsm) {
-    case 0x00:
+    case 0:
     case 0x30:
-        size = (w * h) >> 2;
+        nqw = (w * h) >> 2;
         break;
-    case 0x01:
+    case 1:
     case 0x31:
-        size = (w * h * 3) >> 4;
+        nqw = (w * h * 3) >> 4;
         break;
-    case 0x02:
-    case 0x0A:
+    case 2:
+    case 0xA:
     case 0x32:
     case 0x3A:
-        size = (w * h) >> 3;
+        nqw = (w * h) >> 3;
         break;
     case 0x13:
     case 0x1B:
-        size = (w * h) >> 4;
+        nqw = (w * h) >> 4;
         break;
     case 0x14:
     case 0x24:
     case 0x2C:
-        size = (w * h) >> 5;
+        nqw = (w * h) >> 5;
         break;
     }
-    if (size > 0x7FFF) {
+    if (nqw > 0x7FFF) {
         printf(D_003FF9A0);
         return 0;
     }
-    *(u128 *)&sp->giftag1 = 0;
-    *(u128 *)&sp->giftag0 = 0;
-    sp->giftag0.NLOOP = 4;
-    sp->giftag0.EOP = 1;
-    sp->giftag0.NREG = 1;
-    sp->giftag0.REGS0 = 0xE;
-    sp->giftag1.NLOOP = size;
-    sp->giftag1.EOP = 1;
-    sp->giftag1.FLG = 2;
-    sp->bitbltbufaddr = 0x50;
-    sp->bitbltbuf = ((u64)dbp << 32) | ((u64)dbw << 48) | ((u64)dpsm << 56);
-    sp->trxposaddr = 0x51;
-    sp->trxpos = ((u64)x << 32) | ((u64)y << 48);
-    sp->trxregaddr = 0x52;
-    sp->trxreg = (u64)w | ((u64)h << 32);
-    sp->trxdiraddr = 0x53;
-    sp->trxdir = 0;
+    *(u128 *)&lp->giftag1 = 0;
+    *(u128 *)&lp->giftag0 = 0;
+    lp->giftag0.NLOOP = 4;
+    lp->giftag1.NLOOP = nqw;
+    lp->giftag1.EOP = 1;
+    lp->giftag0.NREG = 1;
+    lp->giftag0.REGS0 = 0xE;
+    lp->giftag1.FLG = 2;
+    lp->bitbltbuf = ((u64)dbp << 32) | ((u64)dbw << 48) | ((u64)dpsm << 56);
+    lp->bitbltbufaddr = 0x50;
+    lp->trxpos = ((u64)x << 32) | ((u64)y << 48);
+    lp->trxposaddr = 0x51;
+    lp->trxreg = (u64)w | ((u64)h << 32);
+    lp->trxregaddr = 0x52;
+    lp->trxdiraddr = 0x53;
+    lp->trxdir = 0;
     __asm__ volatile("sync");
-    return sizeof(LoadImage) >> 4;
+    return 6;
 }

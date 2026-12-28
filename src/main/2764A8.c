@@ -35,3 +35,18 @@ s32 fsFetch(u8 *source, u8 *destination, s32 size) {
     }
     return result;
 }
+
+u32 func_00276540(f32 v) {
+    s32 whole;
+    u16 low;
+    s32 hi;
+
+    whole = (low = v);
+    v -= low;
+    v *= 15.0f;
+    hi = (whole = (u16)((u16)whole << 4));
+    if (v >= 0.0f) {
+        return hi | (u16)(s32)(v + 0.5f);
+    }
+    return (u16)(hi | (s32)(v - 0.5f));
+}

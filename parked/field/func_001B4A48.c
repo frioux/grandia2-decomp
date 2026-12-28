@@ -1,4 +1,4 @@
-/* Score 1990, same size: the registers of the two animation lists and the order of the last bar's arguments differ. */
+/* Score 565: right length; the saved registers are allotted differently. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -43,7 +43,7 @@ void func_001B4A48(void) {
         anims.anim[2].texid++;
         func_001BBC70(anims.anim, 2, window.x + 280.0f, window.y + 28.0f + i * 72.0f);
         anims.anim[2].texid++;
-        func_001BBEA8(lengths.length[i][D_00246868[i]] * 12, 24, window.x + 280.0f + D_00246868[i] * 12 * (lengths.length[i][0] + 1), window.y + 28.0f + i * 72);
+        func_001BBEA8(lengths.length[i][D_00246868[i]] * 12, 24, window.x + 280.0f + D_00246868[i] * (12 * (lengths.length[i][0] + 1)), window.y + 28.0f + i * 72);
     }
     func_001BBEA8(192, 48, window.x + 8.0f, window.y + 16.0f + row * 72);
 }

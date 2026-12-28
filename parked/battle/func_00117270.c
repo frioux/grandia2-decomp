@@ -1,7 +1,8 @@
+/* Parked: score 40. */
 #include "common.h"
-#pragma nosched
 
-typedef struct {
+#pragma nosched
+typedef struct  {
     s32 width;
     s32 height;
     s32 unk8;
@@ -10,7 +11,6 @@ typedef struct {
     s32 unk14;
     s32 unk18;
 } Surface00117270;
-
 extern void func_0010C048(void *, s32, s32);
 extern s32 func_00116B98(s32, void *);
 extern void func_00116770(void *, void *, s32, s32, f32);
@@ -21,16 +21,15 @@ s32 func_00117270(u16 text, void *tex, s32 width) {
     s32 len;
     s32 size;
     Surface00117270 surface;
-
-    image = (*(void *(**)(s32))0x1017A8)(0x800);
+    image = (*((void *(**)(s32)) 0x1017A8))(0x800);
     func_0010C048(image, 0x200, 0);
-    buffer = (*(void *(**)(s32))0x1017A8)(0x240);
+    buffer = (*((void *(**)(s32)) 0x1017A8))(0x240);
     len = func_00116B98(text, buffer);
     size = len + 1;
     func_00116770(buffer, image, 0, len, 32.0f);
-    (*(s32 (**)(void *))0x101798)(buffer);
-    surface.width = size;
+    (*((s32 (**)(void *)) 0x101798))(buffer);
     surface.height = 0x20;
+    surface.width = size;
     if (width & 1) {
         surface.unk8 = width + 1;
         surface.unk10 = 1;
@@ -41,7 +40,7 @@ s32 func_00117270(u16 text, void *tex, s32 width) {
     surface.unkC = 0;
     surface.unk18 = 0x20;
     surface.unk14 = 0;
-    (*(void (**)(void *, void *, s32, Surface00117270 *))0x1008C0)(tex, image, 0x40000000, &surface);
-    (*(void (**)(void *))0x101798)(image);
+    (*((void (**)(void *, void *, s32, Surface00117270 *)) 0x1008C0))(tex, image, 0x40000000, &surface);
+    (*((void (**)(void *)) 0x101798))(image);
     return size;
 }

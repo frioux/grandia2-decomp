@@ -1,4 +1,4 @@
-/* Score 1390, same size: the order of the first sprite's set-up, and a copy of the skill pointer before the first test. */
+/* Score 1390: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct  {

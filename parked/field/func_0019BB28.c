@@ -1,3 +1,4 @@
+/* PARKED at score 265: register allocation and instruction order differ. */
 #include "common.h"
 
 f32 fabsf(f32);
@@ -15,10 +16,12 @@ void func_0019AFC8(s32 target, u8 sound, s32 on);
 
 void func_0019BB28(MotionEvent *event, s32 left, s32 right, f32 frame) {
     for (; event->frame != 0xFFFF; event++) {
-        if (fabsf((s16)event->frame - frame) < 0.01f && !(event->flags & 0xFE)) {
-            func_0019AFC8(event->side != 0 ? right : left, event->sound, ~event->flags & 1);
+        u8 side = event->side;
+
+        if ((fabsf(((s16) event->frame) - frame) < 0.01f) && (!(event->flags & 0xFE))) {
+            func_0019AFC8((side == 0) ? (left) : (right), event->sound, (~event->flags) & 1);
         }
-        if (frame + 1.0f < (s16)event->frame) {
+        if ((frame + 1.0f) < ((s16) event->frame)) {
             break;
         }
     }
