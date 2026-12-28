@@ -1,8 +1,6 @@
 #pragma nosched
 #include "common.h"
 
-/* PARKED at score 40 under `#pragma nosched`: the last two stores of the bank request are in the other order. */
-
 typedef struct {
     s32 unk0;
     s32 sound;
@@ -25,7 +23,7 @@ static inline void sendBank(s32 sound, void *source) {
     r.unk0 = 0;
     r.sound = sound;
     r.unkC = 0;
-    (*(void (**)(Request *))0x102248)(&r);
+    (*(s32 (**)(Request *))0x102248)(&r);
     (*(void (**)(void))0x102250)();
 }
 
@@ -49,7 +47,5 @@ void func_0019C808(void) {
     } while (state != 3);
     fileClose(file);
     sendBank(*(s16 *)buffer, buffer);
-    do {
-        memFree(buffer);
-    } while (0);
+    memFree(buffer);
 }
