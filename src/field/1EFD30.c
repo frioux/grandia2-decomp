@@ -1,6 +1,6 @@
 #include "common.h"
 
-void OccMiscBackwardStart(s16 *arg0) {
+void OccFrameAnimBackwardStart(s16 *arg0) {
     void *temp_v0;
     temp_v0 = (s16 *) (((u8 *) arg0) + 0x20);
     *arg0 = 1;

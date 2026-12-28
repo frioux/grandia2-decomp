@@ -25,7 +25,7 @@ void *func_0020DD80(s32);
 void OccEnd(OccEntry *);
 void func_002346A8(void *, s32, s32, s32);
 
-void OccMiscForwardStart(OccEntry *o) {
+void OccFrameAnimForwardStart(OccEntry *o) {
     OccAnim *s = (OccAnim *)((u8 *)(o) + 0x20);
     void *m = func_0020DD80(((OccAnim *)((u8 *)(o) + 0x20))->id);
     s32 first;

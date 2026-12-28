@@ -21,7 +21,7 @@ typedef struct Player {
 void *func_0020DD80(s32);
 s32 func_002346A8(void *, s32, s32);
 
-void OccMiscForward(Player *p) {
+void OccFrameAnimForward(Player *p) {
     Step *s = &p->step;
     void *m = func_0020DD80(*(s16 *)s);
 

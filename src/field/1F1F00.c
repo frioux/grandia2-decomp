@@ -49,3 +49,24 @@ void OccInterpVec(OccEntry *a, VuVec3 *out) {
     out->y = m->from[1] + m->delta.f[1] * t;
     out->z = m->from[2] + m->delta.f[2] * t;
 }
+
+#define COS(x) (*(f32 (**)(f32))0x10192C)(x)
+#define SIN(x) (*(f32 (**)(f32))0x101978)(x)
+
+/* The easing curves of a tween: 1 in and out, 2 in, 3 out. */
+f32 OccEase(s32 mode, f32 t) {
+    switch (mode) {
+    case 0:
+        break;
+    case 1:
+        t = (f32)((double)(-COS((f32)(t * 3.141592)) + 1.0f) * 0.5);
+        break;
+    case 2:
+        t = -COS((f32)(t * 1.570796)) + 1.0f;
+        break;
+    case 3:
+        t = SIN((f32)(t * 1.570796));
+        break;
+    }
+    return t;
+}
