@@ -32,11 +32,16 @@ split: $(SPLIT)
 $(SPLIT): $(BINARIES:%=config/%.yaml) $(wildcard src/*/*.c) $(wildcard config/symbol_addrs*.txt) tools/modules.py
 	$(RM) -r asm assets linker_scripts $(BUILD)/asm $(BUILD)/assets $(BUILD)/src
 	@mkdir -p $(BUILD)
-	@for b in $(BINARIES); do \
+	@# one splat per file, side by side. All they share is asm/include, whose
+	@# files each writes whole with the same contents, and nothing reads them yet.
+	@jobs=; for b in $(BINARIES); do \
 		echo "splat $$b"; \
-		python3 -m splat split config/$$b.yaml >$(BUILD)/split.$$b.log 2>&1 \
-			|| { tail -20 $(BUILD)/split.$$b.log; exit 1; }; \
-	done
+		python3 -m splat split config/$$b.yaml >$(BUILD)/split.$$b.log 2>&1 & \
+		jobs="$$jobs $$b:$$!"; \
+	done; \
+	failed=0; for j in $$jobs; do \
+		wait $${j#*:} || { echo "splat $${j%:*} failed:"; tail -20 $(BUILD)/split.$${j%:*}.log; failed=1; }; \
+	done; exit $$failed
 	@# splat labels a function that a table points to as a jump table target,
 	@# which leaves it without a symbol type
 	@sed -i 's/^jlabel func_/glabel func_/' asm/*/*.s
