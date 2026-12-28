@@ -36,6 +36,7 @@ extern void func_0015C728(Actor *);
 
 void func_0015A8C0(Actor *actor) {
     s32 mode;
+    s32 low;
 
     if (D_001656D8[0] > 0 && *actor->record == 3) {
         func_0015D9B8(actor);
@@ -52,19 +53,21 @@ void func_0015A8C0(Actor *actor) {
         }
         return;
     }
-    mode = D_00164F50.options & 0xF;
     if (!(D_00164F50.options & 0x10)) {
         func_0011A370(actor);
         func_0011A2C8(actor, 0x81);
         return;
     }
-    if (mode == 0) {
-        mode = actor->behaviour;
-        if (mode == 0) {
+    low = D_00164F50.options & 0xF;
+    if (low == 0) {
+        if (actor->behaviour == 0) {
             func_0011A370(actor);
             func_0011A2C8(actor, 0x81);
             return;
         }
+        mode = actor->behaviour;
+    } else {
+        mode = low;
     }
     if (mode == 7) {
         switch (*actor->record) {
