@@ -1,21 +1,30 @@
-/* PARKED at score 1390: the block that reads the part's flags is placed
+/* PARKED at score 1195: the block that reads the part's flags is placed
  * differently, and some registers. */
 #include "common.h"
-#include "field_debug.h"
 
-typedef struct {
+typedef struct  {
+    u8 pad0[8];
+    u32 held;
+    u32 unkC;
+    u32 pressed;
+} DebugPad;
+extern DebugPad *gFieldPad;
+extern s32 gDebugPage;
+
+inline static u64 DebugFlagBit(u64 v, s32 n) {
+    return (v >> n) & 1;
+}
+typedef struct  {
     f32 x;
     f32 y;
     f32 z;
 } Vec3;
-
-typedef struct {
+typedef struct  {
     s32 x;
     s32 y;
     s32 z;
 } Angle3;
-
-typedef struct {
+typedef struct  {
     u8 pad0[2];
     s16 unk2;
     s32 flags;
@@ -31,16 +40,14 @@ typedef struct {
     Vec3 unk54;
     f32 unk60;
 } DebugObject;
-
-typedef struct {
+typedef struct  {
     u8 pad0[8];
     f32 unk8;
     f32 unkC;
     f32 unk10;
     f32 unk14;
 } DebugMotion;
-
-typedef struct {
+typedef struct  {
     u8 pad0[2];
     s16 unk2;
     s32 flags;
@@ -51,7 +58,6 @@ typedef struct {
     u8 pad30[8];
     u16 unk38;
 } DebugPart;
-
 extern s32 D_00236AC0;
 extern s32 D_00236AC4;
 extern s32 D_00236AC8;
@@ -96,16 +102,19 @@ void DebugObjectPage(void) {
             part = (void *) 0;
         } else {
             do {
-            } while (0);
+            }
+            while (0);
             if (object->flags & 8) {
                 D_00236AD4 = 0;
             } else {
                 do {
-                } while (0);
+                }
+                while (0);
                 D_00236AD4 = 1;
             }
             do {
-            } while (0);
+            }
+            while (0);
             part = func_0021C850(object, D_00236ACC);
             if (part != ((void *) 0)) {
                 if (part->flags & 8) {
@@ -118,11 +127,13 @@ void DebugObjectPage(void) {
     }
     while (0);
     do {
-    } while (0);
+    }
+    while (0);
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             do {
-            } while (0);
+            }
+            while (0);
             D_00236AC0--;
         }
         if (gFieldPad->pressed & 0x20) {
@@ -147,7 +158,10 @@ void DebugObjectPage(void) {
                 pressed = gFieldPad->pressed;
                 if (pressed & 0x40) {
                     reset = 1;
-                    resetPart = 1;
+                    do {
+                        resetPart = 1;
+                    }
+                    while (0);
                     D_00236AC4--;
                 }
                 if (pressed & 0x80) {
@@ -217,6 +231,9 @@ void DebugObjectPage(void) {
     } else {
         part = (void *) 0;
     }
+    do {
+    }
+    while (0);
     if (reset && (object != ((void *) 0))) {
         D_00236AD4 = 1;
         if (object->flags & 8) {

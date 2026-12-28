@@ -1,4 +1,4 @@
-/* PARKED at score 1815, a copy of func_001A0908: instruction for instruction the same length; the
+/* PARKED at score 1780, a copy of func_001A0908: instruction for instruction the same length; the
  * glyph code and one address are kept in each other's registers, and the
  * glyph address is added up in another order. */
 #include "common.h"
@@ -124,7 +124,7 @@ void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
             break;
     }
     if (c >= 0x100) {
-        src = (D_00236E6C + (((c & 0xFF) - 0x20) * (total >> 3))) + ((((c & 0xF00) >> 8) + 1) * ((total >> 3) * 0xD0));
+        src = (D_00236E6C + (((c & 0xFF) - 0x20) * (total >> 3))) + (((total >> 3) * 0xD0) * (((c & 0xF00) >> 8) + 1));
     } else {
         src = D_00236E6C + ((c - 0x20) * (total >> 3));
     }
@@ -139,7 +139,8 @@ void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
     } else
         if (D_002467EC == 1) {
         do {
-        } while (0);
+        }
+        while (0);
         base = D_00236E7C;
         end = D_00236E80;
         p = (base + y) + x;
@@ -198,7 +199,10 @@ void func_001A0ED8(s32 code, s32 pitch, s32 x, s32 y) {
                 if ((p >= base) && (p < end)) {
                 do {
                     if ((c == 0x20) || ((*p) == 0)) {
-                        *p = D_0023728E;
+                        do {
+                            *p = D_0023728E;
+                        }
+                        while (0);
                     }
                 }
                 while (0);

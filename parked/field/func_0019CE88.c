@@ -1,22 +1,20 @@
-/* PARKED at score 730: structure and size match; FPU register allocation, the
+/* PARKED at score 650: structure and size match; FPU register allocation, the
  * prologue save order and the load order of D_00239DBC differ. */
 #include "common.h"
 
-typedef struct {
-    f32 x, y, z;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
 } Vector;
-
-typedef struct {
+typedef struct  {
     u8 pad0[0x38];
     Vector axis;
     f32 radius;
 } Cylinder;
-
 extern Vector D_00239DBC;
 
-#define sysSqrtf (*(f32 (**)(f32))0x101994)
-
-f32 func_00214870(f32 x); /* 1 / sqrt */
+f32 func_00214870(f32 x);
 
 void func_0019CE88(Cylinder *c, Vector *pos) {
     f32 *p;
@@ -47,13 +45,14 @@ void func_0019CE88(Cylinder *c, Vector *pos) {
     }
     while (0);
     ny = c->axis.y;
+    do {
+    }
+    while (0);
     tx = tx - x;
     nz = c->axis.z;
     dx = tx;
     dz = q[1] - z;
     dy = q[0] - y;
-    do {
-    } while (0);
     dot = ((nx * dx) + (ny * dy)) + (nz * dz);
     radius = c->radius;
     if (dot < 0.0f) {

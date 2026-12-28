@@ -1,149 +1,268 @@
-/* PARKED: score 1342 (880 bytes, the disc's size). The disc keeps the line
+/* PARKED: score 1282 (880 bytes, the disc's size). The disc keeps the line
  * count and the memcpy addresses on the stack and reloads the upper half of
  * D_00236DF8 and the 0x17 in the loop; here gcc hoists both, so the saved
  * registers differ. A version with `c` unset on the first pass scores lower
  * (1260) but is wrong. Written with `goto` for the loop it matches the loop
  * body but not the code around it. */
-#include "field_msg.h"
+#include "common.h"
 
-extern u8 D_00236DF8;  /* the text is single byte */
-extern u8 *D_00236E20; /* buffer for messages built in memory */
-extern u16 D_00236EA4; /* frames until the message closes itself */
-extern u8 *D_0023A358; /* the game's save data */
+typedef struct  {
+    s32 handle;
+    s8 state;
+    s8 type;
+    u8 attr;
+    s8 sample;
+    s16 voice;
+    s16 bank;
+    s16 volume;
+    s16 unkE;
+    s16 pan;
+    s16 unk12;
+    s16 left;
+    s16 right;
+    s32 base;
+    s32 fadeIndex;
+    s32 sound;
+    s32 gain;
+    s32 target;
+    s32 duration;
+    s32 position;
+    s32 pitch;
+    s32 doppler;
+    u8 unk3C[0x24];
+    s32 core;
+    s32 userVolume;
+} SdHandle;
+typedef struct  {
+    s8 type;
+    u8 attr;
+    s8 bank;
+    u8 sample;
+    union  {
+        u32 key;
+        struct  {
+            u16 duration;
+            s16 volume;
+        } s;
+    } u;
+} SdSound;
+typedef struct  {
+    s8 state;
+    s8 type;
+    u8 unk2;
+    u8 result;
+    s32 unk4;
+    s32 unk8;
+    s32 position;
+} SdStatus;
+extern SdSound *sdSoundTable;
+extern SdHandle *sdFindHandle(s32 handle);
+
+typedef struct  {
+    u16 id;
+    u8 flags;
+    u8 savedPortrait;
+    u8 savedWait;
+    u8 savedColor;
+    u8 unk6;
+    u8 forcedBox;
+    u8 *script;
+} MsgState;
+typedef struct  {
+    u8 state;
+    u8 unk1;
+    u16 flags;
+    u16 x;
+    u16 line;
+    u8 rect[4];
+    u8 prevX;
+    u8 prevLine;
+    u8 hasHighlight;
+    u8 choice;
+    u8 choiceCount;
+    u8 pad11[3];
+    f32 timer;
+    u8 *text;
+    u8 *scriptReturn[2];
+    u8 *choiceText;
+} MsgWindow;
+typedef struct  {
+    u8 kind;
+    u8 flags;
+    u8 unk2;
+    u8 left;
+    u8 top;
+    u8 right;
+    u8 bottom;
+    u8 pad7;
+    u16 width;
+    u8 speed;
+    u8 padB;
+} MsgBox;
+typedef struct  {
+    u8 face;
+    u8 state;
+    u8 side;
+    u8 unk3;
+    u8 loaded;
+    u8 named;
+    u16 nameLength;
+} MsgPortrait;
+typedef struct  {
+    s32 handle;
+    s32 sound;
+    s32 unk8;
+} MsgChannel;
+typedef struct  {
+    s8 used;
+    u8 flags;
+    s16 sound;
+    s8 unk4;
+    s8 unk5;
+    u16 unk6;
+} SndSlot;
+typedef struct  {
+    s32 unk0;
+    s32 unk4;
+    s32 count;
+    SndSlot *slots;
+    s32 unk10;
+    struct  {
+        s16 sound;
+        s16 unk2;
+    } voices[16];
+} SndManager;
+typedef struct  {
+    u8 pad0[8];
+    s32 held;
+    s32 unkC;
+    s32 pressed;
+} FieldPad;
+extern MsgState D_00236CC0;
+extern MsgWindow D_00236CE8;
+extern MsgChannel D_00236D28[11];
+extern MsgBox D_00236CD0[2];
+extern MsgPortrait D_00236D10[3];
+
+s32 func_00192360(s32 flag);
+SndManager *func_0019C260(void);
+s32 SndAlloc(s32 sound);
+s32 SndPlay(s32 handle, s32 sound);
+s32 SndSetVolume(s32 handle, s32 volume, s32 time);
+void SndFree(s32 handle);
+extern u8 D_00236DF8;
+extern u8 *D_00236E20;
+extern u16 D_00236EA4;
+extern u8 *D_0023A358;
 
 void MsgReset(void);
 void func_00191D90(s32 size);
 s32 func_0019EBB8(u16 code);
 void func_0019EBC8(u16 *code, s32 *left, s32 *right);
 
-void func_00196190(u8 *text, s32 length)
-{
-  u16 code;
-  u16 head = 0x8017;
-  s16 size;
-  u16 next = 0x17;
-  u8 box = 2;
-  s16 width;
-  s16 width2;
-  s32 lines;
-  s32 right;
-  u32 step;
-  s32 i;
-  u8 *p;
-  u8 c;
-  s16 top;
-  width = 0;
-  p = text;
-  i = 0;
-  width2 = 0;
-  lines = 1;
-  do
-  {
-  }
-  while (0);
-  do
-  {
-  }
-  while (0);
-  if (length > 0)
-  {
-    do
-    {
-      if (c < 0x20)
-      {
-        if (!(width & 0xF))
-        {
-          width += 4;
-        }
-        c = *p;
-        break;
-      }
-      else
-      {
-        s32 left;
-        code = p[0];
-        if (p[1] >= 0xF0)
-        {
-          p++;
-          code += (*p) << 8;
-        }
-        D_00236DF8 = func_0019EBB8(code);
-        p++;
-        func_0019EBC8(&code, &left, &right);
-        if (D_00236DF8 == 0)
-        {
-          s32 left;
-          step = (left + right) + 3;
-          if (step >= 0x1A)
-          {
-            step = 0x18;
-          }
-        }
-        else
-        {
-          s32 left;
-          step = (left + right) + 3;
-          if (step >= 0xE)
-          {
-            step = 0xE;
-          }
-        }
-        if (lines == 1)
-        {
-          width += step;
-          c = *p;
-          if (c == 0x1F)
-          {
-            if (!(width & 0xF))
-            {
-              width += 4;
-            }
-            lines = 2;
-            p++;
-            c = *p;
-          }
-          if (c == 0x17)
-          {
-            if (!(width & 0xF))
-            {
-              width += 4;
-            }
-            break;
-          }
-        }
-        else
-        {
-          c = *p;
-          width2 += step;
-          if (c == 0x17)
-          {
-            break;
-          }
-        }
-      }
-      i++;
+void func_00196190(u8 *text, s32 length) {
+    u16 code;
+    u16 head = 0x8017;
+    s16 size;
+    u16 next = 0x17;
+    u8 box = 2;
+    s16 width;
+    s16 width2;
+    s32 lines;
+    s32 right;
+    u32 step;
+    s32 i;
+    u8 *p;
+    u8 c;
+    s16 top;
+    width = 0;
+    p = text;
+    width2 = 0;
+    lines = 1;
+    i = 0;
+    do {
     }
-    while (i < length);
-  }
-  top = lines << 13;
-  do
-  {
-  }
-  while (0);
-  size = top | ((((width < width2) ? (width2) : (width)) - 1) & 0x1FFF);
-  func_00191D90(size);
-  (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E20, 0, 0x400);
-  (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20, &head, 2);
-  (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 2, &size, 2);
-  (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 4, text, length);
-  (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 4), &next, 2);
-  (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 6), &box, 1);
-  if ((D_00236CC0.id == 0xFFFF) || ((D_00236CC0.id & 0xF000) == 0xE000))
-  {
-    MsgReset();
-    D_00236CC0.script = D_00236E20;
-    D_00236CC0.id = 0xEF00;
-    D_0023A358[0x22] |= 0x80;
-    D_00236EA4 = 0x3C;
-  }
+    while (0);
+    do {
+    }
+    while (0);
+    if (length > 0) {
+        do {
+            if (c < 0x20) {
+                if (!(width & 0xF)) {
+                    width += 4;
+                }
+                c = *p;
+                break;
+            } else {
+                s32 left;
+                code = p[0];
+                if (p[1] >= 0xF0) {
+                    p++;
+                    code += (*p) << 8;
+                }
+                D_00236DF8 = func_0019EBB8(code);
+                p++;
+                func_0019EBC8(&code, &left, &right);
+                if (D_00236DF8 == 0) {
+                    s32 left;
+                    step = (left + right) + 3;
+                    if (step >= 0x1A) {
+                        step = 0x18;
+                    }
+                } else {
+                    s32 left;
+                    step = (left + right) + 3;
+                    if (step >= 0xE) {
+                        step = 0xE;
+                    }
+                }
+                if (lines == 1) {
+                    width += step;
+                    c = *p;
+                    if (c == 0x1F) {
+                        if (!(width & 0xF)) {
+                            width += 4;
+                        }
+                        lines = 2;
+                        p++;
+                        c = *p;
+                    }
+                    if (c == 0x17) {
+                        if (!(width & 0xF)) {
+                            width += 4;
+                        }
+                        break;
+                    }
+                } else {
+                    c = *p;
+                    width2 += step;
+                    if (c == 0x17) {
+                        break;
+                    }
+                }
+            }
+            i++;
+        }
+        while (i < length);
+    }
+    top = lines << 13;
+    do {
+    }
+    while (0);
+    size = top | ((((width < width2) ? (width2) : (width)) - 1) & 0x1FFF);
+    func_00191D90(size);
+    (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E20, 0, 0x400);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20, &head, 2);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 2, &size, 2);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 4, text, length);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 4), &next, 2);
+    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 6), &box, 1);
+    if ((D_00236CC0.id == 0xFFFF) || ((D_00236CC0.id & 0xF000) == 0xE000)) {
+        MsgReset();
+        D_00236CC0.script = D_00236E20;
+        D_00236CC0.id = 0xEF00;
+        D_0023A358[0x22] |= 0x80;
+        D_00236EA4 = 0x3C;
+    }
 }

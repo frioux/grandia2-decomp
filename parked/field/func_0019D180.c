@@ -1,4 +1,4 @@
-/* PARKED at score 3277: register allocation differs in the emitter loop. */
+/* PARKED at score 3032: register allocation differs in the emitter loop. */
 #include "common.h"
 
 typedef struct {
@@ -88,7 +88,7 @@ typedef struct {
 
 extern Emitters D_00237238;
 extern f32 D_00237228;
-extern f32 D_0023722C;
+extern f32 D_0023722C[];
 extern s32 D_00237230;
 extern Camera D_00239DB8;
 extern s32 D_00246748;
@@ -241,7 +241,7 @@ void func_0019D180(void) {
             x = view.x;
             y = -view.y;
             request.sound = emitter->sound;
-            z = view.z - base * (1.0f - D_0023722C);
+            z = view.z - base * (1.0f - D_0023722C[0]);
             do {
             } while (0);
             request.x = x;

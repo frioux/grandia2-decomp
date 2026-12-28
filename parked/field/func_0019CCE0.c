@@ -1,4 +1,4 @@
-/* PARKED at score 565: the same size and shape; register allocation differs. */
+/* PARKED at score 560: the same size and shape; register allocation differs. */
 #include "common.h"
 
 typedef struct  {
@@ -68,7 +68,7 @@ void func_0019CCE0(Track *track, Vec *origin) {
     } else {
         origin->x = (dx * t) + ax;
         by = dy * t;
-        origin->y = by + ay;
+        origin->y = ay + by;
         origin->z = (dz * t) + az;
     }
     bz = track->to.z + origin->z;
