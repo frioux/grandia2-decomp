@@ -95,9 +95,20 @@ void TutorialLoad(void) {
             pixels = (*(s32 *(**)(s32))0x1017A8)(0x8000);
             *pixels = 0;
             (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[0], pixels, 0x8902, 0x200, 0x20);
+//{
             tutorial->count = 5;
             tutorial->list = tutorial->textures;
             (*(s32 (**)(void *, void *, s32, s32))0x100A20)(tutorial->list, &images[0], 0xF6, 0x40800000);
+//|
+            tutorial->count = 5;
+            (*(s32 (**)(void *, void *, s32, s32))0x100A20)(tutorial->list = tutorial->textures, &images[0], 0xF6, 0x40800000);
+//|
+            tutorial->list = tutorial->textures;
+            tutorial->count = 5;
+            (*(s32 (**)(void *, void *, s32, s32))0x100A20)(tutorial->list, &images[0], 0xF6, 0x40800000);
+//|
+            (*(s32 (**)(void *, void *, s32, s32))0x100A20)((tutorial->count = 5, tutorial->list = tutorial->textures), &images[0], 0xF6, 0x40800000);
+//}
             (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[1], &images[0], 0xF7, 0x40800000);
             (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[2], &images[0], 0xF8, 0x40800000);
             (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[1], PackEntry(D_00161878, 5), 0, 0, 0);
@@ -137,10 +148,23 @@ void TutorialLoad(void) {
                     func_0014BF38(actor, actor->unk120);
                 }
             }
+//{
             tutorial->unk0 = 0;
             tutorial->unk24 = 0;
             tutorial->unk34 = 0;
             tutorial->unkA8 = tutorial->unkD8 = 0;
+//|
+            tutorial->unk34 = 0;
+            tutorial->unk0 = 0;
+            tutorial->unk24 = 0;
+            tutorial->unkA8 = tutorial->unkD8 = 0;
+//|
+            tutorial->unk34 = 0;
+            tutorial->unk0 = 0;
+            tutorial->unk24 = 0;
+            tutorial->unkA8 = 0;
+            tutorial->unkD8 = 0;
+//}
         }
     }
 }
