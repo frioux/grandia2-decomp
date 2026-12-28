@@ -7,7 +7,7 @@ typedef struct {
 } Turned;
 
 
-void func_00189988(Turned *object, f32 *x, f32 *y, f32 *z) {
+void ObjGetRotationXYZC(Turned *object, f32 *x, f32 *y, f32 *z) {
     *x = object->angle[0] * 360.0 / 65536.0;
     *y = object->angle[1] * 360.0 / 65536.0;
     *z = object->angle[2] * 360.0 / 65536.0;

@@ -8,13 +8,13 @@ void func_00189DB0(void *arg0, s32 *arg1) {
     *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
 }
 
-void func_00189DC0(void *arg0, void *arg1) {
+void ObjSetPositionD(void *arg0, void *arg1) {
     *(f32 *)((u8 *)(arg0) + 0xC) = (f32) *(f32 *)((u8 *)(arg1) + 0);
     *(f32 *)((u8 *)(arg0) + 0x10) = (f32) *(f32 *)((u8 *)(arg1) + 4);
     *(f32 *)((u8 *)(arg0) + 0x14) = (f32) *(f32 *)((u8 *)(arg1) + 8);
 }
 
-void func_00189DE0(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjSetPositionXYZD(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     *((f32 *) (((u8 *) arg0) + 0xC)) = fparg0;
     *((f32 *) (((u8 *) arg0) + 0x10)) = fparg1;
     *((f32 *) (((u8 *) arg0) + 0x14)) = fparg2;

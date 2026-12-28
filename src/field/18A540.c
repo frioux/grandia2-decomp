@@ -17,7 +17,7 @@ typedef struct {
 extern Motion *func_00216FB0(Animated *, s16);
 
 /* holds the motion on its last frame */
-void func_0018A540(Animated *object) {
+void ObjMotionHoldEndC(Animated *object) {
     Motion *motion = func_00216FB0(object, object->motion);
 
     if (motion != NULL) {

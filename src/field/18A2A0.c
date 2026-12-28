@@ -23,7 +23,7 @@ extern void func_00214738(s32);
 extern void func_002148A8(Vec4 *, Vec4 *);
 
 /* turns the object about a point, and gives it the same angles */
-void func_0018A2A0(Object18 *object, Vec *center, f32 *degrees) {
+void ObjOrbitD(Object18 *object, Vec *center, f32 *degrees) {
     Vec4 offset;
 
     offset.x = object->position.x - center->x;

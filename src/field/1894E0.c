@@ -57,7 +57,7 @@ typedef struct {
     Point moved;
 } Tracked;
 
-void func_00189608(Tracked *t, Point *to) {
+void ObjMoveToC(Tracked *t, Point *to) {
     f32 x, y, z;
 
     z = to->z;
