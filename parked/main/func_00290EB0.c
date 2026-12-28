@@ -1,4 +1,4 @@
-/* score 585: the disc does not hoist the address of the next field out of the loop. */
+/* score 300: the disc loads the next field through another copy of the address. */
 #include "common.h"
 #pragma oldas
 
@@ -9,7 +9,7 @@ typedef struct {
     s32 flags;
     s32 x;
     s32 y;
-    s64 w;
+    s32 w;
     s32 h;
     s32 title;
 } Window;
@@ -37,7 +37,9 @@ void func_00290EB0(void) {
 
     i = 1;
     if (D_0040191C != 0) {
-        if ((u16) D_003F9F20[2] & 1) {
+        if (!((u16) D_003F9F20[2] & 1)) {
+            D_0040191C = 0;
+        } else {
             func_00290E00(D_0040191C, D_003F9F20[0] / D_00401924, D_003F9F20[1] / D_00401928);
             return;
         }
@@ -46,7 +48,7 @@ void func_00290EB0(void) {
     do {
         Window *w = &D_011415D0[i];
 
-        next = D_011415D0[i].next;
+        next = w->next;
         if ((w->flags & 5) == 4) {
             w->flags |= 2;
             if (!(w->flags & 8)) {

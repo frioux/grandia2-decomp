@@ -1,4 +1,4 @@
-/* levers best, score 595. */
+/* score 625: the saves and argument copies of the prologue are in another order. */
 #include "common.h"
 
 extern s32 func_0025EE60(void *, s32, u8 *);
@@ -15,10 +15,9 @@ void func_00251AD0(u8 *font, void *text, s16 c, s16 x, s16 y) {
     s32 i;
     s32 col;
     do {
-    }
-    while (0);
-    font += func_0025EE60(text, c, size);
-    func_0025EE58(text, c);
+    } while (0);
+    func_0025EE60(text, c, size);
+    font += func_0025EE58(text, c);
     if (func_0025EE40() == 0) {
         for (i = 0; i < (size[1] * size[0]);) {
             u32 bits = *(font++);
