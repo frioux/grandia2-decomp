@@ -24,10 +24,10 @@ extern s32 D_002AF390;
 extern s32 D_002AF394;
 extern s32 D_002AF4C8;
 extern void func_00251E60(const char *);
-extern void *func_00255330(const char *, s32);
+extern void *gdFsOpen(const char *, s32);
 extern void func_00254F70(void *, s32 *);
 extern void func_00251F00(void *, s32, void *);
-extern void func_00254D90(void *);
+extern void gdFsClose(void *);
 extern s32 func_00250FC0(const char *, char *, s32 *);
 extern void *memAlloc(s32);
 extern void memFree(void *);
@@ -45,7 +45,7 @@ void func_00250DE0(void) {
     char *text;
 
     func_00251E60(STR_003FA998);
-    file = func_00255330(STR_003FA9A0, 0);
+    file = gdFsOpen(STR_003FA9A0, 0);
     if (file == 0) {
         return;
     }
@@ -53,7 +53,7 @@ void func_00250DE0(void) {
     sectors = (size + 0x7FF) >> 11;
     text = memAlloc(sectors << 11);
     func_00251F00(file, sectors, text);
-    func_00254D90(file);
+    gdFsClose(file);
     text[size] = 0;
     pos = 0;
     while (func_00250FC0(text, line, &pos) != -1) {

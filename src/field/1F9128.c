@@ -18,7 +18,7 @@ void func_001F9128(void) {
     data = (*(void *(**)(s32)) memAllocSlot)(info[1] << 11);
     while (func_00207BD8(file, info[1], data) != 0) {
     }
-    func_00254D90(file);
+    gdFsClose(file);
     func_00233D00(data);
     memFree(data);
 }

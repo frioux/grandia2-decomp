@@ -75,7 +75,7 @@ s32 FieldMapLoad(s32 map) {
             FieldMapName(map, gFieldArchiveName);
             (*(s32 (**)(char *, char *)) func_0029C1D0Slot)(gFieldArchiveName, D_002446D8);
             (*(s32 (**)(void *)) func_00255838Slot)(D_0023A350);
-            if ((*(s32 (**)(s32, char *, u8 *, s32)) func_002520E0Slot)(0x81, gFieldArchiveName, D_00247338, 9) != 0) {
+            if ((*(s32 (**)(s32, char *, u8 *, s32)) afsLoadPartitionSlot)(0x81, gFieldArchiveName, D_00247338, 9) != 0) {
                 gFieldMapWait = 30;
                 break;
             }

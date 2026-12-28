@@ -18,7 +18,7 @@ extern void *func_00251EA8(const char *, s32);
 extern void func_00254F70(void *, s32 *);
 extern s32 func_00254F88(void *);
 extern s32 func_002556F0(void *, s32, void *);
-extern void func_00254D90(void *);
+extern void gdFsClose(void *);
 extern void *memAlloc(s32);
 extern void memFree(void *);
 
@@ -47,7 +47,7 @@ s32 func_00253ED0(const char *name, void **buffer, s32 *size) {
         status = func_002556F0(mcWork.file, sectors, *buffer);
         if (status <= 0) {
         fail:
-            func_00254D90(mcWork.file);
+            gdFsClose(mcWork.file);
             memFree(*buffer);
             *buffer = 0;
             mcWork.result = -0xF8;
@@ -67,7 +67,7 @@ s32 func_00253ED0(const char *name, void **buffer, s32 *size) {
             } else {
                 r = 0;
             }
-            func_00254D90(mcWork.file);
+            gdFsClose(mcWork.file);
             mcWork.file = 0;
             mcScreenStep = 0;
             mcScreenState++;

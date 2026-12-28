@@ -20,7 +20,7 @@ void func_00252A58(void) {
 void func_00252A60(void) {
 }
 
-s32 func_00252A68(s32 arg0) {
+s32 mcFormatStart(s32 arg0) {
     s32 result;
 
     func_00252888();

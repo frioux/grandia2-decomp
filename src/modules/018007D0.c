@@ -20,9 +20,9 @@ void func_018007D0(s32 a0) {
         v10[1] = v10[2] = v10[3] = 0.0f;
         njSetConstantMaterial(((u8 *)v10));
         njFogDisable();
-        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        func_00257508(0.0f, 1.0f, 0.0f);
+        njCnkSetEasyLight(0.0f, 1.0f, 0.0f);
         njSetTexture(M(s32, v4, 0xc));
         v24 = ((*(s32 *)btlUnitsPtr) + (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 0x950 : 0));
         v20 = (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 8 : 4);

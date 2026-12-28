@@ -95,8 +95,8 @@ void func_00121D60(s32 mode, f32 amount) {
         }
         while (0);
         njCnkSetEasyMultiLightColor(slot, ((lamp->colour[0] * lamp->fade) * lamp->level) * (1.0f - (&D_16D730)->fade), ((lamp->colour[1] * lamp->fade) * lamp->level) * (1.0f - (&D_16D730)->fade), ((lamp->colour[2] * lamp->fade) * lamp->level) * (1.0f - (&D_16D730)->fade));
-        func_00257740(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
-        func_002577A8(slot, lamp->aim[0], lamp->aim[1]);
+        njCnkSetEasyMultiLightPoint(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
+        njCnkSetEasyMultiLightRange(slot, lamp->aim[0], lamp->aim[1]);
         njCnkSetEasyMultiLightSwitch(slot, 1);
     }
     njCnkSetEasyMultiLightMatrices();

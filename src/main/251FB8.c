@@ -13,7 +13,7 @@ s32 func_00251FD0(u8 *p) {
     return *(s32 *)(p + 0x14);
 }
 
-s32 func_00251FD8(u8 *p) {
+s32 afsGetSectors(u8 *p) {
     return *(s32 *)(p + 0x10);
 }
 

@@ -16,7 +16,7 @@ extern s32 D_0040A28C;
 extern s32 D_0040A290;
 
 /* Open a file of the save and start reading it. */
-s32 func_00253268(s32 slot, const char *name, void *buffer, s32 sectors) {
+s32 mcReadStart(s32 slot, const char *name, void *buffer, s32 sectors) {
     s32 cmd;
     s32 result;
     s32 port = func_002528F0(slot);

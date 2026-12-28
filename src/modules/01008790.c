@@ -97,9 +97,9 @@ void func_01008790(s32 a0) {
         v14 = v18 = v1C = 0.0f;
         njSetConstantMaterial(((u8 *)&v10));
         njSetTexture(*(s32 *)D_00108390);
-        func_00257528(0.4f, 0.2f, 0.8f);
+        njCnkSetEasyLightColor(0.4f, 0.2f, 0.8f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        func_00257508(0.0f, 0.0f, 1.0f);
+        njCnkSetEasyLight(0.0f, 0.0f, 1.0f);
         v20 = (v4 + 204);
         v8 = 0;
         for (; v8 < M(s32, v4, 0x60); v8 = (v8 + 1), v20 = (v20 + 20)) {

@@ -82,7 +82,7 @@ s32 func_0017BEB0(void) {
         request.data = (void *) file->unk4;
         request.unkC = size;
         ((s32 (**)(void *)) sdPrepare_3Slot)[0](&request);
-        (*((void (**)(FileInfo *)) func_00254D90Slot))(file);
+        (*((void (**)(FileInfo *)) gdFsCloseSlot))(file);
         for (j = 0; j < 20; j++) {
             njWaitVSync();
         }

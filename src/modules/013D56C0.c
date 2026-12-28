@@ -85,8 +85,8 @@ void func_013D56C0(s32 a0, f32 a1) {
         v18 = 0.0f;
         v1C = 0.0f;
     }
-    func_00257528((M(f32, v8, 0x14) + vC), (M(f32, v8, 0x18) + v10), (M(f32, v8, 0x1c) + v14));
+    njCnkSetEasyLightColor((M(f32, v8, 0x14) + vC), (M(f32, v8, 0x18) + v10), (M(f32, v8, 0x1c) + v14));
     njCnkSetEasyLightIntensity(((M(f32, v8, 0x10) * *(f32 *)v8) + v18), (M(f32, v8, 0x8) + v1C));
     njCalcVector(0, ((*(s32 *)btlLightPtr) + 60), ((u8 *)&v100));
-    func_00257508(v100, v104, v108);
+    njCnkSetEasyLight(v100, v104, v108);
 }

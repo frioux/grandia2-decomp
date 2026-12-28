@@ -182,12 +182,12 @@ s32 func_00109038(void) {
     }
     if (D_00161884 != 0 || ((btlOptions[0x53D] & 0x80) && (btlPads[1].held & 0x30000) == 0x30000 && (btlPads[1].pressed & 8))) {
         if (btlStartMode == 1) {
-            ((void (*)(void *)) *(s32 *)func_00251F70Slot)(btlReadFile);
+            ((void (*)(void *)) *(s32 *)afsCloseSlot)(btlReadFile);
             func_00108FA8();
             return -1;
         }
         ((void (*)(s32)) *(s32 *)sdStopSlot)(0x7E);
-        ((void (*)(void *)) *(s32 *)func_00251F70Slot)(btlReadFile);
+        ((void (*)(void *)) *(s32 *)afsCloseSlot)(btlReadFile);
         func_00114E50();
         ((void (*)(void)) *(s32 *)njReleaseTextureAllSlot)();
         func_0010F3B0();

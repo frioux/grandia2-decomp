@@ -24,10 +24,10 @@ void func_001A23F0(void) {
         for (i = 0; i < 2; i++) {
             u8 *buffer = D_0023A3D4;
             s32 file = func_00207A38(0xA1, i);
-            func_00207AB0(file, (*((s32 (**)(s32)) func_00251FD8Slot))(file), buffer);
+            func_00207AB0(file, (*((s32 (**)(s32)) afsGetSectorsSlot))(file), buffer);
             while (func_00207AF8(file) != 3) {
             }
-            (*((void (**)(s32)) func_00251F70Slot))(file);
+            (*((void (**)(s32)) afsCloseSlot))(file);
             buffer += 0xE;
             palette.count = *((u16 *) buffer);
             buffer += 2;

@@ -9,7 +9,7 @@ typedef struct {
     s32 unkC;
 } Request;
 
-#define fileOpen (*(void *(**)(s32, s32))func_00252480Slot)
+#define fileOpen (*(void *(**)(s32, s32))afsOpenSlot)
 #define memAllocFn (*(void *(**)(s32))memAllocSlot)
 
 static inline void sendBank(s32 sound, void *source) {
@@ -33,15 +33,15 @@ void func_0019C808(void) {
     do {
         file = fileOpen(0x82, 0);
     } while (file == 0);
-    size = func_00251FD8(file);
+    size = afsGetSectors(file);
     buffer = memAllocFn(size << 11);
     do {
-        func_00252610(file, size, buffer);
+        afsRead(file, size, buffer);
         do {
-            state = func_00252010(file);
+            state = afsGetState(file);
         } while (state == 2);
     } while (state != 3);
-    func_00251F70(file);
+    afsClose(file);
     sendBank(*(s16 *)buffer, buffer);
     memFree(buffer);
 }

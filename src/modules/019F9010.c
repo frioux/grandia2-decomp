@@ -37,9 +37,9 @@ void func_019F9010(s32 a0) {
         njSetTexture(M(s32, v4, 0x20));
         if (M(f32, v8, 0x4) < 1.0f) {
             njFogDisable();
-            func_00257528(1.0f, 1.0f, 1.0f);
+            njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
             njCnkSetEasyLightIntensity(0.0f, (1.0f - M(f32, v8, 0x4)));
-            func_00257508(0.0f, 1.0f, 0.0f);
+            njCnkSetEasyLight(0.0f, 1.0f, 0.0f);
             njCnkEasyDrawMotion(M(s32, v4, 0x2c), M(s32, v4, 0x30), M(f32, v4, 0x54));
             njFogEnable();
         }

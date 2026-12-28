@@ -38,10 +38,10 @@ void func_010534C0(s32 a0) {
         njSetConstantMaterial(((u8 *)v10));
         njSetTexture(M(s32, v4, 0x8));
         v20 = *(s32 *)btlLightPtr;
-        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(((M(f32, v20, 0x10) * *(f32 *)v20) / M(f32, M(s32, v4, 0xc), 0x20)), M(f32, v20, 0x8));
         njCalcVector(0, ((*(s32 *)btlLightPtr) + 60), ((u8 *)v30));
-        func_00257508(v30[0], v30[1], v30[2]);
+        njCnkSetEasyLight(v30[0], v30[1], v30[2]);
         if (M(f32, v8, 0x28) < 0.0f) {
             M(f32, M(s32, v4, 0xc), 0x8) = M(f32, v8, 0x8);
             M(f32, M(s32, v4, 0xc), 0xc) = M(f32, v8, 0xc);

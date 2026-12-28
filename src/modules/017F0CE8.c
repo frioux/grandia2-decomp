@@ -25,9 +25,9 @@ void func_017F0CE8(s32 a0) {
             njSetConstantMaterial(((u8 *)&v10));
         }
         njFogDisable();
-        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        func_00257508(0.0f, 1.0f, 0.0f);
+        njCnkSetEasyLight(0.0f, 1.0f, 0.0f);
         njSetTexture(M(s32, v20, 0x14));
         njCnkEasyDrawObject(M(s32, v20, 0xc));
         njFogEnable();
@@ -36,8 +36,8 @@ void func_017F0CE8(s32 a0) {
         func_002578B0(0.0f, -0.3f, -0.8f);
         njCnkSetEasyMultiLightSwitch(1, 1);
         njCnkSetEasyMultiLightColor(2, 0.35f, 0.3f, 0.5f);
-        func_00257740(2, (M(f32, M(s32, v20, 0x8), 0x8) + (njSin((((*(s32 *)(*(s32 *)btlFrameCountPtr)) & 127) * 0x200)) * 384.0f)), 3.2e+02f, (M(f32, M(s32, v20, 0x8), 0x10) + (njCos((((*(s32 *)(*(s32 *)btlFrameCountPtr)) & 127) * 0x200)) * 384.0f)));
-        func_002577A8(2, 64.0f, 768.0f);
+        njCnkSetEasyMultiLightPoint(2, (M(f32, M(s32, v20, 0x8), 0x8) + (njSin((((*(s32 *)(*(s32 *)btlFrameCountPtr)) & 127) * 0x200)) * 384.0f)), 3.2e+02f, (M(f32, M(s32, v20, 0x8), 0x10) + (njCos((((*(s32 *)(*(s32 *)btlFrameCountPtr)) & 127) * 0x200)) * 384.0f)));
+        njCnkSetEasyMultiLightRange(2, 64.0f, 768.0f);
         njCnkSetEasyMultiLightSwitch(2, 1);
         njCnkSetEasyMultiAmbient(0.4f, 0.4f, 0.4f);
         njCnkSetEasyMultiLightMatrices();
@@ -45,12 +45,12 @@ void func_017F0CE8(s32 a0) {
         func_00257580(3);
         njCnkSetEasyMultiLightSwitch(1, 0);
         njCnkSetEasyMultiLightColor(2, 0.1f, 0.2f, 0.5f);
-        func_00257740(2, M(f32, M(s32, v20, 0x10), 0x8), 32.0f, M(f32, M(s32, v20, 0x10), 0x10));
-        func_002577A8(2, 64.0f, 1024.0f);
+        njCnkSetEasyMultiLightPoint(2, M(f32, M(s32, v20, 0x10), 0x8), 32.0f, M(f32, M(s32, v20, 0x10), 0x10));
+        njCnkSetEasyMultiLightRange(2, 64.0f, 1024.0f);
         njCnkSetEasyMultiLightSwitch(2, 1);
         njCnkSetEasyMultiLightColor(3, 0.3f, 0.2f, 0.5f);
-        func_00257740(3, M(f32, M(s32, v20, 0x10), 0x8), -2e+02f, M(f32, M(s32, v20, 0x10), 0x10));
-        func_002577A8(3, 128.0f, 1024.0f);
+        njCnkSetEasyMultiLightPoint(3, M(f32, M(s32, v20, 0x10), 0x8), -2e+02f, M(f32, M(s32, v20, 0x10), 0x10));
+        njCnkSetEasyMultiLightRange(3, 128.0f, 1024.0f);
         njCnkSetEasyMultiLightSwitch(3, 1);
         njCnkSetEasyMultiAmbient(0.7f, 0.7f, 0.7f);
         njCnkSetEasyMultiLightMatrices();

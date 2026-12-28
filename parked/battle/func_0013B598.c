@@ -162,9 +162,9 @@ void func_0013B598(void) {
     }
     if (btlTargetMenu->kind == 0x45) {
         Texture(D_001703AC);
-        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        func_00257508(1.0f, 0.0f, 0.0f);
+        njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
         model = D_001703B8;
         spot = &btlTargetMenu->spots[btlTargetMenu->spot];
         model->y = 0.0f;
@@ -194,9 +194,9 @@ void func_0013B598(void) {
             Texture(D_001703B4);
             model = D_001703B0;
         }
-        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        func_00257508(1.0f, 0.0f, 0.0f);
+        njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
         model->x = unit->position.x + unit->offset.x;
         model->y = func_00118688(unit->id);
         model->z = unit->position.z + unit->offset.z;

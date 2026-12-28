@@ -64,7 +64,7 @@ void func_00219AF8(void) {
     if (D_0023AF5C == 0) {
         f32 *v;
         njCnkSetEasyLightIntensity(scale + (D_0023AF1E * 0.333f), D_0023AF38);
-        func_00257508(D_00249458->position[0], D_00249458->position[1], D_00249458->position[2]);
+        njCnkSetEasyLight(D_00249458->position[0], D_00249458->position[1], D_00249458->position[2]);
         if (0.0f < D_0023AF34) {
             v = (f32 *) (D_0024945C + 0x78);
         } else {
@@ -73,7 +73,7 @@ void func_00219AF8(void) {
         {
             f32 x = *(v++);
             f32 y = *(v++);
-            func_00257528(x, y, *v);
+            njCnkSetEasyLightColor(x, y, *v);
         }
         return;
     }
@@ -93,8 +93,8 @@ void func_00219AF8(void) {
         do {
             S219AF8Part *part = &((S219AF8Model *) D_0024945C)->parts[item->part];
             count++;
-            func_00257740(matrix, item->x, item->y, item->z);
-            func_002577A8(matrix, part->ry, part->rx);
+            njCnkSetEasyMultiLightPoint(matrix, item->x, item->y, item->z);
+            njCnkSetEasyMultiLightRange(matrix, part->ry, part->rx);
             njCnkSetEasyMultiLightColor(matrix, item->scale[0] * item->angle, item->scale[1] * item->angle, item->scale[2] * item->angle);
             njCnkSetEasyMultiLightSwitch(matrix, 1);
             item = item->next;

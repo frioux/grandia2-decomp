@@ -48,7 +48,7 @@ extern void func_00251E60(char *directory);
 extern void *func_00251EA8(char *name, s32 mode);
 extern void func_00254F70(void *file, s32 *size);
 extern void func_00251F00(void *file, s32 sectors, u8 *destination);
-extern void func_00254D90(void *file);
+extern void gdFsClose(void *file);
 extern s32 printf(const char *format, ...);
 extern void FlushCache(s32 mode);
 
@@ -72,7 +72,7 @@ s32 LoadProgram(s32 number, s32 argument) {
     }
     func_00254F70(file, &size);
     func_00251F00(file, (size + 0x7FF) >> 11, load);
-    func_00254D90(file);
+    gdFsClose(file);
     load = (u8 *)*slot; /* the variable is reused, as the disc's registers are */
     FlushCache(0);
     FlushCache(2);

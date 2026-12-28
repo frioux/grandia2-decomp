@@ -9,7 +9,7 @@ void func_0017B188(s32 a, s32 b, s32 c, s32 d) {
         if (func_001793F8() == 1) {
             func_00178CC0();
         }
-        if (!func_002520E0(a, b, c, d)) {
+        if (!afsLoadPartition(a, b, c, d)) {
             return;
         }
         if (func_001793F8() == 1) {

@@ -7,7 +7,7 @@ extern void func_001F8490();
 extern s32 func_001FA328();
 
 void func_00207D00(void) {
-    func_00255330();
+    gdFsOpen();
 }
 
 s32 func_00207D28(s32 arg0) {

@@ -18,7 +18,7 @@ void func_0020BBF0(s32 keep) {
     void (*close)(s32);
     file = func_00207A38(0x82, 1);
     new_var = 0;
-    sectors = (*((s32 (**)(s32)) func_00251FD8Slot))(file);
+    sectors = (*((s32 (**)(s32)) afsGetSectorsSlot))(file);
     if (keep != new_var) {
   do { } while (new_var);
         size = sectors << 11;
@@ -34,7 +34,7 @@ void func_0020BBF0(s32 keep) {
     func_00207AB0(file, sectors, buffer);
     while (func_00207AF8(file) != 3) {
     }
-    (*((void (**)(s32)) func_00251F70Slot))(file);
+    (*((void (**)(s32)) afsCloseSlot))(file);
     if (keep == new_var) {
         keep = func_00234088(buffer, size);
         ((void (*)(s32)) (*(void **) 0x101798))(buffer);

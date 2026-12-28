@@ -20,7 +20,7 @@ extern void func_00279E00(void);
 extern void iopUpdate(void);
 extern void FlushCache(s32);
 
-s32 func_00255538(File *file, s32 sectors, u8 *out) {
+s32 gdFsRead(File *file, s32 sectors, u8 *out) {
     s32 got;
     u8 *at;
     s32 n;

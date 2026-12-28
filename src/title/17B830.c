@@ -27,7 +27,7 @@ extern s32 func_001852A0();
 void func_0017B830(void) {
     Tex17B830 tex[8];
     s32 file = func_00184F48(0xA0, 0xB);
-    s32 sectors = (*(s32 (**)(s32))func_00251FD8Slot)(file);
+    s32 sectors = (*(s32 (**)(s32))afsGetSectorsSlot)(file);
     u8 *p;
     s32 i;
 
@@ -35,7 +35,7 @@ void func_0017B830(void) {
     func_00184FC0(file, sectors, D_0018BA88);
     while (func_00185008(file) != 3) {
     }
-    (*(void (**)(s32))func_00251F70Slot)(file);
+    (*(void (**)(s32))afsCloseSlot)(file);
     p = D_0018BA88;
     p += 4;
     p += *(s32 *)p + 4;

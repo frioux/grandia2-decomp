@@ -25,5 +25,5 @@ void func_001812E0(Prim1812E0 *src) {
     prim.v[14] *= titleScreenScale[titleScreenScaleIndex].top;
     prim.v[6] *= titleScreenScale[titleScreenScaleIndex].top;
     prim.v[17] *= titleScreenScale[titleScreenScaleIndex].top;
-    (*(void (**)(Prim1812E0 *))func_00258A78Slot)(&prim);
+    (*(void (**)(Prim1812E0 *))njDrawScrollSlot)(&prim);
 }

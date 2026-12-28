@@ -27,7 +27,7 @@ void FieldBattleLoadTick(void) {
 
         if (state == 1) {
             D_0023944C = state;
-            func_00254D90(D_002471DC);
+            gdFsClose(D_002471DC);
         } else if (state != 2) {
             func_002556F0(D_002471DC, D_002471E4, 0x108000);
         }

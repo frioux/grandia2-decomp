@@ -87,9 +87,9 @@ void func_001207F8(void) {
             njSetTexture(ghost->object->texture);
         }
         if (ghost->flags & 1) {
-            func_00257528(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
+            njCnkSetEasyLightColor(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
             njCnkSetEasyLightIntensity(0.0f, 1.0f);
-            func_00257508(0.0f, 0.0f, 1.0f);
+            njCnkSetEasyLight(0.0f, 0.0f, 1.0f);
             njCnkEasyDrawMotion(ghost->object->model, ghost->motion, ghost->frame);
             DrawViewSet(0);
         } else {

@@ -11,7 +11,7 @@ s32 DebugLoadFile(char *name) {
     s32 data;
 
     func_00254CD0(D_0023D4E0);
-    file = (*(s32 (**)(char *, s32))func_00255330Slot)(name, 0);
+    file = (*(s32 (**)(char *, s32))gdFsOpenSlot)(name, 0);
     if (file == 0) {
         return 0;
     }
@@ -19,8 +19,8 @@ s32 DebugLoadFile(char *name) {
         (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, info);
         func_00254F60(file, &info[1]);
         data = memAlloc(info[1] << 11);
-        func_00255538(file, info[1], data);
-        func_00254D90(file);
+        gdFsRead(file, info[1], data);
+        gdFsClose(file);
         func_00254CD0(D_0023D4F0);
     }
     return data;
@@ -32,7 +32,7 @@ s32 func_001815F0(char *name) {
     s32 data;
 
     func_00254CD0(D_0023D4E0);
-    file = (*(s32 (**)(char *, s32))func_00255330Slot)(name, 0);
+    file = (*(s32 (**)(char *, s32))gdFsOpenSlot)(name, 0);
     if (file == 0) {
         return 0;
     }
@@ -40,8 +40,8 @@ s32 func_001815F0(char *name) {
         (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, info);
         func_00254F60(file, &info[1]);
         data = memAlloc(info[1] << 11);
-        func_00255538(file, info[1], data);
-        func_00254D90(file);
+        gdFsRead(file, info[1], data);
+        gdFsClose(file);
         func_00254CD0(D_0023D4F0);
     }
     return data;

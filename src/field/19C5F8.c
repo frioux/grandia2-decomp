@@ -193,7 +193,7 @@ s32 func_0019C648(void) {
         func_00254F60(file, &sectors);
         data = (*((s16 *(**)(s32)) memAllocSlot))(sectors << 11);
         func_00207BD8(file, sectors, data);
-        func_00254D90(file);
+        gdFsClose(file);
         r.sound = *data;
         r.unk0 = 0;
         r.source.data = data; /* through a union, or the stores come out in another order */

@@ -266,11 +266,11 @@ void func_00132948(Group00132948 *group) {
     (*(void (**)(void *))njSetTextureSlot)(D_00161AC8);
     njPushMatrixEx();
     njMultiMatrix(0, D_00164E58);
-    func_00257528((f32)(D_001655E8.colour[0] >> 16) * 0.00390625f,
+    njCnkSetEasyLightColor((f32)(D_001655E8.colour[0] >> 16) * 0.00390625f,
                                           (f32)(D_001655E8.colour[1] >> 8) * 0.00390625f,
                                           (f32)D_001655E8.colour[2] * 0.00390625f);
     njCnkSetEasyLightIntensity(0.0f, 1.0f);
-    func_00257508(0.0f, 0.5f, 0.5f);
+    njCnkSetEasyLight(0.0f, 0.5f, 0.5f);
     piece = group->pieces;
     if (group->kind == 1) {
         model = D_0016F550;

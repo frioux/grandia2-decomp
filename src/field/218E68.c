@@ -44,9 +44,9 @@ void func_00218E68(void) {
     func_002148A8(&v, &v);
     y = v.y;
     z = v.z;
-    func_00257508(v.x, y, z);
+    njCnkSetEasyLight(v.x, y, z);
     njCnkSetEasyLightIntensity(D_0023AF34, D_0023AF38);
-    func_00257528(D_0023AF40, D_0023AF44, D_0023AF48);
+    njCnkSetEasyLightColor(D_0023AF40, D_0023AF44, D_0023AF48);
     x = D_0023AF40 * D_0023AF38;
     y = D_0023AF44 * D_0023AF38;
     z = D_0023AF48 * D_0023AF38;

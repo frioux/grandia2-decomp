@@ -71,7 +71,7 @@ loop_1:
             var_s5 = FieldHeapAlloc(sp4 << 0xB, sp4);
         }
         temp_s0 = func_00207BD8(temp_v0, sp4, var_s5);
-        (*(s32 (**)())func_00254D90Slot)(temp_v0);
+        (*(s32 (**)())gdFsCloseSlot)(temp_v0);
         if (temp_s0 == 0) {
             temp_s6 = var_s5 + (*(s32 *)(sp + 0x0));
             var_s1 = var_s5;

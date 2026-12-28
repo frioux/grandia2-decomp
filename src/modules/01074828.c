@@ -15,9 +15,9 @@ void func_01074828(s32 a0) {
     }
     njFogDisable();
     if (((M(s32, v4, 0xc8) == 1) || (M(s32, v4, 0xc8) == 2))) {
-        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        func_00257508(0.0f, -1.0f, 0.0f);
+        njCnkSetEasyLight(0.0f, -1.0f, 0.0f);
         if (M(s32, v4, 0xc8) == 1) {
             njSetTexture(M(s32, v4, 0x70));
             M(f32, M(s32, v4, 0x74), 0x8) = (M(f32, a0, 0x80) + M(f32, a0, 0x98));

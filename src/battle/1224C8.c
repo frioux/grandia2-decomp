@@ -33,10 +33,10 @@ void func_001224C8(void) {
     Light00122550 *c = &btlLight;
     Vec3 v;
 
-    func_00257528(1.0f, 1.0f, 1.0f);
+    njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
     njCnkSetEasyLightIntensity(0.0f, c->fade);
     (*(s32 (**)(s32, Vec3 *, Vec3 *))njCalcVectorSlot)(0, &c->unk3C, &v);
-    func_00257508(v.x, v.y, v.z);
+    njCnkSetEasyLight(v.x, v.y, v.z);
 }
 
 typedef struct {
@@ -96,8 +96,8 @@ void func_00122550(void) {
         njCnkSetEasyMultiLightColor(slot, lamp->colour[0] * lamp->fade * lamp->level,
                                                    lamp->colour[1] * lamp->fade * lamp->level,
                                                    lamp->colour[2] * lamp->fade * lamp->level);
-        func_00257740(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
-        func_002577A8(slot, lamp->aim[0], lamp->aim[1]);
+        njCnkSetEasyMultiLightPoint(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
+        njCnkSetEasyMultiLightRange(slot, lamp->aim[0], lamp->aim[1]);
         njCnkSetEasyMultiLightSwitch(slot, 1);
     }
     njCnkSetEasyMultiLightMatrices();

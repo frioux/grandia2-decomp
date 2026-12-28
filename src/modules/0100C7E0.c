@@ -64,13 +64,13 @@ void func_0100C7E0(s32 a0) {
         njColorBlendingMode(1, 6);
     }
     njFogEnable();
-    func_00257528(1.5f, 0.8f, 0.2f);
+    njCnkSetEasyLightColor(1.5f, 0.8f, 0.2f);
     njCnkSetEasyLightIntensity(1.2f, 0.1f);
     *(s32 *)&v30[0] = 0;
     v30[1] = 1.0f;
     *(s32 *)&v30[2] = 0;
     njCalcVector(0, ((u8 *)v30), ((u8 *)v40));
-    func_00257508(v40[0], v40[1], v40[2]);
+    njCnkSetEasyLight(v40[0], v40[1], v40[2]);
     v8 = (v4 + 0x13c);
     v50 = 0;
     for (; v50 < 0x100; v50 = (v50 + 1), v8 = (v8 + 32)) {

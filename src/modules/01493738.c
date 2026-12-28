@@ -8,9 +8,9 @@ void func_01493738(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = (a0 + 0x3e1c);
-    func_00257528(1.0f, 1.0f, 1.0f);
+    njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
     njCnkSetEasyLightIntensity(0.0f, 1.0f);
-    func_00257508(0.0f, 1.0f, 0.0f);
+    njCnkSetEasyLight(0.0f, 1.0f, 0.0f);
     v8 = 0;
     while (v8 < 240) {
         if (0.0f < *(f32 *)v4) {

@@ -289,7 +289,7 @@ void func_011C3E20(s32 a0, s32 a1)
       njCnkSetEasyMultiLightSwitch(1, 0);
       njCnkSetEasyMultiLightSwitch(2, 1);
       njCnkSetEasyMultiLightSwitch(3, 1);
-      func_00257740(2, ((struct 
+      njCnkSetEasyMultiLightPoint(2, ((struct 
       {
         u8 pad[0x8];
         f32 v;
@@ -302,7 +302,7 @@ void func_011C3E20(s32 a0, s32 a1)
         u8 pad[0x10];
         f32 v;
       } *) v8)->v + (v18 * 4096.0f));
-      func_00257740(3, ((struct 
+      njCnkSetEasyMultiLightPoint(3, ((struct 
       {
         u8 pad[0x8];
         f32 v;
@@ -317,8 +317,8 @@ void func_011C3E20(s32 a0, s32 a1)
       } *) v8)->v - (v18 * 4096.0f));
       njCnkSetEasyMultiLightColor(2, v4C, v4C, v4C);
       njCnkSetEasyMultiLightColor(3, v4C, v4C, v4C);
-      func_002577A8(2, 8192.0f, 8192.0f);
-      func_002577A8(3, 8192.0f, 8192.0f);
+      njCnkSetEasyMultiLightRange(2, 8192.0f, 8192.0f);
+      njCnkSetEasyMultiLightRange(3, 8192.0f, 8192.0f);
       njCnkSetEasyMultiAmbient(0.5f, 0.5f, 0.5f);
       njCnkSetEasyMultiLightMatrices();
       njSetTexture(((struct 

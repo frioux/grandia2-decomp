@@ -16,7 +16,7 @@ typedef struct {
 } O;
 extern E sndBgmChannels[];
 
-void func_00252610(O *o, s32 arg1, s32 arg2) {
+void afsRead(O *o, s32 arg1, s32 arg2) {
     o->state = 2;
     if (arg2 != 0) {
         func_002556F0(sndBgmChannels[o->index].stream);

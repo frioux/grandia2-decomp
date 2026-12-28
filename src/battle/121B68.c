@@ -29,14 +29,14 @@ extern u8 D_00164B8C[];
 void DrawViewSet(s32 mode) {
     f32 out[3];
 
-    func_00257528(btlLight.x, btlLight.y, btlLight.z);
+    njCnkSetEasyLightColor(btlLight.x, btlLight.y, btlLight.z);
     if (mode == 1) {
         njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale, btlLight.unk8);
     } else {
         njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale * D_0016D724, btlLight.unk8);
     }
     njCalcVector(0, D_00164B8C, out);
-    func_00257508(out[0], out[1], out[2]);
+    njCnkSetEasyLight(out[0], out[1], out[2]);
 }
 
 /* DrawViewSet with the second value taken part of the way to two minus itself. */
@@ -44,7 +44,7 @@ void DrawViewSetBlend(s32 mode, f32 t) {
     f32 out[3];
     f32 second;
 
-    func_00257528(btlLight.x, btlLight.y, btlLight.z);
+    njCnkSetEasyLightColor(btlLight.x, btlLight.y, btlLight.z);
     second = (2.0f - btlLight.unk8) * t + btlLight.unk8;
     if (mode == 1) {
         njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale, second);
@@ -52,5 +52,5 @@ void DrawViewSetBlend(s32 mode, f32 t) {
         njCnkSetEasyLightIntensity(btlLight.unk10 * btlLight.scale * D_0016D724, second);
     }
     njCalcVector(0, D_00164B8C, out);
-    func_00257508(out[0], out[1], out[2]);
+    njCnkSetEasyLight(out[0], out[1], out[2]);
 }

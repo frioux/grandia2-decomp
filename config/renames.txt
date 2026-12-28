@@ -974,3 +974,23 @@ title D_00189F20 titleTextTexList the texture list of the text the title menu re
 title D_0018BA8C titleTextWork the text renderer's working memory
 ending D_0017FBC0 endingSndManager the ending program's sound manager, the same layout as the field's
 ending D_0017FAB0 endingFade the ending's fade
+all func_00252480 afsOpen opens an entry of an AFS partition and returns a file handle (callers pass partition and entry)
+all func_00251F70 afsClose closes a file of afsOpen
+all func_00252610 afsRead starts reading a file of afsOpen (sectors into a buffer)
+all func_00252010 afsGetState the state of that read, 3 when it is done
+all func_00251FD8 afsGetSectors the size in sectors, which callers allocate the buffer with
+all func_002520E0 afsLoadPartition reads the table of an AFS archive into one of the partitions
+all func_00255330 gdFsOpen opens a file of the disc by name, as the Dreamcast GD filesystem call of the same shape
+all func_00255538 gdFsRead reads sectors of a gdFsOpen file
+all func_00254D90 gdFsClose closes it
+all func_00257508 njCnkSetEasyLight stores the easy light's direction, callers pass (0, 0, 1)
+all func_00257528 njCnkSetEasyLightColor stores three floats that callers pass a colour to
+all func_002578F0 njCnkSetSimpleLight the simple drawer's counterpart of njCnkSetEasyLight, by the same address order
+all func_00257910 njCnkSetSimpleLightColor the counterpart of njCnkSetEasyLightColor
+all func_00257930 njCnkSetSimpleLightIntensity the counterpart of njCnkSetEasyLightIntensity (two floats)
+all func_00257740 njCnkSetEasyMultiLightPoint writes one multi light's position, 0 writes all
+all func_002577A8 njCnkSetEasyMultiLightRange writes one multi light's two range floats, 0 writes all
+all func_00258A78 njDrawScroll draws the cells of a scroll sheet, between the Ninja draw functions in name order
+all func_00252A10 mcCheckSync sceMcSync without waiting
+all func_00252A68 mcFormatStart starts formatting a card with sceMcFormat
+all func_00253268 mcReadStart opens a card file and starts reading sectors of it

@@ -31,7 +31,7 @@ void func_0017B688(void) {
     s32 i;
     for (i = 0; i < 7; i++) {
         s32 file = func_00184F48(0xA0, i + 4);
-        s64 sectors = (*((s64 (**)(s32)) func_00251FD8Slot))(file);
+        s64 sectors = (*((s64 (**)(s32)) afsGetSectorsSlot))(file);
         u8 *p;
         s32 flags;
         s16 w;
@@ -40,7 +40,7 @@ void func_0017B688(void) {
         func_00184FC0(file, sectors, buffers[i]);
         while (func_00185008(file) != 3) {
         }
-        (*((void (**)(s32)) func_00251F70Slot))(file);
+        (*((void (**)(s32)) afsCloseSlot))(file);
         p = buffers[i];
         p += 0x18;
         flags = *((s32 *) p);

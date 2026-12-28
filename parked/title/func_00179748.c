@@ -36,12 +36,12 @@ extern u8 *func_00185278();
 extern s32 func_001852A0();
 
 #define MEMSET (*(void (**)(u8 *, s32, s32))memsetSlot)
-#define SECTORS (*(long (**)(s32))func_00251FD8Slot)
+#define SECTORS (*(long (**)(s32))afsGetSectorsSlot)
 #define WAIT(file)                             \
     do {                                       \
         njWaitVSync();        \
     } while (func_00185008(file) != 3);        \
-    (*(void (**)(s32))func_00251F70Slot)(file)
+    (*(void (**)(s32))afsCloseSlot)(file)
 
 void func_00179748(void) {
     u8 unused[0x20];

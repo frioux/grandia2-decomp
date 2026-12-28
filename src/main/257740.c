@@ -11,7 +11,7 @@ typedef struct {
 
 extern Light njCnkMultiLights[];
 
-void func_00257740(s32 i, f32 x, f32 y, f32 z) {
+void njCnkSetEasyMultiLightPoint(s32 i, f32 x, f32 y, f32 z) {
     s32 j;
 
     if (i == 0) {

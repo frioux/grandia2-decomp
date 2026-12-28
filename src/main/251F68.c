@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00254D90(s32);
+extern void gdFsClose(s32);
 
 void func_00251F68(void) {
 }
@@ -18,9 +18,9 @@ typedef struct {
 } O;
 extern E sndBgmChannels[];
 
-void func_00251F70(O *o) {
+void afsClose(O *o) {
     if (o != 0) {
-        func_00254D90(sndBgmChannels[o->index].unk38);
+        gdFsClose(sndBgmChannels[o->index].unk38);
         o->unk0 = 0;
     }
 }

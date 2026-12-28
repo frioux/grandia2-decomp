@@ -26,9 +26,9 @@ void func_01061220(s32 a0) {
     njSetTexture(M(s32, v4, 0x20));
     if (M(s32, v4, 0x24) > 0) {
         v8 = (v4 + 36);
-        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
-        func_00257508(0.0f, -1.0f, 0.0f);
+        njCnkSetEasyLight(0.0f, -1.0f, 0.0f);
         M(f32, M(s32, v4, 0x1c), 0x8) = M(f32, v8, 0xc);
         M(f32, M(s32, v4, 0x1c), 0xc) = M(f32, v8, 0x10);
         M(f32, M(s32, v4, 0x1c), 0x10) = M(f32, v8, 0x14);

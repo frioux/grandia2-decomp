@@ -31,10 +31,10 @@ void func_01491AA8(s32 a0) {
         v18 = njCos(((M(s32, v4, 0x20)) + 0x4000));
         njCnkSetEasyMultiLightColor(2, (M(f32, v4, 0x28) * 0.5f), (M(f32, v4, 0x28) * 0.5f), (M(f32, v4, 0x28) * 0.5f));
         njCnkSetEasyMultiLightColor(3, (M(f32, v4, 0x28) * 0.5f), (M(f32, v4, 0x28) * 0.5f), (M(f32, v4, 0x28) * 0.5f));
-        func_00257740(2, (M(f32, v4, 0x4) + (v10 * 4096.0f)), (M(f32, v4, 0x8) + (v14 * 4096.0f)), (M(f32, v4, 0xc) + (v18 * 4096.0f)));
-        func_002577A8(2, 8192.0f, 8192.0f);
-        func_00257740(3, (M(f32, v4, 0x4) - (v10 * 4096.0f)), (M(f32, v4, 0x8) - (v14 * 4096.0f)), (M(f32, v4, 0xc) - (v18 * 4096.0f)));
-        func_002577A8(3, 8192.0f, 8192.0f);
+        njCnkSetEasyMultiLightPoint(2, (M(f32, v4, 0x4) + (v10 * 4096.0f)), (M(f32, v4, 0x8) + (v14 * 4096.0f)), (M(f32, v4, 0xc) + (v18 * 4096.0f)));
+        njCnkSetEasyMultiLightRange(2, 8192.0f, 8192.0f);
+        njCnkSetEasyMultiLightPoint(3, (M(f32, v4, 0x4) - (v10 * 4096.0f)), (M(f32, v4, 0x8) - (v14 * 4096.0f)), (M(f32, v4, 0xc) - (v18 * 4096.0f)));
+        njCnkSetEasyMultiLightRange(3, 8192.0f, 8192.0f);
         njCnkSetEasyMultiLightSwitch(2, 1);
         njCnkSetEasyMultiLightSwitch(3, 1);
         njCnkSetEasyMultiLightMatrices();

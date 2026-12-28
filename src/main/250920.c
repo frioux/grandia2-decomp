@@ -24,7 +24,7 @@ extern void func_00250C10(void);
 extern void njWaitVSync(void);
 extern void func_002544E8(s32);
 extern Pad *func_002510F8(s32);
-extern void func_00252A10(void);
+extern void mcCheckSync(void);
 
 void func_00250920(void) {
     s32 r;
@@ -68,5 +68,5 @@ void func_00250920(void) {
         func_00250C10();
     }
     func_002544B0(0);
-    func_00252A10();
+    mcCheckSync();
 }

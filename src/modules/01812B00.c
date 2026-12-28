@@ -18,9 +18,9 @@ void func_01812B00(s32 a0) {
     njFogDisable();
     vC = *(s32 *)btlUnitsPtr;
     v10 = (v4 + 120);
-    func_00257528(1.0f, 1.0f, 1.0f);
+    njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
     njCnkSetEasyLightIntensity(0.0f, 1.0f);
-    func_00257508(0.0f, 1.0f, 0.0f);
+    njCnkSetEasyLight(0.0f, 1.0f, 0.0f);
     njSetTexture(M(s32, v4, 0xac));
     v8 = 0;
     while (v8 < 12) {

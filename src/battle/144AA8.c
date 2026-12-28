@@ -16,20 +16,20 @@ void *ArchiveRead(s32 archive, s32 entry, void *buffer) {
         if (D_00161884 < 0) {
             return 0;
         }
-        btlReadFile = (*((void *(**)(s32, s32)) func_00252480Slot))(archive, entry);
+        btlReadFile = (*((void *(**)(s32, s32)) afsOpenSlot))(archive, entry);
     }
     while (btlReadFile == 0);
-    sectors = func_00251FD8(btlReadFile);
+    sectors = afsGetSectors(btlReadFile);
     if (sectors <= 0) {
-        func_00251F70(btlReadFile);
+        afsClose(btlReadFile);
         btlReadFile = 0;
     } else {
         if (buffer == 0) {
             buffer = func_0010F410(sectors << 11);
         }
-        func_00252610(btlReadFile, sectors, buffer);
+        afsRead(btlReadFile, sectors, buffer);
         do {
-            status = func_00252010(btlReadFile);
+            status = afsGetState(btlReadFile);
             func_00144888();
             if (D_00161884 < 0) {
                 return 0;
@@ -52,11 +52,11 @@ void *ArchiveRead(s32 archive, s32 entry, void *buffer) {
                 njWaitVSync();
                 njWaitVSync();
                 njWaitVSync();
-                func_00252610(btlReadFile, sectors, buffer);
+                afsRead(btlReadFile, sectors, buffer);
             }
         }
         while (status != 3);
-        func_00251F70(btlReadFile);
+        afsClose(btlReadFile);
         btlReadFile = 0;
         /* no-op pair: only its effect on register allocation matches the disc */
         buffer++;

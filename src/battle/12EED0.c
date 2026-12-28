@@ -56,10 +56,10 @@ void func_0012EED0(Unit0012EED0 *unit) {
         rest = 1.0f - part;
         colour[0] = trail->from[0] * rest + trail->to[0] * part - 1.0f;
         ((void (*)(f32 *)) *(s32 *)njSetConstantMaterialSlot)(colour);
-        ((void (*)(f32, f32, f32)) *(s32 *)func_00257528Slot)(trail->from[1] * rest + trail->to[1] * part,
+        ((void (*)(f32, f32, f32)) *(s32 *)njCnkSetEasyLightColorSlot)(trail->from[1] * rest + trail->to[1] * part,
                                               trail->from[2] * rest + trail->to[2] * part,
                                               trail->from[3] * rest + trail->to[3] * part);
-        ((void (*)(f32, f32, f32)) *(s32 *)func_00257508Slot)(0.0f, 1.0f, 0.0f);
+        ((void (*)(f32, f32, f32)) *(s32 *)njCnkSetEasyLightSlot)(0.0f, 1.0f, 0.0f);
         index = trail->head - i * trail->span / trail->count;
         if (index < 0) {
             index += trail->size;

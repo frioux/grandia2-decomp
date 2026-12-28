@@ -32,10 +32,10 @@ void func_01050F18(s32 a0) {
         njControl3D(0x920);
         njSetConstantAttr(0xffffffff, 0x800);
         vC = *(s32 *)btlLightPtr;
-        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
         njCnkSetEasyLightIntensity(((M(f32, vC, 0x10) * *(f32 *)vC) / M(f32, M(s32, v4, 0x20), 0x20)), M(f32, vC, 0x8));
         njCalcVector(0, ((*(s32 *)btlLightPtr) + 60), ((u8 *)v10));
-        func_00257508(v10[0], v10[1], v10[2]);
+        njCnkSetEasyLight(v10[0], v10[1], v10[2]);
         v20[0] = (M(f32, v8.w, 0x8) - 1.0f);
         v20[1] = v20[2] = v20[3] = 0.0f;
         njSetConstantMaterial(((u8 *)v20));

@@ -28,7 +28,7 @@ s32 func_001FBA00(s32 arg0) {
         func_00254F70(file, &info[0]);
         func_00254F60(file, &info[1]);
         func_00207BD8(file, info[1], (void *) 0x108000);
-        func_00254D90(file);
+        gdFsClose(file);
         ClearTo((s32 *) ((info[1] << 11) + (s32) program), (s32 *) 0x178000);
         FlushCache(0);
         FlushCache(2);

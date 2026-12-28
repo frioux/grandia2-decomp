@@ -67,7 +67,7 @@ void func_00219698(void) {
     dir = (f32 *)D_0024945C;
     visible = ((u8 *)dir)[0x53] & 1;
     njCnkSetEasyLightIntensity(scale, D_0023AF38);
-    func_00257528(dir[30], dir[31], dir[32]);
+    njCnkSetEasyLightColor(dir[30], dir[31], dir[32]);
     x = src->scale[0] * scale;
     y = src->scale[1] * scale;
     z = src->scale[2] * scale;
@@ -94,8 +94,8 @@ void func_00219698(void) {
             S219AF8Part *part = &((S219AF8Model *)D_0024945C)->parts[item->part];
 
                 count++;
-                func_00257740(matrix, item->x, item->y, item->z);
-                func_002577A8(matrix, part->ry, part->rx);
+                njCnkSetEasyMultiLightPoint(matrix, item->x, item->y, item->z);
+                njCnkSetEasyMultiLightRange(matrix, part->ry, part->rx);
                 angle = item->angle;
                 x = item->scale[0];
                 y = item->scale[1];
@@ -134,7 +134,7 @@ void func_00219698(void) {
             } while (item != 0);
         }
     } else {
-        func_00257508(D_00249458->position[0], D_00249458->position[1],
+        njCnkSetEasyLight(D_00249458->position[0], D_00249458->position[1],
                                               D_00249458->position[2]);
     }
     njPushMatrixEx();

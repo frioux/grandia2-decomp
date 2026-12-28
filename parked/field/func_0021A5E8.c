@@ -61,7 +61,7 @@ void func_0021A5E8(S21A5E8 *obj) {
         while (0);
     } else {
         njCnkSetEasyLightIntensity(0.0f, D_0023AF6C + D_0023AF38);
-        func_00257528(D_0023AF70, D_0023AF74, D_0023AF78);
+        njCnkSetEasyLightColor(D_0023AF70, D_0023AF74, D_0023AF78);
         D_0023AF1C = 0;
         D_0023AF19 = 0;
     }

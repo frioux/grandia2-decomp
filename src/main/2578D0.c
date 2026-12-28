@@ -21,19 +21,19 @@ void njCnkSetMotionCallback(void) {
     scePrintf(D_003FC0B0);
 }
 
-void func_002578F0(f32 fparg0, f32 fparg1, f32 fparg2) {
+void njCnkSetSimpleLight(f32 fparg0, f32 fparg1, f32 fparg2) {
     D_002E71F0 = fparg0;
     D_002E71F4 = fparg1;
     D_002E71F8 = fparg2;
 }
 
-void func_00257910(f32 fparg0, f32 fparg1, f32 fparg2) {
+void njCnkSetSimpleLightColor(f32 fparg0, f32 fparg1, f32 fparg2) {
     D_002E71E4 = fparg0;
     D_002E71E8 = fparg1;
     D_002E71EC = fparg2;
 }
 
-void func_00257930(f32 fparg0, f32 fparg1) {
+void njCnkSetSimpleLightIntensity(f32 fparg0, f32 fparg1) {
     D_002E71FC = fparg0;
     D_002E7200 = fparg1;
 }

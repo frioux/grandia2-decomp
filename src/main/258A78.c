@@ -30,7 +30,7 @@ typedef struct {
 
 extern void __th_PolygonEntry(u32 *, s32, Sheet *, u32, s32);
 
-void func_00258A78(Sheet *sheet) {
+void njDrawScroll(Sheet *sheet) {
     u32 i;
     s32 j;
     s32 flags;

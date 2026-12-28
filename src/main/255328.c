@@ -56,7 +56,7 @@ extern void func_00279E00(void);
 extern void iopUpdate(void);
 
 /* Open a file by name in the given directory and describe it. */
-File *func_00255330(const char *name, Dir *dir) {
+File *gdFsOpen(const char *name, Dir *dir) {
     char path[0x90];
     Info info;
     s32 i;

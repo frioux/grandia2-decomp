@@ -62,21 +62,21 @@ void func_00219D98(s32 mode) {
     while (0);
     scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
     if (mode != 2) {
-        func_00257930(scale, D_0023AF38);
+        njCnkSetSimpleLightIntensity(scale, D_0023AF38);
         item = D_0023AF5C;
         if (item == 0) {
             f32 *camera;
             f32 *dir;
-            func_00257930(scale + (D_0023AF1E * 0.333f), D_0023AF38);
+            njCnkSetSimpleLightIntensity(scale + (D_0023AF1E * 0.333f), D_0023AF38);
             camera = (f32 *) (((u8 *) D_00249458) + 0x40);
-            func_002578F0(camera[1], camera[2], camera[3]);
+            njCnkSetSimpleLight(camera[1], camera[2], camera[3]);
             dir = (f32 *) D_0024945C;
-            func_00257910(dir[30], dir[31], dir[32]);
+            njCnkSetSimpleLightColor(dir[30], dir[31], dir[32]);
         } else {
             f32 from = ((f32 *) item)[8];
             f32 to = ((f32 *) item)[9];
             f32 value;
-            func_002578F0(((f32 *) item)[4], ((f32 *) item)[5], ((f32 *) item)[6]);
+            njCnkSetSimpleLight(((f32 *) item)[4], ((f32 *) item)[5], ((f32 *) item)[6]);
             if (from <= to) {
                 value = ((f32 *) item)[7];
             } else {
@@ -86,8 +86,8 @@ void func_00219D98(s32 mode) {
             if (D_0023AF1E != 0) {
                 value += D_0023AF1E * 0.333f;
             }
-            func_00257930(value, D_0023AF38);
-            func_00257910(((f32 *) item)[10], ((f32 *) item)[11], ((f32 *) item)[12]);
+            njCnkSetSimpleLightIntensity(value, D_0023AF38);
+            njCnkSetSimpleLightColor(((f32 *) item)[10], ((f32 *) item)[11], ((f32 *) item)[12]);
             if (D_0023AF5C != 0) {
                 matrix = 2;
                 do {
@@ -96,8 +96,8 @@ void func_00219D98(s32 mode) {
                         break;
                     }
                     part = (D_0024945C + (item->part * 0x48)) + 8;
-                    func_00257740(matrix, *((f32 *) (part + 4)), *((f32 *) (part + 8)), *((f32 *) (part + 0xC)));
-                    func_002577A8(matrix, *((f32 *) (part + 0x1C)), *((f32 *) (part + 0x20)));
+                    njCnkSetEasyMultiLightPoint(matrix, *((f32 *) (part + 4)), *((f32 *) (part + 8)), *((f32 *) (part + 0xC)));
+                    njCnkSetEasyMultiLightRange(matrix, *((f32 *) (part + 0x1C)), *((f32 *) (part + 0x20)));
                     value = *((f32 *) (part + 0x3C));
                     njCnkSetEasyMultiLightColor(matrix, value * (*((f32 *) (part + 0x24))), value * (*((f32 *) (part + 0x28))), value * (*((f32 *) (part + 0x2C))));
                     matrix++;

@@ -52,12 +52,12 @@ void func_0021A940(void *obj, s32 keep) {
         switch (D_0023AF19 >> 1) {
         case 0:
             njCnkSetEasyLightIntensity(0.0f, 1.0f);
-            func_00257528(1.0f, 1.0f, 1.0f);
+            njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
             break;
         case 1:
-            func_002578F0(0.0f, 0.0f, 0.0f);
-            func_00257930(0.0f, 1.0f);
-            func_00257910(1.0f, 1.0f, 1.0f);
+            njCnkSetSimpleLight(0.0f, 0.0f, 0.0f);
+            njCnkSetSimpleLightIntensity(0.0f, 1.0f);
+            njCnkSetSimpleLightColor(1.0f, 1.0f, 1.0f);
             break;
         case 2:
             njCnkSetGaMultiAmbient(1.0f, 1.0f, 1.0f);
@@ -75,7 +75,7 @@ void func_0021A940(void *obj, s32 keep) {
             D_0023AF19 = 4;
         } else {
             njCnkSetEasyLightIntensity(0.0f, D_0023AF38);
-            func_00257528(D_0023AF40, D_0023AF44, D_0023AF48);
+            njCnkSetEasyLightColor(D_0023AF40, D_0023AF44, D_0023AF48);
             D_0023AF19 = 0;
         }
         D_0023AFE8 = 0;

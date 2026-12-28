@@ -40,13 +40,13 @@ extern void func_002520A8(void);
 extern void memFree(void *);
 extern void *memAlloc(s32);
 extern char *strcpy(char *, const char *);
-extern Disc *func_00255330(const char *, s32);
-extern s32 func_00255538(Disc *, s32, void *);
-extern void func_00254D90(Disc *);
+extern Disc *gdFsOpen(const char *, s32);
+extern s32 gdFsRead(Disc *, s32, void *);
+extern void gdFsClose(Disc *);
 extern void *memcpy(void *, const void *, u32);
 
 /* Load an archive's table of contents. */
-s32 func_002520E0(s32 n, const char *name, s32 unused, s32 count) {
+s32 afsLoadPartition(s32 n, const char *name, s32 unused, s32 count) {
     u8 *buffer;
 
     if (D_002E6518 != 0) {
@@ -57,22 +57,22 @@ s32 func_002520E0(s32 n, const char *name, s32 unused, s32 count) {
         memFree(sndBgmChannels[n].arc);
     }
     strcpy(sndBgmChannels[n].name, name);
-    sndBgmChannels[n].file = func_00255330(name, 0);
+    sndBgmChannels[n].file = gdFsOpen(name, 0);
     if (sndBgmChannels[n].file == 0) {
         return -1;
     }
     sndBgmChannels[n].size = count * 8 + 0x10;
     buffer = memAlloc(((count * 8 + 0x80F) >> 11 << 11) + 0x800);
-    if (func_00255538(sndBgmChannels[n].file, (sndBgmChannels[n].size + 0x7FF) >> 11, buffer) != 0) {
+    if (gdFsRead(sndBgmChannels[n].file, (sndBgmChannels[n].size + 0x7FF) >> 11, buffer) != 0) {
         memFree(buffer);
-        func_00254D90(sndBgmChannels[n].file);
+        gdFsClose(sndBgmChannels[n].file);
         return -1;
     }
     {
         Info *info = &sndBgmChannels[n].info;
         *info = *sndBgmChannels[n].file->node->info;
     }
-    func_00254D90(sndBgmChannels[n].file);
+    gdFsClose(sndBgmChannels[n].file);
     sndBgmChannels[n].arc = memAlloc(sndBgmChannels[n].size);
     memcpy(sndBgmChannels[n].arc, buffer, sndBgmChannels[n].size);
     memFree(buffer);

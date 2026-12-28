@@ -107,7 +107,7 @@ void func_0020C108(void) {
             D_00248738[1] = size;
             while (func_00207BD8(reader, sectors, extra) != 0) {
             }
-            (*((s32 (**)(s32)) func_00254D90Slot))(reader);
+            (*((s32 (**)(s32)) gdFsCloseSlot))(reader);
             func_00234088(extra, size);
         }
         reader = func_00207D00(D_0023A8B0[i].unk4, D_0023A34C);
@@ -116,7 +116,7 @@ void func_0020C108(void) {
         data = FieldHeapAlloc(sectors << 11);
         while (func_00207BD8(reader, sectors, data) != 0) {
         }
-        (*((s32 (**)(s32)) func_00254D90Slot))(reader);
+        (*((s32 (**)(s32)) gdFsCloseSlot))(reader);
         slot = 0;
         FileChunkParse(data, size, D_00248130);
         texture = 0;

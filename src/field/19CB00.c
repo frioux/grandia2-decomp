@@ -54,12 +54,12 @@ s32 func_0019CB00(s32 id) {
     func_00255838(D_0023A350);
     { char *name = D_00246760; func_00207950(0x80, D_0023FFC0, name, D_002371A0.count); }
     handle = func_00207A38(0x80, file);
-    sectors = (*(s32 (**)(s32))func_00251FD8Slot)(handle);
+    sectors = (*(s32 (**)(s32))afsGetSectorsSlot)(handle);
     buffer = (*(s16 *(**)(s32))memAllocSlot)(sectors << 11);
     func_00207AB0(handle, sectors, buffer);
     while (func_00207AF8(handle) != 3) {
     }
-    (*(void (**)(s32))func_00251F70Slot)(handle);
+    (*(void (**)(s32))afsCloseSlot)(handle);
     r.sound = *buffer;
     r.unk0 = 0;
     r.source = buffer;

@@ -27,7 +27,7 @@ void func_0019C928(void) {
     func_00254F60(file, &sectors);
     buffer = func_00208B40(sectors << 11);
     func_00207BD8(file, sectors, buffer);
-    func_00254D90(file);
+    gdFsClose(file);
     {
         s32 sound = *buffer;
         r.source = buffer;

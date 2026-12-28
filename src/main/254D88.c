@@ -19,7 +19,7 @@ typedef struct {
 extern W *D_002E6AE0;
 extern s32 fsClose(s32);
 
-void func_00254D90(E *f) {
+void gdFsClose(E *f) {
     s32 i;
 
     for (i = 0; i < D_002E6AE0->count; i++) {

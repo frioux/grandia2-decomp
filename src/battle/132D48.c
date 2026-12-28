@@ -84,10 +84,10 @@ void func_00132E38(Unit00132E38 *unit) {
     Model00132E38 *model;
 
     njSetTexture(D_0016F558);
-    func_00257910(btlLight.ambient[1], btlLight.ambient[2], btlLight.unk1C);
-    func_00257930(btlLight.ambient[0] * btlLight.unk0, btlLight.unk8);
+    njCnkSetSimpleLightColor(btlLight.ambient[1], btlLight.ambient[2], btlLight.unk1C);
+    njCnkSetSimpleLightIntensity(btlLight.ambient[0] * btlLight.unk0, btlLight.unk8);
     (*(s32 (**)(s32, f32 *, f32 *))njCalcVectorSlot)(0, btlLight.direction, direction);
-    func_002578F0(direction[0], direction[1], direction[2]);
+    njCnkSetSimpleLight(direction[0], direction[1], direction[2]);
     model = D_0016F560[unit->id];
     model->x = unit->x;
     model->y = unit->y;
@@ -96,11 +96,11 @@ void func_00132E38(Unit00132E38 *unit) {
     njSetTexture(D_00161AC8);
     njPushMatrixEx();
     njMultiMatrix(0, D_00164E58);
-    func_00257528((f32)(D_001655E8.colour[0] >> 16) * 0.00390625f,
+    njCnkSetEasyLightColor((f32)(D_001655E8.colour[0] >> 16) * 0.00390625f,
                                           (f32)(D_001655E8.colour[1] >> 8) * 0.00390625f,
                                           (f32)D_001655E8.colour[2] * 0.00390625f);
     njCnkSetEasyLightIntensity(0.0f, 1.0f);
-    func_00257508(0.0f, 0.0f, 1.0f);
+    njCnkSetEasyLight(0.0f, 0.0f, 1.0f);
     (*(void (**)(Model00132E38 *))njCnkEasyDrawObjectSlot)(D_0016F560[unit->id]);
     njPopMatrixEx();
     DrawViewSet(0);

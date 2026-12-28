@@ -29,8 +29,8 @@ void func_00207AB0(s32 read, s32 sectors, void *buffer);
 s32 func_00207AF8(s32 read);
 void func_001A2048(Menu *menu);
 
-#define FileSectors(f) ((*(s32 (**)(s32))func_00251FD8Slot)(f))
-#define FileClose(f) ((*(void (**)(s32))func_00251F70Slot)(f))
+#define FileSectors(f) ((*(s32 (**)(s32))afsGetSectorsSlot)(f))
+#define FileClose(f) ((*(void (**)(s32))afsCloseSlot)(f))
 #define TextureLoad(t, pixels, format, w, h) ((*(void (**)(Texture *, void *, s32, s32, s32))njSetTextureInfoSlot)(t, pixels, format, w, h))
 #define SpriteSet(s, t, id, scale) ((*(void (**)(Sprite *, Texture *, s32, s32))njSetTextureNameSlot)(s, t, id, scale))
 
@@ -40,12 +40,12 @@ void func_001A2110(void) {
     s32 i;
     for (i = 0; i < 4; i++) {
         s32 file = func_00207A38(0xA1, i + 2);
-        s32 sectors = (*((s32 (**)(s32)) func_00251FD8Slot))(file);
+        s32 sectors = (*((s32 (**)(s32)) afsGetSectorsSlot))(file);
         buffer[i] = FieldHeapAlloc(sectors << 11);
         func_00207AB0(file, sectors, buffer[i]);
         while (func_00207AF8(file) != 3) {
         }
-        (*((void (**)(s32)) func_00251F70Slot))(file);
+        (*((void (**)(s32)) afsCloseSlot))(file);
         {
             u8 *p = ((u8 *) buffer[i]) + 0x18;
             s32 format;
@@ -70,12 +70,12 @@ void func_001A2110(void) {
     if ((gSaveData[0x53E] & 0xF) != 2) {
         for (i = 0; i < 5; i++) {
             s32 file = func_00207A38(0xA1, i + 6);
-            s32 sectors = (*((s32 (**)(s32)) func_00251FD8Slot))(file);
+            s32 sectors = (*((s32 (**)(s32)) afsGetSectorsSlot))(file);
             buffer[i] = FieldHeapAlloc(sectors << 11);
             func_00207AB0(file, sectors, buffer[i]);
             while (func_00207AF8(file) != 3) {
             }
-            (*((void (**)()) func_00251F70Slot))(file, texture);
+            (*((void (**)()) afsCloseSlot))(file, texture);
             {
                 u8 *p = ((u8 *) buffer[i]) + 0x18;
                 s32 format;

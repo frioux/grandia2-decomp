@@ -20,10 +20,10 @@ extern unsigned char njCnkEasyMultiDrawMotionSlot[];
 #define njCnkEasyMultiDrawMotion (*(s32 (**)(s32, s32, f32))njCnkEasyMultiDrawMotionSlot)
 extern unsigned char njCnkEasyMultiDrawObjectSlot[];
 #define njCnkEasyMultiDrawObject (*(s32 (**)(s32))njCnkEasyMultiDrawObjectSlot)
-extern unsigned char func_00257508Slot[];
-#define func_00257508 (*(s32 (**)(f32, f32, f32))func_00257508Slot)
-extern unsigned char func_00257528Slot[];
-#define func_00257528 (*(s32 (**)(f32, f32, f32))func_00257528Slot)
+extern unsigned char njCnkSetEasyLightSlot[];
+#define njCnkSetEasyLight (*(s32 (**)(f32, f32, f32))njCnkSetEasyLightSlot)
+extern unsigned char njCnkSetEasyLightColorSlot[];
+#define njCnkSetEasyLightColor (*(s32 (**)(f32, f32, f32))njCnkSetEasyLightColorSlot)
 extern unsigned char njCnkSetEasyLightIntensitySlot[];
 #define njCnkSetEasyLightIntensity (*(s32 (**)(f32, f32))njCnkSetEasyLightIntensitySlot)
 extern unsigned char njCnkSetEasyMultiAmbientSlot[];
@@ -34,10 +34,10 @@ extern unsigned char njCnkSetEasyMultiLightColorSlot[];
 #define njCnkSetEasyMultiLightColor (*(s32 (**)(s32, f32, f32, f32))njCnkSetEasyMultiLightColorSlot)
 extern unsigned char njCnkSetEasyMultiLightMatricesSlot[];
 #define njCnkSetEasyMultiLightMatrices (*(s32 (**)(void))njCnkSetEasyMultiLightMatricesSlot)
-extern unsigned char func_00257740Slot[];
-#define func_00257740 (*(s32 (**)(s32, f32, f32, f32))func_00257740Slot)
-extern unsigned char func_002577A8Slot[];
-#define func_002577A8 (*(s32 (**)(s32, f32, f32))func_002577A8Slot)
+extern unsigned char njCnkSetEasyMultiLightPointSlot[];
+#define njCnkSetEasyMultiLightPoint (*(s32 (**)(s32, f32, f32, f32))njCnkSetEasyMultiLightPointSlot)
+extern unsigned char njCnkSetEasyMultiLightRangeSlot[];
+#define njCnkSetEasyMultiLightRange (*(s32 (**)(s32, f32, f32))njCnkSetEasyMultiLightRangeSlot)
 extern unsigned char njCnkSetEasyMultiLightSwitchSlot[];
 #define njCnkSetEasyMultiLightSwitch (*(s32 (**)(s32, s32))njCnkSetEasyMultiLightSwitchSlot)
 extern unsigned char func_002578B0Slot[];

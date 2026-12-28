@@ -44,7 +44,7 @@ void func_001BDDB8(QuadTextureEx *quad) {
     copy.y2 *= y;
     copy.y0 *= y;
     copy.y3 *= y;
-    (*(void (**)(QuadTextureEx *))func_00258A78Slot)(&copy);
+    (*(void (**)(QuadTextureEx *))njDrawScrollSlot)(&copy);
 }
 
 void func_001BDF38(QuadTextureEx *quad) {
@@ -60,7 +60,7 @@ void func_001BDF38(QuadTextureEx *quad) {
     copy.y2 *= y;
     copy.y0 *= y;
     copy.y3 *= y;
-    (*(void (**)(QuadTextureEx *))func_00258A78Slot)(&copy);
+    (*(void (**)(QuadTextureEx *))njDrawScrollSlot)(&copy);
 }
 
 void func_001BE0B8(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {

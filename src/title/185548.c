@@ -46,7 +46,7 @@ void func_00185548(void) {
             buf = func_00185278(sectors << 11);
         }
         result = func_001850A8(file, sectors, buf);
-        (*(s32 (**)(s32))func_00254D90Slot)(file);
+        (*(s32 (**)(s32))gdFsCloseSlot)(file);
     } while (result != 0);
     end = buf + size;
     for (text = buf; text < end;) {

@@ -52,7 +52,7 @@ s32 func_00207950(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (func_001FA328() == 1) {
             func_001F8288();
         }
-        if (func_002520E0(arg0, arg1, arg2, arg3) == 0) {
+        if (afsLoadPartition(arg0, arg1, arg2, arg3) == 0) {
             break;
         }
         if (func_001FA328() == 1) {

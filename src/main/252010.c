@@ -18,7 +18,7 @@ typedef struct {
 
 extern Entry sndBgmChannels[];
 
-s32 func_00252010(Task *task) {
+s32 afsGetState(Task *task) {
     switch (func_00254F88(sndBgmChannels[task->index].handle)) {
     case 1:
         task->result = 0;
