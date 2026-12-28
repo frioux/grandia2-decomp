@@ -1,7 +1,6 @@
-/* score 105 - same size, a few registers or instructions in another order */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     f32 x;
     f32 y;
     f32 z;
@@ -9,8 +8,7 @@ typedef struct {
     f32 v;
     s32 color;
 } QuadVert;
-
-typedef struct {
+typedef struct  {
     f32 x;
     f32 y;
     f32 z;
@@ -35,7 +33,6 @@ void func_00231650(QuadDesc *q) {
     f32 v0 = q->v0;
     f32 v1 = q->v1;
     f32 u1 = q->u1;
-
     v[0].x = x;
     v[0].y = y;
     v[0].z = z;
@@ -48,17 +45,17 @@ void func_00231650(QuadDesc *q) {
     v[1].u = u0;
     v[1].v = v1;
     v[1].color = color;
-    v[2].x = x1;
+    v[2].x = x + q->w;
     v[2].y = y;
     v[2].z = z;
     v[2].u = u1;
     v[2].v = v0;
     v[2].color = color;
-    v[3].x = x1;
+    v[3].x = x + q->w;
     v[3].y = y1;
     v[3].z = z;
     v[3].u = u1;
     v[3].v = v1;
     v[3].color = color;
-    (*(void (**)(QuadVert *, s32, s32, s32))0x10061C)(v, 4, 0x64, 1);
+    (*((void (**)(QuadVert *, s32, s32, s32)) 0x10061C))(v, 4, 0x64, 1);
 }

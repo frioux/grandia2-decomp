@@ -1,4 +1,4 @@
-/* score 70 - same size, a few registers or instructions in another order */
+/* score 50 - same size, a few registers or instructions in another order */
 #include "common.h"
 
 typedef struct  {
@@ -33,9 +33,9 @@ void func_0022D810(void) {
         color -= alpha << 16;
         v[2].color = color;
         v[3].color = color;
-        x = 319.0f - (t * (-10.0f));
+        x = (v[23].x = t);
+        x = 319.0f - (x * (-10.0f));
         v[22].x = x;
-        v[23].x = x;
         alpha = func_002361E0(__builtin_fabsf(t * (-10.0f)) * 0.8f);
         if (((u32) alpha) >= 0x100) {
             alpha = 0xFF;

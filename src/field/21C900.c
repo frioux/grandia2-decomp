@@ -1,4 +1,3 @@
-/* score 120 - 1 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct S21C850 {
@@ -11,18 +10,15 @@ typedef struct S21C850 {
     u8 pad38[2];
     s16 flags;
 } S21C850;
-
-typedef struct {
+typedef struct  {
     u8 pad0[0x2C];
     S21C850 *root;
 } S21C850Obj;
-
 extern S21C850 *D_002494B0[];
 
 void func_0021C900(S21C850Obj *obj, s32 on) {
     S21C850 *node = obj->root;
     s32 depth;
-
     if (node == 0) {
         return;
     }
@@ -42,11 +38,12 @@ void func_0021C900(S21C850Obj *obj, s32 on) {
             node = node->child;
             continue;
         }
-        while (node->next == 0 && depth > 0) {
+        while ((node->next == 0) && (depth > 0)) {
             node = D_002494B0[--depth];
         }
         node = node->next;
         if (node == 0) {
+            node = node->link;
             break;
         }
     }

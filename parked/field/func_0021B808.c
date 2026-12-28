@@ -1,4 +1,4 @@
-/* score 70 - the register of one call pointer load and one load placement */
+/* score 10 - same size, a few registers or instructions in another order */
 #include "common.h"
 
 typedef struct  {
@@ -45,8 +45,10 @@ void func_0021B808(S21B808 *obj) {
     s32 index;
     f32 time;
     f32 v[4];
+    s32 *new_var;
     f32 half;
     s32 visible;
+    f32 new_var2;
     if (obj == 0) {
         return;
     }
@@ -75,8 +77,9 @@ void func_0021B808(S21B808 *obj) {
     model->position[0] = v[0];
     model->unk18 = D_0023B058 + 0x8000;
     model->position[1] = v[1] - part->height;
+    new_var = (s32 *) 0x10080C;
     model->position[2] = v[2];
-    ((void (*)(void)) (*((s32 *) 0x10080C)))();
+    ((void (*)(void)) (*new_var))();
     ((void (*)(void)) (*((s32 *) 0x10087C)))();
     ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, model->position);
     ((void (*)(s32, s32, s32, s32)) (*((s32 *) 0x100920)))(0, model->unk14, model->unk18, model->unk1C);
@@ -87,8 +90,9 @@ void func_0021B808(S21B808 *obj) {
     v[1] = 0.0f;
     v[2] = 0.0f;
     visible = func_00214B68(model->position, obj->size);
+    new_var2 = obj->size;
     model->scale[1] = 1.0f;
-    half = (obj->size * 0.025f) * 0.5f;
+    half = (new_var2 * 0.025f) * 0.5f;
     model->scale[2] = (model->scale[0] = half);
     if (visible) {
         ((void (*)(S21B808Model *)) (*((s32 *) 0x1004A4)))(model);
