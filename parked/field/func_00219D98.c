@@ -1,4 +1,4 @@
-/* score 725 - near miss, registers or instruction order differ */
+/* score 685 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -97,8 +97,8 @@ void func_00219D98(s32 mode) {
                     part = (D_0024945C + (item->part * 0x48)) + 8;
                     (*((void (**)(s32, f32, f32, f32)) 0x1004F4))(matrix, *((f32 *) (part + 4)), *((f32 *) (part + 8)), *((f32 *) (part + 0xC)));
                     (*((void (**)(s32, f32, f32)) 0x1004F8))(matrix, *((f32 *) (part + 0x1C)), *((f32 *) (part + 0x20)));
-                    value = *((f32 *) (part + 0x3C));
-                    (*((void (**)(s32, f32, f32, f32)) 0x1004EC))(matrix, value * (*((f32 *) (part + 0x24))), value * (*((f32 *) (part + 0x28))), value * (*((f32 *) (part + 0x2C))));
+                    ;
+                    (*((void (**)(s32, f32, f32, f32)) 0x1004EC))(matrix, (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x24))), (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x28))), (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x2C))));
                     matrix++;
                     item = item->next;
                 }

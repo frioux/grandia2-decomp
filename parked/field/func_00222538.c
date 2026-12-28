@@ -1,4 +1,4 @@
-/* score 315 - near miss, registers or instruction order differ */
+/* score 215 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -61,7 +61,7 @@ void func_00222538(S222538 *fade) {
     v[2].y = 0.0f;
     v[2].z = z;
     v[2].color = color;
-    if (D_0023B174 == new_var3) {
+    if (((unsigned char) D_0023B174) == new_var3) {
         (*((void (**)(S222538Vert *, s32, s32)) 0x1005E4))(v, 4, 0);
     } else {
         new_var = (void (**)(s32, s32)) 0x100588;

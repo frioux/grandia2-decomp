@@ -1,4 +1,4 @@
-/* score 410 - order of the tail copies */
+/* score 265 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct Node {
@@ -23,7 +23,7 @@ extern Node *func_00209408(void);
 Node *func_00209BC0(Node *source) {
     Node *first = func_00209408();
     Node *node = first;
-
+    unsigned short new_var;
     for (;;) {
         node->unkC = source->unkC;
         node->unk4 = source->unk4;
@@ -32,13 +32,14 @@ Node *func_00209BC0(Node *source) {
         node->unk14 = source->unk14;
         node->unk1C = source->unk1C;
         node->child = 0;
+        new_var = source->unk8;
         node->sibling = 0;
         node->unk28 = source->unk28;
         node->unk20 = source->unk20;
         node->unk2C = source->unk2C;
         node->unk24 = source->unk24;
         node->unk38 = source->unk38;
-        node->unk8 = source->unk8;
+        node->unk8 = new_var;
         if (source->child != 0) {
             node->child = func_00209BC0(source->child);
         }
