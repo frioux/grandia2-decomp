@@ -1,256 +1,259 @@
-/* Score 18452: m2c draft, only repaired until it compiles. Types and control
-   flow are not worked out yet. */
+/* Score 430: the equipment screen. Structure matches; the order of a few loads
+ * and of the sprite stores in the figure loop differ. */
 #include "common.h"
 
-#define M2C_FIELD(base, type, offset) (*(type)((u8 *)(base) + (offset)))
-#define M2C_UNK s32
-#define M2C_ERROR(msg) 0
-#ifndef NULL
-#define NULL 0
-#endif
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} NJS_POINT3;
+typedef struct  {
+    f32 x;
+    f32 y;
+} NJS_POINT2;
+typedef struct NJS_TEXLIST NJS_TEXLIST;
+typedef struct  {
+    s16 sx;
+    s16 sy;
+    s16 cx;
+    s16 cy;
+    s16 u1;
+    s16 v1;
+    s16 u2;
+    s16 v2;
+    s16 texid;
+    u16 attr;
+} NJS_TEXANIM;
+typedef struct  {
+    NJS_POINT3 p;
+    f32 sx;
+    f32 sy;
+    s32 ang;
+    NJS_TEXLIST *tlist;
+    NJS_TEXANIM *tanim;
+} NJS_SPRITE;
+typedef struct  {
+    NJS_POINT2 *p;
+    void *col;
+    void *tex;
+    u32 num;
+} NJS_POINT2COL;
+typedef struct  {
+    f32 unk0;
+    f32 unk4;
+    f32 x;
+    f32 y;
+    f32 spriteY;
+} ScreenScale;
+extern ScreenScale gScreenScale[];
+extern s32 gScreenScaleIndex;
 
-M2C_UNK DrawSprite2D(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_001B9070(s32 *, M2C_UNK *, u16, M2C_UNK); /* extern */
-M2C_UNK func_001B9518(f32 *, s32, s32, s8);         /* extern */
-M2C_UNK func_001B9E58(M2C_UNK *, f32, f32);         /* extern */
-M2C_UNK func_001BBC70(M2C_UNK *, M2C_UNK, f32, f32); /* extern */
-M2C_UNK func_001BBD20(M2C_UNK, M2C_UNK *, u16, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_001BE7E0(s16, f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_001BE838(f32 *, s32 *);                /* extern */
-M2C_UNK func_001BF0A0(void *, M2C_UNK);             /* extern */
-M2C_UNK func_001BFD38(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_001C8998(M2C_UNK *, s8, s16, M2C_UNK); /* extern */
-M2C_UNK func_001C9288(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_002372C0;
-extern s32 D_00237398;
-extern M2C_UNK D_002373A0;
-extern M2C_UNK D_002373C0;
-extern M2C_UNK D_00237BE8;
-extern void *D_0023848C;
-extern M2C_UNK D_002397D0;
-extern M2C_UNK D_002397D8;
+typedef struct  {
+    s32 unk0;
+    s32 width;
+    s32 height;
+    f32 x;
+    f32 y;
+    f32 alpha;
+    f32 pri;
+} MenuWindow;
+typedef struct  {
+    MenuWindow window;
+    f32 dx;
+    f32 dy;
+    s32 frames;
+} MovingWindow;
+void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
+void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);
+s32 SplitDigits(s32 value, u8 *digits);
+typedef struct  {
+    u8 pad0[0x12];
+    s8 level;
+    u8 pad13[0x21];
+    s16 stat[4];
+    u8 pad3C[0x30];
+} Member;
+typedef struct  {
+    f32 x;
+    f32 y;
+    s16 unk8;
+    s16 side;
+} MemberPlace;
+typedef struct  {
+    s32 value;
+    s32 digits;
+    s32 padding;
+    f32 pri;
+    s32 color;
+    s32 wide;
+    s32 suffix;
+} Number;
+typedef struct  {
+    u8 pad0[0x28];
+    MovingWindow items;
+    MovingWindow info;
+    u8 pad78[0x28];
+    MovingWindow help;
+} Screen;
+typedef struct  {
+    MenuWindow window[10];
+} Windows;
+typedef struct  {
+    s16 id;
+    s16 unk2;
+} Item;
+extern Windows D_00240300;
+extern s32 D_002372C0[];
+extern s32 D_002373A0[];
+extern s32 D_002373C0[];
+extern Member *D_0023A360;
+extern Screen *D_0023848C;
 extern u16 D_002397EC;
-extern s32 D_0023A360;
-extern M2C_UNK D_00240300;
-extern M2C_UNK D_002410E0;
+extern Item *D_00237398;
+extern NJS_TEXANIM D_00237BE8[];
+extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST D_002397D8;
+extern void func_001B9070(void);
+extern void func_001BF0A0(MenuWindow *window, s32 style);
+extern void func_001BBD20(s32 n, f32 x, f32 y);
+extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void func_001B9518(MemberPlace *place, s32 state, s32 member, s32 level);
+extern s32 func_001C9288(Member *member, s16 slot, s32 item, s32 arg3, s32 mode);
+extern void func_001C8998(Member *member, s8 slot, s32 item, s32 mode);
+extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
+extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+extern void func_001B9E58(Member *member, f32 x, f32 y);
+extern void func_001BFD38(MovingWindow *window, s32 style);
 
 void func_001AF0A8(void) {
-    s32 sp48;
-    s32 sp1F2;
-    s32 sp1F4;
-    s32 sp1F0;
-    s32 sp1F6;
-    s32 sp188;
-    s32 sp18A;
-    s32 sp184;
-    s32 sp186;
-    s32 saved_reg_s4;
-    u8 sp[0x200];
-    f32 sp120;
-    f32 sp124;
-    s32 sp128;
-    f32 sp12C;
-    f32 sp130;
-    s32 sp134;
-    M2C_UNK *sp138;
-    M2C_UNK *sp13C;
-    f32 sp140;
-    f32 sp144;
-    s16 sp14A;
-    M2C_UNK sp150;
-    M2C_UNK sp1BC;
-    s32 sp230;
-    s32 sp234;
-    s32 sp238;
-    f32 sp23C;
-    s32 sp240;
-    s32 sp244;
-    s32 sp248;
-    M2C_UNK sp250;
-    s32 sp258;
-    f32 sp260;
-    M2C_UNK *sp280;
-    u8 *sp284;
-    u8 *sp288;
-    M2C_UNK *var_t1;
-    f32 temp_f1;
-    f32 temp_f20;
-    s16 var_a0;
-    s16 var_v0;
-    s16 var_v1;
-    s32 *temp_a0;
-    s32 temp_s0;
-    s32 temp_s2;
-    s32 temp_s6;
-    s32 temp_s7;
-    s32 temp_v1;
-    s32 var_s1;
-    s32 var_s4;
-    u8 *temp_s1;
-    u8 *temp_s3;
-    u8 *var_t0;
-
-    var_s4 = saved_reg_s4;
-    var_t1 = &D_00240300;
-    var_t0 = sp;
-    if ((s32) &D_00240300 & 7) {
-        do {
-            M2C_FIELD(var_t0, s64 *, 0) = (s64) M2C_FIELD(var_t1, s64 *, 0);
-            M2C_FIELD(var_t0, s64 *, 8) = (s64) M2C_FIELD(var_t1, s64 *, 8);
-            M2C_FIELD(var_t0, s64 *, 0x10) = (s64) M2C_FIELD(var_t1, s64 *, 0x10);
-            M2C_FIELD(var_t0, s64 *, 0x18) = (s64) M2C_FIELD(var_t1, s64 *, 0x18);
-            var_t1 += 0x20;
-            var_t0 += 0x20;
-        } while (var_t1 != (&D_00240300 + 0x100));
-    } else {
-        do {
-            M2C_FIELD(var_t0, s64 *, 0) = (s64) M2C_FIELD(var_t1, s64 *, 0);
-            M2C_FIELD(var_t0, s64 *, 8) = (s64) M2C_FIELD(var_t1, s64 *, 8);
-            M2C_FIELD(var_t0, s64 *, 0x10) = (s64) M2C_FIELD(var_t1, s64 *, 0x10);
-            M2C_FIELD(var_t0, s64 *, 0x18) = (s64) M2C_FIELD(var_t1, s64 *, 0x18);
-            var_t1 += 0x20;
-            var_t0 += 0x20;
-        } while (var_t1 != (&D_00240300 + 0x100));
-    }
-    temp_s2 = M2C_FIELD(&D_002372C0, s32 *, 0x30);
-    temp_s7 = M2C_FIELD(&D_002372C0, s32 *, 0x38);
-    temp_s6 = M2C_FIELD(&D_002372C0, s32 *, 0x34);
-    temp_v1 = temp_s2 * 4;
-    M2C_FIELD(var_t0, s64 *, 0) = (s64) M2C_FIELD(var_t1, s64 *, 0);
-    M2C_FIELD(var_t0, s64 *, 8) = (s64) M2C_FIELD(var_t1, s64 *, 8);
-    temp_a0 = temp_v1 + &D_002373A0;
-    M2C_FIELD(var_t0, s64 *, 0x10) = (s64) M2C_FIELD(var_t1, s64 *, 0x10);
-    temp_s3 = D_0023848C;
-    temp_s0 = *(temp_v1 + &D_002373C0);
-    temp_s1 = D_0023A360 + (*temp_a0 * 0x6C);
-    switch (D_002397EC) {                           /* switch 1; irregular */
-    case 0x2000:                                    /* switch 1 */
-        func_001B9070(temp_a0, &D_002373C0, D_002397EC, 0x2100);
-        func_001BF0A0(sp, 0);
-        return;
-    case 0x2100:                                    /* switch 1 */
-    case 0x2200:                                    /* switch 1 */
-        sp138 = &D_002397D0;
-        sp130 = 1.0f;
-        sp13C = &D_00237BE8;
-        sp134 = 0;
-        sp12C = 1.0f;
-        sp128 = 0;
-        func_001BBD20(2, &D_002373C0, D_002397EC, 0x2100, 0x42000000, 0x42200000);
-        func_001BBC70(&D_00237BE8, 1, 70.0f, 44.0f);
-        sp14A = 0;
-        sp140 = M2C_FIELD(temp_s3, f32 *, 0x34);
-        sp144 = M2C_FIELD(temp_s3, f32 *, 0x38);
-        func_001B9518(&sp140, temp_s0, temp_s2, M2C_FIELD(temp_s1, s8 *, 0x12));
-        sp280 = &sp150;
-        (*(M2C_UNK (**)(M2C_UNK *, void *, M2C_UNK))0x1019A0)(sp280, temp_s1, 0x6C);
-        func_001C9288(sp280, 0, 0, 0);
-        func_001C8998(sp280, -1, 0, 3);
-        if (D_002397EC == 0x2200) {
-            (*(s32 (**)())0x1019A0)(&sp1BC, temp_s1, 0x6C);
-            func_001C9288(&sp1BC, 0, 0, 0);
-            func_001C8998(&sp1BC, (s8) temp_s6, *(s32 *)((((temp_s6 << 8) + temp_s7) * 4) + D_00237398), 0);
+    Windows windows = D_00240300;
+    Screen *screen = D_0023848C;
+    NJS_SPRITE sprite;
+    MemberPlace place;
+    Member buf[2];
+    Number number;
+    MovingWindow w;
+    s32 who = D_002372C0[0x30 / 4];
+    s32 slot = D_002372C0[0x34 / 4];
+    s32 row = D_002372C0[0x38 / 4];
+    Member *m = D_0023A360;
+    s32 state;
+    s32 i;
+    s32 diff;
+    f32 step;
+    m += D_002373A0[who];
+    state = D_002373C0[who];
+    switch (D_002397EC) {
+        case 0x2000:
+            func_001B9070();
+            func_001BF0A0(windows.window, 0);
+            break;
+        case 0x2100:
+        case 0x2200:
+            sprite.tlist = &D_002397D0;
+            sprite.tanim = D_00237BE8;
+            sprite.ang = 0;
+            sprite.sx = 1.0f;
+            sprite.sy = 1.0f;
+            sprite.p.z = 0.0f;
+            func_001BBD20(2, 32.0f, 40.0f);
+            func_001BBC70(D_00237BE8, 1, 70.0f, 44.0f);
+            place.x = screen->items.window.x;
+            place.y = screen->items.window.y;
+            place.side = 0;
+            func_001B9518(&place, state, who, m->level);
+            (*((void (**)(void *, void *, s32)) 0x1019A0))(&buf[0], m, sizeof(Member));
+            func_001C9288(&buf[0], 0, 0, 0, 3);
+            func_001C8998(&buf[0], -1, 0, 3);
+            if (D_002397EC == 0x2200) {
+            (*((void (**)(void *, void *, s32)) 0x1019A0))(&buf[1], m, sizeof(Member));
+            func_001C9288(&buf[1], 0, 0, 0, 3);
+            func_001C8998(&buf[1], slot, D_00237398[(slot << 8) + row].id, 0);
         }
-        M2C_FIELD(&D_00237BE8, u16 *, 0x38) = 1U;
-        var_s1 = 0;
-        sp288 = temp_s3 + 0x28;
-        sp284 = temp_s3 + 0xA0;
-        do {
-            temp_f20 = (f32) (var_s1 * 0x18);
-            func_001BBC70(&D_00237BE8, 2, M2C_FIELD(temp_s3, f32 *, 0x34) + 120.0f, M2C_FIELD(temp_s3, f32 *, 0x38) + temp_f20);
-            temp_f1 = M2C_FIELD(temp_s3, f32 *, 0x34) + 120.0f;
-            sp138 = &D_002397D0;
-            sp120 = temp_f1;
-            sp13C = &D_002410E0;
-            M2C_FIELD(&D_00237BE8, u16 *, 0x38) = (u16) (M2C_FIELD(&D_00237BE8, u16 *, 0x38) + 1);
-            sp120 = temp_f1 + 60.0f;
-            sp124 = M2C_FIELD(temp_s3, f32 *, 0x38) + temp_f20;
-            switch (var_s1) {                       /* switch 2; irregular */
-            case 0:                                 /* switch 2 */
-                var_a0 = sp184;
-block_26:
-                func_001BE7E0(var_a0, &sp120, 1, 3, 0xC1800000);
-                break;
-            case 1:                                 /* switch 2 */
-                var_a0 = sp186;
-                goto block_26;
-            case 2:                                 /* switch 2 */
-                var_a0 = sp188;
-                goto block_26;
-            case 3:                                 /* switch 2 */
-                func_001BE7E0(sp18A, &sp120, 1, 3, 0xC1800000);
-                break;
+            D_00237BE8[2].texid = 1;
+            for (i = 0; i < 4; i++) {
+            func_001BBC70(D_00237BE8, 2, screen->items.window.x + 120.0f, screen->items.window.y + (i * 0x18));
+            sprite.p.x = screen->items.window.x + 120.0f;
+            sprite.tlist = &D_002397D0;
+            sprite.tanim = D_002410E0;
+            D_00237BE8[2].texid++;
+            sprite.p.x += 60.0f;
+            sprite.p.y = screen->items.window.y + (i * 0x18);
+            switch (i) {
+                case 0:
+                    func_001BE7E0(buf[0].stat[0], &sprite, -16.0f, 1, 3);
+                    break;
+                case 1:
+                    func_001BE7E0(buf[0].stat[1], &sprite, -16.0f, 1, 3);
+                    break;
+                case 2:
+                    func_001BE7E0(buf[0].stat[2], &sprite, -16.0f, 1, 3);
+                    break;
+                case 3:
+                    func_001BE7E0(buf[0].stat[3], &sprite, -16.0f, 1, 3);
+                    break;
             }
             if (D_002397EC == 0x2200) {
-                if (var_s1 != 1) {
-                    if (var_s1 < 2) {
-                        var_v0 = sp1F0;
-                        if (var_s1 != 0) {
-
-                        } else {
-                            var_v1 = sp184;
-                            goto block_41;
-                        }
-                    } else if (var_s1 != 2) {
-                        var_v0 = sp1F6;
-                        if (var_s1 != 3) {
-
-                        } else {
-                            var_v1 = sp18A;
-                            goto block_41;
-                        }
-                    } else {
-                        var_v0 = sp1F4;
-                        var_v1 = sp188;
-                        goto block_41;
-                    }
-                } else {
-                    var_v0 = sp1F2;
-                    var_v1 = sp186;
-block_41:
-                    sp230 = (s32) var_v0;
-                    var_s4 = var_v0 - var_v1;
+                switch (i) {
+                    case 0:
+                        number.value = buf[1].stat[0];
+                        diff = number.value - buf[0].stat[0];
+                        break;
+                    case 1:
+                        number.value = buf[1].stat[1];
+                        diff = number.value - buf[0].stat[1];
+                        break;
+                    case 2:
+                        number.value = buf[1].stat[2];
+                        diff = number.value - buf[0].stat[2];
+                        break;
+                    case 3:
+                        number.value = buf[1].stat[3];
+                        diff = number.value - buf[0].stat[3];
+                        break;
                 }
-                sp238 = 1;
-                sp244 = 0;
-                sp23C = -16.0f;
-                sp234 = 3;
-                if (var_s4 != 0) {
-                    sp138 = &D_002397D8;
-                    sp13C = &D_00237BE8;
-                    DrawSprite2D(&sp120, 7, 0x22, 0xC1800000);
-                    sp240 = 0;
-                    sp248 = 0;
-                    sp120 = sp120 + 12.0f + 12.0f;
-                    if (var_s4 > 0) {
-                        sp240 = 3;
-                    } else if (var_s4 < 0) {
-                        sp240 = 2;
+                number.padding = 1;
+                number.wide = 0;
+                number.pri = -16.0f;
+                number.digits = 3;
+                if (diff != 0) {
+                    sprite.tlist = &D_002397D8;
+                    sprite.tanim = D_00237BE8;
+                    DrawSprite2D(&sprite, 7, -16.0f, 0x22);
+                    step = 12.0f;
+                    number.color = 0;
+                    number.suffix = 0;
+                    sprite.p.x = (sprite.p.x + step) + step;
+                    if (diff > 0) {
+                        number.color = 3;
+                    } else
+                        if (diff <= -1) {
+                        number.color = 2;
                     }
-                    func_001BE838(&sp120, &sp230);
+                    func_001BE838(&sprite, &number);
                 }
             }
-            var_s1 += 1;
-        } while (var_s1 < 4);
-        if (D_002397EC == 0x2200) {
-            func_001B9E58(&sp1BC, M2C_FIELD(temp_s3, f32 *, 0x34), (sp48 + 120.0f) - 4.0f);
+        }
+            if (D_002397EC == 0x2200) {
+            func_001B9E58(&buf[1], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
         } else {
-            func_001B9E58(sp280, M2C_FIELD(temp_s3, f32 *, 0x34), (sp48 + 120.0f) - 4.0f);
+            func_001B9E58(&buf[0], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
         }
-        if (D_002397EC == 0x2100) {
-            (*(s32 (**)())0x1019A0)(&sp250, temp_s3 + 0x50, 0x28);
-            sp258 = 0;
-            sp260 += 40.0f;
-            func_001BFD38(&sp250, 0);
+            if (D_002397EC == 0x2100) {
+            (*((void (**)(void *, void *, s32)) 0x1019A0))(&w, &screen->info, sizeof(MovingWindow));
+            w.window.height = 0;
+            w.window.y += 40.0f;
+            func_001BFD38(&w, 0);
         }
-        (*(s32 (**)())0x1019A0)(&sp250, sp288, 0x28);
-        sp258 = 0;
-        sp260 += 112.0f;
-        func_001BFD38(&sp250, 0);
-        (*(s32 (**)())0x1019A0)(&sp250, sp284, 0x28);
-        sp258 = 0;
-        sp260 += 40.0f;
-        func_001BFD38(&sp250, 0);
-        break;
+            (*((void (**)(void *, void *, s32)) 0x1019A0))(&w, &screen->items, sizeof(MovingWindow));
+            w.window.height = 0;
+            w.window.y += 112.0f;
+            func_001BFD38(&w, 0);
+            (*((void (**)(void *, void *, s32)) 0x1019A0))(&w, &screen->help, sizeof(MovingWindow));
+            w.window.height = 0;
+            w.window.y += 40.0f;
+            func_001BFD38(&w, 0);
+            break;
     }
 }
