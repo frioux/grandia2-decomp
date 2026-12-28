@@ -126,11 +126,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
         start = 0.0f;
     }
     frames = motion->frames;
-    actor->motion = motion;
     actor->unk34 = flags;
     actor->last = start;
     actor->frame = start;
     actor->unk30 = flags;
+    actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
 }
 
@@ -253,7 +253,12 @@ void func_00151608(Actor *actor) {
             break;
         case 2:
             if (actor->step == 0) {
-                SetMotion(actor, data->motion, data->motionFlags, 0.0f);
+                {
+                    Motion *m = data->motion;
+                    s32 flags = data->motionFlags;
+
+                    SetMotion(actor, m, flags, 0.0f);
+                }
                 actor->unk34 = 0;
                 actor->last = actor->end;
                 func_0010C908(actor, func_0010C130(actor, 2, 0));

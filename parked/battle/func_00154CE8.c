@@ -135,11 +135,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
         start = 0.0f;
     }
     frames = motion->frames;
-    actor->motion = motion;
     actor->unk34 = flags;
     actor->last = start;
     actor->frame = start;
     actor->unk30 = flags;
+    actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
 }
 
@@ -174,10 +174,20 @@ void func_00154CE8(Actor *actor) {
                 } else {
                     actor->rate = 1.0f / ((skill->slow - skill->fast) * ((5 - actor->level) * 0.2f) + skill->fast);
                 }
-                SetMotion(actor, data->cast, data->castFlags, 0.0f);
+                {
+                    Motion *m = data->cast;
+                    s32 flags = data->castFlags;
+
+                    SetMotion(actor, m, flags, 0.0f);
+                }
                 actor->step++;
             } else if (actor->frame == actor->last && actor->motion == data->cast) {
-                SetMotion(actor, data->hold, data->holdFlags, 0.0f);
+                {
+                    Motion *m = data->hold;
+                    s32 flags = data->holdFlags;
+
+                    SetMotion(actor, m, flags, 0.0f);
+                }
             }
             func_0010C1B0(actor);
             if (actor->wait <= 0.0f) {
@@ -216,7 +226,12 @@ void func_00154CE8(Actor *actor) {
                     func_0010C1B0(actor);
                     func_001555C8(actor);
                     if (actor->frame == actor->last && actor->motion == data->cast) {
-                        SetMotion(actor, data->hold, data->holdFlags, 0.0f);
+                        {
+                            Motion *m = data->hold;
+                            s32 flags = data->holdFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     }
                     if (work->running == 0 && actor->motion == data->hold) {
                         actor->step = 0;
@@ -268,7 +283,12 @@ void func_00154CE8(Actor *actor) {
                 }
                 D_00164AD8[actor->index] = 0;
             }
-            SetMotion(actor, data->idle, data->idleFlags, 0.0f);
+            {
+                Motion *m = data->idle;
+                s32 flags = data->idleFlags;
+
+                SetMotion(actor, m, flags, 0.0f);
+            }
             actor->unkC0 = 1;
             actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f - D_00166168[actor->index];
             actor->previous = actor->position;

@@ -139,11 +139,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
         start = 0.0f;
     }
     frames = motion->frames;
-    actor->motion = motion;
     actor->unk34 = flags;
     actor->last = start;
-    actor->frame = start;
     actor->unk30 = flags;
+    actor->frame = start;
+    actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
 }
 
@@ -169,7 +169,12 @@ void func_00153898(Actor *actor) {
                     actor->repeat = actor->combo;
                     actor->resume = 0.0f;
                     if (actor->motion != data->idle && actor->motion != data->ready) {
-                        SetMotion(actor, data->idle, data->idleFlags, actor->resume);
+                        {
+                            Motion *m = data->idle;
+                            s32 flags = data->idleFlags;
+
+                            SetMotion(actor, m, flags, actor->resume);
+                        }
                         actor->unk34 = 0;
                         actor->last = actor->end;
                     }
@@ -183,7 +188,12 @@ void func_00153898(Actor *actor) {
                     }
                     func_0010C1B0(actor);
                     if (actor->frame == actor->last && actor->motion == data->idle) {
-                        SetMotion(actor, data->ready, data->readyFlags, 0.0f);
+                        {
+                            Motion *m = data->ready;
+                            s32 flags = data->readyFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     }
                     if (actor->wait <= 0.0f) {
                         if (actor->target < 4 && !(actor->status & 8)) {
@@ -213,7 +223,12 @@ void func_00153898(Actor *actor) {
                             actor->time = 0;
                         }
                     }
-                    SetMotion(actor, data->charge, data->chargeFlags, 0.0f);
+                    {
+                        Motion *m = data->charge;
+                        s32 flags = data->chargeFlags;
+
+                        SetMotion(actor, m, flags, 0.0f);
+                    }
                     func_0012F5B8(actor->index);
                     actor->step++;
                 case 1:
@@ -242,11 +257,26 @@ void func_00153898(Actor *actor) {
                 case 2:
                     actor->flags |= 1;
                     if (actor->combo < 3) {
-                        SetMotion(actor, data->strike, data->strikeFlags, 0.0f);
+                        {
+                            Motion *m = data->strike;
+                            s32 flags = data->strikeFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     } else if (actor->combo == 3) {
-                        SetMotion(actor, data->third, data->thirdFlags, 0.0f);
+                        {
+                            Motion *m = data->third;
+                            s32 flags = data->thirdFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     } else {
-                        SetMotion(actor, data->finish, data->finishFlags, 0.0f);
+                        {
+                            Motion *m = data->finish;
+                            s32 flags = data->finishFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     }
                     actor->unk34 = 0;
                     actor->last = actor->end;

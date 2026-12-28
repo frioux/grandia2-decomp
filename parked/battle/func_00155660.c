@@ -230,7 +230,12 @@ void func_00155660(Actor *actor) {
                     func_0010C1B0(actor);
                     func_00156010(actor);
                     if (actor->frame == actor->last && actor->motion == data->cast) {
-                        SetMotion(actor, data->hold, data->holdFlags, 0.0f);
+                        {
+                            Motion *m = data->hold;
+                            s32 flags = data->holdFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     }
                     if (work->running == 0 && actor->motion == data->hold) {
                         actor->step = 0;

@@ -154,7 +154,12 @@ void func_001543B8(Actor *actor) {
                 case 0:
                     actor->rate = 1.0f / 60.0f;
                     if (actor->motion != data->idle && actor->motion != data->ready) {
-                        SetMotion(actor, data->idle, data->idleFlags, 0.0f);
+                        {
+                            Motion *m = data->idle;
+                            s32 flags = data->idleFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                         actor->unk34 = 0;
                         actor->last = actor->end;
                     }
@@ -167,7 +172,12 @@ void func_001543B8(Actor *actor) {
                     }
                     func_0010C1B0(actor);
                     if (actor->frame == actor->last && actor->motion == data->idle) {
-                        SetMotion(actor, data->ready, data->readyFlags, 0.0f);
+                        {
+                            Motion *m = data->ready;
+                            s32 flags = data->readyFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     }
                     if (actor->wait <= 0.0f) {
                         if (actor->target < 4 && !(actor->status & 8)) {
@@ -197,7 +207,12 @@ void func_001543B8(Actor *actor) {
                             actor->time = 0;
                         }
                     }
-                    SetMotion(actor, data->charge, data->chargeFlags, 0.0f);
+                    {
+                        Motion *m = data->charge;
+                        s32 flags = data->chargeFlags;
+
+                        SetMotion(actor, m, flags, 0.0f);
+                    }
                     actor->step++;
                 case 1:
                     if (actor->time < 0x10) {
