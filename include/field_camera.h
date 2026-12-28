@@ -84,6 +84,19 @@ extern FieldCamera *CamGet(void);
 extern f32 CamFovDistance(s32 fov);
 extern void CamScrSaveCamera(s32 which);
 extern void CamScrUpdate(void);
+extern void CamScrReset(void *camera);
+extern void CamScrSetMove(FieldCamera *camera, s32 axis, s32 value);
+extern void CamScrSetPos(FieldCamera *camera, s32 axis, s32 value);
+extern void CamScrSetTurn(FieldCamera *camera, s32 axis, s32 value);
+extern void CamScrSetClip(FieldCamera *camera, s32 axis, s32 value);
+extern void CamScrMoveInterpStart(CamScrInterp *interp, s32 axis, CamScrInterpCmd *cmd, FieldCamera *camera);
+extern void CamScrTurnInterpStart(CamScrInterp *interp, s32 axis, CamScrInterpCmd *cmd, FieldCamera *camera);
+extern void CamScrPosInterpStart(CamScrInterp *interp, s32 axis, CamScrInterpCmd *cmd, FieldCamera *camera);
+extern void CamScrZoomInterpStart(CamScrInterp *interp, CamScrInterpCmd *cmd, FieldCamera *camera);
+extern void CamScrPersInterpStart(CamScrInterp *interp, CamScrInterpCmd *cmd, FieldCamera *camera);
+extern void CamScrLengthInterpStart(CamScrInterp *interp, CamScrInterpCmd *cmd, FieldCamera *camera);
+extern f32 CamScrInterpStep(CamScrInterp *interp);
+extern void CamLockSet(s32 bit, s32 on);
 extern void CamPadTurn(CamPad *pad, FieldCamera *camera);
 extern void CamPadTilt(CamPad *pad, FieldCamera *camera);
 extern void CamPadZoom(CamPad *pad, FieldCamera *camera);
@@ -92,5 +105,49 @@ extern void CamTiltStep(CamPad *pad, FieldCamera *camera);
 extern void CamZoomStep(FieldCamera *camera);
 extern s32 CamTiltModeGet(void);
 extern void CamTiltModeSet(void);
+
+/* the paths a map's scripts move things along: eight short and eight long */
+typedef struct {
+    f32 x[64];
+    f32 y[64];
+    f32 z[64];
+} MapPathSmall;
+
+typedef struct {
+    f32 x[0x220];
+    f32 y[0x220];
+    f32 z[0x220];
+} MapPathBig;
+
+typedef struct {
+    f32 x[20];
+    f32 y[20];
+    f32 z[20];
+    f32 e[20];
+    f32 c[20];
+    f32 px[0x220];
+    f32 py[0x220];
+    f32 pz[0x220];
+    MapPathSmall small[8];
+    MapPathBig big[8];
+    s16 smallUsed[8];
+    s16 bigUsed[8];
+} MapPathWork;
+
+extern MapPathWork *D_002390EC;
+
+/* a camera point following one of them, x/y/z added */
+typedef struct {
+    s16 type;           /* 0 a short path, 1 a long one */
+    s16 idx;
+    s32 count;
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 active;
+    s16 frame;
+} CamScrPath;
+
+extern void CamScrPathStart(CamScrPath *path, s16 id);
 
 #endif
