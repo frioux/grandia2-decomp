@@ -1,4 +1,4 @@
-/* score 1895: a real version. */
+/* score 1880: a real version. */
 #include "common.h"
 #pragma cc 991111-01
 
@@ -40,16 +40,18 @@ extern s32 D_002E7188;
 
 /* Fill the screen with copies of the map's cells that use one texture. */
 void func_0026B128(Poly *poly, s32 *count, Map *map) {
-    s32 tex;
-    s32 i, j, r, c;
-    f32 xoff;
+    s32 nx, ny;
     s32 yoff;
-    s32 n, base, total, nx, ny;
-    f32 tile;
+    s32 total;
+    f32 xoff;
     f32 z;
-    f32 off;
     Point p;
     Vertex *buf;
+    s32 tex;
+    s32 i, j, r, c;
+    s32 n, base;
+    f32 tile;
+    f32 off;
 
     z = map->z;
     tex = *count;
