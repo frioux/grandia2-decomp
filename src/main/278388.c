@@ -17,7 +17,7 @@ void func_002783B0(u8 *p) {
     viBufBeginPut(p + 0x48);
 }
 
-extern void func_00278E90(void *);
+extern void viBufEndPut(void *);
 void func_002783B8(u8 *p) {
-    func_00278E90(p + 0x48);
+    viBufEndPut(p + 0x48);
 }

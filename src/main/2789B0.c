@@ -13,7 +13,7 @@ typedef struct {
     u32 count;
 } S;
 
-s32 func_002789D0(S *s, u32 addr) {
+s32 getFifoIndex(S *s, u32 addr) {
     if (addr == ((s->count * 16 + s->start + 0x10) & 0x0FFFFFFF)) {
         return 0;
     }
@@ -28,7 +28,7 @@ s32 func_002789D0(S *s, u32 addr) {
 /* suspends every DMA channel while a channel's control register is written */
 #define D_SUSPEND 0x10000
 
-void func_00278A10(u32 chcr) {
+void setD3Chcr(u32 chcr) {
     D_ENABLEW = D_ENABLER | D_SUSPEND;
     D3_CHCR = chcr;
     D_ENABLEW = D_ENABLER & ~D_SUSPEND;
@@ -37,7 +37,7 @@ void func_00278A10(u32 chcr) {
     }
 }
 
-void func_00278A68(u32 chcr) {
+void setD4Chcr(u32 chcr) {
     D_ENABLEW = D_ENABLER | D_SUSPEND;
     D4_CHCR = chcr;
     D_ENABLEW = D_ENABLER & ~D_SUSPEND;

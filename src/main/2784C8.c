@@ -13,7 +13,7 @@ extern char D_003F3698[];
 extern void func_002783B0(S *, u32 *, s32 *, u32 *, s32 *);
 extern s32 func_00278878(u32, s32, u32, s32, T *, s32, s32, s32);
 extern void func_002783B8(const char *, s32);
-extern void func_00279678(void *);
+extern void viBufFlush(void *);
 
 s32 func_002784C8(S *s) {
     T tag = D_004018A0;
@@ -29,7 +29,7 @@ s32 func_002784C8(S *s) {
     }
     r = func_00278878((a0 & 0xFFFFFFF) | 0x20000000, n0, (a1 & 0xFFFFFFF) | 0x20000000, n1, &tag, 4, 0, 0);
     func_002783B8(D_003F3698, r);
-    func_00279678(s->q);
+    viBufFlush(s->q);
     if (s->state == 0) {
         s->state = 2;
     }

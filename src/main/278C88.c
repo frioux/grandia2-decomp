@@ -1,47 +1,65 @@
-#include "common.h"
+#include "movie.h"
 
-typedef struct {
-    u8 *data;
-    u8 *tags;
-    s32 count;
-    s32 wpos;
-    s32 rpos;
-    s32 frac;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    u8 pad2C[0x44 - 0x2C];
-    s32 active;
-    u64 unk48;
-} R;
-extern void func_00278AC0(void *, u32, s32, s32);
-extern void func_00278A68(s32);
+extern void WaitSema(s32);
+extern void SignalSema(s32);
+extern void scTag2(void *, u32, s32, s32);
+extern void setD4Chcr(s32);
 
-s32 func_00278C88(R *r) {
+s32 viBufReset(ViBuf *r) {
     s32 i;
 
-    r->active = 1;
-    r->wpos = 0;
-    r->rpos = 0;
-    r->frac = 0;
-    r->unk48 = 0;
-    r->unk1C = 0;
-    r->unk20 = 0;
-    r->unk24 = 0;
-    r->unk28 = 0;
-    for (i = 0; i < r->count; i++) {
-        func_00278AC0(r->tags + i * 16, (u32)(r->data + i * 2048), 3, 0x80);
+    r->isActive = 1;
+    r->dmaStart = 0;
+    r->dmaN = 0;
+    r->readBytes = 0;
+    r->totalBytes = 0;
+    r->env[0] = 0;
+    r->env[1] = 0;
+    r->env[2] = 0;
+    r->env[3] = 0;
+    for (i = 0; i < r->n; i++) {
+        scTag2(&r->tag[i], (u32)(r->data + i * 2048), 3, 0x80);
     }
-    func_00278AC0(r->tags + i * 16, (u32)r->tags & 0xFFFFFFF, 2, 0);
+    scTag2(&r->tag[i], (u32)r->tag & 0xFFFFFFF, 2, 0);
     *(volatile u32 *)0x1000B420 = 0;
     *(volatile u32 *)0x1000B410 = (u32)r->data & 0xFFFFFFF;
-    *(volatile u32 *)0x1000B430 = (u32)r->tags & 0xFFFFFFF;
+    *(volatile u32 *)0x1000B430 = (u32)r->tag & 0xFFFFFFF;
     *(volatile u32 *)0x1000F590 = 0x10000;
-    func_00278A68(5);
+    setD4Chcr(5);
     *(volatile u32 *)0x1000F590 = 0;
     __asm__ volatile("sync");
     return 1;
 }
 
+void viBufBeginPut(ViBuf *v, u8 **ptr1, s32 *len1, u8 **ptr2, s32 *len2) {
+    s32 off;
+    s32 avail;
+    s32 room;
+    s32 r;
+    s32 t;
+    s32 b;
+    s32 s;
+    s32 b2;
+
+    WaitSema(v->sema);
+    r = v->dmaN;
+    t = r + 2;
+    avail = ((v->n - t) << 11) - v->readBytes;
+    off = (((v->dmaStart + r) << 11) + v->readBytes) % v->buffSize;
+    room = v->buffSize - off;
+    if (room >= avail) {
+        b2 = (s32)v->data;
+        *len1 = avail;
+        *len2 = 0;
+        *ptr1 = (u8 *)(b2 + off);
+        *ptr2 = 0;
+    } else {
+        *len1 = room;
+        b = (s32)v->data;
+        s = v->buffSize;
+        *ptr1 = (u8 *)(b + off);
+        *ptr2 = (u8 *)b;
+        *len2 = avail - (s - off);
+    }
+    SignalSema(v->sema);
+}
