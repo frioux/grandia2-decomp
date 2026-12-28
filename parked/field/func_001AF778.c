@@ -1,5 +1,5 @@
-/* Score 3190: the equipment screen. Real code; a few registers and the order of
- * some operations differ. */
+/* Score 610: the equipment screen. Real code; a few argument loads are in
+ * another order. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -23,18 +23,18 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x48];
-    s32 text;
+    u32 text;
     u8 pad4C[4];
 } Item;
 
 extern Windows D_00240300;
 extern s32 D_002372C0[];
-extern s32 (*D_00237398)[256];
+extern s32 *D_00237398;
 extern s32 D_0023739C;
 extern s32 D_002373A0[];
 extern s32 D_002373C0[];
 extern u32 D_002373E4;
-extern s32 D_002378C0;
+extern volatile s32 D_002378C0;
 extern Member *D_0023A360;
 extern Item *D_0023A368;
 extern Screen *D_0023848C;
@@ -69,20 +69,19 @@ void func_001AF778(void) {
     s32 page;
     s32 id;
     s32 state;
-    Member *m;
+    Member *m = D_0023A360;
     Screen *screen;
     s32 value;
     s32 i;
     Item *item;
-
     who = D_002372C0[0x30 / 4];
     slot = D_002372C0[0x34 / 4];
     entry = D_002372C0[0x38 / 4];
     page = D_002372C0[0x3C / 4];
-    state = D_002373C0[who];
     screen = D_0023848C;
     id = D_002373A0[who];
-    m = &D_0023A360[id];
+    state = D_002373C0[who];
+    m += id;
     sprite.tlist = &D_002397D0;
     sprite.tanim = D_00237BE8;
     sprite.ang = 0;
@@ -90,66 +89,67 @@ void func_001AF778(void) {
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     switch (D_002397EC) {
-    case 0x2000:
-        sprite.p.x = windows.window[0].x;
-        sprite.p.y = windows.window[0].y - 56.0f;
-        DrawSprite2D(&sprite, 0, -16.0f, 0x22);
-        sprite.p.y = windows.window[0].y - 48.0f - 4.0f;
-        sprite.p.x = windows.window[0].x + 48.0f;
-        sprite.tlist = &D_002397D8;
-        sprite.tanim = D_00237BE8;
-        DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-        sprite.p.x = windows.window[0].x + 24.0f;
-        sprite.p.y = windows.window[0].y;
-        DrawSprite2D(&sprite, 3, -16.0f, 0x22);
-        func_001BBCC8(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
-        func_001BBCC8(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
-        if (!(D_002373E4 & 0x30)) {
+        case 0x2000:
+            sprite.p.x = windows.window[0].x;
+            sprite.p.y = windows.window[0].y - 56.0f;
+            DrawSprite2D(&sprite, 0, -16.0f, 0x22);
+            sprite.p.y = (windows.window[0].y - 48.0f) - 4.0f;
+            sprite.p.x = windows.window[0].x + 48.0f;
+            sprite.tlist = &D_002397D8;
+            sprite.tanim = D_00237BE8;
+            DrawSprite2D(&sprite, 1, -16.0f, 0x22);
+            sprite.p.x = windows.window[0].x + 24.0f;
+            sprite.p.y = windows.window[0].y;
+            DrawSprite2D(&sprite, 3, -16.0f, 0x22);
+            func_001BBCC8(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
+            func_001BBCC8(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+            if (!(D_002373E4 & 0x30)) {
             if (screen->members.frames < 6) {
                 for (i = 0; i < 6; i++) {
                     switch (i) {
-                    case 0:
-                        value = m->element[0];
-                        break;
-                    case 1:
-                        value = m->element[1];
-                        break;
-                    case 2:
-                        value = m->element[2];
-                        break;
-                    case 3:
-                        value = m->element[3];
-                        break;
-                    case 4:
-                        value = m->element[4];
-                        break;
-                    case 5:
-                        value = m->element[5];
-                        break;
+                        case 0:
+                            value = m->element[0];
+                            break;
+                        case 1:
+                            value = m->element[1];
+                            break;
+                        case 2:
+                            value = m->element[2];
+                            break;
+                        case 3:
+                            value = m->element[3];
+                            break;
+                        case 4:
+                            value = m->element[4];
+                            break;
+                        case 5:
+                            value = m->element[5];
+                            break;
                     }
-                    if (value != -1) {
-                        func_001BB378(value, i + 14, screen->members.window.x + 24.0f,
-                                      screen->members.window.y + i * 24.0f);
+                    if (value != (-1)) {
+                        func_001BB378(value, i + 14, screen->members.window.x + 24.0f, screen->members.window.y + (i * 24.0f));
                     }
                 }
             }
-        } else if (D_002373E4 & 0x20) {
-            D_002373E4 = (D_002373E4 & ~0x20) | 0x10;
-        } else if (D_002373E4 & 0x10) {
+        } else
+            if (D_002373E4 & 0x20) {
+            D_002373E4 = (D_002373E4 & (~0x20)) | 0x10;
+        } else
+            if (D_002373E4 & 0x10) {
             func_001A5040(id, 14);
             D_002373E4 &= ~0x10;
         }
-        func_001BBCC8(D_00241DF0, 2, who * 148.0f + 40.0f, 120.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f));
-        break;
-    case 0x2100:
-    case 0x2200:
-        if (D_002397EC == 0x2100) {
+            func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f));
+            break;
+        case 0x2100:
+        case 0x2200:
+            if (D_002397EC == 0x2100) {
             sprite.tanim = D_00241DF0;
             if (D_0023739C > 1) {
-                sprite.p.x = screen->skills.window.x - 24.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                sprite.p.x = (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
                 sprite.p.y = screen->skills.window.y - 56.0f;
                 DrawSprite2D(&sprite, 0, -15.0f, 0x22);
-                sprite.p.x = screen->skills.window.x + 96.0f + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                sprite.p.x = (screen->skills.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
                 sprite.p.y = screen->skills.window.y - 56.0f;
                 DrawSprite2D(&sprite, 1, -15.0f, 0x22);
             }
@@ -158,18 +158,108 @@ void func_001AF778(void) {
             sprite.tanim = D_00237BE8;
             sprite.p.y = screen->list.window.y + 1.0f;
             DrawSprite2D(&sprite, 3, -16.0f, 0x22);
-            func_001BBEA8(0x48, 0x18, screen->list.window.x + page * 84.0f + 48.0f, screen->list.window.y + 1.0f);
+            func_001BBEA8(0x48, 0x18, (screen->list.window.x + (page * 84.0f)) + 48.0f, screen->list.window.y + 1.0f);
             if (!(D_002373E4 & 0x30)) {
                 D_00237BE8[5].texid = 8;
                 for (i = 0; i < 6; i++) {
                     sprite.p.x = screen->list.window.x;
-                    sprite.p.y = screen->list.window.y + 24.0f + i * 48 + 16.0f;
+                    sprite.p.y = ((screen->list.window.y + 24.0f) + (i * 48)) + 16.0f;
                     DrawSprite2D(&sprite, 5, -16.0f, 0x22);
                     D_00237BE8[5].texid++;
                 }
                 D_00237BE8[6].texid = 14;
                 for (i = 0; i < 6; i++) {
                     switch (i) {
+                        case 0:
+                            value = m->element[0];
+                            break;
+                        case 1:
+                            value = m->element[1];
+                            break;
+                        case 2:
+                            value = m->element[2];
+                            break;
+                        case 3:
+                            value = m->element[3];
+                            break;
+                        case 4:
+                            value = m->element[4];
+                            break;
+                        case 5:
+                            value = m->element[5];
+                            break;
+                    }
+                    func_001BB378(value, D_00237BE8[6].texid, screen->list.window.x, ((screen->list.window.y + 48.0f) + (i * 48)) + 16.0f);
+                    D_00237BE8[6].texid++;
+                }
+            } else
+                if (D_002373E4 & 0x20) {
+                D_002373E4 = (D_002373E4 & (~0x20)) | 0x10;
+            } else
+                if (D_002373E4 & 0x10) {
+                func_001A5040(id, 14);
+                D_002373E4 &= ~0x10;
+            }
+            func_001BBEA8(screen->list.window.width, 0x18, screen->list.window.x, ((screen->list.window.y + 48.0f) + (slot * 48.0f)) + 16.0f);
+        } else {
+            sprite.p.x = screen->items.window.x;
+            D_00237BE8[5].texid = slot + 8;
+            sprite.tlist = &D_002397D8;
+            sprite.tanim = D_00237BE8;
+            sprite.p.y = screen->items.window.y;
+            DrawSprite2D(&sprite, 5, -16.0f, 0x22);
+            sprite.p.x = (screen->items.window.x + 168.0f) + 12.0f;
+            sprite.tlist = &D_002397D0;
+            sprite.tanim = D_002410E0;
+            sprite.p.y = screen->items.window.y;
+            func_001BE7E0(entry + 1, &sprite, -16.0f, 1, 3);
+            DrawSprite2D(&sprite, 12, -16.0f, 0x22);
+            sprite.p.x += 12.0f;
+            func_001BE7E0(D_002468A8[slot], &sprite, -16.0f, 1, 3);
+            for (i = 0; (i < 8) && ((D_00246838 + i) < D_002468A8[slot]); i++) {
+                func_001BA210(D_00237398[(slot << 8) + (D_00246838 + i)], i + 14, screen->items.window.x, (screen->items.window.y + 48.0f) + (i * 28.0f));
+            }
+            switch (slot) {
+                case 0:
+                    value = m->element[0];
+                    break;
+                case 1:
+                    value = m->element[1];
+                    break;
+                case 2:
+                    value = m->element[2];
+                    break;
+                case 3:
+                    value = m->element[3];
+                    break;
+                case 4:
+                    value = m->element[4];
+                    break;
+                case 5:
+                    value = m->element[5];
+                    break;
+            }
+            func_001BA118(value, 7, screen->item.window.x, screen->item.window.y);
+            func_001BBEA8(screen->items.window.width, 0x18, screen->items.window.x, (screen->items.window.y + 48.0f) + ((entry - D_00246838) * 28));
+            sprite.p.x = screen->items.window.x + 240.0f;
+            sprite.tanim = D_00241DF0;
+            if (D_00246838 > 0) {
+                sprite.p.y = (screen->items.window.y - 32.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                DrawSprite2D(&sprite, 2, -15.0f, 0x22);
+            }
+            if ((D_00246838 + 8) < D_002468A8[slot]) {
+                sprite.p.y = ((screen->items.window.y + screen->items.window.height) - 12.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                DrawSprite2D(&sprite, 3, -15.0f, 0x22);
+            }
+        }
+            break;
+    }
+    if (D_002397EC != 0x2000) {
+        func_001B8C08();
+        if (D_002373E4 & 0x40) {
+            D_002373E4 &= ~0x40;
+            if (D_002397EC == 0x2100) {
+                switch (slot) {
                     case 0:
                         value = m->element[0];
                         break;
@@ -188,139 +278,49 @@ void func_001AF778(void) {
                     case 5:
                         value = m->element[5];
                         break;
-                    }
-                    func_001BB378(value, D_00237BE8[6].texid, screen->list.window.x,
-                                  screen->list.window.y + 48.0f + i * 48 + 16.0f);
-                    D_00237BE8[6].texid++;
-                }
-            } else if (D_002373E4 & 0x20) {
-                D_002373E4 = (D_002373E4 & ~0x20) | 0x10;
-            } else if (D_002373E4 & 0x10) {
-                func_001A5040(id, 14);
-                D_002373E4 &= ~0x10;
-            }
-            func_001BBEA8(screen->list.window.width, 0x18, screen->list.window.x,
-                          screen->list.window.y + 48.0f + slot * 48.0f + 16.0f);
-        } else {
-            sprite.p.x = screen->items.window.x;
-            D_00237BE8[5].texid = slot + 8;
-            sprite.tlist = &D_002397D8;
-            sprite.tanim = D_00237BE8;
-            sprite.p.y = screen->items.window.y;
-            DrawSprite2D(&sprite, 5, -16.0f, 0x22);
-            sprite.p.x = screen->items.window.x + 168.0f + 12.0f;
-            sprite.tlist = &D_002397D0;
-            sprite.tanim = D_002410E0;
-            sprite.p.y = screen->items.window.y;
-            func_001BE7E0(entry + 1, &sprite, -16.0f, 1, 3);
-            DrawSprite2D(&sprite, 12, -16.0f, 0x22);
-            sprite.p.x += 12.0f;
-            func_001BE7E0(D_002468A8[slot], &sprite, -16.0f, 1, 3);
-            for (i = 0; i < 8 && D_00246838 + i < D_002468A8[slot]; i++) {
-                func_001BA210(D_00237398[slot][D_00246838 + i], i + 14, screen->items.window.x,
-                              screen->items.window.y + 48.0f + i * 28.0f);
-            }
-            switch (slot) {
-            case 0:
-                value = m->element[0];
-                break;
-            case 1:
-                value = m->element[1];
-                break;
-            case 2:
-                value = m->element[2];
-                break;
-            case 3:
-                value = m->element[3];
-                break;
-            case 4:
-                value = m->element[4];
-                break;
-            case 5:
-                value = m->element[5];
-                break;
-            }
-            func_001BA118(value, 7, screen->item.window.x, screen->item.window.y);
-            func_001BBEA8(screen->items.window.width, 0x18, screen->items.window.x,
-                          screen->items.window.y + 48.0f + (entry - D_00246838) * 28);
-            sprite.p.x = screen->items.window.x + 240.0f;
-            sprite.tanim = D_00241DF0;
-            if (D_00246838 > 0) {
-                sprite.p.y = screen->items.window.y - 32.0f - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
-                DrawSprite2D(&sprite, 2, -15.0f, 0x22);
-            }
-            if (D_00246838 + 8 < D_002468A8[slot]) {
-                sprite.p.y = screen->items.window.y + screen->items.window.height - 12.0f
-                    + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
-                DrawSprite2D(&sprite, 3, -15.0f, 0x22);
-            }
-        }
-        break;
-    }
-    if (D_002397EC != 0x2000) {
-        func_001B8C08();
-        if (D_002373E4 & 0x40) {
-            D_002373E4 &= ~0x40;
-            if (D_002397EC == 0x2100) {
-                switch (slot) {
-                case 0:
-                    value = m->element[0];
-                    break;
-                case 1:
-                    value = m->element[1];
-                    break;
-                case 2:
-                    value = m->element[2];
-                    break;
-                case 3:
-                    value = m->element[3];
-                    break;
-                case 4:
-                    value = m->element[4];
-                    break;
-                case 5:
-                    value = m->element[5];
-                    break;
                 }
                 func_001A4190(value, 0);
-            } else if (D_002397EC == 0x2200) {
+            } else
+                if (D_002397EC == 0x2200) {
                 func_001A4220(slot, entry);
             }
-        } else if (D_002373E4 & 0x80) {
-            D_002373E4 = (D_002373E4 & ~0x80) | 0x40;
+        } else
+            if (D_002373E4 & 0x80) {
+            D_002373E4 = (D_002373E4 & (~0x80)) | 0x40;
         }
         if (D_002397EC != 0x2000) {
             item = D_0023A368;
             if (D_002397EC == 0x2100) {
                 switch (slot) {
-                case 0:
-                    value = m->element[0];
-                    break;
-                case 1:
-                    value = m->element[1];
-                    break;
-                case 2:
-                    value = m->element[2];
-                    break;
-                case 3:
-                    value = m->element[3];
-                    break;
-                case 4:
-                    value = m->element[4];
-                    break;
-                case 5:
-                    value = m->element[5];
-                    break;
+                    case 0:
+                        value = m->element[0];
+                        break;
+                    case 1:
+                        value = m->element[1];
+                        break;
+                    case 2:
+                        value = m->element[2];
+                        break;
+                    case 3:
+                        value = m->element[3];
+                        break;
+                    case 4:
+                        value = m->element[4];
+                        break;
+                    case 5:
+                        value = m->element[5];
+                        break;
                 }
                 if (value == 0) {
                     return;
                 }
                 item += value;
-            } else if (D_002397EC == 0x2200) {
-                item += D_00237398[slot][entry];
+            } else
+                if (D_002397EC == 0x2200) {
+                item += D_00237398[(slot << 8) + entry];
             }
-            if (item->text != -1) {
-                func_001BBBC8(((s8 *)D_0023A368 + item->text)[1], 40.0f, 408.0f);
+            if (item->text != 0xFFFFFFFF) {
+                func_001BBBC8((((s8 *) D_0023A368) + item->text)[1], 40.0f, 408.0f);
             } else {
                 func_001BBBC8(0, 40.0f, 408.0f);
             }
