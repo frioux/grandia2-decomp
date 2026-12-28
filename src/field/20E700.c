@@ -67,3 +67,61 @@ void func_0020E758(u8 *data, s32 size) {
     func_002093F8(D_0023A1F0);
     D_0023AD20 = func_00234278(&D_0023A918);
 }
+
+typedef struct  {
+    s32 first;
+    s32 second;
+} S248F60;
+extern u32 D_0023A910;
+extern s32 D_0023A3D4;
+extern s32 D_00248F68;
+extern S248F60 D_00248F60;
+extern s32 FieldReadStart(s32, s32, void *);
+extern s32 FieldReadState(s32);
+extern s32 FieldReadSectors(s32);
+extern u8 *FieldReadData(s32);
+extern s32 FieldReadFree(s32);
+extern void *FieldHeapAlloc(s32);
+extern void FieldHeapFree(void *);
+extern void func_0020E758(u8 *, s32);
+extern void func_0020EA40(u8 *, s32);
+
+s32 func_0020E8B8(void) {
+    s32 handle;
+    s32 sectors;
+    u8 *data;
+    switch (D_0023A910) {
+        case 0:
+            D_00248F68 = D_0023A3D4;
+            D_00248F60.first = FieldReadStart(0x82, 2, FieldHeapAlloc);
+            D_00248F60.second = FieldReadStart(0x82, 3, func_0020E748);
+            D_0023A910++;
+            break;
+        case 1:
+            handle = D_00248F60.first;
+            if (FieldReadState(handle) != 2) {
+            break;
+        }
+            sectors = FieldReadSectors(handle);
+            if (sectors != 0) {
+            data = FieldReadData(handle);
+            func_0020E758(data, sectors << 11);
+            FieldHeapFree(data);
+        }
+            FieldReadFree(handle);
+            D_0023A910++;
+        case 2:
+            handle = D_00248F60.second;
+            if (FieldReadState(handle) != 2) {
+            break;
+        }
+            sectors = FieldReadSectors(handle);
+            if (sectors != 0) {
+            func_0020EA40(FieldReadData(handle), sectors << 11);
+        }
+            FieldReadFree(handle);
+            D_0023A910 = 0;
+            return 1;
+    }
+    return 0;
+}
