@@ -813,6 +813,63 @@ def advance_pointer(unit):
                 setattr(owner, attr, items)
 
 
+SIMPLE = (A.Assignment, A.FuncCall, A.UnaryOp)
+
+
+def init_place(unit):
+    """where a local gets its value: in its declaration, or in a statement among
+    the first ones"""
+    func = unit.func
+    items = func.body.block_items or []
+    count = len(locals_of(func))
+    if not all(isinstance(d, A.Decl) for d in items[:count]):
+        return
+    decls, rest = items[:count], items[count:]
+    body = list(itertools.takewhile(lambda x: isinstance(x, SIMPLE), rest[:8]))
+    own = own_names(func)
+
+    def crosses(assignment, crossed):
+        """MAY if the value is not the same with `crossed` done first."""
+        return "" if all(independent(assignment, other, own) for other in crossed) else MAY
+
+    def as_statement(d):
+        return A.Assignment("=", A.ID(d.name), d.init)
+
+    for i, d in enumerate(decls):
+        if d.init is None or isinstance(d.init, A.InitList) or isinstance(d.type, A.ArrayDecl) or "static" in d.storage \
+                or "const" in d.quals:
+            continue
+        later = [x for x in decls[i + 1:] if x.init is not None]
+        if any(d.name in names_in(x.init) for x in later):
+            continue
+        assignment = as_statement(d)
+        value, d.init = d.init, None
+        for p in range(len(body) + 1):
+            if p and d.name in names_in(body[p - 1]):
+                break
+            func.body.block_items = decls + rest[:p] + [assignment] + rest[p:]
+            yield f"give {d.name} its value in statement {p + 1}" + crosses(
+                assignment, [as_statement(x) for x in later] + body[:p])
+        func.body.block_items = items
+        d.init = value
+    by_name = {d.name: (i, d) for i, d in enumerate(decls)}
+    for j, statement in enumerate(body):
+        if not isinstance(statement, A.Assignment) or statement.op != "=" or not isinstance(statement.lvalue, A.ID):
+            continue
+        i, d = by_name.get(statement.lvalue.name, (0, None))
+        if d is None or d.init is not None:
+            continue
+        later = [x for x in decls[i + 1:] if x.init is not None]
+        if any(d.name in names_in(x) for x in body[:j] + [x.init for x in later]):
+            continue
+        d.init = statement.rvalue
+        func.body.block_items = decls + rest[:j] + rest[j + 1:]
+        yield f"give {d.name} its value in its declaration" + crosses(
+            statement, [as_statement(x) for x in later] + body[:j])
+        func.body.block_items = items
+        d.init = None
+
+
 def add_temp(unit):
     """a temporary for a repeated or nested expression"""
     func = unit.func
@@ -1119,7 +1176,7 @@ def constant_value(node):
 
 LEVERS = [advance_pointer, call_through_word, tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
-          global_array, switch_form, volatile, call_arguments, statement_move, empty_loop,
+          global_array, switch_form, volatile, call_arguments, statement_move, init_place, empty_loop,
           float_constants, float_casts, load_temps]
 
 UNSAFE = {byte_offsets, missing_params, deref_int, local_type, param_type, global_type, pointer_param, inline_temp,
