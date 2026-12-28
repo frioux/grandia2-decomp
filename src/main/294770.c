@@ -1,7 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-#pragma slot_volatile
+/* volatile in delay slots */
 extern void _sceCdCallbackThread(void);
 extern s32 D_003F9F40;
 extern s32 D_003F9F4C;

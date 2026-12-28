@@ -1,7 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-#pragma slot_volatile
+/* volatile in delay slots */
 typedef struct SemaParam {
     s32 currentCount;
     s32 maxCount;

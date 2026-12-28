@@ -32,6 +32,7 @@ from match import symbol_table  # noqa: E402
 CC1 = ROOT / "tools/compilers/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1"
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 SOURCE = ROOT / "tools/fast/g2score.c"
+FIXUPS = ROOT / "tools/fast/g2fix.h"
 ENGINE = ROOT / "build/fast/g2score"
 
 FAILED = 1_000_000      # does not compile, or does not define the function
@@ -47,7 +48,7 @@ def can_compile():
 
 
 def build_engine():
-    if ENGINE.exists() and ENGINE.stat().st_mtime >= SOURCE.stat().st_mtime:
+    if ENGINE.exists() and ENGINE.stat().st_mtime >= max(SOURCE.stat().st_mtime, FIXUPS.stat().st_mtime):
         return
     if not shutil.which("gcc"):
         sys.exit("the fast tools need gcc (run them on the build machine, outside the container)")
@@ -225,7 +226,7 @@ class Engine:
             self.pending[job] = len(names)
             g = gp_limit(text) if g is None else g
             if used := set(re.findall(r"\bSTR_([0-9A-F]{8})\b", text)):
-                # as compile.py does: the strings are read from the disc
+                # as g2cc does: the strings are read from the disc
                 try:
                     text = compile_py.strings(used, self.binary.name) + text
                 except SystemExit:
@@ -233,7 +234,7 @@ class Engine:
             data = text.encode()
             nosched = int(bool(compile_py.NOSCHED.search(text))) \
                 + 2 * (compile_py.optimisation(text, self.binary.name) == "-O0") \
-                + 4 * bool(compile_py.SLOT_VOLATILE.search(text))
+                + 4 * bool(compile_py.VOLATILE_SLOTS.search(text))
             out.append(f"J {job} {g} {nosched} {len(data)} {' '.join(names)}\n")
             self._write("".join(out).encode() + data)
             self.process.stdin.flush()

@@ -2,7 +2,7 @@
 /* score 175 */
 #include "common.h"
 
-#pragma slot_volatile
+/* volatile in delay slots */
 
 s32 printf(const char *, ...);
 typedef unsigned int u128 __attribute__((mode(TI)));

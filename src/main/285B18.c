@@ -1,7 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-#pragma slot_volatile
+/* volatile in delay slots */
 #define REG(x) (*(u32 *)&(x))
 #define D1_CHCR (*(volatile u32 *)0x10009000)
 #define D1_MADR (*(volatile u32 *)0x10009010)

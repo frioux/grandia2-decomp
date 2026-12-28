@@ -6,7 +6,7 @@ tries all of them; this is what to try by hand, and in which order.
 ## Files built without the first scheduling pass
 
 Part of the original was compiled with `-fno-schedule-insns`. A file says so
-with `#pragma nosched` on a line of its own (`tools/compile.py` and the fast
+with `#pragma nosched` on a line of its own (`tools/fast/g2cc.c` and the fast
 tools read it). Signs: struct or array stores come in source order ahead of the
 `lui`/`lw` of a function pointer; a register argument is set "one step early";
 in a loop `p = p->next` goes through a temporary; a value is loaded later than
@@ -16,8 +16,8 @@ your C loads it. Seen so far in `BATTLE.BIN`'s sound requests and tree walks.
 ## What is never in a delay slot
 
 ee-gcc 2.96's `as` (and sometimes gcc) puts into a branch's delay slot things
-the original never had there. `tools/compile.py` (`fixups()`, repeated in
-`g2score.c`) leaves a `nop` in the slot instead, so none of this needs anything
+the original never had there. `fixups()` (`tools/fast/g2fix.h`, shared by the
+build and the engine) leaves a `nop` in the slot instead, so none of this needs anything
 in the source:
 
 | Kept out | Evidence |
@@ -25,15 +25,10 @@ in the source:
 | float divides and square roots, which also get two `nop`s in front | none of the 442 on the disc is in a slot |
 | `cvt.s.w`, `cvt.w.s`, `trunc.w.s`, after `mtc1` or not | none of the 2770 conversions on the disc is in a slot |
 | `ei` | game code needs it; the only 3 of 48 in a slot are in Sony's library code (`libkernl`), which this rule would not match |
-| volatile loads and stores | the files that match with it |
+| volatile loads and stores | the files that match with it; a library file marked `/* volatile in delay slots */` lets the assembler move them |
 
 A float instruction that gcc itself put in a slot is moved back in front of its
 branch (not for a branch-likely, which annuls the slot).
-
-Part of the library code does have volatile loads in slots (libcdvd's N
-commands load the semaphore in `SignalSema`'s slot, `sceGsSyncPath` its
-registers). Such a file says `#pragma slot_volatile` on a line of its own, which
-lifts that one row for it.
 
 gcc marks a volatile access with a commented `.set volatile`, so a hardware
 register written just before a call needs only its `volatile` type: no `asm`

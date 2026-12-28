@@ -1,40 +1,32 @@
 #!/usr/bin/env python3
-"""Compile one C file the way the game was built.
+"""Compile one C file the way the game was built: tools/fast/g2cc.c, which says
+how, as a function for the tools.
 
     compile.py in.c out.o
 
-The compiler is Sony's ee-gcc 2.9-ee-991111; its assembly goes through the
-assembler shipped with ee-gcc 2.96, which reproduces the original delay slots
-and float instructions (the current GNU assembler does not). A file that needs
-a different small-data limit says so on a line of its own: /* G: 8 */
-Some original files (the sound requests of BATTLE.BIN among them) were built
-without the first scheduling pass, which shows as struct stores staying in
-source order ahead of the call's address load: `#pragma nosched` does that (a
-pragma, not a comment, so that it survives the preprocessor in the permuter
-and the levers).
-
-A string literal the file owns is written STR_XXXXXXXX (its address on the
-disc), so that no game text is in the source: the definition is read from the
-disc here. Where config/<binary>.yaml places the file's .rodata decides how
-its jump tables are aligned.
+Here too is what the scoring tools need to know about a source before they give
+it to their own engine.
 """
 
+import os
+import platform
 import re
-import struct
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 from binaries import BY_NAME
 
 ROOT = Path(__file__).resolve().parent.parent
-CC = ROOT / "tools/compilers/ee-gcc2.9-991111/bin/ee-gcc"
-AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
+SOURCES = [ROOT / "tools/fast/g2cc.c", ROOT / "tools/fast/g2fix.h"]
+# one per C library: the container's and the build machine's share this tree
+G2CC = ROOT / "build/tools" / "-".join(platform.libc_ver()) / "g2cc"
 
 
 NOSCHED = re.compile(r"^#pragma nosched$", re.M)
-# a file whose original has volatile loads in delay slots (docs/levers.md)
-SLOT_VOLATILE = re.compile(r"^#pragma slot_volatile$", re.M)
+# a library file whose volatile accesses may be in delay slots (g2fix.h)
+VOLATILE_SLOTS = re.compile(r"^/\* volatile in delay slots \*/$", re.M)
 
 
 def optimisation(text, binary):
@@ -60,116 +52,24 @@ def strings(addresses, binary):
     return "".join(lines)
 
 
-def rodata_skew(source):
-    """Where, modulo 16, the config puts the file's .rodata."""
-    if source.parent == ROOT / "src/modules":
-        import modules
-        return modules.skew(source.stem)
-    config = ROOT / f"config/{source.parent.name}.yaml"
-    if source.parent.parent != ROOT / "src" or not config.exists():
-        return 0
-    m = re.search(rf"\[0x([0-9A-F]+), \.rodata, {source.stem}\]", config.read_text())
-    return int(m.group(1), 16) % 16 if m else 0
-
-
-def align_tables(assembly, skew):
-    """Jump tables are 16-aligned in the original files, whose .rodata starts
-    on 16 bytes; a piece of one that starts `skew` bytes after such a boundary
-    has to pad differently."""
-    if not skew or ".rdata" not in assembly:
-        return assembly
-    assembly = assembly.replace("\t.rdata\n", "\t.rdata\n$Lrodata_start:\n", 1)
-    return assembly.replace("\t.align\t4\n",
-                            f"\t.align\t2\n\t.space\t(0-({skew}+.-$Lrodata_start))&15\n")
-
-
-def double_then_branch(match):
-    """li.d of a value with low bits set is a load from memory."""
-    load, value, branch = match.groups()
-    if not struct.pack(">d", float(value))[4:].strip(b"\0"):
-        return match.group(0)
-    return f"\t.set\tnoreorder\n{load}{branch}\tnop\n\t.set\treorder\n"
-
-
-def hazard_nops(assembly):
-    """gcc leaves the nop a float compare needs to its assembler, which this one
-    does not add in front of a branch whose delay slot gcc has filled."""
-    return re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
-
-
-DIVIDE = r"\t(?:div|sqrt|rsqrt)\.s\t.*\n"
-# float instructions the disc never has in a delay slot: divides, square roots
-# and the int/float conversions
-NOSLOT = r"\t(?:(?:div|sqrt|rsqrt)\.s|cvt\.s\.w|cvt\.w\.s|trunc\.w\.s)\t.*\n"
-BRANCH = r"\t(?:j|jr|jal|jalr|(?!break\t)b\w*)\t.*\n"
-# what the assembler must not move into the slot of the branch after it: those,
-# ei, and a volatile load or store (gcc closes one with a commented .set)
-VOLATILE = r"|\t#\.set\tnovolatile\n"
-STAYS = rf"(?:{NOSLOT}|\tei\n[ \t]*#NO_APP\n{VOLATILE})"
-
-
-def slot_rules(assembly, slot_volatile=False):
-    """What the original assembler never had in a branch delay slot, where gcc
-    and this assembler would put it."""
-    # a float instruction gcc itself put there goes back in front of its branch
-    # (a branch-likely annuls its slot, so those are left alone)
-    likely = r"(?<!\tbc1fl)(?<!\tbc1tl)(?<!\tbeql)(?<!\tbnel)(?<!\tblezl)(?<!\tbgtzl)(?<!\tbltzl)(?<!\tbgezl)"
-    assembly = re.sub(rf"(\t\.set\tnoreorder\n\t\.set\tnomacro\n)(\t(?:j|jr|jal|jalr|(?!break\t)b\w*){likely}\t.*\n)"
-                      rf"({NOSLOT})", lambda m: f"{m[3]}{m[1]}{m[2]}\tnop\n", assembly)
-    # and the assembler is kept from moving one into the slot itself
-    stays = STAYS.replace(VOLATILE, "") if slot_volatile else STAYS
-    return re.sub(rf"^({stays})({BRANCH})", "\\1\t.set\tnoreorder\n\\2\tnop\n\t.set\treorder\n",
-                  assembly, flags=re.M)
-
-
-def divide_nops(assembly):
-    """Every float divide and square root on the disc (all seven files) has two
-    nops in front of it, even two divides in a row: a workaround for the
-    R5900's divide unit."""
-    return re.sub(rf"^{DIVIDE}", lambda m: "\tnop\n\tnop\n" + m[0], assembly, flags=re.M)
-
-
-def fixups(assembly, slot_volatile=False):
-    """What is done to the compiler's assembly before it is assembled (except
-    the jump tables). tools/fast/g2score.c does the same in C."""
-    assembly = divide_nops(slot_rules(hazard_nops(assembly), slot_volatile))
-    # the original assembler leaves a branch after a double loaded from memory
-    # with an empty delay slot; this one moves the load into it
-    return re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, assembly)
+def build_g2cc():
+    """make has the same rule."""
+    if G2CC.exists() and G2CC.stat().st_mtime >= max(s.stat().st_mtime for s in SOURCES):
+        return
+    G2CC.parent.mkdir(parents=True, exist_ok=True)
+    part = f"{G2CC}.{os.getpid()}.{threading.get_ident()}"
+    subprocess.run(["gcc", "-O2", "-Wall", "-o", part, str(SOURCES[0])], check=True)
+    os.replace(part, G2CC)
 
 
 def compile_c(source, out, skew=None, binary=None, flags=(), objcopy=True):
     """`binary` and `skew` default to what the source's path and the config say.
     Without `objcopy` the object is left as ee-as wrote it (same sections; for
     machines without the MIPS binutils)."""
-    source = Path(source).resolve()
-    code = code_c = source.read_text()
-    marker = re.search(r"^/\* G: (\d+) \*/$", code, re.M)
-    g = f"-G{marker.group(1) if marker else 0}"
-    asm = Path(out).with_suffix(".s")
-    asm.parent.mkdir(parents=True, exist_ok=True)
-    include = []
-    if used := set(re.findall(r"\bSTR_([0-9A-F]{8})\b", code)):
-        header = Path(out).with_suffix(".str.h")
-        header.write_text(strings(used, binary or source.parent.name))
-        include = ["-include", header]
-    flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else [])]
-    subprocess.run([CC, optimisation(code, binary or source.parent.name), *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
-                   check=True)
-    code = fixups(asm.read_text(errors="surrogateescape"), bool(SLOT_VOLATILE.search(code)))
-    asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
-                   errors="surrogateescape")
-    # built without optimisation, the original was assembled for debugging,
-    # which leaves delay slots empty
-    quiet = ["-g"] if optimisation(code_c, binary or source.parent.name) == "-O0" else []
-    subprocess.run([AS, "-EL", "-mcpu=r5900", "-mabi=eabi", g, *quiet, asm, "-o", out], check=True)
-    if not objcopy:
-        return
-    # ee-as writes a symbol table modern ld rejects; objcopy rewrites it.
-    # Functions are only 8-aligned, so a file can start on such an address,
-    # and so can its .rodata.
-    subprocess.run(["mips-linux-gnu-objcopy", "--set-section-alignment", ".text=8",
-                    "--set-section-alignment", ".rodata=8", out], check=True)
+    build_g2cc()
+    options = [*(["-b", binary] if binary else []), *([] if skew is None else ["-s", str(skew)]),
+               *([] if objcopy else ["-n"])]
+    subprocess.run([G2CC, *options, source, out, *flags], check=True)
 
 
 if __name__ == "__main__":

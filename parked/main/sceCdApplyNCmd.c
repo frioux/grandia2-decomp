@@ -2,7 +2,7 @@
 /* score 60 */
 #include "common.h"
 
-#pragma slot_volatile
+/* volatile in delay slots */
 
 typedef struct {
     u32 header[9];

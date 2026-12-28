@@ -1,4 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
+/* volatile in delay slots */
 #include "common.h"
 
 typedef struct sceIpuDmaEnv {
@@ -98,4 +99,37 @@ void _sceMpegCscSingle(u32 addr, s32 qwc) {
     }
     while (*(volatile s32 *)0x10002010 < 0) {
     }
+}
+
+static inline void ExitHandler(void) {
+    __asm__ volatile("sync");
+    __asm__ volatile("ei");
+}
+
+/* a picture too large for one DMA transfer is converted in two pieces */
+typedef struct {
+    volatile s32 done;
+    u32 dstAddr;
+    u32 qwc;
+    u32 mbs;
+} SceMpegCscState;
+
+extern s32 _sceMpegCscError;
+extern SceMpegCscState _sceMpegCscState;
+
+s32 _sceMpegCscFromHandler(void) {
+    *(volatile u32 *)0x1000E010 = 8;
+    if (*(volatile u32 *)0x1000B020 != 0 || (*(volatile u32 *)0x1000B000 & 0x100)) {
+        _sceMpegCscError = 1;
+        return 0;
+    }
+    if (_sceMpegCscState.done == 0) {
+        *(volatile u32 *)0x1000B010 = _sceMpegCscState.dstAddr;
+        *(volatile u32 *)0x1000B020 = _sceMpegCscState.qwc;
+        *(volatile u32 *)0x1000B000 = 0x100;
+        *(volatile u32 *)0x10002000 = _sceMpegCscState.mbs | 0x70000000;
+    }
+    _sceMpegCscState.done++;
+    ExitHandler();
+    return 0;
 }

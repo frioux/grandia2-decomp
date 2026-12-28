@@ -32,11 +32,16 @@ split: $(SPLIT)
 $(SPLIT): $(BINARIES:%=config/%.yaml) $(wildcard src/*/*.c) $(wildcard config/symbol_addrs*.txt) tools/modules.py
 	$(RM) -r asm assets linker_scripts $(BUILD)/asm $(BUILD)/assets $(BUILD)/src
 	@mkdir -p $(BUILD)
-	@for b in $(BINARIES); do \
+	@# one splat per file, side by side. All they share is asm/include, whose
+	@# files each writes whole with the same contents, and nothing reads them yet.
+	@jobs=; for b in $(BINARIES); do \
 		echo "splat $$b"; \
-		python3 -m splat split config/$$b.yaml >$(BUILD)/split.$$b.log 2>&1 \
-			|| { tail -20 $(BUILD)/split.$$b.log; exit 1; }; \
-	done
+		python3 -m splat split config/$$b.yaml >$(BUILD)/split.$$b.log 2>&1 & \
+		jobs="$$jobs $$b:$$!"; \
+	done; \
+	failed=0; for j in $$jobs; do \
+		wait $${j#*:} || { echo "splat $${j%:*} failed:"; tail -20 $(BUILD)/split.$${j%:*}.log; failed=1; }; \
+	done; exit $$failed
 	@# splat labels a function that a table points to as a jump table target,
 	@# which leaves it without a symbol type
 	@sed -i 's/^jlabel func_/glabel func_/' asm/*/*.s
@@ -60,10 +65,17 @@ $(BUILD)/asm/%.o: asm/%.s
 	$(if $(findstring /data/,$@),,$(OBJCOPY) --set-section-alignment .text=8 $@)
 	$(if $(findstring .rodata.o,$@),$(OBJCOPY) --set-section-alignment .rodata=8 $@)
 
-C_HEADERS := $(wildcard include/*.h)
-$(BUILD)/src/%.o: src/%.c tools/compile.py $(C_HEADERS)
+# the compiler is tools/fast/g2cc.c; tools/compile.py builds it the same way,
+# one per C library, as the build machine shares this tree with the container
+G2CC := $(BUILD)/tools/$(shell getconf GNU_LIBC_VERSION | tr ' ' -)/g2cc
+$(G2CC): tools/fast/g2cc.c tools/fast/g2fix.h
 	@mkdir -p $(dir $@)
-	python3 tools/compile.py $< $@
+	gcc -O2 -Wall -o $@ $<
+
+C_HEADERS := $(wildcard include/*.h)
+$(BUILD)/src/%.o: src/%.c $(G2CC) $(C_HEADERS)
+	@mkdir -p $(dir $@)
+	$(G2CC) $< $@
 
 $(BUILD)/assets/%.o: assets/%.bin
 	@mkdir -p $(dir $@)
@@ -115,11 +127,11 @@ clean:
 # same build as one command.
 
 fast: $(BUILD)/fast/g2score
-$(BUILD)/fast/g2score: tools/fast/g2score.c
+$(BUILD)/fast/g2score: tools/fast/g2score.c tools/fast/g2fix.h
 	@mkdir -p $(dir $@)
 	gcc -O2 -Wall -pthread -o $@ $<
 
-# hold the engine to tools/compile.py (tools/remote.sh --host make fast-test)
+# hold the engine to the build's compiler (tools/remote.sh --host make fast-test)
 fast-test:
 	python3 -B tools/fast/selftest.py
 

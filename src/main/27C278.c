@@ -2,7 +2,7 @@
 /* score 190 */
 #include "common.h"
 
-#pragma slot_volatile
+/* volatile in delay slots */
 
 struct sceDmaEnv;
 void func_0027C218(u8 *, s32);
