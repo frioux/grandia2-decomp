@@ -1,4 +1,3 @@
-/* score 245 */
 #include "common.h"
 
 struct CamScrPath;
@@ -50,8 +49,8 @@ typedef struct CamScrPath {
     f32 x;
     f32 y;
     f32 z;
-    u8 active;
-    u8 pad15;
+    s32 active;
+
     s16 frame;
 } CamScrPath;
 s32 func_001E4898(FldPath *);

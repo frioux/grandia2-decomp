@@ -1,4 +1,3 @@
-/* score 235 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -42,8 +41,8 @@ void func_002189B8(void) {
     f32 yaw;
     f32 x;
     f32 y;
-    short new_var;
     f32 z;
+    short new_var;
     index = *D_00236E44;
     base = *((S2189B8Setting **) (func_001FCDD8() + 0x4C));
     if (base == 0) {
@@ -59,13 +58,15 @@ void func_002189B8(void) {
     pitch = setting->pitch;
     yaw = setting->yaw;
     light = func_0021A488(1);
-    light->enabled = (((u16) setting->flags) >> 1) & 1;
+    {
+        u64 bits = setting->flags;
+        light->enabled = (bits & 2) >> 1;
+    }
     x = (*((f32 (**)(s32)) 0x100A44))((s32) ((yaw * 65536.0) / 360.0));
     x = x * (*((f32 (**)(s32)) 0x100598))((s32) ((pitch * 65536.0) / 360.0));
     z = (*((f32 (**)(s32)) 0x100598))((s32) ((yaw * 65536.0) / 360.0));
     z = z * (*((f32 (**)(s32)) 0x100598))((s32) ((pitch * 65536.0) / 360.0));
-    y = (*((f32 (**)(s32)) 0x100A60))((s32) ((pitch * 65536.0) / 360.0));
-    y = (-y) * (*((f32 (**)(f32)) 0x101994))((z * z) + (x * x));
+    y = -(*((f32 (**)(s32)) 0x100A60))((s32) ((pitch * 65536.0) / 360.0)) * (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
     light->direction[0] = x;
     light->direction[2] = z;
     light->direction[1] = y;
