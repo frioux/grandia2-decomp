@@ -1,0 +1,45 @@
+#include "common.h"
+
+struct __sFILE;
+s32 read(s32, s32, s32);
+s32 func_0029E0A0(struct __sFILE *, s32, s32);
+s32 write(s32, s32, s32);
+typedef struct {
+    u8 *p;
+    s32 r;
+    s32 w;
+    u16 flags;
+    s16 file;
+    u8 *base;
+    s32 size;
+    s32 lbfsize;
+    s32 cookie;
+    s32 read;
+    s32 write;
+    u8 pad28[0x54 - 0x28];
+    s32 data;
+    u8 pad58[0x60 - 0x58];
+} File;
+s32 func_002A1A20(File *);
+s32 func_0029DFE8(File *fp, const char *fmt, void *ap) {
+    s32 ret;
+    File fake;
+    u8 buf[0x400];
+
+    fake.data = fp->data;
+    fake.flags = fp->flags & ~2;
+    fake.file = fp->file;
+    fake.cookie = fp->cookie;
+    fake.write = fp->write;
+    fake.base = fake.p = buf;
+    fake.size = fake.w = sizeof(buf);
+    fake.lbfsize = 0;
+    ret = func_0029E0A0(&fake, fmt, ap);
+    if (ret >= 0 && func_002A1A20(&fake)) {
+        ret = -1;
+    }
+    if (fake.flags & 0x40) {
+        fp->flags |= 0x40;
+    }
+    return ret;
+}

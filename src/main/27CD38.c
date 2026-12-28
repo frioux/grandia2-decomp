@@ -1,0 +1,91 @@
+#include "common.h"
+
+typedef struct sceSifDmaData {
+    u32 data;
+    u32 addr;
+    u32 size;
+    u32 mode;
+} sceSifDmaData;
+u32 SifSetDma(sceSifDmaData *sdd, s32 len);
+s32 SifDmaStat(u32 id);
+
+typedef struct ScePadData {
+    u8 data[32];
+    u32 actDirData[2];
+    u32 actAlignData[2];
+    u8 actData[32];
+    u16 modeTable[4];
+    s32 frame;
+    u32 findPadRetries;
+    s32 length;
+    u8 modeConfig;
+    u8 modeCurId;
+    u8 model;
+    u8 buttonDataReady;
+    u8 nrOfModes;
+    u8 modeCurOffs;
+    u8 nrOfActuators;
+    u8 numActComb;
+    u8 val_c6;
+    u8 mode;
+    u8 lock;
+    u8 actDirSize;
+    u8 state;
+    u8 reqState;
+    u8 currentTask;
+    u8 runTask;
+    u8 stat70bit;
+    u8 pad75[11];
+} ScePadData;
+
+typedef struct ScePadActBuf {
+    s32 count;
+    s32 unk4;
+    s32 unk8;
+    u8 data[6];
+    u8 pad12[0xE];
+} ScePadActBuf;
+
+typedef struct ScePadPort {
+    ScePadData *padArea;
+    ScePadActBuf *actBuf;
+    u8 *iopAddr;
+    s32 dmaId;
+    s32 open;
+    s32 unk14;
+    s32 unk18;
+} ScePadPort;
+extern s32 D_003F8A44;
+extern ScePadPort D_01140790[2][4];
+struct ScePadData;
+void func_0027CD38(s32, s32);
+s32 printf(const char *, ...);
+void func_002A5320(void *, void *);
+void func_0027CD38(s32 port, s32 slot) {
+    sceSifDmaData dma[16];
+    s32 *buf;
+    s32 id;
+    u8 *dst;
+
+    buf = &D_01140790[port][slot].actBuf->count;
+    if (SifDmaStat(D_01140790[port][slot].dmaId) >= 0) {
+        if (D_003F8A44 != 0) {
+            printf(STR_003FEAB8);
+        }
+        return;
+    }
+    (*buf)++;
+    dst = D_01140790[port][slot].iopAddr + ((*buf & 1) << 5);
+    func_002A5320(buf, (u8 *)buf + 0x20);
+    dma[0].data = (u32)buf;
+    dma[0].addr = (u32)dst;
+    dma[0].size = 0x20;
+    dma[0].mode = 0;
+    id = SifSetDma(dma, 1);
+    if (id == 0) {
+        if (D_003F8A44 != 0) {
+            printf(STR_003FEAB8);
+        }
+    }
+    D_01140790[port][slot].dmaId = id;
+}

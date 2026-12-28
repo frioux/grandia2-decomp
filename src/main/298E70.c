@@ -1,0 +1,121 @@
+#include "common.h"
+
+typedef u32 USItype;
+typedef u64 UDItype;
+typedef double DFtype;
+typedef DFtype FLO_type;
+typedef UDItype fractype;
+typedef USItype halffractype;
+typedef enum {
+    CLASS_SNAN,
+    CLASS_QNAN,
+    CLASS_ZERO,
+    CLASS_NUMBER,
+    CLASS_INFINITY
+} fp_class_type;
+typedef struct {
+    fp_class_type class;
+    unsigned int sign;
+    int normal_exp;
+    union {
+        fractype ll;
+        halffractype l[2];
+    } fraction;
+} fp_number_type;
+typedef union {
+    FLO_type value;
+    fractype value_raw;
+    halffractype words[2];
+    struct {
+        fractype fraction : 52 __attribute__((packed));
+        unsigned int exp : 11 __attribute__((packed));
+        unsigned int sign : 1 __attribute__((packed));
+    } bits;
+} FLO_union_type;
+static __inline__ int fp_isnan(fp_number_type *x) {
+    return x->class == CLASS_SNAN || x->class == CLASS_QNAN;
+}
+static __inline__ int fp_isinf(fp_number_type *x) {
+    return x->class == CLASS_INFINITY;
+}
+static __inline__ int fp_iszero(fp_number_type *x) {
+    return x->class == CLASS_ZERO;
+}
+extern fp_number_type D_01149148;
+void func_00298828(FLO_union_type *, fp_number_type *);
+FLO_type func_002986F8(fp_number_type *);
+static __inline__ fp_number_type *_fpdiv_parts(fp_number_type *a, fp_number_type *b) {
+    fractype bit;
+    fractype numerator;
+    fractype denominator;
+    fractype quotient;
+
+    if (fp_isnan(a)) {
+        return a;
+    }
+    if (fp_isnan(b)) {
+        return b;
+    }
+
+    a->sign = a->sign ^ b->sign;
+
+    if (fp_isinf(a) || fp_iszero(a)) {
+        if (a->class == b->class)
+            return &D_01149148;
+        return a;
+    }
+
+    if (fp_isinf(b)) {
+        a->fraction.ll = 0;
+        a->normal_exp = 0;
+        return a;
+    }
+    if (fp_iszero(b)) {
+        a->class = CLASS_INFINITY;
+        return a;
+    }
+
+    {
+        a->normal_exp = a->normal_exp - b->normal_exp;
+        numerator = a->fraction.ll;
+        denominator = b->fraction.ll;
+
+        if (numerator < denominator) {
+            numerator *= 2;
+            a->normal_exp--;
+        }
+        bit = (1LL << (52 + 8L));
+        quotient = 0;
+        while (bit) {
+            if (numerator >= denominator) {
+                quotient |= bit;
+                numerator -= denominator;
+            }
+            bit >>= 1;
+            numerator *= 2;
+        }
+
+        if ((quotient & 0xff) == 0x80) {
+            if (quotient & (1 << 8L)) {
+                quotient += 0x7f + 1;
+            } else if (numerator) {
+                quotient += 0x7f + 1;
+            }
+        }
+
+        a->fraction.ll = quotient;
+        return (a);
+    }
+}
+FLO_type func_00298E70(FLO_type arg_a, FLO_type arg_b) {
+    fp_number_type a;
+    fp_number_type b;
+    fp_number_type *res;
+
+    func_00298828((FLO_union_type *)&arg_a, &a);
+    func_00298828((FLO_union_type *)&arg_b, &b);
+
+    res = _fpdiv_parts(&a, &b);
+
+    return func_002986F8(res);
+}

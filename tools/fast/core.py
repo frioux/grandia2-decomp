@@ -319,7 +319,7 @@ def definitions(text):
     """Names of the functions a C file defines."""
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
     # a static inline is not a function on the disc
-    found = re.findall(r"^(?!extern|static inline|static __inline__|inline)[A-Za-z][\w \t\*]*?\b(\w+)\([^;{)]*(?:\([^()]*\)[^;{)]*)*\)\s*\{", text, re.M)
+    found = re.findall(r"^(?!extern|static inline|static __inline__|inline)[A-Za-z_][\w \t\*]*?\b(\w+)\([^;{)]*(?:\([^()]*\)[^;{)]*)*\)\s*\{", text, re.M)
     return [n for n in found if n not in ("if", "for", "while", "switch")]
 
 

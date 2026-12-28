@@ -87,6 +87,7 @@ extra instruction. `make check` stays the judge.
 | `tools/fast/round.sh modules [minutes] --no-permute` | the modules' round: `o0.py`'s readings, levers on the near ones, `make check`, twins | about 15 min |
 | `tools/fast/lines.py --verify` | check that line info (used by `check.py --diff`) leaves the code alone | 30 s |
 | `tools/fast/twins.py <bin>...` | reuse matched C for copies of a function, and near-copies (other constants and offsets), from any program (then `add_wins.py <bin> --dir build/twins/<bin>`) | 10 s |
+| `tools/fast/donors.py <bin>... --from TREE` | take C from another tree of matched code that links the same libraries (never into the repository): exact, near and similar matches to `build/donors/`, with its names (then `add_wins.py <bin> --dir build/donors/<bin>`) | 1 min |
 | `tools/remote.sh python3 tools/fast/add_wins.py <bin>` | put the sweep's matches in `src/`; then `make check` | |
 | `tools/fast/round.sh <bin> [minutes]` | all of a round in one: sweep, add the matches, `make check` | the minutes plus about 2 |
 
