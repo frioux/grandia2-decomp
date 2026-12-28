@@ -83,7 +83,7 @@ extra instruction. `make check` stays the judge.
 | `tools/permute.py <bin> <func> [--minutes N]` | decomp-permuter, random search | see below |
 | `tools/fast/sweep.py <bin> --minutes N` | m2c draft, levers, permuter for everything still in assembly | thousands of functions per run |
 | `tools/remote.sh --host make fast-test` | the engine against the build's compiler (`g2cc`) on every C file | 5 s |
-| `tools/fast/o0.py modules` | decompile code built without optimisation (the battle modules) and keep what matches; `--show <func>` prints one, `--cluster` groups the near misses by their first differing operations (take the biggest group and teach it the shape) | 90 s |
+| `tools/fast/o0.py modules` | decompile code built without optimisation (the battle modules) and keep what matches; `--show <func>` prints one, `--cluster` groups the near misses by their first differing operations (take the biggest group and teach it the shape) | 5 s |
 | `tools/fast/round.sh modules [minutes] --no-permute` | the modules' round: `o0.py`'s readings, levers on the near ones, `make check`, twins | about 15 min |
 | `tools/fast/lines.py --verify` | check that line info (used by `check.py --diff`) leaves the code alone | 30 s |
 | `tools/fast/twins.py <bin>...` | reuse matched C for copies of a function, and near-copies (other constants and offsets), from any program (then `add_wins.py <bin> --dir build/twins/<bin>`) | 10 s |

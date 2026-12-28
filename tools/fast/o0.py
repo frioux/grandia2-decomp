@@ -18,6 +18,7 @@ import argparse
 import copy
 import difflib
 import math
+import multiprocessing
 import re
 import struct
 import sys
@@ -2126,18 +2127,37 @@ class Source:
             return None, f"bug {type(e).__name__}: {e}"
 
 
+_source = None      # for the forked processes of search()
+
+
+def _candidate(job):
+    return _source.candidate(*job)
+
+
 def search(source, names, engine):
     """The flags are tried one at a time, then added one at a time to whatever
     came closest, as long as that helps. {name: (score, text, result)} and
     {name: why} for those nothing was written for."""
+    global _source
+    _source = source
     best, gave, seen = {}, {}, {}
     frontier = {n: [frozenset()] + [frozenset([f]) for f in FLAGS] for n in names}
+    # writing the candidates is nearly all of the work: the engine's share of the
+    # processes does that too. Forked, so that they inherit `source`.
+    with multiprocessing.get_context("fork").Pool(engine.workers) as pool:
+        _rounds(pool, frontier, engine, best, gave, seen)
+    return best, {n: why for n, why in gave.items() if n not in best}
+
+
+def _rounds(pool, frontier, engine, best, gave, seen):
     while frontier:
         jobs = []
+        wanted = [(name, style) for name, styles in frontier.items() for style in styles]
+        written = iter(pool.map(_candidate, wanted))
         for name, styles in frontier.items():
             texts = seen.setdefault(name, set())
             for style in styles:
-                text, why = source.candidate(name, style)
+                text, why = next(written)
                 if text is None:
                     gave[name] = why
                 elif text not in texts:
@@ -2152,7 +2172,6 @@ def search(source, names, engine):
                 best[name] = (result.score, text, result, style)
         frontier = {n: [style | {f} for f in FLAGS if f not in style] for n, style in improved.items()
                     if style and best[n][0]}
-    return best, {n: why for n, why in gave.items() if n not in best}
 
 
 def signed_half(word):
