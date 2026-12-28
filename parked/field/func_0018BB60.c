@@ -1,4 +1,4 @@
-/* PARKED at score 565: the loop keeps the vertex and colour addresses in
+/* PARKED at score 455: the loop keeps the vertex and colour addresses in
  * other registers. */
 #include "common.h"
 
@@ -75,8 +75,8 @@ void func_0018BB60(f32 *circle, s32 color, f32 height)
   {
     func_002147A0(angle, &s, &c);
     angle += 0x2000;
-    edges[i].top.y = top;
     edges[i].top.x = circle[0] + (c * new_var);
+    edges[i].top.y = top;
     edges[i].top.z = circle[2] + (s * new_var);
     do
     {

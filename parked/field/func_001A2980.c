@@ -1,4 +1,4 @@
-/* Not matching yet: score 1175. Differences left: not analysed beyond register
+/* Not matching yet: score 1170. Differences left: not analysed beyond register
  * allocation and the loop layout; written for behaviour. `count` is unset for
  * a `kind` above 2, as on the disc. */
 #include "common.h"
@@ -52,8 +52,8 @@ void func_001A2980(s32 kind) {
     do {
     }
     while (0);
-    p = D_0023A398;
     p += 4;
+    p = D_0023A398;
     p += (*((s32 *) p)) + 4;
     if (kind != 2) {
         s32 *row = D_002373C0;
