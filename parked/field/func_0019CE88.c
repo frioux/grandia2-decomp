@@ -1,4 +1,4 @@
-/* PARKED at score 915: structure and size match; FPU register allocation, the
+/* PARKED at score 730: structure and size match; FPU register allocation, the
  * prologue save order and the load order of D_00239DBC differ. */
 #include "common.h"
 
@@ -47,8 +47,9 @@ void func_0019CE88(Cylinder *c, Vector *pos) {
     }
     while (0);
     ny = c->axis.y;
+    tx = tx - x;
     nz = c->axis.z;
-    dx = tx - x;
+    dx = tx;
     dz = q[1] - z;
     dy = q[0] - y;
     do {

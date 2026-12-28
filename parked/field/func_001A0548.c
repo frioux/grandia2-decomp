@@ -1,4 +1,4 @@
-/* Not matching yet: score 882 (864 bytes, as the disc). Differences left: the
+/* Not matching yet: score 672 (864 bytes, as the disc). Differences left: the
  * two flag tests are merged or ordered differently, and register and store
  * order in the set-up and the second picture. */
 #include "common.h"
@@ -41,7 +41,7 @@ extern u8 D_002397C8[];
 #define drawIcon (*(s32 (**)(Point *, s32, s32, f32))0x100614)
 
 void func_001A0548(void) {
-    MsgBox *box = D_00236CD0;
+    MsgBox *box;
     Icons icons = D_0023FFF0;
     struct  {
         Point pos;
@@ -70,6 +70,7 @@ void func_001A0548(void) {
     draw.quad.uvs = uvs;
     draw.quad.count = 4;
     colors[0] = -1;
+    box = D_00236CD0;
     colors[1] = -1;
     colors[2] = -1;
     colors[3] = -1;
