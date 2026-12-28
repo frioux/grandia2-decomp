@@ -257,7 +257,6 @@ segments:
       - [0x00C578, c, 25C578]
       - [0x00C5B0, c, 25C5B0]
       - [0x00C5D0, c, 25C5D0]
-      - [0x00C5F0, asm, 25C5F0]
       - [0x00CA48, c, 25CA48]
       - [0x00CAD0, c, 25CAD0]
       - [0x00CAE8, c, 25CAE8]
