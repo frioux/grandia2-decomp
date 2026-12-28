@@ -1,4 +1,3 @@
-/* levers best, score 250. */
 #include "common.h"
 
 typedef struct  {
@@ -40,18 +39,14 @@ H *func_00252480(s32 n, s32 item) {
     s32 i;
     if ((D_00401E20[n].arc != 0) && (item < D_00401E20[n].arc->count)) {
         s32 f = func_00255330(D_00401E20[n].name, D_00401E20[n].dir);
+        D_00401E20[n].handle = f;
         if (f != 0) {
-            D_00401E20[n].handle = f;
-            do {
-            }
-            while (0);
-            if (func_00255768(f, (D_00401E20[n].arc->items[item].offset + 0x7FF) >> 11) != 0) {
+            if (func_00255768(f, (D_00401E20[n].arc->items[item].offset + 0x7FF) >> 11, 0) != 0) {
                 func_00254D90(D_00401E20[n].handle);
                 return 0;
             }
-            h = D_00401B20;
-            for (i = 0; i < 0x10; i++, h++) {
-                if (h->used == 0) {
+            for (i = 0, h = D_00401B20; i < 0x10; i++, h++) {
+                if (!h->used) {
                     break;
                 }
             }
