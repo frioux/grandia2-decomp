@@ -33,6 +33,9 @@ AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 
 
 NOSCHED = re.compile(r"^#pragma nosched$", re.M)
+# Sony's libraries were assembled by an assembler that did move volatile loads
+# and stores into delay slots: a file of theirs says so on a line of its own
+VOLATILE_SLOTS = re.compile(r"^/\* volatile in delay slots \*/$", re.M)
 
 
 def optimisation(text, binary):
@@ -102,10 +105,11 @@ NOSLOT = r"\t(?:(?:div|sqrt|rsqrt)\.s|cvt\.s\.w|cvt\.w\.s|trunc\.w\.s)\t.*\n"
 BRANCH = r"\t(?:j|jr|jal|jalr|(?!break\t)b\w*)\t.*\n"
 # what the assembler must not move into the slot of the branch after it: those,
 # ei, and a volatile load or store (gcc closes one with a commented .set)
-STAYS = rf"(?:{NOSLOT}|\tei\n[ \t]*#NO_APP\n|\t#\.set\tnovolatile\n)"
+EARLIER = rf"(?:{NOSLOT}|\tei\n[ \t]*#NO_APP\n)"
+STAYS = rf"(?:{EARLIER}|\t#\.set\tnovolatile\n)"
 
 
-def slot_rules(assembly):
+def slot_rules(assembly, volatile_slots=False):
     """What the original assembler never had in a branch delay slot, where gcc
     and this assembler would put it."""
     # a float instruction gcc itself put there goes back in front of its branch
@@ -114,7 +118,8 @@ def slot_rules(assembly):
     assembly = re.sub(rf"(\t\.set\tnoreorder\n\t\.set\tnomacro\n)(\t(?:j|jr|jal|jalr|(?!break\t)b\w*){likely}\t.*\n)"
                       rf"({NOSLOT})", lambda m: f"{m[3]}{m[1]}{m[2]}\tnop\n", assembly)
     # and the assembler is kept from moving one into the slot itself
-    return re.sub(rf"^({STAYS})({BRANCH})", "\\1\t.set\tnoreorder\n\\2\tnop\n\t.set\treorder\n",
+    stays = EARLIER if volatile_slots else STAYS
+    return re.sub(rf"^({stays})({BRANCH})", "\\1\t.set\tnoreorder\n\\2\tnop\n\t.set\treorder\n",
                   assembly, flags=re.M)
 
 
@@ -125,10 +130,10 @@ def divide_nops(assembly):
     return re.sub(rf"^{DIVIDE}", lambda m: "\tnop\n\tnop\n" + m[0], assembly, flags=re.M)
 
 
-def fixups(assembly):
+def fixups(assembly, volatile_slots=False):
     """What is done to the compiler's assembly before it is assembled (except
     the jump tables). tools/fast/g2score.c does the same in C."""
-    assembly = divide_nops(slot_rules(hazard_nops(assembly)))
+    assembly = divide_nops(slot_rules(hazard_nops(assembly), volatile_slots))
     # the original assembler leaves a branch after a double loaded from memory
     # with an empty delay slot; this one moves the load into it
     return re.sub(r"(\tli\.d\t\$\d+,(\S+)\n)(\tb\t\S+\n)", double_then_branch, assembly)
@@ -152,7 +157,7 @@ def compile_c(source, out, skew=None, binary=None, flags=(), objcopy=True):
     flags = [*flags, *(["-fno-schedule-insns"] if NOSCHED.search(code) else [])]
     subprocess.run([CC, optimisation(code, binary or source.parent.name), *flags, g, "-Wall", "-I", ROOT / "include", *include, "-S", source, "-o", asm],
                    check=True)
-    code = fixups(asm.read_text(errors="surrogateescape"))
+    code = fixups(asm.read_text(errors="surrogateescape"), bool(VOLATILE_SLOTS.search(code_c)))
     asm.write_text(align_tables(code, rodata_skew(source) if skew is None else skew),
                    errors="surrogateescape")
     # built without optimisation, the original was assembled for debugging,

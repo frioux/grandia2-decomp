@@ -1,4 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
+/* volatile in delay slots */
 #include "common.h"
 
 extern u8 _sceMpegPesFlagBits[0x10];
@@ -152,4 +153,36 @@ s32 _sceMpegPesPacket(BitStream *bs, PesHeader *h) {
         }
     }
     return 1;
+}
+
+static inline void DIntr(void) {
+    u32 status;
+
+    do {
+        __asm__ volatile("di");
+        __asm__ volatile("sync.p");
+        __asm__ volatile("mfc0 %0, $12" : "=r"(status));
+    } while (status & 0x10000);
+}
+
+static inline void EIntr(void) {
+    __asm__ volatile("ei");
+}
+
+#define REG(a) (*(volatile u32 *)(a))
+
+void sceIpuInit(void);
+
+
+/* libmpeg declares int sceMpegInit(void); nothing here sets the result */
+s32 sceMpegInit(void) {
+    DIntr();
+    REG(0x1000F590) = REG(0x1000F520) | 0x10000;
+    REG(0x1000B000) &= ~0x100;
+    REG(0x1000B400) &= ~0x100;
+    REG(0x1000F590) = REG(0x1000F520) & ~0x10000;
+    EIntr();
+    REG(0x1000B020) = 0;
+    *(volatile u32 *)0x1000B420 = 0;
+    sceIpuInit();
 }

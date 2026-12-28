@@ -1,4 +1,5 @@
 /* Sony PS2 SDK library code (libmpeg; its decoder follows MSSG mpeg2decode): see THIRD_PARTY.md. */
+/* volatile in delay slots */
 #include "common.h"
 
 typedef struct sceIpuDmaEnv {
@@ -94,4 +95,36 @@ void _sceMpegError(s32 arg0) {
     } else {
         _sceMpegPrintError(arg0);
     }
+}
+
+typedef struct {
+    u64 tag;
+    u64 pad;
+} Tag;
+
+extern Tag _sceMpegIpuToTags[];
+
+/* Sends the bit stream to the IPU through a chain of DMA tags. */
+void _sceMpegSendBsChain(u32 addr, s32 size) {
+    Tag *tag;
+    s32 n;
+    s32 id;
+    u32 hi;
+
+    tag = (Tag *)(((u32)_sceMpegIpuToTags & 0x0FFFFFFF) | 0x20000000);
+    while (size > 0) {
+        n = (size > 0xFFF40) ? 0xFFF40 : size;
+        hi = addr & 0x0FFFFFFF;
+        id = 0;
+        size -= n;
+        if (size != 0) {
+            id = 3;
+        }
+        tag->tag = ((u64)hi << 32) | ((u64)id << 28) | (u32)((n + 15) / 16);
+        addr += n;
+        tag++;
+    }
+    *(volatile u32 *)0x1000B430 = (u32)_sceMpegIpuToTags & 0x0FFFFFFF;
+    *(volatile u32 *)0x1000B420 = 0;
+    *(volatile u32 *)0x1000B400 = 0x105;
 }

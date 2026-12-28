@@ -25,7 +25,7 @@ in the source:
 | float divides and square roots, which also get two `nop`s in front | none of the 442 on the disc is in a slot |
 | `cvt.s.w`, `cvt.w.s`, `trunc.w.s`, after `mtc1` or not | none of the 2770 conversions on the disc is in a slot |
 | `ei` | game code needs it; the only 3 of 48 in a slot are in Sony's library code (`libkernl`), which this rule would not match |
-| volatile loads and stores | the files that match with it |
+| volatile loads and stores | the files that match with it; a library file marked `/* volatile in delay slots */` lets the assembler move them |
 
 A float instruction that gcc itself put in a slot is moved back in front of its
 branch (not for a branch-likely, which annuls the slot).

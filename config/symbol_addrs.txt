@@ -1003,3 +1003,17 @@ sceVu0ClipScreen = 0x0028FD00;
 sceVu0ClipScreen3 = 0x0028FD48;
 sceVu0ClipAll = 0x0028FDA8;
 sceVpu0Reset = 0x0028FE38;
+// libmpeg and libipu, named by what each does
+_sceMpegResetIpu = 0x00288BB8;
+_pictureCodingExtension = 0x0028D120;
+_sceMpegCscFromHandler = 0x0028E538;
+_sceMpegCscMulti = 0x0028E5F0;
+sceIpuStopDMA = 0x0028EB08;
+sceIpuRestartDMA = 0x0028EC88;
+sceIpuInit = 0x0028EEC0;
+_sceMpegPictureDone = 0x003F9440;
+_sceMpegCscError = 0x003F9578;
+_sceMpegCscState = 0x003F9580;
+_sceIpuInitIqMatrix = 0x003F95A0;
+_sceIpuInitVqClut = 0x003F95F0;
+_sceMpegIpuToTags = 0x01140D00;

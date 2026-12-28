@@ -164,6 +164,9 @@ piece of that:
   (`return f();` in a function with a non-void return type; give the callee one
   too) or put `NO_TAIL_CALL();` (an empty `asm`, `include/common.h`) after the
   call. Prefer the first where it fits.
+- Sony's libraries were assembled with volatile loads and stores allowed in
+  delay slots: a library file that needs it has `/* volatile in delay slots */`
+  on a line of its own.
 - A `switch` gets a table only when its cases are dense enough; a table that
   covers values with no code of their own means those cases are listed in the
   source (`case 3: case 4: break;`).

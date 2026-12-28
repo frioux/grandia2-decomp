@@ -512,7 +512,7 @@ static int is_branch(const char *line, int likely) {
 /* What the original assembler never had in a branch delay slot, and the two
  * nops in front of every float divide and square root: slot_rules() and
  * divide_nops() of tools/compile.py. Returns the new text. */
-static char *slot_rules(char *text, size_t *len) {
+static char *slot_rules(char *text, size_t *len, int volatile_slots) {
     static const char open[] = "\t.set\tnoreorder\n\t.set\tnomacro\n";
     static const char unmark[] = "\t#.set\tnovolatile\n";
     char *out = NULL;
@@ -546,7 +546,7 @@ static char *slot_rules(char *text, size_t *len) {
         } else {
             fwrite(line, 1, next - line, f);
         }
-        stays = no_slot(line) || !strncmp(line, unmark, sizeof unmark - 1) ||
+        stays = no_slot(line) || (!volatile_slots && !strncmp(line, unmark, sizeof unmark - 1)) ||
                 (ei && !strncmp(line + strspn(line, " \t"), "#NO_APP\n", 8));
         ei = !strncmp(line, "\tei\n", 4);
         line = next;
@@ -558,9 +558,9 @@ static char *slot_rules(char *text, size_t *len) {
 }
 
 /* All of compile.py's fixups(). */
-static char *fixups(char *text, size_t *len) {
+static char *fixups(char *text, size_t *len, int volatile_slots) {
     text = hazard_nops(text, len);
-    text = slot_rules(text, len);
+    text = slot_rules(text, len, volatile_slots);
     return double_then_branch(text, len);
 }
 
@@ -622,7 +622,7 @@ static int fix_stdin(void) {
     while ((got = fread(text + len, 1, cap - len - 1, stdin)) > 0)
         if ((len += got) + 1 == cap) text = xalloc(text, cap *= 2);
     text[len] = 0;
-    text = fixups(text, &len);
+    text = fixups(text, &len, 0);
     fwrite(text, 1, len, stdout);
     free(text);
     return 0;
@@ -717,7 +717,7 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
-    asmtext = fixups(asmtext, &len);
+    asmtext = fixups(asmtext, &len, j->nosched & 4);
     FILE *fixed = fopen(s, "wb");
     if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
     fclose(fixed);
