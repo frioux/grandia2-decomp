@@ -10,7 +10,7 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 #define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)
 
-void func_001A3EB8(void) {
+void MenuDrawHelp(void) {
     TextRender r;
     u8 text[0x20];
 

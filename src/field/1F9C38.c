@@ -117,7 +117,7 @@ extern void SndReleaseAll(void);
 extern s32 ScriptFlagSet(s32, s32);
 extern void func_0019CA20(void);
 extern void SndFadeOutSlots(void);
-extern s32 func_001A2D20(u8);
+extern s32 MenuLoadResources(u8);
 extern s32 func_001B73A8(void);
 extern void func_001CBD20(void);
 extern void func_001D5348(void);
@@ -205,7 +205,7 @@ s32 FieldStateMapChange(void) {
         }
         D_00239428++;
     case 7:
-        if (func_001A2D20(*D_00236E48) == 0) {
+        if (MenuLoadResources(*D_00236E48) == 0) {
             break;
         }
         D_00239428++;
@@ -302,7 +302,7 @@ s32 FieldStateMapChange1000(void) {
             MsgTick();
             break;
         }
-        if (func_001A2D20(*D_00236E48) == 0) {
+        if (MenuLoadResources(*D_00236E48) == 0) {
             break;
         }
         D_00239434++;

@@ -48,7 +48,7 @@ extern s32 D_002397D8;
 void func_0019FE38(TextRender *render, s32 length);
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
-void func_001A5318(s32 id, s32 index, s32 line) {
+void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
     Save *save = D_0023A358;
     Item *item = D_0023A368;
     Set *set = D_0023A378;

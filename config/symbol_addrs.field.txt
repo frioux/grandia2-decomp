@@ -381,6 +381,31 @@ TextDrawSjisProportional = 0x0019FA00; // the same with proportional spacing
 TextFill = 0x001A08A8; // fills a buffer with a halfword
 FontDrawGlyph = 0x001A0908; // draws one glyph into the canvas
 TextMapSet = 0x001A14A8; // writes one entry of the tile map
+MenuSetupStatusLabels = 0x001A2628; // names of the menu functions come from what their code draws
+MenuSetupShopLabels = 0x001A2810; // the same with fewer labels, used under flag 0x8DF
+MenuLoadResources = 0x001A2D20; // loads and builds the menu's pictures over several frames
+MenuSetupCommandLabels = 0x001A2F70;
+MenuSetupScreenLabels = 0x001A3138; // the labels of the screen chosen by the word at 0x2397EC
+MenuDrawHelp = 0x001A3EB8; // message 0xE000 copied into a line
+MenuDrawEntryName = 0x001A3F60;
+MenuDrawItemName = 0x001A3FE0;
+MenuDrawItemList = 0x001A40E0; // a run of rows of one list
+MenuDrawItemDescription = 0x001A4190;
+MenuDrawListedItemDescription = 0x001A4220;
+MenuDrawItemHelp = 0x001A4248;
+MenuDrawLabel = 0x001A42D8;
+MenuBuildItemLists = 0x001A4300; // sorts the held items into the six lists
+MenuBuildPartyOrder = 0x001A4540;
+MenuSortByRank = 0x001A4718; // bubble sort
+MenuDrawMemberName = 0x001A4B88; // entries of 0x6C bytes
+MenuDrawSlotEntry = 0x001A4BB0;
+MenuDrawSlotColumn = 0x001A4FC8;
+MenuDrawEquipment = 0x001A5040; // the six item slots of a member
+MenuDrawSkillName = 0x001A50D0;
+MenuDrawSkills = 0x001A5180; // greys the ones that cost more than the points held
+MenuDrawSetSkill = 0x001A5318;
+MenuDrawSetSkillName = 0x001A5618;
+MenuDrawMemberSets = 0x001A5780;
 
 // screen-scaled drawing wrappers over the main program's Ninja functions
 // (slot 0x100614 is njDrawSprite2D by the address it holds)

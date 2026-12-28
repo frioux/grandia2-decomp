@@ -9,7 +9,7 @@ extern s32 D_00246A74;
 extern s32 D_00246A78;
 
 s32 func_001A2980(s32 arg);
-s32 func_001A2D20(u8 arg);
+s32 MenuLoadResources(u8 arg);
 void func_001C72D0(s32 arg);
 void func_00208BF0(s32 buffer);
 void ScriptFlagSet(s32 flag, s32 value);
@@ -17,7 +17,7 @@ void func_00204C08(s32 arg);
 void func_00188CE8(void);
 s32 ScriptFlagTest(s32 flag);
 void func_001A1E50(s32 arg);
-void func_001A2628(void);
+void MenuSetupStatusLabels(void);
 
 s32 func_001A1CC8(void) {
     s32 done;
@@ -26,7 +26,7 @@ s32 func_001A1CC8(void) {
             if ((D_002397EC & 0xF000) != 0xE000) {
             func_001A2980(0);
         } else {
-            done = func_001A2D20(*D_00236E48);
+            done = MenuLoadResources(*D_00236E48);
         }
             if (done) {
             D_002372BB++;
@@ -57,7 +57,7 @@ s32 func_001A1CC8(void) {
         } else {
             func_001A1E50(1);
         }
-            func_001A2628();
+            MenuSetupStatusLabels();
             D_002372BB++;
             break;
     }

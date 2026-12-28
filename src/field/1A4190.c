@@ -8,7 +8,7 @@ extern u8 *D_0023A368;
 
 void func_0019FE38(TextRender *render, s32 length);
 
-void func_001A4190(s32 row, s32 page) {
+void MenuDrawItemDescription(s32 row, s32 page) {
     TextRender r;
     u8 *entry = D_0023A368;
 

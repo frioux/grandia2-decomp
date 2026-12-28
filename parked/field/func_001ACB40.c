@@ -26,8 +26,8 @@ extern Record *D_0023A390;
 
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
-void func_001A3EB8(void);
-void func_001A3F60(Record *record, Entry *entry);
+void MenuDrawHelp(void);
+void MenuDrawEntryName(Record *record, Entry *entry);
 void func_001ACB18(s32 id);
 u8 *func_00204360(s32 id);
 
@@ -44,7 +44,7 @@ void func_001ACB40(void) {
         TextDrawSjisProportional(D_002386C0[0x4c / 4], D_002397D8, 0xd, 0x40);
         TextDrawSjisProportional(D_002386C0[0x0 / 4], D_002397D8, 0xe, 0x100);
         TextDrawSjis(D_002386C0[0x1c / 4], D_002397D8, 0xf, 0x100);
-        func_001A3EB8();
+        MenuDrawHelp();
         func_001ACB18(id);
     case 0xE001:
         TextDrawSjisProportional(D_002386C0[0x10 / 4], D_002397D8, 0x6, 0x200);
@@ -68,7 +68,7 @@ void func_001ACB40(void) {
         }
         break;
     case 0xE800:
-        func_001A3F60(&D_0023A390[row], entry);
+        MenuDrawEntryName(&D_0023A390[row], entry);
         TextDrawSjisProportional(D_002386C0[0x20 / 4], D_002397D8, 0x8, 0x80);
         TextDrawSjisProportional(D_002386C0[0x8 / 4], D_002397D8, 0xc, 0x40);
         TextDrawSjisProportional(D_002386C0[0x4 / 4], D_002397D8, 0x9, 0x80);

@@ -24,7 +24,7 @@ void func_001A2048(Menu *menu);
 void TextDrawSjisProportional(s32 text, Menu *window, s32 line, s32 flags);
 void func_001B89F8(s32 arg);
 
-void func_001A2F70(void) {
+void MenuSetupCommandLabels(void) {
     TextFill(D_00236E78, 0, 0x20000);
     (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84, D_00236E78, 0x8902, 0x200, 0x20);
     (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239D80[0], D_00236E84, 0x89180000, 0x40800000);
@@ -52,7 +52,7 @@ extern Entry D_00239B70[];
 
 void func_001A1E50(s32 a);
 
-void func_001A3138(void) {
+void MenuSetupScreenLabels(void) {
     s32 i;
 
     TextFill(D_00236E78, 0, 0x20000);

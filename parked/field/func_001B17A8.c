@@ -12,10 +12,10 @@
 
 M2C_UNK DrawSprite2D(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32); /* extern */
 s32 ScriptFlagTest(M2C_UNK);                         /* extern */
-M2C_UNK func_001A4248(s32, M2C_UNK);                /* extern */
+M2C_UNK MenuDrawItemHelp(s32, M2C_UNK);                /* extern */
 M2C_UNK func_001A4E50(s32, s32);                    /* extern */
-M2C_UNK func_001A50D0(s8, u16, s32, s32 *);         /* extern */
-M2C_UNK func_001A5618(s32, s32);                    /* extern */
+M2C_UNK MenuDrawSkillName(s8, u16, s32, s32 *);         /* extern */
+M2C_UNK MenuDrawSetSkillName(s32, s32);                    /* extern */
 M2C_UNK func_001B8C08();                            /* extern */
 M2C_UNK func_001B9518(f32 *, s32, s32, s8);         /* extern */
 M2C_UNK func_001B97F0(s32, f32, f32);               /* extern */
@@ -252,7 +252,7 @@ void func_001B17A8(void) {
         if (D_002373E4 & 0x40) {
             D_002373E4 &= 0xFFFFFFBF;
             temp_v0 = D_0023A380 + ((temp_fp * 0x18) + 0x18) + (sp188 * 4);
-            func_001A50D0(M2C_FIELD(temp_v0, s8 *, 0), M2C_FIELD(temp_v0, u16 *, 2), sp188, &D_002373E4);
+            MenuDrawSkillName(M2C_FIELD(temp_v0, s8 *, 0), M2C_FIELD(temp_v0, u16 *, 2), sp188, &D_002373E4);
         } else if (D_002373E4 & 0x80) {
             D_002373E4 = (D_002373E4 & 0xFFFFFF7F) | 0x40;
         }
@@ -321,8 +321,8 @@ block_65:
         if (D_002373E4 & 0x40) {
             temp_s0_4 = temp_s5_2 + &D_246908;
             D_002373E4 &= 0xFFFFFFBF;
-            func_001A4248(*temp_s0_4, 0xE);
-            func_001A5618(*temp_s0_4, sp190);
+            MenuDrawItemHelp(*temp_s0_4, 0xE);
+            MenuDrawSetSkillName(*temp_s0_4, sp190);
         } else {
 block_94:
             if (D_002373E4 & 0x80) {
@@ -448,7 +448,7 @@ block_80:
         if (D_002373E4 & 0x40) {
             temp_s0_6 = temp_s3 + &D_2468C0;
             D_002373E4 &= 0xFFFFFFBF;
-            func_001A4248(*temp_s0_6, 0xE);
+            MenuDrawItemHelp(*temp_s0_6, 0xE);
             func_001A4E50(*temp_s0_6, sp198);
         } else {
             goto block_94;

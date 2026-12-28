@@ -19,7 +19,7 @@ s32 ScriptFlagTest(s32 flag);
 s32 ScriptVarRead(s32 kind, s32 index);
 Member *func_001CEE38(s32 index);
 
-void func_001A4540(void) {
+void MenuBuildPartyOrder(void) {
     s32 i;
     s32 seen;
     Member *member;

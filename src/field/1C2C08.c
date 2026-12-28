@@ -28,8 +28,8 @@ extern s32 *D_00246C0C;
 extern void TextDrawSjis(s32 file, void *list, s32 page, s32 size);
 extern void TextDrawSjisProportional(s32 file, void *list, s32 page, s32 size);
 extern void func_0019FE38(TextRender *render, s32 length);
-extern void func_001A3FE0(s32 item, s32 page);
-extern void func_001A4190(s32 item, s32 page);
+extern void MenuDrawItemName(s32 item, s32 page);
+extern void MenuDrawItemDescription(s32 item, s32 page);
 extern void func_001C2A88(void);
 extern void func_001C3DC0(s32 first, s32 group);
 
@@ -115,8 +115,8 @@ void func_001C2C08(s32 screen) {
             func_0019FE38(&render, 8);
         }
         func_001C3DC0(D_00238268, category);
-        func_001A3FE0(D_00246C0C[(category << 8) + selected], 9);
-        func_001A4190(D_00246C0C[(category << 8) + selected], 0);
+        MenuDrawItemName(D_00246C0C[(category << 8) + selected], 9);
+        MenuDrawItemDescription(D_00246C0C[(category << 8) + selected], 0);
         break;
     case 0xA115:
     case 0xA120: {
@@ -167,8 +167,8 @@ void func_001C2C08(s32 screen) {
         break;
     case 0xA210:
         func_001C3DC0(D_00238268, sellCategory);
-        func_001A3FE0(D_00246C0C[(sellCategory << 8) + sellSelected], 9);
-        func_001A4190(D_00246C0C[(sellCategory << 8) + sellSelected], 0);
+        MenuDrawItemName(D_00246C0C[(sellCategory << 8) + sellSelected], 9);
+        MenuDrawItemDescription(D_00246C0C[(sellCategory << 8) + sellSelected], 0);
         break;
     case 0xA220:
         TextDrawSjisProportional(D_00238968[0], &D_002397D8, 0x19, 0x40);

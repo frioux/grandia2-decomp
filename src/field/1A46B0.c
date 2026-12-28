@@ -40,7 +40,7 @@ void func_001A46B0(s32 arg0, void *arg1) {
 }
 
 /* Bubble sorts `order` by the rank of each value. */
-void func_001A4718(s32 count, s32 *order) {
+void MenuSortByRank(s32 count, s32 *order) {
     Ranks rank = D_002400F8;
     s32 n = count - 1;
     s32 last = -1;

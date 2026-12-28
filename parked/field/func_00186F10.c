@@ -18,7 +18,7 @@ extern SaveCounts *D_0023A358;
 extern s32 D_00236B64;
 extern s8 D_00246600;
 extern s32 D_00246610;
-extern void func_001A3FE0(s32, s32);
+extern void MenuDrawItemName(s32, s32);
 
 void func_00186F10(void)
 {
@@ -85,6 +85,6 @@ void func_00186F10(void)
   }
   if (gFieldPad->pressed & 0x100C0)
   {
-    func_001A3FE0(D_00236B64, 0);
+    MenuDrawItemName(D_00236B64, 0);
   }
 }

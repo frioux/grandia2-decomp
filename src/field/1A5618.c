@@ -50,7 +50,7 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 /* Draws the name of the skill in slot `index` of skill `id`'s set (or entry
  * `index` when `id` is -1), or a placeholder while the set's points are short. */
-void func_001A5618(s32 id, s32 index) {
+void MenuDrawSetSkillName(s32 id, s32 index) {
     Item *item = D_0023A368;
     Set *set = D_0023A378;
     Entry *entry = D_0023A384;

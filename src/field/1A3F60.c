@@ -21,7 +21,7 @@ extern s32 D_00239830;
 extern s32 D_002397D8;
 extern u8 D_00236DF9; /* text colour */
 
-void func_001A3F60(u8 *entry) {
+void MenuDrawEntryName(u8 *entry) {
     TextRender r;
 
     r.texture = &D_002397E0;
@@ -39,7 +39,7 @@ void func_001A3F60(u8 *entry) {
     }
 }
 
-void func_001A3FE0(s32 item, s32 page) {
+void MenuDrawItemName(s32 item, s32 page) {
     TextRender r;
     Item *e = D_0023A368;
 
@@ -69,7 +69,7 @@ void func_001A3FE0(s32 item, s32 page) {
 extern s32 D_002468A8[];
 extern s32 *D_00237398;
 
-void func_001A40E0(s32 start, s32 count, s32 page, s32 row) {
+void MenuDrawItemList(s32 start, s32 count, s32 page, s32 row) {
     s32 max;
     s32 first;
     s32 i;
@@ -80,6 +80,6 @@ void func_001A40E0(s32 start, s32 count, s32 page, s32 row) {
     max = D_002468A8[page];
     max = max < end ? max : end;
     for (i = 0; first < max; first++, i++) {
-        func_001A3FE0(D_00237398[page * 0x100 + first], row + i);
+        MenuDrawItemName(D_00237398[page * 0x100 + first], row + i);
     }
 }

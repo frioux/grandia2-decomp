@@ -283,7 +283,7 @@ void TextClear(s32 arg);
 void TextUpload(s32 arg);
 void TextFill(s32 a, s32 b, s32 c);
 void func_001A1E50(s32 arg);
-void func_001A2628(void);
+void MenuSetupStatusLabels(void);
 void func_001A3E50(s32 a);
 void func_001B74A8(s32 arg);
 void func_001B7E70(void);
@@ -822,7 +822,7 @@ void MsgRunCommands(void) {
                     }
                     ScriptFlagSet(0x8DF, 0);
                     func_001A1E50(0x10);
-                    func_001A2628();
+                    MenuSetupStatusLabels();
                     ScriptVarWrite(0, 0x11C, 0);
                     break;
                 }

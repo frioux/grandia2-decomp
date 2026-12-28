@@ -186,10 +186,10 @@ extern s32 D_00246908[];
 extern u8 D_00246930[][8][4];
 
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
-void func_001A3FE0(s32 item, s32 row);
+void MenuDrawItemName(s32 item, s32 row);
 void func_001A47E8(void);
-void func_001A5618(s32 id, s32 index);
-void func_001A5780(s32 member, s32 row, s32 count);
+void MenuDrawSetSkillName(s32 id, s32 index);
+void MenuDrawMemberSets(s32 member, s32 row, s32 count);
 void func_001A5818(s32 id, s32 group, s32 first);
 void func_001BFDD0(void);
 void func_001C0000(s32 a, s32 b, s32 c);
@@ -276,7 +276,7 @@ void func_001A8248(void) {
                     MsgPlaySound(3);
                     result = func_001C9288(member, slot, 0, 0, 1);
                     func_001A47E8();
-                    func_001A5780(id, 4, result->count);
+                    MenuDrawMemberSets(id, 4, result->count);
                     TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
                 }
             } else
@@ -347,7 +347,7 @@ void func_001A8248(void) {
                         }
                         D_002373E4 |= 0x20;
                         if (member->kind[slot] != 0) {
-                            func_001A5618(member->kind[slot], member->value[slot]);
+                            MenuDrawSetSkillName(member->kind[slot], member->value[slot]);
                         } else {
                             TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
                         }
@@ -414,9 +414,9 @@ void func_001A8248(void) {
                 if (pressed & 0xC0) {
                     if (old != row) {
                         MsgPlaySound(1);
-                        func_001A3FE0(D_00246908[row], 3);
+                        MenuDrawItemName(D_00246908[row], 3);
                         func_001A5818(D_00246908[row], 0, 4);
-                        func_001A5618(D_00246908[row], column);
+                        MenuDrawSetSkillName(D_00246908[row], column);
                         func_001C00E0(2, 2, 2);
                         func_001C0000(2, 3, 1);
                     } else {

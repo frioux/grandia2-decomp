@@ -21,8 +21,8 @@ extern u16 D_002397EC;
 
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
-void func_001A5040(s32 id, s32 line);
-void func_001A5780(s32 id, s32 line, s32 kind);
+void MenuDrawEquipment(s32 id, s32 line);
+void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 
 void func_001ABEF0(void) {
     s32 id = D_002373A0[D_002372C0[0x12]];
@@ -42,9 +42,9 @@ void func_001ABEF0(void) {
         TextDrawSjisProportional(D_002387A0[i], D_002397D8, i + 1, 0x40);
     }
     if (other == 0) {
-        func_001A5040(id, 0xE);
+        MenuDrawEquipment(id, 0xE);
     } else {
-        func_001A5780(id, 0xE, skill->unk4C);
+        MenuDrawMemberSets(id, 0xE, skill->unk4C);
     }
     TextDrawSjisProportional(D_002388E0[1], D_002397E0, 0, 0x200);
     TextDrawSjisProportional(D_00238840[0], D_002397D8, 0xB, 0x100);

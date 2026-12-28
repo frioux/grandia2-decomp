@@ -35,7 +35,7 @@ s32 ScriptFlagTest(s32 flag);
 void SndRestoreEmitters(void);
 s32 func_001A1880(void);
 s32 func_001A1CC8(void);
-void func_001A3138(void);
+void MenuSetupScreenLabels(void);
 void func_001A3E50(s32 a);
 void func_001A58F0(void);
 void func_001A5ED8(void);
@@ -122,7 +122,7 @@ void func_001AAC68(void) {
         if (gFieldMenuOpen == 0x63) {
             func_001B6A58();
             func_001B8AF0();
-            func_001A3138();
+            MenuSetupScreenLabels();
             func_001ACFB8();
             gFieldMenuOpen = 2;
             return;

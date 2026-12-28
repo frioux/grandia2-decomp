@@ -12,8 +12,8 @@
 s32 MsgPlaySound();
 M2C_UNK TextDrawSjisProportional(s32, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_001A3E50(M2C_UNK);                     /* extern */
-M2C_UNK func_001A3FE0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_001A4190(s32, M2C_UNK);                /* extern */
+M2C_UNK MenuDrawItemName(s32, M2C_UNK);                /* extern */
+M2C_UNK MenuDrawItemDescription(s32, M2C_UNK);                /* extern */
 M2C_UNK func_001AA908(s32, s32, s32, s32);          /* extern */
 M2C_UNK func_001C2A88();                            /* extern */
 s32 func_001C2C08();
@@ -315,10 +315,10 @@ block_80:
             if (var_s5 != M2C_FIELD(&D_246BC8, s32 *, 0x14)) {
                 MsgPlaySound(1);
                 var_s0_2 = ((var_s2 << 8) + var_s5) * 4;
-                func_001A3FE0(*(s32 *)((s32)var_s0_2 + *(s32 *)0x246C0C), 9);
+                MenuDrawItemName(*(s32 *)((s32)var_s0_2 + *(s32 *)0x246C0C), 9);
                 var_v0_4 = *(s32 *)0x246C0C;
 block_195:
-                func_001A4190(*(s32 *)((s32)var_s0_2 + (s32)var_v0_4), 0);
+                MenuDrawItemDescription(*(s32 *)((s32)var_s0_2 + (s32)var_v0_4), 0);
             } else {
                 goto block_165;
             }
@@ -532,7 +532,7 @@ block_136:
             if (var_s3 != M2C_FIELD(&D_246BC8, s32 *, 0x24)) {
                 MsgPlaySound(1, (s32) &D_246BC8);
                 var_s0_2 = ((var_s4 << 8) + var_s3) * 4;
-                func_001A3FE0(*(s32 *)(var_s0_2 + *(s32 *)(s32)0x246C0C), 9);
+                MenuDrawItemName(*(s32 *)(var_s0_2 + *(s32 *)(s32)0x246C0C), 9);
                 var_v0_4 = *(s32 *)(s32)0x246C0C;
                 goto block_195;
             }
@@ -612,7 +612,7 @@ block_186:
                     }
                     func_001C3DC0(temp_a0_9, var_s4);
                     var_s0_2 = (temp_s0_3 + var_s3) * 4;
-                    func_001A3FE0(*(s32 *)(var_s0_2 + *(s32 *)(s32)0x246C0C), 9);
+                    MenuDrawItemName(*(s32 *)(var_s0_2 + *(s32 *)(s32)0x246C0C), 9);
                     var_v0_4 = *(s32 *)(s32)0x246C0C;
                     goto block_195;
                 }

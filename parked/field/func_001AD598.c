@@ -122,7 +122,7 @@ extern u8 *D_0023A368;
 extern s32 D_002468A8[];
 
 f32 fabsf(f32 x);
-void func_001A4220(s32 bank, s32 index);
+void MenuDrawListedItemDescription(s32 bank, s32 index);
 void func_001B8C08();
 void func_001B97F0(s32 member, f32 x, f32 y);
 void func_001B9A48(s32 member, s32 n, f32 x, f32 y);
@@ -236,7 +236,7 @@ void func_001AD598(void) {
             func_001B8C08(i);
             if (D_002373E4 & 0x40) {
                 D_002373E4 &= ~0x40;
-                func_001A4220(bank, index);
+                MenuDrawListedItemDescription(bank, index);
             } else
                 if (D_002373E4 & 0x80) {
                 D_002373E4 = (D_002373E4 & (~0x80)) | 0x40;

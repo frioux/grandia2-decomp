@@ -27,13 +27,13 @@ extern s32 D_00246A70; /* entries in D_00246908 */
 
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
-void func_001A3FE0(s32 member, s32 row);
-void func_001A4248(s32 member, s32 row);
+void MenuDrawItemName(s32 member, s32 row);
+void MenuDrawItemHelp(s32 member, s32 row);
 void func_001A4E50(s32 member, s32 index);
-void func_001A4FC8(s32 member, s32 page, s32 count, s32 arg);
-void func_001A50D0(s8 arg0, u16 arg1);
-void func_001A5180(s32 member, s32 row);
-void func_001A5618(s32 member, s32 index);
+void MenuDrawSlotColumn(s32 member, s32 page, s32 count, s32 arg);
+void MenuDrawSkillName(s8 arg0, u16 arg1);
+void MenuDrawSkills(s32 member, s32 row);
+void MenuDrawSetSkillName(s32 member, s32 index);
 void func_001A5818(s32 member, s32 arg1, s32 arg2);
 
 void func_001AC0B0(void) {
@@ -56,8 +56,8 @@ void func_001AC0B0(void) {
     case 0x4010:
         TextDrawSjisProportional(D_00238858[0], D_002397D8, 1, 0x100);
         TextDrawSjisProportional(D_00238800[0], D_002397D8, 0xF, 0x80);
-        func_001A5180(member, 4);
-        func_001A50D0(row->slots[slot].unk0, row->slots[slot].unk2);
+        MenuDrawSkills(member, 4);
+        MenuDrawSkillName(row->slots[slot].unk0, row->slots[slot].unk2);
         break;
     case 0x4100:
         TextDrawSjisProportional(D_00238788, D_002397D8, 0, 0x100);
@@ -65,7 +65,7 @@ void func_001AC0B0(void) {
         TextDrawSjisProportional(D_00238858[4], D_002397E0, 0, 0x200);
         for (i = 0; i < D_00246A70; i++) {
             if (D_00246908[i] != 0) {
-                func_001A3FE0(D_00246908[i], i + 4);
+                MenuDrawItemName(D_00246908[i], i + 4);
             }
         }
         break;
@@ -73,10 +73,10 @@ void func_001AC0B0(void) {
         TextDrawSjisProportional(D_00238858[1], D_002397D8, 1, 0x100);
         TextDrawSjisProportional(D_00238858[6], D_002397D8, 3, 0x100);
         TextDrawSjisProportional(D_00238808, D_002397D8, 0xF, 0x80);
-        func_001A3FE0(D_00246908[first], 2);
-        func_001A4248(D_00246908[first], 0xE);
+        MenuDrawItemName(D_00246908[first], 2);
+        MenuDrawItemHelp(D_00246908[first], 0xE);
         func_001A5818(D_00246908[first], 0, 4);
-        func_001A5618(D_00246908[first], index);
+        MenuDrawSetSkillName(D_00246908[first], index);
         break;
     case 0x4200:
         TextDrawSjisProportional(D_00238788, D_002397D8, 0, 0x100);
@@ -84,7 +84,7 @@ void func_001AC0B0(void) {
         TextDrawSjisProportional(D_00238858[5], D_002397E0, 0, 0x200);
         for (i = 0; i < D_00246900; i++) {
             if (D_002468C0[i] != 0) {
-                func_001A3FE0(D_002468C0[i], i + 4);
+                MenuDrawItemName(D_002468C0[i], i + 4);
             }
         }
         break;
@@ -94,9 +94,9 @@ void func_001AC0B0(void) {
         TextDrawSjis(D_00238800[3], D_002397D8, 0xF, 0x80);
         TextDrawSjis(D_00238800[4], D_002397D8, 0x10, 0x80);
         TextDrawSjis(D_00238800[5], D_002397D8, 0x11, 0x80);
-        func_001A3FE0(D_002468C0[second], 2);
-        func_001A4248(D_002468C0[second], 0xE);
-        func_001A4FC8(D_002468C0[second], offset / 6, 4, -1);
+        MenuDrawItemName(D_002468C0[second], 2);
+        MenuDrawItemHelp(D_002468C0[second], 0xE);
+        MenuDrawSlotColumn(D_002468C0[second], offset / 6, 4, -1);
         func_001A4E50(D_002468C0[second], offset);
         break;
     }

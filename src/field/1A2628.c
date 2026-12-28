@@ -27,7 +27,7 @@ static inline s32 button_offset2(s32 i) {
     return (i + 6) * 0x2C;
 }
 
-void func_001A2628(void) {
+void MenuSetupStatusLabels(void) {
     s32 i;
 
     TextFill(D_00236E78, 0, 0x20000);
