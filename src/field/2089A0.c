@@ -6,9 +6,6 @@ u32 func_002089A0(void *arg0, s32 arg1) {
     u32 var_v0;
     u32 var_a2;
     temp_v1 = *((u32 *) (((u8 *) arg0) + 4));
-    do {
-    }
-    while (0);
     var_a2 = temp_v1;
     if (temp_v1 & 0x1F) {
         temp_v1_2 = temp_v1 & 0xFFFFFFE0;

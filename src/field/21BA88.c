@@ -95,8 +95,6 @@ void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
     model->scale[index] = (model->scale[0] = half);
     if (useGround) {
         f32 ground = func_001DD530(obj->from);
-        if (1) {
-        }
         model->position[1] -= obj->from[1] - ground;
     }
     visible = func_00214B68(model->position, radius);

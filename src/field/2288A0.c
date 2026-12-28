@@ -53,11 +53,9 @@ void func_00228980(s32 arg0, s32 arg1) {
     s32 temp_v0_2;
     s32 var_s0;
     int new_var3;
-    int new_var;
     s32 var_s1;
     temp_v0 = func_002287B0();
-    new_var = temp_v0 != 0;
-    if (new_var) {
+    if ((temp_v0 != 0)) {
         var_s0 = 0;
         new_var2 = 0;
         if (arg1 > new_var2) {
