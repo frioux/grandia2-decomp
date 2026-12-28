@@ -1,4 +1,4 @@
-/* score 905 - near miss, registers or instruction order differ */
+/* score 520 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct S209D90Node {
@@ -28,16 +28,17 @@ S209D90Node *func_00209D90(S209D90 *arg0, s32 arg1) {
         while (0);
         if (node->child != 0) {
             D_2480E0[depth++] = node;
+            i++;
             node = node->child;
         } else {
             node = node->next;
             while ((node == 0) && (depth > 0)) {
                 node = D_2480E0[--depth]->next;
             }
-            if (node == 0) {
+            i = 0;
+            if (node == i) {
                 return 0;
             }
         }
-        i++;
     }
 }
