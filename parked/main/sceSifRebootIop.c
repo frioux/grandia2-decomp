@@ -1,23 +1,23 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 970 */
+/* score 395: registers of the two strings and the form of the second copy loop. */
 #include "common.h"
 s32 printf(const char *, ...);
 void func_002A7400(void);
 void sceSifInitRpc(s32);
 s32 sceSifRebootIop(char *);
 s32 func_002A99B0(char *, s32);
-extern char _sceSifRebootUdnlStr[];
-extern char _sceSifRebootTooLongFmt[];
+extern char D_004012D0[];
+extern char D_004012E0[];
 s32 sceSifRebootIop(char *arg0) {
     char buf[0x50];
     char *s;
     char *src;
     u8 *d;
-    src = _sceSifRebootUdnlStr;
+    src = D_004012D0;
     for (s = arg0; *s != 0; s++) {
     }
     if ((u32)(s + 11 - arg0) > 0x50) {
-        printf(_sceSifRebootTooLongFmt, arg0);
+        printf(D_004012E0, arg0);
         return 0;
     }
     sceSifInitRpc(0);
@@ -26,8 +26,8 @@ s32 sceSifRebootIop(char *arg0) {
     while (*src != 0) {
         *d++ = *src++;
     }
-    while (*arg0 != 0) {
-        *d++ = *arg0++;
+    for (s = arg0; *s != 0; s++) {
+        *d++ = *s;
     }
     *d = 0;
     return func_002A99B0(buf, 0);
