@@ -2098,6 +2098,27 @@ def post_copies(text):
                   r"*(*(Block\1 **)&\2)++ = *(*(Block\1 **)&\3)++;", text)
 
 
+def remainders(text):
+    """`x - x / n * n` is `x % n`."""
+    return re.sub(r"\((\(.+?\)|\w+) - \(\(\1 / (\d+)\) \* \2\)\)", r"(\1 % \2)", text)
+
+
+def rewritten(text, style):
+    """The readings that are easier to make in the text than on the way there."""
+    text = remainders(text)
+    if "factor" in style:
+        text = factor_conditionals(text)
+    if "postcopy" in style:
+        text = post_copies(text)
+    if "wide" in style:         # a narrow local is loaded and stored as a word
+        text = re.sub(r"(?m)^(    )(?:u16|s16|u8|s8) (v\w+;)$", r"\1s32 \2", text)
+    if "nopad" in style:
+        text = re.sub(r"(?m)^    u8 pad\w+;\n", "", text)
+    if "uconst" in style:       # a constant with the top bit set, built unsigned
+        text = re.sub(r"M\(s32, (.*\) = 0x[89a-f][0-9a-f]{7};)$", r"M(u32, \1", text, flags=re.M)
+    return text
+
+
 def binary_parts(s):
     """(left, operator, right) of a parenthesised binary expression, or None."""
     if not (s.startswith("(") and balanced(s[1:-1]) and s.endswith(")")):
@@ -2165,7 +2186,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
@@ -2194,10 +2215,7 @@ class Source:
     def decompile(self, name, style=()):
         lines = self.functions[name][1]
         function = Function(name, lines, self.tables, self.data, self.libgcc.get(name, {}))
-        text = Decompiler(function, style).run()
-        if "factor" in style:
-            text = factor_conditionals(text)
-        return post_copies(text) if "postcopy" in style else text
+        return rewritten(Decompiler(function, style).run(), style)
 
     def candidate(self, name, style):
         """(C, None) under one set of flags, or (None, why not)."""
