@@ -41,5 +41,5 @@ void func_00232F68(S232BD8Vec *a, S232BD8Vec *b, S232BD8Vec *c, s32 color) {
     verts[3].x = a->x;
     verts[3].y = a->y;
     verts[3].z = a->z;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 3, 2);
+    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) 0x1005D8)(&prim, 3, 2);
 }

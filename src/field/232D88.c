@@ -1,4 +1,3 @@
-/* score 2075 - 3 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {
@@ -16,9 +15,11 @@ typedef struct {
 
 extern u8 *D_0023A3D4;
 extern void func_002147A0(s32, f32 *, f32 *);
+typedef union { s32 i; f32 f; } S32Alias;
 
 void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     S232BD8 prim;
+    S232BD8 spare;
     S232BD8Vec *top;
     S232BD8Vec *side;
     f32 s;
@@ -26,6 +27,7 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     S232BD8Vec *ring;
     s32 *colors;
     s32 i;
+    s32 angle;
 
     colors = (s32 *)D_0023A3D4;
     ring = (S232BD8Vec *)((u8 *)colors + 0x80);
@@ -34,13 +36,15 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     prim.verts = ring;
     prim.colors = colors;
     prim.unk8 = 0;
+    angle = 0;
     for (i = 0; i < 9; i++) {
-        func_002147A0(i * 0x2000, &s, &c);
+        func_002147A0(angle, &s, &c);
+        angle += 0x2000;
         ring[i].x = center->x + c * radius;
         ring[i].y = center->y;
         ring[i].z = center->z + s * radius;
-        colors[i * 2] = color;
-        colors[i * 2 + 1] = color;
+        ((S32Alias *) colors)[i * 2].i = color;
+        ((S32Alias *) colors)[i * 2 + 1].i = color;
         top[i].x = ring[i].x;
         top[i].y = ring[i].y + height;
         top[i].z = ring[i].z;
@@ -52,11 +56,11 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
         side[i * 2 + 1].z = top[i].z;
     }
     prim.type = 9;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 8, 2);
+    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) 0x1005D8)(&prim, 8, 2);
     prim.verts = top;
-    prim.type = 9;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 8, 2);
+    spare.type = 9;
+    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) 0x1005D8)(&prim, 8, 2);
     prim.verts = side;
-    prim.type = 0x10;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 8, 0);
+    spare.type = 0x10;
+    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) 0x1005D8)(&prim, 8, 0);
 }
