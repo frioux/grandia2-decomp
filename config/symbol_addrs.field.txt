@@ -249,6 +249,9 @@ gScreenScale = 0x00240F98;
 gScreenScaleIndex = 0x002378C4;
 func_001C3388 = 0x001C3388; // type:func size:0x310
 func_001C3698 = 0x001C3698; // type:func size:0x2E8
+FieldLeaderFaceAndWalk = 0x001DA1E0; // turns the leader towards a place and walks there when far
+FieldDirectionHeading = 0x001DA3B0; // the heading of a ground direction
+FieldPolarOffset = 0x001DA4A8; // the offset at a distance and two angles
 ChrTenantAreaAlloc = 0x001DB6A0; // allocates the tenant areas
 ChrTenantAreaGet = 0x001DB6F8; // the event area table's functions, in the donor tree's order
 ChrTenantAreaSetCount = 0x001DB730; // same shape as the donor tree's function of this name
@@ -485,6 +488,7 @@ OccsStopLoop = 0x001F3070; // same shape as the donor tree's function of this na
 OccsSleep = 0x001F30C0; // same shape as the donor tree's function of this name
 OccsWakeById = 0x001F3110; // same shape as the donor tree's function of this name
 OccCondCheck = 0x001F3170; // same shape as the donor tree's function of this name
+FieldDirectionAngles = 0x001F36E0; // pitch and heading of a unit direction
 FldMoveCmdPoolInit = 0x001F5A20; // allocates the move command pool and empties the global list
 FldMoveCmdPoolClear = 0x001F5A88; // same shape as the donor tree's function of this name
 // debug menu pages, named by their menu entries, and the camera script editor

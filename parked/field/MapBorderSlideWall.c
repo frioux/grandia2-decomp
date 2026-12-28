@@ -1,5 +1,5 @@
 #pragma cc 991111-01
-/* score 1100. Float registers and the order around the wall end differ. */
+/* score 635. Float registers and a copy of the wall pointer differ. */
 #include "common.h"
 
 typedef struct VuVec3 {
@@ -54,17 +54,17 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     ex = vx + rx;
     ez = vz + rz;
     t = (ex * nx) + (ez * nz);
-    if (r < t) {
+    if (!(t <= r)) {
         return 0;
     }
     t = w->len;
     s = (ex * dx) + (ez * dz);
     if ((t < s) || (s < 0.0f)) {
         f32 *p = D_00246DE8;
-        *(p++) = px + (dx * t);
-        *(p++) = 0.0f;
+        *p++ = px + (dx * t);
+        *p++ = 0.0f;
         *p = pz + (dz * t);
-        return func_001DF588(D_00246DE8, v, pos, 0.0f, r);
+        return func_001DF588(p - 2, v, pos, 0.0f, r);
     }
     s = __builtin_fabsf((nx * rx) + (nz * rz));
     d = s - r;

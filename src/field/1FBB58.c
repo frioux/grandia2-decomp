@@ -21,7 +21,7 @@ typedef struct {
     u8 pad1C[0x20];
     f32 zoom;
 } Camera;
-extern void func_001F36E0(Vec *, Vec *);
+extern void FieldDirectionAngles(Vec *, Vec *);
 extern void func_001F3990(Vec *, Vec *);
 extern void FldMoveCmdGlobalAdd11(s32, s32);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
@@ -80,7 +80,7 @@ s32 FieldBattleTransitionTick(void) {
             offset.x = -camera->position.x;
             offset.y = -camera->position.y;
             offset.z = -camera->position.z;
-            func_001F36E0(&offset, &angle);
+            FieldDirectionAngles(&offset, &angle);
             if (D_00239480 == 0) {
                 D_00247200[0] = angle.x;
                 D_00247200[1] = angle.y;

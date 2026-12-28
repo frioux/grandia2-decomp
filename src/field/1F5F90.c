@@ -64,7 +64,7 @@ extern void func_001F57E0(Model *, s32, f32);
 extern void func_001DA0C0(Actor *);
 extern void MsgRequest(u16, s32);
 extern s32 func_00192360(s32);
-extern s32 func_001DA1E0(f32 *);
+extern s32 FieldLeaderFaceAndWalk(f32 *);
 
 /* the nearest actor the leader is touching that has something to say */
 Actor *FieldFindTalkTarget(void) {
@@ -164,6 +164,6 @@ void FieldTalk(void) {
             func_001CEE38(0);
         }
     } else if (gFieldTalkActor != NULL && func_00192360(0x8F0) == 0 && !(D_00236CC2 & 2) && gFieldTalkTurning != 0) {
-        gFieldTalkTurning = func_001DA1E0(gFieldTalkActor->model->position);
+        gFieldTalkTurning = FieldLeaderFaceAndWalk(gFieldTalkActor->model->position);
     }
 }

@@ -38,7 +38,7 @@ typedef struct {
 
 extern Camera *func_0021A488(s16);
 extern void OccInterpVec(Command *, Vec *);
-extern void func_001F36E0(Vec *, Vec *);
+extern void FieldDirectionAngles(Vec *, Vec *);
 extern void func_001F3990(Vec *, Vec *);
 
 /* Moves or places part of a camera, as a script command says. */
@@ -78,7 +78,7 @@ void OccLightUpdate(Command *command) {
             angles.x = -camera->angles.x;
             angles.y = -camera->angles.y;
             angles.z = -camera->angles.z;
-            func_001F36E0(&angles, &polar);
+            FieldDirectionAngles(&angles, &polar);
             polar.x += value.x;
             polar.y += value.y;
             func_001F3990(&polar, &angles);

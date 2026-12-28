@@ -26,7 +26,7 @@ Chr *func_001CEE38(s32);
 void func_001D9DC8(Chr *, f32 *, s32, s32);
 
 /* Turns the leader towards a place and walks there when it is far enough. */
-s32 func_001DA1E0(f32 *to) {
+s32 FieldLeaderFaceAndWalk(f32 *to) {
     Vec4 d;
     Chr *c = func_001CEE38(0);
     f32 ax, az, dist, len;

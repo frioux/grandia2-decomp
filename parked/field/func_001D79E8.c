@@ -38,7 +38,7 @@ typedef struct {
 } Act001D79E8;
 
 extern Chr001D79E8 *func_001CEE38(s32 index);
-extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
+extern void FieldPolarOffset(f32 *out, f32 dist, f32 pitch, f32 yaw);
 extern s32 func_001D9AA8(Act001D79E8 *o, f32 *pos, s32 arg2, s32 arg3);
 
 extern s32 func_001D9F08(Act001D79E8 *o, f32 *pos, s32 arg2);

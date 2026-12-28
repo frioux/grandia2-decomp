@@ -3,7 +3,7 @@
 f32 func_00214870(f32);
 
 /* The heading, in the game's angle units, of a direction on the ground. */
-void func_001DA3B0(f32 *v, s32 *out) {
+void FieldDirectionHeading(f32 *v, s32 *out) {
     f32 x = v[0];
     f32 z = v[2];
     f32 s = func_00214870(x * x + z * z);
@@ -21,7 +21,7 @@ void func_001DA3B0(f32 *v, s32 *out) {
 #define SIN(x) (*(f32 (**)(f32))0x101978)(x)
 
 /* The place at distance r and the given two angles, in degrees. */
-void func_001DA4A8(f32 *out, f32 r, f32 pitch, f32 turn) {
+void FieldPolarOffset(f32 *out, f32 r, f32 pitch, f32 turn) {
     double a, cp, ct, sp, st, limit;
 
     a = pitch;

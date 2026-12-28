@@ -11,7 +11,7 @@ struct VuVec4;
 struct FldLightRec *func_0021A488(s16);
 void OccEnd(struct OccEntry *);
 void OccLightForwardStart(s16 *);
-void func_001F36E0(void *, void *);
+void FieldDirectionAngles(void *, void *);
 
 typedef f32 FVECTOR[3];
 
@@ -103,7 +103,7 @@ void OccLightForwardStart(s16 *arg0) {
             r.x = -e->dir[0];
             r.y = -e->dir[1];
             r.z = -e->dir[2];
-            func_001F36E0(&r, a->from);
+            FieldDirectionAngles(&r, a->from);
             if (m != ((void *)0)) {
                 m->unk1C = a->from[0];
                 m->unk20 = a->from[1];
