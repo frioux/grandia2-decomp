@@ -1,11 +1,10 @@
-/* score 245 - register order in the setup stores and the final loop */
+/* score 220 - near miss, registers or instruction order differ */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     u8 pad0[0x524];
     u8 members;
 } Save;
-
 extern s8 D_002396D8;
 extern s8 D_002396F1;
 extern s8 D_002397FD;
@@ -19,10 +18,8 @@ extern void func_00206CA8(void);
 extern void func_00207578(s32, s32, s32);
 extern void func_0021A548(s32);
 
-/* sets up the font and the variables a new game starts with */
 void func_002068E8(void) {
     s32 i;
-
     D_002473F0[0] = 1;
     D_002473F0[1] = 2;
     D_002473F0[2] = 4;
@@ -48,6 +45,9 @@ void func_002068E8(void) {
             D_0023A358->members = 0;
         } else {
             func_001F5AF0(D_002396F1);
+            do {
+            }
+            while (0);
             for (i = 0; i < 4; i++) {
                 D_0023A358->members |= 1 << (8 - D_002473F0[i]);
             }

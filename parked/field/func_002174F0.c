@@ -1,4 +1,4 @@
-/* score 325 - near miss, registers or instruction order differ */
+/* score 255 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -51,9 +51,6 @@ void func_002174F0(S2174F0Node *node) {
         pushed = 0;
         D_0023AF50 = node;
         (*((s32 (**)(void)) 0x10087C))();
-        do {
-        }
-        while (0);
         skip = node->skip;
         D_0023AF1C = node->command;
         if (!(skip & 1)) {
@@ -62,6 +59,9 @@ void func_002174F0(S2174F0Node *node) {
         if (!(skip & 2)) {
             func_00214698(((u8 *) node) + 0x18);
         }
+        do {
+        }
+        while (0);
         if (!(skip & 4)) {
             D_0023AF10++;
             pushed = 1;
