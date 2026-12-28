@@ -1,4 +1,4 @@
-/* score 375: extra nops at the tops of the inner loops */
+/* score 130: a jump and its nop at the end of the second case differ */
 #include "common.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
@@ -169,7 +169,6 @@ void func_016B13D0(s32 a0, s32 a1) {
                 vC = (a1 + 0x8d8);
                 v10 = (a1 + 0x10b8);
                 vE0 = ((u8 *)v60);
-                break;
             }
             while ((u32)vC < v10) {
                 M(s32, vC, 0x74)++;
