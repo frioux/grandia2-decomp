@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00277CB8();
+extern void switchThread();
 extern void func_002789B0();
 extern void viBufAddDMA(s32 *);
 extern s32 D_003F36E0;
@@ -14,7 +14,7 @@ s32 func_00278758(void) {
 
 s32 func_00278760(void) {
     func_002789B0();
-    func_00277CB8();
+    switchThread();
     viBufAddDMA(&D_003F36E0);
     return 1;
 }

@@ -10,7 +10,7 @@ typedef struct {
     u8 pad[0x48];
 } M;
 
-s32 func_00278270(M *m, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2, s32 t3) {
+s32 videoDecCreate(M *m, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2, s32 t3) {
     func_00287FB8(m);
     func_00288418(m, 0, func_00278758, 0);
     func_00288418(m, 1, func_00278760, 0);

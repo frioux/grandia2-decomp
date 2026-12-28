@@ -8,7 +8,7 @@ s32 func_002783C0(void *arg0) {
     return 0;
 }
 
-s32 func_002783D0(s32 arg0) {
+s32 videoDecDelete(s32 arg0) {
     viBufDelete(arg0 + 0x48);
     func_002881F8(arg0);
     return 1;

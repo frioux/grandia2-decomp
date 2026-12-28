@@ -2,6 +2,6 @@
 
 extern void RotateThreadReadyQueue(s32);
 
-void func_00277CB8(void) {
+void switchThread(void) {
     RotateThreadReadyQueue(2);
 }

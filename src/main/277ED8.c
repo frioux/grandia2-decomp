@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_00277CB8();
+extern void switchThread();
 
-void func_00277ED8(void) {
+void defMain(void) {
 loop_1:
-    func_00277CB8();
+    switchThread();
     goto loop_1;
 }

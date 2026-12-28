@@ -1,7 +1,7 @@
 #include "common.h"
 /* G: 8 */
 
-s32 func_00279C38(void *arg0) {
+s32 voBufIsFull(void *arg0) {
     return *(s32 *)((u8 *)(arg0) + 0x10) == *(s32 *)((u8 *)(arg0) + 0x14);
 }
 
@@ -24,7 +24,7 @@ static __inline__ void disable(void) {
     } while (status & 0x10000);
 }
 
-void func_00279C50(Q *q) {
+void voBufIncCount(Q *q) {
     disable();
     *q->state[q->head] = 2;
     q->count++;

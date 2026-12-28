@@ -42,7 +42,7 @@ void func_00288330(Decoder *d, s32 *a, s32 *b, s32 *c) {
     *c = state->unk9C;
 }
 
-s32 func_00288350(Decoder *d) {
+s32 sceMpegIsEnd(Decoder *d) {
     return d->state->unk0;
 }
 
@@ -50,7 +50,7 @@ s32 func_00288360(Decoder *d) {
     return d->state->unk4 == 0;
 }
 
-void func_00288370(Decoder *d) {
+void sceMpegReset(Decoder *d) {
     State *state = d->state;
 
     state->unk0 = 0;

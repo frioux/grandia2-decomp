@@ -13,11 +13,11 @@ s32 func_00278390(void) {
 }
 
 extern void viBufBeginPut(void *);
-void func_002783B0(u8 *p) {
+void videoDecBeginPut(u8 *p) {
     viBufBeginPut(p + 0x48);
 }
 
 extern void viBufEndPut(void *);
-void func_002783B8(u8 *p) {
+void videoDecEndPut(u8 *p) {
     viBufEndPut(p + 0x48);
 }
