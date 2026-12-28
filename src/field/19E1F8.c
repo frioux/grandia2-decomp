@@ -3,7 +3,7 @@
 
 extern SndManager D_00237238;
 
-void func_0019E1F8(void) {
+void SndStopDriver(void) {
     s32 i;
     SndStatus status;
 

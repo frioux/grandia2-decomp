@@ -146,7 +146,7 @@ extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
 s32 func_00192360(s32 flag);
-SndManager *func_0019C260(void);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s16 sound);
 void SndPlay(s32 handle, s16 sound);
 void SndSetVolume(s32 handle, s32 volume, s32 time);
@@ -277,8 +277,8 @@ void func_001956E8(s32 arg);
 void MsgSkipPage(s32 arg);
 void func_0019A870(MsgShopArgs *args);
 void func_0019A9F8(MsgShopArgs *args);
-void func_0019DE98(u8 a, u8 b, u8 c);
-void func_0019E508(u8 a, s32 b);
+void SndSetBankVolume(u8 a, u8 b, u8 c);
+void SndSetLoop(u8 a, s32 b);
 void func_0019EAD8(s32 arg);
 void func_0019EB10(s32 arg);
 void func_001A08A8(s32 a, s32 b, s32 c);
@@ -736,10 +736,10 @@ void MsgRunCommands(void) {
                 }
                     break;
                 case 1:
-                    func_0019DE98(b[1], b[2], b[3]);
+                    SndSetBankVolume(b[1], b[2], b[3]);
                     break;
                 case 2:
-                    func_0019E508(b[1], b[2] & 1);
+                    SndSetLoop(b[1], b[2] & 1);
                     break;
             }
                 break;

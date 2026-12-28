@@ -5,9 +5,9 @@
 extern SndManager D_00237238;
 
 extern void func_0019DE20(s32, s32, s32);
-extern void func_0019C4C8(s32, s32);
+extern void SndLimitSet(s32, s32);
 
-void func_0019DE98(s32 bank, s32 volume, s32 time) {
+void SndSetBankVolume(s32 bank, s32 volume, s32 time) {
     s32 i;
     SndStatus status;
     SndEmitter *voice;
@@ -21,5 +21,5 @@ void func_0019DE98(s32 bank, s32 volume, s32 time) {
             func_0019DE20(voice->handle, volume, time);
         }
     }
-    func_0019C4C8(bank, volume);
+    SndLimitSet(bank, volume);
 }

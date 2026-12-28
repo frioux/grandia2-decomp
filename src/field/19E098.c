@@ -7,7 +7,7 @@ extern s32 D_002467DC;
 extern s32 D_002467E0;
 extern s32 D_002467E4;
 
-void func_0019E098(void) {
+void SndSaveAmbient(void) {
     s32 i;
     s32 found = 0;
     SndStatus status;

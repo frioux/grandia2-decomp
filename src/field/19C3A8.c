@@ -5,7 +5,7 @@
 extern SndManager D_00237238;
 
 
-void func_0019C3A8(void) {
+void SndUpdateSlots(void) {
     s32 i;
     SndStatus status;
 

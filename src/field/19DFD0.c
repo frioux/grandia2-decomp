@@ -4,7 +4,7 @@
 
 extern SndManager D_00237238;
 
-void func_0019DFD0(void) {
+void SndStopAll(void) {
     SndSlot *slot;
     s32 i;
     SndStatus status;

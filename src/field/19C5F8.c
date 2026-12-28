@@ -13,7 +13,7 @@ extern Table17FBD0 D_00237248;
 
 
 
-s32 func_0019C5F8(void) {
+s32 SndLimitClear(void) {
     s32 i;
     Table17FBD0 *t = &D_00237248;
 
@@ -38,13 +38,13 @@ typedef struct  {
 extern char D_0023FFA8[];
 extern s32 D_0023A34C;
 
-void func_0019C808(s16);
+void SndLoadCommonBank(s16);
 void *func_001CEE38(s32);
 s32 func_00207BD8(s32 file, s32 sectors, void *buffer);
 s32 func_00207D00(char *name, s32 disc);
 void *func_00208AE0(s32 size);
 
-s32 func_0019C648(void) {
+s32 SndInit(void) {
     Request unused;
     s32 size;
     s32 sectors;
@@ -69,7 +69,7 @@ s32 func_0019C648(void) {
     for (i = 0; i < 4; i++) {
         u8 *member = func_001CEE38(i);
         if (member != 0) {
-            func_0019C808(*((s16 *) (member + 2)));
+            SndLoadCommonBank(*((s16 *) (member + 2)));
         }
     }
     D_00237238.emitterCount = 0;

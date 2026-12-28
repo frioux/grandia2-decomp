@@ -64,7 +64,7 @@ extern u8 *D_00246A78;
 
 void *FieldHeapAlloc(s32 size);
 s32 func_00192360(s32 flag);
-void func_0019D020(void);
+void SndFadeOutEmitters(void);
 s32 func_001A1658(void);
 void func_001A1E50(s32 value);
 void func_001A2810(void);
@@ -92,7 +92,7 @@ s32 func_001A1880(void) {
     switch (D_002372B9) {
     case 0:
         if (!func_00192360(0x8DF)) {
-            func_0019D020();
+            SndFadeOutEmitters();
         }
         (*(s32 (**)(s32))0x1003A4)(D_0023A354);
         func_001BD3F0(4, 0, 1);

@@ -15,7 +15,7 @@ s32 func_00207BD8(s32 file, s32 sectors, void *buffer);
 void *func_00208B40(s32 size);
 void func_00208BF0(void *buffer);
 
-void func_0019C928(void) {
+void SndLoadFieldBank(void) {
     Request r;
     s32 position;
     s32 sectors;

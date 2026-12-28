@@ -35,8 +35,8 @@ typedef struct {
 extern s32 MsgMapReset(void); /* the result is not used */
 extern s32 func_001FD7D8(s32);
 extern s32 FieldMapLoad(s32);
-extern void func_0019C9F8(void);
-extern void func_0019CB00(s32);
+extern void SndManagerReset(void);
+extern void SndLoadGroupBank(s32);
 extern void func_001C6040(void);
 extern void func_001CBC70(void);
 extern void func_001D3CF8(void);
@@ -111,7 +111,7 @@ s32 FieldMapUnload(void) {
     func_001DB810();
     func_001DBF68();
     func_0021E7F8();
-    func_0019C9F8();
+    SndManagerReset();
     func_001D3DE0(0);
     func_001D5458();
     func_001CBC70();
@@ -156,7 +156,7 @@ s32 FieldMapLoadTick(void) {
             gFieldMapReload = 0;
         }
         if (gFieldAreaChanged != 0) {
-            func_0019CB00(gFieldMapRequest & 0xFF00);
+            SndLoadGroupBank(gFieldMapRequest & 0xFF00);
             gFieldAreaChanged = 0;
             if (!(D_0023A3A4 & 1)) {
                 func_00207720();

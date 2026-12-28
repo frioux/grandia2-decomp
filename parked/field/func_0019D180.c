@@ -92,9 +92,9 @@ extern s32 D_002467E8;
 extern double D_0023FFD0;
 
 Listener *func_001CEE38(s32 index);
-s16 func_0019C318(s16 handle);
+s16 SndSlotAlloc(s16 handle);
 void SndSetVolume(s32 handle, s32 volume, s32 time);
-s32 func_0019E450(void);
+s32 SndGetStreamHandle(void);
 void func_0019CCE0(Emitter *emitter, Vector *position);
 void func_0019CE88(Emitter *emitter, Vector *position);
 void func_002148A8();
@@ -137,7 +137,7 @@ void func_0019D180(void) {
             if (emitter->state == 0) {
                 s32 handle = emitter->handle;
                 if (handle == (-1)) {
-                    handle = func_0019C318(handle);
+                    handle = SndSlotAlloc(handle);
                     emitter->handle = handle;
                 }
                 open.handle = handle;
@@ -252,13 +252,13 @@ void func_0019D180(void) {
             }
         }
         if ((near == 1) && (D_00237230 == 0)) {
-            s32 handle = func_0019E450();
+            s32 handle = SndGetStreamHandle();
             (*((void (**)(s32, Status *)) 0x10222C))(handle, &music);
             D_002467E8 = (music.position >> 8) - 1;
             SndSetVolume(handle, 0xE6, 0xF5);
         } else
             if ((near == 0) && (D_00237230 == 1)) {
-            SndSetVolume(func_0019E450(), D_002467E8, 0xF5);
+            SndSetVolume(SndGetStreamHandle(), D_002467E8, 0xF5);
         }
         D_00237230 = near;
     }

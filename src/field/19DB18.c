@@ -7,12 +7,12 @@ extern s32 D_002467DC;
 extern s32 D_002467E0;
 extern s32 D_002467E4;
 
-s32 func_0019DA48(s32 handle, s32 sound);
+s32 SndAssign(s32 handle, s32 sound);
 void func_00207828(s32 code, char *note);
 
-s32 func_0019DB18(void) {
+s32 SndResumeAmbient(void) {
     if (D_002467DC != 0) {
-        func_0019DA48(D_002467E0, D_002467DC);
+        SndAssign(D_002467E0, D_002467DC);
         SndSetVolume(D_002467E0, D_002467E4, 0);
     } else {
         return 0;
@@ -21,7 +21,7 @@ s32 func_0019DB18(void) {
 
 /* Starts that sound once it has loaded and restarts it when it has ended;
  * 1 when there is nothing left to wait for. */
-s32 func_0019DB70(void) {
+s32 SndAmbientTick(void) {
     SdStatus status;
 
     if (D_002467DC == 0) {
@@ -33,7 +33,7 @@ s32 func_0019DB70(void) {
     }
     if (status.result == 10 || status.result == 11) {
         sdStop(D_002467E0);
-        func_0019DB18();
+        SndResumeAmbient();
         return 0;
     }
     if (status.state == SD_LOADING) {

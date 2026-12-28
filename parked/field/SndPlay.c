@@ -8,7 +8,7 @@ extern char D_0023FFE0[];
 extern f32 D_00239E08;
 extern f32 D_0023722C;
 
-s32 func_0019C5A0(s32 type);
+s32 SndLimitGet(s32 type);
 void func_00207828(s32 code, char *note);
 void func_002148A8(f32 *out, f32 *in);
 

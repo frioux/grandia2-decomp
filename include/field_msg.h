@@ -187,7 +187,7 @@ extern MsgPortrait D_00236D10[MSG_PORTRAITS];
 #define gChannels D_00236D28
 
 s32 func_00192360(s32 flag); /* MsgTestFlag */
-SndManager *func_0019C260(void);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);

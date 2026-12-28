@@ -85,8 +85,8 @@ void func_00193978(void);
 void func_001952A0(void);
 u8 *func_001953A0(u8 *p);
 void func_00195518(void);
-void func_0019DE98(u8, u8, u8);
-void func_0019E508(u8, u8);
+void SndSetBankVolume(u8, u8, u8);
+void SndSetLoop(u8, u8);
 void func_0019F220(DigitDraw *draw);
 void func_001A08A8(s32, s32, s32);
 s32 func_001B7058(s32 value, u8 *digits, s32 size);
@@ -296,10 +296,10 @@ void MsgPageCode(u8 code, u16 next) {
             SndSetVolume(gChannels[arg[1]].handle, arg[2], arg[3]);
             break;
         case 1:
-            func_0019DE98(arg[1], arg[2], arg[3]);
+            SndSetBankVolume(arg[1], arg[2], arg[3]);
             break;
         case 2:
-            func_0019E508(arg[1], arg[2] & 1);
+            SndSetLoop(arg[1], arg[2] & 1);
             break;
         }
         break;

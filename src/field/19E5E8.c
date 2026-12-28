@@ -5,7 +5,7 @@
 extern SndManager D_00237238;
 extern void func_0019DE20(s32, s32, s32);
 
-void func_0019E5E8(void) {
+void SndFadeOutSlots(void) {
     s32 i;
     SndStatus status;
     SndSlot *slot;

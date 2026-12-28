@@ -8,7 +8,7 @@ s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 
 #define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
 
-void func_0019D0D0(void) {
+void SndRestoreEmitters(void) {
     s32 i;
     s32 n = D_00237238.emitterCount;
     u8 unused[0x20]; /* the frame has room for it */

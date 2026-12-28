@@ -45,8 +45,8 @@ typedef struct SndEmitter {
     s32 unk68;
 } SndEmitter;
 
-SndEmitter *func_0019C2C0(s32);
-void func_0019C308(s32);
+SndEmitter *SndGetEmitter(s32);
+void SndSetEmitterCount(s32);
 SndModel *func_001D5200(s32);
 void *func_0020DD80(s32);
 void func_002327A8(f32 *, s32, s32);
@@ -55,10 +55,10 @@ void func_002327A8(f32 *, s32, s32);
 void func_00203778(SndEmitterSrc *src, s32 n) {
     s32 i;
 
-    func_0019C308(n);
+    SndSetEmitterCount(n);
     for (i = 0; i < n; i++) {
         SndEmitterSrc *s = &src[i];
-        SndEmitter *d = func_0019C2C0(i);
+        SndEmitter *d = SndGetEmitter(i);
         d->id = s->id;
         d->se = s->se;
         d->slot = -1;

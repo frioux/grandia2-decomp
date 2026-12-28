@@ -8,7 +8,7 @@ extern SndManager D_00237238;
 #define sdRelease (*(void (**)(s32))0x102240)
 
 /* Starts or stops the looping sound of `sound`. */
-s32 func_0019E508(s32 sound, s32 on) {
+s32 SndSetLoop(s32 sound, s32 on) {
     SdStatus status;
     s32 i;
 

@@ -4,7 +4,7 @@
 extern SndManager D_00237238;
 
 
-s32 func_0019E450(void) {
+s32 SndGetStreamHandle(void) {
     s32 i;
     SndStatus status;
 

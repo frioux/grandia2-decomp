@@ -3,7 +3,7 @@
 
 extern SndManager D_00237238;
 
-s32 func_0019E390(void) {
+s32 SndGetStreamSound(void) {
     s32 i;
     SndStatus status;
 

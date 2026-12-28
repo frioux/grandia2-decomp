@@ -3,7 +3,7 @@
 
 extern SndManager D_00237238;
 
-s32 func_0019CC98(s32 id, s32 value) {
+s32 SndSetEmitterValue(s32 id, s32 value) {
     s32 i;
     SndEmitter *e;
     s32 n = D_00237238.emitterCount;

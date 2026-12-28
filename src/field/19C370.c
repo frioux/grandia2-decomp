@@ -3,7 +3,7 @@
 extern s8 *D_00237244;
 
 
-s32 func_0019C370(s32 i) {
+s32 SndSlotIsFree(s32 i) {
     if (i < 0) {
         return 0;
     }

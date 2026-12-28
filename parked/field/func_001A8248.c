@@ -141,7 +141,7 @@ extern MsgBox D_00236CD0[2];
 extern MsgPortrait D_00236D10[3];
 
 s32 func_00192360(s32 flag);
-SndManager *func_0019C260(void);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);

@@ -116,7 +116,7 @@ extern s32 MsgRunBuiltin(void);
 extern void SndReleaseAll(void);
 extern s32 func_00192308(s32, s32);
 extern void func_0019CA20(void);
-extern void func_0019E5E8(void);
+extern void SndFadeOutSlots(void);
 extern s32 func_001A2D20(u8);
 extern s32 func_001B73A8(void);
 extern void func_001CBD20(void);
@@ -153,7 +153,7 @@ s32 FieldStateMapChange(void) {
     case 0:
         func_00192308(0x8C5, 0);
         func_00207618(0x1A, 7, 4);
-        func_0019E5E8();
+        SndFadeOutSlots();
         D_00239810 = 0;
         D_00239430 = 0;
         D_00239428++;
@@ -270,7 +270,7 @@ s32 FieldStateMapChange1000(void) {
     case 0:
         func_00192308(0x8C5, 0);
         func_00207618(0x1A, 7, 4);
-        func_0019E5E8();
+        SndFadeOutSlots();
         FieldMapUnload();
         D_00239810 = 0;
         D_0023943C = 0;
