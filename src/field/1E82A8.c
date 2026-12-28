@@ -1,0 +1,269 @@
+#include "common.h"
+
+typedef f32 Vec4[4] __attribute__((aligned(16)));
+
+typedef struct OccEntry {
+    s16 timer;
+    s16 state;
+    u8 pad4[0x12];
+    u16 flags;
+    u8 pad18[8];
+} OccEntry;
+
+typedef struct OccMove {
+    s16 target;
+    s16 ease;
+    s16 id;
+    s16 part;
+    s16 last;
+    s16 time;
+    f32 to[3];
+    s16 interval;
+    u8 pad1A[2];
+    f32 accel;
+    s16 sound;
+    u8 pad22[2];
+    f32 from[3];
+    f32 delta[3];
+    s16 count;
+} OccMove;
+
+typedef struct MovePos {
+    u8 pad0[8];
+    f32 pos[3];
+} MovePos;
+
+typedef struct MoveArea {
+    u8 pad0[0x10];
+    MovePos *model;
+} MoveArea;
+
+typedef struct MoveFlare {
+    u8 pad0[0x14];
+    f32 pos[2];
+} MoveFlare;
+
+void *func_0020DD80(s32);
+void *func_00216C98(void *, s32);
+void func_001E70E0(void *, f32 *);
+void func_001E6EB8(void *, f32 *);
+void func_001E6970(void *, f32 *);
+void func_001E6700(void *, f32 *);
+void *func_001E1B18(s32);
+void func_001E7890(void *, f32 *);
+void func_001E7850(void *, f32 *);
+void *func_0021A488(s32);
+void func_001E79F0(void *, f32 *);
+void func_001E79D0(void *, f32 *);
+MoveFlare *func_0021F738(s16);
+MoveArea *func_001F3BD0(s16);
+void func_00224BD8(s32);
+void func_00224B10(s16 *, s16 *, f32 *, f32 *);
+void func_00224BE8(f32 *);
+void func_00224DA8(f32 *);
+void func_001F1F00(OccEntry *, f32 *);
+
+static inline void AddAccel(f32 *d, f32 *accel) {
+    s32 k;
+    for (k = 0; k < 3; k++) {
+        if (d[k] != 0.0f) {
+            d[k] += *accel;
+        }
+    }
+}
+
+void func_001E82A8(OccEntry *o) {
+    OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
+    Vec4 v;
+    Vec4 eye1;
+    Vec4 at1;
+    s16 cam1[2];
+    Vec4 eye2;
+    Vec4 at2;
+    s16 cam2[4];
+    Vec4 eye3;
+    Vec4 at3;
+    s16 cam4[2];
+    void *model;
+    MoveFlare *f;
+    MovePos *a;
+    s32 i;
+    s32 k;
+
+    switch (s->ease) {
+    case 0:
+        if (s->count > 0) {
+            s->count--;
+            o->timer++;
+            break;
+        }
+        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        case 0:
+            if (o->flags & 0x100) {
+                model = func_0020DD80(s->id);
+                if (model == 0) {
+                    return;
+                }
+                for (i = s->part; i <= s->last; i++) {
+void *p = func_00216C98(model, i);
+                    if (p != 0) {
+                        func_001E70E0(p, v);
+                        for (k = 0; k < 3; k++) {
+                            if (s->delta[k] != 0.0f) {
+                                v[k] += s->delta[k];
+                            }
+                        }
+                        func_001E6EB8(p, v);
+                    }
+                }
+            } else {
+                for (i = 0; i < s->last + 1; i++) {
+                    void *m = func_0020DD80(s->id + i);
+                    if (m != 0) {
+                        func_001E6970(m, v);
+                        for (k = 0; k < 3; k++) {
+                            if (s->delta[k] != 0.0f) {
+                                v[k] += s->delta[k];
+                            }
+                        }
+                        func_001E6700(m, v);
+                    }
+                }
+            }
+            break;
+        case 1:
+            for (i = 0; i <= s->last; i++) {
+                void *m = func_001E1B18(s->id + i);
+                if (m != 0) {
+                    func_001E7890(m, v);
+                    for (k = 0; k < 3; k++) {
+                        if (s->delta[k] != 0.0f) {
+                            v[k] += s->delta[k];
+                        }
+                    }
+                    func_001E7850(m, v);
+                }
+            }
+            break;
+        case 3:
+            for (i = 0; i <= s->last; i++) {
+                void *m = func_0021A488(s->id + i);
+                if (m != 0) {
+                    func_001E79F0(m, v);
+                    for (k = 0; k < 3; k++) {
+                        if (s->delta[k] != 0.0f) {
+                            v[k] += s->delta[k];
+                        }
+                    }
+                    func_001E79D0(m, v);
+                }
+            }
+            break;
+        case 4:
+            f = func_0021F738(s->id);
+            for (k = 0; k < 2; k++) {
+                f->pos[k] += s->delta[k];
+            }
+            break;
+        case 5:
+            for (i = 0; i <= s->last; i++) {
+                MoveArea *area = func_001F3BD0(s->id + i);
+                if (area != 0) {
+                    a = area->model;
+                    a->pos[0] += s->delta[0];
+                    a->pos[1] += s->delta[1];
+                    a->pos[2] += s->delta[2];
+                }
+            }
+            break;
+        case 6:
+            func_00224BD8(0);
+            func_00224B10(&cam1[0], &cam1[1], eye1, at1);
+            if (__builtin_fabsf(s->to[0]) >= 0.1) {
+                eye1[0] += s->delta[0];
+            }
+            if (__builtin_fabsf(s->to[1]) >= 0.1) {
+                eye1[1] += s->delta[1];
+            }
+            if (__builtin_fabsf(s->to[2]) >= 0.1) {
+                eye1[2] += s->delta[2];
+            }
+            func_00224BE8(eye1);
+            break;
+        case 7:
+            func_00224BD8(1);
+            func_00224B10(&cam2[0], &cam2[1], eye2, at2);
+            at2[0] += s->delta[0];
+            at2[1] += s->delta[1];
+            func_00224DA8(at2);
+            break;
+        case 2:
+            break;
+        }
+        for (k = 0; k < 3; k++) {
+            if (s->delta[k] != 0.0f) {
+                s->delta[k] += s->accel;
+            }
+        }
+        s->count = *(volatile s16 *)&s->interval;
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        func_001F1F00(o, v);
+        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        case 0:
+        {
+            void *h = func_0020DD80(s->id);
+            if (o->flags & 0x100) {
+                func_001E6EB8(func_00216C98(h, s->part), v);
+            } else {
+                func_001E6700(h, v);
+            }
+            break;
+        }
+        case 1:
+            func_001E7850(func_001E1B18(s->id), v);
+            break;
+        case 2:
+            break;
+        case 3:
+            func_001E79D0(func_0021A488(s->id), v);
+            break;
+        case 4:
+            f = func_0021F738(s->id);
+            f->pos[0] = v[0];
+            f->pos[1] = v[1];
+            break;
+        case 5:
+        {
+            MoveArea *ar = func_001F3BD0(s->id);
+            ar->model->pos[0] = v[0];
+            ar->model->pos[1] = v[1];
+            ar->model->pos[2] = v[2];
+            break;
+        }
+        case 6:
+            func_00224B10(&cam2[2], &cam2[3], eye2, eye1);
+            if (__builtin_fabsf(s->to[0]) >= 0.1) {
+                eye2[0] = v[0];
+            }
+            if (__builtin_fabsf(s->to[1]) >= 0.1) {
+                eye2[1] = v[1];
+            }
+            if (__builtin_fabsf(s->to[2]) >= 0.1) {
+                eye2[2] = v[2];
+            }
+            func_00224BE8(eye2);
+            break;
+        case 7:
+            func_00224B10(&cam4[0], &cam4[1], eye3, at3);
+            at3[0] = v[0];
+            at3[1] = v[1];
+            func_00224DA8(at3);
+            break;
+        }
+        break;
+    }
+}
