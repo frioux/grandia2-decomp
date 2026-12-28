@@ -1,0 +1,129 @@
+/* Parked: score 1530. Differs in the order of the motion reset stores and how its zero is stored. */
+#include "common.h"
+
+#define SLOT(type, address) ((type)*(s32 *)(address))
+
+typedef struct {
+    s32 unk0;
+    u32 frames;
+} Motion;
+typedef struct {
+    s32 record;
+    u8 unk4[0x4C];
+    Motion *motion;
+    Motion *unk54;
+    u8 unk58[0x30];
+    s32 unk88;
+} ActorData;
+typedef struct {
+    s32 index;
+    u8 unk4[0x24];
+    Motion *motion;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    f32 frame;
+    f32 speed;
+    f32 last;
+    f32 end;
+    s32 state;
+    s32 unk4C;
+    s32 step;
+    s32 sub;
+    s32 target;
+    u8 unk5C[4];
+    s32 flags;
+    u8 unk64[0x5C];
+    s32 unkC0;
+    u8 unkC4[4];
+    f32 charge;
+    f32 rate;
+    u8 unkD0[0x50];
+    ActorData *data;
+    u8 unk124[0x34];
+    s32 speedStat;
+    u8 unk15C[0xF8];
+} Actor;
+typedef struct {
+    u8 unk0[0x20];
+    s16 time;
+    u8 unk22[0x2E];
+} Record;
+
+extern Actor D_00161B18[];
+extern Record *D_00161B00;
+extern f32 D_0016564C;
+extern s32 D_00164AC8;
+extern s32 D_00165640;
+extern s32 func_00159610(Actor *, s32, s32);
+extern f32 func_0010C130(Actor *, s32, s32);
+extern void func_0010C908(Actor *, f32);
+extern void func_0010C1B0(Actor *);
+extern void func_0011A2C8(Actor *, s32);
+
+static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
+    u32 frames = motion->frames;
+
+    actor->unk30 = flags;
+    actor->frame = start;
+    actor->motion = motion;
+    actor->unk34 = flags;
+    actor->last = start;
+    actor->end = (f32)frames - 1.0f;
+}
+
+void func_00152E28(Actor *actor) {
+    ActorData *data = actor->data;
+
+    switch (actor->step) {
+    case 0:
+        actor->unkC0 = 1;
+        actor->charge = D_00161B00[data->record - 1].time * 0.0001f;
+        actor->rate = actor->speedStat / D_0016564C / (D_00164AC8 * 60.0f + 240.0f);
+        if (actor->target < 4 || D_00161B18[actor->target].state < 0x40) {
+            actor->target = func_00159610(actor, 0, 0x1004);
+        }
+        actor->sub = 0;
+        actor->step++;
+    case 1:
+        switch (actor->sub) {
+        case 0:
+            actor->flags |= 4;
+            if (actor->motion == data->unk54) {
+                SetMotion(actor, data->motion, data->unk88, 0.0f);
+                func_0010C908(actor, func_0010C130(actor, 0x401, 0) - 0.5f);
+            } else {
+                SetMotion(actor, data->motion, data->unk88, 0.0f);
+                actor->unk34 = 0;
+                actor->last = actor->end;
+            }
+            actor->sub++;
+        case 1:
+            func_0010C1B0(actor);
+            if (actor->charge <= 0.0f || D_00165640 != 0x80) {
+                actor->sub = 0;
+                actor->step++;
+            }
+            break;
+        }
+        break;
+    case 2:
+        switch (actor->sub) {
+        case 0:
+            actor->flags |= 4;
+            SetMotion(actor, data->motion, data->unk88, 0.0f);
+            func_0010C908(actor, func_0010C130(actor, 0x401, 0));
+            actor->unk34 = 0;
+            actor->unk30 = 0;
+            actor->last = actor->end = (f32)actor->motion->frames - 1.0f;
+            actor->sub++;
+        case 1:
+            if (actor->frame == actor->last) {
+                actor->flags &= 0xFFFFFFFB;
+                func_0011A2C8(actor, 0x80);
+            }
+            break;
+        }
+        break;
+    }
+}
