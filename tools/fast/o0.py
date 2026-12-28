@@ -1638,6 +1638,9 @@ class Decompiler:
             if x.kind == y.kind == "bin" and x.a[0] == y.a[0]:
                 op, a, k = x.a
                 _, b, m = y.a
+                if op in ("*", "+") and self.text(a) != self.text(b) and self.text(k) != self.text(m) \
+                        and (self.text(a) == self.text(m) or self.text(k) == self.text(b)):
+                    b, m = m, b         # the arm was folded with its operands swapped
                 if a is b or self.text(a) == self.text(b):
                     left, right = common(a, b) if a is b else a, common(k, m)
                     return right and E("bin", op, left, right, t=x.t, seq=x.seq)
