@@ -1,4 +1,5 @@
-/* score 135. A branch delay slot and one compare are filled differently. */
+#pragma cc 991111-01
+/* score 10. A branch delay slot and one compare are filled differently. */
 #include "common.h"
 
 typedef struct VuVec3 {

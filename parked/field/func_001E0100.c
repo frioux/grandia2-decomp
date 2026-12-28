@@ -1,4 +1,5 @@
-/* score 4510. The shape of the code is right; the registers and the order of the
+#pragma cc 991111-01
+/* score 4195. The shape of the code is right; the registers and the order of the
  * first loads differ. */
 #include "common.h"
 

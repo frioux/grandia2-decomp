@@ -1,4 +1,5 @@
-/* score 130. The disc leaves a jump delay slot empty. */
+#pragma oldas
+/* score 115. The disc leaves a jump delay slot empty. */
 #include "common.h"
 
 typedef struct Vec4 {

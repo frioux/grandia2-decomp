@@ -1,4 +1,5 @@
-/* score 405. The entry is filled in another order. */
+#pragma nosched
+/* score 380. The entry is filled in another order. */
 #include "common.h"
 
 #define TAG(a, b, c, d) ((a) | (b) << 8 | (c) << 16 | (d) << 24)

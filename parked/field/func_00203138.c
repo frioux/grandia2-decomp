@@ -1,3 +1,5 @@
+#pragma cc 991111-01
+/* score 175. */
 /* near: gcc puts the first div.s into the delay slot of the branch over it, which
  * the original compiler never does (compile.py then puts its nops in the slot). */
 #include "common.h"
