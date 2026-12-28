@@ -119,5 +119,25 @@ branch) and the `if`, `while`, `switch` and `&&`/`||` off the branches' shapes,
 then compiles and scores the result. Its first run matched 289 of the 1616
 functions in 11 s.
 
+`o0.py modules --cluster` groups the near misses by how they first differ; add
+a rule for the biggest group, behind a name in `FLAGS` if it isn't always
+right (the flags are tried singly and then together, and the best score wins).
+Source shapes that show in `-O0` code, all of which `o0.py` writes:
+
+- Operands are loaded in the order they were written, so `a < b` with `b`'s
+  load first was written `b > a`; the same goes for `==`, `!=` and float `+`
+  and `*`.
+- `v4->e[i].a = 0` on a member array of structures loads the base, then the
+  index; `++` and `--` on it compute the address once less than `x = x + 1`.
+- `((Elem *)p)[4].v` through a global pointer keeps an `addiu` that a single
+  member chain would have folded into the load's offset.
+- `a->x = a->y = 0` loads both addresses before the first store.
+- A user label costs a `nop`: cases that reach shared code after a `switch`
+  `break` to it and the others `return`, rather than `goto default`.
+- A float cleared in a local array is `v[i] = 0`, not an integer store.
+
+Levers (`tools/fast/sweep.py modules`) then fix most of what only differs in
+operand order.
+
 A module's function can't have data of its own (`.data`, `.sdata`, `.bss`),
 like any other C file here; strings are declared `extern`.

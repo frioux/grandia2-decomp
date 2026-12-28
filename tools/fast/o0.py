@@ -16,6 +16,7 @@ build/sweep/wins/<binary>/, near misses to build/sweep/near/<binary>/.
 
 import argparse
 import copy
+import difflib
 import math
 import re
 import struct
@@ -173,6 +174,7 @@ class State:
         self.fcc = None
         self.dead = False
         self.stored, self.stored_text = None, None
+        self.stored_at = 0
 
     def copy(self):
         other = copy.copy(self)
@@ -246,7 +248,10 @@ class Decompiler:
         if base.kind == "k":
             return K(0), signed(base.a[0] & 0xFFFFFFFF) + offset
         if base.kind == "bin" and base.a[0] == "+" and base.a[2].kind == "k" and base.a[2].a[0] >= 0 \
-                and "keepadd" not in self.style:
+                and "keepadd" not in self.style and (not offset or "foldadd" in self.style or not (
+                    base.a[1].kind == "load" and base.a[1].a[0].kind == "sym")):
+            # (an access at an offset from a sum was written as a member of a pointer
+            # expression: one member chain would have been a single offset)
             return base.a[1], base.a[2].a[0] + offset
         return base, offset
 
@@ -333,6 +338,8 @@ class Decompiler:
             base, offset = e.a
             t = e.t
             if offset == 0:
+                if base.kind == "bin" and base.a[0] == "+" and (found := self.local_element(base, t)):
+                    return found
                 if base.kind == "bin" and base.a[0] == "+":
                     return f"*({t} *){self.pointer(base)}"
                 return f"*({t} *){self.wrap(base)}"
@@ -343,11 +350,24 @@ class Decompiler:
             op, x, y = e.a
             if e.t == "ptr":
                 return self.pointer(e)
+            # gcc turns a - (b + k) into (a - k) - b
+            if op == "-" and x.kind == "bin" and x.a[0] == "-" and x.a[2].kind == "k" and y.kind != "k" \
+                    and "minus" not in self.style:
+                y, x = E("bin", "+", y, x.a[2], t=y.t, seq=y.seq), x.a[1]
             if op == "+" and (found := self.element(x, y)):
                 return f"(s32){found}"
+            # (p + k) + x is compiled as p + (x + k), x worked out first
+            if op in ("+", "-") and e.t != "f32" and e.t != "f64" and x.kind != "k" and y.kind == "bin" \
+                    and y.a[0] in ("+", "-") and y.a[2].kind == "k" and y.a[1].kind != "k" and x.seq > y.a[1].seq > 0 \
+                    and "noreassoc" not in self.style:
+                inner, k = y.a[0], y.a[2]
+                first = inner if op == "+" else "-" if inner == "+" else "+"
+                return f"({self.wrap(x)} {first} {self.wrap(k)} {op} {self.wrap(y.a[1])})"
             # which side of a + or * was written first does not show in the
             # operation, only in the order of the loads before it
             if "swap" in self.style and op in ("+", "*") and y.kind == "load" and x.kind != "load":
+                x, y = y, x
+            elif "early" in self.style and op in ("+", "*") and 0 < earliest(y) < earliest(x):
                 x, y = y, x
             cast = e.t if e.t in ("u32",) else None
             if e.t == "f32":
@@ -377,11 +397,15 @@ class Decompiler:
                 wanted = "f64"
             else:
                 wanted = None
-            if y.kind not in ("k", "fk", "dk", "bits") and x.kind not in ("k", "fk", "dk", "bits") and x.seq > y.seq:
+            if y.kind not in ("k", "fk", "dk", "bits") and x.kind not in ("k", "fk", "dk", "bits") \
+                    and (x.seq > y.seq if "nomirror" in self.style else (earliest(x) or x.seq) > (earliest(y) or y.seq)):
                 op, x, y = MIRROR[op], y, x
             left, right = self.text(x, wanted), self.text(y, wanted)
             if e.t == "u32" and x.t != "u32" and y.t != "u32":
                 left = f"(u32){left}"
+            elif e.t != "u32" and op in ("<", ">", "<=", ">=") and x.kind == "var" \
+                    and self.slots.get(x.a[0]) == "u32":
+                left = f"(s32){left}"           # the slot is unsigned, this test is not
             return f"({left} {op} {right})"
         if kind == "?:":
             c, x, y = e.a
@@ -390,7 +414,7 @@ class Decompiler:
         if kind == "not":
             c = e.a[0]
             if c.kind == "cmp" and "not" not in self.style and "f32" in (c.a[1].t, c.a[2].t) \
-                    and c.a[0] in ("<", "<="):
+                    and c.a[0] in ("<", "<=", ">", ">="):
                 return self.text(E("cmp", NEG[c.a[0]], c.a[1], c.a[2], t=c.t, seq=c.seq))
             return f"!{self.wrap(c)}"
         if kind in ("&&", "||"):
@@ -437,7 +461,10 @@ class Decompiler:
         if y.kind == "bin" and y.a[0] == "+" and y.a[2].kind == "k":
             y, offset = y.a[1], signed(y.a[2].a[0] & 0xFFFFFFFF)
         if not (y.kind == "bin" and y.a[0] in ("*", "<<") and y.a[2].kind == "k" and "noarray" not in self.style
-                and x.seq and y.seq and y.seq < x.seq and offset >= 0):
+                and x.seq and y.seq and offset >= 0):
+            return None
+        member = y.seq > x.seq          # the base was loaded first: an array that is a member
+        if member and "nomember" in self.style:
             return None
         if x.kind == "bin" and x.a[0] == "+" and x.a[2].kind == "k" and "nofield" not in self.style:
             x, more = x.a[1], signed(x.a[2].a[0] & 0xFFFFFFFF)     # an array inside *x
@@ -446,10 +473,25 @@ class Decompiler:
                 return None
         size = y.a[2].a[0] if y.a[0] == "*" else 1 << y.a[2].a[0]
         element = f"struct {{ u8 b[{number(size)}]; }}"
-        if offset:
-            kind = f"struct {{ u8 pad[{number(offset)}]; {element} e[1]; }}"
+        if offset or member:
+            pad = f"u8 pad[{number(offset)}]; " if offset else ""
+            kind = f"struct {{ {pad}{element} e[1]; }}"
             return f"((u8 *)&(({kind} *){self.wrap(x)})->e[{self.text(y.a[1])}])"
         return f"((u8 *)&(({element} *){self.wrap(x)})[{self.text(y.a[1])}])"
+
+    def local_element(self, address, t):
+        """v[i] of a local array, typed once all its uses are known (render)."""
+        _, x, y = address.a
+        for block, index in ((x, y), (y, x)):
+            if block.kind == "fp" and index.kind in ("bin", "moved") and "untyped" not in self.style:
+                if index.kind == "moved":
+                    continue
+                op, i, k = index.a
+                size = k.a[0] if op == "*" and k.kind == "k" else 1 << k.a[0] if op == "<<" and k.kind == "k" else 0
+                if size == SIZE[t]:
+                    self.addressed.add(block.a[0])
+                    return f"\x01{block.a[0]}\x02{t}\x02{self.text(i)}\x03"
+        return None
 
     def pointer(self, e):
         """An address sum: bytes added to a pointer."""
@@ -540,6 +582,14 @@ class Decompiler:
             base, offset = E("sym", f"D_{offset:08X}", t="ptr"), 0
         if base.kind == "fp":
             offset += base.a[0]
+            if t == "s32" and value.kind == "k" and value.t == "u32":
+                t = "u32"
+                if self.slots.get(offset) == "s32":
+                    self.slots[offset] = t
+            if t in ("s8", "s16") and self.above(value, t):
+                t = "u" + t[1:]
+                if self.slots.get(offset) == "s" + t[1:]:
+                    self.slots[offset] = t
             declared = self.slot(offset, t, True)
             name = self.var(offset)
             want = declared if declared in ("f32",) else None
@@ -554,7 +604,43 @@ class Decompiler:
             self.assign(state, out, name, value, want)
             return
         want = "f32" if t == "f32" else None
-        self.assign(state, out, self.text(E('load', base, offset, t=t)), value, want)
+        lhs = self.text(E('load', base, offset, t=t))
+        old = value.a[1] if value.kind == "bin" else None
+        if old is not None and old.kind == "load" and old.a[0] is base and old.a[1] == offset \
+                and base.kind not in ("k", "sym") and value.a[0] in ("+", "-", "*", "/", "&", "|", "^"):
+            # the address worked out once for both: a compound assignment
+            if lhs.startswith("*"):
+                lhs = f"({lhs})"
+            state.stored, state.stored_text = None, None
+            if value.a[0] in ("+", "-") and value.a[2].kind == "k" and value.a[2].a[0] == 1:
+                self.statement(state, out, f"{lhs}{value.a[0] * 2};")
+            else:
+                self.statement(state, out, f"{lhs} {value.a[0]}= {self.text(value.a[2], want)};")
+            return
+        if value.kind == "bin" and value.a[0] in ("+", "-") and value.a[1].kind == "load" and CALLS.search(lhs) \
+                and self.text(value.a[1], want) == lhs:
+            # one call for an index used by the load and the store: x[f()]++
+            if lhs.startswith("*"):
+                lhs = f"({lhs})"
+            state.stored, state.stored_text = None, None
+            if value.a[2].kind == "k" and value.a[2].a[0] == 1:
+                self.statement(state, out, f"{lhs}{value.a[0] * 2};")
+            else:
+                self.statement(state, out, f"{lhs} {value.a[0]}= {self.text(value.a[2], want)};")
+            return
+        previous = state.stored
+        if value.kind == "k" and previous is not None and previous.kind == "k" and previous.a[0] == value.a[0] \
+                and 0 < base.seq < state.stored_at and out and out[-1] == state.stored_text:
+            # this address was worked out before the last store: a = b = 0
+            out[-1] = state.stored_text = f"{lhs} = {out[-1]}"
+            return
+        self.assign(state, out, lhs, value, want)
+
+    def above(self, value, t):
+        """Whether a constant stored is one only an unsigned field would hold."""
+        if value.kind == "?:":
+            return self.above(value.a[1], t) or self.above(value.a[2], t)
+        return value.kind == "k" and (1 << (8 * SIZE[t] - 1)) <= value.a[0] < (1 << (8 * SIZE[t]))
 
     def assign(self, state, out, lhs, value, want):
         if value is state.stored and value.kind != "k" and out and out[-1] == state.stored_text:
@@ -571,6 +657,7 @@ class Decompiler:
             return
         self.statement(state, out, f"{lhs} = {self.text(value, want)};")
         state.stored_text = out[-1]
+        state.stored_at = self.tick()
 
     def step(self, state, out, i):
         """Run instruction i, which is not a branch."""
@@ -582,7 +669,8 @@ class Decompiler:
             return
         if self.copies and op == "sw" and self.copy_tail(state, ops):
             return
-        if self.copies and op == "lw" and self.f.ins[i + 1][1] == "sw" and self.f.ins[i + 1][2][0] == ops[0]:
+        if self.copies and op == "lw" and (self.f.ins[i + 1][1] == "sw" and self.f.ins[i + 1][2][0] == ops[0]
+                                           or self.f.ins[i + 1][1] in ("sdl", "swl")):  # the odd last word
             return state.write(ops[0], self.load(state, ops[1], "s32"))
         if self.copies and op not in ("ldl", "ldr", "lwl", "lwr", "nop"):
             self.finish_copy(state, out)
@@ -614,6 +702,8 @@ class Decompiler:
                 return state.write(d, E("sym", m.group(1), t="ptr", seq=self.tick()))
             x, k = g(ops[1]), int(ops[2], 0)
             if x.kind == "fp":
+                if ops[1] not in ("$fp", "$sp"):        # an element of a local block: (u8 *)v + k
+                    return state.write(d, E("bin", "+", x, K(k), t="ptr", seq=self.tick()))
                 return state.write(d, E("fp", x.a[0] + k, t="ptr", seq=self.tick()))
             if x.kind == "k":
                 return state.write(d, K((x.a[0] + k) & 0xFFFFFFFF))
@@ -808,6 +898,8 @@ class Decompiler:
         size = 8 if op == "sdl" else 4
         offset -= size - 1
         src, src_offset = value.a[0], value.a[1]
+        base, offset = split(base, offset)          # a member, however the flags read other sums
+        src, src_offset = split(src, src_offset)
         if src.kind == "fp":
             src, src_offset = E("fp", 0), src.a[0] + src_offset
         if base.kind == "fp":
@@ -985,25 +1077,27 @@ class Decompiler:
     def condition_only(self, i, end, state):
         """If only the evaluation of a condition lies between i and the next
         conditional branch: (its index, the state there)."""
-        probe = state.copy()
-        saved = self.copies
-        out = []
-        for j in range(i, end):
-            if j in self.label_at and j != i:
-                return None
-            _, op, _ = self.f.ins[j]
-            if self.is_branch(j):
-                if op in ("b", "j", "jr"):
+        saved, self.copies = self.copies, None      # a look ahead leaves no trace
+        try:
+            probe = state.copy()
+            out = []
+            for j in range(i, end):
+                if j in self.label_at and j != i:
                     return None
-                return j, probe
-            if op in STORES or op in ("jal", "jalr"):
-                return None
-            try:
-                self.step(probe, out, j)
-            except Give:            # it goes on from registers set before i
-                return None
-        self.copies = saved
-        return None
+                _, op, _ = self.f.ins[j]
+                if self.is_branch(j):
+                    if op in ("b", "j", "jr"):
+                        return None
+                    return j, probe
+                if op in STORES or op in ("jal", "jalr", "sdl", "swl"):
+                    return None
+                try:
+                    self.step(probe, out, j)
+                except Give:            # it goes on from registers set before i
+                    return None
+            return None
+        finally:
+            self.copies = saved
 
     def block(self, i, end, ctx, state=None):
         """Statements of instructions [i, end)."""
@@ -1371,6 +1465,14 @@ class Decompiler:
         ins = self.f.ins
         goal = self.target(i)
         start = i + 2 if ins[i + 1][1] == "nop" else i + 1
+        if goal == start + 1 and goal <= end and ins[start][1] == "addiu" and ins[start][2][0] == ins[start][2][1] \
+                and (old := state.reg.get(ins[start][2][0])) is not None and old.kind != "call":
+            # v + (c ? k : 0)
+            condition = self.negate(self.jump_condition(state, i))
+            k = K(int(ins[start][2][2], 0))
+            value = E("?:", condition, k, K(0), t="s32", seq=condition.seq)
+            state.write(ins[start][2][0], E("bin", "+", old, value, t=old.t, seq=old.seq))
+            return goal
         if not start < goal < end:
             return None
         jump_at = goal - 1
@@ -1383,20 +1485,27 @@ class Decompiler:
             return None
         for k in [*range(start, jump_at), *range(goal, join)]:
             op = ins[k][1]
-            if op in STORES or op in ("jal", "jalr", "sdl", "swl", "break", "jr"):
+            if op in STORES or op in ("sdl", "swl", "break", "jr"):
                 return None
         arms, written = [], []
         for a, b in ((start, jump_at), (goal, join)):
             probe = state.copy()
             before = probe.count
+            said = []
             k = a
             while k < b:
+                if ins[k][1] in ("jal", "jalr"):
+                    self.call(probe, said, k)
+                    k += 2 if ins[k + 1][1] == "nop" else 1
+                    continue
                 if not self.is_branch(k):
-                    self.step(probe, [], k)
+                    self.step(probe, said, k)
                     k += 1
                     continue
                 if ins[k][1] in ("b", "j") or not (k := self.ternary(k, b, probe)):
                     return None         # not a ternary inside this one
+            if said:
+                return None             # statements: an if, not a ?:
             arms.append(probe)
             written.append({r for r, n in probe.fresh.items() if n > before})
         common = written[0] & written[1]
@@ -1407,10 +1516,34 @@ class Decompiler:
         x, y = arms[0].reg[register], arms[1].reg[register]
         t = "f32" if register.startswith("$f") else "s32"
         value = E("?:", condition, x, y, t=t, seq=condition.seq)
-        if found := self.hoist(condition, x, y):
+        if found := "noconv" not in self.style and (self.conversion(x, y) or self.conversion(y, x)) or self.hoist(condition, x, y):
             value = found
         state.write(register, value)
         return join
+
+    def conversion(self, x, y):
+        """(f32) of a u32 and (u32) of a float are two branches in the object
+        code: the arms x and y put back into the cast they came from."""
+        def int_to_float(e):
+            return e.a[1] if e.kind == "cast" and e.a[0] == "f32" else None
+
+        def plain(e):
+            """e without the bit casts around it."""
+            while e.kind == "bits":
+                e = e.a[0]
+            return e
+
+        x, y = plain(x), plain(y)
+        value = int_to_float(x)
+        if value is not None and y.kind == "bin" and y.a[0] == "*" and y.a[2].kind == "fk" and y.a[2].a[0] == 2.0:
+            halves = int_to_float(y.a[1])
+            if halves is not None and halves.kind == "bin" and halves.a[0] == "|" \
+                    and halves.a[2].kind == "bin" and halves.a[2].a[0] == ">>":
+                return E("cast", "f32", E("cast", "u32", value, t="u32", seq=value.seq), t="f32", seq=value.seq)
+        if x.kind == "cast" and x.a[0] == "s32" and y.kind == "bin" and y.a[0] == "|" and y.a[2].kind == "k" \
+                and y.a[2].a[0] == 0x80000000:
+            return E("cast", "u32", x.a[1], t="u32", seq=x.seq)
+        return None
 
     def hoist(self, condition, x, y):
         """`(v - (c ? 1 : 21)) * 5` is compiled as `c ? (v - 1) * 5 :
@@ -1420,6 +1553,8 @@ class Decompiler:
                 return None
             op, a, k = x.a
             _, b, m = y.a
+            if a is b and a.kind in ("bin", "cast", "un"):     # worked out once, before the test
+                return E("bin", op, a, E("?:", condition, k, m, t=x.t, seq=condition.seq), t=x.t, seq=x.seq), a
             if k.kind != "k" or m.kind != "k":
                 return None
             if k.a[0] == m.a[0]:
@@ -1428,6 +1563,11 @@ class Decompiler:
             if op != "-" or a is not b:
                 return None
             return (E("bin", "-", a, E("?:", condition, k, m, t="s32", seq=condition.seq), t=x.t, seq=x.seq), a)
+        for a, b, flip in ((x, y, False), (y, x, True)):
+            # v and v + k: `v + (c ? 0 : k)`
+            if b.kind == "bin" and b.a[0] in ("+", "-") and b.a[1] is a and b.a[2].kind == "k" and a.kind == "bin":
+                arms = (b.a[2], K(0)) if flip else (K(0), b.a[2])
+                return E("bin", b.a[0], a, E("?:", condition, *arms, t="s32", seq=condition.seq), t=b.t, seq=a.seq)
         found = walk(x, y)
         return found and found[0]
 
@@ -1439,12 +1579,22 @@ class Decompiler:
             _, op, ops = ins[p]
             return ("beq", [ops[0], "$zero", ops[1]]) if op == "beqz" else (op, ops)
 
+        def tests(p):
+            """Whether the code at p goes on comparing."""
+            while ins[p][1] == "nop":
+                p += 1
+            op, ops = test(p)
+            if op in ("addiu", "ori", "daddiu", "lui"):
+                return op == "lui" and not ops[1].startswith("%") or op != "lui" and ops[1] == "$zero"
+            return op in ("b", "j") or op in ("beq", "bltz", "bgez", "blez", "bgtz") and ops[0] == register \
+                or op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register
+
         ins = self.f.ins
-        if test(i)[0] != "beq":
+        if test(i)[0] != "beq" and ins[i][1] not in ("bltz", "bgez", "blez", "bgtz"):
             return None
         register = ins[i][2][0]
         value = state.reg.get(register)
-        if value is None:
+        if value is None or ins[i][1] != "beq" and ins[i][1] != "beqz" and value.kind not in ("load", "var"):
             return None
         cases, default, finished = {}, None, i
         paths = [i]
@@ -1468,9 +1618,18 @@ class Decompiler:
                     cases.setdefault(self.target(p), []).append(signed(constants[ops[1]]) if ops[1] != "$zero" else 0)
                     p += 2
                 elif op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register and p + 1 < self.f.end \
-                        and ins[p + 1][1] in ("beqz", "bnez"):
-                    paths.append(self.target(p + 1))
-                    p += 3
+                        and ins[p + 1][1] in ("beqz", "bnez") or op in ("bltz", "bgez", "blez", "bgtz") \
+                        and ops[0] == register:
+                    if op.startswith("s"):
+                        p += 1
+                    goal = self.target(p)
+                    if tests(goal):
+                        paths.append(goal)
+                    elif default not in (None, goal):
+                        return None
+                    else:
+                        default = goal
+                    p += 2
                 elif op in ("b", "j"):
                     if default not in (None, self.target(p)):
                         return None
@@ -1481,6 +1640,9 @@ class Decompiler:
                     return None
         if default is None or not cases:
             return None
+        if value.kind in ("cmp", "not", "&&", "||", "dpcmp") \
+                or "nochain" in self.style and list(cases.values()) == [[0]]:
+            return None
         state.fresh.pop(register, None)
         return cases, value, default, finished
 
@@ -1490,12 +1652,18 @@ class Decompiler:
         if starts[0] < first or any(s > end for s in starts) and ctx.get("brk") is None:
             if starts[0] < first:
                 raise Give("switch shape")
+        # (the cases' own breaks all come before a default that comes last)
         exits = {}
-        for k in range(first, end):
+        for k in range(first, default if default > starts[-1] else end):
             if self.f.ins[k][1] in ("b", "j") and self.target(k) > k and self.target(k) >= starts[-1]:
                 exits[self.target(k)] = exits.get(self.target(k), 0) + 1
         finish = max(exits, key=exits.get) if exits else default
         if finish < default and default <= end:
+            finish = default
+        # no default: the tests' last jump goes to where the switch ends, which
+        # may itself be only the enclosing switch's `break`
+        if default > starts[-1] and default < end and self.f.ins[default][1] in ("b", "j") and default > first \
+                and self.f.ins[default - 2][1] in ("b", "j") and "nodefault" not in self.style:
             finish = default
         finish = min(finish, end)
         if default < finish and default not in starts:
@@ -1532,7 +1700,7 @@ class Decompiler:
         starts = sorted(set(entries))
         # where the cases go when they are done
         exits = {}
-        for k in range(starts[0], end):
+        for k in range(starts[0], default if default > starts[-1] else end):
             if self.f.ins[k][1] in ("b", "j") and self.target(k) > k and self.target(k) >= starts[-1]:
                 exits[self.target(k)] = exits.get(self.target(k), 0) + 1
         finish = max(exits, key=exits.get) if exits else default
@@ -1615,11 +1783,33 @@ class Decompiler:
         offsets = sorted((set(self.slots) | self.addressed) - set(self.param_at))
         first = max([o + SIZE[t] for _, o, t in self.f.params] or [0])
         offsets = [o for o in offsets if first <= o < self.f.vars_size]
+        body, arrays = self.local_arrays(body)
+        if "bytes" not in self.style:
+            body = [re.sub(r"^(\s*)(\(.*->e\[.*\]\.a) = \(\(\2\) ([+-]) 1\);$", r"\1\2\3\3;", self.typed_elements(line))
+                    for line in body]
+        if "label" not in self.style:
+            body = labels_before_break(body)
+        if "keepdefault" not in self.style:
+            body = shared_tail(body)
         if any(o >= self.f.vars_size or o < 0 for o in (set(self.slots) | self.addressed)):
             raise Give("outside the frame")
-        declarations, at, names = [], first, {}
+        declarations, at, names, self.merged = [], first, {}, {}
+        offsets, body = self.vectors(offsets, body, declarations, names)
+        offsets, body = self.unions(offsets, body, declarations, names)
         for n, offset in enumerate(offsets):
             following = offsets[n + 1] if n + 1 < len(offsets) else self.f.vars_size
+            if offset in arrays:
+                t = arrays[offset]
+                self.padding(declarations, at, offset)
+                declarations.append(f"{t} v{offset:X}[{(following - offset) // SIZE[t]}];")
+                names[offset] = f"v{offset:X}"
+                at = following
+                continue
+            if offset in names:             # a vector or union, declared in its place
+                self.padding(declarations, at, offset)
+                declarations.append(self.merged[offset])
+                at = offset + (16 if offset in self.whole else SIZE[self.slots[offset]])
+                continue
             t = self.slots.get(offset)
             if offset in self.addressed:
                 size = following - offset
@@ -1674,6 +1864,100 @@ class Decompiler:
         lines.append("}")
         return "\n".join(lines) + "\n"
 
+    def typed_elements(self, line):
+        """An access to the first word of an array element, as a member of it:
+        the address of the element is then worked out in the compiler's order
+        for a structure."""
+        def write(m):
+            t, pad, size, base, index = m[1], m[2] or "", int(m[3], 0), m[4], m[5]
+            if size < SIZE[t] or base.count("(") != base.count(")") or index.count("[") != index.count("]"):
+                return m[0]
+            rest = f" u8 p[{number(size - SIZE[t])}];" if size > SIZE[t] else ""
+            return f"((struct {{ {pad}struct {{ {t} a;{rest} }} e[1]; }} *){base})->e[{index}].a"
+
+        return re.sub(r"\*\((\w+) \*\)\(\(u8 \*\)&\(\(struct \{ (u8 pad\[\w+\]; )?struct \{ u8 b\[(\w+)\]; \} e\[1\]; \} \*\)"
+                      r"([^;]*?)\)->e\[([^;]*?)\]\)", write, line)
+
+    def local_arrays(self, body):
+        """Put the element accesses into the text: v[i] where every use of the
+        block agrees on the element, else through casts."""
+        mark = re.compile("\x01(\\d+)\x02(\\w+)\x02([^\x01\x03]*)\x03")
+        types = {}
+        for line in body:
+            for offset, t in re.findall("\x01(\\d+)\x02(\\w+)\x02", line):
+                types.setdefault(int(offset), set()).add(t)
+        arrays = {}
+        for offset, found in types.items():
+            if len(found) == 1:
+                arrays[offset] = next(iter(found))
+            elif found == {"s32", "f32"}:
+                arrays[offset] = "f32"
+
+        def write(m):
+            offset, t, index = int(m[1]), m[2], m[3]
+            if offset not in arrays:
+                return f"*({t} *)((u8 *)ADDR{offset}_ + ({index}) * {SIZE[t]})"
+            if arrays[offset] != t:
+                return f"*({t} *)&v{offset:X}[{index}]"
+            return f"v{offset:X}[{index}]"
+
+        out = []
+        for line in body:
+            while mark.search(line):
+                line = mark.sub(write, line)
+            # a float cleared through the integer registers is `= 0` to a float too
+            out.append(re.sub(r"^\*\(s32 \*\)&(v[0-9A-F]+\[.*\]) = 0;$", r"\1 = 0;", line))
+        return out, arrays
+
+    def vectors(self, offsets, body, declarations, names):
+        """A block whose address is taken and whose other words are used by
+        themselves: a vector of four."""
+        covered, self.whole = set(), set()
+        for offset in offsets:
+            if offset in covered or offset not in self.addressed or offset % 16 or "novector" in self.style \
+                    or offset + 16 > self.f.vars_size:
+                continue
+            inside = [o for o in offsets if offset < o < offset + 16]
+            types = [self.slots.get(o) for o in [offset, *inside]]
+            if not inside or any(o in self.addressed for o in inside) or any(o % 4 for o in inside) \
+                    or any(t not in (None, "s32", "u32", "f32") for t in types):
+                continue
+            t = "f32" if "f32" in types else "s32"
+            name = f"v{offset:X}"
+            self.merged[offset] = f"{t} {name}[4];"
+            for o in [offset, *inside]:
+                element = f"{name}[{(o - offset) // 4}]"
+                if t == "f32" and self.slots.get(o) not in (None, "f32"):
+                    element = f"*({self.slots[o]} *)&{element}"
+                body = [re.sub(rf"(?<![\w.])v{o:X}\b", element, line) for line in body]
+                covered.add(o)
+            covered.discard(offset)
+            names[offset] = name
+            self.whole.add(offset)
+        return [o for o in offsets if o not in covered], body
+
+    def unions(self, offsets, body, declarations, names):
+        """A word whose bytes or halves are also used by themselves: a union,
+        or the compiler would give the parts places of their own."""
+        covered = set()
+        for n, offset in enumerate(offsets):
+            t = self.slots.get(offset)
+            if offset in covered or offset in self.whole or t not in ("s32", "u32", "f32"):
+                continue
+            inside = [o for o in offsets[n + 1:] if o < offset + 4]
+            if not inside or any(SIZE[self.slots.get(o, "s32")] > 2 or o in self.addressed for o in inside):
+                continue
+            name = f"v{offset:X}"
+            self.merged[offset] = (f"union {{ {t} w; u8 b[4]; s8 sb[4]; u16 h[2]; s16 sh[2]; }} {name};")
+            body = [re.sub(rf"(?<![\w.]){name}\b", f"{name}.w", line) for line in body]
+            for o in inside:
+                t2, k = self.slots[o], o - offset
+                member = {"u8": f"b[{k}]", "s8": f"sb[{k}]", "u16": f"h[{k // 2}]", "s16": f"sh[{k // 2}]"}[t2]
+                body = [re.sub(rf"(?<![\w.])v{o:X}\b", f"{name}.{member}", line) for line in body]
+                covered.add(o)
+            names[offset] = f"&{name}.w"
+        return [o for o in offsets if o not in covered], body
+
     def padding(self, declarations, at, offset):
         k = 0
         while at < offset:
@@ -1699,6 +1983,16 @@ def fall_through(body):
     return body
 
 
+def split(base, offset):
+    """(base, offset) with a constant added to the base moved into the offset."""
+    if base.kind == "bin" and base.a[0] == "+" and base.a[2].kind == "k" and base.a[2].a[0] >= 0:
+        return base.a[1], base.a[2].a[0] + offset
+    return base, offset
+
+
+CALLS = re.compile(r"\bfunc_\w+\(|\(\*\*\)")
+
+
 def balanced(s):
     depth = 0
     for i, c in enumerate(s):
@@ -1722,7 +2016,75 @@ def whole(lines):
     return depth == 0
 
 
-STYLES = [(), ("noelse",), ("keepadd",), ("scalars",), ("not",), ("noelse", "not"), ("noarray",), ("body",), ("nograph",), ("swap",), ("blockptr",), ("nofield",)]
+# the readings that differ only in the object code, so that only compiling tells
+def earliest(e):
+    """The order of the first load that went into e, 0 for none."""
+    found, todo = 0, [e]
+    while todo:
+        e = todo.pop()
+        if e.kind in ("load", "var") and e.seq:
+            found = min(found or e.seq, e.seq)
+        todo += [a for a in e.a if isinstance(a, E)]
+    return found
+
+
+def labels_before_break(body):
+    """`goto L; ... L:; break;` is `break;`: a user label costs a nop."""
+    text = [line.strip() for line in body]
+    for n, line in enumerate(text[:-1]):
+        label = re.fullmatch(r"(L[0-9A-F]+):;", line)
+        if not label or text[n + 1] != "break;":
+            continue
+        jump = f"goto {label[1]};"
+        body = [b.replace(jump, "break;") for b in body]
+        body[n] = None
+    return [line for line in body if line is not None]
+
+
+def shared_tail(body):
+    """A last `default:` that other cases `goto` is the code after the switch:
+    they `break` to it, and what ended in `break` returns."""
+    text = [line.strip() for line in body]
+    if "default:" not in text or len(text) < 3 or text[-1] != "}":
+        return body
+    at = len(text) - 1 - text[::-1].index("default:")
+    label = re.fullmatch(r"(L[0-9A-F]+):;", text[at + 1]) if at + 1 < len(text) else None
+    if not label:
+        return body
+    jump = f"goto {label[1]};"
+    # the constructs open around each line
+    opened, inside = [], []
+    for line in text:
+        if line.startswith("}"):
+            if not opened:
+                return body
+            opened.pop()
+        inside.append(list(opened))
+        if line.endswith("{"):
+            opened.append((len(inside) - 1, re.match(r"(?:case [^:]*: |default: )?(switch|while|for|do)\b", line)))
+    if not inside[at]:
+        return body
+    switch = inside[at][-1][0]
+    if not text[switch].startswith("switch") or inside[switch] or inside[-1]:
+        return body
+    out = list(body[:at])
+    for n in range(switch + 1, at):
+        breakable = [start for start, kind in inside[n] if kind]
+        if text[n] in ("break;", jump) and breakable and breakable[-1] == switch:
+            out[n] = out[n].replace("break;", "return;") if text[n] == "break;" else out[n].replace(jump, "break;")
+        elif jump in text[n]:
+            return body
+    if any(jump in line for line in out):
+        return body
+    indent = len(body[switch]) - len(body[switch].lstrip())
+    tail = [line[4:] if line.startswith(" " * (indent + 8)) else line for line in body[at + 2:-1]]
+    if any(line.strip() == "break;" for line in tail):
+        return body
+    return out + [body[-1]] + tail
+
+
+FLAGS = ["noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+         "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
 class Source:
@@ -1752,23 +2114,106 @@ class Source:
         function = Function(name, lines, self.tables, self.data, self.libgcc.get(name, {}))
         return Decompiler(function, style).run()
 
-    def candidates(self, name):
-        found, why = [], None
-        for style in STYLES:
-            try:
-                text = self.decompile(name, style)
-            except Give as e:
-                why = str(e)
-                continue
-            except RecursionError:
-                why = "too deep"
-                continue
-            except (KeyError, ValueError, IndexError, AttributeError, TypeError) as e:
-                why = f"bug {type(e).__name__}: {e}"
-                continue
-            if text not in found:
-                found.append(text)
-        return found, why
+    def candidate(self, name, style):
+        """(C, None) under one set of flags, or (None, why not)."""
+        try:
+            return self.decompile(name, style), None
+        except Give as e:
+            return None, str(e)
+        except RecursionError:
+            return None, "too deep"
+        except (KeyError, ValueError, IndexError, AttributeError, TypeError) as e:
+            return None, f"bug {type(e).__name__}: {e}"
+
+
+def search(source, names, engine):
+    """The flags are tried one at a time, then added one at a time to whatever
+    came closest, as long as that helps. {name: (score, text, result)} and
+    {name: why} for those nothing was written for."""
+    best, gave, seen = {}, {}, {}
+    frontier = {n: [frozenset()] + [frozenset([f]) for f in FLAGS] for n in names}
+    while frontier:
+        jobs = []
+        for name, styles in frontier.items():
+            texts = seen.setdefault(name, set())
+            for style in styles:
+                text, why = source.candidate(name, style)
+                if text is None:
+                    gave[name] = why
+                elif text not in texts:
+                    texts.add(text)
+                    jobs.append((name, style, text))
+        improved = {}
+        for (name, style, text), result in engine.stream(((name, style, text), text, [name], None)
+                                                         for name, style, text in jobs):
+            if name not in best or (result.score, len(style)) < (best[name][0], len(best[name][3])):
+                if name not in best or result.score < best[name][0]:
+                    improved[name] = style
+                best[name] = (result.score, text, result, style)
+        frontier = {n: [style | {f} for f in FLAGS if f not in style] for n, style in improved.items()
+                    if style and best[n][0]}
+    return best, {n: why for n, why in gave.items() if n not in best}
+
+
+def signed_half(word):
+    return (word & 0xFFFF) - ((word & 0x8000) << 1)
+
+
+def saved(words):
+    """(integer, float) registers the prologue saves, besides $ra and $fp."""
+    ints, floats = [], []
+    for w in words[1:16]:
+        if w >> 16 & 0xFFE0 == 0xFFA0 and w >> 16 & 31 not in (30, 31):     # sd r, k($sp)
+            ints.append(w >> 16 & 31)
+        elif w >> 26 == 0x39 and w >> 21 & 31 == 29:                        # swc1 f, k($sp)
+            floats.append(w >> 16 & 31)
+    return ints, floats
+
+
+def cluster(source, best):
+    """Group the near misses by what differs first: the operations only the
+    disc has there and those only ours has, or for equal operations the first
+    pair of words that differ."""
+    names = sorted(n for n, r in best.items() if 0 < r.score < core.FAILED)
+    blobs = []
+    for name in names:
+        r = best[name]
+        blobs += [r.ours[:core.trim(r.ours)], r.theirs[:core.trim(r.theirs)]]
+    text = []
+    for n in range(0, len(blobs), 400):
+        text += core.disassemble(blobs[n:n + 400], 0x1000000)
+    groups = {}
+    for i, name in enumerate(names):
+        r = best[name]
+        ours, theirs = blobs[2 * i], blobs[2 * i + 1]
+        a, b = text[2 * i], text[2 * i + 1]
+        key = [[w & (0xFC00003F if w >> 26 == 0 else 0xFC000000) for w in side] for side in (theirs, ours)]
+        matcher = difflib.SequenceMatcher(a=key[0], b=key[1], autojunk=False)
+        found = None
+        for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+            if tag != "equal":
+                found = (i1, f"{' '.join(x.split()[0] for x in b[i1:i2][:3]) or '-'} / "
+                             f"{' '.join(x.split()[0] for x in a[j1:j2][:3]) or '-'}")
+                break
+            for k in range(i2 - i1):
+                x, y = theirs[i1 + k], ours[j1 + k]
+                if x >> 26 in (1, 4, 5, 6, 7, 20, 21) or x >> 26 == 0x11 and (x >> 21) & 31 == 8:
+                    x, y = x >> 16, y >> 16         # a branch's offset only says that code further on differs
+                if x != y:
+                    found = (i1 + k, f"{b[i1 + k].split()[0]} operands")
+                    break
+            if found:
+                break
+        if found:
+            key = found[1]
+            disc, mine = saved(theirs), saved(ours)
+            if disc != mine:        # a value kept across a call by one and not the other, before anything else
+                key = f"saved registers: disc {len(disc[0])}+{len(disc[1])}f, ours {len(mine[0])}+{len(mine[1])}f"
+            elif theirs[0] != ours[0]:
+                key = f"locals: frame {-signed_half(theirs[0])} against {-signed_half(ours[0])}"
+            groups.setdefault(key, []).append((r.score, name, found[0]))
+    for key, members in sorted(groups.items(), key=lambda x: -len(x[1])):
+        print(f"{len(members):4} {key}:  " + " ".join(f"{n}@{at}:{s}" for s, n, at in sorted(members)[:6]))
 
 
 def main():
@@ -1777,21 +2222,24 @@ def main():
     ap.add_argument("-j", type=int)
     ap.add_argument("--only", help="a file of function names")
     ap.add_argument("--show", action="append", default=[])
+    ap.add_argument("--cluster", action="store_true", help="group the near misses by their first difference")
     args = ap.parse_args()
     if not core.can_compile():
         remote.forward("tools/fast/o0.py", sys.argv[1:],
                        fetch=[f"build/sweep/wins/{args.binary}", f"build/sweep/near/{args.binary}"])
     source = Source(args.binary)
     if args.show:
+        with core.Engine(source.binary, args.j) as engine:
+            best, gave = search(source, args.show, engine)
         for name in args.show:
-            text, why = source.candidates(name)
-            print(text[0] if text else f"{name}: {why}")
-            if text:
-                result = core.batch(source.binary, [(t, [name], None) for t in text])
-                print(f"scores: {[r[name].score for r in result]}")
-                best = min(result, key=lambda r: r[name].score)[name]
-                if 0 < best.score < core.FAILED:
-                    core.show_diff(best)
+            if name in gave:
+                print(f"{name}: {gave[name]}")
+                continue
+            score, text, result, style = best[name]
+            print(text)
+            print(f"score: {score} with {sorted(style)}")
+            if 0 < score < core.FAILED:
+                core.show_diff(result)
         return
 
     start = time.time()
@@ -1799,45 +2247,28 @@ def main():
     if args.only:
         wanted = set(Path(args.only).read_text().split())
         names = [n for n in names if n in wanted]
-    gave, jobs = {}, []
-    for name in names:
-        found, why = source.candidates(name)
-        if not found:
-            gave[name] = why
-        jobs += [(name, text) for text in found]
-    best = {}
     with core.Engine(source.binary, args.j) as engine:
-        for name, result in engine.stream((name, text, [name], None) for name, text in jobs):
-            text = None
-            if name not in best or result.score < best[name][0]:
-                best[name] = (result.score, result)
-        # which candidate that was
-        texts = {}
-        for name, text in jobs:
-            texts.setdefault(name, []).append(text)
-        scores = {}
-        for (name, i), result in engine.stream(((name, i), t, [name], None)
-                                               for name, ts in texts.items() for i, t in enumerate(ts)):
-            if name not in scores or result.score < scores[name][0]:
-                scores[name] = (result.score, i)
+        best, gave = search(source, names, engine)
     wins = build = near = 0
     for directory in ("wins", "near"):
         (core.ROOT / f"build/sweep/{directory}/{args.binary}").mkdir(parents=True, exist_ok=True)
-    for name, (score, i) in sorted(scores.items()):
+    for name, (score, text, _, _) in sorted(best.items()):
         if score == 0:
-            (core.ROOT / f"build/sweep/wins/{args.binary}/{name}.c").write_text(texts[name][i])
+            (core.ROOT / f"build/sweep/wins/{args.binary}/{name}.c").write_text(text)
             wins += 1
         elif score < core.FAILED:
-            (core.ROOT / f"build/sweep/near/{args.binary}/{name}.c").write_text(texts[name][i])
+            (core.ROOT / f"build/sweep/near/{args.binary}/{name}.c").write_text(text)
             near += 1
         else:
-            (core.ROOT / f"build/sweep/near/{args.binary}/{name}.c").write_text(texts[name][i])
+            (core.ROOT / f"build/sweep/near/{args.binary}/{name}.c").write_text(text)
             build += 1
     reasons = {}
     for why in gave.values():
         reasons[why] = reasons.get(why, 0) + 1
     print(f"{len(names)} functions: {wins} match, {near} near, {build} do not compile, {len(gave)} not decompiled "
           f"({time.time() - start:.0f}s)")
+    if args.cluster:
+        cluster(source, {n: found[2] for n, found in best.items()})
     for why, n in sorted(reasons.items(), key=lambda x: -x[1])[:25]:
         print(f"  {n:4} {why}")
 

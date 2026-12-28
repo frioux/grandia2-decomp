@@ -5,7 +5,8 @@
              [--only FILE] [--game] [--nosched] [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
              [--retry] [--redo]
 
-For each function up to the size limit: m2c's draft and its variants are
+For each function up to the size limit: m2c's draft and its variants (for the
+battle modules, built without optimisation, o0.py's readings) are
 scored; the near ones go through levers.py, closest first; what is left goes to
 the permuter, -j functions side by side, with time in proportion to how close
 each is. A match is written to build/sweep/wins/<binary>/<func>.c as a
@@ -73,20 +74,67 @@ def record(**row):
         f.write("\t".join(str(row.get(k, "")) for k in FIELDS) + "\n")
 
 
+MEMBER = re.compile(r"\(\s*struct\s*\{\s*u8 pad\[(\w+)\];\s*(\w+) v;\s*\}\s*\*\)\s*")
+
+
+def members(text):
+    """o0.py's M(type, pointer, offset) back again where preprocessing spelled it out."""
+    at, used = 0, False
+    while found := MEMBER.search(text, at):
+        start, at = found.start(), found.end()
+        if not start or text[start - 1] != "(":
+            continue
+        # the pointer: up to the paren that closes the one before the cast
+        depth, end = 1, at
+        while end < len(text) and depth:
+            depth += (text[end] == "(") - (text[end] == ")")
+            end += 1
+        if depth or not text.startswith("->v", end):
+            continue
+        pointer = text[at:end - 1]
+        new = f"M({found[2]}, {pointer}, {found[1]})"
+        text = text[:start - 1] + new + text[end + 3:]
+        at, used = start - 1, True
+    if used and "#define M(" not in text:
+        text = text.replace('#include "common.h"\n', '#include "common.h"\n\n'
+                            "#define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)\n", 1)
+    return text
+
+
+def tree_form(binary, text):
+    """A candidate as it is written out."""
+    if binary == "modules" and "PERMUTER" not in text:
+        if text.startswith('#include "common.h"'):
+            return text             # o0.py's own, as readable as it gets
+        return members(csource.clean(csource.preprocess(text)))
+    return csource.clean(csource.preprocess(text))
+
+
 def keep_near(binary, func, text, g):
     """The best C so far of a function that doesn't match, to work on."""
     path = OUT / f"near/{binary}/{func}.c"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(csource.with_marker(csource.clean(csource.preprocess(text)), g))
+    path.write_text(csource.with_marker(tree_form(binary, text), g))
 
 
 def win(binary, func, text, g):
     path = OUT / f"wins/{binary}/{func}.c"
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = csource.clean(csource.preprocess(text))
+    text = tree_form(binary, text)
     # the permuter's inline helpers would otherwise be emitted on their own too
     text = re.sub(r"^inline ", "static inline ", text, flags=re.M)
     path.write_text(csource.with_marker(text, g))
+
+
+def o0_drafts(binary, jobs):
+    """The modules were built without optimisation: o0.py writes their drafts."""
+    import o0
+    source = o0.Source(binary.name)
+    with core.Engine(binary, jobs) as engine:
+        best, _ = o0.search(source, sorted(source.functions), engine)
+    return {name: {"texts": [found[1]], "address": source.functions[name][0],
+                   "size": 4 * sum("/*" in line for line in source.functions[name][1])}
+            for name, found in best.items()}
 
 
 def drafts_of(binary, limit, jobs):
@@ -124,7 +172,7 @@ def lever_job(job):
         return func, None
     try:
         # big functions have more places to try
-        limit = max(2500, 8 * len(_engine.binary.target(func)[1]) * 4)
+        limit = max(2500, min(20000, 8 * len(_engine.binary.target(func)[1]) * 4))
         search = levers.Search(_engine, func, texts, rounds=3, keep=3, limit=limit)
         score, chain, text, g = search.run()
     except Exception as e:     # noqa: B902 - one function must not stop the sweep
@@ -167,7 +215,12 @@ def main():
     deadline = start + args.minutes * 60
     jobs = args.j or core.default_jobs()
     binary = core.Binary(args.binary)
-    drafts = drafts_of(args.binary, args.max_instructions, jobs)
+    if args.binary == "modules":
+        drafts = o0_drafts(binary, jobs)
+        args.max_instructions = max(args.max_instructions, 4000)
+        args.retry = True           # its drafts change as o0.py learns
+    else:
+        drafts = drafts_of(args.binary, args.max_instructions, jobs)
     if args.nosched:
         for d in drafts.values():
             d["texts"] = ["#pragma nosched\n" + text for text in d["texts"]]
