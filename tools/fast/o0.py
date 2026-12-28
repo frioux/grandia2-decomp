@@ -1608,15 +1608,21 @@ class Decompiler:
                 or op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register
 
         ins = self.f.ins
-        if test(i)[0] != "beq" and ins[i][1] not in ("bltz", "bgez", "blez", "bgtz"):
+        start = i
+        # a tree that begins with a limit: `slti t, value, N; beqz t, ...`
+        limit = ins[i - 1][1] == "slti" and ins[i][1] in ("beqz", "beq") and ins[i][2][0] == ins[i - 1][2][0]
+        if limit:
+            start, register = i - 1, ins[i - 1][2][1]
+        elif test(i)[0] != "beq" and ins[i][1] not in ("bltz", "bgez", "blez", "bgtz"):
             return None
-        register = ins[i][2][0]
+        else:
+            register = ins[i][2][0]
         value = state.reg.get(register)
-        if value is None or ins[i][1] != "beq" and ins[i][1] != "beqz" and value.kind not in ("load", "var"):
+        if value is None or (limit or ins[i][1] != "beq" and ins[i][1] != "beqz") and value.kind not in ("load", "var"):
             return None
         cases, default, finished = {}, None, i
         # each path of the tree knows what the value can still be: [low, high)
-        paths = [(i, None, None)]
+        paths = [(start, None, None)]
         ranges, ends = [], []
         constants = {r: e.a[0] for r, e in state.reg.items() if e.kind == "k"}
         while paths:
@@ -1683,7 +1689,7 @@ class Decompiler:
                 if values:
                     cases.setdefault(goal, []).extend(values)
                     listed.update(values)
-        if default is None or not cases:
+        if default is None or not cases or limit and sum(map(len, cases.values())) < 3:
             return None
         if value.kind in ("cmp", "not", "&&", "||", "dpcmp") \
                 or "nochain" in self.style and list(cases.values()) == [[0]]:
