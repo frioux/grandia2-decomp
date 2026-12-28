@@ -58,7 +58,7 @@ extern s32 func_002074E8(void);
 extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
 extern Actor *func_001D51C8(s32);
-extern void func_001F4318(Vec4 *, f32 *, f32 *);
+extern void VecSubDirCond(Vec4 *, f32 *, f32 *);
 extern f32 func_00214760(Vec4 *, Vec4 *);
 extern void func_001F57E0(Model *, s32, f32);
 extern void func_001DA0C0(Actor *);
@@ -88,7 +88,7 @@ Actor *FieldFindTalkTarget(void) {
             f32 other = actor->model->radius;
             f32 distance;
 
-            func_001F4318(&delta, leader->model->position, actor->model->position);
+            VecSubDirCond(&delta, leader->model->position, actor->model->position);
             delta.w = 0;
             distance = (*(f32 (**)(f32)) 0x101994)(func_00214760(&delta, &delta));
             if (distance < reach + other && distance < best) {

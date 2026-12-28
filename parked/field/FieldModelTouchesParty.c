@@ -35,7 +35,7 @@ typedef struct {
 extern f32 fabsf(f32 x);
 extern Member *func_001CEE38(s32);
 extern s32 func_001CBB58(void);
-extern void func_001F4318(Vec4 *, f32 *, f32 *);
+extern void VecSubDirCond(Vec4 *, f32 *, f32 *);
 
 /* which party members touch `model`: bit 0 when any does, bit 4 + i for
    member i */
@@ -65,7 +65,7 @@ s32 FieldModelTouchesParty(Model *model) {
             if (reach < 40.0f) {
                 reach = 40.0f;
             }
-            func_001F4318(&delta, model->position, member->body->position);
+            VecSubDirCond(&delta, model->position, member->body->position);
             height = delta.y;
             delta.w = 0;
             distance = (*(f32 (**)(f32)) 0x101994)(delta.x * delta.x + delta.z * delta.z);

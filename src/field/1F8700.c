@@ -7,7 +7,7 @@ f32 func_00214870(f32 x);  /* 1 / sqrt */
 
 
 
-void func_001F8700(f32 *v) {
+void VecSwapXWCmd(f32 *v) {
     f32 x = v[0];
 
     v[0] = -v[3];

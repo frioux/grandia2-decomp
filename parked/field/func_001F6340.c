@@ -48,7 +48,7 @@ Chr *func_001CEE38(s32);
 s32 EvtAreaGetCount(void);
 Area *EvtAreaGet(s32);
 Item *func_001F3BD0(s16);
-void func_001F4318(Vec4 *, f32 *, u8 *);
+void VecSubDirCond(Vec4 *, f32 *, u8 *);
 Model *func_0020DD80(s32);
 f32 func_00214760(Vec4 *, Vec4 *);
 void *SndAlloc(s32);
@@ -78,7 +78,7 @@ void func_001F6340(void) {
             continue;
         }
         range = radius + item->radius;
-        func_001F4318(&d, pos, item->model + 8);
+        VecSubDirCond(&d, pos, item->model + 8);
         d.w = 0.0f;
         dist = (*(f32 (**)(f32))0x101994)(func_00214760(&d, &d));
         if (dist < range) {

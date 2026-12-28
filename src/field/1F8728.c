@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001F8728(f32 *v, f32 s) {
+void VecScaleCmd(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

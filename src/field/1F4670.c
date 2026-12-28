@@ -14,7 +14,7 @@ f32 func_00214870(f32 x);  /* 1 / sqrt */
 
 
 
-void func_001F4670(f32 *r, f32 *a) {
+void VecCopyCond(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
     r[1] = a[1];

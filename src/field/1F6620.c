@@ -45,7 +45,7 @@ s32 func_001F4120(Item *, s32);
 s32 func_002074E8(void);
 Chr *func_001CEE38(s32);
 Item *func_001F3BD0(s16);
-void func_001F4318(Vec4 *, f32 *, u8 *);
+void VecSubDirCond(Vec4 *, f32 *, u8 *);
 f32 func_00214760(Vec4 *, Vec4 *);
 void SaveCountAdd(s32);
 void func_00195828(s16, s16, s16);
@@ -106,7 +106,7 @@ void func_001F6620(void) {
         radius = item->radius;
         reach = 40.0f;
         reach = 40.0f;
-        func_001F4318(&d, leader->model->pos, item->model + 8);
+        VecSubDirCond(&d, leader->model->pos, item->model + 8);
         d.w = 0.0f;
         if (90.0f < __builtin_fabsf(d.y + 60.0f)) {
             continue;
