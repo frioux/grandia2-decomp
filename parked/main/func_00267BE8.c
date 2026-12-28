@@ -1,4 +1,4 @@
-/* score 375: register numbers; the disc keeps the pool count in a register more than we do. */nst the disc's 248. */
+/* score 375: register numbers; the disc keeps the pool count in a register more than we do. */
 #include "common.h"
 
 typedef struct {
