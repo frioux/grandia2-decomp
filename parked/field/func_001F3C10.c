@@ -43,7 +43,7 @@ extern s32 D_002397F4;
 extern Items *D_002471A8;
 
 Part *func_00216C98(void *, s32);
-void func_001F7D98(void *, s32, f32, f32, s32);
+void FldMoveCmdGlobalAdd41(void *, s32, f32, f32, s32);
 void func_00217190(void *);
 void func_0021BD60(void *, f32);
 
@@ -129,7 +129,7 @@ void func_001F3C10(void) {
                 item->time = 0;
             }
             if (item->time == 0 || item->time == 2) {
-                func_001F7D98(item->model, -1, 1.0f, 0.0f, 1);
+                FldMoveCmdGlobalAdd41(item->model, -1, 1.0f, 0.0f, 1);
             }
         }
         func_00217190(item->model);

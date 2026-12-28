@@ -17,13 +17,13 @@ typedef struct {
 
 extern s32 func_001CBB58(void);
 extern Obj1CBC70 *func_001CEE38(s32 index);
-extern void func_001F69B0(Node1CBC70 *node);
+extern void FldMoveCmdFree(Node1CBC70 *node);
 
 static inline void Release(Node1CBC70 *node) {
     while (node != 0) {
         Node1CBC70 *next = node->next;
 
-        func_001F69B0(node);
+        FldMoveCmdFree(node);
         node = next;
     }
 }

@@ -49,8 +49,8 @@ s32 func_001F32C8(s32, s32);
 s32 func_001F33D8(s16, s16, s32);
 void func_001E7800(void *, s32, s32);
 void func_001E7620(void *, s32);
-void func_001F7758(void *, f32 *, s32, f32);
-void func_001F78D0(void *, f32 *, s32, f32);
+void FldObjMoveTo(void *, f32 *, s32, f32);
+void FldObjMoveToDirect(void *, f32 *, s32, f32);
 
 void func_001EEEE0(OccEntry *o) {
     OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
@@ -94,7 +94,7 @@ void func_001EEEE0(OccEntry *o) {
             if (a->mode != 0) {
                 return;
             }
-            func_001F7758(c, a->pos, fl, a->speed);
+            FldObjMoveTo(c, a->pos, fl, a->speed);
             NO_TAIL_CALL();
             return;
         }
@@ -134,7 +134,7 @@ void func_001EEEE0(OccEntry *o) {
             if (a->mode != 0) {
                 return;
             }
-            func_001F78D0(c, a->pos, fl, a->speed);
+            FldObjMoveToDirect(c, a->pos, fl, a->speed);
             NO_TAIL_CALL();
             return;
         }
@@ -155,7 +155,7 @@ void func_001EEEE0(OccEntry *o) {
             OccFoe *q = func_001CEE38(i);
             if (q != 0) {
                 if (a->speed > 0.0f) {
-                    func_001F78D0(q, lead->model->pos, fl, a->speed);
+                    FldObjMoveToDirect(q, lead->model->pos, fl, a->speed);
                 } else {
                     OccModel *from = lead->model;
                     OccModel *to = q->model;

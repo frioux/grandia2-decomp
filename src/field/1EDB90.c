@@ -42,10 +42,10 @@ extern TrapStat *D_0023A360;
 TrapChr *func_001CEE38(s32);
 void func_001C9288(TrapStat *, s32, s32, s32, s32);
 void func_001C8998(TrapStat *, s32, s32, s32);
-void func_001F7B78(s32, s32);
+void FldMoveCmdGlobalAdd22(s32, s32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
-void func_001F7988(void *, f32 *, s32, f32);
+void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 
 void func_001EDB90(OccEntry *o) {
     OccTrap *s = (OccTrap *)((u8 *)(o) + 0x20);
@@ -101,7 +101,7 @@ void func_001EDB90(OccEntry *o) {
                         hit[i] = 2;
                     }
                 }
-                func_001F7B78(i, 0x3C);
+                FldMoveCmdGlobalAdd22(i, 0x3C);
             }
         }
     }
@@ -185,7 +185,7 @@ void func_001EDB90(OccEntry *o) {
             cs = (*(f32 (**)(s32))0x100598)(ang);
             v[0] = x;
             v[2] = cs * v[2];
-            ((void (*)(void *, f32 *, f32, s32))func_001F7988)(c, v, spd, k);
+            ((void (*)(void *, f32 *, f32, s32))FldObjMoveVelocityDirect)(c, v, spd, k);
         }
     }
 }

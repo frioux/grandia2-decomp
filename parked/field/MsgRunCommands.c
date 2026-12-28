@@ -300,8 +300,8 @@ void func_001E4248(s16 id);
 void func_001E42A8(s32 id, u16 a, u16 b);
 s8 *func_001F2B88(s32 id);
 void func_001F3110(s16 id);
-void func_001F7A48(s32 a, s32 b);
-void func_001F7AB0(s32 a, f32 b);
+void FldMoveCmdGlobalAdd11(s32 a, s32 b);
+void FldMoveCmdGlobalAdd12(s32 a, f32 b);
 s32 func_001FB0E8(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
@@ -523,12 +523,12 @@ void MsgRunCommands(void) {
                 func_001B74A8(b[1]);
             } else
                 if (b[0] == 4) {
-                func_001F7A48(0, 0);
-                func_001F7AB0(30, 0.0f);
+                FldMoveCmdGlobalAdd11(0, 0);
+                FldMoveCmdGlobalAdd12(30, 0.0f);
             } else
                 if (b[0] == 5) {
-                func_001F7A48(0, 0);
-                func_001F7AB0(30, 1.0f);
+                FldMoveCmdGlobalAdd11(0, 0);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             } else
                 if (b[0] == 6) {
                 func_001B7E70();

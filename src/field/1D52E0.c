@@ -10,7 +10,7 @@ typedef struct {
     CmdD52E0 *cmds;
 } OwnerD52E0;
 
-extern void func_001F69B0(void *);
+extern void FldMoveCmdFree(void *);
 
 void func_001D52E0(OwnerD52E0 *o, CmdD52E0 *n) {
     CmdD52E0 *cur;
@@ -18,7 +18,7 @@ void func_001D52E0(OwnerD52E0 *o, CmdD52E0 *n) {
 
     if (o->cmds == n) {
         o->cmds = n->next;
-        func_001F69B0(n);
+        FldMoveCmdFree(n);
         return;
     }
     prev = 0;
@@ -26,7 +26,7 @@ void func_001D52E0(OwnerD52E0 *o, CmdD52E0 *n) {
     goto loop;
 found:
     prev->next = cur->next;
-    ((s32 (*)(CmdD52E0 *))func_001F69B0)(cur);
+    ((s32 (*)(CmdD52E0 *))FldMoveCmdFree)(cur);
     return;
 loop:
     if (cur == 0) return;

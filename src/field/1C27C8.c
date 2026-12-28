@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_00222518(f32 *a, f32 *b);
-extern void func_001F7510(void);
+extern void FldMoveCmdGlobalUpdate(void);
 extern void func_00221FF0(void);
 extern s32 func_001C13A8(void);
 extern void func_001A3E50(s32 flag);
@@ -33,7 +33,7 @@ s32 func_001C27C8(void) {
     D_002378C0++;
     func_00222518(&a, &b);
     if (gFieldShopOpen != 1) {
-        func_001F7510();
+        FldMoveCmdGlobalUpdate();
         func_00221FF0();
     }
     func_00222518(&a, &b);

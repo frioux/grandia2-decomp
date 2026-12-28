@@ -18,7 +18,7 @@ typedef struct {
     Slots001D5650 *slots;
 } Obj001D5650;
 
-extern void func_001F69B8(s16 handle);
+extern void FldMoveCmdGlobalCancel(s16 handle);
 
 void func_001D5650(Obj001D5650 *o) {
     s32 i;
@@ -27,7 +27,7 @@ void func_001D5650(Obj001D5650 *o) {
         Slots001D5650 *s = o->slots;
         for (i = 0; i < 4; i++) {
             if (s->e[i].active != 0) {
-                func_001F69B8(s->e[i].handle);
+                FldMoveCmdGlobalCancel(s->e[i].handle);
             }
         }
     }

@@ -48,8 +48,8 @@ OccChr *func_001D51C8(s32);
 OccFoe *func_0020D248(s32);
 OccFoe *func_001CEE38(s32);
 s32 func_001F33D8(s16, s16, s32);
-void func_001F7810(void *, f32 *, s32, f32);
-void func_001F7988(void *, f32 *, s32, f32);
+void FldObjMoveVelocity(void *, f32 *, s32, f32);
+void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 void func_001F3510(f32 *, s32);
 void func_00227DD8(s32);
 
@@ -72,7 +72,7 @@ void func_001EF418(OccEntry *o) {
             return;
         case 1:
             if (o->timer > 0) {
-                func_001F7810(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
+                FldObjMoveVelocity(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
                 return;
             }
             c->model->pos[0] = a->pos[0];
@@ -106,7 +106,7 @@ void func_001EF418(OccEntry *o) {
             return;
         case 1:
             if (o->timer > 0) {
-                func_001F7988(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
+                FldObjMoveVelocityDirect(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
                 return;
             }
             c->model->pos[0] = a->pos[0];
@@ -162,7 +162,7 @@ void func_001EF418(OccEntry *o) {
         v[0] *= d;
         v[1] *= d;
         v[2] *= d;
-        func_001F7988(c, v, 0, 1.0f);
+        FldObjMoveVelocityDirect(c, v, 0, 1.0f);
         break;
     }
     case 4:

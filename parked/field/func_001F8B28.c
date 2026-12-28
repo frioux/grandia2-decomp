@@ -22,7 +22,7 @@ extern s32 func_001DB7F8(s32);
 extern s32 func_001DBF30(s32);
 extern s32 func_001E3980(s32);
 extern void func_001F3AE8(void);
-extern void func_001F5A20(void);
+extern void FldMoveCmdPoolInit(void);
 extern void func_001FAD70(void);
 extern s32 func_001FCEF8(s32);
 extern s32 func_00207450(s32);
@@ -54,7 +54,7 @@ void func_001F8B28(void) {
     D_0023AF68 = block + 0x2000;
     func_0020B870(block + 0x1000, block + 0x2000, &D_0023941C, &D_00239418);
     func_0020E700();
-    func_001F5A20();
+    FldMoveCmdPoolInit();
     buffer = FieldHeapAlloc(0x380000);
     D_00239410 = buffer;
     next = func_00207450(buffer);

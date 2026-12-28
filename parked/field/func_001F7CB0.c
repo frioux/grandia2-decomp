@@ -3,10 +3,10 @@
 #pragma nosched
 
 struct FldMoveCmd;
-struct FldMoveCmd *func_001F6940(void);
-s16 func_001F7CB0(f32 *, f32, f32);
-void func_001F6AF8(struct FldMoveCmd *);
-s32 func_001F6A20(s32, s32);
+struct FldMoveCmd *FldMoveCmdAlloc(void);
+s16 FldMoveCmdGlobalAdd32(f32 *, f32, f32);
+void FldMoveCmdGlobalAppend(struct FldMoveCmd *);
+s32 FldMoveCmdGlobalCancelKind(s32, s32);
 
 struct FldMoveCmd;
 
@@ -53,15 +53,15 @@ typedef struct FldMoveCmd {
     struct FldMoveCmd *next;
     u8 pad34[0xC];
 } FldMoveCmd;
-s16 func_001F7CB0(f32 *v, f32 f1, f32 f2) {
+s16 FldMoveCmdGlobalAdd32(f32 *v, f32 f1, f32 f2) {
     FldMoveCmd *n;
     FldMoveCmdMove *p;
 
     if (v[0] == 0.0f && v[1] == 0.0f && v[2] == 0.0f) {
-        func_001F6A20(3, 2);
+        FldMoveCmdGlobalCancelKind(3, 2);
         return 0;
     }
-    n = func_001F6940();
+    n = FldMoveCmdAlloc();
     n->kind = 3;
     n->type = 2;
     n->state = 0;
@@ -73,6 +73,6 @@ s16 func_001F7CB0(f32 *v, f32 f1, f32 f2) {
     n->u.move.pos[2] = v[1];
     p->speed = f1;
     p->speed2 = f2;
-    func_001F6AF8(n);
+    FldMoveCmdGlobalAppend(n);
     return n->id;
 }

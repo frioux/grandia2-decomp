@@ -52,7 +52,7 @@ extern s32 func_001D1DF0(f32 *at, Thing1D1020 *box);
 extern s32 func_001D2078(f32 *at, Thing1D1020 *box);
 extern s32 func_001D1B78(f32 *at, Thing1D1020 *box);
 extern s32 func_001CEC80(f32 x, f32 z);
-extern void func_001F7810(Obj1D1020 *o, f32 *v, s32 arg2, f32 arg3);
+extern void FldObjMoveVelocity(Obj1D1020 *o, f32 *v, s32 arg2, f32 arg3);
 extern s32 func_00216D88(Model1D1020 *model);
 extern s32 SndAlloc(s32 id);
 extern void SndPlayAt(s32 voice, s32 id, f32 *pos);
@@ -129,7 +129,7 @@ void func_001D1020(Obj1D1020 *o) {
             v[1] = D_00246D78[0] + D_00246D78[0];
             v[2] = (-D_00246D7C) + (-D_00246D7C);
             m->anim = 0xB;
-            func_001F7810(o, v, 0, 10.0f);
+            FldObjMoveVelocity(o, v, 0, 10.0f);
             o->heading = D_00246D70;
             o->vel[0] = 0.0f;
             o->vel[1] = 0.0f;

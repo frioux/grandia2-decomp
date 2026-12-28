@@ -30,7 +30,7 @@ Light *func_00212DB8(void);
 #define SINE(x) (*sine)(x)
 
 /* One frame of moving the light towards a place, or of pulsing its colour. */
-void func_001F70A0(Task *o) {
+void FldMoveCmdUpdateGlobal3(Task *o) {
     f32 x, y, z;
 
     Pulse *p;

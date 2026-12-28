@@ -23,8 +23,8 @@ typedef struct {
 } Camera;
 extern void func_001F36E0(Vec *, Vec *);
 extern void func_001F3990(Vec *, Vec *);
-extern void func_001F7A48(s32, s32);
-extern void func_001F7AB0(s32, f32);
+extern void FldMoveCmdGlobalAdd11(s32, s32);
+extern void FldMoveCmdGlobalAdd12(s32, f32);
 extern void func_001FA970(void);
 extern s32 func_00210500(s32, u8 *, s32);
 extern Camera *func_0021A4C0(s32);
@@ -53,7 +53,7 @@ s32 FieldBattleTransitionTick(void) {
             D_00239484 = func_00210500(D_00239484, D_00239DB8, 0);
             if (D_00239480 == 15) {
                 func_00222500(0, 0.0f);
-                func_001F7AB0(30, 1.0f);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             D_00239480++;
             if (D_00239484 == 0) {
@@ -66,7 +66,7 @@ s32 FieldBattleTransitionTick(void) {
             D_00239488 = func_00210500(D_00239488, D_00239DB8, 0);
             if (D_00239480 == 15) {
                 func_00222500(0, 0.0f);
-                func_001F7AB0(30, 1.0f);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             D_00239480++;
             if (D_00239488 == 0) {
@@ -94,10 +94,10 @@ s32 FieldBattleTransitionTick(void) {
             camera->position.z = offset.z;
             if (D_00239480 == 15) {
                 func_00222500(0xFFFFFF, 0.0f);
-                func_001F7AB0(30, 1.0f);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             if (D_00239480 == 45) {
-                func_001F7A48(0, 15);
+                FldMoveCmdGlobalAdd11(0, 15);
             }
             D_00239480++;
             if (D_00239480 > 60) {
@@ -118,10 +118,10 @@ s32 FieldBattleTransitionTick(void) {
             camera->zoom += 0.08f;
             if (D_00239480 == 15) {
                 func_00222500(0xFFFFFF, 0.0f);
-                func_001F7AB0(30, 1.0f);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             if (D_00239480 == 45) {
-                func_001F7A48(0, 15);
+                FldMoveCmdGlobalAdd11(0, 15);
             }
             D_00239480++;
             if (D_00239480 > 60) {
@@ -147,7 +147,7 @@ s32 FieldBattleTransitionTick(void) {
             }
         } else {
             func_00222500(0, 0.0f);
-            func_001F7AB0(15, 1.0f);
+            FldMoveCmdGlobalAdd12(15, 1.0f);
         }
     }
     return 0;

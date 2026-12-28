@@ -62,7 +62,7 @@ s32 func_001BFE08(void);
 void func_001C0000(s32 a, s32 b, s32 c);
 s32 func_001C0690(void);
 void func_001C72D0(s32 a);
-void func_001F7510(void);
+void FldMoveCmdGlobalUpdate(void);
 void func_00204B60(s32 a);
 void func_00221FF0(void);
 s32 func_002220D8(void);
@@ -78,7 +78,7 @@ void func_001AAC68(void) {
     (*((void (**)(s32)) 0x100A68))(0);
     (*((void (**)(s32, s32)) 0x100588))(0, 8);
     (*((void (**)(s32, s32)) 0x100588))(1, 6);
-    func_001F7510();
+    FldMoveCmdGlobalUpdate();
     func_00221FF0();
     func_00222518(&time, &fade);
     if (func_002220D8() != 0) {

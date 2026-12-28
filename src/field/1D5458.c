@@ -17,7 +17,7 @@ extern struct {
     s32 count;
 } *D_00246D88;
 extern Obj001D5458 *func_001D5200(s32 index);
-extern void func_001F69B0(Cmd001D5458 *cmd);
+extern void FldMoveCmdFree(Cmd001D5458 *cmd);
 
 void func_001D5458(void) {
     s32 n = D_00246D88->count;
@@ -39,7 +39,7 @@ void func_001D5458(void) {
             o->cmds = 0;
             do {
                 Cmd001D5458 *next = cmd->next;
-                func_001F69B0(cmd);
+                FldMoveCmdFree(cmd);
                 cmd = next;
             } while (cmd != 0);
         }

@@ -1,25 +1,25 @@
 #include "common.h"
+#include "field_movecmd.h"
 
-extern void *func_001F6940();
-extern void func_001F76B0(s32, void *);
+/* Moves an object to a place. */
+s16 FldObjMoveTo(FldMoveCmdOwner *owner, f32 *v, s32 flags, f32 speed) {
+    FldMoveCmd *cmd;
 
-s16 func_001F7758(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
-    void *temp_v0;
-    temp_v0 = func_001F6940();
-    *((s8 *) (((u8 *) temp_v0) + 4)) = 0;
-    *((s8 *) (((u8 *) temp_v0) + 3)) = 2;
-    *((u8 *) (((u8 *) temp_v0) + 5)) = 0U;
-    *((s8 *) (((u8 *) temp_v0) + 2)) = 0;
-    *((f32 *) (((u8 *) temp_v0) + 0xC)) = (f32) (*((f32 *) (((u8 *) arg1) + 0)));
-    *((f32 *) (((u8 *) temp_v0) + 0x10)) = (f32) (*((f32 *) (((u8 *) arg1) + 4)));
-    *((f32 *) (((u8 *) temp_v0) + 0x14)) = (f32) (*((f32 *) (((u8 *) arg1) + 8)));
-    *((f32 *) (((u8 *) temp_v0) + 0x18)) = fparg0;
-    if (arg2 & 1) {
-        *((u8 *) (((u8 *) temp_v0) + 5)) = 0x10U;
+    cmd = FldMoveCmdAlloc();
+    cmd->state = 0;
+    cmd->type = 2;
+    cmd->flags = 0;
+    cmd->kind = 0;
+    cmd->u.move.pos[0] = v[0];
+    cmd->u.move.pos[1] = v[1];
+    cmd->u.move.pos[2] = v[2];
+    cmd->u.move.speed = speed;
+    if (flags & 1) {
+        cmd->flags = 0x10;
     }
-    if (arg2 & 2) {
-        *((u8 *) (((u8 *) temp_v0) + 5)) = (u8) ((*((u8 *) (((u8 *) temp_v0) + 5))) | 0x20);
+    if (flags & 2) {
+        cmd->flags |= 0x20;
     }
-    func_001F76B0(arg0, temp_v0);
-    return *((s16 *) (((u8 *) temp_v0) + 0));
+    FldObjMoveCmdAppend(owner, cmd);
+    return cmd->id;
 }

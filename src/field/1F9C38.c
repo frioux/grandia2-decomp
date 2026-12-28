@@ -15,7 +15,7 @@ extern void FieldMonsterContact();
 extern void FieldTalk();
 extern void func_001F6340();
 extern void func_001F6620();
-extern void func_001F7510();
+extern void FldMoveCmdGlobalUpdate();
 extern s32 func_002074E8();
 extern s32 func_00207778();
 extern void func_0020DEB8();
@@ -49,7 +49,7 @@ void FieldPlayFrame(void) {
         func_001F6620();
         func_001F6340();
         func_001D4E18();
-        func_001F7510();
+        FldMoveCmdGlobalUpdate();
         func_002288A8();
         if (D_00239424 != 0) {
             func_0019D180();
@@ -123,9 +123,9 @@ extern void func_001CBD20(void);
 extern void func_001D5348(void);
 extern void func_001E3A48(void);
 extern s32 func_001F3FD8(void);
-extern void func_001F5A88(void);
-extern void func_001F7B20(s32);
-extern void func_001F7ED8(void);
+extern void FldMoveCmdPoolClear(void);
+extern void FldMoveCmdGlobalAdd21(s32);
+extern void FldMoveCmdGlobalAdd24(void);
 extern s32 func_001FCDE8(void);
 extern void FieldSetState(s32);
 extern s32 func_002075C0(s32, s32, s32);
@@ -215,7 +215,7 @@ s32 FieldStateMapChange(void) {
         D_00239428++;
         break;
     case 9:
-        func_001F5A88();
+        FldMoveCmdPoolClear();
         func_001CBD20();
         func_001D5348();
         FieldPlaceAtEntry();
@@ -233,7 +233,7 @@ s32 FieldStateMapChange(void) {
                 leader = func_0020D248(9);
                 leader->flags |= 1;
                 if (func_002075C0(0x19, 1, 0) != 0) {
-                    func_001F7B20(0x1E);
+                    FldMoveCmdGlobalAdd21(0x1E);
                 }
                 break;
             case 1:
@@ -253,7 +253,7 @@ s32 FieldStateMapChange(void) {
         FieldSetState(2);
         func_00207618(0x1A, 7, 0);
         D_0023A3A4 = 0;
-        func_001F7ED8();
+        FldMoveCmdGlobalAdd24();
         break;
     }
     return 0;

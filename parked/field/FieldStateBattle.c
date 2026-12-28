@@ -64,8 +64,8 @@ extern void func_0019E6F8(void);
 extern void func_001A15B8(void);
 extern void func_001A1E50(s32);
 extern void func_001A2980(s32);
-extern void func_001F7AB0(s32, f32);
-extern void func_001F7B78(s32, s32);
+extern void FldMoveCmdGlobalAdd12(s32, f32);
+extern void FldMoveCmdGlobalAdd22(s32, s32);
 extern void func_001F8B00(void);
 extern void func_001FADD8(void);
 extern void func_001FB120(void);
@@ -206,11 +206,11 @@ void FieldStateBattle(void) {
             }
         }
         if (func_00192360(0x8F0) != 1 && func_00192360(0x8DF) != 1) {
-            func_001F7B78(0, 0x3C);
-            func_001F7B78(1, 0x3C);
-            func_001F7B78(2, 0x3C);
-            func_001F7B78(3, 0x3C);
-            func_001F7AB0(0x1E, 0.0f);
+            FldMoveCmdGlobalAdd22(0, 0x3C);
+            FldMoveCmdGlobalAdd22(1, 0x3C);
+            FldMoveCmdGlobalAdd22(2, 0x3C);
+            FldMoveCmdGlobalAdd22(3, 0x3C);
+            FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         }
         func_002220E8();
         func_00207618(0x1A, 7, 2);

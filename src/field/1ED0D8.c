@@ -872,8 +872,8 @@ void func_001E79D0(void *, f32 *);
 void *func_001D51C8(s16);
 void *func_0020D248(s16);
 void *func_001CEE38(s16);
-void func_001F7758(void *, f32 *, s32, f32);
-void func_001F78D0(void *, f32 *, s32, f32);
+void FldObjMoveTo(void *, f32 *, s32, f32);
+void FldObjMoveToDirect(void *, f32 *, s32, f32);
 void func_001E4080(s16);
 void func_001F3008(s16);
 
@@ -928,7 +928,7 @@ void func_001ED0D8(OccEntry *o) {
                 c->pos[1] = v[1];
                 c->pos[2] = v[2];
             } else {
-                func_001F7758(t, v, 0, 8000.0f);
+                FldObjMoveTo(t, v, 0, 8000.0f);
             }
         }
         break;
@@ -947,7 +947,7 @@ void func_001ED0D8(OccEntry *o) {
                 c->pos[1] = v[1];
                 c->pos[2] = v[2];
             } else {
-                func_001F78D0(t, v, 0, 8000.0f);
+                FldObjMoveToDirect(t, v, 0, 8000.0f);
             }
         }
         break;

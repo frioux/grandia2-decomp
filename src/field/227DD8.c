@@ -32,7 +32,7 @@ typedef struct {
 extern Actor *func_001CEE38(s32);
 extern Actor *func_0020D248(s32);
 extern void func_001F3510(Vec *, s32);
-extern void func_001F78D0(Actor *, Vec *, s32, f32);
+extern void FldObjMoveToDirect(Actor *, Vec *, s32, f32);
 extern void func_002269D0(Motion *, Vec *);
 extern void func_002278F0(Motion *, s32);
 extern void func_00227900(Motion *, f32);
@@ -70,7 +70,7 @@ void func_00227DD8(s32 step) {
         pos.x += leader->model->position.x;
         pos.y += leader->model->position.y;
         pos.z += leader->model->position.z;
-        func_001F78D0(actor, &pos, 0, 80000.0f);
+        FldObjMoveToDirect(actor, &pos, 0, 80000.0f);
         func_002278F0(motion, 3);
     }
 }

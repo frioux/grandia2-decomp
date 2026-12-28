@@ -45,8 +45,8 @@ extern Move D_00236C68;
 extern Move D_00236C78;
 extern char D_0023F390[];
 extern Character *func_001D5238(s32);
-extern s32 func_001F7758(Character *, f32 *, s32, f32);
-extern s32 func_001F78D0(Object *, f32 *, s32, f32);
+extern s32 FldObjMoveTo(Character *, f32 *, s32, f32);
+extern s32 FldObjMoveToDirect(Object *, f32 *, s32, f32);
 extern s32 FieldGetState(void);
 extern Object *func_0020D248(s32);
 
@@ -204,7 +204,7 @@ void DebugCharacterMovePage(void) {
                             character->model->position[1] = pos[1];
                             character->model->position[2] = pos[2];
                         } else {
-                            func_001F7758(character, pos, 0, frames);
+                            FldObjMoveTo(character, pos, 0, frames);
                         }
                     } else {
                         if (frames == 0.0f) {
@@ -212,7 +212,7 @@ void DebugCharacterMovePage(void) {
                             object->model->position[1] = pos[1];
                             object->model->position[2] = pos[2];
                         } else {
-                            func_001F78D0(object, pos, 0, frames);
+                            FldObjMoveToDirect(object, pos, 0, frames);
                         }
                     }
                 }

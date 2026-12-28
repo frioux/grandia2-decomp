@@ -31,7 +31,7 @@ void func_001FA330(void) {
 extern void func_0019C3A8(void);
 extern void func_001A8CB0(void);
 extern void FieldDebugMenu(void);
-extern void func_001F7510(void);
+extern void FldMoveCmdGlobalUpdate(void);
 extern void func_001F8288(void);
 extern void FieldStateBoot(void);
 extern s32 FieldStateMapChange(void);
@@ -89,7 +89,7 @@ s32 FieldFrameTick(void) {
         break;
     case 3:
         FieldStateBattle();
-        func_001F7510();
+        FldMoveCmdGlobalUpdate();
         break;
     case 4:
         break;

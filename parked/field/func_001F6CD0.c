@@ -41,7 +41,7 @@ void func_00222518(f32 *, f32 *);
 void func_00207688(s32, s32);
 
 /* One frame of a script's effect on the party. */
-void func_001F6CD0(Task *o) {
+void FldMoveCmdUpdateGlobal2(Task *o) {
     f32 v[2];
     s32 i, n;
     Chr *c, *h;

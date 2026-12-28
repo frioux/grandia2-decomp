@@ -5,8 +5,8 @@ s32 ScriptVarRead();
 s32 ScriptVarWrite();
 s32 SndAlloc();
 s32 SndPlay();
-s32 func_001F7A48();
-s32 func_001F7AB0();
+s32 FldMoveCmdGlobalAdd11();
+s32 FldMoveCmdGlobalAdd12();
 s32 func_00212DC8();
 s32 func_0022F750();
 s32 func_0022F930();
@@ -54,7 +54,7 @@ s16 func_0022FB20(void) {
             (*(s32 *)((u8 *)(&(D_0023B8D8)) + 0x0)) = 2;
             goto block_43;
         case 0x2:
-            func_001F7A48(0, 0);
+            FldMoveCmdGlobalAdd11(0, 0);
             *(s16 *)0x24989E = 0;
             (*(s32 *)((u8 *)&D_0023B8D8 - 0x4728)) = 3;
             goto block_44;
@@ -81,7 +81,7 @@ s16 func_0022FB20(void) {
             }
             goto block_43;
         case 0x5:
-            func_001F7AB0(0x1E, NULL);
+            FldMoveCmdGlobalAdd12(0x1E, NULL);
             var_v1 = 0x2D;
             var_v0_2 = 6;
 block_42:
@@ -119,7 +119,7 @@ block_42:
             func_00231650(&D_0023BA28);
             func_0022F930((*(s32 *)((u8 *)((*(void **)0x2498A4)) + 0x24)), 0x1000, 0);
             if ((*(s32 *)0x24989E == 0) || ((*(s32 *)((u8 *)(gFieldPad) + 0x10)) & 2)) {
-                func_001F7AB0(0x1E, (void *)0x3F800000);
+                FldMoveCmdGlobalAdd12(0x1E, (void *)0x3F800000);
                 var_v1 = 0x1E;
                 var_v0_2 = 0x15;
                 goto block_42;
@@ -171,7 +171,7 @@ block_42:
             D_2498F8 = -1200;
             (*(s32 *)((u8 *)((*(s32 *)((u8 *)(&(D_2498F8)) + 0x4))) + 0x10)) = (f32) ((*(s32 *)((u8 *)(&(D_2498B8)) + 0x18)) + -1050.0f);
             (*(s32 *)((u8 *)((*(s32 *)((u8 *)(&(D_2498F8)) + 0x8))) + 0x10)) = (f32) ((*(s32 *)((u8 *)(&(D_2498B8)) + 0x2C)) + -1050.0f);
-            func_001F7AB0(0x1E, (*(s32 *)((u8 *)(&(D_2498F8)) + 0x8)), &D_2498F8, 0);
+            FldMoveCmdGlobalAdd12(0x1E, (*(s32 *)((u8 *)(&(D_2498F8)) + 0x8)), &D_2498F8, 0);
             var_v1 = 0x4B;
             var_v0_2 = 0x33;
             goto block_42;

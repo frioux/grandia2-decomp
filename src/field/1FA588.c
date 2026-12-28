@@ -5,13 +5,13 @@ extern void func_0019D180();
 extern void func_001C60A0();
 extern void func_001E3B18();
 extern void func_001F2BE8();
-extern void func_001F7510();
+extern void FldMoveCmdGlobalUpdate();
 extern s32 D_00239424;
 extern u8 D_002397E8;
 extern u8 gFieldShopOpen;
 
 void FieldStateMap1000(void) {
-    func_001F7510();
+    FldMoveCmdGlobalUpdate();
     func_001C60A0();
     func_001F2BE8();
     func_001E3B18();
