@@ -1,4 +1,4 @@
-/* 625: attr stays in a2 on the disc and is shifted as 64 bits (dsrl); compare func_00258C10. */
+/* score 230: registers of the texture lookup; attr is shifted as 64 bits (dsrl) on the disc. */
 #include "common.h"
 
 typedef struct {
@@ -28,14 +28,15 @@ extern char D_003FC3E8[];
 void njDrawSprite2D(A *a, s32 i, u32 attr, f32 z) {
     P p;
     T *t = &(*a->list)[a->items[i].tex];
+    s32 tex = t->tex;
 
-    if (t->tex == 0) {
-        scePrintf(D_003FC3E8, (*a->list)->unk4, (*a->list)->unk0);
+    if (tex == 0) {
+        scePrintf(D_003FC3E8, a->items[i].tex, (*a->list)->unk4, (*a->list)->unk0);
         for (;;) {
         }
     }
     p.a = a;
     p.attr = attr;
     p.z = z;
-    __th_PolygonEntry(i, 6, &p, (attr >> 4) & 2, 0);
+    __th_PolygonEntry(tex, 6, &p, i, (attr >> 4) & 2);
 }
