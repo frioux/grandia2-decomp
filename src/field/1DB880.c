@@ -1,34 +1,12 @@
 #include "common.h"
+#include "field_mapwall.h"
 
-typedef f32 FVECTOR[4] __attribute__((aligned(16)));
-
-typedef struct MapWall {
-    s32 count;
-    f32 radius;
-    union {
-        s32 i;
-        u16 h;
-    } attr;
-    s16 top;
-    s16 bottom;
-    f32 cx;
-    f32 unk14;
-    f32 cz;
-    f32 unk1C;
-    FVECTOR points[1];
-} MapWall;
-
-typedef struct MapWallList {
-    s32 count;
-    MapWall *items[1024];
-} MapWallList;
-extern MapWallList *D_00238DEC;
-s32 func_001DB880(s32 arg0) {
-    if (arg0 < 0) {
-        return 0;
+MapWall *MapWallGet(s32 index) {
+    if (index < 0) {
+        return NULL;
     }
-    if (arg0 >= D_00238DEC->count) {
-        return 0;
+    if (index >= D_00238DEC->count) {
+        return NULL;
     }
-    return (s32)D_00238DEC->items[arg0];
+    return (MapWall *)D_00238DEC->items[index];
 }

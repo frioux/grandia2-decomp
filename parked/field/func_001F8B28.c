@@ -18,7 +18,7 @@ extern s32 D_0023AF68;
 
 extern s32 FieldHeapAlloc(s32);
 extern s32 func_001D3BC8(s32);
-extern s32 func_001DB7F8(s32);
+extern s32 MapWallListInit(s32);
 extern s32 func_001DBF30(s32);
 extern s32 func_001E3980(s32);
 extern void func_001F3AE8(void);
@@ -61,7 +61,7 @@ void func_001F8B28(void) {
     func_00207D98();
     next = func_001E3980(next);
     next = func_0021F500(next);
-    next = func_001DB7F8(next);
+    next = MapWallListInit(next);
     next = func_001D3BC8(next);
     next = func_001DBF30(next);
     next = func_0020DAF8(next);

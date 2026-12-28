@@ -26,7 +26,7 @@ typedef struct {
     Area area;
 } Node;
 extern Node *func_001DB8B0(s32);
-extern void func_001DB830(Node *);
+extern void MapWallListAdd(Node *);
 extern void func_00207828(u32, s32);
 
 /* Makes a node for each area of the map from its range of points, with their
@@ -88,6 +88,6 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
         area->centerX = sumX;
         area->centerZ = sumZ;
         area->radius = (*((f32 (**)(f32)) 0x101994))(radius);
-        func_001DB830(node);
+        MapWallListAdd(node);
     }
 }

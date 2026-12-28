@@ -1,10 +1,9 @@
 #include "common.h"
+#include "field_tenant.h"
 
-extern void *D_00238DE8;
-
-s32 ChrTenantAreaGet(s32 arg0) {
-    if ((arg0 < 0) || (arg0 >= *(s32 *)((u8 *)(D_00238DE8) + 0))) {
-        return 0;
+ChrTenantArea *ChrTenantAreaGet(s32 index) {
+    if (index < 0 || index >= D_00238DE8->count) {
+        return NULL;
     }
-    return *(s32 *)((u8 *)(D_00238DE8) + 4) + (arg0 * 0x68);
+    return &D_00238DE8->areas[index];
 }

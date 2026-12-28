@@ -43,7 +43,7 @@ extern void func_001D3CF8(void);
 extern void func_001D3D40(void);
 extern void func_001D3DE0(s32);
 extern void func_001D5458(void);
-extern void func_001DB810(void);
+extern void MapWallListClear(void);
 extern void func_001DBF68(void);
 extern void func_001F3B18(void);
 extern void FldMoveCmdGlobalFreeAll(void);
@@ -108,7 +108,7 @@ s32 FieldMapUnload(void) {
     }
     func_00207478();
     MapEntranceClearCount();
-    func_001DB810();
+    MapWallListClear();
     func_001DBF68();
     func_0021E7F8();
     func_0019C9F8();

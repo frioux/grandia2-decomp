@@ -23,7 +23,7 @@ typedef struct {
 } Position;
 
 extern Node *func_001DB8D8(void);
-extern void func_001DB830(Node *);
+extern void MapWallListAdd(Node *);
 
 void func_00203378(PointRecord *record, s32 count) {
     PointRecord *copy;
@@ -44,7 +44,7 @@ void func_00203378(PointRecord *record, s32 count) {
         position->pad4 = 0;
         position->y = (*through)->y;
         record++;
-        func_001DB830(node);
+        MapWallListAdd(node);
         } while (count != 0);
     }
 }
