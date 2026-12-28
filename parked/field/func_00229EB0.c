@@ -33,7 +33,7 @@ inline static void Strip(S22A810Vert *v, f32 y, Draw *draw) {
     v[3].x = 640.0f;
     v[3].y = y + 240.0f;
     v[3].z = 0.75f;
-    (*draw)(v, 4, 0);
+    ((void (*)(S22A810Vert *, s32, s32)) *(s32 *) draw)(v, 4, 0);
 }
 
 void func_00229EB0(S22A810 *gauge) {

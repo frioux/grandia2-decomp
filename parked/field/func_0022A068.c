@@ -7,6 +7,7 @@ typedef struct  {
     f32 z;
     s32 color;
 } S22A810Vert;
+typedef void (*Draw)(S22A810Vert *, s32, s32);
 typedef struct  {
     u8 pad0[3];
     s8 kind;
@@ -15,7 +16,7 @@ typedef struct  {
 } S22A810;
 extern S22A810Vert *D_0023A3D4;
 
-inline static void Strip(S22A810Vert *v, f32 x, s32 color) {
+inline static void Strip(S22A810Vert *v, f32 x, s32 color, Draw *draw) {
     v[0].color = color;
     v[1].color = color;
     v[2].color = color;
@@ -32,7 +33,7 @@ inline static void Strip(S22A810Vert *v, f32 x, s32 color) {
     v[3].x = x + 320.0f;
     v[3].y = 480.0f;
     v[3].z = 0.75f;
-    (*((void (**)(S22A810Vert *, s32, s32)) 0x1005E4))(v, 4, 1);
+    ((void (*)(S22A810Vert *, s32, s32)) *(s32 *) draw)(v, 4, 1);
 }
 
 void func_0022A068(S22A810 *gauge) {
@@ -76,6 +77,9 @@ void func_0022A068(S22A810 *gauge) {
         alpha = 0;
     }
     color = alpha << 24;
-    Strip(v, left, color);
-    Strip(v, right, color);
+    {
+        Draw *draw = (Draw *) 0x1005E4;
+        Strip(v, left, color, draw);
+        Strip(v, right, color, draw);
+    }
 }
