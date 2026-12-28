@@ -44,3 +44,44 @@ void func_00292FD0(View *view) {
         list->shown = top;
     }
 }
+
+typedef struct Widget {
+    s32 type;
+    u8 unk4[0x14];
+    s32 value;
+    struct Widget *scroll;
+    u8 unk20[4];
+    s32 selected;
+    s32 enabled;
+    u8 unk2C[4];
+    struct Widget *owner;
+    u32 min;
+    u32 max;
+    s32 top;
+} Widget;
+
+extern void func_00292FD0();
+extern Widget *func_00292EA8(s32, s32, s32, s32, s32, s32, s32, s32, void (*)());
+extern Widget *func_00292BC8(s32, s32, s32, s32, s32, s32, s32, s32);
+
+Widget *func_00293090(s32 x, s32 y, s32 width, s32 height, u32 min, s32 value, u32 max, s32 attr) {
+    Widget *bar;
+    Widget *list;
+
+    bar = func_00292EA8(x, y + height, width, min, 1, 0, max - min, 0, func_00292FD0);
+    list = func_00292BC8(x, y, width, height, min, 0, 0, attr);
+    list->type = 6;
+    list->value = value;
+    list->selected = -1;
+    list->min = min;
+    list->max = max;
+    list->top = 0;
+    if (min < max) {
+        bar->enabled = 1;
+    } else {
+        bar->enabled = 0;
+    }
+    list->scroll = bar;
+    bar->owner = list;
+    return list;
+}
