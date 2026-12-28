@@ -1,7 +1,5 @@
 #include "common.h"
-
-struct CamScrPath;
-void CamScrPathStart(struct CamScrPath *, s16);
+#include "field_camera.h"
 
 typedef struct FldPath {
     s16 id;
@@ -14,45 +12,6 @@ typedef struct FldPath {
 extern FldPath *D_0023953C;
 extern s32 D_002395AC;
 
-typedef struct MapPathSmall {
-    f32 x[64];
-    f32 y[64];
-    f32 z[64];
-} MapPathSmall;
-
-typedef struct MapPathBig {
-    f32 x[0x220];
-    f32 y[0x220];
-    f32 z[0x220];
-} MapPathBig;
-
-typedef struct MapPathWork {
-    f32 x[20];
-    f32 y[20];
-    f32 z[20];
-    f32 e[20];
-    f32 c[20];
-    f32 px[0x220];
-    f32 py[0x220];
-    f32 pz[0x220];
-    MapPathSmall small[8];
-    MapPathBig big[8];
-    s16 smallUsed[8];
-    s16 bigUsed[8];
-} MapPathWork;
-extern MapPathWork *D_002390EC;
-
-typedef struct CamScrPath {
-    s16 type;
-    s16 idx;
-    s32 count;
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 active;
-
-    s16 frame;
-} CamScrPath;
 s32 func_001E4898(FldPath *);
 void CamScrPathStart(CamScrPath *arg0, s16 arg1) {
     s32 i;
