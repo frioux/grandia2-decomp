@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_occ.h"
 
-typedef struct OccOnce {
+typedef struct OccFogState {
     s16 kind;
     s16 on;
     s16 time;
@@ -15,14 +15,14 @@ typedef struct OccOnce {
     f32 zFrom[2];
     s16 colorFrom[3];
     s16 count;
-} OccOnce;
+} OccFogState;
 
-typedef struct OnceChr {
+typedef struct StateSetChr {
     u8 pad0[6];
     s16 stop;
     u8 pad8[0xC];
     f32 vel[3];
-} OnceChr;
+} StateSetChr;
 
 typedef struct FogEntry {
     u8 pad0[0x58];
@@ -38,29 +38,31 @@ typedef struct FogMap {
     FogEntry *entries;
 } FogMap;
 
-typedef struct OnceFlags {
+typedef struct StateSetFlags {
     u8 pad0;
     u8 flags;
-} OnceFlags;
+} StateSetFlags;
 
 extern u8 *D_00236E44;
 extern s32 D_002397F4;
 s32 func_001F33D8(s16, s16, s32);
-OnceChr *func_001CEE38(s32);
-OnceChr *func_0020D248(s32);
+StateSetChr *func_001CEE38(s32);
+StateSetChr *func_0020D248(s32);
 void func_001CF6F8(void);
+void func_00222148(s32);
+void func_002221E0(f32, f32, f32, f32);
 void func_00222178(s32 *);
 void func_00222400(f32 *, f32 *, f32 *, f32 *);
 FogMap *func_001FCDD8(void);
 void func_0022C0A8(void);
 void func_0022FAE0(void);
-OnceFlags *func_001CBB48(void);
+StateSetFlags *func_001CBB48(void);
 
 void OccStateSetForwardStart(OccEntry *o) {
-    OccOnce *s = (OccOnce *)o->params.raw;
+    OccFogState *s = (OccFogState *)o->params.raw;
     s32 i;
-    OnceChr *e;
-    OnceFlags *p;
+    StateSetChr *e;
+    StateSetFlags *p;
     s32 c;
     f32 range[4];
     f32 z[4];
@@ -69,7 +71,7 @@ void OccStateSetForwardStart(OccEntry *o) {
     s32 cr, cg, cb;
 
     o->timer = 0;
-    switch (((OccOnce *)o->params.raw)->kind) {
+    switch (((OccFogState *)o->params.raw)->kind) {
     case 0:
         if ((u16)(s->type - 4) < 3) {
             func_001F33D8(s->type, s->id, s->on);
@@ -84,7 +86,7 @@ void OccStateSetForwardStart(OccEntry *o) {
             func_001F33D8(1, 0xC2, s->on);
         }
         {
-            OnceChr *p = func_001CEE38(0);
+            StateSetChr *p = func_001CEE38(0);
             p->vel[0] = 0;
             p->vel[1] = 0;
             p->vel[2] = 0;
@@ -150,5 +152,44 @@ void OccStateSetForwardStart(OccEntry *o) {
             p->flags |= 1;
         }
         break;
+    }
+}
+
+/* A frame of state 3, the fog fading to the map's next setting. */
+void OccStateSetForward(OccEntry *o) {
+    OccFogState *s = (OccFogState *)o->params.raw;
+    f32 range[4];
+    f32 z[4];
+    s32 cr;
+    s32 cg;
+    s32 cb;
+    s32 color;
+    f32 r;
+    FogEntry *e;
+
+    if (((OccFogState *)o->params.raw)->kind != 3) {
+        return;
+    }
+    s->count++;
+    r = (f32)s->count / (f32)s->time;
+    cr = s->colorFrom[0] + (s32)(s->colorStep[0] * r);
+    cg = s->colorFrom[1] + (s32)(s->colorStep[1] * r);
+    cb = s->colorFrom[2] + (s32)(s->colorStep[2] * r);
+    range[0] = s->rangeFrom[0] + s->rangeStep[0] * r;
+    range[1] = s->rangeFrom[1] + s->rangeStep[1] * r;
+    z[0] = s->zFrom[0] + s->zStep[0] * r;
+    z[1] = s->zFrom[1] + s->zStep[1] * r;
+    color = (cr << 16) + (cg << 8) + cb;
+    if (s->count == s->time) {
+        FogMap *m = func_001FCDD8();
+
+        /* matching quirk */
+        e = (FogEntry *)(*D_00236E44 * sizeof(FogEntry) + (u32)m->entries);
+        func_00222148(((s32)(e->color[0] * 255.0f) << 16) + ((s32)(e->color[1] * 255.0f) << 8) +
+                      (s32)(e->color[2] * 255.0f));
+        func_002221E0(e->z0, e->z2, e->z1, e->z3);
+    } else {
+        func_00222148(color);
+        func_002221E0(z[0], range[0], z[1], range[1]);
     }
 }
