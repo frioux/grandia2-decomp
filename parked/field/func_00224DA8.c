@@ -1,4 +1,4 @@
-/* score 250 - near miss, registers or instruction order differ */
+/* score 120 - the function pointer load sits before the divide */
 #include "common.h"
 
 typedef struct  {
@@ -9,8 +9,6 @@ extern u16 D_0023B1FA;
 extern S23B210 D_0023B210;
 extern f32 D_0023B208;
 extern f32 D_0023B20C;
-
-inline f32 ArcCos(f32 value);
 
 void func_00224DA8(S23B210 *in) {
     f32 x;
@@ -24,13 +22,26 @@ void func_00224DA8(S23B210 *in) {
         D_0023B210.z = z;
         length = (*((f32 (**)(f32)) 0x100A4C))((x * x) + (z * z));
         if (length != 0.0f) {
-            angle = ArcCos(x / length);
-            angle = (((s32) ((angle * 65536.0) / 6.283184)) * 360.0) / (length = 65536.0);
+//{
+            angle = x / length;
+            angle = (*((f32 (**)(f32)) 0x101904))(angle);
+//|
+            angle = ((f32 (*)(f32)) (*(s32 *) 0x101904))(x / length);
+//|
+            angle = x / length;
+            angle = ((f32 (*)(f32)) (*(s32 *) 0x101904))(angle);
+//|
+            angle = x / length;
+            angle = ((f32 (*)(f32)) (*(volatile s32 *) 0x101904))(angle);
+//|
+            angle = (*((f32 (* volatile *)(f32)) 0x101904))(x / length);
+//}
+            angle = (((s32) ((angle * 65536.0) / 6.283184)) * 360.0) / 65536.0;
             if (0.0f <= z) {
                 angle = -angle;
             }
         } else {
-  do { angle = D_0023B208; } while (0);
+            angle = D_0023B208;
         }
         D_0023B208 = length;
         D_0023B20C = angle;

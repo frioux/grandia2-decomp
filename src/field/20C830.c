@@ -1,4 +1,3 @@
-/* score 255 - register choice for the cached member count */
 #include "common.h"
 
 typedef struct  {
@@ -57,6 +56,7 @@ void func_0020C830(void) {
             D_248438[i].image = (u8 *) (&D_248138[i]);
         }
     }
+    temp_new = D_00239840.count;
     for (i = 0; i < temp_new; i++) {
         D_0023A8EC->slots[i].data.flags = D_00239E58;
         key = D_0023A890[D_0023A8EC->slots[i].data.id];
@@ -74,15 +74,9 @@ void func_0020C830(void) {
             D_00239840.order[j] = &D_0023A8EC->slots[i].data;
         }
     }
-    do {
-        do {
-            if (temp_new != 0) {
-                for (i = 5; i >= 0; i--) {
-                    D_00239840.display[i] = &D_248438[i];
-                }
-            }
+    if (temp_new != 0) {
+        for (i = 5; i >= 0; i--) {
+            D_00239840.display[i] = &D_248438[i];
         }
-        while (0);
     }
-    while (0);
 }

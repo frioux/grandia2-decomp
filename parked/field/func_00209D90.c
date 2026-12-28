@@ -1,4 +1,4 @@
-/* score 1555 - 4 instructions fewer than the disc, so the shape of the code differs */
+/* score 915 - shape of the sibling climb differs */
 #include "common.h"
 
 typedef struct S209D90Node {
@@ -28,18 +28,11 @@ S209D90Node *func_00209D90(S209D90 *arg0, s32 arg1) {
         }
         if (node->child != 0) {
             D_2480E0[depth++] = node;
-            i++;
             node = node->child;
-            continue;
-        }
-        node = node->next;
-        if (node == 0) {
-            while (depth > 0) {
-                node = D_2480E0[--depth];
-                node = node->next;
-                if (node != 0) {
-                    break;
-                }
+        } else {
+            node = node->next;
+            while (node == 0 && depth > 0) {
+                node = D_2480E0[--depth]->next;
             }
             if (node == 0) {
                 return 0;
