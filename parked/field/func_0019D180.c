@@ -1,25 +1,26 @@
-/* PARKED at score 3032: register allocation differs in the emitter loop. */
+/* PARKED at score 2507: register allocation differs in the emitter loop. */
 #include "common.h"
 
-typedef struct {
-    f32 x, y, z, w;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
 } Vector;
-
-typedef struct {
-    f32 x, y, z;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
 } Point;
-
-typedef struct {
+typedef struct  {
     u8 pad0[8];
     Point position;
 } Node;
-
-typedef struct {
+typedef struct  {
     u8 pad0[0x24];
     Node *node;
 } Listener;
-
-typedef struct {
+typedef struct  {
     u8 pad0[2];
     s16 sound;
     s16 handle;
@@ -42,42 +43,38 @@ typedef struct {
     f32 jitter[3];
     s32 extra;
 } Emitter;
-
-typedef struct {
+typedef struct  {
     u8 used;
     u8 playing;
     s16 sound;
     u8 pad4[4];
 } Voice;
-
-typedef struct {
+typedef struct  {
     s32 count;
     Emitter *emitters;
     s32 unk8;
     Voice *voices;
 } Emitters;
-
-typedef struct {
+typedef struct  {
     s32 handle;
     s32 sound;
-    f32 x, y, z;
+    f32 x;
+    f32 y;
+    f32 z;
 } PlayRequest;
-
-typedef struct {
+typedef struct  {
     s32 handle;
     s32 sound;
     s32 unk8;
     s32 unkC;
 } OpenRequest;
-
-typedef struct {
+typedef struct  {
     s8 state;
     u8 pad1[7];
     s32 position;
     s32 unkC;
 } Status;
-
-typedef struct {
+typedef struct  {
     u8 pad0[8];
     f32 y;
     u8 padC[0x48 - 0xC];
@@ -85,7 +82,6 @@ typedef struct {
     u8 pad4C[4];
     f32 distance;
 } Camera;
-
 extern Emitters D_00237238;
 extern f32 D_00237228;
 extern f32 D_0023722C[];
@@ -101,17 +97,7 @@ void SndSetVolume(s32 handle, s32 volume, s32 time);
 s32 func_0019E450(void);
 void func_0019CCE0(Emitter *emitter, Vector *position);
 void func_0019CE88(Emitter *emitter, Vector *position);
-void func_002148A8(Vector *in, Vector *out);
-
-#define sdListener (*(void (**)(Point *, Point *))0x102228)
-#define sdMasterVolume (*(void (**)(f32))0x102204)
-#define sdOpen (*(s32 (**)(OpenRequest *))0x102220)
-#define sdStatus (*(void (**)(s32, Status *))0x10222C)
-#define sdPlayAt (*(s32 (**)(PlayRequest *))0x10223C)
-#define sdStop (*(void (**)(s32))0x102240)
-#define random15 (*(s32 (**)(void))0x101970)
-#define squareRoot (*(f32 (**)(f32))0x100A4C)
-#define power (*(f32 (**)(f32, f32))0x101968)
+void func_002148A8();
 
 void func_0019D180(void) {
     OpenRequest open;
@@ -128,7 +114,6 @@ void func_0019D180(void) {
     s32 i;
     s32 j;
     f32 base;
-
     listener = func_001CEE38(0);
     count = D_00237238.count;
     facing.z = 1.0f;
@@ -137,8 +122,8 @@ void func_0019D180(void) {
     origin.z = 0.0f;
     facing.x = 0.0f;
     facing.y = 0.0f;
-    sdListener(&origin, &facing);
-    sdMasterVolume(D_00237228);
+    (*((void (**)(Point *, Point *)) 0x102228))(&origin, &facing);
+    (*((void (**)(f32)) 0x102204))(D_00237228);
     base = D_00239DB8.distance;
     if (D_00246748 != 0) {
         for (i = 0; i < count; i++) {
@@ -146,14 +131,12 @@ void func_0019D180(void) {
             f32 x;
             f32 y;
             f32 z;
-
             if (!(emitter->flags & 1)) {
                 continue;
             }
             if (emitter->state == 0) {
                 s32 handle = emitter->handle;
-
-                if (handle == -1) {
+                if (handle == (-1)) {
                     handle = func_0019C318(handle);
                     emitter->handle = handle;
                 }
@@ -161,9 +144,10 @@ void func_0019D180(void) {
                 open.sound = emitter->sound;
                 open.unkC = 0;
                 do {
-                } while (0);
+                }
+                while (0);
                 open.unk8 = 0;
-                if (sdOpen(&open) != 0) {
+                if ((*((s32 (**)(OpenRequest *)) 0x102220))(&open) != 0) {
                     continue;
                 }
                 SndSetVolume(emitter->handle, emitter->volume, 0);
@@ -173,17 +157,17 @@ void func_0019D180(void) {
                 emitter->state = 1;
                 emitter->timer = 0;
             }
-            sdStatus(emitter->handle, &status);
+            (*((void (**)(s32, Status *)) 0x10222C))(emitter->handle, &status);
             if (emitter->state >= 2) {
-                if ((s16)++emitter->timer >= emitter->delay + emitter->extra) {
+                if (((s16) (++emitter->timer)) >= (emitter->delay + emitter->extra)) {
                     if (emitter->flags & 0x20) {
-                        emitter->extra = (s32)(((f32)random15() * (1.0f / 32768.0f) - 0.5f) * ((f32)emitter->scatter * 2.0f));
+                        emitter->extra = (s32) (((((f32) (*((s32 (**)(void)) 0x101970))()) * (1.0f / 32768.0f)) - 0.5f) * (((f32) emitter->scatter) * 2.0f));
                     }
                     emitter->timer = 0;
                     if (emitter->flags & 4) {
                         emitter->state = 0;
                         if (status.state > 0) {
-                            sdStop(emitter->handle);
+                            (*((void (**)(s32)) 0x102240))(emitter->handle);
                         }
                         continue;
                     }
@@ -191,13 +175,13 @@ void func_0019D180(void) {
             }
             emitter->state = 2;
             if (emitter->flags & 8) {
-                if ((s16)emitter->timer == 0) {
+                if (((s16) emitter->timer) == 0) {
                     for (j = 0; j < 3; j++) {
-                        emitter->jitter[j] = ((f32)random15() * (1.0f / 32768.0f) - 0.5f) * ((f32)emitter->shake * 2.0f);
+                        emitter->jitter[j] = ((((f32) (*((s32 (**)(void)) 0x101970))()) * (1.0f / 32768.0f)) - 0.5f) * (((f32) emitter->shake) * 2.0f);
                     }
                 }
             }
-            if (emitter->parent != NULL) {
+            if (emitter->parent != ((void *) 0)) {
                 position.x = emitter->position.x + emitter->parent->position.x;
                 position.y = emitter->position.y + emitter->parent->position.y;
                 position.z = emitter->position.z + emitter->parent->position.z;
@@ -207,27 +191,25 @@ void func_0019D180(void) {
                 position.z = emitter->position.z;
             }
             switch (emitter->shape) {
-            case 1:
-                func_0019CCE0(emitter, &position);
-                break;
-            case 2:
-                func_0019CE88(emitter, &position);
-                break;
+                case 1:
+                    func_0019CCE0(emitter, &position);
+                    break;
+                case 2:
+                    func_0019CE88(emitter, &position);
+                    break;
             }
             if (emitter->flags & 2) {
                 Node *node = listener->node;
                 f32 dx = position.x - node->position.x;
                 f32 dy = position.y - node->position.y;
                 f32 dz = position.z - node->position.z;
-
-                if (squareRoot(dx * dx + dy * dy + dz * dz) < D_0023FFD0) {
+                if ((*((f32 (**)(f32)) 0x100A4C))(((dx * dx) + (dy * dy)) + (dz * dz)) < D_0023FFD0) {
                     near = 1;
                 }
             }
             if (emitter->height > 0) {
-                f32 level = (D_00239DB8.y - D_00239DB8.floor) * 0.25f + D_00239DB8.floor;
-
-                position.y = level - (level - position.y) / power(2.0f, (f32)emitter->height);
+                f32 level = ((D_00239DB8.y - D_00239DB8.floor) * 0.25f) + D_00239DB8.floor;
+                position.y = level - ((level - position.y) / (*((f32 (**)(f32, f32)) 0x101968))(2.0f, (f32) emitter->height));
             }
             if (emitter->flags & 8) {
                 position.x += emitter->jitter[0];
@@ -235,15 +217,16 @@ void func_0019D180(void) {
                 position.z += emitter->jitter[2];
             }
             position.w = 1.0f;
-            func_002148A8(&position, &view);
+            func_002148A8(&position, &view, request);
             view.w = 0.0f;
             request.handle = emitter->handle;
             x = view.x;
             y = -view.y;
             request.sound = emitter->sound;
-            z = view.z - base * (1.0f - D_0023722C[0]);
+            z = view.z - (base * (1.0f - D_0023722C[0]));
             do {
-            } while (0);
+            }
+            while (0);
             request.x = x;
             request.y = y;
             request.z = z;
@@ -251,30 +234,30 @@ void func_0019D180(void) {
             emitter->heard.y = y;
             emitter->heard.z = z;
             if (emitter->distance > 0) {
-                f32 scale = 1.0f / power(2.0f, (f32)emitter->distance * 0.2f);
-
+                f32 scale = 1.0f / (*((f32 (**)(f32, f32)) 0x101968))(2.0f, ((f32) emitter->distance) * 0.2f);
                 z *= scale;
                 do {
-                } while (0);
+                }
+                while (0);
                 x *= scale;
                 y *= scale;
             }
             request.x = x;
             request.y = y;
             request.z = z;
-            if ((s16)emitter->timer <= 0 || !(emitter->flags & 4)) {
-                if (sdPlayAt(&request) != 0) {
-                    sdStop(emitter->handle);
+            if ((((s16) emitter->timer) <= 0) || (!(emitter->flags & 4))) {
+                if ((*((s32 (**)(PlayRequest *)) 0x10223C))(&request) != 0) {
+                    (*((void (**)(s32)) 0x102240))(emitter->handle);
                 }
             }
         }
-        if (near == 1 && D_00237230 == 0) {
+        if ((near == 1) && (D_00237230 == 0)) {
             s32 handle = func_0019E450();
-
-            sdStatus(handle, &music);
+            (*((void (**)(s32, Status *)) 0x10222C))(handle, &music);
             D_002467E8 = (music.position >> 8) - 1;
             SndSetVolume(handle, 0xE6, 0xF5);
-        } else if (near == 0 && D_00237230 == 1) {
+        } else
+            if ((near == 0) && (D_00237230 == 1)) {
             SndSetVolume(func_0019E450(), D_002467E8, 0xF5);
         }
         D_00237230 = near;
