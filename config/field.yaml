@@ -835,7 +835,7 @@ segments:
       - [0x0616C0, c, 1D96C0]
       - [0x0617D0, asm, 1D97D0]
       - [0x061A98, c, 1D9A98]
-      - [0x061AA8, asm, 1D9AA8]
+      - [0x061AA8, c, 1D9AA8]
       - [0x061DC8, c, 1D9DC8]
       - [0x061F08, asm, 1D9F08]
       - [0x0620C0, c, 1DA0C0]
