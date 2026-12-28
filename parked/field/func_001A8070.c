@@ -1,4 +1,4 @@
-/* PARKED at score ~780: the disc keeps the value of word 0x68 in a saved
+/* PARKED at score 110: the disc keeps the value of word 0x68 in a saved
  * register, as if it were read once and used across calls. */
 #include "common.h"
 
@@ -51,7 +51,7 @@ void func_001A8070(void) {
         case 0x4210:
             func_001A3FE0(D_002468C0[row3], 2);
             func_001A4FC8(D_002468C0[row3], offset / 6, 4, -1);
-            func_001A4248(D_002468C0[row3], 0xE);
+            func_001A4248(D_002468C0[row3], 0xE, row2);
             func_001A4E50(D_002468C0[row3], offset);
             break;
     }

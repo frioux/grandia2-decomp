@@ -1,4 +1,4 @@
-/* PARKED: close to func_001A5618 (matched), but the disc has no early return
+/* PARKED at score 175: close to func_001A5618 (matched), but the disc has no early return
  * when the link is -1. */
 #include "common.h"
 
@@ -54,15 +54,17 @@ void func_001A4E50(s32 id, s32 index) {
     Set *set = D_0023A374;
     Entry *entry = D_0023A37C;
     u8 *base = (u8 *) item;
+    Link *next;
     s32 total;
     s32 i;
 
     if (id != -1) {
         item += id;
+        next = (Link *)(base + item->link);
         if (item->link == 0xFFFFFFFF) {
             return;
         }
-        set += ((Link *) (base + item->link))->set;
+        set += next->set;
         total = 0;
         for (i = 0; i < 18; i++) {
             total += set->skill[i].count;

@@ -1,3 +1,4 @@
+/* PARKED at score 950: register allocation and instruction order differ. */
 #include "common.h"
 
 /* PARKED at score 1570: the disc clears the three flag bits with three separate ands. */
@@ -37,33 +38,41 @@ Effect *func_0020DDB8(u8 id);
 void func_0019A848(void);
 void func_00207688(s32 a, s32 b);
 
-void func_0019A9F8(Party *party) {
-    Field *info = func_001FCDD8();
-    u32 i;
-
-    for (i = 0; i < 4; i++) {
-        party->shown[i] = 0;
-        if (party->member[i] == 0xFF) {
-            continue;
-        }
-        if (party->hidden == 0) {
-            u8 *slot = &D_00237128[party->member[i]];
-            Model *model = func_001D5238(info->model[*slot][0]);
-
-            if (model != 0) {
-                Effect *effect;
-
-                model->bit0 = 0;
-                model->bit1 = 0;
-                model->bit6 = 0;
-                model->dirty = 1;
-                effect = func_0020DDB8(info->model[*slot][0]);
-                if (effect != 0) {
-                    effect->flags |= 8;
-                }
-            }
-        }
+void func_0019A9F8(Party *party)
+{
+  Field *info = func_001FCDD8();
+  s32 new_var;
+  u32 i;
+  int new_var2;
+  new_var2 = 0;
+  for (i = new_var2; i < 4; i++)
+  {
+    party->shown[i] = new_var2;
+    new_var = party->hidden;
+    if (party->member[i] == 0xFF)
+    {
+      continue;
     }
-    func_0019A848();
-    func_00207688(1, 0);
+    if (new_var == new_var2)
+    {
+      u8 *slot = &D_00237128[party->member[i]];
+      Model *model = func_001D5238(info->model[*slot][new_var2]);
+      if (model != new_var2)
+      {
+        Effect *effect;
+        model->bit0 = new_var2;
+        model->bit1 = new_var2;
+        model->bit6 = new_var2;
+        model->dirty = 1;
+        effect = func_0020DDB8(info->model[*slot][new_var2]);
+        if (effect != new_var2)
+        {
+          effect->flags |= 8;
+        }
+      }
+    }
+  }
+
+  func_0019A848();
+  func_00207688(1, new_var2);
 }

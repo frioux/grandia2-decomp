@@ -1,4 +1,4 @@
-/* parked, score 2315: the hex-dump loop keeps other registers */
+/* parked, score 2205: the hex-dump loop keeps other registers */
 #include "common.h"
 #include "field_debug.h"
 
@@ -39,7 +39,7 @@ void DebugMemoryPage(void) {
 
         for (q = p; q < p + 8; q++) {
             u8 byte = *q;
-            u32 high = byte >> 4;
+            s32 high = byte >> 4;
             s32 low = (s8)byte & 0xF;
             *s++ = ' ';
             if (high >= 10) {
