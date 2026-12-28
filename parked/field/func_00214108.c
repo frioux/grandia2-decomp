@@ -1,4 +1,5 @@
 /* score 885 - 1 instructions fewer than the disc, so the shape of the code differs */
+#pragma cc 991111-01
 #include "common.h"
 
 typedef struct  {

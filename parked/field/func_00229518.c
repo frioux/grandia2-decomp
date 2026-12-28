@@ -1,4 +1,5 @@
 /* score 9596 - near miss, registers or instruction order differ */
+#pragma nosched
 #include "common.h"
 
 extern s32 D_00239E28;

@@ -1,4 +1,5 @@
 /* score 8109 - compiling draft, structure and types not yet matched */
+#pragma nosched
 #include "common.h"
 
 extern s64 D_00245310;

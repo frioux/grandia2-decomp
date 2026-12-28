@@ -1,4 +1,5 @@
 /* score 3971 - the two vertex strip loops use separate field pointers in the original */
+#pragma nosched
 #include "common.h"
 
 typedef struct  {

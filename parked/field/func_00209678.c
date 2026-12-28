@@ -1,4 +1,5 @@
 /* score 285 - near miss, registers or instruction order differ */
+#pragma oldas
 #include "common.h"
 
 typedef struct  {

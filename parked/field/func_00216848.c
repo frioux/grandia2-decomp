@@ -1,4 +1,5 @@
 /* score 1460 - axis angle conversion branches and doubles placement */
+#pragma cc 991111-01
 #include "common.h"
 
 typedef struct  {

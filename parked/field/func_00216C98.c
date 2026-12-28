@@ -1,4 +1,5 @@
 /* score 925 - 5 instructions fewer than the disc, so the shape of the code differs */
+#pragma nosched
 #include "common.h"
 
 typedef struct {

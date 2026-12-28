@@ -1,3 +1,4 @@
+#pragma nosched
 // score 675: end is computed before the delay loop on disc and the loop test is i < 0x21000; register and order differences
 #include "common.h"
 
