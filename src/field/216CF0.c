@@ -1,4 +1,3 @@
-/* score 1430 - 10 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {
@@ -16,11 +15,15 @@ extern S216CF0 *func_00216FB0(S216CF0Obj *, s32);
 f32 func_00216CF0(S216CF0Obj *arg0, s32 arg1) {
     S216CF0 *e;
 
-    if (arg0 == 0 || (e = func_00216FB0(arg0, arg1)) == 0) {
+    if (arg0 == 0) {
+        return 0.0f;
+    }
+    e = func_00216FB0(arg0, arg1);
+    if (e == 0) {
         return 0.0f;
     }
     if (arg0->flags & 0x800) {
         return e->count - 2;
     }
-    return (e->count - 1) * 2.0f;
+    return e->count - 1;
 }
