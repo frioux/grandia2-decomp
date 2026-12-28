@@ -1,4 +1,4 @@
-/* Parked: score 105. */
+/* Parked: score 80. The order of the last stores and two registers differ. */
 #include "common.h"
 
 typedef struct  {
@@ -37,16 +37,8 @@ typedef struct  {
 } Unk16F940;
 extern Unk16F670 D_0016F670[];
 extern s32 D_00165DE8[];
-//{
 extern volatile Unk165DD0 D_00165DD0;
-//|
-extern Unk165DD0 D_00165DD0;
-//}
-//{
 extern volatile Unk16F940 D_0016F940;
-//|
-extern Unk16F940 D_0016F940;
-//}
 extern s32 D_0016F668;
 extern void func_00136438(void);
 
@@ -77,14 +69,12 @@ void func_001330D0(void) {
         D_00165DE8[i] = 0;
         e++;
     }
-//P
     D_00165DD0.unk14 = 128.0f;
     D_00165DD0.unk4 = 4;
-    D_0016F940.unk0 = 0;
+    D_00165DD0.unkC = 0;
     D_00165DD0.unk0 = 0.0f;
     D_0016F940.unk4 = 0;
     D_00165DD0.unk8 = 0;
-    D_00165DD0.unkC = 0;
+    D_0016F940.unk0 = 0;
     D_00165DD0.unk10 = 0;
-//E
 }

@@ -131,7 +131,7 @@ void func_00108AF0(void) {
             }
             while (0);
             p = &D_001655C8[0x14];
-            for (i = 7; i >= 0; i--, p++) {
+            for (i = 0; i < 8; i++, p++) {
                 if ((*p) != 0) {
                     *p = 0x1B;
                 }
