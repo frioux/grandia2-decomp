@@ -1,4 +1,4 @@
-/* Not matching yet: score 510. Differences left: the disc keeps 0x7C (not the
+/* Not matching yet: score 480. Differences left: the disc keeps 0x7C (not the
  * address of D_00236DF8) in s8, reloads `code` after storing it, and uses
  * other temporaries for the width sum. */
 #include "common.h"
@@ -72,23 +72,24 @@ void func_0019FE38(TextRender *render, s32 length) {
                     func_001A0908(code, render->stride, column + (row * 0xC), 0);
                 }
                 D_00236DF8[0] = func_0019EBB8(code);
+                c = 3;
                 if (D_00236DF8[0] == 0) {
                     width = left + right;
                     count += 2;
-                    if (((u32) (width + 3)) >= 0x1A) {
+                    if (((u32) (width + c)) >= 0x1A) {
                         column += 0x18;
                     } else {
-                        column = (column + 3) + width;
+                        column = (column + c) + width;
                     }
                 } else {
                     width = left + right;
                     do {
                     } while (0);
                     count++;
-                    if (((u32) (width + 3)) >= 0xE) {
+                    if (((u32) (width + c)) >= 0xE) {
                         column += 0xE;
                     } else {
-                        column = (column + 3) + width;
+                        column = (column + c) + width;
                     }
                 }
                 if ((p[0] == 0xD) && (p[1] == 7)) {
