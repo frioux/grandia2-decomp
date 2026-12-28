@@ -1,3 +1,4 @@
+/* Parked: score 60. Loads an actor's battle model; one record load is a slot later. */
 #include "common.h"
 
 typedef struct  {
@@ -28,17 +29,19 @@ void func_0014FCA0(BattleObject *object) {
     u8 *stream;
     u8 *next;
     u32 **textures;
+    short new_var;
     u32 *p;
     s32 *pack;
     switch (work->state) {
         case 1:
+            new_var = 0;
             if (ArchiveReadAsync(4, (((*record) - 1) * 16) | 2, 0) != 0) {
             stream = PackEntry(D_00161874[0], 0);
             work->unk0 = func_0010F748(&stream);
             work->unk4 = PackEntryCopy(D_00161874[0], 1);
             do {
             }
-            while (0);
+            while (new_var);
             D_001661A8 = 0;
             if ((*record) == 3) {
                 work->state++;
