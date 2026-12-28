@@ -1,111 +1,139 @@
-/* Parked: score 12716. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 1594. The glow, particles and flare of a skill; the first block loads the meshes in another order. */
 #include "common.h"
 
-extern s32 D_00161AC0;
-extern s32 D_0016C1A0;
-extern char D_001656E8[];
-extern s32 func_001191E8(void *, void *, f32, f32, f32, f32);
-extern s32 func_00121A68(s32, f32, f32, f32);
-extern s32 func_00121AB0(s32, f32);
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+typedef struct  {
+    f32 r;
+    f32 g;
+    f32 b;
+    f32 a;
+} Color;
+typedef struct  {
+    f32 width;
+    f32 height;
+    s32 unk8;
+    s32 unkC;
+    u8 unk10[0x10];
+} Glyph;
+typedef struct  {
+    u8 unk0[8];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 unk14[4];
+    s32 texture;
+} Mesh;
+typedef struct  {
+    u8 unk0[0x80];
+    Vec position;
+} Actor;
+typedef struct  {
+    u8 unk0[0x20];
+    Vec position;
+} Camera;
+typedef struct  {
+    u8 unk0[0xC];
+    f32 size;
+    s32 texture;
+    s32 time;
+    s32 sound;
+    Vec points[32];
+    u8 unk19C[8];
+    void *model;
+    void *image;
+    f32 flare;
+} Effect;
+typedef struct  {
+    u8 unk0[0x20];
+} Sprite;
+extern u8 D_00161AC0[];
+extern Sprite D_0016C1A0;
+extern Camera D_001656E8;
+extern void func_001191E8(Glyph *, Sprite *, f32, f32, f32, f32);
+extern void func_00121A68(s32, f32, f32, f32);
+extern void func_00121AB0(s32, f32);
 
-void func_0015ED00(void *arg0, void *arg1) {
-    u8 sp[80];
-    f32 sp10;
-    f32 sp14;
-    s32 sp18;
-    s32 sp1C;
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    s32 sp40;
-    s32 (*temp_a0_2)(s32, s32, s32, s32);
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f12;
-    f32 temp_f12_2;
-    f32 temp_f1;
-    f32 temp_f21;
-    f32 temp_f21_2;
-    s32 temp_v1_2;
-    u8 *temp_a0;
-    u8 *temp_v1;
-    u8 *var_fp;
-    var_fp = arg0 + 0x1C;
-    temp_f21 = ((*((f32 (**)()) 0x100598))((s32) (((f32) (*((s32 *) (((u8 *) arg0) + 0x14)))) * 682.6667f)) * 0.2f) + 0.8f;
-    sp40 = 0x1F;
-    temp_f21_2 = temp_f21 * (*((f32 *) (((u8 *) arg0) + 0xC)));
-    (*((s32 (**)()) 0x100A14))(*((s32 **) 0x17096C));
-    temp_f1 = *((f32 *) (((u8 *) arg1) + 0x80));
-    temp_a0 = *((void **) 0x170970);
-    temp_v1 = *((void **) 0x170968);
-    *((f32 *) (((u8 *) temp_a0) + 8)) = temp_f1;
-    *((f32 *) (((u8 *) temp_v1) + 8)) = temp_f1;
-    *((f32 *) (((u8 *) temp_a0) + 0xC)) = 0.02f;
-    *((f32 *) (((u8 *) temp_v1) + 0xC)) = 0.02f;
-    temp_f0 = *((f32 *) (((u8 *) arg1) + 0x88));
-    *((s32 *) (((u8 *) temp_v1) + 0x18)) = (s32) (*((s32 *) (((u8 *) arg0) + 0x10)));
-    *((f32 *) (((u8 *) temp_a0) + 0x10)) = temp_f0;
-    *((f32 *) (((u8 *) temp_v1) + 0x10)) = temp_f0;
-    (*((s32 (**)()) 0x1004DC))(temp_a0, 0x3F800000, 0x3F800000, 0x3F800000);
-    (*((s32 (**)()) 0x1004E0))(0.0f, temp_f21_2);
-    temp_a0_2 = *((s32 (**)()) 0x1004D8);
-    temp_a0_2(temp_a0_2, 0, 0, 0x3F800000);
-    (*((s32 (**)()) 0x100594))(0x120);
-    (*((s32 (**)()) 0x100980))(sp, temp_f21_2 - 1.0f, 0.0f, 0.0f, 0.0f);
-    (*((s32 (**)()) 0x100478))();
-    (*((s32 (**)()) 0x100594))(0x100);
-    (*((s32 (**)()) 0x100980))(sp, 1.0f, 1.0f, 1.0f, 1.0f);
-    (*((s32 (**)()) 0x1004E0))(temp_f21_2, 0.0f);
-    (*((s32 (**)()) 0x100478))(*((s32 *) 0x170970));
-    func_00121A68(*((s32 *) (((u8 *) arg0) + 0x18)), *((f32 *) (((u8 *) arg1) + 0x80)), 0.0f, *((f32 *) (((u8 *) arg1) + 0x88)));
-    func_00121AB0(*((s32 *) (((u8 *) arg0) + 0x18)), temp_f21_2);
-    (*((s32 (**)()) 0x100588))(0, 8);
-    (*((s32 (**)()) 0x100588))(1, 0xA);
-    (*((s32 (**)()) 0x100A14))(&D_00161AC0);
-    (*((s32 (**)()) 0x100884))(1);
-    (*((s32 (**)()) 0x1009F4))(2, 0xFFFFFFFF);
-    sp18 = 0;
-    sp1C = 0;
+void func_0015ED00(Effect *effect, Actor *target) {
+    Vec *point = effect->points;
+    Color color;
+    Glyph glyph;
+    Vec direction;
+    s32 i;
+    f32 size = ((((f32 (*)()) (*((s32 *) 0x100598)))((s32) (effect->time * 682.66669f), 0) * 0.2f) + 0.8f) * effect->size;
+    Mesh *a;
+    Mesh *b;
+    i = 0x1F;
+    ((void (*)(void *)) (*((s32 *) 0x100A14)))(*((void **) 0x17096C));
+    a = *((Mesh **) 0x170970);
+    b = *((Mesh **) 0x170968);
+    a->x = (b->x = target->position.x);
+    a->y = (b->y = 0.02f);
+    b->texture = effect->texture;
+    a->z = (b->z = target->position.z);
+    ((void (*)(Mesh *, f32, f32, f32)) (*((s32 *) 0x1004DC)))(a, 1.0f, 1.0f, 1.0f);
+    ((void (*)(f32, f32)) (*((s32 *) 0x1004E0)))(0.0f, size);
+    ((void (*)(f32, f32, f32)) (*((s32 *) 0x1004D8)))(0.0f, 0.0f, 1.0f);
+    ((void (*)(s32)) (*((s32 *) 0x100594)))(0x120);
+    color.g = (color.b = (color.a = 0.0f));
+    color.r = size - 1.0f;
+    ((void (*)(Color *)) (*((s32 *) 0x100980)))(&color);
+    ((s32 (*)()) (*((s32 *) 0x100478)))();
+    ((void (*)(s32)) (*((s32 *) 0x100594)))(0x100);
+    color.r = 1.0f;
+    color.b = 1.0f;
+    color.g = 1.0f;
+    color.a = 1.0f;
+    ((void (*)(Color *)) (*((s32 *) 0x100980)))(&color);
+    ((void (*)(f32, f32)) (*((s32 *) 0x1004E0)))(size, 0.0f);
+    ((void (*)()) (*((s32 *) 0x100478)))();
+    func_00121A68(effect->sound, target->position.x, 0.0f, target->position.z);
+    func_00121AB0(effect->sound, size);
+    ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
+    ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 0xA);
+    ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_00161AC0);
+    ((s32 (*)(s32)) (*((s32 *) 0x100884)))(1);
+    glyph.unk8 = 0;
+    glyph.unkC = 0;
+    ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(2, 0xFFFFFFFF);
     do {
-        temp_f0_2 = *((f32 *) (((u8 *) var_fp) + 4));
-        if (temp_f0_2 < 320.0f) {
-            if (!(temp_f0_2 > 120.0f)) {
-                sp10 = 1.0f;
-                sp14 = 1.0f;
+        if (point->y < 320.0f) {
+            if (point->y > 120.0f) {
+                glyph.height = (glyph.width = (320.0f - point->y) * 0.005f);
             } else {
-                temp_f0_3 = (320.0f - temp_f0_2) * 0.005f;
-                sp10 = temp_f0_3;
-                sp14 = temp_f0_3;
+                glyph.height = 1.0f;
+                glyph.width = 1.0f;
             }
-            func_001191E8(&sp10, &D_0016C1A0, *((f32 *) (((u8 *) var_fp) + 0)), *((f32 *) (((u8 *) var_fp) + 4)), *((f32 *) (((u8 *) var_fp) + 8)), 0.0f);
+            func_001191E8(&glyph, &D_0016C1A0, point->x, point->y, point->z, 0.0f);
         }
-        var_fp += 0xC;
-        temp_v1_2 = sp40 - 1;
-        sp40 = temp_v1_2;
+        point++;
     }
-    while (temp_v1_2 >= 0);
-    (*((s32 (**)()) 0x100880))();
-    if ((*((f32 *) (((u8 *) arg0) + 0x1AC))) > 0.0f) {
-        (*((s32 (**)()) 0x100A14))(*((s32 **) (((u8 *) arg0) + 0x1A8)));
-        (*((s32 (**)()) 0x1004E8))(3);
-        (*((s32 (**)()) 0x1004FC))(1, 0);
-        (*((s32 (**)()) 0x1004E4))(0, 0, 0);
-        sp30 = (*((f32 *) (((u8 *) arg1) + 0x80))) - (*((f32 *) (((u8 *) D_001656E8) + 0x20)));
-        sp34 = (*((f32 *) (((u8 *) arg1) + 0x84))) - (*((f32 *) (((u8 *) D_001656E8) + 0x24)));
-        sp38 = (*((f32 *) (((u8 *) arg1) + 0x88))) - (*((f32 *) (((u8 *) D_001656E8) + 0x28)));
-        (*((s32 (**)()) 0x100AA4))(&sp30);
-        temp_f12 = ((*((f32 *) (((u8 *) arg0) + 0x1AC))) * (*((f32 *) (((u8 *) arg0) + 0xC)))) * 0.5f;
-        (*((s32 (**)()) 0x1004EC))(2, temp_f12, temp_f12, temp_f12);
-        (*((s32 (**)()) 0x1004F4))(2, (*((f32 *) (((u8 *) arg1) + 0x80))) + (sp30 * 4096.0f), (*((f32 *) (((u8 *) arg1) + 0x84))) + (sp34 * 4096.0f), (*((f32 *) (((u8 *) arg1) + 0x88))) + (sp38 * 4096.0f));
-        (*((s32 (**)()) 0x1004F8))(2, 0x46000000, 0x46000000);
-        (*((s32 (**)()) 0x1004FC))(2, 1);
-        temp_f12_2 = ((*((f32 *) (((u8 *) arg0) + 0x1AC))) * (*((f32 *) (((u8 *) arg0) + 0xC)))) * 0.5f;
-        (*((s32 (**)()) 0x1004EC))(3, temp_f12_2, temp_f12_2, temp_f12_2);
-        (*((s32 (**)()) 0x1004F4))(3, (*((f32 *) (((u8 *) arg1) + 0x80))) - (sp30 * 4096.0f), (*((f32 *) (((u8 *) arg1) + 0x84))) - (sp34 * 4096.0f), (*((f32 *) (((u8 *) arg1) + 0x88))) - (sp38 * 4096.0f));
-        (*((s32 (**)()) 0x1004F8))(3, 0x46000000, 0x46000000);
-        (*((s32 (**)()) 0x1004FC))(3, 1);
-        (*((s32 (**)()) 0x1004F0))();
-        (*((s32 (**)()) 0x100490))(*((s32 *) (((u8 *) arg0) + 0x1A4)));
+    while ((--i) >= 0);
+    ((void (*)(void)) (*((s32 *) 0x100880)))();
+    if (effect->flare > 0.0f) {
+        f32 half;
+        ((void (*)(void *)) (*((s32 *) 0x100A14)))(effect->image);
+        ((void (*)(s32)) (*((s32 *) 0x1004E8)))(3);
+        ((void (*)(s32, s32)) (*((s32 *) 0x1004FC)))(1, 0);
+        ((void (*)(f32, f32, f32)) (*((s32 *) 0x1004E4)))(0.0f, 0.0f, 0.0f);
+        direction.x = target->position.x - D_001656E8.position.x;
+        direction.y = target->position.y - D_001656E8.position.y;
+        direction.z = target->position.z - D_001656E8.position.z;
+        ((void (*)(Vec *)) (*((s32 *) 0x100AA4)))(&direction);
+        half = (effect->flare * effect->size) * 0.5f;
+        ((void (*)(s32, f32, f32, f32)) (*((s32 *) 0x1004EC)))(2, half, half, half);
+        ((void (*)(s32, f32, f32, f32)) (*((s32 *) 0x1004F4)))(2, target->position.x + (direction.x * 4096.0f), target->position.y + (direction.y * 4096.0f), target->position.z + (direction.z * 4096.0f));
+        ((void (*)(s32, f32, f32)) (*((s32 *) 0x1004F8)))(2, 8192.0f, 8192.0f);
+        ((void (*)(s32, s32)) (*((s32 *) 0x1004FC)))(2, 1);
+        half = (effect->flare * effect->size) * 0.5f;
+        ((void (*)(s32, f32, f32, f32)) (*((s32 *) 0x1004EC)))(3, half, half, half);
+        ((void (*)(s32, f32, f32, f32)) (*((s32 *) 0x1004F4)))(3, target->position.x - (direction.x * 4096.0f), target->position.y - (direction.y * 4096.0f), target->position.z - (direction.z * 4096.0f));
+        ((void (*)(s32, f32, f32)) (*((s32 *) 0x1004F8)))(3, 8192.0f, 8192.0f);
+        ((void (*)(s32, s32)) (*((s32 *) 0x1004FC)))(3, 1);
+        ((void (*)(void)) (*((s32 *) 0x1004F0)))();
+        ((void (*)(void *)) (*((s32 *) 0x100490)))(effect->model);
     }
 }
