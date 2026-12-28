@@ -1623,7 +1623,7 @@ class Decompiler:
         cases, default, finished = {}, None, i
         # each path of the tree knows what the value can still be: [low, high)
         paths = [(start, None, None)]
-        ranges, ends = [], []
+        ranges, ends, jumps = [], [], []
         constants = {r: e.a[0] for r, e in state.reg.items() if e.kind == "k"}
         while paths:
             p, low, high = paths.pop(0)
@@ -1671,12 +1671,23 @@ class Decompiler:
                     p += 2
                 elif op in ("b", "j"):
                     ends.append((self.target(p), low, high))
+                    jumps.append(p)
                     finished = max(finished, p + 2)
                     break
                 else:
                     return None
         # the default is where the values without limits go
         open_ends = {goal for goal, low, high in ends + ranges if low is None or high is None}
+        if len(open_ends) == 2:
+            # a default that only breaks: reached by a jump, or walked through
+            for body in list(open_ends):
+                if ins[body][1] == "b" and self.target(body) in open_ends:
+                    other = self.target(body)
+                    ends = [(body if goal == other else goal, low, high) for goal, low, high in ends]
+                    ranges = [(body if goal == other else goal, low, high) for goal, low, high in ranges]
+                    open_ends = {body}
+                    finished = max([p + 2 for p in jumps if p != body], default=i)
+                    break
         if len(open_ends) > 1:
             return None
         default = open_ends.pop() if open_ends else ends[0][0] if ends else None
