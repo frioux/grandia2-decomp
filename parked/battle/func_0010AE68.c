@@ -1,5 +1,6 @@
-/* Parked: score 120 (levers). */
+/* Parked: score 65, the mflo of the size is not moved into the delay slot the same way. */
 #include "common.h"
+#pragma oldas
 #include "battle.h"
 
 typedef struct {
@@ -14,7 +15,7 @@ typedef struct {
 } List10AE68;
 
 void func_0010AE68(List10AE68 *list, s32 count) {
-    list->items = ((void *(**)()) 0x1017A8)[0](count * (sizeof(Item10AE68)), count, 0);
+    list->items = ((void *(**)()) 0x1017A8)[0](count * (sizeof(Item10AE68)));
     list->order = ((void *(**)(s32)) 0x1017A8)[0](count * 4);
     list->count = count;
     list->used = 0;

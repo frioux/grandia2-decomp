@@ -1,4 +1,5 @@
 #include "common.h"
+#pragma oldas
 
 typedef struct {
     u8 pad0[0x30];
