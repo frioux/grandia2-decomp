@@ -1,4 +1,5 @@
-/* Parked: score 405. */
+/* Parked: score 315. */
+#pragma nosched
 #include "common.h"
 
 extern u8 *D_0018BA8C;

@@ -238,7 +238,11 @@ def analyse():
             key = group_key(m, offset, size, mine, tables)
             canonical = keys.setdefault(key, m.base + offset)
             group = groups.setdefault(canonical, {"size": size, "instances": [], "module": m.number,
-                                                  "tables": [m.base + t for t in mine]})
+                                                  "tables": [m.base + t for t in mine],
+                                                # the doubles it loads (`ld`)
+                                                "doubles": [m.base + m.relocs[i][1]
+                                                            for i in range(offset // 4, (offset + size) // 4)
+                                                            if i in m.relocs and m.words[i] >> 26 == 0x37]})
             refs = [m.base + m.relocs[i][1] for i in range(offset // 4, (offset + size) // 4) if i in m.relocs]
             group["instances"].append([m.number, offset, refs])
     return modules, groups
@@ -375,11 +379,11 @@ def split():
     (ASM / "data/jtbl.rodata.s").write_text("".join(tables))
     index = {"libgcc": find_libgcc(modules, groups),
              "modules": {m.number: [m.base, 4 * len(m.words)] for m in modules},
-             "functions": {f"{a:08X}": {k: g[k] for k in ("size", "instances", "tables", "module")}
+             "functions": {f"{a:08X}": {k: g[k] for k in ("size", "instances", "tables", "doubles", "module")}
                            for a, g in sorted(groups.items())}}
     INDEX.write_text(json.dumps(index))
     # for g2cc: where, modulo 16, each function's jump tables are
-    SKEWS.write_text("".join(f"{a} {min(f['tables']) % 16}\n" for a, f in index["functions"].items() if f["tables"]))
+    SKEWS.write_text("".join(f"{a} {skew_of(f)}\n" for a, f in index["functions"].items() if f["tables"]))
     total = sum(g["size"] for g in groups.values())
     copies = sum(g["size"] * len(g["instances"]) for g in groups.values())
     print(f"modules: {len(modules)} modules, {len(groups)} different functions ({total} bytes), "
@@ -400,12 +404,19 @@ def aliases(found=None):
             for a, g in found["functions"].items() for m, o, _ in g["instances"]}
 
 
+def skew_of(group):
+    """Where, modulo 16, the function's .rodata starts: its constants come
+    ahead of its jump tables, padded to 16."""
+    first = min(group["tables"])
+    constants = [r for r in group.get("doubles", []) if first - 0x100 <= r < first]
+    return min(constants, default=first) % 16
+
+
 def skew(stem):
-    """Where, modulo 16, the module has the function's jump tables."""
     if not INDEX.exists():
         return 0
-    tables = index()["functions"].get(stem, {}).get("tables")
-    return min(tables) % 16 if tables else 0
+    group = index()["functions"].get(stem, {})
+    return skew_of(group) if group.get("tables") else 0
 
 
 class Disc:

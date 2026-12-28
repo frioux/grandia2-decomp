@@ -1,5 +1,6 @@
-// Parked: score 120. Only the delay slot of the first allocation differs.
 #include "common.h"
+#pragma oldas
+
 
 typedef struct {
     u32 *clut;

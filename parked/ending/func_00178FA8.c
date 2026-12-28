@@ -1,4 +1,5 @@
-// Parked: score 815. The wait loop of the first read keeps the handle in another register.
+// Parked: score 755. The wait loop of the first read keeps the handle in another register.
+#pragma oldas
 #include "common.h"
 
 typedef struct  {
