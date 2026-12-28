@@ -1,4 +1,3 @@
-/* score 3170 (1296 bytes, disc 1260); o0.py's reading, not yet hand-finished */
 #include "common.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
@@ -13,7 +12,7 @@ extern u8 D_00108368[];
 void func_012008A0(s32 a0) {
     s32 v4;
     f32 v8;
-    s32 vC;
+    f32 *vC;
     s32 v10;
     s32 v14;
     if (*(s32 *)(*(s32 *)D_0010833C) == 12) {
@@ -51,14 +50,19 @@ void func_012008A0(s32 a0) {
                 }
                 if (*(s32 *)v4 == 3) break;
                 if (!((*(s32 *)(*(s32 *)D_00108368) != 128) || (M(s32, a0, 0x48) < 64))) {
-                    vC = (*(s32 (**)(s32, s32))D_00108114)(M(s32, a0, 0x58), 1);
-                    vC = (vC + 4);
-                    vC = (vC + 4);
-                    vC = (v4 + 12);
-                    vC = (vC + 4);
-                    vC = (vC + 4);
-                    v8 = ((((*(f32 *)vC - *(f32 *)vC) * (*(f32 *)vC - *(f32 *)vC)) + ((*(f32 *)vC - *(f32 *)vC) * (*(f32 *)vC - *(f32 *)vC))) + ((*(f32 *)vC - *(f32 *)vC) * (*(f32 *)vC - *(f32 *)vC)));
-                    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+                    {
+                        register f32 x, y, z;
+                        vC = (f32 *)(*(s32 (**)(s32, s32))D_00108114)(M(s32, a0, 0x58), 1);
+                        x = *vC++;
+                        y = *vC++;
+                        z = *(f32 *)vC;
+                        vC = (f32 *)(v4 + 12);
+                        x -= *vC++;
+                        y -= *vC++;
+                        z -= *(f32 *)vC;
+                        v8 = x * x + y * y + z * z;
+                    }
+                    vC = (f32 *)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
                     if ((M(f32, vC, 0x70) * M(f32, vC, 0x70)) > v8) {
                         v10 = M(s32, a0, 0x48);
                         v14 = M(s32, a0, 0x74);
