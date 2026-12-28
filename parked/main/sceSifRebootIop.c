@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 990 */
+/* score 970 */
 #include "common.h"
 s32 printf(const char *, ...);
 void func_002A7400(void);

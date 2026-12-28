@@ -1,4 +1,4 @@
-/* score 1875: the first search of the fog table is shaped differently. */
+/* score 5090: the first search of the fog table is shaped differently. */
 #include "common.h"
 
 extern f32 D_0040C050[];
@@ -79,7 +79,7 @@ done:
     }
     packet[0] = 0x1000000000008001UL;
     packet[1] = 0xE;
-    ((u32 *) packet)[4] = D_002E716C;
     packet[3] = 0x3D;
+    ((u32 *) packet)[4] = D_002E716C;
     func_002610E8(packet, 2);
 }

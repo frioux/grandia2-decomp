@@ -1,4 +1,4 @@
-/* levers best, score 330. */
+/* levers best, score 130. */
 #include "common.h"
 
 void func_00251D88(u8 *dst, const u8 *src) {

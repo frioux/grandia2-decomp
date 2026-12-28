@@ -1,4 +1,4 @@
-/* score 905: newlib string routine with R5900 quadword instructions; the order of the set-up differs. */
+/* score 910: newlib string routine with R5900 quadword instructions; the order of the set-up differs. */
 #include "common.h"
 
 void *memset(void *m, s32 c, u32 n) {

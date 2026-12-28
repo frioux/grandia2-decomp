@@ -1,4 +1,4 @@
-/* permuter best, score 160: the quaternion matrix; multiply order and registers differ. */
+/* permuter best, score 155: the quaternion matrix; multiply order and registers differ. */
 #include "common.h"
 
 typedef struct  {

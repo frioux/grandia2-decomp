@@ -1,4 +1,4 @@
-/* score 256, 10 rows differ: 332 bytes against the disc's 340. */
+/* score 5, 10 rows differ: 332 bytes against the disc's 340. */
 #include "common.h"
 
 typedef struct M {

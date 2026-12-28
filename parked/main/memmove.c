@@ -1,5 +1,5 @@
 /* Third-party library code (newlib): see THIRD_PARTY.md. */
-/* score 2645: the counting loops are set up differently. */
+/* score 2165: the counting loops are set up differently. */
 #include "common.h"
 
 typedef unsigned int u128 __attribute__((mode(TI)));

@@ -1,6 +1,7 @@
-/* score 3800: the disc's code also works 16 bytes at a time with MMI instructions. */
+/* score 3765: the disc's code also works 16 bytes at a time with MMI instructions. */
 /* Third-party library code (newlib): see THIRD_PARTY.md. */
 #include "common.h"
+#pragma nosched
 
 #define UNALIGNED(x) ((u32)(x) & 7)
 #define DETECTNULL(x) (((x) - 0x0101010101010101ULL) & ~(x) & 0x8080808080808080ULL)

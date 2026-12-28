@@ -1,8 +1,8 @@
-/* score 2580: same size, the saved registers and extra copies of an address differ. */
+/* score 2235: same size, the saved registers and extra copies of an address differ. */
 #include "common.h"
 
 typedef struct  {
-    s32 id;
+    u32 id;
     u32 page;
     u8 pad8[0x10];
     s32 unk18;

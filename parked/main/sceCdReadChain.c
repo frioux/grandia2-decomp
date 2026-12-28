@@ -1,9 +1,9 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 3515 */
+/* score 3210 */
 #include "common.h"
 
 typedef struct {
-    u32 lbn;
+    s16 lbn;
 } sceCdRChain;
 typedef struct {
     u32 header[9];
@@ -52,8 +52,8 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
         printf(D_00400308);
     }
     for (i = 0; tag->lbn != 0xFFFFFFFF;) {
-        D_01146940[i] = tag->lbn;
         i++;
+        D_01146940[i] = tag->lbn;
         tag = (sceCdRChain *)((u32 *)tag + 1);
         if (i >= 0xC0) {
             break;

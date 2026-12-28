@@ -1,4 +1,4 @@
-/* score 355: the delay slot of the last case test, and the padding of the hang loop that follows from it. */
+/* score 670: the delay slot of the last case test, and the padding of the hang loop that follows from it. */
 #include "common.h"
 /* G: 8 */
 
