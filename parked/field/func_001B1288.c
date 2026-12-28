@@ -28,7 +28,7 @@ typedef struct {
     s32 line;
 } MenuState;
 
-#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
 
 extern Layout D_002405F8;
 extern Icons D_002406C0;

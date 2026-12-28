@@ -13,7 +13,7 @@ typedef struct {
     u8 unk28[0x44];
 } Member;
 
-#define sysMemcpy (((void *(**)(void *, void *, s32))0x1019A0)[0])
+#define sysMemcpy (((s32 (**)(void *, void *, s32))0x1019A0)[0])
 
 extern Member *D_0023A360;
 extern NJS_TEXLIST D_002397D0;

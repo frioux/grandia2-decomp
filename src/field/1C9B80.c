@@ -1,4 +1,3 @@
-/* Score 1400: 8 instructions longer than the disc. */
 #include "common.h"
 
 typedef struct {
@@ -13,7 +12,7 @@ typedef struct {
 } Member001C9B80;
 
 typedef struct {
-    struct {
+    struct Slot001C9B80 {
         s8 unk0;
         s8 value;
         s8 unk2[2];
@@ -29,31 +28,25 @@ s32 func_001C9B80(s32 member) {
     s32 total;
     s32 i;
 
-//{
-    item = D_0023A368[member].item;
-    if (item == 0xFFFFFFFF) {
-        return -1;
-    }
-    rows += ((Item001C9B80 *)((u8 *)D_0023A368 + item))->kind;
-//|
-    member = D_0023A368[member].item;
-    if (member == 0xFFFFFFFF) {
-        return -1;
-    }
-    rows += ((Item001C9B80 *)((u8 *)D_0023A368 + member))->kind;
-//|
     {
-        u8 *base = (u8 *)D_0023A368;
-        item = ((Member001C9B80 *)base)[member].item;
+        Member001C9B80 *entry;
+        u8 *data;
+        Item001C9B80 *it;
+
+        entry = &D_0023A368[member];
+        data = (u8 *)D_0023A368;
+        item = entry->item;
         if (item == 0xFFFFFFFF) {
             return -1;
         }
-        rows += ((Item001C9B80 *)(base + item))->kind;
+        total = 0;
+        it = (Item001C9B80 *)(data - (-item));
+        rows += it->kind;
     }
-//}
-    total = 0;
     for (i = 0; i < 18; i++) {
-        total += rows->slots[i].value;
+        struct Slot001C9B80 *slot = &rows->slots[i];
+
+        total += slot->value;
     }
     return total;
 }

@@ -78,11 +78,9 @@ inline static void SetWindow(MenuWindow *window, f32 y, s32 width, s32 height, f
 
 void func_001BFE08(void) {
     MovingWindow *panel = D_0023848C;
-    //P
     s32 first = 0;
     s32 count = 0;
     s32 i;
-    //E
     for (i = 0; i < 8; i++, panel++) {
         panel->window.unk0 = 0;
     }
@@ -124,27 +122,12 @@ void func_001BFE08(void) {
             break;
     }
     for (i = 0; i < count; i++, panel++) {
-        //P
         panel->window.unk0 = 2;
         panel->window.pri = -32.0f;
         panel->window.alpha = 0.0f;
-        //E
-        //{
-        SetWindow(&panel->window, D_002423B0[first + i].y, D_002423B0[first + i].width, D_002423B0[first + i].height, D_002423B0[first + i].x);
-        //|
-        {
-            MenuWindow *w = &D_002423B0[first + i];
-
-            SetWindow(&panel->window, w->y, w->width, w->height, w->x);
-        }
-        //|
-        panel->window.width = D_002423B0[first + i].width;
-        panel->window.height = D_002423B0[first + i].height;
-        panel->window.x = D_002423B0[first + i].x;
-        panel->window.y = D_002423B0[first + i].y;
-        //}
         panel->dx = 0.0f;
         panel->dy = 0.0f;
+        SetWindow(&panel->window, D_002423B0[first + i].y, D_002423B0[first + i].width, D_002423B0[first + i].height, D_002423B0[first + i].x);
         panel->frames = 0;
     }
 }

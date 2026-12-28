@@ -50,7 +50,7 @@ static inline void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) 
 }
 
 #define njSetConstantMaterial (*(void (**)(Argb *))0x100980)
-#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
 
 extern NJS_TEXANIM D_00240F80;
 extern Panel D_00237978[];
