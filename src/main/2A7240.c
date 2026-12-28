@@ -95,25 +95,24 @@ u32 sceSifSendCmd(u32, void *, s32, void *, void *, s32);
 s32 SifGetReg(u32);
 void SifSetReg(u32, s32);
 
-inline static void disable(void) {
+static inline void disable(void) {
     u32 status;
     do {
-        asm volatile("di");
-        asm volatile("sync.p");
-        asm volatile("mfc0 %0, $12" : "=r"(status));
-    }
-    while (status & 0x10000);
+        __asm__ volatile("di");
+        __asm__ volatile("sync.p");
+        __asm__ volatile("mfc0 %0, $12" : "=r"(status));
+    } while (status & 0x10000);
 }
 
 void sceSifInitRpc(s32 mode) {
     u8 *table;
     disable();
     if (D_003FA740 != 0) {
-        asm volatile("ei");
+        __asm__ volatile("ei");
         return;
     }
     D_003FA740 = 1;
-    asm volatile("ei");
+    __asm__ volatile("ei");
     func_002A6B58();
     disable();
     table = D_114A040;
@@ -131,7 +130,7 @@ void sceSifInitRpc(s32 mode) {
     sceSifAddCmdHandler(0x80000009, _request_bind, &_sceSifRpcData);
     sceSifAddCmdHandler(0x8000000A, _request_call, &_sceSifRpcData);
     sceSifAddCmdHandler(0x8000000C, _request_rdata, &_sceSifRpcData);
-    asm volatile("ei");
+    __asm__ volatile("ei");
     if (SifGetReg(0x80000002) != 0) {
         return;
     }
