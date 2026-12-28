@@ -2,7 +2,7 @@
 
 extern u16 D_002397EC;
 extern void func_00186738(void);
-extern void func_00186F10(void);
+extern void DebugItemInput(void);
 extern void func_00187920(void);
 
 void func_00188B48(void) {
@@ -15,7 +15,7 @@ void func_00188B48(void) {
     case 0x110:
     case 0x120:
     case 0x130:
-        func_00186F10();
+        DebugItemInput();
         break;
     case 0x3000:
     case 0x3100:

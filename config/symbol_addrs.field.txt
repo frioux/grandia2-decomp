@@ -661,3 +661,8 @@ sEffectCursorLine = 0x0023662C;
 ProfileSetOn = 0x0021A548; // the debug menu's Calc Profile
 ProfileIsOn = 0x0021A558;
 MdtVersion = 0x001FEFD0; // the debug menu's MDT Ver
+
+DebugItemInput = 0x00186F10; // the menu's item page with the debug buttons, picks an item and changes how many the save has
+DebugItemPage = 0x001870B0; // the item file's record by the labels it prints
+gDebugItem = 0x00236B64;
+gDebugItemView = 0x00246610; // whether the use data or the equipment data is shown
