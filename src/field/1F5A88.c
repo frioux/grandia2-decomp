@@ -1,5 +1,5 @@
-/* near: the empty-pool path stores before jr on the disc, ours in its slot. */
 #include "common.h"
+#pragma oldas
 
 typedef struct {
     s32 used;
