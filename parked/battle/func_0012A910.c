@@ -1,4 +1,4 @@
-/* Parked: score 910. Where a light aimed at an object points; prologue order and saved registers differ. */
+/* Parked: score 1485. Where a light aimed at an object points; prologue order and saved registers differ. */
 #include "common.h"
 
 typedef struct  {
@@ -31,7 +31,6 @@ void func_0012A910(Object0012A910 *object, Light0012A910 *light) {
     s32 high;
     s32 n;
     f32 top;
-    u8 temp_new;
     do {
     }
     while (0);
@@ -79,8 +78,7 @@ void func_0012A910(Object0012A910 *object, Light0012A910 *light) {
         }
     }
     light->yaw = ((facing + low) - 0x1000) & 0xFFFF;
-    temp_new = ((high - low) & 0xFFFF) + 0x2000;
-    light->spread = temp_new;
+    light->spread = ((high - low) & 0xFFFF) + 0x2000;
     direction[0] = object->x;
     direction[1] = (object->y + top) + 300.0f;
     direction[2] = object->z;

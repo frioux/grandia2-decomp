@@ -1,4 +1,4 @@
-/* Parked: score 1216. The four-vertex form of the sprite draw; saved registers of the position differ. */
+/* Parked: score 1636. The four-vertex form of the sprite draw; saved registers of the position differ. */
 #include "common.h"
 
 typedef struct  {
@@ -56,7 +56,7 @@ void func_001198A0(Sprite001198A0 *sprite, Frame001198A0 *frame, f32 x, f32 y, f
     uv[3] = 0.0f;
     distance = (*((f32 (**)(f32)) 0x101994))(func_0015F768(rect, rect));
     func_0010D310(rect);
-    func_0010D310(uv, frame);
+    func_0010D310(uv);
     facing = func_0015F768(rect, uv);
     if (facing <= 0.0f) {
         return;

@@ -1,4 +1,4 @@
-/* Parked: score 1414. Loads a battle's stage; D_001655C8 is kept in another register and the stack differs. */
+/* Parked: score 2805. Loads a battle's stage; D_001655C8 is kept in another register and the stack differs. */
 #include "common.h"
 
 typedef struct  {
@@ -51,7 +51,7 @@ extern void func_0012BC50(void);
 
 void func_0012AFA0(void) {
     struct  {
-        s32 first[0x0];
+        s32 first[4];
         s32 *cursor;
         s32 second[3];
     } work;
@@ -66,7 +66,7 @@ void func_0012AFA0(void) {
         D_001655C8.set = 1;
     }
     if (D_00161800 == 0) {
-        if (!ArchiveRead(7, D_001655C8.set, D_00161878, found)) {
+        if (!ArchiveRead(7, D_001655C8.set, D_00161878)) {
             return;
         }
     }
