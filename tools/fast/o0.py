@@ -1491,6 +1491,13 @@ class Decompiler:
             value = E("?:", condition, k, K(0), t="s32", seq=condition.seq)
             state.write(ins[start][2][0], E("bin", "+", old, value, t=old.t, seq=old.seq))
             return goal
+        if goal == start + 1 and goal <= end and ins[start][1] == "neg.s" and ins[start][2][0] == ins[start][2][1] \
+                and (old := state.reg.get(ins[start][2][0])) is not None and old.kind != "call":
+            # c ? v : -v, with v worked out before the test
+            condition = self.jump_condition(state, i)
+            value = E("?:", condition, old, E("un", "-", old, t="f32", seq=old.seq), t="f32", seq=condition.seq)
+            state.write(ins[start][2][0], value)
+            return goal
         if not start < goal < end:
             return None
         jump_at = goal - 1
