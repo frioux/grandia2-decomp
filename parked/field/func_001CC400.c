@@ -1,279 +1,287 @@
-/* Score 11525: m2c draft, only repaired until it compiles. Types and control
-   flow are not worked out yet. */
+/* Score 1255: walks the party along the leader's trail. Structure matches; the
+ * registers of dx/dz and of the two loop counters, and a few orderings,
+ * differ. */
 #include "common.h"
 
-#define M2C_FIELD(base, type, offset) (*(type)((u8 *)(base) + (offset)))
-#define M2C_UNK s32
-#define M2C_ERROR(msg) 0
-#ifndef NULL
-#define NULL 0
-#endif
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 floor;
+    f32 length;
+} Point;
 
-void *func_001CBB48();                              /* extern */
-s32 func_001CBB58();                                /* extern */
-f32 func_001CC380(s32, s8, void *);                 /* extern */
-M2C_UNK func_001CCE50(s32);                      /* extern */
-M2C_UNK func_001CD188(s32);                      /* extern */
-M2C_UNK func_001CD498(s32);                         /* extern */
-M2C_UNK func_001CD670(s32, M2C_UNK *);              /* extern */
-M2C_UNK func_001CDE88(void *, s32);                 /* extern */
-void *func_001CEE38(s32);                           /* extern */
-void *func_001CF4E8(s32, s8);                       /* extern */
-f32 func_001CF528(s32, M2C_UNK, s8);                /* extern */
-M2C_UNK func_001CF5F0(s32, void *, s16);            /* extern */
-s32 func_0020D248(M2C_UNK);                         /* extern */
-extern M2C_UNK D_00239DB8;
+typedef struct {
+    s32 head;
+    u32 count;
+} Trail;
+
+typedef struct {
+    u8 pad0[1];
+    u8 flags;
+    u8 pad2[0x42];
+    Trail *trail;
+} Party;
+
+typedef struct {
+    u8 pad0[8];
+    f32 pos[3];
+    u8 pad14[0x24];
+    s16 floor;
+} Model;
+
+typedef struct {
+    u8 pad0[6];
+    s16 kind;
+    u16 flags;
+    s8 place;
+    u8 padB[5];
+    f32 speed;
+    f32 step[3];
+    s32 heading;
+    Model *model;
+} Member;
+
+extern Party *func_001CBB48(void);
+extern s16 func_001CBB58(void);
+extern Member *func_001CEE38(s32 index);
+extern Point *func_001CF4E8(Trail *trail, s32 back);
+extern f32 func_001CF528(Trail *trail, s32 from, s32 to);
+extern f32 func_001CC380(Trail *trail, s32 back, f32 *pos);
+extern void func_001CF5F0(Trail *trail, f32 *pos, s32 floor);
+extern void func_001CD670(s32 pad, void *arg1);
+extern void func_001CDE88(Member *m, s32 order);
+extern void func_001CCE50(Member *m);
+extern void func_001CD188(Member *m);
+extern void func_001CD498(s32 arg0);
+extern s32 func_0020D248(s32 arg0);
+extern u8 D_00239DB8[];
 extern s32 gFieldPad;
+extern Party *D_00246D60;
 
-void func_001CC400(u8 *arg0) {
-    f32 saved_reg_f23;
-    f32 saved_reg_f27;
-    f32 saved_reg_f22;
-    s32 saved_reg_s2;
-    s32 sp0 = func_001CBB58();
-    s32 sp4;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f20_3;
-    f32 temp_f20_4;
-    f32 temp_f21;
-    f32 temp_f29;
-    f32 var_f20;
-    f32 var_f21;
-    f32 var_f21_2;
-    f32 var_f22;
-    f32 var_f23;
-    f32 var_f24;
-    f32 var_f25;
-    f32 var_f26;
-    f32 var_f27;
-    f32 var_f28;
-    s16 temp_v1;
-    s16 temp_v1_4;
-    s32 temp_s0;
-    s32 var_fp;
-    s32 var_s0;
-    s32 var_s4;
-    s32 var_s5;
-    s8 var_s1;
-    s8 var_s1_2;
-    u8 temp_v1_8;
-    u8 *temp_a1;
-    u8 *temp_v0;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
-    u8 *temp_v1_2;
-    u8 *temp_v1_3;
-    u8 *temp_v1_5;
-    u8 *temp_v1_6;
-    u8 *temp_v1_7;
-    u8 *var_s2;
-
-    var_s2 = saved_reg_s2;
-    var_f22 = saved_reg_f22;
-    var_f23 = saved_reg_f23;
-    var_f27 = saved_reg_f27;
-    var_fp = 0;
-    *(s32 *)0x246D60 = func_001CBB48();
-    temp_v0 = func_001CEE38(0);
-    if ((temp_v0 != NULL) && (M2C_FIELD(temp_v0, u16 *, 8) & 2)) {
-        temp_v1 = M2C_FIELD(temp_v0, s16 *, 6);
-        switch (temp_v1) {                          /* irregular */
-        default:
-        case 0:
-            func_001CD670(gFieldPad, &D_00239DB8);
-            break;
-        case 2:
-            func_001CDE88(temp_v0, 0);
-            break;
+void func_001CC400(Party *arg0) {
+    s32 count;
+    s32 state;
+    s32 moving;
+    Member *m;
+    Point *p;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 px;
+    f32 py;
+    f32 pz;
+    f32 gap;
+    f32 spacing;
+    f32 dist;
+    f32 move;
+    s32 i;
+    s32 order;
+    s32 place;
+    Trail *trail;
+    moving = 0;
+    D_00246D60 = func_001CBB48();
+    count = func_001CBB58();
+    m = func_001CEE38(0);
+    if ((m != 0) && (m->flags & 2)) {
+        switch (m->kind) {
+            case 0:
+            case 3:
+            case 4:
+                func_001CD670(gFieldPad, D_00239DB8);
+                break;
+            case 2:
+                func_001CDE88(m, 0);
+                break;
         }
-        func_001CCE50(temp_v0);
-        if (M2C_FIELD(M2C_FIELD(temp_v0, s32 *, 0x24), s16 *, 0x38) == 4) {
-            sp4 = 4;
-            M2C_FIELD(arg0, u8 *, 1) = (u8) (M2C_FIELD(arg0, u8 *, 1) | 3);
+        func_001CCE50(m);
+        if (m->model->floor == 4) {
+            state = 4;
+            arg0->flags |= 3;
         }
-        temp_v1_2 = M2C_FIELD(temp_v0, s32 *, 0x24);
-        var_s2 = func_001CF4E8(M2C_FIELD(*(s32 *)0x246D60, s32 *, 0x44), 0);
-        var_f23 = M2C_FIELD(var_s2, f32 *, 0) - M2C_FIELD(temp_v1_2, f32 *, 8);
-        var_f22 = M2C_FIELD(var_s2, f32 *, 8) - M2C_FIELD(temp_v1_2, f32 *, 0x10);
-        var_f27 = M2C_FIELD(var_s2, f32 *, 4) - M2C_FIELD(temp_v1_2, f32 *, 0xC);
-        (*(f32 (**)(f32))0x101994)((var_f23 * var_f23) + (var_f22 * var_f22));
-        temp_v1_3 = *(s32 *)0x246D60;
-        if ((M2C_FIELD(temp_v1_3, u8 *, 1) & 1) || (M2C_FIELD(temp_v0, f32 *, 0x10) >= 0.1f)) {
-            temp_a1 = M2C_FIELD(temp_v0, s32 *, 0x24);
-            var_fp = 1;
-            func_001CF5F0(M2C_FIELD(temp_v1_3, s32 *, 0x44), temp_a1 + 8, M2C_FIELD(temp_a1, s16 *, 0x38));
+        p = func_001CF4E8(D_00246D60->trail, 0);
+        dy = p->y - m->model->pos[1];
+        dx = p->x - m->model->pos[0];
+        dz = p->z - m->model->pos[2];
+        (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
+        if ((D_00246D60->flags & 1) || (m->speed >= 0.1f)) {
+            func_001CF5F0(D_00246D60->trail, m->model->pos, m->model->floor);
+            moving = 1;
         }
     }
-    var_f28 = 100.0f;
-    var_s4 = 1;
-    if (M2C_FIELD(temp_v0, f32 *, 0x10) >= 20.0f) {
-        var_f28 = 150.0f;
+    gap = 100.0f;
+    if (m->speed >= 20.0f) {
+        gap = 150.0f;
     }
-    var_s5 = 1;
-    temp_f29 = var_f28;
-    if (sp0 > 1) {
-        do {
-            temp_v0_2 = func_001CEE38(var_s5);
-            var_s0 = var_s5 + 1;
-            if ((temp_v0_2 != NULL) && (M2C_FIELD(temp_v0_2, u16 *, 8) & 2)) {
-                temp_v1_4 = M2C_FIELD(temp_v0_2, s16 *, 6);
-                if (temp_v1_4 != 2) {
-                    if (temp_v1_4 < 3) {
-                        if (temp_v1_4 != 0) {
-                            var_s4 += 1;
-                        } else {
-                            goto block_27;
-                        }
-                    } else if (temp_v1_4 < 5) {
-block_27:
-                        var_s0 = var_s5 + 1;
-                        if (M2C_FIELD(*(s32 *)0x246D60, u8 *, 1) & 1) {
-                            var_s1 = M2C_FIELD(temp_v0_2, s8 *, 0xA);
-                            var_s4 += 1;
-                            temp_v1_5 = M2C_FIELD(temp_v0_2, s32 *, 0x24);
-                            var_s2 = func_001CF4E8(M2C_FIELD(*(s32 *)0x246D60, s32 *, 0x44), var_s1);
-                            var_f23 = M2C_FIELD(var_s2, f32 *, 0) - M2C_FIELD(temp_v1_5, f32 *, 8);
-                            var_f27 = M2C_FIELD(var_s2, f32 *, 4) - M2C_FIELD(temp_v1_5, f32 *, 0xC);
-                            var_f22 = M2C_FIELD(var_s2, f32 *, 8) - M2C_FIELD(temp_v1_5, f32 *, 0x10);
-                        } else {
-                            temp_s0 = M2C_FIELD(*(s32 *)0x246D60, s32 *, 0x44);
-                            var_s1_2 = M2C_FIELD(temp_v0_2, s8 *, 0xA) + var_fp;
-                            temp_f20 = func_001CF528(temp_s0, 0, var_s1_2);
-                            temp_f20_2 = (temp_f20 + func_001CC380(temp_s0, var_s1_2, M2C_FIELD(temp_v0_2, s32 *, 0x24) + 8)) - var_f28;
-                            temp_f21 = M2C_FIELD(temp_v0_2, f32 *, 0x10);
-                            if (temp_f20_2 <= 0.0f) {
-                                var_f21 = temp_f21 * 0.5f;
-                                if (var_f21 < 0.1f) {
-                                    var_f21 = 0.0f;
-                                }
-                                var_f27 = 0.0f;
-                                var_f23 = 0.0f;
-                                var_f22 = 0.0f;
-                            } else if (temp_f20_2 < temp_f21) {
-                                var_f21 = temp_f20_2;
-                            } else if (fabsf(temp_f20_2 - temp_f21) < 10.0f) {
-                                var_f21 = temp_f20_2;
-                            } else {
-                                var_f21 = temp_f21 + 10.0f;
-                            }
-                            if (!(temp_f20_2 <= 0.0f)) {
-                                temp_v1_6 = M2C_FIELD(temp_v0_2, s32 *, 0x24);
-                                var_s2 = func_001CF4E8(M2C_FIELD(*(s32 *)0x246D60, s32 *, 0x44), var_s1_2);
-                                var_f26 = M2C_FIELD(var_s2, f32 *, 0);
-                                var_f25 = M2C_FIELD(var_s2, f32 *, 8);
-                                var_f22 = var_f25 - M2C_FIELD(temp_v1_6, f32 *, 0x10);
-                                var_f24 = M2C_FIELD(var_s2, f32 *, 4);
-                                var_f23 = var_f26 - M2C_FIELD(temp_v1_6, f32 *, 8);
-                                var_f27 = var_f24 - M2C_FIELD(temp_v1_6, f32 *, 0xC);
-                                var_f20 = (*(s32 (**)())0x101994)((var_f23 * var_f23) + (var_f22 * var_f22));
-                                if (var_f20 < 0.1f) {
-                                    var_s1_2 -= 1;
-                                    if (var_s1_2 != 0) {
-                                        temp_v1_7 = M2C_FIELD(temp_v0_2, s32 *, 0x24);
-                                        var_s2 = func_001CF4E8(M2C_FIELD(*(s32 *)(s32)0x246D60, s32 *, 0x44), var_s1_2);
-                                        var_f26 = M2C_FIELD(var_s2, f32 *, 0);
-                                        var_f25 = M2C_FIELD(var_s2, f32 *, 8);
-                                        var_f22 = var_f25 - M2C_FIELD(temp_v1_7, f32 *, 0x10);
-                                        var_f24 = M2C_FIELD(var_s2, f32 *, 4);
-                                        var_f23 = var_f26 - M2C_FIELD(temp_v1_7, f32 *, 8);
-                                        var_f27 = var_f24 - M2C_FIELD(temp_v1_7, f32 *, 0xC);
-                                        var_f20 = (*(s32 (**)())0x101994)((var_f23 * var_f23) + (var_f22 * var_f22));
-                                        goto block_46;
-                                    }
-                                    goto block_60;
-                                }
-block_46:
-                                if (var_f20 <= var_f21) {
-                                    var_s1_2 -= 1;
-                                    var_f21_2 = var_f21 - var_f20;
-                                    if (var_s1_2 != 0) {
-                                        var_f28 += temp_f29;
-                                        var_s4 += 1;
-                                        var_s0 = var_s5 + 1;
-loop_49:
-                                        var_s2 = func_001CF4E8(M2C_FIELD(*(s32 *)0x246D60, s32 *, 0x44), var_s1_2);
-                                        var_f23 = M2C_FIELD(var_s2, f32 *, 0) - var_f26;
-                                        var_f22 = M2C_FIELD(var_s2, f32 *, 8) - var_f25;
-                                        var_f27 = M2C_FIELD(var_s2, f32 *, 4) - var_f24;
-                                        var_f20 = (*(s32 (**)())0x101994)((var_f23 * var_f23) + (var_f22 * var_f22));
-                                        if (!(var_f21_2 < var_f20)) {
-                                            var_f26 = M2C_FIELD(var_s2, f32 *, 0);
-                                            var_f21_2 -= var_f20;
-                                            var_f24 = M2C_FIELD(var_s2, f32 *, 4);
-                                            var_s1_2 -= 1;
-                                            var_f25 = M2C_FIELD(var_s2, f32 *, 8);
-                                            if (var_s1_2 == 0) {
-
-                                            } else {
-                                                goto loop_49;
-                                            }
-                                        }
-                                    } else {
-                                        var_f28 += temp_f29;
-                                        var_s4 += 1;
-                                        var_s0 = var_s5 + 1;
-                                    }
-                                    if (!(var_f20 < 0.01f)) {
-                                        temp_f20_3 = var_f21_2 / var_f20;
-                                        temp_v0_3 = M2C_FIELD(temp_v0_2, s32 *, 0x24);
-                                        var_f22 = (var_f25 + (var_f22 * temp_f20_3)) - M2C_FIELD(temp_v0_3, f32 *, 0x10);
-                                        var_f23 = (var_f26 + (var_f23 * temp_f20_3)) - M2C_FIELD(temp_v0_3, f32 *, 8);
-                                        var_f27 = (var_f24 + (var_f27 * temp_f20_3)) - M2C_FIELD(temp_v0_3, f32 *, 0xC);
-                                    } else {
-                                        var_f27 = 0.0f;
-                                        var_s1_2 = (var_fp == 0) ? (var_s1_2 - 1) : var_s1_2;
-                                        goto block_59;
-                                    }
-                                } else {
-                                    var_s0 = var_s5 + 1;
-                                    if (!(var_f20 < 0.01f)) {
-                                        temp_f20_4 = var_f21 / var_f20;
-                                        var_s4 += 1;
-                                        var_f28 += temp_f29;
-                                        var_f22 *= temp_f20_4;
-                                        var_f23 *= temp_f20_4;
-                                        var_f27 *= temp_f20_4;
-                                    } else {
-                                        var_f27 = 0.0f;
-                                        var_s1_2 = (var_fp == 0) ? (var_s1_2 - 1) : var_s1_2;
-                                        var_f28 += temp_f29;
-                                        var_s4 += 1;
-block_59:
-                                        var_f23 = 0.0f;
-                                        var_f22 = 0.0f;
-                                    }
-                                }
-                            } else {
-block_60:
-                                var_f28 += temp_f29;
-                                var_s4 += 1;
-                                var_s0 = var_s5 + 1;
-                            }
-                            var_s1 = (var_s1_2 <= -1) ? 0 : var_s1_2;
-                        }
-                        sp4 = ((M2C_FIELD(var_s2, s32 *, 0xC) ^ 4) == 0) ? 4 : sp4;
-                        M2C_FIELD(temp_v0_2, s8 *, 0xA) = (s8) ((var_s1 >= 0x80) ? 0x7F : var_s1);
-                        M2C_FIELD(temp_v0_2, f32 *, 0x14) = var_f23;
-                        M2C_FIELD(temp_v0_2, f32 *, 0x18) = var_f27;
-                        M2C_FIELD(temp_v0_2, f32 *, 0x1C) = var_f22;
-                    } else {
-                        goto block_64;
-                    }
+    order = 1;
+    do {
+    }
+    while (0);
+    spacing = gap;
+    for (i = 1; i < count; i++) {
+        m = func_001CEE38(i);
+        if ((m != 0) && (m->flags & 2)) {
+            switch (m->kind) {
+                case 0:
+                case 3:
+                case 4:
+                    if (D_00246D60->flags & 1) {
+                    place = m->place;
+                    order++;
+                    p = func_001CF4E8(D_00246D60->trail, place);
+                    dx = p->x - m->model->pos[0];
+                    dy = p->y - m->model->pos[1];
+                    dz = p->z - m->model->pos[2];
                 } else {
-                    func_001CDE88(temp_v0_2, var_s4);
-block_64:
-                    var_s4 += 1;
-                    var_s0 = var_s5 + 1;
+                    place = m->place;
+                    place += moving;
+                    trail = D_00246D60->trail;
+                    dist = func_001CF528(trail, 0, place);
+                    dist += func_001CC380(trail, place, m->model->pos);
+                    dist -= gap;
+                    do {
+                    }
+                    while (0);
+                    move = m->speed;
+                    if (dist <= 0.0f) {
+                        move *= 0.5f;
+                        if (move < 0.1f) {
+                            move = 0.0f;
+                        }
+                        dz = (dx = (dy = 0.0f));
+                    } else
+                        if (dist < move) {
+                        move = dist;
+                    } else
+                        if (!(__builtin_fabsf(dist - move) < 10.0f)) {
+                        move += 10.0f;
+                    } else {
+                        move = dist;
+                    }
+                    if (!(dist <= 0.0f)) {
+                        p = func_001CF4E8(D_00246D60->trail, place);
+                        px = p->x;
+                        pz = p->z;
+                        py = p->y;
+                        dx = px - m->model->pos[0];
+                        dy = py - m->model->pos[1];
+                        dz = pz - m->model->pos[2];
+                        dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
+                        if (dist < 0.1f) {
+                            if ((--place) == 0) {
+                                goto next;
+                            }
+                            p = func_001CF4E8(D_00246D60->trail, place);
+                            px = p->x;
+                            pz = p->z;
+                            py = p->y;
+                            dx = px - m->model->pos[0];
+                            dy = py - m->model->pos[1];
+                            dz = pz - m->model->pos[2];
+                            dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
+                        }
+                        if (dist <= move) {
+                            move -= dist;
+                            if ((--place) != 0) {
+                                gap += spacing;
+                                order++;
+                                do {
+                                    p = func_001CF4E8(D_00246D60->trail, place);
+                                    dx = p->x - px;
+                                    dz = p->z - pz;
+                                    dy = p->y - py;
+                                    dist = (*(f32 (**)(f32))0x101994)((dx * dx) + (dz * dz));
+                                    if (move < dist) {
+                                        break;
+                                    }
+                                    do {
+                                        px = p->x;
+                                    }
+                                    while (0);
+                                    move -= dist;
+                                    pz = p->z;
+                                    py = p->y;
+                                }
+                                while ((--place) != 0);
+                            } else {
+                                gap += spacing;
+                                order++;
+                            }
+                            if (!(dist < 0.01f)) {
+                                dist = move / dist;
+                                dz *= dist;
+                                dx *= dist;
+                                dy *= dist;
+                                pz += dz;
+                                px += dx;
+                                py += dy;
+                                dz = pz - m->model->pos[2];
+                                dx = px - m->model->pos[0];
+                                dy = py - m->model->pos[1];
+                            } else {
+                                dy = 0.0f;
+                                if (!moving) {
+                                    place--;
+                                }
+                                dz = (dx = dy);
+                            }
+                        } else {
+                            if (!(dist < 0.01f)) {
+                                dist = move / dist;
+                                order++;
+                                gap += spacing;
+                                dz *= dist;
+                                dy *= dist;
+                                dx *= dist;
+                            } else {
+                                if (!moving) {
+                                    place--;
+                                }
+                                do {
+                                }
+                                while (0);
+                                dy = 0.0f;
+                                gap += spacing;
+                                order++;
+                                dz = (dx = dy);
+                            }
+                        }
+                    } else {
+                        next:
+                        gap += spacing;
+                        order++;
+                    }
+                    if (place < 0) {
+                        place = 0;
+                    }
                 }
-                func_001CD188(temp_v0_2);
+                    if (place >= 0x80) {
+                    place = 0x7F;
+                }
+                    if (p->floor == 4) {
+                    state = 4;
+                }
+                    m->place = place;
+                    m->step[0] = dx;
+                    m->step[1] = dy;
+                    m->step[2] = dz;
+                    break;
+                case 2:
+                    func_001CDE88(m, order);
+                    order++;
+                    break;
+                default:
+                    order++;
+                    break;
             }
-            var_s5 = var_s0;
-        } while (var_s5 < sp0);
+            func_001CD188(m);
+        }
     }
-    temp_v1_8 = M2C_FIELD(arg0, u8 *, 1);
-    if ((temp_v1_8 & 2) && (sp4 != 4)) {
-        M2C_FIELD(arg0, u8 *, 1) = (u8) (temp_v1_8 & 0xFC);
+    do {
+        if ((arg0->flags & 2) && (state != 4)) {
+            arg0->flags &= 0xFC;
+        }
     }
+    while (0);
     func_001CD498(func_0020D248(9));
 }

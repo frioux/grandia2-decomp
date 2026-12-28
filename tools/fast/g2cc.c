@@ -20,6 +20,10 @@
  * The battle modules were built without optimisation (frame pointers, every
  * variable in memory), but for a few functions that say `#pragma O2`;
  * `#pragma O0` says the same elsewhere.
+ * Hand-written library code is only 4-aligned: a function followed, inside
+ * what would be its padding, by the next one goes in a file marked with a
+ * comment "unpadded text": its .text ends with its last function. A file named
+ * by an address that ends in 4 or C starts on one, and is only 4-aligned.
  *
  * A string literal the file owns is written STR_XXXXXXXX (its address on the
  * disc), so that no game text is in the source: the definition is read from
@@ -35,6 +39,7 @@
  */
 #define _GNU_SOURCE
 #include <ctype.h>
+#include <elf.h>
 #include <spawn.h>
 #include <stdarg.h>
 #include <stdint.h>
@@ -233,6 +238,32 @@ static char *with_suffix(const char *path, const char *suffix) {
     return format("%.*s%s", n, path, suffix);
 }
 
+/* Cut the padding after the last function off the object's .text. */
+static void unpad_text(const char *path) {
+    size_t len;
+    char *data = slurp(path, &len);
+    if (!data) die("cannot read %s", path);
+    Elf32_Ehdr *ehdr = (Elf32_Ehdr *)data;
+    Elf32_Shdr *sections = (Elf32_Shdr *)(data + ehdr->e_shoff);
+    const char *names = data + sections[ehdr->e_shstrndx].sh_offset;
+    int text = 0;
+    for (int i = 1; i < ehdr->e_shnum; i++)
+        if (!strcmp(names + sections[i].sh_name, ".text")) text = i;
+    Elf32_Word end = 0;
+    for (int i = 1; i < ehdr->e_shnum; i++) {
+        if (sections[i].sh_type != SHT_SYMTAB) continue;
+        const Elf32_Sym *symbols = (const Elf32_Sym *)(data + sections[i].sh_offset);
+        for (size_t s = 0; s < sections[i].sh_size / sizeof *symbols; s++)
+            if (symbols[s].st_shndx == text && ELF32_ST_TYPE(symbols[s].st_info) == STT_FUNC &&
+                symbols[s].st_value + symbols[s].st_size > end)
+                end = symbols[s].st_value + symbols[s].st_size;
+    }
+    if (!text || !end || end > sections[text].sh_size) die("%s: no function to end .text at", path);
+    sections[text].sh_size = end;
+    spit(path, data, len);
+    free(data);
+}
+
 int main(int argc, char **argv) {
     const char *binary = NULL;
     int skew = -1, objcopy = 1, opt;
@@ -316,8 +347,12 @@ int main(int argc, char **argv) {
     /* ee-as writes a symbol table modern ld rejects; objcopy rewrites it.
      * Functions are only 8-aligned, so a file can start on such an address,
      * and so can its .rodata. */
-    char *copy[] = {"mips-linux-gnu-objcopy", "--set-section-alignment", ".text=8",
+    /* a file named by its address can start 4 past such a boundary */
+    const char *name = strrchr(source, '/') + 1, *dot = strrchr(name, '.');
+    int odd = dot && dot > name && (dot[-1] == '4' || dot[-1] == 'C');
+    char *copy[] = {"mips-linux-gnu-objcopy", "--set-section-alignment", odd ? ".text=4" : ".text=8",
                     "--set-section-alignment", ".rodata=8", (char *)out, NULL};
     run(copy);
+    if (marked(code, "/* unpadded text */")) unpad_text(out);
     return 0;
 }

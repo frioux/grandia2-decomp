@@ -3,6 +3,11 @@
 Measured with ee-gcc 2.9-ee-991111 `-O2` on this code base. `tools/fast/levers.py`
 tries all of them; this is what to try by hand, and in which order.
 
+Some of its rewrites are not behaviour-preserving (another argument, another
+width, a hoisted load): each such step is printed with `[may change behaviour]`.
+At score 0 the bytes are the proof. A better score short of that is not: read
+those steps against the disassembly before keeping the C.
+
 ## Files built without the first scheduling pass
 
 Part of the original was compiled with `-fno-schedule-insns`. A file says so
@@ -25,6 +30,15 @@ Most of libm comes from `#pragma cc 991111-01`, a later build of the same
 ee-gcc 2.9. Where `fabsf` is a call, the file also needs `#pragma nobuiltin`. This
 compiler writes the two `nop`s in front of a divide itself, so the fix-ups do
 not add them.
+
+## A function followed within its padding
+
+gcc's functions start on 8 bytes and `ee-as` pads an object's `.text`. Some
+hand-written library routines start 4 past such a boundary, straight after the
+function before them. That function's file says `/* unpadded text */` on a line
+of its own (`g2cc` cuts `.text` at the end of the last function), and the piece
+that follows, named by its address, is linked 4-aligned (the Makefile drops
+splat's `.align 3` lines from it, as they count from the piece's start).
 
 ## What is never in a delay slot
 
@@ -83,6 +97,7 @@ The interrupt-disable retry loop is three separate `__asm__` statements (`di`,
 | What differs | Try |
 | --- | --- |
 | the same instructions in another order (stores, loads, argument setup) | swap neighbouring statements; m2c writes them in the order of the scheduled code, delay slots included |
+| a value loaded into another register, or earlier than in your C, near the top of the function | split `T x = e;` into the declaration and a statement among the first ones, or join them (`init_place`) |
 | `sll` by too much, `addiu` offsets 2 or 4 times too big | m2c added a byte offset to a typed pointer: `(T *)((u8 *)p + n)` |
 | every argument register is one or two too low (`a0` against `a2`) | parameters nothing reads are missing: m2c's `arg2` is the third parameter, declare the ones before it |
 | `jal` and a return on the disc, `j` from your C | the source returns the value: `return f();` in a non-void function (give `f` a non-void type). A statement `f();` in last position becomes `j` |
