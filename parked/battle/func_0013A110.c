@@ -1,503 +1,455 @@
-/* Parked: score 23685. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 2925, same size. The command menu input; real C, registers of the choice and menu pointer differ. */
 #include "common.h"
 
-extern u8 jtbl_00168CC0[];
-extern s32 SePlay();
-extern s32 func_0011A2C8();
-extern s32 func_00139648();
-extern s32 func_00139C10();
-extern s32 func_00139E18();
-extern s32 func_0013F218();
-extern s32 func_00143570();
-extern s32 func_0014DBA0();
-extern s32 func_0015A8C0();
-extern s32 D_00161808;
-extern s32 D_00161818;
-extern s32 D_00161B00;
-extern s32 D_00161B98;
+typedef struct {
+    u8 unk0[0x10];
+    u32 pressed;
+} Pad;
+
+typedef struct {
+    s32 kind;
+} Data;
+
+typedef struct {
+    u8 unk0[0x60];
+    s32 flags;
+    u8 unk64[0x14];
+    s32 move;
+    u8 unk7C[0x10];
+    f32 x;
+    u8 unk90[4];
+    f32 z;
+    u8 unk98[0x28];
+    s32 orderType;
+    u8 unkC4[4];
+    f32 speed;
+    u8 unkCC[0x54];
+    Data *data;
+    u8 unk124[0xC4];
+    s32 charged;
+} Actor;
+
+typedef struct {
+    u8 unk0[0x254];
+} Unit;
+
+typedef struct {
+    f32 x;
+    f32 z;
+} Ground;
+
+typedef struct {
+    s32 kind;
+    s32 timer;
+    s32 page;
+    s32 choice;
+    u8 unk10[8];
+    Actor *actor;
+    s32 slide;
+    s32 slideTo;
+    s32 angle;
+    s32 turn;
+    u8 unk2C[0xC];
+    s32 noEscape;
+    s32 busy;
+    u8 unk40[0x38];
+    s32 targeting;
+    Unit *target;
+    s32 cost;
+    s32 unk84;
+    s32 unk88;
+    s32 ally;
+    Ground spots[5];
+    s32 spot;
+} Menu;
+
+typedef struct {
+    u8 unk0[0x16];
+    s8 target;
+    s8 range;
+    u8 unk18[4];
+    s16 cost;
+    u8 unk1E[0x12];
+    u8 flags;
+    u8 unk31[0x3B];
+} Move;
+
+typedef struct {
+    u8 unk0[0x48];
+    s32 data;
+    u8 unk4C[4];
+} Item;
+
+typedef struct {
+    u8 unk0[0x22];
+    s16 speed;
+    u8 unk24[0x2C];
+} Stat;
+
+extern Menu *D_001703A0;
+extern Pad D_00161808;
+extern u32 D_00161818;
+extern Stat *D_00161B00;
+extern Unit D_00161B98[];
 extern u8 D_00164F73;
 extern u8 D_0016548D;
-extern f32 D_001656D0;
-extern u8 *gItems;
-extern u8 *gPartyMoves;
+extern f32 D_001656D0[];
+extern Move *gPartyMoves;
+extern Item *gItems;
 extern s32 gSpecialBattle;
-extern void *D_001703A0;
-extern s32 (*D_00101970)();
+extern void SePlay(s32, f32 *);
+extern void func_00139648(s32, s32);
+extern void func_00139C10(void);
+extern void func_00139E18(u32);
+extern void func_0011A2C8(Actor *, s32);
+extern s32 func_0013F218(void);
+extern s32 func_00143570(void);
+extern s32 func_0014DBA0(s32);
+extern void func_0015A8C0(Actor *);
 
-void func_0013A110(s32 arg2, void *arg3) {
-    s32 *var_v0_10;
-    f32 var_f0;
-    f32 var_f1;
-    s16 temp_a3_4;
-    s32 temp_a0;
-    s32 temp_a0_10;
-    s32 temp_a0_13;
-    s32 temp_a0_5;
-    s32 temp_a0_6;
-    s32 temp_a0_7;
-    s32 temp_a0_9;
-    s32 temp_a1_2;
-    s32 temp_a2;
-    s32 temp_a2_2;
-    s32 temp_a2_3;
-    s32 temp_t0;
-    s32 temp_v0;
-    s32 temp_v0_11;
-    s32 temp_v0_12;
-    s32 temp_v0_13;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_7;
-    s32 temp_v0_9;
-    s32 temp_v1;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_7;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 var_v0_5;
-    s32 var_v0_6;
-    s32 var_v0_7;
-    s32 var_v0_8;
-    s32 var_v0_9;
-    s8 temp_a1_5;
-    s8 temp_v1_10;
-    s8 var_s0;
-    u32 temp_v1_2;
-    u8 *temp_a0_11;
-    u8 *temp_a0_12;
-    u8 *temp_a0_14;
-    u8 *temp_a0_15;
-    u8 *temp_a0_16;
-    u8 *temp_a0_2;
-    u8 *temp_a0_3;
-    u8 *temp_a0_4;
-    u8 *temp_a0_8;
-    u8 *temp_a1;
-    u8 *temp_a1_3;
-    u8 *temp_a1_4;
-    u8 *temp_a2_4;
-    u8 *temp_a2_5;
-    u8 *temp_a3;
-    u8 *temp_a3_2;
-    u8 *temp_a3_3;
-    u8 *temp_v0_10;
-    u8 *temp_v0_5;
-    u8 *temp_v0_6;
-    u8 *temp_v0_8;
-    u8 *temp_v1_11;
-    u8 *temp_v1_12;
-    u8 *temp_v1_13;
-    u8 *temp_v1_5;
-    u8 *temp_v1_6;
-    u8 *temp_v1_8;
-    u8 *temp_v1_9;
-    u8 *var_a3;
-    var_a2 = arg2;
-    var_a3 = arg3;
-    temp_v1 = *((s32 *) (((u8 *) D_001703A0) + 0));
-    temp_v1_2 = temp_v1 - 0x10;
-    if (temp_v1_2 < 0x36U) {
-        temp_a0 = *((s32 *) ((temp_v1_2 * 4) + jtbl_00168CC0));
-        switch (temp_v1) {
-            case 0x10:
-                if ((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 0xC0) {
-                SePlay(1, 0);
-                var_a3 = D_001703A0;
-                if ((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 0x40) {
-                    temp_a2 = *((s32 *) (((u8 *) var_a3) + 0xC));
-                    if (temp_a2 < 4) {
-                        var_v0 = (((*((s32 *) (((u8 *) var_a3) + 8))) <= 1) ? (temp_a2 - 1) : (temp_a2 + 1)) & 3;
-                    } else {
-                        var_v0 = (((*((s32 *) (((u8 *) var_a3) + 8))) <= 1) ? (temp_a2 - 1) : (temp_a2 + 1)) | 4;
+#define Random (*(s32 (**)(void))0x101970)
+
+void func_0013A110(void) {
+    Actor *actor;
+    Move *move;
+    u8 *data;
+    s32 range;
+    s32 next;
+    s32 result;
+
+    switch (D_001703A0->kind) {
+    case 0x10:
+        if (D_00161808.pressed & 0xC0) {
+            SePlay(1, 0);
+            if (D_00161808.pressed & 0x40) {
+                if (D_001703A0->choice < 4) {
+                    next = D_001703A0->choice + 1;
+                    if (D_001703A0->page <= 1) {
+                        next = D_001703A0->choice - 1;
                     }
-                    *((s32 *) (((u8 *) var_a3) + 0xC)) = var_v0;
-                    temp_a0_2 = D_001703A0;
-                    temp_v0 = *((s32 *) (((u8 *) temp_a0_2) + 0x24));
-                    var_a1 = *((s32 *) (((u8 *) temp_a0_2) + 8));
-                    var_a2 = temp_v0 - 0x4000;
-                    var_v0_2 = temp_v0 + 0x4000;
+                    D_001703A0->choice = next & 3;
                 } else {
-                    temp_a2_2 = *((s32 *) (((u8 *) var_a3) + 0xC));
-                    if (temp_a2_2 < 4) {
-                        var_v0_3 = (((*((s32 *) (((u8 *) var_a3) + 8))) <= 1) ? (temp_a2_2 + 1) : (temp_a2_2 - 1)) & 3;
-                    } else {
-                        var_v0_3 = (((*((s32 *) (((u8 *) var_a3) + 8))) <= 1) ? (temp_a2_2 + 1) : (temp_a2_2 - 1)) | 4;
+                    next = D_001703A0->choice + 1;
+                    if (D_001703A0->page <= 1) {
+                        next = D_001703A0->choice - 1;
                     }
-                    *((s32 *) (((u8 *) var_a3) + 0xC)) = var_v0_3;
-                    temp_a0_3 = D_001703A0;
-                    temp_v0_2 = *((s32 *) (((u8 *) temp_a0_3) + 0x24));
-                    var_a1 = *((s32 *) (((u8 *) temp_a0_3) + 8));
-                    var_a2 = temp_v0_2 + 0x4000;
-                    var_v0_2 = temp_v0_2 - 0x4000;
+                    D_001703A0->choice = next | 4;
                 }
-                *((s32 *) (((u8 *) D_001703A0) + 0x24)) = (s32) ((var_a1 <= 1) ? (var_a2) : (var_v0_2));
-                temp_a0_4 = D_001703A0;
-                temp_v1_3 = *((s32 *) (((u8 *) temp_a0_4) + 0x24));
-                if (temp_v1_3 < 0xFFFF0000) {
-                    *((s32 *) (((u8 *) temp_a0_4) + 0x24)) = (s32) (temp_v1_3 + 0x10000);
-                } else
-                    if (temp_v1_3 > 0x10000) {
-                    *((s32 *) (((u8 *) temp_a0_4) + 0x24)) = (s32) (temp_v1_3 - 0x10000);
+                next = D_001703A0->angle + 0x4000;
+                if (D_001703A0->page <= 1) {
+                    next = D_001703A0->angle - 0x4000;
                 }
-            } else
-                if ((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 0x30) {
-                SePlay(1, 0);
-                var_a3 = D_001703A0;
-                temp_t0 = *((s32 *) (((u8 *) var_a3) + 8));
-                if (!(temp_t0 & 1)) {
-                    if ((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 0x20) {
-                        temp_v0_3 = *((s32 *) (((u8 *) var_a3) + 0xC));
-                        *((s32 *) (((u8 *) var_a3) + 8)) = (s32) (temp_t0 + 1);
-                        *((s32 *) (((u8 *) var_a3) + 0xC)) = (s32) ((temp_t0 == 0) ? (temp_v0_3 + 4) : (temp_v0_3 - 4));
-                        *((s32 *) (((u8 *) var_a3) + 0x1C)) = (s32) (((f32) (*((s32 *) (((u8 *) var_a3) + 0x1C)))) + 8224.0f);
-                    } else {
-                        temp_a0_5 = *((s32 *) (((u8 *) var_a3) + 0xC));
-                        temp_v1_4 = temp_a0_5 + 2;
-                        if (temp_a0_5 < 4) {
-                            var_v0_4 = ((temp_t0 == 0) ? (temp_v1_4) : (temp_a0_5 - 2)) & 3;
-                        } else {
-                            var_v0_4 = ((temp_t0 == 0) ? (temp_v1_4) : (temp_a0_5 - 2)) | 4;
-                        }
-                        *((s32 *) (((u8 *) var_a3) + 0xC)) = var_v0_4;
-                        temp_v1_5 = D_001703A0;
-                        var_f1 = -24544.0f;
-                        var_f0 = (f32) (*((s32 *) (((u8 *) temp_v1_5) + 0x1C)));
-                        var_v0_5 = (*((s32 *) (((u8 *) temp_v1_5) + 8))) - 1;
-                        goto block_31;
+                D_001703A0->angle = next;
+            } else {
+                if (D_001703A0->choice < 4) {
+                    next = D_001703A0->choice - 1;
+                    if (D_001703A0->page <= 1) {
+                        next = D_001703A0->choice + 1;
                     }
-                } else
-                    if (!((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 0x20)) {
-                    temp_v0_4 = *((s32 *) (((u8 *) var_a3) + 0xC));
-                    *((s32 *) (((u8 *) var_a3) + 8)) = (s32) (temp_t0 - 1);
-                    *((s32 *) (((u8 *) var_a3) + 0xC)) = (s32) (((temp_t0 ^ 1) == 0) ? (temp_v0_4 - 4) : (temp_v0_4 + 4));
-                    *((s32 *) (((u8 *) var_a3) + 0x1C)) = (s32) (((f32) (*((s32 *) (((u8 *) var_a3) + 0x1C)))) + (-8224.0f));
+                    D_001703A0->choice = next & 3;
                 } else {
-                    temp_a2_3 = *((s32 *) (((u8 *) var_a3) + 0xC));
-                    temp_a0_6 = temp_a2_3 + 2;
-                    if (temp_a2_3 < 4) {
-                        var_v0_6 = (((temp_t0 ^ 1) == 0) ? (temp_a0_6) : (temp_a2_3 - 2)) & 3;
-                    } else {
-                        var_v0_6 = (((temp_t0 ^ 1) == 0) ? (temp_a0_6) : (temp_a2_3 - 2)) | 4;
+                    next = D_001703A0->choice - 1;
+                    if (D_001703A0->page <= 1) {
+                        next = D_001703A0->choice + 1;
                     }
-                    *((s32 *) (((u8 *) var_a3) + 0xC)) = var_v0_6;
-                    temp_v1_6 = D_001703A0;
-                    var_f1 = 24544.0f;
-                    var_f0 = (f32) (*((s32 *) (((u8 *) temp_v1_6) + 0x1C)));
-                    var_v0_5 = (*((s32 *) (((u8 *) temp_v1_6) + 8))) + 1;
-                    block_31:
-                    *((s32 *) (((u8 *) D_001703A0) + 8)) = var_v0_5;
-                    *((s32 *) (((u8 *) D_001703A0) + 0x1C)) = (s32) (var_f0 + var_f1);
+                    D_001703A0->choice = next | 4;
                 }
-                temp_a1 = D_001703A0;
-                var_a2 = 0x10000;
-                temp_a0_7 = *((s32 *) (((u8 *) temp_a1) + 0x1C));
-                *((s32 *) (((u8 *) temp_a1) + 8)) = (s32) ((*((s32 *) (((u8 *) temp_a1) + 8))) & 3);
-                if (temp_a0_7 > 0x10000) {
-                    var_v0_7 = temp_a0_7 - 0x10000;
-                    goto block_36;
+                next = D_001703A0->angle - 0x4000;
+                if (D_001703A0->page <= 1) {
+                    next = D_001703A0->angle + 0x4000;
                 }
-                var_v0_7 = temp_a0_7 + 0x10000;
-                if (temp_a0_7 < 0xFFFF0000) {
-                    block_36:
-                    *((s32 *) (((u8 *) temp_a1) + 0x1C)) = var_v0_7;
-                }
+                D_001703A0->angle = next;
             }
-                temp_a1_2 = (*((s32 *) (((u8 *) D_001703A0) + 0xC))) & 7;
-                *((s32 *) (((u8 *) D_001703A0) + 0xC)) = temp_a1_2;
-                if (((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 4) && ((gSpecialBattle < 0x65) || (func_0014DBA0(temp_a1_2, temp_a1_2, var_a2, var_a3) != 0))) {
-                if ((*((s32 *) (((u8 *) D_001703A0) + 0xC))) != 7) {
-                    goto block_46;
-                }
-                if ((*((s32 *) (((u8 *) D_001703A0) + 0x38))) == 0) {
-                    SePlay(8, 0);
-                } else {
-                    block_46:
-                    SePlay(2, 0);
-                }
-                temp_a0_8 = D_001703A0;
-                temp_v1_7 = *((s32 *) (((u8 *) temp_a0_8) + 8));
-                switch (temp_v1_7) {
-                    case 0:
-                        *((s32 *) (((u8 *) temp_a0_8) + 0x20)) = 0;
-                        break;
-                    case 1:
-                        var_v0_8 = 0x2020;
-                        block_58:
-                    *((s32 *) (((u8 *) temp_a0_8) + 0x20)) = var_v0_8;
-                        break;
-                    case 2:
-                        var_v0_8 = 0x8000;
-                        goto block_58;
-                    case 3:
-                        var_v0_8 = -0x5FE0;
-                        goto block_58;
-                }
-                var_v0_9 = *((s32 *) (((u8 *) D_001703A0) + 0xC));
-                if ((*((s32 *) (((u8 *) D_001703A0) + 8))) < 2) {
-                } else {
-                    var_v0_9 = (var_v0_9 - 2) & 3;
-                }
-                *((s32 *) (((u8 *) D_001703A0) + 0x28)) = (s32) (var_v0_9 << 0xE);
-                temp_v0_5 = D_001703A0;
-                temp_a0_9 = *((s32 *) (((u8 *) temp_v0_5) + 0xC));
-                *((s32 *) (((u8 *) temp_v0_5) + 0x24)) = 0;
-                *((s32 *) (((u8 *) temp_v0_5) + 0x1C)) = 0;
-                switch (temp_a0_9) {
-                    case 0:
-                        func_00139648(4, 0);
-                        func_00139E18(0x40);
-                        var_v0_10 = (&D_00161808) + 0x1808;
-                        break;
-                    case 1:
-                        func_00139648(4, 0);
-                        func_00139E18(0x41);
-                        var_v0_10 = (&D_00161808) + 0x1808;
-                        break;
-                    case 2:
-                        func_00139E18(0x22);
-                        var_v0_10 = (&D_00161808) + 0x1808;
-                        break;
-                    case 3:
-                        func_00139E18(0x23);
-                        var_v0_10 = (&D_00161808) + 0x1808;
-                        break;
-                    case 4:
-                        func_0011A2C8(*((void **) (((u8 *) D_001703A0) + 0x18)), 0x84);
-                        temp_a0_10 = *(*((s32 **) (((u8 *) (*((void **) (((u8 *) D_001703A0) + 0x18)))) + 0x120)));
-                        if (temp_a0_10 == 3) {
-                        D_001656D0 += ((((f32) D_00101970(temp_a0_10, 3)) * 0.000030517578f) * 3.0f) + 2.0f;
+            if (D_001703A0->angle < -0x10000) {
+                D_001703A0->angle += 0x10000;
+            } else if (D_001703A0->angle > 0x10000) {
+                D_001703A0->angle -= 0x10000;
+            }
+        } else if (D_00161808.pressed & 0x30) {
+            SePlay(1, 0);
+            if (!(D_001703A0->page & 1)) {
+                if (D_00161808.pressed & 0x20) {
+                    next = D_001703A0->choice - 4;
+                    if (D_001703A0->page == 0) {
+                        next = D_001703A0->choice + 4;
                     }
-                        func_00139E18(0);
-                        var_v0_10 = (&D_00161808) + 0x1808;
-                        break;
-                    case 5:
-                        func_00139E18(0x45);
-                        var_v0_10 = (&D_00161808) + 0x1808;
-                        break;
-                    case 6:
-                        func_00139E18(0x26);
-                        var_v0_10 = (&D_00161808) + 0x1808;
-                        break;
-                    case 7:
-                        temp_v1_8 = D_001703A0;
-                        var_v0_10 = (&D_00161808) + 0x1808;
-                        if ((*((s32 *) (((u8 *) temp_v1_8) + 0x38))) != 0) {
-                        func_0011A2C8(*((void **) (((u8 *) temp_v1_8) + 0x18)), 0x88);
-                        func_00139E18(0);
-                        goto block_76;
+                    D_001703A0->choice = next;
+                    D_001703A0->page++;
+                    D_001703A0->slide += 8224.0f;
+                } else {
+                    if (D_001703A0->choice < 4) {
+                        next = D_001703A0->choice - 2;
+                        if (D_001703A0->page == 0) {
+                            next = D_001703A0->choice + 2;
+                        }
+                        D_001703A0->choice = next & 3;
+                    } else {
+                        next = D_001703A0->choice - 2;
+                        if (D_001703A0->page == 0) {
+                            next = D_001703A0->choice + 2;
+                        }
+                        D_001703A0->choice = next | 4;
                     }
-                        break;
+                    D_001703A0->page--;
+                    D_001703A0->slide += -24544.0f;
                 }
             } else {
-                default:
-                    break;
-                block_76:
-                var_v0_10 = &D_00161808;
-            }
-                if ((*((s32 *) (((u8 *) var_v0_10) + 0x10))) & 0x20000) {
-                if (D_0016548D & 0x80) {
-                    temp_v0_6 = *((void **) (((u8 *) D_001703A0) + 0x18));
-                    *((s32 *) (((u8 *) temp_v0_6) + 0xC0)) = 1;
-                    *((f32 *) (((u8 *) temp_v0_6) + 0xC8)) = 1.0f;
-                    func_0011A2C8(temp_v0_6, 0x80);
-                    func_00139E18(0);
-                    return;
-                }
-            }
-                break;
-            case 0x22:
-            case 0x23:
-                temp_v0_7 = func_0013F218(temp_a0);
-                switch (temp_v0_7) {
-                case -1:
-                    func_00139E18(0x10);
-                    return;
-                case 3:
-                    func_0011A2C8(*((void **) (((u8 *) D_001703A0) + 0x18)), 0x87);
-                    func_00139E18(0);
-                    return;
-                default:
-                    break;
-                    temp_a3 = D_001703A0;
-                    if (temp_v0_7 == 1) {
-                    temp_a1_3 = *((void **) (((u8 *) temp_a3) + 0x18));
-                    temp_v0_8 = ((*((s32 *) (((u8 *) temp_a1_3) + 0x78))) * 0x6C) + gPartyMoves;
-                    var_s0 = *((s8 *) (((u8 *) temp_v0_8) + 0x17));
-                    *((s32 *) (((u8 *) temp_a3) + 0x80)) = (s32) (*((s16 *) (((u8 *) temp_v0_8) + 0x1C)));
-                    temp_v1_9 = ((*((s32 *) (((u8 *) temp_a1_3) + 0x78))) * 0x6C) + gPartyMoves;
-                    if (((*((u8 *) (((u8 *) temp_v1_9) + 0x30))) & 0x80) && (((temp_v1_10 = *((s8 *) (((u8 *) temp_v1_9) + 0x16)), (temp_v1_10 < 5) != 0)) || (temp_v1_10 == 8))) {
-                        func_00139648(var_s0, 1, gPartyMoves, temp_a3);
+                if (D_00161808.pressed & 0x20) {
+                    if (D_001703A0->choice < 4) {
+                        next = D_001703A0->choice - 2;
+                        if (D_001703A0->page == 1) {
+                            next = D_001703A0->choice + 2;
+                        }
+                        D_001703A0->choice = next & 3;
                     } else {
-                        func_00139648(var_s0, 0, gPartyMoves, temp_a3);
+                        next = D_001703A0->choice - 2;
+                        if (D_001703A0->page == 1) {
+                            next = D_001703A0->choice + 2;
+                        }
+                        D_001703A0->choice = next | 4;
                     }
-                    func_00139E18(0x43);
+                    D_001703A0->page++;
+                    D_001703A0->slide += 24544.0f;
                 } else {
-                    temp_a2_4 = *((void **) (((u8 *) temp_a3) + 0x18));
-                    temp_v1_11 = gItems + (*((s32 *) (((u8 *) (((*((s32 *) (((u8 *) temp_a2_4) + 0x78))) * 0x50) + gItems)) + 0x48)));
-                    var_s0 = *((s8 *) (((u8 *) temp_v1_11) + 1));
-                    *((s32 *) (((u8 *) temp_a3) + 0x80)) = (s32) (*((s16 *) (((u8 *) temp_v1_11) + 4)));
-                    temp_a1_4 = gItems + (*((s32 *) (((u8 *) (((*((s32 *) (((u8 *) temp_a2_4) + 0x78))) * 0x50) + gItems)) + 0x48)));
-                    if (((*((s8 *) (((u8 *) temp_a1_4) + 0x16))) & 0x80) && (((temp_a1_5 = *((s8 *) (((u8 *) temp_a1_4) + 0)), (temp_a1_5 < 5) != 0)) || (temp_a1_5 == 8))) {
-                        func_00139648(var_s0, 1, temp_a2_4, temp_a3);
-                    } else {
-                        func_00139648(var_s0, 0, temp_a2_4, temp_a3);
+                    next = D_001703A0->choice + 4;
+                    if (D_001703A0->page == 1) {
+                        next = D_001703A0->choice - 4;
                     }
-                    func_00139E18(0x42);
+                    D_001703A0->choice = next;
+                    D_001703A0->page--;
+                    D_001703A0->slide += -8224.0f;
                 }
-                    switch (var_s0) {
-                    case 2:
-                    case 5:
-                    case 7:
-                    case 10:
-                    case 12:
-                    case 13:
-                        temp_a3_2 = D_001703A0;
-                        *((s32 *) (((u8 *) temp_a3_2) + 0x78)) = 1;
-                        *((s32 *) (((u8 *) temp_a3_2) + 0x84)) = 0;
-                        *((s32 *) (((u8 *) temp_a3_2) + 0x88)) = 0;
-                        *((void **) (((u8 *) temp_a3_2) + 0x7C)) = (void *) (((*((s32 *) (((u8 *) (*((void **) (((u8 *) temp_a3_2) + 0x18)))) + 0x58))) * 0x254) + (&D_00161B98));
-                        if (var_s0 == 7) {
-                        *((s32 *) (((u8 *) temp_a3_2) + 0x8C)) = 1;
-                    } else {
-                        *((s32 *) (((u8 *) temp_a3_2) + 0x8C)) = 0;
-                    }
-                        break;
-                }
-                    break;
             }
-                break;
-            case 0x26:
-                temp_v0_9 = func_00143570(temp_a0);
-                switch (temp_v0_9) {
-                case -1:
-                    func_00139E18(0x10);
-                    return;
-                case 1:
-                    temp_v0_10 = D_001703A0;
-                    if ((D_00164F73 & 0xF) || ((*((s32 *) (((u8 *) (*((void **) (((u8 *) temp_v0_10) + 0x18)))) + 0x1E8))) != 0)) {
-                    func_0015A8C0(*((void **) (((u8 *) temp_v0_10) + 0x18)));
-                    func_00139E18(0);
-                    return;
-                }
-                    func_00139E18(0x10);
-                    return;
+            D_001703A0->page &= 3;
+            if (D_001703A0->slide > 0x10000) {
+                D_001703A0->slide -= 0x10000;
+            } else if (D_001703A0->slide < -0x10000) {
+                D_001703A0->slide += 0x10000;
             }
-                break;
-            case 0x40:
-            case 0x41:
-                func_00139C10(temp_a0);
-                if (D_00161818 & 2) {
-                SePlay(3, 0);
-                func_00139E18(0x10);
-                return;
-            }
-                if (D_00161818 & 4) {
-                SePlay(2, 0);
-                temp_a0_11 = D_001703A0;
-                temp_a0_12 = *((void **) (((u8 *) temp_a0_11) + 0x18));
-                if ((*((s32 *) (((u8 *) temp_a0_11) + 0))) == 0x40) {
-                    func_0011A2C8(temp_a0_12, 0x85);
-                } else {
-                    func_0011A2C8(temp_a0_12, 0x86);
-                }
-                temp_a0_13 = *(*((s32 **) (((u8 *) (*((void **) (((u8 *) D_001703A0) + 0x18)))) + 0x120)));
-                if (temp_a0_13 == 3) {
-                    D_001656D0 += (2.0f * (((f32) D_00101970(temp_a0_13, 3)) * 0.000030517578f)) + 1.0f;
-                }
-                func_00139E18(0);
-                return;
-            }
-                break;
-            case 0x43:
-                func_00139C10(temp_a0);
-                if (D_00161818 & 2) {
-                SePlay(3, 0);
-                *((s32 *) (((u8 *) D_001703A0) + 0x3C)) = 2;
-                func_00139E18(0x23);
-                return;
-            }
-                if (D_00161818 & 4) {
-                SePlay(2, 0);
-                temp_a0_14 = *((void **) (((u8 *) D_001703A0) + 0x18));
-                if ((*((s32 *) (((u8 *) temp_a0_14) + 0x78))) >= 0x3D) {
-                    func_0011A2C8(temp_a0_14, 0xA1);
-                } else {
-                    func_0011A2C8(temp_a0_14, 0xA0);
-                }
-                func_00139E18(0);
-                return;
-            }
-                break;
-            case 0x42:
-                func_00139C10(temp_a0);
-                if (D_00161818 & 2) {
-                SePlay(3, 0);
-                *((s32 *) (((u8 *) D_001703A0) + 0x3C)) = 2;
-                func_00139E18(0x22);
-                return;
-            }
-                if (D_00161818 & 4) {
-                SePlay(2, 0);
-                func_0011A2C8(*((void **) (((u8 *) D_001703A0) + 0x18)), 0xA3);
-                func_00139E18(0);
-                return;
-            }
-                break;
-            case 0x45:
-                temp_a0_15 = D_001703A0;
-                temp_v0_11 = (*((s32 *) (((u8 *) temp_a0_15) + 4))) + 1;
-                *((s32 *) (((u8 *) temp_a0_15) + 4)) = temp_v0_11;
-                if (temp_v0_11 >= 0x30) {
-                *((s32 *) (((u8 *) temp_a0_15) + 4)) = 0;
-            }
-                if ((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 0x40) {
-                SePlay(1, 0);
-                temp_v1_12 = D_001703A0;
-                temp_v0_12 = (*((s32 *) (((u8 *) temp_v1_12) + 0xB8))) - 1;
-                *((s32 *) (((u8 *) temp_v1_12) + 0xB8)) = temp_v0_12;
-                if (temp_v0_12 < 0) {
-                    *((s32 *) (((u8 *) temp_v1_12) + 0xB8)) = 4;
-                }
-                goto block_154;
-            }
-                if ((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 0x80) {
-                SePlay(1, 0);
-                temp_a0_16 = D_001703A0;
-                temp_v0_13 = (*((s32 *) (((u8 *) temp_a0_16) + 0xB8))) + 1;
-                *((s32 *) (((u8 *) temp_a0_16) + 0xB8)) = temp_v0_13;
-                if (temp_v0_13 >= 5) {
-                    *((s32 *) (((u8 *) temp_a0_16) + 0xB8)) = 0;
-                }
-                block_154:
-                *((s32 *) (((u8 *) D_001703A0) + 0x3C)) = 0;
-            }
-                if ((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 2) {
-                SePlay(3, 0);
-                func_00139E18(0x10);
-                return;
-            }
-                if ((*((s32 *) (((u8 *) (&D_00161808)) + 0x10))) & 4) {
-                SePlay(2, 0);
-                temp_a3_3 = D_001703A0;
-                temp_a2_5 = *((void **) (((u8 *) temp_a3_3) + 0x18));
-                temp_v1_13 = temp_a3_3 + ((*((s32 *) (((u8 *) temp_a3_3) + 0xB8))) * 8);
-                *((s32 *) (((u8 *) temp_a2_5) + 0xC0)) = 1;
-                *((f32 *) (((u8 *) temp_a2_5) + 0x8C)) = (f32) (*((f32 *) (((u8 *) temp_v1_13) + 0x90)));
-                *((f32 *) (((u8 *) temp_a2_5) + 0x94)) = (f32) (*((f32 *) (((u8 *) temp_v1_13) + 0x94)));
-                temp_a3_4 = *((s16 *) (((u8 *) (((*(*((s32 **) (((u8 *) temp_a2_5) + 0x120)))) * 0x50) + D_00161B00)) + (-0x2E)));
-                *((s32 *) (((u8 *) temp_a2_5) + 0x60)) = (s32) ((*((s32 *) (((u8 *) temp_a2_5) + 0x60))) | 0x10);
-                *((f32 *) (((u8 *) temp_a2_5) + 0xC8)) = (f32) (((f32) temp_a3_4) * 0.0001f);
-                func_0011A2C8(temp_a2_5, 0x80, temp_a2_5, temp_a3_4);
-                func_00139E18(0);
-                return;
-            }
-                break;
         }
+        D_001703A0->choice &= 7;
+        if (D_00161808.pressed & 4) {
+            if (gSpecialBattle < 101 || func_0014DBA0(D_001703A0->choice) != 0) {
+                if (D_001703A0->choice == 7 && D_001703A0->noEscape == 0) {
+                    SePlay(8, 0);
+                } else {
+                    SePlay(2, 0);
+                }
+                switch (D_001703A0->page) {
+                case 0:
+                    D_001703A0->slideTo = 0;
+                    break;
+                case 1:
+                    D_001703A0->slideTo = 0x2020;
+                    break;
+                case 2:
+                    D_001703A0->slideTo = 0x8000;
+                    break;
+                case 3:
+                    D_001703A0->slideTo = -0x5FE0;
+                    break;
+                }
+                if (D_001703A0->page < 2) {
+                    D_001703A0->turn = D_001703A0->choice << 14;
+                } else {
+                    D_001703A0->turn = ((D_001703A0->choice - 2) & 3) << 14;
+                }
+                D_001703A0->angle = 0;
+                D_001703A0->slide = 0;
+                switch (D_001703A0->choice) {
+                case 0:
+                    func_00139648(4, 0);
+                    func_00139E18(0x40);
+                    break;
+                case 1:
+                    func_00139648(4, 0);
+                    func_00139E18(0x41);
+                    break;
+                case 2:
+                    func_00139E18(0x22);
+                    break;
+                case 3:
+                    func_00139E18(0x23);
+                    break;
+                case 4:
+                    func_0011A2C8(D_001703A0->actor, 0x84);
+                    if (D_001703A0->actor->data->kind == 3) {
+                        D_001656D0[0] += (f32)Random() * (1.0f / 32768.0f) * 3.0f + 2.0f;
+                    }
+                    func_00139E18(0);
+                    break;
+                case 5:
+                    func_00139E18(0x45);
+                    break;
+                case 6:
+                    func_00139E18(0x26);
+                    break;
+                case 7:
+                    if (D_001703A0->noEscape != 0) {
+                        func_0011A2C8(D_001703A0->actor, 0x88);
+                        func_00139E18(0);
+                    }
+                    break;
+                }
+            }
+        }
+        if ((D_00161808.pressed & 0x20000) && (D_0016548D & 0x80)) {
+            actor = D_001703A0->actor;
+            actor->orderType = 1;
+            actor->speed = 1.0f;
+            func_0011A2C8(actor, 0x80);
+            func_00139E18(0);
+        }
+        break;
+    case 0x22:
+    case 0x23:
+        result = func_0013F218();
+        switch (result) {
+        case -1:
+            func_00139E18(0x10);
+            break;
+        case 3:
+            func_0011A2C8(D_001703A0->actor, 0x87);
+            func_00139E18(0);
+            break;
+        case 1:
+        case 2:
+            if (result == 1) {
+                D_001703A0->cost = gPartyMoves[D_001703A0->actor->move].cost;
+                range = gPartyMoves[D_001703A0->actor->move].range;
+                move = &gPartyMoves[D_001703A0->actor->move];
+                if ((move->flags & 0x80) && (move->target < 5 || move->target == 8)) {
+                    func_00139648(range, 1);
+                } else {
+                    func_00139648(range, 0);
+                }
+                func_00139E18(0x43);
+            } else {
+                data = (u8 *)gItems + gItems[D_001703A0->actor->move].data;
+                D_001703A0->cost = *(s16 *)(data + 4);
+                range = *(s8 *)(data + 1);
+                data = (u8 *)gItems + gItems[D_001703A0->actor->move].data;
+                if ((*(s8 *)(data + 0x16) & 0x80) && (*(s8 *)data < 5 || *(s8 *)data == 8)) {
+                    func_00139648(range, 1);
+                } else {
+                    func_00139648(range, 0);
+                }
+                func_00139E18(0x42);
+            }
+            switch (range) {
+            case 2:
+            case 5:
+            case 7:
+            case 10:
+            case 12:
+            case 13:
+                D_001703A0->targeting = 1;
+                D_001703A0->unk84 = 0;
+                D_001703A0->unk88 = 0;
+                D_001703A0->target = &D_00161B98[*(s32 *)((u8 *)D_001703A0->actor + 0x58)];
+                if (range == 7) {
+                    D_001703A0->ally = 1;
+                } else {
+                    D_001703A0->ally = 0;
+                }
+                break;
+            }
+            break;
+        }
+        break;
+    case 0x26:
+        switch (func_00143570()) {
+        case -1:
+            func_00139E18(0x10);
+            break;
+        case 1:
+            if ((D_00164F73 & 0xF) || D_001703A0->actor->charged != 0) {
+                func_0015A8C0(D_001703A0->actor);
+                func_00139E18(0);
+            } else {
+                func_00139E18(0x10);
+            }
+            break;
+        }
+        break;
+    case 0x40:
+    case 0x41:
+        func_00139C10();
+        if (D_00161818 & 2) {
+            SePlay(3, 0);
+            func_00139E18(0x10);
+        } else if (D_00161818 & 4) {
+            SePlay(2, 0);
+            if (D_001703A0->kind == 0x40) {
+                func_0011A2C8(D_001703A0->actor, 0x85);
+            } else {
+                func_0011A2C8(D_001703A0->actor, 0x86);
+            }
+            if (D_001703A0->actor->data->kind == 3) {
+                D_001656D0[0] += (f32)Random() * (1.0f / 32768.0f) * 2.0f + 1.0f;
+            }
+            func_00139E18(0);
+        }
+        break;
+    case 0x43:
+        func_00139C10();
+        if (D_00161818 & 2) {
+            SePlay(3, 0);
+            D_001703A0->busy = 2;
+            func_00139E18(0x23);
+        } else if (D_00161818 & 4) {
+            SePlay(2, 0);
+            if (D_001703A0->actor->move >= 0x3D) {
+                func_0011A2C8(D_001703A0->actor, 0xA1);
+            } else {
+                func_0011A2C8(D_001703A0->actor, 0xA0);
+            }
+            func_00139E18(0);
+        }
+        break;
+    case 0x42:
+        func_00139C10();
+        if (D_00161818 & 2) {
+            SePlay(3, 0);
+            D_001703A0->busy = 2;
+            func_00139E18(0x22);
+        } else if (D_00161818 & 4) {
+            SePlay(2, 0);
+            func_0011A2C8(D_001703A0->actor, 0xA3);
+            func_00139E18(0);
+        }
+        break;
+    case 0x45:
+        if (++D_001703A0->timer >= 0x30) {
+            D_001703A0->timer = 0;
+        }
+        if (D_00161808.pressed & 0x40) {
+            SePlay(1, 0);
+            if (--D_001703A0->spot < 0) {
+                D_001703A0->spot = 4;
+            }
+            D_001703A0->busy = 0;
+        } else if (D_00161808.pressed & 0x80) {
+            SePlay(1, 0);
+            if (++D_001703A0->spot >= 5) {
+                D_001703A0->spot = 0;
+            }
+            D_001703A0->busy = 0;
+        }
+        if (D_00161808.pressed & 2) {
+            SePlay(3, 0);
+            func_00139E18(0x10);
+        } else if (D_00161808.pressed & 4) {
+            SePlay(2, 0);
+            actor = D_001703A0->actor;
+            actor->orderType = 1;
+            actor->x = D_001703A0->spots[D_001703A0->spot].x;
+            actor->z = D_001703A0->spots[D_001703A0->spot].z;
+            actor->flags |= 0x10;
+            actor->speed = D_00161B00[actor->data->kind - 1].speed * 0.0001f;
+            func_0011A2C8(actor, 0x80);
+            func_00139E18(0);
+        }
+        break;
     }
 }
