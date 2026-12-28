@@ -139,7 +139,6 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
     s32 changed;
     f32 chance;
     f32 r;
-    f32 guard;
     s32 move;
 
     if (D_00165640 != 0x80) {
