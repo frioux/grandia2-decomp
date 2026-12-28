@@ -123,11 +123,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
         start = 0.0f;
     }
     frames = motion->frames;
-    actor->motion = motion;
     actor->unk34 = flags;
+    actor->unk30 = flags;
     actor->last = start;
     actor->frame = start;
-    actor->unk30 = flags;
+    actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
 }
 
