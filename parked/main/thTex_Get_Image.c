@@ -1,4 +1,4 @@
-/* score 615: the upper half of the output buffer address is kept in a register where the disc loads it again. */
+/* score 60: the delay slot of the store-image call in the 4-bit branch. */
 #include "common.h"
 
 typedef struct {
@@ -73,6 +73,7 @@ u8 *thTex_Get_Image(Handle *handle) {
             }
         }
         memcpy(D_00BBB500, image->data, image->size);
+        return D_00BBB500;
     } else {
         psm = func_00273DF0(t->format);
         if (psm == 0x14) {
