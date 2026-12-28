@@ -3,7 +3,7 @@
 extern void EvtScnrInputUpdate(s32);
 extern void func_00204B58();
 
-void EvtScnrPadUpdate(s32 arg0) {
+void func_00204C08(s32 arg0) {
     func_00204B58();
     EvtScnrInputUpdate(arg0);
 }

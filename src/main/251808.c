@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void IpPanelUpdate();
+extern void func_00258FD0();
 extern void njReleaseTextureAll();
 extern void njStopDisplay();
 extern void njPrintC(s32, s32 *);
@@ -11,8 +11,8 @@ extern s32 D_002E6190;
 extern s32 D_002E6198;
 extern s32 D_003FAAF8;
 
-void BtlHudUpdate(void) {
-    IpPanelUpdate();
+void func_00251808(void) {
+    func_00258FD0();
     njStopDisplay();
     njReleaseTextureAll();
 }
@@ -62,7 +62,7 @@ extern W *D_002E4F54;
 extern void *D_002E4FD0;
 extern u8 D_002E4FD8[], D_002E4F58[], D_002E4F40[];
 extern s32 func_0025EE50(s32);
-extern void *func_0025F090(s32);
+extern void *memAlloc(s32);
 extern void njSetTextureInfo(u8 *, void *, s32, s32, s32);
 extern void njSetTextureName(u8 *, u8 *, s32, s32);
 extern void njLoadTexture(u8 *);
@@ -75,7 +75,7 @@ void func_00251918(void) {
     D_002E4F54 = &D_002E4F48;
     D_002E4F54->unk0 = func_0025EE50(0);
     D_002E4F54->unk4 = 4;
-    D_002E4FD0 = func_0025F090(0x100000);
+    D_002E4FD0 = memAlloc(0x100000);
     njSetTextureInfo(D_002E4FD8, D_002E4FD0, 0x900, 0x400, 0x200);
     njSetTextureName(D_002E4F58, D_002E4FD8, 0, 0x40800000);
     njLoadTexture(D_002E4F40);

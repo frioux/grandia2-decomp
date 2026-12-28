@@ -17,7 +17,7 @@ void njExitSystem(void) {
     scePrintf(D_003FC418);
 }
 
-void IpPanelUpdate(void) {
+void func_00258FD0(void) {
     if (njCurrentTexList != 0) {
         njReleaseTexture(njCurrentTexList);
     }

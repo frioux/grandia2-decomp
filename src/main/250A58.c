@@ -9,12 +9,12 @@ extern void func_00254CD0(char *);
 extern u8 D_002B3630[], D_002B35D8[][0xC], D_002AF460[];
 extern void njInitTexture(u8 *, s32);
 extern void *D_002B3628;
-extern void *func_0025F090(s32);
+extern void *memAlloc(s32);
 extern void njInitTextureBuffer(void *, s32);
 extern void njSetTextureName(u8 *, char *, s32, s32);
 extern s32 njLoadTexture(u8 *);
-extern void EffSpawnModelEffects(void *);
-extern void IpPanelUpdate(void);
+extern void memFree(void *);
+extern void func_00258FD0(void);
 extern void njSetTexture(u8 *);
 
 void func_00250A58(void) {
@@ -48,17 +48,17 @@ void func_00250A58(void) {
     njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
     func_00254CD0(D_003FA950);
     njInitTexture(D_002B3630, 0x80);
-    D_002B3628 = func_0025F090(0x200080);
+    D_002B3628 = memAlloc(0x200080);
     njInitTextureBuffer(D_002B3628, 0x200080);
     njSetTextureName(D_002B35D8[0], D_003FA958, 0, 0x800000);
     njSetTextureName(D_002B35D8[1], D_003FA968, 1, 0x800000);
     njSetTextureName(D_002B35D8[2], D_003FA978, 2, 0x800000);
     njSetTextureName(D_002B35D8[3], D_003FA988, 3, 0x800000);
     if (njLoadTexture(D_002AF460) == -1) {
-        EffSpawnModelEffects(D_002B3628);
-        IpPanelUpdate();
+        memFree(D_002B3628);
+        func_00258FD0();
     } else {
-        EffSpawnModelEffects(D_002B3628);
+        memFree(D_002B3628);
         njSetTexture(D_002AF460);
     }
 }

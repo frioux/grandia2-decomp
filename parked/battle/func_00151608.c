@@ -102,7 +102,7 @@ extern void func_0014A520(Actor *, u8 *, s32);
 extern f32 func_0010C130(Actor *, s32, s32);
 extern void func_0010C908(Actor *, f32);
 extern void func_0011BA80(Actor *, s32, s32);
-extern void IpGaugeSetShown(s32);
+extern void func_001332E0(s32);
 extern void func_00117848(s32, s32, s32, s32);
 extern void func_00151E40(void);
 extern s32 KeyListFind(Actor *, s32, s32);
@@ -270,7 +270,7 @@ void func_00151608(Actor *actor) {
                         CameraStart(0, 0, actor, func_00151E40);
                         VoicePlayStream(data->kind + 0x690);
                         PanelSetValue(4, 0x12, 1);
-                        IpGaugeSetShown(0);
+                        func_001332E0(0);
                         actor->time = 0;
                         actor->step++;
                     case 1:

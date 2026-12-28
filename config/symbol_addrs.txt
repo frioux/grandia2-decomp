@@ -1,7 +1,7 @@
-// Names in the main executable (name = address;).
+// Names in the main executable (name = address,).
 //
 // The nj* (Ninja API), th* and sce* names come from the messages the functions
-// print themselves; the kernel names from the syscall number each stub uses.
+// print themselves, the kernel names from the syscall number each stub uses.
 
 LoadProgram = 0x00250228; // loads an overlay (table at 0x2AF204) and calls it
 njAddMatrix = 0x00256BF0;
@@ -387,7 +387,7 @@ sdHandles = 0x003F6F80; // 64 handles of 0x68 bytes
 sdStzIndex = 0x003F5F80; // STZ.IDX in memory
 sdSoundTable = 0x004018E8; // pointer to GR2.IDX
 
-// GS packet helpers: each writes one A+D register entry; the names follow the
+// GS packet helpers: each writes one A+D register entry, the names follow the
 // register numbers they pass (GS manual).
 gsDmaTag = 0x00276B38;
 gsGifTag = 0x00276B90;
@@ -1133,11 +1133,7 @@ strncat = 0x0029C820;
 strncmp = 0x0029C9D0;
 
 // Named by tools/rename.py (config/renames.txt).
-BtlHudUpdate = 0x00251808; // paired with the donor tree's function of this name (same code, 1 pairing)
 OccLoad = 0x00253380; // paired with the donor tree's function of this name (same code, 1 pairing)
-IpPanelUpdate = 0x00258FD0; // paired with the donor tree's function of this name (same code, 1 pairing)
-CamFollowRequest = 0x0025CAD0; // paired with the donor tree's function of this name (same code, 1 pairing)
-EffSpawnModelEffects = 0x0025F000; // paired with the donor tree's function of this name (same code, 1 pairing)
 _cleanup = 0x00266490; // paired with the donor tree's function of this name (same code, 6 pairings)
 _exit = 0x00268560; // paired with the donor tree's function of this name (same code, 3 pairings)
 MapModelAttachEffects = 0x002729F8; // paired with the donor tree's function of this name (same code, 1 pairing)
@@ -1156,7 +1152,6 @@ mpegTS = 0x00278830; // paired with the donor tree's function of this name (same
 videoDecCopy2area = 0x00278878; // paired with the donor tree's function of this name (same code, 2 pairings)
 videoDecProceedAudio = 0x002789B0; // paired with the donor tree's function of this name (same code, 2 pairings)
 SndDriverInit = 0x00279E30; // paired with the donor tree's function of this name (same code, 1 pairing)
-SndCheckFadeParams = 0x0027A968; // paired with the donor tree's function of this name (same code, 1 pairing)
 SndPcmMonitorOff = 0x0027B9F0; // paired with the donor tree's function of this name (same code, 1 pairing)
 SndPcmMonitorOn = 0x0027BA50; // paired with the donor tree's function of this name (same code, 1 pairing)
 SndIniReadLine = 0x0027C020; // paired with the donor tree's function of this name (same code, 2 pairings)
@@ -1206,8 +1201,6 @@ sceSifLoadFileReset = 0x002A9248; // paired with the donor tree's function of th
 sceSifLoadElfPart = 0x002A9798; // paired with the donor tree's function of this name (same code, 1 pairing)
 sceSifResetIop = 0x002A99B0; // paired with the donor tree's function of this name (same code, 2 pairings)
 sceSifIsAliveIop = 0x002A9AE0; // paired with the donor tree's function of this name (same code, 1 pairing)
-camFollowReqFlag = 0x002E7160; // what the donor tree's code calls it at the same places of 1 paired function
-camFollowReqValue = 0x002E7164; // what the donor tree's code calls it at the same places of 1 paired function
 mapModelCount = 0x002E8484; // what the donor tree's code calls it at the same places of 2 paired functions
 sndPcmBuf = 0x003EAB00; // what the donor tree's code calls it at the same places of 3 paired functions
 sndIopRecvData = 0x003F2B80; // what the donor tree's code calls it at the same places of 2 paired functions
@@ -1517,3 +1510,13 @@ njCnkGaMultiDrawObject = 0x0025DC30; // Ninja API, by what it does and its place
 njCnkSetGaMultiAmbient = 0x0025DD00; // Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
 syRand = 0x0025F638; // the C library rand() in 15 bits, in the system layer (syMalloc and friends)
 njCurrentTexList = 0x002E6D18; // what njSetTexture stores and the texture functions read
+njDrawQuadTexture = 0x002583A0; // the overlays call its slot that way, the Ninja quad texture draw
+memFree = 0x0025F000; // the overlays call its slot memFree or FREE, frees what func_0025F090 allocates
+memAlloc = 0x0025F090; // the overlays call its slot memAlloc or mAlloc
+sdLoading = 0x0027B620; // the battle calls its slot sdLoading, among the sd driver interface
+sdFlush = 0x0027B628; // the battle calls its slot sdFlush, among the sd driver interface
+asinf = 0x0027F060; // libm arcsine
+abs = 0x00299FD0; // integer absolute value
+isxdigit = 0x0029A2E0; // newlib isxdigit, by its code, the overlays call its slot that way
+isdigit = 0x0029A310; // newlib isdigit, by its code, the overlays call its slot that way
+toupper = 0x0029DF80; // newlib toupper, by its code, the overlays call its slot that way

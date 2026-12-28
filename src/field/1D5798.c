@@ -7,7 +7,7 @@ typedef struct {
 
 extern Table1D5798 *D_00238C9C;
 
-u8 *ChrTenantTrackGet(s32 i) {
+u8 *func_001D5798(s32 i) {
     if (i < 0) {
         return 0;
     }

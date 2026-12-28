@@ -11,7 +11,7 @@ typedef struct {
     u32 time;
 } SdVolumeRequest;
 
-s32 SndCheckFadeParams(SdVolumeRequest *request) {
+s32 func_0027A968(SdVolumeRequest *request) {
     if (request->volume >= 256) {
         return -9;
     }

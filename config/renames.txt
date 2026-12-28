@@ -1,8 +1,4 @@
-all func_00251808 BtlHudUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 all func_00253380 OccLoad paired with the donor tree's function of this name (same code, 1 pairing)
-all func_00258FD0 IpPanelUpdate paired with the donor tree's function of this name (same code, 1 pairing)
-all func_0025CAD0 CamFollowRequest paired with the donor tree's function of this name (same code, 1 pairing)
-all func_0025F000 EffSpawnModelEffects paired with the donor tree's function of this name (same code, 1 pairing)
 all func_00266490 _cleanup paired with the donor tree's function of this name (same code, 6 pairings)
 all func_00268560 _exit paired with the donor tree's function of this name (same code, 3 pairings)
 all func_002729F8 MapModelAttachEffects paired with the donor tree's function of this name (same code, 1 pairing)
@@ -21,7 +17,6 @@ all func_00278830 mpegTS paired with the donor tree's function of this name (sam
 all func_00278878 videoDecCopy2area paired with the donor tree's function of this name (same code, 2 pairings)
 all func_002789B0 videoDecProceedAudio paired with the donor tree's function of this name (same code, 2 pairings)
 all func_00279E30 SndDriverInit paired with the donor tree's function of this name (same code, 1 pairing)
-all func_0027A968 SndCheckFadeParams paired with the donor tree's function of this name (same code, 1 pairing)
 all func_0027B9F0 SndPcmMonitorOff paired with the donor tree's function of this name (same code, 1 pairing)
 all func_0027BA50 SndPcmMonitorOn paired with the donor tree's function of this name (same code, 1 pairing)
 all func_0027C020 SndIniReadLine paired with the donor tree's function of this name (same code, 2 pairings)
@@ -72,8 +67,6 @@ all func_002A9798 sceSifLoadElfPart paired with the donor tree's function of thi
 all func_002A99B0 sceSifResetIop paired with the donor tree's function of this name (same code, 2 pairings)
 all func_002A9AE0 sceSifIsAliveIop paired with the donor tree's function of this name (same code, 1 pairing)
 all D_002E6D18 gphLightList what the donor tree's code calls it at the same places of 2 paired functions
-all D_002E7160 camFollowReqFlag what the donor tree's code calls it at the same places of 1 paired function
-all D_002E7164 camFollowReqValue what the donor tree's code calls it at the same places of 1 paired function
 all D_002E8484 mapModelCount what the donor tree's code calls it at the same places of 2 paired functions
 all D_003EAB00 sndPcmBuf what the donor tree's code calls it at the same places of 3 paired functions
 all D_003F2B80 sndIopRecvData what the donor tree's code calls it at the same places of 2 paired functions
@@ -252,7 +245,6 @@ battle func_0010B770 BtlCircleSegIntersect paired with the donor tree's function
 battle func_0010E080 UtilWorldToScreen paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_00124B28 EnvFlareDrawSprite paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_00124C80 EnvFlareDraw paired with the donor tree's function of this name (same code, 1 pairing)
-battle func_001250C8 EnvShadowSetLightBlend paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_00126680 BtlCamBlend paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_00126F88 BtlCamCalcUnitsCentre paired with the donor tree's function of this name (same code, 3 pairings)
 battle func_001271C0 BtlCamFarthestUnitDist paired with the donor tree's function of this name (same code, 2 pairings)
@@ -266,10 +258,8 @@ battle func_00129A08 BtlPathAvoidHeading paired with the donor tree's function o
 battle func_0012A0C8 BtlUnitMoveToward paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_0012C1D8 PtclBtlDustInit paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_0012C240 PtclBtlDustAlloc paired with the donor tree's function of this name (same code, 1 pairing)
-battle func_0012C2A0 PtclBtlDustGroupFindFree paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_0012C2D8 PtclBtlDustSpawn paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_0012C918 PtclBtlDustUpdate paired with the donor tree's function of this name (same code, 1 pairing)
-battle func_0012CC70 PtclBtlDustPuffUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_0012CCA0 PtclBtlDustCloudUpdate paired with the donor tree's function of this name (same code, 2 pairings)
 battle func_0012CD08 PtclBtlDustRingUpdate paired with the donor tree's function of this name (same code, 2 pairings)
 battle func_0012CE48 PtclBtlDustSprayUpdate paired with the donor tree's function of this name (same code, 2 pairings)
@@ -278,7 +268,6 @@ battle func_00130550 FxTraceSparkUpdate paired with the donor tree's function of
 battle func_00130DC8 FxTraceUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_00132630 BtlDropCoinsUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_00133200 IpPanelDraw paired with the donor tree's function of this name (same code, 1 pairing)
-battle func_001332E0 IpGaugeSetShown paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_001333A0 IpGaugeUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_00134C80 IpGaugeDraw paired with the donor tree's function of this name (same code, 1 pairing)
 battle func_00136210 BtlHudDraw paired with the donor tree's function of this name (same code, 1 pairing)
@@ -309,7 +298,6 @@ field func_00192360 EvtScnrFlagGet paired with the donor tree's function of this
 field func_001B6FB0 FldUIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001B7058 FldIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001B7110 FldIntToDigitsN paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001B7F60 EvtMsgTileGridClear paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001B7F98 EvtMsgTileFramePlain paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001B8098 EvtMsgTileRectClear paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001B8100 EvtMsgTileFrame paired with the donor tree's function of this name (same code, 1 pairing)
@@ -318,25 +306,19 @@ field func_001B82E8 EvtMsgTilePut paired with the donor tree's function of this 
 field func_001CDAE8 ChrLadderStart paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001CE748 FldObjMoveCmdUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001CEC80 FldDirXZToAngle paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001D3DC8 VuMtxPoolReset paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001D5068 ChrTenantAreaGetPoint paired with the donor tree's function of this name (same code, 3 pairings)
 field func_001D5100 ChrTenantSetArea paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001D5168 ChrTenantAiRestart paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001D51C8 ChrTenantGet paired with the donor tree's function of this name (same code, 7 pairings)
-field func_001D5238 ChrTenantFindById paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001D5798 ChrTenantTrackGet paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001D57C8 ChrTenantTrackSetCount paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001D6FD0 ChrTenantCheckLeaveArea paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001D71E0 ChrTenantAiSetMode paired with the donor tree's function of this name (same code, 3 pairings)
 field func_001D72C8 ChrTenantAiUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001D7870 ChrTenantOpWalkToPoint paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001D9140 ChrTenantOpRestartAi paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001D9AA8 ChrTenantMoveToward paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001D9F08 ChrTenantFindAreaPoint paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001DB398 ChrTenantCanSeeLeader paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001DB730 ChrTenantAreaSetCount paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001DB768 ChrTenantAreaContains paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001DB880 MapWallGet paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001DB8D8 MapWallAllocCylinder paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001DDDC8 MapBorderSlide paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001DDF58 MapPolyResolve paired with the donor tree's function of this name (same code, 1 pairing)
@@ -346,10 +328,8 @@ field func_001DEEE0 MapPolyHeightAt paired with the donor tree's function of thi
 field func_001DF030 MapPolyNearestVertexHeight paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001DF380 MapBorderSlideWall paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001E0B50 EvtAreaSetCount paired with the donor tree's function of this name (same code, 2 pairings)
-field func_001E1B90 EvtAreaFindByIdNoResult paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001E20D0 EvtAreaGetResult paired with the donor tree's function of this name (same code, 3 pairings)
 field func_001E3970 EvtAreaClearMove paired with the donor tree's function of this name (same code, 2 pairings)
-field func_001E3A48 MapPathClearSlots paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001E3A98 OccSetCount paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001E3AC8 OccFindById paired with the donor tree's function of this name (same code, 2 pairings)
 field func_001E3B18 OccUpdate paired with the donor tree's function of this name (same code, 1 pairing)
@@ -375,7 +355,6 @@ field func_001E58C0 MapSplineStepLengths paired with the donor tree's function o
 field func_001E5AB0 MapSplineSolve paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001E5D88 MapPathLinearResample paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001E7798 ChrMotGetLastFrame paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001E9BF8 OccRotateBackwardStart paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001EA350 OccScaleForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001EA8F8 OccScaleBackwardStart paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001EAD08 OccSwitchForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
@@ -386,7 +365,6 @@ field func_001ED0D8 OccPathForward paired with the donor tree's function of this
 field func_001ED450 OccPartPairForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001ED508 OccPartPairForward paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001ED860 OccPartPairBackward paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001EE298 OccCamScriptForward paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001EE2B8 OccShakeForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001EE7C0 OccObjParamForwardStart paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001EE890 OccObjParamForward paired with the donor tree's function of this name (same code, 1 pairing)
@@ -427,7 +405,6 @@ field func_001F7B78 FldMoveCmdGlobalAdd22 paired with the donor tree's function 
 field func_001F7BE0 FldMoveCmdGlobalAdd23 paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001F7C30 FldMoveCmdGlobalAdd31 paired with the donor tree's function of this name (same code, 1 pairing)
 field func_001F7ED8 FldMoveCmdGlobalAdd24 paired with the donor tree's function of this name (same code, 1 pairing)
-field func_001FD830 MapEntranceGetCurrent paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00201170 OccConvertRecords paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00201FE8 OccsLoad paired with the donor tree's function of this name (same code, 1 pairing)
 field func_002020F8 EvtAreaLoad paired with the donor tree's function of this name (same code, 1 pairing)
@@ -437,7 +414,6 @@ field func_00203378 MapWallBuildCylinders paired with the donor tree's function 
 field func_00203778 FldSndEmitterLoad paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00204280 MapEntranceFindById paired with the donor tree's function of this name (same code, 2 pairings)
 field func_00204550 EvtScnrInputUpdate paired with the donor tree's function of this name (same code, 1 pairing)
-field func_00204C08 EvtScnrPadUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00207490 FldMemAlloc paired with the donor tree's function of this name (same code, 10 pairings)
 field func_00207578 EvtSystemFlagSet paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00207688 FldInputLockSet paired with the donor tree's function of this name (same code, 1 pairing)
@@ -454,8 +430,6 @@ field func_00213D18 CamScrGet paired with the donor tree's function of this name
 field func_00213D58 CamScrUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00214760 VuVecDot paired with the donor tree's function of this name (same code, 2 pairings)
 field func_0021A488 FldPointLightGet paired with the donor tree's function of this name (same code, 2 pairings)
-field func_00229AF8 GphWipeStart paired with the donor tree's function of this name (same code, 1 pairing)
-field func_00229B20 GphWipeStop paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00233048 FileChunkParse paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00233160 FileChunk8Relocate paired with the donor tree's function of this name (same code, 1 pairing)
 field func_00233210 FileChunk8List paired with the donor tree's function of this name (same code, 1 pairing)
@@ -502,7 +476,6 @@ field D_002471C8 fldMoveCmdGlobalList what the donor tree's code calls it at the
 field D_00249314 camScrTable what the donor tree's code calls it at the same places of 1 paired function
 field D_002497D8 gphWipe what the donor tree's code calls it at the same places of 2 paired functions
 title func_0017A198 EvtScnrInputUpdate paired with the donor tree's function of this name (same code, 1 pairing)
-title func_0017A7F0 EvtScnrPadUpdate paired with the donor tree's function of this name (same code, 1 pairing)
 title func_0017DCF0 FldIntToDigits paired with the donor tree's function of this name (same code, 1 pairing)
 all func_00256C00 njAddVector Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
 all func_00256C70 njCalcPoint Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
@@ -643,3 +616,13 @@ all func_0025DC30 njCnkGaMultiDrawObject Ninja API, by what it does and its plac
 all func_0025DD00 njCnkSetGaMultiAmbient Ninja API, by what it does and its place among the stubs that print their names (they are in alphabetical order)
 all func_0025F638 syRand the C library rand() in 15 bits, in the system layer (syMalloc and friends)
 all gphLightList njCurrentTexList what njSetTexture stores and the texture functions read
+all func_0025F000 memFree the overlays call its slot memFree or FREE; frees what func_0025F090 allocates
+all func_0025F090 memAlloc the overlays call its slot memAlloc or mAlloc
+all func_0027B620 sdLoading the battle calls its slot sdLoading, among the sd driver interface
+all func_0027B628 sdFlush the battle calls its slot sdFlush, among the sd driver interface
+all func_0029DF80 toupper newlib toupper, by its code; the overlays call its slot that way
+all func_0029A310 isdigit newlib isdigit, by its code; the overlays call its slot that way
+all func_0029A2E0 isxdigit newlib isxdigit, by its code; the overlays call its slot that way
+all func_0027F060 asinf libm arcsine
+all func_00299FD0 abs integer absolute value
+all func_002583A0 njDrawQuadTexture the overlays call its slot that way; the Ninja quad texture draw

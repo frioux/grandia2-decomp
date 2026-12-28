@@ -13,7 +13,7 @@ extern u32 func_0029A3E8(s32);
 extern s32 scePrintf(const char *, ...);
 
 /* Allocate from the heap and remember the block; on failure print the heap and stop. */
-void *func_0025F090(s32 size) {
+void *memAlloc(s32 size) {
     u32 data;
     s32 i;
 

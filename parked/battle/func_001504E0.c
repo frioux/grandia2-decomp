@@ -80,7 +80,7 @@ extern void VoicePlayStream(s32);
 extern void VoicePlayStored(void);
 extern void BtlUnitMoveToward(Actor *, f32 *, s32, f32, f32);
 extern void func_0012F5B8(s32);
-extern void IpGaugeSetShown(s32);
+extern void func_001332E0(s32);
 extern void func_00117848(s32, s32, s32, s32);
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
@@ -176,7 +176,7 @@ void func_001504E0(Actor *actor) {
                     }
                     other++;
                 }
-                IpGaugeSetShown(0);
+                func_001332E0(0);
             } else
                 if (actor->timer == 0x3C) {
                 func_00117848(1, 0, 0xFF000000, 0x78);

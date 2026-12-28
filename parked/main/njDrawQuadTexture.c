@@ -57,7 +57,7 @@ inline static void Fill(Pair *pair, f32 *r, f32 z, u32 color) {
     pair->color0 = color;
 }
 
-void func_002583A0(f32 *r) {
+void njDrawQuadTexture(f32 *r) {
     s32 entry = 0;
     f32 ox = ((f32) D_002E7184) + 2048.0f;
     f32 oy;

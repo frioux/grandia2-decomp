@@ -55,7 +55,7 @@ extern f32 D_0023B7D8[];
 extern f32 D_0023B818[];
 extern void func_002002A0(s32);
 extern S22DA78Actor *func_0020D248(s32);
-extern S22DA78Object *ChrTenantFindById(s32);
+extern S22DA78Object *func_001D5238(s32);
 extern S22DA78Actor *func_001CEE38(s32);
 extern void func_0022BE78(S22DA78Model *, s32);
 extern void func_0022C058(S22DA78Model *, s32, s32);
@@ -94,7 +94,7 @@ void func_0022DA78(void) {
     func_0022C058(D_00249868->model, 0x1000, 0);
     func_0022BE88(D_00249868->model, zero);
     D_00249870 = func_0020D248(2);
-    object = ChrTenantFindById(0x65);
+    object = func_001D5238(0x65);
     D_0024986C = object;
     object->flags |= 0x40;
     func_0022BE78(object->model, 0x81);

@@ -482,8 +482,8 @@ typedef struct OccEntry {
 struct OccCond;
 struct OccEntry;
 s32 func_00213CA8(s32);
-void OccCamScriptForward(struct OccEntry *);
-void OccCamScriptForward(OccEntry *o) {
+void func_001EE298(struct OccEntry *);
+void func_001EE298(OccEntry *o) {
     OccCamScript *s = (( OccCamScript *)((u8 *)(o) + 0x20));
     if (s->mode == 0) {
         func_00213CA8(s->script);

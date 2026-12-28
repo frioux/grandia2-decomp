@@ -287,13 +287,13 @@ void func_001A2628(void);
 void func_001A3E50(s32 a);
 void func_001B74A8(s32 arg);
 void func_001B7E70(void);
-void EvtMsgTileGridClear(void);
+void func_001B7F60(void);
 s32 func_001C8838(s32 member, u16 arg);
 void func_001C8878(u8 a, s32 member);
 void func_001C8998(Member *m, s32 a, u16 b, s32 c);
 void func_001C9288(Member *m, s32 a, s32 b, s32 c, s32 d);
 void ChrTenantSetArea(s32 a, u8 b);
-s32 ChrTenantFindById(u8 a);
+s32 func_001D5238(u8 a);
 s32 func_001D5278(u16 a, u8 b);
 u8 *OccFindById(s32 id);
 void func_001E4248(s16 id);
@@ -450,7 +450,7 @@ void MsgRunCommands(void) {
                     b[1] = *(D_00236E24++);
                     b[2] = *(D_00236E24++);
                     ScriptVarWrite(0, 0x120, b[1]);
-                    func_001FB0E8(ChrTenantFindById(b[2]));
+                    func_001FB0E8(func_001D5238(b[2]));
                     D_00236E24 += 2;
                     return;
                 case 6:
@@ -964,11 +964,11 @@ void MsgRunCommands(void) {
                 }
             }
                 if (b[0] == 1) {
-                EvtMsgTileGridClear();
+                func_001B7F60();
                 func_001A08A8(D_00236E78, 0, 0x10000);
             } else
                 if (b[0] != 0x20) {
-                EvtMsgTileGridClear();
+                func_001B7F60();
                 func_001A08A8(D_00236E78, 0, 0x20000);
             }
                 if (b[0] == 0) {

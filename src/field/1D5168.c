@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern void *ChrTenantFindById();
+extern void *func_001D5238();
 extern void *D_00246D88;
 
 void ChrTenantAiRestart(s32 arg0, s32 arg1) {
     s32 var_a1;
     void *var_v0;
-    var_v0 = ChrTenantFindById();
+    var_v0 = func_001D5238();
     if ((var_v0 != 0) && (arg1 > 0)) {
         var_a1 = arg1;
         do {

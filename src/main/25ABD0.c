@@ -32,7 +32,7 @@ extern s32 D_002E6AF4;
 extern char D_0040B850[];
 extern char D_003FC9E8[];
 extern s32 strlen(const char *);
-extern s32 func_0029DF80(s32);
+extern s32 toupper(s32);
 
 void func_0025AC50(s32 pos, const char *str) {
     s32 i;
@@ -41,7 +41,7 @@ void func_0025AC50(s32 pos, const char *str) {
     D_0040B850[D_002E6AF4++] = pos >> 16;
     D_0040B850[D_002E6AF4++] = pos - 1;
     for (i = 0; i < len + 1; i++) {
-        D_0040B850[D_002E6AF4++] = func_0029DF80(*str++);
+        D_0040B850[D_002E6AF4++] = toupper(*str++);
     }
     if (D_002E6AF4 >= 0x800) {
         scePrintf(D_003FC9E8);

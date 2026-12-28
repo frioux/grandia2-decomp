@@ -23,7 +23,7 @@ typedef struct MapWallList {
     MapWall *items[1024];
 } MapWallList;
 extern MapWallList *mapWallList;
-s32 MapWallGet(s32 arg0) {
+s32 func_001DB880(s32 arg0) {
     if (arg0 < 0) {
         return 0;
     }

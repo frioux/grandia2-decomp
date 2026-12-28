@@ -1,4 +1,4 @@
-// Names in BATTLE.BIN (name = address;)
+// Names in BATTLE.BIN (name = address,)
 // Software floating point (src/lib/fp-bit.c): GCC's fp-bit.c routines,
 // recognised by their code.
 __pack_d = 0x0015FE60;
@@ -98,7 +98,6 @@ BtlCircleSegIntersect = 0x0010B770; // paired with the donor tree's function of 
 UtilWorldToScreen = 0x0010E080; // paired with the donor tree's function of this name (same code, 1 pairing)
 EnvFlareDrawSprite = 0x00124B28; // paired with the donor tree's function of this name (same code, 1 pairing)
 EnvFlareDraw = 0x00124C80; // paired with the donor tree's function of this name (same code, 1 pairing)
-EnvShadowSetLightBlend = 0x001250C8; // paired with the donor tree's function of this name (same code, 1 pairing)
 BtlCamBlend = 0x00126680; // paired with the donor tree's function of this name (same code, 1 pairing)
 BtlCamCalcUnitsCentre = 0x00126F88; // paired with the donor tree's function of this name (same code, 3 pairings)
 BtlCamFarthestUnitDist = 0x001271C0; // paired with the donor tree's function of this name (same code, 2 pairings)
@@ -112,10 +111,8 @@ BtlPathAvoidHeading = 0x00129A08; // paired with the donor tree's function of th
 BtlUnitMoveToward = 0x0012A0C8; // paired with the donor tree's function of this name (same code, 1 pairing)
 PtclBtlDustInit = 0x0012C1D8; // paired with the donor tree's function of this name (same code, 1 pairing)
 PtclBtlDustAlloc = 0x0012C240; // paired with the donor tree's function of this name (same code, 1 pairing)
-PtclBtlDustGroupFindFree = 0x0012C2A0; // paired with the donor tree's function of this name (same code, 1 pairing)
 PtclBtlDustSpawn = 0x0012C2D8; // paired with the donor tree's function of this name (same code, 1 pairing)
 PtclBtlDustUpdate = 0x0012C918; // paired with the donor tree's function of this name (same code, 1 pairing)
-PtclBtlDustPuffUpdate = 0x0012CC70; // paired with the donor tree's function of this name (same code, 1 pairing)
 PtclBtlDustCloudUpdate = 0x0012CCA0; // paired with the donor tree's function of this name (same code, 2 pairings)
 PtclBtlDustRingUpdate = 0x0012CD08; // paired with the donor tree's function of this name (same code, 2 pairings)
 PtclBtlDustSprayUpdate = 0x0012CE48; // paired with the donor tree's function of this name (same code, 2 pairings)
@@ -124,7 +121,6 @@ FxTraceSparkUpdate = 0x00130550; // paired with the donor tree's function of thi
 FxTraceUpdate = 0x00130DC8; // paired with the donor tree's function of this name (same code, 1 pairing)
 BtlDropCoinsUpdate = 0x00132630; // paired with the donor tree's function of this name (same code, 1 pairing)
 IpPanelDraw = 0x00133200; // paired with the donor tree's function of this name (same code, 1 pairing)
-IpGaugeSetShown = 0x001332E0; // paired with the donor tree's function of this name (same code, 1 pairing)
 IpGaugeUpdate = 0x001333A0; // paired with the donor tree's function of this name (same code, 1 pairing)
 IpGaugeDraw = 0x00134C80; // paired with the donor tree's function of this name (same code, 1 pairing)
 BtlHudDraw = 0x00136210; // paired with the donor tree's function of this name (same code, 1 pairing)

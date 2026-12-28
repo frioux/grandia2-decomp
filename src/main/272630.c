@@ -24,8 +24,8 @@ typedef struct {
     s32 size;
 } TexSlot;
 
-extern void EffSpawnModelEffects(void *);
-extern void *func_0025F090(s32);
+extern void memFree(void *);
+extern void *memAlloc(s32);
 extern s32 func_00272AB8(s32);
 extern void *memcpy(void *, const void *, s32);
 extern void scePrintf(const char *, ...);
@@ -42,7 +42,7 @@ void thBitBlt_Entry(s32 *tex, void *pixels) {
     size = func_00272630((s32) tex);
     if (slot != -1) {
         if (D_DBBEA0[slot].size < size) {
-            EffSpawnModelEffects(D_DBBEA0[slot].data);
+            memFree(D_DBBEA0[slot].data);
         } else {
             alloc = 0;
         }
@@ -58,7 +58,7 @@ void thBitBlt_Entry(s32 *tex, void *pixels) {
     D_DBBEA0[slot].key = *tex;
     D_DBBEA0[slot].size = size;
     if (alloc) {
-        D_DBBEA0[slot].data = func_0025F090(size);
+        D_DBBEA0[slot].data = memAlloc(size);
     }
     memcpy(D_DBBEA0[slot].data, pixels, size);
 }
@@ -71,7 +71,7 @@ typedef struct {
 
 extern Entry D_00DBBEA0[];
 extern u32 mapModelCount;
-extern void EffSpawnModelEffects(void *);
+extern void memFree(void *);
 
 /* Release an entry and move the last one into its place. */
 void func_00272820(u32 index) {
@@ -79,7 +79,7 @@ void func_00272820(u32 index) {
 
     if (index < mapModelCount) {
         D_00DBBEA0[index].key = 0xFFFFFFFF;
-        EffSpawnModelEffects(D_00DBBEA0[index].data);
+        memFree(D_00DBBEA0[index].data);
         D_00DBBEA0[index].data = 0;
         D_00DBBEA0[index].flags = 0;
         last = mapModelCount - 1;

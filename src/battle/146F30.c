@@ -24,7 +24,7 @@ extern void PanelSetValue(s32, s32, s32);
 extern void TutorialStart(void);
 extern void func_00117848(s32, s32, s32, s32);
 extern void func_001331D8(s32);
-extern void IpGaugeSetShown(s32);
+extern void func_001332E0(s32);
 extern s32 func_00146C80(void);
 extern void BtlStartCamDefault();
 extern void BtlStartCamSurprised();
@@ -93,7 +93,7 @@ void func_00146F30(void) {
         D_00165644 = 0;
         func_001331D8(1);
         PanelSetValue(4, 0x10, 1);
-        IpGaugeSetShown(1);
+        func_001332E0(1);
         if (D_001655D0 == 2) {
             Actor *member;
             s32 j;

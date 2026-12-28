@@ -18,7 +18,7 @@ extern Actor D_00161B18[];
 extern Current D_00165DD0;
 extern s32 func_0010CD10();
 
-void IpGaugeSetShown(s32 arg0) {
+void func_001332E0(s32 arg0) {
     if (arg0 == 0) {
         D_00165DDC = 0;
         return;

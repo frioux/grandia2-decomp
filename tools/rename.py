@@ -47,7 +47,7 @@ def parse(line):
     scope, old, new, evidence = (line.split(None, 3) + [""])[:4]
     if scope not in SCOPES or not re.fullmatch(r"[A-Za-z_]\w*", new) or not evidence:
         sys.exit(f"rename.py: not `scope old new evidence`: {line}")
-    return scope, old, new, evidence.replace(":", ",")
+    return scope, old, new, evidence.replace(":", ",").replace(";", ",")
 
 
 def addresses(scope):
@@ -94,14 +94,15 @@ def replace(paths, renames):
     if not renames:
         return 0
     others = "".join(f"|{n}" for n in renames if not ADDRESS.match(n))
-    words = re.compile(rf"\b(?:(?:D|func)_[0-9A-F]{{6,8}}{others})\b")
+    # NameSlot, the pointer table's slot of Name (include/slots.h), follows Name
+    words = re.compile(rf"\b((?:D|func)_[0-9A-F]{{6,8}}{others})(Slot)?\b")
 
     def new_name(match):
-        word = match.group(0)
+        word, slot = match.group(1), match.group(2) or ""
         # some files write an address without its leading zeros
         kind, _, digits = word.partition("_")
         old = word if word in renames else f"{kind}_{digits:0>8}"
-        return renames[old][0] if old in renames else word
+        return renames[old][0] + slot if old in renames else match.group(0)
     changed = 0
     for path in paths:
         text = path.read_text(errors="surrogateescape")
@@ -152,6 +153,12 @@ def main():
     # a doc's address name is unambiguous only if one program's sources use it
     changed = sum(replace(sources(scope), renames) for scope, renames in scopes.items())
     changed += replace((ROOT / "docs").glob("*.md"), scopes.get("all", {}))
+    for scope, renames in scopes.items():
+        path = symbol_file(scope)
+        text = path.read_text()
+        new = re.sub(r"^(\w+)Slot =", lambda m: f"{renames.get(m[1], m)[0]}Slot =" if m[1] in renames else m[0], text,
+                     flags=re.M)
+        path.write_text(new)
     # the fast tools find a parked function's file by its name
     for scope, renames in scopes.items():
         for path in (ROOT / "parked").glob("*/*.c" if scope == "all" else f"{scope}/*.c"):

@@ -2,7 +2,7 @@
 
 extern void *D_00238EF8;
 
-void EvtAreaFindByIdNoResult(s32 arg0) {
+void func_001E1B90(s32 arg0) {
     s32 temp_a2;
     s32 var_a1;
     void *var_v1;

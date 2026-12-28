@@ -37,8 +37,8 @@ void func_002520A8(void) {
 
 extern s32 D_002E6518;
 extern void func_002520A8(void);
-extern void EffSpawnModelEffects(void *);
-extern void *func_0025F090(s32);
+extern void memFree(void *);
+extern void *memAlloc(s32);
 extern char *strcpy(char *, const char *);
 extern Disc *func_00255330(const char *, s32);
 extern s32 func_00255538(Disc *, s32, void *);
@@ -54,7 +54,7 @@ s32 func_002520E0(s32 n, const char *name, s32 unused, s32 count) {
         D_002E6518 = 0;
     }
     if (sndBgmChannels[n].arc != 0) {
-        EffSpawnModelEffects(sndBgmChannels[n].arc);
+        memFree(sndBgmChannels[n].arc);
     }
     strcpy(sndBgmChannels[n].name, name);
     sndBgmChannels[n].file = func_00255330(name, 0);
@@ -62,9 +62,9 @@ s32 func_002520E0(s32 n, const char *name, s32 unused, s32 count) {
         return -1;
     }
     sndBgmChannels[n].size = count * 8 + 0x10;
-    buffer = func_0025F090(((count * 8 + 0x80F) >> 11 << 11) + 0x800);
+    buffer = memAlloc(((count * 8 + 0x80F) >> 11 << 11) + 0x800);
     if (func_00255538(sndBgmChannels[n].file, (sndBgmChannels[n].size + 0x7FF) >> 11, buffer) != 0) {
-        EffSpawnModelEffects(buffer);
+        memFree(buffer);
         func_00254D90(sndBgmChannels[n].file);
         return -1;
     }
@@ -73,9 +73,9 @@ s32 func_002520E0(s32 n, const char *name, s32 unused, s32 count) {
         *info = *sndBgmChannels[n].file->node->info;
     }
     func_00254D90(sndBgmChannels[n].file);
-    sndBgmChannels[n].arc = func_0025F090(sndBgmChannels[n].size);
+    sndBgmChannels[n].arc = memAlloc(sndBgmChannels[n].size);
     memcpy(sndBgmChannels[n].arc, buffer, sndBgmChannels[n].size);
-    EffSpawnModelEffects(buffer);
+    memFree(buffer);
     sndBgmChannels[n].count = count;
     return 0;
 }

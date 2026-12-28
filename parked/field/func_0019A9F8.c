@@ -33,7 +33,7 @@ typedef struct {
 extern u8 D_00237128[]; /* slot of each member */
 
 Field *func_001FCDD8(void);
-Model *ChrTenantFindById(u8 id);
+Model *func_001D5238(u8 id);
 Effect *func_0020DDB8(u8 id);
 void func_0019A848(void);
 void FldInputLockSet(s32 a, s32 b);
@@ -56,7 +56,7 @@ void func_0019A9F8(Party *party)
     if (new_var == new_var2)
     {
       u8 *slot = &D_00237128[party->member[i]];
-      Model *model = ChrTenantFindById(info->model[*slot][new_var2]);
+      Model *model = func_001D5238(info->model[*slot][new_var2]);
       if (model != new_var2)
       {
         Effect *effect;

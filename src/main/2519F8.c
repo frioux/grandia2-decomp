@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern s32 D_002E4FD0;
-extern void EffSpawnModelEffects(s32);
+extern void memFree(s32);
 
 void func_002519F8(void) {
-    EffSpawnModelEffects(D_002E4FD0);
+    memFree(D_002E4FD0);
 }
 
 typedef struct {

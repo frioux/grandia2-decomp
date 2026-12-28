@@ -3,7 +3,7 @@
 extern s32 mapPathWork;
 extern s32 *D_00238F68;
 
-void MapPathClearSlots(void) {
+void func_001E3A48(void) {
     s32 var_v0;
     void *var_v1;
 

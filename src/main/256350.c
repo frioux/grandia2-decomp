@@ -4,7 +4,7 @@ extern char *func_00254CB8(void);
 extern char *strcpy(char *, const char *);
 extern s32 func_0029C1D0(char *, const char *);
 extern u32 strlen(const char *);
-extern s32 func_0029DF80(s32);
+extern s32 toupper(s32);
 extern s32 func_002773B8(const char *, s32, s32);
 extern s32 D_0040A738;
 extern s32 D_0040A72C;
@@ -34,7 +34,7 @@ void func_00256380(s32 a, char *name) {
     strcpy(path, func_00254CB8());
     func_0029C1D0(path, name);
     for (i = 0; i < (strlen(path) + 1); i++) {
-        path[i] = func_0029DF80(path[i]);
+        path[i] = toupper(path[i]);
     }
     func_002773B8(path, (D_0040A738 ^ 1) == 0, D_002E6AEC);
     D_0040A72C = 1;

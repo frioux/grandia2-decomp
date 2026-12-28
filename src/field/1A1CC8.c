@@ -13,7 +13,7 @@ s32 func_001A2D20(u8 arg);
 void func_001C72D0(s32 arg);
 void func_00208BF0(s32 buffer);
 void EvtScnrFlagSet(s32 flag, s32 value);
-void EvtScnrPadUpdate(s32 arg);
+void func_00204C08(s32 arg);
 void func_00188CE8(void);
 s32 EvtScnrFlagGet(s32 flag);
 void func_001A1E50(s32 arg);
@@ -43,7 +43,7 @@ s32 func_001A1CC8(void) {
             while (0);
             (*(s32 **)0x104010)[0] = 0;
             EvtScnrFlagSet(0x8D0, 0);
-            EvtScnrPadUpdate(D_00237388);
+            func_00204C08(D_00237388);
             if (D_002397EC & 1) {
                 if (D_0024683C >= 5) {
                     D_0024683C = 4;

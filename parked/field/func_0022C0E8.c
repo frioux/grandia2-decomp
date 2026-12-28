@@ -14,7 +14,7 @@ s32 fptodp();
 s32 *func_001CEE38();
 s32 *func_0020D248();
 s32 func_00212DC8();
-s32 GphWipeStart();
+s32 func_00229AF8();
 s32 func_0022BE78();
 s32 func_0022C058();
 s32 func_0022C9F0();
@@ -99,7 +99,7 @@ s16 func_0022C0E8(s32 arg1) {
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0xB;
             /* fallthrough */
         case 11:
-            GphWipeStart(2, 0, 1);
+            func_00229AF8(2, 0, 1);
             var_v1 = 0xC;
 block_56:
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = var_v1;
@@ -216,7 +216,7 @@ block_75:
             if (((*(s32 *)((u8 *)&D_249810 - 0x67F0)) < 2) && ((s16) (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) < 2)) {
                 if ((*(s32 *)0x249824 == 0) || (var_v0_2 = *(s32 *)0x249824, (((*(s32 *)((u8 *)(gFieldPad) + 0x10)) & 2) != 0))) {
                     *(s32 *)0x249808 = (s16) ((u16) *(s32 *)0x249808 + 1);
-                    GphWipeStart(2, 0, 0, 0x250000);
+                    func_00229AF8(2, 0, 0, 0x250000);
                     (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0x16;
                     *(s32 *)0x249824 = 0x1E;
                     goto block_76;
@@ -232,7 +232,7 @@ block_75:
             }
             goto block_77;
         case 30:
-            GphWipeStart(2, 0, 0);
+            func_00229AF8(2, 0, 0);
             var_v1 = 0x1F;
             goto block_56;
         case 31:

@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern s32 camFollowReqFlag;
-extern s32 camFollowReqValue;
+extern s32 D_002E7160;
+extern s32 D_002E7164;
 
-void CamFollowRequest(s32 arg0) {
-    camFollowReqFlag = 1;
-    camFollowReqValue = arg0;
+void func_0025CAD0(s32 arg0) {
+    D_002E7160 = 1;
+    D_002E7164 = arg0;
 }

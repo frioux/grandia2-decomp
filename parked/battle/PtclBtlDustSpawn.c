@@ -4,7 +4,7 @@
 extern s32 ptclBtlDustGroups;
 extern void * func_0010F410(s32);
 extern void * PtclBtlDustAlloc(void);
-extern s32 PtclBtlDustGroupFindFree(void);
+extern s32 func_0012C2A0(void);
 
 void PtclBtlDustSpawn(s32 arg0, void *arg1, f32 fparg0, f32 fparg1) {
     f32 (*temp_a1)();
@@ -70,7 +70,7 @@ block_11:
         }
         break;
     case 0x80:
-        temp_v0 = PtclBtlDustGroupFindFree();
+        temp_v0 = func_0012C2A0();
         if (temp_v0 < 0x20) {
             temp_v0_2 = func_0010F410(0x74);
             (*(s32 *)((u8 *)(temp_v0_2) + 0)) = arg0;
@@ -113,7 +113,7 @@ loop_16:
         }
         break;
     case 0x81:
-        temp_v0_5 = PtclBtlDustGroupFindFree();
+        temp_v0_5 = func_0012C2A0();
         if (temp_v0_5 < 0x20) {
             temp_v0_6 = func_0010F410(0x34);
             (*(s32 *)((u8 *)(temp_v0_6) + 0)) = arg0;

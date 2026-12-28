@@ -7,7 +7,7 @@ extern s32 VuMtxMul(s32, s32);
 extern s32 D_0023A1A8;
 extern s32 func_00209F30(s32);
 
-void VuMtxPoolReset(void) {
+void func_001D3DC8(void) {
     s32 *temp_new;
     temp_new = (s32 *) (((u8 *) (&vuMtxPool)) + 0);
     *((s32 *) (((u8 *) (&vuMtxPool)) + 4)) = (s32) (*temp_new);

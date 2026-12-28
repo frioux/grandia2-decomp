@@ -1,4 +1,4 @@
-// Names in ENDING.BIN (name = address;)
+// Names in ENDING.BIN (name = address,)
 // Software floating point (src/lib/fp-bit.c): GCC's fp-bit.c routines,
 // recognised by their code.
 __pack_d = 0x0017E098;

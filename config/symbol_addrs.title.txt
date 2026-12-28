@@ -1,4 +1,4 @@
-// Names in GR2TITLE.BIN (name = address;)
+// Names in GR2TITLE.BIN (name = address,)
 // Software floating point (src/lib/fp-bit.c): GCC's fp-bit.c routines,
 // recognised by their code.
 __pack_d = 0x001860C0;
@@ -37,5 +37,4 @@ __muldi3 = 0x00187998; // called for 64-bit multiplies by __muldf3
 
 // Named by tools/rename.py (config/renames.txt).
 EvtScnrInputUpdate = 0x0017A198; // paired with the donor tree's function of this name (same code, 1 pairing)
-EvtScnrPadUpdate = 0x0017A7F0; // paired with the donor tree's function of this name (same code, 1 pairing)
 FldIntToDigits = 0x0017DCF0; // paired with the donor tree's function of this name (same code, 1 pairing)
