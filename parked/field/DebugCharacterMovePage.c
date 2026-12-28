@@ -1,3 +1,4 @@
+/* PARKED at score 426: register allocation and instruction order differ. */
 #include "common.h"
 
 typedef struct  {
@@ -60,12 +61,15 @@ void DebugCharacterMovePage(void) {
         return;
     }
     if (D_00236C60 == 0) {
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30005, STR_0023F608);
-        move = &D_00236C68;
+        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F608, 0);
+        do {
+            move = &D_00236C68;
+        }
+        while (0);
         character = func_001D5238(move->id);
         found = character != ((void *) 0);
     } else {
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30005, STR_0023F620);
+        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F620, 0);
         move = &D_00236C78;
         do {
             object = func_0020D248(move->id);
