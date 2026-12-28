@@ -1,5 +1,6 @@
+/* score 290: the queue head is read later and the delay slot after it is found empty. */
+/* volatile in delay slots */
 #include "common.h"
-/* score 310: the delay slot after the queue head is found empty. */
 
 typedef struct Server {
     u32 command;
@@ -34,15 +35,12 @@ void sceSifRegisterRpc(Server *server, u32 command, void *function, void *buffer
     Server *temp_new;
     disable();
     server->next = 0;
-    do {
-    }
-    while (0);
     server->link = 0;
+    server->cancel = cancel;
+    server->cancel_buffer = cancel_buffer;
     server->command = command;
     server->function = function;
     server->buffer = buffer;
-    server->cancel = cancel;
-    server->cancel_buffer = cancel_buffer;
     server->queue = queue;
     temp_new = queue->first;
     if (temp_new == 0) {
