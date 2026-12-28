@@ -1,5 +1,5 @@
-/* score 280 - same size, register allocation and instruction order differ */
 #include "common.h"
+#pragma oldas
 
 typedef struct S21ED48 {
     u16 flags;
@@ -22,19 +22,11 @@ extern s32 func_002177A0(S21ED48 *, s32, s32);
 
 s32 func_0021ED48(S21ED48 *node, S21ED48 *target, void *arg) {
     s32 state;
-    do {
-    }
-    while (0);
+    void (*pop)(void);
 retry:
     do {
-        do {
-        }
-        while (0);
         if (node->flags & 0x1000) {
-            do {
-            }
-            while (0);
-            node = node->link;
+                node = node->link;
             goto retry;
         }
         (*((void (**)(void)) 0x10087C))();
@@ -55,18 +47,17 @@ retry:
             D_0023AF54 += D_0023AF4C * 8;
         }
         if (node == target) {
-            (*((void (**)(void *)) 0x1006C0))(arg);
-            (*((void (**)(void)) 0x10080C))();
+            ((void (*)(void *)) *(s32 *) 0x1006C0)(arg);
+            pop = *(void (**)(void)) 0x10080C;
+            pop();
             return 1;
         }
         if ((node->child != 0) && (func_0021ED48(node->child, target, arg) == 1)) {
-            (*((void (**)(void)) 0x10080C))();
+            pop = *(void (**)(void)) 0x10080C;
+            pop();
             return 1;
         }
         (*((void (**)(void)) 0x10080C))();
-        do {
-        }
-        while (0);
         node = node->next;
     } while (node != 0);
     return 0;

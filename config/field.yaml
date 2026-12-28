@@ -2017,7 +2017,7 @@ segments:
       - [0x0A6900, c, 21E900]
       - [0x0A69D0, c, 21E9D0]
       - [0x0A6C18, c, 21EC18]
-      - [0x0A6D48, asm, 21ED48]
+      - [0x0A6D48, c, 21ED48]
       - [0x0A6ED8, c, 21EED8]
       - [0x0A6F00, c, 21EF00]
       - [0x0A6F48, c, 21EF48]
