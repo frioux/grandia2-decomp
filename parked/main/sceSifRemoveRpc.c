@@ -1,6 +1,17 @@
-/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 150 */
+/* volatile in delay slots */
+/* score 150: the first server is kept in another register while the list is searched. */
 #include "common.h"
+
+typedef struct Server {
+    u8 pad0[0x38];
+    struct Server *link;
+} Server;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    Server *first;
+} Queue;
 
 static inline void disable(void) {
     u32 status;
@@ -12,32 +23,23 @@ static inline void disable(void) {
     } while (status & 0x10000);
 }
 
-typedef struct Server {
-    u8 pad0[0x38];
-    struct Server *next;
-} Server;
+/* Take a server out of a queue. */
+Server *sceSifRemoveRpc(Server *server, Queue *queue) {
+    Server *at;
 
-typedef struct {
-    u8 pad0[8];
-    Server *head;
-} Owner;
-
-Server *sceSifRemoveRpc(Server *server, Owner *owner) {
-    Server *p;
-
+    at = queue->first;
     disable();
-    p = owner->head;
-    if (p == server) {
-        owner->head = p->next;
+    if (at == server) {
+        queue->first = at->link;
     } else {
-        while (p != 0) {
-            if (p->next == server) {
-                p->next = server->next;
+        while (at != 0) {
+            if (at->link == server) {
+                at->link = server->link;
                 break;
             }
-            p = p->next;
+            at = at->link;
         }
     }
     __asm__ volatile("ei");
-    return p;
+    return at;
 }
