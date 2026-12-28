@@ -1,4 +1,4 @@
-/* score 1000: the two dragging branches share less of their tail than here. */
+/* score 50: the registers of the maximum and the span are swapped. */
 #include "common.h"
 #pragma cc 991111-01
 /* G: 8 */
@@ -16,7 +16,7 @@ typedef struct Slider {
     u32 width;
     u32 height;
     u8 pad18[8];
-    u32 flags;
+    s32 flags;
     u8 pad24[8];
     void (*changed)(struct Slider *);
     u8 pad30[4];
@@ -37,28 +37,24 @@ extern Pad D_003F9F20;
 extern s32 D_00401924;
 extern s32 D_00401928;
 
-inline static s32 Scale(s32 at, u32 range, s32 lo, s32 hi) {
+inline static s32 Scale(s32 at, s32 lo, s32 hi, u32 range) {
     s32 span = hi - lo;
-    f32 t = (((f32) at) / ((f32) range)) * span;
+    f32 t = (f32) at / (f32) range;
+    t *= span;
     return ((s32) ((t >= 0.0f) ? (t + 0.5f) : (t - 0.5f))) + lo;
 }
 
 void func_00291EE8(Slider *s) {
     s32 old;
-    s32 temp_new;
-    temp_new = s->flags;
     if (!(D_003F9F20.held & 1)) {
-        s->flags = (temp_new & (~0x80)) ^ 2;
+        s->flags = (s->flags & (~0x80)) ^ 2;
         return;
     }
     old = s->value;
-    if (temp_new & 0x10) {
-        do {
-            s->value = Scale(((D_003F9F20.y / D_00401928) - s->owner->y) - s->y, s->height - 1, s->min, s->max);
-        }
-        while (0);
+    if (s->flags & 0x10) {
+        s->value = Scale(((D_003F9F20.y / D_00401928) - s->owner->y) - s->y, s->min, s->max, s->height - 1);
     } else {
-        s->value = Scale(((D_003F9F20.x / D_00401924) - s->owner->x) - s->x, s->width - 1, s->min, s->max);
+        s->value = Scale(((D_003F9F20.x / D_00401924) - s->owner->x) - s->x, s->min, s->max, s->width - 1);
     }
     if (s->value < s->min) {
         s->value = s->min;

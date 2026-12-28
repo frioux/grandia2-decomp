@@ -14,7 +14,13 @@ typedef struct Menu {
     s32 count;
     u8 pad10[4];
     Parent *parent;
-    u8 pad18[0x1C];
+    s32 dx;
+    s32 dy;
+    s32 w;
+    s32 h;
+    s32 unk28;
+    s32 type;
+    struct Menu **submenus;
     void (*chosen)(struct Menu *);
     u8 pad38[4];
     s32 timer;
@@ -50,6 +56,7 @@ extern s32 D_00401928;
 extern s32 D_00401960;
 extern s32 func_002902E8(s32, s32, u32, u32, s32, s32);
 extern void func_00290D50(Parent *);
+extern void func_00293DE8(Menu *);
 
 /* Run the open menus: close one the pointer left, or finish a chosen entry. */
 void func_002938D8(void) {
@@ -104,6 +111,54 @@ void func_002938D8(void) {
                 }
                 break;
             }
+        }
+    }
+}
+
+void func_00293C10(Menu *m) {
+    s32 row;
+    s32 i;
+    s32 n;
+
+    if (D_00401960 == 0) {
+        return;
+    }
+    if ((D_003F9F20.held & m->buttons) == 0) {
+        n = m->selected;
+        if (n >= 0 && !(m->items[n] & 0x12)) {
+            D_00401960 = 0;
+            *m->items |= 0x100;
+            m->timer = 0x10;
+            return;
+        }
+        if (D_00401960 != 0) {
+            *m->items &= ~0x20;
+            func_00290D50(m->parent);
+        }
+        return;
+    }
+    row = D_003F9F20.y / D_00401928 - m->parent->y;
+    if (m->unk28 != 0) {
+        row -= 2;
+    }
+    for (i = 0; i < m->count; i++) {
+        m->items[i] &= ~1;
+    }
+    n = m->selected;
+    if (n >= 0 && n != row && (m->items[n] & 0x10)) {
+        Menu *sub = m->submenus[n];
+
+        if (*sub->items & 0x20) {
+            *sub->items &= ~0x20;
+            func_00290D50(m->submenus[m->selected]->parent);
+        }
+    }
+    m->selected = row;
+    if (row >= 0) {
+        m->items[row] |= 1;
+        if (m->items[row] & 0x10) {
+            m->submenus[row]->buttons = m->buttons;
+            func_00293DE8(m->submenus[row]);
         }
     }
 }
