@@ -1,4 +1,4 @@
-/* PARKED at score 1601: register allocation and instruction order differ. */
+/* PARKED at score 1485: register allocation and instruction order differ. */
 #include "common.h"
 
 typedef struct {
@@ -34,7 +34,7 @@ void func_0018BA20(Circle *circle) {
     f32 radius;
     f32 height;
     s32 angle = 0;
-    s32 i;
+    s16 i;
 
     color = (u32 *)D_0023A3D4;
     point = (f32 *)(D_0023A3D4 + 0x40);

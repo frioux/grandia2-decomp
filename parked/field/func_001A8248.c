@@ -1,4 +1,4 @@
-/* Not matching yet: score 1475. Differences left: not analysed beyond register
+/* Not matching yet: score 1080. Differences left: not analysed beyond register
  * allocation and block layout; written for behaviour. */
 #include "common.h"
 #include "field_msg.h"
@@ -218,9 +218,7 @@ void func_001A8248(void) {
         case 0x5200: {
             s32 pressed = D_00239834->pressed;
             if (pressed & 4) {
-                if (D_00246930[row][column][0] != 0xFF) {
-                    MsgPlaySound(4);
-                } else {
+                if (!(D_00246930[row][column][0] != 0xFF)) {
                     s32 item = D_00246908[row];
                     Set *set = sets + ((Link *) (((u8 *) items) + items[item].link))->set;
                     if (set->skill[column].rank == 0) {
@@ -232,6 +230,8 @@ void func_001A8248(void) {
                         MsgPlaySound(2);
                         func_001C00E0(1, 4, 1);
                     }
+                } else {
+                    MsgPlaySound(4);
                 }
             } else
                 if (pressed & 2) {

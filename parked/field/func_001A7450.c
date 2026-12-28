@@ -1,4 +1,4 @@
-/* PARKED at score 1695: 1830: the item menu screen; same length; which saved registers hold the slot pointer and the 0x4100 constant, and the order of the loads at entry, differ */
+/* PARKED at score 1457: 1830: the item menu screen; same length; which saved registers hold the slot pointer and the 0x4100 constant, and the order of the loads at entry, differ */
 #include "common.h"
 
 typedef struct {
@@ -45,8 +45,8 @@ void func_001A7450(void) {
     s32 third;
     s32 line3;
     s32 oldLine3;
-    s32 oldOther;
     s32 oldThird;
+    u16 oldOther;
     s32 id;
     ItemSlot *slots;
 

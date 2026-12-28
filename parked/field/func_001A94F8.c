@@ -1,4 +1,4 @@
-/* PARKED at score 3125: 3400: the memory card save and load screen; close in length, the slot and card-info registers are swapped and some state stores share tails differently */
+/* PARKED at score 2740: 3400: the memory card save and load screen; close in length, the slot and card-info registers are swapped and some state stores share tails differently */
 #include "common.h"
 
 typedef struct {
@@ -117,6 +117,8 @@ void func_001A94F8(void) {
         if (D_00237298 == 6) {
             D_00237298 = 1;
         }
+        do {
+        } while (0);
         func_00204C30(port, row);
         if (func_00206708() == 6) {
             D_0024680C = 0;
@@ -342,8 +344,10 @@ void func_001A94F8(void) {
                     } else if (!(gFieldPad->pressed & 0x400) && (gFieldPad->pressed & 4)) {
                         if (D_0023A390[row].result != 0 && data->unk26 < 0x82) {
                             func_00206148(5);
-                            slots->result = 1;
+                            do {
+                            } while (0);
                             D_00237298 = 5;
+                            slots->result = 1;
                             MsgPlaySound(4);
                         } else {
                             sub = 1;

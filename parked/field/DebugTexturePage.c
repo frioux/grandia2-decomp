@@ -1,4 +1,4 @@
-/* PARKED at score 650: parked: stores of the quad are in another order, and some registers */
+/* PARKED at score 222: parked: stores of the quad are in another order, and some registers */
 #include "common.h"
 #include "field_debug.h"
 
@@ -76,17 +76,14 @@ void DebugTexturePage(void) {
     (*((void (**)(s32, const char *, ...)) 0x100810))(0x20010, STR_0023F188, surface->unk1C);
     (*((void (**)(s32, const char *, ...)) 0x100810))(0x20011, STR_0023F198, surface->unk20);
     (*((void (**)()) 0x100810))(0x20012, STR_0023F1A8);
-    if (texture->id != (-1)) {
+    if (texture->id != 0xFFFFFFFF) {
         Vertex quad[4];
-        quad[0].color = 0xFFFFFFFF;
         quad[3].color = 0xFFFFFFFF;
         quad[2].color = 0xFFFFFFFF;
-        do {
-        }
-        while (0);
         quad[1].color = 0xFFFFFFFF;
-        quad[0].u = 0;
+        quad[0].color = 0xFFFFFFFF;
         quad[0].z = 1.1f;
+        quad[0].u = 0;
         quad[0].v = 0;
         quad[1].u = 0;
         quad[1].z = 1.1f;

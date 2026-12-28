@@ -1,4 +1,4 @@
-/* PARKED at score 3307: register allocation differs in the emitter loop. */
+/* PARKED at score 3277: register allocation differs in the emitter loop. */
 #include "common.h"
 
 typedef struct {
@@ -254,6 +254,8 @@ void func_0019D180(void) {
                 f32 scale = 1.0f / power(2.0f, (f32)emitter->distance * 0.2f);
 
                 z *= scale;
+                do {
+                } while (0);
                 x *= scale;
                 y *= scale;
             }
