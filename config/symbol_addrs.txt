@@ -1055,3 +1055,17 @@ _sceIpuInitVqClut = 0x003F95F0;
 _sceMpegIpuToTags = 0x01140D00;
 // by the command byte the helper thread (topThread) reads, 2 = SuspendThread
 iSuspendThread = 0x002A5AE8;
+// the cache loops and interrupt syscalls their guarded wrappers call
+_SetAlarm = 0x002A47E0;
+_ReleaseAlarm = 0x002A47F0;
+_InvalidDCache = 0x002A5278;
+InvalidDCache = 0x002A5320;
+_SyncDCache = 0x002A53B0;
+SyncDCache = 0x002A5458;
+DisableIntc = 0x002A54E8;
+EnableIntc = 0x002A5550;
+DisableDmac = 0x002A55B8;
+EnableDmac = 0x002A5620;
+ReleaseAlarm = 0x002A56F8;
+iInvalidDCache = 0x002A5398;
+iSyncDCache = 0x002A54D0;

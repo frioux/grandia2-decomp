@@ -108,11 +108,11 @@ void _DisableDmac(void) {
     __asm__ volatile("addiu $3,$0,0x17\n\tsyscall");
 }
 
-void func_002A47E0(void) {
+void _SetAlarm(void) {
     __asm__ volatile("addiu $3,$0,0x18\n\tsyscall");
 }
 
-void func_002A47F0(void) {
+void _ReleaseAlarm(void) {
     __asm__ volatile("addiu $3,$0,0x19\n\tsyscall");
 }
 

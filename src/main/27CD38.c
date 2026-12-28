@@ -61,7 +61,7 @@ extern ScePadPort _scePadPortTable[2][4];
 struct ScePadData;
 void _scePadSendActDirect(s32, s32);
 s32 printf(const char *, ...);
-void func_002A5320(void *, void *);
+void InvalidDCache(void *, void *);
 void _scePadSendActDirect(s32 port, s32 slot) {
     sceSifDmaData dma[16];
     s32 *buf;
@@ -77,7 +77,7 @@ void _scePadSendActDirect(s32 port, s32 slot) {
     }
     (*buf)++;
     dst = _scePadPortTable[port][slot].iopAddr + ((*buf & 1) << 5);
-    func_002A5320(buf, (u8 *)buf + 0x20);
+    InvalidDCache(buf, (u8 *)buf + 0x20);
     dma[0].data = (u32)buf;
     dma[0].addr = (u32)dst;
     dma[0].size = 0x20;

@@ -46,7 +46,7 @@ void func_0025EE98(void) {
 void func_0025EEA0(void) {
 }
 
-extern void func_002A5458(u8 *, u8 *);
+extern void SyncDCache(u8 *, u8 *);
 void func_0025EEA8(u8 *p, s32 n) {
-    func_002A5458(p, p + n);
+    SyncDCache(p, p + n);
 }
