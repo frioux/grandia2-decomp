@@ -20,7 +20,7 @@ extern s32 func_002074E8();
 extern s32 func_00207778();
 extern void func_0020DEB8();
 extern void func_0020DF10();
-extern void func_00213BF8();
+extern void CamUpdate();
 extern void func_00222998();
 extern void func_002288A8();
 extern void func_0022C0E8();
@@ -54,7 +54,7 @@ void FieldPlayFrame(void) {
         if (D_00239424 != 0) {
             func_0019D180();
         }
-        func_00213BF8();
+        CamUpdate();
         FieldMonsterContact();
         if ((gFieldShopOpen == 0) && (D_002397E8 != 2)) {
             MsgTick(2);
@@ -132,7 +132,7 @@ extern s32 func_002075C0(s32, s32, s32);
 extern void func_00207618(s32, s32, s32);
 extern s32 func_0020CBE0(void);
 extern Actor *func_0020D248(s32);
-extern void func_00212908(void);
+extern void CamRoomInit(void);
 extern void func_002189B8(void);
 extern s32 func_0021F540(void);
 extern s32 func_0021FC10(void);
@@ -221,7 +221,7 @@ s32 FieldStateMapChange(void) {
         FieldPlaceAtEntry();
         func_0019CA20();
         func_002189B8();
-        func_00212908();
+        CamRoomInit();
         func_00222438();
         func_001E3A48();
         D_00239428 = 0;

@@ -13,7 +13,7 @@ s32 dptofp();
 s32 fptodp();
 s32 *func_001CEE38();
 s32 *func_0020D248();
-s32 func_00212DC8();
+s32 CamLockSet();
 s32 func_00229AF8();
 s32 func_0022BE78();
 s32 func_0022C058();
@@ -82,8 +82,8 @@ s16 func_0022C0E8(s32 arg1) {
             goto block_77;
         case 5:
             func_0022DA78(var_a0);
-            func_00212DC8(0, 1);
-            func_00212DC8(1, 1);
+            CamLockSet(0, 1);
+            CamLockSet(1, 1);
             var_a0 = 0x4000;
             var_a1 = 0xA;
             (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 1.55f;
@@ -288,8 +288,8 @@ block_75:
             goto block_76;
         case 34:
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0;
-            func_00212DC8(0, 0);
-            func_00212DC8(1, 0);
+            CamLockSet(0, 0);
+            CamLockSet(1, 0);
             (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x54)) = 0xCCC;
             (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 1.0f;
             if ((s16) (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) < (*(s32 *)((u8 *)&D_249810 - 0x67F0))) {

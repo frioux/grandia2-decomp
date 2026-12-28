@@ -36,7 +36,7 @@ void func_00207578(s32, s32, s32);
 void func_00227B20(f32 *, Model *, s32);
 s32 func_001FCDE8(void);
 u8 *func_001CBB48(void);
-void func_00212DC8(s32, s32);
+void CamLockSet(s32, s32);
 void func_00222518(f32 *, f32 *);
 void func_00207688(s32, s32);
 
@@ -108,7 +108,7 @@ void func_001F6CD0(Task *o) {
                     D_002471B4 = x;
                     D_002471B8 = y;
                     D_002471BC = z;
-                    func_00212DC8(0, 1);
+                    CamLockSet(0, 1);
                     c = func_0020D248(9);
                     c->flags &= ~1;
                     o->flags |= 0x10;

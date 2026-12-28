@@ -30,8 +30,8 @@ typedef struct  {
     s32 angle0;
     s32 angle1;
 } Turned;
-extern f32 func_002112B0(s32);
-extern f32 func_00212650(f32);
+extern f32 CamScrArgFloat(s32);
+extern f32 CamWrapAngle180(f32);
 extern s32 D_00248FEC;
 extern s32 D_00248FF0;
 extern s32 D_00248FB4;
@@ -39,7 +39,7 @@ extern s32 D_0024905C;
 extern s32 D_00249060;
 extern s32 D_00249024;
 
-void func_00211900(Tween *tween, s32 axis, TweenSource *source, Turned *current) {
+void CamScrTurnInterpStart(Tween *tween, s32 axis, TweenSource *source, Turned *current) {
     f32 from;
     f32 to;
     if (source->from == 0x7FFFFFFF) {
@@ -49,7 +49,7 @@ void func_00211900(Tween *tween, s32 axis, TweenSource *source, Turned *current)
                 break;
             case 1:
                 do {
-                tween->from = func_00212650((current->angle1 * 360.0) / 65536.0);
+                tween->from = CamWrapAngle180((current->angle1 * 360.0) / 65536.0);
             }
             while (0);
                 break;
@@ -58,9 +58,9 @@ void func_00211900(Tween *tween, s32 axis, TweenSource *source, Turned *current)
                 break;
         }
     } else {
-        tween->from = func_002112B0(source->from);
+        tween->from = CamScrArgFloat(source->from);
         if (axis == 1) {
-            tween->from = func_00212650(tween->from);
+            tween->from = CamWrapAngle180(tween->from);
         }
     }
     if (source->to == 0x7FFFFFFB) {
@@ -89,9 +89,9 @@ void func_00211900(Tween *tween, s32 axis, TweenSource *source, Turned *current)
                 break;
         }
     } else {
-        tween->to = func_002112B0(source->to);
+        tween->to = CamScrArgFloat(source->to);
         if (axis == 1) {
-            tween->to = func_00212650(tween->to);
+            tween->to = CamWrapAngle180(tween->to);
         }
     }
     tween->unk8 = source->unkC;

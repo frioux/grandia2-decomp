@@ -44,7 +44,7 @@ extern s32 func_002074E8(void);
 extern s32 FieldGetState(void);
 extern s32 func_00207658(s32, s32);
 extern s32 func_002076D0(s32);
-extern void func_00213B68(void);
+extern void CamPadUpdate(void);
 extern void func_00222518(f32 *, f32 *);
 extern Pad *gFieldPad;
 extern u16 D_00236CC0;
@@ -82,7 +82,7 @@ s32 FieldStatePlay(void) {
             if (gFieldPad->held & 0x400) {
                 D_002397F4 |= 1;
             }
-            func_00213B68();
+            CamPadUpdate();
         }
     }
     D_00239ECC = 0;

@@ -16,7 +16,7 @@ extern s32 D_2492F0;
 extern s32 D_249300;
 extern s32 D_249328;
 extern void func_00213330();
-extern void func_00213B58();
+extern void CamTiltModeClear();
 extern s32 (*D_00100A98[])(s32 *);
 extern s32 (*D_00100924[])(s32 *, s32);
 extern s32 (*D_00100428[])(s32 *, s32 *, s32 *);
@@ -190,6 +190,6 @@ void func_00213360(u8 *arg0) {
     D_0023AF00 = var_f28;
     D_0023AF04 = var_f27;
     D_0023AF08 = var_f29;
-    func_00213B58();
+    CamTiltModeClear();
     NO_TAIL_CALL();
 }

@@ -26,7 +26,7 @@ extern void func_001F3990(Vec *, Vec *);
 extern void func_001F7A48(s32, s32);
 extern void func_001F7AB0(s32, f32);
 extern void func_001FA970(void);
-extern s32 func_00210500(s32, u8 *, s32);
+extern s32 CamScrExec(s32, u8 *, s32);
 extern Camera *func_0021A4C0(s32);
 extern void func_00222500(u32, f32);
 extern s32 D_00239458;
@@ -50,7 +50,7 @@ s32 FieldBattleTransitionTick(void) {
         func_001FA970();
         switch (D_00239458) {
         case 0:
-            D_00239484 = func_00210500(D_00239484, D_00239DB8, 0);
+            D_00239484 = CamScrExec(D_00239484, D_00239DB8, 0);
             if (D_00239480 == 15) {
                 func_00222500(0, 0.0f);
                 func_001F7AB0(30, 1.0f);
@@ -63,7 +63,7 @@ s32 FieldBattleTransitionTick(void) {
             }
             break;
         case 1:
-            D_00239488 = func_00210500(D_00239488, D_00239DB8, 0);
+            D_00239488 = CamScrExec(D_00239488, D_00239DB8, 0);
             if (D_00239480 == 15) {
                 func_00222500(0, 0.0f);
                 func_001F7AB0(30, 1.0f);

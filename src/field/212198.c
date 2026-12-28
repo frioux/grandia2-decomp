@@ -1,46 +1,35 @@
 #include "common.h"
+#include "field_camera.h"
 #pragma cc 991111-01
 
-typedef struct {
-    f32 from;
-    f32 to;
-    s32 duration;
-    s32 period;
-    s32 mode;
-    f32 distance;
-    s32 unk18;
-    s32 time;
-    s32 wait;
-    f32 offset;
-} S212198;
 
-f32 func_00212198(S212198 *tween) {
+f32 CamScrInterpStep(CamScrInterp *tween) {
     f32 t;
 
-    tween->time++;
-    if (tween->time >= tween->duration) {
-        tween->unk18 = 0;
-        return tween->to;
+    tween->count++;
+    if (tween->count >= tween->total) {
+        tween->active = 0;
+        return tween->end;
     }
-    tween->wait--;
-    if (tween->wait <= 0) {
-        t = (f32)tween->time / (f32)tween->duration;
-        tween->wait = tween->period;
+    tween->timer--;
+    if (tween->timer <= 0) {
+        t = (f32)tween->count / (f32)tween->total;
+        tween->timer = tween->period;
         switch (tween->mode) {
         case 0:
-            tween->offset = tween->distance * t;
+            tween->cur = tween->delta * t;
             break;
         case 1:
-            tween->offset = tween->distance * (f32)((-(*(f32 (**)(f32))0x10192C)(t * 3.141592) + 1.0f) * 0.5);
+            tween->cur = tween->delta * (f32)((-(*(f32 (**)(f32))0x10192C)(t * 3.141592) + 1.0f) * 0.5);
             break;
         case 2:
             t = -(*(f32 (**)(f32))0x10192C)(t * 1.570796) + 1.0f;
-            tween->offset = tween->distance * t;
+            tween->cur = tween->delta * t;
             break;
         case 3:
-            tween->offset = tween->distance * (*(f32 (**)(f32))0x101978)(t * 1.570796);
+            tween->cur = tween->delta * (*(f32 (**)(f32))0x101978)(t * 1.570796);
             break;
         }
     }
-    return tween->offset + tween->from;
+    return tween->cur + tween->start;
 }

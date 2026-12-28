@@ -56,8 +56,8 @@ extern void func_001F78D0(Member *m, void *to, s32 flags, f32 time);
 extern void func_001F7988(Member *m, void *to, s32 flags, f32 time);
 extern void func_001F7C30(Vec *position, f32 time);
 extern void func_00207688(s32 arg0, s32 arg1);
-extern s32 func_00212DB8(void);
-extern void func_00212DC8(s32 arg0, s32 arg1);
+extern s32 CamGet(void);
+extern void CamLockSet(s32 arg0, s32 arg1);
 extern void func_00216848(Model *model, s32 arg1, s32 frame, f32 *out, f32 time);
 extern f32 func_00216CF0(Model *model, s32 motion);
 extern s32 func_00216D88(Model *model);
@@ -165,7 +165,7 @@ void func_001CDE88(Member *m, s32 order) {
                     at.x = model->pos.x;
                     at.y = model->pos.y + 180.0f;
                     at.z = model->pos.z;
-                    func_00212DC8(0, 1);
+                    CamLockSet(0, 1);
                     func_001F7C30(&at, 5.0f);
                 }
             } else {
@@ -176,7 +176,7 @@ void func_001CDE88(Member *m, s32 order) {
         }
             if (func_00216D88(model)) {
             if (order == 0) {
-                func_00212DC8(0, 0);
+                CamLockSet(0, 0);
             }
             m->timer = 0;
             m->state++;
@@ -229,7 +229,7 @@ void func_001CDE88(Member *m, s32 order) {
                         at.x = at.x + model->pos.x;
                         at.y = at.y + (model->pos.y + 180.0f);
                         at.z = at.z + model->pos.z;
-                        func_00212DC8(0, 1);
+                        CamLockSet(0, 1);
                         func_001F7C30(&at, 5.0f);
                     }
                     break;
@@ -275,7 +275,7 @@ void func_001CDE88(Member *m, s32 order) {
                 model->pos.x += at.x;
                 model->pos.y += at.y;
                 model->pos.z += at.z;
-                func_00212DC8(0, 0);
+                CamLockSet(0, 0);
                 heading = D_00246D08;
             }
             angle = (heading * 6.283184) * 0.0000152587890625;
@@ -307,7 +307,7 @@ void func_001CDE88(Member *m, s32 order) {
                 if (order == 0) {
                     m->flags |= 0x800;
                 }
-                func_00212DB8();
+                CamGet();
                 m->velX = 0;
                 m->flags &= ~0x40;
                 m->velY = 0;

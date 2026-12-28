@@ -305,7 +305,7 @@ void func_001F7AB0(s32 a, f32 b);
 s32 func_001FB0E8(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
-void func_00213CA8(s32 arg);
+void CamScrStart(s32 arg);
 void func_0020CCB0(u8 member);
 void func_0020CD48(u8 member);
 void func_0020CE58(u8 member, u8 arg);
@@ -516,7 +516,7 @@ void MsgRunCommands(void) {
             } else
                 if (b[0] == 2) {
                 b[1] = *(D_00236E24++);
-                func_00213CA8(b[1]);
+                CamScrStart(b[1]);
             } else
                 if (b[0] == 3) {
                 b[1] = *(D_00236E24++);

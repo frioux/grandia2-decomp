@@ -5,7 +5,7 @@
 extern s32 D_0023B198;
 extern s32 D_0023B19C;
 extern f32 D_0023B1AC;
-extern u8 * func_00212DB8();
+extern u8 * CamGet();
 
 void func_00223D48(u8 *arg0) {
     s32 saved_reg_s2;
@@ -54,7 +54,7 @@ void func_00223D48(u8 *arg0) {
     var_s2 = saved_reg_s2;
     var_s0 = arg0;
 loop_1:
-    temp_s1 = func_00212DB8();
+    temp_s1 = CamGet();
     if ((*(s16 *)((u8 *)(var_s0) + 0)) != 0x1001) {
         temp_a0 = (*(void **)((u8 *)(var_s0) + 0x30));
         if (temp_a0 != 0) {

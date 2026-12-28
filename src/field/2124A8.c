@@ -1,7 +1,7 @@
 #include "common.h"
 
 struct CamScrPath;
-void func_002124A8(struct CamScrPath *, s16);
+void CamScrPathStart(struct CamScrPath *, s16);
 
 typedef struct FldPath {
     s16 id;
@@ -54,7 +54,7 @@ typedef struct CamScrPath {
     s16 frame;
 } CamScrPath;
 s32 func_001E4898(FldPath *);
-void func_002124A8(CamScrPath *arg0, s16 arg1) {
+void CamScrPathStart(CamScrPath *arg0, s16 arg1) {
     s32 i;
     s32 found;
     s32 r;

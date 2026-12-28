@@ -7,7 +7,7 @@ s32 SndAlloc();
 s32 SndPlay();
 s32 func_001F7A48();
 s32 func_001F7AB0();
-s32 func_00212DC8();
+s32 CamLockSet();
 s32 func_0022F750();
 s32 func_0022F930();
 s32 func_00230180();
@@ -65,8 +65,8 @@ s16 func_0022FB20(void) {
             goto block_43;
         case 0x4:
             func_00231228(temp_a0);
-            func_00212DC8(0, 1);
-            func_00212DC8(1, 1);
+            CamLockSet(0, 1);
+            CamLockSet(1, 1);
             (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 0.88f;
             D_002397FE = 0;
             (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x44)) = 4500.0f;
@@ -150,8 +150,8 @@ block_42:
             goto block_43;
         case 0x18:
             (*(s32 *)((u8 *)&D_0023B8D8 - 0x4728)) = 0;
-            func_00212DC8(0, 0);
-            func_00212DC8(1, 0);
+            CamLockSet(0, 0);
+            CamLockSet(1, 0);
             temp_a3_2 = *((D_0023B8DA * 2) + &D_0023B8E0);
             (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 1.0f;
             D_002397FE = 1;

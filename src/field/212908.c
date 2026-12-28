@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_camera.h"
 
 typedef struct  {
     f32 unk0;
@@ -18,27 +19,6 @@ typedef struct  {
     f32 roll;
     f32 distance;
 } S212908Room;
-typedef struct  {
-    s16 unk0;
-    u8 pad2[2];
-    s32 unk4;
-    s32 unk8;
-    f32 unkC;
-    u8 pad10[0xC];
-    s32 height;
-    s32 unk20;
-    u8 pad24[0x20];
-    s32 unk44;
-    s32 unk48;
-    s32 unk4C;
-    f32 unk50;
-    s32 pitch;
-    s32 angle;
-    f32 distance;
-    s32 unk60;
-    s32 unk64;
-    s32 unk68;
-} S212908Camera;
 typedef struct  {
     s32 unk4;
     s32 unk8;
@@ -68,19 +48,14 @@ extern f32 D_0023AF0C;
 extern f32 D_00239E2C;
 extern S212908Room *func_001FCDD8(void);
 extern s16 func_001FCDE8(void);
-extern S212908Camera *func_00212DB8(void);
-extern f32 func_00212F00(s32);
-extern void func_00212358(S212908Camera *, f32);
 extern void *func_001FD830(void);
-extern void func_00213360(S212908Camera *);
+extern void func_00213360(FieldCamera *);
 extern void func_00213F30(void);
-extern void func_002125C8(s32);
 extern void func_00207578(s32, s32, s32);
-extern void func_00213218(void);
 
-void func_00212908(void) {
+void CamRoomInit(void) {
     S212908Room *room;
-    S212908Camera *camera;
+    FieldCamera *camera;
     s32 *target;
     u8 *save;
     s32 saved[3];
@@ -93,45 +68,45 @@ void func_00212908(void) {
         saved[1] = *((s32 *) (save + 0x70));
         saved[2] = *((s32 *) (save + 0x74));
     }
-    camera = func_00212DB8();
-    target = &camera->unk4;
+    camera = CamGet();
+    target = (s32 *) camera->eye;
     (*((void (**)(s32 *)) 0x10070C))(target);
     kind = func_001FCDE8();
     if (kind < 5) {
         S212908Preset *preset = (S212908Preset *) (&D_0023AE70[kind * 5]);
-        camera->unk50 = preset->unk0;
+        camera->dist = preset->unk0;
         D_0024931C = (preset->pitch * 65536.0) / 360.0;
         D_00249320 = (preset->yaw * 65536.0) / 360.0;
         (*((void (**)(s32 *, s32)) 0x100960))(target, (s32) ((preset->roll * 65536.0) / 360.0));
         D_002397FE = preset->flags & 1;
     }
-    camera->unk0 = 8;
-    camera->unkC = 2400.0f;
+    camera->flags = 8;
+    camera->eye[2] = 2400.0f;
     camera->pitch = D_0024931C;
-    camera->distance = 1.0f;
-    camera->unk4 = 0;
-    camera->unk8 = 0;
-    camera->unk44 = 0;
-    camera->unk48 = 0;
-    camera->unk4C = 0;
-    camera->angle = 0;
+    camera->zoom = 1.0f;
+    camera->eye[0] = 0;
+    camera->eye[1] = 0;
+    camera->lookAt[0] = 0;
+    camera->lookAt[1] = 0;
+    camera->lookAt[2] = 0;
+    camera->yaw = 0;
     ((S212908Block *) D_00239E28)->u.copy = *((S212908Copy *) D_0023AEE0);
-    *(f32 *) (D_00239E28 + 4) = func_00212F00(camera->unk20);
+    *(f32 *) (D_00239E28 + 4) = CamFovDistance(camera->fov);
     if (room->flags & 1) {
         D_0024931C = (room->pitch * 65536.0) / 360.0;
         D_00249320 = ((room->pitch + 6.0f) * 65536.0) / 360.0;
         (*((void (**)(s32 *, s32)) 0x100960))(target, 0xE38);
-        func_00212358(camera, room->distance);
+        CamSetFov(camera, room->distance);
         camera->pitch = D_0024931C;
-        camera->angle = (room->yaw * 65536.0) / 360.0;
-        camera->distance = room->roll;
+        camera->yaw = (room->yaw * 65536.0) / 360.0;
+        camera->zoom = room->roll;
         if (room->flags & 8) {
             D_002397FE = 1;
         } else {
             D_002397FE = 0;
         }
     } else {
-        camera->angle = ((D_0023AF0C + room->turn) * 65536.0) / 360.0;
+        camera->yaw = ((D_0023AF0C + room->turn) * 65536.0) / 360.0;
     }
     (*((void (**)(f32 *)) 0x100A04))(&D_00239E2C);
     (*((void (**)(s32 *, f32, f32)) 0x100964))(target, -350.0f, -60000.0f);
@@ -141,18 +116,18 @@ void func_00212908(void) {
     func_00213360(camera);
     extra = func_001FD830();
     if ((extra != 0) && (!((*((u16 *) (extra + 2))) & 1))) {
-        camera->angle = ((*((f32 *) (extra + 0x10))) * 65536.0) / 360.0;
+        camera->yaw = ((*((f32 *) (extra + 0x10))) * 65536.0) / 360.0;
     }
     if (D_0023A3A4 & 1) {
         camera->pitch = saved[0];
-        camera->angle = saved[1];
-        camera->height = saved[2];
+        camera->yaw = saved[1];
+        camera->roll = saved[2];
     }
     func_00213F30();
-    func_002125C8(1);
+    CamScrSaveCamera(1);
     D_0023AED8 = 0;
     func_00207578(0x18, 0, 0);
     func_00207578(0x18, 1, 0);
     D_00249368 = 0;
-    func_00213218();
+    CamPadTurnReset();
 }

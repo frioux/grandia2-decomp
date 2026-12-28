@@ -42,7 +42,7 @@ typedef struct {
 
 extern S23B18C *D_0023B18C;
 extern f32 D_0023B1AC;
-extern S223830Cam *func_00212DB8(void);
+extern S223830Cam *CamGet(void);
 extern f32 func_001F23B0(f32);
 extern s32 func_00224278(Vec223958 *, f32 *);
 
@@ -56,7 +56,7 @@ void func_00223958(s32 i) {
     e->unk2 = 0;
     e->active = 1;
     e->unk3 = 4;
-    cam = func_00212DB8();
+    cam = CamGet();
     pos.x = cam->x + func_001F23B0(D_0023B1AC);
     pos.y = cam->y;
     pos.z = cam->z + func_001F23B0(D_0023B1AC);

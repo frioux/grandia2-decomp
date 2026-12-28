@@ -133,7 +133,7 @@ typedef struct {
 } Obj1CCE50;
 extern s32 D_00239E84;
 extern u8 D_00239E88;
-extern void func_00213B48(void);
+extern void CamTiltModeSet(void);
 extern void func_001CE748(Obj1CCE50 *o, s32 extra);
 extern Floor1CCE50 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
 extern void func_001D1020(Obj1CCE50 *o);
@@ -154,7 +154,7 @@ void func_001CCE50(Obj1CCE50 *o) {
     model = o->model;
     speed = o->speed;
     if (speed > 11.99f) {
-        func_00213B48();
+        CamTiltModeSet();
     }
     if (o->extra != 0) {
         func_001CE748(o, o->extra);

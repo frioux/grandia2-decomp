@@ -28,7 +28,7 @@ extern s32 D_0023B1D0;
 extern s32 D_0023B1F0;
 extern void * FieldHeapAlloc();
 extern void FieldHeapFree();
-extern u8 * func_00212DB8();
+extern u8 * CamGet();
 extern void func_00223830();
 extern void func_002238F8();
 extern void func_00223958();
@@ -84,7 +84,7 @@ void func_00222998(void) {
     u8 *temp_v0_9;
 
     if (D_0023B1A0 > 0) {
-        temp_v0 = func_00212DB8();
+        temp_v0 = CamGet();
         temp_f28 = (*(f32 *)((u8 *)(&D_00239DB8) + 0x48)) + D_0023B1A8;
         temp_f27 = *(f32 *)0x249768 - (*(f32 *)((u8 *)(temp_v0) + 0x44));
         temp_f26 = (*(f32 *)((u8 *)(&D_249768) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));

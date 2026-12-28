@@ -12,7 +12,7 @@ typedef struct {
 extern s16 D_00247288;
 extern Camera D_00239DB8;
 extern f32 D_00239E2C;
-extern f32 func_00212F00(s32);
+extern f32 CamFovDistance(s32);
 
 /* Puts the camera at one of its three distances. */
 void func_001FCDF8(s32 zoom) {
@@ -34,5 +34,5 @@ void func_001FCDF8(s32 zoom) {
         (*(void (**)(void *, s32)) 0x100960)(D_00239DB8.view, 0x888);
         break;
     }
-    D_00239E2C = func_00212F00(D_00239DB8.unk20);
+    D_00239E2C = CamFovDistance(D_00239DB8.unk20);
 }

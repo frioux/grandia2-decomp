@@ -51,11 +51,11 @@ void func_00223798(void) {
 
 extern f32 D_0023B1AC;
 extern f32 D_0023B1A4;
-extern S223830Cam *func_00212DB8(void);
+extern S223830Cam *CamGet(void);
 extern f32 func_001F23B0(f32);
 
 void func_00223830(s32 i) {
-    S223830Cam *cam = func_00212DB8();
+    S223830Cam *cam = CamGet();
     S23B184 *e;
     Vec223830 *pos;
 

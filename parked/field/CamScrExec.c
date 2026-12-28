@@ -33,24 +33,24 @@ extern s32 func_001F33D8();
 extern s16 func_001F7CB0();
 extern u8 * func_001FCDD8();
 extern s16 func_001FCDE8();
-extern f32 func_002112B0();
-extern void func_002112C0();
-extern void func_002113C0();
-extern void func_00211458();
-extern void func_00211658();
-extern void func_00211790();
-extern void func_00211900();
-extern void func_00211DC0();
-extern void func_00211E90();
-extern void func_00212000();
-extern void func_002120C8();
-extern f32 func_00212198();
-extern void func_00212358();
-extern void func_002124A8();
-extern void func_002126F0();
-extern void func_00212DC8();
+extern f32 CamScrArgFloat();
+extern void CamScrSetMove();
+extern void CamScrSetPos();
+extern void CamScrSetTurn();
+extern void CamScrSetClip();
+extern void CamScrMoveInterpStart();
+extern void CamScrTurnInterpStart();
+extern void CamScrZoomInterpStart();
+extern void CamScrPosInterpStart();
+extern void CamScrPersInterpStart();
+extern void CamScrLengthInterpStart();
+extern f32 CamScrInterpStep();
+extern void CamSetFov();
+extern void CamScrPathStart();
+extern void CamScrReset();
+extern void CamLockSet();
 
-u32 func_00210500(u32 arg0, u8 *arg1, s32 *arg2) {
+u32 CamScrExec(u32 arg0, u8 *arg1, s32 *arg2) {
     f32 temp_f20;
     f32 temp_f20_2;
     f32 var_f0;
@@ -91,7 +91,7 @@ u32 func_00210500(u32 arg0, u8 *arg1, s32 *arg2) {
     switch (arg0) {                                 
     case 1:                                         
         D_0023AE64 = arg2;
-        func_002126F0((u16 *) arg1);
+        CamScrReset((u16 *) arg1);
     default:                                        
 block_6:
         if (D_0023AE68 & 1) {
@@ -117,17 +117,17 @@ loop_13:
                 } else if (temp_s0 != 1) {
                     D_002397FE = 1;
                 }
-                func_00212DC8(0, 0);
+                CamLockSet(0, 0);
                 var_s6 = 0;
-                func_00212DC8(1, 0);
+                CamLockSet(1, 0);
                 D_0023AD50 = 0;
                 D_0023AE68 &= ~0xFF;
                 (*(u16 *)((u8 *)(arg1) + 0)) = (u16) ((*(u16 *)((u8 *)(arg1) + 0)) | 8);
                 break;
             case 0x10011:                           
-                func_002112C0(arg1, 0, (*(s32 *)((u8 *)(D_0023AE64) + 4)));
-                func_002112C0(arg1, 1, (*(s32 *)((u8 *)(D_0023AE64) + 8)));
-                func_002112C0(arg1, 2, (*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
+                CamScrSetMove(arg1, 0, (*(s32 *)((u8 *)(D_0023AE64) + 4)));
+                CamScrSetMove(arg1, 1, (*(s32 *)((u8 *)(D_0023AE64) + 8)));
+                CamScrSetMove(arg1, 2, (*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
 block_29:
                 D_0023AE64 += 0x10;
 block_125:
@@ -136,19 +136,19 @@ block_125:
                 }
                 break;
             case 0x10012:                           
-                func_002113C0(arg1, 0, (*(s32 *)((u8 *)(D_0023AE64) + 4)));
-                func_002113C0(arg1, 1, (*(s32 *)((u8 *)(D_0023AE64) + 8)));
-                func_002113C0(arg1, 2, (*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
+                CamScrSetPos(arg1, 0, (*(s32 *)((u8 *)(D_0023AE64) + 4)));
+                CamScrSetPos(arg1, 1, (*(s32 *)((u8 *)(D_0023AE64) + 8)));
+                CamScrSetPos(arg1, 2, (*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
                 goto block_29;
             case 0x10013:                           
-                func_00211458(arg1, 0, (*(s32 *)((u8 *)(D_0023AE64) + 4)));
-                func_00211458(arg1, 1, (*(s32 *)((u8 *)(D_0023AE64) + 8)));
-                func_00211458(arg1, 2, (*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
+                CamScrSetTurn(arg1, 0, (*(s32 *)((u8 *)(D_0023AE64) + 4)));
+                CamScrSetTurn(arg1, 1, (*(s32 *)((u8 *)(D_0023AE64) + 8)));
+                CamScrSetTurn(arg1, 2, (*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
                 goto block_29;
             case 0x10014:                           
-                func_00211658(arg1, 0, (*(s32 *)((u8 *)(D_0023AE64) + 4)));
-                func_00211658(arg1, 1, (*(s32 *)((u8 *)(D_0023AE64) + 8)));
-                func_00211658(arg1, 2, (*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
+                CamScrSetClip(arg1, 0, (*(s32 *)((u8 *)(D_0023AE64) + 4)));
+                CamScrSetClip(arg1, 1, (*(s32 *)((u8 *)(D_0023AE64) + 8)));
+                CamScrSetClip(arg1, 2, (*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
                 goto block_29;
             case 0x10015:                           
                 temp_a0 = (*(s32 *)((u8 *)(D_0023AE64) + 4));
@@ -157,7 +157,7 @@ block_125:
                 } else if (temp_a0 == 0x7FFFFFFA) {
                     var_f0 = *(f32 *)0x249064;
                 } else {
-                    var_f0 = func_002112B0(temp_a0);
+                    var_f0 = CamScrArgFloat(temp_a0);
                 }
                 (*(f32 *)((u8 *)(arg1) + 0x5C)) = var_f0;
 block_118:
@@ -184,8 +184,8 @@ block_118:
                 switch (temp_v1_3) {                
                 case 0x10025:                       
                     temp_s0_2 = D_0023AE64 + 4;
-                    temp_f20 = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0x14)));
-                    func_001F7CB0(temp_s0_2, temp_f20, func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0x10))));
+                    temp_f20 = CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 0x14)));
+                    func_001F7CB0(temp_s0_2, temp_f20, CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 0x10))));
                     D_0023AE64 += 0x18;
                     goto block_125;
                 case 0x10024:                       
@@ -195,70 +195,70 @@ block_118:
                     D_0023AE64 += 4;
                     break;
                 case 0x10043:                       
-                    func_00212000(&D_249208, D_0023AE64, arg1);
+                    CamScrPersInterpStart(&D_249208, D_0023AE64, arg1);
                     var_v0 = D_0023AE64 + 0x18;
 block_124:
                     D_0023AE64 = var_v0;
                     goto block_125;
                 case 0x10031:                       
-                    func_00211790(&D_249078, 0, D_0023AE64, arg1);
+                    CamScrMoveInterpStart(&D_249078, 0, D_0023AE64, arg1);
                     var_v0 = D_0023AE64 + 0x18;
                     goto block_124;
                 case 0x10032:                       
-                    func_00211790(&D_2490A0, 1, D_0023AE64, arg1);
+                    CamScrMoveInterpStart(&D_2490A0, 1, D_0023AE64, arg1);
                     var_v0 = D_0023AE64 + 0x18;
                     goto block_124;
                 case 0x10033:                       
-                    func_00211790(&D_2490C8, 2, D_0023AE64, arg1);
+                    CamScrMoveInterpStart(&D_2490C8, 2, D_0023AE64, arg1);
                     var_v0 = D_0023AE64 + 0x18;
                     goto block_124;
                 case 0x10034:                       
-                    func_00211900(&D_2490F0, 0, D_0023AE64, arg1);
+                    CamScrTurnInterpStart(&D_2490F0, 0, D_0023AE64, arg1);
                     var_v0 = D_0023AE64 + 0x1C;
                     goto block_124;
                 case 0x10035:                       
-                    func_00211900(&D_249118, 1, D_0023AE64, arg1);
+                    CamScrTurnInterpStart(&D_249118, 1, D_0023AE64, arg1);
                     var_v0 = D_0023AE64 + 0x1C;
                     goto block_124;
                 case 0x10036:                       
-                    func_00211900(&D_249140, 2, D_0023AE64, arg1);
+                    CamScrTurnInterpStart(&D_249140, 2, D_0023AE64, arg1);
                     var_v0 = D_0023AE64 + 0x1C;
                     goto block_124;
                 case 0x10037:                       
-                    func_00211DC0(&D_249168, D_0023AE64, arg1);
+                    CamScrZoomInterpStart(&D_249168, D_0023AE64, arg1);
                     var_v0 = D_0023AE64 + 0x18;
                     goto block_124;
                 default:                            
                     temp_v1_4 = (*(s32 *)((u8 *)(D_0023AE64) + 0));
                     switch (temp_v1_4) {            
                     case 0x10051:                   
-                        func_00211E90(&D_249190, 0, D_0023AE64, arg1);
+                        CamScrPosInterpStart(&D_249190, 0, D_0023AE64, arg1);
                         var_v0 = D_0023AE64 + 0x18;
                         goto block_124;
                     case 0x10052:                   
-                        func_00211E90(&D_2491B8, 1, D_0023AE64, arg1);
+                        CamScrPosInterpStart(&D_2491B8, 1, D_0023AE64, arg1);
                         var_v0 = D_0023AE64 + 0x18;
                         goto block_124;
                     case 0x10053:                   
-                        func_00211E90(&D_2491E0, 2, D_0023AE64, arg1);
+                        CamScrPosInterpStart(&D_2491E0, 2, D_0023AE64, arg1);
                         var_v0 = D_0023AE64 + 0x18;
                         goto block_124;
                     case 0x10054:                   
-                        func_002120C8(&D_249230, D_0023AE64, arg1);
+                        CamScrLengthInterpStart(&D_249230, D_0023AE64, arg1);
                         var_v0 = D_0023AE64 + 0x18;
                         goto block_124;
                     case 0x10061:                   
-                        func_002124A8(&D_249258, (s16) (*(s32 *)((u8 *)(D_0023AE64) + 4)), (s16 **) D_0023AE64);
-                        (*(f32 *)((u8 *)(&D_249258) + 8)) = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 8)));
-                        (*(f32 *)((u8 *)(&D_249258) + 0xC)) = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
-                        (*(f32 *)((u8 *)(&D_249258) + 0x10)) = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0x10)));
+                        CamScrPathStart(&D_249258, (s16) (*(s32 *)((u8 *)(D_0023AE64) + 4)), (s16 **) D_0023AE64);
+                        (*(f32 *)((u8 *)(&D_249258) + 8)) = CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 8)));
+                        (*(f32 *)((u8 *)(&D_249258) + 0xC)) = CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
+                        (*(f32 *)((u8 *)(&D_249258) + 0x10)) = CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 0x10)));
                         var_v0 = D_0023AE64 + 0x14;
                         goto block_124;
                     case 0x10062:                   
-                        func_002124A8(&D_249278, (s16) (*(s32 *)((u8 *)(D_0023AE64) + 4)), (s16 **) D_0023AE64);
-                        (*(f32 *)((u8 *)(&D_249278) + 8)) = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 8)));
-                        (*(f32 *)((u8 *)(&D_249278) + 0xC)) = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
-                        (*(f32 *)((u8 *)(&D_249278) + 0x10)) = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0x10)));
+                        CamScrPathStart(&D_249278, (s16) (*(s32 *)((u8 *)(D_0023AE64) + 4)), (s16 **) D_0023AE64);
+                        (*(f32 *)((u8 *)(&D_249278) + 8)) = CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 8)));
+                        (*(f32 *)((u8 *)(&D_249278) + 0xC)) = CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 0xC)));
+                        (*(f32 *)((u8 *)(&D_249278) + 0x10)) = CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 0x10)));
                         var_v0 = D_0023AE64 + 0x14;
                         goto block_124;
                     case 0x10046:                   
@@ -278,7 +278,7 @@ block_124:
                         }
                         goto block_118;
                     case 0x10048:                   
-                        temp_f20_2 = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 4)));
+                        temp_f20_2 = CamScrArgFloat((*(s32 *)((u8 *)(D_0023AE64) + 4)));
                         temp_v0_3 = func_001FCDD8();
                         (*(f32 *)((u8 *)(temp_v0_3) + 0x14)) = temp_f20_2;
                         (*(f32 *)((u8 *)(temp_v0_3) + 0x10)) = temp_f20_2;
@@ -302,17 +302,17 @@ block_124:
         if (D_0023AD50 > 0) {
             D_0023AD50 -= 1;
             if ((*(s32 *)((u8 *)(&D_249078) + 0x18)) != 0) {
-                (*(f32 *)((u8 *)(arg1) + 0x44)) = func_00212198(&D_249078);
+                (*(f32 *)((u8 *)(arg1) + 0x44)) = CamScrInterpStep(&D_249078);
             }
             if ((*(s32 *)((u8 *)(&D_249078) + 0x40)) != 0) {
-                (*(f32 *)((u8 *)(arg1) + 0x48)) = func_00212198(&D_249078 + 0x28);
+                (*(f32 *)((u8 *)(arg1) + 0x48)) = CamScrInterpStep(&D_249078 + 0x28);
             }
             if ((*(s32 *)((u8 *)(&D_249078) + 0x68)) != 0) {
-                (*(f32 *)((u8 *)(arg1) + 0x4C)) = func_00212198(&D_249078 + 0x50);
+                (*(f32 *)((u8 *)(arg1) + 0x4C)) = CamScrInterpStep(&D_249078 + 0x50);
             }
             if ((*(s32 *)((u8 *)(&D_2490F0) + 0x18)) != 0) {
                 temp_s0_3 = D_00244F38;
-                var_f20 = func_00212198(&D_2490F0);
+                var_f20 = CamScrInterpStep(&D_2490F0);
                 if (((((double) (var_f20))) >= ((s32) temp_s0_3))) {
                     var_v0_3 = ((((double) (var_f20))) - ((s32) temp_s0_3));
                     goto block_139;
@@ -326,7 +326,7 @@ block_139:
             }
             if ((*(s32 *)((u8 *)(&D_2490F0) + 0x40)) != 0) {
                 temp_s0_4 = D_00244F48;
-                var_f20_2 = func_00212198(&D_2490F0 + 0x28);
+                var_f20_2 = CamScrInterpStep(&D_2490F0 + 0x28);
                 if (((((double) (var_f20_2))) >= ((s32) temp_s0_4))) {
                     var_v0_4 = ((((double) (var_f20_2))) - ((s32) temp_s0_4));
                     goto block_146;
@@ -340,7 +340,7 @@ block_146:
             }
             if ((*(s32 *)((u8 *)(&D_2490F0) + 0x68)) != 0) {
                 temp_s0_5 = D_00244F58;
-                var_f20_3 = func_00212198(&D_2490F0 + 0x50);
+                var_f20_3 = CamScrInterpStep(&D_2490F0 + 0x50);
                 if (((((double) (var_f20_3))) >= ((s32) temp_s0_5))) {
                     var_v0_5 = ((((double) (var_f20_3))) - ((s32) temp_s0_5));
                     goto block_153;
@@ -353,22 +353,22 @@ block_153:
                 (*(s32 *)((u8 *)(arg1) + 0x1C)) = ((s32) (((((((double) (var_f20_3))) * ((s32) (0x81E0 << 0x2F)))) / ((s32) D_00244F60))));
             }
             if ((*(s32 *)((u8 *)(&D_249168) + 0x18)) != 0) {
-                (*(f32 *)((u8 *)(arg1) + 0x5C)) = func_00212198(&D_249168);
+                (*(f32 *)((u8 *)(arg1) + 0x5C)) = CamScrInterpStep(&D_249168);
             }
             if ((*(s32 *)((u8 *)(&D_249190) + 0x18)) != 0) {
-                (*(f32 *)((u8 *)(arg1) + 4)) = func_00212198(&D_249190);
+                (*(f32 *)((u8 *)(arg1) + 4)) = CamScrInterpStep(&D_249190);
             }
             if ((*(s32 *)((u8 *)(&D_249190) + 0x40)) != 0) {
-                (*(f32 *)((u8 *)(arg1) + 8)) = func_00212198(&D_249190 + 0x28);
+                (*(f32 *)((u8 *)(arg1) + 8)) = CamScrInterpStep(&D_249190 + 0x28);
             }
             if ((*(s32 *)((u8 *)(&D_249190) + 0x68)) != 0) {
-                (*(f32 *)((u8 *)(arg1) + 0xC)) = func_00212198(&D_249190 + 0x50);
+                (*(f32 *)((u8 *)(arg1) + 0xC)) = CamScrInterpStep(&D_249190 + 0x50);
             }
             if ((*(s32 *)((u8 *)(&D_249208) + 0x18)) != 0) {
-                func_00212358(arg1, func_00212198(&D_249208));
+                CamSetFov(arg1, CamScrInterpStep(&D_249208));
             }
             if ((*(s32 *)((u8 *)(&D_249230) + 0x18)) != 0) {
-                (*(f32 *)((u8 *)(arg1) + 0x50)) = func_00212198(&D_249230);
+                (*(f32 *)((u8 *)(arg1) + 0x50)) = CamScrInterpStep(&D_249230);
             }
             if ((*(s32 *)((u8 *)(&D_249258) + 0x14)) != 0) {
                 if ((*(s16 *)((u8 *)(&D_249258) + -0x6DA8)) == 0) {
@@ -428,11 +428,11 @@ block_153:
         return arg0;
     case 16:                                        
         D_0023AE64 = &D_0023AD58;
-        func_002126F0((u16 *) arg1);
+        CamScrReset((u16 *) arg1);
         goto block_6;
     case 17:                                        
         D_0023AE64 = &D_0023ADD0;
-        func_002126F0((u16 *) arg1);
+        CamScrReset((u16 *) arg1);
         goto block_6;
     }
 }

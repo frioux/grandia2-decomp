@@ -56,15 +56,15 @@ extern s8 D_002397FE;
 extern DebugBits D_0023980D;
 extern DebugView D_00239E28;
 
-DebugCamera *func_00212DB8(void);
-void func_00212DC8(s32 a, s32 b);
-void func_00212908(void);
+DebugCamera *CamGet(void);
+void CamLockSet(s32 a, s32 b);
+void CamRoomInit(void);
 void func_001FCDF8(s32 index);
 f32 fabsf(f32 x);
 
 void DebugCameraPage(void) {
     s32 changed = 0;
-    DebugCamera *camera = func_00212DB8();
+    DebugCamera *camera = CamGet();
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_002364A0--;
@@ -99,10 +99,10 @@ void DebugCameraPage(void) {
             }
                 if (changed) {
                 if (D_002364AC == 0) {
-                    func_00212DC8(0, 0);
+                    CamLockSet(0, 0);
                     camera->flags &= ~7;
                 } else {
-                    func_00212DC8(0, 1);
+                    CamLockSet(0, 1);
                 }
                 if (D_002364AC == 1) {
                     camera->flags &= ~6;
@@ -330,7 +330,7 @@ void DebugCameraPage(void) {
             }
                 if (gFieldPad->held & 2) {
                 func_001FCDF8(D_002364A8);
-                func_00212908();
+                CamRoomInit();
             }
                 break;
             case 11:

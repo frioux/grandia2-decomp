@@ -1,11 +1,10 @@
 #include "common.h"
+#include "field_camera.h"
 
-extern u16 D_00239DB8;
-extern s32 gFieldPad;
-extern void func_00213020(s32, u16 *);
+extern CamPad *gFieldPad;
 
 void func_00212D90(void) {
-    if (!(D_00239DB8 & 1)) {
-        func_00213020(gFieldPad, &D_00239DB8);
+    if (!(D_00239DB8.flags & 1)) {
+        CamPadTurn(gFieldPad, &D_00239DB8);
     }
 }

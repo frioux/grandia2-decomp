@@ -21,7 +21,7 @@ typedef struct  {
 extern S221EC8Pad *gFieldPad;
 extern s32 func_001FCDE8(void);
 extern S214050 *func_001FCDD8(void);
-extern S212DB8 *func_00212DB8(void);
+extern S212DB8 *CamGet(void);
 
 f32 func_00214108(void) {
     s32 mode;
@@ -31,7 +31,7 @@ f32 func_00214108(void) {
     f32 over;
     mode = func_001FCDE8();
     limits = func_001FCDD8();
-    angle = (func_00212DB8()->heading * 360.0) / 65536.0;
+    angle = (CamGet()->heading * 360.0) / 65536.0;
     edge = 1.0f;
     if ((mode != 4) && (!(limits->flags & 0x10))) {
         return edge;

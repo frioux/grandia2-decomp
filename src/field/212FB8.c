@@ -1,6 +1,6 @@
 #include "common.h"
 
-f32 func_00212FB8(u32 arg0) {
+f32 PadPressureRatio(u32 arg0) {
     f32 var_f1;
     int new_var;
     if (arg0 >= 0) {
