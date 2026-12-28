@@ -1,12 +1,8 @@
 #include "common.h"
 #include "battle.h"
-//{
 #pragma cc 991111-01
 
 /* Parked: score 2075. When the angles are stored among the loads of the pose. */
-//|
-
-//}
 
 typedef struct {
     s32 unk0;
@@ -53,13 +49,7 @@ extern Follow00125DE0 D_00165778;
 extern View00125DE0 D_001656E8_ asm("D_001656E8");
 extern f32 fabsf(f32);
 
-//{
 #define POSE (*(Pose00125DE0 **) 0x1020A4)
-//|
-#define POSE ((Pose00125DE0 *) *(s32 *) 0x1020A4)
-//|
-#define POSE (*(Pose00125DE0 *volatile *) 0x1020A4)
-//}
 #define SQRT (*(f32 (**)(f32)) 0x100A4C)
 #define ASIN (*(f32 (**)(f32)) 0x101904)
 #define ATAN2 (*(f32 (**)(f32, f32)) 0x10190C)
