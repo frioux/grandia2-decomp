@@ -6,6 +6,7 @@
 #define FIELD_OBJ_H
 
 #include "common.h"
+#include "ninja.h"
 
 typedef struct {
     u32 flags;
@@ -31,5 +32,13 @@ typedef struct {
     u8 pad3A[6];
     f32 frame;
 } FieldModel;
+
+/* A node that keeps how far its last move took it. */
+typedef struct {
+    u8 pad0[8];
+    NJS_VECTOR pos;
+    u8 pad14[0x34];
+    NJS_VECTOR moved;
+} FieldMover;
 
 #endif

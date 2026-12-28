@@ -1,20 +1,16 @@
 #include "common.h"
+#include "field_obj.h"
 
-typedef struct {
-    u8 pad0[8];
+void ObjMoveTo(FieldMover *m, NJS_VECTOR *to) {
     f32 x, y, z;
-    u8 pad14[0x34];
-    f32 dx, dy, dz;
-} Mover;
 
-void ObjMoveTo(Mover *m, f32 *pos) {
-    f32 x = pos[0];
-    f32 y = pos[1];
-    f32 z = pos[2];
-    m->dx = x - m->x;
-    m->dy = y - m->y;
-    m->dz = z - m->z;
-    m->x = x;
-    m->y = y;
-    m->z = z;
+    z = to->z;
+    y = to->y;
+    x = to->x;
+    m->moved.x = x - m->pos.x;
+    m->moved.y = y - m->pos.y;
+    m->moved.z = z - m->pos.z;
+    m->pos.x = x;
+    m->pos.y = y;
+    m->pos.z = z;
 }

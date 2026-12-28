@@ -7,7 +7,7 @@ void func_0019AFC8(s32 arg0, s32 arg1, s32 arg2) {
     int new_var;
     void *temp_v0_2;
     if (arg0 != 0) {
-        new_var = 4;
+        new_var = 4; /* matching quirk: keeps the two arms apart */
         new_var2 = arg2;
         if (new_var2 != 0) {
             temp_v0_2 = func_00216C98();
