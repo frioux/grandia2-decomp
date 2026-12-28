@@ -1,4 +1,3 @@
-/* score 210. The colour bytes are loaded in another order. */
 #include "common.h"
 
 typedef union Color {
@@ -25,6 +24,10 @@ typedef struct Task {
     Fade fade;
 } Task;
 
+static inline s32 delta(u8 to, u8 from) {
+    return to - from;
+}
+
 void func_00222500(u32, f32);
 void func_00222518(Color *, f32 *);
 
@@ -47,9 +50,9 @@ void func_001F6B40(Task *o) {
             o->state = 3;
         } else {
             func_00222518(&cur, &level);
-            cur.w = ((u8)(cur.c.b + (o->fade.color.c.b - cur.c.b) / n) << 16)
-                    | ((u8)(cur.c.g + (o->fade.color.c.g - cur.c.g) / n) << 8)
-                    | (u8)(cur.c.r + (o->fade.color.c.r - cur.c.r) / n);
+            cur.w = ((u8)(cur.c.b + delta(o->fade.color.c.b, cur.c.b) / n) << 16)
+                    | ((u8)(cur.c.g + delta(o->fade.color.c.g, cur.c.g) / n) << 8)
+                    | (u8)(cur.c.r + delta(o->fade.color.c.r, cur.c.r) / n);
             func_00222500(cur.w, level);
             d->frames--;
         }

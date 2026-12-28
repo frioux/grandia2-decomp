@@ -14,7 +14,8 @@ extern Camera D_00239DB8;
 extern f32 D_00239E2C;
 extern f32 func_00212F00(s32);
 
-void func_001FCDF8(s16 zoom) {
+/* Puts the camera at one of its three distances. */
+void func_001FCDF8(s32 zoom) {
     D_00247288 = zoom;
     switch (zoom) {
     case 0:

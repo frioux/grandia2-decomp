@@ -1,7 +1,6 @@
-/* score 175. The saved registers of one sine and of the 180 are exchanged. */
+/* score 15. One copy of the 180 is kept in $s3 where the disc has $s2. */
 #include "common.h"
 
-#define ABS(x) ((x) < 0 ? 0 - (x) : (x))
 #define COS(x) (*(f32 (**)(f32))0x10192C)(x)
 #define SIN(x) (*(f32 (**)(f32))0x101978)(x)
 
@@ -9,11 +8,13 @@
 void func_001DA4A8(f32 *out, f32 r, f32 pitch, f32 turn) {
     double a, cp, ct, sp, st;
 
+
     a = pitch;
     if (a < 0.0) {
         a = 0.0 - a;
     }
     cp = 0.0;
+    sp = 90.0;
     if (a != 90.0) {
         cp = COS((f32)((double)pitch * 3.141592 / 180.0));
     }
@@ -21,7 +22,7 @@ void func_001DA4A8(f32 *out, f32 r, f32 pitch, f32 turn) {
     if (a < 0.0) {
         a = 0.0 - a;
     }
-    ct = a != 90.0 ? COS((f32)((double)turn * 3.141592 / 180.0)) : 0.0;
+    ct = a != sp ? COS((f32)((double)turn * 3.141592 / 180.0)) : 0.0;
     a = pitch;
     if (a < 0.0) {
         a = 0.0 - a;
