@@ -162,14 +162,14 @@
   {
    "name": "GR2TITLE.BIN",
    "functions": 290,
-   "matched_functions": 252,
+   "matched_functions": 253,
    "code": 63440,
-   "matched_code": 39204,
+   "matched_code": 39768,
    "game": {
     "functions": 253,
-    "matched_functions": 215,
+    "matched_functions": 216,
     "code": 56732,
-    "matched_code": 32496
+    "matched_code": 33060
    },
    "libraries": {
     "libgcc": {
@@ -290,12 +290,12 @@
  ],
  "modules": {
   "functions": 1616,
-  "matched_functions": 1563,
+  "matched_functions": 1614,
   "code": 1636060,
-  "matched_code": 1502508,
+  "matched_code": 1631112,
   "all_functions": 5819,
-  "all_matched_functions": 5749,
+  "all_matched_functions": 5817,
   "all_code": 2784160,
-  "all_matched_code": 2600952
+  "all_matched_code": 2779212
  }
 }
