@@ -1,7 +1,7 @@
-/* Parked: score 435. Picks an uncovered member; two loop pointers take each other's registers. */
+/* Parked: score 95 (permuter). */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     u8 unk0[0x14];
     s16 cost;
     s8 type;
@@ -10,8 +10,7 @@ typedef struct {
     u8 status;
     u8 unk31[0x3B];
 } Move;
-
-typedef struct {
+typedef struct  {
     s32 index;
     u8 unk4[0x44];
     s32 state;
@@ -23,7 +22,6 @@ typedef struct {
     u32 status;
     u8 unk1C4[0x90];
 } Actor;
-
 extern Actor D_00161B18[];
 extern Move *gPartyMoves;
 
@@ -33,15 +31,14 @@ s32 func_0015AC90(s32 mask) {
     s32 pick = 0;
     s32 i;
     Actor *actor;
-
+    actor = D_00161B18;
     for (i = 3; i >= 0; i--) {
         covered[i] = 0;
     }
-    for (i = 0, actor = D_00161B18; i < 4; i++, actor++) {
-        if (actor->state == 0xA0 && actor->target < 4) {
+    for (i = 0; i < 4; i++, actor++) {
+        if ((actor->state == 0xA0) && (actor->target < 4)) {
             Move *move = &gPartyMoves[actor->move];
-
-            if ((move->type < 5 || move->type == 8) && (move->status & mask)) {
+            if (((move->type < 5) || (move->type == 8)) && (move->status & mask)) {
                 if (move->kind == 3) {
                     return 0;
                 }
@@ -50,9 +47,9 @@ s32 func_0015AC90(s32 mask) {
         }
     }
     for (i = 0, actor = D_00161B18; i < 4; i++, actor++) {
-        if (actor->state != 0 && (actor->status & mask) && covered[i] == 0) {
+        if (((actor->state != 0) && (actor->status & mask)) && (covered[i] == 0)) {
             count++;
-            if ((f32)(*(s32 (**)(void))0x101970)() * 0.000030517578125f <= 1.0f / count) {
+            if ((((f32) (*((s32 (**)(void)) 0x101970))()) * 0.000030517578125f) <= (1.0f / count)) {
                 pick = i;
             }
         }
