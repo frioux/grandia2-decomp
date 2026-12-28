@@ -1,4 +1,4 @@
-/* score 955 - 3 instructions fewer than the disc, so the shape of the code differs */
+/* score 365 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -38,11 +38,11 @@ void func_0022A810(S22A810 *obj) {
         obj->state = 2;
     }
     if (amount != top) {
-        left = base + width * scale;
+        left = base + (width * scale);
     } else {
         left = base;
     }
-//{
+    bottom = top + 480.0f;
     p[0].color = 0;
     p[1].color = 0;
     p[2].color = 0;
@@ -59,8 +59,6 @@ void func_0022A810(S22A810 *obj) {
     p[2].x = left + 640.0f;
     p[2].y = 0.0f;
     p[2].z = 0.75f;
-//|
-    bottom = top + 480.0f;
     right = left + 640.0f;
     p[0].color = 0;
     p[1].color = 0;
@@ -78,13 +76,12 @@ void func_0022A810(S22A810 *obj) {
     p[2].x = right;
     p[2].y = 0.0f;
     p[2].z = 0.75f;
-//|
     p[0].color = 0;
     p[1].color = 0;
     p[2].color = 0;
     p[3].color = 0;
-    p[3].x = right = left + 640.0f;
-    p[3].y = bottom = top + 480.0f;
+    p[3].x = (right = left + 640.0f);
+    p[3].y = (bottom = top + 480.0f);
     p[3].z = 0.75f;
     p[0].x = left;
     p[0].y = 0.0f;
@@ -95,7 +92,6 @@ void func_0022A810(S22A810 *obj) {
     p[2].x = right;
     p[2].y = 0.0f;
     p[2].z = 0.75f;
-//|
     right = left + 640.0f;
     bottom = top + 480.0f;
     p[0].color = 0;
@@ -114,6 +110,5 @@ void func_0022A810(S22A810 *obj) {
     p[2].x = right;
     p[2].y = 0.0f;
     p[2].z = 0.75f;
-//}
-    (*(void (**)(S22A810Vert *, s32, s32)) 0x1005E4)(p, 4, 0);
+    ((void (*)(S22A810Vert *, s32, s32)) (*((s32 *) 0x1005E4)))(p, 4, 0);
 }

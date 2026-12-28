@@ -84,6 +84,7 @@ S209950 *func_00209950(S209950Src *src) {
     s32 n;
     s32 i;
     s32 count;
+    s32 unused[4];
 
     obj = func_00209478();
     unk8 = src->unk8;
@@ -137,7 +138,7 @@ S209950 *func_00209950(S209950Src *src) {
         for (i = 0; i < count; i++) {
             u32 offset;
             u16 flags;
-            u16 value;
+            s32 value;
 
             node = func_00209D90(obj, i);
             if (node != 0) {
