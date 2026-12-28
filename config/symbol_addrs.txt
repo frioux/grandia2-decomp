@@ -254,7 +254,14 @@ _EnableIntc = 0x002A47A0;
 _DisableIntc = 0x002A47B0;
 _EnableDmac = 0x002A47C0;
 _DisableDmac = 0x002A47D0;
-iAddIntcHandler = 0x002A4800;
+// the interrupt-handler forms, syscalls -0x1A to -0x1F, and below them the
+// wrappers that add sync
+_iEnableIntc = 0x002A4800;
+_iDisableIntc = 0x002A4810;
+_iEnableDmac = 0x002A4820;
+_iDisableDmac = 0x002A4830;
+_iSetAlarm = 0x002A4840;
+_iReleaseAlarm = 0x002A4850;
 CreateThread = 0x002A4860;
 DeleteThread = 0x002A4870;
 StartThread = 0x002A4880;
@@ -960,3 +967,9 @@ _sceSifLoadBufPath = 0x0114C908;
 _sceSifLoadClient = 0x0114CB00;
 _sceSifLoadIopVersion = 0x0114CB28;
 _sceDeci2Work = 0x0114CBA8;
+iEnableIntc = 0x002A5760;
+iDisableIntc = 0x002A5780;
+iEnableDmac = 0x002A57A0;
+iDisableDmac = 0x002A57C0;
+iReleaseAlarm = 0x002A5800;
+iSetAlarm = 0x002A57E0;

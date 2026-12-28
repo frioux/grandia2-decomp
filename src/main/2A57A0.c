@@ -1,8 +1,8 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-void func_002A4820(void);
+void _iEnableDmac(void);
 void func_002A57A0(void) {
-    func_002A4820();
+    _iEnableDmac();
     __asm__ volatile("sync");
 }

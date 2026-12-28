@@ -1,8 +1,8 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-void iAddIntcHandler(void);
+void _iEnableIntc(void);
 void func_002A5760(void) {
-    iAddIntcHandler();
+    _iEnableIntc();
     __asm__ volatile("sync");
 }

@@ -10,7 +10,7 @@
 # code, so list only what there is evidence for.
 
 # the EE kernel's system call stubs (named from their syscall numbers)
-main 002A4660 002A4E80 libkernl
+main 002A4640 002A4EE0 libkernl
 # GCC's libgcc: software floating point and the 64-bit multiply (src/lib)
 battle 0015FE60 00161798 libgcc
 title 001860C0 001879F8 libgcc
@@ -29,8 +29,7 @@ main 00297388 00298570 libmc
 # __do_global_dtors, __do_global_ctors and __main of libgcc2.c
 main 00298570 00298698 libgcc startup
 main 00298698 0029ADF0 libgcc soft double
-main 0029ADF0 002A4660 newlib libc
-main 002A4E80 002A4EE0 newlib libc
+main 0029ADF0 002A4640 newlib libc
 main 002A4EE0 002A9E30 libkernl, SIF and fileio
 main 002A9E30 002AB920 libgcc int64
 main 00250000 002500C0 crt0
