@@ -30,7 +30,7 @@ typedef struct {
     s32 slots[1];
 } S23A918;
 
-extern S20EA40File *D_00249068;
+extern S20EA40File *D_00248F68;
 extern s32 *D_0023A3D4;
 extern s32 D_0023A1F0;
 extern S20EA40Ids *D_0023AD1C;
@@ -50,22 +50,22 @@ void func_0020EA40(void) {
     u32 j;
     u32 k;
 
-    D_00249068 = (S20EA40File *)D_0023A3D4;
+    D_00248F68 = (S20EA40File *)D_0023A3D4;
     pos = 0;
     n = 0;
     func_00233048();
     func_002093F8(&D_0023A1F0);
-    for (i = 0; i < D_00249068->count; i++) {
-        if (D_00249068->chunks[pos].tag == 0x594D4D44) {
+    for (i = 0; i < D_00248F68->count; i++) {
+        if (D_00248F68->chunks[pos].tag == 0x594D4D44) {
             pos++;
             n++;
         }
-        if (D_00249068->chunks[pos].tag == 0x4C584947) {
-            D_0023AD1C = D_00249068->chunks[pos].data;
+        if (D_00248F68->chunks[pos].tag == 0x4C584947) {
+            D_0023AD1C = D_00248F68->chunks[pos].data;
             pos++;
         }
-        if (D_00249068->chunks[pos].tag == 0x4D434A4E) {
-            void *data = D_00249068->chunks[pos].data;
+        if (D_00248F68->chunks[pos].tag == 0x4D434A4E) {
+            void *data = D_00248F68->chunks[pos].data;
 
             pos++;
             if (D_0023AD1C != 0) {
@@ -87,8 +87,8 @@ void func_0020EA40(void) {
             entry->unkC = 0;
             entry->unk10 = 0;
         }
-        if (D_00249068->chunks[pos].tag == 0x5F53434D) {
-            s16 *extra = D_00249068->chunks[pos].data;
+        if (D_00248F68->chunks[pos].tag == 0x5F53434D) {
+            s16 *extra = D_00248F68->chunks[pos].data;
 
             if (*extra == 0) {
                 entry->unk14 = 0;
