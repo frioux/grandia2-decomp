@@ -33,12 +33,12 @@ typedef struct Area {
 void func_00214658(Vec4 *);
 void func_00214698(s32 *);
 void func_002148A8(Vec4 *, Vec4 *);
-s32 func_001E1420(f32 *, f32, Area *);
-s32 func_001E16B8(f32 *, f32, Area *);
-s32 func_001E1940(f32 *, f32, Area *);
+s32 EvtAreaHitBox(f32 *, f32, Area *);
+s32 EvtAreaHitCapsule(f32 *, f32, Area *);
+s32 EvtAreaHitCylinder(f32 *, f32, Area *);
 
 /* Says whether a sphere touches an area: first roughly, then by its shape. */
-s32 func_001E1200(f32 *pos, Area *a, f32 r) {
+s32 EvtAreaHitTest(f32 *pos, Area *a, f32 r) {
     Vec4 at, ofs;
     f32 *p;
     f32 x, y, z, dx, dy, dz, d, radius;
@@ -94,11 +94,11 @@ s32 func_001E1200(f32 *pos, Area *a, f32 r) {
     if (d < r + radius) {
         switch (a->shape) {
         case 0:
-            return func_001E1420(pos, r, a);
+            return EvtAreaHitBox(pos, r, a);
         case 1:
-            return func_001E16B8(pos, r, a);
+            return EvtAreaHitCapsule(pos, r, a);
         case 2:
-            return func_001E1940(pos, r, a);
+            return EvtAreaHitCylinder(pos, r, a);
         case 3:
             return 1;
         }

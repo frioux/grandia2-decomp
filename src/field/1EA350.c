@@ -86,7 +86,7 @@ typedef struct Fog {
 void OccEnd(OccEntry *);
 GphModel *func_0020DD80(s16);
 GphPart *func_00216C98(GphModel *, s32);
-EvtArea *func_001E1B18(s16);
+EvtArea *EvtAreaGet(s16);
 Fog *func_0021F738(s16);
 void func_001E72F8(GphPart *, f32 *);
 void func_001E6B88(GphModel *, f32 *);
@@ -129,7 +129,7 @@ void OccScaleForwardStart(OccEntry *obj) {
             }
             break;
         case 1:
-            e3 = func_001E1B18(s->id);
+            e3 = EvtAreaGet(s->id);
             if (e3 == 0) {
                 OccEnd(obj);
                 return;

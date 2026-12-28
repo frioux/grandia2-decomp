@@ -52,7 +52,7 @@ void *func_0020DD80(s32);
 void func_002327A8(f32 *, s32, s32);
 
 /* Sets the map's sound sources up from its list of them. */
-void func_00203778(SndEmitterSrc *src, s32 n) {
+void FldSndEmitterLoad(SndEmitterSrc *src, s32 n) {
     s32 i;
 
     func_0019C308(n);

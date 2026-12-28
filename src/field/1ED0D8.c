@@ -52,8 +52,6 @@ struct FldMoveCmd;
 struct OccCond;
 struct OccEntry;
 struct VuVec3;
-struct EvtArea *EvtAreaGet(s32);
-void EvtAreaSetPos(struct EvtArea *, f32 *);
 s32 FldCalcYaw(f32 *, f32 *);
 struct GphModel *func_0020DD80(s32);
 void OccPathForward(struct OccEntry *);
@@ -385,7 +383,7 @@ extern PathHead *D_0023953C;
 extern PathEvent *D_00239544;
 
 void func_001E6700(GphModel *, f32 *);
-void *func_001E1B18(s16);
+void *EvtAreaGet(s16);
 void func_001E7850(void *, f32 *);
 void *func_0021A488(s16);
 void func_001E79D0(void *, f32 *);
@@ -425,7 +423,7 @@ void OccPathForward(OccEntry *o) {
         break;
     }
     case 1: {
-        void *m = func_001E1B18(s->id);
+        void *m = EvtAreaGet(s->id);
         if (m != 0) {
             func_001E7850(m, v);
         }

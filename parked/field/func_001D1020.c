@@ -45,7 +45,7 @@ extern f32 D_00246D78[];
 extern f32 D_00246D7C;
 extern f32 D_00246D80;
 extern Thing1D1020 *D_00246D84;
-extern Thing1D1020 *func_001E1B18(s32 index);
+extern Thing1D1020 *EvtAreaGet(s32 index);
 extern f32 func_001D15A8(f32 *at, Thing1D1020 *box, f32 reach);
 extern s32 func_001D1870(f32 *at, Thing1D1020 *box, f32 reach);
 extern s32 func_001D1DF0(f32 *at, Thing1D1020 *box);
@@ -75,7 +75,7 @@ void func_001D1020(Obj1D1020 *o) {
             break;
         }
             found = 0;
-            for (i = 0; (t = func_001E1B18(i)) != 0; i++) {
+            for (i = 0; (t = EvtAreaGet(i)) != 0; i++) {
             if ((t->kind == 2) && (t->model != 0)) {
                 D_00246D68 = t->model;
                 if (t->model->bits & 0x20) {

@@ -2,7 +2,7 @@
 
 struct OccCond;
 struct OccEntry;
-s32 func_001E20D0(s32);
+s32 EvtAreaGetResult(s32);
 s32 func_001F32C8(s32, s32);
 void OccCallBackward(struct OccEntry *);
 void OccCallBackwardStart(struct OccEntry *);
@@ -82,7 +82,7 @@ void OccUpdate(void) {
                         break;
                     }
                     if (e->flags & 0x40) {
-                        r2 = func_001E20D0(e->unk6);
+                        r2 = EvtAreaGetResult(e->unk6);
                         if (((r2 & 0xF) >> 1) == 3 && (r2 & 1)) {
                             break;
                         }
@@ -130,7 +130,7 @@ void OccUpdate(void) {
                     e->flags |= 0x80;
                     OccWake(i);
                 }
-                r = func_001E20D0(e->unk6);
+                r = EvtAreaGetResult(e->unk6);
                 if (e->kind == 12) {
                     if (r & 0xF0) {
                         *(u16 *)&e->params.raw[0xC] = r >> 4;

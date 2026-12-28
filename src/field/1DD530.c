@@ -35,7 +35,7 @@ void VecAddCol(VuVec4 *, VuVec4 *, VuVec4 *);
 s32 func_001DCD40(VuVec4 *, f32);
 s32 func_001DC7C0(VuVec4 *, f32);
 s32 func_001DE7B8(VuVec4 *, VuVec4 *, f32, Entry *);
-f32 func_001DEEE0(VuVec4 *, Entry *);
+f32 MapPolyHeightAt(VuVec4 *, Entry *);
 
 /* The height of the floor under a place. */
 f32 func_001DD530(VuVec4 *pos) {
@@ -83,7 +83,7 @@ f32 func_001DD530(VuVec4 *pos) {
         Entry *t = &D_00238EE8->items[i];
 
         if (func_001DE7B8(&from, &step, 10.0f, t)) {
-            f32 h = func_001DEEE0(&to, t);
+            f32 h = MapPolyHeightAt(&to, t);
 
             if (height <= h) {
                 height = h;

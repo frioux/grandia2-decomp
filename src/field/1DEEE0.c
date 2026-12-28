@@ -21,7 +21,7 @@ inline static f32 Max(f32 a, f32 b) {
     return a;
 }
 
-f32 func_001DEEE0(VuVec3 *a, MapPolyTri *p) {
+f32 MapPolyHeightAt(VuVec3 *a, MapPolyTri *p) {
     f32 ny;
     f32 an;
     f32 dz;

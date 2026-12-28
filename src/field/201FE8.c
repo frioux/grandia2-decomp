@@ -30,7 +30,7 @@ typedef struct {
 extern Slot *func_001F2B68(s32);
 extern void func_001F2BC8(s32);
 
-void func_00201FE8(MapRecord94 *records, s32 count) {
+void OccsLoad(MapRecord94 *records, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {

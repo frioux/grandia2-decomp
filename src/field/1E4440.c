@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_001E1B18(s32);
+extern s32 EvtAreaGet(s32);
 extern void func_001E3970(s32);
 
 void OccMoveEnd(void *arg0) {
@@ -13,7 +13,7 @@ void OccMoveEnd(void *arg0) {
         var_s0 = 0;
         if (*(s16 *)((u8 *)(temp_s1) + 8) >= 0) {
             do {
-                temp_v0 = func_001E1B18(*(s16 *)((u8 *)(temp_s1) + 4) + var_s0);
+                temp_v0 = EvtAreaGet(*(s16 *)((u8 *)(temp_s1) + 4) + var_s0);
                 if (temp_v0 != 0) {
                     func_001E3970(temp_v0);
                 }

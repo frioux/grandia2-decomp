@@ -18,7 +18,7 @@ extern f32 D_00246DE8[];
 
 s32 func_001DF588(f32 *, VuVec3 *, VuVec3 *, f32, f32);
 
-s32 func_001DF380(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
+s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     f32 dx;
     f32 dz;
     f32 px;

@@ -45,7 +45,7 @@ void func_00232D88(Vec4 *, u32, f32, f32);
 void func_00232F68(Vec4 *, Vec4 *, Vec4 *, u32);
 
 /* Draws one event area, for debugging. */
-s32 func_001E1C48(Area *o) {
+s32 EvtAreaDebugDraw(Area *o) {
     Vec4 a, b, c, d;
     Vec4 pos, offset, size;
     u32 color;

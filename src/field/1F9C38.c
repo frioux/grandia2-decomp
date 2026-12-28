@@ -7,8 +7,8 @@ extern void func_001CC400(s8 *);
 extern void *func_001CEE38(s32);
 extern void func_001D4E18();
 extern void func_001D4F90();
-extern void func_001E0B70();
-extern void func_001E11B0();
+extern void EvtAreaUpdate();
+extern void EvtAreaClearAllMoves();
 extern void OccUpdate();
 extern void OccsUpdate();
 extern void FieldMonsterContact();
@@ -44,7 +44,7 @@ void FieldPlayFrame(void) {
         OccUpdate();
         func_00222998();
         func_001CC400(&D_00239840);
-        func_001E0B70();
+        EvtAreaUpdate();
         FieldTalk();
         func_001F6620();
         func_001F6340();
@@ -71,7 +71,7 @@ void FieldPlayFrame(void) {
             if (D_00239840 == 1) {
             D_00239840 = 0;
         }
-        func_001E11B0();
+        EvtAreaClearAllMoves();
         func_0020DEB8();
         D_00239424 += 1;
     }

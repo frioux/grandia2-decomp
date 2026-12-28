@@ -87,12 +87,12 @@ extern OccsTable *D_0023934C;
 s32 OccCondCheck(OccCond *);
 s32 OccIsActive(s32);
 Chr *func_001CEE38(s32);
-EvtArea *func_001E1B18(s16);
+EvtArea *EvtAreaGet(s16);
 f32 func_001F35D8(f32 *, f32 *);
 void OccWake(s16);
 void OccsWake(s16);
 void func_00207828(s32, s32);
-s32 func_001E20D0(s16);
+s32 EvtAreaGetResult(s16);
 
 void OccsUpdate(void) {
     s32 i;
@@ -143,7 +143,7 @@ void OccsUpdate(void) {
                         }
                     } else if (it->cmds[idx].op == 4) {
                         e = func_001CEE38(0);
-                        o = func_001E1B18(it->areaId);
+                        o = EvtAreaGet(it->areaId);
                         if (e != 0 && o != 0) {
                             e->heading = (double)func_001F35D8(o->pos, e->model->pos) * 65536.0 / 360.0;
                             e->vel[0] = 0;
@@ -185,7 +185,7 @@ void OccsUpdate(void) {
                 it->flags |= 0x80;
                 OccsWake(i);
             }
-            a = func_001E20D0(it->areaId);
+            a = EvtAreaGetResult(it->areaId);
             found = 0;
             if (a & 1) {
                 if (it->flags & 4) {
@@ -200,7 +200,7 @@ void OccsUpdate(void) {
                 if (!found) {
                     OccsWake(i);
                 } else {
-                    func_001E1B18(it->areaId)->result &= ~1;
+                    EvtAreaGet(it->areaId)->result &= ~1;
                 }
             }
         }

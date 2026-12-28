@@ -8,7 +8,7 @@ typedef struct EvtAreaTable {
 extern EvtAreaTable D_00246EF8;
 extern EvtAreaTable *D_00238EF8;
 
-void func_001E0AB0(void) {
+void EvtAreaInit(void) {
     D_00246EF8.count = 0;
     D_00238EF8 = &D_00246EF8;
 }

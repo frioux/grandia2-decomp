@@ -66,19 +66,19 @@ extern s32 D_002394D8[];
 extern s32 D_002394E8[];
 
 AreaChr *func_001D51C8(s32);
-Area *func_001E1B18(s32);
-void func_001E0B50(s32);
+Area *EvtAreaGet(s32);
+void EvtAreaSetCount(s32);
 AreaModel *func_0020DD80(s32);
 
 /* Sets the areas up from the map's list of them. */
-void func_002020F8(AreaSrc *src, s32 n) {
+void EvtAreaLoad(AreaSrc *src, s32 n) {
     f32 cx, cy, cz;
     s32 i;
 
-    func_001E0B50(n);
+    EvtAreaSetCount(n);
     for (i = 0; i < n; i++) {
         AreaSrc *s = &src[i];
-        Area *o = func_001E1B18(i);
+        Area *o = EvtAreaGet(i);
         o->id = i;
         o->kind = 0x10;
         o->state = 0;
@@ -211,5 +211,5 @@ void func_002020F8(AreaSrc *src, s32 n) {
             break;
         }
     }
-    func_001E0B50(n);
+    EvtAreaSetCount(n);
 }

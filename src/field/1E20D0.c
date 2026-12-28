@@ -39,7 +39,7 @@ typedef struct EvtAreaTable {
     EvtArea *areas;
 } EvtAreaTable;
 extern EvtAreaTable *D_00238EF8;
-s32 func_001E20D0(s32 i) {
+s32 EvtAreaGetResult(s32 i) {
     EvtArea *o;
 
     if (i < 0) {

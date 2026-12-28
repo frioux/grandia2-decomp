@@ -15,7 +15,7 @@ typedef struct {
     s16 flags;
 } In;
 
-void func_002028F0(Out *out, In *in) {
+void ChrTenantSetFlagsFromDef(Out *out, In *in) {
     s32 options = in->flags;
     s32 base;
     s32 second;

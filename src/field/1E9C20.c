@@ -55,7 +55,7 @@ void func_001E6B68(void *, s32 *);
 void func_001E6920(void *, s32 *);
 void func_001E6EE8(void *, f32 *);
 void func_001E6778(void *, f32 *);
-RotArea *func_001E1B18(s32);
+RotArea *EvtAreaGet(s32);
 RotChr *func_001D51C8(s32);
 RotEnemy *func_0020D248(s16);
 RotEnemy *func_001CEE38(s16);
@@ -132,7 +132,7 @@ void OccRotateBackward(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i < s->last + 1; i++) {
-                a = func_001E1B18(s->id + i);
+                a = EvtAreaGet(s->id + i);
                 if (a != 0) {
                     for (k = 0; k < 3; k++) {
                         if (s->delta[k] != 0) {
@@ -202,7 +202,7 @@ void OccRotateBackward(OccEntry *o) {
         case 1: {
             s32 *r;
             f32 *src;
-            r = func_001E1B18(s->id)->rot;
+            r = EvtAreaGet(s->id)->rot;
             src = v;
             for (k = 0; k < 3; k++) {
                 *r++ = (s32)((double)*src++ * 65536.0 / 360.0);

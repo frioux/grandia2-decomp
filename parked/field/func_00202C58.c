@@ -75,10 +75,10 @@ typedef struct Obj {
     s32 unkB8;
 } Obj;
 
-void func_002028F0(Obj *, Desc *);
+void ChrTenantSetFlagsFromDef(Obj *, Desc *);
 void func_00202A70(s32, Obj *, Desc *);
 void func_001CF6A8(s32, f32 *, u16);
-Place *func_001DB6F8(s32);
+Place *ChrTenantAreaGet(s32);
 void *func_001D5798(s32);
 Set *func_001D52B8(void);
 Model *func_00202A00(s16);
@@ -105,11 +105,11 @@ void func_00202C58(Obj *o, Desc *d) {
     o->unkB4 = 0;
     o->unkB8 = 0;
     o->unk4A = d->unk6;
-    func_002028F0(o, d);
+    ChrTenantSetFlagsFromDef(o, d);
     o->set = 0;
     o->unk6 = 0;
     for (i = 0; i < 4; i++) {
-        o->places[i] = func_001DB6F8(d->slots[i].place);
+        o->places[i] = ChrTenantAreaGet(d->slots[i].place);
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 5; j++) {

@@ -42,7 +42,7 @@ void func_001E70E0(void *, f32 *);
 void func_001E6EB8(void *, f32 *);
 void func_001E6970(void *, f32 *);
 void func_001E6700(void *, f32 *);
-void *func_001E1B18(s32);
+void *EvtAreaGet(s32);
 void func_001E7890(void *, f32 *);
 void func_001E7850(void *, f32 *);
 void *func_0021A488(s32);
@@ -130,7 +130,7 @@ void OccMoveBackward(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *m = func_001E1B18(s->id + i);
+                void *m = EvtAreaGet(s->id + i);
                 if (m != 0) {
                     func_001E7890(m, v);
                     for (k = 0; k < 3; k++) {
@@ -214,7 +214,7 @@ void OccMoveBackward(OccEntry *o) {
             break;
         }
         case 1:
-            func_001E7850(func_001E1B18(s->id), v);
+            func_001E7850(EvtAreaGet(s->id), v);
             break;
         case 2:
             break;

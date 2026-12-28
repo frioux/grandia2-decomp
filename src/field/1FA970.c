@@ -13,7 +13,7 @@ extern void func_0018BCE8(void);
 extern void func_001B71D8(void);
 extern void func_001CBF68(u8 *);
 extern void func_001D3E98(void);
-extern void func_001E2060(s32);
+extern void EvtAreaDebugDrawAll(s32);
 extern void func_001F3C10(void);
 extern s32 func_00207778(void);
 extern void func_0020DE08(void);
@@ -57,7 +57,7 @@ void func_001FA970(void) {
         func_002230B0();
         func_00224FC0();
         if (D_00239809 == 1) {
-            func_001E2060(1);
+            EvtAreaDebugDrawAll(1);
         }
         func_0018BCE8();
     }

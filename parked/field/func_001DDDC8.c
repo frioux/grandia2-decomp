@@ -19,7 +19,7 @@ typedef struct Walls {
 extern Walls *D_00238EEC;
 extern s32 D_00239E88;
 
-s32 func_001DF380(void *, VuVec3 *, VuVec3 *, f32);
+s32 MapBorderSlideWall(void *, VuVec3 *, VuVec3 *, f32);
 s32 func_001DF568(void *, VuVec3 *, VuVec3 *, f32);
 
 s32 func_001DDDC8(VuVec3 *v, VuVec3 *pos, f32 r) {
@@ -41,7 +41,7 @@ s32 func_001DDDC8(VuVec3 *v, VuVec3 *pos, f32 r) {
         Wall *w = &D_00238EEC->walls[i];
         switch (w->kind) {
             case 1:
-                hit = func_001DF380(w->shape, v, pos, r);
+                hit = MapBorderSlideWall(w->shape, v, pos, r);
                 break;
             case 2:
                 hit = func_001DF568(w->shape, v, pos, r);

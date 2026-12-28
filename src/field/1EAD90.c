@@ -66,10 +66,10 @@ typedef f32 Vec4[4] __attribute__((aligned(16)));
 SwModel *func_0020DD80(s32);
 SwPart *func_00216C98(void *, s32);
 void func_001F22D8(void *, s32, s32);
-void *func_001E1B18(s32);
-void func_001E2128(void *);
-void func_001E2138(void *);
-s32 func_001E2148(void *);
+void *EvtAreaGet(s32);
+void EvtAreaEnable(void *);
+void EvtAreaDisable(void *);
+s32 EvtAreaIsEnabled(void *);
 SwNear *func_0019C2C0(s32);
 SwLight *func_0021A488(s32);
 void func_001E7A40(SwLight *);
@@ -141,9 +141,9 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
-                    func_001E2138(h);
+                    EvtAreaDisable(h);
                 }
             }
             break;
@@ -326,9 +326,9 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
-                    func_001E2128(h);
+                    EvtAreaEnable(h);
                 }
             }
             break;
@@ -520,12 +520,12 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
-                    if (func_001E2148(h) == 0) {
-                        func_001E2128(h);
+                    if (EvtAreaIsEnabled(h) == 0) {
+                        EvtAreaEnable(h);
                     } else {
-                        func_001E2138(h);
+                        EvtAreaDisable(h);
                     }
                 }
             }

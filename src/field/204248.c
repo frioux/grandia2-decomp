@@ -16,14 +16,14 @@ extern u8 *D_002395B4;
 extern s32 D_00247388;
 extern void func_00204828(void);
 
-s32 func_00204248(s32 index) {
+s32 MapEntranceGet(s32 index) {
     if (index < 0 || index >= (s32) D_002395B0->count) {
         return 0;
     }
     return (s32) D_002395B0->entries + index * 0x2C;
 }
 
-EntryPoint *func_00204280(u16 id) {
+EntryPoint *MapEntranceFindById(u16 id) {
     EntryTable *table = D_002395B0;
     u32 count = table->count;
     EntryPoint *entry = table->entries;

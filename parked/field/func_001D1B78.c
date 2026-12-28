@@ -34,8 +34,8 @@ extern void func_00214698(u8 *rot);
 extern void func_002146B8(u8 *angle);
 extern void func_002148A8(f32 *v, f32 *out);
 extern Thing1D1B78 *D_00246D84;
-extern s32 func_001E0B60(void);
-extern Thing1D1B78 *func_001E1B18(s32 index);
+extern s32 EvtAreaGetCount(void);
+extern Thing1D1B78 *EvtAreaGet(s32 index);
 extern void func_001DF7C8(f32 *point, void *arg1, Thing1D1B78 *thing, f32 radius);
 
 s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
@@ -95,11 +95,11 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
         }
         func_002148A8(v, points[i]);
     }
-    n = func_001E0B60();
+    n = EvtAreaGetCount();
     out = points[0];
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
-            Thing1D1B78 *t = func_001E1B18(j);
+            Thing1D1B78 *t = EvtAreaGet(j);
                 if (t->kind == 2 && t != D_00246D84) {
                     func_001DF7C8(out, arg0, t, 18.0f);
                 }

@@ -38,8 +38,8 @@ extern AreaList *D_00238EF0;
 
 #define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
 
-s32 func_001E0B60(void);
-Area *func_001E1B18(s32);
+s32 EvtAreaGetCount(void);
+Area *EvtAreaGet(s32);
 void func_00214448(Vec4 *);
 void func_002144A8(s32, s32, s32);
 void func_002148A8(Vec4 *, Vec4 *);
@@ -53,10 +53,10 @@ void func_001DD1B0(f32 *pos, f32 r) {
     s32 k;
     s32 n;
 
-    n = func_001E0B60();
+    n = EvtAreaGetCount();
     (*(void (**)(void))0x10087C)();
     for (i = 0; i < n; i++) {
-        Area *a = func_001E1B18(i);
+        Area *a = EvtAreaGet(i);
 
         if (a->target == 2 && (a->flags & 1)) {
             x = a->pos[0];

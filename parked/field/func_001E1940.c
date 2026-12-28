@@ -34,7 +34,7 @@ f32 func_00214760(Vec4 *, Vec4 *);
 f32 func_00214870(f32);
 
 /* Says whether a sphere at pos touches a cylinder-shaped area. */
-s32 func_001E1940(Vec4 *pos, Area *a, f32 r) {
+s32 EvtAreaHitCylinder(Vec4 *pos, Area *a, f32 r) {
     Vec4 d, axis, closest, low, top, base;
     f32 radius, height, len2, len, t, inv;
     s8 flags;

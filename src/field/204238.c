@@ -2,6 +2,6 @@
 
 extern s32 *D_002395B0;
 
-void func_00204238(void) {
+void MapEntranceClearCount(void) {
     *D_002395B0 = 0;
 }

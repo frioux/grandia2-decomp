@@ -15,7 +15,7 @@ extern EntryTable *D_00238EF8;
 
 /* the entry at an index, and the one with an id */
 
-Entry98 *func_001E1B50(s32 id) {
+Entry98 *EvtAreaFindById(s32 id) {
     s32 i;
 
     for (i = 0; i < D_00238EF8->count; i++) {

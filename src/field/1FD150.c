@@ -50,7 +50,7 @@ extern void FldMoveCmdGlobalFreeAll(void);
 extern void func_001FCF30(void);
 extern void func_001FF168(void);
 extern void func_001FFD98(void);
-extern void func_00204238(void);
+extern void MapEntranceClearCount(void);
 extern void func_00207478(void);
 extern void FieldSetState(s32);
 extern void func_002076E8(void);
@@ -68,7 +68,7 @@ extern SavedPlace *D_0023A3A0;
 extern s32 D_0023B2B8;
 extern void func_001CCB18(Vec *);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
-extern EntryPoint *func_00204280(s32);
+extern EntryPoint *MapEntranceFindById(s32);
 extern Actor *func_001CEE38(s32);
 extern void FldObjMoveVelocityDirect(Actor *, void *, s32, f32);
 extern s32 gFieldAreaChanged;
@@ -107,7 +107,7 @@ s32 FieldMapUnload(void) {
         return 0;
     }
     func_00207478();
-    func_00204238();
+    MapEntranceClearCount();
     func_001DB810();
     func_001DBF68();
     func_0021E7F8();
@@ -191,7 +191,7 @@ void FieldPlaceAtEntry(void) {
         FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         return;
     }
-    entry = func_00204280(gFieldEntry);
+    entry = MapEntranceFindById(gFieldEntry);
     if (entry == NULL) {
         position.x = 0;
         position.y = 0;

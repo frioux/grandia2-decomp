@@ -43,7 +43,7 @@ void *func_0020DD80(s16);
 void *func_00216C98(void *, s16);
 void func_001E70E0(void *, f32 *);
 void func_001E6970(void *, f32 *);
-void *func_001E1B18(s16);
+void *EvtAreaGet(s16);
 void func_001E7890(void *, f32 *);
 void *func_0021A488(s16);
 void func_001E79F0(void *, f32 *);
@@ -91,7 +91,7 @@ void OccMoveForwardStart(OccEntry *o) {
             }
             break;
         case 1: {
-            void *e = func_001E1B18(s->id);
+            void *e = EvtAreaGet(s->id);
             if (e == 0) {
                 goto fail;
             }

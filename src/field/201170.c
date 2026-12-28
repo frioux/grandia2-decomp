@@ -25,7 +25,7 @@ u8 *OccGet(s32);
 void OccSetCount(s32);
 
 /* Turns a map's records into the packets the field works with. */
-void func_00201170(u8 *base, s32 count) {
+void OccConvertRecords(u8 *base, s32 count) {
     s32 i;
     s32 j;
     u16 v;

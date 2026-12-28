@@ -31,16 +31,16 @@ typedef struct {
 extern 
 extern 
 
-void func_001DB730(s32);
-extern MapRecord68 *func_001DB6F8(s32);
+void ChrTenantAreaSetCount(s32);
+extern MapRecord68 *ChrTenantAreaGet(s32);
 
 void func_002026D0(MapRecord68 *records, s32 count) {
     s32 i;
 
-    func_001DB730(count);
+    ChrTenantAreaSetCount(count);
     for (i = 0; i < count; i++) {
         MapRecord68 *from = &records[i];
-        MapRecord68 *to = func_001DB6F8(i);
+        MapRecord68 *to = ChrTenantAreaGet(i);
         s32 j;
         s32 k;
 
@@ -68,7 +68,7 @@ void func_002026D0(MapRecord68 *records, s32 count) {
 void func_001D57C8(s32);
 extern Slot *func_001D5798(s32);
 
-void func_00202808(MapRecordC0 *records, s32 count) {
+void ChrTenantTrackLoad(MapRecordC0 *records, s32 count) {
     s32 i;
 
     func_001D57C8(count);

@@ -22,8 +22,8 @@ extern s32 D_00239E88;
 
 s32 func_001DE7B8(f32 *, f32 *, f32, Tri *);
 s32 func_001DEC60(f32 *, f32 *, f32, Tri *);
-f32 func_001DEEE0(f32 *, Tri *);
-f32 func_001DF030(f32 *, Tri *);
+f32 MapPolyHeightAt(f32 *, Tri *);
+f32 MapPolyNearestVertexHeight(f32 *, Tri *);
 
 #define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
 
@@ -108,7 +108,7 @@ s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
         if (!func_001DE7B8(pos, vel, 1.0f, it)) {
             continue;
         }
-        h = func_001DEEE0(t, it);
+        h = MapPolyHeightAt(t, it);
         dh = h - py;
         if (__builtin_fabsf(dh) < 0.01f && !found1) {
             best = h;
@@ -124,7 +124,7 @@ s32 func_001DDF58(f32 *vel, f32 *pos, f32 dy) {
                     found1 = 1;
                     ground1 = it->ground;
                     continue;
-                } else if (func_001DF030(t, it) - py <= lim) {
+                } else if (MapPolyNearestVertexHeight(t, it) - py <= lim) {
                     best = h;
                     found1 = 1;
                     ground1 = it->ground;

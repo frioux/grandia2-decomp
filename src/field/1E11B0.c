@@ -13,7 +13,7 @@ typedef struct Area70Table {
 
 extern Area70Table *D_00238EF8;
 
-void func_001E11B0(void) {
+void EvtAreaClearAllMoves(void) {
     s32 i;
     s32 n = D_00238EF8->count;
     for (i = 0; i < n; i++) {
