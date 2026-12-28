@@ -1,0 +1,234 @@
+#include "common.h"
+#include "field_draw.h"
+
+/* the skill screen: the member's skills, the skill books and what each skill
+ * costs */
+
+typedef struct {
+    MenuWindow window[9];
+} Windows;
+
+typedef struct {
+    MovingWindow members;
+    MovingWindow skills;
+    MovingWindow list;
+} Screen;
+
+typedef struct {
+    u8 pad0[0x4C];
+    s8 count;
+    s8 equipped[6];
+    s8 slot[0x19];
+} Member;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    u16 name;
+    s16 mode;
+    s16 mark;
+} SkillPlace;
+
+typedef struct {
+    u16 mark;
+    u16 pad;
+} Mark;
+
+extern Windows D_00240798;
+extern s32 D_002372C0[];
+extern s32 D_0023739C;
+extern s32 D_002373A0[];
+extern s32 D_002373C0[];
+extern u32 D_002373E4;
+extern volatile s32 D_002378C0;
+extern s32 D_002388E4;
+extern Member *D_0023A360;
+extern Screen *D_0023848C;
+extern u16 D_002397EC;
+extern s32 D_00246908[];
+extern Mark D_00246930[][8];
+extern s32 D_00246A70;
+extern NJS_TEXANIM D_00237E08[];
+extern NJS_TEXANIM D_00237FC0[];
+extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM D_00241D60[];
+extern NJS_TEXANIM D_00241DF0[];
+extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST D_002397E0;
+extern void func_0019FA00(s32 text, void *window, s32 line, s32 flags);
+extern void func_001A5618(s32 member, s32 index);
+extern void func_001A5780(s32 member, s32 row, s32 count);
+extern void func_001B8C08(void);
+extern void func_001BA118(s32 item, s32 count, f32 x, f32 y);
+extern void func_001BA838(SkillPlace *place, s32 member, s32 slot);
+extern void func_001BA9B8(SkillPlace *place, s32 id, s32 level);
+extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void func_001BBD20(s32 n, f32 x, f32 y);
+extern void func_001BBEA8(s32 width, s32 height, f32 x, f32 y);
+extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
+
+void func_001B3528(void) {
+    NJS_SPRITE sprite;
+    Windows windows = D_00240798;
+    SkillPlace place;
+    s32 who;
+    s32 slot;
+    s32 entry;
+    s32 level;
+    s32 page;
+    s32 id;
+    s32 state;
+    Member *m = D_0023A360;
+    Screen *screen;
+    s32 i;
+    who = D_002372C0[0x78 / 4];
+    screen = D_0023848C;
+    slot = D_002372C0[0x7C / 4];
+    entry = D_002372C0[0x80 / 4];
+    level = D_002372C0[0x84 / 4];
+    page = D_002372C0[0x88 / 4];
+    id = D_002373A0[who];
+    m += id;
+    state = D_002373C0[who];
+    sprite.tlist = &D_002397D0;
+    sprite.tanim = D_00237E08;
+    sprite.ang = 0;
+    sprite.sx = 1.0f;
+    sprite.sy = 1.0f;
+    sprite.p.z = 0.0f;
+    switch (D_002397EC) {
+        case 0x5000:
+            func_001BBD20(5, windows.window[0].x, windows.window[0].y - 56.0f);
+            func_001BBC70(D_00237E08, 1, windows.window[0].x + 32.0f, (windows.window[0].y - 48.0f) - 4.0f);
+            func_001BBC70(D_00237E08, 3, windows.window[0].x + 24.0f, windows.window[0].y);
+            if (id >= 7) {
+            func_001BBCC8(D_00241D60, 0, screen->members.window.x, screen->members.window.y - 48.0f);
+            func_001BBCC8(D_00237FC0, 0, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+        } else {
+            func_001BBCC8(D_00241D60, state, screen->members.window.x, screen->members.window.y - 48.0f);
+            func_001BBCC8(D_00237FC0, state, screen->members.window.x + 32.0f, screen->members.window.y - 48.0f);
+        }
+            if (!(D_002373E4 & 0x30)) {
+            if (screen->members.frames < 6) {
+                place.name = 4;
+                place.x = screen->members.window.x + 24.0f;
+                place.y = screen->members.window.y;
+                for (i = 0; i < m->count; i++) {
+                    func_001BA838(&place, id, i);
+                    place.y += 24.0f;
+                    place.name++;
+                }
+            }
+        } else
+            if (D_002373E4 & 0x20) {
+            D_002373E4 = (D_002373E4 & (~0x20)) | 0x10;
+        } else
+            if (D_002373E4 & 0x10) {
+            func_001A5780(id, 4, m->count);
+            D_002373E4 &= ~0x10;
+        }
+{ s32 t = D_002378C0; func_001BBCC8(D_00241DF0, 2, (who * 148.0f) + 40.0f, 120.0f - __builtin_fabsf((t % 24) - 12.0f)); }
+            break;
+        case 0x5100:
+        case 0x5200:
+            sprite.tlist = &D_002397D0;
+            if (D_002397EC == 0x5100) {
+            sprite.tanim = D_00241DF0;
+            if (D_0023739C > 1) {
+                sprite.p.x = (screen->skills.window.x - 24.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                sprite.p.y = screen->skills.window.y - 56.0f;
+                DrawSprite2D(&sprite, 0, -15.0f, 0x22);
+                sprite.p.x = (screen->skills.window.x + 96.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                sprite.p.y = screen->skills.window.y - 56.0f;
+                DrawSprite2D(&sprite, 1, -15.0f, 0x22);
+            }
+        }
+            sprite.tanim = D_00237E08;
+            if (D_002397EC == 0x5100) {
+            sprite.tlist = &D_002397D8;
+            sprite.p.x = screen->list.window.x + 48.0f;
+            sprite.p.y = screen->list.window.y;
+            DrawSprite2D(&sprite, 3, -16.0f, 0x22);
+            func_001BBEA8(0x48, 0x18, (screen->list.window.x + 48.0f) + (page * 84.0f), screen->list.window.y);
+            if (!(D_002373E4 & 0x30)) {
+                sprite.tanim = D_00237E08;
+                place.x = screen->list.window.x;
+                place.name = 4;
+                place.y = screen->list.window.y + 48.0f;
+                place.mark = 0xFF;
+                place.mode = 0;
+                for (i = 0; i < m->count; i++) {
+                    func_001BA9B8(&place, m->equipped[i], m->slot[i]);
+                    place.y += 40.0f;
+                    place.name++;
+                }
+            } else
+                if (D_002373E4 & 0x20) {
+                D_002373E4 = (D_002373E4 & (~0x20)) | 0x10;
+            } else
+                if (D_002373E4 & 0x10) {
+                func_001A5780(id, 4, m->count);
+                D_002373E4 &= ~0x10;
+            }
+            func_001BBEA8(0x108, 0x28, screen->list.window.x, (screen->list.window.y + 48.0f) + (slot * 40.0f));
+        } else {
+            sprite.tlist = &D_002397D0;
+            sprite.tanim = D_002410E0;
+            sprite.p.x = screen->list.window.x + 216.0f;
+            sprite.p.y = screen->list.window.y;
+            func_001BE7E0(entry + 1, &sprite, -16.0f, 1, 2);
+            DrawSprite2D(&sprite, 12, -16.0f, 0x22);
+            func_001BE7E0(D_00246A70, &sprite, -16.0f, 1, 2);
+            func_001BA118(D_00246908[entry], 3, screen->list.window.x, screen->list.window.y);
+            place.name = 4;
+            place.x = screen->list.window.x;
+            place.mode = 1;
+            place.y = screen->list.window.y + 48.0f;
+            for (i = 0; i < 6; i++) {
+                place.mark = D_00246930[entry][i].mark;
+                func_001BA9B8(&place, D_00246908[entry], i);
+                place.y += 40.0f;
+                place.name++;
+            }
+            func_001BBEA8(0x108, 0x28, screen->list.window.x, (screen->list.window.y + 48.0f) + (level * 40.0f));
+            if (m->equipped[slot] != 0) {
+                place.name = 2;
+                place.x = windows.window[4].x;
+                place.y = windows.window[4].y + 216.0f;
+                place.mark = 0xFF;
+                place.mode = 0;
+                func_001BA9B8(&place, m->equipped[slot], m->slot[slot]);
+            }
+            if (D_00246A70 > 1) {
+                sprite.tanim = D_00241DF0;
+                sprite.tlist = &D_002397D0;
+                sprite.p.x = (screen->list.window.x - 12.0f) - __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                sprite.p.y = screen->list.window.y + (screen->list.window.height / 2);
+                DrawSprite2D(&sprite, 4, -15.0f, 0x22);
+                sprite.p.x = ((screen->list.window.x + screen->list.window.width) - 12.0f) + __builtin_fabsf((D_002378C0 % 24) - 12.0f);
+                sprite.p.y = screen->list.window.y + (screen->list.window.height / 2);
+                DrawSprite2D(&sprite, 5, -15.0f, 0x22);
+            }
+        }
+            func_001B8C08();
+            if (D_002373E4 & 0x40) {
+            D_002373E4 &= ~0x40;
+            if (D_002397EC == 0x5100) {
+                if (m->equipped[slot] != 0) {
+                    func_001A5618(m->equipped[slot], m->slot[slot]);
+                } else {
+                    func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+                }
+            } else
+                if (D_002397EC == 0x5200) {
+                func_001A5618(D_00246908[entry], level);
+            }
+        } else
+            if (D_002373E4 & 0x80) {
+            D_002373E4 = (D_002373E4 & (~0x80)) | 0x40;
+        }
+            break;
+    }
+}
