@@ -16,7 +16,7 @@ extern s32 D_0023941C;
 extern s32 D_00239418;
 extern u8 *D_0023A3D4;
 extern u8 *D_0023AF68;
-extern s32 D_00239E8C;
+extern s32 gLibVersion;
 
 void func_001F8B28(void);
 
@@ -39,7 +39,7 @@ void func_001F8DF8(void) {
         mode = 0x3A;
         break;
     }
-    D_00239E8C = (*(s32 (**)(void))0x100AAC)();
+    gLibVersion = (*(s32 (**)(void))0x100AAC)();
     D_00239E28.scale = scale;
     D_00239E28.mode = mode;
     D_00239806 = 1;

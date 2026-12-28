@@ -50,7 +50,7 @@ extern void func_00234A28(void);
 extern s32 D_0023936C;
 extern volatile s32 D_00239810;
 extern s8 gFieldExit;
-extern s8 D_00239807;
+extern s8 gFixed30Fps;
 extern s32 D_00239E90;
 extern s8 gFieldNextProgram;
 extern s32 D_0023A3A0;
@@ -82,7 +82,7 @@ s32 FieldMain(s32 arg0, s32 arg1) {
         if (gFieldExit == 1) {
             break;
         }
-        if (D_00239807 == 1) {
+        if (gFixed30Fps == 1) {
             while (D_00239810 == 0) {
                 /* emits nothing; keeps the address in the register the disc has */
                 if (gFieldExit) {

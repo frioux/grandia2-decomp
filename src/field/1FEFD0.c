@@ -4,7 +4,7 @@ extern u8 *D_0024730C;
 extern char D_002472D0[];
 extern s32 func_002362E0(f32);
 
-char *func_001FEFD0(void) {
+char *MdtVersion(void) {
     if (D_0024730C == 0) {
         return 0;
     }

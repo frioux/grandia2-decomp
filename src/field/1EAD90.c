@@ -103,8 +103,8 @@ void func_001F3070(s16);
 void func_001F30C0(s16);
 SwChr *func_001D51C8(s32);
 SwEnemy *func_0020D248(s32);
-s32 func_002220B0();
-s32 func_002220C8();
+s32 FogOn();
+s32 FogOff();
 SwFlare *func_0021F738(s16);
 SwObj *func_00228828(s32);
 SwObj *func_002287B0(s32);
@@ -257,7 +257,7 @@ void func_001EAD90(OccEntry *o) {
             }
             break;
         case 10:
-            func_002220C8();
+            FogOff();
         case 11:
             {
                 SwFlare *f = func_0021F738(s->id);
@@ -428,7 +428,7 @@ void func_001EAD90(OccEntry *o) {
             }
             break;
         case 10:
-            func_002220B0();
+            FogOn();
         case 11:
             {
                 SwFlare *f = func_0021F738(s->id);

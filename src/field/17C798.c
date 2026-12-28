@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_debug.h"
 
-extern char *D_00236490[]; /* off, on */
+extern char *gDebugOffOn[]; /* off, on */
 extern s32 D_00236550; /* cursor */
 extern s32 D_00236554;
 extern s32 D_00236558;
@@ -11,7 +11,7 @@ extern s8 D_00239803;
 extern s8 D_0023980A;
 extern s8 D_0023980C;
 extern s32 D_002397F0;
-extern s32 D_0023981C;
+extern s32 gBackColor;
 extern s32 D_00239820;
 extern char D_0023C168[]; /* the cursor mark */
 extern void ScriptFlagSet(s32, s32);
@@ -108,16 +108,16 @@ void DebugDispPage(void) {
         }
     }
     DebugPuts((D_00236550 + 5) | 0x10000, D_0023C168);
-    DebugPrintf(0x20006, STR_0023C8A8, D_00236490[D_00239800 & 1]);
+    DebugPrintf(0x20006, STR_0023C8A8, gDebugOffOn[D_00239800 & 1]);
     D_0023980C = flags;
-    DebugPrintf(0x20007, STR_0023C8B8, D_00236490[flags & 1]);
-    DebugPrintf(0x20008, STR_0023C8C8, D_00236490[(flags >> 1) & 1]);
-    DebugPrintf(0x20009, STR_0023C8D8, D_00236490[(flags >> 2) & 1]);
-    DebugPrintf(0x2000A, STR_0023C8E8, D_00236490[(flags >> 3) & 1]);
-    DebugPrintf(0x2000B, STR_0023C8F8, D_00236490[D_0023980A & 1]);
+    DebugPrintf(0x20007, STR_0023C8B8, gDebugOffOn[flags & 1]);
+    DebugPrintf(0x20008, STR_0023C8C8, gDebugOffOn[(flags >> 1) & 1]);
+    DebugPrintf(0x20009, STR_0023C8D8, gDebugOffOn[(flags >> 2) & 1]);
+    DebugPrintf(0x2000A, STR_0023C8E8, gDebugOffOn[(flags >> 3) & 1]);
+    DebugPrintf(0x2000B, STR_0023C8F8, gDebugOffOn[D_0023980A & 1]);
     DebugPrintf(0x2000C, STR_0023C910, D_002397F0);
     flag = ScriptFlagTest(0x8D8);
-    DebugPrintf(0x2000D, STR_0023C920, D_00236490[flag & 1]);
-    DebugPrintf(0x2000E, STR_0023C930, D_0023981C);
+    DebugPrintf(0x2000D, STR_0023C920, gDebugOffOn[flag & 1]);
+    DebugPrintf(0x2000E, STR_0023C930, gBackColor);
     DebugPrintf(0x2000F, STR_0023C948, D_00239820);
 }

@@ -36,7 +36,7 @@ extern u8 D_00236EB0[];
 void ObjSetMotion(Pose *pose, s16 motion, f32 blend);
 void func_0019BB28(u8 *record, Pose *pose, s32 arg, f32 frame);
 s32 func_00216D88(Pose *pose);
-void func_00222518(s32 *a, f32 *b);
+void FadeGet(s32 *a, f32 *b);
 
 /* Plays motions 1, 2, 3 (three times), 4, 3 (four times), 4 on `pose` and then
  * repeats the last two. `state` 0 starts over. */
@@ -54,7 +54,7 @@ void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 1, 0.0f);
         }
         D_00237134++;
-        func_00222518(&a, &b);
+        FadeGet(&a, &b);
         if (b == 0.0f) {
             D_00237134 = 0;
             D_00237130++;
@@ -146,7 +146,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 1, 0.0f);
         }
         D_00237140++;
-        func_00222518(&a, &b);
+        FadeGet(&a, &b);
         if (b == 0.0f) {
             D_00237140 = 0;
             D_0023713C++;
@@ -240,7 +240,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
             ObjSetMotion(pose, 1, 0.0f);
         }
         D_0023714C++;
-        func_00222518(&a, &b);
+        FadeGet(&a, &b);
         if (b == 0.0f) {
             D_0023714C = 0;
             D_00237148++;

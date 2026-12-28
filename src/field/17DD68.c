@@ -37,7 +37,7 @@ typedef struct {
     s16 count;
 } Party;
 
-extern char *D_00236490[];
+extern char *gDebugOffOn[];
 extern s32 D_00236630;
 extern s32 D_00236634;
 extern s32 D_0023663C;
@@ -214,13 +214,13 @@ void DebugPartyPage(void) {
     }
     DebugPrintf(0xA0002, STR_0023CC88);
     DebugPuts((D_0023663C + 5) | 0x10000, D_0023C168);
-    DebugPrintf(0x20005, STR_0023CC90, D_00236490[D_0023980C & 1]);
+    DebugPrintf(0x20005, STR_0023CC90, gDebugOffOn[D_0023980C & 1]);
     DebugPrintf(0x20006, STR_0023CCA0, D_00239840.count);
     DebugPrintf(0x20007, STR_0023CCB0, names[D_00239804]);
     DebugPrintf(0x20008, STR_0023CCC0, member->model->x, member->model->y, member->model->z);
     DebugPrintf(0x20009, STR_0023CCE0, member->unk28);
-    DebugPrintf(0x2000A, STR_0023CCF0, D_00236490[D_00236634]);
-    DebugPrintf(0x2000B, STR_0023CD08, D_00236490[func_001F5B00()]);
+    DebugPrintf(0x2000A, STR_0023CCF0, gDebugOffOn[D_00236634]);
+    DebugPrintf(0x2000B, STR_0023CD08, gDebugOffOn[func_001F5B00()]);
     DebugPrintf(0x2000C, STR_0023CD18, D_00236640);
     DebugPrintf(0x2000D, STR_0023CD28, member->unk2);
     DebugPrintf(0x2000E, STR_0023CD38, member->unk6);

@@ -21,7 +21,7 @@ typedef struct {
 } S2212E0;
 
 extern S2212E0Vert *D_0023A3D4;
-extern s32 func_002220D8(void);
+extern s32 FogIsOn(void);
 extern void func_002147A0(s32, f32 *, f32 *);
 
 void func_00221550(S2212E0 *wipe) {
@@ -79,11 +79,11 @@ void func_00221550(S2212E0 *wipe) {
         v->y = px * sine + py * cosine + cy;
         v++;
     }
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         (*(void (**)(void))0x10066C)();
     }
     (*(void (**)(S2212E0Vert *, s32, s32, s32))0x10061C)(verts, 4, wipe->texture, 0);
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         (*(void (**)(void))0x100670)();
     }
     (*(void (**)(s32))0x100A64)(0);

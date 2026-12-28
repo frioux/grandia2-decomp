@@ -44,8 +44,8 @@ extern u8 gFieldMenuOpen;
 extern u16 D_00236E0C; /* frames until the noted message is closed */
 extern u16 D_00236E0E; /* that message's id */
 
-s32 func_002220D8(void);
-void func_00222518(f32 *a, f32 *b);
+s32 FogIsOn(void);
+void FadeGet(f32 *a, f32 *b);
 void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
@@ -57,17 +57,17 @@ void MsgTick(void) {
     (*(s32 (**)(s32))0x100A68)(0);
     (*(void (**)(s32, s32))0x100588)(0, 8);
     (*(void (**)(s32, s32))0x100588)(1, 6);
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         (*(s32 (**)(void))0x10066C)();
     }
     if (gFieldMenuOpen == 1 || gFieldMenuOpen == 3) {
         goto skip;
     }
     if ((gMsg.id & 0xF000) != 0x1000 && (gMsg.id & 0xF000) != 0xF000) {
-        func_00222518(&unk0, &rate);
+        FadeGet(&unk0, &rate);
         if (rate != 1.0f && rate != 0.0f) {
         skip:
-            if (func_002220D8() != 0) {
+            if (FogIsOn() != 0) {
                 (*(s32 (**)(void))0x100670)();
             }
             return;
@@ -87,7 +87,7 @@ void MsgTick(void) {
     }
     MsgFrameUpdate();
     MsgFrameDraw();
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         (*(s32 (**)(void))0x100670)();
     }
 }

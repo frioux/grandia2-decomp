@@ -9,7 +9,7 @@ extern void func_00229EB0(void *);
 extern void func_0022A068(void *);
 extern void func_0022A810(void *);
 
-u8 *func_00229B48(void) {
+u8 *WipeGet(void) {
     return D_2497D8;
 }
 

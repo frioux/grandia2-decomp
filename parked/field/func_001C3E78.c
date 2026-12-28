@@ -78,7 +78,7 @@ extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXLIST D_002397D8;
 extern NJS_TEXANIM D_00238370[];
 extern NJS_TEXANIM D_002410E0[];
-extern void func_00222518(f32 *a, f32 *b);
+extern void FadeGet(f32 *a, f32 *b);
 extern void func_001BF728(MovingWindow *window, s32 style);
 extern void func_001BFD38(MovingWindow *window, s32 style);
 extern void func_001BE7E0(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
@@ -99,7 +99,7 @@ void func_001C3E78(void) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    func_00222518(&a, &b);
+    FadeGet(&a, &b);
     for (i = 4; i >= 0; i--, window++) {
         func_001BF728(window, 0);
     }

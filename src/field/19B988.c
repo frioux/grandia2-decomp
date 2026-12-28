@@ -13,7 +13,7 @@ extern u8 D_002370F8[];
 void ObjSetMotion(Model *model, s32 motion, f32 blend);
 void func_0019BB28(u8 *events, Model *model, s32 other, f32 frame);
 s32 func_00216D88(Model *model);
-void func_00222518(f32 *a, f32 *b);
+void FadeGet(f32 *a, f32 *b);
 
 void PartyPickMotionE(s32 step, Model *model, s32 other) {
     f32 a;
@@ -28,7 +28,7 @@ void PartyPickMotionE(s32 step, Model *model, s32 other) {
             ObjSetMotion(model, 1, 0.0f);
         }
         D_00237160++;
-        func_00222518(&a, &b);
+        FadeGet(&a, &b);
         if (b == 0.0f) {
             D_00237160 = 0;
             D_0023715C++;

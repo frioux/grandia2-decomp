@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00222518(f32 *a, f32 *b);
+extern void FadeGet(f32 *a, f32 *b);
 extern void func_001F7510(void);
 extern void func_00221FF0(void);
 extern s32 func_001C13A8(void);
@@ -31,12 +31,12 @@ s32 func_001C27C8(void) {
     ((void (**)(s32, s32))0x100588)[0](0, 8);
     ((void (**)(s32, s32))0x100588)[0](1, 6);
     D_002378C0++;
-    func_00222518(&a, &b);
+    FadeGet(&a, &b);
     if (gFieldShopOpen != 1) {
         func_001F7510();
         func_00221FF0();
     }
-    func_00222518(&a, &b);
+    FadeGet(&a, &b);
     if (gFieldShopOpen == 1) {
         if (b == 1.0f && func_001C13A8() == 1) {
             func_001A3E50(0);

@@ -73,9 +73,9 @@ extern s32 ScriptFlagTest(s32 flag);
 extern s32 FieldGetState(void);
 extern s32 func_001FCDE8(void);
 extern Camera *func_001FCDD8(void);
-extern s32 func_002220D8(void);
+extern s32 FogIsOn(void);
 extern f32 *func_001CCAD0(void);
-extern void func_00222518(f32 *x, f32 *y);
+extern void FadeGet(f32 *x, f32 *y);
 extern void MsgClose(void);
 extern s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
 extern void func_00196190(u8 *text, s32 length);
@@ -112,7 +112,7 @@ s32 func_001B74C0(void) {
     ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
     ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 6);
     ((void (*)(s32)) (*((s32 *) 0x100594)))(0);
-    if (func_002220D8()) {
+    if (FogIsOn()) {
         ((void (*)(void)) (*((s32 *) 0x10066C)))();
     }
     for (i = 0; i < 16; i++) {
@@ -122,7 +122,7 @@ s32 func_001B74C0(void) {
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[12], 7, -16.1f, 0x21);
     ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[13], 8, -16.2f, 0x21);
     if (D_002373F8.count == 0) {
-        if (func_002220D8()) {
+        if (FogIsOn()) {
             ((void (*)(void)) (*((s32 *) 0x100670)))();
         }
         return 1;
@@ -132,7 +132,7 @@ s32 func_001B74C0(void) {
     x = at[0];
     z = -at[2];
     D_00239DB4[0].ang = D_00239DB8.heading;
-    func_00222518(&stickX, &stickY);
+    FadeGet(&stickX, &stickY);
     if (((gFieldPad->held & 0x208) == 0x200) && (stickY == 0.0f)) {
         if ((D_00236CC0 & 0xF000) == 0xE000) {
             MsgClose();
@@ -230,7 +230,7 @@ s32 func_001B74C0(void) {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 2, -16.0f, 0x21);
         }
     }
-    if (func_002220D8()) {
+    if (FogIsOn()) {
         ((void (*)(void)) (*((s32 *) 0x100670)))();
     }
     return 0;

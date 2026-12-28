@@ -3,7 +3,7 @@
 
 #define njCos (*(f32 (**)(s32))0x100A44)
 
-extern void func_00222518(f32 *a, f32 *b);
+extern void FadeGet(f32 *a, f32 *b);
 extern void func_001C0248(void);
 
 /* steps the wheel: drops it into view, then eases its angles to rest */
@@ -13,7 +13,7 @@ void func_001C0690(void) {
     f32 fade;
 
     if (wheel->state != 0) {
-        func_00222518(&unused, &fade);
+        FadeGet(&unused, &fade);
         if (fade == 0.0f) {
             func_001C0248();
         }

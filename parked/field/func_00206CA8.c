@@ -23,7 +23,7 @@ extern s8 D_002396F0;
 extern s8 D_002396F1;
 extern s8 D_002397FD;
 extern s8 D_00239800;
-extern s8 D_00239808;
+extern s8 gPerfShow;
 extern s32 D_0023A348;
 extern s32 D_00244B60;
 extern s32 D_00244B68;
@@ -161,11 +161,11 @@ loop_24:
                     if ((*(s32 (**)())0x1019B0)(var_s1, STR_00244B88, 9) == 0) {
                         temp_s1_4 = func_00206C08(func_00206A58(var_s1 + 9, STR_00244B98), &spC);
                         if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B60, 2) == 0) {
-                            D_00239808 = 1;
+                            gPerfShow = 1;
                         }
                         var_a0_2 = temp_s1_4;
                         if ((*(s32 (**)())0x1019B0)((u32) spC, &D_00244B68, 3) == 0) {
-                            D_00239808 = 0;
+                            gPerfShow = 0;
                         }
                         goto block_84;
                     }

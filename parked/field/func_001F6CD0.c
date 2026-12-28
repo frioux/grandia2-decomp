@@ -37,7 +37,7 @@ void func_00227B20(f32 *, Model *, s32);
 s32 func_001FCDE8(void);
 u8 *func_001CBB48(void);
 void func_00212DC8(s32, s32);
-void func_00222518(f32 *, f32 *);
+void FadeGet(f32 *, f32 *);
 void func_00207688(s32, s32);
 
 /* One frame of a script's effect on the party. */
@@ -139,7 +139,7 @@ void func_001F6CD0(Task *o) {
         o->step++;
         break;
     case 4:
-        func_00222518(&v[0], &v[1]);
+        FadeGet(&v[0], &v[1]);
         if (o->state != 2 && 0.5f < v[1]) {
             func_00207688(0, 1);
         } else {

@@ -65,8 +65,8 @@ void func_001C72D0(s32 a);
 void func_001F7510(void);
 void func_00204B60(s32 a);
 void func_00221FF0(void);
-s32 func_002220D8(void);
-void func_00222518(f32 *a, f32 *b);
+s32 FogIsOn(void);
+void FadeGet(f32 *a, f32 *b);
 
 void func_001AAC68(void) {
     s32 state = D_002397EC;
@@ -80,8 +80,8 @@ void func_001AAC68(void) {
     (*((void (**)(s32, s32)) 0x100588))(1, 6);
     func_001F7510();
     func_00221FF0();
-    func_00222518(&time, &fade);
-    if (func_002220D8() != 0) {
+    FadeGet(&time, &fade);
+    if (FogIsOn() != 0) {
         (*((void (**)(void)) 0x10066C))();
     }
     open = gFieldMenuOpen;
@@ -92,7 +92,7 @@ void func_001AAC68(void) {
             gFieldMenuOpen = 2;
             D_00246810 = 0;
         }
-        if (func_002220D8() != 0) {
+        if (FogIsOn() != 0) {
             (*((void (**)(void)) 0x100670))();
         }
     } else
@@ -112,7 +112,7 @@ void func_001AAC68(void) {
             func_001B6778();
             func_001B8AF0();
         }
-        if (func_002220D8() != 0) {
+        if (FogIsOn() != 0) {
             (*((void (**)(void)) 0x100670))();
         }
     } else {
@@ -292,7 +292,7 @@ void func_001AAC68(void) {
                     func_001B6A58();
                     func_001B6778();
                     func_001B8AF0();
-                    if (func_002220D8() != 0) {
+                    if (FogIsOn() != 0) {
                         (*((void (**)(void)) 0x100670))();
                     }
                 }

@@ -10,7 +10,7 @@ typedef struct {
 
 extern s32 D_00246C30;
 extern Scroll1C60A0 D_00246C38;
-extern void func_00222518(f32 *a, f32 *b);
+extern void FadeGet(f32 *a, f32 *b);
 extern s32 func_001C6968(void);
 extern void func_001C6300(void);
 
@@ -67,7 +67,7 @@ void func_001C60A0(void) {
 
     if (D_00246C30 != 0) {
         if (D_00246C38.x == D_00246C38.toX && D_00246C38.y == D_00246C38.toY) {
-            func_00222518(&pad[0], &pad[1]);
+            FadeGet(&pad[0], &pad[1]);
             if (pad[1] == 0.0f) {
                 draw = func_001C6968();
             }

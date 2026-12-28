@@ -11,7 +11,7 @@ extern s8 D_0023B2B4;
 extern s64 D_002452B8;
 extern s32 D_0023B290;
 extern void func_002147A0();
-extern s32 func_002220D8();
+extern s32 FogIsOn();
 
 void func_00225E80(void) {
     u8 sp[32];
@@ -186,13 +186,13 @@ void func_00225E80(void) {
             var_s1 += 0x18;
             var_s0 += 0x18;
         } while (var_s3_4 >= 0);
-        if (func_002220D8() != 0) {
+        if (FogIsOn() != 0) {
             (*(s32 (**)())0x10066C)();
         }
         (*(s32 (**)(f32 *, s32, s32, s32))0x100644)(temp_s5, 8, *(s32 *)0x24978C, 0);
         (*(s32 (**)(f32 *, s32, s32, s32))0x100644)(temp_s7, 8, *(s32 *)0x24978C, 0);
         (*(s32 (**)(f32 *, s32, s32, s32))0x100644)(var_a0, 8, *(s32 *)0x24978C, 0);
-        if (func_002220D8() != 0) {
+        if (FogIsOn() != 0) {
             (*(s32 (**)())0x100670)();
         }
         (*(s32 (**)())0x100A64)(0);

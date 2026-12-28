@@ -56,8 +56,8 @@ s32 func_001F33D8(s16, s16, s32);
 OnceChr *func_001CEE38(s32);
 OnceChr *func_0020D248(s32);
 void func_001CF6F8(void);
-void func_00222178(s32 *);
-void func_00222400(f32 *, f32 *, f32 *, f32 *);
+void FogGetColor(s32 *);
+void FogGetRange(f32 *, f32 *, f32 *, f32 *);
 FogMap *func_001FCDD8(void);
 void func_0022C0A8(void);
 void func_0022FAE0(void);
@@ -116,8 +116,8 @@ void func_001F0638(OccEntry *o) {
         }
         break;
     case 3:
-        func_00222178(&c);
-        func_00222400(z, range, &z[1], &range[1]);
+        FogGetColor(&c);
+        FogGetRange(z, range, &z[1], &range[1]);
         s->colorFrom[0] = (c >> 16) & 0xFF;
         s->colorFrom[1] = (c >> 8) & 0xFF;
         s->colorFrom[2] = c & 0xFF;

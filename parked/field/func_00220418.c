@@ -23,7 +23,7 @@ typedef struct  {
 } S220418;
 extern S220418Vertex *D_0023A3D4;
 extern void func_002147A0();
-extern s32 func_002220D8(void);
+extern s32 FogIsOn(void);
 
 void func_00220418(S220418 *obj) {
     S220418Vertex *first;
@@ -156,14 +156,14 @@ void func_00220418(S220418 *obj) {
         D_0023A3D4[i].x = ((px * cosine[0]) + (py * (-sine[0]))) + cx;
         D_0023A3D4[i].y = (temp_new + (py * cosine[0])) + cy;
     }
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         (*((void (**)(void)) 0x10066C))();
     }
     (*((void (**)(S220418Vertex *, s32, s32, s32)) 0x10061C))(first, 4, obj->texture0, 0);
     (*((void (**)(S220418Vertex *, s32, s32, s32)) 0x10061C))(second, 4, obj->texture1, 0);
     (*((void (**)(S220418Vertex *, s32, s32, s32)) 0x10061C))(third, 4, obj->texture2, 0);
     (*((void (**)(S220418Vertex *, s32, s32, s32)) 0x10061C))(fourth, 4, obj->texture3, 0);
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         (*((void (**)(void)) 0x100670))();
     }
     (*((void (**)(s32)) 0x100A64))(0);

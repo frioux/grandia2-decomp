@@ -80,7 +80,7 @@ s32 func_001BEE50(void);
 void func_001C01D8(void);
 void func_00204AE0(s32 value);
 void func_00205E10(s32 value);
-void func_00222518(f32 *sin, f32 *cos);
+void FadeGet(f32 *sin, f32 *cos);
 
 s32 func_001A1880(void) {
     f32 sin;
@@ -88,7 +88,7 @@ s32 func_001A1880(void) {
     s32 answer;
     s32 done;
 
-    func_00222518(&sin, &cos);
+    FadeGet(&sin, &cos);
     switch (D_002372B9) {
     case 0:
         if (!ScriptFlagTest(0x8DF)) {

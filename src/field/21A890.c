@@ -5,7 +5,7 @@ extern f32 D_0023AF38;
 extern f32 D_0023AF40;
 extern f32 D_0023AF44;
 extern f32 D_0023AF48;
-extern s32 func_002220D8(void);
+extern s32 FogIsOn(void);
 
 void func_0021A890(s32 arg0, s32 arg1) {
     s32 flags = D_0023AF1C;
@@ -14,7 +14,7 @@ void func_0021A890(s32 arg0, s32 arg1) {
         (*(void (**)(void))0x10080C)();
     }
     if (flags & 0x20) {
-        if (func_002220D8() != 0) {
+        if (FogIsOn() != 0) {
             (*(void (**)(void))0x100670)();
         }
         if (arg1 != 0) {

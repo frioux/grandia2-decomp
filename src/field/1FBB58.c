@@ -28,7 +28,7 @@ extern void func_001F7AB0(s32, f32);
 extern void func_001FA970(void);
 extern s32 func_00210500(s32, u8 *, s32);
 extern Camera *func_0021A4C0(s32);
-extern void func_00222500(u32, f32);
+extern void FadeSet(u32, f32);
 extern s32 D_00239458;
 extern s32 D_0023947C;
 extern s32 D_00239480;
@@ -52,7 +52,7 @@ s32 FieldBattleTransitionTick(void) {
         case 0:
             D_00239484 = func_00210500(D_00239484, D_00239DB8, 0);
             if (D_00239480 == 15) {
-                func_00222500(0, 0.0f);
+                FadeSet(0, 0.0f);
                 func_001F7AB0(30, 1.0f);
             }
             D_00239480++;
@@ -65,7 +65,7 @@ s32 FieldBattleTransitionTick(void) {
         case 1:
             D_00239488 = func_00210500(D_00239488, D_00239DB8, 0);
             if (D_00239480 == 15) {
-                func_00222500(0, 0.0f);
+                FadeSet(0, 0.0f);
                 func_001F7AB0(30, 1.0f);
             }
             D_00239480++;
@@ -93,7 +93,7 @@ s32 FieldBattleTransitionTick(void) {
             camera->position.y = offset.y;
             camera->position.z = offset.z;
             if (D_00239480 == 15) {
-                func_00222500(0xFFFFFF, 0.0f);
+                FadeSet(0xFFFFFF, 0.0f);
                 func_001F7AB0(30, 1.0f);
             }
             if (D_00239480 == 45) {
@@ -117,7 +117,7 @@ s32 FieldBattleTransitionTick(void) {
             }
             camera->zoom += 0.08f;
             if (D_00239480 == 15) {
-                func_00222500(0xFFFFFF, 0.0f);
+                FadeSet(0xFFFFFF, 0.0f);
                 func_001F7AB0(30, 1.0f);
             }
             if (D_00239480 == 45) {
@@ -146,7 +146,7 @@ s32 FieldBattleTransitionTick(void) {
                 return 1;
             }
         } else {
-            func_00222500(0, 0.0f);
+            FadeSet(0, 0.0f);
             func_001F7AB0(15, 1.0f);
         }
     }
