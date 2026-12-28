@@ -1,4 +1,3 @@
-/* Parked: score 35. Runs the loaded effects; two address registers are taken in the other order. */
 #include "common.h"
 #include "battle.h"
 
@@ -69,13 +68,14 @@ void func_0015E070(void) {
             BattleFree(effect->module);
         }
     }
-    for (i = 0; i < 12; i++) {
-        if (D_00170938[i] != NULL) {
-            func_0015E500(D_00170938[i], &D_00161B18[i]);
-            if (D_00170938[i]->unk0 == 0) {
-                func_00121848(D_00170938[i]->handle);
-                BattleFree(D_00170938[i]);
-                D_00170938[i] = NULL;
+    slot = D_00170938;
+    for (i = 0; i < 12; i++, slot++) {
+        if (*slot != NULL) {
+            func_0015E500(*slot, &D_00161B18[i]);
+            if ((*slot)->unk0 == 0) {
+                func_00121848((*slot)->handle);
+                BattleFree(*slot);
+                *slot = NULL;
             }
         }
     }

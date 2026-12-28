@@ -1,4 +1,3 @@
-/* Parked: score 1460. An actor's entrance with its voice line; the motion reset's store order differs. */
 #include "common.h"
 
 typedef struct  {
@@ -83,18 +82,17 @@ extern void func_0012F5B8(s32);
 extern void func_001332E0(s32);
 extern void func_00117848(s32, s32, s32, s32);
 
-static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
+inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
-
     if (start < 0.0f) {
         start = 0.0f;
     }
+    actor->motion = motion;
     actor->unk34 = flags;
-    actor->unk30 = flags;
     actor->last = start;
     actor->frame = start;
-    actor->motion = motion;
-    actor->end = (f32)frames - 1.0f;
+    actor->unk30 = flags;
+    actor->end = ((f32) frames) - 1.0f;
 }
 
 void func_001504E0(Actor *actor) {
@@ -117,8 +115,8 @@ void func_001504E0(Actor *actor) {
             }
             func_0010C1B0(actor);
             if (actor->charge <= 0.0f) {
-                actor->charge = 0.0f;
                 actor->rate = 0.0f;
+                actor->charge = 0.0f;
                 func_0011A370(actor);
                 CameraStart(0, 0, actor, func_00150AA0);
                 SoundSetVolume(0x7E, 0xE0, 0xE6);
@@ -151,10 +149,16 @@ void func_001504E0(Actor *actor) {
                 VoicePlayStored();
                 SetMotion(actor, data->charge, data->chargeArg, 0.0f);
                 actor->timer = 0;
+                actor->goal.x = D_001656E8->x;
                 actor->sub++;
                 actor->goal.y = 0;
-                actor->goal.x = D_001656E8->x;
+                do {
+            }
+            while (0);
+                do {
                 actor->goal.z = D_001656E8->z;
+            }
+            while (0);
             case 1:
                 func_0012A0C8(actor, &actor->goal.x, 2, (actor->speedStat * 9.6f) * ((D_00165648 == 0xC) ? (actor->scale) : (0.01f)), 10.0f);
                 if (actor->timer == 0x1E) {
