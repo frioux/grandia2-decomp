@@ -17,7 +17,7 @@ static inline void ClearTo(s32 *word, s32 *end) {
 
 /* loads a program to 0x108000, runs it with the battle's parameters and goes
    to the title program when its answer says so */
-void func_001FBA00(s32 arg0) {
+s32 func_001FBA00(s32 arg0) {
     u32 (*program)(s32, u8 *) = (u32 (*)(s32, u8 *)) 0x108000;
     s32 info[2];
     s32 file = func_00207D00(D_00244668, D_0023A348);

@@ -1,3 +1,4 @@
+/* score 1115. */
 #include "common.h"
 
 typedef struct Tri {
@@ -7,16 +8,11 @@ typedef struct Tri {
     f32 e2[3];
     f32 n[3];
 } Tri;
-
 extern s32 D_00246E34;
 
 f32 func_00214870(f32);
 void func_00232F68(f32 *, f32 *, f32 *, u32);
 
-/* score 1135. The registers of the point and of the normal differ, and the loads
- * of the move are ordered otherwise. */
-
-/* Whether a circle of radius r that moves from pos reaches a triangle. */
 s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
     f32 a[4];
     f32 b[4];
@@ -44,9 +40,9 @@ s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
     e1z = t->e1[2];
     e2x = t->e2[0];
     e2y = t->e2[1];
-    e2z = t->e2[2];
     nx = t->n[0];
     ny = t->n[1];
+    e2z = t->e2[2];
     nz = t->n[2];
     px = *(pos++);
     py = pos[0];
@@ -58,7 +54,7 @@ s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
     py -= t->v0[1];
     pz -= t->v0[2];
     if (__builtin_fabsf(ny) < 0.2f) {
-        d = ((nx * px) + (ny * py)) + (nz * pz);
+        d = ((nx * px) + (py * ny)) + (nz * pz);
         if (d < 0.0f) {
             return 0;
         }

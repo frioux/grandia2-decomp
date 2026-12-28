@@ -1,4 +1,4 @@
-/* score 720. The float registers of the three distance tests are numbered differently. */
+/* score 480. The float registers of the three distance tests are numbered differently. */
 #include "common.h"
 
 typedef struct Vec4 {
@@ -7,13 +7,11 @@ typedef struct Vec4 {
     f32 z;
     f32 w;
 } __attribute__((aligned(16))) Vec4;
-
 typedef struct Vec3 {
     f32 x;
     f32 y;
     f32 z;
 } Vec3;
-
 typedef struct Area {
     u8 pad0[7];
     u8 flags;
@@ -25,22 +23,27 @@ typedef struct Area {
     Vec3 a;
     Vec3 b;
 } Area;
-
 f32 func_00214870(f32);
 
-/* Says whether a sphere touches a capsule-shaped area. */
 s32 func_001E16B8(f32 *pos, f32 r, Area *a) {
     Vec4 p;
-    f32 dx, dy, dz, ex, ey, ez, len2, inv, len, t;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 ex;
+    f32 ey;
+    f32 ez;
+    f32 len2;
+    f32 inv;
+    f32 len;
+    f32 t;
     f32 *va = &a->a.x;
     f32 *vb = &a->b.x;
-
     p.x = pos[0] - a->pos[0];
     p.y = pos[1] - a->pos[1];
     p.z = pos[2] - a->pos[2];
     if (a->flags & 8) {
         f32 s = a->scale[0];
-
         va[0] *= s;
         va[1] *= s;
         va[2] *= s;
@@ -54,16 +57,15 @@ s32 func_001E16B8(f32 *pos, f32 r, Area *a) {
     ex = p.x - a->a.x;
     ey = p.y - a->a.y;
     ez = p.z - a->a.z;
-    len2 = dx * dx + dy * dy + dz * dz;
+    len2 = ((dx * dx) + (dy * dy)) + (dz * dz);
     inv = func_00214870(len2);
-    len = (*(f32 (**)(f32))0x101994)(len2);
-    t = (dx * ex + dy * ey + dz * ez) * inv;
+    len = (*((f32 (**)(f32)) 0x101994))(len2);
+    t = (((dx * ex) + (dy * ey)) + (dz * ez)) * inv;
     if (len < t) {
         f32 x = p.x - a->a.x;
         f32 y = p.y - a->a.y;
         f32 z = p.z - a->a.z;
-
-        if (x * x + y * y + z * z < r * r) {
+        if (((z * z) + ((x * x) + (y * y))) < (r * r)) {
             return 1;
         }
         return 0;
@@ -72,19 +74,17 @@ s32 func_001E16B8(f32 *pos, f32 r, Area *a) {
         f32 x = p.x - a->a.x;
         f32 y = p.y - a->a.y;
         f32 z = p.z - a->a.z;
-
-        if (x * x + y * y + z * z < r * r) {
+        if (((z * z) + ((x * x) + (y * y))) < (r * r)) {
             return 1;
         }
         return 0;
     }
     t *= inv;
     {
-        f32 x = ex - dx * t;
-        f32 y = ey - dy * t;
-        f32 z = ez - dz * t;
-
-        if (r * r < x * x + y * y + z * z) {
+        f32 x = ex - (dx * t);
+        f32 y = ey - (dy * t);
+        f32 z = ez - (dz * t);
+        if ((r * r) < ((z * z) + ((x * x) + (y * y)))) {
             return 0;
         }
     }

@@ -1,4 +1,4 @@
-/* score 1960. The frame is 32 bytes short; the count of points is bumped earlier on the disc. */
+/* score 1935. The frame is 32 bytes short; the count of points is bumped earlier on the disc. */
 #include "common.h"
 
 extern f32 *D_00246F18[3];
@@ -8,17 +8,13 @@ void func_001E5AB0(s32, f32 *, s32, f32 *);
 void func_001E58C0(s32, f32 **, s32, f32 **, s32);
 f32 func_001E5448(s32, f32 *, s32, f32 *, s32);
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
-
-static inline double dabs(double x) {
+inline static double dabs(double x) {
     if (x < 0.0) {
         x = 0.0 - x;
     }
     return x;
 }
 
-/* Puts points at even distances along the splines through a path's points,
- * whose spacing the path's fourth list asks for. */
 s32 func_001E4E80(f32 **in, f32 **out, s32 n) {
     f32 v[3];
     f32 sum;
@@ -32,11 +28,13 @@ s32 func_001E4E80(f32 **in, f32 **out, s32 n) {
     s32 cnt;
     s32 w;
     s32 o;
-
     sum = 0.0f;
     for (i = 0; i < n; i++) {
         sum += in[3][i];
     }
+    do {
+    }
+    while (0);
     nm1 = n - 1;
     seg = sum / n;
     if (seg == 0) {
@@ -47,12 +45,12 @@ s32 func_001E4E80(f32 **in, f32 **out, s32 n) {
         v[0] = in[0][j + 1] - in[0][j];
         v[1] = in[1][j + 1] - in[1][j];
         v[2] = in[2][j + 1] - in[2][j];
-        v[0] = SQRT(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+        v[0] = (*((f32 (**)(f32)) 0x101994))(((v[0] * v[0]) + (v[1] * v[1])) + (v[2] * v[2]));
         if (step < v[0]) {
             step = v[0];
         }
     }
-    step = step * 10 / seg;
+    step = (step * 10) / seg;
     if (step == 0) {
         step = seg * 10;
     }
@@ -66,10 +64,10 @@ s32 func_001E4E80(f32 **in, f32 **out, s32 n) {
         w = 0;
         v[0] = 0.0f;
         for (j = 0; j < step; j++) {
-            v[0] += D_00246F2C[i * step + j];
+            v[0] += D_00246F2C[(i * step) + j];
         }
         cnt = v[0] / in[3][i];
-        if (o + 3 > 0x660) {
+        if ((o + 3) > 0x660) {
             return o;
         }
         for (k = 0; k < 3; k++) {
@@ -77,30 +75,30 @@ s32 func_001E4E80(f32 **in, f32 **out, s32 n) {
             o++;
         }
         for (j = 1; j < cnt; j++) {
-            if (o + 3 > 0x660) {
+            if ((o + 3) > 0x660) {
                 return o;
             }
             if (w < step) {
                 do {
-                    f32 *len = &D_00246F2C[i * step + w];
+                    f32 *len = &D_00246F2C[(i * step) + w];
                     f32 target = j * (v[0] / cnt);
-                    double a = dabs((double)target - dabs(pos));
-                    double b = dabs(pos + *len - target);
-
+                    double a = dabs(((double) target) - dabs(pos));
+                    double b = dabs((pos + (*len)) - target);
                     if (a < b) {
                         break;
                     }
                     pos += *len;
                     w++;
-                } while (w < step);
+                }
+                while (w < step);
             }
             for (k = 0; k < 3; k++) {
-                out[k][o / 3] = func_001E5448(step, in[k], n, D_00246F18[k], i * step + w);
+                out[k][o / 3] = func_001E5448(step, in[k], n, D_00246F18[k], (i * step) + w);
                 o++;
             }
         }
     }
-    if (o + 3 > 0x660) {
+    if ((o + 3) > 0x660) {
         return o;
     }
     for (k = 0; k < 3; k++) {
