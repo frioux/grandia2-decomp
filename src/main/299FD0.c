@@ -1,3 +1,4 @@
+/* Third-party library code (libgcc, GPL with the GCC runtime library exception): see THIRD_PARTY.md. */
 #include "common.h"
 
 s32 func_00299FD0(s32 arg0) {

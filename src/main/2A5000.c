@@ -1,3 +1,4 @@
+/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
 extern s32 sceTtyRead(s32, s32);

@@ -19,6 +19,9 @@ In build/donors/:
     <binary>/<func>.c        matches, for add_wins.py <binary> --dir ...
     <binary>.near/<func>.c   scores under 300, to park
     <binary>.names           what the donor calls the matches and what they use
+
+A function in a range of config/libraries.txt gets the third-party note as the
+first line of its file (THIRD_PARTY.md).
 """
 
 import argparse
@@ -52,6 +55,29 @@ NEAR = 300
 # what the compiler calls on its own
 HELPERS = {*ALIASES, "__muldi3", "__divdi3", "__moddi3", "__udivdi3", "__umoddi3", "__fixdfdi", "__fixunsdfdi",
            "__floatdidf"}
+
+
+def library_note(binary, address):
+    """The first line of a file holding library code, "" outside the ranges of
+    config/libraries.txt."""
+    for line in (core.ROOT / "config/libraries.txt").read_text().splitlines():
+        fields = line.split("#")[0].split(None, 3)
+        if fields and fields[0] == binary and int(fields[1], 16) <= address < int(fields[2], 16):
+            label = fields[3].strip()
+            break
+    else:
+        return ""
+    if "libgcc" in label:
+        kind = "Third-party library code (libgcc, GPL with the GCC runtime library exception)"
+    elif label == "libm":
+        kind = "Third-party library code (newlib, fdlibm-derived)"
+    elif "newlib" in label:
+        kind = "Third-party library code (newlib)"
+    elif "libmpeg" in label:
+        kind = "Sony PS2 SDK library code (libmpeg; its decoder follows MSSG mpeg2decode)"
+    else:
+        kind = "Sony PS2 SDK library code"
+    return f"/* {kind}: see THIRD_PARTY.md. */\n"
 
 
 # --- the donor's objects ------------------------------------------------------
@@ -679,6 +705,7 @@ def write(name, target, results, helpers):
     starts = target_functions(target)
     for func, found in sorted(results.items()):
         address, words = target.binary.target(func)
+        note = library_note(target.binary.name, address)
         wins = [r for r in found if r[0] == 0]
         # C pads a file to 8 bytes: it cannot end where the next function
         # starts 4 short of that
@@ -687,7 +714,7 @@ def write(name, target, results, helpers):
         elif wins:
             wins.sort(key=lambda r: (not r[2].consistent, -r[2].agreed, r[2].donor[2], r[1]))
             _, _, best, text = wins[0]
-            (directory / f"{func}.c").write_text(text)
+            (directory / f"{func}.c").write_text(note + text)
             matched += 1
             size += 4 * core.trim(words)
             called = {r[2].donor[1] for r in wins if r[2].consistent}
@@ -703,7 +730,7 @@ def write(name, target, results, helpers):
         else:
             score, _, best, text = min(found, key=lambda r: r[:2])
             if score < NEAR:
-                (parked / f"{func}.c").write_text(f"/* score {score} */\n{text}")
+                (parked / f"{func}.c").write_text(f"{note}/* score {score} */\n{text}")
                 close += 1
     lines = [f"{a:08X} {s} {kind} {func}" for a, s, kind, func in names if not PLACEHOLDER.fullmatch(s)]
     (OUT / f"{name}.names").write_text("".join(f"{x}\n" for x in sorted(set(lines))))

@@ -1,3 +1,4 @@
+/* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 
 typedef union { f32 value; u32 word; } ieee_float_shape_type;

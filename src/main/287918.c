@@ -1,3 +1,4 @@
+/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
 u32 _sceMpegBsGetBits(s32, s32);

@@ -1,3 +1,4 @@
+/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
 s32 func_00294B78(void *arg0) {

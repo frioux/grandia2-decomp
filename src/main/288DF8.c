@@ -1,3 +1,4 @@
+/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
 s32 _sceMpegSetPicBufSize(void *arg0, s32 arg1, s32 arg2) {

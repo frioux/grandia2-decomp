@@ -1,3 +1,4 @@
+/* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 
 s32 __ieee754_rem_pio2(double, double *);

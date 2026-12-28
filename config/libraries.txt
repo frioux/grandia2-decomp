@@ -25,7 +25,9 @@ main 00285600 00287138 libgraph
 main 00287138 0028F188 libmpeg and libipu
 main 0028F188 0028FE98 libvu0 (likely)
 main 00294610 00297388 libcdvd
-main 00297388 00298698 libmc
+main 00297388 00298570 libmc
+# __do_global_dtors, __do_global_ctors and __main of libgcc2.c
+main 00298570 00298698 libgcc startup
 main 00298698 0029ADF0 libgcc soft double
 main 0029ADF0 002A4660 newlib libc
 main 002A4E80 002A4EE0 newlib libc

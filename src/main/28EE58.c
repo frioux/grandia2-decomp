@@ -1,3 +1,4 @@
+/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
 u32 sceIpuSync(s32 arg0, s32 arg1) {

@@ -1,3 +1,4 @@
+/* Sony PS2 SDK library code (libmpeg; its decoder follows MSSG mpeg2decode): see THIRD_PARTY.md. */
 #include "common.h"
 
 u32 _sceMpegBsGetPtr(void *arg0, s32 arg1) {

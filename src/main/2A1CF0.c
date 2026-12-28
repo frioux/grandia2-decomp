@@ -1,3 +1,4 @@
+/* Third-party library code (newlib): see THIRD_PARTY.md. */
 #include "common.h"
 
 extern void func_002A1B28(void *, s32, s32, void *);

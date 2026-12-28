@@ -1,3 +1,4 @@
+/* Third-party library code (libgcc, GPL with the GCC runtime library exception): see THIRD_PARTY.md. */
 /*
  * __muldi3, the 64-bit multiply of GCC's libgcc2.c, as linked into the
  * overlays. Derived from gcc/libgcc2.c, Copyright (C) 1989, 1992-1999 Free

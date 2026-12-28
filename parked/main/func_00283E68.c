@@ -1,3 +1,4 @@
+/* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 /* score 75 */
 #include "common.h"
 

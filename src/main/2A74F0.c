@@ -1,3 +1,4 @@
+/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
 typedef struct { u8 pad[0x40]; } E0048EA50;

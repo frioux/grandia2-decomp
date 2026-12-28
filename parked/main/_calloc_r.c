@@ -1,3 +1,4 @@
+/* Third-party library code (newlib): see THIRD_PARTY.md. */
 /* score 145 */
 #include "common.h"
 

@@ -1,3 +1,4 @@
+/* Third-party library code (libgcc, GPL with the GCC runtime library exception): see THIRD_PARTY.md. */
 /*
  * Derived from GCC's software floating point library (gcc/config/fp-bit.c),
  * Copyright (C) 1994, 1995, 1996, 1997, 1998 Free Software Foundation, Inc.

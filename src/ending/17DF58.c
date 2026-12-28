@@ -1,3 +1,4 @@
+/* func_0017DF70 is third-party library code (libgcc2's __do_global_dtors): see THIRD_PARTY.md. */
 #include "common.h"
 
 extern void func_0017D920(s32, s32, s32);

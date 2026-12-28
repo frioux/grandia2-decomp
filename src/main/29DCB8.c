@@ -1,3 +1,4 @@
+/* Third-party library code (newlib): see THIRD_PARTY.md. */
 #include "common.h"
 
 extern s32 func_0029CDB8(s32, s32, s32);

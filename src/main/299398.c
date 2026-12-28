@@ -1,3 +1,4 @@
+/* Third-party library code (libgcc, GPL with the GCC runtime library exception): see THIRD_PARTY.md. */
 #include "common.h"
 
 void __make_fp(s32, s32, s32, s32);

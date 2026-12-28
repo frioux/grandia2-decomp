@@ -1,3 +1,4 @@
+/* Third-party library code (newlib): see THIRD_PARTY.md. */
 #include "common.h"
 
 s64 dpmul(s64, s64);

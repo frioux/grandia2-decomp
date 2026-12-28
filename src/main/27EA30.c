@@ -1,3 +1,4 @@
+/* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 
 f32 copysignf(f32, f32);

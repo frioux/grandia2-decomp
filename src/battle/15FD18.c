@@ -1,3 +1,4 @@
+/* func_0015FD38 is third-party library code (libgcc2's __do_global_dtors): see THIRD_PARTY.md. */
 #include "common.h"
 #include "battle.h"
 

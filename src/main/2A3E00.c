@@ -1,3 +1,4 @@
+/* Third-party library code (newlib): see THIRD_PARTY.md. */
 #include "common.h"
 
 extern s64 func_002A45B8(s32, s16, s32, s32);

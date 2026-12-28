@@ -41,7 +41,8 @@ are to the nearest function that shows which side it is on.
 | 0x287138-0x28F188 | `libmpeg` and `libipu` |
 | 0x28F188-0x28FE98 | VU0 and VIF helpers (`libvu0`, likely) |
 | 0x294618-0x297388 | `libcdvd` |
-| 0x297388-0x298698 | `libmc` |
+| 0x297388-0x298570 | `libmc` |
+| 0x298570-0x298698 | `libgcc` startup (`__do_global_ctors`, `__do_global_dtors`, `__main`) |
 | 0x298698-0x29ADF0 | `libgcc` soft double arithmetic |
 | 0x29ADF0-0x2A4EE0 | `libc` (newlib: `memcpy`, `printf`, `dtoa`, multiple precision) |
 | 0x2A4EE0-0x2A9E30 | `libkernl`: system calls, SIF commands and RPC, file I/O, IOP reset |

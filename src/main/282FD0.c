@@ -1,3 +1,4 @@
+/* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
 
 s32 __kernel_rem_pio2(double *, double *, s32, s32, s32, const s32 *);

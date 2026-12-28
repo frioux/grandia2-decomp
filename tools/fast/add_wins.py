@@ -31,6 +31,16 @@ from decomp import ROOT, add, asm_functions  # noqa: E402
 MARKER = re.compile(r'/\* G: \d+ \*/|#pragma nosched|#include "[^"]+"')
 
 
+NOTE = re.compile(r"/\*.*: see THIRD_PARTY\.md\. \*/")
+
+
+def split_note(text):
+    """(third-party note line or "", the rest): donors.py starts a file of
+    library code with one."""
+    first, _, rest = text.partition("\n")
+    return (first + "\n", rest) if NOTE.fullmatch(first) else ("", text)
+
+
 def parts(text):
     """(marker lines or "", declarations, definition) of a win file. The markers
     are the small-data limit and `#pragma nosched`: options of a whole file."""
@@ -95,7 +105,8 @@ def main():
     skip = [tuple(int(x, 16) for x in s.split(":")) for s in args.skip]
     todo = [n for n in set(wins) & set(functions) if not any(lo <= functions[n][0] < hi for lo, hi in skip)]
     for name in sorted(todo, key=lambda n: functions[n][0]):
-        marker, declarations, definition = parts(wins[name])
+        note, win = split_note(wins[name])
+        marker, declarations, definition = parts(win)
         before = config.read_text()
         sources = set((ROOT / f"src/{binary}").glob("*.c"))
         for join in (True, False):
@@ -111,6 +122,8 @@ def main():
             if new_file or sorted(marked.splitlines()) == sorted(marker.splitlines()):
                 base = m2c_batch.HEADER + marker if new_file else old
                 text = m2c_batch.assemble_file(base, declarations, definition)
+                if note and not split_note(text)[0]:
+                    text = note + text
                 comparison = m2c_batch.builds_and_matches(binary, text, set(m2c_batch.defined_in(text)), path)
                 if comparison and m2c_batch.keep(binary, path, text, comparison):
                     added += 1
