@@ -31,12 +31,12 @@ void SndLoadFieldBank(void) {
         s32 sound = *buffer;
         r.source = buffer;
         r.unk0 = 0;
-        do {
+        do { /* matching quirk */
         } while (0);
         r.sound = sound;
         r.unkC = 0;
     }
-    do {
+    do { /* matching quirk */
         (*(void (**)(Request *))0x102248)(&r);
     } while (0);
     (*(void (**)(void))0x102250)();

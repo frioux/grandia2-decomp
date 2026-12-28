@@ -84,10 +84,7 @@ void DebugFileModePage(void) {
             D_00245A3C = D_00236B18;
             if ((count >= D_00236B18) && (D_00245A38[D_00236B18].kind != 0)) {
                 (*((void (**)(char *, void *)) 0x10037C))(D_00245A38[D_00236B18].name, D_00245A30);
-                do {
-                    (*((s32 (**)(void *)) 0x1003A4))(D_00245A30);
-                }
-                while (0);
+                (*((s32 (**)(void *)) 0x1003A4))(D_00245A30);
                 UseListing();
             }
         }

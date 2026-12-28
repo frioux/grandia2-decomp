@@ -63,7 +63,7 @@ s32 SndLoadGroupBank(s32 id) {
     r.unk0 = 0;
     r.source = buffer;
     r.unkC = 0;
-    do {
+    do { /* matching quirk */
         (*(void (**)(Request *))0x102248)(&r);
     } while (0);
     (*(void (**)(void))0x102250)();

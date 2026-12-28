@@ -34,11 +34,9 @@ void MenuSetupShopLabels(void) {
         (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + button_offset(i), D_00236E78, 0x8902, 0x20, 0x80);
         (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239948[i], D_00236E84 + button_offset(i), 0x88100002 + i, 0x40800000);
     }
-    do {
+    do { /* matching quirk */
         D_002397C8.entries = D_00239930;
         D_002397C8.count = 4;
-        do {
-            func_001A2048(&D_002397C8);
-        } while (0);
+        func_001A2048(&D_002397C8);
     } while (0);
 }

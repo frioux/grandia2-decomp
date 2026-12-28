@@ -82,6 +82,4 @@ void func_001AB630(void) {
         MenuDrawItemDescription(D_00237398[(page << 8) + row], 0);
         break;
     }
-    do {
-    } while (0);
 }

@@ -68,9 +68,7 @@ void func_001AB920(void) {
             func_001A4E50(m->item[5], index - 6);
         } else {
             MenuDrawSkills(member, 3);
-            do {
-                MenuDrawSkillName(row->slots[index].unk0, row->slots[index].unk2);
-            } while (0);
+            MenuDrawSkillName(row->slots[index].unk0, row->slots[index].unk2);
         }
         TextDrawSjisProportional(D_00238800, D_002397D8, 1, 0x100);
         MenuDrawItemName(m->item[5], 2);

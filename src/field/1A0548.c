@@ -191,7 +191,7 @@ void func_001A0548(void) {
     if (gFieldShopOpen != 0) {
         return;
     }
-    do {
+    do { /* matching quirk */
     }
     while (0);
     (*((s32 (**)(s32)) 0x100A68))(0);

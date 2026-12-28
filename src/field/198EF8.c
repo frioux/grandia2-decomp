@@ -52,7 +52,7 @@ s32 MsgSkipPage(void) {
         }
         p++;
         D_00236E24 = p;
-        do {
+        do { /* matching quirk */
             gWin.flags &= 0xF4DF;
         } while (0);
     }

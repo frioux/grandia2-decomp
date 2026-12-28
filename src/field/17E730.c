@@ -85,7 +85,7 @@ void func_0017E898(void) {
         y = ((D_00236470 / 3) * 12) + 4;
     }
     (*((void (**)(s32, const char *, ...)) 0x100810))((x << 16) | y, STR_0023CE98, frame);
-    do {
+    do { /* matching quirk */
         if (cpu > 40.0f) {
             color = 0;
         } else
@@ -102,7 +102,7 @@ void func_0017E898(void) {
     while (0);
     (*((void (**)(u32)) 0x10081C))(D_00236650[color]);
     (*((void (**)(s32, const char *, ...)) 0x100810))((x << 16) | (y + 1), STR_0023CEB0, cpu);
-    do {
+    do { /* matching quirk */
         if (vu > 70.0f) {
             color = 0;
         } else
@@ -119,7 +119,7 @@ void func_0017E898(void) {
     while (0);
     (*((void (**)(u32)) 0x10081C))(D_00236650[color]);
     (*((void (**)(s32, const char *, ...)) 0x100810))((x << 16) | (y + 2), STR_0023CEC8, vu);
-    do {
+    do { /* matching quirk */
         if (gs > 90.0f) {
             color = 0;
         } else

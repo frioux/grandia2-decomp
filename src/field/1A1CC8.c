@@ -38,9 +38,6 @@ s32 func_001A1CC8(void) {
             func_00208BF0(D_00246A74);
         } else {
             ScriptFlagSet(0x8D0, 0);
-            do {
-            }
-            while (0);
             (*(s32 **)0x104010)[0] = 0;
             ScriptFlagSet(0x8D0, 0);
             func_00204C08(D_00237388);

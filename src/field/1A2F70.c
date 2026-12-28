@@ -248,7 +248,7 @@ void MenuSetupScreenLabels(void) {
         D_002397D8.count = 16;
         break;
     }
-    do {
+    do { /* matching quirk */
         func_001A2048(&D_002397D8);
     } while (0);
 }

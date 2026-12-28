@@ -18,7 +18,7 @@ s32 SndAlloc(s32 sound) {
 
     for (i = 0; i < D_00237238.slotCount; i++) {
         SndSlot *slot = (SndSlot *)((s32)D_00237238.slots + i * 8);
-        do {
+        do { /* matching quirk */
         } while (0); /* emits nothing; the disc's registers need it */
         if (slot->used != 0 && slot->sound == sound) {
             if (slot->flags & 1) {

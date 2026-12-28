@@ -26,9 +26,6 @@ s32 FontCodeFromChar(u16 *out, u16 *text) {
         code = ((((*text) & 0xF00) >> 8) + 1) * wide;
         font = (u16) (code + 0xFFE0);
         code = ((*text) & 0xFF) + font;
-        do {
-        }
-        while (0);
     } else {
         code = *text;
     }
