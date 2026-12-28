@@ -41,9 +41,9 @@ void func_0019CCE0(Track *track, Vec *origin) {
     az += origin->z;
     {
         f32 *eye = &D_00239DBC.x;
-        ex = eye[0] - ax;
         eye++;
         ey = eye[0] - ay;
+        ex = eye[0] - ax;
         ez = eye[1];
         ez = ez - az;
     }
