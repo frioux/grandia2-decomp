@@ -1,4 +1,3 @@
-/* score 20: the disc reads the value and the maximum in the other order. */
 #include "common.h"
 /* G: 8 */
 
@@ -36,8 +35,8 @@ extern s32 func_002902E8(s32, s32, u32, u32, s32, s32);
 void func_002920F8(Widget *w) {
     s32 x = (D_003F9F20.x / D_00401924) - w->owner->x;
     s32 y = (D_003F9F20.y / D_00401928) - w->owner->y;
-    f32 num = w->value - w->min;
-    f32 at = num / (f32) (w->max - w->min);
+    s32 range = w->max - w->min;
+    f32 at = (f32) (w->value - w->min) / (f32) range;
     long hit;
     if (w->flags & 0x10) {
         f32 step = at * ((f32) (w->h - 1));
