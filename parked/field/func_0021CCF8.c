@@ -1,14 +1,13 @@
-/* score 1200 - 4 instructions more than the disc, so the shape of the code differs */
+/* score 890 - near miss, registers or instruction order differ */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     u8 pad0[8];
     f32 x;
     f32 y;
     f32 z;
     f32 radius;
 } S21CCF8Bound;
-
 typedef struct S21CCF8 {
     s32 unk0;
     s32 state;
@@ -19,7 +18,6 @@ typedef struct S21CCF8 {
     struct S21CCF8 *child;
     struct S21CCF8 *next;
 } S21CCF8;
-
 extern void func_00214658(u8 *);
 extern void func_00214698(u8 *);
 extern void func_002146B8(u8 *);
@@ -33,18 +31,17 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
     f32 one;
     f32 zero;
     s32 state;
-
     *radius = 0.0f;
     zero = *radius;
     r = zero;
     one = 1.0f;
-    (*(void (**)(void))0x10087C)();
+    (*((void (**)(void)) 0x10087C))();
     center[0] = zero;
     center[1] = zero;
     center[2] = zero;
     *radius = zero;
     do {
-        (*(void (**)(s32))0x100A98)(0);
+        (*((void (**)(s32)) 0x100A98))(0);
         state = node->state;
         if (!(state & 1)) {
             func_00214658(node->unkC);
@@ -72,10 +69,14 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
             p[0] = 0.0f;
             p[1] = 0.0f;
             p[2] = 0.0f;
+            do {
+            }
+            while (0);
             p[3] = one;
             func_0021CBD8(center, radius, p, p[0]);
         }
         node = node->next;
-    } while (node != 0);
-    (*(void (**)(void))0x10080C)();
+    }
+    while (node != 0);
+    (*((void (**)(void)) 0x10080C))();
 }
