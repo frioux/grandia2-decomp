@@ -1,49 +1,48 @@
 #include "common.h"
+#include "field_occ.h"
 
-extern void *D_00238F68;
+void OccWake(s16 index) {
+    OccEntry *o;
 
-void OccWake(s16 arg0) {
-    void *temp_a0;
-
-    if ((arg0 >= 0) && (arg0 < *(s32 *)((u8 *)(D_00238F68) + 0))) {
-        temp_a0 = (arg0 * 0x78) + *(s32 *)((u8 *)(D_00238F68) + 4);
-        if (*(s16 *)((u8 *)(temp_a0) + 2) == 0) {
-            *(s16 *)((u8 *)(temp_a0) + 2) = 1;
-            *(u16 *)((u8 *)(temp_a0) + 0x16) = (u16) (*(u16 *)((u8 *)(temp_a0) + 0x16) | 0x10);
+    if (index >= 0 && index < D_00238F68->count) {
+        o = (OccEntry *)(index * sizeof(OccEntry) + (u32)D_00238F68->items); /* matching quirk */
+        if (o->state == 0) {
+            o->state = 1;
+            o->flags |= 0x10;
         }
     }
 }
 
-void OccStopLoop(s16 arg0) {
-    u16 temp_v1;
-    void *temp_a0;
+void OccStopLoop(s16 index) {
+    OccEntry *o;
+    u16 flags;
 
-    if ((arg0 >= 0) && (arg0 < *(s32 *)((u8 *)(D_00238F68) + 0))) {
-        temp_a0 = (arg0 * 0x78) + *(s32 *)((u8 *)(D_00238F68) + 4);
-        temp_v1 = *(u16 *)((u8 *)(temp_a0) + 0x16);
-        if (temp_v1 & 0x10) {
-            *(u16 *)((u8 *)(temp_a0) + 0x16) = (u16) (temp_v1 | 0x20);
+    if (index >= 0 && index < D_00238F68->count) {
+        o = (OccEntry *)(index * sizeof(OccEntry) + (u32)D_00238F68->items); /* matching quirk */
+        flags = o->flags;
+        if (flags & 0x10) {
+            o->flags = flags | 0x20;
         }
     }
 }
 
-void OccSleep(s16 arg0) {
-    u16 temp_v1;
-    void *temp_a0;
+void OccSleep(s16 index) {
+    OccEntry *o;
+    u16 flags;
 
-    if ((arg0 >= 0) && (arg0 < *(s32 *)((u8 *)(D_00238F68) + 0))) {
-        temp_a0 = (arg0 * 0x78) + *(s32 *)((u8 *)(D_00238F68) + 4);
-        temp_v1 = *(u16 *)((u8 *)(temp_a0) + 0x16);
-        if (temp_v1 & 0x10) {
-            *(s16 *)((u8 *)(temp_a0) + 2) = 0;
-            *(u16 *)((u8 *)(temp_a0) + 0x16) = (u16) (temp_v1 & 0xFFEF);
+    if (index >= 0 && index < D_00238F68->count) {
+        o = (OccEntry *)(index * sizeof(OccEntry) + (u32)D_00238F68->items); /* matching quirk */
+        flags = o->flags;
+        if (flags & 0x10) {
+            o->state = 0;
+            o->flags = flags & 0xFFEF;
         }
     }
 }
 
-s32 OccIsSleeping(s16 arg0) {
-    if (arg0 < *(s32 *)((u8 *)(D_00238F68) + 0)) {
-        return *(s16 *)((u8 *)(((arg0 * 0x78) + *(s32 *)((u8 *)(D_00238F68) + 4))) + 2) == 0;
+s32 OccIsSleeping(s16 index) {
+    if (index < D_00238F68->count) {
+        return D_00238F68->items[index].state == 0;
     }
     return -1;
 }

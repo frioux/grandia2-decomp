@@ -491,4 +491,17 @@ typedef struct OccTable {
 
 extern OccTable *D_00238F68;
 
+/* A kind's handler; the tables are indexed by OccEntry.kind. */
+typedef void (*OccFunc)(OccEntry *);
+
+extern OccFunc D_00238FC0[];     /* begin */
+extern OccFunc D_00239058[];     /* end */
+extern OccFunc D_002390F0[];     /* forward, first frame */
+extern OccFunc D_00239188[];     /* forward */
+extern OccFunc D_00239220[];     /* backward, first frame */
+extern OccFunc D_002392B8[];     /* backward */
+
+OccEntry *OccFindById(s32 id);
+void OccWake(s16 index);
+
 #endif
