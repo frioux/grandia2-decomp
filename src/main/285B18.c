@@ -44,7 +44,7 @@ extern char D_003FF978[];
         printf(D_003FF8D8, GIF_STAT); \
     }
 
-s32 func_00285B18(s32 mode, s32 timeout) {
+s32 sceGsSyncPath(s32 mode, s32 timeout) {
     u32 cnt;
     u32 stat;
     s32 ret;

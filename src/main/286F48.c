@@ -18,7 +18,7 @@ typedef struct {
 
 
 
-s32 func_00286F48(Clear *clear, s16 ztest, s16 x, s16 y, s16 w, s16 h, u8 r, u8 g, u8 b, u8 a, u32 z) {
+s32 sceGsSetDefClear(Clear *clear, s16 ztest, s16 x, s16 y, s16 w, s16 h, u8 r, u8 g, u8 b, u8 a, u32 z) {
     clear->testaaddr = 0x47;
     clear->testa = 0x30000;
     clear->primaddr = 0;

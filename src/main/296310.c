@@ -15,7 +15,7 @@ extern s32 D_003F9F78;
 extern s32 D_01147500[];
 extern sceSifClientData D_01147970;
 extern s32 D_01147A20;
-void func_002949B0(void);
+void _sceCdSemaInit(void);
 s32 func_00295E48(s32);
 void printf(const char *, ...);
 void sceSifInitRpc(s32);
@@ -28,14 +28,14 @@ extern char D_00400438[];
 extern char D_00400448[];
 extern char D_00400468[];
 
-s32 func_00296310(s32 arg0) {
+s32 sceCdDiskReady(s32 arg0) {
     s32 i;
     s32 *buf;
 
     if (D_003F9F40 > 0) {
         printf(D_00400438);
     }
-    func_002949B0();
+    _sceCdSemaInit();
     if (D_003F9F54 != PollSema(D_003F9F54)) {
         return 6;
     }

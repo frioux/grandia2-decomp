@@ -16,7 +16,7 @@ s32 func_00295EB8(s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void SignalSema(s32);
 
-s32 func_002965C0(void) {
+s32 sceCdGetDiskType(void) {
     if (func_00295EB8(1) == 0) {
         return 0;
     }

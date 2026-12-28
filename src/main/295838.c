@@ -37,7 +37,7 @@ s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *
 void sceSifWriteBackDCache(void *, s32);
 void SignalSema(s32);
 
-s32 func_00295838(void *toc) {
+s32 sceCdGetToc(void *toc) {
     s32 *recv;
     s32 ret;
 

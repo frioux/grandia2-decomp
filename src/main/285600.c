@@ -16,7 +16,7 @@ void func_002A54E8(s32);
 void RemoveIntcHandler(s32, s32);
 void SetGsCrt(s32, s32, s32);
 
-void func_00285600(s16 mode, s16 inter, s16 omode, s16 ffmode) {
+void sceGsResetGraph(s16 mode, s16 inter, s16 omode, s16 ffmode) {
     Info *gp;
 
     switch (mode) {

@@ -13,11 +13,11 @@ extern volatile s32 D_003F9F58;
 extern s32 D_01146540[];
 extern sceSifClientData D_011467C0;
 s32 func_00295010(s32);
-s32 func_00295180(void);
+s32 sceCdNCmdDiskReady(void);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void SignalSema(s32);
 
-s32 func_00295180(void) {
+s32 sceCdNCmdDiskReady(void) {
     if (func_00295010(2) == 0) {
         return 0;
     }

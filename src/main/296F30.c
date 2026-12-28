@@ -9,8 +9,8 @@ typedef struct {
 } sceCdRMode;
 
 extern sceCdRMode D_003F9F98;
-s32 func_00297228(u32, u32, void *, s32, sceCdRMode *);
+s32 sceCdStream(u32, u32, void *, s32, sceCdRMode *);
 
-s32 func_00296F30(u32 arg0) {
-    return func_00297228(arg0, 0, NULL, 9, &D_003F9F98);
+s32 sceCdStSeekF(u32 arg0) {
+    return sceCdStream(arg0, 0, NULL, 9, &D_003F9F98);
 }

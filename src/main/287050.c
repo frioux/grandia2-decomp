@@ -34,7 +34,7 @@ typedef struct {
 void printf(const char *, ...);
 extern char D_003FFD08[];
 
-s32 func_00287050(GifTag *sp) {
+s32 sceGsPutDrawEnv(GifTag *sp) {
     u32 count;
 
     count = 0;

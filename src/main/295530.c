@@ -32,7 +32,7 @@ extern u32 D_01146840[];
 extern ReadBuf D_01146900;
 extern s32 D_01146C80;
 s32 func_00295010(s32);
-s32 func_00295180(void);
+s32 sceCdNCmdDiskReady(void);
 void _sceCdAlignReadBuffer(s32);
 void printf(const char *, ...);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
@@ -41,10 +41,10 @@ void SignalSema(s32);
 extern char D_00400380[];
 extern char D_00400390[];
 
-s32 func_00295530(u32 lsn, u32 sectors, void *buf, sceCdRMode *mode) {
+s32 sceCdRead(u32 lsn, u32 sectors, void *buf, sceCdRMode *mode) {
     s32 size;
 
-    if (func_00295180() == 6) {
+    if (sceCdNCmdDiskReady() == 6) {
         return 0;
     }
     if (func_00295010(4) == 0) {

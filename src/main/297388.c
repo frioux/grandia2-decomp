@@ -33,7 +33,7 @@ extern char D_00400628[];
 extern char D_00400640[];
 extern char D_00400668[];
 
-s32 func_00297388(void) {
+s32 sceMcInit(void) {
     s32 i;
     s32 r;
 

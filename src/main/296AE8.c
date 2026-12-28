@@ -21,7 +21,7 @@ void SignalSema(s32);
 extern char D_00400490[];
 extern char D_004004B0[];
 
-s32 func_00296AE8(Str8 *out) {
+s32 sceCdReadClock(Str8 *out) {
     s32 r;
 
     if (func_00295EB8(0xF) == 0) {

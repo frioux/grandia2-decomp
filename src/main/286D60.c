@@ -22,7 +22,7 @@ typedef struct {
 
 s16 func_00286C98(s16, s16, s16);
 
-s32 func_00286D60(DrawEnv *draw, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm) {
+s32 sceGsSetDefDrawEnv(DrawEnv *draw, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm) {
     draw->frameaddr = 0x4C;
     draw->frame = ((u64)(((w + 63) >> 6) & 0x3F) << 16) | ((u64)(psm & 0xF) << 24);
     draw->zbufaddr = 0x4E;

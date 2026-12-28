@@ -26,7 +26,7 @@ extern McRecv D_01149100;
 char *strncpy(char *, const char *, u32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 
-s32 func_00298068(s32 port, s32 slot, const char *name) {
+s32 sceMcDelete(s32 port, s32 slot, const char *name) {
     s32 ret;
 
     if (_sceMcCmdNo != 0) {

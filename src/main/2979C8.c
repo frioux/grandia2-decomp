@@ -29,7 +29,7 @@ extern McRecv D_01149100;
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void FlushCache(s32);
 
-s32 func_002979C8(s32 fd, u8 *buf, s32 size) {
+s32 sceMcWrite(s32 fd, u8 *buf, s32 size) {
     s32 ret;
     s32 n;
     u32 i;

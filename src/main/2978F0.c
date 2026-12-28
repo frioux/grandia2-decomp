@@ -31,7 +31,7 @@ s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *
 void sceSifWriteBackDCache(void *, s32);
 void _sceMcReadFixAlign(s32);
 
-s32 func_002978F0(s32 fd, void *buf, s32 size) {
+s32 sceMcRead(s32 fd, void *buf, s32 size) {
     s32 ret;
 
     if (_sceMcCmdNo != 0) {

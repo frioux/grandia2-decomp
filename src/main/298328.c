@@ -38,7 +38,7 @@ char *strncpy(char *, const char *, u32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void FlushCache(s32);
 
-s32 func_00298328(s32 port, s32 slot, const char *name, const char *newname) {
+s32 sceMcRename(s32 port, s32 slot, const char *name, const char *newname) {
     s32 ret;
 
     if (_sceMcCmdNo != 0) {

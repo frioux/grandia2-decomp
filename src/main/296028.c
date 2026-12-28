@@ -25,7 +25,7 @@ extern s32 D_011464C0;
 extern s32 D_01147500[];
 extern sceSifClientData D_01147948;
 extern s32 D_01147A10;
-void func_002949B0(void);
+void _sceCdSemaInit(void);
 void func_00294A48(void);
 s32 func_00294BD8(void);
 s32 func_00295E48(s32);
@@ -114,7 +114,7 @@ s32 sceCdInit(s32 arg0) {
         D_003F9F58 = -1;
         goto out;
     }
-    func_002949B0();
+    _sceCdSemaInit();
     func_00294BD8();
 out:
     return result;

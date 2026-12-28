@@ -15,10 +15,10 @@ extern volatile s32 D_003F9F50;
 extern volatile s32 D_003F9F54;
 extern volatile s32 D_003F9F58;
 extern volatile s32 D_003F9F5C;
-void func_002949B0(void);
+void _sceCdSemaInit(void);
 s32 CreateSema(SemaParam *);
 
-void func_002949B0(void) {
+void _sceCdSemaInit(void) {
     SemaParam a;
 
     if (D_003F9F50 == -1 || D_003F9F54 == -1) {

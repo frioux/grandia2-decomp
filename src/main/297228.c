@@ -26,7 +26,7 @@ extern s32 D_01146540[];
 extern sceSifClientData D_011467C0;
 extern StreamBuf D_01147AF0;
 s32 func_00295010(s32);
-s32 func_00297228(u32, u32, void *, s32, sceCdRMode *);
+s32 sceCdStream(u32, u32, void *, s32, sceCdRMode *);
 void printf(const char *, ...);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void sceSifWriteBackDCache(void *, s32);
@@ -35,7 +35,7 @@ extern char D_00400380[];
 extern char D_004005F8[];
 extern char D_00400610[];
 
-s32 func_00297228(u32 lsn, u32 sectors, void *buf, s32 cmd, sceCdRMode *mode) {
+s32 sceCdStream(u32 lsn, u32 sectors, void *buf, s32 cmd, sceCdRMode *mode) {
     s32 r;
 
     if (func_00295010(0xF) == 0) {

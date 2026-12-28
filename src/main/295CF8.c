@@ -14,13 +14,13 @@ extern volatile s32 D_003F9F5C;
 extern volatile s32 _sceCdCbCmd;
 extern sceSifClientData D_011467C0;
 s32 func_00295010(s32);
-s32 func_00295180(void);
+s32 sceCdNCmdDiskReady(void);
 void _sceCdGenericCallback(s32 *);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void SignalSema(s32);
 
-s32 func_00295CF8(void) {
-    if (func_00295180() == 6) {
+s32 sceCdPause(void) {
+    if (sceCdNCmdDiskReady() == 6) {
         return 0;
     }
     if (func_00295010(0xC) == 0) {

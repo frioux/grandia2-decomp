@@ -29,7 +29,7 @@ s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *
 void sceSifWriteBackDCache(void *, s32);
 void func_00297E68(s32);
 
-s32 func_00297EF0(s32 port, s32 slot, const char *name, char *cwd) {
+s32 sceMcChdir(s32 port, s32 slot, const char *name, char *cwd) {
     s32 ret;
 
     if (_sceMcCmdNo != 0) {

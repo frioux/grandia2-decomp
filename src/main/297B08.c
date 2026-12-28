@@ -16,7 +16,7 @@ extern sceSifClientData D_01147B40;
 extern McRecv D_01149100;
 s32 sceSifCheckStatRpc(sceSifClientData *);
 
-s32 func_00297B08(s32 mode, s32 *cmd, s32 *result) {
+s32 sceMcSync(s32 mode, s32 *cmd, s32 *result) {
     s32 r;
     s32 i;
 

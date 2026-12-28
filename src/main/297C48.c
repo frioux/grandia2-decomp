@@ -34,7 +34,7 @@ s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *
 void sceSifWriteBackDCache(void *, s32);
 void func_00297BF0(s32);
 
-s32 func_00297C48(s32 port, s32 slot, s32 *type, s32 *free, s32 *format) {
+s32 sceMcGetInfo(s32 port, s32 slot, s32 *type, s32 *free, s32 *format) {
     s32 ret;
 
     if (_sceMcCmdNo != 0) {

@@ -28,7 +28,7 @@ extern McParam D_01147BC0;
 extern McRecv D_01149100;
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 
-s32 func_002977D0(s32 fd, s32 offset, s32 origin) {
+s32 sceMcSeek(s32 fd, s32 offset, s32 origin) {
     s32 ret;
 
     if (_sceMcCmdNo != 0) {

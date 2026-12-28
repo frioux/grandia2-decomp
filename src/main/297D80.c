@@ -27,7 +27,7 @@ char *strncpy(char *, const char *, u32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void sceSifWriteBackDCache(void *, s32);
 
-s32 func_00297D80(s32 port, s32 slot, const char *name, s32 mode, s32 maxent, void *table) {
+s32 sceMcGetDir(s32 port, s32 slot, const char *name, s32 mode, s32 maxent, void *table) {
     s32 ret;
 
     if (_sceMcCmdNo != 0) {

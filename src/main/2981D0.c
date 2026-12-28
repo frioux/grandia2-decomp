@@ -38,7 +38,7 @@ char *strncpy(char *, const char *, u32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void FlushCache(s32);
 
-s32 func_002981D0(s32 port, s32 slot, const char *name, McDir *info, u32 flags) {
+s32 sceMcSetFileInfo(s32 port, s32 slot, const char *name, McDir *info, u32 flags) {
     s32 ret;
     McDir *buf;
 

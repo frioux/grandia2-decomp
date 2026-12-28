@@ -18,7 +18,7 @@ s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *
 void sceSifWriteBackDCache(void *, s32);
 void SignalSema(s32);
 
-s32 func_00296DE0(s32 arg0, s32 *status) {
+s32 sceCdTrayReq(s32 arg0, s32 *status) {
     s32 r;
     s32 *p;
 

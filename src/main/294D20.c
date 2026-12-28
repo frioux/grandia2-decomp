@@ -29,7 +29,7 @@ extern u8 D_011464C8[];
 extern SearchFileBuf D_01146640;
 extern s32 D_01146780[];
 extern sceSifClientData D_011467E8;
-s32 func_002949B0(void);
+s32 _sceCdSemaInit(void);
 s32 func_00295DA8(s32);
 s32 printf(const char *, ...);
 void *memcpy(void *, const void *, u32);
@@ -46,12 +46,12 @@ extern char D_00400290[];
 extern char D_004002A0[];
 extern char D_004002B0[];
 
-s32 func_00294D20(sceCdlFILE *fp, const char *name) {
+s32 sceCdSearchFile(sceCdlFILE *fp, const char *name) {
     s32 i;
     s32 ret;
     s32 j;
 
-    func_002949B0();
+    _sceCdSemaInit();
     if (D_003F9F50 != PollSema(D_003F9F50)) {
         return 0;
     }

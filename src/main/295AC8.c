@@ -15,14 +15,14 @@ extern volatile s32 _sceCdCbCmd;
 extern sceSifClientData D_011467C0;
 extern s32 D_011474D0;
 s32 func_00295010(s32);
-s32 func_00295180(void);
+s32 sceCdNCmdDiskReady(void);
 void _sceCdGenericCallback(s32 *);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void sceSifWriteBackDCache(void *, s32);
 void SignalSema(s32);
 
-s32 func_00295AC8(u32 lsn) {
-    if (func_00295180() == 6) {
+s32 sceCdSeek(u32 lsn) {
+    if (sceCdNCmdDiskReady() == 6) {
         return 0;
     }
     if (func_00295010(9) == 0) {

@@ -8,10 +8,10 @@ extern u32 func_00273D48(u32 *);
 extern u32 func_00272630(u32 *);
 extern s32 func_00272678(u32 *, s32);
 extern void thBitBlt_Entry(u32 *, s32);
-extern void func_00285E30(u8 *, s16, s16, s16, s16, s16, s16, s16);
+extern void sceGsSetDefLoadImage(u8 *, s16, s16, s16, s16, s16, s16, s16);
 extern void FlushCache(s32);
-extern void func_00286158(u8 *, s32);
-extern void func_00285B18(s32, s32);
+extern void sceGsExecLoadImage(u8 *, s32);
+extern void sceGsSyncPath(s32, s32);
 
 /* Interrupts off, retried until the CPU's status register agrees. */
 static __inline__ void disable(void) {
@@ -62,13 +62,13 @@ void func_00273690(u32 *tex, s32 data) {
     while (height > 0) {
         s32 h = step < height ? step : height;
 
-        func_00285E30(D_BBB3F0, info[7], bw, psm, 0, y, func_00273CF8(info), h);
+        sceGsSetDefLoadImage(D_BBB3F0, info[7], bw, psm, 0, y, func_00273CF8(info), h);
         height -= step;
         FlushCache(0);
         y += step;
         disable();
-        func_00286158(D_BBB3F0, addr);
-        func_00285B18(0, 0);
+        sceGsExecLoadImage(D_BBB3F0, addr);
+        sceGsSyncPath(0, 0);
         __asm__ volatile("ei");
         addr += func_00272678(tex, step);
     }

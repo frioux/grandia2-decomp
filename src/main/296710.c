@@ -16,7 +16,7 @@ s32 func_00295EB8(s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void SignalSema(s32);
 
-s32 func_00296710(void) {
+s32 sceCdGetError(void) {
     if (func_00295EB8(3) == 0) {
         return -1;
     }

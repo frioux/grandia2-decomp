@@ -47,7 +47,7 @@ typedef struct {
 void printf(const char *, ...);
 extern char D_003FFAC0[];
 
-s32 func_00286158(LoadImage *sp, u128 *src) {
+s32 sceGsExecLoadImage(LoadImage *sp, u128 *src) {
     u32 count;
 
     count = 0;
