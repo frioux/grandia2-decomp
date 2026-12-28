@@ -1,5 +1,7 @@
-/* Parked: score 2040. score about 2000. Random pick among matching units; loop registers differ. */
+/* Parked: score 1890. score about 2000. Random pick among matching units; loop registers differ. */
 #include "common.h"
+#pragma cc 991111-01
+#pragma nosched
 #include "battle.h"
 
 typedef struct {

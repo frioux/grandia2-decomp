@@ -1,4 +1,4 @@
-/* Parked: score 1965. The command target chooser; a few registers and the last state stores differ. */
+/* Parked: score 1815. The command target chooser; a few registers and the last state stores differ. */
 #include "common.h"
 
 typedef struct {
@@ -84,14 +84,14 @@ extern char D_00169260[][0x14];
 extern char D_001692B0[][0x14];
 extern Item *gItems;
 extern void BattleFree(void *);
-extern void SePlay(s32, s32);
+extern s32 SePlay(s32, s32);
 extern void TextRender(char *, s32, s32);
 extern s32 TextWidth(char *, s32);
 extern void func_0013EE38(void);
 extern void func_0014A520(Member *, Sheet *, s32);
 
-#define RELEASE (*(void (**)(void *))0x1008AC)
-#define SHOW (*(void (**)(void *))0x100A14)
+#define RELEASE (*(s32 (**)(void *))0x1008AC)
+#define SHOW (*(s32 (**)(void *))0x100A14)
 
 #define GIVE_BACK(slot)                                       \
     {                                                         \

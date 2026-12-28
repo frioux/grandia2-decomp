@@ -1,4 +1,4 @@
-/* Parked: score 2794, 12 bytes longer. Draws a member's battle status window; real C, registers and a few stack stores differ. */
+/* Parked: score 2132, 12 bytes longer. Draws a member's battle status window; real C, registers and a few stack stores differ. */
 #include "common.h"
 
 typedef struct {
@@ -6,8 +6,8 @@ typedef struct {
 } Glyph;
 
 typedef struct {
-    f32 sx;
     f32 sy;
+    f32 sx;
     s32 unk8;
     s32 unkC;
     u8 pad[0x10];
@@ -34,14 +34,14 @@ typedef struct {
     f32 z;
     f32 ax;
     f32 ay;
-    f32 bx;
     f32 by;
+    f32 bx;
     f32 unk1C;
     f32 cx;
     f32 cy;
     f32 u;
-    f32 v;
     f32 unk30;
+    f32 v;
     f32 w;
 } Banner;
 
@@ -153,7 +153,7 @@ extern void func_0013D898(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))0x100A14)
+#define Texture (*(s32 (**)(void *))0x100A14)
 #define Blend (*(void (**)(s32))0x100884)
 #define Color (*(void (**)(s32, u32))0x1009F4)
 #define DrawBanner (*(void (**)(Banner *))0x100604)
@@ -218,8 +218,8 @@ void func_001419A8(void) {
     Color(4, color);
     rect.uv = D_0016A448[0];
     rect.x0 = box->x + 84.0f;
-    rect.x1 = rect.x0 + 12.0f;
     rect.y0 = box->y + 0.0f;
+    rect.x1 = rect.x0 + 12.0f;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, 5.0f / 7.0f);
     if (actor->id < 4) {
@@ -368,9 +368,9 @@ void func_001419A8(void) {
     if (actor->id < 4) {
         Texture(D_00161AD0);
         v[1].u = v[1].v = v[0].u = 1.0f;
-        v[2].u = v[3].u = 0.6f;
         v[4].u = v[5].u = 0.0f;
         v[4].v = v[2].v = v[0].v = 0.0f;
+        v[2].u = v[3].u = 0.6f;
         v[5].v = v[3].v = 1.0f;
         v[0].x = v[1].x = box->x + 128.0f;
         v[2].x = v[3].x = box->x + 128.0f + 51.2f;
@@ -384,7 +384,7 @@ void func_001419A8(void) {
         rgba.c.b = 0x80;
         rgba.c.a = box->alpha * 128.0f;
         v[2].color = v[5].color = v[4].color = v[3].color = rgba.word;
-        (*(void (**)(s32))0x100A24)(actor->id);
+        (*(s32 (**)(s32))0x100A24)(actor->id);
         (*(void (**)(Vertex *, s32, s32, s32))0x10061C)(v, 6, (*(s32 (**)(void))0x1006F4)(), 1);
     }
 }

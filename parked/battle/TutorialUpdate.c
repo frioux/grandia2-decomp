@@ -7,9 +7,9 @@ typedef struct  {
     f32 open;
 } TutorialGauge;
 typedef struct  {
-    s32 mode;
-    s32 timer;
     s32 unk8;
+    s32 timer;
+    s32 mode;
     f32 x;
     f32 y;
     f32 width;
@@ -107,13 +107,13 @@ void TutorialUpdate(void) {
         new_var3 = &mark->mode;
         switch (*new_var3) {
             case 2:
-                tutorial->mark.mode = 3;
+                mark->mode = 3;
                 break;
             case 1:
                 mark->x = 320.0f;
                 mark->y = 240.0f;
-                tutorial->mark.mode = mark->unk8 = 0;
-                mark->height = mark->width = 400.0f;
+                tutorial->mark.mode = (mark->unk8 = 0);
+                mark->height = (mark->width = 400.0f);
                 break;
         }
     }

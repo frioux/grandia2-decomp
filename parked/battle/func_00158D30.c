@@ -1,4 +1,5 @@
 /* Parked: score 490. Casting a skill: the two motion resets load their arguments in another order. */
+#include "common.h"
 
 typedef struct  {
     f32 x;

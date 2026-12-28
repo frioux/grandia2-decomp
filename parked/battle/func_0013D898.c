@@ -1,4 +1,4 @@
-/* Parked: score 3670. Draws a window's shaded back, corners and edges; the vertex set-up is scheduled differently. */
+/* Parked: score 3591. Draws a window's shaded back, corners and edges; the vertex set-up is scheduled differently. */
 #include "common.h"
 
 typedef struct  {
@@ -12,8 +12,8 @@ typedef struct  {
     u32 colors[4];
 } Window;
 typedef struct  {
-    f32 x;
     f32 y;
+    f32 x;
     f32 z;
     u32 color;
 } Vertex;
@@ -22,8 +22,8 @@ typedef struct  {
     f32 y0;
     f32 x1;
     f32 y1;
-    f32 u0;
     f32 v0;
+    f32 u0;
     f32 u1;
     f32 v1;
 } Quad;
@@ -106,8 +106,8 @@ void func_0013D898(Window *window) {
     ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, z);
     quad.u0 = 0.01f;
     quad.v0 = 0.01f;
-    quad.u1 = 0.99f;
     quad.v1 = 0.99f;
+    quad.u1 = 0.99f;
     ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(window->style + 0x22, color);
     quad.x0 = window->x + 8.0f;
     quad.y0 = window->y - 16.0f;

@@ -1,5 +1,6 @@
-/* Parked: score 371. Track that flies the view round behind an actor; float register choice differs. */
+/* Parked: score 251. Track that flies the view round behind an actor; float register choice differs. */
 #include "common.h"
+#pragma cc 991111-01
 
 typedef struct  {
     f32 x;

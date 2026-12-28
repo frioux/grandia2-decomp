@@ -1,4 +1,4 @@
-/* Parked: score 4250. Counts the entries of each battle command list; loop register assignment and increment scheduling differ. */
+/* Parked: score 1350. Counts the entries of each battle command list; loop register assignment and increment scheduling differ. */
 #include "common.h"
 
 typedef struct  {
@@ -73,35 +73,43 @@ void func_0013E598(void) {
     s8 *bag;
     s32 points;
     s32 i;
+    s32 i_n5;
+    s32 i_n1;
+    s32 i_n3;
+    s32 i_n4;
+    s32 i_n2;
+    s32 i_n10;
+    u32 i_n8;
+    s32 i_n7;
     m = D_001703C0;
     for (i = 4; i >= 0; i--) {
         m->counts[i] = 0;
     }
     if (D_001703C8 == 0) {
-        for (i = 5, learned = m->actor->learned; i >= 0; i--) {
+        for (learned = m->actor->learned, i_n1 = 5; i_n1 >= 0; i_n1--) {
             if ((*(learned++)) > 0) {
                 m->counts[4]++;
             }
         }
-        for (i = 99, bag = D_00164FD9; i >= 0; i--) {
+        for (i_n2 = 99, bag = D_00164FD9; i_n2 >= 0; i_n2--) {
             if ((*(bag++)) > 0) {
                 m->counts[0]++;
             }
         }
-        for (i = 99, bag = D_0016503D; i >= 0; i--) {
+        for (i_n3 = 99, bag = D_0016503D; i_n3 >= 0; i_n3--) {
             if ((*(bag++)) > 0) {
                 m->counts[1]++;
             }
         }
         item = (Item *) (gItems + 0x5E54);
-        for (i = 199, bag = D_001650A1; i >= 0; i--, item++) {
+        for (i_n4 = 199, bag = D_001650A1; i_n4 >= 0; i_n4--, item++) {
             if (((*(bag++)) > 0) && ((gItems[item->users] >> ((*m->actor->record) - 1)) & 1)) {
                 m->counts[2]++;
             }
         }
         m->counts[3] = 0;
         item = (Item *) (gItems + 0xDB54);
-        for (i = 99, bag = D_00165231; i >= 0; i--, item++) {
+        for (i_n5 = 99, bag = D_00165231; i_n5 >= 0; i_n5--, item++) {
             if (((*(bag++)) > 0) && ((gItems[item->users] >> ((*m->actor->record) - 1)) & 1)) {
                 m->counts[3]++;
             }
@@ -115,12 +123,12 @@ void func_0013E598(void) {
                     m->counts[1]++;
                 }
             }
-            for (i = 5; i >= 0; i--, spell++) {
+            for (i_n7 = 5; i_n7 >= 0; i_n7--, spell++) {
                 if (spell->id > 0) {
                     m->counts[2]++;
                 }
             }
-            for (i = 12; i < 18; i++, spell++) {
+            for (i_n8 = 12; i_n8 < 18; i_n8++, spell++) {
                 if (spell->id > 0) {
                     m->counts[3]++;
                 }
@@ -138,8 +146,8 @@ void func_0013E598(void) {
         }
     }
     m->total = 0;
-    for (i = 0; i < 5; i++) {
-        if (m->counts[i] > 0) {
+    for (i_n10 = 0; i_n10 < 5; i_n10++) {
+        if (m->counts[i_n10] > 0) {
             m->total++;
         }
     }

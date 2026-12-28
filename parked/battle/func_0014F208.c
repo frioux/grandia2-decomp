@@ -1,4 +1,4 @@
-/* Parked: score 665. A thrown weapon attack (state machine with the flying model); the motion reset and two struct copies use other registers. */
+/* Parked: score 580. A thrown weapon attack (state machine with the flying model); the motion reset and two struct copies use other registers. */
 #include "common.h"
 
 typedef struct {
@@ -72,9 +72,9 @@ typedef struct {
     u8 unk10[0x10];
     void *keys;
     u8 unk24[4];
-    Motion *motion;
-    s32 unk2C;
     s32 unk30;
+    s32 unk2C;
+    Motion *motion;
     s32 unk34;
     f32 frame;
     u8 unk3C[4];
@@ -225,8 +225,8 @@ void func_0014F208(Actor *actor) {
             switch (actor->step) {
                 case 0:
                     SetMotion(actor, (Motion *)work->motion, work->flags, 0.0f);
-                    actor->unk2C = 0;
                     actor->unk34 = 0;
+                    actor->unk2C = 0;
                     actor->last = actor->end;
                     work->frames = (s32)func_0010C130(actor, 1, 0);
                     if (data->kind == 1) {

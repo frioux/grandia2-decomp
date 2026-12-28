@@ -1,4 +1,4 @@
-/* Parked: score 2005. Posts a hit counter popup; the free-slot search and the two ways out are laid out differently. */
+/* Parked: score 1945. Posts a hit counter popup; the free-slot search and the two ways out are laid out differently. */
 #include "common.h"
 
 typedef struct  {
@@ -73,8 +73,8 @@ void func_00136A68(s32 index) {
             slot->timer = 0;
             slot->value = last + 1;
             slot->count = hits->count;
-            slot->kind = index;
             slot->bonus = hits->total;
+            slot->kind = index;
             slot->name = (ally) ? (D_00161B18[index].data->record - 1) : (D_00161B18[index].data->kind);
             func_0010E080(0, UnitPartPosition(index, 1), screen);
             screen[0] -= 41.0f;

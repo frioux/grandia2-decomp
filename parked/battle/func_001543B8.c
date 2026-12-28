@@ -1,4 +1,4 @@
-/* Parked: score 1820, 4 bytes short. An enemy attack state machine (approach, strike, return); motion store order. */
+/* Parked: score 1150, 4 bytes short. An enemy attack state machine (approach, strike, return); motion store order. */
 #include "common.h"
 
 typedef struct {
@@ -47,7 +47,7 @@ typedef struct {
     s32 step;
     s32 target;
     u8 unk5C[4];
-    s32 flags;
+    u32 flags;
     s32 options;
     u8 unk68[4];
     s32 timer;
@@ -204,7 +204,7 @@ void func_001543B8(Actor *actor) {
                         if (actor->time >= 0xE) {
                             actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                             step = Distance(target, actor) - (actor->radius + target->radius + D_00161B00[data->kind - 1].reach);
-                            (*(void (**)(void))0x10087C)();
+                            (*(s32 (**)(void))0x10087C)();
                             step *= 0.1f;
                             for (i = 9; i >= 0; i--) {
                                 func_00129058(actor, SIN(actor->angle) * step, COS(actor->angle) * step);

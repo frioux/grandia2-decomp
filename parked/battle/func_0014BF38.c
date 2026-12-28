@@ -1,4 +1,4 @@
-/* Parked: score 2795. Sets a creature up from its kind; the disc keeps one more saved register across the two random rolls. */
+/* Parked: score 2350. Sets a creature up from its kind; the disc keeps one more saved register across the two random rolls. */
 #include "common.h"
 
 typedef struct  {
@@ -19,7 +19,7 @@ typedef struct  {
     s8 unk2F;
     s8 resist[5];
     u8 unk35;
-    s8 evade;
+    s32 evade;
     s8 unk37;
     s16 drops[4];
     u8 unk40[4];
@@ -105,23 +105,23 @@ void func_0014BF38(Actor *actor, Kind *kind) {
     sheet->resist[2] = template->resist[2];
     sheet->resist[3] = template->resist[3];
     sheet->resist[4] = template->resist[4];
-    sheet->unk9C = 0;
     sheet->unk98 = template->unk35;
+    sheet->unk9C = 0;
     temp_new = template->evade;
     sheet->evade = (100 - temp_new) / 100.0f;
     sheet->unkCC = template->unk2A;
     sheet->unkD0 = template->unk2C;
     sheet->unkD4 = template->unk2E;
     sheet->unkD8 = template->unk2F;
-    sheet->unkDC = template->unk28;
     sheet->unk120 = 1;
+    sheet->unkDC = template->unk28;
     sheet->unkE0 = template->unk37;
     D_00165E78[actor->index] = 0;
     D_00165E48[actor->index] = 1.0f;
-    D_00165F08[actor->index] = 0;
     D_00165EA8[actor->index] = 0;
-    D_00165ED8[actor->index] = 0;
+    D_00165F08[actor->index] = 0;
     D_00165F38[actor->index] = 0;
+    D_00165ED8[actor->index] = 0;
     D_00165F68[actor->index] = 0;
     D_00165F98[actor->index] = 0;
     D_00165FC8[actor->index] = 0;
@@ -147,7 +147,7 @@ void func_0014BF38(Actor *actor, Kind *kind) {
     sheet->roll2 = (s32) ((((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f) * 100.0f);
     sheet->drops[0] = template->drops[0];
     sheet->drops[1] = template->drops[1];
-    sheet->drops[2] = template->drops[2];
     sheet->scale = 0.01f;
+    sheet->drops[2] = template->drops[2];
     sheet->drops[3] = template->drops[3];
 }

@@ -1,4 +1,4 @@
-/* Parked: score 3640. Loads the battle common data, the party and the enemy modules; the address halves of the loaded pointers and the saved registers differ. */
+/* Parked: score 2395. Loads the battle common data, the party and the enemy modules; the address halves of the loaded pointers and the saved registers differ. */
 #include "common.h"
 
 typedef struct {
@@ -38,10 +38,10 @@ typedef struct {
     void *unk1EC;
     void *unk1F0;
     void *unk1F4;
-    void *unk1F8;
     void *unk1FC;
-    void *unk200;
+    void *unk1F8;
     void *unk204;
+    void *unk200;
 } Global161804;
 
 typedef struct {
@@ -86,11 +86,11 @@ extern TextureList D_00161AB8;
 extern TextureList *D_00161AD4;
 extern void *D_00161AF4;
 extern void *D_00161AFC;
-extern s32 D_00161B00;
+extern u32 D_00161B00;
 extern void *D_00161B04;
-extern s32 D_00161B08;
-extern s32 D_00161B0C;
-extern s32 D_00161B10;
+extern u32 D_00161B08;
+extern u32 D_00161B0C;
+extern u32 D_00161B10;
 extern Save164F50 D_00164F50;
 extern Texture D_170450[];
 extern Texture D_1708B0[];
@@ -102,7 +102,7 @@ extern s32 D_0017042C;
 extern s32 D_00170430;
 extern s32 D_00170434;
 extern Item *gItems;
-extern s32 gPartyMoves;
+extern u32 gPartyMoves;
 extern s32 gSpecialBattle;
 extern Party D_00163708[4];
 extern Enemy D_00163A88[8];
@@ -118,6 +118,7 @@ extern void func_00146338(void *);
 
 void BattleLoad(void) {
     s32 i;
+    s32 i_n1;
     s32 j;
 
     if (D_00161800 == 0) {
@@ -172,8 +173,8 @@ void BattleLoad(void) {
                 Image *image = images;
                 Texture *texture = D_1708B0;
 
-                for (i = 0; i < 5; i++, image++, texture++) {
-                    (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(image, PackEntry(D_00161878, i + 1), 0, 0, 0);
+                for (i_n1 = 0; i_n1 < 5; i_n1++, image++, texture++) {
+                    (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(image, PackEntry(D_00161878, i_n1 + 1), 0, 0, 0);
                     flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header, &magic, image->name);
                     if (flags != 0) {
                         flags -= 2;
@@ -184,7 +185,7 @@ void BattleLoad(void) {
             }
             D_1708F0.textures = D_1708B0;
             D_1708F0.count = 5;
-            (*(void (**)(void *))0x10077C)(&D_1708F0);
+            (*(s32 (**)(void *))0x10077C)(&D_1708F0);
             D_00161AD4 = &D_1708F0;
         }
     } else {
@@ -343,7 +344,7 @@ void BattleLoad(void) {
         (*(void (**)(void *))0x10077C)(&D_00161AB8);
         func_00119F30(D_00161878);
         D_0017042C = 0;
-        D_00170434 = 1;
         D_00170430 = 1;
+        D_00170434 = 1;
     }
 }

@@ -1,4 +1,4 @@
-/* Parked: score 7997. Opens the battle command window; register allocation and the member loop differ widely. */
+/* Parked: score 7697. Opens the battle command window; register allocation and the member loop differ widely. */
 #include "common.h"
 
 typedef struct  {
@@ -22,8 +22,8 @@ typedef struct  {
     u32 markItems[12][3];
 } MenuHead;
 typedef struct  {
-    f32 x;
     f32 y;
+    f32 x;
     u8 unk8[8];
     s32 unk10;
     f32 slope;
@@ -40,8 +40,8 @@ typedef struct  {
     Window right;
     u8 unk180[0x640];
     s32 unk7C0;
-    s32 widthA;
     s32 widthB;
+    s32 widthA;
 } Menu;
 typedef struct  {
     s32 index;
@@ -71,6 +71,7 @@ void func_0013E100(s32 mode, void *actor) {
     u32 image[16];
     u32 *clear;
     s32 i;
+    s32 i_n2;
     s16 temp_new;
     menu = func_0010F410(0x7CC);
     D_001703C0 = menu;
@@ -124,14 +125,14 @@ void func_0013E100(s32 mode, void *actor) {
         window = &menu->left;
         window->x = 256.0f;
         window->slope = -2.0f;
-        window->colour3 = 0xA04020A0;
         window->colour2 = 0xE0000020;
+        window->colour3 = 0xA04020A0;
         window->colour1 = 0xE0000020;
         window->colour4 = 0xA04020A0;
         window->y = 80.0f;
         window->unk10 = 0;
-        window->unk18 = 5;
         window = &menu->right;
+        window->unk18 = 5;
         window->x = 272.0f;
         window->colour3 = 0xA04020A0;
         do {
@@ -140,9 +141,9 @@ void func_0013E100(s32 mode, void *actor) {
         window->y = 176.0f;
         window->slope = -1.8f;
         window->unk18 = 5;
-        window->colour1 = 0xE0000020;
         window->unk10 = 0;
         window->colour2 = 0xE0000020;
+        window->colour1 = 0xE0000020;
         window->colour4 = 0xA04020A0;
     }
     clear = ((u32 *(*)(s32)) (*((s32 *) 0x1017A8)))(0x4000);
@@ -150,8 +151,8 @@ void func_0013E100(s32 mode, void *actor) {
     ((void (*)(u32 *, u32 *, s32, s32)) (*((s32 *) 0x100A18)))(image, clear, 0x8902, 0x100);
     menu->head.sheet = menu->head.sheetItems[0];
     menu->head.sheetCount = 2;
-    for (i = 0; i < 2; i++) {
-        ((void (*)(u32 *, u32 *, s32, s32)) (*((s32 *) 0x100A20)))(menu->head.sheetItems[i], image, 0x102 - i, 0x40800000);
+    for (i_n2 = 0; i_n2 < 2; i_n2++) {
+        ((void (*)(u32 *, u32 *, s32, s32)) (*((s32 *) 0x100A20)))(menu->head.sheetItems[i_n2], image, 0x102 - i_n2, 0x40800000);
     }
     menu->head.iconCount = 4;
     menu->head.icons = menu->head.iconItems[0];

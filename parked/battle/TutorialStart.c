@@ -1,4 +1,4 @@
-/* Parked: score 1570. */
+/* Parked: score 1390. */
 #include "common.h"
 #include "battle.h"
 

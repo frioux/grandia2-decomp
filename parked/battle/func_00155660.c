@@ -1,4 +1,4 @@
-/* Parked: score 1360, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
+/* Parked: score 1050, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
 #include "common.h"
 
 typedef struct {
@@ -189,8 +189,9 @@ void func_00155660(Actor *actor) {
             if (actor->wait <= 0.0f) {
                 Move *move;
 
-                actor->rate = actor->wait = 0.0f;
                 move = &gPartyMoves[actor->item];
+                actor->rate = 0.0f;
+                actor->wait = 0.0f;
                 if (actor->points < (s32)Ceil(move->cost * D_00166058[actor->index] + 0.001f) || (actor->status & 0x20) || ((move->flags & 0x80) && move->type == 1 && !(target->status & 0x80))) {
                     actor->unkC0 = 1;
                     actor->wait = move->speed * 0.0001f - D_00166148[actor->index];

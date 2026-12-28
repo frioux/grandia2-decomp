@@ -1,4 +1,4 @@
-/* Parked: score 570. Counts damage on a unit's bar; the order of the reset stores differs. */
+/* Parked: score 520. Counts damage on a unit's bar; the order of the reset stores differs. */
 #include "common.h"
 #include "battle.h"
 

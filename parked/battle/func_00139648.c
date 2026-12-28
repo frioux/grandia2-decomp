@@ -1,4 +1,4 @@
-/* Parked: score 3655. Chooses a command's target; one register more is saved by the disc. */
+/* Parked: score 3645. Chooses a command's target; one register more is saved by the disc. */
 #include "common.h"
 
 typedef struct  {
@@ -35,6 +35,7 @@ extern f32 (*D_00100A4C)(f32);
 void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
     Actor *new_var;
     s32 i;
+    s32 i_n2;
     s32 j;
     s32 temp_new;
     switch (kind) {
@@ -106,9 +107,9 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
     }
     {
         s32 *a = D_001703A0->list;
-        for (i = 0; i < (D_001703A0->count - 1); i++, a++) {
+        for (i_n2 = 0; i_n2 < (D_001703A0->count - 1); i_n2++, a++) {
             s32 *b = a + 1;
-            for (j = i + 1; j < D_001703A0->count; j++, b++) {
+            for (j = i_n2 + 1; j < D_001703A0->count; j++, b++) {
                 s32 x = *a;
                 s32 y = *b;
                 if (D_00161B18[y].position.x < D_00161B18[x].position.x) {

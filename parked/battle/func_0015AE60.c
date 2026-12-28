@@ -1,5 +1,6 @@
-/* Parked: score 2186. 32 bytes short: the disc keeps more constants in saved registers. */
+/* Parked: score 2171. 32 bytes short: the disc keeps more constants in saved registers. */
 #include "common.h"
+#pragma nosched
 
 typedef struct  {
     u8 unk0[0x14];

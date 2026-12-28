@@ -1,4 +1,4 @@
-/* Parked: score 1750. The victory screen's steps (experience, money and drops); the two message waits share code differently. */
+/* Parked: score 240. The victory screen's steps (experience, money and drops); the two message waits share code differently. */
 #include "common.h"
 
 #define SIN (*(f32 (**)(s32))0x100A44)
@@ -72,7 +72,7 @@ extern s32 func_00148210(s32 *, s32);
 extern void func_00148288(s32);
 extern void func_001331D8(s32);
 extern void func_00117848(s32, s32, s32, s32);
-extern void SePlay(s32, s32);
+extern s32 SePlay(s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
 extern void MusicPlayStream(s32);
 extern void MessageShow(char *, s32, s32);

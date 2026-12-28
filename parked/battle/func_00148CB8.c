@@ -1,4 +1,4 @@
-/* Parked, score 20748 (5104 bytes, disc 5256). The result screen drawing as real C. Float and saved register
+/* Parked, score 19754 (5104 bytes, disc 5256). The result screen drawing as real C. Float and saved register
  * allocation and the order of the rectangle stores differ. */
 #include "common.h"
 
@@ -9,16 +9,16 @@ typedef struct {
 typedef struct {
     f32 sx;
     f32 sy;
-    s32 unk8;
     s32 unkC;
+    s32 unk8;
     u8 pad[0x10];
 } Scale;
 
 typedef struct {
     f32 u0;
     f32 v0;
-    f32 u1;
     f32 v1;
+    f32 u1;
 } Uv;
 
 typedef struct {
@@ -120,15 +120,15 @@ extern Item *gItems;
 extern void func_0013D898(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern s32 func_0010BAF0(s32, s32 *);
-extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
+extern s32 func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))0x100A14)
+#define Texture (*(s32 (**)(void *))0x100A14)
 #define Blend (*(void (**)(s32))0x100884)
 #define Color (*(void (**)(s32, u32))0x1009F4)
 #define Alpha (*(void (**)(u32))0x1009F8)
 #define DrawRect (*(void (**)(Rect *, f32))0x100600)
 #define Cos (*(f32 (**)(s32))0x100A44)
-#define Flush (*(void (**)(void))0x100880)
+#define Flush (*(s32 (**)(void))0x100880)
 #define SCALE 0.641025603f
 
 void func_00148CB8(void) {
@@ -140,6 +140,7 @@ void func_00148CB8(void) {
     Scale scale;
     s32 digits[8];
     s32 i;
+    s32 i_n1;
     s32 j;
     s32 count;
     s32 value;
@@ -189,8 +190,8 @@ void func_00148CB8(void) {
     rect.y1 = y + 24.0f;
     DrawRect(&rect, SCALE);
 
-    rect.y0 = w->spoils.y + 48.0f;
     x = w->spoils.x;
+    rect.y0 = w->spoils.y + 48.0f;
     rect.y1 = rect.y0 + 24.0f;
     if (D_00165680.list[0].count != 0) {
         for (i = 0; i < 4 && D_00165680.list[i * 2].count != 0;) {
@@ -227,8 +228,8 @@ void func_00148CB8(void) {
     DrawRect(&rect, SCALE);
     Color(9, 0xFFFFFFFF);
     rect.x0 = 56.0f;
-    rect.x1 = 272.0f;
     rect.y0 = w->rowY;
+    rect.x1 = 272.0f;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
     Color(10, 0xFFFFFFFF);
@@ -261,33 +262,33 @@ void func_00148CB8(void) {
     small.y0 = y + 80.0f;
     func_0010BD78(w->value24, -7, &small, D_0016AC18, SCALE);
 
-    small.y0 = w->spoils.y + 48.0f;
     x = w->spoils.x;
+    small.y0 = w->spoils.y + 48.0f;
     if (D_00165680.list[0].count != 0) {
-        for (i = 0; i < 4 && D_00165680.list[i * 2].count != 0;) {
-            if (D_00165680.list[i * 2].count >= 2) {
+        for (i_n1 = 0; i_n1 < 4 && D_00165680.list[i_n1 * 2].count != 0;) {
+            if (D_00165680.list[i_n1 * 2].count >= 2) {
                 small.uv = D_0016AC18[25];
                 small.x0 = x + 32.0f + 196.0f;
                 small.x1 = small.x0 + D_0016AC18[24].u0;
                 small.y1 = small.y0 + D_0016AC18[24].v0;
                 DrawRect(&small, SCALE);
                 small.x0 += D_0016AC18[24].u1;
-                func_0010BD78(D_00165680.list[i * 2].count, 2, &small, D_0016AC18, SCALE);
+                func_0010BD78(D_00165680.list[i_n1 * 2].count, 2, &small, D_0016AC18, SCALE);
             }
-            if (D_00165680.list[i * 2 + 1].count == 0) {
+            if (D_00165680.list[i_n1 * 2 + 1].count == 0) {
                 break;
             }
-            if (D_00165680.list[i * 2 + 1].count >= 2) {
+            if (D_00165680.list[i_n1 * 2 + 1].count >= 2) {
                 small.uv = D_0016AC18[25];
                 small.x0 = x + 32.0f + 196.0f + 272.0f;
                 small.x1 = small.x0 + D_0016AC18[24].u0;
                 small.y1 = small.y0 + D_0016AC18[24].v0;
                 DrawRect(&small, SCALE);
                 small.x0 += 12.0f;
-                func_0010BD78(D_00165680.list[i * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
+                func_0010BD78(D_00165680.list[i_n1 * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
                 small.y0 += 32.0f;
             }
-            i++;
+            i_n1++;
         }
     }
 
@@ -313,8 +314,8 @@ void func_00148CB8(void) {
 
     Texture(D_00165E40);
     scale.unk8 = 0;
-    scale.unkC = 0;
     scale.sy = 1.0f;
+    scale.unkC = 0;
     scale.sx = 1.0f;
     Color(4, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AED8, w->titleX, 192.0f, SCALE);
@@ -369,7 +370,8 @@ void func_00148CB8(void) {
             } else if (level > 16) {
                 scale.sy = scale.sx = Cos((level - 16) << 9) + 1.0f;
             } else {
-                scale.sy = scale.sx = 1.0f;
+                scale.sy = 1.0f;
+                scale.sx = 1.0f;
             }
             {
                 f32 at = x + 104.0f + step * 112.0f + 92.0f - (f32)(8 - count) * 14.0f * scale.sx;

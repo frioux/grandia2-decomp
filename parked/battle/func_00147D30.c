@@ -1,4 +1,4 @@
-/* Parked: score 530 (permuter). */
+/* Parked: score 425 (permuter). */
 #include "common.h"
 
 typedef struct  {

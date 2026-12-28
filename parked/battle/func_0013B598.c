@@ -1,4 +1,4 @@
-/* Parked: score 3866, 4 bytes longer. The gate: models, menu of eight panels, cursor; real C, register and stack choices differ. */
+/* Parked: score 3145, 4 bytes longer. The gate: models, menu of eight panels, cursor; real C, register and stack choices differ. */
 #include "common.h"
 
 typedef struct {
@@ -56,8 +56,8 @@ typedef struct {
     s32 angle;
     u8 unk1C[4];
     f32 sx;
-    f32 sy;
     f32 sz;
+    f32 sy;
 } Model;
 
 typedef struct {
@@ -73,8 +73,8 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-    f32 sx;
     f32 sy;
+    f32 sx;
     s32 unk14;
     void *texture;
     void *frames;
@@ -134,7 +134,7 @@ extern void func_0010E170(View *);
 extern void func_0010DFD8(Sprite *, s32, s32, f32);
 extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))0x100A14)
+#define Texture (*(s32 (**)(void *))0x100A14)
 #define ModelColor (*(void (**)(f32, f32, f32))0x1004DC)
 #define ModelBlend (*(void (**)(f32, f32))0x1004E0)
 #define ModelLight (*(void (**)(f32, f32, f32))0x1004D8)
@@ -155,6 +155,7 @@ void func_0013B598(void) {
     Model *model;
     Unit *unit;
     s32 i;
+    s32 i_n1;
     f32 t;
     f32 wave;
     f32 v;
@@ -172,8 +173,8 @@ void func_0013B598(void) {
         spot = &D_001703A0->spots[D_001703A0->spot];
         model->y = 0.0f;
         model->x = spot->x;
-        model->angle = D_001703A0->timer * 0x555;
         model->z = spot->z;
+        model->angle = D_001703A0->timer * 0x555;
         D_001703B8->sy = Cos(model->angle) * 0.1f + 1.0f;
         D_001703B8->sz = D_001703B8->sx = -Cos(D_001703B8->angle) * 0.05f + 1.0f;
         DrawModel(D_001703B8);
@@ -219,8 +220,9 @@ void func_0013B598(void) {
             v *= 0.125f;
             wave = v * v * -0.25f + 0.25f;
         }
+        model->sz = wave + 1.0f;
+        model->sx = wave + 1.0f;
         model->sy = 1.0f - wave;
-        model->sz = model->sx = wave + 1.0f;
         DrawModel(model);
         DrawViewSet(0);
     }
@@ -258,9 +260,9 @@ void func_0013B598(void) {
     sprite.y = 3.0f;
     sprite.unk14 = 0;
     sprite.sy = 1.0f;
-    for (i = 0; i < 8; i++) {
-        if (i & 1) {
-            if (i & 2) {
+    for (i_n1 = 0; i_n1 < 8; i_n1++) {
+        if (i_n1 & 1) {
+            if (i_n1 & 2) {
                 sprite.x = -4.0f;
             } else {
                 sprite.x = 4.0f;
@@ -268,18 +270,18 @@ void func_0013B598(void) {
             sprite.z = 0.0f;
         } else {
             sprite.x = 0.0f;
-            if (i & 2) {
+            if (i_n1 & 2) {
                 sprite.z = -4.0f;
             } else {
                 sprite.z = 4.0f;
             }
         }
-        if (i == 4) {
+        if (i_n1 == 4) {
             sprite.y = -3.0f;
         }
-        if (i == D_001703A0->selected && D_001703A0->busy == 0 && D_001703A0->unk24 == 0 && D_001703A0->pulse >= 0.0f) {
+        if (i_n1 == D_001703A0->selected && D_001703A0->busy == 0 && D_001703A0->unk24 == 0 && D_001703A0->pulse >= 0.0f) {
             (*(void (**)(s32, Sprite *, Vec *))0x10083C)(0, &sprite, &vector);
-            if (D_001703A0->marked == i) {
+            if (D_001703A0->marked == i_n1) {
                 D_001703A0->mark.x = vector.x;
                 D_001703A0->mark.y = vector.y;
             }
@@ -289,30 +291,32 @@ void func_0013B598(void) {
             if (!(t < 8.0f)) {
                 t = 16.0f - t;
             }
-            sprite.sx = sprite.sy = t + 16.0f;
-            if (i == 7 && D_001703A0->noEscape != 0) {
+            sprite.sx = t + 16.0f;
+            sprite.sy = t + 16.0f;
+            if (i_n1 == 7 && D_001703A0->noEscape != 0) {
                 func_0010DFD8(&sprite, 8, 0x32, -1.6f);
             } else {
-                func_0010DFD8(&sprite, i, 0x32, -1.6f);
-                if (i < 4) {
+                func_0010DFD8(&sprite, i_n1, 0x32, -1.6f);
+                if (i_n1 < 4) {
                     sprite.y = 3.0f;
                 } else {
                     sprite.y = -3.0f;
                 }
-                sprite.sx = sprite.sy = 1.0f;
+                sprite.sx = 1.0f;
+                sprite.sy = 1.0f;
             }
         } else {
-            if (i == 7 && D_001703A0->noEscape != 0) {
+            if (i_n1 == 7 && D_001703A0->noEscape != 0) {
                 (*(void (**)(Sprite *, s32, s32))0x100618)(&sprite, 8, 0x12);
             } else {
-                (*(void (**)(Sprite *, s32, s32))0x100618)(&sprite, i, 0x12);
+                (*(void (**)(Sprite *, s32, s32))0x100618)(&sprite, i_n1, 0x12);
             }
-            if (D_001703A0->marked == i) {
+            if (D_001703A0->marked == i_n1) {
                 (*(void (**)(s32, Sprite *, Point *))0x10083C)(0, &sprite, &second);
                 D_001703A0->mark.x = second.x;
                 D_001703A0->mark.y = second.y;
             }
-            if (i == D_001703A0->selected) {
+            if (i_n1 == D_001703A0->selected) {
                 (*(void (**)(s32, Sprite *, Point *))0x10083C)(0, &sprite, &third);
                 D_001703A0->cursor.x = third.x;
                 D_001703A0->cursor.y = third.y;
@@ -362,10 +366,10 @@ void func_0013B598(void) {
         quad[0].y = D_001703A0->cursor.y + 20.0f;
         quad[1].x = D_001703A0->window.x + 64.0f;
         quad[2].x = D_001703A0->window.x + 64.0f + D_00168A58[D_001703A0->selected].width;
+        quad[2].y = quad[1].y = D_001703A0->window.y + 56.0f + D_00168A58[D_001703A0->selected].height;
         quad[0].z = quad[1].z = quad[2].z = 0.617284f;
-        quad[1].y = quad[2].y = D_001703A0->window.y + 56.0f + D_00168A58[D_001703A0->selected].height;
-        (*(void (**)(Vertex *, s32, s32))0x1005E4)(quad, 3, 1);
-        (*(void (**)(s32, s32))0x100588)(0, 8);
+        (*(s32 (**)(Vertex *, s32, s32))0x1005E4)(quad, 3, 1);
+        (*(s32 (**)(s32, s32))0x100588)(0, 8);
         (*(void (**)(s32, s32))0x100588)(1, 6);
     }
 }

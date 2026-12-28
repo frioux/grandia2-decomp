@@ -1,4 +1,4 @@
-/* Parked: score 535. score about 400. Actor attack state; motion and events are loaded in the other order. */
+/* Parked: score 515. score about 400. Actor attack state; motion and events are loaded in the other order. */
 #include "common.h"
 
 typedef struct  {

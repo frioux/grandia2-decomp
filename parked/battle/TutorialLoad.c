@@ -1,4 +1,4 @@
-/* Parked: score 455. Loads a special battle's textures and gives each enemy its tables; the store order around the texture calls differs. */
+/* Parked: score 290. Loads a special battle's textures and gives each enemy its tables; the store order around the texture calls differs. */
 #include "common.h"
 
 typedef struct {
@@ -97,7 +97,7 @@ void TutorialLoad(void) {
             (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[0], pixels, 0x8902, 0x200, 0x20);
             tutorial->count = 5;
             tutorial->list = tutorial->textures;
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(tutorial->list, &images[0], 0xF6, 0x40800000);
+            (*(s32 (**)(void *, void *, s32, s32))0x100A20)(tutorial->list, &images[0], 0xF6, 0x40800000);
             (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[1], &images[0], 0xF7, 0x40800000);
             (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[2], &images[0], 0xF8, 0x40800000);
             (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[1], PackEntry(D_00161878, 5), 0, 0, 0);
@@ -114,7 +114,7 @@ void TutorialLoad(void) {
                 *flags |= 0x8000;
             }
             (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[4], &images[2], 0, 0x40000000);
-            (*(void (**)(void *))0x10077C)(&tutorial->list);
+            (*(s32 (**)(void *))0x10077C)(&tutorial->list);
             (*(void (**)(void *))0x101798)(pixels);
             enemy = D_00163A88;
             for (i = 0; i < 8; i++, enemy++) {
@@ -137,9 +137,9 @@ void TutorialLoad(void) {
                     func_0014BF38(actor, actor->unk120);
                 }
             }
-            tutorial->unk34 = 0;
             tutorial->unk0 = 0;
             tutorial->unk24 = 0;
+            tutorial->unk34 = 0;
             tutorial->unkA8 = tutorial->unkD8 = 0;
         }
     }

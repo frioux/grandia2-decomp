@@ -1,4 +1,4 @@
-/* Parked: score 7665. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
+/* Parked: score 7545. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
 #include "common.h"
 
 typedef struct  {
@@ -34,7 +34,7 @@ typedef struct  {
 typedef struct  {
     u8 unk0[0x44];
     u32 mask;
-    s32 kind;
+    u32 kind;
     u8 unk4C[4];
 } Item;
 typedef struct  {

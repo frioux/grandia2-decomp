@@ -1,4 +1,4 @@
-/* Parked: score 615. Draws the rising numbers and their words; a few registers and the order of two stores differ. */
+/* Parked: score 585. Draws the rising numbers and their words; a few registers and the order of two stores differ. */
 #include "common.h"
 
 typedef struct  {
@@ -73,8 +73,8 @@ void func_00137A90(void) {
             } else {
                 glyph.height = (glyph.width = popup->scale + 0.3f);
             }
-            y = popup->screen.y + popup->rise;
             glyph.height = popup->scale;
+            y = popup->screen.y + popup->rise;
         } else {
             glyph.width = (glyph.height = popup->scale);
             y = (popup->screen.y + popup->rise) - (popup->scale * 12.0f);

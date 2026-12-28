@@ -1,5 +1,6 @@
-/* Parked: score 560 (permuter). The tutorial window's choices and cursor; two saved registers are exchanged and the cursor's corner stores are ordered differently. */
+/* Parked: score 60 (permuter). The tutorial window's choices and cursor; two saved registers are exchanged and the cursor's corner stores are ordered differently. */
 #include "common.h"
+#pragma oldas
 
 typedef struct  {
     f32 x0;
@@ -59,7 +60,7 @@ void func_0014DEA8(void) {
     if (tutorial == 0) {
         return;
     }
-    ((void (*)(u8 *)) (*((s32 *) 0x100A14)))(tutorial->pane);
+    ((s32 (*)(u8 *)) (*((s32 *) 0x100A14)))(tutorial->pane);
     if (tutorial->focus != 0) {
         func_0014E238(&tutorial->focus);
     }
@@ -98,7 +99,7 @@ void func_0014DEA8(void) {
     quad.y1 = quad.y0 + 24.0f;
     ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, inline_fn2());
     if (tutorial->cursor != 0) {
-        ((void (*)(u8 *)) (*((s32 *) 0x100A14)))(D_00161AD4);
+        ((s32 (*)(u8 *)) (*((s32 *) 0x100A14)))(D_00161AD4);
         ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(1, color);
         if (tutorial->cursor == 1) {
             quad.u0 = 0.2109375f;

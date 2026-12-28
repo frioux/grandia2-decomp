@@ -1,4 +1,4 @@
-/* Parked: score 670. A boss attack's state machine; registers of the loop counters and a few stores differ. */
+/* Parked: score 600. A boss attack's state machine; registers of the loop counters and a few stores differ. */
 #include "common.h"
 
 typedef struct {
@@ -139,6 +139,7 @@ void func_00151608(Actor *actor) {
     Unit *unit;
     Effect *effect;
     s32 i;
+    s32 i_n1;
     s32 j;
     f32 x;
     u8 status[16];
@@ -174,9 +175,9 @@ void func_00151608(Actor *actor) {
                         actor->step++;
                         actor->time = 0;
                         actor->unk98 = actor->unk9C = actor->unkA0 = 0.0f;
-                        for (i = actor->index; i < 4; i++) {
-                            if (D_00161B18[i].unk48 == 2 && D_00161B18[i].state == 0) {
-                                D_00165648 = i;
+                        for (i_n1 = actor->index; i_n1 < 4; i_n1++) {
+                            if (D_00161B18[i_n1].unk48 == 2 && D_00161B18[i_n1].state == 0) {
+                                D_00165648 = i_n1;
                             }
                         }
                     }
@@ -301,7 +302,7 @@ void func_00151608(Actor *actor) {
                         }
                         if (actor->time >= 0xBF) {
                             (*(void (**)(s32))0x102240)(0x7E);
-                            (*(void (**)(s32))0x102240)(0x7D);
+                            (*(s32 (**)(s32))0x102240)(0x7D);
                             if (D_00161800 == 1) {
                                 D_00161804->unk1E0 = 1;
                             }

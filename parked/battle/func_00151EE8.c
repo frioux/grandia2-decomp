@@ -1,4 +1,4 @@
-/* Parked: score 7923, 80 bytes short. A leap attack state machine; the unit position accesses share addresses differently. */
+/* Parked: score 6753, 80 bytes short. A leap attack state machine; the unit position accesses share addresses differently. */
 #include "common.h"
 
 typedef struct {
@@ -47,7 +47,7 @@ typedef struct {
     s32 step;
     s32 victim;
     s32 target;
-    s32 flags;
+    u32 flags;
     s32 options;
     u8 unk68[8];
     f32 radius;
@@ -88,11 +88,11 @@ extern void func_0011CE28(Actor *, Actor *, s32);
 extern void func_0011E418(Actor *);
 extern void func_001206A8(Actor *, s32, f32, f32, f32);
 extern void func_00129058(Actor *, f32, f32);
-extern void func_0012A5B0(Actor *, s32, s32, f32);
+extern s32 func_0012A5B0(Actor *, s32, s32, f32);
 extern void func_0012C2D8(s32, s32, f32, f32);
 extern void func_00138B18(Actor *);
 extern s32 KeyListFind(Actor *, s32, s32);
-extern void SePlay(s32, Vec3 *);
+extern s32 SePlay(s32, Vec3 *);
 
 #define Random() ((*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f))
 #define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
@@ -227,7 +227,7 @@ void func_00151EE8(Actor *actor) {
                         actor->last = actor->end;
                         HEADING();
                         far = SQRT((TARGET->position.x - actor->position.x) * (TARGET->position.x - actor->position.x) + (TARGET->position.z - actor->position.z) * (TARGET->position.z - actor->position.z)) + (D_00161B00[data->kind - 1].reach + actor->radius + TARGET->radius);
-                        (*(void (**)(void))0x10087C)();
+                        (*(s32 (**)(void))0x10087C)();
                         far *= 0.05f;
                         for (i = 19; i >= 0; i--) {
                             func_00129058(actor, SIN(actor->angle) * far, COS(actor->angle) * far);
