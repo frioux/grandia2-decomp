@@ -5,7 +5,7 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-    s32 color;
+    u32 color;
 } S231998;
 
 void func_00231998(f32 x, f32 y, f32 z) {
