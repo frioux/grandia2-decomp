@@ -1,12 +1,11 @@
-/* Parked: score 280. Actor attack state; the motion and events registers are exchanged. */
+/* Parked: score 205 (permuter). The motion is loaded before the events on the disc. */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     s32 unk0;
     u32 frames;
 } Motion;
-
-typedef struct {
+typedef struct  {
     s32 index;
     u8 unk4[0x24];
     Motion *motion;
@@ -36,7 +35,6 @@ typedef struct {
     u8 unkAC[0x74];
     struct ActorData *data;
 } Actor;
-
 struct ActorData {
     u8 unk0[0x28];
     Motion *motion;
@@ -45,48 +43,50 @@ struct ActorData {
     u8 unk40[0x10];
     s32 unk50;
 };
-
 extern s32 D_001660B8[];
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
 extern void func_0011A2C8(void *object, s32 command);
 
 void func_001577C8(Actor *actor) {
+    Motion *new_var2;
+    u32 new_var3;
+    f32 new_var;
     struct ActorData *data = actor->data;
-
     if (actor->delay == 0) {
         switch (actor->step) {
-        case 0: {
-            s32 events = data->unk50;
-            Motion *motion = data->motion;
-
-            actor->motion = motion;
-            actor->unk34 = events;
-            D_001660B8[actor->index] = 0;
-            actor->timer = 1;
-            actor->unk2C = data->unk3C;
-            actor->unk30 = events;
-            actor->frame = actor->last = 0.0f;
-            actor->last = actor->end = motion->frames - 1.0f;
-            actor->unk30 = actor->unk34 = 0;
-            actor->step++;
-        }
-        case 1: {
-            f32 x = (*(f32 (**)(s32))0x100A44)(actor->angle) * 5.0f;
-            ShakeOffset(actor, x, 0.0f, (*(f32 (**)(s32))0x100598)(actor->angle) * 5.0f);
-            if (actor->timer >= 8) {
-                actor->timer = -1;
-                actor->shakeX = actor->shakeY = actor->shakeZ = 0.0f;
+            case 0: {
+                s32 events = data->unk50;
+                Motion *motion = new_var2 = data->motion;
+                actor->motion = motion;
+                actor->unk34 = events;
+                D_001660B8[actor->index] = 0;
+                actor->timer = 1;
+                new_var = (actor->last = 0.0f);
+                new_var3 = motion->frames;
+                actor->unk2C = data->unk3C;
+                actor->unk30 = events;
+                actor->frame = new_var;
+                actor->last = (actor->end = new_var3 - 1.0f);
+                actor->unk30 = (actor->unk34 = 0);
                 actor->step++;
             }
-            break;
-        }
-        case 2:
-            if (actor->frame == actor->last || actor->timer >= 0x32) {
+            case 1: {
+                f32 x = (*((f32 (**)(s32)) 0x100A44))(actor->angle) * 5.0f;
+                ShakeOffset(actor, x, 0.0f, (*((f32 (**)(s32)) 0x100598))(actor->angle) * 5.0f);
+                if (8 <= actor->timer) {
+                    actor->timer = -1;
+                    actor->shakeX = (actor->shakeY = (actor->shakeZ = 0.0f));
+                    actor->step++;
+                }
+                break;
+            }
+            case 2:
+                if ((actor->frame == actor->last) || (actor->timer >= 0x32)) {
                 actor->speed = 0;
                 actor->frame = actor->last;
                 func_0011A2C8(actor, 0x40);
             }
-            break;
+                break;
         }
     }
 }
