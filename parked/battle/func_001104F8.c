@@ -1,4 +1,4 @@
-/* Parked: score 1581. */
+/* Parked: score 1578. */
 #include "common.h"
 
 typedef struct  {
@@ -110,13 +110,18 @@ typedef struct  {
 extern View1104F8 D_001104F8_view asm("D_001656E8");
 
 void func_001104F8(void) {
-    f32 facing[4];
     Vec3f direction;
+    f32 facing[4];
+    s32 temp_new;
     View1104F8 *view = &D_001104F8_view;
     direction.x = view->to.x - view->from.x;
     direction.y = view->to.y - view->from.y;
     direction.z = view->to.z - view->from.z;
-    ((void (*)(Vec3f *)) (*((s32 *) 0x100AA4)))(&direction);
+    temp_new = *((s32 *) 0x100AA4);
+    do {
+    }
+    while (0);
+    ((void (*)(Vec3f *)) temp_new)(&direction);
     *((Vec3f *) facing) = direction;
     facing[0x7] = 0.0f;
     ((void (*)()) (*((s32 *) 0x102228)))(&view->to, facing, facing);

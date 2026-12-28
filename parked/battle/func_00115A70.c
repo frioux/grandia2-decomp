@@ -43,6 +43,26 @@ void func_00115A70(void) {
             fade->color += 0xFFFDFDFE;
         }
         func_0010B0B0(&quad, 4);
+//{
+//P
+        ((f32 *)quad.position)[0] = 0.0f;
+        ((f32 *)quad.position)[1] = 0.0f;
+        ((f32 *)quad.position)[2] = 640.0f;
+        ((f32 *)quad.position)[3] = 0.0f;
+        ((f32 *)quad.position)[4] = 0.0f;
+        ((f32 *)quad.position)[5] = 480.0f;
+        ((f32 *)quad.position)[6] = 640.0f;
+        ((f32 *)quad.position)[7] = 480.0f;
+//E
+        ((Uv00115A70 *)quad.uv)[0].u = 0;
+        ((Uv00115A70 *)quad.uv)[0].v = 0;
+        ((Uv00115A70 *)quad.uv)[1].u = 160;
+        ((Uv00115A70 *)quad.uv)[1].v = 0;
+        ((Uv00115A70 *)quad.uv)[2].u = 0;
+        ((Uv00115A70 *)quad.uv)[2].v = 240;
+        ((Uv00115A70 *)quad.uv)[3].u = 160;
+        ((Uv00115A70 *)quad.uv)[3].v = 240;
+//|
         ((f32 *)quad.position)[0] = 0.0f;
         ((f32 *)quad.position)[1] = 0.0f;
         ((f32 *)quad.position)[2] = 640.0f;
@@ -59,6 +79,24 @@ void func_00115A70(void) {
         ((Uv00115A70 *)quad.uv)[2].v = 240;
         ((Uv00115A70 *)quad.uv)[3].u = 160;
         ((Uv00115A70 *)quad.uv)[3].v = 240;
+//|
+        ((Uv00115A70 *)quad.uv)[0].u = 0;
+        ((Uv00115A70 *)quad.uv)[0].v = 0;
+        ((Uv00115A70 *)quad.uv)[1].u = 160;
+        ((Uv00115A70 *)quad.uv)[1].v = 0;
+        ((Uv00115A70 *)quad.uv)[2].u = 0;
+        ((Uv00115A70 *)quad.uv)[2].v = 240;
+        ((Uv00115A70 *)quad.uv)[3].u = 160;
+        ((Uv00115A70 *)quad.uv)[3].v = 240;
+        ((f32 *)quad.position)[0] = 0.0f;
+        ((f32 *)quad.position)[1] = 0.0f;
+        ((f32 *)quad.position)[2] = 640.0f;
+        ((f32 *)quad.position)[3] = 0.0f;
+        ((f32 *)quad.position)[4] = 0.0f;
+        ((f32 *)quad.position)[5] = 480.0f;
+        ((f32 *)quad.position)[6] = 640.0f;
+        ((f32 *)quad.position)[7] = 480.0f;
+//}
         for (i = 0; i < 4; i++) {
             ((u32 *)quad.color)[i] = fade->color;
         }
