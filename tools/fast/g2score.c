@@ -278,10 +278,14 @@ static long paired_low(const struct object *ob, size_t i) {
 }
 
 /* Where the disc's code says the object's .rodata starts: the value most of
- * the references to it, in the functions compared, imply. */
+ * the references to it, in the functions compared, imply. References to what
+ * comes ahead of the first jump table (strings, doubles) go first: until the
+ * tables are padded for the start found here, a table's own place can be off. */
 static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_t *base) {
-    uint32_t found[32];
-    int votes[32], n = 0;
+    uint32_t found[32], tables = UINT32_MAX;
+    int votes[32], ahead[32], n = 0;
+    for (size_t i = 0; i < ob->nrorel; i++)
+        if (ob->rorel[i].r_offset < tables) tables = ob->rorel[i].r_offset;
     for (int fi = 0; fi < nfunc; fi++) {
         struct target *t = find_target(funcs[fi]);
         const Elf32_Sym *fn = function(ob, funcs[fi]);
@@ -306,14 +310,14 @@ static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_
             uint32_t disc = ((t->words[h] & 0xFFFF) << 16) + (int16_t)(t->words[l] & 0xFFFF);
             int k = 0;
             while (k < n && found[k] != disc - ours) k++;
-            if (k == n && n < 32) found[n] = disc - ours, votes[n++] = 0;
-            if (k < n) votes[k]++;
+            if (k == n && n < 32) found[n] = disc - ours, ahead[n] = 0, votes[n++] = 0;
+            if (k < n) votes[k]++, ahead[k] += ours < tables;
         }
         free(map);
     }
     int best = -1;
     for (int k = 0; k < n; k++)
-        if (best < 0 || votes[k] > votes[best]) best = k;
+        if (best < 0 || ahead[k] > ahead[best] || (ahead[k] == ahead[best] && votes[k] > votes[best])) best = k;
     if (best >= 0) *base = found[best];
     return best >= 0;
 }
