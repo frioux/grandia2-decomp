@@ -49,8 +49,8 @@ extern s32 FieldReadFree(s32 read);
 extern void *FieldArenaAlloc(s32 size);
 extern void FieldClearWords(void *dst, s32 size);
 extern void func_00234088(void *, s32);
-extern void func_00233210(void *, s32, s32);
-extern void func_00233048(void *, s32, s32);
+extern void FileChunkList(void *, s32, s32);
+extern void FileChunkParse(void *, s32, s32);
 extern void func_001FFDA0(void *, s32);
 extern void func_002093F8(void *);
 extern void func_002000E0(s32);
@@ -154,7 +154,7 @@ s32 FieldMapLoad(s32 map) {
                 D_0023959C = D_00247304;
                 FieldHeapFree(D_00247300);
                 D_00247308 = D_0023A3D4;
-                func_00233210(D_00239504, D_00239590, D_00247308);
+                FileChunkList(D_00239504, D_00239590, D_00247308);
                 func_001FFDA0(&D_00239ED8, D_00247308);
                 gFieldCacheMap = gFieldMap;
                 gFieldMapStep++;
@@ -181,7 +181,7 @@ s32 FieldMapLoad(s32 map) {
                 FieldHeapFree(file);
                 D_00239504 = buffer;
                 D_00247308 = D_0023A3D4;
-                func_00233048(buffer, D_00239590, D_00247308);
+                FileChunkParse(buffer, D_00239590, D_00247308);
                 func_001FFDA0(&D_00239ED8, D_00247308);
             }
             FieldReadFree(handle);
@@ -209,7 +209,7 @@ s32 FieldMapLoad(s32 map) {
                 FieldHeapFree(file);
                 D_002394FC = buffer;
                 D_00247308 = D_0023A3D4;
-                func_00233048(buffer, D_00239588, D_00247308);
+                FileChunkParse(buffer, D_00239588, D_00247308);
                 func_001FFDA0(&D_0023A1A8, D_00247308);
             }
             FieldReadFree(handle);
@@ -232,7 +232,7 @@ s32 FieldMapLoad(s32 map) {
                 }
                 D_00239508 = buffer;
                 D_00247308 = D_0023A3D4;
-                func_00233048(buffer, D_00239594, D_00247308);
+                FileChunkParse(buffer, D_00239594, D_00247308);
                 func_002093F8(&D_00239ED8);
                 func_002000E0(D_00247308);
             }
@@ -256,7 +256,7 @@ s32 FieldMapLoad(s32 map) {
                 }
                 D_00239500 = buffer;
                 D_00247308 = D_0023A3D4;
-                func_00233048(buffer, D_0023958C, D_00247308);
+                FileChunkParse(buffer, D_0023958C, D_00247308);
                 func_002093F8(&D_0023A1A8);
                 func_002000E0(D_00247308);
             }

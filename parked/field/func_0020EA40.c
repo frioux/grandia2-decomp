@@ -38,7 +38,7 @@ extern S20EA40Ids *D_0023AD1C;
 extern s32 D_0023AD20;
 extern u32 *D_0023AD4C;
 extern S23A918 D_0023A918;
-extern void func_00233048(void);
+extern void FileChunkParse(void);
 extern void func_002093F8(s32 *);
 extern void func_00234420(void *, u32 *, u32);
 extern S20EA40Entry *func_0020ECD0(void *, s32);
@@ -54,7 +54,7 @@ void func_0020EA40(void) {
     D_00248F68 = (S20EA40File *)D_0023A3D4;
     pos = 0;
     n = 0;
-    func_00233048();
+    FileChunkParse();
     func_002093F8(&D_0023A1F0);
     for (i = 0; i < D_00248F68->count; i++) {
         if (D_00248F68->chunks[pos].tag == 0x594D4D44) {
