@@ -235,7 +235,7 @@ class Decompiler:
                 state.calls.remove(call)
         return value
 
-    def address(self, state, operand):
+    def address(self, state, operand, grouped=False):
         """(base expression, offset) of a memory operand."""
         if m := re.fullmatch(r"%lo\((\w+)(?: \+ (0x\w+))?\)\((\$\w+)\)", operand):
             state.fresh.pop(m.group(3), None)
@@ -250,7 +250,7 @@ class Decompiler:
         if base.kind == "k":
             return K(0), signed(base.a[0] & 0xFFFFFFFF) + offset
         if base.kind == "bin" and base.a[0] == "+" and base.a[2].kind == "k" and base.a[2].a[0] >= 0 \
-                and "keepadd" not in self.style and (not offset or "foldadd" in self.style or not (
+                and "keepadd" not in self.style and not grouped and (not offset or "foldadd" in self.style or not (
                     base.a[1].kind == "load" and base.a[1].a[0].kind == "sym")):
             # (an access at an offset from a sum was written as a member of a pointer
             # expression: one member chain would have been a single offset)
@@ -578,7 +578,9 @@ class Decompiler:
     def store(self, state, out, op, ops):
         t = STORES[op]
         value = self.get(state, ops[0])
-        base, offset = self.address(state, ops[1])
+        # a store through a sum of its own (addiu, then a store): a member of a
+        # structure inside the one pointed to, or "grouped" would have folded it
+        base, offset = self.address(state, ops[1], grouped="grouped" in self.style)
         if op == "swc1" and value.kind == "bits" and value.a[0].kind == "cast":
             # an int made from a float and stored without leaving the FPU
             t, value = "s32", value.a[0]
@@ -2253,7 +2255,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
