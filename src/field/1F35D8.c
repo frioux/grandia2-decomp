@@ -1,6 +1,5 @@
 #include "common.h"
-
-/* score 120. The disc loads the arctangent routine after the first subtraction. */
+#pragma cc 991111-01
 
 /* The heading in degrees from one place to another. */
 f32 func_001F35D8(f32 *to, f32 *from) {

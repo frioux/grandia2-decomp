@@ -1,11 +1,6 @@
-/* score 120. One store is in a delay slot here and before the call on the disc. */
 #include "common.h"
+#pragma oldas
 
-inline static f32 fabsf(f32 x) {
-    f32 r;
-    asm volatile("abs.s %0, %1" : "=f"(r) : "f"(x));
-    return r;
-}
 typedef struct Model {
     u8 pad0[0x18];
     s32 turn;
@@ -25,10 +20,12 @@ typedef struct Chr {
     s16 time;
 } Chr;
 
-s32 func_001D97D0(s32 unused, Chr *c, s32 target, s32 speed) {
+/* Turns a character towards an angle, a step of speed degrees a frame. */
+s32 func_001D97D0(s32 who, Chr *c, s32 target, s32 speed) {
     s32 d;
     s32 dir;
-    s32 unused[8];
+    s32 room[8]; /* the frame has room for them */
+
     if (c->time > 0) {
         c->time--;
         c->dir = (((s32) ((((double) c->step) * 65536.0) / 360.0)) + c->dir) & 0xFFFF;
@@ -56,13 +53,12 @@ s32 func_001D97D0(s32 unused, Chr *c, s32 target, s32 speed) {
     while (d > 360) {
         d -= 360;
     }
-    while (d < (-360)) {
+    while (d < -360) {
         d += 360;
     }
     if (d > 180) {
         d -= 360;
-    } else
-        if (d < (-180)) {
+    } else if (d < -180) {
         d += 360;
     }
     c->time = __builtin_fabsf((f32) (d / speed));
@@ -72,8 +68,5 @@ s32 func_001D97D0(s32 unused, Chr *c, s32 target, s32 speed) {
     } else {
         c->step = -speed;
     }
-    do {
-    }
-    while (0);
     return 1;
 }

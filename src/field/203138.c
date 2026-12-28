@@ -1,28 +1,27 @@
-/* near: gcc puts the first div.s into the delay slot of the branch over it, which
- * the original compiler never does (compile.py then puts its nops in the slot). */
 #include "common.h"
+#pragma cc 991111-01
 
-typedef struct  {
+typedef struct {
     u16 first;
     u16 last;
 } AreaRecord;
-typedef struct  {
+typedef struct {
     f32 x;
     f32 z;
 } PointXZ;
-typedef struct  {
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Vec;
-typedef struct  {
+typedef struct {
     s32 count;
     f32 centerX;
     f32 centerZ;
     f32 radius;
     Vec points[1];
 } Area;
-typedef struct  {
+typedef struct {
     s32 kind;
     Area area;
 } Node;
@@ -30,8 +29,11 @@ extern Node *func_001DB8B0(s32);
 extern void func_001DB830(Node *);
 extern void func_00207828(u32, s32);
 
+/* Makes a node for each area of the map from its range of points, with their
+ * middle and the square root of the farthest distance. */
 void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
     s32 i;
+    s32 n;
     for (i = 0; i < count; i++) {
         s32 first = records[i].first;
         s32 length = (records[i].last - first) + 1;
@@ -70,9 +72,9 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
             lastX = x;
             lastZ = z;
         }
-        sumZ /= (f32) count;
-        area->centerZ = sumZ;
-        sumX /= (f32) count;
+        n = count;
+        sumX /= (f32) n;
+        sumZ /= (f32) n;
         radius = 0.0f;
         for (j = 0; j < length; j++) {
             f32 distance;
@@ -84,6 +86,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
             }
         }
         area->centerX = sumX;
+        area->centerZ = sumZ;
         area->radius = (*((f32 (**)(f32)) 0x101994))(radius);
         func_001DB830(node);
     }
