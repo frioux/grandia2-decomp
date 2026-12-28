@@ -1,4 +1,4 @@
-/* Parked: score 265. The colours of the table address and two stores are in
+/* Parked: score 205. The colours of the table address and two stores are in
  * other registers and order. */
 #include "common.h"
 #pragma nosched
@@ -34,11 +34,11 @@ s32 func_0012F2C8(s32 size) {
     }
     trail = func_0010F410(0x20);
     trail->size = size;
+    D_0016F278[i] = trail;
     trail->unk10 = 0;
     trail->unk14 = 0;
     trail->unk0 = 0;
     trail->unk18 = 0;
-    D_0016F278[i] = trail;
     trail->unk8 = D_0016F328.x;
     trail->unkC = D_0016F328.y;
     trail->samples = func_0010F410(size * 0x18);

@@ -1,4 +1,4 @@
-/* Parked: score 20 (levers). */
+/* Parked: score 15 (levers). */
 #include "common.h"
 #pragma nosched
 
@@ -10,10 +10,10 @@ typedef struct {
     s32 type;
     s32 unk4;
     u8 pad8[4];
-    s32 handle;
+    s32 unk18;
     void *work;
     u8 pad14[4];
-    s32 unk18;
+    s32 handle;
     s32 rand;
     Vec3 pos;
 } Unk16D2C8;

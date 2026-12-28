@@ -1,4 +1,4 @@
-/* Parked: score 270. */
+/* Parked: score 235. */
 #include "common.h"
 
 typedef struct  {
@@ -103,8 +103,8 @@ extern CameraShot D_001656E8;
 extern BattleCamera D_16D768;
 
 typedef struct  {
-    u32 flags;
     s32 unk4;
+    u32 flags;
     f32 unk8;
     s32 unkC;
     s32 unk10;
@@ -139,12 +139,12 @@ void func_00125CE0(u32 flags, s32 unk4, s32 time) {
     camera->offset = camera->from_offset;
     D_00165778.flags = flags;
     camera->pitch = pitch;
-    camera->yaw = yaw;
-    camera->roll = roll;
     D_00165778.unk4 = unk4;
-    camera->from_pitch = pitch;
     camera->from_yaw = yaw;
+    camera->yaw = yaw;
     camera->from_roll = roll;
+    camera->roll = roll;
+    camera->from_pitch = pitch;
     D_00165778.unk8 = 0.5f;
     camera->distance = distance;
     camera->from_distance = distance;

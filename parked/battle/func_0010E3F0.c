@@ -1,4 +1,4 @@
-/* Parked: score 385. The order of the stores that reset the menu's state. */
+/* Parked: score 355. The order of the stores that reset the menu's state. */
 #include "common.h"
 
 typedef struct  {
@@ -66,11 +66,11 @@ void func_0010E3F0(void) {
                 D_00164B38[3] = 0;
                 D_00164B38[2] = 0;
                 D_00164B38[1] = 0;
-                D_00164B28 = 0;
-                D_00164B30 = 0;
-                D_00164B2C = 0;
                 D_00164B38[0] = 0;
+                D_00164B30 = 0;
                 D_00108040 = mode << shift;
+                D_00164B2C = 0;
+                D_00164B28 = 0;
             }
         }
     } else

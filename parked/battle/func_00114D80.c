@@ -1,4 +1,4 @@
-/* Parked: score 170 (levers). */
+/* Parked: score 155 (levers). */
 #include "common.h"
 
 typedef struct {
@@ -14,9 +14,9 @@ typedef struct {
     s32 unk4;
     s32 unk8;
     s32 unkC;
-    f32 width;
     f32 height;
     f32 scale;
+    f32 width;
 } Screen00114D80;
 
 extern s32 D_00161884;

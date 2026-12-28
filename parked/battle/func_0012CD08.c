@@ -1,4 +1,4 @@
-/* Parked: score 220. Moves the pieces of a burst; two loop registers and the store order differ. */
+/* Parked: score 80. Moves the pieces of a burst; two loop registers and the store order differ. */
 #include "common.h"
 
 typedef struct  {
@@ -133,8 +133,8 @@ void func_0012CD08(s32 index) {
         if (piece != ((void *) 0)) {
             piece->x = (burst->dx[i] * reach) + burst->x;
             piece->frame = burst->frame;
-            piece->alpha -= 0.041666668f;
             piece->z = burst->z + (burst->dz[i] * reach);
+            piece->alpha -= 0.041666668f;
         }
     }
     if ((++burst->frame) >= 0x18) {
