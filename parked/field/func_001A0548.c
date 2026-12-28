@@ -1,4 +1,4 @@
-/* Not matching yet: score 672 (864 bytes, as the disc). Differences left: the
+/* Not matching yet: score 242 (864 bytes, as the disc). Differences left: the
  * two flag tests are merged or ordered differently, and register and store
  * order in the set-up and the second picture. */
 #include "common.h"
@@ -250,7 +250,11 @@ void func_001A0548(void) {
             v[0].x = draw.pos.x;
             v[3].x += 504.0f;
             draw.pos.y = v[0].y;
-            icons.icon[1].frame = (func_00192360(0x8DF)) ? (frame + 2) : (frame + 6);
+            if (func_00192360(0x8DF)) {
+                icons.icon[1].frame = frame + 2;
+            } else {
+                icons.icon[1].frame = frame + 6;
+            }
             (*((s32 (**)(Point *, s32, s32, f32)) 0x100614))(&draw.pos, 1, 0x20, -1.2f);
         }
     }

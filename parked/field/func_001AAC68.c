@@ -1,7 +1,18 @@
-/* PARKED at score 7205: which address halves and locals get saved registers differs. */
+/* PARKED at score 7125: which address halves and locals get saved registers differs. */
 #include "common.h"
-#include "field_debug.h"
 
+typedef struct  {
+    u8 pad0[8];
+    u32 held;
+    u32 unkC;
+    u32 pressed;
+} DebugPad;
+extern DebugPad *gFieldPad;
+extern s32 gDebugPage;
+
+inline static u64 DebugFlagBit(u64 v, s32 n) {
+    return (v >> n) & 1;
+}
 extern s8 D_00236B7C;
 extern u16 D_00236CC0;
 extern s32 D_00236DC8;
@@ -49,7 +60,7 @@ void func_001BB850(s32 *value);
 void func_001BD3F0(s32 a, s32 b, s32 c);
 s32 func_001BFE08(void);
 void func_001C0000(s32 a, s32 b, s32 c);
-void func_001C0690(void);
+s32 func_001C0690(void);
 void func_001C72D0(s32 a);
 void func_001F7510(void);
 void func_00204B60(s32 a);
@@ -127,9 +138,12 @@ void func_001AAC68(void) {
             func_001ACFB8();
             func_001B6A58();
             func_001B8AF0();
-            if ((D_002397EC & 0xF000) == 0xE000) {
-                func_001B6778();
+            do {
+                if ((D_002397EC & 0xF000) == 0xE000) {
+                    func_001B6778();
+                }
             }
+            while (0);
             if (D_002397EC == 0x4000) {
                 func_001B1760();
             }
@@ -180,7 +194,8 @@ void func_001AAC68(void) {
                             }
                             if (gFieldPad->pressed & 2) {
                                 do {
-                                } while (0);
+                                }
+                                while (0);
                                 func_001BD3F0(4, 0x12, 1);
                                 func_001A3E50(1);
                                 MsgPlaySound(3);

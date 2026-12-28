@@ -1,4 +1,4 @@
-/* Not matching yet: score 1440 (1136 bytes, as the disc). Differences left:
+/* Not matching yet: score 835 (1136 bytes, as the disc; an unused 80-byte local gives the frame). Differences left:
  * register allocation (which constant and address are kept in s6/s8) and the
  * temporaries of the width sum, as in func_0019FE38. */
 #include "common.h"
@@ -7,7 +7,7 @@
 extern u16 D_00237292;
 extern s32 D_00236E78;
 extern s32 D_00236E80;
-extern u8 D_00236DF8;
+extern u8 D_00236DF8[];
 
 void func_001A08A8(s32 texture, s32 value, s32 size);
 void func_001A0908(u16 code, s32 stride, s32 x, s32 y);
@@ -16,6 +16,7 @@ void func_0019EBC8(u16 *code, s32 *left, s32 *right);
 void func_0019EEA0(TextRender *render);
 
 void func_001A00D8(TextRender *render, s32 length) {
+    u8 unused[80];
     u16 code;
     s32 left;
     s32 right;
@@ -68,7 +69,7 @@ void func_001A00D8(TextRender *render, s32 length) {
             }
             code = c;
             func_0019EBC8(&code, &left, &right);
-            D_00236DF8 = func_0019EBB8(code);
+            D_00236DF8[0] = func_0019EBB8(code);
             if (code == 0x20) {
                 if (column <= 0xEF) {
                     wrap = count & 0xFF;
@@ -79,7 +80,7 @@ void func_001A00D8(TextRender *render, s32 length) {
             if (column != 0) {
                 column -= left;
             }
-            if (D_00236DF8 == 0) {
+            if (D_00236DF8[0] == 0) {
                 width = left + right;
                 count += 2;
                 if ((u32) (width + 3) >= 0x1A) {
@@ -132,7 +133,7 @@ void func_001A00D8(TextRender *render, s32 length) {
             }
             code = c;
             func_0019EBC8(&code, &left, &right);
-            D_00236DF8 = func_0019EBB8(code);
+            D_00236DF8[0] = func_0019EBB8(code);
             if (count >= wrap) {
                 if (column <= 0xEF) {
                     column = 0xF0;
@@ -153,7 +154,7 @@ void func_001A00D8(TextRender *render, s32 length) {
                     } else {
                         func_001A0908(code, render->stride, column + row * 0xC, 0);
                     }
-                    if (D_00236DF8 == 0) {
+                    if (D_00236DF8[0] == 0) {
                         width = left + right;
                         count += 2;
                         if ((u32) (width + 3) >= 0x1A) {
