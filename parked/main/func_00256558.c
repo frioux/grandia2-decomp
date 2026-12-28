@@ -1,4 +1,4 @@
-/* score 20: the two saved registers holding the upper halves of the last two addresses are swapped. */
+/* score 10 */
 #include "common.h"
 
 typedef struct {
@@ -73,8 +73,7 @@ Table **func_00256558(Config *config) {
     table->handlers[16] = func_002564C0;
         D_0040B820 = flag;
     }
-    D_0040A72C = 0;
-    D_0040A724 = 0;
+    D_0040A724 = D_0040A72C = 0;
     func_00277360(0.0f, 0.0f);
     func_00277378(config->x, config->y);
     func_00277390(0.0f);
