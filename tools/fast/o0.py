@@ -2207,6 +2207,15 @@ def rewritten(text, style):
     if "whilenot" in style:     # a test that leaves at the top of an endless loop is its condition
         text = re.sub(r"(?m)^( +)for \(;;\) \{\n +if \((.*)\) (?:\{\n +break;\n +\}|break;)$",
                       r"\1while (!(\2)) {", text)
+    if "ptrdiff" in style:     # a shifted difference of addresses was a difference of pointers
+        text = re.sub(r"\(\((\w+) - (\([^()]*\)|\w+)\) >> ([123])\)",
+                      lambda m: f"(({['s16', 's32', 'long long'][int(m[3]) - 1]} *){m[1]} - ({['s16', 's32', 'long long'][int(m[3]) - 1]} *){m[2]})",
+                      text)
+    if "times" in style:       # a big element is a product, shifted before the base is loaded
+        text = re.sub(r"\(s32\)\(\(u8 \*\)&\(\(struct \{ u8 b\[(0x[0-9a-f]+|\d+)\]; \} \*\)\((M\(s32, \w+, \w+\))\)\)\[(\w+)\]\)",
+                      r"(((\3) * \1) + \2)", text)
+    if "labelfirst" in style:  # a label ahead of `default:` costs no `nop`
+        text = re.sub(r"(?m)^( +)default:\n( +)(L\w+):;$", r"\2\3:;\n\1default:", text)
     if "orgoto" in style:
         text = or_goto(text)
     if "postinc" in style:     # `a[n] = x; n++;` as one statement: the address of n is taken first
@@ -2381,7 +2390,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "labelfirst", "ptrdiff", "times", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
