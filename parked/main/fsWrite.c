@@ -1,4 +1,4 @@
-/* permuter best, score 120 (it may carry permuter constructs). */
+/* score 120: it may carry search constructs. */
 #include "common.h"
 /* G: 8 */
 
@@ -37,7 +37,11 @@ typedef struct  {
     u32 discType;
     u8 pad24[4];
     u32 unk28;
-    u8 pad2C[0x54];
+    u8 pad2C[0x14];
+    struct  {
+        u8 state;
+        u8 pad1[7];
+    } sound[8];
     IopFile files[4];
 } IopStatus;
 typedef struct  {
@@ -60,88 +64,41 @@ typedef struct  {
     s32 size;
 } FsInfo;
 typedef struct  {
-    u32 source;
-    u32 destination;
-    s32 size;
-    s32 mode;
-} SifDmaTransfer;
-extern void iopUpdate(void);
-extern s32 sceSifLoadModule(const char *path, s32 args, void *argp);
-extern s32 SifDmaStat(s32 id);
-extern s32 SifSetDma(SifDmaTransfer *transfer, s32 count);
-extern void FlushCache(s32 mode);
-extern s32 sceSifCheckStatRpc(void *client);
-extern s32 sceSifGetOtherData(void *receive, void *source, void *destination, s32 size, s32 mode);
-extern IopStatus *D_004017A0;
-extern s8 D_00401780;
-extern s8 D_00401782;
-extern s8 D_00401783;
-extern s16 D_00401784;
-extern s16 D_00401786;
-extern s32 D_00401788;
-extern s8 D_00401798;
-extern s32 *D_0040179C;
-extern void *D_004017A4;
-extern s32 D_004017A8;
-extern s16 D_004017B0;
-extern IopCommand *D_004017B4;
-extern u8 D_00DBD080[0x40];
-extern SifDmaTransfer D_00DBD0C0;
-extern FsHandle D_003F2BD0[];
-extern u8 D_003F2C80[0x800];
-extern u8 *D_00401A00;
-extern s32 D_004017BC;
-extern s32 D_004017EC;
-extern s32 D_004017F0;
-extern FsEntry *D_004017FC;
-extern FsEntry *D_00401800;
-extern char D_00DBD5A8[];
-extern s32 strcmp(const char *a, const char *b);
-extern s32 fsOpen(char *path);
-extern s32 fsSeek(s32 handle, s32 sector);
-extern s32 fsRead(s32 handle, s32 sectors);
-extern s32 fsAvailable(s32 handle, void *info);
-extern s32 fsTransfer(s32 handle, u8 *destination, s32 sectors);
-extern s32 fsClose(s32 handle);
-extern s32 fsReadSectors(void *destination, s32 lba, s32 sectors);
-extern s32 fsReadTree(s32 lba, s32 size, FsEntry *out);
-
-s32 fsReadPart(char *path, u8 *destination, s32 first, s32 sectors);
-s32 fsFind(char *path, FsInfo *info);
-typedef struct  {
     s32 ready;
     s32 unk4;
     u8 *buffer;
     s32 writeAt;
     s32 capacity;
 } FsBuffer;
-extern s16 D_004017C0;
+typedef struct  {
+    u32 source;
+    u32 destination;
+    s32 size;
+    s32 mode;
+} SifDmaTransfer;
+extern IopStatus *D_004017A0;
 extern s16 D_004017C2;
 extern s16 D_004017C4;
 extern s32 D_004017C8;
 extern s32 D_004017CC;
 extern s32 D_004017D0;
 extern s32 D_004017D4;
-extern s32 D_004017D8;
 extern u8 *D_004017E0;
-extern s32 D_004017F8;
 extern SifDmaTransfer D_003F2BA0;
-extern s32 fsStartTransfer(u32 handle, u8 *destination, s32 sectors);
-extern s32 fsPumpTransfer(u32 handle);
+extern s32 SifSetDma(SifDmaTransfer *transfer, s32 count);
 extern s32 fsPumpWrite(void);
-extern void fsParseRecord(u8 *record, FsEntry *entry);
 
-s32 fsWrite(u32 handle, u8 *source, s32 sectors) {
-    IopStatus *iop;
-    s32 elapsed;
-    s32 writeAt;
-    s32 count;
+s32 fsWrite(s32 handle, u8 *source, s32 sectors) {
+    s32 d;
+    s16 at;
+    s16 cap;
+    s32 n;
     s16 temp_new;
-    elapsed = (*D_004017A0).count - D_004017C2;
-    if (elapsed < (-0x7FFF)) {
-        elapsed += 0x10000;
+    d = D_004017A0->count - D_004017C2;
+    if (d < (-0x7FFF)) {
+        d += 0x10000;
     }
-    if (elapsed < 0) {
+    if (d < 0) {
         return -0xA;
     }
     if (fsPumpWrite() != 0) {
@@ -150,25 +107,25 @@ s32 fsWrite(u32 handle, u8 *source, s32 sectors) {
     if (D_004017C2 == 0) {
         return -0xB;
     }
-    iop = D_004017A0;
-    writeAt = iop->files[handle].writeAt;
-    if (D_004017D4 == writeAt) {
+    at = D_004017A0->files[handle].writeAt;
+    if (D_004017D4 == at) {
         return -0xC;
     }
-    count = iop->files[handle].ready + sectors;
+    cap = D_004017A0->files[handle].capacity;
     D_004017C2 = 0;
-    if (iop->files[handle].capacity < count) {
+    n = D_004017A0->files[handle].ready + sectors;
+    if (cap < n) {
         return -3;
     }
+    n = cap - at;
     D_003F2BA0.source = (u32) source;
-    count = iop->files[handle].capacity - writeAt;
-    temp_new = iop->files[handle].buffer;
-    D_003F2BA0.destination = (u32) (temp_new + (writeAt << 11));
-    D_004017D4 = writeAt;
+    D_004017D4 = at;
     D_004017D0 = 0;
-    if (count < sectors) {
-        sectors -= count;
-        D_004017E0 = source + (count << 11);
+    temp_new = D_004017A0->files[handle].buffer;
+    D_003F2BA0.destination = (u32) (temp_new + (at << 11));
+    if (n < sectors) {
+        sectors -= n;
+        D_004017E0 = source + (n << 11);
         D_004017D0 = sectors;
     }
     D_003F2BA0.size = sectors << 11;

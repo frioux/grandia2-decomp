@@ -1,4 +1,4 @@
-/* PARKED: score 415, 808 bytes against the disc's 800. */
+/* score 10: two upper halves of addresses come out in each other's registers. */
 /* G: 8 */
 #include "common.h"
 #include "sd.h"
@@ -96,11 +96,9 @@ void sdTick(void) {
                 }
                 if (func_0027BED0(h, gain) != 0) {
                     h->gain = gain;
-                } else {
-                    gain = h->gain;
                 }
             }
-            if (h->target < h->gain) {
+            if (h->gain > h->target) {
                 gain = gain * D_003F4800[h->fadeIndex] / 10000 * D_003F4800[h->fadeIndex] / 10000;
                 if (gain < h->target) {
                     gain = h->target;
@@ -112,16 +110,17 @@ void sdTick(void) {
         }
     }
     for (i = 0; i < 24; i++) {
+        s32 *timer = &D_003F4D60[i];
         if (D_003F4DC0[i] < 0) {
-            D_003F4DC0[i]++;
+            D_003F4DC0[i] += 1;
         }
-        if (D_003F4D60[i] > 0) {
-            D_003F4D60[i]--;
-            if (D_003F4DC0[i] > 0 && D_003F4D60[i] == 0) {
+        if (*timer > 0) {
+            (*timer)--;
+            if (D_003F4DC0[i] > 0 && *timer == 0) {
                 if (func_00274FD0(0x220, i, 0, 0) != 0) {
                     D_003F4DC0[i] = -10;
                 } else {
-                    D_003F4D60[i] = 1;
+                    *timer = 1;
                 }
             }
         }
