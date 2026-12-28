@@ -1,17 +1,16 @@
-/* score 130 - near miss, registers or instruction order differ */
 #include "common.h"
 
 void func_00234850(u8 *dst, u8 *src) {
     s32 size = (((src[0] << 24) | (src[1] << 16)) | (src[2] << 8)) | ((unsigned long long) src[3]);
     u8 *in = src + 4;
-    u8 *end = dst + size;
+    u8 *start = dst;
     u8 *from;
     int new_var;
     s32 bits = 0;
     s32 flags;
     s32 c;
     s32 n;
-    while (dst < end) {
+    while (dst < start + size) {
         if ((--bits) <= 0) {
             flags = *(in++);
             bits = 8;
