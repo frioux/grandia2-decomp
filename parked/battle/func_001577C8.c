@@ -1,4 +1,4 @@
-/* Parked: score 90. The three loads of the motion reset are in another order. */
+/* Parked: score 155. The three loads of the motion reset are in another order. */
 #include "common.h"
 
 typedef struct  {
@@ -8,9 +8,9 @@ typedef struct  {
 typedef struct  {
     s32 index;
     u8 unk4[0x24];
-    s32 unk2C;
-    s32 unk30;
     Motion *motion;
+    s32 sound;
+    s32 unk30;
     s32 unk34;
     f32 frame;
     f32 speed;
@@ -66,7 +66,7 @@ void func_001577C8(Actor *actor) {
     if (actor->delay == 0) {
         switch (actor->step) {
             case 0:
-                actor->unk2C = data->unk3C;
+                actor->sound = data->unk3C;
                 D_001660B8[actor->index] = 0;
                 actor->timer = 1;
                 SetMotion(actor, data->motion, data->unk50, 0.0f);
