@@ -1,22 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_sif.h"
 
-typedef struct sceSifCmdHdr {
-    u32 psize : 8;
-    u32 dsize : 24;
-    u32 dest;
-    s32 fcode;
-    u32 opt;
-} sceSifCmdHdr;
-
-typedef struct _sif_rpc_data {
-    void *paddr;
-    u32 pid;
-    s32 tid;
-    u32 mode;
-} sceSifRpcData;
-typedef void (*sceSifEndFunc)(void *);
-typedef void *(*sceSifRpcFunc)(u32 fno, void *data, s32 size);
 struct _sif_serve_data;
 
 typedef struct _sif_client_data {
@@ -50,40 +35,6 @@ typedef struct _sif_serve_data {
     struct _sif_queue_data *base;
 } sceSifServeData;
 
-typedef struct _sif_queue_data {
-    s32 key;
-    s32 active;
-    struct _sif_serve_data *link;
-    struct _sif_serve_data *start;
-    struct _sif_serve_data *end;
-    struct _sif_queue_data *next;
-} sceSifQueueData;
-
-typedef struct sceSifRpcPktHeader {
-    sceSifCmdHdr sifcmd;
-    s32 rec_id;
-    void *pkt_addr;
-    s32 rpc_id;
-} sceSifRpcPktHeader;
-
-typedef union sceSifRpcPkt {
-    sceSifRpcPktHeader hdr;
-    u8 data[0x40];
-} sceSifRpcPkt;
-
-typedef struct sceSifRpcCtrl {
-    s32 pid;
-    sceSifRpcPkt *pkt_table;
-    s32 pkt_table_len;
-    s32 unused1;
-    s32 unused2;
-    sceSifRpcPkt *rdata_table;
-    s32 rdata_table_len;
-    sceSifRpcPkt *client_table;
-    s32 client_table_len;
-    s32 rdata_table_idx;
-    sceSifQueueData *active_queue;
-} sceSifRpcCtrl;
 extern sceSifRpcCtrl _sceSifRpcData;
 
 typedef struct SemaParam {

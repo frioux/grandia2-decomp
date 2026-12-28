@@ -1,20 +1,7 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_sif.h"
 
-typedef struct sceSifCmdHdr {
-    u32 psize : 8;
-    u32 dsize : 24;
-    u32 dest;
-    s32 fcode;
-    u32 opt;
-} sceSifCmdHdr;
-
-typedef struct sceSifDmaData {
-    u32 data;
-    u32 addr;
-    u32 size;
-    u32 mode;
-} sceSifDmaData;
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 u32 iSifSetDma(sceSifDmaData *sdd, s32 len);
 extern u32 _sceSifCmdDataIopBuf;

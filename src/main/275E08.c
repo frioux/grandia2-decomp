@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sce_sif.h"
 /* G: 8 */
 
 typedef struct SndIopStrmRing {
@@ -42,12 +43,6 @@ typedef struct SndIopStatus {
 } SndIopStatus;
 extern SndIopStatus *sndIopStatus;
 
-typedef struct sceSifDmaData {
-    u32 data;
-    u32 addr;
-    u32 size;
-    u32 mode;
-} sceSifDmaData;
 u32 SifSetDma(sceSifDmaData *sdd, s32 len);
 extern s16 sndStrmUploadSeq;
 extern s16 sndStrmUploadDmaId;
