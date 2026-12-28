@@ -1,13 +1,19 @@
 #include "common.h"
 
-extern void *D_0023A358;
+/* the start of the saved game state */
+typedef struct {
+    u8 pad0[4];
+    s32 word;
+} SavedState;
 
-void SaveWordAdd(s32 arg0) {
-    *(s32 *)((u8 *)(D_0023A358) + 4) = (s32) (*(s32 *)((u8 *)(D_0023A358) + 4) + arg0);
+extern SavedState *D_0023A358;
+
+void SaveWordAdd(s32 amount) {
+    D_0023A358->word += amount;
 }
 
-void SaveWordSub(s32 arg0) {
-    *(s32 *)((u8 *)(D_0023A358) + 4) = (s32) (*(s32 *)((u8 *)(D_0023A358) + 4) - arg0);
+void SaveWordSub(s32 amount) {
+    D_0023A358->word -= amount;
 }
 
 /* Reads a little-endian operand of a script or text code. */

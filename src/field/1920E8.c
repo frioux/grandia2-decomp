@@ -1,41 +1,22 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern s32 D_00236E28;
+extern u8 *D_00236E28;
 
-void ScriptVarAdd(s32 arg0, s32 arg1, u32 arg2) {
-    s32 temp_a0;
-    s32 temp_t0;
-    u8 *temp_a0_3;
-    u8 *temp_v1;
-    u8 *temp_v1_2;
-    void *temp_a0_2;
-    void *temp_a0_4;
-    void *temp_v1_3;
-    void *temp_v1_4;
-
-    temp_a0 = arg0 & 0xFF;
-    temp_t0 = arg1 & 0xFFFF;
-    switch (temp_a0) {                              
+void ScriptVarAdd(u8 width, u16 offset, u32 value) {
+    switch (width) {
     case 0:
-        temp_v1 = D_00236E28 + temp_t0;
-        *temp_v1 += arg2;
+        D_00236E28[offset] += value;
         return;
     case 1:
-        temp_v1_2 = D_00236E28 + temp_t0;
-        *temp_v1_2 += arg2 >> 8;
-        temp_a0_2 = temp_t0 + D_00236E28;
-        *(u8 *)((u8 *)(temp_a0_2) + 1) = (u8) (*(u8 *)((u8 *)(temp_a0_2) + 1) + arg2);
+        D_00236E28[offset] += value >> 8;
+        D_00236E28[offset + 1] += value;
         return;
     case 2:
-        temp_a0_3 = D_00236E28 + temp_t0;
-        *temp_a0_3 += arg2 >> 0x18;
-        temp_v1_3 = temp_t0 + D_00236E28;
-        *(u8 *)((u8 *)(temp_v1_3) + 1) = (u8) (*(u8 *)((u8 *)(temp_v1_3) + 1) + (arg2 >> 0x10));
-        temp_a0_4 = temp_t0 + D_00236E28;
-        *(u8 *)((u8 *)(temp_a0_4) + 2) = (u8) (*(u8 *)((u8 *)(temp_a0_4) + 2) + (arg2 >> 8));
-        temp_v1_4 = temp_t0 + D_00236E28;
-        *(u8 *)((u8 *)(temp_v1_4) + 3) = (u8) (*(u8 *)((u8 *)(temp_v1_4) + 3) + arg2);
+        D_00236E28[offset] += value >> 24;
+        D_00236E28[offset + 1] += value >> 16;
+        D_00236E28[offset + 2] += value >> 8;
+        D_00236E28[offset + 3] += value;
         return;
     }
 }
@@ -77,7 +58,7 @@ u8 *MsgVarCommand(u8 *p, s8 width) {
         ScriptVarWrite(width, offset, value);
         break;
     case 1:
-        ((void (*)(u8, u16, u32))ScriptVarAdd)(width, offset, value);
+        ScriptVarAdd(width, offset, value);
         break;
     default:
         if (D_00236DFD == 1) {
