@@ -1,4 +1,4 @@
-/* Score 280: right length; registers, operands or order differ. */
+/* Score 260: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct  {
@@ -66,9 +66,9 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
         y += box->parent->y;
         z += box->parent->z;
     }
-    sx = 1.0f;
-    sy = 1.0f;
     sz = 1.0f;
+    sy = 1.0f;
+    sx = 1.0f;
     if (flags & 8) {
         sx = box->scale[0];
         sy = box->scale[1];
