@@ -2273,6 +2273,8 @@ def rewritten(text, style):
                       r"\1while (!(\2)) {", text)
     if "signpick" in style:    # `y * (c ? -1 : 1)` comes out as a choice between y and -y
         text = re.sub(r"\((\(?[\w &]+\)?) \? \((M\(f32, \w+, \w+\)) \* -1\.0f\) : \2\)", r"(\2 * (\1 ? -1.0f : 1.0f))", text)
+    if "countfirst" in style:  # `i < p->n`: the counter is loaded first
+        text = re.sub(r"(?<![\w.>-])(M\(\w+, \w+, \w+\)) (>|<=) (v\w+)\b", lambda m: f"{m[3]} {'<' if m[2] == '>' else '>='} {m[1]}", text)
     if "swapcmp" in style:     # `v > x` and `x < v` load their sides in the order written
         text = re.sub(r"(?m)^( +)(while|if) \(!\(\(u32\)(.*) < (\w+)\)\) \{$", r"\1\2 (!(\4 > (u32)\3)) {", text)
     if "ptrdiff" in style:     # a shifted difference of addresses was a difference of pointers
@@ -2458,7 +2460,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "labelfirst", "ptrdiff", "times", "swapcmp", "signpick", "factor", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "blockindex", "chain", "emptythen", "whilenot", "breakfirst", "postinc", "orgoto", "labelfirst", "ptrdiff", "times", "swapcmp", "signpick", "factor", "countfirst", "grouped", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
