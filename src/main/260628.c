@@ -35,3 +35,27 @@ void func_002606D8(u32 *src, s32 n) {
         }
     }
 }
+
+typedef unsigned int u128 __attribute__((mode(TI)));
+typedef union {
+    u128 q;
+    u32 w[4];
+} Qword;
+
+extern Qword *D_00820B80;
+extern void func_00260428(void);
+
+void func_00260738(void) {
+    Qword *p;
+    Qword *start;
+
+    func_00260428();
+    start = D_00820B80;
+    p = (Qword *) D_00820BA8;
+    start->w[0] = ((((u8 *) p - (u8 *) start) >> 4) - 1) | 0x10000000;
+    D_00820B80 = p;
+    p->q = 0;
+    start = p + 1;
+    p->w[0] = 0x10000000;
+    D_00820BA8 = (u32 *) start;
+}
