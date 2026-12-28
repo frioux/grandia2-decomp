@@ -1,4 +1,4 @@
-/* Parked: score 2805. Loads a battle's stage; D_001655C8 is kept in another register and the stack differs. */
+/* Parked: score 2785. Loads a battle's stage; D_001655C8 is kept in another register and the stack differs. */
 #include "common.h"
 
 typedef struct  {
@@ -93,18 +93,18 @@ void func_0012AFA0(void) {
         {
             u8 *model = D_0016D8E8.models;
             for (i = 0; i < D_0016D8E8.modelCount; i++) {
-                (*((void (**)(Object0012AFA0 *, u8 *, s32, s32, s32)) 0x100A18))(object, PackEntry(D_00161878, i), 0, 0, 0);
+                (*((s32 (**)(Object0012AFA0 *, u8 *, s32, s32, s32)) 0x100A18))(object, PackEntry(D_00161878, i), 0, 0, 0);
                 found = (*((u32 *(**)(s32 *, s32 *, s32)) 0x100778))(work.first, work.second, object->words[0]);
                 if (found != 0) {
                     found[-2] |= 0x8000;
                 }
-                (*((void (**)(u8 *, Object0012AFA0 *, s32, s32)) 0x100A20))(model, object, 0, 0x40000000);
+                (*((s32 (**)(u8 *, Object0012AFA0 *, s32, s32)) 0x100A20))(model, object, 0, 0x40000000);
                 model += 0xC;
                 object++;
             }
         }
-        (*((void (**)(void *)) 0x101798))(objects);
-        (*((void (**)(void *)) 0x10077C))(&D_0016D8E8.models);
+        (*((s32 (**)(void *)) 0x101798))(objects);
+        (*((s32 (**)(void *)) 0x10077C))(&D_0016D8E8.models);
     }
     func_0012BB50();
     if (D_00161884 >= 0) {

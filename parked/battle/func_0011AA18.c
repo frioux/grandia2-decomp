@@ -1,4 +1,4 @@
-/* Parked: score 6620. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 6570. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
 
 extern s32 D_00164AC8;
@@ -338,7 +338,7 @@ block_114:
             (*(s32 *)((u8 *)(arg0) + 0x30)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x34));
         }
         func_0011A558(arg0, var_a1_3);
-        (*(s32 (**)(void *))((u8 *)(arg0) + 0xE8))(arg0);
+        (*(void (**)(void *))((u8 *)(arg0) + 0xE8))(arg0);
         (*(s32 *)((u8 *)(arg0) + 0x4C)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x4C)) + 1);
         if ((*(s32 *)((u8 *)(arg0) + 8)) & 2) {
             func_0012EDF0(arg0);

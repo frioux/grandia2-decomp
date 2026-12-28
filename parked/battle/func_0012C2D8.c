@@ -1,4 +1,4 @@
-/* Parked: score 10141. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 9816. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
 
 extern s32 D_16E958;
@@ -43,7 +43,7 @@ void func_0012C2D8(s32 arg0, void *arg1, f32 fparg0, f32 fparg1) {
             (*(s32 *)((u8 *)(var_s1) + 0xC)) = 0;
             (*(f32 *)((u8 *)(var_s1) + 4)) = 40.0f;
             (*(f32 *)((u8 *)(var_s1) + 0)) = 1.0f;
-            temp_f0 = (f32) (*(s32 (**)())0x101970)();
+            temp_f0 = (f32) ((s32 (*)())*(s32 *)0x101970)();
             (*(f32 *)((u8 *)(var_s1) + 0x14)) = 40.0f;
             (*(f32 *)((u8 *)(var_s1) + 0x10)) = (f32) (fparg0 + (((temp_f0 * 0.000030517578f) - 0.5f) * 20.0f));
             temp_f0_2 = (f32) (*(s32 (**)())0x101970)();
@@ -60,7 +60,7 @@ block_11:
             (*(s32 *)((u8 *)(var_s1) + 0xC)) = 0;
             (*(f32 *)((u8 *)(var_s1) + 0)) = 1.0f;
             (*(f32 *)((u8 *)(var_s1) + 4)) = 100.0f;
-            temp_f0_3 = (f32) (*(s32 (**)())0x101970)() * 0.000030517578f;
+            temp_f0_3 = (f32) ((s32 (*)())*(s32 *)0x101970)() * 0.000030517578f;
             (*(f32 *)((u8 *)(var_s1) + 0x14)) = 80.0f;
             (*(f32 *)((u8 *)(var_s1) + 0x10)) = (f32) (fparg0 + ((temp_f0_3 - 0.5f) * 20.0f));
             temp_f0_4 = (f32) (*(s32 (**)())0x101970)();

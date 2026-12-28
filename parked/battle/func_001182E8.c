@@ -1,4 +1,4 @@
-/* Parked: score 230. */
+/* Parked: score 210. */
 #include "common.h"
 
 typedef struct Root001182E8 {
@@ -51,7 +51,7 @@ void func_001182E8(Unit001182E8 *unit) {
         *p = 0.0f;
     } else {
         ((void (*)(s32, f32)) *(s32 *)0x100970)(motion, unit->frame);
-        ((void (*)(void)) *(s32 *)0x10087C)();
+        ((s32 (*)(void)) *(s32 *)0x10087C)();
         ((void (*)(s32)) *(s32 *)0x100A98)(0);
         ((void (*)(s32, f32, f32, f32)) *(s32 *)0x100A74)(0, unit->x, unit->y, unit->z);
         ((void (*)(s32, s32, s32, s32)) *(s32 *)0x100920)(0, unit->rx, unit->ry, unit->rz);

@@ -1,4 +1,4 @@
-/* Parked: score 3705. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 3375. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
 
 extern s32 __fixunssfsi(f32);
@@ -27,11 +27,11 @@ void func_0012D358(void *arg0) {
     temp_s3 = ((*(u32 *)((u8 *)(arg0) + 0)) * 0x10) + &D_16E9D8;
     if (!((*(f32 *)((u8 *)(arg0) + 0xC)) <= 0.0f)) {
         if (!((*(f32 *)((u8 *)(temp_s3) + 8)) < 0.2f)) {
-            (*(s32 (**)())0x10066C)();
-            (*(s32 (**)())0x100588)(0, 8);
-            (*(s32 (**)())0x100588)(1, 0xA);
-            (*(s32 (**)())0x100A14)(&D_00161AC0);
-            (*(s32 (**)())0x100884)(1);
+            (*(void (**)())0x10066C)();
+            (*(void (**)())0x100588)(0, 8);
+            (*(void (**)())0x100588)(1, 0xA);
+            (*(void (**)())0x100A14)(&D_00161AC0);
+            (*(void (**)())0x100884)(1);
             temp_f1 = (*(f32 *)((u8 *)(temp_s3) + 8));
             if (temp_f1 < 0.4f) {
                 var_f0 = (temp_f1 - 0.2f) * 5.0f;
@@ -43,9 +43,9 @@ void func_0012D358(void *arg0) {
                 var_f12 = (1.0f - temp_f1) * 5.0f;
                 var_f0 = temp_f0 * 4.27819e9f;
 block_6:
-                (*(s32 (**)())0x1009F4)(0x11, (__fixunssfsi(var_f0 * var_f12) & 0xFF000000) | 0xFFFFFF);
+                (*(void (**)())0x1009F4)(0x11, (__fixunssfsi(var_f0 * var_f12) & 0xFF000000) | 0xFFFFFF);
             } else {
-                (*(s32 (**)())0x1009F4)(0x11, (__fixunssfsi(temp_f0 * 4.27819e9f) & 0xFF000000) | 0xFFFFFF);
+                (*(void (**)())0x1009F4)(0x11, (__fixunssfsi(temp_f0 * 4.27819e9f) & 0xFF000000) | 0xFFFFFF);
             }
             temp_s1 = UnitPartPosition((*(u32 *)((u8 *)(arg0) + 0)), 1);
             (*(s32 *)(sp + 0xC)) = 0;
@@ -86,8 +86,8 @@ block_6:
                 func_001191E8(sp, &D_00165D50, (*(f32 *)((u8 *)(temp_s1) + 0)), (*(f32 *)((u8 *)(temp_s1) + 4)), (*(f32 *)((u8 *)(temp_s1) + 8)), 0.0f);
                 (*(s32 *)(sp + 0x8)) += 0x2492;
             } while (var_s0_2 >= 0);
-            (*(s32 (**)())0x100880)();
-            (*(s32 (**)())0x100588)(0, 8);
+            (*(void (**)())0x100880)();
+            (*(void (**)())0x100588)(0, 8);
             temp_a2 = *(s32 *)0x100588;
             temp_a2(1, 6, temp_a2);
             (*(s32 (**)())0x100670)();

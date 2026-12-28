@@ -1,4 +1,4 @@
-/* Parked: score 1485. Where a light aimed at an object points; prologue order and saved registers differ. */
+/* Parked: score 1355. Where a light aimed at an object points; prologue order and saved registers differ. */
 #include "common.h"
 
 typedef struct  {
@@ -82,6 +82,6 @@ void func_0012A910(Object0012A910 *object, Light0012A910 *light) {
     direction[0] = object->x;
     direction[1] = (object->y + top) + 300.0f;
     direction[2] = object->z;
-    ((void (*)()) (*((s32 *) 0x100AA4)))(direction, chunk);
+    ((s32 (*)()) (*((s32 *) 0x100AA4)))(direction, chunk);
     light->pitch = (s32) ((((f32 (*)(f32)) (*((s32 *) 0x101904)))(direction[1]) * 65536.0) / 6.283184);
 }

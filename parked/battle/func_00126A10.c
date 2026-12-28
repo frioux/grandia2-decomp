@@ -1,4 +1,4 @@
-/* Parked: score 7250. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 7230. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
 
 extern s32 __divdf3(s32, s64);
@@ -144,7 +144,7 @@ block_23:
             (*(f32 *)((u8 *)(&D_00165738) + 4)) = temp_f20_4;
         } else {
             func_0010E170(sp, 500.0f, 640.0f, 480.0f, 320.0f, (*(f32 *)((u8 *)(&D_00165C88) + 0x20)) + 240.0f);
-            (*(s32 (**)())0x10095C)(&D_00165738);
+            (*(void (**)())0x10095C)(&D_00165738);
             if (D_00161898 != 0) {
                 if ((*(f32 *)((u8 *)(&D_00165C88) + 0x28)) < 0.0f) {
                     (*(s32 (**)())0x1015C8)(D_00161898, (*(f32 *)((u8 *)(&D_00165C88) + 0x24)), (*(f32 *)((u8 *)(&D_00165C88) + 0x28)) + (*(f32 *)((u8 *)(&D_00165C88) + 0x1C)));

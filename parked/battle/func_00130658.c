@@ -1,4 +1,4 @@
-/* Parked: score 15585. m2c's draft made to compile; not worked over yet. */
+/* Parked: score 15400. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
 
 extern void BattleFree(s32);
@@ -80,7 +80,7 @@ void func_00130658(void) {
             var_fp = 0;
             temp_s7 = func_0010F410(((*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)) + 1) << 5);
             (*(s32 (**)())0x10087C)();
-            (*(s32 (**)())0x100A98)(0);
+            (*(void (**)())0x100A98)(0);
             temp_a0 = *(f32 (**)())0x100A4C;
             temp_v0 = ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) * 0x18) + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC));
             temp_f0 = (*(f32 *)((u8 *)(s32)(temp_v0) + 0x14));
@@ -90,7 +90,7 @@ void func_00130658(void) {
                 temp_v0_2 = ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) * 0x18) + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC));
                 sp20 = __fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a0_2(temp_a0_2, (*(f32 *)((u8 *)(s32)(temp_v0_2) + 0xC)), (*(f32 *)((u8 *)(s32)(temp_v0_2) + 0x14)))), 0x81E0 << 0x2F), D_00167E90));
             }
-            (*(s32 (**)())0x100924)(0, sp20);
+            (*(void (**)())0x100924)(0, sp20);
             temp_a0_3 = *(f32 (**)())0x101904;
             (*(s32 (**)())0x10091C)(0, __fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a0_3(temp_a0_3, (*(f32 *)((u8 *)(s32)((((*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) * 0x18) + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC)))) + 0x10)))), 0x81E0 << 0x2F), D_00167E98)));
             temp_s3 = (*(u32 *)((u8 *)(s32)(temp_s1) + 0x28));
@@ -123,7 +123,7 @@ loop_8:
             if ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x18)) > 1) {
                 do {
                     (*(s32 (**)())0x10087C)();
-                    (*(s32 (**)())0x100A98)(0);
+                    (*(void (**)())0x100A98)(0);
                     var_v1 = (*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) - var_s6;
                     if (var_v1 < 0) {
                         var_v1 += (*(s32 *)((u8 *)(s32)(temp_s1) + 0x14));
@@ -183,7 +183,7 @@ loop_19:
                     }
                     var_s6 = var_s3;
                     (*(s32 (**)())0x10080C)((f32 *) var_a0_2, var_a1);
-                    (*(s32 (**)())0x1005F8)(temp_s7, ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)) + 1) * 2);
+                    (*(void (**)())0x1005F8)(temp_s7, ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)) + 1) * 2);
                 } while (var_s6 < (*(s32 *)((u8 *)(s32)(temp_s1) + 0x18)));
             }
             BattleFree(temp_s7);
