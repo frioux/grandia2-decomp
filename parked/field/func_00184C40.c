@@ -1,4 +1,4 @@
-/* PARKED at score 2910: register allocation and instruction order differ. */
+/* PARKED at score 2755: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -101,6 +101,9 @@ void func_00184C40(u8 mode) {
                 if (gFieldPad->pressed & 0x80) {
                     D_00236B30++;
                 }
+                do {
+                }
+                while (0);
                 if (D_00236B30 >= 0x161) {
                     D_00236B30 = 0x15F;
                 }
@@ -166,12 +169,15 @@ void func_00184C40(u8 mode) {
         for (i = 0; i < 22; i++) {
             s = lines[i];
             for (j = 0; j < 8; j++) {
-                s8 c = p[j];
-                s32 high = ((u8) c) >> 4;
+                u8 c = p[j];
+                s32 high = c >> 4;
                 s32 low = c & 0xF;
                 *(s++) = ' ';
                 *(s++) = (high >= 10) ? (high + 0x37) : (high + '0');
-                *(s++) = (low >= 10) ? (low + 0x37) : (low + '0');
+                do {
+                    *(s++) = (low >= 10) ? (low + 0x37) : (low + '0');
+                }
+                while (0);
             }
             *(s++) = ' ';
             for (j = 0; j < 8; j++) {

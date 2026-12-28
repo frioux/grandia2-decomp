@@ -1,4 +1,4 @@
-/* PARKED at score 426: register allocation and instruction order differ. */
+/* PARKED at score 275: register allocation and instruction order differ. */
 #include "common.h"
 
 typedef struct  {
@@ -61,15 +61,12 @@ void DebugCharacterMovePage(void) {
         return;
     }
     if (D_00236C60 == 0) {
-        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F608, 0);
-        do {
-            move = &D_00236C68;
-        }
-        while (0);
-        character = func_001D5238(move->id);
+        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F608);
+        move = &D_00236C68;
+        character = func_001D5238(move);
         found = character != ((void *) 0);
     } else {
-        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F620, 0);
+        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F620);
         move = &D_00236C78;
         do {
             object = func_0020D248(move->id);
@@ -115,9 +112,9 @@ void DebugCharacterMovePage(void) {
         points[5][0] = move->pos[0];
         points[5][1] = move->pos[1];
         points[5][2] = move->pos[2] - 200;
-        colors[0] = (colors[1] = 0xFFFF0000);
-        colors[2] = (colors[3] = 0xFF00FF00);
-        colors[4] = (colors[5] = 0xFF0000FF);
+        colors[1] = (colors[0] = 0xFFFF0000);
+        colors[3] = (colors[2] = 0xFF00FF00);
+        colors[5] = (colors[4] = 0xFF0000FF);
         ((s32 (*)(Lines *, s32, s32)) (*((s32 *) 0x1005D8)))(&lines, 3, 0);
     }
     if (gFieldPad->held & 0x200) {
@@ -133,7 +130,7 @@ void DebugCharacterMovePage(void) {
                 D_00236C5E = 5;
             }
         }
-        switch (D_00236C5E - 5) {
+        switch ((s16) (D_00236C5E - 5)) {
             case 0:
                 if (gFieldPad->pressed & 0xC0) {
                 D_00236C60 += 1;
