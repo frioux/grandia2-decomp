@@ -1,4 +1,3 @@
-/* score 3535 (5948 bytes, disc 5980); o0.py's reading, not yet hand-finished */
 #include "common.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
@@ -94,8 +93,8 @@ void func_01810878(s32 a0, s32 a1) {
             *(*(s16 **)&v40)++ = v48;
             *(*(s16 **)&v40)++ = (vC * 16);
             *(*(s16 **)&v40)++ = (v48 + 64);
-            *(*(s32 **)&v44)++ = 0xffffffff;
-            *(*(s32 **)&v44)++ = 0xffffffff;
+            *(*(u32 **)&v44)++ = 0xffffffff;
+            *(*(u32 **)&v44)++ = 0xffffffff;
             vC = (vC + 1);
         }
         v44 = v10[0];
