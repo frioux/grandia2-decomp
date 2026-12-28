@@ -48,5 +48,5 @@ s32 func_00294BD8(void) {
         while (0);
     }
     D_011465C8 = 0xB;
-    return sceSifCallRpc(&D_011465A0, 1, 1, (void *) 0, 0, (void *) 0, 0, _sceCdGenericCallback, &D_011465C8) > (u16)(-1);
+    return sceSifCallRpc(&D_011465A0, 1, 1, (void *) 0, 0, (void *) 0, 0, _sceCdGenericCallback, &D_011465C8) > (-1);
 }
