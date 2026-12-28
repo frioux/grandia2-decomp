@@ -61,13 +61,7 @@ extern u8 D_00164F74[];
 extern Item00131708 *gItems;
 extern s32 gSpecialBattle;
 
-//{
 #define RandF() ((f32) (*(s32 (**)(void)) 0x101970)() * 0.000030517578125f)
-//|
-#define RandF() ((*(s32 (**)(void)) 0x101970)() * 0.000030517578125f)
-//|
-#define RandF() ((f32) (*(s32 (**)(void)) 0x101970)() / 32768.0f)
-//}
 
 void func_00131708(void) {
     f32 rate[2];
@@ -111,12 +105,7 @@ void func_00131708(void) {
         }
     }
     base = bonus - 120;
-//{
     for (i = 4, unit = &D_00161B18_[4]; i < 12; i++, unit++) {
-//|
-    for (i = 4; i < 12; i++) {
-        unit = &D_00161B18_[i];
-//}
         unit->drop = 0;
         if (unit->state > 0) {
             stats = unit->stats;
@@ -172,19 +161,9 @@ void func_00131708(void) {
             } else {
                 rate[0] = stats->chance[0] + bonus;
             }
-//{
             if (stats->item[1] != 0 && RandF() * 99.9f < rate[1]) {
-//|
-            if (stats->item[1] != 0 && rate[1] > RandF() * 99.9f) {
-//|
-            if (stats->item[1] != 0 && RandF() * 99.9f <= rate[1] - 0.0f) {
-//}
                 unit->drop = stats->item[1];
-//{
             } else if (stats->item[0] != 0 && RandF() * 99.9f < rate[0]) {
-//|
-            } else if (stats->item[0] != 0 && rate[0] > RandF() * 99.9f) {
-//}
                 unit->drop = stats->item[0];
             } else {
                 if (stats->money >= D_16F660.high) {
@@ -193,14 +172,8 @@ void func_00131708(void) {
                     unit->drop = 1;
                 }
                 if (stats->money > 0) {
-//{
                     r = RandF();
                     if (r < 0.01f) {
-//|
-                    f32 r2 = RandF();
-                    r = r2;
-                    if (r < 0.01f) {
-//}
                         unit->drop += 0x20000;
                     } else if (r < 0.05f) {
                         unit->drop += 0x10000;
