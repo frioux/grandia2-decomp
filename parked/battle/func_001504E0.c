@@ -83,14 +83,18 @@ extern void func_0012F5B8(s32);
 extern void func_001332E0(s32);
 extern void func_00117848(s32, s32, s32, s32);
 
-inline static void SetMotion(Actor *actor, Motion *motion, s32 flags) {
+static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
-    actor->unk30 = flags;
-    actor->frame = 0.0f;
-    actor->motion = motion;
+
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
     actor->unk34 = flags;
-    actor->last = 0.0f;
-    actor->end = ((f32) frames) - 1.0f;
+    actor->unk30 = flags;
+    actor->last = start;
+    actor->frame = start;
+    actor->motion = motion;
+    actor->end = (f32)frames - 1.0f;
 }
 
 void func_001504E0(Actor *actor) {
@@ -105,11 +109,11 @@ void func_001504E0(Actor *actor) {
         } else {
             if (actor->sub == 0) {
                 actor->rate = 0.0055555557f;
-                SetMotion(actor, data->start, data->startArg);
+                SetMotion(actor, data->start, data->startArg, 0.0f);
                 actor->sub++;
             } else
                 if ((actor->frame == actor->last) && (actor->motion == data->start)) {
-                SetMotion(actor, data->wait, data->waitArg);
+                SetMotion(actor, data->wait, data->waitArg, 0.0f);
             }
             func_0010C1B0(actor);
             if (actor->charge <= 0.0f) {
@@ -145,7 +149,7 @@ void func_001504E0(Actor *actor) {
             switch (actor->sub) {
             case 0:
                 VoicePlayStored();
-                SetMotion(actor, data->charge, data->chargeArg);
+                SetMotion(actor, data->charge, data->chargeArg, 0.0f);
                 actor->timer = 0;
                 actor->sub++;
                 actor->goal.y = 0;

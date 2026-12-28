@@ -64,8 +64,7 @@ typedef struct  {
     u8 unk124[0x130];
 } Actor;
 extern Actor D_00161B18[];
-extern double D_0016BFC8;
-extern volatile double D_0016BFD0;
+extern volatile double 6.283184;
 extern s32 func_00158A78(Actor *);
 extern void *func_0010F410(s32);
 extern void func_0010C1B0(Actor *);
@@ -114,7 +113,7 @@ void func_00159168(Actor *actor) {
             actor->unk30 = old;
             EffectLoad(actor->move, actor, frame);
             if (actor->target != actor->index) {
-                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))(target->position.x - actor->position.x, target->position.z - actor->position.z) * 65536.0) / D_0016BFC8);
+                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))(target->position.x - actor->position.x, target->position.z - actor->position.z) * 65536.0) / 6.283184);
             }
             actor->step++;
         }
@@ -131,7 +130,7 @@ void func_00159168(Actor *actor) {
                 actor->unk34 = 0;
                 actor->last = actor->end;
                 if (actor->target != actor->index) {
-                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))(target->position.x - actor->position.x, target->position.z - actor->position.z) * 65536.0) / D_0016BFD0);
+                actor->angle = (s32) ((((f32 (*)(f32, f32)) (*((s32 *) 0x10190C)))(target->position.x - actor->position.x, target->position.z - actor->position.z) * 65536.0) / 6.283184);
             }
                 actor->step++;
             case 1:

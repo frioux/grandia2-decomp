@@ -64,11 +64,14 @@ extern void func_0011A2C8(Actor *, s32);
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
 
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
+    actor->unk34 = flags;
     actor->unk30 = flags;
+    actor->last = start;
     actor->frame = start;
     actor->motion = motion;
-    actor->unk34 = flags;
-    actor->last = start;
     actor->end = (f32)frames - 1.0f;
 }
 
