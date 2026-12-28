@@ -18,7 +18,7 @@ typedef struct {
     s32 unk20[4];
 } TextRender;
 
-void func_001926C8(s32 slot, u8 face);
+void MsgPortraitUpload(s32 slot, u8 face);
 s32 func_00193500(s32 face, char *name);
 void func_0019FBF8(TextRender *render, s32 length);
 
@@ -78,9 +78,9 @@ void MsgPortraitShow(u16 index, u8 face, u8 side) {
             gPortraits[index].loaded++;
         }
         if (gPortraits[index].loaded == 1) {
-            func_001926C8(index * 2 | 1, face);
+            MsgPortraitUpload(index * 2 | 1, face);
         } else {
-            func_001926C8(index * 2, face);
+            MsgPortraitUpload(index * 2, face);
         }
     } else {
         gPortraits[index].face = 0xFF;

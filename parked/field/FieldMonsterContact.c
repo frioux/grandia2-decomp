@@ -46,7 +46,7 @@ typedef struct {
     Body *body;
 } Member;
 
-extern s32 func_00192360(s32);
+extern s32 ScriptFlagTest(s32);
 extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
 extern Monster *func_001D51C8(s32);
@@ -67,7 +67,7 @@ void FieldMonsterContact(void) {
     s32 i;
     s32 j;
 
-    if (D_00239358 == 0 || func_002075C0(0x19, 0, 1) != 0 || func_00192360(0x8F0) == 1 || func_002074E8() == 1) {
+    if (D_00239358 == 0 || func_002075C0(0x19, 0, 1) != 0 || ScriptFlagTest(0x8F0) == 1 || func_002074E8() == 1) {
         return;
     }
     count = func_001D3E08();

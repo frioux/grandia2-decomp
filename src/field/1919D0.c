@@ -47,8 +47,8 @@ extern u16 D_00236E0E; /* that message's id */
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void func_00191D40(void);
-void func_00191D70(void);
+void MsgFrameUpdate(void);
+void MsgFrameDraw(void);
 
 void MsgTick(void) {
     f32 unk0;
@@ -85,8 +85,8 @@ void MsgTick(void) {
             D_00236E0E = gMsg.id;
         }
     }
-    func_00191D40();
-    func_00191D70();
+    MsgFrameUpdate();
+    MsgFrameDraw();
     if (func_002220D8() != 0) {
         (*(s32 (**)(void))0x100670)();
     }

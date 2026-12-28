@@ -3,7 +3,7 @@
 
 extern s32 D_00236E28;
 
-void func_001920E8(s32 arg0, s32 arg1, u32 arg2) {
+void ScriptVarAdd(s32 arg0, s32 arg1, u32 arg2) {
     s32 temp_a0;
     s32 temp_t0;
     u8 *temp_a0_3;
@@ -48,7 +48,7 @@ void ScriptVarWrite(u8 width, u16 offset, u32 value);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 
 /* A script's variable command: a u16 of operation (top 3 bits) and offset,
- * then an operand of `width`'s size. 0 writes, 1 is func_001920E8, the rest
+ * then an operand of `width`'s size. 0 writes, 1 is ScriptVarAdd, the rest
  * compare and are skipped once the condition is false. */
 u8 *MsgVarCommand(u8 *p, s8 width) {
     u16 word;
@@ -77,7 +77,7 @@ u8 *MsgVarCommand(u8 *p, s8 width) {
         ScriptVarWrite(width, offset, value);
         break;
     case 1:
-        ((void (*)(u8, u16, u32))func_001920E8)(width, offset, value);
+        ((void (*)(u8, u16, u32))ScriptVarAdd)(width, offset, value);
         break;
     default:
         if (D_00236DFD == 1) {

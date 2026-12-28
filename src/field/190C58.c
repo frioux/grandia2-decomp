@@ -44,8 +44,8 @@ extern u16 D_00236E0E; /* that message's id */
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void func_00191D40(void);
-void func_00191D70(void);
+void MsgFrameUpdate(void);
+void MsgFrameDraw(void);
 
 typedef struct {
     u8 pad0[8];
@@ -104,7 +104,7 @@ void DebugIconPage(void) {
         DebugPrintf(0x2000A, STR_0023FB70, x, y, z);
     }
 }
-s32 func_00190FB0(char *name, s32 mode, void *to) {
+s32 FileLoadByName(char *name, s32 mode, void *to) {
     union {
         s32 words[4];
         char bytes[16];

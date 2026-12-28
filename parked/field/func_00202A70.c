@@ -60,7 +60,7 @@ typedef struct Obj {
 } Obj;
 
 void *func_00202A00(s16);
-s32 func_00192360(s32, s32);
+s32 ScriptFlagTest(s32, s32);
 s32 func_001D3D98(void);
 void func_001CF490(s32, s32);
 
@@ -88,7 +88,7 @@ void func_00202A70(s32 kind, Obj *o, Src *src) {
         wait = (*(s32 (**)(void))0x101970)() % h->range0;
     }
     set->time = h->range1 != 0 ? wait + (*(s32 (**)(void))0x101970)() % h->range1 : wait;
-    if (set->flagId < 1000 && func_00192360(set->flagId + 0xF80, 1) != 0) {
+    if (set->flagId < 1000 && ScriptFlagTest(set->flagId + 0xF80, 1) != 0) {
         o->flags &= ~0x1000;
     }
     n = 0;

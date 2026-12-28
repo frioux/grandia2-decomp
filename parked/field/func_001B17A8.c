@@ -11,7 +11,7 @@
 #endif
 
 M2C_UNK DrawSprite2D(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32); /* extern */
-s32 func_00192360(M2C_UNK);                         /* extern */
+s32 ScriptFlagTest(M2C_UNK);                         /* extern */
 M2C_UNK func_001A4248(s32, M2C_UNK);                /* extern */
 M2C_UNK func_001A4E50(s32, s32);                    /* extern */
 M2C_UNK func_001A50D0(s8, u16, s32, s32 *);         /* extern */
@@ -193,7 +193,7 @@ void func_001B17A8(void) {
     switch (D_002397EC) {                           /* irregular */
     case 0x4000:
         func_001BBC70(&D_00237D18, 5, sp2C + 24.0f, sp30 + 1.0f);
-        if (func_00192360(0x8DF) != 0) {
+        if (ScriptFlagTest(0x8DF) != 0) {
             spFA = -1;
             spF0 = sp2C + 24.0f + 0.0f;
             spF4 = sp30 + 48.0f;
@@ -222,7 +222,7 @@ void func_001B17A8(void) {
         spFA = 0;
         spF0 = M2C_FIELD(temp_s4, f32 *, 0xC);
         spF4 = M2C_FIELD(temp_s4, f32 *, 0x10);
-        if (func_00192360(0x8DF) != 0) {
+        if (ScriptFlagTest(0x8DF) != 0) {
             func_001B9518(&spF0, D_002373A0, sp184, M2C_FIELD(temp_s0_2, s8 *, 0x12));
         } else if (D_002373E4 & 2) {
             func_001B9518(&spF0, sp19C, sp184 + 4, M2C_FIELD(temp_s0_2, s8 *, 0x12));

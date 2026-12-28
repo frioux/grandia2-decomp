@@ -63,7 +63,7 @@ extern s32 D_002373A0[];
 extern Chara *D_0023A360;
 extern Party *D_0023A3A8;
 extern volatile s32 D_002378C0; /* the frame count */
-extern s32 func_00192360(s32 flag);
+extern s32 ScriptFlagTest(s32 flag);
 extern u32 func_001BEC90(f32 hue);
 extern void func_001BC248(Gradient *gradient);
 extern void func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
@@ -105,7 +105,7 @@ void func_001BD798(void) {
         sprite.tanim = &anim;
         sprite.p.x = panel->x + 0.0f;
         sprite.p.y = panel->y + 4.0f;
-        if (func_00192360(0x8DF) != 0) {
+        if (ScriptFlagTest(0x8DF) != 0) {
             anim.texid = 0;
         } else {
             anim.texid = index;

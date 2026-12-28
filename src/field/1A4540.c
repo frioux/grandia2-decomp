@@ -15,7 +15,7 @@ extern s32 D_002373A0[];
 extern s32 D_002373C0[];
 extern Party D_00239840;
 
-s32 func_00192360(s32 flag);
+s32 ScriptFlagTest(s32 flag);
 s32 ScriptVarRead(s32 kind, s32 index);
 Member *func_001CEE38(s32 index);
 
@@ -25,7 +25,7 @@ void func_001A4540(void) {
     Member *member;
 
     D_0023739C = 0;
-    if (func_00192360(0x8DF)) {
+    if (ScriptFlagTest(0x8DF)) {
         D_002373A0[D_0023739C] = ScriptVarRead(0, 0x11C) + 6;
         D_002373C0[D_0023739C] = 0;
         D_0023739C++;
@@ -36,7 +36,7 @@ void func_001A4540(void) {
         member = func_001CEE38(i);
         if (member != NULL) {
             seen++;
-            if (!func_00192360((u16)(member->id + 0x84F))) {
+            if (!ScriptFlagTest((u16)(member->id + 0x84F))) {
                 D_002373A0[D_0023739C] = member->id - 1;
                 if (member->id == 7) {
                     D_002373C0[D_0023739C] = 3;

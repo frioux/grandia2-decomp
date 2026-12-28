@@ -114,7 +114,7 @@ extern void FieldPlaceAtEntry(void);
 extern s32 MsgRequest(s32, s32);
 extern s32 MsgRunBuiltin(void);
 extern void SndReleaseAll(void);
-extern s32 func_00192308(s32, s32);
+extern s32 ScriptFlagSet(s32, s32);
 extern void func_0019CA20(void);
 extern void SndFadeOutSlots(void);
 extern s32 func_001A2D20(u8);
@@ -151,7 +151,7 @@ s32 FieldStateMapChange(void) {
 
     switch (D_00239428) {
     case 0:
-        func_00192308(0x8C5, 0);
+        ScriptFlagSet(0x8C5, 0);
         func_00207618(0x1A, 7, 4);
         SndFadeOutSlots();
         D_00239810 = 0;
@@ -268,7 +268,7 @@ extern s32 D_0023943C;
 s32 FieldStateMapChange1000(void) {
     switch (D_00239434) {
     case 0:
-        func_00192308(0x8C5, 0);
+        ScriptFlagSet(0x8C5, 0);
         func_00207618(0x1A, 7, 4);
         SndFadeOutSlots();
         FieldMapUnload();

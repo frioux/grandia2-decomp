@@ -13,7 +13,7 @@ typedef struct {
 
 extern MsgCursor D_00236DB0;
 
-void func_001957F8(s8 value) {
+void MsgSetColor(s8 value) {
     D_00236DF9 = value;
 }
 
@@ -45,12 +45,12 @@ extern u8 *D_0023A358; /* the game's save data */
 
 void MsgReset(void);
 void MsgPlaySound(s32 sound);
-void func_00191D90(void);
-void func_001956E8(s32 arg);
+void MsgBufferAlloc(void);
+void MsgTextClear(s32 arg);
 void TextMeasure(u8 *text, u32 *width, s32 length);
 
 /* Builds and runs a choice of up to three items. */
-void func_00195828(s16 item0, s16 item1, s16 item2) {
+void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     s32 length[3];
     s32 count[3];
     u32 width[4];
@@ -80,7 +80,7 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     text[0][0] = 0x22;
     count[0] = 1;
     if ((D_00236CC0.id & 0xF000) == 0xE000) {
-        func_001956E8(2);
+        MsgTextClear(2);
         D_00236CC0.id = 0xFFFF;
         D_00236CE8.state = 0xFF;
         D_00236EA4 = 0;
@@ -124,7 +124,7 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     TextMeasure((u8 *) label, &width[3], 11);
     offset = 5;
     size |= width[3];
-    func_00191D90();
+    MsgBufferAlloc();
     ((void *(*)(void *, s32, s32)) (*((s32 *) 0x10199C)))(D_00236E20, 0, 0x400);
     ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(D_00236E20, &head, 2);
     ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(D_00236E20 + 2, &size, 2);

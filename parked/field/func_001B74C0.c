@@ -69,7 +69,7 @@ extern s32 D_00239424;
 extern f32 D_00246A7C;
 extern f32 D_002373EC;
 extern f32 D_002373F0;
-extern s32 func_00192360(s32 flag);
+extern s32 ScriptFlagTest(s32 flag);
 extern s32 FieldGetState(void);
 extern s32 func_001FCDE8(void);
 extern Camera *func_001FCDD8(void);
@@ -97,11 +97,11 @@ s32 func_001B74C0(void) {
     s32 turn;
     s32 i;
     Actor *actor;
-    if ((func_00192360(0x8C5) || (FieldGetState() != 2)) || gFieldMenuOpen) {
+    if ((ScriptFlagTest(0x8C5) || (FieldGetState() != 2)) || gFieldMenuOpen) {
         D_00236EA4 = 0;
         return -1;
     }
-    if ((((gFieldShopOpen || (func_001FCDE8() == 1)) || func_00192360(0x8F3)) || func_00192360(0x8F0)) || func_00192360(0x8F7)) {
+    if ((((gFieldShopOpen || (func_001FCDE8() == 1)) || ScriptFlagTest(0x8F3)) || ScriptFlagTest(0x8F0)) || ScriptFlagTest(0x8F7)) {
         return -1;
     }
     if ((D_00236CC0 != 0xFFFF) && ((D_00236CC0 & 0xF000) != 0xE000)) {
@@ -147,7 +147,7 @@ s32 func_001B74C0(void) {
                 if (D_0023A358->place >= D_002373F8.count) {
                     D_0023A358->place = 0;
                 }
-                if (!func_00192360((u16) (D_0023A358->place + 0x860))) {
+                if (!ScriptFlagTest((u16) (D_0023A358->place + 0x860))) {
                     break;
                 }
             }
@@ -221,7 +221,7 @@ s32 func_001B74C0(void) {
         if (i >= D_002373F8.count) {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 6, -16.0f, 0x21);
         } else
-            if (func_00192360((u16) (i + 0x860))) {
+            if (ScriptFlagTest((u16) (i + 0x860))) {
             ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 6, -16.0f, 0x21);
         } else
             if (i == D_0023A358->place) {

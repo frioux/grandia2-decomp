@@ -71,7 +71,7 @@ extern s8 D_002425C8[];
 extern Offsets D_002425D0;
 extern s32 D_002378C0;
 extern void *D_00238264;
-extern s32 func_00192360(s32 flag);
+extern s32 ScriptFlagTest(s32 flag);
 extern void DrawQuadTexture(Quad *quad);
 extern void DrawSpriteScaled(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 
@@ -144,7 +144,7 @@ void func_001C0A18(void) {
             D_00237938.at.y = pos.y;
         }
     }
-    if (func_00192360(0x8DF)) {
+    if (ScriptFlagTest(0x8DF)) {
         sprite.sx = (sprite.sy = 1.0f);
         for (n = 0; n < 8; n++) {
             s32 angle;

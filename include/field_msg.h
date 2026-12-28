@@ -186,7 +186,7 @@ extern MsgPortrait D_00236D10[MSG_PORTRAITS];
 #define gWin D_00236CE8
 #define gChannels D_00236D28
 
-s32 func_00192360(s32 flag); /* MsgTestFlag */
+s32 ScriptFlagTest(s32 flag);
 SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);

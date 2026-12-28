@@ -31,7 +31,7 @@ s32 DebugGetMode(void);
 void func_00188B48(void);
 void func_00188BF8(void);
 void func_00188C38(void);
-s32 func_00192360(s32 flag);
+s32 ScriptFlagTest(s32 flag);
 void SndRestoreEmitters(void);
 s32 func_001A1880(void);
 s32 func_001A1CC8(void);
@@ -103,7 +103,7 @@ void func_001AAC68(void) {
                 func_001A3E50(0);
                 gFieldMenuOpen = 0;
                 D_002397EC = 0xFFFF;
-                if (func_00192360(0x8DF) == 0) {
+                if (ScriptFlagTest(0x8DF) == 0) {
                     SndRestoreEmitters();
                 }
             }

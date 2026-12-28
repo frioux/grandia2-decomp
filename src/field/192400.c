@@ -4,10 +4,10 @@ extern s32 D_0023A358;
 extern u8 D_00236DFD; /* the script's condition */
 
 u8 *MsgReadU16(u8 *p, u16 *value);
-void func_00192308(s32 flag, s32 value); /* writes a game flag */
-s32 func_00192360(s32 flag);             /* reads one */
+void ScriptFlagSet(s32 flag, s32 value); /* writes a game flag */
+s32 ScriptFlagTest(s32 flag);             /* reads one */
 
-s32 func_00192400(s32 arg0) {
+s32 SaveFlagTest(s32 arg0) {
     u32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;
@@ -26,14 +26,14 @@ u8 *ScriptFlagOp(u8 *p) {
     op >>= 13;
     switch (op) {
     case 0:
-        func_00192308(flag, 0);
+        ScriptFlagSet(flag, 0);
         break;
     case 1:
-        func_00192308(flag, 1);
+        ScriptFlagSet(flag, 1);
         break;
     case 2: /* condition and not flag */
         if (D_00236DFD == 1) {
-            if (func_00192360(flag)) {
+            if (ScriptFlagTest(flag)) {
                 D_00236DFD = 0;
             } else {
                 D_00236DFD = 1;
@@ -42,7 +42,7 @@ u8 *ScriptFlagOp(u8 *p) {
         break;
     case 3: /* condition and flag */
         if (D_00236DFD == 1) {
-            if (func_00192360(flag)) {
+            if (ScriptFlagTest(flag)) {
                 D_00236DFD = 1;
             } else {
                 D_00236DFD = 0;
@@ -50,7 +50,7 @@ u8 *ScriptFlagOp(u8 *p) {
         }
         break;
     case 4:
-        func_00192360(flag);
+        ScriptFlagTest(flag);
         break;
     }
     return p;

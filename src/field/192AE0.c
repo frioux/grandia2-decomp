@@ -19,7 +19,7 @@ void MsgPageDismiss(void) {
     s32 unused[2];
     s32 i;
 
-    if (func_00192360(0x8D8) != 0) {
+    if (ScriptFlagTest(0x8D8) != 0) {
         if (gWin.flags & WIN_PAGE_DONE) {
             if (gWin.flags & WIN_CLOSING) {
                 gWin.flags = 0;

@@ -26,7 +26,7 @@ extern S204C30Slot *D_002395B4;
 extern s32 D_002395C4;
 extern s32 D_0024738C;
 extern S204C30Info *func_00204360();
-extern void func_00192308(s32, s32);
+extern void ScriptFlagSet(s32, s32);
 extern void func_00204E70(u8, char *);
 
 void func_00204C30(s32 slot, s32 file) {
@@ -34,24 +34,24 @@ void func_00204C30(s32 slot, s32 file) {
     S204C30Info *info;
     D_0024738C++;
     info = func_00204360(slot);
-    func_00192308(0x8D0, 0);
+    ScriptFlagSet(0x8D0, 0);
     switch (D_002395C4) {
         case 2:
-            func_00192308(0x8D0, 1);
+            ScriptFlagSet(0x8D0, 1);
             break;
         case 3:
-            func_00192308(0x8D0, 1);
+            ScriptFlagSet(0x8D0, 1);
             break;
         case 4:
-            func_00192308(0x8D0, 1);
+            ScriptFlagSet(0x8D0, 1);
             break;
         case 5:
-            func_00192308(0x8D0, 1);
+            ScriptFlagSet(0x8D0, 1);
             break;
         case 6:
             break;
         case 7:
-            func_00192308(0x8D0, 1);
+            ScriptFlagSet(0x8D0, 1);
             break;
     }
     switch (D_002395C4) {

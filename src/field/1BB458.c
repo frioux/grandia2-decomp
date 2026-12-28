@@ -23,10 +23,10 @@ void func_001BB458(void) {
     if (gBoxes[0].kind == 0xFF && gBoxes[1].kind == gBoxes[0].kind) {
         return;
     }
-    if (func_00192360(0x8F2) != 0) {
+    if (ScriptFlagTest(0x8F2) != 0) {
         return;
     }
-    if (func_00192360(0x8D8) != 0) {
+    if (ScriptFlagTest(0x8D8) != 0) {
         return;
     }
     if (!(gWin.flags & WIN_PAGE_DONE)) {

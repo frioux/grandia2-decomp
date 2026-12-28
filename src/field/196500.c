@@ -12,7 +12,7 @@ typedef struct {
 extern Code3 D_0023FD08;
 extern Code3 D_0023FD10;
 
-void func_00191D90(void);
+void MsgBufferAlloc(void);
 void MsgReset(void);
 
 /* Runs a built-in message (id 0x1FFF) with D_0023982C (likely a sound) in it,
@@ -33,7 +33,7 @@ void MsgRunBuiltin(void) {
         return;
     }
     if (D_0023982C != handle) {
-        func_00191D90();
+        MsgBufferAlloc();
         sysMemset(D_00236E20, 0, 0x400);
         sysMemcpy(D_00236E20, &start, 3);
         sysMemcpy(D_00236E20 + 3, &D_0023982C, 2);

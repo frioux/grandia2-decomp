@@ -79,8 +79,8 @@ void MsgNewLine(void);
 void MsgSystemBox(void);
 void MsgNextSpeaker();
 void MsgArrowShow(u16 kind, u16 where);
-void func_001925E8(s32 value);
-void func_00192600(s32 value);
+void SaveWordAdd(s32 value);
+void SaveWordSub(s32 value);
 void func_00193978(void);
 void func_001952A0(void);
 u8 *func_001953A0(u8 *p);
@@ -205,10 +205,10 @@ void MsgPageCode(u8 code, u16 next) {
             SaveWordToVar();
             break;
         case 1:
-            func_001925E8(number[0]);
+            SaveWordAdd(number[0]);
             break;
         case 2:
-            func_00192600(number[0]);
+            SaveWordSub(number[0]);
             break;
         case 3: {
             s32 i;
@@ -410,7 +410,7 @@ void MsgPageCode(u8 code, u16 next) {
 
             p = MsgReadU16(p, &value[0]);
             sdGetStatus(gChannels[arg[0]].handle, &stream);
-            if (func_00192360(0x8CA)) {
+            if (ScriptFlagTest(0x8CA)) {
                 if (!((f32)(stream.position * 1.2) < value[0])) {
                     break;
                 }

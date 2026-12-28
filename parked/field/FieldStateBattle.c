@@ -54,8 +54,8 @@ extern void SndSetVolume(s32, s32, s32);
 extern s32 SndAlloc(s16);
 extern void SndPlay(s32, s32);
 extern void SndFree(s32);
-extern void func_00192308(u16, s32);
-extern s32 func_00192360(s32);
+extern void ScriptFlagSet(u16, s32);
+extern s32 ScriptFlagTest(s32);
 extern void SndLoadGroupBank(s32);
 extern void SndResumeAmbient(void);
 extern s32 SndAmbientTick(void);
@@ -205,7 +205,7 @@ void FieldStateBattle(void) {
                 return;
             }
         }
-        if (func_00192360(0x8F0) != 1 && func_00192360(0x8DF) != 1) {
+        if (ScriptFlagTest(0x8F0) != 1 && ScriptFlagTest(0x8DF) != 1) {
             func_001F7B78(0, 0x3C);
             func_001F7B78(1, 0x3C);
             func_001F7B78(2, 0x3C);
@@ -253,7 +253,7 @@ void FieldStateBattle(void) {
         if (D_00239454 == 0) {
             gBattleEncounter->flags &= ~3;
             if (group->flag != 0) {
-                func_00192308(group->flag <= 1000 ? (u16) group->flag + 0xF80 : (u16) group->flag + 0x618, 1);
+                ScriptFlagSet(group->flag <= 1000 ? (u16) group->flag + 0xF80 : (u16) group->flag + 0x618, 1);
             }
         } else {
             if (++D_0023A358->wins > 9999998) {

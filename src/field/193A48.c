@@ -18,7 +18,7 @@ void MsgChoiceRedraw(void);
 void MsgBoxClose(u8 kind);
 void MsgArrowShow(s32 show, s32 which);
 void ScriptVarWrite(s32 size, s32 var, s32 value);
-void func_001956E8(s32 arg);
+void MsgTextClear(s32 arg);
 void MsgBoxSetup(u8 kind, u8 *left, u8 *top, u8 *right, u8 *bottom, s32 a, s32 b, u8 *c);
 s32 func_001B8098(u8 left, u8 top, u8 right, u8 bottom);
 
@@ -30,7 +30,7 @@ void MsgUpdate(void) {
         return;
     }
     if (D_00236E9A != 2 && !D_00236E8E && !D_00236E8F && !(gWin.flags & WIN_EVENT_PAGE)
-        && !func_00192360(0x8F2) && !func_00192360(0x8F5) && !(gWin.flags & WIN_PAGE_DONE)
+        && !ScriptFlagTest(0x8F2) && !ScriptFlagTest(0x8F5) && !(gWin.flags & WIN_PAGE_DONE)
         && !(gWin.flags & WIN_CHOICE) && !(gWin.flags & WIN_EVENT) && (D_00239834->pressed & PAD_B)) {
         D_00239834->pressed &= 0xFFFFFFFD;
         gWin.flags = (gWin.flags | WIN_TIMER) & ~WIN_LAYOUT;
@@ -53,7 +53,7 @@ void MsgUpdate(void) {
         }
     }
     if (gWin.flags & WIN_TIMER) {
-        if (func_00192360(0x8CA)) {
+        if (ScriptFlagTest(0x8CA)) {
             if (gWin.timer > 0.0) {
                 gWin.timer -= 1.2;
             } else {
@@ -89,13 +89,13 @@ void MsgUpdate(void) {
             if ((D_00239834->pressed & PAD_UP) && gWin.choice != 0) {
                 MsgPlaySound(1);
                 gWin.choice--;
-                func_001956E8(2);
+                MsgTextClear(2);
                 MsgChoiceRedraw();
             }
             if ((D_00239834->pressed & PAD_DOWN) && gWin.choice < gWin.choiceCount - 1) {
                 MsgPlaySound(1);
                 gWin.choice++;
-                func_001956E8(2);
+                MsgTextClear(2);
                 MsgChoiceRedraw();
             }
             if (D_00239834->pressed & PAD_A) {
@@ -113,7 +113,7 @@ void MsgUpdate(void) {
                     gWin.choiceCount = 0;
                 }
                 MsgBoxClose(1);
-                func_001956E8(2);
+                MsgTextClear(2);
                 D_00236E8E = 0;
             }
         }
@@ -128,10 +128,10 @@ void MsgUpdate(void) {
                             gWin.flags = 0;
                         } while (0);
                         gWin.state = WIN_CLOSED;
-                        func_001956E8(0xFF);
+                        MsgTextClear(0xFF);
                     } else {
                         gWin.flags = (gWin.flags & ~(WIN_AUTO | WIN_EVENT | WIN_PAGE_DONE)) | WIN_LAYOUT;
-                        func_001956E8(0xFF);
+                        MsgTextClear(0xFF);
                         MsgBoxClose(0);
                         MsgBoxClose(1);
                         if (gWin.flags & WIN_WIDE_PAGE) {
@@ -154,18 +154,18 @@ void MsgUpdate(void) {
             MsgClose();
         }
     } else if (gWin.flags & WIN_PAGE_DONE) {
-        if ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || func_00192360(0x8F2)
+        if ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || ScriptFlagTest(0x8F2)
             || (D_00239834->pressed & (PAD_A | PAD_B))) {
             if (!(gWin.flags & (WIN_NO_ARROW | WIN_AUTO))) {
-                func_00192360(0x8F2);
+                ScriptFlagTest(0x8F2);
             }
             if (gWin.flags & WIN_CLOSING) {
                 gWin.state = WIN_CLOSED;
                 gWin.flags = 0;
                 if (D_00236E09 == 1) {
-                    func_001956E8(0);
+                    MsgTextClear(0);
                 } else {
-                    func_001956E8(2);
+                    MsgTextClear(2);
                 }
                 D_00236E09 = 0xFF;
             } else {
@@ -177,9 +177,9 @@ void MsgUpdate(void) {
                 gWin.flags = (gWin.flags & ~(WIN_AUTO | WIN_PAGE_DONE)) | WIN_LAYOUT;
                 if (!(gWin.flags & WIN_EVENT_PAGE) && !(gWin.flags & 0x8000)) {
                     if (D_00236E09 == 1) {
-                        func_001956E8(0);
+                        MsgTextClear(0);
                     } else {
-                        func_001956E8(2);
+                        MsgTextClear(2);
                     }
                 }
                 D_00236E8E = 0;

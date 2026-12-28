@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern s32 func_00192360(s32);
+extern s32 ScriptFlagTest(s32);
 extern void TextClear(s32);
 
-void func_001956E8(s32 arg0) {
+void MsgTextClear(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = arg0 & 0xFF;
@@ -12,7 +12,7 @@ void func_001956E8(s32 arg0) {
         TextClear(0);
         return;
     }
-    if (func_00192360(0x8DF) != 0) {
+    if (ScriptFlagTest(0x8DF) != 0) {
         TextClear(0);
         return;
     }

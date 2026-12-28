@@ -78,17 +78,17 @@ typedef struct {
 extern Unk1B73A8 *D_0023A394;
 extern s32 D_0023A39C;
 extern u8 *D_0023A358;
-extern void func_00192308(u16 flag, s32 value);
+extern void ScriptFlagSet(u16 flag, s32 value);
 
 void func_001B73A8(void) {
     Unk1B73A8 *entry = D_0023A394;
     s32 i;
 
-    func_00192308(0x8F7, 0);
+    ScriptFlagSet(0x8F7, 0);
     D_0023A358[0x669] = 0;
     D_002373F8.count = 0;
     for (i = 0; i < 8; i++) {
-        func_00192308(0x860 + i, 0);
+        ScriptFlagSet(0x860 + i, 0);
         D_002373F8.list[i] = 0;
     }
     for (i = 0; i < D_0023A39C; i++) {
