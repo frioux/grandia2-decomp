@@ -47,8 +47,16 @@ extern void func_001D71E0(Act1D6FD0 *o, s32 state);
 inline static void Rearm(Act1D6FD0 *o) {
     Sub1D6FD0 *p = o->sub;
     if (p != 0) {
-        s32 base = p->base;
-        p->timer = (p->range == 0) ? (base) : (base + ((*((s32 (**)(void)) 0x101970))() % o->sub->range));
+        s32 base;
+        s32 value;
+
+        base = p->base;
+        if (p->range == 0) {
+            value = base;
+        } else {
+            value = base + (*((s32 (**)(void)) 0x101970))() % o->sub->range;
+        }
+        p->timer = value;
     }
 }
 

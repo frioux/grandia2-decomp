@@ -29,12 +29,19 @@ s32 func_001C9D00(s32 member) {
     s32 total;
     s32 i;
 
-    item = D_0023A368[member].item;
-    if (item == 0xFFFFFFFF) {
-        return -1;
+    {
+        Item001C9D00 *it;
+
+        item = D_0023A368[member].item;
+        if (item == 0xFFFFFFFF) {
+            return -1;
+        }
+        total = 0;
+        it = (Item001C9D00 *)((u8 *)D_0023A368 + item);
+        do {
+        } while (0);
+        rows += it->kind;
     }
-    rows += ((Item001C9D00 *)((u8 *)D_0023A368 + item))->kind;
-    total = 0;
     for (i = 0; i < 6; i++) {
         total += rows->slots[i].value;
     }

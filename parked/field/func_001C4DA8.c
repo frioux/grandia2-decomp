@@ -151,9 +151,9 @@ void func_001C4DA8(void) {
     }
     for (i = 0; i < D_0023739C; i++) {
         member = D_002373A0[i];
-        k = 0;
         if (func_001C8838(member, D_00246C0C[(category << 8) + selected]) != 0) {
             Chara *source = &D_0023A360[member];
+            k = 0;
             ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
             ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[1], source, 0x6C);
             func_001C9288(&chara[0], 0, 0, 0, 3);
