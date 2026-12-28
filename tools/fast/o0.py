@@ -247,6 +247,11 @@ class Decompiler:
         if m.group(2) in ("$fp", "$sp"):
             return E("fp", 0), offset
         base = self.get(state, m.group(2))
+        if base.kind == "bin" and base.a[0] == "+" and offset < 0:
+            # lui, addu, negative offset: the assembler's way past 0x7fff
+            for high, rest in ((base.a[1], base.a[2]), (base.a[2], base.a[1])):
+                if high.kind == "k" and high.a[0] and not high.a[0] & 0xFFFF and rest.kind != "k":
+                    return rest, high.a[0] + offset
         if base.kind == "k":
             return K(0), signed(base.a[0] & 0xFFFFFFFF) + offset
         if base.kind == "bin" and base.a[0] == "+" and base.a[2].kind == "k" and base.a[2].a[0] >= 0 \
@@ -2140,6 +2145,8 @@ def rewritten(text, style):
         else:
             text = members(text)
     if "increment" in style:
+        # a signed member counted up is loaded unsigned
+        text = re.sub(r"(?m)^( +)M\(s(8|16), (.+?)\) = \(\(M\(u\2, \3\)\) ([+-]) 1\);$", r"\1M(s\2, \3)\4\4;", text)
         text = re.sub(r"(?m)^( +)(\*\(\w+ \*\).+?|M\(.+?\)) = \(\(\2\) ([+-]) 1\);$", r"\1(\2)\3\3;", text)
     if "uconst" in style:       # a constant with the top bit set, built unsigned
         text = re.sub(r"M\(s32, (.*\) = 0x[89a-f][0-9a-f]{7};)$", r"M(u32, \1", text, flags=re.M)
