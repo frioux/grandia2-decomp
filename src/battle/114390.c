@@ -1,4 +1,3 @@
-/* Parked: score 10. The switch loads the low half of D_00108040; the disc masks the whole word. */
 #include "common.h"
 
 typedef struct  {
@@ -25,7 +24,6 @@ extern void func_001145E8(void);
 extern void func_0010E350(s32, s32);
 
 void func_00114390(void) {
-    s32 mode;
     switch (((s32) D_00108040) & 0xFFFF) {
         case 0x1431:
             func_00115C18();
@@ -80,5 +78,5 @@ void func_00114390(void) {
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_00167358);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_00167368);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_00167378);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_00167388);
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_00167388);
 }

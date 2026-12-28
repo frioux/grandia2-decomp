@@ -35,10 +35,32 @@ void func_00117960(void) {
     color.c.r = (s32)(D_0016CC10.from[2] * rest + D_0016CC10.to[2] * t);
     color.c.g = (s32)(D_0016CC10.from[1] * rest + D_0016CC10.to[1] * t);
     color.c.b = (s32)(D_0016CC10.from[0] * rest + D_0016CC10.to[0] * t);
+//{
+//P
     corner[0].x = corner[1].x = 0.0f;
     corner[0].y = corner[2].y = 0.0f;
     corner[1].y = corner[3].y = 480.0f;
     corner[2].x = corner[3].x = 640.0f;
+//E
+//|
+//P
+    corner[1].x = corner[0].x = 0.0f;
+    corner[2].y = corner[0].y = 0.0f;
+    corner[3].y = corner[1].y = 480.0f;
+    corner[3].x = corner[2].x = 640.0f;
+//E
+//|
+//P
+    corner[0].x = 0.0f;
+    corner[0].y = 0.0f;
+    corner[1].x = 0.0f;
+    corner[1].y = 480.0f;
+    corner[2].x = 640.0f;
+    corner[2].y = 0.0f;
+    corner[3].x = 640.0f;
+    corner[3].y = 480.0f;
+//E
+//}
     corner[0].z = corner[1].z = corner[2].z = corner[3].z = 50.0f / 61.0f;
     corner[0].color = corner[1].color = corner[2].color = corner[3].color = color.all;
     ((s32 (*)(Corner00117960 *, s32, s32)) *(s32 *)0x1005E4)(corner, 4, 1);
