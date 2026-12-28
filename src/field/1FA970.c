@@ -1,5 +1,6 @@
-// score 20: one call through the table takes v0 where this takes v1
 #include "common.h"
+
+// score 20: one call through the table takes v0 where this takes v1
 
 extern s32 D_0023947C;
 extern s8 D_00239809;
@@ -36,7 +37,7 @@ void func_001FA970(void) {
         func_00213360(D_00239DB8);
         (*(void (**)(u8 *)) 0x1006C0)(D_0023A2C8);
         (*(void (**)(u8 *, u8 *)) 0x1009D0)(D_0023A308, D_0023A2C8);
-        (*(void (**)(u8 *)) 0x100734)(D_0023A308);
+        (*(s32 (**)(u8 *)) 0x100734)(D_0023A308);
         func_002148C0();
         func_0021EA40();
         func_00218CE8();
