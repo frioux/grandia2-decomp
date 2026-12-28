@@ -6,6 +6,10 @@ typedef union {
     u8 c[4];
 } Argb8;
 
+extern s32 D_00187B68;
+extern u32 func_00181190(f32 t);
+extern void func_001818E8(NJS_POINT2COL *poly, s32 n, s32 attr, f32 pri);
+
 static inline void InitPoly(NJS_POINT2COL *poly, NJS_POINT2 *p, void *col, void *tex) {
     poly->p = p;
     poly->col = col;
@@ -38,4 +42,35 @@ void func_00182B50(s32 width, s32 height, f32 x, f32 y) {
     poly.p[0].y = poly.p[1].y = y;
     poly.p[2].y = poly.p[3].y = bottom;
     (*(void (**)(NJS_POINT2COL *, s32, f32, u32))0x1005E8)(&poly, 4, -16.1f, 0x60);
+}
+
+void func_00182C20(s32 w, s32 h, f32 x, f32 y) {
+    NJS_POINT2COL poly;
+    NJS_POINT2 p[4];
+    Argb8 col[4];
+    u32 tex[4];
+    f32 d;
+
+    poly.p = p;
+    poly.col = col;
+    poly.tex = tex;
+    poly.num = 4;
+    ((Argb8 *)poly.col)[0].all = func_00181190((D_00187B68 % 128) * (1.0f / 128) * 65536.0f);
+    ((Argb8 *)poly.col)[1].all = func_00181190(((D_00187B68 + 0x20) % 128) * (1.0f / 128) * 65536.0f);
+    ((Argb8 *)poly.col)[2].all = func_00181190(((D_00187B68 + 0x40) % 128) * (1.0f / 128) * 65536.0f);
+    ((Argb8 *)poly.col)[3].all = func_00181190(((D_00187B68 + 0x60) % 128) * (1.0f / 128) * 65536.0f);
+    {
+        Argb8 *c = (Argb8 *)poly.col;
+
+        c[3].c[3] = 0xFF;
+        c[2].c[3] = 0xFF;
+        c[1].c[3] = 0xFF;
+        c[0].c[3] = 0xFF;
+    }
+    d = __builtin_fabsf((D_00187B68 % 16) - 16.0f);
+    poly.p[0].x = poly.p[3].x = x - d;
+    poly.p[1].x = poly.p[2].x = x + w + d;
+    poly.p[0].y = poly.p[1].y = y - d * 0.25f;
+    poly.p[2].y = poly.p[3].y = y + h + d * 0.25f;
+    func_001818E8(&poly, 4, 0x40, -6.0f);
 }

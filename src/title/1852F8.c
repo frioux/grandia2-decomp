@@ -15,5 +15,3 @@ s8 *func_001852F8(s8 *text) {
 }
 
 /* reads a decimal number */
-
-/* reads a hexadecimal number */

@@ -1,3 +1,4 @@
+/* Parked: score 140. The constants 31 and 23 get each other's registers. */
 /* score 175: same size as the disc, different instructions. */
 #include "common.h"
 
@@ -9,23 +10,20 @@ s32 func_0017D7C0(s32 page, char *out) {
     u8 *text;
     u8 *start;
     s32 length;
-    u8 c;
-    u32 code;
-
-    text = func_0017D760(0x1000);
-    if (text != (u8 *)-1) {
-        if (*text < 3) {
+    start = func_0017D760(0x1000);
+    if (start != (u8 *)-1) {
+        if ((*start) < 3) {
             *out = 0;
             return 0;
         }
-        text += 2;
+        start += 2;
         length = 1;
-        start = text;
+        text = start;
         for (;;) {
-            if (current == page && *text < 0x20) {
+            if ((current == page) && ((*text) < 0x20)) {
                 lines++;
             }
-            if (*text == 0x1F) {
+            if ((*text) == 0x1F) {
                 if (current == page) {
                     break;
                 }
@@ -33,15 +31,14 @@ s32 func_0017D7C0(s32 page, char *out) {
                 length = 1;
                 start = text + 1;
             }
-            if (*text++ == 0x17 && *text++ == 0) {
+            if (((*(text++)) == 0x17) && ((*(text++)) == 0)) {
                 break;
             }
             length++;
         }
         {
             s32 k = length - 1;
-
-            (*(void (**)(char *, u8 *, s32))0x1019A0)(out, start, k);
+            (*((void (**)(char *, u8 *, s32)) 0x1019A0))(out, start, k);
             out[k] = 0;
         }
     } else {

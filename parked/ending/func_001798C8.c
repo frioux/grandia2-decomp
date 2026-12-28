@@ -1,27 +1,26 @@
+/* Parked: score 190 (140 with random search). Register of the character and the order of the
+ * additions in the index. */
 #include "common.h"
 
 extern u16 *D_00182880;
 
 s32 func_001798C8(u16 *out, u16 *in) {
-    u32 c = *in;
+    u16 c = *in;
     u16 index;
+    s32 kind;
+    u16 base = 0xFFE0;
+
     if (c >= 0x100) {
-        index = (c & 0xFF) + (((((c & 0xF00) >> 8) + 1) * 0xD0) - 0x20);
+        index = ((c & 0xF00) >> 8) + 1;
+        index = ((index * 0xD0) + base) + (c & 0xFF);
     } else {
         index = c - 0x20;
     }
     *out = D_00182880[index];
-    if ((*out) < 0x889F) {
-        if (c) {
-            index = 2;
-        } else {
-            index = 2;
-        }
-    } else
-        if ((*out) < 0x989F) {
-        index = 3;
+    if (*out <= 0x889E) {
+        kind = 2;
     } else {
-        index = 4;
+        kind = !(*out > 0x989E) ? 3 : 4;
     }
-    return index;
+    return kind;
 }
