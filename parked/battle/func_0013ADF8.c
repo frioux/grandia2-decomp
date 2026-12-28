@@ -1,4 +1,4 @@
-/* Parked: score 395. The command menu's update (camera, spin, zoom); one branch pair is laid out differently. */
+/* Parked: score 245. The command menu's update (camera, spin, zoom); one branch pair is laid out differently. */
 #include "common.h"
 
 #define SIN (*(f32 (**)(s32))0x100A44)
@@ -146,14 +146,16 @@ void func_0013ADF8(void) {
         if (D_001703A0 == 0) {
             return;
         }
-        if (D_00161808.pressed & 0x400) {
-            if (D_001703A0->camera <= 0x1FFFF) {
-                CameraStart(6, 0x40, 0, 0);
-                D_001703A0->camera += 0x20000;
+        do {
+            if (D_00161808.pressed & 0x400) {
+                if (D_001703A0->camera <= 0x1FFFF) {
+                    CameraStart(6, 0x40, 0, 0);
+                    D_001703A0->camera += 0x20000;
+                }
+            } else if (D_00161808.released & 0x400) {
+                D_001703A0->camera &= 0xFFF;
             }
-        } else if (D_00161808.released & 0x400) {
-            D_001703A0->camera &= 0xFFF;
-        }
+        } while (0);
         if (D_001703A0->camera <= 0xFFFF) {
             switch (D_001703A0->camera) {
                 case 2:
@@ -186,6 +188,8 @@ void func_0013ADF8(void) {
             }
             if (D_001703A0->spin != 0) {
                 if ((u32)(D_001703A0->spin + 0x200) < 0x401) {
+                    do {
+                    } while (0);
                     D_001703A0->angle = (D_001703A0->kind < 2 ? D_001703A0->index : (D_001703A0->kind - 2) & 3) << 14;
                     D_001703A0->spin = 0;
                     if (D_001703A0->rotate == 0) {

@@ -1,4 +1,4 @@
-/* Parked: score 915, same size. An item throw state machine; float registers of the cast rate, store order of the motion reset. */
+/* Parked: score 800, same size. An item throw state machine; float registers of the cast rate, store order of the motion reset. */
 #include "common.h"
 
 typedef struct {
@@ -172,7 +172,7 @@ void func_00154CE8(Actor *actor) {
                 } else if (actor->level >= 5) {
                     actor->rate = 1.0f / skill->fast;
                 } else {
-                    actor->rate = 1.0f / (skill->fast + (skill->slow - skill->fast) * ((5 - actor->level) * 0.2f));
+                    actor->rate = 1.0f / ((skill->slow - skill->fast) * ((5 - actor->level) * 0.2f) + skill->fast);
                 }
                 SetMotion(actor, data->cast, data->castFlags, 0.0f);
                 actor->step++;
