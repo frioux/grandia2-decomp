@@ -162,6 +162,7 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
             actor->target = actor->index;
         } else {
             f32 chance[7];
+            s32 j;
 
             if (actor->move == 0x18) {
                 chance[0] = 3.0f;
@@ -181,26 +182,26 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
                 chance[6] = 1.0f;
             }
             roll = 0.0f;
-            for (i = 3; i >= 0; i--) {
-                if (D_00161B18[i].state >= 0x40) {
-                    roll += chance[*D_00161B18[i].record];
+            for (j = 3; j >= 0; j--) {
+                if (D_00161B18[j].state >= 0x40) {
+                    roll += chance[*D_00161B18[j].record];
                 } else {
-                    chance[*D_00161B18[i].record] = 0.0f;
+                    chance[*D_00161B18[j].record] = 0.0f;
                 }
             }
             roll *= Random();
-            for (i = 3; i > 0; i--) {
-                roll -= chance[*D_00161B18[i].record];
+            for (j = 3; j > 0; j--) {
+                roll -= chance[*D_00161B18[j].record];
                 if (roll <= 0.0f) {
                     break;
                 }
             }
-            actor->target = i;
+            actor->target = j;
             if (actor->move == 0x18) {
-                if (D_00161B18[i].stats[0] >= 5) {
+                if (D_00161B18[j].stats[0] >= 5) {
                     return 0;
                 }
-            } else if (D_00161B18[i].stats[2] >= 5) {
+            } else if (D_00161B18[j].stats[2] >= 5) {
                 return 0;
             }
         }

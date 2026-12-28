@@ -1,14 +1,12 @@
-/* Parked: score 405. Picks the member to heal; the loop counter and pointer registers are exchanged. */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     u8 pad0[0x16];
     s8 type;
     s8 target;
     u8 pad18[0x54];
 } Move15AB38;
-
-typedef struct {
+typedef struct  {
     s32 id;
     u8 pad4[0x44];
     s32 state;
@@ -21,13 +19,9 @@ typedef struct {
     s32 hp;
     u8 pad138[0x11C];
 } Unit15AB38;
-
 extern Move15AB38 *gPartyMoves;
 extern Unit15AB38 D_00161B18[];
 
-/* The party member most in need of healing: one at or under `ratio` of its hit
- * points that no other healing is already aimed at. Gives the number of such
- * members times 256 plus the one with the fewest points, or 0. */
 s32 func_0015AB38(f32 ratio) {
     s32 taken[4];
     Unit15AB38 *unit = D_00161B18;
@@ -39,7 +33,9 @@ s32 func_0015AB38(f32 ratio) {
     for (i = 3; i >= 0; i--) {
         taken[i] = 0;
     }
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    for (i = 0; i < 4; i++, unit++) {
+        do {
+        } while (0);
         if (unit->state == 0xA0) {
             Move15AB38 *move = &gPartyMoves[unit->move];
 
@@ -52,7 +48,7 @@ s32 func_0015AB38(f32 ratio) {
         }
     }
     for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
-        if (unit->state >= 0x40 && (f32)unit->hp / (f32)unit->max_hp <= ratio && taken[i] == 0) {
+        if (unit->state >= 0x40 && (f32)unit->hp / unit->max_hp <= ratio && taken[i] == 0) {
             if (unit->hp < lowest) {
                 lowest = unit->hp;
                 best = i;
