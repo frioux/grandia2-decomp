@@ -1,0 +1,276 @@
+/* Parked: score 1965. The command target chooser; a few registers and the last state stores differ. */
+#include "common.h"
+
+typedef struct {
+    u8 unk0[0x78];
+    s32 choice;
+    s32 flags;
+} ChoiceActor;
+
+typedef struct {
+    s32 unk0[4];
+    s32 type;
+} Info;
+
+typedef struct {
+    u8 unk0[0x3C];
+    s32 equip[6];
+} Sheet;
+
+typedef struct {
+    s32 index;
+    u8 unk4[0x74];
+    s32 choice;
+    s32 choiceFlags;
+    u8 unk80[0xA0];
+    Info *info;
+    Sheet sheet;
+} Member;
+
+typedef struct {
+    s32 state;
+    s32 time;
+    u8 unk8[8];
+    Member *actor;
+    s32 buffer;
+    u8 unk18[4];
+    s32 unk1C;
+    s32 unk20;
+    s32 counts[5];
+    u8 texture0[8];
+    u8 texture1[8];
+    u8 texture2[8];
+    u8 unk50[0xE8];
+    f32 unk138;
+    u8 unk13C[0x28];
+    f32 unk164;
+    u8 unk168[0x18];
+    s32 items[200];
+    s32 flags[200];
+    s32 delay;
+    s32 unk7C4;
+    s32 width;
+} Select;
+
+typedef struct {
+    s32 mode;
+    s32 page;
+    s32 top[5];
+    s32 cursor[5];
+} Cursor;
+
+typedef struct {
+    u8 unk0[0x10];
+    s32 held;
+} Pad;
+
+typedef struct {
+    u8 unk0[0x24];
+    s8 counts[0x400];
+} Save;
+
+typedef struct {
+    u8 unk0[0x3A];
+    u8 kind;
+    u8 unk3B[0x15];
+} Item;
+
+extern Select *D_001703C0;
+extern Cursor D_001703C8;
+extern Pad D_00161808;
+extern Save D_00164F50;
+extern s32 D_00164AD8[];
+extern char D_00169260[][0x14];
+extern char D_001692B0[][0x14];
+extern Item *gItems;
+extern void BattleFree(void *);
+extern void SePlay(s32, s32);
+extern void TextRender(char *, s32, s32);
+extern s32 TextWidth(char *, s32);
+extern void func_0013EE38(void);
+extern void func_0014A520(Member *, Sheet *, s32);
+
+#define RELEASE (*(void (**)(void *))0x1008AC)
+#define SHOW (*(void (**)(void *))0x100A14)
+
+#define GIVE_BACK(slot)                                       \
+    {                                                         \
+        if (sheet->slot > 0) {                                \
+            D_00164F50.counts[sheet->slot]++;                 \
+            if (D_00164F50.counts[sheet->slot] < 0) {         \
+                D_00164F50.counts[sheet->slot] = 0;           \
+            } else if (D_00164F50.counts[sheet->slot] >= 0x64) { \
+                D_00164F50.counts[sheet->slot] = 0x63;        \
+            }                                                 \
+        }                                                     \
+        sheet->slot = item;                                   \
+    }
+
+s32 func_0013F218(void) {
+    Select *menu = D_001703C0;
+    Member *actor;
+    Sheet *sheet;
+    s32 result;
+    s32 cursor;
+    s32 top;
+    s32 count;
+    s32 item;
+    s32 type;
+    char (*names)[0x14];
+
+    if (menu->state == 0xFF) {
+        RELEASE(menu->texture0);
+        RELEASE(menu->texture1);
+        RELEASE(menu->texture2);
+        if (menu->time <= 0) {
+            result = -1;
+        } else if (D_001703C8.mode == 0) {
+            actor = menu->actor;
+            actor->choice = menu->items[D_001703C8.cursor[D_001703C8.page]];
+            if ((u32)(D_001703C8.page - 2) < 2) {
+                type = actor->info->type;
+                sheet = &actor->sheet;
+                item = menu->items[D_001703C8.cursor[D_001703C8.page]];
+                D_00164F50.counts[item]--;
+                result = 3;
+                switch ((s8)(gItems[item].kind - 4)) {
+                    case 0:
+                        GIVE_BACK(equip[0]);
+                        break;
+                    case 1:
+                        GIVE_BACK(equip[1]);
+                        break;
+                    case 2:
+                        GIVE_BACK(equip[2]);
+                        break;
+                    case 3:
+                        GIVE_BACK(equip[3]);
+                        break;
+                    case 4:
+                        GIVE_BACK(equip[4]);
+                        break;
+                    case 5:
+                        GIVE_BACK(equip[5]);
+                        break;
+                }
+                func_0014A520(menu->actor, sheet, type);
+            } else {
+                result = 2;
+                if (D_001703C8.page < 4) {
+                    D_00164F50.counts[actor->choice]--;
+                    D_00164AD8[menu->actor->index] = menu->actor->choice;
+                }
+            }
+        } else {
+            result = 1;
+            menu->actor->choice = menu->items[D_001703C8.cursor[D_001703C8.page]];
+            menu->actor->choiceFlags = menu->flags[D_001703C8.cursor[D_001703C8.page]];
+        }
+        BattleFree(menu);
+        D_001703C0 = 0;
+        return result;
+    }
+    if ((u32)(menu->state - 0x10) < 0x10) {
+        if (menu->delay > 0) {
+            menu->delay--;
+            return 0;
+        }
+        cursor = D_001703C8.cursor[D_001703C8.page];
+        top = D_001703C8.top[D_001703C8.page];
+        if (D_00161808.held & 0x30000) {
+            if (menu->time < 2) {
+                return 0;
+            }
+            SePlay(5, 0);
+            if (D_00161808.held & 0x20000) {
+                do {
+                    if (--D_001703C8.page < 0) {
+                        D_001703C8.page = D_001703C8.mode == 0 ? 4 : 3;
+                    }
+                } while (menu->counts[D_001703C8.page] <= 0);
+            } else {
+                do {
+                    D_001703C8.page++;
+                    if (D_001703C8.page >= (D_001703C8.mode == 0 ? 5 : 4)) {
+                        D_001703C8.page = 0;
+                    }
+                } while (menu->counts[D_001703C8.page] <= 0);
+            }
+            menu->state = 0x30;
+            menu->unk138 = 0.0f;
+            menu->unk164 = 0.0f;
+            SHOW(menu->texture0);
+            menu->buffer ^= 1;
+            names = D_001703C8.mode == 0 ? D_001692B0 : D_00169260;
+            TextRender(names[D_001703C8.page], menu->buffer, 0x14);
+            menu->width = TextWidth(names[D_001703C8.page], 0xC);
+            return 0;
+        }
+        if (D_00161808.held & 0x10) {
+            if (cursor > 0) {
+                cursor--;
+                if (cursor < top) {
+                    top -= 6;
+                    if (top < 0) {
+                        top = 0;
+                    }
+                }
+            }
+        } else if (D_00161808.held & 0x20) {
+            count = menu->counts[D_001703C8.page];
+            if (cursor < count - 1) {
+                cursor++;
+                if (top + 5 < cursor) {
+                    top += 6;
+                    if (top >= count) {
+                        top -= 6;
+                    }
+                }
+            }
+        } else if (D_00161808.held & 0x40) {
+            if (cursor > 0) {
+                cursor -= 6;
+                top -= 6;
+                if (cursor < 0) {
+                    cursor = 0;
+                }
+                if (top < 0) {
+                    top = 0;
+                }
+            }
+        } else if (D_00161808.held & 0x80) {
+            count = menu->counts[D_001703C8.page];
+            if (cursor < count - 1) {
+                top += 6;
+                cursor += 6;
+                if (cursor >= count) {
+                    cursor = count - 1;
+                }
+                if (top >= count) {
+                    top -= 6;
+                }
+            }
+        }
+        if (cursor != D_001703C8.cursor[D_001703C8.page]) {
+            SePlay(1, 0);
+            D_001703C8.cursor[D_001703C8.page] = cursor;
+            D_001703C8.top[D_001703C8.page] = top;
+            func_0013EE38();
+            menu->unk1C = 0;
+            menu->unk20 = 0;
+        }
+        if (D_00161808.held & 6) {
+            if (D_00161808.held & 2) {
+                SePlay(3, 0);
+                menu->time = 0;
+            } else if (menu->counts[D_001703C8.page] != 0 && !(menu->flags[D_001703C8.cursor[D_001703C8.page]] & 0x100)) {
+                SePlay(2, 0);
+            } else {
+                SePlay(8, 0);
+                return 0;
+            }
+            menu->state = 0x20;
+        }
+    }
+    return 0;
+}

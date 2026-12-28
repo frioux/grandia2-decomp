@@ -54,3 +54,21 @@ void func_00233AB0(void) {
     D_0023BAD0 = 0;
     func_00233A28(var_a0);
 }
+
+typedef struct  {
+    s32 count;
+    s32 ids[1];
+} S23BAD0;
+
+s32 func_00233BC8(s32 arg0) {
+    int new_var;
+    s32 i;
+    new_var = ((S23BAD0 *) &D_0023BAD0)->count;
+    for (i = 0; i < new_var; i++) {
+        if (((S23BAD0 *) &D_0023BAD0)->ids[i] == arg0) {
+            ((S23BAD0 *) &D_0023BAD0)->ids[i] = 0;
+            return 0;
+        }
+    }
+    return 0;
+}

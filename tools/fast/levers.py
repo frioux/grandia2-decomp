@@ -7,7 +7,9 @@ The C comes from parked/<binary>/<func>.c, else from src/. Every lever below is
 applied at every place it fits, each result is compiled and scored, and the
 best few are taken further (a beam search, not random: the same input gives the
 same answer). Matching bytes are the judge, so a rewrite need not preserve
-meaning in general: at score 0 it did here.
+meaning in general: at score 0 it did here. Short of that, a step marked
+"[may change behaviour]" has to be checked against the disassembly before the
+C is kept, even though it scores better.
 
 Prints the score, the chain of levers that reached it, and writes the C to
 build/levers/<binary>/<func>.c. docs/levers.md records which ones pay.
@@ -193,8 +195,16 @@ def own_names(func):
     return {d.name for d in locals_of(func) + params_of(func)}
 
 
+def contains(node, kinds):
+    return any(isinstance(n, kinds) for n, _, _ in walk(node))
+
+
 # --- the levers ----------------------------------------------------------------
 # Each is a generator: it changes the tree, yields a description, puts it back.
+# A rewrite that can change what the C does says MAY at the end of its
+# description; the levers in UNSAFE always can.
+
+MAY = " [may change behaviour]"
 
 def decl_order(unit):
     """order of local declarations"""
@@ -544,7 +554,7 @@ def return_type(unit):
                 call = isinstance(node.expr, A.FuncCall)
                 put(parent, slot, A.Compound([node.expr, A.Return(None)]) if call else A.Return(None))
                 undo.append((parent, slot, node))
-        yield "return type void"
+        yield "return type void" + (MAY if undo else "")
         for parent, slot, node in reversed(undo):
             put(parent, slot, node)
     t.type.names = old
@@ -628,16 +638,19 @@ def loop_form(unit):
             yield from ("while -> if + do" for _ in swapped(parent, slot, node, guarded))
             yield from ("while -> for" for _ in swapped(parent, slot, node, A.For(None, node.cond, None, node.stmt)))
         elif isinstance(node, A.DoWhile):
-            yield from ("do -> while" for _ in swapped(parent, slot, node, A.While(node.cond, node.stmt)))
+            yield from ("do -> while" + MAY for _ in swapped(parent, slot, node, A.While(node.cond, node.stmt)))
         elif isinstance(node, A.If) and node.iffalse is None:
             body = block(node.iftrue)
             if len(body) == 1 and isinstance(body[0], A.DoWhile):
-                yield from ("if + do -> while" for _ in swapped(parent, slot, node, A.While(node.cond, body[0].stmt)))
+                same = unit.generator.visit(node.cond) == unit.generator.visit(body[0].cond)
+                yield from ("if + do -> while" + ("" if same else MAY)
+                            for _ in swapped(parent, slot, node, A.While(node.cond, body[0].stmt)))
         elif isinstance(node, A.For):
             body = block(node.stmt) + ([node.next] if node.next else [])
             loop = A.While(node.cond or A.Constant("int", "1"), A.Compound(body))
             init = node.init.decls if isinstance(node.init, A.DeclList) else [node.init] if node.init else []
-            yield from ("for -> while" for _ in swapped(parent, slot, node, A.Compound(init + [loop])))
+            yield from ("for -> while" + (MAY if node.next and contains(node.stmt, A.Continue) else "")
+                        for _ in swapped(parent, slot, node, A.Compound(init + [loop])))
     for owner, attr in list(blocks(func)):
         items = getattr(owner, attr)
         for i, s in enumerate(items):
@@ -652,7 +665,7 @@ def loop_form(unit):
                         yield "goto loop -> do-while"
                     loop = A.While(end.cond, loop.stmt)
                     for _ in replaced(owner, attr, items[:i] + [loop] + items[j + 1:]):
-                        yield "goto loop -> while"
+                        yield "goto loop -> while" + MAY
 
 
 def statement_order(unit):
@@ -699,11 +712,10 @@ def call_arguments(unit):
         given = list(old.exprs) if old else []
         for extra in [A.ID(n) for n in names] + [A.Constant("int", "0")]:
             call.args = A.ExprList(given + [extra])
-            yield (f"one more argument ({unit.generator.visit(extra)}) to {unit.generator.visit(call.name)}"
-                   " [check the callee takes it]")
+            yield f"one more argument ({unit.generator.visit(extra)}) to {unit.generator.visit(call.name)}"
         if given:
             call.args = A.ExprList(given[:-1]) if len(given) > 1 else None
-            yield f"one argument less to {unit.generator.visit(call.name)} [check the callee]"
+            yield f"one argument less to {unit.generator.visit(call.name)}"
         call.args = old
         undo()
 
@@ -735,7 +747,8 @@ def inline_temp(unit):
             continue
         assignment, parent, slot = sets[0]
         m = re.fullmatch(r"(\w+)\[(\d+)\]", slot or "")
-        if not m:
+        # putting `x + 1` where x is read, inside itself, would make a loop of the tree
+        if not m or d.name in names_in(assignment.rvalue):
             continue
         uses = [(n, p, s) for n, p, s in walk(func.body) if isinstance(n, A.ID) and n.name == d.name
                 and n is not assignment.lvalue
@@ -781,7 +794,12 @@ def advance_pointer(unit):
         step = A.Assignment("+=", A.ID(d.name), parts[1])
         for at in sorted({count, items.index(d) + 1}):
             func.body.block_items = items[:at] + [step] + items[at:]
-            yield f"advance {d.name}"
+            # the step goes after the later declarations: one of them may read the
+            # pointer, or change what the step reads
+            unsafe = d.name in names_in(parts[1]) or any(
+                x.init is not None and (contains(x.init, A.FuncCall) or d.name in names_in(x.init)
+                                        or x.name in names_in(parts[1])) for x in items[items.index(d) + 1:at])
+            yield f"advance {d.name}" + (MAY if unsafe else "")
         func.body.block_items = items
         d.init = old
     for owner, attr in list(blocks(func)):
@@ -791,8 +809,65 @@ def advance_pointer(unit):
                 base, index = split(node.rvalue)
                 setattr(owner, attr, items[:i] + [A.Assignment("=", node.lvalue, base),
                                                   A.Assignment("+=", node.lvalue, index)] + items[i + 1:])
-                yield f"advance {node.lvalue.name}"
+                yield f"advance {node.lvalue.name}" + (MAY if node.lvalue.name in names_in(index) else "")
                 setattr(owner, attr, items)
+
+
+SIMPLE = (A.Assignment, A.FuncCall, A.UnaryOp)
+
+
+def init_place(unit):
+    """where a local gets its value: in its declaration, or in a statement among
+    the first ones"""
+    func = unit.func
+    items = func.body.block_items or []
+    count = len(locals_of(func))
+    if not all(isinstance(d, A.Decl) for d in items[:count]):
+        return
+    decls, rest = items[:count], items[count:]
+    body = list(itertools.takewhile(lambda x: isinstance(x, SIMPLE), rest[:8]))
+    own = own_names(func)
+
+    def crosses(assignment, crossed):
+        """MAY if the value is not the same with `crossed` done first."""
+        return "" if all(independent(assignment, other, own) for other in crossed) else MAY
+
+    def as_statement(d):
+        return A.Assignment("=", A.ID(d.name), d.init)
+
+    for i, d in enumerate(decls):
+        if d.init is None or isinstance(d.init, A.InitList) or isinstance(d.type, A.ArrayDecl) or "static" in d.storage \
+                or "const" in d.quals:
+            continue
+        later = [x for x in decls[i + 1:] if x.init is not None]
+        if any(d.name in names_in(x.init) for x in later):
+            continue
+        assignment = as_statement(d)
+        value, d.init = d.init, None
+        for p in range(len(body) + 1):
+            if p and d.name in names_in(body[p - 1]):
+                break
+            func.body.block_items = decls + rest[:p] + [assignment] + rest[p:]
+            yield f"give {d.name} its value in statement {p + 1}" + crosses(
+                assignment, [as_statement(x) for x in later] + body[:p])
+        func.body.block_items = items
+        d.init = value
+    by_name = {d.name: (i, d) for i, d in enumerate(decls)}
+    for j, statement in enumerate(body):
+        if not isinstance(statement, A.Assignment) or statement.op != "=" or not isinstance(statement.lvalue, A.ID):
+            continue
+        i, d = by_name.get(statement.lvalue.name, (0, None))
+        if d is None or d.init is not None:
+            continue
+        later = [x for x in decls[i + 1:] if x.init is not None]
+        if any(d.name in names_in(x) for x in body[:j] + [x.init for x in later]):
+            continue
+        d.init = statement.rvalue
+        func.body.block_items = decls + rest[:j] + rest[j + 1:]
+        yield f"give {d.name} its value in its declaration" + crosses(
+            statement, [as_statement(x) for x in later] + body[:j])
+        func.body.block_items = items
+        d.init = None
 
 
 def add_temp(unit):
@@ -925,7 +1000,10 @@ def switch_form(unit):
         if len(cases) >= 2:
             if rest is not None:
                 cases.append(A.Default(block(rest) + [A.Break()]))
-            yield from ("if chain -> switch" for _ in swapped(parent, slot, node, A.Switch(value, A.Compound(cases))))
+            # a break in an arm would now leave the switch, not the loop around it
+            may = MAY if contains(node, A.Break) else ""
+            yield from ("if chain -> switch" + may
+                        for _ in swapped(parent, slot, node, A.Switch(value, A.Compound(cases))))
 
 
 def empty_loop(unit):
@@ -942,7 +1020,8 @@ def empty_loop(unit):
             if isinstance(statement, (A.Assignment, A.FuncCall, A.UnaryOp, A.If)):
                 loop = A.DoWhile(zero, A.Compound([statement]))
                 for _ in replaced(owner, attr, items[:i] + [loop] + items[i + 1:]):
-                    yield "statement inside do-while"
+                    may = MAY if contains(statement, (A.Break, A.Continue)) else ""
+                    yield "statement inside do-while" + may
 
 
 # --- floats ----------------------------------------------------------------------
@@ -1097,8 +1176,11 @@ def constant_value(node):
 
 LEVERS = [advance_pointer, call_through_word, tail_return, no_tail_call, byte_offsets, missing_params, fixed_address, deref_int, call_types, decl_order, register, local_type, param_type, global_type, pointer_param, return_type, operand_order,
           compare_form, if_else, early_exit, loop_form, statement_order, inline_temp, add_temp, casts, increments,
-          global_array, switch_form, volatile, call_arguments, statement_move, empty_loop,
+          global_array, switch_form, volatile, call_arguments, statement_move, init_place, empty_loop,
           float_constants, float_casts, load_temps]
+
+UNSAFE = {byte_offsets, missing_params, deref_int, local_type, param_type, global_type, pointer_param, inline_temp,
+          add_temp, casts, call_arguments, float_constants, float_casts, load_temps, repair_constants}
 
 
 _reported = set()
@@ -1110,7 +1192,7 @@ def variants(unit, g):
     for lever in LEVERS:
         try:
             for description in lever(unit):
-                yield lever.__name__, description, unit.render(), g
+                yield lever.__name__, description + (MAY if lever in UNSAFE else ""), unit.render(), g
         except (AttributeError, AssertionError, TypeError, ValueError, KeyError, IndexError) as e:
             # a shape this lever didn't expect (the unit is parsed afresh for each base)
             if lever not in _reported:
@@ -1150,7 +1232,7 @@ class Search:
                 continue
             ours, theirs = self.code.get((text, g), ((), ()))
             wrong = wrong_constants(ours, theirs) if ours else []
-            repairs = (("repair_constants", d, unit.render(), g) for d in repair_constants(unit, wrong))
+            repairs = (("repair_constants", d + MAY, unit.render(), g) for d in repair_constants(unit, wrong))
             for lever, description, new, new_g in itertools.chain(repairs, variants(unit, g)):
                 if (new, new_g) in self.seen:
                     continue
@@ -1225,6 +1307,10 @@ def main():
             print(f"  {lever}: {description}")
         if not chain:
             return
+        unsafe = sum(description.endswith(MAY) for _, description in chain)
+        if unsafe and score:
+            print(f"WARNING: {unsafe} of these {len(chain)} rewrites may change behaviour, and the bytes do not "
+                  "match yet: check them against the disassembly before keeping the C")
         out = core.ROOT / f"build/levers/{args.binary}/{args.func}.c"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(csource.with_marker(csource.clean(best), g))

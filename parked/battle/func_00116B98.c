@@ -1,0 +1,139 @@
+/* Parked: score 4525. The font's glyph decoder; register allocation and the widest path's loop differ. */
+#include "common.h"
+
+extern u8 *D_0016CC04;
+extern u8 *D_0016CC08;
+
+s32 func_00116B98(u16 code, u8 *out) {
+    u8 *glyph = D_0016CC04;
+    s32 width = 0x18;
+    u16 c = code - 0x20;
+    s32 left;
+    s32 end;
+    s32 x;
+    s32 y;
+    s32 i;
+    u8 bits;
+    if (c < 0xD0) {
+        left = D_0016CC08[c * 2];
+        width = D_0016CC08[(c * 2) + 1];
+        glyph += c * 0x48;
+        for (y = 0x18; y > 0; y--) {
+            for (i = 3; i > 0; i--) {
+                *(out++) = 0;
+            }
+            do {
+                if (left >= 0x10) {
+                    glyph += 2;
+                    bits = (*glyph) << left;
+                    end = left + width;
+                    for (x = left; (x < end) && (x < 0x18); x++) {
+                        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+                        bits <<= 1;
+                    }
+                    glyph++;
+                } else
+                    if (left >= 8) {
+                    glyph++;
+                    bits = (*glyph) << left;
+                    end = left + width;
+                    for (x = left; (x < end) && (x < 0x10); x++) {
+                        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+                        bits <<= 1;
+                    }
+                    glyph++;
+                    bits = *glyph;
+                    for (; (x < end) && (x < 0x18); x++) {
+                        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+                        bits <<= 1;
+                    }
+                    glyph++;
+                } else {
+                    bits = (*glyph) << left;
+                    end = left + width;
+                    for (x = left; (x < end) && (x < 8); x++) {
+                        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+                        bits <<= 1;
+                    }
+                    glyph++;
+                    bits = *glyph;
+                    for (; (x < end) && (x < 0x10); x++) {
+                        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+                        bits <<= 1;
+                    }
+                    glyph++;
+                    bits = *glyph;
+                    for (; (x < end) && (x < 0x18); x++) {
+                        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+                        bits <<= 1;
+                    }
+                    glyph++;
+                }
+            }
+            while (0);
+        }
+        do {
+        }
+        while (0);
+        return width + 3;
+    }
+    if (code >= 0xF000) {
+        glyph += ((((((code & 0xFF00) - 0xF000) >> 8) * 0xD0) + (code & 0xFF)) + 0xB0) * 0x48;
+    } else {
+        glyph += 0x288;
+    }
+    for (i = 0x18; i > 0; i--) {
+        bits = *glyph;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        glyph++;
+        bits = *glyph;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        glyph++;
+        bits = *glyph;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        bits <<= 1;
+        *(out++) = (bits & 0x80) ? (0xFF) : (0);
+        glyph++;
+    }
+    return width;
+}

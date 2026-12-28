@@ -1,4 +1,4 @@
-/* Parked: score 1420. Plays an object's two motions; the set-up stores are ordered differently. */
+/* Parked: score 1430. Plays an object's two motions; the set-up stores are ordered differently. */
 #include "common.h"
 #include "battle.h"
 
@@ -18,10 +18,10 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x28];
-    Motion14EE68 *motion;
+    s32 loop;
     u8 pad2C[4];
     s32 speed;
-    s32 loop;
+    Motion14EE68 *motion;
     f32 frame;
     u8 pad3C[4];
     f32 previous;
@@ -37,14 +37,12 @@ extern void func_0010C1B0(Object14EE68 *);
 extern void func_00139318(Object14EE68 *);
 
 static inline void Start14EE68(Object14EE68 *object, Motion14EE68 *motion, s32 speed) {
-//P
-    object->speed = speed;
     object->frame = 0.0f;
     object->motion = motion;
     object->loop = speed;
     object->previous = 0.0f;
-//E
     object->last = (f32)motion->frames - 1.0f;
+    object->speed = speed;
 }
 
 /* Plays an object's first motion, then its second. */

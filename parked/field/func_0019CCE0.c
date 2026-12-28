@@ -1,4 +1,4 @@
-/* PARKED at score 920: the same size and shape; register allocation differs. */
+/* PARKED at score 565: the same size and shape; register allocation differs. */
 #include "common.h"
 
 typedef struct  {
@@ -14,8 +14,8 @@ typedef struct  {
 extern Vec D_00239DBC;
 
 void func_0019CCE0(Track *track, Vec *origin) {
-    f32 ax;
     f32 ay;
+    f32 ax;
     f32 az;
     f32 bx;
     f32 by;
@@ -44,11 +44,12 @@ void func_0019CCE0(Track *track, Vec *origin) {
         ex = eye[0] - ax;
         eye++;
         ey = eye[0] - ay;
-        ez = eye[1] - az;
+        ez = eye[1];
+        ez = ez - az;
     }
     dx = bx - ax;
     dy = by - ay;
-    dz = bz - az;
+    dz = (track->to.z + origin->z) - az;
     length = (*((f32 (**)(f32)) 0x101994))(((dx * dx) + (dy * dy)) + (dz * dz));
     inverse = 1.0f / length;
     dx *= inverse;
@@ -66,7 +67,8 @@ void func_0019CCE0(Track *track, Vec *origin) {
         origin->z = bz;
     } else {
         origin->x = (dx * t) + ax;
-        origin->y = (dy * t) + ay;
+        by = dy * t;
+        origin->y = by + ay;
         origin->z = (dz * t) + az;
     }
     bz = track->to.z + origin->z;

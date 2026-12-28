@@ -1,55 +1,56 @@
-/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 410 */
+/* score 290: the queue head is read later and the delay slot after it is found empty. */
 /* volatile in delay slots */
 #include "common.h"
 
-static inline void disable(void) {
-    u32 status;
-
-    do {
-        __asm__ volatile("di");
-        __asm__ volatile("sync.p");
-        __asm__ volatile("mfc0 %0, $12" : "=r"(status));
-    } while (status & 0x10000);
-}
-
 typedef struct Server {
-    s32 command;
-    void *func;
+    u32 command;
+    void *function;
     void *buffer;
     s32 unkC;
     void *cancel;
     void *cancel_buffer;
     u8 pad18[0x20];
-    struct Server *next;
     struct Server *link;
-    struct Owner *owner;
+    struct Server *next;
+    struct Queue *queue;
 } Server;
+typedef struct Queue {
+    s32 unk0;
+    s32 unk4;
+    Server *volatile first;
+} Queue;
 
-typedef struct Owner {
-    s32 thread;
-    s32 active;
-    Server *head;
-} Owner;
+inline static void disable(void) {
+    u32 status;
+    do {
+        asm volatile("di");
+        asm volatile("sync.p");
+        asm volatile("mfc0 %0, $12" : "=r"(status));
+    }
+    while (status & 0x10000);
+}
 
-void sceSifRegisterRpc(Server *server, s32 command, void *func, void *buffer, void *cancel, void *cancel_buffer, Owner *owner) {
-    Server *p;
-
+void sceSifRegisterRpc(Server *server, u32 command, void *function, void *buffer, void *cancel, void *cancel_buffer, Queue *queue) {
+    Server *last;
+    Server *temp_new;
     disable();
-    server->link = 0;
     server->next = 0;
-    server->command = command;
-    server->func = func;
-    server->buffer = buffer;
+    server->link = 0;
     server->cancel = cancel;
     server->cancel_buffer = cancel_buffer;
-    server->owner = owner;
-    if (owner->head == 0) {
-        owner->head = server;
+    server->command = command;
+    server->function = function;
+    server->buffer = buffer;
+    server->queue = queue;
+    temp_new = queue->first;
+    if (temp_new == 0) {
+        queue->first = server;
     } else {
-        for (p = owner->head; p->next != 0; p = p->next) {
+        last = temp_new;
+        while (last->link != 0) {
+            last = last->link;
         }
-        p->next = server;
+        last->link = server;
     }
-    __asm__ volatile("ei");
+    asm volatile("ei");
 }

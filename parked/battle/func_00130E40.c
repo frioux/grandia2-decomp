@@ -12,27 +12,10 @@ extern void func_00130658(void);
 
 /* Draws the point trails. */
 void func_00130E40(void) {
-//{
     s32 **trail = D_0016F278;
     s32 i;
 
     for (i = 15; i >= 0; i--, trail++) {
-//|
-    s32 i = 15;
-    s32 **trail = D_0016F278;
-
-    for (; i >= 0; i--, trail++) {
-//|
-    s32 i;
-    s32 **trail;
-
-    for (i = 15, trail = D_0016F278; i >= 0; i--, trail++) {
-//|
-    s32 i;
-    s32 **trail;
-
-    for (trail = D_0016F278, i = 15; i >= 0; i--, trail++) {
-//}
         if ((*trail) != NULL) {
             if ((*trail)[6] == 0) {
                 mSetBlend(0, 8);

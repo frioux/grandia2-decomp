@@ -1,3 +1,4 @@
+// Parked: score 20.
 #include "common.h"
 #include "battle.h"
 

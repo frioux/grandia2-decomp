@@ -1,4 +1,4 @@
-/* PARKED: score 815, 520 bytes against the disc's 504. Close in shape; the
+/* PARKED: score 421, 520 bytes against the disc's 504. Close in shape; the
  * order the box is set up in and the registers of the measuring loop differ. */
 #include "common.h"
 
@@ -57,6 +57,7 @@ u8 *func_0019F308(Box *box) {
         box->v = D_00236CE8.row * 0xC;
         func_001A0908(code, 0x200, box->u, box->v);
         D_00236DF8 = func_0019EBB8(code);
+        D_00236CE8.x = 0;
         if (D_00236DF8 == 0) {
             if (left + right + 3 >= 0x1AU) {
                 D_00236CE8.x += 0x18;
@@ -72,7 +73,6 @@ u8 *func_0019F308(Box *box) {
         }
         if (*p == 0x1F) {
             p++;
-            D_00236CE8.x = 0;
             D_00236CE8.row += 2;
         }
         if (*p < 0x20) {

@@ -1,0 +1,294 @@
+#include "common.h"
+
+typedef struct Vec4 {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} __attribute__((aligned(16))) Vec4;
+
+typedef struct Model {
+    u8 pad0[8];
+    f32 pos[3];
+    u8 pad14[4];
+    s32 heading;
+    u8 pad1C[0x1C];
+    s16 motion;
+    u8 pad3A[6];
+    f32 frame;
+} Model;
+
+typedef struct Leader {
+    u8 pad0[4];
+    s8 state;
+    u8 pad5[0x1F];
+    Model *model;
+} Leader;
+
+typedef struct Set {
+    s32 motion[5];
+} Set;
+
+typedef struct Chr {
+    u8 pad0[2];
+    s16 no;
+    u16 state;
+    u16 flags2;
+    u16 flags;
+    u8 padA[2];
+    Model *model;
+    u8 pad10[4];
+    f32 speed;
+    f32 vel[3];
+    s32 heading;
+    u8 pad28[0x1C];
+    s8 style;
+    s8 step;
+    s8 turn;
+    u8 pad47;
+    s16 wait;
+    u8 pad4A[6];
+    Set set[1];
+} Chr;
+
+typedef struct Voice {
+    u8 pad0[4];
+    s8 state;
+    u8 pad5[3];
+} Voice;
+
+typedef struct Voices {
+    u8 pad0[0xC];
+    Voice *voices;
+} Voices;
+
+typedef struct Game {
+    u8 pad0[0x30];
+    s8 alert;
+    u8 pad31[0x52B];
+    s8 mood[1];
+} Game;
+
+extern s32 D_00238D58[];
+extern s32 D_00238D98[];
+extern Game *D_0023A358;
+
+Voices *func_0019C260(void);
+s32 func_001D6FD0(Chr *, s32);
+void func_001DAA18(s32);
+void func_001DAA68(s32);
+s32 func_001D72C8(Chr *, s32);
+s32 func_001D6D30(Model *, s16);
+s32 func_00216D88(Model *);
+Leader *func_001CEE38(s32);
+void func_001D8E58(s32, Chr *, s32, s32);
+void func_001D8D88(s32, Chr *, s32, s32);
+s32 func_001DA0C0(Chr *);
+s32 func_001D6F60(s16, f32 *);
+
+static inline void forget(s32 *slot, Voices *v) {
+    s32 h = *slot;
+
+    if (h != -1 && v->voices[h].state != 3) {
+        *slot = -1;
+    }
+}
+
+/* score 80. The two checks of the sound slots hold the slot in v0 where the
+ * disc has v1. */
+
+/* Moves the companion that follows the leader and plays its sounds. */
+void func_001DAAB8(Chr *c, s32 motion) {
+    Vec4 d;
+    Vec4 unused;
+    Game *g = D_0023A358;
+    Leader *p;
+    Voices *v;
+    Model *m;
+    f32 len;
+    s32 k = c->no - 0xF0;
+    s32 frame = (s32)c->model->frame;
+    s32 mood;
+
+    v = func_0019C260();
+    forget(&D_00238D58[k], v);
+    forget(&D_00238D98[k], v);
+    if ((c->state != 0 && (c->flags2 & 2)) || func_001D6FD0(c, motion)) {
+        c->step = 0;
+        c->turn = -1;
+        c->wait = 0;
+        c->state = 3;
+        motion = c->set[c->style].motion[3];
+        func_001DAA18(k);
+        c->speed = 0;
+        c->vel[0] = 0;
+        c->vel[1] = 0;
+        c->vel[2] = 0;
+    }
+    if (c->state == 0) {
+        func_001D72C8(c, c->set[c->style].motion[0]);
+        return;
+    }
+    if (c->state == 3) {
+        if (c->turn == -1) {
+            if (c->model->motion != 5) {
+                c->flags |= 0x40;
+                func_001D6D30(c->model, 5);
+                c->model->frame = 0;
+            } else if (func_00216D88(c->model)) {
+                c->turn = 0;
+                c->step = 0;
+                c->flags &= 0xFFBF;
+                c->wait = 0;
+                func_001D72C8(c, c->set[c->style].motion[3]);
+            }
+        } else {
+            c->flags &= 0xFFBF;
+            func_001D72C8(c, c->set[c->style].motion[3]);
+        }
+    } else {
+        c->speed = 0;
+        c->vel[0] = 0;
+        c->vel[1] = 0;
+        c->vel[2] = 0;
+        p = func_001CEE38(0);
+        d.x = p->model->pos[0] - c->model->pos[0];
+        d.y = p->model->pos[1] - c->model->pos[1];
+        d.z = p->model->pos[2] - c->model->pos[2];
+        len = (*(f32 (**)(Vec4 *, Vec4 *))0x100730)(&d, &d);
+        len = (*(f32 (**)(f32))0x100A4C)(len);
+        if (c->state == 2 && c->wait > 0) {
+            motion = c->set[c->style].motion[c->state];
+            if (c->step == 0xC) {
+                func_001D8E58(motion, c, 0x14, 0x1E);
+            }
+            if (c->step == 0x7B) {
+                func_001D8D88(motion, c, 0x14, 0x1E);
+            }
+        } else if (len <= 400.0f) {
+            mood = *(c->no + g->mood);
+            if (mood >= 5) {
+                func_001DA0C0(c);
+                c->model->heading = (c->heading - 0x8000) & 0xFFFF;
+                if (c->model->motion != 9) {
+                    c->flags |= 0x40;
+                    func_001D6D30(c->model, 9);
+                    c->model->frame = 0;
+                }
+            } else if (mood > 0 || g->alert > 0) {
+                func_001DA0C0(c);
+                c->model->heading = (c->heading - 0x8000) & 0xFFFF;
+                if (c->model->motion != 8) {
+                    c->flags |= 0x40;
+                    func_001D6D30(c->model, 8);
+                    c->model->frame = 0;
+                }
+            } else {
+                c->step = 0;
+                c->flags &= 0xFFBF;
+                c->turn = 0;
+                c->wait = 0;
+                c->state = 2;
+                func_001D8E58(motion, c, 0x14, 0x1E);
+            }
+        } else if (len <= 800.0f) {
+            if (*(c->no + g->mood) > 0 || g->alert > 0) {
+                if (p->state == 3) {
+                    func_001DA0C0(c);
+                    c->model->heading = (c->heading - 0x8000) & 0xFFFF;
+                    if (c->model->motion != 5) {
+                        c->flags |= 0x40;
+                        func_001D6D30(c->model, 5);
+                        c->model->frame = 0;
+                    }
+                } else {
+                    c->step = 0;
+                    c->flags &= 0xFFBF;
+                    c->turn = 0;
+                    c->wait = 0;
+                    c->state = 2;
+                    func_001D8D88(motion, c, 0x14, 0x1E);
+                    func_001DAA18(k);
+                    D_00238D58[k] = func_001D6F60(0x3BB, c->model->pos);
+                }
+            } else if (p->state == 3) {
+                c->step = 0;
+                c->flags &= 0xFFBF;
+                c->turn = 0;
+                c->wait = 0;
+                c->state = 2;
+                func_001D8E58(motion, c, 0x14, 0x1E);
+                func_001DAA18(k);
+                D_00238D58[k] = func_001D6F60(0x3B9, c->model->pos);
+            } else if (c->model->motion != 0xA) {
+                func_001DA0C0(c);
+                c->model->heading = (c->heading - 0x8000) & 0xFFFF;
+                c->flags |= 0x40;
+                func_001D6D30(c->model, 0xA);
+                c->model->frame = 0;
+            }
+        } else {
+            c->state = 1;
+            c->flags &= 0xFFBF;
+            func_001D72C8(c, c->set[c->style].motion[1]);
+        }
+    }
+    if (c->flags & 0x40) {
+        switch (c->model->motion) {
+        case 5:
+            if (c->model->frame == 0.0f) {
+                func_001DAA18(k);
+                D_00238D58[k] = func_001D6F60(0x3BA, c->model->pos);
+            } else if (c->model->frame == 15.0f || c->model->frame == 33.0f || c->model->frame == 43.0f
+                       || c->model->frame == 62.0f) {
+                func_001DAA68(k);
+                D_00238D98[k] = func_001D6F60(0x3C0, c->model->pos);
+            }
+            break;
+        case 8:
+            if (c->model->frame == 0.0f) {
+                func_001DAA18(k);
+                D_00238D58[k] = func_001D6F60(0x3B7, c->model->pos);
+            } else if (c->model->frame == 20.0f) {
+                func_001DAA68(k);
+                D_00238D98[k] = func_001D6F60(0x3C1, c->model->pos);
+            } else if (c->model->frame == 45.0f) {
+                func_001DAA18(k);
+                D_00238D58[k] = func_001D6F60(0x3B8, c->model->pos);
+            }
+            break;
+        case 9:
+            if (c->model->frame == 0.0f) {
+                func_001DAA18(k);
+                D_00238D58[k] = func_001D6F60(0x3B7, c->model->pos);
+            } else if (c->model->frame == 20.0f || c->model->frame == 35.0f) {
+                func_001DAA68(k);
+                D_00238D98[k] = func_001D6F60(0x3C1, c->model->pos);
+            } else if (c->model->frame == 62.0f) {
+                func_001DAA18(k);
+                D_00238D58[k] = func_001D6F60(0x3B8, c->model->pos);
+            }
+            break;
+        case 0xA:
+            if (c->model->frame == 0.0f) {
+                func_001DAA18(k);
+                D_00238D58[k] = func_001D6F60(0x3BC, c->model->pos);
+            } else if (c->model->frame == 50.0f || c->model->frame == 66.0f || c->model->frame == 76.0f) {
+                func_001DAA68(k);
+                D_00238D98[k] = func_001D6F60(0x3BE, c->model->pos);
+            }
+            break;
+        }
+    } else {
+        switch (c->model->motion) {
+        case 3:
+        case 4:
+            if (frame % 18 == 0) {
+                func_001DAA18(k);
+                func_001DAA68(k);
+                D_00238D98[k] = func_001D6F60(0x3BD, c->model->pos);
+            }
+            break;
+        }
+    }
+}

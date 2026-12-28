@@ -18,3 +18,37 @@ s32 func_002A8F78(s32 value) {
     }
     return D_114C740;
 }
+
+typedef struct {
+    s32 mode;
+    char name[0xFC];
+} PathArgs;
+
+extern s32 D_003FA750;
+extern PathArgs D_0114C800;
+extern u8 D_0114C700[];
+extern s32 D_0114C740[];
+extern s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *);
+
+s32 func_002A8FF0(const char *name, s32 mode) {
+    s32 i;
+
+    if (D_003FA750 < 0) {
+        return 0;
+    }
+    for (i = 0; i < 0xFC; i++) {
+        if ((D_0114C800.name[i] = name[i]) == 0) {
+            break;
+        }
+    }
+    if (i == 0xFC) {
+        D_0114C800.name[0xFB] = 0;
+        i = 0xFB;
+    }
+    D_0114C800.mode = mode;
+    D_0114C800.name[0xFB] = 0;
+    if (sceSifCallRpc(D_0114C700, 3, 0, &D_0114C800, i + 5, D_0114C740, 4, 0, 0) < 0) {
+        return -1;
+    }
+    return D_0114C740[0];
+}

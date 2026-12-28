@@ -1,3 +1,4 @@
+/* Parked: score 230. */
 #include "common.h"
 
 typedef struct Root001182E8 {
@@ -49,13 +50,13 @@ void func_001182E8(Unit001182E8 *unit) {
         p[4] = -1.0f;
         *p = 0.0f;
     } else {
-        (*(void (**)(s32, f32))0x100970)(motion, unit->frame);
-        (*(void (**)(void))0x10087C)();
-        (*(void (**)(s32))0x100A98)(0);
-        (*(void (**)(s32, f32, f32, f32))0x100A74)(0, unit->x, unit->y, unit->z);
-        (*(void (**)(s32, s32, s32, s32))0x100920)(0, unit->rx, unit->ry, unit->rz);
-        (*(void (**)(s32, f32, f32, f32))0x100938)(0, unit->sx, unit->sy, unit->sz);
-        (*(void (**)(void))0x100974)();
+        ((void (*)(s32, f32)) *(s32 *)0x100970)(motion, unit->frame);
+        ((void (*)(void)) *(s32 *)0x10087C)();
+        ((void (*)(s32)) *(s32 *)0x100A98)(0);
+        ((void (*)(s32, f32, f32, f32)) *(s32 *)0x100A74)(0, unit->x, unit->y, unit->z);
+        ((void (*)(s32, s32, s32, s32)) *(s32 *)0x100920)(0, unit->rx, unit->ry, unit->rz);
+        ((void (*)(s32, f32, f32, f32)) *(s32 *)0x100938)(0, unit->sx, unit->sy, unit->sz);
+        ((void (*)(void)) *(s32 *)0x100974)();
         p = D_16CC60[unit->id];
         end = p;
         *p++ = unit->x;
@@ -65,7 +66,7 @@ void func_001182E8(Unit001182E8 *unit) {
         *p = 0.0f;
         end = func_001184A8(unit->root->child, end);
         end[3] = -1.0f;
-        (*(void (**)(void))0x10080C)();
+        ((void (*)(void)) *(s32 *)0x10080C)();
     }
     D_16CC30[unit->id] = 1;
 }

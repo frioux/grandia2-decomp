@@ -1,3 +1,4 @@
+/* Parked: score 280. */
 #include "common.h"
 
 s32 func_00117B18(s32 *p) {

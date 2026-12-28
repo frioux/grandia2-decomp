@@ -24,3 +24,30 @@ u32 func_00208910(void *arg0, s32 arg1) {
     temp_v1 = (double) temp_v1;
     return var_v0;
 }
+
+typedef struct  {
+    u8 *base;
+    u32 next;
+    u32 end;
+} Arena;
+
+u32 func_00208958(Arena *arena, s32 size) {
+    u32 from = arena->next;
+    u32 result;
+    u32 new_var;
+    new_var = from;
+    if (new_var & 3) {
+        from = (from & (~3)) + 4;
+    }
+    new_var = from + size;
+    {
+        u32 to = new_var;
+        result = to < arena->end;
+        if (result != 0) {
+            arena->next = to;
+            new_var = from;
+            result = new_var;
+        }
+    }
+    return result;
+}

@@ -1,27 +1,28 @@
-/* score 400: same size as the disc, different instructions. */
+/* Parked: score 105. */
 #include "common.h"
 
-typedef struct {
-    f32 x, y, z;
+typedef struct  {
+    f32 x;
+    f32 y;
+    f32 z;
 } Vec3;
-
-typedef struct {
+typedef struct  {
     s32 unk0;
     u8 pad4[0xC];
 } Unk16F670Slot;
-
-typedef struct {
+typedef struct  {
     s32 id;
     s32 value;
     s32 unk8;
     s32 unkC;
-    f32 x, y, z;
+    f32 x;
+    f32 y;
+    f32 z;
     u8 pad1C[4];
     f32 unk20[5];
     Unk16F670Slot slots[8];
 } Unk16F670;
-
-typedef struct {
+typedef struct  {
     f32 unk0;
     s32 unk4;
     s32 unk8;
@@ -29,16 +30,14 @@ typedef struct {
     s32 unk10;
     f32 unk14;
 } Unk165DD0;
-
-typedef struct {
+typedef struct  {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } Unk16F940;
-
 extern Unk16F670 D_0016F670[];
 extern s32 D_00165DE8[];
-extern Unk165DD0 D_00165DD0;
+extern volatile Unk165DD0 D_00165DD0;
 extern Unk16F940 D_0016F940;
 extern s32 D_0016F668;
 extern void func_00136438(void);
@@ -46,7 +45,6 @@ extern void func_00136438(void);
 void func_001330D0(void) {
     s32 i;
     Unk16F670 *e;
-
     D_0016F668 = 0x100E;
     func_00136438();
     e = D_0016F670;
@@ -54,9 +52,9 @@ void func_001330D0(void) {
         e->id = 1;
         e->value = 1;
         e->unkC = 0;
-        e->x = i * 160.0f + 8.0f;
+        e->x = (i * 160.0f) + 8.0f;
         e->y = -80.0f;
-        e->unk20[0] = e->unk20[1] = 0.0f;
+        e->unk20[0] = (e->unk20[1] = 0.0f);
         e->unk20[4] = 0.0f;
         e->unk20[3] = 0.0f;
         e->unk20[2] = 0.0f;
@@ -77,6 +75,12 @@ void func_001330D0(void) {
     D_00165DD0.unk0 = 0.0f;
     D_0016F940.unk4 = 0;
     D_00165DD0.unk8 = 0;
+    do {
+    }
+    while (0);
     D_00165DD0.unkC = 0;
+    do {
+    }
+    while (0);
     D_00165DD0.unk10 = 0;
 }

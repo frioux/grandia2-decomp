@@ -1,0 +1,165 @@
+/* Parked: score 647. The high half of D_001655D0 is kept in two registers, which makes the frame 16 bytes bigger. */
+#include "common.h"
+
+typedef struct {
+    s32 count;
+    s32 kind;
+    s32 pace;
+} Setup00111550;
+
+extern s32 D_00164B2C;
+extern u32 D_0016184C;
+extern Setup00111550 D_001655C8;
+typedef struct {
+    s32 mode;
+    s32 unk4;
+    u8 enemies[4];          /* +0x8 */
+    u8 allies[8];           /* +0xC */
+} Test00111550;
+
+extern Test00111550 D_001655D0;
+extern u8 D_001655DC[];
+extern u8 D_001655D8[];
+extern s32 D_001656E0;
+extern char *D_001657F8[];
+extern char *D_00165820[];
+extern char D_00166A68[];
+extern char D_00166A78[];
+extern char D_00166A90[];
+extern char D_00166A98[];
+extern char D_00166AA8[];
+extern char D_00166AB8[];
+extern char D_00166AC8[];
+extern char D_00166AD0[];
+extern char D_00166AE0[];
+extern char D_00166AE8[];
+extern void func_0010E350(s32, s32);
+
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+
+/* The debug menu's page for setting up a test battle. */
+void func_00111550(void) {
+    u8 *value;
+    s32 i;
+
+    value = D_00164B2C < 8 ? &D_001655DC[D_00164B2C] : (u8 *)&D_001655D0 + D_00164B2C;
+    if (D_0016184C & 0x10) {
+        if (--D_00164B2C < 0) {
+            D_00164B2C = 15;
+        }
+    } else if (D_0016184C & 0x20) {
+        if (++D_00164B2C >= 16) {
+            D_00164B2C = 0;
+        }
+    } else if (D_0016184C & 0x40) {
+        if (D_00164B2C < 8) {
+            do {
+                if (*value == 0) {
+                    *value = 0xC2;
+                } else {
+                    *value -= 1;
+                }
+            } while (D_00165820[*value] == 0);
+        } else if (D_00164B2C < 12) {
+            do {
+                if (*value == 0) {
+                    *value = 9;
+                } else {
+                    *value -= 1;
+                }
+            } while (D_001657F8[*value] == 0);
+        } else if (D_00164B2C == 12) {
+            if (D_001655C8.pace <= 0) {
+                D_001655C8.pace = 2;
+            } else {
+                D_001655C8.pace -= 1;
+            }
+        } else if (D_00164B2C == 13) {
+            if (D_001655C8.count < 2) {
+                D_001655C8.count = 0x7F;
+            } else {
+                D_001655C8.count -= 1;
+            }
+        } else if (D_00164B2C == 14) {
+            if (D_001655C8.kind <= 0) {
+                D_001655C8.kind = 7;
+            } else {
+                D_001655C8.kind -= 1;
+            }
+        } else {
+            D_001656E0 ^= 1;
+        }
+    } else if (D_0016184C & 0x80) {
+        if (D_00164B2C < 8) {
+            do {
+                if (*value == 0xC2) {
+                    *value = 0;
+                } else {
+                    *value += 1;
+                }
+            } while (D_00165820[*value] == 0);
+        } else if (D_00164B2C < 12) {
+            do {
+                if (*value == 9) {
+                    *value = 0;
+                } else {
+                    *value += 1;
+                }
+            } while (D_001657F8[*value] == 0);
+        } else if (D_00164B2C == 12) {
+            if (D_001655C8.pace >= 2) {
+                D_001655C8.pace = 0;
+            } else {
+                D_001655C8.pace += 1;
+            }
+        } else if (D_00164B2C == 13) {
+            if (D_001655C8.count >= 0x80) {
+                D_001655C8.count = 1;
+            } else {
+                D_001655C8.count += 1;
+            }
+        } else if (D_00164B2C == 14) {
+            if (D_001655C8.kind >= 7) {
+                D_001655C8.kind = 0;
+            } else {
+                D_001655C8.kind += 1;
+            }
+        } else {
+            D_001656E0 ^= 1;
+        }
+    }
+    PRINT(0x10007, D_00166A68);
+    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x30009, D_00166A78);
+    if (D_00164B2C < 8) {
+        func_0010E350(1, D_00164B2C + 10);
+    } else if (D_00164B2C < 12) {
+        func_0010E350(13, D_00164B2C + 2);
+    } else if (D_00164B2C == 12) {
+        func_0010E350(13, 15);
+    } else {
+        func_0010E350(13, D_00164B2C + 4);
+    }
+    value = D_001655DC;
+    for (i = 0; i < 8; i++) {
+        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)((i + 10) | 0x30000, D_00166A90, i, D_00165820[*value++]);
+    }
+    value = D_001655DC - 4;
+    for (i = 0; i < 4; i++) {
+        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)((i + 10) | 0xF0000, D_00166A90, i, D_001657F8[*value++]);
+    }
+    PRINT(0xF000F, D_00166A98);
+    switch (D_001655D0.mode) {
+    case 0:
+        PRINT(0x100010, D_00166AA8);
+        break;
+    case 1:
+        PRINT(0x100010, D_00166AB8);
+        break;
+    case 2:
+        PRINT(0x100010, D_00166AC8);
+        break;
+    }
+    PRINT(0xF0011, D_00166AD0, D_001655C8.count);
+    PRINT(0xF0012, D_00166AE0, D_001655C8.kind);
+    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0xF0013, D_00166AE8, D_001656E0);
+}

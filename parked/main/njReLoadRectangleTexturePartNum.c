@@ -1,0 +1,105 @@
+/* score 385: the disc picks the line length with movz on a copy of the width. */
+#include "common.h"
+
+/* G: 8 */
+
+typedef struct {
+    s32 unk0;
+    u32 count;
+} TexList;
+
+typedef struct {
+    u8 pad0[0x18];
+    u8 pad18[2];
+    u16 format;
+    s32 group;
+    u8 pad20[4];
+    u32 unk24;
+    u32 unk28;
+    u32 unk2C;
+} Tex;
+
+typedef struct {
+    u8 pad0[8];
+    s32 x;
+    s32 y;
+    s32 source_x;
+    s32 source_y;
+    s32 width;
+} Rect;
+
+extern TexList *D_002E6D18[];
+extern Tex *func_002745D8(u32);
+extern u8 *thTex_Get_Image(Tex *);
+extern s32 func_00273DF0(s32);
+extern s32 func_00273CF8(void *);
+extern void thTex_Load_Conv(Tex *, u8 *, u32, u8 *, Rect *);
+extern void func_00273690(Tex *, u8 *);
+extern void scePrintf(char *, ...);
+extern char D_003FCBE8[];
+
+/* Load a rectangle of new pixels into one texture of the current list. */
+s32 njReLoadRectangleTexturePartNum(u32 number, u8 *data, s32 unused, Rect *rect) {
+    Tex *tex;
+    u8 *image;
+    s32 kind;
+    s32 stride;
+    s32 width;
+    s32 line;
+    s32 from;
+    s32 to;
+    u16 format;
+    u32 saved24;
+    u32 saved28;
+    u32 saved2C;
+
+    if (!D_002E6D18[0] || number >= D_002E6D18[0]->count) {
+        return -1;
+    }
+    tex = func_002745D8(number);
+    image = thTex_Get_Image(tex);
+    if (rect->x || rect->y || rect->source_x || rect->source_y) {
+        format = tex->format;
+        kind = func_00273DF0(tex->group);
+        stride = func_00273CF8(&tex->pad18);
+        width = rect->width;
+        line = width ? width : stride;
+        switch (format & 0x7F00) {
+        case 0x100:
+        case 0x300:
+        case 0x900:
+        case 0xD00:
+        case 0x1000:
+            to = rect->y * stride + rect->x;
+            from = rect->source_y * line + rect->source_x;
+            if (!width) {
+                from = 0;
+            }
+            if (!kind) {
+                from <<= 2;
+                to <<= 2;
+            } else {
+                from <<= 1;
+                to <<= 1;
+            }
+            break;
+        default:
+            scePrintf(D_003FCBE8, format);
+            for (;;) {
+            }
+        }
+    } else {
+        to = 0;
+        from = 0;
+        width = rect->width;
+    }
+    saved24 = tex->unk24;
+    saved28 = tex->unk28;
+    saved2C = tex->unk2C;
+    thTex_Load_Conv(tex, data + from, (width << 16) | (from & 0xFFFF), image + to, rect);
+    tex->unk24 = saved24;
+    tex->unk28 = saved28;
+    tex->unk2C = saved2C;
+    func_00273690(tex, image);
+    return 1;
+}

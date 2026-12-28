@@ -1,37 +1,36 @@
-/* Parked: score 210 (levers). */
+/* Parked: score 130 (permuter). */
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     u32 offset;
     u32 info;
 } Rel;
-
 extern u32 func_0015F8C8(u8 *p, s32 offset);
 extern void func_0015F908(u8 *p, s32 offset, u32 value);
 extern u32 func_0015F960(s32 value);
 
-/* Applies one relocation of a module loaded at `text`; `low` is the low half
- * that belongs to a HI16. */
 s32 func_0015F970(u8 *text, Rel rel, s32 low) {
     u32 word = func_0015F8C8(text, rel.offset);
+    int new_var;
     switch (rel.info & 0xFF) {
         case 1:
-            func_0015F908(text, rel.offset, ((((word & 0xFFFF) + low) + ((u32)text)) & 0xFFFF) | (word & 0xFFFF0000));
+            func_0015F908(text, rel.offset, ((((word & 0xFFFF) + low) + ((u32) text)) & 0xFFFF) | (word & 0xFFFF0000));
             break;
         case 2:
-            func_0015F908(text, rel.offset, (word + low) + ((u32)text));
+            func_0015F908(text, rel.offset, (word + low) + ((u32) text));
             break;
         case 4:
             do {
-            func_0015F908(text, rel.offset, (word & 0xFC000000) | ((((((word & 0x3FFFFFF) << 2) + low) + ((u32)text)) & 0xFFFFFFF) >> 2));
+            new_var = (((((word & 0x3FFFFFF) << 2) + low) + ((u32) text)) & 0xFFFFFFF) >> 2;
+            func_0015F908(text, rel.offset, (word & 0xFC000000) | new_var);
         }
         while (0);
             break;
         case 5:
-            func_0015F908(text, rel.offset, (word & 0xFFFF0000) | func_0015F960(((word << 16) + low) + ((u32)text)));
+            func_0015F908(text, rel.offset, (word & 0xFFFF0000) | func_0015F960(((word << 16) + low) + ((u32) text)));
             break;
         case 6:
-            func_0015F908(text, rel.offset, ((((word & 0xFFFF) + low) + ((u32)text)) & 0xFFFF) | (word & 0xFFFF0000));
+            func_0015F908(text, rel.offset, (new_var = (((word & 0xFFFF) + low) + ((u32) text)) & 0xFFFF) | (word & 0xFFFF0000));
             break;
     }
     return 1;

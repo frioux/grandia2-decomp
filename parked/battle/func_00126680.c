@@ -8,11 +8,7 @@ void func_00126680(void) {
     f32 eased;
     f32 turn;
     s32 delta;
-//{
 
-//|
-    BattleCamera *camera = &D_16D768;
-//}
 
     if (D_16D768.duration == 0) {
         D_001656E8.target = *(Vec3f *)&D_16D768.x;
@@ -31,21 +27,13 @@ void func_00126680(void) {
     D_001656E8.offset.y = D_16D768.from_offset.y + (D_16D768.offset.y - D_16D768.from_offset.y) * t;
     D_001656E8.offset.z = D_16D768.from_offset.z + (D_16D768.offset.z - D_16D768.from_offset.z) * t;
     D_001656E8.pitch = (s32)((f32)D_16D768.from_pitch + (f32)(D_16D768.pitch - D_16D768.from_pitch) * eased);
-//{
     delta = (D_16D768.yaw - D_16D768.from_yaw) & 0xFFFF;
-//|
-    delta = (u16)(D_16D768.yaw - D_16D768.from_yaw);
-//}
     if (delta < 0x8000) {
         D_001656E8.yaw = (s32)((f32)D_16D768.from_yaw + (f32)delta * eased);
     } else {
         D_001656E8.yaw = (s32)((f32)D_16D768.from_yaw - (f32)(0x10000 - delta) * eased);
     }
-//{
     delta = (D_16D768.roll - D_16D768.from_roll) & 0xFFFF;
-//|
-    delta = (u16)(D_16D768.roll - D_16D768.from_roll);
-//}
     if (delta < 0x8000) {
         D_001656E8.roll = (s32)((f32)D_16D768.from_roll + (f32)delta * t);
     } else {

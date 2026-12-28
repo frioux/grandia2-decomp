@@ -2,7 +2,7 @@
 """Match what can be matched without a person: every function still in assembly.
 
     sweep.py <binary> [--minutes N] [-j N] [--max-instructions N] [--skip FROM:TO]...
-             [--only FILE] [--game] [--nosched] [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
+             [--only FILE] [--game] [--nosched] [--oldas] [--no-levers] [--no-permute] [--permute-max-score N] [--budget X]
              [--retry] [--redo]
 
 For each function up to the size limit: m2c's draft and its variants (for the
@@ -19,7 +19,7 @@ permuter on recorded near misses. Add the wins with tools/fast/add_wins.py.
 -j defaults to half the cores. --game leaves out the ranges of
 config/libraries.txt, --skip a range of addresses (hex, TO exclusive).
 --only takes a file of function names and tries just those. --nosched tries the drafts as built without the first scheduling pass
-(`#pragma nosched`; with --redo or --retry to revisit what is recorded).
+(`#pragma nosched`; with --redo or --retry to revisit what is recorded). --oldas does the same with `#pragma oldas`.
 """
 
 import argparse
@@ -202,6 +202,7 @@ def main():
     ap.add_argument("--only", help="a file of function names to try")
     ap.add_argument("--game", action="store_true")
     ap.add_argument("--nosched", action="store_true")
+    ap.add_argument("--oldas", action="store_true")
     ap.add_argument("--retry", action="store_true")
     ap.add_argument("--redo", action="store_true")
     args = ap.parse_args()
@@ -224,6 +225,9 @@ def main():
     if args.nosched:
         for d in drafts.values():
             d["texts"] = ["#pragma nosched\n" + text for text in d["texts"]]
+    if args.oldas:
+        for d in drafts.values():
+            d["texts"] = ["#pragma oldas\n" + text for text in d["texts"]]
     old = {} if args.redo else done(args.binary)
     skip = skipped(args.binary, args.skip, args.game)
     finished = ("match", "levers", "permute")

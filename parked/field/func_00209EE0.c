@@ -1,38 +1,36 @@
-/* not yet matching: push a model node on the list. */
+/* score 550 - 2 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {
     s32 unk0;
-    s32 model;
+    s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
     s32 unk14;
     s32 unk18;
-} Node;
+} S209EE0;
 
 typedef struct {
     s32 count;
-    Node nodes[1];
-} NodeList;
+    S209EE0 entries[1];
+} S209EE0List;
 
 typedef struct {
     u8 pad0[0x18];
-    NodeList *nodes;
-} Context;
+    S209EE0List *list;
+} S23A878;
 
-extern Context *D_0023A878;
+extern S23A878 *D_0023A878;
 
-Node *func_00209EE0(s32 model, s32 arg1) {
-    NodeList *list = D_0023A878->nodes;
-    Node *node = &list->nodes[list->count++];
+S209EE0 *func_00209EE0(s32 arg0, s32 arg1) {
+    S209EE0List *list = D_0023A878->list;
+    s32 n = list->count++;
 
-//P
-    node->unkC = 0;
-    node->model = model;
-    node->unk8 = arg1;
-    node->unk14 = 0;
-    node->unk10 = 0;
-//E
-    return node;
+    list->entries[n].unkC = 0;
+    list->entries[n].unk4 = arg0;
+    list->entries[n].unk8 = arg1;
+    list->entries[n].unk14 = 0;
+    list->entries[n].unk10 = 0;
+    return &list->entries[n];
 }
