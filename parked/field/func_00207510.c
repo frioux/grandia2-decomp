@@ -10,23 +10,5 @@ s32 func_00207510(void) {
         return 0;
     }
     kind = value & 0xF000;
-//{
     return kind != 0xE000 && kind != 0xF000;
-//|
-    return kind == 0xE000 ? 0 : kind != 0xF000;
-//|
-    switch (kind) {
-    case 0xE000:
-    case 0xF000:
-        return 0;
-    }
-    return 1;
-//|
-    if (kind == 0xE000 || kind == 0xF000) {
-        return 0;
-    }
-    return 1;
-//|
-    return (kind != 0xE000) & (kind != 0xF000);
-//}
 }

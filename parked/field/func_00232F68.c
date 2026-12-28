@@ -21,20 +21,14 @@ void func_00232F68(S232BD8Vec *a, S232BD8Vec *b, S232BD8Vec *c, s32 color) {
     s32 *colors = D_0023A3D4;
     S232BD8Vec *verts = (S232BD8Vec *)(colors + 4);
 
-//P
     prim.verts = verts;
     prim.colors = colors;
     prim.unk8 = 0;
     prim.type = 4;
-//E
-//{
-    colors[0] = colors[1] = colors[2] = colors[3] = color;
-//|
-    colors[3] = color;
     colors[0] = color;
     colors[1] = color;
     colors[2] = color;
-//}
+    colors[3] = color;
     verts[0].x = a->x;
     verts[0].y = a->y;
     verts[0].z = a->z;
