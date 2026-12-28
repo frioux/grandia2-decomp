@@ -1,4 +1,4 @@
-/* PARKED near score 870-1100: registers only in the loops, plus two
+/* PARKED near score 855-1100: registers only in the loops, plus two
  * instructions the disc has in the prologue and the party loops. */
 #include "common.h"
 
@@ -78,7 +78,7 @@ void func_001A47E8(void) {
             for (j = 0; j < 6; j++) {
                 for (k = 0; k < 10; k++) {
                     if ((m->skill[j] == D_246908[k]) && (m->skill[j] != 0)) {
-                        D_246930[k][m->slot[j]] = i;
+                        D_246930[k][(((union { __typeof__(m->slot[j]) v; char b; } *) &(m->slot[j]))->v)] = i;
                     }
                 }
             }
