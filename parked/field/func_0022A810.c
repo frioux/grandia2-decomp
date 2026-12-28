@@ -1,4 +1,4 @@
-/* score 365 - near miss, registers or instruction order differ */
+/* score 185 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -24,6 +24,7 @@ extern S22A810Vert *D_0023A3D4;
 void func_0022A810(S22A810 *obj) {
     S22A810Vert *p;
     f32 amount = obj->amount;
+    int new_var;
     f32 width = amount * 40.0f;
     s32 row = ((obj->kind << 1) & 2) + (obj->frame & 1);
     f32 scale = D_0023B2D8[row].x;
@@ -91,7 +92,8 @@ void func_0022A810(S22A810 *obj) {
     p[1].z = 0.75f;
     p[2].x = right;
     p[2].y = 0.0f;
-    p[2].z = 0.75f;
+    new_var = 2;
+    p[new_var].z = 0.75f;
     right = left + 640.0f;
     bottom = top + 480.0f;
     p[0].color = 0;

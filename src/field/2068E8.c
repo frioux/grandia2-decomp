@@ -1,4 +1,3 @@
-/* score 220 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -16,7 +15,7 @@ extern s8 D_002473F0[];
 extern void func_001F5AF0(s32);
 extern void func_00206CA8(void);
 extern void func_00207578(s32, s32, s32);
-extern void func_0021A548(s32);
+extern void func_0021A548(volatile unsigned short);
 
 void func_002068E8(void) {
     s32 i;
@@ -29,9 +28,9 @@ void func_002068E8(void) {
     }
     func_00206CA8();
     if (D_002396D8 == 0) {
-        D_002396F1 = 1;
         D_00239800 = 0;
         D_00239808 = 0;
+        D_002396F1 = 1;
         D_002397FD = 0;
         func_0021A548(0);
     }
@@ -45,11 +44,9 @@ void func_002068E8(void) {
             D_0023A358->members = 0;
         } else {
             func_001F5AF0(D_002396F1);
-            do {
-            }
-            while (0);
             for (i = 0; i < 4; i++) {
-                D_0023A358->members |= 1 << (8 - D_002473F0[i]);
+                s32 bit = 1 << (8 - D_002473F0[i]);
+                D_0023A358->members |= bit;
             }
         }
     }

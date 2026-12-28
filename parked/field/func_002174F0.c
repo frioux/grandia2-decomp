@@ -1,4 +1,4 @@
-/* score 255 - near miss, registers or instruction order differ */
+/* score 185 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -39,6 +39,7 @@ extern void func_0021AE98(s16 *, f32, f32);
 extern void func_0021A5E8(S2174F0Model *);
 
 void func_002174F0(S2174F0Node *node) {
+    S2174F0Node **new_var;
     S2174F0Model *model;
     s32 skip;
     s32 pushed;
@@ -71,8 +72,9 @@ void func_002174F0(S2174F0Node *node) {
         D_0023AF60 = node->u;
         D_0023AF64 = node->v;
         if (((u16) D_0023AF1C) & 0x80) {
+            new_var = &node;
             if ((model != 0) && (model->keys != 0)) {
-                func_0021AE98(node->model->keys, node->u, node->v);
+                func_0021AE98(node->model->keys, (*new_var)->u, node->v);
             }
         }
         do {

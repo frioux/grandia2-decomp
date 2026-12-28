@@ -1,4 +1,4 @@
-/* score 295 - near miss, registers or instruction order differ */
+/* score 190 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct S21A170Node {
@@ -59,10 +59,13 @@ void func_0021A170(void) {
                 (*((void (**)(s32)) 0x10335C))(D_0023AF20);
             } else {
                 (*((void (**)(s32, s32)) 0x10337C))(i, 0);
+                node = node->next;
             }
-            node = node->next;
             if (node == 0) {
-  do { break; } while (0);
+                do {
+                    break;
+                }
+                while (0);
             }
         }
     }
