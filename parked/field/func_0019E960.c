@@ -1,13 +1,8 @@
 /* PARKED at score 10: register allocation and instruction order differ. */
 #include "common.h"
 
-/* PARKED at score 440: the multiply by 0xD0 is built differently and the 3/4 result swaps registers. */
-
 extern u8 D_00236DF8;   /* the text is single byte */
-//{
-extern u16 *D_00236E70;
-//|
-extern s16 *D_00236E70;
+extern u16 *D_00236E70; /* character codes by number */|
 //} /* character codes by number */
 
 /* The font code of the character at `text`; returns which font it is in. */
@@ -30,17 +25,7 @@ s32 func_0019E960(u16 *out, u16 *text) {
         if ((*out) <= 0x889E) {
             font = 2;
         } else {
-//{
-            font = ((*out) < 0x989F) ? 4 : 3;
-//|
-            font = 3 + ((*out) <= 0x989E);
-//|
-            font = ((*out) >= 0x989F) ? 3 : 4;
-//|
-            { s32 four = 4; font = 3; if (*out <= 0x989E) font = four; }
-//|
-            font = ((*out) <= 0x989E) ? (u16)4 : 3;
-//}
+            font = ((*out) <= 0x989E) ? 4 : 3;
         }
     } else {
         *out = code;
