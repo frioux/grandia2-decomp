@@ -1,319 +1,294 @@
-/* Parked: score 8906. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 6319. Creates and places the party; loop registers and the order of the loads differ. */
 #include "common.h"
 
-extern s32 func_0014B378();
-extern s32 func_0014B630();
-extern s32 D_00161B18;
-extern s32 D_00163708;
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3;
+
+typedef struct {
+    f32 x;
+    f32 z;
+} Point;
+
+typedef struct {
+    s32 unk0;
+    u32 frames;
+} Motion;
+
+typedef struct Actor Actor;
+
+typedef struct {
+    u8 unk0[0x2C];
+    s16 weight;
+} Stats;
+
+typedef struct {
+    s32 id;
+    u8 unk4[4];
+    s32 unk8;
+    u8 unkC[4];
+    Stats *stats;
+    void (*setup)(Actor *actor, s32 command);
+    u8 unk18[8];
+    u8 sound[0x18];
+    Motion *motion;
+    u8 unk3C[0x34];
+    s32 motionFlags;
+    u8 unk74[0x6C];
+} Record;
+
+struct Actor {
+    s32 index;
+    s32 unk4;
+    s32 unk8;
+    f32 alpha;
+    Vec3 unk10;
+    f32 unk1C;
+    s32 unk20;
+    u8 *unk24;
+    Motion *motion;
+    s32 sound;
+    s32 unk30;
+    s32 unk34;
+    f32 frame;
+    f32 unk3C;
+    f32 last;
+    f32 end;
+    s32 kind;
+    s32 unk4C;
+    s32 state;
+    s32 step;
+    u8 unk58[8];
+    s32 flags;
+    s32 unk64;
+    u8 unk68[4];
+    s32 timer;
+    u8 unk70[0x10];
+    Vec3 position;
+    Vec3 goal;
+    u8 unk98[0xC];
+    s32 unkA4;
+    s32 angle;
+    s32 unkAC;
+    s32 unkB0;
+    f32 unkB4;
+    f32 unkB8;
+    f32 unkBC;
+    s32 charge;
+    f32 unkC4;
+    f32 unkC8;
+    u8 unkCC[4];
+    f32 unkD0;
+    f32 unkD4;
+    s32 unkD8;
+    s32 unkDC;
+    s32 unkE0;
+    u8 unkE4[8];
+    s32 unkEC;
+    s32 unkF0;
+    s32 unkF4;
+    s32 unkF8;
+    s32 unkFC;
+    s32 unk100;
+    s32 unk104;
+    u8 unk108[0x18];
+    Record *data;
+    u8 unk124[0x10];
+    s32 unk134;
+    u8 unk138[0x88];
+    s32 unk1C0;
+    u8 unk1C4[0x90];
+};
+
+typedef struct {
+    Point enemies[8];
+    Point party[4];
+} Formation;
+
+typedef struct {
+    u8 unk0[0x10];
+    u8 party[4];
+} Encounter;
+
+extern Encounter D_001655C8;
+extern Actor D_00161B18[];
+extern Record D_00163708[];
 extern s32 D_00164AC8;
 extern s32 D_00164AD0;
-extern s32 D_00164AD8;
-extern s32 D_00164AF8;
-extern u8 D_001655D8;
+extern s32 D_00164AD8[];
+extern s32 D_00164AF8[];
+extern void func_0014B378(Actor *actor, Record *record);
+extern void func_0014B630(Actor *actor, Record *record);
 
-void func_0014B890(s32 arg0) {
-    u8 sp[32];
-    s32 *var_a2;
-    s32 *var_s0;
-    s32 *var_s2_3;
-    s32 *var_v1;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    s32 *temp_a2;
-    s32 *temp_a3;
-    s32 *temp_s2;
-    s32 *temp_v1_3;
-    s32 *var_a0;
-    s32 *var_a2_2;
-    s32 *var_s0_2;
-    s32 *var_s1;
-    s32 *var_v1_3;
-    s32 temp_a0;
-    s32 temp_a1_2;
-    s32 temp_s0_2;
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_4;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_a1_3;
-    s32 var_a1_4;
-    s32 var_a3;
-    s32 var_a3_2;
-    s32 var_s1_2;
-    s32 var_s1_3;
-    s32 var_s1_4;
-    s32 var_s1_5;
-    s32 var_s1_6;
-    s32 var_s1_7;
-    s32 var_s2;
-    s32 var_s2_2;
-    s32 var_s3;
-    s32 var_s4;
-    s32 var_t0;
-    s32 var_t1;
-    s32 var_v0;
-    u8 *var_v1_2;
-    u8 *temp_a1;
-    u8 *temp_s0;
-    u8 *temp_s2_2;
-    var_v1 = &D_00161B18;
-    var_s2 = 0;
-    do {
-        *((s32 *) (((u8 *) var_v1) + 0)) = var_s2;
-        *((s32 *) (((u8 *) var_v1) + 0x48)) = 0;
-        var_s2 += 1;
-        *((s32 *) (((u8 *) var_v1) + 4)) = 0;
-        var_v1 += 0x254;
+#define Random (*(s32 (**)(void))0x101970)
+
+/* Creates the party's combatants, places them and orders their turns. */
+void func_0014B890(Formation *formation) {
+    s32 order[4];
+    f32 weight[4];
+    s32 i;
+    s32 j;
+    s32 count;
+    s32 total;
+
+    for (i = 0; i < 12; i++) {
+        D_00161B18[i].index = i;
+        D_00161B18[i].kind = 0;
+        D_00161B18[i].unk4 = 0;
     }
-    while (var_s2 < 0xC);
-    var_s4 = 0;
-    var_s2_2 = 0;
-    var_v1_2 = &D_001655D8;
-    do {
-        if ((*var_v1_2) != 0) {
-            var_s1 = &D_00163708;
-            var_a3 = 0;
-            temp_s0 = (var_s4 * 0x254) + (&D_00161B18);
-            if (D_00163708 != (*var_v1_2)) {
-                var_s3 = var_s2_2 + 1;
-                loop_6:
-                var_a3 += 1;
-                var_a1 = var_a3 < 4;
-                var_s1 += 0xE0;
-                if (var_a1 != 0) {
-                    if ((*var_s1) == (&D_001655D8)[var_s2_2]) {
-                        goto block_10;
-                    }
-                    goto loop_6;
-                }
-            } else {
-                var_s3 = var_s2_2 + 1;
-                var_a1 = 1;
-                block_10:
-                if (var_a1 != 0) {
-                    *((s32 *) (((u8 *) temp_s0) + 8)) = 5;
-                    *((void **) (((u8 *) temp_s0) + 0x120)) = (void *) ((var_a3 * 0xE0) + (&D_00163708));
-                    func_0014B378(temp_s0, var_s1, &D_00163708, var_a3);
-                    temp_a1 = *((void **) (((u8 *) var_s1) + 0x38));
-                    temp_v1 = *((s32 *) (((u8 *) var_s1) + 0x70));
-                    *((s32 *) (((u8 *) temp_s0) + 0x20)) = (s32) (*((s32 *) (((u8 *) var_s1) + 8)));
-                    *((s32 **) (((u8 *) temp_s0) + 0x24)) = (s32 *) (var_s1 + 0x20);
-                    *((s32 *) (((u8 *) temp_s0) + 0x30)) = temp_v1;
-                    *((void **) (((u8 *) temp_s0) + 0x28)) = temp_a1;
-                    *((s32 *) (((u8 *) temp_s0) + 0x34)) = temp_v1;
-                    *((s32 *) (((u8 *) temp_s0) + 0x40)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x38)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x2C)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x38)) = 0;
-                    var_s4 += 1;
-                    *((s32 *) (((u8 *) temp_s0) + 0x40)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x44)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x48)) = 0x80;
-                    *((s32 *) (((u8 *) temp_s0) + 0x54)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x48)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x100)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x104)) = 0;
-                    *((f32 *) (((u8 *) temp_s0) + 0x3C)) = 0.5f;
-                    (*((s32 (**)()) (((u8 *) var_s1) + 0x14)))(temp_s0, 0x80, *((s32 *) (((u8 *) temp_a1) + 4)));
-                    *((s32 *) (((u8 *) temp_s0) + 0x48)) = 1;
-                    *((s32 *) (((u8 *) temp_s0) + 0xEC)) = 0;
-                    *(((*((s32 *) (((u8 *) temp_s0) + 0))) * 4) + (&D_00164AF8)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xF0)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xF4)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xF8)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xFC)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xDC)) = 0x80;
-                    *((s32 *) (((u8 *) temp_s0) + 0xE0)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xAC)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xA4)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xA8)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0xB0)) = 0;
-                    *((f32 *) (((u8 *) temp_s0) + 0xBC)) = 1.0f;
-                    *((f32 *) (((u8 *) temp_s0) + 0xB8)) = 1.0f;
-                    *((f32 *) (((u8 *) temp_s0) + 0xB4)) = 1.0f;
-                    *((f32 *) (((u8 *) temp_s0) + 0x1C)) = 0.0f;
-                    *((f32 *) (((u8 *) temp_s0) + 0x18)) = 0.0f;
-                    *((f32 *) (((u8 *) temp_s0) + 0x14)) = 0.0f;
-                    *((f32 *) (((u8 *) temp_s0) + 0x10)) = 0.0f;
-                    *((f32 *) (((u8 *) temp_s0) + 0xC)) = 1.0f;
-                    *((s32 *) (((u8 *) temp_s0) + 0xC0)) = 0;
-                    *((f32 *) (((u8 *) temp_s0) + 0xD0)) = 0.0f;
-                    *((f32 *) (((u8 *) temp_s0) + 0xD4)) = 1.0f;
-                    *((s32 *) (((u8 *) temp_s0) + 0xD8)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x4C)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x60)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x64)) = 0;
-                    *((s32 *) (((u8 *) temp_s0) + 0x6C)) = 0;
-                    func_0014B630(temp_s0, var_s1);
-                    goto block_13;
+    count = 0;
+    for (i = 0; i < 4; i++) {
+        if (D_001655C8.party[i]) {
+            Actor *actor = &D_00161B18[count];
+            Record *record = D_00163708;
+
+            for (j = 0; j < 4; j++, record++) {
+                if (record->id == D_001655C8.party[i]) {
+                    break;
                 }
             }
-        } else {
-            var_s3 = var_s2_2 + 1;
-            block_13:
-            *((var_s2_2 * 4) + (&D_00164AD8)) = 0;
-        }
-        var_s2_2 = var_s3;
-        var_v1_2 = &(&D_001655D8)[var_s2_2];
-    }
-    while (var_s2_2 < 4);
-    D_00164AC8 = var_s4;
-    D_00164AD0 = var_s4;
-    var_s0 = &D_00161B18;
-    var_s1_2 = 3;
-    do {
-        if ((*((s32 *) (((u8 *) var_s0) + 0x48))) <= 0) {
-            var_s1_2 -= 1;
-        } else
-            if ((*((s32 *) (((u8 *) var_s0) + 0x134))) > 0) {
-            var_s1_2 -= 1;
-        } else {
-            *((s32 *) (((u8 *) var_s0) + 0x134)) = 0;
-            *((s32 *) (((u8 *) var_s0) + 0x1C0)) = 0x80;
-            *((s32 *) (((u8 *) var_s0) + 0x48)) = 2;
-            *((s32 *) (((u8 *) var_s0) + 0x54)) = 0;
-            *((s32 *) (((u8 *) var_s0) + 0x48)) = 0;
-            *((s32 *) (((u8 *) var_s0) + 0x100)) = 0;
-            *((s32 *) (((u8 *) var_s0) + 0x104)) = 0;
-            (*((s32 (**)()) (((u8 *) (*((void **) (((u8 *) var_s0) + 0x120)))) + 0x14)))(var_s0, 2);
-            *((s32 *) (((u8 *) var_s0) + 0x48)) = 2;
-            *((f32 *) (((u8 *) var_s0) + 0xC8)) = 1.0f;
-            var_s1_2 -= 1;
-            temp_f0 = ((f32) (*((s32 (**)()) 0x101970))()) * 0.000030517578f;
-            D_00164AC8 -= 1;
-            *((s32 *) (((u8 *) var_s0) + 0xA8)) = (s32) (temp_f0 * 65536.0f);
-        }
-        var_s0 += 0x254;
-    }
-    while (var_s1_2 >= 0);
-    var_a1_2 = 0;
-    if (D_00164AD0 > 0) {
-        var_v1_3 = sp;
-        do {
-            *var_v1_3 = var_a1_2;
-            var_a1_2 += 1;
-            var_v1_3 += 4;
-        }
-        while (var_a1_2 < D_00164AD0);
-    }
-    var_a1_3 = 0;
-    if (D_00164AD0 > 0) {
-        temp_v0 = D_00164AC8;
-        do {
-            temp_s3 = var_a1_3 + 1;
-            var_s1_3 = temp_s3;
-            if (temp_s3 < temp_v0) {
-                temp_s2 = sp + (var_a1_3 * 4);
-                var_s0_2 = (temp_s3 * 4) + sp;
-                do {
-                    if ((((f32) (*((s32 (**)()) 0x101970))()) * 0.000030517578f) < 0.5f) {
-                        temp_v1_2 = *temp_s2;
-                        *temp_s2 = *var_s0_2;
-                        *var_s0_2 = temp_v1_2;
-                    }
-                    var_s1_3 += 1;
-                    var_s0_2 += 4;
-                }
-                while (var_s1_3 < D_00164AC8);
+            if (j >= 4) {
+                break;
             }
-            var_a1_3 = temp_s3;
-        }
-        while (var_a1_3 < D_00164AD0);
-    }
-    var_a2 = &D_00161B18;
-    var_a1_4 = 0;
-    if (D_00164AD0 > 0) {
-        do {
-            temp_v1_3 = sp + (var_a1_4 * 4);
-            var_a1_4 += 1;
-            temp_v0_2 = (*temp_v1_3) * 8;
-            temp_f0_2 = *((f32 *) ((((u8 *) arg0) + 0x40) + temp_v0_2));
-            *((f32 *) (((u8 *) var_a2) + 0x90)) = 0.0f;
-            *((f32 *) (((u8 *) var_a2) + 0x8C)) = temp_f0_2;
-            *((f32 *) (((u8 *) var_a2) + 0x80)) = temp_f0_2;
-            *((f32 *) (((u8 *) var_a2) + 0x84)) = 0.0f;
-            temp_f0_3 = *((f32 *) ((((u8 *) arg0) + 0x44) + temp_v0_2));
-            *((f32 *) (((u8 *) var_a2) + 0x94)) = temp_f0_3;
-            *((f32 *) (((u8 *) var_a2) + 0x88)) = temp_f0_3;
-            var_a2 += 0x254;
-        }
-        while (var_a1_4 < D_00164AD0);
-    }
-    var_a3_2 = 0;
-    var_s2_3 = &D_00161B18;
-    if (D_00164AC8 > 0) {
-        var_s1_4 = D_00164AC8;
-        var_a2_2 = sp;
-        do {
-            if ((*((s32 *) (((u8 *) var_s2_3) + 0x48))) >= 0x40) {
-                var_s1_4 -= 1;
-                *var_a2_2 = *((s32 *) (((u8 *) var_s2_3) + 0));
-                var_a3_2 += *((s16 *) (((u8 *) (*((void **) (((u8 *) (*((void **) (((u8 *) var_s2_3) + 0x120)))) + 0x10)))) + 0x2C));
-                var_a2_2 += 4;
+            actor->unk8 = 5;
+            actor->data = &D_00163708[j];
+            func_0014B378(actor, record);
+            {
+                Motion *motion = record->motion;
+                s32 flags = record->motionFlags;
+                u8 *sound = record->sound;
+                s32 a = record->unk8;
+                u32 frames = motion->frames;
+
+                actor->unk20 = a;
+                actor->unk24 = sound;
+                actor->unk30 = flags;
+                actor->motion = motion;
+                actor->unk34 = flags;
+                actor->last = 0.0f;
+                actor->frame = 0.0f;
+                actor->end = (f32)frames - 1.0f;
             }
-            var_s2_3 += 0x254;
+            actor->unk3C = 0.5f;
+            actor->sound = 0;
+            actor->frame = 0.0f;
+            actor->last = 0.0f;
+            actor->end = 0.0f;
+            actor->kind = 0x80;
+            actor->step = 0;
+            actor->state = 0;
+            actor->unk100 = 0;
+            actor->unk104 = 0;
+            record->setup(actor, 0x80);
+            actor->state = 1;
+            actor->unkEC = 0;
+            D_00164AF8[actor->index] = 0;
+            actor->unkF0 = 0;
+            actor->unkF4 = 0;
+            actor->unkF8 = 0;
+            actor->unkFC = 0;
+            actor->unkDC = 0x80;
+            actor->unkE0 = 0;
+            actor->unkAC = 0;
+            actor->unkA4 = 0;
+            actor->angle = 0;
+            actor->unkB0 = 0;
+            actor->unkB4 = actor->unkB8 = actor->unkBC = 1.0f;
+            actor->unk10.x = actor->unk10.y = actor->unk10.z = actor->unk1C = 0.0f;
+            actor->alpha = 1.0f;
+            actor->charge = 0;
+            actor->unkD0 = 0.0f;
+            actor->unkD4 = 1.0f;
+            actor->unkD8 = 0;
+            actor->unk4C = 0;
+            actor->flags = 0;
+            actor->unk64 = 0;
+            actor->timer = 0;
+            func_0014B630(actor, record);
+            count++;
         }
-        while (var_s1_4 != 0);
+        D_00164AD8[i] = 0;
     }
-    var_s1_5 = 0;
-    if (D_00164AC8 > 0) {
-        do {
-            temp_s0_2 = var_s1_5 * 4;
-            temp_v1_4 = *(sp + temp_s0_2);
-            var_s1_5 += 1;
-            *(((s32 *) (sp + 0x10)) + temp_s0_2) = (((f32) (*((s16 *) (((u8 *) (*((void **) (((u8 *) (*((void **) (((u8 *) ((temp_v1_4 * 0x254) + (&D_00161B18))) + 0x120)))) + 0x10)))) + 0x2C)))) / ((f32) var_a3_2)) * (((f32) (*((s32 (**)()) 0x101970))(&D_00161B18, 0x254)) * 0.000030517578f);
+    D_00164AC8 = count;
+    D_00164AD0 = count;
+    for (i = 0; i < 4; i++) {
+        Actor *actor = &D_00161B18[i];
+
+        if (actor->kind > 0 && actor->unk134 <= 0) {
+            Record *data = actor->data;
+
+            actor->unk134 = 0;
+            actor->unk1C0 = 0x80;
+            actor->kind = 2;
+            actor->step = 0;
+            actor->state = 0;
+            actor->unk100 = 0;
+            actor->unk104 = 0;
+            data->setup(actor, 2);
+            actor->state = 2;
+            actor->unkC8 = 1.0f;
+            D_00164AC8--;
+            actor->angle = (s32)(Random() * (1.0f / 32768.0f) * 65536.0f);
         }
-        while (var_s1_5 < D_00164AC8);
     }
-    temp_v0_3 = D_00164AC8 - 1;
-    var_s1_6 = 0;
-    if (temp_v0_3 > 0) {
-        var_t1 = 1;
-        do {
-            var_t0 = var_t1;
-            if (var_t1 < D_00164AC8) {
-                var_v0 = var_t0 * 4;
-                do {
-                    temp_a2 = sp + (var_s1_6 * 4);
-                    temp_a3 = sp + var_v0;
-                    temp_a1_2 = *temp_a2;
-                    temp_a0 = *temp_a3;
-                    var_t0 += 1;
-                    if (((s32 *) (sp + 0x10))[temp_a1_2] < ((s32 *) (sp + 0x10))[temp_a0]) {
-                        *temp_a2 = temp_a0;
-                        *temp_a3 = temp_a1_2;
-                    }
-                    var_v0 = var_t0 * 4;
-                }
-                while (var_t0 < D_00164AC8);
+    for (i = 0; i < D_00164AD0; i++) {
+        order[i] = i;
+    }
+    for (i = 0; i < D_00164AD0; i++) {
+        for (j = i + 1; j < D_00164AC8; j++) {
+            if (Random() * (1.0f / 32768.0f) < 0.5f) {
+                s32 swap = order[j];
+
+                order[j] = order[i];
+                order[i] = swap;
             }
-            var_s1_6 = var_t1;
-            var_t1 = var_s1_6 + 1;
         }
-        while (var_s1_6 < temp_v0_3);
     }
-    var_s1_7 = 0;
-    if (D_00164AC8 > 0) {
-        var_a0 = sp;
-        do {
-            temp_f1 = (f32) var_s1_7;
-            temp_v0_4 = *var_a0;
-            var_s1_7 += 1;
-            var_a0 += 4;
-            temp_f1_2 = (temp_f1 + 0.5f) * 0.25f;
-            temp_s2_2 = (temp_v0_4 * 0x254) + (&D_00161B18);
-            *((f32 *) (((u8 *) temp_s2_2) + 0xC8)) = temp_f1_2;
-            *((f32 *) (((u8 *) temp_s2_2) + 0xC4)) = (f32) (200.0f - (temp_f1_2 * 200.0f));
+    for (i = 0; i < D_00164AD0; i++) {
+        Actor *actor = &D_00161B18[i];
+
+        actor->position.x = actor->goal.x = formation->party[order[i]].x;
+        actor->position.y = actor->goal.y = 0.0f;
+        actor->position.z = actor->goal.z = formation->party[order[i]].z;
+    }
+    total = 0;
+    {
+        Actor *actor = D_00161B18;
+        s32 left = D_00164AC8;
+        s32 *slot = order;
+
+        while (left) {
+            if (actor->kind >= 0x40) {
+                left--;
+                *slot++ = actor->index;
+                total += actor->data->stats->weight;
+            }
+            actor++;
         }
-        while (var_s1_7 < D_00164AC8);
+    }
+    for (i = 0; i < D_00164AC8; i++) {
+        Actor *actor = &D_00161B18[order[i]];
+        s32 random = Random();
+
+        weight[i] = (f32)actor->data->stats->weight / (f32)total * (random * (1.0f / 32768.0f));
+    }
+    for (i = 0; i < D_00164AC8 - 1; i++) {
+        for (j = i + 1; j < D_00164AC8; j++) {
+            if (weight[order[i]] < weight[order[j]]) {
+                s32 first = order[i];
+                s32 second = order[j];
+
+                order[i] = second;
+                order[j] = first;
+            }
+        }
+    }
+    for (i = 0; i < D_00164AC8; i++) {
+        Actor *actor = &D_00161B18[order[i]];
+
+        actor->unkC8 = (i + 0.5f) * 0.25f;
+        actor->unkC4 = 200.0f - actor->unkC8 * 200.0f;
     }
 }
