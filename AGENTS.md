@@ -197,6 +197,16 @@ Put names in `config/symbol_addrs.txt` (main) or
 what the evidence is unless it is obvious. Name only what you have evidence
 for.
 
+Rename with `tools/rename.py <scope> <old> <new> <evidence...>` (or `-f FILE`
+with such lines) rather than by hand: it rewrites `src/`, `parked/`, `include/`
+and `docs/`, adds the symbol file's line and keeps the record in
+`config/renames.txt`. `scope` is `all` for the main executable and the tables at
+0x100000, else the overlay. **After merging or rebasing, run `tools/rename.py`
+with no arguments**: files written under the old names (`D_XXXXXXXX`,
+`func_XXXXXXXX`) get the new ones. A name need not carry its address:
+`tools/c_syms.py` gives the linker the address of any name in the symbol files
+that C uses and nothing defines.
+
 ## Modules
 
 `docs/translation-units.md` proposes where the original source files begin

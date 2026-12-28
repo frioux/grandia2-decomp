@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Give globals and functions names, everywhere, from a record that is kept.
+
+    rename.py [scope old new evidence...]
+
+config/renames.txt holds one rename to a line, `scope old new evidence`. With
+no arguments every line is applied again, which is how to fix files that were
+written under the old names (run it after a merge). With arguments the line is
+appended first; `rename.py -f FILE` appends the lines of a file.
+
+scope is where `old` means this address: `all` (the main executable and the
+slot tables, seen from everywhere) or an overlay, whose addresses other
+programs use for other things. Words are replaced whole in src/, parked/ and
+include/ of the scope and in docs/, and the address gets its line in
+config/symbol_addrs.txt or config/symbol_addrs.<scope>.txt. Applying a rename
+twice changes nothing.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LOG = ROOT / "config/renames.txt"
+SCOPES = ("all", "main", "field", "battle", "title", "movie", "ending", "copylogo")
+OVERLAYS = SCOPES[2:]
+ADDRESS = re.compile(r"(?:func|D)_([0-9A-F]{8})$")
+
+
+def symbol_file(scope):
+    return ROOT / ("config/symbol_addrs.txt" if scope == "all" else f"config/symbol_addrs.{scope}.txt")
+
+
+def sources(scope):
+    """The C files and headers in which the scope's addresses are meant."""
+    dirs = ["src", "parked"]
+    if scope == "all":
+        found = [p for d in (*dirs, "include") for p in (ROOT / d).rglob("*.[ch]")]
+    else:
+        subs = [scope, f"mod/{scope}"] + (["modules"] if scope == "battle" else [])
+        found = [p for d in dirs for s in subs for p in (ROOT / d / s).rglob("*.[ch]")]
+        found += (ROOT / "include").glob(f"{scope}*.h")
+    return found
+
+
+def parse(line):
+    scope, old, new, evidence = (line.split(None, 3) + [""])[:4]
+    if scope not in SCOPES or not re.fullmatch(r"[A-Za-z_]\w*", new) or not evidence:
+        sys.exit(f"rename.py: not `scope old new evidence`: {line}")
+    return scope, old, new, evidence.replace(":", ",")
+
+
+def addresses(scope):
+    """name -> address of the lines of a scope's symbol file."""
+    path = symbol_file(scope)
+    text = path.read_text() if path.exists() else ""
+    return {n: int(a, 16) for n, a in re.findall(r"^(\w+) = 0x([0-9A-Fa-f]+);", text, re.M)}
+
+
+def record(scope, renames):
+    """Add or update the symbol file's lines."""
+    path = symbol_file(scope)
+    lines = path.read_text().splitlines() if path.exists() else []
+    at = {}
+    for i, line in enumerate(lines):
+        if m := re.match(r"(\w+) = 0x([0-9A-Fa-f]+);", line):
+            at[m.group(1)] = i
+    known = addresses(scope)
+    added = []
+    for old, (new, evidence) in renames.items():
+        m = ADDRESS.match(old)
+        address = int(m.group(1), 16) if m else known.get(old, known.get(new))
+        if address is None:
+            sys.exit(f"rename.py: no address for {old}")
+        if new in known:
+            if known[new] != address:
+                sys.exit(f"rename.py: {new} is already 0x{known[new]:08X}, not 0x{address:08X}")
+            continue
+        line = f"{new} = 0x{address:08X}; // {evidence}"
+        if old in at:
+            lines[at[old]] = line
+        else:
+            added.append((address, line))
+        known[new] = address
+    if added and "// Named by tools/rename.py (config/renames.txt)." not in lines:
+        lines += ["", "// Named by tools/rename.py (config/renames.txt)."]
+    lines += [line for _, line in sorted(added)]
+    path.write_text("".join(f"{x}\n" for x in lines))
+
+
+def replace(paths, renames):
+    if not renames:
+        return 0
+    others = "".join(f"|{n}" for n in renames if not ADDRESS.match(n))
+    words = re.compile(rf"\b(?:(?:D|func)_[0-9A-F]{{6,8}}{others})\b")
+
+    def new_name(match):
+        word = match.group(0)
+        # some files write an address without its leading zeros
+        kind, _, digits = word.partition("_")
+        old = word if word in renames else f"{kind}_{digits:0>8}"
+        return renames[old][0] if old in renames else word
+    changed = 0
+    for path in paths:
+        text = path.read_text(errors="surrogateescape")
+        new = words.sub(new_name, text)
+        if new != text:
+            path.write_text(new, errors="surrogateescape")
+            changed += 1
+    return changed
+
+
+def main():
+    args = sys.argv[1:]
+    lines = LOG.read_text().splitlines() if LOG.exists() else []
+    new = []
+    if args[:1] == ["-f"]:
+        new = Path(args[1]).read_text().splitlines()
+    elif args:
+        new = [" ".join(args)]
+    have = {tuple(x.split()[:3]) for x in lines if x and not x.startswith("#")}
+    for line in new:
+        if line and not line.startswith("#") and tuple(line.split()[:3]) not in have:
+            parse(line)
+            lines.append(line)
+
+    scopes = {}
+    targets = {}
+    for line in lines:
+        if not line or line.startswith("#"):
+            continue
+        scope, old, name, evidence = parse(line)
+        renames = scopes.setdefault(scope, {})
+        if old in renames and renames[old][0] != name:
+            sys.exit(f"rename.py: {scope} {old} has two names, {renames[old][0]} and {name}")
+        if targets.setdefault((scope, name), old) != old:
+            sys.exit(f"rename.py: {scope} {name} names both {targets[scope, name]} and {old}")
+        renames[old] = (name, evidence)
+    for scope, renames in scopes.items():
+        record(scope, renames)
+    LOG.write_text("".join(f"{x}\n" for x in lines))
+
+    # a doc's address name is unambiguous only if one program's sources use it
+    changed = sum(replace(sources(scope), renames) for scope, renames in scopes.items())
+    changed += replace((ROOT / "docs").glob("*.md"), scopes.get("all", {}))
+    # the fast tools find a parked function's file by its name
+    for scope, renames in scopes.items():
+        for path in (ROOT / "parked").glob("*/*.c" if scope == "all" else f"{scope}/*.c"):
+            if path.stem in renames:
+                path.rename(path.with_name(f"{renames[path.stem][0]}.c"))
+                changed += 1
+    total = sum(map(len, scopes.values()))
+    print(f"rename.py: {total} names, {changed} files changed")
+
+
+if __name__ == "__main__":
+    main()
