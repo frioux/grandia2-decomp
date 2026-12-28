@@ -388,6 +388,7 @@ def tidy(text):
     """Without what the preprocessor left of the comments it took out."""
     text = re.sub(r"[ \t]+$", "", text, flags=re.M)
     text = re.sub(r"^ +", lambda m: " " * (len(m.group(0)) // 4 * 4), text, flags=re.M)
+    text = re.sub(r"(?<=[^\s\\]) {2,}(?=\S)", " ", text)
     return re.sub(r"\n\n+", "\n\n", text).strip("\n")
 
 
@@ -653,10 +654,15 @@ def write(name, target, results, helpers):
         d.mkdir(parents=True)
     names = [(a, s, "helper", "-") for a, s in helpers.items()]
     matched, size, close = 0, 0, 0
+    starts = target_functions(target)
     for func, found in sorted(results.items()):
         address, words = target.binary.target(func)
         wins = [r for r in found if r[0] == 0]
-        if wins:
+        # C pads a file to 8 bytes: it cannot end where the next function
+        # starts 4 short of that
+        if wins and (address + 4 * core.trim(words)) % 8 == 4 and address + 4 * core.trim(words) in starts:
+            print(f"  {func}: matches, but the next function starts inside its padding")
+        elif wins:
             wins.sort(key=lambda r: (not r[2].consistent, -r[2].agreed, r[2].donor[2], r[1]))
             _, _, best, text = wins[0]
             (directory / f"{func}.c").write_text(text)
@@ -669,7 +675,7 @@ def write(name, target, results, helpers):
                 print(f"  {func} <- {donor} ({best.donor[0]})")
                 names.append((address, donor, "function", func))
                 for symbol, at in best.symbols.items():
-                    names.append((at, symbol, "callee" if at in target_functions(target) else "data", func))
+                    names.append((at, symbol, "callee" if at in starts else "data", func))
             else:
                 print(f"  {func} <- {', '.join(sorted({r[2].donor[1] for r in wins})[:6])}: no one name")
         else:
