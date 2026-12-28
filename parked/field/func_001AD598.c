@@ -1,4 +1,4 @@
-/* PARKED at score 4585: 6598: the item list screen; the bank and row are kept in registers where the disc spills them */
+/* PARKED at score 4555: 6598: the item list screen; the bank and row are kept in registers where the disc spills them */
 #include "common.h"
 
 typedef struct  {
@@ -152,7 +152,7 @@ void func_001AD598(void) {
     ItemExtra *extra;
     s32 i;
     cursor = D_002372C0[2];
-    bank = D_002372C0[0];
+    bank = (((union { __typeof__(D_002372C0[0]) v; char b; } *) &(D_002372C0[0]))->v);
     win = D_0023848C;
     icon = D_002373C0[cursor];
     member = D_002373A0[cursor];

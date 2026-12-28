@@ -1,4 +1,4 @@
-/* Not matching yet: score 835 (1136 bytes, as the disc; an unused 80-byte local gives the frame). Differences left:
+/* Not matching yet: score 770 (1136 bytes, as the disc; an unused 80-byte local gives the frame). Differences left:
  * register allocation (which constant and address are kept in s6/s8) and the
  * temporaries of the width sum, as in func_0019FE38. */
 #include "common.h"
@@ -117,7 +117,7 @@ void func_001A00D8(TextRender *render, s32 length) {
     if (count < length) {
         do {
             if (p[1] >= 0xF0 && count + 1 < length) {
-                code = p[1];
+                code = (*(volatile __typeof__(p[1]) *) &(p[1]));
                 c = p[0] + (code << 8);
                 p += 2;
             } else {

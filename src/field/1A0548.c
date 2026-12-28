@@ -1,6 +1,3 @@
-/* Not matching yet: score 242 (864 bytes, as the disc). Differences left: the
- * two flag tests are merged or ordered differently, and register and store
- * order in the set-up and the second picture. */
 #include "common.h"
 
 typedef struct  {
@@ -163,7 +160,10 @@ typedef struct  {
     s32 unk0;
     f32 scaleX;
     f32 scaleY;
-    s32 unkC;
+    union {
+        s32 value;
+        char byte;
+    } unkC; /* a union, or this store is scheduled differently */
     void *texture;
     Icon *icons;
     Point *verts;
@@ -197,11 +197,11 @@ void func_001A0548(void) {
     (*((s32 (**)(s32)) 0x100A68))(0);
     (*((void (**)(s32, s32)) 0x100588))(0, 8);
     (*((void (**)(s32, s32)) 0x100588))(1, 6);
-    draw.quad.unkC = 0;
-    draw.quad.scaleY = 1.0f;
+    draw.quad.unkC.value = 0;
     draw.quad.texture = D_002397C8;
     draw.quad.icons = icons.icon;
     draw.quad.scaleX = 1.0f;
+    draw.quad.scaleY = 1.0f;
     draw.quad.unk0 = 0;
     (*((s32 (**)(u8 *)) 0x100A14))(D_002397C8);
     draw.quad.verts = v;
@@ -245,9 +245,9 @@ void func_001A0548(void) {
             draw.pos.y = v[0].y;
             icons.icon[0].frame = frame;
             (*((s32 (**)(Point *, s32, s32, f32)) 0x100614))(&draw.pos, 0, 0x20, -1.2f);
-            draw.pos.x = v[0].x + 504.0f;
-            v[1].x = (v[2].x = (draw.pos.x + 32.0f) - 1.0f);
-            v[0].x = draw.pos.x;
+            v[0].x += 504.0f;
+            v[1].x = (v[2].x = (v[0].x + 32.0f) - 1.0f);
+            draw.pos.x = v[0].x;
             v[3].x += 504.0f;
             draw.pos.y = v[0].y;
             if (func_00192360(0x8DF)) {

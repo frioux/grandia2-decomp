@@ -104,3 +104,23 @@ void DebugIconPage(void) {
         DebugPrintf(0x2000A, STR_0023FB70, x, y, z);
     }
 }
+s32 func_00190FB0(char *name, s32 mode, void *to) {
+    union {
+        s32 words[4];
+        char bytes[16];
+    } info; /* a union, or the third argument is copied later */
+    s32 failed;
+    s32 file;
+    s32 result;
+
+    file = (*(s32 (**)(char *, s32))0x100384)(name, mode);
+    result = -1;
+    if (file != 0) {
+        (*(s32 (**)(s32, s32 *))0x100354)(file, info.words);
+        info.words[0] = (info.words[0] + 0x7FF) >> 11;
+        failed = (*(s32 (**)(s32, s32, void *))0x10038C)(file, info.words[0], to);
+        (*(s32 (**)(s32))0x100308)(file);
+        result = failed ? -2 : 0;
+    }
+    return result;
+}

@@ -1,4 +1,4 @@
-/* PARKED at score 2507: register allocation differs in the emitter loop. */
+/* PARKED at score 2437: register allocation differs in the emitter loop. */
 #include "common.h"
 
 typedef struct  {
@@ -117,7 +117,7 @@ void func_0019D180(void) {
     listener = func_001CEE38(0);
     count = D_00237238.count;
     facing.z = 1.0f;
-    origin.x = 0.0f;
+    ((union { __typeof__(origin.x) v; char b; } *) &(origin.x))->v = 0.0f;
     origin.y = 0.0f;
     origin.z = 0.0f;
     facing.x = 0.0f;

@@ -1,4 +1,5 @@
-/* PARKED at score 4235: register allocation and instruction order differ. */
+#pragma oldas
+/* PARKED at score 3985: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -66,14 +67,14 @@ void DebugMapJumpPage(void) {
                 }
             }
         }
-        if (D_00236534 == 0) {
+        if ((*(volatile __typeof__(D_00236534) *) &(D_00236534)) == 0) {
             do {
             } while (0);
             if (D_00236528 != 2) {
                 goto edited;
             }
         }
-        if (D_00236534 == 1) {
+        if ((*(volatile __typeof__(D_00236534) *) &(D_00236534)) == 1) {
             if (D_00236528 != 2) {
                 goto edited;
             }

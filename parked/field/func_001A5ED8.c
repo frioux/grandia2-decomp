@@ -1,4 +1,4 @@
-/* PARKED at score 3940: register allocation and instruction order differ. */
+/* PARKED at score 3935: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -76,8 +76,8 @@ void func_001A5ED8(void) {
     s32 target = D_002373A0[other];
     Member *member = &D_0023A360[index];
     EntryList *list = &D_0023A380[index + 1];
-    Skill *skill = D_0023A37C;
-    Entry *table = (Entry *) D_0023A374;
+    Skill *skill = (*(volatile __typeof__(D_0023A37C) *) &(D_0023A37C));
+    Entry *table = (Entry *) (*(volatile __typeof__(D_0023A374) *) &(D_0023A374));
     ItemExtra *extra;
     s32 oldRow = row;
     s32 next;
