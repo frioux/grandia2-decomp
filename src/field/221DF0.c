@@ -1,4 +1,3 @@
-/* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -32,8 +31,8 @@ void func_00221DF0(void) {
     }
     D_0023B260.on = (float) 1;
     D_0023B260.unk8 = 0.8f;
-    D_0023B260.unk4 = 0;
     D_0023B260.unkC = 0;
+    D_0023B260.unk4 = 0.0f;
     if (D_002397FD) {
     }
 }

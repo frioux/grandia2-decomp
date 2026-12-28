@@ -2061,7 +2061,7 @@ segments:
       - [0x0A9C58, c, 221C58]
       - [0x0A9C88, c, 221C88]
       - [0x0A9DB0, c, 221DB0]
-      - [0x0A9DF0, asm, 221DF0]
+      - [0x0A9DF0, c, 221DF0]
       - [0x0A9EC8, c, 221EC8]
       - [0x0A9FF0, c, 221FF0]
       - [0x0AA0B0, c, 2220B0]
