@@ -1,4 +1,3 @@
-/* score 2056 (1596 bytes, disc 1592); o0.py's reading, not yet hand-finished */
 #include "common.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
@@ -40,7 +39,7 @@ void func_01004630(s32 a0) {
     vC = 0;
     while (vC < 2) {
         if (((struct { u8 pad[16]; struct { f32 a; } e[1]; } *)v8)->e[vC].a <= 0.0f) {
-            if ((((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f) <= (1.5f - (*(f32 *)((v8 + 16) + (!vC ? 4 : 0)) * 2.0f))) {
+            if ((((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f) <= (1.5f - (((struct { u8 pad[16]; f32 b[2]; } *)v8)->b[vC ? 0 : 1] * 2.0f))) {
                 ((struct { u8 pad[16]; struct { f32 a; } e[1]; } *)v8)->e[vC].a = 1.5f;
                 v10 = (((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f);
                 if (v10 < 0.25f) {
@@ -52,7 +51,7 @@ void func_01004630(s32 a0) {
                 } else {
                     ((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v8)->e[vC].a = 3;
                 }
-                if (((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v8)->e[vC].a == *(s32 *)((v8 + 24) + (!vC ? 4 : 0))) {
+                if (((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v8)->e[vC].a == ((struct { u8 pad[24]; s32 b[2]; } *)v8)->b[vC ? 0 : 1]) {
                     ((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v8)->e[vC].a--;
                     if (((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v8)->e[vC].a < 0) {
                         ((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v8)->e[vC].a = 3;
@@ -62,7 +61,7 @@ void func_01004630(s32 a0) {
             }
         } else {
             ((struct { u8 pad[16]; struct { f32 a; } e[1]; } *)v8)->e[vC].a = (((struct { u8 pad[16]; struct { f32 a; } e[1]; } *)v8)->e[vC].a - 0.0625f);
-            ((struct { u8 pad[32]; struct { s32 a; } e[1]; } *)v8)->e[vC].a = (!vC ? ((((struct { u8 pad[32]; struct { s32 a; } e[1]; } *)v8)->e[vC].a) + 0x100) : ((((struct { u8 pad[32]; struct { s32 a; } e[1]; } *)v8)->e[vC].a) - 0x100));
+            ((struct { u8 pad[32]; struct { s32 a; } e[1]; } *)v8)->e[vC].a += !vC ? 0x100 : -0x100;
         }
         vC = (vC + 1);
     }
