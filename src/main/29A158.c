@@ -1,6 +1,6 @@
 /* Third-party library code (newlib): see THIRD_PARTY.md. */
-/* score 145 */
 #include "common.h"
+#pragma oldas
 
 typedef u32 INTERNAL_SIZE_T;
 struct malloc_chunk {

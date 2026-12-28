@@ -1,5 +1,4 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
-/* score 65 */
 #include "common.h"
 
 typedef union {

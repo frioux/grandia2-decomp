@@ -28,8 +28,8 @@ main 00294610 00297388 libcdvd
 main 00297388 00298570 libmc
 # __do_global_dtors, __do_global_ctors and __main of libgcc2.c
 main 00298570 00298698 libgcc startup
-main 00298698 0029ADF0 libgcc soft double
-main 0029ADF0 002A4640 newlib libc
+main 00298698 00299FD0 libgcc soft double
+main 00299FD0 002A4640 newlib libc
 main 002A4EE0 002A9E30 libkernl, SIF and fileio
 main 002A9E30 002AB920 libgcc int64
 main 00250000 002500C0 crt0
