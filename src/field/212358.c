@@ -1,4 +1,3 @@
-/* score 40 - same size, a few registers or instructions in another order */
 #include "common.h"
 
 typedef struct  {
@@ -17,11 +16,10 @@ typedef struct  {
 extern S239E28 D_00239E28;
 
 void func_00212358(S212358 *cam, f32 degrees) {
+    f32 value;
     s32 angle;
     f32 width;
     f32 distance;
-    f32 value;
-    f32 result;
     if (degrees < 5.0) {
         degrees = 5.0f;
     } else
@@ -34,8 +32,9 @@ void func_00212358(S212358 *cam, f32 degrees) {
     value = cam->unk50;
     width *= ((f32 (*)(s32)) (*((s32 *) 0x100A60)))(0x4000 - (angle >> 1));
     cam->angle = angle;
+    value = (value / distance) * width;
     D_00239E28.distance = width;
-    cam->unk50 = (value / distance) * width;
+    cam->unk50 = value;
     ((void (*)(s32)) (*((s32 *) 0x1009EC)))(angle);
     ((void (*)(s32 *, s32)) (*((s32 *) 0x100960)))(&cam->unk4, angle);
 }
