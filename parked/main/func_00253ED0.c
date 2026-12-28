@@ -1,4 +1,4 @@
-/* score 350: the saved registers of the buffer and size arguments are swapped. */
+/* score 210: the saved registers of the buffer and size arguments are swapped. */
 #include "common.h"
 
 typedef struct {
@@ -30,8 +30,8 @@ s32 func_00253ED0(const char *name, void **buffer, s32 *size) {
 
     switch (D_002E6524) {
     case 0:
-        func_00251E60(D_003FABE8);
         D_002E6678.result = 0;
+        func_00251E60(D_003FABE8);
         D_002E6678.file = func_00251EA8(name, 0);
         if (D_002E6678.file == 0) {
             return D_002E6678.result = -0xF8;

@@ -1,4 +1,4 @@
-/* score 275: the disc tests the two conditions with conditional moves on other registers. */
+/* score 190: the disc tests the two conditions with conditional moves on other registers. */
 #include "common.h"
 
 typedef struct {
@@ -46,7 +46,7 @@ Pad *func_002510F8(Pad *owner) {
             func_0025EE20();
         }
     } else {
-        s32 bad;
+        s64 bad;
 
         pad = func_0025EAD0(D_002E4ED8);
         {

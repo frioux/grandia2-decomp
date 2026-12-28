@@ -1,4 +1,4 @@
-/* score 310: the disc does not put the third division in the branch delay slot. */
+/* score 3185: the disc does not put the third division in the branch delay slot. */
 #include "common.h"
 #pragma nobuiltin
 
@@ -51,7 +51,7 @@ void func_0025A9E0(Camera *c, f32 tx, f32 ty, f32 tz) {
         f32 other = sqrtf(c->dy * c->dy + flatSquare);
 
         cosPitch = flat / other;
-        sinPitch = -c->dy / other;
+        { u32 tmp_ = -c->dy / other; sinPitch = tmp_; }
     }
 //|
     {
@@ -74,8 +74,8 @@ void func_0025A9E0(Camera *c, f32 tx, f32 ty, f32 tz) {
         f32 other = 1.0f / sqrtf(c->dy * c->dy + flatSquare);
         f32 down = -c->dy * other;
 
-        cosPitch = flat * other;
         sinPitch = down;
+        cosPitch = flat * other;
     }
 //}
     if (!(flatSquare > 0.000001f)) {

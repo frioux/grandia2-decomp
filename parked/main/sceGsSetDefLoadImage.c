@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 275: the byte count is kept in another register, which shifts the allocation. */
+/* score 20: the byte count is kept in another register, which shifts the allocation. */
 #include "common.h"
 
 typedef unsigned int u128 __attribute__((mode(TI)));
@@ -68,12 +68,12 @@ s32 sceGsSetDefLoadImage(LoadImage *lp, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y
     *(u128 *)&lp->giftag1 = 0;
     *(u128 *)&lp->giftag0 = 0;
     lp->giftag0.NLOOP = 4;
+    lp->bitbltbuf = ((u64)dbp << 32) | ((u64)dbw << 48) | ((u64)dpsm << 56);
     lp->giftag1.NLOOP = nqw;
     lp->giftag1.EOP = 1;
     lp->giftag0.NREG = 1;
     lp->giftag0.REGS0 = 0xE;
     lp->giftag1.FLG = 2;
-    lp->bitbltbuf = ((u64)dbp << 32) | ((u64)dbw << 48) | ((u64)dpsm << 56);
     lp->bitbltbufaddr = 0x50;
     lp->trxpos = ((u64)x << 32) | ((u64)y << 48);
     lp->trxposaddr = 0x51;
