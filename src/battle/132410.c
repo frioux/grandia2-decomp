@@ -2,7 +2,7 @@
 #include "battle.h"
 
 extern void BattleFree(void *);
-extern void func_00132630(void *);
+extern void func_00132630();
 extern void func_00132D48(void *);
 extern void *D_16F528;
 
@@ -86,4 +86,91 @@ void func_001324E8(void) {
     colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
     mSetColour(colour);
     mSetMode(0x100);
+}
+
+typedef struct {
+    f32 x, y, z;            /* +0x0 */
+    f32 vx, vy, vz;         /* +0xC */
+    s32 tilt;               /* +0x18 */
+    s32 tiltSpeed;          /* +0x1C */
+    s32 turn;               /* +0x20 */
+    s32 turnSpeed;          /* +0x24 */
+    s32 bounces;            /* +0x28 */
+} Coin00132630;
+
+typedef struct {
+    s32 many;
+    u8 pad4[0x1C];
+    Coin00132630 *coins;    /* +0x20 */
+} Task00132630;
+
+extern s32 SePlay(s32, s32);
+
+/* Tumbles the coins until they lie flat. */
+void func_00132630(Task00132630 *task) {
+    s32 count = 12;
+    Coin00132630 *coin = task->coins;
+    f32 f;
+
+    if (task->many == 0) {
+        count = 1;
+    }
+    for (; count > 0; count--, coin++) {
+        if (coin->y == 0.9f && coin->vy == 0.0f) {
+            coin->turnSpeed &= 0xFFFF;
+            coin->tilt = (s32)((0x8000 - coin->tilt) * 0.9f + 32768.0f) & 0xFFFF;
+            if (coin->turnSpeed <= 0x7FFF) {
+                coin->turnSpeed = coin->turnSpeed * 0.9f;
+            } else {
+                coin->turnSpeed = 65536.0f - (0x10000 - coin->turnSpeed) * 0.9f;
+            }
+            coin->turn += coin->turnSpeed;
+        } else {
+            coin->vy -= 1.0f;
+            coin->x += coin->vx;
+            coin->y += coin->vy;
+            coin->z += coin->vz;
+            coin->tilt += coin->tiltSpeed;
+            coin->turn += coin->turnSpeed;
+            if (coin->y <= 0.9f) {
+                if (coin->bounces == 0) {
+                    SePlay(0x21, 0);
+                    coin->bounces++;
+                }
+                coin->vx *= 0.5f;
+                coin->vz *= 0.5f;
+                coin->vy *= -0.5f;
+                if (coin->vy <= 1.0f) {
+                    coin->y = 0.9f;
+                    coin->vy = 0.0f;
+                    coin->tilt &= 0xFFFF;
+                    if (coin->tilt < 0x4000) {
+                        coin->tilt += 0x8000;
+                    } else if (coin->tilt > 0xBFFF) {
+                        coin->tilt -= 0x8000;
+                    }
+                } else {
+                    coin->y = 1.8f - coin->y;
+                    coin->tilt &= 0xFFFF;
+                    if (coin->tilt < 0x4000) {
+                        coin->tiltSpeed = coin->vy * -1024.0f;
+                    } else if (coin->tilt > 0x7FFF) {
+                        if (coin->tilt > 0xBFFF) {
+                            coin->tiltSpeed = coin->vy * 1024.0f;
+                        } else {
+                            coin->tiltSpeed = coin->vy * -1024.0f;
+                        }
+                    } else {
+                        coin->tiltSpeed = coin->vy * 1024.0f;
+                    }
+                    coin->turnSpeed &= 0xFFFF;
+                    if (coin->turnSpeed <= 0x7FFF) {
+                        coin->turnSpeed = coin->turnSpeed * 0.9f;
+                    } else {
+                        coin->turnSpeed = 65536.0f - (0x10000 - coin->turnSpeed) * 0.9f;
+                    }
+                }
+            }
+        }
+    }
 }
