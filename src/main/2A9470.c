@@ -73,7 +73,7 @@ struct _sif_queue_data;
 struct _sif_serve_data;
 s32 _sceSifLoadFileInit(void);
 s32 _sceSifLoadFileVersionMismatch(void);
-s32 _sceSifLoadModule(s32, s32, void *, s32 *, s32);
+s32 _sceSifLoadModule(s32, s32, void *, s32);
 typedef struct  {
     u8 b[0xFC];
 } Blk;
@@ -81,7 +81,7 @@ s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, s32, s32);
 unsigned int strncpy(u8 *, s32, s32);
 void *memcpy(void *, void *, s32);
 
-s32 _sceSifLoadModule(s32 arg0, s32 len, void *src, s32 *out, s32 cmd) {
+s32 _sceSifLoadModule(s32 arg0, s32 len, void *src, s32 cmd) {
     u8 *p;
     s32 r;
     if (_sceSifLoadFileInit() < 0) {
@@ -109,8 +109,5 @@ s32 _sceSifLoadModule(s32 arg0, s32 len, void *src, s32 *out, s32 cmd) {
         return 0xFFFEFFFF;
     }
     r = _sceSifLoadBuf.module.result;
-    while (0) {
-        *out = _sceSifLoadBuf.module.argLen;
-    }
     return r;
 }
