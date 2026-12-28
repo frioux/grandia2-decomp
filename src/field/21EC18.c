@@ -1,6 +1,5 @@
-/* score 260 - near miss, registers or instruction order differ */
-#pragma oldas
 #include "common.h"
+#pragma oldas
 
 typedef struct S21EC18 {
     u16 flags;
@@ -17,44 +16,40 @@ extern void func_00214658(u8 *);
 extern void func_00214698(u8 *);
 extern void func_002146B8(u8 *);
 
-inline s32 inline_fn(S21EC18 *arg0, S21EC18 *arg1, void *arg2) {
-    return func_0021EC18(arg0->child, arg1, arg2);
-}
-
 s32 func_0021EC18(S21EC18 *node, S21EC18 *target, void *arg) {
-    void (*new_var)(void);
     s32 state;
+    void (*pop)(void);
     retry:
     do {
         state = node->state;
         if (node->flags & 0x1000) {
-  do { node = node->link; } while (0);
+            node = node->link;
             goto retry;
         }
+
         (*((void (**)(void)) 0x10087C))();
         if (!(state & 1)) {
             func_00214658(node->unkC);
         }
         if (!(state & 2)) {
             func_00214698(node->unk18);
-  do { } while (0);
         }
         if (!(state & 4)) {
             func_002146B8(node->unk24);
         }
         if (node == target) {
-            (*((void (**)(void *)) 0x1006C0))(arg);
-            (*((void (**)(void)) 0x10080C))();
+            ((void (*)(void *)) *(s32 *) 0x1006C0)(arg);
+            pop = *(void (**)(void)) 0x10080C;
+            pop();
             return 1;
         }
-        if ((node->child != 0) && (inline_fn(node, target, arg) == 1)) {
-            new_var = *((void (**)(void)) 0x10080C);
-            new_var();
+        if (node->child != 0 && func_0021EC18(node->child, target, arg) == 1) {
+            pop = *(void (**)(void)) 0x10080C;
+            pop();
             return 1;
         }
         (*((void (**)(void)) 0x10080C))();
         node = node->next;
-    }
-    while (0, node != 0);
+    } while (node != 0);
     return 0;
 }
