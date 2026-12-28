@@ -20,7 +20,8 @@ void func_001CF5F0(Trail1CF5F0 *trail, Vec1CF5F0 *pos, s32 value) {
     s32 next = trail->head;
     s32 head = next;
     Entry1CF5F0 *e;
-    f32 px, pz;
+    f32 px;
+    f32 pz;
 
     next--;
     if (next < 0) {
@@ -32,8 +33,10 @@ void func_001CF5F0(Trail1CF5F0 *trail, Vec1CF5F0 *pos, s32 value) {
     e = &trail->entries[next];
     e->pos.x = pos->x;
     e->unkC = value;
-    e->pos.y = pos->y;
-    e->pos.z = pos->z;
-    e->length = (*(f32 (**)(f32))0x101994)((px - pos->x) * (px - pos->x) + (pz - pos->z) * (pz - pos->z));
-    trail->head = next;
+    do {
+        e->pos.y = pos->y;
+        e->pos.z = pos->z;
+        e->length = (*(f32 (**)(f32))0x101994)((px - pos->x) * (px - pos->x) + (pz - pos->z) * (pz - pos->z));
+        trail->head = next;
+    } while (0);
 }
