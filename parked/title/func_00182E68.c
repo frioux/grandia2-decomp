@@ -28,7 +28,7 @@ typedef struct {
     Color colors[4];
 } Box182E68;
 
-extern void func_001815E0(Shape *, s32, s32, f32);
+extern void func_001815E0(Shape *, s32, f32, u32);
 
 void func_00182E68(Box182E68 *src) {
     Box182E68 box = *src;
@@ -63,5 +63,5 @@ void func_00182E68(Box182E68 *src) {
     shape.points[2].y = b;
     shape.points[3].x = r;
     shape.points[3].y = b;
-    func_001815E0(&shape, 2, 0x62, -15.9f);
+    func_001815E0(&shape, 2, -15.9f, 0x62);
 }
