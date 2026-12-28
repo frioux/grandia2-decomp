@@ -1,4 +1,3 @@
-/* score 120. The multiplications of the two distances are scheduled differently. */
 #include "common.h"
 
 typedef struct Body {
@@ -77,8 +76,7 @@ s32 func_001DC7C0(f32 *pos, f32 r) {
                 if (b != 0 && b->active != 0) {
                     f32 dx = b->x - x;
                     f32 dy = b->y - y;
-                    f32 dz = b->z - z;
-                    f32 d = dx * dx + dy * dy + dz * dz;
+                    f32 d = dx * dx + dy * dy + (b->z - z) * (b->z - z);
                     f32 reach = b->radius + r;
 
                     if (!(reach * reach + r < d)) {
