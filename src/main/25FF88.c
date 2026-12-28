@@ -5,3 +5,103 @@ extern u64 D_0040FB70;
 u64 func_0025FF88(void) {
     return D_0040FB70 & 0x1FF;
 }
+
+typedef struct {
+    u64 FBP : 9;
+    u64 rest : 55;
+} Frame;
+
+typedef struct {
+    u64 SCAX0 : 11;
+    u64 pad0 : 5;
+    u64 SCAX1 : 11;
+    u64 pad1 : 5;
+    u64 SCAY0 : 11;
+    u64 pad2 : 5;
+    u64 SCAY1 : 11;
+    u64 pad3 : 5;
+} Scissor;
+
+typedef struct {
+    u64 pmode;
+    u64 smode2;
+    Frame dispfb;
+    u64 display;
+    u64 bgcolor;
+} Disp;
+
+typedef struct {
+    Frame frame;
+    u64 frameaddr;
+    Frame zbuf;
+    u64 zbufaddr;
+    u64 xyoffset;
+    u64 xyoffsetaddr;
+    Scissor scissor;
+    u64 other[9];
+} Draw;
+
+typedef struct {
+    Disp disp[2];
+    u64 giftag0[2];
+    Draw draw0;
+    u64 clear0[12];
+    u64 giftag1[2];
+    Draw draw1;
+    u64 clear1[12];
+} DBuff;
+
+extern DBuff D_0040FB00;
+extern DBuff D_0040FD30;
+extern volatile s32 D_0040FF68;
+void sceGsResetGraph(s16, s16, s16, s16);
+void func_00285788(DBuff *, s16, s16, s16, s16, s16, s16);
+void func_00277348(s32, s32);
+void func_0025FF40(s32, s32, s32, s32);
+void FlushCache(s32);
+s32 sceGsSyncV(s32);
+void sceGsSyncPath(s32, s16);
+void func_00285A20(DBuff *, s32);
+
+/* set up the two 640x448 display buffer pairs */
+void func_0025FF98(void) {
+    sceGsResetGraph(0, 1, 2, 0);
+    func_00285788(&D_0040FB00, 0, 0x280, 0x1C0, 2, 0x3A, 1);
+    func_00285788(&D_0040FD30, 0, 0x280, 0x1C0, 2, 0x3A, 0);
+    D_0040FB00.disp[0].dispfb.FBP = 0;
+    D_0040FB00.disp[1].dispfb.FBP = 0x8C;
+    D_0040FB00.draw0.frame.FBP = 0x8C;
+    D_0040FB00.draw1.frame.FBP = 0;
+    D_0040FB00.draw0.zbuf.FBP = 0x118;
+    D_0040FB00.draw1.zbuf.FBP = 0x118;
+    D_0040FB00.draw0.scissor.SCAX0 = 0;
+    D_0040FB00.draw0.scissor.SCAY0 = 0;
+    D_0040FB00.draw0.scissor.SCAX1 = 0x27F;
+    D_0040FB00.draw0.scissor.SCAY1 = 0x1BF;
+    D_0040FB00.draw1.scissor.SCAX0 = 0;
+    D_0040FB00.draw1.scissor.SCAY0 = 0;
+    D_0040FB00.draw1.scissor.SCAX1 = 0x27F;
+    D_0040FB00.draw1.scissor.SCAY1 = 0x1BF;
+    D_0040FD30.disp[0].dispfb.FBP = 0;
+    D_0040FD30.disp[1].dispfb.FBP = 0;
+    D_0040FD30.draw0.frame.FBP = 0;
+    D_0040FD30.draw1.frame.FBP = 0;
+    D_0040FD30.draw0.zbuf.FBP = 0x118;
+    D_0040FD30.draw1.zbuf.FBP = 0x118;
+    D_0040FD30.draw0.scissor.SCAX0 = 0;
+    D_0040FD30.draw0.scissor.SCAY0 = 0;
+    D_0040FD30.draw0.scissor.SCAX1 = 0x27F;
+    D_0040FD30.draw0.scissor.SCAY1 = 0x1BF;
+    D_0040FD30.draw1.scissor.SCAX0 = 0;
+    D_0040FD30.draw1.scissor.SCAY0 = 0;
+    D_0040FD30.draw1.scissor.SCAX1 = 0x27F;
+    D_0040FD30.draw1.scissor.SCAY1 = 0x1BF;
+    func_00277348(0x280, 0x1C0);
+    func_0025FF40(0, 0, 0, 0x80);
+    FlushCache(0);
+    D_0040FF68 = sceGsSyncV(0) == 0;
+    sceGsSyncPath(0, 0);
+    func_00285A20(&D_0040FB00, 0);
+    sceGsSyncPath(0, 0);
+    func_00285A20(&D_0040FB00, 1);
+}

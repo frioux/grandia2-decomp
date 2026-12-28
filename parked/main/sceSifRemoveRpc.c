@@ -1,43 +1,41 @@
-/* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 150 */
+/* score 150: the first server is kept in another register while the list is searched. */
 #include "common.h"
-
-static inline void disable(void) {
-    u32 status;
-
-    do {
-        __asm__ volatile("di");
-        __asm__ volatile("sync.p");
-        __asm__ volatile("mfc0 %0, $12" : "=r"(status));
-    } while (status & 0x10000);
-}
 
 typedef struct Server {
     u8 pad0[0x38];
-    struct Server *next;
+    struct Server *link;
 } Server;
+typedef struct  {
+    s32 unk0;
+    s32 unk4;
+    Server *first;
+} Queue;
 
-typedef struct {
-    u8 pad0[8];
-    Server *head;
-} Owner;
+inline static void disable(void) {
+    u32 status;
+    do {
+        asm volatile("di");
+        asm volatile("sync.p");
+        asm volatile("mfc0 %0, $12" : "=r"(status));
+    }
+    while (status & 0x10000);
+}
 
-Server *sceSifRemoveRpc(Server *server, Owner *owner) {
-    Server *p;
-
+Server *sceSifRemoveRpc(Server *server, Queue *queue) {
+    Server *at;
     disable();
-    p = owner->head;
-    if (p == server) {
-        owner->head = p->next;
+    at = queue->first;
+    if (at == server) {
+        queue->first = at->link;
     } else {
-        while (p != 0) {
-            if (p->next == server) {
-                p->next = server->next;
+        while (at != 0) {
+            if (at->link == server) {
+                at->link = server->link;
                 break;
             }
-            p = p->next;
+            at = at->link;
         }
     }
-    __asm__ volatile("ei");
-    return p;
+    asm volatile("ei");
+    return at;
 }

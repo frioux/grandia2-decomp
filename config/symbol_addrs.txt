@@ -1126,3 +1126,4 @@ sceSifRemoveRpc = 0x002A7DF0;
 sceSifRemoveRpcQueue = 0x002A7E70;
 sceSifGetNextRequest = 0x002A7EF8;
 _sceSifLoadModule = 0x002A9470;
+func_002A8168 = 0x002A8168; // type:func the free packet search that follows the server loop
