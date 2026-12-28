@@ -1,4 +1,4 @@
-/* score 2125 - drawing loop layout and saved register assignment */
+/* score 2010 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct  {
@@ -106,9 +106,9 @@ void func_00217190(S217190 *obj) {
         if (flags & 0x400) {
             motion = func_00217028(obj, obj->motion);
             if (motion != 0) {
-                table = motion->unk8;
                 frames = (s32 *) motion->unk4;
                 found = 1;
+                table = motion->unk8;
             }
         }
         mode = 2;
@@ -144,6 +144,9 @@ void func_00217190(S217190 *obj) {
                             D_0023AFE0 = 1;
                             (*((void (**)(s32, f32, s32)) 0x1004D4))(table, obj->frame, 0x29);
                         }
+                        do {
+                        }
+                        while (0);
                         func_002178F0(obj->matrix);
                     }
                 }

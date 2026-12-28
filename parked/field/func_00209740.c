@@ -1,4 +1,4 @@
-/* score 1215 - register order of the constants and the zero stores */
+/* score 1080 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct S209740Src {
@@ -16,7 +16,6 @@ typedef struct S209740Src {
     struct S209740Src *child;
     struct S209740Src *next;
 } S209740Src;
-
 typedef struct S209740 {
     u16 type;
     u16 unk2;
@@ -38,18 +37,19 @@ typedef struct S209740 {
     s32 unk3C;
     s32 unk40;
 } S209740;
-
 extern S209740 *func_00209408(void);
 
 S209740 *func_00209740(S209740Src *src) {
     S209740 *head;
     S209740 *node;
     s32 kind;
-
     head = func_00209408();
     node = head;
     for (;;) {
         kind = 1;
+        do {
+        }
+        while (0);
         node->unkC = src->unk8;
         node->flags = src->flags;
         node->unk10 = src->unkC;
@@ -88,7 +88,6 @@ S209740 *func_00209740(S209740Src *src) {
             f32 x = node->unk24;
             f32 y = node->unk28;
             f32 z = node->unk2C;
-
             if (__builtin_fabsf(x - 1.0f) < 0.01f) {
                 x = 1.0f;
                 kind = 1;

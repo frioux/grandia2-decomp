@@ -1,4 +1,3 @@
-/* score 43 - near miss, registers or instruction order differ */
 #include "common.h"
 
 extern s32 D_00248724;
@@ -36,7 +35,7 @@ void func_0020BBF0(s32 keep) {
     }
     (*((void (**)(s32)) 0x100004))(file);
     if (keep == new_var) {
-        func_00234088(buffer, size);
-        (*((s32 (**)(s32)) 0x101798))(buffer);
+        keep = func_00234088(buffer, size);
+        ((void (*)(s32)) (*(void **) 0x101798))(buffer);
     }
 }

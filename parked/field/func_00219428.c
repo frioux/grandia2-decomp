@@ -1,4 +1,4 @@
-/* score 2595 - 8 instructions fewer than the disc, so the shape of the code differs */
+/* score 2505 - near miss, registers or instruction order differ */
 #include "common.h"
 
 typedef struct S219428Node {
@@ -61,7 +61,7 @@ s32 func_00219428(f32 *at, f32 extra) {
                 f32 dy = center[1] - node->pos[1];
                 f32 dz = center[2] - node->pos[2];
                 f32 reach = body->size + extra;
-                f32 d2 = ((dx * dx) + (dy * dy)) + (dz * dz);
+                f32 d2 = (dz * dz) + ((dx * dx) + (dy * dy));
                 f32 len = func_00214870(d2);
                 f32 x;
                 f32 y;
@@ -71,10 +71,16 @@ s32 func_00219428(f32 *at, f32 extra) {
                     continue;
                 }
                 x = dx * len;
+                do {
+                }
+                while (0);
                 y = dy * len;
                 z = dz * len;
                 radius = body->radius;
-                found++;
+                do {
+                    found++;
+                }
+                while (0);
                 if (D_0023AF5C == 0) {
                     do {
                         D_0023AF5C = node;
@@ -94,6 +100,9 @@ s32 func_00219428(f32 *at, f32 extra) {
                                 node->next = other;
                                 node->prev = 0;
                                 D_0023AF5C = node;
+                                do {
+                                }
+                                while (0);
                                 other->prev = node;
                             }
                             break;
