@@ -1,8 +1,4 @@
-#pragma nosched
 #include "common.h"
-
-/* PARKED at score 20: the disc sets a0 of func_00207BD8 in the delay slot
- * (here a2). */
 
 typedef struct {
     s32 unk0;

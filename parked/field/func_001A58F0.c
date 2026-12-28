@@ -1,4 +1,5 @@
-/* PARKED at score 350: register allocation and instruction order differ. */
+/* parked, score 40: v0 and v1 swapped where the arguments of func_001C8360
+ * are formed. */
 #include "common.h"
 
 typedef struct  {
@@ -53,9 +54,10 @@ void func_001A58F0(void) {
     s32 page = D_002372C0.page;
     s32 row = D_002372C0.row;
     s32 who = D_002372C0.who;
-    ItemEntry *entry = (ItemEntry *)(D_00237398[(page << 8) + row] * sizeof(ItemEntry) + (u32)D_0023A368);
+    ItemEntry *entry = (ItemEntry *)D_0023A368;
     s32 result;
     u16 mode;
+    entry += D_00237398[(page << 8) + row];
     mode = D_002397EC;
     switch (D_002397EC) {
         case 0:
@@ -188,12 +190,10 @@ void func_001A58F0(void) {
         case 0x120:
         case 0x130:
             if (gFieldPad->pressed & 4) {
-            result = func_001C8360((s16)D_00237398[(page << 8) + row], D_002373A0[who], D_002397EC);
+            result = func_001C8360((s16)D_00237398[(page << 8) + row], D_002373A0[who], mode);
             if (result == (-1)) {
                 MsgPlaySound(4);
             } else {
-                do {
-                } while (0);
                 MsgPlaySound(0xA);
                 if (result == 0) {
                     if (D_002397EC != 0x130) {

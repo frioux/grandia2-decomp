@@ -1,4 +1,3 @@
-/* PARKED at score 20: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -26,6 +25,16 @@ typedef struct {
 
 extern DebugMember *D_0023A360;
 extern s32 D_00246628[];
+
+/* 10 to the power of n: the step for the digit under the cursor. */
+static inline s32 Pow10(s32 n) {
+    s32 p = 1;
+
+    for (; n != 0; n--) {
+        p *= 10;
+    }
+    return p;
+}
 
 void func_00187920(void) {
     s8 widths[23] = STR_0023E4F0;
@@ -72,12 +81,9 @@ void func_00187920(void) {
     if (D_00246628[2] >= 0xD) {
         D_00246628[2] = 0;
     }
-place = 1;
-temp_new = D_00246628[1] + 1;
-digit = widths[D_00246628[0]] - temp_new;
-for (i = digit; i != 0; i--) {
-place *= 10;
-}
+    temp_new = D_00246628[1] + 1;
+    digit = widths[D_00246628[0]] - temp_new;
+    place = Pow10(digit);
     member += D_00246628[2];
     if (gFieldPad->pressed & 0x20) {
         switch (D_00246628[0]) {

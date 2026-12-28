@@ -1,4 +1,3 @@
-/* PARKED at score 345: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -32,9 +31,9 @@ void func_001A4190(s32 a, s32 b);
 void func_001A4300(s32 who);
 void func_001A47E8(void);
 void func_001A5040(s32 member, s32 value);
-void func_001C0000(s32 a, s32 b, s32 c);
+s32 func_001C0000(s32 a, s32 b, s32 c);
 void func_001C00E0(s32 a, s32 b, s32 c);
-void func_001C8998(Member *member, s8 slot, s16 item, s32 flag);
+s32 func_001C8998(Member *member, s8 slot, s16 item, s32 flag);
 
 void func_001A6A30(void) {
     s32 who = D_002372C0.who;
@@ -43,8 +42,10 @@ void func_001A6A30(void) {
     s32 index = D_002373A0[who];
     s32 item = D_00237398[(slot << 8) + row];
     s32 answer = D_002372C0.answer;
-    Member *member = &D_0023A360[index];
+    Member *member = D_0023A360;
     s16 worn;
+
+    member += index;
 
     switch (D_002397EC) {
     case 0x2000:

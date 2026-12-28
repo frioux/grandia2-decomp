@@ -1,4 +1,3 @@
-/* PARKED at score 275: register allocation and instruction order differ. */
 #include "common.h"
 
 typedef struct  {
@@ -52,8 +51,8 @@ extern s32 FieldGetState(void);
 extern Object *func_0020D248(s32);
 
 void DebugCharacterMovePage(void) {
-    Character *character;
     Object *object;
+    Character *character;
     Move *move;
     s32 found;
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0xA0002, STR_0023F5F8);
@@ -61,24 +60,21 @@ void DebugCharacterMovePage(void) {
         return;
     }
     if (D_00236C60 == 0) {
-        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F608);
         move = &D_00236C68;
-        character = func_001D5238(move);
+        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F608);
+        character = func_001D5238(move->id);
         found = character != ((void *) 0);
     } else {
-        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F620);
         move = &D_00236C78;
-        do {
-            object = func_0020D248(move->id);
-        }
-        while (0);
+        ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F620);
+        object = func_0020D248(move->id);
         found = object != ((void *) 0);
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30006, STR_0023F638, move->id);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30007, STR_0023F648, move->pos[0]);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30008, STR_0023F658, move->pos[1]);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, STR_0023F668, move->pos[2]);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, STR_0023F678, move->frames);
+    (*(void (**)(s32, const char *, ...))0x100810)(0x3000A, STR_0023F678, move->frames);
     if (!found) {
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, STR_0023F688);
     } else {
