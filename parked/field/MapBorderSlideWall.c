@@ -23,9 +23,9 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     f32 dz;
     f32 px;
     f32 pz;
+    f32 nx;
     f32 rx;
     f32 rz;
-    f32 nx;
     f32 nz;
     f32 t;
     f32 s;
@@ -61,8 +61,8 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     s = (ex * dx) + (ez * dz);
     if ((t < s) || (s < 0.0f)) {
         f32 *p = D_00246DE8;
-        *p++ = px + (dx * t);
-        *p++ = 0.0f;
+        *(p++) = px + (dx * t);
+        *(p++) = 0.0f;
         *p = pz + (dz * t);
         return func_001DF588(p - 2, v, pos, 0.0f, r);
     }
