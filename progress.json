@@ -2,40 +2,40 @@
  "binaries": [
   {
    "name": "SLUS_201.94",
-   "functions": 2350,
-   "matched_functions": 1486,
-   "code": 370900,
-   "matched_code": 80480,
+   "functions": 2351,
+   "matched_functions": 1789,
+   "code": 370904,
+   "matched_code": 172472,
    "game": {
-    "functions": 1530,
-    "matched_functions": 1345,
-    "code": 196232,
-    "matched_code": 73264
+    "functions": 1529,
+    "matched_functions": 1356,
+    "code": 196224,
+    "matched_code": 77616
    },
    "libraries": {
     "newlib libc": {
      "functions": 105,
-     "matched_functions": 28,
+     "matched_functions": 79,
      "code": 38912,
-     "matched_code": 1592
-    },
-    "libmpeg and libipu": {
-     "functions": 142,
-     "matched_functions": 42,
-     "code": 32412,
-     "matched_code": 2496
-    },
-    "libgcc soft double": {
-     "functions": 50,
-     "matched_functions": 10,
-     "code": 9972,
-     "matched_code": 332
+     "matched_code": 23848
     },
     "libkernl, SIF and fileio": {
      "functions": 140,
-     "matched_functions": 37,
+     "matched_functions": 89,
      "code": 20024,
-     "matched_code": 1424
+     "matched_code": 9288
+    },
+    "libgcc soft double": {
+     "functions": 50,
+     "matched_functions": 44,
+     "code": 9972,
+     "matched_code": 9204
+    },
+    "libmpeg and libipu": {
+     "functions": 143,
+     "matched_functions": 109,
+     "code": 32416,
+     "matched_code": 21936
     },
     "libkernl": {
      "functions": 130,
@@ -45,21 +45,27 @@
     },
     "libm": {
      "functions": 58,
-     "matched_functions": 1,
+     "matched_functions": 33,
      "code": 29860,
-     "matched_code": 36
+     "matched_code": 13904
+    },
+    "libpad": {
+     "functions": 30,
+     "matched_functions": 28,
+     "code": 4972,
+     "matched_code": 4308
     },
     "libdma": {
      "functions": 21,
-     "matched_functions": 9,
+     "matched_functions": 19,
      "code": 2796,
-     "matched_code": 260
+     "matched_code": 2536
     },
     "libcdvd": {
-     "functions": 48,
-     "matched_functions": 3,
-     "code": 11564,
-     "matched_code": 248
+     "functions": 49,
+     "matched_functions": 10,
+     "code": 11572,
+     "matched_code": 1524
     },
     "libvu0 (likely)": {
      "functions": 41,
@@ -67,63 +73,63 @@
      "code": 3260,
      "matched_code": 108
     },
-    "libpad": {
-     "functions": 30,
-     "matched_functions": 1,
-     "code": 4972,
-     "matched_code": 96
-    },
     "libgraph": {
      "functions": 17,
-     "matched_functions": 2,
+     "matched_functions": 5,
      "code": 6928,
-     "matched_code": 104
+     "matched_code": 760
     },
     "libmc": {
-     "functions": 27,
+     "functions": 24,
      "matched_functions": 5,
-     "code": 4832,
-     "matched_code": 512
-    },
-    "libgcc int64": {
-     "functions": 8,
-     "matched_functions": 0,
-     "code": 6872,
-     "matched_code": 0
+     "code": 4540,
+     "matched_code": 448
     },
     "crt0": {
      "functions": 3,
      "matched_functions": 1,
      "code": 184,
      "matched_code": 8
+    },
+    "libgcc int64": {
+     "functions": 8,
+     "matched_functions": 7,
+     "code": 6872,
+     "matched_code": 6724
+    },
+    "libgcc startup": {
+     "functions": 3,
+     "matched_functions": 2,
+     "code": 292,
+     "matched_code": 260
     }
    }
   },
   {
    "name": "FIELD.BIN",
    "functions": 3459,
-   "matched_functions": 2797,
+   "matched_functions": 2819,
    "code": 772696,
-   "matched_code": 320036,
+   "matched_code": 323704,
    "game": {
     "functions": 3459,
-    "matched_functions": 2797,
+    "matched_functions": 2819,
     "code": 772696,
-    "matched_code": 320036
+    "matched_code": 323704
    },
    "libraries": {}
   },
   {
    "name": "BATTLE.BIN",
    "functions": 678,
-   "matched_functions": 358,
+   "matched_functions": 360,
    "code": 364156,
-   "matched_code": 59292,
+   "matched_code": 59932,
    "game": {
     "functions": 647,
-    "matched_functions": 327,
+    "matched_functions": 329,
     "code": 357764,
-    "matched_code": 52900
+    "matched_code": 53540
    },
    "libraries": {
     "libgcc": {
