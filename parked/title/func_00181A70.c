@@ -1,3 +1,4 @@
+// Parked: score 28.
 #include "common.h"
 #include "field_draw.h"
 

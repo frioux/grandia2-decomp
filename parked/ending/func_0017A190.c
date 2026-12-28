@@ -1,3 +1,4 @@
+// Parked: score 405.
 #include "common.h"
 
 typedef struct {

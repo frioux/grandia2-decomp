@@ -1,3 +1,4 @@
+// Parked: score 45.
 #include "common.h"
 #pragma nosched
 

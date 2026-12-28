@@ -1,3 +1,4 @@
+// Parked: score 50.
 #include "common.h"
 
 typedef struct PlayerVtbl PlayerVtbl;

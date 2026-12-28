@@ -1,3 +1,4 @@
+// Parked: score 0 alone. Its jump table pads .rodata past the end of the file.
 /* Parked: matches in isolation; its jump table would pad .rodata 4 bytes past
  * the end of COPYLOGO.BIN. */
 #include "common.h"
