@@ -1,4 +1,4 @@
-/* Score 1560: the collision loops; register use differs. */
+/* Score 1370: the collision loops; register use differs. */
 #include "common.h"
 
 typedef struct  {

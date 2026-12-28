@@ -1,4 +1,4 @@
-/* Score 1895: the currency code is sign-extended at each use in the disc. */
+/* Score 1840: the currency code is sign-extended at each use in the disc. */
 #include "common.h"
 
 typedef struct {

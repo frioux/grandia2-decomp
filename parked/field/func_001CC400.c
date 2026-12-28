@@ -1,4 +1,4 @@
-/* Score 11785: m2c draft, only repaired until it compiles. Types and control
+/* Score 11525: m2c draft, only repaired until it compiles. Types and control
    flow are not worked out yet. */
 #include "common.h"
 

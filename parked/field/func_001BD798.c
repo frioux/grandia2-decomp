@@ -1,4 +1,4 @@
-/* Score 3639: 6 instructions shorter than the disc. */
+/* Score 3625: 6 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 

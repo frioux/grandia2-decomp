@@ -1,4 +1,4 @@
-/* Score 450: right length; registers, operands or order differ. */
+/* Score 390: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
 

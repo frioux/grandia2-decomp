@@ -1,4 +1,4 @@
-/* Score 2262: 1 instructions shorter than the disc. */
+/* Score 1967: 1 instructions shorter than the disc. */
 /* Score about 2200, 4 bytes short: control flow and calls match; the prologue's order and registers differ. */
 #include "common.h"
 

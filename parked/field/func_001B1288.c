@@ -1,4 +1,4 @@
-/* Score 1940: 2 instructions shorter than the disc. */
+/* Score 1830: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
 
