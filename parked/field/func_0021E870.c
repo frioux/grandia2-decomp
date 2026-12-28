@@ -1,46 +1,27 @@
-/* score 180 */
+#pragma nosched
 #include "common.h"
 
-typedef struct OccCondTerm {
-    s16 type;
-    s16 id;
-    s16 value;
-} OccCondTerm;
+typedef struct {
+    s32 unk0;
+    u8 pad4[0x48];
+} S21E870;
 
-typedef struct OccCond {
-    u16 op;
-    OccCondTerm terms[2];
-} OccCond;
-
-typedef struct OccsCmd {
-    s16 op;
-    s16 arg;
-} OccsCmd;
-typedef struct OccsEntry {
-    s8 state;
-    s8 idx;
-    s16 id;
-    s16 timer;
-    u16 flags;
-    s16 areaId;
-    OccCond cond;
-    OccsCmd cmds[32];
-} OccsEntry;
-
-typedef struct OccsTable {
+typedef struct {
     s32 count;
-    OccsEntry *items;
-} OccsTable;
-extern OccsTable *D_0023B140;
-OccsEntry *func_0021E870(s32 id) {
-    s32 n;
-    s32 i;
-    OccsEntry *e;
+    S21E870 entries[1];
+} S23B140;
 
-    n = D_0023B140->count;
-    for (i = 0; i < n; i++) {
-        e = &D_0023B140->items[i];
-        if (e->id == id) return e;
+extern S23B140 *D_0023B140;
+
+S21E870 *func_0021E870(void) {
+    S23B140 *t = D_0023B140;
+    S21E870 *e = t->entries;
+    s32 i;
+
+    for (i = 0; i < t->count; i++, e++) {
+        if (e->unk0 == 0) {
+            return e;
+        }
     }
-    return ((void *)0);
+    return 0;
 }
