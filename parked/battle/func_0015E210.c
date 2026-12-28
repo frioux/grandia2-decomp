@@ -1,4 +1,4 @@
-/* Parked: score 47 (permuter). */
+/* Parked: score 45, same size. A few registers and the order of the colour stores differ. */
 #include "common.h"
 
 typedef struct  {
@@ -145,9 +145,7 @@ void func_0015E210(void) {
             }
         }
     }
-    colour[3] = 1.0f;
-    colour[2] = 1.0f;
-    colour[1] = (colour[0] = 1.0f);
+    colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
     (*((s32 (**)(f32 *)) 0x100980))(colour);
     (*((s32 (**)(s32, s32)) 0x100588))(0, 8);
     (*((s32 (**)(s32, s32)) 0x100588))(1, 6);
