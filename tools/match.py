@@ -1,13 +1,15 @@
 """Compare a compiled object with the disc's code, relocations applied."""
 
 import re
-import subprocess
+import struct
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GP = 0x4096F0
 OWN_DATA = (".data", ".sdata", ".lit4", ".lit8", ".sbss", ".bss")
+SHT_SYMTAB, STT_FUNC, STT_SECTION = 2, 2, 3
+RELOCATIONS = {2: "R_MIPS_32", 4: "R_MIPS_26", 5: "R_MIPS_HI16", 6: "R_MIPS_LO16", 7: "R_MIPS_GPREL16"}
 
 
 # what ee-gcc calls libgcc's double routines, which carry GCC's own names in
@@ -30,20 +32,8 @@ def symbol_table(binary):
     return names
 
 
-def readelf(option, obj):
-    return subprocess.run(["mips-linux-gnu-readelf", option, "-W", obj], check=True,
-                          capture_output=True, text=True).stdout
-
-
 def sext(value):
     return value - 0x10000 if value & 0x8000 else value
-
-
-def section_bytes(obj, name):
-    raw = Path(f"{obj}{name}")
-    subprocess.run(["mips-linux-gnu-objcopy", "-O", "binary", "-j", name,
-                    "--set-section-flags", f"{name}=alloc,load,contents", obj, raw], check=True)
-    return raw.read_bytes()
 
 
 def words_of(data):
@@ -54,23 +44,38 @@ class Object:
     """What matters of one compiled C file."""
 
     def __init__(self, obj):
-        self.sizes = {m.group(1): int(m.group(2), 16) for m in re.finditer(
-            r"\]\s+(\.\S+)\s+\S+\s+[0-9a-f]+\s+[0-9a-f]+\s+([0-9a-f]+)", readelf("-S", obj))}
-        self.text = words_of(section_bytes(obj, ".text"))
-        self.rodata = section_bytes(obj, ".rodata") if self.sizes.get(".rodata") else b""
+        # read here, not through binutils: `make check` alone opens over a
+        # thousand objects
+        data = Path(obj).read_bytes()
+        shoff, = struct.unpack_from("<I", data, 32)
+        shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 46)
+        headers = [struct.unpack_from("<10I", data, shoff + i * shentsize) for i in range(shnum)]
+
+        def string(table, at):
+            start = headers[table][4] + at
+            return data[start:data.index(b"\0", start)].decode()
+
+        names = [string(shstrndx, h[0]) for h in headers]
+        contents = {n: data[h[4]:h[4] + h[5]] for n, h in zip(names, headers)}
+        self.sizes = {n: h[5] for n, h in zip(names, headers) if n}
+        self.text = words_of(contents[".text"])
+        self.rodata = contents.get(".rodata", b"")
         self.functions = {}     # name -> (offset in .text, size)
-        for line in readelf("-s", obj).splitlines():
-            f = line.split()
-            if len(f) == 8 and f[3] == "FUNC" and f[6] != "UND":
-                self.functions[f[7]] = (int(f[1], 16), int(f[2], 0))
+        symbols = []            # by index, as relocations refer to them
+        for h in headers:
+            if h[1] != SHT_SYMTAB:
+                continue
+            for at in range(h[4], h[4] + h[5], 16):
+                name, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", data, at)
+                kind = info & 0xF
+                symbols.append(names[shndx] if kind == STT_SECTION else string(h[6], name))
+                if kind == STT_FUNC and shndx:
+                    self.functions[symbols[-1]] = (value, size)
         self.relocs = {".text": [], ".rodata": []}     # [(offset, type, symbol)]
-        section = None
-        for line in readelf("-r", obj).splitlines():
-            if line.startswith("Relocation section"):
-                section = next((s for s in self.relocs if f"'.rel{s}'" in line), None)
-            f = line.split()
-            if section and len(f) >= 5 and f[2].startswith("R_MIPS"):
-                self.relocs[section].append((int(f[0], 16), f[2], f[4]))
+        for section, found in self.relocs.items():
+            for offset, info in struct.iter_unpack("<II", contents.get(f".rel{section}", b"")):
+                kind = RELOCATIONS.get(info & 0xFF, f"R_MIPS_{info & 0xFF}")
+                found.append((offset, kind, symbols[info >> 8]))
 
     def own_data(self):
         return [s for s in OWN_DATA if self.sizes.get(s)]
