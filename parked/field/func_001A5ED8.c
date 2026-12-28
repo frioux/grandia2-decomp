@@ -1,4 +1,4 @@
-/* PARKED at score 5060: register allocation and instruction order differ. */
+/* PARKED at score 4350: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
 
@@ -19,7 +19,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x44];
-    s32 offset;
+    u32 offset;
     u8 pad48[0x50 - 0x48];
 } Item;
 
@@ -83,9 +83,11 @@ void func_001A5ED8(void) {
     s32 next;
     s32 count;
     s32 i;
+    do {
+    } while (0);
     if ((member->item != 0) && (row >= 6)) {
         do {
-            if (((Item *) D_0023A368)[member->item].offset != (-1)) {
+            if (((Item *) D_0023A368)[member->item].offset != 0xFFFFFFFF) {
                 extra = (ItemExtra *) (D_0023A368 + ((Item *) D_0023A368)[member->item].offset);
                 table += extra->kind * 18;
                 skill += table[row - 6].flag;
@@ -258,7 +260,7 @@ void func_001A5ED8(void) {
                 func_001C0000(2, 3, 1);
                 list = &D_0023A380[index + 1];
                 if (member->item != 0) {
-                    if (((Item *) D_0023A368)[member->item].offset != (-1)) {
+                    if (((Item *) D_0023A368)[member->item].offset != 0xFFFFFFFF) {
                         row = 6;
                         extra = (ItemExtra *) (D_0023A368 + ((Item *) D_0023A368)[member->item].offset);
                         skill = D_0023A37C;

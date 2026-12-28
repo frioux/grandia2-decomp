@@ -1,4 +1,4 @@
-/* parked (score 966, 12 bytes short): the two table copies and the list
+/* parked (score 481, 12 bytes short): the two table copies and the list
  * setup are scheduled differently */
 #include "common.h"
 #include "field_debug.h"
@@ -10,8 +10,8 @@ typedef struct {
     u8 unk3C;
     u8 pad3D[3];
     s32 unk40;
-    s32 effect; /* offset of its Effect, or -1 */
-    s32 motion; /* offset of its Motion, or -1 */
+    u32 effect; /* offset of its Effect, or -1 */
+    u32 motion; /* offset of its Motion, or -1 */
     u8 pad4C[4];
 } Skill;
 
@@ -130,7 +130,7 @@ void func_001870B0(void) {
         ((void (*)(s32, const char *)) (*((s32 *) 0x100818)))(0x2000C, STR_0023E1B8);
         line = 0xE;
         ((void (*)(u32)) (*((s32 *) 0x10081C)))(0xFFC0C0C0);
-        if (skill->effect != (-1)) {
+        if (skill->effect != 0xFFFFFFFF) {
             ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(line | 0x20000, STR_0023E1C8);
             ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x2000F, STR_0023E1E0, effect->unk2);
             ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x20010, STR_0023E1F8, effect->unk4);
@@ -160,9 +160,9 @@ void func_001870B0(void) {
         SkillMotion *motion = (SkillMotion *) (D_0023A368 + skill->motion);
         ((void (*)(u32)) (*((s32 *) 0x10081C)))(0xFFC0C000);
         ((void (*)(s32, const char *)) (*((s32 *) 0x100818)))(line | 0x20000, STR_0023E380);
-        line += 2;
+        line += 0x1;
         ((void (*)()) (*((s32 *) 0x10081C)))(0xFFC0C0C0, 0);
-        if (skill->motion != (-1)) {
+        if (skill->motion != 0xFFFFFFFF) {
             ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))((line++) | 0x20000, STR_0023E390, motion->unk0);
             ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))((line++) | 0x20000, STR_0023E3A0, motion->unk1);
             ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))((line++) | 0x20000, STR_0023E3B0, motion->unk2);
