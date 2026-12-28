@@ -1,4 +1,4 @@
-/* Parked: score 215. Opens a member's command window and marks the enemies that outrank them; a few registers in the outranking loop differ. */
+/* Parked: score 310. Opens the reward window; the enemies' base address is computed afresh in the original, and a nop differs in the zeroing loop. */
 #include "common.h"
 
 typedef struct  {
@@ -99,10 +99,12 @@ void func_00139318(Actor *actor) {
         counter = D_001703A0->counters;
         for (i = 3; i >= 0; i--) {
             *(counter++) = 0;
-            unit += 4;
         }
-        unit = D_00161B18;
-        for (i = 7; i >= 0; i--, unit++, counter++) {
+        {
+            Actor *first = D_00161B18;
+            unit = first + 4;
+        }
+        for (i = 0; i < 8; i++, unit++, counter++) {
             *counter = 0;
             if (((unit->state >= 0x40) && (rank < unit->rank)) && (((unit->rank - rank) * 0.02f) >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) {
                 *counter = 1;
