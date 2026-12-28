@@ -17,3 +17,48 @@ s32 func_00272678(s32 arg0, s32 arg1) {
     temp_s1 = arg0 + 0x18;
     return func_00273D98(func_00273CF8(temp_s1) * arg1, *((s32 *) (((u8 *) temp_s1) + 4)));
 }
+
+typedef struct {
+    s32 key;
+    void *data;
+    s32 size;
+} TexSlot;
+
+extern void func_0025F000(void *);
+extern void *func_0025F090(s32);
+extern s32 func_00272AB8(s32);
+extern void *memcpy(void *, const void *, s32);
+extern void scePrintf(const char *, ...);
+extern u32 D_002E8484;
+extern TexSlot D_DBBEA0[];
+extern char D_003FE428[];
+
+void thBitBlt_Entry(s32 *tex, void *pixels) {
+    s32 alloc = 1;
+    s32 slot;
+    s32 size;
+
+    slot = func_00272AB8(*tex);
+    size = func_00272630((s32) tex);
+    if (slot != -1) {
+        if (D_DBBEA0[slot].size < size) {
+            func_0025F000(D_DBBEA0[slot].data);
+        } else {
+            alloc = 0;
+        }
+    } else {
+        if (D_002E8484 < 0x14F) {
+            slot = D_002E8484++;
+        } else {
+            scePrintf(D_003FE428, D_002E8484 + 1);
+            D_002E8484++;
+            return;
+        }
+    }
+    D_DBBEA0[slot].key = *tex;
+    D_DBBEA0[slot].size = size;
+    if (alloc) {
+        D_DBBEA0[slot].data = func_0025F090(size);
+    }
+    memcpy(D_DBBEA0[slot].data, pixels, size);
+}
