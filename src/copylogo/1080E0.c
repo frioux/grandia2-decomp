@@ -1,13 +1,14 @@
 #include "common.h"
+#include "field_draw.h"
 
-extern u16 D_0010AC9C;
-extern void *D_00108970;
-extern u8 D_00108978[];
-extern u8 D_00108940[];
-extern u8 D_00108900[];
-extern void func_001085E8(s8 state, f32 step);
+extern u16 gLogoNumber;
+extern void *gLogoTexBuffer;
+extern u8 gLogoTexMemList[];
+extern u8 gLogoTexName[];
+extern u8 gLogoTexList[];
+extern void FadeStart(s8 state, f32 step);
 
-void func_001080E0(void) {
+void LogoLoad(void) {
     s32 height = 0x38;
     f32 scale;
 
@@ -31,27 +32,27 @@ void func_001080E0(void) {
     (*(void (**)(s32, s32, s32, s32, s32))0x10072C)(0x27100, 0, 0x27100, 0, 0);
     (*(void (**)(char *))0x100300)(STR_0010AD00);
     (*(s32 (**)(char *))0x100300)(STR_0010AD08);
-    (*(void (**)(void *, s32))0x100720)(D_00108978, 0x80);
-    D_00108970 = (*(void *(**)(s32))0x1017A8)(0x100020);
-    (*(void (**)(void *, s32))0x100724)(D_00108970, 0x100020);
-    switch (D_0010AC9C) {
+    (*(void (**)(void *, s32))0x100720)(gLogoTexMemList, 0x80);
+    gLogoTexBuffer = (*(void *(**)(s32))0x1017A8)(0x100020);
+    (*(void (**)(void *, s32))0x100724)(gLogoTexBuffer, 0x100020);
+    switch (gLogoNumber) {
     case 0:
-        (*(void (**)(void *, char *, s32, s32))0x100A20)(D_00108940, STR_0010AD10, 0, 0x800000);
+        (*(void (**)(void *, char *, s32, s32))0x100A20)(gLogoTexName, STR_0010AD10, 0, 0x800000);
         break;
     case 1:
-        (*(void (**)(void *, char *, s32, s32))0x100A20)(D_00108940, STR_0010AD20, 0, 0x800000);
+        (*(void (**)(void *, char *, s32, s32))0x100A20)(gLogoTexName, STR_0010AD20, 0, 0x800000);
         break;
     case 2:
-        (*(void (**)(void *, char *, s32, s32))0x100A20)(D_00108940, STR_0010AD30, 0, 0x800000);
+        (*(void (**)(void *, char *, s32, s32))0x100A20)(gLogoTexName, STR_0010AD30, 0, 0x800000);
         break;
     }
-    if ((*(s32 (**)(void *))0x10077C)(D_00108900) == -1) {
-        (*(void (**)(void *))0x101798)(D_00108970);
+    if ((*(s32 (**)(void *))0x10077C)(gLogoTexList) == -1) {
+        (*(void (**)(void *))0x101798)(gLogoTexBuffer);
         (*(void (**)(void))0x10065C)();
         (*(void (**)(void))0x101708)();
     }
-    (*(void (**)(void *))0x101798)(D_00108970);
-    (*(s32 (**)(void *))0x100A14)(D_00108900);
+    (*(void (**)(void *))0x101798)(gLogoTexBuffer);
+    (*(s32 (**)(void *))0x100A14)(gLogoTexList);
     (*(void (**)(void))0x10066C)();
-    func_001085E8(-1, 0.0f);
+    FadeStart(-1, 0.0f);
 }

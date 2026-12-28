@@ -24,6 +24,8 @@
  * what would be its padding, by the next one goes in a file marked with a
  * comment "unpadded text": its .text ends with its last function. A file named
  * by an address that ends in 4 or C starts on one, and is only 4-aligned.
+ * A file whose jump table is the last thing in its program says "unpadded
+ * rodata": its .rodata ends with the table.
  *
  * A string literal the file owns is written STR_XXXXXXXX (its address on the
  * disc), so that no game text is in the source: the definition is read from
@@ -264,6 +266,31 @@ static void unpad_text(const char *path) {
     free(data);
 }
 
+/* Cut the padding after the last jump table off the object's .rodata, for a
+ * file whose table ends the program on the disc. */
+static void unpad_rodata(const char *path) {
+    size_t len;
+    char *data = slurp(path, &len);
+    if (!data) die("cannot read %s", path);
+    Elf32_Ehdr *ehdr = (Elf32_Ehdr *)data;
+    Elf32_Shdr *sections = (Elf32_Shdr *)(data + ehdr->e_shoff);
+    const char *names = data + sections[ehdr->e_shstrndx].sh_offset;
+    int rodata = 0;
+    Elf32_Word end = 0;
+    for (int i = 1; i < ehdr->e_shnum; i++)
+        if (!strcmp(names + sections[i].sh_name, ".rodata")) rodata = i;
+    for (int i = 1; i < ehdr->e_shnum; i++) {
+        if (sections[i].sh_type != SHT_REL || (int)sections[i].sh_info != rodata) continue;
+        const Elf32_Rel *rel = (const Elf32_Rel *)(data + sections[i].sh_offset);
+        for (size_t r = 0; r < sections[i].sh_size / sizeof *rel; r++)
+            if (rel[r].r_offset + 4 > end) end = rel[r].r_offset + 4;
+    }
+    if (!rodata || !end || end > sections[rodata].sh_size) die("%s: no table to end .rodata at", path);
+    sections[rodata].sh_size = end;
+    spit(path, data, len);
+    free(data);
+}
+
 int main(int argc, char **argv) {
     const char *binary = NULL;
     int skew = -1, objcopy = 1, opt;
@@ -354,5 +381,6 @@ int main(int argc, char **argv) {
                     "--set-section-alignment", ".rodata=8", (char *)out, NULL};
     run(copy);
     if (marked(code, "/* unpadded text */")) unpad_text(out);
+    if (marked(code, "/* unpadded rodata */")) unpad_rodata(out);
     return 0;
 }
