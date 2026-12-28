@@ -279,9 +279,9 @@ void func_0019A870(MsgShopArgs *args);
 void func_0019A9F8(MsgShopArgs *args);
 void SndSetBankVolume(u8 a, u8 b, u8 c);
 void SndSetLoop(u8 a, s32 b);
-void func_0019EAD8(s32 arg);
-void func_0019EB10(s32 arg);
-void func_001A08A8(s32 a, s32 b, s32 c);
+void TextClear(s32 arg);
+void TextUpload(s32 arg);
+void TextFill(s32 a, s32 b, s32 c);
 void func_001A1E50(s32 arg);
 void func_001A2628(void);
 void func_001A3E50(s32 a);
@@ -954,22 +954,22 @@ void MsgRunCommands(void) {
                 break;
             case 0x17:
                 b[0] = *(D_00236E24++);
-                func_0019EAD8(0);
+                TextClear(0);
                 if (b[0] != 0x80) {
-                func_0019EB10(0);
-                func_0019EB10(1);
+                TextUpload(0);
+                TextUpload(1);
                 if (!func_00192360(0x8DF)) {
-                    func_0019EB10(2);
-                    func_0019EB10(3);
+                    TextUpload(2);
+                    TextUpload(3);
                 }
             }
                 if (b[0] == 1) {
                 func_001B7F60();
-                func_001A08A8(D_00236E78, 0, 0x10000);
+                TextFill(D_00236E78, 0, 0x10000);
             } else
                 if (b[0] != 0x20) {
                 func_001B7F60();
-                func_001A08A8(D_00236E78, 0, 0x20000);
+                TextFill(D_00236E78, 0, 0x20000);
             }
                 if (b[0] == 0) {
                 MsgPageEnd();

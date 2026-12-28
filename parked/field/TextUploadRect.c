@@ -28,7 +28,7 @@ extern u16 D_00237292;
 
 s32 func_00192360(s32 flag);
 
-void func_0019EEA0(Line *line) {
+void TextUploadRect(Line *line) {
     Transfer t;
     s32 width = line->width;
     s32 rest;

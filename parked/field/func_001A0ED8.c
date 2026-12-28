@@ -1,4 +1,4 @@
-/* PARKED at score 1780, a copy of func_001A0908: instruction for instruction the same length; the
+/* PARKED at score 1780, a copy of FontDrawGlyph: instruction for instruction the same length; the
  * glyph code and one address are kept in each other's registers, and the
  * glyph address is added up in another order. */
 #include "common.h"

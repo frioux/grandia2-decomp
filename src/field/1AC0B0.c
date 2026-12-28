@@ -25,8 +25,8 @@ extern s32 D_00246908[];
 extern s32 D_00246900; /* entries in D_002468C0 */
 extern s32 D_00246A70; /* entries in D_00246908 */
 
-void func_0019FA00(s32 text, u8 *window, s32 line, s32 flags);
-void func_0019F878(s32 text, u8 *window, s32 line, s32 flags);
+void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
+void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void func_001A3FE0(s32 member, s32 row);
 void func_001A4248(s32 member, s32 row);
 void func_001A4E50(s32 member, s32 index);
@@ -49,20 +49,20 @@ void func_001AC0B0(void) {
     row += member + 1;
     switch (D_002397EC) {
     case 0x4000:
-        func_0019FA00(D_00238788, D_002397D8, 0, 0x100);
-        func_0019FA00(D_00238858[0], D_002397D8, 1, 0x100);
-        func_0019FA00(D_00238858[3], D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_00238788, D_002397D8, 0, 0x100);
+        TextDrawSjisProportional(D_00238858[0], D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_00238858[3], D_002397E0, 0, 0x200);
         break;
     case 0x4010:
-        func_0019FA00(D_00238858[0], D_002397D8, 1, 0x100);
-        func_0019FA00(D_00238800[0], D_002397D8, 0xF, 0x80);
+        TextDrawSjisProportional(D_00238858[0], D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_00238800[0], D_002397D8, 0xF, 0x80);
         func_001A5180(member, 4);
         func_001A50D0(row->slots[slot].unk0, row->slots[slot].unk2);
         break;
     case 0x4100:
-        func_0019FA00(D_00238788, D_002397D8, 0, 0x100);
-        func_0019FA00(D_00238858[1], D_002397D8, 1, 0x100);
-        func_0019FA00(D_00238858[4], D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_00238788, D_002397D8, 0, 0x100);
+        TextDrawSjisProportional(D_00238858[1], D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_00238858[4], D_002397E0, 0, 0x200);
         for (i = 0; i < D_00246A70; i++) {
             if (D_00246908[i] != 0) {
                 func_001A3FE0(D_00246908[i], i + 4);
@@ -70,18 +70,18 @@ void func_001AC0B0(void) {
         }
         break;
     case 0x4110:
-        func_0019FA00(D_00238858[1], D_002397D8, 1, 0x100);
-        func_0019FA00(D_00238858[6], D_002397D8, 3, 0x100);
-        func_0019FA00(D_00238808, D_002397D8, 0xF, 0x80);
+        TextDrawSjisProportional(D_00238858[1], D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_00238858[6], D_002397D8, 3, 0x100);
+        TextDrawSjisProportional(D_00238808, D_002397D8, 0xF, 0x80);
         func_001A3FE0(D_00246908[first], 2);
         func_001A4248(D_00246908[first], 0xE);
         func_001A5818(D_00246908[first], 0, 4);
         func_001A5618(D_00246908[first], index);
         break;
     case 0x4200:
-        func_0019FA00(D_00238788, D_002397D8, 0, 0x100);
-        func_0019FA00(D_00238858[2], D_002397D8, 1, 0x100);
-        func_0019FA00(D_00238858[5], D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_00238788, D_002397D8, 0, 0x100);
+        TextDrawSjisProportional(D_00238858[2], D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_00238858[5], D_002397E0, 0, 0x200);
         for (i = 0; i < D_00246900; i++) {
             if (D_002468C0[i] != 0) {
                 func_001A3FE0(D_002468C0[i], i + 4);
@@ -89,11 +89,11 @@ void func_001AC0B0(void) {
         }
         break;
     case 0x4210:
-        func_0019FA00(D_00238858[2], D_002397D8, 1, 0x100);
-        func_0019FA00(D_00238858[6], D_002397D8, 3, 0x100);
-        func_0019F878(D_00238800[3], D_002397D8, 0xF, 0x80);
-        func_0019F878(D_00238800[4], D_002397D8, 0x10, 0x80);
-        func_0019F878(D_00238800[5], D_002397D8, 0x11, 0x80);
+        TextDrawSjisProportional(D_00238858[2], D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_00238858[6], D_002397D8, 3, 0x100);
+        TextDrawSjis(D_00238800[3], D_002397D8, 0xF, 0x80);
+        TextDrawSjis(D_00238800[4], D_002397D8, 0x10, 0x80);
+        TextDrawSjis(D_00238800[5], D_002397D8, 0x11, 0x80);
         func_001A3FE0(D_002468C0[second], 2);
         func_001A4248(D_002468C0[second], 0xE);
         func_001A4FC8(D_002468C0[second], offset / 6, 4, -1);

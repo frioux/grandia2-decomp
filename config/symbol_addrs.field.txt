@@ -332,6 +332,28 @@ SndGetStreamSound = 0x0019E390; // sound number of the first stream, type 4
 SndGetStreamHandle = 0x0019E450;
 SndSetLoop = 0x0019E508; // starts or stops the looping emitter of a sound
 SndFadeOutSlots = 0x0019E5E8; // fades streams and samples over 0x30
+SndSaveAmbientAndStop = 0x0019E6F8; // stops the map's sounds and remembers the background stream
+SndFadeStream = 0x0019E860; // fades the stream sound out
+TextInit = 0x0019E888; // lays out the text buffers after the glyph canvas and clears them
+TextFree = 0x0019E918; // frees the text buffers, the fonts too when asked
+FontCodeFromChar = 0x0019E960; // the font index of a character and which font size it is in
+FontCodeFromSjis = 0x0019EA08; // looks a Shift-JIS character up in the font's code table
+TextClear = 0x0019EAD8; // zeroes the canvas and the tile map
+TextUpload = 0x0019EB10; // sends the canvas and tile map to video memory
+FontIsHalfWidth = 0x0019EBB8; // codes under 0x100
+FontGlyphMargins = 0x0019EBC8; // blank columns on each side of a glyph
+TextMeasure = 0x0019EC30; // advances x over that many characters
+TextBoxClear = 0x0019ED68; // clears a rectangle of the tile map and uploads it
+TextUploadRect = 0x0019EEA0; // the glyph rectangle of a text render request
+TextDrawLine = 0x0019F040; // draws one line and returns its character count
+TextDrawAtCursor = 0x0019F220; // one character at the window's cursor
+TextDrawChar = 0x0019F2A8;
+TextDrawPage = 0x0019F500; // lays out one page of a box
+TextDrawSjis = 0x0019F878; // a line of Shift-JIS at fixed pitch
+TextDrawSjisProportional = 0x0019FA00; // the same with proportional spacing
+TextFill = 0x001A08A8; // fills a buffer with a halfword
+FontDrawGlyph = 0x001A0908; // draws one glyph into the canvas
+TextMapSet = 0x001A14A8; // writes one entry of the tile map
 
 // screen-scaled drawing wrappers over the main program's Ninja functions
 // (slot 0x100614 is njDrawSprite2D by the address it holds)

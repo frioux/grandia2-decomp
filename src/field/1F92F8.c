@@ -3,7 +3,7 @@
 extern s32 FieldMapRequest(s32, s32);
 extern void ScriptVarsBind(void);
 extern void SndInit(void);
-extern s32 func_0019E888(void);
+extern s32 TextInit(void);
 extern void func_001B7278(void);
 extern void func_001B7E90(void);
 extern s32 func_001BC4C8(void);
@@ -42,7 +42,7 @@ void FieldStateBoot(void) {
         }
         D_002393F8++;
     case 2:
-        func_0019E888();
+        TextInit();
         D_002393F8++;
         break;
     case 3:

@@ -2,21 +2,21 @@
 #include "field_msg.h"
 
 extern s32 func_00192360(s32);
-extern void func_0019EAD8(s32);
+extern void TextClear(s32);
 
 void func_001956E8(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = arg0 & 0xFF;
     if (temp_s0 == 0xFF) {
-        func_0019EAD8(0);
+        TextClear(0);
         return;
     }
     if (func_00192360(0x8DF) != 0) {
-        func_0019EAD8(0);
+        TextClear(0);
         return;
     }
-    func_0019EAD8(temp_s0);
+    TextClear(temp_s0);
 }
 
 extern u8 D_00236E8C;
@@ -34,7 +34,7 @@ typedef struct {
     void *text;
 } TextRender;
 
-void func_0019ED68(TextRender *render);
+void TextBoxClear(TextRender *render);
 
 void MsgEventBoxDraw(u16 left, u16 top, u16 right, u16 bottom) {
     TextRender render;
@@ -52,6 +52,6 @@ void MsgEventBoxDraw(u16 left, u16 top, u16 right, u16 bottom) {
     render.height = (bottom - top) * 16 - 0x18;
     render.unk18 = 0x200;
     render.width = 0x200 - render.x;
-    func_0019ED68(&render);
+    TextBoxClear(&render);
     MsgArrowShow(0, 0);
 }

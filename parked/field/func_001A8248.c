@@ -185,7 +185,7 @@ extern Set *D_0023A378;
 extern s32 D_00246908[];
 extern u8 D_00246930[][8][4];
 
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void func_001A3FE0(s32 item, s32 row);
 void func_001A47E8(void);
 void func_001A5618(s32 id, s32 index);
@@ -277,7 +277,7 @@ void func_001A8248(void) {
                     result = func_001C9288(member, slot, 0, 0, 1);
                     func_001A47E8();
                     func_001A5780(id, 4, result->count);
-                    func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+                    TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
                 }
             } else
                 if (pressed & 2) {
@@ -349,7 +349,7 @@ void func_001A8248(void) {
                         if (member->kind[slot] != 0) {
                             func_001A5618(member->kind[slot], member->value[slot]);
                         } else {
-                            func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+                            TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
                         }
                     }
                 }

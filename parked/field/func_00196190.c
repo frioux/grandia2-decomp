@@ -157,8 +157,8 @@ extern u8 *D_0023A358;
 
 void MsgReset(void);
 void func_00191D90(s32 size);
-s32 func_0019EBB8(u16 code);
-void func_0019EBC8(u16 *code, s32 *left, s32 *right);
+s32 FontIsHalfWidth(u16 code);
+void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
 
 void func_00196190(u8 *text, s32 length) {
     u16 code;
@@ -201,9 +201,9 @@ void func_00196190(u8 *text, s32 length) {
                     p++;
                     code += (*p) << 8;
                 }
-                D_00236DF8 = func_0019EBB8(code);
+                D_00236DF8 = FontIsHalfWidth(code);
                 p++;
-                func_0019EBC8(&code, &left, &right);
+                FontGlyphMargins(&code, &left, &right);
                 if (D_00236DF8 == 0) {
                     s32 left;
                     step = (left + right) + 3;

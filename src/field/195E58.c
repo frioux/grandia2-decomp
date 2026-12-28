@@ -17,7 +17,7 @@ s32 MsgPlaySound(s32 sound);
 void func_00191D90(void);
 void func_001956E8(s32);
 /* Declared as returning a value here: the call was compiled that way. */
-s32 func_0019EC30(u8 *text, s32 *width, s32 length);
+s32 TextMeasure(u8 *text, s32 *width, s32 length);
 s32 func_001B7058(s32 value, u8 *digits, s32 size);
 
 /* Shows a number with a fixed text after it, as message 0xC000. */
@@ -45,8 +45,8 @@ s32 MsgShowNumber(s32 value) {
         text[i] = digits[i] + 0x30;
     }
     width = 0;
-    func_0019EC30(text, &width, length);
-    func_0019EC30(name, &width, 11);
+    TextMeasure(text, &width, length);
+    TextMeasure(name, &width, 11);
     size = width | 0x2000;
     func_00191D90();
     sysMemset(D_00236E20, 0, 0x400);

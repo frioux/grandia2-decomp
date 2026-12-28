@@ -5,7 +5,7 @@ extern s32 D_002397E0;
 extern s32 D_002388E4;
 
 void func_0019FE38(TextRender *render, s32 length);
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 typedef struct {
     u8 name[0x3A];
@@ -35,7 +35,7 @@ void func_001A3F60(u8 *entry) {
     if (entry[0xC] != 0) {
         func_0019FE38(&r, 0x20);
     } else {
-        func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
     }
 }
 

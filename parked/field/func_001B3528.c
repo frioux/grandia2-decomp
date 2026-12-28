@@ -11,7 +11,7 @@
 #endif
 
 s32 DrawSprite2D();
-M2C_UNK func_0019FA00(s32, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK TextDrawSjisProportional(s32, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_001A5618(s8, s8);                      /* extern */
 M2C_UNK func_001A5780(s32, M2C_UNK, s8);            /* extern */
 M2C_UNK func_001B8C08();                            /* extern */
@@ -261,7 +261,7 @@ block_42:
                 temp_v0_2 = temp_s4 + temp_s6;
                 temp_a0_2 = M2C_FIELD(temp_v0_2, s8 *, 0x4D);
                 if (temp_a0_2 == 0) {
-                    func_0019FA00(D_002388E4, &D_002397E0, 0, 0x200);
+                    TextDrawSjisProportional(D_002388E4, &D_002397E0, 0, 0x200);
                 } else {
                     func_001A5618(temp_a0_2, M2C_FIELD(temp_v0_2, s8 *, 0x53));
                 }

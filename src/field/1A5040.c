@@ -53,7 +53,7 @@ extern s32 D_002397E0;
 void func_001A3FE0(s16 item, s32 row);
 s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 void func_0019FE38(TextRender *render, s32 length);
-void func_0019FA00(s32 file, void *slot, s32 offset, s32 size);
+void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void func_001A4BB0(s32 id, s32 index, s32 line, s32 member);
 
 void func_001A5040(s32 member, s32 row) {
@@ -74,7 +74,7 @@ void func_001A50D0(s32 index, u16 value) {
 
     entry += index;
     if (ScriptVarCompare(1, 8, value, 4) != 0) {
-        func_0019FA00(D_002388EC, &D_002397E0, 0, 0x200);
+        TextDrawSjisProportional(D_002388EC, &D_002397E0, 0, 0x200);
     } else {
         TextRender r;
 
@@ -116,9 +116,9 @@ void func_001A5180(s32 member, s32 line) {
             D_00236DF9 = 0xE;
         }
         if (row->slot[i].entry == 0 || ScriptVarCompare(1, 8, row->slot[i].value, 4) != 0) {
-            func_0019FA00(D_002388E0[1], &D_002397D8, line++, 0x100);
+            TextDrawSjisProportional(D_002388E0[1], &D_002397D8, line++, 0x100);
         } else if (row->slot[i].rank == 0) {
-            func_0019FA00(D_002388E0[0], &D_002397D8, line++, 0x100);
+            TextDrawSjisProportional(D_002388E0[0], &D_002397D8, line++, 0x100);
         } else {
             func_001A4BB0(-1, row->slot[i].entry, line++, member);
         }

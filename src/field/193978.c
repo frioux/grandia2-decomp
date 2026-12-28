@@ -16,7 +16,7 @@ typedef struct {
     void *text;
 } TextRender;
 
-void func_0019F2A8(TextRender *render);
+void TextDrawChar(TextRender *render);
 
 /* Draws a blank over the open box's text page. */
 void MsgBoxTextClear(void) {
@@ -42,7 +42,7 @@ void MsgBoxTextClear(void) {
             render.y = 0x68;
             render.unk18 = 0x200;
             render.text = &blank;
-            func_0019F2A8(&render);
+            TextDrawChar(&render);
             break;
         }
     }

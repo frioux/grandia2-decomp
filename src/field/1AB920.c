@@ -33,8 +33,8 @@ extern u16 D_002397EC;
 extern Member *D_0023A360;
 extern Row *D_0023A380;
 
-void func_0019FA00(s32 text, u8 *window, s32 line, s32 flags);
-void func_0019F878(s32 text, u8 *window, s32 line, s32 flags);
+void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
+void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void func_001A3EB8(void);
 void func_001A40E0(s32 start, s32 count, s32 page, s32 row);
 void func_001A4190(s32 row, s32 page);
@@ -58,8 +58,8 @@ void func_001AB920(void) {
     row += member + 1;
     switch (D_002397EC) {
     case 0x1000:
-        func_0019FA00(D_0023877C, D_002397D8, 0, 0x100);
-        func_0019FA00(D_002387CC, D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_0023877C, D_002397D8, 0, 0x100);
+        TextDrawSjisProportional(D_002387CC, D_002397D8, 1, 0x100);
         func_001A3EB8();
         break;
     case 0x1100:
@@ -72,16 +72,16 @@ void func_001AB920(void) {
                 func_001A50D0(row->slots[index].unk0, row->slots[index].unk2);
             } while (0);
         }
-        func_0019FA00(D_00238800, D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_00238800, D_002397D8, 1, 0x100);
         func_001A3FE0(m->item[5], 2);
         break;
     case 0x1110:
-        func_0019FA00(D_002387D0, D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_002387D0, D_002397D8, 1, 0x100);
         func_001A4BB0(m->item[5], index - 6, 2, member);
         func_001A4E50(m->item[5], index - 6);
         break;
     case 0x1120:
-        func_0019FA00(D_002387D0, D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_002387D0, D_002397D8, 1, 0x100);
         func_001A4BB0(m->item[5], index - 6, 2, member);
         func_001A4E50(m->item[5], index - 6);
         break;
@@ -104,21 +104,21 @@ void func_001ABB90(void) {
     m += member;
     switch (D_002397EC) {
     case 0x2000:
-        func_0019FA00(D_00238818[0], D_002397D8, 0, 0x40);
-        func_0019FA00(D_002387D4, D_002397D8, 6, 0x100);
+        TextDrawSjisProportional(D_00238818[0], D_002397D8, 0, 0x40);
+        TextDrawSjisProportional(D_002387D4, D_002397D8, 6, 0x100);
         func_001A3EB8();
         func_001A5040(member, 0xE);
         break;
     case 0x2100:
         for (i = 0; i < 4; i++) {
-            func_0019FA00(D_002387A0[i + 6], D_002397D8, i + 1, 0x40);
+            TextDrawSjisProportional(D_002387A0[i + 6], D_002397D8, i + 1, 0x40);
         }
         for (i = 0; i < 6; i++) {
             D_00236DF9 = 0xC;
-            func_0019FA00(D_00238828[i], D_002397D8, i + 8, 0x100);
+            TextDrawSjisProportional(D_00238828[i], D_002397D8, i + 8, 0x100);
         }
         D_00236DF9 = 0xF;
-        func_0019F878(D_00238818[1], D_002397D8, 6, 0x100);
+        TextDrawSjis(D_00238818[1], D_002397D8, 6, 0x100);
         func_001A5040(member, 0xE);
         func_001A4300(member + 1);
         switch (slot) {
@@ -143,9 +143,9 @@ void func_001ABB90(void) {
         }
         break;
     case 0x2200:
-        func_0019FA00(D_002388F0, D_002397D8, 5, 0x40);
+        TextDrawSjisProportional(D_002388F0, D_002397D8, 5, 0x40);
         for (i = 0; i < 4; i++) {
-            func_0019FA00(D_002387A0[i + 6], D_002397D8, i + 1, 0x40);
+            TextDrawSjisProportional(D_002387A0[i + 6], D_002397D8, i + 1, 0x40);
         }
         switch (slot) {
         case 0:

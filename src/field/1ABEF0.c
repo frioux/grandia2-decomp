@@ -19,8 +19,8 @@ extern u8 D_002397D8[];
 extern u8 D_002397E0[];
 extern u16 D_002397EC;
 
-void func_0019FA00(s32 text, u8 *window, s32 line, s32 flags);
-void func_0019F878(s32 text, u8 *window, s32 line, s32 flags);
+void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
+void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void func_001A5040(s32 id, s32 line);
 void func_001A5780(s32 id, s32 line, s32 kind);
 
@@ -32,21 +32,21 @@ void func_001ABEF0(void) {
 
     skill += id;
 
-    func_0019FA00(D_00238784, D_002397D8, 0, 0x80);
+    TextDrawSjisProportional(D_00238784, D_002397D8, 0, 0x80);
     if (D_002397EC == 0x3000) {
-        func_0019FA00(D_002387DC, D_002397D8, 0xB, 0x100);
+        TextDrawSjisProportional(D_002387DC, D_002397D8, 0xB, 0x100);
         return;
     }
-    func_0019F878(D_00238820, D_002397D8, 0xD, 0x100);
+    TextDrawSjis(D_00238820, D_002397D8, 0xD, 0x100);
     for (i = 0; i < 10; i++) {
-        func_0019FA00(D_002387A0[i], D_002397D8, i + 1, 0x40);
+        TextDrawSjisProportional(D_002387A0[i], D_002397D8, i + 1, 0x40);
     }
     if (other == 0) {
         func_001A5040(id, 0xE);
     } else {
         func_001A5780(id, 0xE, skill->unk4C);
     }
-    func_0019FA00(D_002388E0[1], D_002397E0, 0, 0x200);
-    func_0019FA00(D_00238840[0], D_002397D8, 0xB, 0x100);
-    func_0019FA00(D_00238840[1], D_002397D8, 0xC, 0x100);
+    TextDrawSjisProportional(D_002388E0[1], D_002397E0, 0, 0x200);
+    TextDrawSjisProportional(D_00238840[0], D_002397D8, 0xB, 0x100);
+    TextDrawSjisProportional(D_00238840[1], D_002397D8, 0xC, 0x100);
 }

@@ -10,7 +10,7 @@
 #endif
 
 s32 MsgPlaySound();
-M2C_UNK func_0019FA00(s32, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK TextDrawSjisProportional(s32, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_001A3E50(M2C_UNK);                     /* extern */
 M2C_UNK func_001A3FE0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_001A4190(s32, M2C_UNK);                /* extern */
@@ -367,7 +367,7 @@ block_103:
                 }
                 if (sp4 != 0) {
 block_118:
-                    func_0019FA00(D_00238970, &D_002397D8, 0xA, 0x100);
+                    TextDrawSjisProportional(D_00238970, &D_002397D8, 0xA, 0x100);
                 }
             } else if (temp_v1 & 2) {
                 sp8 = 0;
@@ -410,7 +410,7 @@ block_200:
                     }
                     goto block_165;
                 }
-                func_0019FA00(D_00238974, &D_002397D8, 0xA, 0x100);
+                TextDrawSjisProportional(D_00238974, &D_002397D8, 0xA, 0x100);
                 sp4 = 2;
                 MsgPlaySound(4);
             } else if (temp_a1_3 & 2) {
@@ -575,7 +575,7 @@ block_136:
                     var_v0_6 = func_001C57C0(*(s32 *)(((temp_s0_3 + var_s3) * 4) + *(s32 *)(s32)0x246C0C), 0, 1, sp4);
                 }
                 if (var_v0_6 != -1) {
-                    func_0019FA00(D_00238970, &D_002397D8, 0xA, 0x100);
+                    TextDrawSjisProportional(D_00238970, &D_002397D8, 0xA, 0x100);
                     sp4 = 1;
                     func_001C2A88();
                     MsgPlaySound(0xB);

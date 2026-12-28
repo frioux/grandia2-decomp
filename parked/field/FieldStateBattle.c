@@ -60,7 +60,7 @@ extern void SndLoadGroupBank(s32);
 extern void SndResumeAmbient(void);
 extern s32 SndAmbientTick(void);
 extern s32 SndGetStreamHandle(void);
-extern void func_0019E6F8(void);
+extern void SndSaveAmbientAndStop(void);
 extern void func_001A15B8(void);
 extern void func_001A1E50(s32);
 extern void func_001A2980(s32);
@@ -112,7 +112,7 @@ void FieldStateBattle(void) {
 
     switch (D_00239450) {
     case 0:
-        func_0019E6F8();
+        SndSaveAmbientAndStop();
         SndSetVolume(SndGetStreamHandle(), 0, 10);
         D_0023944C = 0;
         func_00207618(0x1A, 7, 1);

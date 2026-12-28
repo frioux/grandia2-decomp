@@ -47,7 +47,7 @@ void MsgReset(void);
 void MsgPlaySound(s32 sound);
 void func_00191D90(void);
 void func_001956E8(s32 arg);
-void func_0019EC30(u8 *text, u32 *width, s32 length);
+void TextMeasure(u8 *text, u32 *width, s32 length);
 
 /* Builds and runs a choice of up to three items. */
 void func_00195828(s16 item0, s16 item1, s16 item2) {
@@ -111,9 +111,9 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     width[2] = 0;
     width[1] = 0;
     width[0] = 0;
-    func_0019EC30(text[0], &width[0], count[0]);
-    func_0019EC30(text[1], &width[1], count[1]);
-    func_0019EC30(text[2], &width[2], count[2]);
+    TextMeasure(text[0], &width[0], count[0]);
+    TextMeasure(text[1], &width[1], count[1]);
+    TextMeasure(text[2], &width[2], count[2]);
     width[3] = width[0];
     if (width[3] < width[1]) {
         width[3] = width[1];
@@ -121,7 +121,7 @@ void func_00195828(s16 item0, s16 item1, s16 item2) {
     if (width[3] < width[2]) {
         width[3] = width[2];
     }
-    func_0019EC30((u8 *) label, &width[3], 11);
+    TextMeasure((u8 *) label, &width[3], 11);
     offset = 5;
     size |= width[3];
     func_00191D90();

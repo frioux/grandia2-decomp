@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_0019FA00();
+extern void TextDrawSjisProportional();
 extern s32 func_001A3138();
 extern s32 func_001A3EB8();
 extern s32 func_001BD380();
@@ -18,7 +18,7 @@ void func_001AB5B0(void) {
     func_001BD3F0(4, 0x10, 1);
     var_s1 = &D_00238778;
     do {
-        func_0019FA00(*var_s1, &D_002397D8, var_s0, 0x100);
+        TextDrawSjisProportional(*var_s1, &D_002397D8, var_s0, 0x100);
         var_s0 += 1;
         var_s1 += 1;
     } while (var_s0 < 8);
@@ -51,8 +51,8 @@ void func_001AB630(void) {
     switch (D_002397EC) {
     case 0:
         func_001A4300(0);
-        func_0019FA00(D_00238798, &D_002397D8, 0x13, 0x40);
-        func_0019FA00(D_002388E8, &D_002397D8, 0, 0x100);
+        TextDrawSjisProportional(D_00238798, &D_002397D8, 0x13, 0x40);
+        TextDrawSjisProportional(D_002388E8, &D_002397D8, 0, 0x100);
         func_001A42D8(page, 1);
         func_001A40E0(D_00246834[0], 0x10, page, 3);
         func_001A4190(D_00237398[(page << 8) + row], 0);
@@ -60,7 +60,7 @@ void func_001AB630(void) {
     case 0x100:
     case 0x110:
         func_001C0000(0, 2, 1);
-        func_0019FA00(D_002387C8, &D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_002387C8, &D_002397D8, 1, 0x100);
         func_001A3FE0(D_00237398[(page << 8) + row], 2);
         func_001A4190(D_00237398[(page << 8) + row], 0);
         break;
@@ -69,15 +69,15 @@ void func_001AB630(void) {
 
         func_001C0000(0, 2, 1);
         for (i = 0; i < 6; i++) {
-            func_0019FA00(D_002387A0[i], &D_002397D8, i + 0x14, 0x40);
+            TextDrawSjisProportional(D_002387A0[i], &D_002397D8, i + 0x14, 0x40);
         }
-        func_0019FA00(D_002387C8, &D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_002387C8, &D_002397D8, 1, 0x100);
         func_001A3FE0(D_00237398[(page << 8) + row], 2);
         func_001A4190(D_00237398[(page << 8) + row], 0);
         break;
     }
     case 0x130:
-        func_0019FA00(D_002387E0, &D_002397D8, 1, 0x100);
+        TextDrawSjisProportional(D_002387E0, &D_002397D8, 1, 0x100);
         func_001A3FE0(D_00237398[(page << 8) + row], 2);
         func_001A4190(D_00237398[(page << 8) + row], 0);
         break;

@@ -87,8 +87,8 @@ u8 *func_001953A0(u8 *p);
 void func_00195518(void);
 void SndSetBankVolume(u8, u8, u8);
 void SndSetLoop(u8, u8);
-void func_0019F220(DigitDraw *draw);
-void func_001A08A8(s32, s32, s32);
+void TextDrawAtCursor(DigitDraw *draw);
+void TextFill(s32, s32, s32);
 s32 func_001B7058(s32 value, u8 *digits, s32 size);
 ActorAnim *func_001E3AC8(s32 actor);
 void func_001E4248(s16 actor);
@@ -221,12 +221,12 @@ void MsgPageCode(u8 code, u16 next) {
                     draw.layer = 0;
                     digit[0] = digits[i] + 0x30;
                     draw.text = digit;
-                    func_0019F220(&draw);
+                    TextDrawAtCursor(&draw);
                 } else if (gBoxes[1].kind != 0xFF) {
                     draw.layer = 1;
                     digit[0] = digits[i] + 0x30;
                     draw.text = digit;
-                    func_0019F220(&draw);
+                    TextDrawAtCursor(&draw);
                 }
                 gWin.x += 0x18;
             }
@@ -333,8 +333,8 @@ void MsgPageCode(u8 code, u16 next) {
             }
         }
         if (arg[0] != 0x20 && arg[0] != 0) {
-            func_001A08A8(D_00236E78, 0, 0x20000);
-            func_001A08A8(D_00236E7C, 0, 0x2000);
+            TextFill(D_00236E78, 0, 0x20000);
+            TextFill(D_00236E7C, 0, 0x2000);
         }
         if (arg[0] == 0) {
             func_00195518();
