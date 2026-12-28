@@ -1,4 +1,4 @@
-/* PARKED at score 2490: constant registers and loop pointers differ; rodata of the four doubles differs. */
+/* PARKED at score 2490: constant registers and loop pointers differ. */
 #include "common.h"
 
 typedef struct {
