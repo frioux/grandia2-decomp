@@ -1,4 +1,3 @@
-/* Score 689: 1 instructions shorter than the disc. */
 #include "common.h"
 
 extern f32 func_00214760(f32 *a, f32 *b);
@@ -14,7 +13,7 @@ s32 func_001C6CE8(f32 *pos, f32 *to, s32 step) {
     v[3] = 0;
     v[2] = to[1] - pos[1];
     n = func_00214870(func_00214760(v, v));
-    if (step < (*(f32 (**)(f32))0x101994)(func_00214760(v, v))) {
+    if ((*(f32 (**)(f32))0x101994)(func_00214760(v, v)) > step) {
         pos[0] += v[0] * n * step;
         pos[1] += v[2] * n * step;
         return 0;
