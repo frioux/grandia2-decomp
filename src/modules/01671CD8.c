@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01671CD8(s32 a0, f32 a1, f32 a2, f32 a3) {
     s32 v10;
@@ -30,7 +30,7 @@ void func_01671CD8(s32 a0, f32 a1, f32 a2, f32 a3) {
     M(f32, v14, 0x8) = a2;
     M(f32, v14, 0xc) = a3;
     SePlayHeld(0x667, (v14 + 4));
-    M(s32, v14, 0x14) = ((s32)((((double)(atan2f((M(f32, (((M(s32, a0, 0x1c)) * 0x254) + (*(s32 *)D_001082F8)), 0x80) - a1), (M(f32, (((M(s32, a0, 0x1c)) * 0x254) + (*(s32 *)D_001082F8)), 0x88) - a3)))) * 65536.0) / 6.283184));
+    M(s32, v14, 0x14) = ((s32)((((double)(atan2f((M(f32, (((M(s32, a0, 0x1c)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x80) - a1), (M(f32, (((M(s32, a0, 0x1c)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x88) - a3)))) * 65536.0) / 6.283184));
     M(s32, v14, 0x10) = ((s32)(((((f32)(syRand())) / 32768.0f) * 7168.0f) + 2.048e+04f));
     M(f32, v14, 0x18) = ((((f32)(syRand())) / 32768.0f) * 2e+02f);
     M(s32, v14, 0x1c) = 0;

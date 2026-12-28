@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_015402E0(s32 a0) {
     s32 v4;
@@ -25,10 +25,10 @@ void func_015402E0(s32 a0) {
     v10 = 1;
     v14 = (v14 << 12);
     v1C = 0;
-    v8 = *(s32 *)D_001082F8;
+    v8 = *(s32 *)btlUnitsPtr;
     vC = (v4 + 40);
     while (((u32)v10 < v14)) {
-        if (((*(s32 *)(*(s32 *)D_00108338)) & v10)) {
+        if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v10)) {
             *(s32 *)vC = (((s32)((((f32)(syRand())) / 32768.0f) * 1.4e+02f)) + 0x154);
             M(s32, vC, 0x4) = (((s32)((((f32)(syRand())) / 32768.0f) * 1.2e+02f)) + 0x2bc);
             if (!v1C) {
@@ -57,8 +57,8 @@ void func_015402E0(s32 a0) {
     ((struct { u8 pad[40]; struct { s32 a; u8 p[4]; } e[1]; } *)v4)->e[M(s32, M(s32, a0, 0x18), 0x58)].a = 0x154;
     M(s32, v4, 0xc) = 0;
     M(s32, v4, 0x10) = 0;
-    M(s32, v4, 0x20) = *(s32 *)(*(s32 *)D_00108338);
-    M(s32, v4, 0x24) = *(s32 *)(*(s32 *)D_00108338);
+    M(s32, v4, 0x20) = *(s32 *)(*(s32 *)btlUnitMaskPtr);
+    M(s32, v4, 0x24) = *(s32 *)(*(s32 *)btlUnitMaskPtr);
     M(s32, v4, 0x88) = 0;
     if (*(s32 *)(M(s32, a0, 0x18)) >= 4) {
         M(s32, v4, 0x8c) = *(s32 *)(M(s32, M(s32, a0, 0x18), 0x120));

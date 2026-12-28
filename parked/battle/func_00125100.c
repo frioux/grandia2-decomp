@@ -4,7 +4,7 @@
 
 extern s32 __fixunssfsi();
 extern s32 D_00161AB8;
-extern s32 D_00161B18;
+extern s32 btlUnits;
 extern char D_00164B50[];
 extern f32 D_00164E58[];
 extern f32 D_001655E8[];
@@ -83,7 +83,7 @@ void func_00125100(void) {
         (*(f32 *)(sp + 0x28)) = 1.0f;
         (*(f32 *)(sp + 0x40)) = 0.0f;
         sp14 = (*(s32 *)((u8 *)(s32)(D_001655E8) + 0x40)) + (*(s32 *)((u8 *)(s32)(D_001655E8) + 0x44)) + (*(s32 *)((u8 *)(s32)(D_001655E8) + 0x48));
-        var_s3 = &D_00161B18;
+        var_s3 = &btlUnits;
         sp24 = 0;
         (*(f32 *)(sp + 0x10)) = 0.0f;
         var_s2 = 0;
@@ -207,7 +207,7 @@ void func_00125100(void) {
             var_f27 = (*(f32 *)(sp + 0x8));
             var_f22_2 = temp_f22_2 * (*(f32 *)(sp + 0x8));
         }
-        var_s3_2 = &D_00161B18;
+        var_s3_2 = &btlUnits;
         (*(f32 *)(sp + 0x38)) = 1.0f;
         (*(f32 *)(sp + 0x50)) = 0.0f;
         sp24 = (*(s32 *)((u8 *)(s32)(D_001655E8) + 0x40)) + (*(s32 *)((u8 *)(s32)(D_001655E8) + 0x44)) + (*(s32 *)((u8 *)(s32)(D_001655E8) + 0x48));
@@ -218,7 +218,7 @@ void func_00125100(void) {
         (*(f32 *)(sp + 0x68)) = 1.0f;
         (*(f32 *)(sp + 0x64)) = 1.0f;
         (*(f32 *)(sp + 0x4C)) = 1.0f;
-        var_v0 = (*(s32 *)((u8 *)(s32)(&D_00161B18) + 0x48));
+        var_v0 = (*(s32 *)((u8 *)(s32)(&btlUnits) + 0x48));
 loop_7:
         if ((var_v0 >= 2) && (temp_v1_3 = (*(s32 *)((u8 *)(s32)(var_s3_2) + 8)), ((temp_v1_3 & 4) != 0)) && ((*(f32 *)((u8 *)(s32)(var_s3_2) + 0xC)) > 0.0f) && (temp_v1_3 & 1) && (temp_v0 = UnitPartPosition(var_s1, 0), var_s2_2 = var_s3_2 + 0x254, (temp_v0 != 0))) {
             var_s1 += 1;

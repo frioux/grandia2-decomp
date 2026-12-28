@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108354[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01780068(s32);
@@ -22,7 +22,7 @@ void func_01780468(s32 a0) {
     s32 v8;
     s32 vC;
     v4 = M(s32, a0, 0x14);
-    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]);
+    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
     switch (M(s32, a0, 0x8)) {
     case 0:
         M(s32, v4, 0x2c) = 0;
@@ -61,7 +61,7 @@ void func_01780468(s32 a0) {
         *(s32 *)(*(s32 *)D_00108354) = 0;
         vC = 0;
         while (vC < 12) {
-            M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8)) & (-5));
+            M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8)) & (-5));
             vC = (vC + 1);
         }
         func_01782078(a0, UnitPartPosition(*(s32 *)(M(s32, a0, 0x18)), 1));
@@ -100,7 +100,7 @@ void func_01780468(s32 a0) {
             func_0012BD10(1.0f, 1.0f, 1.0f);
             vC = 0;
             while (vC < 12) {
-                M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8)) | 4);
+                M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8)) | 4);
                 vC = (vC + 1);
             }
             *(f32 *)(*(s32 *)D_00108354) = 1.0f;

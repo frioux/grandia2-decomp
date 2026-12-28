@@ -42,9 +42,9 @@ typedef struct  {
     u8 unk0[0x23];
     u8 options;
 } Flags;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Actor D_00162468[];
-extern Flags D_00164F50;
+extern Flags btlOptions;
 extern s32 D_001657AC;
 extern Window *func_0010F410(s32);
 extern void func_00141518(Actor *, s32);
@@ -94,14 +94,14 @@ void func_00139318(Actor *actor) {
                 D_001703A0->quiet = 0;
             }
         }
-        unit = D_00161B18;
+        unit = btlUnits;
         rank = unit->rank;
         counter = D_001703A0->counters;
         for (i = 3; i >= 0; i--) {
             *(counter++) = 0;
             unit += 4;
         }
-        unit = D_00161B18;
+        unit = btlUnits;
         for (i = 7; i >= 0; i--, unit++, counter++) {
             *counter = 0;
             if (((unit->state >= 0x40) && (rank < unit->rank)) && (((unit->rank - rank) * 0.02f) >= (((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f))) {
@@ -113,8 +113,8 @@ void func_00139318(Actor *actor) {
         func_00133300(actor->index);
         D_001703A0->unk3C = 2;
         SePlay(0x10, 0);
-        if (D_00164F50.options & 0xF) {
-            D_00164F50.options &= 0xEF;
+        if (btlOptions.options & 0xF) {
+            btlOptions.options &= 0xEF;
         }
         func_00126508();
     }

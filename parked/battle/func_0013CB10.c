@@ -38,7 +38,7 @@ typedef struct {
 } Gate;
 
 extern Gate *D_001703A0;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern u32 __fixunssfsi(f32);
 extern double D_00168DF0;
 
@@ -80,7 +80,7 @@ void func_0013CB10(void) {
     Begin();
     njTranslate(0, D_001703A0->unit->x, 0.1f, D_001703A0->unit->z);
     SetYaw(0, (s32)(atan2f(D_001703A0->ring.position->x - D_001703A0->unit->x, D_001703A0->ring.position->z - D_001703A0->unit->z) * 65536.0 / D_00168DF0));
-    pulse = (njSin((D_00161880 & 0x3F) << 10) + 1.0f) * 0.5f;
+    pulse = (njSin((btlFrameCount & 0x3F) << 10) + 1.0f) * 0.5f;
     ring = &D_001703A0->ring;
     dx = ring->position->x - D_001703A0->unit->x;
     dz = ring->position->z - D_001703A0->unit->z;
@@ -147,7 +147,7 @@ void func_0013CB10(void) {
     v[0].y = v[8].y = v[6].y = v[4].y = v[2].y = 0.0f;
     v[1].y = v[9].y = v[7].y = v[5].y = v[3].y = 500.0f;
     for (i = 0; i < 2;) {
-        t = (f32)((D_00161880 + (i << 6)) & 0x7F) * 0.009765625f - 0.25f;
+        t = (f32)((btlFrameCount + (i << 6)) & 0x7F) * 0.009765625f - 0.25f;
         if (t < 0.0f) {
             t += 0.25f;
             bright = pulse * 0.5f + 0.5f;

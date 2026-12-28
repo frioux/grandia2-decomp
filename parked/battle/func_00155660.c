@@ -92,7 +92,7 @@ typedef struct {
     s32 running;
 } Work;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Move *gPartyMoves;
 extern s32 D_00164ACC;
 extern f32 D_00166058[];
@@ -133,7 +133,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
 void func_00155660(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     s32 old;
     f32 key;
     f32 penalty;

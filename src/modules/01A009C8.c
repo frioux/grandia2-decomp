@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 
 #define v10 ((u8 *)&verts + 0)
 #define v14 ((u8 *)&verts + 4)
@@ -83,9 +83,9 @@ void func_01A009C8(s32 a0) {
         njTranslate(0, *(f32 *)v8, M(f32, v8, 0x4), M(f32, v8, 0x8));
         njRotateY(0, M(s32, a0, 0xa8));
         vC.w = (v4 + 52);
-        v760[0] = (M(f32, *(s32 *)D_00108314, 0x14) - M(f32, *(s32 *)D_00108314, 0x20));
-        v760[1] = (M(f32, *(s32 *)D_00108314, 0x18) - M(f32, *(s32 *)D_00108314, 0x24));
-        v760[2] = (M(f32, *(s32 *)D_00108314, 0x1c) - M(f32, *(s32 *)D_00108314, 0x28));
+        v760[0] = (M(f32, *(s32 *)btlCameraShotPtr, 0x14) - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+        v760[1] = (M(f32, *(s32 *)btlCameraShotPtr, 0x18) - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+        v760[2] = (M(f32, *(s32 *)btlCameraShotPtr, 0x1c) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
         njPushMatrixEx();
         njUnitMatrix(0);
         njRotateY(0, (-(M(s32, a0, 0xa8))));

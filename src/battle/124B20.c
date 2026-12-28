@@ -20,9 +20,9 @@ void EnvFlareDrawSprite(s32 index, f32 *quad, f32 alpha, f32 step, f32 size) {
     f32 screen[4];
 
     (*(void (**)(s32, s32))njSetQuadTextureSlot)(index + 1, ((s32)(alpha * 255.0f) << 24) | 0xFFFFFF);
-    place.x = D_001656E8.target.x + (D_00164B50.place.x - D_001656E8.target.x) * step;
-    place.y = D_001656E8.target.y + (D_00164B50.place.y - D_001656E8.target.y) * step;
-    place.z = D_001656E8.target.z + (D_00164B50.place.z - D_001656E8.target.z) * step;
+    place.x = btlCameraShot.target.x + (D_00164B50.place.x - btlCameraShot.target.x) * step;
+    place.y = btlCameraShot.target.y + (D_00164B50.place.y - btlCameraShot.target.y) * step;
+    place.z = btlCameraShot.target.z + (D_00164B50.place.z - btlCameraShot.target.z) * step;
     UtilWorldToScreen(0, &place, screen);
     quad[0] = screen[0] - size;
     quad[2] = screen[0] + size;

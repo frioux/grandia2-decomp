@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
 extern s32 func_016023D0(s32);
 
 void func_01601750(s32 a0) {
@@ -112,7 +112,7 @@ void func_01601750(s32 a0) {
         break;
     case 1:
         v8 = M(s32, M(s32, a0, 0x18), 0x58);
-        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v8]);
+        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v8]);
         v12 = 100;
         v10 = 100;
         v14 = v16 = (v10 >> 1);
@@ -155,7 +155,7 @@ void func_01601750(s32 a0) {
         break;
     case 3:
         v154 = M(s32, M(s32, a0, 0x18), 0x58);
-        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v154]);
+        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v154]);
         v110 = v114 = v118 = v11C = M(f32, v4, 0x168);
         njSetConstantMaterial(((u8 *)&v110));
         vCA = 0;
@@ -198,9 +198,9 @@ void func_01601750(s32 a0) {
             njColorBlendingMode(0, 8);
             njColorBlendingMode(1, 10);
             v84 = ((((((f32)(syRand())) / 32768.0f) * 0.75f) + 0.25f) * (M(f32, v4, 0x168) + 0.25f));
-            v100 = (vF0 - M(f32, *(s32 *)D_00108314, 0x20));
-            v104 = (vF4 - M(f32, *(s32 *)D_00108314, 0x24));
-            v108 = (vF8 - M(f32, *(s32 *)D_00108314, 0x28));
+            v100 = (vF0 - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+            v104 = (vF4 - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+            v108 = (vF8 - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
             njUnitVector(((u8 *)&v100));
             v50 = (vF0 - ((v100 * v84) * 1.5e+02f));
             v54 = (vF4 - ((v104 * v84) * 1.5e+02f));
@@ -225,9 +225,9 @@ void func_01601750(s32 a0) {
                 vF0 = (vE0 + (njCos(M(s32, v8, 0x8)) * M(f32, v8, 0x4)));
                 vF4 = 0.0f;
                 vF8 = (vE8 + (njSin(M(s32, v8, 0x8)) * M(f32, v8, 0x4)));
-                v100 = (vF0 - M(f32, *(s32 *)D_00108314, 0x20));
-                v104 = (vF4 - M(f32, *(s32 *)D_00108314, 0x24));
-                v108 = (vF8 - M(f32, *(s32 *)D_00108314, 0x28));
+                v100 = (vF0 - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+                v104 = (vF4 - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+                v108 = (vF8 - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
                 njUnitVector(((u8 *)&v100));
                 v50 = (vF0 - ((v100 * 64.0f) * M(f32, v8, 0xc)));
                 v54 = (vF4 - ((v104 * 64.0f) * M(f32, v8, 0xc)));

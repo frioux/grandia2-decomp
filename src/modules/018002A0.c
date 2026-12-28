@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01800058(s32, s32);
 extern s32 func_01800228(s32);
 extern s32 func_018007D0();
@@ -16,7 +16,7 @@ void func_018002A0(s32 a0) {
     f32 v10;
     s32 v14;
     v8 = M(s32, a0, 0x14);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
     switch (M(s32, a0, 0x8)) {
     case 0:
         *(s32 *)v8 = 1;
@@ -67,7 +67,7 @@ void func_018002A0(s32 a0) {
         BattleFree(M(s32, a0, 0x14));
         *(s32 *)a0 = 0;
         M(s32, a0, 0x24) = 0;
-        v14 = ((*(s32 *)D_001082F8) + (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 0x950 : 0));
+        v14 = ((*(s32 *)btlUnitsPtr) + (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 0x950 : 0));
         v4 = (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 8 : 4);
         while (v4 > 0) {
             if (M(s32, v14, 0x48) >= 64) {

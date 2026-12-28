@@ -7,8 +7,8 @@ typedef struct {
     u8 unk4C[0x208];
 } Unk161B18;
 
-extern Unk161B18 D_00161B18[];
-extern s32 D_00165648;
+extern Unk161B18 btlUnits[];
+extern s32 btlActingUnit;
 extern u8 btlHudEnemyComboPopups[];
 extern u8 btlHudPartyComboPopups[];
 extern u8 D_00161AC0[];
@@ -31,8 +31,8 @@ void BtlHudDmgDraw(void) {
     func_001388E0();
     func_00138CA8();
     func_00137A90();
-    i = D_00165648;
-    if (i == 12 || D_00161B18[i].kind != 0x81) {
+    i = btlActingUnit;
+    if (i == 12 || btlUnits[i].kind != 0x81) {
         func_00136FA8();
     }
     func_001366B8(btlHudEnemyComboPopups);

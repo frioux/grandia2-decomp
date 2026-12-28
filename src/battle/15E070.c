@@ -23,9 +23,9 @@ typedef struct {
     s32 handle;
 } EffectObject;
 
-extern Effect170910 D_00170910;
+extern Effect170910 btlEffects;
 extern EffectObject *D_00170938[];
-extern void *D_00161874;
+extern void *btlReadBuffer;
 extern s32 ArchiveReadAsync(s32, s32, void *);
 extern void func_00123488(s32, s32, s32, f32);
 extern s32 (*ModuleEntry(void *))(void *);
@@ -36,17 +36,17 @@ extern void func_00121848(s32);
 
 /* Runs the screen-wide effect once it has loaded, then the units' own effects. */
 void func_0015E070(void) {
-    Effect170910 *effect = &D_00170910;
+    Effect170910 *effect = &btlEffects;
     BattleUnit *unit;
     s32 i;
     EffectObject **slot;
 
-    if (D_00170910.state != 0) {
-        if (D_00170910.state == 1) {
+    if (btlEffects.state != 0) {
+        if (btlEffects.state == 1) {
             if (ArchiveReadAsync(0, 0, 0) != 0) {
                 s32 (*run)(void *);
 
-                effect->module = D_00161874;
+                effect->module = btlReadBuffer;
                 func_00123488(effect->effect, 1, 0x20, 0.0f);
                 FlushCache(0);
                 FlushCache(0);
@@ -55,9 +55,9 @@ void func_0015E070(void) {
                 FlushCache(0);
                 FlushCache(2);
                 effect->run = (s32 (*)(void *))run(effect);
-                D_00170910.state = 2;
+                btlEffects.state = 2;
             }
-        } else if (D_00170910.state == 2) {
+        } else if (btlEffects.state == 2) {
             if (effect->run != NULL) {
                 ((void (*)(void *))effect->run)(effect);
             }
@@ -71,7 +71,7 @@ void func_0015E070(void) {
     slot = D_00170938;
     for (i = 0; i < 12; i++, slot++) {
         if (*slot != NULL) {
-            func_0015E500(*slot, &D_00161B18[i]);
+            func_0015E500(*slot, &btlUnits[i]);
             if ((*slot)->unk0 == 0) {
                 func_00121848((*slot)->handle);
                 BattleFree(*slot);

@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01024E70(s32 a0, s32 a1) {
     s32 v8;
@@ -21,7 +21,7 @@ void func_01024E70(s32 a0, s32 a1) {
     case 0:
         *(s32 *)a1 = ((*(s32 *)a1) | 0x2000);
         v8 = M(s32, a1, 0xc);
-        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a1, 0xc), 0x58)]);
+        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a1, 0xc), 0x58)]);
         v20 = ((s32)((((double)(atan2f((M(f32, v8, 0x80) - M(f32, vC, 0x80)), (M(f32, v8, 0x88) - M(f32, vC, 0x88))))) * 65536.0) / 6.283184));
         v24 = njSqrt((((M(f32, v8, 0x80) - M(f32, vC, 0x80)) * (M(f32, v8, 0x80) - M(f32, vC, 0x80))) + ((M(f32, v8, 0x88) - M(f32, vC, 0x88)) * (M(f32, v8, 0x88) - M(f32, vC, 0x88)))));
         v24 = __builtin_fabsf((v24 - 2e+02f));
@@ -53,7 +53,7 @@ void func_01024E70(s32 a0, s32 a1) {
         M(Block12, a0, 104) = M(Block12, a0, 64);
     case 2:
         if (!((M(s32, a1, 0x8) == 1) || !(M(s32, a1, 0x4) < 49))) {
-            v20 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a1, 0xc), 0x58)]);
+            v20 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a1, 0xc), 0x58)]);
             vC = ((s32)((((double)(atan2f((M(f32, a0, 0x40) - M(f32, v20, 0x80)), (M(f32, a0, 0x48) - M(f32, v20, 0x88))))) * 65536.0) / 6.283184));
             v28 = njSin(((M(s32, a1, 0x4)) * 0x155));
             M(f32, a0, 0x40) = (M(f32, a0, 0x68) + ((njSin(vC) * 6e+02f) * v28));

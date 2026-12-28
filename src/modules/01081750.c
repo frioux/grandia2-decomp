@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01082018(s32);
 
 void func_01081750(s32 a0) {
@@ -49,7 +49,7 @@ void func_01081750(s32 a0) {
         M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) * 15.0f);
         M(f32, v8, 0x20) = (M(f32, v8, 0x20) * 15.0f);
         M(f32, v8, 0x24) = (M(f32, v8, 0x24) * 15.0f);
-        M(f32, v8, 0x28) = (njDistanceP2P(vC, (v8 + 16)) - M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x70));
+        M(f32, v8, 0x28) = (njDistanceP2P(vC, (v8 + 16)) - M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x70));
         M(f32, v8, 0x2c) = M(f32, v8, 0x28);
         if (2e+02f < M(f32, v8, 0x28)) {
             M(f32, v8, 0x30) = 2e+02f;

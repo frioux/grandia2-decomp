@@ -29,7 +29,7 @@ typedef struct  {
     s32 cursor[4];
 } Command;
 extern Command *D_001703A0;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern void SePlay(s32, s32);
 extern void func_00141518(Actor *, s32);
 extern void PanelSetValue(s32, s32, s32);
@@ -73,7 +73,7 @@ void func_00139E18(u32 state) {
         case 0x41:
         case 0x42:
         case 0x43: {
-            Actor *target = &D_00161B18[D_001703A0->actor->target];
+            Actor *target = &btlUnits[D_001703A0->actor->target];
             if (D_001703A0->count < 13) {
                 func_00141518(target, D_001703A0->cursor[target->index]);
                 D_001703A0->phase = 3;

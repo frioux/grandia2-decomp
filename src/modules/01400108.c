@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01400108(s32 a0, s32 a1) {
     s32 v8;
@@ -27,7 +27,7 @@ void func_01400108(s32 a0, s32 a1) {
     }
     M(s32, a1, 0xd14) = 0;
     M(s32, a1, 0xd18) = 0;
-    M(Block12, a1, 0xd1c) = M(Block12, (((M(s32, a0, 0x58)) * 0x254) + (*(s32 *)D_001082F8)), 128);
+    M(Block12, a1, 0xd1c) = M(Block12, (((M(s32, a0, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 128);
     M(s32, a1, 0xd28) = ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f));
     M(s32, a1, 0xd2c) = 0;
 }

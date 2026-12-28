@@ -88,7 +88,7 @@ extern Ambient00123770 D_00164B50;
 extern Vec00123770 D_16D750;
 extern s32 D_0016D74C;
 extern Shadow00123770 D_00164E58;
-extern View00123770 D_001656E8;
+extern View00123770 btlCameraShot;
 extern u8 D_00161AC0[];
 extern char D_00167770[];
 extern char D_00167788[];
@@ -135,8 +135,8 @@ void func_00123770(void) {
     if (D_00164B30 < 0x10) {
         light = &D_00164B98[D_00164B30];
         if (D_00161808[1].held & 0x200) {
-            dx = njSin((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - D_001656E8.yaw);
-            dz = njCos((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - D_001656E8.yaw);
+            dx = njSin((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
+            dz = njCos((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
             light->pos.x -= njSqrt(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX) * dz * 0.0625f;
             light->pos.z -= njSqrt(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX) * dx * 0.0625f;
         }

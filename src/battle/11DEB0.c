@@ -21,22 +21,22 @@ typedef struct {
     s32 facing;             /* +0xA8 */
 } Move0011DEB0;
 
-extern Unit0011DEB0 D_00161B18[];
-extern s32 D_00165648;
+extern Unit0011DEB0 btlUnits[];
+extern s32 btlActingUnit;
 extern s32 D_00164ECC;
-extern u32 D_00164EC8;
+extern u32 btlUnitMask;
 extern void func_0011CE28(Move0011DEB0 *, Unit0011DEB0 *, s32);
 extern void func_0011E0F0(Unit0011DEB0 *, s32);
 
 /* Applies a move to every unit in the fight, each struck from its own side. */
 void func_0011DEB0(Move0011DEB0 *move, s32 value) {
-    Unit0011DEB0 *unit = D_00161B18;
+    Unit0011DEB0 *unit = btlUnits;
     u32 bit;
     f32 x;
     f32 z;
     s32 target;
 
-    if (D_00165648 == 12) {
+    if (btlActingUnit == 12) {
         D_00164ECC = 0;
     }
     switch (D_00164ECC) {
@@ -55,12 +55,12 @@ void func_0011DEB0(Move0011DEB0 *move, s32 value) {
         break;
     default:
         target = move->target;
-        x = D_00161B18[target].x;
-        z = D_00161B18[target].z;
+        x = btlUnits[target].x;
+        z = btlUnits[target].z;
         break;
     }
     for (bit = 1; bit < 0x1000; bit <<= 1, unit++) {
-        if (D_00164EC8 & bit) {
+        if (btlUnitMask & bit) {
             if (unit->id == target) {
                 if (x == 0.0f && z == 0.0f) {
                     func_0011CE28(move, unit, (s32)(atan2f(-unit->x, -unit->z) * 65536.0 / 6.283184));

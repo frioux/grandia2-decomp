@@ -95,10 +95,10 @@ typedef struct {
     f32 z;
 } Vec2;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Creature *D_00161B00;
 extern s32 D_00164ACC;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern s32 D_00165F08[];
 extern s32 gSpecialBattle;
 extern void func_0010C1B0(Actor *);
@@ -140,7 +140,7 @@ static inline f32 Distance(Actor *a, Actor *b) {
 
 void func_001543B8(Actor *actor) {
     Data *data = actor->data;
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     Vec2 home;
     f32 step;
     s32 i;
@@ -224,7 +224,7 @@ void func_001543B8(Actor *actor) {
                     SetMotion(actor, data->strike, data->strikeFlags, 0.0f);
                     actor->unk34 = 0;
                     actor->last = actor->end;
-                    actor->speed = actor->agility * 9.6f * (D_00165648 == 0xC ? actor->scale : 0.01f);
+                    actor->speed = actor->agility * 9.6f * (btlActingUnit == 0xC ? actor->scale : 0.01f);
                     if (actor->speed > 12.0f) {
                         actor->speed = 12.0f;
                     }

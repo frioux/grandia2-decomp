@@ -30,7 +30,7 @@ typedef struct  {
     s32 words[11];
 } Object0012AFA0;
 extern Setup0012AFA0 D_001655C8;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 *D_00161878;
 extern Camera0012AFA0 D_001655E8;
 extern Stage0012AFA0 D_0016D8E8;
@@ -66,7 +66,7 @@ void func_0012AFA0(void) {
     if (D_001655C8.set <= 0) {
         D_001655C8.set = 1;
     }
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         if (!ArchiveRead(7, D_001655C8.set, D_00161878)) {
             return;
         }
@@ -83,7 +83,7 @@ void func_0012AFA0(void) {
         }
         D_0016D8E8.textures[n] = func_0010F748(&work.cursor);
     }
-    if ((D_00161800 == 0) || (gSpecialBattle < 0x65)) {
+    if ((btlStartMode == 0) || (gSpecialBattle < 0x65)) {
         if (!ArchiveRead(8, D_001655C8.set, D_00161878)) {
             return;
         }

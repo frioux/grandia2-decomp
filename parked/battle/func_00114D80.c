@@ -22,7 +22,7 @@ typedef struct {
 
 extern s32 D_00161884;
 extern s32 D_00161894;
-extern s32 D_00161898;
+extern s32 btlMoviePlayer;
 extern Screen00114D80 D_16CBB0;
 
 void func_00114D80(void) {
@@ -42,7 +42,7 @@ void func_00114D80(void) {
         D_16CBB0.width = 640.0f;
         D_16CBB0.height = 480.0f;
         D_16CBB0.scale = 1.0f;
-        D_00161898 = 0;
+        btlMoviePlayer = 0;
         do {
             D_16CBB0.unk4 = 0;
         }

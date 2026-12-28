@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_01201CE0(s32 a0) {
     s32 v4;
@@ -14,16 +14,16 @@ void func_01201CE0(s32 a0) {
     switch (M(s32, v4, 0xc)) {
     case 1:
         if (ArchiveReadAsync(5, ((((*(s32 *)v8) - (*(s32 *)v8 < 51 ? 1 : 21)) * 5) + 2), 0)) {
-            vC = PackEntry(*(s32 *)(*(s32 *)D_00108384), 0);
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
             *(s32 *)v4 = func_0010F748(((u8 *)&vC));
-            vC = PackEntry(*(s32 *)(*(s32 *)D_00108384), 2);
-            if (vC != *(s32 *)(*(s32 *)D_00108384)) {
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
+            if (vC != *(s32 *)(*(s32 *)btlReadBufferPtr)) {
                 M(s32, v4, 0x4) = func_0010F748(((u8 *)&vC));
             } else {
                 M(s32, v4, 0x4) = 0;
             }
-            M(s32, v4, 0x8) = PackEntryCopy(*(s32 *)(*(s32 *)D_00108384), 1);
-            BattleFree(*(s32 *)(*(s32 *)D_00108384));
+            M(s32, v4, 0x8) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0xc) = 0;
         }
         break;

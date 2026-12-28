@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108318[];
+extern u8 btlMoviePlayerPtr[];
 extern u8 D_00108364[];
 
 void func_014712A8(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -18,7 +18,7 @@ void func_014712A8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 1:
         if (a1 >= 75) {
             M(s32, v14, 0xc)++;
-            func_00256AE8(*(s32 *)(*(s32 *)D_00108318), 2);
+            func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
             func_00125CE0(*(s32 *)v14, M(s32, v14, 0x4), 0);
             M(f32, *(s32 *)D_00108364, 0x8) = 0.5f;
             M(f32, *(s32 *)D_00108364, 0x10) = M(f32, v14, 0x14);

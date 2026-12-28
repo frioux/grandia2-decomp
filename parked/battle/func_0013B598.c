@@ -121,7 +121,7 @@ extern void *D_001703AC;
 extern Model *D_001703B0;
 extern void *D_001703B4;
 extern Model *D_001703B8;
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern u8 D_00161AC0[];
 extern void *D_00161AD4;
 extern u8 D_001689A0[];
@@ -186,7 +186,7 @@ void func_0013B598(void) {
         }
         DrawViewSet(0);
     } else if ((D_001703A0->kind & 0x40) && D_001703A0->closing < 13) {
-        unit = &D_00161B18[D_001703A0->command->target];
+        unit = &btlUnits[D_001703A0->command->target];
         if (unit->id < 4) {
             Texture(D_001703AC);
             model = D_001703A8;

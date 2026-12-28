@@ -9,8 +9,8 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 void func_01241460(s32 a0, s32 a1, s32 a2, s32 a3)
 {
   s32 v10;
@@ -70,13 +70,13 @@ void func_01241460(s32 a0, s32 a1, s32 a2, s32 a3)
   {
     u8 b[8];
   } *) a2)[a3]));
-  v40 = *((s32 *) D_001082F8);
+  v40 = *((s32 *) btlUnitsPtr);
   while (((u32) v10) < v14)
   {
     switch (*((s32 *) v10))
     {
       case 0:
-        if ((*((u32 *) (*((s32 *) D_00108338)))) & (1 << (*((s32 *) v40))))
+        if ((*((u32 *) (*((s32 *) btlUnitMaskPtr)))) & (1 << (*((s32 *) v40))))
       {
         (*((s32 *) v10))++;
       }

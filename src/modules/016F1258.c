@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
 
 void func_016F1258(s32 a0, s32 a1, s32 a2) {
     s32 vC;
@@ -62,9 +62,9 @@ void func_016F1258(s32 a0, s32 a1, s32 a2) {
                     M(f32, v14, 0xc) = ((((f32) syRand()) / 32768.0f) * 0.6f) + 0.7f;
                     M(f32, v14, 0x10) = 1.0f / (M(f32, v14, 0xc) * 5e+01f);
                     M(f32, v14, 0x14) = 1.0f;
-                    v20[0] = M(f32, a1, 0xc) - M(f32, (*((s32 *) D_00108314)), 0x20);
+                    v20[0] = M(f32, a1, 0xc) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x20);
                     *((s32 *) (&v20[1])) = 0;
-                    v20[2] = M(f32, a1, 0x14) - M(f32, (*((s32 *) D_00108314)), 0x28);
+                    v20[2] = M(f32, a1, 0x14) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x28);
                     njUnitVector((u8 *) v20);
                     v30 = (s32) ((((f32) syRand()) / 32768.0f) * 65536.0f);
                     v38 = (((f32) syRand()) / 32768.0f) * 4e+01f;
@@ -93,10 +93,10 @@ void func_016F1258(s32 a0, s32 a1, s32 a2) {
             v34 = a0 + 128;
             v30 = ((s32) ((u8 *) (&((struct {
                 u8 b[0x254];
-            } *) (*((s32 *) D_001082F8)))[M(s32, a1, 0x8)]))) + 128;
+            } *) (*((s32 *) btlUnitsPtr)))[M(s32, a1, 0x8)]))) + 128;
             func_0011CE28(a0, (s32) ((u8 *) (&((struct {
                 u8 b[0x254];
-            } *) (*((s32 *) D_001082F8)))[M(s32, a1, 0x8)])), (s32) ((((double) atan2f((*((f32 *) v34)) - (*((f32 *) v30)), M(f32, v34, 0x8) - M(f32, v30, 0x8))) * 65536.0) / 6.283184));
+            } *) (*((s32 *) btlUnitsPtr)))[M(s32, a1, 0x8)])), (s32) ((((double) atan2f((*((f32 *) v34)) - (*((f32 *) v30)), M(f32, v34, 0x8) - M(f32, v30, 0x8))) * 65536.0) / 6.283184));
             *((s32 *) a1) = 3;
         } else
             if (!vC) {

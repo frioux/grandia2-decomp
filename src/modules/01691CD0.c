@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108370[];
 
 void func_01691CD0(s32 a0) {
@@ -65,8 +65,8 @@ void func_01691CD0(s32 a0) {
     njFogDisable();
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
-    v6C = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v4, 0x8)]), 0x80);
-    v70 = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v4, 0x8)]), 0x88);
+    v6C = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0x8)]), 0x80);
+    v70 = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0x8)]), 0x88);
     v12 = 128;
     v10 = 128;
     v14 = v16 = (v10 / 2);

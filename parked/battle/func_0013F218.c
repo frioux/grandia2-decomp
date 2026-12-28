@@ -79,7 +79,7 @@ typedef struct {
 extern Select *D_001703C0;
 extern Cursor D_001703C8;
 extern Pad D_00161808;
-extern Save D_00164F50;
+extern Save btlOptions;
 extern s32 D_00164AD8[];
 extern char D_00169260[][0x14];
 extern char D_001692B0[][0x14];
@@ -97,11 +97,11 @@ extern void func_0014A520(Member *, Sheet *, s32);
 #define GIVE_BACK(slot)                                       \
     {                                                         \
         if (sheet->slot > 0) {                                \
-            D_00164F50.counts[sheet->slot]++;                 \
-            if (D_00164F50.counts[sheet->slot] < 0) {         \
-                D_00164F50.counts[sheet->slot] = 0;           \
-            } else if (D_00164F50.counts[sheet->slot] >= 0x64) { \
-                D_00164F50.counts[sheet->slot] = 0x63;        \
+            btlOptions.counts[sheet->slot]++;                 \
+            if (btlOptions.counts[sheet->slot] < 0) {         \
+                btlOptions.counts[sheet->slot] = 0;           \
+            } else if (btlOptions.counts[sheet->slot] >= 0x64) { \
+                btlOptions.counts[sheet->slot] = 0x63;        \
             }                                                 \
         }                                                     \
         sheet->slot = item;                                   \
@@ -132,7 +132,7 @@ s32 func_0013F218(void) {
                 type = actor->info->type;
                 sheet = &actor->sheet;
                 item = menu->items[D_001703C8.cursor[D_001703C8.page]];
-                D_00164F50.counts[item]--;
+                btlOptions.counts[item]--;
                 result = 3;
                 switch ((s8)(gItems[item].kind - 4)) {
                     case 0:
@@ -158,7 +158,7 @@ s32 func_0013F218(void) {
             } else {
                 result = 2;
                 if (D_001703C8.page < 4) {
-                    D_00164F50.counts[actor->choice]--;
+                    btlOptions.counts[actor->choice]--;
                     D_00164AD8[menu->actor->index] = menu->actor->choice;
                 }
             }

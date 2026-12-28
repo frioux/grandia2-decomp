@@ -28,23 +28,23 @@ typedef struct  {
     f32 scale;
     u8 unk250[4];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern u8 *D_00161B00;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern void BtlUnitMoveToward(Actor *self, f32 *position, s32 mode, s32 i, f32 speed, f32 height);
 
 void func_0012A490(Actor *self) {
     f32 scale = 0.01f;
     s32 target = self->target;
-    f32 *position = (f32 *) (((u8 *) (&D_00161B18[target])) + 0x80);
+    f32 *position = (f32 *) (((u8 *) (&btlUnits[target])) + 0x80);
     f32 radius;
     f32 height;
     s16 temp_new;
-    if (D_00165648 == 0xC) {
+    if (btlActingUnit == 0xC) {
         scale = self->scale;
     }
     radius = self->radius;
-    radius += D_00161B18[target].radius;
+    radius += btlUnits[target].radius;
     if (self->id < 4) {
         Kind *kind = ((Kind *) D_00161B00) + ((*self->kind) - 1);
         if (self->command == 0x86) {

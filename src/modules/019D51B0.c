@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_019D4CB0(s32);
 extern s32 func_019D5070(s32);
 extern s32 func_019D6088();
@@ -24,7 +24,7 @@ void func_019D51B0(s32 a0) {
     f32 v1C;
     v4 = M(s32, a0, 0x118);
     v8 = M(s32, a0, 0x120);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     switch (M(s32, a0, 0x50)) {
     case 0:
         switch (M(s32, a0, 0x54)) {
@@ -38,7 +38,7 @@ void func_019D51B0(s32 a0) {
             M(s32, v4, 0x20) = 0;
             v10 = 0;
             while (v10 < 4) {
-                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v10]), 0x48) >= 64) {
+                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v10]), 0x48) >= 64) {
                     ((struct { u8 pad[140]; struct { s32 a; } e[1]; } *)v4)->e[v10].a = 1;
                     ((struct { u8 pad[156]; struct { s32 a; } e[1]; } *)v4)->e[v10].a = 0;
                 } else {
@@ -128,7 +128,7 @@ void func_019D51B0(s32 a0) {
             break;
         }
         if (M(s32, a0, 0x50) == 2) {
-            v14 = *(s32 *)D_001082F8;
+            v14 = *(s32 *)btlUnitsPtr;
             v10 = 0;
             for (; v10 < 4; v10 = (v10 + 1), v14 = (v14 + 0x254)) {
                 if (((struct { u8 pad[140]; struct { s32 a; } e[1]; } *)v4)->e[v10].a <= 0) continue;

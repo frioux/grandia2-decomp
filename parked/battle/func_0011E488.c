@@ -4,7 +4,7 @@
 
 extern s32 D_00108040;
 extern s32 D_00161B00;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern f32 D_001656D0;
 extern s32 D_00165F38;
 extern s32 D_00165F68;
@@ -407,7 +407,7 @@ block_124:
         }
     }
     if ((*(s32 *)((u8 *)(arg0) + 0x40)) == 0) {
-        if (D_00165648 == 0xC) {
+        if (btlActingUnit == 0xC) {
             var_f0_3 = (f32) (*(s32 (**)())syRandSlot)((s32 *)0xC);
             var_f2 = 0.2f;
             var_f3 = 0.9f;

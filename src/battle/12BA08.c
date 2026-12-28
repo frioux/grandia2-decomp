@@ -108,8 +108,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -160,8 +160,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct  {
     u8 bytes[8];
@@ -170,7 +170,7 @@ typedef struct  {
     u8 pad0[0x20C];
     Name12BB50 *picture;
 } Given12BB50;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 gSpecialBattle;
 extern Given12BB50 *D_00161804;
 extern s32 D_0016563C;
@@ -181,7 +181,7 @@ extern s32 ArchiveRead(s32, s32, void *);
 
 void func_0012BB50(void) {
     s32 header[12];
-    if ((D_00161800 != 0) && (gSpecialBattle < 101)) {
+    if ((btlStartMode != 0) && (gSpecialBattle < 101)) {
         if (D_00161804->picture != ((void *) 0)) {
             D_0016D938 = *D_00161804->picture;
             return;

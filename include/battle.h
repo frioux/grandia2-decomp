@@ -82,8 +82,8 @@ typedef struct {
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
 
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8; /* bit i: unit i is in the fight (likely) */
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask; /* bit i: unit i is in the fight (likely) */
 
 typedef struct {
     f32 x, y, z;
@@ -92,7 +92,7 @@ typedef struct {
 typedef struct BattleCamera BattleCamera;
 typedef struct CameraShot CameraShot;
 
-/* The camera move in progress (D_16D768): from one view to another over
+/* The camera move in progress (btlCamera): from one view to another over
  * `duration` frames; the shot function sets the view to end at. Angles are
  * 0x10000 to the turn. */
 struct BattleCamera {
@@ -122,7 +122,7 @@ struct BattleCamera {
     f32 smooth_distance; /* +0x80 */
 };
 
-/* The camera director (D_001656E8): which shot runs, and the view as it is. */
+/* The camera director (btlCameraShot): which shot runs, and the view as it is. */
 struct CameraShot {
     s32 kind;           /* +0x0 */
     s32 timer;          /* +0x4 */
@@ -141,6 +141,6 @@ struct CameraShot {
     s32 view_unit;      /* +0x48 */
 };
 
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 #endif

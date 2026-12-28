@@ -4,8 +4,8 @@
 
 /* The view's horizontal half-angle as a ratio to the 4:3 screen's. */
 f32 func_00125A78(void) {
-    f32 c = njSin((s32)(D_001656E8.fov * 0.5f));
-    f32 s = njCos((s32)(D_001656E8.fov * 0.5f));
+    f32 c = njSin((s32)(btlCameraShot.fov * 0.5f));
+    f32 s = njCos((s32)(btlCameraShot.fov * 0.5f));
 
     return s / c * 0.57735026f;
 }
@@ -24,22 +24,22 @@ extern void BtlCamProcTargets(BattleCamera *, CameraShot *);
 /* Starts camera shot `kind`, moving there from the current view over `time`
  * frames; with `shot` given, `kind` 0 keeps it. */
 void CameraStart(s32 kind, s32 time, BattleUnit *actor, void (*shot)(BattleCamera *, CameraShot *)) {
-    BattleCamera *camera = &D_16D768;
+    BattleCamera *camera = &btlCamera;
     s32 pitch, yaw, roll;
     f32 distance;
 
-    D_001656E8.kind = kind;
-    D_001656E8.step = 0;
+    btlCameraShot.kind = kind;
+    btlCameraShot.step = 0;
     camera->time = time;
-    D_001656E8.actor = actor;
+    btlCameraShot.actor = actor;
     camera->duration = time;
-    camera->from = D_001656E8.target;
+    camera->from = btlCameraShot.target;
     *(Vec3f *)&camera->x = camera->from;
-    pitch = (u16)D_001656E8.pitch;
-    yaw = (u16)D_001656E8.yaw;
-    roll = (u16)D_001656E8.roll;
-    distance = D_001656E8.distance;
-    camera->from_offset = D_001656E8.offset;
+    pitch = (u16)btlCameraShot.pitch;
+    yaw = (u16)btlCameraShot.yaw;
+    roll = (u16)btlCameraShot.roll;
+    distance = btlCameraShot.distance;
+    camera->from_offset = btlCameraShot.offset;
     camera->offset = camera->from_offset;
     camera->from_pitch = pitch;
     camera->from_yaw = yaw;
@@ -54,7 +54,7 @@ void CameraStart(s32 kind, s32 time, BattleUnit *actor, void (*shot)(BattleCamer
         camera->shot = shot;
         break;
     case 1:
-        switch (D_001656E8.view) {
+        switch (btlCameraShot.view) {
         case 1:
             camera->shot = func_00127A20;
             break;

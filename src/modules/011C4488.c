@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 
 void func_011C4488(s32 a0, s32 a1) {
     s32 v8;
@@ -37,9 +37,9 @@ void func_011C4488(s32 a0, s32 a1) {
             M(f32, v8, 0x20) = M(f32, v8, 0x24) = M(f32, v8, 0x28) = M(f32, v34, 0x20);
             M(s32, v8, 0x14) = M(s32, v34, 0x18);
             M(s32, v8, 0x18) = ((s32)((((double)(atan2f(M(f32, v34, 0xc), M(f32, v34, 0x14)))) * 65536.0) / 6.283184));
-            v10 = (M(f32, v8, 0x8) - M(f32, *(s32 *)D_00108314, 0x20));
-            v14 = (M(f32, v8, 0xc) - M(f32, *(s32 *)D_00108314, 0x24));
-            v18 = (M(f32, v8, 0x10) - M(f32, *(s32 *)D_00108314, 0x28));
+            v10 = (M(f32, v8, 0x8) - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+            v14 = (M(f32, v8, 0xc) - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+            v18 = (M(f32, v8, 0x10) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
             njUnitVector(((u8 *)&v10));
             v3C = (1.0f / M(f32, v34, 0x20));
             func_00257580(3);

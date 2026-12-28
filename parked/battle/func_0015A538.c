@@ -11,7 +11,7 @@ typedef struct {
     u8 pad1C4[0x90];
 } Unit15A538;
 
-extern Unit15A538 D_00161B18_[] asm("D_00161B18");
+extern Unit15A538 D_00161B18_[] asm("btlUnits");
 
 /* Picks at random one of the units from `from` up to `to` whose flags under
  * `mask` equal `value`. */

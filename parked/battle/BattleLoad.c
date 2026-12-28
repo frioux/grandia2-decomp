@@ -79,7 +79,7 @@ typedef struct {
 
 typedef void (*ModuleInit)(void *);
 
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern Global161804 *D_00161804;
 extern void *D_00161878;
 extern s32 D_00161884;
@@ -92,7 +92,7 @@ extern void *D_00161B04;
 extern s32 D_00161B08;
 extern s32 D_00161B0C;
 extern s32 D_00161B10;
-extern Save164F50 D_00164F50;
+extern Save164F50 btlOptions;
 extern Texture D_170450[];
 extern Texture D_1708B0[];
 extern TextureList D_1708F0;
@@ -105,8 +105,8 @@ extern s32 D_00170434;
 extern Item *gItems;
 extern s32 gPartyMoves;
 extern s32 gSpecialBattle;
-extern Party D_00163708[4];
-extern Enemy D_00163A88[8];
+extern Party btlParty[4];
+extern Enemy btlEnemies[8];
 extern void ArchiveOpen(char *, s32);
 extern s32 ArchiveRead(s32, s32, void *);
 extern ModuleInit ModuleEntry(void *);
@@ -121,7 +121,7 @@ void BattleLoad(void) {
     s32 i;
     s32 j;
 
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         D_0017043C = func_0010F410(0xC18);
         D_00170440 = 1;
         D_00170444 = 0;
@@ -135,20 +135,20 @@ void BattleLoad(void) {
         ArchiveOpen(STR_0016A940, 0xA8);
         ArchiveOpen(STR_0016A950, 0x63);
     }
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         if ((gPartyMoves = ArchiveRead(2, 7, 0)) == 0 || (D_00161B00 = ArchiveRead(2, 8, 0)) == 0
             || (D_00161B08 = ArchiveRead(2, 0xA, 0)) == 0 || (D_00161B0C = ArchiveRead(2, 0xC, 0)) == 0
             || (D_00161B10 = ArchiveRead(2, 9, 0)) == 0 || (gItems = ArchiveRead(2, 6, 0)) == 0) {
             return;
         }
-        if (D_00164F50.moves[0] == 1) {
+        if (btlOptions.moves[0] == 1) {
             s32 k;
 
             for (k = 0; k < 0x400; k++) {
                 if (gItems[k].unk44 == 0xFFFFFFFF && gItems[k].unk48 == gItems[k].unk44) {
-                    D_00164F50.moves[k] = 0;
+                    btlOptions.moves[k] = 0;
                 } else {
-                    D_00164F50.moves[k] = 0xA;
+                    btlOptions.moves[k] = 0xA;
                 }
             }
         }
@@ -205,7 +205,7 @@ void BattleLoad(void) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        Party *member = &D_00163708[i];
+        Party *member = &btlParty[i];
         ModuleInit init;
 
         if (member->character != 0) {
@@ -233,7 +233,7 @@ void BattleLoad(void) {
         }
     }
     for (j = 0; j < 8; j++) {
-        Enemy *enemy = &D_00163A88[j];
+        Enemy *enemy = &btlEnemies[j];
         ModuleInit init;
         s32 kind = enemy->kind;
 

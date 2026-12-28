@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[13]; } Block52;
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_01075680(s32);
 
 void func_01074D68(s32 a0) {
@@ -22,8 +22,8 @@ void func_01074D68(s32 a0) {
     v8 = 1;
     vC = 0;
     while (vC < 12) {
-        if (((*(s32 *)(*(s32 *)D_00108338)) & v8)) {
-            ((struct { u8 pad[0x12c]; struct { f32 a; } e[1]; } *)v4)->e[vC].a = njSqrt((((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x80) - M(f32, v4, 0x88)) * (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x80) - M(f32, v4, 0x88))) + ((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x88) - M(f32, v4, 0x8c)) * (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x88) - M(f32, v4, 0x8c)))));
+        if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v8)) {
+            ((struct { u8 pad[0x12c]; struct { f32 a; } e[1]; } *)v4)->e[vC].a = njSqrt((((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x80) - M(f32, v4, 0x88)) * (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x80) - M(f32, v4, 0x88))) + ((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x88) - M(f32, v4, 0x8c)) * (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x88) - M(f32, v4, 0x8c)))));
         } else {
             ((struct { u8 pad[0x12c]; struct { f32 a; } e[1]; } *)v4)->e[vC].a = -1.0f;
         }

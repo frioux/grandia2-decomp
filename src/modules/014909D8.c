@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
 extern s32 func_014903A0(s32, s32);
 extern s32 func_014908F8(s32);
 extern s32 func_01491AA8();
@@ -31,7 +31,7 @@ void func_014909D8(s32 a0) {
     case 0:
         CameraStart(0, 64, v8, func_01493DC8);
         M(s32, v4, 0x28) = 0;
-        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v8, 0x58)]);
+        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]);
         M(s32, v4, 0x20) = ((s32)((((double)(atan2f((M(f32, vC, 0x80) - M(f32, v8, 0x80)), (M(f32, vC, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184));
         M(s32, v4, 0x1c) = 0;
         M(f32, v4, 0x4) = (M(f32, v8, 0x80) + (njSin(M(s32, v4, 0x20)) * 1.5e+02f));
@@ -90,7 +90,7 @@ void func_014909D8(s32 a0) {
     case 3:
         break;
     case 4:
-        M(s32, *(s32 *)D_00108314, 0x10) = v4;
+        M(s32, *(s32 *)btlCameraShotPtr, 0x10) = v4;
         CameraStart(0, 0, v8, func_01493EE0);
         M(s32, a0, 0xc) = 0;
         SePlayHeld(0x59a, (v4 + 4));

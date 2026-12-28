@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_014909D8();
 
 s32 func_01490000(s32 a0) {
@@ -60,9 +60,9 @@ s32 func_01490000(s32 a0) {
         v8 = (v8 + 1);
         vC = (vC + 52);
     }
-    vC = *(s32 *)D_001082F8;
+    vC = *(s32 *)btlUnitsPtr;
     v8 = (v4 + 0x6edc);
-    v40 = ((*(s32 *)D_001082F8) + ((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254));
+    v40 = ((*(s32 *)btlUnitsPtr) + ((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254));
     v20 = M(f32, M(s32, a0, 0x18), 0x80);
     v24 = 0;
     v28 = M(f32, M(s32, a0, 0x18), 0x88);
@@ -75,7 +75,7 @@ s32 func_01490000(s32 a0) {
     v34 = v58;
     v10 = 1;
     while (((u32)v10 < 0x1000)) {
-        if (((*(s32 *)(*(s32 *)D_00108338)) & v10)) {
+        if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v10)) {
             (*(s32 (**)(s32, s32, s32))njDistanceP2LSlot)((vC + 128), ((u8 *)&v20), ((u8 *)&v50));
             *(f32 *)v8 = njSqrt((((M(f32, M(s32, a0, 0x18), 0x80) - v50) * (M(f32, M(s32, a0, 0x18), 0x80) - v50)) + ((M(f32, M(s32, a0, 0x18), 0x88) - v58) * (M(f32, M(s32, a0, 0x18), 0x88) - v58))));
             M(s32, v8, 0x4) = 0;

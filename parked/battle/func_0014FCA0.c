@@ -20,7 +20,7 @@ extern void *PackEntryCopy(s32 *pack, s32 i);
 extern void *func_0010F748(u8 **stream);
 extern void BattleFree(void *block);
 extern void func_0010F878(s32 *pack, void *textures);
-extern s32 *D_00161874[];
+extern s32 *btlReadBuffer[];
 extern void *D_001661A8;
 
 void func_0014FCA0(BattleObject *object) {
@@ -36,9 +36,9 @@ void func_0014FCA0(BattleObject *object) {
         case 1:
             new_var = 0;
             if (ArchiveReadAsync(4, (((*record) - 1) * 16) | 2, 0) != 0) {
-            stream = PackEntry(D_00161874[0], 0);
+            stream = PackEntry(btlReadBuffer[0], 0);
             work->unk0 = func_0010F748(&stream);
-            work->unk4 = PackEntryCopy(D_00161874[0], 1);
+            work->unk4 = PackEntryCopy(btlReadBuffer[0], 1);
             do {
             }
             while (new_var);
@@ -46,23 +46,23 @@ void func_0014FCA0(BattleObject *object) {
             if ((*record) == 3) {
                 work->state++;
             } else {
-                BattleFree(D_00161874[0]);
+                BattleFree(btlReadBuffer[0]);
                 work->state = 0;
             }
         }
             break;
         case 2:
             textures = work->textures;
-            next = PackEntry(D_00161874[0], 2);
+            next = PackEntry(btlReadBuffer[0], 2);
             D_001661A8 = func_0010F748(&next);
             p = func_0010F748(&next);
             textures[0] = p;
-            pack = D_00161874[0];
+            pack = btlReadBuffer[0];
             *p &= ~7;
             next = PackEntry(pack, 3);
             textures[1] = func_0010F748(&next);
-            func_0010F878(D_00161874[0], D_001661A8);
-            BattleFree(D_00161874[0]);
+            func_0010F878(btlReadBuffer[0], D_001661A8);
+            BattleFree(btlReadBuffer[0]);
             work->state = 0;
             break;
     }

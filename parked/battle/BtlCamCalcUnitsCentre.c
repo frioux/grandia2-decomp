@@ -16,7 +16,7 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } Unit00126F88;
-extern Unit00126F88 D_00161B18[];
+extern Unit00126F88 btlUnits[];
 extern s32 D_00164AC8;
 extern s32 D_00165C50[];
 
@@ -24,7 +24,7 @@ void BtlCamCalcUnitsCentre(f32 *x, f32 *z, s16 weighted) {
     f32 total;
     f32 sum_x;
     f32 sum_z;
-    Unit00126F88 *unit = D_00161B18;
+    Unit00126F88 *unit = btlUnits;
     s32 i;
     sum_x = (sum_z = (total = 0.0f));
     do {
@@ -61,10 +61,10 @@ void BtlCamCalcUnitsCentre(f32 *x, f32 *z, s16 weighted) {
                             pz = unit->position[2];
                             sum_x += px * 96.0f;
                             sum_z += pz * 96.0f;
-                            if (D_00161B18[unit->target].state > 0) {
+                            if (btlUnits[unit->target].state > 0) {
                                 total += 144.0f;
-                                sum_x += D_00161B18[unit->target].position[0] * 144.0f;
-                                sum_z += D_00161B18[unit->target].position[2] * 144.0f;
+                                sum_x += btlUnits[unit->target].position[0] * 144.0f;
+                                sum_z += btlUnits[unit->target].position[2] * 144.0f;
                             }
                         } else {
                             w = 1.0f - w;

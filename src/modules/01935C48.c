@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108384[];
+extern u8 btlUnitsPtr[];
+extern u8 btlReadBufferPtr[];
 
 void func_01935C48(s32 a0) {
     s32 v4;
@@ -15,7 +15,7 @@ void func_01935C48(s32 a0) {
     switch (M(s32, v4, 0x8)) {
     case 1:
         v8 = M(s32, a0, 0x11c);
-        vC = ((*(s32 *)D_001082F8) + ((*(s32 *)(M(s32, a0, 0x11c))) * 0x254));
+        vC = ((*(s32 *)btlUnitsPtr) + ((*(s32 *)(M(s32, a0, 0x11c))) * 0x254));
         VoicePlayStream(*(s16 *)(({ register s32 b = M(s32, v8, 0xaac); b; }) + ({ ((((M(s32, vC, 0x78)) - 1) * 4) + ((((f32)syRand()) / 32768.0f) < 0.5f ? 0 : 2)); })));
         M(s32, v4, 0x8)++;
         break;
@@ -25,10 +25,10 @@ void func_01935C48(s32 a0) {
         break;
     case 3:
         if (ArchiveReadAsync(0, 0, 0)) {
-            vC = PackEntry(*(s32 *)(*(s32 *)D_00108384), 0);
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
             *(s32 *)v4 = func_0010F748(((u8 *)&vC));
-            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)D_00108384), 1);
-            BattleFree(*(s32 *)(*(s32 *)D_00108384));
+            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0x8)++;
         }
         break;

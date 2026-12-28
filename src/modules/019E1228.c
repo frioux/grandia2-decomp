@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 
 void func_019E1228(s32 a0) {
@@ -13,7 +13,7 @@ void func_019E1228(s32 a0) {
     s32 padC;
     f32 v10[4];
     v4 = M(s32, a0, 0x120);
-    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     switch (M(s32, a0, 0x50)) {
     case 0:
         switch (M(s32, a0, 0x54)) {
@@ -52,7 +52,7 @@ void func_019E1228(s32 a0) {
             }
             break;
         case 4:
-            func_0012A5B0(a0, M(s32, a0, 0xa8), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), 3);
+            func_0012A5B0(a0, M(s32, a0, 0xa8), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), 3);
             if (M(s32, a0, 0x4c) >= 2) {
                 if (func_0010C748(a0)) {
                     func_0011CE28(a0, v8, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88)))) * 65536.0) / 6.283184)));
@@ -77,7 +77,7 @@ void func_019E1228(s32 a0) {
         break;
     case 1:
         if (M(s32, a0, 0x54) == 2) {
-            func_0012A5B0(a0, M(s32, a0, 0xa8), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), 3);
+            func_0012A5B0(a0, M(s32, a0, 0xa8), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), 3);
             if (M(s32, a0, 0x4c) >= 32) {
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0xc0) = 1;

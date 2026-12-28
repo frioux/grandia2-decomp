@@ -22,7 +22,7 @@ typedef struct  {
     u32 status;
     u8 unk1C4[0x90];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Move *gPartyMoves;
 
 s32 func_0015AC90(s32 mask) {
@@ -31,7 +31,7 @@ s32 func_0015AC90(s32 mask) {
     s32 pick = 0;
     s32 i;
     Actor *actor;
-    actor = D_00161B18;
+    actor = btlUnits;
     for (i = 3; i >= 0; i--) {
         covered[i] = 0;
     }
@@ -50,7 +50,7 @@ s32 func_0015AC90(s32 mask) {
             }
         }
     }
-    for (i = 0, actor = D_00161B18; i < 4; i++, actor++) {
+    for (i = 0, actor = btlUnits; i < 4; i++, actor++) {
         if (((actor->state != 0) && (actor->status & mask)) && (covered[i] == 0)) {
             count++;
             if ((((f32) syRand()) * 0.000030517578125f) <= (1.0f / count)) {

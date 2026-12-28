@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_01054248(s32);
 extern s32 func_010548E8();
 extern s32 func_010549A8();
@@ -49,15 +49,15 @@ void func_01053B50(s32 a0) {
         M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) - 1.0f);
         if (M(f32, v8, 0xc) <= (M(f32, v8, 0x20) * 6e+02f)) {
             SePlayHeld(0x376, 0);
-            v10 = *(s32 *)D_001082F8;
+            v10 = *(s32 *)btlUnitsPtr;
             vC = 1;
             while (((u32)vC < 0x1000)) {
-                if (((*(s32 *)(*(s32 *)D_00108338)) & vC)) {
+                if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & vC)) {
                     func_0011CE28(a0, v10, ((M(s32, a0, 0xa8)) + 0x8000));
                     if (!((M(s32, v10, 0x60)) & 4)) {
                         func_0011E0F0(v10, func_010549A8);
                         if (M(s32, v10, 0x4)) {
-                            v14 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v10, 0x4)]);
+                            v14 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v10, 0x4)]);
                             UnitHitReaction(v14, ((M(s32, v14, 0xa8)) + 0x8000), 0.0f, 0);
                             func_0011E0F0(v14, func_010549A8);
                         }

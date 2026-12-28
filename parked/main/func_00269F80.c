@@ -7,40 +7,40 @@ typedef struct  {
     s32 flags;
     s32 spare;
 } E;
-extern E btlUnits[];
+extern E sysHeapNodes[];
 extern s32 D_00B37A28;
 extern s32 func_00269C20(u32);
 extern s32 func_00269C68();
 extern void func_00269530(E *);
 
 void func_00269F80(s32 n) {
-    E *block = &btlUnits[n];
+    E *block = &sysHeapNodes[n];
     s32 other;
     block->spare = 0;
     block->flags &= ~5;
     D_00B37A28--;
-    while (((other = func_00269C20(block->data + block->size)) != (-1)) && (!(btlUnits[other].flags & 1))) {
-        block->size += btlUnits[other].size;
-        func_00269530(&btlUnits[other]);
+    while (((other = func_00269C20(block->data + block->size)) != (-1)) && (!(sysHeapNodes[other].flags & 1))) {
+        block->size += sysHeapNodes[other].size;
+        func_00269530(&sysHeapNodes[other]);
     }
     while ((other = func_00269C68()) != (-1)) {
-        if (btlUnits[other].flags & 1) {
-            if (btlUnits[other].flags & 4) {
-                if ((btlUnits[other].size - btlUnits[other].spare) >= 0x200) {
-                    block->size += btlUnits[other].spare;
-                    block->data -= btlUnits[other].spare;
+        if (sysHeapNodes[other].flags & 1) {
+            if (sysHeapNodes[other].flags & 4) {
+                if ((sysHeapNodes[other].size - sysHeapNodes[other].spare) >= 0x200) {
+                    block->size += sysHeapNodes[other].spare;
+                    block->data -= sysHeapNodes[other].spare;
                     do {
-                        btlUnits[other].size -= btlUnits[other].spare;
+                        sysHeapNodes[other].size -= sysHeapNodes[other].spare;
                     }
                     while (0);
-                    btlUnits[other].spare = 0;
-                    btlUnits[other].flags &= ~4;
+                    sysHeapNodes[other].spare = 0;
+                    sysHeapNodes[other].flags &= ~4;
                 }
             }
             break;
         }
-        btlUnits[other].size += block->size;
+        sysHeapNodes[other].size += block->size;
         func_00269530(block);
-        block = &btlUnits[other];
+        block = &sysHeapNodes[other];
     }
 }

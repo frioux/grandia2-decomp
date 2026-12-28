@@ -3,14 +3,14 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_010372D0(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     if (!M(s32, a1, 0x8)) {
         v8 = ((M(s32, a1, 0xc)) + 128);
-        vC = ((s32)((((double)(atan2f((M(f32, (((M(s32, M(s32, a1, 0xc), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), 0x80) - M(f32, M(s32, a1, 0xc), 0x80)), (M(f32, (((M(s32, M(s32, a1, 0xc), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), 0x88) - M(f32, M(s32, a1, 0xc), 0x88))))) * 65536.0) / 6.283184));
+        vC = ((s32)((((double)(atan2f((M(f32, (((M(s32, M(s32, a1, 0xc), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x80) - M(f32, M(s32, a1, 0xc), 0x80)), (M(f32, (((M(s32, M(s32, a1, 0xc), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x88) - M(f32, M(s32, a1, 0xc), 0x88))))) * 65536.0) / 6.283184));
         M(f32, a0, 0x58) = 2e+02f;
         M(f32, a0, 0x34) = (*(f32 *)v8 + (njSin(vC) * 2e+02f));
         M(f32, a0, 0x38) = 1.3e+02f;

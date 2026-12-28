@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_01770D20(s32 a0, s32 a1) {
     s32 pad8;
@@ -24,7 +24,7 @@ void func_01770D20(s32 a0, s32 a1) {
         }
         break;
     case 3:
-        if (BankLoadAsync(0x78b, PackEntry(*(s32 *)(*(s32 *)D_00108384), 0))) {
+        if (BankLoadAsync(0x78b, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0))) {
             M(s32, a1, 0x3e8)++;
         }
         break;
@@ -33,7 +33,7 @@ void func_01770D20(s32 a0, s32 a1) {
         v14 = ((u8 *)v20);
         vC = 0;
         while (vC < 30) {
-            njSetTextureInfo(v14, PackEntry(*(s32 *)(*(s32 *)D_00108384), (vC + 10)), 0, 0, 0);
+            njSetTextureInfo(v14, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), (vC + 10)), 0, 0, 0);
             njSetTextureName(v10, v14, 0, 0x40000000);
             vC = (vC + 1);
             v10 = (v10 + 12);
@@ -45,7 +45,7 @@ void func_01770D20(s32 a0, s32 a1) {
         M(s32, a1, 0x3e8)++;
         break;
     case 5:
-        BattleFree(*(s32 *)(*(s32 *)D_00108384));
+        BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
         M(s32, a1, 0x3e8) = 0;
         break;
     }

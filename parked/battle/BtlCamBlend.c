@@ -11,36 +11,36 @@ void BtlCamBlend(void) {
     s32 delta;
 
 
-    if (D_16D768.duration == 0) {
-        D_001656E8.target = *(Vec3f *)&D_16D768.x;
-        D_001656E8.offset = D_16D768.offset;
-        *(Vec3f *)&D_001656E8.pitch = *(Vec3f *)&D_16D768.pitch;
-        D_001656E8.distance = D_16D768.distance;
+    if (btlCamera.duration == 0) {
+        btlCameraShot.target = *(Vec3f *)&btlCamera.x;
+        btlCameraShot.offset = btlCamera.offset;
+        *(Vec3f *)&btlCameraShot.pitch = *(Vec3f *)&btlCamera.pitch;
+        btlCameraShot.distance = btlCamera.distance;
         return;
     }
-    t = 1.0f - (*(f32 (**)(f32, f32))powfSlot)((f32)D_16D768.time / (f32)D_16D768.duration, 3.0f);
-    eased = (njCos((s32)((f32)D_16D768.time / (f32)D_16D768.duration * 32768.0f)) + 1.0f) * 0.5f;
-    D_001656E8.distance = D_16D768.from_distance + (D_16D768.distance - D_16D768.from_distance) * t;
-    D_001656E8.target.x = D_16D768.from.x + (D_16D768.x - D_16D768.from.x) * t;
-    D_001656E8.target.y = D_16D768.from.y + (D_16D768.y - D_16D768.from.y) * t;
-    D_001656E8.target.z = D_16D768.from.z + (D_16D768.z - D_16D768.from.z) * t;
-    D_001656E8.offset.x = D_16D768.from_offset.x + (D_16D768.offset.x - D_16D768.from_offset.x) * t;
-    D_001656E8.offset.y = D_16D768.from_offset.y + (D_16D768.offset.y - D_16D768.from_offset.y) * t;
-    D_001656E8.offset.z = D_16D768.from_offset.z + (D_16D768.offset.z - D_16D768.from_offset.z) * t;
-    D_001656E8.pitch = (s32)((f32)D_16D768.from_pitch + (f32)(D_16D768.pitch - D_16D768.from_pitch) * eased);
-    delta = (D_16D768.yaw - D_16D768.from_yaw) & 0xFFFF;
+    t = 1.0f - (*(f32 (**)(f32, f32))powfSlot)((f32)btlCamera.time / (f32)btlCamera.duration, 3.0f);
+    eased = (njCos((s32)((f32)btlCamera.time / (f32)btlCamera.duration * 32768.0f)) + 1.0f) * 0.5f;
+    btlCameraShot.distance = btlCamera.from_distance + (btlCamera.distance - btlCamera.from_distance) * t;
+    btlCameraShot.target.x = btlCamera.from.x + (btlCamera.x - btlCamera.from.x) * t;
+    btlCameraShot.target.y = btlCamera.from.y + (btlCamera.y - btlCamera.from.y) * t;
+    btlCameraShot.target.z = btlCamera.from.z + (btlCamera.z - btlCamera.from.z) * t;
+    btlCameraShot.offset.x = btlCamera.from_offset.x + (btlCamera.offset.x - btlCamera.from_offset.x) * t;
+    btlCameraShot.offset.y = btlCamera.from_offset.y + (btlCamera.offset.y - btlCamera.from_offset.y) * t;
+    btlCameraShot.offset.z = btlCamera.from_offset.z + (btlCamera.offset.z - btlCamera.from_offset.z) * t;
+    btlCameraShot.pitch = (s32)((f32)btlCamera.from_pitch + (f32)(btlCamera.pitch - btlCamera.from_pitch) * eased);
+    delta = (btlCamera.yaw - btlCamera.from_yaw) & 0xFFFF;
     if (delta < 0x8000) {
-        D_001656E8.yaw = (s32)((f32)D_16D768.from_yaw + (f32)delta * eased);
+        btlCameraShot.yaw = (s32)((f32)btlCamera.from_yaw + (f32)delta * eased);
     } else {
-        D_001656E8.yaw = (s32)((f32)D_16D768.from_yaw - (f32)(0x10000 - delta) * eased);
+        btlCameraShot.yaw = (s32)((f32)btlCamera.from_yaw - (f32)(0x10000 - delta) * eased);
     }
-    delta = (D_16D768.roll - D_16D768.from_roll) & 0xFFFF;
+    delta = (btlCamera.roll - btlCamera.from_roll) & 0xFFFF;
     if (delta < 0x8000) {
-        D_001656E8.roll = (s32)((f32)D_16D768.from_roll + (f32)delta * t);
+        btlCameraShot.roll = (s32)((f32)btlCamera.from_roll + (f32)delta * t);
     } else {
-        D_001656E8.roll = (s32)((f32)D_16D768.from_roll - (f32)(0x10000 - delta) * t);
+        btlCameraShot.roll = (s32)((f32)btlCamera.from_roll - (f32)(0x10000 - delta) * t);
     }
-    if (--D_16D768.time <= 0) {
-        D_16D768.duration = 0;
+    if (--btlCamera.time <= 0) {
+        btlCamera.duration = 0;
     }
 }

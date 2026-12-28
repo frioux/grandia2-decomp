@@ -53,7 +53,7 @@ typedef struct  {
     u8 pad98[0x1BC];
 } Unit0010C988;
 extern Spot0010C988 D_00166230[25];
-extern Unit0010C988 D_00161B18[];
+extern Unit0010C988 btlUnits[];
 
 void func_0010C988(Spot0010C988 *out, s32 just_one) {
     f32 best[5];
@@ -74,7 +74,7 @@ void func_0010C988(Spot0010C988 *out, s32 just_one) {
         best[i] = -50000.0f;
         for (j = 0, spot = &D_00166230[i * 5]; j < 5; j++, spot++) {
 nearest = 50000.0f;
-for (unit = D_00161B18, k = 0; k < 12; k++, unit++) 
+for (unit = btlUnits, k = 0; k < 12; k++, unit++) 
 {
                 if (unit->state >= 2) {
                     if ((unit->state == 0x80) && (unit->step == 0)) {

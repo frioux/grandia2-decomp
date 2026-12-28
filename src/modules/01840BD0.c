@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108354[];
 extern s32 func_018408D0(s32);
 extern s32 func_01840B48(s32);
@@ -29,7 +29,7 @@ void func_01840BD0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            vC = ((*(s32 *)D_001082F8) + 0x950);
+            vC = ((*(s32 *)btlUnitsPtr) + 0x950);
             v14 = 0;
             v10 = 4;
             while (v10 < 12) {
@@ -74,7 +74,7 @@ void func_01840BD0(s32 a0) {
             if (M(s32, a0, 0x4c) < 33) {
                 func_0010D370(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
                 func_0010D370(a0, 3, 1.0f);
-                v18 = ((*(s32 *)D_001082F8) + 0x950);
+                v18 = ((*(s32 *)btlUnitsPtr) + 0x950);
                 v14 = 4;
                 while (v14 < 12) {
                     if (!((M(s32, v18, 0x48) < 64) || (*(s32 *)(M(s32, v18, 0x120)) != *(s32 *)v8))) {
@@ -94,7 +94,7 @@ void func_01840BD0(s32 a0) {
     case 1:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            SePlayHeld(0xaac, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)])) + 128));
+            SePlayHeld(0xaac, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)])) + 128));
             M(s32, a0, 0x4c) = 0;
             func_01842798(a0, 0);
             func_01842798(a0, 1);
@@ -105,7 +105,7 @@ void func_01840BD0(s32 a0) {
             *(s32 *)(*(s32 *)D_00108354) = 0;
             v18 = 0;
             while (v18 < 12) {
-                M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v18]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v18]), 0x8)) & (-5));
+                M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x8)) & (-5));
                 v18 = (v18 + 1);
             }
             M(s32, a0, 0x104) = func_018418F8;
@@ -117,7 +117,7 @@ void func_01840BD0(s32 a0) {
             SePlayHeld(0xaad, 0);
             func_00117848(1, 0xfffff0e0, 0xfff0e0, 16);
             M(s32, v4, 0x100) = func_001217A0(0x30000);
-            func_00121A68(M(s32, v4, 0x100), M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v4, 0xfc)]), 0x80), 1.2e+02f, M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v4, 0xfc)]), 0x88));
+            func_00121A68(M(s32, v4, 0x100), M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0xfc)]), 0x80), 1.2e+02f, M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0xfc)]), 0x88));
             func_00121B18(M(s32, v4, 0x100), 1.0f, 2.0f, 0.5f, 0.2f);
             func_00121B68(M(s32, v4, 0x100), 2e+02f, 1e+03f);
             func_00125098(M(s32, v4, 0x100));
@@ -157,7 +157,7 @@ void func_01840BD0(s32 a0) {
                 *(f32 *)(*(s32 *)D_00108354) = 1.0f;
                 v18 = 0;
                 while (v18 < 12) {
-                    M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v18]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v18]), 0x8)) | 4);
+                    M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x8)) | 4);
                     v18 = (v18 + 1);
                 }
                 M(s32, a0, 0x54)++;
@@ -168,7 +168,7 @@ void func_01840BD0(s32 a0) {
             if (M(s32, a0, 0x4c) < 32) {
                 func_0010D370(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
                 func_0010D370(a0, 3, 1.0f);
-                v18 = ((*(s32 *)D_001082F8) + 0x950);
+                v18 = ((*(s32 *)btlUnitsPtr) + 0x950);
                 v14 = 4;
                 while (v14 < 12) {
                     if (!((M(s32, v18, 0x48) < 64) || (*(s32 *)(M(s32, v18, 0x120)) != *(s32 *)v8))) {

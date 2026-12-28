@@ -13,7 +13,7 @@ typedef struct {
     f32 x0, y0, x1, y1;
 } Box14E528;
 
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern void func_00139610(f32 *, f32 *);
 
 /* Draws a bobbing 64-pixel marker at a point of the screen. */
@@ -38,12 +38,12 @@ void func_0014E528(Arrow14E528 *arrow) {
     box.x1 = box.x0 + 64.0f;
     if (arrow->flags & 2) {
         if (arrow->flags & 4) {
-            box.y0 += (f32)(~D_00161880 & 0xF);
+            box.y0 += (f32)(~btlFrameCount & 0xF);
         }
         box.y1 = box.y0 + 64.0f;
     } else {
         if (arrow->flags & 4) {
-            box.y0 -= (f32)(~D_00161880 & 0xF);
+            box.y0 -= (f32)(~btlFrameCount & 0xF);
         }
         box.y1 = box.y0 - 64.0f;
     }

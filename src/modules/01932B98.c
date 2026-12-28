@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_019332A8(s32);
 extern s32 func_019346C0(s32);
@@ -38,8 +38,8 @@ void func_01932B98(s32 a0) {
             break;
         case 2:
             M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) | 1);
-            if (M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x48) >= 64) {
-                v4 = M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x120);
+            if (M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) >= 64) {
+                v4 = M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x120);
                 M(s32, a0, 0x28) = M(s32, v4, 0x34);
                 M(s32, a0, 0x2c) = M(s32, v4, 0x48);
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x5c);
@@ -61,7 +61,7 @@ void func_01932B98(s32 a0) {
             func_0010C1B0(a0);
             if (KeyListFind(a0, 1, 0)) {
                 if (func_0010C748(a0)) {
-                    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+                    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
                     func_0011CE28(a0, v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
                     if (M(s32, v8, 0x48) != 68) {
                         M(s32, M(s32, a0, 0x11c), 0xab0) = *(s32 *)v8;
@@ -75,7 +75,7 @@ void func_01932B98(s32 a0) {
                 M(s32, a0, 0x54) = 1;
                 M(s32, a0, 0x4c) = 0;
             }
-            if (M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x48) < 64) {
+            if (M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) {
                 func_019332A8(a0);
             }
             break;
@@ -89,7 +89,7 @@ void func_01932B98(s32 a0) {
                 M(f32, a0, 0x94) = v10[1];
             }
             func_01934A48(a0);
-        } else if (!(!(M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x48) < 64) || !(M(s32, a0, 0x4c) < 64))) {
+        } else if (!(!(M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) || !(M(s32, a0, 0x4c) < 64))) {
             func_019332A8(a0);
         }
         break;

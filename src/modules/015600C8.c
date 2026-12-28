@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_015600C8(s32 a0, s32 a1) {
     s32 v8;
@@ -28,7 +28,7 @@ void func_015600C8(s32 a0, s32 a1) {
         vC = (a1 + 0x338);
         v8 = 0;
         while (v8 < 2) {
-            njSetTextureInfo(v10, PackEntry(*(s32 *)(*(s32 *)D_00108384), (v8 + 1)), 0, 0, 0);
+            njSetTextureInfo(v10, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), (v8 + 1)), 0, 0, 0);
             njSetTextureName(vC, v10, 0, 0x40000000);
             v8 = (v8 + 1);
             vC = (vC + 12);
@@ -40,8 +40,8 @@ void func_015600C8(s32 a0, s32 a1) {
         (*(s32 *)a1)++;
         break;
     case 4:
-        if (BankLoadAsync(0x7e3, PackEntry(*(s32 *)(*(s32 *)D_00108384), 0))) {
-            BattleFree(*(s32 *)(*(s32 *)D_00108384));
+        if (BankLoadAsync(0x7e3, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0))) {
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             *(s32 *)a1 = 0;
         }
         break;

@@ -2,8 +2,8 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00161B18;
-extern s32 D_00164EC8;
+extern s32 btlUnits;
+extern s32 btlUnitMask;
 extern s32 gItems;
 extern s32 D_00164ECC;
 extern u8 *gPartyMoves;
@@ -114,7 +114,7 @@ s32 func_0010CD10(void *arg0) {
     }
     temp_a1_3 = var_s6 - 1;
     var_s4 = 0;
-    temp_s2 = ((*((s32 *) (((u8 *) arg0) + 0x58))) * 0x254) + (&D_00161B18);
+    temp_s2 = ((*((s32 *) (((u8 *) arg0) + 0x58))) * 0x254) + (&btlUnits);
     if (temp_a1_3 < 0xFU) {
         switch (var_s6) {
             case 1:
@@ -125,7 +125,7 @@ s32 func_0010CD10(void *arg0) {
             case 2:
             case 5:
                 temp_v0 = *((s32 *) (((u8 *) temp_s2) + 0));
-                temp_s0 = (&D_00161B18) + 0x1B18;
+                temp_s0 = (&btlUnits) + 0x1B18;
                 var_s1 = (temp_v0 <= 3) ? (3) : (7);
                 var_s0 = (temp_v0 >= 4) ? (temp_s0 + 0x950) : (temp_s0);
                 if (var_s1 >= 0) {
@@ -146,7 +146,7 @@ s32 func_0010CD10(void *arg0) {
             case 3:
             case 6:
                 temp_v0_2 = *((s32 *) (((u8 *) temp_s2) + 0));
-                temp_s0_2 = (&D_00161B18) + 0x1B18;
+                temp_s0_2 = (&btlUnits) + 0x1B18;
                 var_s1_2 = (temp_v0_2 <= 3) ? (3) : (7);
                 var_s0_2 = (temp_v0_2 >= 4) ? (temp_s0_2 + 0x950) : (temp_s0_2);
                 if (var_s1_2 >= 0) {
@@ -163,7 +163,7 @@ s32 func_0010CD10(void *arg0) {
             case 7:
                 temp_f2 = *((f32 *) (((u8 *) arg0) + 0x80));
                 temp_f3 = *((f32 *) (((u8 *) arg0) + 0x88));
-                temp_s0_3 = (&D_00161B18) + 0x1B18;
+                temp_s0_3 = (&btlUnits) + 0x1B18;
                 sp20 = (*((f32 *) (((u8 *) temp_s2) + 0x80))) - temp_f2;
                 sp28 = (*((f32 *) (((u8 *) temp_s2) + 0x88))) - temp_f3;
                 sp24 = 0;
@@ -203,7 +203,7 @@ s32 func_0010CD10(void *arg0) {
             case 11:
             case 12:
                 if (var_s6 == 0xA) {
-                var_s0_4 = (&D_00161B18) + 0x1B18;
+                var_s0_4 = (&btlUnits) + 0x1B18;
                 var_v0 = temp_a2 > 3;
                 var_a0 = var_s0_4 + 0x950;
                 var_s1_4 = (var_v0 == 0) ? (7) : (3);
@@ -211,7 +211,7 @@ s32 func_0010CD10(void *arg0) {
             }
                 if (var_s6 != 0xC) {
                 temp_v0_4 = *((s32 *) (((u8 *) temp_s2) + 0));
-                var_s0_4 = (&D_00161B18) + 0x1B18;
+                var_s0_4 = (&btlUnits) + 0x1B18;
                 var_a0 = var_s0_4;
                 var_a0 += 0x950;
                 var_v0 = temp_v0_4 < 4;
@@ -219,7 +219,7 @@ s32 func_0010CD10(void *arg0) {
                 block_53:
                 var_s0_5 = (var_v0 == 0) ? (var_a0) : (var_s0_4);
             } else {
-                temp_s0_4 = (&D_00161B18) + 0x1B18;
+                temp_s0_4 = (&btlUnits) + 0x1B18;
                 var_s0_5 = (temp_a2 >= 4) ? (temp_s0_4 + 0x950) : (temp_s0_4);
                 var_s1_4 = (temp_a2 <= 3) ? (3) : (7);
             }
@@ -239,7 +239,7 @@ s32 func_0010CD10(void *arg0) {
             }
                 break;
             case 13:
-                var_s0_6 = (&D_00161B18) + 0x1B18;
+                var_s0_6 = (&btlUnits) + 0x1B18;
                 var_s1_5 = 0xB;
                 do {
                 if ((*((s32 *) (((u8 *) var_s0_6) + 0x48))) < var_s5) {
@@ -257,7 +257,7 @@ s32 func_0010CD10(void *arg0) {
             while (var_s1_5 >= 0);
                 break;
             case 15:
-                var_s0_7 = (&D_00161B18) + 0x1B18;
+                var_s0_7 = (&btlUnits) + 0x1B18;
                 var_s1_6 = 0xB;
                 do {
                 var_s1_6 -= 1;
@@ -271,6 +271,6 @@ s32 func_0010CD10(void *arg0) {
         }
     }
     D_00164ECC = (s32) var_s6;
-    D_00164EC8 = var_s4;
+    btlUnitMask = var_s4;
     return var_s4;
 }

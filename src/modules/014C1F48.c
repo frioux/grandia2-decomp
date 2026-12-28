@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
 extern s32 func_014C0198(s32, s32);
 extern s32 func_014C0600(s32);
 extern s32 func_014C10E8(s32, s32);
@@ -37,8 +37,8 @@ void func_014C1F48(s32 a0) {
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             if (M(s32, v4, 0x44) == 1) {
-                M(s32, *(s32 *)D_00108314, 0x10) = a0;
-                CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v8, 0x58)]), func_014C3398);
+                M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
+                CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), func_014C3398);
             } else {
                 CameraStart(1, 120, 0, 0);
             }
@@ -53,8 +53,8 @@ void func_014C1F48(s32 a0) {
         if (M(s32, a0, 0x8) == 4) {
             (((struct { u8 pad[0x250]; struct { s32 a; u8 p[136]; } e[1]; } *)v4)->e[func_014C13C8(a0, v4)].a)++;
             if (M(s32, v4, 0x44) >= 2) {
-                M(s32, *(s32 *)D_00108314, 0x10) = a0;
-                CameraStart(0, ((M(s32, v4, 0x44)) * 80), (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v8, 0x58)]), func_014C3618);
+                M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
+                CameraStart(0, ((M(s32, v4, 0x44)) * 80), (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), func_014C3618);
             }
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;

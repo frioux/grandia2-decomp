@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
 extern s32 func_01602B40();
 
 void func_01600A18(s32 a0, s32 a1) {
@@ -30,7 +30,7 @@ void func_01600A18(s32 a0, s32 a1) {
     case 1:
         M(s32, a1, 0x15c)++;
         v20 = M(s32, M(s32, a0, 0x18), 0x58);
-        *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v20]), 128);
+        *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v20]), 128);
         v10[1] = ((func_00118688(v20) - func_00118738(v20)) * 2.0f);
         M(s32, a1, 0xa78) = SePlayHeld(0x638, ((u8 *)v10));
         M(s32, a1, 0x154) = 0;
@@ -51,7 +51,7 @@ void func_01600A18(s32 a0, s32 a1) {
         break;
     case 4:
         if (M(s32, a1, 0x154) == 18) {
-            v20 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]);
+            v20 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
             v24 = UnitPartPosition(*(s32 *)v20, 1);
             v28 = 0;
             while (v28 < 2) {
@@ -61,12 +61,12 @@ void func_01600A18(s32 a0, s32 a1) {
                 v28 = (v28 + 1);
             }
             if (M(s32, M(s32, a0, 0x18), 0x58) >= 4) {
-                UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), ((s32)((((f32)syRand()) / 32768.0f) * 65536.0f)), 0.0f, 0x401);
+                UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), ((s32)((((f32)syRand()) / 32768.0f) * 65536.0f)), 0.0f, 0x401);
             }
             func_00117848(1, 0xffc0c0c0, 0xc0c0c0, 60);
         }
         if (M(s32, a1, 0x154) == 19) {
-            CameraStart(0, 60, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), func_01602B40);
+            CameraStart(0, 60, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), func_01602B40);
             M(s32, a1, 0x15c)++;
             M(s32, a1, 0x154) = 0;
             M(s32, a1, 0x150)++;
@@ -76,9 +76,9 @@ void func_01600A18(s32 a0, s32 a1) {
         if (M(s32, a1, 0x154) == 20) {
             v24 = M(s32, M(s32, a0, 0x18), 0x58);
             v28 = UnitPartPosition(v24, 1);
-            v40[0] = (*(f32 *)v28 - M(f32, *(s32 *)D_00108314, 0x20));
+            v40[0] = (*(f32 *)v28 - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
             *(s32 *)&v40[1] = 0;
-            v40[2] = (M(f32, v28, 0x8) - M(f32, *(s32 *)D_00108314, 0x28));
+            v40[2] = (M(f32, v28, 0x8) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
             njUnitVector(((u8 *)v40));
             v40[0] = (v40[0] * 1e+02f);
             v40[2] = (v40[2] * 1e+02f);
@@ -96,7 +96,7 @@ void func_01600A18(s32 a0, s32 a1) {
         break;
     case 6:
         M(s32, a1, 0x160) = (((M(s32, a1, 0x160)) - ((((M(s32, a1, 0x154)) - 60) * 0xccc) / 240)) & 0xffff);
-        v28 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]);
+        v28 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
         v24 = (a1 + 0x174);
         v20 = 0;
         while (v20 < 3) {
@@ -125,7 +125,7 @@ void func_01600A18(s32 a0, s32 a1) {
         }
         if (M(s32, a1, 0x154) >= 91) {
             v58 = (2.5f - ((((f32)((M(s32, a1, 0x154)) - 90)) / 2.1e+02f) * 1.5f));
-            M(f32, a1, 0x164) = (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) * v58);
+            M(f32, a1, 0x164) = (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) * v58);
             if (M(s32, a1, 0x154) >= 181) {
                 M(f32, a1, 0x168) = (1.0f - (((f32)((M(s32, a1, 0x154)) - 180)) / 1.2e+02f));
                 if (M(s32, a1, 0x154) == 240) {
@@ -156,7 +156,7 @@ void func_01600A18(s32 a0, s32 a1) {
         }
         break;
     }
-    v54 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]);
+    v54 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
     v50 = UnitPartPosition(*(s32 *)v54, 1);
     v58 = (M(f32, v54, 0x70) * 2.0f);
     v28 = 0;

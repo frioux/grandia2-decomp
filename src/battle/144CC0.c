@@ -4,7 +4,7 @@
 /* Reads an entry of an open archive over several calls: returns the buffer
  * once it is in, else 0. A buffer of 0 allocates one. */
 extern void *D_00161870; /* the stream, while a read runs */
-extern void *D_00161874;
+extern void *btlReadBuffer;
 extern s32 D_00161884;
 extern s32 D_00170428; /* sectors */
 extern s32 D_00170448; /* calls to wait before trying again */
@@ -22,7 +22,7 @@ void *ArchiveReadAsync(s32 archive, s32 entry, void *buffer) {
             D_00170428 = func_00251FD8(D_00161870);
             if (D_00170428 > 0) {
                 if (buffer == 0) {
-                    buffer = D_00161874 = func_0010F410(D_00170428 << 11);
+                    buffer = btlReadBuffer = func_0010F410(D_00170428 << 11);
                 }
                 func_00252610(D_00161870, D_00170428, buffer);
             }
@@ -32,7 +32,7 @@ void *ArchiveReadAsync(s32 archive, s32 entry, void *buffer) {
         } else {
             status = func_00252010(D_00161870);
             if (buffer == 0) {
-                buffer = D_00161874;
+                buffer = btlReadBuffer;
             }
             if (status != 2) {
                 if (status == 3) {

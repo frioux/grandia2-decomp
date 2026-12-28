@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01670120(s32);
 extern s32 func_01670670(s32);
@@ -76,10 +76,10 @@ void func_01670770(s32 a0) {
                 } else {
                     SePlayEx(0x666, 8, ((v40 + 0x5556) / 0x100), 0);
                 }
-                *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v4, 0x1c)]), 128);
+                *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0x1c)]), 128);
                 v40 = ((s32)((((f32)syRand()) / 32768.0f) * 65536.0f));
-                v10[0] = (v10[0] + (njSin(v40) * ((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) - 5e+01f) + ((((f32)syRand()) / 32768.0f) * 1e+02f))));
-                v10[2] = (v10[2] + (njCos(v40) * ((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) - 5e+01f) + ((((f32)syRand()) / 32768.0f) * 1e+02f))));
+                v10[0] = (v10[0] + (njSin(v40) * ((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) - 5e+01f) + ((((f32)syRand()) / 32768.0f) * 1e+02f))));
+                v10[2] = (v10[2] + (njCos(v40) * ((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) - 5e+01f) + ((((f32)syRand()) / 32768.0f) * 1e+02f))));
                 *(s32 *)&v10[1] = 0;
                 *(Block12 *)((u8 *)v20) = M(Block12, M(s32, a0, 0x18), 128);
                 v20[0] = (v20[0] + (v30[0] * 5e+01f));
@@ -95,10 +95,10 @@ void func_01670770(s32 a0) {
         break;
     case 4:
         if (M(s32, a0, 0xc) >= 72) {
-            *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v4, 0x1c)]), 128);
+            *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0x1c)]), 128);
             v44 = ((s32)((((double)atan2f((M(f32, M(s32, a0, 0x18), 0x80) - v10[0]), (M(f32, M(s32, a0, 0x18), 0x88) - v10[2]))) * 65536.0) / 6.283184));
-            v10[0] = (v10[0] + (njSin(v44) * (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) + 1e+02f)));
-            v10[2] = (v10[2] + (njCos(v44) * (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) + 1e+02f)));
+            v10[0] = (v10[0] + (njSin(v44) * (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) + 1e+02f)));
+            v10[2] = (v10[2] + (njCos(v44) * (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) + 1e+02f)));
             *(s32 *)&v10[1] = 0;
             v40 = 0;
             while (v40 < 5) {

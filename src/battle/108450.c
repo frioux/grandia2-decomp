@@ -6,7 +6,7 @@ typedef struct {
     s32 result;
 } Unk00161804;
 
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern Unk00161804 *D_00161804;
 extern s32 D_00161884;
 extern char D_00166200[];
@@ -26,7 +26,7 @@ s32 func_00108450(s32 mode, Unk00161804 *arg) {
     s32 height;
     func_0015FE40();
     ((void (*)(char *)) *(s32 *)scePrintfSlot)(D_00166200);
-    D_00161800 = mode;
+    btlStartMode = mode;
     D_00161804 = arg;
     if (mode == 1) {
         arg->result = 0;
@@ -42,7 +42,7 @@ s32 func_00108450(s32 mode, Unk00161804 *arg) {
         }
     }
     func_00109770();
-    if ((D_00161800 == 1) && (D_00161804->result < 2)) {
+    if ((btlStartMode == 1) && (D_00161804->result < 2)) {
         ((void (*)(s32 *, s32 *)) *(s32 *)func_0025F2C8Slot)(&width, &height);
         func_00256D48(0);
         func_00256D48(1);

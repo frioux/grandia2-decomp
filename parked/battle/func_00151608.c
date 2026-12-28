@@ -80,15 +80,15 @@ typedef struct {
     s32 unk1E0;
 } Global;
 
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern Item *gItems;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern s32 D_00165C48;
 extern s32 D_00164AC8;
 extern s32 D_0016188C;
 extern s32 D_00161888;
 extern s32 D_00161884;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern Global *D_00161804;
 extern s32 D_00161818;
 extern s32 *D_001656F4;
@@ -147,7 +147,7 @@ void func_00151608(Actor *actor) {
             switch (actor->step) {
                 case 0:
                     func_0011A370(actor);
-                    if (D_00165648 == actor->index) {
+                    if (btlActingUnit == actor->index) {
                         if (D_00164AC8 <= 0) {
                             SoundSetVolume(0x7E, 0, 0xE6);
                         } else {
@@ -156,7 +156,7 @@ void func_00151608(Actor *actor) {
                         D_00161888 = 3;
                         D_0016188C = 0;
                         CameraStart(2, 0x40, actor, 0);
-                        for (unit = D_00161B18, j = 3; j >= 0; j--, unit++) {
+                        for (unit = btlUnits, j = 3; j >= 0; j--, unit++) {
                             if (unit->hp <= 0 && unit->unk48 >= 2) {
                                 unit->flags |= 8;
                             }
@@ -174,8 +174,8 @@ void func_00151608(Actor *actor) {
                         actor->time = 0;
                         actor->unk98 = actor->unk9C = actor->unkA0 = 0.0f;
                         for (i = actor->index; i < 4; i++) {
-                            if (D_00161B18[i].unk48 == 2 && D_00161B18[i].state == 0) {
-                                D_00165648 = i;
+                            if (btlUnits[i].unk48 == 2 && btlUnits[i].state == 0) {
+                                btlActingUnit = i;
                             }
                         }
                     }
@@ -190,14 +190,14 @@ void func_00151608(Actor *actor) {
                         func_0012A5B0(actor, actor->angle + 0x8000, 3, actor->timer);
                     }
                     for (i = 0; i < 4; i++) {
-                        if (D_00161B18[i].unk48 == 2 && D_00161B18[i].state == 0 && D_00161B18[i].unk3C > 0.0f) {
+                        if (btlUnits[i].unk48 == 2 && btlUnits[i].state == 0 && btlUnits[i].unk3C > 0.0f) {
                             break;
                         }
                     }
                     if (i < 4) {
                         break;
                     }
-                    if (D_00165648 == actor->index) {
+                    if (btlActingUnit == actor->index) {
                         D_00161888 = 0;
                         D_0016188C = 0;
                     }
@@ -216,7 +216,7 @@ void func_00151608(Actor *actor) {
                 case 3:
                     if (actor->time >= 0x11) {
                         for (i = 0; i < 4; i++) {
-                            if (D_00161B18[i].unk48 == 2 && D_00161B18[i].state == 1) {
+                            if (btlUnits[i].unk48 == 2 && btlUnits[i].state == 1) {
                                 break;
                             }
                         }
@@ -224,7 +224,7 @@ void func_00151608(Actor *actor) {
                             actor->step = 0;
                             actor->state = 3;
                         } else {
-                            if (D_00165648 == actor->index) {
+                            if (btlActingUnit == actor->index) {
                                 SoundSetVolume(0x7E, 0xFF, 0xE6);
                                 func_0011A400(actor->index);
                                 CameraStart(1, 0x80, 0, 0);
@@ -241,7 +241,7 @@ void func_00151608(Actor *actor) {
             break;
         case 1:
             if (actor->step == 0 && actor->time >= 0x11) {
-                if (D_00165648 == actor->index) {
+                if (btlActingUnit == actor->index) {
                     SoundSetVolume(0x7E, 0xFF, 0xE6);
                     func_0011A400(actor->index);
                     CameraStart(1, 0x80, 0, 0);
@@ -301,7 +301,7 @@ void func_00151608(Actor *actor) {
                         if (actor->time >= 0xBF) {
                             sdStop(0x7E);
                             sdStop(0x7D);
-                            if (D_00161800 == 1) {
+                            if (btlStartMode == 1) {
                                 D_00161804->unk1E0 = 1;
                             }
                             D_00161884 = 1;

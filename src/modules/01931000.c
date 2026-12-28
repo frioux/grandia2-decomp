@@ -5,7 +5,7 @@
 
 typedef struct { u8 b[60]; } Block60;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
 extern u8 D_00108368[];
 extern u8 D_0010837C[];
@@ -22,7 +22,7 @@ void func_01931000(s32 a0) {
     switch (*(s32 *)(*(s32 *)D_00108368)) {
     case 128:
         if (*(s32 *)(*(s32 *)D_0010837C)) {
-            if (!(M(s32, v8, 0x14) || (M(s32, *(s32 *)D_001082F8, 0x134) > ((M(s32, *(s32 *)D_001082F8, 0x130)) / 2)))) {
+            if (!(M(s32, v8, 0x14) || (M(s32, *(s32 *)btlUnitsPtr, 0x134) > ((M(s32, *(s32 *)btlUnitsPtr, 0x130)) / 2)))) {
                 M(s32, v8, 0x14) = 1;
             }
             if (M(s32, v8, 0x14) == 1) {
@@ -40,18 +40,18 @@ void func_01931000(s32 a0) {
                 M(s32, a0, 0x78) = M(s8, vC, 0x2a);
                 v18 = 0;
                 while (v18 < 4) {
-                    if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v18]), 0x48) >= 64) break;
+                    if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x48) >= 64) break;
                     v18 = (v18 + 1);
                 }
                 M(s32, a0, 0x58) = v18;
                 break;
             }
         }
-        if (M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x48) < 64) {
-            if ((((M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x1c0)) & 1) || ((M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0x1c0)) & 1))) {
+        if (M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) {
+            if ((((M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x1c0)) & 1) || ((M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x1c0)) & 1))) {
                 M(s32, v8, 0x18) = 5;
                 M(s32, a0, 0x7c) = 2;
-            } else if (M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0x48) < 64) {
+            } else if (M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x48) < 64) {
                 if (M(s32, a0, 0x214) < 0) {
                     M(s32, v8, 0x18) = 4;
                     M(s32, a0, 0x7c) = 3;
@@ -66,7 +66,7 @@ void func_01931000(s32 a0) {
                 M(s32, v8, 0x18) = 3;
                 M(s32, a0, 0x7c) = 0;
             }
-        } else if (((((M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x1c0)) & 1) || ((M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x1c0)) & 1)) || ((M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0x1c0)) & 1))) {
+        } else if (((((M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x1c0)) & 1) || ((M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x1c0)) & 1)) || ((M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x1c0)) & 1))) {
             M(s32, v8, 0x18) = 2;
             M(s32, a0, 0x7c) = 2;
         } else {
@@ -74,9 +74,9 @@ void func_01931000(s32 a0) {
             v14 = 0;
             v18 = 0;
             while (v18 < 4) {
-                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v18]), 0x48) == 160) {
+                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x48) == 160) {
                     v14 = (v14 + 1);
-                } else if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v18]), 0x48) == 161) {
+                } else if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v18]), 0x48) == 161) {
                     v10 = (v10 + 1);
                 }
                 v18 = (v18 + 1);

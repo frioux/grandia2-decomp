@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_015300A8(s32, s32);
 extern s32 func_01530598(s32);
 extern s32 func_01530698(s32, s32);
@@ -54,8 +54,8 @@ void func_01530930(s32 a0) {
         }
         break;
     case 3:
-        M(f32, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)D_001082F8)), 0x108) = M(f32, v4, 0x9c);
-        CameraStart(0, 120, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)D_001082F8)), func_01532B40);
+        M(f32, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x108) = M(f32, v4, 0x9c);
+        CameraStart(0, 120, (((M(s32, v8, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_01532B40);
         M(s32, v4, 0x3c) = 0;
         M(s32, v4, 0x38)++;
         M(s32, a0, 0xc) = 0;

@@ -20,11 +20,11 @@ typedef struct  {
     u8 pad138[0x11C];
 } Unit15AB38;
 extern Move15AB38 *gPartyMoves;
-extern Unit15AB38 D_00161B18[];
+extern Unit15AB38 btlUnits[];
 
 s32 func_0015AB38(f32 ratio) {
     s32 taken[4];
-    Unit15AB38 *unit = D_00161B18;
+    Unit15AB38 *unit = btlUnits;
     s32 found = 0;
     s32 best = 0;
     s32 lowest = 99999;
@@ -47,7 +47,7 @@ s32 func_0015AB38(f32 ratio) {
             }
         }
     }
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->state >= 0x40 && (f32)unit->hp / unit->max_hp <= ratio && taken[i] == 0) {
             if (unit->hp < lowest) {
                 lowest = unit->hp;

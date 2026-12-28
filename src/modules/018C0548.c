@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_018C0548(s32 a0) {
     s32 v4;
@@ -12,7 +12,7 @@ void func_018C0548(s32 a0) {
     v4 = M(s32, a0, 0x11c);
     vC = *(s32 *)v4;
     if (!vC) {
-        v8 = ((*(s32 *)D_001082F8) + 0x950);
+        v8 = ((*(s32 *)btlUnitsPtr) + 0x950);
         vC = 4;
         while (vC < 7) {
             if (((M(s32, v8, 0x48) >= 64) && (M(s32, v8, 0xc0) == 2) && (M(f32, v8, 0xc8) <= 0.0f))) {
@@ -22,7 +22,7 @@ void func_018C0548(s32 a0) {
             v8 = (v8 + 0x254);
         }
     } else {
-        v8 = ((*(s32 *)D_001082F8) + (vC * 0x254));
+        v8 = ((*(s32 *)btlUnitsPtr) + (vC * 0x254));
     }
     if (vC < 7) {
         if (((M(s32, a0, 0x48) != 128) && (M(s32, a0, 0x48) != 164))) {
@@ -32,8 +32,8 @@ void func_018C0548(s32 a0) {
             *(s32 *)v4 = vC;
             func_0011A2C8(a0, 165);
         }
-        M(s32, ((*(s32 *)D_001082F8) + 0x950), 0xd8) = 1;
-        M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0xd8) = 1;
-        M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0xd8) = 1;
+        M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0xd8) = 1;
+        M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0xd8) = 1;
+        M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0xd8) = 1;
     }
 }

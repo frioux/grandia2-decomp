@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
 extern s32 func_011B3698(s32);
 extern s32 func_011B3938(s32);
 extern s32 func_011B4638();
@@ -23,7 +23,7 @@ void func_011B39D0(s32 a0) {
     s32 v14;
     v4 = M(s32, a0, 0x118);
     v8 = M(s32, a0, 0x120);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     switch (M(s32, a0, 0x50)) {
     case 0:
         switch (M(s32, a0, 0x54)) {
@@ -144,7 +144,7 @@ void func_011B39D0(s32 a0) {
             func_0010C908(a0, func_0010C130(a0, 3, 0));
             M(s32, a0, 0x54)++;
         case 1:
-            if (BtlUnitMoveToward(a0, (a0 + 140), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), 5e+01f, 0)) {
+            if (BtlUnitMoveToward(a0, (a0 + 140), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), 5e+01f, 0)) {
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = 0;
                 M(f32, a0, 0x40) = M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
                 M(s32, a0, 0x54)++;

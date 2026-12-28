@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern s32 D_00165C50;
 extern void func_0011A2C8(void *, s32);
 extern void func_0011E278(void *, s32, s32);
@@ -17,7 +17,7 @@ void func_00157678(void *arg0) {
             case 0:
                 *((f32 *) (((u8 *) arg0) + 0x3C)) = 0.5f;
                 if ((*((s32 *) (((u8 *) arg0) + 0x1C0))) & 6) {
-                if (D_00165648 < 0xC) {
+                if (btlActingUnit < 0xC) {
                     *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) | 8);
                 }
                 func_0011A2C8(arg0, 0x42);

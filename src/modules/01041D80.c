@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 D_00108380[];
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 extern s32 func_01041930(s32);
 extern s32 func_01041CB0(s32);
 extern s32 func_010428A8();
@@ -91,7 +91,7 @@ void func_01041D80(s32 a0) {
                 (*(s32 (**)(s32, s32, u32, s32))func_00117848Slot)(1, 0xc0c0c0, 0xffc0c0c0, 24);
             } else if (M(s32, a0, 0x4c) == 32) {
                 njSetTexture(*(s32 *)(*(s32 *)D_00108380));
-                func_0025B510(((*(s32 *)a0) + 4), ((PackEntry(*(s32 *)(*(s32 *)D_00108384), 2)) + 32), 0x40000000, 0);
+                func_0025B510(((*(s32 *)a0) + 4), ((PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 2)) + 32), 0x40000000, 0);
                 PanelSetValue(12, 0, 2);
                 func_00117848(1, 0xffc0c0c0, 0xc0c0c0, 96);
                 SePlayHeld(0xb5e, 0);

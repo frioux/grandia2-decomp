@@ -3,9 +3,9 @@
 #include "slots.h"
 
 extern s32 __fixunssfsi(f32);
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern u8 D_00161AC0;
-extern s32 D_00161B18;
+extern s32 btlUnits;
 extern s32 D_00164E98;
 extern s32 D_00165DD0;
 extern s32 D_00167F90;
@@ -55,13 +55,13 @@ void func_00133470(void) {
     (*((s32 (**)()) njQuadTextureStartSlot))(1, &D_00165DD0);
     (*((s32 (**)()) njSetQuadTextureSlot))(6, 0xFFFFFFFF);
     temp_f1 = ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) - 14.0f;
-    temp_f0 = ((f32) ((-(D_00161880 * 2)) & 0xFF)) * 0.00390625f;
+    temp_f0 = ((f32) ((-(btlFrameCount * 2)) & 0xFF)) * 0.00390625f;
     (*((s32 (**)()) njDrawQuadTextureSlot))(sp, (s32 *) 0x3EC4EC4F, 312.0f, temp_f1, 612.0f, temp_f1 + 7.0f, temp_f0, 0.75390625f, temp_f0 + 4.0f, 0.9921875f);
     temp_f0_2 = ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) + 7.0f;
     (*((s32 (**)()) njDrawQuadTextureSlot))(sp, (s32 *) 0x3EC4EC4F, temp_f0_2, temp_f0_2 + 7.0f);
     temp_f1_2 = ((*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 408.0f) - 6.0f;
-    temp_f0_3 = ((f32) ((D_00161880 * (-5)) & 0xFF)) * 0.00390625f;
-    (*((s32 (**)()) njDrawQuadTextureSlot))(sp, &D_00161880, 0.3846154f, 512.0f, temp_f1_2, 612.0f, temp_f1_2 + 12.0f, temp_f0_3, 0.50390625f, temp_f0_3 + 2.0f, 0.7421875f);
+    temp_f0_3 = ((f32) ((btlFrameCount * (-5)) & 0xFF)) * 0.00390625f;
+    (*((s32 (**)()) njDrawQuadTextureSlot))(sp, &btlFrameCount, 0.3846154f, 512.0f, temp_f1_2, 612.0f, temp_f1_2 + 12.0f, temp_f0_3, 0.50390625f, temp_f0_3 + 2.0f, 0.7421875f);
     (*((s32 (**)()) njQuadTextureEndSlot))();
     (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
     temp_a2 = *((s32 (**)()) njColorBlendingModeSlot);
@@ -106,7 +106,7 @@ void func_00133470(void) {
         (*((s32 (**)()) njTextureFilterModeSlot))(0);
         (*((s32 (**)()) njQuadTextureStartSlot))(1);
     }
-    var_s2 = &D_00161B18;
+    var_s2 = &btlUnits;
     var_s0 = 0;
     do {
         var_s6 = var_s0 + 1;
@@ -143,9 +143,9 @@ void func_00133470(void) {
                     var_a1 = (s32 *) 0x170000;
                     goto block_23;
                 }
-                var_a0 = &D_00161B18;
+                var_a0 = &btlUnits;
                 var_a1 = &D_00168070;
-                if (var_s0 == (*((s32 *) (((u8 *) ((&D_00161B18) + ((*((s32 *) (((u8 *) (&D_00165DD0)) + 4))) * 0x254))) + 0x58)))) {
+                if (var_s0 == (*((s32 *) (((u8 *) ((&btlUnits) + ((*((s32 *) (((u8 *) (&D_00165DD0)) + 4))) * 0x254))) + 0x58)))) {
                     var_f21 = -2.3799999f;
                     block_23:
                     var_s1 = var_s0 * 4;
@@ -169,7 +169,7 @@ void func_00133470(void) {
                 (*((s32 (**)()) njSetTextureSlot))(D_00161AD4);
                 (*((s32 (**)()) njSetQuadTextureSlot))(3, __fixunssfsi(var_f25 * 4.27819e9f) | 0xFFFFFF);
                 if (var_s0 == (*((s32 *) (((u8 *) (&D_00165DD0)) + 4)))) {
-                    temp_f1_3 = 1.25f - ((*((f32 (**)()) njCosSlot))(D_00161880 << 0xA, &D_00164E98) * 0.25f);
+                    temp_f1_3 = 1.25f - ((*((f32 (**)()) njCosSlot))(btlFrameCount << 0xA, &D_00164E98) * 0.25f);
                     *((f32 *) (sp + 0x20)) = temp_f1_3;
                     *((f32 *) (sp + 0x24)) = temp_f1_3;
                 }
@@ -177,7 +177,7 @@ void func_00133470(void) {
                 if (!(temp_f1_4 > 0.0f)) {
                     if ((*((s32 *) (((u8 *) (&D_00165DD0)) + 4))) < 4) {
                         if ((((s32) (*((s32 *) (((u8 *) (&D_00165DD0)) + 8)))) >> var_s0) & 1) {
-                            temp_f0_6 = fabsf((*((f32 (**)()) njSinSlot))(D_00161880 << 0xA, &D_00164E98));
+                            temp_f0_6 = fabsf((*((f32 (**)()) njSinSlot))(btlFrameCount << 0xA, &D_00164E98));
                             *((s8 *) (sp + 0x34)) = 0;
                             *((s8 *) (sp + 0x35)) = 0;
                             *((s8 *) (sp + 0x36)) = (s8) ((s32) (temp_f0_6 * 240.0f));
@@ -202,8 +202,8 @@ void func_00133470(void) {
                 (*((s32 (**)()) njSetTextureSlot))(&D_00161AC0);
             } else {
                 var_f21_2 = -2.56f;
-                var_v1_2 = (&D_00161B18) + 0x950;
-                if (var_s0 == (*((s32 *) (((u8 *) ((&D_00161B18) + ((*((s32 *) (((u8 *) (&D_00165DD0)) + 4))) * 0x254))) + 0x58)))) {
+                var_v1_2 = (&btlUnits) + 0x950;
+                if (var_s0 == (*((s32 *) (((u8 *) ((&btlUnits) + ((*((s32 *) (((u8 *) (&D_00165DD0)) + 4))) * 0x254))) + 0x58)))) {
                     var_f21_2 = -2.3799999f;
                 }
                 var_s6 = var_s0 + 1;

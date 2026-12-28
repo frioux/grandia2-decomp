@@ -20,11 +20,11 @@ typedef struct {
     u8 pad8C[0x1C8];
 } Unit00129750;
 
-extern Unit00129750 D_00161B18[];
+extern Unit00129750 btlUnits[];
 
 /* Marks which way round a unit, and everything touching it, must be passed. */
 void func_00129750(Sweep00129750 *sweep, s32 index, s32 side) {
-    Unit00129750 *unit = &D_00161B18[index];
+    Unit00129750 *unit = &btlUnits[index];
     s32 i;
     s32 angle;
     s32 half;
@@ -65,7 +65,7 @@ void func_00129750(Sweep00129750 *sweep, s32 index, s32 side) {
     }
     sweep->hit[index] = 0;
     for (i = 0; i < 12; i++) {
-        other = &D_00161B18[i];
+        other = &btlUnits[i];
         if (sweep->hit[i] != 0) {
             if (njSqrt((other->x - unit->x) * (other->x - unit->x) +
                                            (other->z - unit->z) * (other->z - unit->z)) <

@@ -125,7 +125,7 @@ typedef struct {
 } Window;
 
 extern Window *D_001703F8;
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern u8 D_00161AC0[];
 extern void *D_00161AD0;
 extern void *D_00161AD4;
@@ -249,13 +249,13 @@ void func_001419A8(void) {
     scale.sy = 1.0f;
     njSetQuadTexture(3, color);
     func_00118B08(&scale, D_001694F8, box->x + 224.0f - 80.0f, box->y + 104.0f - 16.0f, SCALE);
-    if (D_00161B18[actor->target].id < 4) {
+    if (btlUnits[actor->target].id < 4) {
         Texture(D_00161AD4);
         njSetQuadTexture(3, color);
-        func_00118B08(&scale, &D_001695B8[D_00161B18[actor->target].data->kind], box->x + 224.0f, box->y + 104.0f, SCALE);
+        func_00118B08(&scale, &D_001695B8[btlUnits[actor->target].data->kind], box->x + 224.0f, box->y + 104.0f, SCALE);
     } else {
         njSetQuadTexture(1, color);
-        func_00118B08(&scale, &D_001696B8[D_00161B18[actor->target].data->foe], box->x + 224.0f, box->y + 104.0f, SCALE);
+        func_00118B08(&scale, &D_001696B8[btlUnits[actor->target].data->foe], box->x + 224.0f, box->y + 104.0f, SCALE);
     }
     Texture(D_00161AD4);
     njSetQuadTexture(3, color);

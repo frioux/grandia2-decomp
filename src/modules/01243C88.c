@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 
 void func_01243C88(s32 a0, s32 a1) {
     s32 pad8;
@@ -68,9 +68,9 @@ void func_01243C88(s32 a0, s32 a1) {
                 v60 = M(f32, v78, 0x8);
                 njSetConstantMaterial(((u8 *)&v60));
                 njControl3D(32);
-                v50 = (M(f32, v78, 0x1c) - M(f32, *(s32 *)D_00108314, 0x20));
-                v54 = (M(f32, v78, 0x20) - M(f32, *(s32 *)D_00108314, 0x24));
-                v58 = (M(f32, v78, 0x24) - M(f32, *(s32 *)D_00108314, 0x28));
+                v50 = (M(f32, v78, 0x1c) - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+                v54 = (M(f32, v78, 0x20) - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+                v58 = (M(f32, v78, 0x24) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
                 njUnitVector(((u8 *)&v50));
                 v80 = (M(f32, v78, 0xc) * 128.0f);
                 v40 = ((s32)((1.0f - M(f32, v78, 0x8)) * 24.0f));

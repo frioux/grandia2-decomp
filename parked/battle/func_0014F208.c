@@ -114,11 +114,11 @@ typedef struct {
     f32 z;
 } Arena;
 
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern s32 D_00161818;
 extern s32 D_00165678;
 extern s32 D_001661AC;
-extern Arena D_001656E8;
+extern Arena btlCameraShot;
 extern s32 D_00170904;
 extern void MusicPlayStream(s32);
 extern void func_0012F5B8(s32);
@@ -255,10 +255,10 @@ void func_0014F208(Actor *actor) {
             }
             break;
         case 2:
-            unit = D_00161B18;
+            unit = btlUnits;
             pos = UnitPartPosition(actor->index, 1);
-            limit = njSqrt((D_001656E8.x - pos->x) * (D_001656E8.x - pos->x) + (D_001656E8.z - pos->z) * (D_001656E8.z - pos->z)) - 200.0f;
-            angle = ANGLE(D_001656E8.x - pos->x, D_001656E8.z - pos->z) - 0x2000;
+            limit = njSqrt((btlCameraShot.x - pos->x) * (btlCameraShot.x - pos->x) + (btlCameraShot.z - pos->z) * (btlCameraShot.z - pos->z)) - 200.0f;
+            angle = ANGLE(btlCameraShot.x - pos->x, btlCameraShot.z - pos->z) - 0x2000;
             for (i = 0; i < 4; i++, unit++) {
                 if (unit->hp >= 0x40 && i != actor->index) {
                     if (limit < njSqrt((unit->x - pos->x) * (unit->x - pos->x) + (unit->z - pos->z) * (unit->z - pos->z))

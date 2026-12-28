@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_019346C0(s32);
 extern s32 func_01934A48(s32);
@@ -16,8 +16,8 @@ void func_01934D38(s32 a0) {
     s32 v8;
     s32 vC;
     f32 v10[4];
-    v4 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[*(s32 *)(M(s32, a0, 0x11c))]);
-    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v4, 0x58)]);
+    v4 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[*(s32 *)(M(s32, a0, 0x11c))]);
+    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v4, 0x58)]);
     M(Block12, v4, 140) = M(Block12, v4, 128);
     M(Block12, v4, 128) = M(Block12, a0, 128);
     switch (M(s32, a0, 0x50)) {
@@ -34,7 +34,7 @@ void func_01934D38(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             vC = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, v4, 0x120)))->e[M(s32, v4, 0x74)]);
-            if (BtlUnitMoveToward(a0, (v8 + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)), ((M(f32, a0, 0x70) + M(f32, v8, 0x70)) + ((f32)(M(s16, vC, 0x20)))), 3)) {
+            if (BtlUnitMoveToward(a0, (v8 + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), ((M(f32, a0, 0x70) + M(f32, v8, 0x70)) + ((f32)(M(s16, vC, 0x20)))), 3)) {
                 M(s32, a0, 0x54)++;
             }
             M(s32, v4, 0xa8) = M(s32, a0, 0xa8);

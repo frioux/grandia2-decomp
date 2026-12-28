@@ -6,8 +6,8 @@
 typedef struct {
     s32 w[3];
 } Block12;
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
 extern s32 func_018737D0(s32);
 extern s32 func_01873B58(s32);
 
@@ -22,7 +22,7 @@ void func_018725F8(s32 a0) {
     v4 = M(s32, a0, 0x120);
     v8 = (s32) ((u8 *) (&((struct {
         u8 b[0x254];
-    } *) (*((s32 *) D_001082F8)))[M(s32, a0, 0x58)]));
+    } *) (*((s32 *) btlUnitsPtr)))[M(s32, a0, 0x58)]));
     switch (M(s32, a0, 0x50)) {
         case 0:
             switch (M(s32, a0, 0x54)) {
@@ -60,7 +60,7 @@ void func_018725F8(s32 a0) {
                 v10 = M(f32, v8, 0x80) - (M(f32, v8, 0x80) * (v1C / v18));
                 v14 = M(f32, v8, 0x88) - (M(f32, v8, 0x88) * (v1C / v18));
             }
-                func_0012A5B0(a0, (s32) ((((double) atan2f(v10 - M(f32, a0, 0x80), v14 - M(f32, a0, 0x88))) * 65536.0) / 6.283184), (((f32) M(s32, a0, 0x15c)) * 9.6f) * (((*((s32 *) (*((s32 *) D_0010833C)))) == 12) ? (M(f32, a0, 0x24c)) : (0.01f)), 1);
+                func_0012A5B0(a0, (s32) ((((double) atan2f(v10 - M(f32, a0, 0x80), v14 - M(f32, a0, 0x88))) * 65536.0) / 6.283184), (((f32) M(s32, a0, 0x15c)) * 9.6f) * (((*((s32 *) (*((s32 *) btlActingUnitPtr)))) == 12) ? (M(f32, a0, 0x24c)) : (0.01f)), 1);
                 if (njSqrt(((v10 - M(f32, a0, 0x80)) * (v10 - M(f32, a0, 0x80))) + ((v14 - M(f32, a0, 0x88)) * (v14 - M(f32, a0, 0x88)))) <= 5e+01f) {
                 M(s32, a0, 0x54)++;
             }

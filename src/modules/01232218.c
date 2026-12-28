@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01232218(s32 a0, s32 a1) {
     s32 v8;
@@ -20,7 +20,7 @@ void func_01232218(s32 a0, s32 a1) {
     if (!M(s32, a1, 0x8)) {
         v8 = M(s32, a1, 0xc);
         vC = M(s32, v8, 0x118);
-        v10 = ((*(s32 *)D_001082F8) + ((M(s32, vC, 0x310)) * 0x254));
+        v10 = ((*(s32 *)btlUnitsPtr) + ((M(s32, vC, 0x310)) * 0x254));
         v20 = (M(f32, v10, 0x80) - M(f32, v8, 0x80));
         v24 = 0;
         v28 = (M(f32, v10, 0x88) - M(f32, v8, 0x88));

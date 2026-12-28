@@ -9,7 +9,7 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01672C28(s32, f32, f32, f32, s32);
 void func_01672288(s32 a0)
 {
@@ -43,7 +43,7 @@ void func_01672288(s32 a0)
         UnitHitReaction((s32) ((u8 *) (&((struct 
         {
           u8 b[0x254];
-        } *) (*((s32 *) D_001082F8)))[((struct 
+        } *) (*((s32 *) btlUnitsPtr)))[((struct 
         {
           u8 pad[0x1c];
           s32 v;

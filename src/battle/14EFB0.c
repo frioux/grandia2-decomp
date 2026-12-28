@@ -52,8 +52,8 @@ typedef struct {
     u8 unk250[4];
 } Actor;
 
-extern Actor D_00161B18[];
-extern s32 D_00165648;
+extern Actor btlUnits[];
+extern s32 btlActingUnit;
 extern s32 D_001661AC;
 extern void func_0012F5B8(s32);
 extern s32 BtlUnitMoveToward(Actor *, Vec *, s32, f32, f32);
@@ -84,7 +84,7 @@ void func_0014EFB0(Actor *actor) {
             if (data->record == 6) {
                 actor->unk70 = 160.0f;
             }
-            target = &D_00161B18[actor->target];
+            target = &btlUnits[actor->target];
             actor->goal = target->position;
             SetMotion(actor, data->charge, data->chargeArg, 0.0f);
             actor->alpha = 1.0f;
@@ -93,7 +93,7 @@ void func_0014EFB0(Actor *actor) {
             actor->step++;
         }
         case 1:
-            if (BtlUnitMoveToward(actor, &actor->goal, 3, actor->speedStat * 9.6f * (D_00165648 == 0xC ? actor->scale : 0.01f), 200.0f) != 0 || actor->timer >= 0x81) {
+            if (BtlUnitMoveToward(actor, &actor->goal, 3, actor->speedStat * 9.6f * (btlActingUnit == 0xC ? actor->scale : 0.01f), 200.0f) != 0 || actor->timer >= 0x81) {
                 actor->step = 0;
                 actor->state++;
             }

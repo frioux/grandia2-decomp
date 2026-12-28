@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_014400B8(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
@@ -58,7 +58,7 @@ void func_014400B8(s32 a0, s32 a1, s32 a2, s32 a3) {
         break;
     case 3:
         *(s32 *)v18 = ((*(s32 *)v18) | ((v10 & 7) << 8));
-        v40 = ((*(s32 *)D_001082F8) + ((M(s32, v14, 0x330)) * 0x254));
+        v40 = ((*(s32 *)btlUnitsPtr) + ((M(s32, v14, 0x330)) * 0x254));
         M(f32, v18, 0x8) = (M(f32, v40, 0x80) + ((M(f32, v40, 0x70) - ((((f32)(syRand())) / 32768.0f) * 32.0f)) * njSin(a2)));
         M(f32, v18, 0xc) = (M(f32, UnitPartPosition(M(s32, v14, 0x330), 1), 0x4) - 8e+01f);
         if (M(f32, v18, 0xc) < 0.0f) {

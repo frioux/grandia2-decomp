@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 gPartyMovesPtr[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01062710(s32);
 extern s32 func_01062D08();
 extern s32 func_01062DB8();
@@ -17,7 +17,7 @@ void func_01061AE0(s32 a0) {
     s32 v10;
     f32 v14;
     v4 = ((M(s32, a0, 0x118)) + 36);
-    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     if (*(s32 *)v4 <= 0) return;
     switch (*(s32 *)v4) {
     case 1:
@@ -51,7 +51,7 @@ void func_01061AE0(s32 a0) {
             M(f32, v4, 0x18) = (M(f32, v4, 0x18) - 0.1f);
         }
         M(f32, v4, 0x34) = (M(f32, v4, 0x34) + 15.0f);
-        vC = *(s32 *)D_001082F8;
+        vC = *(s32 *)btlUnitsPtr;
         v14 = ((f32)(M(s16, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)gPartyMovesPtr)))[M(s32, a0, 0x78)]), 0x1c)));
         v10 = 0;
         for (; v10 < 12; v10 = (v10 + 1), vC = (vC + 0x254)) {

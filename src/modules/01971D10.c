@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_01971D10(s32 a0) {
     s32 v4;
@@ -18,9 +18,9 @@ void func_01971D10(s32 a0) {
         break;
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
-            vC = PackEntry(*(s32 *)(*(s32 *)D_00108384), 0);
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
             *(s32 *)v4 = func_0010F748(((u8 *)&vC));
-            BattleFree(*(s32 *)(*(s32 *)D_00108384));
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0x4) = 0;
         }
         break;

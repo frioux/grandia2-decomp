@@ -16,11 +16,11 @@ typedef struct {
     u8 unk8C[0x254 - 0x8C];
 } Actor;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 
 /* The push on an actor from the others that overlap it. */
 void ActorPushApart(Actor *self, f32 *pushX, f32 *pushZ) {
-    Actor *actor = D_00161B18;
+    Actor *actor = btlUnits;
     s32 i;
     *pushX = *pushZ = 0.0f;
     for (i = 0; i < 12; i++, actor++) {

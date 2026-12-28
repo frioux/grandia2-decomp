@@ -7,7 +7,7 @@ typedef struct {
     u8 padC[0x1C];
     s32 facing;
     u8 pad2C[0x228];
-} UnitPosition; /* &D_00161B18[i].position, at the unit's stride */
+} UnitPosition; /* &btlUnits[i].position, at the unit's stride */
 
 extern UnitPosition D_00161B98[];
 
@@ -38,7 +38,7 @@ void func_00127A58(void *arg0, void *arg1) {
     *((f32 *) (((u8 *) arg0) + 0x3C)) = (f32) (((*((f32 *) (((u8 *) temp_s0) + 8))) + (*((f32 *) (((u8 *) temp_s1) + 8)))) * 0.5f);
 }
 
-extern BattleUnit D_001634B4[]; /* D_00161B18[11] */
+extern BattleUnit D_001634B4[]; /* btlUnits[11] */
 extern f32 func_00118688(u32);
 
 /* Frames every unit in the fight. */
@@ -63,7 +63,7 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
         max_z = -99999.9f;
         height = 0.0f;
         for (unit = D_001634B4, bit = 0x800; bit != 0; unit--, bit >>= 1) {
-            if (D_00164EC8 & bit) {
+            if (btlUnitMask & bit) {
                 if (unit->position[0] < min_x) {
                     min_x = unit->position[0];
                 }
@@ -104,7 +104,7 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
         far = 0.0f;
         
         for (other = D_001634B4, mask = 0x800; mask != 0; other--, mask >>= 1) {
-            if (D_00164EC8 & mask) {
+            if (btlUnitMask & mask) {
                 f32 dx = other->position[0] - camera->x;
                 f32 dz = other->position[2] - camera->z;
 
@@ -141,12 +141,12 @@ void BtlCamProcBehindUnit(BattleCamera *camera, CameraShot *shot) {
 
     camera->distance = 256.0f;
     camera->y = 100.0f;
-    position = D_00161B98[D_001656E8.view_unit].position;
+    position = D_00161B98[btlCameraShot.view_unit].position;
     camera->x = position[0];
     camera->roll = 0;
     camera->z = position[2];
     camera->pitch = 0x4000;
-    delta = (D_00161B98[D_001656E8.view_unit].facing - shot->yaw) & 0xFFFF;
+    delta = (D_00161B98[btlCameraShot.view_unit].facing - shot->yaw) & 0xFFFF;
     if (delta >= 0x1001 && delta < 0xF000) {
         if (delta > 0x8000) {
             delta -= 0xF000;

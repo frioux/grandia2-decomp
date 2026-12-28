@@ -104,10 +104,10 @@ typedef struct {
     s8 counts[0x400];
 } Save;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Item *gItems;
 extern Creature *D_00161B00;
-extern Save D_00164F50;
+extern Save btlOptions;
 extern s32 D_00164ACC;
 extern s32 D_00164AD8[];
 extern f32 D_00166168[];
@@ -152,7 +152,7 @@ static inline void Return(Actor *actor, Data *data) {
 void func_00154CE8(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     s32 old;
     f32 key;
 
@@ -185,7 +185,7 @@ void func_00154CE8(Actor *actor) {
 {
                 Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
                 if ((skill->flags & 0x80) && skill->type == 1 && !(target->status & 0x80)) {
-                    D_00164F50.counts[actor->item]++;
+                    btlOptions.counts[actor->item]++;
                     actor->frame = 0.0f;
                     D_00164AD8[actor->index] = 0;
                     SetMotion(actor, data->idle, data->idleFlags, 0.0f);
@@ -262,7 +262,7 @@ void func_00154CE8(Actor *actor) {
                 Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
                 if (skill->keep < 100) {
                     if (syRand() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
-                        D_00164F50.counts[actor->item]++;
+                        btlOptions.counts[actor->item]++;
                     }
                 }
                 D_00164AD8[actor->index] = 0;

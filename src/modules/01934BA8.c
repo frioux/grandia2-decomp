@@ -5,12 +5,12 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01934BA8(s32 a0) {
     s32 v4;
     s32 v8;
-    v4 = ((*(s32 *)D_001082F8) + 0x950);
+    v4 = ((*(s32 *)btlUnitsPtr) + 0x950);
     v8 = M(s32, v4, 0x11c);
     if (M(s32, v4, 0x48) >= 64) {
         UnitHitReaction(v4, M(s32, a0, 0xa8), 0.0f, 0);

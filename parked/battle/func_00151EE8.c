@@ -76,7 +76,7 @@ typedef struct {
     f32 z;
 } Vec2;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Creature *D_00161B00;
 extern f32 D_00166118[];
 extern f32 D_00164E98[];
@@ -113,7 +113,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
     actor->end = (f32)frames - 1.0f;
 }
 
-#define TARGET (&D_00161B18[actor->target])
+#define TARGET (&btlUnits[actor->target])
 #define HEADING() \
     (actor->angle = ANGLE(TARGET->position.x - actor->position.x, TARGET->position.z - actor->position.z))
 
@@ -192,7 +192,7 @@ void func_00151EE8(Actor *actor) {
                             actor->action = 0x85;
                             actor->victim = actor->target;
                             if (func_0010C748(actor)) {
-                                other = &D_00161B18[actor->victim];
+                                other = &btlUnits[actor->victim];
                                 other->flags |= 1;
                                 func_0011CE28(actor, other, (actor->angle - 0x8000) & 0xFFFF);
                             }
@@ -275,7 +275,7 @@ void func_00151EE8(Actor *actor) {
                         actor->action = 0x86;
                         actor->victim = actor->target;
                         if (func_0010C748(actor)) {
-                            other = &D_00161B18[actor->victim];
+                            other = &btlUnits[actor->victim];
                             other->flags |= 1;
                             func_0011CE28(actor, other, (actor->angle - 0x8000) & 0xFFFF);
                         }

@@ -18,7 +18,7 @@ typedef struct {
 } Unk1656E8;
 
 extern Unk165C88 D_00165C88;
-extern Unk1656E8 D_001656E8;
+extern Unk1656E8 btlCameraShot;
 extern s32 D_00165738[];
 extern f32 func_00125A78(void);
 extern void CameraStart(s32, s32, s32, s32);
@@ -26,12 +26,12 @@ extern void CameraStart(s32, s32, s32, s32);
 void func_001259E8(void) {
     njInitCamera(D_00165738);
     D_00165738[7] = 0x2000;
-    D_001656E8.unk0 = 0;
-    D_001656E8.unk3C = 0x2000;
-    D_001656E8.unk40 = func_00125A78();
+    btlCameraShot.unk0 = 0;
+    btlCameraShot.unk3C = 0x2000;
+    btlCameraShot.unk40 = func_00125A78();
     CameraStart(1, 0, 0, 0);
-    D_001656E8.unk44 = 0;
-    D_001656E8.unk48 = 0;
+    btlCameraShot.unk44 = 0;
+    btlCameraShot.unk48 = 0;
     D_00165C88.mode = 0;
     D_00165C88.unk1C = D_00165C88.unk20 = 0.0f;
 }

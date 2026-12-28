@@ -123,11 +123,11 @@ typedef struct {
 
 extern Window *D_001703C0;
 extern Cursor D_001703C8;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern u8 D_00161AC0[];
 extern void *D_00161AD4;
 extern Set *D_00161AF4;
-extern Stock D_00164F50;
+extern Stock btlOptions;
 extern s32 D_00165DF8;
 extern f32 D_00166028[];
 extern f32 D_00166058[];
@@ -281,7 +281,7 @@ void func_0013FC50(void) {
     number.y0 = w->name.y + 12.0f - 8.0f;
     if (sel->mode == 0) {
         if (sel->who != 4) {
-            func_0010BD78(D_00164F50.counts[w->entries[sel->pick[sel->who]]], 2, &number, D_0016A0D8, 0.50505048f);
+            func_0010BD78(btlOptions.counts[w->entries[sel->pick[sel->who]]], 2, &number, D_0016A0D8, 0.50505048f);
         }
         entry = w->entries[sel->pick[sel->who]];
         if ((u32)(entry - 0x2BD) < 10) {
@@ -316,7 +316,7 @@ void func_0013FC50(void) {
         for (i = first; i < end; i++) {
             if (sel->who != 4) {
                 entry = w->entries[sel->top[sel->who] + i - first];
-                if (D_00164F50.counts[entry] >= 2) {
+                if (btlOptions.counts[entry] >= 2) {
                     number.uv = D_0016A0D8[25];
                     width = D_0016A0D8[24].u0;
                     height = D_0016A0D8[24].v0;
@@ -328,7 +328,7 @@ void func_0013FC50(void) {
                     DrawRect(&number, 0.571428597f);
                     number.y0 += offset;
                     number.x0 = w->list.x + 4.0f + 24.0f + 212.0f;
-                    func_0010BD78(D_00164F50.counts[w->entries[sel->top[sel->who] + i - first]], 2, &number, D_0016A0D8, 0.571428597f);
+                    func_0010BD78(btlOptions.counts[w->entries[sel->top[sel->who] + i - first]], 2, &number, D_0016A0D8, 0.571428597f);
                 }
             }
             number.y0 += 28.0f;
@@ -353,14 +353,14 @@ void func_0013FC50(void) {
     scale.sx = 1.0f;
     scale.sy = 1.0f;
     if (w->pages >= 2) {
-        func_00118B08(&scale, D_00168E00, 312.0f - fabsf((f32)(D_00161880 & 0x1F) - 16.0f), 80.0f, 0.571428597f);
-        func_00118B08(&scale, &D_00168E00[1], fabsf((f32)(D_00161880 & 0x1F) - 16.0f) + 584.0f, 80.0f, 0.571428597f);
+        func_00118B08(&scale, D_00168E00, 312.0f - fabsf((f32)(btlFrameCount & 0x1F) - 16.0f), 80.0f, 0.571428597f);
+        func_00118B08(&scale, &D_00168E00[1], fabsf((f32)(btlFrameCount & 0x1F) - 16.0f) + 584.0f, 80.0f, 0.571428597f);
     }
     if (sel->top[sel->who] > 0) {
-        func_00118B08(&scale, D_00168E40, w->list.x - 32.0f + 8.0f - (f32)(D_00161880 & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
+        func_00118B08(&scale, D_00168E40, w->list.x - 32.0f + 8.0f - (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
     }
     if (sel->top[sel->who] + 6 < w->counts[sel->who]) {
-        func_00118B08(&scale, D_00168E60, w->list.x + 272.0f - 8.0f + (f32)(D_00161880 & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
+        func_00118B08(&scale, D_00168E60, w->list.x + 272.0f - 8.0f + (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
     }
 
     if (sel->mode == 0) {
@@ -415,7 +415,7 @@ void func_0013FC50(void) {
             func_00118B08(&scale, &D_0016B098[gItems[w->entries[sel->top[sel->who] + i - first]].icon], w->list.x + 4.0f, y, 0.571428597f);
             y += 28.0f;
         }
-        scale.sx = scale.sy = (njCos(D_00161880 << 9) - 1.0f) * -0.150000006f + 1.5f;
+        scale.sx = scale.sy = (njCos(btlFrameCount << 9) - 1.0f) * -0.150000006f + 1.5f;
         offset = scale.sx - 1.0f;
         func_00118B08(&scale, &D_0016B098[gItems[w->entries[sel->pick[sel->who]]].icon], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
     } else {
@@ -440,7 +440,7 @@ void func_0013FC50(void) {
             } else {
                 njSetQuadTexture(4, color);
             }
-            scale.sx = scale.sy = (njCos(D_00161880 << 9) - 1.0f) * -0.150000006f + 1.5f;
+            scale.sx = scale.sy = (njCos(btlFrameCount << 9) - 1.0f) * -0.150000006f + 1.5f;
             offset = scale.sx - 1.0f;
             func_00118B08(&scale, &D_00168FE0[type], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
         }

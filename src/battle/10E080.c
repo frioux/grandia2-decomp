@@ -13,18 +13,18 @@ typedef struct {
     Vec0010E080 origin;
 } Camera0010E080;
 
-extern Camera0010E080 D_001656E8;
+extern Camera0010E080 btlCameraShot;
 
 void UtilWorldToScreen(void *arg0, Vec0010E080 *point, f32 *out) {
     Vec0010E080 from;
     Vec0010E080 to;
 
-    from.x = D_001656E8.eye.x - D_001656E8.origin.x;
-    from.y = D_001656E8.eye.y - D_001656E8.origin.y;
-    from.z = D_001656E8.eye.z - D_001656E8.origin.z;
-    to.x = point->x - D_001656E8.origin.x;
-    to.y = point->y - D_001656E8.origin.y;
-    to.z = point->z - D_001656E8.origin.z;
+    from.x = btlCameraShot.eye.x - btlCameraShot.origin.x;
+    from.y = btlCameraShot.eye.y - btlCameraShot.origin.y;
+    from.z = btlCameraShot.eye.z - btlCameraShot.origin.z;
+    to.x = point->x - btlCameraShot.origin.x;
+    to.y = point->y - btlCameraShot.origin.y;
+    to.z = point->z - btlCameraShot.origin.z;
     if (0.0f < (*(f32 (**)(Vec0010E080 *, Vec0010E080 *))njInnerProductSlot)(&from, &to)) {
         njProjectScreen(arg0, point, out);
     } else {

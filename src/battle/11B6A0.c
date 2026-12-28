@@ -21,7 +21,7 @@ typedef struct {
 } Unk001656D0;
 
 extern s32 D_00165640;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern s32 D_00164E98[];
 extern Unk001656D0 D_001656D0;
 extern void func_00146F30(void);
@@ -50,19 +50,19 @@ void func_0011B6A0(void) {
     for (j = 11; j >= 0; j--) {
         *seen++ = 0;
     }
-    unit = (Unit0011B6A0 *)D_00161B18;
+    unit = (Unit0011B6A0 *)btlUnits;
     for (i = 11; i >= 0; i--) {
         unit->unk10 = unit->unk14 = unit->unk18 = unit->unk1C = 0.0f;
         unit++;
     }
-    unit = (Unit0011B6A0 *)D_00161B18;
+    unit = (Unit0011B6A0 *)btlUnits;
     for (i = 0; i < 12; i++) {
         if (unit->state >= 2) {
             func_0011AA18(unit);
         }
         unit++;
     }
-    if (D_001656D0.timer >= 2 && D_00165640 == 0x80 && D_00165648 == i) {
+    if (D_001656D0.timer >= 2 && D_00165640 == 0x80 && btlActingUnit == i) {
         D_001656D0.timer--;
     }
 }
@@ -84,7 +84,7 @@ void func_0011B7E0(void) {
     }
     njControl3D(0x2500);
     func_00125100();
-    for (i = 11, unit = D_00161B18; i >= 0; i--, unit++) {
+    for (i = 11, unit = btlUnits; i >= 0; i--, unit++) {
         if (unit->state >= 2) {
             func_0011B338(unit);
         }

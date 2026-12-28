@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_00108318[];
+extern u8 btlUnitsPtr[];
+extern u8 btlMoviePlayerPtr[];
 extern u8 D_00108354[];
 extern u8 D_00108364[];
 extern u8 D_0190EF80[];
@@ -68,12 +68,12 @@ void func_01909378(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) == 50) {
                 func_00114FF0(D_0190EF80, 2);
-                func_00256758(*(s32 *)(*(s32 *)D_00108318), func_0190A210, *(s32 *)(*(s32 *)D_00108318));
+                func_00256758(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_0190A210, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
         case 1:
-            vC = ((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)D_00108318)), 0x20)))(*(s32 *)(*(s32 *)D_00108318));
+            vC = ((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x20)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr));
             if (vC == 2) {
                 M(s32, a0, 0x28) = *(s32 *)v4;
                 M(s32, a0, 0x2c) = 0;
@@ -87,17 +87,17 @@ void func_01909378(s32 a0) {
             break;
         case 2:
             if (KeyListFind(a0, 3, 0)) {
-                ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)D_00108318)), 0x28)))(*(s32 *)(*(s32 *)D_00108318), 0);
-                func_00256A90(*(s32 *)(*(s32 *)D_00108318), 255);
-                func_00256AB8(*(s32 *)(*(s32 *)D_00108318), 0);
-                func_00256B00(*(s32 *)(*(s32 *)D_00108318), 0.0f, 0.0f);
-                func_00256B08(*(s32 *)(*(s32 *)D_00108318), 6.4e+02f, 4.8e+02f);
-                func_00256B10(*(s32 *)(*(s32 *)D_00108318), 1.4e+03f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 0, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 1, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 2, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 3, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256BB0(*(s32 *)(*(s32 *)D_00108318), 1);
+                ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+                func_00256A90(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 255);
+                func_00256AB8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+                func_00256B00(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0.0f, 0.0f);
+                func_00256B08(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 6.4e+02f, 4.8e+02f);
+                func_00256B10(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1.4e+03f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -119,14 +119,14 @@ void func_01909378(s32 a0) {
                 M(f32, *(s32 *)D_00108364, 0x10) = *(f32 *)vC;
                 M(f32, *(s32 *)D_00108364, 0x14) = M(f32, vC, 0x4);
                 M(f32, *(s32 *)D_00108364, 0x18) = M(f32, vC, 0x8);
-                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x4)) {
-                    M(s32, *(s32 *)D_00108364, 0x28) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x4)]), 0xa8)) + 0x8000);
+                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x4)) {
+                    M(s32, *(s32 *)D_00108364, 0x28) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x4)]), 0xa8)) + 0x8000);
                 } else {
-                    M(s32, *(s32 *)D_00108364, 0x28) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0xa8)) + 0x8000);
+                    M(s32, *(s32 *)D_00108364, 0x28) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0xa8)) + 0x8000);
                 }
                 M(f32, *(s32 *)D_00108364, 0x1c) = 2e+02f;
             } else if (M(s32, a0, 0x4c) == 3) {
-                func_00256B10(*(s32 *)(*(s32 *)D_00108318), 3.0f);
+                func_00256B10(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
                 func_0010D370(0, 7, 0.0f);
                 func_0010D370(a0, 2, 1.0f);
                 *(s32 *)(*(s32 *)D_00108354) = 0;
@@ -141,7 +141,7 @@ void func_01909378(s32 a0) {
             }
             break;
         case 3:
-            if (!(*(s32 *)(*(s32 *)D_00108318))) {
+            if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
                 func_00114E50();
                 M(s32, a0, 0x54)++;
             }
@@ -151,7 +151,7 @@ void func_01909378(s32 a0) {
             *(f32 *)(*(s32 *)D_00108354) = 1.0f;
             func_0012B4D0(1);
             func_0012BD10(1.0f, 1.0f, 1.0f);
-            vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+            vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
             if ((((M(s32, vC, 0x64)) & 2) || M(s32, vC, 0x4))) {
                 func_00126978(30, 6e+01f, 0.0f, 3e+01f, 0.0f, 0);
                 func_0011CE28(a0, vC, M(s32, vC, 0xa8));
@@ -164,7 +164,7 @@ void func_01909378(s32 a0) {
             M(s32, a0, 0x54)++;
             break;
         case 5:
-            vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+            vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
             if (M(f32, vC, 0x84) == 0.0f) {
                 func_00126978(30, 6e+01f, 0.0f, 3e+01f, 0.0f, 0);
                 PtclBtlDustSpawn(128, M(f32, vC, 0x80), M(f32, vC, 0x88), 0);

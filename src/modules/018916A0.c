@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_018916A0(s32 a0) {
     s32 v4;
@@ -24,10 +24,10 @@ void func_018916A0(s32 a0) {
         v14 = v18 = v1C = 0.0f;
         njSetConstantMaterial(((u8 *)&v10));
     }
-    njSetTexture(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x24));
-    func_0010D790(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x20), 48);
+    njSetTexture(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x24));
+    func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 48);
     njCnkEasyDrawObject(v4);
-    func_0010D790(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x20), 48);
+    func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 48);
     v10 = v14 = v18 = v1C = 1.0f;
     njSetConstantMaterial(((u8 *)&v10));
     njControl3D(0x100);

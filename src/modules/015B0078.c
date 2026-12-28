@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_015B03E8(s32, s32);
 extern s32 func_015B0978(s32);
 extern s32 func_015B0A30();
@@ -46,7 +46,7 @@ void func_015B0078(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }
         if (M(s32, a0, 0xc) == 30) {
-            SePlayHeld(0x614, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)])) + 128));
+            SePlayHeld(0x614, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)])) + 128));
         }
         if (M(s32, a0, 0xc) == M(s32, v8, 0xd8)) {
             func_0011CE28(M(s32, a0, 0x18), M(s32, v8, 0x114), 0);

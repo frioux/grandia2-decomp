@@ -8,7 +8,7 @@ typedef struct {
     u8 unkCC[0x188];
 } Actor;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Actor D_00162468[];
 extern s32 D_001655D0;
 extern s32 D_00165640;
@@ -98,7 +98,7 @@ void func_00146F30(void) {
             Actor *member;
             s32 j;
 
-            for (j = 0, member = D_00161B18; j < 4; j++, member++) {
+            for (j = 0, member = btlUnits; j < 4; j++, member++) {
                 member->gauge += 0.5f;
             }
         }

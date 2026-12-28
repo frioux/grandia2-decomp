@@ -4,8 +4,8 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 D_00108310[];
-extern u8 D_0010833C[];
-extern u8 D_0010835C[];
+extern u8 btlActingUnitPtr[];
+extern u8 btlRewardPtr[];
 extern s32 func_01935F10(s32);
 extern s32 func_01936208(s32);
 extern s32 func_01936A00(s32);
@@ -36,7 +36,7 @@ void func_01936290(s32 a0) {
             }
             SePlay(21, (a0 + 128));
             func_0011A370(a0);
-            *(s32 *)(*(s32 *)D_0010833C) = *(s32 *)a0;
+            *(s32 *)(*(s32 *)btlActingUnitPtr) = *(s32 *)a0;
             CameraStart(2, 64, a0, 0);
             SoundSetVolume(126, 128, 240);
             func_001332E0(0);
@@ -65,12 +65,12 @@ void func_01936290(s32 a0) {
             SePlay(0x713, 0);
             func_00131F40(((M(s32, a0, 0x250)) & 0xffff), (a0 + 128));
             if ((((M(s32, a0, 0x250)) & 0xffff) < 3)) {
-                M(s32, *(s32 *)D_0010835C, 0x4) = ((M(s32, *(s32 *)D_0010835C, 0x4)) + (M(s32, v4, 0xb8)));
+                M(s32, *(s32 *)btlRewardPtr, 0x4) = ((M(s32, *(s32 *)btlRewardPtr, 0x4)) + (M(s32, v4, 0xb8)));
             }
             M(s32, a0, 0x250) = 0;
-            *(s32 *)(*(s32 *)D_0010835C) = ((*(s32 *)(*(s32 *)D_0010835C)) + (M(s32, v4, 0xac)));
-            M(s32, *(s32 *)D_0010835C, 0x8) = ((M(s32, *(s32 *)D_0010835C, 0x8)) + (M(s32, v4, 0xb0)));
-            M(s32, *(s32 *)D_0010835C, 0xc) = ((M(s32, *(s32 *)D_0010835C, 0xc)) + (M(s32, v4, 0xb4)));
+            *(s32 *)(*(s32 *)btlRewardPtr) = ((*(s32 *)(*(s32 *)btlRewardPtr)) + (M(s32, v4, 0xac)));
+            M(s32, *(s32 *)btlRewardPtr, 0x8) = ((M(s32, *(s32 *)btlRewardPtr, 0x8)) + (M(s32, v4, 0xb0)));
+            M(s32, *(s32 *)btlRewardPtr, 0xc) = ((M(s32, *(s32 *)btlRewardPtr, 0xc)) + (M(s32, v4, 0xb4)));
             M(s32, a0, 0x108) = 0;
             M(s32, a0, 0x4c) = 0;
             M(s32, a0, 0x54)++;
@@ -102,7 +102,7 @@ void func_01936290(s32 a0) {
         case 3:
             if (M(s32, a0, 0x4c) == 96) {
                 func_00117848(1, 0xffc0c0c0, 0xc0c0c0, 128);
-                if (!((*(s32 *)(*(s32 *)D_00108310) <= 0) || (*(s32 *)(*(s32 *)D_0010833C) != 12))) {
+                if (!((*(s32 *)(*(s32 *)D_00108310) <= 0) || (*(s32 *)(*(s32 *)btlActingUnitPtr) != 12))) {
                     CameraStart(1, 128, 0, 0);
                 }
                 func_0011A2C8(a0, 1);

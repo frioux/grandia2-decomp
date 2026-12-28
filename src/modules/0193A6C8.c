@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_0193A6C8(s32 a0) {
     s32 v4;
@@ -22,34 +22,34 @@ void func_0193A6C8(s32 a0) {
         break;
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
-            v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 0);
+            v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
             *(s32 *)v4 = func_0010F748(((u8 *)&v8));
-            v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 3);
+            v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 3);
             M(s32, v4, 0x8) = func_0010F748(((u8 *)&v8));
             M(s32, v4, 0xc) = func_0010F748(((u8 *)&v8));
             *(s32 *)(M(s32, v4, 0xc)) = ((*(s32 *)(M(s32, v4, 0xc))) & 0xfffffff8);
-            v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 4);
+            v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4);
             M(s32, v4, 0x10) = func_0010F748(((u8 *)&v8));
             M(s32, v4, 0x14) = func_0010F748(((u8 *)&v8));
             *(s32 *)(M(s32, v4, 0x14)) = ((*(s32 *)(M(s32, v4, 0x14))) & 0xfffffff8);
-            v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 14);
+            v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 14);
             M(s32, v4, 0x3c) = func_0010F748(((u8 *)&v8));
             M(s32, v4, 0x40) = func_0010F748(((u8 *)&v8));
             *(s32 *)(M(s32, v4, 0x40)) = ((*(s32 *)(M(s32, v4, 0x40))) & 0xfffffff8);
-            v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 15);
+            v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 15);
             M(s32, v4, 0x44) = func_0010F748(((u8 *)&v8));
             *(s32 *)(M(s32, v4, 0x44)) = ((*(s32 *)(M(s32, v4, 0x44))) & 0xfffffff8);
-            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)D_00108384), 1);
-            func_0010F878(*(s32 *)(*(s32 *)D_00108384), M(s32, v4, 0x8));
-            func_0010F878(*(s32 *)(*(s32 *)D_00108384), M(s32, v4, 0x10));
-            func_0010F878(*(s32 *)(*(s32 *)D_00108384), M(s32, v4, 0x3c));
+            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
+            func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x8));
+            func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x10));
+            func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x3c));
             M(s32, v4, 0x20fc)++;
         }
         break;
     case 3:
         v10 = 1;
         while (v10 < 10) {
-            vC = PackEntry(*(s32 *)(*(s32 *)D_00108384), (v10 + 4));
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), (v10 + 4));
             ((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)v4)->e[v10].a = func_0010F748(((u8 *)&vC));
             *(s32 *)(((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)v4)->e[v10].a) = ((*(s32 *)(((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)v4)->e[v10].a)) & 0xfffffff8);
             v10 = (v10 + 1);
@@ -61,7 +61,7 @@ void func_0193A6C8(s32 a0) {
         v14 = (v4 + 80);
         v10 = 0;
         while (v10 < 2) {
-            njSetTextureInfo(v18, PackEntry(*(s32 *)(*(s32 *)D_00108384), (v10 + 16)), 0, 0, 0);
+            njSetTextureInfo(v18, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), (v10 + 16)), 0, 0, 0);
             njSetTextureName(v14, v18, 0, 0x40000000);
             v10 = (v10 + 1);
             v14 = (v14 + 12);
@@ -70,7 +70,7 @@ void func_0193A6C8(s32 a0) {
         M(s32, v4, 0x48) = (v4 + 80);
         M(s32, v4, 0x4c) = 2;
         njLoadTexture((v4 + 72));
-        BattleFree(*(s32 *)(*(s32 *)D_00108384));
+        BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
         M(s32, v4, 0x20fc) = 0;
         break;
     }

@@ -17,7 +17,7 @@ typedef struct {
 
 extern volatile u32 D_00108040;
 extern Pad00113F58 D_00161808[];
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern s32 D_00164B28;
 extern s32 D_00164B2C;
 extern s32 D_00164B30;
@@ -70,7 +70,7 @@ void func_00113F58(void) {
                 D_00108040 ^= 0x40000;
                 break;
             case 2:
-                if (D_00161800 == 0) {
+                if (btlStartMode == 0) {
                     D_00108040 ^= 0x20000;
                 }
                 break;
@@ -94,7 +94,7 @@ void func_00113F58(void) {
                 D_00108040 ^= 0x40000;
                 break;
             case 2:
-                if (D_00161800 == 0) {
+                if (btlStartMode == 0) {
                     D_00108040 ^= 0x20000;
                 }
                 break;

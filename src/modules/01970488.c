@@ -5,7 +5,7 @@
 
 typedef struct { u8 b[60]; } Block60;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
 extern u8 D_00108368[];
 
@@ -23,13 +23,13 @@ void func_01970488(s32 a0) {
             *(s32 *)v8 = 0;
             M(s32, v8, 0x4) = 2;
             M(s32, a0, 0x7c) = 3;
-        } else if (((((M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x1c0)) & 1) || ((M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x1c0)) & 1)) || ((M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0x1c0)) & 1))) {
+        } else if (((((M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x1c0)) & 1) || ((M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x1c0)) & 1)) || ((M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x1c0)) & 1))) {
             M(s32, v8, 0x4) = 1;
             M(s32, a0, 0x7c) = 1;
-        } else if (!(!(M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x48) < 64) || !(M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0x48) < 64))) {
+        } else if (!(!(M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) || !(M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x48) < 64))) {
             M(s32, v8, 0x4) = 1;
             M(s32, a0, 0x7c) = 2;
-        } else if ((((f32)(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x134))) < (((f32)(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x130))) * 0.33f))) {
+        } else if ((((f32)(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x134))) < (((f32)(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x130))) * 0.33f))) {
             M(s32, a0, 0x7c) = 0;
             M(s32, v8, 0x4) = 1;
         } else {

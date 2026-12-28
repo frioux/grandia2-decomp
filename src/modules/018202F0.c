@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
 extern u8 D_00108368[];
 
 void func_018202F0(s32 a0) {
@@ -15,7 +15,7 @@ void func_018202F0(s32 a0) {
     s32 v10;
     s32 v14;
     s32 v18;
-    if (*(s32 *)(*(s32 *)D_0010833C) == 12) {
+    if (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12) {
         v4 = M(s32, a0, 0x11c);
         v8 = 0;
         for (; v8 < 4; v8 = (v8 + 1), v4 = (v4 + 68)) {
@@ -51,7 +51,7 @@ void func_018202F0(s32 a0) {
                             z -= *(f32 *)v10;
                             vC = x * x + y * y + z * z;
                         }
-                        v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+                        v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
                         if ((M(f32, v10, 0x70) * M(f32, v10, 0x70)) > vC) {
                             v14 = M(s32, a0, 0x48);
                             v18 = M(s32, a0, 0x74);

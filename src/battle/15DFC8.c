@@ -14,24 +14,24 @@ typedef struct {
     s32 unk24;
 } Effect;
 
-extern Effect D_00170910;
+extern Effect btlEffects;
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 
 void EffectLoad(s32 effect, s32 arg, f32 value) {
-    if (D_00170910.active != 0) {
+    if (btlEffects.active != 0) {
         return;
     }
     if (effect == 0) {
         effect = 1;
     }
     if ((u32)effect < 0x81) {
-        D_00170910.active = 1;
-        D_00170910.unk10 = value;
-        D_00170910.unk18 = arg;
-        D_00170910.number = effect;
-        D_00170910.unk8 = 0;
-        D_00170910.unk24 = 0;
-        D_00170910.unk20 = 0;
+        btlEffects.active = 1;
+        btlEffects.unk10 = value;
+        btlEffects.unk18 = arg;
+        btlEffects.number = effect;
+        btlEffects.unk8 = 0;
+        btlEffects.unk24 = 0;
+        btlEffects.unk20 = 0;
         if (effect < 0x3D) {
             ArchiveReadAsync(1, effect + 0x42, 0);
         } else {

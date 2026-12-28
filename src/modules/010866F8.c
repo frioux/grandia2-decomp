@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01086328(s32);
 extern s32 func_01086658(s32);
@@ -32,7 +32,7 @@ void func_010866F8(s32 a0) {
     f32 v40[4];
     v4 = M(s32, a0, 0x118);
     v8 = M(s32, a0, 0x120);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     switch (M(s32, a0, 0x50)) {
     case 0:
         switch (M(s32, a0, 0x54)) {
@@ -96,7 +96,7 @@ void func_010866F8(s32 a0) {
             func_0012BD10(0.0f, 0.0f, 0.0f);
             v14 = 0;
             while (v14 < 12) {
-                M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v14]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v14]), 0x8)) & (-5));
+                M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v14]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v14]), 0x8)) & (-5));
                 v14 = (v14 + 1);
             }
             M(s32, a0, 0x28) = M(s32, v8, 0x3c);
@@ -110,7 +110,7 @@ void func_010866F8(s32 a0) {
             func_0012F400(a0, 0, ((u8 *)v20), 8, 8);
             M(s32, a0, 0x54)++;
         case 3:
-            if (BtlUnitMoveToward(a0, (vC + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 2.7e+02f, 0)) {
+            if (BtlUnitMoveToward(a0, (vC + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 2.7e+02f, 0)) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -130,7 +130,7 @@ void func_010866F8(s32 a0) {
             M(s32, a0, 0x34) = 0;
             func_0010C908(a0, (func_0010C130(a0, 3, 0) + 0.5f));
             if (2.2e+02f < njSqrt((((M(f32, vC, 0x80) - M(f32, a0, 0x80)) * (M(f32, vC, 0x80) - M(f32, a0, 0x80))) + ((M(f32, vC, 0x88) - M(f32, a0, 0x88)) * (M(f32, vC, 0x88) - M(f32, a0, 0x88)))))) {
-                M(f32, a0, 0x108) = ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f));
+                M(f32, a0, 0x108) = ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f));
                 if (12.0f < M(f32, a0, 0x108)) {
                     M(f32, a0, 0x108) = 12.0f;
                 }
@@ -142,7 +142,7 @@ void func_010866F8(s32 a0) {
         case 2:
             if (0.0f < M(f32, a0, 0x108)) {
                 BtlUnitMoveToward(a0, (vC + 128), M(f32, a0, 0x108), 0.0f, 0);
-                M(f32, a0, 0x108) = (M(f32, a0, 0x108) - (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)) / 2e+01f));
+                M(f32, a0, 0x108) = (M(f32, a0, 0x108) - (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) / 2e+01f));
             }
             if (KeyListFind(a0, 1, 0)) {
                 UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
@@ -167,7 +167,7 @@ void func_010866F8(s32 a0) {
                 func_0012BD10(1.0f, 1.0f, 1.0f);
                 v14 = 0;
                 while (v14 < 12) {
-                    M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v14]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v14]), 0x8)) | 4);
+                    M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v14]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v14]), 0x8)) | 4);
                     v14 = (v14 + 1);
                 }
                 func_01087C70(a0);

@@ -3,14 +3,14 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108338[];
+extern u8 btlUnitMaskPtr[];
 
 s32 func_014C13C8(s32 a0, s32 a1) {
     s32 v8;
     s32 padC;
     s32 v10[12];
     s32 v40;
-    if (M(s32, a1, 0x30) == *(s32 *)(*(s32 *)D_00108338)) {
+    if (M(s32, a1, 0x30) == *(s32 *)(*(s32 *)btlUnitMaskPtr)) {
         v8 = M(s32, M(s32, a0, 0x18), 0x58);
     } else {
         v40 = 0;

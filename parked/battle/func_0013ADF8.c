@@ -59,10 +59,10 @@ extern Menu *D_001703A0;
 extern Menu *D_001703A8;
 extern Menu *D_001703B0;
 extern s32 D_00165640;
-extern s32 D_00165648;
-extern Actor D_00161B18[];
+extern s32 btlActingUnit;
+extern Actor btlUnits[];
 extern Pad D_00161808;
-extern Flags D_00164F50;
+extern Flags btlOptions;
 extern s32 gSpecialBattle;
 extern void func_00126508(void);
 extern void func_0013A110(void);
@@ -113,29 +113,29 @@ void func_0013ADF8(void) {
         if (gSpecialBattle >= 0x65) {
             return;
         }
-        if (D_00165648 < 4 && D_00161B18[D_00165648].unk48 == 0x81) {
+        if (btlActingUnit < 4 && btlUnits[btlActingUnit].unk48 == 0x81) {
             return;
         }
         if (D_00161808.held & 0x200) {
-            if (D_00164F50.options == 0x11) {
-                D_00164F50.options &= 0xEF;
+            if (btlOptions.options == 0x11) {
+                btlOptions.options &= 0xEF;
                 func_00126508();
             } else {
-                D_00164F50.options = 0x11;
+                btlOptions.options = 0x11;
             }
         }
-        if (D_00164F50.options & 0x10) {
-            Actor *actor = D_00161B18;
+        if (btlOptions.options & 0x10) {
+            Actor *actor = btlUnits;
 
             if (D_00161808.held & 2) {
-                D_00164F50.options &= 0xEF;
+                btlOptions.options &= 0xEF;
             }
             for (i = 0; i < 4; i++, actor++) {
                 if (actor->unk48 >= 0x40 && actor->unk1E8 == 0) {
                     break;
                 }
             }
-            if (i < 4 && !(D_00164F50.options & 0xF)) {
+            if (i < 4 && !(btlOptions.options & 0xF)) {
                 return;
             }
             func_00126508();
@@ -225,7 +225,7 @@ void func_0013ADF8(void) {
             }
         }
         if (D_001703A0->state & 0x40) {
-            if (D_00161B18[D_001703A0->unit->unk58].unk0 < 4) {
+            if (btlUnits[D_001703A0->unit->unk58].unk0 < 4) {
                 D_001703A8->unit = (Unit *)((u8 *)D_001703A8->unit + 0x200);
             } else {
                 D_001703B0->unit = (Unit *)((u8 *)D_001703B0->unit - 0x200);

@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108318[];
+extern u8 btlUnitsPtr[];
+extern u8 btlMoviePlayerPtr[];
 extern u8 D_00108354[];
 
 void func_01461558(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -21,7 +21,7 @@ void func_01461558(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(s32, v14, 0x20) = 0;
             func_0010D370(M(s32, v10, 0x18), 7, 0.0f);
             *(s32 *)(*(s32 *)D_00108354) = 0;
-            func_00256AE8(*(s32 *)(*(s32 *)D_00108318), 0);
+            func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
         }
         break;
     case 2:
@@ -39,7 +39,7 @@ void func_01461558(s32 a0, s32 a1, s32 a2, s32 a3) {
         case 253:
         case 0x101:
             func_00126978(20, 5.0f, 0.0f, 5.0f, 0.0f, 1);
-            UnitHitReaction((((M(s32, M(s32, v10, 0x18), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), 0.0f, 0x103);
+            UnitHitReaction((((M(s32, M(s32, v10, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), 0.0f, 0x103);
             break;
         }
         if (a1 >= 0x101) {
@@ -64,7 +64,7 @@ void func_01461558(s32 a0, s32 a1, s32 a2, s32 a3) {
         case 0x12a:
             func_00126978(15, 1e+01f, 0.0f, 1e+01f, 0.0f, 1);
             if (((((f32)(syRand())) / 32768.0f) < 0.9f)) {
-                UnitHitReaction((((M(s32, M(s32, v10, 0x18), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), 0.0f, 0x103);
+                UnitHitReaction((((M(s32, M(s32, v10, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), 0.0f, 0x103);
             }
             break;
         }

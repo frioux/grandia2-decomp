@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108370[];
 
 void func_019D7920(s32 a0) {
@@ -44,7 +44,7 @@ void func_019D7920(s32 a0) {
     v24 = 0;
     while (v24 < 4) {
         if (!((*(s32 *)v20 <= 0) || !(0.0f < M(f32, v20, 0x4)))) {
-            v28 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[*(s32 *)v20]);
+            v28 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[*(s32 *)v20]);
             v30 = (M(f32, v20, 0x4) - 1.0f);
             v34 = v38 = v3C = 0.0f;
             njSetConstantMaterial(((u8 *)&v30));

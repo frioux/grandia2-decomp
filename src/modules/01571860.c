@@ -5,7 +5,7 @@
 
 extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_01573530[];
 extern s32 func_01571490();
 
@@ -34,11 +34,11 @@ void func_01571860(s32 a0, s32 a1, s32 a2, s32 a3) {
         }
         M(f32, v14, 0x5c) = (M(f32, v14, 0x5c) * 1.884862f);
         M(s32, v10, 0x24) = func_01571490;
-        SePlayHeld(0x5f3, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, v10, 0x18), 0x58)])) + 128));
+        SePlayHeld(0x5f3, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, v10, 0x18), 0x58)])) + 128));
     } else if (a1 == 96) {
         M(s32, v14, 0x4c) = 2;
         M(f32, v14, 0x58) = 0.037298f;
-        SePlayHeld(0x5f4, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, v10, 0x18), 0x58)])) + 128));
+        SePlayHeld(0x5f4, (((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, v10, 0x18), 0x58)])) + 128));
     } else if (a1 == 108) {
         M(s32, v14, 0x4c) = 3;
     }

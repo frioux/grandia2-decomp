@@ -5,7 +5,7 @@
 
 typedef struct { u8 b[60]; } Block60;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
 extern u8 D_00108368[];
 
@@ -19,8 +19,8 @@ void func_019C0960(s32 a0) {
     v8 = M(s32, a0, 0x11c);
     switch (*(s32 *)(*(s32 *)D_00108368)) {
     case 128:
-        if (M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0x48) < 64) {
-            if ((((M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x1c0)) & 1) || ((M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x1c0)) & 1))) {
+        if (M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x48) < 64) {
+            if ((((M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x1c0)) & 1) || ((M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x1c0)) & 1))) {
                 M(s32, v8, 0x20) = 1;
                 M(s32, a0, 0x7c) = 3;
             } else {

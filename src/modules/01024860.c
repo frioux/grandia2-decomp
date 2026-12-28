@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_01024860(s32 a0) {
     s32 v4;
@@ -34,10 +34,10 @@ void func_01024860(s32 a0) {
         }
         if (!((*(s32 *)v4) & 0x100)) {
             vC = 1;
-            v10 = ((*(s32 *)D_001082F8) + 0x199c);
+            v10 = ((*(s32 *)btlUnitsPtr) + 0x199c);
             vC = 0x800;
             while (vC > 0) {
-                if (((*(s32 *)(*(s32 *)D_00108338)) & vC)) {
+                if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & vC)) {
                     if ((njDistanceP2P((v4 + 12), UnitPartPosition(*(s32 *)v10, 1)) < (M(f32, v10, 0x70) + 1e+01f))) {
                         UnitHitReaction(v10, M(s32, v10, 0xa8), 0.0f, 2);
                         *(s32 *)v4 = ((*(s32 *)v4) | 0x100);

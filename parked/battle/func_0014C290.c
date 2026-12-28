@@ -110,7 +110,7 @@ typedef struct {
 
 extern Encounter D_001655C8;
 extern Actor D_00162468[];
-extern Record D_00163A88[];
+extern Record btlEnemies[];
 extern s32 D_00164ACC;
 extern s32 D_00164AD4;
 extern s32 D_00164AF8[];
@@ -148,7 +148,7 @@ void func_0014C290(Point *places) {
             Actor *actor = &D_00162468[count];
             Record *record;
 
-            record = D_00163A88;
+            record = btlEnemies;
             for (j = 0; j < 8; j++, record++) {
                 if (record->id == D_001655C8.ids[i]) {
                     break;
@@ -158,7 +158,7 @@ void func_0014C290(Point *places) {
                 break;
             }
             actor->unk8 = 5;
-            actor->data = &D_00163A88[j];
+            actor->data = &btlEnemies[j];
             {
                 Motion *motion = record->motion;
                 s32 flags = record->motionFlags;

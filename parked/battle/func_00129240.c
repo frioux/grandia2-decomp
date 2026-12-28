@@ -36,7 +36,7 @@ typedef struct  {
     f32 z;
     u8 pad8C[0x1C8];
 } Unit00129240;
-extern Unit00129240 D_00161B18[];
+extern Unit00129240 btlUnits[];
 extern Ring00129240 D_0016D828[];
 extern void func_0010AE68();
 extern void func_0010AED8();
@@ -79,7 +79,7 @@ void func_00129240(void) {
     for (i = 0; i < 0x22; i++) {
         circle.colours[i] = 0x4000C000;
     }
-    for (i = 0, unit = D_00161B18; i < 12; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 12; i++, unit++) {
         if (unit->state >= 2) {
             for (j = 0; j <= n; j++) {
                 angle = (s32)((f32)(j << 16) / (f32)n);

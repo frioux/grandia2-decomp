@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01573310(f32);
 
 void func_01571490(s32 a0) {
@@ -44,8 +44,8 @@ void func_01571490(s32 a0) {
         v1C = v20 = v34 = v50 = 0.0f;
         v38 = v4C = v64 = v68 = 1.0f;
         v24 = v3C = v54 = v6C = (((func_01573310((M(f32, v4, 0x50) * 4.27819e+09f))) & (-0x1000000)) + 0xffffff);
-        v70 = M(f32, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), 0x80);
-        v74 = M(f32, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), 0x88);
+        v70 = M(f32, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x80);
+        v74 = M(f32, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x88);
         v10 = (v70 + (njSin(M(s32, v4, 0x60)) * (M(f32, v4, 0x5c) * M(f32, v4, 0x54))));
         v18 = (v74 + (njCos(M(s32, v4, 0x60)) * (M(f32, v4, 0x5c) * M(f32, v4, 0x54))));
         v28 = (v70 + (njSin(((M(s32, v4, 0x60)) + 0xc000)) * (M(f32, v4, 0x5c) * M(f32, v4, 0x54))));

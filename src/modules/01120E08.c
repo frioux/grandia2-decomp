@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_01120E08(s32 a0, s32 a1) {
     s32 pad8;
@@ -26,8 +26,8 @@ void func_01120E08(s32 a0, s32 a1) {
     s32 v40;
     v3C = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, a0, 0x120)))->e[M(s32, a0, 0x74)]);
     v40 = (M(s8, v3C, 0x33) > 0 ? ((((M(s8, v3C, 0x32)) + 1) << 8) + 1) : 1);
-    v38 = *(s32 *)(*(s32 *)D_00108338);
-    v20 = *(s32 *)D_001082F8;
+    v38 = *(s32 *)(*(s32 *)btlUnitMaskPtr);
+    v20 = *(s32 *)btlUnitsPtr;
     while (v38) {
         M(f32, v20, 0x108) = (M(f32, v20, 0x108) - 1.0f);
         v38 = ((u32)v38 >> 1);
@@ -48,10 +48,10 @@ void func_01120E08(s32 a0, s32 a1) {
             M(f32, v24, 0x8) = (M(f32, v24, 0x8) + (M(f32, v24, 0x14) * v34));
             M(f32, v24, 0xc) = (M(f32, v24, 0x18) * ((njSin(((M(s32, v24, 0x4)) * 0x300)) * -0.8f) + 1.0f));
             M(f32, v24, 0x10) = (M(f32, v24, 0x10) + (M(f32, v24, 0x1c) * v34));
-            v20 = *(s32 *)D_001082F8;
+            v20 = *(s32 *)btlUnitsPtr;
             v38 = 1;
-            while (!((u32)*(s32 *)(*(s32 *)D_00108338) < v38)) {
-                if (!(!((*(s32 *)(*(s32 *)D_00108338)) & v38) || !(M(f32, v20, 0x108) < 0.0f))) {
+            while (!((u32)*(s32 *)(*(s32 *)btlUnitMaskPtr) < v38)) {
+                if (!(!((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v38) || !(M(f32, v20, 0x108) < 0.0f))) {
                     v10 = (M(f32, v24, 0x8) - M(f32, v20, 0x80));
                     v18 = (M(f32, v24, 0x10) - M(f32, v20, 0x88));
                     v34 = ((v10 * v10) + (v18 * v18));

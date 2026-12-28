@@ -24,8 +24,8 @@ typedef struct  {
     s32 list[12];
     s32 count;
 } Targets;
-extern Actor D_00161B18[];
-extern volatile s32 D_00164EC8;
+extern Actor btlUnits[];
+extern volatile s32 btlUnitMask;
 extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
 extern Targets *D_001703A0;
 extern f32 (*njSqrtSlot)(f32);
@@ -54,16 +54,16 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
         case 3:
             D_001703A0->count = 13;
             D_001703A0->actor->target = D_001703A0->actor->index;
-            D_00164EC8 = 0;
+            btlUnitMask = 0;
             for (first = 0; first < 4; first++) {
-            new_var = D_00161B18;
+            new_var = btlUnits;
             if (mode == 1) {
-                if (D_00161B18[first].state >= 2) {
-                    D_00164EC8 |= 1 << first;
+                if (btlUnits[first].state >= 2) {
+                    btlUnitMask |= 1 << first;
                 }
             } else
                 if (new_var[first].state >= 0x40) {
-                D_00164EC8 |= 1 << first;
+                btlUnitMask |= 1 << first;
             }
         }
             return;
@@ -71,10 +71,10 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
         case 15:
             D_001703A0->count = 14;
             D_001703A0->actor->target = func_00159610(D_001703A0->actor, 0, 0x1004);
-            D_00164EC8 = 0;
+            btlUnitMask = 0;
             for (first = (kind == 15) ? (0) : (4); first < 12; first++) {
             if (new_var[first].state >= 0x40) {
-                D_00164EC8 |= 1 << first;
+                btlUnitMask |= 1 << first;
             }
         }
             return;
@@ -86,14 +86,14 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             D_001703A0->list[0] = (D_001703A0->actor->target = D_001703A0->actor->index);
             return;
     }
-    temp_new = D_00161B18[first].index;
+    temp_new = btlUnits[first].index;
     {
         s32 *list;
         D_001703A0->count = 0;
         list = D_001703A0->list;
         for (; first < last; first++) {
             if (mode != 1) {
-                if (D_00161B18[first].state >= 0x40) {
+                if (btlUnits[first].state >= 0x40) {
                     *(list++) = temp_new;
                     D_001703A0->count++;
                 } else
@@ -111,7 +111,7 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             for (j = i + 1; j < D_001703A0->count; j++, b++) {
                 s32 x = *a;
                 s32 y = *b;
-                if (D_00161B18[y].position.x < D_00161B18[x].position.x) {
+                if (btlUnits[y].position.x < btlUnits[x].position.x) {
                     *a = y;
                     *b = x;
                 }
@@ -122,14 +122,14 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
     if (mode == 1) {
         s32 *list = D_001703A0->list;
         for (i = 0; i < D_001703A0->count; i++, list++) {
-            if (((*list) == D_001703A0->actor->target) && (D_00161B18[*list].state == 2)) {
+            if (((*list) == D_001703A0->actor->target) && (btlUnits[*list].state == 2)) {
                 break;
             }
         }
         if (i >= D_001703A0->count) {
             list = D_001703A0->list;
             for (i = 0; i < D_001703A0->count; i++, list++) {
-                if (D_00161B18[*list].state == 2) {
+                if (btlUnits[*list].state == 2) {
                     break;
                 }
             }
@@ -151,7 +151,7 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             list = D_001703A0->list;
             for (i = 0; i < D_001703A0->count; i++, list++) {
                 f32 x = new_var[*list].position.x - D_001703A0->actor->position.x;
-                f32 z = D_00161B18[*list].position.z - D_001703A0->actor->position.z;
+                f32 z = btlUnits[*list].position.z - D_001703A0->actor->position.z;
                 f32 distance = njSqrtSlot((x * x) + (z * z));
                 if (distance < best) {
                     best = distance;

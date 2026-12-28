@@ -5,8 +5,8 @@
 
 extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_01710910();
 
 s32 func_01710000(s32 a0) {
@@ -43,7 +43,7 @@ s32 func_01710000(s32 a0) {
     v10 = 1;
     vC = 0;
     while (vC < 12) {
-        if (((*(s32 *)(*(s32 *)D_00108338)) & v10)) {
+        if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v10)) {
             ((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v4)->e[vC].a = vC;
         } else {
             ((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v4)->e[vC].a = -1;
@@ -67,7 +67,7 @@ s32 func_01710000(s32 a0) {
     } else {
         M(s32, v4, 0x14) = 0;
     }
-    v10 = *(s32 *)D_001082F8;
+    v10 = *(s32 *)btlUnitsPtr;
     v14 = v18 = 99999.9f;
     v1C = v20 = v24 = -99999.9f;
     vC = 0;
@@ -96,7 +96,7 @@ s32 func_01710000(s32 a0) {
     M(f32, v4, 0x4) = ((v14 + v1C) * 0.5f);
     M(f32, v4, 0x8) = (v24 + 1e+02f);
     M(f32, v4, 0xc) = ((v18 + v20) * 0.5f);
-    v10 = *(s32 *)D_001082F8;
+    v10 = *(s32 *)btlUnitsPtr;
     v28 = 0.0f;
     vC = 0;
     while (vC < 12) {

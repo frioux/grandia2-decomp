@@ -24,7 +24,7 @@ void func_00127730(BattleCamera *camera, CameraShot *shot) {
 typedef struct {
     f32 position[3];
     u8 padC[0x248];
-} UnitPosition; /* &D_00161B18[i].position, at the unit's stride */
+} UnitPosition; /* &btlUnits[i].position, at the unit's stride */
 
 extern UnitPosition D_00161B98[];
 extern f32 *UnitPartPosition(u32, s32);

@@ -4,7 +4,7 @@
 
 extern s32 D_00161B00;
 extern s32 D_00165640;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern s32 D_00165E78;
 extern s32 D_00165EA8;
 extern s32 D_00165ED8;
@@ -147,7 +147,7 @@ block_6:
                         } else {
 block_16:
                             (*(u32 *)((u8 *)(arg1) + 0x5C)) = temp_a1;
-                            if (D_00165648 == 0xC) {
+                            if (btlActingUnit == 0xC) {
                                 temp_v1_2 = (*(s32 *)((u8 *)(arg1) + 0x48));
                                 if (temp_v1_2 != 0x44) {
                                     if (temp_v1_2 == 0x80) {
@@ -481,7 +481,7 @@ block_174:
                             }
                         }
                         var_a0_2 = (s8 *)0xC;
-                        if ((D_00165648 == 0xC) && (((*(s32 *)(sp + 0x20)) & 0xF) == 5)) {
+                        if ((btlActingUnit == 0xC) && (((*(s32 *)(sp + 0x20)) & 0xF) == 5)) {
                             temp_a1_4 = (*(u32 *)((u8 *)(arg0) + 0));
                             temp_f1_3 = *((temp_a1_4 * 4) + &D_00165EA8);
                             if (temp_f1_3 > 0.0f) {

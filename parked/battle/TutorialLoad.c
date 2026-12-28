@@ -65,7 +65,7 @@ extern s32 *D_00161878;
 extern Tutorial *D_00170900;
 extern s32 ArchiveRead(s32, s32, void *);
 extern Actor D_00162468[];
-extern Enemy D_00163A88[8];
+extern Enemy btlEnemies[8];
 extern u8 *PackEntry(void *, s32);
 extern void *PackEntryCopy(void *, s32);
 extern void *func_0010F410(s32);
@@ -117,7 +117,7 @@ void TutorialLoad(void) {
             (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[4], &images[2], 0, 0x40000000);
             (*(void (**)(void *))njLoadTextureSlot)(&tutorial->list);
             memFree(pixels);
-            enemy = D_00163A88;
+            enemy = btlEnemies;
             for (i = 0; i < 8; i++, enemy++) {
                 if (enemy->kind != 0) {
                     enemy->unk64 = *(Block78 *)PackEntry(D_00161878, 0xF - (gSpecialBattle - 0x65) * 2);

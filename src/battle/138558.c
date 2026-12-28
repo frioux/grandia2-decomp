@@ -33,7 +33,7 @@ typedef struct {
 } Sprite;
 
 extern Popup *btlHudStatChanges[];
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern Sprite D_001687C0[];
 extern Sprite D_00168840;
 extern Sprite D_00168680[];
@@ -54,7 +54,7 @@ void func_00138558(void) {
     for (i = 0; i < 12; i++) {
         Popup *popup = btlHudStatChanges[i];
 
-        if (popup != 0 && D_00161B18[i].state >= 0x40 && popup->timer >= 0 && popup->stat < 4) {
+        if (popup != 0 && btlUnits[i].state >= 0x40 && popup->timer >= 0 && popup->stat < 4) {
             UtilWorldToScreen(0, UnitPartPosition(i, 1), &screen);
             screen.x += 32.0f;
             screen.y += 16.0f;
@@ -62,16 +62,16 @@ void func_00138558(void) {
             func_00118B08(&style, &D_001687C0[popup->stat], screen.x, screen.y, 0.41666666f);
             switch (popup->stat) {
             case 0:
-                value = D_00161B18[i].stats[0];
+                value = btlUnits[i].stats[0];
                 break;
             case 1:
-                value = D_00161B18[i].stats[1];
+                value = btlUnits[i].stats[1];
                 break;
             case 2:
-                value = D_00161B18[i].stats[2];
+                value = btlUnits[i].stats[2];
                 break;
             case 3:
-                value = D_00161B18[i].stats[3];
+                value = btlUnits[i].stats[3];
                 break;
             }
             if (value < 0) {

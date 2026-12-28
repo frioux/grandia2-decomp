@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
 extern u8 D_00108368[];
 
@@ -17,11 +17,11 @@ void func_019A1088(s32 a0) {
     v8 = M(s32, a0, 0x11c);
     switch (*(s32 *)(*(s32 *)D_00108368)) {
     case 128:
-        if (!(!(M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x48) < 64) || !(M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0x48) < 64))) {
+        if (!(!(M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) || !(M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x48) < 64))) {
             M(s32, a0, 0x7c) = 3;
-        } else if (M(s32, ((*(s32 *)D_001082F8) + 0xdf8), 0x48) < 64) {
+        } else if (M(s32, ((*(s32 *)btlUnitsPtr) + 0xdf8), 0x48) < 64) {
             M(s32, a0, 0x7c) = 2;
-        } else if (M(s32, ((*(s32 *)D_001082F8) + 0xba4), 0x48) < 64) {
+        } else if (M(s32, ((*(s32 *)btlUnitsPtr) + 0xba4), 0x48) < 64) {
             M(s32, a0, 0x7c) = 1;
         } else {
             M(s32, a0, 0x7c) = 0;

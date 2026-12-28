@@ -4,7 +4,7 @@
 
 extern void func_0011A2C8(void *, s32);
 extern void func_0012F5B8(s32, f32);
-extern s32 D_00165648[];
+extern s32 btlActingUnit[];
 extern s32 D_001661B0;
 
 void func_0011C9A8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
@@ -21,7 +21,7 @@ void func_0011C9A8(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
         var_f1 += 1.0f;
     }
     *((f32 *) (((u8 *) arg0) + 0x68)) = var_f1;
-    if (D_00165648[0] < 0xC) {
+    if (btlActingUnit[0] < 0xC) {
         *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) | 8);
     }
     func_0012F5B8(*((s32 *) (((u8 *) arg0) + 0)), var_f12);

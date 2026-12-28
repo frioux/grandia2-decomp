@@ -106,9 +106,9 @@ typedef struct {
     s32 angle;              /* +0x30 */
 } Camera00111DE8;
 
-extern Unit00111DE8 D_00161B18[];
-extern Camera00111DE8 D_001656E8;
-extern s32 D_00165648;
+extern Unit00111DE8 btlUnits[];
+extern Camera00111DE8 btlCameraShot;
+extern s32 btlActingUnit;
 extern char D_00166B40[];
 extern char D_00166B50[];
 extern char D_00166B60[];
@@ -134,10 +134,10 @@ void func_00111DE8(void) {
     f32 sine;
     f32 cosine;
 
-    unit = &D_00161B18[D_00164B30];
+    unit = &btlUnits[D_00164B30];
     if (D_00161808[1].held & 0x200) {
-        sine = njSin(STICK_ANGLE - D_001656E8.angle);
-        cosine = njCos(STICK_ANGLE - D_001656E8.angle);
+        sine = njSin(STICK_ANGLE - btlCameraShot.angle);
+        cosine = njCos(STICK_ANGLE - btlCameraShot.angle);
         unit->x -= STICK_LENGTH * cosine * 0.0625f;
         unit->z -= STICK_LENGTH * sine * 0.0625f;
     }
@@ -168,7 +168,7 @@ void func_00111DE8(void) {
                     D_00164B30 = 0;
                 }
             }
-            unit = &D_00161B18[D_00164B30];
+            unit = &btlUnits[D_00164B30];
             break;
         case 1:
             unit->x += step * 10.0f;
@@ -197,5 +197,5 @@ void func_00111DE8(void) {
     PRINT(0x170011, D_00166BD8, unit->unk60);
     PRINT(0x30012, D_00166BE8, unit->unkC0, unit->unkC8, unit->unkD0, unit->unkD8);
     ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30013, D_00166C10, unit->unk58);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, D_00166C20, D_00165648);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, D_00166C20, btlActingUnit);
 }

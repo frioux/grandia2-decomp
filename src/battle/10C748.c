@@ -36,7 +36,7 @@ typedef struct {
 
 extern s32 D_00165640;
 extern u8 *D_00161B00;
-extern Unit0010C748 D_00161B18_[] asm("D_00161B18");
+extern Unit0010C748 D_00161B18_[] asm("btlUnits");
 extern void func_001296B8(f32, f32, f32);
 extern void func_00138EC0(Unit0010C748 *, s32);
 

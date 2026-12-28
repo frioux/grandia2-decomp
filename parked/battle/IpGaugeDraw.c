@@ -11,11 +11,11 @@ extern s32 UtilHsvToRgb();
 extern void func_0010BD78();
 extern void func_00118B08();
 extern void func_00135F80();
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern s32 D_00161AC0;
 extern s32 D_00161AD0;
 extern s32 D_00161AD4;
-extern s32 D_00161B18;
+extern s32 btlUnits;
 extern s32 D_00164F70;
 extern s32 D_001656DC;
 extern s32 D_00168090;
@@ -108,7 +108,7 @@ void IpGaugeDraw(void) {
     var_a1 = 0x100A14;
     sp90 = (sp + 0x20);
     var_s3 = &D_16F670;
-    var_fp = &D_00161B18;
+    var_fp = &btlUnits;
     sp80 = 0;
     sp84 = (s32 (**)())njSetQuadTextureSlot;
     sp88 = (s32 (**)())njDrawQuadTextureSlot;
@@ -121,7 +121,7 @@ void IpGaugeDraw(void) {
                     temp_v1 = (*(s32 *)((u8 *)(s32)(var_fp) + 0x134));
                     temp_a0 = (*(s32 *)((u8 *)(s32)(var_fp) + 0x130));
                     if (temp_v1 >= temp_a0) {
-                        if (!(D_00161880 & 4)) {
+                        if (!(btlFrameCount & 4)) {
                             (*(s32 (**)())njSetQuadTextureSlot)(4, 0xFF80FFB0);
                         } else {
                             (*(s32 (**)())njSetQuadTextureSlot)(4, 0xFFA0F0E7);
@@ -132,7 +132,7 @@ void IpGaugeDraw(void) {
                         temp_f2 = (f32) temp_a0;
                         temp_f1 = (f32) temp_v1;
                         if (temp_f1 < (temp_f2 * 0.1f)) {
-                            if (!(D_00161880 & 0x10)) {
+                            if (!(btlFrameCount & 0x10)) {
                                 (*(s32 (**)())njSetQuadTextureSlot)(4, 0xFFF02000);
                             } else {
                                 (*(s32 (**)())njSetQuadTextureSlot)(4, 0xFFA00000);
@@ -147,7 +147,7 @@ void IpGaugeDraw(void) {
                     }
                     func_0010BD78((*(s32 *)((u8 *)(s32)(var_fp) + 0x134)), -4, sp, &D_0016A2D8, 0x3ECCCCCD, __truncdfsf2(__adddf3(__extendsfdf2((*(f32 *)((u8 *)(s32)(var_s3) + 0x14)) + (*(f32 *)((u8 *)(s32)(var_s3) + 0x24)), (*(f32 *)((u8 *)(s32)(var_s3) + 0x10)) + (*(f32 *)((u8 *)(s32)(var_s3) + 0x20)) + 140.0f), 0)));
                     (*sp84)(6, 0xC0FFFFFF);
-                    temp_f20 = (f32) ((D_00161880 * 4) & 0x1FF) * 0.00390625f;
+                    temp_f20 = (f32) ((btlFrameCount * 4) & 0x1FF) * 0.00390625f;
                     temp_f21 = temp_f20 - 1.0f;
                     temp_f1_2 = (*(f32 *)((u8 *)(s32)(var_s3) + 0x10)) + (*(f32 *)((u8 *)(s32)(var_s3) + 0x20)) + 52.0f + 88.0f;
                     temp_f0 = (*(f32 *)((u8 *)(s32)(var_s3) + 0x14)) + (*(f32 *)((u8 *)(s32)(var_s3) + 0x24)) + 27.5f;
@@ -234,8 +234,8 @@ void IpGaugeDraw(void) {
     (*(s32 (**)())njQuadTextureEndSlot)();
     if (D_001656DC == 0) {
         var_s3_2 = &D_16F670;
-        var_fp_2 = &D_00161B18;
-        (*(s32 (**)())njColorBlendingModeSlot)(0, 8, &D_16F670, &D_00161B18);
+        var_fp_2 = &btlUnits;
+        (*(s32 (**)())njColorBlendingModeSlot)(0, 8, &D_16F670, &btlUnits);
         sp80 = 0;
         (*(s32 (**)())njColorBlendingModeSlot)(1, 0xA);
         do {
@@ -264,7 +264,7 @@ void IpGaugeDraw(void) {
                                         }
                                         sp94 = var_s0 + 1;
                                         var_f23 = 3.0f;
-                                        temp_v0 = UtilHsvToRgb((s32) ((((0.9f - ((*(f32 *)((u8 *)(s32)(D_16F940) + 8)) * 0.8f)) + ((*(f32 (**)())njSinSlot)(D_00161880 << 8, D_16F940) * 0.1f)) * 45056.0f) + 1024.0f), 0x3F800000, 0x3F400000);
+                                        temp_v0 = UtilHsvToRgb((s32) ((((0.9f - ((*(f32 *)((u8 *)(s32)(D_16F940) + 8)) * 0.8f)) + ((*(f32 (**)())njSinSlot)(btlFrameCount << 8, D_16F940) * 0.1f)) * 45056.0f) + 1024.0f), 0x3F800000, 0x3F400000);
                                         sp6C = temp_v0;
                                         sp7C = temp_v0;
                                         func_00135F80(&sp60, var_s3_2, var_f22, (*(f32 *)((u8 *)(s32)(D_16F940) + 8)) * 0.6f);
@@ -302,8 +302,8 @@ loop_49:
                                 sp5C = 0xFF0000;
                                 if ((*(s32 *)((u8 *)(s32)(D_16F940) + -0x6C0)) == 2) {
                                     temp_a1 = *(s32 *)njSinSlot;
-                                    var_f20 = 2.0f * temp_a1((D_00161880 & 0x7F) * 0xA0, *temp_a1, sp80) * (*(f32 *)((u8 *)(s32)(D_16F940) + 8));
-                                    var_v0 = ((0x80 - (D_00161880 & 0x7F)) * 0x01FE0000) & 0xFF000000;
+                                    var_f20 = 2.0f * temp_a1((btlFrameCount & 0x7F) * 0xA0, *temp_a1, sp80) * (*(f32 *)((u8 *)(s32)(D_16F940) + 8));
+                                    var_v0 = ((0x80 - (btlFrameCount & 0x7F)) * 0x01FE0000) & 0xFF000000;
                                 } else {
                                     temp_f20_3 = 1.0f - (*(f32 *)((u8 *)(s32)(D_16F940) + 8));
                                     var_f20 = (temp_f20_3 * temp_f20_3 * 10.0f) + 2.0f;
@@ -328,8 +328,8 @@ loop_49:
                                 } while (var_s0_2 < 8);
                                 if ((*(s32 *)((u8 *)(s32)(D_16F940) + -0x6C0)) == 2) {
                                     temp_a1_2 = *(s32 *)njSinSlot;
-                                    var_f20_2 = 2.0f * temp_a1_2(((D_00161880 + 0x30) & 0x7F) * 0xA0, temp_a1_2) * (*(f32 *)((u8 *)(s32)(D_16F940) + 8));
-                                    var_v0_2 = (((0x80 - ((D_00161880 + 0x30) & 0x7F)) * 0x01FE0000) & 0xFF000000) + 0xFF0000;
+                                    var_f20_2 = 2.0f * temp_a1_2(((btlFrameCount + 0x30) & 0x7F) * 0xA0, temp_a1_2) * (*(f32 *)((u8 *)(s32)(D_16F940) + 8));
+                                    var_v0_2 = (((0x80 - ((btlFrameCount + 0x30) & 0x7F)) * 0x01FE0000) & 0xFF000000) + 0xFF0000;
                                 } else {
                                     temp_f20_4 = 1.0f - (*(f32 *)((u8 *)(s32)(D_16F940) + 8));
                                     var_f20_2 = (temp_f20_4 * temp_f20_4 * temp_f20_4 * temp_f20_4 * 8.0f) + 1.0f;

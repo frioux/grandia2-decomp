@@ -3,12 +3,12 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01640E90(s32 a0, s32 a1) {
     s32 pad8;
     s32 vC;
-    vC = ((*(s32 *)D_001082F8) + ((M(s32, M(s32, a1, 0x18), 0x58)) * 0x254));
+    vC = ((*(s32 *)btlUnitsPtr) + ((M(s32, M(s32, a1, 0x18), 0x58)) * 0x254));
     func_0010C048(a0, 0x322, 0);
     M(s32, a0, 0x78) = vC;
     if (M(s32, M(s32, a1, 0x18), 0x58) >= 4) {

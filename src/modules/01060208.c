@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_01060208(s32 a0) {
     s32 v4;
@@ -23,19 +23,19 @@ void func_01060208(s32 a0) {
         break;
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
-            vC = PackEntry(*(s32 *)(*(s32 *)D_00108384), 1);
+            vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
             *(s32 *)v4 = func_0010F748(((u8 *)&vC));
-            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)D_00108384), 2);
+            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
             M(s32, v4, 0x890)++;
         }
         break;
     case 3:
-        v10 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 3);
+        v10 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 3);
         M(s32, v4, 0x20) = func_0010F748(((u8 *)&v10));
         M(s32, v4, 0x1c) = func_0010F748(((u8 *)&v10));
         *(s32 *)(M(s32, v4, 0x1c)) = ((*(s32 *)(M(s32, v4, 0x1c))) & 0xfffffff8);
         *(s32 *)(M(s32, M(s32, v4, 0x1c), 0x2c)) = ((*(s32 *)(M(s32, M(s32, v4, 0x1c), 0x2c))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)D_00108384), M(s32, v4, 0x20));
+        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x20));
         M(s32, v4, 0x890)++;
         break;
     case 4:
@@ -43,7 +43,7 @@ void func_01060208(s32 a0) {
         v18 = (v4 + 16);
         v14 = 0;
         while (v14 <= 0) {
-            njSetTextureInfo(v1C, PackEntry(*(s32 *)(*(s32 *)D_00108384), (v14 + 4)), 0, 0, 0);
+            njSetTextureInfo(v1C, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), (v14 + 4)), 0, 0, 0);
             njSetTextureName(v18, v1C, 0, 0x40000000);
             v14 = (v14 + 1);
             v18 = (v18 + 12);
@@ -55,8 +55,8 @@ void func_01060208(s32 a0) {
         M(s32, v4, 0x890)++;
         break;
     case 5:
-        if (BankLoadAsync(0x35a, PackEntry(*(s32 *)(*(s32 *)D_00108384), 0))) {
-            BattleFree(*(s32 *)(*(s32 *)D_00108384));
+        if (BankLoadAsync(0x35a, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0))) {
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0x890) = 0;
         }
         break;

@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 extern u8 D_01452E90[];
 extern s32 func_01452208(s32);
 extern s32 func_01452460(s32);
@@ -35,9 +35,9 @@ void func_01451520(s32 a0) {
     func_00257580(3);
     njCnkSetEasyMultiLightSwitch(1, 0);
     njCnkSetEasyMultiAmbient(0.0f, 0.0f, 0.0f);
-    v10[0] = M(f32, M(s32, v4, 0x4), 0x8) - M(f32, (*((s32 *) D_00108314)), 0x20);
-    v10[1] = M(f32, M(s32, v4, 0x4), 0xc) - M(f32, (*((s32 *) D_00108314)), 0x24);
-    v10[2] = M(f32, M(s32, v4, 0x4), 0x10) - M(f32, (*((s32 *) D_00108314)), 0x28);
+    v10[0] = M(f32, M(s32, v4, 0x4), 0x8) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x20);
+    v10[1] = M(f32, M(s32, v4, 0x4), 0xc) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x24);
+    v10[2] = M(f32, M(s32, v4, 0x4), 0x10) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x28);
     njUnitVector((u8 *) v10);
     njCnkSetEasyMultiLightColor(2, M(f32, v4, 0x284) * 0.5f, M(f32, v4, 0x284) * 0.5f, M(f32, v4, 0x284) * 0.5f);
     njCnkSetEasyMultiLightColor(3, M(f32, v4, 0x284) * 0.5f, M(f32, v4, 0x284) * 0.5f, M(f32, v4, 0x284) * 0.5f);
@@ -56,7 +56,7 @@ void func_01451520(s32 a0) {
         njSetConstantMaterial((u8 *) v50);
         v48 = v4 + 0x1a8;
         v4C = D_01452E90;
-        v44 = -M(s32, (*((s32 *) D_00108314)), 0x34);
+        v44 = -M(s32, (*((s32 *) btlCameraShotPtr)), 0x34);
         v30[1] = M(f32, v4, 0x2f0) * 2e+02f;
         v30[3] = M(f32, v4, 0x2ec);
         v40 = M(f32, v4, 0x2f0);

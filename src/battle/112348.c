@@ -88,7 +88,7 @@ typedef struct {
 } Unit00112348;
 
 extern Pad00112348 D_00161808[];
-extern Unit00112348 D_00161B18[];
+extern Unit00112348 btlUnits[];
 extern s32 D_00164B28;
 extern s32 D_00164B2C;
 extern s32 D_00164B30;
@@ -188,7 +188,7 @@ void func_00112348(void) {
             D_00164B30 = 0;
         }
     }
-    stats = &D_00161B18[D_00164B30].stats;
+    stats = &btlUnits[D_00164B30].stats;
     if (D_00164B2C == 0) {
         if (D_00161808[1].pressed & 0x40) {
             if (--D_00164B28 < 0) {
@@ -515,23 +515,23 @@ void func_00112348(void) {
             }
             PRINT(0x3000B, D_00166F20, stats->unk12C);
             if (D_00165B2C < 4) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F30, D_00165B2C, D_00161B18[D_00164B30].unk7C);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F30, D_00165B2C, btlUnits[D_00164B30].unk7C);
             } else {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F40, D_00161B18[D_00164B30].unk7C);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F40, btlUnits[D_00164B30].unk7C);
             }
             if (D_00165B30 < 5) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F50, D_00165B30, D_00161B18[D_00164B30].unk74);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F50, D_00165B30, btlUnits[D_00164B30].unk74);
             } else {
-                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F60, D_00161B18[D_00164B30].unk74);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F60, btlUnits[D_00164B30].unk74);
             }
         }
         break;
     }
-    if (D_00161B18[D_00164B30].count > 0) {
+    if (btlUnits[D_00164B30].count > 0) {
         if (D_00164B30 < 4) {
-            PRINT(0x10008, D_00166F70, D_00164B30, D_00161B18[D_00164B30].sheet->name);
+            PRINT(0x10008, D_00166F70, D_00164B30, btlUnits[D_00164B30].sheet->name);
         } else {
-            PRINT(0x10008, D_00166F70, D_00164B30, D_00161B18[D_00164B30].sheet->name);
+            PRINT(0x10008, D_00166F70, D_00164B30, btlUnits[D_00164B30].sheet->name);
         }
     } else {
         PRINT(0x10008, D_00166F88, D_00164B30);

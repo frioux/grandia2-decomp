@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01640470(s32, s32);
 extern s32 func_01640778(s32);
 extern s32 func_016407E8();
@@ -30,7 +30,7 @@ void func_01640078(s32 a0) {
             M(s32, v8, 0xc80) = SePlayHeld(0x654, 0);
         }
         if (M(s32, a0, 0xc) == 64) {
-            CameraStart(0, 120, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), func_01640CF8);
+            CameraStart(0, 120, (((M(s32, M(s32, a0, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_01640CF8);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }

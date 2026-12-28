@@ -9,7 +9,7 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 void func_011C3E20(s32 a0, s32 a1)
 {
   s32 v8;
@@ -256,7 +256,7 @@ void func_011C3E20(s32 a0, s32 a1)
       {
         u8 pad[0x20];
         f32 v;
-      } *) (*((s32 *) D_00108314)))->v;
+      } *) (*((s32 *) btlCameraShotPtr)))->v;
       v14 = ((struct 
       {
         u8 pad[0xc];
@@ -265,7 +265,7 @@ void func_011C3E20(s32 a0, s32 a1)
       {
         u8 pad[0x24];
         f32 v;
-      } *) (*((s32 *) D_00108314)))->v;
+      } *) (*((s32 *) btlCameraShotPtr)))->v;
       v18 = ((struct 
       {
         u8 pad[0x10];
@@ -274,7 +274,7 @@ void func_011C3E20(s32 a0, s32 a1)
       {
         u8 pad[0x28];
         f32 v;
-      } *) (*((s32 *) D_00108314)))->v;
+      } *) (*((s32 *) btlCameraShotPtr)))->v;
       njUnitVector((u8 *) (&v10));
       v4C = ((struct 
       {

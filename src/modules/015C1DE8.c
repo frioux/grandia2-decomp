@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108318[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlMoviePlayerPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
@@ -21,7 +21,7 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 1:
         if (a1 >= 94) {
             M(s32, v14, 0x14)++;
-            func_00256B10(*(s32 *)(*(s32 *)D_00108318), 3.0f);
+            func_00256B10(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
         }
         break;
     case 2:
@@ -43,10 +43,10 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(s32, v14, 0x14)++;
             func_00126978(92, 16.0f, 0.0f, 0.0f, 0.0f, 1);
             v1C = 0x1000;
-            v20 = *(s32 *)D_001082F8;
+            v20 = *(s32 *)btlUnitsPtr;
             v18 = 1;
             while (((u32)v18 < v1C)) {
-                if (((*(s32 *)(*(s32 *)D_00108338)) & v18)) {
+                if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v18)) {
                     UnitHitReaction(v20, ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), 0.0f, 1);
                 }
                 v20 = (v20 + 0x254);

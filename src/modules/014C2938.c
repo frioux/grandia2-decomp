@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 extern f32 func_014C2370(s32);
 extern f32 func_014C24B8(s32);
 extern s32 func_014C26D8(s32, s32);
@@ -32,9 +32,9 @@ void func_014C2938(s32 a0) {
         if (M(s32, v8, 0x4)) {
             *(Block12 *)((u8 *)v20) = M(Block12, *(s32 *)v8, 128);
             v20[1] = M(f32, UnitPartPosition(*(s32 *)(*(s32 *)v8), 1), 0x4);
-            v10[0] = (v20[0] - M(f32, *(s32 *)D_00108314, 0x20));
-            v10[1] = (v20[1] - M(f32, *(s32 *)D_00108314, 0x24));
-            v10[2] = (v20[2] - M(f32, *(s32 *)D_00108314, 0x28));
+            v10[0] = (v20[0] - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+            v10[1] = (v20[1] - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+            v10[2] = (v20[2] - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
             njUnitVector(((u8 *)v10));
             v30 = func_014C2370(M(s32, v8, 0x8));
             if (0.0f < v30) {

@@ -1,12 +1,12 @@
 /* Parked: score 365. */
 #include "common.h"
 
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern void *D_00161AB0;
 extern void *D_00161AF4;
 extern void *D_00161AFC;
 extern s32 D_00161878;
-extern s32 D_0016187C;
+extern s32 btlVblankCount;
 extern s32 D_00161884;
 extern s32 D_0016189C;
 extern void *D_0016C310;
@@ -22,7 +22,7 @@ extern void func_00109A80(void);
 extern void func_00108AF0(void);
 
 void func_001085E0(void) {
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         ((void (*)(void)) (*((s32 *) 0x100A50)))();
         D_0016C314 = ((s32 *(*)(s32)) (*((s32 *) 0x1017A8)))(0x100000);
         ((void (*)(void *, s32)) (*((s32 *) 0x100704)))(D_0016C314, 0x4000);
@@ -35,11 +35,11 @@ void func_001085E0(void) {
     ((void (*)(void *, s32, s32)) (*((s32 *) 0x100710)))(D_0016C310, 0x80, 0);
     D_0016C318 = ((s32 *(*)(s32)) (*((s32 *) 0x1017A8)))(0x1800);
     ((void (*)(void *)) (*((s32 *) 0x100718)))(D_0016C318);
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         D_00161AFC = ((s32 *(*)(s32)) (*((s32 *) 0x1017A8)))(0x150);
         D_00161AF4 = ((s32 *(*)(s32)) (*((s32 *) 0x1017A8)))(0x318);
     }
-    D_0016187C = 0;
+    btlVblankCount = 0;
     ((void (*)(void (*)(void))) (*((s32 *) 0x100A3C)))(func_001087F0);
     D_0016189C = 0;
     ((void (*)(void (*)(void))) (*((s32 *) 0x10099C)))(func_00108818);

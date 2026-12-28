@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108368[];
 extern s32 func_01980EF8(s32, s32);
 
@@ -31,7 +31,7 @@ void func_019809B8(s32 a0) {
         case 1:
             if (KeyListFind(a0, 1, 0)) {
                 if (*(s32 *)(*(s32 *)D_00108368) == 128) {
-                    v8 = *(s32 *)D_001082F8;
+                    v8 = *(s32 *)btlUnitsPtr;
                     vC = 0;
                     for (; vC < 4; vC = (vC + 1), v8 = (v8 + 0x254)) {
                         if (M(s32, v8, 0x48) < 64) continue;

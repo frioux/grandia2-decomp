@@ -98,9 +98,9 @@ typedef struct {
 } Item;
 
 extern Window *D_001708FC;
-extern Spoils D_00165680;
-extern Unit D_00161B18[];
-extern Totals D_00164F50;
+extern Spoils btlReward;
+extern Unit btlUnits[];
+extern Totals btlOptions;
 extern u8 D_00161AC0[];
 extern void *D_00161AD0;
 extern void *D_00161AD4;
@@ -189,13 +189,13 @@ void func_00148CB8(void) {
     rect.y0 = w->spoils.y + 48.0f;
     x = w->spoils.x;
     rect.y1 = rect.y0 + 24.0f;
-    if (D_00165680.list[0].count != 0) {
-        for (i = 0; i < 4 && D_00165680.list[i * 2].count != 0;) {
+    if (btlReward.list[0].count != 0) {
+        for (i = 0; i < 4 && btlReward.list[i * 2].count != 0;) {
             njSetQuadTexture(i * 2, 0xFFFFFFFF);
             rect.x0 = x + 32.0f;
             rect.x1 = rect.x0 + 216.0f;
             DrawRect(&rect, SCALE);
-            if (D_00165680.list[i * 2 + 1].count == 0) {
+            if (btlReward.list[i * 2 + 1].count == 0) {
                 break;
             }
             njSetQuadTexture(i * 2 + 1, 0xFFFFFFFF);
@@ -260,28 +260,28 @@ void func_00148CB8(void) {
 
     small.y0 = w->spoils.y + 48.0f;
     x = w->spoils.x;
-    if (D_00165680.list[0].count != 0) {
-        for (i = 0; i < 4 && D_00165680.list[i * 2].count != 0;) {
-            if (D_00165680.list[i * 2].count >= 2) {
+    if (btlReward.list[0].count != 0) {
+        for (i = 0; i < 4 && btlReward.list[i * 2].count != 0;) {
+            if (btlReward.list[i * 2].count >= 2) {
                 small.uv = D_0016AC18[25];
                 small.x0 = x + 32.0f + 196.0f;
                 small.x1 = small.x0 + D_0016AC18[24].u0;
                 small.y1 = small.y0 + D_0016AC18[24].v0;
                 DrawRect(&small, SCALE);
                 small.x0 += D_0016AC18[24].u1;
-                func_0010BD78(D_00165680.list[i * 2].count, 2, &small, D_0016AC18, SCALE);
+                func_0010BD78(btlReward.list[i * 2].count, 2, &small, D_0016AC18, SCALE);
             }
-            if (D_00165680.list[i * 2 + 1].count == 0) {
+            if (btlReward.list[i * 2 + 1].count == 0) {
                 break;
             }
-            if (D_00165680.list[i * 2 + 1].count >= 2) {
+            if (btlReward.list[i * 2 + 1].count >= 2) {
                 small.uv = D_0016AC18[25];
                 small.x0 = x + 32.0f + 196.0f + 272.0f;
                 small.x1 = small.x0 + D_0016AC18[24].u0;
                 small.y1 = small.y0 + D_0016AC18[24].v0;
                 DrawRect(&small, SCALE);
                 small.x0 += 12.0f;
-                func_0010BD78(D_00165680.list[i * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
+                func_0010BD78(btlReward.list[i * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
                 small.y0 += 32.0f;
             }
             i++;
@@ -290,9 +290,9 @@ void func_00148CB8(void) {
 
     small.x0 = w->members.x + 104.0f + 92.0f;
     for (i = 0; i < 4; i++) {
-        if (D_00161B18[i].hp > 0) {
+        if (btlUnits[i].hp > 0) {
             small.y0 = w->members.y + 124.0f;
-            func_0010BD78(D_00161B18[i].unk12C, -7, &small, D_0016AC18, SCALE);
+            func_0010BD78(btlUnits[i].unk12C, -7, &small, D_0016AC18, SCALE);
             small.y0 = w->members.y + 152.0f;
             func_0010BD78(w->counters[i], -7, &small, D_0016AC18, SCALE);
             small.x0 += 112.0f;
@@ -300,13 +300,13 @@ void func_00148CB8(void) {
     }
     small.x0 = 276.0f;
     small.y0 = w->rowY;
-    func_0010BD78(D_00164F50.unk8, -5, &small, D_0016AC18, SCALE);
+    func_0010BD78(btlOptions.unk8, -5, &small, D_0016AC18, SCALE);
     small.x0 = 276.0f;
     small.y0 = w->rowY + 28.0f;
-    func_0010BD78(D_00164F50.unkC, -5, &small, D_0016AC18, SCALE);
+    func_0010BD78(btlOptions.unkC, -5, &small, D_0016AC18, SCALE);
     small.x0 = 548.0f;
     small.y0 = w->rowY;
-    func_0010BD78(D_00164F50.unk4, -7, &small, D_0016AC18, SCALE);
+    func_0010BD78(btlOptions.unk4, -7, &small, D_0016AC18, SCALE);
 
     Texture(D_00165E40);
     scale.unk8 = 0;
@@ -318,13 +318,13 @@ void func_00148CB8(void) {
     x = w->members.x;
     y = w->members.y;
     for (i = 0; i < 4; i++) {
-        unit = &D_00161B18[i];
+        unit = &btlUnits[i];
         if (unit->hp > 0) {
             step = i;
             Texture(D_00161AD4);
             njSetQuadTexture(2, 0xFFFFFFFF);
-            func_00118B08(&scale, &D_0016AF98[D_00161B18[i].data->kind], x + 104.0f + step * 112.0f, y + 24.0f - 24.0f + 24.0f, SCALE);
-            if (D_00161B18[i].bonus <= 0) {
+            func_00118B08(&scale, &D_0016AF98[btlUnits[i].data->kind], x + 104.0f + step * 112.0f, y + 24.0f - 24.0f + 24.0f, SCALE);
+            if (btlUnits[i].bonus <= 0) {
                 Texture(D_00161AD0);
                 njSetQuadTexture(i, 0xFF808080);
             } else {
@@ -359,7 +359,7 @@ void func_00148CB8(void) {
             }
             Texture(D_00161AC0);
             njSetQuadTexture(0, 0xFFF0D020);
-            count = func_0010BAF0(D_00161B18[i].unk128, digits);
+            count = func_0010BAF0(btlUnits[i].unk128, digits);
             level = w->levels[i];
             if (level > 48) {
                 scale.sy = scale.sx = 2.0f;
@@ -407,13 +407,13 @@ void func_00148CB8(void) {
     njSetQuadTexture(4, 0xFFFFFFFF);
     x = w->spoils.x;
     y = w->spoils.y;
-    if (D_00165680.list[0].count != 0) {
-        for (i = 0; i < 4 && D_00165680.list[i * 2].count != 0;) {
-            func_00118B08(&scale, &D_0016B098[gItems[D_00165680.list[i * 2].item].icon], x + 32.0f - 24.0f, y + 48.0f + i * 32.0f, SCALE);
-            if (D_00165680.list[i * 2 + 1].count == 0) {
+    if (btlReward.list[0].count != 0) {
+        for (i = 0; i < 4 && btlReward.list[i * 2].count != 0;) {
+            func_00118B08(&scale, &D_0016B098[gItems[btlReward.list[i * 2].item].icon], x + 32.0f - 24.0f, y + 48.0f + i * 32.0f, SCALE);
+            if (btlReward.list[i * 2 + 1].count == 0) {
                 break;
             }
-            func_00118B08(&scale, &D_0016B098[gItems[D_00165680.list[i * 2 + 1].item].icon], x + 32.0f - 24.0f + 272.0f, y + 48.0f + i * 32.0f, SCALE);
+            func_00118B08(&scale, &D_0016B098[gItems[btlReward.list[i * 2 + 1].item].icon], x + 32.0f - 24.0f + 272.0f, y + 48.0f + i * 32.0f, SCALE);
             i++;
         }
     }

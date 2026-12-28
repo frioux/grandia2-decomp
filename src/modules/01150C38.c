@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01150C38(s32 a0) {
     s32 v4;
@@ -21,7 +21,7 @@ void func_01150C38(s32 a0) {
         M(f32, v4, 0x14) = (M(f32, v4, 0x14) + M(f32, v4, 0x20));
         M(f32, v4, 0x18) = (M(f32, v4, 0x18) + M(f32, v4, 0x24));
         if (*(s32 *)v4 == 1) {
-            v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+            v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
             if (njSqrt((((M(f32, v4, 0x10) - M(f32, v8, 0x80)) * (M(f32, v4, 0x10) - M(f32, v8, 0x80))) + ((M(f32, v4, 0x18) - M(f32, v8, 0x88)) * (M(f32, v4, 0x18) - M(f32, v8, 0x88))))) < M(f32, v8, 0x70)) {
                 func_0011CE28(a0, v8, ((M(s32, a0, 0xa8)) + 0x8000));
                 M(f32, v4, 0x1c) = (M(f32, v4, 0x1c) * -0.25f);

@@ -31,12 +31,12 @@ extern Pad D_00161808[2];
 extern s32 D_00161890;
 extern s32 D_00161888;
 extern s32 D_0016188C;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern s32 D_00161884;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern void *D_00161870;
-extern Movie *D_00161898;
-extern u8 D_00164F50[];
+extern Movie *btlMoviePlayer;
+extern u8 btlOptions[];
 
 extern void func_00114ED8(void);
 extern void func_00126A10(void);
@@ -124,7 +124,7 @@ s32 func_00109038(void) {
             func_001361E8();
             func_00117868();
             SoundUpdate();
-            D_00161880++;
+            btlFrameCount++;
             if (D_0016188C > 0) {
                 if (--D_0016188C <= 0) {
                     D_0016188C = 0;
@@ -140,7 +140,7 @@ s32 func_00109038(void) {
         D_0016C320 -= 1.0f;
     }
     if (D_00164B48 != 2) {
-        D_00161880--;
+        btlFrameCount--;
     }
     D_0016C31C = 0;
     {
@@ -180,8 +180,8 @@ s32 func_00109038(void) {
     if (D_00161884 < 0) {
         return -1;
     }
-    if (D_00161884 != 0 || ((D_00164F50[0x53D] & 0x80) && (D_00161808[1].held & 0x30000) == 0x30000 && (D_00161808[1].pressed & 8))) {
-        if (D_00161800 == 1) {
+    if (D_00161884 != 0 || ((btlOptions[0x53D] & 0x80) && (D_00161808[1].held & 0x30000) == 0x30000 && (D_00161808[1].pressed & 8))) {
+        if (btlStartMode == 1) {
             ((void (*)(void *)) *(s32 *)func_00251F70Slot)(D_00161870);
             func_00108FA8();
             return -1;
@@ -205,18 +205,18 @@ s32 func_00109038(void) {
             return result;
         }
     }
-    if ((D_00161808[1].pressed & 8) && (D_00164F50[0x53D] & 0x80)) {
+    if ((D_00161808[1].pressed & 8) && (btlOptions[0x53D] & 0x80)) {
         if (D_00164B48 == 0) {
             D_00164B48 = 1;
         } else {
             D_00164B48 = 0;
-            if (D_00161898 != NULL) {
-                D_00161898->funcs->pause(D_00161898, 0);
+            if (btlMoviePlayer != NULL) {
+                btlMoviePlayer->funcs->pause(btlMoviePlayer, 0);
             }
         }
     } else if (D_00164B48 != 0) {
-        if (D_00161898 != NULL && D_00164B48 == 1) {
-            D_00161898->funcs->pause(D_00161898, 1);
+        if (btlMoviePlayer != NULL && D_00164B48 == 1) {
+            btlMoviePlayer->funcs->pause(btlMoviePlayer, 1);
         }
         D_00164B48 = 2;
         if (D_00161808[1].pressed & 0x200) {
@@ -227,7 +227,7 @@ s32 func_00109038(void) {
         }
     }
     if (D_00164B48 != 2) {
-        D_00161880++;
+        btlFrameCount++;
     }
     if (D_00161894 == 0) {
         if (D_00108040 & 0x200000) {

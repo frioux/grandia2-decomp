@@ -27,7 +27,7 @@ extern volatile u32 D_00108040;
 extern Pad00128328 D_00161808[];
 extern s32 D_00164B2C;
 extern s32 D_00164B38;
-extern View00128328 D_001656E8;
+extern View00128328 btlCameraShot;
 extern s32 D_00165754;
 extern s32 D_001618A0[];
 extern f32 D_00161AA4;
@@ -50,7 +50,7 @@ void func_00128328(void) {
     f32 s;
     f32 c;
 
-    switch (D_001656E8.mode & ~0xFFF) {
+    switch (btlCameraShot.mode & ~0xFFF) {
     case 0:
         D_00164B38 = 0;
         break;
@@ -64,51 +64,51 @@ void func_00128328(void) {
     speed = (D_00108040 & 0x200000) ? 2 : 1;
     if (D_00161808[1].held & 0x200) {
         if (D_00161808[1].held & 0x20000) {
-            D_001656E8.rx += speed << 7;
+            btlCameraShot.rx += speed << 7;
         } else if (D_00161808[1].held & 0x10000) {
-            D_001656E8.rx -= speed << 7;
+            btlCameraShot.rx -= speed << 7;
         }
         if (D_00161808[1].held & 0x40) {
-            D_001656E8.rz += speed << 7;
+            btlCameraShot.rz += speed << 7;
         } else if (D_00161808[1].held & 0x80) {
-            D_001656E8.rz -= speed << 7;
+            btlCameraShot.rz -= speed << 7;
         }
         if (D_00161808[1].held & 0x10) {
-            D_001656E8.eyeY += speed * 5.0f;
-            D_001656E8.atY += speed * 5.0f;
+            btlCameraShot.eyeY += speed * 5.0f;
+            btlCameraShot.atY += speed * 5.0f;
         } else if (D_00161808[1].held & 0x20) {
-            D_001656E8.eyeY -= speed * 5.0f;
-            D_001656E8.atY -= speed * 5.0f;
+            btlCameraShot.eyeY -= speed * 5.0f;
+            btlCameraShot.atY -= speed * 5.0f;
         }
-        s = njSin(STICK_ANGLE - D_001656E8.ry);
-        c = njCos(STICK_ANGLE - D_001656E8.ry);
-        D_001656E8.eyeX -= STICK_LENGTH * speed * c * 0.0625f;
-        D_001656E8.eyeZ -= STICK_LENGTH * speed * s * 0.0625f;
-        D_001656E8.atX -= STICK_LENGTH * speed * c * 0.0625f;
-        D_001656E8.atZ -= STICK_LENGTH * speed * s * 0.0625f;
+        s = njSin(STICK_ANGLE - btlCameraShot.ry);
+        c = njCos(STICK_ANGLE - btlCameraShot.ry);
+        btlCameraShot.eyeX -= STICK_LENGTH * speed * c * 0.0625f;
+        btlCameraShot.eyeZ -= STICK_LENGTH * speed * s * 0.0625f;
+        btlCameraShot.atX -= STICK_LENGTH * speed * c * 0.0625f;
+        btlCameraShot.atZ -= STICK_LENGTH * speed * s * 0.0625f;
     } else if (D_00161808[1].held & 4) {
         if (D_00108040 & 0x10000) {
             if (D_00161808[1].held & 0x20) {
-                D_001656E8.lens += speed << 7;
+                btlCameraShot.lens += speed << 7;
             } else if (D_00161808[1].held & 0x10) {
-                D_001656E8.lens -= speed << 7;
+                btlCameraShot.lens -= speed << 7;
             }
-            D_00165754 = D_001656E8.lens;
-            D_001656E8.unk40 = func_00125A78();
-            func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - D_001656E8.distance + D_001656E8.distance * func_00125A78());
+            D_00165754 = btlCameraShot.lens;
+            btlCameraShot.unk40 = func_00125A78();
+            func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - btlCameraShot.distance + btlCameraShot.distance * func_00125A78());
             D_0016189C = 1;
         }
     } else {
         if (D_00161808[1].held & 0x20000) {
-            D_001656E8.ry += speed << 7;
+            btlCameraShot.ry += speed << 7;
         } else if (D_00161808[1].held & 0x10000) {
-            D_001656E8.ry -= speed << 7;
+            btlCameraShot.ry -= speed << 7;
         }
         if (D_00108040 & 0x10000) {
             if (D_00161808[1].held & 0x20) {
-                D_001656E8.distance += speed * 10.0f;
+                btlCameraShot.distance += speed * 10.0f;
             } else if (D_00161808[1].held & 0x10) {
-                D_001656E8.distance -= speed * 10.0f;
+                btlCameraShot.distance -= speed * 10.0f;
             }
         }
     }
@@ -142,40 +142,40 @@ void func_00128328(void) {
                 }
                 break;
             case 1:
-                D_001656E8.eyeX += step * 10.0f;
+                btlCameraShot.eyeX += step * 10.0f;
                 break;
             case 2:
-                D_001656E8.eyeY += step * 10.0f;
+                btlCameraShot.eyeY += step * 10.0f;
                 break;
             case 3:
-                D_001656E8.eyeZ += step * 10.0f;
+                btlCameraShot.eyeZ += step * 10.0f;
                 break;
             case 4:
-                D_001656E8.atX += step * 10.0f;
+                btlCameraShot.atX += step * 10.0f;
                 break;
             case 5:
-                D_001656E8.atY += step * 10.0f;
+                btlCameraShot.atY += step * 10.0f;
                 break;
             case 6:
-                D_001656E8.atZ += step * 10.0f;
+                btlCameraShot.atZ += step * 10.0f;
                 break;
             case 7:
-                D_001656E8.rx += step * 256.0f;
+                btlCameraShot.rx += step * 256.0f;
                 break;
             case 8:
-                D_001656E8.ry += step * 256.0f;
+                btlCameraShot.ry += step * 256.0f;
                 break;
             case 9:
-                D_001656E8.rz += step * 256.0f;
+                btlCameraShot.rz += step * 256.0f;
                 break;
             case 10:
-                D_001656E8.distance += step * 10.0f;
+                btlCameraShot.distance += step * 10.0f;
                 break;
             case 11:
-                D_001656E8.lens += step * 256.0f;
-                D_00165754 = D_001656E8.lens;
-                D_001656E8.unk40 = func_00125A78();
-                func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - D_001656E8.distance + D_001656E8.distance * func_00125A78());
+                btlCameraShot.lens += step * 256.0f;
+                D_00165754 = btlCameraShot.lens;
+                btlCameraShot.unk40 = func_00125A78();
+                func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - btlCameraShot.distance + btlCameraShot.distance * func_00125A78());
                 D_0016189C = 1;
                 break;
             }
@@ -192,30 +192,30 @@ void func_00128328(void) {
         } else {
             COLOUR(0xFFC0C0C0);
         }
-        PRINT(0x3000A, STR_00167A80, D_001656E8.eyeX);
-        PRINT(0x3000B, STR_00167A90, D_001656E8.eyeY);
-        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, STR_00167AA0, D_001656E8.eyeZ);
+        PRINT(0x3000A, STR_00167A80, btlCameraShot.eyeX);
+        PRINT(0x3000B, STR_00167A90, btlCameraShot.eyeY);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, STR_00167AA0, btlCameraShot.eyeZ);
         if (D_00164B38 == 0) {
             PRINT(0x30009, STR_00167AB0);
             COLOUR(0xFF808080);
         } else {
             COLOUR(0xFFC0C0C0);
         }
-        PRINT(0x3000D, STR_00167AC0, D_001656E8.atX);
-        PRINT(0x3000E, STR_00167A90, D_001656E8.atY);
-        PRINT(0x3000F, STR_00167AA0, D_001656E8.atZ);
+        PRINT(0x3000D, STR_00167AC0, btlCameraShot.atX);
+        PRINT(0x3000E, STR_00167A90, btlCameraShot.atY);
+        PRINT(0x3000F, STR_00167AA0, btlCameraShot.atZ);
         if (D_00164B38 == 2) {
             PRINT(0x30009, STR_00167AD0);
             COLOUR(0xFF808080);
         } else {
             COLOUR(0xFFC0C0C0);
         }
-        PRINT(0x17000A, STR_00167AE0, D_001656E8.rx & 0xFFFFF);
-        PRINT(0x17000B, STR_00167AF0, D_001656E8.ry & 0xFFFFF);
-        PRINT(0x17000D, STR_00167B00, D_001656E8.distance);
+        PRINT(0x17000A, STR_00167AE0, btlCameraShot.rx & 0xFFFFF);
+        PRINT(0x17000B, STR_00167AF0, btlCameraShot.ry & 0xFFFFF);
+        PRINT(0x17000D, STR_00167B00, btlCameraShot.distance);
         COLOUR(0xFFC0C0C0);
-        PRINT(0x17000C, STR_00167B10, D_001656E8.rz & 0xFFFFF);
-        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000E, STR_00167B20, D_001656E8.lens);
+        PRINT(0x17000C, STR_00167B10, btlCameraShot.rz & 0xFFFFF);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000E, STR_00167B20, btlCameraShot.lens);
         if (D_0016D770 == func_00125DE0) {
             PRINT(0x30010, STR_00167B30);
             PRINT(0x30011, STR_00167B40, (*(f32 **)0x1020A4)[0], (*(f32 **)0x1020A4)[1], (*(f32 **)0x1020A4)[2]);
@@ -223,13 +223,13 @@ void func_00128328(void) {
     }
     switch (D_00164B38) {
     case 0:
-        D_001656E8.mode = D_001656E8.mode & 0xFFF;
+        btlCameraShot.mode = btlCameraShot.mode & 0xFFF;
         break;
     case 1:
-        D_001656E8.mode = (D_001656E8.mode & 0xFFF) | 0x1000;
+        btlCameraShot.mode = (btlCameraShot.mode & 0xFFF) | 0x1000;
         break;
     case 2:
-        D_001656E8.mode = (D_001656E8.mode & 0xFFF) | 0x2000;
+        btlCameraShot.mode = (btlCameraShot.mode & 0xFFF) | 0x2000;
         break;
     }
 }

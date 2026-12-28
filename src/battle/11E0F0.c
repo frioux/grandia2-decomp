@@ -38,7 +38,7 @@ typedef struct {
     Stats11E120 stats;
 } Unit11E120;
 
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern void func_0011CB08(Reaction11E120 *);
 extern void func_0011C9A8(BattleUnit *, s32, s32, f32);
 extern void func_00137438(s32, BattleUnit *);
@@ -52,7 +52,7 @@ void UnitHitReaction(BattleUnit *unit, s32 facing, s32 flags, f32 power) {
     if (stats->hp <= 0) {
         return;
     }
-    if (unit->id == D_00165648) {
+    if (unit->id == btlActingUnit) {
         return;
     }
     if (!(flags & 4)) {

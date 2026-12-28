@@ -70,7 +70,7 @@ typedef struct {
     u8 area[0x20];
 } Range0012B768;
 
-extern View0012B768 D_001656E8;
+extern View0012B768 btlCameraShot;
 extern s32 func_00123278(void *, s32);
 extern void func_0012B660(s32, Node *);
 
@@ -81,11 +81,11 @@ void func_0012B768(Node *part, Range0012B768 *range) {
     s32 distance;
     s32 rise;
 
-    angle = ((s32)(atan2f(D_001656E8.toX, D_001656E8.toZ) * 65536.0 / 6.283184) - range->angle) & 0xFFFF;
+    angle = ((s32)(atan2f(btlCameraShot.toX, btlCameraShot.toZ) * 65536.0 / 6.283184) - range->angle) & 0xFFFF;
     if (angle <= range->spread) {
-        distance = (s32)(atan2f(njSqrt(D_001656E8.toX * D_001656E8.toX + D_001656E8.toZ * D_001656E8.toZ), D_001656E8.toY) * 65536.0 / 6.283184);
+        distance = (s32)(atan2f(njSqrt(btlCameraShot.toX * btlCameraShot.toX + btlCameraShot.toZ * btlCameraShot.toZ), btlCameraShot.toY) * 65536.0 / 6.283184);
         if (distance >= range->height) {
-            rise = (s32)(atan2f(D_001656E8.toX - D_001656E8.x, D_001656E8.toZ - D_001656E8.z) * 65536.0 / 6.283184);
+            rise = (s32)(atan2f(btlCameraShot.toX - btlCameraShot.x, btlCameraShot.toZ - btlCameraShot.z) * 65536.0 / 6.283184);
             if (((rise - (range->angle + range->spread / 2) + 0x2800) & 0xFFFF) <= 0x5000) {
                 goto next;
             }

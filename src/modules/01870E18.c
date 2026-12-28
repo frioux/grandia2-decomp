@@ -1,7 +1,7 @@
 #include "common.h"
 #include "btl_slots.h"
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108330[];
 
 void func_01870E18(s32 a0, s32 a1) {
@@ -10,42 +10,42 @@ void func_01870E18(s32 a0, s32 a1) {
         njPushMatrixEx();
         njSetMatrix(0, ((*(s32 *)D_00108330) + 64));
         DrawViewSet(0);
-        func_00122150(((*(s32 *)D_001082F8) + 0x10cc), ((*(s32 *)D_001082F8) + 0x104c));
+        func_00122150(((*(s32 *)btlUnitsPtr) + 0x10cc), ((*(s32 *)btlUnitsPtr) + 0x104c));
         njPopMatrixEx();
         break;
     case 24:
         njPushMatrixEx();
         njSetMatrix(0, ((*(s32 *)D_00108330) + 64));
         DrawViewSet(0);
-        func_00122150(((*(s32 *)D_001082F8) + 0x9d0), ((*(s32 *)D_001082F8) + 0x950));
+        func_00122150(((*(s32 *)btlUnitsPtr) + 0x9d0), ((*(s32 *)btlUnitsPtr) + 0x950));
         njPopMatrixEx();
         break;
     case 50:
         njPushMatrixEx();
         njSetMatrix(0, ((*(s32 *)D_00108330) + 64));
         DrawViewSet(0);
-        func_00122150(((*(s32 *)D_001082F8) + 0xc24), ((*(s32 *)D_001082F8) + 0xba4));
+        func_00122150(((*(s32 *)btlUnitsPtr) + 0xc24), ((*(s32 *)btlUnitsPtr) + 0xba4));
         njPopMatrixEx();
         break;
     case 52:
         njPushMatrixEx();
         njSetMatrix(0, ((*(s32 *)D_00108330) + 64));
         DrawViewSet(0);
-        func_00122150(((*(s32 *)D_001082F8) + 0x9d0), ((*(s32 *)D_001082F8) + 0x950));
+        func_00122150(((*(s32 *)btlUnitsPtr) + 0x9d0), ((*(s32 *)btlUnitsPtr) + 0x950));
         njPopMatrixEx();
         break;
     case 54:
         njPushMatrixEx();
         njSetMatrix(0, ((*(s32 *)D_00108330) + 64));
         DrawViewSet(0);
-        func_00122150(((*(s32 *)D_001082F8) + 0xe78), ((*(s32 *)D_001082F8) + 0xdf8));
+        func_00122150(((*(s32 *)btlUnitsPtr) + 0xe78), ((*(s32 *)btlUnitsPtr) + 0xdf8));
         njPopMatrixEx();
         break;
     case 56:
         njPushMatrixEx();
         njSetMatrix(0, ((*(s32 *)D_00108330) + 64));
         DrawViewSet(0);
-        func_00122150(((*(s32 *)D_001082F8) + 0x9d0), ((*(s32 *)D_001082F8) + 0x950));
+        func_00122150(((*(s32 *)btlUnitsPtr) + 0x9d0), ((*(s32 *)btlUnitsPtr) + 0x950));
         njPopMatrixEx();
         break;
     }

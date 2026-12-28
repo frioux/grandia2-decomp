@@ -9,9 +9,9 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_01481EA0(s32, f32, s32);
 extern s32 func_014844F8(f32);
 void func_014806B0(s32 a0, s32 a1)
@@ -29,7 +29,7 @@ void func_014806B0(s32 a0, s32 a1)
   s32 v6C;
   f32 v70;
   v64 = 0;
-  v60 = *((s32 *) (*((s32 *) D_00108338)));
+  v60 = *((s32 *) (*((s32 *) btlUnitMaskPtr)));
   while (v60)
   {
     if (v60 & 1)
@@ -45,8 +45,8 @@ void func_014806B0(s32 a0, s32 a1)
     s32 v;
   } *) a0)->v = (1 << v64) - 1;
   v64 = func_014844F8(((v64 >= 0) ? ((f32) v64) : (((f32) ((v64 & 1) | (((u32) v64) >> 1))) * 2.0f)) * (((f32) syRand()) / 32768.0f));
-  v60 = *((s32 *) (*((s32 *) D_00108338)));
-  v8 = *((s32 *) D_001082F8);
+  v60 = *((s32 *) (*((s32 *) btlUnitMaskPtr)));
+  v8 = *((s32 *) btlUnitsPtr);
   for (;;)
   {
     if (v60 & 1)
@@ -80,28 +80,28 @@ void func_014806B0(s32 a0, s32 a1)
   {
     u8 pad[0x20];
     f32 v;
-  } *) (*((s32 *) D_00108314)))->v, ((struct 
+  } *) (*((s32 *) btlCameraShotPtr)))->v, ((struct 
   {
     u8 pad[0x24];
     f32 v;
-  } *) (*((s32 *) D_00108314)))->v, ((struct 
+  } *) (*((s32 *) btlCameraShotPtr)))->v, ((struct 
   {
     u8 pad[0x28];
     f32 v;
-  } *) (*((s32 *) D_00108314)))->v);
+  } *) (*((s32 *) btlCameraShotPtr)))->v);
   njRotateXYZ((u8 *) v20, ((struct 
   {
     u8 pad[0x2c];
     s32 v;
-  } *) (*((s32 *) D_00108314)))->v, ((struct 
+  } *) (*((s32 *) btlCameraShotPtr)))->v, ((struct 
   {
     u8 pad[0x30];
     s32 v;
-  } *) (*((s32 *) D_00108314)))->v, ((struct 
+  } *) (*((s32 *) btlCameraShotPtr)))->v, ((struct 
   {
     u8 pad[0x34];
     s32 v;
-  } *) (*((s32 *) D_00108314)))->v);
+  } *) (*((s32 *) btlCameraShotPtr)))->v);
   njRotateZ((u8 *) v20, (s32) ((((f32) syRand()) / 32768.0f) * 65536.0f));
   v10 = ((((f32) syRand()) / 32768.0f) * 3e+02f) + 1.8e+02f;
   v14 = 0;

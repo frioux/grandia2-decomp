@@ -81,14 +81,14 @@ typedef struct  {
     s32 unk8;
     s32 unkC;
 } Gauge0010A540;
-extern Unit0010A540 D_00161B18[];
+extern Unit0010A540 btlUnits[];
 extern Party0010A540 *D_00161804;
 extern s8 D_00164F74[];
 extern s32 D_00164AD8[4];
 extern s32 D_00165640;
-extern Spoils0010A540 D_00165680;
+extern Spoils0010A540 btlReward;
 extern Gauge0010A540 D_001656D0;
-extern Save0010A540 D_00164F50;
+extern Save0010A540 btlOptions;
 extern void func_0010A8F0(void);
 
 void func_0010A540(void) {
@@ -98,22 +98,22 @@ void func_0010A540(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {
-        if (D_00161B18[i].state > 0) {
-            member = D_00161B18[i].kind->member;
-            member->hp = D_00161B18[i].hp;
-            member->stat22 = D_00161B18[i].stat22;
-            member->stat26 = D_00161B18[i].stat26;
-            member->stat40[0] = D_00161B18[i].stat160;
-            member->stat40[1] = D_00161B18[i].stat164;
-            member->stat40[2] = D_00161B18[i].stat168;
-            member->stat40[3] = D_00161B18[i].stat16C;
-            member->stat40[4] = D_00161B18[i].stat170;
-            member->stat40[5] = D_00161B18[i].stat174;
-            member->state = D_00161B18[i].status & (~0xE);
-            member->special = D_00161B18[i].special;
+        if (btlUnits[i].state > 0) {
+            member = btlUnits[i].kind->member;
+            member->hp = btlUnits[i].hp;
+            member->stat22 = btlUnits[i].stat22;
+            member->stat26 = btlUnits[i].stat26;
+            member->stat40[0] = btlUnits[i].stat160;
+            member->stat40[1] = btlUnits[i].stat164;
+            member->stat40[2] = btlUnits[i].stat168;
+            member->stat40[3] = btlUnits[i].stat16C;
+            member->stat40[4] = btlUnits[i].stat170;
+            member->stat40[5] = btlUnits[i].stat174;
+            member->state = btlUnits[i].status & (~0xE);
+            member->special = btlUnits[i].special;
         }
     }
-    for (i = 4, unit = &D_00161B18[4]; i < 12; i++, unit++) {
+    for (i = 4, unit = &btlUnits[4]; i < 12; i++, unit++) {
         if (unit->state == 1) {
             id = unit->kind->id;
             for (j = 0; j < D_00161804->quotaCount; j++) {
@@ -140,29 +140,29 @@ void func_0010A540(void) {
         }
     }
     if (D_00165640 == 2) {
-        for (i = 0; (i < 8) && (D_00165680.drops[i].count != 0); i++) {
+        for (i = 0; (i < 8) && (btlReward.drops[i].count != 0); i++) {
             do {
             }
             while (0);
-            *(&D_00164F50.items[D_00165680.drops[i].item]) += D_00165680.drops[i].count;
-            if ((*(&D_00164F50.items[D_00165680.drops[i].item])) < 0) {
-                *(&D_00164F50.items[D_00165680.drops[i].item]) = 0;
+            *(&btlOptions.items[btlReward.drops[i].item]) += btlReward.drops[i].count;
+            if ((*(&btlOptions.items[btlReward.drops[i].item])) < 0) {
+                *(&btlOptions.items[btlReward.drops[i].item]) = 0;
             } else
-                if ((*(&D_00164F50.items[D_00165680.drops[i].item])) > 99) {
-                *(&D_00164F50.items[D_00165680.drops[i].item]) = 99;
+                if ((*(&btlOptions.items[btlReward.drops[i].item])) > 99) {
+                *(&btlOptions.items[btlReward.drops[i].item]) = 99;
             }
             ;
         }
     }
     if ((D_001656D0.unk8 > 0) || (D_001656D0.unkC != 0)) {
         do {
-            D_00164F50.gauge = 0;
+            btlOptions.gauge = 0;
         }
         while (0);
     } else {
-        D_00164F50.gauge = D_001656D0.gauge;
+        btlOptions.gauge = D_001656D0.gauge;
     }
-    *D_00161804->save = D_00164F50;
+    *D_00161804->save = btlOptions;
     if (D_00165640 == 2) {
         func_0010A8F0();
     }

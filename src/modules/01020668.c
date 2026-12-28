@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01020200(s32);
 extern s32 func_010205B0(s32);
 extern s32 func_01020F38();
@@ -56,7 +56,7 @@ void func_01020668(s32 a0) {
     case 1:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0xa8) = ((s32)((((double)(atan2f((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x80) - M(f32, a0, 0x80)), (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x88) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
+            M(s32, a0, 0xa8) = ((s32)((((double)(atan2f((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x80) - M(f32, a0, 0x80)), (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x88) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
             SePlayHeld(0x213, 0);
             M(s32, a0, 0x28) = M(s32, v4, 0x4);
             M(s32, a0, 0x2c) = 0;

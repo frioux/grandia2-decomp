@@ -2,7 +2,7 @@
 
 extern void FxTraceUnitUpdate(s32, s32 *);
 extern void FxTraceSparkUpdate();
-extern s32 D_00161B18;
+extern s32 btlUnits;
 extern s32 D_16F2B8;
 
 void FxTraceUpdate(void) {
@@ -13,7 +13,7 @@ void FxTraceUpdate(void) {
 
     var_s2 = &D_16F2B8;
     var_s1 = 0xB;
-    var_s0 = &D_00161B18;
+    var_s0 = &btlUnits;
     do {
         if (*(s32 *)((u8 *)(var_s0) + 0x48) >= 2) {
             temp_a0 = *var_s2;

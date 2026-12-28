@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 extern s32 func_01730608(s32, s32);
 extern s32 func_017308A0(s32);
 extern s32 func_017310C8();
@@ -21,7 +21,7 @@ void func_01730910(s32 a0) {
     v4 = M(s32, a0, 0x14);
     switch (M(s32, a0, 0x8)) {
     case 0:
-        M(s32, *(s32 *)D_00108314, 0x10) = a0;
+        M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
         CameraStart(0, 120, 0, func_01731200);
         *(s32 *)v4 = 1;
         M(s32, a0, 0xc) = 0;

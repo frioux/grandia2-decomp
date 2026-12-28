@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 extern u8 D_01247D90[];
 
 void func_01245840(s32 a0) {
@@ -135,9 +135,9 @@ void func_01245840(s32 a0) {
             v120 = (M(f32, vC8, 0x8) + (M(f32, vC8, 0x14) * vCC));
             v124 = (M(f32, vC8, 0xc) + (M(f32, vC8, 0x18) * vCC));
             v128 = (M(f32, vC8, 0x10) + (M(f32, vC8, 0x1c) * vCC));
-            v110[0] = (v120 - M(f32, *(s32 *)D_00108314, 0x20));
-            v110[1] = (v124 - M(f32, *(s32 *)D_00108314, 0x24));
-            v110[2] = (v128 - M(f32, *(s32 *)D_00108314, 0x28));
+            v110[0] = (v120 - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+            v110[1] = (v124 - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+            v110[2] = (v128 - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
             njUnitVector(((u8 *)v110));
             vCC = ((M(f32, vC8, 0x20) + 1.0f) * 128.0f);
             v100 = ((M(s32, vC8, 0x4)) >> 1);

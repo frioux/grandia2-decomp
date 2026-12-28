@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_01A07B6C[];
 extern s32 func_01A05738();
 
@@ -19,10 +19,10 @@ void func_01A050B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 38) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 70) {
-        v18 = ((*(s32 *)D_001082F8) + ((*(s32 *)(M(s32, v10, 0x11c))) * 0x254));
+        v18 = ((*(s32 *)btlUnitsPtr) + ((*(s32 *)(M(s32, v10, 0x11c))) * 0x254));
         func_00256AE8(a0, 1);
         func_0010D370(0, 7, 0.0f);
-        CameraStart(0, 0, (((M(s32, v18, 0x58)) * 0x254) + (*(s32 *)D_001082F8)), func_01A05738);
+        CameraStart(0, 0, (((M(s32, v18, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), func_01A05738);
     } else if (a1 == 220) {
         PanelSetValue(4, 16, 1);
         func_001332E0(1);

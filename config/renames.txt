@@ -206,7 +206,6 @@ all D_00401AC8 __CTOR_LIST__ what the donor tree's code calls it at the same pla
 all D_00401AD8 errno what the donor tree's code calls it at the same places of 5 paired functions
 all D_00401E20 sndBgmChannels what the donor tree's code calls it at the same places of 2 paired functions
 all D_004096F0 threadGp what the donor tree's code calls it at the same places of 2 paired functions
-all D_00B322A8 btlUnits what the donor tree's code calls it at the same places of 2 paired functions
 all D_00DBD000 sysIopRpcSendData what the donor tree's code calls it at the same places of 1 paired function
 all D_00DBD080 sndIopStatusRecvData what the donor tree's code calls it at the same places of 2 paired functions
 all D_00DBD0C0 sndIopCmdDmaDesc what the donor tree's code calls it at the same places of 1 paired function
@@ -852,3 +851,37 @@ battle D_0010824C ArchiveReadSlot the slot of the battle table that calls Archiv
 battle D_001082E4 gItemsPtr the slot of the battle table that holds the address of gItems (ExportTableInit)
 battle D_001082EC gPartyMovesPtr the slot of the battle table that holds the address of gPartyMoves (ExportTableInit)
 battle D_0010836C gSpecialBattlePtr the slot of the battle table that holds the address of gSpecialBattle (ExportTableInit)
+battle D_00161B18 btlUnits the twelve fighters of 0x254 bytes each (BattleUnit), the party first
+battle D_00163708 btlParty the four party records of 0xE0 bytes that BattleLoad passes to the character modules (docs/battle-modules.md)
+battle D_00163A88 btlEnemies the enemy records BattleLoad passes to the enemy modules (docs/battle-modules.md)
+battle D_001656E8 btlCameraShot the camera director, a CameraShot
+battle D_0016D768 btlCamera the camera move in progress, a BattleCamera
+battle D_00164EC8 btlUnitMask bit i is set while unit i is in the fight (likely)
+battle D_00165648 btlActingUnit the index of the unit taking its turn, 12 for none
+battle D_00161874 btlReadBuffer the buffer the last ArchiveReadAsync read into (docs/battle-voice.md)
+battle D_00161B14 btlMoveVoices the table of lines said with a move, by actor and move (docs/battle-voice.md)
+battle D_00161880 btlFrameCount counts up and drives the battle's blinking and waving effects
+battle D_0016187C btlVblankCount the interrupt handler func_001087F0 increments it
+battle D_00164F50 btlOptions option bits the debug menu sets
+battle D_00161898 btlMoviePlayer the player of the battle's movie, stopped with movStop
+battle D_0016564C btlAverageSpeed the mean of the units' speeds, the divisor of their pace
+battle D_00165680 btlReward the experience, gold, coins and bonus won, summed over the beaten enemies
+battle D_00161800 btlStartMode what the battle was entered with
+battle D_001664F8 btlCharacterBanks the bank numbers of the characters' sound banks (docs/battle-voice.md)
+battle D_00170910 btlEffects the effect records, one per running effect module (docs/battle-modules.md)
+battle D_001082DC btlVblankCountPtr the slot of the battle table that holds the address of btlVblankCount (ExportTableInit)
+battle D_001082E0 btlFrameCountPtr the slot of the battle table that holds the address of btlFrameCount (ExportTableInit)
+battle D_001082F0 btlOptionsPtr the slot of the battle table that holds the address of btlOptions (ExportTableInit)
+battle D_001082F8 btlUnitsPtr the slot of the battle table that holds the address of btlUnits (ExportTableInit)
+battle D_00108304 btlPartyPtr the slot of the battle table that holds the address of btlParty (ExportTableInit)
+battle D_00108308 btlEnemiesPtr the slot of the battle table that holds the address of btlEnemies (ExportTableInit)
+battle D_00108314 btlCameraShotPtr the slot of the battle table that holds the address of btlCameraShot (ExportTableInit)
+battle D_00108318 btlMoviePlayerPtr the slot of the battle table that holds the address of btlMoviePlayer (ExportTableInit)
+battle D_00108320 btlAverageSpeedPtr the slot of the battle table that holds the address of btlAverageSpeed (ExportTableInit)
+battle D_00108338 btlUnitMaskPtr the slot of the battle table that holds the address of btlUnitMask (ExportTableInit)
+battle D_0010833C btlActingUnitPtr the slot of the battle table that holds the address of btlActingUnit (ExportTableInit)
+battle D_00108350 btlStartModePtr the slot of the battle table that holds the address of btlStartMode (ExportTableInit)
+battle D_0010835C btlRewardPtr the slot of the battle table that holds the address of btlReward (ExportTableInit)
+battle D_00108384 btlReadBufferPtr the slot of the battle table that holds the address of btlReadBuffer (ExportTableInit)
+battle D_001083A0 btlMoveVoicesPtr the slot of the battle table that holds the address of btlMoveVoices (ExportTableInit)
+all D_00B322A8 sysHeapNodes the 0x578 nodes (HeapNode) of the main memory heap (include/draw_heap.h)

@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_01041CB0(s32 a0) {
     s32 v4;
@@ -12,6 +12,6 @@ void func_01041CB0(s32 a0) {
     BattleFree(M(s32, v4, 0x8));
     BattleFree(*(s32 *)v4);
     BattleFree(M(s32, v4, 0x4));
-    BattleFree(*(s32 *)(*(s32 *)D_00108384));
+    BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
     BattleFree(M(s32, a0, 0x118));
 }

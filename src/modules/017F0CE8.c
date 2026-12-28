@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082E0[];
+extern u8 btlFrameCountPtr[];
 extern s32 func_017F41A0(s32);
 
 void func_017F0CE8(s32 a0) {
@@ -36,7 +36,7 @@ void func_017F0CE8(s32 a0) {
         func_002578B0(0.0f, -0.3f, -0.8f);
         njCnkSetEasyMultiLightSwitch(1, 1);
         njCnkSetEasyMultiLightColor(2, 0.35f, 0.3f, 0.5f);
-        func_00257740(2, (M(f32, M(s32, v20, 0x8), 0x8) + (njSin((((*(s32 *)(*(s32 *)D_001082E0)) & 127) * 0x200)) * 384.0f)), 3.2e+02f, (M(f32, M(s32, v20, 0x8), 0x10) + (njCos((((*(s32 *)(*(s32 *)D_001082E0)) & 127) * 0x200)) * 384.0f)));
+        func_00257740(2, (M(f32, M(s32, v20, 0x8), 0x8) + (njSin((((*(s32 *)(*(s32 *)btlFrameCountPtr)) & 127) * 0x200)) * 384.0f)), 3.2e+02f, (M(f32, M(s32, v20, 0x8), 0x10) + (njCos((((*(s32 *)(*(s32 *)btlFrameCountPtr)) & 127) * 0x200)) * 384.0f)));
         func_002577A8(2, 64.0f, 768.0f);
         njCnkSetEasyMultiLightSwitch(2, 1);
         njCnkSetEasyMultiAmbient(0.4f, 0.4f, 0.4f);

@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010833C[];
+extern u8 btlActingUnitPtr[];
 extern u8 D_00108374[];
 extern s32 func_01A41C88(s32);
 extern s32 func_01A42038(s32);
@@ -35,7 +35,7 @@ void func_01A420F0(s32 a0) {
                 v10 = (v10 + 32);
             }
             func_0011A370(a0);
-            *(s32 *)(*(s32 *)D_0010833C) = *(s32 *)a0;
+            *(s32 *)(*(s32 *)btlActingUnitPtr) = *(s32 *)a0;
             M(s32, a0, 0x58) = 0;
             CameraStart(3, 0x100, a0, 0);
             SoundSetVolume(126, 128, 240);

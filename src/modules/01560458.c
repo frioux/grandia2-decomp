@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_015600C8(s32, s32);
 extern s32 func_01560360(s32);
 extern s32 func_015609D8();
@@ -40,11 +40,11 @@ void func_01560458(s32 a0) {
         M(s32, M(s32, a0, 0x18), 0x54) = 0;
         SePlayHeld(0x5eb, 0);
         SePlayHeld(0x5ec, 0);
-        vC = *(s32 *)D_001082F8;
+        vC = *(s32 *)btlUnitsPtr;
         v10 = 0;
         v8 = 1;
         while ((u32)v8 < 0x1000) {
-            if ((*(s32 *)(*(s32 *)D_00108338)) & v8) {
+            if ((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v8) {
                 func_01560A60(v4, *(s32 *)vC, v10);
                 v10 = ((s32)(((f32)v10) + (((((f32)syRand()) / 32768.0f) * 12.0f) + 12.0f)));
             }

@@ -17,7 +17,7 @@ void func_0012A790(f32 x, f32 z, f32 scale) {
     s32 i;
 
     func_0010AF20((u32 **)&shape, 4);
-    for (i = 0, unit = D_00161B18; i < 12; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 12; i++, unit++) {
         if (unit->state >= 2) {
             if (i < 4) {
                 shape.colours[0] = shape.colours[1] = shape.colours[2] = shape.colours[3] = 0xC000F000;

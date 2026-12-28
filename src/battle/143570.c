@@ -31,8 +31,8 @@ typedef struct {
 } Pad;
 
 extern Menu *D_00170420;
-extern Actor D_00161B18[];
-extern Flags D_00164F50;
+extern Actor btlUnits[];
+extern Flags btlOptions;
 extern Pad D_00161808;
 extern void BattleFree(void *);
 extern s32 SePlay(s32, s32);
@@ -44,16 +44,16 @@ s32 func_00143570(void) {
     if (menu->state == 0xFF) {
         if (menu->result == 1) {
             for (i = 0; i < 4; i++) {
-                D_00161B18[i].behaviour = menu->values[i];
+                btlUnits[i].behaviour = menu->values[i];
             }
-            D_00164F50.options = menu->values[4];
+            btlOptions.options = menu->values[4];
             for (i = 0; i < 5; i++) {
                 if (menu->values[i] != 0) {
                     break;
                 }
             }
             if (i < 5) {
-                D_00164F50.options |= 0x10;
+                btlOptions.options |= 0x10;
             }
         }
         BattleFree(menu);

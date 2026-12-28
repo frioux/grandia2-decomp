@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_010E1E48(s32);
 extern s32 func_010E2000(s32);
@@ -24,7 +24,7 @@ void func_010E1758(s32 a0) {
     f32 v20[4];
     v4 = M(s32, a0, 0x118);
     v8 = M(s32, a0, 0x120);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     switch (M(s32, a0, 0x50)) {
     case 0:
         switch (M(s32, a0, 0x54)) {
@@ -88,10 +88,10 @@ void func_010E1758(s32 a0) {
         }
         break;
     case 3:
-        v14 = ((*(s32 *)D_001082F8) + 0x199c);
+        v14 = ((*(s32 *)btlUnitsPtr) + 0x199c);
         v10 = 0x800;
         while (v10) {
-            if (!(!((*(s32 *)(*(s32 *)D_00108338)) & v10) || (M(s32, v14, 0x48) != 127))) break;
+            if (!(!((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v10) || (M(s32, v14, 0x48) != 127))) break;
             v10 = ((u32)v10 >> 1);
             v14 = (v14 - 0x254);
         }

@@ -3,9 +3,9 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_01531CB8(s32 a0) {
     s32 v4;
@@ -76,17 +76,17 @@ void func_01531CB8(s32 a0) {
     f32 v130[4];
     v4 = M(s32, a0, 0x14);
     njFogDisable();
-    v84 = *(s32 *)(*(s32 *)D_00108338);
+    v84 = *(s32 *)(*(s32 *)btlUnitMaskPtr);
     v8C = (v4 + 76);
     while (v84) {
         if (v84 & 1) {
             v88 = (s32 *)v8C - (s32 *)(v4 + 76);
             v80 = UnitPartPosition(v88, 1);
-            v70[0] = (M(f32, *(s32 *)D_00108314, 0x20) - *(f32 *)v80);
+            v70[0] = (M(f32, *(s32 *)btlCameraShotPtr, 0x20) - *(f32 *)v80);
             *(s32 *)&v70[1] = 0;
-            v70[2] = (M(f32, *(s32 *)D_00108314, 0x28) - M(f32, v80, 0x8));
+            v70[2] = (M(f32, *(s32 *)btlCameraShotPtr, 0x28) - M(f32, v80, 0x8));
             njUnitVector(((u8 *)v70));
-            func_00121A68(*(s32 *)v8C, (*(f32 *)v80 + ((v70[0] * M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v88]), 0x70)) * 2.0f)), func_00118738(v88), (M(f32, v80, 0x8) + ((v70[2] * M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v88]), 0x70)) * 2.0f)));
+            func_00121A68(*(s32 *)v8C, (*(f32 *)v80 + ((v70[0] * M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v88]), 0x70)) * 2.0f)), func_00118738(v88), (M(f32, v80, 0x8) + ((v70[2] * M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v88]), 0x70)) * 2.0f)));
         }
         v84 = ((u32)v84 >> 1);
         v8C = (v8C + 4);

@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01004590(s32);
 extern s32 func_01004C70();
 extern s32 func_01004EB0();
@@ -18,10 +18,10 @@ void func_01003618(s32 a0) {
     s32 v10;
     v4 = M(s32, a0, 0x118);
     v8 = (v4 + 0x12c);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     if (*(s32 *)v8 <= 0) return;
     if (!((!(M(s32, vC, 0x4)) || ((M(s32, vC, 0x64)) & 2)) || ((M(s32, vC, 0x60)) & 4))) {
-        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, vC, 0x4)]);
+        vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, vC, 0x4)]);
     }
     switch (*(s32 *)v8) {
     case 1:
@@ -76,13 +76,13 @@ void func_01003618(s32 a0) {
             M(f32, v8, 0x18) = (M(f32, v8, 0x18) - 1.0f);
             if (M(f32, v8, 0x18) < -1e+01f) {
                 func_01004590(a0);
-                UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), (((M(s32, v8, 0x1c)) + 0x8000) & 0xffff), 0.0f, 2);
+                UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), (((M(s32, v8, 0x1c)) + 0x8000) & 0xffff), 0.0f, 2);
                 M(s32, v8, 0x20) = M(s32, v4, 0x124);
                 M(s32, v8, 0x24) = 0;
                 if ((((M(s32, vC, 0x64)) & 2) || ((M(s32, vC, 0x60)) & 4))) {
                     *(s32 *)v8 = 20;
                 } else {
-                    if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x4)) {
+                    if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x4)) {
                         UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 0);
                     }
                     func_0011E0F0(vC, func_01004C70);

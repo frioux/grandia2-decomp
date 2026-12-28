@@ -6,7 +6,7 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 D_0010830C[];
-extern u8 D_00108320[];
+extern u8 btlAverageSpeedPtr[];
 
 void func_01980180(s32 a0) {
     s32 v4;
@@ -28,7 +28,7 @@ void func_01980180(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x50);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)D_00108320)) / ((((f32)(*(s32 *)(*(s32 *)D_0010830C))) * 6e+01f) + 2.4e+02f));
+            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)btlAverageSpeedPtr)) / ((((f32)(*(s32 *)(*(s32 *)D_0010830C))) * 6e+01f) + 2.4e+02f));
             M(s32, a0, 0x54)++;
         case 1:
             func_0010C1B0(a0);

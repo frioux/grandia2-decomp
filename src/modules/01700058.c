@@ -7,8 +7,8 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern u8 D_01702430[];
 extern u8 D_01702470[];
 
@@ -49,8 +49,8 @@ void func_01700058(s32 a0, s32 a1) {
     M(s32, a1, 0x128) = 0;
     M(s32, a1, 0x12c) = 0;
     M(s32, a1, 0x160) = 0;
-    vC = *(s32 *)D_001082F8;
-    v10 = *(s32 *)(*(s32 *)D_00108338);
+    vC = *(s32 *)btlUnitsPtr;
+    v10 = *(s32 *)(*(s32 *)btlUnitMaskPtr);
     while (v10) {
         if (v10 & 1) {
             ((struct { u8 pad[0x130]; struct { s32 a; } e[1]; } *)a1)->e[M(s32, a1, 0x160)].a = vC;

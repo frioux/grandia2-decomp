@@ -46,7 +46,7 @@ typedef struct  {
 } Unit;
 extern Tutorial *D_00170900;
 extern Pad D_00161808;
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern s32 D_00161884;
 extern s32 D_00161890;
 extern void TutorialStep(void);
@@ -99,7 +99,7 @@ void TutorialUpdate(void) {
         D_00161890 = 1;
     }
     if (tutorial->kind == 1) {
-        Unit *unit = D_00161B18;
+        Unit *unit = btlUnits;
         for (i = 0; i < 12; i++, unit++) {
             unit->halted = 1;
         }

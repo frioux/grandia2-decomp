@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_00108318[];
+extern u8 btlUnitsPtr[];
+extern u8 btlMoviePlayerPtr[];
 extern u8 D_00108354[];
 extern u8 D_00108364[];
 extern u8 D_01045F60[];
@@ -71,12 +71,12 @@ void func_0103E1E8(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) == 50) {
                 func_00114FF0(D_01045F60, 4);
-                func_00256758(*(s32 *)(*(s32 *)D_00108318), func_0103F308, *(s32 *)(*(s32 *)D_00108318));
+                func_00256758(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_0103F308, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
         case 1:
-            vC = ((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)D_00108318)), 0x20)))(*(s32 *)(*(s32 *)D_00108318));
+            vC = ((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x20)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr));
             if (vC == 2) {
                 M(s32, a0, 0x28) = *(s32 *)v4;
                 M(s32, a0, 0x2c) = 0;
@@ -91,17 +91,17 @@ void func_0103E1E8(s32 a0) {
             break;
         case 2:
             if (KeyListFind(a0, 3, 0)) {
-                ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)D_00108318)), 0x28)))(*(s32 *)(*(s32 *)D_00108318), 0);
-                func_00256A90(*(s32 *)(*(s32 *)D_00108318), 255);
-                func_00256AB8(*(s32 *)(*(s32 *)D_00108318), 0);
-                func_00256B00(*(s32 *)(*(s32 *)D_00108318), 0.0f, 0.0f);
-                func_00256B08(*(s32 *)(*(s32 *)D_00108318), 6.4e+02f, 4.8e+02f);
-                func_00256B10(*(s32 *)(*(s32 *)D_00108318), 3.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 0, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 1, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 2, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 3, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256AE8(*(s32 *)(*(s32 *)D_00108318), 4);
+                ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+                func_00256A90(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 255);
+                func_00256AB8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+                func_00256B00(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0.0f, 0.0f);
+                func_00256B08(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 6.4e+02f, 4.8e+02f);
+                func_00256B10(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 4);
                 vC = 0;
                 while (vC < 8) {
                     v10[vC] = 0;
@@ -117,8 +117,8 @@ void func_0103E1E8(s32 a0) {
                     v10[vC] = 1.0f;
                     vC = (vC + 1);
                 }
-                func_00256A78(*(s32 *)(*(s32 *)D_00108318), 0, ((u8 *)v10));
-                func_00256BB0(*(s32 *)(*(s32 *)D_00108318), 1);
+                func_00256A78(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, ((u8 *)v10));
+                func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0x4c) = 0;
@@ -131,7 +131,7 @@ void func_0103E1E8(s32 a0) {
         case 0:
             if (M(s32, a0, 0x4c) < 4) {
                 M(s32, *(s32 *)D_00108364, 0xc) = 0;
-            } else if (!(*(s32 *)(*(s32 *)D_00108318))) {
+            } else if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
                 func_00114E50();
                 M(s32, a0, 0x54)++;
             }
@@ -148,10 +148,10 @@ void func_0103E1E8(s32 a0) {
             if (M(s32, a0, 0x4c) == 1) {
                 func_00125CE0(M(s32, v4, 0x10), M(s32, v4, 0x14), 0);
                 M(f32, *(s32 *)D_00108364, 0x8) = 0.25f;
-                M(f32, *(s32 *)D_00108364, 0x10) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x80);
+                M(f32, *(s32 *)D_00108364, 0x10) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x80);
                 M(f32, *(s32 *)D_00108364, 0x14) = 2e+01f;
-                M(f32, *(s32 *)D_00108364, 0x18) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x88);
-                M(s32, *(s32 *)D_00108364, 0x28) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0xa8)) + 0x8000);
+                M(f32, *(s32 *)D_00108364, 0x18) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x88);
+                M(s32, *(s32 *)D_00108364, 0x28) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0xa8)) + 0x8000);
                 M(f32, *(s32 *)D_00108364, 0x1c) = 4e+02f;
             } else if (M(s32, a0, 0x4c) == 2) {
                 PanelSetValue(4, 16, 1);

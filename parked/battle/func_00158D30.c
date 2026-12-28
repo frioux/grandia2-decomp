@@ -69,7 +69,7 @@ typedef struct  {
     ActorData *data;
     u8 unk124[0x130];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 gSpecialBattle;
 extern s32 func_00158A78(Actor *);
 extern s32 func_0012A490(Actor *);
@@ -97,7 +97,7 @@ inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, s32 sound,
 }
 
 void func_00158D30(Actor *actor) {
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     ActorData *data = actor->data;
     Point point;
     switch (actor->state) {

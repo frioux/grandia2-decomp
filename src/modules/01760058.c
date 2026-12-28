@@ -7,8 +7,8 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 gItemsPtr[];
 extern u8 gPartyMovesPtr[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern u8 D_01761F60[];
 extern s32 func_01760670(s32, s32, s32, s32);
 
@@ -36,11 +36,11 @@ void func_01760058(s32 a0, s32 a1) {
     }
     M(s32, a1, 0x3e8) = 0;
     M(s32, a1, 0x3ec) = 0;
-    M(s32, a1, 0x3f0) = *(s32 *)(*(s32 *)D_00108338);
+    M(s32, a1, 0x3f0) = *(s32 *)(*(s32 *)btlUnitMaskPtr);
     M(s32, a1, 0x444) = 0;
     M(s32, a1, 0x424) = 0;
-    v8 = *(s32 *)D_001082F8;
-    vC = *(s32 *)(*(s32 *)D_00108338);
+    v8 = *(s32 *)btlUnitsPtr;
+    vC = *(s32 *)(*(s32 *)btlUnitMaskPtr);
     while (vC) {
         if (vC & 1) {
             ((struct { u8 pad[0x3f4]; struct { s32 a; } e[1]; } *)a1)->e[M(s32, a1, 0x424)].a = v8;
@@ -65,11 +65,11 @@ void func_01760058(s32 a0, s32 a1) {
     M(s32, a1, 0x428) = *(s32 *)((u8 *)&((struct { u8 b[4]; } *)D_01761F60)[M(s32, a1, 0x428)]);
     switch (M(s32, a1, 0x428)) {
     case 0:
-        M(Block12, a1, 0x42c) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
+        M(Block12, a1, 0x42c) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
         M(s32, a1, 0x438) = 0;
         break;
     case 1:
-        M(Block12, a1, 0x42c) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
+        M(Block12, a1, 0x42c) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
         break;
     case 2:
         *(s32 *)(a1 + 0x42c) = 0;

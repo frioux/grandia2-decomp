@@ -3,14 +3,14 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_015509D0(s32 a0, s32 a1, s32 a2) {
     s32 vC;
     s32 v10;
     s32 v14;
     vC = (s32)((u8 *)&((struct { u8 pad[4]; struct { u8 b[64]; } e[1]; } *)a0)->e[a1]);
-    v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[a1]);
+    v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[a1]);
     *(s32 *)vC = 1;
     M(s32, vC, 0x4) = a2;
     M(s32, vC, 0x8) = 0;

@@ -6,7 +6,7 @@ extern s32 __divdf3(s32, s64);
 extern s32 __extendsfdf2(f32);
 extern s32 __fixdfsi(s32);
 extern s32 __muldf3(s32, s64);
-extern s32 D_001656E8;
+extern s32 btlCameraShot;
 extern s32 D_00165778;
 extern s64 D_00167A38;
 extern s64 D_00167A40;
@@ -67,12 +67,12 @@ void func_00125DE0(void *arg0) {
         temp_v1 = *(void **)0x1020A4;
         temp_a1 = (f32 (*)())*(s32 *)acosfSlot;
         temp_f3 = (*(f32 *)((u8 *)(s32)(temp_v1) + 4));
-        (*(s32 *)((u8 *)(s32)(&D_001656E8) + 0)) = 0x1000;
+        (*(s32 *)((u8 *)(s32)(&btlCameraShot) + 0)) = 0x1000;
         (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) = temp_f3;
         temp_s6 = 0x81E0 << 0x2F;
         temp_s5 = D_00167A38;
         (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) = (f32) (temp_f3 + (((*(f32 *)((u8 *)(s32)(&D_00165778) + 0x1C)) * -(*(f32 *)((u8 *)(s32)(temp_v1) + 0x10))) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x14))));
-        (*(s32 *)((u8 *)(s32)(arg0) + 0x4C)) = __fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a1(&D_001656E8, temp_a1, -(*(f32 *)((u8 *)(s32)(temp_v1) + 0x10)))), temp_s6), temp_s5));
+        (*(s32 *)((u8 *)(s32)(arg0) + 0x4C)) = __fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a1(&btlCameraShot, temp_a1, -(*(f32 *)((u8 *)(s32)(temp_v1) + 0x10)))), temp_s6), temp_s5));
         temp_v0_3 = *(void **)0x1020A4;
         temp_f0 = (*(f32 *)((u8 *)(s32)(temp_v0_3) + 8));
         temp_f12 = (*(f32 *)((u8 *)(s32)(temp_v0_3) + 0));
@@ -88,14 +88,14 @@ void func_00125DE0(void *arg0) {
         (*(s32 *)((u8 *)(s32)(arg0) + 0x50)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(((f32 (*)())*(s32 *)atan2fSlot)((*(f32 *)((u8 *)(s32)(temp_v0_4) + 0xC)), (*(f32 *)((u8 *)(s32)(temp_v0_4) + 0x14)))), temp_s6), temp_s5)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x28)) + 0x8000) & 0xFFFF);
         temp_f1 = fabsf(((f32 (*)())*(s32 *)njSinSlot)((*(s32 *)((u8 *)(s32)(arg0) + 0x4C))));
         if (temp_f1 < 0.01f) {
-            var_f0_2 = (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) / (*(f32 *)((u8 *)(s32)(&D_001656E8) + 0x40));
+            var_f0_2 = (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) / (*(f32 *)((u8 *)(s32)(&btlCameraShot) + 0x40));
         } else {
-            var_f0_2 = (temp_f20_2 / temp_f1) / (*(f32 *)((u8 *)(s32)(&D_001656E8) + 0x40));
+            var_f0_2 = (temp_f20_2 / temp_f1) / (*(f32 *)((u8 *)(s32)(&btlCameraShot) + 0x40));
         }
         goto block_19;
     }
     if ((*(s32 *)((u8 *)(s32)(&D_00165778) + 0x30)) == 1) {
-        (*(s32 *)((u8 *)(s32)(&D_001656E8) + 0)) = 0;
+        (*(s32 *)((u8 *)(s32)(&btlCameraShot) + 0)) = 0;
         temp_s1 = 0x81E0 << 0x2F;
         temp_s2 = D_00167A40;
         temp_a0 = *(s32 *)0x1020A4;
@@ -122,19 +122,19 @@ void func_00125DE0(void *arg0) {
         (*(f32 *)((u8 *)(s32)(arg0) + 0x34)) = (f32) ((*(f32 *)((u8 *)(s32)(arg0) + 0x34)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x10)));
         (*(f32 *)((u8 *)(s32)(arg0) + 0x38)) = (f32) ((*(f32 *)((u8 *)(s32)(arg0) + 0x38)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x14)));
         (*(f32 *)((u8 *)(s32)(arg0) + 0x3C)) = (f32) ((*(f32 *)((u8 *)(s32)(arg0) + 0x3C)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x18)));
-        var_f0_2 = (var_f0_3 / (*(f32 *)((u8 *)(s32)(&D_001656E8) + 0x40))) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x1C));
+        var_f0_2 = (var_f0_3 / (*(f32 *)((u8 *)(s32)(&btlCameraShot) + 0x40))) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x1C));
         goto block_19;
     }
     temp_v1_4 = *(s32 *)0x1020A4;
     temp_a1_2 = *(s32 *)acosfSlot;
-    (*(s32 *)((u8 *)(s32)(&D_001656E8) + 0)) = 0x1000;
+    (*(s32 *)((u8 *)(s32)(&btlCameraShot) + 0)) = 0x1000;
     temp_s1_2 = 0x81E0 << 0x2F;
     temp_s2_2 = D_00167A48;
     (*(f32 *)((u8 *)(s32)(arg0) + 0x40)) = (f32) ((*(f32 *)((u8 *)(s32)(temp_v1_4) + 0)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x10)));
     (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) = (f32) ((*(f32 *)((u8 *)(s32)(temp_v1_4) + 4)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x14)));
     (*(f32 *)((u8 *)(s32)(arg0) + 0x48)) = (f32) ((*(f32 *)((u8 *)(s32)(temp_v1_4) + 8)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x18)));
     temp_a0_2 = *(s32 *)0x1020A4;
-    (*(s32 *)((u8 *)(s32)(arg0) + 0x4C)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a1_2(&D_001656E8, temp_a1_2, (*(f32 *)((u8 *)(s32)(temp_v1_4) + 0x10)))), temp_s1_2), temp_s2_2)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x24))) & 0xFFFF);
+    (*(s32 *)((u8 *)(s32)(arg0) + 0x4C)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a1_2(&btlCameraShot, temp_a1_2, (*(f32 *)((u8 *)(s32)(temp_v1_4) + 0x10)))), temp_s1_2), temp_s2_2)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x24))) & 0xFFFF);
     temp_s0_3 = *(s32 *)0x1020A4;
     (*(s32 *)((u8 *)(s32)(arg0) + 0x50)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(((s32 (*)())*(s32 *)atan2fSlot)((*(f32 *)&temp_a0_2), (*(f32 *)((u8 *)(s32)(temp_a0_2) + 0xC)), (*(f32 *)((u8 *)(s32)(temp_a0_2) + 0x14)))), temp_s1_2), temp_s2_2)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x28))) & 0xFFFF);
     (*(s32 *)((u8 *)(s32)(arg0) + 0x54)) = (s32) (((*(s32 *)((u8 *)(s32)(temp_s0_3) + 0x18)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x2C))) & 0xFFFF);

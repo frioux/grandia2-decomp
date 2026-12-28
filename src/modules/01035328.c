@@ -7,7 +7,7 @@ typedef struct { s32 w[3]; } Block12;
 
 typedef struct { s32 w[13]; } Block52;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01034F58(s32);
 extern s32 func_01035288(s32);
 extern s32 func_01036020();
@@ -69,7 +69,7 @@ void func_01035328(s32 a0) {
     case 1:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x80) - M(f32, a0, 0x80)), (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
+            M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x80) - M(f32, a0, 0x80)), (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
             M(s32, a0, 0x28) = *(s32 *)v4;
             M(s32, a0, 0x2c) = 0;
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x4);

@@ -41,7 +41,7 @@ typedef struct {
 } Actor;
 
 extern Record *D_00161B00;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Actor D_00162468[];
 extern s32 gSpecialBattle;
 extern s32 D_00164ACC;
@@ -107,8 +107,8 @@ void func_0015D2F0(Actor *actor) {
 
         actor->target = func_00159610(actor, 0, 0x1007);
         count = 0;
-        at = &D_00161B18[actor->target].x;
-        for (j = 7, other = &D_00161B18[4]; j >= 0; j--, other++) {
+        at = &btlUnits[actor->target].x;
+        for (j = 7, other = &btlUnits[4]; j >= 0; j--, other++) {
             if (other->state >= 0x40) {
                 f32 dx = at[0] - other->x;
                 f32 dz = at[2] - other->z;

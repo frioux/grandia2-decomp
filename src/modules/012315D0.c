@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 s32 func_012315D0(s32 a0, s32 a1) {
     s32 v8;
@@ -19,7 +19,7 @@ s32 func_012315D0(s32 a0, s32 a1) {
     f32 v34;
     f32 v38;
     f32 v3C;
-    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a1, 0x310)]);
+    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a1, 0x310)]);
     M(s32, a1, 0x30c)++;
     if (M(s32, a1, 0x308)) {
         M(Block12, a1, 0x318) = *(Block12 *)UnitPartPosition(*(s32 *)v8, 1);

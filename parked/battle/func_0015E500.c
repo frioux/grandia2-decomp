@@ -51,7 +51,7 @@ typedef struct {
 } Circle;
 
 extern s32 D_00165640;
-extern void *D_00161874;
+extern void *btlReadBuffer;
 extern void func_0015E388(s32, s32);
 extern s32 func_00142C70(void);
 extern s32 ArchiveReadAsync(s32, s32, s32);
@@ -120,7 +120,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
                         circle->step++;
                     case 1:
                         if (ArchiveReadAsync(2, 2, 0)) {
-                            cursor = PackEntry(D_00161874, 0);
+                            cursor = PackEntry(btlReadBuffer, 0);
                             circle->data = func_0010F748(&cursor);
                             model = func_0010F748(&cursor);
                             model->position.x = actor->position.x;
@@ -129,9 +129,9 @@ void func_0015E500(Circle *circle, Actor *actor) {
                             model->position.z = actor->position.z;
                             circle->model = model;
                             model->scale = 0;
-                            func_0010F878(D_00161874, circle->data);
+                            func_0010F878(btlReadBuffer, circle->data);
                             circle->time = 0;
-                            BattleFree(D_00161874);
+                            BattleFree(btlReadBuffer);
                             circle->step++;
                             SePlay(0x1C, 0);
                             actor->step = 0;

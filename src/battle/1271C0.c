@@ -10,7 +10,7 @@ f32 BtlCamFarthestUnitDist(s32 *index, f32 x, f32 z) {
     f32 best = 0.0f;
     s32 i;
     s32 found;
-    BattleUnit *e = D_00161B18;
+    BattleUnit *e = btlUnits;
 
     for (i = 0; i < 0xC; i++, e++) {
         if (e->state >= 0x40) {

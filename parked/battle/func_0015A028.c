@@ -12,7 +12,7 @@ typedef struct {
     u8 unkCC[0x188];
 } Actor;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 
 typedef struct {
     f32 value[2];
@@ -30,7 +30,7 @@ void func_0015A028(Pick *pick, s16 from, s32 to) {
     f32 position;
     s32 i;
     best[0] = (best[1] = 999999.875f);
-    actor = &D_00161B18[from];
+    actor = &btlUnits[from];
     for (i = from; i < to; i++, actor++) {
         if (actor->kind >= 0x40) {
             position = actor->position;

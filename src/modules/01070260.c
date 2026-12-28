@@ -10,7 +10,7 @@ typedef struct {
     s32 w[13];
 } Block52;
 extern u8 gPartyMovesPtr[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108310[];
 extern u8 D_001083A4[];
 extern u8 D_001083A8[];
@@ -28,7 +28,7 @@ void func_01070260(s32 a0) {
     v8 = M(s32, a0, 0x120);
     vC = (s32) ((u8 *) (&((struct {
         u8 b[0x254];
-    } *) (*((s32 *) D_001082F8)))[M(s32, a0, 0x58)]));
+    } *) (*((s32 *) btlUnitsPtr)))[M(s32, a0, 0x58)]));
     switch (M(s32, a0, 0x50)) {
         case 0:
             if ((*((s32 *) (*((s32 *) D_00108310)))) <= 0) {

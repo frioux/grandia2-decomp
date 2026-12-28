@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_015D23F0();
 
 void func_015D1C88(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -33,11 +33,11 @@ void func_015D1C88(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(s32, v14, 0x1c)++;
             M(s32, v10, 0xc) = 0;
             M(s32, v10, 0x8)++;
-            v20 = ((*(s32 *)D_001082F8) + 0x1bf0);
-            v1C = *(s32 *)D_001082F8;
+            v20 = ((*(s32 *)btlUnitsPtr) + 0x1bf0);
+            v1C = *(s32 *)btlUnitsPtr;
             v18 = 1;
             while (((u32)v1C < v20)) {
-                if (((*(s32 *)(*(s32 *)D_00108338)) & v18)) {
+                if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v18)) {
                     UnitHitReaction(v1C, M(s32, v1C, 0xa8), 0.0f, 0);
                 }
                 v1C = (v1C + 0x254);

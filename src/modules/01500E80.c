@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01501740(s32, s32);
 
 void func_01500E80(s32 a0) {
@@ -32,10 +32,10 @@ void func_01500E80(s32 a0) {
                     if (M(f32, vC, 0x14) <= 0.0f) {
                         *(s32 *)vC = 2;
                     } else {
-                        if (!(M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v4]), 0x4))) {
+                        if (!(M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v4]), 0x4))) {
                             v10 = UnitPartPosition(v4, 0);
                         } else {
-                            v10 = UnitPartPosition(M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v4]), 0x4), 0);
+                            v10 = UnitPartPosition(M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v4]), 0x4), 0);
                         }
                         while (v10) {
                             v10 = (v10 + 16);

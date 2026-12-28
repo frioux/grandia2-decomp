@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108318[];
+extern u8 btlUnitsPtr[];
+extern u8 btlMoviePlayerPtr[];
 extern u8 D_01521170[];
 
 void func_01520E78(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -15,15 +15,15 @@ void func_01520E78(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a1 == 30) {
         M(s32, v14, 0x18)++;
     } else if (a1 == 120) {
-        if (((M(s32, (((M(s32, M(s32, v10, 0x18), 0x58)) * 0x254) + (*(s32 *)D_001082F8)), 0x1c0)) & 128)) {
+        if (((M(s32, (((M(s32, M(s32, v10, 0x18), 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0x1c0)) & 128)) {
             M(s32, v14, 0x14) = 1;
         } else {
             M(s32, v14, 0x14) = 0;
         }
         func_0011DEB0(M(s32, v10, 0x18), 0);
     } else if (a1 == 138) {
-        func_00256AE8(*(s32 *)(*(s32 *)D_00108318), 1);
-        ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)D_00108318)), 0x28)))(*(s32 *)(*(s32 *)D_00108318), 1);
+        func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
+        ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
         func_0012BD10(1.0f, 1.0f, 1.0f);
         func_0012B4D0(1);
         M(s32, v10, 0x8)++;

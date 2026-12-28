@@ -33,7 +33,7 @@ typedef struct {
 } GateModel;
 
 extern GateModel *D_001703A0;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern u32 __fixunssfsi(f32);
 
 #define Begin (*(void (**)(void))njPushMatrixExSlot)
@@ -70,7 +70,7 @@ void func_0013C110(void) {
     njTranslate(0, D_001703A0->position->x, 0.1f, D_001703A0->position->z);
     ring = &((Gate *)D_001703A0)->ring;
     radius = (f32)ring->radius * ring->scale;
-    glow = (njSin((D_00161880 & 0x3F) << 10) + 1.0f) * 0.5f;
+    glow = (njSin((btlFrameCount & 0x3F) << 10) + 1.0f) * 0.5f;
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 10);
     SetDepth(1);
@@ -118,7 +118,7 @@ void func_0013C110(void) {
         RING(1862270976.0f, 70.0f);
         RING(1056964608.0f, 140.0f);
     }
-    spin = (u16)(s32)((f32)(D_00161880 * 1040) / ((f32)ring->radius * 0.01f));
+    spin = (u16)(s32)((f32)(btlFrameCount * 1040) / ((f32)ring->radius * 0.01f));
     v[0].color = v[8].color = v[6].color = v[4].color = v[2].color = COLOR(4278190080.0f);
     v[1].color = v[9].color = v[7].color = v[5].color = v[3].color = COLOR(1056964608.0f);
     v[0].y = v[8].y = v[6].y = v[4].y = v[2].y = 0.0f;

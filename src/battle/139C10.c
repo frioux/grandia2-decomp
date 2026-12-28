@@ -30,9 +30,9 @@ typedef struct {
 
 extern Target *D_001703A0;
 extern u32 D_00161818;
-extern u32 D_00164EC8;
+extern u32 btlUnitMask;
 extern f32 D_00164E98[];
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern void SePlay(s32, f32 *);
 extern void func_00141518(Unit *, s32);
 extern void func_00133320(void);
@@ -54,8 +54,8 @@ void func_00139C10(void) {
     }
     if (D_001703A0->count >= 0xD) {
         {
-            Unit *u = &D_00161B18[11];
-            u32 flags = D_00164EC8;
+            Unit *u = &btlUnits[11];
+            u32 flags = btlUnitMask;
             for (bit = 0x800; bit != 0; bit >>= 1, u--) {
                 if (flags & bit) {
                     D_00164E98[u->index] = alpha;
@@ -74,7 +74,7 @@ void func_00139C10(void) {
             D_001703A0->cursor = 0;
         }
     }
-    unit = &D_00161B18[chooser->target];
+    unit = &btlUnits[chooser->target];
     if (chooser->target != D_001703A0->units[D_001703A0->cursor]) {
         SePlay(1, 0);
         alpha = 0.0f;
@@ -83,7 +83,7 @@ void func_00139C10(void) {
 
             chooser->target = next;
             D_001703A0->moved = 3;
-            unit = &D_00161B18[next];
+            unit = &btlUnits[next];
         }
         func_00141518(unit, D_001703A0->moves[unit->index]);
         D_001703A0->position = unit->position;

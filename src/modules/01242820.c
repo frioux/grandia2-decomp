@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 
 void func_01242820(s32 a0, s32 a1) {
     s32 pad8;
@@ -60,9 +60,9 @@ void func_01242820(s32 a0, s32 a1) {
             if (0.0f < M(f32, v78, 0xc)) {
                 v60[0] = (v60[1] = (v60[2] = (v60[3] = (((((f32) syRand()) / 32768.0f) * 0.25f) + 0.75f) * M(f32, v78, 0xc))));
                 njSetConstantMaterial((u8 *) v60);
-                v50[0] = (*((f32 *) v78)) - M(f32, (*((s32 *) D_00108314)), 0x20);
-                v50[1] = M(f32, v78, 0x4) - M(f32, (*((s32 *) D_00108314)), 0x24);
-                v50[2] = M(f32, v78, 0x8) - M(f32, (*((s32 *) D_00108314)), 0x28);
+                v50[0] = (*((f32 *) v78)) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x20);
+                v50[1] = M(f32, v78, 0x4) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x24);
+                v50[2] = M(f32, v78, 0x8) - M(f32, (*((s32 *) btlCameraShotPtr)), 0x28);
                 njUnitVector((u8 *) v50);
                 v80 = (s32) ((((f32) syRand()) / 32768.0f) * 65536.0f);
                 v84 = (s32) ((((f32) syRand()) / 32768.0f) * 32768.0f);

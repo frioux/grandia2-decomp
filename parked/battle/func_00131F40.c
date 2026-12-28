@@ -3,7 +3,7 @@
 #include "slots.h"
 
 extern void *func_0010F410();
-extern s32 D_00165680;
+extern s32 btlReward;
 extern s32 D_00165DA8;
 extern s32 D_00165DC8;
 extern s32 D_16F528;
@@ -106,9 +106,9 @@ block_9:
                         } while (var_s2 >= 0);
                     }
                 } else {
-                    var_a3 = &D_00165680 + 0x10;
+                    var_a3 = &btlReward + 0x10;
                     var_a2 = 0;
-                    var_a0_2 = &D_00165680 + 0x14;
+                    var_a0_2 = &btlReward + 0x14;
                     (*(f32 *)((u8 *)(temp_v0) + 0x18)) = 100.0f;
                     (*(s32 *)((u8 *)(temp_v0) + 0)) = (s32) (*(s8 *)((u8 *)(((arg0 * 0x50) + gItems)) + 0x3C));
                     (*(f32 *)((u8 *)(temp_v0) + 0x10)) = 10.0f;
@@ -120,8 +120,8 @@ loop_19:
                         var_a0_2 += 2;
                         if (var_a2 >= 8) {
                             var_a2_2 = 0;
-                            if ((*(s32 *)((u8 *)(&D_00165680) + 0x10)) != 0) {
-                                var_a0_3 = &D_00165680 + 0x10;
+                            if ((*(s32 *)((u8 *)(&btlReward) + 0x10)) != 0) {
+                                var_a0_3 = &btlReward + 0x10;
                                 var_v1_2 = 0;
 loop_24:
                                 var_a2_2 += 1;
@@ -140,7 +140,7 @@ loop_24:
                             } else {
                                 var_a1_2 = 0;
                             }
-                            temp_v1_2 = &D_00165680 + var_a1_2;
+                            temp_v1_2 = &btlReward + var_a1_2;
                             (*(s32 *)((u8 *)(temp_v1_2) + 0x10)) = 1;
                             (*(s32 *)((u8 *)(temp_v1_2) + 0x14)) = arg0;
                         } else {

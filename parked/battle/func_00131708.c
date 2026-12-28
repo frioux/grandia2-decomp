@@ -2,12 +2,12 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern void *D_00161804;
-extern s32 D_00161B18;
+extern s32 btlUnits;
 extern s32 D_00161D68;
 extern s32 D_00164F74;
-extern s32 D_00165680;
+extern s32 btlReward;
 extern s32 D_00165DA8;
 extern s32 D_00165DC8;
 extern s32 D_00166178;
@@ -80,7 +80,7 @@ void func_00131708(void) {
     }
     while (var_v1 >= 0);
     var_v1_2 = &D_00165DA8;
-    var_v0_2 = (&D_00165680) + 0x10;
+    var_v0_2 = (&btlReward) + 0x10;
     var_a0 = 7;
     do {
         *var_v0_2 = 0;
@@ -90,19 +90,19 @@ void func_00131708(void) {
         var_v1_2 += 4;
     }
     while (var_a0 >= 0);
-    *((s32 *) (((u8 *) (&D_00165680)) + 0)) = 0;
+    *((s32 *) (((u8 *) (&btlReward)) + 0)) = 0;
     D_00165DC8 = 0;
-    *((s32 *) (((u8 *) (&D_00165680)) + 0xC)) = 0;
-    *((s32 *) (((u8 *) (&D_00165680)) + 4)) = 0;
-    *((s32 *) (((u8 *) (&D_00165680)) + 8)) = 0;
-    if (D_00161800 == 0) {
+    *((s32 *) (((u8 *) (&btlReward)) + 0xC)) = 0;
+    *((s32 *) (((u8 *) (&btlReward)) + 4)) = 0;
+    *((s32 *) (((u8 *) (&btlReward)) + 8)) = 0;
+    if (btlStartMode == 0) {
         *((s32 *) 0x16F660) = 0x64;
         *((s32 *) (((u8 *) (&D_16F660)) + 4)) = 0x1F4;
     } else {
         *((s32 *) 0x16F660) = (s32) (*((s32 *) (((u8 *) D_00161804) + 0x218)));
         *((s32 *) (((u8 *) (&D_16F660)) + 4)) = (s32) (*((s32 *) (((u8 *) D_00161804) + 0x214)));
     }
-    var_s1 = &D_00161B18;
+    var_s1 = &btlUnits;
     var_v1_3 = &D_00166178;
     var_s6 = 0;
     var_t1 = 3;
@@ -115,7 +115,7 @@ void func_00131708(void) {
         var_s1 += 0x254;
     }
     while (var_t1 >= 0);
-    var_s1_2 = (&D_00161B18) + 0x950;
+    var_s1_2 = (&btlUnits) + 0x950;
     sp10 = var_s6 - 0x78;
     var_t1_2 = 4;
     do {
@@ -160,7 +160,7 @@ void func_00131708(void) {
                 temp_a0 = var_v0_3 >> 0x10;
                 if ((*((u16 *) (temp_a0 + (&D_00164F74)))) <= 0) {
                     var_a1_2 = 0;
-                    var_a0_2 = (&D_00161B18) + 0x174;
+                    var_a0_2 = (&btlUnits) + 0x174;
                     loop_27:
                     var_a2_2 = var_a1_2 < 4;
                     if (((((((*((s32 *) (((u8 *) var_a0_2) + (-0x14)))) != temp_a0) && ((*((s32 *) (((u8 *) var_a0_2) + (-0x10)))) != temp_a0)) && ((*((s32 *) (((u8 *) var_a0_2) + (-0xC)))) != temp_a0)) && ((*((s32 *) (((u8 *) var_a0_2) + (-8)))) != temp_a0)) && ((*((s32 *) (((u8 *) var_a0_2) + (-4)))) != temp_a0)) && ((*((s32 *) (((u8 *) var_a0_2) + 0))) != temp_a0)) {
@@ -196,7 +196,7 @@ void func_00131708(void) {
                 if (var_a1_3 == 0) {
                     temp_a0_2 = (s16) (*((u16 *) (((u8 *) temp_s0) + 0xBC)));
                     if ((*((u16 *) ((&D_00161D68) + (var_a2_3 * 0x254)))) != temp_a0_2) {
-                        var_v1_4 = ((var_a2_3 * 0x254) + 0x250) + (&D_00161B18);
+                        var_v1_4 = ((var_a2_3 * 0x254) + 0x250) + (&btlUnits);
                         loop_42:
                         var_a2_3 -= 1;
                         var_a1_3 = var_a2_3 < 4;
@@ -222,7 +222,7 @@ void func_00131708(void) {
                 temp_a0_3 = var_v0_6 >> 0x10;
                 if ((*((u16 *) (temp_a0_3 + (&D_00164F74)))) <= 0) {
                     var_a2_4 = 0;
-                    var_a0_3 = (&D_00161B18) + 0x174;
+                    var_a0_3 = (&btlUnits) + 0x174;
                     loop_49:
                     var_a1_4 = var_a2_4 < 4;
                     if (((((((*((s32 *) (((u8 *) var_a0_3) + (-0x14)))) != temp_a0_3) && ((*((s32 *) (((u8 *) var_a0_3) + (-0x10)))) != temp_a0_3)) && ((*((s32 *) (((u8 *) var_a0_3) + (-0xC)))) != temp_a0_3)) && ((*((s32 *) (((u8 *) var_a0_3) + (-8)))) != temp_a0_3)) && ((*((s32 *) (((u8 *) var_a0_3) + (-4)))) != temp_a0_3)) && ((*((s32 *) (((u8 *) var_a0_3) + 0))) != temp_a0_3)) {

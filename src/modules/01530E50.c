@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 void func_01530E50(s32 a0, s32 a1) {
     s32 pad8;
@@ -32,7 +32,7 @@ void func_01530E50(s32 a0, s32 a1) {
         M(s32, a1, 0x40)++;
         SePlayEx(0x5d7, 8, 0, 0);
         SePlayEx(0x5d8, 8, 0, 0);
-        *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
+        *(Block12 *)((u8 *)v10) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
         v10[1] = 0;
         M(s32, a1, 0xa8) = SePlayHeld(0x5d9, ((u8 *)v10));
         M(s32, a1, 0x3c) = 0;
@@ -42,7 +42,7 @@ void func_01530E50(s32 a0, s32 a1) {
         if (M(s32, a1, 0x3c) == 60) {
             M(s32, a1, 0x7c)++;
             M(s32, a1, 0x84)++;
-            v20 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]);
+            v20 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
             M(f32, v20, 0x108) = M(f32, a1, 0x9c);
         }
         break;
@@ -65,9 +65,9 @@ void func_01530E50(s32 a0, s32 a1) {
     case 1:
         v20 = 1;
         v24 = (a1 + 76);
-        while (!(v20 > (u32)*(s32 *)(*(s32 *)D_00108338))) {
-            if ((*(s32 *)(*(s32 *)D_00108338)) & v20) {
-                v28 = (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[((s32 *)v24 - (s32 *)(a1 + 76))]), 0x70) * 3.0f);
+        while (!(v20 > (u32)*(s32 *)(*(s32 *)btlUnitMaskPtr))) {
+            if ((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v20) {
+                v28 = (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[((s32 *)v24 - (s32 *)(a1 + 76))]), 0x70) * 3.0f);
                 *(s32 *)v24 = func_001217A0(((v20 ^ 0xffff) | 0x10000));
                 func_00121B18(*(s32 *)v24, 1.0f, 1.0f, 0.0f, 0.0f);
                 func_00121AB0(*(s32 *)v24, 0.0f);
@@ -79,7 +79,7 @@ void func_01530E50(s32 a0, s32 a1) {
         M(s32, a1, 0x40)++;
     case 2:
         M(f32, a1, 0x48) = (((f32)(M(s32, a1, 0x44))) / 6e+01f);
-        v20 = *(s32 *)(*(s32 *)D_00108338);
+        v20 = *(s32 *)(*(s32 *)btlUnitMaskPtr);
         v24 = (a1 + 76);
         while (v20) {
             if (v20 & 1) {
@@ -97,7 +97,7 @@ void func_01530E50(s32 a0, s32 a1) {
         break;
     case 4:
         M(f32, a1, 0x48) = (1.0f - (((f32)(M(s32, a1, 0x44))) / 6e+01f));
-        v20 = *(s32 *)(*(s32 *)D_00108338);
+        v20 = *(s32 *)(*(s32 *)btlUnitMaskPtr);
         v24 = (a1 + 76);
         while (v20) {
             if (v20 & 1) {
@@ -108,7 +108,7 @@ void func_01530E50(s32 a0, s32 a1) {
         }
         if (M(s32, a1, 0x44) == 60) {
             M(s32, a1, 0x38)++;
-            v20 = *(s32 *)(*(s32 *)D_00108338);
+            v20 = *(s32 *)(*(s32 *)btlUnitMaskPtr);
             v24 = (a1 + 76);
             while (v20) {
                 if (v20 & 1) {
@@ -131,11 +131,11 @@ void func_01530E50(s32 a0, s32 a1) {
     case 2:
         v24 = ((s32)(M(f32, a1, 0x9c) / 1.2e+02f));
         if (!(((M(s32, a1, 0x80)) % 17) || (M(s32, a1, 0x80) > (v24 * 17)))) {
-            v20 = *(s32 *)D_001082F8;
+            v20 = *(s32 *)btlUnitsPtr;
             v40 = 1;
             v28 = ((((f32)((M(s32, a1, 0x80)) / 17)) * 1.2e+02f) + 1.2e+02f);
             v28 = (v28 * v28);
-            *(Block12 *)((u8 *)v30) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
+            *(Block12 *)((u8 *)v30) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
             v30[1] = 0;
             SePlayHeld(0x5da, ((u8 *)v30));
             if (((M(s32, a1, 0x80)) + 17) > (v24 * 17)) {
@@ -188,7 +188,7 @@ void func_01530E50(s32 a0, s32 a1) {
             if (M(s32, a1, 0xa8) > 0) {
                 sdStop(M(s32, a1, 0xa8));
             }
-            *(Block12 *)((u8 *)v30) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
+            *(Block12 *)((u8 *)v30) = M(Block12, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 128);
             v30[1] = 0;
             SePlayHeld(0x5db, ((u8 *)v30));
             M(s32, a1, 0x84)++;

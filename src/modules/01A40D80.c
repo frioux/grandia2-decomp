@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
 extern u8 D_00108368[];
 extern u8 gSpecialBattlePtr[];
 
@@ -18,7 +18,7 @@ void func_01A40D80(s32 a0) {
     s32 pad1C;
     f32 v20[4];
     v4 = M(s32, a0, 0x120);
-    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     switch (M(s32, a0, 0x54)) {
     case 0:
         if (M(s32, a0, 0x28) != M(s32, v4, 0x28)) {
@@ -47,7 +47,7 @@ void func_01A40D80(s32 a0) {
             v10 = M(s32, a0, 0x11c);
             M(s32, a0, 0xa8) = *(s32 *)v10;
             M(s32, a0, 0x6c)--;
-            if ((BtlUnitMoveToward(a0, (a0 + 140), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 1e+01f, 3) || (M(s32, a0, 0x6c) <= 0))) {
+            if ((BtlUnitMoveToward(a0, (a0 + 140), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 1e+01f, 3) || (M(s32, a0, 0x6c) <= 0))) {
                 if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
                     func_0010C988(((u8 *)v20), 1);
                     M(f32, a0, 0x8c) = v20[0];

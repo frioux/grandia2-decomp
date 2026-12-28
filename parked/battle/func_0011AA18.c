@@ -4,8 +4,8 @@
 
 extern s32 D_00164AC8;
 extern s32 D_00165640;
-extern s32 D_00165648;
-extern f32 D_0016564C;
+extern s32 btlActingUnit;
+extern f32 btlAverageSpeed;
 extern s32 D_00165C50;
 extern s32 D_00165FF8;
 extern s32 D_001660E8;
@@ -80,7 +80,7 @@ void func_0011AA18(void *arg0) {
     var_f21 = saved_reg_f21;
     var_a0 = D_00165640;
     if (var_a0 == 0x80) {
-        if (D_00165648 == 0xC) {
+        if (btlActingUnit == 0xC) {
             temp_v1 = ((*(u32 *)((u8 *)(arg0) + 0)) * 4) + &D_00165C50;
             temp_v0 = *temp_v1;
             if (temp_v0 > 0) {
@@ -94,7 +94,7 @@ void func_0011AA18(void *arg0) {
             }
             temp_f6 = (*(f32 *)((u8 *)(arg0) + 0xD0));
             if (temp_f6 > 0.0f) {
-                temp_f0 = temp_f6 - (((f32) (*(s32 *)((u8 *)(arg0) + 0x158)) / D_0016564C) / (((f32) D_00164AC8 * 60.0f) + 240.0f));
+                temp_f0 = temp_f6 - (((f32) (*(s32 *)((u8 *)(arg0) + 0x158)) / btlAverageSpeed) / (((f32) D_00164AC8 * 60.0f) + 240.0f));
                 (*(f32 *)((u8 *)(arg0) + 0xD0)) = temp_f0;
                 if (temp_f0 < 0.0f) {
                     (*(f32 *)((u8 *)(arg0) + 0xD0)) = 0.0f;
@@ -325,7 +325,7 @@ block_114:
         var_f0_4 = ((*(f32 *)((u8 *)(arg0) + 0xC8)) + (*(f32 *)((u8 *)(arg0) + 0xD0))) * 200.0f;
         goto block_114;
     }
-    if ((D_00165648 == 0xC) || ((*(s32 *)((u8 *)(arg0) + 0x60)) & 8)) {
+    if ((btlActingUnit == 0xC) || ((*(s32 *)((u8 *)(arg0) + 0x60)) & 8)) {
         temp_v0_7 = (*(s32 (**)(void *))((u8 *)(arg0) + 0xF0));
         if (temp_v0_7 != 0) {
             temp_v0_7(arg0);

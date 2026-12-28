@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_0010833C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_019A3658(s32);
 extern s32 func_019A39E0(s32);
@@ -52,7 +52,7 @@ void func_019A23E0(s32 a0) {
             }
             M(s32, a0, 0x54)++;
         case 3:
-            if (BtlUnitMoveToward(a0, ((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]) + 128), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), M(f32, a0, 0x70), 1)) {
+            if (BtlUnitMoveToward(a0, ((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]) + 128), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * 2.0f), M(f32, a0, 0x70), 1)) {
                 M(s32, a0, 0x60) = ((M(s32, a0, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -82,7 +82,7 @@ void func_019A23E0(s32 a0) {
                     return;
                 }
             }
-            vC = *(s32 *)D_001082F8;
+            vC = *(s32 *)btlUnitsPtr;
             v20 = 0;
             for (; v20 < 4; v20 = (v20 + 1), vC = (vC + 0x254)) {
                 if ((M(s32, vC, 0x48) < 64) || !(((struct { u8 pad[16]; struct { s32 a; } e[1]; } *)v8)->e[v20].a)) {
@@ -101,8 +101,8 @@ void func_019A23E0(s32 a0) {
             break;
         }
         if (M(s32, a0, 0x4c) < 32) {
-            func_0012A5B0(a0, M(s32, a0, 0xa8), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * ((((f32)(32 - (M(s32, a0, 0x4c)))) * 0.03125f) + 1.0f)), 1);
-        } else if (BtlUnitMoveToward(a0, (a0 + 140), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 1e+01f, 3)) {
+            func_0012A5B0(a0, M(s32, a0, 0xa8), (((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)) * ((((f32)(32 - (M(s32, a0, 0x4c)))) * 0.03125f) + 1.0f)), 1);
+        } else if (BtlUnitMoveToward(a0, (a0 + 140), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 1e+01f, 3)) {
             M(s32, a0, 0x6c) = 1;
         }
         M(s32, a0, 0x6c)--;

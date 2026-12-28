@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[13]; } Block52;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01023E10(s32 a0) {
     s32 v4;
@@ -14,7 +14,7 @@ void func_01023E10(s32 a0) {
     s32 v10[4];
     v4 = ((M(s32, a0, 0x118)) + 52);
     v8 = M(s32, a0, 0x120);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     *(s32 *)v4 = 1;
     v10[0] = M(s32, v8, 0x28);
     M(Block52, v4, 48) = *(Block52 *)(func_0010DB10(M(s32, a0, 0x20), ((u8 *)v10)));

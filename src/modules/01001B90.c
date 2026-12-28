@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[13]; } Block52;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01001550(s32);
 extern s32 func_01001A60(s32);
@@ -28,7 +28,7 @@ void func_01001B90(s32 a0) {
     s32 v20[4];
     v4 = M(s32, a0, 0x118);
     v8 = M(s32, a0, 0x120);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     switch (M(s32, a0, 0x50)) {
     case 0:
         switch (M(s32, a0, 0x54)) {
@@ -122,7 +122,7 @@ void func_01001B90(s32 a0) {
         break;
     case 2:
         if (M(s32, vC, 0x4)) {
-            vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, vC, 0x4)]);
+            vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, vC, 0x4)]);
         }
         switch (M(s32, a0, 0x54)) {
         case 0:
@@ -154,8 +154,8 @@ void func_01001B90(s32 a0) {
             }
             if (KeyListFind(a0, 1, 0)) {
                 CameraStart(0, 32, a0, func_010062F8);
-                UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
-                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x4)) {
+                UnitHitReaction((s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 3);
+                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x4)) {
                     UnitHitReaction(vC, (((M(s32, a0, 0xa8)) + 0x8000) & 0xffff), 0.0f, 0);
                 }
                 func_0011E0F0(vC, func_01004FD8);

@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_011E1550(s32 a0) {
     s32 v4;
@@ -37,7 +37,7 @@ void func_011E1550(s32 a0) {
                 M(s32, v8, 0xc) = 3;
                 M(s32, v8, 0x20) = 0;
             } else {
-                v14 = *(s32 *)D_001082F8;
+                v14 = *(s32 *)btlUnitsPtr;
                 v10 = 0;
                 while (v10 < 12) {
                     if (((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v4)->e[v10].a) {

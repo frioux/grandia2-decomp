@@ -22,7 +22,7 @@ typedef struct  {
     Point push;
 } Popup;
 extern Popup btlHudDamageNums[];
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern void UtilWorldToScreen();
 
 inline static f32 Abs(f32 value) {
@@ -38,7 +38,7 @@ void func_00137500(void) {
             continue;
         }
         if (popup->time < 0) {
-            if (D_00165648 != 0xC) {
+            if (btlActingUnit != 0xC) {
                 continue;
             }
             popup->time = 0;

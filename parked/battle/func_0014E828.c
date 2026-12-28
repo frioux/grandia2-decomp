@@ -77,13 +77,13 @@ typedef struct {
     s32 cooldown;
 } Surprise;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 D_00164ACC;
 extern s32 D_00164AC8;
 extern s32 D_001656DC;
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern Surprise D_001656D0;
-extern f32 D_0016564C;
+extern f32 btlAverageSpeed;
 
 extern void func_0011A2C8(Actor *actor, s32 command);
 extern void func_0011A370(Actor *actor);
@@ -110,7 +110,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
 
 /* Closes on the target, then readies the blow. */
 void func_0014E828(Actor *actor) {
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     ActorData *data = actor->data;
     f32 dx;
     f32 dz;
@@ -137,10 +137,10 @@ void func_0014E828(Actor *actor) {
     case 0:
         switch (actor->step) {
         case 0:
-            actor->speed = ((f32)actor->quickness / D_0016564C) / ((f32)D_00164AC8 * 60.0f + 240.0f);
+            actor->speed = ((f32)actor->quickness / btlAverageSpeed) / ((f32)D_00164AC8 * 60.0f + 240.0f);
             if (actor->target < 4 || target->kind < 0x40) {
                 actor->target = func_00159610(actor, 0, 0x1004);
-                target = &D_00161B18[actor->target];
+                target = &btlUnits[actor->target];
             }
             dx = actor->position.x - actor->goal.x;
             dz = actor->position.z - actor->goal.z;
@@ -154,7 +154,7 @@ void func_0014E828(Actor *actor) {
         case 1:
             actor->timer--;
             if (!(actor->pace <= 0.0f) && actor->timer > 0) {
-                if (!BtlUnitMoveToward(actor, &actor->goal, 3, actor->range * 9.6f * (D_00165648 == 0xC ? actor->pacing : 0.01f), 10.0f)) {
+                if (!BtlUnitMoveToward(actor, &actor->goal, 3, actor->range * 9.6f * (btlActingUnit == 0xC ? actor->pacing : 0.01f), 10.0f)) {
                     return;
                 }
             }
@@ -169,7 +169,7 @@ void func_0014E828(Actor *actor) {
         switch (actor->step) {
         case 0:
             SetMotion(actor, data->motion, data->motionFlags, 0.0f);
-            actor->speed = ((f32)actor->quickness / D_0016564C) / ((f32)D_00164AC8 * 60.0f + 240.0f);
+            actor->speed = ((f32)actor->quickness / btlAverageSpeed) / ((f32)D_00164AC8 * 60.0f + 240.0f);
             actor->step++;
             actor->unk4C = 0;
         case 1:

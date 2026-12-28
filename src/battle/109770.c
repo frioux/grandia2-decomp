@@ -2,7 +2,7 @@
 #include "slots.h"
 
 extern s32 D_00161884;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern void *D_00161878;
 extern void *D_00161AB0;
 extern void *D_00161AF4;
@@ -21,7 +21,7 @@ void func_00109770(void) {
         func_0010FD80();
         func_0010F3B0();
     }
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         memFree(D_0016C314);
         memFree(D_00161AB0);
         func_0025E1F8();

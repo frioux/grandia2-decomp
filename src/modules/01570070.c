@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_01570070(s32 a0, s32 a1) {
     s32 v8;
@@ -38,13 +38,13 @@ void func_01570070(s32 a0, s32 a1) {
         }
         break;
     case 3:
-        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 0);
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
         *(s32 *)a1 = func_0010F748(((u8 *)&v8));
-        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 1);
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
         M(s32, a1, 0x4) = func_0010F748(((u8 *)&v8));
-        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 2);
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
         M(s32, a1, 0x8) = func_0010F748(((u8 *)&v8));
-        v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 3);
+        v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 3);
         M(s32, a1, 0xc) = func_0010F748(((u8 *)&v8));
         M(s32, a1, 0x64)++;
         break;
@@ -53,7 +53,7 @@ void func_01570070(s32 a0, s32 a1) {
         v44 = (a1 + 16);
         v40 = 0;
         while (v40 <= 0) {
-            njSetTextureInfo(v48, PackEntry(*(s32 *)(*(s32 *)D_00108384), (v40 + 4)), 0, 0, 0);
+            njSetTextureInfo(v48, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), (v40 + 4)), 0, 0, 0);
             njSetTextureName(v44, v48, 0, 0x40000000);
             v40 = (v40 + 1);
             v44 = (v44 + 12);
@@ -65,8 +65,8 @@ void func_01570070(s32 a0, s32 a1) {
         M(s32, a1, 0x64)++;
         break;
     case 5:
-        if (BankLoadAsync(0x7e4, PackEntry(*(s32 *)(*(s32 *)D_00108384), 5))) {
-            BattleFree(*(s32 *)(*(s32 *)D_00108384));
+        if (BankLoadAsync(0x7e4, PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 5))) {
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, a1, 0x64) = 0;
             njReleaseTexture((a1 + 68));
             njReleaseTexture((a1 + 48));

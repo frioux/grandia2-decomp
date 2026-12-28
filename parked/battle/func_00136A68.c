@@ -34,7 +34,7 @@ typedef struct  {
 extern Hits btlHudUnitGauges[];
 extern Popup btlHudEnemyComboPopups[];
 extern Popup btlHudPartyComboPopups[];
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 gSpecialBattle;
 extern s32 func_0010BAF0(s32, s32 *);
 extern f32 *UnitPartPosition(s32, s32);
@@ -75,7 +75,7 @@ void func_00136A68(s32 index) {
             slot->count = hits->count;
             slot->kind = index;
             slot->bonus = hits->total;
-            slot->name = (ally) ? (D_00161B18[index].data->record - 1) : (D_00161B18[index].data->kind);
+            slot->name = (ally) ? (btlUnits[index].data->record - 1) : (btlUnits[index].data->kind);
             UtilWorldToScreen(0, UnitPartPosition(index, 1), screen);
             screen[0] -= 41.0f;
             screen[1] += 48.0f;

@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_018007D0(s32 a0) {
     s32 v4;
@@ -24,7 +24,7 @@ void func_018007D0(s32 a0) {
         njCnkSetEasyLightIntensity(0.0f, 1.0f);
         func_00257508(0.0f, 1.0f, 0.0f);
         njSetTexture(M(s32, v4, 0xc));
-        v24 = ((*(s32 *)D_001082F8) + (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 0x950 : 0));
+        v24 = ((*(s32 *)btlUnitsPtr) + (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 0x950 : 0));
         v20 = (*(s32 *)(M(s32, a0, 0x18)) < 4 ? 8 : 4);
         while (v20 > 0) {
             if (M(s32, v24, 0x48) >= 64) {

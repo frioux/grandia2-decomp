@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_019A91B0(s32, f32, f32);
 
 void func_019A8C90(s32 a0) {
@@ -51,7 +51,7 @@ void func_019A8C90(s32 a0) {
                         v14 = x * x + y * y + z * z;
                     }
                     if (v14 < 2.25e+04f) {
-                        v18 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v10]);
+                        v18 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v10]);
                         if (!(((struct { u8 pad[0x1a8]; struct { s32 a; } e[1]; } *)vC)->e[v10].a)) {
                             UnitHitReaction(v18, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v18, 0x80)), (M(f32, a0, 0x88) - M(f32, v18, 0x88)))) * 65536.0) / 6.283184)), 5e+01f, 3);
                         } else {

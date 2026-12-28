@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
 extern s32 func_016B0068(s32, s32);
 extern s32 func_016B0410(s32);
 extern s32 func_016B04D8(s32, s32);
@@ -37,8 +37,8 @@ void func_016B0F90(s32 a0) {
         if (M(s32, a0, 0xc) >= 64) {
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
-            M(s32, *(s32 *)D_00108314, 0x10) = a0;
-            CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v8, 0x58)]), func_016B31C8);
+            M(s32, *(s32 *)btlCameraShotPtr, 0x10) = a0;
+            CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x58)]), func_016B31C8);
             M(s32, a0, 0x24) = func_016B2F98;
             *(s32 *)v4 = 0;
             M(s32, a0, 0xc) = 0;

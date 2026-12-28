@@ -63,9 +63,9 @@ typedef struct {
 } Screen;
 
 extern Menu *D_00170420;
-extern Save D_00164F50;
+extern Save btlOptions;
 extern Screen D_00165DD0;
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern s32 D_00165640;
 extern s32 D_0016572C;
 extern u8 D_00161AC0[];
@@ -92,8 +92,8 @@ void func_00143D80(void) {
     s32 alpha;
     s32 i;
 
-    if ((D_00164F50.flags & 0x10) && D_00165640 == 0x80) {
-        if (D_00164F50.flags & 0xF) {
+    if ((btlOptions.flags & 0x10) && D_00165640 == 0x80) {
+        if (btlOptions.flags & 0xF) {
             Texture(D_00161AC0);
             njQuadTextureStart(1);
             njSetQuadTexture(4, 0xFFFFFFFF);
@@ -104,11 +104,11 @@ void func_00143D80(void) {
             func_00118B08(&scale, &D_0016A858[D_0016572C], 208.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
             Texture(D_00161AD4);
             njSetQuadTexture(2, 0xFFFFFFFF);
-            func_00118B08(&scale, &D_0016A618[D_00164F50.flags & 0xF], 64.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
+            func_00118B08(&scale, &D_0016A618[btlOptions.flags & 0xF], 64.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
             njQuadTextureEnd();
         } else {
             for (i = 0; i < 4; i++) {
-                if (D_00161B18[i].state >= 0x40 && D_00161B18[i].unk1E8 == 0) {
+                if (btlUnits[i].state >= 0x40 && btlUnits[i].unk1E8 == 0) {
                     break;
                 }
             }
@@ -156,7 +156,7 @@ void func_00143D80(void) {
                 func_00118B08(&scale, &D_0016A618[menu->rows[i]], box->x + 16.0f + 80.0f, box->y + 8.0f + 84.0f + i * 36.0f, 25.0f / 49.0f);
                 Texture(D_00161AD0);
                 njSetQuadTexture(i, color);
-                func_00118B08(&scale, &D_0016A758[D_00161B18[i].data->kind], box->x + 16.0f + 0.0f, box->y + 8.0f + 84.0f + i * 36.0f, 0.505050505f);
+                func_00118B08(&scale, &D_0016A758[btlUnits[i].data->kind], box->x + 16.0f + 0.0f, box->y + 8.0f + 84.0f + i * 36.0f, 0.505050505f);
             }
         }
         njQuadTextureEnd();

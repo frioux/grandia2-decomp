@@ -49,7 +49,7 @@ typedef struct {
 } Unit001136B0;
 
 extern Pad001136B0 D_00161808[];
-extern Unit001136B0 D_00161B18[];
+extern Unit001136B0 btlUnits[];
 extern s32 D_00164B28;
 extern s32 D_00164B2C;
 extern s32 D_00164B30;
@@ -108,7 +108,7 @@ void func_001136B0(void) {
             D_00164B2C = 0;
         }
     }
-    attack = &D_00161B18[D_00164B30 + 4].sheet->attacks[D_00164B28];
+    attack = &btlUnits[D_00164B30 + 4].sheet->attacks[D_00164B28];
     if (D_00161808[1].pressed & 0x10) {
         if (--D_00164B2C < 0) {
             D_00164B2C = 17;
@@ -218,8 +218,8 @@ void func_001136B0(void) {
     PRINT(0x170011, D_00167178, attack->unk35);
     ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170012, D_00167188);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1E0012, attack->flags, 8);
-    if (D_00161B18[D_00164B30 + 4].count > 0) {
-        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_00167190, D_00164B30 + 4, D_00161B18[D_00164B30 + 4].sheet->name);
+    if (btlUnits[D_00164B30 + 4].count > 0) {
+        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_00167190, D_00164B30 + 4, btlUnits[D_00164B30 + 4].sheet->name);
     } else {
         ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_001671A8, D_00164B30 + 4);
     }

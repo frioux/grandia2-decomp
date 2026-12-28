@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_0187BC70(s32 a0) {
     s32 v4;
@@ -22,9 +22,9 @@ void func_0187BC70(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x38) = (M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x38) + 0.5f);
+            M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x38) = (M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x38) + 0.5f);
             M(Block12, a0, 128) = *(Block12 *)(UnitPartPosition(4, 51));
-            M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x38) = (M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x38) - 0.5f);
+            M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x38) = (M(f32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x38) - 0.5f);
             if (KeyListFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }

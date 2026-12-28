@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 extern f32 func_014B0AA8(s32);
 extern s32 func_014B0DF8(s32, s32, s32);
 extern s32 func_014B1C80(s32, s32, f32, f32);
@@ -26,9 +26,9 @@ void func_014B1378(s32 a0, s32 a1) {
     M(f32, M(s32, a1, 0x4), 0x10) = M(f32, v10, 0x88);
     func_014B0DF8(a1, M(s32, a0, 0x220), M(s32, a0, 0x224));
     func_00257580(3);
-    v20 = (M(f32, M(s32, a0, 0x8), 0x80) - M(f32, *(s32 *)D_00108314, 0x20));
-    v24 = (M(f32, M(s32, a0, 0x8), 0x84) - M(f32, *(s32 *)D_00108314, 0x24));
-    v28 = (M(f32, M(s32, a0, 0x8), 0x88) - M(f32, *(s32 *)D_00108314, 0x28));
+    v20 = (M(f32, M(s32, a0, 0x8), 0x80) - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+    v24 = (M(f32, M(s32, a0, 0x8), 0x84) - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+    v28 = (M(f32, M(s32, a0, 0x8), 0x88) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
     njUnitVector(((u8 *)&v20));
     njCnkSetEasyMultiAmbient(0.0f, 0.0f, 0.0f);
     njCnkSetEasyMultiLightSwitch(1, 0);

@@ -8,7 +8,7 @@ extern s32 __fixdfsi(s32);
 extern s32 __muldf3(s32, s64);
 extern s32 BtlCircleSegIntersect(s32 *, f32 *, f32 *);
 extern void func_00129750(u8 *, s32, s32);
-extern s32 D_00161B18;
+extern s32 btlUnits;
 extern s64 D_00167BD0;
 
 s32 BtlPathAvoidHeading(void *arg0, void *arg1, s32 arg2, f32 fparg0) {
@@ -94,7 +94,7 @@ s32 BtlPathAvoidHeading(void *arg0, void *arg1, s32 arg2, f32 fparg0) {
     }
     while (var_s1_2 >= 0);
     *(sp + (*((s32 *) (((u8 *) arg0) + 0)))) = 0;
-    var_s3 = &D_00161B18;
+    var_s3 = &btlUnits;
     var_f20 = 99999.9f;
     var_s1_3 = 0;
     var_s2 = sp;

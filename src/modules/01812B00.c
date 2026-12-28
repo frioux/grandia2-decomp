@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01810878(s32, s32);
 
 void func_01812B00(s32 a0) {
@@ -16,7 +16,7 @@ void func_01812B00(s32 a0) {
         func_01810878(v4, v4);
     }
     njFogDisable();
-    vC = *(s32 *)D_001082F8;
+    vC = *(s32 *)btlUnitsPtr;
     v10 = (v4 + 120);
     func_00257528(1.0f, 1.0f, 1.0f);
     njCnkSetEasyLightIntensity(0.0f, 1.0f);

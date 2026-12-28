@@ -43,7 +43,7 @@ typedef struct  {
     u8 unk0[0x20];
 } Sprite;
 extern Gauge btlHudUnitGauges[];
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Sprite D_00168380[];
 extern Sprite D_001684C0;
 extern s32 *UnitPartPosition(s32, s32);
@@ -63,9 +63,9 @@ void func_00136FA8(void) {
     s32 i;
     Actor *actors;
     for (i = 0; i < 12; i++, gauge++) {
-        if (((gauge->amount >= 0) && (D_00161B18[i].alpha > 0.0f)) && (D_00161B18[i].flags & 1)) {
-            njSetQuadTexture(0, (((s32) (D_00161B18[i].alpha * 255.0f)) << 24) | 0xFFFFFF);
-            actors = D_00161B18;
+        if (((gauge->amount >= 0) && (btlUnits[i].alpha > 0.0f)) && (btlUnits[i].flags & 1)) {
+            njSetQuadTexture(0, (((s32) (btlUnits[i].alpha * 255.0f)) << 24) | 0xFFFFFF);
+            actors = btlUnits;
             UtilWorldToScreen(0, UnitPartPosition(i, 1), &screen);
             screen.x -= 41.0f;
             screen.y += 48.0f;

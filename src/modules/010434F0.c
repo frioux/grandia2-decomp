@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082E0[];
+extern u8 btlFrameCountPtr[];
 
 void func_010434F0(s32 a0) {
     s32 v4;
@@ -27,7 +27,7 @@ void func_010434F0(s32 a0) {
             M(f32, v4, 0xc) = (M(f32, v4, 0xc) + 0.015625f);
             *(f32 *)v4 = (*(f32 *)v4 - 0.015625f);
         }
-        if (!((*(s32 *)(*(s32 *)D_001082E0)) & 1)) {
+        if (!((*(s32 *)(*(s32 *)btlFrameCountPtr)) & 1)) {
             M(s32, v4, 0x20)++;
             if (M(s32, v4, 0x20) >= 4) {
                 M(s32, v4, 0x20) = 0;

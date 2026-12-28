@@ -11,7 +11,7 @@ typedef struct  {
 } Pad0010E3F0;
 extern volatile u32 D_00108040;
 extern Pad0010E3F0 D_00161808[];
-extern u8 D_00164F50[];
+extern u8 btlOptions[];
 extern s32 D_00164B28;
 extern s32 D_00164B2C;
 extern s32 D_00164B30;
@@ -37,10 +37,10 @@ void func_0010E3F0(void) {
     s32 heap[2];
     s32 mode;
     s32 shift;
-    if (((D_00164F50[0x53D] & 0x40) && ((D_00161808[1].held & 0x202) == 0x202)) && (D_00161808[1].pressed & 8)) {
-        D_00164F50[0x53D] ^= 0x80;
+    if (((btlOptions[0x53D] & 0x40) && ((D_00161808[1].held & 0x202) == 0x202)) && (D_00161808[1].pressed & 8)) {
+        btlOptions[0x53D] ^= 0x80;
     }
-    if (!(D_00164F50[0x53D] & 0x80)) {
+    if (!(btlOptions[0x53D] & 0x80)) {
         return;
     }
     if (!(D_00108040 & 0xFFFF)) {

@@ -47,9 +47,9 @@ typedef struct  {
     u8 pad84[0x1D0];
 } Stats00109A80;
 extern volatile u32 D_00108040;
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern Request00109A80 *D_00161804;
-extern u8 D_00164F50[];
+extern u8 btlOptions[];
 extern u8 D_00164F74[];
 extern Setup00109A80 D_001655C8;
 extern u8 D_001655D8[];
@@ -81,8 +81,8 @@ void func_00109A80(void) {
     D_001657AC = 0;
     D_001656E0 = 0;
     D_001657B0 = 0;
-    if (D_00161800 != 0) {
-        *((Save00109A80 *) D_00164F50) = *D_00161804->save;
+    if (btlStartMode != 0) {
+        *((Save00109A80 *) btlOptions) = *D_00161804->save;
         for (i = 0; i < 4; i++) {
             D_001655C8.unk10[i] = 0;
         }
@@ -119,9 +119,9 @@ void func_00109A80(void) {
             }
         }
         D_00108040 = 0x240000;
-        D_001655C8.pace = (D_00164F50[0x53E] & 0x30) >> 4;
+        D_001655C8.pace = (btlOptions[0x53E] & 0x30) >> 4;
         D_001655C8.count = D_00161804->count;
-        D_001655C8.kind = D_00164F50[0x42A];
+        D_001655C8.kind = btlOptions[0x42A];
     } else {
         file = (*((char *(**)(s32)) memAllocSlot))(0x2000);
         if (!func_00144890(D_00166218, file)) {
@@ -221,20 +221,20 @@ void func_00109A80(void) {
             }
             while (key != 0);
         } else {
-            D_00164F50[0x24] = 1;
+            btlOptions[0x24] = 1;
         }
         memFree(file);
-        *((s32 *) D_00164F50) = 0;
-        *((s32 *) (D_00164F50 + 4)) = 1234567;
-        D_00164F50[0x53D] = 0xC0;
-        *((s32 *) (D_00164F50 + 0xC)) = 12345;
-        *((s32 *) (D_00164F50 + 8)) = 12345;
-        D_00164F50[0x23] = 0;
-        *((s32 *) (D_00164F50 + 0x10)) = 0;
-        *((s32 *) (D_00164F50 + 0x14)) = 0;
-        *((s32 *) (D_00164F50 + 0x18)) = 0;
-        *((s32 *) (D_00164F50 + 0x1C)) = 0;
-        *((s32 *) (D_00164F50 + 0x65C)) = 0;
+        *((s32 *) btlOptions) = 0;
+        *((s32 *) (btlOptions + 4)) = 1234567;
+        btlOptions[0x53D] = 0xC0;
+        *((s32 *) (btlOptions + 0xC)) = 12345;
+        *((s32 *) (btlOptions + 8)) = 12345;
+        btlOptions[0x23] = 0;
+        *((s32 *) (btlOptions + 0x10)) = 0;
+        *((s32 *) (btlOptions + 0x14)) = 0;
+        *((s32 *) (btlOptions + 0x18)) = 0;
+        *((s32 *) (btlOptions + 0x1C)) = 0;
+        *((s32 *) (btlOptions + 0x65C)) = 0;
     }
     D_001655C8.unkC = 0;
 }

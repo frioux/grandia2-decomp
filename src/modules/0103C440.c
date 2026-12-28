@@ -5,8 +5,8 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001082F8[];
-extern u8 D_00108318[];
+extern u8 btlUnitsPtr[];
+extern u8 btlMoviePlayerPtr[];
 extern u8 D_00108354[];
 extern u8 D_00108364[];
 extern u8 D_01045F10[];
@@ -78,12 +78,12 @@ void func_0103C440(s32 a0) {
                 M(s32, a0, 0x34) = 0;
                 M(s32, a0, 0x104) = func_0103D788;
                 func_00114FF0(D_01045F10, 4);
-                func_00256758(*(s32 *)(*(s32 *)D_00108318), func_0103D9F8, *(s32 *)(*(s32 *)D_00108318));
+                func_00256758(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_0103D9F8, *(s32 *)(*(s32 *)btlMoviePlayerPtr));
                 M(s32, a0, 0x54)++;
             }
             break;
         case 1:
-            vC = ((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)D_00108318)), 0x20)))(*(s32 *)(*(s32 *)D_00108318));
+            vC = ((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x20)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr));
             if (vC == 2) {
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x54)++;
@@ -91,17 +91,17 @@ void func_0103C440(s32 a0) {
             break;
         case 2:
             if (KeyListFind(a0, 3, 0)) {
-                ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)D_00108318)), 0x28)))(*(s32 *)(*(s32 *)D_00108318), 0);
-                func_00256A90(*(s32 *)(*(s32 *)D_00108318), 255);
-                func_00256AB8(*(s32 *)(*(s32 *)D_00108318), 0);
-                func_00256B00(*(s32 *)(*(s32 *)D_00108318), 0.0f, 0.0f);
-                func_00256B08(*(s32 *)(*(s32 *)D_00108318), 6.4e+02f, 4.8e+02f);
-                func_00256B10(*(s32 *)(*(s32 *)D_00108318), 3.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 0, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 1, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 2, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256B38(*(s32 *)(*(s32 *)D_00108318), 3, 1.0f, 1.0f, 1.0f, 1.0f);
-                func_00256AE8(*(s32 *)(*(s32 *)D_00108318), 4);
+                ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+                func_00256A90(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 255);
+                func_00256AB8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+                func_00256B00(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0.0f, 0.0f);
+                func_00256B08(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 6.4e+02f, 4.8e+02f);
+                func_00256B10(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256B38(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
+                func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 4);
                 vC = 0;
                 while (vC < 8) {
                     v10[vC] = 0;
@@ -117,8 +117,8 @@ void func_0103C440(s32 a0) {
                     v10[vC] = 1.0f;
                     vC = (vC + 1);
                 }
-                func_00256A78(*(s32 *)(*(s32 *)D_00108318), 0, ((u8 *)v10));
-                func_00256BB0(*(s32 *)(*(s32 *)D_00108318), 1);
+                func_00256A78(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, ((u8 *)v10));
+                func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -140,20 +140,20 @@ void func_0103C440(s32 a0) {
                 func_00125CE0(M(s32, v4, 0x10), M(s32, v4, 0x14), 0);
                 M(f32, *(s32 *)D_00108364, 0x1c) = 1.2e+03f;
             } else if (M(s32, a0, 0x4c) == 2) {
-                func_00256AE8(*(s32 *)(*(s32 *)D_00108318), 2);
+                func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
                 func_0010D370(a0, 7, 0.0f);
                 func_0010D370(a0, 2, 1.0f);
                 vC = 0;
                 while (vC < 12) {
-                    (((struct { s32 h[12]; } *)v10)->h[vC]) = M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x134);
+                    (((struct { s32 h[12]; } *)v10)->h[vC]) = M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x134);
                     vC = (vC + 1);
                 }
                 func_0011DEB0(a0, 0);
                 M(s32, v4, 0x28) = 0;
                 vC = 0;
                 while (vC < 12) {
-                    if ((((struct { s32 h[12]; } *)v10)->h[vC]) >= M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x134)) {
-                        M(s32, v4, 0x28) = ((M(s32, v4, 0x28)) + (((((struct { s32 h[12]; } *)v10)->h[vC])) - (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x134))));
+                    if ((((struct { s32 h[12]; } *)v10)->h[vC]) >= M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x134)) {
+                        M(s32, v4, 0x28) = ((M(s32, v4, 0x28)) + (((((struct { s32 h[12]; } *)v10)->h[vC])) - (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x134))));
                     } else {
                         M(s32, v4, 0x28) = ((M(s32, v4, 0x28)) + ((((struct { s32 h[12]; } *)v10)->h[vC])));
                     }
@@ -192,7 +192,7 @@ void func_0103C440(s32 a0) {
             if (M(s32, a0, 0x4c) < 87) {
                 M(f32, *(s32 *)D_00108364, 0x14) = ((M(f32, UnitPartPosition(*(s32 *)a0, 1), 0x4) - 1.5e+02f) + ((1.0f - (((f32)(M(s32, a0, 0x4c))) / 86.0f)) * 1e+03f));
             }
-            if (!(*(s32 *)(*(s32 *)D_00108318))) {
+            if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
                 CameraStart(1, 64, 0, 0);
                 (*(void (**)(void))func_00114E50Slot)();
                 if (M(s32, v4, 0x28) >= 0x3e8) {

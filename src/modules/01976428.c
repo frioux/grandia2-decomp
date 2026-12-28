@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_019780F0[];
 
 void func_01976428(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -14,7 +14,7 @@ void func_01976428(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a1 == 45) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 69) {
-        UnitHitReaction((((M(s32, v10, 0x58)) * 0x254) + (*(s32 *)D_001082F8)), M(s32, (((M(s32, v10, 0x58)) * 0x254) + (*(s32 *)D_001082F8)), 0xa8), 0.0f, 0);
+        UnitHitReaction((((M(s32, v10, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), M(s32, (((M(s32, v10, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), 0xa8), 0.0f, 0);
     } else if (a1 == 0x12c) {
         M(s32, v10, 0x54)++;
     }

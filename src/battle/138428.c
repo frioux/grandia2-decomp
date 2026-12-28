@@ -7,7 +7,7 @@ typedef struct {
 } Unk1702E0;
 
 extern Unk1702E0 *btlHudStatChanges[12];
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern void BattleFree(void *block);
 
 void func_00138428(void) {
@@ -18,7 +18,7 @@ void func_00138428(void) {
         p = btlHudStatChanges[i];
         if (p != 0) {
             if (p->timer < 0) {
-                if (D_00165648 != 12) {
+                if (btlActingUnit != 12) {
                     continue;
                 }
                 p->timer = 0;

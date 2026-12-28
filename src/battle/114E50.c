@@ -16,17 +16,17 @@ struct Player00114E50 {
 };
 
 extern s32 D_00161894;
-extern Player00114E50 *D_00161898;
+extern Player00114E50 *btlMoviePlayer;
 extern void *D_0016CB9C;
 extern void BattleFree(void *);
 
 void func_00114E50(void) {
     if (D_00161894 != 0) {
-        if (D_00161898 != 0) {
-            D_00161898->funcs->stop(D_00161898);
-            D_00161898->funcs->destroy(D_00161898);
+        if (btlMoviePlayer != 0) {
+            btlMoviePlayer->funcs->stop(btlMoviePlayer);
+            btlMoviePlayer->funcs->destroy(btlMoviePlayer);
             BattleFree(D_0016CB9C);
-            D_00161898 = 0;
+            btlMoviePlayer = 0;
         }
         func_00256910();
         D_00161894 = 0;

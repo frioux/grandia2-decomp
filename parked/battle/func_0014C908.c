@@ -18,7 +18,7 @@ typedef struct  {
     s32 angle;
     u8 unkAC[0x1A8];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Actor D_00162468[];
 
 void func_0014C908(void) {
@@ -31,17 +31,17 @@ void func_0014C908(void) {
     for (actor = D_00162468, i = 4; i < 12; actor++, i++) {
         if (actor->state >= 0x40) {
             best = 99999.9f;
-            for (j = 0, other = D_00161B18; j < 4; j++, other++) {
+            for (j = 0, other = btlUnits; j < 4; j++, other++) {
                 if ((other->state >= 0x40) && ((*((f32 (**)(Position *, Position *)) njDistanceP2PSlot))(&other->position, &actor->position) < best)) {
                     best = (*((f32 (**)(Position *, Position *)) njDistanceP2PSlot))(&other->position, &actor->position);
                     actor->target = j;
                 }
             }
-            other = &D_00161B18[actor->target];
+            other = &btlUnits[actor->target];
             actor->angle = (s32) ((atan2f(other->position.x - actor->position.x, other->position.z - actor->position.z) * 65536.0) / 6.283184);
         }
     }
-    for (actor = D_00161B18, i = 0; i < 4; actor++, i++) {
+    for (actor = btlUnits, i = 0; i < 4; actor++, i++) {
         do {
             if (actor->state >= 0x40) {
                 best = 99999.9f;

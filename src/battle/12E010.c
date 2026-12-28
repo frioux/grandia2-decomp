@@ -28,7 +28,7 @@ typedef struct {
 
 extern f32 D_00165D70[];
 extern void *D_00161AD4;
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern Puff0012E010 D_0016EAA8[][8];
 extern u8 D_00168110[];
 extern f32 func_00118688(s32);
@@ -59,7 +59,7 @@ void func_0012E010(Unit0012E010 *unit) {
                 sprite.width = sprite.height = puff->size + puff->size;
                 njSetQuadTexture(1, (__fixunssfsi(puff->alpha * 4278190080.0f * unit->fade * D_00165D70[unit->id]) & 0xFF000000) | 0xFFFFFF);
                 func_001191E8(&sprite, D_00168110 + i * 0x20, unit->x,
-                              top + puff->rise + njSin((D_00161880 << 10) - i * 0x3000) * 8.0f,
+                              top + puff->rise + njSin((btlFrameCount << 10) - i * 0x3000) * 8.0f,
                               unit->z, 0.0f);
             }
         }

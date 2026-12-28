@@ -6,10 +6,10 @@ typedef struct {
     u32 unk8;
     u32 unkC;
 } E;
-extern E btlUnits[];
+extern E sysHeapNodes[];
 
 s32 func_00269C20(u32 a) {
-    E *e = btlUnits;
+    E *e = sysHeapNodes;
     s32 i;
 
     for (i = 0; i < 0x578; i++, e++) {

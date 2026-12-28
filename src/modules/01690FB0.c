@@ -5,14 +5,14 @@
 
 typedef struct { s32 w[4]; } Block16;
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01691B30(s32, s32);
 
 void func_01690FB0(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     f32 v10;
-    M(Block16, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a1, 0x8)]), 16) = M(Block16, a1, 0x14c);
+    M(Block16, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a1, 0x8)]), 16) = M(Block16, a1, 0x14c);
     switch (*(s32 *)a1) {
     case 0:
         M(s32, a1, 0x4) = 0;
