@@ -275,7 +275,7 @@ void MsgChoiceBegin(void);
 void MsgPageEnd(void);
 void MsgTextClear(s32 arg);
 void MsgSkipPage(s32 arg);
-void func_0019A870(MsgShopArgs *args);
+void PartyPickOpen(MsgShopArgs *args);
 void func_0019A9F8(MsgShopArgs *args);
 void SndSetBankVolume(u8 a, u8 b, u8 c);
 void SndSetLoop(u8 a, s32 b);
@@ -440,7 +440,7 @@ void MsgRunCommands(void) {
                     D_00237168.unk8 = *(D_00236E24++);
                     D_00237168.unkC = *(D_00236E24++);
                     D_00237168.unk10 = *(D_00236E24++);
-                    func_0019A870(&D_00237168);
+                    PartyPickOpen(&D_00237168);
                     return;
                 case 4:
                     func_0019A9F8(&D_00237168);

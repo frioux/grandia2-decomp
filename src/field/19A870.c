@@ -47,7 +47,7 @@ Object *func_0020D248(s32);
 s32 func_002075C0(s32, s32, s32);
 void func_00207688(s32, s32);
 
-void func_0019A870(Screen *screen) {
+void PartyPickOpen(Screen *screen) {
     u32 i;
     s32 value;
     Party *party;

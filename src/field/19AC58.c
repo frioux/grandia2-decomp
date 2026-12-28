@@ -21,7 +21,7 @@ extern NJS_TEXANIM D_002410B8[];
 
 s32 ScriptFlagTest(s32 flag);
 
-void func_0019AC58(Screen *screen) {
+void PartyPickDrawCursor(Screen *screen) {
     NJS_SPRITE sprite;
     NJS_POINT2 point;
     s32 who;

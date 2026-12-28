@@ -32,7 +32,7 @@ extern void MsgBoxesClose(void);
 extern void MsgClose(void);
 extern void MsgPlaySound(s32);
 extern s32 ScriptFlagTest(s32);
-extern void func_0019AB38(u8 *);
+extern void PartyPickTick(u8 *);
 extern void func_001A3E50(s32);
 extern void func_001AAC68(void);
 extern void func_001C27C8(void);
@@ -130,7 +130,7 @@ open:
     } else if (gFieldShopOpen != 0) {
         func_001C27C8();
     }
-    func_0019AB38(D_00237168);
+    PartyPickTick(D_00237168);
     D_00239E9C = (*(s32 (**)(s32, s32)) 0x1017FC)(moved, (*(s32 (**)(void)) 0x101828)());
     before = (*(s32 (**)(void)) 0x101828)();
     D_00239E98 = (*(s32 (**)(s32, s32)) 0x1017FC)(start, before);

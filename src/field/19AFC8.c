@@ -40,7 +40,7 @@ void func_00222518(s32 *a, f32 *b);
 
 /* Plays motions 1, 2, 3 (three times), 4, 3 (four times), 4 on `pose` and then
  * repeats the last two. `state` 0 starts over. */
-void func_0019B038(s32 state, Pose *pose, s32 arg) {
+void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
     s32 a;
     f32 b;
 
@@ -131,8 +131,8 @@ extern s32 D_00237144;
 extern u8 D_00236ED0[];
 extern u8 D_00236F30[];
 
-/* As func_0019B038, with the second records and state. */
-void func_0019B2A0(s32 state, Pose *pose, s32 arg) {
+/* As PartyPickMotionA, with the second records and state. */
+void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
     s32 a;
     f32 b;
 
@@ -225,8 +225,8 @@ extern s32 D_00237150;
 extern u8 D_00236F80[];
 extern u8 D_00236FE8[];
 
-/* As func_0019B038, with the third records and state. */
-void func_0019B540(s32 state, Pose *pose, s32 arg) {
+/* As PartyPickMotionA, with the third records and state. */
+void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
     s32 a;
     f32 b;
 

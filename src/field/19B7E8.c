@@ -15,7 +15,7 @@ void func_0019BB28(u8 *events, Model *model, s32 other, f32 frame);
 s32 func_00216D88(Model *model);
 void func_00222518(f32 *a, f32 *b);
 
-void func_0019B7E8(s32 step, Model *model, s32 other) {
+void PartyPickMotionD(s32 step, Model *model, s32 other) {
     f32 a;
     f32 b;
 

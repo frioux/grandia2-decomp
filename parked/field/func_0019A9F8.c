@@ -35,7 +35,7 @@ extern u8 D_00237128[]; /* slot of each member */
 Field *func_001FCDD8(void);
 Model *func_001D5238(u8 id);
 Effect *func_0020DDB8(u8 id);
-void func_0019A848(void);
+void PartyPickReset(void);
 s32 func_00207688(s32 a, s32 b);
 
 void func_0019A9F8(Party *party)
@@ -81,6 +81,6 @@ void func_0019A9F8(Party *party)
     }
   }
 
-  func_0019A848();
+  PartyPickReset();
   func_00207688(1, new_var2);
 }
