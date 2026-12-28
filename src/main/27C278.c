@@ -2,8 +2,10 @@
 /* score 190 */
 #include "common.h"
 
+/* volatile in delay slots */
+
 struct sceDmaEnv;
-void _sceDmaBzero();
+void func_0027C218(u8 *, s32);
 s32 sceDmaPutEnv(struct sceDmaEnv *);
 s32 func_0027C278(s32);
 typedef struct  {
@@ -39,7 +41,7 @@ s32 func_0027C278(s32 arg0) {
     }
     *((volatile u32 *) 0x1000E010) = 0xFF1F;
     *((volatile u32 *) 0x1000E010) &= 0xFF1F0000;
-    _sceDmaBzero(buf);
+    func_0027C218(buf, 0x14);
     sceDmaPutEnv(buf);
     if (arg0 == 1) {
         *((volatile u32 *) 0x1000E000) |= 1;

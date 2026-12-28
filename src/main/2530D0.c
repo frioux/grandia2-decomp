@@ -23,14 +23,14 @@ typedef struct  {
 extern s32 D_002E6590;
 extern C D_002E6530;
 extern void *memset(void *, s32, u32);
-extern s32 func_00297388(void);
+extern s32 sceMcInit(void);
 extern s32 func_00252AD8(s32, void *);
 
 s32 func_002530E0(s32 a, s32 b, s32 c, void (*idle)(void)) {
     u8 info[0x40];
     if (D_002E6590 == 0) {
         memset(&D_002E6530, 0, 0x40);
-        if (func_00297388() != 0) {
+        if (sceMcInit() != 0) {
             return -0x100;
         }
         if (idle != 0) {
@@ -56,22 +56,22 @@ s32 func_002530E0(s32 a, s32 b, s32 c, void (*idle)(void)) {
 }
 
 extern char D_40A240[];
-extern s32 func_00297D80(s32, s32, s32, s32, s32, char *);
-extern s32 func_00297B08(s32, s32 *, s32 *);
+extern s32 sceMcGetDir(s32, s32, s32, s32, s32, char *);
+extern s32 sceMcSync(s32, s32 *, s32 *);
 
 s32 func_002531C8(s32 a, s32 b) {
     s32 r;
     s32 cmd;
     s32 result;
 
-    r = func_00297D80(a, 0, b, 0, 1, D_40A240);
+    r = sceMcGetDir(a, 0, b, 0, 1, D_40A240);
     if (r < 0) {
         return -0xFB;
     }
     if (r != 0) {
         return -1;
     }
-    func_00297B08(0, &cmd, &result);
+    sceMcSync(0, &cmd, &result);
     if (result == 0) {
         return -0xFB;
     }

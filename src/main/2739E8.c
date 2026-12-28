@@ -32,10 +32,10 @@ extern u8 D_003E84A0[][0x40];
 extern u8 D_003E94A0[];
 extern u8 D_BBB450[];
 extern void func_0026FA68(u8 *, s32, s32, u8 *);
-extern void func_00285E30(u8 *, s16, s32, s32, s32, s32, s32, s32);
+extern void sceGsSetDefLoadImage(u8 *, s16, s32, s32, s32, s32, s32, s32);
 extern void FlushCache(s32);
-extern void func_00286158(u8 *, u8 *);
-extern void func_00285B18(s32, s32);
+extern void sceGsExecLoadImage(u8 *, u8 *);
+extern void sceGsSyncPath(s32, s32);
 
 /* Interrupts off, retried until the CPU's status register agrees. */
 static __inline__ void disable(void) {
@@ -69,11 +69,11 @@ void func_00273A88(s32 format, s32 bank) {
             count = 256;
         }
         func_0026FA68(D_003E84A0[bank], pal, count, D_003E94A0);
-        func_00285E30(D_BBB450, clut, 1, 0, 0, 0, width, height);
+        sceGsSetDefLoadImage(D_BBB450, clut, 1, 0, 0, 0, width, height);
         FlushCache(0);
         disable();
-        func_00286158(D_BBB450, D_003E94A0);
-        func_00285B18(0, 0);
+        sceGsExecLoadImage(D_BBB450, D_003E94A0);
+        sceGsSyncPath(0, 0);
         __asm__ volatile("ei");
     }
 }

@@ -75,7 +75,7 @@ extern struct ThreadParam D_011464C8;
 struct _sif_queue_data;
 struct _sif_serve_data;
 s32 func_00295EB8(s32);
-void func_002949B0(void);
+void _sceCdSemaInit(void);
 s32 func_00295E48(s32);
 void printf(s32, ...);
 void sceSifInitRpc(s32);
@@ -88,7 +88,7 @@ extern char D_004003F0[];
 s32 func_00295EB8(s32 arg0) {
     s32 i;
 
-    func_002949B0();
+    _sceCdSemaInit();
     if (D_003F9F54 != PollSema(D_003F9F54)) {
         if (D_003F9F40 > 0) {
             printf(D_004003C8, arg0, D_003F9F44);
