@@ -1,4 +1,3 @@
-/* Parked: score 385. Battle set-up; only the order of the last stores and of a loop set-up differ. */
 #include "common.h"
 
 typedef struct  {
@@ -127,9 +126,6 @@ void func_00108AF0(void) {
     } else {
         if ((D_001655C8[0x14] >= 31) && (D_001655C8[0x14] <= 35)) {
             gSpecialBattle = D_001655C8[0x14] + 70;
-            do {
-            }
-            while (0);
             p = &D_001655C8[0x14];
             for (i = 0; i < 8; i++, p++) {
                 if ((*p) != 0) {
@@ -190,15 +186,15 @@ void func_00108AF0(void) {
     func_00131708();
     func_0012D040();
     func_00147D20();
-    D_00165640 = 1;
-    D_0016C31C = 1;
     D_00161888 = 0;
     D_0016188C = 0;
     D_00161890 = 0;
     D_00164B48 = 0;
     D_00161884 = 0;
+    D_00165640 = 1;
     D_00165644 = 0;
     D_00161880 = 0;
+    D_0016C31C = 1;
     D_0016C320 = 0.0f;
     D_00165678 = 0;
     if (D_001656DC == 0) {
