@@ -1614,12 +1614,13 @@ class Decompiler:
         value = state.reg.get(register)
         if value is None or ins[i][1] != "beq" and ins[i][1] != "beqz" and value.kind not in ("load", "var"):
             return None
-        cases, default, finished, low = {}, None, i, None
-        paths = [i]
+        cases, default, finished = {}, None, i
+        # each path of the tree knows what the value can still be: [low, high)
+        paths = [(i, None, None)]
+        ranges, ends = [], []
         constants = {r: e.a[0] for r, e in state.reg.items() if e.kind == "k"}
-        first = True
         while paths:
-            p = paths.pop(0)
+            p, low, high = paths.pop(0)
             while True:
                 if p >= self.f.end:
                     return None
@@ -1638,32 +1639,50 @@ class Decompiler:
                 elif op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register and p + 1 < self.f.end \
                         and ins[p + 1][1] in ("beqz", "bnez") or op in ("bltz", "bgez", "blez", "bgtz") \
                         and ops[0] == register:
-                    less = int(ops[2], 0) if op.startswith("slti") else None
-                    if op.startswith("s"):
+                    # the values on the branch taken, and on the one falling through
+                    less = None
+                    if op == "slti":
+                        less = int(ops[2], 0)
                         p += 1
-                    goal = self.target(p)
-                    if op == "bltz":
-                        low = 0
-                    if less is not None and low is not None and ins[p][1] == "bnez" and goal != default \
-                            and low < less <= low + 8 and (not tests(goal) or ins[goal][1] == "b"
-                                                          and self.target(goal) == default):
-                        # `case 0: case 1:` with nothing below them in the tree
-                        cases.setdefault(goal, []).extend(range(low, less))
-                    elif tests(goal):
-                        paths.append(goal)
-                    elif default not in (None, goal):
-                        return None
+                        below = ins[p][1] == "bnez"
+                    elif op.startswith("s"):
+                        p += 1
+                        below = None
                     else:
-                        default = goal
+                        less, below = {"bltz": (0, True), "bgez": (0, False),
+                                       "blez": (1, True), "bgtz": (1, False)}[op]
+                    goal = self.target(p)
+                    under = (low, less if high is None or less is not None and less < high else high)
+                    over = (less if low is None or less is not None and less > low else low, high)
+                    taken, fall = (under, over) if below else (over, under)
+                    if less is None or below is None:
+                        taken = fall = (None, None)
+                    if tests(goal) and not (ins[goal][1] == "b" and None not in taken):
+                        paths.append((goal, *taken))
+                    else:
+                        ranges.append((goal, *taken))
+                    low, high = fall
                     p += 2
                 elif op in ("b", "j"):
-                    if default not in (None, self.target(p)):
-                        return None
-                    default = self.target(p)
+                    ends.append((self.target(p), low, high))
                     finished = max(finished, p + 2)
                     break
                 else:
                     return None
+        # the default is where the values without limits go
+        open_ends = {goal for goal, low, high in ends + ranges if low is None or high is None}
+        if len(open_ends) > 1:
+            return None
+        default = open_ends.pop() if open_ends else ends[0][0] if ends else None
+        listed = {n for values in cases.values() for n in values}
+        for goal, low, high in ends + ranges:
+            if goal != default:
+                if low is None or high is None or high - low > 8:
+                    return None
+                values = [n for n in range(low, high) if n not in listed]
+                if values:
+                    cases.setdefault(goal, []).extend(values)
+                    listed.update(values)
         if default is None or not cases:
             return None
         if value.kind in ("cmp", "not", "&&", "||", "dpcmp") \
