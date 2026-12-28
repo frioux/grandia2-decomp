@@ -24,7 +24,8 @@ s32 func_0021ED48(S21ED48 *node, S21ED48 *target, void *arg) {
     do {
     }
     while (0);
-    while (1) {
+retry:
+    do {
         do {
         }
         while (0);
@@ -33,7 +34,7 @@ s32 func_0021ED48(S21ED48 *node, S21ED48 *target, void *arg) {
             }
             while (0);
             node = node->link;
-            continue;
+            goto retry;
         }
         (*((void (**)(void)) 0x10087C))();
         state = node->state;
@@ -66,8 +67,6 @@ s32 func_0021ED48(S21ED48 *node, S21ED48 *target, void *arg) {
         }
         while (0);
         node = node->next;
-        if (node == 0) {
-            return 0;
-        }
-    }
+    } while (node != 0);
+    return 0;
 }

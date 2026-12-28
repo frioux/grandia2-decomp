@@ -60,7 +60,13 @@ void func_00218CE8(void) {
     (*(void (**)(f32, f32, f32))0x103388)(D_00249460.x, *q++, *q);
     light = (S218CE8Light *)((u8 *)D_0024945C + 8);
     D_0023AF3C = 0.0f;
-    D_0023AF44 = D_0023AF40 = D_0023AF48 = light->unk28;
+    {
+        f32 g = light->unk28;
+
+        D_0023AF48 = g;
+        D_0023AF40 = g;
+        D_0023AF44 = g;
+    }
     D_0023AF38 = 0.0f;
     D_0023AF34 = 0.0f;
     if (light->flags & 1) {

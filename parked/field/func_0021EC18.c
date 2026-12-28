@@ -19,11 +19,12 @@ extern void func_002146B8(u8 *);
 s32 func_0021EC18(S21EC18 *node, S21EC18 *target, void *arg) {
     s32 state;
 
-    while (1) {
+retry:
+    do {
         state = node->state;
         if (node->flags & 0x1000) {
             node = node->link;
-            continue;
+            goto retry;
         }
         (*(void (**)(void))0x10087C)();
         if (!(state & 1)) {
@@ -46,8 +47,6 @@ s32 func_0021EC18(S21EC18 *node, S21EC18 *target, void *arg) {
         }
         (*(void (**)(void))0x10080C)();
         node = node->next;
-        if (node == 0) {
-            return 0;
-        }
-    }
+    } while (node != 0);
+    return 0;
 }
