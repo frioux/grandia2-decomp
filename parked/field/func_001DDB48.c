@@ -22,9 +22,9 @@ extern u8 *D_0023A3D4;
 extern s32 D_00239E84;
 extern s32 D_00239E88;
 
-void func_001DBCC0(VuVec4 *, VuVec4 *);
-void func_001DBC90(VuVec4 *, f32);
-void func_001DBBD0(VuVec4 *, VuVec4 *, VuVec4 *);
+void VecCopyCol(VuVec4 *, VuVec4 *);
+void VecScale3Col(VuVec4 *, f32);
+void VecAddCol(VuVec4 *, VuVec4 *, VuVec4 *);
 s32 func_001DC7C0(VuVec4 *, f32);
 s32 func_001DE7B8(VuVec4 *, VuVec4 *, f32, Entry *);
 f32 func_001DEEE0(VuVec4 *, Entry *);
@@ -49,16 +49,16 @@ s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
         v->z = 0.0f - from.z;
         return 0;
     }
-    func_001DBCC0(&from, pos);
+    VecCopyCol(&from, pos);
     from.w = 0.0f;
-    func_001DBCC0(&half, v);
-    func_001DBC90(&half, 0.5f);
-    func_001DBBD0(&half, &half, pos);
+    VecCopyCol(&half, v);
+    VecScale3Col(&half, 0.5f);
+    VecAddCol(&half, &half, pos);
     half.w = 0.0f;
-    func_001DBCC0(&to, pos);
-    func_001DBBD0(&to, &to, v);
+    VecCopyCol(&to, pos);
+    VecAddCol(&to, &to, v);
     to.w = 1.0f;
-    func_001DBCC0(&step, v);
+    VecCopyCol(&step, v);
     step.w = 0.0f;
     D_00238EE8 = (EntryList *)(D_0023A3D4 + 0x4000);
     *(volatile s32 *)D_00238EE8 = 0;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001E2380(void *arg0) {
+void VecSwapXWEvt(void *arg0) {
     f32 temp_f1;
     temp_f1 = (f32) (s32) (*(f32 *)((u8 *)(arg0) + 0));
     (*(f32 *)((u8 *)(arg0) + 0)) = (f32) -(*(f32 *)((u8 *)(arg0) + 0xC));

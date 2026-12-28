@@ -15,9 +15,9 @@ extern s32 D_00239E84;
 extern s32 D_00239E88;
 extern s32 D_00246E34;
 
-s32 func_001DBCC0(Vec4 *, f32 *);
-s32 func_001DBC90(Vec4 *, f32);
-s32 func_001DBBD0(Vec4 *, Vec4 *, f32 *);
+s32 VecCopyCol(Vec4 *, f32 *);
+s32 VecScale3Col(Vec4 *, f32);
+s32 VecAddCol(Vec4 *, Vec4 *, f32 *);
 s32 func_001DCD40(Vec4 *, f32);
 s32 func_001DC7C0(Vec4 *, f32);
 s32 func_001DD1B0(Vec4 *, f32);
@@ -48,16 +48,16 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     if (((__builtin_fabsf(pos[0]) > 18000.0f) || (__builtin_fabsf(pos[1]) > 18000.0f)) || (__builtin_fabsf(pos[2]) > 18000.0f)) {
         return 0;
     }
-    func_001DBCC0(&from, pos);
+    VecCopyCol(&from, pos);
     from.w = 0;
-    func_001DBCC0(&mid, move);
-    func_001DBC90(&mid, 0.5f);
-    func_001DBBD0(&mid, &mid, pos);
+    VecCopyCol(&mid, move);
+    VecScale3Col(&mid, 0.5f);
+    VecAddCol(&mid, &mid, pos);
     mid.w = 0;
-    func_001DBCC0(&to, pos);
-    func_001DBBD0(&to, &to, move);
+    VecCopyCol(&to, pos);
+    VecAddCol(&to, &to, move);
     to.w = 1.0f;
-    func_001DBCC0(&step, move);
+    VecCopyCol(&step, move);
     step.w = 0;
     p = move;
     sx = *(p++);

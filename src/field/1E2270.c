@@ -11,7 +11,7 @@ void func_001E2270(void *arg0) {
     *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
 }
 
-void func_001E2288(void *arg0) {
+void VecNormalizeDirEvt(void *arg0) {
     f32 temp_f0;
     temp_f0 = func_00214870(func_00214760(arg0, arg0));
     *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);

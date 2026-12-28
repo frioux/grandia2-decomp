@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001F24C0(f32 *v, f32 s) {
+void VecScaleDirOcc(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

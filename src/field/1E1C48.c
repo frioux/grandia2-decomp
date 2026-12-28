@@ -32,9 +32,9 @@ typedef struct Area {
     f32 rise;
 } Area;
 
-void func_001E0850(Vec4 *, f32 *);
-void func_001E07E0(Vec4 *, Vec4 *, f32 *);
-void func_001E0760(Vec4 *, Vec4 *, Vec4 *);
+void VecCopyWall(Vec4 *, f32 *);
+void VecMulWall(Vec4 *, Vec4 *, f32 *);
+void VecAddWall(Vec4 *, Vec4 *, Vec4 *);
 void func_00214658(Vec4 *);
 void func_00214698(s32 *);
 void func_002146B8(f32 *);
@@ -69,7 +69,7 @@ s32 func_001E1C48(Area *o) {
     case 0:
         if (o->flags & 4) {
             (*(void (**)(void))0x10087C)();
-            func_001E0850(&offset, o->offset);
+            VecCopyWall(&offset, o->offset);
             func_00214658(&pos);
             func_00214698(o->turn);
             if (o->flags & 8) {
@@ -87,19 +87,19 @@ s32 func_001E1C48(Area *o) {
         }
         break;
     case 1:
-        func_001E0850(&a, o->size);
-        func_001E0850(&b, &o->width);
+        VecCopyWall(&a, o->size);
+        VecCopyWall(&b, &o->width);
         if (o->flags & 8) {
-            func_001E07E0(&a, &a, o->scale);
-            func_001E0760(&a, &a, &pos);
-            func_001E07E0(&b, &b, o->scale);
-            func_001E0760(&b, &b, &pos);
+            VecMulWall(&a, &a, o->scale);
+            VecAddWall(&a, &a, &pos);
+            VecMulWall(&b, &b, o->scale);
+            VecAddWall(&b, &b, &pos);
         } else {
-            func_001E0760(&a, &a, &pos);
-            func_001E0760(&b, &b, &pos);
+            VecAddWall(&a, &a, &pos);
+            VecAddWall(&b, &b, &pos);
         }
-        func_001E0850(&c, &a.x);
-        func_001E0850(&d, &b.x);
+        VecCopyWall(&c, &a.x);
+        VecCopyWall(&d, &b.x);
         func_00232BD8(&a, &b, color);
         c.y += o->rise;
         d.y += o->rise;
@@ -119,7 +119,7 @@ s32 func_001E1C48(Area *o) {
     case 3:
         if (o->flags & 4) {
             (*(void (**)(void))0x10087C)();
-            func_001E0850(&offset, o->offset);
+            VecCopyWall(&offset, o->offset);
             func_00214658(&pos);
             func_00214698(o->turn);
             if (o->flags & 8) {

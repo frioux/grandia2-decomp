@@ -28,8 +28,8 @@ typedef struct Area {
     f32 height;
 } Area;
 
-void func_001E07A0(Vec4 *, Vec4 *, Vec4 *);
-void func_001E0820(Vec4 *, f32);
+void VecSubWall(Vec4 *, Vec4 *, Vec4 *);
+void VecScale3Wall(Vec4 *, f32);
 f32 func_00214760(Vec4 *, Vec4 *);
 f32 func_00214870(f32);
 
@@ -60,8 +60,8 @@ s32 func_001E1940(Vec4 *pos, Area *a, f32 r) {
     top.x = low.x;
     top.z = low.z;
     top.y = low.y + height;
-    func_001E07A0(&axis, pos, &low);
-    func_001E07A0(&d, &top, &low);
+    VecSubWall(&axis, pos, &low);
+    VecSubWall(&d, &top, &low);
     d.w = 0.0f;
     len2 = func_00214760(&d, &d);
     height = (*(f32 (**)(f32))0x101994)(len2);
@@ -75,8 +75,8 @@ s32 func_001E1940(Vec4 *pos, Area *a, f32 r) {
         return 0;
     }
     r += radius;
-    func_001E0820(&d, t * len2);
-    func_001E07A0(&closest, &axis, &d);
+    VecScale3Wall(&d, t * len2);
+    VecSubWall(&closest, &axis, &d);
     closest.w = 0.0f;
     if (r * r < func_00214760(&closest, &closest)) {
         return 0;
