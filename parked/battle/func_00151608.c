@@ -1,4 +1,4 @@
-/* Parked: score 755. A boss attack's state machine; registers of the loop counters and a few stores differ. */
+/* Parked: score 670. A boss attack's state machine; registers of the loop counters and a few stores differ. */
 #include "common.h"
 
 typedef struct {
@@ -110,7 +110,7 @@ extern void ShakeOffset(Actor *, f32, f32, f32);
 extern f32 *UnitPartPosition(s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
 extern void CameraStart(s32, s32, Actor *, void (*)(void));
-extern void SePlay(s32, f32 *);
+extern s32 SePlay(s32, f32 *);
 extern void MusicPlayStream(s32);
 extern void VoicePlayStream(s32);
 extern void VoicePlayStored(void);
@@ -126,11 +126,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
         start = 0.0f;
     }
     frames = motion->frames;
-    actor->unk30 = flags;
-    actor->frame = start;
     actor->motion = motion;
-    actor->last = start;
     actor->unk34 = flags;
+    actor->last = start;
+    actor->frame = start;
+    actor->unk30 = flags;
     actor->end = (f32)frames - 1.0f;
 }
 
@@ -274,7 +274,7 @@ void func_00151608(Actor *actor) {
                         actor->time = 0;
                         actor->step++;
                     case 1:
-                        (*(void (**)(s32, u8 *))0x10222C)(0x7D, status);
+                        (*(s32 (**)(s32, u8 *))0x10222C)(0x7D, status);
                         if ((u8)(status[0] - 1) < 2) {
                             actor->step++;
                         }

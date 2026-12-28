@@ -1,4 +1,4 @@
-/* Parked: score 185 (permuter). */
+/* Parked: score 45, same size. A few registers and the order of the colour stores differ. */
 #include "common.h"
 
 typedef struct  {
@@ -122,18 +122,20 @@ extern void DrawViewSet(s32 a);
 
 void func_0015E210(void) {
     s32 new_var;
-    f32 colour[4];
     Effect *effect = &D_00170910;
+    f32 colour[4];
     s32 i;
     do {
     }
     while (0);
     if (effect->draw != 0) {
+        effect->draw++;
+        effect->draw--;
         effect->draw();
     }
     (*((s32 (**)(void)) 0x10066C))();
     for (i = 0; i < 12; i++) {
-        if (D_00170938[i] != 0) {
+        if (0 != D_00170938[i]) {
             do {
             }
             while (0);
@@ -143,10 +145,7 @@ void func_0015E210(void) {
             }
         }
     }
-    colour[3] = 1.0f;
-    colour[2] = 1.0f;
-    colour[1] = 1.0f;
-    colour[0] = 1.0f;
+    colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
     (*((s32 (**)(f32 *)) 0x100980))(colour);
     (*((s32 (**)(s32, s32)) 0x100588))(0, 8);
     (*((s32 (**)(s32, s32)) 0x100588))(1, 6);

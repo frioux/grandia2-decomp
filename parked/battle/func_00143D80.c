@@ -1,188 +1,200 @@
-/* Parked: score 32202. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 6937, 40 bytes short. Draws the battle menu; frame layout and the unit loop differ. */
 #include "common.h"
-/* G: 8 */
 
-extern u8 D_00161AC0;
-extern u8 *D_00161AD0;
-extern s32 D_00161B18;
-extern s32 D_00161C38;
-extern s32 D_00164F50;
+typedef struct {
+    f32 sx;
+    f32 sy;
+    s32 unk8;
+    s32 unkC;
+    u8 pad[0x10];
+} Scale;
+
+typedef struct {
+    u8 unk0[0x20];
+} Sprite;
+
+typedef struct {
+    u8 unk0[8];
+    f32 x;
+    f32 y;
+    f32 alpha;
+} Box;
+
+typedef struct {
+    s32 state;
+    u8 unk4[4];
+    s32 unk8;
+    u8 unkC[8];
+    s32 cursor;
+    s32 pick;
+    u8 unk1C[0xC];
+    s32 rows[4];
+    s32 title;
+    f32 fades[4];
+    Box box;
+    u8 unk60[0x18];
+    Box list;
+    u8 unk8C[1];
+} Menu;
+
+typedef struct {
+    s32 kind;
+} Data;
+
+typedef struct {
+    u8 unk0[0x48];
+    s32 state;
+    u8 unk4C[0xD4];
+    Data *data;
+    u8 unk124[0xC4];
+    s32 unk1E8;
+    u8 unk1EC[0x68];
+} Unit;
+
+typedef struct {
+    u8 unk0[0x23];
+    u8 flags;
+} Save;
+
+typedef struct {
+    u8 unk0[0x14];
+    f32 y;
+} Screen;
+
+extern Menu *D_00170420;
+extern Save D_00164F50;
+extern Screen D_00165DD0;
+extern Unit D_00161B18[];
 extern s32 D_00165640;
 extern s32 D_0016572C;
-extern s32 D_00165DD0;
-extern f32 D_00165DE4;
-extern s32 D_0016A618;
-extern s32 D_0016A738;
-extern s32 D_0016A758;
-extern s32 D_0016A858;
-extern u8 *D_00161AD4;
-extern s32 func_00118B08();
-extern s32 func_0013D898();
-extern s32 func_0013DDD0();
+extern u8 D_00161AC0[];
+extern void *D_00161AD0;
+extern void *D_00161AD4;
+extern Sprite D_0016A618[];
+extern Sprite D_0016A738[];
+extern Sprite D_0016A758[];
+extern Sprite D_0016A858[];
+extern void func_00118B08(Scale *, Sprite *, f32, f32, f32);
+extern void func_0013D898(Box *);
+extern void func_0013DDD0(f32, f32, f32, f32, f32, f32);
+
+#define Texture (*(void (**)(void *))0x100A14)
+#define Blend (*(void (**)(s32))0x100884)
+#define Color (*(void (**)(s32, u32))0x1009F4)
+#define Alpha (*(void (**)(s32))0x1009F8)
+#define Flush (*(void (**)(void))0x100880)
 
 void func_00143D80(void) {
-    u8 sp[112];
-    f32 sp20;
-    f32 sp24;
-    s32 sp28;
-    s32 sp2C;
-    f32 sp40;
-    f32 sp44;
-    s32 sp48;
-    s32 sp4C;
-    s32 sp60;
-    s32 (*temp_a2)(s32, s32, s32);
-    s32 *var_v1;
-    f32 *var_s0;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 var_f0;
-    f32 var_f12;
-    f32 var_f16;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s4;
-    s32 var_v0;
-    u8 *temp_s0;
-    u8 *temp_s3;
-    u8 *temp_s3_2;
-    u8 *temp_s5;
-    temp_s5 = *((void **) 0x170420);
-    if (((*((u8 *) (((u8 *) (&D_00164F50)) + 0x23))) & 0x10) && (D_00165640 == 0x80)) {
-        if ((*((u8 *) (((u8 *) (&D_00164F50)) + 0x23))) & 0xF) {
-            (*((s32 (**)()) 0x100A14))(&D_00161AC0, *((u8 *) (((u8 *) (&D_00164F50)) + 0x23)));
-            (*((s32 (**)()) 0x100884))(1);
-            (*((s32 (**)()) 0x1009F4))(4, 0xFFFFFFFF);
-            func_00118B08(sp, (D_0016572C << 5) + (&D_0016A858), 208.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 416.0f, 0.3846154f, 1.0f, 1.0f, 0, 0);
-            (*((s32 (**)()) 0x100A14))(D_00161AD4);
-            (*((s32 (**)()) 0x1009F4))(2, 0xFFFFFFFF);
-            func_00118B08(sp, (((*((u8 *) (((u8 *) (&D_00164F50)) + 0x23))) & 0xF) << 5) + (&D_0016A618), 64.0f, (*((f32 *) (((u8 *) (&D_00165DD0)) + 0x14))) + 416.0f, 0.3846154f);
-            (*((s32 (**)()) 0x100880))();
+    Menu *menu = D_00170420;
+    Box *box;
+    Scale scale;
+    Scale other;
+    Scale big;
+    s32 color;
+    s32 alpha;
+    s32 i;
+
+    if ((D_00164F50.flags & 0x10) && D_00165640 == 0x80) {
+        if (D_00164F50.flags & 0xF) {
+            Texture(D_00161AC0);
+            Blend(1);
+            Color(4, 0xFFFFFFFF);
+            scale.sy = 1.0f;
+            scale.sx = 1.0f;
+            scale.unk8 = 0;
+            scale.unkC = 0;
+            func_00118B08(&scale, &D_0016A858[D_0016572C], 208.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
+            Texture(D_00161AD4);
+            Color(2, 0xFFFFFFFF);
+            func_00118B08(&scale, &D_0016A618[D_00164F50.flags & 0xF], 64.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
+            Flush();
         } else {
-            var_v1 = &D_00161B18;
-            var_a1 = 0;
-            if (((*((s32 *) (((u8 *) (&D_00161B18)) + 0x48))) < 0x40) || ((var_a0 = 1, (*((s32 *) (((u8 *) (&D_00161B18)) + 0x1E8))) != 0))) {
-                var_a1 = 1;
-                loop_7:
-                var_a0 = var_a1 < 4;
-                var_v1 += 0x254;
-                if (var_a0 != 0) {
-                    var_a1 += 1;
-                    if (((*((s32 *) (((u8 *) var_v1) + 0x48))) >= 0x40) && ((*((s32 *) (((u8 *) var_v1) + 0x1E8))) == 0)) {
-                        goto block_10;
-                    }
-                    goto loop_7;
+            for (i = 0; i < 4; i++) {
+                if (D_00161B18[i].state >= 0x40 && D_00161B18[i].unk1E8 == 0) {
+                    break;
                 }
-                goto block_11;
             }
-            block_10:
-            if (var_a0 == 0) {
-                block_11:
-                (*((s32 (**)()) 0x100A14))(&D_00161AC0, (u8) var_a1);
-                (*((s32 (**)()) 0x100884))(1);
-                temp_a2 = *((s32 *) 0x1009F4);
-                temp_a2(4, 0xFFFFFFFF, temp_a2);
-                sp20 = 1.0f;
-                sp24 = 1.0f;
-                sp28 = 0;
-                sp2C = 0;
-                func_00118B08(&sp20, (D_0016572C << 5) + (&D_0016A858), 208.0f, D_00165DE4 + 416.0f, 0.3846154f);
-                (*((s32 (**)()) 0x100880))();
+            if (i >= 4) {
+                    Texture(D_00161AC0);
+                Blend(1);
+                Color(4, 0xFFFFFFFF);
+                other.sy = 1.0f;
+                other.sx = 1.0f;
+                other.unk8 = 0;
+                other.unkC = 0;
+                func_00118B08(&other, &D_0016A858[D_0016572C], 208.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
+                Flush();
             }
         }
     }
-    if (temp_s5 != 0) {
-        temp_s3 = temp_s5 + 0x4C;
-        if ((*((s32 *) (((u8 *) temp_s5) + 0))) < 0x20) {
-            func_0013D898(temp_s3);
-            (*((s32 (**)()) 0x100884))(1);
-            (*((s32 (**)()) 0x100A14))(D_00161AD4);
-            var_s1 = (((s32) ((*((f32 *) (((u8 *) temp_s3) + 0x10))) * 255.0f)) << 0x18) | 0xFFFFFF;
-            (*((s32 (**)()) 0x1009F4))(2, var_s1);
-            func_00118B08(sp, &D_0016A758, ((*((f32 *) (((u8 *) temp_s3) + 8))) + 16.0f) + 40.0f, ((*((f32 *) (((u8 *) temp_s3) + 0xC))) + 8.0f) + 0.0f, 0.5102041f, 1.0f, 1.0f, 0, 0);
-            if (((*((s32 *) (((u8 *) temp_s5) + 8))) < 0x20) && ((*((s32 *) (((u8 *) temp_s5) + 0x14))) != 1)) {
-                var_s1 = (var_s1 & 0xFFFFFF) | (((s32) ((*((f32 *) (((u8 *) temp_s3) + 0x10))) * 128.0f)) << 0x18);
-                (*((s32 (**)()) 0x1009F8))(var_s1);
-            }
-            func_00118B08(sp, &D_0016A738, ((*((f32 *) (((u8 *) temp_s3) + 8))) + 16.0f) + 0.0f, ((*((f32 *) (((u8 *) temp_s3) + 0xC))) + 8.0f) + 42.0f, 0.5102041f);
-            var_s4 = 0;
-            var_s0 = temp_s5 + 0x3C;
-            sp60 = 0;
-            func_00118B08(sp, ((*((s32 *) (((u8 *) temp_s5) + 0x38))) << 5) + ((&D_0016A738) - 0x120), ((*((f32 *) (((u8 *) temp_s3) + 8))) + 16.0f) + 80.0f, ((*((f32 *) (((u8 *) temp_s3) + 0xC))) + 8.0f) + 42.0f, 0.5102041f);
-            do {
-                temp_f2 = *var_s0;
-                if (temp_f2 > 0.0f) {
-                    if (((*((s32 *) (((u8 *) temp_s5) + 8))) < 0x20) && ((*((s32 *) (((u8 *) temp_s5) + 0x14))) != (var_s4 + 2))) {
-                        var_v0 = (s32) (((*((f32 *) (((u8 *) temp_s3) + 0x10))) * 128.0f) * temp_f2);
-                        var_s1_2 = var_s1 & 0xFFFFFF;
-                    } else {
-                        var_s1_2 = var_s1 & 0xFFFFFF;
-                        var_v0 = (s32) (((*((f32 *) (((u8 *) temp_s3) + 0x10))) * 255.0f) * (*var_s0));
-                    }
-                    var_s1 = var_s1_2 | (var_v0 << 0x18);
-                    (*((s32 (**)()) 0x100A14))(D_00161AD4);
-                    (*((s32 (**)()) 0x1009F4))(2, var_s1);
-                    temp_f20 = ((f32) var_s4) * 36.0f;
-                    func_00118B08(sp, ((*((s32 *) (((u8 *) (temp_s5 + sp60)) + 0x28))) << 5) + (&D_0016A618), ((*((f32 *) (((u8 *) temp_s3) + 8))) + 16.0f) + 80.0f, (((*((f32 *) (((u8 *) temp_s3) + 0xC))) + 8.0f) + 84.0f) + temp_f20, 0.5102041f);
-                    (*((s32 (**)()) 0x100A14))(D_00161AD0);
-                    (*((s32 (**)()) 0x1009F4))(var_s4, var_s1);
-                    func_00118B08(sp, ((*(*((s32 **) (((u8 *) (&D_00161C38)) + (var_s4 * 0x254))))) << 5) + (&D_0016A758), ((*((f32 *) (((u8 *) temp_s3) + 8))) + 16.0f) + 0.0f, (((*((f32 *) (((u8 *) temp_s3) + 0xC))) + 8.0f) + 84.0f) + temp_f20, 0.5050505f);
-                }
-                var_s4 += 1;
-                sp60 += 4;
-                var_s0 += 4;
-            }
-            while (var_s4 < 4);
-            (*((s32 (**)()) 0x100880))();
-            if ((*((f32 *) (((u8 *) temp_s5) + 0x88))) <= 0.0f) {
-                temp_v1_2 = *((s32 *) (((u8 *) temp_s5) + 0x14));
-                if (temp_v1_2 == 0) {
-                    func_0013DDD0((((*((f32 *) (((u8 *) temp_s3) + 8))) + 16.0f) + 40.0f) + 64.0f, (((*((f32 *) (((u8 *) temp_s3) + 0xC))) + 8.0f) + 0.0f) + 16.0f, 64.0f, 16.0f, *((f32 *) (((u8 *) temp_s3) + 0x10)), -1.76f);
+    if (menu != 0 && menu->state < 0x20) {
+        box = &menu->box;
+        func_0013D898(box);
+        Blend(1);
+        Texture(D_00161AD4);
+        color = 0xFFFFFF | ((s32)(box->alpha * 255.0f) << 24);
+        Color(2, color);
+        scale.sy = 1.0f;
+        scale.sx = 1.0f;
+        scale.unk8 = 0;
+        scale.unkC = 0;
+        func_00118B08(&scale, D_0016A758, box->x + 16.0f + 40.0f, box->y + 8.0f + 0.0f, 25.0f / 49.0f);
+        if (menu->unk8 < 0x20 && menu->cursor != 1) {
+            color = (color & 0xFFFFFF) | ((s32)(box->alpha * 128.0f) << 24);
+            Alpha(color);
+        }
+        func_00118B08(&scale, D_0016A738, box->x + 16.0f + 0.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
+        func_00118B08(&scale, &D_0016A618[menu->title], box->x + 16.0f + 80.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
+        for (i = 0; i < 4; i++) {
+            if (menu->fades[i] > 0.0f) {
+                if (menu->unk8 < 0x20 && menu->cursor != i + 2) {
+                    alpha = box->alpha * 128.0f * menu->fades[i];
                 } else {
-                    if (temp_v1_2 == 1) {
-                        var_f16 = *((f32 *) (((u8 *) temp_s3) + 0x10));
-                        var_f0 = ((*((f32 *) (((u8 *) temp_s3) + 0xC))) + 8.0f) + 42.0f;
-                        var_f12 = (((*((f32 *) (((u8 *) temp_s3) + 8))) + 16.0f) + 80.0f) + 64.0f;
-                    } else {
-                        var_f16 = *((f32 *) (((u8 *) temp_s3) + 0x10));
-                        var_f0 = (((*((f32 *) (((u8 *) temp_s3) + 0xC))) + 8.0f) + 84.0f) + (((f32) (temp_v1_2 - 2)) * 36.0f);
-                        var_f12 = (((*((f32 *) (((u8 *) temp_s3) + 8))) + 16.0f) + 80.0f) + 64.0f;
-                    }
-                    block_35:
-                    func_0013DDD0(var_f12, var_f0 + 16.0f, 64.0f, 16.0f, var_f16, -1.76f);
+                    alpha = box->alpha * 255.0f * menu->fades[i];
                 }
+                color = (color & 0xFFFFFF) | (alpha << 24);
+                Texture(D_00161AD4);
+                Color(2, color);
+                func_00118B08(&scale, &D_0016A618[menu->rows[i]], box->x + 16.0f + 80.0f, box->y + 8.0f + 84.0f + i * 36.0f, 25.0f / 49.0f);
+                Texture(D_00161AD0);
+                Color(i, color);
+                func_00118B08(&scale, &D_0016A758[D_00161B18[i].data->kind], box->x + 16.0f + 0.0f, box->y + 8.0f + 84.0f + i * 36.0f, 0.505050505f);
+            }
+        }
+        Flush();
+        if (menu->list.alpha <= 0.0f) {
+            if (menu->cursor == 0) {
+                func_0013DDD0(box->x + 16.0f + 40.0f + 64.0f, box->y + 8.0f + 0.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
+            } else if (menu->cursor == 1) {
+                func_0013DDD0(box->x + 16.0f + 80.0f + 64.0f, box->y + 8.0f + 42.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
             } else {
-                temp_s3_2 = temp_s5 + 0x78;
-                func_0013D898(temp_s3_2);
-                (*((s32 (**)()) 0x100A14))(D_00161AD4);
-                (*((s32 (**)()) 0x100884))(1);
-                (*((s32 (**)()) 0x1009F4))(2, (((s32) ((*((f32 *) (((u8 *) (*((s32 *) 0x170420))) + 0x88))) * 255.0f)) << 0x18) | 0xFFFFFF);
-                sp40 = 1.0f;
-                sp44 = 1.0f;
-                temp_s0 = (*((s32 *) 0x170420)) + 0x78;
-                sp48 = 0;
-                sp4C = 0;
-                func_00118B08(&sp40, &D_0016A618, (*((f32 *) (((u8 *) temp_s0) + 8))) + 4.0f, (*((f32 *) (((u8 *) temp_s0) + 0xC))) + 4.0f, 0.56179774f);
-                func_00118B08(&sp40, (&D_0016A618) + 0x20, (*((f32 *) (((u8 *) temp_s0) + 8))) + 4.0f, ((*((f32 *) (((u8 *) temp_s0) + 0xC))) + 4.0f) + 36.0f, 0.56179774f);
-                func_00118B08(&sp40, (&D_0016A618) + 0x40, (*((f32 *) (((u8 *) temp_s0) + 8))) + 4.0f, ((*((f32 *) (((u8 *) temp_s0) + 0xC))) + 4.0f) + 72.0f, 0.56179774f);
-                func_00118B08(&sp40, (&D_0016A618) + 0x60, (*((f32 *) (((u8 *) temp_s0) + 8))) + 4.0f, ((*((f32 *) (((u8 *) temp_s0) + 0xC))) + 4.0f) + 108.0f, 0.56179774f);
-                func_00118B08(&sp40, (&D_0016A618) + 0x80, ((*((f32 *) (((u8 *) temp_s0) + 8))) + 4.0f) + 136.0f, (*((f32 *) (((u8 *) temp_s0) + 0xC))) + 4.0f, 0.56179774f);
-                func_00118B08(&sp40, (&D_0016A618) + 0xA0, ((*((f32 *) (((u8 *) temp_s0) + 8))) + 4.0f) + 136.0f, ((*((f32 *) (((u8 *) temp_s0) + 0xC))) + 4.0f) + 36.0f, 0.56179774f);
-                func_00118B08(&sp40, (&D_0016A618) + 0xC0, ((*((f32 *) (((u8 *) temp_s0) + 8))) + 4.0f) + 136.0f, ((*((f32 *) (((u8 *) temp_s0) + 0xC))) + 4.0f) + 72.0f, 0.56179774f);
-                func_00118B08(&sp40, (&D_0016A618) + 0xE0, ((*((f32 *) (((u8 *) temp_s0) + 8))) + 4.0f) + 136.0f, ((*((f32 *) (((u8 *) temp_s0) + 0xC))) + 4.0f) + 108.0f, 0.56179774f);
-                (*((s32 (**)()) 0x100880))();
-                temp_v1 = *((s32 *) (((u8 *) temp_s5) + 0x18));
-                if (temp_v1 < 4) {
-                    var_f16 = *((f32 *) (((u8 *) temp_s3_2) + 0x10));
-                    var_f0 = ((*((f32 *) (((u8 *) temp_s3_2) + 0xC))) + 4.0f) + (((f32) temp_v1) * 36.0f);
-                    var_f12 = ((*((f32 *) (((u8 *) temp_s3_2) + 8))) + 4.0f) + 64.0f;
-                    goto block_35;
-                }
-                func_0013DDD0((((*((f32 *) (((u8 *) temp_s3_2) + 8))) + 4.0f) + 136.0f) + 64.0f, (((*((f32 *) (((u8 *) temp_s3_2) + 0xC))) + 4.0f) + (((f32) (temp_v1 - 4)) * 36.0f)) + 16.0f, 64.0f, 16.0f, *((f32 *) (((u8 *) temp_s3_2) + 0x10)), -1.76f);
+                func_0013DDD0(box->x + 16.0f + 80.0f + 64.0f, box->y + 8.0f + 84.0f + (menu->cursor - 2) * 36.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
+            }
+        } else {
+            box = &menu->list;
+            func_0013D898(box);
+            Texture(D_00161AD4);
+            Blend(1);
+            Color(2, 0xFFFFFF | ((s32)(D_00170420->list.alpha * 255.0f) << 24));
+            big.sy = 1.0f;
+            big.sx = 1.0f;
+            box = &D_00170420->list;
+            big.unk8 = 0;
+            big.unkC = 0;
+            func_00118B08(&big, &D_0016A618[0], box->x + 4.0f, box->y + 4.0f, 0.561797752f);
+            func_00118B08(&big, &D_0016A618[1], box->x + 4.0f, box->y + 4.0f + 36.0f, 0.561797752f);
+            func_00118B08(&big, &D_0016A618[2], box->x + 4.0f, box->y + 4.0f + 72.0f, 0.561797752f);
+            func_00118B08(&big, &D_0016A618[3], box->x + 4.0f, box->y + 4.0f + 108.0f, 0.561797752f);
+            func_00118B08(&big, &D_0016A618[4], box->x + 4.0f + 136.0f, box->y + 4.0f, 0.561797752f);
+            func_00118B08(&big, &D_0016A618[5], box->x + 4.0f + 136.0f, box->y + 4.0f + 36.0f, 0.561797752f);
+            func_00118B08(&big, &D_0016A618[6], box->x + 4.0f + 136.0f, box->y + 4.0f + 72.0f, 0.561797752f);
+            func_00118B08(&big, &D_0016A618[7], box->x + 4.0f + 136.0f, box->y + 4.0f + 108.0f, 0.561797752f);
+            Flush();
+            box = &menu->list;
+            if (menu->pick < 4) {
+                func_0013DDD0(box->x + 4.0f + 64.0f, box->y + 4.0f + menu->pick * 36.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
+            } else {
+                func_0013DDD0(box->x + 4.0f + 136.0f + 64.0f, box->y + 4.0f + (menu->pick - 4) * 36.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
             }
         }
     }

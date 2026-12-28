@@ -1,390 +1,329 @@
-/* Parked: score 32142. m2c draft made to compile (levers only), not yet worked on by hand. */
+/* Parked: score 2020, same size. The repeating version of the enemy attack state machine; motion store order. */
 #include "common.h"
 
-extern s32 KeyListFind();
-extern s32 SePlay();
-extern s32 __divdf3();
-extern s32 __extendsfdf2();
-extern s32 __fixdfsi();
-extern s32 __muldf3();
-extern f32 func_0010C130();
-extern s32 func_0010C1B0();
-extern s32 func_0010C748();
-extern s32 func_0010C908();
-extern s32 func_0010C988();
-extern s32 func_0011A2C8();
-extern s32 func_0011CE28();
-extern s32 func_001206A8();
-extern s32 func_00129058();
-extern s32 func_0012A490();
-extern s32 func_0012A5B0();
-extern s32 func_0012E220();
-extern s32 func_0012F5B8();
-extern s32 D_00161B00;
-extern s32 D_00161B18;
+typedef struct {
+    u32 unk0;
+    u32 frames;
+} Motion;
+
+typedef struct {
+    s32 kind;
+    u8 unk4[0x34];
+    Motion *rest;
+    Motion *charge;
+    Motion *idle;
+    Motion *ready;
+    u8 unk48[0x18];
+    Motion *strike;
+    Motion *third;
+    Motion *finish;
+    u8 unk6C[4];
+    s32 restFlags;
+    s32 chargeFlags;
+    s32 idleFlags;
+    s32 readyFlags;
+    u8 unk80[0x18];
+    s32 strikeFlags;
+    s32 thirdFlags;
+    s32 finishFlags;
+} Data;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3;
+
+typedef struct {
+    s32 index;
+    u8 unk4[8];
+    f32 fade;
+    u8 unk10[0x18];
+    Motion *motion;
+    u8 unk2C[4];
+    s32 unk30;
+    s32 unk34;
+    f32 frame;
+    u8 unk3C[4];
+    f32 last;
+    f32 end;
+    u8 unk48[4];
+    s32 time;
+    s32 state;
+    s32 step;
+    s32 target;
+    u8 unk5C[4];
+    s32 flags;
+    s32 options;
+    u8 unk68[4];
+    s32 timer;
+    f32 radius;
+    u8 unk74[0xC];
+    Vec3 position;
+    Vec3 previous;
+    u8 unk98[0x10];
+    s32 angle;
+    u8 unkAC[0x14];
+    s32 unkC0;
+    u8 unkC4[4];
+    f32 wait;
+    f32 rate;
+    u8 unkD0[0x14];
+    f32 resume;
+    u8 unkE8[0x20];
+    f32 speed;
+    f32 brake;
+    u8 unk110[0x10];
+    Data *data;
+    u8 unk124[0x1C];
+    s32 maxPoints;
+    s32 points;
+    u8 unk148[0x14];
+    s32 agility;
+    u8 unk160[0x60];
+    s32 status;
+    u8 unk1C4[0x80];
+    s32 combo;
+    s32 repeat;
+    f32 scale;
+    u8 unk250[4];
+} Actor;
+
+typedef struct {
+    u8 unk0[0x14];
+    s16 speed;
+    u8 unk16[0x14];
+    u8 gain;
+    u8 unk2B[0x15];
+    s16 reach;
+    u8 unk42[0xE];
+} Creature;
+
+typedef struct {
+    f32 x;
+    f32 z;
+} Vec2;
+
+extern Actor D_00161B18[];
+extern Creature *D_00161B00;
 extern s32 D_00164ACC;
 extern s32 D_00165648;
-extern s32 D_00165F08;
-extern s64 D_0016BE18;
-extern s64 D_0016BE20;
+extern s32 D_00165F08[];
 extern s32 gSpecialBattle;
+extern f32 func_0010C130(Actor *, s32, s32);
+extern void func_0010C908(Actor *, f32);
+extern void func_0012F5B8(s32);
+extern void func_0010C1B0(Actor *);
+extern s32 func_0010C748(Actor *);
+extern void func_0010C988(Vec2 *, s32);
+extern void func_0011A2C8(Actor *, s32);
+extern void func_0011CE28(Actor *, Actor *, s32);
+extern void func_001206A8(Actor *, s32, f32, f32, f32);
+extern void func_00129058(Actor *, f32, f32);
+extern s32 func_0012A490(Actor *);
+extern void func_0012A5B0(Actor *, s32, s32, f32);
+extern void func_0012E220(Actor *, f32);
+extern s32 KeyListFind(Actor *, s32, s32);
+extern void SePlay(s32, Vec3 *);
 
-void func_00153898(void *arg0) {
-    u8 sp[16];
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f0_5;
-    f32 temp_f0_6;
-    f32 temp_f0_7;
-    f32 temp_f12;
-    f32 temp_f12_2;
-    f32 temp_f12_3;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f20;
-    f32 temp_f21;
-    f32 temp_f21_2;
-    f32 var_f0;
-    f32 var_f1;
-    f32 var_f1_2;
-    f32 var_f1_3;
-    f32 var_f1_4;
-    f32 var_f1_5;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 temp_a2;
-    s32 temp_a3;
-    s32 temp_s1;
-    s32 temp_v0;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_5;
-    s32 temp_v1_6;
-    s32 temp_v1_7;
-    s32 temp_v1_8;
-    s32 temp_v1_9;
-    s32 var_a0;
-    s32 var_s1;
-    s32 var_v0;
-    s32 var_v1;
-    u8 *temp_a0;
-    u8 *temp_a0_6;
-    u8 *temp_s2;
-    u8 *temp_s3;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
-    u8 *temp_v0_4;
-    u8 *temp_v0_7;
-    u8 *temp_v1;
-    u8 *var_v0_2;
-    temp_s1 = *((s32 *) (((u8 *) arg0) + 0x50));
-    temp_s3 = *((void **) (((u8 *) arg0) + 0x120));
-    temp_s2 = ((*((s32 *) (((u8 *) arg0) + 0x58))) * 0x254) + (&D_00161B18);
-    switch (temp_s1) {
+#define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
+#define ANGLE(x, z) ((s32)((double)ATAN2(x, z) * 65536.0 / 6.283185307179586))
+#define SQRT (*(f32 (**)(f32))0x100A4C)
+#define SIN (*(f32 (**)(s32))0x100A44)
+#define COS (*(f32 (**)(s32))0x100598)
+
+static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
+    u32 frames;
+
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
+    frames = motion->frames;
+    actor->motion = motion;
+    actor->unk34 = flags;
+    actor->last = start;
+    actor->frame = start;
+    actor->unk30 = flags;
+    actor->end = (f32)frames - 1.0f;
+}
+
+static inline f32 Distance(Actor *a, Actor *b) {
+    f32 dx = a->position.x - b->position.x;
+    f32 dz = a->position.z - b->position.z;
+
+    return SQRT(dx * dx + dz * dz);
+}
+
+void func_00153898(Actor *actor) {
+    Data *data = actor->data;
+    Actor *target = &D_00161B18[actor->target];
+    Vec2 home;
+    f32 step;
+    s32 i;
+
+    switch (actor->state) {
         case 0:
-            temp_a1 = *((s32 *) (((u8 *) arg0) + 0x54));
-            if (temp_a1 == 0) {
-            temp_a0 = *((void **) (((u8 *) arg0) + 0x28));
-            temp_v1 = *((void **) (((u8 *) temp_s3) + 0x40));
-            *((f32 *) (((u8 *) arg0) + 0xCC)) = 0.033333335f;
-            *((s32 *) (((u8 *) arg0) + 0x248)) = (s32) (*((s32 *) (((u8 *) arg0) + 0x244)));
-            *((f32 *) (((u8 *) arg0) + 0xE4)) = 0.0f;
-            if (temp_a0 != temp_v1) {
-                var_v0 = temp_a1 + 1;
-                if (temp_a0 != (*((void **) (((u8 *) temp_s3) + 0x44)))) {
-                    temp_v0 = *((s32 *) (((u8 *) temp_s3) + 0x78));
-                    temp_f0 = *((f32 *) (((u8 *) arg0) + 0xE4));
-                    temp_a0_2 = *((s32 *) (((u8 *) temp_v1) + 4));
-                    *((s32 *) (((u8 *) arg0) + 0x30)) = temp_v0;
-                    *((f32 *) (((u8 *) arg0) + 0x38)) = temp_f0;
-                    *((void **) (((u8 *) arg0) + 0x28)) = temp_v1;
-                    *((s32 *) (((u8 *) arg0) + 0x34)) = temp_v0;
-                    *((f32 *) (((u8 *) arg0) + 0x40)) = temp_f0;
-                    if (temp_a0_2 >= 0) {
-                        var_f1 = (f32) temp_a0_2;
-                    } else {
-                        var_f1 = 2.0f * ((f32) ((temp_a0_2 & 1) | (((u32) temp_a0_2) >> 1)));
-                    }
-                    *((s32 *) (((u8 *) arg0) + 0x34)) = 0;
-                    temp_f0_2 = var_f1 - 1.0f;
-                    *((f32 *) (((u8 *) arg0) + 0x40)) = temp_f0_2;
-                    *((f32 *) (((u8 *) arg0) + 0x44)) = temp_f0_2;
-                    goto block_20;
-                }
-            } else {
-                block_20:
-                var_v0 = temp_a1 + 1;
-            }
-            *((s32 *) (((u8 *) arg0) + 0x54)) = var_v0;
-            goto block_22;
-        }
-            if ((temp_a1 >= 0) && (temp_a1 < 3)) {
-            block_22:
-            if (D_00164ACC <= 0) {
-                *((f32 *) (((u8 *) arg0) + 0x8C)) = (s64) (*((f32 *) (((u8 *) arg0) + 0x80)));
-                *((f32 *) (((u8 *) arg0) + 0x94)) = (f32) (*((f32 *) (((u8 *) arg0) + 0x88)));
-                func_0011A2C8(arg0, 0x83);
-            } else {
-                func_0010C1B0(arg0, temp_a1);
-                if (((*((f32 *) (((u8 *) arg0) + 0x38))) == (*((f32 *) (((u8 *) arg0) + 0x40)))) && ((*((void **) (((u8 *) arg0) + 0x28))) == (*((void **) (((u8 *) temp_s3) + 0x40))))) {
-                    temp_v0_2 = *((void **) (((u8 *) temp_s3) + 0x44));
-                    temp_v1_2 = *((s32 *) (((u8 *) temp_s3) + 0x7C));
-                    temp_a0_3 = *((s32 *) (((u8 *) temp_v0_2) + 4));
-                    *((s32 *) (((u8 *) arg0) + 0x30)) = temp_v1_2;
-                    *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                    *((void **) (((u8 *) arg0) + 0x28)) = temp_v0_2;
-                    *((s32 *) (((u8 *) arg0) + 0x34)) = temp_v1_2;
-                    *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                    if (temp_a0_3 >= 0) {
-                        var_f1_2 = (f32) temp_a0_3;
-                    } else {
-                        var_f1_2 = 2.0f * ((f32) ((temp_a0_3 & 1) | (((u32) temp_a0_3) >> 1)));
-                    }
-                    *((f32 *) (((u8 *) arg0) + 0x44)) = (f32) (var_f1_2 - 1.0f);
-                }
-                if ((*((f32 *) (((u8 *) arg0) + 0xC8))) <= 0.0f) {
-                    if ((*((s32 *) (((u8 *) arg0) + 0x58))) >= 4) {
-                        goto block_38;
-                    }
-                    if ((*((s32 *) (((u8 *) arg0) + 0x1C0))) & 8) {
-                        block_38:
-                        *((s32 *) (((u8 *) arg0) + 0x54)) = 0;
-                        *((f32 *) (((u8 *) arg0) + 0xC8)) = 0.0f;
-                        *((s32 *) (((u8 *) arg0) + 0x50)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x50))) + 1);
-                        *((f32 *) (((u8 *) arg0) + 0xCC)) = 0.0f;
-                    } else {
-                        *((s32 *) (((u8 *) arg0) + 0xC0)) = 1;
-                        *((f32 *) (((u8 *) arg0) + 0xC8)) = (f32) (((f32) (*((s16 *) (((u8 *) (((*((s32 *) (((u8 *) temp_s3) + 0))) * 0x50) + D_00161B00)) + (-0x3C))))) * 0.0001f);
-                        func_0011A2C8(arg0, 0x80, D_00161B00, 0x50);
-                        *((f32 *) (((u8 *) arg0) + 0x8C)) = (s64) (*((f32 *) (((u8 *) arg0) + 0x80)));
-                        *((f32 *) (((u8 *) arg0) + 0x94)) = (f32) (*((f32 *) (((u8 *) arg0) + 0x88)));
-                    }
-                }
-            }
-        }
-            return;
-        case 1:
-            temp_v1_3 = *((s32 *) (((u8 *) arg0) + 0x54));
-            if (temp_v1_3 == temp_s1) {
-            block_55:
-            temp_v1_8 = *((s32 *) (((u8 *) arg0) + 0x4C));
-            if (temp_v1_8 < 0x10) {
-                if (temp_v1_8 >= 0xE) {
-                    var_s1 = 9;
-                    temp_f0_6 = (*((f32 *) (((u8 *) temp_s2) + 0x80))) - (*((f32 *) (((u8 *) arg0) + 0x80)));
-                    *((s32 *) (((u8 *) arg0) + 0xA8)) = __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*((s32 (**)()) 0x10190C))((*((f32 *) (((u8 *) temp_s2) + 0x80))) - (*((f32 *) (((u8 *) arg0) + 0x80))), (*((f32 *) (((u8 *) temp_s2) + 0x88))) - (*((f32 *) (((u8 *) arg0) + 0x88))))), 0x81E0 << 0x2F), D_0016BE18));
-                    temp_f12_2 = (*((f32 *) (((u8 *) temp_s2) + 0x88))) - (*((f32 *) (((u8 *) arg0) + 0x88)));
-                    temp_a0_6 = ((*((s32 *) (((u8 *) temp_s3) + 0))) * 0x50) + D_00161B00;
-                    temp_f21 = (*((f32 (**)()) 0x100A4C))((temp_f0_6 * temp_f0_6) + (temp_f12_2 * temp_f12_2)) - (((*((f32 *) (((u8 *) arg0) + 0x70))) + (*((f32 *) (((u8 *) temp_s2) + 0x70)))) + ((f32) (*((s16 *) (((u8 *) temp_a0_6) + (-0x10))))));
-                    (*((s32 (**)()) 0x10087C))(temp_a0_6, D_00161B00);
-                    temp_f21_2 = temp_f21 * 0.1f;
-                    do {
-                        var_s1 -= 1;
-                        temp_f20 = (*((f32 (**)()) 0x100A44))(*((s32 *) (((u8 *) arg0) + 0xA8))) * temp_f21_2;
-                        func_00129058(arg0, temp_f20, (*((f32 (**)()) 0x100598))(*((s32 *) (((u8 *) arg0) + 0xA8))) * temp_f21_2);
-                    }
-                    while (var_s1 >= 0);
-                    (*((s32 (**)()) 0x10080C))();
-                    func_001206A8(arg0, 0, 0x3F800000, 0x3F800000, 0x3F800000);
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
-                }
-            } else {
-                if (func_0012A490(arg0) != 0) {
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
-                }
-                temp_v0_5 = (*((s32 *) (((u8 *) arg0) + 0x6C))) - 1;
-                *((s32 *) (((u8 *) arg0) + 0x6C)) = temp_v0_5;
-                if (temp_v0_5 <= 0) {
-                    func_0012E220(arg0, D_00161B00, ((f32) (*((s16 *) (((u8 *) (((*((s32 *) (((u8 *) temp_s3) + 0))) * 0x50) + D_00161B00)) + (-0x3C))))) * 0.0001f);
-                }
-            }
-        } else {
-            switch (temp_v1_3) {
+            switch (actor->step) {
                 case 0:
-                    *((s32 *) (((u8 *) arg0) + 0x4C)) = 0x100;
-                    if ((*((s32 *) (((u8 *) arg0) + 0x64))) & 0x200) {
-                    temp_f0_3 = (*((f32 *) (((u8 *) temp_s2) + 0x80))) - (*((f32 *) (((u8 *) arg0) + 0x80)));
-                    temp_f12 = (*((f32 *) (((u8 *) temp_s2) + 0x88))) - (*((f32 *) (((u8 *) arg0) + 0x88)));
-                    if ((((*((f32 *) (((u8 *) arg0) + 0x70))) + (*((f32 *) (((u8 *) temp_s2) + 0x70)))) + ((f32) (*((s16 *) (((u8 *) (((*((s32 *) (((u8 *) temp_s3) + 0))) * 0x50) + D_00161B00)) + (-0x10)))))) < (*((f32 (**)()) 0x100A4C))(8.35e-43f, 1, (temp_f0_3 * temp_f0_3) + (temp_f12 * temp_f12))) {
-                        func_001206A8(arg0, 0, 0x3F800000, 0x3F800000, 0x3F800000);
-                        SePlay(0x1B, arg0 + 0x80);
-                        *((f32 *) (((u8 *) arg0) + 0xC)) = 0.0f;
-                        *((s32 *) (((u8 *) arg0) + 0x4C)) = 0;
+                    actor->rate = 1.0f / 30.0f;
+                    actor->repeat = actor->combo;
+                    actor->resume = 0.0f;
+                    if (actor->motion != data->idle && actor->motion != data->ready) {
+                        SetMotion(actor, data->idle, data->idleFlags, actor->resume);
+                        actor->unk34 = 0;
+                        actor->last = actor->end;
                     }
-                }
-                    temp_v0_3 = *((void **) (((u8 *) temp_s3) + 0x3C));
-                    temp_v1_4 = *((s32 *) (((u8 *) temp_s3) + 0x74));
-                    temp_a0_4 = *((s32 *) (((u8 *) temp_v0_3) + 4));
-                    *((s32 *) (((u8 *) arg0) + 0x30)) = temp_v1_4;
-                    *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                    *((void **) (((u8 *) arg0) + 0x28)) = temp_v0_3;
-                    *((s32 *) (((u8 *) arg0) + 0x34)) = temp_v1_4;
-                    *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                    if (temp_a0_4 >= 0) {
-                    var_f1_3 = (f32) temp_a0_4;
-                } else {
-                    var_f1_3 = 2.0f * ((f32) ((temp_a0_4 & 1) | (((u32) temp_a0_4) >> 1)));
-                }
-                    *((f32 *) (((u8 *) arg0) + 0x44)) = (f32) (var_f1_3 - 1.0f);
-                    func_0012F5B8(*((s32 *) (((u8 *) arg0) + 0)));
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
-                    goto block_55;
+                    actor->step++;
+                case 1:
                 case 2:
-                    temp_a0_5 = *((s32 *) (((u8 *) arg0) + 0x244));
-                    *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) | 1);
-                    if (temp_a0_5 < 3) {
-                    var_v0_2 = *((void **) (((u8 *) temp_s3) + 0x60));
-                    var_v1 = *((s32 *) (((u8 *) temp_s3) + 0x98));
-                    goto block_66;
-                }
-                    if (temp_a0_5 != 3) {
-                    temp_v0_4 = *((void **) (((u8 *) temp_s3) + 0x68));
-                    temp_v1_5 = *((s32 *) (((u8 *) temp_s3) + 0xA0));
-                    var_a0 = *((s32 *) (((u8 *) temp_v0_4) + 4));
-                    *((s32 *) (((u8 *) arg0) + 0x30)) = temp_v1_5;
-                    *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                    *((void **) (((u8 *) arg0) + 0x28)) = temp_v0_4;
-                    *((s32 *) (((u8 *) arg0) + 0x34)) = temp_v1_5;
-                    *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                    if (var_a0 >= 0) {
-                        goto block_73;
+                    if (D_00164ACC <= 0) {
+                        actor->previous = actor->position;
+                        func_0011A2C8(actor, 0x83);
+                        break;
                     }
-                    goto block_74;
-                }
-                    var_v0_2 = *((void **) (((u8 *) temp_s3) + 0x64));
-                    var_v1 = *((s32 *) (((u8 *) temp_s3) + 0x9C));
-                    block_66:
-                var_a0 = *((s32 *) (((u8 *) var_v0_2) + 4));
-                    *((s32 *) (((u8 *) arg0) + 0x30)) = var_v1;
-                    *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                    *((void **) (((u8 *) arg0) + 0x28)) = var_v0_2;
-                    *((s32 *) (((u8 *) arg0) + 0x34)) = var_v1;
-                    *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                    if (var_a0 < 0) {
-                    block_74:
-                    var_f1_4 = 2.0f * ((f32) ((var_a0 & 1) | (((u32) var_a0) >> 1)));
-                } else {
-                    block_73:
-                    var_f1_4 = (f32) var_a0;
-                }
-                    *((f32 *) (((u8 *) arg0) + 0x44)) = (f32) (var_f1_4 - 1.0f);
-                    *((s32 *) (((u8 *) arg0) + 0x34)) = 0;
-                    *((f32 *) (((u8 *) arg0) + 0x40)) = (f32) (*((f32 *) (((u8 *) arg0) + 0x44)));
-                    func_0010C908(arg0, 1, *((f32 *) (((u8 *) arg0) + 0xE4)));
-                    var_f0 = 0.01f;
-                    if (D_00165648 == 0xC) {
-                    var_f0 = *((f32 *) (((u8 *) arg0) + 0x24C));
-                }
-                    temp_f1 = (((f32) (*((s32 *) (((u8 *) arg0) + 0x15C)))) * 9.6f) * var_f0;
-                    *((f32 *) (((u8 *) arg0) + 0x108)) = temp_f1;
-                    if (temp_f1 > 12.0f) {
-                    *((f32 *) (((u8 *) arg0) + 0x108)) = 12.0f;
-                }
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x54))) + 1);
-                    *((f32 *) (((u8 *) arg0) + 0x10C)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0x108))) * 0.03125f);
-                case 3:
-                    temp_f1_2 = *((f32 *) (((u8 *) arg0) + 0xC));
-                    if (temp_f1_2 < 1.0f) {
-                    temp_f0_4 = temp_f1_2 + 0.0625f;
-                    *((f32 *) (((u8 *) arg0) + 0xC)) = temp_f0_4;
-                    if (temp_f0_4 > 1.0f) {
-                        *((f32 *) (((u8 *) arg0) + 0xC)) = 1.0f;
+                    func_0010C1B0(actor);
+                    if (actor->frame == actor->last && actor->motion == data->idle) {
+                        SetMotion(actor, data->ready, data->readyFlags, 0.0f);
                     }
-                }
-                    func_0010C1B0(arg0);
-                    temp_v1_6 = *((s32 *) (((u8 *) temp_s2) + 0x64));
-                    if (temp_v1_6 & 4) {
-                    *((s32 *) (((u8 *) temp_s2) + 0x64)) = (s32) (temp_v1_6 & 0xFFFFFFFB);
-                    func_0012A5B0(arg0, *((s32 *) (((u8 *) arg0) + 0xA8)), 3, *((f32 *) (((u8 *) arg0) + 0x108)));
-                    *((s32 *) (((u8 *) temp_s2) + 0x64)) = (s32) ((*((s32 *) (((u8 *) temp_s2) + 0x64))) | 4);
-                } else {
-                    func_0012A5B0(arg0, *((s32 *) (((u8 *) arg0) + 0xA8)), 3, *((f32 *) (((u8 *) arg0) + 0x108)));
-                }
-                    temp_f0_5 = (*((f32 *) (((u8 *) arg0) + 0x108))) - (*((f32 *) (((u8 *) arg0) + 0x10C)));
-                    *((f32 *) (((u8 *) arg0) + 0x108)) = temp_f0_5;
-                    if (temp_f0_5 < 0.0f) {
-                    *((f32 *) (((u8 *) arg0) + 0x108)) = 0.0f;
-                }
-                    if (KeyListFind(arg0, 1, 0) != 0) {
-                    temp_a1_2 = (*((s32 *) (((u8 *) arg0) + 0x248))) - 1;
-                    *((s32 *) (((u8 *) arg0) + 0x60)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x60))) & 0xFFFFFFFE);
-                    *((f32 *) (((u8 *) arg0) + 0xC)) = 1.0f;
-                    *((s32 *) (((u8 *) arg0) + 0x248)) = temp_a1_2;
-                    if (func_0010C748(arg0, temp_a1_2) != 0) {
-                        func_0011CE28(arg0, temp_s2, __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*((f32 (**)()) 0x10190C))((*((f32 *) (((u8 *) arg0) + 0x80))) - (*((f32 *) (((u8 *) temp_s2) + 0x80))), (*((f32 *) (((u8 *) arg0) + 0x88))) - (*((f32 *) (((u8 *) temp_s2) + 0x88))))), 0x81E0 << 0x2F), D_0016BE20)));
-                        temp_a3 = (*((s32 *) (((u8 *) arg0) + 0x144))) + ((*((u8 *) (((u8 *) (((*((s32 *) (((u8 *) temp_s3) + 0))) * 0x50) + D_00161B00)) + (-0x26)))) + (*(((*((s32 *) (((u8 *) arg0) + 0))) * 4) + (&D_00165F08))));
-                        *((s32 *) (((u8 *) arg0) + 0x144)) = temp_a3;
-                        if (temp_a3 < 0) {
-                            *((s32 *) (((u8 *) arg0) + 0x144)) = 0;
+                    if (actor->wait <= 0.0f) {
+                        if (actor->target < 4 && !(actor->status & 8)) {
+                            actor->unkC0 = 1;
+                            actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f;
+                            func_0011A2C8(actor, 0x80);
+                            actor->previous = actor->position;
                         } else {
-                            temp_v1_7 = *((s32 *) (((u8 *) arg0) + 0x140));
-                            if (temp_v1_7 < temp_a3) {
-                                *((s32 *) (((u8 *) arg0) + 0x144)) = temp_v1_7;
-                            }
+                            actor->step = 0;
+                            actor->wait = 0.0f;
+                            actor->state++;
+                            actor->rate = 0.0f;
                         }
                     }
-                    if ((*((s32 *) (((u8 *) arg0) + 0x248))) <= 0) {
-                        *((s32 *) (((u8 *) arg0) + 0xC0)) = 1;
-                        *((f32 *) (((u8 *) arg0) + 0xC8)) = (f32) (((f32) (*((s16 *) (((u8 *) (((*((s32 *) (((u8 *) temp_s3) + 0))) * 0x50) + D_00161B00)) + (-0x3C))))) * 0.0001f);
-                    } else {
-                        *((f32 *) (((u8 *) arg0) + 0xE4)) = func_0010C130(arg0, 4, 0);
-                    }
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = 1;
-                    *((s32 *) (((u8 *) arg0) + 0x50)) = (s32) ((*((s32 *) (((u8 *) arg0) + 0x50))) + 1);
-                }
                     break;
             }
-        }
+            break;
+        case 1:
+            switch (actor->step) {
+                case 0:
+                    actor->time = 0x100;
+                    if (actor->options & 0x200) {
+                        if (Distance(target, actor) > actor->radius + target->radius + D_00161B00[data->kind - 1].reach) {
+                            func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
+                            SePlay(0x1B, &actor->position);
+                            actor->fade = 0.0f;
+                            actor->time = 0;
+                        }
+                    }
+                    SetMotion(actor, data->charge, data->chargeFlags, 0.0f);
+                    func_0012F5B8(actor->index);
+                    actor->step++;
+                case 1:
+                    if (actor->time < 0x10) {
+                        if (actor->time >= 0xE) {
+                            actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
+                            step = Distance(target, actor) - (actor->radius + target->radius + D_00161B00[data->kind - 1].reach);
+                            (*(void (**)(void))0x10087C)();
+                            step *= 0.1f;
+                            for (i = 9; i >= 0; i--) {
+                                func_00129058(actor, SIN(actor->angle) * step, COS(actor->angle) * step);
+                            }
+                            (*(void (**)(void))0x10080C)();
+                            func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
+                            actor->step++;
+                        }
+                    } else {
+                        if (func_0012A490(actor)) {
+                            actor->step++;
+                        }
+                        if (--actor->timer <= 0) {
+                            func_0012E220(actor, D_00161B00[data->kind - 1].speed * 0.0001f);
+                        }
+                    }
+                    break;
+                case 2:
+                    actor->flags |= 1;
+                    if (actor->combo < 3) {
+                        SetMotion(actor, data->strike, data->strikeFlags, 0.0f);
+                    } else if (actor->combo == 3) {
+                        SetMotion(actor, data->third, data->thirdFlags, 0.0f);
+                    } else {
+                        SetMotion(actor, data->finish, data->finishFlags, 0.0f);
+                    }
+                    actor->unk34 = 0;
+                    actor->last = actor->end;
+                    func_0010C908(actor, actor->resume);
+                    actor->speed = actor->agility * 9.6f * (D_00165648 == 0xC ? actor->scale : 0.01f);
+                    if (actor->speed > 12.0f) {
+                        actor->speed = 12.0f;
+                    }
+                    actor->step++;
+                    actor->brake = actor->speed * 0.03125f;
+                case 3:
+                    if (actor->fade < 1.0f) {
+                        actor->fade += 0.0625f;
+                        if (actor->fade > 1.0f) {
+                            actor->fade = 1.0f;
+                        }
+                    }
+                    func_0010C1B0(actor);
+                    if (target->options & 4) {
+                        target->options &= ~4;
+                        func_0012A5B0(actor, actor->angle, 3, actor->speed);
+                        target->options |= 4;
+                    } else {
+                        func_0012A5B0(actor, actor->angle, 3, actor->speed);
+                    }
+                    actor->speed -= actor->brake;
+                    if (actor->speed < 0.0f) {
+                        actor->speed = 0.0f;
+                    }
+                    if (KeyListFind(actor, 1, 0)) {
+                        actor->flags &= ~1;
+                        actor->fade = 1.0f;
+                        actor->repeat--;
+                        if (func_0010C748(actor)) {
+                            func_0011CE28(actor, target, ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z));
+                            actor->points += D_00161B00[data->kind - 1].gain + D_00165F08[actor->index];
+                            if (actor->points < 0) {
+                                actor->points = 0;
+                            } else if (actor->points > actor->maxPoints) {
+                                actor->points = actor->maxPoints;
+                            }
+                        }
+                        if (actor->repeat <= 0) {
+                            actor->unkC0 = 1;
+                            actor->wait = D_00161B00[data->kind - 1].speed * 0.0001f;
+                        } else {
+                            actor->resume = func_0010C130(actor, 4, 0);
+                        }
+                        actor->step = 1;
+                        actor->state++;
+                    }
+                    break;
+            }
             break;
         case 2:
-            temp_v0_6 = *((s32 *) (((u8 *) arg0) + 0x54));
-            if ((*((s32 *) (((u8 *) arg0) + 0x248))) <= 0) {
-            if ((temp_v0_6 == 0) || ((*((f32 *) (((u8 *) arg0) + 0x38))) == (*((f32 *) (((u8 *) arg0) + 0x40))))) {
-                if (gSpecialBattle < 0x65) {
-                    func_0010C988(sp, 1);
-                    *((f32 *) (((u8 *) arg0) + 0x8C)) = *((s32 *) (sp + 0x0));
-                    *((f32 *) (((u8 *) arg0) + 0x94)) = *((s32 *) (sp + 0x4));
+            if (actor->repeat <= 0) {
+                if (actor->step == 0 || actor->frame == actor->last) {
+                    if (gSpecialBattle <= 100) {
+                        func_0010C988(&home, 1);
+                        actor->previous.x = home.x;
+                        actor->previous.z = home.z;
+                    }
+                    func_0011A2C8(actor, 0x80);
                 }
-                func_0011A2C8(arg0, 0x80);
-            }
-        } else
-            if ((temp_v0_6 == 0) || ((*((f32 *) (((u8 *) arg0) + 0xE4))) <= (*((f32 *) (((u8 *) arg0) + 0x38))))) {
-            if (D_00164ACC > 0) {
-                temp_f0_7 = (*((f32 *) (((u8 *) temp_s2) + 0x80))) - (*((f32 *) (((u8 *) arg0) + 0x80)));
-                *((s32 *) (((u8 *) arg0) + 0x50)) = 1;
-                temp_f12_3 = (*((f32 *) (((u8 *) temp_s2) + 0x88))) - (*((f32 *) (((u8 *) arg0) + 0x88)));
-                if (!((*((f32 (**)()) 0x100A4C))(8.35e-43f, 1, (temp_f0_7 * temp_f0_7) + (temp_f12_3 * temp_f12_3)) < (((*((f32 *) (((u8 *) arg0) + 0x70))) + (*((f32 *) (((u8 *) temp_s2) + 0x70)))) + 200.0f))) {
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = 0;
+            } else if (actor->step == 0 || actor->resume <= actor->frame) {
+                if (D_00164ACC <= 0) {
+                    SetMotion(actor, data->rest, data->restFlags, 0.0f);
+                    func_0011A2C8(actor, 0x80);
                 } else {
-                    *((s32 *) (((u8 *) arg0) + 0x54)) = temp_s1;
+                    actor->state = 1;
+                    if (Distance(target, actor) < actor->radius + target->radius + 200.0f) {
+                        actor->step = 2;
+                    } else {
+                        actor->step = 0;
+                    }
                 }
-            } else {
-                temp_v0_7 = *((void **) (((u8 *) temp_s3) + 0x38));
-                temp_v1_9 = *((s32 *) (((u8 *) temp_s3) + 0x70));
-                temp_a2 = *((s32 *) (((u8 *) temp_v0_7) + 4));
-                *((s32 *) (((u8 *) arg0) + 0x30)) = temp_v1_9;
-                *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
-                *((void **) (((u8 *) arg0) + 0x28)) = temp_v0_7;
-                *((s32 *) (((u8 *) arg0) + 0x34)) = temp_v1_9;
-                *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
-                if (temp_a2 >= 0) {
-                    var_f1_5 = (f32) temp_a2;
-                } else {
-                    var_f1_5 = 2.0f * ((f32) ((temp_a2 & 1) | (((u32) temp_a2) >> 1)));
-                }
-                *((f32 *) (((u8 *) arg0) + 0x44)) = (f32) (var_f1_5 - 1.0f);
-                func_0011A2C8(arg0, 0x80, temp_a2);
             }
-        }
             break;
     }
 }

@@ -1,4 +1,4 @@
-/* Parked: score 165. The item and move list page with its help lines; a few registers and the save order differ. */
+/* Parked: score 130 (permuter). */
 #include "common.h"
 
 typedef struct  {
@@ -40,11 +40,42 @@ void func_0013EE38(void) {
     Menu *menu = D_001703C0;
     s32 i;
     s32 end;
+    int new_var;
     s32 count;
     s32 *list;
     s32 temp_new;
     menu->unk7C0 = 4;
-  do { menu->page ^= 1; do { } while (0); ((void (**)()) 0x100A14)[0](menu->help); i = menu->page * 6; count = menu->count[D_001703C8.character] - D_001703C8.scroll[D_001703C8.character]; list = &menu->list[D_001703C8.scroll[D_001703C8.character]]; temp_new = i + 6; end = (count > 5) ? (temp_new) : ((menu->count[D_001703C8.character] - D_001703C8.scroll[D_001703C8.character]) + i); if (D_001703C8.mode == 0) { for (; i < end; i++, list++) { TextRender((u8 *) (&gItems[*list]), i, 0x112); } } else { for (; i < end; i++, list++) { if ((*list) == 0) { TextRender(D_00169318, i, 0x14); } else { TextRender(gPartyMoves[*list].name, i, 0x112); } } } ((void (**)(void *)) 0x100A14)[0](menu->window); } while (0);
+    do {
+        if (menu) {
+            menu->page ^= 1;
+        } else {
+            menu->page ^= 1;
+        }
+        do {
+        }
+        while (0);
+        ((void (**)()) 0x100A14)[0](menu->help);
+        i = menu->page * 6;
+        count = menu->count[D_001703C8.character] - D_001703C8.scroll[D_001703C8.character];
+        list = &menu->list[D_001703C8.scroll[D_001703C8.character]];
+        temp_new = i + 6;
+        end = (count > 5) ? (temp_new) : ((menu->count[D_001703C8.character] - D_001703C8.scroll[D_001703C8.character]) + i);
+        if (D_001703C8.mode == 0) {
+            for (; i < end; i++, list++) {
+                TextRender((u8 *) (&gItems[*list]), i, 0x112);
+            }
+        } else {
+            for (; i < end; i++, list++) {
+                if ((*list) == 0) {
+                    TextRender(D_00169318, i, 0x14);
+                } else {
+                    TextRender(gPartyMoves[*list].name, i, 0x112);
+                }
+            }
+        }
+        ((void (**)(void *)) 0x100A14)[0](menu->window);
+    }
+    while (0);
     if (D_001703C8.mode == 0) {
         {
             Item *item = &gItems[menu->list[D_001703C8.cursor[D_001703C8.character]]];
@@ -61,6 +92,9 @@ void func_0013EE38(void) {
                 length -= split;
                 if (func_00117700(&item->text[split], length, 0xF0) < length) {
                     D_00165DF8 = 1;
+                } else
+                    if (menu->window) {
+                    D_00165DF8 = 0;
                 } else {
                     D_00165DF8 = 0;
                 }
@@ -76,7 +110,8 @@ void func_0013EE38(void) {
                 s32 trim;
                 s32 length;
                 s32 before = split - 1;
-                TextRender(entry->text, menu->page * 2, (entry->text[before] != '|') ? (split | 0x100) : (before | 0x100));
+                new_var = '|';
+                TextRender(entry->text, menu->page * 2, (entry->text[before] != new_var) ? (split | 0x100) : (before | 0x100));
                 TextRender(&entry->text[split], (menu->page * 2) | 1, (0x28 - split) | 0x100);
                 for (trim = 0; entry->text[0x27 - trim] <= ' '; trim++) {
                 }
