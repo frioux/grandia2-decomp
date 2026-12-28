@@ -1,4 +1,4 @@
-/* levers best, score 532. */
+/* score 532: the disc saves one register fewer (it does not hoist the store's address). */
 #include "common.h"
 
 extern u32 *D_00820B80;
@@ -10,21 +10,24 @@ extern volatile s32 D_002E70D8;
 extern void func_002A54E8(s32);
 extern void func_002A5550(void);
 
-void func_002608F8(void) {
-    {
-        while (1) {
-            if ((D_00420B10[D_00420B00] == 0) || (D_00420B10[D_00420B00] == 4)) {
-                func_002A54E8(2);
-                D_00420B10[D_00420B00] = 1;
-                D_00820BA8 = (D_00820B80 = (u32 *) D_00420B80[D_00420B00]);
-                func_002A5550();
-                break;
-            }
-            if (D_00420B10[D_00420B00] == 1) {
-                D_00820BA8 = D_00820B80;
-                break;
-            }
+s32 func_002608F8(void) {
+    while (1) {
+        if ((D_00420B10[D_00420B00] == 0) || (D_00420B10[D_00420B00] == 4)) {
+            func_002A54E8(2);
+            D_00420B10[D_00420B00] = 1;
+            D_00820B80 = (u32 *) D_00420B80[D_00420B00];
+            D_00820BA8 = D_00820B80;
+            func_002A5550();
+            break;
+        }
+        if (D_00420B10[D_00420B00] == 1) {
+            D_00820BA8 = D_00820B80;
+            break;
         }
     }
-    D_002E70D8 = 0;
+    {
+        s32 n = D_00420B00;
+        D_002E70D8 = 0;
+        return n;
+    }
 }
