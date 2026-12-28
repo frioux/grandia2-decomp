@@ -1,17 +1,6 @@
 #include "common.h"
+#include "field_debug.h"
 
-typedef struct {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u32 pressed;
-} DebugPad;
-extern DebugPad *gFieldPad;
-extern s32 gDebugPage;
-
-inline static u64 DebugFlagBit(u64 v, s32 n) {
-    return (v >> n) & 1;
-}
 typedef struct {
     u8 pad0[0xC0];
     s32 row;
