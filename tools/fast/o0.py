@@ -357,6 +357,9 @@ class Decompiler:
             op, x, y = e.a
             if e.t == "ptr":
                 return self.pointer(e)
+            # shifting what a routine returned takes a copy of it first; multiplying does not
+            if op == "<<" and x.kind == "cast" and x.a[0] == "u32" and y.kind == "k":
+                op, y = "*", K(1 << y.a[0])
             # gcc turns a - (b + k) into (a - k) - b
             if op == "-" and x.kind == "bin" and x.a[0] == "-" and x.a[2].kind == "k" and y.kind != "k" \
                     and "minus" not in self.style:
@@ -1017,6 +1020,8 @@ class Decompiler:
             return E("cast", "s32", wide(x), t="s32", seq=seq)
         if name == "litodp":
             return E("cast", "double", x, t="f64", seq=seq)
+        if name == "fptoui":
+            return E("cast", "u32", x, t="u32", seq=seq)
         if name == "dpcmp":
             return E("dpcmp", wide(x), wide(args[1]), seq=seq)
         raise Give("libgcc " + name)

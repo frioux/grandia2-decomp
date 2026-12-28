@@ -16,7 +16,7 @@ RELOCATIONS = {2: "R_MIPS_32", 4: "R_MIPS_26", 5: "R_MIPS_HI16", 6: "R_MIPS_LO16
 # src/lib and config/
 ALIASES = {"dpadd": "__adddf3", "dpsub": "__subdf3", "dpmul": "__muldf3", "dpdiv": "__divdf3",
            "dpcmp": "__cmpdf2", "litodp": "__floatsidf", "dptoli": "__fixdfsi", "dptoul": "__fixunsdfsi",
-           "fptodp": "__extendsfdf2", "dptofp": "__truncdfsf2"}
+           "fptodp": "__extendsfdf2", "dptofp": "__truncdfsf2", "fptoui": "__fixunssfsi"}
 
 
 def symbol_table(binary):
