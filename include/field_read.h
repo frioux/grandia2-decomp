@@ -29,4 +29,17 @@ typedef struct {
 
 extern FieldReadTable *D_0023A3F4;
 
+/* the requests waiting to be read */
+typedef struct {
+    u8 count;
+    FieldReadSlot *items[1];
+} FieldReadQueue;
+
+extern FieldReadQueue D_0023A3F8;
+
+extern FieldReadSlot *FieldReadSlotNew(void);
+extern FieldReadSlot *FieldReadSlotFind(s32 id);
+extern void FieldReadQueuePush(FieldReadSlot *slot);
+extern FieldReadSlot **FieldReadQueuePop(void);
+
 #endif

@@ -15,7 +15,7 @@ typedef struct Shape {
 } Shape;
 extern f32 D_00246E28[3];
 
-f32 func_00214870(f32);
+f32 FieldInvSqrt(f32);
 s32 func_001DF588(f32 *, f32 *, f32 *, f32, f32);
 
 s32 func_001E0100(f32 *pos, f32 *v, Shape *o, f32 r) {
@@ -60,7 +60,7 @@ s32 func_001E0100(f32 *pos, f32 *v, Shape *o, f32 r) {
     dx = b[0] - a[0];
     d = (dx * dx) + (dz * dz);
     len = (*((f32 (**)(f32)) 0x101994))(d);
-    d = func_00214870(d);
+    d = FieldInvSqrt(d);
     dx *= d;
     dz *= d;
     a = w->a;

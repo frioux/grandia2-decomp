@@ -46,7 +46,7 @@ s32 func_002074E8(void);
 Chr *func_001CEE38(s32);
 Item *func_001F3BD0(s16);
 void func_001F4318(Vec4 *, f32 *, u8 *);
-f32 func_00214760(Vec4 *, Vec4 *);
+f32 FieldVecDot(Vec4 *, Vec4 *);
 void SaveCountAdd(s32);
 void func_00195828(s16, s16, s16);
 void func_001925E8(s32);
@@ -112,7 +112,7 @@ void func_001F6620(void) {
             continue;
         }
         d.y = 0.0f;
-        dist = (*(f32 (**)(f32))0x101994)(func_00214760(&d, &d));
+        dist = (*(f32 (**)(f32))0x101994)(FieldVecDot(&d, &d));
         if (dist < radius + reach) {
             if (best < 0.0f) {
                 best = dist;

@@ -41,8 +41,8 @@ extern void func_001CA6B8(f32 *r, f32 *a, f32 *b);
 extern f32 func_001CA870(f32 *a, f32 *b);
 extern s32 func_001CEC80(f32 x, f32 z);
 extern void func_001CED90(Obj1CE748 *o, Cmd1CE748 *c);
-extern f32 func_00214760(f32 *a, f32 *b);
-extern f32 func_00214870(f32 x);
+extern f32 FieldVecDot(f32 *a, f32 *b);
+extern f32 FieldInvSqrt(f32 x);
 
 /* one frame of a figure's move command: hop or walk to a point, then settle there */
 void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
@@ -69,13 +69,13 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
                         func_001CA6B8(d, to, o->model->pos);
                         d[1] = 0.0f;
                         d[3] = 0.0f;
-                        len = func_00214760(d, d);
+                        len = FieldVecDot(d, d);
                         near = (*(f32(**)(f32))0x101994)(len);
                         if (near < 1.0f) {
                             c->state = 3;
                         }
                         inv = near / speed;
-                        s = func_00214870(len) * speed;
+                        s = FieldInvSqrt(len) * speed;
                         if (1.0f <= inv) {
                             D_00246CC8 = d[0] * s;
                             D_00246CCC = (inv * 8.166667f) + ((to[1] - o->model->pos[1]) / inv);
@@ -127,8 +127,8 @@ void func_001CE748(Obj1CE748 *o, Cmd1CE748 *c) {
                     speed = c->speed;
                     func_001CA6B8(d, c->pos, o->model->pos);
                     d[3] = 0.0f;
-                    far = func_00214760(d, d);
-                    inv = func_00214870(far);
+                    far = FieldVecDot(d, d);
+                    inv = FieldInvSqrt(far);
                     dist = (*((f32(**)(f32))0x101994))(far);
                     if (speed < dist) {
                         s = inv * speed;

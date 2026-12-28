@@ -49,8 +49,8 @@ typedef struct {
 extern void func_001CF6A8(void *trail, f32 *pos, s32 value);
 extern s32 func_001D9F08(Act001D7E20 *o, f32 *pos, s32 arg2);
 extern void func_001D5068(Act001D7E20 *o, s32 motion, f32 *pos);
-extern f32 func_00214760(f32 *a, f32 *b);
-extern f32 func_00214870(f32 x);
+extern f32 FieldVecDot(f32 *a, f32 *b);
+extern f32 FieldInvSqrt(f32 x);
 
 s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
     f32 pos[3];
@@ -111,8 +111,8 @@ s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
         d[1] = o->pos[1] - m->pos[1];
         d[2] = o->pos[2] - m->pos[2];
         d[3] = 0;
-        func_00214870(func_00214760(d, d));
-        o->unk14 = (*(f32 (**)(f32))0x101994)(func_00214760(d, d));
+        FieldInvSqrt(FieldVecDot(d, d));
+        o->unk14 = (*(f32 (**)(f32))0x101994)(FieldVecDot(d, d));
         o->unk18 = d[0];
         o->unk1C = d[1];
         o->unk20 = d[2];

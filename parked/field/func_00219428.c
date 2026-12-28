@@ -32,7 +32,7 @@ extern S219428Nodes *D_00249458;
 extern S219428Bodies *D_0024945C;
 extern S219428Node *D_0023AF5C;
 extern void func_002148A8(f32 *, f32 *);
-extern f32 func_00214870(f32);
+extern f32 FieldInvSqrt(f32);
 
 s32 func_00219428(f32 *at, f32 extra) {
     f32 center[0x8];
@@ -62,7 +62,7 @@ s32 func_00219428(f32 *at, f32 extra) {
                 f32 dz = center[2] - node->pos[2];
                 f32 reach = body->size + extra;
                 f32 d2 = (dz * dz) + ((dx * dx) + (dy * dy));
-                f32 len = func_00214870(d2);
+                f32 len = FieldInvSqrt(d2);
                 f32 x;
                 f32 y;
                 f32 z;

@@ -50,7 +50,7 @@ Area *func_001E1B18(s32);
 Item *func_001F3BD0(s16);
 void func_001F4318(Vec4 *, f32 *, u8 *);
 Model *func_0020DD80(s32);
-f32 func_00214760(Vec4 *, Vec4 *);
+f32 FieldVecDot(Vec4 *, Vec4 *);
 void *SndAlloc(s32);
 void SndPlayAt(void *, s32, u8 *);
 
@@ -80,7 +80,7 @@ void func_001F6340(void) {
         range = radius + item->radius;
         func_001F4318(&d, pos, item->model + 8);
         d.w = 0.0f;
-        dist = (*(f32 (**)(f32))0x101994)(func_00214760(&d, &d));
+        dist = (*(f32 (**)(f32))0x101994)(FieldVecDot(&d, &d));
         if (dist < range) {
             if (!(item->state & 2)) {
                 if (!(D_002397F4 & 1)) {

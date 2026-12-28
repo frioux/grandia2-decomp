@@ -2,7 +2,7 @@
 #include "field_msg.h"
 #include "field_debug.h"
 
-f32 func_00214870(f32 x);
+f32 FieldInvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
@@ -11,7 +11,7 @@ void func_00185A18(f32 *in, f32 *out) {
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = func_00214870(lengthSq);
+    f32 scale = FieldInvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;

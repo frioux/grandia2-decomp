@@ -43,7 +43,7 @@ extern void func_001FABC0(void);
 extern void FieldStateBattle(void);
 extern s32 FieldGetState(void);
 extern s32 func_00207778(void);
-extern void func_00207E90(void);
+extern void FieldReadUpdate(void);
 extern void func_00221FF0(void);
 extern void func_00222188(void);
 extern s32 D_00239440;
@@ -102,6 +102,6 @@ s32 FieldFrameTick(void) {
     }
     func_0019C3A8();
     func_00221FF0();
-    func_00207E90();
+    FieldReadUpdate();
     return 0;
 }

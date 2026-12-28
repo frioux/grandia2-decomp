@@ -8,7 +8,7 @@ typedef struct Plane {
     f32 b[3];
     f32 n[3];
 } Plane;
-f32 func_00214870(f32);
+f32 FieldInvSqrt(f32);
 
 s32 func_001DF268(f32 *v, Plane *t, f32 d) {
     f32 x;
@@ -25,7 +25,7 @@ s32 func_001DF268(f32 *v, Plane *t, f32 d) {
     ny = (t->a[2] * t->b[0]) - (t->a[0] * t->b[2]);
     nz = (t->b[1] * t->a[0]) - (t->b[0] * t->a[1]);
     nx = (t->a[1] * t->b[2]) - (t->a[2] * t->b[1]);
-    s = func_00214870(((nx * nx) + (ny * ny)) + (nz * nz));
+    s = FieldInvSqrt(((nx * nx) + (ny * ny)) + (nz * nz));
     nx *= s;
     ny *= s;
     nz *= s;

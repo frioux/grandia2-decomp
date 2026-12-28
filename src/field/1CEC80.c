@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern f32 func_00214870(f32 x);
+extern f32 FieldInvSqrt(f32 x);
 
 /* the heading (0x10000 a turn) of a direction on the ground */
 s32 func_001CEC80(f32 x, f32 z) {
-    f32 n = func_00214870(x * x + z * z);
+    f32 n = FieldInvSqrt(x * x + z * z);
 
     z *= n;
     x *= n;

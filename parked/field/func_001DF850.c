@@ -28,7 +28,7 @@ extern f32 D_00246E18[4];
 void FieldMatrixTranslate(f32 *);
 void FieldMatrixRotate(s32, s32, s32);
 void func_002148A8(f32 *, f32 *);
-f32 func_00214870(f32);
+f32 FieldInvSqrt(f32);
 
 #define GET(p, v, x, y, z) \
     p = (v);               \
@@ -221,7 +221,7 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
         p = put(move, r0x, r0y, r0z);
         return 2;
     }
-    s = func_00214870(y);
+    s = FieldInvSqrt(y);
     ex *= s;
     ey *= s;
     ez *= s;

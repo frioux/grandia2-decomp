@@ -10,7 +10,7 @@ typedef struct Tri {
 } Tri;
 extern s32 D_00246E34;
 
-f32 func_00214870(f32);
+f32 FieldInvSqrt(f32);
 void func_00232F68(f32 *, f32 *, f32 *, u32);
 
 s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
@@ -64,14 +64,14 @@ s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
         tx = (e1y * nz) - (e1z * ny);
         ty = (e1z * nx) - (e1x * nz);
         tz = (e1x * ny) - (e1y * nx);
-        inv = func_00214870(((tx * tx) + (ty * ty)) + (tz * tz));
+        inv = FieldInvSqrt(((tx * tx) + (ty * ty)) + (tz * tz));
         if (r < (inv * (((px * tx) + (py * ty)) + (pz * tz)))) {
             return 0;
         }
         tx = (ny * e2z) - (nz * e2y);
         ty = (nz * e2x) - (nx * e2z);
         tz = (nx * e2y) - (ny * e2x);
-        inv = func_00214870(((tx * tx) + (ty * ty)) + (tz * tz));
+        inv = FieldInvSqrt(((tx * tx) + (ty * ty)) + (tz * tz));
         if (r < (inv * (((px * tx) + (py * ty)) + (pz * tz)))) {
             return 0;
         }
@@ -82,7 +82,7 @@ s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
         tx = ((e2y - e1y) * nz) - ((e2z - e1z) * ny);
         ty = ((e2z - e1z) * nx) - ((e2x - e1x) * nz);
         tz = (new_var * ny) - ((e2y - e1y) * nx);
-        inv = func_00214870(((tx * tx) + (ty * ty)) + (tz * tz));
+        inv = FieldInvSqrt(((tx * tx) + (ty * ty)) + (tz * tz));
         if (r < (inv * (((px * tx) + (py * ty)) + (pz * tz)))) {
             return 0;
         }
@@ -90,13 +90,13 @@ s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
         if (0.0f < ny) {
         tx = -e1z;
         tz = e1x;
-        inv = func_00214870((tx * tx) + (tz * tz));
+        inv = FieldInvSqrt((tx * tx) + (tz * tz));
         if (r < (inv * ((tx * px) + (tz * pz)))) {
             return 0;
         }
         tx = e2z;
         tz = -e2x;
-        inv = func_00214870((tx * tx) + (tz * tz));
+        inv = FieldInvSqrt((tx * tx) + (tz * tz));
         if (r < (inv * ((tx * px) + (tz * pz)))) {
             return 0;
         }
@@ -104,20 +104,20 @@ s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
         pz -= e1z;
         tx = -(e2z - e1z);
         tz = e2x - e1x;
-        inv = func_00214870((tx * tx) + (tz * tz));
+        inv = FieldInvSqrt((tx * tx) + (tz * tz));
         if (r < (inv * ((tx * px) + (tz * pz)))) {
             return 0;
         }
     } else {
         tx = e1z;
         tz = -e1x;
-        inv = func_00214870((tx * tx) + (tz * tz));
+        inv = FieldInvSqrt((tx * tx) + (tz * tz));
         if (r < (inv * ((tx * px) + (tz * pz)))) {
             return 0;
         }
         tx = -e2z;
         tz = e2x;
-        inv = func_00214870((tx * tx) + (tz * tz));
+        inv = FieldInvSqrt((tx * tx) + (tz * tz));
         if (r < (inv * ((tx * px) + (tz * pz)))) {
             return 0;
         }
@@ -125,7 +125,7 @@ s32 func_001DE7B8(f32 *pos, f32 *move, f32 r, Tri *t) {
         pz -= e1z;
         tx = e2z - e1z;
         tz = -(e2x - e1x);
-        inv = func_00214870((tx * tx) + (tz * tz));
+        inv = FieldInvSqrt((tx * tx) + (tz * tz));
         if (r < (inv * ((tx * px) + (tz * pz)))) {
             return 0;
         }

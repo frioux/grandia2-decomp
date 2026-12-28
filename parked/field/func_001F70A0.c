@@ -24,7 +24,7 @@ typedef struct Task {
     Pulse pulse;
 } Task;
 
-f32 func_00214870(f32);
+f32 FieldInvSqrt(f32);
 Light *CamGet(void);
 
 #define SINE(x) (*sine)(x)
@@ -51,7 +51,7 @@ void func_001F70A0(Task *o) {
         z = o->pulse.v[2] - l->pos[2];
         len2 = x * x + y * y + z * z;
         speed = p->speed;
-        inv = func_00214870(len2);
+        inv = FieldInvSqrt(len2);
         if (speed < (*(f32 (**)(f32))0x101994)(len2)) {
             k = inv * speed;
             l->pos[0] += x * k;

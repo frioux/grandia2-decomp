@@ -29,7 +29,7 @@ typedef Cell *Row[18];
 extern Row (*D_00238ED8)[18];
 
 Cell *func_001DBFA8(void);
-f32 func_00214760(Vec4 *, Vec4 *);
+f32 FieldVecDot(Vec4 *, Vec4 *);
 
 /* Files the nodes of a tree under the cells of the map's grid that their
  * spheres reach. */
@@ -89,7 +89,7 @@ void func_001DBFD8(Node *n) {
                         d.y = at.y - y;
                         d.z = at.z - z;
                         d.w = 0;
-                        if (func_00214760(&d, &d) > reach) {
+                        if (FieldVecDot(&d, &d) > reach) {
                             continue;
                         }
                         cell = &D_00238ED8[i][j][k];

@@ -50,7 +50,7 @@ typedef struct  {
     f32 to;
     f32 scale[3];
 } S219D98Item;
-extern f32 func_00214870(f32);
+extern f32 FieldInvSqrt(f32);
 
 void func_00219D98(s32 mode) {
     f32 scale;
@@ -79,7 +79,7 @@ void func_00219D98(s32 mode) {
             if (from <= to) {
                 value = ((f32 *) item)[7];
             } else {
-                value = func_00214870(from);
+                value = FieldInvSqrt(from);
                 value = ((f32 *) item)[7] * ((value * value) * to);
             }
             if (D_0023AF1E != 0) {

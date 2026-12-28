@@ -9,16 +9,16 @@ void func_00207D00(void) {
     (*(void (**)(void))0x100384)();
 }
 
-s32 func_00207D28(s32 arg0) {
-    int new_var;
-    new_var = 1;
-    loop_1:
-    if ((*((s32 (**)(s32)) 0x100300))(arg0) != 0) {
-        if (func_001FA328() == new_var) {
+s32 func_00207D28(s32 file) {
+    s32 one = 1;
+
+retry:                      /* matching quirk: a loop statement is compiled differently */
+    if ((*(s32 (**)(s32)) 0x100300)(file) != 0) {
+        if (func_001FA328() == one) {
             func_001F8288();
         }
         func_001F8490();
-        goto loop_1;
+        goto retry;
     }
     return 0;
 }
@@ -26,7 +26,7 @@ s32 func_00207D28(s32 arg0) {
 extern FieldReadTable *func_00208AE0(s32);
 
 /* allocates the table of archive reads */
-void func_00207D98(void) {
+void FieldReadInit(void) {
     FieldReadTable *table;
     s32 i;
 
@@ -38,15 +38,10 @@ void func_00207D98(void) {
     }
 }
 
-typedef struct {
-    u8 count;
-    s32 items[1];
-} Queue;
-extern Queue D_0023A3F8;
-extern s32 D_002480C8;
+extern FieldReadSlot *D_002480C8;
 
 /* takes the first entry off the queue; the pointer is to a copy of it */
-s32 *func_00207E00(void) {
+FieldReadSlot **FieldReadQueuePop(void) {
     u16 count = D_0023A3F8.count;
     u8 left = count;
     s32 i;

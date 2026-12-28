@@ -14,7 +14,7 @@ typedef struct  {
 } Cylinder;
 extern Vector D_00239DBC;
 
-f32 func_00214870(f32 x);
+f32 FieldInvSqrt(f32 x);
 
 void func_0019CE88(Cylinder *c, Vector *pos) {
     f32 *p;
@@ -70,7 +70,7 @@ void func_0019CE88(Cylinder *c, Vector *pos) {
     dz -= nz * dot;
     lengthSq = ((dx * dx) + (dy * dy)) + (dz * dz);
     length = (*((f32 (**)(f32)) 0x101994))(lengthSq);
-    inverse = func_00214870(lengthSq);
+    inverse = FieldInvSqrt(lengthSq);
     if (length <= radius) {
         x = x + dx;
         y = y + dy;
