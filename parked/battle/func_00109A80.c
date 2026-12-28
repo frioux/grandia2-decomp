@@ -1,4 +1,4 @@
-/* Parked: score 5830. Loads a battle's setup; the loops keep other registers. */
+/* Parked: score 6345. Loads a battle's setup; the loops keep other registers. */
 #include "common.h"
 
 typedef struct  {
@@ -201,7 +201,7 @@ void func_00109A80(void) {
                     out[1] = func_00109890(&cursor, 0);
                     out += 4;
                 }
-                func_00109890(&cursor, 1, func_00109890(&cursor, 0));
+                func_00109890(&cursor, 1);
             }
         }
         for (; i < 11; i++) {
