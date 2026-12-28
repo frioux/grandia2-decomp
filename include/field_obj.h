@@ -22,4 +22,14 @@ typedef struct {
     f32 scl[3];
 } FieldObj2;
 
+/* A model as the motion code sees it. */
+typedef struct {
+    u8 pad0[0x32];
+    u16 flags;
+    u8 pad34[4];
+    u16 motion;
+    u8 pad3A[6];
+    f32 frame;
+} FieldModel;
+
 #endif

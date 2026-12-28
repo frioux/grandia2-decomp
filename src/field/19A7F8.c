@@ -1,17 +1,18 @@
 #include "common.h"
+#include "field_obj.h"
 
-void ObjSetFlags(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
+void ObjSetFlags(FieldModel *model, s32 bits, s32 on) {
+    if (on != 0) {
+        model->flags |= bits;
         return;
     }
-    *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
+    model->flags &= ~bits;
 }
 
-void func_0019A820(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
+void func_0019A820(FieldModel *model, s32 bits, s32 on) {
+    if (on != 0) {
+        model->motion |= bits;
         return;
     }
-    *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
+    model->motion &= ~bits;
 }

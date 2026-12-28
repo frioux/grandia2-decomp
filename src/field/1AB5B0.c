@@ -9,19 +9,14 @@ extern s32 D_00238778;
 extern s32 D_002397D8;
 
 void func_001AB5B0(void) {
-    s32 *var_s1;
-    s32 var_s0;
+    s32 i;
 
-    var_s0 = 0;
     MenuSetupScreenLabels();
     func_001BD380();
     func_001BD3F0(4, 0x10, 1);
-    var_s1 = &D_00238778;
-    do {
-        TextDrawSjisProportional(*var_s1, &D_002397D8, var_s0, 0x100);
-        var_s0 += 1;
-        var_s1 += 1;
-    } while (var_s0 < 8);
+    for (i = 0; i < 8; i++) {
+        TextDrawSjisProportional((&D_00238778)[i], &D_002397D8, i, 0x100);
+    }
     MenuDrawHelp();
 }
 
