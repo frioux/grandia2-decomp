@@ -3,9 +3,9 @@
   {
    "name": "SLUS_201.94",
    "functions": 2354,
-   "matched_functions": 2192,
+   "matched_functions": 2194,
    "code": 370904,
-   "matched_code": 263068,
+   "matched_code": 263300,
    "game": {
     "functions": 1530,
     "matched_functions": 1412,
@@ -15,15 +15,15 @@
    "libraries": {
     "newlib libc": {
      "functions": 116,
-     "matched_functions": 102,
+     "matched_functions": 103,
      "code": 42368,
-     "matched_code": 38528
+     "matched_code": 38588
     },
     "libkernl, SIF and fileio": {
      "functions": 141,
-     "matched_functions": 128,
+     "matched_functions": 129,
      "code": 20024,
-     "matched_code": 16772
+     "matched_code": 16944
     },
     "libgcc soft double": {
      "functions": 31,
@@ -108,14 +108,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3459,
-   "matched_functions": 3124,
+   "matched_functions": 3152,
    "code": 772696,
-   "matched_code": 478064,
+   "matched_code": 496124,
    "game": {
     "functions": 3425,
-    "matched_functions": 3090,
+    "matched_functions": 3118,
     "code": 766012,
-    "matched_code": 471380
+    "matched_code": 489440
    },
    "libraries": {
     "libgcc": {
@@ -135,14 +135,14 @@
   {
    "name": "BATTLE.BIN",
    "functions": 673,
-   "matched_functions": 470,
+   "matched_functions": 472,
    "code": 364156,
-   "matched_code": 144984,
+   "matched_code": 146716,
    "game": {
     "functions": 638,
-    "matched_functions": 435,
+    "matched_functions": 437,
     "code": 357444,
-    "matched_code": 138272
+    "matched_code": 140004
    },
    "libraries": {
     "libgcc": {
@@ -162,14 +162,14 @@
   {
    "name": "GR2TITLE.BIN",
    "functions": 290,
-   "matched_functions": 251,
+   "matched_functions": 252,
    "code": 63440,
-   "matched_code": 37328,
+   "matched_code": 39204,
    "game": {
     "functions": 253,
-    "matched_functions": 214,
+    "matched_functions": 215,
     "code": 56732,
-    "matched_code": 30620
+    "matched_code": 32496
    },
    "libraries": {
     "libgcc": {
@@ -290,12 +290,12 @@
  ],
  "modules": {
   "functions": 1616,
-  "matched_functions": 1490,
+  "matched_functions": 1504,
   "code": 1636060,
-  "matched_code": 1379224,
+  "matched_code": 1397256,
   "all_functions": 5819,
-  "all_matched_functions": 5654,
+  "all_matched_functions": 5668,
   "all_code": 2784160,
-  "all_matched_code": 2453828
+  "all_matched_code": 2471860
  }
 }
