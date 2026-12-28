@@ -2123,6 +2123,8 @@ def rewritten(text, style):
         text = re.sub(r"(?m)^    u8 pad\w+;\n", "", text)
     if "short" in style:        # the shifts of a conversion to short
         text = re.sub(r"\(\(\(\(s32\)\((.+?)\)\) \* 0x10000\) >> 16\)", r"((s16)(\1))", text)
+    if "register" in style:     # a table pointer held in a register across a call in the index
+        text = registered(text)
     if "braced" in style:       # an angle from a macro: evaluated before the load of what it is added to
         text = re.sub(r"\(\((\w+) \+ (0x[0-9a-f]+)\) \+ \((M\((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*\))\)\)",
                       r"(\3 + ({ \1 + \2; }))", text)
@@ -2135,6 +2137,32 @@ def rewritten(text, style):
         text = re.sub(r"(?m)^( +)(\*\(\w+ \*\).+?|M\(.+?\)) = \(\(\2\) ([+-]) 1\);$", r"\1(\2)\3\3;", text)
     if "uconst" in style:       # a constant with the top bit set, built unsigned
         text = re.sub(r"M\(s32, (.*\) = 0x[89a-f][0-9a-f]{7};)$", r"M(u32, \1", text, flags=re.M)
+    return text
+
+
+def closing(text, at):
+    """Where the parenthesis opened at `at` closes, or None."""
+    depth = 0
+    for i in range(at, len(text)):
+        depth += (text[i] == "(") - (text[i] == ")")
+        if not depth:
+            return i
+    return None
+
+
+def registered(text):
+    """`((M(s32, p, o)) + (index with a call))` with the pointer loaded into a
+    register first: `({ register s32 b = M(..); b; }) + ({ index; })`."""
+    at = 0
+    while (at := text.find("((M(s32, ", at)) >= 0:
+        end = closing(text, at + 1)
+        if end is not None and text.startswith(" + (", end + 1):
+            last = closing(text, end + 4)
+            index = text[end + 4:last + 1] if last is not None else ""
+            if "(**)" in index:
+                base = text[at + 2:end]
+                text = (text[:at + 1] + f"({{ register s32 b = {base}; b; }}) + ({{ {index}; }})" + text[last + 1:])
+        at += 1
     return text
 
 
@@ -2205,7 +2233,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "register", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
