@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 320: sceGsSetDefDBuff; register allocation in the interlace test and the order of the two frame pointer stores differ. */
+/* score 305: sceGsSetDefDBuff; register allocation in the interlace test and the order of the two frame pointer stores differ. */
 #include "common.h"
 
 typedef unsigned int u128 __attribute__((mode(TI)));
@@ -86,7 +86,7 @@ void func_00285788(DBuff *db, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm, s16 cl
     db->giftag1.REGS0 = 0xE;
     zbp = func_00286C98(psm, w, h);
     if ((gp->inter == 1 && gp->ffmode == 1) || gp->inter == 0) {
-        db->draw0.frame.FBP = zbp >>= 1;
-        db->disp[1].dispfb.FBP = (s16)zbp;
+        db->disp[1].dispfb.FBP = (s16)(zbp >>= 1);
+        db->draw0.frame.FBP = zbp;
     }
 }
