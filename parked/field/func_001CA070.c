@@ -26,37 +26,36 @@ extern f32 D_00246C80;
 f32 func_001CA070(s32 index, s32 magic) {
     Member1CA070 *member = D_0023A360;
     u32 i;
-    s32 id;
     Item1CA070 **new_var;
     D_00246C80 = 1.0f;
     member += index;
     for (i = 0; ((s32) i) < 6; i++) {
         switch (i) {
             case 0:
-                id = member->wear[0];
+                magic = member->wear[0];
                 break;
             case 1:
-                id = member->wear[1];
+                magic = member->wear[1];
                 break;
             case 2:
-                id = member->wear[2];
+                magic = member->wear[2];
                 break;
             case 3:
-                id = member->wear[3];
+                magic = member->wear[3];
                 break;
             case 4:
-                id = member->wear[4];
+                magic = member->wear[4];
                 break;
             case 5:
-                id = member->wear[5];
+                magic = member->wear[5];
                 break;
         }
         new_var = &D_0023A368;
-        if (id != (-1)) {
+        if (magic != (-1)) {
             Item1CA070 *item = *new_var;
             Item1CA070 *items = item;
             Book1CA070 *book;
-            item += id;
+            item += magic;
             book = (Book1CA070 *) (((u8 *) items) + item->book);
             if (magic == 0) {
                 switch (book->kind) {
