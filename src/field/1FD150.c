@@ -51,7 +51,7 @@ extern void func_001FCF30(void);
 extern void func_001FF168(void);
 extern void func_001FFD98(void);
 extern void func_00204238(void);
-extern void func_00207478(void);
+extern void FieldScratchReset(void);
 extern void FieldSetState(s32);
 extern void func_002076E8(void);
 extern void func_00207720(void);
@@ -106,7 +106,7 @@ s32 FieldMapUnload(void) {
     if (func_001FD7D8(gFieldMapRequest) == 0) {
         return 0;
     }
-    func_00207478();
+    FieldScratchReset();
     func_00204238();
     func_001DB810();
     func_001DBF68();

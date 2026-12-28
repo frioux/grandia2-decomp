@@ -32,7 +32,7 @@ typedef struct  {
     u16 unk40;
     u16 unk42;
 } S233D00;
-extern void func_00207828(s32, s32);
+extern void NoteLogAdd(s32, s32);
 extern void func_00233A88(u32);
 extern void func_00233CB0(void *);
 
@@ -81,12 +81,12 @@ s32 func_00233D00(void *data) {
         info[0] |= 0x8000;
     }
     if ((*((s32 (**)(S233D00 *, s32 *)) 0x1006EC))(slot, info) == (-1)) {
-        func_00207828(0xA0000, 0);
+        NoteLogAdd(0xA0000, 0);
         func_00233CB0(slot);
         return 0;
     }
     if ((*((s32 (**)(S233D00 *, void *, s32, s32)) 0x100788))(slot, header, 0, slot->size) == (-1)) {
-        func_00207828(0xA0001, 0);
+        NoteLogAdd(0xA0001, 0);
         func_00233CB0(slot);
         return 0;
     }

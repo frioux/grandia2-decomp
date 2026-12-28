@@ -2,7 +2,7 @@
 
 extern u8 D_2497D8[];
 extern s8 D_00239ECC;
-extern void func_00207828(s32, s32);
+extern void NoteLogAdd(s32, s32);
 extern void func_00229C38(void *);
 extern void func_00229D58(void *);
 extern void func_00229EB0(void *);
@@ -31,7 +31,7 @@ void func_00229B58(void) {
     }
     state = D_002497D8.state;
     if ((u32)state >= 7) {
-        func_00207828(0x90000, 0);
+        NoteLogAdd(0x90000, 0);
         D_002497D8.active = 0;
         return;
     }

@@ -91,7 +91,7 @@ EvtArea *func_001E1B18(s16);
 f32 func_001F35D8(f32 *, f32 *);
 void func_001E4080(s16);
 void func_001F3008(s16);
-void func_00207828(s32, s32);
+void NoteLogAdd(s32, s32);
 s32 func_001E20D0(s16);
 
 void func_001F2BE8(void) {
@@ -159,7 +159,7 @@ void func_001F2BE8(void) {
                         idx++;
                     } else {
                         idx++;
-                        func_00207828(0x50001, 0);
+                        NoteLogAdd(0x50001, 0);
                     }
                 }
                 if (idx >= 32) {
@@ -177,7 +177,7 @@ void func_001F2BE8(void) {
                 }
                 break;
             default:
-                func_00207828(0x50000, 0);
+                NoteLogAdd(0x50000, 0);
                 break;
             }
         } else {

@@ -21,16 +21,16 @@ typedef struct {
 extern S23A390 *D_0023A390;
 extern u8 *D_0023A38C;
 extern s32 D_002395B8;
-extern s32 func_00205B70(u8 *);
-extern void func_00205BD0(s32, s32);
+extern s32 SaveNameDiffers(u8 *);
+extern void SaveRowTextDraw(s32, s32);
 
-void func_00205FC0(void *unused, s32 slot) {
+void SaveSlotRead(void *unused, s32 slot) {
     S23A390 *s = D_0023A390;
     s32 i;
     s += slot;
     switch (s->state) {
         case 0:
-            if (func_00205B70(D_0023A38C) == 0) {
+            if (SaveNameDiffers(D_0023A38C) == 0) {
             for (i = 0; i < 0x20; i++) {
                 s->name[i] = 0;
             }
@@ -46,10 +46,10 @@ void func_00205FC0(void *unused, s32 slot) {
         }
             break;
         case -0xFF:
-            func_00205BD0(slot + 0x1000, 0);
+            SaveRowTextDraw(slot + 0x1000, 0);
             break;
         case -0xFD:
-            func_00205BD0(slot + 0x2000, 0);
+            SaveRowTextDraw(slot + 0x2000, 0);
             break;
     }
     (*((void (**)(s32, s32, s32)) 0x10199C))(D_002395B8, 0, 0x2400);

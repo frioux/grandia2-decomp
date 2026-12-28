@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 D_002395C4;
-extern void func_00204E70(u8, char *);
+extern void SaveFileName(u8, char *);
 extern void func_00204490(s32, char *);
 extern s32 D_00187B2C;
 extern s32 func_00204378(s32, char *, s32);

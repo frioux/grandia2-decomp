@@ -13,17 +13,17 @@ typedef struct {
 
 extern Pad *gFieldPad2;
 extern s8 D_002397FD;
-extern void func_00207578(s32, s32, s32);
-extern s32 func_002075C0(s32, s32, s32);
+extern void ScriptFlagSetBit(s32, s32, s32);
+extern s32 ScriptFlagTestBit(s32, s32, s32);
 
 void func_001FA330(void) {
     if ((gFieldPad2->held & 0x202) == 0x202 && (gFieldPad2->pressed & 8)) {
         if (D_002397FD == 1) {
             D_002397FD = 0;
-            func_00207578(0x19, 7, 0);
-        } else if (func_002075C0(0x19, 6, 1) != 0) {
+            ScriptFlagSetBit(0x19, 7, 0);
+        } else if (ScriptFlagTestBit(0x19, 6, 1) != 0) {
             D_002397FD = ~D_002397FD & 1;
-            func_00207578(0x19, 7, D_002397FD);
+            ScriptFlagSetBit(0x19, 7, D_002397FD);
         }
     }
 }

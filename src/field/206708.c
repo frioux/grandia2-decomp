@@ -14,7 +14,7 @@ extern s32 D_002395C8;
 extern s32 D_002395D0[32];
 extern s32 D_00239650[32];
 
-S247390 *func_00206718(void) {
+S247390 *FieldPadRead(void) {
     s32 now;
     s32 i;
     s32 held;

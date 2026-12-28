@@ -2,7 +2,7 @@
 
 extern s32 func_0019C808();
 extern s32 func_0019C928();
-extern s32 func_002075C0();
+extern s32 ScriptFlagTestBit();
 extern s32 func_00207950();
 extern void *func_00209950();
 extern s32 func_0020BBF0();
@@ -28,7 +28,7 @@ void func_0020BFC0(s32 arg0, s32 arg1, s32 arg2) {
     (*((s32 (**)(void *, s32 *)) 0x1019A8))(sp, STR_00244E88);
     (*((s32 (**)(s32)) 0x1003A4))(D_0023A34C);
     func_00207950(0x82, sp, &D_248700, 3);
-    if (((arg1 == 3) && (func_0020CDE0(2) != 0)) && (func_002075C0(0x19, 3, 1) != 0)) {
+    if (((arg1 == 3) && (func_0020CDE0(2) != 0)) && (ScriptFlagTestBit(0x19, 3, 1) != 0)) {
         func_0019C928();
     } else {
         func_0019C808(arg1);

@@ -36,7 +36,7 @@ extern u8 D_00246DC0[];
 extern u8 D_00246DB0[];
 extern Member *D_0023A360;
 
-s32 func_002075C0(s32, s32, s32);
+s32 ScriptFlagTestBit(s32, s32, s32);
 Chr *func_001CEE38(s32);
 
 void func_001DA7D0(void) {
@@ -58,7 +58,7 @@ void func_001DA7D0(void) {
     }
     while (0);
     for (i = 0; i < D_00239840.count; i++) {
-        if (func_002075C0(0x19, 0, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 0, 1) != 0) {
             Chr *c = func_001CEE38(i);
             Member *m = &D_0023A360[c->member - 1];
             u8 *seen = &D_00246DB0[i];

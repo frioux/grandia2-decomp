@@ -21,7 +21,7 @@ extern s32 D_002395C0;
 extern s32 D_002395C4;
 extern u8 D_00244AD8[];
 extern u8 D_00244AE8[];
-extern void func_00204E70(u8, char *);
+extern void SaveFileName(u8, char *);
 extern s32 func_001A17C0(void);
 extern void func_00204EA8(u8 *);
 extern void func_0019E960(u16 *, u16 *);
@@ -43,7 +43,7 @@ s32 func_00206218(s32 port, s32 file) {
     (*((void (**)(void *, s32, s32)) 0x10199C))(title, 0, 0x10);
     (*((void (**)(void *, s32, s32)) 0x10199C))(&request, 0, 0x60);
     (*((void (**)(void *, s32, s32)) 0x10199C))(name, 0, 0x22);
-    func_00204E70(file, name2);
+    SaveFileName(file, name2);
     chapter = func_001A17C0();
     if (chapter >= 9) {
         chapter = 0;

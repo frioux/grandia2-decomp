@@ -7,7 +7,7 @@ extern f32 D_00239E08;
 extern f32 D_0023722C;
 
 s32 func_0019C5A0(s32 type);
-void func_00207828(s32 code, char *note);
+void NoteLogAdd(s32 code, char *note);
 void func_002148A8(f32 *out, f32 *in);
 
 #define sdPlayRequest (*(s32 (**)(void *))0x102238)
@@ -37,7 +37,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
         bad++;
     }
     if (bad) {
-        func_00207828(0x70002, D_0023FFE0);
+        NoteLogAdd(0x70002, D_0023FFE0);
         return -1;
     }
     {
@@ -64,7 +64,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
     if (error == -8) {
         return 0;
     }
-    func_00207828(0x70002, 0);
+    NoteLogAdd(0x70002, 0);
     return error;
 }
 

@@ -53,7 +53,7 @@ extern Actor *gFieldTalkActor;
 extern s32 gFieldTalkHeading; /* where the actor was facing */
 extern s32 gFieldTalkTurning; /* still turning to face the leader */
 
-extern s32 func_002075C0(s32, s32, s32);
+extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern s32 func_002074E8(void);
 extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
@@ -105,7 +105,7 @@ Actor *FieldFindTalkTarget(void) {
 /* the leader talking to the actor in front: starts its message, turns both, and
    puts the actor back afterwards */
 void FieldTalk(void) {
-    if (func_002075C0(0x1E, 4, 1) != 0) {
+    if (ScriptFlagTestBit(0x1E, 4, 1) != 0) {
         return;
     }
     if (func_002074E8() == 0 && (D_00239834->pressed & 4)) {

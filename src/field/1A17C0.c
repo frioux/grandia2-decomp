@@ -79,7 +79,7 @@ s32 func_001BD3F0(s32 a, s32 b, s32 c);
 s32 func_001BEE50(void);
 void func_001C01D8(void);
 void func_00204AE0(s32 value);
-void func_00205E10(s32 value);
+void SaveMessageDraw(s32 value);
 void func_00222518(f32 *sin, f32 *cos);
 
 s32 func_001A1880(void) {
@@ -179,7 +179,7 @@ s32 func_001A1880(void) {
         func_001A2F70();
         if ((D_002397EC & 0xF000) == 0xE000) {
             func_001A3138();
-            func_00205E10(0);
+            SaveMessageDraw(0);
         }
         func_001ACFB8();
         (*(s32 (**)(u8 *, s32, s32))0x10199C)(D_0023A3D4, 0, 0x4000);

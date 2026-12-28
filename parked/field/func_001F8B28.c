@@ -25,7 +25,7 @@ extern void func_001F3AE8(void);
 extern void func_001F5A20(void);
 extern void func_001FAD70(void);
 extern s32 func_001FCEF8(s32);
-extern s32 func_00207450(s32);
+extern s32 FieldScratchInit(s32);
 extern void func_00207D98(void);
 extern void func_00208A78(void);
 extern s32 func_00208AE0(s32);
@@ -57,7 +57,7 @@ void func_001F8B28(void) {
     func_001F5A20();
     buffer = FieldHeapAlloc(0x380000);
     D_00239410 = buffer;
-    next = func_00207450(buffer);
+    next = FieldScratchInit(buffer);
     func_00207D98();
     next = func_001E3980(next);
     next = func_0021F500(next);

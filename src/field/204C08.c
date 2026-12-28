@@ -27,9 +27,9 @@ extern s32 D_002395C4;
 extern s32 D_0024738C;
 extern S204C30Info *func_00204360();
 extern void func_00192308(s32, s32);
-extern void func_00204E70(u8, char *);
+extern void SaveFileName(u8, char *);
 
-void func_00204C30(s32 slot, s32 file) {
+void McUpdate(s32 slot, s32 file) {
     char name[0x20];
     S204C30Info *info;
     D_0024738C++;
@@ -101,7 +101,7 @@ void func_00204C30(s32 slot, s32 file) {
         while (0);
             break;
         case 1:
-            func_00204E70(file, name);
+            SaveFileName(file, name);
             if (info->unk4C == 0) {
             D_002395C4 = 0;
         }

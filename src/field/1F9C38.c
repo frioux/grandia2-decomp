@@ -128,8 +128,8 @@ extern void func_001F7B20(s32);
 extern void func_001F7ED8(void);
 extern s32 func_001FCDE8(void);
 extern void FieldSetState(s32);
-extern s32 func_002075C0(s32, s32, s32);
-extern void func_00207618(s32, s32, s32);
+extern s32 ScriptFlagTestBit(s32, s32, s32);
+extern void ScriptFlagsSet(s32, s32, s32);
 extern s32 func_0020CBE0(void);
 extern Actor *func_0020D248(s32);
 extern void CamRoomInit(void);
@@ -152,7 +152,7 @@ s32 FieldStateMapChange(void) {
     switch (D_00239428) {
     case 0:
         func_00192308(0x8C5, 0);
-        func_00207618(0x1A, 7, 4);
+        ScriptFlagsSet(0x1A, 7, 4);
         func_0019E5E8();
         D_00239810 = 0;
         D_00239430 = 0;
@@ -232,7 +232,7 @@ s32 FieldStateMapChange(void) {
             case 0:
                 leader = func_0020D248(9);
                 leader->flags |= 1;
-                if (func_002075C0(0x19, 1, 0) != 0) {
+                if (ScriptFlagTestBit(0x19, 1, 0) != 0) {
                     func_001F7B20(0x1E);
                 }
                 break;
@@ -251,7 +251,7 @@ s32 FieldStateMapChange(void) {
         }
         D_00239424 = 0;
         FieldSetState(2);
-        func_00207618(0x1A, 7, 0);
+        ScriptFlagsSet(0x1A, 7, 0);
         D_0023A3A4 = 0;
         func_001F7ED8();
         break;
@@ -269,7 +269,7 @@ s32 FieldStateMapChange1000(void) {
     switch (D_00239434) {
     case 0:
         func_00192308(0x8C5, 0);
-        func_00207618(0x1A, 7, 4);
+        ScriptFlagsSet(0x1A, 7, 4);
         func_0019E5E8();
         FieldMapUnload();
         D_00239810 = 0;
@@ -315,7 +315,7 @@ s32 FieldStateMapChange1000(void) {
             D_00239434 = 0;
             D_00239424 = 0;
             FieldSetState(6);
-            func_00207618(0x1A, 7, 0);
+            ScriptFlagsSet(0x1A, 7, 0);
         }
         break;
     }

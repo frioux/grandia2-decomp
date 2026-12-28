@@ -5,7 +5,7 @@ extern s32 D_00247418;
 extern char D_00247420[][32];
 extern char *func_00207788(s32);
 
-void func_00207828(s32 arg0, char *note) {
+void NoteLogAdd(s32 arg0, char *note) {
     char *name;
 
     D_002480C0++;
@@ -24,7 +24,7 @@ void func_00207828(s32 arg0, char *note) {
 }
 
 /* the last `count` notes of the log, newest first */
-void func_002078E0(s32 count, char **out) {
+void NoteLogGet(s32 count, char **out) {
     s32 index = D_00247418;
     s32 i;
 

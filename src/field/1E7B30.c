@@ -40,7 +40,7 @@ void func_001E3F18(OccEntry *);
 ExitChr *func_001CEE38(s32);
 s32 func_001F33D8(s16, s16, s32);
 void func_001F7BE0(void);
-s32 func_002075C0(s32, s32, s32);
+s32 ScriptFlagTestBit(s32, s32, s32);
 void func_0020D248(s32);
 void func_001F7A48(s32, s32);
 void func_001F7AB0(s32, f32);
@@ -66,11 +66,11 @@ void func_001E7B30(OccEntry *o) {
     s->snd1 = 0;
     s->snd2 = 0;
     if (o->flags & 0x400) {
-        if (func_002075C0(0x19, 2, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
             func_001F33D8(1, 0xCD, 0);
             s->snd1 = 1;
         }
-        if (func_002075C0(0x19, 1, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 1, 1) != 0) {
             func_001F33D8(1, 0xCE, 0);
             s->snd2 = 1;
             func_0020D248(9);

@@ -39,9 +39,9 @@ CardInfo *func_00204360(s32 page);
 void func_00204AE0(s32 page);
 void func_00204B48(s32 page);
 void func_00204C08(s32 page);
-void func_00204C30(s32 page, s32 row);
+void McUpdate(s32 page, s32 row);
 void func_00205468(s32 value);
-void func_00205FC0(s32 page, s32 row);
+void SaveSlotRead(s32 page, s32 row);
 void func_00206568(s32 page, s32 row);
 void func_002065E8(void);
 s32 func_0020CF50(s32 id);
@@ -65,7 +65,7 @@ void func_001AA3C8(void) {
         case 2:
             (*(void (**)(void *, s32, s32))0x10199C)(D_0023A390, 0, count * sizeof(CardEntry));
             for (i = 0; i < count; i++) {
-                func_00205FC0(page, i);
+                SaveSlotRead(page, i);
                 if ((entry->state == 0xFFFFFF01) || (entry->state == 0xFFFFFF03)) {
                     D_00237298 = 0;
                     func_001A3F60((u8 *)&D_0023A390[row]);
@@ -190,5 +190,5 @@ void func_001AA3C8(void) {
     D_002372C0.answer = answer;
     D_002372C0.row = row;
     D_002372C0.page = page;
-    func_00204C30(page, row);
+    McUpdate(page, row);
 }

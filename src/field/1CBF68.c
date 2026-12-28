@@ -41,12 +41,12 @@ extern u8 D_0023A118[];
 extern u8 D_0023A308[];
 extern f32 D_00246D50[4];
 extern s32 D_00246CF0[];
-extern s32 func_00207658(s32 arg0, s32 arg1);
+extern s32 ScriptFlagsGet(s32 arg0, s32 arg1);
 extern Chr1CBF68 *func_001CEE38(s32 index);
 extern s32 func_0021C850(Model1CBF68 *model, s32 arg1);
 extern Share1CBF68 *func_0021E8B0(s32 motion);
 extern Share1CBF68 *func_0021E870(void);
-extern s32 func_002075C0(s32 arg0, s32 arg1, s32 arg2);
+extern s32 ScriptFlagTestBit(s32 arg0, s32 arg1, s32 arg2);
 extern void func_00217190(Model1CBF68 *model);
 extern void func_0021BA88(Model1CBF68 *model, s32 arg1, f32 arg2);
 extern Chr1CBF68 *func_0020D248(s32 id);
@@ -76,7 +76,7 @@ void func_001CBF68(Args1CBF68 *args) {
     if (!(D_0023980C & 1)) {
         return;
     }
-    has = func_00207658(0x19, 6);
+    has = ScriptFlagsGet(0x19, 6);
     share = 0;
     lead = func_001CEE38(0);
     motion = func_0021C850(lead->model, 2);
@@ -89,7 +89,7 @@ void func_001CBF68(Args1CBF68 *args) {
             share->refs++;
         }
     }
-    loaded = func_002075C0(0x19, 0, 1) != 0;
+    loaded = ScriptFlagTestBit(0x19, 0, 1) != 0;
     for (i = 0; i < count; i++) {
         o = func_001CEE38(i);
         if (o == 0) {
@@ -125,7 +125,7 @@ void func_001CBF68(Args1CBF68 *args) {
     if (o->flags & 1) {
         m = o->model;
         m->bits &= 0xFF7F;
-        if (func_002075C0(0x19, 1, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 1, 1) != 0) {
             ((void (*)(void)) (*((s32 *) 0x10087C)))();
             func_00214410(D_0023A308);
             ((void (*)(s32, void *)) (*((s32 *) 0x1007E8)))(0, share->matrix);
@@ -159,7 +159,7 @@ void func_001CBF68(Args1CBF68 *args) {
             work->loaded = func_00234278(work->data);
             o->model->handle = work->loaded;
         }
-        if (func_002075C0(0x19, 2, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
             ((void (*)(void)) (*((s32 *) 0x10087C)))();
             func_00214410(share->matrix);
             if (!(o->flags & 0x40)) {

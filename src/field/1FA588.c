@@ -42,7 +42,7 @@ extern void func_001F9DC0(void);
 extern void func_001FA970(void);
 extern s32 func_002074E8(void);
 extern s32 FieldGetState(void);
-extern s32 func_00207658(s32, s32);
+extern s32 ScriptFlagsGet(s32, s32);
 extern s32 func_002076D0(s32);
 extern void CamPadUpdate(void);
 extern void func_00222518(f32 *, f32 *);
@@ -68,7 +68,7 @@ s32 FieldStatePlay(void) {
 
     start = (*(s32 (**)(void)) 0x101828)();
     D_0023980B = 0;
-    D_0023980B |= (~func_00207658(0x18, 0xC0) >> 5) & 6;
+    D_0023980B |= (~ScriptFlagsGet(0x18, 0xC0) >> 5) & 6;
     if (gFieldMenuOpen == 0) {
         /* the loop matches the disc's padding after the branch */
         do {

@@ -37,7 +37,7 @@ extern void func_002183D0(Node1CBD20 *node, Model1CBD20 *model, s32 arg2);
 extern void func_001CA300(Node1CBD20 *node, f32 x, f32 y);
 extern void func_001CA350(Node1CBD20 *node, f32 x, f32 y, f32 z);
 extern void func_001CA2C8(Node1CBD20 *node, f32 x, f32 y);
-extern s32 func_002075C0(s32 index, s32 bit, s32 value);
+extern s32 ScriptFlagTestBit(s32 index, s32 bit, s32 value);
 
 /* set the walkers back for a new area */
 void func_001CBD20(void) {
@@ -84,7 +84,7 @@ void func_001CBD20(void) {
         func_001CA350(node, 0.0f, 0.0f, 0.0f);
         func_001CA2C8(node, 1.0f, 0.0f);
     }
-    if (func_002075C0(0x19, 2, 1) != 0) {
+    if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
         o->flags |= 1;
         node->flags |= 1;
     } else {

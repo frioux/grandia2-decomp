@@ -8,7 +8,7 @@ extern s32 D_002467E0;
 extern s32 D_002467E4;
 
 s32 func_0019DA48(s32 handle, s32 sound);
-void func_00207828(s32 code, char *note);
+void NoteLogAdd(s32 code, char *note);
 
 s32 func_0019DB18(void) {
     if (D_002467DC != 0) {
@@ -28,7 +28,7 @@ s32 func_0019DB70(void) {
         return 1;
     }
     if (sdGetStatus(D_002467E0, &status) < 0) {
-        func_00207828(0x70001, 0);
+        NoteLogAdd(0x70001, 0);
         return 1;
     }
     if (status.result == 10 || status.result == 11) {

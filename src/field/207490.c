@@ -4,7 +4,7 @@ extern void func_001F8380();
 extern u32 D_0024740C;
 extern u32 D_00247410;
 
-u32 func_00207490(u32 arg0) {
+u32 FieldScratchAlloc(u32 arg0) {
     u32 temp_a0;
     u32 temp_a1;
     s32 temp_new;

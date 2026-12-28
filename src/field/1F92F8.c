@@ -14,7 +14,7 @@ extern void func_002042E0(void);
 extern s32 func_00206850(void);
 extern s32 func_00206860(void);
 extern void func_002068E8(void);
-extern void func_00207618(s32, s32, s32);
+extern void ScriptFlagsSet(s32, s32, s32);
 extern s32 func_0020C5F0(void);
 extern void func_0020C830(void);
 extern s32 func_0020E8B8(void);
@@ -72,7 +72,7 @@ void FieldStateBoot(void) {
         func_001B7E90();
         func_001B7278();
         func_001FD000();
-        func_00207618(0x1A, 7, 3);
+        ScriptFlagsSet(0x1A, 7, 3);
         D_002393F8++;
         break;
     case 7:

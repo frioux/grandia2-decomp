@@ -8,7 +8,7 @@ typedef struct {
 
 extern Pad *gFieldPad;
 extern void func_001F8288(void);
-extern s32 func_002075C0(s32, s32, s32);
+extern s32 ScriptFlagTestBit(s32, s32, s32);
 
 /* the hang screen: prints where the program stopped, forever */
 void func_001F8380(s32 code) {
@@ -21,7 +21,7 @@ void func_001F8380(s32 code) {
             func_001F8288();
         }
         (*(void (**)(s32 *, s32 *)) 0x1017B8)(&first, &second);
-        if (func_002075C0(0x19, 6, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 6, 1) != 0) {
             (*(void (**)(s32, char *, s32)) 0x100810)(0x20014, STR_00244488, first);
             (*(void (**)(s32, char *, s32)) 0x100810)(0x20015, STR_002444A0, second);
             (*(void (**)(s32, char *, s32)) 0x100810)(0x20018, STR_002444B8, code);

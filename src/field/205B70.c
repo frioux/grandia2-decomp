@@ -3,7 +3,7 @@
 extern char D_00244A20[];
 
 /* whether either of the two names differs from the game's */
-s32 func_00205B70(u8 *data) {
+s32 SaveNameDiffers(u8 *data) {
     u8 *second = data + 0xE74;
     char *name = D_00244A20;
     s32 differs = 0;
@@ -49,7 +49,7 @@ extern s32 func_002049D0(s32);
 extern void func_0019FA00(s32, void *, s32, s32);
 extern void func_0019FE38(S205BD0 *, s32);
 
-void func_00205BD0(s32 id, s32 slot) {
+void SaveRowTextDraw(s32 id, s32 slot) {
     S205BD0 r;
     s32 page = slot & 0xF;
     u8 *name = D_0023A390;
@@ -124,7 +124,7 @@ extern s32 D_00238700;
 extern s32 D_00238704;
 extern s32 D_00238710;
 
-void func_00205E10(s32 kind) {
+void SaveMessageDraw(s32 kind) {
     S205E10Window window;
     window.data = D_002397D8;
     window.unkC = 0x18;

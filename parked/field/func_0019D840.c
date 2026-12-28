@@ -16,7 +16,7 @@ extern f32 D_0023722C;
 
 s32 func_0019C318(void);
 s32 func_0019C5A0(s32 type);
-void func_00207828(s32 code, char *note);
+void NoteLogAdd(s32 code, char *note);
 void func_002148A8(f32 *out, f32 *in);
 
 /* Prepares `sound` on slot `handle`. */
@@ -44,7 +44,7 @@ s32 func_0019D840(s32 handle, s32 sound) {
     }
     do {
         (*((s32 (**)(char *, char *, ...)) 0x101998))(D_00246750, D_0023FFD8, sound);
-        func_00207828(0x70000, D_00246750);
+        NoteLogAdd(0x70000, D_00246750);
     }
     while (0);
     return error;

@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* skips blanks, an '=' and the blanks after it */
-s8 *func_00206A58(s8 *text) {
+s8 *IniSkipAssign(s8 *text) {
     while (*text == ' ' || *text == '\t') {
         text++;
     }
@@ -15,7 +15,7 @@ s8 *func_00206A58(s8 *text) {
 }
 
 /* reads a decimal number */
-s8 *func_00206AE0(s8 *text, s32 *value) {
+s8 *IniReadDecimal(s8 *text, s32 *value) {
     s32 number = 0;
     s32 zero = '0';
 
@@ -28,7 +28,7 @@ s8 *func_00206AE0(s8 *text, s32 *value) {
 }
 
 /* reads a hexadecimal number */
-char *func_00206B60(char *p, s32 *out) {
+char *IniReadHex(char *p, s32 *out) {
     s32 value = 0;
 
     while ((*(s32 (**)(s32))0x1019C4)(*p) != 0) {

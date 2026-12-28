@@ -2,7 +2,7 @@
 
 extern void *func_00204360();
 extern void func_002044B8(s32);
-extern void func_00205F60();
+extern void SaveSlotsClear();
 extern s32 D_002395C4;
 
 void func_00204AE0(s32 arg0) {
@@ -15,6 +15,6 @@ void func_00204AE0(s32 arg0) {
         return;
     }
     func_002044B8(arg0);
-    func_00205F60();
+    SaveSlotsClear();
     D_002395C4 = 5;
 }

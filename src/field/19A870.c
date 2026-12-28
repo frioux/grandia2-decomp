@@ -44,7 +44,7 @@ Actor *func_001D5238(u8 index);
 Party *func_001FCDD8();
 Effect *func_0020DDB8(u8 index);
 Object *func_0020D248(s32);
-s32 func_002075C0(s32, s32, s32);
+s32 ScriptFlagTestBit(s32, s32, s32);
 void func_00207688(s32, s32);
 
 void func_0019A870(Screen *screen) {
@@ -57,7 +57,7 @@ void func_0019A870(Screen *screen) {
     value = 0;
     D_0023718F = value;
     party = func_001FCDD8();
-    screen->mode = func_002075C0(0x1E, 1, 1);
+    screen->mode = ScriptFlagTestBit(0x1E, 1, 1);
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
 
