@@ -42,9 +42,6 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
     f32 sz;
     f32 px;
     f32 pz;
-    f32 ex;
-    f32 ey;
-    f32 ez;
     f32 nx;
     f32 ny;
     f32 nz;
@@ -69,7 +66,9 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
         y += box->parent->y;
         z += box->parent->z;
     }
-    sx = sy = sz = 1.0f;
+    sx = 1.0f;
+    sy = 1.0f;
+    sz = 1.0f;
     if (flags & 8) {
         sx = box->scale[0];
         sy = box->scale[1];
@@ -77,26 +76,26 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
     }
     hits = 0;
     for (i = 0; i < 6; i++) {
-        ex = (box->size[0] * 0.5f) * sx;
-        ey = (box->size[1] * 0.5f) * sy;
-        ez = (box->size[2] * 0.5f) * sz;
+        px = (box->size[0] * 0.5f) * sx;
+        py = (box->size[1] * 0.5f) * sy;
+        pz = (box->size[2] * 0.5f) * sz;
         p = D_00238AA8[i];
         nx = *(p++);
         ny = p[0];
         nz = p[1];
-        ex *= nx;
-        ey *= ny;
-        ez *= nz;
+        px *= nx;
+        py *= ny;
+        pz *= nz;
         if (turned) {
-            ex += box->offset[0];
-            ey += box->offset[1];
-            ez += box->offset[2];
+            px += box->offset[0];
+            py += box->offset[1];
+            pz += box->offset[2];
             v[0] = nx;
             v[1] = ny;
             v[2] = nz;
-            w[0] = ex;
-            w[1] = ey;
-            w[2] = ez;
+            w[0] = px;
+            w[1] = py;
+            w[2] = pz;
             w[3] = 1.0f;
             c[0] = x;
             c[1] = y;
@@ -115,9 +114,9 @@ f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
             ny = v[1];
             nz = v[2];
         } else {
-            px = ex + x;
-            py = ey + y;
-            pz = ez + z;
+            px += x;
+            py += y;
+            pz += z;
         }
         p = at;
         d = ((*(p++)) - px) * nx;

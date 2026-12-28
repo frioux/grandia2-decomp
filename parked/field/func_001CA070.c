@@ -27,11 +27,7 @@ f32 func_001CA070(s32 index, s32 magic) {
     Member1CA070 *member = D_0023A360;
     u32 i;
     s32 id;
-    //{
     Item1CA070 **new_var;
-    //|
-    Item1CA070 **new_var;
-    //}
     D_00246C80 = 1.0f;
     member += index;
     for (i = 0; ((s32) i) < 6; i++) {
@@ -55,7 +51,6 @@ f32 func_001CA070(s32 index, s32 magic) {
                 id = member->wear[5];
                 break;
         }
-        //{
         new_var = &D_0023A368;
         if (id != (-1)) {
             Item1CA070 *item = *new_var;
@@ -63,23 +58,6 @@ f32 func_001CA070(s32 index, s32 magic) {
             Book1CA070 *book;
             item += id;
             book = (Book1CA070 *) (((u8 *) items) + item->book);
-        //|
-        if (id != (-1)) {
-            Item1CA070 *items = D_0023A368;
-            Book1CA070 *book = (Book1CA070 *)((u8 *)items + items[id].book);
-        //|
-        if (id != (-1)) {
-            Book1CA070 *book = (Book1CA070 *)((u8 *)D_0023A368 + D_0023A368[id].book);
-        //|
-        if (id != (-1)) {
-            Book1CA070 *book;
-
-            book = (Book1CA070 *)(D_0023A368[id].book + (u8 *)D_0023A368);
-        //|
-        if (id != (-1)) {
-            u8 *base = (u8 *)D_0023A368;
-            Book1CA070 *book = (Book1CA070 *)(base + ((Item1CA070 *)base)[id].book);
-        //}
             if (magic == 0) {
                 switch (book->kind) {
                     case 0x6A:
