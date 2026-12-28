@@ -451,6 +451,21 @@ static int uses_register(const char *line, const char *stop, const char *reg) {
     return 0;
 }
 
+/* Whether `line` starts labels, then a noreorder block led by a bc1 branch. */
+static int labelled_bc1(const char *line, const char *stop) {
+    int labels = 0;
+    while (stop - line > 2 && !strncmp(line, "$L", 2)) {
+        const char *end = memchr(line, '\n', stop - line);
+        if (!end || end[-1] != ':') return 0;
+        line = end + 1;
+        labels++;
+    }
+    if (!labels || stop - line < 16 || strncmp(line, "\t.set\tnoreorder\n", 16)) return 0;
+    line += 16;
+    if (stop - line >= 14 && !strncmp(line, "\t.set\tnomacro\n", 14)) line += 14;
+    return stop - line >= 4 && !strncmp(line, "\tbc1", 4);
+}
+
 /* gcc leaves the nop a float compare or a move to or from the coprocessor
  * needs to its assembler, which ee-as does not add in front of a branch whose
  * delay slot gcc has filled: hazard_nops() of tools/compile.py, which
@@ -475,6 +490,12 @@ static char *hazard_nops(char *text, size_t *len) {
         if (n > 3 && !strncmp(line, "\tc.", 3)) {
             const char *dot = memchr(line + 3, '.', n - 3);
             compared = dot && !strncmp(dot, ".s\t", 3);
+        }
+        /* gcc says nothing where a label stands between the compare and its branch */
+        if (compared && labelled_bc1(end, stop)) {
+            memcpy(at, "\tnop\n", 5);
+            at += 5;
+            compared = 0;
         }
         char reg[8];
         if (moved_register(line, n, reg)) {

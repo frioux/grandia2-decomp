@@ -1,5 +1,4 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
-/* score 75 */
 #include "common.h"
 
 s32 func_00283E68(f32 *, f32 *, s32, s32, s32, const s32 *);

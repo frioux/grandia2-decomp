@@ -102,6 +102,9 @@ def hazard_nops(assembly):
     after an mtc1 or mfc1 when the first instruction of that noreorder block
     uses the register moved."""
     assembly = re.sub(r"(\tc\.\w+\.s\t.*\n)\t#nop\n(?=\t\.set\tnoreorder\n)", r"\1\tnop\n", assembly)
+    # gcc says nothing where a label stands between the compare and its branch
+    assembly = re.sub(r"(\tc\.\w+\.s\t.*\n)(?=(?:\$L\w+:\n)+\t\.set\tnoreorder\n(?:\t\.set\tnomacro\n)?\tbc1)",
+                      r"\1\tnop\n", assembly)
     return MOVE_HAZARD.sub(lambda m: m[1] + "\tnop\n", assembly)
 
 
