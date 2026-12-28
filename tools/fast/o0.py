@@ -2103,6 +2103,11 @@ def remainders(text):
     return re.sub(r"\((\(.+?\)|\w+) - \(\(\1 / (\d+)\) \* \2\)\)", r"(\1 % \2)", text)
 
 
+def members(text):
+    """`*(Block *)(p + n)` as the member it is, on either side of a copy."""
+    return re.sub(r"\*\(Block(\d+) \*\)\((\w+|\(M\([^()]*(?:\([^()]*\))?[^()]*\)\)) \+ (\d+)\)", r"M(Block\1, \2, \3)", text)
+
+
 def rewritten(text, style):
     """The readings that are easier to make in the text than on the way there."""
     text = remainders(text)
@@ -2119,6 +2124,13 @@ def rewritten(text, style):
     if "braced" in style:       # an angle from a macro: evaluated before the load of what it is added to
         text = re.sub(r"\(\((\w+) \+ (0x[0-9a-f]+)\) \+ \((M\((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*\))\)\)",
                       r"(\3 + ({ \1 + \2; }))", text)
+    if "member" in style or "lmember" in style:
+        if "lmember" in style:      # the right side only
+            text = re.sub(r"(?m)( = )(.*Block.*)$", lambda m: m[1] + members(m[2]), text)
+        else:
+            text = members(text)
+    if "increment" in style:
+        text = re.sub(r"(?m)^( +)(\*\(\w+ \*\).+?|M\(.+?\)) = \(\(\2\) ([+-]) 1\);$", r"\1(\2)\3\3;", text)
     if "uconst" in style:       # a constant with the top bit set, built unsigned
         text = re.sub(r"M\(s32, (.*\) = 0x[89a-f][0-9a-f]{7};)$", r"M(u32, \1", text, flags=re.M)
     return text
@@ -2191,7 +2203,7 @@ def factor_conditionals(text):
     return text
 
 
-FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "braced", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
+FLAGS = ["factor", "postcopy", "wide", "nopad", "uconst", "short", "member", "lmember", "increment", "braced", "noelse", "keepadd", "scalars", "not", "noarray", "body", "nograph", "swap", "blockptr", "nofield",
          "nochain", "novector", "minus", "noreassoc", "nodefault", "untyped", "noconv", "nomember", "nomirror", "bytes", "keepdefault", "foldadd", "early", "label"]
 
 
