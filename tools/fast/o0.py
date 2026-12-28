@@ -1720,7 +1720,9 @@ class Decompiler:
             values = [n + low for n, e in enumerate(entries) if e == a]
             body = self.block(a, b, dict(ctx, brk=finish, tail=False))
             cases.append((values, a == default, body))
-        out.append(f"switch ({self.text(index)}) {{")
+        head = f"switch ({self.text(index)}) {{"
+        self.flush(state, out)          # a call made before the switch
+        out.append(head)
         for values, is_default, body in cases:
             out.extend(f"case {number(v)}:" for v in values)
             if is_default:
