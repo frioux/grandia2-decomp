@@ -1,4 +1,3 @@
-/* score 130 - delay slot order of the flag store and the light scale store */
 #include "common.h"
 
 typedef struct  {
@@ -117,7 +116,7 @@ void func_00212908(void) {
     camera->unk4C = 0;
     camera->angle = 0;
     ((S212908Block *) D_00239E28)->u.copy = *((S212908Copy *) D_0023AEE0);
-    ((S212908Block *) D_00239E28)->u.scale = func_00212F00(camera->unk20);
+    *(f32 *) (D_00239E28 + 4) = func_00212F00(camera->unk20);
     if (room->flags & 1) {
         D_0024931C = (room->pitch * 65536.0) / 360.0;
         D_00249320 = ((room->pitch + 6.0f) * 65536.0) / 360.0;
