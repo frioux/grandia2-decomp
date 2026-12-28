@@ -297,7 +297,7 @@ void DebugCameraPage(void) {
                 if (gFieldPad->held & 0x80) {
                     dist += dist * 0.03125f;
                 }
-                fov = (s32)(Atan(D_00239E28.width * 0.5f / dist) * 65536.0 / 6.283185307179586) * 2;
+                fov = (s32)(Atan(D_00239E28.width * 0.5f / dist) * 65536.0 / 6.283184) * 2;
                 camera->fov = fov;
                 SetFov(fov);
                 D_00239E28.dist = dist;
