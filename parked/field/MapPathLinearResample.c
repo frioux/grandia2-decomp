@@ -1,5 +1,6 @@
 /* score 240. The conversion of d for the compare is placed differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 *x;
@@ -43,7 +44,7 @@ s32 MapPathLinearResample(SegIn *in, SegOut *out, s32 n) {
         dx = in->x[i + 1] - px;
         dy = in->y[i + 1] - py;
         dz = in->z[i + 1] - pz;
-        d = (*((f32 (**)(f32)) 0x101994))(((dx * dx) + (dy * dy)) + (dz * dz)) / st;
+        d = sqrtf(((dx * dx) + (dy * dy)) + (dz * dz)) / st;
         if (d < 1.0f) {
             d = 1.0f;
         }

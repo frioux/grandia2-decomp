@@ -1,5 +1,6 @@
 /* score 390 - register allocation around the part table (the code and offsets match) */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 tag;
@@ -56,12 +57,12 @@ S20BCE8Object *func_0020BCE8(s32 noTexture, s32 unused, s32 index) {
     s32 handle;
     s32 i;
     file = func_00207A38(0x82, 2);
-    sectors = (*((s32 (**)(s32)) 0x100018))(file);
+    sectors = (*((s32 (**)(s32)) func_00251FD8Slot))(file);
     buffer = func_00208910(&D_00248584[index], sectors << 11);
     func_00207AB0(file, sectors, buffer);
     while (func_00207AF8(file) != 3) {
     }
-    (*((void (**)(s32)) 0x100004))(file);
+    (*((void (**)(s32)) func_00251F70Slot))(file);
     file = 0;
     func_002093F8(&D_00239F20[index]);
     FileChunkParse(buffer, sectors << 11, D_00248130);

@@ -1,5 +1,6 @@
 /* PARKED at score 1965: constant registers and loop pointers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -150,16 +151,16 @@ void func_00185F28(void) {
                     yaw = 0;
                 } else {
                     if (dirZ < 0.0f) {
-                        yaw = (s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184);
+                        yaw = (s32) ((asinf(-dirX) * 65536.0) / 6.283184);
                     } else
                         if (dirX < 0.0f) {
-                        yaw = 0x8000 - ((s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184));
+                        yaw = 0x8000 - ((s32) ((asinf(-dirX) * 65536.0) / 6.283184));
                     } else {
-                        yaw = (-0x8000) - ((s32) (((*((f32 (**)(f32)) 0x101908))(-dirX) * 65536.0) / 6.283184));
+                        yaw = (-0x8000) - ((s32) ((asinf(-dirX) * 65536.0) / 6.283184));
                     }
-                    pitch = (s32) (((*((f32 (**)(f32)) 0x101908))(dirY) * 65536.0) / 6.283184);
+                    pitch = (s32) ((asinf(dirY) * 65536.0) / 6.283184);
                 }
-                (*((void (**)()) 0x10087C))(i);
+                (*((void (**)()) njPushMatrixExSlot))(i);
                 angle = 0;
                 func_00214658(&position);
                 func_002146B0(pitch, yaw, 0);
@@ -196,8 +197,8 @@ void func_00185F28(void) {
                     }
                     while (0);
                 }
-                (*((void (**)()) 0x1005E4))(D_00246560, i, 0, pitch);
-                (*((void (**)(void)) 0x10080C))();
+                (*((void (**)()) njDrawPolygonSlot))(D_00246560, i, 0, pitch);
+                njPopMatrixEx();
                 break;
             }
         }

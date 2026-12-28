@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 extern NJS_TEXLIST D_00189F20;
 extern NJS_TEXANIM D_0018CE78;
@@ -10,7 +11,7 @@ void func_0017E230(void) {
     NJS_TEXANIM anim = D_0018CE78;
     s32 i;
 
-    (*(void (**)(NJS_TEXLIST *))0x100A14)(&D_00189F20);
+    (*(void (**)(NJS_TEXLIST *))njSetTextureSlot)(&D_00189F20);
     sprite.ang = 0;
     sprite.tlist = &D_00189F20;
     sprite.tanim = &anim;

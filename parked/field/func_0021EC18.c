@@ -1,6 +1,7 @@
 /* score 260 - near miss, registers or instruction order differ */
 #pragma oldas
 #include "common.h"
+#include "slots.h"
 
 typedef struct S21EC18 {
     u16 flags;
@@ -31,7 +32,7 @@ s32 func_0021EC18(S21EC18 *node, S21EC18 *target, void *arg) {
   do { node = node->link; } while (0);
             goto retry;
         }
-        (*((void (**)(void)) 0x10087C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
         if (!(state & 1)) {
             func_00214658(node->unkC);
         }
@@ -43,16 +44,16 @@ s32 func_0021EC18(S21EC18 *node, S21EC18 *target, void *arg) {
             func_002146B8(node->unk24);
         }
         if (node == target) {
-            (*((void (**)(void *)) 0x1006C0))(arg);
-            (*((void (**)(void)) 0x10080C))();
+            (*((void (**)(void *)) njGetMatrixSlot))(arg);
+            njPopMatrixEx();
             return 1;
         }
         if ((node->child != 0) && (inline_fn(node, target, arg) == 1)) {
-            new_var = *((void (**)(void)) 0x10080C);
+            new_var = *((void (**)(void)) njPopMatrixExSlot);
             new_var();
             return 1;
         }
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         node = node->next;
     }
     while (0, node != 0);

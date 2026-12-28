@@ -1,17 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100588[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100880[];
-extern u8 D_00100884[];
-extern u8 D_001009F4[];
-extern u8 D_00100A14[];
-extern u8 D_00100A44[];
-extern u8 D_00108114[];
-extern u8 D_00108150[];
 extern u8 D_01045E20[];
 
 void func_01036020(s32 a0) {
@@ -29,12 +20,12 @@ void func_01036020(s32 a0) {
     s32 pad3C;
     union { u32 w; u8 b[4]; s8 sb[4]; u16 h[2]; s16 sh[2]; } v40;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(void))D_0010066C)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
-    (*(s32 (**)(s32))D_00100A14)((v4 + 8));
-    (*(s32 (**)(s32))D_00100884)(1);
-    (*(s32 (**)(s32, s32))D_001009F4)(0, 0);
+    njFogDisable();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+    njSetTexture((v4 + 8));
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0);
     vC = ((M(s32, a0, 0x118)) + 40);
     v10 = 0.29411763f;
     v20[0] = v20[1] = 1.0f;
@@ -45,19 +36,19 @@ void func_01036020(s32 a0) {
         if (*(f32 *)vC <= 0.0f) continue;
         v40.w = 0xffffffff;
         v40.sb[3] = ((s32)(*(f32 *)vC * 255.0f));
-        (*(s32 (**)(s32, s32))D_001009F4)(0, v40.w);
-        (*(s32 (**)(s32, s32, f32, f32, f32, f32))D_00108150)(((u8 *)v20), D_01045E20, M(f32, vC, 0x4), M(f32, vC, 0x8), M(f32, vC, 0xc), v10);
+        njSetQuadTexture(0, v40.w);
+        func_001191E8(((u8 *)v20), D_01045E20, M(f32, vC, 0x4), M(f32, vC, 0x8), M(f32, vC, 0xc), v10);
     }
     if (0.0f < M(f32, v4, 0x20)) {
-        v20[0] = v20[1] = (((*(f32 (**)(s32))D_00100A44)(((s32)(M(f32, v4, 0x20) * 16384.0f))) * 3.0f) + 3.0f);
+        v20[0] = v20[1] = ((njSin(((s32)(M(f32, v4, 0x20) * 16384.0f))) * 3.0f) + 3.0f);
         v40.w = 0xffd0ffff;
         v40.sb[3] = ((s32)(M(f32, v4, 0x20) * 255.0f));
-        (*(s32 (**)(s32, s32))D_001009F4)(0, v40.w);
-        v40.w = (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)a0, 19);
-        (*(s32 (**)(s32, s32, f32, f32, f32, f32))D_00108150)(((u8 *)v20), D_01045E20, *(f32 *)v40.w, M(f32, v40.w, 0x4), M(f32, v40.w, 0x8), v10);
+        njSetQuadTexture(0, v40.w);
+        v40.w = UnitPartPosition(*(s32 *)a0, 19);
+        func_001191E8(((u8 *)v20), D_01045E20, *(f32 *)v40.w, M(f32, v40.w, 0x4), M(f32, v40.w, 0x8), v10);
     }
-    (*(s32 (**)(void))D_00100880)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(void))D_00100670)();
+    njQuadTextureEnd();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njFogEnable();
 }

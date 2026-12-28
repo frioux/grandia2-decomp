@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -155,8 +156,8 @@ void func_001DAAB8(Chr *c, s32 motion) {
         d.x = p->model->pos[0] - c->model->pos[0];
         d.y = p->model->pos[1] - c->model->pos[1];
         d.z = p->model->pos[2] - c->model->pos[2];
-        len = (*(f32 (**)(Vec4 *, Vec4 *))0x100730)(&d, &d);
-        len = (*(f32 (**)(f32))0x100A4C)(len);
+        len = (*(f32 (**)(Vec4 *, Vec4 *))njInnerProductSlot)(&d, &d);
+        len = njSqrt(len);
         if (c->state == 2 && c->wait > 0) {
             motion = c->set[c->style].motion[c->state];
             if (c->step == 0xC) {

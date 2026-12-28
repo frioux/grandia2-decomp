@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;
@@ -75,7 +76,7 @@ void func_0010AC08(void) {
             D_00164ACC--;
         }
     }
-    D_001661AC = ((s32)((*(f32 (**)(f32, f32))0x10190C)(D_00165738.x, D_00165738.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
+    D_001661AC = ((s32)(atan2f(D_00165738.x, D_00165738.z) * 65536.0 / 6.283184) - 0x8000) & 0xFFFF;
     for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
         if (unit->state >= 0x40) {
             break;

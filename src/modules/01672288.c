@@ -1,3 +1,4 @@
+#include "btl_slots.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -8,9 +9,6 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_00101970[];
-extern u8 D_00108070[];
-extern u8 D_00108140[];
 extern u8 D_001082F8[];
 extern s32 func_01672C28(s32, f32, f32, f32, s32);
 void func_01672288(s32 a0)
@@ -42,7 +40,7 @@ void func_01672288(s32 a0)
         f32 v;
       } *) v8)->v)
       {
-        (*((s32 (**)(s32, s32, f32, s32)) D_00108070))((s32) ((u8 *) (&((struct 
+        UnitHitReaction((s32) ((u8 *) (&((struct 
         {
           u8 b[0x254];
         } *) (*((s32 *) D_001082F8)))[((struct 
@@ -196,23 +194,23 @@ void func_01672288(s32 a0)
           u8 pad[0x30];
           f32 v;
         } *) v8)->v * (-0.9f);
-        if ((((f32) (*((s32 (**)(void)) D_00101970))()) / 32768.0f) < 0.5f)
+        if ((((f32) syRand()) / 32768.0f) < 0.5f)
         {
-          (*((s32 (**)(s32, s32)) D_00108140))(0x616, v8 + 32);
+          SePlayHeld(0x616, v8 + 32);
         }
         else
         {
-          (*((s32 (**)(s32, s32)) D_00108140))(0x617, v8 + 32);
+          SePlayHeld(0x617, v8 + 32);
         }
       }
       else
-        if ((((f32) (*((s32 (**)(void)) D_00101970))()) / 32768.0f) < 0.15f)
+        if ((((f32) syRand()) / 32768.0f) < 0.15f)
       {
         func_01672C28(a0, ((struct 
         {
           u8 pad[0x20];
           f32 v;
-        } *) v8)->v + (((((f32) (*((s32 (**)(void)) D_00101970))()) / 32768.0f) - 0.5f) * (((struct 
+        } *) v8)->v + (((((f32) syRand()) / 32768.0f) - 0.5f) * (((struct 
         {
           u8 pad[0x38];
           f32 v;
@@ -220,7 +218,7 @@ void func_01672288(s32 a0)
         {
           u8 pad[0x24];
           f32 v;
-        } *) v8)->v + (((((f32) (*((s32 (**)(void)) D_00101970))()) / 32768.0f) - 0.5f) * (((struct 
+        } *) v8)->v + (((((f32) syRand()) / 32768.0f) - 0.5f) * (((struct 
         {
           u8 pad[0x38];
           f32 v;
@@ -228,7 +226,7 @@ void func_01672288(s32 a0)
         {
           u8 pad[0x28];
           f32 v;
-        } *) v8)->v + (((((f32) (*((s32 (**)(void)) D_00101970))()) / 32768.0f) - 0.5f) * (((struct 
+        } *) v8)->v + (((((f32) syRand()) / 32768.0f) - 0.5f) * (((struct 
         {
           u8 pad[0x38];
           f32 v;

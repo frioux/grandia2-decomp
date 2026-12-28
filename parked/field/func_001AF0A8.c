@@ -2,6 +2,7 @@
  * the figure's x in the loop, and three branch offsets, differ. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x12];
@@ -110,11 +111,11 @@ void func_001AF0A8(void) {
             place.y = screen->items.window.y;
             place.side = 0;
             func_001B9518(&place, state, who, m->level);
-            (*(void (**)(void *, void *, s32))0x1019A0)(&buf[0], m, sizeof(Member));
+            memcpy(&buf[0], m, sizeof(Member));
             func_001C9288(&buf[0], 0, 0, 0, 3);
             func_001C8998(&buf[0], -1, 0, 3);
             if (D_002397EC == 0x2200) {
-            (*(s32 (**)(void *, void *, s32))0x1019A0)(&buf[1], m, sizeof(Member));
+            (*(s32 (**)(void *, void *, s32))memcpySlot)(&buf[1], m, sizeof(Member));
             func_001C9288(&buf[1], 0, 0, 0, 3);
             func_001C8998(&buf[1], slot, D_00237398[(slot << 8) + row].id, 0);
         }
@@ -188,16 +189,16 @@ void func_001AF0A8(void) {
             func_001B9E58(&buf[0], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
         }
             if (D_002397EC == 0x2100) {
-            (*(void (**)(void *, void *, s32))0x1019A0)(&w, &screen->info, sizeof(MovingWindow));
+            memcpy(&w, &screen->info, sizeof(MovingWindow));
             w.window.height = 0;
             w.window.y += 40.0f;
             func_001BFD38(&w, 0);
         }
-            (*(void (**)(void *, void *, s32))0x1019A0)(&w, &screen->items, sizeof(MovingWindow));
+            memcpy(&w, &screen->items, sizeof(MovingWindow));
             w.window.height = 0;
             w.window.y += 112.0f;
             func_001BFD38(&w, 0);
-            (*(void (**)(void *, void *, s32))0x1019A0)(&w, &screen->help, sizeof(MovingWindow));
+            memcpy(&w, &screen->help, sizeof(MovingWindow));
             w.window.height = 0;
             w.window.y += 40.0f;
             func_001BFD38(&w, 0);

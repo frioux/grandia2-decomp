@@ -1,5 +1,6 @@
 /* score 255 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[4];
@@ -50,7 +51,7 @@ void func_002174F0(S2174F0Node *node) {
         func_002148B0(node->scaleKey);
         pushed = 0;
         D_0023AF50 = node;
-        (*((s32 (**)(void)) 0x10087C))();
+        njPushMatrixEx();
         skip = node->skip;
         D_0023AF1C = node->command;
         if (!(skip & 1)) {
@@ -80,9 +81,9 @@ void func_002174F0(S2174F0Node *node) {
                 if (((model->depth == 0.0f) || (D_0023AF12 == 0)) || (D_0023AF28[D_0023AF10 & 1]((f32 *) (((u8 *) model) + 8), model->depth) != 0)) {
                     s32 command = (s16) D_0023AF1C;
                     if (((command == 0x2A) || (command == 0x3A)) || (command == 0x22)) {
-                        (*((void (**)(s32)) 0x100594))(0x40200000);
+                        njControl3D(0x40200000);
                         func_0021A5E8(model);
-                        (*((void (**)(s32)) 0x100594))(0x40200000);
+                        njControl3D(0x40200000);
                     } else {
                         func_0021A5E8(model);
                     }
@@ -97,7 +98,7 @@ void func_002174F0(S2174F0Node *node) {
             func_002174F0(node->child);
         }
         D_0023AF10 -= pushed;
-        (*((s32 (**)(void)) 0x10080C))();
+        (*((s32 (**)(void)) njPopMatrixExSlot))();
         node = node->next;
     }
     while (node != 0);

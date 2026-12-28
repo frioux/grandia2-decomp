@@ -2,6 +2,7 @@
 /* PARKED at score 40, late compiler: one pair of registers swapped. */
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     s8 unk0;
@@ -51,7 +52,7 @@ void DebugEffectPage(void) {
     s32 b2;
     s32 on;
 
-    DebugPrintf(0xA0002, STR_0023CA98);
+    njPrint(0xA0002, STR_0023CA98);
     effect = func_00229B48();
     func_00222518((u8 *)&color, &rate);
     func_00222400(&unk8, &unkC, &unk10, &unk14);
@@ -369,32 +370,32 @@ void DebugEffectPage(void) {
         }
     }
     D_0023981C = (clearR << 16) | (clearG << 8) | clearB;
-    (*(void (**)(s32, s32, s32))0x100954)(D_0023981C, D_0023981C, D_0023981C);
+    njSetBackColor(D_0023981C, D_0023981C, D_0023981C);
     color = (r << 16) | (g << 8) | b;
     color2 = (r2 << 16) | (g2 << 8) | b2;
     func_00222500(color, rate);
     func_002221E0(unk8, unkC, unk10, unk14);
     func_00222148(color2);
-    DebugPuts((D_0023662C + 5) | 0x10000, D_0023C168);
-    DebugPuts(0x20005, STR_0023CAA0);
-    DebugPrintf(0x20006, STR_0023CAB0, r / 255.0f);
-    DebugPrintf(0x20007, STR_0023CAC8, g / 255.0f);
-    DebugPrintf(0x20008, STR_0023CAE0, b / 255.0f);
-    DebugPrintf(0x20009, STR_0023CAF8, rate);
-    DebugPuts(0x2000A, STR_0023CB10);
-    DebugPrintf(0x2000B, STR_0023CB20, clearR);
-    DebugPrintf(0x2000C, STR_0023CB30, clearG);
-    DebugPrintf(0x2000D, STR_0023CB40, clearB);
-    DebugPrintf(0x2000E, STR_0023CB50, D_00236490[on]);
-    DebugPrintf(0x2000F, STR_0023CB60, unk8);
-    DebugPrintf(0x20010, STR_0023CB78, unkC);
-    DebugPrintf(0x20011, STR_0023CB90, unk10);
-    DebugPrintf(0x20012, STR_0023CB78, unk14);
-    DebugPrintf(0x20013, STR_0023CAB0, r2 / 255.0f);
-    DebugPrintf(0x20014, STR_0023CAC8, g2 / 255.0f);
-    DebugPrintf(0x20015, STR_0023CAE0, b2 / 255.0f);
-    DebugPrintf(0x20016, STR_0023CBA8, D_00236490[effect->unk0]);
-    DebugPrintf(0x20017, STR_0023CBB8, effect->unk1);
-    DebugPrintf(0x20018, STR_0023CBC8, effect->unk2);
-    DebugPrintf(0x20019, STR_0023CBD8, D_00236498[effect->unk3]);
+    njPrintC((D_0023662C + 5) | 0x10000, D_0023C168);
+    njPrintC(0x20005, STR_0023CAA0);
+    njPrint(0x20006, STR_0023CAB0, r / 255.0f);
+    njPrint(0x20007, STR_0023CAC8, g / 255.0f);
+    njPrint(0x20008, STR_0023CAE0, b / 255.0f);
+    njPrint(0x20009, STR_0023CAF8, rate);
+    njPrintC(0x2000A, STR_0023CB10);
+    njPrint(0x2000B, STR_0023CB20, clearR);
+    njPrint(0x2000C, STR_0023CB30, clearG);
+    njPrint(0x2000D, STR_0023CB40, clearB);
+    njPrint(0x2000E, STR_0023CB50, D_00236490[on]);
+    njPrint(0x2000F, STR_0023CB60, unk8);
+    njPrint(0x20010, STR_0023CB78, unkC);
+    njPrint(0x20011, STR_0023CB90, unk10);
+    njPrint(0x20012, STR_0023CB78, unk14);
+    njPrint(0x20013, STR_0023CAB0, r2 / 255.0f);
+    njPrint(0x20014, STR_0023CAC8, g2 / 255.0f);
+    njPrint(0x20015, STR_0023CAE0, b2 / 255.0f);
+    njPrint(0x20016, STR_0023CBA8, D_00236490[effect->unk0]);
+    njPrint(0x20017, STR_0023CBB8, effect->unk1);
+    njPrint(0x20018, STR_0023CBC8, effect->unk2);
+    njPrint(0x20019, STR_0023CBD8, D_00236498[effect->unk3]);
 }

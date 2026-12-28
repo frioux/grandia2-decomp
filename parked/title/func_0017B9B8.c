@@ -1,5 +1,6 @@
 // Parked: score 2631. One more value is live across the loops than on the disc.
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0xC];
@@ -14,8 +15,8 @@ typedef struct {
     s32 count;
 } List17B9B8;
 
-#define SETUP ((void (**)(Tex17B9B8 *, s32, s32, s32, s32))0x100A18)
-#define BIND ((void (**)(Item17B9B8 *, Tex17B9B8 *, u32, u32))0x100A20)
+#define SETUP ((void (**)(Tex17B9B8 *, s32, s32, s32, s32))njSetTextureInfoSlot)
+#define BIND ((void (**)(Item17B9B8 *, Tex17B9B8 *, u32, u32))njSetTextureNameSlot)
 
 extern Item17B9B8 D_0018A198[];
 extern List17B9B8 D_00187C50;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct OccEntry {
     s16 timer;
@@ -63,7 +64,7 @@ void func_001EDB90(OccEntry *o) {
                 f32 rate;
                 hit[i] = 1;
                 p = (TrapStat *)((u8 *)D_0023A360 + (c->id - 1) * 0x6C);
-                (*(void *(**)(void *, void *, s32))0x1019A0)(&st, p, 0x6C);
+                (*(void *(**)(void *, void *, s32))memcpySlot)(&st, p, 0x6C);
                 func_001C9288(&st, 0, 0, 0, 3);
                 func_001C8998(&st, -1, 0, 3);
                 if (p->hp > 0) {
@@ -181,8 +182,8 @@ void func_001EDB90(OccEntry *o) {
                 ang = -0xE000;
                 break;
             }
-            x = -(*(f32 (**)(s32))0x100A44)(ang) * v[2];
-            cs = (*(f32 (**)(s32))0x100598)(ang);
+            x = -njSin(ang) * v[2];
+            cs = njCos(ang);
             v[0] = x;
             v[2] = cs * v[2];
             ((void (*)(void *, f32 *, f32, s32))func_001F7988)(c, v, spd, k);

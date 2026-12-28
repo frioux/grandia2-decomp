@@ -41,5 +41,5 @@ void CamScriptEditArg(void) {
             }
         }
     }
-    DebugPuts((D_00236C54 + 0x18) | 0x20000, D_0023F390);
+    njPrintC((D_00236C54 + 0x18) | 0x20000, D_0023F390);
 }

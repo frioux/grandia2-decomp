@@ -1,6 +1,7 @@
 /* Score 35194: m2c draft, only repaired until it compiles. Types and control
    flow are not worked out yet. */
 #include "common.h"
+#include "slots.h"
 
 #define M2C_FIELD(base, type, offset) (*(type)((u8 *)(base) + (offset)))
 #define M2C_UNK s32
@@ -158,7 +159,7 @@ void func_001B0750(void) {
         temp_hi = (s32) D_002378C0 % 24;
         func_001BBCC8(&D_00241DF0, 1, M2C_BITWISE(f32, temp_hi), M2C_FIELD(temp_s3, f32 *, 0x34) + 96.0f + fabsf((f32) temp_hi - 12.0f), M2C_FIELD(temp_s3, f32 *, 0x38) - 56.0f);
     }
-    (*(M2C_UNK (**)(M2C_UNK *, M2C_UNK *, M2C_UNK))0x1019A0)(&sp120, temp_s4, 0x6C);
+    (*(M2C_UNK (**)(M2C_UNK *, M2C_UNK *, M2C_UNK))memcpySlot)(&sp120, temp_s4, 0x6C);
     var_s1 = 0;
     func_001C9288(&sp120, 0, 0, 0);
     func_001C8998(&sp120, -1, 0, 3);

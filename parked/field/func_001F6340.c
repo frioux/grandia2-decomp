@@ -1,5 +1,6 @@
 /* score 1965. The switching of bit 4 and the order of saved registers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -80,7 +81,7 @@ void func_001F6340(void) {
         range = radius + item->radius;
         func_001F4318(&d, pos, item->model + 8);
         d.w = 0.0f;
-        dist = (*(f32 (**)(f32))0x101994)(VuVecDot(&d, &d));
+        dist = sqrtf(VuVecDot(&d, &d));
         if (dist < range) {
             if (!(item->state & 2)) {
                 if (!(D_002397F4 & 1)) {

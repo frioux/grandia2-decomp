@@ -1,6 +1,7 @@
 /* Parked: score 140. The constants 31 and 23 get each other's registers. */
 /* score 175: same size as the disc, different instructions. */
 #include "common.h"
+#include "slots.h"
 
 extern u8 *EvtScnrFind(u16);
 
@@ -38,7 +39,7 @@ s32 EvtMsgGetLine(s32 page, char *out) {
         }
         {
             s32 k = length - 1;
-            (*((void (**)(char *, u8 *, s32)) 0x1019A0))(out, start, k);
+            (*((void (**)(char *, u8 *, s32)) memcpySlot))(out, start, k);
             out[k] = 0;
         }
     } else {

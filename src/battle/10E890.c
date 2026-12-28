@@ -176,11 +176,11 @@ extern char D_001660B8[];
 extern char D_00166118[];
 extern char D_00166148[];
 extern char D_00166158[];
-extern void *D_00108050[];
+extern void *func_0011A2C8Slot[];
 extern void *D_001082D0[];
 
 void ExportTableInit(void) {
-    void **calls = D_00108050;
+    void **calls = func_0011A2C8Slot;
     void **vars;
 
     *calls++ = func_0011A2C8;

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x4C];
@@ -9,7 +10,7 @@ typedef struct {
 typedef struct {
     MenuWindow windows[9];
 } MenuLayout;
-#define sysMemcpy (((void *(**)(void *, void *, s32))0x1019A0)[0])
+#define sysMemcpy (((void *(**)(void *, void *, s32))memcpySlot)[0])
 extern MenuLayout D_002404B8;
 extern MenuState D_002372C0;
 extern u16 D_002397EC;

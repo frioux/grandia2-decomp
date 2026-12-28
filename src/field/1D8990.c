@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -67,7 +68,7 @@ s32 func_001D8990(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
         o->state = 9;
         o->timer = frames;
         a = 180 - (s32)(o->model->ang[1] * 360.0 / 65536.0);
-        r2 = (*(s32 (**)(void))0x101970)() % 180 - 89;
+        r2 = syRand() % 180 - 89;
         o->angle = a - r2;
     }
     dist = range;

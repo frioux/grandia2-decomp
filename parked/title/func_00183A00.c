@@ -1,5 +1,6 @@
 // Parked: score 505. The fields of the transfer request and the pointers of the last loop are set up in another order.
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -47,17 +48,17 @@ s32 func_00183A00(void) {
         Dma183A00 dma;
         s32 size;
         s32 data;
-        (*((void (**)(File183A00 *, s32 *)) 0x100354))(file, &size);
-        (*((void (**)(File183A00 *, s32 *)) 0x100350))(file, &data);
+        (*((void (**)(File183A00 *, s32 *)) func_00254F70Slot))(file, &size);
+        (*((void (**)(File183A00 *, s32 *)) func_00254F60Slot))(file, &data);
         dma.kind = 0;
         dma.data = data;
         dma.size = file->size;
         dma.addr = -1;
-        (*((s32 (**)(File183A00 *, s32)) 0x100398))(file, data);
-        (*((void (**)(Dma183A00 *)) 0x102220))(&dma);
-        (*((void (**)(File183A00 *)) 0x100308))(file);
+        (*((s32 (**)(File183A00 *, s32)) func_00255680Slot))(file, data);
+        (*((void (**)(Dma183A00 *)) sdPrepare_3Slot))(&dma);
+        (*((void (**)(File183A00 *)) func_00254D90Slot))(file);
         for (i = 0; i < 0x14; i++) {
-            (*((void (**)(void)) 0x100AB0))();
+            njWaitVSync();
         }
     }
     D_0018C9B0.unk0 = 0;

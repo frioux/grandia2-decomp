@@ -1,11 +1,12 @@
 #include "common.h"
+#include "slots.h"
 
 f32 func_0022DD60(f32 fparg0) {
-    return (((f32) (*(s32 (**)())0x101970)() * 0.000030517578f) - 0.5f) * (2.0f * fparg0);
+    return (((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * (2.0f * fparg0);
 }
 
 f32 func_0022DDB8(f32 fparg0) {
-    return (f32) (*(s32 (**)())0x101970)() * 0.000030517578f * fparg0;
+    return (f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f * fparg0;
 }
 
 typedef struct  {
@@ -65,5 +66,5 @@ void func_0022DE00(QuadDesc *q) {
     v[3].u = u1;
     v[3].v = v1;
     v[3].color = color;
-    (*((void (**)(QuadVert *, s32, s32, s32)) 0x10061C))(v, 4, 0x64, 1);
+    njDrawTexture(v, 4, 0x64, 1);
 }

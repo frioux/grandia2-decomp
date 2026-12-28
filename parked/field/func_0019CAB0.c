@@ -1,6 +1,7 @@
 /* PARKED at score 75: the disc copies the argument to v1 first. */
 #pragma nosched
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -19,6 +20,6 @@ void func_0019CAB0(s16 *bank) {
     }
     while (0);
     r.unkC = 0;
-    (*((s32 (**)()) 0x102248))(&r, bank);
-    (*((void (**)(void)) 0x102250))();
+    (*((s32 (**)()) sdLoadBankSlot))(&r, bank);
+    sdFlush();
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 void func_00233CB0(void *arg0) {
     void *temp_v1;
@@ -46,7 +47,7 @@ s32 func_00233D00(void *data) {
     s32 free;
     s32 i;
     s32 count;
-    header = (*((s32 *(**)(s32 *, s32 *, void *)) 0x100778))(info, head, data);
+    header = (*((s32 *(**)(s32 *, s32 *, void *)) func_00259FA8Slot))(info, head, data);
     if (header == 0) {
         return 0;
     }
@@ -80,19 +81,19 @@ s32 func_00233D00(void *data) {
         *tag |= 0x8000;
         info[0] |= 0x8000;
     }
-    if ((*((s32 (**)(S233D00 *, s32 *)) 0x1006EC))(slot, info) == (-1)) {
+    if (func_00259410(slot, info) == (-1)) {
         func_00207828(0xA0000, 0);
         func_00233CB0(slot);
         return 0;
     }
-    if ((*((s32 (**)(S233D00 *, void *, s32, s32)) 0x100788))(slot, header, 0, slot->size) == (-1)) {
+    if (njLoadTexturePartLow(slot, header, 0, slot->size) == (-1)) {
         func_00207828(0xA0001, 0);
         func_00233CB0(slot);
         return 0;
     }
-    while ((*((s32 (**)(void)) 0x100780))() != 1) {
+    while (func_0025A098() != 1) {
     }
-    (*((void (**)(S233D00 *)) 0x100A2C))(slot);
+    func_0025D3F8(slot);
     {
         u32 key = head[0];
         slot->state = 2;
@@ -115,7 +116,7 @@ s32 func_00234088(u8 *p, s32 size) {
     void (**new_var2)(void *, u8 *);
     void **new_var;
     while ((p < end) && (((S234188 *) p)->tag != 0)) {
-        new_var2 = (void (**)(void *, u8 *)) 0x103E30;
+        new_var2 = (void (**)(void *, u8 *)) func_00251D88Slot;
         buf = p;
         if (((S234188 *) buf)->tag == 0x58494247) {
             func_00233D00(p);
@@ -123,11 +124,11 @@ s32 func_00234088(u8 *p, s32 size) {
         }
         new_var = &buf;
         if (((S234188 *) p)->tag == 0x4332364C) {
-            buf = (void *) (*((s32 (**)(s32)) 0x1017A8))(((S234188 *) p)->data);
+            buf = (void *) memAlloc(((S234188 *) p)->data);
             (*new_var2)(*new_var, p + 0xC);
             func_00233A88(((S234188 *) (*new_var))->data);
             func_00233D00(*new_var);
-            (*((void (**)(void *)) 0x101798))(*new_var);
+            memFree(*new_var);
         }
         p = (p + ((S234188 *) p)->size) + 8;
     }
@@ -149,9 +150,9 @@ s32 func_00234188(u8 *p, s32 size) {
             func_00233D00(p);
         }
         if (((S234188 *) p)->tag == 0x4332364C) {
-            buf = (void *) (*((s32 (**)(s32)) 0x1017A8))(((S234188 *) p)->data);
+            buf = (void *) memAlloc(((S234188 *) p)->data);
             new_var2 = 0x101798;
-            (*((void (**)(void *, u8 *)) 0x103E30))(buf, p + 0xC);
+            (*((void (**)(void *, u8 *)) func_00251D88Slot))(buf, p + 0xC);
             func_00233D00(buf);
             (*((void (**)(void *)) new_var2))(buf);
         }

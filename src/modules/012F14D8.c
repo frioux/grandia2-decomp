@@ -1,12 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_00100618[];
-extern u8 D_00100980[];
-extern u8 D_00100AA4[];
 extern u8 D_00108314[];
 
 void func_012F14D8(s32 a0) {
@@ -46,8 +42,8 @@ void func_012F14D8(s32 a0) {
     s32 v74;
     f32 v78;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
     v64 = 0.50980395f;
     v68 = 0.39215687f;
     v6C = 1.0f;
@@ -66,12 +62,12 @@ void func_012F14D8(s32 a0) {
     while (((u32)v70 < v74)) {
         if (0.0f < M(f32, v70, 0x20)) {
             v60 = M(f32, v70, 0x20);
-            (*(s32 (**)(s32))D_00100980)(((u8 *)&v60));
-            (*(s32 (**)(s32))D_00100594)(32);
+            njSetConstantMaterial(((u8 *)&v60));
+            njControl3D(32);
             v50 = (M(f32, v70, 0x8) - M(f32, *(s32 *)D_00108314, 0x20));
             v54 = (M(f32, v70, 0xc) - M(f32, *(s32 *)D_00108314, 0x24));
             v58 = (M(f32, v70, 0x10) - M(f32, *(s32 *)D_00108314, 0x28));
-            (*(s32 (**)(s32))D_00100AA4)(((u8 *)&v50));
+            njUnitVector(((u8 *)&v50));
             v78 = M(f32, v70, 0x24);
             v40 = (((M(s32, v70, 0x4)) >> 1) % 24);
             v1C = v20 = v78;
@@ -80,7 +76,7 @@ void func_012F14D8(s32 a0) {
             v14 = (M(f32, v70, 0xc) - (v54 * v78));
             v18 = (M(f32, v70, 0x10) - (v58 * v78));
             v24 = M(s32, v70, 0x28);
-            (*(s32 (**)(s32, s32, s32))D_00100618)(((u8 *)&v10), 0, 51);
+            njDrawSprite3D(((u8 *)&v10), 0, 51);
         }
         v70 = (v70 + 44);
     }

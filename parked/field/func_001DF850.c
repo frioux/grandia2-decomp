@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -69,13 +70,13 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
 
     GET(p, move, bx, by, bz);
     flags = o->flags;
-    if ((*(f32 (**)(f32))0x101994)(bx * bx + by * by + bz * bz) < 1.0f) {
+    if (sqrtf(bx * bx + by * by + bz * bz) < 1.0f) {
         move[2] = 0;
         move[0] = 0;
         move[1] = 0;
         return 0;
     }
-    (*(void (**)(void))0x10087C)();
+    (*(void (**)(void))njPushMatrixExSlot)();
     cx = cy = cz = 0;
     m = o->parent;
     if (m != 0) {
@@ -110,7 +111,7 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
             p = put(D_00246E18, cx, cy, cz);
             p = put(D_00246DF8, nx, ny, nz);
             p[2] = 0;
-            (*(void (**)(s32))0x100A98)(0);
+            njUnitMatrix(0);
             func_00214448(D_00246E18);
             func_002144A8(o->turn[0], o->turn[1], o->turn[2]);
             func_002148A8(D_00246DF8, D_00246DF8);
@@ -180,7 +181,7 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
             bp[2] = pz;
         }
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     if (hit == 0) {
         return 0;
     }

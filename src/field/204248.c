@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 /* the map's entry points (docs/map-loading.md) */
 typedef struct {
@@ -41,6 +42,6 @@ EntryPoint *MapEntranceFindById(u16 id) {
 }
 
 void func_002042E0(void) {
-    (*(s32 (**)(u8 *, s32, s32)) 0x10199C)(D_002395B4, 0, 0xB8);
-    D_00247388 = (*(s32 (**)(s32, s32, s32, void (*)(void))) 0x100250)(0x7A, 0xFF, 0, func_00204828);
+    (*(s32 (**)(u8 *, s32, s32)) memsetSlot)(D_002395B4, 0, 0xB8);
+    D_00247388 = (*(s32 (**)(s32, s32, s32, void (*)(void))) func_002530E0Slot)(0x7A, 0xFF, 0, func_00204828);
 }

@@ -1,5 +1,6 @@
 /* Parked: score 788. Two saved registers are swapped and the corner stores are in another order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 unk0[2];
@@ -107,7 +108,7 @@ void func_00114880(void) {
         corner[3].y = 448.0f;
     }
     do {
-        (*((void (**)(Corner00114880 *, s32, s32, s32)) 0x10061C))(corner, 4, texture->unk0, 1);
+        (*((void (**)(Corner00114880 *, s32, s32, s32)) njDrawTextureSlot))(corner, 4, texture->unk0, 1);
     }
     while (0);
 }

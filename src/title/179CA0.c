@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -52,7 +53,6 @@ typedef struct {
 
 extern u8 *D_0018BA7C;
 
-#define SetState (*(void (**)(s32, s32))0x100588)
 
 void func_00179D40(FadeParam *p) {
     f32 f;
@@ -96,11 +96,11 @@ void func_00179D40(FadeParam *p) {
             v[3].z = rhw;
             v[3].color = color;
             if (a == 0xFF) {
-                (*(void (**)(Vertex *, s32, s32))0x1005E4)(v, 4, 0);
+                njDrawPolygon(v, 4, 0);
             } else {
-                SetState(0, 8);
-                SetState(1, 6);
-                (*(void (**)(Vertex *, s32, s32))0x1005E4)(v, 4, 1);
+                njColorBlendingMode(0, 8);
+                njColorBlendingMode(1, 6);
+                njDrawPolygon(v, 4, 1);
             }
         }
     }

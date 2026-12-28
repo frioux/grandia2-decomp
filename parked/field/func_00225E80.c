@@ -1,6 +1,7 @@
 /* score 8432 - compiling draft, structure and types not yet matched */
 #pragma cc 991111-01
 #include "common.h"
+#include "slots.h"
 
 extern s32 camField;
 extern f32 *D_0023A3D4;
@@ -87,10 +88,10 @@ void func_00225E80(void) {
         temp_f25_2 = temp_f0 / temp_f1;
         temp_f21 = D_0023B2A0;
         temp_s5 = D_0023A3D4;
-        temp_f30 = (*(f32 (**)(void *, f32 *, f32))0x101964)(sp, &D_0023B2A0, temp_f25 / temp_f1) + 0.5f;
+        temp_f30 = (*(f32 (**)(void *, f32 *, f32))modff_2Slot)(sp, &D_0023B2A0, temp_f25 / temp_f1) + 0.5f;
         temp_f28 = temp_f25_2 * 0.5f;
         temp_f22_2 = (temp_f22 / (360.0f / (temp_f20 * temp_f26))) + (temp_f21 + 0.5f);
-        (*(s32 (**)(s32))0x100A64)(1);
+        (*(s32 (**)(s32))njTextureClampSlot)(1);
         temp_f3 = -temp_f31;
         temp_f8 = temp_f22_2 + temp_f28;
         temp_f6 = -spC;
@@ -187,14 +188,14 @@ void func_00225E80(void) {
             var_s0 += 0x18;
         } while (var_s3_4 >= 0);
         if (func_002220D8() != 0) {
-            (*(s32 (**)())0x10066C)();
+            (*(s32 (**)())njFogDisableSlot)();
         }
-        (*(s32 (**)(f32 *, s32, s32, s32))0x100644)(temp_s5, 8, *(s32 *)0x24978C, 0);
-        (*(s32 (**)(f32 *, s32, s32, s32))0x100644)(temp_s7, 8, *(s32 *)0x24978C, 0);
-        (*(s32 (**)(f32 *, s32, s32, s32))0x100644)(var_a0, 8, *(s32 *)0x24978C, 0);
+        (*(s32 (**)(f32 *, s32, s32, s32))func_00258F58Slot)(temp_s5, 8, *(s32 *)0x24978C, 0);
+        (*(s32 (**)(f32 *, s32, s32, s32))func_00258F58Slot)(temp_s7, 8, *(s32 *)0x24978C, 0);
+        (*(s32 (**)(f32 *, s32, s32, s32))func_00258F58Slot)(var_a0, 8, *(s32 *)0x24978C, 0);
         if (func_002220D8() != 0) {
-            (*(s32 (**)())0x100670)();
+            (*(s32 (**)())njFogEnableSlot)();
         }
-        (*(s32 (**)())0x100A64)(0);
+        (*(s32 (**)())njTextureClampSlot)(0);
     }
 }

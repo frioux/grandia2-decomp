@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[8];
@@ -28,10 +29,10 @@ extern void func_00182008(NJS_SPRITE *sprite);
 extern s32 func_00179B70(s16 arg0);
 extern s32 func_00179CD8(s32 mode);
 
-#define Draw (*(s32 (**)(NJS_SPRITE *, s32, f32, u32))0x100614)
-#define SetColor (*(void (**)(s32))0x10081C)
-#define Print (*(void (**)(s32, char *))0x100818)
-#define Format (*(void (**)(char *, char *, s32))0x101998)
+#define Draw (*(s32 (**)(NJS_SPRITE *, s32, f32, u32))njDrawSprite2DSlot)
+#define SetColor (*(void (**)(s32))njPrintColorSlot)
+#define Print (*(void (**)(s32, char *))njPrintCSlot)
+#define Format (*(void (**)(char *, char *, s32))sprintfSlot)
 
 void func_00182138(void) {
     NJS_SPRITE sprite;

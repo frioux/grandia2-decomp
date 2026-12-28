@@ -1,17 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00108050[];
-extern u8 D_00108058[];
-extern u8 D_001080F0[];
-extern u8 D_001080F4[];
-extern u8 D_001080FC[];
-extern u8 D_00108100[];
-extern u8 D_00108160[];
-extern u8 D_00108228[];
 extern u8 D_001082F8[];
 extern s32 func_01971D10(s32);
 
@@ -26,8 +19,8 @@ void func_01971848(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!((*(s32 (**)(s32))D_00108160)(a0))) return;
-            M(s32, a0, 0x118) = (*(s32 (**)(s32))D_001080FC)(8);
+            if (!(func_00158A78(a0))) return;
+            M(s32, a0, 0x118) = func_0010F410(8);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x4) = 1;
             M(s32, a0, 0x54)++;
@@ -43,7 +36,7 @@ void func_01971848(s32 a0) {
     case 1:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            (*(s32 (**)(s32, s32, f32))D_001080F0)(M(s32, a0, 0x78), a0, 5e+01f);
+            EffectLoad(M(s32, a0, 0x78), a0, 5e+01f);
             M(s32, a0, 0x54)++;
         }
         break;
@@ -61,7 +54,7 @@ void func_01971848(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, a0, 0x4c) >= 100) {
-                (*(s32 (**)(void))D_001080F4)();
+                func_0015E058();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -78,11 +71,11 @@ void func_01971848(s32 a0) {
         M(s32, a0, 0xc0) = 1;
         M(f32, a0, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v8)->e[M(s32, a0, 0x74)].a)) * 0.0001f);
         M(Block12, a0, 140) = M(Block12, a0, 128);
-        (*(s32 (**)(s32, s32))D_00108050)(a0, 128);
-        (*(s32 (**)(s32))D_00108058)(*(s32 *)a0);
-        (*(s32 (**)(s32, s32, s32))D_00108228)(126, 255, 245);
-        (*(s32 (**)(s32))D_00108100)(*(s32 *)v4);
-        (*(s32 (**)(s32))D_00108100)(M(s32, a0, 0x118));
+        func_0011A2C8(a0, 128);
+        func_0011A400(*(s32 *)a0);
+        SoundSetVolume(126, 255, 245);
+        BattleFree(*(s32 *)v4);
+        BattleFree(M(s32, a0, 0x118));
         break;
     }
 }

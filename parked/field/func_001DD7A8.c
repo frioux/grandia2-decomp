@@ -1,5 +1,6 @@
 /* score 670. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -63,7 +64,7 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     sx = *(p++);
     sy = p[0];
     sz = p[1];
-    reach = ((*((f32 (**)(f32)) 0x101994))(((sx * sx) + (sy * sy)) + (sz * sz)) * 0.5f) + r;
+    reach = (sqrtf(((sx * sx) + (sy * sy)) + (sz * sz)) * 0.5f) + r;
     D_00238EE8 = (s32 *) (D_0023A3D4 + 0x4000);
     mapBorderHitList = (s32 *) (D_0023A3D4 + 0x14000);
     D_00238EF0 = (s32 *) (D_0023A3D4 + 0x24000);
@@ -109,7 +110,7 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     if (D_00239E84 & 2) {
         MapBorderSlide(&step, &from, r);
     }
-    if ((count >= 2) && ((*((f32 (**)(f32)) 0x101994))((move[0] * move[0]) + (move[2] * move[2])) < 1.0f)) {
+    if ((count >= 2) && (sqrtf((move[0] * move[0]) + (move[2] * move[2])) < 1.0f)) {
         p = move;
         *(p++) = 0;
         p[0] = 0;

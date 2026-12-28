@@ -1,12 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00108050[];
-extern u8 D_001081A8[];
-extern u8 D_001081CC[];
 extern u8 D_0010830C[];
 extern u8 D_00108320[];
 extern s32 func_01970488(s32);
@@ -18,9 +16,9 @@ void func_01970DE8(s32 a0) {
     M(s32, a0, 0xa8) = 0;
     switch (M(s32, a0, 0x50)) {
     case 0:
-        (*(s32 (**)(s32))D_001081CC)(*(s32 *)a0);
+        func_0012F5B8(*(s32 *)a0);
         if (M(s32, a0, 0x58) >= 4) {
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, 0x1004);
+            M(s32, a0, 0x58) = func_00159610(a0, 0, 0x1004);
         }
         M(s32, a0, 0x74) = 5;
         M(s32, a0, 0x50)++;
@@ -51,10 +49,10 @@ void func_01970DE8(s32 a0) {
                     if (!(((M(s16, v8, 0x12) <= 0) || !((M(s16, v8, 0x12) > M(s32, a0, 0x13c)) || ((M(s32, a0, 0x1c0)) & 32))) && ((M(s16, v8, 0x14) <= 0) || !((M(s16, v8, 0x14) > M(s32, a0, 0x144)) || ((M(s32, a0, 0x1c0)) & 64))))) {
                         M(s32, a0, 0x74) = 0;
                         if (M(s32, a0, 0x58) >= 4) {
-                            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, 0x1004);
+                            M(s32, a0, 0x58) = func_00159610(a0, 0, 0x1004);
                         }
                     }
-                    (*(s32 (**)(s32, s32))D_00108050)(a0, 164);
+                    func_0011A2C8(a0, 164);
                 }
             }
             break;

@@ -1,6 +1,7 @@
 /* score 21336 - compiling draft, structure and types not yet matched */
 #pragma nosched
 #include "common.h"
+#include "slots.h"
 
 extern u16 *D_00236E40;
 extern s32 camField;
@@ -256,16 +257,16 @@ void func_00205468(u8 *arg0) {
     } while (var_t0_4 >= 0);
     (*(u8 *)((u8 *)(D_0023A358) + 0x668)) = (u8) (*(u8 *)((u8 *)(arg0) + 0xE70));
     (*(f32 *)((u8 *)(D_0023A358) + 0x65C)) = (f32) (*(f32 *)((u8 *)(arg0) + 0xE6C));
-    (*(s32 (**)())0x1019A0)(var_t7, var_a1, 0x400, 0x48);
-    (*(s32 (**)())0x1019A0)(var_s3, var_s1, 0x100);
-    (*(s32 (**)())0x1019A0)(var_s5, var_s2, 0x20);
-    (*(s32 (**)())0x1019A0)(var_s7, var_s4, 0x20);
-    (*(s32 (**)())0x1019A0)(sp14, var_s6, 0x10);
-    (*(s32 (**)())0x1019A0)(sp1C, var_fp, 0xA0);
-    (*(s32 (**)())0x1019A0)(sp24, sp18, 0x20);
-    (*(s32 (**)())0x1019A0)(sp30, sp20, 8);
-    (*(s32 (**)())0x1019A0)(sp34, sp28, 0x10);
-    (*(s32 (**)())0x1019A0)(sp10, sp2C, 0x10);
+    (*(s32 (**)())memcpySlot)(var_t7, var_a1, 0x400, 0x48);
+    (*(s32 (**)())memcpySlot)(var_s3, var_s1, 0x100);
+    (*(s32 (**)())memcpySlot)(var_s5, var_s2, 0x20);
+    (*(s32 (**)())memcpySlot)(var_s7, var_s4, 0x20);
+    (*(s32 (**)())memcpySlot)(sp14, var_s6, 0x10);
+    (*(s32 (**)())memcpySlot)(sp1C, var_fp, 0xA0);
+    (*(s32 (**)())memcpySlot)(sp24, sp18, 0x20);
+    (*(s32 (**)())memcpySlot)(sp30, sp20, 8);
+    (*(s32 (**)())memcpySlot)(sp34, sp28, 0x10);
+    (*(s32 (**)())memcpySlot)(sp10, sp2C, 0x10);
     if (!(D_0023A3A4 & 1)) {
         FieldMapRequest((s32) *D_00236E40, -1);
     }

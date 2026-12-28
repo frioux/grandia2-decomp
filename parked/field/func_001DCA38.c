@@ -1,5 +1,6 @@
 /* score 950. The position is read through a copy of its pointer. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Point {
     f32 x;
@@ -36,7 +37,7 @@ typedef struct NearList {
 
 extern NearList *mapBorderHitList;
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
 static inline void Offset(Point *p, f32 x, f32 z, f32 *dx, f32 *dz) {
     *dx = p->x - x;

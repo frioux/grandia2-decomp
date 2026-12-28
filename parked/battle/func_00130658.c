@@ -1,5 +1,6 @@
 /* Parked: score 15400. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern void BattleFree(s32);
 extern s32 __divdf3(s32, s64);
@@ -79,20 +80,20 @@ void func_00130658(void) {
             sp20 = 0;
             var_fp = 0;
             temp_s7 = func_0010F410(((*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)) + 1) << 5);
-            (*(s32 (**)())0x10087C)();
-            (*(void (**)())0x100A98)(0);
-            temp_a0 = *(f32 (**)())0x100A4C;
+            (*(s32 (**)())njPushMatrixExSlot)();
+            (*(void (**)())njUnitMatrixSlot)(0);
+            temp_a0 = *(f32 (**)())njSqrtSlot;
             temp_v0 = ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) * 0x18) + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC));
             temp_f0 = (*(f32 *)((u8 *)(s32)(temp_v0) + 0x14));
             temp_f12 = (*(f32 *)((u8 *)(s32)(temp_v0) + 0xC));
             if (temp_a0(temp_a0, (temp_f12 * temp_f12) + (temp_f0 * temp_f0)) >= 1.0f) {
-                temp_a0_2 = *(f32 (**)())0x10190C;
+                temp_a0_2 = *(f32 (**)())atan2fSlot;
                 temp_v0_2 = ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) * 0x18) + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC));
                 sp20 = __fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a0_2(temp_a0_2, (*(f32 *)((u8 *)(s32)(temp_v0_2) + 0xC)), (*(f32 *)((u8 *)(s32)(temp_v0_2) + 0x14)))), 0x81E0 << 0x2F), D_00167E90));
             }
-            (*(void (**)())0x100924)(0, sp20);
-            temp_a0_3 = *(f32 (**)())0x101904;
-            (*(s32 (**)())0x10091C)(0, __fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a0_3(temp_a0_3, (*(f32 *)((u8 *)(s32)((((*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) * 0x18) + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC)))) + 0x10)))), 0x81E0 << 0x2F), D_00167E98)));
+            (*(void (**)())njRotateYSlot)(0, sp20);
+            temp_a0_3 = *(f32 (**)())acosfSlot;
+            (*(s32 (**)())njRotateXSlot)(0, __fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a0_3(temp_a0_3, (*(f32 *)((u8 *)(s32)((((*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) * 0x18) + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC)))) + 0x10)))), 0x81E0 << 0x2F), D_00167E98)));
             temp_s3 = (*(u32 *)((u8 *)(s32)(temp_s1) + 0x28));
             var_a0 = (*(f32 **)((u8 *)(s32)(temp_s1) + 4));
             temp_t1 = (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C));
@@ -105,7 +106,7 @@ loop_8:
                 temp_s0_2 = temp_s7 + (var_s2 << 5);
                 temp_a2 = temp_s0_2;
                 var_s2 -= 1;
-                (*(s32 (**)())0x100414)(0, sp, temp_a2, (f32) (*(s32 *)((u8 *)(s32)(temp_s1) + 0x20)) * (*(f32 (**)())0x100598)(temp_s0 / (s32) (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)), (f32) (*(s32 *)((u8 *)(s32)(temp_s1) + 0x20)) * (*(f32 (**)())0x100A44)(temp_s0 / (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)))));
+                (*(s32 (**)())njCalcPointSlot)(0, sp, temp_a2, (f32) (*(s32 *)((u8 *)(s32)(temp_s1) + 0x20)) * (*(f32 (**)())njCosSlot)(temp_s0 / (s32) (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)), (f32) (*(s32 *)((u8 *)(s32)(temp_s1) + 0x20)) * (*(f32 (**)())njSinSlot)(temp_s0 / (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)))));
                 var_a0 = (f32 *) ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) * 0x18);
                 (*(s32 *)((u8 *)(s32)(temp_s0_2) + 0xC)) = temp_s3_2;
                 temp_v0_3 = (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC)) + var_a0;
@@ -119,11 +120,11 @@ loop_8:
                 sp24 = var_s5 + 1;
             }
             var_s6 = 1;
-            (*(s32 (**)())0x10080C)(var_a0);
+            (*(s32 (**)())njPopMatrixExSlot)(var_a0);
             if ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x18)) > 1) {
                 do {
-                    (*(s32 (**)())0x10087C)();
-                    (*(void (**)())0x100A98)(0);
+                    (*(s32 (**)())njPushMatrixExSlot)();
+                    (*(void (**)())njUnitMatrixSlot)(0);
                     var_v1 = (*(s32 *)((u8 *)(s32)(temp_s1) + 0x10)) - var_s6;
                     if (var_v1 < 0) {
                         var_v1 += (*(s32 *)((u8 *)(s32)(temp_s1) + 0x14));
@@ -132,16 +133,16 @@ loop_8:
                     temp_v0_4 = temp_s0_3 + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC));
                     temp_f0_2 = (*(f32 *)((u8 *)(s32)(temp_v0_4) + 0x14));
                     temp_f12_2 = (*(f32 *)((u8 *)(s32)(temp_v0_4) + 0xC));
-                    if ((*(s32 (**)())0x100A4C)(((((temp_f12_2 * temp_f12_2) + (temp_f0_2 * temp_f0_2))))) >= 1.0f) {
+                    if ((*(s32 (**)())njSqrtSlot)(((((temp_f12_2 * temp_f12_2) + (temp_f0_2 * temp_f0_2))))) >= 1.0f) {
                         temp_v0_5 = temp_s0_3 + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC));
-                        temp_v0_6 = __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*(s32 (**)())0x10190C)((*(f32 (**)())((u8 *)(s32)(temp_v0_5) + 0xC)), (*(f32 *)((u8 *)(s32)(temp_v0_5) + 0x14)))), 0x81E0 << 0x2F), D_00167EA0));
+                        temp_v0_6 = __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*(s32 (**)())atan2fSlot)((*(f32 (**)())((u8 *)(s32)(temp_v0_5) + 0xC)), (*(f32 *)((u8 *)(s32)(temp_v0_5) + 0x14)))), 0x81E0 << 0x2F), D_00167EA0));
                         temp_v1 = ((temp_v0_6 - sp20) + 0x4000) & 0xFFFF;
                         sp20 = temp_v0_6;
                         var_fp = (temp_v1 > 0x7FFF) ? (var_fp ^ 0x8000) : var_fp;
                     }
-                    (*(s32 (**)())0x100924)(0, sp20);
-                    temp_a2_2 = *(s32 *)0x10091C;
-                    temp_a2_2(0, __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*(s32 (**)())0x101904)((*(f32 (**)())((u8 *)(s32)((temp_s0_3 + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC)))) + 0x10)))), 0x81E0 << 0x2F), D_00167EA8)), temp_a2_2);
+                    (*(s32 (**)())njRotateYSlot)(0, sp20);
+                    temp_a2_2 = *(s32 *)njRotateXSlot;
+                    temp_a2_2(0, __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*(s32 (**)())acosfSlot)((*(f32 (**)())((u8 *)(s32)((temp_s0_3 + (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC)))) + 0x10)))), 0x81E0 << 0x2F), D_00167EA8)), temp_a2_2);
                     temp_a0_4 = (*(u8 *)(s32)((u8 *)(s32)(temp_s1) + 0x2B));
                     temp_a1 = (*(u8 *)(s32)((u8 *)(s32)(temp_s1) + 0x2A));
                     temp_a3 = (*(u8 *)(s32)((u8 *)(s32)(temp_s1) + 0x29));
@@ -158,10 +159,10 @@ loop_8:
                         var_s3 = var_s6 + 1;
 loop_19:
                         temp_s0_4 = var_s2_2 << 0x10;
-                        sp10 = temp_f20 * (*(s32 (**)())0x100A44)((temp_s0_4 / (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C))) + var_fp, var_a1);
+                        sp10 = temp_f20 * (*(s32 (**)())njSinSlot)((temp_s0_4 / (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C))) + var_fp, var_a1);
                         temp_s0_5 = temp_s7 + (var_s2_2 << 5) + ((var_s6 & 1) * 0x10);
-                        temp_a3_2 = *(s32 *)0x100414;
-                        sp18 = temp_f20 * (*(s32 (**)())0x100598)((temp_s0_4 / (s32) (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C))) + var_fp);
+                        temp_a3_2 = *(s32 *)njCalcPointSlot;
+                        sp18 = temp_f20 * (*(s32 (**)())njCosSlot)((temp_s0_4 / (s32) (*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C))) + var_fp);
                         temp_a3_2(0, sp28, temp_s0_5, (*(f32 *)&temp_a3_2));
                         var_s2_2 -= 1;
                         var_a1 = (*(s32 *)((u8 *)(s32)(temp_s1) + 0xC));
@@ -182,8 +183,8 @@ loop_19:
                         var_s3 = var_s6 + 1;
                     }
                     var_s6 = var_s3;
-                    (*(s32 (**)())0x10080C)((f32 *) var_a0_2, var_a1);
-                    (*(void (**)())0x1005F8)(temp_s7, ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)) + 1) * 2);
+                    (*(s32 (**)())njPopMatrixExSlot)((f32 *) var_a0_2, var_a1);
+                    (*(void (**)())njDrawPolygon3DExSetDataSlot)(temp_s7, ((*(s32 *)((u8 *)(s32)(temp_s1) + 0x1C)) + 1) * 2);
                 } while (var_s6 < (*(s32 *)((u8 *)(s32)(temp_s1) + 0x18)));
             }
             BattleFree(temp_s7);

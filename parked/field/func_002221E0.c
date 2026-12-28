@@ -1,5 +1,6 @@
 /* score 575 - same size, register allocation and instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00249514;
 extern f32 D_00249518[128];
@@ -28,7 +29,7 @@ void func_002221E0(f32 near, f32 lo, f32 far, f32 hi) {
         D_00249518[i] = 0.0f;
     }
     inv = 1.0f / far;
-    step = (*(f32 (**)(f32, f32))0x101968)(2.0f, 0.0625f);
+    step = (*(f32 (**)(f32, f32))powfSlot)(2.0f, 0.0625f);
     x = 1.0f;
     for (i = 0; i < 128; i++) {
         t = 1.0f / (inv * x);
@@ -48,5 +49,5 @@ void func_002221E0(f32 near, f32 lo, f32 far, f32 hi) {
     for (; i < 128; i++) {
         D_00249518[i] = lo;
     }
-    (*(void (**)(s32))0x1009A8)((*(s32 (**)(f32))0x100688)(-far));
+    func_0025CCC0(func_002590B0(-far));
 }

@@ -1,14 +1,11 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct {
     s32 w[3];
 } Block12;
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_00100618[];
-extern u8 D_00100980[];
 
 void func_01582798(s32 a0, s32 a1, f32 a2) {
     s32 vC;
@@ -35,9 +32,9 @@ void func_01582798(s32 a0, s32 a1, f32 a2) {
     s32 v58;
     s32 v5C;
     f32 v60[4];
-    (*((s32 (**)(s32)) D_00100594))(16);
-    (*((s32 (**)(s32, s32)) D_00100588))(0, 8);
-    (*((s32 (**)(s32, s32)) D_00100588))(1, 10);
+    njControl3D(16);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
     v2A = 0;
     v28 = 0;
     v2E = 255;
@@ -69,8 +66,8 @@ void func_01582798(s32 a0, s32 a1, f32 a2) {
                 v60[0] = v60[0] * ((v40[1] - 1e+01f) / 4e+01f);
             }
             v60[1] = (v60[2] = (v60[3] = v60[0]));
-            (*((s32 (**)(s32)) D_00100980))((u8 *) v60);
-            (*((s32 (**)(s32, s32, s32)) D_00100618))((u8 *) v40, 0, 50);
+            njSetConstantMaterial((u8 *) v60);
+            njDrawSprite3D((u8 *) v40, 0, 50);
             vC = vC + 1;
         }
         v18 = v18 + 28;

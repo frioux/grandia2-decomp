@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     void *items;
@@ -7,9 +8,9 @@ typedef struct {
 } List0010B130;
 
 void func_0010B130(List0010B130 *list) {
-    (*(void (**)(void *))0x101798)(list->items);
-    (*(void (**)(void *))0x101798)(list->keys);
-    (*(void (**)(void *))0x101798)(list->order);
+    memFree(list->items);
+    memFree(list->keys);
+    memFree(list->order);
     NO_TAIL_CALL();
 }
 
@@ -49,8 +50,8 @@ u32 UtilHsvToRgb(s32 hue, f32 saturation, f32 value) {
     }
     hue &= 0xFFFF;
     angle = hue / 10922.667f;
-    part = (*(f32 (**)(f32))0x100678)(angle);
-    sector = (s32)(*(f32 (**)(f32))0x10193C)(angle);
+    part = njFraction(angle);
+    sector = (s32)floorf(angle);
     p = value * (1.0f - saturation);
     q = value * (1.0f - saturation * part);
     t = value * (1.0f - saturation * (1.0f - part));

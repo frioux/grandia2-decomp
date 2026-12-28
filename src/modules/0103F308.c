@@ -1,7 +1,6 @@
 #include "common.h"
+#include "btl_slots.h"
 
-extern u8 D_001015C0[];
-extern u8 D_00108140[];
 extern u8 D_00108318[];
 extern u8 D_01046048[];
 
@@ -9,32 +8,32 @@ void func_0103F308(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     v10 = *(s32 *)D_01046048;
     if (a1 == 30) {
-        (*(s32 (**)(s32, s32))D_001015C0)(*(s32 *)(*(s32 *)D_00108318), 1);
+        func_00256AE8(*(s32 *)(*(s32 *)D_00108318), 1);
     }
     switch (a1) {
     case 2:
-        (*(s32 (**)(s32, s32))D_00108140)(0x924, 0);
+        SePlayHeld(0x924, 0);
         break;
     case 21:
-        (*(s32 (**)(s32, s32))D_00108140)(0x925, 0);
+        SePlayHeld(0x925, 0);
         break;
     case 41:
-        (*(s32 (**)(s32, s32))D_00108140)(0x926, 0);
+        SePlayHeld(0x926, 0);
         break;
     case 61:
-        (*(s32 (**)(s32, s32))D_00108140)(0x927, 0);
+        SePlayHeld(0x927, 0);
         break;
     case 81:
-        (*(s32 (**)(s32, s32))D_00108140)(0x928, 0);
+        SePlayHeld(0x928, 0);
         break;
     case 101:
-        (*(s32 (**)(s32, s32))D_00108140)(0x929, 0);
+        SePlayHeld(0x929, 0);
         break;
     case 121:
-        (*(s32 (**)(s32, s32))D_00108140)(0x92a, 0);
+        SePlayHeld(0x92a, 0);
         break;
     case 141:
-        (*(s32 (**)(s32, s32))D_00108140)(0x92b, 0);
+        SePlayHeld(0x92b, 0);
         break;
     }
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 v[29];
@@ -24,5 +25,5 @@ void func_001812E0(Prim1812E0 *src) {
     prim.v[14] *= D_0018CFA8[D_00187C10].top;
     prim.v[6] *= D_0018CFA8[D_00187C10].top;
     prim.v[17] *= D_0018CFA8[D_00187C10].top;
-    (*(void (**)(Prim1812E0 *))0x100608)(&prim);
+    (*(void (**)(Prim1812E0 *))func_00258A78Slot)(&prim);
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -28,7 +29,7 @@ typedef struct Area {
     f32 radius;
 } Area;
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
 void func_00214658(Vec4 *);
 void func_00214698(s32 *);
@@ -62,12 +63,12 @@ s32 func_001E1200(f32 *pos, Area *a, f32 r) {
         ofs.y = a->ofs[1];
         ofs.z = a->ofs[2];
         ofs.w = 1.0f;
-        (*(s32 (**)(void))0x10087C)();
-        (*(void (**)(s32))0x100A98)(0);
+        njPushMatrixEx();
+        njUnitMatrix(0);
         func_00214658(&at);
         func_00214698((s32 *)p);
         func_002148A8(&ofs, &ofs);
-        (*(void (**)(void))0x10080C)();
+        njPopMatrixEx();
         x = ofs.x;
         y = ofs.y;
         z = ofs.z;

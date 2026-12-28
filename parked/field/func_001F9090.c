@@ -1,5 +1,6 @@
 /* not yet matching. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s8 kind;
@@ -30,7 +31,7 @@ void func_001F9090(void) {
         while ((kind = entry->kind) != 0) {
             func_00207950(kind, entry->unk4, buffer + offset, entry->unk8);
             entry++;
-            offset += (*(s32 (**)(s32)) 0x100024)(kind);
+            offset += func_00251FF0(kind);
         }
     }
 }

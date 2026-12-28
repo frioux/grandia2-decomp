@@ -90,34 +90,34 @@ void DebugOccsPage(void) {
                 }
             }
         }
-        DebugPrintf(0xA0002, STR_0023EE58, count - 1);
-        DebugPuts((D_00246648 << 16) | D_0024664C, D_0023EAD0);
-        DebugPrintf(0x20004, STR_0023EE68, D_00236BC4);
-        DebugPrintf(0x20003, STR_0023EE78, (entry->id >> 13) & 3);
-        DebugPrintf(0xE0003, D_0023EAF8, (entry->id >> 8) & 0x1F);
-        DebugPrintf(0x160003, D_0023EB00, (u8)entry->id);
+        njPrint(0xA0002, STR_0023EE58, count - 1);
+        njPrintC((D_00246648 << 16) | D_0024664C, D_0023EAD0);
+        njPrint(0x20004, STR_0023EE68, D_00236BC4);
+        njPrint(0x20003, STR_0023EE78, (entry->id >> 13) & 3);
+        njPrint(0xE0003, D_0023EAF8, (entry->id >> 8) & 0x1F);
+        njPrint(0x160003, D_0023EB00, (u8)entry->id);
         if (entry->flags & 0x10) {
-            DebugPuts(0x20005, STR_0023EE88);
+            njPrintC(0x20005, STR_0023EE88);
         } else {
-            DebugPuts(0x20005, STR_0023EE98);
+            njPrintC(0x20005, STR_0023EE98);
         }
         if (entry->flags & 0x20) {
-            DebugPuts(0x20006, STR_0023EEB0);
+            njPrintC(0x20006, STR_0023EEB0);
         } else {
-            DebugPuts(0x20006, STR_0023EEC0);
+            njPrintC(0x20006, STR_0023EEC0);
         }
-        DebugPrintf(0x160004, D_0023EB80, D_00236B90[entry->kind]);
-        DebugPrintf(0x160005, D_0023EB90, entry->unk4);
+        njPrint(0x160004, D_0023EB80, D_00236B90[entry->kind]);
+        njPrint(0x160005, D_0023EB90, entry->unk4);
         if (entry->flags & 1) {
-            DebugPuts(0x160006, D_0023EBA0);
+            njPrintC(0x160006, D_0023EBA0);
         } else {
-            DebugPuts(0x160006, D_0023EBB0);
+            njPrintC(0x160006, D_0023EBB0);
         }
         if (entry->flags & 2) {
-            DebugPuts(0x160007, D_0023EBC0);
+            njPrintC(0x160007, D_0023EBC0);
         } else {
-            DebugPuts(0x160007, D_0023EBD0);
+            njPrintC(0x160007, D_0023EBD0);
         }
-        DebugPrintf(0x160008, D_0023EBE0, (s16)entry->flags);
+        njPrint(0x160008, D_0023EBE0, (s16)entry->flags);
     }
 }

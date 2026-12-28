@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -70,7 +71,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                         d[1] = 0.0f;
                         d[3] = 0.0f;
                         len = VuVecDot(d, d);
-                        near = (*(f32(**)(f32))0x101994)(len);
+                        near = sqrtf(len);
                         if (near < 1.0f) {
                             c->state = 3;
                         }
@@ -129,7 +130,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                     d[3] = 0.0f;
                     far = VuVecDot(d, d);
                     inv = func_00214870(far);
-                    dist = (*((f32(**)(f32))0x101994))(far);
+                    dist = sqrtf(far);
                     if (speed < dist) {
                         s = inv * speed;
                         o->speed = speed;
@@ -172,7 +173,7 @@ void FldObjMoveCmdUpdate(Obj1CE748 *o, Cmd1CE748 *c) {
                         o->flags |= 0x80;
                         c->state = 3;
                     } else {
-                        o->speed = (*((f32(**)(f32))0x101994))(func_001CA870(d, d));
+                        o->speed = sqrtf(func_001CA870(d, d));
                         o->vel[0] = c->pos[0];
                         o->vel[1] = to[1];
                         o->vel[2] = to[2];

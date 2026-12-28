@@ -1,5 +1,6 @@
 /* Score 1200: the collision loops; register use differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -55,8 +56,8 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
     s32 j;
     s32 n;
 
-    (*(void (**)(void))0x10087C)();
-    (*(void (**)(s32))0x100A98)(0);
+    (*(void (**)(void))njPushMatrixExSlot)();
+    njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;
@@ -106,6 +107,6 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
         }
         out += 4;
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     return 0;
 }

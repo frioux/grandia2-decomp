@@ -1,20 +1,13 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_0010190C[];
-extern u8 D_00108064[];
-extern u8 D_001080A4[];
-extern u8 D_00108190[];
-extern u8 D_00108194[];
-extern u8 D_00108198[];
-extern u8 D_001081A4[];
-extern u8 D_001081FC[];
 extern u8 D_001082F8[];
 extern u8 D_0010833C[];
-extern u8 D_0010836C[];
+extern u8 gSpecialBattlePtr[];
 extern s32 func_019346C0(s32);
 extern s32 func_01934A48(s32);
 
@@ -41,14 +34,14 @@ void func_01934D38(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             vC = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, v4, 0x120)))->e[M(s32, v4, 0x74)]);
-            if ((*(s32 (**)(s32, s32, f32, f32, s32))D_001080A4)(a0, (v8 + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)), ((M(f32, a0, 0x70) + M(f32, v8, 0x70)) + ((f32)(M(s16, vC, 0x20)))), 3)) {
+            if (BtlUnitMoveToward(a0, (v8 + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)), ((M(f32, a0, 0x70) + M(f32, v8, 0x70)) + ((f32)(M(s16, vC, 0x20)))), 3)) {
                 M(s32, a0, 0x54)++;
             }
             M(s32, v4, 0xa8) = M(s32, a0, 0xa8);
             M(s32, v4, 0x6c)--;
             if (M(s32, v4, 0x6c) <= 0) {
                 vC = M(s32, v4, 0x120);
-                (*(s32 (**)(s32, f32))D_001081FC)(v4, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)vC)->e[M(s32, v4, 0x74)].a)) * 0.0001f));
+                func_0012E220(v4, (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)vC)->e[M(s32, v4, 0x74)].a)) * 0.0001f));
                 func_01934A48(a0);
             }
             break;
@@ -64,11 +57,11 @@ void func_01934D38(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 3:
-            (*(s32 (**)(s32))D_00108194)(v4);
+            func_0010C1B0(v4);
             M(s32, a0, 0xa8) = M(s32, v4, 0xa8);
-            if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 1, 0)) {
-                if ((*(s32 (**)(s32))D_00108198)(v4)) {
-                    (*(s32 (**)(s32, s32, s32))D_00108064)(v4, v8, ((s32)((((double)((*(f32 (**)(f32, f32))D_0010190C)((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
+            if (KeyListFind(a0, 1, 0)) {
+                if (func_0010C748(v4)) {
+                    func_0011CE28(v4, v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)));
                 }
                 M(s32, v4, 0x60) = ((M(s32, v4, 0x60)) & 0xfffffffe);
                 M(s32, a0, 0x50)++;
@@ -83,8 +76,8 @@ void func_01934D38(s32 a0) {
         break;
     case 1:
         if (!(M(s32, a0, 0x54)) || (M(f32, a0, 0x38) == M(f32, a0, 0x40))) {
-            if (*(s32 *)(*(s32 *)D_0010836C) < 101) {
-                (*(s32 (**)(s32, s32))D_001081A4)(((u8 *)v10), 1);
+            if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
+                func_0010C988(((u8 *)v10), 1);
                 M(f32, a0, 0x8c) = v10[0];
                 M(f32, a0, 0x94) = v10[1];
             }

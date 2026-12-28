@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sd.h"
+#include "slots.h"
 
 typedef struct {
     s16 sound;
@@ -18,8 +19,6 @@ typedef struct {
 
 extern Table D_00237238;
 
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdRelease (*(void (**)(s32))0x102240)
 
 /* Starts or stops the looping sound of `sound`. */
 s32 func_0019E508(s32 sound, s32 on) {
@@ -48,7 +47,7 @@ s32 func_0019E508(s32 sound, s32 on) {
                     }
                     sdGetStatus(e->handle, &status);
                     if (status.state > 0) {
-                        sdRelease(e->handle);
+                        sdStop(e->handle);
                     }
                 }
                 return 1;

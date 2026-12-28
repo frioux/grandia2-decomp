@@ -1,5 +1,6 @@
 /* score 135. The new time goes through another register. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct LayerSrc {
     s16 id;
@@ -85,9 +86,9 @@ void func_00202A70(s32 kind, Obj *o, Src *src) {
     if (h->range0 == 0) {
         wait = 0;
     } else {
-        wait = (*(s32 (**)(void))0x101970)() % h->range0;
+        wait = syRand() % h->range0;
     }
-    set->time = h->range1 != 0 ? wait + (*(s32 (**)(void))0x101970)() % h->range1 : wait;
+    set->time = h->range1 != 0 ? wait + syRand() % h->range1 : wait;
     if (set->flagId < 1000 && EvtScnrFlagGet(set->flagId + 0xF80, 1) != 0) {
         o->flags &= ~0x1000;
     }

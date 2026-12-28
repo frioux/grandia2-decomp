@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern void func_00109770(void);
 
@@ -53,7 +54,7 @@ void func_00114FF0(s32 file, s32 type) {
             D_00161898->funcs->stop(D_00161898);
             D_00161898->funcs->destroy(D_00161898);
         }
-        ((s32 (*)(void *, s32, s32)) *(s32 *)0x10199C)(&D_16CB88, 0, sizeof(D_16CB88));
+        ((s32 (*)(void *, s32, s32)) *(s32 *)memsetSlot)(&D_16CB88, 0, sizeof(D_16CB88));
         D_16CB88.unk0 = 2;
         D_16CB88.unk1C = 1;
         D_16CB88.size = 0x258000;
@@ -70,17 +71,17 @@ void func_00114FF0(s32 file, s32 type) {
         }
         D_16CB88.height = 0xF0;
         D_16CB88.unk10 = 4;
-        D_16CB88.workSize = ((s32 (*)(Params00114FF0 *)) *(s32 *)0x101514)(&D_16CB88);
+        D_16CB88.workSize = ((s32 (*)(Params00114FF0 *)) *(s32 *)func_002564F0_2Slot)(&D_16CB88);
         D_16CB88.buffer = func_0010F410(D_16CB88.workSize);
-        D_00161898 = ((Player00114E50 *(*)(Params00114FF0 *)) *(s32 *)0x10151C)(&D_16CB88);
+        D_00161898 = ((Player00114E50 *(*)(Params00114FF0 *)) *(s32 *)func_00256558_2Slot)(&D_16CB88);
         if (D_00161898 == 0) {
             while (1) {
             }
         }
-        ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015A8)(D_00161898, 0);
-        ((void (*)(void (*)(void), Player00114E50 **)) *(s32 *)0x101520)(func_00114F88, &D_00161898);
+        ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256A70_2Slot)(D_00161898, 0);
+        ((void (*)(void (*)(void), Player00114E50 **)) *(s32 *)func_00256750_2Slot)(func_00114F88, &D_00161898);
         D_00161898->funcs->setLoop(D_00161898, 1);
-        ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015F4)(D_00161898, 0);
+        ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256BB0Slot)(D_00161898, 0);
         D_00161898->funcs->start(D_00161898, file);
     }
 }
@@ -129,9 +130,9 @@ extern void func_00114D80(void);
 extern void func_00114E50(void);
 extern void func_0010E350(s32, s32);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 #define CORNER(n, px, py) \
-    ((void (*)(Player00114E50 *, s32, f32, f32, f32)) *(s32 *)0x1015EC)(D_00161898, n, px, py, D_16CBB0.scale)
+    ((void (*)(Player00114E50 *, s32, f32, f32, f32)) *(s32 *)func_00256BA0_2Slot)(D_00161898, n, px, py, D_16CBB0.scale)
 
 /* The debug menu's movie player. */
 void func_001151D0(void) {
@@ -209,8 +210,8 @@ void func_001151D0(void) {
             break;
         }
         if (D_00161898 != 0) {
-            ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015B8)(D_00161898, D_16CBB0.unk0);
-            ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015BC)(D_00161898, D_16CBB0.unk4);
+            ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256A90Slot)(D_00161898, D_16CBB0.unk0);
+            ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256AB8Slot)(D_00161898, D_16CBB0.unk4);
             CORNER(0, D_16CBB0.x, D_16CBB0.y);
             CORNER(1, D_16CBB0.x + D_16CBB0.width, D_16CBB0.y);
             CORNER(2, D_16CBB0.x, D_16CBB0.y + D_16CBB0.height);
@@ -240,8 +241,8 @@ void func_001151D0(void) {
     if (D_00161894 == 0) {
         PRINT(0x30009, D_00167430);
     } else {
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x30009, D_00167450);
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000A, D_00167468, D_00164B30, D_00167410[D_00164B30].file);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, D_00167450);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, D_00167468, D_00164B30, D_00167410[D_00164B30].file);
         PRINT(0x3000B, D_00167478, D_16CBB0.unk0);
         PRINT(0x3000C, D_00167488, D_16CBB0.unk4);
         PRINT(0x3000D, D_00167498, D_16CBB0.x);
@@ -255,12 +256,12 @@ void func_001151D0(void) {
         if (D_00165C40 > 0 && status == 2) {
             if (++D_00165C40 >= 16) {
                 D_00161898->funcs->setLoop(D_00161898, 0);
-                ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015B8)(D_00161898, D_16CBB0.unk0);
-                ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015BC)(D_00161898, D_16CBB0.unk4);
-                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)0x1015C8)(D_00161898, D_16CBB0.x, D_16CBB0.y);
-                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)0x1015CC)(D_00161898, D_16CBB0.width, D_16CBB0.height);
-                ((void (*)(Player00114E50 *, f32)) *(s32 *)0x1015D0)(D_00161898, D_16CBB0.scale);
-                ((void (*)(Player00114E50 *, s32)) *(s32 *)0x1015F4)(D_00161898, 1);
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256A90Slot)(D_00161898, D_16CBB0.unk0);
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256AB8Slot)(D_00161898, D_16CBB0.unk4);
+                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)func_00256B00Slot)(D_00161898, D_16CBB0.x, D_16CBB0.y);
+                ((void (*)(Player00114E50 *, f32, f32)) *(s32 *)func_00256B08Slot)(D_00161898, D_16CBB0.width, D_16CBB0.height);
+                ((void (*)(Player00114E50 *, f32)) *(s32 *)func_00256B10Slot)(D_00161898, D_16CBB0.scale);
+                ((void (*)(Player00114E50 *, s32)) *(s32 *)func_00256BB0Slot)(D_00161898, 1);
                 D_00165C40 = 0;
             }
         }

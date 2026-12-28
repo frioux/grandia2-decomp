@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     /* 0x00 */ s16 number;
@@ -63,16 +64,6 @@ void func_0021A470(s32 count);
 DebugLight *FldPointLightGet(s32 index);
 f32 fabsf(f32 x);
 
-#define AbsInt (*(s32 (**)(s32))0x101900)
-#define ASin (*(f32 (**)(f32))0x101908)
-#define Sin (*(f32 (**)(s32))0x100A44)
-#define Cos (*(f32 (**)(s32))0x100598)
-#define Tan (*(f32 (**)(s32))0x100A60)
-#define Sqrt (*(f32 (**)(f32))0x100A4C)
-#define SetAmbient (*(void (**)(f32, f32, f32))0x103384)
-#define SetFogMode (*(void (**)(s32))0x10335C)
-#define SetFogColour (*(void (**)(f32, f32, f32))0x103388)
-#define SetFogDensity (*(void (**)(f32))0x103360)
 #define RADIANS_TO_ANGLE(a) ((s32)((a) * 65536.0 / 6.283184))
 #define ANGLE(a) ((a) * 360.0 / 65536.0)
 
@@ -93,7 +84,7 @@ void DebugLightPage(void) {
         f32 mx = -x;
         f32 z = -D_0024596C->dz;
 
-        if (AbsInt(y) > 0.999999f) {
+        if (abs(y) > 0.999999f) {
             D_00245960 = 0x4000;
             D_00245964 = 0;
         } else {
@@ -105,13 +96,13 @@ void DebugLightPage(void) {
             v[1].w = 0.0f;
             scale = func_00214870(VuVecDot(&v[1], &v[1]));
             if (z < 0.0f) {
-                D_00245964 = RADIANS_TO_ANGLE(ASin(x * scale));
+                D_00245964 = RADIANS_TO_ANGLE(asinf(x * scale));
             } else if (mx < 0.0f) {
-                D_00245964 = 0x8000 - RADIANS_TO_ANGLE(ASin(x * scale));
+                D_00245964 = 0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
             } else {
-                D_00245964 = -0x8000 - RADIANS_TO_ANGLE(ASin(x * scale));
+                D_00245964 = -0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
             }
-            D_00245960 = RADIANS_TO_ANGLE(ASin(y));
+            D_00245960 = RADIANS_TO_ANGLE(asinf(y));
         }
     }
     if (gFieldPad->held & 0x200) {
@@ -176,13 +167,13 @@ void DebugLightPage(void) {
                     v[1].w = 0.0f;
                     scale = func_00214870(VuVecDot(&v[1], &v[1]));
                     if (z < 0.0f) {
-                        D_00245964 = RADIANS_TO_ANGLE(ASin(x * scale));
+                        D_00245964 = RADIANS_TO_ANGLE(asinf(x * scale));
                     } else if (mx < 0.0f) {
-                        D_00245964 = 0x8000 - RADIANS_TO_ANGLE(ASin(x * scale));
+                        D_00245964 = 0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
                     } else {
-                        D_00245964 = -0x8000 - RADIANS_TO_ANGLE(ASin(x * scale));
+                        D_00245964 = -0x8000 - RADIANS_TO_ANGLE(asinf(x * scale));
                     }
-                    D_00245960 = RADIANS_TO_ANGLE(ASin(y));
+                    D_00245960 = RADIANS_TO_ANGLE(asinf(y));
                 }
             }
             break;
@@ -438,61 +429,61 @@ void DebugLightPage(void) {
             y = -1.0f;
             z = 0.0f;
         } else {
-            x = Sin(D_00245964) * Cos(D_00245960);
-            z = Cos(D_00245964) * Cos(D_00245960);
-            y = -Tan(D_00245960) * Sqrt(x * x + z * z);
+            x = njSin(D_00245964) * njCos(D_00245960);
+            z = njCos(D_00245964) * njCos(D_00245960);
+            y = -njTan(D_00245960) * njSqrt(x * x + z * z);
         }
         D_0024596C->dx = x;
         D_0024596C->dy = y;
         D_0024596C->dz = z;
     }
-    SetAmbient(D_00236698, D_0023669C, D_002366A0);
-    SetFogMode(D_002366B0);
-    SetFogColour(D_002366A4, D_002366A8, D_002366AC);
-    SetFogDensity(D_002366B4);
+    func_0025E018(D_00236698, D_0023669C, D_002366A0);
+    func_0025DD60(D_002366B0);
+    func_0025E030(D_002366A4, D_002366A8, D_002366AC);
+    func_0025DD80(D_002366B4);
     func_00218380(D_00236698, D_0023669C, D_002366A0);
     func_00218330(D_002366A4, D_002366A8, D_002366AC);
     if (D_00236690 < 0x15) {
-        DebugPuts((D_00236690 + 4) | 0x10000, STR_0023CF60);
+        njPrintC((D_00236690 + 4) | 0x10000, STR_0023CF60);
     } else {
-        DebugPuts((D_00236690 - 0x10) | 0x160000, STR_0023CF60);
+        njPrintC((D_00236690 - 0x10) | 0x160000, STR_0023CF60);
     }
-    DebugPuts(0xA0002, STR_0023CF68);
-    DebugPrintf(0x20004, STR_0023CF70, func_0021A460());
-    DebugPrintf(0x20005, STR_0023CF80, D_00236694);
-    DebugPrintf(0xF0005, STR_0023CF90, D_0024596C->number);
+    njPrintC(0xA0002, STR_0023CF68);
+    njPrint(0x20004, STR_0023CF70, func_0021A460());
+    njPrint(0x20005, STR_0023CF80, D_00236694);
+    njPrint(0xF0005, STR_0023CF90, D_0024596C->number);
     for (i = 0; i < 8; i++) {
         if (D_00236660[i].value == D_0024596C->kind) {
             name = D_00236660[i].name;
             break;
         }
     }
-    DebugPrintf(0x20006, STR_0023CFA0, name);
-    DebugPrintf(0x20007, STR_0023CFB0, D_00236688[D_0024596C->flags & 1]);
-    DebugPrintf(0x20008, STR_0023CFC0, D_00236688[D_0024596C->specular > 0.0f]);
-    DebugPrintf(0x20009, STR_0023CFD0, ANGLE(D_00245960));
-    DebugPrintf(0x2000A, STR_0023CFE0, ANGLE(D_00245964));
-    DebugPrintf(0x2000B, STR_0023CFF0, D_0024596C->px);
-    DebugPrintf(0x2000C, STR_0023D000, D_0024596C->py);
-    DebugPrintf(0x2000D, STR_0023D010, D_0024596C->pz);
-    DebugPrintf(0x2000E, STR_0023D020, D_0024596C->diffuse);
-    DebugPrintf(0x2000F, STR_0023D038, D_0024596C->specular);
-    DebugPrintf(0x20010, STR_0023D050, D_0024596C->ambient);
-    DebugPrintf(0x20011, STR_0023D068, D_0024596C->red);
-    DebugPrintf(0x20012, STR_0023D080, D_0024596C->green);
-    DebugPrintf(0x20013, STR_0023D098, D_0024596C->blue);
-    DebugPrintf(0x20014, STR_0023D0B0, D_0024596C->inner);
-    DebugPrintf(0x20015, STR_0023D0C8, D_0024596C->outer);
-    DebugPrintf(0x20016, STR_0023D0E0, D_0024596C->near);
-    DebugPrintf(0x20017, STR_0023D0F8, D_0024596C->far);
-    DebugPrintf(0x170009, STR_0023D110, D_00239824);
-    DebugPrintf(0x17000E, STR_0023D120, D_002366B4);
-    DebugPuts(0x170010, STR_0023D138);
-    DebugPrintf(0x170011, STR_0023D148, D_002366A4);
-    DebugPrintf(0x170012, STR_0023D160, D_002366A8);
-    DebugPrintf(0x170013, STR_0023D178, D_002366AC);
-    DebugPrintf(0x170014, STR_0023D190, D_002366B0);
-    DebugPrintf(0x170015, STR_0023D1A0, D_00236698);
-    DebugPrintf(0x170016, STR_0023D1B8, D_0023669C);
-    DebugPrintf(0x170017, STR_0023D1D0, D_002366A0);
+    njPrint(0x20006, STR_0023CFA0, name);
+    njPrint(0x20007, STR_0023CFB0, D_00236688[D_0024596C->flags & 1]);
+    njPrint(0x20008, STR_0023CFC0, D_00236688[D_0024596C->specular > 0.0f]);
+    njPrint(0x20009, STR_0023CFD0, ANGLE(D_00245960));
+    njPrint(0x2000A, STR_0023CFE0, ANGLE(D_00245964));
+    njPrint(0x2000B, STR_0023CFF0, D_0024596C->px);
+    njPrint(0x2000C, STR_0023D000, D_0024596C->py);
+    njPrint(0x2000D, STR_0023D010, D_0024596C->pz);
+    njPrint(0x2000E, STR_0023D020, D_0024596C->diffuse);
+    njPrint(0x2000F, STR_0023D038, D_0024596C->specular);
+    njPrint(0x20010, STR_0023D050, D_0024596C->ambient);
+    njPrint(0x20011, STR_0023D068, D_0024596C->red);
+    njPrint(0x20012, STR_0023D080, D_0024596C->green);
+    njPrint(0x20013, STR_0023D098, D_0024596C->blue);
+    njPrint(0x20014, STR_0023D0B0, D_0024596C->inner);
+    njPrint(0x20015, STR_0023D0C8, D_0024596C->outer);
+    njPrint(0x20016, STR_0023D0E0, D_0024596C->near);
+    njPrint(0x20017, STR_0023D0F8, D_0024596C->far);
+    njPrint(0x170009, STR_0023D110, D_00239824);
+    njPrint(0x17000E, STR_0023D120, D_002366B4);
+    njPrintC(0x170010, STR_0023D138);
+    njPrint(0x170011, STR_0023D148, D_002366A4);
+    njPrint(0x170012, STR_0023D160, D_002366A8);
+    njPrint(0x170013, STR_0023D178, D_002366AC);
+    njPrint(0x170014, STR_0023D190, D_002366B0);
+    njPrint(0x170015, STR_0023D1A0, D_00236698);
+    njPrint(0x170016, STR_0023D1B8, D_0023669C);
+    njPrint(0x170017, STR_0023D1D0, D_002366A0);
 }

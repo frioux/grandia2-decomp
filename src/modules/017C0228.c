@@ -1,12 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001008AC[];
-extern u8 D_0010805C[];
-extern u8 D_0010806C[];
-extern u8 D_00108100[];
-extern u8 D_001081E8[];
 extern u8 D_001082F8[];
 extern s32 func_017C0058(s32, s32);
 extern s32 func_017C0778();
@@ -25,13 +21,13 @@ void func_017C0228(s32 a0) {
         M(s32, v8, 0x4) = 0;
         M(s32, a0, 0x24) = func_017C0778;
         M(s32, a0, 0xc) = 0;
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(2, 128, M(s32, a0, 0x18), 0);
+        CameraStart(2, 128, M(s32, a0, 0x18), 0);
         M(s32, a0, 0x8)++;
     case 1:
     case 2:
         func_017C0058(a0, v8);
         if (M(s32, a0, 0xc) == 64) {
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 120, vC, func_017C0948);
+            CameraStart(0, 120, vC, func_017C0948);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }
@@ -47,7 +43,7 @@ void func_017C0228(s32 a0) {
         M(s32, a0, 0x8)++;
     case 4:
         M(s32, M(s32, v8, 0x8), 0x18) = ((M(s32, M(s32, v8, 0x8), 0x18)) + 0x200);
-        (*(s32 (**)(s32, s32, s32))D_001081E8)(M(s32, v8, 0x8), 4, -2);
+        func_00117C88(M(s32, v8, 0x8), 4, -2);
         if (M(s32, a0, 0xc) < 32) {
             if (M(f32, v8, 0x4) < 1.0f) {
                 M(f32, v8, 0x4) = (M(f32, v8, 0x4) + 0.05f);
@@ -64,7 +60,7 @@ void func_017C0228(s32 a0) {
                 M(s32, M(s32, a0, 0x18), 0x50)++;
                 M(s32, M(s32, a0, 0x18), 0x54) = 0;
             } else if (M(s32, a0, 0xc) == 223) {
-                (*(s32 (**)(s32, s32))D_0010806C)(M(s32, a0, 0x18), 0);
+                func_0011DEB0(M(s32, a0, 0x18), 0);
             }
         } else if (M(s32, a0, 0xc) < 0x100) {
             if (0.0f < M(f32, v8, 0x4)) {
@@ -77,15 +73,15 @@ void func_017C0228(s32 a0) {
         }
         break;
     case 5:
-        (*(s32 (**)(s32))D_001008AC)(M(s32, v8, 0xc));
-        (*(s32 (**)(s32))D_00108100)(M(s32, v8, 0xc));
-        (*(s32 (**)(s32))D_00108100)(M(s32, v8, 0x8));
-        (*(s32 (**)(s32))D_00108100)(M(s32, a0, 0x14));
+        njReleaseTexture(M(s32, v8, 0xc));
+        BattleFree(M(s32, v8, 0xc));
+        BattleFree(M(s32, v8, 0x8));
+        BattleFree(M(s32, a0, 0x14));
         *(s32 *)a0 = 0;
         M(s32, a0, 0x24) = 0;
         M(s32, M(s32, a0, 0x18), 0x50)++;
         M(s32, M(s32, a0, 0x18), 0x54) = 0;
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(1, 64, 0, 0);
+        CameraStart(1, 64, 0, 0);
         break;
     }
 }

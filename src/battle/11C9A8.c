@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern void func_0011A2C8(void *, s32);
 extern void func_0012F5B8(s32, f32);
@@ -87,9 +88,9 @@ void func_0011CB08(Reaction0011CB08 *hit) {
     Unit0011CB08 *unit = (Unit0011CB08 *)hit->unit;
     f32 at[3];
 
-    at[0] = unit->x + unit->radius * 0.5f * (*(f32 (**)(s32))0x100A44)(hit->facing);
+    at[0] = unit->x + unit->radius * 0.5f * njSin(hit->facing);
     at[1] = UnitPartPosition(unit->id, 1)[1];
-    at[2] = unit->z + unit->radius * 0.5f * (*(f32 (**)(s32))0x100598)(hit->facing);
+    at[2] = unit->z + unit->radius * 0.5f * njCos(hit->facing);
     if (hit->flags & 0x400) {
         func_0011F6F0(3, unit->id, at, hit->facing);
         func_001205C0(8, at, hit->facing);

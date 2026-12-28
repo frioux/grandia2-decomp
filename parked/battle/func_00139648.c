@@ -28,9 +28,9 @@ extern Actor D_00161B18[];
 extern volatile s32 D_00164EC8;
 extern s32 func_00159610(Actor *actor, s32 kind, s32 flags);
 extern Targets *D_001703A0;
-extern f32 (*D_00100A4C)(f32);
+extern f32 (*njSqrtSlot)(f32);
 extern Targets *D_001703A0;
-extern f32 (*D_00100A4C)(f32);
+extern f32 (*njSqrtSlot)(f32);
 
 void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
     Actor *new_var;
@@ -152,7 +152,7 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             for (i = 0; i < D_001703A0->count; i++, list++) {
                 f32 x = new_var[*list].position.x - D_001703A0->actor->position.x;
                 f32 z = D_00161B18[*list].position.z - D_001703A0->actor->position.z;
-                f32 distance = D_00100A4C((x * x) + (z * z));
+                f32 distance = njSqrtSlot((x * x) + (z * z));
                 if (distance < best) {
                     best = distance;
                     D_001703A0->cursor = i;

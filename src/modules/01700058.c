@@ -1,15 +1,12 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00101970[];
-extern u8 D_00108118[];
-extern u8 D_0010811C[];
-extern u8 D_0010818C[];
-extern u8 D_001082E4[];
-extern u8 D_001082EC[];
+extern u8 gItemsPtr[];
+extern u8 gPartyMovesPtr[];
 extern u8 D_001082F8[];
 extern u8 D_00108338[];
 extern u8 D_01702430[];
@@ -21,12 +18,12 @@ void func_01700058(s32 a0, s32 a1) {
     s32 v10;
     s32 v14;
     f32 v18;
-    (*(s32 (**)(s32, s32, s32))D_0010818C)(a1, 0x3cdf, 0);
+    func_0010C048(a1, 0x3cdf, 0);
     if (*(s32 *)(M(s32, a0, 0x18)) < 4) {
         if (M(s32, M(s32, a0, 0x18), 0x48) == 163) {
-            v8 = M(s8, ((*(s32 *)(*(s32 *)D_001082E4)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)D_001082E4)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
+            v8 = M(s8, ((*(s32 *)(*(s32 *)gItemsPtr)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)gItemsPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
         } else {
-            v8 = M(s8, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)D_001082EC)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x17);
+            v8 = M(s8, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)gPartyMovesPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x17);
         }
     } else {
         vC = M(s32, M(s32, a0, 0x18), 0x120);
@@ -67,12 +64,12 @@ void func_01700058(s32 a0, s32 a1) {
     while (v8 < M(s32, a1, 0x160)) {
         *(s32 *)v10 = *(s32 *)(((struct { u8 pad[0x130]; struct { s32 a; } e[1]; } *)a1)->e[v8].a);
         M(s32, v10, 0x4) = 1;
-        M(s32, v10, 0x8) = ((s32)(((f32)((M(s32, a1, 0x160)) * 15)) * (((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f)));
-        M(s32, v10, 0xc) = ((s32)((((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f) * 65536.0f));
+        M(s32, v10, 0x8) = ((s32)(((f32)((M(s32, a1, 0x160)) * 15)) * (((f32)syRand()) / 32768.0f)));
+        M(s32, v10, 0xc) = ((s32)((((f32)syRand()) / 32768.0f) * 65536.0f));
         M(Block12, v10, 16) = M(Block12, ((struct { u8 pad[0x130]; struct { s32 a; } e[1]; } *)a1)->e[v8].a, 128);
-        v18 = (*(f32 (**)(s32))D_00108118)(*(s32 *)v10);
+        v18 = func_00118688(*(s32 *)v10);
         M(f32, v10, 0x14) = (v18 + 5e+01f);
-        M(f32, v10, 0x1c) = ((M(f32, ((struct { u8 pad[0x130]; struct { s32 a; } e[1]; } *)a1)->e[v8].a, 0x70) + (v18 - (*(f32 (**)(s32))D_0010811C)(*(s32 *)v10))) * 0.5f);
+        M(f32, v10, 0x1c) = ((M(f32, ((struct { u8 pad[0x130]; struct { s32 a; } e[1]; } *)a1)->e[v8].a, 0x70) + (v18 - func_00118738(*(s32 *)v10))) * 0.5f);
         M(f32, v10, 0x20) = 1.0f;
         M(s32, v10, 0x24) = -1;
         M(s32, v10, 0x28) = -1;

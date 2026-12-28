@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct OccEntry {
     s16 timer;
@@ -173,9 +174,9 @@ void func_001EAD90(OccEntry *o) {
                 SwNear *h = func_0019C2C0(s->id + i);
                 if (h != 0) {
                     h->flags = (s16)h->flags & ~1;
-                    (*(s32 (**)(s32, s8 *))0x10222C)(h->id, (s8 *)v0);
+                    (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->id, (s8 *)v0);
                     if (((s8 *)v0)[0] == 3) {
-                        (*(void (**)(s32))0x102240)(h->id);
+                        sdStop(h->id);
                     }
                 }
             }
@@ -557,9 +558,9 @@ void func_001EAD90(OccEntry *o) {
                 if (h != 0) {
                     if (h->flags & 1) {
                         h->flags = (s16)h->flags & ~1;
-                        (*(s32 (**)(s32, s8 *))0x10222C)(h->id, (s8 *)v4);
+                        (*(s32 (**)(s32, s8 *))sdGetStatusSlot)(h->id, (s8 *)v4);
                         if (((s8 *)v4)[0] == 3) {
-                            (*(void (**)(s32))0x102240)(h->id);
+                            sdStop(h->id);
                         }
                     } else {
                         h->flags |= 1;

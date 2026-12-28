@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern f32 *mapSplineStepLengths;
 
@@ -28,7 +29,7 @@ void MapSplineStepLengths(s32 h, f32 **y, s32 n, f32 **m) {
         dx = x - px;
         dy = yy - py;
         dz = z - pz;
-        d = (*(f32 (**)(f32))0x101994)(dx * dx + dy * dy + dz * dz);
+        d = sqrtf(dx * dx + dy * dy + dz * dz);
         mapSplineStepLengths[i] = d;
         px = x;
         py = yy;

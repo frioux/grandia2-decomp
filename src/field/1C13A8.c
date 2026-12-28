@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "field_shop.h"
+#include "slots.h"
 
 typedef struct {
     void *addr;
@@ -13,9 +14,9 @@ struct NJS_TEXLIST {
     u32 count;
 };
 
-#define njSetTexturePath (*(void (**)(void *, void *, s32, s32, s32))0x100A18)
-#define njSetTextureName (*(void (**)(TexName *, void *, u32, u32))0x100A20)
-#define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)
+#define njSetTexturePath (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)
+#define njSetTextureNameFn (*(void (**)(TexName *, void *, u32, u32))njSetTextureNameSlot)
+#define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
 
 extern void *FieldHeapAlloc(s32 size);
 extern void func_001A08A8(void *file, s32 offset, s32 size);
@@ -51,19 +52,19 @@ s32 func_001C13A8(void) {
         func_001A08A8(D_00236E78, 0, 0x20000);
         for (i = 0; i < 2; i++) {
             njSetTexturePath(D_00236E84 + i * 0x2C, D_00236E78, 0x8902, 0x200, 0x20);
-            njSetTextureName(&D_00239B70[i], D_00236E84 + i * 0x2C, 0x89100000 + i, 0x40800000);
+            njSetTextureNameFn(&D_00239B70[i], D_00236E84 + i * 0x2C, 0x89100000 + i, 0x40800000);
         }
         for (i = 0; i < 10; i++) {
             njSetTexturePath(D_00236E84 + (i + 2) * 0x2C, D_00236E78, 0x8902, 0x100, 0x20);
-            njSetTextureName(&D_00239B70[i + 2], D_00236E84 + (i + 2) * 0x2C, 0x89100002 + i, 0x40800000);
+            njSetTextureNameFn(&D_00239B70[i + 2], D_00236E84 + (i + 2) * 0x2C, 0x89100002 + i, 0x40800000);
         }
         for (i = 0; i < 9; i++) {
             njSetTexturePath(D_00236E84 + (i + 12) * 0x2C, D_00236E78, 0x8902, 0x80, 0x20);
-            njSetTextureName(&D_00239B70[i + 12], D_00236E84 + (i + 12) * 0x2C, 0x8910000C + i, 0x40800000);
+            njSetTextureNameFn(&D_00239B70[i + 12], D_00236E84 + (i + 12) * 0x2C, 0x8910000C + i, 0x40800000);
         }
         for (i = 0; i < 7; i++) {
             njSetTexturePath(D_00236E84 + (i + 21) * 0x2C, D_00236E78, 0x8902, 0x40, 0x20);
-            njSetTextureName(&D_00239B70[i + 21], D_00236E84 + (i + 21) * 0x2C, 0x89100015 + i, 0x40800000);
+            njSetTextureNameFn(&D_00239B70[i + 21], D_00236E84 + (i + 21) * 0x2C, 0x89100015 + i, 0x40800000);
         }
         D_002397D8.textures = D_00239B70;
         D_002397D8.count = 0x1C;

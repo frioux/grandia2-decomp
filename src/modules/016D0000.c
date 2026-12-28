@@ -1,12 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100A4C[];
-extern u8 D_001080FC[];
-extern u8 D_00108118[];
-extern u8 D_001082E4[];
-extern u8 D_001082EC[];
+extern u8 gItemsPtr[];
+extern u8 gPartyMovesPtr[];
 extern u8 D_001082F8[];
 extern u8 D_00108338[];
 extern s32 func_016D0910();
@@ -22,7 +20,7 @@ s32 func_016D0000(s32 a0) {
     f32 v20;
     f32 v24;
     f32 v28;
-    M(s32, a0, 0x14) = (*(s32 (**)(s32))D_001080FC)(0x5d64);
+    M(s32, a0, 0x14) = func_0010F410(0x5d64);
     v4 = M(s32, a0, 0x14);
     v8 = 0;
     while (v8 < 12) {
@@ -56,9 +54,9 @@ s32 func_016D0000(s32 a0) {
     M(s32, v4, 0x5780) = 0;
     if (*(s32 *)(M(s32, a0, 0x18)) < 4) {
         if (M(s32, M(s32, a0, 0x18), 0x48) == 163) {
-            v10 = M(s8, ((*(s32 *)(*(s32 *)D_001082E4)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)D_001082E4)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
+            v10 = M(s8, ((*(s32 *)(*(s32 *)gItemsPtr)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)gItemsPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
         } else {
-            v10 = M(s8, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)D_001082EC)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x17);
+            v10 = M(s8, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)gPartyMovesPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x17);
         }
     } else {
         vC = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, M(s32, a0, 0x18), 0x120)))->e[M(s32, M(s32, a0, 0x18), 0x74)]);
@@ -87,7 +85,7 @@ s32 func_016D0000(s32 a0) {
             if (v20 < M(f32, v10, 0x88)) {
                 v20 = M(f32, v10, 0x88);
             }
-            v28 = (*(f32 (**)(s32))D_00108118)(vC);
+            v28 = func_00118688(vC);
             if (v24 < v28) {
                 v24 = v28;
             }
@@ -103,7 +101,7 @@ s32 func_016D0000(s32 a0) {
     vC = 0;
     while (vC < 12) {
         if (((struct { u8 pad[24]; struct { s32 a; } e[1]; } *)v4)->e[vC].a >= 0) {
-            v24 = (*(f32 (**)(f32))D_00100A4C)((((M(f32, v10, 0x80) - M(f32, v4, 0x4)) * (M(f32, v10, 0x80) - M(f32, v4, 0x4))) + ((M(f32, v10, 0x88) - M(f32, v4, 0xc)) * (M(f32, v10, 0x88) - M(f32, v4, 0xc)))));
+            v24 = njSqrt((((M(f32, v10, 0x80) - M(f32, v4, 0x4)) * (M(f32, v10, 0x80) - M(f32, v4, 0x4))) + ((M(f32, v10, 0x88) - M(f32, v4, 0xc)) * (M(f32, v10, 0x88) - M(f32, v4, 0xc)))));
             if (v24 > v28) {
                 v28 = v24;
             }

@@ -2,6 +2,7 @@
  * after the flag test and keeps the x store ahead of the modulus. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -40,7 +41,7 @@ void func_0019AC58(Screen *screen) {
             } else {
                 sprite.p.x = pose->position.x + 16.0f;
             }
-            sprite.p.y = pose->position.y + 200.0f + (*(f32 (**)(f32))0x100930)(
+            sprite.p.y = pose->position.y + 200.0f + njRoundOff(
                                                               fabsf((f32)((D_00239814 % 72) / 3) - 12.0f));
             sprite.p.z = pose->position.z;
         }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s8 *D_0018C9BC;
 
@@ -33,7 +34,7 @@ void func_0019C3A8(void) {
     for (i = 0; i < D_00237238.slotCount; i++) {
         SoundSlot *slot = &D_00237238.slots[i];
 
-        if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) == 0 && status.state == 0 && !(slot->unk1 & 1)) {
+        if ((*(s32 (**)(s32, SoundStatus *))sdGetStatusSlot)(i, &status) == 0 && status.state == 0 && !(slot->unk1 & 1)) {
             slot->used = 0;
             slot->sound = 0;
         }

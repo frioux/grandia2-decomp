@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s16 key;
@@ -195,18 +196,18 @@ s32 func_0019C648(void) {
     if (file != 0) {
         s16 *data;
         Request r;
-        (*((void (**)(s32, s32 *)) 0x100354))(file, &size);
-        (*((s32 (**)(s32, s32 *)) 0x100350))(file, &sectors);
-        data = (*((s16 *(**)(s32)) 0x1017A8))(sectors << 11);
+        func_00254F70(file, &size);
+        func_00254F60(file, &sectors);
+        data = (*((s16 *(**)(s32)) memAllocSlot))(sectors << 11);
         func_00207BD8(file, sectors, data);
-        (*((void (**)(s32)) 0x100308))(file);
+        func_00254D90(file);
         r.sound = *data;
         r.unk0 = 0;
         r.source.data = data; /* through a union, or the stores come out in another order */
         r.unkC = 0;
         ((void (*)(Request *)) (*((s32 *) 0x102248)))(&r);
-        (*((void (**)(void)) 0x102250))();
-        (*((void (**)(s16 *)) 0x101798))(data);
+        sdFlush();
+        (*((void (**)(s16 *)) memFreeSlot))(data);
     }
     for (i = 0; i < 4; i++) {
         u8 *member = func_001CEE38(i);

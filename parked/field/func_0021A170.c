@@ -1,5 +1,6 @@
 /* score 295 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct S21A170Node {
     u8 pad0[2];
@@ -32,33 +33,33 @@ void func_0021A170(void) {
     f32 scale;
     s32 lit;
     s32 i;
-    (*((void (**)(s32, s32)) 0x10338C))(0, 0);
+    func_0025E048(0, 0);
     scene = D_0024945C;
     lit = scene[0x53] & 1;
     scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
-    (*((void (**)(s32, f32, f32, f32)) 0x10336C))(1, scale * (*((f32 *) (scene + 0x78))), scale * (*((f32 *) (scene + 0x7C))), scale * (*((f32 *) (scene + 0x7C))));
+    func_0025DDC0(1, scale * (*((f32 *) (scene + 0x78))), scale * (*((f32 *) (scene + 0x7C))), scale * (*((f32 *) (scene + 0x7C))));
     if (D_0023AF1E != 0) {
-        (*((void (**)(s32, s32)) 0x10337C))(1, 1);
-        (*((void (**)(s32, f32)) 0x103380))(1, D_0023AF1E * 0.333f);
-        (*((void (**)(s32, f32)) 0x103368))(1, 1.0f);
-        (*((void (**)(s32)) 0x10335C))(D_0023AF20);
+        func_0025DFA0(1, 1);
+        func_0025DFF8(1, D_0023AF1E * 0.333f);
+        func_0025DDA0(1, 1.0f);
+        func_0025DD60(D_0023AF20);
     } else {
-        (*((void (**)(s32, s32)) 0x10337C))(1, 0);
+        func_0025DFA0(1, 0);
     }
     if (D_0023AF5C != 0) {
         node = D_0023AF5C;
         for (i = 2; i < 5; i++) {
             body = ((S21A170Body *) (D_0024945C + 8)) + node->index;
-            (*((void (**)(s32, s32)) 0x10338C))(i, 1);
-            (*((void (**)(s32, f32, f32, f32)) 0x103374))(i, node->pos[0], node->pos[1], node->pos[2]);
-            (*((void (**)(s32, f32, f32)) 0x103378))(i, body->radius, body->size);
-            (*((void (**)(s32, f32, f32, f32)) 0x10336C))(i, node->strength * node->offset[0], node->strength * node->offset[1], node->strength * node->offset[2]);
+            func_0025E048(i, 1);
+            func_0025DF40(i, node->pos[0], node->pos[1], node->pos[2]);
+            func_0025DF70(i, body->radius, body->size);
+            func_0025DDC0(i, node->strength * node->offset[0], node->strength * node->offset[1], node->strength * node->offset[2]);
             if (D_0023AF1E != 0) {
-                (*((void (**)(s32, s32)) 0x10337C))(i, 1);
-                (*((void (**)(s32, f32)) 0x103380))(i, D_0023AF1E * 0.333f);
-                (*((void (**)(s32)) 0x10335C))(D_0023AF20);
+                func_0025DFA0(i, 1);
+                func_0025DFF8(i, D_0023AF1E * 0.333f);
+                func_0025DD60(D_0023AF20);
             } else {
-                (*((void (**)(s32, s32)) 0x10337C))(i, 0);
+                func_0025DFA0(i, 0);
             }
             node = node->next;
             if (node == 0) {
@@ -66,12 +67,12 @@ void func_0021A170(void) {
             }
         }
     }
-    (*((s32 (**)(void)) 0x10087C))();
-    (*((void (**)(s32)) 0x100A98))(0);
-    (*((void (**)(s32, s32)) 0x10338C))(1, 0);
-    (*((void (**)(void)) 0x103370))();
-    (*((s32 (**)(void)) 0x10080C))();
+    njPushMatrixEx();
+    njUnitMatrix(0);
+    func_0025E048(1, 0);
+    func_0025DE00();
+    (*((s32 (**)(void)) njPopMatrixExSlot))();
     if (lit != 0) {
-        (*((void (**)(s32, s32)) 0x10338C))(1, 1);
+        func_0025E048(1, 1);
     }
 }

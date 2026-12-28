@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[0x18];
@@ -111,14 +112,14 @@ void func_001CBF68(Args1CBF68 *args) {
         func_00217190(o->model);
         if (o->flags & 8) {
             Chr1CBF68 *t;
-            (*((void (**)(s32)) 0x100594))(0x2400);
+            njControl3D(0x2400);
             t = func_001CEE38(0);
             {
                 s32 f = *(s16 *)&t->flags;
 
                 func_0021BA88(o->model, (f & 0x800) && (o->flags & 4) ? 0 : 1, 40.0f);
             }
-            (*((void (**)(s32)) 0x100594))(0);
+            njControl3D(0);
         }
     }
     o = func_0020D248(9);

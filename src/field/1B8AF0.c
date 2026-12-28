@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x14];
@@ -18,7 +19,7 @@ extern s32 D_002373E4;
 void func_001B8AF0(void) {
     D_002378B8->x -= 1.0f;
     D_002378B8->y -= 1.0f;
-    (*(void (**)(Sprite *))0x100608)(D_002378B8);
+    func_00258A78(D_002378B8);
 }
 
 void func_001B8B40(void) {

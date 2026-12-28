@@ -1,5 +1,6 @@
 /* Parked: score 2785. Loads a battle's stage; D_001655C8 is kept in another register and the stack differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 set;
@@ -88,23 +89,23 @@ void func_0012AFA0(void) {
         }
         D_0016D8E8.modelCount = *D_00161878;
         D_0016D8E8.models = func_0010F410((*D_00161878) * 0xC);
-        objects = (*((Object0012AFA0 *(**)(s32)) 0x1017A8))((*D_00161878) * (sizeof(Object0012AFA0)));
+        objects = (*((Object0012AFA0 *(**)(s32)) memAllocSlot))((*D_00161878) * (sizeof(Object0012AFA0)));
         object = objects;
         {
             u8 *model = D_0016D8E8.models;
             for (i = 0; i < D_0016D8E8.modelCount; i++) {
-                (*((s32 (**)(Object0012AFA0 *, u8 *, s32, s32, s32)) 0x100A18))(object, PackEntry(D_00161878, i), 0, 0, 0);
-                found = (*((u32 *(**)(s32 *, s32 *, s32)) 0x100778))(work.first, work.second, object->words[0]);
+                (*((s32 (**)(Object0012AFA0 *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(object, PackEntry(D_00161878, i), 0, 0, 0);
+                found = (*((u32 *(**)(s32 *, s32 *, s32)) func_00259FA8Slot))(work.first, work.second, object->words[0]);
                 if (found != 0) {
                     found[-2] |= 0x8000;
                 }
-                (*((s32 (**)(u8 *, Object0012AFA0 *, s32, s32)) 0x100A20))(model, object, 0, 0x40000000);
+                (*((s32 (**)(u8 *, Object0012AFA0 *, s32, s32)) njSetTextureNameSlot))(model, object, 0, 0x40000000);
                 model += 0xC;
                 object++;
             }
         }
-        (*((s32 (**)(void *)) 0x101798))(objects);
-        (*((s32 (**)(void *)) 0x10077C))(&D_0016D8E8.models);
+        (*((s32 (**)(void *)) memFreeSlot))(objects);
+        (*((s32 (**)(void *)) njLoadTextureSlot))(&D_0016D8E8.models);
     }
     func_0012BB50();
     if (D_00161884 >= 0) {

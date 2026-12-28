@@ -1,5 +1,6 @@
 // Parked: score 50.
 #include "common.h"
+#include "slots.h"
 
 typedef struct PlayerVtbl PlayerVtbl;
 
@@ -40,8 +41,8 @@ void func_00108A38(s32 name, s32 arg1, u8 stereo, u8 mode) {
     f32 width;
     f32 height;
 
-    (*(void (**)(char *, s32))0x103E40)(STR_0010C840, name);
-    (*(void (**)(void *, s32, s32))0x10199C)(&D_0010D0D0, 0, 0x24);
+    (*(void (**)(char *, s32))scePrintfSlot)(STR_0010C840, name);
+    (*(void (**)(void *, s32, s32))memsetSlot)(&D_0010D0D0, 0, 0x24);
     D_0010D0D0.unk20 = arg1;
     if (stereo == 0) {
         D_0010D0D0.type = 1;
@@ -143,21 +144,21 @@ void func_00108A38(s32 name, s32 arg1, u8 stereo, u8 mode) {
         height = 448.0f;
         break;
     }
-    D_0010D0D0.bufferSize = (*(s32 (**)(PlayerParams *))0x101514)(&D_0010D0D0);
-    D_0010D0D0.buffer = (*(void *(**)(s32))0x1017A8)(D_0010D0D0.bufferSize);
+    D_0010D0D0.bufferSize = (*(s32 (**)(PlayerParams *))func_002564F0_2Slot)(&D_0010D0D0);
+    D_0010D0D0.buffer = (*(void *(**)(s32))memAllocSlot)(D_0010D0D0.bufferSize);
     if (D_0010D0D0.buffer == NULL) {
-        (*(void (**)(void))0x101708)();
+        func_0025EE20();
     }
-    D_0010C4E4 = (*(Player *(**)(PlayerParams *))0x10151C)(&D_0010D0D0);
+    D_0010C4E4 = (*(Player *(**)(PlayerParams *))func_00256558_2Slot)(&D_0010D0D0);
     if (D_0010C4E4 == NULL) {
-        (*(void (**)(void))0x101708)();
+        func_0025EE20();
     }
-    (*(void (**)(Player *, s32))0x1015A8)(D_0010C4E4, 0);
-    (*(void (**)(Player *, s32))0x1015B8)(D_0010C4E4, 0xFF);
-    (*(void (**)(Player *, s32))0x1015BC)(D_0010C4E4, 0);
-    (*(void (**)(Player *, f32, f32))0x1015C8)(D_0010C4E4, x, y);
-    (*(void (**)(Player *, f32, f32))0x1015CC)(D_0010C4E4, width, height);
-    (*(void (**)(Player *, f32))0x1015D0)(D_0010C4E4, 1.0f);
+    (*(void (**)(Player *, s32))func_00256A70_2Slot)(D_0010C4E4, 0);
+    (*(void (**)(Player *, s32))func_00256A90Slot)(D_0010C4E4, 0xFF);
+    (*(void (**)(Player *, s32))func_00256AB8Slot)(D_0010C4E4, 0);
+    (*(void (**)(Player *, f32, f32))func_00256B00Slot)(D_0010C4E4, x, y);
+    (*(void (**)(Player *, f32, f32))func_00256B08Slot)(D_0010C4E4, width, height);
+    (*(void (**)(Player *, f32))func_00256B10Slot)(D_0010C4E4, 1.0f);
     D_0010C4E4->vtbl->pause(D_0010C4E4, D_0010C4E0);
     D_0010C4E4->vtbl->open(D_0010C4E4, name);
 }

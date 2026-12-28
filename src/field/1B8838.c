@@ -1,8 +1,8 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
-#define njSetBlendMode (((void (**)(s32, s32))0x100588)[0])
-#define njTextureShading (((void (**)(s32))0x100A68)[0])
+#define njTextureShading (((void (**)(s32))njTextureFilterModeSlot)[0])
 
 extern u16 *evtMsgTileGrid;
 extern NJS_TEXLIST D_002397C0;
@@ -18,8 +18,8 @@ void func_001B8838(void) {
     s32 k;
 
     njTextureShading(0);
-    njSetBlendMode(0, 8);
-    njSetBlendMode(1, 6);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     sprite.tlist = &D_002397C0;
     sprite.tanim = D_00239894;
     sprite.sy = 1.0f;

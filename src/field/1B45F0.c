@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     NJS_TEXANIM anim[12];
@@ -14,7 +15,6 @@ typedef struct {
     s32 current;
 } MenuState;
 
-#define njSetTextureColor (*(void (**)(u32, s32))0x1009E0)
 
 extern MenuAnims D_00240948;
 extern Unused D_00240A38;
@@ -36,7 +36,7 @@ void func_001B45F0(s32 chosen) {
     s32 i;
     s32 j;
 
-    njSetTextureColor(0x89000002, 0);
+    njSetPaletteBankNumG(0x89000002, 0);
     sprite.tlist = &D_002397D0;
     sprite.tanim = anims.anim;
     sprite.ang = 0;
@@ -51,14 +51,14 @@ void func_001B45F0(s32 chosen) {
         for (j = 0; j < 2; j++) {
             for (i = 0; i < 4; i++) {
                 if (current == j * 4 + i && (chosen == 0x11 || chosen == 0x20)) {
-                    njSetTextureColor(0x89000002, 0);
+                    njSetPaletteBankNumG(0x89000002, 0);
                 } else {
-                    njSetTextureColor(0x89000002, 0x20);
+                    njSetPaletteBankNumG(0x89000002, 0x20);
                 }
                 func_001BBCC8(anims.anim, j * 4 + i + 2, window[1].window.x + j * 144, window[1].window.y + i * 32);
             }
         }
-        njSetTextureColor(0x89000002, 0);
+        njSetPaletteBankNumG(0x89000002, 0);
     }
     D_00246818 = chosen;
 }

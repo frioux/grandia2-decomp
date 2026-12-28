@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -60,7 +61,7 @@ void func_001CD188(Obj1CD188 *o) {
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     o->unk5 = 0;
     if (o->mode == 1) {
         if (o->flags & 4) {
@@ -80,7 +81,7 @@ void func_001CD188(Obj1CD188 *o) {
         x = o->velX;
         y = o->velY;
         z = o->velZ;
-        len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+        len = sqrtf(((x * x) + (y * y)) + (z * z));
         if (!(len < 0.01f)) {
             touch = (o->flags >> 10) & 3;
             if (touch & 2) {
@@ -99,8 +100,8 @@ void func_001CD188(Obj1CD188 *o) {
     o->model->pos[0] += o->velX;
     o->model->pos[1] += o->velY;
     o->model->pos[2] += o->velZ;
-    o->speed = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
-    len = (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+    o->speed = sqrtf(((x * x) + (y * y)) + (z * z));
+    len = sqrtf((x * x) + (z * z));
     func_001CCBE0(o, len);
     func_001CCDA0(o);
     func_001CB900(o->model);

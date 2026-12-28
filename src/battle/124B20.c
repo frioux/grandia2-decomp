@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 void func_00124B20(void) {
 }
@@ -18,7 +19,7 @@ void EnvFlareDrawSprite(s32 index, f32 *quad, f32 alpha, f32 step, f32 size) {
     Vec3f place;
     f32 screen[4];
 
-    (*(void (**)(s32, s32))0x1009F4)(index + 1, ((s32)(alpha * 255.0f) << 24) | 0xFFFFFF);
+    (*(void (**)(s32, s32))njSetQuadTextureSlot)(index + 1, ((s32)(alpha * 255.0f) << 24) | 0xFFFFFF);
     place.x = D_001656E8.target.x + (D_00164B50.place.x - D_001656E8.target.x) * step;
     place.y = D_001656E8.target.y + (D_00164B50.place.y - D_001656E8.target.y) * step;
     place.z = D_001656E8.target.z + (D_00164B50.place.z - D_001656E8.target.z) * step;
@@ -27,5 +28,5 @@ void EnvFlareDrawSprite(s32 index, f32 *quad, f32 alpha, f32 step, f32 size) {
     quad[2] = screen[0] + size;
     quad[1] = screen[1] - size;
     quad[3] = screen[1] + size;
-    (*(void (**)(f32 *, f32))0x100600)(quad, -1.0f / (index * 0.01f + -3.2f));
+    (*(void (**)(f32 *, f32))njDrawQuadTextureSlot)(quad, -1.0f / (index * 0.01f + -3.2f));
 }

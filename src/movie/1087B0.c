@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u16 D_0010CB8C;
 extern void func_00108770(s32 arg0, s32 arg1);
@@ -8,8 +9,8 @@ void func_001087B0(void) {
     s32 height = 0x38;
     f32 scale;
 
-    (*(void (**)(s32))0x100958)(0);
-    switch ((*(u32 (**)(void))0x10175C)()) {
+    njSetBorderColor(0);
+    switch (func_0025EF30()) {
     case 1:
         scale = 1.0f;
         height = 1;
@@ -22,15 +23,15 @@ void func_001087B0(void) {
         height = 0x3A;
         break;
     }
-    (*(void (**)(f32, f32))0x100950)(1.0f, scale);
-    (*(void (**)(s32, s32, s32))0x10043C)(height, 5, 2);
+    njSetAspect(1.0f, scale);
+    func_00257068(height, 5, 2);
     if (D_0010CB8C == 0) {
-        (*(void (**)(s32, s32, s32, s32, s32))0x10072C)(0xFFF3CB00, 0, 0x30D40, 0, 0);
-        (*(void (**)(s32, s32, s32))0x100714)(0, 0, 0);
-        (*(void (**)(s32))0x100830)(0xC);
+        njInitVertexBuffer(0xFFF3CB00, 0, 0x30D40, 0, 0);
+        func_00259598(0, 0, 0);
+        (*(void (**)(s32))njPrintSizeSlot)(0xC);
     }
-    (*(void (**)(u32, s32))0x10097C)(0xFFFFFFFFu, 0x602000);
-    (*(void (**)(void *, s32))0x10032C)(func_00108770, 0);
-    (*(void (**)(void *))0x100A3C)(func_00108798);
-    (*(void (**)(s32, s32, s32))0x100954)(0, 0, 0);
+    njSetConstantAttr(0xFFFFFFFFu, 0x602000);
+    (*(void (**)(void *, s32))func_00254E88Slot)(func_00108770, 0);
+    (*(void (**)(void *))njSetVSyncFunctionSlot)(func_00108798);
+    njSetBackColor(0, 0, 0);
 }

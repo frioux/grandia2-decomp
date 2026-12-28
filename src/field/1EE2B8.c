@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct GphPart {
     s32 unk0;
@@ -564,7 +565,7 @@ void OccShakeForwardStart(OccEntry *o) {
     o->timer = 1;
     m = 0;
     for (i = 0; i < 3; i++) {
-        t = (*(s32 (**)(s32))0x101900)(s->amp[i]);
+        t = abs(s->amp[i]);
         if (m < t) {
             m = t;
         }

@@ -1,8 +1,7 @@
 /* Parked: score 1750. The victory screen's steps (experience, money and drops); the two message waits share code differently. */
 #include "common.h"
+#include "slots.h"
 
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
 
 typedef struct {
     s32 state;
@@ -121,13 +120,13 @@ void func_00148470(void) {
         case 2:
             if (win->timer >= 0) {
                 if (win->timer >= 0x20) {
-                    f32 t = 1.0f - COS((win->timer - 0x20) << 9);
+                    f32 t = 1.0f - njCos((win->timer - 0x20) << 9);
 
                     win->unk5C = t * 640.0f + 52.0f;
                     win->unk88 = t * 1280.0f + 192.0f;
                 }
                 {
-                    f32 t = 1.0f - COS(win->timer << 8);
+                    f32 t = 1.0f - njCos(win->timer << 8);
 
                     win->unk10 = t * 1280.0f + 48.0f;
                     win->unk14 = t * 2048.0f + 48.0f;
@@ -145,12 +144,12 @@ void func_00148470(void) {
         case 3:
             if (win->timer >= 0) {
                 {
-                    f32 t = 1.0f - SIN(win->timer << 9);
+                    f32 t = 1.0f - njSin(win->timer << 9);
 
                     win->unk84 = win->unk14 = 48.0f - t * 1024.0f;
                 }
                 {
-                    f32 t = 1.0f - COS(win->timer << 9);
+                    f32 t = 1.0f - njCos(win->timer << 9);
 
                     win->timer--;
                     win->unkB0 = win->unk18 = t * 2048.0f + 48.0f;
@@ -262,7 +261,7 @@ void func_00148470(void) {
             win->state++;
         case 0x21:
             if (--win->timer <= 0) {
-                (*(void (**)(s32))0x102240)(0x7E);
+                sdStop(0x7E);
                 func_00148158();
                 D_00161884 = 1;
                 return;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Tri {
     s32 kind;
@@ -25,7 +26,7 @@ s32 MapPolyWallSlide(f32 *, f32 *, f32, Tri *);
 f32 MapPolyHeightAt(f32 *, Tri *);
 f32 MapPolyNearestVertexHeight(f32 *, Tri *);
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
 /* Changes the move of something at pos for the triangles around it, and
  * returns the kind of the ground it ends on. */

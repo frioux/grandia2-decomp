@@ -1,5 +1,6 @@
 /* Parked: score 260 (permuter). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -138,7 +139,7 @@ void BtlCmdMenuPointCamCb(View13D708 *view, Shot13D708 *shot) {
         f32 *at = unit->position;
         f32 dx = unit->position[0] - spot->x;
         f32 dz = at[2] - spot->z;
-        f32 distance = (*((f32 (**)(f32)) 0x100A4C))((dx * dx) + (dz * dz));
+        f32 distance = njSqrt((dx * dx) + (dz * dz));
         f32 k;
         view->roll = 0.0f;
         view->distance = (distance * 0.5f) + 640.0f;

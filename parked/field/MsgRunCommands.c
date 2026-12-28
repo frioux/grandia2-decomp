@@ -12,6 +12,7 @@
  * found (a second read on one path does not). Also tried: every main loop
  * form, constant-address and array declarations of D_0023A360, and nosched. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -323,7 +324,7 @@ void MsgRunCommands(void) {
     Member *m;
     MsgCamera *camera = &D_00236DC8;
     s32 i;
-    thread = (*((s32 (**)(void)) 0x101828))();
+    thread = func_0025F5F8();
     D_00236DFD = 1;
     do {
         switch (*(D_00236E24++)) {
@@ -365,7 +366,7 @@ void MsgRunCommands(void) {
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                     n = w[0];
                     if (n != 0) {
-                        n = (*((s32 (**)(void)) 0x101970))() % w[0];
+                        n = syRand() % w[0];
                     }
                     w[1] = n;
                     ScriptVarWrite(2, 0x120, w[1]);
@@ -489,7 +490,7 @@ void MsgRunCommands(void) {
                 if (b[0] < 2) {
                 f32 s;
                 camera->amount = ((camera->amount - camera->blend) * (camera->time * 0.0625f)) + camera->blend;
-                s = ((*((f32 (**)(s32)) 0x100598))(camera->time << 11) + 1.0f) * 0.5f;
+                s = (njCos(camera->time << 11) + 1.0f) * 0.5f;
                 camera->from[0] = ((camera->to[0] - camera->from[0]) * s) + camera->from[0];
                 camera->from[1] = ((camera->to[1] - camera->from[1]) * s) + camera->from[1];
                 camera->from[2] = ((camera->to[2] - camera->from[2]) * s) + camera->from[2];
@@ -546,7 +547,7 @@ void MsgRunCommands(void) {
                     D_00236E24 += 2;
                 }
                 for (i = 0, m = D_0023A360; i < 7; i++, m++) {
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(&record, m, sizeof(Member));
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(&record, m, sizeof(Member));
                     func_001C9288(&record, 0, 0, 0, 3);
                     if (b[0] < 2) {
                         m->hp = record.hpMax;
@@ -689,7 +690,7 @@ void MsgRunCommands(void) {
                     D_00236E90 = D_00236D28[b[0]].handle;
                     return;
                 case 2:
-                    (*((s32 (**)(s32, SdStatus *)) 0x10222C))(D_00236D28[b[0]].handle, &status);
+                    sdGetStatus(D_00236D28[b[0]].handle, &status);
                     if (status.state == 1) {
                     D_00236E8F = 1;
                     D_00236E24 -= 6;
@@ -750,7 +751,7 @@ void MsgRunCommands(void) {
                     D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                     b[1] = w[0];
                     ScriptVarWrite(0, 0x11C, b[1]);
-                    (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E3C, 0, 0x1000);
+                    (*((void *(**)(void *, s32, s32)) memsetSlot))(D_00236E3C, 0, 0x1000);
                 {
                     u8 *p = D_00236E3C;
                     D_0023A3B4 = p;
@@ -763,10 +764,10 @@ void MsgRunCommands(void) {
                     p += 0x18;
                     D_0023A3C4 = (s32 *) p;
                 }
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3B4, D_0023A358->vars, 0x400);
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3B8, D_0023A380 + ((b[1] * 0x18) + 0xA8), 0x18);
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3BC, D_0023A374 + 0x1F8, 0x90);
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A3C0, D_0023A378 + 0xD8, 0x18);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3B4, D_0023A358->vars, 0x400);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3B8, D_0023A380 + ((b[1] * 0x18) + 0xA8), 0x18);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3BC, D_0023A374 + 0x1F8, 0x90);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3C0, D_0023A378 + 0xD8, 0x18);
                     D_0023A3C4[0] = D_0023A358->unk4;
                     D_0023A3C4[1] = D_0023A358->unk8;
                     D_0023A3C4[2] = D_0023A358->unkC;
@@ -808,10 +809,10 @@ void MsgRunCommands(void) {
                     break;
                 case 0x02: {
                     b[0] = ScriptVarRead(0, 0x11C);
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A358->vars, D_0023A3B4, 0x400);
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A380 + ((b[0] * 0x18) + 0xA8), D_0023A3B8, 0x18);
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A374 + 0x1F8, D_0023A3BC, 0x90);
-                    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_0023A378 + 0xD8, D_0023A3C0, 0x18);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A358->vars, D_0023A3B4, 0x400);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A380 + ((b[0] * 0x18) + 0xA8), D_0023A3B8, 0x18);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A374 + 0x1F8, D_0023A3BC, 0x90);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A378 + 0xD8, D_0023A3C0, 0x18);
                     D_0023A358->unk4 = D_0023A3C4[0];
                     D_0023A358->unk8 = D_0023A3C4[1];
                     D_0023A358->unkC = D_0023A3C4[2];
@@ -935,7 +936,7 @@ void MsgRunCommands(void) {
             }
                 D_00236E24 = MsgReadU16(D_00236E24, &w[0]);
                 if (D_00236D28[b[0]].handle != (-1)) {
-                (*((s32 (**)(s32, SdStatus *)) 0x10222C))(D_00236D28[b[0]].handle, &stream);
+                sdGetStatus(D_00236D28[b[0]].handle, &stream);
                 if (EvtScnrFlagGet(0x8CA)) {
                     if (((f32) (stream.position * 1.2)) < w[0]) {
                         if (stream.state != 0) {
@@ -994,5 +995,5 @@ void MsgRunCommands(void) {
                 return;
         }
     } while (!D_00236DFC);
-    (*((s32 (**)(s32)) 0x1017F8))((*((s32 (**)(s32, s32)) 0x1017FC))(thread, (*((s32 (**)(void)) 0x101828))()));
+    (*((s32 (**)(s32)) func_0025F548Slot))(func_0025F5A0(thread, func_0025F5F8()));
 }

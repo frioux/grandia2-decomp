@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_debug.h"
+#include "slots.h"
 
 f32 func_00214870(f32 x);
 
@@ -16,8 +17,8 @@ void func_00183458(f32 *in, f32 *out) {
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -124,32 +125,32 @@ void DebugHtaPage(void) {
             break;
         }
     }
-    DebugPuts((D_00236B0C + 5) | 0x10000, STR_0023D958);
-    DebugPrintf(0x20005, STR_0023D960, D_00236B00[D_00239809]);
-    DebugPrintf(0x20006, STR_0023D970, D_00236B00[func_001E0B20()]);
-    DebugPrintf(0x20007, STR_0023D980, D_00236B10);
+    njPrintC((D_00236B0C + 5) | 0x10000, STR_0023D958);
+    njPrint(0x20005, STR_0023D960, D_00236B00[D_00239809]);
+    njPrint(0x20006, STR_0023D970, D_00236B00[func_001E0B20()]);
+    njPrint(0x20007, STR_0023D980, D_00236B10);
     for (i = 0; i < 3; i++) {
         D_00245A18 = func_001E1B18(D_00236B10 + i);
         if (D_00245A18 != 0) {
             s32 column = (i * 13 + 2) << 16;
             f32 x, y, z;
 
-            DebugPrintf(column | 9, STR_0023D988, D_00245A18->unk2);
-            DebugPrintf(column | 0xA, STR_0023D998, D_00245A18->unk4);
-            DebugPrintf(column | 0xB, STR_0023D9A8, D_00245A18->unk5);
-            DebugPrintf(column | 0xC, STR_0023D9B8, D_00245A18->unk6);
-            DebugPrintf(column | 0xD, STR_0023D9C8, D_00245A18->unk7);
-            DebugPrintf(column | 0xE, STR_0023D9D8, D_00245A18->unk8);
-            DebugPrintf(column | 0xF, STR_0023D9E8, D_00245A18->unk9);
-            DebugPrintf(column | 0x10, STR_0023D9F8, D_00245A18->unkA);
-            DebugPrintf(column | 0x11, STR_0023DA08, D_00245A18->unkB);
-            DebugPuts(column | 0x12, STR_0023DA18);
+            njPrint(column | 9, STR_0023D988, D_00245A18->unk2);
+            njPrint(column | 0xA, STR_0023D998, D_00245A18->unk4);
+            njPrint(column | 0xB, STR_0023D9A8, D_00245A18->unk5);
+            njPrint(column | 0xC, STR_0023D9B8, D_00245A18->unk6);
+            njPrint(column | 0xD, STR_0023D9C8, D_00245A18->unk7);
+            njPrint(column | 0xE, STR_0023D9D8, D_00245A18->unk8);
+            njPrint(column | 0xF, STR_0023D9E8, D_00245A18->unk9);
+            njPrint(column | 0x10, STR_0023D9F8, D_00245A18->unkA);
+            njPrint(column | 0x11, STR_0023DA08, D_00245A18->unkB);
+            njPrintC(column | 0x12, STR_0023DA18);
             x = D_00245A18->x;
             y = D_00245A18->y;
             z = D_00245A18->z;
-            DebugPrintf(column | 0x13, STR_0023DA20, x);
-            DebugPrintf(column | 0x14, STR_0023DA30, y);
-            DebugPrintf(column | 0x15, STR_0023DA40, z);
+            njPrint(column | 0x13, STR_0023DA20, x);
+            njPrint(column | 0x14, STR_0023DA30, y);
+            njPrint(column | 0x15, STR_0023DA40, z);
             if (i == 0) {
                 func_001E1C48(D_00245A18);
             }

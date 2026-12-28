@@ -1,20 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_0010190C[];
-extern u8 D_00108058[];
-extern u8 D_0010805C[];
-extern u8 D_001080F0[];
-extern u8 D_001080F4[];
-extern u8 D_001080FC[];
-extern u8 D_00108190[];
-extern u8 D_00108194[];
-extern u8 D_001081A0[];
-extern u8 D_00108228[];
-extern u8 D_00108244[];
 extern u8 D_001082F8[];
 extern s32 func_019F3FD8(s32);
 extern s32 func_019F4360(s32);
@@ -43,8 +33,8 @@ void func_019F4640(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             if (!(func_019F3FD8(a0))) break;
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 0, a0, func_019F56C0);
-            M(s32, a0, 0x118) = (*(s32 (**)(s32))D_001080FC)(20);
+            CameraStart(0, 0, a0, func_019F56C0);
+            M(s32, a0, 0x118) = func_0010F410(20);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             M(s32, v4, 0xc) = M(s32, v8, 0x50);
@@ -54,7 +44,7 @@ void func_019F4640(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, v8, 0x58) < 4) {
-                (*(s32 (**)(s32))D_00108194)(v8);
+                func_0010C1B0(v8);
                 M(s32, a0, 0xa8) = M(s32, v8, 0xa8);
             }
             func_019F4FD0(a0);
@@ -78,11 +68,11 @@ void func_019F4640(s32 a0) {
             M(s32, a0, 0x104) = func_019F53B0;
             M(s32, a0, 0x54)++;
         case 1:
-            if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 3, 0)) {
-                (*(s32 (**)(void))D_00108244)();
-                (*(s32 (**)(s32, s32, f32))D_001080F0)(M(s32, v8, 0x78), v8, 1e+01f);
+            if (KeyListFind(a0, 3, 0)) {
+                VoicePlayStored();
+                EffectLoad(M(s32, v8, 0x78), v8, 1e+01f);
                 if (!((M(s32, v8, 0x58) == *(s32 *)v8) || (M(s32, v8, 0x58) == *(s32 *)a0))) {
-                    M(s32, a0, 0xa8) = M(s32, v8, 0xa8) = ((s32)((((double)((*(f32 (**)(f32, f32))D_0010190C)((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
+                    M(s32, a0, 0xa8) = M(s32, v8, 0xa8) = ((s32)((((double)(atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
                 }
                 M(s32, a0, 0x3c) = 0;
                 M(s32, a0, 0x54)++;
@@ -113,7 +103,7 @@ void func_019F4640(s32 a0) {
         case 1:
             if (M(s32, a0, 0x4c) >= 10) {
                 M(f32, a0, 0x3c) = 0.5f;
-                (*(s32 (**)(void))D_001080F4)();
+                func_0015E058();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -125,7 +115,7 @@ void func_019F4640(s32 a0) {
     case 3:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            (*(s32 (**)(s32, f32))D_001081A0)(a0, (M(f32, a0, 0x44) + 0.5f));
+            func_0010C908(a0, (M(f32, a0, 0x44) + 0.5f));
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
@@ -144,8 +134,8 @@ void func_019F4640(s32 a0) {
             v10 = M(s32, v8, 0x120);
             M(s32, v8, 0xc0) = 1;
             M(f32, v8, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v10)->e[M(s32, v8, 0x74)].a)) * 0.0001f);
-            (*(s32 (**)(s32, s32, s32))D_00108228)(126, 255, 245);
-            (*(s32 (**)(s32))D_00108058)(*(s32 *)a0);
+            SoundSetVolume(126, 255, 245);
+            func_0011A400(*(s32 *)a0);
             func_019F4360(a0);
             func_019F5330(a0);
         }

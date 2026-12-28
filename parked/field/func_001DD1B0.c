@@ -1,5 +1,6 @@
 /* score 115. Two saved registers are exchanged. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -36,7 +37,7 @@ typedef struct AreaList {
 
 extern AreaList *D_00238EF0;
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
 s32 func_001E0B60(void);
 Area *func_001E1B18(s32);
@@ -54,7 +55,7 @@ void func_001DD1B0(f32 *pos, f32 r) {
     s32 n;
 
     n = func_001E0B60();
-    (*(void (**)(void))0x10087C)();
+    (*(void (**)(void))njPushMatrixExSlot)();
     for (i = 0; i < n; i++) {
         Area *a = func_001E1B18(i);
 
@@ -75,7 +76,7 @@ void func_001DD1B0(f32 *pos, f32 r) {
                 ofs.y = a->ofs[1];
                 ofs.z = a->ofs[2];
                 ofs.w = 1.0f;
-                (*(void (**)(s32))0x100A98)(0);
+                njUnitMatrix(0);
                 func_00214448(&at);
                 func_002144A8(a->rot[0], a->rot[1], a->rot[2]);
                 func_002148A8(&ofs, &ofs);
@@ -111,6 +112,6 @@ void func_001DD1B0(f32 *pos, f32 r) {
             }
         }
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     NO_TAIL_CALL();
 }

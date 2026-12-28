@@ -1,6 +1,7 @@
 /* near: gcc puts the first div.s into the delay slot of the branch over it, which
  * the original compiler never does (compile.py then puts its nops in the slot). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u16 first;
@@ -84,7 +85,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
             }
         }
         area->centerX = sumX;
-        area->radius = (*((f32 (**)(f32)) 0x101994))(radius);
+        area->radius = sqrtf(radius);
         func_001DB830(node);
     }
 }

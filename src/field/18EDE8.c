@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -74,7 +75,7 @@ void DebugCharacterMovePage(void) {
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30007, STR_0023F648, move->pos[0]);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30008, STR_0023F658, move->pos[1]);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, STR_0023F668, move->pos[2]);
-    (*(void (**)(s32, const char *, ...))0x100810)(0x3000A, STR_0023F678, move->frames);
+    njPrint(0x3000A, STR_0023F678, move->frames);
     if (!found) {
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, STR_0023F688);
     } else {

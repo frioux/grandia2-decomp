@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x44];
@@ -35,7 +36,7 @@ extern char D_00167580[];
 extern char D_00167588[];
 extern void func_0010E350(s32, s32);
 
-#define MESSAGE(where, text) (*(void (**)(s32, char *))0x100810)(where, text)
+#define MESSAGE(where, text) (*(void (**)(s32, char *))njPrintSlot)(where, text)
 
 /* The page of choices with a picture that L1 brings up. */
 void func_00115C18(void) {
@@ -55,17 +56,17 @@ void func_00115C18(void) {
     if (D_00161808.pressed & 4) {
         if (help->shown == 0) {
             if (D_00164B2C != 0) {
-                buffer = ((s32 *(*)(s32)) *(s32 *)0x1017A8)(0x100000);
+                buffer = ((s32 *(*)(s32)) *(s32 *)memAllocSlot)(0x100000);
                 *buffer = 0;
-                ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)0x100A18)(&image, buffer, 0x901, 0x400, 0x200);
-                ((s32 (*)(void *, void *, s32, s32)) *(s32 *)0x100A20)(D_16CBD8, &image, 0xFF, 0x40800000);
+                ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(&image, buffer, 0x901, 0x400, 0x200);
+                ((s32 (*)(void *, void *, s32, s32)) *(s32 *)njSetTextureNameSlot)(D_16CBD8, &image, 0xFF, 0x40800000);
                 D_16CBE8.image = (Image001158C0 *) D_16CBD8;
                 D_16CBE8.unk4 = 1;
-                ((s32 (*)(Texture001158C0 *)) *(s32 *)0x10077C)(&D_16CBE8);
-                (*(void (**)(s32 *))0x101798)(buffer);
+                ((s32 (*)(Texture001158C0 *)) *(s32 *)njLoadTextureSlot)(&D_16CBE8);
+                (*(void (**)(s32 *))memFreeSlot)(buffer);
             }
         } else if (D_00164B2C == 0) {
-            (*(void (**)(Texture001158C0 *))0x1008AC)(&D_16CBE8);
+            (*(void (**)(Texture001158C0 *))njReleaseTextureSlot)(&D_16CBE8);
         }
         help->unk4 = 0;
         help->shown = D_00164B2C;

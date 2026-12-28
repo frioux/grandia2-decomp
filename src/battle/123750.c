@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void DrawViewSet(s32);
 extern void func_00123650();
@@ -116,8 +117,8 @@ extern char D_001678D0[];
 extern void func_0010E350(s32, s32);
 extern void func_0010E3A8(s16, s32, s32);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
-#define RENDER_STATE ((s32 (*)(s32, s32)) *(s32 *)0x100588)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
+#define RENDER_STATE ((s32 (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)
 
 /* The debug menu's pages for the sixteen point lights and the ambient light,
    which also draws a marker over each light. */
@@ -134,10 +135,10 @@ void func_00123770(void) {
     if (D_00164B30 < 0x10) {
         light = &D_00164B98[D_00164B30];
         if (D_00161808[1].held & 0x200) {
-            dx = (*(f32 (**)(s32))0x100A44)((s32)(((f32 (*)(f32, f32)) *(s32 *)0x10190C)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - D_001656E8.yaw);
-            dz = (*(f32 (**)(s32))0x100598)((s32)(((f32 (*)(f32, f32)) *(s32 *)0x10190C)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - D_001656E8.yaw);
-            light->pos.x -= (*(f32 (**)(f32))0x100A4C)(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX) * dz * 0.0625f;
-            light->pos.z -= (*(f32 (**)(f32))0x100A4C)(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX) * dx * 0.0625f;
+            dx = njSin((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - D_001656E8.yaw);
+            dz = njCos((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - D_001656E8.yaw);
+            light->pos.x -= njSqrt(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX) * dz * 0.0625f;
+            light->pos.z -= njSqrt(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX) * dx * 0.0625f;
         }
         if (D_00161808[1].pressed & 0x10) {
             if (--D_00164B2C < 0) {
@@ -256,7 +257,7 @@ void func_00123770(void) {
         PRINT(0x16000D, D_00167838, light->unk24);
         PRINT(0x16000E, D_00167848, light->unk28);
         PRINT(0x16000F, D_00167858);
-        ((s32 (*)(s32, s32, s32)) *(s32 *)0x100814)(0x1A000F, (u16)light->flags, 0xC);
+        ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1A000F, (u16)light->flags, 0xC);
         if (D_00164B2C == 14) {
             PRINT(((0x25 - D_00164B38) << 16) | 0x10, D_00167860);
         }
@@ -355,7 +356,7 @@ void func_00123770(void) {
                 break;
             }
             D_00164B50.dir = D_16D750;
-            (*(void (**)(Vec00123770 *))0x100AA4)(&D_00164B50.dir);
+            (*(void (**)(Vec00123770 *))njUnitVectorSlot)(&D_00164B50.dir);
             D_00164E58.unk10 = -D_00164B50.dir.x / D_00164B50.dir.y;
             D_00164E58.unk18 = -D_00164B50.dir.z / D_00164B50.dir.y;
         }
@@ -392,22 +393,22 @@ void func_00123770(void) {
     sprite.unk1C = D_00167770;
     sprite.height = 1.0f;
     each = D_00164B98;
-    ((void (*)(s32, s32)) *(s32 *)0x100588)(0, 8);
+    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(0, 8);
     RENDER_STATE(1, 0xA);
     for (i = 0; i < 0x10; i++, each++) {
         if ((each->flags & 0x10000) && each->strength > 0.0f) {
             *(Colour00123770 *)colour = *(Colour00123770 *)each->colour;
             colour[0] *= each->strength;
-            (*(void (**)(f32 *))0x100980)(colour);
+            njSetConstantMaterial(colour);
             sprite.pos = each->pos;
-            (*(void (**)(Sprite00123770 *, s32, s32))0x100618)(&sprite, 0, 0x32);
+            njDrawSprite3D(&sprite, 0, 0x32);
         }
     }
     colour[3] = 1.0f;
     colour[2] = 1.0f;
     colour[1] = 1.0f;
     colour[0] = 1.0f;
-    (*(void (**)(f32 *))0x100980)(colour);
-    ((void (*)(s32, s32)) *(s32 *)0x100588)(0, 8);
-    ((void (*)(s32, s32)) *(s32 *)0x100588)(1, 6);
+    njSetConstantMaterial(colour);
+    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(0, 8);
+    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(1, 6);
 }

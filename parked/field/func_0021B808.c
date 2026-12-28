@@ -1,5 +1,6 @@
 /* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 flags;
@@ -81,7 +82,7 @@ void func_0021B808(S21B808 *obj) {
     new_var = (s32 *) 0x10080C;
     model->position[2] = v[2];
     (new_var3 = (void (*)(void)) (*((s32 *) 0x10087C)))();
-    (*((s32 (**)(void)) 0x10080C))();
+    (*((s32 (**)(void)) njPopMatrixExSlot))();
     ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, model->position);
     ((void (*)(s32, s32, s32, s32)) (*((s32 *) 0x100920)))(0, model->unk14, model->unk18, model->unk1C);
     half = (obj->size * 0.025f) * 0.5f;

@@ -1,5 +1,6 @@
 /* Parked: score 385. The order of the stores that reset the menu's state. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 unk0[2];
@@ -110,12 +111,12 @@ void func_0010E3F0(void) {
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001663F8);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x100007, D_00166408);
         ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x100008, D_00166420);
-        (*((void (**)(s32 *, s32 *)) 0x1017B8))(&heap[0], &heap[1]);
+        func_0025F2C8(&heap[0], &heap[1]);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000A, D_00166438, heap[0]);
         ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000B, D_00166448, heap[1]);
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000C, D_00166458, (*((s32 (**)(s32)) 0x100420))(0));
+        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000C, D_00166458, func_00256D48(0));
         asm("");
-        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000D, D_00166448, (*((s32 (**)(s32)) 0x100420))(1));
+        ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x16000D, D_00166448, func_00256D48(1));
         return;
     }
     switch (((s32) D_00108040) & 0xFF00) {

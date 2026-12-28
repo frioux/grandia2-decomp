@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -86,7 +87,7 @@ void func_001CCDA0(Obj1CCDA0 *o) {
         f32 x = o->unk14;
         f32 z = o->unk1C;
 
-        if ((*(f32 (**)(f32))0x101994)(x * x + z * z) > 0.5f) {
+        if (sqrtf(x * x + z * z) > 0.5f) {
             s32 a = FldDirXZToAngle(x, z);
             Model1CCDA0 *m;
             s32 v;
@@ -186,7 +187,7 @@ void func_001CCE50(Obj1CCE50 *o) {
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    len = (*((f32(**)(f32))0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     do {
     } while (0);
     o->unk5 = 0;
@@ -206,7 +207,7 @@ void func_001CCE50(Obj1CCE50 *o) {
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    len = (*((f32(**)(f32))0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     if (0.1f <= len) {
         o->speed = len;
         o->model->pos[0] += o->velX;
@@ -222,7 +223,7 @@ void func_001CCE50(Obj1CCE50 *o) {
     if (o->heading & 0x8000) {
         o->heading -= 0x10000;
     }
-    len = (*((f32(**)(f32))0x101994))((x * x) + (z * z));
+    len = sqrtf((x * x) + (z * z));
     func_001CCBE0(o, len);
     func_001CCCA8((Obj1CCCA8 *)o);
     func_001CCDA0((Obj1CCDA0 *)o);

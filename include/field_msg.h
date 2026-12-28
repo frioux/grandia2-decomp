@@ -8,6 +8,7 @@
 
 #include "common.h"
 #include "sd.h"
+#include "slots.h"
 
 /* MsgState.flags */
 #define MSG_RUN_ON_REQUEST 0x01
@@ -128,15 +129,12 @@ typedef struct {
 } SndManager;
 
 /* The sound driver, through the main executable's table at 0x102200. */
-#define sdPrepare (*(s32 (**)(void *))0x102220)
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdPlay (*(s32 (**)(void *))0x102238)
-#define sdStop (*(void (**)(s32))0x102240)
+#define sdPrepare (*(s32 (**)(void *))sdPrepare_3Slot)
 
 /* The C library, through the table at 0x101900. */
-#define sysSprintf (*(s32 (**)(char *, char *, ...))0x101998)
-#define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)
-#define sysMemcpy (*(void *(**)(void *, void *, s32))0x1019A0)
+#define sysSprintf (*(s32 (**)(char *, char *, ...))sprintfSlot)
+#define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
+#define sysMemcpy (*(void *(**)(void *, void *, s32))memcpySlot)
 
 /* The game's controller state: buttons newly pressed this frame at +0x10. */
 typedef struct {

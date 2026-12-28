@@ -1,9 +1,9 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 extern SndManager D_00237238;
 
-#define sdRelease (*(void (**)(s32))0x102240)
 
 /* Releases every channel but those of attribute 0xE still playing. */
 void SndReleaseAll(void) {
@@ -17,7 +17,7 @@ void SndReleaseAll(void) {
                 if ((s8)status.unk2 == 0xE) {
                     continue;
                 }
-                sdRelease(i);
+                sdStop(i);
             }
         } else {
             sdGetStatus(i, &status);

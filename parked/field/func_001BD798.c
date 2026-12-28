@@ -1,6 +1,7 @@
 /* Score 3625: 6 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x1E];
@@ -49,8 +50,8 @@ static inline void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) 
     poly->num = 4;
 }
 
-#define njSetConstantMaterial (*(void (**)(Argb *))0x100980)
-#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)memcpySlot)
 
 extern NJS_TEXANIM D_00240F80;
 extern Panel D_00237978[];
@@ -91,7 +92,7 @@ void func_001BD798(void) {
     InitPoly(&poly, points, colors, tex);
     panel = D_00237978;
     material.b = material.g = material.r = material.a = 1.0f;
-    njSetConstantMaterial(&material);
+    njSetConstantMaterialFn(&material);
     sprite.tlist = &D_002397D0;
     sprite.ang = 0;
     sprite.sx = 1.0f;

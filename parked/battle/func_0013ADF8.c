@@ -1,7 +1,7 @@
 /* Parked: score 245. The command menu's update (camera, spin, zoom); one branch pair is laid out differently. */
 #include "common.h"
+#include "slots.h"
 
-#define SIN (*(f32 (**)(s32))0x100A44)
 
 typedef struct {
     u8 unk0[0x18];
@@ -175,7 +175,7 @@ void func_0013ADF8(void) {
         }
         if (D_001703A0->state == 0x10) {
             if (D_001703A0->time < 0x10) {
-                f32 t = 1.0f - SIN(D_001703A0->time << 10);
+                f32 t = 1.0f - njSin(D_001703A0->time << 10);
 
                 D_001703A0->time++;
                 D_001703A0->y = t * -240.0f + 180.0f;

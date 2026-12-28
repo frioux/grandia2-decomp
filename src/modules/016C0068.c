@@ -1,13 +1,12 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00101970[];
-extern u8 D_00108114[];
-extern u8 D_001082E4[];
-extern u8 D_001082EC[];
+extern u8 gItemsPtr[];
+extern u8 gPartyMovesPtr[];
 extern u8 D_001082F8[];
 extern u8 D_00108338[];
 extern u8 D_016C43E0[];
@@ -22,9 +21,9 @@ void func_016C0068(s32 a0, s32 a1) {
     s32 v1C;
     if (*(s32 *)(M(s32, a0, 0x18)) < 4) {
         if (M(s32, M(s32, a0, 0x18), 0x48) == 163) {
-            v8 = M(s8, ((*(s32 *)(*(s32 *)D_001082E4)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)D_001082E4)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
+            v8 = M(s8, ((*(s32 *)(*(s32 *)gItemsPtr)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)gItemsPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
         } else {
-            v8 = M(s8, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)D_001082EC)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x17);
+            v8 = M(s8, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)gPartyMovesPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x17);
         }
     } else {
         vC = M(s32, M(s32, a0, 0x18), 0x120);
@@ -52,11 +51,11 @@ void func_016C0068(s32 a0, s32 a1) {
         if (M(s32, v10, 0x8) == M(s32, M(s32, a0, 0x18), 0x58)) {
             M(s32, v10, 0x4) = 0;
         } else {
-            M(s32, v10, 0x4) = ((s32)((((f32)(M(s32, a1, 0x96f4))) * 1e+01f) * (((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f)));
+            M(s32, v10, 0x4) = ((s32)((((f32)(M(s32, a1, 0x96f4))) * 1e+01f) * (((f32)syRand()) / 32768.0f)));
         }
-        M(Block12, v10, 12) = *(Block12 *)(*(s32 (**)(s32, s32))D_00108114)(M(s32, v10, 0x8), 1);
-        M(s32, v10, 0x18) = ((s32)((((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f) * 65536.0f));
-        M(s32, v10, 0x1c) = ((s32)((((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f) * 255.0f));
+        M(Block12, v10, 12) = *(Block12 *)UnitPartPosition(M(s32, v10, 0x8), 1);
+        M(s32, v10, 0x18) = ((s32)((((f32)syRand()) / 32768.0f) * 65536.0f));
+        M(s32, v10, 0x1c) = ((s32)((((f32)syRand()) / 32768.0f) * 255.0f));
         M(s32, v10, 0x20) = 0;
         M(s32, v10, 0x24) = 0;
         M(s32, v10, 0x28) = 0;

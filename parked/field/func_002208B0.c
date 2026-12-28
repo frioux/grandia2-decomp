@@ -1,6 +1,7 @@
 /* score 3971 - the two vertex strip loops use separate field pointers in the original */
 #pragma nosched
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -49,7 +50,7 @@ void func_002208B0(S2208B0 *obj) {
     x = obj->x;
     y = obj->y;
     width = obj->width;
-    (*((void (**)(s32)) 0x100A64))(1);
+    (*((void (**)(s32)) njTextureClampSlot))(1);
     y -= 240.0f;
     x -= 320.0f;
     startX = x;
@@ -109,12 +110,12 @@ void func_002208B0(S2208B0 *obj) {
         p++;
     }
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x10066C))();
+        njFogDisable();
     }
-    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) 0x10061C))(verts, 4, obj->texture0, 0);
-    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) 0x10061C))(second, 4, obj->texture1, 0);
+    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(verts, 4, obj->texture0, 0);
+    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(second, 4, obj->texture1, 0);
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x100670))();
+        njFogEnable();
     }
-    (*((void (**)(s32)) 0x100A64))(0);
+    (*((void (**)(s32)) njTextureClampSlot))(0);
 }

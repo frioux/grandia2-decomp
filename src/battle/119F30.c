@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_001657B0;
 extern s32 D_001655D0;
@@ -29,7 +30,7 @@ void func_00119F30(void *pack) {
             id = 0x2B;
             break;
         }
-        if ((*(s32 (**)(void))0x101970)() * 0.000030517578125f < 0.5f) {
+        if (syRand() * 0.000030517578125f < 0.5f) {
             id++;
         }
     } else {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 id;
@@ -29,7 +30,7 @@ void func_00233C10(S233C10 *arg0) {
             tex->refs--;
         } else {
             func_00233BC8(tex->id);
-            (*((void (**)(S233C10Tex *)) 0x1008B4))(tex);
+            (*((void (**)(S233C10Tex *)) njReleaseTextureNumSlot))(tex);
             func_00233CB0(tex);
         }
     }

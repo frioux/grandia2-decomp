@@ -1,5 +1,6 @@
 /* score 665 - register choice for the effect object pointer */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -84,7 +85,7 @@ void func_00230DE8(void) {
             dz = obj->z - p[4];
             dx = obj->x - p[2];
             dy = obj->y - p[3];
-            if (((*((f32 (**)(f32)) 0x100A4C))((dx * dx) + (dz * dz)) < 20.0f) && (__builtin_fabsf(dy) < 40.0f)) {
+            if ((njSqrt((dx * dx) + (dz * dz)) < 20.0f) && (__builtin_fabsf(dy) < 40.0f)) {
             D_00249918 = 2;
             D_002498B0 = 150;
             do {

@@ -1,11 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { u8 b[60]; } Block60;
 
-extern u8 D_00101970[];
-extern u8 D_001081A8[];
 extern u8 D_001082F8[];
 extern u8 D_00108360[];
 extern u8 D_00108368[];
@@ -52,7 +51,7 @@ void func_01900C18(s32 a0, s32 a1) {
         } else {
             v18 = (v8 + 1);
             v14 = 0;
-            v1C = (((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f);
+            v1C = (((f32)(syRand())) / 32768.0f);
             v10 = 0;
             while (v10 < 5) {
                 v14 = (v14 + (*(s8 *)v18));
@@ -87,7 +86,7 @@ void func_01900C18(s32 a0, s32 a1) {
         case 1:
         case 2:
         case 10:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 1, M(s8, v18, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 1, M(s8, v18, 0x16));
             break;
         case 3:
         case 4:
@@ -95,7 +94,7 @@ void func_01900C18(s32 a0, s32 a1) {
         case 6:
         case 8:
         default:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, M(s8, v18, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 0, M(s8, v18, 0x16));
             break;
         }
     }

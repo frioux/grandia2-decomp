@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[2];
@@ -31,7 +32,7 @@ void func_0021F540(void) {
         if (bg->flags & 1) {
             for (j = 0; j < 4; j++) {
                 if (bg->buffers[j] != 0) {
-                    (*(void (**)(s32))0x1008BC)(bg->buffers[j]);
+                    (*(void (**)(s32))njReleaseTextureNumGSlot)(bg->buffers[j]);
                 }
             }
         }

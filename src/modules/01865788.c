@@ -1,15 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010077C[];
-extern u8 D_00100A18[];
-extern u8 D_00100A20[];
-extern u8 D_00108100[];
-extern u8 D_00108104[];
-extern u8 D_0010810C[];
-extern u8 D_00108230[];
-extern u8 D_00108248[];
 extern u8 D_00108384[];
 
 void func_01865788(s32 a0) {
@@ -24,36 +17,36 @@ void func_01865788(s32 a0) {
     v4 = M(s32, a0, 0x118);
     switch (M(s32, v4, 0x854)) {
     case 1:
-        (*(s32 (**)(s32, s32, s32))D_00108248)(5, 0x150, 0);
+        ArchiveReadAsync(5, 0x150, 0);
         M(s32, v4, 0x854)++;
         break;
     case 2:
-        if ((*(s32 (**)(s32, s32, s32))D_00108248)(0, 0, 0)) {
+        if (ArchiveReadAsync(0, 0, 0)) {
             v10 = ((u8 *)v20);
             vC = v4;
             v8 = 0;
             while (v8 <= 0) {
-                (*(s32 (**)(s32, s32, s32, s32, s32))D_00100A18)(v10, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), (v8 + 1)), 0, 0, 0);
-                (*(s32 (**)(s32, s32, s32, s32))D_00100A20)(vC, v10, 0, 0x40000000);
+                njSetTextureInfo(v10, PackEntry(*(s32 *)(*(s32 *)D_00108384), (v8 + 1)), 0, 0, 0);
+                njSetTextureName(vC, v10, 0, 0x40000000);
                 v8 = (v8 + 1);
                 vC = (vC + 12);
                 v10 = (v10 + 44);
             }
             M(s32, v4, 0xc) = v4;
             M(s32, v4, 0x10) = 1;
-            (*(s32 (**)(s32))D_0010077C)((v4 + 12));
+            njLoadTexture((v4 + 12));
             M(s32, v4, 0x854)++;
         }
         break;
     case 3:
-        v10 = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 2);
-        M(s32, v4, 0x14) = (*(s32 (**)(s32))D_00108104)(((u8 *)&v10));
+        v10 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 2);
+        M(s32, v4, 0x14) = func_0010F748(((u8 *)&v10));
         *(s32 *)(M(s32, v4, 0x14)) = ((*(s32 *)(M(s32, v4, 0x14))) & 0xfffffff8);
         M(s32, v4, 0x854)++;
         break;
     case 4:
-        if ((*(s32 (**)(s32, s32))D_00108230)(0x761, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 0))) {
-            (*(s32 (**)(s32))D_00108100)(*(s32 *)(*(s32 *)D_00108384));
+        if (BankLoadAsync(0x761, PackEntry(*(s32 *)(*(s32 *)D_00108384), 0))) {
+            BattleFree(*(s32 *)(*(s32 *)D_00108384));
             M(s32, v4, 0x854) = 0;
         }
         break;

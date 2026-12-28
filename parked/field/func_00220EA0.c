@@ -1,5 +1,6 @@
 /* score 7145 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -55,7 +56,7 @@ void func_00220EA0(S220418 *obj) {
     angle = (s32) ((obj->rotation * 65536.0) / 360.0);
     scale = obj->scale;
     p = D_0023A3D4;
-    (*((void (**)(s32)) 0x100A64))(1);
+    (*((void (**)(s32)) njTextureClampSlot))(1);
     z = 1.0f / obj->width;
     x = x0;
     y = obj->y - cy;
@@ -160,14 +161,14 @@ void func_00220EA0(S220418 *obj) {
         D_0023A3D4[i].y = (temp_new + (py * cosine[0])) + cy;
     }
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x10066C))();
+        njFogDisable();
     }
-    (*((void (**)(S220418Vertex *, s32, s32, s32)) 0x10061C))(first, 4, obj->texture0, 0);
-    (*((void (**)(S220418Vertex *, s32, s32, s32)) 0x10061C))(second, 4, obj->texture1, 0);
-    (*((void (**)(S220418Vertex *, s32, s32, s32)) 0x10061C))(third, 4, obj->texture2, 0);
-    (*((void (**)(S220418Vertex *, s32, s32, s32)) 0x10061C))(fourth, 4, obj->texture3, 0);
+    (*((void (**)(S220418Vertex *, s32, s32, s32)) njDrawTextureSlot))(first, 4, obj->texture0, 0);
+    (*((void (**)(S220418Vertex *, s32, s32, s32)) njDrawTextureSlot))(second, 4, obj->texture1, 0);
+    (*((void (**)(S220418Vertex *, s32, s32, s32)) njDrawTextureSlot))(third, 4, obj->texture2, 0);
+    (*((void (**)(S220418Vertex *, s32, s32, s32)) njDrawTextureSlot))(fourth, 4, obj->texture3, 0);
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x100670))();
+        njFogEnable();
     }
-    (*((void (**)(s32)) 0x100A64))(0);
+    (*((void (**)(s32)) njTextureClampSlot))(0);
 }

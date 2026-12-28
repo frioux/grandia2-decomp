@@ -1,5 +1,6 @@
 /* Parked: score 4240. The loading steps of the common pictures; loop registers and request set-up are ordered differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 unk0[0x2C];
@@ -52,14 +53,14 @@ extern s32 D_00170438;
 
 inline static void Upload(Texture *texture, Image *image, u8 *data, void *rect, s32 *width) {
     s32 *header;
-    (*((void (**)(Image *, u8 *, s32, s32, s32)) 0x100A18))(image, data, 0, 0, 0);
-    header = (*((s32 *(**)(void *, s32 *, s32)) 0x100778))(rect, width, *((s32 *) image));
+    (*((void (**)(Image *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(image, data, 0, 0, 0);
+    header = (*((s32 *(**)(void *, s32 *, s32)) func_00259FA8Slot))(rect, width, *((s32 *) image));
     if (header != ((void *) 0)) {
         header--;
         header--;
         *header |= 0x8000;
     }
-    (*((void (**)(Texture *, Image *, s32, s32)) 0x100A20))(texture, image, 0, 0x40000000);
+    (*((void (**)(Texture *, Image *, s32, s32)) njSetTextureNameSlot))(texture, image, 0, 0x40000000);
 }
 
 void func_00145708(void) {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[4];
@@ -12,12 +13,12 @@ extern s32 D_0010CB88;
 extern u8 D_0010CB9A;
 
 void func_00108998(void) {
-    (*(void (**)(s32))0x100A3C)(0);
-    (*(void (**)(s32, s32))0x10032C)(0, 0);
+    njSetVSyncFunction(0);
+    func_00254E88(0, 0);
     if (D_0010B280[D_0010CB88].id == D_0010CB9A) {
-        (*(void (**)(void))0x10065C)();
+        IpPanelUpdate();
     } else {
-        (*(void (**)(void))0x10065C)();
+        IpPanelUpdate();
     }
-    (*(void (**)(void))0x100654)();
+    func_00258FB8();
 }

@@ -1,5 +1,6 @@
 /* Parked: score 160. Approaches the target and readies the blow; the motion flags are loaded one instruction later. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -92,9 +93,6 @@ extern void func_0012A5B0(Actor *actor, s32 model, s32 flags, f32 timer);
 extern void func_0010C1B0(Actor *actor);
 extern void func_0015A8C0(Actor *actor);
 
-#define Random (*(s32 (**)(void))0x101970)
-#define Sqrt (*(f32 (**)(f32))0x100A4C)
-#define Atan2 (*(f32 (**)(f32, f32))0x10190C)
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
@@ -123,7 +121,7 @@ void func_0014E828(Actor *actor) {
         return;
     }
     if (D_001656DC == 0 && data->character == 3 && D_001656D0.chance > 0.0f) {
-        if (D_001656D0.cooldown <= 0 && Random() * (1.0f / 32768.0f) <= D_001656D0.chance) {
+        if (D_001656D0.cooldown <= 0 && syRand() * (1.0f / 32768.0f) <= D_001656D0.chance) {
             func_0011A370(actor);
             actor->unkD8 = 0;
             D_001656D0.cooldown = 0x4B0;
@@ -146,7 +144,7 @@ void func_0014E828(Actor *actor) {
             }
             dx = actor->position.x - actor->goal.x;
             dz = actor->position.z - actor->goal.z;
-            if (Sqrt(dx * dx + dz * dz) < 10.0f) {
+            if (njSqrt(dx * dx + dz * dz) < 10.0f) {
                 actor->step = 0;
                 actor->state++;
                 return;
@@ -161,7 +159,7 @@ void func_0014E828(Actor *actor) {
                 }
             }
             if (actor->target != actor->index) {
-                actor->angle = (s32)(Atan2(target->position.x - actor->position.x, target->position.z - actor->position.z) * 65536.0 / 6.283184);
+                actor->angle = (s32)(atan2f(target->position.x - actor->position.x, target->position.z - actor->position.z) * 65536.0 / 6.283184);
             }
             actor->step = 0;
             actor->state++;
@@ -190,11 +188,11 @@ void func_0014E828(Actor *actor) {
                 if (data->character == 3) {
                     switch (actor->kind) {
                     case 0x84:
-                        D_001656D0.wait += Random() * (1.0f / 32768.0f) * 3.0f + 2.0f;
+                        D_001656D0.wait += syRand() * (1.0f / 32768.0f) * 3.0f + 2.0f;
                         break;
                     case 0x85:
                     case 0x86:
-                        D_001656D0.wait += Random() * (1.0f / 32768.0f) * 2.0f + 1.0f;
+                        D_001656D0.wait += syRand() * (1.0f / 32768.0f) * 2.0f + 1.0f;
                         break;
                     }
                 }

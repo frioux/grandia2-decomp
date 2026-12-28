@@ -1,5 +1,6 @@
 // score 1715: 12 bytes short; the disc keeps one more address in a saved register and picks the next program with movn
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;
@@ -117,7 +118,7 @@ void FieldStateBattle(void) {
         D_0023944C = 0;
         func_00207618(0x1A, 7, 1);
         func_001FB120();
-        (*(void (**)(s32 *, s32 *)) 0x1017B8)(&D_002471E8, &D_002471EC);
+        func_0025F2C8(&D_002471E8, &D_002471EC);
         func_0021F540();
         if (++D_0023A358->battles > 9999998) {
             D_0023A358->battles = 9999999;
@@ -126,9 +127,9 @@ void FieldStateBattle(void) {
         func_001FF168();
         func_001FF118();
         func_0020D2D8();
-        (*(void (**)(s32 *, s32 *)) 0x1017B8)(&D_002471E8, &D_002471EC);
-        D_0023A238 = (*(void *(**)(s32)) 0x1017A8)(0x200000);
-        (*(void (**)(s32 *, s32 *)) 0x1017B8)(&D_002471E8, &D_002471EC);
+        func_0025F2C8(&D_002471E8, &D_002471EC);
+        D_0023A238 = (*(void *(**)(s32)) memAllocSlot)(0x200000);
+        func_0025F2C8(&D_002471E8, &D_002471EC);
         if (D_002471E8 != D_002471EC) {
             func_001FADD8();
         }
@@ -168,7 +169,7 @@ void FieldStateBattle(void) {
     case 3:
         func_00234790();
         func_00233A28();
-        (*(void (**)(s32 *, s32 *)) 0x1017B8)(&D_002471F0, &D_002471F4);
+        func_0025F2C8(&D_002471F0, &D_002471F4);
         {
             s32 changed = 0;
 
@@ -182,7 +183,7 @@ void FieldStateBattle(void) {
                 func_001FADD8();
             }
         }
-        (*(void (**)(s32)) 0x100A3C)(0);
+        njSetVSyncFunction(0);
         FieldBattleRun();
         func_00213330();
         func_0019CB00(D_00237234);
@@ -200,7 +201,7 @@ void FieldStateBattle(void) {
                 gFieldExit = 1;
                 gFieldNextProgram = 3;
                 for (i = 9; i >= 0; i--) {
-                    (*(void (**)(void)) 0x103E04)();
+                    func_00250720();
                 }
                 return;
             }
@@ -221,12 +222,12 @@ void FieldStateBattle(void) {
         MonsterGroup *group;
 
         i = 0;
-        (*(void (**)(s32, s32)) 0x103E20)(0xF, 6);
+        (*(void (**)(s32, s32)) func_002510C0_4Slot)(0xF, 6);
         func_0019DB18();
         func_00233A28();
         func_001A15B8();
         func_001A2980(0);
-        (*(void (**)(s32)) 0x1003A4)(D_0023A350);
+        (*(void (**)(s32)) func_00255838Slot)(D_0023A350);
         enemy = 0;
         group = gBattleEncounter->group;
         D_00239454 = 0;

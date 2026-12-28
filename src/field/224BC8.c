@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s16 D_0023B1F8;
 extern u16 D_0023B1FA;
@@ -48,8 +49,8 @@ void func_00224BE8(S224BE8 *in) {
             in->angle += 360.0f;
         }
         D_0023B20C = in->angle;
-        c = (*(f32 (**)(s32))0x100598)((s32)((-D_0023B20C * 65536.0) / 360.0));
-        s = (*(f32 (**)(s32))0x100A44)((s32)((-D_0023B20C * 65536.0) / 360.0));
+        c = njCos((s32)((-D_0023B20C * 65536.0) / 360.0));
+        s = njSin((s32)((-D_0023B20C * 65536.0) / 360.0));
         zero = 0.0f;
         D_0023B210[0] = D_0023B208 * c - s * zero;
         D_0023B210[1] = D_0023B208 * s + c * zero;

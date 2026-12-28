@@ -1,5 +1,6 @@
 /* score 1700 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -32,7 +33,7 @@ inline static void Strip(S22A810Vert *v, f32 x, s32 color) {
     v[3].x = x + 320.0f;
     v[3].y = 480.0f;
     v[3].z = 0.75f;
-    (*((void (**)(S22A810Vert *, s32, s32)) 0x1005E4))(v, 4, 1);
+    (*((void (**)(S22A810Vert *, s32, s32)) njDrawPolygonSlot))(v, 4, 1);
 }
 
 void func_0022A068(S22A810 *gauge) {

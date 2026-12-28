@@ -1,5 +1,6 @@
 /* score 890 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -35,13 +36,13 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
     zero = *radius;
     r = zero;
     one = 1.0f;
-    (*((void (**)(void)) 0x10087C))();
+    (*((void (**)(void)) njPushMatrixExSlot))();
     center[0] = zero;
     center[1] = zero;
     center[2] = zero;
     *radius = zero;
     do {
-        (*((void (**)(s32)) 0x100A98))(0);
+        njUnitMatrix(0);
         state = node->state;
         if (!(state & 1)) {
             func_00214658(node->unkC);
@@ -78,5 +79,5 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
         node = node->next;
     }
     while (node != 0);
-    (*((void (**)(void)) 0x10080C))();
+    njPopMatrixEx();
 }

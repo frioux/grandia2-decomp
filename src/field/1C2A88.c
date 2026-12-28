@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "field_shop.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x3A];
@@ -14,7 +15,7 @@ typedef struct {
     u8 unk0[0x24];
     s8 count[0x400];
 } SaveItems;
-#define sysMemset (((void *(**)(void *, s32, s32))0x10199C)[0])
+#define sysMemset (((void *(**)(void *, s32, s32))memsetSlot)[0])
 extern SaveItems *D_0023A358;
 extern Item *mapModelTable;
 extern s32 (*D_00246C0C)[0x100];

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x12];
@@ -64,61 +65,61 @@ void func_001884D0(void) {
 
     member += D_00246630;
 
-    DebugPrintf(0x30004, STR_0023E5D0, member->unk12);
-    DebugPrintf(0x170004, STR_0023E5E0, member->unk68);
-    DebugPrintf(0x30005, STR_0023E5F8, member->unk14);
-    DebugPrintf(0x170005, STR_0023E608, member->unk18);
-    DebugPrintf(0x30006, STR_0023E618);
-    (*(void (**)(s32, u32, s32))0x100814)(0xF0006, member->unk67, 8);
-    DebugPrintf(0x30007, STR_0023E628, member->unk1C);
-    DebugPrintf(0x170007, STR_0023E638, member->unk1E);
-    DebugPrintf(0x30008, STR_0023E648, member->unk20);
-    DebugPrintf(0x170008, STR_0023E658, member->unk22);
-    DebugPrintf(0x30009, STR_0023E668, member->unk24);
-    DebugPrintf(0x170009, STR_0023E678, member->unk26);
-    DebugColor(0xFFC0C000);
-    DebugPrintf(0x3000A, STR_0023E688, member->unk28);
-    DebugPrintf(0x3000B, STR_0023E698, member->unk2A);
-    DebugPrintf(0x3000C, STR_0023E6A8, member->unk2C);
-    DebugPrintf(0x3000D, STR_0023E6B8, member->unk2E);
-    DebugPrintf(0x3000E, STR_0023E6C8, member->unk30);
-    DebugPrintf(0x3000F, STR_0023E6D8, member->unk32);
-    DebugPrintf(0x17000A, STR_0023E6E8, member->unk34);
-    DebugPrintf(0x17000B, STR_0023E6F8, member->unk36);
-    DebugPrintf(0x17000C, STR_0023E708, member->unk38);
-    DebugPrintf(0x17000D, STR_0023E718, member->unk3A);
-    DebugPrintf(0x17000E, STR_0023E728, member->unk3C);
-    DebugPrintf(0x17000F, STR_0023E738, member->unk3E);
-    DebugColor(0xFFC0C0C0);
-    DebugPrintf(0x30010, STR_0023E748, member->unk40);
-    DebugPrintf(0x30011, STR_0023E760, member->unk42);
-    DebugPrintf(0x30012, STR_0023E778, member->unk44);
-    DebugPrintf(0x170010, STR_0023E790, member->unk46);
-    DebugPrintf(0x170011, STR_0023E7A8, member->unk48);
-    DebugPrintf(0x170012, STR_0023E7C0, member->unk4A);
-    DebugColor(0xFFC0C000);
-    DebugPrintf(0x30013, STR_0023E7D8, member->unk4C);
+    njPrint(0x30004, STR_0023E5D0, member->unk12);
+    njPrint(0x170004, STR_0023E5E0, member->unk68);
+    njPrint(0x30005, STR_0023E5F8, member->unk14);
+    njPrint(0x170005, STR_0023E608, member->unk18);
+    njPrint(0x30006, STR_0023E618);
+    njPrintB(0xF0006, member->unk67, 8);
+    njPrint(0x30007, STR_0023E628, member->unk1C);
+    njPrint(0x170007, STR_0023E638, member->unk1E);
+    njPrint(0x30008, STR_0023E648, member->unk20);
+    njPrint(0x170008, STR_0023E658, member->unk22);
+    njPrint(0x30009, STR_0023E668, member->unk24);
+    njPrint(0x170009, STR_0023E678, member->unk26);
+    njPrintColor(0xFFC0C000);
+    njPrint(0x3000A, STR_0023E688, member->unk28);
+    njPrint(0x3000B, STR_0023E698, member->unk2A);
+    njPrint(0x3000C, STR_0023E6A8, member->unk2C);
+    njPrint(0x3000D, STR_0023E6B8, member->unk2E);
+    njPrint(0x3000E, STR_0023E6C8, member->unk30);
+    njPrint(0x3000F, STR_0023E6D8, member->unk32);
+    njPrint(0x17000A, STR_0023E6E8, member->unk34);
+    njPrint(0x17000B, STR_0023E6F8, member->unk36);
+    njPrint(0x17000C, STR_0023E708, member->unk38);
+    njPrint(0x17000D, STR_0023E718, member->unk3A);
+    njPrint(0x17000E, STR_0023E728, member->unk3C);
+    njPrint(0x17000F, STR_0023E738, member->unk3E);
+    njPrintColor(0xFFC0C0C0);
+    njPrint(0x30010, STR_0023E748, member->unk40);
+    njPrint(0x30011, STR_0023E760, member->unk42);
+    njPrint(0x30012, STR_0023E778, member->unk44);
+    njPrint(0x170010, STR_0023E790, member->unk46);
+    njPrint(0x170011, STR_0023E7A8, member->unk48);
+    njPrint(0x170012, STR_0023E7C0, member->unk4A);
+    njPrintColor(0xFFC0C000);
+    njPrint(0x30013, STR_0023E7D8, member->unk4C);
     for (i = 0; i < 5; i++) {
-        DebugPrintf(line | 0x30000, STR_0023E7F0, i, member->unk4D[i]);
-        DebugPrintf(line++ | 0x170000, STR_0023E808, i, member->unk53[i]);
+        njPrint(line | 0x30000, STR_0023E7F0, i, member->unk4D[i]);
+        njPrint(line++ | 0x170000, STR_0023E808, i, member->unk53[i]);
     }
-    DebugColor(0xFFC0C0C0);
-    DebugPrintf(line++ | 0x30000, STR_0023E820, member->unk59);
-    DebugPrintf(line++ | 0x30000, STR_0023E838, member->unk5A);
-    DebugPrintf(line++ | 0x30000, STR_0023E850, member->unk5B);
-    DebugPrintf(line++ | 0x30000, STR_0023E868, member->unk5C);
-    DebugPrintf(line++ | 0x30000, STR_0023E880, member->unk5D);
-    DebugPrintf(line | 0x30000, STR_0023E898);
-    (*(void (**)(s32, u32, s32))0x100814)(line++ | 0xF0000, member->unk5E, 8);
+    njPrintColor(0xFFC0C0C0);
+    njPrint(line++ | 0x30000, STR_0023E820, member->unk59);
+    njPrint(line++ | 0x30000, STR_0023E838, member->unk5A);
+    njPrint(line++ | 0x30000, STR_0023E850, member->unk5B);
+    njPrint(line++ | 0x30000, STR_0023E868, member->unk5C);
+    njPrint(line++ | 0x30000, STR_0023E880, member->unk5D);
+    njPrint(line | 0x30000, STR_0023E898);
+    njPrintB(line++ | 0xF0000, member->unk5E, 8);
     line -= 6;
-    DebugPrintf(line++ | 0x170000, STR_0023E8A8, member->unk5F);
-    DebugPrintf(line++ | 0x170000, STR_0023E8C0, member->unk60);
-    DebugPrintf(line++ | 0x170000, STR_0023E8D8, member->unk61);
-    DebugPrintf(line++ | 0x170000, STR_0023E8F0, member->unk62);
-    DebugPrintf(line++ | 0x170000, STR_0023E908, member->unk63);
-    DebugPrintf(line++ | 0x170000, STR_0023E920, member->unk64);
-    DebugPrintf(line++ | 0x170000, STR_0023E938, member->unk65);
-    DebugPrintf(line++ | 0x170000, STR_0023E950, member->unk66);
-    DebugColor(0xFFC0C000);
-    DebugColor(0xFFC0C0C0);
+    njPrint(line++ | 0x170000, STR_0023E8A8, member->unk5F);
+    njPrint(line++ | 0x170000, STR_0023E8C0, member->unk60);
+    njPrint(line++ | 0x170000, STR_0023E8D8, member->unk61);
+    njPrint(line++ | 0x170000, STR_0023E8F0, member->unk62);
+    njPrint(line++ | 0x170000, STR_0023E908, member->unk63);
+    njPrint(line++ | 0x170000, STR_0023E920, member->unk64);
+    njPrint(line++ | 0x170000, STR_0023E938, member->unk65);
+    njPrint(line++ | 0x170000, STR_0023E950, member->unk66);
+    njPrintColor(0xFFC0C000);
+    njPrintColor(0xFFC0C0C0);
 }

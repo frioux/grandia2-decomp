@@ -1,5 +1,6 @@
 /* Score 1721: right length; registers, operands or order differ, jump table differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s8 kind;
@@ -90,7 +91,7 @@ s32 func_001C7F50(Effect1C7F50 *e, s32 who) {
     for (i = 0; i < count; i++) {
         member = &D_0023A360[targets[i]];
         gain = &D_0023A3A8->gain[targets[i]];
-        (*((s32 (**)(Member1C7F50 *, Member1C7F50 *, s32)) 0x1019A0))(&now, member, sizeof(Member1C7F50));
+        (*((s32 (**)(Member1C7F50 *, Member1C7F50 *, s32)) memcpySlot))(&now, member, sizeof(Member1C7F50));
         func_001C9288(&now, 0, 0, 0, 3);
         if (member->status & e->cures) {
             return 1;

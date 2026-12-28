@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 f32 func_00196BA8(void *arg0, void *arg1) {
     return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8));
@@ -19,8 +20,8 @@ void VecSnapToAxisB(f32 *in, f32 *out) {
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;

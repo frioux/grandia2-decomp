@@ -5,6 +5,7 @@
  * (1260) but is wrong. Written with `goto` for the loop it matches the loop
  * body but not the code around it. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -252,12 +253,12 @@ void func_00196190(u8 *text, s32 length) {
     while (0);
     size = top | ((((width < width2) ? (width2) : (width)) - 1) & 0x1FFF);
     func_00191D90(size);
-    (*((void *(**)(void *, s32, s32)) 0x10199C))(D_00236E20, 0, 0x400);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20, &head, 2);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 2, &size, 2);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + 4, text, length);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 4), &next, 2);
-    (*((void *(**)(void *, void *, s32)) 0x1019A0))(D_00236E20 + (length + 6), &box, 1);
+    (*((void *(**)(void *, s32, s32)) memsetSlot))(D_00236E20, 0, 0x400);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_00236E20, &head, 2);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_00236E20 + 2, &size, 2);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_00236E20 + 4, text, length);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_00236E20 + (length + 4), &next, 2);
+    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_00236E20 + (length + 6), &box, 1);
     if ((D_00236CC0.id == 0xFFFF) || ((D_00236CC0.id & 0xF000) == 0xE000)) {
         MsgReset();
         D_00236CC0.script = D_00236E20;

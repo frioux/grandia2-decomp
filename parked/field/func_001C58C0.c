@@ -3,6 +3,7 @@
  * differ. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     void *texture;
@@ -91,7 +92,7 @@ s32 func_001C58C0(void) {
     s32 *open;
     switch (D_00238625) {
         case 0:
-            (*(s32 (**)(s32))0x1003A4)(D_0023A354);
+            func_00255838(D_0023A354);
             D_00246C48 = 0;
             D_00246C30 = 1;
             D_00238618 = (D_00246C38.x = (D_0023861C = (D_00246C38.y = 0.0f)));
@@ -100,9 +101,9 @@ s32 func_001C58C0(void) {
             D_00246C18 = FieldHeapAlloc(0x40);
             D_00246C1C = FieldHeapAlloc(0x40);
             D_00246C20 = FieldHeapAlloc(0x40);
-            (*(void (**)(s32 *, s32, s32))0x10199C)(D_00246C18, 0, 0x40);
-            (*(void (**)(s32 *, s32, s32))0x10199C)(D_00246C1C, 0, 0x40);
-            (*(s32 (**)(s32 *, s32, s32))0x10199C)(D_00246C20, 0, 0x40);
+            (*(void (**)(s32 *, s32, s32))memsetSlot)(D_00246C18, 0, 0x40);
+            (*(void (**)(s32 *, s32, s32))memsetSlot)(D_00246C1C, 0, 0x40);
+            (*(s32 (**)(s32 *, s32, s32))memsetSlot)(D_00246C20, 0, 0x40);
             D_00246C28 = 0;
             D_00246C24 = 0;
             D_00246C2C = ScriptVarRead(1, 0x104);
@@ -124,7 +125,7 @@ s32 func_001C58C0(void) {
             size = FieldReadSectors(read) << 11;
             copy = FieldHeapAlloc(size);
             data = FieldReadData(read);
-            (*(void (**)(s32 *, void *, s32))0x1007B4)(copy, data, size >> 5);
+            (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(copy, data, size >> 5);
             FieldHeapFree(data);
             D_00238628 = copy;
             FieldReadFree(read);
@@ -139,8 +140,8 @@ s32 func_001C58C0(void) {
             break;
         case 5:
             for (i = 0; i < 16; i++) {
-            (*(s32 (**)(u8 *, s32, s32, s32, s32))0x100A18)(D_00236E84 + (i * 0x2C), D_00236E78, 0x8902, 0x200, 0x20);
-            (*(s32 (**)(TexName *, u8 *, u32, s32))0x100A20)(&D_00239B70[i], D_00236E84 + (i * 0x2C), 0x8A100000 + i, 0x40800000);
+            (*(s32 (**)(u8 *, s32, s32, s32, s32))njSetTextureInfoSlot)(D_00236E84 + (i * 0x2C), D_00236E78, 0x8902, 0x200, 0x20);
+            (*(s32 (**)(TexName *, u8 *, u32, s32))njSetTextureNameSlot)(&D_00239B70[i], D_00236E84 + (i * 0x2C), 0x8A100000 + i, 0x40800000);
         }
             D_002397D8.textures = D_00239B70;
             D_002397D8.count = 16;
@@ -167,7 +168,7 @@ s32 func_001C58C0(void) {
                     D_00236DF9 = 0xE;
                 }
                 open++;
-                (*(void (**)(s32 *, s32, s32))0x10199C)(buf, 0, 0x40);
+                (*(void (**)(s32 *, s32, s32))memsetSlot)(buf, 0, 0x40);
                 n = MsgTextCopy(i - 0x1FFF, buf, 1);
                 D_00246C60[D_00246C28] = n;
                 render.page = D_00246C24;
@@ -189,7 +190,7 @@ s32 func_001C58C0(void) {
                 TextRender render;
                 u8 after[0x40];
                 D_00236DF9 = 0x3F;
-                (*(void (**)(s32 *, s32, s32))0x10199C)(buf, 0, 0x40);
+                (*(void (**)(s32 *, s32, s32))memsetSlot)(buf, 0, 0x40);
                 n = MsgTextCopy(i - 0x1FFF, buf, 1);
                 render.texture = &D_002397D8;
                 render.page = count + 8;

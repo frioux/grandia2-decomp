@@ -1,9 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108064[];
-extern u8 D_00108114[];
 extern u8 D_001082F8[];
 extern u8 D_0010833C[];
 extern u8 D_00108368[];
@@ -38,7 +37,7 @@ void func_011118B0(s32 a0) {
                 M(f32, v4, 0x14) = (M(f32, v4, 0x14) + M(f32, v4, 0x20));
                 M(f32, v4, 0x1c) = (M(f32, v4, 0x1c) - 0.5f);
                 if (!((*(s32 *)(*(s32 *)D_00108368) != 128) || (M(s32, a0, 0x48) < 64))) {
-                    vC = (*(s32 (**)(s32, s32))D_00108114)(M(s32, a0, 0x58), 1);
+                    vC = UnitPartPosition(M(s32, a0, 0x58), 1);
                     {
                         x = *(*(f32 **)&vC)++;
                         y = *(*(f32 **)&vC)++;
@@ -55,7 +54,7 @@ void func_011118B0(s32 a0) {
                         v14 = M(s32, a0, 0x74);
                         M(s32, a0, 0x48) = M(s32, v4, 0x30);
                         M(s32, a0, 0x74) = M(s32, v4, 0x34);
-                        (*(s32 (**)(s32, s32, s32))D_00108064)(a0, vC, (((M(s32, v4, 0x24)) + 0x8000) & 0xffff));
+                        func_0011CE28(a0, vC, (((M(s32, v4, 0x24)) + 0x8000) & 0xffff));
                         M(s32, a0, 0x48) = v10;
                         M(s32, a0, 0x74) = v14;
                         if (M(s32, vC, 0x48) != 68) {

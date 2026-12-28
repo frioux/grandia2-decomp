@@ -1,5 +1,6 @@
 /* Parked: score 35 (permuter). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 width;
@@ -64,7 +65,7 @@ void TutorialUpdate(void) {
     if (tutorial->state <= 0) {
         return;
     }
-    (*((void (**)(void *)) 0x100A14))(tutorial->box);
+    (*((void (**)(void *)) njSetTextureSlot))(tutorial->box);
     if (tutorial->fade == 2) {
         tutorial->gauge.open += 0.125f;
         if (tutorial->gauge.open >= 1.0f) {
@@ -72,7 +73,7 @@ void TutorialUpdate(void) {
             tutorial->fade = 3;
         }
         new_var2 = tutorial->gauge.open * 16384.0f;
-        tutorial->gauge.width = (*((f32 (**)(s32)) 0x100A44))(new_var2) * 520.0f;
+        tutorial->gauge.width = njSin(new_var2) * 520.0f;
     } else {
         if (tutorial->fade == 1) {
             tutorial->gauge.open -= 0.125f;
@@ -80,7 +81,7 @@ void TutorialUpdate(void) {
                 tutorial->gauge.open = 0.0f;
                 tutorial->fade = 0;
             }
-            tutorial->gauge.width = (*((f32 (**)(s32)) 0x100A44))(tutorial->gauge.open * 16384.0f) * 520.0f;
+            tutorial->gauge.width = njSin(tutorial->gauge.open * 16384.0f) * 520.0f;
         }
         if (tutorial->wait <= 0) {
             TutorialStep();
@@ -123,10 +124,10 @@ void TutorialUpdate(void) {
         D_00161808.repeat = 0;
         D_00161808.pressed = 0;
         if ((--tutorial->closing) <= 0) {
-            (*((void (**)(s32)) 0x102240))(0x7E);
-            (*((void (**)(void)) 0x100AB0))();
-            (*((void (**)(void)) 0x100AB0))();
-            (*((void (**)(void)) 0x100AB0))();
+            sdStop(0x7E);
+            njWaitVSync();
+            njWaitVSync();
+            njWaitVSync();
             func_00148158();
             D_00161884 = 1;
             tutorial->state = 0;

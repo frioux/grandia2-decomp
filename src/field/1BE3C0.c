@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 void func_001BE3C0(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {
     NJS_POINT2 *p = poly->p;
@@ -13,7 +14,7 @@ void func_001BE3C0(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {
         p->y *= y;
         p++;
     }
-    (*(void (**)(NJS_POINT2COL *, s32, f32, u32))0x1005E8)(poly, n, pri, attr);
+    njDrawPolygon2D(poly, n, pri, attr);
 }
 
 void func_001BE450(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {
@@ -28,5 +29,5 @@ void func_001BE450(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {
         p->y *= y;
         p++;
     }
-    (*(void (**)(NJS_POINT2COL *, s32, f32, u32))0x1005E8)(poly, n, pri, attr);
+    njDrawPolygon2D(poly, n, pri, attr);
 }

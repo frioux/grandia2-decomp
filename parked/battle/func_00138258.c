@@ -1,5 +1,6 @@
 /* Parked: score 150. Draws the status icons; the zeroing of the color tail is placed later than in the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 kind;
@@ -23,7 +24,7 @@ void func_00138258(void) {
     f32 screen[4];
     s32 i;
 
-    (*(void (**)(s32, u32))0x1009F4)(1, 0x80FFFFFF);
+    njSetQuadTexture(1, 0x80FFFFFF);
     color[2] = 0;
     color[3] = 0;
     for (i = 0; i < 12; i++) {

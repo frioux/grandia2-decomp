@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 extern SndManager D_00237238;
 
@@ -7,7 +8,6 @@ extern s32 D_002467DC; /* sound number of the background sound; 0: none */
 extern s32 D_002467E0; /* its handle */
 extern s32 D_002467E4; /* its volume */
 
-#define sdRelease (*(void (**)(s32))0x102240)
 
 /* Stops the sounds of the map and remembers the background sound. */
 void func_0019E6F8(void) {
@@ -33,7 +33,7 @@ void func_0019E6F8(void) {
                         slot->used = 0;
                         slot->sound = 0;
                     }
-                    sdRelease(i);
+                    sdStop(i);
                 }
             }
         }

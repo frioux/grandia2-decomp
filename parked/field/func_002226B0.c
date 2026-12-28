@@ -1,5 +1,6 @@
 /* score 1375 - order of the final state copy */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[4];
@@ -56,8 +57,8 @@ void func_002226B0(S2226B0 *obj) {
     }
     value = (obj->bottom - obj->top) / obj->spacing;
     value = __builtin_fabsf(value);
-    value = (*((f32 (**)(f32)) 0x101928))(value);
-    count = (s32) (*((f32 (**)(f32)) 0x101928))(value * obj->density);
+    value = (*((f32 (**)(f32)) ceilf_3Slot))(value);
+    count = (s32) (*((f32 (**)(f32)) ceilf_3Slot))(value * obj->density);
     size = (obj->density * 0.2f) + 0.1f;
     D_0023B1CC = size;
     drops = (s32) (size * 32.0f);

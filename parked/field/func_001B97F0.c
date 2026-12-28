@@ -1,6 +1,7 @@
 /* Score 390: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x1C];
@@ -13,7 +14,7 @@ typedef struct {
     u8 unk28[0x44];
 } Member;
 
-#define sysMemcpy (((s32 (**)(void *, void *, s32))0x1019A0)[0])
+#define sysMemcpy (((s32 (**)(void *, void *, s32))memcpySlot)[0])
 
 extern Member *D_0023A360;
 extern NJS_TEXLIST D_002397D0;

@@ -1,11 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00102240[];
-extern u8 D_0010805C[];
-extern u8 D_0010806C[];
-extern u8 D_00108140[];
 extern u8 D_001082F8[];
 extern s32 func_01650458(s32, s32);
 extern s32 func_01650930(s32);
@@ -23,16 +20,16 @@ void func_01650078(s32 a0) {
         *(s32 *)v8 = 1;
         M(s32, v8, 0x19c) = -1;
         M(s32, a0, 0xc) = 0;
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(2, 128, M(s32, a0, 0x18), 0);
+        CameraStart(2, 128, M(s32, a0, 0x18), 0);
         M(s32, a0, 0x8)++;
     case 1:
     case 2:
         func_01650458(a0, v8);
         if (!(*(s32 *)v8 || (M(s32, v8, 0x19c) != -1))) {
-            M(s32, v8, 0x19c) = (*(s32 (**)(s32, s32))D_00108140)(0x659, 0);
+            M(s32, v8, 0x19c) = SePlayHeld(0x659, 0);
         }
         if (M(s32, a0, 0xc) == 64) {
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), func_016513F0);
+            CameraStart(0, 120, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), func_016513F0);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }
@@ -43,7 +40,7 @@ void func_01650078(s32 a0) {
         break;
     case 3:
         M(s32, a0, 0x24) = func_016509E8;
-        (*(s32 (**)(s32, s32))D_00108140)(0x65a, 0);
+        SePlayHeld(0x65a, 0);
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
     case 4:
@@ -53,13 +50,13 @@ void func_01650078(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
         }
         if (M(s32, a0, 0xc) == 40) {
-            (*(s32 (**)(s32, s32))D_00108140)(0x65b, 0);
+            SePlayHeld(0x65b, 0);
         }
         if (M(s32, a0, 0xc) == 88) {
-            (*(s32 (**)(s32, s32))D_0010806C)(M(s32, a0, 0x18), 0);
-            (*(s32 (**)(s32, s32))D_00108140)(0x65c, 0);
+            func_0011DEB0(M(s32, a0, 0x18), 0);
+            SePlayHeld(0x65c, 0);
             if (M(s32, v8, 0x19c) != -1) {
-                (*(s32 (**)(s32))D_00102240)(M(s32, v8, 0x19c));
+                sdStop(M(s32, v8, 0x19c));
             }
         }
         if (M(s32, a0, 0xc) == M(s32, v8, 0x18c)) {
@@ -72,7 +69,7 @@ void func_01650078(s32 a0) {
         M(s32, a0, 0x24) = 0;
         M(s32, M(s32, a0, 0x18), 0x50)++;
         M(s32, M(s32, a0, 0x18), 0x54) = 0;
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(1, 64, 0, 0);
+        CameraStart(1, 64, 0, 0);
         break;
     }
 }

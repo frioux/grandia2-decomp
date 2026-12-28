@@ -1,5 +1,6 @@
 /* score 16747 - compiling draft of the save data builder, not yet matched */
 #include "common.h"
+#include "slots.h"
 
 extern void MsgTextCopy();
 extern void EvtScnrFlagSet();
@@ -208,14 +209,14 @@ void func_00204EA8(u8 *arg0) {
     (*(f32 *)((u8 *)(arg0) + 0xE6C)) = (f32) (*(f32 *)((u8 *)(temp_s2) + 0x65C));
     (*(u8 *)((u8 *)(arg0) + 0xE70)) = (u8) (*(u8 *)((u8 *)(temp_s2) + 0x668));
     EvtScnrFlagSet(0x8C8, D_002397FD, var_a2_5, &D_0023A378);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0x834, temp_s5, 0x400);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xC34, temp_fp, 0x100);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xD34, sp58, 0x20);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xD54, sp64, 0x20);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp48, sp44, 0x10);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp50, sp4C, 0xA0);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp5C, sp54, 0x20);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp68, sp60, 8);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp70, sp6C, 0x10);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp40, sp74, 0x10);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0x834, temp_s5, 0x400);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0xC34, temp_fp, 0x100);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0xD34, sp58, 0x20);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0xD54, sp64, 0x20);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp48, sp44, 0x10);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp50, sp4C, 0xA0);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp5C, sp54, 0x20);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp68, sp60, 8);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp70, sp6C, 0x10);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp40, sp74, 0x10);
 }

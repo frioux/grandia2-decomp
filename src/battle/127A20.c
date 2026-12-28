@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     f32 position[3];
@@ -32,7 +33,7 @@ void func_00127A58(void *arg0, void *arg1) {
     temp_s1 = (*((void **) (((u8 *) arg1) + 0xC))) + 0x80;
     temp_s0 = (s32 *) ((((*((s32 *) (((u8 *) arg1) + 8))) & 0xF) * 0x254) + ((u8 *) (&D_00161B98)));
     temp_new = (f32 *) (((u8 *) (*((void **) (((u8 *) arg1) + 0xC)))) + 0x80);
-    *((f32 *) (((u8 *) arg0) + 0x58)) = (f32) (((*((f32 (**)(void *, void *)) 0x1005C4))(temp_s1, temp_s0) * 0.3f) + 512.0f);
+    *((f32 *) (((u8 *) arg0) + 0x58)) = (f32) (((*((f32 (**)(void *, void *)) njDistanceP2PSlot))(temp_s1, temp_s0) * 0.3f) + 512.0f);
     *((f32 *) (((u8 *) arg0) + 0x34)) = (f32) (((*((f32 *) (((u8 *) temp_s0) + 0))) + (*temp_new)) * 0.5f);
     *((f32 *) (((u8 *) arg0) + 0x3C)) = (f32) (((*((f32 *) (((u8 *) temp_s0) + 8))) + (*((f32 *) (((u8 *) temp_s1) + 8)))) * 0.5f);
 }
@@ -107,7 +108,7 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
                 f32 dx = other->position[0] - camera->x;
                 f32 dz = other->position[2] - camera->z;
 
-                d = (*(f32 (**)(f32))0x100A4C)(dx * dx + dz * dz);
+                d = njSqrt(dx * dx + dz * dz);
                 if (far < d) {
                     far = d;
                 }
@@ -117,7 +118,7 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
             f32 dx = shot->actor->position[0] - camera->x;
             f32 dz = shot->actor->position[2] - camera->z;
 
-            d = (*(f32 (**)(f32))0x100A4C)(dx * dx + dz * dz);
+            d = njSqrt(dx * dx + dz * dz);
             if (far < d) {
                 far = d;
             }

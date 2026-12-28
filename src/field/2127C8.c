@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00249368;
 
@@ -48,7 +49,7 @@ extern f32 func_00212F00(s32);
 extern void func_00213360(S239DB8 *);
 
 void func_002127D8(void) {
-    (*(void (**)(f32 *))0x10070C)(camField.eye);
+    (*(void (**)(f32 *))njInitCameraSlot)(camField.eye);
     camField.flags = 8;
     camField.eye[2] = 2400.0f;
     camField.unk54 = D_0024931C;
@@ -64,8 +65,8 @@ void func_002127D8(void) {
     camField.unk68 = 0;
     D_00239E28.state = D_0023AEE0;
     D_00239E28.state.distance = func_00212F00(camField.angle);
-    (*(void (**)(S23AEE0 *))0x100A04)(&D_00239E28.state);
-    (*(void (**)(f32 *, f32, f32))0x100964)(camField.eye, -350.0f, -60000.0f);
+    (*(void (**)(S23AEE0 *))njSetScreenSlot)(&D_00239E28.state);
+    njSetCameraDepth(camField.eye, -350.0f, -60000.0f);
     func_00213360(&camField);
     D_0023AF0C = 0;
 }

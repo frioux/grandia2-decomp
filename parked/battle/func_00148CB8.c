@@ -1,6 +1,7 @@
 /* Parked, score 20748 (5104 bytes, disc 5256). The result screen drawing as real C. Float and saved register
  * allocation and the order of the rectangle stores differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x20];
@@ -122,13 +123,9 @@ extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern s32 func_0010BAF0(s32, s32 *);
 extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))0x100A14)
-#define Blend (*(void (**)(s32))0x100884)
-#define Color (*(void (**)(s32, u32))0x1009F4)
-#define Alpha (*(void (**)(u32))0x1009F8)
-#define DrawRect (*(void (**)(Rect *, f32))0x100600)
-#define Cos (*(f32 (**)(s32))0x100A44)
-#define Flush (*(void (**)(void))0x100880)
+#define Texture (*(void (**)(void *))njSetTextureSlot)
+#define Alpha (*(void (**)(u32))njSetQuadTextureColorSlot)
+#define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
 #define SCALE 0.641025603f
 
 void func_00148CB8(void) {
@@ -155,13 +152,13 @@ void func_00148CB8(void) {
     func_0013D898(&w->party);
     func_0013D898(&w->spoils);
     func_0013D898(&w->members);
-    Blend(1);
+    njQuadTextureStart(1);
     Texture(w->texture);
     rect.uv.u1 = 0.84375f;
     rect.uv.v1 = 0.75f;
     rect.uv.u0 = 0.0f;
     rect.uv.v0 = 0.0f;
-    Color(8, 0xFFFFFFFF);
+    njSetQuadTexture(8, 0xFFFFFFFF);
     y = w->party.y;
     x = w->party.x;
     rect.x0 = x + 136.0f;
@@ -169,19 +166,19 @@ void func_00148CB8(void) {
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
-    Color(9, 0xFFFFFFFF);
+    njSetQuadTexture(9, 0xFFFFFFFF);
     rect.x0 = x + 112.0f;
     rect.y0 = y + 32.0f;
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
-    Color(10, 0xFFFFFFFF);
+    njSetQuadTexture(10, 0xFFFFFFFF);
     rect.x0 = x + 112.0f;
     rect.x1 = rect.x0 + 216.0f;
     rect.y0 = rect.y1;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
-    Color(11, 0xFFFFFFFF);
+    njSetQuadTexture(11, 0xFFFFFFFF);
     y += 80.0f;
     rect.x0 = x + 136.0f;
     rect.x1 = rect.x0 + 216.0f;
@@ -194,14 +191,14 @@ void func_00148CB8(void) {
     rect.y1 = rect.y0 + 24.0f;
     if (D_00165680.list[0].count != 0) {
         for (i = 0; i < 4 && D_00165680.list[i * 2].count != 0;) {
-            Color(i * 2, 0xFFFFFFFF);
+            njSetQuadTexture(i * 2, 0xFFFFFFFF);
             rect.x0 = x + 32.0f;
             rect.x1 = rect.x0 + 216.0f;
             DrawRect(&rect, SCALE);
             if (D_00165680.list[i * 2 + 1].count == 0) {
                 break;
             }
-            Color(i * 2 + 1, 0xFFFFFFFF);
+            njSetQuadTexture(i * 2 + 1, 0xFFFFFFFF);
             i++;
             rect.x0 = x + 32.0f + 272.0f;
             rect.x1 = rect.x0 + 216.0f;
@@ -213,31 +210,31 @@ void func_00148CB8(void) {
 
     y = w->members.y;
     x = w->members.x;
-    Color(12, 0xFFFFFFFF);
+    njSetQuadTexture(12, 0xFFFFFFFF);
     rect.x0 = x + 4.0f;
     rect.y0 = y + 152.0f;
     rect.x1 = rect.x0 + 216.0f;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
-    Color(8, 0xFFFFFFFF);
+    njSetQuadTexture(8, 0xFFFFFFFF);
     rect.x0 = x + 4.0f;
     rect.x1 = rect.x0 + 216.0f;
     rect.y0 = y + 124.0f;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
-    Color(9, 0xFFFFFFFF);
+    njSetQuadTexture(9, 0xFFFFFFFF);
     rect.x0 = 56.0f;
     rect.x1 = 272.0f;
     rect.y0 = w->rowY;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
-    Color(10, 0xFFFFFFFF);
+    njSetQuadTexture(10, 0xFFFFFFFF);
     rect.x0 = 56.0f;
     rect.y0 = w->rowY + 28.0f;
     rect.x1 = 272.0f;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
-    Color(11, 0xFFFFFFFF);
+    njSetQuadTexture(11, 0xFFFFFFFF);
     rect.x0 = 352.0f;
     rect.y0 = w->rowY;
     rect.x1 = 568.0f;
@@ -245,7 +242,7 @@ void func_00148CB8(void) {
     DrawRect(&rect, SCALE);
 
     Texture(D_00161AC0);
-    Color(4, 0xFFFFFFFF);
+    njSetQuadTexture(4, 0xFFFFFFFF);
     x = w->party.x;
     y = w->party.y;
     small.x0 = x + 136.0f + 212.0f;
@@ -316,7 +313,7 @@ void func_00148CB8(void) {
     scale.unkC = 0;
     scale.sy = 1.0f;
     scale.sx = 1.0f;
-    Color(4, 0xFFFFFFFF);
+    njSetQuadTexture(4, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AED8, w->titleX, 192.0f, SCALE);
     x = w->members.x;
     y = w->members.y;
@@ -325,22 +322,22 @@ void func_00148CB8(void) {
         if (unit->hp > 0) {
             step = i;
             Texture(D_00161AD4);
-            Color(2, 0xFFFFFFFF);
+            njSetQuadTexture(2, 0xFFFFFFFF);
             func_00118B08(&scale, &D_0016AF98[D_00161B18[i].data->kind], x + 104.0f + step * 112.0f, y + 24.0f - 24.0f + 24.0f, SCALE);
             if (D_00161B18[i].bonus <= 0) {
                 Texture(D_00161AD0);
-                Color(i, 0xFF808080);
+                njSetQuadTexture(i, 0xFF808080);
             } else {
                 if (w->levels[i] > 0) {
                     Texture(D_00165E40);
                 } else {
                     Texture(D_00161AD0);
                 }
-                Color(i, 0xFFFFFFFF);
+                njSetQuadTexture(i, 0xFFFFFFFF);
             }
             func_00118B08(&scale, D_0016AF98, x + 104.0f + step * 112.0f, y + 24.0f, SCALE);
             Texture(D_00165E40);
-            Color(4, 0xFFFFFFFF);
+            njSetQuadTexture(4, 0xFFFFFFFF);
             func_00118B08(&scale, D_0016AEF8, x + 104.0f + 4.0f + step * 112.0f, y + 24.0f + 80.0f, 0.64935064f);
             value = w->levels[i];
             if (value > 0) {
@@ -351,9 +348,9 @@ void func_00148CB8(void) {
                 if (value < 48) {
                     func_00118B08(&scale, &D_0016AEF8[1], x + 104.0f + 48.0f + step * 112.0f, y + 152.0f + 24.0f - 48.0f + value, 0.66666663f);
                 } else {
-                    scale.sx = Cos((64 - value) << 10);
+                    scale.sx = njSin((64 - value) << 10);
                     if (w->levels[i] < 56) {
-                        scale.sy = (1.0f - Cos((w->levels[i] - 48) << 11)) * 0.7f + 0.3f;
+                        scale.sy = (1.0f - njSin((w->levels[i] - 48) << 11)) * 0.7f + 0.3f;
                     } else {
                         scale.sy = 0.3f;
                     }
@@ -361,13 +358,13 @@ void func_00148CB8(void) {
                 }
             }
             Texture(D_00161AC0);
-            Color(0, 0xFFF0D020);
+            njSetQuadTexture(0, 0xFFF0D020);
             count = func_0010BAF0(D_00161B18[i].unk128, digits);
             level = w->levels[i];
             if (level > 48) {
                 scale.sy = scale.sx = 2.0f;
             } else if (level > 16) {
-                scale.sy = scale.sx = Cos((level - 16) << 9) + 1.0f;
+                scale.sy = scale.sx = njSin((level - 16) << 9) + 1.0f;
             } else {
                 scale.sy = scale.sx = 1.0f;
             }
@@ -387,11 +384,11 @@ void func_00148CB8(void) {
     Texture(D_00165E40);
     x = w->party.x;
     y = w->party.y;
-    Color(4, 0xFFFFFFFF);
+    njSetQuadTexture(4, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AE78, x + 136.0f + 212.0f + 4.0f, y + 0.0f, SCALE);
     func_00118B08(&scale, &D_0016AE78[1], w->nameX, 52.0f, SCALE);
     Texture(D_00161AC0);
-    Color(1, 0xFFFFFFFF);
+    njSetQuadTexture(1, 0xFFFFFFFF);
     for (i = 0; i < D_00165DC8; i++) {
         if (i < 6) {
             func_00118B08(&scale, &D_0016AF18[D_00165DA8[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + i * 24.0f, y + 80.0f, SCALE);
@@ -400,14 +397,14 @@ void func_00148CB8(void) {
         }
     }
     Texture(D_00161AD4);
-    Color(3, 0xFFFFFFFF);
+    njSetQuadTexture(3, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AE18, x + 112.0f + 236.0f + 4.0f, y + 32.0f, SCALE);
     func_00118B08(&scale, &D_0016AE18[1], x + 112.0f + 236.0f + 4.0f, y + 32.0f + 24.0f, SCALE);
     func_00118B08(&scale, &D_0016AE18[2], x + 136.0f + 212.0f + 4.0f, y + 80.0f, SCALE);
     func_00118B08(&scale, D_0016AE18, 280.0f, w->rowY, SCALE);
     func_00118B08(&scale, &D_0016AE18[1], 280.0f, w->rowY + 28.0f, SCALE);
     func_00118B08(&scale, &D_0016AE18[2], 552.0f, w->rowY, SCALE);
-    Color(4, 0xFFFFFFFF);
+    njSetQuadTexture(4, 0xFFFFFFFF);
     x = w->spoils.x;
     y = w->spoils.y;
     if (D_00165680.list[0].count != 0) {
@@ -421,7 +418,7 @@ void func_00148CB8(void) {
         }
     }
     Texture(D_00165E40);
-    Color(4, 0xFFFFFFFF);
+    njSetQuadTexture(4, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AEB8, w->totalX, 192.0f, SCALE);
-    Flush();
+    njQuadTextureEnd();
 }

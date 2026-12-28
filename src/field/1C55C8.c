@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_001C39D8();
 extern void func_001C3E78();
@@ -67,7 +68,7 @@ s32 func_001C5698(s32 shop, s32 slot, s32 ask, s32 number) {
     u32 cost;
     s32 index;
 
-    (*(s32 (**)(Pack1C5698 *, Pack1C5698 *, s32))0x1019A0)(&copy, pack, sizeof(Pack1C5698));
+    (*(s32 (**)(Pack1C5698 *, Pack1C5698 *, s32))memcpySlot)(&copy, pack, sizeof(Pack1C5698));
     index = (shop << 8) + slot;
     items += D_00246C0C[index];
     cost = items->price * number;

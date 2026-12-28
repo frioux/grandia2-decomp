@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma oldas
 
 typedef struct {
@@ -47,10 +48,10 @@ void BtlStartCamSurprised(CameraView *view, CameraShot *shot) {
         }
         break;
     case 2:
-        view->length = (*(f32 (**)(s32))0x100A44)(shot->timer * 0xE3) * 1200.0f + 840.0f;
+        view->length = njSin(shot->timer * 0xE3) * 1200.0f + 840.0f;
         view->width = shot->timer * 9.722222f + 1.0f;
         if (shot->timer < 0x49) {
-            view->roll = (*(f32 (**)(s32))0x100598)(shot->timer * 0x1C7) * 16384.0f + 16384.0f;
+            view->roll = njCos(shot->timer * 0x1C7) * 16384.0f + 16384.0f;
         }
         if (++shot->timer >= 0xA0) {
             CameraStart(1, 0x40, 0, 0);

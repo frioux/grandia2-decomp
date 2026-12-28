@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00164BBC;
 
@@ -28,14 +29,14 @@ extern u8 D_00164B8C[];
 void DrawViewSet(s32 mode) {
     f32 out[3];
 
-    (*(void (**)(f32, f32, f32))0x1004DC)(D_00164B50.x, D_00164B50.y, D_00164B50.z);
+    func_00257528(D_00164B50.x, D_00164B50.y, D_00164B50.z);
     if (mode == 1) {
-        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale, D_00164B50.unk8);
+        njCnkSetEasyLightIntensity(D_00164B50.unk10 * D_00164B50.scale, D_00164B50.unk8);
     } else {
-        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale * D_0016D724, D_00164B50.unk8);
+        njCnkSetEasyLightIntensity(D_00164B50.unk10 * D_00164B50.scale * D_0016D724, D_00164B50.unk8);
     }
-    (*(void (**)(s32, u8 *, f32 *))0x100428)(0, D_00164B8C, out);
-    (*(void (**)(f32, f32, f32))0x1004D8)(out[0], out[1], out[2]);
+    njCalcVector(0, D_00164B8C, out);
+    func_00257508(out[0], out[1], out[2]);
 }
 
 /* DrawViewSet with the second value taken part of the way to two minus itself. */
@@ -43,13 +44,13 @@ void DrawViewSetBlend(s32 mode, f32 t) {
     f32 out[3];
     f32 second;
 
-    (*(void (**)(f32, f32, f32))0x1004DC)(D_00164B50.x, D_00164B50.y, D_00164B50.z);
+    func_00257528(D_00164B50.x, D_00164B50.y, D_00164B50.z);
     second = (2.0f - D_00164B50.unk8) * t + D_00164B50.unk8;
     if (mode == 1) {
-        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale, second);
+        njCnkSetEasyLightIntensity(D_00164B50.unk10 * D_00164B50.scale, second);
     } else {
-        (*(void (**)(f32, f32))0x1004E0)(D_00164B50.unk10 * D_00164B50.scale * D_0016D724, second);
+        njCnkSetEasyLightIntensity(D_00164B50.unk10 * D_00164B50.scale * D_0016D724, second);
     }
-    (*(void (**)(s32, u8 *, f32 *))0x100428)(0, D_00164B8C, out);
-    (*(void (**)(f32, f32, f32))0x1004D8)(out[0], out[1], out[2]);
+    njCalcVector(0, D_00164B8C, out);
+    func_00257508(out[0], out[1], out[2]);
 }

@@ -1,5 +1,6 @@
 /* Parked: score 7923, 80 bytes short. A leap attack state machine; the unit position accesses share addresses differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0;
@@ -94,12 +95,8 @@ extern void func_00138B18(Actor *);
 extern s32 KeyListFind(Actor *, s32, s32);
 extern void SePlay(s32, Vec3 *);
 
-#define Random() ((*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f))
-#define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
-#define ANGLE(x, z) ((s32)((double)ATAN2(x, z) * 65536.0 / 6.283185307179586))
-#define SQRT (*(f32 (**)(f32))0x100A4C)
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
+#define Random() (syRand() * (1.0f / 32768.0f))
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames;
@@ -136,11 +133,11 @@ void func_00151EE8(Actor *actor) {
             switch (actor->step) {
                 case 0:
                     HEADING();
-                    x = SIN(actor->angle + 0x4000) * 100.0f + actor->position.x;
-                    z = COS(actor->angle + 0x4000) * 100.0f + actor->position.z;
+                    x = njSin(actor->angle + 0x4000) * 100.0f + actor->position.x;
+                    z = njCos(actor->angle + 0x4000) * 100.0f + actor->position.z;
                     first = x * x + z * z;
-                    x = SIN(actor->angle - 0x4000) * 100.0f + actor->position.x;
-                    z = COS(actor->angle - 0x4000) * 100.0f + actor->position.z;
+                    x = njSin(actor->angle - 0x4000) * 100.0f + actor->position.x;
+                    z = njCos(actor->angle - 0x4000) * 100.0f + actor->position.z;
                     second = x * x + z * z;
                     if (first < second) {
                         actor->side = 20.0f;
@@ -176,7 +173,7 @@ void func_00151EE8(Actor *actor) {
                         if (actor->time < 6 && !(actor->time & 1)) {
                             PtclBtlDustSpawn(2, 0, actor->position.x, actor->position.z);
                         }
-                        func_0012A5B0(actor, actor->angle + 0x4000, 3, actor->side * (1.0f - SIN(actor->time << 10)));
+                        func_0012A5B0(actor, actor->angle + 0x4000, 3, actor->side * (1.0f - njSin(actor->time << 10)));
                         if (actor->time < 4) {
                             D_00164E98[actor->index] = (4 - actor->time) * 0.25f;
                             if (actor->time == 1) {
@@ -226,13 +223,13 @@ void func_00151EE8(Actor *actor) {
                         actor->unk34 = 0;
                         actor->last = actor->end;
                         HEADING();
-                        far = SQRT((TARGET->position.x - actor->position.x) * (TARGET->position.x - actor->position.x) + (TARGET->position.z - actor->position.z) * (TARGET->position.z - actor->position.z)) + (D_00161B00[data->kind - 1].reach + actor->radius + TARGET->radius);
-                        (*(void (**)(void))0x10087C)();
+                        far = njSqrt((TARGET->position.x - actor->position.x) * (TARGET->position.x - actor->position.x) + (TARGET->position.z - actor->position.z) * (TARGET->position.z - actor->position.z)) + (D_00161B00[data->kind - 1].reach + actor->radius + TARGET->radius);
+                        (*(void (**)(void))njPushMatrixExSlot)();
                         far *= 0.05f;
                         for (i = 19; i >= 0; i--) {
-                            BtlUnitMoveClamped(actor, SIN(actor->angle) * far, COS(actor->angle) * far);
+                            BtlUnitMoveClamped(actor, njSin(actor->angle) * far, njCos(actor->angle) * far);
                         }
-                        (*(void (**)(void))0x10080C)();
+                        njPopMatrixEx();
                     } else {
                         if (gSpecialBattle <= 100) {
                             Vec2 home;

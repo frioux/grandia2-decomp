@@ -1,13 +1,14 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_002148B8(s32);
 
 void func_001F8308(void) {
-    (*(s32 (**)(void)) 0x10033C)();
-    (*(void (**)(void)) 0x1017D0)();
-    (*(s32 (**)(void)) 0x101608)();
-    (*(void (**)(void)) 0x100658)();
-    (*(void (**)(void)) 0x1017B0)();
-    (*(void (**)(void)) 0x10179C)();
+    func_00254EA8();
+    func_0025F458();
+    func_0025EAB8();
+    njExitSystem();
+    func_0025F288();
+    func_0025F078();
     func_002148B8(0xF);
 }

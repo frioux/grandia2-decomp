@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Player00114E50 Player00114E50;
 
@@ -27,7 +28,7 @@ void func_00114E50(void) {
             BattleFree(D_0016CB9C);
             D_00161898 = 0;
         }
-        (*(void (**)(void))0x101538)();
+        func_00256910();
         D_00161894 = 0;
     }
 }

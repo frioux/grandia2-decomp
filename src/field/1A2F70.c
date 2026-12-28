@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0xC];
@@ -26,14 +27,14 @@ void func_001B89F8(s32 arg);
 
 void func_001A2F70(void) {
     func_001A08A8(D_00236E78, 0, 0x20000);
-    (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84, D_00236E78, 0x8902, 0x200, 0x20);
-    (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239D80[0], D_00236E84, 0x89180000, 0x40800000);
-    (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + 2, D_00236E78, 0x8902, 0x100, 0x20);
-    (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239D80[2], D_00236E84 + 2, 0x89180002, 0x40800000);
-    (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + 3, D_00236E78, 0x8902, 0x100, 0x20);
-    (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239D80[3], D_00236E84 + 3, 0x89180003, 0x40800000);
-    (*(void (**)(void *, s32, s32, s32, s32))0x100A18)(D_00236E84 + 1, D_00236E78, 0x8902, 0x80, 0x20);
-    (*(void (**)(Entry *, void *, s32, s32))0x100A20)(&D_00239D80[1], D_00236E84 + 1, 0x89180001, 0x40800000);
+    njSetTextureInfo(D_00236E84, D_00236E78, 0x8902, 0x200, 0x20);
+    njSetTextureName(&D_00239D80[0], D_00236E84, 0x89180000, 0x40800000);
+    njSetTextureInfo(D_00236E84 + 2, D_00236E78, 0x8902, 0x100, 0x20);
+    njSetTextureName(&D_00239D80[2], D_00236E84 + 2, 0x89180002, 0x40800000);
+    njSetTextureInfo(D_00236E84 + 3, D_00236E78, 0x8902, 0x100, 0x20);
+    njSetTextureName(&D_00239D80[3], D_00236E84 + 3, 0x89180003, 0x40800000);
+    njSetTextureInfo(D_00236E84 + 1, D_00236E78, 0x8902, 0x80, 0x20);
+    njSetTextureName(&D_00239D80[1], D_00236E84 + 1, 0x89180001, 0x40800000);
     D_002397E0.entries = D_00239D80;
     D_002397E0.count = 4;
     func_001A2048(&D_002397E0);
@@ -47,8 +48,6 @@ extern u16 D_002397EC;
 extern Menu D_002397D8;
 extern Entry D_00239B70[];
 
-#define njSetTexturePath (*(void (**)(void *, s32, s32, s32, s32))0x100A18)
-#define njSetTextureName (*(void (**)(Entry *, void *, s32, s32))0x100A20)
 
 void func_001A1E50(s32 a);
 
@@ -62,7 +61,7 @@ void func_001A3138(void) {
     case 0xFFFF:
         {
         for (i = 0; i < 8; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
@@ -75,13 +74,13 @@ void func_001A3138(void) {
     case 0x130:
         {
         for (i = 0; i < 7; i++) {
-            njSetTexturePath(&D_00236E84[i + 19], D_00236E78, 0x8902, 0x40, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 19], D_00236E78, 0x8902, 0x40, 0x20);
             njSetTextureName(&D_00239B70[i + 19], &D_00236E84[i + 19], 0x89100013 + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 19; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
@@ -93,13 +92,13 @@ void func_001A3138(void) {
     case 0x1120:
         {
         for (i = 0; i < 9; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 1; i++) {
-            njSetTexturePath(&D_00236E84[i + 9], D_00236E78, 0x8902, 0x100, 0x100);
+            njSetTextureInfo(&D_00236E84[i + 9], D_00236E78, 0x8902, 0x100, 0x100);
             njSetTextureName(&D_00239B70[i + 9], &D_00236E84[i + 9], 0x89100009 + i, 0x40800000);
         }
         }
@@ -110,13 +109,13 @@ void func_001A3138(void) {
     case 0x2200:
         {
         for (i = 0; i < 6; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x40, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x40, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 16; i++) {
-            njSetTexturePath(&D_00236E84[i + 6], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 6], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i + 6], &D_00236E84[i + 6], 0x89100006 + i, 0x40800000);
         }
         }
@@ -125,19 +124,19 @@ void func_001A3138(void) {
     case 0x3000:
         {
         for (i = 0; i < 1; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x80, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x80, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 10; i++) {
-            njSetTexturePath(&D_00236E84[i + 1], D_00236E78, 0x8902, 0x40, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 1], D_00236E78, 0x8902, 0x40, 0x20);
             njSetTextureName(&D_00239B70[i + 1], &D_00236E84[i + 1], i + 0x89100001, 0x40800000);
         }
         }
         {
         for (i = 0; i < 11; i++) {
-            njSetTexturePath(&D_00236E84[i + 11], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 11], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i + 11], &D_00236E84[i + 11], 0x8910000B + i, 0x40800000);
         }
         }
@@ -151,19 +150,19 @@ void func_001A3138(void) {
     case 0x4210:
         {
         for (i = 0; i < 14; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 1; i++) {
-            njSetTexturePath(&D_00236E84[i + 14], D_00236E78, 0x8902, 0x200, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 14], D_00236E78, 0x8902, 0x200, 0x20);
             njSetTextureName(&D_00239B70[i + 14], &D_00236E84[i + 14], 0x8910000E + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 3; i++) {
-            njSetTexturePath(&D_00236E84[i + 15], D_00236E78, 0x8902, 0x80, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 15], D_00236E78, 0x8902, 0x80, 0x20);
             njSetTextureName(&D_00239B70[i + 15], &D_00236E84[i + 15], 0x8910000F + i, 0x40800000);
         }
         }
@@ -174,19 +173,19 @@ void func_001A3138(void) {
     case 0x5200:
         {
         for (i = 0; i < 6; i++) {
-            njSetTexturePath(&D_00236E84[i + 12], D_00236E78, 0x8902, 0x40, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 12], D_00236E78, 0x8902, 0x40, 0x20);
             njSetTextureName(&D_00239B70[i + 12], &D_00236E84[i + 12], 0x8910000C + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 12; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 3; i++) {
-            njSetTexturePath(&D_00236E84[i + 18], D_00236E78, 0x8902, 0x80, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 18], D_00236E78, 0x8902, 0x80, 0x20);
             njSetTextureName(&D_00239B70[i + 18], &D_00236E84[i + 18], 0x89100012 + i, 0x40800000);
         }
         }
@@ -197,7 +196,7 @@ void func_001A3138(void) {
     case 0x6200:
         {
         for (i = 0; i < 1; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x80, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x80, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
@@ -206,7 +205,7 @@ void func_001A3138(void) {
     case 0x7000:
         {
         for (i = 0; i < 13; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
@@ -223,25 +222,25 @@ void func_001A3138(void) {
     case 0xE810:
         {
         for (i = 0; i < 8; i++) {
-            njSetTexturePath(&D_00236E84[i], D_00236E78, 0x8902, 0x200, 0x20);
+            njSetTextureInfo(&D_00236E84[i], D_00236E78, 0x8902, 0x200, 0x20);
             njSetTextureName(&D_00239B70[i], &D_00236E84[i], 0x89100000 + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 4; i++) {
-            njSetTexturePath(&D_00236E84[i + 8], D_00236E78, 0x8902, 0x80, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 8], D_00236E78, 0x8902, 0x80, 0x20);
             njSetTextureName(&D_00239B70[i + 8], &D_00236E84[i + 8], 0x89100008 + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 2; i++) {
-            njSetTexturePath(&D_00236E84[i + 12], D_00236E78, 0x8902, 0x40, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 12], D_00236E78, 0x8902, 0x40, 0x20);
             njSetTextureName(&D_00239B70[i + 12], &D_00236E84[i + 12], 0x8910000C + i, 0x40800000);
         }
         }
         {
         for (i = 0; i < 2; i++) {
-            njSetTexturePath(&D_00236E84[i + 14], D_00236E78, 0x8902, 0x100, 0x20);
+            njSetTextureInfo(&D_00236E84[i + 14], D_00236E78, 0x8902, 0x100, 0x20);
             njSetTextureName(&D_00239B70[i + 14], &D_00236E84[i + 14], 0x8910000E + i, 0x40800000);
         }
         }

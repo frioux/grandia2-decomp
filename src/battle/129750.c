@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 hit[12];
@@ -30,7 +31,7 @@ void func_00129750(Sweep00129750 *sweep, s32 index, s32 side) {
     s32 edge;
     Unit00129750 *other;
 
-    if ((*(f32 (**)(f32))0x100A4C)(unit->x * unit->x + unit->z * unit->z) + unit->radius >= 900.0f) {
+    if (njSqrt(unit->x * unit->x + unit->z * unit->z) + unit->radius >= 900.0f) {
         if (side == 0) {
             sweep->left = 0xC000;
         } else {
@@ -39,9 +40,9 @@ void func_00129750(Sweep00129750 *sweep, s32 index, s32 side) {
         return;
     }
     if (sweep->hit[index] == 1) {
-        angle = ((s32)((*(f32 (**)(f32, f32))0x10190C)(unit->x - sweep->x, unit->z - sweep->z) * 65536.0 / 6.283184) - sweep->angle) & 0xFFFF;
-        half = (s32)((*(f32 (**)(f32))0x101908)((unit->radius + sweep->radius) /
-                                                (*(f32 (**)(f32))0x100A4C)((unit->x - sweep->x) * (unit->x - sweep->x) +
+        angle = ((s32)(atan2f(unit->x - sweep->x, unit->z - sweep->z) * 65536.0 / 6.283184) - sweep->angle) & 0xFFFF;
+        half = (s32)(asinf((unit->radius + sweep->radius) /
+                                                njSqrt((unit->x - sweep->x) * (unit->x - sweep->x) +
                                                                            (unit->z - sweep->z) * (unit->z - sweep->z))) *
                      65536.0 / 6.283184) & 0xFFFF;
         if (side == 0) {
@@ -66,7 +67,7 @@ void func_00129750(Sweep00129750 *sweep, s32 index, s32 side) {
     for (i = 0; i < 12; i++) {
         other = &D_00161B18[i];
         if (sweep->hit[i] != 0) {
-            if ((*(f32 (**)(f32))0x100A4C)((other->x - unit->x) * (other->x - unit->x) +
+            if (njSqrt((other->x - unit->x) * (other->x - unit->x) +
                                            (other->z - unit->z) * (other->z - unit->z)) <
                 unit->radius + other->radius + (sweep->radius + sweep->radius)) {
                 func_00129750(sweep, i, side);

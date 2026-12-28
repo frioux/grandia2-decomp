@@ -1,5 +1,6 @@
 /* score 670. The test of which comparison to take compiles differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec3 {
     f32 x;
@@ -49,7 +50,7 @@ s32 ChrTenantFindAreaPoint(Obj *o, f32 *out, s8 far) {
         dx = __builtin_fabsf(v[0] - o->model->pos[0]);
         dy = __builtin_fabsf(v[1] - o->model->pos[1]);
         dz = __builtin_fabsf(v[2] - o->model->pos[2]);
-        dist = (*(f32 (**)(f32))0x101994)(dx * dx + dy * dy + dz * dz);
+        dist = sqrtf(dx * dx + dy * dy + dz * dz);
         if (!far ? dist < best : best < dist) {
             best = dist;
             found = i;

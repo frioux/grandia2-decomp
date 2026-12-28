@@ -1,20 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100588[];
-extern u8 D_00100624[];
-extern u8 D_00100628[];
-extern u8 D_0010062C[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_0010080C[];
-extern u8 D_0010087C[];
-extern u8 D_00100924[];
-extern u8 D_00100928[];
-extern u8 D_00100A14[];
-extern u8 D_00100A24[];
-extern u8 D_00100A74[];
 extern s32 func_0108BE50(f32);
 
 void func_01087920(s32 a0) {
@@ -46,12 +34,12 @@ void func_01087920(s32 a0) {
     f32 v68;
     s32 v6C;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(void))D_0010066C)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
-    (*(s32 (**)(s32))D_00100A14)((v4 + 8));
-    (*(s32 (**)(s32))D_00100A24)(0);
-    (*(s32 (**)(s32))D_0010062C)(1);
+    njFogDisable();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+    njSetTexture((v4 + 8));
+    njSetTextureNum(0);
+    njDrawTexture3DExStart(1);
     vC = ((M(s32, a0, 0x118)) + 32);
     v10 = v28 = v40 = v58 = 0.0f;
     v18 = v30 = 0.0f;
@@ -64,22 +52,22 @@ void func_01087920(s32 a0) {
     v8 = 0;
     for (; v8 < 4; v8 = (v8 + 1), vC = (vC + 36)) {
         if (*(f32 *)vC <= 0.0f) continue;
-        (*(s32 (**)(void))D_0010087C)();
-        (*(s32 (**)(s32, f32, f32, f32))D_00100A74)(0, M(f32, vC, 0xc), M(f32, vC, 0x10), M(f32, vC, 0x14));
-        (*(s32 (**)(s32, s32))D_00100924)(0, M(s32, vC, 0x1c));
-        (*(s32 (**)(s32, s32))D_00100928)(0, M(s32, vC, 0x20));
-        (*(s32 (**)(s32, f32, f32, f32))D_00100A74)(0, 0.0f, 0.0f, M(f32, vC, 0x18));
+        njPushMatrixEx();
+        njTranslate(0, M(f32, vC, 0xc), M(f32, vC, 0x10), M(f32, vC, 0x14));
+        njRotateY(0, M(s32, vC, 0x1c));
+        njRotateZ(0, M(s32, vC, 0x20));
+        njTranslate(0, 0.0f, 0.0f, M(f32, vC, 0x18));
         v24 = 0xffffff;
         v24 = (v24 | ((func_0108BE50((*(f32 *)vC * 4.27819e+09f))) & (-0x1000000)));
         v3C = v54 = v6C = v24;
         v48 = v60 = (M(f32, vC, 0x4) * 3e+02f);
         v14 = v44 = (M(f32, vC, 0x4) * 2e+02f);
         v2C = v5C = (M(f32, vC, 0x4) * -1e+02f);
-        (*(s32 (**)(s32, s32))D_00100628)(((u8 *)&v10), 4);
-        (*(s32 (**)(void))D_0010080C)();
+        njDrawTexture3DExSetData(((u8 *)&v10), 4);
+        njPopMatrixEx();
     }
-    (*(s32 (**)(void))D_00100624)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(void))D_00100670)();
+    njDrawTexture3DExEnd();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njFogEnable();
 }

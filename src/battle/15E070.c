@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     s32 state;
@@ -32,7 +33,6 @@ extern void BattleFree(void *);
 extern void func_0015E500(EffectObject *, BattleUnit *);
 extern void func_00121848(s32);
 
-#define mSync (((void (**)(s32))0x103E64)[0])
 
 /* Runs the screen-wide effect once it has loaded, then the units' own effects. */
 void func_0015E070(void) {
@@ -48,12 +48,12 @@ void func_0015E070(void) {
 
                 effect->module = D_00161874;
                 func_00123488(effect->effect, 1, 0x20, 0.0f);
-                mSync(0);
-                mSync(0);
-                mSync(2);
+                FlushCache(0);
+                FlushCache(0);
+                FlushCache(2);
                 run = ModuleEntry(effect->module);
-                mSync(0);
-                mSync(2);
+                FlushCache(0);
+                FlushCache(2);
                 effect->run = (s32 (*)(void *))run(effect);
                 D_00170910.state = 2;
             }

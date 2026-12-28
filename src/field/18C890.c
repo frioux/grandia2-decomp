@@ -142,18 +142,18 @@ void DebugBgPage(void) {
         }
     }
     bg = func_0021F700(D_00236C28);
-    DebugPrintf(0xA0002, STR_0023F208);
-    DebugPuts((D_00236C24 + 5) | 0x10000, STR_0023F218);
-    DebugPrintf(0xA0003, STR_0023F220, count);
-    DebugPrintf(0x20005, STR_0023F230, D_00236C28);
+    njPrint(0xA0002, STR_0023F208);
+    njPrintC((D_00236C24 + 5) | 0x10000, STR_0023F218);
+    njPrint(0xA0003, STR_0023F220, count);
+    njPrint(0x20005, STR_0023F230, D_00236C28);
     if (bg != NULL) {
-        DebugPrintf(0xF0005, STR_0023F240, bg->id);
-        DebugPrintf(0x20006, STR_0023F250, D_00236C08[bg->flags & 1], D_00236C10[bg->flags & 1]);
-        DebugPrintf(0x20007, STR_0023F260, D_00236C18[DebugFlagBit(bg->flags, 1)]);
-        DebugPrintf(0x20008, STR_0023F270, (s8)bg->flags);
-        DebugPrintf(0x20009, STR_0023F280, bg->unk8);
-        DebugPrintf(0x2000A, STR_0023F290, bg->unkC);
-        DebugPrintf(0x2000B, STR_0023F2A0, bg->unk14, bg->unk18);
-        DebugPrintf(0x2000C, STR_0023F2B8, bg->unk10);
+        njPrint(0xF0005, STR_0023F240, bg->id);
+        njPrint(0x20006, STR_0023F250, D_00236C08[bg->flags & 1], D_00236C10[bg->flags & 1]);
+        njPrint(0x20007, STR_0023F260, D_00236C18[DebugFlagBit(bg->flags, 1)]);
+        njPrint(0x20008, STR_0023F270, (s8)bg->flags);
+        njPrint(0x20009, STR_0023F280, bg->unk8);
+        njPrint(0x2000A, STR_0023F290, bg->unkC);
+        njPrint(0x2000B, STR_0023F2A0, bg->unk14, bg->unk18);
+        njPrint(0x2000C, STR_0023F2B8, bg->unk10);
     }
 }

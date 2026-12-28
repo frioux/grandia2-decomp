@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 state;
@@ -35,6 +36,6 @@ void func_001204C0(void) {
         }
     }
     /* a 64-bit result keeps v0 taken for the second call, as the disc does */
-    (*(s64 (**)(s32, s32))0x100588)(0, 8);
-    (*(void (**)(s32, s32))0x100588)(1, 6);
+    (*(s64 (**)(s32, s32))njColorBlendingModeSlot)(0, 8);
+    njColorBlendingMode(1, 6);
 }

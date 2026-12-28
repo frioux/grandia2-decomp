@@ -1,9 +1,10 @@
 #include "common.h"
+#include "slots.h"
 
 void func_00185278(void) {
-    (*(void (**)(void))0x1017A8)();
+    (*(void (**)(void))memAllocSlot)();
 }
 
 void func_001852A0(void) {
-    (*(void (**)(void))0x101798)();
+    (*(void (**)(void))memFreeSlot)();
 }

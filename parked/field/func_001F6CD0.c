@@ -1,5 +1,6 @@
 /* score 600. Two saved registers are exchanged and the shared tails differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -121,7 +122,7 @@ void func_001F6CD0(Task *o) {
                         f32 dy = c->model->pos[1] - D_002471B8;
                         f32 dz = c->model->pos[2] - D_002471BC;
 
-                        if ((*(f32 (**)(f32))0x101994)(dx * dx + dy * dy + dz * dz) < 0.9f
+                        if (sqrtf(dx * dx + dy * dy + dz * dz) < 0.9f
                             || (c->bits & 2)) {
                             c->flags &= ~1;
                         }

@@ -1,10 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_00108050[];
-extern u8 D_00108190[];
 
 void func_01040E68(s32 a0) {
     s32 v4;
@@ -29,7 +27,7 @@ void func_01040E68(s32 a0) {
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0xa4) = -0x4000;
-            M(s32, a0, 0xa8) = ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 65536.0f));
+            M(s32, a0, 0xa8) = ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f));
             M(f32, a0, 0x84) = 1e+03f;
             M(f32, a0, 0x108) = -1e+01f;
             M(s32, a0, 0x54)++;
@@ -37,7 +35,7 @@ void func_01040E68(s32 a0) {
             M(f32, a0, 0x84) = (M(f32, a0, 0x84) + M(f32, a0, 0x108));
             if (M(f32, a0, 0x84) <= M(f32, a0, 0x70)) {
                 M(s32, a0, 0x84) = 0;
-                (*(s32 (**)(s32, s32))D_00108050)(a0, 64);
+                func_0011A2C8(a0, 64);
             } else {
                 M(f32, a0, 0x108) = (M(f32, a0, 0x108) - 1.0f);
             }
@@ -45,7 +43,7 @@ void func_01040E68(s32 a0) {
         }
         break;
     }
-    if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 2, 0)) {
+    if (KeyListFind(a0, 2, 0)) {
         M(s32, a0, 0x3c) = 0;
     }
 }

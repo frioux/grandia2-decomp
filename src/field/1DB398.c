@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -65,16 +66,16 @@ s32 ChrTenantCanSeeLeader(Obj *o) {
     d.y = p->pos[1] - o->model->pos[1];
     d.z = p->pos[2] - o->model->pos[2];
     az = __builtin_fabsf(d.z);
-    dist = (*(f32 (**)(f32))0x100A4C)(ax * ax + az * az);
+    dist = njSqrt(ax * ax + az * az);
     if (o->sense->range + o->radius < dist) {
         return 0;
     }
     facing = 180.0f - (f32)((double)o->model->heading * 360.0 * (1.0 / 65536.0));
     d.z = -d.z;
-    len = (*(f32 (**)(Vec4 *, Vec4 *))0x100730)(&d, &d);
-    len = (*(f32 (**)(f32))0x100A4C)(len);
+    len = (*(f32 (**)(Vec4 *, Vec4 *))njInnerProductSlot)(&d, &d);
+    len = njSqrt(len);
     if (len > 0.0f) {
-        angle = (s32)((double)(*(f32 (**)(f32))0x101908)(d.x / len) * 65536.0 / 6.283184);
+        angle = (s32)((double)asinf(d.x / len) * 65536.0 / 6.283184);
         if (d.z < 0.0f) {
             angle = 32768.0f - angle;
         }

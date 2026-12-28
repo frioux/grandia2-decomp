@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;
@@ -26,7 +27,7 @@ void ActorPushApart(Actor *self, f32 *pushX, f32 *pushZ) {
         if (((actor->state >= 2) && (!(actor->flags & 4))) && (self->id != actor->id)) {
             f32 dx = self->x - actor->x;
             f32 dz = self->z - actor->z;
-            f32 distance = (*((f32 (**)(f32)) 0x100A4C))((dx * dx) + (dz * dz)) - 10.0f;
+            f32 distance = njSqrt((dx * dx) + (dz * dz)) - 10.0f;
             if (distance < (actor->radius + self->radius)) {
                 if (distance <= 0.0f) {
                     *pushZ += 4.0f;

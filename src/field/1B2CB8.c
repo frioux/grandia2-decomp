@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x12];
@@ -129,8 +130,8 @@ void func_001B2CB8(void) {
             sprite.tlist = &D_002397D0;
             sprite.tanim = D_002410E0;
             if (D_002397EC == 0x5200) {
-            (*(void (**)(void *, void *, s32))0x1019A0)(&buf[0], m, sizeof(Member));
-            (*(s32 (**)(void *, void *, s32))0x1019A0)(&buf[1], m, sizeof(Member));
+            memcpy(&buf[0], m, sizeof(Member));
+            (*(s32 (**)(void *, void *, s32))memcpySlot)(&buf[1], m, sizeof(Member));
             func_001C9288(&buf[0], 0, 0, 0, 3);
             func_001C9288(&buf[1], slot, D_00246908[entry].id, level, 0);
             diff0 = buf[1].hp - buf[0].hp;
@@ -143,7 +144,7 @@ void func_001B2CB8(void) {
             diff7 = buf[1].stat[4] - buf[0].stat[4];
             diff8 = buf[1].stat[5] - buf[0].stat[5];
         } else {
-            (*(void (**)(void *, void *, s32))0x1019A0)(&buf[1], m, sizeof(Member));
+            memcpy(&buf[1], m, sizeof(Member));
             func_001C9288(&buf[1], 0, 0, 0, 3);
         }
             number.padding = 1;
@@ -238,7 +239,7 @@ void func_001B2CB8(void) {
             }
         }
             if (D_002397EC == 0x5100) {
-            (*(void (**)(void *, void *, s32))0x1019A0)(&w, &screen->items, sizeof(MovingWindow));
+            memcpy(&w, &screen->items, sizeof(MovingWindow));
             w.window.y += 112.0f;
             w.window.height = 0;
             func_001BFD38(&w, 0);
@@ -247,7 +248,7 @@ void func_001B2CB8(void) {
             func_001BF8F8(&windows.window[7], 0);
             func_001BF8F8(&windows.window[8], 0);
         }
-            (*(void (**)(void *, void *, s32))0x1019A0)(&w, &screen->info, sizeof(MovingWindow));
+            memcpy(&w, &screen->info, sizeof(MovingWindow));
             w.window.y += 40.0f;
             w.window.height = 0;
             func_001BFD38(&w, 0);

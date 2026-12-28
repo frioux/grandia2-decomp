@@ -1,6 +1,7 @@
 /* Score 1880: right length; registers, operands or order differ. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     NJS_TEXANIM anim[7];
@@ -26,7 +27,7 @@ typedef struct {
     s32 cursor;
 } MenuState;
 
-#define njSetTextureColor ((void (*)(u32, s32))*(s32 *)0x1009E0)
+#define njSetTextureColor ((void (*)(u32, s32))*(s32 *)njSetPaletteBankNumGSlot)
 
 extern Faces D_002408B8;
 extern MenuAnims D_00240948;

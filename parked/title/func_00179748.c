@@ -1,5 +1,6 @@
 // Parked: score 2895. The sizes are extended differently and the loop registers follow from that.
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0xC];
@@ -34,13 +35,13 @@ extern s32 func_00185190();
 extern u8 *func_00185278();
 extern s32 func_001852A0();
 
-#define MEMSET (*(void (**)(u8 *, s32, s32))0x10199C)
-#define SECTORS (*(long (**)(s32))0x100018)
+#define MEMSET (*(void (**)(u8 *, s32, s32))memsetSlot)
+#define SECTORS (*(long (**)(s32))func_00251FD8Slot)
 #define WAIT(file)                             \
     do {                                       \
-        (*(void (**)(void))0x100AB0)();        \
+        njWaitVSync();        \
     } while (func_00185008(file) != 3);        \
-    (*(void (**)(s32))0x100004)(file)
+    (*(void (**)(s32))func_00251F70Slot)(file)
 
 void func_00179748(void) {
     u8 unused[0x20];
@@ -48,7 +49,7 @@ void func_00179748(void) {
     Tex179748 tex[2];
     long i;
 
-    (*(void (**)(void))0x100AB0)();
+    njWaitVSync();
     D_00187AB8 = func_00185278(0xD4);
     MEMSET(D_00187AB8, 0, 0xD4);
     D_00187ABC = 0xA0;
@@ -79,14 +80,14 @@ void func_00179748(void) {
         p += 2;
         h = *(s16 *)p;
         p += 2;
-        (*(void (**)(Tex179748 *, u8 *, s32, s32, s32))0x100A18)(&tex[i], p, i ? flags : flags | 0x8000, w, h);
-        (*(void (**)(Item179748 *, Tex179748 *, s32, u32))0x100A20)(&D_0018B618[i], &tex[i], 0x89000010 + i, 0x40800000);
+        (*(void (**)(Tex179748 *, u8 *, s32, s32, s32))njSetTextureInfoSlot)(&tex[i], p, i ? flags : flags | 0x8000, w, h);
+        (*(void (**)(Item179748 *, Tex179748 *, s32, u32))njSetTextureNameSlot)(&D_0018B618[i], &tex[i], 0x89000010 + i, 0x40800000);
     }
     D_00187C60.items = D_0018B618;
     D_00187C60.count = i;
     func_0017B390(&D_00187C60);
-    (*(void (**)(List179748 *))0x100A14)(&D_00187C60);
-    (*(void (**)(s32))0x100A24)(0);
+    (*(void (**)(List179748 *))njSetTextureSlot)(&D_00187C60);
+    (*(void (**)(s32))njSetTextureNumSlot)(0);
     for (i = 0; i < 2; i++) {
         func_001852A0(buf[i]);
     }

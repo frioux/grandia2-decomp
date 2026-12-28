@@ -1,5 +1,6 @@
 /* PARKED at score 180: the load of the draw routine's first argument sits on the other side of the decrement. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x, y, z;
@@ -46,5 +47,5 @@ void func_0018B820(Line *line) {
     do {
         strip.count = line->count;
     } while (0);
-    (*(void (**)(Strip *, s32, s32)) 0x1005D8)(&strip, strip.count - 1, 2);
+    (*(void (**)(Strip *, s32, s32)) njDrawLine3DSlot)(&strip, strip.count - 1, 2);
 }

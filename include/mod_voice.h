@@ -17,17 +17,14 @@
 
 #include "common.h"
 #include "sd.h"
+#include "slots.h"
 
 #define sdSoundTable sdSoundTable /* GR2.IDX, by its address */
 extern SdSound *sdSoundTable;
 
 /* The sound driver, through the main executable's table at 0x102200;
  * SdStatus and the SD_* states are sd.h's. */
-#define sdPrepare (*(s32 (**)(void *))0x102220)
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdPlay (*(s32 (**)(void *))0x102238)
-#define sdStop (*(void (**)(s32))0x102240)
-#define sdSetVolume (*(s32 (**)(void *))0x10221C)
+#define sdPrepare (*(s32 (**)(void *))sdPrepare_3Slot)
 
 #define VOICE_CHANNEL 1      /* the stream channel of the game's voices */
 #define VOICE_VOLUME 248     /* what the scripts give their voice lines */

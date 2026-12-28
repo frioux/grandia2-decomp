@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 index;
@@ -34,7 +35,7 @@ void func_00159F08(Pick *pick, s32 from, s32 to) {
         if (actor->kind >= 0x40 && actor->index != pick->self->index) {
             dx = pick->self->x - actor->x;
             dz = pick->self->z - actor->z;
-            distance = (*(f32 (**)(f32))0x100A4C)(dx * dx + dz * dz);
+            distance = njSqrt(dx * dx + dz * dz);
             if (distance < best[0]) {
                 best[1] = best[0];
                 best[0] = distance;

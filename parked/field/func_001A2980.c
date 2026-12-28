@@ -2,6 +2,7 @@
  * allocation and the loop layout; written for behaviour. `count` is unset for
  * a `kind` above 2, as on the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 unk0[0x2C];
@@ -72,8 +73,8 @@ void func_001A2980(s32 kind) {
                 p += 2;
                 height = *((s16 *) p);
                 p += 2;
-                (*((void (**)(Texture *, void *, s32, s32, s32)) 0x100A18))(&textures[used], p, attr | 0x8000, width, height);
-                (*((void (**)(Texlist *, Texture *, s32, s32)) 0x100A20))(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
+                (*((void (**)(Texture *, void *, s32, s32, s32)) njSetTextureInfoSlot))(&textures[used], p, attr | 0x8000, width, height);
+                (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
                 p += size - 8;
                 if (kind == (-0x1)) {
                     p += 8;
@@ -85,9 +86,9 @@ void func_001A2980(s32 kind) {
                     height = *((s16 *) p);
                     n++;
                     p += 2;
-                    (*((void (**)(Texture *, void *, s32, s32, s32)) 0x100A18))(&textures[used + 4], p, attr | 0x8000, width, height);
+                    (*((void (**)(Texture *, void *, s32, s32, s32)) njSetTextureInfoSlot))(&textures[used + 4], p, attr | 0x8000, width, height);
                     p += size - 8;
-                    (*((void (**)(Texlist *, Texture *, s32, s32)) 0x100A20))(&D_002398A0[used + 4], &textures[used + 4], 0x8B000004 + used, 0x40800000);
+                    (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_002398A0[used + 4], &textures[used + 4], 0x8B000004 + used, 0x40800000);
                 }
                 row++;
                 used++;
@@ -132,8 +133,8 @@ void func_001A2980(s32 kind) {
             p += 2;
             height = *((s16 *) p);
             p += 2;
-            (*((void (**)(Texture *, void *, s32, s32, s32)) 0x100A18))(&textures[used], p, attr | 0x8000, width, height);
-            (*((void (**)(Texlist *, Texture *, s32, s32)) 0x100A20))(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
+            (*((void (**)(Texture *, void *, s32, s32, s32)) njSetTextureInfoSlot))(&textures[used], p, attr | 0x8000, width, height);
+            (*((void (**)(Texlist *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_002398A0[used], &textures[used], 0x8B000000 + used, 0x40800000);
             used++;
             p += size - 8;
         }

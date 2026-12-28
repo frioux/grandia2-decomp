@@ -4,5 +4,5 @@
 void SoundSetVolume(s32 handle, s32 volume, s32 time) {
     SdVolumeRequest request = { handle, volume, time };
 
-    mSdSetVolume(&request);
+    sdSetVolume(&request);
 }

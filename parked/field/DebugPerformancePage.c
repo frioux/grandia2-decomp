@@ -2,6 +2,7 @@
 /* PARKED at score 40, late compiler: one pair of registers swapped. */
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -39,7 +40,7 @@ char *func_001FEFD0(void);
 void func_0021A548(s32 value);
 s32 func_0021A558(void);
 
-#define PerfCounter (*(u32 (**)(s32))0x100420)
+#define PerfCounter (*(u32 (**)(s32))func_00256D48Slot)
 
 void DebugPerformancePage(void) {
     s32 a;
@@ -114,50 +115,50 @@ void DebugPerformancePage(void) {
                 break;
         }
     }
-    (*((void (**)(PerfStats *)) 0x1006E8))(&D_0023A240);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0xA0002, STR_0023C480);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x1A0003, STR_0023C490, STR_0023C4A0);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x1A0004, STR_0023C4A8, D_00239E8C);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x1A0005, STR_0023C4B8, STR_0023C4C8);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x1A0006, STR_0023C4D8, STR_0023C4E8);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x1A0007, STR_0023C4F8, func_001FEFD0());
-    (*((s32 (**)(s32, const char *)) 0x100818))((D_0024588C + 4) | 0x10000, STR_0023C508);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20004, STR_0023C510, D_00236490[D_00239808 & 1]);
-    (*((void (**)(s32, const char *)) 0x100818))(0x20005, STR_0023C520);
-    (*((void (**)(s32, const char *)) 0x100818))(0xA0005, D_002364D0[D_00236470]);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20006, STR_0023C530, D_00236490[D_00239807 & 1]);
+    (*((void (**)(PerfStats *)) func_00259408Slot))(&D_0023A240);
+    njPrint(0xA0002, STR_0023C480);
+    njPrint(0x1A0003, STR_0023C490, STR_0023C4A0);
+    njPrint(0x1A0004, STR_0023C4A8, D_00239E8C);
+    njPrint(0x1A0005, STR_0023C4B8, STR_0023C4C8);
+    njPrint(0x1A0006, STR_0023C4D8, STR_0023C4E8);
+    njPrint(0x1A0007, STR_0023C4F8, func_001FEFD0());
+    (*((s32 (**)(s32, const char *)) njPrintCSlot))((D_0024588C + 4) | 0x10000, STR_0023C508);
+    njPrint(0x20004, STR_0023C510, D_00236490[D_00239808 & 1]);
+    njPrintC(0x20005, STR_0023C520);
+    njPrintC(0xA0005, D_002364D0[D_00236470]);
+    njPrint(0x20006, STR_0023C530, D_00236490[D_00239807 & 1]);
     temp_new = func_0021A558() & 1;
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20007, STR_0023C548, D_00236490[temp_new]);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20008, STR_0023C560);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20009, STR_0023C570, D_00239EC4);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000A, STR_0023C580, D_00239EC8);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000B, STR_0023C590, D_00239EB8);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000C, STR_0023C5A8, D_00239EBC);
+    njPrint(0x20007, STR_0023C548, D_00236490[temp_new]);
+    njPrint(0x20008, STR_0023C560);
+    njPrint(0x20009, STR_0023C570, D_00239EC4);
+    njPrint(0x2000A, STR_0023C580, D_00239EC8);
+    njPrint(0x2000B, STR_0023C590, D_00239EB8);
+    njPrint(0x2000C, STR_0023C5A8, D_00239EBC);
     D_00239EB8 = 0;
     D_00239EBC = 0;
     D_00239EC8 = 0;
     D_00239EC4 = 0;
-    (*((void (**)(s32 *, s32 *)) 0x1017B8))(&a, &b);
-    (*((void (**)(s32, const char *)) 0x100818))(0x180009, STR_0023C5C0);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x18000A, STR_0023C5D0, a);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x18000B, STR_0023C5E0, b);
-    busy = (*((u32 (**)(s32)) 0x100420))(0);
-    total = (*((u32 (**)(s32)) 0x100420))(2);
-    other = (*((u32 (**)(s32)) 0x100420))(1);
-    (*((void (**)(s32, const char *)) 0x100818))(0x18000D, STR_0023C5F0);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x18000E, STR_0023C600, busy, total);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x18000F, STR_0023C618, other);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x180010, STR_0023C630, (((f32) busy) / ((f32) total)) * 100.0f);
-    (*((void (**)(s32, const char *)) 0x100818))(0x180011, STR_0023C640);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x180012, STR_0023C648, D_0023A240.unk34);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x180013, STR_0023C658, D_0023A240.unk38);
-    (*((void (**)(s32, const char *)) 0x100818))(0x2000D, STR_0023C668);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000E, STR_0023C678, D_0023A240.unk4, D_0023A240.unk0);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x2000F, STR_0023C690, D_0023A240.unk8);
-    (*((void (**)(s32, const char *)) 0x100818))(0x20011, STR_0023C6A0);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20012, STR_0023C6B8, D_0023A240.unk20, D_0023A240.unkC);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20013, STR_0023C6C8, D_0023A240.unk24, D_0023A240.unk10);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20014, STR_0023C6D8, D_0023A240.unk28, D_0023A240.unk14);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20015, STR_0023C6E8, D_0023A240.unk2C, D_0023A240.unk18);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20016, STR_0023C6F8, D_0023A240.unk30, D_0023A240.unk1C);
+    func_0025F2C8(&a, &b);
+    njPrintC(0x180009, STR_0023C5C0);
+    njPrint(0x18000A, STR_0023C5D0, a);
+    njPrint(0x18000B, STR_0023C5E0, b);
+    busy = (*((u32 (**)(s32)) func_00256D48Slot))(0);
+    total = (*((u32 (**)(s32)) func_00256D48Slot))(2);
+    other = (*((u32 (**)(s32)) func_00256D48Slot))(1);
+    njPrintC(0x18000D, STR_0023C5F0);
+    njPrint(0x18000E, STR_0023C600, busy, total);
+    njPrint(0x18000F, STR_0023C618, other);
+    njPrint(0x180010, STR_0023C630, (((f32) busy) / ((f32) total)) * 100.0f);
+    njPrintC(0x180011, STR_0023C640);
+    njPrint(0x180012, STR_0023C648, D_0023A240.unk34);
+    njPrint(0x180013, STR_0023C658, D_0023A240.unk38);
+    njPrintC(0x2000D, STR_0023C668);
+    njPrint(0x2000E, STR_0023C678, D_0023A240.unk4, D_0023A240.unk0);
+    njPrint(0x2000F, STR_0023C690, D_0023A240.unk8);
+    njPrintC(0x20011, STR_0023C6A0);
+    njPrint(0x20012, STR_0023C6B8, D_0023A240.unk20, D_0023A240.unkC);
+    njPrint(0x20013, STR_0023C6C8, D_0023A240.unk24, D_0023A240.unk10);
+    njPrint(0x20014, STR_0023C6D8, D_0023A240.unk28, D_0023A240.unk14);
+    njPrint(0x20015, STR_0023C6E8, D_0023A240.unk2C, D_0023A240.unk18);
+    njPrint(0x20016, STR_0023C6F8, D_0023A240.unk30, D_0023A240.unk1C);
 }

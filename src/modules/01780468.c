@@ -1,17 +1,11 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010805C[];
-extern u8 D_0010806C[];
-extern u8 D_00108088[];
-extern u8 D_00108090[];
-extern u8 D_00108094[];
-extern u8 D_00108114[];
-extern u8 D_00108140[];
 extern u8 D_001082F8[];
 extern u8 D_00108354[];
-extern u8 D_0010836C[];
+extern u8 gSpecialBattlePtr[];
 extern s32 func_01780068(s32);
 extern s32 func_017803B0(s32);
 extern s32 func_01780B80();
@@ -42,12 +36,12 @@ void func_01780468(s32 a0) {
             ((struct { u8 pad[172]; struct { s32 a; u8 p[40]; } e[1]; } *)v4)->e[vC].a = 0;
             vC = (vC + 1);
         }
-        if (*(s32 *)(*(s32 *)D_0010836C) == 10) {
+        if (*(s32 *)(*(s32 *)gSpecialBattlePtr) == 10) {
             M(f32, v4, 0x28) = 0.5f;
         } else {
             M(f32, v4, 0x28) = 1.0f;
         }
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 64, M(s32, a0, 0x18), func_01782C68);
+        CameraStart(0, 64, M(s32, a0, 0x18), func_01782C68);
         M(s32, v4, 0x20c) = 1;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -58,19 +52,19 @@ void func_01780468(s32 a0) {
         }
         break;
     case 2:
-        if (*(s32 *)(*(s32 *)D_0010836C) == 8) {
-            (*(s32 (**)(s32, s32))D_00108140)(0x78d, 0);
+        if (*(s32 *)(*(s32 *)gSpecialBattlePtr) == 8) {
+            SePlayHeld(0x78d, 0);
         }
-        (*(s32 (**)(s32, s32))D_00108140)(0x7cb, 0);
-        (*(s32 (**)(s32))D_00108094)(0);
-        (*(s32 (**)(f32, f32, f32))D_00108088)(0.0f, 0.0f, 0.0f);
+        SePlayHeld(0x7cb, 0);
+        func_0012B4D0(0);
+        func_0012BD10(0.0f, 0.0f, 0.0f);
         *(s32 *)(*(s32 *)D_00108354) = 0;
         vC = 0;
         while (vC < 12) {
             M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8)) & (-5));
             vC = (vC + 1);
         }
-        func_01782078(a0, (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)(M(s32, a0, 0x18)), 1));
+        func_01782078(a0, UnitPartPosition(*(s32 *)(M(s32, a0, 0x18)), 1));
         M(s32, a0, 0x24) = func_01780B80;
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -78,15 +72,15 @@ void func_01780468(s32 a0) {
         if (M(s32, a0, 0xc) >= 201) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 0x200, M(s32, a0, 0x18), func_01782D88);
+            CameraStart(0, 0x200, M(s32, a0, 0x18), func_01782D88);
             M(s32, a0, 0x8)++;
         }
         break;
     case 4:
         break;
     case 5:
-        (*(s32 (**)(s32, s32))D_00108140)(0x78e, 0);
-        func_01782348(a0, (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)(M(s32, a0, 0x18)), 1));
+        SePlayHeld(0x78e, 0);
+        func_01782348(a0, UnitPartPosition(*(s32 *)(M(s32, a0, 0x18)), 1));
         vC = 0;
         while (vC < 2) {
             ((struct { u8 pad[100]; struct { s32 a; u8 p[32]; } e[1]; } *)v4)->e[vC].a++;
@@ -97,13 +91,13 @@ void func_01780468(s32 a0) {
     case 6:
         if (!(M(s32, v4, 0x2c))) {
             M(s32, a0, 0x24) = 0;
-            (*(s32 (**)(s32, s32))D_0010806C)(M(s32, a0, 0x18), 0);
+            func_0011DEB0(M(s32, a0, 0x18), 0);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(1, 64, 0, 0);
-            (*(s32 (**)(s32, u32, s32, s32))D_00108090)(1, 0xffffffc0, 0xffc040, 64);
-            (*(s32 (**)(s32))D_00108094)(1);
-            (*(s32 (**)(f32, f32, f32))D_00108088)(1.0f, 1.0f, 1.0f);
+            CameraStart(1, 64, 0, 0);
+            func_00117848(1, 0xffffffc0, 0xffc040, 64);
+            func_0012B4D0(1);
+            func_0012BD10(1.0f, 1.0f, 1.0f);
             vC = 0;
             while (vC < 12) {
                 M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x8)) | 4);

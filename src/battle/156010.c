@@ -1,6 +1,7 @@
 #include "common.h"
 #pragma oldas
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     s32 actor;
@@ -54,7 +55,7 @@ void func_00156010(Object *object) {
     case 1: {
         s32 move = object->move - 1;
 
-        VoicePlayStream(((D_00161B14 + *record) - 1)->line[move][(*(s32 (**)(void))0x101970)() * (1.0f / 32768) < 0.5f ? 0 : 1]);
+        VoicePlayStream(((D_00161B14 + *record) - 1)->line[move][syRand() * (1.0f / 32768) < 0.5f ? 0 : 1]);
         work->step++;
         break;
     }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     f32 a;
@@ -36,7 +37,7 @@ void func_00180640(Window180640 *w) {
     tint.b = 1.0f;
     tint.g = 1.0f;
     tint.r = 1.0f;
-    (*(void (**)(Argb180640 *))0x100980)(&tint);
+    (*(void (**)(Argb180640 *))njSetConstantMaterialSlot)(&tint);
     width = w->width;
     sprite.tlist = &D_00187C48;
     sprite.tanim = &D_0018D628;
@@ -85,5 +86,5 @@ void func_00180640(Window180640 *w) {
     white.b = 1.0f;
     white.g = 1.0f;
     white.r = 1.0f;
-    (*(void (**)(Argb180640 *))0x100980)(&white);
+    (*(void (**)(Argb180640 *))njSetConstantMaterialSlot)(&white);
 }

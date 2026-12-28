@@ -1,5 +1,6 @@
 /* score 705. The face loop allocates its float registers differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -60,7 +61,7 @@ s32 func_001E1420(f32 *pos, f32 r, Area *a) {
     if (!(flags & 4)) {
         turned = 0;
     }
-    (*((s32 (**)(void)) 0x10087C))();
+    njPushMatrixEx();
     x = a->pos[0];
     y = a->pos[1];
     z = a->pos[2];
@@ -101,7 +102,7 @@ s32 func_001E1420(f32 *pos, f32 r, Area *a) {
             at.y = y;
             at.z = z;
             at.w = 1.0f;
-            (*((void (**)(s32)) 0x100A98))(0);
+            njUnitMatrix(0);
             func_00214658(&at);
             func_00214698(a->rot);
             func_002148A8(&n, &n);
@@ -128,6 +129,6 @@ s32 func_001E1420(f32 *pos, f32 r, Area *a) {
             break;
         }
     }
-    (*((void (**)(void)) 0x10080C))();
+    njPopMatrixEx();
     return hit;
 }

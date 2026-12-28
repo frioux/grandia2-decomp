@@ -1,5 +1,6 @@
 /* Parked: score 3866, 4 bytes longer. The gate: models, menu of eight panels, cursor; real C, register and stack choices differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -134,13 +135,9 @@ extern void func_0010E170(View *);
 extern void func_0010DFD8(Sprite *, s32, s32, f32);
 extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))0x100A14)
-#define ModelColor (*(void (**)(f32, f32, f32))0x1004DC)
-#define ModelBlend (*(void (**)(f32, f32))0x1004E0)
-#define ModelLight (*(void (**)(f32, f32, f32))0x1004D8)
-#define Cos (*(f32 (**)(s32))0x100A44)
-#define DrawModel (*(void (**)(Model *))0x100478)
-#define SetBank (*(void (**)(s32))0x100A68)
+#define Texture (*(void (**)(void *))njSetTextureSlot)
+#define DrawModel (*(void (**)(Model *))njCnkEasyDrawObjectSlot)
+#define SetBank (*(void (**)(s32))njTextureFilterModeSlot)
 
 void func_0013B598(void) {
     View view;
@@ -165,21 +162,21 @@ void func_0013B598(void) {
     }
     if (D_001703A0->kind == 0x45) {
         Texture(D_001703AC);
-        ModelColor(1.0f, 1.0f, 1.0f);
-        ModelBlend(0.0f, 1.0f);
-        ModelLight(1.0f, 0.0f, 0.0f);
+        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightIntensity(0.0f, 1.0f);
+        func_00257508(1.0f, 0.0f, 0.0f);
         model = D_001703B8;
         spot = &D_001703A0->spots[D_001703A0->spot];
         model->y = 0.0f;
         model->x = spot->x;
         model->angle = D_001703A0->timer * 0x555;
         model->z = spot->z;
-        D_001703B8->sy = Cos(model->angle) * 0.1f + 1.0f;
-        D_001703B8->sz = D_001703B8->sx = -Cos(D_001703B8->angle) * 0.05f + 1.0f;
+        D_001703B8->sy = njSin(model->angle) * 0.1f + 1.0f;
+        D_001703B8->sz = D_001703B8->sx = -njSin(D_001703B8->angle) * 0.05f + 1.0f;
         DrawModel(D_001703B8);
         D_001703B8->angle = 0;
         D_001703B8->sy = D_001703B8->sz = D_001703B8->sx = 1.0f;
-        ModelBlend(0.0f, 0.0f);
+        njCnkSetEasyLightIntensity(0.0f, 0.0f);
         for (i = 0; i < 5; i++) {
             if (i != D_001703A0->spot) {
                 D_001703B8->x = D_001703A0->spots[i].x;
@@ -197,9 +194,9 @@ void func_0013B598(void) {
             Texture(D_001703B4);
             model = D_001703B0;
         }
-        ModelColor(1.0f, 1.0f, 1.0f);
-        ModelBlend(0.0f, 1.0f);
-        ModelLight(1.0f, 0.0f, 0.0f);
+        func_00257528(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightIntensity(0.0f, 1.0f);
+        func_00257508(1.0f, 0.0f, 0.0f);
         model->x = unit->position.x + unit->offset.x;
         model->y = func_00118688(unit->id);
         model->z = unit->position.z + unit->offset.z;
@@ -235,23 +232,23 @@ void func_0013B598(void) {
     if (D_001703A0->kind != 0x10) {
         return;
     }
-    (*(void (**)(void))0x10087C)();
+    (*(void (**)(void))njPushMatrixExSlot)();
     view.distance = 200.0f;
     view.width = 640.0f;
     view.height = 480.0f;
     view.x = D_001703A0->window.x;
     view.y = D_001703A0->window.y;
     func_0010E170(&view);
-    (*(void (**)(Object *))0x10070C)(&object);
-    (*(void (**)(Object *, s32))0x100960)(&object, 0x6000);
-    (*(void (**)(Object *, f32, f32, f32))0x100A78)(&object, 0.0f, 0.0f, 16.0f);
-    (*(void (**)(Object *, s32))0x1008F8)(&object, (D_001703A0->angle - 0x1010) & 0xFFFF);
-    (*(void (**)(Object *, s32))0x100900)(&object, D_001703A0->tilt);
-    (*(void (**)(Object *, f32, f32, f32))0x1007FC)(&object, 0.0f, 0.0f, 0.0f);
+    (*(void (**)(Object *))njInitCameraSlot)(&object);
+    (*(void (**)(Object *, s32))njSetCameraAngleSlot)(&object, 0x6000);
+    (*(void (**)(Object *, f32, f32, f32))func_0025D758Slot)(&object, 0.0f, 0.0f, 16.0f);
+    (*(void (**)(Object *, s32))njRotateCameraPositionXSlot)(&object, (D_001703A0->angle - 0x1010) & 0xFFFF);
+    (*(void (**)(Object *, s32))njRotateCameraPositionYSlot)(&object, D_001703A0->tilt);
+    (*(void (**)(Object *, f32, f32, f32))func_0025A9E0Slot)(&object, 0.0f, 0.0f, 0.0f);
     if (((D_001703A0->angle - 0x5010) & 0xFFFF) <= 0x8000) {
-        (*(void (**)(Object *, s32))0x1008F0)(&object, 0x8000);
+        (*(void (**)(Object *, s32))func_0025B788Slot)(&object, 0x8000);
     }
-    (*(void (**)(Object *))0x10095C)(&object);
+    (*(void (**)(Object *))njSetCameraSlot)(&object);
     sprite.texture = D_00161AD4;
     sprite.frames = D_001689A0;
     sprite.sx = 1.0f;
@@ -278,7 +275,7 @@ void func_0013B598(void) {
             sprite.y = -3.0f;
         }
         if (i == D_001703A0->selected && D_001703A0->busy == 0 && D_001703A0->unk24 == 0 && D_001703A0->pulse >= 0.0f) {
-            (*(void (**)(s32, Sprite *, Vec *))0x10083C)(0, &sprite, &vector);
+            (*(void (**)(s32, Sprite *, Vec *))njProjectScreenSlot)(0, &sprite, &vector);
             if (D_001703A0->marked == i) {
                 D_001703A0->mark.x = vector.x;
                 D_001703A0->mark.y = vector.y;
@@ -303,37 +300,37 @@ void func_0013B598(void) {
             }
         } else {
             if (i == 7 && D_001703A0->noEscape != 0) {
-                (*(void (**)(Sprite *, s32, s32))0x100618)(&sprite, 8, 0x12);
+                (*(void (**)(Sprite *, s32, s32))njDrawSprite3DSlot)(&sprite, 8, 0x12);
             } else {
-                (*(void (**)(Sprite *, s32, s32))0x100618)(&sprite, i, 0x12);
+                (*(void (**)(Sprite *, s32, s32))njDrawSprite3DSlot)(&sprite, i, 0x12);
             }
             if (D_001703A0->marked == i) {
-                (*(void (**)(s32, Sprite *, Point *))0x10083C)(0, &sprite, &second);
+                (*(void (**)(s32, Sprite *, Point *))njProjectScreenSlot)(0, &sprite, &second);
                 D_001703A0->mark.x = second.x;
                 D_001703A0->mark.y = second.y;
             }
             if (i == D_001703A0->selected) {
-                (*(void (**)(s32, Sprite *, Point *))0x10083C)(0, &sprite, &third);
+                (*(void (**)(s32, Sprite *, Point *))njProjectScreenSlot)(0, &sprite, &third);
                 D_001703A0->cursor.x = third.x;
                 D_001703A0->cursor.y = third.y;
             }
         }
     }
-    (*(void (**)(f32, f32, f32))0x10334C)(0.2f, 0.2f, 0.2f);
-    (*(void (**)(s32))0x103364)(1);
+    njCnkSetGaMultiAmbient(0.2f, 0.2f, 0.2f);
+    func_0025DD90(1);
     vector.x = 0.0f;
     vector.y = -0.3f;
     vector.z = 0.8f;
-    (*(void (**)(Vec *))0x100AA4)(&vector);
-    (*(void (**)(f32, f32, f32))0x103390)(vector.x, vector.y, vector.z);
-    (*(void (**)(s32, f32, f32, f32))0x10336C)(1, 1.0f, 1.0f, 1.0f);
-    (*(void (**)(s32, s32))0x10337C)(1, 0);
-    (*(void (**)(s32, f32))0x103380)(1, 1.0f);
-    (*(void (**)(s32, f32))0x103368)(1, 1.0f);
-    (*(void (**)(s32))0x103350)(0);
-    (*(void (**)(s32))0x103394)(0);
-    (*(void (**)(void))0x103370)();
-    (*(void (**)(void *))0x103304)(D_001703A4);
+    (*(void (**)(Vec *))njUnitVectorSlot)(&vector);
+    (*(void (**)(f32, f32, f32))func_0025E0A0Slot)(vector.x, vector.y, vector.z);
+    func_0025DDC0(1, 1.0f, 1.0f, 1.0f);
+    func_0025DFA0(1, 0);
+    func_0025DFF8(1, 1.0f);
+    func_0025DDA0(1, 1.0f);
+    func_0025DD20(0);
+    func_0025E0B8(0);
+    func_0025DE00();
+    (*(void (**)(void *))njCnkGaMultiDrawObjectSlot)(D_001703A4);
     SetBank(0);
     full.distance = 500.0f;
     full.width = 640.0f;
@@ -341,20 +338,20 @@ void func_0013B598(void) {
     full.x = 320.0f;
     full.y = 240.0f;
     func_0010E170(&full);
-    (*(void (**)(void))0x10080C)();
-    (*(void (**)(u8 *))0x10095C)(D_00165738);
+    njPopMatrixEx();
+    (*(void (**)(u8 *))njSetCameraSlot)(D_00165738);
     if (D_001703A0->timer >= 16) {
-        (*(void (**)(s32))0x100884)(1);
+        njQuadTextureStart(1);
         Texture(D_00161AC0);
-        (*(void (**)(s32, u32))0x1009F4)(3, 0xFFFFFFFF);
+        njSetQuadTexture(3, 0xFFFFFFFF);
         scale.sy = 1.0f;
         scale.sx = 1.0f;
         scale.unk8 = 0;
         scale.unkC = 0;
         func_00118B08(&scale, &D_00168A58[D_001703A0->selected], D_001703A0->window.x + 64.0f, D_001703A0->window.y + 56.0f, 0.625f);
-        (*(void (**)(void))0x100880)();
-        (*(void (**)(s32, s32))0x100588)(0, 8);
-        (*(void (**)(s32, s32))0x100588)(1, 10);
+        njQuadTextureEnd();
+        njColorBlendingMode(0, 8);
+        njColorBlendingMode(1, 10);
         quad[0].color = 0xFFA0A0C0;
         quad[1].color = 0xFF000070;
         quad[2].color = 0xFF000070;
@@ -364,8 +361,8 @@ void func_0013B598(void) {
         quad[2].x = D_001703A0->window.x + 64.0f + D_00168A58[D_001703A0->selected].width;
         quad[0].z = quad[1].z = quad[2].z = 0.617284f;
         quad[1].y = quad[2].y = D_001703A0->window.y + 56.0f + D_00168A58[D_001703A0->selected].height;
-        (*(void (**)(Vertex *, s32, s32))0x1005E4)(quad, 3, 1);
-        (*(void (**)(s32, s32))0x100588)(0, 8);
-        (*(void (**)(s32, s32))0x100588)(1, 6);
+        njDrawPolygon(quad, 3, 1);
+        njColorBlendingMode(0, 8);
+        njColorBlendingMode(1, 6);
     }
 }

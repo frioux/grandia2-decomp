@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern f32 func_00214870(f32 x);
 
@@ -15,7 +16,7 @@ s32 FldDirXZToAngle(f32 x, f32 z) {
         z = -1.0f;
     }
     if (x > 0.0f) {
-        return -(s32)((*(f32 (**)(f32))0x101904)(-z) * 65536.0 / 6.283184);
+        return -(s32)(acosf(-z) * 65536.0 / 6.283184);
     }
-    return (*(f32 (**)(f32))0x101904)(-z) * 65536.0 / 6.283184;
+    return acosf(-z) * 65536.0 / 6.283184;
 }

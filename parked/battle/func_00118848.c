@@ -1,5 +1,6 @@
 /* Parked: score 335 (levers). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Node00118848 {
     s32 flags;
@@ -26,15 +27,15 @@ void func_00118848(Node00118848 *node) {
             while (D_00164ED0.marks[--D_00164ED0.top] == D_0016CC90) {
             }
         }
-        (*((void (**)(void)) 0x10087C))();
-        (*((void (**)(s32, Node00118848 *, s32)) 0x1004BC))(0, node, 0);
+        (*((void (**)(void)) njPushMatrixExSlot))();
+        (*((void (**)(s32, Node00118848 *, s32)) func_00257450Slot))(0, node, 0);
         if ((node->model != 0) && (!(node->flags & 8))) {
-            (*((void (**)(void *)) 0x10046C))(node->model);
+            (*((void (**)(void *)) njCnkEasyDrawModelSlot))(node->model);
         }
         if (node->child != 0) {
             func_00118848(node->child);
         }
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         other = node->next;
         node = other;
     }

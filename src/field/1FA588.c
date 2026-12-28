@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void MsgTick();
 extern void func_0019D180();
@@ -66,7 +67,7 @@ s32 FieldStatePlay(void) {
     s32 moved;
     s32 before;
 
-    start = (*(s32 (**)(void)) 0x101828)();
+    start = func_0025F5F8();
     D_0023980B = 0;
     D_0023980B |= (~func_00207658(0x18, 0xC0) >> 5) & 6;
     if (gFieldMenuOpen == 0) {
@@ -93,7 +94,7 @@ s32 FieldStatePlay(void) {
             func_001F9DC0();
         }
     }
-    moved = (*(s32 (**)(void)) 0x101828)();
+    moved = func_0025F5F8();
     if (gFieldPad->pressed & 8) {
         if (!(D_002397FD == 1 && (gFieldPad->held & 0x208) == 0x208) && EvtScnrFlagGet(0x8F0) == 0) {
             if (gFieldMenuOpen != 0) {
@@ -131,13 +132,13 @@ open:
         func_001C27C8();
     }
     func_0019AB38(D_00237168);
-    D_00239E9C = (*(s32 (**)(s32, s32)) 0x1017FC)(moved, (*(s32 (**)(void)) 0x101828)());
-    before = (*(s32 (**)(void)) 0x101828)();
-    D_00239E98 = (*(s32 (**)(s32, s32)) 0x1017FC)(start, before);
+    D_00239E9C = func_0025F5A0(moved, func_0025F5F8());
+    before = func_0025F5F8();
+    D_00239E98 = func_0025F5A0(start, before);
     if (gFieldMenuOpen < 2 && gFieldShopOpen < 2) {
         func_001FA970();
     }
     func_001DA7D0();
-    D_00239E94 = (*(s32 (**)(s32, s32)) 0x1017FC)(before, (*(s32 (**)(void)) 0x101828)());
+    D_00239E94 = func_0025F5A0(before, func_0025F5F8());
     return 0;
 }

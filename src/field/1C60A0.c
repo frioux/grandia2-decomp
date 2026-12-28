@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -56,7 +57,7 @@ extern u16 gFieldMap;
 extern s32 ScriptVarRead(s32 arg0, s32 var);
 extern s32 func_001C6CE8(f32 *pos, f32 *to, s32 step);
 
-#define njSetConstantMaterial ((void (*)(Argb *))*(s32 *)0x100980)
+#define njSetConstantMaterialFn ((void (*)(Argb *))*(s32 *)njSetConstantMaterialSlot)
 
 /* slide the view toward its target and draw it */
 void func_001C60A0(void) {
@@ -132,11 +133,11 @@ void func_001C6300(void) {
     f32 w;
     f32 h;
 
-    ((void (*)(s32))*(s32 *)0x100A68)(0);
-    ((void (*)(s32, s32))*(s32 *)0x100588)(0, 8);
-    ((void (*)(s32, s32))*(s32 *)0x100588)(1, 6);
-    ((void (*)(u32))*(s32 *)0x10081C)(0xFFC0C000);
-    ((void (*)(u32))*(s32 *)0x10081C)(0xFFC0C0C0);
+    ((void (*)(s32))*(s32 *)njTextureFilterModeSlot)(0);
+    ((void (*)(s32, s32))*(s32 *)njColorBlendingModeSlot)(0, 8);
+    ((void (*)(s32, s32))*(s32 *)njColorBlendingModeSlot)(1, 6);
+    ((void (*)(u32))*(s32 *)njPrintColorSlot)(0xFFC0C000);
+    ((void (*)(u32))*(s32 *)njPrintColorSlot)(0xFFC0C0C0);
 
     w = anims.anim[0].sx;
     h = anims.anim[0].sy;
@@ -150,7 +151,7 @@ void func_001C6300(void) {
     quad[2].u = quad[3].u = 1.0f;
     quad[0].v = quad[2].v = 0.0f;
     quad[1].v = quad[3].v = 1.0f;
-    ((void (*)(Vertex *, s32, u32, s32))*(s32 *)0x10061C)(quad, 4, gFieldMap | 0x40000, 0);
+    ((void (*)(Vertex *, s32, u32, s32))*(s32 *)njDrawTextureSlot)(quad, 4, gFieldMap | 0x40000, 0);
 
     list = D_00246C18;
     if (func_001C6CE8((f32 *)&D_00238630.trail[0], (f32 *)&D_00238630.target, 0x10) == 1) {
@@ -159,8 +160,8 @@ void func_001C6300(void) {
             D_00238630.base.x = D_00238630.trail[0].x;
             D_00238630.base.y = D_00238630.trail[0].y;
         }
-        D_00238630.target.x = ((f32 (*)(f32))*(s32 *)0x100930)(D_00238630.base.x + ((f32 (*)(f32))*(s32 *)0x101978)((f32)(D_00238610 * 3.141592 / 180.0 * 4.0)) * 6.0f);
-        D_00238630.target.y = ((f32 (*)(f32))*(s32 *)0x100930)(D_00238630.base.y + 2.0f * ((f32 (*)(f32))*(s32 *)0x101978)((f32)(D_00238610 * 3.141592 / 180.0 * 8.0)));
+        D_00238630.target.x = ((f32 (*)(f32))*(s32 *)njRoundOffSlot)(D_00238630.base.x + ((f32 (*)(f32))*(s32 *)sinfSlot)((f32)(D_00238610 * 3.141592 / 180.0 * 4.0)) * 6.0f);
+        D_00238630.target.y = ((f32 (*)(f32))*(s32 *)njRoundOffSlot)(D_00238630.base.y + 2.0f * ((f32 (*)(f32))*(s32 *)sinfSlot)((f32)(D_00238610 * 3.141592 / 180.0 * 8.0)));
         D_00238610++;
     }
 
@@ -178,11 +179,11 @@ void func_001C6300(void) {
         }
         sprite.p.x = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][0] - D_00246C38.x;
         sprite.p.y = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][1] - D_00246C38.y;
-        ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)0x100614)(&sprite, 1, -16.0f, 0x20);
+        ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 1, -16.0f, 0x20);
     }
 
-    ((void (*)(s32))*(s32 *)0x100594)(4);
-    ((void (*)(u32, s32))*(s32 *)0x10097C)(0xFFFFFFFF, 0x100000);
+    ((void (*)(s32))*(s32 *)njControl3DSlot)(4);
+    ((void (*)(u32, s32))*(s32 *)njSetConstantAttrSlot)(0xFFFFFFFF, 0x100000);
     if (D_00246C48 == 1) {
         D_00238618 = 1.0f;
         D_00238614 -= 0.06f;
@@ -193,17 +194,17 @@ void func_001C6300(void) {
     color.r = D_00238618;
     color.g = D_0023861C;
     color.b = D_00238620;
-    njSetConstantMaterial(&color);
+    njSetConstantMaterialFn(&color);
     sprite.tlist = (NJS_TEXLIST *)D_002397D0;
     sprite.tanim = D_002421B8;
     sprite.p.x = D_00238630.trail[0].x;
     sprite.p.y = D_00238630.trail[0].y;
     if (D_00246C48 == 1) {
-        ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)0x100614)(&sprite, 7, -15.0f, 0x22);
-        ((void (*)(s32))*(s32 *)0x100594)(0);
+        ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 7, -15.0f, 0x22);
+        ((void (*)(s32))*(s32 *)njControl3DSlot)(0);
         return;
     }
-    ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)0x100614)(&sprite, 7, -15.0f, 0x20);
+    ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 7, -15.0f, 0x20);
     for (i = 1; i < 16; i++) {
         D_00238630.trail[16 - i].x = D_00238630.trail[15 - i].x;
         D_00238630.trail[16 - i].y = D_00238630.trail[15 - i].y;
@@ -214,9 +215,9 @@ void func_001C6300(void) {
             color.a -= 0.15f;
             sprite.p.x = D_00238630.trail[i].x;
             sprite.p.y = D_00238630.trail[i].y;
-            ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)0x100614)(&sprite, 7, -15.0f - i * 0.1f, 0x22);
+            ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 7, -15.0f - i * 0.1f, 0x22);
             break;
         }
     }
-    ((void (*)(s32))*(s32 *)0x100594)(0);
+    ((void (*)(s32))*(s32 *)njControl3DSlot)(0);
 }

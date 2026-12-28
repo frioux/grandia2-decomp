@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void EvtScnrInputUpdate(s32);
 extern void func_00204B58();
@@ -62,7 +63,7 @@ void func_00204C30(s32 slot, s32 file) {
         case 7:
             *(*((volatile s32 **) 0x104010)) = 3;
             do {
-            if ((*((s32 (**)(s32)) 0x1002A0))(slot) == 0) {
+            if (func_002544E8(slot) == 0) {
                 if (info->unk4 == 0) {
                     *(*((s32 **) 0x104010)) = 2;
                 } else {
@@ -111,7 +112,7 @@ void func_00204C30(s32 slot, s32 file) {
         case 4:
         case 5:
         case 7:
-            if ((*((s32 (**)(s32)) 0x1002A0))(slot) == 0) {
+            if (func_002544E8(slot) == 0) {
             D_002395C4 = 6;
         }
             break;

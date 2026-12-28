@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u8 D_0023AF10;
 extern s32 (*D_0023AF28[2])(f32 *, f32);
@@ -38,7 +39,7 @@ void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
     if (mask & 1) {
         p = obj->unkC;
         if (*args++ != 0) {
-            (*(void (**)(s32 *, s32))0x1006B0)(v, mode);
+            func_00259230(v, mode);
             p = v;
         }
         func_00214658(p);
@@ -46,15 +47,15 @@ void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
     if (mask & 2) {
         p = obj->unk18;
         if (*args++ != 0) {
-            (*(void (**)(s32 *, s32))0x1006A8)(v, mode);
+            func_002591A0(v, mode);
             p = v;
         }
         func_00214698(p);
     }
     if (mask & 0x2000) {
         if (*args++ != 0) {
-            (*(void (**)(u8 *, s32))0x1006A4)(D_249418, 0);
-            (*(void (**)(u8 *))0x100888)(D_249418);
+            func_00259138(D_249418, 0);
+            njQuaternion(D_249418);
         } else {
             func_00214698(obj->unk18);
         }
@@ -62,7 +63,7 @@ void func_002177A0(S2177A0 *obj, s32 mask, s32 *args) {
     if (mask & 4) {
         p = obj->unk24;
         if (*args != 0) {
-            (*(void (**)(s32 *, s32))0x1006AC)(v, mode);
+            func_002591E8(v, mode);
             p = v;
         }
         func_002146B8(p);
@@ -115,7 +116,7 @@ void func_002178F0(s32 arg) {
             return;
         }
         func_002148B0(&node->unkC[1]);
-        (*((void (**)(void)) 0x10087C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
         mask = node->mask;
         D_0023AF50 = node;
         D_0023AF1C = node->mode;
@@ -132,7 +133,7 @@ void func_002178F0(s32 arg) {
             model = node->model;
         } else {
             func_002177A0((S2177A0 *) node, D_0023AF58, D_0023AF54);
-            (*((void (**)(void)) 0x100974))();
+            func_0025CB38();
             D_0023AF54 += D_0023AF4C * 2;
             do {
             } while (0);
@@ -141,7 +142,7 @@ void func_002178F0(s32 arg) {
         saved = 0;
         do {
             if ((D_0023AFE0 != 0) && (!(mask & 0x80))) {
-                if ((*((s32 (**)(void *, s32, s32)) 0x10049C))(&node->mask, D_0023AF68, 0) != 0) {
+                if (func_00257398(&node->mask, D_0023AF68, 0) != 0) {
                     saved = model->handle;
                     model->handle = D_0023AF68;
                 }
@@ -160,9 +161,9 @@ void func_002178F0(s32 arg) {
                 do {
                     if (((model->range == 0.0f) || (D_0023AF12 == 0)) || (D_0023AF28[D_0023AF10 & 1](model->position, model->range) != 0)) {
                         if (D_0023AF1C == 0x2A) {
-                            (*((void (**)(s32)) 0x100594))(0x40200000);
+                            njControl3D(0x40200000);
                             func_0021A5E8(model);
-                            (*((void (**)(s32)) 0x100594))(0x40200000);
+                            njControl3D(0x40200000);
                         } else {
                             func_0021A5E8(model);
                         }
@@ -177,7 +178,7 @@ void func_002178F0(s32 arg) {
         if ((!(mask & 0x10)) && (node->child != 0)) {
             func_002178F0((s32) node->child);
         }
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         node = node->next;
     }
     while (node != 0);

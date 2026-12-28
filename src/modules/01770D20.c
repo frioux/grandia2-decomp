@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010077C[];
-extern u8 D_00100A18[];
-extern u8 D_00100A20[];
-extern u8 D_00108100[];
-extern u8 D_0010810C[];
-extern u8 D_00108230[];
-extern u8 D_00108248[];
 extern u8 D_00108384[];
 
 void func_01770D20(s32 a0, s32 a1) {
@@ -21,16 +15,16 @@ void func_01770D20(s32 a0, s32 a1) {
     u8 v20[0x530];
     switch (M(s32, a1, 0x3e8)) {
     case 1:
-        (*(s32 (**)(s32, s32, s32))D_00108248)(3, 55, 0);
+        ArchiveReadAsync(3, 55, 0);
         M(s32, a1, 0x3e8)++;
         break;
     case 2:
-        if ((*(s32 (**)(s32, s32, s32))D_00108248)(0, 0, 0)) {
+        if (ArchiveReadAsync(0, 0, 0)) {
             M(s32, a1, 0x3e8)++;
         }
         break;
     case 3:
-        if ((*(s32 (**)(s32, s32))D_00108230)(0x78b, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 0))) {
+        if (BankLoadAsync(0x78b, PackEntry(*(s32 *)(*(s32 *)D_00108384), 0))) {
             M(s32, a1, 0x3e8)++;
         }
         break;
@@ -39,19 +33,19 @@ void func_01770D20(s32 a0, s32 a1) {
         v14 = ((u8 *)v20);
         vC = 0;
         while (vC < 30) {
-            (*(s32 (**)(s32, s32, s32, s32, s32))D_00100A18)(v14, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), (vC + 10)), 0, 0, 0);
-            (*(s32 (**)(s32, s32, s32, s32))D_00100A20)(v10, v14, 0, 0x40000000);
+            njSetTextureInfo(v14, PackEntry(*(s32 *)(*(s32 *)D_00108384), (vC + 10)), 0, 0, 0);
+            njSetTextureName(v10, v14, 0, 0x40000000);
             vC = (vC + 1);
             v10 = (v10 + 12);
             v14 = (v14 + 44);
         }
         M(s32, a1, 0x168) = a1;
         M(s32, a1, 0x16c) = 30;
-        (*(s32 (**)(s32))D_0010077C)((a1 + 0x168));
+        njLoadTexture((a1 + 0x168));
         M(s32, a1, 0x3e8)++;
         break;
     case 5:
-        (*(s32 (**)(s32))D_00108100)(*(s32 *)(*(s32 *)D_00108384));
+        BattleFree(*(s32 *)(*(s32 *)D_00108384));
         M(s32, a1, 0x3e8) = 0;
         break;
     }

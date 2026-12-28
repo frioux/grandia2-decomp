@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct VuVec4 {
     f32 x;
@@ -70,7 +71,7 @@ f32 func_001DD530(VuVec4 *pos) {
     to.w = one;
     func_001DBCC0(&step, &down);
     step.w = zero;
-    r = (*(f32 (**)(f32))0x101994)(down.x * down.x + down.y * down.y + down.z * down.z) * 0.5f + one;
+    r = sqrtf(down.x * down.x + down.y * down.y + down.z * down.z) * 0.5f + one;
     D_00238EE8 = (EntryList *)(D_0023A3D4 + 0x4000);
     mapBorderHitList = (NearList *)(D_0023A3D4 + 0x14000);
     D_00238EF0 = (Line *)(D_0023A3D4 + 0x24000);

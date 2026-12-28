@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[0x44];
@@ -51,10 +52,10 @@ void func_00113DB8(void) {
                     break;
             }
         }
-            (*((void (**)(s32, const char *)) 0x100810))(0x10007, D_00167218);
+            (*((void (**)(s32, const char *)) njPrintSlot))(0x10007, D_00167218);
             func_0010E350(1, D_00164B2C + 9);
-            (*((void (**)(s32, const char *)) 0x100810))(0x30009, D_00167228);
-            (*((void (**)(s32, const char *)) 0x100810))(0x3000A, D_00167238);
+            (*((void (**)(s32, const char *)) njPrintSlot))(0x30009, D_00167228);
+            (*((void (**)(s32, const char *)) njPrintSlot))(0x3000A, D_00167238);
             break;
     }
 }

@@ -3,6 +3,7 @@
  * assigned in another order (and one temporary differs after the switch). */
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x44];
@@ -88,22 +89,22 @@ void FieldDebugMenu(void) {
             D_0023646C = camField.unk54;
         }
         camField.unk54 = 0x3FED;
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30004, STR_0023C080, camField.target[0]);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30005, STR_0023C090, camField.target[1]);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30006, STR_0023C0A0, camField.target[2]);
+        njPrint(0x30004, STR_0023C080, camField.target[0]);
+        njPrint(0x30005, STR_0023C090, camField.target[1]);
+        njPrint(0x30006, STR_0023C0A0, camField.target[2]);
     } else
         if (D_0023646C != 0) {
         camField.unk54 = D_0023646C;
         D_0023646C = 0;
     }
     if ((D_00239800 != 0) && (gDebugMode == 0)) {
-        (*((void (**)(s32, const char *)) 0x100818))(0x30003, STR_0023C0B0);
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30004, STR_0023C0C0, gFieldMap);
+        njPrintC(0x30003, STR_0023C0B0);
+        njPrint(0x30004, STR_0023C0C0, gFieldMap);
         if ((gFieldPad->held & 0x200) || (D_002397FF == 1)) {
-            (*((void (**)(s32, const char *)) 0x100818))(0xF0003, STR_0023C0D8);
+            njPrintC(0xF0003, STR_0023C0D8);
         }
         area = func_00207758();
-        (*((void (**)(s32, const char *, ...)) 0x100810))(0x190003, STR_0023C0E0, area);
+        njPrint(0x190003, STR_0023C0E0, area);
     }
     if (gDebugMode != 0) {
         switch (gDebugPage) {

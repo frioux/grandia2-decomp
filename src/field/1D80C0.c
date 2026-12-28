@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -81,7 +82,7 @@ s32 func_001D80C0(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
             break;
         case 2:
             yaw = t->heading * 360.0 / 65536.0 * -1.0 - 135.0;
-            dist = (*(f32 (**)(f32))0x100A4C)(45000.0f);
+            dist = njSqrt(45000.0f);
             func_001DA4A8(v, dist, 90.0f, yaw);
             m = t->model;
             o->pos[0] = m->pos[0] + v[0];
@@ -90,7 +91,7 @@ s32 func_001D80C0(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
             break;
         case 3:
             yaw = t->heading * 360.0 / 65536.0 * -1.0 + 135.0;
-            dist = (*(f32 (**)(f32))0x100A4C)(45000.0f);
+            dist = njSqrt(45000.0f);
             func_001DA4A8(v, dist, 90.0f, yaw);
             m = t->model;
             o->pos[0] = m->pos[0] + v[0];

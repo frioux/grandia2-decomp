@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void IpGaugeUpdate();
 extern void func_001342B8();
@@ -55,7 +56,7 @@ extern u8 D_00168318[];
 extern void func_0010E350(s32, s32);
 extern void func_0010E3A8(s32, s32, s32);
 
-#define mPrint (*(void (**)(s32, u8 *))0x100810)
+#define mPrint (*(void (**)(s32, u8 *))njPrintSlot)
 
 /* Debug menu page that switches the radar, damage and information displays. */
 void DebugDisplayPage(void) {

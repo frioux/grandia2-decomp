@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void EvtScnrFlagSet(s32, s32);
 extern void func_001BCD78();
@@ -20,7 +21,7 @@ void func_001BD1D0(void) {
     s32 temp_v0_4;
     void *temp_s0;
     temp_s0 = D_0023A358[0];
-    if ((*((s32 (**)()) 0x10175C))() == 2) {
+    if ((*((s32 (**)()) func_0025EF30Slot))() == 2) {
         EvtScnrFlagSet(0x8CA, 1);
     }
     func_001BCD78();
@@ -32,7 +33,7 @@ void func_001BD1D0(void) {
         if (temp_v0 > 0x98967E) {
             *((s32 *) (((u8 *) temp_s0) + 0x1C)) = 0x98967F;
         }
-        if ((*((s32 (**)()) 0x10175C))() == 2) {
+        if ((*((s32 (**)()) func_0025EF30Slot))() == 2) {
             EvtScnrFlagSet(0x8CA, 1);
         }
     } else

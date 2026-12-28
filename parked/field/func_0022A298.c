@@ -1,5 +1,6 @@
 /* score 8920 - compiling draft, structure and types not yet matched */
 #include "common.h"
+#include "slots.h"
 
 extern s8 D_00239ECC;
 extern void *D_0023A3D4;
@@ -60,7 +61,7 @@ void func_0022A298(u8 *arg0) {
         (*(f32 *)((u8 *)(D_0023A3D4) + 4)) = 0.0f;
         var_s1 = D_0023A3D4 + 4 + 4;
         do {
-            temp_f0 = (f32) (*(s32 (**)())0x101970)();
+            temp_f0 = (f32) (*(s32 (**)())syRandSlot)();
             (*(s32 *)((u8 *)(var_s1) + 4)) = 0;
             temp_f1 = (f32) var_s2;
             var_s2 += 1;
@@ -82,8 +83,8 @@ void func_0022A298(u8 *arg0) {
 loop_7:
             temp_f1_2 = (f32) var_s5;
             var_s5 += 1;
-            temp_f20 = (temp_f1_2 * 32.0f) + (((f32) (*(s32 (**)())0x101970)() * 0.000030517578f * 20.0f) - 10.0f);
-            temp_f0_2 = (f32) (*(s32 (**)())0x101970)();
+            temp_f20 = (temp_f1_2 * 32.0f) + (((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f * 20.0f) - 10.0f);
+            temp_f0_2 = (f32) (*(s32 (**)())syRandSlot)();
             temp_f1_3 = temp_f22 * 32.0f;
             (*(f32 *)((u8 *)(var_s0_2) + -4)) = temp_f20;
             var_s0_2 += 8;
@@ -104,7 +105,7 @@ loop_7:
         (*(f32 *)((u8 *)(var_s1_2) + 4)) = 480.0f;
         var_s1_4 = var_s1_2 + 4 + 4;
         do {
-            temp_f0_3 = (f32) (*(s32 (**)())0x101970)();
+            temp_f0_3 = (f32) (*(s32 (**)())syRandSlot)();
             (*(f32 *)((u8 *)(var_s1_4) + 4)) = 480.0f;
             temp_f1_4 = (f32) var_s2_3;
             var_s2_3 += 1;
@@ -151,7 +152,7 @@ loop_15:
             if (temp_f20_2 < 60.0f) {
 loop_25:
                 if (var_s1_6 != 0) {
-                    temp_f1_5 = (s32) ((f32) (*(s32 (**)())0x101970)(var_a0) * 0.000030517578f * 600.0f);
+                    temp_f1_5 = (s32) ((f32) (*(s32 (**)())syRandSlot)(var_a0) * 0.000030517578f * 600.0f);
                     temp_s0_3 = D_0023B378 + (temp_f1_5 * 0x1C);
                     if (*temp_s0_3 & 1) {
                         *temp_s0_3 = 0;
@@ -196,7 +197,7 @@ loop_25:
                 (*(f32 *)((u8 *)(temp_s1) + 0x28)) = 0.75f;
                 var_s0_4 += 0x1C;
                 (*(f32 *)((u8 *)(temp_s1) + 0x24)) = temp_f1_6;
-                (*(s32 (**)())0x1005E4)(temp_s1, 3, 0);
+                (*(s32 (**)())njDrawPolygonSlot)(temp_s1, 3, 0);
             } else {
                 var_s0_4 += 0x1C;
             }

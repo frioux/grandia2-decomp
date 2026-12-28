@@ -1,5 +1,6 @@
 /* Score 1390: right length; registers, operands or order differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -192,7 +193,7 @@ ScriptVarCompare(1, 8, skill->flag, 4) != 0
     sprite.p.x = pos->x + 240.0f;
     sprite.p.y = pos->y;
     if ((D_002397EC & 0xF000) == 0x4000) {
-        func_001BE7E0((s32) (*((f32 (**)(f32)) 0x10193C))(
+        func_001BE7E0((s32) floorf(
 (info->cost * func_001CA070(member, 1)) + 0.001f
 ), -16.0f, &sprite, 1, 2);
     } else {

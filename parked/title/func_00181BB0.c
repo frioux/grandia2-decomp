@@ -1,5 +1,6 @@
 // Parked: score 230.
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -38,5 +39,5 @@ void func_00181BB0(Box *box) {
     box->max.y = maxy;
     box->min.x = minx;
     box->min.y = miny;
-    (*(s32 (**)(Box *))0x100A04)(box);
+    (*(s32 (**)(Box *))njSetScreenSlot)(box);
 }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 extern u8 *D_00236E24; /* command or character being read */
 
@@ -170,7 +171,7 @@ void MsgPageCode(u8 code, u16 next) {
 
         arg[0] = *p++;
         fade->now = (fade->now - fade->start) * ((f32)fade->frames * 0.0625f) + fade->start;
-        t = ((*(f32 (**)(s32))0x100598)(fade->frames << 11) + 1.0f) * 0.5f;
+        t = (njCos(fade->frames << 11) + 1.0f) * 0.5f;
         fade->value[0] = (fade->to[0] - fade->value[0]) * t + fade->value[0];
         fade->value[1] = (fade->to[1] - fade->value[1]) * t + fade->value[1];
         fade->value[2] = (fade->to[2] - fade->value[2]) * t + fade->value[2];

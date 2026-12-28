@@ -2,6 +2,7 @@
  * ladder. Control flow and data are worked out; register allocation of the
  * floats and a few loads differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -119,8 +120,8 @@ void func_001CDE88(Member *m, s32 order) {
         case 2:
             if (m->timer == 0) {
             angle = (D_00246D08 * 6.283184) * 0.0000152587890625;
-            s = -(*(f32 (**)(f32))0x101978)(angle);
-            c = -(*(f32 (**)(f32))0x10192C)(angle);
+            s = -sinf(angle);
+            c = -cosf(angle);
             if (D_00238A9C == 0) {
                 func_00216848(m->model, 1, 8, D_00246CB0, 0.0f);
                 which = 1;
@@ -280,8 +281,8 @@ void func_001CDE88(Member *m, s32 order) {
             }
             angle = (heading * 6.283184) * 0.0000152587890625;
             zero = 0.0f;
-            s = (*(f32 (**)(f32))0x101978)(angle);
-            c = (*(f32 (**)(f32))0x10192C)(angle);
+            s = sinf(angle);
+            c = cosf(angle);
             func_001CB8D8(m->model, 2, zero);
             m->model->flags |= 0x800;
             if (order == 0) {

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0xC0];
@@ -63,7 +64,7 @@ void func_001AA3C8(void) {
         case 1:
             break;
         case 2:
-            (*(void (**)(void *, s32, s32))0x10199C)(D_0023A390, 0, count * sizeof(CardEntry));
+            (*(void (**)(void *, s32, s32))memsetSlot)(D_0023A390, 0, count * sizeof(CardEntry));
             for (i = 0; i < count; i++) {
                 func_00205FC0(page, i);
                 if ((entry->state == 0xFFFFFF01) || (entry->state == 0xFFFFFF03)) {
@@ -162,7 +163,7 @@ void func_001AA3C8(void) {
                             func_0020D130(D_002373A0[i]);
                         }
                         func_00206568(page, row);
-                        while ((*(s32 (**)(s32))0x1002A0)(page) != 0) {
+                        while (func_002544E8(page) != 0) {
                         }
                         func_002065E8();
                         func_00205468(D_0023A38C);

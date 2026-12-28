@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern s32 gSpecialBattle;
 extern void BtlCamCalcUnitsCentre(f32 *x, f32 *z, s32 weighted);
@@ -15,7 +16,7 @@ f32 BtlCamFarthestUnitDist(s32 *index, f32 x, f32 z) {
         if (e->state >= 0x40) {
             f32 dx = e->position[0] - x;
             f32 dz = e->position[2] - z;
-            f32 d = (*(f32 (**)(f32))0x100A4C)(dx * dx + dz * dz);
+            f32 d = njSqrt(dx * dx + dz * dz);
 
             if (best < d) {
                 best = d;

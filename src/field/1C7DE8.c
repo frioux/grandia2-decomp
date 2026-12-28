@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x1C];
@@ -48,7 +49,7 @@ void func_001C7DE8(s32 index, u16 *d) {
 
     member += index;
     stats = &D_0023A3A8->stats[index];
-    (*((s32(**)(Member1C7DE8 *, Member1C7DE8 *, s32))0x1019A0))(&copy, member, sizeof(Member1C7DE8));
+    (*((s32(**)(Member1C7DE8 *, Member1C7DE8 *, s32))memcpySlot))(&copy, member, sizeof(Member1C7DE8));
     func_001C9288(&copy, 0, 0, 0, 3);
     D_0023A3A8->flags |= 1 << index;
     stats->unk0 = d[0];

@@ -1,9 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010190C[];
-extern u8 D_00108114[];
 extern u8 D_001082F8[];
 
 void func_010514F0(s32 a0) {
@@ -19,11 +18,11 @@ void func_010514F0(s32 a0) {
     M(s32, v8, 0x4) = 0;
     M(f32, v8, 0x8) = 1.0f;
     M(f32, v8, 0xc) = 1.0f;
-    v10 = (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)a0, 35);
+    v10 = UnitPartPosition(*(s32 *)a0, 35);
     M(f32, v8, 0x10) = *(f32 *)v10;
     M(f32, v8, 0x14) = (M(f32, v10, 0x4) + 2e+01f);
     M(f32, v8, 0x18) = M(f32, v10, 0x8);
-    M(s32, v8, 0x38) = ((s32)((((double)((*(f32 (**)(f32, f32))D_0010190C)((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
+    M(s32, v8, 0x38) = ((s32)((((double)(atan2f((M(f32, vC, 0x80) - M(f32, a0, 0x80)), (M(f32, vC, 0x88) - M(f32, a0, 0x88))))) * 65536.0) / 6.283184));
     M(s32, v8, 0x3c) = 0;
     M(s32, v8, 0x28) = 0;
     M(s32, v8, 0x40) = 0xe400;

@@ -22,7 +22,7 @@ void MusicPlayStream(s32 sound) {
     volume.volume = 0xFF;
     volume.handle = SOUND_HANDLE_STREAM_A;
     volume.time = 0;
-    mSdSetVolume(&volume);
+    sdSetVolume(&volume);
 }
 
 extern s32 D_0016CB34;
@@ -44,5 +44,5 @@ void VoicePlayStream(s32 sound) {
     volume.volume = 0xFF;
     volume.handle = SOUND_HANDLE_STREAM_B;
     volume.time = 0;
-    mSdSetVolume(&volume);
+    sdSetVolume(&volume);
 }

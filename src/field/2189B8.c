@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[3];
@@ -62,11 +63,11 @@ void func_002189B8(void) {
         u64 bits = setting->flags;
         light->enabled = (bits & 2) >> 1;
     }
-    x = (*((f32 (**)(s32)) 0x100A44))((s32) ((yaw * 65536.0) / 360.0));
-    x = x * (*((f32 (**)(s32)) 0x100598))((s32) ((pitch * 65536.0) / 360.0));
-    z = (*((f32 (**)(s32)) 0x100598))((s32) ((yaw * 65536.0) / 360.0));
-    z = z * (*((f32 (**)(s32)) 0x100598))((s32) ((pitch * 65536.0) / 360.0));
-    y = -(*((f32 (**)(s32)) 0x100A60))((s32) ((pitch * 65536.0) / 360.0)) * (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+    x = njSin((s32) ((yaw * 65536.0) / 360.0));
+    x = x * njCos((s32) ((pitch * 65536.0) / 360.0));
+    z = njCos((s32) ((yaw * 65536.0) / 360.0));
+    z = z * njCos((s32) ((pitch * 65536.0) / 360.0));
+    y = -njTan((s32) ((pitch * 65536.0) / 360.0)) * sqrtf((x * x) + (z * z));
     light->direction[0] = x;
     light->direction[2] = z;
     light->direction[1] = y;
@@ -82,9 +83,9 @@ void func_002189B8(void) {
     light->colour[0] = setting->colour2[1];
     light->colour[1] = setting->colour2[2];
     light->colour[2] = setting->colour2[3];
-    (*((void (**)(f32, f32, f32)) 0x103384))(setting->fog[0], setting->fog[1], setting->fog[2]);
+    func_0025E018(setting->fog[0], setting->fog[1], setting->fog[2]);
     func_00218380(setting->fog[0], setting->fog[1], setting->fog[2]);
-    (*((void (**)(s32)) 0x10335C))(0);
-    (*((void (**)(f32, f32, f32)) 0x103388))(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
+    func_0025DD60(0);
+    func_0025E030(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
     func_00218330(setting->ambient[0], setting->ambient[1], setting->ambient[2]);
 }

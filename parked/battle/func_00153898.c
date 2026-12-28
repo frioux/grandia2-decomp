@@ -1,5 +1,6 @@
 /* Parked: score 2020, same size. The repeating version of the enemy attack state machine; motion store order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0;
@@ -126,11 +127,7 @@ extern void func_0012E220(Actor *, f32);
 extern s32 KeyListFind(Actor *, s32, s32);
 extern void SePlay(s32, Vec3 *);
 
-#define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
-#define ANGLE(x, z) ((s32)((double)ATAN2(x, z) * 65536.0 / 6.283185307179586))
-#define SQRT (*(f32 (**)(f32))0x100A4C)
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames;
@@ -151,7 +148,7 @@ static inline f32 Distance(Actor *a, Actor *b) {
     f32 dx = a->position.x - b->position.x;
     f32 dz = a->position.z - b->position.z;
 
-    return SQRT(dx * dx + dz * dz);
+    return njSqrt(dx * dx + dz * dz);
 }
 
 void func_00153898(Actor *actor) {
@@ -221,12 +218,12 @@ void func_00153898(Actor *actor) {
                         if (actor->time >= 0xE) {
                             actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                             step = Distance(target, actor) - (actor->radius + target->radius + D_00161B00[data->kind - 1].reach);
-                            (*(void (**)(void))0x10087C)();
+                            (*(void (**)(void))njPushMatrixExSlot)();
                             step *= 0.1f;
                             for (i = 9; i >= 0; i--) {
-                                BtlUnitMoveClamped(actor, SIN(actor->angle) * step, COS(actor->angle) * step);
+                                BtlUnitMoveClamped(actor, njSin(actor->angle) * step, njCos(actor->angle) * step);
                             }
-                            (*(void (**)(void))0x10080C)();
+                            njPopMatrixEx();
                             func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
                             actor->step++;
                         }

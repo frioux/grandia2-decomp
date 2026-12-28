@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -23,7 +24,7 @@ s32 func_0019CA20(void) {
     entry = func_001FCDD8();
     value = entry->unkA;
     D_00246738 = value;
-    (*(s32 (**)(s32, s32 *))0x102210)(1, &D_00246738);
+    sdControl(1, &D_00246738);
     D_00237230 = 0;
     handle = func_0019E450();
     if (handle >= 0) {

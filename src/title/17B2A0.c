@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_0017A6F8(s32);
 extern void func_0017ACC0(s32);
@@ -14,7 +15,7 @@ void func_0017B2A0(void) {
     func_0017B9B8();
     func_0017BDC8(0);
     func_0017ACC0(0);
-    (*(s32 (**)(s32, s32, s32, s32))0x100250)(0, 0, 0, 0);
+    func_002530E0(0, 0, 0, 0);
     func_0017A6F8(D_00187C78);
 }
 

@@ -2,6 +2,7 @@
 #pragma nosched
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 extern SndManager D_00237238;
 extern SndSlot *D_00237244; /* D_00237238.slots */
@@ -32,7 +33,7 @@ s32 func_0019D840(s32 handle, s32 sound) {
     request.sound = sound;
     request.unk8 = 0;
     request.unkC = 0;
-    error = (*((s32 (**)(void *)) 0x102220))(&request);
+    error = (*((s32 (**)(void *)) sdPrepare_3Slot))(&request);
     if (error == 0) {
         SndSetVolume(handle, 0xFF, 0);
         {
@@ -43,7 +44,7 @@ s32 func_0019D840(s32 handle, s32 sound) {
         return handle;
     }
     do {
-        (*((s32 (**)(char *, char *, ...)) 0x101998))(D_00246750, D_0023FFD8, sound);
+        (*((s32 (**)(char *, char *, ...)) sprintfSlot))(D_00246750, D_0023FFD8, sound);
         func_00207828(0x70000, D_00246750);
     }
     while (0);

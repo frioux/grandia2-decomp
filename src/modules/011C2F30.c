@@ -1,11 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010190C[];
-extern u8 D_00101970[];
-extern u8 D_0010806C[];
-extern u8 D_00108070[];
 extern u8 D_001082F8[];
 extern u8 D_00108338[];
 extern s32 func_011C33C0(s32, s32);
@@ -40,13 +37,13 @@ void func_011C2F30(s32 a0, s32 a1) {
                 if ((((v14 * v14) + (v18 * v18)) <= v10)) {
                     if (((M(s32, a1, 0x150)) & vC)) {
                         if (*(s32 *)v8 == M(s32, a1, 0x14c)) {
-                            (*(s32 (**)(s32, s32, f32, s32))D_00108070)(v8, ((s32)((((double)((*(f32 (**)(f32, f32))D_0010190C)((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)), 0.0f, v20);
+                            UnitHitReaction(v8, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, v8, 0x80)), (M(f32, a0, 0x88) - M(f32, v8, 0x88))))) * 65536.0) / 6.283184)), 0.0f, v20);
                         } else {
-                            (*(s32 (**)(s32, s32, f32, s32))D_00108070)(v8, ((s32)((((double)((*(f32 (**)(f32, f32))D_0010190C)(v14, v18))) * 65536.0) / 6.283184)), 0.0f, v20);
+                            UnitHitReaction(v8, ((s32)((((double)(atan2f(v14, v18))) * 65536.0) / 6.283184)), 0.0f, v20);
                         }
                         M(s32, a1, 0x150) = ((M(s32, a1, 0x150)) ^ vC);
-                    } else if (((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) < 0.05f)) {
-                        (*(s32 (**)(s32, s32, f32, s32))D_00108070)(v8, M(s32, v8, 0xa8), 0.0f, 0);
+                    } else if (((((f32)(syRand())) / 32768.0f) < 0.05f)) {
+                        UnitHitReaction(v8, M(s32, v8, 0xa8), 0.0f, 0);
                     }
                 }
             }
@@ -55,7 +52,7 @@ void func_011C2F30(s32 a0, s32 a1) {
         }
         break;
     case 2:
-        (*(s32 (**)(s32, s32))D_0010806C)(a0, 0);
+        func_0011DEB0(a0, 0);
         M(s32, a1, 0x1a4)++;
     case 3:
         if (!((func_011C33C0(a0, a1)) + (func_011C3890(a0, a1)))) {

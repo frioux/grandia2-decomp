@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 group;
@@ -50,23 +51,23 @@ s32 func_0019CB00(s32 id) {
     if (!found) {
         return 1;
     }
-    (*(s32 (**)(s32))0x1003A4)(D_0023A350);
+    func_00255838(D_0023A350);
     { char *name = D_00246760; func_00207950(0x80, D_0023FFC0, name, D_002371A0.count); }
     handle = func_00207A38(0x80, file);
-    sectors = (*(s32 (**)(s32))0x100018)(handle);
-    buffer = (*(s16 *(**)(s32))0x1017A8)(sectors << 11);
+    sectors = (*(s32 (**)(s32))func_00251FD8Slot)(handle);
+    buffer = (*(s16 *(**)(s32))memAllocSlot)(sectors << 11);
     func_00207AB0(handle, sectors, buffer);
     while (func_00207AF8(handle) != 3) {
     }
-    (*(void (**)(s32))0x100004)(handle);
+    (*(void (**)(s32))func_00251F70Slot)(handle);
     r.sound = *buffer;
     r.unk0 = 0;
     r.source = buffer;
     r.unkC = 0;
     do {
-        (*(void (**)(Request *))0x102248)(&r);
+        sdLoadBank(&r);
     } while (0);
-    (*(void (**)(void))0x102250)();
-    (*(void (**)(void *))0x101798)(buffer);
+    sdFlush();
+    memFree(buffer);
     return 0;
 }

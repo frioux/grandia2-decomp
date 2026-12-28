@@ -1,5 +1,6 @@
 /* score 17654 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_0023B188;
 extern s32 D_0023B18C;
@@ -105,31 +106,31 @@ void func_002230B0(void) {
             var_s7 = &D_0023B1F0;
         }
         if (D_0023B1D4 == 0) {
-            (*((s32 (**)()) 0x100588))(0, 8);
-            (*((s32 (**)()) 0x100588))(1, 6);
-            (*((s32 (**)()) 0x1005D8))(sp, D_0023B1A0, 0x40);
+            (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
+            (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);
+            (*((s32 (**)()) njDrawLine3DSlot))(sp, D_0023B1A0, 0x40);
             if (D_0023B1F4 == 1) {
                 func_002252C8();
             }
         } else {
-            (*((s32 (**)()) 0x100588))(1, 0xA);
-            (*((s32 (**)()) 0x1005D8))(sp, D_0023B1A0, 0x40);
+            (*((s32 (**)()) njColorBlendingModeSlot))(1, 0xA);
+            (*((s32 (**)()) njDrawLine3DSlot))(sp, D_0023B1A0, 0x40);
             if (D_0023B1F4 == 1) {
                 func_002252C8();
             }
-            (*((s32 (**)()) 0x100588))(0, 8);
-            (*((s32 (**)()) 0x100588))(1, 6);
+            (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
+            (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);
         }
         FieldHeapFree((s32) temp_v0);
         if ((*var_s7) != 0) {
-            if ((*((s32 (**)()) 0x100A28))(0x2001) != 1) {
-                (*((s32 (**)()) 0x100A28))(0x1000);
+            if ((*((s32 (**)()) njSetTextureNumGSlot))(0x2001) != 1) {
+                (*((s32 (**)()) njSetTextureNumGSlot))(0x1000);
             }
             if ((*var_s7) & 2) {
                 func_002249A0();
             }
             var_s1_2 = 0;
-            (*((s32 (**)()) 0x10062C))(1);
+            (*((s32 (**)()) njDrawTexture3DExStartSlot))(1);
             if (D_0023B1C8 > 0) {
                 temp_v0_2 = D_0023B18C;
                 do {
@@ -171,7 +172,7 @@ void func_002230B0(void) {
                             sp5C = *((f32 *) (((u8 *) temp_s0_2) + 8));
                             sp68 = temp_f5;
                             sp60 = (*((f32 *) (((u8 *) temp_s0_2) + 0xC))) + 32.0f;
-                            (*((s32 (**)()) 0x100628))(&sp10, 4);
+                            (*((s32 (**)()) njDrawTexture3DExSetDataSlot))(&sp10, 4);
                         }
                         if ((*var_s7) & 2) {
                             temp_f12 = var_f21 + 0.25f;
@@ -191,14 +192,14 @@ void func_002230B0(void) {
                             sp5C = (*((f32 *) (((u8 *) temp_s0_2) + 8))) + (*((f32 *) (((u8 *) (&D_249738)) + 0x28)));
                             sp68 = temp_f12;
                             sp60 = (*((f32 *) (((u8 *) temp_s0_2) + 0xC))) + (*((f32 *) (((u8 *) (&D_249738)) + 0x2C)));
-                            (*((s32 (**)()) 0x100628))(&sp10, 4, temp_f12);
+                            (*((s32 (**)()) njDrawTexture3DExSetDataSlot))(&sp10, 4, temp_f12);
                         }
                     }
                     var_s1_2 += 1;
                 }
                 while (var_s1_2 < temp_v0_3);
             }
-            (*((s32 (**)()) 0x100624))();
+            (*((s32 (**)()) njDrawTexture3DExEndSlot))();
             if (D_0023B1EC != 0) {
                 temp_s0_3 = FieldHeapAlloc(0x30);
                 temp_s2 = FieldHeapAlloc(0x10);
@@ -247,7 +248,7 @@ void func_002230B0(void) {
                             *((f32 *) (((u8 *) temp_s0_3) + 0x20)) = (f32) (*((f32 *) (((u8 *) temp_t0) + 8)));
                             *((f32 *) (((u8 *) temp_s0_3) + 0x28)) = temp_f3;
                             *((f32 *) (((u8 *) temp_s0_3) + 0x2C)) = temp_f5_2;
-                            (*((s32 (**)()) 0x1005D8))(&sp70, 3, 2, temp_a3_2);
+                            (*((s32 (**)()) njDrawLine3DSlot))(&sp70, 3, 2, temp_a3_2);
                             if (var_s1_4 < D_0023B19C) {
                                 goto loop_41;
                             }

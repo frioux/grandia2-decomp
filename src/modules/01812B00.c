@@ -1,16 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100478[];
-extern u8 D_001004D8[];
-extern u8 D_001004DC[];
-extern u8 D_001004E0[];
-extern u8 D_00100588[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100A14[];
-extern u8 D_001080E8[];
 extern u8 D_001082F8[];
 extern s32 func_01810878(s32, s32);
 
@@ -23,13 +15,13 @@ void func_01812B00(s32 a0) {
     if (*(s32 *)v4) {
         func_01810878(v4, v4);
     }
-    (*(s32 (**)(void))D_0010066C)();
+    njFogDisable();
     vC = *(s32 *)D_001082F8;
     v10 = (v4 + 120);
-    (*(s32 (**)(f32, f32, f32))D_001004DC)(1.0f, 1.0f, 1.0f);
-    (*(s32 (**)(f32, f32))D_001004E0)(0.0f, 1.0f);
-    (*(s32 (**)(f32, f32, f32))D_001004D8)(0.0f, 1.0f, 0.0f);
-    (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0xac));
+    func_00257528(1.0f, 1.0f, 1.0f);
+    njCnkSetEasyLightIntensity(0.0f, 1.0f);
+    func_00257508(0.0f, 1.0f, 0.0f);
+    njSetTexture(M(s32, v4, 0xac));
     v8 = 0;
     while (v8 < 12) {
         if (*(s32 *)v10 >= 2) {
@@ -37,14 +29,14 @@ void func_01812B00(s32 a0) {
             M(s32, M(s32, v4, 0xa8), 0xc) = 0;
             M(f32, M(s32, v4, 0xa8), 0x10) = M(f32, vC, 0x88);
             M(s32, M(s32, v4, 0xa8), 0x18) = M(s32, vC, 0xa8);
-            (*(s32 (**)(s32))D_00100478)(M(s32, v4, 0xa8));
+            njCnkEasyDrawObject(M(s32, v4, 0xa8));
         }
         v8 = (v8 + 1);
         vC = (vC + 0x254);
         v10 = (v10 + 4);
     }
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(void))D_00100670)();
-    (*(s32 (**)(s32))D_001080E8)(0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njFogEnable();
+    DrawViewSet(0);
 }

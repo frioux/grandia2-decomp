@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_0023739C; /* number of choices; -1: none */
 extern s32 D_002373A0[];
@@ -6,7 +7,6 @@ extern s32 D_002467F8; /* the one drawn */
 
 s32 EvtScnrFlagGet(s32 flag);
 
-#define rand (*(s32 (**)(void))0x101970)
 
 s32 func_001A17C0(void) {
     s32 n;
@@ -14,7 +14,7 @@ s32 func_001A17C0(void) {
     n = D_0023739C + 1;
     D_002467F8 += 0; /* emits nothing; the disc's registers need it */
     if (n != 0) {
-        n = rand() % D_0023739C + 1;
+        n = syRand() % D_0023739C + 1;
     }
     D_002467F8 = n;
     if (n >= D_0023739C) {
@@ -94,13 +94,13 @@ s32 func_001A1880(void) {
         if (!EvtScnrFlagGet(0x8DF)) {
             func_0019D020();
         }
-        (*(s32 (**)(s32))0x1003A4)(D_0023A354);
+        func_00255838(D_0023A354);
         func_001BD3F0(4, 0, 1);
         func_001A4540();
         if ((D_002397EC & 0xF000) != 0xE000) {
             func_001A47E8();
             D_00246A74 = FieldHeapAlloc(0x8000);
-            (*(s32 (**)(void *, s32, s32))0x10199C)(D_00246A74, 0, 0x8000);
+            (*(s32 (**)(void *, s32, s32))memsetSlot)(D_00246A74, 0, 0x8000);
             {
                 u8 *p = D_00246A74;
 
@@ -114,7 +114,7 @@ s32 func_001A1880(void) {
             }
         } else {
             D_00246A78 = FieldHeapAlloc(0x19000);
-            (*(s32 (**)(void *, s32, s32))0x10199C)(D_00246A78, 0, 0x19000);
+            (*(s32 (**)(void *, s32, s32))memsetSlot)(D_00246A78, 0, 0x19000);
             {
                 u8 *p = D_00246A78;
 
@@ -133,7 +133,7 @@ s32 func_001A1880(void) {
             func_00204AE0(D_002372C0.unkC8);
             D_0023A3A8 = 0;
         }
-        (*(s32 (**)(void *, s32, s32))0x10199C)(&D_002372C0, 0, 0xC0);
+        (*(s32 (**)(void *, s32, s32))memsetSlot)(&D_002372C0, 0, 0xC0);
         D_00246834 = 0;
         D_00246838 = 0;
         D_002372B9++;
@@ -182,8 +182,8 @@ s32 func_001A1880(void) {
             func_00205E10(0);
         }
         func_001ACFB8();
-        (*(s32 (**)(u8 *, s32, s32))0x10199C)(D_0023A3D4, 0, 0x4000);
-        done = (*(s32 (**)(u8 *))0x101784)(D_0023A3D4);
+        (*(s32 (**)(u8 *, s32, s32))memsetSlot)(D_0023A3D4, 0, 0x4000);
+        done = (*(s32 (**)(u8 *))func_0025EF90Slot)(D_0023A3D4);
         if (D_002372BA < 0xA && done) {
             D_002372BA++;
         } else {
@@ -192,7 +192,7 @@ s32 func_001A1880(void) {
         }
         break;
     case 6:
-        done = (*(s32 (**)(s32 *))0x101780)(&answer);
+        done = func_0025EF78(&answer);
         if (D_002372BA < 0xA && done) {
             D_002372BA++;
         } else {
@@ -206,7 +206,7 @@ s32 func_001A1880(void) {
         }
         break;
     case 7:
-        done = (*(s32 (**)(void))0x101768)();
+        done = (*(s32 (**)(void))func_0025EF48Slot)();
         if (D_002372BA < 0xA && done) {
             D_002372BA++;
         } else {

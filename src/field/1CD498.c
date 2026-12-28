@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -41,7 +42,7 @@ void func_001CD498(Obj1CD498 *o) {
     x = o->velX;
     y = o->velY;
     z = o->velZ;
-    len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     do {
     }
     while (0);
@@ -76,7 +77,7 @@ void func_001CD498(Obj1CD498 *o) {
     m->pos[2] += o->velZ;
     if (o->mode != 2) {
         func_001CCBE0(o, len);
-        (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+        sqrtf((x * x) + (z * z));
         func_001CCDA0(o);
         func_001CB900(o->model);
     } else {

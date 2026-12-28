@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern void BattleFree(void *);
 extern void BtlDropCoinsUpdate();
@@ -56,8 +57,8 @@ extern Effect1324E8 *D_0016F528[8];
 extern void func_00132948();
 extern void func_00132E38(Effect1324E8 *);
 
-#define mSetMode(a) (*(void (**)(s32))0x100594)(a)
-#define mSetColour(c) (*(void (**)(f32 *))0x100980)(c)
+#define mSetMode(a) njControl3D(a)
+#define mSetColour(c) njSetConstantMaterial(c)
 
 /* Draws the eight effects, brightening those whose glow is under 1. */
 void func_001324E8(void) {
@@ -69,7 +70,7 @@ void func_001324E8(void) {
         if (*effect != NULL) {
             if ((*effect)->glow < 1.0f) {
                 mSetMode(0x920);
-                (*(void (**)(u32, s32))0x10097C)(0xFFFFFFFF, 0x800);
+                njSetConstantAttr(0xFFFFFFFF, 0x800);
                 colour[0] = (*effect)->glow - 1.0f;
                 colour[1] = colour[2] = colour[3] = 0.0f;
                 mSetColour(colour);
@@ -231,26 +232,26 @@ void func_00132948(Group00132948 *group) {
     s32 count;
     s32 i;
 
-    (*(s32 (**)(f32, f32, f32))0x10334C)(0.2f, 0.2f, 0.2f);
-    (*(void (**)(s32))0x103364)(1);
+    (*(s32 (**)(f32, f32, f32))njCnkSetGaMultiAmbientSlot)(0.2f, 0.2f, 0.2f);
+    func_0025DD90(1);
     light = &D_00164B50;
     direction = *(Vec00132948 *)&light->direction;
-    ((void (*)(Vec00132948 *)) *(s32 *)0x100AA4)(&direction);
-    (*(s32 (**)(f32, f32, f32))0x103390)(direction.x, direction.y, direction.z);
-    (*(void (**)(s32, f32, f32, f32))0x10336C)(1, 1.0f, 1.0f, 1.0f);
-    (*(void (**)(s32, s32))0x10337C)(1, 1);
-    (*(void (**)(s32, f32))0x103380)(1, 0.5f);
-    (*(void (**)(s32, f32))0x103368)(1, 0.0f);
-    (*(void (**)(s32))0x103350)(0);
-    (*(void (**)(s32))0x103394)(0);
-    (*(void (**)(void))0x103370)();
+    ((void (*)(Vec00132948 *)) *(s32 *)njUnitVectorSlot)(&direction);
+    func_0025E0A0(direction.x, direction.y, direction.z);
+    func_0025DDC0(1, 1.0f, 1.0f, 1.0f);
+    func_0025DFA0(1, 1);
+    func_0025DFF8(1, 0.5f);
+    func_0025DDA0(1, 0.0f);
+    func_0025DD20(0);
+    func_0025E0B8(0);
+    func_0025DE00();
     piece = group->pieces;
     if (group->kind == 1) {
         model = D_0016F550;
-        (*(s32 (**)(void *))0x100A14)(D_0016F554);
+        njSetTexture(D_0016F554);
     } else {
         model = D_0016F548;
-        (*(s32 (**)(void *))0x100A14)(D_0016F54C);
+        njSetTexture(D_0016F54C);
     }
     count = group->kind == 0 ? 1 : 12;
     for (; count > 0; count--) {
@@ -260,16 +261,16 @@ void func_00132948(Group00132948 *group) {
         model->v = piece->v;
         model->z = piece->z;
         piece++;
-        ((void (*)(Model00132948 *)) *(s32 *)0x103304)(model);
+        ((void (*)(Model00132948 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(model);
     }
-    (*(void (**)(void *))0x100A14)(D_00161AC8);
-    (*(s32 (**)(void))0x10087C)();
-    (*(void (**)(s32, f32 *))0x1007E8)(0, D_00164E58);
-    (*(void (**)(f32, f32, f32))0x1004DC)((f32)(D_001655E8.colour[0] >> 16) * 0.00390625f,
+    (*(void (**)(void *))njSetTextureSlot)(D_00161AC8);
+    njPushMatrixEx();
+    njMultiMatrix(0, D_00164E58);
+    func_00257528((f32)(D_001655E8.colour[0] >> 16) * 0.00390625f,
                                           (f32)(D_001655E8.colour[1] >> 8) * 0.00390625f,
                                           (f32)D_001655E8.colour[2] * 0.00390625f);
-    (*(void (**)(f32, f32))0x1004E0)(0.0f, 1.0f);
-    (*(void (**)(f32, f32, f32))0x1004D8)(0.0f, 0.5f, 0.5f);
+    njCnkSetEasyLightIntensity(0.0f, 1.0f);
+    func_00257508(0.0f, 0.5f, 0.5f);
     piece = group->pieces;
     if (group->kind == 1) {
         model = D_0016F550;
@@ -284,8 +285,8 @@ void func_00132948(Group00132948 *group) {
         model->v = piece->v;
         model->z = piece->z;
         piece++;
-        ((void (*)(Model00132948 *)) *(s32 *)0x100478)(model);
+        ((void (*)(Model00132948 *)) *(s32 *)njCnkEasyDrawObjectSlot)(model);
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     DrawViewSet(0);
 }

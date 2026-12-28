@@ -1,5 +1,6 @@
 /* Parked: score 11085. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern void SePlay(s32, void *);
 extern s32 __divdf3(s32, s64);
@@ -253,7 +254,7 @@ block_39:
             } else {
                 var_s1_4 = &D_00161B18;
                 temp_a0_6 = (*(s32 *)((u8 *)(arg0) + 0x5C));
-                D_001661AC = (__fixdfsi(__divdf3(__muldf3(__extendsfdf2((*(f32 (**)(s32, s32, f32, f32))0x10190C)(temp_a0_5, temp_a1_2, (*(f32 *)((u8 *)(&D_00165738) + 0xC)), (*(f32 *)((u8 *)(&D_00165738) + 0x14)))), 0x81E0 << 0x2F), D_00167690)) - 0x8000) & 0xFFFF;
+                D_001661AC = (__fixdfsi(__divdf3(__muldf3(__extendsfdf2((*(f32 (**)(s32, s32, f32, f32))atan2fSlot)(temp_a0_5, temp_a1_2, (*(f32 *)((u8 *)(&D_00165738) + 0xC)), (*(f32 *)((u8 *)(&D_00165738) + 0x14)))), 0x81E0 << 0x2F), D_00167690)) - 0x8000) & 0xFFFF;
                 if ((*(s32 *)((u8 *)((&D_00161B18 + (temp_a0_6 * 0x254))) + 0x48)) < 0x40) {
                     var_s0_4 = 0;
                     if ((*(s32 *)((u8 *)(&D_00161B18) + 0x48)) < 0x40) {

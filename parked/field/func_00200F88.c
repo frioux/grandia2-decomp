@@ -1,6 +1,7 @@
 /* near: the 0.0f is loaded inside the loop on the disc, and gcc puts div.s in the
  * delay slot of the jalr (the original never puts a divide in a slot). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u16 id;
@@ -54,16 +55,16 @@ void func_00200F88(MapRecord20 *records, s32 count) {
         to->angle = from->angle;
         angle = from->angle;
         to->unk18 = from->unk1C;
-        angle -= (*(f32 (**)(f32)) 0x10193C)(angle / 360.0f) * 360.0f;
+        angle -= floorf(angle / 360.0f) * 360.0f;
         if (angle < zero) {
             angle += 360.0f;
         }
         if (angle >= 180.0f) {
             angle = -(360.0f - angle);
         }
-        to->dirX = -(*(f32 (**)(f32)) 0x101978)(angle * 3.14159265358979 / 180.0) * 10.0f;
+        to->dirX = -sinf(angle * 3.14159265358979 / 180.0) * 10.0f;
         to->dirY = zero;
         zero = angle;
-        to->dirZ = -(*(f32 (**)(f32)) 0x10192C)(zero * 3.14159265358979 / 180.0) * 10.0f;
+        to->dirZ = -cosf(zero * 3.14159265358979 / 180.0) * 10.0f;
     }
 }

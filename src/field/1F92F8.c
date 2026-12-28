@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 FieldMapRequest(s32, s32);
 extern void ScriptVarsBind(void);
@@ -76,7 +77,7 @@ void FieldStateBoot(void) {
         D_002393F8++;
         break;
     case 7:
-        (*(s32 (**)(s32 *)) 0x1017D4)(D_0023A3C8);
+        (*(s32 (**)(s32 *)) func_0025F480Slot)(D_0023A3C8);
         if (D_0023A3A4 & 0x10) {
             FieldMapRequest(0xD000, 1);
         } else if (D_0023A3A4 & 1) {
@@ -107,19 +108,19 @@ void func_001F94E8(void) {
     func_00204338();
     func_001FADA8();
     func_0019DFD0();
-    (*(void (**)(s32 *, s32 *)) 0x1017B8)(&info[0], &info[1]);
+    func_0025F2C8(&info[0], &info[1]);
     func_00208D08();
-    (*(void (**)(s32 *, s32 *)) 0x1017B8)(&info[0], &info[1]);
+    func_0025F2C8(&info[0], &info[1]);
     if (info[0] != D_00239374) {
         func_001F8380(1);
     }
     if (info[1] != D_00239378) {
         func_001F8380(2);
     }
-    (*(void (**)(void)) 0x103E04)();
-    (*(void (**)(void)) 0x100AB0)();
-    (*(void (**)(s32)) 0x100A3C)(0);
-    (*(void (**)(void)) 0x100A50)();
-    (*(void (**)(void)) 0x100654)();
-    (*(void (**)(void)) 0x1008B0)();
+    func_00250720();
+    njWaitVSync();
+    njSetVSyncFunction(0);
+    njStopDisplay();
+    func_00258FB8();
+    njReleaseTextureAll();
 }

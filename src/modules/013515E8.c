@@ -1,10 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010805C[];
-extern u8 D_001081D8[];
-extern u8 D_00108214[];
 extern u8 D_001082F8[];
 extern s32 func_013511D0();
 extern s32 func_01351820(s32);
@@ -24,8 +22,8 @@ void func_013515E8(s32 a0) {
             v8 = ((*(s32 *)D_001082F8) + ((M(s32, a0, 0x58)) * 0x254));
             if (M(f32, v4, 0x4) <= 2e+01f) {
                 M(f32, v4, 0x1c) = (M(f32, v4, 0x1c) - 0.0625f);
-                (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 32, a0, func_01352520);
-                (*(s32 (**)(s32, f32, f32, f32, f32, s32))D_00108214)(20, 1e+01f, 5.0f, 5.0f, 2.0f, 0);
+                CameraStart(0, 32, a0, func_01352520);
+                func_00126978(20, 1e+01f, 5.0f, 5.0f, 2.0f, 0);
                 func_01351820(a0);
                 M(s32, a0, 0x104) = func_013511D0;
             }
@@ -35,7 +33,7 @@ void func_013515E8(s32 a0) {
             if (M(f32, v4, 0x1c) <= 0.0f) {
                 v8 = M(s32, a0, 0x118);
                 M(s32, v4, 0x1c) = 0;
-                (*(s32 (**)(s32))D_001081D8)(M(s32, v8, 0xa8));
+                func_001304C8(M(s32, v8, 0xa8));
             }
         }
     }

@@ -1,5 +1,6 @@
 /* Parked: score 3640. Loads the battle common data, the party and the enemy modules; the address halves of the loaded pointers and the saved registers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 name;
@@ -166,25 +167,25 @@ void BattleLoad(void) {
             font.unkA = 0x100;
             font.unk6 = 0;
             font.unk8 = 0;
-            (*(void (**)(s32, s32))0x1009E8)(6, 0x100);
-            (*(void (**)(s32, s16, void *))0x1009E4)(0, font.unkA, font.data);
+            (*(void (**)(s32, s32))njSetPaletteModeSlot)(6, 0x100);
+            (*(void (**)(s32, s16, void *))func_0025CFF0Slot)(0, font.unkA, font.data);
             {
                 Image *image = images;
                 Texture *texture = D_1708B0;
 
                 for (i = 0; i < 5; i++, image++, texture++) {
-                    (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(image, PackEntry(D_00161878, i + 1), 0, 0, 0);
-                    flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header, &magic, image->name);
+                    (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(D_00161878, i + 1), 0, 0, 0);
+                    flags = func_00259FA8(&header, &magic, image->name);
                     if (flags != 0) {
                         flags -= 2;
                         *flags |= 0x8000;
                     }
-                    (*(void (**)(void *, void *, s32, s32))0x100A20)(texture, image, 0, 0x40000000);
+                    (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(texture, image, 0, 0x40000000);
                 }
             }
             D_1708F0.textures = D_1708B0;
             D_1708F0.count = 5;
-            (*(void (**)(void *))0x10077C)(&D_1708F0);
+            (*(void (**)(void *))njLoadTextureSlot)(&D_1708F0);
             D_00161AD4 = &D_1708F0;
         }
     } else {
@@ -209,15 +210,15 @@ void BattleLoad(void) {
 
         if (member->character != 0) {
             member->module = ArchiveRead(1, member->character - 1, 0);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(2);
+            FlushCache(0);
+            FlushCache(0);
+            FlushCache(2);
             if (member->module == 0) {
                 return;
             }
             init = ModuleEntry(member->module);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(2);
+            FlushCache(0);
+            FlushCache(2);
             init(member);
             func_00145D78(member);
             if (D_00161884 < 0) {
@@ -297,16 +298,16 @@ void BattleLoad(void) {
                 gSpecialBattle = 9;
                 enemy->module = ArchiveRead(1, kind - 0x1A, 0);
             }
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(2);
+            FlushCache(0);
+            FlushCache(0);
+            FlushCache(2);
             if (enemy->module == 0) {
                 return;
             }
             enemy->unk20 = 0;
             init = ModuleEntry(enemy->module);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(2);
+            FlushCache(0);
+            FlushCache(2);
             init(enemy);
             func_00146338(enemy);
             if (D_00161884 < 0) {
@@ -330,17 +331,17 @@ void BattleLoad(void) {
         Texture *texture = D_170450;
 
         for (i = 0; i < 0x2B; i++, image++, texture++) {
-            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(image, PackEntry(D_00161878, i), 0, 0, 0);
-            flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header, &magic, image->name);
+            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(D_00161878, i), 0, 0, 0);
+            flags = func_00259FA8(&header, &magic, image->name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(texture, image, 0, 0x40000000);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(texture, image, 0, 0x40000000);
         }
         D_00161AB8.textures = D_170450;
         D_00161AB8.count = 0x2B;
-        (*(void (**)(void *))0x10077C)(&D_00161AB8);
+        (*(void (**)(void *))njLoadTextureSlot)(&D_00161AB8);
         func_00119F30(D_00161878);
         D_0017042C = 0;
         D_00170434 = 1;

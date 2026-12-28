@@ -1,5 +1,6 @@
 /* Parked: score 6319. Creates and places the party; loop registers and the order of the loads differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -122,7 +123,6 @@ extern s32 D_00164AF8[];
 extern void func_0014B378(Actor *actor, Record *record);
 extern void func_0014B630(Actor *actor, Record *record);
 
-#define Random (*(s32 (**)(void))0x101970)
 
 /* Creates the party's combatants, places them and orders their turns. */
 void func_0014B890(Formation *formation) {
@@ -230,7 +230,7 @@ void func_0014B890(Formation *formation) {
             actor->state = 2;
             actor->unkC8 = 1.0f;
             D_00164AC8--;
-            actor->angle = (s32)(Random() * (1.0f / 32768.0f) * 65536.0f);
+            actor->angle = (s32)(syRand() * (1.0f / 32768.0f) * 65536.0f);
         }
     }
     for (i = 0; i < D_00164AD0; i++) {
@@ -238,7 +238,7 @@ void func_0014B890(Formation *formation) {
     }
     for (i = 0; i < D_00164AD0; i++) {
         for (j = i + 1; j < D_00164AC8; j++) {
-            if (Random() * (1.0f / 32768.0f) < 0.5f) {
+            if (syRand() * (1.0f / 32768.0f) < 0.5f) {
                 s32 swap = order[j];
 
                 order[j] = order[i];
@@ -270,7 +270,7 @@ void func_0014B890(Formation *formation) {
     }
     for (i = 0; i < D_00164AC8; i++) {
         Actor *actor = &D_00161B18[order[i]];
-        s32 random = Random();
+        s32 random = syRand();
 
         weight[i] = (f32)actor->data->stats->weight / (f32)total * (random * (1.0f / 32768.0f));
     }

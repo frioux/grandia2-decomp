@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00187B38;
 extern void func_0017AA10(u8, char *);
@@ -12,7 +13,7 @@ s32 func_0017B020(s32 port, s32 file) {
     s32 result;
 
     func_0017AA10(file, name);
-    result = (*(s32 (**)(s32, char *)) 0x100244)(port, name);
+    result = func_00253088(port, name);
     if (result <= 0) {
         return result;
     }

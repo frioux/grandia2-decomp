@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 extern char D_0023D4E0[];
 extern char D_0023D4F0[];
@@ -9,18 +10,18 @@ s32 DebugLoadFile(char *name) {
     s32 file;
     s32 data;
 
-    (*(s32 (**)(char *))0x100300)(D_0023D4E0);
-    file = (*(s32 (**)(char *, s32))0x100384)(name, 0);
+    func_00254CD0(D_0023D4E0);
+    file = (*(s32 (**)(char *, s32))func_00255330Slot)(name, 0);
     if (file == 0) {
         return 0;
     }
     {
-        (*(s32 (**)(s32, s32 *))0x100354)(file, info);
-        (*(s32 (**)(s32, s32 *))0x100350)(file, &info[1]);
-        data = (*(s32 (**)(s32))0x1017A8)(info[1] << 11);
-        (*(s32 (**)(s32, s32, s32))0x10038C)(file, info[1], data);
-        (*(void (**)(s32))0x100308)(file);
-        (*(s32 (**)(char *))0x100300)(D_0023D4F0);
+        (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, info);
+        func_00254F60(file, &info[1]);
+        data = memAlloc(info[1] << 11);
+        func_00255538(file, info[1], data);
+        func_00254D90(file);
+        func_00254CD0(D_0023D4F0);
     }
     return data;
 }
@@ -30,18 +31,18 @@ s32 func_001815F0(char *name) {
     s32 file;
     s32 data;
 
-    (*(s32 (**)(char *))0x100300)(D_0023D4E0);
-    file = (*(s32 (**)(char *, s32))0x100384)(name, 0);
+    func_00254CD0(D_0023D4E0);
+    file = (*(s32 (**)(char *, s32))func_00255330Slot)(name, 0);
     if (file == 0) {
         return 0;
     }
     {
-        (*(s32 (**)(s32, s32 *))0x100354)(file, info);
-        (*(s32 (**)(s32, s32 *))0x100350)(file, &info[1]);
-        data = (*(s32 (**)(s32))0x1017A8)(info[1] << 11);
-        (*(s32 (**)(s32, s32, s32))0x10038C)(file, info[1], data);
-        (*(void (**)(s32))0x100308)(file);
-        (*(s32 (**)(char *))0x100300)(D_0023D4F0);
+        (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, info);
+        func_00254F60(file, &info[1]);
+        data = memAlloc(info[1] << 11);
+        func_00255538(file, info[1], data);
+        func_00254D90(file);
+        func_00254CD0(D_0023D4F0);
     }
     return data;
 }
@@ -235,35 +236,35 @@ void DebugDisplayModePage(void) {
             break;
         case 6:
             if (gFieldPad->pressed & 0xC0) {
-                (*(void (**)(void))0x100A50)();
-                (*(void (**)(void))0x100654)();
-                (*(void (**)(void))0x1008B0)();
-                (*(void (**)(u32, s32, s32))0x10043C)(D_00236AB0, 0, D_00239806);
-                (*(void (**)(s32, s32, s32, s32, s32))0x10072C)(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
+                njStopDisplay();
+                func_00258FB8();
+                njReleaseTextureAll();
+                (*(void (**)(u32, s32, s32))func_00257068Slot)(D_00236AB0, 0, D_00239806);
+                njInitVertexBuffer(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
                 for (i = 0; i < 22; i++) {
                     if (D_00236828[i].flags == D_00236AB0) {
                         break;
                     }
                 }
                 aspect = D_00236828[i].aspect;
-                (*(void (**)(f32, f32))0x100950)(1.0f, aspect);
+                njSetAspect(1.0f, aspect);
                 screen.f[2] = D_00236828[i].screen.f[2];
                 screen.f[1] = D_00236828[i].screen.f[1];
                 screen.f[3] = D_00236828[i].screen.f[3];
                 screen.f[4] = D_00236828[i].screen.f[4];
-                (*(void (**)(DebugScreen *))0x100A04)(&screen);
-                (*(void (**)(s32, s32))0x100724)(D_00239420, 0x30000);
-                (*(void (**)(s32, s32))0x100720)(D_00239890, 0x200);
-                (*(void (**)(s32, s32, s32))0x100714)(0, 0, 0);
-                (*(void (**)(char *))0x100300)(STR_0023D500);
+                njSetScreen(&screen);
+                (*(void (**)(s32, s32))njInitTextureBufferSlot)(D_00239420, 0x30000);
+                njInitTexture(D_00239890, 0x200);
+                func_00259598(0, 0, 0);
+                (*(void (**)(char *))func_00254CD0Slot)(STR_0023D500);
                 for (i = 0; i < 10; i++) {
                     s32 handle = func_001CEE38(i)->model->unk64;
 
                     if (handle != 0) {
-                        (*(void (**)(s32))0x10077C)(handle);
+                        (*(void (**)(s32))njLoadTextureSlot)(handle);
                     }
                 }
-                (*(void (**)(char *))0x100300)(STR_0023D508);
+                (*(void (**)(char *))func_00254CD0Slot)(STR_0023D508);
                 func_0020DC40();
                 func_0020D390();
                 func_001A15B8();
@@ -294,60 +295,60 @@ void DebugDisplayModePage(void) {
         }
     }
     }
-    (*(void (**)(f32, f32))0x100950)(1.0f, aspect);
-    (*(void (**)(DebugScreen *))0x100A04)(&screen);
-    (*(void (**)(u16))0x100830)(D_0023980E);
-    (*(void (**)(u16))0x100830)(D_0023980E);
-    DebugPuts(0xA0002, STR_0023D510);
-    DebugPuts((D_00236AAC + 5) | 0x10000, STR_0023D520);
-    DebugPrintf(0x20005, STR_0023D528);
+    njSetAspect(1.0f, aspect);
+    njSetScreen(&screen);
+    njPrintSize(D_0023980E);
+    njPrintSize(D_0023980E);
+    njPrintC(0xA0002, STR_0023D510);
+    njPrintC((D_00236AAC + 5) | 0x10000, STR_0023D520);
+    njPrint(0x20005, STR_0023D528);
     if (!(D_00236AB0 & 3)) {
-        DebugPuts(0x80005, STR_0023D530);
+        njPrintC(0x80005, STR_0023D530);
     } else {
-        DebugPuts(0x80005, STR_0023D538);
+        njPrintC(0x80005, STR_0023D538);
     }
-    DebugPrintf(0x20006, STR_0023D540);
+    njPrint(0x20006, STR_0023D540);
     if (!(D_00236AB0 & 0xC)) {
         if (D_00236AB0 & 0x20) {
-            DebugPuts(0xD0006, STR_0023D550);
+            njPrintC(0xD0006, STR_0023D550);
         } else {
-            DebugPuts(0xD0006, STR_0023D560);
+            njPrintC(0xD0006, STR_0023D560);
         }
     } else {
         if (D_00236AB0 & 8) {
-            DebugPuts(0xD0006, STR_0023D560);
+            njPrintC(0xD0006, STR_0023D560);
         }
         if (D_00236AB0 & 4) {
-            DebugPuts(0xD0006, STR_0023D570);
+            njPrintC(0xD0006, STR_0023D570);
         }
     }
-    DebugPrintf(0x20007, STR_0023D578);
+    njPrint(0x20007, STR_0023D578);
     if (D_00236AB0 & 0x10) {
-        DebugPuts(0xA0007, STR_0023D588);
+        njPrintC(0xA0007, STR_0023D588);
     } else {
-        DebugPuts(0xA0007, STR_0023D590);
+        njPrintC(0xA0007, STR_0023D590);
     }
-    DebugPrintf(0x20008, STR_0023D598);
+    njPrint(0x20008, STR_0023D598);
     if (D_00236AB0 & 0x20) {
-        DebugPuts(0xA0008, STR_0023D5A8);
+        njPrintC(0xA0008, STR_0023D5A8);
     } else {
-        DebugPuts(0xA0008, STR_0023D5B0);
+        njPrintC(0xA0008, STR_0023D5B0);
     }
-    DebugPrintf(0x20009, STR_0023D5B8);
+    njPrint(0x20009, STR_0023D5B8);
     if (D_00236AB0 & 0x10000) {
-        DebugPuts(0xF0009, STR_0023D5C8);
+        njPrintC(0xF0009, STR_0023D5C8);
     } else {
-        DebugPuts(0xF0009, STR_0023D5D0);
+        njPrintC(0xF0009, STR_0023D5D0);
     }
-    DebugPrintf(0x2000A, STR_0023D5D8, D_00239806);
-    DebugPuts(0x2000B, STR_0023D5E8);
-    DebugPrintf(0x1000E, STR_0023D5F8, D_00236AB0);
-    DebugPrintf(0x1000F, STR_0023D608, D_0023980E);
-    DebugPrintf(0x10010, STR_0023D620, screen.f[1]);
-    DebugPrintf(0x10011, STR_0023D638, screen.f[2]);
-    DebugPrintf(0x10012, STR_0023D650, screen.f[3]);
-    DebugPrintf(0x10013, STR_0023D668, screen.f[4]);
-    DebugPrintf(0x10014, STR_0023D680, aspect);
+    njPrint(0x2000A, STR_0023D5D8, D_00239806);
+    njPrintC(0x2000B, STR_0023D5E8);
+    njPrint(0x1000E, STR_0023D5F8, D_00236AB0);
+    njPrint(0x1000F, STR_0023D608, D_0023980E);
+    njPrint(0x10010, STR_0023D620, screen.f[1]);
+    njPrint(0x10011, STR_0023D638, screen.f[2]);
+    njPrint(0x10012, STR_0023D650, screen.f[3]);
+    njPrint(0x10013, STR_0023D668, screen.f[4]);
+    njPrint(0x10014, STR_0023D680, aspect);
     D_00239E28.aspect = aspect;
     D_00239E28.screen = screen;
 }

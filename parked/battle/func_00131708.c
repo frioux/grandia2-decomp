@@ -1,5 +1,6 @@
 /* Parked: score 12385. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00161800;
 extern void *D_00161804;
@@ -256,11 +257,11 @@ void func_00131708(void) {
                 var_f0_2 = (f32) (temp_v1 + var_s6);
             }
             sp0 = var_f0_2;
-            if ((var_t2 != 0) && (((((f32) (*((s32 (**)()) 0x101970))()) * 0.000030517578f) * 99.9f) < sp4)) {
+            if ((var_t2 != 0) && (((((f32) (*((s32 (**)()) syRandSlot))()) * 0.000030517578f) * 99.9f) < sp4)) {
                 var_v0_7 = (s16) (*((u16 *) (((u8 *) temp_s0) + 0xBE)));
                 goto block_81;
             }
-            if ((((s16) (*((u16 *) (((u8 *) temp_s0) + 0xBC)))) != 0) && (((((f32) (*((s32 (**)()) 0x101970))()) * 0.000030517578f) * 99.9f) < sp0)) {
+            if ((((s16) (*((u16 *) (((u8 *) temp_s0) + 0xBC)))) != 0) && (((((f32) (*((s32 (**)()) syRandSlot))()) * 0.000030517578f) * 99.9f) < sp0)) {
                 var_v0_7 = (s16) (*((u16 *) (((u8 *) temp_s0) + 0xBC)));
                 goto block_81;
             }
@@ -276,7 +277,7 @@ void func_00131708(void) {
             }
             var_v0_7 = 3;
             if ((*((s32 *) (((u8 *) temp_s0) + 0xB8))) > 0) {
-                temp_f0 = ((f32) (*((s32 (**)()) 0x101970))(*((s32 *) (((u8 *) temp_s0) + 0xB8)), &D_16F660)) * 0.000030517578f;
+                temp_f0 = ((f32) (*((s32 (**)()) syRandSlot))(*((s32 *) (((u8 *) temp_s0) + 0xB8)), &D_16F660)) * 0.000030517578f;
                 if (temp_f0 < 0.01f) {
                     var_v0_7 = (*((s32 *) (((u8 *) var_s1_2) + 0x250))) + 0x20000;
                     goto block_81;
@@ -291,7 +292,7 @@ void func_00131708(void) {
             }
             var_t1_2 = var_s3;
             if ((*((s32 *) (((u8 *) var_s1_2) + 0x250))) >= 3) {
-                temp_f1 = ((f32) (*((s32 (**)()) 0x101970))()) * 0.000030517578f;
+                temp_f1 = ((f32) (*((s32 (**)()) syRandSlot))()) * 0.000030517578f;
                 if (gSpecialBattle == 0x69) {
                     *((s32 *) (((u8 *) var_s1_2) + 0x250)) = (s32) ((*((s32 *) (((u8 *) var_s1_2) + 0x250))) + 0x20000);
                     goto block_108;

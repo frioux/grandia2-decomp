@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 f32 func_0017DF20(f32);
 
@@ -12,8 +13,8 @@ void func_00178540(f32 *in, f32 *out) {
 
     x *= scale;
     z *= scale;
-    (*(f32 (**)(f32))0x101994)(length);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(length);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0.0f;
         *out++ = y;
@@ -47,7 +48,7 @@ s32 func_00178668(void) {
     s32 done;
 
     func_0017E078();
-    (*(void (**)(s32))0x100958)(0);
+    njSetBorderColor(0);
     func_00178740();
     D_0017FA00 = 0;
     do {
@@ -57,8 +58,8 @@ s32 func_00178668(void) {
             while (D_0017FC2C == 0) {
             }
         }
-        (*(void (**)(void))0x103E04)();
-        (*(void (**)(void))0x100AB0)();
+        func_00250720();
+        njWaitVSync();
     } while (done == 0);
     func_00178A30();
     return D_0017FC24;

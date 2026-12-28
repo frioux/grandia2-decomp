@@ -1,6 +1,7 @@
 /* PARKED at score 2495: register allocation and instruction order differ. */
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x424];
@@ -15,7 +16,6 @@ extern s32 D_00246554;
 extern s32 D_00246558;
 extern s32 gDebugScenarioPage;
 
-#define debugColour (*(void (**)(u32))0x10081C)
 
 void func_00184C40(u8 mode) {
     char lines[32][128];
@@ -28,8 +28,8 @@ void func_00184C40(u8 mode) {
     s32 step;
     s32 k;
     save = D_0023A358;
-    (*((void (**)(u32)) 0x10081C))(0xFFC0C0C0);
-    (*((void (**)(s32, const char *)) 0x100818))(0xA0002, STR_0023DDB8);
+    njPrintColor(0xFFC0C0C0);
+    njPrintC(0xA0002, STR_0023DDB8);
     switch (mode) {
         case 0:
         case 1:
@@ -184,9 +184,9 @@ void func_00184C40(u8 mode) {
                 *(s++) = *(p++);
             }
             *s = 0;
-            (*((void (**)(s32, const char *, ...)) 0x100810))((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + (i * 8), lines[i]);
+            njPrint((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + (i * 8), lines[i]);
         }
-        (*((void (**)()) 0x100818))(0x10007, hexHeader, k);
+        (*((void (**)()) njPrintCSlot))(0x10007, hexHeader, k);
     } else {
         s32 i;
             s32 j;
@@ -209,23 +209,23 @@ void func_00184C40(u8 mode) {
                 p++;
             }
             *s = 0;
-            (*((void (**)(s32, const char *, ...)) 0x100810))((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + (i * 4), lines[i]);
+            njPrint((i + 9) | 0x10000, STR_0023DDC8, D_00236B28 + (i * 4), lines[i]);
         }
-        (*((void (**)(s32, const char *)) 0x100818))(0x10007, bitHeader);
+        njPrintC(0x10007, bitHeader);
     }
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x20006, STR_0023DDD0, D_00236B28);
-    (*((void (**)(u32)) 0x10081C))(0xFFFFFF00);
+    njPrint(0x20006, STR_0023DDD0, D_00236B28);
+    njPrintColor(0xFFFFFF00);
     switch (mode) {
         case 0:
         case 1:
-            (*((void (**)(s32, const char *)) 0x100818))(((D_00236B2C + 0xD) << 16) | 5, STR_0023DDE0);
+            njPrintC(((D_00236B2C + 0xD) << 16) | 5, STR_0023DDE0);
             break;
         case 2:
-            (*((void (**)(s32, const char *)) 0x100818))((((((D_00236B30 & 0xE) >> 1) + 9) + (D_00236B30 & 0xF)) << 16) | ((((u32) D_00236B30) >> 4) + 8), STR_0023DDE0);
+            njPrintC((((((D_00236B30 & 0xE) >> 1) + 9) + (D_00236B30 & 0xF)) << 16) | ((((u32) D_00236B30) >> 4) + 8), STR_0023DDE0);
             break;
         case 3:
-            (*((void (**)(s32, const char *)) 0x100818))((((((D_00236B30 & 0x18) >> 3) + 9) + (D_00236B30 & 0x1F)) << 16) | ((((u32) D_00236B30) >> 5) + 8), STR_0023DDE0);
+            njPrintC((((((D_00236B30 & 0x18) >> 3) + 9) + (D_00236B30 & 0x1F)) << 16) | ((((u32) D_00236B30) >> 5) + 8), STR_0023DDE0);
             break;
     }
-    (*((void (**)(u32)) 0x10081C))(0xFFC0C0C0);
+    njPrintColor(0xFFC0C0C0);
 }

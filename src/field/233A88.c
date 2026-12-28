@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 mcReqQueue;
 extern void func_00233A28(volatile unsigned long long);
@@ -36,7 +37,7 @@ void func_00233AB0(void) {
                     var_v0_2 = var_s1 * 0x44;
                     temp_s0 = var_v0_2 + temp_s6;
                     if (((*((s32 *) (((u8 *) temp_s0) + 0))) == temp_s3) && ((*((u16 *) (((u8 *) temp_s0) + 0x40))) == 0)) {
-                        (*((s32 (**)(void *)) 0x1008B4))(temp_s0);
+                        njReleaseTextureNum(temp_s0);
                         func_00233CB0(temp_s0);
                     }
                     var_s1 += 1;

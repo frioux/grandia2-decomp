@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 void func_001782F8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg1 = *(f32 *)((u8 *)(arg0) + 4);
@@ -62,9 +63,6 @@ Member *func_001CEE38(s32 index);
 Light *FldPointLightGet(s32 type);
 void func_001781D8(Light *light, f32 x, f32 y, f32 z);
 
-#define njSin (*(f32 (**)(f32))0x101978)
-#define njCos (*(f32 (**)(f32))0x10192C)
-#define njSetBlendMode (*(void (**)(s32, s32))0x100588)
 
 void DebugLightTestPage(void) {
     Vec3 pos;
@@ -89,9 +87,9 @@ void DebugLightTestPage(void) {
         }
     }
     if (D_00236418 == 0) {
-        (*(void (**)(char *))0x100300)(STR_0023BD60);
-        (*(void (**)(char *, char *, s32, s32))0x100A20)(D_002457B8, STR_0023BD68, 0, 0);
-        (*(void (**)(char *))0x10077C)(D_00236420);
+        (*(void (**)(char *))func_00254CD0Slot)(STR_0023BD60);
+        (*(void (**)(char *, char *, s32, s32))njSetTextureNameSlot)(D_002457B8, STR_0023BD68, 0, 0);
+        (*(void (**)(char *))njLoadTextureSlot)(D_00236420);
         D_00236418 = 1;
         D_00245780 = 0.0f;
         D_00245784 = 200.0f;
@@ -211,42 +209,42 @@ void DebugLightTestPage(void) {
         D_002457B0 = 0.0f;
     }
     model = func_001CEE38(0)->model;
-    pos.x = model->pos.x + D_00245780 + D_0024578C * njCos(D_002457B0 * D_002457A0);
-    pos.z = model->pos.z + D_00245788 + D_00245790 * njSin(D_002457B0 * D_002457A0);
-    pos.y = model->pos.y + D_00245784 + D_00245794 * njSin(D_002457B0 * D_002457A4);
+    pos.x = model->pos.x + D_00245780 + D_0024578C * cosf(D_002457B0 * D_002457A0);
+    pos.z = model->pos.z + D_00245788 + D_00245790 * sinf(D_002457B0 * D_002457A0);
+    pos.y = model->pos.y + D_00245784 + D_00245794 * sinf(D_002457B0 * D_002457A4);
     light = FldPointLightGet(3);
     light->flags |= 1;
-    light->scale = njSin(D_00245798 * D_002457A8) + 1.0f;
+    light->scale = sinf(D_00245798 * D_002457A8) + 1.0f;
     light->pos.x = pos.x;
     light->pos.y = pos.y;
     light->pos.z = pos.z;
-    x = D_0024579C * njSin(D_002457B0 * D_002457AC) + 1.0f;
-    y = D_0024579C * njCos(D_002457B0 * D_002457AC) + 1.0f;
-    z = njSin(D_002457B0 * D_002457AC);
-    func_001781D8(light, x, y, D_0024579C * (z - njCos(D_002457B0 * D_002457AC)) + 1.0f);
-    (*(void (**)(char *))0x100A14)(D_00236420);
-    (*(s32 (**)(s32))0x100A24)(0);
+    x = D_0024579C * sinf(D_002457B0 * D_002457AC) + 1.0f;
+    y = D_0024579C * cosf(D_002457B0 * D_002457AC) + 1.0f;
+    z = sinf(D_002457B0 * D_002457AC);
+    func_001781D8(light, x, y, D_0024579C * (z - cosf(D_002457B0 * D_002457AC)) + 1.0f);
+    (*(void (**)(char *))njSetTextureSlot)(D_00236420);
+    njSetTextureNum(0);
     D_00236440[0].x = pos.x;
     D_00236440[0].y = pos.y;
     D_00236440[0].z = pos.z;
-    njSetBlendMode(0, 8);
-    njSetBlendMode(1, 10);
-    (*(void (**)(Vec3 *, s32, s32))0x100618)(D_00236440, 0, 0x30);
-    njSetBlendMode(0, 8);
-    njSetBlendMode(1, 1);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+    (*(void (**)(Vec3 *, s32, s32))njDrawSprite3DSlot)(D_00236440, 0, 0x30);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 1);
     if (!(gFieldPad->held & 0x400)) {
-        DebugPuts((D_0023641C + 5) | 0x10000, STR_0023BD78);
-        DebugPrintf(0x20005, STR_0023BD80, D_00245780);
-        DebugPrintf(0x20006, STR_0023BD90, D_00245784);
-        DebugPrintf(0x20007, STR_0023BDA0, D_00245788);
-        DebugPrintf(0x20008, STR_0023BDB0, D_0024578C);
-        DebugPrintf(0x20009, STR_0023BDC0, D_00245790);
-        DebugPrintf(0x2000A, STR_0023BDD0, D_00245794);
-        DebugPrintf(0x2000C, STR_0023BDE0, D_002457A4);
-        DebugPrintf(0x2000B, STR_0023BDF0, D_002457A0);
-        DebugPrintf(0x2000D, STR_0023BE00, D_00245798);
-        DebugPrintf(0x2000E, STR_0023BDE0, D_002457A8);
-        DebugPrintf(0x2000F, STR_0023BE10, D_0024579C);
-        DebugPrintf(0x20010, STR_0023BDE0, D_002457AC);
+        njPrintC((D_0023641C + 5) | 0x10000, STR_0023BD78);
+        njPrint(0x20005, STR_0023BD80, D_00245780);
+        njPrint(0x20006, STR_0023BD90, D_00245784);
+        njPrint(0x20007, STR_0023BDA0, D_00245788);
+        njPrint(0x20008, STR_0023BDB0, D_0024578C);
+        njPrint(0x20009, STR_0023BDC0, D_00245790);
+        njPrint(0x2000A, STR_0023BDD0, D_00245794);
+        njPrint(0x2000C, STR_0023BDE0, D_002457A4);
+        njPrint(0x2000B, STR_0023BDF0, D_002457A0);
+        njPrint(0x2000D, STR_0023BE00, D_00245798);
+        njPrint(0x2000E, STR_0023BDE0, D_002457A8);
+        njPrint(0x2000F, STR_0023BE10, D_0024579C);
+        njPrint(0x20010, STR_0023BDE0, D_002457AC);
     }
 }

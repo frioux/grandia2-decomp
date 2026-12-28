@@ -1,5 +1,6 @@
 /* score 2430. The radius moves to another register and the rest follows. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Face {
     s32 kind;
@@ -11,7 +12,7 @@ typedef struct Face {
     s32 attr;
 } Face;
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
 /* Keeps a sphere of radius r moving by v from pos in front of a face. */
 s32 MapPolyWallSlide(f32 *pos, f32 *v, Face *face, f32 r) {

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x40];
@@ -66,11 +67,11 @@ s32 func_0010C748(Unit0010C748 *unit) {
         reach = move->reach;
         radius = move->radius;
     }
-    x = (unit->size + reach) * (*(f32 (**)(s32))0x100A44)(unit->facing) + unit->x;
-    z = (unit->size + reach) * (*(f32 (**)(s32))0x100598)(unit->facing) + unit->z;
+    x = (unit->size + reach) * njSin(unit->facing) + unit->x;
+    z = (unit->size + reach) * njCos(unit->facing) + unit->z;
     func_001296B8(x, z, radius);
     target = &D_00161B18_[unit->target];
-    if ((*(f32 (**)(f32))0x100A4C)((x - target->x) * (x - target->x) + (z - target->z) * (z - target->z)) <= target->size + radius) {
+    if (njSqrt((x - target->x) * (x - target->x) + (z - target->z) * (z - target->z)) <= target->size + radius) {
         func_00138EC0(unit, 0);
         return 1;
     }

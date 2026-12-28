@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 void func_001F54A8(void *arg0, void *arg1) {
     *(s32 *)((u8 *)(arg1) + 0) = (s32) *(s32 *)((u8 *)(arg0) + 0x18);
@@ -61,8 +62,8 @@ void func_001F5568(Object18 *object, Vec *center, f32 *degrees) {
     offset.z = object->position.z - center->z;
     offset.w = 1.0f;
     func_00214738(0);
-    (*(void (**)(s32)) 0x100A98)(0);
-    (*(void (**)(s32, s32, s32, s32)) 0x100920)(0, degrees[0] * 65536.0 / 360.0, degrees[1] * 65536.0 / 360.0,
+    njUnitMatrix(0);
+    njRotateXYZ(0, degrees[0] * 65536.0 / 360.0, degrees[1] * 65536.0 / 360.0,
                                                degrees[2] * 65536.0 / 360.0);
     func_002148A8(&offset, &offset);
     object->position.x = offset.x + center->x;

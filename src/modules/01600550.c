@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
 extern u8 D_001082F8[];
 
 void func_01600550(s32 a0, s32 a1) {
@@ -13,7 +13,7 @@ void func_01600550(s32 a0, s32 a1) {
     M(s32, a1, 0x154) = 0;
     M(s32, a1, 0x158) = 0;
     M(s32, a1, 0x15c) = 0;
-    M(s32, a1, 0x160) = ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 65536.0f));
+    M(s32, a1, 0x160) = ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f));
     M(f32, a1, 0x164) = (M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x70) * 2.5f);
     M(f32, a1, 0x168) = 1.0f;
     v10 = 0;

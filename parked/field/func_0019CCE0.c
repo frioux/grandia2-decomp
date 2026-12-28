@@ -1,5 +1,6 @@
 /* PARKED at score 560: the same size and shape; register allocation differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -50,7 +51,7 @@ void func_0019CCE0(Track *track, Vec *origin) {
     dx = bx - ax;
     dy = by - ay;
     dz = (track->to.z + origin->z) - az;
-    length = (*((f32 (**)(f32)) 0x101994))(((dx * dx) + (dy * dy)) + (dz * dz));
+    length = sqrtf(((dx * dx) + (dy * dy)) + (dz * dz));
     inverse = 1.0f / length;
     dx *= inverse;
     dy *= inverse;

@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010077C[];
-extern u8 D_00100A18[];
-extern u8 D_00100A20[];
-extern u8 D_00108100[];
-extern u8 D_0010810C[];
-extern u8 D_00108230[];
-extern u8 D_00108248[];
 extern u8 D_00108384[];
 
 void func_016B0068(s32 a0, s32 a1) {
@@ -22,41 +16,41 @@ void func_016B0068(s32 a0, s32 a1) {
     u8 v50[0x30];
     switch (*(s32 *)a1) {
     case 1:
-        (*(s32 (**)(s32, s32, s32))D_00108248)(3, 39, 0);
+        ArchiveReadAsync(3, 39, 0);
         (*(s32 *)a1)++;
         break;
     case 2:
-        if ((*(s32 (**)(s32, s32, s32))D_00108248)(0, 0, 0)) {
+        if (ArchiveReadAsync(0, 0, 0)) {
             (*(s32 *)a1)++;
         }
         break;
     case 3:
-        if ((*(s32 (**)(s32, s32))D_00108230)(0x7f8, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 0))) {
+        if (BankLoadAsync(0x7f8, PackEntry(*(s32 *)(*(s32 *)D_00108384), 0))) {
             (*(s32 *)a1)++;
         }
         break;
     case 4:
-        (*(s32 (**)(s32, s32, s32, s32, s32))D_00100A18)(((u8 *)v10), (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 1), 0, 0, 0);
-        (*(s32 (**)(s32, s32, s32, s32))D_00100A20)((a1 + 8), ((u8 *)v10), 0, 0x40000000);
+        njSetTextureInfo(((u8 *)v10), PackEntry(*(s32 *)(*(s32 *)D_00108384), 1), 0, 0, 0);
+        njSetTextureName((a1 + 8), ((u8 *)v10), 0, 0x40000000);
         M(s32, a1, 0x14) = (a1 + 8);
         M(s32, a1, 0x18) = 1;
-        (*(s32 (**)(s32))D_0010077C)((a1 + 20));
+        njLoadTexture((a1 + 20));
         (*(s32 *)a1)++;
         break;
     case 5:
         v40 = 0;
         while (v40 < 6) {
-            (*(s32 (**)(s32, s32, s32, s32, s32))D_00100A18)(((u8 *)v50), (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), (v40 + 2)), 0, 0, 0);
-            (*(s32 (**)(s32, s32, s32, s32))D_00100A20)((s32)((u8 *)&((struct { u8 pad[28]; struct { u8 b[12]; } e[1]; } *)a1)->e[v40]), ((u8 *)v50), 0, 0x40000000);
+            njSetTextureInfo(((u8 *)v50), PackEntry(*(s32 *)(*(s32 *)D_00108384), (v40 + 2)), 0, 0, 0);
+            njSetTextureName((s32)((u8 *)&((struct { u8 pad[28]; struct { u8 b[12]; } e[1]; } *)a1)->e[v40]), ((u8 *)v50), 0, 0x40000000);
             ((struct { u8 pad[100]; struct { s32 a; u8 p[4]; } e[1]; } *)a1)->e[v40].a = (s32)((u8 *)&((struct { u8 pad[28]; struct { u8 b[12]; } e[1]; } *)a1)->e[v40]);
             ((struct { u8 pad[104]; struct { s32 a; u8 p[4]; } e[1]; } *)a1)->e[v40].a = 1;
-            (*(s32 (**)(s32))D_0010077C)((s32)((u8 *)&((struct { u8 pad[100]; struct { u8 b[8]; } e[1]; } *)a1)->e[v40]));
+            njLoadTexture((s32)((u8 *)&((struct { u8 pad[100]; struct { u8 b[8]; } e[1]; } *)a1)->e[v40]));
             v40 = (v40 + 1);
         }
         (*(s32 *)a1)++;
         break;
     case 6:
-        (*(s32 (**)(s32))D_00108100)(*(s32 *)(*(s32 *)D_00108384));
+        BattleFree(*(s32 *)(*(s32 *)D_00108384));
         *(s32 *)a1 = 0;
         break;
     }

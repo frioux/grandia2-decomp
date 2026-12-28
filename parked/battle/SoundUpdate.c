@@ -16,7 +16,7 @@ static inline void Play(s32 handle, s32 sound) {
     request.sound = sound;
     request.unkC = 0;
     request.unk10 = 0;
-    play = mSdPlay;
+    play = sdPlay;
     play(&request);
 }
 

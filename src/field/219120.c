@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -98,19 +99,19 @@ void func_00219120(void) {
                 v.y = src->position[1];
                 v.z = src->position[2];
                 v.w = 1.0f;
-                (*(void (**)(void))0x10087C)();
+                (*(void (**)(void))njPushMatrixExSlot)();
                 func_00214410(src->target);
                 func_002148A8(&v, &v);
-                (*(void (**)(void))0x10080C)();
+                njPopMatrixEx();
             } else if (target->flags & 0x80) {
-                (*(void (**)(void))0x10087C)();
+                (*(void (**)(void))njPushMatrixExSlot)();
                 func_00214410(target->matrix);
                 v.x = src->position[0] + target->offset[0];
                 v.y = src->position[1] + target->offset[1];
                 v.z = src->position[2] + target->offset[2];
                 v.w = 1.0f;
                 func_002148A8(&v, &v);
-                (*(void (**)(void))0x10080C)();
+                njPopMatrixEx();
             } else {
                 v.x = src->position[0] + target->offset[0];
                 v.y = src->position[1] + target->offset[1];

@@ -1,5 +1,6 @@
 /* Parked: score 300. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -143,7 +144,7 @@ void func_00147FB0(void) {
         line += 0xC;
     }
     ((void (*)()) (*((s32 *) 0x10077C)))(&screen->cursor, 0);
-    ((s32 (**)(void *)) 0x101798)[0](image);
+    ((s32 (**)(void *)) memFreeSlot)[0](image);
     ((s32 (*)(u8 **)) (*((s32 *) 0x100A14)))(&screen->cursor);
     for (i = 0; (i < 8) && (D_00165680.drops[i].unk0 != 0); i++) {
         do {

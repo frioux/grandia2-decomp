@@ -1,7 +1,8 @@
 // Parked: score 110. Registers around the first three calls through the tables differ.
 #include "common.h"
+#include "slots.h"
 
-#define PRINT(line, str, a, b) (*(void (**)(s32, char *, s32, s32))0x100810)(line, str, a, b)
+#define PRINT(line, str, a, b) (*(void (**)(s32, char *, s32, s32))njPrintSlot)(line, str, a, b)
 
 extern s32 D_00187AB8;
 extern s32 D_00187AC4;
@@ -27,22 +28,22 @@ extern s32 func_001852E8();
 
 void func_00178B78(void) {
     **(volatile s32 **)0x104010 = 0;
-    (*(void (**)(s32))0x100A3C)(0);
-    (*(void (**)(u8 *))0x1008AC)(D_00187C60);
+    njSetVSyncFunction(0);
+    (*(void (**)(u8 *))njReleaseTextureSlot)(D_00187C60);
     func_0017A7E0();
-    (*(void (**)(s32))0x101798)(D_0018BA7C);
+    (*(void (**)(s32))memFreeSlot)(D_0018BA7C);
     func_001852A0(D_00187B20);
     func_001852A0(D_00187AB8);
     func_001852A0(D_00187CA0);
-    (*(void (**)(void))0x100654)();
-    (*(void (**)(void))0x10065C)();
+    func_00258FB8();
+    IpPanelUpdate();
     func_0017E408(1);
     func_00179F70();
     func_00183B98();
-    (*(void (**)(s32 *, s32 *))0x1017B8)(&D_00187AD8, &D_00187ADC);
-    D_00187AE0 = (*(s32 (**)(s32))0x100420)(0);
-    D_00187AE8 = (*(s32 (**)(s32))0x100420)(2);
-    D_00187AE4 = (*(s32 (**)(s32))0x100420)(1);
+    func_0025F2C8(&D_00187AD8, &D_00187ADC);
+    D_00187AE0 = func_00256D48(0);
+    D_00187AE8 = func_00256D48(2);
+    D_00187AE4 = func_00256D48(1);
     if (func_001852E8() != 0) {
         if (D_00187AD8 != D_00187AC4 || D_00187ADC != D_00187AC8 || D_00187AE0 != D_00187ACC ||
             D_00187AE8 != D_00187AD4 || D_00187AE4 != D_00187AD0) {
@@ -52,8 +53,8 @@ void func_00178B78(void) {
                 PRINT(0x20005, STR_0018CAD0, D_00187ACC, D_00187AE0);
                 PRINT(0x20006, STR_0018CAF0, D_00187AD4, D_00187AE8);
                 PRINT(0x20007, STR_0018CB10, D_00187AD0, D_00187AE4);
-                (*(void (**)(void))0x103E04)();
-                (*(void (**)(void))0x100AB0)();
+                func_00250720();
+                njWaitVSync();
             }
         }
     }

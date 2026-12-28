@@ -1,15 +1,14 @@
 #ifndef FIELD_DEBUG_H
 #define FIELD_DEBUG_H
 
+#include "slots.h"
+
 /*
  * The field's debug menu (FIELD.BIN 0x178000-0x191000, docs/binaries.md).
  * Its pages draw with the main executable's text routines, reached through the
  * table at 0x100800; a position is (row << 16) | column. The pointers are
  * declared void: with a result the compiler picks other registers.
  */
-#define DebugPrintf (*(void (**)(s32, const char *, ...))0x100810)
-#define DebugPuts (*(void (**)(s32, const char *))0x100818)
-#define DebugColor (*(void (**)(u32))0x10081C)
 
 /* a controller as the main loop reads it */
 typedef struct {

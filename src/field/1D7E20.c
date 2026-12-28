@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -92,7 +93,7 @@ s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
             if (o->motions[o->area]->count == 0) {
                 motion = 1;
             } else {
-                motion = (*(s32 (**)(void))0x101970)() % o->motions[o->area]->count + 1;
+                motion = syRand() % o->motions[o->area]->count + 1;
             }
             break;
         case 8:
@@ -112,7 +113,7 @@ s32 func_001D7E20(void *arg0, Act001D7E20 *o, s32 mode, s32 frames) {
         d[2] = o->pos[2] - m->pos[2];
         d[3] = 0;
         func_00214870(VuVecDot(d, d));
-        o->unk14 = (*(f32 (**)(f32))0x101994)(VuVecDot(d, d));
+        o->unk14 = sqrtf(VuVecDot(d, d));
         o->unk18 = d[0];
         o->unk1C = d[1];
         o->unk20 = d[2];

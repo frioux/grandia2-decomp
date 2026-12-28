@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -147,7 +148,7 @@ void func_001D4B08(Obj1D4B08 *o) {
 
             dy = p->y - m->y;
             m->floor = p->floor;
-            if ((*(f32 (**)(f32))0x101994)(dx * dx + dz * dz) >= 1.0f) {
+            if (sqrtf(dx * dx + dz * dz) >= 1.0f) {
                 m->heading = (FldDirXZToAngle(dx, dz) - 0x8000) & 0xFFFF;
                 m->flags &= 0xFEFF;
             }

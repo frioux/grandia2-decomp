@@ -1,5 +1,6 @@
 /* Parked: score 630. The rising numbers over units; float registers of the sums and a few loads differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -56,10 +57,10 @@ void func_00137500(void) {
         } else
             if (popup->kind & 0x2000) {
             if (popup->time < 0x20) {
-                f32 sine = (*((f32 (**)(s32)) 0x100A44))(popup->time << 9);
+                f32 sine = njSin(popup->time << 9);
                 f32 rest = 1.0f - sine;
                 popup->rise = (sine * (-48.0f)) - 48.0f;
-                popup->scale = (*((f32 (**)(s32)) 0x100598))((s32) (((1.0f - (rest * rest)) * 163840.0f) + 32768.0f));
+                popup->scale = njCos((s32) (((1.0f - (rest * rest)) * 163840.0f) + 32768.0f));
             } else {
                 popup->scale = 1.0f - ((popup->time - 32.0f) * 0.0078125f);
             }
@@ -104,7 +105,7 @@ void func_00137500(void) {
                     f32 y = (btlHudDamageNums[j].screen.y + btlHudDamageNums[j].push.y) + btlHudDamageNums[j].rise;
                     f32 dy = (((popup->screen.y + popup->push.y) + popup->rise) - y) * ((popup->scale * 24.0f) / width);
                     f32 dx = (popup->screen.x + popup->push.x) - x;
-                    if ((*((f32 (**)(f32)) 0x100A4C))((dx * dx) + (dy * dy)) < width) {
+                    if (njSqrt((dx * dx) + (dy * dy)) < width) {
                         sumX += x;
                         sumY += y;
                         count += 1.0f;
@@ -114,7 +115,7 @@ void func_00137500(void) {
             if (count > 0.0f) {
                 f32 dy = (((popup->screen.y + popup->push.y) + popup->rise) - (sumY / count)) * ((popup->scale * 24.0f) / width);
                 f32 dx = (popup->screen.x + popup->push.x) - (sumX / count);
-                f32 length = (*((f32 (**)(f32)) 0x100A4C))((dx * dx) + (dy * dy));
+                f32 length = njSqrt((dx * dx) + (dy * dy));
                 if (length > 1.0f) {
                     popup->push.x += 2.0f * (dx / length);
                     popup->push.y += 2.0f * (dy / length);

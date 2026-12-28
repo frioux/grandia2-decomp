@@ -1,5 +1,6 @@
 /* score 1420. Float register choice in the capsule case. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct VuVec3 {
     f32 x;
@@ -123,7 +124,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
             dx = s->p0.x - cx;
             dy = s->p0.y - cy;
             dz = s->p0.z - cz;
-            o->radius = (*(f32 (**)(f32))0x101994)(dx * dx + dy * dy + dz * dz);
+            o->radius = sqrtf(dx * dx + dy * dy + dz * dz);
             o->pos[0] = cx;
             o->pos[1] = cy;
             o->pos[2] = cz;
@@ -149,7 +150,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
             b[4] = s->p1.y - cy;
             b[5] = s->p1.z - cz;
             b[6] = s->h;
-            o->radius = (*(f32 (**)(f32))0x101994)(o->box[0] * o->box[0] + b[1] * b[1] + b[2] * b[2]);
+            o->radius = sqrtf(o->box[0] * o->box[0] + b[1] * b[1] + b[2] * b[2]);
             break;
         }
         case 2: {
@@ -162,7 +163,7 @@ void EvtAreaLoad(AreaSrc *src, s32 n) {
             o->pos[0] = cx;
             o->pos[2] = cz;
             o->pos[1] = cy;
-            o->radius = (*(f32 (**)(f32))0x101994)(r * r + h * 0.25f * h);
+            o->radius = sqrtf(r * r + h * 0.25f * h);
             o->box[0] = 0.0f;
             b[3] = r;
             b[4] = h;

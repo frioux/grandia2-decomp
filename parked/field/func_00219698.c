@@ -1,5 +1,6 @@
 /* score 905 - same size, register allocation and instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x44];
@@ -65,42 +66,42 @@ void func_00219698(void) {
     src = (S219698Source *)(D_0024945C + 0x50);
     dir = (f32 *)D_0024945C;
     visible = ((u8 *)dir)[0x53] & 1;
-    (*(void (**)(f32, f32))0x1004E0)(scale, D_0023AF38);
-    (*(void (**)(f32, f32, f32))0x1004DC)(dir[30], dir[31], dir[32]);
+    njCnkSetEasyLightIntensity(scale, D_0023AF38);
+    func_00257528(dir[30], dir[31], dir[32]);
     x = src->scale[0] * scale;
     y = src->scale[1] * scale;
     z = src->scale[2] * scale;
-    (*(void (**)(s32, f32, f32, f32))0x1004EC)(1, x, y, z);
-    (*(void (**)(s32, f32, f32, f32))0x10336C)(1, x, y, z);
+    njCnkSetEasyMultiLightColor(1, x, y, z);
+    func_0025DDC0(1, x, y, z);
     count = 1;
     if (D_0023AF5C != 0) {
-        (*(s32 (**)(void))0x10087C)();
+        njPushMatrixEx();
         matrix = 2;
-        (*(void (**)(s32))0x100A98)(0);
+        njUnitMatrix(0);
         {
             S219AF8Camera *camera = D_00249458;
 
             x = *(f32 *)((u8 *)camera + 0x68);
             y = *(f32 *)((u8 *)camera + 0x6C);
             z = *(f32 *)((u8 *)camera + 0x70);
-            (*(void (**)(s32, f32, f32, f32))0x1004EC)(1, x * scale, y * scale, z * scale);
-            (*(void (**)(f32, f32, f32))0x100500)(camera->position[0], camera->position[1], camera->position[2]);
+            njCnkSetEasyMultiLightColor(1, x * scale, y * scale, z * scale);
+            func_002578B0(camera->position[0], camera->position[1], camera->position[2]);
         }
-        (*(void (**)(s32, s32))0x1004FC)(1, 1);
+        njCnkSetEasyMultiLightSwitch(1, 1);
         item = D_0023AF5C;
         if (item != 0) {
             do {
             S219AF8Part *part = &((S219AF8Model *)D_0024945C)->parts[item->part];
 
                 count++;
-                (*(void (**)(s32, f32, f32, f32))0x1004F4)(matrix, item->x, item->y, item->z);
-                (*(void (**)(s32, f32, f32))0x1004F8)(matrix, part->ry, part->rx);
+                func_00257740(matrix, item->x, item->y, item->z);
+                func_002577A8(matrix, part->ry, part->rx);
                 angle = item->angle;
                 x = item->scale[0];
                 y = item->scale[1];
                 z = item->scale[2];
-                (*(void (**)(s32, f32, f32, f32))0x1004EC)(matrix, x * angle, y * angle, z * angle);
-                (*(void (**)(s32, s32))0x1004FC)(matrix, 1);
+                njCnkSetEasyMultiLightColor(matrix, x * angle, y * angle, z * angle);
+                njCnkSetEasyMultiLightSwitch(matrix, 1);
                 matrix++;
                 if (matrix >= 5) {
                     break;
@@ -108,23 +109,23 @@ void func_00219698(void) {
                 item = item->next;
             } while (item != 0);
         }
-        (*(void (**)(s32))0x1004E8)(count);
+        func_00257580(count);
         matrix = 2;
-        (*(void (**)(void))0x1004F0)();
-        (*(void (**)(void))0x10080C)();
+        njCnkSetEasyMultiLightMatrices();
+        njPopMatrixEx();
         item = D_0023AF5C;
         if (item != 0) {
             do {
             S219AF8Part *part = &((S219AF8Model *)D_0024945C)->parts[item->part];
 
-                (*(void (**)(s32, f32, f32, f32))0x103374)(matrix, item->x, item->y, item->z);
-                (*(void (**)(s32, f32, f32))0x103378)(matrix, part->ry, part->rx);
+                func_0025DF40(matrix, item->x, item->y, item->z);
+                func_0025DF70(matrix, part->ry, part->rx);
                 angle = item->angle;
                 x = item->scale[0];
                 y = item->scale[1];
                 z = item->scale[2];
-                (*(void (**)(s32, f32, f32, f32))0x10336C)(matrix, x * angle, y * angle, z * angle);
-                (*(void (**)(s32, s32))0x10338C)(matrix, 1);
+                func_0025DDC0(matrix, x * angle, y * angle, z * angle);
+                func_0025E048(matrix, 1);
                 matrix++;
                 if (matrix >= 5) {
                     break;
@@ -133,15 +134,15 @@ void func_00219698(void) {
             } while (item != 0);
         }
     } else {
-        (*(void (**)(f32, f32, f32))0x1004D8)(D_00249458->position[0], D_00249458->position[1],
+        func_00257508(D_00249458->position[0], D_00249458->position[1],
                                               D_00249458->position[2]);
     }
-    (*(s32 (**)(void))0x10087C)();
-    (*(void (**)(s32))0x100A98)(0);
-    (*(void (**)(s32, s32))0x10338C)(1, 0);
-    (*(void (**)(void))0x103370)();
-    (*(void (**)(void))0x10080C)();
+    njPushMatrixEx();
+    njUnitMatrix(0);
+    func_0025E048(1, 0);
+    func_0025DE00();
+    njPopMatrixEx();
     if (visible) {
-        (*(void (**)(s32, s32))0x10338C)(1, 1);
+        func_0025E048(1, 1);
     }
 }

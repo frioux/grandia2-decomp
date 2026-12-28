@@ -1,11 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00108114[];
-extern u8 D_00108190[];
 extern u8 D_001082F8[];
 
 void func_0187C600(s32 a0) {
@@ -24,9 +23,9 @@ void func_0187C600(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x38) = (M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x38) + 0.5f);
-            M(Block12, a0, 128) = *(Block12 *)((*(s32 (**)(s32, s32))D_00108114)(4, 55));
+            M(Block12, a0, 128) = *(Block12 *)(UnitPartPosition(4, 55));
             M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x38) = (M(f32, ((*(s32 *)D_001082F8) + 0x950), 0x38) - 0.5f);
-            if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 2, 0)) {
+            if (KeyListFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
         }

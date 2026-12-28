@@ -1,5 +1,6 @@
 /* score 745. The radius and r take each other's registers and one flag test is missing. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -64,7 +65,7 @@ s32 func_001E1940(Vec4 *pos, Area *a, f32 r) {
     func_001E07A0(&d, &top, &low);
     d.w = 0.0f;
     len2 = VuVecDot(&d, &d);
-    height = (*(f32 (**)(f32))0x101994)(len2);
+    height = sqrtf(len2);
     len2 = func_00214870(len2);
     axis.w = 0.0f;
     t = VuVecDot(&d, &axis) * len2;

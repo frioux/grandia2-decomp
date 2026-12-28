@@ -1,5 +1,6 @@
 // Parked: score 550.
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -73,17 +74,17 @@ s32 func_0017BEB0(void) {
     func_0017B438(D_00183080);
     file = func_0017B410(D_00183088, 0);
     if (file != 0) {
-        (*((void (**)(FileInfo *, s32 *)) 0x100354))(file, &sector);
-        (*((void (**)(FileInfo *, s32 *)) 0x100350))(file, &size);
-        (*((s32 (**)(FileInfo *, s32)) 0x100398))(file, size);
+        (*((void (**)(FileInfo *, s32 *)) func_00254F70Slot))(file, &sector);
+        (*((void (**)(FileInfo *, s32 *)) func_00254F60Slot))(file, &size);
+        (*((s32 (**)(FileInfo *, s32)) func_00255680Slot))(file, size);
         request.unk0 = 0;
         request.bank = -1;
         request.data = (void *) file->unk4;
         request.unkC = size;
-        ((s32 (**)(void *)) 0x102220)[0](&request);
-        (*((void (**)(FileInfo *)) 0x100308))(file);
+        ((s32 (**)(void *)) sdPrepare_3Slot)[0](&request);
+        (*((void (**)(FileInfo *)) func_00254D90Slot))(file);
         for (j = 0; j < 20; j++) {
-            (*((void (**)(void)) 0x100AB0))();
+            njWaitVSync();
         }
         D_0017FBC0.voiceCount = 0;
     } else {

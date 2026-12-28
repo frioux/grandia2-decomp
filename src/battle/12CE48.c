@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 fade;
@@ -33,8 +34,8 @@ void PtclBtlDustSprayUpdate(s32 index) {
     for (i = 0; i < 4; i++) {
         piece = burst->piece[i];
         if (piece != NULL) {
-            piece->x = burst->x + burst->reachX[i / 2] * (*(f32 (**)(s32))0x100A44)((s32)(burst->time * 682.6667f));
-            piece->z = burst->z + burst->reachZ[i / 2] * (*(f32 (**)(s32))0x100A44)((s32)(burst->time * 682.6667f));
+            piece->x = burst->x + burst->reachX[i / 2] * njSin((s32)(burst->time * 682.6667f));
+            piece->z = burst->z + burst->reachZ[i / 2] * njSin((s32)(burst->time * 682.6667f));
             if (i & 1) {
                 piece->x += burst->reachX[i / 2] * 0.25f;
                 piece->z += burst->reachZ[i / 2] * 0.25f;

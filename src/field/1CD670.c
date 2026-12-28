@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -91,7 +92,7 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
         still = 0;
         x = pad->stick.axis.x;
         y = pad->stick.axis.y;
-        speed = (*(f32 (**)(f32))0x101994)(x * x + y * y);
+        speed = sqrtf(x * x + y * y);
         if (0.1f < speed) {
             x /= speed;
             y /= speed;
@@ -158,9 +159,9 @@ void func_001CD670(Pad1CD670 *pad, Cam1CD670 *cam) {
             y = -1.0f;
         }
         if (0.0f < x) {
-            heading = (s32)((*(f32 (**)(f32))0x101904)(y) * 65536.0 / 6.283184) + 0x8000;
+            heading = (s32)(acosf(y) * 65536.0 / 6.283184) + 0x8000;
         } else {
-            heading = (*(f32 (**)(f32))0x101904)(-y) * 65536.0 / 6.283184;
+            heading = acosf(-y) * 65536.0 / 6.283184;
         }
         o->speed = speed;
         o->vel[0] = dx;

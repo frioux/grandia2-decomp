@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010077C[];
-extern u8 D_00100A18[];
-extern u8 D_00100A20[];
-extern u8 D_00108100[];
-extern u8 D_00108104[];
-extern u8 D_0010810C[];
-extern u8 D_00108248[];
 extern u8 D_00108384[];
 
 void func_018408D0(s32 a0) {
@@ -23,13 +17,13 @@ void func_018408D0(s32 a0) {
     v4 = M(s32, a0, 0x118);
     switch (M(s32, v4, 0xef8)) {
     case 1:
-        (*(s32 (**)(s32, s32, s32))D_00108248)(5, 0x13e, 0);
+        ArchiveReadAsync(5, 0x13e, 0);
         M(s32, v4, 0xef8)++;
         break;
     case 2:
-        if ((*(s32 (**)(s32, s32, s32))D_00108248)(0, 0, 0)) {
-            v8 = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 2);
-            *(s32 *)v4 = (*(s32 (**)(s32))D_00108104)(((u8 *)&v8));
+        if (ArchiveReadAsync(0, 0, 0)) {
+            v8 = PackEntry(*(s32 *)(*(s32 *)D_00108384), 2);
+            *(s32 *)v4 = func_0010F748(((u8 *)&v8));
             M(s32, v4, 0xef8)++;
         }
         break;
@@ -38,16 +32,16 @@ void func_018408D0(s32 a0) {
         v10 = (v4 + 12);
         vC = 0;
         while (vC < 20) {
-            (*(s32 (**)(s32, s32, s32, s32, s32))D_00100A18)(v14, (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), (vC + 3)), 0, 0, 0);
-            (*(s32 (**)(s32, s32, s32, s32))D_00100A20)(v10, v14, 0, 0x40000000);
+            njSetTextureInfo(v14, PackEntry(*(s32 *)(*(s32 *)D_00108384), (vC + 3)), 0, 0, 0);
+            njSetTextureName(v10, v14, 0, 0x40000000);
             vC = (vC + 1);
             v10 = (v10 + 12);
             v14 = (v14 + 44);
         }
         M(s32, v4, 0x4) = (v4 + 12);
         M(s32, v4, 0x8) = 20;
-        (*(s32 (**)(s32))D_0010077C)((v4 + 4));
-        (*(s32 (**)(s32))D_00108100)(*(s32 *)(*(s32 *)D_00108384));
+        njLoadTexture((v4 + 4));
+        BattleFree(*(s32 *)(*(s32 *)D_00108384));
         M(s32, v4, 0xef8) = 0;
         break;
     }

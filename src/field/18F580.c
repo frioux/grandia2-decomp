@@ -32,39 +32,39 @@ void DebugRainPage(void) {
     RainState state;
     RainCounts counts;
 
-    DebugPrintf(0xA0002, STR_0023F6F0);
+    njPrint(0xA0002, STR_0023F6F0);
     if (FieldGetState() == 2) {
         func_00223A40(&setup, &state);
         func_00223C70(&counts);
         if (setup.value[0] <= 0.0f) {
-            DebugPrintf(0x30005, D_0023F360);
+            njPrint(0x30005, D_0023F360);
         } else {
-            DebugPrintf(0x30005, D_0023F368);
+            njPrint(0x30005, D_0023F368);
         }
-        DebugPrintf(0x30006, STR_0023F700, (s32)setup.value[0]);
-        DebugPrintf(0x30007, STR_0023F710, setup.value[1]);
-        DebugPrintf(0x30008, STR_0023F728, setup.value[2]);
-        DebugPrintf(0x30009, STR_0023F740, setup.value[3]);
-        DebugPrintf(0x3000A, STR_0023F758, setup.value[4]);
-        DebugPrintf(0x3000B, STR_0023F770, setup.value[5]);
-        DebugPrintf(0x3000C, STR_0023F788, setup.value[6]);
-        DebugPrintf(0x3000D, STR_0023F7A0, setup.value[7]);
-        DebugPrintf(0x3000E, STR_0023F7B8, setup.value[8]);
-        DebugPrintf(0x3000F, STR_0023F7D0, setup.value[9]);
-        DebugPrintf(0x30010, STR_0023F7E8, setup.value[10]);
-        DebugPrintf(0x30011, STR_0023F800, (s32)setup.value[11]);
-        DebugPrintf(0x30012, STR_0023F810, (s32)setup.value[12]);
-        DebugPrintf(0x30013, STR_0023F820, (s32)setup.value[13]);
-        DebugPrintf(0x30014, STR_0023F830, (s32)setup.value[14]);
-        DebugPrintf(0x30015, STR_0023F840, counts.value[0]);
-        DebugPrintf(0x30016, STR_0023F850, counts.value[1]);
-        DebugPrintf(0x30017, STR_0023F860, counts.value[2]);
-        DebugPrintf(0x30018, STR_0023F870, counts.value[3]);
-        DebugPrintf(0x30019, STR_0023F880, counts.value[4]);
-        DebugPrintf(0x3001A, STR_0023F890, counts.value[5]);
-        DebugPuts(D_00236C84 | 0x20000, D_0023F390);
-        DebugPrintf(0x180011, STR_0023F8A0, (s32)state.x);
-        DebugPrintf(0x180012, STR_0023F8B0, (s32)state.y);
+        njPrint(0x30006, STR_0023F700, (s32)setup.value[0]);
+        njPrint(0x30007, STR_0023F710, setup.value[1]);
+        njPrint(0x30008, STR_0023F728, setup.value[2]);
+        njPrint(0x30009, STR_0023F740, setup.value[3]);
+        njPrint(0x3000A, STR_0023F758, setup.value[4]);
+        njPrint(0x3000B, STR_0023F770, setup.value[5]);
+        njPrint(0x3000C, STR_0023F788, setup.value[6]);
+        njPrint(0x3000D, STR_0023F7A0, setup.value[7]);
+        njPrint(0x3000E, STR_0023F7B8, setup.value[8]);
+        njPrint(0x3000F, STR_0023F7D0, setup.value[9]);
+        njPrint(0x30010, STR_0023F7E8, setup.value[10]);
+        njPrint(0x30011, STR_0023F800, (s32)setup.value[11]);
+        njPrint(0x30012, STR_0023F810, (s32)setup.value[12]);
+        njPrint(0x30013, STR_0023F820, (s32)setup.value[13]);
+        njPrint(0x30014, STR_0023F830, (s32)setup.value[14]);
+        njPrint(0x30015, STR_0023F840, counts.value[0]);
+        njPrint(0x30016, STR_0023F850, counts.value[1]);
+        njPrint(0x30017, STR_0023F860, counts.value[2]);
+        njPrint(0x30018, STR_0023F870, counts.value[3]);
+        njPrint(0x30019, STR_0023F880, counts.value[4]);
+        njPrint(0x3001A, STR_0023F890, counts.value[5]);
+        njPrintC(D_00236C84 | 0x20000, D_0023F390);
+        njPrint(0x180011, STR_0023F8A0, (s32)state.x);
+        njPrint(0x180012, STR_0023F8B0, (s32)state.y);
         if (gFieldPad->held & 0x200) {
             if (gFieldPad->pressed & 0x10) {
                 D_00236C84 -= 1;
@@ -151,26 +151,26 @@ void DebugFlarePage(void) {
 
     func_00224B10(&mask, &on, &setup, &size);
     level = func_00224B78();
-    DebugPrintf(0xA0002, STR_0023F8C0);
+    njPrint(0xA0002, STR_0023F8C0);
     if (FieldGetState() == 2) {
-        DebugPuts(D_00236C86 | 0x20000, D_0023F390);
-        DebugPrintf(0x30005, STR_0023F8D0, (s16)on);
-        DebugPrintf(0x30006, STR_0023F8E0, level);
-        DebugPrintf(0x30007, STR_0023F8F0, setup.value[0]);
-        DebugPrintf(0x30008, STR_0023F908, setup.value[1]);
-        DebugPrintf(0x30009, STR_0023F920, setup.value[2]);
-        DebugPrintf(0x3000A, STR_0023F938, setup.value[3]);
-        DebugPrintf(0x3000B, STR_0023F950, size.value[0]);
-        DebugPrintf(0x3000C, STR_0023F968, size.value[1]);
-        DebugPrintf(0x3000D, STR_0023F980, D_00236C88);
+        njPrintC(D_00236C86 | 0x20000, D_0023F390);
+        njPrint(0x30005, STR_0023F8D0, (s16)on);
+        njPrint(0x30006, STR_0023F8E0, level);
+        njPrint(0x30007, STR_0023F8F0, setup.value[0]);
+        njPrint(0x30008, STR_0023F908, setup.value[1]);
+        njPrint(0x30009, STR_0023F920, setup.value[2]);
+        njPrint(0x3000A, STR_0023F938, setup.value[3]);
+        njPrint(0x3000B, STR_0023F950, size.value[0]);
+        njPrint(0x3000C, STR_0023F968, size.value[1]);
+        njPrint(0x3000D, STR_0023F980, D_00236C88);
         bit = ((s16)mask >> D_00236C88) & 1;
         func_00224EE8(D_00236C88, &color);
         scaled = color.value[2] * (level / 255.0f);
-        DebugPrintf(0x5000E, STR_0023F990, bit);
-        DebugPrintf(0x5000F, STR_0023F9A0, color.value[0]);
-        DebugPrintf(0x50010, STR_0023F9B0, color.value[1]);
-        DebugPrintf(0x50011, STR_0023F9C0, color.value[2], scaled);
-        DebugPrintf(0x50012, STR_0023F9D8, color.value[3]);
+        njPrint(0x5000E, STR_0023F990, bit);
+        njPrint(0x5000F, STR_0023F9A0, color.value[0]);
+        njPrint(0x50010, STR_0023F9B0, color.value[1]);
+        njPrint(0x50011, STR_0023F9C0, color.value[2], scaled);
+        njPrint(0x50012, STR_0023F9D8, color.value[3]);
         if (gFieldPad->held & 0x200) {
             if (gFieldPad->pressed & 0x10) {
                 D_00236C86 -= 1;

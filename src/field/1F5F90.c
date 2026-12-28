@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -90,7 +91,7 @@ Actor *FieldFindTalkTarget(void) {
 
             func_001F4318(&delta, leader->model->position, actor->model->position);
             delta.w = 0;
-            distance = (*(f32 (**)(f32)) 0x101994)(VuVecDot(&delta, &delta));
+            distance = sqrtf(VuVecDot(&delta, &delta));
             if (distance < reach + other && distance < best) {
                 best = distance;
                 nearest = actor;

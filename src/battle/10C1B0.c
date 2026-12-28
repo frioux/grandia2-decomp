@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;
@@ -23,8 +24,8 @@ s32 func_0010C1B0(Unit0010C1B0 *unit) {
     s32 speed;
     f32 distance;
 
-    delta = ((s32)((*(f32 (**)(f32, f32))0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
-    distance = (*(f32 (**)(f32))0x100A4C)((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z));
+    delta = ((s32)(atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
+    distance = njSqrt((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z));
     if (distance <= 1.0f) {
         return 0;
     }
@@ -69,7 +70,7 @@ s32 func_0010C1B0(Unit0010C1B0 *unit) {
     } else {
         unit->facing = (unit->facing + speed) & 0xFFFF;
     }
-    delta = ((s32)((*(f32 (**)(f32, f32))0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
+    delta = ((s32)(atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
     if (delta < 0x8000) {
         return delta;
     }
@@ -83,8 +84,8 @@ s32 func_0010C460(Unit0010C1B0 *unit, s32 rate, s32 limit) {
     s32 speed;
     f32 distance;
 
-    delta = ((s32)((*(f32 (**)(f32, f32))0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
-    distance = (*(f32 (**)(f32))0x100A4C)((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z));
+    delta = ((s32)(atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
+    distance = njSqrt((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z));
     if (distance <= 1.0f) {
         return 0;
     }
@@ -132,7 +133,7 @@ s32 func_0010C460(Unit0010C1B0 *unit, s32 rate, s32 limit) {
     } else {
         unit->facing = (unit->facing + speed) & 0xFFFF;
     }
-    delta = ((s32)((*(f32 (**)(f32, f32))0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
+    delta = ((s32)(atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
     if (delta < 0x8000) {
         return delta;
     }

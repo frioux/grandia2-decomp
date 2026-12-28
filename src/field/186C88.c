@@ -34,24 +34,24 @@ void func_00186C88(void) {
         seconds = 0x66FF2E2;
     }
     seconds /= 30;
-    DebugPrintf(0x20013, STR_0023DFF8, status->unk4);
-    DebugPrintf(0x20014, STR_0023E010, status->unk8);
-    DebugPrintf(0x20015, STR_0023E028, status->unkC);
-    DebugPrintf(0x20016, STR_0023E040, status->unk23);
-    DebugPrintf(0x20017, STR_0023E058, status->unk10);
-    DebugPrintf(0x20018, STR_0023E070, status->unk14);
-    DebugPrintf(0x20019, STR_0023E088, status->unk18);
-    DebugPrintf(0x2001A, STR_0023E0A0, status->unk1C);
-    DebugPrintf(0x2001B, STR_0023E0B8, seconds / 3600, seconds / 60 % 60, seconds % 60);
-    DebugColor(0xFFC0C000);
+    njPrint(0x20013, STR_0023DFF8, status->unk4);
+    njPrint(0x20014, STR_0023E010, status->unk8);
+    njPrint(0x20015, STR_0023E028, status->unkC);
+    njPrint(0x20016, STR_0023E040, status->unk23);
+    njPrint(0x20017, STR_0023E058, status->unk10);
+    njPrint(0x20018, STR_0023E070, status->unk14);
+    njPrint(0x20019, STR_0023E088, status->unk18);
+    njPrint(0x2001A, STR_0023E0A0, status->unk1C);
+    njPrint(0x2001B, STR_0023E0B8, seconds / 3600, seconds / 60 % 60, seconds % 60);
+    njPrintColor(0xFFC0C000);
     if (D_00246608.line != 8) {
-        DebugPuts((((D_00246608.column + 0x10) << 16) | (D_00246608.line + 0x13)) + 1, D_0023E0D8);
+        njPrintC((((D_00246608.column + 0x10) << 16) | (D_00246608.line + 0x13)) + 1, D_0023E0D8);
     } else if (D_00246608.column < 3) {
-        DebugPuts((((D_00246608.column + 0x10) << 16) | 0x1B) + 1, D_0023E0D8);
+        njPrintC((((D_00246608.column + 0x10) << 16) | 0x1B) + 1, D_0023E0D8);
     } else if (D_00246608.column < 5) {
-        DebugPuts((((D_00246608.column + 0x11) << 16) | 0x1B) + 1, D_0023E0D8);
+        njPrintC((((D_00246608.column + 0x11) << 16) | 0x1B) + 1, D_0023E0D8);
     } else if (D_00246608.column < 7) {
-        DebugPuts((((D_00246608.column + 0x12) << 16) | 0x1B) + 1, D_0023E0D8);
+        njPrintC((((D_00246608.column + 0x12) << 16) | 0x1B) + 1, D_0023E0D8);
     }
-    DebugColor(0xFFC0C0C0);
+    njPrintColor(0xFFC0C0C0);
 }

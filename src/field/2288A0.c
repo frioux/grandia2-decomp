@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_00228A68(s32);
 extern void func_00229428(s32, s32);
@@ -22,11 +23,11 @@ void func_002288A8(void) {
     var_s0 = 0;
     if (temp_s1_2 > 0) {
         do {
-            (*((s32 (**)()) 0x10087C))();
+            (*((s32 (**)()) njPushMatrixExSlot))();
             temp_a0 = var_s0 * 0xC0;
             var_s0 += 1;
             func_00228A68((*((s32 *) (((u8 *) D_0023B2C0) + 4))) + temp_a0);
-            (*((s32 (**)()) 0x10080C))();
+            (*((s32 (**)()) njPopMatrixExSlot))();
         }
         while (var_s0 < temp_s1_2);
     }

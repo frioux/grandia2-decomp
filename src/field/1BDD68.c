@@ -1,10 +1,11 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 extern void func_001BD460();
 extern void func_001BD798();
 extern s32 D_00237970;
-#define njDrawTriangle2D (((void (**)(NJS_POINT2COL *, s32, f32, u32))0x100648)[0])
+#define njDrawTriangle2DFn (((void (**)(NJS_POINT2COL *, s32, f32, u32))njDrawTriangle2DSlot)[0])
 
 void func_001BDD68(void) {
     func_001BD460();
@@ -43,7 +44,7 @@ void func_001BDDB8(QuadTextureEx *quad) {
     copy.y2 *= y;
     copy.y0 *= y;
     copy.y3 *= y;
-    (*(void (**)(QuadTextureEx *))0x100608)(&copy);
+    (*(void (**)(QuadTextureEx *))func_00258A78Slot)(&copy);
 }
 
 void func_001BDF38(QuadTextureEx *quad) {
@@ -59,7 +60,7 @@ void func_001BDF38(QuadTextureEx *quad) {
     copy.y2 *= y;
     copy.y0 *= y;
     copy.y3 *= y;
-    (*(void (**)(QuadTextureEx *))0x100608)(&copy);
+    (*(void (**)(QuadTextureEx *))func_00258A78Slot)(&copy);
 }
 
 void func_001BE0B8(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {
@@ -74,7 +75,7 @@ void func_001BE0B8(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {
         p->y *= y;
         p++;
     }
-    (*(void (**)(NJS_POINT2COL *, s32, f32, u32))0x100648)(poly, n, pri, attr);
+    (*(void (**)(NJS_POINT2COL *, s32, f32, u32))njDrawTriangle2DSlot)(poly, n, pri, attr);
 }
 
 void func_001BE148(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {
@@ -89,7 +90,7 @@ void func_001BE148(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr) {
         p->y *= y;
         p++;
     }
-    (*(void (**)(NJS_POINT2COL *, s32, f32, u32))0x100648)(poly, n, pri, attr);
+    (*(void (**)(NJS_POINT2COL *, s32, f32, u32))njDrawTriangle2DSlot)(poly, n, pri, attr);
 }
 
 /* a screen-scaled triangle, drawn again around itself to thicken it */
@@ -111,20 +112,20 @@ void func_001BE1D8(NJS_POINT2COL *poly, s32 thick, f32 pri, f32 offset) {
     for (i = 0, to = points; i < 2; i++, to++) {
         to->x += offset;
     }
-    njDrawTriangle2D(poly, 2, pri, 0x80000062);
+    njDrawTriangle2DFn(poly, 2, pri, 0x80000062);
     if (thick != 0) {
         for (i = 0, to = points; i < 4; i++, to++) {
             to->x += 1.0f;
         }
-        njDrawTriangle2D(poly, 2, pri, 0x80000062);
+        njDrawTriangle2DFn(poly, 2, pri, 0x80000062);
         for (i = 0, to = points; i < 4; i++, to++) {
             to->y += 1.0f;
         }
-        njDrawTriangle2D(poly, 2, pri, 0x80000062);
+        njDrawTriangle2DFn(poly, 2, pri, 0x80000062);
         for (i = 0, to = points; i < 4; i++, to++) {
             to->x -= 1.0f;
         }
-        njDrawTriangle2D(poly, 2, pri, 0x80000062);
+        njDrawTriangle2DFn(poly, 2, pri, 0x80000062);
     }
     poly->p = source;
 }

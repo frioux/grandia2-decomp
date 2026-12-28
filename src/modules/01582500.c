@@ -1,3 +1,4 @@
+#include "btl_slots.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -8,11 +9,6 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_00100618[];
-extern u8 D_00100980[];
-extern u8 D_00100AA4[];
 extern u8 D_00108314[];
 void func_01582500(s32 a0, s32 a1, s32 a2)
 {
@@ -49,11 +45,11 @@ void func_01582500(s32 a0, s32 a1, s32 a2)
   f32 v70;
   f32 v74;
   f32 v78;
-  (*((s32 (**)(s32)) D_00100594))(16);
-  (*((s32 (**)(s32, s32)) D_00100588))(0, 8);
-  (*((s32 (**)(s32, s32)) D_00100588))(1, 10);
+  njControl3D(16);
+  njColorBlendingMode(0, 8);
+  njColorBlendingMode(1, 10);
   v60 = (v64 = (v68 = (v6C = 1.0f)));
-  (*((s32 (**)(s32)) D_00100980))((u8 *) (&v60));
+  njSetConstantMaterial((u8 *) (&v60));
   v20 = (v22 = (s16) ((struct 
   {
     u8 pad[0xa0];
@@ -102,7 +98,7 @@ void func_01582500(s32 a0, s32 a1, s32 a2)
         u8 pad[0x28];
         f32 v;
       } *) (*((s32 *) D_00108314)))->v;
-      (*((s32 (**)(s32)) D_00100AA4))((u8 *) (&v70));
+      njUnitVector((u8 *) (&v70));
       v40 = ((struct 
       {
         u8 pad[0x8];
@@ -135,7 +131,7 @@ void func_01582500(s32 a0, s32 a1, s32 a2)
         u8 pad[0x4];
         s32 v;
       } *) vC)->v;
-      (*((s32 (**)(s32, s32, s32)) D_00100618))((u8 *) (&v40), 0, 51);
+      njDrawSprite3D((u8 *) (&v40), 0, 51);
     }
     vC = vC + 20;
   }

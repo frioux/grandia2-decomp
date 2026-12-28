@@ -1,5 +1,6 @@
 /* Parked: score 500. Only the turn-toward-heading block differs (the disc masks each branch before one store). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 id;
@@ -30,17 +31,17 @@ s32 BtlUnitMoveToward(Actor0012A0C8 *actor, f32 *target, s32 flags, f32 speed, f
     if (near < (speed * 0.5f)) {
         near = speed * 0.6f;
     }
-    (*((void (**)(void)) 0x10087C))();
+    (*((void (**)(void)) njPushMatrixExSlot))();
     heading = BtlPathAvoidHeading(actor, target, flags);
     if (heading > 0x3FFFF) {
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         return 1;
     }
     turn = ((s32) (D_00165CB8[actor->id] * speed)) + 0x100;
     if (heading > 0xFFFF) {
         heading -= 0x1F40;
     }
-    away = (*((f32 (**)(f32)) 0x100A4C))(((target[0] - actor->x) * (target[0] - actor->x)) + ((target[2] - actor->z) * (target[2] - actor->z)));
+    away = njSqrt(((target[0] - actor->x) * (target[0] - actor->x)) + ((target[2] - actor->z) * (target[2] - actor->z)));
     if (away < (near + 100.0f)) {
         turn = turn + ((0x4000 - turn) * ((100.0f - (away - near)) * 0.01f));
     }
@@ -77,13 +78,13 @@ s32 BtlUnitMoveToward(Actor0012A0C8 *actor, f32 *target, s32 flags, f32 speed, f
         ActorPushApart(actor, &push[0], &push[1]);
     }
     if (flags & 1) {
-        BtlUnitMoveClamped(actor, (speed * (*((f32 (**)(s32)) 0x100A44))(actor->angle)) + push[0], (speed * (*((f32 (**)(s32)) 0x100598))(actor->angle)) + push[1]);
+        BtlUnitMoveClamped(actor, (speed * njSin(actor->angle)) + push[0], (speed * njCos(actor->angle)) + push[1]);
     } else {
-        actor->x += (speed * (*((f32 (**)(s32)) 0x100A44))(actor->angle)) + push[0];
-        actor->z += (speed * (*((f32 (**)(s32)) 0x100598))(actor->angle)) + push[1];
+        actor->x += (speed * njSin(actor->angle)) + push[0];
+        actor->z += (speed * njCos(actor->angle)) + push[1];
     }
-    (*((void (**)(void)) 0x10080C))();
-    away = (*((f32 (**)(f32)) 0x100A4C))(((target[0] - actor->x) * (target[0] - actor->x)) + ((target[2] - actor->z) * (target[2] - actor->z)));
+    njPopMatrixEx();
+    away = njSqrt(((target[0] - actor->x) * (target[0] - actor->x)) + ((target[2] - actor->z) * (target[2] - actor->z)));
     if (away <= near) {
         return 1;
     }

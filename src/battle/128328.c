@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0[2];
@@ -37,14 +38,10 @@ extern f32 func_00125A78(void);
 extern void func_00125DE0(void);
 extern void func_0010E350(s32, s32);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
-#define COLOUR ((s32 (*)(u32)) *(s32 *)0x10081C)
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
-#define SQRT (*(f32 (**)(f32))0x100A4C)
-#define ATAN (*(f32 (**)(f32, f32))0x10190C)
-#define STICK_ANGLE ((s32)(ATAN(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184))
-#define STICK_LENGTH SQRT(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
+#define COLOUR ((s32 (*)(u32)) *(s32 *)njPrintColorSlot)
+#define STICK_ANGLE ((s32)(atan2f(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184))
+#define STICK_LENGTH njSqrt(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX)
 
 /* The debug menu's camera page. */
 void func_00128328(void) {
@@ -83,8 +80,8 @@ void func_00128328(void) {
             D_001656E8.eyeY -= speed * 5.0f;
             D_001656E8.atY -= speed * 5.0f;
         }
-        s = SIN(STICK_ANGLE - D_001656E8.ry);
-        c = COS(STICK_ANGLE - D_001656E8.ry);
+        s = njSin(STICK_ANGLE - D_001656E8.ry);
+        c = njCos(STICK_ANGLE - D_001656E8.ry);
         D_001656E8.eyeX -= STICK_LENGTH * speed * c * 0.0625f;
         D_001656E8.eyeZ -= STICK_LENGTH * speed * s * 0.0625f;
         D_001656E8.atX -= STICK_LENGTH * speed * c * 0.0625f;
@@ -98,7 +95,7 @@ void func_00128328(void) {
             }
             D_00165754 = D_001656E8.lens;
             D_001656E8.unk40 = func_00125A78();
-            (*(void (**)(s32 *, f32, f32))0x100694)(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - D_001656E8.distance + D_001656E8.distance * func_00125A78());
+            func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - D_001656E8.distance + D_001656E8.distance * func_00125A78());
             D_0016189C = 1;
         }
     } else {
@@ -178,7 +175,7 @@ void func_00128328(void) {
                 D_001656E8.lens += step * 256.0f;
                 D_00165754 = D_001656E8.lens;
                 D_001656E8.unk40 = func_00125A78();
-                (*(void (**)(s32 *, f32, f32))0x100694)(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - D_001656E8.distance + D_001656E8.distance * func_00125A78());
+                func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), D_00161AA8 - D_001656E8.distance + D_001656E8.distance * func_00125A78());
                 D_0016189C = 1;
                 break;
             }
@@ -197,7 +194,7 @@ void func_00128328(void) {
         }
         PRINT(0x3000A, STR_00167A80, D_001656E8.eyeX);
         PRINT(0x3000B, STR_00167A90, D_001656E8.eyeY);
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000C, STR_00167AA0, D_001656E8.eyeZ);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, STR_00167AA0, D_001656E8.eyeZ);
         if (D_00164B38 == 0) {
             PRINT(0x30009, STR_00167AB0);
             COLOUR(0xFF808080);
@@ -218,7 +215,7 @@ void func_00128328(void) {
         PRINT(0x17000D, STR_00167B00, D_001656E8.distance);
         COLOUR(0xFFC0C0C0);
         PRINT(0x17000C, STR_00167B10, D_001656E8.rz & 0xFFFFF);
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x17000E, STR_00167B20, D_001656E8.lens);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000E, STR_00167B20, D_001656E8.lens);
         if (D_0016D770 == func_00125DE0) {
             PRINT(0x30010, STR_00167B30);
             PRINT(0x30011, STR_00167B40, (*(f32 **)0x1020A4)[0], (*(f32 **)0x1020A4)[1], (*(f32 **)0x1020A4)[2]);

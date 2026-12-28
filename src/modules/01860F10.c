@@ -1,9 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_001081A8[];
 extern u8 D_001082F8[];
 extern u8 D_00108360[];
 extern u8 D_00108368[];
@@ -19,7 +18,7 @@ void func_01860F10(s32 a0, s32 a1) {
         if (*(s32 *)(*(s32 *)D_00108360) < 5) {
             M(s32, a0, 0x74) = *(s32 *)(*(s32 *)D_00108360);
         } else if (a1) {
-            vC = (((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f);
+            vC = (((f32)(syRand())) / 32768.0f);
             if (vC < 0.7f) {
                 M(s32, a0, 0x74) = 0;
             } else if (vC < 0.95f) {
@@ -34,7 +33,7 @@ void func_01860F10(s32 a0, s32 a1) {
                 break;
             case 1:
                 v10 = 0;
-                if (((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) < 0.2f)) {
+                if (((((f32)(syRand())) / 32768.0f) < 0.2f)) {
                     if (((M(s32, a0, 0x208) < -1) || (M(s32, a0, 0x20c) < -1) || (M(s32, a0, 0x214) < -1) || (M(s32, a0, 0x210) < -1))) {
                         v10 = 1;
                     } else {
@@ -55,7 +54,7 @@ void func_01860F10(s32 a0, s32 a1) {
                 if (v10) {
                     M(s32, a0, 0x74) = 2;
                 } else {
-                    vC = (((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f);
+                    vC = (((f32)(syRand())) / 32768.0f);
                     if (vC < 0.6f) {
                         M(s32, a0, 0x74) = 0;
                     } else if (vC < 0.9f) {
@@ -66,7 +65,7 @@ void func_01860F10(s32 a0, s32 a1) {
                 }
                 break;
             case 2:
-                vC = (((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f);
+                vC = (((f32)(syRand())) / 32768.0f);
                 if (vC < 0.6f) {
                     M(s32, a0, 0x74) = 1;
                 } else if (vC < 0.9f) {
@@ -76,7 +75,7 @@ void func_01860F10(s32 a0, s32 a1) {
                 }
                 break;
             case 3:
-                vC = (((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f);
+                vC = (((f32)(syRand())) / 32768.0f);
                 if (vC < 0.6f) {
                     M(s32, a0, 0x74) = 3;
                 } else if (vC < 0.9f) {
@@ -107,7 +106,7 @@ void func_01860F10(s32 a0, s32 a1) {
         case 1:
         case 2:
         case 10:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 1, M(s8, v18, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 1, M(s8, v18, 0x16));
             break;
         case 3:
         case 4:
@@ -115,7 +114,7 @@ void func_01860F10(s32 a0, s32 a1) {
         case 6:
         case 8:
         default:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, M(s8, v18, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 0, M(s8, v18, 0x16));
             break;
         }
     }

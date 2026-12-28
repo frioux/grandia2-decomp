@@ -1,5 +1,6 @@
 /* Parked: score 27161. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00108040;
 extern s32 D_00161B00;
@@ -149,7 +150,7 @@ block_16:
                 temp_a0_2 = (*(s32 **)((u8 *)(temp_t2) + 0x120));
                 (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (temp_v1_3 | 0x2000);
                 if (*temp_a0_2 == 3) {
-                    D_001656D0 += ((f32) (*(s32 (**)())0x101970)(temp_a0_2, var_a1) * 0.000030517578f * 5.0f) + 5.0f;
+                    D_001656D0 += ((f32) (*(s32 (**)())syRandSlot)(temp_a0_2, var_a1) * 0.000030517578f * 5.0f) + 5.0f;
                 }
             } else if (var_f20 < 0.0f) {
                 (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x20)) | 0x1000);
@@ -220,7 +221,7 @@ block_43:
                             temp_a0_5 = (*(s32 **)((u8 *)(temp_t2) + 0x120));
                             (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (temp_v1_5 | 0x2000);
                             if (*temp_a0_5 == 3) {
-                                D_001656D0 += ((f32) (*(s32 (**)())0x101970)(temp_a0_5, (void *) temp_a1, var_a2, temp_a3_2) * 0.000030517578f * 10.0f) + 10.0f;
+                                D_001656D0 += ((f32) (*(s32 (**)())syRandSlot)(temp_a0_5, (void *) temp_a1, var_a2, temp_a3_2) * 0.000030517578f * 10.0f) + 10.0f;
                             }
                         } else {
                             goto block_50;
@@ -322,7 +323,7 @@ block_78:
                             temp_a0_8 = (*(s32 **)((u8 *)(temp_t2) + 0x120));
                             (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (temp_v1_9 | 0x2000);
                             if (*temp_a0_8 == 3) {
-                                D_001656D0 += ((f32) (*(s32 (**)())0x101970)(temp_a0_8, (void *) temp_a1_2, var_a2_2, var_a3) * 0.000030517578f * 10.0f) + 10.0f;
+                                D_001656D0 += ((f32) (*(s32 (**)())syRandSlot)(temp_a0_8, (void *) temp_a1_2, var_a2_2, var_a3) * 0.000030517578f * 10.0f) + 10.0f;
                             }
                         } else {
                             goto block_95;
@@ -407,11 +408,11 @@ block_124:
     }
     if ((*(s32 *)((u8 *)(arg0) + 0x40)) == 0) {
         if (D_00165648 == 0xC) {
-            var_f0_3 = (f32) (*(s32 (**)())0x101970)((s32 *)0xC);
+            var_f0_3 = (f32) (*(s32 (**)())syRandSlot)((s32 *)0xC);
             var_f2 = 0.2f;
             var_f3 = 0.9f;
         } else {
-            var_f0_3 = (f32) (*(s32 (**)())0x101970)((s32 *)0xC);
+            var_f0_3 = (f32) (*(s32 (**)())syRandSlot)((s32 *)0xC);
             var_f2 = 0.1f;
             var_f3 = 0.95f;
         }
@@ -447,7 +448,7 @@ block_124:
     } else {
         (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x34)) * 0.01f);
 loop_146:
-        if (((*(s32 *)((u8 *)(arg0) + 0x38)) & var_s1) && ((*(f32 *)((u8 *)(arg0) + 0x34)) < ((f32) (*(s32 (**)())0x101970)() * 0.000030517578f))) {
+        if (((*(s32 *)((u8 *)(arg0) + 0x38)) & var_s1) && ((*(f32 *)((u8 *)(arg0) + 0x34)) < ((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f))) {
             (*(s32 *)((u8 *)(arg0) + 0x38)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x38)) & ~var_s1);
         }
         var_s1 *= 2;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 SndAlloc(s16);
 extern s32 SndPlayAt(s32, s16, s32);
@@ -106,7 +107,7 @@ s32 ChrTenantCheckLeaveArea(Act1D6FD0 *o) {
                 if (p->range == 0) {
                     value = base;
                 } else {
-                    value = base + (*((s32(**)(void))0x101970))() % o->sub->range;
+                    value = base + syRand() % o->sub->range;
                 }
                 p->timer = value;
             }

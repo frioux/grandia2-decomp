@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 unk0[2];
@@ -68,11 +69,11 @@ void func_00111BD8(void) {
                 break;
         }
     }
-    (*((s32 (**)(s32, const char *, ...)) 0x100810))(0x10007, D_00166B00);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x10007, D_00166B00);
     func_0010E350(1, D_00164B2C + 9);
-    (*((s32 (**)(s32, const char *, ...)) 0x100810))(0x30009, D_00166B10);
-    (*((s32 (**)(s32, const char *, ...)) 0x100810))(0x3000A, D_00166B20);
-    (*((void (**)(s32, const char *, ...)) 0x100810))(0x3000B, D_00166B30);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x30009, D_00166B10);
+    (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x3000A, D_00166B20);
+    njPrint(0x3000B, D_00166B30);
 }
 
 typedef struct {
@@ -122,13 +123,9 @@ extern char D_00166BE8[];
 extern char D_00166C10[];
 extern char D_00166C20[];
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
-#define SQRT (*(f32 (**)(f32))0x100A4C)
-#define ATAN (*(f32 (**)(f32, f32))0x10190C)
-#define STICK_ANGLE ((s32)(ATAN(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184))
-#define STICK_LENGTH SQRT(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
+#define STICK_ANGLE ((s32)(atan2f(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184))
+#define STICK_LENGTH njSqrt(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX)
 
 /* The debug menu's page for moving the units about. */
 void func_00111DE8(void) {
@@ -139,8 +136,8 @@ void func_00111DE8(void) {
 
     unit = &D_00161B18[D_00164B30];
     if (D_00161808[1].held & 0x200) {
-        sine = SIN(STICK_ANGLE - D_001656E8.angle);
-        cosine = COS(STICK_ANGLE - D_001656E8.angle);
+        sine = njSin(STICK_ANGLE - D_001656E8.angle);
+        cosine = njCos(STICK_ANGLE - D_001656E8.angle);
         unit->x -= STICK_LENGTH * cosine * 0.0625f;
         unit->z -= STICK_LENGTH * sine * 0.0625f;
     }
@@ -199,6 +196,6 @@ void func_00111DE8(void) {
     PRINT(0x30011, D_00166BC0, unit->unk50, unit->unk54);
     PRINT(0x170011, D_00166BD8, unit->unk60);
     PRINT(0x30012, D_00166BE8, unit->unkC0, unit->unkC8, unit->unkD0, unit->unkD8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x30013, D_00166C10, unit->unk58);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170013, D_00166C20, D_00165648);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30013, D_00166C10, unit->unk58);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, D_00166C20, D_00165648);
 }

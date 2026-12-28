@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -16,7 +17,7 @@ extern Mode D_0018CFA8[];
 extern s32 D_00187C10;
 
 void func_00181B30(s32 arg0, s32 arg1, Point *point) {
-    (*(void (**)(void))0x10083C)();
+    (*(void (**)(void))njProjectScreenSlot)();
     {
         f32 x = point->x;
         f32 y = point->y;

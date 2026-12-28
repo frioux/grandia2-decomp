@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 void func_001158B8(void) {
 }
@@ -19,14 +20,14 @@ extern s32 *func_0010F410(s32);
 void func_001158C0(s32 mode) {
     Image001158C0 image;
     s32 *buffer;
-    buffer = ((s32 *(*)(s32)) *(s32 *)0x1017A8)(0x100000);
+    buffer = ((s32 *(*)(s32)) *(s32 *)memAllocSlot)(0x100000);
     *buffer = 0;
-    ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)0x100A18)(&image, buffer, 0x901, 0x400, 0x200);
-    ((s32 (*)(void *, void *, s32, s32)) *(s32 *)0x100A20)(D_16CBD8, &image, 0xFF, 0x40800000);
+    ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(&image, buffer, 0x901, 0x400, 0x200);
+    ((s32 (*)(void *, void *, s32, s32)) *(s32 *)njSetTextureNameSlot)(D_16CBD8, &image, 0xFF, 0x40800000);
     D_16CBE8.image = (Image001158C0 *) D_16CBD8;
     D_16CBE8.unk4 = 1;
-    ((s32 (*)(Texture001158C0 *)) *(s32 *)0x10077C)(&D_16CBE8);
-    ((void (*)(s32 *)) *(s32 *)0x101798)(buffer);
+    ((s32 (*)(Texture001158C0 *)) *(s32 *)njLoadTextureSlot)(&D_16CBE8);
+    ((void (*)(s32 *)) *(s32 *)memFreeSlot)(buffer);
     D_0016CBD0 = mode;
     if (mode == 1) {
         D_0016CBD4 = func_0010F410(8);

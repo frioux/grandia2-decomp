@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 f32 func_00214870(f32);
 
@@ -11,8 +12,8 @@ void func_001DA3B0(f32 *v, s32 *out) {
     x *= s;
     z *= s;
     if (x > 0.0f) {
-        out[1] = (s32)((double)(*(f32 (**)(f32))0x101904)(z) * 65536.0 / 6.283184);
+        out[1] = (s32)((double)acosf(z) * 65536.0 / 6.283184);
     } else {
-        out[1] = (s32)((double)(*(f32 (**)(f32))0x101904)(-z) * 65536.0 / 6.283184) + 0x8000;
+        out[1] = (s32)((double)acosf(-z) * 65536.0 / 6.283184) + 0x8000;
     }
 }

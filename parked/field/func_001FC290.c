@@ -1,5 +1,6 @@
 /* score 30. The store of one depth is made earlier on the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Point {
     f32 x;
@@ -66,8 +67,8 @@ void func_001FC290(s32 mode) {
         }
         break;
     }
-    (*(void (**)(u8 *))0x100A14)(D_00247268);
-    (*(void (**)(s32, s32, s32, u8 *))0x1008C4)(0x2010, D_00247210, 0x40000000, D_00239460);
+    (*(void (**)(u8 *))njSetTextureSlot)(D_00247268);
+    (*(void (**)(s32, s32, s32, u8 *))func_0025B508Slot)(0x2010, D_00247210, 0x40000000, D_00239460);
     if (mode == 0) {
         full = D_0023A3D4;
         full[0].x = 0;

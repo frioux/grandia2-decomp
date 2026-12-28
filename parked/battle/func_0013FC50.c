@@ -2,6 +2,7 @@
  * and float allocation differ throughout; the disc keeps some list pointers that
  * this code indexes. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x20];
@@ -149,16 +150,10 @@ extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
 extern void func_0013DDD0(f32, f32, f32, f32, f32, f32);
 extern f32 fabsf(f32);
 
-#define Texture (*(void (**)(void *))0x100A14)
-#define Blend (*(void (**)(s32))0x100884)
-#define Color (*(void (**)(s32, u32))0x1009F4)
-#define DrawRect (*(void (**)(Rect *, f32))0x100600)
-#define DrawLine (*(void (**)(Line *))0x100604)
-#define Sin (*(f32 (**)(s32))0x100598)
-#define Cos (*(f32 (**)(s32))0x100A44)
-#define Ceil (*(f32 (**)(f32))0x10193C)
-#define Flush (*(void (**)(void))0x100880)
-#define SetTint (*(void (**)(Tint *))0x100980)
+#define Texture (*(void (**)(void *))njSetTextureSlot)
+#define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
+#define DrawLine (*(void (**)(Line *))func_00258810Slot)
+#define SetTint (*(void (**)(Tint *))njSetConstantMaterialSlot)
 
 void func_0013FC50(void) {
     Window *w;
@@ -197,7 +192,7 @@ void func_0013FC50(void) {
     func_0013D898(&D_001703C0->list);
     w = D_001703C0;
     color = ((s32)(w->name.alpha * 255.0f) << 24) | 0xFFFFFF;
-    Blend(1);
+    njQuadTextureStart(1);
     rect.uv.u1 = 0.93359375f;
     rect.uv.v1 = 0.75f;
     rect.uv.u0 = 0.0f;
@@ -205,7 +200,7 @@ void func_0013FC50(void) {
     w = D_001703C0;
     if (w->entries[sel->pick[sel->who]] > 0) {
         Texture(w->tex40);
-        Color(w->column * 2, color);
+        njSetQuadTexture(w->column * 2, color);
         rect.x0 = w->name.x + 8.0f;
         rect.x1 = rect.x0 + 240.0f;
         rect.y0 = w->name.y + 32.0f;
@@ -215,14 +210,14 @@ void func_0013FC50(void) {
             rect.y0 += 50.0f;
         }
         DrawRect(&rect, 0.50505048f);
-        Color(w->column * 2 | 1, color);
+        njSetQuadTexture(w->column * 2 | 1, color);
         rect.y0 += 24.0f;
         rect.y1 += 24.0f;
         DrawRect(&rect, 0.50505048f);
     }
     Texture(w->tex38);
     if (sel->mode == 0 && sel->who != 4) {
-        Color(0, color);
+        njSetQuadTexture(0, color);
         rect.uv.u0 = 0.71875f;
         rect.uv.u1 = 0.99609375f;
         rect.x0 = w->name.x + 72.0f;
@@ -232,7 +227,7 @@ void func_0013FC50(void) {
         DrawRect(&rect, 0.50505048f);
     }
     x = w->trail * 0.666666687f + 484.0f - (256 - w->value) * 1.33333337f;
-    Color(w->gaugeColor, color);
+    njSetQuadTexture(w->gaugeColor, color);
     rect.x0 = x;
     rect.x1 = rect.x0 + (256 - w->value) * 1.33333337f;
     rect.y0 = 80.0f;
@@ -254,7 +249,7 @@ void func_0013FC50(void) {
     number.uv.u0 = 0.0f;
     number.uv.v0 = 0.75f;
     if (w->entries[sel->pick[sel->who]] > 0) {
-        Color(sel->pick[sel->who] - sel->top[sel->who] + w->column * 6, color);
+        njSetQuadTexture(sel->pick[sel->who] - sel->top[sel->who] + w->column * 6, color);
         line.x = w->name.x + 24.0f - w->scroll + 8.0f;
         line.y = 108.0f;
         line.scale = 0.53191489f;
@@ -272,16 +267,16 @@ void func_0013FC50(void) {
     line.scale = 0.571428597f;
     for (i = first; i < end; i++) {
         if (w->flags[sel->top[sel->who] + i - first] & 0x100) {
-            Color(i, (color & 0xFF000000) | 0x7F7F7F);
+            njSetQuadTexture(i, (color & 0xFF000000) | 0x7F7F7F);
         } else {
-            Color(i, color);
+            njSetQuadTexture(i, color);
         }
         DrawLine(&line);
         line.y += 28.0f;
     }
 
     Texture(D_00161AD4);
-    Color(3, color);
+    njSetQuadTexture(3, color);
     number.x0 = w->name.x + 96.0f + 40.0f;
     number.y0 = w->name.y + 12.0f - 8.0f;
     if (sel->mode == 0) {
@@ -303,9 +298,9 @@ void func_0013FC50(void) {
     } else {
         if (w->entries[sel->pick[sel->who]] > 0) {
             if (sel->who == 0) {
-                func_0010BD78((s32)Ceil(gPartyMoves[w->entries[sel->pick[0]]].cost * D_00166028[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
+                func_0010BD78((s32)floorf(gPartyMoves[w->entries[sel->pick[0]]].cost * D_00166028[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
             } else {
-                func_0010BD78((s32)Ceil(gPartyMoves[w->entries[sel->pick[sel->who]]].cost * D_00166058[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
+                func_0010BD78((s32)floorf(gPartyMoves[w->entries[sel->pick[sel->who]]].cost * D_00166058[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
             }
         }
     }
@@ -344,9 +339,9 @@ void func_0013FC50(void) {
             number.x0 = w->list.x + 4.0f + 24.0f + 212.0f + 24.0f;
             if (entry > 0) {
                 if (sel->who == 0) {
-                    func_0010BD78((s32)Ceil(gPartyMoves[entry].cost * D_00166028[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
+                    func_0010BD78((s32)floorf(gPartyMoves[entry].cost * D_00166028[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
                 } else {
-                    func_0010BD78((s32)Ceil(gPartyMoves[entry].cost * D_00166058[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
+                    func_0010BD78((s32)floorf(gPartyMoves[entry].cost * D_00166058[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
                 }
             }
             number.y0 += 28.0f;
@@ -375,7 +370,7 @@ void func_0013FC50(void) {
         }
         if ((u32)(w->entries[sel->pick[sel->who]] - 0x2BD) < 10) {
             Texture(D_00161AC0);
-            Color(4, color);
+            njSetQuadTexture(4, color);
             func_00118B08(&scale, D_00168E80, w->name.x + 188.0f, w->name.y + 4.0f, 0.526315808f);
             Texture(D_00161AD4);
         }
@@ -390,17 +385,17 @@ void func_0013FC50(void) {
             }
             Texture(D_00161AC0);
             size = -1.89999998f;
-            Color(4, color);
+            njSetQuadTexture(4, color);
             x = w->name.x + 8.0f;
             for (i = 0; i < (w->flags[sel->pick[sel->who]] & 0xF); i++) {
                 angle = (w->spin << 10) - i * 0x3000;
                 if (w->open >= 1.0f && angle > 0) {
-                    offset = x + Cos(angle) * 1.5f;
-                    func_00118B08(&scale, D_00168E80, offset, w->name.y + 4.0f + (Sin(angle) - 1.0f) * 4.0f, -1.0f / size);
+                    offset = x + njSin(angle) * 1.5f;
+                    func_00118B08(&scale, D_00168E80, offset, w->name.y + 4.0f + (njCos(angle) - 1.0f) * 4.0f, -1.0f / size);
                 } else {
                     func_00118B08(&scale, D_00168E80, x, w->name.y + 4.0f, -1.0f / size);
                 }
-                x += Cos((s32)(w->open * 16384.0f)) * 14.0f;
+                x += njSin((s32)(w->open * 16384.0f)) * 14.0f;
                 size -= 0.0199999996f;
             }
             Texture(D_00161AD4);
@@ -415,12 +410,12 @@ void func_0013FC50(void) {
     }
     y = w->list.y + 8.0f;
     if (sel->mode == 0) {
-        Color(4, color);
+        njSetQuadTexture(4, color);
         for (i = first; i < end; i++) {
             func_00118B08(&scale, &D_0016B098[gItems[w->entries[sel->top[sel->who] + i - first]].icon], w->list.x + 4.0f, y, 0.571428597f);
             y += 28.0f;
         }
-        scale.sx = scale.sy = (Sin(D_00161880 << 9) - 1.0f) * -0.150000006f + 1.5f;
+        scale.sx = scale.sy = (njCos(D_00161880 << 9) - 1.0f) * -0.150000006f + 1.5f;
         offset = scale.sx - 1.0f;
         func_00118B08(&scale, &D_0016B098[gItems[w->entries[sel->pick[sel->who]]].icon], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
     } else {
@@ -429,9 +424,9 @@ void func_0013FC50(void) {
             if (entry > 0) {
                 type = gPartyMoves[entry].type;
                 if (type < 11) {
-                    Color(1, color);
+                    njSetQuadTexture(1, color);
                 } else {
-                    Color(4, color);
+                    njSetQuadTexture(4, color);
                 }
                 func_00118B08(&scale, &D_00168FE0[type], w->list.x + 4.0f, y, 0.571428597f);
             }
@@ -441,11 +436,11 @@ void func_0013FC50(void) {
         if (entry > 0) {
             type = gPartyMoves[entry].type;
             if (type < 11) {
-                Color(1, color);
+                njSetQuadTexture(1, color);
             } else {
-                Color(4, color);
+                njSetQuadTexture(4, color);
             }
-            scale.sx = scale.sy = (Sin(D_00161880 << 9) - 1.0f) * -0.150000006f + 1.5f;
+            scale.sx = scale.sy = (njCos(D_00161880 << 9) - 1.0f) * -0.150000006f + 1.5f;
             offset = scale.sx - 1.0f;
             func_00118B08(&scale, &D_00168FE0[type], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
         }
@@ -453,7 +448,7 @@ void func_0013FC50(void) {
 
     scale.sy = 1.0f;
     scale.sx = 1.0f;
-    Flush();
+    njQuadTextureEnd();
     w = D_001703C0;
     ((Tint *)&number)->r = w->name.alpha;
     ((Tint *)&number)->g = 1.0f;

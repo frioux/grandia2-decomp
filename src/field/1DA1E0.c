@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -37,11 +38,11 @@ s32 func_001DA1E0(f32 *to) {
     d.y = to[1] - c->model->pos[1];
     d.z = to[2] - c->model->pos[2];
     az = d.z * d.z;
-    dist = (*(f32 (**)(f32))0x100A4C)(ax + az);
-    len = (*(f32 (**)(Vec4 *, Vec4 *))0x100730)(&d, &d);
-    len = (*(f32 (**)(f32))0x100A4C)(len);
+    dist = njSqrt(ax + az);
+    len = (*(f32 (**)(Vec4 *, Vec4 *))njInnerProductSlot)(&d, &d);
+    len = njSqrt(len);
     if (len > 0.0f) {
-        angle = (double)(*(f32 (**)(f32))0x101908)(d.x / len) * 65536.0 / 6.283184;
+        angle = (double)asinf(d.x / len) * 65536.0 / 6.283184;
         if (d.z < 0.0f) {
             angle = 0x8000 - angle;
         }

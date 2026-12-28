@@ -1,5 +1,6 @@
 /* score 1290. The frame's float registers are handed out differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Disc {
     u8 pad0[7];
@@ -28,7 +29,7 @@ typedef struct Vec4 {
 
 f32 func_00214870(f32);
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
 /* Keeps a circle moving by v from pos out of an upright cylinder. */
 s32 func_001DFE78(f32 *pos, f32 *v, Disc *o, f32 r) {

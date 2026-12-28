@@ -1,5 +1,6 @@
 /* Parked: score 10285. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern void func_00134150(void *, s32);
 extern void func_00134198(void *, f32);
@@ -305,7 +306,7 @@ block_44:
                 if (!(temp_v0_4 & 1)) {
                     temp_v1_6 = *temp_s0_2;
                     temp_f4 = (f32) temp_v1_6;
-                    (*(f32 *)((u8 *)(var_s1) + 0x20)) = (f32) ((((f32) (*(s32 (**)())0x101970)() * 0.000030517578f) - 0.5f) * temp_f4 * 0.625f);
+                    (*(f32 *)((u8 *)(var_s1) + 0x20)) = (f32) ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * temp_f4 * 0.625f);
                     if (temp_v1_6 & 2) {
                         var_f0_7 = (f32) -temp_v1_6 * 0.25f;
                     } else {

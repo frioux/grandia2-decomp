@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma cc 991111-01
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
@@ -73,7 +74,7 @@ void BtlStartCamForestall(CameraView *view, CameraShot *shot) {
             view->x -= -3.925f;
             view->z -= 7.525f;
         }
-        t = (*(f32 (**)(s32))0x100598)(shot->timer << 9);
+        t = njCos(shot->timer << 9);
         //P
         view->distance += 6.25f;
         view->yaw = -(t * 17280.0f) + 23680.0f;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_00233CB0(s32);
 extern s32 func_002343D8(s32);
@@ -8,7 +9,7 @@ void func_001FABC0(void) {
 
     temp_v0 = func_002343D8(0x1002);
     if (temp_v0 != 0) {
-        (*(s32 (**)(s32))0x1008B4)(temp_v0);
+        (*(s32 (**)(s32))njReleaseTextureNumSlot)(temp_v0);
         func_00233CB0(temp_v0);
     }
 }

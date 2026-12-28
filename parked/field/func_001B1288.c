@@ -1,6 +1,7 @@
 /* Score 1830: 2 instructions shorter than the disc. */
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     MenuWindow windows[7];
@@ -28,7 +29,7 @@ typedef struct {
     s32 line;
 } MenuState;
 
-#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)memcpySlot)
 
 extern Layout D_002405F8;
 extern Icons D_002406C0;

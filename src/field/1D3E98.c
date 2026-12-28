@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 active;
@@ -69,9 +70,9 @@ void func_001D3E98(void) {
             }
             func_00217190(o->model);
             if (o->flags & 8) {
-                (*(void (**)(s32))0x100594)(0x2400);
+                njControl3D(0x2400);
                 func_0021BA88(o->model, o->mode < 1U, o->alpha);
-                (*(void (**)(s32))0x100594)(0);
+                njControl3D(0);
             }
         } else if (o->slots != 0) {
             for (j = 0; j < 4; j++) {
@@ -81,9 +82,9 @@ void func_001D3E98(void) {
                     if (model != 0) {
                         func_00217190(model);
                         if (o->flags & 8) {
-                            (*(void (**)(s32))0x100594)(0x2400);
+                            njControl3D(0x2400);
                             func_0021BA88(model, o->mode < 1U, o->alpha);
-                            (*(void (**)(s32))0x100594)(0);
+                            njControl3D(0);
                         }
                     }
                 }

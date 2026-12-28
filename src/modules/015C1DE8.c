@@ -1,18 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001015D0[];
-extern u8 D_00101970[];
-extern u8 D_00102240[];
-extern u8 D_0010806C[];
-extern u8 D_00108070[];
-extern u8 D_00108090[];
-extern u8 D_001080C4[];
-extern u8 D_00108140[];
-extern u8 D_00108214[];
-extern u8 D_00108218[];
-extern u8 D_0010823C[];
 extern u8 D_001082F8[];
 extern u8 D_00108318[];
 extern u8 D_00108338[];
@@ -31,7 +21,7 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 1:
         if (a1 >= 94) {
             M(s32, v14, 0x14)++;
-            (*(s32 (**)(s32, f32))D_001015D0)(*(s32 *)(*(s32 *)D_00108318), 3.0f);
+            func_00256B10(*(s32 *)(*(s32 *)D_00108318), 3.0f);
         }
         break;
     case 2:
@@ -44,20 +34,20 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 3:
         if (a1 >= 165) {
             M(s32, v14, 0x14)++;
-            (*(s32 (**)(s32, f32, f32, f32, f32, s32))D_00108214)(128, 0.0f, 1.0f, 0.0f, 0.0f, 1);
-            (*(s32 (**)(f32, f32))D_00108218)(-21.333313f, -16.0f);
+            func_00126978(128, 0.0f, 1.0f, 0.0f, 0.0f, 1);
+            func_001269F8(-21.333313f, -16.0f);
         }
         break;
     case 4:
         if (a1 >= 197) {
             M(s32, v14, 0x14)++;
-            (*(s32 (**)(s32, f32, f32, f32, f32, s32))D_00108214)(92, 16.0f, 0.0f, 0.0f, 0.0f, 1);
+            func_00126978(92, 16.0f, 0.0f, 0.0f, 0.0f, 1);
             v1C = 0x1000;
             v20 = *(s32 *)D_001082F8;
             v18 = 1;
             while (((u32)v18 < v1C)) {
                 if (((*(s32 *)(*(s32 *)D_00108338)) & v18)) {
-                    (*(s32 (**)(s32, s32, f32, s32))D_00108070)(v20, ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 65536.0f)), 0.0f, 1);
+                    UnitHitReaction(v20, ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f)), 0.0f, 1);
                 }
                 v20 = (v20 + 0x254);
                 v18 = (v18 + v18);
@@ -67,15 +57,15 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 5:
         if (a1 >= 210) {
             M(s32, v14, 0x14)++;
-            (*(s32 (**)(s32, s32, s32, s32))D_00108090)(1, 0x7fffe0ff, 0xffe0ff, 96);
+            (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0x7fffe0ff, 0xffe0ff, 96);
         }
         break;
     case 6:
         if (a1 >= 218) {
             M(s32, v14, 0x14)++;
-            (*(s32 (**)(s32, s32, s32, s32))D_00108090)(1, 0x55ffe0ff, 0xffe0ff, 64);
-            (*(s32 (**)(s32))D_001080C4)(M(s32, v14, 0x24));
-            (*(s32 (**)(s32))D_001080C4)(M(s32, v14, 0x28));
+            (*(s32 (**)(s32, s32, s32, s32))func_00117848Slot)(1, 0x55ffe0ff, 0xffe0ff, 64);
+            func_00121848(M(s32, v14, 0x24));
+            func_00121848(M(s32, v14, 0x28));
             M(s32, v10, 0xc) = 0;
             M(s32, v10, 0x8)++;
         }
@@ -83,51 +73,51 @@ void func_015C1DE8(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 7:
         if (a1 >= 220) {
             M(s32, v14, 0x14)++;
-            (*(s32 (**)(s32, s32))D_0010806C)(M(s32, v10, 0x18), 0);
+            func_0011DEB0(M(s32, v10, 0x18), 0);
         }
         break;
     }
     switch (a1) {
     case 17:
-        (*(s32 (**)(s32, s32))D_00108140)(0x61a, 0);
+        SePlayHeld(0x61a, 0);
         break;
     case 36:
-        (*(s32 (**)(s32, s32))D_00108140)(0x61b, 0);
+        SePlayHeld(0x61b, 0);
         break;
     case 95:
-        (*(s32 (**)(s32, s32))D_00108140)(0x61c, 0);
+        SePlayHeld(0x61c, 0);
         break;
     case 100:
-        M(s32, v14, 0x30) = (*(s32 (**)(s32, s32, s32, s32))D_0010823C)(0x61d, 1, 38, 0);
+        M(s32, v14, 0x30) = SePlayEx(0x61d, 1, 38, 0);
         break;
     case 102:
-        M(s32, v14, 0x34) = (*(s32 (**)(s32, s32, s32, s32))D_0010823C)(0x61d, 1, 196, 0);
+        M(s32, v14, 0x34) = SePlayEx(0x61d, 1, 196, 0);
         break;
     case 105:
-        M(s32, v14, 0x38) = (*(s32 (**)(s32, s32))D_00108140)(0x61d, 0);
+        M(s32, v14, 0x38) = SePlayHeld(0x61d, 0);
         break;
     case 107:
-        M(s32, v14, 0x3c) = (*(s32 (**)(s32, s32, s32, s32))D_0010823C)(0x61d, 1, 54, 0);
+        M(s32, v14, 0x3c) = SePlayEx(0x61d, 1, 54, 0);
         break;
     case 110:
-        M(s32, v14, 0x40) = (*(s32 (**)(s32, s32))D_00108140)(0x61d, 0);
+        M(s32, v14, 0x40) = SePlayHeld(0x61d, 0);
         break;
     case 111:
-        M(s32, v14, 0x44) = (*(s32 (**)(s32, s32, s32, s32))D_0010823C)(0x61d, 1, 224, 0);
+        M(s32, v14, 0x44) = SePlayEx(0x61d, 1, 224, 0);
         break;
     case 154:
-        (*(s32 (**)(s32, s32))D_00108140)(0x61e, 0);
+        SePlayHeld(0x61e, 0);
         break;
     case 166:
-        (*(s32 (**)(s32, s32))D_00108140)(0x61f, 0);
+        SePlayHeld(0x61f, 0);
         break;
     case 189:
-        (*(s32 (**)(s32, s32))D_00108140)(0x620, 0);
+        SePlayHeld(0x620, 0);
         break;
     case 210:
         v20 = 0;
         while (((u32)v20 < 6)) {
-            (*(s32 (**)(s32))D_00102240)(((struct { u8 pad[48]; struct { s32 a; } e[1]; } *)v14)->e[v20].a);
+            sdStop(((struct { u8 pad[48]; struct { s32 a; } e[1]; } *)v14)->e[v20].a);
             v20 = (v20 + 1);
         }
         break;

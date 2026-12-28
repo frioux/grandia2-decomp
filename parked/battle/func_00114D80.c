@@ -1,5 +1,6 @@
 /* Parked: score 170 (levers). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -27,7 +28,7 @@ extern Screen00114D80 D_16CBB0;
 void func_00114D80(void) {
     Params00114D80 params;
     if ((D_00161894 == 0) && (D_00161884 == 0)) {
-        (*((void (**)(void *, s32, s32)) 0x10199C))(&params, 0, sizeof(params));
+        (*((void (**)(void *, s32, s32)) memsetSlot))(&params, 0, sizeof(params));
         params.unk0 = 0x38;
         params.unkC = 2;
         params.unk4 = 0;
@@ -35,7 +36,7 @@ void func_00114D80(void) {
         do {
         }
         while (0);
-        (*((void (**)(void *)) 0x10159C))(&params);
+        (*((void (**)(void *)) func_00256A20_2Slot))(&params);
         D_16CBB0.unk0 = 0xFF;
         D_00161894 = 1;
         D_16CBB0.width = 640.0f;

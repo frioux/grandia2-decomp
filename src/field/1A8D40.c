@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -164,16 +165,16 @@ void func_001A8FD8(void) {
         MsgPlaySound(3);
         D_002397EC = 0xFFFF;
         if (D_00246890 != D_00246868[2]) {
-            (*(void (**)(u8 *, s32, s32))0x10199C)(D_0023A3D4, 0, 0x4000);
-            (*(void (**)(u8 *))0x101784)(D_0023A3D4);
+            (*(void (**)(u8 *, s32, s32))memsetSlot)(D_0023A3D4, 0, 0x4000);
+            func_0025EF90(D_0023A3D4);
             if (D_00246868[2] == 0) {
-                (*(void (**)(s32))0x101788)(0);
-                (*(void (**)(s32))0x102244)(0x4F525453);
+                func_0025EFA0(0);
+                func_0025F630(0x4F525453);
             } else {
-                (*(void (**)(s32))0x101788)(1);
-                (*(void (**)(s32))0x102244)(0x4F4E4F4D);
+                func_0025EFA0(1);
+                func_0025F630(0x4F4E4F4D);
             }
-            (*(void (**)(void))0x101768)();
+            func_0025EF48();
         }
         **(s32 **)0x10400C &= ~1;
         **(s32 **)0x10400C |= D_00246868[1];

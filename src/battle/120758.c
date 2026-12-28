@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_16D4E8;
 
@@ -78,11 +79,11 @@ void func_001207F8(void) {
     }
     if (D_0016D6E8.fade > 0.0f) {
         ghost = &D_0016D6E8;
-        (*(void (**)(s32))0x100594)(0x920);
-        (*(void (**)(u32, s32))0x10097C)(0xFFFFFFFF, 0x800);
+        njControl3D(0x920);
+        njSetConstantAttr(0xFFFFFFFF, 0x800);
         colour[1] = colour[2] = colour[3] = 0.0f;
         colour[0] = ghost->fade - 1.0f;
-        (*(void (**)(f32 *))0x100980)(colour);
+        njSetConstantMaterial(colour);
         model = ghost->object->model;
         model->place[0] = ghost->place[0];
         model->turn[0] = ghost->turn[0];
@@ -91,26 +92,26 @@ void func_001207F8(void) {
         model->place[2] = ghost->place[2];
         model->turn[2] = ghost->turn[2];
         if (ghost->flags & 2) {
-            (*(s32 (**)(void *))0x100A14)(D_00161AC8);
+            njSetTexture(D_00161AC8);
         } else {
-            (*(s32 (**)(void *))0x100A14)(ghost->object->texture);
+            njSetTexture(ghost->object->texture);
         }
         if (ghost->flags & 1) {
-            (*(void (**)(f32, f32, f32))0x1004DC)(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
-            (*(void (**)(f32, f32))0x1004E0)(0.0f, 1.0f);
-            (*(void (**)(f32, f32, f32))0x1004D8)(0.0f, 0.0f, 1.0f);
-            (*(void (**)(void *, s32, f32))0x100470)(ghost->object->model, ghost->motion, ghost->frame);
+            func_00257528(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
+            njCnkSetEasyLightIntensity(0.0f, 1.0f);
+            func_00257508(0.0f, 0.0f, 1.0f);
+            njCnkEasyDrawMotion(ghost->object->model, ghost->motion, ghost->frame);
             DrawViewSet(0);
         } else {
-            (*(void (**)(s32))0x1004E8)(1);
-            (*(void (**)(s32, s32))0x1004FC)(1, 0);
-            (*(void (**)(f32, f32, f32))0x1004E4)(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
-            (*(void (**)(void))0x1004F0)();
-            (*(void (**)(void *, s32, f32))0x100488)(ghost->object->model, ghost->motion, ghost->frame);
+            func_00257580(1);
+            njCnkSetEasyMultiLightSwitch(1, 0);
+            njCnkSetEasyMultiAmbient(ghost->colour[0], ghost->colour[1], ghost->colour[2]);
+            njCnkSetEasyMultiLightMatrices();
+            njCnkEasyMultiDrawMotion(ghost->object->model, ghost->motion, ghost->frame);
         }
         white[0] = white[1] = white[2] = white[3] = 1.0f;
-        (*(void (**)(f32 *))0x100980)(white);
-        (*(void (**)(s32))0x100594)(0x100);
+        njSetConstantMaterial(white);
+        njControl3D(0x100);
     }
 }
 
@@ -128,7 +129,7 @@ typedef struct {
 
 extern void BattleFree(void *);
 
-#define RANDOM ((f32)(*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f))
+#define RANDOM ((f32)syRand() * (1.0f / 32768.0f))
 
 /* Throws out and ages the sparks of one burst, freeing it when all are dead. */
 void func_00120A80(s32 slot) {

@@ -1,14 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100470[];
-extern u8 D_00100880[];
-extern u8 D_00100884[];
-extern u8 D_001009F4[];
-extern u8 D_00100A14[];
-extern u8 D_001080E8[];
-extern u8 D_00108150[];
 extern u8 D_019423F0[];
 extern s32 func_01942160(f32);
 
@@ -25,19 +19,19 @@ void func_01939B40(s32 a0) {
     s32 pad28;
     s32 pad2C;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x8));
-    (*(s32 (**)(s32))D_001080E8)(1);
+    njSetTexture(M(s32, v4, 0x8));
+    DrawViewSet(1);
     vC = (v4 + 244);
     v8 = 0;
     for (; v8 < 10; v8 = (v8 + 1), vC = (vC + 16)) {
         if (*(s32 *)vC <= 0) continue;
         M(s32, M(s32, v4, 0xc), 0x18) = M(s32, vC, 0x8);
-        (*(s32 (**)(s32, s32, f32))D_00100470)(M(s32, v4, 0xc), M(s32, v4, 0x10), M(f32, vC, 0xc));
+        njCnkEasyDrawMotion(M(s32, v4, 0xc), M(s32, v4, 0x10), M(f32, vC, 0xc));
     }
-    (*(s32 (**)(s32))D_001080E8)(0);
-    (*(s32 (**)(s32))D_00100A14)((v4 + 20));
-    (*(s32 (**)(s32))D_00100884)(1);
-    (*(s32 (**)(s32, s32))D_001009F4)(0, 0);
+    DrawViewSet(0);
+    njSetTexture((v4 + 20));
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0);
     v8 = ((M(s32, a0, 0x118)) + 0x194);
     v18 = 0;
     v1C = 0;
@@ -45,8 +39,8 @@ void func_01939B40(s32 a0) {
     vC = 0;
     for (; vC < 64; vC = (vC + 1), v8 = (v8 + 24)) {
         if (*(s32 *)v8 <= 0) continue;
-        (*(s32 (**)(s32, s32))D_001009F4)(M(s32, v8, 0x8), (((func_01942160(((M(f32, v8, 0x4) * 4.27819e+09f) * M(f32, v4, 0xec)))) & (-0x1000000)) + 0xffffff));
-        (*(s32 (**)(s32, s32, f32, f32, f32, f32))D_00108150)(((u8 *)&v10), D_019423F0, M(f32, v8, 0xc), M(f32, v8, 0x10), M(f32, v8, 0x14), 0.0f);
+        njSetQuadTexture(M(s32, v8, 0x8), (((func_01942160(((M(f32, v8, 0x4) * 4.27819e+09f) * M(f32, v4, 0xec)))) & (-0x1000000)) + 0xffffff));
+        func_001191E8(((u8 *)&v10), D_019423F0, M(f32, v8, 0xc), M(f32, v8, 0x10), M(f32, v8, 0x14), 0.0f);
     }
-    (*(s32 (**)(void))D_00100880)();
+    njQuadTextureEnd();
 }

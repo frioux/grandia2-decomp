@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108140[];
 extern u8 D_019AD940[];
 
 void func_019ABA90(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -23,28 +23,28 @@ void func_019ABA90(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     switch (a1) {
     case 15:
-        (*(s32 (**)(s32, s32))D_00108140)(0xb22, 0);
+        SePlayHeld(0xb22, 0);
         break;
     case 27:
-        (*(s32 (**)(s32, s32))D_00108140)(0xb23, 0);
+        SePlayHeld(0xb23, 0);
         break;
     case 49:
-        (*(s32 (**)(s32, s32))D_00108140)(0xb24, 0);
+        SePlayHeld(0xb24, 0);
         break;
     case 70:
-        (*(s32 (**)(s32, s32))D_00108140)(0xb25, 0);
+        SePlayHeld(0xb25, 0);
         break;
     case 92:
-        (*(s32 (**)(s32, s32))D_00108140)(0xb26, 0);
+        SePlayHeld(0xb26, 0);
         break;
     case 108:
-        (*(s32 (**)(s32, s32))D_00108140)(0xb27, 0);
+        SePlayHeld(0xb27, 0);
         break;
     case 119:
-        (*(s32 (**)(s32, s32))D_00108140)(0xb28, 0);
+        SePlayHeld(0xb28, 0);
         break;
     case 177:
-        (*(s32 (**)(s32, s32))D_00108140)(0xb29, 0);
+        SePlayHeld(0xb29, 0);
         break;
     }
 }

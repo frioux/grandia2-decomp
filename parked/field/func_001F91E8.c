@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u16 year;
@@ -30,7 +31,7 @@ void func_001F91E8(void) {
     D_00239370 = 1;
     func_001F8DF8();
     func_001F8B00();
-    (*(void (**)(RtcDate *)) 0x1017D4)(&date);
+    (*(void (**)(RtcDate *)) func_0025F480Slot)(&date);
 //{
     seed = date.year + date.unk8 + (date.hour + date.second) + ((date.month + date.day) + (date.minute + date.unk7));
 //|
@@ -160,13 +161,13 @@ void func_001F91E8(void) {
 //|
     seed = date.unk8 + date.year + (date.second + date.hour) + (date.day + date.month + date.unk7 + date.minute);
 //}
-    (*(void (**)(s32)) 0x101980)(seed);
-    (*(void (**)(s32)) 0x101980)(seed);
+    (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
+    (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
     func_001F9010();
     FieldSetState(0);
     func_002339C8(D_00239420);
-    (*(void (**)(s32, s32, s32)) 0x100714)(0, 0, 0);
-    (*(void (**)(u16)) 0x100830)((s8) D_0023980E);
+    func_00259598(0, 0, 0);
+    njPrintSize((s8) D_0023980E);
     func_001F8CF8();
     func_001F9128();
 }

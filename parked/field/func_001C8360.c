@@ -1,5 +1,6 @@
 /* Score 520: close; one branch and the registers of the item and member tables. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 id;
@@ -75,7 +76,7 @@ s32 func_001C8360(s16 id, s32 member) {
         func_001C6DE8(&use, member);
         rate = effect->rate;
         if (rate != 0) {
-            if (rate == 100 || !(rate > (*(s32 (**)(void))0x101970)() * 0.000030517578f * 100.0f)) {
+            if (rate == 100 || !(rate > syRand() * 0.000030517578f * 100.0f)) {
                 return --count[id];
             }
         }

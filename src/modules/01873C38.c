@@ -1,11 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
-extern u8 D_00108058[];
-extern u8 D_001080EC[];
-extern u8 D_00108228[];
 
 void func_01873C38(s32 a0) {
-    (*(s32 (**)(s32, s32, s32, f32))D_001080EC)(0, 0, 32, 0.0f);
-    (*(s32 (**)(s32, s32, s32))D_00108228)(126, 255, 245);
-    (*(s32 (**)(s32))D_00108058)(*(s32 *)a0);
+    func_00123488(0, 0, 32, 0.0f);
+    SoundSetVolume(126, 255, 245);
+    func_0011A400(*(s32 *)a0);
 }

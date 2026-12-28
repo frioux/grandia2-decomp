@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0[2];
@@ -28,7 +29,7 @@ extern void func_00130F78(void);
 extern void func_00111550(void);
 extern void func_0010E350(s32, s32);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 
 /* The first page of the debug menu. */
 void func_00110C30(void) {
@@ -107,6 +108,6 @@ void func_00110C30(void) {
     PRINT(0x3000A, D_00166950);
     PRINT(0x3000B, D_00166960);
     PRINT(0x3000C, D_00166970);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000D, D_00166978);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000E, D_00166980);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166978);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, D_00166980);
 }

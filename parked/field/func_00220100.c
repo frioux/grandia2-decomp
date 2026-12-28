@@ -1,6 +1,7 @@
 /* score 4699 - 4 instructions fewer than the disc, so the shape of the code differs */
 /* one of four backdrop strip renderers that differ in strip sizes - register and loop-pointer shape differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -49,7 +50,7 @@ void func_00220100(S2208B0 *obj) {
     angle = (s32) ((obj->rotation * 65536.0) / 360.0);
     scale = obj->scale;
     verts = D_0023A3D4;
-    (*((void (**)(s32)) 0x100A64))(1);
+    (*((void (**)(s32)) njTextureClampSlot))(1);
     step = 1.0f / obj->width;
     u = 0.0f;
     x0 = x;
@@ -100,12 +101,12 @@ void func_00220100(S2208B0 *obj) {
         while (0);
     }
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x10066C))();
+        njFogDisable();
     }
-    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) 0x10061C))(verts, 4, obj->texture0, 0);
-    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) 0x10061C))(second, 4, obj->texture1, 0);
+    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(verts, 4, obj->texture0, 0);
+    (*((void (**)(S2208B0Vertex *, s32, s32, s32)) njDrawTextureSlot))(second, 4, obj->texture1, 0);
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x100670))();
+        njFogEnable();
     }
-    (*((void (**)(s32)) 0x100A64))(0);
+    (*((void (**)(s32)) njTextureClampSlot))(0);
 }

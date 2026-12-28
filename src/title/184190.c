@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     s8 used;
@@ -80,9 +81,9 @@ s32 func_001842F8(void) {
     if (D_0018F0FC == 0) {
         return 1;
     }
-    (*(s32 (**)(s32, StreamStatus *))0x10222C)(D_0018F100, &status);
+    (*(s32 (**)(s32, StreamStatus *))sdGetStatusSlot)(D_0018F100, &status);
     if (status.busy != 0) {
-        (*(void (**)(s32))0x102240)(D_0018F100);
+        sdStop(D_0018F100);
         func_001842A8();
         return 0;
     }

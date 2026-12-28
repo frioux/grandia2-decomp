@@ -1,5 +1,6 @@
 /* Score 825: 2 instructions shorter than the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s16 op;
@@ -60,7 +61,7 @@ static inline void Rearm(Act1D72C8 *o) {
     if (p != 0) {
         s32 base = p->base;
 
-        p->timer = p->range == 0 ? base : base + (*(s32 (**)(void))0x101970)() % o->sub->range;
+        p->timer = p->range == 0 ? base : base + syRand() % o->sub->range;
     }
 }
 

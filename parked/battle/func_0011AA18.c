@@ -1,5 +1,6 @@
 /* Parked: score 6570. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00164AC8;
 extern s32 D_00165640;
@@ -135,7 +136,7 @@ block_22:
                 if (temp_v0_3 <= 0) {
                     (*(s32 *)((u8 *)(var_s0) + 0xFC)) = (s32) (*(s32 *)((u8 *)(var_s0) + 0x114));
                     if (temp_v1_3 & 0x10) {
-                        temp_f20 = (f32) (*(s32 (**)(s32))0x101970)(var_a0) * 0.000030517578f;
+                        temp_f20 = (f32) (*(s32 (**)(s32))syRandSlot)(var_a0) * 0.000030517578f;
                         if (!((*(s32 *)((u8 *)(var_s0) + 0x9C)) & 6)) {
                             UnitHitReaction(arg0, (*(s32 *)((u8 *)(arg0) + 0xA8)), 0, 0.0f);
                         }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0xC];
@@ -10,7 +11,7 @@ extern S249860 *D_00249860;
 extern S249860 *D_00249864;
 
 void func_0022DEC8(void) {
-    s32 step = (*(s32 (**)(s32))0x101900)(D_00249822 - 2);
+    s32 step = abs(D_00249822 - 2);
 
     if (step >= 7) {
         D_00249860->scale = 0.5f;

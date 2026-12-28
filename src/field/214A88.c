@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 func_00214B88(f32 *, f32);
 extern s32 func_00214D08(f32 *, f32);
@@ -6,9 +7,9 @@ extern s32 func_00214F70();
 
 s32 func_00214A88(f32 *p, f32 t) {
     if (func_00214B88(p, t) == 0) {
-        (*(void (**)(char *, s32, s32, s32, s32))0x103E40)(STR_00245120, p[0], p[1], p[2], t);
+        (*(void (**)(char *, s32, s32, s32, s32))scePrintfSlot)(STR_00245120, p[0], p[1], p[2], t);
     } else {
-        (*(void (**)(char *, s32, s32, s32, s32))0x103E40)(STR_00245140, p[0], p[1], p[2], t);
+        (*(void (**)(char *, s32, s32, s32, s32))scePrintfSlot)(STR_00245140, p[0], p[1], p[2], t);
     }
     return 1;
 }
@@ -50,7 +51,7 @@ s32 func_00214B88(f32 *pos, f32 half) {
     z = v[2];
     ax = __builtin_fabsf(v[0]);
     ay = __builtin_fabsf(v[1]);
-    half *= (*(f32 (**)(f32))0x101994)(VuVecDot(corner, corner));
+    half *= sqrtf(VuVecDot(corner, corner));
     if (z + half < 0.0f) {
         return 0;
     }
@@ -89,7 +90,7 @@ s32 func_00214D08(f32 *pos, f32 half) {
     z = v[2];
     ax = __builtin_fabsf(v[0]);
     ay = __builtin_fabsf(v[1]);
-    half *= (*(f32 (**)(f32))0x101994)(VuVecDot(corner, corner));
+    half *= sqrtf(VuVecDot(corner, corner));
     if (z + half < 0.0f) {
         return 0;
     }

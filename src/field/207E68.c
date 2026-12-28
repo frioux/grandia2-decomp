@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u8 D_0023A3F8;
 
@@ -48,35 +49,35 @@ void func_00207E90(void) {
     case 1:
         group = D_002480CC->group;
         id = D_002480CC->id;
-        file = (*(s32 (**)(s32, s32))0x100038)(group, id);
+        file = func_00252480(group, id);
         if (file == 0) {
             break;
         }
         D_002480CC->handle = file;
-        size = (*(s32 (**)(s32))0x100018)(file);
+        size = (*(s32 (**)(s32))func_00251FD8Slot)(file);
         D_002480CC->sectors = size;
         if (size == 0) {
-            (*(void (**)(s32))0x100004)(file);
+            (*(void (**)(s32))func_00251F70Slot)(file);
             D_0023A3E0 = 0;
             D_002480CC->state = 2;
             break;
         }
         data = D_002480CC->alloc(size << 11);
         if (data == 0) {
-            (*(void (**)(s32))0x100004)(file);
+            (*(void (**)(s32))func_00251F70Slot)(file);
             D_002480CC->state = 2;
             D_0023A3E0 = 0;
             func_001F8380(0x15);
             break;
         }
         D_002480CC->buffer = data;
-        (*(s32 (**)(s32, s32))0x10003C)(file, size);
+        (*(s32 (**)(s32, s32))func_00252610Slot)(file, size);
         D_002480CC->state = 1;
         D_0023A3E0++;
         break;
     case 2:
         file = D_002480CC->handle;
-        state = (*(s32 (**)(s32))0x100028)(file);
+        state = (*(s32 (**)(s32))func_00252010Slot)(file);
         if (state == 4) {
             if (D_0023A3E4 == 0) {
                 D_0023A3EC = 30;
@@ -87,17 +88,17 @@ void func_00207E90(void) {
                 D_0023A3EC--;
                 break;
             }
-            (*(s32 (**)(s32, s32, s32))0x10003C)(file, D_002480CC->sectors, D_002480CC->buffer);
+            (*(s32 (**)(s32, s32, s32))func_00252610Slot)(file, D_002480CC->sectors, D_002480CC->buffer);
             D_0023A3E4 = 0;
         } else if (state == 3) {
             D_0023A3E8 = 0;
-            (*(void (**)(s32))0x100004)(file);
+            (*(void (**)(s32))func_00251F70Slot)(file);
             D_002480CC->state = 2;
             D_0023A3E0 = 0;
         }
         break;
     }
     if (D_0023A3E8 > 20u) {
-        (*(void (**)(s32, s32))0x103E34)(1, (group << 16) + id);
+        func_00250730(1, (group << 16) + id);
     }
 }

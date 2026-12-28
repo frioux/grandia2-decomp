@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     u8 *pieces;
@@ -21,9 +22,9 @@ void SparkDraw(s32 group) {
     f32 *piece;
     s32 i;
 
-    (*(void (**)(u8 *))0x100A14)(D_00161AC0);
-    (*(void (**)(s32))0x100884)(1);
-    (*(void (**)(s32, u32))0x1009F4)(0, 0);
+    (*(void (**)(u8 *))njSetTextureSlot)(D_00161AC0);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0);
     spark = &D_16D4E8[group];
     kind = &D_16D4E8[group].type;
     colour[1] = 1.0f;
@@ -34,11 +35,11 @@ void SparkDraw(s32 group) {
     for (i = 7; i >= 0; i--) {
         s32 type = *kind + 7;
 
-        (*(void (**)(s32, u32))0x1009F4)(type, (__fixunssfsi(piece[0] * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
+        njSetQuadTexture(type, (__fixunssfsi(piece[0] * 4278190080.0f) & 0xFF000000) | 0xFFFFFF);
         func_001191E8(colour, D_00167750, piece[2], piece[3], piece[4], 0.0f);
         piece += 8;
     }
-    (*(void (**)(void))0x100880)();
+    njQuadTextureEnd();
 }
 
 typedef struct {
@@ -65,7 +66,7 @@ typedef struct {
 extern Slot001207F8 D_0016D4E8[];
 extern void BattleFree(void *);
 
-#define RANDOM ((f32)((s32 (*)(void)) *(s32 *)0x101970)() * (1.0f / 32768.0f))
+#define RANDOM ((f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f))
 
 /* Throws out and moves the shards of one burst, freeing it when all are gone. */
 void func_00120EC8(s32 slot) {

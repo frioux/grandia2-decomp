@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 id[0x15];
@@ -33,7 +34,7 @@ s32 func_001A2D20(u8 which) {
 
     switch (D_002372BC) {
     case 0:
-        (*(s32 (**)(s32))0x1003A4)(D_0023A354);
+        func_00255838(D_0023A354);
         if (D_0023729C == 0) {
             D_0023729C = 1;
             *D_00236E48 = 1;
@@ -59,7 +60,7 @@ s32 func_001A2D20(u8 which) {
             s32 sectors = FieldReadSectors(read);
             void *data = FieldReadData(read);
 
-            (*(void (**)(void *, void *, s32))0x1007B4)(D_0023A398, data, (sectors << 11) >> 5);
+            njMemCopy32(D_0023A398, data, (sectors << 11) >> 5);
             FieldHeapFree(data);
             FieldReadFree(read);
             D_002372BC++;

@@ -1,5 +1,6 @@
 /* Parked: score 979, same size. Picks an action's target; registers of the two loops over the units differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 index;
@@ -27,7 +28,7 @@ extern void func_0015A338(Pick *, s32, s32, s32);
 extern void func_0015A538(Pick *, s32, s32, s32, s32);
 extern void func_0015A698(Pick *, s32, s32, s32);
 
-#define Random() ((*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f))
+#define Random() (syRand() * (1.0f / 32768.0f))
 
 s32 func_00159610(Actor *self, s32 mode, s32 range) {
     Pick pick;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 func_001217A0(s32);
 extern void func_00121848(s32);
@@ -72,7 +73,7 @@ void func_00120298(Unk16D2C8 *e) {
     if (t > 0.0f) {
         inv = 2.0f - (t * t);
         half = (t / inv) * 0.5f;
-        ((s32 (*)(Unk10F748 *)) *(s32 *)0x100A14)(D_0016D4E4);
+        ((s32 (*)(Unk10F748 *)) *(s32 *)njSetTextureSlot)(D_0016D4E4);
         o = D_0016D4E0;
         o->x = e->x;
         o->unk18 = e->unk18;
@@ -81,10 +82,10 @@ void func_00120298(Unk16D2C8 *e) {
         o->sz = inv;
         o->sy = inv;
         o->sx = inv;
-        ((s32 (*)(f32, f32, f32)) *(s32 *)0x10334C)(half, half, half);
-        ((void (*)(s32)) *(s32 *)0x103364)(0);
-        ((void (*)(void)) *(s32 *)0x103370)();
-        ((void (*)(Unk10F748 *)) *(s32 *)0x103304)(D_0016D4E0);
+        ((s32 (*)(f32, f32, f32)) *(s32 *)njCnkSetGaMultiAmbientSlot)(half, half, half);
+        ((void (*)(s32)) *(s32 *)func_0025DD90Slot)(0);
+        ((void (*)(void)) *(s32 *)func_0025DE00Slot)();
+        ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(D_0016D4E0);
     }
 }
 

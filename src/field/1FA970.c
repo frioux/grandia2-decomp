@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 // score 20: one call through the table takes v0 where this takes v1
 
@@ -35,22 +36,22 @@ void func_001FA970(void) {
         func_001B71D8();
         func_00212E10();
         func_00213360(camField);
-        (*(void (**)(u8 *)) 0x1006C0)(D_0023A2C8);
-        (*(void (**)(u8 *, u8 *)) 0x1009D0)(D_0023A308, D_0023A2C8);
-        (*(s32 (**)(u8 *)) 0x100734)(D_0023A308);
+        njGetMatrix(D_0023A2C8);
+        njSetMatrix(D_0023A308, D_0023A2C8);
+        njInvertMatrix(D_0023A308);
         func_002148C0();
         func_0021EA40();
         func_00218CE8();
         func_0021B7B8();
-        (*(void (**)(s32)) 0x100594)(0);
+        njControl3D(0);
         func_0021B7B8();
         func_001CBF68(D_00239840);
         func_001D3E98();
         func_001F3C10();
-        (*(void (**)(s32)) 0x100968)(D_00239824);
-        (*(void (**)(s32)) 0x100594)(0x2400);
+        CamFollowRequest(D_00239824);
+        njControl3D(0x2400);
         func_0020DE08();
-        (*(void (**)(s32)) 0x100594)(0);
+        njControl3D(0);
         func_00225E80();
         func_0021FCD0();
         func_00229518();

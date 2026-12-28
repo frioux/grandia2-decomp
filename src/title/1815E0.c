@@ -1,5 +1,6 @@
 /* Parked: score 170. Two temporaries are in other registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -36,7 +37,7 @@ void func_001815E0(Shape *shape, s32 arg1, s32 arg2) {
         point->y = y;
         point->x = x;
     }
-    (*(void (**)(Shape *, s32, s32))0x100648)(shape, arg1, arg2);
+    njDrawTriangle2D(shape, arg1, arg2);
 }
 
 void func_00181670(Shape *shape, s32 arg1, s32 arg2) {
@@ -53,5 +54,5 @@ void func_00181670(Shape *shape, s32 arg1, s32 arg2) {
         point->y = y;
         point->x = x;
     }
-    (*(void (**)(Shape *, s32, s32))0x100648)(shape, arg1, arg2);
+    njDrawTriangle2D(shape, arg1, arg2);
 }

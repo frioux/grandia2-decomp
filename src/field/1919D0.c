@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 f32 func_001919D0(void *arg0, void *arg1) {
     return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8));
@@ -19,8 +20,8 @@ void VecSnapToAxis(f32 *in, f32 *out) {
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -54,11 +55,11 @@ void MsgTick(void) {
     f32 unk0;
     f32 rate;
 
-    (*(s32 (**)(s32))0x100A68)(0);
-    (*(void (**)(s32, s32))0x100588)(0, 8);
-    (*(void (**)(s32, s32))0x100588)(1, 6);
+    njTextureFilterMode(0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     if (func_002220D8() != 0) {
-        (*(s32 (**)(void))0x10066C)();
+        (*(s32 (**)(void))njFogDisableSlot)();
     }
     if (gFieldMenuOpen == 1 || gFieldMenuOpen == 3) {
         goto skip;
@@ -68,7 +69,7 @@ void MsgTick(void) {
         if (rate != 1.0f && rate != 0.0f) {
         skip:
             if (func_002220D8() != 0) {
-                (*(s32 (**)(void))0x100670)();
+                (*(s32 (**)(void))njFogEnableSlot)();
             }
             return;
         }
@@ -88,6 +89,6 @@ void MsgTick(void) {
     func_00191D40();
     func_00191D70();
     if (func_002220D8() != 0) {
-        (*(s32 (**)(void))0x100670)();
+        (*(s32 (**)(void))njFogEnableSlot)();
     }
 }

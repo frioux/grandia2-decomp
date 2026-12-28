@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100AA4[];
 extern u8 D_001082F8[];
 
 void func_01401A00(s32 a0, s32 a1) {
@@ -23,7 +23,7 @@ void func_01401A00(s32 a0, s32 a1) {
         v10 = (M(f32, v28, 0x80) - M(f32, v20, 0x80));
         v14 = (M(f32, v28, 0x84) - M(f32, v20, 0x84));
         v18 = (M(f32, v28, 0x88) - M(f32, v20, 0x88));
-        v2C = (*(f32 (**)(s32))D_00100AA4)(((u8 *)&v10));
+        v2C = (*(f32 (**)(s32))njUnitVectorSlot)(((u8 *)&v10));
         M(f32, a0, 0x58) = 9.6e+02f;
         M(f32, a0, 0x34) = (M(f32, v28, 0x80) - (v10 * 1.5e+02f));
         M(f32, a0, 0x38) = 1e+02f;

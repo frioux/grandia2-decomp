@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0[2];
@@ -13,8 +14,8 @@ extern s32 D_00164B2C;
 extern s32 D_00164B30;
 extern void func_0010E350(s32, s32);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
-#define NUMBER ((s32 (*)(s32, s32, s32)) *(s32 *)0x100828)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
+#define NUMBER ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)
 typedef struct {
     u32 b0 : 8, b1 : 8, b2 : 8, b3 : 8;
     u32 b4 : 8, b5 : 8, b6 : 8, b7 : 8;
@@ -95,15 +96,15 @@ void func_00130F78(void) {
     PRINT(0x9000C, D_00167ED8);
     PRINT(0x9000D, D_00167EE0);
     PRINT(0x3000E, D_00167EE8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x9000F, D_00167ED0);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x9000F, D_00167ED0);
     PRINT(0x90010, D_00167ED8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x90011, D_00167EE0);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100828)(0xE000A, D_16F328[D_00164B30].b3, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100828)(0xE000B, D_16F328[D_00164B30].b2, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100828)(0xE000C, D_16F328[D_00164B30].b1, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100828)(0xE000D, D_16F328[D_00164B30].b0, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100828)(0xE000E, D_16F328[D_00164B30].b7, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100828)(0xE000F, D_16F328[D_00164B30].b6, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100828)(0xE0010, D_16F328[D_00164B30].b5, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100828)(0xE0011, D_16F328[D_00164B30].b4, 2);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x90011, D_00167EE0);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000A, D_16F328[D_00164B30].b3, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000B, D_16F328[D_00164B30].b2, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000C, D_16F328[D_00164B30].b1, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000D, D_16F328[D_00164B30].b0, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000E, D_16F328[D_00164B30].b7, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000F, D_16F328[D_00164B30].b6, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE0010, D_16F328[D_00164B30].b5, 2);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE0011, D_16F328[D_00164B30].b4, 2);
 }

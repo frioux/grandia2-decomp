@@ -1,5 +1,6 @@
 /* Parked: score 6345. Loads a battle's setup; the loops keep other registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 words[0x19E];
@@ -122,9 +123,9 @@ void func_00109A80(void) {
         D_001655C8.count = D_00161804->count;
         D_001655C8.kind = D_00164F50[0x42A];
     } else {
-        file = (*((char *(**)(s32)) 0x1017A8))(0x2000);
+        file = (*((char *(**)(s32)) memAllocSlot))(0x2000);
         if (!func_00144890(D_00166218, file)) {
-            (*((void (**)(void *)) 0x101798))(file);
+            memFree(file);
             return;
         }
         cursor = file;
@@ -222,7 +223,7 @@ void func_00109A80(void) {
         } else {
             D_00164F50[0x24] = 1;
         }
-        (*((void (**)(void *)) 0x101798))(file);
+        memFree(file);
         *((s32 *) D_00164F50) = 0;
         *((s32 *) (D_00164F50 + 4)) = 1234567;
         D_00164F50[0x53D] = 0xC0;

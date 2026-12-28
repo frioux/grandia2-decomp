@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Player00114E50 Player00114E50;
 
@@ -23,8 +24,8 @@ void func_00114ED8(void) {
     s32 status;
 
     if (D_00161894 != 0) {
-        (*(void (**)(void))0x1015F8)();
-        (*(void (**)(void))0x10152C)();
+        func_00256BB8();
+        func_00256810();
         if (D_00161898 != 0) {
             status = D_00161898->funcs->getStatus(D_00161898);
             if ((u32)(status - 3) < 2) {

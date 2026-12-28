@@ -1,5 +1,6 @@
 /* PARKED at score 2260: 3400: the memory card save and load screen; close in length, the slot and card-info registers are swapped and some state stores share tails differently */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -95,7 +96,7 @@ void func_001A94F8(void) {
         func_00204B48(port);
         asm("");
     } else
-        if ((*((s32 (**)(s32)) 0x1002A0))(port) != 0) {
+        if (func_002544E8(port) != 0) {
         if (D_00237298 == 7) {
             D_00237298 = 1;
         }
@@ -197,7 +198,7 @@ void func_001A94F8(void) {
                     } else {
                         func_00205E10(0);
                     }
-                    (*((void (**)(void *, s32, s32)) 0x10199C))(D_0023A390, 0, count * 0x3C);
+                    (*((void (**)(void *, s32, s32)) memsetSlot))(D_0023A390, 0, count * 0x3C);
                 }
                 if (D_002372B4 != 0) {
                     D_002372B4--;

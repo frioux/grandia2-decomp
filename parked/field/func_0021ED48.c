@@ -1,5 +1,6 @@
 /* score 280 - same size, register allocation and instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct S21ED48 {
     u16 flags;
@@ -37,7 +38,7 @@ retry:
             node = node->link;
             goto retry;
         }
-        (*((void (**)(void)) 0x10087C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
         state = node->state;
         if (state & 0x40) {
             if (!(state & 1)) {
@@ -51,19 +52,19 @@ retry:
             }
         } else {
             func_002177A0(node, D_0023AF58, D_0023AF54);
-            (*((void (**)(void)) 0x100974))();
+            func_0025CB38();
             D_0023AF54 += D_0023AF4C * 8;
         }
         if (node == target) {
-            (*((void (**)(void *)) 0x1006C0))(arg);
-            (*((void (**)(void)) 0x10080C))();
+            (*((void (**)(void *)) njGetMatrixSlot))(arg);
+            njPopMatrixEx();
             return 1;
         }
         if ((node->child != 0) && (func_0021ED48(node->child, target, arg) == 1)) {
-            (*((void (**)(void)) 0x10080C))();
+            njPopMatrixEx();
             return 1;
         }
-        (*((void (**)(void)) 0x10080C))();
+        njPopMatrixEx();
         do {
         }
         while (0);

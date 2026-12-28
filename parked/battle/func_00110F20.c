@@ -1,5 +1,6 @@
 /* Parked: score 260. The three settings at D_00161AA0 get their address registers in another order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 unk0[2];
@@ -104,7 +105,7 @@ void func_00110F20(void) {
                 break;
         }
         if (D_00164B2C < 5) {
-            (*((void (**)(s32 *, f32, f32)) 0x100694))(D_001618A0, D_00161AA4 * func_00125A78(), (D_00161AA8 - D_00165720) + (D_00165720 * func_00125A78()));
+            func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), (D_00161AA8 - D_00165720) + (D_00165720 * func_00125A78()));
             D_0016189C = 1;
         }
     }

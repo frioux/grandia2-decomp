@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 u8 func_0021CB88(u8 *p) {
     return *(u8 *)(p + 0x0);
@@ -40,7 +41,7 @@ void func_0021CBD8(f32 *center, f32 *radius, f32 *other, f32 size) {
         return;
     }
     func_0021C540(diff, center, other);
-    len = (*((f32 (**)(f32)) 0x101994))(func_0021C6F8(diff, diff));
+    len = sqrtf(func_0021C6F8(diff, diff));
     sum = len + r;
     if ((sum < size) || ((len + size) < r)) {
         if (sum < size) {

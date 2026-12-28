@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 typedef struct {
     u32 tag;
@@ -12,7 +13,7 @@ typedef struct {
     Chunk chunks[1];
 } ChunkList;
 
-#define mMemCopy32 (((void (**)(s32 *, void *, s32))0x1007B4)[0])
+#define mMemCopy32 (((void (**)(s32 *, void *, s32))njMemCopy32Slot)[0])
 
 extern void *FieldHeapAlloc(s32 size);
 extern s32 FieldHeapFree(void *block);

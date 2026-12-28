@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100A44[];
 
 void func_01069260(s32 a0, s32 a1) {
     s32 v8;
@@ -20,7 +20,7 @@ void func_01069260(s32 a0, s32 a1) {
         M(s32, a1, 0x4) = 0;
     }
     if (M(s32, a1, 0x4) < 0x100) {
-        vC = (*(f32 (**)(s32))D_00100A44)(((M(s32, a1, 0x4)) * 64));
+        vC = njSin(((M(s32, a1, 0x4)) * 64));
         vC = (1.0f - vC);
         vC = (vC * vC);
         vC = (1.0f - vC);

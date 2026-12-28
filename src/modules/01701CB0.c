@@ -1,14 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00100588[];
-extern u8 D_00100618[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100980[];
 
 void func_01701CB0(s32 a0) {
     s32 v4;
@@ -25,10 +21,10 @@ void func_01701CB0(s32 a0) {
     f32 v30[4];
     s32 v40;
     v4 = M(s32, a0, 0x14);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
     v40 = 51;
-    (*(s32 (**)(void))D_0010066C)();
+    njFogDisable();
     v30[0] = 1.0f;
     v30[1] = 1.0f;
     v30[2] = 1.0f;
@@ -46,8 +42,8 @@ void func_01701CB0(s32 a0) {
                     M(f32, v18, 0xc) = M(f32, v18, 0x10) = M(f32, v10, 0x8);
                     M(s32, v18, 0x14) = M(s32, v10, 0x1c);
                     v30[0] = (M(f32, v10, 0x4) * M(f32, v8, 0x20));
-                    (*(s32 (**)(s32))D_00100980)(((u8 *)v30));
-                    (*(s32 (**)(s32, s32, s32))D_00100618)(v18, *(s32 *)v10, v40);
+                    njSetConstantMaterial(((u8 *)v30));
+                    njDrawSprite3D(v18, *(s32 *)v10, v40);
                 }
                 v10 = (v10 + 40);
             }
@@ -58,6 +54,6 @@ void func_01701CB0(s32 a0) {
     v30[1] = 1.0f;
     v30[2] = 1.0f;
     v30[3] = 1.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)v30));
-    (*(s32 (**)(void))D_00100670)();
+    njSetConstantMaterial(((u8 *)v30));
+    njFogEnable();
 }

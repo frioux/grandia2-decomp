@@ -1,5 +1,6 @@
 /* Parked: score 8428. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00161B18;
 extern s32 D_00164EC8;
@@ -132,7 +133,7 @@ s32 func_0010CD10(void *arg0) {
                     if ((*((s32 *) (((u8 *) var_s0) + 0x48))) >= var_s5) {
                         temp_f0 = (*((f32 *) (((u8 *) var_s0) + 0x80))) - (*((f32 *) (((u8 *) temp_s2) + 0x80)));
                         temp_f12 = (*((f32 *) (((u8 *) var_s0) + 0x88))) - (*((f32 *) (((u8 *) temp_s2) + 0x88)));
-                        if ((*((f32 (**)(f32)) 0x100A4C))((temp_f0 * temp_f0) + (temp_f12 * temp_f12)) <= var_f20) {
+                        if (njSqrt((temp_f0 * temp_f0) + (temp_f12 * temp_f12)) <= var_f20) {
                             var_s4 |= 1 << (*((s32 *) (((u8 *) var_s0) + 0)));
                         }
                     }
@@ -166,7 +167,7 @@ s32 func_0010CD10(void *arg0) {
                 sp20 = (*((f32 *) (((u8 *) temp_s2) + 0x80))) - temp_f2;
                 sp28 = (*((f32 *) (((u8 *) temp_s2) + 0x88))) - temp_f3;
                 sp24 = 0;
-                (*((s32 (**)(f32 *, u32, s32, f32, s32, f32)) 0x100AA4))(&sp20, temp_a1_3, temp_a2, temp_f2, 0, temp_f3);
+                (*((s32 (**)(f32 *, u32, s32, f32, s32, f32)) njUnitVectorSlot))(&sp20, temp_a1_3, temp_a2, temp_f2, 0, temp_f3);
                 temp_v0_3 = *((s32 *) (((u8 *) temp_s2) + 0));
                 var_s0_3 = (temp_v0_3 >= 4) ? (temp_s0_3 + 0x950) : (temp_s0_3);
                 var_s1_3 = (temp_v0_3 <= 3) ? (3) : (7);
@@ -179,14 +180,14 @@ s32 func_0010CD10(void *arg0) {
                         sp30 = *((f32 *) (((u8 *) var_s0_3) + 0x80));
                         sp34 = 0;
                         sp38 = *((f32 *) (((u8 *) var_s0_3) + 0x88));
-                        if ((*((f32 (**)(f32 *, void *, s32)) 0x1005C0))(&sp30, sp, 0) <= var_f20) {
+                        if ((*((f32 (**)(f32 *, void *, s32)) njDistanceP2LSlot))(&sp30, sp, 0) <= var_f20) {
                             sp44 = 0;
                             sp40 = (*((f32 *) (((u8 *) var_s0_3) + 0x80))) - (*((f32 *) (((u8 *) arg0) + 0x80)));
                             sp50 = spC;
                             sp54 = sp10;
                             sp58 = sp14;
                             sp48 = (*((f32 *) (((u8 *) var_s0_3) + 0x88))) - (*((f32 *) (((u8 *) arg0) + 0x88)));
-                            if ((*((f32 (**)(f32 *, f32 *)) 0x100730))(&sp40, &sp50) > 0.0f) {
+                            if (njInnerProduct(&sp40, &sp50) > 0.0f) {
                                 var_s4 |= 1 << (*((s32 *) (((u8 *) var_s0_3) + 0)));
                             }
                         }
@@ -227,7 +228,7 @@ s32 func_0010CD10(void *arg0) {
                     if ((*((s32 *) (((u8 *) var_s0_5) + 0x48))) >= var_s5) {
                         temp_f0_2 = (*((f32 *) (((u8 *) var_s0_5) + 0x80))) - (*((f32 *) (((u8 *) temp_s2) + 0x80)));
                         temp_f12_2 = (*((f32 *) (((u8 *) var_s0_5) + 0x88))) - (*((f32 *) (((u8 *) temp_s2) + 0x88)));
-                        if ((*((s32 (**)()) 0x100A4C))((temp_f0_2 * temp_f0_2) + (temp_f12_2 * temp_f12_2)) <= var_f20) {
+                        if ((*((s32 (**)()) njSqrtSlot))((temp_f0_2 * temp_f0_2) + (temp_f12_2 * temp_f12_2)) <= var_f20) {
                             var_s4 |= 1 << (*((s32 *) (((u8 *) var_s0_5) + 0)));
                         }
                     }
@@ -247,7 +248,7 @@ s32 func_0010CD10(void *arg0) {
                     temp_f0_3 = (*((f32 *) (((u8 *) var_s0_6) + 0x80))) - (*((f32 *) (((u8 *) temp_s2) + 0x80)));
                     temp_f12_3 = (*((f32 *) (((u8 *) var_s0_6) + 0x88))) - (*((f32 *) (((u8 *) temp_s2) + 0x88)));
                     var_s1_5 -= 1;
-                    if ((*((s32 (**)()) 0x100A4C))((temp_f0_3 * temp_f0_3) + (temp_f12_3 * temp_f12_3)) <= var_f20) {
+                    if ((*((s32 (**)()) njSqrtSlot))((temp_f0_3 * temp_f0_3) + (temp_f12_3 * temp_f12_3)) <= var_f20) {
                         var_s4 |= 1 << (*((s32 *) (((u8 *) var_s0_6) + 0)));
                     }
                 }

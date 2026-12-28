@@ -1,10 +1,11 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 /* The view's horizontal half-angle as a ratio to the 4:3 screen's. */
 f32 func_00125A78(void) {
-    f32 c = (*(f32 (**)(s32))0x100A44)((s32)(D_001656E8.fov * 0.5f));
-    f32 s = (*(f32 (**)(s32))0x100598)((s32)(D_001656E8.fov * 0.5f));
+    f32 c = njSin((s32)(D_001656E8.fov * 0.5f));
+    f32 s = njCos((s32)(D_001656E8.fov * 0.5f));
 
     return s / c * 0.57735026f;
 }

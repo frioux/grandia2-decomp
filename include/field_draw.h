@@ -7,6 +7,7 @@
 #define FIELD_DRAW_H
 
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x, y, z;
@@ -77,7 +78,6 @@ typedef struct {
     s32 frames;
 } MovingWindow;
 
-#define njDrawSprite2D (*(void (**)(NJS_SPRITE *, s32, f32, u32))0x100614)
 
 void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);

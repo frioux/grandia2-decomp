@@ -1,5 +1,6 @@
 /* Parked: score 2160. The quad stores reload their pointers in another order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -27,11 +28,11 @@ void func_001162A8(void) {
     Quad001162A8 quad;
     f32 *p;
     s32 i;
-    (*((void (**)(void *)) 0x100A14))(D_0016CBE8);
-    (*((void (**)(s32)) 0x100A24))(0);
+    (*((void (**)(void *)) njSetTextureSlot))(D_0016CBE8);
+    (*((void (**)(s32)) njSetTextureNumSlot))(0);
     switch (D_16CBF0.state) {
         case 0:
-            (*((void (**)(s32)) 0x1008E4))(0);
+            njRenderTextureNum(0);
             D_16CBF0.frame = 0;
             D_16CBF0.dx = 0.0f;
             D_16CBF0.dy = 0.0f;
@@ -72,8 +73,8 @@ void func_001162A8(void) {
         case 2:
             D_16CBF0.dy += D_16CBF0.frame * 0.25f;
             D_16CBF0.dx += D_16CBF0.frame * 0.0625f;
-            (*((void (**)(void *)) 0x100A14))(D_0016CBE8);
-            (*((s32 (**)(s32)) 0x100A24))(0);
+            (*((void (**)(void *)) njSetTextureSlot))(D_0016CBE8);
+            njSetTextureNum(0);
             func_0010B0B0(&quad, 5);
             for (i = 0; i < 5; i++) {
             ((u32 *) quad.color)[i] = ~(D_16CBF0.frame << 26);

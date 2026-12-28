@@ -2,6 +2,7 @@
 #include "field_draw.h"
 #include "field_shop.h"
 #include "field_text.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[2];
@@ -16,7 +17,7 @@ typedef struct {
 } ShopData;
 
 /* the pointer is read as a word, which loads it ahead of the arguments */
-#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)0x10199C)
+#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)memsetSlot)
 
 extern s32 D_002388F8[];
 extern s32 D_00238948[];

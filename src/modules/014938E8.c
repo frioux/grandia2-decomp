@@ -1,3 +1,4 @@
+#include "btl_slots.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -8,11 +9,6 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_00100A4C[];
-extern u8 D_0010190C[];
-extern u8 D_00101970[];
-extern u8 D_00108064[];
-extern u8 D_00108140[];
 extern u8 D_001082F8[];
 extern s32 func_01492880(s32, s32, s32, f32);
 extern s32 func_01492C68(s32, s32);
@@ -44,7 +40,7 @@ void func_014938E8(s32 a0, s32 a1)
         s32 v;
       } *) v8)->v)
       {
-        if ((*((f32 *) v8)) < (*((f32 (**)(f32)) D_00100A4C))(((((struct 
+        if ((*((f32 *) v8)) < njSqrt(((((struct 
         {
           u8 pad[0x4];
           f32 v;
@@ -82,11 +78,11 @@ void func_014938E8(s32 a0, s32 a1)
           {
             u8 b[0x254];
           } *) (*((s32 *) D_001082F8)))[vC]));
-          (*((s32 (**)(s32, s32, s32)) D_00108064))(((struct 
+          func_0011CE28(((struct 
           {
             u8 pad[0x18];
             s32 v;
-          } *) a1)->v, v10, (s32) ((((double) (*((f32 (**)(f32, f32)) D_0010190C))(((struct 
+          } *) a1)->v, v10, (s32) ((((double) atan2f(((struct 
           {
             u8 pad[0x10];
             f32 v;
@@ -103,7 +99,7 @@ void func_014938E8(s32 a0, s32 a1)
             u8 pad[0x88];
             f32 v;
           } *) v10)->v)) * 65536.0) / 6.283184));
-          (*((s32 (**)(s32, s32)) D_00108140))(0x5ae, v10 + 128);
+          SePlayHeld(0x5ae, v10 + 128);
           if (((struct 
           {
             u8 pad[0x3c];
@@ -173,7 +169,7 @@ void func_014938E8(s32 a0, s32 a1)
             v10 = 0;
             while (v10 < 32)
             {
-              func_01492880(a0, (u8 *) (&v20), (s32) ((((f32) v10) + ((((f32) (*((s32 (**)(void)) D_00101970))()) / 32768.0f) * 0.5f)) * 2048.0f), ((((f32) (*((s32 (**)(void)) D_00101970))()) / 32768.0f) * 4.0f) + 2e+01f);
+              func_01492880(a0, (u8 *) (&v20), (s32) ((((f32) v10) + ((((f32) syRand()) / 32768.0f) * 0.5f)) * 2048.0f), ((((f32) syRand()) / 32768.0f) * 4.0f) + 2e+01f);
               v10 = v10 + 1;
             }
 

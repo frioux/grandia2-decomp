@@ -1,6 +1,7 @@
 /* Parked: score 640. The high halves of the string addresses get each other's registers. */
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0[2];
@@ -44,7 +45,7 @@ extern char D_001665D8[];
 extern void func_0010E350(s32, s32);
 extern void MusicPlayStream(s32 sound);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 
 /* The debug screen that plays sounds and streams by number. */
 void SoundTest(void) {
@@ -113,7 +114,7 @@ void SoundTest(void) {
             status.unk8 = 0;
             status.unkC = 0;
             status.unk10 = 0;
-            if (!((s32 (*)(void *)) *(s32 *)0x102238)(&status)) {
+            if (!((s32 (*)(void *)) *(s32 *)sdPlaySlot)(&status)) {
                 break;
             }
         case 1:
@@ -135,9 +136,9 @@ void SoundTest(void) {
         func_0010E350(1, line + 0xE);
     }
     if (D_00164B2C == 0x100) {
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(((0x10 - D_00164B38.digit) << 16) | 0xA, D_00166550);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(((0x10 - D_00164B38.digit) << 16) | 0xA, D_00166550);
     } else if (D_00164B2C == 0x102) {
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(((0x10 - D_00164B38.digit) << 16) | 0x11, D_00166550);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(((0x10 - D_00164B38.digit) << 16) | 0x11, D_00166550);
     }
     PRINT(0x30009, D_00166558, D_00164B38.sound);
     PRINT(0x3000A, D_00166568);
@@ -145,15 +146,15 @@ void SoundTest(void) {
     PRINT(0x30011, D_00166568);
     mSdGetStatus(0x7F, &status);
     PRINT(0x180009, D_00166588, status.sound);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x18000A, D_00166598, status.unk8);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x18000A, D_00166598, status.unk8);
     PRINT(0x18000B, D_001665A8, status.a);
     PRINT(0x18000C, D_001665B8, status.b);
     PRINT(0x18000D, D_001665C8, status.c);
     PRINT(0x18000E, D_001665D8, status.d);
     mSdGetStatus(0x7E, &status);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x180010, D_00166588, status.sound);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x180010, D_00166588, status.sound);
     PRINT(0x180011, D_00166598, status.unk8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x180012, D_001665A8, status.a);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x180012, D_001665A8, status.a);
     PRINT(0x180013, D_001665B8, status.b);
     PRINT(0x180014, D_001665C8, status.c);
     PRINT(0x180015, D_001665D8, status.d);

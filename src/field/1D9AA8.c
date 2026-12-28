@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -29,7 +30,7 @@ typedef struct Chr {
 f32 VuVecDot(Vec4 *, Vec4 *);
 f32 func_00214870(f32);
 
-#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
+#define SQRT(x) sqrtf(x)
 
 /* Sets a character's velocity towards a place, at most n a frame. */
 s32 ChrTenantMoveToward(Chr *c, f32 *tgt, s32 n, s32 k) {

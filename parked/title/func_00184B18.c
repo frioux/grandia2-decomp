@@ -1,5 +1,6 @@
 /* Parked: score 680. The mask of the cleared flag is kept in a register in the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s16 id;
@@ -36,8 +37,8 @@ s32 func_00184B18(s32 id, s32 loop) {
                 } else {
                     e->unk6 = 0;
                     e->flags &= ~1;
-                    if ((*(s32 (**)(s32, s32 *))0x10222C)(e->handle, status) != -3) {
-                        (*(void (**)(s32))0x102240)(e->handle);
+                    if ((*(s32 (**)(s32, s32 *))sdGetStatusSlot)(e->handle, status) != -3) {
+                        sdStop(e->handle);
                     }
                 }
                 return 1;

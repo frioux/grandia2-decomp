@@ -1,3 +1,4 @@
+#include "btl_slots.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -8,20 +9,6 @@ typedef signed long s64;
 typedef unsigned long u64;
 typedef float f32;
 typedef int s128;
-extern u8 D_00100490[];
-extern u8 D_001004E4[];
-extern u8 D_001004E8[];
-extern u8 D_001004EC[];
-extern u8 D_001004F0[];
-extern u8 D_001004F4[];
-extern u8 D_001004F8[];
-extern u8 D_001004FC[];
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_00100A14[];
-extern u8 D_00100AA4[];
 extern u8 D_00108314[];
 void func_011C3E20(s32 a0, s32 a1)
 {
@@ -96,11 +83,11 @@ void func_011C3E20(s32 a0, s32 a1)
       u8 pad[0x40];
       s32 v;
     } *) v20)->v;
-    (*((s32 (**)(u32, s32)) D_0010097C))(0xffffffff, 0x1800);
-    (*((s32 (**)(s32)) D_00100594))(0x810);
+    njSetConstantAttr(0xffffffff, 0x1800);
+    njControl3D(0x810);
     v34 = (v38 = (v3C = 1.0f));
-    (*((s32 (**)(s32, s32)) D_00100588))(0, 8);
-    (*((s32 (**)(s32, s32)) D_00100588))(1, 6);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     v40 = 1.0f - (((struct 
     {
       u8 pad[0x30];
@@ -260,7 +247,7 @@ void func_011C3E20(s32 a0, s32 a1)
           f32 v;
         } *) v20)->v;
       }
-      (*((s32 (**)(s32)) D_00100980))((u8 *) (&v30));
+      njSetConstantMaterial((u8 *) (&v30));
       v10 = ((struct 
       {
         u8 pad[0x8];
@@ -288,7 +275,7 @@ void func_011C3E20(s32 a0, s32 a1)
         u8 pad[0x28];
         f32 v;
       } *) (*((s32 *) D_00108314)))->v;
-      (*((s32 (**)(s32)) D_00100AA4))((u8 *) (&v10));
+      njUnitVector((u8 *) (&v10));
       v4C = ((struct 
       {
         u8 pad[0x2c];
@@ -298,11 +285,11 @@ void func_011C3E20(s32 a0, s32 a1)
         u8 pad[0x20];
         f32 v;
       } *) v8)->v;
-      (*((s32 (**)(s32)) D_001004E8))(3);
-      (*((s32 (**)(s32, s32)) D_001004FC))(1, 0);
-      (*((s32 (**)(s32, s32)) D_001004FC))(2, 1);
-      (*((s32 (**)(s32, s32)) D_001004FC))(3, 1);
-      (*((s32 (**)(s32, f32, f32, f32)) D_001004F4))(2, ((struct 
+      func_00257580(3);
+      njCnkSetEasyMultiLightSwitch(1, 0);
+      njCnkSetEasyMultiLightSwitch(2, 1);
+      njCnkSetEasyMultiLightSwitch(3, 1);
+      func_00257740(2, ((struct 
       {
         u8 pad[0x8];
         f32 v;
@@ -315,7 +302,7 @@ void func_011C3E20(s32 a0, s32 a1)
         u8 pad[0x10];
         f32 v;
       } *) v8)->v + (v18 * 4096.0f));
-      (*((s32 (**)(s32, f32, f32, f32)) D_001004F4))(3, ((struct 
+      func_00257740(3, ((struct 
       {
         u8 pad[0x8];
         f32 v;
@@ -328,24 +315,24 @@ void func_011C3E20(s32 a0, s32 a1)
         u8 pad[0x10];
         f32 v;
       } *) v8)->v - (v18 * 4096.0f));
-      (*((s32 (**)(s32, f32, f32, f32)) D_001004EC))(2, v4C, v4C, v4C);
-      (*((s32 (**)(s32, f32, f32, f32)) D_001004EC))(3, v4C, v4C, v4C);
-      (*((s32 (**)(s32, f32, f32)) D_001004F8))(2, 8192.0f, 8192.0f);
-      (*((s32 (**)(s32, f32, f32)) D_001004F8))(3, 8192.0f, 8192.0f);
-      (*((s32 (**)(f32, f32, f32)) D_001004E4))(0.5f, 0.5f, 0.5f);
-      (*((s32 (**)(void)) D_001004F0))();
-      (*((s32 (**)(s32)) D_00100A14))(((struct 
+      njCnkSetEasyMultiLightColor(2, v4C, v4C, v4C);
+      njCnkSetEasyMultiLightColor(3, v4C, v4C, v4C);
+      func_002577A8(2, 8192.0f, 8192.0f);
+      func_002577A8(3, 8192.0f, 8192.0f);
+      njCnkSetEasyMultiAmbient(0.5f, 0.5f, 0.5f);
+      njCnkSetEasyMultiLightMatrices();
+      njSetTexture(((struct 
       {
         u8 pad[0xc];
         s32 v;
       } *) a1)->v);
-      (*((s32 (**)(s32)) D_00100490))(v8);
-      (*((s32 (**)(s32)) D_00100A14))(((struct 
+      njCnkEasyMultiDrawObject(v8);
+      njSetTexture(((struct 
       {
         u8 pad[0x14];
         s32 v;
       } *) a1)->v);
-      (*((s32 (**)(s32)) D_00100490))(vC);
+      njCnkEasyMultiDrawObject(vC);
       v40 = v40 + v48;
       v44 = v44 - 2e+02f;
     }

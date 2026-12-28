@@ -1,11 +1,12 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 func_00179BA8(void);
 extern void func_00178E28(void);
 extern void func_00179ED8(void);
 
 void func_00185168(void) {
-    (*(void (**)(void))0x100384)();
+    func_00255330();
 }
 
 s32 func_00185190(char *name) {
@@ -16,7 +17,7 @@ s32 func_00185190(char *name) {
         if (func_00179BA8() == 1) {
             func_00178E28();
         }
-        result = (*(s32 (**)(char *))0x100300)(name);
+        result = func_00254CD0(name);
         switch (result) {
         case 0:
             return 0;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 unk0;
@@ -22,7 +23,7 @@ extern S249860 *D_00249860;
 extern s16 D_0023B394;
 
 void func_0022C9F0(void) {
-    S22C9F0Info *info = (*(S22C9F0Info *(**)(s32))0x101614)(0);
+    S22C9F0Info *info = (*(S22C9F0Info *(**)(s32))func_0025EAD0Slot)(0);
 
     if ((gFieldPad->unk10 & 4) && D_00249860->unk0 < 65535.0f) {
         D_0023B394 = 6;
@@ -64,7 +65,7 @@ void func_0022CAC8(void) {
     }
     if (D_00249876 <= 0) {
         D_00249876 = (s32)func_0022DD60(60.0f) + 90;
-        r = (*(s32 (**)(void))0x101970)() * (1.0f / 32768.0f);
+        r = syRand() * (1.0f / 32768.0f);
         if (r < 0.2) {
             D_00249874 = 0;
         } else if (r < 0.5) {

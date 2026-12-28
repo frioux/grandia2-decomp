@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Chunk {
     u32 tag;
@@ -29,7 +30,7 @@ void func_002000E0(Data *d) {
 
     c = d->chunks;
     end = c + d->count;
-    len = (*(u8 *(**)(s32))0x1017A8)(0x400);
+    len = (*(u8 *(**)(s32))memAllocSlot)(0x400);
     {
         u8 *p = len + 0xFF;
 
@@ -82,5 +83,5 @@ void func_002000E0(Data *d) {
             }
         }
     }
-    (*(void (**)(void *))0x101798)(len);
+    memFree(len);
 }

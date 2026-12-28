@@ -1,5 +1,6 @@
 /* Parked: score 800, same size. An item throw state machine; float registers of the cast rate, store order of the motion reset. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0;
@@ -124,9 +125,7 @@ extern void SoundSetVolume(s32, s32, s32);
 extern void *func_0010F410(s32);
 extern void BattleFree(void *);
 
-#define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
-#define ANGLE(x, z) ((s32)((double)ATAN2(x, z) * 65536.0 / 6.283185307179586))
-#define Random (*(s32 (**)(void))0x101970)
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames;
@@ -262,7 +261,7 @@ void func_00154CE8(Actor *actor) {
             if (D_00164AD8[actor->index] > 0) {
                 Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
                 if (skill->keep < 100) {
-                    if (Random() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
+                    if (syRand() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
                         D_00164F50.counts[actor->item]++;
                     }
                 }

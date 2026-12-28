@@ -2,6 +2,7 @@
  * two flag tests are merged or ordered differently, and register and store
  * order in the set-up and the second picture. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -194,16 +195,16 @@ void func_001A0548(void) {
     do {
     }
     while (0);
-    (*((s32 (**)(s32)) 0x100A68))(0);
-    (*((void (**)(s32, s32)) 0x100588))(0, 8);
-    (*((void (**)(s32, s32)) 0x100588))(1, 6);
+    njTextureFilterMode(0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     draw.quad.unkC = 0;
     draw.quad.scaleY = 1.0f;
     draw.quad.texture = D_002397C8;
     draw.quad.icons = icons.icon;
     draw.quad.scaleX = 1.0f;
     draw.quad.unk0 = 0;
-    (*((s32 (**)(u8 *)) 0x100A14))(D_002397C8);
+    (*((s32 (**)(u8 *)) njSetTextureSlot))(D_002397C8);
     draw.quad.verts = v;
     draw.quad.colors = colors;
     draw.quad.uvs = uvs;
@@ -244,7 +245,7 @@ void func_001A0548(void) {
             draw.pos.x = v[0].x;
             draw.pos.y = v[0].y;
             icons.icon[0].frame = frame;
-            (*((s32 (**)(Point *, s32, s32, f32)) 0x100614))(&draw.pos, 0, 0x20, -1.2f);
+            (*((s32 (**)(Point *, s32, s32, f32)) njDrawSprite2DSlot))(&draw.pos, 0, 0x20, -1.2f);
             draw.pos.x = v[0].x + 504.0f;
             v[1].x = (v[2].x = (draw.pos.x + 32.0f) - 1.0f);
             v[0].x = draw.pos.x;
@@ -255,7 +256,7 @@ void func_001A0548(void) {
             } else {
                 icons.icon[1].frame = frame + 6;
             }
-            (*((s32 (**)(Point *, s32, s32, f32)) 0x100614))(&draw.pos, 1, 0x20, -1.2f);
+            (*((s32 (**)(Point *, s32, s32, f32)) njDrawSprite2DSlot))(&draw.pos, 1, 0x20, -1.2f);
         }
     }
 }

@@ -1,6 +1,7 @@
 /* score 8109 - compiling draft, structure and types not yet matched */
 #pragma nosched
 #include "common.h"
+#include "slots.h"
 
 extern s64 D_00245310;
 extern s64 D_00245318;
@@ -48,7 +49,7 @@ void func_002290D8(u8 *arg0, u8 *arg1) {
         temp_f25 = (f32) (*(s32 *)((u8 *)(arg0) + 8));
         temp_f12_2 = (*(f32 *)((u8 *)(arg0) + 0x20));
         temp_f24_2 = (*(f32 *)((u8 *)(arg0) + 0x1C));
-        temp_f22 = temp_f23 + (temp_f24 * (*(f32 (**)(f32))0x10192C)(var_f0 * temp_f25));
+        temp_f22 = temp_f23 + (temp_f24 * cosf(var_f0 * temp_f25));
         temp_f23_2 = (*(f32 *)((u8 *)(arg0) + 0x18));
         if (temp_f12_2 == 0.0f) {
             var_f0_2 = 0.0f;
@@ -57,7 +58,7 @@ void func_002290D8(u8 *arg0, u8 *arg1) {
         }
         temp_s0 = 0x81E0 << 0x2F;
         temp_s1 = D_00245310;
-        temp_f21 = (*(s32 (**)())0x10192C)(var_f0_2 * temp_f25);
+        temp_f21 = (*(s32 (**)())cosfSlot)(var_f0_2 * temp_f25);
         temp_f20 = (f32) ((s32) (((((((double) (temp_f23_2))) * ((s32) temp_s0))) / ((s32) temp_s1))));
         temp_f12_3 = (*(f32 *)((u8 *)(arg0) + 0x2C));
         temp_f23_3 = (*(f32 *)((u8 *)(arg0) + 0x24));
@@ -70,7 +71,7 @@ void func_002290D8(u8 *arg0, u8 *arg1) {
         }
         temp_s0_2 = 0x81E0 << 0x2F;
         temp_s1_2 = D_00245318;
-        temp_f21_2 = (*(s32 (**)())0x10192C)(var_f0_3 * temp_f25);
+        temp_f21_2 = (*(s32 (**)())cosfSlot)(var_f0_3 * temp_f25);
         temp_f20_2 = (f32) ((s32) (((((((double) (temp_f23_3))) * ((s32) temp_s0_2))) / ((s32) temp_s1_2))));
         func_002327A8(sp, temp_s4, (s32) (temp_f20_2 + ((f32) ((s32) (((((((double) (temp_f24_3))) * ((s32) temp_s0_2))) / ((s32) temp_s1_2)))) * temp_f21_2)));
         var_a1 = (*(s16 *)((u8 *)(arg1) + 0xC));

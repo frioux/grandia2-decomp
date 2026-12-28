@@ -1,5 +1,6 @@
 /* Parked: score 140. A skill that swaps the weapon model; three stores and a load are in another order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -219,9 +220,9 @@ void func_00153228(Actor *actor) {
                 if (actor->unk4C == 2) {
                 if (work->sound >= 0) {
                     Model *model;
-                    (*((void (**)(void *)) 0x100A14))(actor->texture);
+                    (*((void (**)(void *)) njSetTextureSlot))(actor->texture);
                     model = data->model;
-                    (*((void (**)(u32, u8 *, s32, s32)) 0x1008C8))(model->unk4, PackEntry(D_00161874, 1) + 0x20, 0x40000000, 0);
+                    (*((void (**)(u32, u8 *, s32, s32)) func_0025B510Slot))(model->unk4, PackEntry(D_00161874, 1) + 0x20, 0x40000000, 0);
                     do {
                     }
                     while (0);

@@ -1,5 +1,6 @@
 /* Parked: score 24835. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern s32 __fixunssfsi();
 extern s32 D_00161AB8;
@@ -75,9 +76,9 @@ void func_00125100(void) {
     void *var_s0;
     void *var_s0_2;
 
-    (*(s32 (**)())0x100A14)(&D_00161AB8);
-    (*(s32 (**)())0x100A24)(0);
-    (*(void (**)())0x10062C)(1);
+    (*(s32 (**)())njSetTextureSlot)(&D_00161AB8);
+    (*(s32 (**)())njSetTextureNumSlot)(0);
+    (*(void (**)())njDrawTexture3DExStartSlot)(1);
     if (*(f32 *)0x16D760 != 0.0f) {
         (*(f32 *)(sp + 0x28)) = 1.0f;
         (*(f32 *)(sp + 0x40)) = 0.0f;
@@ -98,7 +99,7 @@ void func_00125100(void) {
                 (*(f32 *)(sp + 0x70)) = (*(f32 *)((u8 *)(s32)(var_s3) + 0x80)) - (*(f32 *)((u8 *)(s32)(temp_a1) + 0));
                 (*(f32 *)(sp + 0x74)) = (*(f32 *)((u8 *)(s32)(var_s3) + 0x84)) - (*(f32 *)((u8 *)(s32)(temp_a1) + 4));
                 (*(f32 *)(sp + 0x78)) = (*(f32 *)((u8 *)(s32)(var_s3) + 0x88)) - (*(f32 *)((u8 *)(s32)(temp_a1_2) + 4));
-                (*(void (**)())0x100AA4)((sp + 0x70), temp_a1_2);
+                (*(void (**)())njUnitVectorSlot)((sp + 0x70), temp_a1_2);
                 temp_f3 = *(s32 *)0x16D760;
                 temp_f2 = (((*(f32 *)(sp + 0x70)) - (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C))) * temp_f3) + (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C));
                 temp_f1 = (((*(f32 *)(sp + 0x78)) - (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44))) * temp_f3) + (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44));
@@ -108,12 +109,12 @@ void func_00125100(void) {
                 (*(f32 *)(sp + 0x74)) = temp_f0;
                 (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x18)) = (f32) (-temp_f1 / temp_f0);
                 (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x10)) = (f32) (-temp_f2 / temp_f0);
-                (*(s32 (**)())0x100AA4)((sp + 0x70));
+                (*(s32 (**)())njUnitVectorSlot)((sp + 0x70));
                 if (!((*(f32 *)(sp + 0x74)) <= -0.999f)) {
-                    var_f26 = -(*(f32 (**)())0x100A4C)(1.0f - ((*(f32 *)(sp + 0x74)) * (*(f32 *)(sp + 0x74))));
+                    var_f26 = -(*(f32 (**)())njSqrtSlot)(1.0f - ((*(f32 *)(sp + 0x74)) * (*(f32 *)(sp + 0x74))));
                     temp_f22 = fabsf((*(f32 *)(sp + 0x74)));
                     (*(f32 *)(sp + 0x74)) = 0.0f;
-                    (*(s32 (**)())0x100AA4)((sp + 0x70));
+                    (*(s32 (**)())njUnitVectorSlot)((sp + 0x70));
                     var_f25 = temp_f22 * (*(f32 *)(sp + 0x70));
                     var_f23 = -(*(f32 *)(sp + 0x70));
                     var_f24 = (*(f32 *)(sp + 0x78));
@@ -125,8 +126,8 @@ void func_00125100(void) {
                     var_f26 = 0.0f;
                     var_f24 = 1.0f;
                 }
-                (*(s32 (**)())0x10087C)();
-                (*(void (**)())0x1007E8)(0, D_00164E58);
+                (*(s32 (**)())njPushMatrixExSlot)();
+                (*(void (**)())njMultiMatrixSlot)(0, D_00164E58);
                 if (temp_s0 != 0) {
                     var_s2 += 1;
                     var_s0 = temp_s0 + 0x10;
@@ -168,7 +169,7 @@ void func_00125100(void) {
                             (*(f32 *)(sp + 0x34)) = temp_f1_4;
                             (*(f32 *)(sp + 0x4)) = (*(f32 *)((u8 *)(s32)(var_s0) + 4)) + temp_f6;
                             (*(f32 *)(sp + 0x4C)) = (*(f32 *)((u8 *)(s32)(var_s0) + 4)) - temp_f6;
-                            (*(s32 (**)())0x100628)(sp, 4);
+                            (*(s32 (**)())njDrawTexture3DExSetDataSlot)(sp, 4);
                         }
                         var_s0 += 0x10;
                     } while (var_s0 != 0);
@@ -176,7 +177,7 @@ void func_00125100(void) {
                     var_s2 += 1;
                 }
                 var_s3 += 0x254;
-                (*(s32 (**)())0x10080C)();
+                (*(s32 (**)())njPopMatrixExSlot)();
             } else {
                 var_s2 += 1;
                 var_s3 += 0x254;
@@ -185,11 +186,11 @@ void func_00125100(void) {
         (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x18)) = (f32) (-(*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44)) / (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x40)));
         (*(f32 *)((u8 *)(s32)(D_00164E58) + 0x10)) = (f32) (-(*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C)) / (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x40)));
     } else {
-        (*(s32 (**)())0x10087C)();
-        (*(s32 (**)())0x1007E8)(0, D_00164E58);
+        (*(s32 (**)())njPushMatrixExSlot)();
+        (*(s32 (**)())njMultiMatrixSlot)(0, D_00164E58);
         sp0 = ((s64) ((*(f32 *)((u8 *)(s32)(D_00164B50) + 0x3C))));
         (*(f32 *)(sp + 0x8)) = (*(f32 *)((u8 *)(s32)(D_00164B50) + 0x44));
-        (*(s32 (**)())0x100AA4)(sp);
+        (*(s32 (**)())njUnitVectorSlot)(sp);
         var_f25_2 = 0.0f;
         if ((*(f32 *)(sp + 0x4)) <= -0.999f) {
             var_f22_2 = 1.0f;
@@ -197,10 +198,10 @@ void func_00125100(void) {
             var_f29 = 0.0f;
             var_f27 = 1.0f;
         } else {
-            var_f29 = -(*(s32 (**)())0x100A4C)(1.0f - ((*(f32 *)(sp + 0x4)) * (*(f32 *)(sp + 0x4))));
+            var_f29 = -(*(s32 (**)())njSqrtSlot)(1.0f - ((*(f32 *)(sp + 0x4)) * (*(f32 *)(sp + 0x4))));
             temp_f22_2 = fabsf((*(f32 *)(sp + 0x4)));
             (*(f32 *)(sp + 0x4)) = 0.0f;
-            (*(s32 (**)())0x100AA4)(sp);
+            (*(s32 (**)())njUnitVectorSlot)(sp);
             var_f28 = temp_f22_2 * (*(f32 *)(sp + 0x0));
             var_f25_2 = -(*(f32 *)(sp + 0x0));
             var_f27 = (*(f32 *)(sp + 0x8));
@@ -260,7 +261,7 @@ loop_7:
                     sp44 = temp_f1_7;
                     sp14 = (*(f32 *)((u8 *)(s32)(var_s0_2) + 4)) + temp_f6_2;
                     sp5C = (*(f32 *)((u8 *)(s32)(var_s0_2) + 4)) - temp_f6_2;
-                    (*(s32 (**)())0x100628)((sp + 0x10), 4);
+                    (*(s32 (**)())njDrawTexture3DExSetDataSlot)((sp + 0x10), 4);
                 }
                 var_s0_2 += 0x10;
             } while (var_s0_2 != 0);
@@ -273,7 +274,7 @@ loop_7:
             var_v0 = (*(s32 *)((u8 *)(s32)(var_s3_2) + 0x48));
             goto loop_7;
         }
-        (*(s32 (**)())0x10080C)();
+        (*(s32 (**)())njPopMatrixExSlot)();
     }
-    (*(s32 (**)())0x100624)();
+    (*(s32 (**)())njDrawTexture3DExEndSlot)();
 }

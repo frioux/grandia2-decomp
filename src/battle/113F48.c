@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 void func_00113F48(void) {
 }
@@ -37,7 +38,7 @@ extern void func_00114390(void);
 extern void func_0010E350(s32, s32);
 extern void func_0010E3A8(s16, s32, s32);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 
 /* The debug menu's page of switches. */
 void func_00113F58(void) {
@@ -144,6 +145,6 @@ void func_00113F58(void) {
     PRINT(0x3000E, D_001672B8);
     func_0010E3A8(0xC, 0xE, D_00108040 & 0x800000);
     PRINT(0x3000F, D_001672C8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x30010, D_001672E0);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x30011, D_001672F0);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30010, D_001672E0);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30011, D_001672F0);
 }

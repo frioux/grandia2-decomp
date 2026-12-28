@@ -1,9 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_001081A8[];
 extern u8 D_001082F8[];
 extern u8 D_00108360[];
 extern u8 D_00108368[];
@@ -33,7 +32,7 @@ void func_019A1088(s32 a0) {
         } else {
             vC = (v4 + 1);
             v10 = 0;
-            v18 = (((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f);
+            v18 = (((f32)(syRand())) / 32768.0f);
             v14 = 0;
             while (v14 < 5) {
                 v10 = (v10 + (*(s8 *)vC));
@@ -68,7 +67,7 @@ void func_019A1088(s32 a0) {
         case 1:
         case 2:
         case 10:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 1, M(s8, v14, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 1, M(s8, v14, 0x16));
             break;
         case 3:
         case 4:
@@ -76,7 +75,7 @@ void func_019A1088(s32 a0) {
         case 6:
         case 8:
         default:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, M(s8, v14, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 0, M(s8, v14, 0x16));
             break;
         }
     }

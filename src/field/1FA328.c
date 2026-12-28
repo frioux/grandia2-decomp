@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 s32 func_001FA328(void) {
     return 0;
@@ -53,17 +54,17 @@ s32 FieldFrameTick(void) {
     s32 state;
     Pad *pad;
 
-    (*(s32 (**)(void)) 0x102230)();
+    (*(s32 (**)(void)) sdUpdateSlot)();
     func_00222188();
     func_001A8CB0();
     state = FieldGetState();
-    gFieldPad2 = pad = (*(Pad *(**)(s32)) 0x101614)(6);
+    gFieldPad2 = pad = func_0025EAD0(6);
     func_001FA330();
     if (func_001FA328() == 1) {
         func_001F8288();
     }
     if (func_00207778() != 0) {
-        (*(void (**)(s32, char *)) 0x100818)(0xF000A, STR_002445F8);
+        (*(void (**)(s32, char *)) njPrintCSlot)(0xF000A, STR_002445F8);
         return 0;
     }
     if (D_002397FD == 1) {

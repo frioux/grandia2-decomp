@@ -1,6 +1,7 @@
 /* PARKED at score 1280: the disc walks the picture header with an unfolded
  * pointer (four additions) where this compiles to fixed offsets. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0xC];
@@ -28,10 +29,10 @@ void func_00207AB0(s32 read, s32 sectors, void *buffer);
 s32 func_00207AF8(s32 read);
 void func_001A2048(Menu *menu);
 
-#define FileSectors(f) ((*(s32 (**)(s32))0x100018)(f))
-#define FileClose(f) ((*(void (**)(s32))0x100004)(f))
-#define TextureLoad(t, pixels, format, w, h) ((*(void (**)(Texture *, void *, s32, s32, s32))0x100A18)(t, pixels, format, w, h))
-#define SpriteSet(s, t, id, scale) ((*(void (**)(Sprite *, Texture *, s32, s32))0x100A20)(s, t, id, scale))
+#define FileSectors(f) ((*(s32 (**)(s32))func_00251FD8Slot)(f))
+#define FileClose(f) ((*(void (**)(s32))func_00251F70Slot)(f))
+#define TextureLoad(t, pixels, format, w, h) ((*(void (**)(Texture *, void *, s32, s32, s32))njSetTextureInfoSlot)(t, pixels, format, w, h))
+#define SpriteSet(s, t, id, scale) ((*(void (**)(Sprite *, Texture *, s32, s32))njSetTextureNameSlot)(s, t, id, scale))
 
 void func_001A2110(void) {
     void *buffer[8];
@@ -39,12 +40,12 @@ void func_001A2110(void) {
     s32 i;
     for (i = 0; i < 4; i++) {
         s32 file = func_00207A38(0xA1, i + 2);
-        s32 sectors = (*((s32 (**)(s32)) 0x100018))(file);
+        s32 sectors = (*((s32 (**)(s32)) func_00251FD8Slot))(file);
         buffer[i] = FieldHeapAlloc(sectors << 11);
         func_00207AB0(file, sectors, buffer[i]);
         while (func_00207AF8(file) != 3) {
         }
-        (*((void (**)(s32)) 0x100004))(file);
+        (*((void (**)(s32)) func_00251F70Slot))(file);
         {
             u8 *p = ((u8 *) buffer[i]) + 0x18;
             s32 format;
@@ -56,9 +57,9 @@ void func_001A2110(void) {
             p += 2;
             height = *((s16 *) p);
             p += 2;
-            (*((s32 (**)()) 0x100A18))(&texture[i], p, format | 0x8000, width);
+            (*((s32 (**)()) njSetTextureInfoSlot))(&texture[i], p, format | 0x8000, width);
         }
-        (*((void (**)(Sprite *, Texture *, s32, s32)) 0x100A20))(&D_00239900[i], &texture[i], 0x88000000 + i, 0x40800000);
+        (*((void (**)(Sprite *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_00239900[i], &texture[i], 0x88000000 + i, 0x40800000);
     }
     D_002397C0.entries = D_00239900;
     D_002397C0.count = 4;
@@ -69,12 +70,12 @@ void func_001A2110(void) {
     if ((D_0023A358[0x53E] & 0xF) != 2) {
         for (i = 0; i < 5; i++) {
             s32 file = func_00207A38(0xA1, i + 6);
-            s32 sectors = (*((s32 (**)(s32)) 0x100018))(file);
+            s32 sectors = (*((s32 (**)(s32)) func_00251FD8Slot))(file);
             buffer[i] = FieldHeapAlloc(sectors << 11);
             func_00207AB0(file, sectors, buffer[i]);
             while (func_00207AF8(file) != 3) {
             }
-            (*((void (**)()) 0x100004))(file, texture);
+            (*((void (**)()) func_00251F70Slot))(file, texture);
             {
                 u8 *p = ((u8 *) buffer[i]) + 0x18;
                 s32 format;
@@ -86,9 +87,9 @@ void func_001A2110(void) {
                 p += 2;
                 height = *((s16 *) p);
                 p += 2;
-                (*((void (**)(Texture *, void *, s32, s32, s32)) 0x100A18))(&texture[i], p, format | 0x8000, width, height);
+                (*((void (**)(Texture *, void *, s32, s32, s32)) njSetTextureInfoSlot))(&texture[i], p, format | 0x8000, width, height);
             }
-            (*((void (**)(Sprite *, Texture *, s32, s32)) 0x100A20))(&D_00239A50[i], &texture[i], 0x89000000 + i, 0x40800000);
+            (*((void (**)(Sprite *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_00239A50[i], &texture[i], 0x89000000 + i, 0x40800000);
         }
         D_002397D0.entries = D_00239A50;
         D_002397D0.count = 5;

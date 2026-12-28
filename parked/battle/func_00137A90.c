@@ -1,5 +1,6 @@
 /* Parked: score 615. Draws the rising numbers and their words; a few registers and the order of two stores differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -66,7 +67,7 @@ void func_00137A90(void) {
         if (popup->time >= 0x21) {
             color = (color & 0xFFFFFF) | (((s32) (((64.0f - popup->time) * 0.03125f) * 255.0f)) << 24);
         }
-        (*((void (**)(s32, u32)) 0x1009F4))(0, color);
+        njSetQuadTexture(0, color);
         if (popup->kind & 0x2000) {
             if (popup->time < 0x20) {
                 glyph.width = 1.3f;
@@ -86,7 +87,7 @@ void func_00137A90(void) {
             func_00118B08(&glyph, &D_001684E0[digits[n]], x + popup->push.x, y + popup->push.y, 0.45454545f);
             x += glyph.width * 15.0f;
         }
-        (*((void (**)(u32)) 0x1009F8))(color | 0xFFFF00);
+        (*((void (**)(u32)) njSetQuadTextureColorSlot))(color | 0xFFFF00);
         kind = popup->kind & 0xF;
         if (((u32) (kind - 2)) < 2) {
             func_00118B08(&glyph, &D_001685E0[kind], x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
@@ -123,7 +124,7 @@ void func_00137A90(void) {
                 if (popup->time >= 0x21) {
                     fade = (((s32) (((48.0f - popup->time) * 0.0625f) * 255.0f)) << 24) | 0xFFFFFF;
                 }
-                (*((void (**)(u32)) 0x1009F8))(fade);
+                (*((void (**)(u32)) njSetQuadTextureColorSlot))(fade);
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
                 top = popup->screen.y;

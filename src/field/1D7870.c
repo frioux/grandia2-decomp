@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u16 unk0;
@@ -34,7 +35,7 @@ s32 ChrTenantOpWalkToPoint(void *arg0, Act001D7870 *o, s32 mode, s32 arg3) {
             if (o->motions[o->area]->count == 0) {
                 motion = 1;
             } else {
-                motion = (*(s32 (**)(void))0x101970)() % o->motions[o->area]->count + 1;
+                motion = syRand() % o->motions[o->area]->count + 1;
             }
             break;
         case 8:

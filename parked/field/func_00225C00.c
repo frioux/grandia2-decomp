@@ -1,5 +1,6 @@
 /* score 840 - 1 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 tag;
@@ -82,12 +83,12 @@ void func_00225C00(s32 arg0) {
             if (chunk->tag == 0x4332364C) {
             if (found == index) {
                 data = chunk->data;
-                bank = (*((u8 *(**)(s32)) 0x1017A8))(*((s32 *) data));
-                (*((void (**)(u8 *, u8 *)) 0x103E30))(bank, data + 4);
+                bank = (*((u8 *(**)(s32)) memAllocSlot))(*((s32 *) data));
+                (*((void (**)(u8 *, u8 *)) func_00251D88Slot))(bank, data + 4);
                 D_00249788 = *temp_new;
                 func_00233A88(D_00249788);
                 func_00233D00(bank);
-                (*((void (**)(u8 *)) 0x101798))(bank);
+                (*((void (**)(u8 *)) memFreeSlot))(bank);
                 loaded = 1;
                 break;
             }

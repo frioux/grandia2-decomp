@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern u32 __fixunssfsi(f32);
 
@@ -46,9 +47,9 @@ void func_0012E010(Unit0012E010 *unit) {
     if (D_00165D70[unit->id] <= 0.0f) {
         return;
     }
-        (*(void (**)(s32))0x100884)(1);
-        (*(s32 (**)(void *))0x100A14)(D_00161AD4);
-        (*(void (**)(s32, u32))0x1009F4)(1, 0xFFFFFFFF);
+        njQuadTextureStart(1);
+        njSetTexture(D_00161AD4);
+        njSetQuadTexture(1, 0xFFFFFFFF);
         sprite.unk8 = 0;
         sprite.unkC = 0;
         puff = D_0016EAA8[unit->id];
@@ -56,11 +57,11 @@ void func_0012E010(Unit0012E010 *unit) {
         for (i = 1; i < 8; i++, puff++) {
             if (puff->used != 0) {
                 sprite.width = sprite.height = puff->size + puff->size;
-                (*(void (**)(s32, u32))0x1009F4)(1, (__fixunssfsi(puff->alpha * 4278190080.0f * unit->fade * D_00165D70[unit->id]) & 0xFF000000) | 0xFFFFFF);
+                njSetQuadTexture(1, (__fixunssfsi(puff->alpha * 4278190080.0f * unit->fade * D_00165D70[unit->id]) & 0xFF000000) | 0xFFFFFF);
                 func_001191E8(&sprite, D_00168110 + i * 0x20, unit->x,
-                              top + puff->rise + (*(f32 (**)(s32))0x100A44)((D_00161880 << 10) - i * 0x3000) * 8.0f,
+                              top + puff->rise + njSin((D_00161880 << 10) - i * 0x3000) * 8.0f,
                               unit->z, 0.0f);
             }
         }
-        (*(void (**)(void))0x100880)();
+        njQuadTextureEnd();
 }

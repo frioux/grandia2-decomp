@@ -1,5 +1,6 @@
 /* Parked: score 670. A boss attack's state machine; registers of the loop counters and a few stores differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0;
@@ -116,8 +117,6 @@ extern void VoicePlayStream(s32);
 extern void VoicePlayStored(void);
 extern void PanelSetValue(s32, s32, s32);
 
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames;
@@ -168,8 +167,8 @@ void func_00151608(Actor *actor) {
                     actor->time = 0;
                     actor->step++;
                 case 1:
-                    x = SIN(actor->angle) * 5.0f;
-                    ShakeOffset(actor, x, 0.0f, COS(actor->angle) * 5.0f);
+                    x = njSin(actor->angle) * 5.0f;
+                    ShakeOffset(actor, x, 0.0f, njCos(actor->angle) * 5.0f);
                     if (actor->time >= 7) {
                         actor->step++;
                         actor->time = 0;
@@ -274,7 +273,7 @@ void func_00151608(Actor *actor) {
                         actor->time = 0;
                         actor->step++;
                     case 1:
-                        (*(s32 (**)(s32, u8 *))0x10222C)(0x7D, status);
+                        (*(s32 (**)(s32, u8 *))sdGetStatusSlot)(0x7D, status);
                         if ((u8)(status[0] - 1) < 2) {
                             actor->step++;
                         }
@@ -300,8 +299,8 @@ void func_00151608(Actor *actor) {
                             SoundSetVolume(0x7D, 0, 0xC8);
                         }
                         if (actor->time >= 0xBF) {
-                            (*(void (**)(s32))0x102240)(0x7E);
-                            (*(void (**)(s32))0x102240)(0x7D);
+                            sdStop(0x7E);
+                            sdStop(0x7D);
                             if (D_00161800 == 1) {
                                 D_00161804->unk1E0 = 1;
                             }

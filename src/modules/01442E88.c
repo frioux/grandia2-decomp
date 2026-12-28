@@ -1,14 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00100588[];
-extern u8 D_00100618[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100980[];
 extern u8 D_001082F8[];
 extern u8 D_01445480[];
 extern s32 func_01440888(s32, s32);
@@ -38,17 +34,17 @@ void func_01442E88(s32 a0) {
     f32 v60[4];
     s32 v70;
     v4 = M(s32, a0, 0x14);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
-    (*(s32 (**)(void))D_0010066C)();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+    njFogDisable();
     if (0.0f < M(f32, v4, 0x30c)) {
         v28 = (v4 + 208);
         v2C = D_01445480;
         v24 = 0;
         v10[3] = v20 = M(f32, v4, 0x30c);
         *(Block12 *)((u8 *)v10) = M(Block12, v4, 0x300);
-        (*(s32 (**)(s32, s32, s32))D_00100618)(((u8 *)v10), (((M(s32, a0, 0xc)) >> 1) & 15), 50);
-        (*(s32 (**)(s32, s32, s32))D_00100618)(((u8 *)v10), ((((M(s32, a0, 0xc)) >> 1) + 8) & 15), 50);
+        njDrawSprite3D(((u8 *)v10), (((M(s32, a0, 0xc)) >> 1) & 15), 50);
+        njDrawSprite3D(((u8 *)v10), ((((M(s32, a0, 0xc)) >> 1) + 8) & 15), 50);
     }
     if (0.0f < M(f32, v4, 0x33c)) {
         func_01441330(v4);
@@ -67,10 +63,10 @@ void func_01442E88(s32 a0) {
         }
         v60[1] = v60[2] = v60[3] = 1.0f;
         v60[0] = (((M(f32, v4, 0x338) + 1.0f) * 0.5f) * M(f32, v4, 0x320));
-        (*(s32 (**)(s32))D_00100980)(((u8 *)v60));
-        (*(s32 (**)(s32, s32, s32))D_00100618)(((u8 *)v30), 16, 50);
+        njSetConstantMaterial(((u8 *)v60));
+        njDrawSprite3D(((u8 *)v30), 16, 50);
         v60[0] = v60[1] = v60[2] = v60[3] = 1.0f;
-        (*(s32 (**)(s32))D_00100980)(((u8 *)v60));
+        njSetConstantMaterial(((u8 *)v60));
     }
     v70 = (v4 + 0x350);
     v50 = 0;
@@ -92,7 +88,7 @@ void func_01442E88(s32 a0) {
         v50 = (v50 + 1);
         v70 = (v70 + 32);
     }
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(void))D_00100670)();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njFogEnable();
 }

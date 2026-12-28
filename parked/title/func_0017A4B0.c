@@ -1,5 +1,6 @@
 /* Parked: score 835. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s16 state;
@@ -29,7 +30,7 @@ s32 func_0017A4B0(s32 port, s32 op, s32 arg) {
     case 1:
         if (arg == 0) {
             card->state = op;
-            if ((*(s32 (**)(s32, void *))0x10023C)(port, card->unk14) == 0) {
+            if ((*(s32 (**)(s32, void *))func_00252AD8Slot)(port, card->unk14) == 0) {
                 card->error = op;
             } else {
                 card->error = 0;
@@ -48,7 +49,7 @@ s32 func_0017A4B0(s32 port, s32 op, s32 arg) {
         break;
     default:
         card->result = arg;
-        (*(s32 (**)(s32, void *))0x10023C)(port, card->unk14);
+        (*(s32 (**)(s32, void *))func_00252AD8Slot)(port, card->unk14);
         break;
     }
     card->unk10 = 0;

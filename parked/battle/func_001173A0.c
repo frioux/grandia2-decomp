@@ -1,6 +1,7 @@
 /* Parked: score 40. The two function addresses at the end are in each
  * other's registers. */
 #include "common.h"
+#include "slots.h"
 #pragma nosched
 
 typedef struct {
@@ -21,10 +22,10 @@ void func_001173A0(void *tex, s32 flags) {
     Surface001173A0 surface;
 
     if (wide) {
-        image = ((void * (*)(s32)) *(s32 *)0x1017A8)(0x8000);
+        image = ((void * (*)(s32)) *(s32 *)memAllocSlot)(0x8000);
         func_0010C048(image, 0x2000, 0);
     } else {
-        image = ((void * (*)(s32)) *(s32 *)0x1017A8)(0x4000);
+        image = ((void * (*)(s32)) *(s32 *)memAllocSlot)(0x4000);
         func_0010C048(image, 0x1000, 0);
     }
     if (wide) {
@@ -37,7 +38,7 @@ void func_001173A0(void *tex, s32 flags) {
     surface.unkC = 0;
     surface.unk10 = 0;
     surface.unk14 = 0;
-    ((void (*)(void *, void *, s32, Surface001173A0 *)) *(s32 *)0x1008C0)(tex, image, 0x40000000, &surface);
-    ((void (*)(void *)) *(s32 *)0x101798)(image);
+    ((void (*)(void *, void *, s32, Surface001173A0 *)) *(s32 *)njReLoadRectangleTexturePartNumSlot)(tex, image, 0x40000000, &surface);
+    ((void (*)(void *)) *(s32 *)memFreeSlot)(image);
     NO_TAIL_CALL();
 }

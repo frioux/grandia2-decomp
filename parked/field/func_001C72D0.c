@@ -2,6 +2,7 @@
  * member's gains, all at once or a step a frame. Same size and shape; a few
  * saved registers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s16 maxHp;
@@ -308,7 +309,7 @@ void func_001C72D0(s32 all) {
             m->mp = 999;
             g->mp = 0;
         }
-        (*(void (**)(void *, void *, s32))0x1019A0)(&copy, m, sizeof(Member));
+        memcpy(&copy, m, sizeof(Member));
         func_001C9288(&copy, 0, 0, 0, 3);
         if (m->hp > copy.maxHp) {
             m->hp = copy.maxHp;

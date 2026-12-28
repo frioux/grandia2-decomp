@@ -1,5 +1,6 @@
 /* score 2900 - 2 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -49,7 +50,7 @@ void func_002212E0(S2212E0 *wipe) {
     x -= cx;
     y -= cy;
     verts = D_0023A3D4;
-    (*(void (**)(s32))0x100A64)(1);
+    (*(void (**)(s32))njTextureClampSlot)(1);
     q = 1.0f / wipe->depth;
     s = 0.0f;
     for (i = 0; i < 2; i++) {
@@ -80,11 +81,11 @@ void func_002212E0(S2212E0 *wipe) {
         v++;
     }
     if (func_002220D8() != 0) {
-        (*(void (**)(void))0x10066C)();
+        njFogDisable();
     }
-    (*(void (**)(S2212E0Vert *, s32, s32, s32))0x10061C)(verts, 4, wipe->texture, 0);
+    (*(void (**)(S2212E0Vert *, s32, s32, s32))njDrawTextureSlot)(verts, 4, wipe->texture, 0);
     if (func_002220D8() != 0) {
-        (*(void (**)(void))0x100670)();
+        njFogEnable();
     }
-    (*(void (**)(s32))0x100A64)(0);
+    (*(void (**)(s32))njTextureClampSlot)(0);
 }

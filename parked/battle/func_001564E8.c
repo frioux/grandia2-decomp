@@ -1,6 +1,7 @@
 /* Parked: score 360. The disc zeroes frame and frame2 with swc1 and leaves the slot of
  * the branch after the conversion empty; ours uses sw zero. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x, y, z;
@@ -94,7 +95,7 @@ s32 func_001564E8(Object *object) {
         object->position = object->home;
         return 0;
     }
-    object->mp -= (s32)(*(f32 (**)(f32))0x10193C)(move->cost * D_00166028[object->actor] + 0.001f);
+    object->mp -= (s32)floorf(move->cost * D_00166028[object->actor] + 0.001f);
     if (object->mp < 0) {
         object->mp = 0;
     } else if (object->maxMp < object->mp) {

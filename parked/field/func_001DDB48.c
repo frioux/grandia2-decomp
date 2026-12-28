@@ -1,5 +1,6 @@
 /* score 30. The offset of the list is added at another place. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct VuVec4 {
     f32 x;
@@ -42,7 +43,7 @@ s32 func_001DDB48(VuVec4 *pos, VuVec4 *v) {
     s32 i, n;
     s32 unused[8]; /* the frame has room for it */
 
-    (*(f32 (**)(f32))0x101994)(v->x * v->x + v->y * v->y + v->z * v->z);
+    sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (18000.0f < ABS(pos->x) || 18000.0f < ABS(pos->y) || 18000.0f < ABS(pos->z)) {
         v->x = 0.0f - from.x;
         v->y = 0.0f - from.y;

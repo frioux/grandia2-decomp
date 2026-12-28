@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s16 D_0023AF1C;
 extern f32 D_0023AF38;
@@ -11,14 +12,14 @@ void func_0021A890(s32 arg0, s32 arg1) {
     s32 flags = D_0023AF1C;
 
     if (flags & 8) {
-        (*(void (**)(void))0x10080C)();
+        njPopMatrixEx();
     }
     if (flags & 0x20) {
         if (func_002220D8() != 0) {
-            (*(void (**)(void))0x100670)();
+            njFogEnable();
         }
         if (arg1 != 0) {
-            (*(void (**)(f32, f32, f32))0x10334C)(D_0023AF38 * D_0023AF40, D_0023AF38 * D_0023AF44, D_0023AF38 * D_0023AF48);
+            njCnkSetGaMultiAmbient(D_0023AF38 * D_0023AF40, D_0023AF38 * D_0023AF44, D_0023AF38 * D_0023AF48);
         }
     }
 }
@@ -42,7 +43,7 @@ void func_0021A940(void *obj, s32 keep) {
         }
     }
     if (flags & 4) {
-        (*(void (**)(s32))0x103358)(0);
+        func_0025DD50(0);
     }
     if (flags & 0x300) {
         D_0023AF19 = (((flags >> 8) & 3) - 1) << 1;
@@ -50,31 +51,31 @@ void func_0021A940(void *obj, s32 keep) {
     if (flags & 0x20) {
         switch (D_0023AF19 >> 1) {
         case 0:
-            (*(void (**)(f32, f32))0x1004E0)(0.0f, 1.0f);
-            (*(void (**)(f32, f32, f32))0x1004DC)(1.0f, 1.0f, 1.0f);
+            njCnkSetEasyLightIntensity(0.0f, 1.0f);
+            func_00257528(1.0f, 1.0f, 1.0f);
             break;
         case 1:
-            (*(void (**)(f32, f32, f32))0x10050C)(0.0f, 0.0f, 0.0f);
-            (*(void (**)(f32, f32))0x100514)(0.0f, 1.0f);
-            (*(void (**)(f32, f32, f32))0x100510)(1.0f, 1.0f, 1.0f);
+            func_002578F0(0.0f, 0.0f, 0.0f);
+            func_00257930(0.0f, 1.0f);
+            func_00257910(1.0f, 1.0f, 1.0f);
             break;
         case 2:
-            (*(void (**)(f32, f32, f32))0x10334C)(1.0f, 1.0f, 1.0f);
-            (*(void (**)(s32, s32))0x10338C)(0, 0);
-            (*(void (**)(s32, s32))0x1033B8)(0, 0);
+            njCnkSetGaMultiAmbient(1.0f, 1.0f, 1.0f);
+            func_0025E048(0, 0);
+            func_0025E0C8(0, 0);
             break;
         }
         D_0023AF19 &= 6;
-        (*(void (**)(void))0x10066C)();
+        njFogDisable();
         D_0023AFE8 = 0;
     } else if (flags & 0x40) {
         if (keep != 0) {
-            (*(void (**)(s32, s32))0x10338C)(0, 0);
-            (*(void (**)(s32, s32))0x1033B8)(0, 0);
+            func_0025E048(0, 0);
+            func_0025E0C8(0, 0);
             D_0023AF19 = 4;
         } else {
-            (*(void (**)(f32, f32))0x1004E0)(0.0f, D_0023AF38);
-            (*(void (**)(f32, f32, f32))0x1004DC)(D_0023AF40, D_0023AF44, D_0023AF48);
+            njCnkSetEasyLightIntensity(0.0f, D_0023AF38);
+            func_00257528(D_0023AF40, D_0023AF44, D_0023AF48);
             D_0023AF19 = 0;
         }
         D_0023AFE8 = 0;

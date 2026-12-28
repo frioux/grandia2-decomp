@@ -1,5 +1,6 @@
 /* score 1935. The frame is 32 bytes short; the count of points is bumped earlier on the disc. */
 #include "common.h"
+#include "slots.h"
 
 extern f32 *mapSplineSecondDeriv[3];
 extern f32 *mapSplineStepLengths;
@@ -45,7 +46,7 @@ s32 MapPathSplineResample(f32 **in, f32 **out, s32 n) {
         v[0] = in[0][j + 1] - in[0][j];
         v[1] = in[1][j + 1] - in[1][j];
         v[2] = in[2][j + 1] - in[2][j];
-        v[0] = (*((f32 (**)(f32)) 0x101994))(((v[0] * v[0]) + (v[1] * v[1])) + (v[2] * v[2]));
+        v[0] = sqrtf(((v[0] * v[0]) + (v[1] * v[1])) + (v[2] * v[2]));
         if (step < v[0]) {
             step = v[0];
         }

@@ -1,5 +1,6 @@
 // Parked: score 1180.
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x0, y0, x1, y1, x2, y2, x3, y3;
@@ -43,7 +44,7 @@ s32 func_0017D650(void) {
     Quad *q;
     s32 lines;
 
-    (*(void (**)(void *, s32, s32))0x10199C)(text, 0, 0x30);
+    (*(void (**)(void *, s32, s32))memsetSlot)(text, 0, 0x30);
     lines = EvtMsgGetLine(D_00182890, text);
     if (lines != 0) {
         draw.image = D_0017FC40;

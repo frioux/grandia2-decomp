@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 mode;
@@ -23,7 +24,7 @@ extern f32 func_00125A78(void);
 extern void CameraStart(s32, s32, s32, s32);
 
 void func_001259E8(void) {
-    (*(void (**)(s32 *))0x10070C)(D_00165738);
+    njInitCamera(D_00165738);
     D_00165738[7] = 0x2000;
     D_001656E8.unk0 = 0;
     D_001656E8.unk3C = 0x2000;

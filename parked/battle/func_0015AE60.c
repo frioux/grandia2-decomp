@@ -1,5 +1,6 @@
 /* Parked: score 2186. 32 bytes short: the disc keeps more constants in saved registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 unk0[0x14];
@@ -59,7 +60,7 @@ s32 func_0015AE60(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        score[i] += ((s32 (*)(void))*(s32 *)0x101970)() * 0.000030517578f * 0.5f;
+        score[i] += ((s32 (*)(void))*(s32 *)syRandSlot)() * 0.000030517578f * 0.5f;
     }
     best = 2.0f;
     pick = 4;

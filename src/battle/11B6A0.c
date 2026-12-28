@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -81,12 +82,12 @@ void func_0011B7E0(void) {
         func_00148CB8();
         break;
     }
-    (*(void (**)(s32))0x100594)(0x2500);
+    njControl3D(0x2500);
     func_00125100();
     for (i = 11, unit = D_00161B18; i >= 0; i--, unit++) {
         if (unit->state >= 2) {
             func_0011B338(unit);
         }
     }
-    (*(void (**)(s32))0x100594)(0x100);
+    njControl3D(0x100);
 }

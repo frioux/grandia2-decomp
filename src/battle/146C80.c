@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     s32 character;
@@ -42,7 +43,7 @@ s32 func_00146C80(void) {
         func_00145708();
         if (D_00170430 == 0) {
             D_0017042C++;
-            (*(void (**)(void *))0x101798)(D_00161878);
+            memFree(D_00161878);
             D_00161878 = 0;
             func_00108AB8();
             return 1;

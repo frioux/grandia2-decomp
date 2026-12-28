@@ -1,5 +1,6 @@
 /* Parked: score 333. The handle counter and the position copy are scheduled differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -134,8 +135,8 @@ s32 SePlay(s32 sound, f32 *position) {
             }
             while (0);
             request.unkC = 0;
-            if (((s32 (**)(void *)) 0x102238)[0](&request) != 0) {
-                ((s32 (**)(s32)) 0x102240)[0](D_0016CB38);
+            if (sdPlay(&request) != 0) {
+                ((s32 (**)(s32)) sdStopSlot)[0](D_0016CB38);
             }
         } else {
             at.sound = sound;
@@ -149,8 +150,8 @@ s32 SePlay(s32 sound, f32 *position) {
             }
             while (0);
             at.position[2] = position[2];
-            if (((s32 (**)()) 0x10223C)[0]() != 0) {
-                ((s32 (**)(s32)) 0x102240)[0](D_0016CB38);
+            if (((s32 (**)()) sdPlayAt_3Slot)[0]() != 0) {
+                ((s32 (**)(s32)) sdStopSlot)[0](D_0016CB38);
             }
         }
         volume.volume = 0xFF;
@@ -158,6 +159,6 @@ s32 SePlay(s32 sound, f32 *position) {
     }
     while (0);
     volume.time = 0;
-    ((s32 (**)(void *)) 0x10221C)[0](&volume);
+    sdSetVolume(&volume);
     return D_0016CB38;
 }

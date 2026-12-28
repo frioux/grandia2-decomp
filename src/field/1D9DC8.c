@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -34,7 +35,7 @@ s32 func_001D9DC8(Mover *o, f32 *tgt, s32 n, s32 k) {
     d.z = tgt[2] - o->model->pos[2];
     d.w = 0.0f;
     inv = func_00214870(VuVecDot(&d, &d));
-    len = (*(f32 (**)(f32))0x101994)(VuVecDot(&d, &d));
+    len = sqrtf(VuVecDot(&d, &d));
     if ((f32)n < len) {
         o->speed = n;
         o->vel[0] = d.x * inv * n * k;

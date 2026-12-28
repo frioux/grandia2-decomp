@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -50,9 +51,7 @@ extern s32 func_0010BAF0(s32, s32 *);
 extern void UtilWorldToScreen(s32, s32 *, Point *);
 extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
 
-#define SetColor (*(void (**)(s32, u32))0x1009F4)
-#define DrawQuad (*(void (**)(Quad *, f32))0x100600)
-#define Sin (*(f32 (**)(s32))0x100A44)
+#define DrawQuad (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)
 
 /* Draws each unit's health bar and the number floating off it. */
 void func_00136FA8(void) {
@@ -65,7 +64,7 @@ void func_00136FA8(void) {
     Actor *actors;
     for (i = 0; i < 12; i++, gauge++) {
         if (((gauge->amount >= 0) && (D_00161B18[i].alpha > 0.0f)) && (D_00161B18[i].flags & 1)) {
-            SetColor(0, (((s32) (D_00161B18[i].alpha * 255.0f)) << 24) | 0xFFFFFF);
+            njSetQuadTexture(0, (((s32) (D_00161B18[i].alpha * 255.0f)) << 24) | 0xFFFFFF);
             actors = D_00161B18;
             UtilWorldToScreen(0, UnitPartPosition(i, 1), &screen);
             screen.x -= 41.0f;
@@ -105,7 +104,7 @@ void func_00136FA8(void) {
                 glyph.unk8 = 0;
                 glyph.unkC = 0;
                 glyph.width = ((rest * rest) * 4.0f) + 1.0f;
-                glyph.height = gauge->pop * (Sin(gauge->time << 12) + 1.0f);
+                glyph.height = gauge->pop * (njSin(gauge->time << 12) + 1.0f);
                 n = func_0010BAF0(gauge->amount, digits);
                 x = screen.x - ((((8 - n) * 16.0f) * glyph.width) * 0.5f);
                 for (; n < 8; n++) {

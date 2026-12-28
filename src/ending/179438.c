@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 active;
@@ -88,11 +89,11 @@ void func_001794A0(Flash1794A0 *f) {
             p->v[3].q = q;
             p->v[3].color = color;
             if (alpha == 0xFF) {
-                (*((s32 (**)(Vertex1794A0 *, s32, s32)) 0x1005E4))(v, 4, 0);
+                (*((s32 (**)(Vertex1794A0 *, s32, s32)) njDrawPolygonSlot))(v, 4, 0);
             } else {
-                (*((void (**)(s32, s32)) 0x100588))(0, 8);
-                (*((void (**)(s32, s32)) 0x100588))(1, 6);
-                (*((s32 (**)(Vertex1794A0 *, s32, s32)) 0x1005E4))(v, 4, 1);
+                njColorBlendingMode(0, 8);
+                njColorBlendingMode(1, 6);
+                (*((s32 (**)(Vertex1794A0 *, s32, s32)) njDrawPolygonSlot))(v, 4, 1);
             }
         }
     }

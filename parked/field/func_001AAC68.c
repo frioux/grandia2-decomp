@@ -1,5 +1,6 @@
 /* PARKED at score 7125: which address halves and locals get saved registers differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -75,14 +76,14 @@ void func_001AAC68(void) {
     f32 time;
     f32 fade;
     u8 open;
-    (*((void (**)(s32)) 0x100A68))(0);
-    (*((void (**)(s32, s32)) 0x100588))(0, 8);
-    (*((void (**)(s32, s32)) 0x100588))(1, 6);
+    (*((void (**)(s32)) njTextureFilterModeSlot))(0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     func_001F7510();
     func_00221FF0();
     func_00222518(&time, &fade);
     if (func_002220D8() != 0) {
-        (*((void (**)(void)) 0x10066C))();
+        njFogDisable();
     }
     open = gFieldMenuOpen;
     if (open == 1) {
@@ -93,13 +94,13 @@ void func_001AAC68(void) {
             D_00246810 = 0;
         }
         if (func_002220D8() != 0) {
-            (*((void (**)(void)) 0x100670))();
+            njFogEnable();
         }
     } else
         if (open == 3) {
         if (fade == 1.0f) {
             if (func_001A1CC8() != 0) {
-                (*((void (**)(s32, s32)) 0x100684))(D_00239890, 0x200);
+                func_002590A8(D_00239890, 0x200);
                 func_001A3E50(0);
                 gFieldMenuOpen = 0;
                 D_002397EC = 0xFFFF;
@@ -113,7 +114,7 @@ void func_001AAC68(void) {
             func_001B8AF0();
         }
         if (func_002220D8() != 0) {
-            (*((void (**)(void)) 0x100670))();
+            njFogEnable();
         }
     } else {
         if (((open != 1) && (D_00236CC0 != 0xFFFF)) && (ScriptVarRead(0, 0x11C) != 0)) {
@@ -293,7 +294,7 @@ void func_001AAC68(void) {
                     func_001B6778();
                     func_001B8AF0();
                     if (func_002220D8() != 0) {
-                        (*((void (**)(void)) 0x100670))();
+                        njFogEnable();
                     }
                 }
             }

@@ -1,5 +1,6 @@
 /* Parked: score 10392. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
 extern s32 __divdf3(s32, s64);
 extern s32 __extendsfdf2(f32);
@@ -70,9 +71,9 @@ s32 BtlPathAvoidHeading(void *arg0, void *arg1, s32 arg2, f32 fparg0) {
     u8 temp_v0_3;
     var_s6 = 0x14;
     temp_f0 = (*((f32 *) (((u8 *) arg1) + 0))) - (*((f32 *) (((u8 *) arg0) + 0x80)));
-    sp34 = __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*((f32 (**)()) 0x10190C))((*((f32 *) (((u8 *) arg1) + 0))) - (*((f32 *) (((u8 *) arg0) + 0x80))), (*((f32 *) (((u8 *) arg1) + 8))) - (*((f32 *) (((u8 *) arg0) + 0x88))))), 0x81E0 << 0x2F), D_00167BD0)) & 0xFFFF;
+    sp34 = __fixdfsi(__divdf3(__muldf3(__extendsfdf2((*((f32 (**)()) atan2fSlot))((*((f32 *) (((u8 *) arg1) + 0))) - (*((f32 *) (((u8 *) arg0) + 0x80))), (*((f32 *) (((u8 *) arg1) + 8))) - (*((f32 *) (((u8 *) arg0) + 0x88))))), 0x81E0 << 0x2F), D_00167BD0)) & 0xFFFF;
     temp_f12 = (*((f32 *) (((u8 *) arg1) + 8))) - (*((f32 *) (((u8 *) arg0) + 0x88)));
-    if ((*((f32 (**)()) 0x100A4C))((temp_f0 * temp_f0) + (temp_f12 * temp_f12)) <= fparg0) {
+    if ((*((f32 (**)()) njSqrtSlot))((temp_f0 * temp_f0) + (temp_f12 * temp_f12)) <= fparg0) {
         return sp34 + 0x40000;
     }
     var_a0 = sp;
@@ -107,7 +108,7 @@ s32 BtlPathAvoidHeading(void *arg0, void *arg1, s32 arg2, f32 fparg0) {
             temp_f0_2 = (*((f32 *) (((u8 *) var_s3) + 0x80))) - (*((f32 *) (((u8 *) sp) + 0x28)));
             temp_f12_2 = (*((f32 *) (((u8 *) var_s3) + 0x88))) - (*((f32 *) (((u8 *) sp) + 0x2C)));
             temp_f2 = *((f32 *) (((u8 *) var_s3) + 0x70));
-            if ((*((s32 (**)()) 0x100A4C))((temp_f0_2 * temp_f0_2) + (temp_f12_2 * temp_f12_2)) <= (temp_f2 + (*((f32 *) (((u8 *) sp) + 0x30))))) {
+            if ((*((s32 (**)()) njSqrtSlot))((temp_f0_2 * temp_f0_2) + (temp_f12_2 * temp_f12_2)) <= (temp_f2 + (*((f32 *) (((u8 *) sp) + 0x30))))) {
                 *var_s2 = 2;
             }
             sp60 = *((f32 *) (((u8 *) var_s3) + 0x80));
@@ -120,16 +121,16 @@ s32 BtlPathAvoidHeading(void *arg0, void *arg1, s32 arg2, f32 fparg0) {
                 if ((temp_v0 > 0) && (temp_v0 < 4)) {
                 temp_f0_3 = (*((s32 *) (sp + 0x58))) - (*((f32 *) (((u8 *) arg1) + 0)));
                 temp_f12_3 = (*((s32 *) (sp + 0x5C))) - (*((f32 *) (((u8 *) arg1) + 8)));
-                if ((*((s32 (**)()) 0x100A4C))((temp_f0_3 * temp_f0_3) + (temp_f12_3 * temp_f12_3)) <= fparg0) {
+                if ((*((s32 (**)()) njSqrtSlot))((temp_f0_3 * temp_f0_3) + (temp_f12_3 * temp_f12_3)) <= fparg0) {
                     *var_s2 = 0;
                 } else {
                     temp_f0_4 = (*((s32 *) (sp + 0x58))) - (*((f32 *) (((u8 *) sp) + 0x28)));
                     temp_f12_4 = (*((s32 *) (sp + 0x5C))) - (*((f32 *) (((u8 *) sp) + 0x2C)));
-                    if ((*((s32 (**)()) 0x100A4C))((temp_f0_4 * temp_f0_4) + (temp_f12_4 * temp_f12_4)) < var_f20) {
+                    if ((*((s32 (**)()) njSqrtSlot))((temp_f0_4 * temp_f0_4) + (temp_f12_4 * temp_f12_4)) < var_f20) {
                         var_s6 = var_s1_3;
                         temp_f0_5 = (*((s32 *) (sp + 0x58))) - (*((f32 *) (((u8 *) sp) + 0x28)));
                         temp_f12_5 = (*((s32 *) (sp + 0x5C))) - (*((f32 *) (((u8 *) sp) + 0x2C)));
-                        var_f20 = (*((s32 (**)()) 0x100A4C))((temp_f0_5 * temp_f0_5) + (temp_f12_5 * temp_f12_5));
+                        var_f20 = (*((s32 (**)()) njSqrtSlot))((temp_f0_5 * temp_f0_5) + (temp_f12_5 * temp_f12_5));
                     }
                 }
             }
@@ -188,7 +189,7 @@ s32 BtlPathAvoidHeading(void *arg0, void *arg1, s32 arg2, f32 fparg0) {
     } else {
         temp_f0_6 = *((f32 *) (((u8 *) arg0) + 0x80));
         temp_f12_6 = *((f32 *) (((u8 *) arg0) + 0x88));
-        if (((*((s32 (**)()) 0x100A4C))(*((f32 *) (&temp_a0)), (temp_f0_6 * temp_f0_6) + (temp_f12_6 * temp_f12_6)) + (*((f32 *) (((u8 *) arg0) + 0x70)))) > 810.0f) {
+        if (((*((s32 (**)()) njSqrtSlot))(*((f32 *) (&temp_a0)), (temp_f0_6 * temp_f0_6) + (temp_f12_6 * temp_f12_6)) + (*((f32 *) (((u8 *) arg0) + 0x70)))) > 810.0f) {
             temp_a0_2 = *((s32 *) (((u8 *) sp) + 0x3C));
             temp_v1_2 = *((s32 *) (((u8 *) sp) + 0x38));
             temp_v0_4 = *((s32 *) (((u8 *) sp) + 0x34));

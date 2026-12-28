@@ -1,5 +1,6 @@
 /* PARKED at score 1095: register allocation and instruction order differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 *points;
@@ -34,7 +35,7 @@ void func_0018BA20(Circle *circle) {
     f32 radius;
     f32 height;
     long step = 0x2000;
-    void (**draw)(Lines *, s32, s32) = (void (**)(Lines *, s32, s32))0x1005D8;
+    void (**draw)(Lines *, s32, s32) = (void (**)(Lines *, s32, s32))njDrawLine3DSlot;
     s32 angle = 0;
     s16 i;
 

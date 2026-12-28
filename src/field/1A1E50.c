@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma nosched
 
 /* A loaded file's slot: `buffer` is set while it holds one. */
@@ -17,7 +18,7 @@ extern s32 D_00239890;
 
 s32 FieldGetState(void);
 
-#define fileFree (*(s32 (**)(FileSlot **))0x1008AC)
+#define fileFree (*(s32 (**)(FileSlot **))njReleaseTextureSlot)
 
 #define FREE(slot)                              \
     if (slot->buffer != 0) {                    \
@@ -48,6 +49,6 @@ void func_001A1E50(s32 mask) {
         FREE(D_002397C8)
     }
     if (FieldGetState() == 2) {
-        (*(void (**)(s32, s32))0x100684)(D_00239890, 0x200);
+        func_002590A8(D_00239890, 0x200);
     }
 }

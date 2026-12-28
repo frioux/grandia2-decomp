@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s8 D_002372B8; /* step */
 extern s32 D_00246840[9];
@@ -12,7 +13,6 @@ void *func_00208210(s32 request);
 s32 func_002081C8(s32 request);
 s32 func_00208BF0(void *buffer);
 
-#define memCopy (*(void (**)(void *, void *, s32))0x1007A8)
 
 /* Loads the nine parts of file 0xA4; returns 1 when done. */
 s32 func_001A1658(void) {
@@ -36,7 +36,7 @@ s32 func_001A1658(void) {
             s32 sectors = func_00208238(request);
             void *data = func_00208210(request);
 
-            memCopy(dest, data, sectors << 11);
+            njMemCopy(dest, data, sectors << 11);
             func_00208BF0(data);
             func_002081C8(request);
             D_002372B8++;

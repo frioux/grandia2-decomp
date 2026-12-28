@@ -1,5 +1,6 @@
 /* Parked: score 2925, same size. The command menu input; real C, registers of the choice and menu pointer differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x10];
@@ -107,7 +108,6 @@ extern s32 func_00143570(void);
 extern s32 func_0014DBA0(s32);
 extern void func_0015A8C0(Actor *);
 
-#define Random (*(s32 (**)(void))0x101970)
 
 void func_0013A110(void) {
     Actor *actor;
@@ -274,7 +274,7 @@ void func_0013A110(void) {
                 case 4:
                     func_0011A2C8(D_001703A0->actor, 0x84);
                     if (D_001703A0->actor->data->kind == 3) {
-                        D_001656D0[0] += (f32)Random() * (1.0f / 32768.0f) * 3.0f + 2.0f;
+                        D_001656D0[0] += (f32)syRand() * (1.0f / 32768.0f) * 3.0f + 2.0f;
                     }
                     func_00139E18(0);
                     break;
@@ -386,7 +386,7 @@ void func_0013A110(void) {
                 func_0011A2C8(D_001703A0->actor, 0x86);
             }
             if (D_001703A0->actor->data->kind == 3) {
-                D_001656D0[0] += (f32)Random() * (1.0f / 32768.0f) * 2.0f + 1.0f;
+                D_001656D0[0] += (f32)syRand() * (1.0f / 32768.0f) * 2.0f + 1.0f;
             }
             func_00139E18(0);
         }

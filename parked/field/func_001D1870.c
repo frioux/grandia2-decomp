@@ -1,5 +1,6 @@
 /* Score 730: right length; registers, operands or order differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -61,7 +62,7 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
     if (!(flags & 4)) {
         turned = 0;
     }
-    (*((void (**)()) 0x10087C))(at);
+    (*((void (**)()) njPushMatrixExSlot))(at);
     x = box->x;
     y = box->y;
     z = box->z;
@@ -104,7 +105,7 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
             c[2] = z;
             c[3] = 1.0f;
             v[3] = 0;
-            (*((void (**)()) 0x100A98))(0, flags);
+            (*((void (**)()) njUnitMatrixSlot))(0, flags);
             func_00214658(c);
             func_00214698(box->rot);
             func_002148A8(v, v);
@@ -141,6 +142,6 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
         D_00246D7C = -nz;
         D_00246D80 = box->size[i >> 1];
     }
-    (*((void (**)(void)) 0x10080C))();
+    njPopMatrixEx();
     return r;
 }

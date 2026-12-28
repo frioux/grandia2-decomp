@@ -1,5 +1,6 @@
 /* score 780 - register choice for the two display flags and block placement */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u16 *type;
@@ -51,7 +52,7 @@ void func_0021A5E8(S21A5E8 *obj) {
                     D_0023AF19 = 4;
                     keep = 1;
                     D_0023AF18 = 2;
-                    (*((void (**)(s32)) 0x103358))(1);
+                    func_0025DD50(1);
                 }
             } else {
                 D_0023AF19 = 0;
@@ -59,8 +60,8 @@ void func_0021A5E8(S21A5E8 *obj) {
         }
         while (0);
     } else {
-        (*((void (**)(f32, f32)) 0x1004E0))(0.0f, D_0023AF6C + D_0023AF38);
-        (*((void (**)(f32, f32, f32)) 0x1004DC))(D_0023AF70, D_0023AF74, D_0023AF78);
+        njCnkSetEasyLightIntensity(0.0f, D_0023AF6C + D_0023AF38);
+        func_00257528(D_0023AF70, D_0023AF74, D_0023AF78);
         D_0023AF1C = 0;
         D_0023AF19 = 0;
     }

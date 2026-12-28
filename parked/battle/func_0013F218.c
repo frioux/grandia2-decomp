@@ -1,5 +1,6 @@
 /* Parked: score 1965. The command target chooser; a few registers and the last state stores differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x78];
@@ -90,8 +91,8 @@ extern s32 TextWidth(char *, s32);
 extern void func_0013EE38(void);
 extern void func_0014A520(Member *, Sheet *, s32);
 
-#define RELEASE (*(void (**)(void *))0x1008AC)
-#define SHOW (*(void (**)(void *))0x100A14)
+#define RELEASE (*(void (**)(void *))njReleaseTextureSlot)
+#define SHOW (*(void (**)(void *))njSetTextureSlot)
 
 #define GIVE_BACK(slot)                                       \
     {                                                         \

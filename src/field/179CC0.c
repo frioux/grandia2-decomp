@@ -1,5 +1,6 @@
 #pragma oldas
 #include "common.h"
+#include "slots.h"
 extern s32 D_00236460;
 extern s8 D_00239808;
 extern s8 D_0023980E;
@@ -12,7 +13,7 @@ void func_00179CC0(void) {
     }
     do {
     } while (0);
-    (*(void (**)(u16))0x100830)(D_0023980E);
+    njPrintSize(D_0023980E);
     if (D_00239808 == 1) {
         func_0017E898();
     }

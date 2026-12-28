@@ -1,9 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108064[];
-extern u8 D_00108140[];
 extern s32 func_014C13C8(s32, s32);
 extern s32 func_014C1540(s32, s32);
 
@@ -23,11 +22,11 @@ void func_014C10E8(s32 a0, s32 a1) {
             M(s32, v8, 0x14) = ((M(s32, v8, 0x14)) - 12);
             M(s32, v8, 0x18) = ((M(s32, v8, 0x18)) - 4);
             if (!((M(s32, a1, 0x4) || !(M(s32, a1, 0x30))) || (M(s32, v8, 0x8) != M(s32, v8, 0x1c)))) {
-                (*(s32 (**)(s32, s32))D_00108140)(0x5aa, ((*(s32 *)v8) + 128));
+                SePlayHeld(0x5aa, ((*(s32 *)v8) + 128));
                 (((struct { u8 pad[92]; struct { s32 a; u8 p[28]; } e[1]; } *)a1)->e[func_014C13C8(a0, a1)].a)++;
             }
             if (M(s32, v8, 0x8) == 76) {
-                (*(s32 (**)(s32, s32, s32))D_00108064)(M(s32, a0, 0x18), *(s32 *)v8, M(s32, *(s32 *)v8, 0xa8));
+                func_0011CE28(M(s32, a0, 0x18), *(s32 *)v8, M(s32, *(s32 *)v8, 0xa8));
             }
             if (M(s32, v8, 0x8) == 112) {
                 M(s32, a1, 0x44)--;

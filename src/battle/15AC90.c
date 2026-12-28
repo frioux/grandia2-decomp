@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 unk0[0x14];
@@ -52,7 +53,7 @@ s32 func_0015AC90(s32 mask) {
     for (i = 0, actor = D_00161B18; i < 4; i++, actor++) {
         if (((actor->state != 0) && (actor->status & mask)) && (covered[i] == 0)) {
             count++;
-            if ((((f32) (*((s32 (**)(void)) 0x101970))()) * 0.000030517578125f) <= (1.0f / count)) {
+            if ((((f32) syRand()) * 0.000030517578125f) <= (1.0f / count)) {
                 pick = i;
             }
         }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_map.h"
+#include "slots.h"
 
 extern s32 D_0023952C;
 extern s32 D_00239524;
@@ -50,7 +51,7 @@ s32 func_001FF1C0(void) {
             if (packed->magic == PACKED_MAGIC) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldHeapAlloc(sectors << 11);
-                (*(s32 (**)(void *, void *))0x103E30)(buffer, packed->data);
+                func_00251D88(buffer, packed->data);
                 FieldHeapFree(packed);
             }
             D_00239508 = buffer;
@@ -73,7 +74,7 @@ s32 func_001FF1C0(void) {
             if (packed->magic == PACKED_MAGIC) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldHeapAlloc(sectors << 11);
-                (*(s32 (**)(void *, void *))0x103E30)(buffer, packed->data);
+                func_00251D88(buffer, packed->data);
                 FieldHeapFree(packed);
             }
             D_00239500 = buffer;

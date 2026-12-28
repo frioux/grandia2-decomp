@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0[2];
@@ -76,7 +77,7 @@ extern char D_001671A8[];
 extern char D_001671C0[];
 extern void func_0010E350(s32, s32);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 
 /* The debug menu's page for a unit's attacks. */
 void func_001136B0(void) {
@@ -215,12 +216,12 @@ void func_001136B0(void) {
     PRINT(0x17000F, D_00167158, attack->unk33);
     PRINT(0x170010, D_00167168, attack->unk3A);
     PRINT(0x170011, D_00167178, attack->unk35);
-    ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170012, D_00167188);
-    ((void (*)(s32, s32, s32)) *(s32 *)0x100814)(0x1E0012, attack->flags, 8);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170012, D_00167188);
+    ((void (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1E0012, attack->flags, 8);
     if (D_00161B18[D_00164B30 + 4].count > 0) {
-        ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x10008, D_00167190, D_00164B30 + 4, D_00161B18[D_00164B30 + 4].sheet->name);
+        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_00167190, D_00164B30 + 4, D_00161B18[D_00164B30 + 4].sheet->name);
     } else {
-        ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x10008, D_001671A8, D_00164B30 + 4);
+        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_001671A8, D_00164B30 + 4);
     }
     PRINT(0x30009, D_001671C0, D_00164B28 + 1);
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s8 used;
@@ -29,7 +30,7 @@ s32 func_0017CE20(void) {
 
     for (i = 0; i < D_0017FBC0.slotCount; i++) {
         if (D_0017FBC0.slots[i].used != 0) {
-            if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) != -3 && (s8)status.unk1 == 4) {
+            if ((*(s32 (**)(s32, SoundStatus *))sdGetStatusSlot)(i, &status) != -3 && (s8)status.unk1 == 4) {
                 return D_0017FBC0.slots[i].sound;
             }
         }
@@ -42,7 +43,7 @@ s32 func_0017CEE0(void) {
 
     for (i = 0; i < D_0017FBC0.slotCount; i++) {
         if (D_0017FBC0.slots[i].used != 0) {
-            if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) != -3 && (s8)status.unk1 == 4) {
+            if ((*(s32 (**)(s32, SoundStatus *))sdGetStatusSlot)(i, &status) != -3 && (s8)status.unk1 == 4) {
                 return i;
             }
         }

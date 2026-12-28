@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 fade;
@@ -43,5 +44,5 @@ void IpGaugeUpdate(void) {
             return;
         }
     }
-    s->width = (1.0f - (*(f32 (**)(s32))0x100A44)(n << 10)) * 128.0f;
+    s->width = (1.0f - njSin(n << 10)) * 128.0f;
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void func_001A1E50(s32);
 extern void func_001A2628();
@@ -133,7 +134,7 @@ s32 FieldBattleTransitionTick(void) {
         }
     } else {
         if (D_00239480 == 0) {
-            (*(void (**)(void)) 0x1019CC)();
+            func_0025FB98();
             D_0023947C = 1;
             D_00239480++;
             return 0;

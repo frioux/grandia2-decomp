@@ -1,5 +1,6 @@
 /* Parked: score 125. The battle frame loop; one wait loop keeps its pointer in another register. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0[2];
@@ -84,7 +85,7 @@ extern void func_0010AC08(void);
  * passed, then draws, then handles leaving and pausing. Returns -1 once the
  * battle is over. */
 s32 func_00109038(void) {
-    ((void (*)(void)) *(s32 *)0x102230)();
+    ((void (*)(void)) *(s32 *)sdUpdateSlot)();
     if (D_00161894 != 0) {
         func_00114ED8();
     }
@@ -97,8 +98,8 @@ s32 func_00109038(void) {
     } else {
         D_0016C320 = 1.0f;
     }
-    D_00161808[0] = *((Pad * (*)(s32)) *(s32 *)0x103E24)(1);
-    D_00161808[1] = *((Pad * (*)(s32)) *(s32 *)0x101614)(6);
+    D_00161808[0] = *((Pad * (*)(s32)) *(s32 *)func_002510F8Slot)(1);
+    D_00161808[1] = *((Pad * (*)(s32)) *(s32 *)func_0025EAD0Slot)(6);
     while (D_0016C320 > 0.0f) {
         func_00126A10();
         func_00123750();
@@ -143,29 +144,29 @@ s32 func_00109038(void) {
     }
     D_0016C31C = 0;
     {
-        Pad *pad = ((Pad * (*)(s32)) *(s32 *)0x103E24)(1);
+        Pad *pad = ((Pad * (*)(s32)) *(s32 *)func_002510F8Slot)(1);
 
         D_00161808[0].pressed = pad->pressed;
         D_00161808[0].released = pad->released;
-        pad = ((Pad * (*)(s32)) *(s32 *)0x101614)(6);
+        pad = ((Pad * (*)(s32)) *(s32 *)func_0025EAD0Slot)(6);
         D_00161808[1].pressed = pad->pressed;
         D_00161808[1].released = pad->released;
     }
-    ((void (*)(void)) *(s32 *)0x100670)();
-    ((void (*)(s32)) *(s32 *)0x100A68)(1);
+    ((void (*)(void)) *(s32 *)njFogEnableSlot)();
+    ((void (*)(s32)) *(s32 *)njTextureFilterModeSlot)(1);
     func_0011B7E0();
     func_00130E40();
     func_0015E210();
     func_0012BA08();
     func_0012CA30();
     func_001324E8();
-    ((void (*)(void)) *(s32 *)0x10066C)();
+    ((void (*)(void)) *(s32 *)njFogDisableSlot)();
     func_001204C0();
     func_001207F8();
     func_0012BD50();
     EnvFlareDraw();
     func_001159E0();
-    ((void (*)(s32)) *(s32 *)0x100A68)(0);
+    ((void (*)(s32)) *(s32 *)njTextureFilterModeSlot)(0);
     func_0013B598();
     func_0013DDA0();
     BtlHudDraw();
@@ -181,19 +182,19 @@ s32 func_00109038(void) {
     }
     if (D_00161884 != 0 || ((D_00164F50[0x53D] & 0x80) && (D_00161808[1].held & 0x30000) == 0x30000 && (D_00161808[1].pressed & 8))) {
         if (D_00161800 == 1) {
-            ((void (*)(void *)) *(s32 *)0x100004)(D_00161870);
+            ((void (*)(void *)) *(s32 *)func_00251F70Slot)(D_00161870);
             func_00108FA8();
             return -1;
         }
-        ((void (*)(s32)) *(s32 *)0x102240)(0x7E);
-        ((void (*)(void *)) *(s32 *)0x100004)(D_00161870);
+        ((void (*)(s32)) *(s32 *)sdStopSlot)(0x7E);
+        ((void (*)(void *)) *(s32 *)func_00251F70Slot)(D_00161870);
         func_00114E50();
-        ((void (*)(void)) *(s32 *)0x1008B0)();
+        ((void (*)(void)) *(s32 *)njReleaseTextureAllSlot)();
         func_0010F3B0();
-        ((void (*)(void)) *(s32 *)0x101480)();
-        ((void (*)(s32)) *(s32 *)0x101498)(3);
-        ((void (*)(s32, s32, s32)) *(s32 *)0x100714)(0, 0, 0);
-        ((void (*)(s32)) *(s32 *)0x100830)(0xE);
+        ((void (*)(void)) *(s32 *)func_0025E270Slot)();
+        ((void (*)(s32)) *(s32 *)func_0025E2A0Slot)(3);
+        ((void (*)(s32, s32, s32)) *(s32 *)func_00259598Slot)(0, 0, 0);
+        ((void (*)(s32)) *(s32 *)njPrintSizeSlot)(0xE);
         func_00108AF0();
         {
             s32 result = -1;
@@ -242,7 +243,7 @@ s32 func_00109038(void) {
             }
     }
     if (D_00108040 & 0x20000) {
-        return ((s32 (*)(void)) *(s32 *)0x101440)();
+        return ((s32 (*)(void)) *(s32 *)func_0025E1F0_2Slot)();
     }
     return 0;
 }

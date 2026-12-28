@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x10];
@@ -11,8 +12,8 @@ void func_001BEDE0(void) {
     s32 end;
     s32 start;
 
-    (*(void (**)(Clock *))0x1017D4)(&now);
-    (*(void (**)(Clock *, s32 *))0x1017C8)(&now, &end);
-    (*(void (**)(Clock *, s32 *))0x1017C8)(&D_0023A3C8, &start);
+    (*(void (**)(Clock *))func_0025F480Slot)(&now);
+    func_0025F300(&now, &end);
+    func_0025F300(&D_0023A3C8, &start);
     D_00246AC4 = end - start;
 }

@@ -1,5 +1,6 @@
 /* Score 5150: register allocation and the order of the float work. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -80,7 +81,7 @@ void func_001D4518(Obj1D4518 *o) {
     }
     x = o->vel[0];
     z = o->vel[2];
-    slide = (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+    slide = sqrtf((x * x) + (z * z));
     v = o->vel;
     if (o->flags & 4) {
         if ((o->floor != 0) && (slide < 0.01f)) {
@@ -95,7 +96,7 @@ void func_001D4518(Obj1D4518 *o) {
     x = *(v++);
     y = v[0];
     z = v[1];
-    len = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    len = sqrtf(((x * x) + (y * y)) + (z * z));
     if (!(len < 0.01f)) {
         touch = (o->flags >> 10) & 3;
         if (!(o->flags & 0x10)) {
@@ -136,13 +137,13 @@ void func_001D4518(Obj1D4518 *o) {
     to->pos[0] = next[0];
     to->pos[1] = next[1];
     to->pos[2] = next[2];
-    o->speed = (*((f32 (**)(f32)) 0x101994))(((x * x) + (y * y)) + (z * z));
+    o->speed = sqrtf(((x * x) + (y * y)) + (z * z));
     do {
     }
     while (0);
     if (!(o->flags & 0x40)) {
         m->bits |= 0xC00;
-        len = (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z));
+        len = sqrtf((x * x) + (z * z));
         if (o->unkA & 2) {
             func_001D3998(m, 4);
         } else
@@ -160,7 +161,7 @@ void func_001D4518(Obj1D4518 *o) {
     }
     if (o->flags & 0x80) {
         len = (x * x) + (z * z);
-        if (!((*((f32 (**)(f32)) 0x101994))(len) < 0.1f)) {
+        if (!(sqrtf(len) < 0.1f)) {
             inv = func_00214870(len);
             z *= inv;
             x *= inv;
@@ -171,9 +172,9 @@ void func_001D4518(Obj1D4518 *o) {
                 z = -1.0f;
             }
             if (0.0f < x) {
-                heading = -((s32) (((*((f32 (**)(f32)) 0x101904))(-z) * 65536.0) / 6.283184));
+                heading = -((s32) ((acosf(-z) * 65536.0) / 6.283184));
             } else {
-                heading = ((*((f32 (**)(f32)) 0x101904))(-z) * 65536.0) / 6.283184;
+                heading = (acosf(-z) * 65536.0) / 6.283184;
             }
             o->heading = heading;
         }
@@ -185,7 +186,7 @@ void func_001D4518(Obj1D4518 *o) {
     o->model->angle = (o->heading - 0x8000) & 0xFFFF;
     func_001D39B0(m, touch);
     if ((o->floor != 0) && (o->script == 0)) {
-        if (0.5f < (*((f32 (**)(f32)) 0x101994))((x * x) + (z * z))) {
+        if (0.5f < sqrtf((x * x) + (z * z))) {
             o->vel[0] *= 0.5f;
             o->vel[2] *= 0.5f;
         } else {

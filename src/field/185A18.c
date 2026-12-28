@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_debug.h"
+#include "slots.h"
 
 f32 func_00214870(f32 x);
 
@@ -16,8 +17,8 @@ void func_00185A18(f32 *in, f32 *out) {
 
     z *= scale;
     x *= scale;
-    (*(f32 (**)(f32))0x101994)(lengthSq);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(lengthSq);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -120,27 +121,27 @@ void DebugMotionPage(void) {
         }
     }
     count = func_0019C2F8();
-    DebugPuts(0x20003, STR_0023DDF8);
-    DebugPrintf(0xF0003, STR_0023DE08, count);
-    DebugPuts((D_00236B54 + 4) | 0x10000, STR_0023DE18);
-    DebugPuts(0x20004, STR_0023DE20);
-    DebugPuts(0xC0004, D_00236B40[D_00236B48]);
-    DebugPuts(0x20005, STR_0023DE30);
+    njPrintC(0x20003, STR_0023DDF8);
+    njPrint(0xF0003, STR_0023DE08, count);
+    njPrintC((D_00236B54 + 4) | 0x10000, STR_0023DE18);
+    njPrintC(0x20004, STR_0023DE20);
+    njPrintC(0xC0004, D_00236B40[D_00236B48]);
+    njPrintC(0x20005, STR_0023DE30);
     for (i = 0; i < 4 && Listed(D_00236B50 + i, count); i++) {
         s32 line = i * 5 + 7;
 
         motion = func_0019C2C0(D_00236B50 + i);
         if (motion != NULL) {
-            (*(void (**)(s16, s32 *))0x10222C)(motion->id, D_2465F0);
-            DebugPrintf(line | 0x20000, STR_0023DE40, D_00236B50 + i);
-            DebugPrintf(line | 0xA0000, STR_0023DE50, motion->frame);
-            DebugPrintf(line | 0x140000, STR_0023DE60, motion->unk2);
-            DebugPrintf(line | 0x220000, STR_0023DE70, motion->id);
-            DebugPrintf((line + 1) | 0x20000, STR_0023DE80, motion->position[0], motion->position[1],
+            (*(void (**)(s16, s32 *))sdGetStatusSlot)(motion->id, D_2465F0);
+            njPrint(line | 0x20000, STR_0023DE40, D_00236B50 + i);
+            njPrint(line | 0xA0000, STR_0023DE50, motion->frame);
+            njPrint(line | 0x140000, STR_0023DE60, motion->unk2);
+            njPrint(line | 0x220000, STR_0023DE70, motion->id);
+            njPrint((line + 1) | 0x20000, STR_0023DE80, motion->position[0], motion->position[1],
                         motion->position[2]);
-            DebugPrintf((line + 2) | 0x20000, STR_0023DEA0, motion->rotation[0], motion->rotation[1],
+            njPrint((line + 2) | 0x20000, STR_0023DEA0, motion->rotation[0], motion->rotation[1],
                         motion->rotation[2]);
-            DebugPrintf((line + 3) | 0x20000, STR_0023DEC0, D_2465F0[1]);
+            njPrint((line + 3) | 0x20000, STR_0023DEC0, D_2465F0[1]);
         }
     }
 }

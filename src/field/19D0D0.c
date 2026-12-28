@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sd.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[4];
@@ -18,7 +19,6 @@ extern Table D_00237238;
 
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
 
 void func_0019D0D0(void) {
     s32 i;

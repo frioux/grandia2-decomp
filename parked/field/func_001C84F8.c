@@ -1,5 +1,6 @@
 /* Score 570: right length; registers, operands or order differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 id;
@@ -71,7 +72,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
     }
     if (slot < 0x3D) {
         if ((D_002397EC & 0xF000) != 0x4000) {
-            cost = (s32) (*((f32 (**)(f32)) 0x10193C))((skill->cost * func_001CA070(who, 0)) + 0.001f);
+            cost = (s32) floorf((skill->cost * func_001CA070(who, 0)) + 0.001f);
         } else {
             cost = skill->cost;
         }
@@ -86,7 +87,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
                 use.unk4 = skill->unk1A;
                 use.unk6 = skill->unk30;
                 use.unk7 = skill->unk36;
-                (*((s32 (**)(Stats1C84F8 *, s32, s32)) 0x10199C))(&stats, 0, sizeof(Stats1C84F8));
+                (*((s32 (**)(Stats1C84F8 *, s32, s32)) memsetSlot))(&stats, 0, sizeof(Stats1C84F8));
                 func_001C8E60(member, &stats);
                 book = set->slot[slot].skill;
                 if (book < 5) {
@@ -128,7 +129,7 @@ s32 func_001C84F8(s16 who, s16 book, s16 slot, s32 target) {
         while (0);
     } else {
         if ((D_002397EC & 0xF000) != 0x4000) {
-            cost = (s32) (*((f32 (**)(f32)) 0x10193C))((skill->cost * func_001CA070(who, 1)) + 0.001f);
+            cost = (s32) floorf((skill->cost * func_001CA070(who, 1)) + 0.001f);
         } else {
             cost = skill->cost;
         }

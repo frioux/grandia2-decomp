@@ -1,5 +1,6 @@
 /* Score 620: the constant 5 and the stride 20 are hoisted differently. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -57,7 +58,7 @@ void func_001CF6F8(void) {
             end = place + 5;
             dx = to[0] - from[0];
             dz = to[1] - from[1];
-            step = (*(f32 (**)(f32))0x101994)((dx / 5.0f) * (dx / 5.0f) + (dz / 5.0f) * (dz / 5.0f) + (dz / 5.0f) * (dz / 5.0f));
+            step = sqrtf((dx / 5.0f) * (dx / 5.0f) + (dz / 5.0f) * (dz / 5.0f) + (dz / 5.0f) * (dz / 5.0f));
             for (k = place; k < place + 7; k++) {
                 f32 r = (k - place) / 5.0f;
                 Entry1CF6F8 *e = &trail->entries[k];

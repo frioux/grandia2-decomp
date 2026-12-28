@@ -2,6 +2,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "field_shop.h"
+#include "slots.h"
 
 /* a party member's record, as far as the shop compares it */
 typedef struct {
@@ -20,7 +21,7 @@ typedef struct {
     s32 unk14;
 } MemberSlot;
 
-#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)0x1019A0)
+#define sysMemcpy ((s32 (*)(void *, void *, s32))*(s32 *)memcpySlot)
 
 extern NJS_TEXANIM D_00242870;
 extern NJS_TEXANIM D_002410E0[];

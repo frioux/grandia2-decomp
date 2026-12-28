@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -22,12 +23,12 @@ typedef struct {
 void func_0014FAB8(Object *object) {
     Shape *shape = object->work->shape;
 
-    (*(s32 (**)(void))0x10087C)();
-    (*(s32 (**)(s32, f32, f32, f32))0x100A74)(0, shape->x, shape->y, shape->z);
-    (*(s32 (**)(s32, s32))0x100924)(0, object->angle);
-    (*(void (**)(s32, s32))0x10091C)(0, 0x4000);
-    (*(s32 (**)(void *))0x100478)((u8 *)shape + 0x10);
-    (*(s32 (**)(void))0x10080C)();
+    njPushMatrixEx();
+    (*(s32 (**)(s32, f32, f32, f32))njTranslateSlot)(0, shape->x, shape->y, shape->z);
+    njRotateY(0, object->angle);
+    njRotateX(0, 0x4000);
+    njCnkEasyDrawObject((u8 *)shape + 0x10);
+    (*(s32 (**)(void))njPopMatrixExSlot)();
 }
 
 typedef struct {
@@ -73,7 +74,7 @@ void func_0014FB58(SpriteObject *object) {
     SpriteShape *shape = object->work->shape;
     Sprite *sprite;
     s32 arg;
-    ((s32 (*)(void *)) *(s32 *)0x100A14)(D_001661A8);
+    ((s32 (*)(void *)) *(s32 *)njSetTextureSlot)(D_001661A8);
     sprite = shape->sprite;
     arg = shape->unk4;
     sprite->x = object->x + object->offsetX;
@@ -82,5 +83,5 @@ void func_0014FB58(SpriteObject *object) {
     sprite->unk18 = object->colour[1];
     sprite->z = object->z + object->offsetZ;
     sprite->unk1C = object->colour[2];
-    ((void (*)(Sprite *, s32, f32)) *(s32 *)0x100470)(sprite, arg, object->unk38);
+    ((void (*)(Sprite *, s32, f32)) *(s32 *)njCnkEasyDrawMotionSlot)(sprite, arg, object->unk38);
 }

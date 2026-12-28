@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001006C0[];
 extern u8 D_001082F8[];
 extern u8 D_00108330[];
 extern u8 D_00108334[];
@@ -24,7 +24,7 @@ void func_018C07E8(s32 a0) {
         ((struct { u8 pad[8]; struct { s32 a; } e[1]; } *)(*(s32 *)D_00108330))->e[v4].a = 71;
     }
     if (v4 >= 0) {
-        (*(s32 (**)(s32))D_001006C0)(((*(s32 *)D_00108330) + 64));
+        njGetMatrix(((*(s32 *)D_00108330) + 64));
         *(s32 *)(*(s32 *)D_00108330) = v4;
         M(s32, *(s32 *)D_00108330, 0x4) = func_018C09B8;
     }

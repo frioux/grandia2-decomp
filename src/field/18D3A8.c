@@ -61,5 +61,5 @@ void CamScriptList(void) {
             D_00236C46 = 0;
         }
     }
-    DebugPuts((D_00236C50 + 9) | 0x40000, D_0023F390);
+    njPrintC((D_00236C50 + 9) | 0x40000, D_0023F390);
 }

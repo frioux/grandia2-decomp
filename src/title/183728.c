@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s8 *D_0018C9BC;
 typedef struct {
@@ -41,7 +42,7 @@ void func_00183760(void) {
     for (i = 0; i < D_0018C9B0.slotCount; i++) {
         SoundSlot *slot = &D_0018C9B0.slots[i];
 
-        if ((*(s32 (**)(s32, SoundStatus *))0x10222C)(i, &status) == 0 && status.state == 0 && !(slot->unk1 & 1)) {
+        if ((*(s32 (**)(s32, SoundStatus *))sdGetStatusSlot)(i, &status) == 0 && status.state == 0 && !(slot->unk1 & 1)) {
             slot->used = 0;
             slot->sound = 0;
         }

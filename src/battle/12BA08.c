@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Node12BA08 Node12BA08;
 
@@ -38,25 +39,25 @@ void func_0012BA08(void) {
     Stage12BA08 *stage = &D_0016D8E8;
 
     if (stage->flags & 1) {
-        (*(s32 (**)(void))0x10087C)();
-        (*(void (**)(s32, f32, f32, f32))0x100A74)(0, 0.0f, -5.0f, 0.0f);
+        njPushMatrixEx();
+        njTranslate(0, 0.0f, -5.0f, 0.0f);
         func_001224C8();
-        (*(s32 (**)(void *))0x100A14)(stage->motionA);
+        njSetTexture(stage->motionA);
         func_0012B4E8(stage->model->child, stage->data);
-        (*(s32 (**)(void *))0x100A14)(stage->motionB);
+        njSetTexture(stage->motionB);
         if (stage->root->child->sibling->child != NULL) {
             func_0012B570(stage->root->child->sibling->child, stage->indexB);
         }
         if (stage->root->child->child != NULL) {
             func_0012B768(stage->root->child->child, stage->indexA);
         }
-        (*(void (**)(void))0x10080C)();
+        njPopMatrixEx();
         if (D_00108040 & 0x80000) {
             func_00129240();
         }
         DrawViewSet(0);
         if (D_00165D48 > 0 && (D_0016548D & 0x40)) {
-            (*(s32 (**)(s32, const char *, ...))0x100810)(0x1E0007, D_00167BF8, D_00165D48);
+            (*(s32 (**)(s32, const char *, ...))njPrintSlot)(0x1E0007, D_00167BF8, D_00165D48);
         }
     }
 }

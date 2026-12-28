@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_002395C4;
 extern void func_00204E70(u8, char *);
@@ -15,7 +16,7 @@ extern s32 D_0018BA84;
 
 s32 func_0017B0A0(void) {
     Info info;
-    s32 result = (*(s32 (**)(Info *, s32)) 0x100200)(&info, D_00187B2C);
+    s32 result = func_00252918(&info, D_00187B2C);
 
     if (result == 0) {
         D_0018BA84 = info.size;

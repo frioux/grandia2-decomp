@@ -1,6 +1,7 @@
 /* score 4510. The shape of the code is right; the registers and the order of the
  * first loads differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Fence {
     f32 a[3];
@@ -59,7 +60,7 @@ s32 func_001E0100(f32 *pos, f32 *v, Shape *o, f32 r) {
     dz = b[2] - a[2];
     dx = b[0] - a[0];
     d = (dx * dx) + (dz * dz);
-    len = (*((f32 (**)(f32)) 0x101994))(d);
+    len = sqrtf(d);
     d = func_00214870(d);
     dx *= d;
     dz *= d;

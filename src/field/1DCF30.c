@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -53,7 +54,7 @@ void func_001DCF30(Box *o) {
     Vec4 *src, *dst;
 
     flags = o->flags;
-    (*(void (**)(void))0x10087C)();
+    (*(void (**)(void))njPushMatrixExSlot)();
     m = o->parent;
     x = o->x;
     y = o->y;
@@ -66,7 +67,7 @@ void func_001DCF30(Box *o) {
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    (*(void (**)(s32))0x100A98)(0);
+    njUnitMatrix(0);
     func_00214448(&pos.x);
     if (flags & 4) {
         func_002144A8(o->rx, o->ry, o->rz);
@@ -101,5 +102,5 @@ void func_001DCF30(Box *o) {
     func_001DCDF8(o, 7, 6, 3);
     func_001DCDF8(o, 6, 7, 4);
     func_001DCDF8(o, 5, 4, 7);
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
 }

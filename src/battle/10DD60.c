@@ -1,5 +1,6 @@
 #include "common.h"
+#include "slots.h"
 
 void func_0010DD60(void) {
-    (*(void (**)(void))0x100608)();
+    (*(void (**)(void))func_00258A78Slot)();
 }

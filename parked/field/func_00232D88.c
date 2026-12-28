@@ -1,5 +1,6 @@
 /* score 2075 - 3 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -52,11 +53,11 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
         side[i * 2 + 1].z = top[i].z;
     }
     prim.type = 9;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 8, 2);
+    (*(void (**)(S232BD8 *, s32, s32))njDrawLine3DSlot)(&prim, 8, 2);
     prim.verts = top;
     prim.type = 9;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 8, 2);
+    (*(void (**)(S232BD8 *, s32, s32))njDrawLine3DSlot)(&prim, 8, 2);
     prim.verts = side;
     prim.type = 0x10;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 8, 0);
+    (*(void (**)(S232BD8 *, s32, s32))njDrawLine3DSlot)(&prim, 8, 0);
 }

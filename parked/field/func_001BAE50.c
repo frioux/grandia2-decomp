@@ -1,6 +1,7 @@
 /* Score 1967: 1 instructions shorter than the disc. */
 /* Score about 2200, 4 bytes short: control flow and calls match; the prologue's order and registers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -202,7 +203,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
             sprite.p.x = place->x + 240.0f;
             sprite.p.y = place->y;
             if ((D_002397EC & 0xF000) != 0x4000) {
-                func_001BE7E0((*((f32 (**)(f32)) 0x10193C))((spell->points * func_001CA070(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
+                func_001BE7E0(floorf((spell->points * func_001CA070(member, 0, spell)) + 0.001f), &sprite, -16.0f, 1, 2);
             } else {
                 func_001BE7E0(spell->points, &sprite, -16.0f, 1, 2);
             }

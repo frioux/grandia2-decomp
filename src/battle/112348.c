@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0[2];
@@ -150,8 +151,8 @@ extern char D_00166F70[];
 extern char D_00166F88[];
 extern char D_00166FA0[];
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
-#define BITS ((s32 (*)(s32, s32, s32)) *(s32 *)0x100814)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
+#define BITS ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)
 
 /* Up and down move the cursor over LAST + 1 lines. */
 #define CURSOR(last) \
@@ -288,7 +289,7 @@ void func_00112348(void) {
         PRINT(0x170010, D_00166D38, stats->unk88);
         PRINT(0x170011, D_00166D48, stats->unk8C);
         PRINT(0x170012, D_00166D58, stats->unk90);
-        ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170013, D_00166D68, stats->unk94);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170013, D_00166D68, stats->unk94);
         break;
     }
     case 1: {
@@ -369,9 +370,9 @@ void func_00112348(void) {
         PRINT(0x30012, D_00166DF0, stats->unkD8);
         PRINT(0x30013, D_00166E00, stats->unkDC);
         PRINT(0x17000B, D_00166E10);
-        ((void (*)(s32, s32, s32)) *(s32 *)0x100814)(0x1E000B, stats->unk98, 8);
+        ((void (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1E000B, stats->unk98, 8);
         PRINT(0x17000D, D_00166E18);
-        ((void (*)(s32, s32, s32)) *(s32 *)0x100814)(0x1E000D, stats->unkE0, 8);
+        ((void (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1E000D, stats->unkE0, 8);
         break;
     }
     case 2:
@@ -465,15 +466,15 @@ void func_00112348(void) {
             PRINT(0x17000B, D_00166EB0, stats->unk54);
             PRINT(0x17000C, D_00166EC0, stats->unk6C);
             PRINT(0x17000D, D_00166ED0, stats->unk58);
-            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x17000E, D_00166EC0, stats->unk70);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000E, D_00166EC0, stats->unk70);
             PRINT(0x17000F, D_00166EE0, stats->unk5C);
-            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170010, D_00166EC0, stats->unk74);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170010, D_00166EC0, stats->unk74);
             PRINT(0x170011, D_00166EF0, stats->unk60);
-            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170012, D_00166EC0, stats->unk78);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170012, D_00166EC0, stats->unk78);
             PRINT(0x170013, D_00166F00, stats->unk64);
-            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170014, D_00166EC0, stats->unk7C);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170014, D_00166EC0, stats->unk7C);
             PRINT(0x170015, D_00166F10, stats->unk68);
-            ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x170016, D_00166EC0, stats->unk80);
+            ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170016, D_00166EC0, stats->unk80);
         } else {
             f32 step;
 
@@ -514,14 +515,14 @@ void func_00112348(void) {
             }
             PRINT(0x3000B, D_00166F20, stats->unk12C);
             if (D_00165B2C < 4) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000C, D_00166F30, D_00165B2C, D_00161B18[D_00164B30].unk7C);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F30, D_00165B2C, D_00161B18[D_00164B30].unk7C);
             } else {
-                ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000C, D_00166F40, D_00161B18[D_00164B30].unk7C);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_00166F40, D_00161B18[D_00164B30].unk7C);
             }
             if (D_00165B30 < 5) {
-                ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000D, D_00166F50, D_00165B30, D_00161B18[D_00164B30].unk74);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F50, D_00165B30, D_00161B18[D_00164B30].unk74);
             } else {
-                ((void (*)(s32, const char *, ...)) *(s32 *)0x100810)(0x3000D, D_00166F60, D_00161B18[D_00164B30].unk74);
+                ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_00166F60, D_00161B18[D_00164B30].unk74);
             }
         }
         break;

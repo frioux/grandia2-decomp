@@ -1,22 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100470[];
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_00100624[];
-extern u8 D_00100628[];
-extern u8 D_0010062C[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_00100A14[];
-extern u8 D_00100A24[];
-extern u8 D_00103304[];
-extern u8 D_0010334C[];
-extern u8 D_00103364[];
-extern u8 D_00103370[];
-extern u8 D_001080E8[];
 extern s32 func_01A076E0(f32);
 
 void func_019FB100(s32 a0) {
@@ -58,61 +44,61 @@ void func_019FB100(s32 a0) {
     f32 v90;
     v4 = M(s32, a0, 0x118);
     if (M(s32, v4, 0x394)) {
-        (*(s32 (**)(s32))D_001080E8)(1);
-        (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x20));
+        DrawViewSet(1);
+        njSetTexture(M(s32, v4, 0x20));
         M(f32, M(s32, v4, 0x2c), 0x8) = (M(f32, a0, 0x80) + M(f32, a0, 0x98));
         M(f32, M(s32, v4, 0x2c), 0xc) = (M(f32, a0, 0x84) + M(f32, a0, 0x9c));
         M(f32, M(s32, v4, 0x2c), 0x10) = (M(f32, a0, 0x88) + M(f32, a0, 0xa0));
         M(s32, M(s32, v4, 0x2c), 0x14) = M(s32, a0, 0xa4);
         M(s32, M(s32, v4, 0x2c), 0x18) = M(s32, a0, 0xa8);
         M(s32, M(s32, v4, 0x2c), 0x1c) = M(s32, a0, 0xac);
-        (*(s32 (**)(s32, s32, f32))D_00100470)(M(s32, v4, 0x2c), M(s32, v4, 0x30), M(f32, a0, 0x38));
+        njCnkEasyDrawMotion(M(s32, v4, 0x2c), M(s32, v4, 0x30), M(f32, a0, 0x38));
     }
     if (M(s32, v4, 0x5c) > 0) {
-        (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x20));
-        (*(s32 (**)(s32))D_001080E8)(1);
+        njSetTexture(M(s32, v4, 0x20));
+        DrawViewSet(1);
         v8 = ((M(s32, a0, 0x118)) + 92);
         M(f32, M(s32, v4, 0x24), 0x8) = M(f32, v8, 0x8);
         M(f32, M(s32, v4, 0x24), 0xc) = M(f32, v8, 0xc);
         M(f32, M(s32, v4, 0x24), 0x10) = M(f32, v8, 0x10);
         M(s32, M(s32, v4, 0x24), 0x18) = M(s32, v8, 0x18);
-        (*(s32 (**)(s32, s32, f32))D_00100470)(M(s32, v4, 0x24), M(s32, v4, 0x28), M(f32, v8, 0x1c));
+        njCnkEasyDrawMotion(M(s32, v4, 0x24), M(s32, v4, 0x28), M(f32, v8, 0x1c));
     }
     v8 = ((M(s32, a0, 0x118)) + 128);
-    (*(s32 (**)(f32, f32, f32))D_0010334C)(1.0f, 1.0f, 1.0f);
-    (*(s32 (**)(s32))D_00103364)(0);
-    (*(s32 (**)(void))D_00103370)();
-    (*(s32 (**)(s32))D_00100594)(0x920);
-    (*(s32 (**)(u32, s32))D_0010097C)(0xffffffff, 0x800);
+    njCnkSetGaMultiAmbient(1.0f, 1.0f, 1.0f);
+    func_0025DD90(0);
+    func_0025DE00();
+    njControl3D(0x920);
+    njSetConstantAttr(0xffffffff, 0x800);
     vC = 0;
     for (; vC < 32; vC = (vC + 1), v8 = (v8 + 24)) {
         if (*(f32 *)v8 <= 0.0f) continue;
         v10 = (*(f32 *)v8 - 1.0f);
         v14 = v18 = v1C = 0.0f;
-        (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
+        njSetConstantMaterial(((u8 *)&v10));
         M(f32, M(s32, v4, 0xc), 0x8) = M(f32, M(s32, v4, 0x10), 0x8) = M(f32, M(s32, v4, 0x18), 0x8) = M(f32, M(s32, v4, 0x1c), 0x8) = M(f32, v8, 0x8);
         M(f32, M(s32, v4, 0xc), 0xc) = M(f32, M(s32, v4, 0x10), 0xc) = M(f32, M(s32, v4, 0x18), 0xc) = M(f32, M(s32, v4, 0x1c), 0xc) = M(f32, v8, 0xc);
         M(f32, M(s32, v4, 0xc), 0x10) = M(f32, M(s32, v4, 0x10), 0x10) = M(f32, M(s32, v4, 0x18), 0x10) = M(f32, M(s32, v4, 0x1c), 0x10) = M(f32, v8, 0x10);
         M(s32, M(s32, v4, 0xc), 0x18) = M(s32, M(s32, v4, 0x10), 0x18) = M(s32, M(s32, v4, 0x18), 0x18) = M(s32, M(s32, v4, 0x1c), 0x18) = M(s32, v8, 0x14);
         M(f32, M(s32, v4, 0xc), 0x20) = M(f32, M(s32, v4, 0xc), 0x24) = M(f32, M(s32, v4, 0xc), 0x28) = M(f32, M(s32, v4, 0x10), 0x20) = M(f32, M(s32, v4, 0x10), 0x24) = M(f32, M(s32, v4, 0x10), 0x28) = M(f32, M(s32, v4, 0x18), 0x20) = M(f32, M(s32, v4, 0x18), 0x24) = M(f32, M(s32, v4, 0x18), 0x28) = M(f32, M(s32, v4, 0x1c), 0x20) = M(f32, M(s32, v4, 0x1c), 0x24) = M(f32, M(s32, v4, 0x1c), 0x28) = M(f32, v8, 0x4);
-        (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x8));
-        (*(s32 (**)(s32))D_00103304)(M(s32, v4, 0xc));
-        (*(s32 (**)(s32))D_00103304)(M(s32, v4, 0x10));
-        (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x14));
-        (*(s32 (**)(s32))D_00103304)(M(s32, v4, 0x18));
-        (*(s32 (**)(s32))D_00103304)(M(s32, v4, 0x1c));
+        njSetTexture(M(s32, v4, 0x8));
+        njCnkGaMultiDrawObject(M(s32, v4, 0xc));
+        njCnkGaMultiDrawObject(M(s32, v4, 0x10));
+        njSetTexture(M(s32, v4, 0x14));
+        njCnkGaMultiDrawObject(M(s32, v4, 0x18));
+        njCnkGaMultiDrawObject(M(s32, v4, 0x1c));
     }
     v20 = v24 = v28 = v2C = 1.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)&v20));
-    (*(s32 (**)(s32))D_00100594)(0x100);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(s32))D_001080E8)(0);
+    njSetConstantMaterial(((u8 *)&v20));
+    njControl3D(0x100);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    DrawViewSet(0);
     if (0.0f < M(f32, v4, 0x380)) {
         vC = (v4 + 0x380);
-        (*(s32 (**)(s32))D_00100A14)((v4 + 64));
-        (*(s32 (**)(s32))D_00100A24)(0);
-        (*(s32 (**)(s32))D_0010062C)(1);
+        njSetTexture((v4 + 64));
+        njSetTextureNum(0);
+        njDrawTexture3DExStart(1);
         v3C = v6C = v40 = v58 = 0.0f;
         v54 = v84 = v70 = v88 = 1.0f;
         v34 = v4C = v64 = v7C = 0.05f;
@@ -122,7 +108,7 @@ void func_019FB100(s32 a0) {
         v38 = v50 = (M(f32, vC, 0x10) - v90);
         v48 = v78 = (M(f32, vC, 0xc) + v90);
         v68 = v80 = (M(f32, vC, 0x10) + v90);
-        (*(s32 (**)(s32, s32))D_00100628)(((u8 *)&v30), 4);
-        (*(s32 (**)(void))D_00100624)();
+        njDrawTexture3DExSetData(((u8 *)&v30), 4);
+        njDrawTexture3DExEnd();
     }
 }

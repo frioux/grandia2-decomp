@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     u32 flags;
@@ -20,8 +21,8 @@ void func_0014E528(Arrow14E528 *arrow) {
     Box14E528 box;
     f32 colour[4];
 
-    (*(void (**)(s32))0x100884)(1);
-    (*(void (**)(s32, u32))0x1009F4)(4, 0xFFFFFFFF);
+    njQuadTextureStart(1);
+    njSetQuadTexture(4, 0xFFFFFFFF);
     colour[0] = colour[3] = 0.0f;
     colour[2] = colour[1] = 0.99609375f;
     switch (arrow->flags & 0xFF00) {
@@ -46,6 +47,6 @@ void func_0014E528(Arrow14E528 *arrow) {
         }
         box.y1 = box.y0 - 64.0f;
     }
-    (*(void (**)(Box14E528 *, f32))0x100600)(&box, 1.5384615659713745f);
-    (*(void (**)(void))0x100880)();
+    (*(void (**)(Box14E528 *, f32))njDrawQuadTextureSlot)(&box, 1.5384615659713745f);
+    njQuadTextureEnd();
 }

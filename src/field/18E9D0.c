@@ -14,14 +14,14 @@ extern s32 FieldGetState(void);
 void DebugEncountEffectPage(void) {
     s32 frames;
 
-    DebugPrintf(0xA0002, STR_0023F540);
+    njPrint(0xA0002, STR_0023F540);
     if (FieldGetState() == 2) {
-        DebugPrintf(0x30004, D_0023F330, D_00239458);
+        njPrint(0x30004, D_0023F330, D_00239458);
         if (D_00236C5A == 0) {
             D_00236C5A = FieldBattleTransitionTick();
             frames = D_00236C5C + 1;
             D_00236C5C = frames;
-            DebugPrintf(0x30005, STR_0023F550, (s16)frames);
+            njPrint(0x30005, STR_0023F550, (s16)frames);
             if (D_00239458 >= 4) {
                 func_0018ED60();
             }
@@ -46,35 +46,35 @@ void DebugEncountEffectPage(void) {
                 D_00236C5C = 0;
             }
         }
-        DebugPuts(0x30006, STR_0023F560);
-        DebugPuts(0x40007, STR_0023F568);
-        DebugPuts(0x40008, STR_0023F570);
-        DebugPuts(0x40009, STR_0023F578);
+        njPrintC(0x30006, STR_0023F560);
+        njPrintC(0x40007, STR_0023F568);
+        njPrintC(0x40008, STR_0023F570);
+        njPrintC(0x40009, STR_0023F578);
         switch (D_00239458) {
         case 0:
-            DebugPuts(0xB0007, STR_0023F580);
-            DebugPuts(0xB0008, STR_0023F598);
-            DebugPuts(0xB0009, STR_0023F598);
+            njPrintC(0xB0007, STR_0023F580);
+            njPrintC(0xB0008, STR_0023F598);
+            njPrintC(0xB0009, STR_0023F598);
             break;
         case 1:
-            DebugPuts(0xB0007, STR_0023F5A0);
-            DebugPuts(0xB0008, STR_0023F598);
-            DebugPuts(0xB0009, STR_0023F598);
+            njPrintC(0xB0007, STR_0023F5A0);
+            njPrintC(0xB0008, STR_0023F598);
+            njPrintC(0xB0009, STR_0023F598);
             break;
         case 2:
-            DebugPuts(0xB0007, STR_0023F598);
-            DebugPuts(0xB0008, STR_0023F5B8);
-            DebugPuts(0xB0009, STR_0023F598);
+            njPrintC(0xB0007, STR_0023F598);
+            njPrintC(0xB0008, STR_0023F5B8);
+            njPrintC(0xB0009, STR_0023F598);
             break;
         case 3:
-            DebugPuts(0xB0007, STR_0023F598);
-            DebugPuts(0xB0008, STR_0023F5D8);
-            DebugPuts(0xB0009, STR_0023F598);
+            njPrintC(0xB0007, STR_0023F598);
+            njPrintC(0xB0008, STR_0023F5D8);
+            njPrintC(0xB0009, STR_0023F598);
             break;
         default:
-            DebugPuts(0xB0007, STR_0023F598);
-            DebugPuts(0xB0008, STR_0023F598);
-            DebugPuts(0xB0009, STR_0023F5F0);
+            njPrintC(0xB0007, STR_0023F598);
+            njPrintC(0xB0008, STR_0023F598);
+            njPrintC(0xB0009, STR_0023F5F0);
             break;
         }
     }

@@ -1,13 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100598[];
-extern u8 D_00100A44[];
-extern u8 D_0010190C[];
-extern u8 D_00108064[];
-extern u8 D_00108070[];
-extern u8 D_00108114[];
 extern u8 D_001082F8[];
 extern s32 func_019A91B0(s32, f32, f32);
 
@@ -23,8 +18,8 @@ void func_019A8C90(s32 a0) {
     v8 = 0;
     for (; v8 < 128; v8 = (v8 + 1), v4 = (v4 + 36)) {
         if (*(s32 *)v4 < 0) continue;
-        M(f32, v4, 0xc) = (M(f32, v4, 0xc) + ((*(f32 (**)(s32))D_00100A44)(M(s32, v4, 0x1c)) * M(f32, v4, 0x20)));
-        M(f32, v4, 0x14) = (M(f32, v4, 0x14) + ((*(f32 (**)(s32))D_00100598)(M(s32, v4, 0x1c)) * M(f32, v4, 0x20)));
+        M(f32, v4, 0xc) = (M(f32, v4, 0xc) + (njSin(M(s32, v4, 0x1c)) * M(f32, v4, 0x20)));
+        M(f32, v4, 0x14) = (M(f32, v4, 0x14) + (njCos(M(s32, v4, 0x1c)) * M(f32, v4, 0x20)));
         M(f32, v4, 0x10) = (M(f32, v4, 0x10) + M(f32, v4, 0x18));
         M(f32, v4, 0x18) = (M(f32, v4, 0x18) - 2.0f);
         M(f32, v4, 0x8) = (M(f32, v4, 0x8) + 0.125f);
@@ -44,7 +39,7 @@ void func_019A8C90(s32 a0) {
             v10 = 0;
             while (v10 < 4) {
                 if (!((((struct { u8 pad[0x1a8]; struct { s32 a; } e[1]; } *)vC)->e[v10].a) & 255)) {
-                    v18 = (*(s32 (**)(s32, s32))D_00108114)(v10, 1);
+                    v18 = UnitPartPosition(v10, 1);
                     {
                         x = *(*(f32 **)&v18)++;
                         y = *(*(f32 **)&v18)++;
@@ -58,9 +53,9 @@ void func_019A8C90(s32 a0) {
                     if (v14 < 2.25e+04f) {
                         v18 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[v10]);
                         if (!(((struct { u8 pad[0x1a8]; struct { s32 a; } e[1]; } *)vC)->e[v10].a)) {
-                            (*(s32 (**)(s32, s32, f32, s32))D_00108070)(v18, ((s32)((((double)(*(f32 (**)(f32, f32))D_0010190C)((M(f32, a0, 0x80) - M(f32, v18, 0x80)), (M(f32, a0, 0x88) - M(f32, v18, 0x88)))) * 65536.0) / 6.283184)), 5e+01f, 3);
+                            UnitHitReaction(v18, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v18, 0x80)), (M(f32, a0, 0x88) - M(f32, v18, 0x88)))) * 65536.0) / 6.283184)), 5e+01f, 3);
                         } else {
-                            (*(s32 (**)(s32, s32, s32))D_00108064)(a0, v18, ((s32)((((double)(*(f32 (**)(f32, f32))D_0010190C)((M(f32, a0, 0x80) - M(f32, v18, 0x80)), (M(f32, a0, 0x88) - M(f32, v18, 0x88)))) * 65536.0) / 6.283184)));
+                            func_0011CE28(a0, v18, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v18, 0x80)), (M(f32, a0, 0x88) - M(f32, v18, 0x88)))) * 65536.0) / 6.283184)));
                         }
                         ((struct { u8 pad[0x1a8]; struct { s32 a; } e[1]; } *)vC)->e[v10].a = 16;
                     }

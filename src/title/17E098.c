@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0xC];
@@ -27,8 +28,8 @@ void func_0017E098(s32 which) {
 
     func_0017F1C0(D_0018BA8C, 0xFFFF, 0x8000);
     for (i = 0; i < 5; i++) {
-        (*(void (**)(Tex17E098 *, s32, s32, s32, s32))0x100A18)(&D_0018ADD8[i], D_0018BA8C, 0x8902, 0x400, 0x20);
-        (*(void (**)(Item17E098 *, Tex17E098 *, u32, u32))0x100A20)(&D_00189EC0[i], &D_0018ADD8[i], 0x8C000000 + i, 0x40800000);
+        (*(void (**)(Tex17E098 *, s32, s32, s32, s32))njSetTextureInfoSlot)(&D_0018ADD8[i], D_0018BA8C, 0x8902, 0x400, 0x20);
+        (*(void (**)(Item17E098 *, Tex17E098 *, u32, u32))njSetTextureNameSlot)(&D_00189EC0[i], &D_0018ADD8[i], 0x8C000000 + i, 0x40800000);
     }
     D_00189F20.items = D_00189EC0;
     D_00189F20.count = 5;
