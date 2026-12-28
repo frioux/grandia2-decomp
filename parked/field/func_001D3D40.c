@@ -17,7 +17,11 @@ void func_001D3D40(void) {
     func_002093F8(D_0023A1A8);
     func_0020D460();
     func_00209678();
-    *D_00239ED4 = 0;
-    D_00238C90.next = D_00238C90.base;
-    *D_00246D90[0] = 0;
+    {
+        s32 base;
+
+        base = D_00238C90.base;
+        *D_00246D90[0] = *D_00239ED4 = 0;
+        D_00238C90.next = base;
+    }
 }

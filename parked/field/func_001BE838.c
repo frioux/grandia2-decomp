@@ -33,11 +33,13 @@ void func_001BE838(NJS_SPRITE *sprite, Number *number) {
     s32 length;
     u8 *d;
 
+    //P
     tlist = sprite->tlist;
     tanim = sprite->tanim;
     thin = D_00242300;
     wide = D_00242318;
     sprite->tlist = &D_002397C0;
+    //E
     for (i = 0; i < 2; i++) {
         if (i == 0) {
             sprite->tanim = &thin;

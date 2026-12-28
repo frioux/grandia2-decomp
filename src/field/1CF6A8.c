@@ -1,4 +1,3 @@
-/* Score 190: right length; registers, operands or order differ. */
 #include "common.h"
 
 typedef struct {
@@ -8,7 +7,7 @@ typedef struct {
 typedef struct {
     Vec1CF6A8 pos;
     s32 unkC;
-    s32 unk10;
+    f32 unk10;
 } Entry1CF6A8;
 
 typedef struct {
@@ -25,8 +24,8 @@ void func_001CF6A8(Trail1CF6A8 *trail, Vec1CF6A8 *pos, s32 value) {
         e->unkC = value;
         e->pos.x = pos->x;
         e->pos.y = pos->y;
-        e->unk10 = 0;
         e->pos.z = pos->z;
+        e->unk10 = 0.0f;
         e++;
     }
     trail->head = 0;
