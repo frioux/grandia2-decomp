@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_00216EC0(s32);
-extern void *D_00246D88;
+extern void *chrTenants;
 
 void func_001D4F90(void) {
     s32 temp_a0;
@@ -12,7 +12,7 @@ void func_001D4F90(void) {
     void *temp_s1;
     void *temp_v1;
     var_s0 = 0;
-    temp_v1 = D_00246D88;
+    temp_v1 = chrTenants;
     temp_s4 = *((s32 *) (((u8 *) temp_v1) + 4));
     if ((*((s32 *) (((u8 *) temp_v1) + 0))) > 0) {
         var_v0 = 0 * 0xBC;
@@ -35,6 +35,6 @@ void func_001D4F90(void) {
             }
             var_s0 += 1;
         }
-        while (var_s0 < (*((s32 *) (((u8 *) D_00246D88) + 0))));
+        while (var_s0 < (*((s32 *) (((u8 *) chrTenants) + 0))));
     }
 }

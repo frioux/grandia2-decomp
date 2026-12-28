@@ -11,16 +11,16 @@ typedef struct {
     Entry98 *entries;
 } EntryTable;
 
-extern EntryTable *D_00238EF8;
+extern EntryTable *evtAreas;
 
 /* the entry at an index, and the one with an id */
 
 Entry98 *func_001E1B50(s32 id) {
     s32 i;
 
-    for (i = 0; i < D_00238EF8->count; i++) {
-        if (D_00238EF8->entries[i].id == id) {
-            return &D_00238EF8->entries[i];
+    for (i = 0; i < evtAreas->count; i++) {
+        if (evtAreas->entries[i].id == id) {
+            return &evtAreas->entries[i];
         }
     }
     return NULL;

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 mapPathWork;
-extern s32 *D_00238F68;
+extern s32 *occTable;
 
 void func_001E3A48(void) {
     s32 var_v0;
@@ -18,9 +18,9 @@ void func_001E3A48(void) {
 }
 
 void func_001E3A88(void) {
-    *D_00238F68 = 0;
+    *occTable = 0;
 }
 
 void OccSetCount(s32 arg0) {
-    *D_00238F68 = arg0;
+    *occTable = arg0;
 }

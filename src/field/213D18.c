@@ -29,7 +29,7 @@ void *CamScrGet(s32 arg0) {
     return (u8 *)t + q->offs[arg0];
 }
 
-extern s32 D_0023AED8;
+extern s32 camScrState;
 extern S239DB8 camField;
 extern s32 D_00249318;
 extern void EvtSystemFlagSet(s32, s32, s32);
@@ -38,14 +38,14 @@ extern void *CamScrGet(s32);
 extern s32 CamScrExec(s32, u8 *, void *);
 
 void CamScrUpdate(void) {
-    switch (D_0023AED8) {
+    switch (camScrState) {
     case 0:
         EvtSystemFlagSet(0x18, 0, 0);
         EvtSystemFlagSet(0x18, 1, 0);
         return;
     case 2:
         EvtSystemFlagSet(0x18, 1, 0);
-        D_0023AED8 = CamScrExec(D_0023AED8, (u8 *)&camField, 0);
+        camScrState = CamScrExec(camScrState, (u8 *)&camField, 0);
         break;
     case 1:
         EvtSystemFlagSet(0x18, 0, 1);
@@ -53,20 +53,20 @@ void CamScrUpdate(void) {
         {
             void *script = CamScrGet(D_00249318);
 
-            D_0023AED8 = CamScrExec(D_0023AED8, (u8 *)&camField, script);
+            camScrState = CamScrExec(camScrState, (u8 *)&camField, script);
         }
         break;
     case 3:
         if (func_002075C0(0x18, 1, 0) != 0) {
-            D_0023AED8 = 2;
-            D_0023AED8 = CamScrExec(2, (u8 *)&camField, 0);
+            camScrState = 2;
+            camScrState = CamScrExec(2, (u8 *)&camField, 0);
         }
         break;
     case 4:
-        D_0023AED8 = 0;
+        camScrState = 0;
         return;
     }
-    switch (D_0023AED8) {
+    switch (camScrState) {
     case 0:
         EvtSystemFlagSet(0x18, 0, 0);
         return;
@@ -77,14 +77,14 @@ void CamScrUpdate(void) {
         EvtSystemFlagSet(0x18, 1, 1);
         return;
     case 4:
-        D_0023AED8 = 0;
+        camScrState = 0;
         break;
     }
 }
 
 
 s32 func_00213F20(void) {
-    return D_0023AED8;
+    return camScrState;
 }
 
 typedef struct {
@@ -122,7 +122,7 @@ void func_00213F30(void) {
     if (limits->flags & 0x10) {
         angle = func_00214050(angle);
     }
-    if (D_0023AED8 == 0) {
+    if (camScrState == 0) {
         camField.angle = angle * 65536.0 / 360.0;
     }
 }

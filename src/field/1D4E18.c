@@ -18,7 +18,7 @@ typedef struct  {
     s32 count;
     Obj1D4E18 *objs;
 } List1D4E18;
-extern List1D4E18 *D_00246D88;
+extern List1D4E18 *chrTenants;
 extern u8 D_0023980C;
 extern u16 D_00236CC0;
 extern s32 EvtScnrFlagGet(s32 flag);
@@ -31,8 +31,8 @@ void func_001D4E18(void) {
     if (!(D_0023980C & 2)) {
         return;
     }
-    for (i = 0; i < D_00246D88->count; i++) {
-        Obj1D4E18 *o = &D_00246D88->objs[i];
+    for (i = 0; i < chrTenants->count; i++) {
+        Obj1D4E18 *o = &chrTenants->objs[i];
         if (!(o->flags & 0x1000)) {
             continue;
         }

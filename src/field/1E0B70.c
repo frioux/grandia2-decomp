@@ -52,7 +52,7 @@ typedef struct Areas {
     Area *areas;
 } Areas;
 
-extern Areas *D_00238EF8;
+extern Areas *evtAreas;
 extern s32 D_00238EFC;
 extern s32 D_00238F00;
 extern s32 D_00238F04;
@@ -89,7 +89,7 @@ void func_001E0B70(void) {
         return;
     }
     pushed = 0;
-    n = D_00238EF8->count;
+    n = evtAreas->count;
     D_00239888 = 0;
     D_00238F00 = 0;
     D_00238F04 = 0;
@@ -98,7 +98,7 @@ void func_001E0B70(void) {
         pushed = gFieldPad->pressed & 4;
     }
     for (i = 0; i < n; i++) {
-        a = &D_00238EF8->areas[i];
+        a = &evtAreas->areas[i];
         if (!(a->flags & 1)) {
             a->result = 0;
             continue;

@@ -27,11 +27,11 @@ extern void *D_0023A394;
 extern s32 D_0023A39C;
 
 extern void func_00200D30(void *, s32);
-extern void func_002041E0(s32);
+extern void MapEntranceSetCount(s32);
 extern void func_00200F88(void *, s32);
-extern void func_001DB6A0(s32);
+extern void ChrTenantAreaSetCount(s32);
 extern void func_002026D0(void *, s32);
-extern void func_001D5740(s32);
+extern void ChrTenantTrackAlloc(s32);
 extern void ChrTenantTrackLoad(void *, s32);
 extern void func_001D3CA0(s32);
 extern void func_002030B8(void *, s32);
@@ -63,17 +63,17 @@ void FieldMapSetup(void) {
     func_00200D30(D_00239548, n);
 
     n = gFieldMapData->count08;
-    func_002041E0(n);
+    MapEntranceSetCount(n);
     D_00239550 = PTR(gFieldMapData->ofs0C);
     func_00200F88(D_00239550, n);
 
     n = gFieldMapData->count38;
-    func_001DB6A0(n);
+    ChrTenantAreaSetCount(n);
     D_00239560 = PTR(gFieldMapData->ofs3C);
     func_002026D0(D_00239560, n);
 
     n = gFieldMapData->count40;
-    func_001D5740(n);
+    ChrTenantTrackAlloc(n);
     D_00239564 = PTR(gFieldMapData->ofs44);
     ChrTenantTrackLoad(D_00239564, n);
 

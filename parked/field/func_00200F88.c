@@ -33,7 +33,7 @@ typedef struct {
     f32 angle;
 } Slot;
 
-extern Slot *func_00204248(s32);
+extern Slot *MapEntranceGet(s32);
 
 void func_00200F88(MapRecord20 *records, s32 count) {
     s32 i;
@@ -41,7 +41,7 @@ void func_00200F88(MapRecord20 *records, s32 count) {
     for (i = 0; i < count; i++) {
         MapRecord20 *from = &records[i];
         f32 zero = 0.0f;
-        Slot *to = func_00204248(i);
+        Slot *to = MapEntranceGet(i);
         f32 angle;
 
         to->x = from->x;

@@ -46,7 +46,7 @@ typedef struct Item {
 extern s32 D_002397F4;
 
 Chr *func_001CEE38(s32);
-s32 func_001E0B60(void);
+s32 EvtAreaGetCount(void);
 Area *func_001E1B18(s32);
 Item *func_001F3BD0(s16);
 void func_001F4318(Vec4 *, f32 *, u8 *);
@@ -113,7 +113,7 @@ void func_001F6340(void) {
             continue;
         }
         if (item->kind == 3 && (item->state & 1)) {
-            s32 n = func_001E0B60();
+            s32 n = EvtAreaGetCount();
             s32 k;
 
             for (k = 0; k < n; k++) {

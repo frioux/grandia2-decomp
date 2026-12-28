@@ -42,7 +42,7 @@ u32 voiceBattle;           /* start the map's first encounter */
 extern struct {
     s32 count;
     u8 *encounters;
-} *D_00246D88;
+} *chrTenants;
 extern void func_001FB0E8(u8 *encounter); /* starts a battle */
 extern void MsgPlayChannelSound(u8 channel, s16 sound, u8 volume);
 extern s32 MsgRequest(u16 id, u8 flag);
@@ -109,8 +109,8 @@ void modMsgTick(void) {
     if (voiceScript != 0 && MsgRunScript(D_00236E34 + voiceScript, 0) == 0) {
         voiceScript = 0;
     }
-    if (voiceBattle != 0 && D_00246D88->count > 0) {
-        func_001FB0E8(D_00246D88->encounters);
+    if (voiceBattle != 0 && chrTenants->count > 0) {
+        func_001FB0E8(chrTenants->encounters);
         voiceBattle = 0;
     }
     if (voiceGame != 0) {

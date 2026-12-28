@@ -497,7 +497,7 @@ typedef struct OccTable {
     s32 count;
     OccEntry *items;
 } OccTable;
-extern OccTable *D_00238F68;
+extern OccTable *occTable;
 extern s16 D_00238F70[];
 void OccUpdate(void) {
     s32 pass;
@@ -510,8 +510,8 @@ void OccUpdate(void) {
         return;
     }
     for (pass = 0; pass < 2; pass++) {
-        for (i = 0; i < D_00238F68->count; i++) {
-            e = &D_00238F68->items[i];
+        for (i = 0; i < occTable->count; i++) {
+            e = &occTable->items[i];
             if (D_00238F70[e->kind] != pass) {
                 continue;
             }

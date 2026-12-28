@@ -39,7 +39,7 @@ extern AreaList *D_00238EF0;
 
 #define SQRT(x) sqrtf(x)
 
-s32 func_001E0B60(void);
+s32 EvtAreaGetCount(void);
 Area *func_001E1B18(s32);
 void MtxSetTranslationVec(Vec4 *);
 void MtxRotateXYZ(s32, s32, s32);
@@ -54,7 +54,7 @@ void func_001DD1B0(f32 *pos, f32 r) {
     s32 k;
     s32 n;
 
-    n = func_001E0B60();
+    n = EvtAreaGetCount();
     (*(void (**)(void))njPushMatrixExSlot)();
     for (i = 0; i < n; i++) {
         Area *a = func_001E1B18(i);

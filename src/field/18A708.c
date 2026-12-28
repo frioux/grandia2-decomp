@@ -88,8 +88,8 @@ extern s32 D_00236BBC;
 extern s32 D_00246640;
 extern s32 D_00246644;
 
-s32 func_001E3B08(void);
-Occasion *func_001E3AA8(s32 index);
+s32 OccGetCount(void);
+Occasion *OccGet(s32 index);
 void OccWake(s16 index);
 void func_001E40D8(s16 index);
 void func_001E4128(s16 index);
@@ -103,8 +103,8 @@ void func_0018A028(s32 node, Vector *out);
 void func_0018A200(s32 node, Vector *out);
 
 void DebugOccPage(void) {
-    s32 count = func_001E3B08();
-    Occasion *occasion = func_001E3AA8(D_00236BBC);
+    s32 count = OccGetCount();
+    Occasion *occasion = OccGet(D_00236BBC);
     Vector position;
     Vector followed;
 
@@ -163,7 +163,7 @@ void DebugOccPage(void) {
             break;
         }
     }
-    njPrint(0xA0002, STR_0023EAC0, func_001E3B08() - 1);
+    njPrint(0xA0002, STR_0023EAC0, OccGetCount() - 1);
     njPrintC((D_00246640 << 16) | D_00246644, STR_0023EAD0);
     njPrint(0x20004, STR_0023EAD8, D_00236BBC);
     njPrint(0x20003, STR_0023EAE8, (occasion->id >> 13) & 3);

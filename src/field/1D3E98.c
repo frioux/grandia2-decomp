@@ -31,7 +31,7 @@ typedef struct {
     Obj1D3E98 *objs;
 } List1D3E98;
 
-extern List1D3E98 *D_00246D88;
+extern List1D3E98 *chrTenants;
 extern u8 D_0023980C;
 extern u8 D_0023AF11;
 extern s32 func_00207658(s32 a, s32 b);
@@ -50,8 +50,8 @@ void func_001D3E98(void) {
         return;
     }
     frame = func_00207658(0x18, 0xC0) >> 6;
-    n = D_00246D88->count;
-    objs = D_00246D88->objs;
+    n = chrTenants->count;
+    objs = chrTenants->objs;
     for (i = 0; i < n; i++) {
         Obj1D3E98 *o = &objs[i];
 

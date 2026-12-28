@@ -36,7 +36,7 @@ extern void MtxRotateVec(u8 *rot);
 extern void MtxScaleV(u8 *angle);
 extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D2078 *D_00246D84;
-extern s32 func_001E0B60(void);
+extern s32 EvtAreaGetCount(void);
 extern Thing1D2078 *func_001E1B18(s32 index);
 extern s32 func_001E1200(f32 *point, Thing1D2078 *thing, f32 radius);
 
@@ -100,7 +100,7 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
         }
         MtxTransformFull(v, points[i]);
     }
-    n = func_001E0B60();
+    n = EvtAreaGetCount();
     inside = 0;
     out = points[0];
     for (i = 0; i < 8; i++) {

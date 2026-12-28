@@ -1,7 +1,7 @@
 /* Score 180: the disc copies the parameter for the list head before saving it. */
 #include "common.h"
 
-extern s32 *D_00246D88;
+extern s32 *chrTenants;
 extern s32 *D_00246D90;
 extern struct {
     s32 unk0, unk4, unk8, unkC, unk10, unk14;
@@ -20,7 +20,7 @@ u8 *func_001D3BC8(u8 *mem) {
 
     head[0] = 0;
     head[1] = 0;
-    D_00246D88 = head = (s32 *)mem;
+    chrTenants = head = (s32 *)mem;
     mem += 0x800;
     D_00246D90 = (s32 *)mem;
     *D_00246D90 = 0;

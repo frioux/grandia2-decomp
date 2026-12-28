@@ -483,10 +483,10 @@ typedef struct OccTable {
     s32 count;
     OccEntry *items;
 } OccTable;
-extern OccTable *D_00238F68;
+extern OccTable *occTable;
 s32 func_001E41B8(s16 i) {
-    if (i < D_00238F68->count) {
-        if (D_00238F68->items[i].flags & 0x10) {
+    if (i < occTable->count) {
+        if (occTable->items[i].flags & 0x10) {
             return 1;
         }
     }

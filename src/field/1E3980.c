@@ -5,7 +5,7 @@ extern u8 *mapSplineSecondDeriv[];
 extern u8 *D_00246F24;
 extern u8 *D_00246F28;
 extern u8 *mapSplineStepLengths;
-extern s32 *D_00238F68;
+extern s32 *occTable;
 
 u8 *func_001E3980(u8 *base) {
     u8 *p = base + 0xFF30;
@@ -22,6 +22,6 @@ u8 *func_001E3980(u8 *base) {
     p += 0x54;
     mapPathWork = base;
     mapSplineStepLengths = p;
-    *D_00238F68 = 0;
+    *occTable = 0;
     return base + 0x1AAD4;
 }

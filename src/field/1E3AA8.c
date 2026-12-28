@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void *D_00238F68;
+extern void *occTable;
 
-s32 func_001E3AA8(s32 arg0) {
-    return *(s32 *)((u8 *)(D_00238F68) + 4) + (arg0 * 0x78);
+s32 OccGet(s32 arg0) {
+    return *(s32 *)((u8 *)(occTable) + 4) + (arg0 * 0x78);
 }

@@ -64,7 +64,7 @@ extern s32 D_00249320;
 extern u8 D_002397FE;
 extern u8 D_00239E28[];
 extern u8 D_0023AEE0[];
-extern s32 D_0023AED8;
+extern s32 camScrState;
 extern s32 D_00249368;
 extern f32 D_0023AF0C;
 extern f32 D_00239E2C;
@@ -152,7 +152,7 @@ void func_00212908(void) {
     }
     func_00213F30();
     func_002125C8(1);
-    D_0023AED8 = 0;
+    camScrState = 0;
     EvtSystemFlagSet(0x18, 0, 0);
     EvtSystemFlagSet(0x18, 1, 0);
     D_00249368 = 0;

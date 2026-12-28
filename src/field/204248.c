@@ -12,20 +12,20 @@ typedef struct {
     EntryPoint *entries;
 } EntryTable;
 
-extern EntryTable *D_002395B0;
+extern EntryTable *mapEntrances;
 extern u8 *D_002395B4;
 extern s32 D_00247388;
 extern void func_00204828(void);
 
-s32 func_00204248(s32 index) {
-    if (index < 0 || index >= (s32) D_002395B0->count) {
+s32 MapEntranceGet(s32 index) {
+    if (index < 0 || index >= (s32) mapEntrances->count) {
         return 0;
     }
-    return (s32) D_002395B0->entries + index * 0x2C;
+    return (s32) mapEntrances->entries + index * 0x2C;
 }
 
 EntryPoint *MapEntranceFindById(u16 id) {
-    EntryTable *table = D_002395B0;
+    EntryTable *table = mapEntrances;
     u32 count = table->count;
     EntryPoint *entry = table->entries;
     u32 i;
@@ -35,8 +35,8 @@ EntryPoint *MapEntranceFindById(u16 id) {
             return entry;
         }
     }
-    if (D_002395B0->count != 0) {
-        return D_002395B0->entries;
+    if (mapEntrances->count != 0) {
+        return mapEntrances->entries;
     }
     return NULL;
 }
