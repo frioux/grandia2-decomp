@@ -7,7 +7,7 @@ extern void func_00216848(void *arg0, s32 arg1, void *arg2, f32 *out, f32 arg4);
 /* the direction between two points of a figure, turned by the camera's heading */
 void func_001CDD18(void *figure, void *from, void *to, f32 *out, f32 fromArg, f32 toArg) {
     f32 *p = D_00246C98;
-    f32 angle = D_00246D08 * 360.0 * 0.0000152587890625;
+    f32 angle = D_00246D08 * 6.283184 * 0.0000152587890625;
     f32 s = (*(f32 (**)(f32))0x101978)(angle);
     f32 c = (*(f32 (**)(f32))0x10192C)(angle);
     f32 x;
