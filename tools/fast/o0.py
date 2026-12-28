@@ -1636,7 +1636,8 @@ class Decompiler:
                 p += 1
             op, ops = test(p)
             if op in ("addiu", "ori", "daddiu", "lui"):
-                return op == "lui" and not ops[1].startswith("%") or op != "lui" and ops[1] == "$zero"
+                return op == "lui" and not ops[1].startswith("%") and ins[p + 1][1] in ("ori", "beq", "slt", "sltu") \
+                    or op != "lui" and ops[1] == "$zero"
             return op in ("b", "j") or op in ("beq", "bltz", "bgez", "blez", "bgtz") and ops[0] == register \
                 or op in ("slt", "slti", "sltu", "sltiu") and ops[1] == register
 
