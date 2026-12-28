@@ -1,5 +1,5 @@
-/* PARKED: close in shape; the order the box is set up in and the registers
- * of the measuring loop differ. */
+/* PARKED: score 815, 520 bytes against the disc's 504. Close in shape; the
+ * order the box is set up in and the registers of the measuring loop differ. */
 #include "common.h"
 
 typedef struct {
@@ -34,18 +34,20 @@ u8 *func_0019F308(Box *box) {
     s32 right;
     s32 glyphs = 0;
     u8 *p;
+    Pen *pen = &D_00236CE8;
 
-    box->height = 0x18;
-    box->stride = 0x200;
     p = box->text;
     box->width = 0x18;
-    do {
-        if (p[1] < 0xF0) {
-            code = *p++;
-        } else {
+    box->height = 0x18;
+    box->stride = 0x200;
+    for (glyphs = 0; glyphs < 2; glyphs++) {
+        if (p[1] >= 0xF0) {
             code = p[1];
             code = p[0] + (code << 8);
             p += 2;
+        } else {
+            code = p[0];
+            p++;
         }
         func_0019EBC8(&code, &left, &right);
         if (D_00236CE8.x != 0) {
@@ -53,19 +55,19 @@ u8 *func_0019F308(Box *box) {
         }
         box->u = D_00236CE8.x;
         box->v = D_00236CE8.row * 0xC;
-        func_001A0908(code, 0x200, D_00236CE8.x, D_00236CE8.row * 0xC);
+        func_001A0908(code, 0x200, box->u, box->v);
         D_00236DF8 = func_0019EBB8(code);
         if (D_00236DF8 == 0) {
-            if ((u32)(left + right + 3) >= 0x1A) {
+            if (left + right + 3 >= 0x1AU) {
                 D_00236CE8.x += 0x18;
             } else {
-                D_00236CE8.x += 3 + (left + right);
+                D_00236CE8.x += (s16)(left + right + 3);
             }
         } else {
-            if ((u32)(left + right + 3) >= 0xE) {
+            if (left + right + 3 >= 0xEU) {
                 D_00236CE8.x += 0xE;
             } else {
-                D_00236CE8.x += 3 + (left + right);
+                D_00236CE8.x += (s16)(left + right + 3);
             }
         }
         if (*p == 0x1F) {
@@ -73,11 +75,14 @@ u8 *func_0019F308(Box *box) {
             D_00236CE8.x = 0;
             D_00236CE8.row += 2;
         }
-    } while (*p >= 0x20 && ++glyphs < 2);
-    box->u = 0;
-    box->v = 0;
+        if (*p < 0x20) {
+            break;
+        }
+    }
     box->width = 0x1F8;
     box->height = 0x4A;
+    box->u = 0;
+    box->v = 0;
     func_0019EEA0(box);
     return p;
 }

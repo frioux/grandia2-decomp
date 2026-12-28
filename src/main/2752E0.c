@@ -115,3 +115,49 @@ s32 fsReadPart(char *path, u8 *destination, s32 first, s32 sectors) {
     iopDelay();
     return done;
 }
+
+/* Looks a path up from the current directory, one component at a time; gives
+   the file's size, and in `info` where it is. */
+s32 fsFind(char *path, FsInfo *info) {
+    FsEntry *entry;
+    s32 i;
+    s32 last;
+    char *p;
+    if (info == 0) {
+        return -0xC;
+    }
+    if (path == 0) {
+        return -1;
+    }
+    do {
+        p = path;
+        entry = D_004017FC;
+    next:
+        last = 0;
+        for (i = 0; (D_00DBD5A8[i] = *p++) != 0; ) {
+            if (D_00DBD5A8[i] == '/' || D_00DBD5A8[i] == '\\') {
+                D_00DBD5A8[i] = 0;
+                last = 1;
+                break;
+            }
+            i++;
+            if (i == 16) {
+                goto fail;
+            }
+        }
+        while (entry->lba > 0 && strcmp(entry->name, D_00DBD5A8) != 0) {
+            entry++;
+            if (entry->lba == -1) {
+                return -1;
+            }
+        }
+        if (entry->type != 2 && last == 0) {
+            info->lba = entry->lba;
+            return info->size = entry->size;
+        }
+    } while (0);
+    entry = entry->children;
+    goto next;
+fail:
+    return -1;
+}

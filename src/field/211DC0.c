@@ -1,4 +1,3 @@
-/* near: see func_00211790. */
 #include "common.h"
 
 typedef struct {
@@ -44,6 +43,7 @@ extern f32 func_002112B0(s32);
 extern f32 D_00248FF4;
 extern f32 D_00249064;
 
+/* Sets up a scripted change of one value. */
 void func_00211DC0(Tween *tween, TweenSource *source, Valued *current) {
     if (source->from == TWEEN_CURRENT) {
         tween->from = current->value;
@@ -59,9 +59,10 @@ void func_00211DC0(Tween *tween, TweenSource *source, Valued *current) {
     }
     tween->unk8 = source->unkC;
     tween->unkC = source->unk10;
-    tween->unk24 = 0;
     tween->unk10 = source->unk14;
-    tween->unk20 = tween->unk18 = 1;
-    tween->unk1C = 0;
+    tween->unk18 = 1;
     tween->distance = tween->to - tween->from;
+    tween->unk20 = 1;
+    tween->unk1C = 0;
+    *(f32 *) &tween->unk24 = 0.0f;
 }

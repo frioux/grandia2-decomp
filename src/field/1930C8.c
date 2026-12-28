@@ -3,6 +3,10 @@
 
 #define BOX_CLOSE_STATE 0xA
 
+u8 *MsgCommandJump(u8 *script);
+u8 *MsgVarCommand(u8 *script, s32 size);
+u8 *ScriptFlagOp(u8 *script);
+
 /* Closes both boxes' frames. */
 void MsgBoxesClose(void) {
     s32 i;
@@ -47,4 +51,22 @@ void MsgPlaySound(s16 sound) {
     channelStop(channel);
     gChannels[channel].handle = SndAlloc(sound);
     SndPlay(gChannels[channel].handle, sound);
+}
+
+/* Runs the variable, flag and jump codes before a message's text. */
+u8 *MsgSkipPrelude(u8 *script) {
+    while ((*script >= 8 && *script <= 11) || *script == 3) {
+        if (*script == 3) {
+            script = MsgCommandJump(script + 1);
+        } else if (*script == 8) {
+            script = MsgVarCommand(script + 1, 0);
+        } else if (*script == 9) {
+            script = MsgVarCommand(script + 1, 1);
+        } else if (*script == 10) {
+            script = MsgVarCommand(script + 1, 2);
+        } else if (*script == 11) {
+            script = ScriptFlagOp(script + 1);
+        }
+    }
+    return script;
 }

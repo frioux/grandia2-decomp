@@ -1,8 +1,10 @@
-/* PARKED: 68.7% by the diff score, same size; most differences are register choice. Real ones: store order after command 0x208, the order of the marked/sample cases tail, the busy test of the disc read (bnez form), and the uncached pointers built from D_003F4F90. */
+/* PARKED: score 1835, 1456 bytes against the disc's 1424; most differences are
+ * register choice. Seen earlier and worth checking: store order after command
+ * 0x208, the order of the marked/sample cases tail, the busy test of the disc
+ * read (bnez form), and the uncached pointers built from D_003F4F90. */
 /* G: 8 */
 #include "common.h"
 #include "sd.h"
-
 
 extern SdSound *D_004018E8; /* GR2.IDX */
 
@@ -65,6 +67,7 @@ extern s32 func_0029C9D0(void *, void *, s32);
 extern void func_002A6A80(char *, ...);
 
 /* Prepares a sound according to its type in the sound table. */
+
 s32 sdPrepare(SdPrepareRequest *request) {
     SdSound *sound;
     SdSound *s;
@@ -72,7 +75,7 @@ s32 sdPrepare(SdPrepareRequest *request) {
     SdBankHeader *header;
     SdBankSample *sample;
     u32 *list;
-    s32 type;
+    s8 type;
     s32 other;
     s32 value;
     s32 entry;
@@ -118,14 +121,14 @@ s32 sdPrepare(SdPrepareRequest *request) {
         h->type = type;
         h->sample = 0;
         h->attr = sound->attr;
-        h->voice = (u32)entry >> 31;
         h->bank = (s8)sound->bank;
+        h->voice = entry < 0;
         h->core = (s8)sound->bank + 2;
-        h->gain = 10000;
         h->handle = request->handle;
-        h->duration = -1;
         h->fadeIndex = 0;
+        h->duration = -1;
         h->target = 10000;
+        h->gain = 10000;
         } else {
             return -0xB;
         }
@@ -164,19 +167,23 @@ s32 sdPrepare(SdPrepareRequest *request) {
         bank = sound->bank & 0xF;
         D_003F4E98[bank] = 0;
         s = D_004018E8;
-        do {
+        while (1) {
             if ((s->type & 0x7F) == 5 && (s->bank & 0xF) == bank) {
                 s->type &= 0x7F;
             }
-        } while ((s8)(s++)->type != -1);
+            if ((s8)s->type == -1) {
+                break;
+            }
+            s++;
+        }
         if (request->handle < 0) {
             func_00274FD0(0x20B, 0, bank, 0);
             return 0;
         }
-        func_00274FD0(0x20A, request->sector, bank, request->sectors);
-        sample = (SdBankSample *)((u32)&D_003F4F90[0x7F0 / 4] | 0x20000000);
-        list = (u32 *)((u32)D_003F4F90 | 0x20000000);
         i = 0;
+        func_00274FD0(0x20A, request->sector, bank, request->sectors);
+        list = (u32 *)((u32)D_003F4F90 | 0x20000000);
+        sample = (SdBankSample *)((u32)&D_003F4F90[0x7F0 / 4] | 0x20000000);
         do {
             if (*list >= 7001) {
                 func_002A6A80(D_003FE9A0, *list, ((SdBankHeader *)((u32)&D_003F4F90[-4] | 0x20000000))->sound);
@@ -221,8 +228,8 @@ s32 sdPrepare(SdPrepareRequest *request) {
         h->gain = 10000;
         h->voice = -1;
         h->sound = request->sound;
-        h->state = 1;
         h->handle = request->handle;
+        h->state = 1;
         break;
     marked:
         func_002A6A80(D_003FE980, header->sound);

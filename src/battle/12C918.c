@@ -18,10 +18,12 @@ extern void func_0012CCA0(Particle *p);
 extern void func_0012CD08(s32 i);
 extern void func_0012CE48(s32 i);
 
-/* Runs the live effects and then the particles.
- * Parked: the first loop steps its pointer and counter at other places. */
+/* Runs the live effects and then the particles. */
 void func_0012C918(void) {
     s32 i;
+    s32 j;
+    Effect **pp;
+    Particle *p;
 
     for (i = 0; i < 32; i++) {
         if (D_0016E958[i] != 0) {
@@ -35,16 +37,18 @@ void func_0012C918(void) {
             }
         }
     }
-    for (i = 0; i < 128; i++) {
-        if (!(D_0016D958[i].time <= 0.0f) && D_0016D958[i].kind > 0) {
-            switch (D_0016D958[i].kind) {
+    p = D_0016D958;
+    for (j = 0; j < 128; j++) {
+        if (!(p->time <= 0.0f) && p->kind > 0) {
+            switch (p->kind) {
             case 1:
-                func_0012CC70(&D_0016D958[i]);
+                func_0012CC70(p);
                 break;
             case 2:
-                func_0012CCA0(&D_0016D958[i]);
+                func_0012CCA0(p);
                 break;
             }
         }
+        p++;
     }
 }

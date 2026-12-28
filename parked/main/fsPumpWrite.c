@@ -1,4 +1,4 @@
-/* score 325, 14 rows differ: 276 bytes against the disc's 280. */
+/* score 120: same size as the disc, different instructions. */
 #include "common.h"
 /* G: 8 */
 
@@ -133,35 +133,37 @@ extern void fsParseRecord(u8 *record, FsEntry *entry);
 
 s32 fsPumpWrite(void) {
     if (D_004017D0 > 0) {
-        if ((D_004017C4 == 0) || (SifDmaStat(D_004017C4) >= 0)) {
+        if (D_004017C4 != 0) {
+            if (SifDmaStat(D_004017C4) < 0) {
+                if (iopCommand(0x160, D_004017C8, D_004017CC, 0) <= 0) {
+                    return -3;
+                }
+        D_003F2BA0.source = (u32) D_004017E0;
+        D_004017C2 = D_00401784;
+        D_003F2BA0.destination = (s16) D_004017A0->files[D_004017C8].buffer;
+        D_003F2BA0.size = D_004017D0 << 11;
+        D_003F2BA0.mode = 0;
+                D_004017C4 = SifSetDma(&D_003F2BA0, 1);
+                if (D_004017C4 == 0) {
+                    return -2;
+                }
+                D_004017D0 = 0;
+                D_004017CC = 0;
+            }
+        }
+    } else {
+        if (D_004017C4 == 0) {
+            return 0;
+        }
+        if (SifDmaStat(D_004017C4) >= 0) {
             return 1;
         }
         if (iopCommand(0x160, D_004017C8, D_004017CC, 0) <= 0) {
-            return -3;
+            return -4;
         }
-        D_003F2BA0.source = (u32) D_004017E0;
-        D_003F2BA0.destination = (s16) D_004017A0->files[D_004017C8].buffer;
+        D_004017C4 = 0;
         D_004017C2 = D_00401784;
-        D_003F2BA0.size = D_004017D0 << 11;
-        D_003F2BA0.mode = 0;
-        D_004017C4 = SifSetDma(&D_003F2BA0, 1);
-        if (D_004017C4 == 0) {
-            return -2;
-        }
-        D_004017D0 = 0;
-        D_004017CC = 0;
-        return 1;
-    }
-    if (D_004017C4 == 0) {
         return 0;
     }
-    if (SifDmaStat(D_004017C4) >= 0) {
-        return 1;
-    }
-    if (iopCommand(0x160, D_004017C8, D_004017CC, 0) <= 0) {
-        return -4;
-    }
-    D_004017C4 = 0;
-    D_004017C2 = D_00401784;
-    return 0;
+    return 1;
 }

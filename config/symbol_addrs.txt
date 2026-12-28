@@ -406,3 +406,12 @@ gsSetTrxpos = 0x00277100;
 gsSetTrxreg = 0x00277130;
 gsSetTrxdir = 0x00277160;
 gsSendChain = 0x00277188;
+
+// Movie playback: the video-in ring the stream is read into and the video-out
+// ring of decoded pictures.
+movVblank = 0x002771C8; // vertical blank handler, takes a picture's tag from video-out and steps its status by field
+viBufBeginPut = 0x00278DA8; // under a semaphore, gives the free part of the ring as up to two spans
+isPtsInRegion = 0x002796C8; // is a stream position inside one of the queued time stamp spans
+voBufIsEmpty = 0x00279D18; // count of pictures is zero
+voBufGetTag = 0x00279D28; // the oldest picture's tag and data
+voBufDecCount = 0x00279DE0; // drops one picture from the count
