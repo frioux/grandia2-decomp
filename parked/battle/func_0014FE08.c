@@ -90,8 +90,8 @@ void func_0014FE08(Actor *actor) {
                             }
                         }
                         ((void (*)()) (*((s32 *) 0x100A20)))(texture, image, 0);
-                        image++;
                         texture++;
+                        image++;
                     }
                     D_00165E40.items = D_00165E00;
                     do {
