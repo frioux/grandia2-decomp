@@ -1,18 +1,19 @@
 #include "common.h"
+#include "field_light.h"
 #include "field_debug.h"
 
-void func_001782F8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 4);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 8);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0xC);
+void LightGetPositionXYZ(FieldLight *light, f32 *x, f32 *y, f32 *z) {
+    *x = light->pos[0];
+    *y = light->pos[1];
+    *z = light->pos[2];
 }
 
-void func_00178318(void *arg0) {
-    *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) | 1);
+void LightOn(FieldLight *light) {
+    light->flags |= 1;
 }
 
-void func_00178328(void *arg0) {
-    *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) & 0xFE);
+void LightOff(FieldLight *light) {
+    light->flags &= ~1;
 }
 
 typedef struct {
@@ -60,7 +61,7 @@ extern f32 D_002457B0;
 
 Member *func_001CEE38(s32 index);
 Light *func_0021A488(s32 type);
-void func_001781D8(Light *light, f32 x, f32 y, f32 z);
+void LightSetColor(Light *light, f32 x, f32 y, f32 z);
 
 #define njSin (*(f32 (**)(f32))0x101978)
 #define njCos (*(f32 (**)(f32))0x10192C)
@@ -223,7 +224,7 @@ void DebugLightTestPage(void) {
     x = D_0024579C * njSin(D_002457B0 * D_002457AC) + 1.0f;
     y = D_0024579C * njCos(D_002457B0 * D_002457AC) + 1.0f;
     z = njSin(D_002457B0 * D_002457AC);
-    func_001781D8(light, x, y, D_0024579C * (z - njCos(D_002457B0 * D_002457AC)) + 1.0f);
+    LightSetColor(light, x, y, D_0024579C * (z - njCos(D_002457B0 * D_002457AC)) + 1.0f);
     (*(void (**)(char *))0x100A14)(D_00236420);
     (*(s32 (**)(s32))0x100A24)(0);
     D_00236440[0].x = pos.x;

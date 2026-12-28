@@ -57,7 +57,7 @@ extern u32 D_00239E90;
 extern u32 D_00239E94;
 extern u32 D_00239E98;
 extern DmaTimes D_0023A240;
-extern s32 func_00178DD0(void);
+extern s32 DebugGetMode(void);
 
 /* prints the frame times in milliseconds, colored by how bad they are */
 void func_0017E898(void) {
@@ -77,7 +77,7 @@ void func_0017E898(void) {
     gs += ((f32)
 (*((u32 (**)(u32)) 0x1017F8))((&D_0023A240)->unk34)
 ) / 333.33f;
-    if (func_00178DD0() == 1) {
+    if (DebugGetMode() == 1) {
         x = 0x1B;
         y = 0x1C;
     } else {

@@ -27,7 +27,7 @@ extern s8 D_00246810;
 void MsgPlaySound(s32 sound);
 void MsgTick(void);
 s32 ScriptVarRead(s32 width, s32 var);
-s32 func_00178DD0(void);
+s32 DebugGetMode(void);
 void func_00188B48(void);
 void func_00188BF8(void);
 void func_00188C38(void);
@@ -159,7 +159,7 @@ void func_001AAC68(void) {
                 func_001A8070();
             }
         } else {
-            if ((func_00178DD0() != 0) && (D_00236B7C != 0)) {
+            if ((DebugGetMode() != 0) && (D_00236B7C != 0)) {
                 func_00188B48();
                 func_00188C38();
                 func_00188BF8();
@@ -203,7 +203,7 @@ void func_001AAC68(void) {
                                 gFieldPad->held = 0;
                                 gFieldPad->pressed = 0;
                             }
-                            if (((func_00178DD0() != 0) && (D_002397FD != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
+                            if (((DebugGetMode() != 0) && (D_002397FD != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
                                 func_001A3E50(1);
                                 if (gFieldPad->held & 0x200) {
                                     func_00204B60(0);

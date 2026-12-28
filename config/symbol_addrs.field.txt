@@ -233,10 +233,12 @@ VecSnapToAxisF = 0x00185A18;
 DebugErrorPage = 0x0017E630; // the top menu's ERROR entry
 DebugMem2Page = 0x00183CB0; // the MEM2 entry
 DebugLoadFile = 0x00181510; // opens a file, allocates its size and reads it
+DebugLoadFileB = 0x001815F0; // same code as DebugLoadFile
 gDebugScenarioPage = 0x00236B34;
 gDebugMode = 0x00236468; // the debug menu is showing
 gDebugResult = 0x00245884; // the row a list page returns
 FieldDebugMenu = 0x00179458;
+DebugMoveLeaderHeight = 0x00179D58; // debug buttons move the party leader up and down by 10
 
 // angle helpers of model nodes, one copy per source file (from their code: degrees <-> 0x10000 a turn)
 ObjSetRotation = 0x00199770;
@@ -344,7 +346,15 @@ func_001C3388 = 0x001C3388; // type:func size:0x310
 func_001C3698 = 0x001C3698; // type:func size:0x2E8
 // debug menu pages, named by their menu entries, and the camera script editor
 DebugTestModePage = 0x00178040;
+LightSetColor = 0x001781D8; // the light test page passes intensities near 1
+LightSetPosition = 0x001782A8; // the light test page writes the same words as the position
+LightGetPosition = 0x001782C8;
+LightSetPositionXYZ = 0x001782E8;
+LightGetPositionXYZ = 0x001782F8;
+LightOn = 0x00178318; // sets bit 0 of the flags the light test page sets
+LightOff = 0x00178328;
 DebugLightTestPage = 0x00178338;
+DebugGetMode = 0x00178DD0; // returns gDebugMode
 DebugCameraPage = 0x00179DF8;
 DebugPerformancePage = 0x0017B0D8;
 DebugProgramCallPage = 0x0017B878;
@@ -378,6 +388,7 @@ VecDotD = 0x00180988;
 VecSnapToAxisD = 0x001809B8;
 DebugSoundPage = 0x00180AE0;
 DebugDisplayModePage = 0x001816D0;
+DebugFindModel = 0x00182338; // the model of a character, object or effect, by kind and number
 DebugObjectPage = 0x001823E8;
 VecAddDirE = 0x00182F80; // inline vector math, one copy per source file
 VecSubDirE = 0x00182FC8;

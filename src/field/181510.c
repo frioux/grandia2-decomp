@@ -25,7 +25,7 @@ s32 DebugLoadFile(char *name) {
     return data;
 }
 
-s32 func_001815F0(char *name) {
+s32 DebugLoadFileB(char *name) {
     s32 info[4];
     s32 file;
     s32 data;
