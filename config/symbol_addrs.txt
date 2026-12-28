@@ -1127,3 +1127,7 @@ sceSifRemoveRpcQueue = 0x002A7E70;
 sceSifGetNextRequest = 0x002A7EF8;
 _sceSifLoadModule = 0x002A9470;
 func_002A8168 = 0x002A8168; // type:func the free packet search that follows the server loop
+// newlib string functions, from what they do
+strchr = 0x0029C2FC;
+strncat = 0x0029C820;
+strncmp = 0x0029C9D0;
