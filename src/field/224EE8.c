@@ -16,3 +16,26 @@ void func_00224EE8(s32 arg0, u16 *arg1) {
     arg1[2] = D_0023B218[arg0].unk4;
     arg1[3] = D_0023B218[arg0].unk6;
 }
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 w;
+} S224F30;
+
+void func_00224F30(s32 arg0, S224F30 *arg1) {
+    arg0 &= 7;
+    if (arg1->x > 0) {
+        D_0023B218[arg0].unk0 = arg1->x;
+    }
+    D_0023B218[arg0].unk2 = arg1->y;
+    if (arg1->z < 0) {
+        D_0023B218[arg0].unk4 = 0;
+    } else if (arg1->z >= 0x100) {
+        D_0023B218[arg0].unk4 = 0xFF;
+    } else {
+        D_0023B218[arg0].unk4 = arg1->z;
+    }
+    D_0023B218[arg0].unk6 = arg1->w & 1;
+}
