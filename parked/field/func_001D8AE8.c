@@ -1,4 +1,4 @@
-/* Score 205: right length; registers, operands or order differ. */
+/* Score 60: one load is a slot early. */
 #include "common.h"
 
 typedef struct {
@@ -47,7 +47,7 @@ typedef struct {
     Motion001D8AE8 *motions[4];
 } Act001D8AE8;
 
-extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
+extern void func_001DA4A8(f32 dist, f32 pitch, f32 yaw, f32 *out);
 extern s32 func_001D9AA8(Act001D8AE8 *o, f32 *pos, s32 arg2, s32 arg3);
 
 s32 func_001D8AE8(void *arg0, Act001D8AE8 *o, s32 range, s32 arg3) {
@@ -73,14 +73,13 @@ s32 func_001D8AE8(void *arg0, Act001D8AE8 *o, s32 range, s32 arg3) {
     } else {
         o->flags |= 0x400;
     }
-    func_001DA4A8(v, dist, 90.0f, o->angle);
-    m = o->model;
-    o->pos[0] = m->pos[0] + v[0] * dist;
+    func_001DA4A8(dist, 90.0f, o->angle, v);
+    o->pos[0] = o->model->pos[0] + v[0] * dist;
     o->pos[1] = 0;
-    o->pos[2] = m->pos[2] + v[2] * dist;
+    o->pos[2] = o->model->pos[2] + v[2] * dist;
     func_001D9AA8(o, o->pos, dist, 1);
     if (dist == 1.0f || dist == 0.0f) {
-        o->unk18 = o->unk20 = 0.1f;
+        o->unk20 = o->unk18 = 0.1f;
     }
     if (r == 0) {
         o->state = 0;
