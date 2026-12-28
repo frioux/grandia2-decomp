@@ -58,3 +58,95 @@ s32 func_0010B528(f32 *out, BtlSeg *a, BtlSeg *b) {
     }
     return 1;
 }
+
+typedef struct {
+    f32 x, y;
+} Point0010B770;
+
+typedef struct {
+    f32 x, y, radius;
+} Circle0010B770;
+
+typedef struct {
+    f32 x0, y0, x1, y1;
+} Segment0010B770;
+
+typedef struct {
+    Point0010B770 a, b;
+} Pair0010B770;
+
+#define NORMALIZE (*(void (**)(f32 *))0x100AA4)
+#define SQRT (*(f32 (**)(f32))0x100A4C)
+
+/* Where a segment's line crosses a circle; bits say which crossings are on the segment. */
+s32 func_0010B770(Point0010B770 *out, Circle0010B770 *circle, Segment0010B770 *seg) {
+    Point0010B770 end[2];
+    f32 normal[3];
+    Point0010B770 cross[2];
+    f32 x, y;
+    f32 dx, dy, ex, ey;
+    f32 m1, m2, c1, c2;
+    f32 d;
+    f32 half;
+    s32 hit;
+
+    normal[0] = seg->y0 - seg->y1;
+    normal[1] = seg->x1 - seg->x0;
+    normal[2] = 0.0f;
+    NORMALIZE(normal);
+    end[0].x = circle->x + normal[0] * circle->radius;
+    end[0].y = circle->y + normal[1] * circle->radius;
+    end[1].x = circle->x - normal[0] * circle->radius;
+    end[1].y = circle->y - normal[1] * circle->radius;
+    dy = seg->y1 - seg->y0;
+    dx = seg->x1 - seg->x0;
+    ex = end[1].x - end[0].x;
+    ey = end[1].y - end[0].y;
+    m1 = dy / dx;
+    m2 = ey / ex;
+    c2 = end[0].y - m2 * end[0].x;
+    c1 = seg->y0 - m1 * seg->x0;
+    if (dx == 0.0f || ey == 0.0f) {
+        x = seg->x0;
+        y = end[0].y;
+    } else if (ex == 0.0f || dy == 0.0f) {
+        x = end[0].x;
+        y = seg->y0;
+    } else {
+        x = (c2 - c1) / (m1 - m2);
+        y = m1 * x + c1;
+    }
+    d = SQRT((x - circle->x) * (x - circle->x) + (y - circle->y) * (y - circle->y));
+    hit = 0;
+    if (circle->radius < d) {
+        return 0;
+    }
+    half = SQRT(circle->radius * circle->radius - d * d);
+    end[0].x = seg->x1 - seg->x0;
+    end[0].y = seg->y1 - seg->y0;
+    end[1].x = 0.0f;
+    NORMALIZE(&end[0].x);
+    cross[0].x = x + end[0].x * half;
+    cross[0].y = y + end[0].y * half;
+    cross[1].x = x - end[0].x * half;
+    cross[1].y = y - end[0].y * half;
+    if (seg->x1 - seg->x0 == 0.0f) {
+        if ((seg->y0 <= cross[0].y && cross[0].y <= seg->y1) || (cross[0].y <= seg->y0 && seg->y1 <= cross[0].y)) {
+            hit = 1;
+        }
+        if ((seg->y0 <= cross[1].y && cross[1].y <= seg->y1) || (cross[1].y <= seg->y0 && seg->y1 <= cross[1].y)) {
+            hit ^= 2;
+        }
+    } else {
+        if ((seg->x0 <= cross[0].x && cross[0].x <= seg->x1) || (cross[0].x <= seg->x0 && seg->x1 <= cross[0].x)) {
+            hit = 1;
+        }
+        if ((seg->x0 <= cross[1].x && cross[1].x <= seg->x1) || (cross[1].x <= seg->x0 && seg->x1 <= cross[1].x)) {
+            hit ^= 2;
+        }
+    }
+    if (out != NULL) {
+        *(Pair0010B770 *)out = *(Pair0010B770 *)cross;
+    }
+    return hit;
+}
