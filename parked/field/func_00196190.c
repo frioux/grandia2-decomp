@@ -1,4 +1,4 @@
-/* PARKED: score 2295 (880 bytes, the disc's size). The disc keeps the line
+/* PARKED: score 1906 (880 bytes, the disc's size). The disc keeps the line
  * count and the memcpy addresses on the stack and reloads the upper half of
  * D_00236DF8 and the 0x17 in the loop; here gcc hoists both, so the saved
  * registers differ. A version with `c` unset on the first pass scores lower
@@ -25,7 +25,6 @@ void func_00196190(u8 *text, s32 length) {
     s16 width;
     s16 width2;
     s32 lines;
-    s32 left;
     s32 right;
     u32 step;
     s32 i;
@@ -49,6 +48,7 @@ void func_00196190(u8 *text, s32 length) {
                 }
                 break;
             } else {
+                    s32 left;
                 code = p[0];
                 if (p[1] >= 0xF0) {
                     p++;
@@ -58,11 +58,13 @@ void func_00196190(u8 *text, s32 length) {
                 p++;
                 func_0019EBC8(&code, &left, &right);
                 if (D_00236DF8 == 0) {
+                        s32 left;
                     step = (left + right) + 3;
                     if (step >= 0x1A) {
                         step = 0x18;
                     }
                 } else {
+                        s32 left;
                     step = (left + right) + 3;
                     if (step >= 0xE) {
                         step = 0xE;
