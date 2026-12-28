@@ -3,9 +3,9 @@
   {
    "name": "SLUS_201.94",
    "functions": 2352,
-   "matched_functions": 1903,
+   "matched_functions": 2100,
    "code": 370904,
-   "matched_code": 195632,
+   "matched_code": 228100,
    "game": {
     "functions": 1529,
     "matched_functions": 1356,
@@ -14,22 +14,28 @@
    },
    "libraries": {
     "newlib libc": {
-     "functions": 105,
-     "matched_functions": 79,
-     "code": 38912,
-     "matched_code": 23848
+     "functions": 116,
+     "matched_functions": 102,
+     "code": 42368,
+     "matched_code": 38528
     },
     "libkernl, SIF and fileio": {
      "functions": 140,
-     "matched_functions": 89,
+     "matched_functions": 112,
      "code": 20024,
-     "matched_code": 9288
+     "matched_code": 11696
     },
     "libgcc soft double": {
-     "functions": 50,
-     "matched_functions": 44,
-     "code": 9972,
-     "matched_code": 9204
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
+    },
+    "libm": {
+     "functions": 58,
+     "matched_functions": 58,
+     "code": 29860,
+     "matched_code": 29860
     },
     "libmpeg and libipu": {
      "functions": 142,
@@ -38,22 +44,16 @@
      "matched_code": 25836
     },
     "libkernl": {
-     "functions": 130,
-     "matched_functions": 0,
-     "code": 2080,
-     "matched_code": 0
+     "functions": 138,
+     "matched_functions": 138,
+     "code": 2204,
+     "matched_code": 2204
     },
     "libmc": {
      "functions": 24,
      "matched_functions": 24,
      "code": 4540,
      "matched_code": 4540
-    },
-    "libm": {
-     "functions": 58,
-     "matched_functions": 33,
-     "code": 29860,
-     "matched_code": 13904
     },
     "libpad": {
      "functions": 30,
@@ -99,25 +99,38 @@
     },
     "libgcc startup": {
      "functions": 3,
-     "matched_functions": 2,
+     "matched_functions": 3,
      "code": 292,
-     "matched_code": 260
+     "matched_code": 292
     }
    }
   },
   {
    "name": "FIELD.BIN",
    "functions": 3459,
-   "matched_functions": 2819,
+   "matched_functions": 2822,
    "code": 772696,
-   "matched_code": 323704,
+   "matched_code": 324832,
    "game": {
-    "functions": 3459,
-    "matched_functions": 2819,
-    "code": 772696,
-    "matched_code": 323704
+    "functions": 3425,
+    "matched_functions": 2788,
+    "code": 766012,
+    "matched_code": 318148
    },
-   "libraries": {}
+   "libraries": {
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
+    },
+    "libgcc startup": {
+     "functions": 3,
+     "matched_functions": 3,
+     "code": 292,
+     "matched_code": 292
+    }
+   }
   },
   {
    "name": "BATTLE.BIN",
@@ -126,10 +139,10 @@
    "code": 364156,
    "matched_code": 59932,
    "game": {
-    "functions": 647,
-    "matched_functions": 329,
-    "code": 357764,
-    "matched_code": 53540
+    "functions": 643,
+    "matched_functions": 325,
+    "code": 357444,
+    "matched_code": 53220
    },
    "libraries": {
     "libgcc": {
@@ -137,6 +150,12 @@
      "matched_functions": 31,
      "code": 6392,
      "matched_code": 6392
+    },
+    "libgcc startup": {
+     "functions": 4,
+     "matched_functions": 4,
+     "code": 320,
+     "matched_code": 320
     }
    }
   },
@@ -147,10 +166,10 @@
    "code": 63440,
    "matched_code": 22672,
    "game": {
-    "functions": 259,
-    "matched_functions": 171,
-    "code": 57048,
-    "matched_code": 16280
+    "functions": 253,
+    "matched_functions": 165,
+    "code": 56732,
+    "matched_code": 15964
    },
    "libraries": {
     "libgcc": {
@@ -158,6 +177,12 @@
      "matched_functions": 31,
      "code": 6392,
      "matched_code": 6392
+    },
+    "libgcc startup": {
+     "functions": 6,
+     "matched_functions": 6,
+     "code": 316,
+     "matched_code": 316
     }
    }
   },
@@ -168,10 +193,10 @@
    "code": 12764,
    "matched_code": 7596,
    "game": {
-    "functions": 17,
-    "matched_functions": 10,
-    "code": 6372,
-    "matched_code": 1204
+    "functions": 13,
+    "matched_functions": 6,
+    "code": 6072,
+    "matched_code": 904
    },
    "libraries": {
     "libgcc": {
@@ -179,6 +204,12 @@
      "matched_functions": 31,
      "code": 6392,
      "matched_code": 6392
+    },
+    "libgcc startup": {
+     "functions": 4,
+     "matched_functions": 4,
+     "code": 300,
+     "matched_code": 300
     }
    }
   },
@@ -189,10 +220,10 @@
    "code": 30836,
    "matched_code": 19724,
    "game": {
-    "functions": 152,
-    "matched_functions": 131,
-    "code": 24444,
-    "matched_code": 13332
+    "functions": 146,
+    "matched_functions": 125,
+    "code": 24128,
+    "matched_code": 13016
    },
    "libraries": {
     "libgcc": {
@@ -200,6 +231,12 @@
      "matched_functions": 31,
      "code": 6392,
      "matched_code": 6392
+    },
+    "libgcc startup": {
+     "functions": 6,
+     "matched_functions": 6,
+     "code": 316,
+     "matched_code": 316
     }
    }
   },
@@ -210,12 +247,19 @@
    "code": 2144,
    "matched_code": 1692,
    "game": {
-    "functions": 14,
-    "matched_functions": 10,
-    "code": 2144,
-    "matched_code": 1692
+    "functions": 11,
+    "matched_functions": 7,
+    "code": 1852,
+    "matched_code": 1400
    },
-   "libraries": {}
+   "libraries": {
+    "libgcc startup": {
+     "functions": 3,
+     "matched_functions": 3,
+     "code": 292,
+     "matched_code": 292
+    }
+   }
   }
  ],
  "milestones": [
