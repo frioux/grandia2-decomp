@@ -44,7 +44,11 @@ def assemble(text, g, debug, work, opt="-O2"):
         count = iter(range(1 << 30))
         assembly = MARK.sub(lambda m: f"__line_{next(count)}_{m.group(2)}:\n", assembly)
         assembly = re.sub(r"^\s*\.stab[sn] .*\n", "", assembly, flags=re.M)
-    out.write_text(compile_py.fixups(assembly), errors="surrogateescape")
+    # the fix-ups of g2fix.h, which the engine can do alone
+    core.build_engine()
+    fixed = subprocess.run([core.ENGINE, "-F"], input=assembly.encode(errors="surrogateescape"), check=True,
+                           capture_output=True).stdout
+    out.write_bytes(fixed)
     obj = Path(work) / "a.o"
     subprocess.run([core.AS, "-EL", "-mcpu=r5900", "-mabi=eabi", f"-G{g}", *(["-g"] if opt == "-O0" else []),
                     out, "-o", obj], check=True,

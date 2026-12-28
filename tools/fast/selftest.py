@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""Hold the scoring engine to tools/compile.py, so the two can't drift apart.
+"""Hold the scoring engine to the build's compiler (g2cc.c), so the two can't drift apart.
 
     selftest.py [-j N]        (`make fast-test`, on a built tree, outside the container)
 
-The engine (g2score.c) repeats in C what compile.py does to the compiler's
-assembly. Two checks: every C file in src/ must compile to the same code,
-.rodata and relocations both ways, and the text fix-ups must agree on assembly
-made to reach every rule, including ones no file in src/ happens to need.
+The engine (g2score.c) shares g2cc's assembly fix-ups (g2fix.h) but runs the
+compiler and lays out jump tables its own way: every C file in src/ must
+compile to the same code, .rodata and relocations both ways.
 """
 
 import argparse
-import itertools
 import struct
 import subprocess
 import sys
@@ -22,52 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import compile as compile_py  # noqa: E402
 import core  # noqa: E402
-
-# every three of these in a row, which between them begin and end every rule
-LINES = [
-    # a float compare's nop
-    "\t#nop\n", "\tnop\n", "\tc.lt.s\t$f0,$f1\n", "\tc.eq.d\t$f0,$f2\n",
-    # a delay slot gcc filled itself (the branch and slot follow)
-    "\t.set\tnoreorder\n", "\t.set\tnoreorder\n\t.set\tnomacro\n",
-    # divides and square roots, and the integer divide, which is left alone
-    "\tdiv.s\t$f0,$f1,$f2\n", "\tsqrt.s\t$f0,$f1\n", "\trsqrt.s\t$f0,$f1,$f2\n", "\tdiv\t$0,$4,$5\n",
-    # conversions
-    "\tmtc1\t$2,$f0\n", "\tcvt.s.w\t$f0,$f0\n", "\tcvt.w.s\t$f0,$f1\n", "\ttrunc.w.s\t$f0,$f1,$2\n",
-    # ei, inside and outside its asm block
-    "\tei\n", " #NO_APP\n", "\tei\n #NO_APP\n",
-    # volatile accesses
-    "\t#.set\tvolatile\n", "\t#.set\tnovolatile\n",
-    # a branch after a double loaded from memory
-    "\tli.d\t$4,1.00000000000000005551e-1\n", "\tli.d\t$4,1.00000000000000000000e0\n",
-    # jumps and branches, likely ones, and what only looks like one
-    "\tb\t$L3\n", "\tbne\t$2,$0,$L3\n", "\tbc1t\t$L3\n", "\tbeql\t$2,$0,$L3\n", "\tbc1fl\t$L3\n",
-    "\tj\t$31\n", "\tj\t$L3\n", "\tjal\tf\n", "\tjal\t$31,$2\n", "\tjr\t$2\n", "\tjalr\t$2\n", "\tbreak\t7\n",
-]
-
-
-def fixup_cases():
-    """Assembly reaching every rule of the fix-ups, alone and in threes."""
-    yield "".join(LINES)
-    for three in itertools.product(LINES, repeat=3):
-        yield "\tmove\t$2,$0\n" + "".join(three) + "\tj\t$31\n"
-
-
-def check_fixups():
-    cases = list(fixup_cases())
-    # one run of the engine: the marker line matches no rule and keeps cases apart
-    gap = "\t# case\n"
-    theirs = subprocess.run([core.ENGINE, "-F"], input=gap.join(cases), check=True,
-                            capture_output=True, text=True).stdout
-    ours = compile_py.fixups(gap.join(cases))
-    if ours == theirs:
-        print(f"fix-ups: {len(cases)} cases agree")
-        return 0
-    for case, a, b in zip(cases, ours.split(gap), theirs.split(gap)):
-        if a != b:
-            print(f"fix-ups differ on:\n{case}compile.py:\n{a}g2score:\n{b}")
-            break
-    return 1
-
 
 def sections(data):
     """{name: (bytes, relocations)} of the code and read-only data of an ELF32 object."""
@@ -101,8 +53,7 @@ def main():
         sys.exit("run this on the build machine, outside the container (make fast-test)")
     jobs = args.j or core.default_jobs()
     core.build_engine()
-    status = check_fixups()
-
+    status = 0
     total, different = 0, []
     with tempfile.TemporaryDirectory(prefix="g2selftest-", dir=core.tmp_root()) as work:
         work = Path(work)
@@ -145,7 +96,7 @@ def main():
         print(f"objects differ for {len(different)} of {total} files: {', '.join(different[:20])}")
         status = 1
     else:
-        print(f"objects: {total} C files compile the same with compile.py and g2score")
+        print(f"objects: {total} C files compile the same with g2cc and g2score")
     sys.exit(status)
 
 

@@ -47,7 +47,7 @@ def forward(tool, argv, sources=(), fetch=()):
     """Run `tool argv` remotely with `sources` copied over; copy `fetch` paths back."""
     if os.environ.get("FAST_REMOTE"):
         sys.exit("the compilers are missing on the build machine: run tools/remote.sh make setup")
-    patterns = ("tools/*.py", "tools/fast/*.py", "tools/fast/*/*.py", "tools/fast/*.c", "include/*.h", "config/symbol_addrs*.txt",
+    patterns = ("tools/*.py", "tools/fast/*.py", "tools/fast/*/*.py", "tools/fast/*.[ch]", "include/*.h", "config/symbol_addrs*.txt",
                 "parked/*/*.c")
     paths = [p for pattern in patterns for p in ROOT.glob(pattern)]
     for source in sources:
