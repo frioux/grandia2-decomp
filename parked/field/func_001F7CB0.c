@@ -1,76 +1,78 @@
+/* score 45 */
 #include "common.h"
+#pragma nosched
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Point;
+struct FldMoveCmd;
+struct FldMoveCmd *func_001F6940(void);
+s16 func_001F7CB0(f32 *, f32, f32);
+void func_001F6AF8(struct FldMoveCmd *);
+s32 func_001F6A20(s32, s32);
 
-typedef struct {
-    Point point;
-    f32 unkC;
-    f32 unk10;
-} Motion;
+struct FldMoveCmd;
 
-typedef struct {
+typedef struct FldMoveCmdMove {
+    f32 pos[3];
+    u8 padC[4];
+    f32 speed;
+    f32 speed2;
+} FldMoveCmdMove;
+
+typedef struct FldMoveCmdK4 {
+    s32 a;
+    s32 b;
+    f32 c;
+    f32 d;
+    s16 e;
+} FldMoveCmdK4;
+
+typedef struct FldMoveCmd {
     s16 id;
-    s8 group;
-    s8 member;
+    s8 kind;
+    s8 type;
     s8 state;
-    s8 unk5;
+    u8 flags;
     s16 unk6;
-    u8 pad8[4];
-    Motion motion;
-} Character;
+    u8 pad8[8];
+    union {
+        FldMoveCmdMove move;
+        struct {
+            s32 a;
+            s32 b;
+            s16 c;
+            s16 d;
+        } i;
+        struct {
+            s32 a;
+            f32 b;
+            s16 c;
+            s16 d;
+        } f;
+        FldMoveCmdK4 k4;
+    } u;
+    u8 pad28[8];
+    struct FldMoveCmd *next;
+    u8 pad34[0xC];
+} FldMoveCmd;
+s16 func_001F7CB0(f32 *v, f32 f1, f32 f2) {
+    FldMoveCmd *n;
+    FldMoveCmdMove *p;
 
-extern Character *func_001F6940(void);
-extern void func_001F6A20(s32, s32);
-extern void func_001F6AF8(Character *);
-
-s16 func_001F7CB0(Point *point, f32 first, f32 second) {
-    Character *character;
-    Motion *motion;
-
-    if (point->x == 0.0f && point->y == 0.0f && point->z == 0.0f) {
+    if (v[0] == 0.0f && v[1] == 0.0f && v[2] == 0.0f) {
         func_001F6A20(3, 2);
         return 0;
     }
-    character = func_001F6940();
-    character->group = 3;
-    character->member = 2;
-    character->state = 0;
-    character->unk5 = 0;
-    character->unk6 = 0;
-    motion = &character->motion;
-//{
-    motion->point.x = point->x;
-    motion->point.y = point->y;
-    motion->point.z = point->z;
-//|
-    {
-        f32 *from = &point->x;
-        f32 *to = &motion->point.x;
-
-        *to = *from++;
-        to[1] = from[0];
-        to[2] = from[1];
-    }
-//|
-    {
-        f32 *from = &point->x;
-
-        motion->point.x = *from++;
-        motion->point.y = from[0];
-        motion->point.z = from[1];
-    }
-//}
-//{
-    motion->unk10 = second;
-    motion->unkC = first;
-//|
-    motion->unkC = first;
-    motion->unk10 = second;
-//}
-    func_001F6AF8(character);
-    return character->id;
+    n = func_001F6940();
+    n->kind = 3;
+    n->type = 2;
+    n->state = 0;
+    n->flags = 0;
+    n->unk6 = 0;
+    p = &n->u.move;
+    n->u.move.pos[0] = *v++;
+    n->u.move.pos[1] = v[0];
+    n->u.move.pos[2] = v[1];
+    p->speed = f1;
+    p->speed2 = f2;
+    func_001F6AF8(n);
+    return n->id;
 }

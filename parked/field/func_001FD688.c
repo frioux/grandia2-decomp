@@ -1,16 +1,35 @@
-/* map by index: branch layout of the range test. */
+/* score 120 */
 #include "common.h"
 
-typedef struct {
+typedef f32 FVECTOR[4] __attribute__((aligned(16)));
+
+typedef struct MapWall {
     s32 count;
-    s32 maps[1];
-} MapList;
+    f32 radius;
+    union {
+        s32 i;
+        u16 h;
+    } attr;
+    s16 top;
+    s16 bottom;
+    f32 cx;
+    f32 unk14;
+    f32 cz;
+    f32 unk1C;
+    FVECTOR points[1];
+} MapWall;
 
-extern MapList *gFieldMapList;
-
-s32 func_001FD688(s32 i) {
-    if (i < 0 || i >= gFieldMapList->count) {
-        return -1;
+typedef struct MapWallList {
+    s32 count;
+    MapWall *items[1024];
+} MapWallList;
+extern MapWallList *gFieldMapList;
+s32 func_001FD688(s32 arg0) {
+    if (arg0 < 0) {
+        return 0;
     }
-    return gFieldMapList->maps[i];
+    if (arg0 >= gFieldMapList->count) {
+        return 0;
+    }
+    return (s32)gFieldMapList->items[arg0];
 }
