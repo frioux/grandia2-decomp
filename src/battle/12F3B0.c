@@ -16,3 +16,75 @@ void func_0012F3B0(s32 arg0) {
         }
     }
 }
+
+typedef struct {
+    f32 x, y, z;
+} Vec0012F400;
+
+typedef struct {
+    s32 x, y, z;
+    s32 flags;
+} Point0012F400;
+
+typedef struct {
+    s32 type;
+    Vec0012F400 position;       /* +0x4 */
+    s32 facing;                 /* +0x10 */
+    Vec0012F400 angle;          /* +0x14 */
+    f32 size;                   /* +0x20 */
+    s32 handle[2];              /* +0x24 */
+    s32 unk2C[4];               /* +0x2C */
+    Point0012F400 point[4];     /* +0x3C */
+} Trail0012F400;
+
+typedef struct {
+    s32 id;
+    u8 pad4[0x34];
+    f32 size;                   /* +0x38 */
+    u8 pad3C[0x44];
+    Vec0012F400 position;       /* +0x80 */
+    u8 pad8C[0x1C];
+    s32 facing;                 /* +0xA8 */
+    u8 padAC[8];
+    Vec0012F400 angle;          /* +0xB4 */
+} Unit0012F400;
+
+extern Trail0012F400 *D_0016F2B8[];
+extern void *func_0010F410(s32);
+extern s32 func_0012F2C8(s32);
+
+/* Gives a unit's blade one more pair of points for its trail. */
+void func_0012F400(Unit0012F400 *unit, s32 blade, Point0012F400 *points, s32 length, s32 type) {
+    Trail0012F400 *trail = D_0016F2B8[unit->id];
+    s32 i;
+    s32 j;
+
+    if (trail == NULL) {
+        trail = D_0016F2B8[unit->id] = func_0010F410(0x7C);
+        trail->handle[1] = -1;
+        trail->handle[0] = -1;
+        trail->unk2C[3] = 0xFF;
+        trail->unk2C[2] = 0xFF;
+        trail->unk2C[1] = 0xFF;
+        trail->unk2C[0] = 0xFF;
+        trail->type = type;
+        trail->position = unit->position;
+        trail->facing = unit->facing;
+        trail->angle = unit->angle;
+        trail->size = unit->size;
+    }
+    if (trail->handle[blade] < 0) {
+        trail->handle[blade] = func_0012F2C8(length * type);
+    }
+    blade *= 2;
+    for (i = 0; i < 2; i++) {
+        if (points->flags > 0xFFFF || type >= 2) {
+            points->flags &= 0xFFFF;
+            trail->unk2C[blade + i] = 0;
+        } else {
+            trail->unk2C[blade + i] = 1;
+        }
+        trail->point[blade + i] = *points;
+        points++;
+    }
+}
