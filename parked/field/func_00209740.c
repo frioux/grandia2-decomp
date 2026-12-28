@@ -1,4 +1,4 @@
-/* score 2490 - 4 instructions fewer than the disc, so the shape of the code differs */
+/* score 1215 - register order of the constants and the zero stores */
 #include "common.h"
 
 typedef struct S209740Src {
@@ -20,7 +20,7 @@ typedef struct S209740Src {
 typedef struct S209740 {
     u16 type;
     u16 unk2;
-    s32 flags;
+    u32 flags;
     s32 unk8;
     f32 unkC;
     f32 unk10;
@@ -45,7 +45,6 @@ S209740 *func_00209740(S209740Src *src) {
     S209740 *head;
     S209740 *node;
     s32 kind;
-    s32 ones;
 
     head = func_00209408();
     node = head;
@@ -57,16 +56,17 @@ S209740 *func_00209740(S209740Src *src) {
         node->unk18 = src->unk14;
         node->unk14 = src->unk10;
         node->unk1C = src->unk18;
-        if ((src->unk14 & 0xFFFF) > 15) {
+        if ((node->unk18 & 0xFFFF) > 15) {
             kind = 0;
         }
+        node->unk20 = src->unk1C;
         node->unk24 = src->unk20;
-        if ((src->unk18 & 0xFFFF) > 15) {
+        if ((node->unk1C & 0xFFFF) > 15) {
         } else {
             kind++;
         }
         node->unk28 = src->unk24;
-        if ((src->unk1C & 0xFFFF) > 15) {
+        if ((node->unk20 & 0xFFFF) > 15) {
         } else {
             kind++;
         }
@@ -74,7 +74,6 @@ S209740 *func_00209740(S209740Src *src) {
         node->unk8 = src->unk4;
         node->unk2 = 0;
         node->unk2C = src->unk28;
-        node->unk20 = src->unk1C;
         node->unk3C = 0;
         node->unk40 = 0;
         node->child = 0;
@@ -82,9 +81,9 @@ S209740 *func_00209740(S209740Src *src) {
         node->unk38 = 0;
         node->unk3A = 0;
         if (kind == 3) {
-            node->flags = src->flags | 4;
+            node->flags |= 4;
         }
-        ones = 0;
+        kind = 0;
         {
             f32 x = node->unk24;
             f32 y = node->unk28;
@@ -92,16 +91,16 @@ S209740 *func_00209740(S209740Src *src) {
 
             if (__builtin_fabsf(x - 1.0f) < 0.01f) {
                 x = 1.0f;
-                ones = 1;
+                kind = 1;
             }
             if (__builtin_fabsf(y - 1.0f) < 0.01f) {
                 y = 1.0f;
-                ones++;
+                kind++;
             }
             if (__builtin_fabsf(z - 1.0f) < 0.01f) {
-                ones++;
+                kind++;
             }
-            if (ones == 3) {
+            if (kind == 3) {
                 node->flags |= 4;
             } else {
                 node->flags &= ~4;
@@ -115,10 +114,10 @@ S209740 *func_00209740(S209740Src *src) {
         if (src->child != 0) {
             node->child = func_00209740(src->child);
         }
-        src = src->next;
-        if (src == 0) {
+        if (src->next == 0) {
             break;
         }
+        src = src->next;
         node->next = func_00209408();
         node = node->next;
     }

@@ -8,20 +8,13 @@ typedef struct {
     u32 end;
 } Arena;
 
-static inline u32 Align32(u32 x) {
-    u32 r = x;
-
-    if (x & 0x1F) {
-        r = (x & ~0x1F) + 0x20;
-    }
-    return r;
-}
-
 u32 func_00208910(Arena *arena, u32 size) {
-    u32 block = Align32(arena->top);
+    u32 top = arena->top;
+    u32 block = (top & 0x1F) ? (top & ~0x1F) + 0x20 : top;
     u32 next = block + size;
     if (next < arena->end) {
         arena->top = next;
         return block;
     }
+    return 0;
 }
