@@ -1,3 +1,4 @@
+/* score 445 - same size, register allocation and instruction order differ */
 #include "common.h"
 
 extern s32 *D_00249314;

@@ -1,3 +1,4 @@
+/* score 450 - same size, register allocation and instruction order differ */
 /* near: store order in the copy. */
 #include "common.h"
 
@@ -22,7 +23,6 @@ typedef struct Node {
 extern Node *func_00209408(void);
 
 static inline void CopyNode(Node *node, Node *source) {
-//P
         node->unkC = source->unkC;
         node->unk4 = source->unk4;
         node->unk10 = source->unk10;
@@ -37,7 +37,6 @@ static inline void CopyNode(Node *node, Node *source) {
         node->unk20 = source->unk20;
         node->child = NULL;
         node->unk8 = source->unk8;
-//E
 }
 
 /* a copy of a node tree */

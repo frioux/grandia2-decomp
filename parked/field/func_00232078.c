@@ -1,3 +1,4 @@
+/* score 335 - same size, register allocation and instruction order differ */
 #include "common.h"
 
 void func_00232078(u8 *p, s32 size) {

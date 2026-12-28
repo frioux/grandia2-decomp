@@ -1,3 +1,4 @@
+/* score 60 - same size, a few registers or instructions in another order */
 #include "common.h"
 
 extern f32 D_00249480[4];

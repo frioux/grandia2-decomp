@@ -1,3 +1,4 @@
+/* score 190 - same size, register allocation and instruction order differ */
 #pragma nosched
 #include "common.h"
 

@@ -1,4 +1,5 @@
 /* score 7330 - one of the backdrop strip renderers, loop pointer and register shape differ */
+#include "common.h"
 
 typedef struct  {
     f32 x;

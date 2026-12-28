@@ -1,3 +1,4 @@
+/* score 1152 - 7 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {
@@ -28,22 +29,10 @@ S234278 *func_00234278(s32 *arg0) {
 
     set->count = n;
     set->entries = entries;
-//{
     for (i = 0; i < n; i++) {
         tex = func_00234328(arg0[i + 1]);
         entries[i].tex = tex;
         tex->refs++;
     }
-//|
-    for (i = 0; i < n; i++) {
-        entries[i].tex = func_00234328(arg0[i + 1]);
-        entries[i].tex->refs++;
-    }
-//|
-    for (i = 0; i < n; i++) {
-        entries[i].tex = tex = func_00234328((arg0 + 1)[i]);
-        tex->refs++;
-    }
-//}
     return set;
 }

@@ -1,3 +1,4 @@
+/* score 10 - same size, a few registers or instructions in another order */
 #include "common.h"
 
 typedef struct {
@@ -26,18 +27,7 @@ void func_00233C10(S233C10 *arg0) {
 
     n = arg0->count;
     for (i = 0; i < n; i++) {
-//{
         tex = arg0->entries[i].tex;
-//|
-        tex = (i + arg0->entries)->tex;
-//|
-        tex = i[arg0->entries].tex;
-//|
-        {
-            S233C10Entry *base = arg0->entries;
-            tex = base[i].tex;
-        }
-//}
         if (tex->refs >= 2) {
             tex->refs--;
         } else {

@@ -1,3 +1,4 @@
+/* score 830 - 1 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
 
 extern s8 D_002397FE;

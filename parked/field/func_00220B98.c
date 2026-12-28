@@ -1,3 +1,4 @@
+/* score 4289 - 2 instructions fewer than the disc, so the shape of the code differs */
 /* one of four backdrop strip renderers that differ in strip sizes - register and loop-pointer shape differ */
 #include "common.h"
 

@@ -1,3 +1,4 @@
+/* score 215 - 1 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct S21C850 {

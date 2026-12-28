@@ -1,3 +1,4 @@
+/* score 1045 - same size, register allocation and instruction order differ */
 #include "common.h"
 
 void func_00234850(u8 *dst, u8 *src) {

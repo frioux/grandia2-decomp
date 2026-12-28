@@ -1,3 +1,4 @@
+/* score 135 - same size, a few registers or instructions in another order */
 #include "common.h"
 
 typedef struct {
@@ -13,11 +14,9 @@ extern s32 *D_0024950C;
 extern S21F8C8 *func_0021F700(s32);
 
 void func_0021F8C8(s32 id) {
-//P
     s32 n = *D_0024950C;
     s32 i = 0;
     s32 mask = -2;
-//E
     S21F8C8 *e;
     s32 *p;
     s32 j;

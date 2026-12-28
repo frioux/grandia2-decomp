@@ -1,3 +1,4 @@
+/* score 1260 - 5 instructions more than the disc, so the shape of the code differs */
 /* score about 1255 - an extra saved float register for the wrapped difference */
 #include "common.h"
 

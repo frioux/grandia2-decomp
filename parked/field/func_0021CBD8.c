@@ -1,3 +1,4 @@
+/* score 180 - 1 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
 
 extern void func_0021C500(f32 *, f32 *, f32 *);

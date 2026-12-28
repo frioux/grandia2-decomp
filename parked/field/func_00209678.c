@@ -1,3 +1,4 @@
+/* score 385 - same size, register allocation and instruction order differ */
 /* the per-map arenas. Near: register order. */
 #include "common.h"
 

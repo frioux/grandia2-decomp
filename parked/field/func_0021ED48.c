@@ -1,3 +1,4 @@
+/* score 280 - same size, register allocation and instruction order differ */
 #include "common.h"
 
 typedef struct S21ED48 {

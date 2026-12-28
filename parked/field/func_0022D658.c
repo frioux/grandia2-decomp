@@ -1,3 +1,4 @@
+/* score 315 - same size, register allocation and instruction order differ */
 #include "common.h"
 
 typedef struct {
@@ -37,24 +38,8 @@ void func_0022D658(void) {
     for (i = 0; i < 3; i++) {
         q = base;
         do {
-//{
             q[0].y = q[2].y = D_0023B7C8[i];
             q[1].y = q[3].y = D_0023B7C8[i] + 32.0f;
-//|
-            q[0].y = q[2].y = D_0023B7C8[i];
-            q[3].y = q[1].y = D_0023B7C8[i] + 32.0f;
-//|
-            q[2].y = q[0].y = D_0023B7C8[i];
-            q[1].y = q[3].y = D_0023B7C8[i] + 32.0f;
-//|
-            q[2].y = q[0].y = D_0023B7C8[i];
-            q[3].y = q[1].y = D_0023B7C8[i] + 32.0f;
-//|
-            q[2].y = D_0023B7C8[i];
-            q[0].y = D_0023B7C8[i];
-            q[3].y = D_0023B7C8[i] + 32.0f;
-            q[1].y = D_0023B7C8[i] + 32.0f;
-//}
             (*(void (**)(S23B6A8 *, s32, s32, s32))0x10061C)(q, 4, 0x64, 1);
             q += 4;
         } while (q < &base[12]);

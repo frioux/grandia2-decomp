@@ -1,3 +1,4 @@
+/* score 170 - 1 instructions more than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {
@@ -23,10 +24,8 @@ f32 func_00212198(S212198 *tween) {
     }
     tween->wait--;
     if (tween->wait <= 0) {
-//P
         t = (f32)tween->time / (f32)tween->duration;
         tween->wait = tween->period;
-//E
         switch (tween->mode) {
         case 0:
             tween->offset = tween->distance * t;

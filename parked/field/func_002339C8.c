@@ -1,3 +1,4 @@
+/* score 262 - 2 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
 
 extern void *FieldHeapAlloc(s32);

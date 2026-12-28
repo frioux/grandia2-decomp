@@ -1,3 +1,4 @@
+/* score 103 - same size, a few registers or instructions in another order */
 #include "common.h"
 
 extern s32 D_00248724;

@@ -1,3 +1,4 @@
+/* score 1634 - 6 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {

@@ -1,3 +1,4 @@
+/* score 925 - 5 instructions fewer than the disc, so the shape of the code differs */
 #include "common.h"
 
 typedef struct {
@@ -18,24 +19,11 @@ u8 *func_00216C98(S216C98 *arg0, s32 arg1) {
 
     if (t != 0) {
         i = 0;
-//{
         do {
             if (t[i].id == arg1) {
                 return arg0->records + t[i].index * 0x44;
             }
         } while (t[i++].id != 0);
-//|
-        {
-            u16 id;
-            do {
-                id = t[i].id;
-                if (id == arg1) {
-                    return arg0->records + t[i].index * 0x44;
-                }
-                i++;
-            } while (id != 0);
-        }
-//}
     }
     return 0;
 }

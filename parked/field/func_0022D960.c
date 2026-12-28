@@ -1,3 +1,4 @@
+/* score 1834 - same size, register allocation and instruction order differ */
 #include "common.h"
 
 typedef struct {
