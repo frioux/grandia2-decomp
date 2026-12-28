@@ -24,8 +24,8 @@ M2C_UNK func_00264228(void *, s32);                 /* extern */
 M2C_UNK func_0026D268(s32);                         /* extern */
 M2C_UNK func_00273E40(s32 *, M2C_UNK *, void *, M2C_UNK); /* extern */
 M2C_UNK scePrintf();                  /* extern */
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E8468;
 extern s32 D_002E846C;
 extern s32 D_820E40;
@@ -442,8 +442,8 @@ block_30:
             if (temp_s4 != NULL) {
                 if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40)) {
                     temp_v1_10 = M2C_FIELD(temp_s4, u32 *, 0x1C);
-                    D_002E7190 = temp_v1_10 & 0xF;
-                    D_002E718C = (temp_v1_10 >> 4) & 0xF;
+                    njBlendDstMode = temp_v1_10 & 0xF;
+                    njBlendSrcMode = (temp_v1_10 >> 4) & 0xF;
                 } else {
                     func_00261130(M2C_FIELD(arg0, u16 *, 0x4C));
                 }

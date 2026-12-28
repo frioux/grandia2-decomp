@@ -41,8 +41,8 @@ typedef struct {
 } MeshSlot;
 
 extern s32 func_00269D98(s32);
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern Point *D_002E6C0C;
 extern Draw D_B891B8;
 extern MeshSlot sysHeapNodes[];
@@ -60,7 +60,7 @@ void func_00261460(s16 *indices) {
     count = flags & 0x3FFF;
     extra = (flags & 0xC000) >> 14;
     points = D_002E6C0C;
-    D_B891B8.unk1C = (D_002E718C << 4) | D_002E7190;
+    D_B891B8.unk1C = (njBlendSrcMode << 4) | njBlendDstMode;
     D_B891B8.unk20 = 0x1000;
     D_B891B8.unk18 = 5;
     D_B891B8.unk28 = 3;

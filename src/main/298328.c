@@ -31,7 +31,7 @@ typedef struct {
 
 extern s32 _sceMcCmdNo;
 extern sceSifClientData _sceMcClient;
-extern McName D_01147BF0;
+extern McName _sceMcCmdName;
 extern McRecv _sceMcRecvBuf;
 extern McDir D_01147B80;
 char *strncpy(char *, const char *, u32);
@@ -47,16 +47,16 @@ s32 sceMcRename(s32 port, s32 slot, const char *name, const char *newname) {
     if (_sceMcClient.serve == 0) {
         return -100;
     }
-    D_01147BF0.port = port;
-    D_01147BF0.slot = slot;
-    D_01147BF0.flags = 0x10;
-    strncpy(D_01147BF0.name, name, 0x3FF);
-    D_01147BF0.name[0x3FF] = 0;
+    _sceMcCmdName.port = port;
+    _sceMcCmdName.slot = slot;
+    _sceMcCmdName.flags = 0x10;
+    strncpy(_sceMcCmdName.name, name, 0x3FF);
+    _sceMcCmdName.name[0x3FF] = 0;
     strncpy(D_01147B80.name, newname, 0x20);
     D_01147B80.name[0x1F] = 0;
-    D_01147BF0.table = &D_01147B80;
+    _sceMcCmdName.table = &D_01147B80;
     FlushCache(0);
-    ret = sceSifCallRpc(&_sceMcClient, 0xE, 1, &D_01147BF0, 0x414, &_sceMcRecvBuf, 4, NULL, NULL);
+    ret = sceSifCallRpc(&_sceMcClient, 0xE, 1, &_sceMcCmdName, 0x414, &_sceMcRecvBuf, 4, NULL, NULL);
     if (ret == 0) {
         _sceMcCmdNo = 0x13;
     }

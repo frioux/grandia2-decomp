@@ -61,7 +61,7 @@ typedef struct {
 } P;
 extern T *D_00BB8AFC;
 extern u32 D_002E6BD8;
-extern s16 D_002E6C20, D_002E6C24;
+extern s16 njConstantAttrAnd, njConstantAttrOr;
 extern s32 D_002E7650;
 extern s32 D_008459C8;
 extern P *func_00267E90(void);
@@ -75,7 +75,7 @@ void func_002680D8(void) {
         P *p;
 
         if (D_002E6BD8 & 0x800) {
-            attr = (s16)(attr & D_002E6C20) | D_002E6C24;
+            attr = (s16)(attr & njConstantAttrAnd) | njConstantAttrOr;
         }
         attr >>= 8;
         if (attr & 0x40) {

@@ -23,8 +23,8 @@ M2C_UNK scePrintf(M2C_UNK *, s32, M2C_UNK);         /* extern */
 extern M2C_UNK D_002E6B08;
 extern s32 D_002E7184;
 extern s32 D_002E7188;
-extern u32 D_002E718C;
-extern s32 D_002E7190;
+extern u32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern M2C_UNK D_820F80;
 
 void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -83,14 +83,14 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     sp4 = 1;
     temp_a3 = (arg3 >> 0xA) & 1;
     sp0 = 0;
-    if (temp_t2 == D_002E718C) {
-        if (temp_t1 != D_002E7190) {
+    if (temp_t2 == njBlendSrcMode) {
+        if (temp_t1 != njBlendDstMode) {
             goto block_4;
         }
     } else {
 block_4:
-        D_002E718C = temp_t2;
-        D_002E7190 = temp_t1;
+        njBlendSrcMode = temp_t2;
+        njBlendDstMode = temp_t1;
     }
     if (arg0 != NULL) {
         if (arg0 != *(void **)0x8459D4) {

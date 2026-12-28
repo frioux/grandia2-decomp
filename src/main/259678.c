@@ -16,7 +16,7 @@ f32 njInnerProduct(void *arg0, void *arg1) {
 #pragma cc 991111-01
 f32 func_00257E80(f32 *);
 void func_002694B8(f32 *, f32 *);
-extern f32 *D_002E6BA0;
+extern f32 *njCurrentMatrix;
 extern f32 D_003FC668;
 
 s32 njInvertMatrix(f32 *o) {
@@ -24,7 +24,7 @@ s32 njInvertMatrix(f32 *o) {
     f32 det;
     f32 inv;
     if (o == ((void *) 0)) {
-        o = D_002E6BA0;
+        o = njCurrentMatrix;
     }
     det = func_00257E80(o);
     if (det == 0.0f) {

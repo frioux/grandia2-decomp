@@ -33,7 +33,7 @@ typedef struct  {
     s32 unk44;
 } Menu;
 extern s16 D_003F9F22[];
-extern s32 D_00401928;
+extern s32 dbgCellHeight;
 extern s32 D_00401940;
 extern void func_00293DE8(Menu *);
 extern void func_002920F8(Widget *);
@@ -57,7 +57,7 @@ void func_00292690(Widget *w) {
     } else
         if (w->type == 6) {
         w->flags |= 0x80;
-        line = ((w->top + (D_003F9F22[0] / D_00401928)) - w->window->y) - w->y;
+        line = ((w->top + (D_003F9F22[0] / dbgCellHeight)) - w->window->y) - w->y;
         if (w->line != line) {
             w->line = line;
         } else {

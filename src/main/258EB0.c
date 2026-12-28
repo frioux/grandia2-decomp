@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_002E74F8;
+extern s32 njDrawFlags;
 extern s32 func_002733B0(s32);
 extern void __th_PolygonEntry(s32, s32, s32, s32, s32);
 
@@ -8,14 +8,14 @@ void func_00258EB0(s32 arg0) {
     s32 temp_a1;
     s32 temp_v1;
 
-    temp_v1 = D_002E74F8;
+    temp_v1 = njDrawFlags;
     temp_a1 = temp_v1 | 0x40;
-    D_002E74F8 = temp_a1;
+    njDrawFlags = temp_a1;
     if (arg0 == 1) {
-        D_002E74F8 = temp_v1 | 0xC0;
+        njDrawFlags = temp_v1 | 0xC0;
         return;
     }
-    D_002E74F8 = temp_a1 & 0xFFFFFF7F;
+    njDrawFlags = temp_a1 & 0xFFFFFF7F;
 }
 
 void func_00258EE8(s32 a, s32 b, s32 id, s32 c) {

@@ -4,28 +4,28 @@
 typedef struct  {
     s64 m[8];
 } __attribute__((packed)) M;
-extern M *D_002E6BA0;
-extern s32 D_002E6CCC;
-extern s32 D_002E6CD0;
+extern M *njCurrentMatrix;
+extern s32 njMatrixStackSize;
+extern s32 njMatrixStackDepth;
 extern char D_003FCB98[];
 extern void scePrintf(char *);
 
 s32 njPushMatrix(M *m) {
     M *src;
-    if (D_002E6CD0 >= D_002E6CCC) {
+    if (njMatrixStackDepth >= njMatrixStackSize) {
         scePrintf(D_003FCB98);
         return 0;
     }
     src = m;
     if (src == 0) {
-        if (D_002E6CCC || D_002E6CD0) {
-            src = D_002E6BA0;
+        if (njMatrixStackSize || njMatrixStackDepth) {
+            src = njCurrentMatrix;
         } else {
-            src = D_002E6BA0;
+            src = njCurrentMatrix;
         }
     }
-    D_002E6BA0++;
-    *D_002E6BA0 = *src;
-    D_002E6CD0++;
+    njCurrentMatrix++;
+    *njCurrentMatrix = *src;
+    njMatrixStackDepth++;
     return 1;
 }

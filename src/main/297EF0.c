@@ -21,7 +21,7 @@ typedef struct {
 
 extern s32 _sceMcCmdNo;
 extern sceSifClientData _sceMcClient;
-extern McName D_01147BF0;
+extern McName _sceMcCmdName;
 extern char _sceMcCurDirBuf[];
 extern McRecv _sceMcRecvBuf;
 char *strncpy(char *, const char *, u32);
@@ -38,13 +38,13 @@ s32 sceMcChdir(s32 port, s32 slot, const char *name, char *cwd) {
     if (_sceMcClient.serve == 0) {
         return -100;
     }
-    D_01147BF0.port = port;
-    D_01147BF0.table = _sceMcCurDirBuf;
-    D_01147BF0.slot = slot;
-    strncpy(D_01147BF0.name, name, 0x3FF);
-    D_01147BF0.name[0x3FF] = 0;
+    _sceMcCmdName.port = port;
+    _sceMcCmdName.table = _sceMcCurDirBuf;
+    _sceMcCmdName.slot = slot;
+    strncpy(_sceMcCmdName.name, name, 0x3FF);
+    _sceMcCmdName.name[0x3FF] = 0;
     sceSifWriteBackDCache(_sceMcCurDirBuf, 0x400);
-    ret = sceSifCallRpc(&_sceMcClient, 0xC, 1, &D_01147BF0, 0x414, &_sceMcRecvBuf, 4, _sceMcChdirApdx, cwd);
+    ret = sceSifCallRpc(&_sceMcClient, 0xC, 1, &_sceMcCmdName, 0x414, &_sceMcRecvBuf, 4, _sceMcChdirApdx, cwd);
     if (ret == 0) {
         _sceMcCmdNo = 0xC;
     }

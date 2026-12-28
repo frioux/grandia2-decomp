@@ -22,7 +22,7 @@ typedef struct {
 typedef struct {
     f32 x, y, z, w;
 } Q;
-extern u8 *D_002E6BA0;
+extern u8 *njCurrentMatrix;
 extern void func_002694B8(u8 *, u8 *);
 extern void func_00263718(u8 *, Q *, Q *);
 
@@ -33,7 +33,7 @@ s32 func_00267AC0(P *p, u8 *m) {
     Q q;
 
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     func_002694B8(inv, m);
     q.x = p->x;

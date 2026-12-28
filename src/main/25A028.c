@@ -4,14 +4,14 @@ typedef struct {
     u8 *unk0;
     u32 count;
 } List;
-extern s32 D_002E6D1C;
+extern s32 njTexMemList;
 extern void func_00272F40(void *);
 
 s32 njLoadTexture(List *list) {
     u8 *p = list->unk0;
     u32 i;
 
-    if (D_002E6D1C == 0) {
+    if (njTexMemList == 0) {
         return -1;
     }
     for (i = 0; i < list->count; i++) {

@@ -4,18 +4,18 @@ typedef struct {
     s32 id;
     s32 unk4[16];
 } E;
-extern E *D_002E6D1C;
-extern u32 D_002E6D20;
+extern E *njTexMemList;
+extern u32 njTexMemCount;
 
 E *func_00273410(s32 id) {
     u32 i;
 
-    if (D_002E6D1C == 0) {
+    if (njTexMemList == 0) {
         return 0;
     }
-    for (i = 0; i < D_002E6D20; i++) {
-        if (D_002E6D1C[i].id == id) {
-            return &D_002E6D1C[i];
+    for (i = 0; i < njTexMemCount; i++) {
+        if (njTexMemList[i].id == id) {
+            return &njTexMemList[i];
         }
     }
     return 0;

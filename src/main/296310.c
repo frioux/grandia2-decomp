@@ -12,7 +12,7 @@ extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdSCmdSema;
 extern volatile s32 _sceCdCbSema;
 extern s32 D_003F9F78;
-extern s32 D_01147500[];
+extern s32 _sceCdSCmdRecvBuf[];
 extern sceSifClientData _sceCdDiskReadyClient;
 extern s32 _sceCdDiskReadySendBuf;
 void _sceCdSemaInit(void);
@@ -67,7 +67,7 @@ s32 sceCdDiskReady(s32 arg0) {
     }
     _sceCdDiskReadySendBuf = arg0;
     sceSifWriteBackDCache(&_sceCdDiskReadySendBuf, 4);
-    buf = D_01147500;
+    buf = _sceCdSCmdRecvBuf;
     if (sceSifCallRpc(&_sceCdDiskReadyClient, 0, 0, &_sceCdDiskReadySendBuf, 4, buf, 4, NULL, NULL) < 0) {
         SignalSema(_sceCdSCmdSema);
         return (arg0 != 8) ? 6 : -1;

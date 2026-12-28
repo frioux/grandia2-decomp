@@ -35,24 +35,24 @@ typedef struct {
     u16 unk6[4];
 } Pad;
 
-extern Menu D_01144090[];
+extern Menu dbgMenus[];
 extern void func_002934A8(Menu *);
 
 void func_00293868(s32 owner) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {
-        if ((s32)D_01144090[i].parent == owner) {
-            func_002934A8(&D_01144090[i]);
+        if ((s32)dbgMenus[i].parent == owner) {
+            func_002934A8(&dbgMenus[i]);
         }
     }
 }
 
 /* G: 8 */
 
-extern Pad D_003F9F20;
-extern s32 D_00401924;
-extern s32 D_00401928;
+extern Pad dbgPointer;
+extern s32 dbgCellWidth;
+extern s32 dbgCellHeight;
 extern s32 D_00401960;
 extern s32 func_002902E8(s32, s32, u32, u32, s32, s32);
 extern void func_00290D50(Parent *);
@@ -65,48 +65,48 @@ void func_002938D8(void) {
 
     if (D_00401960 != 0) {
         for (i = 0x7F; i >= 0; i--) {
-            if (D_01144090[i].parent != 0 && (*D_01144090[i].items & 0x20)) {
-                if (func_002902E8(0, 0, D_01144090[i].parent->w, D_01144090[i].parent->h,
-                                  D_003F9F20.x / D_00401924 - D_01144090[i].parent->x,
-                                  D_003F9F20.y / D_00401928 - D_01144090[i].parent->y) == 0) {
-                    for (j = 0; j < D_01144090[i].count; j++) {
-                        if (!((D_01144090[i].items[j] & 0x10) && D_01144090[i].selected == j)) {
-                            D_01144090[i].items[j] &= ~1;
+            if (dbgMenus[i].parent != 0 && (*dbgMenus[i].items & 0x20)) {
+                if (func_002902E8(0, 0, dbgMenus[i].parent->w, dbgMenus[i].parent->h,
+                                  dbgPointer.x / dbgCellWidth - dbgMenus[i].parent->x,
+                                  dbgPointer.y / dbgCellHeight - dbgMenus[i].parent->y) == 0) {
+                    for (j = 0; j < dbgMenus[i].count; j++) {
+                        if (!((dbgMenus[i].items[j] & 0x10) && dbgMenus[i].selected == j)) {
+                            dbgMenus[i].items[j] &= ~1;
                         }
                     }
-                    if (!(D_003F9F20.held & D_01144090[i].buttons)) {
-                        *D_01144090[i].items &= ~0x20;
-                        func_00290D50(D_01144090[i].parent);
+                    if (!(dbgPointer.held & dbgMenus[i].buttons)) {
+                        *dbgMenus[i].items &= ~0x20;
+                        func_00290D50(dbgMenus[i].parent);
                     }
                 }
             }
         }
     } else {
         for (i = 0x7F; i >= 0; i--) {
-            if (*D_01144090[i].items & 0x100) {
-                if (D_01144090[i].timer & 2) {
-                    D_01144090[i].items[D_01144090[i].selected] &= ~1;
+            if (*dbgMenus[i].items & 0x100) {
+                if (dbgMenus[i].timer & 2) {
+                    dbgMenus[i].items[dbgMenus[i].selected] &= ~1;
                 } else {
-                    D_01144090[i].items[D_01144090[i].selected] |= 1;
+                    dbgMenus[i].items[dbgMenus[i].selected] |= 1;
                 }
-                if (--D_01144090[i].timer == 0) {
+                if (--dbgMenus[i].timer == 0) {
                     {
-                        s32 v = *D_01144090[i].items & ~0x100;
-                        *D_01144090[i].items = v & ~0x20;
+                        s32 v = *dbgMenus[i].items & ~0x100;
+                        *dbgMenus[i].items = v & ~0x20;
                     }
-                    if (D_01144090[i].items[D_01144090[i].selected] & 0xC0) {
-                        if (D_01144090[i].items[D_01144090[i].selected] & 0x40) {
-                            D_01144090[i].items[D_01144090[i].selected] &= ~0x40;
-                            D_01144090[i].items[D_01144090[i].selected] |= 0x80;
+                    if (dbgMenus[i].items[dbgMenus[i].selected] & 0xC0) {
+                        if (dbgMenus[i].items[dbgMenus[i].selected] & 0x40) {
+                            dbgMenus[i].items[dbgMenus[i].selected] &= ~0x40;
+                            dbgMenus[i].items[dbgMenus[i].selected] |= 0x80;
                         } else {
-                            D_01144090[i].items[D_01144090[i].selected] &= ~0x80;
-                            D_01144090[i].items[D_01144090[i].selected] |= 0x40;
+                            dbgMenus[i].items[dbgMenus[i].selected] &= ~0x80;
+                            dbgMenus[i].items[dbgMenus[i].selected] |= 0x40;
                         }
                     }
                     D_00401960 = 1;
-                    func_00290D50(D_01144090[i].parent);
-                    if (D_01144090[i].chosen != 0) {
-                        D_01144090[i].chosen(&D_01144090[i]);
+                    func_00290D50(dbgMenus[i].parent);
+                    if (dbgMenus[i].chosen != 0) {
+                        dbgMenus[i].chosen(&dbgMenus[i]);
                     }
                 }
                 break;
@@ -123,7 +123,7 @@ void func_00293C10(Menu *m) {
     if (D_00401960 == 0) {
         return;
     }
-    if ((D_003F9F20.held & m->buttons) == 0) {
+    if ((dbgPointer.held & m->buttons) == 0) {
         n = m->selected;
         if (n >= 0 && !(m->items[n] & 0x12)) {
             D_00401960 = 0;
@@ -137,7 +137,7 @@ void func_00293C10(Menu *m) {
         }
         return;
     }
-    row = D_003F9F20.y / D_00401928 - m->parent->y;
+    row = dbgPointer.y / dbgCellHeight - m->parent->y;
     if (m->unk28 != 0) {
         row -= 2;
     }

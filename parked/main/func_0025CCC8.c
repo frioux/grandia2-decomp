@@ -4,7 +4,7 @@
 extern f32 D_0040C050[];
 extern f32 D_002E7170;
 extern f32 D_002E7174;
-extern s32 D_002E716C;
+extern s32 njFogColor;
 extern void func_002610E8(void *, s32);
 
 /* Keep a copy of the fog table, work out where the fog starts and ends and send its colour. */
@@ -80,6 +80,6 @@ done:
     packet[0] = 0x1000000000008001UL;
     packet[1] = 0xE;
     packet[3] = 0x3D;
-    ((u32 *) packet)[4] = D_002E716C;
+    ((u32 *) packet)[4] = njFogColor;
     func_002610E8(packet, 2);
 }

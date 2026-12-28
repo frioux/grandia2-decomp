@@ -6,9 +6,9 @@ typedef struct E {
     s32 x, y, w, h;
     s32 title;
 } E;
-extern E D_011415D0[];
+extern E dbgWindows[];
 extern u8 D_00401920[];
-extern s32 D_00401904, D_00401924, D_00401928;
+extern s32 D_00401904, dbgCellWidth, dbgCellHeight;
 extern s32 func_00290850(s32);
 extern s32 func_002908C8(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_00290318(E *, s32, s32, s32, s32);
@@ -16,13 +16,13 @@ extern void func_00293868(E *);
 extern void func_00291E78(E *);
 
 void func_00290A30(E *e) {
-    if (e != D_011415D0) {
+    if (e != dbgWindows) {
         D_00401904 = func_00290850(D_00401904);
         if (e->title != 0) {
-            D_00401904 = func_002908C8(D_00401904, e->x * D_00401924, e->y * D_00401928 - D_00401928, e->w * D_00401924, D_00401928, 0, 0xAA, 0x78);
+            D_00401904 = func_002908C8(D_00401904, e->x * dbgCellWidth, e->y * dbgCellHeight - dbgCellHeight, e->w * dbgCellWidth, dbgCellHeight, 0, 0xAA, 0x78);
         }
         if (!(e->flags & 8)) {
-            D_00401904 = func_002908C8(D_00401904, e->x * D_00401924, e->y * D_00401928, e->w * D_00401924, e->h * D_00401928, 0, 0x3C, 0xAA);
+            D_00401904 = func_002908C8(D_00401904, e->x * dbgCellWidth, e->y * dbgCellHeight, e->w * dbgCellWidth, e->h * dbgCellHeight, 0, 0x3C, 0xAA);
         }
     }
     if (e->title != 0) {

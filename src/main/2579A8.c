@@ -17,7 +17,7 @@ typedef struct {
 extern s32 D_002E7260;
 extern f32 D_002E7214, D_002E7218, D_002E721C;
 extern f32 D_002E7220, D_002E7224, D_002E7228;
-extern E D_002E7230[];
+extern E njCnkGaLights[];
 extern void njCalcVector(M *, Vec *, Vec *);
 extern void njCalcPoint(M *, Vec *, Vec *);
 
@@ -41,7 +41,7 @@ void func_002579A8(void) {
         D_002E7228 = D_002E721C;
     }
     for (i = 2; i < 7; i++) {
-        e = &D_002E7230[i];
+        e = &njCnkGaLights[i];
         if (e->flags != 0) {
             w.x = e->local.x;
             w.y = e->local.y;

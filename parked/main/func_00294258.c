@@ -21,7 +21,7 @@ typedef struct Menu {
     s32 unk3C[3];
 } Menu;
 
-extern Menu D_01144090[];
+extern Menu dbgMenus[];
 extern void func_00293EB8(u32 *, u32 *, u32 *, Menu *);
 
 Menu *func_00294258(char *title, char **labels, s32 *flags, s32 count, u32 width, u32 height, s32 type, s32 attr) {
@@ -31,25 +31,25 @@ Menu *func_00294258(char *title, char **labels, s32 *flags, s32 count, u32 width
     s32 i;
 
     top = height;
-    for (i = 0x7F; i >= 0 && D_01144090[i].box != 0; i--) {
+    for (i = 0x7F; i >= 0 && dbgMenus[i].box != 0; i--) {
     }
     w = width;
     h = height;
-    D_01144090[i].type = type;
-    D_01144090[i].title = title;
-    D_01144090[i].flags = flags;
-    D_01144090[i].labels = labels;
-    D_01144090[i].count = count;
-    D_01144090[i].unk10 = 0;
-    D_01144090[i].unk30 = 0;
-    func_00293EB8(&w, &h, &top, &D_01144090[i]);
-    D_01144090[i].dx = 0;
-    D_01144090[i].dy = 0;
-    D_01144090[i].w = w;
-    D_01144090[i].h = h;
-    D_01144090[i].box = -1;
-    D_01144090[i].unk28 = 1;
-    D_01144090[i].unk34 = attr;
-    D_01144090[i].unk38 = 0;
-    return &D_01144090[i];
+    dbgMenus[i].type = type;
+    dbgMenus[i].title = title;
+    dbgMenus[i].flags = flags;
+    dbgMenus[i].labels = labels;
+    dbgMenus[i].count = count;
+    dbgMenus[i].unk10 = 0;
+    dbgMenus[i].unk30 = 0;
+    func_00293EB8(&w, &h, &top, &dbgMenus[i]);
+    dbgMenus[i].dx = 0;
+    dbgMenus[i].dy = 0;
+    dbgMenus[i].w = w;
+    dbgMenus[i].h = h;
+    dbgMenus[i].box = -1;
+    dbgMenus[i].unk28 = 1;
+    dbgMenus[i].unk34 = attr;
+    dbgMenus[i].unk38 = 0;
+    return &dbgMenus[i];
 }

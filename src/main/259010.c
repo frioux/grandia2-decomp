@@ -2,16 +2,16 @@
 
 extern char D_003FC428[];
 extern void scePrintf(char *);
-extern s32 D_002E7168;
+extern s32 njFogEnabled;
 
 void njFlipFrameBuffer(void) {
     scePrintf(D_003FC428);
 }
 
 void njFogDisable(void) {
-    D_002E7168 = 0;
+    njFogEnabled = 0;
 }
 
 void njFogEnable(void) {
-    D_002E7168 = 1;
+    njFogEnabled = 1;
 }

@@ -18,11 +18,11 @@ typedef struct {
     s64 m[8];
 } __attribute__((packed)) M;
 extern M D_002E6CD8;
-extern M *D_002E6BA0;
+extern M *njCurrentMatrix;
 
 void njUnitMatrix(M *m) {
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     *m = D_002E6CD8;
 }

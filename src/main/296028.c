@@ -22,7 +22,7 @@ extern s32 D_003F9F7C;
 extern s32 _sceCdInitBind;
 extern s32 _sceCdInitCount;
 extern s32 _sceCdThreadId;
-extern s32 D_01147500[];
+extern s32 _sceCdSCmdRecvBuf[];
 extern sceSifClientData D_01147948;
 extern s32 _sceCdInitSendBuf;
 void _sceCdSemaInit(void);
@@ -75,7 +75,7 @@ s32 sceCdInit(s32 arg0) {
             _sceCdInitSendBuf = arg0;
             _sceCdInitBind = 0;
             sceSifWriteBackDCache(&_sceCdInitSendBuf, 4);
-            ret = sceSifCallRpc(&D_01147948, 0, 0, &_sceCdInitSendBuf, 4, D_01147500, 0x10, 0, 0);
+            ret = sceSifCallRpc(&D_01147948, 0, 0, &_sceCdInitSendBuf, 4, _sceCdSCmdRecvBuf, 0x10, 0, 0);
             break;
         } else {
             i = 0x100000;
@@ -88,9 +88,9 @@ s32 sceCdInit(s32 arg0) {
         D_003F9F60 = 0;
         return 0;
     }
-    r1 = *(s32 *)UNCACHED(&D_01147500[1]);
-    r2 = *(s32 *)UNCACHED(&D_01147500[2]);
-    r3 = *(s32 *)UNCACHED(&D_01147500[3]);
+    r1 = *(s32 *)UNCACHED(&_sceCdSCmdRecvBuf[1]);
+    r2 = *(s32 *)UNCACHED(&_sceCdSCmdRecvBuf[2]);
+    r3 = *(s32 *)UNCACHED(&_sceCdSCmdRecvBuf[3]);
     result = 1;
     if (r3 != 0xFF) {
         if (r3 == 0xFE) {

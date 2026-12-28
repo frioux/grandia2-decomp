@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_00265AE8(void *, s32, s32);
-extern f32 D_002E6C28[];
+extern f32 njConstantMaterial[];
 
 void func_00265B30(void *arg0, s32 arg1) {
     s32 temp_s3;
@@ -25,11 +25,11 @@ void func_00265B30(void *arg0, s32 arg1) {
 }
 
 s32 func_00265BC8(u8 *r, u8 *g, u8 *b, u8 *a) {
-    *r = D_002E6C28[1] * 255.0f;
-    *g = D_002E6C28[2] * 255.0f;
-    *b = D_002E6C28[3] * 255.0f;
-    if (0.0f < D_002E6C28[0]) {
-        *a = D_002E6C28[0] * 128.0f;
+    *r = njConstantMaterial[1] * 255.0f;
+    *g = njConstantMaterial[2] * 255.0f;
+    *b = njConstantMaterial[3] * 255.0f;
+    if (0.0f < njConstantMaterial[0]) {
+        *a = njConstantMaterial[0] * 128.0f;
     } else {
         *a = 0;
     }

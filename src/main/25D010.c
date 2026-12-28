@@ -2,9 +2,9 @@
 
 extern s32 D_002E7198;
 extern u32 *func_002745D8(s32);
-extern s32 D_002E6D28;
-extern u32 D_002E7500;
-extern u32 D_002E74FC;
+extern s32 njCurrentTextureNum;
+extern u32 njQuadColor;
+extern u32 njQuadGbix;
 extern char D_003FD050[];
 extern void scePrintf(char *, s32);
 
@@ -41,13 +41,13 @@ void njSetQuadTexture(s32 tex, u32 color) {
     u32 *p = func_002745D8(tex);
     s32 first;
 
-    D_002E6D28 = tex;
+    njCurrentTextureNum = tex;
     if (p == 0) {
         scePrintf(D_003FD050, tex);
         for (;;) {
         }
     }
     first = *p;
-    D_002E7500 = ((color >> 1) & 0xFF000000) | (color & 0xFFFFFF);
-    D_002E74FC = first;
+    njQuadColor = ((color >> 1) & 0xFF000000) | (color & 0xFFFFFF);
+    njQuadGbix = first;
 }

@@ -12,7 +12,7 @@ typedef struct {
 extern List D_0040B830;
 extern E D_0040B838;
 extern List *njCurrentTexList;
-extern s32 D_002E6D28;
+extern s32 njCurrentTextureNum;
 extern s32 func_00273410(void);
 
 s32 njSetTextureNumG(void) {
@@ -24,7 +24,7 @@ s32 njSetTextureNumG(void) {
     D_0040B830.unk0 = &D_0040B838;
     D_0040B838.unk8 = entry;
     D_0040B830.count = 1;
-    D_002E6D28 = 0;
+    njCurrentTextureNum = 0;
     njCurrentTexList = &D_0040B830;
     return 1;
 }

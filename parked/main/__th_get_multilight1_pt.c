@@ -24,8 +24,8 @@ typedef struct {
 
 extern s32 D_00845C78;
 extern Packet D_00845C80[];
-extern Light D_002E73A8[];
-extern Light D_002E7230[];
+extern Light njCnkMultiLights[];
+extern Light njCnkGaLights[];
 extern char D_003FD9F0[];
 void scePrintf(const char *, ...);
 void *__th_get_pkt_rgb_pt(f32, f32, f32);
@@ -40,7 +40,7 @@ Packet *__th_get_multilight1_pt(s32 index, s32 kind) {
     }
     packet = &D_00845C80[D_00845C78++];
     {
-        Light *l = kind == 0x20 ? &D_002E73A8[index] : &D_002E7230[index];
+        Light *l = kind == 0x20 ? &njCnkMultiLights[index] : &njCnkGaLights[index];
         packet->color = __th_get_pkt_rgb_pt(l->color[0], l->color[1], l->color[2]);
         packet->unk4 = l->unk2C;
         packet->unk0 = l->unk28;

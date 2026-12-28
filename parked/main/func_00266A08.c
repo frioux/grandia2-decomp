@@ -44,12 +44,12 @@ typedef struct  {
     s32 unk64;
     Node *node;
 } Entry;
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E8468;
 extern s32 D_002E846C;
 extern u32 D_002E6BD8;
-extern Matrix *D_002E6BA0;
+extern Matrix *njCurrentMatrix;
 extern s32 D_002E7154;
 extern s32 D_00845C68;
 extern Node *func_0026A138(Node *);
@@ -72,7 +72,7 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     u8 color[4];
     Entry *entry;
     node->texture = texture;
-    node->blend = (D_002E718C << 4) | D_002E7190;
+    node->blend = (njBlendSrcMode << 4) | njBlendDstMode;
     flags = node->flags;
     node->src = D_002E8468;
     c = sprite->cells[cell];
@@ -143,7 +143,7 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     }
     entry->unk64 = 1;
     entry->node = node;
-    entry->matrix = *D_002E6BA0;
+    entry->matrix = *njCurrentMatrix;
     entry->unk48 = D_002E7154;
     entry->kind = 0x1A;
     entry->unk44 = D_00845C68;

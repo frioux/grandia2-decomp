@@ -12,7 +12,7 @@ typedef struct {
 #define UNCACHED(p) ((u32)(p) | 0x20000000)
 extern s32 _sceCdDebug;
 extern s32 _sceCdSCmdSema;
-extern s32 D_01147500[];
+extern s32 _sceCdSCmdRecvBuf[];
 extern sceSifClientData _sceCdSCmdClient;
 s32 _sceCdCheckSCmd(s32);
 void printf(const char *, ...);
@@ -30,15 +30,15 @@ s32 sceCdReadClock(Str8 *out) {
     if (_sceCdDebug > 0) {
         printf(D_00400490);
     }
-    if (sceSifCallRpc(&_sceCdSCmdClient, 1, 0, NULL, 0, D_01147500, 0x10, NULL, NULL) < 0) {
+    if (sceSifCallRpc(&_sceCdSCmdClient, 1, 0, NULL, 0, _sceCdSCmdRecvBuf, 0x10, NULL, NULL) < 0) {
         SignalSema(_sceCdSCmdSema);
         return 0;
     }
-    *out = *(Str8 *)UNCACHED(&D_01147500[1]);
+    *out = *(Str8 *)UNCACHED(&_sceCdSCmdRecvBuf[1]);
     if (_sceCdDebug > 0) {
         printf(D_004004B0);
     }
-    r = *(s32 *)UNCACHED(D_01147500);
+    r = *(s32 *)UNCACHED(_sceCdSCmdRecvBuf);
     SignalSema(_sceCdSCmdSema);
     return r;
 }

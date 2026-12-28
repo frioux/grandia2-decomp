@@ -17,60 +17,60 @@ void func_002610E8(s32 arg0, s32 arg1) {
     func_00260808();
 }
 
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 
 void func_00261130(u16 format) {
     switch (format & 0x3800) {
     case 0x0:
-        D_002E718C = 11;
+        njBlendSrcMode = 11;
         break;
     case 0x800:
-        D_002E718C = 10;
+        njBlendSrcMode = 10;
         break;
     case 0x1000:
-        D_002E718C = 3;
+        njBlendSrcMode = 3;
         break;
     case 0x1800:
-        D_002E718C = 5;
+        njBlendSrcMode = 5;
         break;
     case 0x2000:
-        D_002E718C = 8;
+        njBlendSrcMode = 8;
         break;
     case 0x2800:
-        D_002E718C = 6;
+        njBlendSrcMode = 6;
         break;
     case 0x3000:
-        D_002E718C = 2;
+        njBlendSrcMode = 2;
         break;
     case 0x3800:
-        D_002E718C = 4;
+        njBlendSrcMode = 4;
         break;
     }
     switch (format & 0x700) {
     case 0x0:
-        D_002E7190 = 11;
+        njBlendDstMode = 11;
         break;
     case 0x100:
-        D_002E7190 = 10;
+        njBlendDstMode = 10;
         break;
     case 0x200:
-        D_002E7190 = 9;
+        njBlendDstMode = 9;
         break;
     case 0x300:
-        D_002E7190 = 7;
+        njBlendDstMode = 7;
         break;
     case 0x400:
-        D_002E7190 = 8;
+        njBlendDstMode = 8;
         break;
     case 0x500:
-        D_002E7190 = 6;
+        njBlendDstMode = 6;
         break;
     case 0x600:
-        D_002E7190 = 2;
+        njBlendDstMode = 2;
         break;
     case 0x700:
-        D_002E7190 = 4;
+        njBlendDstMode = 4;
         break;
     }
 }

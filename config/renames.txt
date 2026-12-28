@@ -930,3 +930,37 @@ battle D_0016CB88 btlMovieParams the settings the battle movie player is created
 battle D_0016CBB0 btlMovieView the size and scale the battle movie is drawn with
 battle D_0016D4E8 btlSparks the spark slots and their data
 battle D_001703A0 btlTargetMenu the open target selection, its cursor and blink
+all D_002E6BA0 njCurrentMatrix the matrix the nj functions use when passed a null matrix
+all D_002E6CD0 njMatrixStackDepth njPopMatrix counts it down as it moves the current matrix back
+all D_002E6CCC njMatrixStackSize njInitMatrix stores the stack size here
+all D_002E718C njBlendSrcMode njColorBlendingMode stores the source mode (mode 0) here
+all D_002E7190 njBlendDstMode njColorBlendingMode stores the destination mode here
+all D_002E74F8 njDrawFlags bit flags the quad, polygon and texture Start and End functions set
+all D_002E74FC njQuadGbix the texture of the quad being drawn, set with njSetQuadTextureG
+all D_002E7500 njQuadColor the colour of the quad texture, halved alpha
+all D_002E6C20 njConstantAttrAnd njSetConstantAttr's first mask
+all D_002E6C24 njConstantAttrOr njSetConstantAttr's second mask
+all D_002E6C28 njConstantMaterial the argb njSetConstantMaterial stores
+all D_002E716C njFogColor njSetFogColor stores it with red and blue swapped
+all D_002E7168 njFogEnabled set by njFogEnable and cleared by njFogDisable
+all D_002E7178 njFadeEnabled set by njFadeEnable and cleared by njFadeDisable
+all D_002E6D1C njTexMemList the NJS_TEXMEMLIST array of njInitTexture
+all D_002E6D20 njTexMemCount its length
+all D_002E6D28 njCurrentTextureNum the texture njSetTextureNum chose
+all D_00401924 dbgCellWidth the debug console's character cell width
+all D_00401928 dbgCellHeight the debug console's character cell height
+all D_003F9F20 dbgPointer the debug console's pointer position, in pixels
+all D_01142090 dbgWidgets the debug console's widgets, each owned by a window
+all D_01144090 dbgMenus the debug console's menus
+all D_011415D0 dbgWindows the debug console's windows, a z-ordered list
+all D_002E6678 mcWork the memory card code's state, port and result
+all D_002E6520 mcScreenState the memory card screen's state
+all D_002E6524 mcScreenStep the step within it
+all D_0040FB00 gsDoubleBuffer the sceGsDBuff the display is set up with
+all D_0040FD30 gsDoubleBuffer2 the second sceGsDBuff
+all D_00820BA8 gsPacketPtr where the next word of the packet being built goes
+all D_002E73A8 njCnkMultiLights the easy multi lights the njCnkSetEasyMultiLight functions set
+all D_002E7230 njCnkGaLights the lights the njCnkSetGaMultiLight functions set
+all D_0040A72C movCurrentMovie the movie playing, -1 for none
+all D_01147500 _sceCdSCmdRecvBuf libcdvd's receive buffer of the S command calls, read uncached
+all D_01147BF0 _sceMcCmdName libmc's send buffer of the calls that pass a path

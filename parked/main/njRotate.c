@@ -16,7 +16,7 @@ typedef struct NJS_OBJECT {
     struct NJS_OBJECT *sibling;
 } NJS_OBJECT;
 typedef f32 NJS_MATRIX[16];
-extern f32 *D_002E6BA0;
+extern f32 *njCurrentMatrix;
 extern f32 njSin(s32 angle);
 extern f32 njCos(s32 angle);
 
@@ -127,7 +127,7 @@ void njRotate(f32 *m, NJS_VECTOR *v, s32 angle) {
     }
     ;
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     njTurnRows(m, 4, 8, -s1, c1);
     njTurnRows(m, 8, 0, s2, c2);

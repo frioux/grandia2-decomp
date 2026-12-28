@@ -17,8 +17,8 @@ M2C_UNK func_00267AC0(s64 *, M2C_UNK, s64, s64);    /* extern */
 s32 func_00269D98(s32, s32, void **, s32);          /* extern */
 M2C_UNK scePrintf();   /* extern */
 extern s32 D_002E6C0C;
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 extern s32 D_002E71B4;
 extern u8 D_002E8468;
 extern u8 D_002E846C;
@@ -196,7 +196,7 @@ void func_00261998(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
     M2C_FIELD(sp70, s32 *, 8) = (s32) *(s32 *)0x84599C;
     M2C_FIELD(sp70, s32 *, 4) = (s32) *(s32 *)0x845998;
     M2C_FIELD(sp70, s32 *, 0x10) = (s32) *(s32 *)0x8459D4;
-    M2C_FIELD(sp70, s32 *, 0x1C) = (s32) ((D_002E718C * 0x10) | D_002E7190);
+    M2C_FIELD(sp70, s32 *, 0x1C) = (s32) ((njBlendSrcMode * 0x10) | njBlendDstMode);
     sp80 = arg1 & 0x2FFF;
     var_s4 = arg2;
     var_a2 = (void **)4;

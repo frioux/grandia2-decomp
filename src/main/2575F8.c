@@ -17,7 +17,7 @@ typedef struct {
 extern u32 D_002E73D8;
 extern f32 D_002E7390, D_002E7394, D_002E7398;
 extern f32 D_002E739C, D_002E73A0, D_002E73A4;
-extern E D_002E73A8[];
+extern E njCnkMultiLights[];
 extern void njCalcVector(M *, Vec *, Vec *);
 extern void njCalcPoint(M *, Vec *, Vec *);
 
@@ -41,7 +41,7 @@ void njCnkSetEasyMultiLightMatrices(void) {
         D_002E73A4 = D_002E7398;
     }
     for (i = 2; i < 7; i++) {
-        e = &D_002E73A8[i];
+        e = &njCnkMultiLights[i];
         if (e->flags & 1) {
             w.x = e->local.x;
             w.y = e->local.y;

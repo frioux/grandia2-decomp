@@ -7,7 +7,7 @@ extern u32 strlen(const char *);
 extern s32 toupper(s32);
 extern s32 func_002773B8(const char *, s32, s32);
 extern s32 D_0040A738;
-extern s32 D_0040A72C;
+extern s32 movCurrentMovie;
 extern s32 D_002E6AEC;
 
 void func_00256350(void) {
@@ -37,5 +37,5 @@ void func_00256380(s32 a, char *name) {
         path[i] = toupper(path[i]);
     }
     func_002773B8(path, (D_0040A738 ^ 1) == 0, D_002E6AEC);
-    D_0040A72C = 1;
+    movCurrentMovie = 1;
 }

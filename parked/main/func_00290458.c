@@ -13,47 +13,47 @@ typedef struct {
     s32 rows;
     s32 unk20;
 } Node;
-extern Node D_011415D0[];
+extern Node dbgWindows[];
 extern s32 D_01141ED0[];
 extern s32 D_00401908;
 extern s32 D_0040190C;
 extern s32 D_00401A58;
-extern s32 D_00401924;
-extern s32 D_00401928;
+extern s32 dbgCellWidth;
+extern s32 dbgCellHeight;
 
 void func_00290458(void) {
     s32 i;
 
     if (D_00401908 == 0x280) {
-        D_00401924 = 8;
+        dbgCellWidth = 8;
     } else {
-        D_00401924 = 4;
+        dbgCellWidth = 4;
     }
     if (D_0040190C == 0x1C0) {
-        D_00401928 = 0x20;
+        dbgCellHeight = 0x20;
     } else {
-        D_00401928 = 8;
+        dbgCellHeight = 8;
     }
     D_00401A58 = 0;
     for (i = 0x3F; i >= 0; i--) {
         D_01141ED0[i] = 0;
     }
     for (i = 0; i < 0x40; i++) {
-        D_011415D0[i].unk0 = 0;
-        D_011415D0[i].unk4 = 0;
-        D_011415D0[i].unk8 = 0;
-        D_011415D0[i].unkC = 0;
+        dbgWindows[i].unk0 = 0;
+        dbgWindows[i].unk4 = 0;
+        dbgWindows[i].unk8 = 0;
+        dbgWindows[i].unkC = 0;
     }
-    D_011415D0[0].unkC = 4;
-    D_011415D0[1].unk8 = 0x3F;
-    D_011415D0[0].unk0 = 1;
-    D_011415D0[1].unkC = 0;
-    D_011415D0[1].unk4 = 0;
-    D_011415D0[1].unk0 = -1;
-    D_011415D0[0].unk4 = -1;
-    D_011415D0[0].unk10 = 0;
-    D_011415D0[0].unk14 = 0;
-    D_011415D0[0].columns = D_00401908 / D_00401924;
-    D_011415D0[0].rows = D_0040190C / D_00401928;
-    D_011415D0[0].unk20 = 0;
+    dbgWindows[0].unkC = 4;
+    dbgWindows[1].unk8 = 0x3F;
+    dbgWindows[0].unk0 = 1;
+    dbgWindows[1].unkC = 0;
+    dbgWindows[1].unk4 = 0;
+    dbgWindows[1].unk0 = -1;
+    dbgWindows[0].unk4 = -1;
+    dbgWindows[0].unk10 = 0;
+    dbgWindows[0].unk14 = 0;
+    dbgWindows[0].columns = D_00401908 / dbgCellWidth;
+    dbgWindows[0].rows = D_0040190C / dbgCellHeight;
+    dbgWindows[0].unk20 = 0;
 }

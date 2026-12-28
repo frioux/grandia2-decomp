@@ -32,14 +32,14 @@ void njDeleteLight(void) {
     scePrintf(D_003FC300);
 }
 
-extern f32 *D_002E6BA0;
+extern f32 *njCurrentMatrix;
 
 f32 func_00257E80(f32 *m) {
     f32 a;
     f32 b;
     f32 c;
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     a = ((((((m[5] * m[10]) * m[15]) + ((m[6] * m[11]) * m[13])) + ((m[7] * m[9]) * m[14])) - ((m[7] * m[10]) * m[13])) - ((m[6] * m[9]) * m[15])) - ((m[5] * m[11]) * m[14]);
     b = ((((((m[4] * m[10]) * m[15]) + ((m[6] * m[11]) * m[12])) + ((m[7] * m[8]) * m[14])) - ((m[7] * m[10]) * m[12])) - ((m[6] * m[8]) * m[15])) - ((m[4] * m[11]) * m[14]);

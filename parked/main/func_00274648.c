@@ -29,8 +29,8 @@ typedef struct  {
     f32 v;
     u32 color;
 } Vertex;
-extern Texture *D_002E6D1C;
-extern u32 D_002E6D20;
+extern Texture *njTexMemList;
+extern u32 njTexMemCount;
 extern s32 D_003E99F0;
 extern s32 D_003E99F4;
 extern s32 D_003E99F8;
@@ -60,17 +60,17 @@ void func_00274648(void) {
     }
     if ((pad->pressed & 0x4000) && (D_003E99F0 > 0)) {
         D_00DBCE5C = D_003E99F0;
-        if ((D_002E6D1C[--D_003E99F0].id == (-1)) && (D_003E99F0 >= 0))
+        if ((njTexMemList[--D_003E99F0].id == (-1)) && (D_003E99F0 >= 0))
             do {
         }
-        while ((D_002E6D1C[--D_003E99F0].id == (-1)) && (D_003E99F0 >= 0));
+        while ((njTexMemList[--D_003E99F0].id == (-1)) && (D_003E99F0 >= 0));
         if (D_003E99F0 < 0) {
             D_003E99F0 = D_00DBCE5C;
         }
-        t = &D_002E6D1C[D_003E99F0];
+        t = &njTexMemList[D_003E99F0];
         scePrintf(D_003FE740, D_003E99F0, t->unk34, t->width, t->height, t->unk2C, t->unk18, t->unk1C, t->id, t->unk40);
         {
-            u32 shown = D_002E6D1C[D_003E99F0].page;
+            u32 shown = njTexMemList[D_003E99F0].page;
             if (shown < 64) {
                 D_003E99F8 = shown;
                 scePrintf(D_003FE788, shown);
@@ -78,19 +78,19 @@ void func_00274648(void) {
         }
     }
     do {
-        if ((pad->pressed & 0x8000) && (((u32) D_003E99F0) < D_002E6D20)) {
+        if ((pad->pressed & 0x8000) && (((u32) D_003E99F0) < njTexMemCount)) {
             D_00DBCE5C = D_003E99F0;
-            if ((D_002E6D1C[++D_003E99F0].id == (-1)) && (((u32) D_003E99F0) < D_002E6D20))
+            if ((njTexMemList[++D_003E99F0].id == (-1)) && (((u32) D_003E99F0) < njTexMemCount))
                 do {
             }
-            while ((D_002E6D1C[++D_003E99F0].id == (-1)) && (((u32) D_003E99F0) < D_002E6D20));
-            if (!(((u32) D_003E99F0) < D_002E6D20)) {
+            while ((njTexMemList[++D_003E99F0].id == (-1)) && (((u32) D_003E99F0) < njTexMemCount));
+            if (!(((u32) D_003E99F0) < njTexMemCount)) {
                 D_003E99F0 = D_00DBCE5C;
             }
-            t = &D_002E6D1C[D_003E99F0];
+            t = &njTexMemList[D_003E99F0];
             scePrintf(D_003FE798, D_003E99F0, t->unk34, t->width, t->height, t->unk2C, t->unk18, t->unk1C, t->id, t->unk40, q);
             {
-                u32 shown = D_002E6D1C[D_003E99F0].page;
+                u32 shown = njTexMemList[D_003E99F0].page;
                 if (shown < 64) {
                     D_003E99F8 = shown;
                     scePrintf(D_003FE788, shown);
@@ -107,11 +107,11 @@ void func_00274648(void) {
         D_003E99F8++;
         scePrintf(D_003FE788, D_003E99F8);
     }
-    if (D_002E6D1C[D_003E99F0].id == (-1)) {
+    if (njTexMemList[D_003E99F0].id == (-1)) {
         return;
     }
-    right = (f32) D_002E6D1C[D_003E99F0].width;
-    bottom = (f32) D_002E6D1C[D_003E99F0].height;
+    right = (f32) njTexMemList[D_003E99F0].width;
+    bottom = (f32) njTexMemList[D_003E99F0].height;
     q[0].x = 64.0f;
     q[0].y = 64.0f;
     q[0].z = z;
@@ -136,8 +136,8 @@ void func_00274648(void) {
     q[3].u = 1.0f;
     q[3].v = 1.0f;
     q[3].color = 0xFFFFFFFF;
-    page = D_002E6D1C[D_003E99F0].page;
-    D_002E6D1C[D_003E99F0].page = D_003E99F8;
-    njDrawTexture(q, 4, D_002E6D1C[D_003E99F0].id, 0);
-    D_002E6D1C[D_003E99F0].page = page;
+    page = njTexMemList[D_003E99F0].page;
+    njTexMemList[D_003E99F0].page = D_003E99F8;
+    njDrawTexture(q, 4, njTexMemList[D_003E99F0].id, 0);
+    njTexMemList[D_003E99F0].page = page;
 }

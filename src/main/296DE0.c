@@ -10,7 +10,7 @@ typedef struct {
 extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdSCmdSema;
 extern volatile s32 _sceCdCbSema;
-extern s32 D_01147500[];
+extern s32 _sceCdSCmdRecvBuf[];
 extern sceSifClientData _sceCdSCmdClient;
 extern s32 D_01147AE0;
 s32 _sceCdCheckSCmd(s32);
@@ -28,14 +28,14 @@ s32 sceCdTrayReq(s32 arg0, s32 *status) {
     p = &D_01147AE0;
     *p = arg0;
     sceSifWriteBackDCache(p, 4);
-    if (sceSifCallRpc(&_sceCdSCmdClient, 5, 0, p, 4, D_01147500, 8, NULL, NULL) < 0) {
+    if (sceSifCallRpc(&_sceCdSCmdClient, 5, 0, p, 4, _sceCdSCmdRecvBuf, 8, NULL, NULL) < 0) {
         SignalSema(_sceCdSCmdSema);
         return -1;
     }
     if (status != NULL) {
-        *status = *(s32 *)UNCACHED(&D_01147500[1]);
+        *status = *(s32 *)UNCACHED(&_sceCdSCmdRecvBuf[1]);
     }
-    r = *(s32 *)UNCACHED(D_01147500);
+    r = *(s32 *)UNCACHED(_sceCdSCmdRecvBuf);
     SignalSema(_sceCdSCmdSema);
     return r;
 }

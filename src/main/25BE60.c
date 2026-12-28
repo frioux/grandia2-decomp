@@ -27,7 +27,7 @@ void njRotateX(f32 *m, s32 angle) {
     f32 c = njCos(angle);
 
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     njTurnRowsWhole(m, 4, 8, s, c);
 }
@@ -36,7 +36,7 @@ void njRotateXYZ(f32 *m, s32 x, s32 y, s32 z) {
     f32 s;
 
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     if (z) {
         s = njSin(z);

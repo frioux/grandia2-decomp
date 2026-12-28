@@ -5,7 +5,7 @@ typedef struct {
     u32 count;
 } T;
 extern T *njCurrentTexList;
-extern u32 D_002E6D28;
+extern u32 njCurrentTextureNum;
 
 s32 njSetTextureNum(u32 n) {
     if (njCurrentTexList == 0) {
@@ -15,6 +15,6 @@ s32 njSetTextureNum(u32 n) {
     if (njCurrentTexList->count < n) {
         goto fail;
     }
-    D_002E6D28 = n;
+    njCurrentTextureNum = n;
     return 1;
 }

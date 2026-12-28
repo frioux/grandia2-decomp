@@ -14,7 +14,7 @@ typedef struct {
     u16 buttons;
     u16 pad[4];
 } Mouse;
-extern Mouse D_003F9F20;
+extern Mouse dbgPointer;
 extern u16 D_003F9F28[];
 extern Window *D_0040191C;
 extern s32 D_00401A60;
@@ -41,7 +41,7 @@ void func_00290D80(s32 index, s32 arg, Window *w) {
 void func_00290E00(Window *win, s32 x, s32 y) {
     s32 nx, ny;
 
-    if ((win->flags & 5) != 4 || D_003F9F20.buttons == 0) {
+    if ((win->flags & 5) != 4 || dbgPointer.buttons == 0) {
         D_0040191C = 0;
         return;
     }

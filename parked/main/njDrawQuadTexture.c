@@ -35,9 +35,9 @@ typedef struct  {
 } Pair;
 extern s32 D_002E7184;
 extern s32 D_002E7188;
-extern s32 D_002E74F8;
-extern u32 D_002E74FC;
-extern u32 D_002E7500;
+extern s32 njDrawFlags;
+extern u32 njQuadGbix;
+extern u32 njQuadColor;
 extern f32 func_0026A9B8(void);
 extern s32 func_00273410(s32);
 extern void __th_PolygonEntry(s32, s32, void *, s32, s32);
@@ -84,12 +84,12 @@ void njDrawQuadTexture(f32 *r) {
     if ((r[1] > 480.0f) && (r[3] > 480.0f)) {
         return;
     }
-    Fill(&pair, r, func_0026A9B8(), D_002E7500);
-    if (D_002E74FC != 0xFFFFFFFF) {
-        entry = func_00273410(D_002E74FC);
+    Fill(&pair, r, func_0026A9B8(), njQuadColor);
+    if (njQuadGbix != 0xFFFFFFFF) {
+        entry = func_00273410(njQuadGbix);
     }
     {
-        s32 blend = D_002E74F8 & 2;
+        s32 blend = njDrawFlags & 2;
         if (entry != 0) {
             __th_PolygonEntry(entry, 4, &pair, 2, blend);
         }

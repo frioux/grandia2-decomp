@@ -29,7 +29,7 @@ extern Matrix *D_002E6BA4;
 extern f32 D_002E6BB8;
 extern f32 D_002E6BBC;
 extern f32 D_002E6BC0;
-extern s32 D_002E6CD0;
+extern s32 njMatrixStackDepth;
 extern Matrix D_002E6CD8;
 extern void njMultiMatrix(Matrix *, Matrix *);
 extern void njScale(Matrix *, f32, f32, f32);
@@ -60,8 +60,8 @@ void njSetCamera(Camera *c) {
         sy = 0.0f;
         cy = 1.0f;
     }
-    D_002E6BA0 = D_002E6BA4->m;
-    D_002E6CD0 = 1;
+    njCurrentMatrix = D_002E6BA4->m;
+    njMatrixStackDepth = 1;
     m[6] = sx;
     m[3] = 0.0f;
     m[7] = 0.0f;

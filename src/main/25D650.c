@@ -4,7 +4,7 @@ extern s32 D_002E8468;
 extern s32 D_002E8464;
 extern s32 D_002E846C;
 extern s32 D_002E8474;
-extern void *D_002E6BA0;
+extern void *njCurrentMatrix;
 
 void njTextureClamp(s32 value) {
     D_002E8468 = value;
@@ -27,7 +27,7 @@ void njTranslate(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
 
     var_a0 = arg0;
     if (var_a0 == 0) {
-        var_a0 = D_002E6BA0;
+        var_a0 = njCurrentMatrix;
     }
     *(f32 *)((u8 *)(var_a0) + 0x30) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x30) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 0)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x10)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x20))));
     *(f32 *)((u8 *)(var_a0) + 0x34) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x34) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 4)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x14)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x24))));

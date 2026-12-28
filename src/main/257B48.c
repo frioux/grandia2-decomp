@@ -9,8 +9,8 @@ typedef struct {
     f32 unk2C;
 } Unk2E7230;
 
-extern Unk2E7230 D_002E7230[];
+extern Unk2E7230 njCnkGaLights[];
 
 void func_00257B48(s32 index, s32 value) {
-    D_002E7230[index].unk0 = value;
+    njCnkGaLights[index].unk0 = value;
 }

@@ -9,18 +9,18 @@ typedef struct {
     f32 unk2C;
 } Light;
 
-extern Light D_002E73A8[];
+extern Light njCnkMultiLights[];
 
 void func_002577A8(s32 i, f32 x, f32 y) {
     s32 j;
 
     if (i == 0) {
         for (j = 2; j < 7; j++) {
-            D_002E73A8[j].unk28 = x;
-            D_002E73A8[j].unk2C = y;
+            njCnkMultiLights[j].unk28 = x;
+            njCnkMultiLights[j].unk2C = y;
         }
     } else {
-        D_002E73A8[i].unk28 = x;
-        D_002E73A8[i].unk2C = y;
+        njCnkMultiLights[i].unk28 = x;
+        njCnkMultiLights[i].unk2C = y;
     }
 }

@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern s32 D_002E7178;
+extern s32 njFadeEnabled;
 
 void njFadeDisable(void) {
-    D_002E7178 = 0;
+    njFadeEnabled = 0;
 }
 
 void njFadeEnable(void) {
-    D_002E7178 = 1;
+    njFadeEnabled = 1;
 }

@@ -20,7 +20,7 @@ typedef struct {
     s16 unkA;
     s16 unkC;
 } S;
-extern S D_003F9F20;
+extern S dbgPointer;
 extern s32 D_00401A80;
 extern s32 D_00401A84;
 extern s32 D_00401A88;
@@ -33,20 +33,20 @@ extern void func_002913E8(s16, s16);
 s32 func_00291580(u8 *p) {
     func_00291418(p);
     D_00401A80 = (s32)p;
-    if (D_003F9F20.unk6 != 0) {
-        func_002913E8(D_003F9F20.unk0, D_003F9F20.unk2);
+    if (dbgPointer.unk6 != 0) {
+        func_002913E8(dbgPointer.unk0, dbgPointer.unk2);
     }
     D_00401A80 = (s32)func_00291560((Q *)D_00401A80);
     return (D_00401A80 - (s32)p) >> 4;
 }
 
 void func_002915D8(s32 a, s32 b, s32 c, s32 d) {
-    D_003F9F20.unk0 = 0;
-    D_003F9F20.unk6 = 1;
-    D_003F9F20.unk2 = 0;
-    D_003F9F20.unk4 = 0;
-    D_003F9F20.unkA = 0;
-    D_003F9F20.unkC = 0;
+    dbgPointer.unk0 = 0;
+    dbgPointer.unk6 = 1;
+    dbgPointer.unk2 = 0;
+    dbgPointer.unk4 = 0;
+    dbgPointer.unkA = 0;
+    dbgPointer.unkC = 0;
     D_00401A84 = c;
     D_00401A88 = d;
     func_00291330();

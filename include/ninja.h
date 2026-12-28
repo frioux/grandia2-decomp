@@ -31,7 +31,7 @@ typedef struct NJS_OBJECT {
 typedef f32 NJS_MATRIX[16];
 
 /* the top of the matrix stack; a null matrix argument means this one */
-extern f32 *D_002E6BA0;
+extern f32 *njCurrentMatrix;
 
 extern f32 njSin(s32 angle); /* sine */
 extern f32 njCos(s32 angle); /* cosine */

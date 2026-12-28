@@ -84,7 +84,7 @@ void func_00268700(NJS_OBJECT *object, s32 clip) {
     }
     flags = object->evalflags;
     njPushMatrix(0);
-    moved = func_00268D38(D_002E6BA0, object, 0);
+    moved = func_00268D38(njCurrentMatrix, object, 0);
     if ((flags & 7) != 7 && !moved) {
         if (!(flags & 1)) {
             njTranslateV(&object->pos);

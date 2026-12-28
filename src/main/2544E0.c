@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_002E6520;
+extern s32 mcScreenState;
 extern s32 sceMcSync(s32, s32 *, void *);
 extern s32 func_002541C0(s32);
 extern s32 func_00254550(s32, s32, s32, s32);
@@ -11,7 +11,7 @@ void func_002544E0(void) {
 s32 func_002544E8(s32 a) {
     s32 s[2];
 
-    if (D_002E6520 != 0) {
+    if (mcScreenState != 0) {
         func_002541C0(a);
         return -1;
     }
