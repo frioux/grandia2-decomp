@@ -6,7 +6,9 @@ include/btl_slots.h for the battle modules).
 
 Rewrites every C file of src/, parked/ and include/ (or those named): a cast of a slot's
 address becomes the header's NameSlot, and a whole call through it with the
-header's usual type becomes Name. The code compiled is the same. Running it
+header's usual type becomes Name. A header's own macro that has a slot's name for
+another type becomes NameFn, and so do the calls in the files that include it.
+The code compiled is the same. Running it
 again changes nothing; run it after a merge, after tools/rename.py.
 """
 
@@ -114,6 +116,36 @@ def rewrite(text, header, addresses, usual, shared):
     return text
 
 
+def follow(text, path, gave_up, graphs):
+    """The calls of a C file that meant a macro of a header it includes, where
+    that macro has just been renamed (else they would now mean the slot
+    header's, of another type)."""
+    if not gave_up:
+        return text
+    include = next((d / "include" for d in path.parents if (d / "include").is_dir()), ROOT / "include")
+    graph = graphs.setdefault(include, {})
+
+    def included(source):
+        return re.findall(r'^#include "([^"]+)"', source, re.M)
+
+    seen, todo = set(), included(text)
+    while todo:
+        header = todo.pop()
+        if header in seen:
+            continue
+        seen.add(header)
+        if header not in graph:
+            file = include / header
+            graph[header] = included(file.read_text(errors="surrogateescape")) if file.exists() else []
+        todo += graph[header]
+    for header, names in gave_up.items():
+        if header.parent == include and header.name in seen:
+            for name in names:
+                if not re.search(rf"^#define {name}\b", text, re.M):
+                    text = re.sub(rf"\b{name}\b(?=\s*\()", f"{name}Fn", text)
+    return text
+
+
 def main():
     addresses, usual = read_header("slots.h")
     text = (ROOT / "include/btl_slots.h").read_text()
@@ -123,6 +155,9 @@ def main():
     paths = [Path(a).resolve() for a in sys.argv[1:]] or \
         sorted([*(ROOT / "src").rglob("*.c"), *(ROOT / "parked").rglob("*.c"), *(ROOT / "include").glob("*.h")])
     paths = [p for p in paths if p.name not in ("slots.h", "btl_slots.h")]
+    # headers first: a macro that gives up a slot's name takes its callers along
+    paths.sort(key=lambda p: p.suffix != ".h")
+    gave_up, graphs = {}, {}            # header -> the names, include directory -> its include graph
     changed = 0
     for path in paths:
         old = path.read_text(errors="surrogateescape")
@@ -130,6 +165,13 @@ def main():
             new = convert(old, "btl_slots.h", btl, btl_usual)
         else:
             new = convert(old, "slots.h", addresses, usual, path.suffix == ".h")
+        if path.suffix == ".h":
+            names = {n for n in usual if re.search(rf"^#define {n}\b", old, re.M)
+                     and re.search(rf"^#define {n}Fn\b", new, re.M)}
+            if names:
+                gave_up[path] = names
+        else:
+            new = follow(new, path, gave_up, graphs)
         if new != old:
             path.write_text(new, errors="surrogateescape")
             changed += 1
