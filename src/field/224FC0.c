@@ -1,7 +1,6 @@
-/* score 260 - near miss, registers or instruction order differ */
 #include "common.h"
-
 #pragma cc 991111-01
+
 typedef struct  {
     f32 x;
     f32 y;
@@ -32,6 +31,7 @@ void func_00224FC0(void) {
     f32 fade;
     s32 i;
     S224FC0Flare *flare;
+
     if (D_0023B1F8 != 0) {
         sine = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(((-D_0023B20C) * 65536.0) / 360.0);
         cosine = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(((-D_0023B20C) * 65536.0) / 360.0);
@@ -50,25 +50,27 @@ void func_00224FC0(void) {
         quad[3].t = 1.0f;
         ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 0xA);
         fade = D_0023B1FC / 255.0f;
-        for (i = 0, flare = D_0023B218; i < 8; i++, flare++) {
+        for (i = 0; i < 8; i++) {
             f32 r;
             f32 x;
             f32 y;
             f32 h;
             s32 colour;
+
             if ((D_0023B1F8 >> i) & 1) {
+                flare = &D_0023B218[i];
                 if (flare->flags & 1) {
                     r = flare->distance / scale;
                 } else {
                     r = flare->distance * scale;
                 }
                 x = (r * sine) - (cosine * 0.0f);
-                y = (r * cosine) + (sine * 0.0f);
                 x += 319.0f;
+                y = (r * cosine) + (sine * 0.0f);
                 y += 239.0f;
-                colour = (s32) (flare->alpha * fade);
-                colour = (colour << 24) + 0xFFFFFF;
                 h = flare->size;
+                colour = flare->alpha * fade;
+                colour = (colour << 24) + 0xFFFFFF;
                 quad[0].x = x - h;
                 quad[0].y = y - h;
                 quad[0].colour = colour;
