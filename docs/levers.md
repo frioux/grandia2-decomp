@@ -181,7 +181,6 @@ address" or "keeps its tests apart":
 | a run of float stores of the same few constants in another order | chain the pairs across the two arrays: `to[0] = from[0] = 320.0f;` |
 | a loop counter and an index into the same array in two registers | two variables, `for (i = 0, k = 0; ...; i++, k++)` |
 
-
 ### By hand in 0x1B0000-0x1C5698
 
 | Difference | What closed it |
@@ -261,6 +260,27 @@ the drafts do not suggest:
 | a sum's loads in a strange tree | the flat sum: the compiler rebalances long ones itself |
 | the same expression computed twice, one float register for all | a macro with a shared variable, not an inline function |
 | scores that no rewrite moves | the pragmas (`#pragma cc 991111-01`, `oldas`, `nosched`), tried again after each real improvement: one that helped a bad draft can be what keeps a good one from matching |
+
+### The small overlays' last functions (title, movie, ending, copylogo)
+
+| Difference | What closed it |
+| --- | --- |
+| `mov.s fA,fB; add.s fA,fA,fC` for the corners of a quad | a corner just stored is read back: `p[0].x = p[2].x = x; p[0].y = p[1].y = y; p[1].x = p[3].x = p[0].x + w; p[2].y = p[3].y = p[0].y + h;`. Reload turns the load into the move |
+| a constant loaded once at the top of a function and used in some of its branches only | a variable (`s32 rows = 6;`): where an immediate will do the compiler puts the number back, and it keeps the register where one is needed |
+| a table address's `lui` kept in a saved register all through the function | the slot is a constant address, `**(s32 **)0x104010`, not an `extern` pointer |
+| a statement one instruction early, just before a call, with the argument after it | it comes after the call in the source: `Beep(1); no = 0;`. The delay slot is filled from below the call |
+| `(i - 3) - x` folded into `i + (3 - x)` | the inner part in a local of the block |
+| the parts of an integer sum added in another order | each part in a local, `a + b + 0xA0` |
+| a `case` whose value equals another's, and registers that are off by priority | give each its own assignment and `break`; they are merged after allocation but count until then |
+| a compare's result used again after the loop | a variable for it (`more = n < size; if (more == 0) break;`) inside a loop with its own condition |
+| a loop whose constants are hoisted too early, or not at all | the loop pass has a size limit and runs twice: more, smaller statements in the body (`p++; p++;`, a local for a field) put it over |
+| registers one off around a call | an argument too many or too few in the callee's prototype; look at what the callee uses |
+| `jal; nop` followed by `dsll32`/`dsra32` | `#pragma oldas` |
+| a flag in a register that never changes, tested all the same | keep the variable (`near = 0;` ... `if (near)`) |
+| `lui`/`ori` for a mask such as 0xFFFFFF03 where ours has `li -0xFD` | the field is `u32` |
+| `jal` and a return where ours has `j`, in a `void` function with a frame 16 bytes larger | an unused local struct. It stops the tail calls by itself: `NO_TAIL_CALL()` as well moves the instructions before the call |
+| loads of an argument struct moved over the stores of a colour | the struct is passed by value as `const` |
+| two float registers swapped inside one block, the same code right in its other copies | the variable is shared with another part of the function (`y = w.y + 4; sprite.p.y = y; ... y = w.y + 48; f(x, y + 12);`), so it is allocated after the block's own values |
 
 ### Library near misses, by hand (0x250000-0x2AC000)
 

@@ -29,7 +29,7 @@ void StaffRollDraw(void) {
     s32 i;
     s32 draw;
 
-    if (gMoviePlayer != NULL && gMovieTable[gMovieIndex].id == gStaffRollMovie) {
+    if (gMoviePlayer != NULL && gMovieTable.movies[gMovieIndex].id == gStaffRollMovie) {
         gMoviePlayer->vtbl->getTime(gMoviePlayer, &samples, &rate);
         MovieSplitTime(rate, samples, &hours, &minutes, &seconds, &centis);
         time = minutes * 6000 + seconds * 100 + centis;
