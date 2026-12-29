@@ -1,7 +1,5 @@
-/* Parked: score 10. The victory screen's steps; one branch of the drop search lands two instructions earlier. */
 #include "common.h"
 #include "slots.h"
-
 
 typedef struct {
     s32 state;
@@ -85,20 +83,11 @@ extern void MessageClose(void);
         total = max; \
     }
 
-static inline s32 HasDrop(s32 first, u32 count) {
-    s32 i;
-
-    for (i = 0; i < 8; i++) {
-        if (btlReward.drops[i].count > 0 && (u32)(btlReward.drops[i].id - first) < count) {
-            break;
-        }
-    }
-    return i < 8;
-}
-
 void func_00148470(void) {
     Victory *win = D_001708FC;
     s32 i;
+    s32 item;
+    s32 book;
 
     if (win == 0) {
         return;
@@ -199,7 +188,12 @@ void func_00148470(void) {
             break;
         case 0x10:
             MusicPlayStream(0x299);
-            if (!HasDrop(0x2BD, 8)) {
+            for (item = 0; item < 8; item++) {
+                if (btlReward.drops[item].count > 0 && (u32)(btlReward.drops[item].id - 0x2BD) < 8) {
+                    break;
+                }
+            }
+            if (item >= 8) {
                 win->state += 2;
                 return;
             }
@@ -217,7 +211,12 @@ void func_00148470(void) {
             }
             break;
         case 0x12:
-            if (!HasDrop(0x33, 7)) {
+            for (book = 0; book < 8; book++) {
+                if (btlReward.drops[book].count > 0 && (u32)(btlReward.drops[book].id - 0x33) < 7) {
+                    break;
+                }
+            }
+            if (book >= 8) {
                 win->state += 2;
                 return;
             }
