@@ -3,6 +3,7 @@
 
 extern void (*D_00245700[])(void);
 
+/* calls the static constructors */
 void func_00234978(void) {
     unsigned long count = (unsigned long)D_00245700[0];
     u32 i;
