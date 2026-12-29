@@ -1,8 +1,6 @@
 #include "common.h"
 #include "slots.h"
 
-/* Parked: score 420. The spoils roll: registers in the backward search and in the float product. */
-
 typedef struct {
     u8 pad0[0xB8];
     s32 money;                  /* +0xB8 */
@@ -50,13 +48,13 @@ typedef struct {
 } Given00131708;
 
 extern Unit00131708 D_00161B18_[] asm("btlUnits");
-extern void *D_16F528_[] asm("D_16F528");
+extern void *D_0016F528[] ;
 extern Spoils00131708 btlReward;
 extern s32 D_00165DA8[];
 extern s32 D_00165DC8;
 extern s32 btlStartMode;
 extern Given00131708 *D_00161804;
-extern Tiers00131708 D_16F660;
+extern Tiers00131708 D_0016F660;
 extern s32 D_00166178[];
 extern u8 D_00164F74[];
 extern Item00131708 *gItems;
@@ -64,6 +62,8 @@ extern s32 gSpecialBattle;
 
 #define RandF() ((f32) syRand() * 0.000030517578125f)
 
+/* Decides what each beaten enemy drops: one of its two items, or a purse by
+   its money, and how good a find it is. */
 void func_00131708(void) {
     f32 rate[2];
     Unit00131708 *unit;
@@ -72,15 +72,17 @@ void func_00131708(void) {
     s32 j;
     s32 k;
     s32 m;
+    s32 n;
     s32 bonus;
     s32 base;
     f32 r;
+    f32 roll;
 
     {
-        void **slot = D_16F528_;
+        void **slot;
 
-        for (k = 7; k >= 0; k--) {
-            *slot++ = NULL;
+        for (k = 0, slot = D_0016F528; k < 8; k++, slot++) {
+            *slot = NULL;
         }
     }
     for (m = 0; m < 8; m++) {
@@ -93,11 +95,11 @@ void func_00131708(void) {
     btlReward.unk8 = 0;
     btlReward.unkC = 0;
     if (btlStartMode == 0) {
-        D_16F660.low = 100;
-        D_16F660.high = 500;
+        D_0016F660.low = 100;
+        D_0016F660.high = 500;
     } else {
-        D_16F660.low = D_00161804->low;
-        D_16F660.high = D_00161804->high;
+        D_0016F660.low = D_00161804->low;
+        D_0016F660.high = D_00161804->high;
     }
     bonus = 0;
     for (i = 0, unit = D_00161B18_; i < 4; i++, unit++) {
@@ -105,28 +107,29 @@ void func_00131708(void) {
             bonus += D_00166178[i];
         }
     }
+    unit = &D_00161B18_[4];
     base = bonus - 120;
-    for (i = 4, unit = &D_00161B18_[4]; i < 12; i++, unit++) {
+    for (i = 4; i < 12; i++, unit++) {
         unit->drop = 0;
         if (unit->state > 0) {
             stats = unit->stats;
             if (stats->chance[1] == 120) {
-                for (j = i - 1; j >= 4; j--) {
-                    if ((u16) D_00161B18_[j].drop == stats->item[1]) {
+                for (n = i - 1; n >= 4; n--) {
+                    if ((u16) D_00161B18_[n].drop == stats->item[1]) {
                         break;
                     }
                 }
-                if (j >= 4 || (s8) D_00164F74[stats->item[1]] > 0) {
+                if (n >= 4 || (s8) D_00164F74[stats->item[1]] > 0) {
                     stats->item[1] = 0;
                 } else {
-                    for (j = 0; j < 4; j++) {
-                        if (D_00161B18_[j].gear[0] == stats->item[1] || D_00161B18_[j].gear[1] == stats->item[1] ||
-                            D_00161B18_[j].gear[2] == stats->item[1] || D_00161B18_[j].gear[3] == stats->item[1] ||
-                            D_00161B18_[j].gear[4] == stats->item[1] || D_00161B18_[j].gear[5] == stats->item[1]) {
+                    for (n = 0; n < 4; n++) {
+                        if (D_00161B18_[n].gear[0] == stats->item[1] || D_00161B18_[n].gear[1] == stats->item[1] ||
+                            D_00161B18_[n].gear[2] == stats->item[1] || D_00161B18_[n].gear[3] == stats->item[1] ||
+                            D_00161B18_[n].gear[4] == stats->item[1] || D_00161B18_[n].gear[5] == stats->item[1]) {
                             break;
                         }
                     }
-                    if (j < 4) {
+                    if (n < 4) {
                         stats->item[1] = 0;
                     }
                 }
@@ -167,9 +170,9 @@ void func_00131708(void) {
             } else if (stats->item[0] != 0 && RandF() * 99.9f < rate[0]) {
                 unit->drop = stats->item[0];
             } else {
-                if (stats->money >= D_16F660.high) {
+                if (stats->money >= D_0016F660.high) {
                     unit->drop = 2;
-                } else if (stats->money >= D_16F660.low) {
+                } else if (stats->money >= D_0016F660.low) {
                     unit->drop = 1;
                 }
                 if (stats->money > 0) {
@@ -184,44 +187,44 @@ void func_00131708(void) {
                 }
             }
             if (unit->drop >= 3) {
-                r = RandF();
+                roll = RandF();
                 if (gSpecialBattle == 0x69) {
                     unit->drop += 0x20000;
                 } else {
                     switch (gItems[unit->drop].type) {
                     case 3:
-                        if (r < 0.95f) {
+                        if (roll < 0.95f) {
                             unit->drop += 0x30000;
-                        } else if (r < 0.99f) {
+                        } else if (roll < 0.99f) {
                             unit->drop += 0x20000;
                         } else {
                             unit->drop += 0x10000;
                         }
                         break;
                     case 2:
-                        if (r < 0.05f) {
+                        if (roll < 0.05f) {
                             unit->drop += 0x30000;
-                        } else if (r < 0.65f) {
+                        } else if (roll < 0.65f) {
                             unit->drop += 0x20000;
-                        } else if (r < 0.9f) {
+                        } else if (roll < 0.9f) {
                             unit->drop += 0x10000;
                         }
                         break;
                     case 1:
-                        if (r < 0.02f) {
+                        if (roll < 0.02f) {
                             unit->drop += 0x30000;
-                        } else if (r < 0.12f) {
+                        } else if (roll < 0.12f) {
                             unit->drop += 0x20000;
-                        } else if (r < 0.8f) {
+                        } else if (roll < 0.8f) {
                             unit->drop += 0x10000;
                         }
                         break;
                     case 0:
-                        if (r < 0.01f) {
+                        if (roll < 0.01f) {
                             unit->drop += 0x30000;
-                        } else if (r < 0.05f) {
+                        } else if (roll < 0.05f) {
                             unit->drop += 0x20000;
-                        } else if (r < 0.4f) {
+                        } else if (roll < 0.4f) {
                             unit->drop += 0x10000;
                         }
                         break;
