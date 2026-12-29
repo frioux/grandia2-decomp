@@ -63,7 +63,7 @@ extern s32 gMovieIndex;
 extern u16 gMovieKeepDisplay;
 extern s32 gMovieResult;
 extern s32 gMovieShowInfo;
-extern u16 gMovieVolume;
+extern s16 gMovieVolume;
 extern s32 D_0010CBA0;
 extern s32 D_0010CBB8;
 extern PlayerParams gMoviePlayerParams;
@@ -120,10 +120,10 @@ s32 MovieUpdate(void) {
     }
     if (gMoviePlayer == NULL) {
         Movie *movie = &gMovieTable[gMovieIndex];
-        s32 a = movie->unkB;
+        s32 arg = movie->unkB;
 
         gMovieVolume = movie[1].volume;
-        MovieStart(gMovieTable[gMovieIndex].name, a, movie->unk9, movie->unkD);
+        MovieStart(gMovieTable[gMovieIndex].name, arg, movie->unk9, movie->unkD);
     }
     if (**(s32 **)0x104014 > 0 && (pad0->pressed & 4) && gMoviePlayer != NULL) {
         gMoviePaused = gMoviePaused != 1;

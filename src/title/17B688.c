@@ -1,6 +1,6 @@
-// Parked: score 20. The second shift of the allocation size is not in the delay slot on the disc.
 #include "common.h"
 #include "slots.h"
+#pragma oldas
 
 typedef struct  {
     u8 unk0[0xC];
@@ -21,10 +21,6 @@ extern s32 func_00185008();
 extern u8 *func_00185278(s32);
 extern s32 func_001852A0();
 
-inline int inline_fn(s64 arg0) {
-    return 16 * arg0;
-}
-
 void func_0017B688(void) {
     u8 *buffers[8];
     Tex17B688 tex[8];
@@ -36,7 +32,7 @@ void func_0017B688(void) {
         s32 flags;
         s16 w;
         s16 h;
-        buffers[i] = func_00185278(128 * inline_fn(sectors));
+        buffers[i] = func_00185278(sectors * 2048);
         func_00184FC0(file, sectors, buffers[i]);
         while (func_00185008(file) != 3) {
         }
