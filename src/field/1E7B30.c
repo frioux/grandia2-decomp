@@ -36,17 +36,17 @@ typedef struct ExitChr {
 
 extern s32 D_00239424;
 
-void OccEnd(OccEntry *);
+void func_001E3F18(OccEntry *);
 ExitChr *func_001CEE38(s32);
 s32 func_001F33D8(s16, s16, s32);
-void FldMoveCmdGlobalAdd23(void);
-s32 func_002075C0(s32, s32, s32);
+void func_001F7BE0(void);
+s32 ScriptFlagTestBit(s32, s32, s32);
 void func_0020D248(s32);
-void FldMoveCmdGlobalAdd11(s32, s32);
-void FldMoveCmdGlobalAdd12(s32, f32);
+void func_001F7A48(s32, s32);
+void func_001F7AB0(s32, f32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
-void FldInputLockSet(s32, s32);
+void func_00207688(s32, s32);
 void func_001F78D0(ExitChr *, f32 *, s32, f32);
 
 void func_001E7B30(OccEntry *o) {
@@ -57,20 +57,20 @@ void func_001E7B30(OccEntry *o) {
     f32 pos[3];
 
     if (D_00239424 < 10) {
-        OccEnd(o);
+        func_001E3F18(o);
         return;
     }
     e = func_001CEE38(0);
     func_001F33D8(1, 0xC5, 1);
-    FldMoveCmdGlobalAdd23();
+    func_001F7BE0();
     s->snd1 = 0;
     s->snd2 = 0;
     if (o->flags & 0x400) {
-        if (func_002075C0(0x19, 2, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
             func_001F33D8(1, 0xCD, 0);
             s->snd1 = 1;
         }
-        if (func_002075C0(0x19, 1, 1) != 0) {
+        if (ScriptFlagTestBit(0x19, 1, 1) != 0) {
             func_001F33D8(1, 0xCE, 0);
             s->snd2 = 1;
             func_0020D248(9);
@@ -93,19 +93,19 @@ void func_001E7B30(OccEntry *o) {
     case 0:
         break;
     case 1:
-        FldMoveCmdGlobalAdd11(0, 0);
-        FldMoveCmdGlobalAdd12(time, 1.0f);
+        func_001F7A48(0, 0);
+        func_001F7AB0(time, 1.0f);
         break;
     case 2:
-        FldMoveCmdGlobalAdd11(0xFFFFFF, 0);
-        FldMoveCmdGlobalAdd12(time, 1.0f);
+        func_001F7A48(0xFFFFFF, 0);
+        func_001F7AB0(time, 1.0f);
         break;
     case 3:
         s->wait = 2;
         SndPlay(SndAlloc(0xF), 0xF);
         return;
     }
-    FldInputLockSet(0, 1);
+    func_00207688(0, 1);
     e->vel[0] = 0;
     e->vel[1] = 0;
     e->vel[2] = 0;

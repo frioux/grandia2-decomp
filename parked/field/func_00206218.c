@@ -1,6 +1,5 @@
 /* score 2502 - near miss, registers or instruction order differ */
 #include "common.h"
-#include "slots.h"
 
 typedef struct  {
     char path[0x44];
@@ -22,10 +21,10 @@ extern s32 D_002395C0;
 extern s32 D_002395C4;
 extern u8 D_00244AD8[];
 extern u8 D_00244AE8[];
-extern void func_00204E70(u8, char *);
+extern void SaveFileName(u8, char *);
 extern s32 func_001A17C0(void);
 extern void func_00204EA8(u8 *);
-extern void FontCodeFromChar(u16 *, u16 *);
+extern void func_0019E960(u16 *, u16 *);
 extern s32 func_002043E0(s32, char *, char *, s32);
 
 s32 func_00206218(s32 port, s32 file) {
@@ -41,10 +40,10 @@ s32 func_00206218(s32 port, s32 file) {
     u8 *text;
     s32 result;
     u8 *data;
-    (*((void (**)(void *, s32, s32)) memsetSlot))(title, 0, 0x10);
-    (*((void (**)(void *, s32, s32)) memsetSlot))(&request, 0, 0x60);
-    (*((void (**)(void *, s32, s32)) memsetSlot))(name, 0, 0x22);
-    func_00204E70(file, name2);
+    (*((void (**)(void *, s32, s32)) 0x10199C))(title, 0, 0x10);
+    (*((void (**)(void *, s32, s32)) 0x10199C))(&request, 0, 0x60);
+    (*((void (**)(void *, s32, s32)) 0x10199C))(name, 0, 0x22);
+    SaveFileName(file, name2);
     chapter = func_001A17C0();
     if (chapter >= 9) {
         chapter = 0;
@@ -55,7 +54,7 @@ s32 func_00206218(s32 port, s32 file) {
     D_0023A38C[0xE71] = chapter;
     length = 9;
     entry = D_0023A38C + 0x14;
-    strcpy(name, D_00244AD8, port);
+    (*((s32 (**)()) 0x1019AC))(name, D_00244AD8, port);
     while (length < 0x20) {
         if (entry[1] >= 0xF0) {
             next = entry[1];
@@ -65,7 +64,7 @@ s32 func_00206218(s32 port, s32 file) {
             next = entry[0];
             entry++;
         }
-        FontCodeFromChar(&wide, &next);
+        func_0019E960(&wide, &next);
         if (next < 0x20) {
             break;
         }
@@ -79,12 +78,12 @@ s32 func_00206218(s32 port, s32 file) {
             name[length++] = wide;
         }
     }
-    (*((void (**)(void *, u8 *)) strcpySlot))(&request, D_00244AE8);
+    (*((void (**)(void *, u8 *)) 0x1019AC))(&request, D_00244AE8);
     do {
-        (*((void (**)(void *, char *)) strcpySlot))(request.path + 0x12, name);
+        (*((void (**)(void *, char *)) 0x1019AC))(request.path + 0x12, name);
     }
     while (0);
-    memcpy(request.path + 0x34, title, 0x10);
+    (*((void (**)(void *, void *, s32)) 0x1019A0))(request.path + 0x34, title, 0x10);
     request.data = data;
     request.size = 0xE84;
     request.icon = data + 0x20;
@@ -93,8 +92,8 @@ s32 func_00206218(s32 port, s32 file) {
     request.buffer = D_0023A38C;
     request.unk4E = 0x0;
     request.unk54 = 0;
-    if ((*((s32 (**)(s32, s32, s32, s32)) func_002529D8_2Slot))(1, 0, 0xE84, 1) != (-0x100)) {
-        result = (*((s32 (**)(s32, void *)) OccLoad_2Slot))(D_002395B8, &request);
+    if ((*((s32 (**)(s32, s32, s32, s32)) 0x100204))(1, 0, 0xE84, 1) != (-0x100)) {
+        result = (*((s32 (**)(s32, void *)) 0x100268))(D_002395B8, &request);
         if (result >= 0) {
             result = func_002043E0(port, name2, (char *) D_002395B8, result);
             do {

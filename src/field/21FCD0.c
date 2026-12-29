@@ -12,21 +12,27 @@ extern void func_00221550(void *, void *);
 extern s32 D_0023B148;
 extern s32 *D_0024950C;
 
+typedef struct {
+    u8 pad0[0x4];
+    s8 unk4;
+    u8 unk5;
+} S21FCD0_temp_v0;
+
 void func_0021FCD0(void) {
     s32 temp_s1;
     s32 var_s0;
     s8 temp_v1_2;
     u8 temp_v1;
-    void *temp_v0;
+    S21FCD0_temp_v0 *temp_v0;
     temp_s1 = *D_0024950C;
     if (D_0023B148 != 0) {
         var_s0 = 0;
         if (temp_s1 > 0) {
             do {
                 temp_v0 = func_0021F700(var_s0);
-                temp_v1 = *((u8 *) (((u8 *) temp_v0) + 5));
+                temp_v1 = temp_v0->unk5;
                 if ((temp_v1 & 1) && (temp_v1 & 2)) {
-                    temp_v1_2 = *((s8 *) (((u8 *) temp_v0) + 4));
+                    temp_v1_2 = temp_v0->unk4;
                     switch (temp_v1_2) {
                         case 0:
                             func_0021FDE8(temp_v0, temp_v0);

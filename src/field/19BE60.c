@@ -1,13 +1,13 @@
 #include "common.h"
 
-f32 VuVecDot(f32 *a, f32 *b); /* dot product */
-f32 InvSqrt(f32 x);  /* 1 / sqrt */
+f32 FieldVecDot(f32 *a, f32 *b); /* dot product */
+f32 FieldInvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
 
 
-void VecSwapXWI(f32 *v) {
+void func_0019BE60(f32 *v) {
     f32 x = v[0];
 
     v[0] = -v[3];

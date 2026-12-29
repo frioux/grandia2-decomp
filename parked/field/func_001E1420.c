@@ -1,6 +1,5 @@
 /* score 705. The face loop allocates its float registers differently. */
 #include "common.h"
-#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -28,9 +27,9 @@ typedef struct Area {
 } Area;
 extern Vec4 D_00238F08[];
 
-void MtxTranslateVec(Vec4 *);
-void MtxRotateVec(s32 *);
-void MtxTransformFull(Vec4 *, Vec4 *);
+void FieldNodeTranslate(Vec4 *);
+void FieldNodeRotate(s32 *);
+void func_002148A8(Vec4 *, Vec4 *);
 
 s32 func_001E1420(f32 *pos, f32 r, Area *a) {
     Vec4 n;
@@ -61,7 +60,7 @@ s32 func_001E1420(f32 *pos, f32 r, Area *a) {
     if (!(flags & 4)) {
         turned = 0;
     }
-    njPushMatrixEx();
+    (*((s32 (**)(void)) 0x10087C))();
     x = a->pos[0];
     y = a->pos[1];
     z = a->pos[2];
@@ -102,11 +101,11 @@ s32 func_001E1420(f32 *pos, f32 r, Area *a) {
             at.y = y;
             at.z = z;
             at.w = 1.0f;
-            njUnitMatrix(0);
-            MtxTranslateVec(&at);
-            MtxRotateVec(a->rot);
-            MtxTransformFull(&n, &n);
-            MtxTransformFull(&c, &c);
+            (*((void (**)(s32)) 0x100A98))(0);
+            FieldNodeTranslate(&at);
+            FieldNodeRotate(a->rot);
+            func_002148A8(&n, &n);
+            func_002148A8(&c, &c);
             cx = c.x;
             do {
                 cy = c.y;
@@ -129,6 +128,6 @@ s32 func_001E1420(f32 *pos, f32 r, Area *a) {
             break;
         }
     }
-    njPopMatrixEx();
+    (*((void (**)(void)) 0x10080C))();
     return hit;
 }

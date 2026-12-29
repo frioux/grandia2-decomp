@@ -1,6 +1,5 @@
 #include "common.h"
 #include "field_debug.h"
-#include "slots.h"
 
 typedef struct {
     u8 pad0[0xC0];
@@ -17,11 +16,11 @@ typedef struct {
     s32 unk4C;
 } CardInfo;
 extern s32 D_00237298;
-extern PageData gMenuState;
-extern void *gMenuEntryLists;
-extern s32 gMenuMemberCount;
-extern s32 gMenuMembers[];
-extern u16 gMenuPage;
+extern PageData D_002372C0;
+extern void *D_00237398;
+extern s32 D_0023739C;
+extern s32 D_002373A0[];
+extern u16 D_002397EC;
 extern s8 D_002397FD;
 extern s32 D_0023A38C;
 extern CardEntry *D_0023A390;
@@ -33,28 +32,28 @@ void MsgPlaySound(s32 sound);
 void func_00188CE8(void);
 void func_001A1E50(s32 value);
 void func_001A3E50(s32 value);
-void MenuDrawEntryName(u8 *entry);
-void MenuBuildPartyOrder(void);
+void func_001A3F60(u8 *entry);
+void func_001A4540(void);
 void func_001A93E8(void);
 CardInfo *func_00204360(s32 page);
 void func_00204AE0(s32 page);
 void func_00204B48(s32 page);
 void func_00204C08(s32 page);
-void func_00204C30(s32 page, s32 row);
+void McUpdate(s32 page, s32 row);
 void func_00205468(s32 value);
-void func_00205FC0(s32 page, s32 row);
+void SaveSlotRead(s32 page, s32 row);
 void func_00206568(s32 page, s32 row);
 void func_002065E8(void);
-s32 PartyAddMember(s32 id);
+s32 func_0020CF50(s32 id);
 s32 func_0020D130(s32 id);
 
 void func_001AA3C8(void) {
     s32 unused[4];
-    s32 page = gMenuState.page;
+    s32 page = D_002372C0.page;
     s32 count = D_002397FD ? 0x17 : 0xA;
     CardEntry *entry = D_0023A390;
-    s32 answer = gMenuState.answer;
-    s32 row = gMenuState.row;
+    s32 answer = D_002372C0.answer;
+    s32 row = D_002372C0.row;
     s32 oldPage = page;
     CardInfo *info = func_00204360(page);
     s32 i;
@@ -64,25 +63,25 @@ void func_001AA3C8(void) {
         case 1:
             break;
         case 2:
-            (*(void (**)(void *, s32, s32))memsetSlot)(D_0023A390, 0, count * sizeof(CardEntry));
+            (*(void (**)(void *, s32, s32))0x10199C)(D_0023A390, 0, count * sizeof(CardEntry));
             for (i = 0; i < count; i++) {
-                func_00205FC0(page, i);
+                SaveSlotRead(page, i);
                 if ((entry->state == 0xFFFFFF01) || (entry->state == 0xFFFFFF03)) {
                     D_00237298 = 0;
-                    MenuDrawEntryName((u8 *)&D_0023A390[row]);
+                    func_001A3F60((u8 *)&D_0023A390[row]);
                     return;
                 }
                 entry++;
             }
             func_001A93E8();
-            MenuDrawEntryName((u8 *)&D_0023A390[row]);
+            func_001A3F60((u8 *)&D_0023A390[row]);
             D_00237298 = 0;
             break;
         default:
             if ((entry->state != 0xFFFFFF01) && (info->unk4C != 1)) {
                 D_00237298 = 1;
             }
-            if (gMenuPage == 0xE800) {
+            if (D_002397EC == 0xE800) {
                 if (gFieldPad->pressed & 0x20) {
                     row++;
                 }
@@ -121,7 +120,7 @@ void func_001AA3C8(void) {
                 }
                 if (gFieldPad->pressed & 0x30) {
                     MsgPlaySound(1);
-                    MenuDrawEntryName((u8 *)&D_0023A390[row]);
+                    func_001A3F60((u8 *)&D_0023A390[row]);
                 }
                 if (gFieldPad->pressed & 0x30000) {
                     MsgPlaySound(1);
@@ -132,7 +131,7 @@ void func_001AA3C8(void) {
                 if (gFieldPad->pressed & 4) {
                     if (D_0023A390[row].state == 0) {
                         MsgPlaySound(2);
-                        gMenuPage = 0xE810;
+                        D_002397EC = 0xE810;
                     } else {
                         MsgPlaySound(4);
                     }
@@ -158,12 +157,12 @@ void func_001AA3C8(void) {
                 if (gFieldPad->pressed & 4) {
                     MsgPlaySound(2);
                     if (answer == 0) {
-                        MenuBuildPartyOrder();
-                        for (i = 0; i < gMenuMemberCount; i++) {
-                            func_0020D130(gMenuMembers[i]);
+                        func_001A4540();
+                        for (i = 0; i < D_0023739C; i++) {
+                            func_0020D130(D_002373A0[i]);
                         }
                         func_00206568(page, row);
-                        while (func_002544E8(page) != 0) {
+                        while ((*(s32 (**)(s32))0x1002A0)(page) != 0) {
                         }
                         func_002065E8();
                         func_00205468(D_0023A38C);
@@ -171,25 +170,25 @@ void func_001AA3C8(void) {
                         func_00204C08(page);
                         func_00188CE8();
                         func_001A1E50(1);
-                        heap = gMenuEntryLists;
+                        heap = D_00237398;
                         gFieldMenuOpen = 0;
                         FieldHeapFree(heap);
-                        MenuBuildPartyOrder();
-                        for (i = 0; i < gMenuMemberCount; i++) {
-                            PartyAddMember(gMenuMembers[i]);
+                        func_001A4540();
+                        for (i = 0; i < D_0023739C; i++) {
+                            func_0020CF50(D_002373A0[i]);
                         }
                     }
-                    gMenuPage = 0xE800;
+                    D_002397EC = 0xE800;
                 }
                 if (gFieldPad->pressed & 2) {
                     MsgPlaySound(3);
-                    gMenuPage = 0xE800;
+                    D_002397EC = 0xE800;
                 }
             }
             break;
     }
-    gMenuState.answer = answer;
-    gMenuState.row = row;
-    gMenuState.page = page;
-    func_00204C30(page, row);
+    D_002372C0.answer = answer;
+    D_002372C0.row = row;
+    D_002372C0.page = page;
+    McUpdate(page, row);
 }

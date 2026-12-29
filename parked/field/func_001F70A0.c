@@ -1,6 +1,5 @@
 /* score 1400. One fewer saved register is used. */
 #include "common.h"
-#include "slots.h"
 
 typedef struct Light {
     u8 pad0[0x44];
@@ -25,8 +24,8 @@ typedef struct Task {
     Pulse pulse;
 } Task;
 
-f32 InvSqrt(f32);
-Light *func_00212DB8(void);
+f32 FieldInvSqrt(f32);
+Light *CamGet(void);
 
 #define SINE(x) (*sine)(x)
 
@@ -39,7 +38,7 @@ void func_001F70A0(Task *o) {
 
     switch (kind) {
     case 1: {
-        Light *l = func_00212DB8();
+        Light *l = CamGet();
         f32 len2, inv, speed, k;
 
         p = &o->pulse;
@@ -52,8 +51,8 @@ void func_001F70A0(Task *o) {
         z = o->pulse.v[2] - l->pos[2];
         len2 = x * x + y * y + z * z;
         speed = p->speed;
-        inv = InvSqrt(len2);
-        if (speed < sqrtf(len2)) {
+        inv = FieldInvSqrt(len2);
+        if (speed < (*(f32 (**)(f32))0x101994)(len2)) {
             k = inv * speed;
             l->pos[0] += x * k;
             l->pos[1] += y * k;
@@ -68,11 +67,11 @@ void func_001F70A0(Task *o) {
     }
     case 2: {
         Light *l;
-        f32 (**sine)(f32) = (f32 (**)(f32))sinfSlot;
+        f32 (**sine)(f32) = (f32 (**)(f32))0x101978;
         f32 a;
 
         p = &o->pulse;
-        l = func_00212DB8();
+        l = CamGet();
 
         if (o->state == 0) {
             o->state++;

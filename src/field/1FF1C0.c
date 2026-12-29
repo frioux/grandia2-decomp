@@ -1,6 +1,5 @@
 #include "common.h"
 #include "field_map.h"
-#include "slots.h"
 
 extern s32 D_0023952C;
 extern s32 D_00239524;
@@ -9,7 +8,7 @@ extern u8 *D_00239500;
 extern u8 *D_00239508;
 extern s32 D_0023958C;
 extern s32 D_00239594;
-extern s32 gFieldWorkBuffer;
+extern s32 D_0023A3D4;
 extern s32 D_00247308;
 extern s32 D_00239ED8;
 extern s32 D_0023A1A8;
@@ -51,11 +50,11 @@ s32 func_001FF1C0(void) {
             if (packed->magic == PACKED_MAGIC) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldHeapAlloc(sectors << 11);
-                func_00251D88(buffer, packed->data);
+                (*(s32 (**)(void *, void *))0x103E30)(buffer, packed->data);
                 FieldHeapFree(packed);
             }
             D_00239508 = buffer;
-            D_00247308 = gFieldWorkBuffer;
+            D_00247308 = D_0023A3D4;
             FileChunkParse(buffer, D_00239594, D_00247308);
             func_002093F8(&D_00239ED8);
         }
@@ -74,11 +73,11 @@ s32 func_001FF1C0(void) {
             if (packed->magic == PACKED_MAGIC) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldHeapAlloc(sectors << 11);
-                func_00251D88(buffer, packed->data);
+                (*(s32 (**)(void *, void *))0x103E30)(buffer, packed->data);
                 FieldHeapFree(packed);
             }
             D_00239500 = buffer;
-            D_00247308 = gFieldWorkBuffer;
+            D_00247308 = D_0023A3D4;
             FileChunkParse(buffer, D_0023958C, D_00247308);
             func_002093F8(&D_0023A1A8);
         }

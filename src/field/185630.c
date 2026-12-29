@@ -1,19 +1,20 @@
 #include "common.h"
 
-extern f32 VuVecDot();
-extern f32 InvSqrt(f32);
+extern f32 FieldVecDot();
+extern f32 FieldInvSqrt(f32);
 
-void VecRotateQuarterDirF(f32 *v) {
-    f32 x = -v[2];
+void func_00185630(void *arg0) {
+    f32 temp_f0;
 
-    v[2] = v[0];
-    v[0] = x;
+    temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
+    *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0);
+    *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
 }
 
-void VecNormalizeDirF(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
+void func_00185648(void *arg0) {
+    f32 temp_f0;
+    temp_f0 = FieldInvSqrt(FieldVecDot(arg0, arg0));
+    *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
+    *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) * temp_f0);
+    *((f32 *) (((u8 *) arg0) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) * temp_f0);
 }

@@ -1,5 +1,4 @@
 #include "common.h"
-#include "slots.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -26,10 +25,10 @@ extern f32 D_00246DF8[4];
 extern f32 D_00246E08[4];
 extern f32 D_00246E18[4];
 
-void MtxSetTranslationVec(f32 *);
-void MtxRotateXYZ(s32, s32, s32);
-void MtxTransformFull(f32 *, f32 *);
-f32 InvSqrt(f32);
+void FieldMatrixTranslate(f32 *);
+void FieldMatrixRotate(s32, s32, s32);
+void func_002148A8(f32 *, f32 *);
+f32 FieldInvSqrt(f32);
 
 #define GET(p, v, x, y, z) \
     p = (v);               \
@@ -70,13 +69,13 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
 
     GET(p, move, bx, by, bz);
     flags = o->flags;
-    if (sqrtf(bx * bx + by * by + bz * bz) < 1.0f) {
+    if ((*(f32 (**)(f32))0x101994)(bx * bx + by * by + bz * bz) < 1.0f) {
         move[2] = 0;
         move[0] = 0;
         move[1] = 0;
         return 0;
     }
-    (*(void (**)(void))njPushMatrixExSlot)();
+    (*(void (**)(void))0x10087C)();
     cx = cy = cz = 0;
     m = o->parent;
     if (m != 0) {
@@ -111,12 +110,12 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
             p = put(D_00246E18, cx, cy, cz);
             p = put(D_00246DF8, nx, ny, nz);
             p[2] = 0;
-            njUnitMatrix(0);
-            MtxSetTranslationVec(D_00246E18);
-            MtxRotateXYZ(o->turn[0], o->turn[1], o->turn[2]);
-            MtxTransformFull(D_00246DF8, D_00246DF8);
+            (*(void (**)(s32))0x100A98)(0);
+            FieldMatrixTranslate(D_00246E18);
+            FieldMatrixRotate(o->turn[0], o->turn[1], o->turn[2]);
+            func_002148A8(D_00246DF8, D_00246DF8);
             GET(p, D_00246DF8, nx, ny, nz);
-            MtxTransformFull(D_00246E08, D_00246DF8);
+            func_002148A8(D_00246E08, D_00246DF8);
             GET(p, D_00246DF8, px, py, pz);
         } else {
             px = bx + cx;
@@ -181,7 +180,7 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
             bp[2] = pz;
         }
     }
-    njPopMatrixEx();
+    (*(void (**)(void))0x10080C)();
     if (hit == 0) {
         return 0;
     }
@@ -222,7 +221,7 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
         p = put(move, r0x, r0y, r0z);
         return 2;
     }
-    s = InvSqrt(y);
+    s = FieldInvSqrt(y);
     ex *= s;
     ey *= s;
     ez *= s;

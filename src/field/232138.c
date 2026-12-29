@@ -1,5 +1,4 @@
 #include "common.h"
-#include "slots.h"
 
 extern void func_00232078(u32, s32);
 
@@ -12,9 +11,9 @@ extern void func_00216848(s32 *, s32, s32, s32);
 
 void func_00232148(s32 *arg0, s32 arg1, s32 arg2) {
     func_00216848(arg0, 0, arg1, arg2);
-    (*(void (**)(u8 *))njUnitMatrixSlot)(D_0023BA90);
-    (*(void (**)(u8 *, s32, s32, s32))njRotateXYZSlot)(D_0023BA90, arg0[5], arg0[6], arg0[7]);
-    (*(void (**)(u8 *, s32, s32))njCalcPointSlot)(D_0023BA90, arg2, arg2);
+    (*(void (**)(u8 *))0x100A98)(D_0023BA90);
+    (*(void (**)(u8 *, s32, s32, s32))0x100920)(D_0023BA90, arg0[5], arg0[6], arg0[7]);
+    (*(void (**)(u8 *, s32, s32))0x100414)(D_0023BA90, arg2, arg2);
 }
 
 typedef struct {
@@ -23,8 +22,8 @@ typedef struct {
     f32 z;
 } S2321D8;
 
-extern f32 VuVecDot(f32 *, f32 *);
-extern f32 InvSqrt(f32);
+extern f32 FieldVecDot(f32 *, f32 *);
+extern f32 FieldInvSqrt(f32);
 
 void func_002321D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     f32 v[4];
@@ -33,7 +32,7 @@ void func_002321D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     f32 z = dir->z;
     f32 length;
 
-    if ((f32)abs((s32)y) > 0.999999f) {
+    if ((f32)(*(s32 (**)(s32))0x101900)((s32)y) > 0.999999f) {
         *pitch = 0x4000;
         *yaw = 0;
         return;
@@ -42,15 +41,15 @@ void func_002321D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     v[1] = 0.0f;
     v[2] = z;
     v[3] = 0.0f;
-    length = InvSqrt(VuVecDot(v, v));
+    length = FieldInvSqrt(FieldVecDot(v, v));
     if (z < 0.0f) {
-        *yaw = (asinf(-x * length) * 65536.0) / 6.283184;
+        *yaw = ((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184;
     } else if (x < 0.0f) {
-        *yaw = 0x8000 - (s32)((asinf(-x * length) * 65536.0) / 6.283184);
+        *yaw = 0x8000 - (s32)(((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184);
     } else {
-        *yaw = -0x8000 - (s32)((asinf(-x * length) * 65536.0) / 6.283184);
+        *yaw = -0x8000 - (s32)(((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184);
     }
-    *pitch = (asinf(y) * 65536.0) / 6.283184;
+    *pitch = ((*(f32 (**)(f32))0x101908)(y) * 65536.0) / 6.283184;
 }
 
 void func_002323D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
@@ -60,7 +59,7 @@ void func_002323D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     f32 z = dir->z;
     f32 length;
 
-    if ((f32)abs((s32)y) > 0.999999f) {
+    if ((f32)(*(s32 (**)(s32))0x101900)((s32)y) > 0.999999f) {
         *pitch = 0x4000;
         *yaw = 0;
         return;
@@ -69,15 +68,15 @@ void func_002323D8(S2321D8 *dir, s32 *pitch, s32 *yaw) {
     v[1] = 0.0f;
     v[2] = z;
     v[3] = 0.0f;
-    length = InvSqrt(VuVecDot(v, v));
+    length = FieldInvSqrt(FieldVecDot(v, v));
     if (z < 0.0f) {
-        *yaw = (asinf(-x * length) * 65536.0) / 6.283184;
+        *yaw = ((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184;
     } else if (x < 0.0f) {
-        *yaw = 0x8000 - (s32)((asinf(-x * length) * 65536.0) / 6.283184);
+        *yaw = 0x8000 - (s32)(((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184);
     } else {
-        *yaw = -0x8000 - (s32)((asinf(-x * length) * 65536.0) / 6.283184);
+        *yaw = -0x8000 - (s32)(((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184);
     }
-    *pitch = (asinf(y) * 65536.0) / 6.283184;
+    *pitch = ((*(f32 (**)(f32))0x101908)(y) * 65536.0) / 6.283184;
 }
 
 void func_002325D8(f32 x, f32 y, f32 z, s32 *pitch, s32 *yaw) {
@@ -89,13 +88,13 @@ void func_002325D8(f32 x, f32 y, f32 z, s32 *pitch, s32 *yaw) {
         *yaw = 0;
         return;
     }
-    length = InvSqrt(x * x + z * z);
+    length = FieldInvSqrt(x * x + z * z);
     if (z < 0.0f) {
-        *yaw = (asinf(-x * length) * 65536.0) / 6.283184;
+        *yaw = ((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184;
     } else if (x < 0.0f) {
-        *yaw = 0x8000 - (s32)((asinf(-x * length) * 65536.0) / 6.283184);
+        *yaw = 0x8000 - (s32)(((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184);
     } else {
-        *yaw = -0x8000 - (s32)((asinf(-x * length) * 65536.0) / 6.283184);
+        *yaw = -0x8000 - (s32)(((*(f32 (**)(f32))0x101908)(-x * length) * 65536.0) / 6.283184);
     }
-    *pitch = (asinf(y) * 65536.0) / 6.283184;
+    *pitch = ((*(f32 (**)(f32))0x101908)(y) * 65536.0) / 6.283184;
 }

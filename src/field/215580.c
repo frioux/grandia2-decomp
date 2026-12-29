@@ -1,8 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
-#include "slots.h"
 
-f32 InvSqrt(f32 x);
+f32 FieldInvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
@@ -11,13 +10,13 @@ void func_00215580(f32 *in, f32 *out) {
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
+    f32 scale = FieldInvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;
     x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
+    (*(f32 (**)(f32))0x101994)(lengthSq);
+    angle = (*(f32 (**)(f32))0x101904)(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -38,11 +37,11 @@ void func_00215580(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
-extern u16 gMsgNotedId; /* that message's id */
+extern u16 D_00236E0C; /* frames until the noted message is closed */
+extern u16 D_00236E0E; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void MsgFrameUpdate(void);
-void MsgFrameDraw(void);
+void func_00191D40(void);
+void func_00191D70(void);

@@ -5,7 +5,7 @@ typedef struct {
     u8 flags[0x21];
 } Script;
 
-extern Script *gSaveData;
+extern Script *D_0023A358;
 
 extern s32 D_002473FC;
 extern s32 gFieldState;
@@ -22,19 +22,19 @@ s32 FieldGetState(void) {
     return gFieldState;
 }
 
-void EvtSystemFlagSet(s32 index, s32 bit, s32 value) {
+void ScriptFlagSetBit(s32 index, s32 bit, s32 value) {
     if (index >= 0) {
         if (index < 0x21) {
-            gSaveData->flags[index] = (gSaveData->flags[index] & ~(1 << bit)) | (value << bit);
+            D_0023A358->flags[index] = (D_0023A358->flags[index] & ~(1 << bit)) | (value << bit);
         }
     }
 }
 
 /* whether a script flag has a value */
-s32 func_002075C0(s32 index, s32 bit, s32 value) {
+s32 ScriptFlagTestBit(s32 index, s32 bit, s32 value) {
     if (index >= 0) {
         if (index < 0x21) {
-            u8 flags = gSaveData->flags[index];
+            u8 flags = D_0023A358->flags[index];
 
             if (value != 0) {
                 if ((flags >> bit) & 1) {

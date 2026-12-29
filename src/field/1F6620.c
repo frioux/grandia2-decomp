@@ -1,6 +1,4 @@
 #include "common.h"
-#include "slots.h"
-#include "field_pad.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -33,6 +31,12 @@ typedef struct Item {
     s16 third;
 } Item;
 
+typedef struct Pad {
+    u8 pad0[0x10];
+    s32 pressed;
+} Pad;
+
+extern Pad *gFieldPad;
 extern s32 D_00239368;
 extern s32 D_002471AC;
 extern Item *D_002471B0;
@@ -42,10 +46,10 @@ s32 func_002074E8(void);
 Chr *func_001CEE38(s32);
 Item *func_001F3BD0(s16);
 void func_001F4318(Vec4 *, f32 *, u8 *);
-f32 VuVecDot(Vec4 *, Vec4 *);
+f32 FieldVecDot(Vec4 *, Vec4 *);
 void SaveCountAdd(s32);
-void MsgItemChoice(s16, s16, s16);
-void SaveWordAdd(s32);
+void func_00195828(s16, s16, s16);
+void func_001925E8(s32);
 void MsgShowNumber(s32);
 void MsgRequest(s32, s32);
 void SaveFlagWrite(s32, s32);
@@ -108,7 +112,7 @@ void func_001F6620(void) {
             continue;
         }
         d.y = 0.0f;
-        dist = sqrtf(VuVecDot(&d, &d));
+        dist = (*(f32 (**)(f32))0x101994)(FieldVecDot(&d, &d));
         if (dist < radius + reach) {
             if (best < 0.0f) {
                 best = dist;
@@ -134,12 +138,12 @@ void func_001F6620(void) {
                 if (found->third != 0) {
                     SaveCountAdd(found->third);
                 }
-                MsgItemChoice(found->what, found->second, found->third);
+                func_00195828(found->what, found->second, found->third);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;
                 break;
             case 1:
-                SaveWordAdd(found->what);
+                func_001925E8(found->what);
                 MsgShowNumber(found->what);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;

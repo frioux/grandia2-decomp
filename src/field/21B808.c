@@ -1,6 +1,4 @@
-/* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
-#include "slots.h"
 
 typedef struct  {
     u32 flags;
@@ -33,10 +31,10 @@ typedef struct  {
 extern S21B808Model *D_00239E58;
 extern S23B040 D_0023B040;
 extern s32 D_0023B058;
-extern void MtxTranslateVec(f32 *);
-extern void MtxRotateVec(f32 *);
+extern void FieldNodeTranslate(f32 *);
+extern void FieldNodeRotate(f32 *);
 extern void func_00216848(S21B808 *, s32, s32, f32, S23B040 *);
-extern void MtxTransformFull(f32 *, f32 *);
+extern void func_002148A8(f32 *, f32 *);
 extern S21B808Part *func_0021C850(S21B808 *, s32);
 extern s32 func_00214B68(f32 *, f32);
 
@@ -45,12 +43,10 @@ void func_0021B808(S21B808 *obj) {
     S21B808Part *part;
     s32 index;
     f32 time;
-    void (*new_var3)(void);
     f32 v[4];
-    s32 *new_var;
     f32 half;
     s32 visible;
-    f32 new_var2;
+    f32 new_var2; /* matching quirk */
     if (obj == 0) {
         return;
     }
@@ -62,27 +58,26 @@ void func_0021B808(S21B808 *obj) {
     ((void (*)(s32)) (*((s32 *) 0x100A98)))(0);
     index = obj->part;
     time = obj->time;
-    MtxTranslateVec(obj->from);
-    MtxRotateVec(obj->to);
+    FieldNodeTranslate(obj->from);
+    FieldNodeRotate(obj->to);
     func_00216848(obj, 0, index, time, &D_0023B040);
-    MtxTranslateVec(D_0023B040.from);
-    MtxRotateVec(D_0023B040.to);
+    FieldNodeTranslate(D_0023B040.from);
+    FieldNodeRotate(D_0023B040.to);
     func_00216848(obj, 1, index, time, &D_0023B040);
-    MtxTranslateVec(D_0023B040.from);
-    MtxRotateVec(D_0023B040.to);
+    FieldNodeTranslate(D_0023B040.from);
+    FieldNodeRotate(D_0023B040.to);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    MtxTransformFull(v, v);
+    func_002148A8(v, v);
     part = func_0021C850(obj, 1);
     model->position[0] = v[0];
     model->unk18 = D_0023B058 + 0x8000;
     model->position[1] = v[1] - part->height;
-    new_var = (s32 *) 0x10080C;
     model->position[2] = v[2];
-    (new_var3 = (void (*)(void)) (*((s32 *) 0x10087C)))();
-    (*((s32 (**)(void)) njPopMatrixExSlot))();
+    ((void (*)(void)) (*((s32 *) 0x10080C)))();
+    ((s32 (*)(void)) (*((s32 *) 0x10087C)))();
     ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, model->position);
     ((void (*)(s32, s32, s32, s32)) (*((s32 *) 0x100920)))(0, model->unk14, model->unk18, model->unk1C);
     half = (obj->size * 0.025f) * 0.5f;

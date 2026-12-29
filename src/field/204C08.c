@@ -1,12 +1,11 @@
 #include "common.h"
-#include "slots.h"
 
-extern void EvtScnrInputUpdate(s32);
+extern void func_00204550(s32);
 extern void func_00204B58();
 
 void func_00204C08(s32 arg0) {
     func_00204B58();
-    EvtScnrInputUpdate(arg0);
+    func_00204550(arg0);
 }
 
 typedef struct  {
@@ -27,32 +26,32 @@ extern S204C30Slot *D_002395B4;
 extern s32 D_002395C4;
 extern s32 D_0024738C;
 extern S204C30Info *func_00204360();
-extern void EvtScnrFlagSet(s32, s32);
-extern void func_00204E70(u8, char *);
+extern void func_00192308(s32, s32);
+extern void SaveFileName(u8, char *);
 
-void func_00204C30(s32 slot, s32 file) {
+void McUpdate(s32 slot, s32 file) {
     char name[0x20];
     S204C30Info *info;
     D_0024738C++;
     info = func_00204360(slot);
-    EvtScnrFlagSet(0x8D0, 0);
+    func_00192308(0x8D0, 0);
     switch (D_002395C4) {
         case 2:
-            EvtScnrFlagSet(0x8D0, 1);
+            func_00192308(0x8D0, 1);
             break;
         case 3:
-            EvtScnrFlagSet(0x8D0, 1);
+            func_00192308(0x8D0, 1);
             break;
         case 4:
-            EvtScnrFlagSet(0x8D0, 1);
+            func_00192308(0x8D0, 1);
             break;
         case 5:
-            EvtScnrFlagSet(0x8D0, 1);
+            func_00192308(0x8D0, 1);
             break;
         case 6:
             break;
         case 7:
-            EvtScnrFlagSet(0x8D0, 1);
+            func_00192308(0x8D0, 1);
             break;
     }
     switch (D_002395C4) {
@@ -63,7 +62,7 @@ void func_00204C30(s32 slot, s32 file) {
         case 7:
             *(*((volatile s32 **) 0x104010)) = 3;
             do {
-            if (func_002544E8(slot) == 0) {
+            if ((*((s32 (**)(s32)) 0x1002A0))(slot) == 0) {
                 if (info->unk4 == 0) {
                     *(*((s32 **) 0x104010)) = 2;
                 } else {
@@ -72,7 +71,7 @@ void func_00204C30(s32 slot, s32 file) {
                 D_0024738C = 0;
             }
         }
-        while (0);
+        while (0); /* matching quirk */
             break;
         case 1:
         case 6:
@@ -99,10 +98,10 @@ void func_00204C30(s32 slot, s32 file) {
                 D_002395C4 = 1;
             }
         }
-        while (0);
+        while (0); /* matching quirk */
             break;
         case 1:
-            func_00204E70(file, name);
+            SaveFileName(file, name);
             if (info->unk4C == 0) {
             D_002395C4 = 0;
         }
@@ -112,7 +111,7 @@ void func_00204C30(s32 slot, s32 file) {
         case 4:
         case 5:
         case 7:
-            if (func_002544E8(slot) == 0) {
+            if ((*((s32 (**)(s32)) 0x1002A0))(slot) == 0) {
             D_002395C4 = 6;
         }
             break;

@@ -1,5 +1,4 @@
 #include "field_map.h"
-#include "slots.h"
 
 /* The map's files, one step of the load per call: docs/map-loading.md. The
 archive is opened as AFS partition 0x81 and its entries are read in this
@@ -31,7 +30,7 @@ extern u32 D_0023959C;
 extern s32 D_002395A0;
 extern s32 D_002395A4;
 extern s32 D_002395A8;
-extern s32 gFieldWorkBuffer;
+extern s32 D_0023A3D4;
 extern void *D_0023A350;
 extern s32 D_00239ED8;
 extern s32 D_0023A1A8;
@@ -50,7 +49,7 @@ extern s32 FieldReadFree(s32 read);
 extern void *FieldArenaAlloc(s32 size);
 extern void FieldClearWords(void *dst, s32 size);
 extern void func_00234088(void *, s32);
-extern void FileChunk8List(void *, s32, s32);
+extern void FileChunkList(void *, s32, s32);
 extern void FileChunkParse(void *, s32, s32);
 extern void func_001FFDA0(void *, s32);
 extern void func_002093F8(void *);
@@ -73,9 +72,9 @@ s32 FieldMapLoad(s32 map) {
                 break;
             }
             FieldMapName(map, gFieldArchiveName);
-            (*(s32 (**)(char *, char *)) func_0029C1D0Slot)(gFieldArchiveName, D_002446D8);
-            (*(s32 (**)(void *)) func_00255838Slot)(D_0023A350);
-            if ((*(s32 (**)(s32, char *, u8 *, s32)) afsLoadPartitionSlot)(0x81, gFieldArchiveName, D_00247338, 9) != 0) {
+            (*(s32 (**)(char *, char *)) 0x1019A8)(gFieldArchiveName, D_002446D8);
+            (*(s32 (**)(void *)) 0x1003A4)(D_0023A350);
+            if ((*(s32 (**)(s32, char *, u8 *, s32)) 0x100030)(0x81, gFieldArchiveName, D_00247338, 9) != 0) {
                 gFieldMapWait = 30;
                 break;
             }
@@ -90,7 +89,7 @@ s32 FieldMapLoad(s32 map) {
             } else {
                 sectors = ((D_00239590 - 1) >> 11) + 1;
                 D_00247300 = FieldHeapAlloc(sectors << 11);
-                func_0025A348(D_00247300, D_00239504, (sectors << 11) >> 5);
+                (*(s32 (**)(void *, void *, s32)) 0x1007C0)(D_00247300, D_00239504, (sectors << 11) >> 5);
                 D_00247304 = D_00239590;
             }
             gFieldMapReads[3] = FieldReadStart(0x81, 2, FieldHeapAlloc);
@@ -112,10 +111,10 @@ s32 FieldMapLoad(s32 map) {
                 sectors = ((packed->size - 1) >> 11) + 1;
                 buffer = FieldArenaAlloc(sectors << 11);
                 FieldClearWords(buffer, sectors << 11);
-                func_00251D88(buffer, packed->data);
+                (*(s32 (**)(void *, void *)) 0x103E30)(buffer, packed->data);
             } else {
                 buffer = FieldArenaAlloc(sectors << 11);
-                func_0025A348(buffer, data, (sectors << 11) >> 5);
+                (*(s32 (**)(void *, void *, s32)) 0x1007C0)(buffer, data, (sectors << 11) >> 5);
             }
             FieldHeapFree(file);
             gFieldMapData = buffer;
@@ -149,13 +148,13 @@ s32 FieldMapLoad(s32 map) {
                 buffer = FieldArenaAlloc(D_0023959C);
                 D_00239504 = buffer;
                 sectors = ((D_0023959C - 1) >> 11) + 1;
-                (*(void (**)(void *, void *, s32)) func_0025A348Slot)(buffer, gFieldCache, (sectors << 11) >> 5);
+                (*(void (**)(void *, void *, s32)) 0x1007C0)(buffer, gFieldCache, (sectors << 11) >> 5);
                 sectors = ((D_00247304 - 1) >> 11) + 1;
-                (*(void (**)(void *, void *, s32)) func_0025A348Slot)(gFieldCache, D_00247300, (sectors << 11) >> 5);
+                (*(void (**)(void *, void *, s32)) 0x1007C0)(gFieldCache, D_00247300, (sectors << 11) >> 5);
                 D_0023959C = D_00247304;
                 FieldHeapFree(D_00247300);
-                D_00247308 = gFieldWorkBuffer;
-                FileChunk8List(D_00239504, D_00239590, D_00247308);
+                D_00247308 = D_0023A3D4;
+                FileChunkList(D_00239504, D_00239590, D_00247308);
                 func_001FFDA0(&D_00239ED8, D_00247308);
                 gFieldCacheMap = gFieldMap;
                 gFieldMapStep++;
@@ -174,14 +173,14 @@ s32 FieldMapLoad(s32 map) {
                     sectors = ((packed->size - 1) >> 11) + 1;
                     buffer = FieldArenaAlloc(sectors << 11);
                     FieldClearWords(buffer, sectors << 11);
-                    func_00251D88(buffer, packed->data);
+                    (*(s32 (**)(void *, void *)) 0x103E30)(buffer, packed->data);
                 } else {
                     buffer = FieldArenaAlloc(sectors << 11);
-                    func_0025A348(buffer, data, (sectors << 11) >> 5);
+                    (*(s32 (**)(void *, void *, s32)) 0x1007C0)(buffer, data, (sectors << 11) >> 5);
                 }
                 FieldHeapFree(file);
                 D_00239504 = buffer;
-                D_00247308 = gFieldWorkBuffer;
+                D_00247308 = D_0023A3D4;
                 FileChunkParse(buffer, D_00239590, D_00247308);
                 func_001FFDA0(&D_00239ED8, D_00247308);
             }
@@ -202,14 +201,14 @@ s32 FieldMapLoad(s32 map) {
                     sectors = ((packed->size - 1) >> 11) + 1;
                     buffer = FieldArenaAlloc(sectors << 11);
                     FieldClearWords(buffer, sectors << 11);
-                    func_00251D88(buffer, packed->data);
+                    (*(s32 (**)(void *, void *)) 0x103E30)(buffer, packed->data);
                 } else {
                     buffer = FieldArenaAlloc(sectors << 11);
-                    func_0025A348(buffer, data, (sectors << 11) >> 5);
+                    (*(s32 (**)(void *, void *, s32)) 0x1007C0)(buffer, data, (sectors << 11) >> 5);
                 }
                 FieldHeapFree(file);
                 D_002394FC = buffer;
-                D_00247308 = gFieldWorkBuffer;
+                D_00247308 = D_0023A3D4;
                 FileChunkParse(buffer, D_00239588, D_00247308);
                 func_001FFDA0(&D_0023A1A8, D_00247308);
             }
@@ -228,11 +227,11 @@ s32 FieldMapLoad(s32 map) {
                     sectors = ((packed->size - 1) >> 11) + 1;
                     buffer = FieldHeapAlloc(sectors << 11);
                     FieldClearWords(buffer, sectors << 11);
-                    func_00251D88(buffer, packed->data);
+                    (*(s32 (**)(void *, void *)) 0x103E30)(buffer, packed->data);
                     FieldHeapFree(packed);
                 }
                 D_00239508 = buffer;
-                D_00247308 = gFieldWorkBuffer;
+                D_00247308 = D_0023A3D4;
                 FileChunkParse(buffer, D_00239594, D_00247308);
                 func_002093F8(&D_00239ED8);
                 func_002000E0(D_00247308);
@@ -252,11 +251,11 @@ s32 FieldMapLoad(s32 map) {
                     sectors = ((packed->size - 1) >> 11) + 1;
                     buffer = FieldHeapAlloc(sectors << 11);
                     FieldClearWords(buffer, sectors << 11);
-                    func_00251D88(buffer, packed->data);
+                    (*(s32 (**)(void *, void *)) 0x103E30)(buffer, packed->data);
                     FieldHeapFree(packed);
                 }
                 D_00239500 = buffer;
-                D_00247308 = gFieldWorkBuffer;
+                D_00247308 = D_0023A3D4;
                 FileChunkParse(buffer, D_0023958C, D_00247308);
                 func_002093F8(&D_0023A1A8);
                 func_002000E0(D_00247308);

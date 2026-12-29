@@ -1,24 +1,36 @@
 #include "common.h"
-#include "slots.h"
+
+typedef struct {
+    u8 pad0[0x4];
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+} S233CB0_temp_v1;
 
 void func_00233CB0(void *arg0) {
-    void *temp_v1;
+    S233CB0_temp_v1 *temp_v1;
     temp_v1 = arg0 + 0x18;
     *((s32 *) (((u8 *) arg0) + 0x18)) = 0;
     *((u32 *) (((u8 *) arg0) + 0)) = 0xFFFFFFFF;
     *((u32 *) (((u8 *) arg0) + 4)) = 0xFFFFFFFF;
     *((s32 *) (((u8 *) arg0) + 8)) = 0;
     *((s32 *) (((u8 *) arg0) + 0xC)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x24)) = 0;
+    temp_v1->unk24 = 0;
     *((s32 *) (((u8 *) arg0) + 0x14)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 8)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0xC)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x10)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x14)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x18)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x1C)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x20)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 4)) = 0;
+    temp_v1->unk8 = 0;
+    temp_v1->unkC = 0;
+    temp_v1->unk10 = 0;
+    temp_v1->unk14 = 0;
+    temp_v1->unk18 = 0;
+    temp_v1->unk1C = 0;
+    temp_v1->unk20 = 0;
+    temp_v1->unk4 = 0;
 }
 
 typedef struct  {
@@ -33,7 +45,7 @@ typedef struct  {
     u16 unk40;
     u16 unk42;
 } S233D00;
-extern void func_00207828(s32, s32);
+extern void NoteLogAdd(s32, s32);
 extern void func_00233A88(u32);
 extern void func_00233CB0(void *);
 
@@ -47,7 +59,7 @@ s32 func_00233D00(void *data) {
     s32 free;
     s32 i;
     s32 count;
-    header = (*((s32 *(**)(s32 *, s32 *, void *)) func_00259FA8Slot))(info, head, data);
+    header = (*((s32 *(**)(s32 *, s32 *, void *)) 0x100778))(info, head, data);
     if (header == 0) {
         return 0;
     }
@@ -81,19 +93,19 @@ s32 func_00233D00(void *data) {
         *tag |= 0x8000;
         info[0] |= 0x8000;
     }
-    if (func_00259410(slot, info) == (-1)) {
-        func_00207828(0xA0000, 0);
+    if ((*((s32 (**)(S233D00 *, s32 *)) 0x1006EC))(slot, info) == (-1)) {
+        NoteLogAdd(0xA0000, 0);
         func_00233CB0(slot);
         return 0;
     }
-    if (njLoadTexturePartLow(slot, header, 0, slot->size) == (-1)) {
-        func_00207828(0xA0001, 0);
+    if ((*((s32 (**)(S233D00 *, void *, s32, s32)) 0x100788))(slot, header, 0, slot->size) == (-1)) {
+        NoteLogAdd(0xA0001, 0);
         func_00233CB0(slot);
         return 0;
     }
-    while (func_0025A098() != 1) {
+    while ((*((s32 (**)(void)) 0x100780))() != 1) {
     }
-    func_0025D3F8(slot);
+    (*((void (**)(S233D00 *)) 0x100A2C))(slot);
     {
         u32 key = head[0];
         slot->state = 2;
@@ -113,10 +125,10 @@ typedef struct  {
 s32 func_00234088(u8 *p, s32 size) {
     u8 *end = p + size;
     void *buf;
-    void (**new_var2)(void *, u8 *);
-    void **new_var;
+    void (**new_var2)(void *, u8 *); /* matching quirk */
+    void **new_var; /* matching quirk */
     while ((p < end) && (((S234188 *) p)->tag != 0)) {
-        new_var2 = (void (**)(void *, u8 *)) func_00251D88Slot;
+        new_var2 = (void (**)(void *, u8 *)) 0x103E30;
         buf = p;
         if (((S234188 *) buf)->tag == 0x58494247) {
             func_00233D00(p);
@@ -124,11 +136,11 @@ s32 func_00234088(u8 *p, s32 size) {
         }
         new_var = &buf;
         if (((S234188 *) p)->tag == 0x4332364C) {
-            buf = (void *) memAlloc(((S234188 *) p)->data);
+            buf = (void *) (*((s32 (**)(s32)) 0x1017A8))(((S234188 *) p)->data);
             (*new_var2)(*new_var, p + 0xC);
             func_00233A88(((S234188 *) (*new_var))->data);
             func_00233D00(*new_var);
-            memFree(*new_var);
+            (*((void (**)(void *)) 0x101798))(*new_var);
         }
         p = (p + ((S234188 *) p)->size) + 8;
     }
@@ -136,10 +148,10 @@ s32 func_00234088(u8 *p, s32 size) {
 }
 
 s32 func_00234188(u8 *p, s32 size) {
-    S234188 *new_var;
+    S234188 *new_var; /* matching quirk */
     u8 *end = p + size;
     void *buf;
-    int new_var2;
+    int new_var2; /* matching quirk */
     while ((p < end) && (((S234188 *) p)->tag != 0)) {
         if (p) {
             new_var = (S234188 *) p;
@@ -150,9 +162,9 @@ s32 func_00234188(u8 *p, s32 size) {
             func_00233D00(p);
         }
         if (((S234188 *) p)->tag == 0x4332364C) {
-            buf = (void *) memAlloc(((S234188 *) p)->data);
+            buf = (void *) (*((s32 (**)(s32)) 0x1017A8))(((S234188 *) p)->data);
             new_var2 = 0x101798;
-            (*((void (**)(void *, u8 *)) func_00251D88Slot))(buf, p + 0xC);
+            (*((void (**)(void *, u8 *)) 0x103E30))(buf, p + 0xC);
             func_00233D00(buf);
             (*((void (**)(void *)) new_var2))(buf);
         }

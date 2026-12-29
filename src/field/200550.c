@@ -45,7 +45,7 @@ extern void EvtAreaLoad(void *, s32);
 extern void func_00203138(void *, void *, s32);
 extern void MapWallBuildCylinders(void *, s32);
 extern void MsgSetMapData(void *);
-extern void func_00213CC0(void *);
+extern void CamScrSetTable(void *);
 extern void func_00203418(void *, s32);
 extern void FldSndEmitterLoad(void *, s32);
 extern void func_00228680(s32);
@@ -118,9 +118,9 @@ void FieldMapSetup(void) {
         MsgSetMapData(NULL);
     }
     if (gFieldMapData->ofsA4 != 0) {
-        func_00213CC0(PTR(gFieldMapData->ofsA4));
+        CamScrSetTable(PTR(gFieldMapData->ofsA4));
     } else {
-        func_00213CC0(NULL);
+        CamScrSetTable(NULL);
     }
     if (gFieldMapData->ofsBC != 0) {
         D_0023A39C = gFieldMapData->countB8;

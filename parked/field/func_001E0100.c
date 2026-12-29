@@ -1,8 +1,6 @@
-#pragma cc 991111-01
-/* score 4195. The shape of the code is right; the registers and the order of the
+/* score 4510. The shape of the code is right; the registers and the order of the
  * first loads differ. */
 #include "common.h"
-#include "slots.h"
 
 typedef struct Fence {
     f32 a[3];
@@ -17,7 +15,7 @@ typedef struct Shape {
 } Shape;
 extern f32 D_00246E28[3];
 
-f32 InvSqrt(f32);
+f32 FieldInvSqrt(f32);
 s32 func_001DF588(f32 *, f32 *, f32 *, f32, f32);
 
 s32 func_001E0100(f32 *pos, f32 *v, Shape *o, f32 r) {
@@ -61,8 +59,8 @@ s32 func_001E0100(f32 *pos, f32 *v, Shape *o, f32 r) {
     dz = b[2] - a[2];
     dx = b[0] - a[0];
     d = (dx * dx) + (dz * dz);
-    len = sqrtf(d);
-    d = InvSqrt(d);
+    len = (*((f32 (**)(f32)) 0x101994))(d);
+    d = FieldInvSqrt(d);
     dx *= d;
     dz *= d;
     a = w->a;

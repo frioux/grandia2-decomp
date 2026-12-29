@@ -26,7 +26,7 @@ typedef struct Tri {
 extern Tri *D_00238DF0;
 extern Vec4 D_00246E78[];
 
-f32 InvSqrt(f32);
+f32 FieldInvSqrt(f32);
 void func_001DC380(Tri *);
 
 
@@ -64,7 +64,7 @@ void func_001DCDF8(s32 attr, s32 a, s32 b, s32 c) {
     ny = az * bx - ax * bz;
     nz = ax * by - ay * bx;
     D_00238DF0->attr = attr;
-    s = InvSqrt(nx * nx + ny * ny + nz * nz);
+    s = FieldInvSqrt(nx * nx + ny * ny + nz * nz);
     d = &D_00238DF0->n.x;
     nx *= s;
     ny *= s;

@@ -1,6 +1,5 @@
 /* score 23559 - compiling draft, switch structure not yet matched */
 #include "common.h"
-#include "field_pad.h"
 
 s32 ScriptVarRead();
 s32 ScriptVarWrite();
@@ -14,8 +13,8 @@ s32 dptofp();
 s32 fptodp();
 s32 *func_001CEE38();
 s32 *func_0020D248();
-s32 func_00212DC8();
-s32 GphWipeStart();
+s32 CamLockSet();
+s32 func_00229AF8();
 s32 func_0022BE78();
 s32 func_0022C058();
 s32 func_0022C9F0();
@@ -23,14 +22,14 @@ s32 func_0022CAC8();
 s32 func_0022CC78();
 s32 func_0022D520();
 s32 func_0022D658();
-s32 FieldBarSlideDraw();
+s32 func_0022D810();
 s32 func_0022D960();
 s32 func_0022DA78();
 s32 func_0022DE00();
 s32 func_0022DEC8();
 s32 func_0022E060();
 s32 litodp();
-extern s32 camField;
+extern s32 D_00239DB8;
 extern s32 D_0023B380;
 extern s16 D_0023B382;
 extern s16 D_0023B384;
@@ -40,6 +39,7 @@ extern s32 D_0023B4B0;
 extern s32 D_2497E8;
 extern s32 D_249800;
 extern s32 D_249810;
+extern void *gFieldPad;
 
 s16 func_0022C0E8(s32 arg1) {
     s32 *var_a2;
@@ -82,24 +82,24 @@ s16 func_0022C0E8(s32 arg1) {
             goto block_77;
         case 5:
             func_0022DA78(var_a0);
-            func_00212DC8(0, 1);
-            func_00212DC8(1, 1);
+            CamLockSet(0, 1);
+            CamLockSet(1, 1);
             var_a0 = 0x4000;
             var_a1 = 0xA;
-            (*(s32 *)((u8 *)(&(camField)) + 0x5C)) = 1.55f;
-            (*(s32 *)((u8 *)(&(camField)) + 0x48)) = 100.0f;
-            (*(s32 *)((u8 *)(&(camField)) + 0x54)) = 0x71C;
-            (*(s32 *)((u8 *)(&(camField)) + 0x58)) = 0x4000;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 1.55f;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x48)) = 100.0f;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x54)) = 0x71C;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x58)) = 0x4000;
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0xA;
-            (*(s32 *)((u8 *)(&(camField)) + 0x44)) = 0;
-            (*(s32 *)((u8 *)(&(camField)) + 0x4C)) = 0;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x44)) = 0;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x4C)) = 0;
             /* fallthrough */
         case 10:
             func_0022D960(var_a0, var_a1);
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0xB;
             /* fallthrough */
         case 11:
-            GphWipeStart(2, 0, 1);
+            func_00229AF8(2, 0, 1);
             var_v1 = 0xC;
 block_56:
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = var_v1;
@@ -141,7 +141,7 @@ block_56:
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x15C)) = 0.5f;
             (*(s32 *)((u8 *)(&(D_0023B398)) + 0x154)) = 0;
             func_0022DE00(&D_0023B398 + 0x140);
-            FieldBarSlideDraw();
+            func_0022D810();
             temp_a2 = *(s32 *)0x249826;
             if (temp_a2 == 0) {
                 (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0x11;
@@ -216,7 +216,7 @@ block_75:
             if (((*(s32 *)((u8 *)&D_249810 - 0x67F0)) < 2) && ((s16) (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) < 2)) {
                 if ((*(s32 *)0x249824 == 0) || (var_v0_2 = *(s32 *)0x249824, (((*(s32 *)((u8 *)(gFieldPad) + 0x10)) & 2) != 0))) {
                     *(s32 *)0x249808 = (s16) ((u16) *(s32 *)0x249808 + 1);
-                    GphWipeStart(2, 0, 0, 0x250000);
+                    func_00229AF8(2, 0, 0, 0x250000);
                     (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0x16;
                     *(s32 *)0x249824 = 0x1E;
                     goto block_76;
@@ -232,7 +232,7 @@ block_75:
             }
             goto block_77;
         case 30:
-            GphWipeStart(2, 0, 0);
+            func_00229AF8(2, 0, 0);
             var_v1 = 0x1F;
             goto block_56;
         case 31:
@@ -288,10 +288,10 @@ block_75:
             goto block_76;
         case 34:
             (*(s32 *)((u8 *)&D_0023B380 - 0x4C80)) = 0;
-            func_00212DC8(0, 0);
-            func_00212DC8(1, 0);
-            (*(s32 *)((u8 *)(&(camField)) + 0x54)) = 0xCCC;
-            (*(s32 *)((u8 *)(&(camField)) + 0x5C)) = 1.0f;
+            CamLockSet(0, 0);
+            CamLockSet(1, 0);
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x54)) = 0xCCC;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 1.0f;
             if ((s16) (*(s32 *)((u8 *)(&(D_249810)) + 0x2)) < (*(s32 *)((u8 *)&D_249810 - 0x67F0))) {
                 ScriptVarWrite(0, 0x12, 2);
                 *(s16 *)0x2497E0 = 1;

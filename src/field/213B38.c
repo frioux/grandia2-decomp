@@ -2,10 +2,10 @@
 
 extern s32 D_0023AED4;
 
-s32 func_00213B38(void) {
+s32 CamTiltModeGet(void) {
     return D_0023AED4;
 }
 
-void func_00213B48(void) {
+void CamTiltModeSet(void) {
     D_0023AED4 = 1;
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* Transforms a point by the current matrix into its translation row (VU0). */
-void MtxSetTranslationVec(f32 *in) {
+void FieldMatrixTranslate(f32 *in) {
     f32 v[4];
     f32 *m = **(f32 ***)0x10200C;
 
@@ -21,6 +21,10 @@ void MtxSetTranslationVec(f32 *in) {
                  "sqc2 $vf2, 0x30(%1)" : : "r"(v), "r"(m) : "memory");
 }
 
+#define mA (*(f32 (**)(s32))0x100A44)
+#define mB (*(f32 (**)(s32))0x100598)
 
 /* Transforms a point by the current matrix into its translation row (VU0). */
 
+#define mA (*(f32 (**)(s32))0x100A44)
+#define mB (*(f32 (**)(s32))0x100598)

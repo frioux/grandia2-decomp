@@ -1,17 +1,18 @@
 #include "common.h"
 #include "field_msg.h"
-#include "slots.h"
 
-extern SndManager gSndManager;
+extern SndManager D_00237238;
 extern char D_0023FFE0[];
 extern f32 D_00239E08;
 extern f32 D_0023722C;
 
-s32 SndLimitGet(s32 type);
-void func_00207828(s32 code, char *note);
-void MtxTransformFull(f32 *out, f32 *in);
+s32 func_0019C5A0(s32 type);
+void NoteLogAdd(s32 code, char *note);
+void func_002148A8(f32 *out, f32 *in);
 
-#define sdPlayAtRequest ((s32 (*)(void *))*(s32 *)sdPlayAt_3Slot)
+#define sdPlayRequest (*(s32 (**)(void *))0x102238)
+#define sdPlayAtRequest ((s32 (*)(void *))*(s32 *)0x10223C)
+#define sdSetVolume (*(s32 (**)(void *))0x10221C)
 
 typedef struct {
     f32 x, y, z, w;
@@ -36,7 +37,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
         bad++;
     }
     if (bad) {
-        func_00207828(0x70002, D_0023FFE0);
+        NoteLogAdd(0x70002, D_0023FFE0);
         return -1;
     }
     {
@@ -49,7 +50,7 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
         v.y = y;
         v.z = z;
     }
-    MtxTransformFull((f32 *)&v, (f32 *)&v);
+    func_002148A8((f32 *)&v, (f32 *)&v);
     request.x = v.x;
     request.y = -v.y;
     request.z = v.z - base * (1.0f - D_0023722C);
@@ -59,11 +60,11 @@ s32 SndPlayAt(s32 handle, s32 sound, f32 *position) {
     if (error == 0) {
         return 0;
     }
-    (*(s32 (**)(s32))sdStopSlot)(handle);
+    (*(s32 (**)(s32))0x102240)(handle);
     if (error == -8) {
         return 0;
     }
-    func_00207828(0x70002, 0);
+    NoteLogAdd(0x70002, 0);
     return error;
 }
 

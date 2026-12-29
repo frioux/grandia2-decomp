@@ -12,7 +12,7 @@ void func_0020BBF0(s32 keep) {
     s32 unused[4];
     s32 file;
     s32 sectors;
-    int new_var;
+    int new_var; /* matching quirk */
     s32 size;
     s32 buffer;
     void (*close)(s32);

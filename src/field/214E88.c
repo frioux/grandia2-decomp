@@ -1,4 +1,3 @@
-/* score 95 - near miss, registers or instruction order differ */
 #include "common.h"
 
 extern void MtxTransformInPlace(f32 *);
@@ -7,29 +6,30 @@ s32 func_00214E88(f32 x, f32 y, f32 z, f32 base, f32 spreadX, f32 slopeX, f32 sp
     f32 v[4];
     f32 side;
     f32 height;
+    f32 limit;
     v[0] = x;
     v[1] = y;
     v[3] = 1.0f;
     v[2] = z;
     MtxTransformInPlace(v);
     side = v[0];
-    height = slopeX * base;
+    height = base * slopeX;
     if (side < 0.0f) {
         side = -side;
     }
     v[0] = side;
-    if ((height + (z * spreadX)) < side) {
-        if (1) {
-            return 0;
-        }
+    height += z * spreadX;
+    if (height < side) {
+        return 0;
     }
-    height = v[1];
-    side = base * slopeY;
-    if (height < 0.0f) {
-        height = -height;
+    side = v[1];
+    limit = base * slopeY;
+    if (side < 0.0f) {
+        side = -side;
     }
-    v[1] = height;
-    if ((side + (z * spreadY)) < height) {
+    v[1] = side;
+    limit += z * spreadY;
+    if (limit < side) {
         return 0;
     }
     return 1;

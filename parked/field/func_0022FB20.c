@@ -1,14 +1,13 @@
 /* score 17197 - compiling draft, switch structure not yet matched */
 #include "common.h"
-#include "field_pad.h"
 
 s32 ScriptVarRead();
 s32 ScriptVarWrite();
 s32 SndAlloc();
 s32 SndPlay();
-s32 FldMoveCmdGlobalAdd11();
-s32 FldMoveCmdGlobalAdd12();
-s32 func_00212DC8();
+s32 func_001F7A48();
+s32 func_001F7AB0();
+s32 CamLockSet();
 s32 func_0022F750();
 s32 func_0022F930();
 s32 func_00230180();
@@ -21,7 +20,7 @@ s32 func_00231228();
 s32 func_00231588();
 s32 func_00231650();
 extern s8 D_002397FE;
-extern s32 camField;
+extern s32 D_00239DB8;
 extern s32 D_0023B8D8;
 extern s16 D_0023B8DA;
 extern s32 D_0023B8E0;
@@ -30,6 +29,7 @@ extern s32 D_0023BA28;
 extern s32 D_249888;
 extern s32 D_2498B8;
 extern s32 D_2498F8;
+extern void *gFieldPad;
 
 s16 func_0022FB20(void) {
     s32 *var_v0;
@@ -54,7 +54,7 @@ s16 func_0022FB20(void) {
             (*(s32 *)((u8 *)(&(D_0023B8D8)) + 0x0)) = 2;
             goto block_43;
         case 0x2:
-            FldMoveCmdGlobalAdd11(0, 0);
+            func_001F7A48(0, 0);
             *(s16 *)0x24989E = 0;
             (*(s32 *)((u8 *)&D_0023B8D8 - 0x4728)) = 3;
             goto block_44;
@@ -65,15 +65,15 @@ s16 func_0022FB20(void) {
             goto block_43;
         case 0x4:
             func_00231228(temp_a0);
-            func_00212DC8(0, 1);
-            func_00212DC8(1, 1);
-            (*(s32 *)((u8 *)(&(camField)) + 0x5C)) = 0.88f;
+            CamLockSet(0, 1);
+            CamLockSet(1, 1);
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 0.88f;
             D_002397FE = 0;
-            (*(s32 *)((u8 *)(&(camField)) + 0x44)) = 4500.0f;
-            (*(s32 *)((u8 *)(&(camField)) + 0x48)) = 80.0f;
-            (*(s32 *)((u8 *)(&(camField)) + 0x4C)) = 640.0f;
-            (*(s32 *)((u8 *)(&(camField)) + 0x54)) = 0xB60;
-            (*(s32 *)((u8 *)(&(camField)) + 0x58)) = 0x4000;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x44)) = 4500.0f;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x48)) = 80.0f;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x4C)) = 640.0f;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x54)) = 0xB60;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x58)) = 0x4000;
             if (D_0023B8DA == 0) {
                 (*(s32 *)((u8 *)&D_0023B8D8 - 0x4728)) = 0x32;
             } else {
@@ -81,7 +81,7 @@ s16 func_0022FB20(void) {
             }
             goto block_43;
         case 0x5:
-            FldMoveCmdGlobalAdd12(0x1E, NULL);
+            func_001F7AB0(0x1E, NULL);
             var_v1 = 0x2D;
             var_v0_2 = 6;
 block_42:
@@ -119,7 +119,7 @@ block_42:
             func_00231650(&D_0023BA28);
             func_0022F930((*(s32 *)((u8 *)((*(void **)0x2498A4)) + 0x24)), 0x1000, 0);
             if ((*(s32 *)0x24989E == 0) || ((*(s32 *)((u8 *)(gFieldPad) + 0x10)) & 2)) {
-                FldMoveCmdGlobalAdd12(0x1E, (void *)0x3F800000);
+                func_001F7AB0(0x1E, (void *)0x3F800000);
                 var_v1 = 0x1E;
                 var_v0_2 = 0x15;
                 goto block_42;
@@ -150,12 +150,12 @@ block_42:
             goto block_43;
         case 0x18:
             (*(s32 *)((u8 *)&D_0023B8D8 - 0x4728)) = 0;
-            func_00212DC8(0, 0);
-            func_00212DC8(1, 0);
+            CamLockSet(0, 0);
+            CamLockSet(1, 0);
             temp_a3_2 = *((D_0023B8DA * 2) + &D_0023B8E0);
-            (*(s32 *)((u8 *)(&(camField)) + 0x5C)) = 1.0f;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x5C)) = 1.0f;
             D_002397FE = 1;
-            (*(s32 *)((u8 *)(&(camField)) + 0x54)) = 0x16C1;
+            (*(s32 *)((u8 *)(&(D_00239DB8)) + 0x54)) = 0x16C1;
             if (*(s16 *)0x24989C >= temp_a3_2) {
                 ScriptVarWrite(0, 0x12, 2, temp_a3_2);
                 *(s16 *)0x249884 = 1;
@@ -171,7 +171,7 @@ block_42:
             D_2498F8 = -1200;
             (*(s32 *)((u8 *)((*(s32 *)((u8 *)(&(D_2498F8)) + 0x4))) + 0x10)) = (f32) ((*(s32 *)((u8 *)(&(D_2498B8)) + 0x18)) + -1050.0f);
             (*(s32 *)((u8 *)((*(s32 *)((u8 *)(&(D_2498F8)) + 0x8))) + 0x10)) = (f32) ((*(s32 *)((u8 *)(&(D_2498B8)) + 0x2C)) + -1050.0f);
-            FldMoveCmdGlobalAdd12(0x1E, (*(s32 *)((u8 *)(&(D_2498F8)) + 0x8)), &D_2498F8, 0);
+            func_001F7AB0(0x1E, (*(s32 *)((u8 *)(&(D_2498F8)) + 0x8)), &D_2498F8, 0);
             var_v1 = 0x4B;
             var_v0_2 = 0x33;
             goto block_42;

@@ -28,7 +28,7 @@ typedef struct {
 } Node;
 extern Node *func_001DB8B0(s32);
 extern void func_001DB830(Node *);
-extern void func_00207828(u32, s32);
+extern void NoteLogAdd(u32, s32);
 
 /* Makes a node for each area of the map from its range of points, with their
  * middle and the square root of the farthest distance. */
@@ -49,7 +49,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
         f32 z;
         s32 j;
         if (node == ((void *) 0)) {
-            func_00207828(0x80001, 0);
+            NoteLogAdd(0x80001, 0);
             break;
         }
         sumZ = 0.0f;
@@ -68,7 +68,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
             area->points[j].z = z;
             sumZ += z;
             if ((lastX == x) && (lastZ == z)) {
-                func_00207828(0x80000, 0);
+                NoteLogAdd(0x80000, 0);
             }
             lastX = x;
             lastZ = z;

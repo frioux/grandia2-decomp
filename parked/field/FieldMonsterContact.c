@@ -46,15 +46,15 @@ typedef struct {
     Body *body;
 } Member;
 
-extern s32 EvtScnrFlagGet(s32);
+extern s32 func_00192360(s32);
 extern Member *func_001CEE38(s32);
 extern s32 func_001D3E08(void);
-extern Monster *ChrTenantGet(s32);
+extern Monster *func_001D51C8(s32);
 extern s32 FieldModelTouchesParty(Model *);
 extern void func_001FB0E8(Monster *);
 extern s32 func_002074E8(void);
-extern s32 func_002075C0(s32, s32, s32);
-extern void func_00207618(s32, s32, s32);
+extern s32 ScriptFlagTestBit(s32, s32, s32);
+extern void ScriptFlagsSet(s32, s32, s32);
 extern s32 D_00239358;
 extern s32 D_00239360;
 extern s32 D_00239364;
@@ -67,13 +67,13 @@ void FieldMonsterContact(void) {
     s32 i;
     s32 j;
 
-    if (D_00239358 == 0 || func_002075C0(0x19, 0, 1) != 0 || EvtScnrFlagGet(0x8F0) == 1 || func_002074E8() == 1) {
+    if (D_00239358 == 0 || ScriptFlagTestBit(0x19, 0, 1) != 0 || func_00192360(0x8F0) == 1 || func_002074E8() == 1) {
         return;
     }
     count = func_001D3E08();
-    func_00207618(0x1A, 0x30, 0);
+    ScriptFlagsSet(0x1A, 0x30, 0);
     for (i = 0; i < count; i++) {
-        Monster *monster = ChrTenantGet(i);
+        Monster *monster = func_001D51C8(i);
 
         u32 shown = 0x1000;
 
@@ -87,17 +87,17 @@ void FieldMonsterContact(void) {
             if (touch & 1) {
                 if (monster->state != 0) {
                     if (!(touch & 0x10)) {
-                        func_00207618(0x1A, 0x30, 0x20);
+                        ScriptFlagsSet(0x1A, 0x30, 0x20);
                     } else if (monster->state == 2) {
                         Member *leader = func_001CEE38(0);
 
                         if ((monster->model->position[0] - leader->body->position[0]) * leader->facing[0] +
                                 (monster->model->position[2] - leader->body->position[2]) * leader->facing[2] <
                             0.0f) {
-                            func_00207618(0x1A, 0x30, 0x20);
+                            ScriptFlagsSet(0x1A, 0x30, 0x20);
                         }
                     } else {
-                        func_00207618(0x1A, 0x30, 0x10);
+                        ScriptFlagsSet(0x1A, 0x30, 0x10);
                     }
                 }
                 D_00239360 = 1;
@@ -120,9 +120,9 @@ void FieldMonsterContact(void) {
                     touch = FieldModelTouchesParty(model);
                     if (touch & 1) {
                         if (monster->state == 0) {
-                            func_00207618(0x1A, 0x30, 0x10);
+                            ScriptFlagsSet(0x1A, 0x30, 0x10);
                         } else if (touch & 0x10) {
-                            func_00207618(0x1A, 0x30, 0x10);
+                            ScriptFlagsSet(0x1A, 0x30, 0x10);
                         }
                         D_00239360 = 1;
                         D_00239364 = 0;

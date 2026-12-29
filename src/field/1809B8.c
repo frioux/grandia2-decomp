@@ -1,24 +1,23 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_debug.h"
-#include "slots.h"
 
-f32 InvSqrt(f32 x);
+f32 FieldInvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void VecSnapToAxisD(f32 *in, f32 *out) {
+void func_001809B8(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
+    f32 scale = FieldInvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;
     x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
+    (*(f32 (**)(f32))0x101994)(lengthSq);
+    angle = (*(f32 (**)(f32))0x101904)(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -39,14 +38,14 @@ void VecSnapToAxisD(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
-extern u16 gMsgNotedId; /* that message's id */
+extern u16 D_00236E0C; /* frames until the noted message is closed */
+extern u16 D_00236E0E; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void MsgFrameUpdate(void);
-void MsgFrameDraw(void);
+void func_00191D40(void);
+void func_00191D70(void);
 
 typedef struct {
     u8 flags;
@@ -104,7 +103,7 @@ f32 func_0019C280(void);
 void func_0019C290(f32 value);
 f32 func_0019C2A0(void);
 
-#define DebugSprintf (*(void (**)(char *, const char *, ...))sprintfSlot)
+#define DebugSprintf (*(void (**)(char *, const char *, ...))0x101998)
 
 static __inline__ s8 DebugSoundBank(void) {
     return D_00245990.unk2;
@@ -120,7 +119,7 @@ void DebugSoundPage(void) {
     showStep = 0;
     sound = &(**(DebugSound ***)0x104000)[D_0023670C];
     if (gFieldPad->held & 0x200) {
-        if (gFieldPad->down & 0x10000) {
+        if (gFieldPad->unkC & 0x10000) {
             if (gFieldPad->pressed & 0x10) {
                 D_002459A4--;
             }
@@ -251,7 +250,7 @@ void DebugSoundPage(void) {
                     load.handle = D_00236710[D_00236720];
                     D_00245980.load = 
 
-((s32 (*)(DebugSoundLoad *))*(s32 *)sdPrepare_3Slot)(&load)
+((s32 (*)(DebugSoundLoad *))*(s32 *)0x102220)(&load)
 ;
                     break;
                 case 1:
@@ -262,12 +261,12 @@ void DebugSoundPage(void) {
                     request.unk10 = 0;
                     D_00245980.play = 
 
-((s32 (*)(DebugSoundRequest *))*(s32 *)sdPlaySlot)(&request)
+((s32 (*)(DebugSoundRequest *))*(s32 *)0x102238)(&request)
 ;
                     break;
                 case 2:
                     D_00245980.stop = 
-(*(s32 (**)(s32))sdStopSlot)
+(*(s32 (**)(s32))0x102240)
 (D_00236710[D_00236720]);
                     break;
                 }
@@ -278,11 +277,11 @@ void DebugSoundPage(void) {
             break;
         }
     }
-    njPrintC(0x20003, STR_0023D370);
-    njPrintC((D_00236724 + 5) | 0x10000, STR_0023D388);
-    njPrint(0x20005, STR_0023D390, func_0019C280());
-    njPrint(0x20006, STR_0023D3A8, func_0019C2A0());
-    njPrint(0x1C0006, STR_0023D3C0, **(s32 **)0x104004);
+    DebugPuts(0x20003, STR_0023D370);
+    DebugPuts((D_00236724 + 5) | 0x10000, STR_0023D388);
+    DebugPrintf(0x20005, STR_0023D390, func_0019C280());
+    DebugPrintf(0x20006, STR_0023D3A8, func_0019C2A0());
+    DebugPrintf(0x1C0006, STR_0023D3C0, **(s32 **)0x104004);
     if (showStep) {
         s32 digits = 0;
         s32 value = D_00245988;
@@ -293,38 +292,38 @@ void DebugSoundPage(void) {
                 digits++;
             }
         }
-        njPrintC(((9 - digits) << 0x10) | 8, STR_0023D3D8);
+        DebugPuts(((9 - digits) << 0x10) | 8, STR_0023D3D8);
     }
-    njPrint(0x20007, STR_0023D3E0, D_00236720);
-    njPrint(0x20008, STR_0023D3F0, D_00236710[D_00236720]);
+    DebugPrintf(0x20007, STR_0023D3E0, D_00236720);
+    DebugPrintf(0x20008, STR_0023D3F0, D_00236710[D_00236720]);
     DebugSprintf(D_00236728, STR_0023D400, D_0023670C, D_0023670C, D_002366F8[sound->flags >> 7]);
-    njPrintC(0x20009, D_00236728);
+    DebugPuts(0x20009, D_00236728);
     DebugSprintf(D_00236728, STR_0023D418, D_002366C8[sound->flags & 0x3F], sound->attr, sound->bank, sound->sample, sound->key);
-    njPrintC(0x4000A, D_00236728);
-    njPrint(0x2000B, D_00236700[D_00245984]);
-    njPrint(0x2000C, STR_0023D440);
-    njPrintC((D_00236720 * 3 + 0xE) | 0x10000, STR_0023D450);
+    DebugPuts(0x4000A, D_00236728);
+    DebugPrintf(0x2000B, D_00236700[D_00245984]);
+    DebugPrintf(0x2000C, STR_0023D440);
+    DebugPuts((D_00236720 * 3 + 0xE) | 0x10000, STR_0023D450);
     for (i = 0; i < 4; i++) {
-        s32 ret = (*(s32 (**)(s32, DebugSoundState *))sdGetStatusSlot)(D_00236710[i], &D_00245990);
+        s32 ret = (*(s32 (**)(s32, DebugSoundState *))0x10222C)(D_00236710[i], &D_00245990);
 
         DebugSprintf(D_00236728, STR_0023D458, D_00236710[i], D_00236710[i], ret);
-        njPrintC((i * 3 + 0xF) | 0x20000, D_00236728);
+        DebugPuts((i * 3 + 0xF) | 0x20000, D_00236728);
         DebugSprintf(D_00236728, STR_0023D470, D_00245990.state, D_002366C8[D_00245990.type], DebugSoundBank(),
                      D_00245990.unk3);
-        njPrintC((i * 3 + 0x10) | 0x40000, D_00236728);
+        DebugPuts((i * 3 + 0x10) | 0x40000, D_00236728);
         DebugSprintf(D_00236728, STR_0023D490, D_00245990.unk4, D_00245990.position);
-        njPrintC((i * 3 + 0x11) | 0x40000, D_00236728);
+        DebugPuts((i * 3 + 0x11) | 0x40000, D_00236728);
     }
     if (D_00245980.play != 0) {
         DebugSprintf(D_00236728, STR_0023D4A8, D_00245980.play);
-        njPrintC(0x6000B, D_00236728);
+        DebugPuts(0x6000B, D_00236728);
     }
     if (D_00245980.stop != 0) {
         DebugSprintf(D_00236728, STR_0023D4B0, D_00245980.stop);
-        njPrintC(0x10000B, D_00236728);
+        DebugPuts(0x10000B, D_00236728);
     }
     if (D_00245980.load != 0) {
         DebugSprintf(D_00236728, STR_0023D4B8, D_00245980.load);
-        njPrintC(0x1A000B, D_00236728);
+        DebugPuts(0x1A000B, D_00236728);
     }
 }

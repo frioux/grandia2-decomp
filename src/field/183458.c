@@ -1,24 +1,23 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_debug.h"
-#include "slots.h"
 
-f32 InvSqrt(f32 x);
+f32 FieldInvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
-void VecSnapToAxisE(f32 *in, f32 *out) {
+void func_00183458(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 y = in[0];
     f32 z = in[1];
     f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
+    f32 scale = FieldInvSqrt(lengthSq);
     f32 angle;
 
     z *= scale;
     x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
+    (*(f32 (**)(f32))0x101994)(lengthSq);
+    angle = (*(f32 (**)(f32))0x101904)(-z);
     if (angle < 0.7853981f) {
         *out++ = 0;
         out[0] = y;
@@ -39,14 +38,14 @@ void VecSnapToAxisE(f32 *in, f32 *out) {
 }
 
 extern u8 gFieldMenuOpen;
-extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
-extern u16 gMsgNotedId; /* that message's id */
+extern u16 D_00236E0C; /* frames until the noted message is closed */
+extern u16 D_00236E0E; /* that message's id */
 
 s32 func_002220D8(void);
 void func_00222518(f32 *a, f32 *b);
 void MsgClose(void);
-void MsgFrameUpdate(void);
-void MsgFrameDraw(void);
+void func_00191D40(void);
+void func_00191D70(void);
 
 typedef struct {
     u8 pad0[2];
@@ -71,7 +70,7 @@ extern s8 D_00239809;
 extern Hta *D_00245A18;
 extern s32 func_001E0B20(void);
 extern void func_001E0B30(s32);
-extern Hta *EvtAreaGet(s32);
+extern Hta *func_001E1B18(s32);
 extern void func_001E1C48(Hta *);
 
 void DebugHtaPage(void) {
@@ -125,32 +124,32 @@ void DebugHtaPage(void) {
             break;
         }
     }
-    njPrintC((D_00236B0C + 5) | 0x10000, STR_0023D958);
-    njPrint(0x20005, STR_0023D960, D_00236B00[D_00239809]);
-    njPrint(0x20006, STR_0023D970, D_00236B00[func_001E0B20()]);
-    njPrint(0x20007, STR_0023D980, D_00236B10);
+    DebugPuts((D_00236B0C + 5) | 0x10000, STR_0023D958);
+    DebugPrintf(0x20005, STR_0023D960, D_00236B00[D_00239809]);
+    DebugPrintf(0x20006, STR_0023D970, D_00236B00[func_001E0B20()]);
+    DebugPrintf(0x20007, STR_0023D980, D_00236B10);
     for (i = 0; i < 3; i++) {
-        D_00245A18 = EvtAreaGet(D_00236B10 + i);
+        D_00245A18 = func_001E1B18(D_00236B10 + i);
         if (D_00245A18 != 0) {
             s32 column = (i * 13 + 2) << 16;
             f32 x, y, z;
 
-            njPrint(column | 9, STR_0023D988, D_00245A18->unk2);
-            njPrint(column | 0xA, STR_0023D998, D_00245A18->unk4);
-            njPrint(column | 0xB, STR_0023D9A8, D_00245A18->unk5);
-            njPrint(column | 0xC, STR_0023D9B8, D_00245A18->unk6);
-            njPrint(column | 0xD, STR_0023D9C8, D_00245A18->unk7);
-            njPrint(column | 0xE, STR_0023D9D8, D_00245A18->unk8);
-            njPrint(column | 0xF, STR_0023D9E8, D_00245A18->unk9);
-            njPrint(column | 0x10, STR_0023D9F8, D_00245A18->unkA);
-            njPrint(column | 0x11, STR_0023DA08, D_00245A18->unkB);
-            njPrintC(column | 0x12, STR_0023DA18);
+            DebugPrintf(column | 9, STR_0023D988, D_00245A18->unk2);
+            DebugPrintf(column | 0xA, STR_0023D998, D_00245A18->unk4);
+            DebugPrintf(column | 0xB, STR_0023D9A8, D_00245A18->unk5);
+            DebugPrintf(column | 0xC, STR_0023D9B8, D_00245A18->unk6);
+            DebugPrintf(column | 0xD, STR_0023D9C8, D_00245A18->unk7);
+            DebugPrintf(column | 0xE, STR_0023D9D8, D_00245A18->unk8);
+            DebugPrintf(column | 0xF, STR_0023D9E8, D_00245A18->unk9);
+            DebugPrintf(column | 0x10, STR_0023D9F8, D_00245A18->unkA);
+            DebugPrintf(column | 0x11, STR_0023DA08, D_00245A18->unkB);
+            DebugPuts(column | 0x12, STR_0023DA18);
             x = D_00245A18->x;
             y = D_00245A18->y;
             z = D_00245A18->z;
-            njPrint(column | 0x13, STR_0023DA20, x);
-            njPrint(column | 0x14, STR_0023DA30, y);
-            njPrint(column | 0x15, STR_0023DA40, z);
+            DebugPrintf(column | 0x13, STR_0023DA20, x);
+            DebugPrintf(column | 0x14, STR_0023DA30, y);
+            DebugPrintf(column | 0x15, STR_0023DA40, z);
             if (i == 0) {
                 func_001E1C48(D_00245A18);
             }

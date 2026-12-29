@@ -1,4 +1,3 @@
-/* score 110 - float register choices differ */
 #include "common.h"
 
 typedef struct  {
@@ -21,7 +20,7 @@ typedef struct  {
     f32 dy;
 } S23B2F8;
 extern S23B2F8 D_0023B2F8[];
-extern S22A810Vert *gFieldWorkBuffer;
+extern S22A810Vert *D_0023A3D4;
 
 void func_00229D58(S22A810 *gauge) {
     S22A810Vert *v;
@@ -34,12 +33,14 @@ void func_00229D58(S22A810 *gauge) {
     f32 by = D_0023B2F8[row].dy;
     f32 left = 0.0f;
     f32 top;
-    v = gFieldWorkBuffer;
+    f32 bottom;
+    top = left;
+    v = D_0023A3D4;
     if (640.0f <= width) {
         width = 640.0f;
         gauge->state = 2;
     }
-    if (amount == left) {
+    if (amount == top) {
         left = bx;
         top = by;
     } else {
@@ -48,13 +49,14 @@ void func_00229D58(S22A810 *gauge) {
     }
     v[0].color = 0;
     v[1].color = 0;
+    bottom = top + 480.0f;
     v[2].color = 0;
     v[3].color = 0;
     v[0].x = left;
     v[0].y = top;
     v[0].z = 0.75f;
     v[1].x = left + 640.0f;
-    v[1].y = top + 480.0f;
+    v[1].y = bottom;
     v[1].z = 0.75f;
     v[2].x = left + 640.0f;
     v[2].y = top - 480.0f;

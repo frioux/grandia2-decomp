@@ -1,5 +1,4 @@
 #include "common.h"
-#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -27,13 +26,13 @@ typedef struct Chr {
     s32 area;
 } Chr;
 
-f32 VuVecDot(Vec4 *, Vec4 *);
-f32 InvSqrt(f32);
+f32 FieldVecDot(Vec4 *, Vec4 *);
+f32 FieldInvSqrt(f32);
 
-#define SQRT(x) sqrtf(x)
+#define SQRT(x) (*(f32 (**)(f32))0x101994)(x)
 
 /* Sets a character's velocity towards a place, at most n a frame. */
-s32 ChrTenantMoveToward(Chr *c, f32 *tgt, s32 n, s32 k) {
+s32 func_001D9AA8(Chr *c, f32 *tgt, s32 n, s32 k) {
     Vec4 d;
     f32 *pos;
     f32 sq, len;
@@ -53,8 +52,8 @@ s32 ChrTenantMoveToward(Chr *c, f32 *tgt, s32 n, s32 k) {
     d.z = tgt[2] - pos[2];
     d.w = 0.0f;
     if (c->flags & 0x2000) {
-        sq = VuVecDot(&d, &d);
-        inv = InvSqrt(sq);
+        sq = FieldVecDot(&d, &d);
+        inv = FieldInvSqrt(sq);
         len = SQRT(sq);
         if (n < len) {
             s = inv * n;
@@ -100,8 +99,8 @@ s32 ChrTenantMoveToward(Chr *c, f32 *tgt, s32 n, s32 k) {
         c->vel[2] = d.z;
         return 0;
     }
-    sq = VuVecDot(&d, &d);
-    inv = InvSqrt(sq);
+    sq = FieldVecDot(&d, &d);
+    inv = FieldInvSqrt(sq);
     len = SQRT(sq);
     if (!(c->flags & 4)) {
         d.y = tgt[1] - pos[1];

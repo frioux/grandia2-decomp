@@ -4,7 +4,7 @@
 extern void func_002045D0();
 extern s32 D_002395B4;
 
-s32 func_00204868(s32 arg0, s32 arg1, s32 arg2) {
+s32 McEventCallback(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_s0;
     temp_s0 = D_002395B4 + (arg0 * 0x5C);
     switch (arg1) {

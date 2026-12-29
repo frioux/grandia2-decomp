@@ -3,8 +3,6 @@
  * assigned in another order (and one temporary differs after the switch). */
 #include "common.h"
 #include "field_debug.h"
-#include "slots.h"
-#include "field_pad.h"
 
 typedef struct {
     u8 pad0[0x44];
@@ -19,10 +17,10 @@ extern s32 D_0023646C;   /* the camera's unk54 while the target is shown */
 extern u8 D_002397E8;
 extern s8 D_002397FF;
 extern s8 D_00239800;
-extern Camera camField;
+extern Camera D_00239DB8;
 extern u16 gFieldMap;
 extern s32 FieldGetState(void);
-extern FieldPad *func_00206718(s32);
+extern DebugPad *FieldPadRead(s32);
 extern s32 func_00207758(void);
 extern void DebugErrorPage(void);
 extern void DebugMem2Page(void);
@@ -69,14 +67,14 @@ extern s32 DebugScenarioPage(void);
 /* The debug menu, run by the main loop before the field itself. Pad port 2
  * works the menu: every page reads gFieldPad, which points at it meanwhile. */
 void FieldDebugMenu(void) {
-    FieldPad *pad;
+    DebugPad *pad;
     s32 area;
     if (FieldGetState() == 0) {
         gFieldPad->held = 0;
         gFieldPad->pressed = 0;
     }
     pad = gFieldPad;
-    gFieldPad = func_00206718(0);
+    gFieldPad = FieldPadRead(0);
     if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 8)) {
         if (gDebugMode == 1) {
             gDebugMode = 0;
@@ -87,25 +85,25 @@ void FieldDebugMenu(void) {
     }
     if ((gDebugMode == 0) && ((gFieldPad->held & 0x404) == 0x404)) {
         if (D_0023646C == 0) {
-            D_0023646C = camField.unk54;
+            D_0023646C = D_00239DB8.unk54;
         }
-        camField.unk54 = 0x3FED;
-        njPrint(0x30004, STR_0023C080, camField.target[0]);
-        njPrint(0x30005, STR_0023C090, camField.target[1]);
-        njPrint(0x30006, STR_0023C0A0, camField.target[2]);
+        D_00239DB8.unk54 = 0x3FED;
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30004, STR_0023C080, D_00239DB8.target[0]);
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30005, STR_0023C090, D_00239DB8.target[1]);
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30006, STR_0023C0A0, D_00239DB8.target[2]);
     } else
         if (D_0023646C != 0) {
-        camField.unk54 = D_0023646C;
+        D_00239DB8.unk54 = D_0023646C;
         D_0023646C = 0;
     }
     if ((D_00239800 != 0) && (gDebugMode == 0)) {
-        njPrintC(0x30003, STR_0023C0B0);
-        njPrint(0x30004, STR_0023C0C0, gFieldMap);
+        (*((void (**)(s32, const char *)) 0x100818))(0x30003, STR_0023C0B0);
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x30004, STR_0023C0C0, gFieldMap);
         if ((gFieldPad->held & 0x200) || (D_002397FF == 1)) {
-            njPrintC(0xF0003, STR_0023C0D8);
+            (*((void (**)(s32, const char *)) 0x100818))(0xF0003, STR_0023C0D8);
         }
         area = func_00207758();
-        njPrint(0x190003, STR_0023C0E0, area);
+        (*((void (**)(s32, const char *, ...)) 0x100810))(0x190003, STR_0023C0E0, area);
     }
     if (gDebugMode != 0) {
         switch (gDebugPage) {

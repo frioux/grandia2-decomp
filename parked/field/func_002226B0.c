@@ -43,7 +43,7 @@ extern void *FieldHeapAlloc(s32);
 extern void FieldHeapFree();
 extern void func_002238F8(s32);
 extern void func_00223A28(s32);
-extern S2226B0Camera *func_00212DB8(void);
+extern S2226B0Camera *CamGet(void);
 
 void func_002226B0(S2226B0 *obj) {
     s32 count;
@@ -103,7 +103,7 @@ void func_002226B0(S2226B0 *obj) {
     while (0);
     D_0023B1F0 = (s32) obj->frames;
     D_0023B1C4 = obj->speed;
-    camera = func_00212DB8();
+    camera = CamGet();
     D_00249768.x = camera->position[0];
     D_00249768.y = camera->position[1];
     D_00249768.z = camera->position[2];

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_chunk.h"
 
 void FilePof0Apply(s32 *base, u8 *p, s32 size) {
     u8 *end;

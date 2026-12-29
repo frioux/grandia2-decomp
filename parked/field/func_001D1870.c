@@ -1,15 +1,13 @@
-/* Score 685: right length; registers, operands or order differ. */
+/* Score 730: right length; registers, operands or order differ. */
 #include "common.h"
-#include "slots.h"
 
-typedef struct {
+typedef struct  {
     u8 pad0[8];
     f32 x;
     f32 y;
     f32 z;
 } Parent1D15A8;
-
-typedef struct {
+typedef struct  {
     u8 pad0[7];
     s8 flags;
     u8 pad8[4];
@@ -25,11 +23,10 @@ typedef struct {
     u8 pad50[4];
     f32 size[3];
 } Box1D15A8;
-
 extern f32 D_00238AA8[6][4];
-extern void MtxTranslateVec(f32 *v);
-extern void MtxRotateVec(u8 *rot);
-extern void MtxTransformFull(f32 *v, f32 *out);
+extern void FieldNodeTranslate(f32 *v);
+extern void FieldNodeRotate(u8 *rot);
+extern void func_002148A8(f32 *v, f32 *out);
 extern f32 D_00246D74;
 extern f32 D_00246D78;
 extern f32 D_00246D7C;
@@ -59,11 +56,12 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
     s32 hits;
     s32 turned;
     s32 r = 1;
+
     turned = 1;
     if (!(flags & 4)) {
         turned = 0;
     }
-    (*(s32 (**)())njPushMatrixExSlot)(at);
+    (*((void (**)()) 0x10087C))(at);
     x = box->x;
     y = box->y;
     z = box->z;
@@ -72,7 +70,7 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
         y += box->parent->y;
         z += box->parent->z;
     }
-    sx = (sy = (sz = 1.0f));
+    sx = sy = sz = 1.0f;
     if (flags & 8) {
         sx = box->scale[0];
         sy = box->scale[1];
@@ -106,16 +104,13 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
             c[2] = z;
             c[3] = 1.0f;
             v[3] = 0;
-            (*(void (**)())njUnitMatrixSlot)(0, flags);
-            MtxTranslateVec(c);
-            MtxRotateVec(box->rot);
-            MtxTransformFull(v, v);
-            MtxTransformFull(w, w);
+            (*((void (**)()) 0x100A98))(0, flags);
+            FieldNodeTranslate(c);
+            FieldNodeRotate(box->rot);
+            func_002148A8(v, v);
+            func_002148A8(w, w);
             px = w[0];
-            do {
-                py = w[1];
-            }
-            while (0);
+            py = w[1];
             pz = w[2];
             nx = v[0];
             ny = v[1];
@@ -146,6 +141,6 @@ s32 func_001D1870(f32 *at, Box1D15A8 *box, f32 reach) {
         D_00246D7C = -nz;
         D_00246D80 = box->size[i >> 1];
     }
-    njPopMatrixEx();
+    (*((void (**)(void)) 0x10080C))();
     return r;
 }

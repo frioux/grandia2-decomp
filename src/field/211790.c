@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_camera.h"
 
 typedef struct {
     f32 x;
@@ -6,88 +7,55 @@ typedef struct {
     f32 z;
 } Vec;
 
-/* one step of a scripted movement: two values and how to go between them */
-typedef struct {
-    f32 from;
-    f32 to;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    f32 distance;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-} Tween;
-
-typedef struct {
-    s32 unk0;
-    s32 from;
-    s32 to;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} TweenSource;
-
-typedef struct {
-    u8 pad0[0x44];
-    Vec angles;
-} Turned;
-
 typedef struct {
     u8 pad0[0x24];
     void *object;
 } Actor;
 
-/* "from here" and "to the leader", in place of a value's float bits */
-#define TWEEN_CURRENT 0x7FFFFFFF
-#define TWEEN_LEADER 0x7FFFFFFD
-
-extern f32 func_002112B0(s32);
 extern Actor *func_001CEE38(s32);
 extern void func_0020F620(void *, Vec *);
 
-/* Sets up a scripted turn about one axis. */
-void func_00211790(Tween *tween, s32 axis, TweenSource *source, Turned *current) {
+/* Sets up one axis of a scripted move of the look-at point. */
+void CamScrMoveInterpStart(CamScrInterp *tween, s32 axis, CamScrInterpCmd *cmd, FieldCamera *camera) {
     Vec other;
 
-    if (source->from == TWEEN_CURRENT) {
+    if (cmd->from == CAM_SCR_KEEP) {
         switch (axis) {
         case 0:
-            tween->from = current->angles.x;
+            tween->start = camera->lookAt[0];
             break;
         case 1:
-            tween->from = current->angles.y;
+            tween->start = camera->lookAt[1];
             break;
         case 2:
-            tween->from = current->angles.z;
+            tween->start = camera->lookAt[2];
             break;
         }
     } else {
-        tween->from = func_002112B0(source->from);
+        tween->start = CamScrArgFloat(cmd->from);
     }
-    if (source->to == TWEEN_LEADER) {
+    if (cmd->to == CAM_SCR_PLAYER) {
         func_0020F620(func_001CEE38(0)->object, &other);
         switch (axis) {
         case 0:
-            tween->to = other.x;
+            tween->end = other.x;
             break;
         case 1:
-            tween->to = other.y + 180.0;
+            tween->end = other.y + 180.0;
             break;
         case 2:
-            tween->to = other.z;
+            tween->end = other.z;
             break;
         }
     } else {
-        tween->to = func_002112B0(source->to);
+        tween->end = CamScrArgFloat(cmd->to);
     }
-    tween->unk8 = source->unkC;
-    tween->unkC = source->unk10;
-    tween->unk10 = source->unk14;
-    tween->unk18 = 1;
-    tween->distance = tween->to - tween->from;
-    tween->unk20 = 1;
-    tween->unk1C = 0;
-    *(f32 *) &tween->unk24 = 0.0f;
+    tween->total = cmd->total;
+    tween->period = cmd->period;
+    tween->mode = cmd->mode;
+    tween->active = 1;
+    tween->delta = tween->end - tween->start;
+    tween->timer = 1;
+    tween->count = 0;
+    tween->cur = 0.0f;
 }

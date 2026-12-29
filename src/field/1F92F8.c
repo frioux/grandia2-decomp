@@ -1,10 +1,9 @@
 #include "common.h"
-#include "slots.h"
 
 extern s32 FieldMapRequest(s32, s32);
 extern void ScriptVarsBind(void);
-extern void SndInit(void);
-extern s32 TextInit(void);
+extern void func_0019C648(void);
+extern s32 func_0019E888(void);
 extern void func_001B7278(void);
 extern void func_001B7E90(void);
 extern s32 func_001BC4C8(void);
@@ -15,7 +14,7 @@ extern void func_002042E0(void);
 extern s32 func_00206850(void);
 extern s32 func_00206860(void);
 extern void func_002068E8(void);
-extern void func_00207618(s32, s32, s32);
+extern void ScriptFlagsSet(s32, s32, s32);
 extern s32 func_0020C5F0(void);
 extern void func_0020C830(void);
 extern s32 func_0020E8B8(void);
@@ -33,7 +32,7 @@ extern s32 D_0023A3C8[];
 void FieldStateBoot(void) {
     switch (D_002393F8) {
     case 0:
-        SndInit();
+        func_0019C648();
         func_001F9090();
         D_002393F8++;
         break;
@@ -43,7 +42,7 @@ void FieldStateBoot(void) {
         }
         D_002393F8++;
     case 2:
-        TextInit();
+        func_0019E888();
         D_002393F8++;
         break;
     case 3:
@@ -73,11 +72,11 @@ void FieldStateBoot(void) {
         func_001B7E90();
         func_001B7278();
         func_001FD000();
-        func_00207618(0x1A, 7, 3);
+        ScriptFlagsSet(0x1A, 7, 3);
         D_002393F8++;
         break;
     case 7:
-        (*(s32 (**)(s32 *)) func_0025F480Slot)(D_0023A3C8);
+        (*(s32 (**)(s32 *)) 0x1017D4)(D_0023A3C8);
         if (D_0023A3A4 & 0x10) {
             FieldMapRequest(0xD000, 1);
         } else if (D_0023A3A4 & 1) {
@@ -92,11 +91,11 @@ void FieldStateBoot(void) {
     }
 }
 
-extern void SndStopAll(void);
+extern void func_0019DFD0(void);
 extern void func_001F8380(s32);
 extern void func_001FADA8(void);
 extern void func_00204338(void);
-extern void func_00208D08(void);
+extern void FieldHeapFreeAll(void);
 extern s32 D_00239374;
 extern s32 D_00239378;
 
@@ -107,20 +106,20 @@ void func_001F94E8(void) {
 
     func_00204338();
     func_001FADA8();
-    SndStopAll();
-    func_0025F2C8(&info[0], &info[1]);
-    func_00208D08();
-    func_0025F2C8(&info[0], &info[1]);
+    func_0019DFD0();
+    (*(void (**)(s32 *, s32 *)) 0x1017B8)(&info[0], &info[1]);
+    FieldHeapFreeAll();
+    (*(void (**)(s32 *, s32 *)) 0x1017B8)(&info[0], &info[1]);
     if (info[0] != D_00239374) {
         func_001F8380(1);
     }
     if (info[1] != D_00239378) {
         func_001F8380(2);
     }
-    func_00250720();
-    njWaitVSync();
-    njSetVSyncFunction(0);
-    njStopDisplay();
-    func_00258FB8();
-    njReleaseTextureAll();
+    (*(void (**)(void)) 0x103E04)();
+    (*(void (**)(void)) 0x100AB0)();
+    (*(void (**)(s32)) 0x100A3C)(0);
+    (*(void (**)(void)) 0x100A50)();
+    (*(void (**)(void)) 0x100654)();
+    (*(void (**)(void)) 0x1008B0)();
 }

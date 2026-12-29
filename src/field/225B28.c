@@ -15,7 +15,7 @@ s32 func_00225B28(void) {
     s32 temp_v0;
     switch (D_0023B2B0) {
         case 0:
-  do { D_00249780 = func_00208260(0x81, 7, &func_00208B40); D_0023B2B0 += 1; } while (0);
+  do { D_00249780 = func_00208260(0x81, 7, &func_00208B40); D_0023B2B0 += 1; } while (0); /* matching quirk */
             return 0;
         case 1:
             if (func_002081E8(D_00249780) == 2) {

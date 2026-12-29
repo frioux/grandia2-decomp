@@ -1,14 +1,13 @@
 #include "common.h"
-#include "slots.h"
 
 extern void func_001A1E50(s32);
-extern void MenuSetupStatusLabels();
+extern void func_001A2628();
 extern void func_001FBA00(s32);
 
 void func_001FBB58(s32 arg0) {
     func_001A1E50(0x10);
     func_001FBA00(arg0);
-    MenuSetupStatusLabels();
+    func_001A2628();
 }
 
 typedef struct {
@@ -22,10 +21,10 @@ typedef struct {
     u8 pad1C[0x20];
     f32 zoom;
 } Camera;
-extern void OccRotToVecStub(Vec *, Vec *);
-extern void OccVecToRotStub(Vec *, Vec *);
-extern void FldMoveCmdGlobalAdd11(s32, s32);
-extern void FldMoveCmdGlobalAdd12(s32, f32);
+extern void func_001F36E0(Vec *, Vec *);
+extern void func_001F3990(Vec *, Vec *);
+extern void func_001F7A48(s32, s32);
+extern void func_001F7AB0(s32, f32);
 extern void func_001FA970(void);
 extern s32 CamScrExec(s32, u8 *, s32);
 extern Camera *func_0021A4C0(s32);
@@ -35,7 +34,7 @@ extern s32 D_0023947C;
 extern s32 D_00239480;
 extern s32 D_00239484;
 extern s32 D_00239488;
-extern u8 camField[];
+extern u8 D_00239DB8[];
 extern f32 D_00247200[2];
 extern f32 D_00247208;
 extern f32 D_0024720C;
@@ -51,10 +50,10 @@ s32 FieldBattleTransitionTick(void) {
         func_001FA970();
         switch (D_00239458) {
         case 0:
-            D_00239484 = CamScrExec(D_00239484, camField, 0);
+            D_00239484 = CamScrExec(D_00239484, D_00239DB8, 0);
             if (D_00239480 == 15) {
                 func_00222500(0, 0.0f);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                func_001F7AB0(30, 1.0f);
             }
             D_00239480++;
             if (D_00239484 == 0) {
@@ -64,10 +63,10 @@ s32 FieldBattleTransitionTick(void) {
             }
             break;
         case 1:
-            D_00239488 = CamScrExec(D_00239488, camField, 0);
+            D_00239488 = CamScrExec(D_00239488, D_00239DB8, 0);
             if (D_00239480 == 15) {
                 func_00222500(0, 0.0f);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                func_001F7AB0(30, 1.0f);
             }
             D_00239480++;
             if (D_00239488 == 0) {
@@ -81,7 +80,7 @@ s32 FieldBattleTransitionTick(void) {
             offset.x = -camera->position.x;
             offset.y = -camera->position.y;
             offset.z = -camera->position.z;
-            OccRotToVecStub(&offset, &angle);
+            func_001F36E0(&offset, &angle);
             if (D_00239480 == 0) {
                 D_00247200[0] = angle.x;
                 D_00247200[1] = angle.y;
@@ -89,20 +88,20 @@ s32 FieldBattleTransitionTick(void) {
             }
             camera->zoom += 0.07f;
             angle.y += D_00239480 * 3;
-            OccVecToRotStub(&angle, &offset);
+            func_001F3990(&angle, &offset);
             camera->position.x = offset.x;
             camera->position.y = offset.y;
             camera->position.z = offset.z;
             if (D_00239480 == 15) {
                 func_00222500(0xFFFFFF, 0.0f);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                func_001F7AB0(30, 1.0f);
             }
             if (D_00239480 == 45) {
-                FldMoveCmdGlobalAdd11(0, 15);
+                func_001F7A48(0, 15);
             }
             D_00239480++;
             if (D_00239480 > 60) {
-                OccVecToRotStub((Vec *) D_00247200, &offset);
+                func_001F3990((Vec *) D_00247200, &offset);
                 camera->position.x = offset.x;
                 D_00239480 = 0;
                 camera->position.y = offset.y;
@@ -119,10 +118,10 @@ s32 FieldBattleTransitionTick(void) {
             camera->zoom += 0.08f;
             if (D_00239480 == 15) {
                 func_00222500(0xFFFFFF, 0.0f);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                func_001F7AB0(30, 1.0f);
             }
             if (D_00239480 == 45) {
-                FldMoveCmdGlobalAdd11(0, 15);
+                func_001F7A48(0, 15);
             }
             D_00239480++;
             if (D_00239480 > 60) {
@@ -134,7 +133,7 @@ s32 FieldBattleTransitionTick(void) {
         }
     } else {
         if (D_00239480 == 0) {
-            func_0025FB98();
+            (*(void (**)(void)) 0x1019CC)();
             D_0023947C = 1;
             D_00239480++;
             return 0;
@@ -148,7 +147,7 @@ s32 FieldBattleTransitionTick(void) {
             }
         } else {
             func_00222500(0, 0.0f);
-            FldMoveCmdGlobalAdd12(15, 1.0f);
+            func_001F7AB0(15, 1.0f);
         }
     }
     return 0;

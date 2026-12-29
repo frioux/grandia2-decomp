@@ -1,20 +1,32 @@
 #include "common.h"
 
-extern f32 VuVecDot();
-extern f32 InvSqrt(f32);
+extern f32 FieldVecDot();
+extern f32 FieldInvSqrt(f32);
 
-void func_0021B580(void *arg0) {
+typedef struct {
+    f32 unk0;
+    u8 pad4[0x4];
+    f32 unk8;
+} S21B580_arg0;
+
+void func_0021B580(S21B580_arg0 *arg0) {
     f32 temp_f0;
 
-    temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0);
-    *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
+    temp_f0 = -arg0->unk8;
+    arg0->unk8 = arg0->unk0;
+    arg0->unk0 = temp_f0;
 }
 
-void func_0021B598(void *arg0) {
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+} S21B598_arg0;
+
+void func_0021B598(S21B598_arg0 *arg0) {
     f32 temp_f0;
-    temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
-    *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) * temp_f0);
+    temp_f0 = FieldInvSqrt(FieldVecDot(arg0, arg0));
+    arg0->unk0 = (f32) ((arg0->unk0) * temp_f0);
+    arg0->unk4 = (f32) ((arg0->unk4) * temp_f0);
+    arg0->unk8 = (f32) ((arg0->unk8) * temp_f0);
 }

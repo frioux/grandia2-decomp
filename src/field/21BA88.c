@@ -1,6 +1,4 @@
-/* score 10 - near miss, registers or instruction order differ */
 #include "common.h"
-#include "slots.h"
 
 typedef struct  {
     u32 flags;
@@ -33,16 +31,16 @@ typedef struct  {
 extern S21B808Model *D_00239E58;
 extern S23B040 D_0023B040;
 extern s32 D_0023B058;
-extern void MtxTranslateVec(f32 *);
-extern void MtxRotateVec(f32 *);
+extern void FieldNodeTranslate(f32 *);
+extern void FieldNodeRotate(f32 *);
 extern void func_00216848(S21B808 *, s32, s32, f32, S23B040 *);
-extern void MtxTransformFull(f32 *, f32 *);
+extern void func_002148A8(f32 *, f32 *);
 extern S21B808Part *func_0021C850(S21B808 *, s32);
 extern s32 func_00214B68(f32 *, f32);
 extern f32 func_001DD530(f32 *);
 
 void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
-    float new_var;
+    float new_var; /* matching quirk */
     S21B808Model *model;
     S21B808Part *part;
     s32 index;
@@ -61,32 +59,32 @@ void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
     ((void (*)(s32)) (*((s32 *) 0x100A98)))(0);
     index = obj->part;
     time = obj->time;
-    MtxTranslateVec(obj->from);
-    MtxRotateVec(obj->to);
+    FieldNodeTranslate(obj->from);
+    FieldNodeRotate(obj->to);
     func_00216848(obj, 0, index, time, &D_0023B040);
-    MtxTranslateVec(D_0023B040.from);
-    MtxRotateVec(D_0023B040.to);
+    FieldNodeTranslate(D_0023B040.from);
+    FieldNodeRotate(D_0023B040.to);
     func_00216848(obj, 1, index, time, &D_0023B040);
-    MtxTranslateVec(D_0023B040.from);
+    FieldNodeTranslate(D_0023B040.from);
     index = 2;
-    MtxRotateVec(D_0023B040.to);
+    FieldNodeRotate(D_0023B040.to);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[index] = 0.0f;
     v[3] = 1.0f;
-    MtxTransformFull(v, v);
+    func_002148A8(v, v);
     part = func_0021C850(obj, 1);
     model->position[0] = v[0];
     model->unk18 = D_0023B058 + 0x8000;
     model->position[1] = (v[1] - part->height) - 120.0f;
     model->position[index] = v[index];
-    ((void (*)(void)) (*((s32 *) 0x10087C)))();
-    (*((s32 (**)(void)) njPopMatrixExSlot))();
+    ((void (*)(void)) (*((s32 *) 0x10080C)))();
+    ((s32 (*)(void)) (*((s32 *) 0x10087C)))();
     ((void (*)(s32, f32 *)) (*((s32 *) 0x100A88)))(0, model->position);
     ((void (*)(s32, s32, s32, s32)) (*((s32 *) 0x100920)))(0, model->unk14, model->unk18, model->unk1C);
     half = (obj->size * 0.025f) * 0.5f;
     ((s32 (*)(s32, f32, f32, f32)) (*((s32 *) 0x100938)))(0, half, half, half);
-    (*((s32 (**)(void)) njPopMatrixExSlot))();
+    (*((s32 (**)(void)) 0x10080C))();
     v[0] = 0.0f;
     v[1] = 0.0f;
     new_var = obj->size * 0.025f;
@@ -97,8 +95,6 @@ void func_0021BA88(S21B808 *obj, s32 useGround, f32 radius) {
     model->scale[index] = (model->scale[0] = half);
     if (useGround) {
         f32 ground = func_001DD530(obj->from);
-        if (1) {
-        }
         model->position[1] -= obj->from[1] - ground;
     }
     visible = func_00214B68(model->position, radius);

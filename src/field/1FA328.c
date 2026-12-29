@@ -1,28 +1,34 @@
 #include "common.h"
-#include "slots.h"
-#include "field_pad.h"
 
 s32 func_001FA328(void) {
     return 0;
 }
 
+typedef struct {
+    u8 pad0[8];
+    u32 held;
+    u32 unkC;
+    u32 pressed;
+} Pad;
+
+extern Pad *gFieldPad2;
 extern s8 D_002397FD;
-extern void EvtSystemFlagSet(s32, s32, s32);
-extern s32 func_002075C0(s32, s32, s32);
+extern void ScriptFlagSetBit(s32, s32, s32);
+extern s32 ScriptFlagTestBit(s32, s32, s32);
 
 void func_001FA330(void) {
     if ((gFieldPad2->held & 0x202) == 0x202 && (gFieldPad2->pressed & 8)) {
         if (D_002397FD == 1) {
             D_002397FD = 0;
-            EvtSystemFlagSet(0x19, 7, 0);
-        } else if (func_002075C0(0x19, 6, 1) != 0) {
+            ScriptFlagSetBit(0x19, 7, 0);
+        } else if (ScriptFlagTestBit(0x19, 6, 1) != 0) {
             D_002397FD = ~D_002397FD & 1;
-            EvtSystemFlagSet(0x19, 7, D_002397FD);
+            ScriptFlagSetBit(0x19, 7, D_002397FD);
         }
     }
 }
 
-extern void SndUpdateSlots(void);
+extern void func_0019C3A8(void);
 extern void func_001A8CB0(void);
 extern void FieldDebugMenu(void);
 extern void func_001F7510(void);
@@ -37,7 +43,7 @@ extern void func_001FABC0(void);
 extern void FieldStateBattle(void);
 extern s32 FieldGetState(void);
 extern s32 func_00207778(void);
-extern void func_00207E90(void);
+extern void FieldReadUpdate(void);
 extern void func_00221FF0(void);
 extern void func_00222188(void);
 extern s32 D_00239440;
@@ -45,19 +51,19 @@ extern s32 D_00239440;
 /* One frame of the field: docs/binaries.md. */
 s32 FieldFrameTick(void) {
     s32 state;
-    FieldPad *pad;
+    Pad *pad;
 
-    (*(s32 (**)(void)) sdUpdateSlot)();
+    (*(s32 (**)(void)) 0x102230)();
     func_00222188();
     func_001A8CB0();
     state = FieldGetState();
-    gFieldPad2 = pad = func_0025EAD0(6);
+    gFieldPad2 = pad = (*(Pad *(**)(s32)) 0x101614)(6);
     func_001FA330();
     if (func_001FA328() == 1) {
         func_001F8288();
     }
     if (func_00207778() != 0) {
-        (*(void (**)(s32, char *)) njPrintCSlot)(0xF000A, STR_002445F8);
+        (*(void (**)(s32, char *)) 0x100818)(0xF000A, STR_002445F8);
         return 0;
     }
     if (D_002397FD == 1) {
@@ -94,8 +100,8 @@ s32 FieldFrameTick(void) {
         FieldStateMap1000();
         break;
     }
-    SndUpdateSlots();
+    func_0019C3A8();
     func_00221FF0();
-    func_00207E90();
+    FieldReadUpdate();
     return 0;
 }

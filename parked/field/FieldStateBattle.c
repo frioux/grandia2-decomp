@@ -77,8 +77,8 @@ extern void func_001FF118(void);
 extern void func_001FF168(void);
 extern s32 func_001FF1C0(void);
 extern void FieldSetState(s32);
-extern s32 func_002075C0(s32, s32, s32);
-extern void func_00207618(s32, s32, s32);
+extern s32 ScriptFlagTestBit(s32, s32, s32);
+extern void ScriptFlagsSet(s32, s32, s32);
 extern void func_0020D2D8(void);
 extern void func_0020D320(void);
 extern void func_00213330(void);
@@ -116,7 +116,7 @@ void FieldStateBattle(void) {
         SndSaveAmbientAndStop();
         SndSetVolume(SndGetStreamHandle(), 0, 10);
         D_0023944C = 0;
-        func_00207618(0x1A, 7, 1);
+        ScriptFlagsSet(0x1A, 7, 1);
         func_001FB120();
         func_0025F2C8(&D_002471E8, &D_002471EC);
         func_0021F540();
@@ -136,7 +136,7 @@ void FieldStateBattle(void) {
         D_00239450 = 1;
         D_00239454 = 0;
     case 1:
-        if (D_00239454 == 1 && func_002075C0(0x1F, 5, 0) != 0) {
+        if (D_00239454 == 1 && ScriptFlagTestBit(0x1F, 5, 0) != 0) {
             D_002471FC = SndAlloc(0xF);
             SndPlay(D_002471FC, 0xF);
         }
@@ -214,7 +214,7 @@ void FieldStateBattle(void) {
             FldMoveCmdGlobalAdd12(0x1E, 0.0f);
         }
         func_002220E8();
-        func_00207618(0x1A, 7, 2);
+        ScriptFlagsSet(0x1A, 7, 2);
         D_00239450++;
         break;
     case 4: {
@@ -279,7 +279,7 @@ void FieldStateBattle(void) {
     case 8:
         if (SndAmbientTick() != 0) {
             D_00239450 = 0;
-            func_00207618(0x1A, 7, 0);
+            ScriptFlagsSet(0x1A, 7, 0);
             FieldSetState(2);
         }
         break;

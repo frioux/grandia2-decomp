@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void MtxSinCos(s32, f32 *, f32 *);
-extern f32 InvSqrt(f32);
+extern void func_002147A0(s32, f32 *, f32 *);
+extern f32 FieldInvSqrt(f32);
 
 void func_002327A8(f32 *out, s32 angle, s32 heading) {
     f32 sinA;
@@ -19,11 +19,11 @@ void func_002327A8(f32 *out, s32 angle, s32 heading) {
         out[0] = 0.0f;
         out[2] = 0.0f;
     } else {
-        MtxSinCos(angle, &sinA, &cosA);
-        MtxSinCos(heading, &sinB, &cosB);
+        func_002147A0(angle, &sinA, &cosA);
+        func_002147A0(heading, &sinB, &cosB);
         out[0] = sinB * cosA;
         out[2] = cosB * cosA;
-        len = InvSqrt(out[0] * out[0] + out[2] * out[2]);
+        len = FieldInvSqrt(out[0] * out[0] + out[2] * out[2]);
         out[1] = -(sinA / cosA) / len;
     }
 }
