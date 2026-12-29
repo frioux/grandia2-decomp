@@ -5,7 +5,7 @@
 
 extern void BtlFreeMemory(void);
 
-void func_00114FC8(s32 arg0, s32 arg1) {
+void BtlMovieFreeCallback(s32 arg0, s32 arg1) {
     if (arg1 == -0x17 || arg1 == -0x21) {
         BtlFreeMemory();
     }
@@ -116,17 +116,17 @@ extern s32 btlDebugUnit;
 extern s32 dbgBtlMovieLoopWait;
 extern Movie001151D0 dbgBtlMovieList[];
 extern Screen001151D0 btlMovieView;
-extern char D_00167420[];
-extern char D_00167430[];
-extern char D_00167450[];
-extern char D_00167468[];
-extern char D_00167478[];
-extern char D_00167488[];
-extern char D_00167498[];
-extern char D_001674A8[];
-extern char D_001674B8[];
-extern char D_001674C8[];
-extern char D_001674D8[];
+extern char dbgMoviePageTitleText[];
+extern char dbgMoviePageLine1Text[];
+extern char dbgMoviePageLine2Text[];
+extern char dbgMoviePageDebugUnitText[];
+extern char dbgMoviePageUnk0Text[];
+extern char dbgMoviePageUnk4Text[];
+extern char dbgMoviePageXText[];
+extern char dbgMoviePageYText[];
+extern char dbgMoviePageScaleText[];
+extern char dbgMoviePageWidthText[];
+extern char dbgMoviePageHeightText[];
 extern void BtlMovieInit(void);
 extern void BtlMovieExit(void);
 extern void DbgBtlPrintCursor(s32, s32);
@@ -237,20 +237,20 @@ void DbgBtlMoviePage(void) {
             break;
         }
     }
-    PRINT(0x10007, D_00167420);
+    PRINT(0x10007, dbgMoviePageTitleText);
     DbgBtlPrintCursor(1, btlDebugCursor + 9);
     if (btlMovieReady == 0) {
-        PRINT(0x30009, D_00167430);
+        PRINT(0x30009, dbgMoviePageLine1Text);
     } else {
-        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, D_00167450);
-        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, D_00167468, btlDebugUnit, dbgBtlMovieList[btlDebugUnit].file);
-        PRINT(0x3000B, D_00167478, btlMovieView.unk0);
-        PRINT(0x3000C, D_00167488, btlMovieView.unk4);
-        PRINT(0x3000D, D_00167498, btlMovieView.x);
-        PRINT(0x3000E, D_001674A8, btlMovieView.y);
-        PRINT(0x3000F, D_001674B8, btlMovieView.scale);
-        PRINT(0x30010, D_001674C8, btlMovieView.width);
-        PRINT(0x30011, D_001674D8, btlMovieView.height);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, dbgMoviePageLine2Text);
+        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, dbgMoviePageDebugUnitText, btlDebugUnit, dbgBtlMovieList[btlDebugUnit].file);
+        PRINT(0x3000B, dbgMoviePageUnk0Text, btlMovieView.unk0);
+        PRINT(0x3000C, dbgMoviePageUnk4Text, btlMovieView.unk4);
+        PRINT(0x3000D, dbgMoviePageXText, btlMovieView.x);
+        PRINT(0x3000E, dbgMoviePageYText, btlMovieView.y);
+        PRINT(0x3000F, dbgMoviePageScaleText, btlMovieView.scale);
+        PRINT(0x30010, dbgMoviePageWidthText, btlMovieView.width);
+        PRINT(0x30011, dbgMoviePageHeightText, btlMovieView.height);
     }
     if (btlMoviePlayer != 0) {
         status = btlMoviePlayer->funcs->getStatus(btlMoviePlayer);

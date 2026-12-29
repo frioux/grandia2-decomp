@@ -8,9 +8,7 @@
 
 #pragma oldas
 
-extern s32 ChrModelCountParts(void *);
-
-void MdlPoolClear(void) {
+s32 MdlPoolClear(void) {
     MdlPool *pool = gMdlPool;
     u32 *word;
     u32 *end;
@@ -18,9 +16,9 @@ void MdlPoolClear(void) {
     pool->models->count = 0;
     pool->chrs->count = 0;
     pool->nodes->count = 0;
-    pool->wordTop = pool->wordStart;
-    pool->qwordTop = pool->qwordStart;
-    for (word = (u32 *) pool->qwordStart, end = (u32 *) pool->qwordEnd; word < end;) {
+    pool->words.top = pool->words.start;
+    pool->qwords.top = pool->qwords.start;
+    for (word = pool->qwords.start, end = pool->qwords.end; word < end;) {
         *word++ = 0;
         *word++ = 0;
         *word++ = 0;

@@ -65,8 +65,8 @@ void BtlMod103Move74Proc(s32 a0) {
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x7c);
                 M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-                BtlUnitsSetSpeed(0, 7, 0.0f);
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, 0.0f);
+                BtlUnitsSetFade(a0, 1, 1.0f);
                 M(Block12, a0, 128) = M(Block12, v4, 44);
                 M(s32, a0, 0xa8) = M(s32, v4, 0x38);
                 M(s32, vC, 0xa8) = (((M(s32, v4, 0x38)) + 0x8000) & 0xffff);
@@ -106,7 +106,7 @@ void BtlMod103Move74Proc(s32 a0) {
                     M(s32, a0, 0x108) = 0;
                 }
                 if (((M(s32, a0, 0x4c) >= 224) && (M(s32, a0, 0x4c) < 0x101))) {
-                    BtlUnitsSetSpeed(a0, 2, (((f32)((M(s32, a0, 0x4c)) - 224)) / 32.0f));
+                    BtlUnitsSetFade(a0, 2, (((f32)((M(s32, a0, 0x4c)) - 224)) / 32.0f));
                 }
             }
             if (0.0f < M(f32, a0, 0x40)) {
@@ -192,13 +192,13 @@ void BtlMod103Move74Proc(s32 a0) {
             if (M(f32, v4, 0x40) <= 0.0f) {
                 M(s32, v4, 0x40) = 0;
             }
-            BtlUnitsSetSpeed(0, 7, (1.0f - M(f32, v4, 0x40)));
-            BtlUnitsSetSpeed(a0, 3, 1.0f);
+            BtlUnitsSetFade(0, 7, (1.0f - M(f32, v4, 0x40)));
+            BtlUnitsSetFade(a0, 3, 1.0f);
         }
         break;
     case 3:
         if (M(s32, a0, 0x4c) >= 9) {
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             EnvLightFree(M(s32, v4, 0x3c));
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
                 BtlFindOpenSpots(((u8 *)v10), 1);

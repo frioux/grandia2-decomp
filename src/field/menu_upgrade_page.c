@@ -51,7 +51,7 @@ extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawWindow(MenuWindow *window, s32 style);
 extern void MenuDrawWindowDivider(MenuWindow *window, s32 style);
 extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
-extern UpgradePageWindows D_002406D0;
+extern UpgradePageWindows gMenuUpgradeDrawWindowPlaces;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMemberStates[];
 extern u32 gMenuRedrawFlags;
@@ -172,7 +172,7 @@ void MenuUpgradeDrawTitle(void) {
 /* the page that raises skill and magic levels */
 void MenuUpgradeDrawPage(void) {
     NJS_SPRITE sprite;
-    UpgradePageWindows windows = D_002406D0;
+    UpgradePageWindows windows = gMenuUpgradeDrawWindowPlaces;
     Place place;
     SaveMember *member = gMembers;
     ItemRecord *items = gItemTable;

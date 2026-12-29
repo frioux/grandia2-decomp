@@ -37,7 +37,7 @@ s32 ChrTenantMoveToward(TenantChr *c, f32 *tgt, s32 n, s32 k) {
     d.y = 0.0f;
     d.z = tgt[2] - pos[2];
     d.w = 0.0f;
-    if (c->flags & 0x2000) {
+    if (c->flags & TENANT_FLY_MOVE) {
         sq = VuVecDot(&d, &d);
         inv = InvSqrt(sq);
         len = sqrtf(sq);
@@ -77,7 +77,7 @@ s32 ChrTenantMoveToward(TenantChr *c, f32 *tgt, s32 n, s32 k) {
             return 1;
         }
         c->vel[0] = d.x;
-        if (c->flags & 4) {
+        if (c->flags & TENANT_GROUND) {
             c->vel[1] = 0.0f;
         } else {
             c->vel[1] = d.y;
@@ -88,7 +88,7 @@ s32 ChrTenantMoveToward(TenantChr *c, f32 *tgt, s32 n, s32 k) {
     sq = VuVecDot(&d, &d);
     inv = InvSqrt(sq);
     len = sqrtf(sq);
-    if (!(c->flags & 4)) {
+    if (!(c->flags & TENANT_GROUND)) {
         d.y = tgt[1] - pos[1];
     }
     if (n < len) {
@@ -96,7 +96,7 @@ s32 ChrTenantMoveToward(TenantChr *c, f32 *tgt, s32 n, s32 k) {
         c->vel[0] = d.x * s * k;
         c->vel[1] = d.y * s * k;
         c->vel[2] = d.z * s * k;
-        if (c->flags & 4) {
+        if (c->flags & TENANT_GROUND) {
             if (__builtin_fabsf(d.x) < 0.5f && __builtin_fabsf(d.z) < 0.5f) {
                 c->speed = len;
                 c->vel[0] = 0.0f;
@@ -152,9 +152,9 @@ s32 ChrTenantFindAreaPoint(TenantChr *o, f32 *out, s8 far) {
     for (i = 0; i < 6; i++) {
         f32 dx, dy, dz, dist;
 
-        v[0] = o->places[0]->p[i].x;
-        v[1] = o->places[0]->p[i].y;
-        v[2] = o->places[0]->p[i].z;
+        v[0] = o->areas[0]->points[i][0];
+        v[1] = o->areas[0]->points[i][1];
+        v[2] = o->areas[0]->points[i][2];
         if (v[0] == 0.0f && v[1] == 0.0f && v[2] == 0.0f) {
             continue;
         }
@@ -173,9 +173,9 @@ s32 ChrTenantFindAreaPoint(TenantChr *o, f32 *out, s8 far) {
         }
     }
     if (found != -1) {
-        out[0] = o->places[0]->p[found].x;
-        out[1] = o->places[0]->p[found].y;
-        out[2] = o->places[0]->p[found].z;
+        out[0] = o->areas[0]->points[found][0];
+        out[1] = o->areas[0]->points[found][1];
+        out[2] = o->areas[0]->points[found][2];
         return found + 1;
     }
     ChrTenantAreaGetPoint(o, 0, out);
@@ -236,7 +236,7 @@ s32 ChrTalkApproach(f32 *to) {
 
 /* Walks the leader up to the tenant. */
 s32 ChrTalkApproachTenant(TenantChr *c) {
-    s32 room[4]; /* the frame has room for them */
+    s32 room[4]; /* matching quirk: the frame has room for them */
 
     return ChrTalkApproach(c->model->pos);
 }

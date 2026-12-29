@@ -86,10 +86,10 @@ void EvtSystemFlagSet(s32, s32, s32);
 void GuestFlyOffStep(f32 *, Model *, s32);
 s32 FieldCamGetZoomMode(void);
 u8 *PartyGetState(void);
-void func_00212DC8(s32, s32);
+void CamLockSet(s32, s32);
 void FldInputLockSet(s32, s32);
 f32 InvSqrt(f32);
-Light *func_00212DB8(void);
+Light *CamGet(void);
 extern u8 gFieldMenuOpen;
 
 /* Takes a free slot of the pool and gives the command the next id. */
@@ -193,7 +193,7 @@ static inline s32 delta(u8 to, u8 from) {
 }
 
 /* One frame of changing the light's colour or strength over some frames. */
-void FldMoveCmdUpdateGlobal1(Task *o) {
+void FldMoveCmdUpdateFade(Task *o) {
     Fade *d = &o->fade;
     Color cur;
     f32 level;
@@ -235,7 +235,7 @@ void FldMoveCmdUpdateGlobal1(Task *o) {
 }
 
 /* One frame of a script's effect on the party. */
-void FldMoveCmdUpdateGlobal2(FldMoveCmd *o) {
+void FldMoveCmdUpdateParty(FldMoveCmd *o) {
     f32 v[2];
     s32 i, n;
     Chr *c, *h;
@@ -302,7 +302,7 @@ void FldMoveCmdUpdateGlobal2(FldMoveCmd *o) {
                     gFldMoveCmdGatherX = x;
                     gFldMoveCmdGatherY = y;
                     gFldMoveCmdGatherZ = z;
-                    func_00212DC8(0, 1);
+                    CamLockSet(0, 1);
                     c = PartyGetMemberById(9);
                     c->flags &= ~1;
                     o->flags |= 0x10;
@@ -348,7 +348,7 @@ void FldMoveCmdUpdateGlobal2(FldMoveCmd *o) {
 }
 
 /* One frame of moving the light towards a place, or of pulsing its colour. */
-void FldMoveCmdUpdateGlobal3(FldMoveCmd *cmd) {
+void FldMoveCmdUpdateLight(FldMoveCmd *cmd) {
     Light *l;
     f32 x, y, z;
 
@@ -357,7 +357,7 @@ void FldMoveCmdUpdateGlobal3(FldMoveCmd *cmd) {
         FldMoveCmdMove *m;
         f32 len2, inv, speed;
 
-        l = func_00212DB8();
+        l = CamGet();
         m = &cmd->u.move;
         if (cmd->state == 0) {
             cmd->state++;
@@ -386,7 +386,7 @@ void FldMoveCmdUpdateGlobal3(FldMoveCmd *cmd) {
         FldMoveCmdMove *m = &cmd->u.move;
         f32 a;
 
-        l = func_00212DB8();
+        l = CamGet();
         if (cmd->state == 0) {
             cmd->state++;
         }
@@ -414,7 +414,7 @@ void FldMoveCmdUpdateGlobal3(FldMoveCmd *cmd) {
 }
 
 /* One frame of fading a part's colour in, or of making it glow. */
-void FldMoveCmdUpdateGlobal4(FldMoveCmd *cmd) {
+void FldMoveCmdUpdateModel(FldMoveCmd *cmd) {
     FldMoveCmdFade *f;
     Part *p;
     s32 color;
@@ -480,21 +480,21 @@ void FldMoveCmdGlobalUpdate(void) {
     for (cmd = fldMoveCmdGlobalList; cmd != NULL; cmd = cmd->next) {
         switch (cmd->kind) {
         case 1:
-            FldMoveCmdUpdateGlobal1(cmd);
+            FldMoveCmdUpdateFade(cmd);
             break;
         case 2:
             if (gFieldMenuOpen == 0) {
-                FldMoveCmdUpdateGlobal2(cmd);
+                FldMoveCmdUpdateParty(cmd);
             }
             break;
         case 3:
             if (gFieldMenuOpen == 0) {
-                FldMoveCmdUpdateGlobal3(cmd);
+                FldMoveCmdUpdateLight(cmd);
             }
             break;
         case 4:
             if (gFieldMenuOpen == 0) {
-                FldMoveCmdUpdateGlobal4(cmd);
+                FldMoveCmdUpdateModel(cmd);
             }
             break;
         }
@@ -650,7 +650,7 @@ s16 FldObjMoveVelocityDirect(FldMoveCmdOwner *owner, f32 *v, s32 flags, f32 spee
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd11(s32 a, s32 c) {
+s16 FldMoveCmdFadeColor(s32 a, s32 c) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->u.i.a = a;
@@ -664,7 +664,7 @@ s16 FldMoveCmdGlobalAdd11(s32 a, s32 c) {
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd12(s32 c, f32 b) {
+s16 FldMoveCmdFadeLevel(s32 c, f32 b) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->u.f.b = b;
@@ -678,7 +678,7 @@ s16 FldMoveCmdGlobalAdd12(s32 c, f32 b) {
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd21(s32 a) {
+s16 FldMoveCmdGuestFlyOff(s32 a) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->u.i.a = a;
@@ -690,7 +690,7 @@ s16 FldMoveCmdGlobalAdd21(s32 a) {
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd22(s32 b, s32 a) {
+s16 FldMoveCmdHoldMember(s32 b, s32 a) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->u.i.a = a;
@@ -703,7 +703,7 @@ s16 FldMoveCmdGlobalAdd22(s32 b, s32 a) {
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd23(void) {
+s16 FldMoveCmdGatherParty(void) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->state = 0;
@@ -715,7 +715,7 @@ s16 FldMoveCmdGlobalAdd23(void) {
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd31(f32 *v, f32 speed) {
+s16 FldMoveCmdLightMove(f32 *v, f32 speed) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->kind = 3;
@@ -731,7 +731,7 @@ s16 FldMoveCmdGlobalAdd31(f32 *v, f32 speed) {
 }
 
 /* A zero vector cancels the commands of this kind instead. */
-s16 FldMoveCmdGlobalAdd32(f32 *v, f32 speed, f32 speed2) {
+s16 FldMoveCmdLightPulse(f32 *v, f32 speed, f32 speed2) {
     FldMoveCmd *cmd;
     FldMoveCmdMove *p;
 
@@ -755,7 +755,7 @@ s16 FldMoveCmdGlobalAdd32(f32 *v, f32 speed, f32 speed2) {
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd41(s32 a, s32 b, s32 e, f32 c, f32 d) {
+s16 FldMoveCmdModelFade(s32 a, s32 b, s32 e, f32 c, f32 d) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
     FldMoveCmdK4 *p;
 
@@ -773,7 +773,7 @@ s16 FldMoveCmdGlobalAdd41(s32 a, s32 b, s32 e, f32 c, f32 d) {
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd42(s32 a, s32 b, s32 e, f32 c, f32 d) {
+s16 FldMoveCmdModelGlow(s32 a, s32 b, s32 e, f32 c, f32 d) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
     FldMoveCmdK4 *p;
 
@@ -791,7 +791,7 @@ s16 FldMoveCmdGlobalAdd42(s32 a, s32 b, s32 e, f32 c, f32 d) {
     return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd24(void) {
+s16 FldMoveCmdHoldInputDark(void) {
     FldMoveCmd *cmd = FldMoveCmdAlloc();
 
     cmd->state = 0;

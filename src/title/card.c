@@ -67,7 +67,7 @@ s32 CardLoadFile(s32 port, s32 name, s32 buffer) {
 void CardSaveFile(s32 port, s32 name, s32 data, s32 size) {
     CardDate stamp;
     CardDate copy;
-    (*((void (**)(CardDate *)) syRtcGetDateSlot))(&stamp);
+    syRtcGetDate(&stamp);
     copy.month = stamp.month;
     copy.day = stamp.day;
     copy.hour = stamp.hour;

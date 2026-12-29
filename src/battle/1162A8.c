@@ -16,9 +16,9 @@ typedef struct {
 } Quad001162A8;
 extern Shatter001162A8 btlScreenFxKind;
 extern u8 btlScreenFxTexList[];
-extern void BtlKeyListAlloc8(Quad001162A8 *, s32);
+extern void Point2ColTexAlloc(Quad001162A8 *, s32);
 extern void BtlDrawTriangle2D(Quad001162A8 *, f32, s32, u32);
-extern void BtlKeyListFree8(Quad001162A8 *);
+extern void Point2ColTexFree(Quad001162A8 *);
 
 /* The screen effect that slides the two halves of the last picture apart, and fades them. */
 void FrameEffectSlideDraw(void) {
@@ -41,7 +41,7 @@ void FrameEffectSlideDraw(void) {
         state->dy = 0.0f;
         state->state++;
     case 1:
-        BtlKeyListAlloc8(&quad, 4);
+        Point2ColTexAlloc(&quad, 4);
         p = (f32 *) quad.position;
         p[0] = 0.0f;
         p[1] = 0.0f;
@@ -63,7 +63,7 @@ void FrameEffectSlideDraw(void) {
             ((u32 *) quad.color)[i] = 0xFFFFFFFF;
         }
         BtlDrawTriangle2D(&quad, -3.0f, 2, 0x80000022);
-        BtlKeyListFree8(&quad);
+        Point2ColTexFree(&quad);
         state->frame = 0;
         state->state++;
         break;
@@ -72,7 +72,7 @@ void FrameEffectSlideDraw(void) {
         state->dy += state->frame * 0.25f;
         (*(void (**)(void *)) njSetTextureSlot)(btlScreenFxTexList);
         njSetTextureNum(0);
-        BtlKeyListAlloc8(&wide, 5);
+        Point2ColTexAlloc(&wide, 5);
         for (i = 0; i < 5; i++) {
             ((u32 *) wide.color)[i] = ~(state->frame << 26);
         }
@@ -132,7 +132,7 @@ void FrameEffectSlideDraw(void) {
         ((Uv001162A8 *) wide.uv)[4].s.u = 160;
         ((Uv001162A8 *) wide.uv)[4].s.v = 240;
         BtlDrawTriangle2D(&wide, -3.0f, 3, 0x80000062);
-        BtlKeyListFree8(&wide);
+        Point2ColTexFree(&wide);
         if ((++state->frame) >= 0x40) {
             state->state = 0;
         }

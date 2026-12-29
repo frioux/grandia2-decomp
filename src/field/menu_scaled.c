@@ -81,7 +81,7 @@ extern s32 gMenuPackRead;
 extern ChunkList *gMenuPackChunks;
 extern void *gMenuPackData;
 extern s32 gFieldWorkBuffer;
-extern MenuWindow D_002378C8[];
+extern MenuWindow gMenuWindowSlots[];
 
 void MenuDrawNumberEx(NJS_SPRITE *sprite, MenuNumber *number);
 
@@ -490,7 +490,7 @@ void PlayTimeSessionSeconds(void) {
 
 /* marks the four windows unused */
 static inline void ClearWindows(void) {
-    MenuWindow *window = D_002378C8;
+    MenuWindow *window = gMenuWindowSlots;
     s32 i;
 
     for (i = 0; i < 4; i++, window++) {

@@ -56,14 +56,6 @@ typedef struct {
 } NewMember;
 
 typedef struct {
-    s32 refs;
-    FieldActorModel *model;
-    s32 motion;
-    u8 matrix[1];
-    u8 unkD[0x3];
-} PartTex;
-
-typedef struct {
     u8 unk0[0x8];
     s32 loaded;
     u8 unkC[0xC];
@@ -80,15 +72,10 @@ typedef struct {
 } MapFloor;
 
 void MtxPushMatrix(s32 matrix);
-extern Motion *ChrModelGetMotion(Animated *, s16);
 extern s32 D_00238A6C;
 extern s32 gPartyFootstepSound;
-extern PartyState gParty;
 extern s16 gPartyCount;
-extern PartyState *gPartyStatePtr;
-extern FieldActor *PartyGetMemberById(s32 id);
-extern s32 FldPointLightFindById(s32 kind);
-extern FieldLight *FldPointLightAdd(s32 kind);
+extern Party *gPartyStatePtr;
 extern void FldPointLightAttachPart(FieldLight *node, FieldActorModel *model, s32 arg2);
 extern s32 ScriptFlagTestBit(s32 index, s32 bit, s32 value);
 extern void ChrMotUpdate(void *model);
@@ -99,16 +86,11 @@ extern u8 gFieldInvViewMatrix[];
 extern f32 gPartyAttachOffset[4];
 extern s32 gPartyMotionNodePos[];
 extern s32 ScriptFlagsGet(s32 arg0, s32 arg1);
-extern s32 ChrModelGetPartByIndex(FieldActorModel *model, s32 arg1);
-extern PartTex *PartTexFind(s32 motion);
-extern PartTex *PartTexFindFree(void);
 extern void ChrModelDraw(FieldActorModel *model);
 extern void ShadowDrawModelOnGround(FieldActorModel *model, s32 arg1, f32 arg2);
 extern s32 MtxLoad(void *matrix);
-extern void ChrModelGetPartXform(FieldActorModel *model, s32 arg1, s32 frame, f32 *out, f32 time);
 extern void MdlPoolSelect(u8 *arg0);
 extern s32 MdlPoolResetData(void);
-extern s32 TexListCreate(s32 data);
 extern f32 gPartyLeaderPosition[3];
 extern s32 gEvtAreaStepSoundPriority;
 extern s32 gEvtAreaStepSound;
@@ -131,11 +113,11 @@ extern f32 gChrLadderMotionPos[];
 extern s8 gLadderDownStartFrames[];
 extern s8 gLadderUpStartFrames[];
 extern s32 gLadderDirection;
-extern ChrTrail *D_00239884;
+extern ChrTrail *gPartyTrail;
 extern f32 gMemberPartPosition[];
 extern void FldObjMoveToDirect(FieldActor *m, void *to, s32 flags, f32 time);
 extern void FldObjMoveVelocityDirect(FieldActor *m, void *to, s32 flags, f32 time);
-extern void FldMoveCmdGlobalAdd31(NJS_VECTOR *position, f32 time);
+extern void FldMoveCmdLightMove(NJS_VECTOR *position, f32 time);
 extern f32 ChrModelMotionLastFrame(FieldActorModel *model, s32 motion);
 extern s32 ChrMotIsEnd(FieldActorModel *model);
 extern f32 fldMoveJumpVelX;
@@ -158,7 +140,7 @@ void LightSetColorParty(FieldLight *light, f32 x, f32 y, f32 z) {
 }
 
 /* empty */
-void func_001CA250(void) {
+void LightStubParty(void) {
 }
 
 void LightSetDirectionParty(FieldLight *light, f32 *v) {
@@ -774,7 +756,7 @@ void PartyFootstepSetSound(s32 arg0) {
 }
 
 /* the walking party's state */
-PartyState *PartyGetState(void) {
+Party *PartyGetState(void) {
     return &gParty;
 }
 
@@ -913,7 +895,7 @@ void PartyModelsSetup(void) {
 }
 
 /* the per-frame motion update of the members and the two guests */
-void PartyCalcPass(PartyState *list) {
+void PartyCalcPass(Party *list) {
     s32 n = list->count;
     s32 i;
 
@@ -929,12 +911,12 @@ void PartyCalcPass(PartyState *list) {
 }
 
 /* draws the members and shadows, and the two guests beside the leader */
-void PartyDrawPass(PartyState *args) {
+void PartyDrawPass(Party *args) {
     s32 count = args->count;
     PartTex *share;
     FieldActor *lead;
     FieldActor *o;
-    s32 motion;
+    FieldNode *motion;
     s32 has;
     s32 loaded;
     s32 i;
@@ -955,9 +937,9 @@ void PartyDrawPass(PartyState *args) {
         share = PartTexFind(motion);
         if (share == 0) {
             share = PartTexFindFree();
-            share->model = lead->model;
-            share->motion = motion;
-            share->refs++;
+            share->owner = lead->model;
+            share->part = motion;
+            share->uses++;
         }
     }
     loaded = ScriptFlagTestBit(0x19, 0, 1) != 0;
@@ -1013,9 +995,9 @@ void PartyDrawPass(PartyState *args) {
             VecCopyDirPartyModel(m->pos, v);
             frame = lead->model->motion;
             time = lead->model->frame;
-            ChrModelGetPartXform(lead->model, 0, frame, gPartyMotionNodePos, time);
+            ChrModelGetPartXform(lead->model, 0, frame, time, (NodePose *) gPartyMotionNodePos);
             height = gPartyMotionNodePos[4];
-            ChrModelGetPartXform(lead->model, 1, frame, gPartyMotionNodePos, time);
+            ChrModelGetPartXform(lead->model, 1, frame, time, (NodePose *) gPartyMotionNodePos);
             m->ang[1] = lead->model->ang[1] + (height + gPartyMotionNodePos[4]);
             ((s32 (*)(void)) (*((s32 *) 0x10080C)))();
         }
@@ -1026,8 +1008,8 @@ void PartyDrawPass(PartyState *args) {
         if (o->model->texList == 0) {
             MdlPoolSelect(gFieldPartyExtraModelPools);
             MdlPoolResetData();
-            work = o->model->work;
-            work->loaded = TexListCreate(work->data);
+            work = o->model->source;
+            work->loaded = TexListCreate((TexIds *) work->data);
             o->model->texList = work->loaded;
         }
         if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
@@ -1059,7 +1041,7 @@ f32 PartyDistXZ(ChrTrail *trail, s32 back, f32 *pos) {
 
 /* Walks the party for a frame. The leader goes where the pad says and leaves a
  * trail, and the others follow it at a distance, each `spacing` behind the one before. */
-void PartyUpdate(PartyState *party) {
+void PartyUpdate(Party *party) {
     s32 count;
     s32 state;
     s32 moving = 0;
@@ -1688,10 +1670,10 @@ void PartyPadMove(FieldPad *pad, FieldCamera *cam) {
             speed = 30.0f;
         }
     }
-    if (*(u32 *)&pad->unk1C != 0) { /* both axes of the stick at once */
+    if (*(u32 *)&pad->stickX != 0) { /* both axes of the stick at once */
         still = 0;
-        x = pad->unk1C;
-        y = pad->turn;
+        x = pad->stickX;
+        y = pad->stickY;
         speed = sqrtf(x * x + y * y);
         if (0.1f < speed) {
             x /= speed;
@@ -1725,7 +1707,7 @@ void PartyPadMove(FieldPad *pad, FieldCamera *cam) {
         }
     }
     o = PartyMemberGet(0);
-    if (gParty.unk0 == 1) {
+    if (gParty.stopped == 1) {
         still = 1;
     }
     if (o->status == 4) {
@@ -1850,11 +1832,11 @@ void ChrLadderMotionDelta(FieldActorModel *model, s32 from, f32 fromFrame, f32 t
     f32 dy;
     f32 dz;
 
-    ChrModelGetPartXform(model, 1, from, p, fromFrame);
+    ChrModelGetPartXform(model, 1, from, fromFrame, (NodePose *) p);
     x = p[0];
     y = p[1];
     z = p[2];
-    ChrModelGetPartXform(model, 1, to, p, toFrame);
+    ChrModelGetPartXform(model, 1, to, toFrame, (NodePose *) p);
     dx = p[0] - x;
     dz = p[2] - z;
     dy = p[1] - y;
@@ -1926,7 +1908,7 @@ void PartyMemberUpdateModel(FieldActor *m, s32 order) {
             s = -sinf(angle);
             c = -cosf(angle);
             if (gLadderDirection == 0) {
-                ChrModelGetPartXform(m->model, 1, 8, gMemberPartPosition, 0.0f);
+                ChrModelGetPartXform(m->model, 1, 8, 0.0f, (NodePose *) gMemberPartPosition);
                 which = 1;
                 z = gMemberPartPosition[2];
                 angle = z - 40.0f;
@@ -1971,7 +1953,7 @@ void PartyMemberUpdateModel(FieldActor *m, s32 order) {
                     at.y = model->pos[1] + 180.0f;
                     at.z = model->pos[2];
                     CamLockSet(0, 1);
-                    FldMoveCmdGlobalAdd31(&at, 5.0f);
+                    FldMoveCmdLightMove(&at, 5.0f);
                 }
             } else {
                 ObjSetMotionNumberPartyModel(model, 5);
@@ -2029,7 +2011,7 @@ void PartyMemberUpdateModel(FieldActor *m, s32 order) {
                     at.y += model->pos[1] + 180.0f;
                     at.z += model->pos[2];
                     CamLockSet(0, 1);
-                    FldMoveCmdGlobalAdd31(&at, 5.0f);
+                    FldMoveCmdLightMove(&at, 5.0f);
                 }
                 break;
             }
@@ -2085,7 +2067,7 @@ void PartyMemberUpdateModel(FieldActor *m, s32 order) {
                 FldObjMoveVelocityDirect(m, &at, 0, 20.0f);
             } else {
                 m->attr |= 0x484;
-                to = ChrTrailGet(D_00239884, order * 5);
+                to = ChrTrailGet(gPartyTrail, order * 5);
                 ObjSetMotionPartyModel(m->model, 2, 0.0f);
                 FldObjMoveToDirect(m, to, 0, 10.0f);
             }

@@ -31,8 +31,8 @@ void FxMod159Update(s32 a0) {
         func_015900A8(a0, v4);
         if (!(M(s32, v4, 0x8) || (M(s32, a0, 0xc) < 97))) {
             CameraStart(0, 0, M(s32, a0, 0x18), BtlMod159CameraShot2);
-            BtlUnitsSetSpeed(v8, 7, 0.0f);
-            BtlUnitsSetSpeed(v8, 1, 1.0f);
+            BtlUnitsSetFade(v8, 7, 0.0f);
+            BtlUnitsSetFade(v8, 1, 1.0f);
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
             M(s32, v4, 0xc) = 1;
@@ -71,8 +71,8 @@ void FxMod159Update(s32 a0) {
             M(f32, *(s32 *)btlCamMotionPtr, 0x10) = M(f32, v4, 0x14);
             M(f32, *(s32 *)btlCamMotionPtr, 0x18) = M(f32, v4, 0x1c);
             M(s32, *(s32 *)btlCamMotionPtr, 0x28) = func_01591690(M(f32, v4, 0x14), M(f32, v4, 0x1c));
-            BtlUnitsSetSpeed(v8, 7, 0.0f);
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 7, 0.0f);
+            BtlUnitsSetFade(v8, 2, 1.0f);
             UnitEffectSetState(*(s32 *)v8, 5);
             ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
@@ -96,7 +96,7 @@ void FxMod159Update(s32 a0) {
         break;
     case 8:
         if (M(s32, a0, 0xc) == 2) {
-            BtlUnitsSetSpeed(v8, 7, 0.0f);
+            BtlUnitsSetFade(v8, 7, 0.0f);
             CameraStart(1, 0, 0, 0);
             M(s32, a0, 0x8)++;
         }
@@ -107,7 +107,7 @@ void FxMod159Update(s32 a0) {
             IpGaugeSetShown(1);
             M(s32, v4, 0xc) = -1;
             BtlMovieExit();
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 2, 1.0f);
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             BtlUnitHitAreaTargets(v8, 0);
@@ -119,8 +119,8 @@ void FxMod159Update(s32 a0) {
         break;
     case 10:
         if (!((M(s32, a0, 0xc) < 97) || !(M(s32, a0, 0xc) < 129))) {
-            BtlUnitsSetSpeed(v8, 7, (((f32)((M(s32, a0, 0xc)) - 96)) / 32.0f));
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 7, (((f32)((M(s32, a0, 0xc)) - 96)) / 32.0f));
+            BtlUnitsSetFade(v8, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 129) {
             *(s32 *)a0 = 0;

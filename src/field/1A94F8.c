@@ -8,14 +8,14 @@
 #include "field_stream.h"
 
 extern s32 gMenuCardStep;
-extern s32 D_002372A4;
+extern s32 gMenuCardPort;
 extern s32 gMenuCardSaveEmpty;
 extern s32 gMenuCardMessageTimer;
 extern s32 gMenuCardMessage;
-extern s32 D_002372B4;
+extern s32 gMenuCardMessageDelay;
 extern u8 gMenuCardGaugeState;
 extern s32 gMenuCardText[];
-extern s32 D_0023875C;
+extern s32 gMenuCardTimeoutText;
 extern u8 gMenuTextTexList[];
 extern u16 gMenuPage;
 extern s8 gDebugEnabled;
@@ -54,7 +54,7 @@ void MenuCardPageUpdate(void) {
     s32 port;
     s32 row;
     s32 lines;
-    CardEntry *entry;
+    CardSummary *entry;
     FieldStream *info;
 
     port = gMenuState.card.port;
@@ -67,12 +67,12 @@ void MenuCardPageUpdate(void) {
     lines = (gMenuPage & 0xF) ? 2 : 6;
     entry = gMenuSaveList;
     answer = gMenuState.card.answer;
-    D_002372A4 = port;
+    gMenuCardPort = port;
     row = gMenuState.card.row;
     info = McGetWork(port);
     if (gMenuCardWaitFrames >= 0xA8C) {
         SaveStatusDraw(3);
-        TextDrawSjisProportional(D_0023875C, gMenuTextTexList, 6, 0x200);
+        TextDrawSjisProportional(gMenuCardTimeoutText, gMenuTextTexList, 6, 0x200);
         entry->state = 3;
         gMenuCardStep = 5;
         gMenuCardWaitFrames = 0;
@@ -167,17 +167,17 @@ void MenuCardPageUpdate(void) {
                     if (gMenuCardMessage > 0) {
                         SaveMessageDraw(gMenuCardMessage);
                         gMenuCardMessage = 0;
-                        D_002372B4 = 0x3C;
+                        gMenuCardMessageDelay = 0x3C;
                     } else {
                         SaveMessageDraw(0);
                     }
                     (*((void (**)(void *, s32, s32)) memsetSlot))(gMenuSaveList, 0,
-                                                                  count * sizeof(CardEntry));
+                                                                  count * sizeof(CardSummary));
                 }
-                if (D_002372B4 != 0) {
-                    D_002372B4--;
+                if (gMenuCardMessageDelay != 0) {
+                    gMenuCardMessageDelay--;
                 }
-                if ((count >= gMenuCardReadIndex) || (D_002372B4 != 0)) {
+                if ((count >= gMenuCardReadIndex) || (gMenuCardMessageDelay != 0)) {
                     if (McGetOperation() == 6) {
                         if (gMenuCardReadIndex != 0) {
                             entry += gMenuCardReadIndex - 1;
@@ -343,7 +343,7 @@ void MenuCardPageUpdate(void) {
                 if (port >= 2) {
                     port = 0;
                 }
-                D_002372A4 = port;
+                gMenuCardPort = port;
                 if (gFieldPad->pressed & (PAD_TRIGGER_R | PAD_TRIGGER_L)) {
                     MsgPlaySound(1);
                     SaveCardSwitchOut(oldPort);
@@ -427,7 +427,7 @@ void MenuCardPageUpdate(void) {
                 if (port >= 2) {
                     port = 0;
                 }
-                D_002372A4 = port;
+                gMenuCardPort = port;
                 if (gFieldPad->pressed & (PAD_TRIGGER_R | PAD_TRIGGER_L)) {
                     MsgPlaySound(1);
                     SaveCardSwitchOut(oldPort);

@@ -4,6 +4,7 @@
 #define FIELD_CAMERA_H
 
 #include "common.h"
+#include "field_pad.h"
 
 typedef struct {
     u16 flags;          /* bit 0: the pad does not turn it */
@@ -58,18 +59,6 @@ typedef struct {
 #define CAM_SCR_SAVESTART 0x7FFFFFFB    /* as saved when the script began */
 #define CAM_SCR_SAVEMAP 0x7FFFFFFA      /* as saved on entering the room */
 
-/* the parts of a controller's state (gFieldPad) the camera reads */
-typedef struct {
-    u8 pad0[8];
-    u32 held;
-    u32 unkC;
-    u8 pad10[8];
-    u16 pressureL;      /* how hard the two shoulder buttons are pressed */
-    u16 pressureR;
-    s16 stickX;         /* the right stick */
-    s16 stickY;
-} CamPad;
-
 #define CAM_PAD_STICK 0x200             /* in held, the stick has moved */
 
 /* the camera, and the two saved copies CamScrSaveCamera makes */
@@ -97,11 +86,11 @@ extern void CamScrPersInterpStart(CamScrInterp *interp, CamScrInterpCmd *cmd, Fi
 extern void CamScrLengthInterpStart(CamScrInterp *interp, CamScrInterpCmd *cmd, FieldCamera *camera);
 extern f32 CamScrInterpStep(CamScrInterp *interp);
 extern void CamLockSet(s32 bit, s32 on);
-extern void CamPadTurn(CamPad *pad, FieldCamera *camera);
-extern void CamPadTilt(CamPad *pad, FieldCamera *camera);
-extern void CamPadZoom(CamPad *pad, FieldCamera *camera);
+extern void CamPadTurn(FieldPad *pad, FieldCamera *camera);
+extern void CamPadTilt(FieldPad *pad, FieldCamera *camera);
+extern void CamPadZoom(FieldPad *pad, FieldCamera *camera);
 extern void CamPadTurnReset(void);
-extern void CamTiltStep(CamPad *pad, FieldCamera *camera);
+extern void CamTiltStep(FieldPad *pad, FieldCamera *camera);
 extern void CamZoomStep(FieldCamera *camera);
 extern s32 CamTiltModeGet(void);
 extern void CamTiltModeSet(void);

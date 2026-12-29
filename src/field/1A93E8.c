@@ -6,7 +6,7 @@ void SaveRowTextDraw(s32 id, s32 slot);
 
 /* draws the six rows of the save list that are on screen */
 void MenuCardRowsDraw(void) {
-    CardEntry *entry;
+    CardSummary *entry;
     s32 slot;
     s32 i;
 

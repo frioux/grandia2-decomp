@@ -26,9 +26,9 @@ typedef struct {
 
 extern Ripple001160E8 btlScreenFxKind;
 extern u8 btlScreenFxTexList[];
-extern void BtlKeyListAlloc8(Strip001160E8 *, s32);
+extern void Point2ColTexAlloc(Strip001160E8 *, s32);
 extern void BtlDrawTriangle2D(Strip001160E8 *, f32, s32, u32);
-extern void BtlKeyListFree8(Strip001160E8 *);
+extern void Point2ColTexFree(Strip001160E8 *);
 
 /* Draws the screen as a waving strip of seventeen rows. */
 void BtlScreenFxDrawWave(void) {
@@ -46,7 +46,7 @@ void BtlScreenFxDrawWave(void) {
     (*(void (**)(void *))njSetTextureSlot)(btlScreenFxTexList);
     njSetTextureNum(0);
     njRenderTextureNum(0);
-    BtlKeyListAlloc8(&strip, 0x22);
+    Point2ColTexAlloc(&strip, 0x22);
     for (i = 0; i < 17; i++) {
         ((Point001160E8 *)strip.point)[i].x = 0.0f;
         ((Point001160E8 *)strip.point)[i].z = 640.0f;
@@ -62,5 +62,5 @@ void BtlScreenFxDrawWave(void) {
         ((Uv001160E8 *)strip.uv)[i].v0 = ((Uv001160E8 *)strip.uv)[i].v1 = i * 15;
     }
     BtlDrawTriangle2D(&strip, -3.0f, 0x20, 0x80000022);
-    BtlKeyListFree8(&strip);
+    Point2ColTexFree(&strip);
 }

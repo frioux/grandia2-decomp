@@ -34,7 +34,6 @@ typedef struct {
 } MapFloor;
 
 void MtxPushMatrix(s32 matrix);
-extern Motion *ChrModelGetMotion(Animated *, s16);
 extern s32 gFieldMapModelPool;
 extern void MdlPoolSelect(void *pool);
 extern u8 *MdlPoolLayout(u8 *start, u8 *end, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -57,11 +56,8 @@ extern s32 FldDirXZToAngle(f32 x, f32 z);
 extern void ChrTenantAiUpdateSpecial(TenantChr *o, void *script);
 extern void ChrTenantAiUpdate(TenantChr *o, void *script);
 extern void ChrMotUpdate(FieldActorModel *model);
-extern s32 FldPointLightFindById(s32 kind);
-extern FieldLight *FldPointLightAdd(s32 kind);
-extern void FldPointLightAttachPart(FieldLight *node, s32 arg1, s32 arg2);
-extern void FldMoveCmdGlobalAdd41(FieldActorModel *model, f32 x, f32 y, s32 arg1, s32 arg2);
-extern s32 FldMoveCmdGlobalAdd42(FieldActorModel *model, f32 x, f32 y, s32 arg1, s32 arg2);
+extern void FldMoveCmdModelFade(FieldActorModel *model, f32 x, f32 y, s32 arg1, s32 arg2);
+extern s32 FldMoveCmdModelGlow(FieldActorModel *model, f32 x, f32 y, s32 arg1, s32 arg2);
 extern u8 *FieldMapGetData(void);
 /* a tenant as the map describes it; only its number is read here */
 typedef struct {
@@ -82,7 +78,7 @@ void LightSetColorTenant(FieldLight *light, f32 x, f32 y, f32 z) {
 }
 
 /* empty */
-void func_001D2300(void) {
+void LightStubTenant(void) {
 }
 
 void LightSetDirectionTenant(FieldLight *light, f32 *v) {
@@ -826,8 +822,8 @@ void ChrTenantDrawPass(void) {
             }
         } else if (o->record != 0) {
             for (j = 0; j < 4; j++) {
-                if (((TenantLine *)o->record)->link[j].used != 0) {
-                    FieldActorModel *model = ((TenantLine *)o->record)->link[j].model;
+                if (o->record->parts[j].curType != 0) {
+                    FieldActorModel *model = o->record->parts[j].model;
 
                     if (model != 0) {
                         ChrModelDraw(model);
@@ -1053,10 +1049,10 @@ void ChrTenantMoveUpdate(TenantChr *o) {
     }
 
     if (o->flags & 0x10) {
-        ((TenantLine *)o->record)->flags &= 0xF;
-        if (((TenantLine *)o->record)->trail != 0) {
+        o->record->senses &= 0xF;
+        if (o->record->trail != 0) {
             do {
-                if (((TenantLine *)o->record)->flags & 8) {
+                if (o->record->senses & 8) {
                     break;
                 }
                 if (o->speed < 0.1f) {
@@ -1067,8 +1063,8 @@ void ChrTenantMoveUpdate(TenantChr *o) {
                 }
             } while (0);
             do {
-                ChrTrailPush(((TenantLine *)o->record)->trail, o->model->pos, o->model->motion);
-                ((TenantLine *)o->record)->flags |= 0x10;
+                ChrTrailPush(o->record->trail, o->model->pos, o->model->motion);
+                o->record->senses |= 0x10;
             } while (0);
             ChrTenantUpdateChain(o);
         }
@@ -1159,10 +1155,10 @@ noTrail:
 
 /* move the followers of a line along its trail */
 void ChrTenantUpdateChain(TenantChr *o) {
-    TenantLine *line = o->record;
+    TenantRecord *line = o->record;
     s32 held;
     s32 spring;
-    TenantLink *link = line->link;
+    TenantPart *link = line->parts;
     ChrTrail *trail = line->trail;
     s32 started = 0;
     s32 at = 0;
@@ -1171,7 +1167,7 @@ void ChrTenantUpdateChain(TenantChr *o) {
     s32 i;
 
     {
-        s32 flags = line->flags;
+        s32 flags = (s8) line->senses;
 
         held = flags & 8;
         spring = flags & 0x10;
@@ -1180,7 +1176,7 @@ void ChrTenantUpdateChain(TenantChr *o) {
         FieldActorModel *m;
         s32 gap;
 
-        if (link->used == 0) {
+        if (link->curType == 0) {
             continue;
         }
         m = link->model;
@@ -1193,7 +1189,7 @@ void ChrTenantUpdateChain(TenantChr *o) {
             }
             continue;
         }
-        ChrTrailGet(trail, at + link->gap);
+        ChrTrailGet(trail, at + link->unk5);
         half = m->radius * 0.5f;
         if (half > 200.0f) {
             half = 200.0f;
@@ -1204,11 +1200,11 @@ void ChrTenantUpdateChain(TenantChr *o) {
                 continue;
             }
             {
-                s32 speed = link->speed;
+                s32 speed = link->unk2;
                 f32 d;
                 f32 want;
 
-                gap = link->gap;
+                gap = link->unk5;
                 d = ChrTrailSumDist(trail, at, at + gap);
                 want = prevHalf + half + 120.0f;
                 ChrTrailSumDist(trail, at + gap - 1, at + gap);
@@ -1233,14 +1229,14 @@ void ChrTenantUpdateChain(TenantChr *o) {
                         gap--;
                     }
                 }
-                link->speed = speed;
+                link->unk2 = speed;
                 if (gap < 0) {
                     gap = 0;
                 }
-                link->gap = gap;
+                link->unk5 = gap;
             }
         } else {
-            gap = link->gap;
+            gap = link->unk5;
         }
         at += gap;
         {
@@ -1294,7 +1290,7 @@ void ChrTenantUpdate(void) {
             continue;
         }
         if ((o->flags2 & 1) && !(o->flags & 0x100)) {
-            void *script = (void *)o->motionSets[o->style].motion[o->aiState];
+            void *script = (void *)o->scripts[o->set][o->aiState];
 
             if (script != 0) {
                 do {
@@ -1325,7 +1321,7 @@ void ChrTenantUpdateMotions(void) {
             ChrMotUpdate(c->model);
         } else {
             for (j = 0; j < 4; j++) {
-                FieldActorModel *model = ((TenantLine *)c->record)->link[j].model;
+                FieldActorModel *model = c->record->parts[j].model;
 
                 if (model != 0) {
                     ChrMotUpdate(model);
@@ -1338,14 +1334,14 @@ void ChrTenantUpdateMotions(void) {
 /* point 0 is the middle of the tenant's area, 1 to 6 the places of its beat */
 void ChrTenantAreaGetPoint(TenantChr *c, s32 point, f32 *out) {
     if (point == 0) {
-        out[0] = c->places[c->style]->center[0];
-        out[1] = c->places[c->style]->center[1];
-        out[2] = c->places[c->style]->center[2];
+        out[0] = c->areas[c->set]->home[0];
+        out[1] = c->areas[c->set]->home[1];
+        out[2] = c->areas[c->set]->home[2];
         return;
     }
     {
         /* the middle and the six places are seven points in a row */
-        f32 *from = c->places[c->style]->center + point * 3;
+        f32 *from = c->areas[c->set]->home + point * 3;
 
         out[0] = from[0];
         out[1] = from[1];
@@ -1355,7 +1351,7 @@ void ChrTenantAreaGetPoint(TenantChr *c, s32 point, f32 *out) {
 
 /* puts a tenant in the middle of one of its areas, or nowhere */
 void ChrTenantSetArea(TenantChr *a, s32 idx) {
-    TenantPlaces *m;
+    ChrTenantArea *m;
     FieldActorModel *p;
     if (idx == 0xFF) {
         a->flags &= 0xEFFF;
@@ -1365,13 +1361,13 @@ void ChrTenantSetArea(TenantChr *a, s32 idx) {
         a->flags &= 0xEFFF;
         return;
     }
-    a->style = idx;
+    a->set = idx;
     p = a->model;
-    m = a->places[idx];
-    p->pos[0] = m->center[0];
+    m = a->areas[idx];
+    p->pos[0] = m->home[0];
     a->flags |= 0x1000;
-    p->pos[1] = m->center[1];
-    p->pos[2] = m->center[2];
+    p->pos[1] = m->home[1];
+    p->pos[2] = m->home[2];
 }
 
 /* starts the AI of a run of tenants over, from the one with an id */
@@ -1382,7 +1378,7 @@ void ChrTenantAiRestart(s32 id, s32 count) {
     if (c != 0) {
         for (i = 0; i < count; i++, c++) {
             c->aiState = 2;
-            c->opDone = 0;
+            c->pc = 0;
             c->wait = 0;
         }
     }
@@ -1523,10 +1519,10 @@ void ChrTenantSlotsMoveAdd41(TenantChr *o, s32 a, s32 b, f32 x, f32 y) {
     s32 i;
 
     if (o->flags & 0x10) {
-        TenantLink *s = ((TenantLine *)o->record)->link;
+        TenantPart *s = o->record->parts;
         for (i = 0; i < 4; i++) {
             if (s[i].model != 0) {
-                FldMoveCmdGlobalAdd41(s[i].model, x, y, a, b);
+                FldMoveCmdModelFade(s[i].model, x, y, a, b);
             }
         }
     }
@@ -1537,10 +1533,10 @@ void ChrTenantSlotsMoveAdd42(TenantChr *o, s32 a, s32 b, f32 x, f32 y) {
     s32 i;
 
     if (o->flags & 0x10) {
-        TenantLine *s = (TenantLine *)o->record;
+        TenantRecord *s = (TenantRecord *)o->record;
         for (i = 0; i < 4; i++) {
-            if (s->link[i].model != 0) {
-                s->link[i].moveCmd = FldMoveCmdGlobalAdd42(s->link[i].model, x, y, a, b);
+            if (s->parts[i].model != 0) {
+                s->parts[i].unkC = FldMoveCmdModelGlow(s->parts[i].model, x, y, a, b);
             }
         }
     }
@@ -1551,10 +1547,10 @@ void ChrTenantSlotsMoveCancel(TenantChr *o) {
     s32 i;
 
     if (o->flags & 0x10) {
-        TenantLine *s = (TenantLine *)o->record;
+        TenantRecord *s = (TenantRecord *)o->record;
         for (i = 0; i < 4; i++) {
-            if (s->link[i].model != 0) {
-                FldMoveCmdGlobalCancel(s->link[i].moveCmd);
+            if (s->parts[i].model != 0) {
+                FldMoveCmdGlobalCancel(s->parts[i].unkC);
             }
         }
     }

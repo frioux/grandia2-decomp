@@ -1,15 +1,17 @@
 /* Occasion handlers: fog, frame and texture animation, lights and UV scrolling. */
 #include "common.h"
 #include "field_occ.h"
+#include "field_gph.h"
+#include "field_light.h"
 #include "field_party.h"
 #include "field_tenant.h"
 
 typedef struct {
-    s32 unk0;
-    f32 unk4;
-    f32 unk8;
+    s32 on;
+    f32 amount;
+    f32 haze;
     s32 color;
-} Haze;
+} ScreenFadeRecord;
 
 typedef struct {
     f32 x;
@@ -24,113 +26,38 @@ typedef struct {
     f32 w;
 } VuVec4;
 
+/* what a light was, for a later command to put back */
 typedef struct {
-    u8 unk0[0x10];
-    f32 dir[3];
-    f32 range[3];
     f32 color[3];
-    u8 unk34[0x8];
+    f32 range[2];
     f32 intensity[2];
-} GphLight;
-
-typedef struct {
-    VuVec3 pos;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-} Mark;
-
-typedef struct {
-    f32 x;
-    f32 y;
-} Vec2;
-
-typedef struct {
-    u8 unk0[0x10];
-    VuVec3 angles;
-    Vec2 unk1C;
-    u8 unk24[0x4];
-    VuVec3 position;
-    u8 unk34[0x8];
-    Vec2 unk3C;
-} FldLightRec;
-
-typedef struct {
-    s16 kind;
-    s16 frame;
-    s16 unk4;
-    u8 unk6[0x2A];
-    VuVec3 offset;
-} Change;
-
-typedef struct {
-    u8 unk0[0x38];
-    u16 flags;
-    u16 pad3A;
-    f32 u;
-    f32 v;
-} UvPart;
-
-typedef struct {
-    s16 id;
-    s16 part;
-    s16 last;
-    s16 unk6;
-    f32 u;
-    f32 v;
-} OccUv;
-
-typedef struct {
-    s16 attach;
-    s16 kind;
-    s16 owner;
-    s16 bone;
-    s16 prop;
-} Attach;
-
-/* the occasion as the handlers that attach textures and change lights see it */
-typedef struct {
-    u8 unk0[0x2];
-    s16 sign;
-    u8 unk4[0x1C];
-    union {
-        Change change;
-        Attach args;
-    } u;
-} Command;
+    f32 angles[2];
+} LightSave;
 
 void FadeGet(s32 *, f32 *);
 void FogGetColor(s32 *);
 void FogGetRange(f32 *, f32 *, f32 *, f32 *);
-Haze *ScreenFadeGetRecord(s32);
+ScreenFadeRecord *ScreenFadeGetRecord(s32);
 void FadeSet(s32, f32);
 void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
 void *FldObjGet(s32);
 s32 ChrModelSwapTexture(void *, s32, s32);
-extern FldLightRec *FldPointLightGet(s16);
 void OccEnd(struct OccEntry *);
 extern void OccRotToVecStub(VuVec3 *, VuVec3 *);
-extern Mark occLightSaveSlots[];
-extern void OccInterpVec(Command *, VuVec3 *);
+extern LightSave occLightSaveSlots[];
+extern void OccInterpVec(OccEntry *, VuVec3 *);
 extern void OccVecToRotStub(VuVec3 *, VuVec3 *);
-UvPart *ChrModelGetPartByIndex(void *, s32);
-UvPart *ChrModelFindPart(void *, s32);
-void ChrObjSetFlags2OccOp(UvPart *, s32, s32);
+void ChrObjSetFlags2OccOp(FieldNode *, s32, s32);
 extern TenantChr *ChrTenantGet(s32);
-extern FieldActor *PartyGetMemberById(s32);
-extern void PartTexAttach(void *, s32, FieldActorModel *);
-extern void PartTexDetach(void *, s32, FieldActorModel *);
 
+/* fades the screen's colour (mode 0), the fog (1) or a screen fade's record (2): notes where it starts */
 void OccFogFadeForwardStart(OccEntry *o) {
     OccFogFade *s = &o->params.fogFade;
     f32 range[4];
     f32 z[4];
     s32 c;
-    Haze *h;
+    ScreenFadeRecord *h;
 
     switch (s->mode) {
     case 0:
@@ -145,12 +72,12 @@ void OccFogFadeForwardStart(OccEntry *o) {
         break;
     case 2:
         h = ScreenFadeGetRecord(1);
-        h->unk0 = 1;
-        range[0] = h->unk4;
+        h->on = 1;
+        range[0] = h->amount;
         range[1] = 0;
         z[0] = 0;
         z[1] = 0;
-        h->unk8 = s->haze;
+        h->haze = s->haze;
         c = h->color;
         break;
     }
@@ -172,6 +99,7 @@ void OccFogFadeForwardStart(OccEntry *o) {
     s->zStep[1] = s->z[1] - z[1];
 }
 
+/* a frame of the fade */
 void OccFogFadeForward(OccEntry *o) {
     OccFogFade *s = &o->params.fogFade;
     s32 color;
@@ -179,7 +107,7 @@ void OccFogFadeForward(OccEntry *o) {
     s32 cr, cg, cb;
     f32 range[4];
     f32 z[4];
-    Haze *h;
+    ScreenFadeRecord *h;
 
     s->count++;
     r = (f32)s->count / (f32)s->time;
@@ -212,15 +140,16 @@ void OccFogFadeForward(OccEntry *o) {
         h = ScreenFadeGetRecord(1);
         if (s->count == s->time) {
             h->color = s->color;
-            h->unk4 = s->range[0];
+            h->amount = s->range[0];
         } else {
-            h->unk4 = range[0];
+            h->amount = range[0];
             h->color = s->color;
         }
         break;
     }
 }
 
+/* a model's frame animation: its frames are the textures after the one it swaps */
 void OccFrameAnimForwardStart(OccEntry *o) {
     OccFrameAnim *p = &o->params.frameAnim;
     void *model = FldObjGet(p->id);
@@ -237,6 +166,7 @@ void OccFrameAnimForwardStart(OccEntry *o) {
     ChrModelSwapTexture(model, p->texture, p->frame);
 }
 
+/* the next frame after each delay, looping while bit 0x40 of the flags is clear */
 void OccTexAnimForward(OccEntry *o) {
     OccFrameAnim *p = &o->params.frameAnim;
     void *model = FldObjGet(p->id);
@@ -259,6 +189,7 @@ void OccTexAnimForward(OccEntry *o) {
     }
 }
 
+/* starts from the last frame */
 void OccFrameAnimBackwardStart(OccEntry *o) {
     OccFrameAnim *p = &o->params.frameAnim;
 
@@ -267,6 +198,7 @@ void OccFrameAnimBackwardStart(OccEntry *o) {
     p->frame = p->end;
 }
 
+/* a frame back, to the loop's start */
 void OccFrameAnimBackward(OccEntry *o) {
     OccFrameAnim *p = &o->params.frameAnim;
     void *model = FldObjGet(p->id);
@@ -288,19 +220,19 @@ void OccFrameAnimBackward(OccEntry *o) {
     }
 }
 
-void OccLightForwardStart(s16 *arg0) {
-    OccEntry *obj = (OccEntry *)arg0;
-    OccTween *a = (( OccTween *)((u8 *)(obj) + 0x20));
+/* notes where a light's change starts and ends; save 1 keeps the old value, save 2 goes back to it */
+void OccLightForwardStart(OccEntry *obj) {
+    OccTween *a = &obj->params.tween;
     VuVec4 r;
-    GphLight *e;
-    Mark *m;
+    FieldLight *e;
+    LightSave *m;
 
     e = FldPointLightGet(a->id);
-    if (e == ((void *)0)) {
+    if (e == NULL) {
         OccEnd(obj);
         return;
     }
-    m = ((void *)0);
+    m = NULL;
     if (a->save == 1 && a->id < 16) {
         m = &occLightSaveSlots[a->id];
     }
@@ -317,36 +249,36 @@ void OccLightForwardStart(s16 *arg0) {
             a->from[0] = e->color[0];
             a->from[1] = e->color[1];
             a->from[2] = e->color[2];
-            if (m != ((void *)0)) {
-                m->pos.x = e->color[0];
-                m->pos.y = e->color[1];
-                m->pos.z = e->color[2];
+            if (m != NULL) {
+                m->color[0] = e->color[0];
+                m->color[1] = e->color[1];
+                m->color[2] = e->color[2];
             }
             break;
         case 1:
             a->from[0] = e->range[0];
             a->from[1] = e->range[1];
-            if (m != ((void *)0)) {
-                m->unkC = e->range[0];
-                m->unk10 = e->range[1];
+            if (m != NULL) {
+                m->range[0] = e->range[0];
+                m->range[1] = e->range[1];
             }
             break;
         case 2:
             a->from[0] = e->intensity[0];
             a->from[1] = e->intensity[1];
-            if (m != ((void *)0)) {
-                m->unk14 = e->intensity[0];
-                m->unk18 = e->intensity[1];
+            if (m != NULL) {
+                m->intensity[0] = e->intensity[0];
+                m->intensity[1] = e->intensity[1];
             }
             break;
         case 3:
-            r.x = -e->dir[0];
-            r.y = -e->dir[1];
-            r.z = -e->dir[2];
+            r.x = -e->direction[0];
+            r.y = -e->direction[1];
+            r.z = -e->direction[2];
             OccRotToVecStub(&r, a->from);
-            if (m != ((void *)0)) {
-                m->unk1C = a->from[0];
-                m->unk20 = a->from[1];
+            if (m != NULL) {
+                m->angles[0] = a->from[0];
+                m->angles[1] = a->from[1];
             }
             break;
         }
@@ -354,23 +286,23 @@ void OccLightForwardStart(s16 *arg0) {
             m = &occLightSaveSlots[a->id];
             switch (a->target) {
             case 0:
-                a->to.f[0] = m->pos.x;
-                a->to.f[1] = m->pos.y;
-                a->to.f[2] = m->pos.z;
+                a->to.f[0] = m->color[0];
+                a->to.f[1] = m->color[1];
+                a->to.f[2] = m->color[2];
                 break;
             case 1:
-                a->to.f[0] = m->unkC;
-                a->to.f[1] = m->unk10;
+                a->to.f[0] = m->range[0];
+                a->to.f[1] = m->range[1];
                 a->to.f[2] = 0.0f;
                 break;
             case 2:
-                a->to.f[0] = m->unk14;
-                a->to.f[1] = m->unk18;
+                a->to.f[0] = m->intensity[0];
+                a->to.f[1] = m->intensity[1];
                 a->to.f[2] = 0.0f;
                 break;
             case 3:
-                a->to.f[0] = m->unk1C;
-                a->to.f[1] = m->unk20;
+                a->to.f[0] = m->angles[0];
+                a->to.f[1] = m->angles[1];
                 a->to.f[2] = 0.0f;
                 break;
             }
@@ -383,80 +315,81 @@ void OccLightForwardStart(s16 *arg0) {
     }
 }
 
-/* Moves or places part of a camera, as a script command says. */
-void OccLightUpdate(Command *command) {
-    Change *change = &command->u.change;
-    FldLightRec *camera = FldPointLightGet(change->unk4);
+/* a frame of a light's change: by steps (ease 0) or along the eased curve */
+void OccLightUpdate(OccEntry *command) {
+    OccTween *change = &command->params.tween;
+    FieldLight *light = FldPointLightGet(change->id);
     VuVec3 value;
     VuVec3 angles;
     VuVec3 polar;
 
-    switch (change->frame) {
+    switch (change->ease) {
     case 0:
-        if (command->sign == 4) {
-            value.x = change->offset.x;
-            value.y = change->offset.y;
-            value.z = change->offset.z;
+        if (command->state == 4) {
+            value.x = change->delta.f[0];
+            value.y = change->delta.f[1];
+            value.z = change->delta.f[2];
         } else {
-            value.x = -change->offset.x;
-            value.y = -change->offset.y;
-            value.z = -change->offset.z;
+            value.x = -change->delta.f[0];
+            value.y = -change->delta.f[1];
+            value.z = -change->delta.f[2];
         }
-        switch (change->kind) {
+        switch (change->target) {
         case 0:
-            camera->position.x += value.x;
-            camera->position.y += value.y;
-            camera->position.z += value.z;
+            light->color[0] += value.x;
+            light->color[1] += value.y;
+            light->color[2] += value.z;
             break;
         case 1:
-            camera->unk1C.x += value.x;
-            camera->unk1C.y += value.y;
+            light->range[0] += value.x;
+            light->range[1] += value.y;
             break;
         case 2:
-            camera->unk3C.x += value.x;
-            camera->unk3C.y += value.y;
+            light->intensity[0] += value.x;
+            light->intensity[1] += value.y;
             break;
         case 3:
-            angles.x = -camera->angles.x;
-            angles.y = -camera->angles.y;
-            angles.z = -camera->angles.z;
+            angles.x = -light->direction[0];
+            angles.y = -light->direction[1];
+            angles.z = -light->direction[2];
             OccRotToVecStub(&angles, &polar);
             polar.x += value.x;
             polar.y += value.y;
             OccVecToRotStub(&polar, &angles);
-            camera->angles.x = angles.x;
-            camera->angles.y = angles.y;
-            camera->angles.z = angles.z;
+            light->direction[0] = angles.x;
+            light->direction[1] = angles.y;
+            light->direction[2] = angles.z;
             break;
         }
         break;
     case 1 ... 4:
         OccInterpVec(command, &value);
-        switch (command->u.change.kind) {
+        switch (command->params.tween.target) {
         case 0:
-            camera->position.x = value.x;
-            camera->position.y = value.y;
-            camera->position.z = value.z;
+            light->color[0] = value.x;
+            light->color[1] = value.y;
+            light->color[2] = value.z;
             break;
         case 1:
-            camera->unk1C.x = value.x;
-            camera->unk1C.y = value.y;
+            light->range[0] = value.x;
+            light->range[1] = value.y;
             break;
         case 2:
-            camera->unk3C.x = value.x;
-            camera->unk3C.y = value.y;
+            light->intensity[0] = value.x;
+            light->intensity[1] = value.y;
             break;
         case 3:
             OccVecToRotStub(&value, &angles);
-            camera->angles.x = angles.x;
-            camera->angles.y = angles.y;
-            camera->angles.z = angles.z;
+            light->direction[0] = angles.x;
+            light->direction[1] = angles.y;
+            light->direction[2] = angles.z;
             break;
         }
         break;
     }
 }
 
+/* takes as long backwards */
 void OccLightBackwardStart(OccEntry *o) {
     o->timer = o->params.tween.time;
 }
@@ -465,48 +398,49 @@ void OccUvScrollForwardStart(OccEntry *o) {
     o->timer = 1;
 }
 
-void OccUvScrollForward(u8 *arg0) {
-    OccUv *a = (OccUv *)(arg0 + 0x20);
+/* sets or stops the texture scrolling of a model's parts */
+void OccUvScrollForward(OccEntry *o) {
+    OccUvScroll *a = &o->params.uvScroll;
     void *m;
     s32 i;
-    UvPart *o;
+    FieldNode *part;
 
-    m = FldObjGet(((OccUv *)(arg0 + 0x20))->id);
+    m = FldObjGet(o->params.uvScroll.id);
     if (m == 0) {
         return;
     }
     if (a->part == 0 && a->last == 0) {
-        o = ChrModelGetPartByIndex(m, 0);
-        for (i = 0; o != 0;) {
+        part = ChrModelGetPartByIndex(m, 0);
+        for (i = 0; part != 0;) {
             if (a->u != 0.0f || a->v != 0.0f) {
-                ChrObjSetFlags2OccOp(o, 0x82, 1);
-                o->u = a->u;
-                o->v = a->v;
+                ChrObjSetFlags2OccOp(part, 0x82, 1);
+                part->scrollU = a->u;
+                part->scrollV = a->v;
             } else {
-                ChrObjSetFlags2OccOp(o, 0x80, 0);
-                o->u = 0;
-                o->v = 0;
-                if (!(o->flags >> 2)) {
-                    ChrObjSetFlags2OccOp(o, 2, 0);
+                ChrObjSetFlags2OccOp(part, 0x80, 0);
+                part->scrollU = 0;
+                part->scrollV = 0;
+                if (!(part->command >> 2)) {
+                    ChrObjSetFlags2OccOp(part, 2, 0);
                 }
             }
             i++;
-            o = ChrModelGetPartByIndex(m, i);
+            part = ChrModelGetPartByIndex(m, i);
         }
     } else {
         for (i = a->part; i <= a->last; i++) {
-            o = ChrModelFindPart(m, i);
-            if (o != 0) {
+            part = ChrModelFindPart(m, i);
+            if (part != 0) {
                 if (a->u != 0.0f || a->v != 0.0f) {
-                    ChrObjSetFlags2OccOp(o, 0x82, 1);
-                    o->u = a->u;
-                    o->v = a->v;
+                    ChrObjSetFlags2OccOp(part, 0x82, 1);
+                    part->scrollU = a->u;
+                    part->scrollV = a->v;
                 } else {
-                    ChrObjSetFlags2OccOp(o, 0x80, 0);
-                    o->u = 0;
-                    o->v = 0;
-                    if (!(o->flags >> 2)) {
-                        ChrObjSetFlags2OccOp(o, 2, 0);
+                    ChrObjSetFlags2OccOp(part, 0x80, 0);
+                    part->scrollU = 0;
+                    part->scrollV = 0;
+                    if (!(part->command >> 2)) {
+                        ChrObjSetFlags2OccOp(part, 2, 0);
                     }
                 }
             }
@@ -514,21 +448,20 @@ void OccUvScrollForward(u8 *arg0) {
     }
 }
 
-/* script: hangs a prop on a bone of a prop, a map actor or a party member,
-   or takes it off */
-void OccPartTexAttachForward(Command *command) {
-    Attach *args = &command->u.args;
+/* hangs a model on a part of an object, a tenant or a party member, or takes it off */
+void OccPartTexAttachForward(OccEntry *o) {
+    OccPartTexAttach *args = &o->params.attach;
     void *model;
     FieldActorModel *prop;
 
     switch (args->kind) {
-    case 0:
+    case OCC_WHO_OBJECT:
         model = FldObjGet(args->owner);
         if (model == 0) {
             return;
         }
         break;
-    case 1: {
+    case OCC_WHO_TENANT: {
         TenantChr *actor = ChrTenantGet(args->owner);
 
         if (actor == 0) {
@@ -537,7 +470,7 @@ void OccPartTexAttachForward(Command *command) {
         model = actor->model;
         break;
     }
-    case 2: {
+    case OCC_WHO_PARTY: {
         FieldActor *slot = PartyGetMemberById(args->owner);
 
         if (slot == 0) {
@@ -552,12 +485,12 @@ void OccPartTexAttachForward(Command *command) {
     prop = FldObjGet(args->prop);
     if (prop != 0) {
         switch (args->attach) {
-        case 0:
+        case OCC_ATTACH_ON:
             prop->attr |= 2;
             PartTexAttach(model, args->bone, prop);
             break;
-        case 1:
-            prop->attr &= 0xFFFD;
+        case OCC_ATTACH_OFF:
+            prop->attr &= ~2;
             PartTexDetach(model, args->bone, prop);
             break;
         }

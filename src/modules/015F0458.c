@@ -56,8 +56,8 @@ void FxMod15FUpdate(s32 a0) {
     case 1:
         func_015F0070(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v8, 1, 1.0f);
+            BtlUnitsSetFade(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v8, 1, 1.0f);
         } else if (!(M(s32, v4, 0x18))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -119,7 +119,7 @@ void FxMod15FUpdate(s32 a0) {
         if (M(s32, a0, 0xc) == 1) {
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
         } else if (M(s32, a0, 0xc) == 2) {
-            BtlUnitsSetSpeed(v8, 7, 0.0f);
+            BtlUnitsSetFade(v8, 7, 0.0f);
             *(s32 *)(*(s32 *)btlFlareStrengthPtr) = 0;
         }
         break;
@@ -132,7 +132,7 @@ void FxMod15FUpdate(s32 a0) {
             M(s32, *(s32 *)btlCamMotionPtr, 0x28) = ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000);
             M(f32, *(s32 *)btlCamMotionPtr, 0x8) = 0.25f;
         } else if (M(s32, a0, 0xc) == 2) {
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 2, 1.0f);
             *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
             BtlCamShakeStart(60, 2.5f, 0.5f, 2.5f, 0.5f, 1);
             BtlCamShakeSetMoviePos(-6.666687f, -5.0f);
@@ -187,8 +187,8 @@ void FxMod15FUpdate(s32 a0) {
             CameraStart(1, 128, 0, 0);
         }
         if (!((M(s32, a0, 0xc) < 97) || !(M(s32, a0, 0xc) < 129))) {
-            BtlUnitsSetSpeed(v8, 7, (((f32)((M(s32, a0, 0xc)) - 96)) / 32.0f));
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(v8, 7, (((f32)((M(s32, a0, 0xc)) - 96)) / 32.0f));
+            BtlUnitsSetFade(v8, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 129) {
             M(s32, a0, 0x24) = 0;

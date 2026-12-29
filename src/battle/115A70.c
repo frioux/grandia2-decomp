@@ -14,9 +14,9 @@ typedef struct {
 } Quad00115A70;
 extern Fade00115A70 *btlScreenEffectFade;
 extern u8 btlScreenFxTexList[];
-extern void BtlKeyListAlloc8(Quad00115A70 *, s32);
+extern void Point2ColTexAlloc(Quad00115A70 *, s32);
 extern void BtlDrawTriangle2D(Quad00115A70 *, f32, s32, u32);
-extern void BtlKeyListFree8(Quad00115A70 *);
+extern void Point2ColTexFree(Quad00115A70 *);
 
 void FrameEffectBlurDraw(void) {
     Fade00115A70 *fade = btlScreenEffectFade;
@@ -34,7 +34,7 @@ void FrameEffectBlurDraw(void) {
             if (fade->color > 0xFF606060) {
             fade->color += 0xFFFDFDFE;
         }
-            BtlKeyListAlloc8(&quad, 4);
+            Point2ColTexAlloc(&quad, 4);
             ((f32 *)quad.position)[0] = 0.0f;
             ((f32 *)quad.position)[1] = 0.0f;
             ((f32 *)quad.position)[2] = 640.0f;
@@ -55,7 +55,7 @@ void FrameEffectBlurDraw(void) {
             ((u32 *)quad.color)[i] = fade->color;
         }
             BtlDrawTriangle2D(&quad, -3.0f, 2, 0x80000022);
-            BtlKeyListFree8(&quad);
+            Point2ColTexFree(&quad);
             break;
     }
     ((void (*)(s32))*(s32 *)njTextureFilterModeSlot)(1);

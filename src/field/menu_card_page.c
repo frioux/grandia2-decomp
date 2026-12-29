@@ -1,6 +1,7 @@
 /* Menu: the memory card page, and drawing whichever page is shown. */
 #include "common.h"
 #include "field_draw.h"
+#include "card.h"
 #include "field_card.h"
 #include "field_member.h"
 #include "field_menu_state.h"
@@ -90,10 +91,10 @@ void MenuCardDrawPage(void) {
     sprite.p.z = 0.0f;
 
     if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
-        time = gMenuSaveList[member].playFrames / 30;
+        time = gMenuSaveList[member].playFrames / 30u;
         gMenuMemberCount = 0;
         for (i = 0; i < 8; i++) {
-            if (((gMenuSaveList[member].members >> (7 - i)) & 1) && (!((gMenuSaveList[member].hidden >> (7 - i)) & 1))) {
+            if (((gMenuSaveList[member].members >> (7 - i)) & 1) && (!((gMenuSaveList[member].away >> (7 - i)) & 1))) {
                 gMenuMembers[gMenuMemberCount++] = i;
             }
         }
@@ -111,7 +112,7 @@ void MenuCardDrawPage(void) {
     for (i = 0; i < gMenuMemberCount; i++) {
         if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
             who = gMenuMembers[i];
-            level = gMenuSaveList[member].level[who];
+            level = gMenuSaveList[member].levels[who];
         } else {
             who = gMenuMembers[i];
             m = &gMembers[who];
@@ -151,7 +152,7 @@ void MenuCardDrawPage(void) {
                 MenuDrawCell(gMenuDigitAnim, 19, sprite.p.x, sprite.p.y);
                 MenuDrawTextCell(gMenuColumnCell, 8, sprite.p.x + 12.0f, sprite.p.y);
                 if (gMenuSaveList[gMenuCardTopRow + i].state == 0) {
-                    time = gMenuSaveList[gMenuCardTopRow + i].playFrames / 30;
+                    time = gMenuSaveList[gMenuCardTopRow + i].playFrames / 30u;
                     if (gMenuPage & 1) {
                         sprite.p.y = (windows.windows[0].y + 48.0f) + (i * 72);
                     } else {
@@ -162,7 +163,7 @@ void MenuCardDrawPage(void) {
                 if (gMenuPage & 1) {
                     count = 0;
                     for (j = 0; j < 8; j++) {
-                        if (((gMenuSaveList[gMenuCardTopRow + i].members >> (7 - j)) & 1) && (!((gMenuSaveList[gMenuCardTopRow + i].hidden >> (7 - j)) & 1))) {
+                        if (((gMenuSaveList[gMenuCardTopRow + i].members >> (7 - j)) & 1) && (!((gMenuSaveList[gMenuCardTopRow + i].away >> (7 - j)) & 1))) {
                             list[count++] = j;
                         }
                     }
@@ -171,7 +172,7 @@ void MenuCardDrawPage(void) {
                         who = list[j];
                         pos.x = (windows.windows[0].x + 48.0f) + (j * 132.0f);
                         pos.y = sprite.p.y + 24.0f;
-                        MenuDrawFaceLevel(pos, j, who, gMenuSaveList[gMenuCardTopRow + i].level[who]);
+                        MenuDrawFaceLevel(pos, j, who, gMenuSaveList[gMenuCardTopRow + i].levels[who]);
                     }
                     if (i > 0) {
                         break;

@@ -14,7 +14,7 @@ typedef union {
     } argb;
 } NJS_COLOR;
 
-/* an entry of the table at D_00187B78 */
+/* an entry of the table at gMenuWindowSlots */
 typedef struct {
     s32 used;
     s32 unk4;
@@ -25,7 +25,7 @@ typedef struct {
     f32 unk18;
 } TableEntry;
 
-extern s32 D_00187B78;
+extern s32 gMenuWindowSlots;
 extern struct NJS_TEXLIST titleCardTexList;
 extern NJS_TEXANIM gMenuWindowTexAnims;
 extern void DrawTriangle2DScaled(NJS_POINT2COL *, s32, s32, f32);
@@ -33,15 +33,15 @@ extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
-/* takes a free entry of the four at D_00187B78 and fills it; returns its number */
+/* takes a free entry of the four at gMenuWindowSlots and fills it; returns its number */
 s32 MenuTableAdd(s32 used, s32 value4, s32 value8, f32 value18) {
     TableEntry *entry;
     s32 i;
     s32 found;
 
     i = 0;
-    entry = (TableEntry *)&D_00187B78;
-    if (D_00187B78 != 0) {
+    entry = (TableEntry *)&gMenuWindowSlots;
+    if (gMenuWindowSlots != 0) {
     next:
         i += 1;
         found = i < 4;

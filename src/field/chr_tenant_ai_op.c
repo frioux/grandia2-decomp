@@ -25,7 +25,6 @@ typedef struct {
 typedef s32 (*ChrTenantOpFunc)(ChrTenantTrack *script, TenantChr *o, s32 arg2, s32 arg3);
 
 void MtxPushMatrix(s32 matrix);
-extern Motion *ChrModelGetMotion(Animated *, s16);
 extern s32 SndPlayAt(s32 voice, s32 sound, f32 *pos);
 extern void ChrTenantSlotsMoveAdd42(TenantChr *o, s32 a, s32 b, f32 x, f32 y);
 extern void ChrTenantSlotsMoveCancel(TenantChr *o);
@@ -584,19 +583,19 @@ s32 ChrTenantCheckLeaveArea(TenantChr *o, s32 script) {
             return 0;
         }
     }
-    if (o->places[o->style]->x0 <= o->places[o->style]->x1) {
-        v[0] = o->places[o->style]->x0;
-        v[2] = o->places[o->style]->x1;
+    if (o->areas[o->set]->box[0] <= o->areas[o->set]->box[2]) {
+        v[0] = o->areas[o->set]->box[0];
+        v[2] = o->areas[o->set]->box[2];
     } else {
-        v[0] = o->places[o->style]->x1;
-        v[2] = o->places[o->style]->x0;
+        v[0] = o->areas[o->set]->box[2];
+        v[2] = o->areas[o->set]->box[0];
     }
-    if (o->places[o->style]->z0 <= o->places[o->style]->z1) {
-        v[1] = o->places[o->style]->z0;
-        v[3] = o->places[o->style]->z1;
+    if (o->areas[o->set]->box[1] <= o->areas[o->set]->box[3]) {
+        v[1] = o->areas[o->set]->box[1];
+        v[3] = o->areas[o->set]->box[3];
     } else {
-        v[1] = o->places[o->style]->z1;
-        v[3] = o->places[o->style]->z0;
+        v[1] = o->areas[o->set]->box[3];
+        v[3] = o->areas[o->set]->box[1];
     }
     m = o->model;
     x = m->pos[0] + o->vel[0];
@@ -615,11 +614,11 @@ s32 ChrTenantCheckLeaveArea(TenantChr *o, s32 script) {
                 s32 base;
                 s32 value;
 
-                base = p->soundBase;
-                if (p->soundRange == 0) {
+                base = p->soundWait;
+                if (p->soundWaitRange == 0) {
                     value = base;
                 } else {
-                    value = base + syRand() % o->record->soundRange;
+                    value = base + syRand() % o->record->soundWaitRange;
                 }
                 p->soundTimer = value;
             }
@@ -644,23 +643,23 @@ void ChrTenantAiSetMode(TenantChr *o, s32 mode) {
         ChrTenantSlotsMoveAdd42(o, 0, 0, 0.0f, 0.0f);
     }
     o->aiState = state;
-    o->opDone = 0;
+    o->pc = 0;
     o->state = 0;
     o->wait = 0;
     if (state == 2 && o->record != 0) {
         ChrTenantSlotsMoveAdd42(o, 0x110000, -1, 0.0f, 0.1f);
-        ChrTenantSoundPlayAt(o->record->alertSound, o->model->pos);
+        ChrTenantSoundPlayAt(o->record->unk10, o->model->pos);
     }
 }
 
 /* frames until the tenant's next sound */
 static inline s32 NextTime(TenantChr *o) {
-    s32 base = o->record->soundBase;
+    s32 base = o->record->soundWait;
 
-    if (o->record->soundRange == 0) {
+    if (o->record->soundWaitRange == 0) {
         return base;
     }
-    return base + syRand() % o->record->soundRange;
+    return base + syRand() % o->record->soundWaitRange;
 }
 
 /* Restarts the time until the character makes its sound again. */
@@ -684,21 +683,21 @@ void ChrTenantAiUpdate(TenantChr *o, ChrTenantTrack *script) {
     if (o->aiState != 0) {
         if (o->aiFlags & 2) {
             ChrTenantAiSetMode(o, 3);
-            script = (ChrTenantTrack *)o->motionSets[o->style].motion[3];
+            script = (ChrTenantTrack *)o->scripts[o->set][3];
         }
     }
     if (o->aiState == 1) {
         if (o->record != 0) {
             if (ChrTenantCanSeeLeader(o) != 0) {
                 ChrTenantAiSetMode(o, 2);
-                script = (ChrTenantTrack *)o->motionSets[o->style].motion[2];
+                script = (ChrTenantTrack *)o->scripts[o->set][2];
             }
         }
     }
     while (1) {
-        s16 *ops = &script->ops[0].op;
-        s16 *args2 = &script->ops[0].arg1;
-        s16 *args3 = &script->ops[0].arg2;
+        s16 *ops = &script->commands[0].op;
+        s16 *args2 = &script->commands[0].arg2;
+        s16 *args3 = &script->commands[0].arg3;
         s32 op;
         s16 arg2;
         s16 arg3;
@@ -707,13 +706,13 @@ void ChrTenantAiUpdate(TenantChr *o, ChrTenantTrack *script) {
         goto body;
 advance:
         o->state = 0;
-        o->opDone++;
-        if (o->opDone < 32) {
+        o->pc++;
+        if (o->pc < 32) {
             goto check;
         }
         if (o->aiState == 0 || o->aiState == 3) {
             o->aiState = 1;
-            o->opDone = 0;
+            o->pc = 0;
             if (o->record != 0) {
                 Rearm(o);
             }
@@ -726,18 +725,18 @@ advance:
                     ChrTenantSlotsMoveAdd42(o, 0, 0, 0.0f, 0.0f);
                 }
             }
-            o->opDone = 0;
+            o->pc = 0;
             o->aiState = 3;
             return;
         }
-        o->opDone = 0;
+        o->pc = 0;
         if (o->record != 0) {
             Rearm(o);
         }
         o->aiState = 1;
         return;
 check:
-        op = ops[o->opDone * 3];
+        op = ops[o->pc * 3];
         if (gChrTenantOpRunsAtOnce[op] != 1) {
             return;
         }
@@ -747,9 +746,9 @@ body:
             s16 *q = args2;
             s16 *r = args3;
 
-            p += o->opDone * 3;
-            q += o->opDone * 3;
-            r += o->opDone * 3;
+            p += o->pc * 3;
+            q += o->pc * 3;
+            r += o->pc * 3;
             op = *p;
             arg2 = *q;
             arg3 = *r;
@@ -847,10 +846,10 @@ s32 ChrTenantOpWalkToPoint(ChrTenantTrack *track, TenantChr *o, s32 mode, s32 ar
         motion = mode;
         switch (motion) {
         case 7:
-            if (o->places[o->style]->count == 0) {
+            if (o->areas[o->set]->motion == 0) {
                 motion = 1;
             } else {
-                motion = syRand() % o->places[o->style]->count + 1;
+                motion = syRand() % o->areas[o->set]->motion + 1;
             }
             break;
         case 8:
@@ -889,10 +888,10 @@ s32 ChrTenantOpWalkAway(ChrTenantTrack *track, TenantChr *o, s32 mode, s32 arg3)
         motion = mode;
         switch (motion) {
         case 7:
-            if (o->places[o->style]->count == 0) {
+            if (o->areas[o->set]->motion == 0) {
                 motion = 1;
             } else {
-                motion = syRand() % o->places[o->style]->count + 1;
+                motion = syRand() % o->areas[o->set]->motion + 1;
             }
             break;
         case 8:
@@ -972,7 +971,7 @@ s32 ChrTenantOpWarpToPoint(ChrTenantTrack *track, TenantChr *o, s32 mode, s32 fr
         o->vel[1] = 0;
         o->vel[2] = 0;
         if (o->record != 0) {
-            ChrTrailFill(((TenantLine *)o->record)->trail, o->model->pos, 0);
+            ChrTrailFill(o->record->trail, o->model->pos, 0);
         }
     } else if (o->state == 5) {
         o->state = 0;
@@ -996,10 +995,10 @@ s32 ChrTenantOpWarpToPoint(ChrTenantTrack *track, TenantChr *o, s32 mode, s32 fr
         }
         switch (mode) {
         case 7:
-            if (o->places[o->style]->count == 0) {
+            if (o->areas[o->set]->motion == 0) {
                 motion = 1;
             } else {
-                motion = syRand() % o->places[o->style]->count + 1;
+                motion = syRand() % o->areas[o->set]->motion + 1;
             }
             break;
         case 8:

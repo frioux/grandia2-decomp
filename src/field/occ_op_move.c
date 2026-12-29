@@ -2,71 +2,23 @@
 #include "common.h"
 #include "field_occ.h"
 #include "field_party.h"
+#include "field_gph.h"
+#include "field_evtarea.h"
+#include "field_light.h"
+#include "field_treasure.h"
 
-typedef struct {
-    u16 msg;
-    u16 pad2;
-    f32 pos[3];
-} OccMsg;
-
-typedef struct {
-    u8 unk0[0x4];
-    s16 type;
-    s16 time;
-    s16 dir;
-    u8 unkA[0x2];
-    f32 x;
-    f32 z;
-    s8 snd1;
-    s8 snd2;
-    s16 wait;
-    s16 count;
-} OccExit;
-
-typedef struct {
-    s16 map;
-    s16 entry;
-    s16 battle;
-    u8 unk6[0x4];
-    u8 point;
-    u8 unkB[0x9];
-    s8 showPanel;
-    s8 showFade;
-    s16 wait;
-    s16 frame;
-} OccWarp;
-
-typedef struct {
-    u8 unk0[0xC];
-    f32 yaw;
-} WarpCam;
-
-typedef struct {
-    u8 unk0[0x8];
-    f32 pos[3];
-} MovePos;
-
-typedef struct {
-    u8 unk0[0x10];
-    MovePos *model;
-} MoveArea;
-
-typedef struct {
-    u8 unk0[0x14];
-    f32 pos[2];
-} MoveFlare;
-
-typedef struct {
-    s16 a;
-    s16 b;
-} MoveCam;
+/* bank 1's flags */
+#define FLAG_MAP_JUMP 0xC5
+#define FLAG_GUEST_ATTACHED 0xCD
+#define FLAG_GUEST_PERCHED 0xCE
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
 typedef union VecU {
     f32 f[3];
     s16 h[6];
-} VecU;
+} VecU;     /* matching quirk: the steps are sped up through a union, which may
+               alias anything */
 
 s32 MsgBlocksPlay(void);
 void MsgRequest(u16, s32);
@@ -74,11 +26,10 @@ f32 FldCalcYaw(f32 *, f32 *);
 extern s32 gFieldPlayFrames;
 void OccEnd(OccEntry *);
 s32 EvtFlagSetByType(s16, s16, s32);
-void FldMoveCmdGlobalAdd23(void);
+void FldMoveCmdGatherParty(void);
 s32 ScriptFlagTestBit(s32, s32, s32);
-void PartyGetMemberById(s32);
-void FldMoveCmdGlobalAdd11(s32, s32);
-void FldMoveCmdGlobalAdd12(s32, f32);
+void FldMoveCmdFadeColor(s32, s32);
+void FldMoveCmdFadeLevel(s32, f32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
 void FldInputLockSet(s32, s32);
@@ -86,8 +37,8 @@ void FldObjMoveToDirect(FieldActor *, f32 *, s32, f32);
 extern u8 *gSaveData;
 extern s32 gCamAngleYaw;
 extern f32 gCamEntryYawOffset;
-WarpCam *FldCamConfigGet(void);
-MoveFlare *FldBgFindById(s16);
+FldCamConfig *FldCamConfigGet(void);
+FldBg *FldBgFindById(s16);
 s32 FieldBattleTransitionTick(void);
 void GuestPerchStep(s32);
 void GuestAttachStep(s32);
@@ -95,15 +46,13 @@ void GuestPerchEnd(void);
 void GuestAttachEnd(void);
 void FldRainFree(void);
 void FieldMapRequest(s32, s32);
-void *FldObjGet(s32);
-void *ChrModelFindPart(void *, s32);
+FieldActorModel *FldObjGet(s32);
 void ChrObjGetPositionOccOp(void *, f32 *);
 void ObjGetPositionOccOp(void *, f32 *);
-void *EvtAreaGet(s32);
+EvtArea *EvtAreaGet(s32);
 void EvtAreaGetPosOccOp(void *, f32 *);
-void *FldPointLightGet(s32);
 void LightGetPositionOccOp(void *, f32 *);
-MoveArea *FldTreasureGet(s16);
+FldTreasure *FldTreasureGet(s16);
 void FldLensFlareSetOn(s32);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void ChrObjSetPositionOccOp(void *, f32 *);
@@ -114,28 +63,30 @@ void FldLensFlareSet(f32 *);
 void FldLensFlareSetOffset(f32 *);
 void OccInterpVec(OccEntry *, f32 *);
 
+/* requests a message, once nothing else holds the player */
 void OccScriptForward(OccEntry *o) {
-    OccMsg *s = (OccMsg *)o->params.raw;
+    OccScript *s = &o->params.script;
     FieldActor *e;
-    s32 unused[4];
+    s32 unused[4]; /* matching quirk: the game's frame has room for it */
 
     if (MsgBlocksPlay() == 1) {
         return;
     }
     MsgRequest(s->msg, 0);
-    if (o->flags & 0x100) {
+    if (o->flags & OCC_OPTION_1) {
         e = PartyMemberGet(0);
         e->direction = (s32)(FldCalcYaw(s->pos, e->model->pos) * 65536.0 / 360.0);
         e->vector[0] = 0;
         e->vector[1] = 0;
         e->vector[2] = 0;
     }
-    o->state = 0;
-    o->flags &= ~0x30;
+    o->state = OCC_STATE_ASLEEP;
+    o->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
 }
 
+/* locks the controls, fades out and walks the leader off */
 void OccMapJumpForwardStart(OccEntry *o) {
-    OccExit *s = (OccExit *)o->params.raw;
+    OccMapJump *s = &o->params.mapJump;
     FieldActor *e;
     s32 type;
     s32 time;
@@ -146,46 +97,46 @@ void OccMapJumpForwardStart(OccEntry *o) {
         return;
     }
     e = PartyMemberGet(0);
-    EvtFlagSetByType(1, 0xC5, 1);
-    FldMoveCmdGlobalAdd23();
-    s->snd1 = 0;
-    s->snd2 = 0;
-    if (o->flags & 0x400) {
+    EvtFlagSetByType(1, FLAG_MAP_JUMP, 1);
+    FldMoveCmdGatherParty();
+    s->guestAttached = 0;
+    s->guestPerched = 0;
+    if (o->flags & OCC_OPTION_3) {
         if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
-            EvtFlagSetByType(1, 0xCD, 0);
-            s->snd1 = 1;
+            EvtFlagSetByType(1, FLAG_GUEST_ATTACHED, 0);
+            s->guestAttached = 1;
         }
         if (ScriptFlagTestBit(0x19, 1, 1) != 0) {
-            EvtFlagSetByType(1, 0xCE, 0);
-            s->snd2 = 1;
+            EvtFlagSetByType(1, FLAG_GUEST_PERCHED, 0);
+            s->guestPerched = 1;
             PartyGetMemberById(9);
         }
     } else {
-        s->snd1 = 0;
-        s->snd2 = 0;
+        s->guestAttached = 0;
+        s->guestPerched = 0;
     }
-    if (o->flags & 0x100) {
-        time = s->time;
-        type = s->type;
+    if (o->flags & OCC_OPTION_1) {
+        time = s->fadeTime;
+        type = s->fade;
     } else {
         time = 0x1E;
         type = 1;
     }
     o->timer = time + 2;
     s->wait = time + 2;
-    s->count = 0;
+    s->frame = 0;
     switch (type) {
-    case 0:
+    case OCC_FADE_NONE:
         break;
-    case 1:
-        FldMoveCmdGlobalAdd11(0, 0);
-        FldMoveCmdGlobalAdd12(time, 1.0f);
+    case OCC_FADE_BLACK:
+        FldMoveCmdFadeColor(0, 0);
+        FldMoveCmdFadeLevel(time, 1.0f);
         break;
-    case 2:
-        FldMoveCmdGlobalAdd11(0xFFFFFF, 0);
-        FldMoveCmdGlobalAdd12(time, 1.0f);
+    case OCC_FADE_WHITE:
+        FldMoveCmdFadeColor(0xFFFFFF, 0);
+        FldMoveCmdFadeLevel(time, 1.0f);
         break;
-    case 3:
+    case OCC_FADE_BATTLE:
         s->wait = 2;
         SndPlay(SndAlloc(0xF), 0xF);
         return;
@@ -197,7 +148,7 @@ void OccMapJumpForwardStart(OccEntry *o) {
     pos[0] = e->model->pos[0];
     pos[1] = e->model->pos[1];
     pos[2] = e->model->pos[2];
-    switch (s->dir) {
+    switch (s->walkDir) {
     case 1:
         pos[2] -= 1000.0f;
         break;
@@ -233,35 +184,36 @@ void OccMapJumpForwardStart(OccEntry *o) {
     case 0:
         break;
     }
-    if (s->dir != 0) {
+    if (s->walkDir != 0) {
         FldObjMoveToDirect(e, pos, 0, 10.0f);
     }
 }
 
+/* when the fade is done, keeps the camera's turn and asks for the new map */
 void OccMapJumpForward(OccEntry *o) {
-    OccWarp *s = (OccWarp *)o->params.raw;
+    OccMapJump *s = &o->params.mapJump;
     if (--s->wait > 0) {
-        switch ((o->flags & 0x100) ? s->battle : 1) {
-        case 0:
-        case 1:
-        case 2:
+        switch ((o->flags & OCC_OPTION_1) ? s->fade : OCC_FADE_BLACK) {
+        case OCC_FADE_NONE:
+        case OCC_FADE_BLACK:
+        case OCC_FADE_WHITE:
             break;
-        case 3:
+        case OCC_FADE_BATTLE:
             if (FieldBattleTransitionTick() == 0) {
                 s->wait = 2;
                 o->timer = 2;
             }
             break;
         }
-        if (s->showFade) {
+        if (s->guestPerched) {
             GuestPerchStep(s->frame);
         }
-        if (s->showPanel) {
+        if (s->guestAttached) {
             GuestAttachStep(s->frame);
         }
         s->frame++;
     } else {
-        WarpCam *cam = FldCamConfigGet();
+        FldCamConfig *cam = FldCamConfigGet();
         PartyMemberGet(0);
         gCamEntryYawOffset = (double)gCamAngleYaw * 360.0 * (1.0 / 65536.0) - cam->yaw;
         if (gCamEntryYawOffset > 180.0f) {
@@ -269,26 +221,27 @@ void OccMapJumpForward(OccEntry *o) {
         } else if (gCamEntryYawOffset < -180.0f) {
             gCamEntryYawOffset += 360.0f;
         }
-        o->state = 0;
-        o->flags &= ~0x30;
-        if (s->showFade) {
+        o->state = OCC_STATE_ASLEEP;
+        o->flags &= ~(OCC_FLAG_RUNNING | OCC_FLAG_STOPPING);
+        if (s->guestPerched) {
             GuestPerchEnd();
         }
-        if (s->showPanel) {
+        if (s->guestAttached) {
             GuestAttachEnd();
         }
         FldRainFree();
-        gSaveData[0x668] = s->point;
-        FieldMapRequest(s->map, s->entry);
+        gSaveData[0x668] = s->unkA;
+        FieldMapRequest(s->map, s->entrance);
     }
 }
 
+/* notes where the thing is and how far it has to go (OCC_MOVE_OBJ_*) */
 void OccMoveForwardStart(OccEntry *o) {
-    OccMove *s = (OccMove *)o->params.raw;
-    void *m;
-    MovePos *p;
-    MoveFlare *f;
-    MoveArea *a;
+    OccMove *s = &o->params.move;
+    FieldActorModel *m;
+    FieldActorModel *p;
+    FldBg *f;
+    FldTreasure *a;
 
     o->timer = s->time;
     switch (s->ease) {
@@ -302,34 +255,38 @@ void OccMoveForwardStart(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        switch (((OccMove *)o->params.raw)->target) {
-        case 0:
+        switch (o->params.move.target) {
+        case OCC_MOVE_OBJ_OBJECT:
             m = FldObjGet(s->id);
             if (m == 0) {
-                goto fail;
+                OccEnd(o);
+                return;
             }
-            if (o->flags & 0x100) {
-                void *part = ChrModelFindPart(m, s->part);
+            if (o->flags & OCC_OPTION_1) {
+                FieldNode *part = ChrModelFindPart(m, s->part);
                 if (part == 0) {
-                    goto fail;
+                    OccEnd(o);
+                return;
                 }
                 ChrObjGetPositionOccOp(part, s->from);
             } else {
                 ObjGetPositionOccOp(m, s->from);
             }
             break;
-        case 1: {
-            void *e = EvtAreaGet(s->id);
+        case OCC_MOVE_OBJ_AREA: {
+            EvtArea *e = EvtAreaGet(s->id);
             if (e == 0) {
-                goto fail;
+                OccEnd(o);
+                return;
             }
             EvtAreaGetPosOccOp(e, s->from);
             break;
         }
         case 3: {
-            void *l = FldPointLightGet(s->id);
+            FieldLight *l = FldPointLightGet(s->id);
             if (l == 0) {
-                goto fail;
+                OccEnd(o);
+                return;
             }
             LightGetPositionOccOp(l, s->from);
             break;
@@ -337,7 +294,8 @@ void OccMoveForwardStart(OccEntry *o) {
         case 4:
             f = FldBgFindById(s->id);
             if (f == 0) {
-                goto fail;
+                OccEnd(o);
+                return;
             }
             s->from[0] = f->pos[0];
             s->from[1] = f->pos[1];
@@ -346,7 +304,6 @@ void OccMoveForwardStart(OccEntry *o) {
         case 5:
             a = FldTreasureGet(s->id);
             if (a == 0) {
-        fail:
                 OccEnd(o);
                 return;
             }
@@ -389,17 +346,9 @@ void OccMoveForwardStart(OccEntry *o) {
     }
 }
 
-static inline void AddAccel(f32 *d, f32 *accel) {
-    s32 k;
-    for (k = 0; k < 3; k++) {
-        if (d[k] != 0.0f) {
-            d[k] += *accel;
-        }
-    }
-}
-
+/* a frame of the movement: a step every interval (ease 0) or along the eased curve */
 void OccMoveForward(OccEntry *o) {
-    OccMove *s = (OccMove *)o->params.raw;
+    OccMove *s = &o->params.move;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -410,9 +359,9 @@ void OccMoveForward(OccEntry *o) {
     Vec4 eye3;
     Vec4 at3;
     s16 cam4[2];
-    void *model;
-    MoveFlare *f;
-    MovePos *a;
+    FieldActorModel *model;
+    FldBg *f;
+    FieldActorModel *a;
     s32 i;
     s32 k;
 
@@ -423,15 +372,15 @@ void OccMoveForward(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccMove *)o->params.raw)->target) {
-        case 0:
-            if (o->flags & 0x100) {
+        switch (o->params.move.target) {
+        case OCC_MOVE_OBJ_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
                 model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
                 }
                 for (i = s->part; i <= s->last; i++) {
-void *p = ChrModelFindPart(model, i);
+                    FieldNode *p = ChrModelFindPart(model, i);
                     if (p != 0) {
                         ChrObjGetPositionOccOp(p, v);
                         for (k = 0; k < 3; k++) {
@@ -444,7 +393,7 @@ void *p = ChrModelFindPart(model, i);
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                    void *m = FldObjGet(s->id + i);
+                    FieldActorModel *m = FldObjGet(s->id + i);
                     if (m != 0) {
                         ObjGetPositionOccOp(m, v);
                         for (k = 0; k < 3; k++) {
@@ -457,9 +406,9 @@ void *p = ChrModelFindPart(model, i);
                 }
             }
             break;
-        case 1:
+        case OCC_MOVE_OBJ_AREA:
             for (i = 0; i <= s->last; i++) {
-                void *m = EvtAreaGet(s->id + i);
+                EvtArea *m = EvtAreaGet(s->id + i);
                 if (m != 0) {
                     EvtAreaGetPosOccOp(m, v);
                     for (k = 0; k < 3; k++) {
@@ -471,9 +420,9 @@ void *p = ChrModelFindPart(model, i);
                 }
             }
             break;
-        case 3:
+        case OCC_MOVE_OBJ_LIGHT:
             for (i = 0; i <= s->last; i++) {
-                void *m = FldPointLightGet(s->id + i);
+                FieldLight *m = FldPointLightGet(s->id + i);
                 if (m != 0) {
                     LightGetPositionOccOp(m, v);
                     for (k = 0; k < 3; k++) {
@@ -485,15 +434,15 @@ void *p = ChrModelFindPart(model, i);
                 }
             }
             break;
-        case 4:
+        case OCC_MOVE_OBJ_BG:
             f = FldBgFindById(s->id);
             for (k = 0; k < 2; k++) {
                 f->pos[k] += s->delta[k];
             }
             break;
-        case 5:
+        case OCC_MOVE_OBJ_TREASURE:
             for (i = 0; i <= s->last; i++) {
-                MoveArea *area = FldTreasureGet(s->id + i);
+                FldTreasure *area = FldTreasureGet(s->id + i);
                 if (area != 0) {
                     a = area->model;
                     a->pos[0] += s->delta[0];
@@ -502,7 +451,7 @@ void *p = ChrModelFindPart(model, i);
                 }
             }
             break;
-        case 6:
+        case OCC_MOVE_OBJ_FLARE:
             FldLensFlareSetOn(0);
             FldLensFlareGet(&cam1[0], &cam1[1], eye1, at1);
             if (__builtin_fabsf(s->to[0]) >= 0.1) {
@@ -516,7 +465,7 @@ void *p = ChrModelFindPart(model, i);
             }
             FldLensFlareSet(eye1);
             break;
-        case 7:
+        case OCC_MOVE_OBJ_FLARE_AT:
             FldLensFlareSetOn(1);
             FldLensFlareGet(&cam2[0], &cam2[1], eye2, at2);
             at2[0] += s->delta[0];
@@ -539,11 +488,11 @@ void *p = ChrModelFindPart(model, i);
     case 3:
     case 4:
         OccInterpVec(o, v);
-        switch (((OccMove *)o->params.raw)->target) {
-        case 0:
+        switch (o->params.move.target) {
+        case OCC_MOVE_OBJ_OBJECT:
         {
-            void *h = FldObjGet(s->id);
-            if (o->flags & 0x100) {
+            FieldActorModel *h = FldObjGet(s->id);
+            if (o->flags & OCC_OPTION_1) {
                 ChrObjSetPositionOccOp(ChrModelFindPart(h, s->part), v);
             } else {
                 ObjMoveToOccOp(h, v);
@@ -565,10 +514,10 @@ void *p = ChrModelFindPart(model, i);
             break;
         case 5:
         {
-            MoveArea *ar = FldTreasureGet(s->id);
-            ar->model->pos[0] = v[0];
-            ar->model->pos[1] = v[1];
-            ar->model->pos[2] = v[2];
+            FldTreasure *ar = FldTreasureGet(s->id);
+            ((FieldActorModel *)ar->model)->pos[0] = v[0];
+            ((FieldActorModel *)ar->model)->pos[1] = v[1];
+            ((FieldActorModel *)ar->model)->pos[2] = v[2];
             break;
         }
         case 6:
@@ -595,6 +544,7 @@ void *p = ChrModelFindPart(model, i);
     }
 }
 
+/* starts the movement back */
 void OccMoveBackwardStart(OccEntry *o) {
     OccTween *p = &o->params.tween;
 
@@ -607,8 +557,9 @@ void OccMoveBackwardStart(OccEntry *o) {
     }
 }
 
+/* a frame of the movement back */
 void OccMoveBackward(OccEntry *o) {
-    OccMove *s = (OccMove *)o->params.raw;
+    OccMove *s = &o->params.move;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -619,9 +570,9 @@ void OccMoveBackward(OccEntry *o) {
     Vec4 eye3;
     Vec4 at3;
     s16 cam4[2];
-    void *model;
-    MoveFlare *f;
-    MovePos *a;
+    FieldActorModel *model;
+    FldBg *f;
+    FieldActorModel *a;
     s32 i;
     s32 k;
 
@@ -633,25 +584,25 @@ void OccMoveBackward(OccEntry *o) {
             break;
         }
         for (k = 0; k < 3; k++) {
-            VecU *d = (VecU *)((u8 *)o + 0x50);
+            VecU *d = (VecU *)o->params.move.delta;
             if (d->f[k] != 0.0f) {
                 d->f[k] -= s->accel;
             }
         }
         switch (s->target) {
-        case 0:
-            if (o->flags & 0x100) {
+        case OCC_MOVE_OBJ_OBJECT:
+            if (o->flags & OCC_OPTION_1) {
                 model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
                 }
                 for (i = s->part; i <= s->last; i++) {
-                    void *p = ChrModelFindPart(model, i);
+                    FieldNode *p = ChrModelFindPart(model, i);
                     if (p != 0) {
                         ChrObjGetPositionOccOp(p, v);
                         for (k = 0; k < 3; k++) {
-                            if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
-                                v[k] -= ((OccMove *)o->params.raw)->delta[k];
+                            if (o->params.move.delta[k] != 0.0f) {
+                                v[k] -= o->params.move.delta[k];
                             }
                         }
                         ChrObjSetPositionOccOp(p, v);
@@ -659,12 +610,12 @@ void OccMoveBackward(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                    void *m = FldObjGet(s->id + i);
+                    FieldActorModel *m = FldObjGet(s->id + i);
                     if (m != 0) {
                         ObjGetPositionOccOp(m, v);
                         for (k = 0; k < 3; k++) {
-                            if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
-                                v[k] -= ((OccMove *)o->params.raw)->delta[k];
+                            if (o->params.move.delta[k] != 0.0f) {
+                                v[k] -= o->params.move.delta[k];
                             }
                         }
                         ObjMoveToOccOp(m, v);
@@ -672,43 +623,43 @@ void OccMoveBackward(OccEntry *o) {
                 }
             }
             break;
-        case 1:
+        case OCC_MOVE_OBJ_AREA:
             for (i = 0; i <= s->last; i++) {
-                void *m = EvtAreaGet(s->id + i);
+                EvtArea *m = EvtAreaGet(s->id + i);
                 if (m != 0) {
                     EvtAreaGetPosOccOp(m, v);
                     for (k = 0; k < 3; k++) {
-                        if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
-                            v[k] -= ((OccMove *)o->params.raw)->delta[k];
+                        if (o->params.move.delta[k] != 0.0f) {
+                            v[k] -= o->params.move.delta[k];
                         }
                     }
                     EvtAreaSetPosOccOp(m, v);
                 }
             }
             break;
-        case 3:
+        case OCC_MOVE_OBJ_LIGHT:
             for (i = 0; i <= s->last; i++) {
-                void *m = FldPointLightGet(s->id + i);
+                FieldLight *m = FldPointLightGet(s->id + i);
                 if (m != 0) {
                     LightGetPositionOccOp(m, v);
                     for (k = 0; k < 3; k++) {
-                        if (((OccMove *)o->params.raw)->delta[k] != 0.0f) {
-                            v[k] -= ((OccMove *)o->params.raw)->delta[k];
+                        if (o->params.move.delta[k] != 0.0f) {
+                            v[k] -= o->params.move.delta[k];
                         }
                     }
                     LightSetPositionOccOp(m, v);
                 }
             }
             break;
-        case 4:
+        case OCC_MOVE_OBJ_BG:
             f = FldBgFindById(s->id);
             for (k = 0; k < 2; k++) {
-                f->pos[k] -= ((OccMove *)o->params.raw)->delta[k];
+                f->pos[k] -= o->params.move.delta[k];
             }
             break;
-        case 5:
+        case OCC_MOVE_OBJ_TREASURE:
             for (i = 0; i <= s->last; i++) {
-                MoveArea *area = FldTreasureGet(s->id + i);
+                FldTreasure *area = FldTreasureGet(s->id + i);
                 if (area != 0) {
                     a = area->model;
                     a->pos[0] -= s->delta[0];
@@ -717,7 +668,7 @@ void OccMoveBackward(OccEntry *o) {
                 }
             }
             break;
-        case 6:
+        case OCC_MOVE_OBJ_FLARE:
             FldLensFlareGet(&cam1[0], &cam1[1], eye1, at1);
             if (__builtin_fabsf(s->to[0]) >= 0.1) {
                 eye1[0] -= s->delta[0];
@@ -730,7 +681,7 @@ void OccMoveBackward(OccEntry *o) {
             }
             FldLensFlareSet(eye1);
             break;
-        case 7:
+        case OCC_MOVE_OBJ_FLARE_AT:
             FldLensFlareGet(&cam2[0], &cam2[1], eye2, at2);
             at2[0] -= s->delta[0];
             at2[1] -= s->delta[1];
@@ -746,11 +697,11 @@ void OccMoveBackward(OccEntry *o) {
     case 3:
     case 4:
         OccInterpVec(o, v);
-        switch (((OccMove *)o->params.raw)->target) {
-        case 0:
+        switch (o->params.move.target) {
+        case OCC_MOVE_OBJ_OBJECT:
         {
-            void *h = FldObjGet(s->id);
-            if (o->flags & 0x100) {
+            FieldActorModel *h = FldObjGet(s->id);
+            if (o->flags & OCC_OPTION_1) {
                 ChrObjSetPositionOccOp(ChrModelFindPart(h, s->part), v);
             } else {
                 ObjMoveToOccOp(h, v);
@@ -772,10 +723,10 @@ void OccMoveBackward(OccEntry *o) {
             break;
         case 5:
         {
-            MoveArea *ar = FldTreasureGet(s->id);
-            ar->model->pos[0] = v[0];
-            ar->model->pos[1] = v[1];
-            ar->model->pos[2] = v[2];
+            FldTreasure *ar = FldTreasureGet(s->id);
+            ((FieldActorModel *)ar->model)->pos[0] = v[0];
+            ((FieldActorModel *)ar->model)->pos[1] = v[1];
+            ((FieldActorModel *)ar->model)->pos[2] = v[2];
             break;
         }
         case 6:

@@ -62,8 +62,8 @@ void BtlMod108Move99Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 3, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 3, 1.0f);
             } else if (!(M(s32, v4, 0xb0) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -195,11 +195,11 @@ void BtlMod108Move99Proc(s32 a0) {
             if (BtlMotionEventFind(a0, 3, 0)) {
                 M(s32, a0, 0x54) = 7;
                 FxAfterimageStop(a0);
-                FxTraceStopAll(*(s32 *)a0);
+                FxTraceStop(*(s32 *)a0);
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
                 FxAfterimageStop(a0);
-                FxTraceStopAll(*(s32 *)a0);
+                FxTraceStop(*(s32 *)a0);
                 M(s32, a0, 0x28) = M(s32, v8, 0x38);
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x70);
                 M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
@@ -213,12 +213,12 @@ void BtlMod108Move99Proc(s32 a0) {
         break;
     case 3:
         if (M(s32, a0, 0x4c) < 32) {
-            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-            BtlUnitsSetSpeed(a0, 3, 1.0f);
+            BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+            BtlUnitsSetFade(a0, 3, 1.0f);
         } else {
             M(s32, a0, 0x104) = 0;
             CameraStart(1, 64, 0, 0);
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;
             M(s32, a0, 0x4c) = 0;

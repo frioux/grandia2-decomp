@@ -1,15 +1,18 @@
-/* The areas of the map that characters are tenants of. */
+/* The tenants of a map: its townspeople and monsters, the areas they keep to
+ * and the scripts they run. */
 #ifndef FIELD_TENANT_H
 #define FIELD_TENANT_H
 
 #include "common.h"
-#include "field_trail.h"
-
-struct FldMoveCmd;
 #include "field_party.h"
 
+/* The part of the map a tenant keeps to. */
 typedef struct ChrTenantArea {
-    u8 unk0[0x68];
+    u16 id;
+    s16 motion;
+    f32 box[4];         /* x0, z0, x1, z1 */
+    f32 home[3];
+    f32 points[6][3];   /* the places of a beat; one at the origin is not used */
 } ChrTenantArea;
 
 typedef struct ChrTenantAreaTable {
@@ -19,92 +22,141 @@ typedef struct ChrTenantAreaTable {
 
 extern ChrTenantAreaTable *chrTenantAreas;
 
-/* The tenant's record in the map. */
+/* a script of a tenant's behaviour */
+typedef struct ChrTenantCommand {
+    u16 op;
+    u16 arg2;
+    u16 arg3;
+} ChrTenantCommand;
+
+typedef struct ChrTenantTrack {
+    u16 pad0;
+    s16 unk2;
+    s16 unk4;
+    ChrTenantCommand commands[32];
+} ChrTenantTrack;
+
+/* one of the models of a tenant that is a chain of them */
+typedef struct TenantPart {
+    u16 motion;
+    u8 unk2;
+    u8 type;            /* 0: none */
+    u8 curType;
+    s8 unk5;
+    u8 pad6[2];
+    FieldActorModel *model;
+    s16 unkC;           /* -1 without a model */
+} TenantPart;
+
+/* The rest of a tenant with TENANT_HAS_PARTS. */
 typedef struct TenantRecord {
-    u8 unk0[0x2];
-    s16 range;      /* how far it sees */
-    s16 fov;        /* and how wide, in degrees */
+    u16 unk0;
+    s16 range;          /* how far it sees */
+    s16 fov;            /* and how wide, in degrees */
     u8 unk6;
-    u8 senses;      /* TENANT_SENSE_* */
-    s16 flagId;     /* the scenario flag that keeps it hidden */
-    s16 soundBase;  /* frames between its sounds */
-    s16 soundRange; /* and up to how many more, at random */
-    s16 sound;
-    s16 alertSound; /* made when the leader is seen */
+    u8 senses;          /* TENANT_SENSE_* */
+    s16 flagId;         /* the scenario flag that keeps it hidden */
+    s16 soundWait;      /* frames between its sounds, */
+    s16 soundWaitRange; /* plus up to this many */
+    u16 sound;
+    u16 unk10;
     s16 soundTimer;
+    TenantPart parts[4];
+    s32 trail;          /* the parts follow it along this, when there are two or more */
 } TenantRecord;
 
 #define TENANT_SENSE_HEARING 1
 #define TENANT_SENSE_SIGHT 4
 
-/* An area a tenant can be in, its middle and the six places of its beat; a
- * place at the origin is not used. */
-typedef struct TenantPlaces {
-    u8 unk0[0x2];
-    s16 count;      /* how many places the beat has */
-    f32 x0, z0, x1, z1;
-    f32 center[3];
-    struct {
-        f32 x, y, z;
-    } p[6];
-} TenantPlaces;
+/* TenantChr.flags */
+#define TENANT_SHOWN 0x1
+#define TENANT_ACTIVE 0x2
+#define TENANT_GROUND 0x4           /* stands on the ground */
+#define TENANT_HAS_PARTS 0x10
+#define TENANT_UPDATE 0x20
+#define TENANT_POSED 0x40           /* keeps its own motion rather than walking */
+#define TENANT_FACE_MOVE 0x80       /* turns the way it moves */
+#define TENANT_SOLID 0x800
+#define TENANT_PRESENT 0x1000       /* cleared by its scenario flag */
+#define TENANT_FLY_MOVE 0x2000      /* moves over the ground, falling to its height */
+#define TENANT_GROUND_ASIDE 0x8000  /* TENANT_GROUND, put aside for a fidget */
 
-/* The motions of one way of behaving, by the AI's state. */
-typedef struct TenantMotionSet {
-    s32 motion[5];
-} TenantMotionSet;
+/* TenantChr.flags2 */
+#define TENANT2_AI 0x1
+#define TENANT2_STANCE 0x2          /* stays in motion 4 */
+#define TENANT2_SOLID_ASIDE 0x4     /* TENANT_SOLID, put aside for a fidget */
 
-/* A townsperson. */
-typedef struct TenantChr {
-    u8 unk0[0x2];
-    s16 no;
-    u16 aiState;
-    u16 aiFlags;
+/* TenantChr.aiState: which of the scripts of a set it runs */
+#define TENANT_AI_FIRST 0
+#define TENANT_AI_ROUTINE 1
+#define TENANT_AI_NOTICED 2         /* it has seen the leader */
+#define TENANT_AI_TURN_BACK 3
+
+/* TenantChr.state while a command takes more than a frame */
+#define TENANT_OP_APPEAR 0x11
+#define TENANT_OP_DISAPPEAR 0x12
+#define TENANT_OP_ICON 0x14
+#define TENANT_OP_FIDGET 0x15
+#define TENANT_OP_TURN 0x1C
+
+/* a tenant as the map describes it */
+typedef struct TenantDefPart {
+    s16 id;             /* the model */
+    u8 type;
+    u8 pad3;
+    u16 motion;
+    s16 soundWait;
+    s16 soundWaitRange;
+    u16 sound;
+    u16 unkC;
+} TenantDefPart;
+
+typedef struct TenantDef {
+    u16 id;
+    u16 kind;
+    s16 model;
+    u16 unk6;
+    u16 flagId;
     s16 flags;
-    u16 flags2;      /* the flags put aside while a command runs */
+    f32 turn;           /* degrees */
+    u16 unk10;
+    u16 fov;
+    u16 range;
+    u8 unk16;
+    u8 pad17;
+    TenantDefPart parts[4];
+    u8 pad50[0x28];     /* the numbers of its areas and scripts */
+} TenantDef;
+
+/* A townsperson or monster that lives on the map. */
+typedef struct TenantChr {
+    s16 kind;
+    s16 no;
+    u16 aiState;        /* TENANT_AI_* */
+    u16 aiFlags;
+    s16 flags;          /* TENANT_* */
+    u16 flags2;         /* TENANT2_* */
     FieldActorModel *model;
-    u8 unk10[0x4];
+    u8 pad10[0x4];
     f32 speed;
     f32 vel[3];
-    s32 dir;          /* 0x10000 is a turn */
+    s32 dir;            /* 0x10000 is a turn */
     f32 unk28[3];
     s32 turnStep;
     f32 from[3];
-    s8 style;         /* which of the motion sets */
-    s8 state;         /* which command is under way */
-    s8 opDone;
-    u8 unk47[0x1];
-    s16 wait;         /* frames left of the command */
-    s16 message;     /* the occasion it starts when spoken to */
-    TenantRecord *record; /* a TenantLine for one that leads followers */
-    TenantMotionSet motionSets[4];
-    TenantPlaces *places[4]; /* one for each area it can be put in */
+    s8 set;             /* which of the areas and sets of scripts */
+    s8 state;           /* TENANT_OP_*: which command is under way */
+    s8 pc;              /* the script's command; -1 while turning back */
+    u8 pad47[0x1];
+    s16 wait;           /* frames left of the command */
+    s16 message;        /* the occasion it starts when spoken to */
+    TenantRecord *record;
+    ChrTenantTrack *scripts[4][5];
+    ChrTenantArea *areas[4];
     f32 radius;
-    void *area;       /* the floor under it */
-    struct FldMoveCmd *moves; /* the move commands it is under */
+    s32 area;
+    s32 moves;          /* the move commands it is under */
 } TenantChr;
-
-/* A follower in a line of tenants. */
-typedef struct TenantLink {
-    u8 unk0[0x2];
-    u8 speed;        /* 1 closing up, 2 dropping back */
-    u8 unk3;
-    u8 used;
-    s8 gap;          /* how many points of the trail behind the one before */
-    u8 unk6[0x2];
-    FieldActorModel *model;
-    s16 moveCmd;
-    u8 unkE[0x2];
-} TenantLink;
-
-/* What a tenant with flags 0x10 has in place of a record. */
-typedef struct TenantLine {
-    u8 unk0[0x7];
-    s8 flags;        /* 8 keeps the gaps, 0x10 springs */
-    u8 unk8[0xC];
-    TenantLink link[4];
-    ChrTrail *trail;
-} TenantLine;
 
 typedef struct ChrTenantList {
     s32 count;
@@ -112,20 +164,6 @@ typedef struct ChrTenantList {
 } ChrTenantList;
 
 extern ChrTenantList *chrTenants;
-
-/* One command of a tenant's walking track. */
-typedef struct ChrTenantOp {
-    s16 op;
-    s16 arg1;
-    s16 arg2;
-} ChrTenantOp;
-
-typedef struct ChrTenantTrack {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    ChrTenantOp ops[32];
-} ChrTenantTrack;
 
 typedef struct ChrTenantTrackPool {
     s32 count;

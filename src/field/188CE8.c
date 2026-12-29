@@ -4,10 +4,10 @@
 extern s8 D_00236B7D;
 extern s8 gFieldAreaMapOpen;
 extern s8 gFieldMenuOpen;
-extern s8 D_00246600;
+extern s8 gDebugItemViewOpen;
 
 void MenuOpenFlagsClear(void) {
-    D_00246600 = 0;
+    gDebugItemViewOpen = 0;
     gFieldAreaMapOpen = 0;
     gFieldMenuOpen = 0;
     D_00236B7D = 0;

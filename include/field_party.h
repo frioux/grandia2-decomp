@@ -6,34 +6,16 @@
 #define FIELD_PARTY_H
 
 #include "common.h"
+#include "field_model.h"
 #include "field_trail.h"
+#include "ninja.h"
+
+#define PARTY_MAX 4
 
 struct FldMoveCmd;
 
-/* the part of a party member's model that says where it is and how it moves */
-typedef struct FieldActorModel {
-    u8 pad0[2];
-    u16 kind;
-    u32 flags;   /* 8: not there */
-    f32 pos[3];
-    s32 ang[3];  /* 0x10000 is a turn */
-    u8 pad20[0x12];
-    u16 attr;    /* +0x32 */
-    u16 blend;
-    u8 alpha;
-    u8 pressed;  /* counts up while an area of kind 4 is over it */
-    s16 motion;  /* +0x38 */
-    u8 pad3A[2];
-    void *work;  /* +0x3C */
-    f32 frame;   /* +0x40 */
-    f32 motSpeed;
-    f32 moved[3]; /* how far it was last moved */
-    f32 unk54;
-    f32 yaw;
-    s32 unk5C;
-    f32 radius;
-    s32 texList; /* +0x64 */
-} FieldActorModel;
+/* its model; the name is of before the type was shared */
+typedef ChrModel FieldActorModel;
 
 typedef struct FieldActor {
     s16 unk0;
@@ -50,30 +32,28 @@ typedef struct FieldActor {
     f32 vector[3];
     s32 direction; /* 0x10000 is a turn */
     FieldActorModel *model;
-    void *onTarget; /* the floor under it */
+    void *onTarget;           /* the floor under it */
     struct FldMoveCmd *moves; /* the move commands it is under */
-} FieldActor;
+    NJS_OBJECT *shadow;
+} FieldActor; /* size 0x34 */
 
-/* A tenant (model at 0xC) or a party member (partyModel at 0x24), for the
- * occasion handlers that treat both alike. */
-typedef struct OccWho {
-    u8 unk0[0x8];
-    u16 flags;
-    u16 actFlags;
-    FieldActorModel *model;
-    u8 unk10[0x14];
-    FieldActorModel *partyModel;
-} OccWho;
+/* where the leader has been (field_trail.h) */
+typedef ChrTrail PartyTrail;
 
-/* gParty: who walks the map together, and the leader's trail */
+/* the party: those in it, the leader first */
 typedef struct {
-    s8 unk0;
+    s8 stopped;   /* 1: the pad does not move it */
     u8 flags;
-    s16 count;              /* +0x2 */
-    FieldActor *members[16];
-    ChrTrail *trail;        /* +0x44 */
-} PartyState;
+    s16 count;
+    FieldActor *members[PARTY_MAX];
+    FieldActor *ghosts[6]; /* copies of the leader, or of the next one when there is one */
+    s32 unk2C[6];
+    PartyTrail *trail;
+} Party;
+
+extern Party gParty;
 
 FieldActor *PartyMemberGet(s32 index);
+FieldActor *PartyGetMemberById(s32 id);
 
 #endif

@@ -34,8 +34,8 @@ void FxMod15AUpdate(s32 a0) {
         func_015A0478(a0, v8);
         if (M(s32, a0, 0xc) < 33) {
             v10 = (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            BtlUnitsSetSpeed(v4, 7, v10);
-            BtlUnitsSetSpeed(v4, 1, 1.0f);
+            BtlUnitsSetFade(v4, 7, v10);
+            BtlUnitsSetFade(v4, 1, 1.0f);
         } else if (!(M(s32, v8, 0x1c))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -76,8 +76,8 @@ void FxMod15AUpdate(s32 a0) {
         }
         if (((M(s32, a0, 0xc) >= 31) && (M(s32, a0, 0xc) < 61))) {
             v10 = (((f32)((M(s32, a0, 0xc)) - 30)) / 3e+01f);
-            BtlUnitsSetSpeed(v4, 2, v10);
-            BtlUnitsSetSpeed(v4, 1, (1.0f - v10));
+            BtlUnitsSetFade(v4, 2, v10);
+            BtlUnitsSetFade(v4, 1, (1.0f - v10));
         }
         if (M(s32, a0, 0xc) == 75) {
             M(s32, vC, 0x88) = 0;
@@ -108,7 +108,7 @@ void FxMod15AUpdate(s32 a0) {
     case 7:
         if (((M(s32, a0, 0xc) >= 33) && (M(s32, a0, 0xc) < 61))) {
             v10 = (((f32)((M(s32, a0, 0xc)) - 32)) / 28.0f);
-            BtlUnitsSetSpeed(v4, 2, (1.0f - v10));
+            BtlUnitsSetFade(v4, 2, (1.0f - v10));
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, v10, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, v10, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, v10, 1.0f, 1.0f, 1.0f);
@@ -135,7 +135,7 @@ void FxMod15AUpdate(s32 a0) {
         if (M(s32, a0, 0xc) == 62) {
             BtlFadeStart(1, 0xc0ffffff, 0xffffff, 12);
             UnitHitReaction((((M(s32, v4, 0x58)) * 0x254) + (*(s32 *)btlUnitsPtr)), (((M(s32, v4, 0xa8)) + 0x8000) & 0xffff), 0.0f, 0);
-            BtlUnitsSetSpeed(v4, 2, 0.0f);
+            BtlUnitsSetFade(v4, 2, 0.0f);
             M(s32, v8, 0x20)++;
         }
         break;
@@ -164,8 +164,8 @@ void FxMod15AUpdate(s32 a0) {
             CameraStart(1, 128, 0, 0);
         }
         if (((M(s32, a0, 0xc) >= 97) && (M(s32, a0, 0xc) < 129))) {
-            BtlUnitsSetSpeed(v4, 7, (((f32)((M(s32, a0, 0xc)) - 96)) / 32.0f));
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 7, (((f32)((M(s32, a0, 0xc)) - 96)) / 32.0f));
+            BtlUnitsSetFade(v4, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 128) {
             *(s32 *)a0 = 0;

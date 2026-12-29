@@ -68,7 +68,7 @@ void func_01A42A18(s32 a0) {
         if (M(s32, v8, 0x4) > 0) {
             if (M(s32, v8, 0x4) < 0x201) {
                 M(f32, a0, 0x84) = (M(f32, a0, 0x84) - 0.4f);
-                BtlUnitsSetSpeed(a0, 1, (1.0f - (((f32)(M(s32, v8, 0x4))) / 512.0f)));
+                BtlUnitsSetFade(a0, 1, (1.0f - (((f32)(M(s32, v8, 0x4))) / 512.0f)));
                 M(f32, a0, 0x10) = (1.0f - (M(f32, a0, 0xc) * M(f32, a0, 0xc)));
                 if (!((M(s32, v8, 0x4) != 0x200) || (M(s32, v4, 0x858) < 0))) {
                     sdStop(M(s32, v4, 0x858));
@@ -82,7 +82,7 @@ void func_01A42A18(s32 a0) {
                 if (M(f32, v8, 0x10) <= 0.0f) {
                     *(s32 *)v8 = 0;
                     M(s32, a0, 0x104) = 0;
-                    BtlUnitsSetSpeed(a0, 1, 0.0f);
+                    BtlUnitsSetFade(a0, 1, 0.0f);
                     return;
                 }
                 M(f32, v8, 0xc) = (M(f32, v8, 0x10) * 8.0f);

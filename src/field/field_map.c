@@ -111,7 +111,7 @@ extern s32 gFieldProgramArg;
 extern SavedPlace *gFieldArgData;
 extern s32 gFieldEntryBackHeading;
 extern void PartySetPositionAll(Vec *);
-extern void FldMoveCmdGlobalAdd12(s32, f32);
+extern void FldMoveCmdFadeLevel(s32, f32);
 extern EntryPoint *MapEntranceFindById(s32);
 extern Actor *PartyMemberGet(s32);
 extern void FldObjMoveVelocityDirect(Actor *, void *, s32, f32);
@@ -524,7 +524,7 @@ void FieldPlaceAtEntry(void) {
             position.z = gFieldArgData->position.z;
             PartySetPositionAll(&position);
         }
-        FldMoveCmdGlobalAdd12(0x1E, 0.0f);
+        FldMoveCmdFadeLevel(0x1E, 0.0f);
         return;
     }
     entry = MapEntranceFindById(gFieldEntry);
@@ -546,13 +546,13 @@ void FieldPlaceAtEntry(void) {
     actor = PartyMemberGet(0);
     if (entry->camera >= 0) {
         if (entry->camera == 1) {
-            FldMoveCmdGlobalAdd12(entry->cameraArg, 0.0f);
+            FldMoveCmdFadeLevel(entry->cameraArg, 0.0f);
         }
         if (entry->cameraFrames > 0) {
             FldObjMoveVelocityDirect(actor, entry->cameraData, 0, entry->cameraFrames);
         }
     } else {
-        FldMoveCmdGlobalAdd12(0x1E, 0.0f);
+        FldMoveCmdFadeLevel(0x1E, 0.0f);
         switch (entry->camera) {
         case -1:
             FldObjMoveVelocityDirect(actor, entry->cameraData, 0, 20.0f);

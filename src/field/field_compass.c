@@ -51,11 +51,11 @@ extern void FieldPolarOffset(NJS_POINT3 *out, f32 x, f32 y, f32 angle);
 extern s32 gFieldMapCompassPlaceCount;
 extern void EvtScnrFlagSet(u16 flag, s32 value);
 extern CompassPlace *gFieldMapCompassPlaces;
-extern Anims D_00240BE0;
+extern Anims gFieldCompassAnimsInit;
 extern u8 *gCompassTextBuffer;
 extern s32 gFieldPlayFrames;
-extern f32 D_00246A7C;
-extern f32 D_002373EC;
+extern f32 gFieldCompassIdleSwing;
+extern f32 gFieldCompassPlaceDistance;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 FieldGetState(void);
 extern Camera *FldCamConfigGet(void);
@@ -194,7 +194,7 @@ void FieldCompassCollectPlaces(void) {
             entry++;
             continue;
         }
-        if (gSaveData->radarArea == entry->area) {
+        if (gSaveData->compassZone == entry->area) {
             gFieldCompassPlaces.index[gFieldCompassPlaces.count] = i;
             gFieldCompassPlaces.count++;
         }
@@ -215,7 +215,7 @@ void FieldCompassSetPlace(s32 place) {
 s32 FieldCompassDraw(void) {
     NJS_POINT3 way;
     CompassPlace *place = gFieldMapCompassPlaces;
-    Anims anims = D_00240BE0;
+    Anims anims = gFieldCompassAnimsInit;
     f32 fadeColor;
     f32 fadeRate;
     f32 *at;
@@ -295,9 +295,9 @@ s32 FieldCompassDraw(void) {
         }
     }
     actor = PartyMemberGet(0);
-    if (((((actor->vector[0] == 0.0f) && (actor->vector[1] == 0.0f)) && (actor->vector[2] == 0.0f)) && (gFieldPad->buttonsPressed == 0.0f)) && (gFieldPad->buttons == 0.0f)) {
-        D_00246A7C = sinf((f32) gFieldPlayFrames);
-        gFieldCompassSprites[0].ang += turn + ((s32) ((D_00246A7C * 65536.0) / 360.0));
+    if (((((actor->vector[0] == 0.0f) && (actor->vector[1] == 0.0f)) && (actor->vector[2] == 0.0f)) && (gFieldPad->triggerL == 0.0f)) && (gFieldPad->triggerR == 0.0f)) {
+        gFieldCompassIdleSwing = sinf((f32) gFieldPlayFrames);
+        gFieldCompassSprites[0].ang += turn + ((s32) ((gFieldCompassIdleSwing * 65536.0) / 360.0));
     } else {
         gFieldCompassSprites[0].ang += turn;
     }
@@ -306,7 +306,7 @@ s32 FieldCompassDraw(void) {
         dx = x - place->x;
         dz = z - placeZ;
     }
-    D_002373EC = njSqrt((dx * dx) + (dz * dz));
+    gFieldCompassPlaceDistance = njSqrt((dx * dx) + (dz * dz));
     if (gFieldCompassDistance == 99999.0f) {
         s32 length;
         memset(gCompassTextBuffer, 0, 0x400);
@@ -317,25 +317,25 @@ s32 FieldCompassDraw(void) {
         }
     }
     if (FieldCamGetZoomMode() >= 2) {
-        if (D_002373EC <= 1000.0f) {
+        if (gFieldCompassPlaceDistance <= 1000.0f) {
             gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = 0.0f;
-        } else if (D_002373EC <= 12000.0f) {
-            gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = (D_002373EC - 1000.0f) / 11000.0f * 0.7f + 0.3;
+        } else if (gFieldCompassPlaceDistance <= 12000.0f) {
+            gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = (gFieldCompassPlaceDistance - 1000.0f) / 11000.0f * 0.7f + 0.3;
         } else {
             gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = 1.0f;
         }
     } else {
-        if (D_002373EC <= 7500.0f) {
-            if (D_002373EC <= 1600.0f) {
-                gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = D_002373EC / 1600.0f * 0.8f;
+        if (gFieldCompassPlaceDistance <= 7500.0f) {
+            if (gFieldCompassPlaceDistance <= 1600.0f) {
+                gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = gFieldCompassPlaceDistance / 1600.0f * 0.8f;
             } else {
-                gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = (D_002373EC - 1600.0f) / 5900.0f * 0.2f + 0.8f;
+                gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = (gFieldCompassPlaceDistance - 1600.0f) / 5900.0f * 0.2f + 0.8f;
             }
         } else {
             gFieldCompassSprites[2].sx = gFieldCompassSprites[2].sy = 1.0f;
         }
     }
-    gFieldCompassDistance = D_002373EC;
+    gFieldCompassDistance = gFieldCompassPlaceDistance;
     njDrawSprite2D(&gFieldCompassSprites[0], 1, -16.0f, 0x21);
     njDrawSprite2D(&gFieldCompassSprites[2], 0, -16.2f, 0x21);
     for (i = 0; i < 8; i++) {
@@ -359,5 +359,5 @@ s32 FieldCompassDraw(void) {
 
 /* tells the scripts which compass area the party is in, counted from 1 */
 void FieldPlaceToScriptVar(void) {
-    ScriptVarWrite(2, 0x120, gSaveData->radarArea + 1);
+    ScriptVarWrite(2, 0x120, gSaveData->compassZone + 1);
 }

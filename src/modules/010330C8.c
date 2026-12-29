@@ -84,7 +84,7 @@ void BtlMod103Move133Proc(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x74);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            FxTraceStopAll(*(s32 *)a0);
+            FxTraceStop(*(s32 *)a0);
             M(f32, a0, 0x108) = M(f32, a0, 0x10c) = 0.0f;
             M(s32, a0, 0x54)++;
         case 1:

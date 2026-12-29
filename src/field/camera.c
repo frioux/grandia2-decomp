@@ -194,7 +194,6 @@ typedef struct {
     f32 max;
 } S2140503;
 
-extern Motion *ChrModelGetMotion(Animated *, s16);
 /* the camera script interpreter */
 extern s32 gCamScrWait;          /* frames the script waits */
 extern s32 gCamScrAbortScript[];
@@ -222,7 +221,7 @@ extern CamScrPath D_249278;
 extern u8 *FldCamConfigGet(void);
 extern s16 FieldCamGetZoomMode(void);
 extern s32 EvtFlagSetByType(s16, s16, s32);
-extern s32 FldMoveCmdGlobalAdd32(s32 *, f32, f32);
+extern s32 FldMoveCmdLightPulse(s32 *, f32, f32);
 extern S2112C0Obj *PartyMemberGet(s32);
 extern s32 gCamScrStartPitch;
 extern s32 gCamScrStartYaw;
@@ -266,10 +265,10 @@ extern s32 gCamMatrixStack;
 extern f32 gCamLastLookAtX;
 extern f32 gCamLastLookAtY;
 extern f32 gCamLastLookAtZ;
-extern NJS_MATRIX D_002492B0;
-extern NJS_VECTOR D_002492F0;
-extern NJS_VECTOR D_00249300;
-extern CameraView D_00249328;
+extern NJS_MATRIX gCamYawMatrix;
+extern NJS_VECTOR gCamForwardAxis;
+extern NJS_VECTOR gCamForward;
+extern CameraView gCamShakenView;
 extern S249298 gCamScaledScreen;
 extern f32 gCamZoom;
 extern s32 DebugGetMode();
@@ -299,7 +298,7 @@ void CamScrReset(void *arg0);
 FieldCamera *CamGet(void);
 void CamLockSet(s32 arg0, s32 arg1);
 f32 CamFovDistance(s32 arg0);
-void CamPadTurn(CamPad *pad, FieldCamera *cam);
+void CamPadTurn(FieldPad *pad, FieldCamera *cam);
 void CamPadTurnReset(void);
 void CamApply(FieldCamera *camera);
 s32 CamTiltModeGet(void);
@@ -310,526 +309,11 @@ void CamScrApplyLimits(void);
 f32 CamScrClampYaw(f32 angle);
 f32 CamEdgeFade(void);
 
-s32 CamTypeSize(s16 *type) {
-    s16 t = *type;
-
-    if (t == 0x29) {
-        return 0x18;
-    }
-    if (t == 0x2A) {
-        return 0x1C;
-    }
-    return 0x18;
-}
-
-void VecAddDirCam(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 0;
-}
-
-void VecSubDirCam(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 0;
-}
-
-void VecScaleDirCam(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyDirCam(f32 *r, f32 *a) {
-    *r++ = *a++;
-    *r++ = a[0];
-    r[0] = a[1];
-    r[1] = 0;
-}
-
-void VecRotateQuarterDirCam(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeDirCam(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecAddPointCam(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 1.0f;
-}
-
-void VecSubPointCam(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 1.0f;
-}
-
-void VecSwapXWCam(f32 *v) {
-    f32 x = v[0];
-
-    v[0] = -v[3];
-    v[3] = (s32)x;
-}
-
-void VecScaleCam(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecMidCam(f32 *r, f32 *a, f32 *b) {
-    *r++ = (*a++ + *b++) * 0.5f;
-    r[0] = (a[0] + b[0]) * 0.5f;
-    r[1] = (a[1] + b[1]) * 0.5f;
-}
-
-void VecAddCam(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    r[0] = a[0] + b[0];
-    r[1] = a[1] + b[1];
-}
-
-void VecSubCam(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    r[0] = a[0] - b[0];
-    r[1] = a[1] - b[1];
-}
-
-void VecMulCam(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ * *b++;
-    r[0] = a[0] * b[0];
-    r[1] = a[1] * b[1];
-}
-
-void VecScale3Cam(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyCam(f32 *r, f32 *a) {
-    *r++ = *a++;
-    r[0] = a[0];
-    r[1] = a[1];
-}
-
-void VecRotateQuarterCam(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeCam(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecCrossCam(f32 *r, f32 *a, f32 *b) {
-    r += 2;
-    *r-- = a[0] * b[1] - a[1] * b[0];
-    *r-- = a[2] * b[0] - a[0] * b[2];
-    *r = a[1] * b[2] - a[2] * b[1];
-}
-
-f32 VecDotCam(f32 *a, f32 *b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-/* Snaps a direction to whichever of the four axis directions in the ground
- * plane it is nearest; y is kept. */
-void VecSnapToAxisCam(f32 *in, f32 *out) {
-    f32 x = *in++;
-    f32 y = in[0];
-    f32 z = in[1];
-    f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
-    f32 angle;
-
-    z *= scale;
-    x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
-    if (angle < 0.7853981f) {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = -1.0f;
-    } else if (angle < 2.3561946f) {
-        if (x < 0) {
-            *out++ = -1.0f;
-        } else {
-            *out++ = 1.0f;
-        }
-        out[0] = y;
-        out[1] = 0;
-    } else {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = 1.0f;
-    }
-}
-
-static inline void MoveTo(Mover *mover, f32 x, f32 y, f32 z) {
-    mover->delta.x = x - mover->position.x;
-    mover->delta.y = y - mover->position.y;
-    mover->position.x = x;
-    mover->delta.z = z - mover->position.z;
-    mover->position.y = y;
-    mover->position.z = z;
-}
-
-void ObjMoveToCam(Mover *mover, Vec *to) {
-    MoveTo(mover, to->x, to->y, to->z);
-}
-
-void ObjMoveToXYZCam(S20F3F0_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    f32 temp_f1;
-    f32 new_var; /* matching quirk */
-    f32 temp_f2;
-    temp_f1 = fparg0 - (arg0->unk8);
-    new_var = arg0->unkC;
-    temp_f2 = arg0->unk10;
-    arg0->unk50 = (f32) (fparg2 - temp_f2);
-    arg0->unk8 = fparg0;
-    arg0->unk48 = temp_f1;
-    arg0->unk4C = (f32) (fparg1 - new_var);
-    arg0->unkC = fparg1;
-    arg0->unk10 = fparg2;
-}
-
-/* Sets the node's angles from degrees. */
-void ObjSetRotationCam(FieldObj *object, f32 *degrees) {
-    object->ang[0] = degrees[0] * 65536.0 / 360.0;
-    object->ang[1] = degrees[1] * 65536.0 / 360.0;
-    object->ang[2] = degrees[2] * 65536.0 / 360.0;
-}
-
-void ObjSetRotationXYZCam(FieldObj *object, f32 x, f32 y, f32 z) {
-    object->ang[0] = x * 65536.0 / 360.0;
-    object->ang[1] = y * 65536.0 / 360.0;
-    object->ang[2] = z * 65536.0 / 360.0;
-}
-
-void ObjSetAngleCam(FieldObj *object, s32 *angle) {
-    object->ang[0] = angle[0];
-    object->ang[1] = angle[1];
-    object->ang[2] = angle[2];
-}
-
-void ObjSetScaleCam(FieldObj *object, f32 *scale) {
-    object->scl[0] = scale[0];
-    object->scl[1] = scale[1];
-    object->scl[2] = scale[2];
-}
-
-void ObjSetScaleXYZCam(FieldObj *object, f32 x, f32 y, f32 z) {
-    object->scl[0] = x;
-    object->scl[1] = y;
-    object->scl[2] = z;
-}
-
-void ObjGetPositionCam(FieldObj *object, f32 *pos) {
-    pos[0] = object->pos[0];
-    pos[1] = object->pos[1];
-    pos[2] = object->pos[2];
-}
-
-void ObjGetPositionXYZCam(FieldObj *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->pos[0];
-    *y = object->pos[1];
-    *z = object->pos[2];
-}
-
-/* The node's angles in degrees. */
-void ObjGetRotationCam(FieldObj *object, f32 *degrees) {
-    degrees[0] = object->ang[0] * 360.0 / 65536.0;
-    degrees[1] = object->ang[1] * 360.0 / 65536.0;
-    degrees[2] = object->ang[2] * 360.0 / 65536.0;
-}
-
-void ObjGetRotationXYZCam(FieldObj *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->ang[0] * 360.0 / 65536.0;
-    *y = object->ang[1] * 360.0 / 65536.0;
-    *z = object->ang[2] * 360.0 / 65536.0;
-}
-
-void ObjGetAngleCam(FieldObj *object, s32 *angle) {
-    angle[0] = object->ang[0];
-    angle[1] = object->ang[1];
-    angle[2] = object->ang[2];
-}
-
-void ObjGetScaleCam(FieldObj *object, f32 *scale) {
-    scale[0] = object->scl[0];
-    scale[1] = object->scl[1];
-    scale[2] = object->scl[2];
-}
-
-void ObjGetScaleXYZCam(FieldObj *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->scl[0];
-    *y = object->scl[1];
-    *z = object->scl[2];
-}
-
-void ObjTranslateCam(FieldObj *object, f32 *by) {
-    object->pos[0] += by[0];
-    object->pos[1] += by[1];
-    object->pos[2] += by[2];
-}
-
-void ObjTranslateXYZCam(FieldObj *object, f32 x, f32 y, f32 z) {
-    object->pos[0] += x;
-    object->pos[1] += y;
-    object->pos[2] += z;
-}
-
-/* Turns the node's position about `center` and gives it the same angles. */
-void ObjOrbitCam(FieldObj *object, f32 *center, f32 *degrees) {
-    FieldVec4 offset;
-
-    offset.x = object->pos[0] - center[0];
-    offset.y = object->pos[1] - center[1];
-    offset.z = object->pos[2] - center[2];
-    offset.w = 1.0f;
-    MtxPushMatrix(0);
-    njUnitMatrix(0);
-    njRotateXYZ(0, (s32)(degrees[0] * 65536.0 / 360.0), (s32)(degrees[1] * 65536.0 / 360.0),
-                (s32)(degrees[2] * 65536.0 / 360.0));
-    MtxTransformFull(&offset, &offset);
-    object->pos[0] = offset.x + center[0];
-    object->pos[1] = offset.y + center[1];
-    object->pos[2] = offset.z + center[2];
-    object->ang[0] = degrees[0] * 65536.0 / 360.0;
-    object->ang[1] = degrees[1] * 65536.0 / 360.0;
-    object->ang[2] = degrees[2] * 65536.0 / 360.0;
-}
-
-void ObjScaleByCam(FieldObj *object, f32 *by) {
-    object->scl[0] *= by[0];
-    object->scl[1] *= by[1];
-    object->scl[2] *= by[2];
-}
-
-void ObjScaleByXYZCam(FieldObj *object, f32 x, f32 y, f32 z) {
-    object->scl[0] *= x;
-    object->scl[1] *= y;
-    object->scl[2] *= z;
-}
-
-void ChrObjSetAlphaCam(FieldObj2 *object, s8 alpha) {
-    object->alpha = alpha;
-}
-
-void ChrObjGetAlphaCam(FieldObj2 *object, s32 *alpha) {
-    *alpha = object->alpha;
-}
-
-void ChrObjSetPositionCam(FieldObj2 *object, f32 *pos) {
-    object->pos[0] = pos[0];
-    object->pos[1] = pos[1];
-    object->pos[2] = pos[2];
-}
-
-void ChrObjSetPositionXYZCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->pos[0] = x;
-    object->pos[1] = y;
-    object->pos[2] = z;
-}
-
-/* Sets the node's angles from degrees. */
-void ChrObjSetRotationCam(FieldObj2 *object, f32 *degrees) {
-    object->ang[0] = degrees[0] * 65536.0 / 360.0;
-    object->ang[1] = degrees[1] * 65536.0 / 360.0;
-    object->ang[2] = degrees[2] * 65536.0 / 360.0;
-}
-
-void ChrObjSetRotationXYZCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->ang[0] = x * 65536.0 / 360.0;
-    object->ang[1] = y * 65536.0 / 360.0;
-    object->ang[2] = z * 65536.0 / 360.0;
-}
-
-void ChrObjSetAngleCam(FieldObj2 *object, s32 *angle) {
-    object->ang[0] = angle[0];
-    object->ang[1] = angle[1];
-    object->ang[2] = angle[2];
-}
-
-void ChrObjSetScaleCam(FieldObj2 *object, f32 *scale) {
-    object->scl[0] = scale[0];
-    object->scl[1] = scale[1];
-    object->scl[2] = scale[2];
-}
-
-void ChrObjSetScaleXYZCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->scl[0] = x;
-    object->scl[1] = y;
-    object->scl[2] = z;
-}
-
-void ChrObjGetPositionCam(FieldObj2 *object, f32 *pos) {
-    pos[0] = object->pos[0];
-    pos[1] = object->pos[1];
-    pos[2] = object->pos[2];
-}
-
-void ChrObjGetPositionXYZCam(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->pos[0];
-    *y = object->pos[1];
-    *z = object->pos[2];
-}
-
-/* The node's angles in degrees. */
-void ChrObjGetRotationCam(FieldObj2 *object, f32 *degrees) {
-    degrees[0] = object->ang[0] * 360.0 / 65536.0;
-    degrees[1] = object->ang[1] * 360.0 / 65536.0;
-    degrees[2] = object->ang[2] * 360.0 / 65536.0;
-}
-
-void ChrObjGetRotationXYZCam(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->ang[0] * 360.0 / 65536.0;
-    *y = object->ang[1] * 360.0 / 65536.0;
-    *z = object->ang[2] * 360.0 / 65536.0;
-}
-
-void ChrObjGetAngleCam(FieldObj2 *object, s32 *angle) {
-    angle[0] = object->ang[0];
-    angle[1] = object->ang[1];
-    angle[2] = object->ang[2];
-}
-
-void ChrObjGetScaleCam(FieldObj2 *object, f32 *scale) {
-    scale[0] = object->scl[0];
-    scale[1] = object->scl[1];
-    scale[2] = object->scl[2];
-}
-
-void ChrObjGetScaleXYZCam(FieldObj2 *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->scl[0];
-    *y = object->scl[1];
-    *z = object->scl[2];
-}
-
-void ChrObjTranslateCam(FieldObj2 *object, f32 *by) {
-    object->pos[0] += by[0];
-    object->pos[1] += by[1];
-    object->pos[2] += by[2];
-}
-
-void ChrObjTranslateXYZCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->pos[0] += x;
-    object->pos[1] += y;
-    object->pos[2] += z;
-}
-
-/* Turns the node's position about `center` and gives it the same angles. */
-void ChrObjOrbitCam(FieldObj2 *object, f32 *center, f32 *degrees) {
-    FieldVec4 offset;
-
-    offset.x = object->pos[0] - center[0];
-    offset.y = object->pos[1] - center[1];
-    offset.z = object->pos[2] - center[2];
-    offset.w = 1.0f;
-    MtxPushMatrix(0);
-    njUnitMatrix(0);
-    njRotateXYZ(0, (s32)(degrees[0] * 65536.0 / 360.0), (s32)(degrees[1] * 65536.0 / 360.0),
-                (s32)(degrees[2] * 65536.0 / 360.0));
-    MtxTransformFull(&offset, &offset);
-    object->pos[0] = offset.x + center[0];
-    object->pos[1] = offset.y + center[1];
-    object->pos[2] = offset.z + center[2];
-    object->ang[0] = degrees[0] * 65536.0 / 360.0;
-    object->ang[1] = degrees[1] * 65536.0 / 360.0;
-    object->ang[2] = degrees[2] * 65536.0 / 360.0;
-}
-
-void ChrObjScaleByCam(FieldObj2 *object, f32 *by) {
-    object->scl[0] *= by[0];
-    object->scl[1] *= by[1];
-    object->scl[2] *= by[2];
-}
-
-void ChrObjScaleByXYZCam(FieldObj2 *object, f32 x, f32 y, f32 z) {
-    object->scl[0] *= x;
-    object->scl[1] *= y;
-    object->scl[2] *= z;
-}
-
-void ChrObjSetMotionCam(FieldObj2 *object, s16 motion, f32 frame) {
-    object->motion = motion;
-    object->frame = frame;
-}
-
-void ChrObjSetMotionNumberCam(FieldObj2 *object, s16 motion) {
-    object->motion = motion;
-}
-
-f32 ChrObjGetMotionFrameCam(FieldObj2 *object) {
-    return object->frame;
-}
-
-void ChrObjSetMotionFrameCam(FieldObj2 *object, f32 frame) {
-    object->frame = frame;
-}
-
-/* holds the motion on its last frame */
-void ChrObjMotionHoldEndCam(FieldObj2 *object) {
-    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
-
-    if (motion != NULL) {
-        if (object->flags & FIELD_MOTION_LOOP) {
-            if (object->frame + 2.0f >= motion->frames) {
-                object->frame = motion->frames - 2.0f;
-            }
-        } else {
-            if (object->frame + 1.0f >= motion->frames) {
-                object->frame = motion->frames - 1.0f;
-            }
-        }
-    }
-}
-
-f32 ChrObjMotionLastFrameCam(FieldObj2 *object) {
-    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
-
-    if (motion == NULL) {
-        return -1.0f;
-    }
-    return motion->frames - 2;
-}
-
-void ChrObjSetFlagsCam(FieldObj2 *object, s32 flags, s32 on) {
-    if (on != 0) {
-        object->flags |= flags;
-    } else {
-        object->flags &= ~flags;
-    }
-}
-
-void ChrObjSetFlags2Cam(FieldObj2 *object, s32 flags, s32 on) {
-    if (on != 0) {
-        object->motion |= flags;
-    } else {
-        object->motion &= ~flags;
-    }
-}
+#define VEC_SUFFIX Cam
+#include "field_vec_funcs.h"
+
+#define OBJ_SUFFIX Cam
+#include "field_obj_funcs.h"
 
 static inline s32 TurnAngle(CamScrInterp *interp) {
     double full = 360.0;
@@ -948,10 +432,10 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             EvtFlagSetByType(1, 0xF0, gCamScrPc[1]);
             gCamScrPc += 2;
         } else if (*gCamScrPc == 0x10023) {
-            FldMoveCmdGlobalAdd32(gCamScrPc + 1, gCamScrPc[5], gCamScrPc[4]);
+            FldMoveCmdLightPulse(gCamScrPc + 1, gCamScrPc[5], gCamScrPc[4]);
             gCamScrPc += 6;
         } else if (*gCamScrPc == 0x10025) {
-            FldMoveCmdGlobalAdd32(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
+            FldMoveCmdLightPulse(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
             gCamScrPc += 6;
         } else if (*gCamScrPc == 0x10024) {
             if (!(gCamScrFlags & 2)) {
@@ -1784,7 +1268,7 @@ u8 *func_00212E88(void) {
     return D_00239DC8;
 }
 
-void CamPadZoom(CamPad *pad, FieldCamera *camera) {
+void CamPadZoom(FieldPad *pad, FieldCamera *camera) {
     f32 dist;
     f32 dist2;
     s16 stick;
@@ -1809,9 +1293,9 @@ f32 CamFovDistance(s32 arg0) {
     return temp_f20 * njTan(0x4000 - (arg0 >> 1));
 }
 
-void CamPadTiltStart(CamPad *pad, FieldCamera *camera) {
+void CamPadTiltStart(FieldPad *pad, FieldCamera *camera) {
     if (CamTiltModeGet() != 1) {
-        if (!(pad->unkC & 2)) {
+        if (!(pad->off & 2)) {
             CamTiltModeSet();
         }
     }
@@ -1838,7 +1322,7 @@ f32 CamTurnSpeedGet(void) {
     return gCamTurnSpeed;
 }
 
-void CamPadTurn(CamPad *pad, FieldCamera *cam) {
+void CamPadTurn(FieldPad *pad, FieldCamera *cam) {
     f32 angle;
     f32 limit;
     f32 speed;
@@ -1847,7 +1331,7 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
     angle = (cam->yaw * 360.0) / 65536.0;
     limit = CamEdgeFade();
     speed = gCamTurnSpeed * limit;
-    if ((gCamTurnTriggerL * decay) > ((f32) pad->pressureR)) {
+    if ((gCamTurnTriggerL * decay) > ((f32) pad->triggerL)) {
         t = PadPressureRatio(__fixunssfsi(gCamTurnTriggerL));
         angle += (t * t) * speed;
         gCamTurnTriggerL *= decay;
@@ -1855,12 +1339,12 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
             gCamTurnTriggerL = 0.0f;
         }
     } else
-        if (pad->pressureR > 20) {
-        t = PadPressureRatio(pad->pressureR - 20);
+        if (pad->triggerL > 20) {
+        t = PadPressureRatio(pad->triggerL - 20);
         angle += (t * t) * speed;
-        gCamTurnTriggerL = pad->pressureR;
+        gCamTurnTriggerL = pad->triggerL;
     }
-    if (((f32) pad->pressureL) < (gCamTurnTriggerR * decay)) {
+    if (((f32) pad->triggerR) < (gCamTurnTriggerR * decay)) {
         t = PadPressureRatio(__fixunssfsi(gCamTurnTriggerR));
         angle -= (t * t) * speed;
         gCamTurnTriggerR *= decay;
@@ -1868,10 +1352,10 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
             gCamTurnTriggerR = 0.0f;
         }
     } else
-        if (pad->pressureL > 20) {
-        t = PadPressureRatio(pad->pressureL - 20);
+        if (pad->triggerR > 20) {
+        t = PadPressureRatio(pad->triggerR - 20);
         angle -= (t * t) * speed;
-        gCamTurnTriggerR = pad->pressureL;
+        gCamTurnTriggerR = pad->triggerR;
     }
     cam->yaw = (angle * 65536.0) / 360.0;
 }
@@ -1881,7 +1365,7 @@ void CamPadTurnReset(void) {
     (*(s32 *) &gCamTurnTriggerR) = 0;
 }
 
-void CamPadTilt(CamPad *pad, FieldCamera *camera) {
+void CamPadTilt(FieldPad *pad, FieldCamera *camera) {
     s32 v = camera->pitch;
 
     if (pad->held & CAM_PAD_STICK) {
@@ -1901,7 +1385,7 @@ void CamPadTilt(CamPad *pad, FieldCamera *camera) {
     camera->pitch = v;
 }
 
-void CamTiltStep(CamPad *pad, FieldCamera *camera) {
+void CamTiltStep(FieldPad *pad, FieldCamera *camera) {
     f32 rate = gCamTiltFrames;
     if (gCamTiltEnabled == 1) {
         s32 max = gCamPitchHigh;
@@ -1946,13 +1430,13 @@ void CamApply(FieldCamera *camera) {
     s32 pitch, yaw;
 
     CamMatrixStackInit();
-    D_002492F0.x = 0.0f;
-    D_002492F0.y = 0.0f;
-    D_002492F0.z = 1.0f;
-    (*(void (**)(NJS_MATRIX *)) njUnitMatrixSlot)(&D_002492B0);
-    (*(void (**)(NJS_MATRIX *, s32)) njRotateYSlot)(&D_002492B0, camera->yaw);
-    (*(void (**)(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *)) njCalcVectorSlot)(&D_002492B0, &D_002492F0,
-                                                                              &D_00249300);
+    gCamForwardAxis.x = 0.0f;
+    gCamForwardAxis.y = 0.0f;
+    gCamForwardAxis.z = 1.0f;
+    (*(void (**)(NJS_MATRIX *)) njUnitMatrixSlot)(&gCamYawMatrix);
+    (*(void (**)(NJS_MATRIX *, s32)) njRotateYSlot)(&gCamYawMatrix, camera->yaw);
+    (*(void (**)(NJS_MATRIX *, NJS_VECTOR *, NJS_VECTOR *)) njCalcVectorSlot)(&gCamYawMatrix, &gCamForwardAxis,
+                                                                              &gCamForward);
     x = camera->lookAt[0];
     y = camera->lookAt[1];
     z = camera->lookAt[2];
@@ -1977,9 +1461,9 @@ void CamApply(FieldCamera *camera) {
         }
     }
     if (!(camera->flags & 2)) {
-        view->eye.x = D_00249300.x * njCos(pitch & 0xFFFF) * dist + x;
+        view->eye.x = gCamForward.x * njCos(pitch & 0xFFFF) * dist + x;
         view->eye.y = njSin(pitch) * dist + y;
-        view->eye.z = D_00249300.z * njCos(pitch) * dist + z;
+        view->eye.z = gCamForward.z * njCos(pitch) * dist + z;
     }
     if (!(camera->flags & 4)) {
         dx = x - view->eye.x;
@@ -2028,11 +1512,11 @@ void CamApply(FieldCamera *camera) {
             }
         }
     }
-    D_00249328 = *view;
-    D_00249328.eye.x += *(f32 *) &camera->unk60;
-    D_00249328.eye.y += *(f32 *) &camera->unk64;
-    D_00249328.eye.z += *(f32 *) &camera->unk68;
-    (*(void (**)(CameraView *)) njSetCameraSlot)(&D_00249328);
+    gCamShakenView = *view;
+    gCamShakenView.eye.x += *(f32 *) &camera->unk60;
+    gCamShakenView.eye.y += *(f32 *) &camera->unk64;
+    gCamShakenView.eye.z += *(f32 *) &camera->unk68;
+    (*(void (**)(CameraView *)) njSetCameraSlot)(&gCamShakenView);
     (*(Screen *) &gCamDefaultScreen) = (*(FieldScreen *) &gFieldDisplay).base;
     (*(void (**)(Screen *)) njSetScreenSlot)((Screen *) &gCamDefaultScreen);
     screen = &(*(FieldScreen *) &gFieldDisplay).zoomed;
@@ -2287,7 +1771,7 @@ f32 CamEdgeFade(void) {
     if (mode != 4 && !(limits->flags & 0x10)) {
         return edge;
     }
-    if (gFieldPad->buttonsPressed > gFieldPad->buttons) {
+    if (gFieldPad->triggerL > gFieldPad->triggerR) {
         if (limits->max < limits->min && angle >= 0.0f) {
             angle -= 360.0f;
         }

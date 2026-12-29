@@ -4,7 +4,7 @@
 #include "field_pad.h"
 
 extern s32 MenuCardBeepSet(s32);
-extern void func_002148B8(s32);
+extern void FieldShutdownStub(s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern volatile s32 gFieldVSyncCount;
 
@@ -13,7 +13,7 @@ void FieldSystemShutdown(void);
 extern void FieldSystemInit(void);
 extern s32 FieldShutdown(void);
 extern s32 FieldFrameTick(void);
-extern void func_00234A28(void);
+extern void FieldGccMain(void);
 extern s32 gFieldSystemInitDone;
 extern s8 gFieldExit;
 extern s8 gFixed30Fps;
@@ -29,7 +29,7 @@ extern char gFieldMainExitFormat[];
 s32 FieldMain(s32 arg0, s32 arg1) {
     s32 start;
 
-    func_00234A28();
+    FieldGccMain();
     (*(void (**)(char *)) scePrintfSlot)(gFieldMainEnterFormat);
     gFieldProgramArg = arg0;
     gFieldArgData = arg1;
@@ -83,7 +83,7 @@ void FieldSystemShutdown(void) {
     njExitSystem();
     syMallocFinish();
     syHwFinish();
-    func_002148B8(0xF);
+    FieldShutdownStub(0xF);
 }
 
 /* the hang screen: prints where the program stopped, forever */
@@ -93,7 +93,7 @@ void FieldFatalError(s32 code) {
         s32 second;
         FieldPad *pad = gFieldPad = (*(FieldPad * (**)(s32)) pdGetPeripheralSlot)(0);
 
-        if (!(pad->down & 0x606) && (pad->pressed & PAD_START)) {
+        if (!(pad->off & 0x606) && (pad->pressed & PAD_START)) {
             FieldSoftReset();
         }
         syMallocStat(&first, &second);

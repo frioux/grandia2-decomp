@@ -5,7 +5,7 @@
 #include "field_party.h"
 #include "slots.h"
 
-extern PartyState *PartyGetState(void);
+extern Party *PartyGetState(void);
 
 /* This file's copy of the type size and vector helpers. */
 s32 TrailTypeSize(s16 *type) {

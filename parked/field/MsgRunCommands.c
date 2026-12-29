@@ -5,7 +5,8 @@
  * disc it is left where it is, although gcse did run (gMsgCursor's %hi is in
  * s7). (2) %hi of gMembers (0x0E, 0x0F sub 7, 0x16 sub 2) is in reload registers
  * (a3, t1) on the disc, so it was one pseudo that got no register. (3) In case
- * 0x06 ours copies the byte. Tried: every main loop form, volatile, constant
+ * 0x06 ours copies the byte. loop.c cannot be what shares the %hi: it leaves
+ * every loop alone that contains a switch with a table. Tried: every main loop form, volatile, constant
  * addresses, array declarations, nosched, no gcse (far worse). */
 #include "common.h"
 #include "slots.h"
@@ -297,8 +298,8 @@ void OccWakeById(s16 id);
 void OccMapJumpRequest(s32 id, u16 a, u16 b);
 s8 *OccsFindById(s32 id);
 void OccsWakeById(s16 id);
-void FldMoveCmdGlobalAdd11(s32 a, s32 b);
-void FldMoveCmdGlobalAdd12(s32 a, f32 b);
+void FldMoveCmdFadeColor(s32 a, s32 b);
+void FldMoveCmdFadeLevel(s32 a, f32 b);
 s32 FieldBattleStart(s32 arg);
 void SaveScreenOpen(s32 arg);
 void SaveScreenOpenWithCard(s32 arg);
@@ -514,11 +515,11 @@ void MsgRunCommands(void) {
                 b[1] = *(gMsgCursor++);
                 FieldCompassSetPlace(b[1]);
             } else if (b[0] == 4) {
-                FldMoveCmdGlobalAdd11(0, 0);
-                FldMoveCmdGlobalAdd12(30, 0.0f);
+                FldMoveCmdFadeColor(0, 0);
+                FldMoveCmdFadeLevel(30, 0.0f);
             } else if (b[0] == 5) {
-                FldMoveCmdGlobalAdd11(0, 0);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                FldMoveCmdFadeColor(0, 0);
+                FldMoveCmdFadeLevel(30, 1.0f);
             } else if (b[0] == 6) {
                 FieldPlaceToScriptVar();
             }

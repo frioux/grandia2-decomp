@@ -46,7 +46,7 @@ extern void BtlUnitSetState(Actor *, s32);
 extern void VoicePlayStream(s32);
 extern void VoicePlayStored(void);
 extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
-extern void FxTraceStopAll(s32);
+extern void FxTraceStop(s32);
 extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
 
@@ -122,7 +122,7 @@ void ActionPartyEscape(Actor *actor) {
                         other->fade = 1.0f;
                         other->nextEvents = 0;
                         other->events = 0;
-                        FxTraceStopAll(other->index);
+                        FxTraceStop(other->index);
                     }
                     other++;
                 }

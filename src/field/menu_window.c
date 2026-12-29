@@ -23,7 +23,7 @@ typedef union {
 } Color;
 
 /* four windows beside the pages' own */
-extern MenuWindow D_002378C8[];
+extern MenuWindow gMenuWindowSlots[];
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXANIM gMenuWindowFrameAnim[];
 extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
@@ -32,7 +32,7 @@ extern MovingWindow *gMovingWindows;
 
 /* takes a free window and returns its number; 0 also when none is free */
 s32 MenuWindowAdd(s32 state, s32 width, s32 height, f32 pri) {
-    MenuWindow *window = D_002378C8;
+    MenuWindow *window = gMenuWindowSlots;
     s32 i = 0;
     s32 found;
 
