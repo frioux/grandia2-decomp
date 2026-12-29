@@ -37,7 +37,7 @@ void *MdlPoolAllocQwords(s32);
 #define TAG_END 0x544D4147
 
 /* Reads a scene's tracks and their lines from its chunks. */
-s32 func_001FFF00(Chunk *c, Chunk *end) {
+s32 MdlFileLoadTracks(Chunk *c, Chunk *end) {
     Track *track;
     s32 n;
     s32 i;

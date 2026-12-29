@@ -37,7 +37,7 @@ Table *MdlPoolGetModel(s32);
 #define NEXT(c) ((Chunk *)((u8 *)(c) + (c)->size + 8))
 
 /* Takes the models of one map's chunk into the tables they belong to. */
-void func_00200348(s32 id, u8 *data, s32 size, s32 shared) {
+void MdlFileLoadTables(s32 id, u8 *data, s32 size, s32 shared) {
     Chunk *c = (Chunk *)data;
     u8 *end = (u8 *)c + size;
     Table *table;

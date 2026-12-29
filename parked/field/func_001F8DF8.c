@@ -18,7 +18,7 @@ extern u8 *gFieldWorkBuffer;
 extern u8 *gFieldNodeShapeBuffer;
 extern s32 gLibVersion;
 
-void func_001F8B28(void);
+void FieldMemLayoutInit(void);
 
 /* Sets the screen up for the video mode in use. */
 void func_001F8DF8(void) {
@@ -49,7 +49,7 @@ void func_001F8DF8(void) {
     njSetAspect(1.0f, scale);
     njInitVertexBuffer(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
     syMallocStat(&gFieldHeapFreeAtStart, &gFieldHeapBlockAtStart);
-    func_001F8B28();
+    FieldMemLayoutInit();
     njInitMatrix(gCamMatrixStack, 0x40, 1);
     D_00239418 = (s32)gFieldWorkBuffer;
     (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);

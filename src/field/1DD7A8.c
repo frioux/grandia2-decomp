@@ -22,12 +22,12 @@ s32 MapWallSlide(Vec4 *, f32);
 s32 MapCollCellAt(Vec4 *, f32);
 s32 EvtAreaGatherNear(Vec4 *, f32);
 s32 MapPolyDebugDraw(Vec4 *, f32, Vec4 *, Vec4 *, f32);
-void *func_001DE358(Vec4 *, Vec4 *, f32);
+void *MapCollSlideChrs(Vec4 *, Vec4 *, f32);
 s32 MapBorderSlide(Vec4 *, Vec4 *, f32);
-void *func_001DE580(Vec4 *, Vec4 *, f32);
+void *MapCollSlideHtas(Vec4 *, Vec4 *, f32);
 void *MapPolyResolve(Vec4 *, Vec4 *, f32);
 
-void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
+void *MapCollMove(f32 *pos, f32 *move, f32 r) {
     Vec4 mid;
     Vec4 from;
     Vec4 to;
@@ -84,13 +84,13 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
         count = 0;
     } while (0);
     if (gMapSphereHitMask & 4) {
-        count = func_001DE358(&step, &from, r) != 0;
+        count = MapCollSlideChrs(&step, &from, r) != 0;
     }
     if ((gMapSphereHitMask & 2) && MapBorderSlide(&step, &from, r)) {
         count++;
     }
     if (gMapSphereHitMask & 1) {
-        v = func_001DE580(&step, &from, r);
+        v = MapCollSlideHtas(&step, &from, r);
         if (v != 0) {
             y = step.y;
             ground = v;
