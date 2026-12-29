@@ -49,8 +49,8 @@ void BtlMod105Move80Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
             } else if (!(M(s32, v4, 0x216c) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -107,8 +107,8 @@ void BtlMod105Move80Proc(s32 a0) {
             M(f32, vC, 0xc) = 1712.0f;
             M(f32, vC, 0x8) = (M(f32, v10, 0x80) - ((njSin(M(s32, vC, 0x14)) * M(f32, vC, 0x18)) * 24.0f));
             M(f32, vC, 0x10) = (M(f32, v10, 0x88) - ((njCos(M(s32, vC, 0x14)) * M(f32, vC, 0x18)) * 24.0f));
-            BtlUnitsSetSpeed(0, 7, 0.0f);
-            BtlUnitsSetSpeed(a0, 2, 1.0f);
+            BtlUnitsSetFade(0, 7, 0.0f);
+            BtlUnitsSetFade(a0, 2, 1.0f);
             M(s32, a0, 0x54)++;
         case 1:
             if (!(M(s32, v4, 0x140))) {
@@ -118,11 +118,11 @@ void BtlMod105Move80Proc(s32 a0) {
             break;
         case 2:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 2, 1.0f);
             } else {
                 M(s32, a0, 0x104) = 0;
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }

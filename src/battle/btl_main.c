@@ -55,12 +55,12 @@ struct Movie {
 extern s32 btlStartMode;
 extern BtlHandoff *btlHandoff;
 extern s32 btlAbortStatus;
-extern char D_00166200[];
+extern char btlStartMessage[];
 extern s32 D_16C300;
 extern s32 D_16C304;
-extern s32 D_0016C308;
-extern s32 D_0016C30C;
-extern void func_0015FE40(void);
+extern s32 btlStartTextureCalc0;
+extern s32 btlStartTextureCalc1;
+extern void BtlGccMain(void);
 extern void BtlFreeMemory(void);
 extern void *btlTextureMemory;
 extern void *btlEggSpells;
@@ -70,11 +70,11 @@ extern volatile s32 btlVblankCount;
 extern s32 btlFogPending;
 extern void *btlMatrixStack;
 extern void *btl3dWork;
-extern void *D_0016C318;
-extern char D_00166210[];
+extern void *btlNodeShapeBuffer;
+extern char btlDataDirName[];
 extern void BtlGraphicsInit(void);
 extern void ExportTableInit(void);
-extern void func_00144880(void);
+extern void BtlFileReadBeginStub(void);
 extern void BtlSetupLoad(void);
 extern volatile s32 btlElapsedVblanks;
 extern s32 btlFogTable[];
@@ -143,7 +143,7 @@ extern void BtlMenuExit();
 extern void BtlModelsRelease();
 extern void TutorialRelease();
 extern void UnitEffectAssetsRelease();
-extern u8 D_0016548F;
+extern u8 btlSkipResultsFlag;
 /* 0 running, 1 one frame, 2 paused */
 extern volatile u32 btlFlags;
 /* steps still to run */
@@ -199,15 +199,15 @@ void BtlLoad(void);
 s32 BtlMain(s32 mode, BtlHandoff *arg) {
     s32 width;
     s32 height;
-    func_0015FE40();
-    scePrintf(D_00166200);
+    BtlGccMain();
+    scePrintf(btlStartMessage);
     btlStartMode = mode;
     btlHandoff = arg;
     if (mode == 1) {
         arg->result = 0;
         ((void (*)(s32 *, s32 *)) *(s32 *)syMallocStatSlot)(&D_16C300, &D_16C304);
-        D_0016C308 = njCalcTexture(0);
-        D_0016C30C = njCalcTexture(1);
+        btlStartTextureCalc0 = njCalcTexture(0);
+        btlStartTextureCalc1 = njCalcTexture(1);
     }
     BtlSystemInit();
     if (btlAbortStatus >= 0) {
@@ -239,8 +239,8 @@ void BtlSystemInit(void) {
     }
     btlMatrixStack = (s32 *)memAlloc(0x2000);
     njInitMatrix(btlMatrixStack, 0x80, 0);
-    D_0016C318 = (s32 *)memAlloc(0x1800);
-    ((void (*)(void *))*(s32 *)func_002595A0Slot)(D_0016C318);
+    btlNodeShapeBuffer = (s32 *)memAlloc(0x1800);
+    ((void (*)(void *))*(s32 *)func_002595A0Slot)(btlNodeShapeBuffer);
     if (btlStartMode == 0) {
         btlChrSkills = (s32 *)memAlloc(0x150);
         btlEggSpells = (s32 *)memAlloc(0x318);
@@ -252,12 +252,12 @@ void BtlSystemInit(void) {
     ((void (*)(s32, s32))*(s32 *)func_002510C0_4Slot)(0x1E, 0xC);
     ExportTableInit();
     btlAbortStatus = 0;
-    func_00144880();
+    BtlFileReadBeginStub();
     if (btlAbortStatus < 0) {
         btlAbortStatus = -2;
         return;
     }
-    gdFsChangeDir(D_00166210);
+    gdFsChangeDir(btlDataDirName);
     btlWorkBuffer = 0;
     BtlSetupLoad();
     if (btlAbortStatus < 0) {
@@ -470,7 +470,7 @@ void BtlLoad(void) {
 }
 
 void BtlExit(void) {
-    if (!(D_0016548F & 1)) {
+    if (!(btlSkipResultsFlag & 1)) {
         BtlResultsStore();
     }
     BtlModelsRelease();
@@ -591,7 +591,7 @@ s32 BtlMainLoop(void) {
     DbgBtlMenuUpdate();
     TutorialDraw();
     if (btlAbortStatus == 0) {
-        func_00144880();
+        BtlFileReadBeginStub();
     }
     if (btlAbortStatus < 0) {
         return -1;

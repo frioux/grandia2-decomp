@@ -1,38 +1,21 @@
 /* Map collision: pushing a sphere out of the polygons it moved into. */
 #include "common.h"
 #include "slots.h"
+#include "field_mappoly.h"
 
-typedef struct {
-    s32 kind;
-    f32 v0[3];
-    f32 e1[3];
-    u8 unk1C[0x4];
-    f32 e2y;
-    u8 unk24[0x8];
-    f32 ny;
-    u8 unk30[0xC];
-    s32 ground;
-} Tri;
-
-typedef struct {
-    s32 count;
-    Tri tris[1];
-} Tris;
-
-extern Tris *gMapPolyList;
 extern s32 mapPolyHitFlags;
-s32 MapPolyHitTest(f32 *, f32 *, f32, Tri *);
-s32 MapPolyWallSlide(f32 *, f32 *, f32, Tri *);
-f32 MapPolyHeightAt(f32 *, Tri *);
-f32 MapPolyNearestVertexHeight(f32 *, Tri *);
+s32 MapPolyHitTest(f32 *, f32 *, f32, MapPoly *);
+s32 MapPolyWallSlide(f32 *, f32 *, f32, MapPoly *);
+f32 MapPolyHeightAt(f32 *, MapPoly *);
+f32 MapPolyNearestVertexHeight(f32 *, MapPoly *);
 
 /* Changes the move of something at pos for the triangles around it, and
  * returns the kind of the ground it ends on. */
 s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
     f32 t[4];
     s32 found2;
-    Tri *items;
-    Tri *it;
+    MapPoly *items;
+    MapPoly *it;
     s32 i;
     s32 found1;
     s32 ground1;
@@ -59,33 +42,33 @@ s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
     t[0] = pos[0] + vel[0];
     t[1] = y0 + vel[1];
     t[2] = pos[2] + vel[2];
-    items = gMapPolyList->tris;
+    items = gMapPolyList->items;
     for (i = 0; i < n; i++) {
         it = &items[i];
-        if (__builtin_fabsf(it->ny) >= 0.6427876f) {
-            it->kind = 0;
+        if (__builtin_fabsf(it->n.y) >= 0.6427876f) {
+            it->kind = MAP_POLY_FLOOR;
         } else {
             h = 0.0f;
-            dh = it->e1[1];
+            dh = it->e1.y;
             if (h < dh) {
                 h = dh;
             }
-            dh = it->e2y;
+            dh = it->e2.y;
             if (h < dh) {
                 h = dh;
             }
-            dh = h + it->v0[1] - y0;
+            dh = h + it->p0.y - y0;
             if (dh <= 50.1f) {
-                it->kind = 1;
+                it->kind = MAP_POLY_STEP;
             } else {
-                it->kind = 2;
+                it->kind = MAP_POLY_WALL;
             }
         }
     }
     pos[1] += dy;
     for (i = 0; i < n; i++) {
         it = &items[i];
-        if (it->kind == 2 && MapPolyHitTest(pos, vel, dy, it) && MapPolyWallSlide(pos, vel, dy, it)) {
+        if (it->kind == MAP_POLY_WALL && MapPolyHitTest(pos, vel, dy, it) && MapPolyWallSlide(pos, vel, dy, it)) {
             mapPolyHitFlags |= 2;
         }
     }
@@ -101,7 +84,7 @@ s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
     best = py;
     for (i = 0; i < n; i++) {
         it = &items[i];
-        if (it->kind == 2) {
+        if (it->kind == MAP_POLY_WALL) {
             continue;
         }
         if (!MapPolyHitTest(pos, vel, 1.0f, it)) {
@@ -112,7 +95,7 @@ s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
         if (__builtin_fabsf(dh) < 0.01f && !found1) {
             best = h;
             found1 = 1;
-            ground1 = it->ground;
+            ground1 = it->owner;
         } else {
             if (0.0f < dh) {
                 if (h < best) {
@@ -121,17 +104,17 @@ s32 MapPolyResolve(f32 *vel, f32 *pos, f32 dy) {
                 if (dh <= lim) {
                     best = h;
                     found1 = 1;
-                    ground1 = it->ground;
+                    ground1 = it->owner;
                     continue;
                 } else if (MapPolyNearestVertexHeight(t, it) - py <= lim) {
                     best = h;
                     found1 = 1;
-                    ground1 = it->ground;
+                    ground1 = it->owner;
                     continue;
                 }
             }
             if (vy < dh && h < top) {
-                ground2 = it->ground;
+                ground2 = it->owner;
                 found2 = 1;
                 top = h;
             }

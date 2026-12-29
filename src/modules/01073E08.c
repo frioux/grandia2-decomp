@@ -47,8 +47,8 @@ void BtlMod107Move92Proc(s32 a0) {
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             }
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
-                BtlUnitsSetSpeed(a0, 1, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0x4c))) / 32.0f)));
+                BtlUnitsSetFade(a0, 1, 1.0f);
             } else if (!(M(s32, v4, 0x164) || (M(s32, a0, 0x28) != M(s32, v8, 0x44)))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -90,7 +90,7 @@ void BtlMod107Move92Proc(s32 a0) {
             break;
         case 4:
             if (M(s32, a0, 0x4c) < 33) {
-                BtlUnitsSetSpeed(a0, 2, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 2, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
             }
             if (BtlMotionEventFind(a0, 3, 0)) {
                 func_01074D68(a0);
@@ -136,12 +136,12 @@ void BtlMod107Move92Proc(s32 a0) {
             break;
         case 1:
             if (M(s32, a0, 0x4c) < 32) {
-                BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
-                BtlUnitsSetSpeed(a0, 3, 1.0f);
+                BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0x4c))) / 32.0f));
+                BtlUnitsSetFade(a0, 3, 1.0f);
             } else {
                 M(s32, a0, 0x104) = 0;
                 CameraStart(1, 64, 0, 0);
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0x4c) = 0;

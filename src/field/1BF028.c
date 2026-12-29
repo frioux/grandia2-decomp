@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_002378C8;
+extern s32 gMenuWindowSlots;
 
 s32 MenuWindowAdd(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
     s32 *var_a3;
@@ -9,9 +9,9 @@ s32 MenuWindowAdd(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
     s32 *new_var2;
     s32 var_v1;
     var_t0 = 0;
-    new_var2 = &D_002378C8;
+    new_var2 = &gMenuWindowSlots;
     var_a3 = new_var2;
-    if (D_002378C8 != 0) {
+    if (gMenuWindowSlots != 0) {
         loop_1:
         var_t0 += 1;
         var_v1 = var_t0 < 4;

@@ -54,27 +54,27 @@ extern s32 btlDebugItem;
 extern s32 btlDebugCursor;
 extern s32 btlDebugUnit;
 extern s32 btlDebugColumn;
-extern char D_00166D78[];
-extern char D_00167088[];
-extern char D_00167098[];
-extern char D_001670A8[];
-extern char D_001670B8[];
-extern char D_001670C8[];
-extern char D_001670D8[];
-extern char D_001670E8[];
-extern char D_001670F8[];
-extern char D_00167108[];
-extern char D_00167118[];
-extern char D_00167128[];
-extern char D_00167138[];
-extern char D_00167148[];
-extern char D_00167158[];
-extern char D_00167168[];
-extern char D_00167178[];
-extern char D_00167188[];
-extern char D_00167190[];
-extern char D_001671A8[];
-extern char D_001671C0[];
+extern char dbgCharParamPageCursorMarkText[];
+extern char dbgParTestPageUnk18Text[];
+extern char dbgParTestPageUnk1AText[];
+extern char dbgParTestPageUnk1CText[];
+extern char dbgParTestPageUnk20Text[];
+extern char dbgParTestPageUnk22Text[];
+extern char dbgParTestPageUnk24Text[];
+extern char dbgParTestPageUnk26Text[];
+extern char dbgParTestPageUnk28Text[];
+extern char dbgParTestPageUnk2BText[];
+extern char dbgParTestPageUnk2CText[];
+extern char dbgParTestPageUnk2EText[];
+extern char dbgParTestPageUnk30Text[];
+extern char dbgParTestPageUnk32Text[];
+extern char dbgParTestPageUnk33Text[];
+extern char dbgParTestPageUnk3AText[];
+extern char dbgParTestPageUnk35Text[];
+extern char dbgParTestPageLine1Text[];
+extern char dbgParTestPageDebugUnitText[];
+extern char dbgParTestPageDebugUnit2Text[];
+extern char dbgParTestPageDebugItemText[];
 extern void DbgBtlPrintCursor(s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
@@ -196,32 +196,32 @@ void DbgBtlParTestPage(void) {
         DbgBtlPrintCursor(1, btlDebugCursor + 10);
     } else if (btlDebugCursor == 17) {
         DbgBtlPrintCursor(0x15, 0x12);
-        PRINT(((0x25 - btlDebugColumn) << 16) | 0x13, D_00166D78);
+        PRINT(((0x25 - btlDebugColumn) << 16) | 0x13, dbgCharParamPageCursorMarkText);
     } else {
         DbgBtlPrintCursor(0x15, btlDebugCursor + 1);
     }
-    PRINT(0x3000B, D_00167088, attack->unk18);
-    PRINT(0x3000C, D_00167098, attack->unk1A);
-    PRINT(0x3000D, D_001670A8, attack->unk1C);
-    PRINT(0x3000E, D_001670B8, attack->unk20);
-    PRINT(0x3000F, D_001670C8, attack->unk22);
-    PRINT(0x30010, D_001670D8, attack->unk24);
-    PRINT(0x30011, D_001670E8, attack->unk26);
-    PRINT(0x30012, D_001670F8, attack->unk28);
-    PRINT(0x30013, D_00167108, attack->unk2B);
-    PRINT(0x17000B, D_00167118, attack->unk2C);
-    PRINT(0x17000C, D_00167128, attack->unk2E);
-    PRINT(0x17000D, D_00167138, attack->unk30);
-    PRINT(0x17000E, D_00167148, attack->unk32);
-    PRINT(0x17000F, D_00167158, attack->unk33);
-    PRINT(0x170010, D_00167168, attack->unk3A);
-    PRINT(0x170011, D_00167178, attack->unk35);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170012, D_00167188);
+    PRINT(0x3000B, dbgParTestPageUnk18Text, attack->unk18);
+    PRINT(0x3000C, dbgParTestPageUnk1AText, attack->unk1A);
+    PRINT(0x3000D, dbgParTestPageUnk1CText, attack->unk1C);
+    PRINT(0x3000E, dbgParTestPageUnk20Text, attack->unk20);
+    PRINT(0x3000F, dbgParTestPageUnk22Text, attack->unk22);
+    PRINT(0x30010, dbgParTestPageUnk24Text, attack->unk24);
+    PRINT(0x30011, dbgParTestPageUnk26Text, attack->unk26);
+    PRINT(0x30012, dbgParTestPageUnk28Text, attack->unk28);
+    PRINT(0x30013, dbgParTestPageUnk2BText, attack->unk2B);
+    PRINT(0x17000B, dbgParTestPageUnk2CText, attack->unk2C);
+    PRINT(0x17000C, dbgParTestPageUnk2EText, attack->unk2E);
+    PRINT(0x17000D, dbgParTestPageUnk30Text, attack->unk30);
+    PRINT(0x17000E, dbgParTestPageUnk32Text, attack->unk32);
+    PRINT(0x17000F, dbgParTestPageUnk33Text, attack->unk33);
+    PRINT(0x170010, dbgParTestPageUnk3AText, attack->unk3A);
+    PRINT(0x170011, dbgParTestPageUnk35Text, attack->unk35);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170012, dbgParTestPageLine1Text);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1E0012, attack->flags, 8);
     if (btlUnits[btlDebugUnit + 4].count > 0) {
-        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_00167190, btlDebugUnit + 4, btlUnits[btlDebugUnit + 4].sheet->name);
+        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, dbgParTestPageDebugUnitText, btlDebugUnit + 4, btlUnits[btlDebugUnit + 4].sheet->name);
     } else {
-        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, D_001671A8, btlDebugUnit + 4);
+        ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10008, dbgParTestPageDebugUnit2Text, btlDebugUnit + 4);
     }
-    PRINT(0x30009, D_001671C0, btlDebugItem + 1);
+    PRINT(0x30009, dbgParTestPageDebugItemText, btlDebugItem + 1);
 }

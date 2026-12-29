@@ -7,7 +7,7 @@ extern s8 gFadeMode;
 extern f32 gFadeStep;
 extern f32 gFadeLevel; /* the overlay's alpha */
 
-void func_001085E0(void) {
+void LogoFadeStub(void) {
 }
 
 /* starts a fade, or with FADE_BLACK puts the black overlay up at once */

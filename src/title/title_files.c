@@ -26,9 +26,9 @@ extern u8 *gFontGlyphs;
 extern u8 *gFontCodeTable;
 extern u8 *gFontMargins;
 extern s32 gFontCodeCount;
-extern char D_0018CB88[]; /* directory names */
-extern char D_0018CB90[];
-extern char D_0018CBA8[];
+extern char gTitleRootDirName[]; /* directory names */
+extern char gTitleDataDirName[];
+extern char gTitleIniDirPrintFormat[];
 
 extern s32 TitleLoadTexture();
 extern s32 TitleAfsOpenRetry(s32, s32);
@@ -69,8 +69,8 @@ void TitleLoadResources(void) {
     (*((void (**)(u8 *, s32, s32)) memsetSlot))(gArchiveDirectory, 0, 0xD4);
     gArchiveNextPartition = TITLE_ARCHIVE;
     gArchiveDirectorySize = 0;
-    TitleGdFsChangeDirRetry(D_0018CB88);
-    TitleGdFsChangeDirRetry(D_0018CB90);
+    TitleGdFsChangeDirRetry(gTitleRootDirName);
+    TitleGdFsChangeDirRetry(gTitleDataDirName);
     ArchiveOpen(STR_0018CB98, 0xF);
     for (i = 0; i < 2; i++) {
         u8 *p;
@@ -159,7 +159,7 @@ void TitleLoadDirectories(void) {
     gTitleDirectoryRecords.data = gTitleDirectoryBuffer + 0x2D0;
     gTitleIniDirectory = Open(gTitleDirectoryRecords.ini, 0x10);
     gTitleDataDirectory = Open(gTitleDirectoryRecords.data, 0x10);
-    TitleGdFsChangeDirRetry(D_0018CB88);
-    Print(D_0018CBA8, gTitleIniDirectory);
-    (*(s32 (**)(char *, s32))gdFsLoadDirSlot)(D_0018CB90, gTitleDataDirectory);
+    TitleGdFsChangeDirRetry(gTitleRootDirName);
+    Print(gTitleIniDirPrintFormat, gTitleIniDirectory);
+    (*(s32 (**)(char *, s32))gdFsLoadDirSlot)(gTitleDataDirName, gTitleDataDirectory);
 }

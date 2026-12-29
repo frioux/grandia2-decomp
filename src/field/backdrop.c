@@ -82,8 +82,8 @@ void FldBgDraw640x1536(Bg *bg, void *unused);
 void FldBgDraw1024x1024(Bg *bg, void *unused);
 void FldBgDraw1024x512(Bg *bg, void *unused);
 void FldBgDraw640x1024(Bg *bg, void *unused);
-void GphWipeDrawStripB(Bg *bg, void *unused);
-void GphWipeDrawStripA(Bg *bg, void *unused);
+void FldBgDraw1024x512Single(Bg *bg, void *unused);
+void FldBgDraw1024x1024Single(Bg *bg, void *unused);
 
 #define VEC_SUFFIX Bg
 #include "field_vec_funcs.h"
@@ -345,10 +345,10 @@ void FldBgDraw(void) {
                     FldBgDraw640x1024(bg, bg);
                     break;
                 case BG_1024x512_ONE:
-                    GphWipeDrawStripB(bg, bg);
+                    FldBgDraw1024x512Single(bg, bg);
                     break;
                 case BG_1024x1024_ONE:
-                    GphWipeDrawStripA(bg, bg);
+                    FldBgDraw1024x1024Single(bg, bg);
                     break;
                 }
             }
@@ -904,7 +904,7 @@ void FldBgDraw640x1024(Bg *bg, void *unused) {
     njTextureClamp(0);
 }
 
-void GphWipeDrawStripB(Bg *bg, void *unused) {
+void FldBgDraw1024x512Single(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;
@@ -965,7 +965,7 @@ void GphWipeDrawStripB(Bg *bg, void *unused) {
     njTextureClamp(0);
 }
 
-void GphWipeDrawStripA(Bg *bg, void *unused) {
+void FldBgDraw1024x1024Single(Bg *bg, void *unused) {
     f32 cx = 320.0f;
     f32 cy = 240.0f;
     f32 x, y, px, py, nx, ny;

@@ -17,7 +17,7 @@ struct Player00114E50 {
 
 extern s32 btlMovieReady;
 extern Player00114E50 *btlMoviePlayer;
-extern void *btlMovieWork;
+extern void *btlMovieParamsWork;
 extern void BattleFree(void *);
 
 void BtlMovieUpdate(void) {
@@ -31,7 +31,7 @@ void BtlMovieUpdate(void) {
             if ((u32)(status - 3) < 2) {
                 btlMoviePlayer->funcs->stop(btlMoviePlayer);
                 btlMoviePlayer->funcs->destroy(btlMoviePlayer);
-                BattleFree(btlMovieWork);
+                BattleFree(btlMovieParamsWork);
                 btlMoviePlayer = 0;
             }
         }

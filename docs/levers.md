@@ -1,6 +1,6 @@
 # Levers: what closes a mismatch with this compiler
 
-Measured with ee-gcc 2.9-ee-991111 `-O2` on this code base. `tools/fast/levers.py`
+Measured with ee-gcc 2.9-ee-991111-01 `-O2` on this code base. `tools/fast/levers.py`
 tries all of them; this is what to try by hand, and in which order.
 
 Some of its rewrites are not behaviour-preserving (another argument, another
@@ -24,12 +24,15 @@ Some library code was assembled with the older `as` (`#pragma oldas`). Signs:
 an `mflo` in front of a `jal` with a `nop` in its slot, or the `dsll32` of a
 `dli` in front of a `jal`, where the default assembler moves it into the slot.
 
-## Files compiled with the later compiler
+## The compiler
 
-Most of libm comes from `#pragma cc 991111-01`, a later build of the same
-ee-gcc 2.9. Where `fabsf` is a call, the file also needs `#pragma nobuiltin`. This
-compiler writes the two `nop`s in front of a divide itself, so the fix-ups do
-not add them.
+Everything is compiled with ee-gcc 2.9-ee-991111-01. It writes the two `nop`s
+in front of a divide itself. The earlier build, 2.9-ee-991111, was the default
+once, with `#pragma cc 991111-01` on the files that needed the later one (most
+of libm); every file turned out to match with the later build, and 57 functions
+of the game do not with the earlier one. `#pragma cc 991111` still selects the
+earlier build for a file. Where `fabsf` is a call, the file needs
+`#pragma nobuiltin`.
 
 ## A function followed within its padding
 
@@ -258,7 +261,7 @@ The same, from the battle overlay (0x108000-0x136000):
 | a float stored through a chain, the first field last | which values share a chain: `a.x = d.x = x;` before the sums, not each corner in turn (`func_0012CA30`) |
 | our own temporaries for values the compiler could have kept itself (a level byte, a base, a count), and no match | take them all out: `member->level++`, `next->experience` read from memory each time. gcse makes the temporaries (`func_0010A8F0`, `func_0010A540`) |
 | all of a file's registers off in each of several loops | one variable for each loop, not one for the function: a variable used in one block is allocated before the global ones (`func_00130658`, `func_0012F938`). It works the other way too, see "used for two things" above (`BtlUnitMoveToward`: `rel` holds an angle, then a constant) |
-| three floats read or written with an `addiu 4` between, then offsets 0 and 4 | `*to++ += *from++;` for each axis, a pointer variable for each walk (`func_00130658`, `FxTrailUpdate`, `func_0011B338`, `func_0012FF00`) |
+| three floats read or written with an `addiu 4` between, then offsets 0 and 4 | `*to++ += *from++;` for each axis, a pointer variable for each walk (`func_00130658`, `PointTrailsUpdate`, `func_0011B338`, `func_0012FF00`) |
 | a call's pointer in `v1` where ours has `v0`, or the reverse, and what follows shifted | the return type of the call *before*: `s32` where nothing uses it, or `void` (`njPopMatrixEx` in `func_00130658`, `njUnitVector` in `func_0012A910`) |
 | two spill slots exchanged, nothing else (score 7) | the slots follow the numbers gcse gave its registers, by a hash whose table grows with the function. The source has a few instructions more or fewer before optimising: here pointers for both sides of a sum. Add dummy assignments to see that this is it, then look for the real ones (`func_00130658`) |
 | `addiu` of a symbol and then of the field's offset, where ours has the sum in one | `do { } while (0)` in front of the statement, so probably a macro of that form (`func_0010A540`) |
@@ -292,11 +295,15 @@ of these more often than anything near the first difference:
 | a block of the disc is behind the code that follows it | macro style, `do { ... break; ... } while (0)`: a block that ends in `break` is moved out behind the next barrier (`DebugMapJumpPage`) |
 | extra `nop`s before a label, in a draft of m2c or the permuter | a leftover `do { } while (0)`. Take them all out before anything else |
 | ours joins a test with the one that set the flag | a statement between: `more = ++i < total; bits <<= 1; if (!more) { break; }` |
+| a loop's fields through two pointers in odd pairs (x and w at -12 and 0 of one, y and z at 0 and 4 of the other) | a walk with a step for each field, `*q++ = x; *q++ = y; *q++ = z; *q++ = w;`. Indexing in any spelling, and one `v->` with one `v++`, give a single pointer (`DebugSoundEmittersDraw`, 3320 to 45 with a walk in each loop) |
+| `nop`s missing before a branch back over a short distance, nothing else | `#pragma oldas`: the 1999 assembler pads it (`DebugObjectPage`, 445 to 0). Try it before looking for a loop |
 | `nor; andi 1; andi 0xFE; or` | a toggle of one bit of an `s8`: `x = (x & ~1) \| (~x & 1);` |
 | `lui; ori` of a mask where ours has `addiu -3` | the global is `u32`, not `s32` |
 
 `%hi` hoisted by gcse to every way into a test, where the disc has it at the
-test: gcse does this when any path to the test has a loop in it.
+test: gcse does this when any path to the test has a loop in it. loop.c leaves
+every loop alone that contains a `switch` with a table, so nothing is hoisted
+out of an interpreter's main loop by it.
 
 A parked draft can also be wrong in what it does: an argument left out
 (`&at` in `SePlay`), a count or an index off by one, rows of a table paired
@@ -324,7 +331,7 @@ the drafts do not suggest:
 | `sw zero` where a load is scheduled too early | the field is an `f32` cleared with `0.0f`: another alias set |
 | a sum's loads in a strange tree | the flat sum: the compiler rebalances long ones itself |
 | the same expression computed twice, one float register for all | a macro with a shared variable, not an inline function |
-| scores that no rewrite moves | the pragmas (`#pragma cc 991111-01`, `oldas`, `nosched`), tried again after each real improvement: one that helped a bad draft can be what keeps a good one from matching |
+| scores that no rewrite moves | the pragmas (`oldas`, `nosched`), tried again after each real improvement: one that helped a bad draft can be what keeps a good one from matching |
 
 ### The small overlays' last functions (title, movie, ending, copylogo)
 
@@ -480,7 +487,6 @@ matched at the first try after that.
 | an aligned label with nothing jumping to it from above | an outer `while (1)` that always returns or breaks (`ChrTenantAiUpdate`) |
 | a hoisted constant that lands after the others | the loop pass has a budget: two more small statements in the body, or two fewer |
 | a store kept in front of a loop that ours drops, or a pointer hoisted though the disc sets it in the loop | a pointer that walks over two things in turn, or is set twice in the loop, has no known base |
-| a delay slot filled in one build of the compiler and not in the other | `#pragma cc 991111-01` (`MemberRecalcStats`) |
 | two `lui` or two globals swapped, all else right | the order in which the symbols are hashed: a label, `extern T x[] __asm__("x");`, moves one. The name itself matters, so a rename can break or make such a match |
 | a body moved out of line, just past an earlier jump, with its test at the bottom | an `if (...) break;` out of a `while (cond) { ...; break; }` or a `do { } while (0)`; or one `for (;;)` round a `switch` where the draft has two nested loops (`ChrTenantStepMove`) |
 | a `nop` before a label in the middle of the code | the start of a loop, a `do { } while (0)` included, 8-aligns the next label after it, whichever that is. So the `nop` says where a loop starts, and a label at 4 mod 8 rules a wrapper out just before it |
@@ -507,7 +513,6 @@ three orders you doubt.
 | --- | --- |
 | two loads or stores exchanged, everything else right | the types of the fields: `s32`, `f32`, pointers and `u16` may pass each other, two of one type may not. The levers `word_type` and `const_data` try it |
 | stores in reverse, or scattered, in one block | write them in field order; the value whose last use comes last in the source comes out first |
-| other nops around `div.s` or `sqrt.s`, or a branch slot that is empty | `#pragma cc 991111-01` (0x2148C0, 0x216848, 0x2170A0, 0x224FC0, 0x225E80) |
 | the temporary after a call is `v1`, ours is `v0` | the callee returns a value that is ignored: declare it `s32` (0x20C108, 0x20EA40, 0x225C00, 0x229518, 0x22C0E8). It also stops two tails from merging |
 | a 1.0 or a sum kept in a second register across several loops | the same expression with a constant operand in each loop (`t0 + 1.0f`, `t0` being 0): partial redundancy elimination joins them, and only later are they folded (the backdrops, 0x21FDE8-0x220EA0) |
 | all of a function's address arguments computed at the top | plain calls: the compiler hoists them itself (0x204EA8). The order of the spill slots depends on the number of instructions, so close the length first |

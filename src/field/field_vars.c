@@ -62,7 +62,7 @@ s32 MsgBlocksPlay(void) {
 }
 
 /* the same, leaving out messages 0xF000 and up too */
-s32 func_00207510(void) {
+s32 MsgNonSystemRunning(void) {
     u16 id = gMsgState.id;
     s32 kind;
 

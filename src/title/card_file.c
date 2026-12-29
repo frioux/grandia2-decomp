@@ -19,25 +19,25 @@ extern CardSaveContents *gCardSaveContents;
 extern s32 gTitleSaveData;
 extern u8 titleCardTextTexList[];
 /* the screen's messages */
-extern char *D_0018C81C;
-extern char *D_0018C820;
-extern char *D_0018C824;
-extern char *D_0018C828;
-extern char *D_0018C830;
-extern char *D_0018C858;
-extern char *D_0018C85C;
-extern char *D_0018C860;
-extern char *D_0018C864;
-extern char *D_0018C868;
-extern char *D_0018C86C;
-extern char *D_0018C870;
-extern char *D_0018C874;
-extern char *D_0018C878;
+extern char *gCardKindMessage0Text;
+extern char *gCardKindMessage1Text;
+extern char *gCardKindMessage2Text;
+extern char *gCardFooterText;
+extern char *gCardKindMessage3Text;
+extern char *gCardRowMessage1000Text;
+extern char *gCardRowMessage2000Text;
+extern char *gCardRowMessage3000Text;
+extern char *gCardRowMessage4000Text;
+extern char *gCardRowMessage5000Text;
+extern char *gCardRowMessage6000Text;
+extern char *gCardRowMessage7000Text;
+extern char *gCardRowMessage8000Text;
+extern char *gCardRowMessage9000Text;
 
-extern char D_0018CD60[]; /* the save files' product code */
-extern char D_0018CD70[]; /* the game's name in a save file */
-extern char D_0018CDA0[]; /* the format of a save file's name */
-extern char D_0018CDA8[]; /* the volume name a formatted card gets */
+extern char gCardFileNamePrefix[]; /* the save files' product code */
+extern char gCardGameName[]; /* the game's name in a save file */
+extern char gCardFileNameFormat[]; /* the format of a save file's name */
+extern char gCardFormatFileName[]; /* the volume name a formatted card gets */
 
 extern CardPort *CardGetPort(s32 port);
 extern void CardClosePort(s32 port);
@@ -116,7 +116,7 @@ __asm__ volatile("" : : : "$2");
 }
 
 void CardFileName(u8 number, char *name) {
-    (*(void (**)(char *, char *, char *, s32))sprintfSlot)(name, D_0018CDA0, D_0018CD60, number);
+    (*(void (**)(char *, char *, char *, s32))sprintfSlot)(name, gCardFileNameFormat, gCardFileNamePrefix, number);
 }
 
 void CardSetSaveData(s32 data) {
@@ -126,7 +126,7 @@ void CardSetSaveData(s32 data) {
 /* whether either of the two names differs from the game's */
 s32 CardWrongGameName(u8 *data) {
     u8 *second = data + 0xE74;
-    char *name = D_0018CD70;
+    char *name = gCardGameName;
     s32 differs = 0;
     u32 i;
 
@@ -158,34 +158,34 @@ void CardDrawRow(s32 which, s32 row) {
     line.stride = 0x200;
     switch (kind) {
         case 0x1000:
-            CardDrawMessage(D_0018C858);
+            CardDrawMessage(gCardRowMessage1000Text);
             break;
         case 0x2000:
-            CardDrawMessage(D_0018C85C);
+            CardDrawMessage(gCardRowMessage2000Text);
             break;
         case 0x3000:
-            TextDrawSjisProportional(D_0018C860, titleCardTextTexList, y, 0x200);
+            TextDrawSjisProportional(gCardRowMessage3000Text, titleCardTextTexList, y, 0x200);
             break;
         case 0x4000:
-            TextDrawSjisProportional(D_0018C864, titleCardTextTexList, y, 0x200);
+            TextDrawSjisProportional(gCardRowMessage4000Text, titleCardTextTexList, y, 0x200);
             break;
         case 0x5000:
-            TextDrawSjisProportional(D_0018C868, titleCardTextTexList, y, 0x200);
+            TextDrawSjisProportional(gCardRowMessage5000Text, titleCardTextTexList, y, 0x200);
             break;
         case 0x6000:
-            TextDrawSjisProportional(D_0018C86C, titleCardTextTexList, y, 0x200);
-            TextDrawSjisProportional(D_0018C828, titleCardTextTexList, 0xF, 0x80);
+            TextDrawSjisProportional(gCardRowMessage6000Text, titleCardTextTexList, y, 0x200);
+            TextDrawSjisProportional(gCardFooterText, titleCardTextTexList, 0xF, 0x80);
             break;
         case 0x7000:
-            CardDrawMessage(D_0018C870);
-            TextDrawSjisProportional(D_0018C828, titleCardTextTexList, 0xF, 0x80);
+            CardDrawMessage(gCardRowMessage7000Text);
+            TextDrawSjisProportional(gCardFooterText, titleCardTextTexList, 0xF, 0x80);
             break;
         case 0x8000:
-            CardDrawMessage(D_0018C874);
+            CardDrawMessage(gCardRowMessage8000Text);
             break;
         case 0x9000:
-            TextDrawSjisProportional(D_0018C878, titleCardTextTexList, y, 0x200);
-            TextDrawSjisProportional(D_0018C828, titleCardTextTexList, 0xF, 0x80);
+            TextDrawSjisProportional(gCardRowMessage9000Text, titleCardTextTexList, y, 0x200);
+            TextDrawSjisProportional(gCardFooterText, titleCardTextTexList, 0xF, 0x80);
             break;
         default:
             line.width = 0x1B0;
@@ -208,16 +208,16 @@ void CardShowMessage(s32 kind) {
 
     switch (kind) {
     case 0:
-        CardDrawMessage(D_0018C81C);
+        CardDrawMessage(gCardKindMessage0Text);
         break;
     case 1:
-        CardDrawMessage(D_0018C820);
+        CardDrawMessage(gCardKindMessage1Text);
         break;
     case 2:
-        CardDrawMessage(D_0018C824);
+        CardDrawMessage(gCardKindMessage2Text);
         break;
     case 3:
-        CardDrawMessage(D_0018C830);
+        CardDrawMessage(gCardKindMessage3Text);
         break;
     }
 }
@@ -331,7 +331,7 @@ s32 CardFormat(s32 port, s32 x, s32 y) {
     to.minute = from.minute;
     to.second = from.second;
     to.pad7 = from.pad7;
-    if (func_00253538(port, D_0018CDA8, x, y, &to,
+    if (func_00253538(port, gCardFormatFileName, x, y, &to,
                                                                0x800000FF) != 0) {
         return -1;
     }

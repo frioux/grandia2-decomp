@@ -84,7 +84,7 @@ void MemZeroDbgDraw(u8 *p, s32 size) {
 }
 
 /* an address of the Dreamcast's memory; nothing calls it */
-void func_00232138(void) {
+void DbgDrawMemClear(void) {
     MemZeroDbgDraw(0x8CFFF000, 0x10);
 }
 
@@ -401,7 +401,7 @@ void DbgDrawTriangle(NJS_VECTOR *a, NJS_VECTOR *b, NJS_VECTOR *c, s32 color) {
 }
 
 /* the end of a list; nothing calls it */
-s32 *func_00233030(WordList *list) {
+s32 *FileChunkGetPayload(WordList *list) {
     s32 *data = list->data;
 
     return data + list->count;

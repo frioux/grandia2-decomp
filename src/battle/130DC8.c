@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void FxTraceUnitUpdate(s32, s32 *);
-extern void FxTrailUpdate();
+extern void PointTrailsUpdate();
 extern s32 btlUnits;
 extern s32 fxUnitTraces;
 
@@ -25,5 +25,5 @@ void FxTraceUpdate(void) {
         var_s2 += 1;
         var_s0 += 149;
     } while (var_s1 >= 0);
-    FxTrailUpdate();
+    PointTrailsUpdate();
 }

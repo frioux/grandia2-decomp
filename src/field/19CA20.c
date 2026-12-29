@@ -3,7 +3,7 @@
 #include "slots.h"
 #include "field_map.h"
 
-extern s32 D_00237230;
+extern s32 gSndBackgroundDucked;
 extern s32 gSndSoundControl;
 extern s32 gSndEmittersEnabled;
 
@@ -19,7 +19,7 @@ s32 SndApplyMapSettings(void) {
     value = map->soundControl;
     gSndSoundControl = value;
     sdControl(1, &gSndSoundControl);
-    D_00237230 = 0;
+    gSndBackgroundDucked = 0;
     handle = SndGetStreamHandle();
     if (handle >= 0) {
         if (map->quietStream == 1) {

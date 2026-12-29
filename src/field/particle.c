@@ -122,7 +122,7 @@ ParticleWind *ParticleFindById(s32 id) {
 }
 
 /* empty, and nothing calls it */
-void func_002288A0(void) {
+void ParticleStub(void) {
 }
 
 /* moves the particles on by a frame: the emitters, then the winds */

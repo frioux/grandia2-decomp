@@ -22,13 +22,13 @@ typedef struct {
 } Flags00130F78;
 
 extern Flags00130F78 fxTraceColors[];
-extern char D_00167EB0[];
-extern char D_00167EB8[];
-extern char D_00167EC0[];
-extern char D_00167ED0[];
-extern char D_00167ED8[];
-extern char D_00167EE0[];
-extern char D_00167EE8[];
+extern char dbgTraceColorPageTitleText[];
+extern char dbgTraceColorPageDebugUnitText[];
+extern char dbgTraceColorPageLine1Text[];
+extern char dbgTraceColorPageLine2Text[];
+extern char dbgTraceColorPageLine3Text[];
+extern char dbgTraceColorPageLine4Text[];
+extern char dbgTraceColorPageLine5Text[];
 
 /* The debug menu's page for editing the battle's flags a byte at a time. */
 void DbgBtlTraceColorPage(void) {
@@ -88,17 +88,17 @@ void DbgBtlTraceColorPage(void) {
             break;
         }
     }
-    PRINT(0x10007, D_00167EB0);
+    PRINT(0x10007, dbgTraceColorPageTitleText);
     DbgBtlPrintCursor(1, btlDebugCursor + 9);
-    PRINT(0x30009, D_00167EB8, btlDebugUnit);
-    PRINT(0x3000A, D_00167EC0);
-    PRINT(0x9000B, D_00167ED0);
-    PRINT(0x9000C, D_00167ED8);
-    PRINT(0x9000D, D_00167EE0);
-    PRINT(0x3000E, D_00167EE8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x9000F, D_00167ED0);
-    PRINT(0x90010, D_00167ED8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x90011, D_00167EE0);
+    PRINT(0x30009, dbgTraceColorPageDebugUnitText, btlDebugUnit);
+    PRINT(0x3000A, dbgTraceColorPageLine1Text);
+    PRINT(0x9000B, dbgTraceColorPageLine2Text);
+    PRINT(0x9000C, dbgTraceColorPageLine3Text);
+    PRINT(0x9000D, dbgTraceColorPageLine4Text);
+    PRINT(0x3000E, dbgTraceColorPageLine5Text);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x9000F, dbgTraceColorPageLine2Text);
+    PRINT(0x90010, dbgTraceColorPageLine3Text);
+    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x90011, dbgTraceColorPageLine4Text);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000A, fxTraceColors[btlDebugUnit].b3, 2);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000B, fxTraceColors[btlDebugUnit].b2, 2);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000C, fxTraceColors[btlDebugUnit].b1, 2);

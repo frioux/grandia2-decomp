@@ -67,10 +67,10 @@ extern s32 gFieldMenuDir;
 extern s32 gFieldRootDirName;
 extern s32 gFieldProgramDirName;
 extern s32 gFieldMapDirName;
-extern s32 D_00244568;
+extern s32 gFieldDataDirName;
 extern s32 gFieldMenuDirName;
 extern s8 gDebugDisplayFrameCount;
-extern s32 D_00239818;
+extern s32 gFieldNjFrameMode;
 extern s32 gFieldHeapFreeAtStart;
 extern s32 gFieldHeapBlockAtStart;
 extern s32 gLibVersion;
@@ -78,7 +78,7 @@ extern u8 D_00239802;
 extern s32 gFldDrawModelFuncPtr;
 extern s32 gFieldModelDrawFuncs;
 extern Entry gFieldAfsPartitions[];
-extern char D_00244578[];
+extern char gFieldAfsDirName[];
 extern void FieldAfsLoadPartitionRetry(s32, s32, char *, u16);
 extern char gFieldCommonTexFileName[];
 extern s32 FieldGdFsOpen(char *, s32);
@@ -368,7 +368,7 @@ void FieldGdFsDirsLoad(void) {
     FieldGdFsChangeDirRetry((char *)&gFieldRootDirName);
     FieldGdFsLoadDirRetry(&gFieldProgramDirName, gFieldProgramDir);
     FieldGdFsLoadDirRetry(&gFieldMapDirName, gFieldMapDir);
-    FieldGdFsLoadDirRetry(&D_00244568, gFieldDataDir);
+    FieldGdFsLoadDirRetry(&gFieldDataDirName, gFieldDataDir);
     FieldGdFsLoadDirRetry(&gFieldMenuDirName, gFieldMenuDir);
 }
 
@@ -396,7 +396,7 @@ void FieldNinjaInit(void) {
     gFieldDisplay.aspect = scale;
     gDebugDisplayFrameCount = 1;
     (*(void (**)(s32))func_0025D260Slot)(0x120000);
-    njChangeSystem(mode, D_00239818, gDebugDisplayFrameCount);
+    njChangeSystem(mode, gFieldNjFrameMode, gDebugDisplayFrameCount);
     (*(void (**)(s32, s32))func_002510C0_4Slot)(0xF, 6);
     njSetAspect(1.0f, scale);
     njInitVertexBuffer(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
@@ -430,7 +430,7 @@ void FieldAfsPartitionsLoad(void) {
     s32 kind;
     s32 i;
 
-    FieldGdFsChangeDirRetry(D_00244578);
+    FieldGdFsChangeDirRetry(gFieldAfsDirName);
     for (i = 0; (kind = gFieldAfsPartitions[i].kind) != 0; i++) {
         FieldAfsLoadPartitionRetry(kind, gFieldAfsPartitions[i].unk4, buffer + offset, gFieldAfsPartitions[i].unk8);
         offset += afsGetPartitionState(kind);

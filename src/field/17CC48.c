@@ -1,5 +1,4 @@
 #include "common.h"
-#pragma cc 991111-01
 #include "field_wipe.h"
 #include "field_debug.h"
 #include "slots.h"
@@ -105,7 +104,6 @@ void FogGetRange(f32 *near, f32 *nearStep, f32 *far, f32 *farStep);
 void FadeSet(s32 color, f32 rate);
 void FadeGet(s32 *color, f32 *rate);
 f32 fabsf(f32 x);
-
 
 #define EFFECT_LINES 19
 

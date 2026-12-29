@@ -40,8 +40,8 @@ void func_01003618(s32 a0) {
         (*(s32 *)v8)++;
         break;
     case 3:
-        BtlUnitsSetSpeed(0, 7, 0.0f);
-        BtlUnitsSetSpeed(a0, 2, 1.0f);
+        BtlUnitsSetFade(0, 7, 0.0f);
+        BtlUnitsSetFade(a0, 2, 1.0f);
         v10 = M(s32, vC, 0x120);
         M(s32, vC, 0x28) = M(s32, v10, 0x28);
         M(s32, vC, 0x2c) = M(s32, v10, 0x3c);

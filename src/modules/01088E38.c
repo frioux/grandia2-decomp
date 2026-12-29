@@ -63,8 +63,8 @@ void BtlMod108Move100Proc(s32 a0) {
         case 0:
             SePlayHeld(0x3a6, 0);
             SePlayHeld(0x985, 0);
-            BtlUnitsSetSpeed(0, 7, 0.0f);
-            BtlUnitsSetSpeed(a0, 1, 1.0f);
+            BtlUnitsSetFade(0, 7, 0.0f);
+            BtlUnitsSetFade(a0, 1, 1.0f);
             M(s32, a0, 0x24) = M(s32, v4, 0x20);
             M(s32, a0, 0x20) = M(s32, v4, 0x24);
             M(s32, a0, 0x28) = M(s32, v4, 0x28);
@@ -91,7 +91,7 @@ void BtlMod108Move100Proc(s32 a0) {
                 SePlayHeld(0x988, 0);
                 func_01089B00(a0);
                 CameraStart(0, 0, a0, BtlMod108CameraShot10);
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 2, 1.0f);
                 M(s32, a0, 0x24) = (v8 + 32);
                 M(s32, a0, 0x20) = M(s32, v8, 0x8);
                 M(s32, a0, 0x28) = M(s32, v4, 0x4);
@@ -113,12 +113,12 @@ void BtlMod108Move100Proc(s32 a0) {
             if (M(s32, a0, 0x4c) < 96) {
                 M(f32, v4, 0x2c) = (M(f32, v4, 0x2c) - 0.010416667f);
                 if (M(s32, a0, 0x4c) >= 65) {
-                    BtlUnitsSetSpeed(0, 7, (((f32)((M(s32, a0, 0x4c)) - 64)) / 32.0f));
-                    BtlUnitsSetSpeed(a0, 3, 1.0f);
+                    BtlUnitsSetFade(0, 7, (((f32)((M(s32, a0, 0x4c)) - 64)) / 32.0f));
+                    BtlUnitsSetFade(a0, 3, 1.0f);
                 }
             } else {
                 M(s32, a0, 0x104) = 0;
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0x4c) = 0;

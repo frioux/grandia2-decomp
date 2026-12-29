@@ -9,10 +9,10 @@
 
 extern s32 gDebugMode; /* the menu is showing */
 extern s32 gDebugResult; /* the row a list page returns */
-extern s32 D_0023646C; /* the camera's pitch while the target is shown */
+extern s32 gDebugCameraSavedPitch; /* the camera's pitch while the target is shown */
 extern u8 gFieldAreaMapOpen;
 extern s8 gDebugFrameStepOn;
-extern s8 D_00239800;
+extern s8 gDebugInfoShow;
 extern u16 gFieldMap;
 extern s32 FieldGetState(void);
 extern FieldPad *FieldPadRead(s32);
@@ -81,18 +81,18 @@ void FieldDebugMenu(void) {
         }
     }
     if ((gDebugMode == 0) && ((gFieldPad->held & 0x404) == 0x404)) {
-        if (D_0023646C == 0) {
-            D_0023646C = camField.pitch;
+        if (gDebugCameraSavedPitch == 0) {
+            gDebugCameraSavedPitch = camField.pitch;
         }
         camField.pitch = 0x3FED;
         njPrint(0x30004, STR_0023C080, camField.lookAt[0]);
         njPrint(0x30005, STR_0023C090, camField.lookAt[1]);
         njPrint(0x30006, STR_0023C0A0, camField.lookAt[2]);
-    } else if (D_0023646C != 0) {
-        camField.pitch = D_0023646C;
-        D_0023646C = 0;
+    } else if (gDebugCameraSavedPitch != 0) {
+        camField.pitch = gDebugCameraSavedPitch;
+        gDebugCameraSavedPitch = 0;
     }
-    if ((D_00239800 != 0) && (gDebugMode == 0)) {
+    if ((gDebugInfoShow != 0) && (gDebugMode == 0)) {
         njPrintC(0x30003, STR_0023C0B0);
         njPrint(0x30004, STR_0023C0C0, gFieldMap);
         if ((gFieldPad->held & 0x200) || (gDebugFrameStepOn == 1)) {

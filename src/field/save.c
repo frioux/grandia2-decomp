@@ -105,10 +105,10 @@ void SaveCardSwitchOut(s32 port) {
 }
 
 /* empty; called as the card screen opens or closes */
-void func_00204B50(void) {
+void SaveCardOpenStub(void) {
 }
 
-void func_00204B58(void) {
+void SaveCardCloseStub(void) {
 }
 
 /* opens the save screen at the choice of a card */
@@ -125,12 +125,12 @@ void SaveScreenOpenWithCard(s32 port) {
     gFieldMenuOpen = 1;
     gMenuCardStep = 1;
     gMenuPage = 0xE800;
-    func_00204B50();
+    SaveCardOpenStub();
     SaveCardOpen(port);
 }
 
 void SaveCardClose(s32 port) {
-    func_00204B58();
+    SaveCardCloseStub();
     McUnmount(port);
 }
 

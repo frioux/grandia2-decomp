@@ -8,7 +8,6 @@
 #include "field_node.h"
 #include "slots.h"
 
-#pragma cc 991111-01
 #define fabsf __builtin_fabsf
 
 extern f32 gViewScreenScaleX;

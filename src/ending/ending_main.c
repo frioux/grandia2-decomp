@@ -6,7 +6,7 @@ extern s32 gEndingFrames;
 extern s32 gEndingResult;
 extern volatile s32 gEndingVsyncCount;
 
-void func_0017E078(void);
+void EndingGccMain(void);
 void EndingInit(void);
 void EndingShutdown(void);
 s32 EndingUpdate(void);
@@ -15,7 +15,7 @@ s32 EndingUpdate(void);
 s32 EndingMain(void) {
     s32 done;
 
-    func_0017E078();
+    EndingGccMain();
     njSetBorderColor(0);
     EndingInit();
     gEndingFrames = 0;

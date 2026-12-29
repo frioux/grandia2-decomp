@@ -27,8 +27,8 @@ typedef struct {
 } Unit00129240;
 extern Unit00129240 btlUnits[];
 extern Ring00129240 btlAttackAreaMarks[];
-extern void BtlSortListAlloc12();
-extern void BtlSortListFree12();
+extern void Point3ColAlloc();
+extern void Point3ColFree();
 
 #define SIN(a) ((f32 (*)(s32))*(s32 *)njSinSlot)(a)
 #define COS(a) ((f32 (*)(s32))*(s32 *)njCosSlot)(a)
@@ -51,7 +51,7 @@ void BtlPathDebugDraw(void) {
     s32 k;
     s32 m;
 
-    BtlSortListAlloc12(&wall, 4);
+    Point3ColAlloc(&wall, 4);
     for (i = 0; i < 4; i++) {
         wall.col[i].color = 0x40F00000;
     }
@@ -66,8 +66,8 @@ void BtlPathDebugDraw(void) {
     }
     unit = btlUnits;
     n = 16;
-    BtlSortListFree12(&wall);
-    BtlSortListAlloc12(&circle, 0x22);
+    Point3ColFree(&wall);
+    Point3ColAlloc(&circle, 0x22);
     for (k = 0; k < (n + 1) * 2; k++) {
         circle.col[k].color = 0x4000C000;
     }
@@ -86,7 +86,7 @@ void BtlPathDebugDraw(void) {
         }
     }
     mark = btlAttackAreaMarks;
-    BtlSortListFree12(&circle);
+    Point3ColFree(&circle);
     for (k = 0; k < 17; k++) {
         ring[k * 2].y = 0.0f;
         ring[k * 2 + 1].y = 200.0f;

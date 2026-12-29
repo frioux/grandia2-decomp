@@ -85,7 +85,7 @@ extern void TexMapIdsRelease(void);
 extern s32 gFieldProgramArg;
 extern s32 gFieldEntryBackHeading;
 extern void PartySetPositionAll(Vec *);
-extern void FldMoveCmdGlobalAdd12(s32, f32);
+extern void FldMoveCmdFadeLevel(s32, f32);
 extern Actor *PartyMemberGet(s32);
 extern void FldObjMoveVelocityDirect(Actor *, void *, s32, f32);
 extern s32 gFieldAreaChanged;
@@ -497,7 +497,7 @@ void FieldPlaceAtEntry(void) {
             position.z = gFieldArgData->pos[2];
             PartySetPositionAll(&position);
         }
-        FldMoveCmdGlobalAdd12(0x1E, 0.0f);
+        FldMoveCmdFadeLevel(0x1E, 0.0f);
         return;
     }
     entry = MapEntranceFindById(gFieldEntry);
@@ -519,13 +519,13 @@ void FieldPlaceAtEntry(void) {
     actor = PartyMemberGet(0);
     if (entry->enter >= 0) {
         if (entry->enter == 1) {
-            FldMoveCmdGlobalAdd12(entry->fadeFrames, 0.0f);
+            FldMoveCmdFadeLevel(entry->fadeFrames, 0.0f);
         }
         if (entry->walkFrames > 0) {
             FldObjMoveVelocityDirect(actor, entry->walk, 0, entry->walkFrames);
         }
     } else {
-        FldMoveCmdGlobalAdd12(0x1E, 0.0f);
+        FldMoveCmdFadeLevel(0x1E, 0.0f);
         switch (entry->enter) {
         case -1:
             FldObjMoveVelocityDirect(actor, entry->walk, 0, 20.0f);

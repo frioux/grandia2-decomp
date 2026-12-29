@@ -150,9 +150,9 @@ void MtxTransformFull(void *in, void *out) {
 }
 
 /* empty, and nothing calls it */
-void func_002148B0(void) {
+void MtxApplyStub(void) {
 }
 
 /* empty; the main loop calls it with 0xF */
-void func_002148B8(void) {
+void FieldShutdownStub(void) {
 }

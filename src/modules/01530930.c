@@ -45,8 +45,8 @@ void FxMod153Update(s32 a0) {
     case 2:
         func_01530E50(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v8, 1, 1.0f);
+            BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v8, 1, 1.0f);
         }
         if (M(s32, a0, 0xc) == 128) {
             M(s32, v8, 0x50)++;
@@ -63,8 +63,8 @@ void FxMod153Update(s32 a0) {
     case 4:
         if (M(s32, a0, 0xc) < 33) {
             vC = (((f32)(M(s32, a0, 0xc))) / 32.0f);
-            BtlUnitsSetSpeed(v8, 1, (1.0f - vC));
-            BtlUnitsSetSpeed(v8, 2, vC);
+            BtlUnitsSetFade(v8, 1, (1.0f - vC));
+            BtlUnitsSetFade(v8, 2, vC);
         }
         func_01530E50(a0, v4);
         break;
@@ -83,8 +83,8 @@ void FxMod153Update(s32 a0) {
         break;
     case 7:
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetFade(v8, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) == 64) {
             M(s32, a0, 0x24) = 0;

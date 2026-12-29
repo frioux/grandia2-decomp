@@ -10,13 +10,13 @@ extern u8 *gArchiveDirectory[];
 extern s32 gArchiveNextPartition;
 extern s32 gArchiveDirectorySize;
 extern struct NJS_TEXLIST endingTexList;
-extern NJS_TEXNAME D_001826D8[];
-extern u8 *D_00182864;
+extern NJS_TEXNAME gEndingTexNames[];
+extern u8 *gEndingMsgFile;
 extern u8 *gFontGlyphs;
 extern u8 *gFontCodeTable;
 extern u8 *gFontMargins;
 extern s32 gFontCodeCount;
-extern char D_00182F00[];
+extern char gEndingDataDirName[];
 extern s32 ArchiveOpen();
 extern s32 EndingLoadTexture();
 extern s32 EndingAfsOpenRetry(s32, s32);
@@ -36,7 +36,7 @@ void EndingLoadResources(void) {
     gArchiveDirectory[0] = EndingHeapAlloc(0xD4);
     gArchiveNextPartition = ENDING_ARCHIVE;
     gArchiveDirectorySize = 0;
-    ((s32 (*)(char *)) (*((s32 *) 0x100300)))(D_00182F00);
+    ((s32 (*)(char *)) (*((s32 *) 0x100300)))(gEndingDataDirName);
     gdFsChangeDir(STR_00182FA8);
     ArchiveOpen(STR_00182FB0, 5);
     for (i = 0; i < 1; i++) {
@@ -61,9 +61,9 @@ void EndingLoadResources(void) {
         h = *((s16 *) p);
         p += 2;
         (*((void (**)(NJS_TEXINFO *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(&tex[i], p, flags | 0x8000, w, h);
-        (*((void (**)(NJS_TEXNAME *, NJS_TEXINFO *, s32, u32)) njSetTextureNameSlot))(&D_001826D8[i], &tex[i], 0x88000000 + i, TEXATTR_MEMORY);
+        (*((void (**)(NJS_TEXNAME *, NJS_TEXINFO *, s32, u32)) njSetTextureNameSlot))(&gEndingTexNames[i], &tex[i], 0x88000000 + i, TEXATTR_MEMORY);
     }
-    endingTexList.textures = D_001826D8;
+    endingTexList.textures = gEndingTexNames;
     endingTexList.nbTexture = i;
     EndingLoadTexture(&endingTexList);
     (*((s32 (**)(struct NJS_TEXLIST *)) njSetTextureSlot))(&endingTexList);
@@ -87,10 +87,10 @@ void EndingLoadResources(void) {
                 gFontCodeCount = sectors * 2048;
                 break;
             case 2:
-                D_00182864 = EndingHeapAlloc(sectors * 2048);
-                (*((void (**)(u8 *, s32, s32)) memsetSlot))(D_00182864, 0, sectors * 2048);
-                EndingAfsReadStart(file, sectors, D_00182864);
-                MsgSetMapData(D_00182864);
+                gEndingMsgFile = EndingHeapAlloc(sectors * 2048);
+                (*((void (**)(u8 *, s32, s32)) memsetSlot))(gEndingMsgFile, 0, sectors * 2048);
+                EndingAfsReadStart(file, sectors, gEndingMsgFile);
+                MsgSetMapData(gEndingMsgFile);
                 break;
             case 3:
                 gFontMargins = EndingHeapAlloc(sectors * 2048);

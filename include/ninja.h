@@ -94,6 +94,15 @@ typedef struct NJS_OBJECT {
 /* 4 by 4, row vectors: element [row * 4 + column] */
 typedef f32 NJS_MATRIX[16];
 
+/* one of the lights of the chunk model drawing; 0 sets all of 1 to 6 */
+typedef struct {
+    s32 flags; /* 1: on, or a position given in world space */
+    f32 color[3];
+    NJS_VECTOR pos;
+    NJS_VECTOR viewPos; /* pos in view space, or as it is */
+    f32 near, far;
+} NjMultiLight;
+
 /* the top of the matrix stack; a null matrix argument means this one */
 extern f32 *njCurrentMatrix;
 

@@ -156,8 +156,8 @@ extern void SndSaveAmbientAndStop(void);
 extern void MenuTextReset(void);
 extern void MenuFreeTextures(s32);
 extern void MenuLoadFaceTextures(s32);
-extern void FldMoveCmdGlobalAdd12(s32, f32);
-extern void FldMoveCmdGlobalAdd22(s32, s32);
+extern void FldMoveCmdFadeLevel(s32, f32);
+extern void FldMoveCmdHoldMember(s32, s32);
 extern s32 FieldVSyncInstall(void);
 extern void FieldMapCacheFree(void);
 extern void FieldMapFreeKeptFiles(void);
@@ -191,7 +191,7 @@ extern char gFieldRunProgramFileName[];
 extern void MenuSetupStatusLabels();
 extern void OccRotToVecStub(Vec *, Vec *);
 extern void OccVecToRotStub(Vec *, Vec *);
-extern void FldMoveCmdGlobalAdd11(s32, s32);
+extern void FldMoveCmdFadeColor(s32, s32);
 extern void FieldDraw(void);
 extern u32 CamScrExec(u32, FieldCamera *, s32 *);
 extern Camera *FldPointLightFindById(s32);
@@ -466,11 +466,11 @@ void FieldStateBattle(void) {
             }
         }
         if (EvtScnrFlagGet(0x8F0) != 1 && EvtScnrFlagGet(0x8DF) != 1) {
-            FldMoveCmdGlobalAdd22(0, 0x3C);
-            FldMoveCmdGlobalAdd22(1, 0x3C);
-            FldMoveCmdGlobalAdd22(2, 0x3C);
-            FldMoveCmdGlobalAdd22(3, 0x3C);
-            FldMoveCmdGlobalAdd12(0x1E, 0.0f);
+            FldMoveCmdHoldMember(0, 0x3C);
+            FldMoveCmdHoldMember(1, 0x3C);
+            FldMoveCmdHoldMember(2, 0x3C);
+            FldMoveCmdHoldMember(3, 0x3C);
+            FldMoveCmdFadeLevel(0x1E, 0.0f);
         }
         FogApply();
         ScriptFlagsSet(0x1A, 7, 2);
@@ -605,7 +605,7 @@ s32 FieldBattleTransitionTick(void) {
             gBattleTransitionCamScript = CamScrExec(gBattleTransitionCamScript, &camField, NULL);
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0, 0.0f);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                FldMoveCmdFadeLevel(30, 1.0f);
             }
             gFieldBattleTransitionFrame++;
             if (gBattleTransitionCamScript == 0) {
@@ -618,7 +618,7 @@ s32 FieldBattleTransitionTick(void) {
             gBattleTransitionCamScriptAlt = CamScrExec(gBattleTransitionCamScriptAlt, &camField, NULL);
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0, 0.0f);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                FldMoveCmdFadeLevel(30, 1.0f);
             }
             gFieldBattleTransitionFrame++;
             if (gBattleTransitionCamScriptAlt == 0) {
@@ -646,10 +646,10 @@ s32 FieldBattleTransitionTick(void) {
             camera->position.z = offset.z;
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0xFFFFFF, 0.0f);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                FldMoveCmdFadeLevel(30, 1.0f);
             }
             if (gFieldBattleTransitionFrame == 45) {
-                FldMoveCmdGlobalAdd11(0, 15);
+                FldMoveCmdFadeColor(0, 15);
             }
             gFieldBattleTransitionFrame++;
             if (gFieldBattleTransitionFrame > 60) {
@@ -670,10 +670,10 @@ s32 FieldBattleTransitionTick(void) {
             camera->zoom += 0.08f;
             if (gFieldBattleTransitionFrame == 15) {
                 FadeSet(0xFFFFFF, 0.0f);
-                FldMoveCmdGlobalAdd12(30, 1.0f);
+                FldMoveCmdFadeLevel(30, 1.0f);
             }
             if (gFieldBattleTransitionFrame == 45) {
-                FldMoveCmdGlobalAdd11(0, 15);
+                FldMoveCmdFadeColor(0, 15);
             }
             gFieldBattleTransitionFrame++;
             if (gFieldBattleTransitionFrame > 60) {
@@ -699,7 +699,7 @@ s32 FieldBattleTransitionTick(void) {
             }
         } else {
             FadeSet(0, 0.0f);
-            FldMoveCmdGlobalAdd12(15, 1.0f);
+            FldMoveCmdFadeLevel(15, 1.0f);
         }
     }
     return 0;

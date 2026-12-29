@@ -1,5 +1,4 @@
 #include "common.h"
-#pragma cc 991111-01
 #include "field_debug.h"
 #include "slots.h"
 

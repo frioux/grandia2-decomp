@@ -11,8 +11,8 @@ extern f32 gSndDistanceScale;
 extern f32 gSndDepthScale[];
 extern s32 gSndEmittersEnabled;
 
-extern s32 D_00237230; /* the background sound is turned down */
-extern s32 D_002467E8; /* its volume before that */
+extern s32 gSndBackgroundDucked; /* the background sound is turned down */
+extern s32 gSndDuckVolume; /* its volume before that */
 
 s32 SndSlotAlloc(void);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
@@ -177,14 +177,14 @@ void SndUpdateEmitters(void) {
         }
     }
     /* turn the background sound down while a near sound plays */
-    if (near == 1 && D_00237230 == 0) {
+    if (near == 1 && gSndBackgroundDucked == 0) {
         s32 handle = SndGetStreamHandle();
 
         sdGetStatus(handle, &stream);
-        D_002467E8 = (stream.userVolume >> 8) - 1;
+        gSndDuckVolume = (stream.userVolume >> 8) - 1;
         SndSetVolume(handle, 0xE6, 0xF5);
-    } else if (near == 0 && D_00237230 == 1) {
-        SndSetVolume(SndGetStreamHandle(), D_002467E8, 0xF5);
+    } else if (near == 0 && gSndBackgroundDucked == 1) {
+        SndSetVolume(SndGetStreamHandle(), gSndDuckVolume, 0xF5);
     }
-    D_00237230 = near;
+    gSndBackgroundDucked = near;
 }

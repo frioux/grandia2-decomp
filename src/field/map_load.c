@@ -95,7 +95,7 @@ extern void FieldHeapFree(void *block);
 extern u8 *gFieldTenantKeptFile;
 extern u8 *gFieldObjKeptFile;
 extern s32 gFieldKeptFilesStep;
-extern s32 D_00239524;
+extern s32 gFieldKeptTablesChunk;
 extern s32 gFieldMapReads[];
 extern s32 gFieldTenantKeptFileSize;
 extern s32 gFieldObjKeptFileSize;
@@ -782,8 +782,8 @@ s32 FieldMapKeptFilesLoad(void) {
         }
         FieldReadFree(handle);
         gFieldKeptFilesStep = 0;
-        if (D_00239524 != 0) {
-            FieldMapKeptTablesLoad(D_00239524);
+        if (gFieldKeptTablesChunk != 0) {
+            FieldMapKeptTablesLoad(gFieldKeptTablesChunk);
         }
         return 1;
     }
@@ -1219,7 +1219,7 @@ void FieldMapKeptTablesLoad(s32 arg0) {
         return;
     }
     temp_s1 = gFieldTenantKeptFile;
-    D_00239524 = arg0;
+    gFieldKeptTablesChunk = arg0;
     if (temp_s1 != 0) {
         temp_s0 = gFieldTenantKeptFileSize;
         MdlPoolSelect(&gFieldMapModelPool);

@@ -16,7 +16,7 @@ void OccEnd(OccEntry *);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 void MemberRecalcStats(SaveMember *, s32, s32, s32, s32);
 void MemberEquip(SaveMember *, s32, s32, s32);
-void FldMoveCmdGlobalAdd22(s32, s32);
+void FldMoveCmdHoldMember(s32, s32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
 void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
@@ -111,7 +111,7 @@ void OccTrapForward(OccEntry *o) {
                         hit[i] = 2;
                     }
                 }
-                FldMoveCmdGlobalAdd22(i, 0x3C);
+                FldMoveCmdHoldMember(i, 0x3C);
             }
         }
     }

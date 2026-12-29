@@ -19,7 +19,7 @@ extern s8 gFieldIniAllItems;
 extern s8 gFieldIniDevMode;
 extern s8 gFieldIniMonsterContact;
 extern s8 gDebugEnabled;
-extern s8 D_00239800; /* a switch of the debug display menu */
+extern s8 gDebugInfoShow; /* a switch of the debug display menu */
 extern s8 gPerfShow;
 extern s32 gFieldProgramArg;
 extern void FieldMonsterContactSet(s32);
@@ -82,7 +82,7 @@ void FieldIniApply(void) {
     }
     FieldIniRead();
     if (gFieldIniDevMode == 0) {
-        D_00239800 = 0;
+        gDebugInfoShow = 0;
         gPerfShow = 0;
         gFieldIniMonsterContact = 1;
         gDebugEnabled = 0;
@@ -249,10 +249,10 @@ void FieldIniRead(void) {
             } else if (strncmp(text, STR_00244B70, 10) == 0) {
                 text = IniReadWord(IniSkipAssign(text + 10), &word);
                 if (strncmp(word, STR_00244B60, 2) == 0) {
-                    D_00239800 = 1;
+                    gDebugInfoShow = 1;
                 }
                 if (strncmp(word, STR_00244B68, 3) == 0) {
-                    D_00239800 = 0;
+                    gDebugInfoShow = 0;
                 }
                 text = IniLineEnd(text);
             } else if (strncmp(text, STR_00244B80, 5) == 0) {

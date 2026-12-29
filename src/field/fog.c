@@ -12,7 +12,6 @@
 #include "field_screen.h"
 #include "field_wipe.h"
 
-#pragma cc 991111-01
 #define fabsf __builtin_fabsf
 
 typedef struct {
@@ -43,8 +42,8 @@ extern u8 *gSaveTimeOfDayPtr;
 extern f32 D_0024971C;
 extern void *gFieldWorkBuffer;
 extern FadeAlpha gScreenFadeAlpha;
-extern s32 D_0023B180;
-extern s32 D_0023B25C;
+extern s32 gFldRainWorkCount;
+extern s32 gFldRainWork;
 
 void ScreenFadeDraw(ScreenFade *fade);
 
@@ -301,8 +300,8 @@ void ScreenFadeDraw(ScreenFade *fade) {
 }
 
 /* nothing calls it or reads what it sets */
-s32 func_00222690(s32 value) {
-    D_0023B180 = 100;
-    D_0023B25C = value;
+s32 FldRainWorkInit(s32 value) {
+    gFldRainWorkCount = 100;
+    gFldRainWork = value;
     return value + 4000;
 }

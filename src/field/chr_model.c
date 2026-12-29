@@ -15,7 +15,6 @@
 #include "field_model.h"
 #include "field_light.h"
 
-#pragma cc 991111-01
 #define fabsf __builtin_fabsf
 #define NJM_RAD_TO_ANG(n) ((n) * 65536.0 / (2.0 * 3.141592))
 
@@ -61,7 +60,7 @@ extern f32 gFieldNodeScrollU;
 extern f32 gFieldNodeScrollV;
 extern s32 *gFieldNodeShapeBuffer;
 
-extern void func_002148B0(void *); /* empty; it was given what is read next */
+extern void MtxApplyStub(void *); /* empty; it was given what is read next */
 extern u8 FldPointLightCollect(f32 *centre, f32 radius);
 extern void FldPointLightApplyChr(void);
 extern void ModelUvScroll(s16 *plist, f32 u, f32 v);
@@ -384,7 +383,7 @@ void ChrModelDraw(ChrModel *model) {
         return;
     }
     ChrModelAlphaSet(model);
-    func_002148B0(model->root);
+    MtxApplyStub(model->root);
     attr = model->attr;
     njPushMatrixEx();
     gModelLightDimStep = model->dim;
@@ -441,7 +440,7 @@ void ChrModelDraw(ChrModel *model) {
         }
         gModelPointLightResult = FldPointLightCollect(model->centre, model->radius);
         FldPointLightApplyChr();
-        func_002148B0(model->root);
+        MtxApplyStub(model->root);
         if (!found) {
             FieldNodeDraw(model->root);
             break;
@@ -481,7 +480,7 @@ void FieldNodeDraw(FieldNode *node) {
             FieldNodeDrawCulled(node);
             break;
         }
-        func_002148B0(&node->pos[1]);
+        MtxApplyStub(&node->pos[1]);
         scaled = 0;
         gFieldNodeCurrent = node;
         njPushMatrixEx();
@@ -599,7 +598,7 @@ void ModelDrawNode(FieldNode *node) {
             ModelDrawNodeChecked(node);
             return;
         }
-        func_002148B0(&node->pos[1]);
+        MtxApplyStub(&node->pos[1]);
         njPushMatrixEx();
         skip = node->state;
         gFieldNodeCurrent = node;
@@ -668,6 +667,4 @@ void ModelDrawNode(FieldNode *node) {
 }
 
 #define LIGHT_SUFFIX Draw
-#define LightGetColor func_00217BB8
-#define LightSetSpotAngles LightSetAngleDraw
 #include "field_light_funcs.h"

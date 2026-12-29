@@ -29,8 +29,8 @@ void FxMod16DUpdate(s32 a0) {
     case 1:
         func_016D0608(a0, v4);
         if (!(M(s32, v4, 0x14) || !(M(s32, a0, 0xc) < 33))) {
-            BtlUnitsSetSpeed(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
+            BtlUnitsSetFade(0, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(M(s32, a0, 0x18), 3, 1.0f);
         } else if (!(*(s32 *)v4)) {
             M(s32, a0, 0x24) = FxMod16DDraw;
             func_016D24B0(v4);
@@ -102,10 +102,10 @@ void FxMod16DUpdate(s32 a0) {
         break;
     case 36:
         if (!(M(s32, v4, 0x14) || !(M(s32, a0, 0xc) < 32))) {
-            BtlUnitsSetSpeed(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            BtlUnitsSetSpeed(M(s32, a0, 0x18), 3, 1.0f);
+            BtlUnitsSetFade(0, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetFade(M(s32, a0, 0x18), 3, 1.0f);
         } else {
-            BtlUnitsSetSpeed(0, 7, 1.0f);
+            BtlUnitsSetFade(0, 7, 1.0f);
             M(s32, a0, 0x24) = 0;
             M(s32, a0, 0x8) = 48;
             M(s32, a0, 0xc) = 0;

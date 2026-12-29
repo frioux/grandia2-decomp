@@ -14,7 +14,6 @@
 #define DrawLines(lines, count, mode)                                                                        \
     (*(void (**)(RainLines *, s32, s32)) njDrawLine3DSlot)(lines, count, mode)
 #define DrawSplash(vertices) (*(void (**)(NJS_TEXTURE_VTX *, s32)) njDrawTexture3DExSetDataSlot)(vertices, 4)
-#pragma cc 991111-01
 
 typedef struct {
     NJS_VECTOR head;

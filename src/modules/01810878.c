@@ -38,7 +38,7 @@ void func_01810878(s32 a0, s32 a1) {
     s32 vA8;
     s32 vAC;
     f32 vB0[4];
-    BtlKeyListAlloc12(((u8 *)v10), 34);
+    Point3ColTexAlloc(((u8 *)v10), 34);
     if (*(s32 *)a0 == 1) {
         vC = 0;
         while (vC < 17) {
@@ -221,5 +221,5 @@ void func_01810878(s32 a0, s32 a1) {
         vB0[0] = vB0[1] = vB0[2] = vB0[3] = 1.0f;
         njSetConstantMaterial(((u8 *)vB0));
     }
-    BtlKeyListFree12(((u8 *)v10));
+    Point3ColTexFree(((u8 *)v10));
 }

@@ -3,11 +3,7 @@
  * its own copy: see field_vec_funcs.h.
  *
  *     #define LIGHT_SUFFIX Draw
- *     #define LightGetColor func_00217BB8
  *     #include "field_light_funcs.h"
- *
- * LightGetColor is a guess at the empty function's name; it is given in full
- * until the copies have their names.
  */
 #ifndef LIGHT_SUFFIX
 #error "define LIGHT_SUFFIX, the name of this file's copies"
@@ -26,9 +22,8 @@
 #define LightGetDirectionXYZ LIGHT_NAME(LightGetDirectionXYZ)
 #define LightSetIntensity LIGHT_NAME(LightSetIntensity)
 #define LightGetIntensity LIGHT_NAME(LightGetIntensity)
-#ifndef LightSetSpotAngles
 #define LightSetSpotAngles LIGHT_NAME(LightSetSpotAngles)
-#endif
+#define LightStub LIGHT_NAME(LightStub)
 #define LightSetRange LIGHT_NAME(LightSetRange)
 #define LightSetPosition LIGHT_NAME(LightSetPosition)
 #define LightGetPosition LIGHT_NAME(LightGetPosition)
@@ -44,7 +39,7 @@ void LightSetColor(FieldLight *light, f32 r, f32 g, f32 b) {
 }
 
 /* does nothing */
-void LightGetColor(void) {
+void LightStub(void) {
 }
 
 void LightSetDirection(FieldLight *light, f32 *v) {
