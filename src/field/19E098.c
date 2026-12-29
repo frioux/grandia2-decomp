@@ -23,7 +23,7 @@ void SndSaveAmbient(void) {
                         found = 1;
                         gSndAmbientHandle = i;
                         gSndAmbientNumber = slot->sound;
-                        gSndAmbientVolume = (status.unk4 >> 8) - 1;
+                        gSndAmbientVolume = (status.position >> 8) - 1;
                     }
                 } else if (!(gSndManager.slots[i].flags & 1)) {
                     slot->used = 0;

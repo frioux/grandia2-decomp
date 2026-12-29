@@ -23,11 +23,11 @@ typedef struct {
 typedef struct {
     s16 key;
     u16 value;
-} Entry17FBD0;
+} SndLimit; /* the most volume a sound type may have */
 
 typedef struct {
     s32 count;
-    Entry17FBD0 entries[0x100];
-} Table17FBD0;
+    SndLimit entries[0x100];
+} SndLimitTable;
 
 #endif

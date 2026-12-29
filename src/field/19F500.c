@@ -1,27 +1,16 @@
 /* Lays out one page of a box. */
 #include "common.h"
+#include "field_text.h"
 #include "field_msg.h"
-
-typedef struct {
-    s32 image;
-    s32 dest;
-    s32 width;
-    s32 height;
-    s32 x;
-    s32 y;
-    s32 limit;
-    u8 *text;
-} Box;
 
 extern u8 gMsgWideFont;
 extern u8 gMsgTextColor;
 
 s32 FontIsHalfWidth(u16 code);
 void FontGlyphMargins(u16 *code, s32 *left, s32 *right);
-void TextUploadRect(Box *box);
 void FontDrawGlyph(u16 code, s32 stride, s32 x, s32 y);
 
-u8 *TextDrawPage(Box *box, s32 small) {
+u8 *TextDrawPage(TextRender *box, s32 small) {
     u16 code;
     s32 left;
     s32 right;
@@ -29,7 +18,7 @@ u8 *TextDrawPage(Box *box, s32 small) {
 
     box->width = 0x1F8;
     box->height = 0x80;
-    box->limit = 0x200;
+    box->stride = TEXT_STRIDE;
     p = box->text;
     if (gWin.flags & 0x2000) {
         box->x = (p[-1] & 3) * 2;
@@ -109,6 +98,6 @@ u8 *TextDrawPage(Box *box, s32 small) {
             break;
         }
     } while (!(*(s32 *)&gWin & 0xA0000));
-    TextUploadRect(box);
+    TextUploadRect((TextRect *)box);
     return p;
 }

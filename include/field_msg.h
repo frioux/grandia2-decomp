@@ -112,8 +112,8 @@ typedef struct {
     u8 flags;
     s16 sound;
     s8 state; /* the driver's state, as SndUpdateSlots last saw it */
-    u8 unk5;
-    u16 unk6; /* volume */
+    u8 bank;
+    u16 position; /* of a playing sound, from 1 */
 } SndSlot;
 
 /* A sound placed in the map; the manager has 64. */
@@ -148,7 +148,7 @@ typedef struct {
     s8 type;
     s8 bank;
     u8 unk3;
-    s32 unk4;
+    s32 position;
 } SndStatus;
 
 /* The sound driver, through the main executable's table at 0x102200. The tables
