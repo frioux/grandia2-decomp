@@ -31,6 +31,12 @@
      "code": 6392,
      "matched_code": 6392
     },
+    "libkernl": {
+     "functions": 138,
+     "matched_functions": 138,
+     "code": 2204,
+     "matched_code": 2204
+    },
     "libm": {
      "functions": 58,
      "matched_functions": 58,
@@ -42,12 +48,6 @@
      "matched_functions": 139,
      "code": 32368,
      "matched_code": 30972
-    },
-    "libkernl": {
-     "functions": 138,
-     "matched_functions": 138,
-     "code": 2204,
-     "matched_code": 2204
     },
     "libmc": {
      "functions": 24,
@@ -67,17 +67,17 @@
      "code": 11572,
      "matched_code": 10508
     },
-    "libdma": {
-     "functions": 21,
-     "matched_functions": 21,
-     "code": 2796,
-     "matched_code": 2796
-    },
     "libvu0": {
      "functions": 42,
      "matched_functions": 41,
      "code": 3304,
      "matched_code": 3044
+    },
+    "libdma": {
+     "functions": 21,
+     "matched_functions": 21,
+     "code": 2796,
+     "matched_code": 2796
     },
     "libgraph": {
      "functions": 17,
@@ -199,17 +199,17 @@
     "matched_code": 4432
    },
    "libraries": {
-    "libgcc startup": {
-     "functions": 4,
-     "matched_functions": 4,
-     "code": 300,
-     "matched_code": 300
-    },
     "libgcc": {
      "functions": 31,
      "matched_functions": 31,
      "code": 6392,
      "matched_code": 6392
+    },
+    "libgcc startup": {
+     "functions": 4,
+     "matched_functions": 4,
+     "code": 300,
+     "matched_code": 300
     }
    }
   },
