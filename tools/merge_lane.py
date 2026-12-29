@@ -106,15 +106,38 @@ def functions(files, read):
     return found
 
 
+def names_at(files, read, key):
+    """The names a function of functions() goes by in a revision's symbol files
+    or the tree's."""
+    if isinstance(key, str):
+        return {key}
+    found = {f"func_{key:08X}"}
+    for path in files:
+        if SYMBOLS.match(path):
+            here = ROOT / path
+            for data in (read(path), here.read_text() if here.exists() else ""):
+                found.update(a[1] for a in ASSIGN.finditer(data) if int(a[2], 16) == key)
+    return found
+
+
 def lost(revs):
     here = [str(p.relative_to(ROOT)) for d in ("src", "config") for p in (ROOT / d).rglob("*") if p.is_file()]
     now = functions(here, lambda p: (ROOT / p).read_text(errors="surrogateescape"))
+    # a function may have moved to another file or program directory: into a
+    # module file, or into src/lib, where macros give libgcc's names
+    elsewhere = set()
+    for p in (ROOT / "src").rglob("*.[ch]"):
+        source = re.sub(r"/\*.*?\*/|//[^\n]*", "", p.read_text(errors="surrogateescape"), flags=re.S)
+        lib = p.parent.name == "lib"
+        elsewhere.update(re.findall(r"[A-Za-z_]\w*", source) if lib else
+                         [m[1] for m in DEFINITION.finditer(source)])
     gone = {}
     for rev in revs:
         files = listing(rev, "src", "config")
         contents = blobs(rev, [f for f in files if f.endswith((".c", ".txt"))])
-        for key, path in functions(files, lambda p: text(contents.get(p, b""))).items():
-            if key not in now:
+        read = lambda p: text(contents.get(p, b""))
+        for key, path in functions(files, read).items():
+            if key not in now and not names_at(files, read, key[1]) & elsewhere:
                 gone[key] = path
     for (program, key), path in sorted(gone.items(), key=str):
         print(f"lost: {program} {f'0x{key:08X}' if isinstance(key, int) else key} ({path})")

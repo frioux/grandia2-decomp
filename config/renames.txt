@@ -8510,3 +8510,102 @@ battle func_00135F80 IpAuraEdge gives the two edge points of the aura strip roun
 battle D_00167F30 btlIpBarSprites the sprites IpTurnBarDraw draws the turn bar from
 battle D_00168070 btlIpIconFrameSprite frame drawn behind each unit's icon in IpTurnBarDraw
 battle D_0016CC08 btlFontSpans first column and width of each narrow character, read by TextGlyphDecode
+field func_001D9200 ChrTenantOpFidget a tenant command that shakes (mode 3), hops aside (4) or spins (5) the character in place
+field D_00246DA8 gChrTenantFidgetSign flips between 1 and -1 and gives the direction of ChrTenantOpFidget's shake
+battle func_001158B8 BtlScreenFxRelease empty; BtlExit calls it with the other release functions; sits in the screen effects after BtlScreenFxInit
+battle func_00124B20 EnvFlareRelease empty; BtlExit's release list; follows EnvFlareInit
+battle func_00125080 EnvShadowRelease empty; BtlExit's release list; follows EnvShadowInit
+battle func_0012C238 PtclBtlDustRelease empty; BtlExit's release list; between PtclBtlDustInit and PtclBtlDustAlloc
+battle func_0012B4E0 EnvStageUpdate empty; the frame loop calls it among the other updates; in the stage's functions
+battle func_001395F8 BtlTargetMenuSetCost writes its argument to the open target menu's cost
+battle func_0015FD38 __do_global_dtors libgcc2's destructor walk, as in the small programs
+battle func_0015F6B8 MtxRotateXYZForward only passes its three angles to MtxRotateXYZ
+all D_002E71B4 cnkMorphVertices njCnkShapeGetVertex's result is stored there per vertex by thCnkVlistDraw (stride 0xC or 0x18), only while a shape motion is drawn
+all D_00BB8B04 cnkMorphParts what the morphed vertices hold: 0 positions, 1 normals, 2 both (thCnkVlistDraw)
+field func_002089A0 FieldArenaAlloc32Copy1 same code as FieldArenaAlloc32 (32-aligned bump allocation from a FieldArena); uncalled in the sources
+field func_002089E8 FieldArenaAlloc32Copy2 same code as FieldArenaAlloc32
+field func_00208A30 FieldArenaAlloc32Copy3 same code as FieldArenaAlloc32
+field func_00213CD0 CamScrTableEntry returns script `index` of the camScrTable offset table, or 0 when out of range
+field D_00245700 gCtorList libgcc, constructor count and pointers, as in the small programs
+field _fpadd_parts_d __fpadd_parts_d libgcc routine built from src/lib, as named in the small programs
+field dpadd __adddf3 libgcc routine built from src/lib, as named in the small programs
+field dpsub __subdf3 libgcc routine built from src/lib, as named in the small programs
+field dpmul __muldf3 libgcc routine built from src/lib, as named in the small programs
+field dpdiv __divdf3 libgcc routine built from src/lib, as named in the small programs
+field dpcmp __cmpdf2 libgcc routine built from src/lib, as named in the small programs
+field litodp __floatsidf libgcc routine built from src/lib, as named in the small programs
+field dptoli __fixdfsi libgcc routine built from src/lib, as named in the small programs
+field dptoul __fixunsdfsi libgcc routine built from src/lib, as named in the small programs
+field dptofp __truncdfsf2 libgcc routine built from src/lib, as named in the small programs
+field _fpadd_parts_f __fpadd_parts_f libgcc routine built from src/lib, as named in the small programs
+field fpadd __addsf3 libgcc routine built from src/lib, as named in the small programs
+field fpsub __subsf3 libgcc routine built from src/lib, as named in the small programs
+field fpmul __mulsf3 libgcc routine built from src/lib, as named in the small programs
+field fpdiv __divsf3 libgcc routine built from src/lib, as named in the small programs
+field fpcmp __cmpsf2 libgcc routine built from src/lib, as named in the small programs
+field sitofp __floatsisf libgcc routine built from src/lib, as named in the small programs
+field fptosi __fixsfsi libgcc routine built from src/lib, as named in the small programs
+field fptoui __fixunssfsi libgcc routine built from src/lib, as named in the small programs
+field fptodp __extendsfdf2 libgcc routine built from src/lib, as named in the small programs
+field func_001E4240 OccStubReturn0 an empty function returning 0 in the occ module
+field func_001E7910 OccOpStub an empty function in the occ_op_object module
+field func_001FAC20 FieldStateStub an empty function in the field_state module
+field func_001FADD8 FieldBattleStub an empty function FieldStateBattle calls
+field NodeSetPosDeltaXYZCond ObjMoveToXYZMoveCmd the XYZ form of ObjMoveToVecMoveCmd: delta to a point, then set it; sits where the other modules have ObjMoveToXYZ
+field ObjMoveToVecMoveCmd ObjMoveToMoveCmd one naming scheme with the other copies (XxxOccOp, XxxOccs): no Vec
+field ObjOrbitVecMoveCmd ObjOrbitMoveCmd same scheme
+field ChrObjSetRotationVecMoveCmd ChrObjSetRotationMoveCmd same scheme
+field ChrObjSetRotationXYZVecMoveCmd ChrObjSetRotationXYZMoveCmd same scheme
+field ChrObjGetRotationVecMoveCmd ChrObjGetRotationMoveCmd same scheme
+field ChrObjGetRotationXYZVecMoveCmd ChrObjGetRotationXYZMoveCmd same scheme
+field ChrObjOrbitVecMoveCmd ChrObjOrbitMoveCmd same scheme
+field ChrObjMotionLastFrameVecMoveCmd ChrObjMotionLastFrameMoveCmd same scheme
+field D_00239360 gFieldBattleStartedByContact set to 1 by FieldMonsterContact as it starts a battle
+field D_00239450 gFieldBattleStep the step of FieldStateBattle's switch
+field D_00239454 gFieldBattleCounter FieldStateBattle's counter in a step: frames, then monsters left
+field D_002471E8 gFieldHeapFreeBeforeBattle syMallocStat before the battle, compared afterwards
+field D_002471EC gFieldHeapLargestBeforeBattle its second value
+field D_002471F0 gFieldHeapFreeAfterBattle syMallocStat after the battle
+field D_002471F4 gFieldHeapLargestAfterBattle its second value
+field D_002471F8 gFieldBattleFadeFrames counts down from 30 while the battle sound fades
+field D_002471FC gFieldBattleStartSound the SndAlloc handle of the battle's starting sound
+field D_00249A18 __thenan_df named by the lane
+field D_00249A30 __thenan_sf named by the lane
+field func_00234A48 __pack_d same shape as the donor tree's libgcc function of this name
+field func_00234B78 __unpack_d same shape as the donor tree's libgcc function of this name
+field func_00235328 __fpcmp_parts_d same shape as the donor tree's libgcc function of this name
+field func_00235740 __pack_f same shape as the donor tree's libgcc function of this name
+field func_00235850 __unpack_f same shape as the donor tree's libgcc function of this name
+field func_00235F30 __fpcmp_parts_f same shape as the donor tree's libgcc function of this name
+field func_002356B8 __make_dp libgcc routine built from src/lib, as named in the small programs
+field func_002362B0 __make_fp libgcc routine built from src/lib, as named in the small programs
+field FieldIniCurrency1Get FieldIniSkillPointsGet FieldIni's two-letter key whose value the new game puts in SaveStatus.skillPoints (1BD1D0.c)
+field FieldIniCurrency2Get FieldIniMagicPointsGet as FieldIniSkillPointsGet, SaveStatus.magicPoints
+field D_002396E8 gFieldIniSkillPoints what FieldIniSkillPointsGet returns
+field D_002396EC gFieldIniMagicPoints what FieldIniMagicPointsGet returns
+field D_00238738 gMenuCardRowText the card list's messages for a row without a save, an array of its own after gMenuCardText (SaveRowTextDraw)
+field D_002395BC gSaveNewImage where SaveFileWriteStart builds the save to be written
+field D_002395C0 gSaveVisual the picture SaveFileWriteStart puts in a card file's header
+field gCamTurnPressureR gCamTurnTriggerL how hard the left shoulder button was last pressed: Ninja's peripheral has r at 0x18 and l at 0x1A, and this is compared with 0x1A
+field gCamTurnPressureL gCamTurnTriggerR as gCamTurnTriggerL, compared with 0x18
+field D_00247390 gFieldPadState FieldPadRead's copy of the controller, with the repeats added
+battle D_0016B920 btlCharacterKoParts [behaviour] per character, the two model parts BtlChrStateKo hides or shows
+battle D_00167630 btlPowerStageRates eleven factors indexed by the attack or defence boost plus 5 in BtlHitCalc's and the move damage functions; the table btlSpeedStageRates for agility and movement follows it
+all D_00820E40 thEntryDrawPacket type:u32; the VIF packet thEntryDraw builds and sends, separate from thEntryPacket (0x820D00) of thEntryDrawPrimitive
+all D_00844E90 thOpaquePolygonList 50 entries, indexed by thOpaquePolygonCount in __th_PolygonEntry
+all D_00844F58 thTransPolygonList 600 entries, indexed by thTransPolygonCount in __th_PolygonEntry
+all D_008458B8 thFrontPolygonList 50 entries, indexed by thFrontPolygonCount in __th_PolygonEntry
+all D_003F9488 _sceMpegPredYFuncs table of luma prediction functions _formPrediction calls through
+all D_003F94A8 _sceMpegPredCFuncs table of chroma prediction functions _formPrediction calls through
+all D_008459D8 thPacketClutId type:u32; the clut bound beside thPacketTexId, reset with it by thDrawFrameStart
+all D_002E706C thVlistVertexCount vertices of the current vertex list, set by thCnkVlistDraw
+all D_002E6C14 thVertexCount vertices drawn in total, summed by thCnkVlistDraw
+all D_0040A760 movDrawPacket the packet buffer movDrawFrame fills and sends
+all D_002E6670 mcFormatProgress counter of the format steps in mcOnSyncResult
+field D_002467FC gMenuLearnFrames MenuUpgradePageInput's file: zeroed when a skill is learnt, counted each frame, the learnt mark goes at 16
+field D_002372AC gMenuCardMessageTimer MenuCardPageUpdate: set to 0x78 with a message, counted down, cleared by a button
+field D_002372B0 gMenuCardMessage MenuCardPageUpdate: passed to SaveMessageDraw, then cleared
+field D_00246804 gMenuCardReadIndex MenuCardPageUpdate: index of the save file SaveFileRead reads next
+field D_00246808 gMenuCardOperation MenuCardPageUpdate: the operation the card's answer is awaited for (2, 6, 7)
+field D_0024680C gMenuCardWaitFrames MenuCardPageUpdate: frames counted while the card does not answer, given up at 0xA8C
+field D_00246810 gMenuRedrawPage MenuUpdate: set when the page changed; next frame the page's text, windows and background are drawn again and it is cleared

@@ -10,7 +10,9 @@ import hashlib
 import sys
 from pathlib import Path
 
+import layout
 from binaries import BINARIES, MAIN_FILE_OFFSET, MAIN_LOAD_SIZE
+from match import Object
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -30,7 +32,24 @@ def build(b):
     return image, disc
 
 
+def oversized_rodata(binary):
+    """The `.rodata` entries of the config that span more than their object
+    holds: what a dropped or missing entry after them looks like."""
+    for name, (start, end) in layout.read(binary)[2].items():
+        obj = ROOT / f"build/src/{binary}/{name}.o"
+        if not obj.exists():
+            continue
+        size = len(Object(obj).rodata)
+        if end - start > (size + 15) // 16 * 16:
+            yield (f"         config/{binary}.yaml: {name}.c has {size} bytes of .rodata, its entry spans "
+                   f"{end - start}; is a `rodata` entry missing at about {start + size:#x}? "
+                   f"(tools/decomp.py rodata {binary})")
+
+
 def main():
+    if sys.argv[1:2] == ["--pieces"]:       # the Makefile, when a program won't link
+        print(*oversized_rodata(sys.argv[2]), sep="\n")
+        return
     failed = False
     for b in BINARIES:
         image, disc = build(b)
@@ -43,6 +62,8 @@ def main():
         base = b.vram - (MAIN_FILE_OFFSET if b.name == "main" else 0)
         print(f"FAILED   {name}: built {len(image)} bytes, disc {len(disc)}; "
               f"first difference at file offset {diff:#x} (address {base + diff:#x})")
+        for line in oversized_rodata(b.name):
+            print(line)
     sys.exit(failed)
 
 

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 extern u8 btlFxTexList[];
 extern u8 btlSparkSprite[];

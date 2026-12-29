@@ -3,7 +3,7 @@
 extern s32 btlStartMode;
 extern void *btlWorkBuffer;
 
-typedef struct  {
+typedef struct {
     u8 pad0[0xB8];
     s32 *main;
     s32 *lists[64];
