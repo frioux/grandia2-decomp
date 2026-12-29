@@ -19,14 +19,14 @@ extern DebugLightKind gDebugLightKinds[];
 extern char *gDebugLightSwitchNames[];
 extern s32 gDebugLightPageCursor;
 extern s32 gDebugLightIndex;
-extern f32 D_00236698;
-extern f32 D_0023669C;
-extern f32 D_002366A0;
-extern f32 D_002366A4;
-extern f32 D_002366A8;
-extern f32 D_002366AC;
-extern s32 D_002366B0;
-extern f32 D_002366B4;
+extern f32 gDebugSpecOffsetR;
+extern f32 gDebugSpecOffsetG;
+extern f32 gDebugSpecOffsetB;
+extern f32 gDebugSpecThresholdR;
+extern f32 gDebugSpecThresholdG;
+extern f32 gDebugSpecThresholdB;
+extern s32 gDebugSpecExponent;
+extern f32 gDebugLightCalcThreshold;
 extern s32 gCamFollowId;
 extern s32 gDebugLightPitch;
 extern s32 gDebugLightYaw;
@@ -34,10 +34,10 @@ extern FieldLight *gDebugLight;
 
 f32 VuVecDot(LightVector *a, LightVector *b);
 f32 InvSqrt(f32 value);
-void func_00218330(f32 r, f32 g, f32 b);
-void func_00218348(f32 *r, f32 *g, f32 *b);
-void func_00218380(f32 r, f32 g, f32 b);
-void func_00218398(f32 *r, f32 *g, f32 *b);
+void LightSetSpecThreshold(f32 r, f32 g, f32 b);
+void LightGetSpecThreshold(f32 *r, f32 *g, f32 *b);
+void LightSetSpecOffset(f32 r, f32 g, f32 b);
+void LightGetSpecOffset(f32 *r, f32 *g, f32 *b);
 s32 FldPointLightGetCount(void);
 void FldPointLightSetCount(s32 count);
 FieldLight *FldPointLightGet(s32 index);
@@ -52,8 +52,8 @@ void DebugLightPage(void) {
     char *name;
     s32 i;
 
-    func_00218398(&D_00236698, &D_0023669C, &D_002366A0);
-    func_00218348(&D_002366A4, &D_002366A8, &D_002366AC);
+    LightGetSpecOffset(&gDebugSpecOffsetR, &gDebugSpecOffsetG, &gDebugSpecOffsetB);
+    LightGetSpecThreshold(&gDebugSpecThresholdR, &gDebugSpecThresholdG, &gDebugSpecThresholdB);
     if (gDebugLightIndex >= FldPointLightGetCount()) {
         gDebugLightIndex = FldPointLightGetCount();
     }
@@ -331,70 +331,70 @@ void DebugLightPage(void) {
             break;
         case 30:
             if (gFieldPad->pressed & PAD_LEFT) {
-                D_002366B4 -= 0.1f;
+                gDebugLightCalcThreshold -= 0.1f;
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                D_002366B4 += 0.1f;
+                gDebugLightCalcThreshold += 0.1f;
             }
             break;
         case 33:
             if (gFieldPad->pressed & PAD_LEFT) {
-                D_002366A4 -= 0.1f;
+                gDebugSpecThresholdR -= 0.1f;
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                D_002366A4 += 0.1f;
+                gDebugSpecThresholdR += 0.1f;
             }
             break;
         case 34:
             if (gFieldPad->pressed & PAD_LEFT) {
-                D_002366A8 -= 0.1f;
+                gDebugSpecThresholdG -= 0.1f;
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                D_002366A8 += 0.1f;
+                gDebugSpecThresholdG += 0.1f;
             }
             break;
         case 35:
             if (gFieldPad->pressed & PAD_LEFT) {
-                D_002366AC -= 0.1f;
+                gDebugSpecThresholdB -= 0.1f;
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                D_002366AC += 0.1f;
+                gDebugSpecThresholdB += 0.1f;
             }
             break;
         case 36:
             if (gFieldPad->pressed & PAD_LEFT) {
-                if (--D_002366B0 < 0) {
-                    D_002366B0 = 4;
+                if (--gDebugSpecExponent < 0) {
+                    gDebugSpecExponent = 4;
                 }
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                if (++D_002366B0 >= 5) {
-                    D_002366B0 = 0;
+                if (++gDebugSpecExponent >= 5) {
+                    gDebugSpecExponent = 0;
                 }
             }
             break;
         case 37:
             if (gFieldPad->pressed & PAD_LEFT) {
-                D_00236698 -= 0.1f;
+                gDebugSpecOffsetR -= 0.1f;
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                D_00236698 += 0.1f;
+                gDebugSpecOffsetR += 0.1f;
             }
             break;
         case 38:
             if (gFieldPad->pressed & PAD_LEFT) {
-                D_0023669C -= 0.1f;
+                gDebugSpecOffsetG -= 0.1f;
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                D_0023669C += 0.1f;
+                gDebugSpecOffsetG += 0.1f;
             }
             break;
         case 39:
             if (gFieldPad->pressed & PAD_LEFT) {
-                D_002366A0 -= 0.1f;
+                gDebugSpecOffsetB -= 0.1f;
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                D_002366A0 += 0.1f;
+                gDebugSpecOffsetB += 0.1f;
             }
             break;
         }
@@ -417,12 +417,12 @@ void DebugLightPage(void) {
         gDebugLight->direction[1] = y;
         gDebugLight->direction[2] = z;
     }
-    func_0025E018(D_00236698, D_0023669C, D_002366A0);
-    func_0025DD60(D_002366B0);
-    func_0025E030(D_002366A4, D_002366A8, D_002366AC);
-    func_0025DD80(D_002366B4);
-    func_00218380(D_00236698, D_0023669C, D_002366A0);
-    func_00218330(D_002366A4, D_002366A8, D_002366AC);
+    SpecSetOffset(gDebugSpecOffsetR, gDebugSpecOffsetG, gDebugSpecOffsetB);
+    SpecSetExponent(gDebugSpecExponent);
+    SpecSetThreshold(gDebugSpecThresholdR, gDebugSpecThresholdG, gDebugSpecThresholdB);
+    LightSetCalcThreshold(gDebugLightCalcThreshold);
+    LightSetSpecOffset(gDebugSpecOffsetR, gDebugSpecOffsetG, gDebugSpecOffsetB);
+    LightSetSpecThreshold(gDebugSpecThresholdR, gDebugSpecThresholdG, gDebugSpecThresholdB);
     if (gDebugLightPageCursor < 0x15) {
         DebugPuts((gDebugLightPageCursor + 4) | 0x10000, STR_0023CF60);
     } else {
@@ -457,13 +457,13 @@ void DebugLightPage(void) {
     DebugPrintf(0x20016, STR_0023D0E0, gDebugLight->range[0]);
     DebugPrintf(0x20017, STR_0023D0F8, gDebugLight->range[1]);
     DebugPrintf(0x170009, STR_0023D110, gCamFollowId);
-    DebugPrintf(0x17000E, STR_0023D120, D_002366B4);
+    DebugPrintf(0x17000E, STR_0023D120, gDebugLightCalcThreshold);
     DebugPuts(0x170010, STR_0023D138);
-    DebugPrintf(0x170011, STR_0023D148, D_002366A4);
-    DebugPrintf(0x170012, STR_0023D160, D_002366A8);
-    DebugPrintf(0x170013, STR_0023D178, D_002366AC);
-    DebugPrintf(0x170014, STR_0023D190, D_002366B0);
-    DebugPrintf(0x170015, STR_0023D1A0, D_00236698);
-    DebugPrintf(0x170016, STR_0023D1B8, D_0023669C);
-    DebugPrintf(0x170017, STR_0023D1D0, D_002366A0);
+    DebugPrintf(0x170011, STR_0023D148, gDebugSpecThresholdR);
+    DebugPrintf(0x170012, STR_0023D160, gDebugSpecThresholdG);
+    DebugPrintf(0x170013, STR_0023D178, gDebugSpecThresholdB);
+    DebugPrintf(0x170014, STR_0023D190, gDebugSpecExponent);
+    DebugPrintf(0x170015, STR_0023D1A0, gDebugSpecOffsetR);
+    DebugPrintf(0x170016, STR_0023D1B8, gDebugSpecOffsetG);
+    DebugPrintf(0x170017, STR_0023D1D0, gDebugSpecOffsetB);
 }

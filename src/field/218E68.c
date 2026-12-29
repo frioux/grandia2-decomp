@@ -69,7 +69,7 @@ void FldPointLightApplyGlobal(void) {
     njCnkSetGaMultiExtraColor(src->scale[0], src->scale[1], src->scale[2]);
     njCnkSetEasyMultiLightMatrices();
     njCnkSetSimpleMultiLightMatrices();
-    func_0025E018(D_00249470[0], D_00249470[1], D_00249470[2]);
-    func_0025E030(D_00249460[0], D_00249460[1], D_00249460[2]);
+    SpecSetOffset(D_00249470[0], D_00249470[1], D_00249470[2]);
+    SpecSetThreshold(D_00249460[0], D_00249460[1], D_00249460[2]);
     njCnkSetGaMultiLightMatrices();
 }
