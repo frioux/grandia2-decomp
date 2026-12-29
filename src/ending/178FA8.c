@@ -1,8 +1,7 @@
-// Parked: score 335. The wait loop of the first read keeps the handle in another register.
 #include "common.h"
 #include "slots.h"
-
 #pragma oldas
+
 typedef struct  {
     u8 unk0[0xC];
 } Item178FA8;
@@ -38,26 +37,27 @@ void func_00178FA8(void) {
     u8 *buf[2];
     Tex178FA8 tex[2];
     long i;
+    s32 file;
+    s64 sectors;
     D_0017FA60[0] = func_0017D180(0xD4);
-    D_0017FA68 = 0;
     D_0017FA64 = 0xA0;
+    D_0017FA68 = 0;
     ((s32 (*)(char *)) (*((s32 *) 0x100300)))(D_00182F00);
     gdFsChangeDir(STR_00182FA8);
     func_00178F28(STR_00182FB0, 5);
     for (i = 0; i < 1; i++) {
-        s32 file;
-        s64 sectors;
         u8 *p;
-        s16 w;
         s32 flags;
+        s16 w;
         s16 h;
+
         file = func_0017B230(0xA0, i + 4);
         sectors = (*((s64 (**)(s32)) afsGetSectorsSlot))(file);
         buf[i] = func_0017D180(sectors * 2048);
         func_0017B278(file, sectors, buf[i]);
-        while (func_0017B2C0(flags = file) != 3) {
+        while (func_0017B2C0(file) != 3) {
         }
-        (*((void (**)()) afsCloseSlot))(0);
+        (*((void (**)(s32)) afsCloseSlot))(file);
         p = buf[i];
         p += 0x18;
         flags = *((s32 *) p);
@@ -78,8 +78,6 @@ void func_00178FA8(void) {
         func_0017D1A8(buf[i]);
     }
     for (i = 0; i < 4; i++) {
-        s32 file;
-        s64 sectors;
         file = func_0017B230(0xA0, (s32) i);
         sectors = (*((s64 (**)(s32)) afsGetSectorsSlot))(file);
         switch (i) {

@@ -1,71 +1,7 @@
-// Parked: score 705. Fewer table addresses are kept in saved registers than on the disc.
 #include "common.h"
+#include "field_draw.h"
 #include "slots.h"
 
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-} NJS_POINT3;
-typedef struct  {
-    f32 x;
-    f32 y;
-} NJS_POINT2;
-typedef struct NJS_TEXLIST NJS_TEXLIST;
-typedef struct  {
-    s16 sx;
-    s16 sy;
-    s16 cx;
-    s16 cy;
-    s16 u1;
-    s16 v1;
-    s16 u2;
-    s16 v2;
-    s16 texid;
-    u16 attr;
-} NJS_TEXANIM;
-typedef struct  {
-    NJS_POINT3 p;
-    f32 sx;
-    f32 sy;
-    s32 ang;
-    NJS_TEXLIST *tlist;
-    NJS_TEXANIM *tanim;
-} NJS_SPRITE;
-typedef struct  {
-    NJS_POINT2 *p;
-    void *col;
-    void *tex;
-    u32 num;
-} NJS_POINT2COL;
-typedef struct  {
-    f32 unk0;
-    f32 unk4;
-    f32 x;
-    f32 y;
-    f32 spriteY;
-} ScreenScale;
-extern ScreenScale gScreenScale[];
-extern s32 gScreenScaleIndex;
-
-typedef struct  {
-    s32 unk0;
-    s32 width;
-    s32 height;
-    f32 x;
-    f32 y;
-    f32 alpha;
-    f32 pri;
-} MenuWindow;
-typedef struct  {
-    MenuWindow window;
-    f32 dx;
-    f32 dy;
-    s32 frames;
-} MovingWindow;
-void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
-void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);
-s32 SplitDigits(s32 value, u8 *digits);
 typedef struct  {
     s32 unk0;
     s32 unk4;
@@ -74,13 +10,13 @@ typedef struct  {
     s32 unk10;
 } Slots178780;
 typedef struct  {
-    s32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-} View178780;
+    s32 active;
+    f32 alpha;
+    f32 depth;
+    u32 color;
+    f32 target;
+    f32 step;
+} Fade;
 extern s32 D_00187A84;
 extern u8 D_00187A90[];
 extern s32 D_00187A94;
@@ -91,9 +27,9 @@ extern s32 D_00187ACC;
 extern s32 D_00187AD0;
 extern s32 D_00187AD4;
 extern Slots178780 D_00187AF0;
-extern View178780 titleFade;
+extern Fade titleFade;
 extern void *D_00187B20;
-extern u8 D_00187C60[];
+extern NJS_TEXLIST D_00187C60;
 extern s32 D_00187C70[4][3];
 extern u8 D_00187CC0[];
 extern s32 *D_0018BA78;
@@ -116,19 +52,19 @@ void func_00178780(void) {
     f32 scale;
     s32 i;
     s32 j;
-    switch ((*((s32 (**)(void)) syCblCheckBroadcastSlot))()) {
-        case 1:
-            scale = 1.0f;
-            mode = 1;
-            break;
-        case 0:
-            mode = 0x38;
-            scale = 0.91f;
-            break;
-        case 2:
-            mode = 0x3A;
-            scale = 1.09f;
-            break;
+    switch (syCblCheckBroadcast()) {
+    case 1:
+        scale = 1.0f;
+        mode = 1;
+        break;
+    case 0:
+        mode = 0x38;
+        scale = 0.91f;
+        break;
+    case 2:
+        mode = 0x3A;
+        scale = 1.09f;
+        break;
     }
     njChangeSystem(mode, 0, scale);
     (*((void (**)(s32, s32)) func_002510C0_4Slot))(0xF, 6);
@@ -152,11 +88,11 @@ void func_00178780(void) {
     func_00179BB0();
     func_00185548();
     func_0017E368();
-    D_00187A98.tlist = (NJS_TEXLIST *) D_00187C60;
-    D_00187A98.tanim = &D_0018C180;
     D_00187A98.sx = 1.0f;
     D_00187A98.ang = 0;
     D_00187A98.sy = 1.0f;
+    D_00187A98.tlist = &D_00187C60;
+    D_00187A98.tanim = &D_0018C180;
     CardInit();
     D_0018BA7C = (*((s32 *(**)(s32)) memAllocSlot))(0x10000);
     (*((void (**)(void *, s32, s32)) memsetSlot))(D_0018BA7C, 0, 0x10000);
@@ -166,8 +102,7 @@ void func_00178780(void) {
     D_00187AF0.unk0 = -1;
     do {
         D_00187AF0.unk10 = -1;
-    }
-    while (0);
+    } while (0); /* matching quirk */
     func_00183A00();
     D_00187AF0.unk0 = func_00184190(0x6BC);
     func_00179748();
@@ -178,12 +113,12 @@ void func_00178780(void) {
             D_00187C70[i][j] = 0;
         }
     }
-    titleFade.unk0 = 1;
-    titleFade.unk14 = -0.06f;
-    titleFade.unk8 = 1.25f;
-    titleFade.unk4 = 1.0f;
-    titleFade.unkC = 0;
-    titleFade.unk10 = 0;
+    titleFade.active = 1;
+    titleFade.depth = 1.25f;
+    titleFade.alpha = 1.0f;
+    titleFade.color = 0;
+    titleFade.target = 0.0f;
+    titleFade.step = -0.06f;
     func_0017DE50(0xFF, D_00187A90);
     njFadeDisable();
 }
