@@ -27,10 +27,10 @@ pragma, it has a module of its own.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `map_wall` | 1DB7F8-1DB8F8 | the list of extra walls |
-| `map_coll` | 1DB8F8-1DDDC8 | the grid of map polygons: filling it, finding the polygons near a figure, sliding along walls, ground height, `MapCollMove` |
-| `map_coll_resolve` | 1DDF58-1DE358 | pushing a figure out of the polygons it overlaps |
-| `map_coll_poly` | 1DE580-1DF850 | the geometry tests against one polygon, map borders and hit areas |
+| `map_wall` | 1DB7F8-1DB8F8 | the list of extra walls (`MapWall`: chains and circles) |
+| `map_coll` | 1DB8F8-1DDDC8 | the grid of model nodes by place, gathering the triangles, walls and event areas near a move, ground height, `MapCollMove` (`include/field_mappoly.h`, `field_mapwall.h`) |
+| `map_coll_resolve` | 1DDF58-1DE358 | changing a move for the polygons it gathered: walls slide, floors and steps set the height |
+| `map_coll_poly` | 1DE580-1DF850 | the geometry tests against one polygon, border sides, round walls and hit areas |
 | `map_coll_hta` | 1DFE78-1E0488 | hit areas against cylinders and capsules |
 | `evt_area` | 1E0488-1E2158 | event areas (boxes, cylinders, capsules): testing who is inside and reporting it |
 | `map_path` | 1E4898-1E60D8 | paths: splines and straight pieces resampled into steps |
