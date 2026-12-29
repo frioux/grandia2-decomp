@@ -19,6 +19,7 @@ void MsgWindowInit(void);
 void MsgPortraitsInit(void);
 void MsgBoxesInit(void);
 
+/* clears the message state, boxes, window, portraits and sound channels */
 void MsgSystemReset(void) {
     s32 i;
 

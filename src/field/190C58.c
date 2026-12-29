@@ -55,11 +55,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[2];
-    s16 unk2;
-    s8 unk4;
-    s8 unk5;
-    s16 unk6;
-    s16 unk8;
+    s16 id;
+    s8 type;
+    s8 subType;
+    s16 flag;
+    s16 attr;
     u8 padA[6];
     IconPos *at;
 } Icon;
@@ -69,6 +69,7 @@ extern s32 gDebugIconCursorLine;
 extern s32 gDebugIconIndex;
 extern Icon *FldTreasureGet(s16);
 
+/* the Icons page: one treasure icon's record */
 void DebugIconPage(void) {
     Icon *icon;
 
@@ -94,17 +95,18 @@ void DebugIconPage(void) {
     } else {
         f32 x, y, z;
 
-        njPrint(0x20005, STR_0023FB20, icon->unk2);
-        njPrint(0x20006, STR_0023FB30, icon->unk4);
-        njPrint(0x20007, STR_0023FB40, icon->unk5);
-        njPrint(0x20008, STR_0023FB50, icon->unk6);
-        njPrint(0x20009, STR_0023FB60, icon->unk8);
+        njPrint(0x20005, STR_0023FB20, icon->id);
+        njPrint(0x20006, STR_0023FB30, icon->type);
+        njPrint(0x20007, STR_0023FB40, icon->subType);
+        njPrint(0x20008, STR_0023FB50, icon->flag);
+        njPrint(0x20009, STR_0023FB60, icon->attr);
         x = icon->at->x;
         y = icon->at->y;
         z = icon->at->z;
         njPrint(0x2000A, STR_0023FB70, x, y, z);
     }
 }
+/* reads a whole file to `to`; -1 if it cannot be opened, -2 if the read fails */
 s32 FileLoadByName(char *name, s32 mode, void *to) {
     union {
         s32 words[4];
