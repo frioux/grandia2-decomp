@@ -196,8 +196,6 @@ extern Skill0011E488 *gPartyMoves;
 
 /* Works out what one hit of an action does. */
 void BtlHitCalc(Hit0011E488 *hit) {
-    Unit0011E488 *attacker;
-    Unit0011E488 *target;
     Vital0011E488 *offence;
     Vital0011E488 *defence;
     f32 damage;
