@@ -25,7 +25,8 @@ typedef struct {
 } ItemRecord;
 
 typedef struct {
-    u8 pad0[2];
+    u8 wearers; /* a bit for each character that can wear it */
+    u8 pad1;
     s16 attack;
     s16 defence;
     s16 action;

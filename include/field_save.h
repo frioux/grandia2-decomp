@@ -38,6 +38,7 @@ typedef struct {
     s32 screenX, screenY; /* the picture's offset */
     u8 compassZone;       /* which of the map's places the compass shows */
     s8 radarGroup;
+    u8 unk66A[0xE];       /* the block copied whole is 0x678 bytes */
 } SaveStatus;
 
 extern SaveStatus *gSaveData;
