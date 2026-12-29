@@ -2,19 +2,23 @@
 #include "common.h"
 #include "sce_sif.h"
 
+/* volatile in delay slots */
+
+#define UNCACHED(p) ((u32)(p) | 0x20000000)
+
 typedef struct {
     u32 lsn;
     u32 size;
     char name[16];
     u8 date[8];
 } sceCdlFILE;
+
 typedef struct {
     sceCdlFILE file;
     char name[256];
     void *addr;
 } SearchFileBuf;
 
-#define UNCACHED(p) ((u32)(p) | 0x20000000)
 extern s32 _sceCdDebug;
 extern s32 _sceCdNCmdNum;
 extern volatile s32 _sceCdNCmdSema;

@@ -44,6 +44,12 @@ assembly splits its library's file in two.
 | 0028E8F8 | `libmpeg_bs.c` | the demultiplexer's bit reader |
 | 0028EB08 | `libipu.c` | stopping and restarting the IPU and its DMA channels |
 | 0028F158 | `libvu0.c`, `libvu0_2.c` | VU0 vector and matrix routines, split by one still in assembly |
+| 00294610 | `libcdvd_common.c` | callbacks, semaphores, disc positions, power off |
+| 00294D20 | `libcdvd_search.c` | finding a file in the disc's directory |
+| 00295010 | `libcdvd_ncmd.c` | N commands: read, seek, stop, waiting |
+| 00295EB8 | `libcdvd_scmd.c` | S commands: initialise, status, clock, tray, break |
+| 00296EC8 | `libcdvd_stream.c` | streaming |
+| 00297388 | `libmc.c` | memory card |
 
 The libm wrappers (`w_`, `wf_`) check the arguments, call the `__ieee754_`
 function (`e_`, `ef_`) and report errors through `matherr`; `sin`, `cos` and
