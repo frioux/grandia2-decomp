@@ -1,5 +1,21 @@
 # SLUS_201.94
 
+## Debug interface
+
+The game's own debug UI (0x28FE98 to 0x294610), linked among the libraries:
+windows over a text grid, widgets, menus and a mouse pointer. Shared types are
+in `include/dbg.h`.
+
+| Address | File | What it is |
+| --- | --- | --- |
+| 0028FE98 | `dbg_font.c` | the font image, drawing characters and strings |
+| 00290358 | `dbg_window.c` | the packet, the window list, drawing and input |
+| 00291150 | `dbg_cursor.c` | the pointer's image, reading the mouse |
+| 00291640 | `dbg_widget.c` | drawing widgets, their reaction to pointer and keys (two constructors in assembly follow) |
+| 00292CB0 | `dbg_widget_create.c` | widget constructors, list and text boxes |
+| 00293470 | `dbg_menu.c` | menus: drawing, tracking, measuring (two functions in assembly follow) |
+| 002943A0 | `dbg_menu_popup.c` | creating and popping up menus |
+
 ## Libraries
 
 Sony's SDK and the toolchain's libraries, linked from 0x27C218 to the end
@@ -28,6 +44,12 @@ assembly splits its library's file in two.
 | 0028E8F8 | `libmpeg_bs.c` | the demultiplexer's bit reader |
 | 0028EB08 | `libipu.c` | stopping and restarting the IPU and its DMA channels |
 | 0028F158 | `libvu0.c`, `libvu0_2.c` | VU0 vector and matrix routines, split by one still in assembly |
+| 00294610 | `libcdvd_common.c` | callbacks, semaphores, disc positions, power off |
+| 00294D20 | `libcdvd_search.c` | finding a file in the disc's directory |
+| 00295010 | `libcdvd_ncmd.c` | N commands: read, seek, stop, waiting |
+| 00295EB8 | `libcdvd_scmd.c` | S commands: initialise, status, clock, tray, break |
+| 00296EC8 | `libcdvd_stream.c` | streaming |
+| 00297388 | `libmc.c` | memory card |
 
 The libm wrappers (`w_`, `wf_`) check the arguments, call the `__ieee754_`
 function (`e_`, `ef_`) and report errors through `matherr`; `sin`, `cos` and
