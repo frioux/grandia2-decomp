@@ -1,5 +1,6 @@
 /* score 595 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 tag;
@@ -16,7 +17,7 @@ typedef struct  {
 } S225C00Setting;
 extern u8 *D_00236E44;
 extern s32 D_002395A4;
-extern s32 D_0023A3D4;
+extern s32 gFieldWorkBuffer;
 extern s32 D_0023B290;
 extern f32 D_0023B298;
 extern f32 D_0023B29C;
@@ -26,10 +27,10 @@ extern S225C00File *D_00249784;
 extern s32 D_00249788;
 extern s32 D_0024978C;
 extern s32 D_00249790[4];
-extern void func_00233048(s32, s32, s32);
+extern void FileChunkParse(s32, s32, s32);
 extern void func_00233A88(s32);
-extern void func_00233D00(void *);
-extern u8 *func_00234328(s32);
+extern void TexEntryLoad(void *);
+extern u8 *TexEntryFindOrFree(s32);
 
 void func_00225C00(s32 arg0) {
     S225C00Chunk *chunk;
@@ -46,8 +47,8 @@ void func_00225C00(s32 arg0) {
     D_0023B2B4 = 16;
     D_0023B2A0 = 0.25f;
     D_0023B290 = 1;
-    D_00249784 = (S225C00File *) D_0023A3D4;
-    func_00233048(arg0, D_002395A4, D_0023A3D4);
+    D_00249784 = (S225C00File *) gFieldWorkBuffer;
+    FileChunkParse(arg0, D_002395A4, gFieldWorkBuffer);
     chunk = D_00249784->chunks;
     index = D_00236E44[0];
     end = chunk + D_00249784->count;
@@ -73,7 +74,7 @@ void func_00225C00(s32 arg0) {
                 data = chunk->data;
                 D_00249788 = *((s32 *) data);
                 func_00233A88(D_00249788);
-                func_00233D00(data - 8);
+                TexEntryLoad(data - 8);
                 loaded = 1;
                 break;
             }
@@ -83,12 +84,12 @@ void func_00225C00(s32 arg0) {
             if (chunk->tag == 0x4332364C) {
             if (found == index) {
                 data = chunk->data;
-                bank = (*((u8 *(**)(s32)) 0x1017A8))(*((s32 *) data));
-                (*((void (**)(u8 *, u8 *)) 0x103E30))(bank, data + 4);
+                bank = (*((u8 *(**)(s32)) memAllocSlot))(*((s32 *) data));
+                (*((void (**)(u8 *, u8 *)) sysLzExpandSlot))(bank, data + 4);
                 D_00249788 = *temp_new;
                 func_00233A88(D_00249788);
-                func_00233D00(bank);
-                (*((void (**)(u8 *)) 0x101798))(bank);
+                TexEntryLoad(bank);
+                (*((void (**)(u8 *)) memFreeSlot))(bank);
                 loaded = 1;
                 break;
             }
@@ -102,7 +103,7 @@ void func_00225C00(s32 arg0) {
     if (loaded) {
         u8 *info;
         D_0023B290 = 1;
-        info = func_00234328(D_00249788);
+        info = TexEntryFindOrFree(D_00249788);
         do {
         }
         while (0);

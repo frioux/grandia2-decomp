@@ -30,11 +30,11 @@ typedef struct  {
 typedef struct  {
     s32 v[8];
 } Stats1C8E60;
-extern Item1C8E60 *D_0023A368[];
+extern Item1C8E60 *mapModelTable[];
 extern Row1C8E60 *D_0023A378;
 extern Skill1C8E60 *D_0023A384;
 
-void func_001C8E60(Who1C8E60 *who, Stats1C8E60 *stats) {
+void MemberAddSetSkillBonus(Who1C8E60 *who, Stats1C8E60 *stats) {
     s32 i;
     s32 j;
     f32 rate;
@@ -47,7 +47,7 @@ void func_001C8E60(Who1C8E60 *who, Stats1C8E60 *stats) {
         if (id == 0) {
             continue;
         }
-        data = (Data1C8E60 *) (((u8 *) D_0023A368[0]) + D_0023A368[0][id].data);
+        data = (Data1C8E60 *) (((u8 *) mapModelTable[0]) + mapModelTable[0][id].data);
         row = &D_0023A378[data->kind];
         skill = D_0023A384;
         skill += row->entry[who->levels[i]][0];

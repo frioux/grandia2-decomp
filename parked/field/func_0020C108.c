@@ -1,5 +1,6 @@
 /* score 1420 - field model loading, order of the early setup stores and table addressing */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -47,7 +48,7 @@ typedef struct  {
     s32 unk0;
     s32 unk4;
 } S20C108Pair;
-extern S20C108File *D_0023A3D4;
+extern S20C108File *gFieldWorkBuffer;
 extern S20C108File *D_00248130;
 extern S20C108Anim D_0023A118[2];
 extern S20C108Pair D_0023A8B0[];
@@ -55,19 +56,19 @@ extern s32 D_0023A34C;
 extern S20C108Object D_00248698[];
 extern s32 D_00248730[];
 extern s32 D_00248738[];
-extern s32 func_002093F8(S20C108Anim *);
-extern void *func_00208AE0();
-extern s32 func_002094E0(void *, void *);
-extern s32 func_00207D00(s32, s32);
-extern s32 func_00207BD8(s32, s32, void *);
-extern s32 func_00234088(void *, s32);
+extern s32 MdlPoolSelect(S20C108Anim *);
+extern void *FieldStaticAlloc32();
+extern s32 MdlPoolLayout(void *, void *);
+extern s32 FieldGdFsOpen(s32, s32);
+extern s32 FieldGdFsRead(s32, s32, void *);
+extern s32 TexChunksLoadFree(void *, s32);
 extern void *FieldHeapAlloc(s32);
-extern s32 func_00233048(void *, s32, S20C108File *);
+extern s32 FileChunkParse(void *, s32, S20C108File *);
 extern s32 func_00234278(void *, s32);
-extern S20C108Model *func_00209EE0(void *, s32);
+extern S20C108Model *VuMtxMul(void *, s32);
 extern void *func_00209E78(s32);
 extern S20C108Model *func_00209950(S20C108Model *);
-extern s32 func_001CBBA0(S20C108Object *, S20C108Model *);
+extern s32 PartyMemberInit(S20C108Object *, S20C108Model *);
 
 void func_0020C108(void) {
     s32 i;
@@ -85,39 +86,39 @@ void func_0020C108(void) {
     void *lights;
     S20C108Model *finished;
     S20C108Object *object;
-    D_00248130 = D_0023A3D4;
+    D_00248130 = gFieldWorkBuffer;
     for (i = 0; i < 2; i++) {
         anim = &D_0023A118[i];
-        func_002093F8(anim);
+        MdlPoolSelect(anim);
         anim->unk0 = 2;
         anim->unk14 = 5;
         anim->unk4 = 4;
         anim->unkC = 0x32;
         anim->unk10 = 0x44;
         anim->unk8 = 0x32;
-        heap = func_00208AE0(0x2000, anim);
-        func_002094E0(heap, ((u8 *) heap) + 0x2000);
+        heap = FieldStaticAlloc32(0x2000, anim);
+        MdlPoolLayout(heap, ((u8 *) heap) + 0x2000);
         if (i == 1) {
-            reader = func_00207D00(D_0023A8B0[1].unk0, D_0023A34C);
-            (*((s32 (**)(s32, s32 *)) 0x100350))(reader, &sectors);
-            (*((s32 (**)(s32, s32 *)) 0x100354))(reader, &size);
-            extra = func_00208AE0(sectors << 11);
+            reader = FieldGdFsOpen(D_0023A8B0[1].unk0, D_0023A34C);
+            gdFsGetFileSctSize(reader, &sectors);
+            (*((s32 (**)(s32, s32 *)) gdFsGetFileSizeSlot))(reader, &size);
+            extra = FieldStaticAlloc32(sectors << 11);
             D_00248730[1] = (s32) extra;
             D_00248738[1] = size;
-            while (func_00207BD8(reader, sectors, extra) != 0) {
+            while (FieldGdFsRead(reader, sectors, extra) != 0) {
             }
-            (*((s32 (**)(s32)) 0x100308))(reader);
-            func_00234088(extra, size);
+            (*((s32 (**)(s32)) gdFsCloseSlot))(reader);
+            TexChunksLoadFree(extra, size);
         }
-        reader = func_00207D00(D_0023A8B0[i].unk4, D_0023A34C);
-        (*((s32 (**)(s32, s32 *)) 0x100350))(reader, &sectors);
-        (*((s32 (**)(s32, s32 *)) 0x100354))(reader, &size);
+        reader = FieldGdFsOpen(D_0023A8B0[i].unk4, D_0023A34C);
+        gdFsGetFileSctSize(reader, &sectors);
+        (*((s32 (**)(s32, s32 *)) gdFsGetFileSizeSlot))(reader, &size);
         data = FieldHeapAlloc(sectors << 11);
-        while (func_00207BD8(reader, sectors, data) != 0) {
+        while (FieldGdFsRead(reader, sectors, data) != 0) {
         }
-        (*((s32 (**)(s32)) 0x100308))(reader);
+        (*((s32 (**)(s32)) gdFsCloseSlot))(reader);
         slot = 0;
-        func_00233048(data, size, D_00248130);
+        FileChunkParse(data, size, D_00248130);
         texture = 0;
         lights = 0;
         for (n = 0; n < D_00248130->count; n++) {
@@ -129,7 +130,7 @@ void func_0020C108(void) {
                 }
             } else
                 if (chunk->magic == 0x4D434A4E) {
-                model = func_00209EE0(chunk->data, texture);
+                model = VuMtxMul(chunk->data, texture);
                 if (i == 0) {
                     model->flags8 = 0;
                 }
@@ -169,7 +170,7 @@ void func_0020C108(void) {
         model->slots[16].unk8 = 0;
         finished = func_00209950(model);
         object = &D_00248698[i];
-        func_001CBBA0(object, finished);
+        PartyMemberInit(object, finished);
         finished->unk54 = 0;
         finished->unk60 = 180.0f;
         object->flags &= 0xFFF9;

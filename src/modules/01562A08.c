@@ -1,15 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100414[];
-extern u8 D_001005F4[];
-extern u8 D_001005F8[];
-extern u8 D_001005FC[];
-extern u8 D_0010080C[];
-extern u8 D_0010087C[];
-extern u8 D_00100920[];
-extern u8 D_00100A98[];
 
 void func_01562A08(s32 a0) {
     s32 v4;
@@ -27,16 +20,16 @@ void func_01562A08(s32 a0) {
     v3C = -0x1000000;
     v2C = -0x1000000;
     *(s32 *)&v10[3] = -0x1000000;
-    (*(s32 (**)(s32))D_001005FC)(0);
+    njDrawPolygon3DExStart(0);
     v4 = 0;
     while (v4 < 128) {
         if (-8e+01f < M(f32, a0, 0x4)) {
-            (*(s32 (**)(void))D_0010087C)();
-            (*(s32 (**)(s32))D_00100A98)(0);
-            (*(s32 (**)(s32, s32, s32, s32))D_00100920)(0, M(s32, a0, 0x3c), M(s32, a0, 0x38), 0);
-            (*(s32 (**)(s32, s32, s32))D_00100414)(0, (a0 + 12), ((u8 *)v10));
-            (*(s32 (**)(s32, s32, s32))D_00100414)(0, (a0 + 24), (((u8 *)v10) + 16));
-            (*(s32 (**)(s32, s32, s32))D_00100414)(0, (a0 + 36), (((u8 *)v10) + 32));
+            njPushMatrixEx();
+            njUnitMatrix(0);
+            njRotateXYZ(0, M(s32, a0, 0x3c), M(s32, a0, 0x38), 0);
+            njCalcPoint(0, (a0 + 12), ((u8 *)v10));
+            njCalcPoint(0, (a0 + 24), (((u8 *)v10) + 16));
+            njCalcPoint(0, (a0 + 36), (((u8 *)v10) + 32));
             v10[0] = (v10[0] + *(f32 *)a0);
             v20 = (v20 + *(f32 *)a0);
             v30 = (v30 + *(f32 *)a0);
@@ -46,11 +39,11 @@ void func_01562A08(s32 a0) {
             v10[2] = (v10[2] + M(f32, a0, 0x8));
             v28 = (v28 + M(f32, a0, 0x8));
             v38 = (v38 + M(f32, a0, 0x8));
-            (*(s32 (**)(void))D_0010080C)();
-            (*(s32 (**)(s32, s32))D_001005F8)(((u8 *)v10), 3);
+            njPopMatrixEx();
+            njDrawPolygon3DExSetData(((u8 *)v10), 3);
         }
         v4 = (v4 + 1);
         a0 = (a0 + 64);
     }
-    (*(s32 (**)(void))D_001005F4)();
+    njDrawPolygon3DExEnd();
 }

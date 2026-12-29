@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010805C[];
 extern s32 func_01085EB8();
 
 void func_01085DF0(s32 a0, s32 a1) {
@@ -13,6 +13,6 @@ void func_01085DF0(s32 a0, s32 a1) {
     }
     M(s32, a1, 0x4)++;
     if (M(s32, a1, 0x4) >= 24) {
-        (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 96, M(s32, a1, 0xc), func_01085EB8);
+        CameraStart(0, 96, M(s32, a1, 0xc), func_01085EB8);
     }
 }

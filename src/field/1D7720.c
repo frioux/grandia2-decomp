@@ -8,7 +8,7 @@ typedef struct {
 } Op001D7720;
 
 
-s32 func_001D7720(void *arg0, Op001D7720 *op) {
+s32 ChrTenantOpEnd(void *arg0, Op001D7720 *op) {
     op->result = op->value * 360.0 / 65536.0;
     return 0;
 }

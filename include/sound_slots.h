@@ -1,20 +1,12 @@
 /*
- * The sound bookkeeping of the sound module that the title and ending programs
- * each carry a copy of: one slot per sound driver handle, and the voices.
+ * The driver status and voice records used with the sound manager's work
+ * (snd_manager.h) in the title and ending programs.
  */
 #ifndef SOUND_SLOTS_H
 #define SOUND_SLOTS_H
 
 #include "common.h"
-
-typedef struct {
-    s8 used;
-    u8 flags;   /* bit 0: asking the driver is not enough to reuse it */
-    s16 sound;
-    u8 state;   /* copied from SoundStatus by the update */
-    u8 bank;
-    s16 position;
-} SoundSlot;
+#include "snd_manager.h"
 
 /* what mSdGetStatus fills in */
 typedef struct {
@@ -37,12 +29,5 @@ typedef struct {
     s32 volume;
     u8 unk28[0x44];
 } Voice;
-
-typedef struct {
-    s32 voiceCount;
-    Voice *voices;
-    s32 slotCount;
-    SoundSlot *slots;
-} SoundWork;
 
 #endif

@@ -4,7 +4,7 @@ static inline f32 inline_fn(void *arg0) {
     return (f32) (*((f32 *) (((u8 *) arg0) + 0x18)));
 }
 
-void func_001D2328(void *arg0, void *arg1) {
+void LightGetDirectionTenant(void *arg0, void *arg1) {
     arg1 = ((u8 *) arg1) + 0;
     *((f32 *) arg1) = (f32) (*((f32 *) (((u8 *) arg0) + 0x10)));
     arg1 = arg1 + 4;

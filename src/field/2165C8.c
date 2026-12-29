@@ -1,13 +1,13 @@
 #include "common.h"
 
-void func_002165C8(u8 *p, s16 value) {
+void ChrObjSetMotionNumberDraw(u8 *p, s16 value) {
     *(s16 *)(p + 0x38) = value;
 }
 
-f32 func_002165D0(u8 *p) {
+f32 ChrObjGetMotionFrameDraw(u8 *p) {
     return *(f32 *)(p + 0x40);
 }
 
-void func_002165D8(u8 *p, f32 value) {
+void ChrObjSetMotionFrameDraw(u8 *p, f32 value) {
     *(f32 *)(p + 0x40) = value;
 }

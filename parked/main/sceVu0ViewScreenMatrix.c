@@ -4,7 +4,7 @@
 typedef f32 sceVu0FVECTOR[4];
 typedef f32 sceVu0FMATRIX[4][4];
 typedef s32 sceVu0IVECTOR[4];
-extern s128 D_003F9620[];
+extern s128 sceVpu0ResetPacket[];
 extern void sceVu0UnitMatrix();
 extern void sceVu0MulMatrix(sceVu0FMATRIX, sceVu0FMATRIX, sceVu0FMATRIX);
 

@@ -1,31 +1,31 @@
 #include "common.h"
 
-extern u32 D_00DBCE54;
+extern u32 thTexBoundId;
 
-void func_00272118(void) {
-    D_00DBCE54 = 0xFFFFFFFF;
+void thTexResetBound(void) {
+    thTexBoundId = 0xFFFFFFFF;
 }
 
-extern s32 D_003E98A0[];
-extern u32 D_00DBCE58;
+extern s32 thTexClutGsAddr[];
+extern u32 thTexWorkGsAddr;
 extern char D_003FE338[];
-extern s32 func_00270A58(s32, s32, s32);
-extern void func_00271F28(void);
-extern void func_002720D8(void);
+extern s32 gsMemAllocTexture(s32, s32, s32);
+extern void thTexBufferInit(void);
+extern void thTexMan_Init(void);
 extern void scePrintf(char *, ...);
 
-void func_00272130(void) {
+void thTexInit(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        D_003E98A0[i] = func_00270A58(0x10, 0x10, 0);
+        thTexClutGsAddr[i] = gsMemAllocTexture(0x10, 0x10, 0);
     }
-    func_00271F28();
-    D_00DBCE58 = func_00270A58(0x200, 0x200, 0);
-    if (D_00DBCE58 == 0xFFFFFFFD) {
+    thTexBufferInit();
+    thTexWorkGsAddr = gsMemAllocTexture(0x200, 0x200, 0);
+    if (thTexWorkGsAddr == 0xFFFFFFFD) {
         scePrintf(D_003FE338, 0xFFFFFFFD, 0xFFFFFFFD);
         for (;;) {
         }
     }
-    func_002720D8();
+    thTexMan_Init();
 }

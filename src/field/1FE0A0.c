@@ -1,19 +1,20 @@
 #include "common.h"
+#include "field_obj.h"
 
-void func_001FE0A0(void *arg0, void *arg1) {
-    *(s32 *)((u8 *)(arg0) + 0x14) = (s32) *(s32 *)((u8 *)(arg1) + 0);
-    *(s32 *)((u8 *)(arg0) + 0x18) = (s32) *(s32 *)((u8 *)(arg1) + 4);
-    *(s32 *)((u8 *)(arg0) + 0x1C) = (s32) *(s32 *)((u8 *)(arg1) + 8);
+void ObjSetAngleMapLoad(FieldObj *node, s32 *ang) {
+    node->ang[0] = ang[0];
+    node->ang[1] = ang[1];
+    node->ang[2] = ang[2];
 }
 
-void func_001FE0C0(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0x20) = (f32) *(f32 *)((u8 *)(arg1) + 0);
-    *(f32 *)((u8 *)(arg0) + 0x24) = (f32) *(f32 *)((u8 *)(arg1) + 4);
-    *(f32 *)((u8 *)(arg0) + 0x28) = (f32) *(f32 *)((u8 *)(arg1) + 8);
+void ObjSetScaleMapLoad(FieldObj *node, f32 *scl) {
+    node->scl[0] = scl[0];
+    node->scl[1] = scl[1];
+    node->scl[2] = scl[2];
 }
 
-void func_001FE0E0(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0x20)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x24)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x28)) = fparg2;
+void ObjSetScaleXYZMapLoad(FieldObj *node, f32 x, f32 y, f32 z) {
+    node->scl[0] = x;
+    node->scl[1] = y;
+    node->scl[2] = z;
 }

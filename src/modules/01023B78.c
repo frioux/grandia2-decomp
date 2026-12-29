@@ -1,16 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100478[];
-extern u8 D_00100588[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100880[];
-extern u8 D_00100884[];
-extern u8 D_001009F4[];
-extern u8 D_00100A14[];
-extern u8 D_00108150[];
 extern u8 D_01029800[];
 
 void func_01023B78(s32 a0) {
@@ -33,28 +25,28 @@ void func_01023B78(s32 a0) {
         M(f32, v8, 0x3c) = M(f32, v8, 0xc);
         M(f32, v8, 0x40) = M(f32, v8, 0x10);
         M(s32, v8, 0x48) = M(s32, v8, 0x20);
-        (*(s32 (**)(s32))D_00100478)((v8 + 48));
+        njCnkEasyDrawObject((v8 + 48));
     }
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
-    (*(s32 (**)(void))D_0010066C)();
-    (*(s32 (**)(s32))D_00100A14)((v4 + 8));
-    (*(s32 (**)(s32))D_00100884)(1);
-    (*(s32 (**)(s32, s32))D_001009F4)(0, 0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+    njFogDisable();
+    njSetTexture((v4 + 8));
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0);
     vC = ((M(s32, a0, 0x118)) + 152);
     v8 = 0;
     for (; v8 < 64; v8 = (v8 + 1), vC = (vC + 36)) {
         if (M(f32, vC, 0x4) <= 0.0f) continue;
         v10.w = 0xffffffff;
         v10.sb[3] = ((s32)(M(f32, vC, 0x4) * 255.0f));
-        (*(s32 (**)(s32, s32))D_001009F4)(M(s32, vC, 0x20), v10.w);
+        njSetQuadTexture(M(s32, vC, 0x20), v10.w);
         v20[0] = v20[1] = M(f32, vC, 0x8);
         *(s32 *)&v20[2] = 0;
         *(s32 *)&v20[3] = 0;
-        (*(s32 (**)(s32, s32, f32, f32, f32, f32))D_00108150)(((u8 *)v20), D_01029800, M(f32, vC, 0xc), M(f32, vC, 0x10), M(f32, vC, 0x14), 0.0f);
+        func_001191E8(((u8 *)v20), D_01029800, M(f32, vC, 0xc), M(f32, vC, 0x10), M(f32, vC, 0x14), 0.0f);
     }
-    (*(s32 (**)(void))D_00100880)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(void))D_00100670)();
+    njQuadTextureEnd();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njFogEnable();
 }

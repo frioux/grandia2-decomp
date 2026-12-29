@@ -29,15 +29,15 @@ typedef struct Party {
 } Party;
 extern u8 D_00238D56;
 extern f32 D_00238DD8[];
-extern Party D_00239840;
-extern u8 D_002397C0[];
+extern Party gParty;
+extern u8 gMsgTexList[];
 extern u8 D_00242258[];
 extern u8 D_00246DC0[];
 extern u8 D_00246DB0[];
-extern Member *D_0023A360;
+extern Member *gMembers;
 
-s32 func_002075C0(s32, s32, s32);
-Chr *func_001CEE38(s32);
+s32 ScriptFlagTestBit(s32, s32, s32);
+Chr *PartyMemberGet(s32);
 
 void func_001DA7D0(void) {
     Text t;
@@ -49,7 +49,7 @@ void func_001DA7D0(void) {
             t.unk14 = 0;
             t.scale[1] = 1.0f;
             t.unk1C = D_00242258;
-            t.unk18 = D_002397C0;
+            t.unk18 = gMsgTexList;
             t.pos[2] = D_00238DD8[2] + 0.0f;
             t.pos[1] = D_00238DD8[1] + 250.0f;
             t.pos[0] = D_00238DD8[0] + 0.0f;
@@ -57,10 +57,10 @@ void func_001DA7D0(void) {
         }
     }
     while (0);
-    for (i = 0; i < D_00239840.count; i++) {
-        if (func_002075C0(0x19, 0, 1) != 0) {
-            Chr *c = func_001CEE38(i);
-            Member *m = &D_0023A360[c->member - 1];
+    for (i = 0; i < gParty.count; i++) {
+        if (ScriptFlagTestBit(0x19, 0, 1) != 0) {
+            Chr *c = PartyMemberGet(i);
+            Member *m = &gMembers[c->member - 1];
             u8 *seen = &D_00246DB0[i];
             if (m->status != (*seen)) {
                 D_00246DC0[i] = m->status & (~(*seen));
@@ -74,7 +74,7 @@ void func_001DA7D0(void) {
                 t.pos[1] = model->pos[1] + 200.0f;
                 t.pos[2] = model->pos[2] + 0.0f;
                 t.unk14 = 0;
-                t.unk18 = D_002397C0;
+                t.unk18 = gMsgTexList;
                 t.unk1C = D_00242258;
                 for (k = 0; k < 8; k++) {
                     if ((D_00246DC0[i] >> k) & 1) {

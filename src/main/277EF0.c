@@ -21,7 +21,7 @@ typedef struct {
     s32 size;
 } ReadBuf;
 
-extern u8 D_003F3698[];
+extern u8 movVideoDec[];
 extern void videoDecBeginPut(u8 *, u32 *, u32 *, u32 *, u32 *);
 extern void videoDecEndPut(u8 *, s32);
 extern s32 videoDecPutTs(u8 *, s64, s64, s32, s32);
@@ -45,13 +45,13 @@ s32 videoCallback(s32 mp, MovPacket *pkt, ReadBuf *buf) {
         n = rest;
     }
     left = rest - n;
-    videoDecBeginPut(D_003F3698, &a, &b, &c, &d);
+    videoDecBeginPut(movVideoDec, &a, &b, &c, &d);
     r = copy2area((a & 0x0FFFFFFF) | 0x20000000, b, (c & 0x0FFFFFFF) | 0x20000000, d, off, n, buf->data, left);
     if (r > 0) {
-        if (videoDecPutTs(D_003F3698, pkt->pts, pkt->dts, a, r) == 0) {
+        if (videoDecPutTs(movVideoDec, pkt->pts, pkt->dts, a, r) == 0) {
             movErrMessage(STR_003FE900);
         }
     }
-    videoDecEndPut(D_003F3698, r);
+    videoDecEndPut(movVideoDec, r);
     return r > 0;
 }

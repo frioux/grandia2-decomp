@@ -6,7 +6,7 @@ void func_0027C128(void) {
 typedef struct {
     s32 unk0[21];
 } S;
-s32 func_0027C130(S *s, s32 a, s32 b, s32 c) {
+s32 audioDecCreate(S *s, s32 a, s32 b, s32 c) {
     s->unk0[12] = a;
     s->unk0[15] = b;
     s->unk0[18] = c;

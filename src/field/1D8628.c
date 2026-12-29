@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -36,12 +37,12 @@ typedef struct {
     } *motions[4];
 } Act001D8628;
 
-extern Chr001D8628 *func_001CEE38(s32 index);
-extern void func_001DA4A8(f32 dist, f32 pitch, f32 yaw, f32 *out);
-extern s32 func_001D9AA8(Act001D8628 *o, f32 *pos, s32 arg2, s32 arg3);
+extern Chr001D8628 *PartyMemberGet(s32 index);
+extern void FieldPolarOffset(f32 dist, f32 pitch, f32 yaw, f32 *out);
+extern s32 ChrTenantMoveToward(Act001D8628 *o, f32 *pos, s32 arg2, s32 arg3);
 
 
-s32 func_001D8628(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
+s32 ChrTenantOpHopToLeader(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
     f32 v[4];
     f32 unused[4];
     f32 dist = range;
@@ -54,7 +55,7 @@ s32 func_001D8628(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
     f32 len;
 
     if (o->state != 8) {
-        Chr001D8628 *t = func_001CEE38(0);
+        Chr001D8628 *t = PartyMemberGet(0);
 
         o->state = 8;
         o->unk28 = 0.0f;
@@ -65,9 +66,9 @@ s32 func_001D8628(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
         v[1] = t->model->pos[1] - m->pos[1];
         v[2] = -(t->model->pos[2] - m->pos[2]);
         a = 180 - (s32)(m->ang[1] * 360.0 / 65536.0);
-        len = (*(f32 (**)(f32))0x100A4C)((*(f32 (**)(f32 *, f32 *))0x100730)(v, v));
+        len = njSqrt(njInnerProduct(v, v));
         if (len > 0.0f) {
-            yaw = (*(f32 (**)(f32))0x101908)(v[0] / len) * 65536.0 / 6.283184;
+            yaw = asinf(v[0] / len) * 65536.0 / 6.283184;
             if (v[2] < 0.0f) {
                 yaw = half - yaw;
             }
@@ -95,11 +96,11 @@ s32 func_001D8628(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
     } else {
         o->flags |= 0x400;
     }
-    func_001DA4A8(dist, 90.0f, o->angle, v);
+    FieldPolarOffset(dist, 90.0f, o->angle, v);
     o->pos[0] = o->model->pos[0] + v[0] * dist;
     o->pos[1] = 0;
     o->pos[2] = o->model->pos[2] + v[2] * dist;
-    func_001D9AA8(o, o->pos, dist, 1);
+    ChrTenantMoveToward(o, o->pos, dist, 1);
     if (dist == 1.0f || dist == 0.0f) {
         o->unk18 = 0.1f;
         o->unk20 = 0.1f;

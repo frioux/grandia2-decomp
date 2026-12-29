@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00231B10(f32 *r, f32 *a) {
+void VecCopyDirDbgDraw(f32 *r, f32 *a) {
     *r++ = *a++;
     *r++ = a[0];
     r[0] = a[1];

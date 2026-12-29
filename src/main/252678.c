@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_00255860(s32);
+extern s32 gdFsStop(s32);
 
 void func_00252678(void) {
 }
@@ -19,9 +19,9 @@ typedef struct {
     u8 pad[0xA];
     s32 index;
 } O;
-extern E D_401E20[];
+extern E gAfsPartitions[];
 
-void func_00252688(O *o) {
-    func_00255860(D_401E20[o->index].unk38);
+void afsStop(O *o) {
+    gdFsStop(gAfsPartitions[o->index].unk38);
     o->unk1 = 1;
 }

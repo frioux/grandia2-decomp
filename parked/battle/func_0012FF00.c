@@ -1,5 +1,6 @@
 /* Parked: score 1385. The same loops, with other registers and another strength reduction in the last one. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x, y, z;
@@ -96,6 +97,6 @@ void func_0012FF00(Trail0012FF00 *trail) {
         src -= 6;
         i--;
     }
-    (*(void (**)(Vertex0012FF00 *, s32))0x1005F8)(strip, trail->count * 2);
+    (*(void (**)(Vertex0012FF00 *, s32))njDrawPolygon3DExSetDataSlot)(strip, trail->count * 2);
     BattleFree(strip);
 }

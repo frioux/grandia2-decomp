@@ -60,12 +60,12 @@ typedef struct  {
     u8 unk24[4];
     f32 z;
 } View;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 D_00164ACC;
-extern s32 D_00165640;
-extern s32 D_00165648;
+extern s32 btlPhase;
+extern s32 btlActingUnit;
 extern s32 D_00161884;
-extern View *D_001656E8;
+extern View *btlCameraShot;
 extern s32 D_0016B978[];
 extern u8 D_0016B9C8[][0x28];
 extern void func_0010C1B0(Actor *);
@@ -78,7 +78,7 @@ extern void MessageClose(void);
 extern void func_0011A2C8(Actor *, s32);
 extern void VoicePlayStream(s32);
 extern void VoicePlayStored(void);
-extern void func_0012A0C8(Actor *, f32 *, s32, f32, f32);
+extern void BtlUnitMoveToward(Actor *, f32 *, s32, f32, f32);
 extern void func_0012F5B8(s32);
 extern void func_001332E0(s32);
 extern void func_00117848(s32, s32, s32, s32);
@@ -122,7 +122,7 @@ void func_001504E0(Actor *actor) {
                 CameraStart(0, 0, actor, func_00150AA0);
                 SoundSetVolume(0x7E, 0xE0, 0xE6);
                 MessageShow(D_0016B9C8[data->record], 0x28, 0xB4);
-                D_00165640 = 0x82;
+                btlPhase = 0x82;
                 actor->step++;
                 actor->sub = 0;
             }
@@ -150,20 +150,20 @@ void func_001504E0(Actor *actor) {
                 VoicePlayStored();
                 SetMotion(actor, data->charge, data->chargeArg, 0.0f);
                 actor->timer = 0;
-                actor->goal.x = D_001656E8->x;
+                actor->goal.x = btlCameraShot->x;
                 actor->sub++;
                 actor->goal.y = 0;
                 do {
             }
             while (0);
                 do {
-                actor->goal.z = D_001656E8->z;
+                actor->goal.z = btlCameraShot->z;
             }
             while (0);
             case 1:
-                func_0012A0C8(actor, &actor->goal.x, 2, (actor->speedStat * 9.6f) * ((D_00165648 == 0xC) ? (actor->scale) : (0.01f)), 10.0f);
+                BtlUnitMoveToward(actor, &actor->goal.x, 2, (actor->speedStat * 9.6f) * ((btlActingUnit == 0xC) ? (actor->scale) : (0.01f)), 10.0f);
                 if (actor->timer == 0x1E) {
-                Actor *other = D_00161B18;
+                Actor *other = btlUnits;
                 for (i = 3; i >= 0; i--) {
                     if ((other->state >= 0x40) && (other != actor)) {
                         func_0011A2C8(other, 0x89);

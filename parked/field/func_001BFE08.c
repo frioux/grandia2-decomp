@@ -1,4 +1,4 @@
-/* Score 425: right length; registers, operands or order differ. */
+/* Score 340: registers in the window set-up (the argument order of the helper is a guess). */
 #include "common.h"
 
 typedef struct  {
@@ -65,30 +65,30 @@ typedef struct  {
 void DrawSprite2D(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 void ScreenUnscalePoint(void *a, void *b, NJS_POINT2 *out);
 s32 SplitDigits(s32 value, u8 *digits);
-extern MovingWindow *D_0023848C;
-extern u16 D_002397EC;
+extern MovingWindow *gMovingWindows;
+extern u16 gMenuPage;
 extern MenuWindow D_002423B0[];
 
-inline static void SetWindow(MenuWindow *window, f32 y, s32 width, s32 height, f32 x) {
+inline static void SetWindow(MenuWindow *window, s32 width, f32 x, s32 height, f32 y) {
     window->width = width;
     window->height = height;
     window->x = x;
     window->y = y;
 }
 
-void func_001BFE08(void) {
-    MovingWindow *panel = D_0023848C;
+void MenuWindowsSetup(void) {
+    MovingWindow *panel = gMovingWindows;
     s32 first = 0;
     s32 count = 0;
     s32 i;
     for (i = 0; i < 8; i++, panel++) {
         panel->window.unk0 = 0;
     }
-    if (D_002397EC == 0xFFFF) {
+    if (gMenuPage == 0xFFFF) {
         return;
     }
-    panel = D_0023848C;
-    switch (D_002397EC & 0xF000) {
+    panel = gMovingWindows;
+    switch (gMenuPage & 0xF000) {
         case 0x6000:
             first += 3;
         case 0x5000:
@@ -104,7 +104,7 @@ void func_001BFE08(void) {
         case 0:
             break;
     }
-    switch (D_002397EC & 0xF000) {
+    switch (gMenuPage & 0xF000) {
         case 0:
             count = 1;
             break;
@@ -127,7 +127,7 @@ void func_001BFE08(void) {
         panel->window.alpha = 0.0f;
         panel->dx = 0.0f;
         panel->dy = 0.0f;
-        SetWindow(&panel->window, D_002423B0[first + i].y, D_002423B0[first + i].width, D_002423B0[first + i].height, D_002423B0[first + i].x);
+        SetWindow(&panel->window, D_002423B0[first + i].width, D_002423B0[first + i].x, D_002423B0[first + i].height, D_002423B0[first + i].y);
         panel->frames = 0;
     }
 }

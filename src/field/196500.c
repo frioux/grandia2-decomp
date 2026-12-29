@@ -1,9 +1,9 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 *D_00236E20; /* buffer for a script built in memory */
+extern u8 *gMsgBuiltBuffer; /* buffer for a script built in memory */
 extern s16 D_0023982C;
-extern u8 *D_0023A358; /* the saved game's state */
+extern u8 *gSaveData; /* the saved game's state */
 
 typedef struct {
     s8 byte[3];
@@ -12,7 +12,7 @@ typedef struct {
 extern Code3 D_0023FD08;
 extern Code3 D_0023FD10;
 
-void func_00191D90(void);
+void MsgBufferAlloc(void);
 void MsgReset(void);
 
 /* Runs a built-in message (id 0x1FFF) with D_0023982C (likely a sound) in it,
@@ -33,19 +33,19 @@ void MsgRunBuiltin(void) {
         return;
     }
     if (D_0023982C != handle) {
-        func_00191D90();
-        sysMemset(D_00236E20, 0, 0x400);
-        sysMemcpy(D_00236E20, &start, 3);
-        sysMemcpy(D_00236E20 + 3, &D_0023982C, 2);
-        sysMemcpy(D_00236E20 + 5, &end, 1);
-        sysMemcpy(D_00236E20 + 6, &middle, 3);
-        sysMemcpy(D_00236E20 + 9, &D_0023982C, 2);
-        sysMemcpy(D_00236E20 + 0xB, &end, 1);
-        sysMemcpy(D_00236E20 + 0xC, &last, 1);
+        MsgBufferAlloc();
+        sysMemset(gMsgBuiltBuffer, 0, 0x400);
+        sysMemcpy(gMsgBuiltBuffer, &start, 3);
+        sysMemcpy(gMsgBuiltBuffer + 3, &D_0023982C, 2);
+        sysMemcpy(gMsgBuiltBuffer + 5, &end, 1);
+        sysMemcpy(gMsgBuiltBuffer + 6, &middle, 3);
+        sysMemcpy(gMsgBuiltBuffer + 9, &D_0023982C, 2);
+        sysMemcpy(gMsgBuiltBuffer + 0xB, &end, 1);
+        sysMemcpy(gMsgBuiltBuffer + 0xC, &last, 1);
         MsgReset();
         gMsg.id = 0x1FFF;
-        gMsg.script = D_00236E20;
-        D_0023A358[0x22] |= 0x80;
+        gMsg.script = gMsgBuiltBuffer;
+        gSaveData[0x22] |= 0x80;
         D_0023982C = handle;
     }
 }

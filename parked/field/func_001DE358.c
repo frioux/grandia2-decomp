@@ -21,11 +21,11 @@ typedef struct Chr {
     u8 pad0[0x24];
     Model *model;
 } Chr;
-extern s32 D_00239E88;
+extern s32 mapPolyHitFlags;
 
 s32 func_001D3E08(void);
-Obj *func_001D5200(s32);
-Chr *func_001CEE38(s32);
+Obj *ChrTenantGetChecked(s32);
+Chr *PartyMemberGet(s32);
 s32 func_001DF588(f32 *, VuVec3 *, VuVec3 *, f32, f32);
 
 s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
@@ -36,7 +36,7 @@ s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
     hit = 0;
     n = func_001D3E08();
     for (; i < n; i++) {
-        Obj *o = func_001D5200(i);
+        Obj *o = ChrTenantGetChecked(i);
         Model *m;
         f32 dx;
         f32 dy;
@@ -59,7 +59,7 @@ s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
                 if (2.0f < __builtin_fabsf((dz * dz) + (dx * dx))) {
                     hit = func_001DF588(m->pos, v, pos, 40.0f, r);
                     if (hit) {
-                        D_00239E88 |= 4;
+                        mapPolyHitFlags |= 4;
                     }
                 }
             }
@@ -67,7 +67,7 @@ s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
         }
     }
     for (i = 0; i < 1; i++) {
-        Model *m = func_001CEE38(i)->model;
+        Model *m = PartyMemberGet(i)->model;
         f32 dx;
         f32 dy;
         f32 dz;
@@ -88,7 +88,7 @@ s32 func_001DE358(VuVec3 *v, VuVec3 *pos, f32 r) {
         }
         hit = func_001DF588(m->pos, v, pos, 40.0f, r);
         if (hit) {
-            D_00239E88 |= 4;
+            mapPolyHitFlags |= 4;
         }
     }
     return hit;

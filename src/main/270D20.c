@@ -6,15 +6,15 @@ typedef struct B {
     s32 unk8;
     u32 flags;
 } B;
-extern B **D_00BBB30C;
+extern B **gsMemList;
 
-void func_00270D20(void) {
+void gsMemMarkPermanent(void) {
     s32 mask;
     s32 busy;
     B *b;
     u32 old;
 
-    b = *D_00BBB30C;
+    b = *gsMemList;
     mask = 0x80000000;
     do {
         u32 flags = b->flags;

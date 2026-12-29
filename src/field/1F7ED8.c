@@ -1,16 +1,13 @@
 #include "common.h"
+#include "field_movecmd.h"
 
-extern void *func_001F6940();
-extern void func_001F6AF8(void *);
+s16 FldMoveCmdGlobalAdd24(void) {
+    FldMoveCmd *cmd = FldMoveCmdAlloc();
 
-s16 func_001F7ED8(void) {
-    void *temp_v0;
-
-    temp_v0 = func_001F6940();
-    *(s8 *)((u8 *)(temp_v0) + 4) = 0;
-    *(s8 *)((u8 *)(temp_v0) + 5) = 0;
-    *(s8 *)((u8 *)(temp_v0) + 2) = 2;
-    *(s8 *)((u8 *)(temp_v0) + 3) = 4;
-    func_001F6AF8(temp_v0);
-    return *(s16 *)((u8 *)(temp_v0) + 0);
+    cmd->state = 0;
+    cmd->flags = 0;
+    cmd->kind = 2;
+    cmd->type = 4;
+    FldMoveCmdGlobalAppend(cmd);
+    return cmd->id;
 }

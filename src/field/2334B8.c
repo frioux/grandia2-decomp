@@ -1,20 +1,32 @@
 #include "common.h"
 
-extern f32 func_00214760();
-extern f32 func_00214870(f32);
+extern f32 VuVecDot();
+extern f32 InvSqrt(f32);
 
-void func_002334B8(void *arg0) {
+typedef struct {
+    f32 unk0;
+    u8 pad4[0x4];
+    f32 unk8;
+} S2334B8_arg0;
+
+void VecRotateQuarterDirTex(S2334B8_arg0 *arg0) {
     f32 temp_f0;
 
-    temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0);
-    *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
+    temp_f0 = -arg0->unk8;
+    arg0->unk8 = arg0->unk0;
+    arg0->unk0 = temp_f0;
 }
 
-void func_002334D0(void *arg0) {
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+} S2334D0_arg0;
+
+void VecNormalizeDirTex(S2334D0_arg0 *arg0) {
     f32 temp_f0;
-    temp_f0 = func_00214870(func_00214760(arg0, arg0));
-    *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) * temp_f0);
-    *((f32 *) (((u8 *) arg0) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) * temp_f0);
+    temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
+    arg0->unk0 = (f32) ((arg0->unk0) * temp_f0);
+    arg0->unk4 = (f32) ((arg0->unk4) * temp_f0);
+    arg0->unk8 = (f32) ((arg0->unk8) * temp_f0);
 }

@@ -20,7 +20,7 @@ extern s32 D_16F2E8[];
 extern u32 D_16F328[];
 
 /* Clears the effect slots and builds their colour table. */
-void func_0012F148(void) {
+void FxTraceColoursInit(void) {
     s32 i;
     Pair12F148 first;
 

@@ -1,18 +1,11 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001015F4[];
-extern u8 D_0010805C[];
-extern u8 D_0010806C[];
-extern u8 D_00108090[];
-extern u8 D_001080B8[];
-extern u8 D_001080BC[];
-extern u8 D_00108140[];
-extern u8 D_001081B4[];
-extern u8 D_001082F8[];
-extern u8 D_00108314[];
-extern u8 D_00108318[];
+extern u8 btlUnitsPtr[];
+extern u8 btlCameraShotPtr[];
+extern u8 btlMoviePlayerPtr[];
 extern s32 func_015A2498();
 extern s32 func_015A25F0();
 
@@ -32,13 +25,13 @@ void func_015A1D88(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 2:
         if (a1 >= 208) {
             M(s32, v14, 0x20)++;
-            (*(s32 (**)(s32, s32))D_001015F4)(*(s32 *)(*(s32 *)D_00108318), 0);
-            ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)D_00108318)), 0x28)))(*(s32 *)(*(s32 *)D_00108318), 1);
+            func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+            ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
             M(s32, v10, 0x8)++;
             M(s32, v10, 0xc) = 0;
-            (*(s32 (**)(s32, s32, f32))D_001081B4)(M(s32, v10, 0x18), 2, 1.0f);
-            M(s32, *(s32 *)D_00108314, 0x10) = v10;
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 0, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, v10, 0x18), 0x58)]), func_015A2498);
+            func_0010D370(M(s32, v10, 0x18), 2, 1.0f);
+            M(s32, *(s32 *)btlCameraShotPtr, 0x10) = v10;
+            CameraStart(0, 0, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, v10, 0x18), 0x58)]), func_015A2498);
         }
         break;
     case 3:
@@ -50,35 +43,35 @@ void func_015A1D88(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(s32, v10, 0xc) = 0;
             M(s32, v14, 0xb8) = 0;
             M(s32, v14, 0xb4)++;
-            M(s32, *(s32 *)D_00108314, 0x10) = v10;
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 0, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, v10, 0x18), 0x58)]), func_015A25F0);
-            (*(s32 (**)(s32, s32, f32))D_001081B4)(M(s32, v10, 0x18), 2, 1.0f);
-            (*(s32 (**)(s32, s32))D_0010806C)(M(s32, v10, 0x18), 0);
-            (*(s32 (**)(s32, u32, s32, s32))D_00108090)(1, 0xffffffff, 0xffffff, 156);
-            (*(s32 (**)(s32, s32, s32))D_001080B8)(4, 16, 1);
-            (*(s32 (**)(s32))D_001080BC)(1);
+            M(s32, *(s32 *)btlCameraShotPtr, 0x10) = v10;
+            CameraStart(0, 0, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, v10, 0x18), 0x58)]), func_015A25F0);
+            func_0010D370(M(s32, v10, 0x18), 2, 1.0f);
+            func_0011DEB0(M(s32, v10, 0x18), 0);
+            func_00117848(1, 0xffffffff, 0xffffff, 156);
+            PanelSetValue(4, 16, 1);
+            func_001332E0(1);
         }
         break;
     }
     switch (a1) {
     case 22:
-        (*(s32 (**)(s32, s32))D_00108140)(0x60a, 0);
+        SePlayHeld(0x60a, 0);
         break;
     case 37:
-        (*(s32 (**)(s32, s32))D_00108140)(0x60b, 0);
+        SePlayHeld(0x60b, 0);
         break;
     case 75:
-        (*(s32 (**)(s32, s32))D_00108140)(0x60c, 0);
+        SePlayHeld(0x60c, 0);
         break;
     case 90:
-        (*(s32 (**)(s32, s32))D_00108140)(0x60d, 0);
+        SePlayHeld(0x60d, 0);
         break;
     case 144:
-        (*(s32 (**)(s32, s32))D_00108140)(0x60e, 0);
+        SePlayHeld(0x60e, 0);
         break;
     case 217:
-        (*(s32 (**)(s32, s32))D_00108140)(0x60f, 0);
-        (*(s32 (**)(s32, s32))D_00108140)(0x610, 0);
+        SePlayHeld(0x60f, 0);
+        SePlayHeld(0x610, 0);
         break;
     }
 }

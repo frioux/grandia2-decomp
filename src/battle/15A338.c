@@ -14,10 +14,10 @@ typedef struct {
     s32 second;
 } Choice;
 
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 
 void func_0015A338(Choice *choice, s32 i, s32 end, s32 flags) {
-    Unit *unit = &D_00161B18[i];
+    Unit *unit = &btlUnits[i];
     s32 ascending = flags < 0x100;
     f32 best[2];
     s32 offset;

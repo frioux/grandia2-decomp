@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001D58A0(f32 *v, f32 s) {
+void VecScaleDirTenantAi(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

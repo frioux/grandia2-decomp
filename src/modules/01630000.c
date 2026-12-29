@@ -1,11 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_001080FC[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_01630638();
 
 s32 func_01630000(s32 a0) {
@@ -17,12 +16,12 @@ s32 func_01630000(s32 a0) {
     f32 v18;
     f32 v1C;
     f32 v20;
-    M(s32, a0, 0x14) = (*(s32 (**)(s32))D_001080FC)(68);
+    M(s32, a0, 0x14) = func_0010F410(68);
     v4 = M(s32, a0, 0x14);
     goto L117;
     v10 = 0;
-    v8 = *(s32 *)D_001082F8;
-    vC = *(s32 *)(*(s32 *)D_00108338);
+    v8 = *(s32 *)btlUnitsPtr;
+    vC = *(s32 *)(*(s32 *)btlUnitMaskPtr);
     while (vC > 0) {
         if (vC & 1) {
             if (!v10) {
@@ -49,14 +48,14 @@ s32 func_01630000(s32 a0) {
     M(f32, v4, 0x20) = ((v1C + v20) * 0.5f);
     goto L134;
     L117:;
-    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, M(s32, a0, 0x18), 0x58)]);
+    v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]);
     M(f32, v4, 0x1c) = M(f32, v8, 0x80);
     M(f32, v4, 0x20) = M(f32, v8, 0x88);
     L134:;
-    M(s32, v4, 0x24) = (((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 16384.0f)) + 0x6000);
+    M(s32, v4, 0x24) = (((s32)((((f32)(syRand())) / 32768.0f) * 16384.0f)) + 0x6000);
     M(s32, v4, 0x18) = 0;
     M(s32, v4, 0x28) = 0;
-    M(s32, v4, 0x2c) = ((s32)((((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f) * 65536.0f));
+    M(s32, v4, 0x2c) = ((s32)((((f32)(syRand())) / 32768.0f) * 65536.0f));
     M(s32, v4, 0x30) = 0;
     return func_01630638;
 }

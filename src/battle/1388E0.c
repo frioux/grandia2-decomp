@@ -30,7 +30,7 @@ typedef struct {
 
 extern Popup *D_00170340[];
 extern u8 D_00168960[];
-extern void func_0010E080(s32, Vec3f *, Vec2f *);
+extern void UtilWorldToScreen(s32, Vec3f *, Vec2f *);
 extern void func_00118B08(Style *, u8 *, f32, f32, f32);
 
 void func_001388E0(void) {
@@ -50,7 +50,7 @@ void func_001388E0(void) {
             world.x = popup->x;
             world.z = popup->z;
             world.y = 100.0f;
-            func_0010E080(0, &world, &screen);
+            UtilWorldToScreen(0, &world, &screen);
             switch (popup->type) {
             case 0: {
                 f32 t = popup->timer * 0.0625f;

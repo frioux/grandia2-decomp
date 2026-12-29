@@ -1,5 +1,6 @@
 /* score 1965. The switching of bit 4 and the order of saved registers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -44,26 +45,26 @@ typedef struct Item {
 
 extern s32 D_002397F4;
 
-Chr *func_001CEE38(s32);
-s32 func_001E0B60(void);
-Area *func_001E1B18(s32);
-Item *func_001F3BD0(s16);
-void func_001F4318(Vec4 *, f32 *, u8 *);
-Model *func_0020DD80(s32);
-f32 func_00214760(Vec4 *, Vec4 *);
+Chr *PartyMemberGet(s32);
+s32 EvtAreaGetCount(void);
+Area *EvtAreaGet(s32);
+Item *FldTreasureGet(s16);
+void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
+Model *FldObjGet(s32);
+f32 VuVecDot(Vec4 *, Vec4 *);
 void *SndAlloc(s32);
 void SndPlayAt(void *, s32, u8 *);
 
 /* One frame of the switches the leader can step near. */
 void func_001F6340(void) {
-    Model *leader = func_001CEE38(0)->model;
+    Model *leader = PartyMemberGet(0)->model;
     f32 radius = leader->radius;
     f32 *pos = leader->pos;
     s32 off = D_002397F4 & 1;
     s32 i;
     Item *item;
 
-    for (i = 0; (item = func_001F3BD0(i)) != 0; i++) {
+    for (i = 0; (item = FldTreasureGet(i)) != 0; i++) {
         Vec4 d;
         f32 dist, range;
 
@@ -78,9 +79,9 @@ void func_001F6340(void) {
             continue;
         }
         range = radius + item->radius;
-        func_001F4318(&d, pos, item->model + 8);
+        VecSubDirMoveCmd(&d, pos, item->model + 8);
         d.w = 0.0f;
-        dist = (*(f32 (**)(f32))0x101994)(func_00214760(&d, &d));
+        dist = sqrtf(VuVecDot(&d, &d));
         if (dist < range) {
             if (!(item->state & 2)) {
                 if (!(D_002397F4 & 1)) {
@@ -112,11 +113,11 @@ void func_001F6340(void) {
             continue;
         }
         if (item->kind == 3 && (item->state & 1)) {
-            s32 n = func_001E0B60();
+            s32 n = EvtAreaGetCount();
             s32 k;
 
             for (k = 0; k < n; k++) {
-                Area *a = func_001E1B18(k);
+                Area *a = EvtAreaGet(k);
                 Model *link;
 
                 if (a->target != 2) {
@@ -126,10 +127,10 @@ void func_001F6340(void) {
                 if (link == 0 || !(link->flags & 0x20)) {
                     continue;
                 }
-                if (link != func_0020DD80(item->id)) {
+                if (link != FldObjGet(item->id)) {
                     continue;
                 }
-                if (func_001CEE38(0)->model->motion > 10) {
+                if (PartyMemberGet(0)->model->motion > 10) {
                     item->state &= 0xFFFE;
                 }
             }

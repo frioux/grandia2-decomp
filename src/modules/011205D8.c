@@ -1,19 +1,12 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010805C[];
-extern u8 D_001080A4[];
-extern u8 D_001080FC[];
-extern u8 D_00108140[];
-extern u8 D_00108160[];
-extern u8 D_00108190[];
-extern u8 D_001081A4[];
-extern u8 D_00108224[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
-extern u8 D_0010833C[];
-extern u8 D_0010836C[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
+extern u8 btlActingUnitPtr[];
+extern u8 gSpecialBattlePtr[];
 extern s32 func_01120138(s32);
 extern s32 func_011201F0(s32);
 extern s32 func_01120E08(s32, s32);
@@ -31,27 +24,27 @@ void func_011205D8(s32 a0) {
     f32 v20[4];
     v4 = M(s32, a0, 0x120);
     v8 = M(s32, a0, 0x118);
-    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+    vC = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
     switch (M(s32, a0, 0x50)) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!((*(s32 (**)(s32))D_00108160)(a0))) {
+            if (!(func_00158A78(a0))) {
                 return;
             } else {
-                M(s32, a0, 0x118) = (*(s32 (**)(s32))D_001080FC)(0x14e0);
+                M(s32, a0, 0x118) = func_0010F410(0x14e0);
                 v8 = M(s32, a0, 0x118);
                 M(s32, v8, 0xd4) = 1;
                 M(f32, v8, 0xd8) = ((f32)(((struct { u8 pad[0x100]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a));
-                M(s32, v8, 0xdc) = *(s32 *)(*(s32 *)D_00108338);
+                M(s32, v8, 0xdc) = *(s32 *)(*(s32 *)btlUnitMaskPtr);
                 v10 = (v8 + 224);
                 v14 = (v8 + 0x14e0);
                 while (((u32)v10 < v14)) {
                     M(s32, v10, 0x20) = 0;
                     v10 = (v10 + 40);
                 }
-                v18 = *(s32 *)D_001082F8;
-                v1C = *(s32 *)(*(s32 *)D_00108338);
+                v18 = *(s32 *)btlUnitsPtr;
+                v1C = *(s32 *)(*(s32 *)btlUnitMaskPtr);
                 while (v1C) {
                     if (v1C & 1) {
                         M(f32, v18, 0x108) = -1.0f;
@@ -59,7 +52,7 @@ void func_011205D8(s32 a0) {
                     v1C = ((u32)v1C >> 1);
                     v18 = (v18 + 0x254);
                 }
-                (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 128, a0, func_01121960);
+                CameraStart(0, 128, a0, func_01121960);
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -82,7 +75,7 @@ void func_011205D8(s32 a0) {
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(s32, a0, 0x54)++;
         case 1:
-            if ((*(s32 (**)(s32, s32, f32, f32, s32))D_001080A4)(a0, (vC + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 3.5e+02f, 0)) {
+            if (BtlUnitMoveToward(a0, (vC + 128), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 3.5e+02f, 0)) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
             }
@@ -103,9 +96,9 @@ void func_011205D8(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
         case 2:
-            if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 3, 0)) {
+            if (KeyListFind(a0, 3, 0)) {
                 if (M(s32, a0, 0x54) == 1) {
-                    (*(s32 (**)(s32, s32))D_00108140)(0x57a, 0);
+                    SePlayHeld(0x57a, 0);
                 }
                 M(s32, v8, 0xd4)++;
                 M(s32, a0, 0x54)++;
@@ -129,7 +122,7 @@ void func_011205D8(s32 a0) {
         case 5:
             if (M(s32, a0, 0x4c) == 32) {
                 M(s32, a0, 0x104) = 0;
-                (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(1, 64, 0, 0);
+                CameraStart(1, 64, 0, 0);
                 M(s32, a0, 0x4c) = 0;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -139,12 +132,12 @@ void func_011205D8(s32 a0) {
         break;
     case 3:
         if (M(s32, a0, 0x4c) >= 4) {
-            if (*(s32 *)(*(s32 *)D_0010836C) < 101) {
-                (*(s32 (**)(s32, s32))D_001081A4)(((u8 *)v20), 1);
+            if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
+                func_0010C988(((u8 *)v20), 1);
                 M(f32, a0, 0x8c) = v20[0];
                 M(f32, a0, 0x94) = v20[1];
             }
-            (*(s32 (**)(s32))D_00108224)(a0);
+            func_00158C98(a0);
             func_01120138(a0);
         }
         break;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00254D90(s32);
+extern void gdFsClose(s32);
 
 void func_00251F68(void) {
 }
@@ -16,11 +16,11 @@ typedef struct {
     u8 pad[0xA];
     s32 index;
 } O;
-extern E D_401E20[];
+extern E gAfsPartitions[];
 
-void func_00251F70(O *o) {
+void afsClose(O *o) {
     if (o != 0) {
-        func_00254D90(D_401E20[o->index].unk38);
+        gdFsClose(gAfsPartitions[o->index].unk38);
         o->unk0 = 0;
     }
 }

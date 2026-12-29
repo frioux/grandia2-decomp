@@ -1,4 +1,4 @@
-// Names in COPYLOGO.BIN (name = address;)
+// Names in COPYLOGO.BIN (name = address,)
 CopylogoMain = 0x00108040; // the program's entry, loads a logo, updates it each frame until done
 LogoLoad = 0x001080E0; // loads one of the three logo textures named in the file's strings
 gLogoTexList = 0x00108900; // the texture list handed to njSetTexture

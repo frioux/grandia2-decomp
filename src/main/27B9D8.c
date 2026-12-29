@@ -2,64 +2,64 @@
 #include "sd.h"
 /* G: 8 */
 
-void func_0027B9D8(void) {
+void sdUnused2(void) {
 }
 
-void func_0027B9E0(void) {
+void sdUnused3(void) {
 }
 
-void func_0027B9E8(void) {
+void sdUnused4(void) {
 }
 
-extern u8 D_003EAB00[0x8000];
-extern s8 D_004018A8;
+extern u8 sndPcmBuf[0x8000];
+extern s8 sndPcmMonitorOff;
 extern s32 iopCommand(s32, s32, s32, s32);
 
-void func_0027B9F0(void) {
+void SndPcmMonitorOff(void) {
     s32 i;
     u64 *p;
 
-    p = (u64 *)D_003EAB00;
+    p = (u64 *)sndPcmBuf;
     for (i = 0; i < 0x8000; i += 8) {
         *p++ = 0;
     }
     iopCommand(0x2C0, 0, 0, 0);
-    D_004018A8 = 1;
+    sndPcmMonitorOff = 1;
 }
 
-extern s8 D_00401781;
+extern s8 sndMovieStreaming;
 
-void func_0027BA50(void) {
+void SndPcmMonitorOn(void) {
     s32 i;
     u64 *p;
 
-    D_004018A8 = 0;
+    sndPcmMonitorOff = 0;
     iopCommand(0x2C0, 1, 0, 0);
-    p = (u64 *)D_003EAB00;
+    p = (u64 *)sndPcmBuf;
     for (i = 0; i < 0x8000; i += 8) {
         *p++ = 0;
     }
-    D_00401781 = 0;
+    sndMovieStreaming = 0;
 }
 
 extern SdHandle sdHandles[64];
-extern s8 D_004018E4;
+extern s8 sndFindHandleLock;
 
 SdHandle *sdFindHandle(s32 handle) {
     SdHandle *h;
     SdHandle *unused;
     s32 i;
 
-    if (D_004018E4 != 0) {
+    if (sndFindHandleLock != 0) {
         return NULL;
     }
-    D_004018E4 = 1;
+    sndFindHandleLock = 1;
     h = sdHandles;
     unused = NULL;
     for (i = 0; i < 64; i++, h++) {
         if (handle == h->handle) {
             if (h->state != 0) {
-                D_004018E4 = 0;
+                sndFindHandleLock = 0;
                 return h;
             }
         } else if (h->state != 0) {
@@ -71,11 +71,11 @@ SdHandle *sdFindHandle(s32 handle) {
     }
     for (i = 0, h = sdHandles; i < 64; i++, h++) {
         if (handle == h->handle) {
-            D_004018E4 = 0;
+            sndFindHandleLock = 0;
             return h;
         }
     }
-    D_004018E4 = 0;
+    sndFindHandleLock = 0;
     return unused;
 }
 
@@ -99,7 +99,7 @@ typedef struct {
     u8 pad[14];
 } SdStreamChannel;
 
-extern SdStreamChannel D_003F2BD0[];
+extern SdStreamChannel sndStrmSlots[];
 extern s32 sdFindStream(s32 channel);
 extern s32 sdRelease(SdHandle *h);
 
@@ -109,7 +109,7 @@ void sdStopStreams(void) {
     s32 handle;
 
     for (i = 0; i < 2; i++) {
-        if (D_003F2BD0[i + 2].open != 0) {
+        if (sndStrmSlots[i + 2].open != 0) {
             handle = sdFindStream(i);
             if (handle < 0) {
                 iopCommand(0x228, i, 0, 0);
@@ -120,9 +120,9 @@ void sdStopStreams(void) {
     }
 }
 
-extern s32 D_003F4D00[24]; /* loudness of each voice */
-extern s32 D_003F4D60[24]; /* ticks until each voice is keyed off */
-extern s8 D_003F4DC0[24];  /* voice state: 0 free, 1 keyed on, negative: cooling */
+extern s32 sndSeVoiceVol[24]; /* loudness of each voice */
+extern s32 sndSeVoiceTimer[24]; /* ticks until each voice is keyed off */
+extern s8 sndSeVoiceState[24];  /* voice state: 0 free, 1 keyed on, negative: cooling */
 
 /* Picks a voice for a sample, stealing the quietest one if none is free. */
 s32 sdAllocVoice(void) {
@@ -134,7 +134,7 @@ s32 sdAllocVoice(void) {
     s32 best;
 
     for (i = 0; i < 24; i++) {
-        if (D_003F4DC0[i] == 0) {
+        if (sndSeVoiceState[i] == 0) {
             return i;
         }
     }
@@ -145,8 +145,8 @@ s32 sdAllocVoice(void) {
     for (i = 0; i < 64; i++, h++) {
         if (h->state != 0 && h->type == 5) {
             voice = h->voice;
-            if (D_003F4D00[voice] < quietest) {
-                quietest = D_003F4D00[voice];
+            if (sndSeVoiceVol[voice] < quietest) {
+                quietest = sndSeVoiceVol[voice];
                 best = voice;
                 found = h;
             }
@@ -154,14 +154,14 @@ s32 sdAllocVoice(void) {
     }
     if (best >= 0) {
         found->state = 0;
-        D_003F4D60[best] = 1;
+        sndSeVoiceTimer[best] = 1;
         found->voice = -1;
-        D_003F4DC0[best] = 0;
+        sndSeVoiceState[best] = 0;
         return best;
     }
     for (i = 0; i < 24; i++) {
-        if (D_003F4DC0[i] < 0) {
-            D_003F4DC0[i] = 0;
+        if (sndSeVoiceState[i] < 0) {
+            sndSeVoiceState[i] = 0;
             return i;
         }
     }
@@ -169,22 +169,22 @@ s32 sdAllocVoice(void) {
 }
 
 
-extern s8 D_003F4DC0[24];
-extern s8 D_004018E5;
+extern s8 sndSeVoiceState[24];
+extern s8 sndHandleStopLock;
 
 s32 sdRelease(SdHandle *h) {
-    if (D_004018E5 != 0) {
+    if (sndHandleStopLock != 0) {
         return -0xB;
     }
-    D_004018E5 = 1;
+    sndHandleStopLock = 1;
     if (h->state > 0) {
         switch (h->type) {
         case 5:
             if (h->voice != -1) {
                 if (h->state == 3) {
-                    D_003F4D60[h->voice] = 1;
+                    sndSeVoiceTimer[h->voice] = 1;
                 } else {
-                    D_003F4DC0[h->voice] = 0;
+                    sndSeVoiceState[h->voice] = 0;
                 }
                 h->voice = -1;
             }
@@ -192,24 +192,24 @@ s32 sdRelease(SdHandle *h) {
             break;
         case 4:
             if (iopCommand(0x228, h->bank, 0, 0) == 0) {
-                D_004018E5 = 0;
+                sndHandleStopLock = 0;
                 return -0xB;
             }
-            D_003F2BD0[h->bank + 2].open = 0;
+            sndStrmSlots[h->bank + 2].open = 0;
             h->state = 0;
             break;
         case 10:
             break;
         default:
             h->state = 0;
-            D_004018E5 = 0;
+            sndHandleStopLock = 0;
             return -4;
         }
         h->fadeIndex = 0;
         h->gain = 0;
         h->target = 0;
     }
-    D_004018E5 = 0;
+    sndHandleStopLock = 0;
     return 0;
 }
 
@@ -262,21 +262,21 @@ s32 sdSendVolume(SdHandle *h, s32 gain) {
     return result;
 }
 
-extern s32 D_003F4000[256]; /* volume curve, of 10000 */
-extern s32 D_003F3800[];  /* pan curve, of 10000 */
+extern s32 sndVolumeCurve[256]; /* volume curve, of 10000 */
+extern s32 sndPanTable[];  /* pan curve, of 10000 */
 
 /* Left and right volumes from a base volume, fade gain, 0..255 volume and pan. */
 void sdPanVolume(s32 base, s32 gain, s32 volume, s32 pan, s32 *left, s32 *right) {
     s32 level;
 
     level = base * gain / 10000;
-    level = level * D_003F4000[volume] / 10000;
+    level = level * sndVolumeCurve[volume] / 10000;
     pan >>= 2;
-    *left = level * D_003F3800[pan * 2] / 10000;
-    *right = level * D_003F3800[pan * 2 + 1] / 10000;
+    *left = level * sndPanTable[pan * 2] / 10000;
+    *right = level * sndPanTable[pan * 2 + 1] / 10000;
 }
 
-s8 *func_0027C020(s8 *dst, s8 *src) {
+s8 *SndIniReadLine(s8 *dst, s8 *src) {
     s32 keep = 1;
 
     while (*src != '\n') {

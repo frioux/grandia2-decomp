@@ -1,7 +1,8 @@
 #include "common.h"
+#include "slots.h"
 
-extern void func_0017A6F8(s32);
-extern void func_0017ACC0(s32);
+extern void CardStartMount(s32);
+extern void CardShowMessage(s32);
 extern void func_0017B9B8();
 extern void func_0017BDC8(s32);
 extern void func_001826E0();
@@ -13,25 +14,25 @@ void func_0017B2A0(void) {
     func_001826E0();
     func_0017B9B8();
     func_0017BDC8(0);
-    func_0017ACC0(0);
-    (*(s32 (**)(s32, s32, s32, s32))0x100250)(0, 0, 0, 0);
-    func_0017A6F8(D_00187C78);
+    CardShowMessage(0);
+    mcInit(0, 0, 0, 0);
+    CardStartMount(D_00187C78);
 }
 
-extern s8 D_00187C18;
-extern s32 D_00187C1C;
-extern u8 D_00187C20;
-extern void func_0017A760(s32 x);
-extern s32 func_00179CD8(s32 mode);
+extern s8 gTitleFading;
+extern s32 gTitleCursor;
+extern u8 gTitleState;
+extern void CardClosePort(s32 x);
+extern s32 FadeBegin(s32 mode);
 
 void func_0017B300(void) {
-    func_0017A760(D_00187C78);
-    if (D_00187C18 != -1) {
-        D_00187C1C = 1;
+    CardClosePort(D_00187C78);
+    if (gTitleFading != -1) {
+        gTitleCursor = 1;
         D_00187CB8 = 0;
-        D_00187C20 = 6;
-        func_00179CD8(1);
+        gTitleState = 6;
+        FadeBegin(1);
     } else {
-        D_00187C20 |= 0xF0;
+        gTitleState |= 0xF0;
     }
 }

@@ -49,11 +49,11 @@ extern s16 D_00249918;
 extern s16 D_0024991A;
 extern s16 D_0023B8DA;
 extern s16 D_0023B9A0[];
-extern S231228Actor *func_0020D248();
-extern void func_0022F750(S231228Model *, s32);
-extern void func_0022F760(S231228Model *, f32);
-extern S231228Effect *func_0020DDB8(s32);
-extern S231228Effect *func_00216C98(S231228Effect *, s32);
+extern S231228Actor *PartyGetMemberById();
+extern void ChrObjSetMotionNumberMiniGameDraw(S231228Model *, s32);
+extern void ChrObjSetMotionFrameMiniGameDraw(S231228Model *, f32);
+extern S231228Effect *FldObjFindById(s32);
+extern S231228Effect *ChrModelFindPart(S231228Effect *, s32);
 extern void func_00230A30(void);
 extern void func_00231540(f32);
 
@@ -66,7 +66,7 @@ void func_00231228(void) {
     D_0024989A = 30;
     D_00249898 = 30;
     D_0024989C = 0;
-    actor = func_0020D248(1, i);
+    actor = PartyGetMemberById(1, i);
     model = actor->model;
     D_00249888.x = model->position.x;
     actor->flags |= 0x40;
@@ -80,19 +80,19 @@ void func_00231228(void) {
     model->position.x = 4200.0f;
     model->position.z = 650.0f;
     model->position.y = 0.0f;
-    func_0022F750(model, 1);
-    func_0022F760(D_002498A4->model, 0.0f);
+    ChrObjSetMotionNumberMiniGameDraw(model, 1);
+    ChrObjSetMotionFrameMiniGameDraw(D_002498A4->model, 0.0f);
     D_002498AC = 0;
     D_002498AE = 0;
     D_002498B0 = 0;
     D_002498A0 = 0;
-    effect = func_0020DDB8(1);
-    D_002498F8[0] = func_00216C98(effect, 1);
-    D_002498F8[1] = func_00216C98(effect, 2);
-    D_002498F8[2] = func_00216C98(effect, 3);
-    D_00249908[0] = func_00216C98(effect, 4);
-    D_00249908[1] = func_00216C98(effect, 5);
-    D_00249908[2] = func_00216C98(effect, 6);
+    effect = FldObjFindById(1);
+    D_002498F8[0] = ChrModelFindPart(effect, 1);
+    D_002498F8[1] = ChrModelFindPart(effect, 2);
+    D_002498F8[2] = ChrModelFindPart(effect, 3);
+    D_00249908[0] = ChrModelFindPart(effect, 4);
+    D_00249908[1] = ChrModelFindPart(effect, 5);
+    D_00249908[2] = ChrModelFindPart(effect, 6);
     D_002498F8[0]->flags &= ~1;
     D_002498F8[1]->flags &= ~1;
     D_002498F8[2]->flags &= ~1;
@@ -107,7 +107,7 @@ void func_00231228(void) {
         D_002498B8[i].unk10 = 0;
     }
     func_00230A30();
-    effect = func_0020DDB8(2);
+    effect = FldObjFindById(2);
     D_00249914 = effect;
     do {
     }

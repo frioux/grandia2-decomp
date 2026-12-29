@@ -9,20 +9,20 @@
 #include "sd.h"
 
 #define NOTE_MESSAGE gMsg.id
-#define NOTE_WINDOW (gWin.flags | gWin.state << 16 | D_00239828 << 24)
+#define NOTE_WINDOW (gWin.flags | gWin.state << 16 | gFieldMap << 24)
 #define ADVANCE_FLAG 0x8F2    /* the game flag: complete pages advance */
 
-extern u32 D_00239828;    /* the map in play */
+extern u32 gFieldMap;    /* the map in play */
 #include "mod_voice.h"
 
-extern u32 D_00239494;    /* the map being loaded */
-extern u8 *D_00236E24;    /* the byte of page text being read */
+extern u32 gFieldMapRequest;    /* the map being loaded */
+extern u8 *gMsgCursor;    /* the byte of page text being read */
 extern u8 *D_00236E34;    /* the map's message data */
 #ifdef MOD_VOICE_TEST
-extern u8 *D_00236E28;    /* the game flags */
+extern u8 *gScriptVars;    /* the game flags */
 #endif
-extern FieldPad *D_00239834;
-extern u16 D_00236EA4; /* frames until the message closes itself */
+extern FieldPad *gFieldPad;
+extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
 extern void MsgTick(void);
 extern void MsgLayout(void);
 extern void MsgClose(void);
@@ -42,8 +42,8 @@ u32 voiceBattle;           /* start the map's first encounter */
 extern struct {
     s32 count;
     u8 *encounters;
-} *D_00246D88;
-extern void func_001FB0E8(u8 *encounter); /* starts a battle */
+} *chrTenants;
+extern void FieldBattleStart(u8 *encounter); /* starts a battle */
 extern void MsgPlayChannelSound(u8 channel, s16 sound, u8 volume);
 extern s32 MsgRequest(u16 id, u8 flag);
 extern s32 MsgRunScript(u8 *script, u8 box);
@@ -58,8 +58,8 @@ static s32 fromMap(void) {
 
 /* hook: MsgLayout = modMsgLayout */
 void modMsgLayout(void) {
-    u32 offset = D_00236E24 - D_00236E34;
-    s32 map = D_00239828;
+    u32 offset = gMsgCursor - D_00236E34;
+    s32 map = gFieldMap;
 
 #ifdef MOD_VOICE_TEST
     voiceLayouts[voiceLayoutCount++ & 63] = offset;
@@ -83,14 +83,14 @@ void modMsgClose(void) {
 
 /* Game flags as they are, except that while a page is to be held MsgUpdate
  * reads the advance flag clear. */
-/* hook: func_00192360 = modTestFlag */
+/* hook: EvtScnrFlagGet = modTestFlag */
 s32 modTestFlag(s32 flag) {
     u32 caller = (u32)__builtin_return_address(0);
 
     if (holding && (flag & 0xFFFF) == ADVANCE_FLAG && caller > (u32)MsgUpdate && caller < (u32)MsgLayout) {
         return 0;
     }
-    return func_00192360(flag);
+    return EvtScnrFlagGet(flag);
 }
 
 /* hook: MsgTick = modMsgTick */
@@ -109,8 +109,8 @@ void modMsgTick(void) {
     if (voiceScript != 0 && MsgRunScript(D_00236E34 + voiceScript, 0) == 0) {
         voiceScript = 0;
     }
-    if (voiceBattle != 0 && D_00246D88->count > 0) {
-        func_001FB0E8(D_00246D88->encounters);
+    if (voiceBattle != 0 && chrTenants->count > 0) {
+        FieldBattleStart(chrTenants->encounters);
         voiceBattle = 0;
     }
     if (voiceGame != 0) {
@@ -118,7 +118,7 @@ void modMsgTick(void) {
         voiceGame = 0;
     }
     if (voiceAuto != 0) {
-        D_00236E28[ADVANCE_FLAG >> 3] |= 1 << (~ADVANCE_FLAG & 7);
+        gScriptVars[ADVANCE_FLAG >> 3] |= 1 << (~ADVANCE_FLAG & 7);
         voiceAuto = 0;
     }
 #endif
@@ -128,14 +128,14 @@ void modMsgTick(void) {
      * lets it go. A page can be completed and left within one MsgTick, so
      * this is decided before it is complete. */
     if (playing != 0 && gWin.state != WIN_CLOSED && !(gWin.flags & WIN_CHOICE)
-        && !(D_00239834->pressed & (PAD_A | PAD_B)) && clipRunning()) {
+        && !(gFieldPad->pressed & (PAD_A | PAD_B)) && clipRunning()) {
         holding = 1;
         hidden = gWin.flags & (WIN_NO_ARROW | WIN_AUTO);
         gWin.flags &= ~hidden;
     }
     /* area titles and the like close themselves after a count */
-    if (playing != 0 && D_00236EA4 == 1 && clipRunning()) {
-        D_00236EA4 = 2;
+    if (playing != 0 && gMsgAutoCloseTimer == 1 && clipRunning()) {
+        gMsgAutoCloseTimer = 2;
     }
     MsgTick();
     setLengths();
@@ -146,7 +146,7 @@ void modMsgTick(void) {
     }
     /* count the pages that are waiting only because of the clip */
     if (holding && gWin.state != WIN_CLOSED && (gWin.flags & WIN_PAGE_DONE)
-        && ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || func_00192360(ADVANCE_FLAG))) {
+        && ((gWin.flags & (WIN_NO_ARROW | WIN_AUTO)) || EvtScnrFlagGet(ADVANCE_FLAG))) {
         if (!held) {
             held = 1;
             voiceStatus.holds++;
@@ -168,10 +168,10 @@ void modMsgTick(void) {
 void modMsgSetMapData(u8 *block) {
     stop();
     MsgSetMapData(block);
-    note('M', D_00239828 | D_00239494 << 16);
+    note('M', gFieldMap | gFieldMapRequest << 16);
     /* read the new map's index while it is loading, so that no page waits
      * for the disc (loadIndex is tried again at a page if this fails) */
     if (block != NULL) {
-        loadIndex(D_00239494);
+        loadIndex(gFieldMapRequest);
     }
 }

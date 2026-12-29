@@ -11,10 +11,10 @@ typedef union {
     f32 value;
     u32 word;
 } ieee_float_shape_type;
-extern const f32 D_003FF108[];
-extern const f32 D_003FF110[];
-extern const f32 D_003FF118[];
-extern const f32 D_003FF18C;
+extern const f32 __powf_bp[];
+extern const f32 __powf_dp_h[];
+extern const f32 __powf_dp_l[];
+extern const f32 __powf_inf;
 f32 __ieee754_powf(f32 x, f32 y) {
     f32 z, ax, z_h, z_l, p_h, p_l;
     f32 y1, t1, t2, r, s, t, u, v, w;
@@ -65,8 +65,8 @@ f32 __ieee754_powf(f32 x, f32 y) {
     }
     if (((((u32)hx >> 31) - 1) | yisint) == 0) return (x - x) / (x - x);
     if (iy > 0x4d000000) {
-        if (ix < 0x3f7ffff8) return (hy < 0) ? D_003FF18C : ((f32)1.0e-30) * ((f32)1.0e-30);
-        if (ix > 0x3f800007) return (hy > 0) ? D_003FF18C : ((f32)1.0e-30) * ((f32)1.0e-30);
+        if (ix < 0x3f7ffff8) return (hy < 0) ? __powf_inf : ((f32)1.0e-30) * ((f32)1.0e-30);
+        if (ix > 0x3f800007) return (hy > 0) ? __powf_inf : ((f32)1.0e-30) * ((f32)1.0e-30);
         t = x - 1;
         w = (t * t) * ((f32)0.5 - t * ((f32)0.333333333333 - t * (f32)0.25));
         u = ((f32)1.4426879883e+00) * t;
@@ -94,14 +94,14 @@ f32 __ieee754_powf(f32 x, f32 y) {
             ix -= 0x00800000;
         }
         do {                                   ieee_float_shape_type sf_u;         sf_u.word = ( ix);                   (ax) = sf_u.value;              } while (0);
-        u = ax - D_003FF108[k];
-        v = ((f32)1.0) / (ax + D_003FF108[k]);
+        u = ax - __powf_bp[k];
+        v = ((f32)1.0) / (ax + __powf_bp[k]);
         s = u * v;
         s_h = s;
         do {                                   ieee_float_shape_type gf_u;         gf_u.value = ( s_h);                  (is) = gf_u.word;               } while (0);
         do {                                   ieee_float_shape_type sf_u;         sf_u.word = ( is & 0xfffff000);                   (s_h) = sf_u.value;              } while (0);
         do {                                   ieee_float_shape_type sf_u;         sf_u.word = ( ((ix >> 1) | 0x20000000) + 0x0040000 + (k << 21));                   (t_h) = sf_u.value;              } while (0);
-        t_l = ax - (t_h - D_003FF108[k]);
+        t_l = ax - (t_h - __powf_bp[k]);
         s_l = v * ((u - s_h * t_h) - s_h * t_l);
         s2 = s * s;
         r = s2 * s2 * (((f32)6.0000002384e-01) + s2 * (((f32)4.2857143283e-01) + s2 * (((f32)3.3333334327e-01) + s2 * (((f32)2.7272811532e-01) + s2 * (((f32)2.3066075146e-01) + s2 * ((f32)2.0697501302e-01))))));
@@ -118,12 +118,12 @@ f32 __ieee754_powf(f32 x, f32 y) {
         do {                                   ieee_float_shape_type sf_u;         sf_u.word = ( is & 0xfffff000);                   (p_h) = sf_u.value;              } while (0);
         p_l = v - (p_h - u);
         z_h = ((f32)9.6179199219e-01) * p_h;
-        z_l = ((f32)4.7017383622e-06) * p_h + p_l * ((f32)9.6179670095e-01) + D_003FF118[k];
+        z_l = ((f32)4.7017383622e-06) * p_h + p_l * ((f32)9.6179670095e-01) + __powf_dp_l[k];
         t = (f32)n;
-        t1 = (((z_h + z_l) + D_003FF110[k]) + t);
+        t1 = (((z_h + z_l) + __powf_dp_h[k]) + t);
         do {                                   ieee_float_shape_type gf_u;         gf_u.value = ( t1);                  (is) = gf_u.word;               } while (0);
         do {                                   ieee_float_shape_type sf_u;         sf_u.word = ( is & 0xfffff000);                   (t1) = sf_u.value;              } while (0);
-        t2 = z_l - (((t1 - t) - D_003FF110[k]) - z_h);
+        t2 = z_l - (((t1 - t) - __powf_dp_h[k]) - z_h);
     }
     s = ((f32)1.0);
     if (((((u32)hx >> 31) - 1) | (yisint - 1)) == 0)

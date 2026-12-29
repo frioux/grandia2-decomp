@@ -1,9 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100618[];
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 extern u8 D_01452D50[];
 
 void func_01452208(s32 a0) {
@@ -21,7 +21,7 @@ void func_01452208(s32 a0) {
     v4 = (a0 + 0x2f8);
     v28 = (a0 + 224);
     v2C = D_01452D50;
-    v24 = (-(M(s32, *(s32 *)D_00108314, 0x34)));
+    v24 = (-(M(s32, *(s32 *)btlCameraShotPtr, 0x34)));
     v1C = v20 = 1.0f;
     v8 = 0;
     while (v8 < 16) {
@@ -29,7 +29,7 @@ void func_01452208(s32 a0) {
             v10 = M(f32, v4, 0x4);
             v14 = M(f32, v4, 0x8);
             v18 = M(f32, v4, 0xc);
-            (*(s32 (**)(s32, s32, s32))D_00100618)(((u8 *)&v10), ((M(s32, v4, 0x10)) / 2), M(s32, v4, 0x14));
+            njDrawSprite3D(((u8 *)&v10), ((M(s32, v4, 0x10)) / 2), M(s32, v4, 0x14));
         }
         v8 = (v8 + 1);
         v4 = (v4 + 24);

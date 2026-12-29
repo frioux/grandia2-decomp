@@ -1,5 +1,6 @@
 /* Parked: score 35 (permuter). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 width;
@@ -43,16 +44,16 @@ typedef struct  {
     s32 halted;
     u8 padDC[0x254 - 0xDC];
 } Unit;
-extern Tutorial *D_00170900;
-extern Pad D_00161808;
-extern Unit D_00161B18[];
+extern Tutorial *gTutorial;
+extern Pad btlPads;
+extern Unit btlUnits[];
 extern s32 D_00161884;
 extern s32 D_00161890;
 extern void TutorialStep(void);
 extern void func_00148158(void);
 
 void TutorialUpdate(void) {
-    Tutorial *tutorial = D_00170900;
+    Tutorial *tutorial = gTutorial;
     TutorialMark *mark;
     s32 *new_var3;
     float new_var2;
@@ -64,7 +65,7 @@ void TutorialUpdate(void) {
     if (tutorial->state <= 0) {
         return;
     }
-    (*((void (**)(void *)) 0x100A14))(tutorial->box);
+    (*((void (**)(void *)) njSetTextureSlot))(tutorial->box);
     if (tutorial->fade == 2) {
         tutorial->gauge.open += 0.125f;
         if (tutorial->gauge.open >= 1.0f) {
@@ -72,7 +73,7 @@ void TutorialUpdate(void) {
             tutorial->fade = 3;
         }
         new_var2 = tutorial->gauge.open * 16384.0f;
-        tutorial->gauge.width = (*((f32 (**)(s32)) 0x100A44))(new_var2) * 520.0f;
+        tutorial->gauge.width = njSin(new_var2) * 520.0f;
     } else {
         if (tutorial->fade == 1) {
             tutorial->gauge.open -= 0.125f;
@@ -80,7 +81,7 @@ void TutorialUpdate(void) {
                 tutorial->gauge.open = 0.0f;
                 tutorial->fade = 0;
             }
-            tutorial->gauge.width = (*((f32 (**)(s32)) 0x100A44))(tutorial->gauge.open * 16384.0f) * 520.0f;
+            tutorial->gauge.width = njSin(tutorial->gauge.open * 16384.0f) * 520.0f;
         }
         if (tutorial->wait <= 0) {
             TutorialStep();
@@ -90,15 +91,15 @@ void TutorialUpdate(void) {
     }
     new_var = tutorial;
     if (new_var->fade >= 2) {
-        D_00161808.released = 0;
-        D_00161808.repeat = 0;
-        D_00161808.pressed = 0;
+        btlPads.released = 0;
+        btlPads.repeat = 0;
+        btlPads.pressed = 0;
     }
     if (tutorial->kind == 2) {
         D_00161890 = 1;
     }
     if (tutorial->kind == 1) {
-        Unit *unit = D_00161B18;
+        Unit *unit = btlUnits;
         for (i = 0; i < 12; i++, unit++) {
             unit->halted = 1;
         }
@@ -119,14 +120,14 @@ void TutorialUpdate(void) {
     }
     tutorial->frames = 8;
     if (tutorial->closing > 0) {
-        D_00161808.released = 0;
-        D_00161808.repeat = 0;
-        D_00161808.pressed = 0;
+        btlPads.released = 0;
+        btlPads.repeat = 0;
+        btlPads.pressed = 0;
         if ((--tutorial->closing) <= 0) {
-            (*((void (**)(s32)) 0x102240))(0x7E);
-            (*((void (**)(void)) 0x100AB0))();
-            (*((void (**)(void)) 0x100AB0))();
-            (*((void (**)(void)) 0x100AB0))();
+            sdStop(0x7E);
+            njWaitVSync();
+            njWaitVSync();
+            njWaitVSync();
             func_00148158();
             D_00161884 = 1;
             tutorial->state = 0;

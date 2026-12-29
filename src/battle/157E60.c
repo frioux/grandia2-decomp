@@ -56,10 +56,10 @@ typedef struct {
     s32 coins;
     s32 gold;
 } Reward;
-extern s32 D_00165648;
-extern s32 D_001656E8;
+extern s32 btlActingUnit;
+extern s32 btlCameraShot;
 extern s32 D_00164ACC;
-extern Reward D_00165680;
+extern Reward btlReward;
 extern void SePlay(s32, f32 *);
 extern void func_0011A370(Actor *);
 extern void CameraStart(s32, s32, Actor *, s32);
@@ -80,8 +80,8 @@ void func_00157E60(Actor *actor) {
         case 0:
             SePlay(0x15, &actor->x);
             func_0011A370(actor);
-            if (D_00165648 == actor->index) {
-                if ((D_001656E8 & 0xFFF) == 1) {
+            if (btlActingUnit == actor->index) {
+                if ((btlCameraShot & 0xFFF) == 1) {
                     CameraStart(2, 0x40, actor, 0);
                 }
                 if (D_00164ACC <= 0) {
@@ -121,7 +121,7 @@ void func_00157E60(Actor *actor) {
             actor->spin[1] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->timer << 9);
             actor->spin[2] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->timer << 9);
             if (actor->timer >= 0x20) {
-                if (D_00164ACC > 0 && D_00165648 == 0xC) {
+                if (D_00164ACC > 0 && btlActingUnit == 0xC) {
                     CameraStart(1, 0x80, 0, 0);
                 }
                 func_0011A2C8(actor, 1);
@@ -130,13 +130,13 @@ void func_00157E60(Actor *actor) {
                     s32 voice = (u16)actor->voice;
 
                     if (voice < 3) {
-                        D_00165680.bonus += data->bonus;
+                        btlReward.bonus += data->bonus;
                     }
                 }
                 actor->voice = 3;
-                D_00165680.experience += data->experience;
-                D_00165680.coins += data->coins;
-                D_00165680.gold += data->gold;
+                btlReward.experience += data->experience;
+                btlReward.coins += data->coins;
+                btlReward.gold += data->gold;
             }
             break;
         }

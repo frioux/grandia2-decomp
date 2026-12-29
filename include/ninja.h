@@ -15,6 +15,23 @@ typedef struct {
 
 typedef s32 NJS_ANGLE3[3];
 
+/* Stores through the union are in no alias set of their own, so the compiler
+ * keeps them in order with the stores around them. */
+typedef union {
+    u32 color;
+    struct {
+        u8 b, g, r, a;
+    } argb;
+} NJS_COLOR;
+
+/* a list of coloured points for the drawing functions */
+typedef struct {
+    NJS_VECTOR *p;
+    NJS_COLOR *col;
+    void *tex;
+    s32 num;
+} NJS_POINT3COL;
+
 /* one node of a model tree; the drawing and motion code walk child and sibling */
 typedef struct NJS_OBJECT {
     u32 evalflags; /* 1: no position, 2: no angle, 4: no scale, 8: not drawn,
@@ -31,10 +48,10 @@ typedef struct NJS_OBJECT {
 typedef f32 NJS_MATRIX[16];
 
 /* the top of the matrix stack; a null matrix argument means this one */
-extern f32 *D_002E6BA0;
+extern f32 *njCurrentMatrix;
 
-extern f32 func_0025D528(s32 angle); /* sine */
-extern f32 func_00257DD0(s32 angle); /* cosine */
+extern f32 njSin(s32 angle); /* sine */
+extern f32 njCos(s32 angle); /* cosine */
 
 /* turn rows i and j (row numbers times 4) by the angle with sine s, cosine c */
 static __inline__ void njTurnRows(f32 *m, s32 i, s32 j, f32 s, f32 c) {

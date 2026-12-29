@@ -1,15 +1,15 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001081A8[];
 extern u8 D_00108360[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 
 void func_01820F10(s32 a0) {
     s32 pad4;
     s32 v8;
-    switch (*(s32 *)(*(s32 *)D_00108368)) {
+    switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
         if (*(s32 *)(*(s32 *)D_00108360) < 5) {
             M(s32, a0, 0x74) = *(s32 *)(*(s32 *)D_00108360);
@@ -46,7 +46,7 @@ void func_01820F10(s32 a0) {
         case 1:
         case 2:
         case 10:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 1, M(s8, v8, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 1, M(s8, v8, 0x16));
             break;
         case 3:
         case 4:
@@ -54,7 +54,7 @@ void func_01820F10(s32 a0) {
         case 6:
         case 8:
         default:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, M(s8, v8, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 0, M(s8, v8, 0x16));
             break;
         }
     }

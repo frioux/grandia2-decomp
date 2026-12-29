@@ -17,20 +17,20 @@ typedef struct {
     u8 unk138[0x11C];
 } Actor;
 
-extern Actor D_00161B18[];
-extern Unk16FF50 D_0016FF50[12];
+extern Actor btlUnits[];
+extern Unk16FF50 btlHudUnitGauges[12];
 
-void func_00136E70(void) {
+void BtlHudGaugeUpdate(void) {
     s32 i;
     f32 target;
 
-    Unk16FF50 *p = D_0016FF50;
+    Unk16FF50 *p = btlHudUnitGauges;
 
     for (i = 0; i < 12; i++, p++) {
         if (p->count < 0) {
             continue;
         }
-        target = (f32)(D_00161B18[i].maxHp - D_00161B18[i].hp) / (f32)D_00161B18[i].maxHp * 76.0f + 4.0f;
+        target = (f32)(btlUnits[i].maxHp - btlUnits[i].hp) / (f32)btlUnits[i].maxHp * 76.0f + 4.0f;
         if (target < p->width) {
             p->width -= 2.0f;
             if (p->width < target) {

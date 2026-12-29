@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 unk0;
@@ -42,14 +43,14 @@ void func_001160E8(void) {
     } else {
         ripple->time++;
     }
-    (*(void (**)(void *))0x100A14)(D_0016CBE8);
-    (*(s32 (**)(s32))0x100A24)(0);
-    (*(void (**)(s32))0x1008E4)(0);
+    (*(void (**)(void *))njSetTextureSlot)(D_0016CBE8);
+    njSetTextureNum(0);
+    njRenderTextureNum(0);
     func_0010B0B0(&strip, 0x22);
     for (i = 0; i < 17; i++) {
         ((Point001160E8 *)strip.point)[i].x = 0.0f;
         ((Point001160E8 *)strip.point)[i].z = 640.0f;
-        y = i * 30.0f + (*(f32 (**)(s32))0x100A44)(((ripple->time + i * 4) & 0x3F) << 10) * 30.0f;
+        y = i * 30.0f + njSin(((ripple->time + i * 4) & 0x3F) << 10) * 30.0f;
         ((Point001160E8 *)strip.point)[i].y = ((Point001160E8 *)strip.point)[i].w = y;
     }
     for (i = 0; i < 34; i++) {

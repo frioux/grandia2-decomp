@@ -75,22 +75,22 @@ typedef struct {
     MonsterGroup *group;
 } Encounter;
 
-extern s32 func_00192360(u16);
-extern Actor *func_001CEE38(s32);
-extern u8 *func_001FCDD8(void);
-extern Model *func_0020ED18(s32);
-extern Model *func_00217028(Actor *, s32);
+extern s32 EvtScnrFlagGet(u16);
+extern Actor *PartyMemberGet(s32);
+extern u8 *FldCamConfigGet(void);
+extern Model *FldTreasureModelFindById(s32);
+extern Model *ChrModelFindMotion(Actor *, s32);
 extern s32 func_00225B00(void);
 extern BattleParams *gBattleParams;
 extern s32 D_00236E6C;
 extern s32 D_00236E74;
-extern u8 D_002397B8[];
-extern u8 D_002397D0[];
-extern void *D_0023A358;
+extern u8 msgFaceTexList[];
+extern u8 gMenuTexList[];
+extern void *gSaveData;
 extern s32 D_0023A35C;
-extern s32 D_0023A360;
+extern s32 gMembers;
 extern s32 D_0023A364;
-extern s32 D_0023A368;
+extern s32 mapModelTable;
 extern s32 D_0023A374;
 extern s32 D_0023A378;
 extern s32 D_0023A37C;
@@ -108,9 +108,9 @@ void FieldBattleParamsFill(Encounter *encounter) {
     count = 0;
     gBattleParams->memberCount = 4;
     for (i = 0; i < 4; i++) {
-        Actor *actor = func_001CEE38(i);
+        Actor *actor = PartyMemberGet(i);
 
-        if (actor != 0 && func_00192360(actor->id + 0x84F) == 0) {
+        if (actor != 0 && EvtScnrFlagGet(actor->id + 0x84F) == 0) {
             gBattleParams->members[count].id = actor->id;
             gBattleParams->members[count].model = actor->body->info->unk4;
             gBattleParams->members[count].motion = actor->body->info->unk8;
@@ -133,13 +133,13 @@ void FieldBattleParamsFill(Encounter *encounter) {
             to->count = entry->count;
             to->model = actor->body->info->unk4;
             to->motion = actor->body->info->unk8;
-            part = func_00217028(actor, 1);
+            part = ChrModelFindMotion(actor, 1);
             to->extra1Motion = part->unk8;
             to->extra1Model = part->unk4;
-            part = func_00217028(actor, 2);
+            part = ChrModelFindMotion(actor, 2);
             to->extra2Model = 0;
             to->extra2Motion = 0;
-            if (part != 0 || (part = func_00217028(actor, 3)) != 0) {
+            if (part != 0 || (part = ChrModelFindMotion(actor, 3)) != 0) {
                 to->extra2Motion = part->unk8;
                 to->extra2Model = part->unk4;
             }
@@ -147,9 +147,9 @@ void FieldBattleParamsFill(Encounter *encounter) {
         }
     }
     gBattleParams->groupCount = groups;
-    gBattleParams->unkB8 = func_0020ED18(1)->unk8;
+    gBattleParams->unkB8 = FldTreasureModelFindById(1)->unk8;
     for (i = 0; i < 0x46; i++) {
-        Model *sound = func_0020ED18(i);
+        Model *sound = FldTreasureModelFindById(i);
 
         if (sound == 0) {
             gBattleParams->sounds[i] = 0;
@@ -157,13 +157,13 @@ void FieldBattleParamsFill(Encounter *encounter) {
             gBattleParams->sounds[i] = sound->unk4;
         }
     }
-    gBattleParams->save = D_0023A358;
-    gBattleParams->unk1D4 = D_002397B8;
-    gBattleParams->unk1D8 = D_002397D0;
+    gBattleParams->save = gSaveData;
+    gBattleParams->unk1D4 = msgFaceTexList;
+    gBattleParams->unk1D8 = gMenuTexList;
     gBattleParams->data[0] = D_0023A35C;
-    gBattleParams->data[1] = D_0023A360;
+    gBattleParams->data[1] = gMembers;
     gBattleParams->data[2] = D_0023A364;
-    gBattleParams->data[3] = D_0023A368;
+    gBattleParams->data[3] = mapModelTable;
     gBattleParams->data[4] = D_0023A374;
     gBattleParams->data[5] = D_0023A378;
     gBattleParams->data[6] = D_0023A37C;
@@ -172,7 +172,7 @@ void FieldBattleParamsFill(Encounter *encounter) {
     gBattleParams->unk20C = func_00225B00();
     gBattleParams->unk210 = D_00236E6C;
     {
-        s32 *from = (s32 *) (func_001FCDD8() + 0x34);
+        s32 *from = (s32 *) (FldCamConfigGet() + 0x34);
 
         for (i = 0; i < 3; i++) {
             gBattleParams->unk214[i] = from[i];

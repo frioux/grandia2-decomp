@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -13,15 +14,15 @@ typedef struct {
     s32 type;
 } S232BD8;
 
-extern s32 *D_0023A3D4;
+extern s32 *gFieldWorkBuffer;
 typedef union {
     s32 i;
     f32 f;
 } S232BD8Color;
 
-void func_00232BD8(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
+void DbgDrawLine(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
     S232BD8 prim;
-    s32 *colors = D_0023A3D4;
+    s32 *colors = gFieldWorkBuffer;
     S232BD8Vec *verts = (S232BD8Vec *)(colors + 0x10);
 
     prim.colors = colors;
@@ -36,5 +37,5 @@ void func_00232BD8(S232BD8Vec *a, S232BD8Vec *b, s32 color) {
     verts[1].z = b->z;
     ((S232BD8Color *) colors)[1].i = color;
     prim.type = 2;
-    (*(void (**)(S232BD8 *, s32, s32))0x1005D8)(&prim, 1, 0);
+    (*(void (**)(S232BD8 *, s32, s32))njDrawLine3DSlot)(&prim, 1, 0);
 }

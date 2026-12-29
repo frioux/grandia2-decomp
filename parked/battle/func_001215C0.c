@@ -35,7 +35,7 @@ typedef struct  {
     f32 step;
 } Dim001215C0;
 extern View001215C0 D_001655E8;
-extern Light001215C0 D_00164B50;
+extern Light001215C0 btlLight;
 extern f32 D_0016D750[];
 extern f32 D_00164E58[];
 extern Dim001215C0 D_0016D720;
@@ -43,7 +43,7 @@ extern s32 D_0016D74C;
 
 void func_001215C0(void) {
     View001215C0 *view = &D_001655E8;
-    Light001215C0 *light = &D_00164B50;
+    Light001215C0 *light = &btlLight;
     s32 i;
     light->unk4 = 0;
     light->unk8 = view->unk0[4];
@@ -76,8 +76,8 @@ void func_001215C0(void) {
     D_0016D74C = 0;
     D_00164E58[0] = 1.0f;
     D_00164E58[14] = 0.01f;
-    D_00164E58[6] = (-D_00164B50.direction[2]) / D_00164B50.direction[1];
-    D_00164E58[4] = (-D_00164B50.direction[0]) / D_00164B50.direction[1];
+    D_00164E58[6] = (-btlLight.direction[2]) / btlLight.direction[1];
+    D_00164E58[4] = (-btlLight.direction[0]) / btlLight.direction[1];
     D_00164E58[8] = 0.0f;
     D_00164E58[12] = 0.01f;
     D_00164E58[1] = 0.0f;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -42,14 +43,14 @@ extern s32 D_002471AC;
 extern Item *D_002471B0;
 
 s32 func_001F4120(Item *, s32);
-s32 func_002074E8(void);
-Chr *func_001CEE38(s32);
-Item *func_001F3BD0(s16);
-void func_001F4318(Vec4 *, f32 *, u8 *);
-f32 func_00214760(Vec4 *, Vec4 *);
+s32 MsgBlocksPlay(void);
+Chr *PartyMemberGet(s32);
+Item *FldTreasureGet(s16);
+void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
+f32 VuVecDot(Vec4 *, Vec4 *);
 void SaveCountAdd(s32);
-void func_00195828(s16, s16, s16);
-void func_001925E8(s32);
+void MsgItemChoice(s16, s16, s16);
+void SaveWordAdd(s32);
 void MsgShowNumber(s32);
 void MsgRequest(s32, s32);
 void SaveFlagWrite(s32, s32);
@@ -87,13 +88,13 @@ void func_001F6620(void) {
     if (!(gFieldPad->pressed & 4)) {
         return;
     }
-    if (func_002074E8() == 1) {
+    if (MsgBlocksPlay() == 1) {
         return;
     }
     best = -1.0f;
-    leader = func_001CEE38(0);
+    leader = PartyMemberGet(0);
     found = 0;
-    for (i = 0; (item = func_001F3BD0(i)) != 0; i++) {
+    for (i = 0; (item = FldTreasureGet(i)) != 0; i++) {
         Vec4 d;
         f32 radius, dist;
 
@@ -106,13 +107,13 @@ void func_001F6620(void) {
         radius = item->radius;
         reach = 40.0f;
         reach = 40.0f;
-        func_001F4318(&d, leader->model->pos, item->model + 8);
+        VecSubDirMoveCmd(&d, leader->model->pos, item->model + 8);
         d.w = 0.0f;
         if (90.0f < __builtin_fabsf(d.y + 60.0f)) {
             continue;
         }
         d.y = 0.0f;
-        dist = (*(f32 (**)(f32))0x101994)(func_00214760(&d, &d));
+        dist = sqrtf(VuVecDot(&d, &d));
         if (dist < radius + reach) {
             if (best < 0.0f) {
                 best = dist;
@@ -138,12 +139,12 @@ void func_001F6620(void) {
                 if (found->third != 0) {
                     SaveCountAdd(found->third);
                 }
-                func_00195828(found->what, found->second, found->third);
+                MsgItemChoice(found->what, found->second, found->third);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;
                 break;
             case 1:
-                func_001925E8(found->what);
+                SaveWordAdd(found->what);
                 MsgShowNumber(found->what);
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;

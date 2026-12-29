@@ -1,28 +1,27 @@
 #include "common.h"
 #include "field_text.h"
 
-extern s32 *D_00237398;
-extern s32 D_002397D8;
-extern s32 D_002397E0;
+extern s32 *gMenuEntryLists;
+extern s32 gMenuTextTexList;
+extern s32 gMenuHeadingTexList;
 extern u8 gFieldMenuOpen;
-extern u8 *D_0023A368;
+extern u8 *mapModelTable;
 
-void func_001A4190(s32 arg0, s32 arg1);
-void func_001A00D8(TextRender *render, s32 length);
+void MenuDrawItemDescription(s32 arg0, s32 arg1);
 
-void func_001A4220(s32 bank, s32 index) {
-    func_001A4190(D_00237398[bank * 256 + index], 0);
+void MenuDrawListedItemDescription(s32 bank, s32 index) {
+    MenuDrawItemDescription(gMenuEntryLists[bank * 256 + index], 0);
 }
 
-void func_001A4248(s32 row, s32 page) {
+void MenuDrawItemHelp(s32 row, s32 page) {
     TextRender r;
-    u8 *entry = D_0023A368;
+    u8 *entry = mapModelTable;
 
     entry += row * 0x50;
     if (gFieldMenuOpen != 0 && page == 0) {
-        r.texture = &D_002397E0;
+        r.texture = &gMenuHeadingTexList;
     } else {
-        r.texture = &D_002397D8;
+        r.texture = &gMenuTextTexList;
     }
     r.page = page;
     r.width = 0x1E0;
@@ -31,5 +30,5 @@ void func_001A4248(s32 row, s32 page) {
     r.y = 0;
     r.stride = 0x200;
     r.text = entry + 0x12;
-    func_001A00D8(&r, 0x28);
+    TextRenderProportionalString(&r, 0x28);
 }

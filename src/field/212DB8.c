@@ -1,13 +1,13 @@
 #include "common.h"
+#include "field_camera.h"
 
-extern u8 D_00239DB8[];
 extern s32 D_00249368;
 
-u8 *func_00212DB8(void) {
-    return D_00239DB8;
+FieldCamera *CamGet(void) {
+    return &camField;
 }
 
-void func_00212DC8(s32 arg0, s32 arg1) {
+void CamLockSet(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         D_00249368 |= 1 << arg0;
         return;

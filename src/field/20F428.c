@@ -6,7 +6,7 @@ typedef struct {
     s32 angle[3];
 } Turned;
 
-void func_0020F428(Turned *object, f32 *degrees) {
+void ObjSetRotationVecCam(Turned *object, f32 *degrees) {
     object->angle[0] = degrees[0] * 65536.0 / 360.0;
     object->angle[1] = degrees[1] * 65536.0 / 360.0;
     object->angle[2] = degrees[2] * 65536.0 / 360.0;

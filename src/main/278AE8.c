@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sce_mc.h"
 
 struct MovTimeStamp;
 struct ViBuf;
@@ -36,14 +37,6 @@ typedef struct ViBuf {
     s32 wtTs;
 } ViBuf;
 
-typedef struct SemaParam {
-    s32 currentCount;
-    s32 maxCount;
-    s32 initCount;
-    s32 numWaitThreads;
-    u32 attr;
-    u32 option;
-} SemaParam;
 s32 CreateSema(SemaParam *);
 s32 viBufCreate(ViBuf *p, u32 base, u32 tags, s32 n, MovTimeStamp *items, s32 nitems) {
     SemaParam sema;

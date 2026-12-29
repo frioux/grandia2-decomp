@@ -1,14 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001005C4[];
-extern u8 D_00100A44[];
-extern u8 D_00100AA4[];
-extern u8 D_0010806C[];
-extern u8 D_00108114[];
-extern u8 D_00108140[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern s32 func_01082018(s32);
 
 void func_01081750(s32 a0) {
@@ -40,21 +35,21 @@ void func_01081750(s32 a0) {
     M(f32, v8, 0x50) = M(f32, v8, 0x34);
     switch (*(s32 *)v8) {
     case 1:
-        vC = (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)a0, 21);
+        vC = UnitPartPosition(*(s32 *)a0, 21);
         M(f32, v8, 0x10) = *(f32 *)vC;
         M(f32, v8, 0x14) = (M(f32, vC, 0x4) + 2e+01f);
         M(f32, v8, 0x18) = M(f32, vC, 0x8);
         break;
     case 2:
-        vC = (*(s32 (**)(s32, s32))D_00108114)(M(s32, a0, 0x58), 1);
+        vC = UnitPartPosition(M(s32, a0, 0x58), 1);
         M(f32, v8, 0x1c) = (*(f32 *)vC - M(f32, v8, 0x10));
         M(f32, v8, 0x20) = (M(f32, vC, 0x4) - M(f32, v8, 0x14));
         M(f32, v8, 0x24) = (M(f32, vC, 0x8) - M(f32, v8, 0x18));
-        (*(s32 (**)(s32))D_00100AA4)((v8 + 28));
+        njUnitVector((v8 + 28));
         M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) * 15.0f);
         M(f32, v8, 0x20) = (M(f32, v8, 0x20) * 15.0f);
         M(f32, v8, 0x24) = (M(f32, v8, 0x24) * 15.0f);
-        M(f32, v8, 0x28) = ((*(f32 (**)(s32, s32))D_001005C4)(vC, (v8 + 16)) - M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]), 0x70));
+        M(f32, v8, 0x28) = (njDistanceP2P(vC, (v8 + 16)) - M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]), 0x70));
         M(f32, v8, 0x2c) = M(f32, v8, 0x28);
         if (2e+02f < M(f32, v8, 0x28)) {
             M(f32, v8, 0x30) = 2e+02f;
@@ -69,10 +64,10 @@ void func_01081750(s32 a0) {
         M(f32, v8, 0x2c) = (M(f32, v8, 0x2c) - 15.0f);
         M(s32, v8, 0x3c) = ((M(s32, v8, 0x3c)) + 0x1700);
         if (M(f32, v8, 0x2c) <= 0.0f) {
-            (*(s32 (**)(s32, s32))D_00108140)(0x3a8, (v8 + 16));
-            (*(s32 (**)(s32, s32))D_00108140)(0x3a9, (v8 + 16));
+            SePlayHeld(0x3a8, (v8 + 16));
+            SePlayHeld(0x3a9, (v8 + 16));
             M(f32, v8, 0x2c) = M(f32, v8, 0x28) = 0.0f;
-            (*(s32 (**)(s32, s32))D_0010806C)(a0, 0);
+            func_0011DEB0(a0, 0);
             func_01082018(a0);
             M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) * -0.5f);
             M(f32, v8, 0x20) = 8.0f;
@@ -80,7 +75,7 @@ void func_01081750(s32 a0) {
             *(s32 *)v8 = 4;
         }
         if (0.0f < M(f32, v8, 0x28)) {
-            M(f32, v8, 0x34) = ((*(f32 (**)(s32))D_00100A44)(((s32)((M(f32, v8, 0x2c) / M(f32, v8, 0x28)) * 32768.0f))) * M(f32, v8, 0x30));
+            M(f32, v8, 0x34) = (njSin(((s32)((M(f32, v8, 0x2c) / M(f32, v8, 0x28)) * 32768.0f))) * M(f32, v8, 0x30));
         } else {
             M(s32, v8, 0x34) = 0;
         }

@@ -1,13 +1,15 @@
 #include "common.h"
+#include "field_obj.h"
+#include "ninja.h"
 
-void func_00189FE8(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 0xC);
-    *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0x10);
-    *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x14);
+void ObjGetPositionD(FieldObj2 *o, NJS_VECTOR *pos) {
+    pos->x = o->pos[0];
+    pos->y = o->pos[1];
+    pos->z = o->pos[2];
 }
 
-void func_0018A008(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 0xC);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 0x10);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0x14);
+void ObjGetPositionXYZD(FieldObj2 *o, f32 *x, f32 *y, f32 *z) {
+    *x = o->pos[0];
+    *y = o->pos[1];
+    *z = o->pos[2];
 }

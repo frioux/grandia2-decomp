@@ -3,7 +3,7 @@
 extern u16 *D_00236E70;
 extern s32 D_00236E88;
 
-void func_0019EA08(u16 *out, u16 *in) {
+void FontCodeFromSjis(u16 *out, u16 *in) {
     s32 i;
 
     *out = 0xF030;

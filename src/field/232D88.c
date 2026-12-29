@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -13,11 +14,11 @@ typedef struct {
     s32 type;
 } S232BD8;
 
-extern u8 *D_0023A3D4;
-extern void func_002147A0(s32, f32 *, f32 *);
+extern u8 *gFieldWorkBuffer;
+extern void MtxSinCos(s32, f32 *, f32 *);
 typedef union { s32 i; f32 f; } S32Alias;
 
-void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
+void DbgDrawCylinder(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     S232BD8 prim;
     S232BD8 spare;
     S232BD8Vec *top;
@@ -29,7 +30,7 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     s32 i;
     s32 angle;
 
-    colors = (s32 *)D_0023A3D4;
+    colors = (s32 *)gFieldWorkBuffer;
     ring = (S232BD8Vec *)((u8 *)colors + 0x80);
     top = (S232BD8Vec *)((u8 *)colors + 0xF8);
     side = (S232BD8Vec *)((u8 *)colors + 0x170);
@@ -38,7 +39,7 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
     prim.unk8 = 0;
     angle = 0;
     for (i = 0; i < 9; i++) {
-        func_002147A0(angle, &s, &c);
+        MtxSinCos(angle, &s, &c);
         angle += 0x2000;
         ring[i].x = center->x + c * radius;
         ring[i].y = center->y;
@@ -56,11 +57,11 @@ void func_00232D88(S232BD8Vec *center, s32 color, f32 radius, f32 height) {
         side[i * 2 + 1].z = top[i].z;
     }
     prim.type = 9;
-    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) 0x1005D8)(&prim, 8, 2);
+    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 8, 2);
     prim.verts = top;
     spare.type = 9;
-    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) 0x1005D8)(&prim, 8, 2);
+    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 8, 2);
     prim.verts = side;
     spare.type = 0x10;
-    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) 0x1005D8)(&prim, 8, 0);
+    ((void (*)(S232BD8 *, s32, s32)) *(s32 *) njDrawLine3DSlot)(&prim, 8, 0);
 }

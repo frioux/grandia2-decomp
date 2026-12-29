@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 u8 func_0021CB88(u8 *p) {
     return *(u8 *)(p + 0x0);
@@ -23,28 +24,28 @@ s32 *func_0021CBA0(u16 *arg0, s16 arg1) {
     }
 }
 
-extern void func_0021C500(f32 *, f32 *, f32 *);
-extern void func_0021C540(f32 *, f32 *, f32 *);
-extern void func_0021C5C0(f32, f32 *);
-extern void func_0021C5F0(f32 *, f32 *);
-extern f32 func_0021C6F8(f32 *, f32 *);
+extern void VecAddClip(f32 *, f32 *, f32 *);
+extern void VecSubClip(f32 *, f32 *, f32 *);
+extern void VecScale3Clip(f32, f32 *);
+extern void VecCopyClip(f32 *, f32 *);
+extern f32 VecDotClip(f32 *, f32 *);
 
 void func_0021CBD8(f32 *center, f32 *radius, f32 *other, f32 size) {
     f32 diff[4];
     f32 len;
     f32 r;
-    float new_var;
+    float new_var; /* matching quirk */
     f32 sum;
     r = *radius;
     if (size == 0.0f) {
         return;
     }
-    func_0021C540(diff, center, other);
-    len = (*((f32 (**)(f32)) 0x101994))(func_0021C6F8(diff, diff));
+    VecSubClip(diff, center, other);
+    len = sqrtf(VecDotClip(diff, diff));
     sum = len + r;
     if ((sum < size) || ((len + size) < r)) {
         if (sum < size) {
-            func_0021C5F0(center, other);
+            VecCopyClip(center, other);
             *radius = size;
         }
         return;
@@ -53,8 +54,8 @@ void func_0021CBD8(f32 *center, f32 *radius, f32 *other, f32 size) {
     *radius = sum;
     if (__builtin_fabsf(len) > 0.001f) {
         new_var = (sum - size) / len;
-  do { } while (0);
-        func_0021C5C0(new_var, diff);
-        func_0021C500(center, other, diff);
+  do { } while (0); /* matching quirk */
+        VecScale3Clip(new_var, diff);
+        VecAddClip(center, other, diff);
     }
 }

@@ -19,8 +19,8 @@ union double_union {
     u32 i[2];
 };
 extern const double D_00400FB0[];
-extern const double D_00401078[];
-extern const double D_004010A0[];
+extern const double __mprec_bigtens[];
+extern const double __mprec_tinytens[];
 extern const double __infinity;
 double dpdiv(double, double);
 _Bigint *Balloc(struct _reent *, s32);
@@ -196,9 +196,9 @@ dig_done:
             if ((e1 >>= 4)) {
                 for (j = 0; e1 > 1; j++, e1 >>= 1)
                     if (e1 & 1)
-                        rv.d *= D_00401078[j];
+                        rv.d *= __mprec_bigtens[j];
                 (rv .i[1]) -= 53 * 0x100000;
-                rv.d *= D_00401078[j];
+                rv.d *= __mprec_bigtens[j];
                 if ((z = (rv .i[1]) & 0x7ff00000) > 0x100000 * (1024 + 1023 - 53))
                     goto ovfl;
                 if (z > 0x100000 * (1024 + 1023 - 1 - 53)) {
@@ -218,12 +218,12 @@ dig_done:
                 goto undfl;
             for (j = 0; e1 > 1; j++, e1 >>= 1)
                 if (e1 & 1)
-                    rv.d *= D_004010A0[j];
+                    rv.d *= __mprec_tinytens[j];
             rv0.d = rv.d;
-            rv.d *= D_004010A0[j];
+            rv.d *= __mprec_tinytens[j];
             if (!rv.d) {
                 rv.d = 2. * rv0.d;
-                rv.d *= D_004010A0[j];
+                rv.d *= __mprec_tinytens[j];
                 if (!rv.d) {
                 undfl:
                     rv.d = 0.;

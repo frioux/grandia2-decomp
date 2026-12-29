@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_0017DCF0();
+extern s32 FldIntToDigits();
 extern s32 func_0017DD98();
 extern void func_00181A08(f32 *, s32, f32, u32);
 
@@ -13,7 +13,7 @@ void func_00180BE0(s32 value, f32 *pos, s32 kind, u8 width, f32 z) {
 
     switch (kind) {
     case 0:
-        n = func_0017DCF0(value, p, width);
+        n = FldIntToDigits(value, p, width);
         break;
     case 1:
     case 2:

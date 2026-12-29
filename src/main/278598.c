@@ -1,14 +1,14 @@
 #include "common.h"
 /* G: 8 */
 
-extern s32 func_00278470();
-extern s32 func_00288360(s32);
+extern s32 videoDecInputCount();
+extern s32 sceMpegIsRefBuffEmpty(s32);
 
-s32 func_00278598(s32 arg0) {
+s32 videoDecIsFlushed(s32 arg0) {
     s32 result = 0;
 
-    if (func_00278470(arg0) == 0) {
-        result = func_00288360(arg0) != 0;
+    if (videoDecInputCount(arg0) == 0) {
+        result = sceMpegIsRefBuffEmpty(arg0) != 0;
     }
     return result;
 }
@@ -22,7 +22,7 @@ typedef struct  {
     s32 unk0[4];
     volatile s32 count;
 } Q;
-extern Q D_003F3680;
+extern Q movVoBuf;
 extern s32 viBufReset(u8 *);
 extern s32 voBufReset(Q *);
 extern s32 decBs0(void *);
@@ -31,15 +31,15 @@ extern s32 videoDecSetState(S *, s32);
 
 void videoDecMain(S *s) {
     viBufReset(((u8 *) s) + 0x48);
-    voBufReset(&D_003F3680);
+    voBufReset(&movVoBuf);
     decBs0(s);
-    while ((D_003F3680.count != 0) && (s->unkA8 != 1)) {
+    while ((movVoBuf.count != 0) && (s->unkA8 != 1)) {
         switchThread();
     }
     videoDecSetState(s, 3);
 }
 
-extern s32 D_00401898;
+extern s32 movDispDirty;
 extern s32 videoDecGetState(void *);
 extern s32 sceMpegGetPicture(void *, u8 *, s32);
 extern s32 sceMpegIsEnd(void *);
@@ -65,16 +65,16 @@ s32 decBs0(void *arg) {
             ret = -1;
             break;
         }
-        while ((v = voBufGetData((u8 *)&D_003F3680)) == 0) {
+        while ((v = voBufGetData((u8 *)&movVoBuf)) == 0) {
             switchThread();
         }
         if (sceMpegGetPicture(mp, v, 0x230) < 0) {
             movErrMessage(STR_003FE918);
         }
-        if (mp->frameCount == 0 || D_00401898 != 0) {
-            D_00401898 = 0;
+        if (mp->frameCount == 0 || movDispDirty != 0) {
+            movDispDirty = 0;
         }
-        voBufIncCount((u8 *)&D_003F3680);
+        voBufIncCount((u8 *)&movVoBuf);
         switchThread();
     }
     sceMpegReset(mp);

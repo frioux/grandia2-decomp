@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_msg.h"
+#include "slots.h"
 
 void MsgPortraitsInit(void) {
     s32 i;
@@ -14,7 +15,7 @@ void MsgPortraitsInit(void) {
 }
 
 extern u8 *D_0023A398;
-extern u8 D_002397B8[];
+extern u8 msgFaceTexList[];
 
 typedef struct {
     s32 word[7];
@@ -24,7 +25,7 @@ extern Words28 D_0023FBC8;
 
 /* Loads picture `index` of the chunked block at D_0023A398 (chunk: tag, size,
  * data) after its first chunk. */
-void func_001926C8(s32 arg0, s32 index) {
+void MsgPortraitUpload(s32 arg0, s32 index) {
     Words28 unused = D_0023FBC8;
     u8 *chunk = D_0023A398;
     s32 i;
@@ -36,6 +37,6 @@ void func_001926C8(s32 arg0, s32 index) {
         chunk += *(s32 *)chunk + 4;
     }
     chunk += 0x10;
-    (*(s32 (**)(u8 *))0x100A14)(D_002397B8);
-    (*(s32 (**)(s32, u8 *, s32, s32))0x1008C8)(arg0, chunk, 0x40800000, 0);
+    (*(s32 (**)(u8 *))njSetTextureSlot)(msgFaceTexList);
+    (*(s32 (**)(s32, u8 *, s32, s32))njReLoadTextureNumSlot)(arg0, chunk, 0x40800000, 0);
 }

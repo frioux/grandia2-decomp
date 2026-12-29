@@ -36,15 +36,15 @@ typedef struct {
     Change change;
 } Command;
 
-extern Camera *func_0021A488(s16);
-extern void func_001F1F00(Command *, Vec *);
-extern void func_001F36E0(Vec *, Vec *);
-extern void func_001F3990(Vec *, Vec *);
+extern Camera *FldPointLightGet(s16);
+extern void OccInterpVec(Command *, Vec *);
+extern void OccRotToVecStub(Vec *, Vec *);
+extern void OccVecToRotStub(Vec *, Vec *);
 
 /* Moves or places part of a camera, as a script command says. */
-void func_001F00A0(Command *command) {
+void OccLightUpdate(Command *command) {
     Change *change = &command->change;
-    Camera *camera = func_0021A488(change->unk4);
+    Camera *camera = FldPointLightGet(change->unk4);
     Vec value;
     Vec angles;
     Vec polar;
@@ -78,10 +78,10 @@ void func_001F00A0(Command *command) {
             angles.x = -camera->angles.x;
             angles.y = -camera->angles.y;
             angles.z = -camera->angles.z;
-            func_001F36E0(&angles, &polar);
+            OccRotToVecStub(&angles, &polar);
             polar.x += value.x;
             polar.y += value.y;
-            func_001F3990(&polar, &angles);
+            OccVecToRotStub(&polar, &angles);
             camera->angles.x = angles.x;
             camera->angles.y = angles.y;
             camera->angles.z = angles.z;
@@ -89,7 +89,7 @@ void func_001F00A0(Command *command) {
         }
         break;
     case 1 ... 4:
-        func_001F1F00(command, &value);
+        OccInterpVec(command, &value);
         switch (command->change.kind) {
         case 0:
             camera->position.x = value.x;
@@ -105,7 +105,7 @@ void func_001F00A0(Command *command) {
             camera->unk3C.y = value.y;
             break;
         case 3:
-            func_001F3990(&value, &angles);
+            OccVecToRotStub(&value, &angles);
             camera->angles.x = angles.x;
             camera->angles.y = angles.y;
             camera->angles.z = angles.z;

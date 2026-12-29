@@ -13,12 +13,12 @@ typedef struct {
     u8 unk8[0x28];
 } Unk16F950;
 
-extern Unk16F950 D_0016F950[32];
-extern Unk1702E0 *D_001702E0[12];
-extern Unk1702E0 *D_00170310[12];
+extern Unk16F950 btlHudDamageNums[32];
+extern Unk1702E0 *btlHudStatusIcons[12];
+extern Unk1702E0 *btlHudStatChanges[12];
 
 void func_00138F68(void) {
-    Unk16F950 *e = D_0016F950;
+    Unk16F950 *e = btlHudDamageNums;
     s32 i;
 
     for (i = 31; i >= 0; i--, e++) {
@@ -27,11 +27,11 @@ void func_00138F68(void) {
         }
     }
     for (i = 0; i < 12; i++) {
-        if (D_001702E0[i] != 0 && D_001702E0[i]->timer < 0) {
-            D_001702E0[i]->timer = 0;
+        if (btlHudStatusIcons[i] != 0 && btlHudStatusIcons[i]->timer < 0) {
+            btlHudStatusIcons[i]->timer = 0;
         }
-        if (D_00170310[i] != 0 && D_00170310[i]->timer < 0) {
-            D_00170310[i]->timer = 0;
+        if (btlHudStatChanges[i] != 0 && btlHudStatChanges[i]->timer < 0) {
+            btlHudStatChanges[i]->timer = 0;
         }
     }
 }

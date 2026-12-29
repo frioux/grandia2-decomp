@@ -45,7 +45,7 @@ typedef struct {
     Loaded loaded[1];
 } Party;
 
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern u8 *D_00161878;
 extern Party *D_00161804;
 extern s32 D_001656E0;
@@ -147,7 +147,7 @@ void func_00146338(Fighter *fighter) {
     fighter->anims[2] = anims[2];
     fighter->anims[3] = anims[3];
     fighter->anims[4] = anims[4];
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         kind = fighter->kind;
         if (kind < 100) {
             if (!ArchiveRead(5, kind + 0x153, D_00161878)) {

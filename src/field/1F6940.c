@@ -1,42 +1,24 @@
 #include "common.h"
+#include "field_movecmd.h"
 
-typedef struct Character {
-    s16 id;
-    s8 group;
-    s8 member;
-    s8 state;
-    u8 pad5[0x1F];
-    struct Character *next;
-} Character;
+extern FldMoveCmdPool *fldMoveCmdPool;
+extern u16 fldMoveCmdNextId;
 
-typedef struct {
-    s32 used;
-    Character character;
-} CharacterSlot;
-
-typedef struct {
-    s32 capacity;
-    CharacterSlot slots[1];
-} CharacterPool;
-
-extern CharacterPool *D_002471C0;
-extern u16 D_0023935C;
-
-/* takes a free slot of the pool and gives the character the next id */
-Character *func_001F6940(void) {
+/* Takes a free slot of the pool and gives the command the next id. */
+FldMoveCmd *FldMoveCmdAlloc(void) {
     s32 i;
 
-    for (i = 0; i < D_002471C0->capacity; i++) {
-        CharacterSlot *slot = &D_002471C0->slots[i];
+    for (i = 0; i < fldMoveCmdPool->count; i++) {
+        FldMoveCmdSlot *slot = &fldMoveCmdPool->slots[i];
 
         if (slot->used == 0) {
-            Character *character;
+            FldMoveCmd *cmd;
 
-            slot->character.next = NULL;
+            slot->cmd.next = NULL;
             slot->used = 1;
-            character = &slot->character;
-            character->id = D_0023935C++;
-            return &slot->character;
+            cmd = &slot->cmd;
+            cmd->id = fldMoveCmdNextId++;
+            return &slot->cmd;
         }
     }
     return NULL;

@@ -1,15 +1,15 @@
 #include "common.h"
 
-extern u16 D_00236CC0;
-extern u16 *D_002378B4;
+extern u16 gMsgState;
+extern u16 *evtMsgTileGrid;
 extern s8 D_00237408[];
-extern s8 D_00237430[];
-extern s8 D_00237458[];
-extern s8 D_002378A0[];
+extern s8 evtMsgTilePieceTable[];
+extern s8 evtMsgTileMergeTable[];
+extern s8 evtMsgTileJunctionTable[];
 
-void func_001B82E8(s32 x, s32 y, u16 kind);
+void EvtMsgTilePut(s32 x, s32 y, u16 kind);
 
-void func_001B8228(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void EvtMsgTileLine(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_a0;
     s32 var_a1;
     s32 var_s0;
@@ -20,7 +20,7 @@ void func_001B8228(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             do {
                 var_a1 = var_s0;
                 var_s0 += 1;
-                func_001B82E8(arg0, var_a1, 0x11);
+                EvtMsgTilePut(arg0, var_a1, 0x11);
             }
             while (arg3 >= var_s0);
             var_a1 = var_s0;
@@ -31,7 +31,7 @@ void func_001B8228(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             var_a0 = var_s0_2;
             do {
                 var_s0_2 += 1;
-                func_001B82E8(var_a0, arg1, 0x12);
+                EvtMsgTilePut(var_a0, arg1, 0x12);
                 var_a0 = var_s0_2;
             }
             while (arg2 >= var_s0_2);
@@ -41,23 +41,23 @@ void func_001B8228(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* Writes one cell of the 40 wide tile map and reshapes it and its four
    neighbours to join up. */
-void func_001B82E8(s32 x, s32 y, u16 kind) {
+void EvtMsgTilePut(s32 x, s32 y, u16 kind) {
     u16 c, s0, up, down, left, right, m;
     u16 w;
     s32 hi;
 
-    hi = ((D_00236CC0 & 0xF000) == 0xE000) ? 0x40 : 0;
-    c = D_002378B4[y * 40 + x];
+    hi = ((gMsgState & 0xF000) == 0xE000) ? 0x40 : 0;
+    c = evtMsgTileGrid[y * 40 + x];
     if (c >= 0x21) c = 0x21;
     c = D_00237408[c];
     if (c == 0) {
         s0 = kind;
     } else {
-        up = D_002378B4[y * 40 + x - 40];
-        down = D_002378B4[y * 40 + x + 40];
-        left = D_002378B4[y * 40 + x - 1];
-        right = D_002378B4[y * 40 + x + 1];
-        s0 = D_00237458[c + kind * 33];
+        up = evtMsgTileGrid[y * 40 + x - 40];
+        down = evtMsgTileGrid[y * 40 + x + 40];
+        left = evtMsgTileGrid[y * 40 + x - 1];
+        right = evtMsgTileGrid[y * 40 + x + 1];
+        s0 = evtMsgTileMergeTable[c + kind * 33];
         if (up >= 0x21) up = 0x21;
         if (down >= 0x21) down = 0x21;
         if (left >= 0x21) left = 0x21;
@@ -73,7 +73,7 @@ void func_001B82E8(s32 x, s32 y, u16 kind) {
             if (down == 0x11) m |= 2;
             if (left == 0x12) m |= 4;
             if (right == 0x12) m |= 8;
-            s0 = D_002378A0[m];
+            s0 = evtMsgTileJunctionTable[m];
         }
         if (s0 == 0x12) {
             if (up == 0x11) s0 = 0x10;
@@ -117,31 +117,31 @@ void func_001B82E8(s32 x, s32 y, u16 kind) {
         if (s0 == 0xA) {
             if (right == 0x21) s0 = 0xD;
         }
-        up = D_00237430[up];
-        down = D_00237430[down];
-        left = D_00237430[left];
-        right = D_00237430[right];
+        up = evtMsgTilePieceTable[up];
+        down = evtMsgTilePieceTable[down];
+        left = evtMsgTilePieceTable[left];
+        right = evtMsgTilePieceTable[right];
         if (up == 0x21) up = 0x60;
         if (down == 0x21) down = 0x60;
         if (left == 0x21) left = 0x60;
         if (right == 0x21) right = 0x60;
-        D_002378B4[y * 40 + x - 40] = up;
-        D_002378B4[y * 40 + x + 40] = down;
-        D_002378B4[y * 40 + x - 1] = left;
-        D_002378B4[y * 40 + x + 1] = right;
+        evtMsgTileGrid[y * 40 + x - 40] = up;
+        evtMsgTileGrid[y * 40 + x + 40] = down;
+        evtMsgTileGrid[y * 40 + x - 1] = left;
+        evtMsgTileGrid[y * 40 + x + 1] = right;
     }
     if (s0 == 0x21) {
         s0 = 0x60;
     } else if (s0 == 0) {
         s0 = 0x60;
     } else {
-        s0 = D_00237430[s0];
+        s0 = evtMsgTilePieceTable[s0];
     }
-    w = D_00236CC0 & 0xF000;
+    w = gMsgState & 0xF000;
     if (w == 0xE000) {
-        up = D_002378B4[y * 40 + x - 40];
-        left = D_002378B4[y * 40 + x - 1];
-        if ((D_00236CC0 & 0xF000) == w && s0 != 0 && s0 != 0x60) {
+        up = evtMsgTileGrid[y * 40 + x - 40];
+        left = evtMsgTileGrid[y * 40 + x - 1];
+        if ((gMsgState & 0xF000) == w && s0 != 0 && s0 != 0x60) {
             up -= 0x40;
             left -= 0x40;
         }
@@ -154,14 +154,14 @@ void func_001B82E8(s32 x, s32 y, u16 kind) {
         } else if (s0 == 6) {
             if (left == 3) s0 = 0x14;
         } else if (s0 == 2) {
-            if (left == 5) D_002378B4[y * 40 + x - 1] = hi + 0x12;
+            if (left == 5) evtMsgTileGrid[y * 40 + x - 1] = hi + 0x12;
         } else if (s0 == 3) {
-            if (up == 7) D_002378B4[y * 40 + x - 40] = hi + 0x15;
+            if (up == 7) evtMsgTileGrid[y * 40 + x - 40] = hi + 0x15;
         } else if (s0 == 4) {
-            if (up == 8) D_002378B4[y * 40 + x - 40] = hi + 0x17;
-            if (left == 6) D_002378B4[y * 40 + x - 1] = hi + 0x16;
+            if (up == 8) evtMsgTileGrid[y * 40 + x - 40] = hi + 0x17;
+            if (left == 6) evtMsgTileGrid[y * 40 + x - 1] = hi + 0x16;
         }
         if (s0 != 0 && s0 != 0x60) s0 += hi;
     }
-    D_002378B4[y * 40 + x] = s0;
+    evtMsgTileGrid[y * 40 + x] = s0;
 }

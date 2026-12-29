@@ -9,8 +9,8 @@ extern char D_003FC218[];
 extern char D_003FC230[];
 extern char D_003FC248[];
 extern char D_003FC260[];
-extern s32 D_002E718C;
-extern s32 D_002E7190;
+extern s32 njBlendSrcMode;
+extern s32 njBlendDstMode;
 
 void njCnkSimpleMultiDrawShapeMotion(void) {
     scePrintf(D_003FC198);
@@ -44,10 +44,10 @@ void njCollisionCheckSS(void) {
     scePrintf(D_003FC260);
 }
 
-void func_00257D58(s32 arg0, s32 arg1) {
+void njColorBlendingMode(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
-        D_002E718C = arg1;
+        njBlendSrcMode = arg1;
         return;
     }
-    D_002E7190 = arg1;
+    njBlendDstMode = arg1;
 }

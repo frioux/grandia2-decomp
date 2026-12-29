@@ -1,11 +1,12 @@
 /* score 13653 - compiling draft, structure and types not yet matched */
 #include "common.h"
+#include "slots.h"
 
-extern s32 D_00239DB8;
-extern s32 *D_00239ED4;
-extern s32 *D_0023B184;
-extern s32 D_0023B188;
-extern s32 D_0023B18C;
+extern s32 camField;
+extern s32 *fldModelTable;
+extern s32 *gFldRainDrops;
+extern s32 gFldRainDropFlags;
+extern s32 gFldRainSplashes;
 extern f32 D_0023B194;
 typedef struct {
     f32 x;
@@ -18,7 +19,7 @@ extern s32 D_249768;
 extern s32 D_0023B190;
 extern s32 D_0023B198;
 extern s32 D_0023B19C;
-extern s32 D_0023B1A0;
+extern s32 gFldRainDropCount;
 extern f32 D_0023B1A8;
 extern f32 D_0023B1B0;
 extern f32 D_0023B1C4;
@@ -28,11 +29,11 @@ extern s32 D_0023B1D0;
 extern s32 D_0023B1F0;
 extern void * FieldHeapAlloc();
 extern void FieldHeapFree();
-extern u8 * func_00212DB8();
-extern void func_00223830();
-extern void func_002238F8();
-extern void func_00223958();
-extern void func_00223A28();
+extern u8 * CamGet();
+extern void FldRainDropSpawn();
+extern void FldRainDropKill();
+extern void FldRainSplashSpawn();
+extern void FldRainSplashKill();
 extern void func_00223D48();
 extern void func_00224140();
 
@@ -83,9 +84,9 @@ void func_00222998(void) {
     u8 *temp_v0_8;
     u8 *temp_v0_9;
 
-    if (D_0023B1A0 > 0) {
-        temp_v0 = func_00212DB8();
-        temp_f28 = (*(f32 *)((u8 *)(&D_00239DB8) + 0x48)) + D_0023B1A8;
+    if (gFldRainDropCount > 0) {
+        temp_v0 = CamGet();
+        temp_f28 = (*(f32 *)((u8 *)(&camField) + 0x48)) + D_0023B1A8;
         temp_f27 = *(f32 *)0x249768 - (*(f32 *)((u8 *)(temp_v0) + 0x44));
         temp_f26 = (*(f32 *)((u8 *)(&D_249768) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));
         temp_f25 = (*(f32 *)((u8 *)(&D_249768) + 8)) - (*(f32 *)((u8 *)(temp_v0) + 0x4C));
@@ -98,18 +99,18 @@ void func_00222998(void) {
             var_f24 = 0.0f;
             var_f23 = 0.0f;
         }
-        if ((*(f32 (**)())0x100A4C)(&D_249768, (var_f24 * var_f24) + (var_f22 * var_f22) + (var_f23 * var_f23)) > 300.0f) {
+        if ((*(f32 (**)())njSqrtSlot)(&D_249768, (var_f24 * var_f24) + (var_f22 * var_f22) + (var_f23 * var_f23)) > 300.0f) {
             var_f22 = 0.0f;
             var_f24 = 0.0f;
             var_f23 = 0.0f;
         }
         var_s1 = 0;
-        if (D_0023B1A0 > 0) {
-            temp_v0_2 = D_0023B188;
+        if (gFldRainDropCount > 0) {
+            temp_v0_2 = gFldRainDropFlags;
             do {
                 temp_s4 = var_s1 * 8;
                 if (*(u8 *)(temp_s4 + temp_v0_2) != 0) {
-                    temp_s3 = D_0023B184 + (var_s1 * 0x18);
+                    temp_s3 = gFldRainDrops + (var_s1 * 0x18);
                     temp_s2 = temp_s3 + 0xC;
                     (*(f32 *)((u8 *)(temp_s3) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_s3) + 0xC)) + (*(f32 *)((u8 *)(&D_0023B1B8) + 0)));
                     (*(f32 *)((u8 *)(temp_s2) + 4)) = (f32) ((*(f32 *)((u8 *)(temp_s2) + 4)) + (*(f32 *)((u8 *)(&D_0023B1B8) + 4)));
@@ -119,48 +120,48 @@ void func_00222998(void) {
                         (*(f32 *)((u8 *)(temp_s2) + 4)) = (f32) ((*(f32 *)((u8 *)(temp_s2) + 4)) - temp_f26);
                         (*(f32 *)((u8 *)(temp_s2) + 8)) = (f32) ((*(f32 *)((u8 *)(temp_s2) + 8)) - temp_f25);
                     }
-                    temp_f12 = (*(f32 *)((u8 *)(temp_s3) + 0xC)) - ((*(f32 *)((u8 *)(&D_00239DB8) + 4)) * 0.4f);
-                    temp_f0 = (*(f32 *)((u8 *)(temp_s2) + 4)) - ((*(f32 *)((u8 *)(&D_00239DB8) + 8)) * 0.8f);
-                    temp_f1 = (*(f32 *)((u8 *)(temp_s2) + 8)) - ((*(f32 *)((u8 *)(&D_00239DB8) + 0xC)) * 0.4f);
-                    temp_f0_2 = (*(f32 (**)(f32))0x100A4C)((temp_f12 * temp_f12) + (temp_f0 * temp_f0) + (temp_f1 * temp_f1));
-                    if (temp_f0_2 <= (*(f32 *)((u8 *)(&D_00239DB8) + 0x50))) {
-                        temp_f21 = 1.0f - (temp_f0_2 / (*(f32 *)((u8 *)(&D_00239DB8) + 0x50)));
-                        (*(f32 *)((u8 *)((temp_s4 + D_0023B188)) + 4)) = (f32) (temp_f21 + 1.0f);
+                    temp_f12 = (*(f32 *)((u8 *)(temp_s3) + 0xC)) - ((*(f32 *)((u8 *)(&camField) + 4)) * 0.4f);
+                    temp_f0 = (*(f32 *)((u8 *)(temp_s2) + 4)) - ((*(f32 *)((u8 *)(&camField) + 8)) * 0.8f);
+                    temp_f1 = (*(f32 *)((u8 *)(temp_s2) + 8)) - ((*(f32 *)((u8 *)(&camField) + 0xC)) * 0.4f);
+                    temp_f0_2 = njSqrt((temp_f12 * temp_f12) + (temp_f0 * temp_f0) + (temp_f1 * temp_f1));
+                    if (temp_f0_2 <= (*(f32 *)((u8 *)(&camField) + 0x50))) {
+                        temp_f21 = 1.0f - (temp_f0_2 / (*(f32 *)((u8 *)(&camField) + 0x50)));
+                        (*(f32 *)((u8 *)((temp_s4 + gFldRainDropFlags)) + 4)) = (f32) (temp_f21 + 1.0f);
                         var_f21 = (temp_f21 * 4.0f) + 1.0f;
                     } else {
-                        var_f21 = (*(f32 *)((u8 *)(&D_00239DB8) + 0x50)) / temp_f0_2;
-                        (*(f32 *)((u8 *)((temp_s4 + D_0023B188)) + 4)) = var_f21;
+                        var_f21 = (*(f32 *)((u8 *)(&camField) + 0x50)) / temp_f0_2;
+                        (*(f32 *)((u8 *)((temp_s4 + gFldRainDropFlags)) + 4)) = var_f21;
                     }
                     temp_f20 = D_0023B1C4;
-                    temp_f20_2 = temp_f20 / (*(f32 (**)(f32))0x100A4C)(D_0023B1B8.x * D_0023B1B8.x + D_0023B1B8.y * D_0023B1B8.y + D_0023B1B8.z * D_0023B1B8.z);
+                    temp_f20_2 = temp_f20 / njSqrt(D_0023B1B8.x * D_0023B1B8.x + D_0023B1B8.y * D_0023B1B8.y + D_0023B1B8.z * D_0023B1B8.z);
                     (*(f32 *)((u8 *)(temp_s3) + 0)) = (f32) (((*(f32 *)((u8 *)(temp_s3) + 0xC)) - ((*(f32 *)((u8 *)(&D_0023B1B8) + 0)) * temp_f20_2 * var_f21)) - (var_f24 * temp_f20_2 * var_f21));
                     temp_f1_2 = ((*(f32 *)((u8 *)(temp_s2) + 4)) - ((*(f32 *)((u8 *)(&D_0023B1B8) + 4)) * temp_f20_2 * var_f21)) - (var_f22 * temp_f20_2 * var_f21);
                     (*(f32 *)((u8 *)(temp_s3) + 4)) = temp_f1_2;
                     (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) (((*(f32 *)((u8 *)(temp_s2) + 8)) - ((*(f32 *)((u8 *)(&D_0023B1B8) + 8)) * temp_f20_2 * var_f21)) - (var_f23 * temp_f20_2 * var_f21));
                     if (temp_f1_2 < temp_f28) {
-                        func_002238F8(var_s1);
+                        FldRainDropKill(var_s1);
                     }
                 }
                 var_s1 += 1;
-            } while (var_s1 < D_0023B1A0);
+            } while (var_s1 < gFldRainDropCount);
         }
         temp_f12_2 = (*(f32 *)&D_0023B190) + D_0023B1B0;
         D_0023B190 = (*(s32 *)&temp_f12_2);
         if (temp_f12_2 >= 1.0f) {
-            temp_f0_3 = (*(f32 (**)())0x10193C)(temp_f12_2);
+            temp_f0_3 = (*(f32 (**)())floorfSlot)(temp_f12_2);
             var_s2 = (s32) temp_f0_3;
             D_0023B190 = ((s32) (((*(f32 *)&D_0023B190) - temp_f0_3)));
         } else {
             var_s2 = 0;
         }
         var_s1_2 = 0;
-        if ((D_0023B1A0 > 0) && (var_s2 > 0)) {
-            temp_v0_3 = D_0023B188;
+        if ((gFldRainDropCount > 0) && (var_s2 > 0)) {
+            temp_v0_3 = gFldRainDropFlags;
 loop_23:
-            temp_v0_4 = D_0023B1A0;
+            temp_v0_4 = gFldRainDropCount;
             if (*(u8 *)((var_s1_2 * 8) + temp_v0_3) == 0) {
                 var_s2 -= 1;
-                func_00223830(var_s1_2);
+                FldRainDropSpawn(var_s1_2);
             }
             var_s1_2 += 1;
             if ((var_s1_2 < temp_v0_4) && (var_s2 > 0)) {
@@ -174,7 +175,7 @@ loop_23:
         if (D_0023B1F0 != 0) {
             var_s1_3 = 0;
             if (D_0023B1C8 > 0) {
-                temp_v0_5 = D_0023B18C;
+                temp_v0_5 = gFldRainSplashes;
                 do {
                     temp_a1 = temp_v0_5 + (var_s1_3 * 0x10);
                     temp_v0_6 = D_0023B1C8;
@@ -186,7 +187,7 @@ loop_23:
                             temp_v1 = (*(u8 *)((u8 *)(temp_a1) + 1)) + 1;
                             (*(u8 *)((u8 *)(temp_a1) + 1)) = (u8) temp_v1;
                             if (temp_v1 >= 8) {
-                                func_00223A28(var_s1_3);
+                                FldRainSplashKill(var_s1_3);
                             }
                         }
                     }
@@ -196,7 +197,7 @@ loop_23:
             temp_f12_3 = D_0023B194 + D_0023B1CC;
             D_0023B194 = temp_f12_3;
             if (temp_f12_3 >= 1.0f) {
-                temp_f0_4 = (*(s32 (**)())0x10193C)(temp_f12_3);
+                temp_f0_4 = (*(s32 (**)())floorfSlot)(temp_f12_3);
                 var_s2_2 = (s32) temp_f0_4;
                 D_0023B194 -= temp_f0_4;
             } else {
@@ -210,8 +211,8 @@ loop_23:
                     D_0023B198 = 0;
                     var_s0 = 0;
                     D_0023B19C = 0;
-                    if (*D_00239ED4 > 0) {
-                        temp_a0 = D_00239ED4;
+                    if (*fldModelTable > 0) {
+                        temp_a0 = fldModelTable;
                         do {
                             temp_v0_9 = (*(void **)((u8 *)(&temp_a0[var_s0]) + 4));
                             if ((*(u16 *)((u8 *)(temp_v0_9) + 0x32)) & 1) {
@@ -223,12 +224,12 @@ loop_23:
                     var_s1_4 = 0;
                     func_00224140();
                     if ((D_0023B1C8 > 0) && (var_s2_2 > 0)) {
-                        temp_v0_10 = D_0023B18C;
+                        temp_v0_10 = gFldRainSplashes;
 loop_51:
                         temp_v0_11 = D_0023B1C8;
                         if (*(u8 *)((var_s1_4 * 0x10) + temp_v0_10) == 0) {
                             var_s2_2 -= 1;
-                            func_00223958(var_s1_4);
+                            FldRainSplashSpawn(var_s1_4);
                         }
                         var_s1_4 += 1;
                         if (var_s1_4 < temp_v0_11) {

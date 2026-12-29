@@ -1,14 +1,15 @@
 #include "common.h"
+#include "slots.h"
 
-extern s16 D_0023B1F8;
-extern u16 D_0023B1FA;
+extern s16 gFldLensFlareMask;
+extern u16 gFldLensFlareOn;
 
-void func_00224BC8(s16 value) {
-    D_0023B1F8 = value;
+void FldLensFlareSetMask(s16 value) {
+    gFldLensFlareMask = value;
 }
 
-void func_00224BD8(s32 arg0) {
-    D_0023B1FA = arg0 & 1;
+void FldLensFlareSetOn(s32 arg0) {
+    gFldLensFlareOn = arg0 & 1;
 }
 
 typedef struct {
@@ -24,7 +25,7 @@ extern f32 D_0023B208;
 extern f32 D_0023B20C;
 extern f32 D_0023B210[2];
 
-void func_00224BE8(S224BE8 *in) {
+void FldLensFlareSet(S224BE8 *in) {
     f32 c;
     f32 s;
     f32 zero;
@@ -35,7 +36,7 @@ void func_00224BE8(S224BE8 *in) {
     if (0.0f < in->z) {
         D_0023B204 = in->z;
     }
-    if (!(D_0023B1FA & 1)) {
+    if (!(gFldLensFlareOn & 1)) {
         if (0.0f < in->length) {
             D_0023B208 = in->length;
         } else {
@@ -48,8 +49,8 @@ void func_00224BE8(S224BE8 *in) {
             in->angle += 360.0f;
         }
         D_0023B20C = in->angle;
-        c = (*(f32 (**)(s32))0x100598)((s32)((-D_0023B20C * 65536.0) / 360.0));
-        s = (*(f32 (**)(s32))0x100A44)((s32)((-D_0023B20C * 65536.0) / 360.0));
+        c = njCos((s32)((-D_0023B20C * 65536.0) / 360.0));
+        s = njSin((s32)((-D_0023B20C * 65536.0) / 360.0));
         zero = 0.0f;
         D_0023B210[0] = D_0023B208 * c - s * zero;
         D_0023B210[1] = D_0023B208 * s + c * zero;

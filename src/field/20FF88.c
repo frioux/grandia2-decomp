@@ -1,33 +1,67 @@
 #include "common.h"
+#include "slots.h"
 
-void func_0020FF88(void *arg0, void *arg1) {
-    *(s32 *)((u8 *)(arg1) + 0) = (s32) *(s32 *)((u8 *)(arg0) + 0x18);
-    *(s32 *)((u8 *)(arg1) + 4) = (s32) *(s32 *)((u8 *)(arg0) + 0x1C);
-    *(s32 *)((u8 *)(arg1) + 8) = (s32) *(s32 *)((u8 *)(arg0) + 0x20);
+typedef struct {
+    u8 pad0[0x18];
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+} S20FF88_arg0;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} S20FF88_arg1;
+
+void ChrObjGetAngleCam(S20FF88_arg0 *arg0, S20FF88_arg1 *arg1) {
+    arg1->unk0 = arg0->unk18;
+    arg1->unk4 = arg0->unk1C;
+    arg1->unk8 = arg0->unk20;
 }
 
-void func_0020FFA8(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 0x24);
-    *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0x28);
-    *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x2C);
+typedef struct {
+    u8 pad0[0x24];
+    f32 unk24;
+    f32 unk28;
+    f32 unk2C;
+} S20FFA8_arg0;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+} S20FFA8_arg1;
+
+void ChrObjGetScaleCam(S20FFA8_arg0 *arg0, S20FFA8_arg1 *arg1) {
+    arg1->unk0 = arg0->unk24;
+    arg1->unk4 = arg0->unk28;
+    arg1->unk8 = arg0->unk2C;
 }
 
-void func_0020FFC8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 0x24);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 0x28);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0x2C);
+void ChrObjGetScaleXYZCam(S20FFA8_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+    *arg1 = arg0->unk24;
+    *arg2 = arg0->unk28;
+    *arg3 = arg0->unk2C;
 }
 
-void func_0020FFE8(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) (*(f32 *)((u8 *)(arg0) + 0xC) + *(f32 *)((u8 *)(arg1) + 0));
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) (*(f32 *)((u8 *)(arg0) + 0x10) + *(f32 *)((u8 *)(arg1) + 4));
-    *(f32 *)((u8 *)(arg0) + 0x14) = (f32) (*(f32 *)((u8 *)(arg0) + 0x14) + *(f32 *)((u8 *)(arg1) + 8));
+typedef struct {
+    u8 pad0[0xC];
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+} S20FFE8_arg0;
+
+void ChrObjTranslateCam(S20FFE8_arg0 *arg0, S20FFA8_arg1 *arg1) {
+    arg0->unkC = (f32) (arg0->unkC + arg1->unk0);
+    arg0->unk10 = (f32) (arg0->unk10 + arg1->unk4);
+    arg0->unk14 = (f32) (arg0->unk14 + arg1->unk8);
 }
 
-void func_00210020(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) (*(f32 *)((u8 *)(arg0) + 0xC) + fparg0);
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) (*(f32 *)((u8 *)(arg0) + 0x10) + fparg1);
-    *(f32 *)((u8 *)(arg0) + 0x14) = (f32) (*(f32 *)((u8 *)(arg0) + 0x14) + fparg2);
+void ChrObjTranslateXYZCam(S20FFE8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    arg0->unkC = (f32) (arg0->unkC + fparg0);
+    arg0->unk10 = (f32) (arg0->unk10 + fparg1);
+    arg0->unk14 = (f32) (arg0->unk14 + fparg2);
 }
 
 typedef struct {
@@ -49,22 +83,22 @@ typedef struct {
     s32 angle[3];
 } Object18;
 
-extern void func_00214738(s32);
-extern void func_002148A8(Vec4 *, Vec4 *);
+extern void MtxPushMatrix(s32);
+extern void MtxTransformFull(Vec4 *, Vec4 *);
 
 /* turns the object about a point, and gives it the same angles */
-void func_00210048(Object18 *object, Vec *center, f32 *degrees) {
+void ChrObjOrbitVecCam(Object18 *object, Vec *center, f32 *degrees) {
     Vec4 offset;
 
     offset.x = object->position.x - center->x;
     offset.y = object->position.y - center->y;
     offset.z = object->position.z - center->z;
     offset.w = 1.0f;
-    func_00214738(0);
-    (*(void (**)(s32)) 0x100A98)(0);
-    (*(void (**)(s32, s32, s32, s32)) 0x100920)(0, degrees[0] * 65536.0 / 360.0, degrees[1] * 65536.0 / 360.0,
+    MtxPushMatrix(0);
+    njUnitMatrix(0);
+    njRotateXYZ(0, degrees[0] * 65536.0 / 360.0, degrees[1] * 65536.0 / 360.0,
                                                degrees[2] * 65536.0 / 360.0);
-    func_002148A8(&offset, &offset);
+    MtxTransformFull(&offset, &offset);
     object->position.x = offset.x + center->x;
     object->position.y = offset.y + center->y;
     object->position.z = offset.z + center->z;

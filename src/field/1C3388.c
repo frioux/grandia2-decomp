@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern MovingWindow *D_0023848C;
+extern MovingWindow *gMovingWindows;
 extern MenuWindow D_00242628[];
 
 static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f32 y) {
@@ -12,8 +12,8 @@ static inline void SetWindow(MenuWindow *window, s32 width, s32 height, f32 x, f
 }
 
 /* finishes the windows' last slide, then starts one of the screen's slides */
-void func_001C3388(u32 preset) {
-    MovingWindow *panel = D_0023848C;
+void ShopWindowsPreset(u32 preset) {
+    MovingWindow *panel = gMovingWindows;
     s32 i;
 
     for (i = 0; i < 6; i++, panel++) {
@@ -23,7 +23,7 @@ void func_001C3388(u32 preset) {
             panel->frames--;
         }
     }
-    panel = D_0023848C;
+    panel = gMovingWindows;
     switch (preset) {
     case 0:
         for (i = 0; i < 6; i++, panel++) {

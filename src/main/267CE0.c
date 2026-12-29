@@ -22,48 +22,48 @@ typedef struct  {
     s32 pad[2];
     Vec pos;
 } Item;
-extern s32 D_002E7168;
-extern s32 D_002E7194;
-extern s32 D_002E7154;
-extern u32 D_002E6BD8;
-extern M *D_002E6BA0;
-extern s32 D_00845C68;
-extern s32 D_008459C8;
-extern s32 D_00855780;
-extern s32 D_008554F8;
-extern Item **D_00BB8AFC;
-extern void func_00256C70(M *, Vec *, Vec *);
+extern s32 njFogEnabled;
+extern s32 njCnkBlendMode;
+extern s32 njConstantMaterialPacked;
+extern u32 njControl3DFlags;
+extern M *njCurrentMatrix;
+extern s32 thCurrentScreenPacket;
+extern s32 thCnkDrawType;
+extern s32 thCurrentEasyLightPacket;
+extern s32 thCurrentLightPacket;
+extern Item **thCurrentModelCache;
+extern void njCalcPoint(M *, Vec *, Vec *);
 
-void func_00267CE0(P *p, s32 n) {
-    if (D_002E7168 != 0) {
+void thDrawEntrySetState(P *p, s32 n) {
+    if (njFogEnabled != 0) {
         p->flags |= 2;
     }
-    if (D_002E6BD8 & 0x10) {
+    if (njControl3DFlags & 0x10) {
         p->flags |= 0x10;
     }
-    if (D_002E6BD8 & 0x20) {
+    if (njControl3DFlags & 0x20) {
         p->flags |= 0x20;
     }
-    if (D_002E6BD8 & 0x8000) {
+    if (njControl3DFlags & 0x8000) {
         p->flags |= 0x40;
-        p->unk4C = D_002E7194;
+        p->unk4C = njCnkBlendMode;
     }
-    p->m = *D_002E6BA0;
-    p->unk44 = D_00845C68;
-    p->unk50 = D_008459C8;
-    p->unk48 = D_002E7154;
-    if ((D_008459C8 == 0x16) || (D_008459C8 == 0x1E)) {
-        p->unk54 = D_00855780;
+    p->m = *njCurrentMatrix;
+    p->unk44 = thCurrentScreenPacket;
+    p->unk50 = thCnkDrawType;
+    p->unk48 = njConstantMaterialPacked;
+    if ((thCnkDrawType == 0x16) || (thCnkDrawType == 0x1E)) {
+        p->unk54 = thCurrentEasyLightPacket;
         p->flags &= ~4;
     } else {
-        p->unk54 = D_008554F8;
+        p->unk54 = thCurrentLightPacket;
         p->flags |= 4;
     }
     if (n != 0) {
-        Item *it = *D_00BB8AFC;
+        Item *it = *thCurrentModelCache;
         p->pos.x = it->pos.x;
         p->pos.y = it->pos.y;
         p->pos.z = it->pos.z;
-        func_00256C70(0, &p->pos, &p->pos);
+        njCalcPoint(0, &p->pos, &p->pos);
     }
 }

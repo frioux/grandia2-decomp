@@ -23,8 +23,8 @@ typedef struct {
     /* 0x69 */ u8 unk69[3];
 } DebugMember; /* 0x6C */
 
-extern DebugMember *D_0023A360;
-extern s32 D_00246628[];
+extern DebugMember *gMembers;
+extern s32 gDebugMemberCursor[];
 
 /* 10 to the power of n: the step for the digit under the cursor. */
 static inline s32 Pow10(s32 n) {
@@ -36,9 +36,9 @@ static inline s32 Pow10(s32 n) {
     return p;
 }
 
-void func_00187920(void) {
+void DebugMemberStatsInput(void) {
     s8 widths[23] = STR_0023E4F0;
-    DebugMember *members = D_0023A360;
+    DebugMember *members = gMembers;
     DebugMember *member;
     s32 place;
     s32 digit;
@@ -46,47 +46,47 @@ void func_00187920(void) {
     s32 temp_new;
     member = members;
     if (gFieldPad->pressed & 4) {
-        D_00246628[0]++;
+        gDebugMemberCursor[0]++;
     }
     if (gFieldPad->pressed & 0x400) {
-        D_00246628[0]--;
+        gDebugMemberCursor[0]--;
     }
-    if (D_00246628[0] < 0) {
-        D_00246628[0] = 0;
+    if (gDebugMemberCursor[0] < 0) {
+        gDebugMemberCursor[0] = 0;
     }
-    if (((u32) D_00246628[0]) >= 0x17) {
-        D_00246628[0] = 0x16;
+    if (((u32) gDebugMemberCursor[0]) >= 0x17) {
+        gDebugMemberCursor[0] = 0x16;
     }
     if (gFieldPad->pressed & 0x80) {
-        D_00246628[1]++;
+        gDebugMemberCursor[1]++;
     }
     if (gFieldPad->pressed & 0x40) {
-        D_00246628[1]--;
+        gDebugMemberCursor[1]--;
     }
-    if (D_00246628[1] < 0) {
-        D_00246628[1] = 0;
+    if (gDebugMemberCursor[1] < 0) {
+        gDebugMemberCursor[1] = 0;
     }
-    if (D_00246628[1] >= widths[D_00246628[0]]) {
-        D_00246628[1] = widths[D_00246628[0]] - 1;
+    if (gDebugMemberCursor[1] >= widths[gDebugMemberCursor[0]]) {
+        gDebugMemberCursor[1] = widths[gDebugMemberCursor[0]] - 1;
     }
     if (gFieldPad->pressed & 0x20000) {
-        D_00246628[2]--;
+        gDebugMemberCursor[2]--;
     }
     if (gFieldPad->pressed & 0x10000) {
-        D_00246628[2]++;
+        gDebugMemberCursor[2]++;
     }
-    if (D_00246628[2] < 0) {
-        D_00246628[2] = 0xC;
+    if (gDebugMemberCursor[2] < 0) {
+        gDebugMemberCursor[2] = 0xC;
     }
-    if (D_00246628[2] >= 0xD) {
-        D_00246628[2] = 0;
+    if (gDebugMemberCursor[2] >= 0xD) {
+        gDebugMemberCursor[2] = 0;
     }
-    temp_new = D_00246628[1] + 1;
-    digit = widths[D_00246628[0]] - temp_new;
+    temp_new = gDebugMemberCursor[1] + 1;
+    digit = widths[gDebugMemberCursor[0]] - temp_new;
     place = Pow10(digit);
-    member += D_00246628[2];
+    member += gDebugMemberCursor[2];
     if (gFieldPad->pressed & 0x20) {
-        switch (D_00246628[0]) {
+        switch (gDebugMemberCursor[0]) {
             case 0:
                 member->level -= place;
                 break;
@@ -159,7 +159,7 @@ void func_00187920(void) {
         }
     }
     if (gFieldPad->pressed & 0x10) {
-        switch (D_00246628[0]) {
+        switch (gDebugMemberCursor[0]) {
             case 0:
                 member->level += place;
                 break;

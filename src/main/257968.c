@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_002E7204;
+extern s32 njCnkSimpleMultiLightNum;
 
-void func_00257968(s32 value) {
-    D_002E7204 = value;
+void njCnkSetSimpleMultiLight(s32 value) {
+    njCnkSimpleMultiLightNum = value;
 }

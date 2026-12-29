@@ -1,9 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100A44[];
-extern u8 D_00108114[];
 
 void func_01550B78(s32 a0) {
     s32 v4;
@@ -36,11 +35,11 @@ void func_01550B78(s32 a0) {
                 M(f32, v8, 0x8) = 1.0f;
                 (*(s32 *)v8)++;
             }
-            M(f32, v8, 0x20) = (M(f32, (*(s32 (**)(s32, s32))D_00108114)(v4, 1), 0x4) - (((M(f32, v8, 0x14) * 2.0f) * (1.0f - M(f32, v8, 0x8))) * (1.0f - M(f32, v8, 0x8))));
+            M(f32, v8, 0x20) = (M(f32, UnitPartPosition(v4, 1), 0x4) - (((M(f32, v8, 0x14) * 2.0f) * (1.0f - M(f32, v8, 0x8))) * (1.0f - M(f32, v8, 0x8))));
             M(f32, v8, 0x30) = (((1.0f - M(f32, v8, 0x28)) * (1.0f - M(f32, v8, 0x28))) + 1.0f);
             M(f32, v8, 0x34) = M(f32, v8, 0x28);
             M(f32, v8, 0x38) = (2.0f - M(f32, v8, 0x28));
-            M(f32, v8, 0x3c) = (*(f32 (**)(s32))D_00100A44)(((s32)(M(f32, v8, 0x28) * 16384.0f)));
+            M(f32, v8, 0x3c) = njSin(((s32)(M(f32, v8, 0x28) * 16384.0f)));
             break;
         case 4:
             break;

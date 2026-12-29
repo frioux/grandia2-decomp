@@ -1,20 +1,21 @@
 #include "common.h"
+#include "field_light.h"
+#include "slots.h"
 
-extern void func_00233CB0(s32);
-extern s32 func_002343D8(s32);
+extern void TexEntryClear(s32);
+extern s32 TexEntryFind(s32);
 
-void func_001FABC0(void) {
-    s32 temp_v0;
+void FieldFreeLoadingSign(void) {
+    s32 handle = TexEntryFind(0x1002);
 
-    temp_v0 = func_002343D8(0x1002);
-    if (temp_v0 != 0) {
-        (*(s32 (**)(s32))0x1008B4)(temp_v0);
-        func_00233CB0(temp_v0);
+    if (handle != 0) {
+        (*(s32 (**)(s32))njReleaseTextureNumSlot)(handle);
+        TexEntryClear(handle);
     }
 }
 
-void func_001FAC10(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0x28)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x2C)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x30)) = fparg2;
+void LightSetColorState(FieldLight *light, f32 x, f32 y, f32 z) {
+    light->color[0] = x;
+    light->color[1] = y;
+    light->color[2] = z;
 }

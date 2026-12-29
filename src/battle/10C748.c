@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[0x40];
@@ -33,10 +34,10 @@ typedef struct {
     u8 pad124[0x130];
 } Unit0010C748;
 
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern u8 *D_00161B00;
-extern Unit0010C748 D_00161B18_[] asm("D_00161B18");
-extern void func_001296B8(f32, f32, f32);
+extern Unit0010C748 D_00161B18_[] asm("btlUnits");
+extern void TimedPointPush(f32, f32, f32);
 extern void func_00138EC0(Unit0010C748 *, s32);
 
 /* While attacking, tests whether the blow reaches the target. */
@@ -47,7 +48,7 @@ s32 func_0010C748(Unit0010C748 *unit) {
     f32 z;
     Unit0010C748 *target;
 
-    if (D_00165640 != 0x80) {
+    if (btlPhase != 0x80) {
         return 0;
     }
     if (unit->id < 4) {
@@ -66,11 +67,11 @@ s32 func_0010C748(Unit0010C748 *unit) {
         reach = move->reach;
         radius = move->radius;
     }
-    x = (unit->size + reach) * (*(f32 (**)(s32))0x100A44)(unit->facing) + unit->x;
-    z = (unit->size + reach) * (*(f32 (**)(s32))0x100598)(unit->facing) + unit->z;
-    func_001296B8(x, z, radius);
+    x = (unit->size + reach) * njSin(unit->facing) + unit->x;
+    z = (unit->size + reach) * njCos(unit->facing) + unit->z;
+    TimedPointPush(x, z, radius);
     target = &D_00161B18_[unit->target];
-    if ((*(f32 (**)(f32))0x100A4C)((x - target->x) * (x - target->x) + (z - target->z) * (z - target->z)) <= target->size + radius) {
+    if (njSqrt((x - target->x) * (x - target->x) + (z - target->z) * (z - target->z)) <= target->size + radius) {
         func_00138EC0(unit, 0);
         return 1;
     }

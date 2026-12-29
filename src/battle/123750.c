@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 extern void DrawViewSet(s32);
 extern void func_00123650();
@@ -78,16 +79,16 @@ typedef struct {
     s32 yaw;                /* +0x30 */
 } View00123770;
 
-extern Pad00123770 D_00161808[];
-extern s32 D_00164B2C;
-extern s32 D_00164B30;
-extern s32 D_00164B38;
+extern Pad00123770 btlPads[];
+extern s32 btlDebugCursor;
+extern s32 btlDebugUnit;
+extern s32 btlDebugColumn;
 extern Light00123770 D_00164B98[];
-extern Ambient00123770 D_00164B50;
+extern Ambient00123770 btlLight;
 extern Vec00123770 D_16D750;
 extern s32 D_0016D74C;
 extern Shadow00123770 D_00164E58;
-extern View00123770 D_001656E8;
+extern View00123770 btlCameraShot;
 extern u8 D_00161AC0[];
 extern char D_00167770[];
 extern char D_00167788[];
@@ -116,8 +117,8 @@ extern char D_001678D0[];
 extern void func_0010E350(s32, s32);
 extern void func_0010E3A8(s16, s32, s32);
 
-#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)0x100810)
-#define RENDER_STATE ((s32 (*)(s32, s32)) *(s32 *)0x100588)
+#define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
+#define RENDER_STATE ((s32 (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)
 
 /* The debug menu's pages for the sixteen point lights and the ambient light,
    which also draws a marker over each light. */
@@ -131,42 +132,42 @@ void func_00123770(void) {
     f32 dz;
     s32 i;
 
-    if (D_00164B30 < 0x10) {
-        light = &D_00164B98[D_00164B30];
-        if (D_00161808[1].held & 0x200) {
-            dx = (*(f32 (**)(s32))0x100A44)((s32)(((f32 (*)(f32, f32)) *(s32 *)0x10190C)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - D_001656E8.yaw);
-            dz = (*(f32 (**)(s32))0x100598)((s32)(((f32 (*)(f32, f32)) *(s32 *)0x10190C)(D_00161808[1].stickY, D_00161808[1].stickX) * 65536.0 / 6.283184) - D_001656E8.yaw);
-            light->pos.x -= (*(f32 (**)(f32))0x100A4C)(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX) * dz * 0.0625f;
-            light->pos.z -= (*(f32 (**)(f32))0x100A4C)(D_00161808[1].stickY * D_00161808[1].stickY + D_00161808[1].stickX * D_00161808[1].stickX) * dx * 0.0625f;
+    if (btlDebugUnit < 0x10) {
+        light = &D_00164B98[btlDebugUnit];
+        if (btlPads[1].held & 0x200) {
+            dx = njSin((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
+            dz = njCos((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
+            light->pos.x -= njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX) * dz * 0.0625f;
+            light->pos.z -= njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX) * dx * 0.0625f;
         }
-        if (D_00161808[1].pressed & 0x10) {
-            if (--D_00164B2C < 0) {
-                D_00164B2C = 14;
+        if (btlPads[1].pressed & 0x10) {
+            if (--btlDebugCursor < 0) {
+                btlDebugCursor = 14;
             }
-        } else if (D_00161808[1].pressed & 0x20) {
-            if (++D_00164B2C >= 15) {
-                D_00164B2C = 0;
+        } else if (btlPads[1].pressed & 0x20) {
+            if (++btlDebugCursor >= 15) {
+                btlDebugCursor = 0;
             }
-        } else if (D_00161808[1].pressed & 0xC0) {
+        } else if (btlPads[1].pressed & 0xC0) {
             step = 1.0f;
-            if (D_00161808[1].held & 4) {
+            if (btlPads[1].held & 4) {
                 step = 10.0f;
             }
-            if (D_00161808[1].pressed & 0x40) {
+            if (btlPads[1].pressed & 0x40) {
                 step = -step;
             }
-            switch (D_00164B2C) {
+            switch (btlDebugCursor) {
             case 0:
                 if (step < 0.0f) {
-                    if (--D_00164B30 < 0) {
-                        D_00164B30 = 0x10;
+                    if (--btlDebugUnit < 0) {
+                        btlDebugUnit = 0x10;
                     }
                 } else {
-                    if (++D_00164B30 >= 0x11) {
-                        D_00164B30 = 0;
+                    if (++btlDebugUnit >= 0x11) {
+                        btlDebugUnit = 0;
                     }
                 }
-                light = &D_00164B98[D_00164B30];
+                light = &D_00164B98[btlDebugUnit];
                 break;
             case 1:
                 light->flags ^= 0x10000;
@@ -219,26 +220,26 @@ void func_00123770(void) {
                 break;
             case 14:
                 if (0.0f < step) {
-                    if (--D_00164B38 < 0) {
-                        D_00164B38 = 11;
+                    if (--btlDebugColumn < 0) {
+                        btlDebugColumn = 11;
                     }
                 } else {
-                    if (++D_00164B38 >= 12) {
-                        D_00164B38 = 0;
+                    if (++btlDebugColumn >= 12) {
+                        btlDebugColumn = 0;
                     }
                 }
                 break;
             }
         }
-        if ((D_00161808[1].pressed & 4) && D_00164B2C == 14 && D_00164B30 < 0x10) {
-            light->flags ^= 1 << D_00164B38;
+        if ((btlPads[1].pressed & 4) && btlDebugCursor == 14 && btlDebugUnit < 0x10) {
+            light->flags ^= 1 << btlDebugColumn;
         }
-        if (D_00164B2C < 9) {
-            func_0010E350(1, D_00164B2C + 9);
+        if (btlDebugCursor < 9) {
+            func_0010E350(1, btlDebugCursor + 9);
         } else {
-            func_0010E350(0x14, D_00164B2C + 1);
+            func_0010E350(0x14, btlDebugCursor + 1);
         }
-        PRINT(0x30009, D_00167788, D_00164B30);
+        PRINT(0x30009, D_00167788, btlDebugUnit);
         PRINT(0x3000A, D_001677A0);
         func_0010E3A8(9, 0xA, light->flags & 0x10000);
         PRINT(0x3000B, D_001677A8);
@@ -256,93 +257,93 @@ void func_00123770(void) {
         PRINT(0x16000D, D_00167838, light->unk24);
         PRINT(0x16000E, D_00167848, light->unk28);
         PRINT(0x16000F, D_00167858);
-        ((s32 (*)(s32, s32, s32)) *(s32 *)0x100814)(0x1A000F, (u16)light->flags, 0xC);
-        if (D_00164B2C == 14) {
-            PRINT(((0x25 - D_00164B38) << 16) | 0x10, D_00167860);
+        ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintBSlot)(0x1A000F, (u16)light->flags, 0xC);
+        if (btlDebugCursor == 14) {
+            PRINT(((0x25 - btlDebugColumn) << 16) | 0x10, D_00167860);
         }
     } else {
-        if (D_00161808[1].pressed & 0x10) {
-            if (--D_00164B2C < 0) {
-                D_00164B2C = 18;
+        if (btlPads[1].pressed & 0x10) {
+            if (--btlDebugCursor < 0) {
+                btlDebugCursor = 18;
             }
-        } else if (D_00161808[1].pressed & 0x20) {
-            if (++D_00164B2C >= 19) {
-                D_00164B2C = 0;
+        } else if (btlPads[1].pressed & 0x20) {
+            if (++btlDebugCursor >= 19) {
+                btlDebugCursor = 0;
             }
-        } else if (D_00161808[1].pressed & 0xC0) {
+        } else if (btlPads[1].pressed & 0xC0) {
             step = 1.0f;
-            if (D_00161808[1].held & 4) {
+            if (btlPads[1].held & 4) {
                 step = 10.0f;
             }
-            if (D_00161808[1].pressed & 0x40) {
+            if (btlPads[1].pressed & 0x40) {
                 step = -step;
             }
-            switch (D_00164B2C) {
+            switch (btlDebugCursor) {
             case 0:
                 if (step < 0.0f) {
-                    if (--D_00164B30 < 0) {
-                        D_00164B30 = 0x10;
+                    if (--btlDebugUnit < 0) {
+                        btlDebugUnit = 0x10;
                     }
                 } else {
-                    if (++D_00164B30 >= 0x11) {
-                        D_00164B30 = 0;
+                    if (++btlDebugUnit >= 0x11) {
+                        btlDebugUnit = 0;
                     }
                 }
                 break;
             case 1:
-                D_00164B50.unk4 += step * 0.01;
-                if (D_00164B50.unk4 < 0.0f) {
-                    D_00164B50.unk4 = 0.0f;
-                } else if (D_00164B50.unk4 > 1.0f) {
-                    D_00164B50.unk4 = 1.0f;
+                btlLight.unk4 += step * 0.01;
+                if (btlLight.unk4 < 0.0f) {
+                    btlLight.unk4 = 0.0f;
+                } else if (btlLight.unk4 > 1.0f) {
+                    btlLight.unk4 = 1.0f;
                 }
                 break;
             case 2:
-                D_00164B50.unk20 += step * 0.01;
+                btlLight.unk20 += step * 0.01;
                 break;
             case 3:
-                D_00164B50.unk24 += step * 0.01;
+                btlLight.unk24 += step * 0.01;
                 break;
             case 4:
-                D_00164B50.unk28 += step * 0.01;
+                btlLight.unk28 += step * 0.01;
                 break;
             case 5:
-                D_00164B50.unk2C += step * 0.01;
+                btlLight.unk2C += step * 0.01;
                 break;
             case 6:
-                D_00164B50.unkC += step * 0.01;
+                btlLight.unkC += step * 0.01;
                 break;
             case 7:
-                D_00164B50.unk0 += step * 0.01;
-                if (D_00164B50.unk0 < 0.0f) {
-                    D_00164B50.unk0 = 0.0f;
-                } else if (D_00164B50.unk0 > 1.0f) {
-                    D_00164B50.unk0 = 1.0f;
+                btlLight.unk0 += step * 0.01;
+                if (btlLight.unk0 < 0.0f) {
+                    btlLight.unk0 = 0.0f;
+                } else if (btlLight.unk0 > 1.0f) {
+                    btlLight.unk0 = 1.0f;
                 }
                 break;
             case 8:
-                D_00164B50.unk10 += step * 0.01;
+                btlLight.unk10 += step * 0.01;
                 break;
             case 9:
-                D_00164B50.unk14 += step * 0.01;
+                btlLight.unk14 += step * 0.01;
                 break;
             case 10:
-                D_00164B50.unk18 += step * 0.01;
+                btlLight.unk18 += step * 0.01;
                 break;
             case 11:
-                D_00164B50.unk1C += step * 0.01;
+                btlLight.unk1C += step * 0.01;
                 break;
             case 12:
-                D_00164B50.unk8 += step * 0.01;
+                btlLight.unk8 += step * 0.01;
                 break;
             case 13:
-                D_00164B50.unk30 += step * 10.0f;
+                btlLight.unk30 += step * 10.0f;
                 break;
             case 14:
-                D_00164B50.unk34 += step * 10.0f;
+                btlLight.unk34 += step * 10.0f;
                 break;
             case 15:
-                D_00164B50.unk38 += step * 10.0f;
+                btlLight.unk38 += step * 10.0f;
                 break;
             case 16:
                 D_16D750.x += step * 0.01f;
@@ -354,33 +355,33 @@ void func_00123770(void) {
                 D_16D750.z += step * 0.01f;
                 break;
             }
-            D_00164B50.dir = D_16D750;
-            (*(void (**)(Vec00123770 *))0x100AA4)(&D_00164B50.dir);
-            D_00164E58.unk10 = -D_00164B50.dir.x / D_00164B50.dir.y;
-            D_00164E58.unk18 = -D_00164B50.dir.z / D_00164B50.dir.y;
+            btlLight.dir = D_16D750;
+            (*(void (**)(Vec00123770 *))njUnitVectorSlot)(&btlLight.dir);
+            D_00164E58.unk10 = -btlLight.dir.x / btlLight.dir.y;
+            D_00164E58.unk18 = -btlLight.dir.z / btlLight.dir.y;
         }
-        if (D_00164B2C < 7) {
-            func_0010E350(1, D_00164B2C + 9);
+        if (btlDebugCursor < 7) {
+            func_0010E350(1, btlDebugCursor + 9);
         } else {
-            func_0010E350(0x14, D_00164B2C + 3);
+            func_0010E350(0x14, btlDebugCursor + 3);
         }
         PRINT(0x30009, D_00167868);
-        PRINT(0x3000A, D_001677B8, D_00164B50.unk4);
-        PRINT(0x3000B, D_001677C8, D_00164B50.unk20);
-        PRINT(0x3000C, D_001677D8, D_00164B50.unk24);
-        PRINT(0x3000D, D_001677E8, D_00164B50.unk28);
-        PRINT(0x3000E, D_001677F8, D_00164B50.unk2C);
-        PRINT(0x3000F, D_00167880, D_00164B50.unkC);
+        PRINT(0x3000A, D_001677B8, btlLight.unk4);
+        PRINT(0x3000B, D_001677C8, btlLight.unk20);
+        PRINT(0x3000C, D_001677D8, btlLight.unk24);
+        PRINT(0x3000D, D_001677E8, btlLight.unk28);
+        PRINT(0x3000E, D_001677F8, btlLight.unk2C);
+        PRINT(0x3000F, D_00167880, btlLight.unkC);
         PRINT(0x160009, D_00167890);
-        PRINT(0x16000A, D_001677B8, D_00164B50.unk0);
-        PRINT(0x16000B, D_001677C8, D_00164B50.unk10);
-        PRINT(0x16000C, D_001677D8, D_00164B50.unk14);
-        PRINT(0x16000D, D_001677E8, D_00164B50.unk18);
-        PRINT(0x16000E, D_001677F8, D_00164B50.unk1C);
-        PRINT(0x16000F, D_00167880, D_00164B50.unk8);
-        PRINT(0x160010, D_00167808, D_00164B50.unk30);
-        PRINT(0x160011, D_00167818, D_00164B50.unk34);
-        PRINT(0x160012, D_00167828, D_00164B50.unk38);
+        PRINT(0x16000A, D_001677B8, btlLight.unk0);
+        PRINT(0x16000B, D_001677C8, btlLight.unk10);
+        PRINT(0x16000C, D_001677D8, btlLight.unk14);
+        PRINT(0x16000D, D_001677E8, btlLight.unk18);
+        PRINT(0x16000E, D_001677F8, btlLight.unk1C);
+        PRINT(0x16000F, D_00167880, btlLight.unk8);
+        PRINT(0x160010, D_00167808, btlLight.unk30);
+        PRINT(0x160011, D_00167818, btlLight.unk34);
+        PRINT(0x160012, D_00167828, btlLight.unk38);
         PRINT(0x160013, D_001678A0, D_16D750.x);
         PRINT(0x160014, D_001678B0, D_16D750.y);
         PRINT(0x160015, D_001678C0, D_16D750.z);
@@ -392,22 +393,22 @@ void func_00123770(void) {
     sprite.unk1C = D_00167770;
     sprite.height = 1.0f;
     each = D_00164B98;
-    ((void (*)(s32, s32)) *(s32 *)0x100588)(0, 8);
+    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(0, 8);
     RENDER_STATE(1, 0xA);
     for (i = 0; i < 0x10; i++, each++) {
         if ((each->flags & 0x10000) && each->strength > 0.0f) {
             *(Colour00123770 *)colour = *(Colour00123770 *)each->colour;
             colour[0] *= each->strength;
-            (*(void (**)(f32 *))0x100980)(colour);
+            njSetConstantMaterial(colour);
             sprite.pos = each->pos;
-            (*(void (**)(Sprite00123770 *, s32, s32))0x100618)(&sprite, 0, 0x32);
+            njDrawSprite3D(&sprite, 0, 0x32);
         }
     }
     colour[3] = 1.0f;
     colour[2] = 1.0f;
     colour[1] = 1.0f;
     colour[0] = 1.0f;
-    (*(void (**)(f32 *))0x100980)(colour);
-    ((void (*)(s32, s32)) *(s32 *)0x100588)(0, 8);
-    ((void (*)(s32, s32)) *(s32 *)0x100588)(1, 6);
+    njSetConstantMaterial(colour);
+    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(0, 8);
+    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(1, 6);
 }

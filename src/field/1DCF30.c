@@ -1,4 +1,6 @@
 #include "common.h"
+#include "field_evtarea.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -34,18 +36,18 @@ typedef struct Box {
 extern Vec4 D_00238DF8[];
 extern Vec4 D_00246E78[];
 
-void func_00214448(f32 *);
-void func_002144A8(s32, s32, s32);
-void func_00214630(f32, f32, f32);
-void func_002148A8(Vec4 *, Vec4 *);
-void func_001DCDF8(Box *, s32, s32, s32);
+void MtxSetTranslationVec(f32 *);
+void MtxRotateXYZ(s32, s32, s32);
+void MtxTransScale(f32, f32, f32);
+void MtxTransformFull(Vec4 *, Vec4 *);
+void MapPolyAddTriangle(Box *, s32, s32, s32);
 
 static inline void Scale(f32 *size, f32 x, f32 y, f32 z) {
-    func_00214630(size[0] * x, size[1] * y, size[2] * z);
+    MtxTransScale(size[0] * x, size[1] * y, size[2] * z);
 }
 
 /* Adds the twelve triangles of a box's sides. */
-void func_001DCF30(Box *o) {
+void MapPolyAddBox(Box *o) {
     Vec4 pos;
     s8 flags;
     f32 x, y, z;
@@ -53,7 +55,7 @@ void func_001DCF30(Box *o) {
     Vec4 *src, *dst;
 
     flags = o->flags;
-    (*(void (**)(void))0x10087C)();
+    (*(void (**)(void))njPushMatrixExSlot)();
     m = o->parent;
     x = o->x;
     y = o->y;
@@ -66,40 +68,130 @@ void func_001DCF30(Box *o) {
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    (*(void (**)(s32))0x100A98)(0);
-    func_00214448(&pos.x);
+    njUnitMatrix(0);
+    MtxSetTranslationVec(&pos.x);
     if (flags & 4) {
-        func_002144A8(o->rx, o->ry, o->rz);
-        func_00214448(o->offset);
+        MtxRotateXYZ(o->rx, o->ry, o->rz);
+        MtxSetTranslationVec(o->offset);
     }
     {
         f32 sx = o->scale[0];
         f32 sy = o->scale[1];
         f32 sz = o->scale[2];
 
-        func_00214630(o->size[0] * sx, o->size[1] * sy, o->size[2] * sz);
+        MtxTransScale(o->size[0] * sx, o->size[1] * sy, o->size[2] * sz);
     }
     src = D_00238DF8;
     dst = D_00246E78;
-    func_002148A8(src, dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(++src, ++dst);
-    func_002148A8(src + 1, dst + 1);
-    func_001DCDF8(o, 0, 1, 2);
-    func_001DCDF8(o, 3, 2, 1);
-    func_001DCDF8(o, 4, 5, 0);
-    func_001DCDF8(o, 1, 0, 5);
-    func_001DCDF8(o, 0, 2, 4);
-    func_001DCDF8(o, 6, 4, 2);
-    func_001DCDF8(o, 1, 5, 3);
-    func_001DCDF8(o, 7, 3, 5);
-    func_001DCDF8(o, 2, 3, 6);
-    func_001DCDF8(o, 7, 6, 3);
-    func_001DCDF8(o, 6, 7, 4);
-    func_001DCDF8(o, 5, 4, 7);
-    (*(void (**)(void))0x10080C)();
+    MtxTransformFull(src, dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(++src, ++dst);
+    MtxTransformFull(src + 1, dst + 1);
+    MapPolyAddTriangle(o, 0, 1, 2);
+    MapPolyAddTriangle(o, 3, 2, 1);
+    MapPolyAddTriangle(o, 4, 5, 0);
+    MapPolyAddTriangle(o, 1, 0, 5);
+    MapPolyAddTriangle(o, 0, 2, 4);
+    MapPolyAddTriangle(o, 6, 4, 2);
+    MapPolyAddTriangle(o, 1, 5, 3);
+    MapPolyAddTriangle(o, 7, 3, 5);
+    MapPolyAddTriangle(o, 2, 3, 6);
+    MapPolyAddTriangle(o, 7, 6, 3);
+    MapPolyAddTriangle(o, 6, 7, 4);
+    MapPolyAddTriangle(o, 5, 4, 7);
+    njPopMatrixEx();
+}
+
+typedef struct EvtAreaList {
+    s32 count;
+    EvtArea *items[1];
+} EvtAreaList;
+
+extern EvtAreaList *D_00238EF0;
+
+/* Lists the areas of target 2 whose sphere reaches `pos`. */
+void EvtAreaGatherNear(f32 *pos, f32 r) {
+    Vec4 at, ofs;
+    f32 x, y, z, dx, dy, dz, d, radius;
+    f32 scale;
+    s32 i;
+    s32 k;
+    s32 n;
+
+    n = EvtAreaGetCount();
+    (*(void (**)(void))njPushMatrixExSlot)();
+    for (i = 0; i < n; i++) {
+        EvtArea *a = EvtAreaGet(i);
+
+        if (a->target == 2 && (a->flags & 1)) {
+            x = a->pos[0];
+            y = a->pos[1];
+            z = a->pos[2];
+            /* matching quirk: both arms are the same; the test of n keeps it
+               in its register */
+            if (a->link != 0) {
+                if (pos || n) {
+                    x += a->link->pos[0];
+                    y += a->link->pos[1];
+                    z += a->link->pos[2];
+                } else {
+                    x += a->link->pos[0];
+                    y += a->link->pos[1];
+                    z += a->link->pos[2];
+                }
+            }
+            if (a->flags & 4) {
+                at.x = x;
+                at.y = y;
+                at.z = z;
+                {
+                    f32 *from;
+
+                    ofs.x = (from = a->ofs)[0];
+                    ofs.y = a->ofs[1];
+                    ofs.z = a->ofs[2];
+                }
+                ofs.w = 1.0f;
+                njUnitMatrix(0);
+                MtxSetTranslationVec(&at.x);
+                MtxRotateXYZ(a->rot[0], a->rot[1], a->rot[2]);
+                MtxTransformFull(&ofs, &ofs);
+                x = ofs.x;
+                y = ofs.y;
+                z = ofs.z;
+            }
+            dx = pos[0] - x;
+            dy = pos[1] - y;
+            dz = pos[2] - z;
+            d = sqrtf(dx * dx + dy * dy + dz * dz);
+            radius = a->radius;
+            if (a->flags & 8) {
+                f32 *p = a->scale;
+
+                scale = 0.0f;
+                for (k = 0; k < 3; k++) {
+                    f32 v = *p++;
+
+                    if (scale < v) {
+                        scale = v;
+                    }
+                }
+                radius *= scale;
+            }
+            if (d < r + radius) {
+                EvtAreaList *l = D_00238EF0;
+                s32 c = l->count;
+
+                k = c;
+                l->count = k + 1;
+                l->items[k] = a;
+            }
+        }
+    }
+    njPopMatrixEx();
+    NO_TAIL_CALL();
 }

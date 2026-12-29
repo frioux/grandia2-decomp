@@ -12,7 +12,7 @@ typedef struct {
     u8 unk218[0x3C];
 } Unit;
 
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 
 s32 func_0015B368(s32 which, s32 limit) {
     s32 bonus[4][4];
@@ -24,7 +24,7 @@ s32 func_0015B368(s32 which, s32 limit) {
     for (i = 0, p = bonus[0]; i < 16; i++) {
         *p++ = 0;
     }
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->state == 0xA0 && unit->slot < 4) {
             if (which & 1 && unit->command == 0x18) {
                 bonus[0][unit->slot] += 2;
@@ -42,7 +42,7 @@ s32 func_0015B368(s32 which, s32 limit) {
     }
     bonus[1][1] = bonus[1][2] = bonus[1][3] = bonus[1][0];
     bonus[3][1] = bonus[3][2] = bonus[3][3] = bonus[3][0];
-    for (i = 0, unit = D_00161B18; i < 4; i++, unit++) {
+    for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
         if (unit->state >= 0x40) {
             if (which & 1) {
                 s32 left = unit->stats[0] + bonus[0][i] - limit;

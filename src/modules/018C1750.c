@@ -1,18 +1,14 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00100A4C[];
-extern u8 D_00108050[];
-extern u8 D_001080A4[];
-extern u8 D_001081A8[];
-extern u8 D_001081AC[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_0010830C[];
-extern u8 D_00108320[];
-extern u8 D_0010833C[];
+extern u8 btlAverageSpeedPtr[];
+extern u8 btlActingUnitPtr[];
 extern s32 func_018C0C88(s32);
 
 void func_018C1750(s32 a0) {
@@ -23,11 +19,11 @@ void func_018C1750(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)D_00108320)) / ((((f32)(*(s32 *)(*(s32 *)D_0010830C))) * 6e+01f) + 2.4e+02f));
+            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)btlAverageSpeedPtr)) / ((((f32)(*(s32 *)(*(s32 *)D_0010830C))) * 6e+01f) + 2.4e+02f));
             if (M(s32, a0, 0x58) >= 4) {
-                M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, 0x1004);
+                M(s32, a0, 0x58) = func_00159610(a0, 0, 0x1004);
             }
-            if (((*(f32 (**)(f32))D_00100A4C)((((M(f32, a0, 0x80) - M(f32, a0, 0x8c)) * (M(f32, a0, 0x80) - M(f32, a0, 0x8c))) + ((M(f32, a0, 0x88) - M(f32, a0, 0x94)) * (M(f32, a0, 0x88) - M(f32, a0, 0x94))))) < 1e+01f)) {
+            if ((njSqrt((((M(f32, a0, 0x80) - M(f32, a0, 0x8c)) * (M(f32, a0, 0x80) - M(f32, a0, 0x8c))) + ((M(f32, a0, 0x88) - M(f32, a0, 0x94)) * (M(f32, a0, 0x88) - M(f32, a0, 0x94))))) < 1e+01f)) {
                 M(s32, a0, 0x74) = 5;
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -42,9 +38,9 @@ void func_018C1750(s32 a0) {
         case 1:
             M(s32, a0, 0x6c)--;
             if (!((M(f32, a0, 0xc8) <= 0.0f) || (M(s32, a0, 0x6c) <= 0))) {
-                if (!((*(s32 (**)(s32, s32, f32, f32, s32))D_001080A4)(a0, (a0 + 140), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)D_0010833C) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 1e+01f, 3))) goto L233;
+                if (!(BtlUnitMoveToward(a0, (a0 + 140), ((((f32)(M(s32, a0, 0x15c))) * 9.6f) * (*(s32 *)(*(s32 *)btlActingUnitPtr) == 12 ? M(f32, a0, 0x24c) : 0.01f)), 1e+01f, 3))) goto L233;
             }
-            v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, a0, 0x58)]);
+            v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, a0, 0x58)]);
             M(s32, a0, 0x74) = 5;
             M(s32, a0, 0x50)++;
             M(s32, a0, 0x54) = 0;
@@ -62,10 +58,10 @@ void func_018C1750(s32 a0) {
             M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v4, 0x50);
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
-            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)D_00108320)) / ((((f32)(*(s32 *)(*(s32 *)D_0010830C))) * 6e+01f) + 2.4e+02f));
+            M(f32, a0, 0xcc) = ((((f32)(M(s32, a0, 0x158))) / *(f32 *)(*(s32 *)btlAverageSpeedPtr)) / ((((f32)(*(s32 *)(*(s32 *)D_0010830C))) * 6e+01f) + 2.4e+02f));
             M(s32, a0, 0x54)++;
         case 1:
-            (*(s32 (**)(s32, s32, s32))D_001081AC)(a0, 32, 0x200);
+            func_0010C460(a0, 32, 0x200);
             if (M(f32, a0, 0xc8) <= 0.5f) {
                 if (M(s32, a0, 0x74) >= 5) {
                     func_018C0C88(a0);
@@ -81,10 +77,10 @@ void func_018C1750(s32 a0) {
                     if (!(((M(s16, v8, 0x12) <= 0) || !((M(s16, v8, 0x12) > M(s32, a0, 0x13c)) || ((M(s32, a0, 0x1c0)) & 32))) && ((M(s16, v8, 0x14) <= 0) || !((M(s16, v8, 0x14) > M(s32, a0, 0x144)) || ((M(s32, a0, 0x1c0)) & 64))))) {
                         M(s32, a0, 0x74) = 0;
                         if (M(s32, a0, 0x58) >= 4) {
-                            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, 0x1004);
+                            M(s32, a0, 0x58) = func_00159610(a0, 0, 0x1004);
                         }
                     }
-                    (*(s32 (**)(s32, s32))D_00108050)(a0, 164);
+                    func_0011A2C8(a0, 164);
                 }
             }
             break;

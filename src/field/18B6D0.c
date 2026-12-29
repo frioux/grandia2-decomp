@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_border.h"
 #include "field_debug.h"
 
 extern s32 D_00236BD8;
@@ -31,56 +32,27 @@ void DebugBorderPage(void) {
             }
         }
     }
-    DebugPuts(0xA0002, STR_0023EEE8);
-    DebugPuts((D_00236BDC + 5) | 0x10000, STR_0023EEF8);
-    DebugPrintf(0x20005, STR_0023EF00, D_00236BD0[D_00236BC8]);
+    njPrintC(0xA0002, STR_0023EEE8);
+    njPrintC((D_00236BDC + 5) | 0x10000, STR_0023EEF8);
+    njPrint(0x20005, STR_0023EF00, D_00236BD0[D_00236BC8]);
 }
 
-typedef struct {
-    f32 x, y, z;
-} Point;
-
-typedef union {
-    u32 value;
-    u8 bytes[4];
-} Colour;
-
-typedef struct {
-    s32 count;
-    u8 pad4[0xC];
-    Point point[1];
-} Line;
-
-/* what the main executable's strip and line routines take */
-typedef struct {
-    Point *point;
-    u32 *color;
-    s32 unk8;
-    union {
-        s32 value;
-        char byte;
-    } count; /* a union, or the call's arguments are set up in another order */
-} Strip;
-
-extern u8 *D_0023A3D4; /* scratch memory */
-
 /* draws a line through the points */
-void func_0018B820(Line *line) {
-    Strip strip;
+void DebugDrawBorderLine(BorderLine *line) {
+    NJS_POINT3COL strip;
+    NJS_COLOR *colors = (NJS_COLOR *)gFieldWorkBuffer;
+    NJS_VECTOR *points = (NJS_VECTOR *)(colors + line->count);
     s32 i;
-    Colour *color = (Colour *) D_0023A3D4;
-    Point *out;
 
-    strip.color = (u32 *) color;
-    out = (Point *) (color + line->count);
-    strip.point = out;
-    strip.unk8 = 0;
+    strip.col = colors;
+    strip.p = points;
+    strip.tex = NULL;
     for (i = 0; i < line->count; i++) {
-        out[i].x = line->point[i].x;
-        out[i].y = line->point[i].y;
-        out[i].z = line->point[i].z;
-        color[i].value = 0xFFC0C0C0;
+        points[i].x = line->point[i].x;
+        points[i].y = line->point[i].y;
+        points[i].z = line->point[i].z;
+        colors[i].color = 0xFFC0C0C0;
     }
-        strip.count.value = line->count;
-    (*(void (**)(Strip *, s32, s32)) 0x1005D8)(&strip, strip.count.value - 1, 2);
+    strip.num = line->count;
+    njDrawLine3DFn(&strip, strip.num - 1, 2);
 }

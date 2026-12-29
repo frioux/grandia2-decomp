@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -8,12 +9,12 @@ typedef struct {
     f32 v;
     u32 color;
 } TexVertex;
-extern TexVertex *D_0023A3D4;
+extern TexVertex *gFieldWorkBuffer;
 
 /* Draws the 256 by 32 picture near the bottom of the screen. */
-void func_001FAAF8(void) {
+void FieldDrawLoadingSign(void) {
     f32 right;
-    TexVertex *v = D_0023A3D4;
+    TexVertex *v = gFieldWorkBuffer;
 
     v[0].x = 420.0f;
     right = 676.0f;
@@ -40,5 +41,5 @@ void func_001FAAF8(void) {
     v[3].u = 1.0f;
     v[3].v = 1.0f;
     v[3].color = 0xFFFFFFFF;
-    ((void (*)(TexVertex *, s32, s32, s32))(*(s32 *)0x10061C))(v, 4, 0x1002, 0);
+    ((void (*)(TexVertex *, s32, s32, s32))(*(s32 *)njDrawTextureSlot))(v, 4, 0x1002, 0);
 }

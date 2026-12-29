@@ -1,5 +1,6 @@
 /* Score 3117: 3 instructions shorter than the disc. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 pad0[8];
@@ -33,14 +34,14 @@ typedef struct {
     s32 heading;
 } Act1D4088;
 
-extern f32 func_00214760(f32 *a, f32 *b);
-extern f32 func_00214870(f32 x);
-extern void func_001D3988(Model1D4088 *model, s32 motion);
-extern f32 func_001D2920(f32 *a, f32 *b);
+extern f32 VuVecDot(f32 *a, f32 *b);
+extern f32 InvSqrt(f32 x);
+extern void ObjSetMotionTenantModel(Model1D4088 *model, s32 motion);
+extern f32 VecDotTenant(f32 *a, f32 *b);
 extern void func_001D52E0(Act1D4088 *o, Step1D4088 *step);
 
 /* walk a figure through the steps of a path */
-void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
+void ChrTenantStepMove(Act1D4088 *o, Step1D4088 *step) {
     f32 v[4];
     f32 unused[4];
     Model1D4088 *m;
@@ -67,22 +68,22 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 v[1] = to[1] - m->y;
                 v[3] = 0.0f;
                 v[2] = to[2] - m->z;
-                len = func_00214760(v, v);
-                frames = (*(f32 (**)(f32))0x101994)(len) / speed;
+                len = VuVecDot(v, v);
+                frames = sqrtf(len) / speed;
                 rise = frames * 8.166667f + (to[1] - o->model->y) / frames;
-                k = func_00214870(len) * speed;
+                k = InvSqrt(len) * speed;
                 o->speed = speed;
                 o->velY = rise;
                 o->velZ = v[2] * k;
                 o->velX = v[0] * k;
-                func_001D3988(o->model, 4);
+                ObjSetMotionTenantModel(o->model, 4);
                 if (!(step->flags & 0x20)) {
                     v[1] = 0.0f;
-                    (*(void (**)(f32 *, f32 *))0x100AA4)(v, v);
+                    (*(void (**)(f32 *, f32 *))njUnitVectorSlot)(v, v);
                     if (v[0] > 0.0f) {
-                        o->heading = (s32)((*(f32 (**)(f32))0x101904)(v[2]) * 65536.0 / 6.283184) + 0x8000;
+                        o->heading = (s32)(acosf(v[2]) * 65536.0 / 6.283184) + 0x8000;
                     } else {
-                        o->heading = (s32)((*(f32 (**)(f32))0x101904)(-v[2]) * 65536.0 / 6.283184);
+                        o->heading = (s32)(acosf(-v[2]) * 65536.0 / 6.283184);
                     }
                 }
                 step->state = 3;
@@ -104,9 +105,9 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 v[1] = to[1] - m->y;
                 v[3] = 0.0f;
                 v[2] = to[2] - m->z;
-                len = func_00214760(v, v);
-                inv = func_00214870(len);
-                dist = (*(f32 (**)(f32))0x101994)(len);
+                len = VuVecDot(v, v);
+                inv = InvSqrt(len);
+                dist = sqrtf(len);
                 if (speed < dist) {
                     f32 k = inv * speed;
 
@@ -152,7 +153,7 @@ void func_001D4088(Act1D4088 *o, Step1D4088 *step) {
                 o->velZ = 0;
                 step->state = 3;
             } else {
-                o->speed = (*(f32 (**)(f32))0x101994)(func_001D2920(v, v));
+                o->speed = sqrtf(VecDotTenant(v, v));
                 o->velX = step->to[0];
                 o->velY = step->to[1];
                 o->velZ = step->to[2];

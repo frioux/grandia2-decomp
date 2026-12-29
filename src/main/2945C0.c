@@ -7,13 +7,13 @@ typedef struct {
     s32 owner;
     u8 pad[0x30];
 } E;
-extern E D_01144090[];
+extern E dbgMenus[];
 
-s32 func_002945C0(void) {
+s32 dbgMenuIsOpen(void) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {
-        if (D_01144090[i].owner != 0 && (*D_01144090[i].target & 0x20)) {
+        if (dbgMenus[i].owner != 0 && (*dbgMenus[i].target & 0x20)) {
             return 1;
         }
     }

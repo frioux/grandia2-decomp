@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108190[];
 
 void func_01004C70(s32 a0) {
     s32 v4;
@@ -29,7 +29,7 @@ void func_01004C70(s32 a0) {
             M(s32, a0, 0x84) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 2, 0)) {
+            if (KeyListFind(a0, 2, 0)) {
                 M(s32, a0, 0x3c) = 0;
             }
             break;

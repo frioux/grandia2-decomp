@@ -8,7 +8,7 @@ typedef struct {
 extern MapList *gFieldMapList;
 
 /* The index of a map number in the list, or of one of the same area near it. */
-s32 func_001FD748(u32 map) {
+s32 FieldMapListNearestIndex(u32 map) {
     s32 i;
     s32 v;
     s32 count;

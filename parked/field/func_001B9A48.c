@@ -1,6 +1,7 @@
 /* Score 260: right length; registers and order differ. */
 /* G: 8 */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -72,14 +73,14 @@ typedef struct  {
     u8 unk34[0x38];
 } Member;
 extern NJS_TEXANIM D_00240E00;
-extern Member *D_0023A360;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
-extern NJS_TEXANIM D_002410E0[];
-extern void func_001C9288(Member *member, s32 a, s32 b, s32 c, s32 d);
-extern void func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
+extern Member *gMembers;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
+extern NJS_TEXANIM gMenuDigitAnim[];
+extern void MemberRecalcStats(Member *member, s32 a, s32 b, s32 c, s32 d);
+extern void MenuDrawNumber(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
 
-void func_001B9A48(s32 index, s32 label, f32 x, f32 y) {
+void MenuDrawMemberStat(s32 index, s32 label, f32 x, f32 y) {
     Member member;
     Member *source;
     NJS_SPRITE sprite;
@@ -87,42 +88,42 @@ void func_001B9A48(s32 index, s32 label, f32 x, f32 y) {
     s32 column;
     s32 row;
     sprite.ang = 0;
-    source = &D_0023A360[index];
+    source = &gMembers[index];
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    ((s32 (**)(void *, void *, s32)) 0x1019A0)[0](&member, source, sizeof(Member));
-    func_001C9288(&member, 0, 0, 0, 3);
+    ((s32 (**)(void *, void *, s32)) memcpySlot)[0](&member, source, sizeof(Member));
+    MemberRecalcStats(&member, 0, 0, 0, 3);
     anim.texid = label;
     for (column = 0; column < 2; column++) {
         for (row = 0; row < 3; row++) {
-            sprite.tlist = &D_002397D8;
+            sprite.tlist = &gMenuTextTexList;
             sprite.p.x = (x + 16.0f) + (column * 112);
             sprite.tanim = &anim;
             sprite.p.y = y + (row * 24);
             DrawSprite2D(&sprite, 0, -16.0f, 0x22);
             anim.texid++;
-            sprite.tlist = &D_002397D0;
-            sprite.tanim = D_002410E0;
+            sprite.tlist = &gMenuTexList;
+            sprite.tanim = gMenuDigitAnim;
             sprite.p.x += 56.0f;
             switch (row + (column * 3)) {
                 case 0:
-                    func_001BE7E0(member.stats[0], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[0], -16.0f, &sprite, 1, 3);
                     break;
                 case 1:
-                    func_001BE7E0(member.stats[2], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[2], -16.0f, &sprite, 1, 3);
                     break;
                 case 2:
-                    func_001BE7E0(member.stats[4], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[4], -16.0f, &sprite, 1, 3);
                     break;
                 case 3:
-                    func_001BE7E0(member.stats[1], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[1], -16.0f, &sprite, 1, 3);
                     break;
                 case 4:
-                    func_001BE7E0(member.stats[3], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[3], -16.0f, &sprite, 1, 3);
                     break;
                 case 5:
-                    func_001BE7E0(member.stats[5], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[5], -16.0f, &sprite, 1, 3);
                     break;
             }
         }

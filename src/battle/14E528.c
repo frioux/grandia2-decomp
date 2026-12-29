@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     u32 flags;
@@ -12,7 +13,7 @@ typedef struct {
     f32 x0, y0, x1, y1;
 } Box14E528;
 
-extern s32 D_00161880;
+extern s32 btlFrameCount;
 extern void func_00139610(f32 *, f32 *);
 
 /* Draws a bobbing 64-pixel marker at a point of the screen. */
@@ -20,8 +21,8 @@ void func_0014E528(Arrow14E528 *arrow) {
     Box14E528 box;
     f32 colour[4];
 
-    (*(void (**)(s32))0x100884)(1);
-    (*(void (**)(s32, u32))0x1009F4)(4, 0xFFFFFFFF);
+    njQuadTextureStart(1);
+    njSetQuadTexture(4, 0xFFFFFFFF);
     colour[0] = colour[3] = 0.0f;
     colour[2] = colour[1] = 0.99609375f;
     switch (arrow->flags & 0xFF00) {
@@ -37,15 +38,15 @@ void func_0014E528(Arrow14E528 *arrow) {
     box.x1 = box.x0 + 64.0f;
     if (arrow->flags & 2) {
         if (arrow->flags & 4) {
-            box.y0 += (f32)(~D_00161880 & 0xF);
+            box.y0 += (f32)(~btlFrameCount & 0xF);
         }
         box.y1 = box.y0 + 64.0f;
     } else {
         if (arrow->flags & 4) {
-            box.y0 -= (f32)(~D_00161880 & 0xF);
+            box.y0 -= (f32)(~btlFrameCount & 0xF);
         }
         box.y1 = box.y0 - 64.0f;
     }
-    (*(void (**)(Box14E528 *, f32))0x100600)(&box, 1.5384615659713745f);
-    (*(void (**)(void))0x100880)();
+    (*(void (**)(Box14E528 *, f32))njDrawQuadTextureSlot)(&box, 1.5384615659713745f);
+    njQuadTextureEnd();
 }

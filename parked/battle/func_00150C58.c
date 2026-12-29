@@ -1,5 +1,6 @@
 /* Parked: score 30 (permuter). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -67,8 +68,8 @@ void func_00150C58(Actor *actor) {
                 actor->timer = 0;
             }
             case 1: {
-                f32 x = (*((f32 (**)(s32)) 0x100A44))(actor->angle) * 5.0f;
-                ShakeOffset(actor, x, 0.0f, (*((f32 (**)(s32)) 0x100598))(actor->angle) * 5.0f);
+                f32 x = njSin(actor->angle) * 5.0f;
+                ShakeOffset(actor, x, 0.0f, njCos(actor->angle) * 5.0f);
                 if (actor->timer >= 7) {
                     actor->timer = -1;
                     actor->shakeZ = 0.0f;

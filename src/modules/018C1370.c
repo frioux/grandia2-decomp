@@ -1,10 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108074[];
-extern u8 D_00108158[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_0010837C[];
 extern s32 func_018C0C88(s32);
 extern s32 func_018C1750();
@@ -35,12 +34,12 @@ void func_018C1370(s32 a0, s32 a1) {
     switch (a1) {
     case 2:
         M(s32, a0, 0xe8) = func_018C3B80;
-        vC = ((*(s32 *)D_001082F8) + 0x950);
+        vC = ((*(s32 *)btlUnitsPtr) + 0x950);
         v8 = 0;
         while (v8 < 8) {
             if (!(((M(s32, vC, 0x48) < 64) || (*(s32 *)vC == *(s32 *)a0)) || (M(s32, vC, 0x4) == *(s32 *)a0))) {
                 M(s32, vC, 0x4) = *(s32 *)a0;
-                (*(s32 (**)(s32, s32, s32))D_00108074)(vC, 0x1869f, 0);
+                func_0011E278(vC, 0x1869f, 0);
                 M(s32, vC, 0x4) = 0;
             }
             v8 = (v8 + 1);
@@ -58,7 +57,7 @@ void func_018C1370(s32 a0, s32 a1) {
         break;
     case 165:
         vC = M(s32, a0, 0x11c);
-        v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[*(s32 *)vC]);
+        v8 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[*(s32 *)vC]);
         if (*(s32 *)v8 == 4) {
             goto L161;
             L161:;
@@ -95,6 +94,6 @@ void func_018C1370(s32 a0, s32 a1) {
         }
         break;
     default:
-        (*(s32 (**)(s32, s32))D_00108158)(a0, a1);
+        ActionSetHandler(a0, a1);
     }
 }

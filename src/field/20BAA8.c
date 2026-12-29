@@ -1,14 +1,20 @@
 #include "common.h"
+#include "slots.h"
 
-extern void *func_0020D248();
+extern void *PartyGetMemberById();
 extern s8 D_248580;
+
+typedef struct {
+    u8 pad0[0x24];
+    void *unk24;
+} S20BAA8_temp_v0;
 
 void func_0020BAA8(s32 arg0) {
     s32 *var_a0;
-    void *temp_v0;
-    temp_v0 = func_0020D248();
+    S20BAA8_temp_v0 *temp_v0;
+    temp_v0 = PartyGetMemberById();
     if (temp_v0 != 0) {
-        (*((s32 (**)(s32)) 0x1008AC))(*((s32 *) (((u8 *) (*((void **) (((u8 *) temp_v0) + 0x24)))) + 0x64)));
+        njReleaseTexture(*((s32 *) (((u8 *) (temp_v0->unk24)) + 0x64)));
         var_a0 = &D_248580;
         do {
             if (((*((s8 *) (((u8 *) var_a0) + 1))) != 0) && ((*((s8 *) (((u8 *) var_a0) + 0))) == arg0)) {

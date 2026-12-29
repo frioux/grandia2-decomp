@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00251D88(u8 *dst, u8 *src) {
+void sysLzExpand(u8 *dst, u8 *src) {
     s32 size = (((src[0] << 24) | (src[1] << 16)) | (src[2] << 8)) | ((unsigned long long) src[3]);
     u8 *in = src + 4;
     u8 *start = dst;

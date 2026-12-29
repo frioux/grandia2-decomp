@@ -1,14 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00108100[];
-extern u8 D_00108104[];
-extern u8 D_00108108[];
-extern u8 D_0010810C[];
-extern u8 D_00108110[];
-extern u8 D_00108248[];
-extern u8 D_00108384[];
+extern u8 btlReadBufferPtr[];
 
 void func_019744D8(s32 a0) {
     s32 v4;
@@ -16,20 +11,20 @@ void func_019744D8(s32 a0) {
     v4 = M(s32, a0, 0x118);
     switch (M(s32, v4, 0x28)) {
     case 1:
-        (*(s32 (**)(s32, s32, s32))D_00108248)(6, 88, 0);
+        ArchiveReadAsync(6, 88, 0);
         M(s32, v4, 0x28)++;
         break;
     case 2:
-        if ((*(s32 (**)(s32, s32, s32))D_00108248)(0, 0, 0)) {
-            v8 = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 0);
-            *(s32 *)v4 = (*(s32 (**)(s32))D_00108104)(((u8 *)&v8));
-            v8 = (*(s32 (**)(s32, s32))D_0010810C)(*(s32 *)(*(s32 *)D_00108384), 2);
-            M(s32, v4, 0x8) = (*(s32 (**)(s32))D_00108104)(((u8 *)&v8));
-            M(s32, v4, 0xc) = (*(s32 (**)(s32))D_00108104)(((u8 *)&v8));
+        if (ArchiveReadAsync(0, 0, 0)) {
+            v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
+            *(s32 *)v4 = func_0010F748(((u8 *)&v8));
+            v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
+            M(s32, v4, 0x8) = func_0010F748(((u8 *)&v8));
+            M(s32, v4, 0xc) = func_0010F748(((u8 *)&v8));
             *(s32 *)(M(s32, v4, 0xc)) = ((*(s32 *)(M(s32, v4, 0xc))) & 0xfffffff8);
-            M(s32, v4, 0x4) = (*(s32 (**)(s32, s32))D_00108110)(*(s32 *)(*(s32 *)D_00108384), 1);
-            (*(s32 (**)(s32, s32))D_00108108)(*(s32 *)(*(s32 *)D_00108384), M(s32, v4, 0x8));
-            (*(s32 (**)(s32))D_00108100)(*(s32 *)(*(s32 *)D_00108384));
+            M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
+            func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x8));
+            BattleFree(*(s32 *)(*(s32 *)btlReadBufferPtr));
             M(s32, v4, 0x28) = 0;
         }
         break;

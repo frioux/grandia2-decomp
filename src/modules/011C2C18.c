@@ -1,10 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00102240[];
-extern u8 D_00108140[];
-extern u8 D_001081A0[];
 
 void func_011C2C18(s32 a0, s32 a1) {
     switch (M(s32, a1, 0x160)) {
@@ -18,12 +16,12 @@ void func_011C2C18(s32 a0, s32 a1) {
     case 2:
         if (M(s32, a1, 0x160) == 2) {
             if (M(s32, a1, 0x164) == 20) {
-                M(s32, a1, 0x15c) = (*(s32 (**)(s32, s32))D_00108140)(0x7cc, 0);
+                M(s32, a1, 0x15c) = SePlayHeld(0x7cc, 0);
             } else if (M(s32, a1, 0x164) == 40) {
                 M(s32, a1, 0x1a8) = 0;
                 M(s32, a1, 0x1a4)++;
             } else if (M(s32, a1, 0x164) == 160) {
-                (*(s32 (**)(s32, f32))D_001081A0)(a0, (M(f32, a0, 0x44) + 0.5f));
+                func_0010C908(a0, (M(f32, a0, 0x44) + 0.5f));
                 M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
                 M(f32, a0, 0x40) = M(f32, a0, 0x44);
                 M(s32, a0, 0x34) = 0;
@@ -41,7 +39,7 @@ void func_011C2C18(s32 a0, s32 a1) {
                 M(s32, a1, 0x1a4)++;
                 M(s32, a1, 0x160) = 0;
                 if (M(s32, a1, 0x15c) != -1) {
-                    (*(s32 (**)(s32))D_00102240)(M(s32, a1, 0x15c));
+                    sdStop(M(s32, a1, 0x15c));
                 }
             }
         }

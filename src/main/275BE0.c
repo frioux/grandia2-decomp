@@ -40,8 +40,8 @@ typedef struct SndIopStatus {
     u8 unk58[0x28];
     SndIopStrmRing strm[4];
 } SndIopStatus;
-extern SndIopStatus *D_004017A0;
-extern s16 D_004017C0;
+extern SndIopStatus *sndIopStatus;
+extern s16 sndIopWaitSeq;
 
 typedef struct {
     s32 unk0;
@@ -57,9 +57,9 @@ s32 fsAvailable(u32 arg0, Out46 *arg1) {
     if (arg0 >= 4U) {
         return -2;
     }
-    ret = D_004017A0->strm[arg0].secNum;
-    if (D_004017C0 != 0) {
-        d = D_004017A0->doneSeq - D_004017C0;
+    ret = sndIopStatus->strm[arg0].secNum;
+    if (sndIopWaitSeq != 0) {
+        d = sndIopStatus->doneSeq - sndIopWaitSeq;
         if (d < -0x7FFF) {
             d += 0x10000;
         }
@@ -70,9 +70,9 @@ s32 fsAvailable(u32 arg0, Out46 *arg1) {
     if (arg1 != ((void *)0)) {
         arg1->unk0 = ret;
         arg1->unk4 = 0;
-        arg1->unk8 = D_004017A0->strm[arg0].bufAdr;
-        arg1->unkC = D_004017A0->strm[arg0].bufOfs;
-        arg1->unk10 = D_004017A0->strm[arg0].bufLen;
+        arg1->unk8 = sndIopStatus->strm[arg0].bufAdr;
+        arg1->unkC = sndIopStatus->strm[arg0].bufOfs;
+        arg1->unk10 = sndIopStatus->strm[arg0].bufLen;
     }
     return ret;
 }

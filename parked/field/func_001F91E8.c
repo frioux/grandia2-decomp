@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u16 year;
@@ -11,13 +12,13 @@ typedef struct {
     u8 unk8;
 } RtcDate;
 
-extern void func_001F8B00(void);
+extern void FieldVSyncInstall(void);
 extern void func_001F8CF8(void);
 extern void func_001F8DF8(void);
-extern void func_001F9010(void);
+extern void FieldDrawInit(void);
 extern void func_001F9128(void);
 extern void FieldSetState(s32);
-extern void func_002339C8(s32);
+extern void TexSystemInit(s32);
 extern s32 D_00239370;
 extern s32 D_00239420;
 extern u8 D_0023980E;
@@ -29,8 +30,8 @@ void func_001F91E8(void) {
 
     D_00239370 = 1;
     func_001F8DF8();
-    func_001F8B00();
-    (*(void (**)(RtcDate *)) 0x1017D4)(&date);
+    FieldVSyncInstall();
+    (*(void (**)(RtcDate *)) syRtcGetDateSlot)(&date);
 //{
     seed = date.year + date.unk8 + (date.hour + date.second) + ((date.month + date.day) + (date.minute + date.unk7));
 //|
@@ -160,13 +161,13 @@ void func_001F91E8(void) {
 //|
     seed = date.unk8 + date.year + (date.second + date.hour) + (date.day + date.month + date.unk7 + date.minute);
 //}
-    (*(void (**)(s32)) 0x101980)(seed);
-    (*(void (**)(s32)) 0x101980)(seed);
-    func_001F9010();
+    (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
+    (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
+    FieldDrawInit();
     FieldSetState(0);
-    func_002339C8(D_00239420);
-    (*(void (**)(s32, s32, s32)) 0x100714)(0, 0, 0);
-    (*(void (**)(u16)) 0x100830)((s8) D_0023980E);
+    TexSystemInit(D_00239420);
+    njInitPrint(0, 0, 0);
+    njPrintSize((s8) D_0023980E);
     func_001F8CF8();
     func_001F9128();
 }

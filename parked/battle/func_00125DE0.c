@@ -1,151 +1,134 @@
-/* Parked: score 17190. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "battle.h"
+#include "slots.h"
+#pragma cc 991111-01
 
-extern s32 __divdf3(s32, s64);
-extern s32 __extendsfdf2(f32);
-extern s32 __fixdfsi(s32);
-extern s32 __muldf3(s32, s64);
-extern s32 D_001656E8;
-extern s32 D_00165778;
-extern s64 D_00167A38;
-extern s64 D_00167A40;
-extern s64 D_00167A48;
+/* Parked: score 2075. When the angles are stored among the loads of the pose. */
 
-void func_00125DE0(void *arg0) {
-    u8 sp[48];
-    f32 (*temp_a1)();
-    f32 (*temp_a1_2)();
-    f32 temp_f0;
-    f32 temp_f12;
-    f32 temp_f12_2;
-    f32 temp_f1;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f3;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f0_3;
-    f32 var_f1;
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s64 temp_s1;
-    s64 temp_s1_2;
-    s64 temp_s2;
-    s64 temp_s2_2;
-    s64 temp_s5;
-    s64 temp_s6;
-    void *temp_a0;
-    void *temp_a0_2;
-    void *temp_s0_2;
-    void *temp_s0_3;
-    void *temp_v0_3;
-    void *temp_v0_4;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
+typedef struct {
+    s32 unk0;
+    s32 frames;                 /* +0x4 */
+} Clip00125DE0;
 
-    temp_v0 = (*(s32 *)((u8 *)(s32)((*(void **)((u8 *)(s32)(&D_00165778) + 4))) + 4)) - 1;
-    if (temp_v0 >= 0) {
-        var_f1 = (f32) temp_v0;
-    } else {
-        var_f1 = 2.0f * (f32) ((temp_v0 & 1) | ((u32) temp_v0 >> 1));
+typedef struct {
+    s32 model;                  /* +0x0 */
+    Clip00125DE0 *clip;         /* +0x4 */
+    f32 speed;                  /* +0x8 */
+    f32 frame;                  /* +0xC */
+    Vec3f offset;               /* +0x10 */
+    f32 height;                 /* +0x1C */
+    f32 distance;               /* +0x20 */
+    s32 pitch;                  /* +0x24 */
+    s32 yaw;                    /* +0x28 */
+    s32 roll;                   /* +0x2C */
+    s32 mode;                   /* +0x30 */
+} Follow00125DE0;
+
+typedef struct {
+    Vec3f pos;                  /* +0x0 */
+    Vec3f dir;                  /* +0xC */
+    s32 roll;                   /* +0x18 */
+} Pose00125DE0;
+
+typedef struct {
+    u8 pad0[0x34];
+    Vec3f look;                 /* +0x34 */
+    Vec3f target;               /* +0x40 */
+    s32 pitch;                  /* +0x4C */
+    s32 yaw;                    /* +0x50 */
+    s32 roll;                   /* +0x54 */
+    f32 distance;               /* +0x58 */
+} Shot00125DE0;
+
+typedef struct {
+    s32 kind;                   /* +0x0 */
+    u8 pad4[0x3C];
+    f32 scale;                  /* +0x40 */
+} View00125DE0;
+
+extern Follow00125DE0 D_00165778;
+extern View00125DE0 D_001656E8_ asm("btlCameraShot");
+extern f32 fabsf(f32);
+
+#define POSE (*(Pose00125DE0 **) 0x1020A4)
+#define LENGTH (*(f32 (**)(Vec3f *, Vec3f *)) njDistanceP2PSlot)
+#define ANGLE(x) ((s32) ((x) * 65536.0 / 6.283184))
+
+void func_00125DE0(Shot00125DE0 *shot) {
+    Vec3f zero;
+    Vec3f pos;
+    Vec3f at;
+    f32 reach;
+    f32 c;
+    s32 around;
+
+    if (D_00165778.frame >= (f32) (u32) (D_00165778.clip->frames - 1)) {
+        D_00165778.frame = (u32) (D_00165778.clip->frames - 1);
     }
-    if (var_f1 <= (*(f32 *)((u8 *)(s32)(&D_00165778) + 0xC))) {
-        temp_v0_2 = (*(s32 *)((u8 *)(s32)((*(void **)((u8 *)(s32)(&D_00165778) + 4))) + 4)) - 1;
-        if (temp_v0_2 >= 0) {
-            var_f0 = (f32) temp_v0_2;
+    (*(void (**)(s32, Clip00125DE0 *, f32)) func_00256EC0_2Slot)(D_00165778.model, D_00165778.clip, D_00165778.frame);
+    if (D_00165778.mode == 0) {
+        D_001656E8_.kind = 0x1000;
+        shot->target.y = POSE->pos.y;
+        shot->target.y += D_00165778.height * -POSE->dir.y + D_00165778.offset.y;
+        shot->pitch = ANGLE(acosf(-POSE->dir.y));
+        shot->roll = (POSE->roll + D_00165778.roll) & 0xFFFF;
+        reach = njSqrt(POSE->pos.x * POSE->pos.x + POSE->pos.z * POSE->pos.z);
+        around = ANGLE(atan2f(POSE->pos.x, POSE->pos.z)) + D_00165778.yaw + 0x8000;
+        reach += D_00165778.height * njSqrt(1.0f - POSE->dir.y * POSE->dir.y);
+        shot->target.x = njSin(around) * reach + D_00165778.offset.x;
+        shot->target.z = njCos(around) * reach + D_00165778.offset.z;
+        shot->yaw = (ANGLE(atan2f(POSE->dir.x, POSE->dir.z)) + D_00165778.yaw + 0x8000) & 0xFFFF;
+        c = fabsf(njSin(shot->pitch));
+        if (c < 0.01f) {
+            shot->distance = shot->target.y / D_001656E8_.scale;
         } else {
-            var_f0 = 2.0f * (f32) ((temp_v0_2 & 1) | ((u32) temp_v0_2 >> 1));
+            shot->distance = reach / c / D_001656E8_.scale;
         }
-        (*(f32 *)((u8 *)(s32)(&D_00165778) + 0xC)) = var_f0;
-    }
-    ((s32 (*)())*(s32 *)0x100434)((*(s32 *)((u8 *)(s32)(&D_00165778) + 0)), (*(void **)((u8 *)(s32)(&D_00165778) + 4)), (*(f32 *)((u8 *)(s32)(&D_00165778) + 0xC)));
-    if ((*(s32 *)((u8 *)(s32)(&D_00165778) + 0x30)) == 0) {
-        temp_v1 = *(void **)0x1020A4;
-        temp_a1 = (f32 (*)())*(s32 *)0x101904;
-        temp_f3 = (*(f32 *)((u8 *)(s32)(temp_v1) + 4));
-        (*(s32 *)((u8 *)(s32)(&D_001656E8) + 0)) = 0x1000;
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) = temp_f3;
-        temp_s6 = 0x81E0 << 0x2F;
-        temp_s5 = D_00167A38;
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) = (f32) (temp_f3 + (((*(f32 *)((u8 *)(s32)(&D_00165778) + 0x1C)) * -(*(f32 *)((u8 *)(s32)(temp_v1) + 0x10))) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x14))));
-        (*(s32 *)((u8 *)(s32)(arg0) + 0x4C)) = __fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a1(&D_001656E8, temp_a1, -(*(f32 *)((u8 *)(s32)(temp_v1) + 0x10)))), temp_s6), temp_s5));
-        temp_v0_3 = *(void **)0x1020A4;
-        temp_f0 = (*(f32 *)((u8 *)(s32)(temp_v0_3) + 8));
-        temp_f12 = (*(f32 *)((u8 *)(s32)(temp_v0_3) + 0));
-        (*(s32 *)((u8 *)(s32)(arg0) + 0x54)) = (s32) (((*(s32 *)((u8 *)(s32)(temp_v0_3) + 0x18)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x2C))) & 0xFFFF);
-        temp_v1_2 = *(void **)0x1020A4;
-        temp_f20 = ((f32 (*)())*(s32 *)0x100A4C)((*(s32 *)((u8 *)(s32)(&D_00165778) + 0x2C)), (temp_f12 * temp_f12) + (temp_f0 * temp_f0));
-        temp_f12_2 = (*(f32 *)((u8 *)(s32)(*(void **)0x1020A4) + 0x10));
-        temp_s0 = __fixdfsi(__divdf3(__muldf3(__extendsfdf2(((f32 (*)())*(s32 *)0x10190C)((*(f32 *)((u8 *)(s32)(temp_v1_2) + 0)), (*(f32 *)((u8 *)(s32)(temp_v1_2) + 8)))), temp_s6), temp_s5)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x28)) + 0x8000;
-        temp_f20_2 = temp_f20 + ((*(f32 *)((u8 *)(s32)(&D_00165778) + 0x1C)) * ((f32 (*)())*(s32 *)0x100A4C)((*(s32 *)((u8 *)(s32)(&D_00165778) + 0x28)), 1.0f - (temp_f12_2 * temp_f12_2)));
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x40)) = (f32) ((((f32 (*)())*(s32 *)0x100A44)(temp_s0) * temp_f20_2) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x10)));
-        temp_v0_4 = *(void **)0x1020A4;
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x48)) = (f32) ((((f32 (*)())*(s32 *)0x100598)(temp_s0) * temp_f20_2) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x18)));
-        (*(s32 *)((u8 *)(s32)(arg0) + 0x50)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(((f32 (*)())*(s32 *)0x10190C)((*(f32 *)((u8 *)(s32)(temp_v0_4) + 0xC)), (*(f32 *)((u8 *)(s32)(temp_v0_4) + 0x14)))), temp_s6), temp_s5)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x28)) + 0x8000) & 0xFFFF);
-        temp_f1 = fabsf(((f32 (*)())*(s32 *)0x100A44)((*(s32 *)((u8 *)(s32)(arg0) + 0x4C))));
-        if (temp_f1 < 0.01f) {
-            var_f0_2 = (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) / (*(f32 *)((u8 *)(s32)(&D_001656E8) + 0x40));
+    } else if (D_00165778.mode == 1) {
+        D_001656E8_.kind = 0;
+        shot->pitch = (ANGLE(acosf(-POSE->dir.y)) + D_00165778.pitch) & 0xFFFF;
+        shot->yaw = (ANGLE(atan2f(-POSE->dir.x, -POSE->dir.z)) + D_00165778.yaw) & 0xFFFF;
+        shot->roll = (POSE->roll + D_00165778.roll) & 0xFFFF;
+        if (D_00165778.distance > 0.0f) {
+            reach = D_00165778.distance;
         } else {
-            var_f0_2 = (temp_f20_2 / temp_f1) / (*(f32 *)((u8 *)(s32)(&D_001656E8) + 0x40));
+            zero.x = zero.y = zero.z = 0.0f;
+            pos.x = POSE->pos.x;
+            pos.y = POSE->pos.y;
+            pos.z = POSE->pos.z;
+            reach = LENGTH(&zero, &pos);
         }
-        goto block_19;
-    }
-    if ((*(s32 *)((u8 *)(s32)(&D_00165778) + 0x30)) == 1) {
-        (*(s32 *)((u8 *)(s32)(&D_001656E8) + 0)) = 0;
-        temp_s1 = 0x81E0 << 0x2F;
-        temp_s2 = D_00167A40;
-        temp_a0 = *(s32 *)0x1020A4;
-        (*(s32 *)((u8 *)(s32)(arg0) + 0x4C)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(((s32 (*)())*(s32 *)0x101904)(((s32) (-(*(f32 *)((u8 *)(s32)(*(s32 *)0x1020A4) + 0x10)))))), temp_s1), temp_s2)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x24))) & 0xFFFF);
-        temp_s0_2 = *(s32 *)0x1020A4;
-        var_f0_3 = (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x20));
-        (*(s32 *)((u8 *)(s32)(arg0) + 0x50)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(((s32 (*)())*(s32 *)0x10190C)((*(f32 *)&temp_a0), -(*(f32 *)((u8 *)(s32)(temp_a0) + 0xC)), -(*(f32 *)((u8 *)(s32)(temp_a0) + 0x14)))), temp_s1), temp_s2)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x28))) & 0xFFFF);
-        (*(s32 *)((u8 *)(s32)(arg0) + 0x54)) = (s32) (((*(s32 *)((u8 *)(s32)(temp_s0_2) + 0x18)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x2C))) & 0xFFFF);
-        if (!(var_f0_3 > 0.0f)) {
-            (*(f32 *)(sp + 0x10)) = (*(f32 *)((u8 *)(s32)(temp_s0_2) + 0));
-            (*(f32 *)(sp + 0x14)) = (*(f32 *)((u8 *)(s32)(temp_s0_2) + 4));
-            (*(f32 *)(sp + 0x18)) = (*(f32 *)((u8 *)(s32)(temp_s0_2) + 8));
-            var_f0_3 = ((f32 (*)())*(s32 *)0x1005C4)(sp, (sp + 0x10), 0.0f, 0.0f, 0.0f);
+        {
+            at.x = POSE->pos.x + reach * POSE->dir.x;
+            at.y = POSE->pos.y + reach * POSE->dir.y;
+            at.z = POSE->pos.z + reach * POSE->dir.z;
+            (*(void (**)(void)) njPushMatrixExSlot)();
+            njUnitMatrix(0);
+            (*(void (**)(s32, s32)) njRotateYSlot)(0, shot->yaw);
+            (*(void (**)(s32, Vec3f *, Vec3f *)) njCalcPointSlot)(0, &at, &shot->look);
+            njPopMatrixEx();
         }
-        temp_v1_3 = *(s32 *)0x1020A4;
-        (*(f32 *)(sp + 0x20)) = (*(f32 *)((u8 *)(s32)(temp_v1_3) + 0)) + (var_f0_3 * (*(f32 *)((u8 *)(s32)(temp_v1_3) + 0xC)));
-        (*(f32 *)(sp + 0x24)) = (*(f32 *)((u8 *)(s32)(temp_v1_3) + 4)) + (var_f0_3 * (*(f32 *)((u8 *)(s32)(temp_v1_3) + 0x10)));
-        (*(f32 *)(sp + 0x28)) = (*(f32 *)((u8 *)(s32)(temp_v1_3) + 8)) + (var_f0_3 * (*(f32 *)((u8 *)(s32)(temp_v1_3) + 0x14)));
-        ((s32 (*)())*(s32 *)0x10087C)();
-        ((void (*)())*(s32 *)0x100A98)(0);
-        ((s32 (*)())*(s32 *)0x100924)(0, (*(s32 *)((u8 *)(s32)(arg0) + 0x50)));
-        ((s32 (*)())*(s32 *)0x100414)(0, (sp + 0x20), arg0 + 0x34);
-        ((s32 (*)())*(s32 *)0x10080C)();
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x34)) = (f32) ((*(f32 *)((u8 *)(s32)(arg0) + 0x34)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x10)));
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x38)) = (f32) ((*(f32 *)((u8 *)(s32)(arg0) + 0x38)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x14)));
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x3C)) = (f32) ((*(f32 *)((u8 *)(s32)(arg0) + 0x3C)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x18)));
-        var_f0_2 = (var_f0_3 / (*(f32 *)((u8 *)(s32)(&D_001656E8) + 0x40))) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x1C));
-        goto block_19;
-    }
-    temp_v1_4 = *(s32 *)0x1020A4;
-    temp_a1_2 = *(s32 *)0x101904;
-    (*(s32 *)((u8 *)(s32)(&D_001656E8) + 0)) = 0x1000;
-    temp_s1_2 = 0x81E0 << 0x2F;
-    temp_s2_2 = D_00167A48;
-    (*(f32 *)((u8 *)(s32)(arg0) + 0x40)) = (f32) ((*(f32 *)((u8 *)(s32)(temp_v1_4) + 0)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x10)));
-    (*(f32 *)((u8 *)(s32)(arg0) + 0x44)) = (f32) ((*(f32 *)((u8 *)(s32)(temp_v1_4) + 4)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x14)));
-    (*(f32 *)((u8 *)(s32)(arg0) + 0x48)) = (f32) ((*(f32 *)((u8 *)(s32)(temp_v1_4) + 8)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x18)));
-    temp_a0_2 = *(s32 *)0x1020A4;
-    (*(s32 *)((u8 *)(s32)(arg0) + 0x4C)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(temp_a1_2(&D_001656E8, temp_a1_2, (*(f32 *)((u8 *)(s32)(temp_v1_4) + 0x10)))), temp_s1_2), temp_s2_2)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x24))) & 0xFFFF);
-    temp_s0_3 = *(s32 *)0x1020A4;
-    (*(s32 *)((u8 *)(s32)(arg0) + 0x50)) = (s32) ((__fixdfsi(__divdf3(__muldf3(__extendsfdf2(((s32 (*)())*(s32 *)0x10190C)((*(f32 *)&temp_a0_2), (*(f32 *)((u8 *)(s32)(temp_a0_2) + 0xC)), (*(f32 *)((u8 *)(s32)(temp_a0_2) + 0x14)))), temp_s1_2), temp_s2_2)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x28))) & 0xFFFF);
-    (*(s32 *)((u8 *)(s32)(arg0) + 0x54)) = (s32) (((*(s32 *)((u8 *)(s32)(temp_s0_3) + 0x18)) + (*(s32 *)((u8 *)(s32)(&D_00165778) + 0x2C))) & 0xFFFF);
-    if ((*(f32 *)((u8 *)(s32)(&D_00165778) + 0x20)) > 0.0f) {
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x58)) = (f32) (*(f32 *)((u8 *)(s32)(&D_00165778) + 0x20));
+        shot->look.x += D_00165778.offset.x;
+        shot->look.y += D_00165778.offset.y;
+        shot->look.z += D_00165778.offset.z;
+        shot->distance = reach / D_001656E8_.scale + D_00165778.height;
     } else {
-        (*(f32 *)(sp + 0x10)) = (*(f32 *)((u8 *)(s32)(temp_s0_3) + 0));
-        (*(f32 *)(sp + 0x14)) = (*(f32 *)((u8 *)(s32)(temp_s0_3) + 4));
-        (*(f32 *)(sp + 0x18)) = (*(f32 *)((u8 *)(s32)(temp_s0_3) + 8));
-        var_f0_2 = ((s32 (*)())*(s32 *)0x1005C4)(sp, (sp + 0x10), 0.0f, 0.0f, 0.0f);
-block_19:
-        (*(f32 *)((u8 *)(s32)(arg0) + 0x58)) = var_f0_2;
+        D_001656E8_.kind = 0x1000;
+        shot->target.x = POSE->pos.x + D_00165778.offset.x;
+        shot->target.y = POSE->pos.y + D_00165778.offset.y;
+        shot->target.z = POSE->pos.z + D_00165778.offset.z;
+        shot->pitch = (ANGLE(acosf(POSE->dir.y)) + D_00165778.pitch) & 0xFFFF;
+        shot->yaw = (ANGLE(atan2f(POSE->dir.x, POSE->dir.z)) + D_00165778.yaw) & 0xFFFF;
+        shot->roll = (POSE->roll + D_00165778.roll) & 0xFFFF;
+        if (D_00165778.distance > 0.0f) {
+            shot->distance = D_00165778.distance;
+        } else {
+            zero.x = zero.y = zero.z = 0.0f;
+            pos.x = POSE->pos.x;
+            pos.y = POSE->pos.y;
+            pos.z = POSE->pos.z;
+            shot->distance = LENGTH(&zero, &pos);
+        }
     }
-    (*(f32 *)((u8 *)(s32)(&D_00165778) + 0xC)) = (f32) ((*(f32 *)((u8 *)(s32)(&D_00165778) + 0xC)) + (*(f32 *)((u8 *)(s32)(&D_00165778) + 8)));
+    D_00165778.frame += D_00165778.speed;
 }

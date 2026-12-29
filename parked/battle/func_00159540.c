@@ -47,8 +47,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,8 +99,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct  {
     void *model;
@@ -114,7 +114,7 @@ typedef struct  {
     u8 pad11C[4];
     s32 *id;
 } Actor159540;
-extern void *D_00161874;
+extern void *btlReadBuffer;
 extern s32 ArchiveReadAsync();
 extern void *PackEntry(void *, s32);
 extern void *PackEntryCopy(void *, s32);
@@ -138,15 +138,15 @@ void func_00159540(Actor159540 *actor) {
     if (ArchiveReadAsync(5, (n * 5) + 2, 0, actor) == 0) {
         return;
     }
-    entry = PackEntry(D_00161874, 0);
+    entry = PackEntry(btlReadBuffer, 0);
     load->model = func_0010F748(&entry);
-    entry = PackEntry(D_00161874, 2);
-    if (entry != D_00161874) {
+    entry = PackEntry(btlReadBuffer, 2);
+    if (entry != btlReadBuffer) {
         load->motion = func_0010F748(&entry);
     } else {
         load->motion = (void *) 0;
     }
-    load->data = PackEntryCopy(D_00161874, 1);
-    BattleFree(D_00161874);
+    load->data = PackEntryCopy(btlReadBuffer, 1);
+    BattleFree(btlReadBuffer);
     load->pending = 0;
 }

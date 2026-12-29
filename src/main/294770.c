@@ -3,14 +3,14 @@
 
 /* volatile in delay slots */
 extern void _sceCdCallbackThread(void);
-extern s32 D_003F9F40;
-extern s32 D_003F9F4C;
-extern s32 D_003F9F58;
-extern volatile s32 D_003F9F5C;
-extern void (*D_003F9F8C)(s32);
-extern volatile s32 D_003F9F94;
+extern s32 _sceCdDebug;
+extern s32 _sceCdCbThreadId;
+extern s32 _sceCdCbSema;
+extern volatile s32 _sceCdNCmdBusy;
+extern void (*sceCdCbfunc)(s32);
+extern volatile s32 sceCdCbfunc_num;
 extern s32 _sceCdCbCmd;
-s32 func_00294BD8(void);
+s32 _sceCdPOffInit(void);
 void printf(const char *, ...);
 void ExitDeleteThread(void);
 void WaitSema(s32);
@@ -18,22 +18,22 @@ extern char D_00400210[];
 
 void _sceCdCallbackThread(void) {
     while (1) {
-        WaitSema(D_003F9F58);
+        WaitSema(_sceCdCbSema);
         if (_sceCdCbCmd == -1) {
-            D_003F9F5C = 0;
-            D_003F9F4C = 0;
+            _sceCdNCmdBusy = 0;
+            _sceCdCbThreadId = 0;
             _sceCdCbCmd = 0;
             ExitDeleteThread();
         }
-        if (D_003F9F40 > 0) {
-            printf(D_00400210, D_003F9F8C, D_003F9F94);
+        if (_sceCdDebug > 0) {
+            printf(D_00400210, sceCdCbfunc, sceCdCbfunc_num);
         }
-        if (D_003F9F8C != NULL && D_003F9F94 != 0) {
-            D_003F9F8C(D_003F9F94);
+        if (sceCdCbfunc != NULL && sceCdCbfunc_num != 0) {
+            sceCdCbfunc(sceCdCbfunc_num);
         }
-        if (D_003F9F94 == 0xB) {
-            func_00294BD8();
+        if (sceCdCbfunc_num == 0xB) {
+            _sceCdPOffInit();
         }
-        D_003F9F5C = 0;
+        _sceCdNCmdBusy = 0;
     }
 }

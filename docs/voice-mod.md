@@ -100,7 +100,7 @@ Field hooks (`tools/mod_build.py`):
 | --- | --- |
 | `MsgLayout` | looks the page up and starts its clip |
 | `MsgTick` | holds a self-advancing page for its clip; stops the clip when the page is left or the box is gone |
-| the game-flag read `func_00192360` | while holding, `MsgUpdate` sees the advance flag (0x8F2) clear |
+| the game-flag read `EvtScnrFlagGet` | while holding, `MsgUpdate` sees the advance flag (0x8F2) clear |
 | `MsgClose` | stops the clip |
 | `MsgSetMapData` | stops the clip and reads the new map's index |
 

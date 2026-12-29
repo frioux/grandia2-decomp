@@ -1,10 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001080FC[];
-extern u8 D_001082E4[];
-extern u8 D_001082EC[];
+extern u8 gItemsPtr[];
+extern u8 gPartyMovesPtr[];
 extern s32 func_014C0C70();
 extern s32 func_014C1F48();
 
@@ -15,13 +15,13 @@ s32 func_014C0000(s32 a0) {
     u8 padA;
     u8 padB;
     s32 vC;
-    M(s32, a0, 0x14) = (*(s32 (**)(s32))D_001080FC)(0x868);
+    M(s32, a0, 0x14) = func_0010F410(0x868);
     v4 = M(s32, a0, 0x14);
     if (*(s32 *)(M(s32, a0, 0x18)) < 4) {
         if (M(s32, M(s32, a0, 0x18), 0x48) == 163) {
-            v8 = M(u8, ((*(s32 *)(*(s32 *)D_001082E4)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)D_001082E4)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
+            v8 = M(u8, ((*(s32 *)(*(s32 *)gItemsPtr)) + (M(s32, (s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)gItemsPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x48))), 0x1);
         } else {
-            v8 = M(u8, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)D_001082EC)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x17);
+            v8 = M(u8, (s32)((u8 *)&((struct { u8 b[108]; } *)(*(s32 *)(*(s32 *)gPartyMovesPtr)))[M(s32, M(s32, a0, 0x18), 0x78)]), 0x17);
         }
     } else {
         vC = M(s32, M(s32, a0, 0x18), 0x120);

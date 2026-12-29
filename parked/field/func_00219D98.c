@@ -1,5 +1,6 @@
 /* score 685 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[0x44];
@@ -29,7 +30,7 @@ typedef struct  {
     S219AF8Part parts[1];
 } S219AF8Model;
 extern S219AF8Camera *D_00249458;
-extern u8 *D_0024945C;
+extern u8 *gFldPointLights;
 extern s8 D_0023AF16;
 extern s16 D_0023AF1E;
 extern f32 D_0023AF34;
@@ -50,7 +51,7 @@ typedef struct  {
     f32 to;
     f32 scale[3];
 } S219D98Item;
-extern f32 func_00214870(f32);
+extern f32 InvSqrt(f32);
 
 void func_00219D98(s32 mode) {
     f32 scale;
@@ -61,32 +62,32 @@ void func_00219D98(s32 mode) {
     while (0);
     scale = D_0023AF34 * ((4 - D_0023AF16) * 0.25f);
     if (mode != 2) {
-        (*((void (**)(f32, f32)) 0x100514))(scale, D_0023AF38);
+        njCnkSetSimpleLightIntensity(scale, D_0023AF38);
         item = D_0023AF5C;
         if (item == 0) {
             f32 *camera;
             f32 *dir;
-            (*((void (**)(f32, f32)) 0x100514))(scale + (D_0023AF1E * 0.333f), D_0023AF38);
+            njCnkSetSimpleLightIntensity(scale + (D_0023AF1E * 0.333f), D_0023AF38);
             camera = (f32 *) (((u8 *) D_00249458) + 0x40);
-            (*((void (**)(f32, f32, f32)) 0x10050C))(camera[1], camera[2], camera[3]);
-            dir = (f32 *) D_0024945C;
-            (*((void (**)(f32, f32, f32)) 0x100510))(dir[30], dir[31], dir[32]);
+            njCnkSetSimpleLight(camera[1], camera[2], camera[3]);
+            dir = (f32 *) gFldPointLights;
+            njCnkSetSimpleLightColor(dir[30], dir[31], dir[32]);
         } else {
             f32 from = ((f32 *) item)[8];
             f32 to = ((f32 *) item)[9];
             f32 value;
-            (*((void (**)(f32, f32, f32)) 0x10050C))(((f32 *) item)[4], ((f32 *) item)[5], ((f32 *) item)[6]);
+            njCnkSetSimpleLight(((f32 *) item)[4], ((f32 *) item)[5], ((f32 *) item)[6]);
             if (from <= to) {
                 value = ((f32 *) item)[7];
             } else {
-                value = func_00214870(from);
+                value = InvSqrt(from);
                 value = ((f32 *) item)[7] * ((value * value) * to);
             }
             if (D_0023AF1E != 0) {
                 value += D_0023AF1E * 0.333f;
             }
-            (*((void (**)(f32, f32)) 0x100514))(value, D_0023AF38);
-            (*((void (**)(f32, f32, f32)) 0x100510))(((f32 *) item)[10], ((f32 *) item)[11], ((f32 *) item)[12]);
+            njCnkSetSimpleLightIntensity(value, D_0023AF38);
+            njCnkSetSimpleLightColor(((f32 *) item)[10], ((f32 *) item)[11], ((f32 *) item)[12]);
             if (D_0023AF5C != 0) {
                 matrix = 2;
                 do {
@@ -94,11 +95,11 @@ void func_00219D98(s32 mode) {
                     if (item == 0) {
                         break;
                     }
-                    part = (D_0024945C + (item->part * 0x48)) + 8;
-                    (*((void (**)(s32, f32, f32, f32)) 0x1004F4))(matrix, *((f32 *) (part + 4)), *((f32 *) (part + 8)), *((f32 *) (part + 0xC)));
-                    (*((void (**)(s32, f32, f32)) 0x1004F8))(matrix, *((f32 *) (part + 0x1C)), *((f32 *) (part + 0x20)));
+                    part = (gFldPointLights + (item->part * 0x48)) + 8;
+                    njCnkSetEasyMultiLightPoint(matrix, *((f32 *) (part + 4)), *((f32 *) (part + 8)), *((f32 *) (part + 0xC)));
+                    njCnkSetEasyMultiLightRange(matrix, *((f32 *) (part + 0x1C)), *((f32 *) (part + 0x20)));
                     ;
-                    (*((void (**)(s32, f32, f32, f32)) 0x1004EC))(matrix, (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x24))), (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x28))), (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x2C))));
+                    njCnkSetEasyMultiLightColor(matrix, (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x24))), (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x28))), (*((f32 *) (part + 0x3C))) * (*((f32 *) (part + 0x2C))));
                     matrix++;
                     item = item->next;
                 }
@@ -108,22 +109,22 @@ void func_00219D98(s32 mode) {
     } else {
         f32 *camera;
         f32 *dir;
-        dir = (f32 *) D_0024945C;
+        dir = (f32 *) gFldPointLights;
         camera = (f32 *) (((u8 *) D_00249458) + 0x40);
-        (*((void (**)(f32, f32, f32)) 0x100520))(scale * dir[30], scale * dir[31], scale * dir[32]);
-        (*((void (**)(f32, f32, f32)) 0x100534))(camera[1], camera[2], camera[3]);
-        (*((void (**)(s32, s32)) 0x100530))(1, 1);
+        (*((void (**)(f32, f32, f32)) njCnkSetSimpleMultiLightColorSlot))(scale * dir[30], scale * dir[31], scale * dir[32]);
+        (*((void (**)(f32, f32, f32)) njCnkSetSimpleMultiLightVectorSlot))(camera[1], camera[2], camera[3]);
+        (*((void (**)(s32, s32)) njCnkSetSimpleMultiLightSwitchSlot))(1, 1);
         item = D_0023AF5C;
         if (item != 0) {
             matrix = 2;
             do {
-                S219AF8Part *part = &((S219AF8Model *) D_0024945C)->parts[item->part];
+                S219AF8Part *part = &((S219AF8Model *) gFldPointLights)->parts[item->part];
                 f32 angle;
-                (*((void (**)(s32, f32, f32, f32)) 0x100528))(matrix, item->x, item->y, item->z);
-                (*((void (**)(s32, f32, f32)) 0x10052C))(matrix, part->ry, part->rx);
+                (*((void (**)(s32, f32, f32, f32)) njCnkSetSimpleMultiLightPointSlot))(matrix, item->x, item->y, item->z);
+                (*((void (**)(s32, f32, f32)) njCnkSetSimpleMultiLightRangeSlot))(matrix, part->ry, part->rx);
                 angle = item->angle;
-                (*((void (**)(s32, f32, f32, f32)) 0x100520))(matrix, angle * item->scale[0], angle * item->scale[1], angle * item->scale[2]);
-                (*((void (**)()) 0x100530))(matrix, 1, item);
+                (*((void (**)(s32, f32, f32, f32)) njCnkSetSimpleMultiLightColorSlot))(matrix, angle * item->scale[0], angle * item->scale[1], angle * item->scale[2]);
+                (*((void (**)()) njCnkSetSimpleMultiLightSwitchSlot))(matrix, 1, item);
                 item = item->next;
                 matrix++;
                 if (matrix >= 5) {
@@ -132,9 +133,9 @@ void func_00219D98(s32 mode) {
             }
             while (item != 0);
         }
-        (*((void (**)(void)) 0x10087C))();
-        (*((void (**)(s32)) 0x100A98))(0);
-        (*((void (**)(void)) 0x100524))();
-        (*((void (**)(void)) 0x10080C))();
+        (*((void (**)(void)) njPushMatrixExSlot))();
+        njUnitMatrix(0);
+        njCnkSetSimpleMultiLightMatrices();
+        njPopMatrixEx();
     }
 }

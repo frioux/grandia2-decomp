@@ -1,10 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010805C[];
-extern u8 D_00108140[];
-extern u8 D_0010819C[];
 extern u8 D_0106B0A4[];
 extern s32 func_01069260();
 
@@ -15,7 +13,7 @@ void func_01068E90(s32 a0, s32 a1, s32 a2, s32 a3) {
     v14 = M(s32, v10, 0x118);
     if (a1 < 30) {
         if (a1 == 29) {
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 0, v10, func_01069260);
+            CameraStart(0, 0, v10, func_01069260);
         }
     } else if (a1 < 46) {
         if (a1 == 45) {
@@ -25,7 +23,7 @@ void func_01068E90(s32 a0, s32 a1, s32 a2, s32 a3) {
             M(s32, v10, 0x30) = M(s32, v10, 0x34) = M(s32, v14, 0x4);
             M(f32, v10, 0x38) = M(f32, v10, 0x40) = 0.0f;
             M(f32, v10, 0x44) = (((f32)((u32)(M(s32, M(s32, v10, 0x28), 0x4)))) - 1.0f);
-            M(f32, v10, 0x40) = M(f32, v10, 0x44) = (*(f32 (**)(s32, s32, s32))D_0010819C)(v10, 3, 0);
+            M(f32, v10, 0x40) = M(f32, v10, 0x44) = func_0010C130(v10, 3, 0);
             M(s32, v10, 0x34) = 0;
         } else {
             M(f32, v10, 0xc) = (((f32)(a1 - 30)) / 15.0f);
@@ -39,24 +37,24 @@ void func_01068E90(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     switch (a1) {
     case 7:
-        (*(s32 (**)(s32, s32))D_00108140)(0x9f6, 0);
+        SePlayHeld(0x9f6, 0);
         break;
     case 20:
-        (*(s32 (**)(s32, s32))D_00108140)(0x37e, 0);
+        SePlayHeld(0x37e, 0);
         break;
     case 30:
-        (*(s32 (**)(s32, s32))D_00108140)(0x9f7, 0);
+        SePlayHeld(0x9f7, 0);
         break;
     case 40:
-        (*(s32 (**)(s32, s32))D_00108140)(0x37f, 0);
+        SePlayHeld(0x37f, 0);
         break;
     case 55:
-        (*(s32 (**)(s32, s32))D_00108140)(0x9f8, 0);
+        SePlayHeld(0x9f8, 0);
         break;
     case 105:
-        (*(s32 (**)(s32, s32))D_00108140)(0x9f9, 0);
-        (*(s32 (**)(s32, s32))D_00108140)(0x9fa, 0);
-        (*(s32 (**)(s32, s32))D_00108140)(0x9fb, 0);
+        SePlayHeld(0x9f9, 0);
+        SePlayHeld(0x9fa, 0);
+        SePlayHeld(0x9fb, 0);
         break;
     }
 }

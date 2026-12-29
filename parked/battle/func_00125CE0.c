@@ -1,4 +1,4 @@
-/* Parked: score 270. */
+/* Parked: score 235. */
 #include "common.h"
 
 typedef struct  {
@@ -47,8 +47,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,12 +99,12 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct  {
-    u32 flags;
     s32 unk4;
+    u32 flags;
     f32 unk8;
     s32 unkC;
     s32 unk10;
@@ -121,30 +121,30 @@ extern CameraPath D_00165778;
 extern void func_00125DE0(BattleCamera *, CameraShot *);
 
 void func_00125CE0(u32 flags, s32 unk4, s32 time) {
-    BattleCamera *camera = &D_16D768;
+    BattleCamera *camera = &btlCamera;
     s32 pitch;
     s32 yaw;
     s32 roll;
     f32 distance;
     camera->time = time;
-    D_001656E8.kind = 0;
+    btlCameraShot.kind = 0;
     camera->duration = time;
-    camera->from = D_001656E8.target;
+    camera->from = btlCameraShot.target;
     *((Vec3f *) (&camera->x)) = camera->from;
-    pitch = (u16) D_001656E8.pitch;
-    distance = D_001656E8.distance;
-    yaw = (u16) D_001656E8.yaw;
-    roll = (u16) D_001656E8.roll;
-    camera->from_offset = D_001656E8.offset;
+    pitch = (u16) btlCameraShot.pitch;
+    distance = btlCameraShot.distance;
+    yaw = (u16) btlCameraShot.yaw;
+    roll = (u16) btlCameraShot.roll;
+    camera->from_offset = btlCameraShot.offset;
     camera->offset = camera->from_offset;
     D_00165778.flags = flags;
     camera->pitch = pitch;
-    camera->yaw = yaw;
-    camera->roll = roll;
     D_00165778.unk4 = unk4;
-    camera->from_pitch = pitch;
     camera->from_yaw = yaw;
+    camera->yaw = yaw;
     camera->from_roll = roll;
+    camera->roll = roll;
+    camera->from_pitch = pitch;
     D_00165778.unk8 = 0.5f;
     camera->distance = distance;
     camera->from_distance = distance;

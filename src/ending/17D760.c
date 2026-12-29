@@ -6,7 +6,7 @@ extern u8 *D_0018286C;   /* the map's message data */
 /* Runs a script that is not one of the map's messages, as message 0. */
 
 /* The address of message `id`'s script, or -1. */
-u8 *func_0017D760(u16 id) {
+u8 *EvtScnrFind(u16 id) {
     u16 *entry;
     u16 found;
     u16 offset;

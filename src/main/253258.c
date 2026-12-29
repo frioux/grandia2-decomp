@@ -10,16 +10,16 @@ extern s32 sceMcSync(s32, s32 *, s32 *);
 extern s32 sceMcOpen(s32, s32, const char *, s32);
 extern s32 sceMcRead(s32, void *, s32);
 extern s32 sceMcClose(s32);
-extern s32 func_002528F0(s32);
-extern s32 D_0040A288;
-extern s32 D_0040A28C;
-extern s32 D_0040A290;
+extern s32 mcPortOfDrive(s32);
+extern s32 mcReadFd;
+extern s32 mcReadSize;
+extern s32 mcCurrentDrive;
 
 /* Open a file of the save and start reading it. */
-s32 func_00253268(s32 slot, const char *name, void *buffer, s32 sectors) {
+s32 mcReadStart(s32 slot, const char *name, void *buffer, s32 sectors) {
     s32 cmd;
     s32 result;
-    s32 port = func_002528F0(slot);
+    s32 port = mcPortOfDrive(slot);
     s32 fd;
     s32 size;
     do {
@@ -38,9 +38,9 @@ s32 func_00253268(s32 slot, const char *name, void *buffer, s32 sectors) {
             }
             return -1;
         }
-        D_0040A290 = slot;
-        D_0040A288 = fd;
-        D_0040A28C = size;
+        mcCurrentDrive = slot;
+        mcReadFd = fd;
+        mcReadSize = size;
         return 0;
     }
     return -1;

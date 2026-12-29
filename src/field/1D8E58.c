@@ -22,11 +22,11 @@ typedef struct {
     s16 timer;
 } Act001D8E58;
 
-extern Chr001D8E58 *func_001CEE38(s32 index);
-extern s32 func_001D9AA8(Act001D8E58 *act, f32 *pos, s32 arg2, s32 arg3);
+extern Chr001D8E58 *PartyMemberGet(s32 index);
+extern s32 ChrTenantMoveToward(Act001D8E58 *act, f32 *pos, s32 arg2, s32 arg3);
 
 
-s32 func_001D8E58(void *arg0, Act001D8E58 *o, s32 arg2, s32 frames) {
+s32 ChrTenantOpFleeLeader(void *arg0, Act001D8E58 *o, s32 arg2, s32 frames) {
     Model001D8E58 *m;
     f32 unused[3];
 
@@ -40,10 +40,10 @@ s32 func_001D8E58(void *arg0, Act001D8E58 *o, s32 arg2, s32 frames) {
         o->state = 12;
         o->timer = frames;
     }
-    m = func_001CEE38(0)->model;
+    m = PartyMemberGet(0)->model;
     o->pos[0] = m->pos[0];
     o->pos[1] = m->pos[1];
     o->pos[2] = m->pos[2];
     o->angle = o->value * 360.0 / 65536.0;
-    return func_001D9AA8(o, o->pos, arg2, -1);
+    return ChrTenantMoveToward(o, o->pos, arg2, -1);
 }

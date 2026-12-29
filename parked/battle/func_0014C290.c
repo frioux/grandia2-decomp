@@ -1,5 +1,6 @@
 /* Parked: score 9153. Creates and places the enemies; loop registers and the order of the loads differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -109,14 +110,13 @@ typedef struct {
 
 extern Encounter D_001655C8;
 extern Actor D_00162468[];
-extern Record D_00163A88[];
+extern Record btlEnemies[];
 extern s32 D_00164ACC;
 extern s32 D_00164AD4;
 extern s32 D_00164AF8[];
 extern s32 gSpecialBattle;
 extern void func_0014BF38(Actor *actor, Record *record);
 
-#define Random (*(s32 (**)(void))0x101970)
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames = motion->frames;
@@ -148,7 +148,7 @@ void func_0014C290(Point *places) {
             Actor *actor = &D_00162468[count];
             Record *record;
 
-            record = D_00163A88;
+            record = btlEnemies;
             for (j = 0; j < 8; j++, record++) {
                 if (record->id == D_001655C8.ids[i]) {
                     break;
@@ -158,7 +158,7 @@ void func_0014C290(Point *places) {
                 break;
             }
             actor->unk8 = 5;
-            actor->data = &D_00163A88[j];
+            actor->data = &btlEnemies[j];
             {
                 Motion *motion = record->motion;
                 s32 flags = record->motionFlags;
@@ -232,7 +232,7 @@ void func_0014C290(Point *places) {
         }
         for (i = 0; i < D_00164ACC; i++) {
             for (j = i + 1; j < D_00164ACC; j++) {
-                if (Random() * (1.0f / 32768.0f) < 0.5f) {
+                if (syRand() * (1.0f / 32768.0f) < 0.5f) {
                     s32 swap = order[j];
 
                     order[j] = order[i];
@@ -254,7 +254,7 @@ void func_0014C290(Point *places) {
         order[i] = i;
     }
     for (i = 0; i < D_00164ACC; i++) {
-        weight[i] = (f32)D_00162468[i].data->weight / (f32)total * (Random() * (1.0f / 32768.0f));
+        weight[i] = (f32)D_00162468[i].data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
     }
     for (i = 0; i < D_00164ACC - 1; i++) {
         for (j = i + 1; j < D_00164ACC; j++) {

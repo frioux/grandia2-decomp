@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 id;
@@ -13,18 +14,18 @@ typedef struct {
     u8 padB4[0x1A0];
 } Unit0010C1B0;
 
-extern Unit0010C1B0 D_00161B18[];
+extern Unit0010C1B0 btlUnits[];
 
 /* Turns a unit towards its target, speeding up and slowing down; returns the
  * angle still to go. */
 s32 func_0010C1B0(Unit0010C1B0 *unit) {
-    Unit0010C1B0 *target = &D_00161B18[unit->target];
+    Unit0010C1B0 *target = &btlUnits[unit->target];
     s32 delta;
     s32 speed;
     f32 distance;
 
-    delta = ((s32)((*(f32 (**)(f32, f32))0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
-    distance = (*(f32 (**)(f32))0x100A4C)((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z));
+    delta = ((s32)(atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
+    distance = njSqrt((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z));
     if (distance <= 1.0f) {
         return 0;
     }
@@ -69,7 +70,7 @@ s32 func_0010C1B0(Unit0010C1B0 *unit) {
     } else {
         unit->facing = (unit->facing + speed) & 0xFFFF;
     }
-    delta = ((s32)((*(f32 (**)(f32, f32))0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
+    delta = ((s32)(atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
     if (delta < 0x8000) {
         return delta;
     }
@@ -78,13 +79,13 @@ s32 func_0010C1B0(Unit0010C1B0 *unit) {
 
 /* The same turn with the pace and its limit given. */
 s32 func_0010C460(Unit0010C1B0 *unit, s32 rate, s32 limit) {
-    Unit0010C1B0 *target = &D_00161B18[unit->target];
+    Unit0010C1B0 *target = &btlUnits[unit->target];
     s32 delta;
     s32 speed;
     f32 distance;
 
-    delta = ((s32)((*(f32 (**)(f32, f32))0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
-    distance = (*(f32 (**)(f32))0x100A4C)((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z));
+    delta = ((s32)(atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
+    distance = njSqrt((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z));
     if (distance <= 1.0f) {
         return 0;
     }
@@ -132,7 +133,7 @@ s32 func_0010C460(Unit0010C1B0 *unit, s32 rate, s32 limit) {
     } else {
         unit->facing = (unit->facing + speed) & 0xFFFF;
     }
-    delta = ((s32)((*(f32 (**)(f32, f32))0x10190C)(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
+    delta = ((s32)(atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) - unit->facing) & 0xFFFF;
     if (delta < 0x8000) {
         return delta;
     }

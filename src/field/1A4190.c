@@ -1,22 +1,21 @@
 #include "common.h"
 #include "field_text.h"
 
-extern s32 D_002397D8;
-extern s32 D_002397E0;
+extern s32 gMenuTextTexList;
+extern s32 gMenuHeadingTexList;
 extern u8 gFieldMenuOpen;
-extern u8 *D_0023A368;
+extern u8 *mapModelTable;
 
-void func_0019FE38(TextRender *render, s32 length);
 
-void func_001A4190(s32 row, s32 page) {
+void MenuDrawItemDescription(s32 row, s32 page) {
     TextRender r;
-    u8 *entry = D_0023A368;
+    u8 *entry = mapModelTable;
 
     entry += row * 0x50;
     if (gFieldMenuOpen != 0 && page == 0) {
-        r.texture = &D_002397E0;
+        r.texture = &gMenuHeadingTexList;
     } else {
-        r.texture = &D_002397D8;
+        r.texture = &gMenuTextTexList;
     }
     r.page = page;
     r.width = 0x1E0;
@@ -25,5 +24,5 @@ void func_001A4190(s32 row, s32 page) {
     r.y = 0;
     r.stride = 0x200;
     r.text = entry + 0x12;
-    func_0019FE38(&r, 0x28);
+    TextRenderSjisString(&r, 0x28);
 }

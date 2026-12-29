@@ -2,7 +2,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010836C[];
+extern u8 gSpecialBattlePtr[];
 
 void func_014432E0(s32 a0, s32 a1) {
     s32 v8;
@@ -11,7 +11,7 @@ void func_014432E0(s32 a0, s32 a1) {
     v8 = M(s32, a1, 0x10);
     if (!M(s32, a1, 0x8)) {
         vC = ((M(s32, a1, 0xc)) + 128);
-        if (((*(s32 *)(*(s32 *)D_0010836C) == 6) && (*(s32 *)(M(s32, a1, 0xc)) == 5))) {
+        if (((*(s32 *)(*(s32 *)gSpecialBattlePtr) == 6) && (*(s32 *)(M(s32, a1, 0xc)) == 5))) {
             v10 = (((M(s32, a0, 0x50)) - (M(s32, M(s32, a1, 0xc), 0xa8))) & 0xffff);
             M(f32, a0, 0x58) = 5e+02f;
             M(s32, a0, 0x4c) = 0x3800;

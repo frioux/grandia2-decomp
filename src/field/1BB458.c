@@ -10,11 +10,11 @@ typedef struct {
 } Arrow;
 extern Arrow D_00236DB0;
 extern s32 D_00246A80;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_002421B8;
 
 /* the blinking arrow under a finished page of text */
-void func_001BB458(void) {
+void MsgDrawPageCursor(void) {
     NJS_SPRITE sprite;
 
     if (gMsg.id == MSG_NONE) {
@@ -23,10 +23,10 @@ void func_001BB458(void) {
     if (gBoxes[0].kind == 0xFF && gBoxes[1].kind == gBoxes[0].kind) {
         return;
     }
-    if (func_00192360(0x8F2) != 0) {
+    if (EvtScnrFlagGet(0x8F2) != 0) {
         return;
     }
-    if (func_00192360(0x8D8) != 0) {
+    if (EvtScnrFlagGet(0x8D8) != 0) {
         return;
     }
     if (!(gWin.flags & WIN_PAGE_DONE)) {
@@ -35,7 +35,7 @@ void func_001BB458(void) {
     if (D_00236DB0.state == 0) {
         return;
     }
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = &D_002421B8;
     sprite.ang = 0;
     sprite.sx = 1.0f;

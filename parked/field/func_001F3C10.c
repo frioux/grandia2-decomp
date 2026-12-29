@@ -1,5 +1,6 @@
 /* score 3110. The switch dispatch and the registers holding constants differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct Part {
     u8 pad0[4];
@@ -40,10 +41,10 @@ extern s32 D_00239350;
 extern s32 D_00239354;
 extern u8 D_0023980C;
 extern s32 D_002397F4;
-extern Items *D_002471A8;
+extern Items *gFldTreasureList;
 
-Part *func_00216C98(void *, s32);
-void func_001F7D98(void *, s32, f32, f32, s32);
+Part *ChrModelFindPart(void *, s32);
+void FldMoveCmdGlobalAdd41(void *, s32, f32, f32, s32);
 void func_00217190(void *);
 void func_0021BD60(void *, f32);
 
@@ -60,8 +61,8 @@ void func_001F3C10(void) {
         return;
     }
     frame = D_002397F4;
-    for (i = 0; i < D_002471A8->count; i++) {
-        Item *item = &D_002471A8->items[i];
+    for (i = 0; i < gFldTreasureList->count; i++) {
+        Item *item = &gFldTreasureList->items[i];
         s32 kind, keep, moving;
         Part *part;
         void *model;
@@ -77,13 +78,13 @@ void func_001F3C10(void) {
         switch (kind) {
         case 3:
             model = item->model;
-            part = func_00216C98(model, 1);
+            part = ChrModelFindPart(model, 1);
             part->rx = (part->rx + 0x28F) & 0xFFFF;
             part->flags &= ~2;
-            part = func_00216C98(model, 2);
+            part = ChrModelFindPart(model, 2);
             part->rx = (part->rx - 0x28F) & 0xFFFF;
             part->flags &= ~2;
-            part = func_00216C98(model, 3);
+            part = ChrModelFindPart(model, 3);
             part->rx = (part->rx - 0x51E) & 0xFFFF;
             part->flags &= ~2;
             part->flags &= ~4;
@@ -129,14 +130,14 @@ void func_001F3C10(void) {
                 item->time = 0;
             }
             if (item->time == 0 || item->time == 2) {
-                func_001F7D98(item->model, -1, 1.0f, 0.0f, 1);
+                FldMoveCmdGlobalAdd41(item->model, -1, 1.0f, 0.0f, 1);
             }
         }
         func_00217190(item->model);
         if (moving) {
             f32 size;
 
-            (*(void (**)(s32))0x100594)(0x2400);
+            njControl3D(0x2400);
             model = item->model;
             size = ((Fig *)model)->size;
             if (50.0f < size) {
@@ -146,7 +147,7 @@ void func_001F3C10(void) {
                 size = 25.0f;
             }
             func_0021BD60(model, size);
-            (*(void (**)(s32))0x100594)(0);
+            njControl3D(0);
         }
     }
 }

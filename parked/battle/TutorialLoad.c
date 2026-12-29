@@ -1,5 +1,6 @@
 /* Parked: score 455. Loads a special battle's textures and gives each enemy its tables; the store order around the texture calls differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 name;
@@ -61,10 +62,10 @@ typedef struct {
 } Actor;
 
 extern s32 *D_00161878;
-extern Tutorial *D_00170900;
+extern Tutorial *gTutorial;
 extern s32 ArchiveRead(s32, s32, void *);
 extern Actor D_00162468[];
-extern Enemy D_00163A88[8];
+extern Enemy btlEnemies[8];
 extern u8 *PackEntry(void *, s32);
 extern void *PackEntryCopy(void *, s32);
 extern void *func_0010F410(s32);
@@ -85,38 +86,38 @@ void TutorialLoad(void) {
     s32 i;
     s32 j;
 
-    D_00170900 = 0;
+    gTutorial = 0;
     if (gSpecialBattle >= 0x65) {
-        (*(void (**)(s32))0x101980)(0);
+        (*(void (**)(s32))func_0029BA28_2Slot)(0);
         tutorial = func_0010F410(0xE8);
-        D_00170900 = tutorial;
+        gTutorial = tutorial;
         if (ArchiveRead(2, 0xF, D_00161878) != 0) {
             tutorial->script = PackEntryCopy(D_00161878, gSpecialBattle - 0x65);
-            pixels = (*(s32 *(**)(s32))0x1017A8)(0x8000);
+            pixels = (*(s32 *(**)(s32))memAllocSlot)(0x8000);
             *pixels = 0;
-            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[0], pixels, 0x8902, 0x200, 0x20);
+            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[0], pixels, 0x8902, 0x200, 0x20);
             tutorial->count = 5;
             tutorial->list = tutorial->textures;
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(tutorial->list, &images[0], 0xF6, 0x40800000);
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[1], &images[0], 0xF7, 0x40800000);
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[2], &images[0], 0xF8, 0x40800000);
-            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[1], PackEntry(D_00161878, 5), 0, 0, 0);
-            flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header1, &magic1, images[1].name);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(tutorial->list, &images[0], 0xF6, 0x40800000);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[1], &images[0], 0xF7, 0x40800000);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[2], &images[0], 0xF8, 0x40800000);
+            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[1], PackEntry(D_00161878, 5), 0, 0, 0);
+            flags = njLoadPvrHeader(&header1, &magic1, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[3], &images[1], 0, 0x40000000);
-            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(&images[2], PackEntry(D_00161878, 6), 0, 0, 0);
-            flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header2, &magic2, images[1].name);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[3], &images[1], 0, 0x40000000);
+            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[2], PackEntry(D_00161878, 6), 0, 0, 0);
+            flags = njLoadPvrHeader(&header2, &magic2, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(&tutorial->textures[4], &images[2], 0, 0x40000000);
-            (*(void (**)(void *))0x10077C)(&tutorial->list);
-            (*(void (**)(void *))0x101798)(pixels);
-            enemy = D_00163A88;
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[4], &images[2], 0, 0x40000000);
+            (*(void (**)(void *))njLoadTextureSlot)(&tutorial->list);
+            memFree(pixels);
+            enemy = btlEnemies;
             for (i = 0; i < 8; i++, enemy++) {
                 if (enemy->kind != 0) {
                     enemy->unk64 = *(Block78 *)PackEntry(D_00161878, 0xF - (gSpecialBattle - 0x65) * 2);

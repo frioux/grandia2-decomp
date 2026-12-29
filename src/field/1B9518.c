@@ -25,37 +25,37 @@ typedef struct {
 extern FaceAnims D_00240DD8;
 extern NJS_TEXANIM D_002414A8[];
 extern NJS_TEXANIM D_00237FC0[];
-extern NJS_TEXLIST D_002397B8;
-extern NJS_TEXLIST D_002397C0;
-extern NJS_TEXLIST D_002397D0;
-extern s32 func_00192360(u16 flag);
-extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+extern NJS_TEXLIST msgFaceTexList;
+extern NJS_TEXLIST gMsgTexList;
+extern NJS_TEXLIST gMenuTexList;
+extern s32 EvtScnrFlagGet(u16 flag);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
 /* a member's face, level and state at one place on the screen */
-void func_001B9518(MemberPlace *place, s32 state, s32 member, s32 level) {
+void MenuDrawMemberFace(MemberPlace *place, s32 state, s32 member, s32 level) {
     NJS_SPRITE sprite;
     FaceAnims anims = D_00240DD8;
     Number number;
 
-    sprite.tlist = &D_002397B8;
+    sprite.tlist = &msgFaceTexList;
     sprite.tanim = anims.anim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    if (func_00192360(0x8DF)) {
+    if (EvtScnrFlagGet(0x8DF)) {
         state = 0;
     }
     anims.anim[0].texid = member;
     sprite.p.x = place->x;
     sprite.p.y = place->y;
     DrawSprite2D(&sprite, 0, -16.0f, 0x22);
-    sprite.tlist = &D_002397C0;
+    sprite.tlist = &gMsgTexList;
     sprite.tanim = anims.anim;
     sprite.p.x = place->x;
     sprite.p.y = place->y + 72.0f;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_002414A8;
     sprite.p.x = place->x + 4.0f;
     sprite.p.y = place->y + 80.0f;
@@ -69,8 +69,8 @@ void func_001B9518(MemberPlace *place, s32 state, s32 member, s32 level) {
     number.padding = 1;
     number.color = 0;
     number.suffix = 0;
-    func_001BE838(&sprite, &number);
-    sprite.tlist = &D_002397D0;
+    MenuDrawNumberEx(&sprite, &number);
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237FC0;
     switch (place->side) {
     case 0:

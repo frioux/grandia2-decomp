@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x58];
@@ -16,7 +17,7 @@ extern void func_0015C630(void *object);
 
 void func_0015C728(Object *object) {
     if (func_0015BC90(object, 0, 0.3f) == 0 && func_0015C6A8(object) == 0) {
-        if ((*(s32 (**)(void))0x101970)() * (1.0f / 32768) < 0.2f) {
+        if (syRand() * (1.0f / 32768) < 0.2f) {
             func_0015C630(object);
         } else {
             object->target = func_00159610(object, 0, 4);

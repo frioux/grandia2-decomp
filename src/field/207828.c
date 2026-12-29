@@ -1,11 +1,12 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_002480C0;
 extern s32 D_00247418;
 extern char D_00247420[][32];
 extern char *func_00207788(s32);
 
-void func_00207828(s32 arg0, char *note) {
+void NoteLogAdd(s32 arg0, char *note) {
     char *name;
 
     D_002480C0++;
@@ -13,9 +14,9 @@ void func_00207828(s32 arg0, char *note) {
     if (name == 0) {
         name = STR_00244D60;
     }
-    (*(s32 (**)(char *, char *, s32))0x1019B4)(D_00247420[D_00247418], name, 0x1F);
+    strncpy(D_00247420[D_00247418], name, 0x1F);
     if (note != 0) {
-        (*(s32 (**)(char *, char *, s32))0x1019B8)(D_00247420[D_00247418], note, 0x1F);
+        strncat(D_00247420[D_00247418], note, 0x1F);
     }
     D_00247418++;
     if (D_00247418 >= 100) {
@@ -24,7 +25,7 @@ void func_00207828(s32 arg0, char *note) {
 }
 
 /* the last `count` notes of the log, newest first */
-void func_002078E0(s32 count, char **out) {
+void NoteLogGet(s32 count, char **out) {
     s32 index = D_00247418;
     s32 i;
 
@@ -42,24 +43,24 @@ void func_002078E0(s32 count, char **out) {
 }
 
 extern s32 D_0023A3D8;
-extern void func_001F8288(void);
-extern s32 func_001F8490(void);
-extern s32 func_001FA328(void);
+extern void FieldSoftReset(void);
+extern s32 FieldWaitSecond(void);
+extern s32 FieldSoftResetRequested(void);
 
-s32 func_00207950(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 FieldAfsLoadPartitionRetry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     for (;;) {
-        if (func_001FA328() == 1) {
-            func_001F8288();
+        if (FieldSoftResetRequested() == 1) {
+            FieldSoftReset();
         }
-        if ((*(s32 (**)(s32, s32, s32, s32)) 0x100030)(arg0, arg1, arg2, arg3) == 0) {
+        if (afsLoadPartition(arg0, arg1, arg2, arg3) == 0) {
             break;
         }
-        if (func_001FA328() == 1) {
-            func_001F8288();
+        if (FieldSoftResetRequested() == 1) {
+            FieldSoftReset();
         }
-        func_001F8490();
+        FieldWaitSecond();
         if (++D_0023A3D8 >= 0x15) {
-            (*(void (**)(s32, s32)) 0x103E34)(1, arg0);
+            func_00250730(1, arg0);
         }
     }
     D_0023A3D8 = 0;

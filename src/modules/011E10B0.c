@@ -1,19 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100478[];
-extern u8 D_00100490[];
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_001005F4[];
-extern u8 D_001005F8[];
-extern u8 D_001005FC[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_00100A14[];
-extern u8 D_001080E4[];
-extern u8 D_001080E8[];
 
 void func_011E10B0(s32 a0) {
     s32 v4;
@@ -35,43 +24,43 @@ void func_011E10B0(s32 a0) {
     s32 v5C;
     union { s32 w; u8 b[4]; s8 sb[4]; u16 h[2]; s16 sh[2]; } v60;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0xc));
+    njSetTexture(M(s32, v4, 0xc));
     v8 = ((M(s32, a0, 0x118)) + 80);
     vC = 0;
     while (vC < 11) {
         if (((M(s32, v8, 0xc) > 0) && (0.0f < M(f32, v8, 0x30)))) {
             if (M(f32, v8, 0x30) < 1.0f) {
-                (*(s32 (**)(s32))D_00100594)(0x920);
-                (*(s32 (**)(u32, s32))D_0010097C)(0xffffffff, 0x800);
+                njControl3D(0x920);
+                njSetConstantAttr(0xffffffff, 0x800);
                 v10[0] = (M(f32, v8, 0x30) - 1.0f);
                 v10[1] = v10[2] = v10[3] = 0.0f;
-                (*(s32 (**)(s32))D_00100980)(((u8 *)v10));
+                njSetConstantMaterial(((u8 *)v10));
             } else {
                 v10[0] = v10[1] = v10[2] = v10[3] = 1.0f;
-                (*(s32 (**)(s32))D_00100980)(((u8 *)v10));
-                (*(s32 (**)(s32))D_00100594)(0x100);
+                njSetConstantMaterial(((u8 *)v10));
+                njControl3D(0x100);
             }
             M(f32, M(s32, v4, 0x8), 0x8) = *(f32 *)v8;
             M(f32, M(s32, v4, 0x8), 0xc) = M(f32, v8, 0x4);
             M(f32, M(s32, v4, 0x8), 0x10) = M(f32, v8, 0x8);
             M(s32, M(s32, v4, 0x8), 0x18) = M(s32, v8, 0x1c);
-            if (!((*(s32 (**)(s32, s32))D_001080E4)(v8, a0))) {
-                (*(s32 (**)(s32))D_00100478)(M(s32, v4, 0x8));
+            if (!(func_00122150(v8, a0))) {
+                njCnkEasyDrawObject(M(s32, v4, 0x8));
             } else {
-                (*(s32 (**)(s32))D_00100490)(M(s32, v4, 0x8));
+                njCnkEasyMultiDrawObject(M(s32, v4, 0x8));
             }
         }
         vC = (vC + 1);
         v8 = (v8 + 52);
     }
-    (*(s32 (**)(s32))D_001080E8)(0);
+    DrawViewSet(0);
     v10[0] = v10[1] = v10[2] = v10[3] = 1.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)v10));
-    (*(s32 (**)(s32))D_00100594)(0x100);
+    njSetConstantMaterial(((u8 *)v10));
+    njControl3D(0x100);
     vC = ((M(s32, a0, 0x118)) + 80);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
-    (*(s32 (**)(s32))D_001005FC)(1);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+    njDrawPolygon3DExStart(1);
     v8 = 0;
     while (v8 < 11) {
         if (((M(s32, vC, 0xc) > 0) && (0.0f < M(f32, vC, 0x30)))) {
@@ -87,12 +76,12 @@ void func_011E10B0(s32 a0) {
             v34 = (M(f32, vC, 0x4) - 1e+01f);
             v44 = (M(f32, vC, 0x28) + 1e+01f);
             v54 = (M(f32, vC, 0x28) - 1e+01f);
-            (*(s32 (**)(s32, s32))D_001005F8)(((u8 *)v20), 4);
+            njDrawPolygon3DExSetData(((u8 *)v20), 4);
         }
         v8 = (v8 + 1);
         vC = (vC + 52);
     }
-    (*(s32 (**)(void))D_001005F4)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
+    njDrawPolygon3DExEnd();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
 }

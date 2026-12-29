@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern void *D_00246BC0;
+extern void *gShopCards;
 
-void func_001C3980(void) {
+void ShopCardsStep(void) {
     s32 var_a1;
     void *var_v1;
     var_a1 = 3;
-    var_v1 = D_00246BC0;
+    var_v1 = gShopCards;
     do {
         var_a1 -= 1;
         if ((*((s8 *) (((u8 *) var_v1) + 2))) != 0) {

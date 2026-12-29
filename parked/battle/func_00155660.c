@@ -1,5 +1,6 @@
 /* Parked: score 1360, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u32 unk0;
@@ -91,7 +92,7 @@ typedef struct {
     s32 running;
 } Work;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Move *gPartyMoves;
 extern s32 D_00164ACC;
 extern f32 D_00166058[];
@@ -112,9 +113,7 @@ extern void SoundSetVolume(s32, s32, s32);
 extern void *func_0010F410(s32);
 extern void BattleFree(void *);
 
-#define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
-#define ANGLE(x, z) ((s32)((double)ATAN2(x, z) * 65536.0 / 6.283185307179586))
-#define Ceil (*(f32 (**)(f32))0x10193C)
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames;
@@ -134,7 +133,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
 void func_00155660(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
-    Actor *target = &D_00161B18[actor->target];
+    Actor *target = &btlUnits[actor->target];
     s32 old;
     f32 key;
     f32 penalty;
@@ -191,7 +190,7 @@ void func_00155660(Actor *actor) {
 
                 actor->rate = actor->wait = 0.0f;
                 move = &gPartyMoves[actor->item];
-                if (actor->points < (s32)Ceil(move->cost * D_00166058[actor->index] + 0.001f) || (actor->status & 0x20) || ((move->flags & 0x80) && move->type == 1 && !(target->status & 0x80))) {
+                if (actor->points < (s32)floorf(move->cost * D_00166058[actor->index] + 0.001f) || (actor->status & 0x20) || ((move->flags & 0x80) && move->type == 1 && !(target->status & 0x80))) {
                     actor->unkC0 = 1;
                     actor->wait = move->speed * 0.0001f - D_00166148[actor->index];
                     actor->previous = actor->position;
@@ -202,7 +201,7 @@ void func_00155660(Actor *actor) {
                 MessageShow(gPartyMoves[actor->item].name, 0x12, 0xB4);
                 SoundSetVolume(0x7E, 0xE0, 0xF5);
                 func_0015E388(actor->index, 2);
-                actor->points -= (s32)Ceil(move->cost * D_00166058[actor->index] + 0.001f);
+                actor->points -= (s32)floorf(move->cost * D_00166058[actor->index] + 0.001f);
                 if (actor->points < 0) {
                     actor->points = 0;
                 } else if (actor->points > actor->maxPoints) {

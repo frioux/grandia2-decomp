@@ -15,7 +15,7 @@ typedef struct {
 extern Panel D_00237978[];
 
 /* steps the panels' slides */
-void func_001BD460(void) {
+void MenuMemberPanelsMove(void) {
     Panel *panel;
     s32 i;
 

@@ -1,5 +1,6 @@
 /* Parked: score 788. Two saved registers are swapped and the corner stores are in another order. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u32 unk0[2];
@@ -32,9 +33,9 @@ typedef struct  {
     f32 v;
     u32 color;
 } Corner00114880;
-extern Pad00114880 D_00161808[];
-extern s32 D_00164B2C;
-extern s32 D_00164B30;
+extern Pad00114880 btlPads[];
+extern s32 btlDebugCursor;
+extern s32 btlDebugUnit;
 extern char D_00167398[];
 extern char D_001673A0[];
 extern char D_001673B0[];
@@ -48,33 +49,33 @@ void func_00114880(void) {
     Corner00114880 corner[4];
     Texture00114880 *texture;
     Image00114880 *image;
-    if (D_00161808[1].pressed & 0x30) {
-        D_00164B2C ^= 1;
+    if (btlPads[1].pressed & 0x30) {
+        btlDebugCursor ^= 1;
     }
-    if (D_00161808[1].pressed & 0x40) {
-        if (D_00161808[1].held & 4) {
-            D_00164B30 -= 10;
+    if (btlPads[1].pressed & 0x40) {
+        if (btlPads[1].held & 4) {
+            btlDebugUnit -= 10;
         } else {
-            D_00164B30 -= 1;
+            btlDebugUnit -= 1;
         }
-        if (D_00164B30 < 0) {
-            D_00164B30 = (*(*((u32 **) 0x1020C0))) - 1;
+        if (btlDebugUnit < 0) {
+            btlDebugUnit = (*(*((u32 **) 0x1020C0))) - 1;
         }
     } else
-        if (D_00161808[1].pressed & 0x80) {
-        if (D_00161808[1].held & 4) {
-            D_00164B30 += 10;
+        if (btlPads[1].pressed & 0x80) {
+        if (btlPads[1].held & 4) {
+            btlDebugUnit += 10;
         } else {
-            D_00164B30 += 1;
+            btlDebugUnit += 1;
         }
-        if (D_00164B30 >= (*(*((u32 **) 0x1020C0)))) {
-            D_00164B30 = 0;
+        if (btlDebugUnit >= (*(*((u32 **) 0x1020C0)))) {
+            btlDebugUnit = 0;
         }
     }
-    texture = (*(*((Texture00114880 ***) 0x1020BC))) + D_00164B30;
+    texture = (*(*((Texture00114880 ***) 0x1020BC))) + btlDebugUnit;
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_00167398);
     image = &texture->image;
-    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001673A0, D_00164B30, *(*((u32 **) 0x1020C0)));
+    ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001673A0, btlDebugUnit, *(*((u32 **) 0x1020C0)));
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_001673B0, texture->unk0);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_001673C0, texture->unk4);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001673D0, texture->unk10);
@@ -90,7 +91,7 @@ void func_00114880(void) {
     corner[2].u = (corner[3].u = 1.0f);
     corner[0].v = (corner[2].v = 0.0f);
     corner[1].v = (corner[3].v = 1.0f);
-    if (D_00164B2C == 0) {
+    if (btlDebugCursor == 0) {
         corner[0].x = (corner[1].x = 352.0f);
         corner[0].y = (corner[2].y = 192.0f);
         corner[1].y = (((f32) image->height) * (256.0f / ((f32) image->width))) + 192.0f;
@@ -107,7 +108,7 @@ void func_00114880(void) {
         corner[3].y = 448.0f;
     }
     do {
-        (*((void (**)(Corner00114880 *, s32, s32, s32)) 0x10061C))(corner, 4, texture->unk0, 1);
+        (*((void (**)(Corner00114880 *, s32, s32, s32)) njDrawTextureSlot))(corner, 4, texture->unk0, 1);
     }
     while (0);
 }

@@ -1,13 +1,14 @@
 #include "common.h"
+#include "slots.h"
 
-extern void func_001A1E50(s32);
-extern void func_001A2628();
-extern void func_001FBA00(s32);
+extern void MenuFreeTextures(s32);
+extern void MenuSetupStatusLabels();
+extern void FieldRunProgram(s32);
 
 void func_001FBB58(s32 arg0) {
-    func_001A1E50(0x10);
-    func_001FBA00(arg0);
-    func_001A2628();
+    MenuFreeTextures(0x10);
+    FieldRunProgram(arg0);
+    MenuSetupStatusLabels();
 }
 
 typedef struct {
@@ -21,20 +22,20 @@ typedef struct {
     u8 pad1C[0x20];
     f32 zoom;
 } Camera;
-extern void func_001F36E0(Vec *, Vec *);
-extern void func_001F3990(Vec *, Vec *);
-extern void func_001F7A48(s32, s32);
-extern void func_001F7AB0(s32, f32);
-extern void func_001FA970(void);
-extern s32 func_00210500(s32, u8 *, s32);
+extern void OccRotToVecStub(Vec *, Vec *);
+extern void OccVecToRotStub(Vec *, Vec *);
+extern void FldMoveCmdGlobalAdd11(s32, s32);
+extern void FldMoveCmdGlobalAdd12(s32, f32);
+extern void FieldDraw(void);
+extern s32 CamScrExec(s32, u8 *, s32);
 extern Camera *func_0021A4C0(s32);
-extern void func_00222500(u32, f32);
+extern void FadeSet(u32, f32);
 extern s32 D_00239458;
 extern s32 D_0023947C;
 extern s32 D_00239480;
 extern s32 D_00239484;
 extern s32 D_00239488;
-extern u8 D_00239DB8[];
+extern u8 camField[];
 extern f32 D_00247200[2];
 extern f32 D_00247208;
 extern f32 D_0024720C;
@@ -47,13 +48,13 @@ s32 FieldBattleTransitionTick(void) {
     Camera *camera;
 
     if (D_00239458 < 4) {
-        func_001FA970();
+        FieldDraw();
         switch (D_00239458) {
         case 0:
-            D_00239484 = func_00210500(D_00239484, D_00239DB8, 0);
+            D_00239484 = CamScrExec(D_00239484, camField, 0);
             if (D_00239480 == 15) {
-                func_00222500(0, 0.0f);
-                func_001F7AB0(30, 1.0f);
+                FadeSet(0, 0.0f);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             D_00239480++;
             if (D_00239484 == 0) {
@@ -63,10 +64,10 @@ s32 FieldBattleTransitionTick(void) {
             }
             break;
         case 1:
-            D_00239488 = func_00210500(D_00239488, D_00239DB8, 0);
+            D_00239488 = CamScrExec(D_00239488, camField, 0);
             if (D_00239480 == 15) {
-                func_00222500(0, 0.0f);
-                func_001F7AB0(30, 1.0f);
+                FadeSet(0, 0.0f);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             D_00239480++;
             if (D_00239488 == 0) {
@@ -80,7 +81,7 @@ s32 FieldBattleTransitionTick(void) {
             offset.x = -camera->position.x;
             offset.y = -camera->position.y;
             offset.z = -camera->position.z;
-            func_001F36E0(&offset, &angle);
+            OccRotToVecStub(&offset, &angle);
             if (D_00239480 == 0) {
                 D_00247200[0] = angle.x;
                 D_00247200[1] = angle.y;
@@ -88,20 +89,20 @@ s32 FieldBattleTransitionTick(void) {
             }
             camera->zoom += 0.07f;
             angle.y += D_00239480 * 3;
-            func_001F3990(&angle, &offset);
+            OccVecToRotStub(&angle, &offset);
             camera->position.x = offset.x;
             camera->position.y = offset.y;
             camera->position.z = offset.z;
             if (D_00239480 == 15) {
-                func_00222500(0xFFFFFF, 0.0f);
-                func_001F7AB0(30, 1.0f);
+                FadeSet(0xFFFFFF, 0.0f);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             if (D_00239480 == 45) {
-                func_001F7A48(0, 15);
+                FldMoveCmdGlobalAdd11(0, 15);
             }
             D_00239480++;
             if (D_00239480 > 60) {
-                func_001F3990((Vec *) D_00247200, &offset);
+                OccVecToRotStub((Vec *) D_00247200, &offset);
                 camera->position.x = offset.x;
                 D_00239480 = 0;
                 camera->position.y = offset.y;
@@ -117,11 +118,11 @@ s32 FieldBattleTransitionTick(void) {
             }
             camera->zoom += 0.08f;
             if (D_00239480 == 15) {
-                func_00222500(0xFFFFFF, 0.0f);
-                func_001F7AB0(30, 1.0f);
+                FadeSet(0xFFFFFF, 0.0f);
+                FldMoveCmdGlobalAdd12(30, 1.0f);
             }
             if (D_00239480 == 45) {
-                func_001F7A48(0, 15);
+                FldMoveCmdGlobalAdd11(0, 15);
             }
             D_00239480++;
             if (D_00239480 > 60) {
@@ -133,7 +134,7 @@ s32 FieldBattleTransitionTick(void) {
         }
     } else {
         if (D_00239480 == 0) {
-            (*(void (**)(void)) 0x1019CC)();
+            func_0025FB98();
             D_0023947C = 1;
             D_00239480++;
             return 0;
@@ -146,8 +147,8 @@ s32 FieldBattleTransitionTick(void) {
                 return 1;
             }
         } else {
-            func_00222500(0, 0.0f);
-            func_001F7AB0(15, 1.0f);
+            FadeSet(0, 0.0f);
+            FldMoveCmdGlobalAdd12(15, 1.0f);
         }
     }
     return 0;

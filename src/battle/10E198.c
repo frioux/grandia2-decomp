@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -9,7 +10,7 @@ typedef struct {
     Vec0010E198 *pos;
 } Sprite0010E198;
 
-#define DRAW (*(void (**)(Sprite0010E198 *, s32, f32, s32))0x100648)
+#define DRAW (*(void (**)(Sprite0010E198 *, s32, f32, s32))njDrawTriangle2DSlot)
 
 void func_0010E198(Sprite0010E198 *sprite, s32 outline, f32 z, f32 dx) {
     Vec0010E198 pos[4];

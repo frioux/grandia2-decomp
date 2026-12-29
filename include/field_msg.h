@@ -8,6 +8,8 @@
 
 #include "common.h"
 #include "sd.h"
+#include "field_pad.h"
+#include "slots.h"
 
 /* MsgState.flags */
 #define MSG_RUN_ON_REQUEST 0x01
@@ -109,63 +111,101 @@ typedef struct {
     s8 used;
     u8 flags;
     s16 sound;
-    s8 unk4;
-    s8 unk5;
-    u16 unk6;
+    s8 state; /* the driver's state, as SndUpdateSlots last saw it */
+    u8 unk5;
+    u16 unk6; /* volume */
 } SndSlot;
+
+/* A sound placed in the map; the manager has 64. */
+typedef struct {
+    s16 sound;
+    u8 pad2[2];
+    s16 handle; /* < 0: not playing */
+    s16 unk6;
+    u8 pad8[4];
+    u16 flags; /* 1: looping */
+    u8 padE[0x16];
+    s32 volume;
+    u8 pad28[0x44];
+} SndEmitter;
 
 /* The sound manager (0x237238). */
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 count;
+    s32 emitterCount;
+    SndEmitter *emitters;
+    s32 slotCount;
     SndSlot *slots;
-    s32 unk10;
+    s32 voiceCount;
     struct {
         s16 sound;
         s16 unk2;
     } voices[16];
 } SndManager;
 
-/* The sound driver, through the main executable's table at 0x102200. */
-#define sdPrepare (*(s32 (**)(void *))0x102220)
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdPlay (*(s32 (**)(void *))0x102238)
-#define sdStop (*(void (**)(s32))0x102240)
+/* The driver's status of a handle, the part the field's own copies declare. */
+typedef struct {
+    s8 state;
+    s8 type;
+    s8 bank;
+    u8 unk3;
+    s32 unk4;
+} SndStatus;
+
+/* The sound driver, through the main executable's table at 0x102200. The tables
+ * are words, not function pointers: read as such, an entry is loaded after the
+ * words of the request before the call are stored. */
+#define sdPrepare ((s32 (*)(void *))*(s32 *)sdPrepare_3Slot)
+#define sdGetStatusFn ((s32 (*)(s32, SdStatus *))*(s32 *)sdGetStatusSlot)
+#define sdPlayFn ((s32 (*)(void *))*(s32 *)sdPlaySlot)
+#define sdStopFn ((void (*)(s32))*(s32 *)sdStopSlot)
+
+/* A bank of sound effects in memory, for the driver to copy. */
+typedef struct {
+    s32 unk0;
+    s32 bank;    /* its number, the bank's first half word */
+    s32 address;
+    s32 unkC;
+} SndBankRequest;
+
+#define sdLoadBankFn ((void (*)(SndBankRequest *))*(s32 *)sdLoadBankSlot)
+#define sdLoadBankEnd ((void (*)(void))*(s32 *)sdFlushSlot)
+
+static inline void SndSendBank(s16 *bank) {
+    SndBankRequest r;
+
+    r.bank = *bank;
+    r.unk0 = 0;
+    r.address = (s32)bank;
+    r.unkC = 0;
+    sdLoadBankFn(&r);
+    sdLoadBankEnd();
+}
 
 /* The C library, through the table at 0x101900. */
-#define sysSprintf (*(s32 (**)(char *, char *, ...))0x101998)
-#define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)
-#define sysMemcpy (*(void *(**)(void *, void *, s32))0x1019A0)
-
-/* The game's controller state: buttons newly pressed this frame at +0x10. */
-typedef struct {
-    u8 pad0[8];
-    s32 held;
-    s32 unkC;
-    s32 pressed;
-} FieldPad;
+#define sysSprintf ((s32 (*)(char *, char *, ...))*(s32 *)sprintfSlot)
+#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)memsetSlot)
+#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)memcpySlot)
 
 #define PAD_B 0x02
 #define PAD_A 0x04
 #define PAD_UP 0x10
 #define PAD_DOWN 0x20
 
-extern MsgState D_00236CC0;
-extern MsgWindow D_00236CE8;
+extern MsgState gMsgState;
+extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[MSG_CHANNELS];
 
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[MSG_PORTRAITS];
+extern MsgPortrait gMsgPortraits[MSG_PORTRAITS];
 
-#define gMsg D_00236CC0
+#define gMsg gMsgState
 #define gBoxes D_00236CD0
-#define gPortraits D_00236D10
-#define gWin D_00236CE8
+#define gPortraits gMsgPortraits
+#define gWin gMsgWindow
 #define gChannels D_00236D28
 
-s32 func_00192360(s32 flag); /* MsgTestFlag */
-SndManager *func_0019C260(void);
+s32 EvtScnrFlagGet(s32 flag);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);

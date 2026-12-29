@@ -1,5 +1,6 @@
 /* Parked: score 1965. The command target chooser; a few registers and the last state stores differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     u8 unk0[0x78];
@@ -77,8 +78,8 @@ typedef struct {
 
 extern Select *D_001703C0;
 extern Cursor D_001703C8;
-extern Pad D_00161808;
-extern Save D_00164F50;
+extern Pad btlPads;
+extern Save btlOptions;
 extern s32 D_00164AD8[];
 extern char D_00169260[][0x14];
 extern char D_001692B0[][0x14];
@@ -90,17 +91,17 @@ extern s32 TextWidth(char *, s32);
 extern void func_0013EE38(void);
 extern void func_0014A520(Member *, Sheet *, s32);
 
-#define RELEASE (*(void (**)(void *))0x1008AC)
-#define SHOW (*(void (**)(void *))0x100A14)
+#define RELEASE (*(void (**)(void *))njReleaseTextureSlot)
+#define SHOW (*(void (**)(void *))njSetTextureSlot)
 
 #define GIVE_BACK(slot)                                       \
     {                                                         \
         if (sheet->slot > 0) {                                \
-            D_00164F50.counts[sheet->slot]++;                 \
-            if (D_00164F50.counts[sheet->slot] < 0) {         \
-                D_00164F50.counts[sheet->slot] = 0;           \
-            } else if (D_00164F50.counts[sheet->slot] >= 0x64) { \
-                D_00164F50.counts[sheet->slot] = 0x63;        \
+            btlOptions.counts[sheet->slot]++;                 \
+            if (btlOptions.counts[sheet->slot] < 0) {         \
+                btlOptions.counts[sheet->slot] = 0;           \
+            } else if (btlOptions.counts[sheet->slot] >= 0x64) { \
+                btlOptions.counts[sheet->slot] = 0x63;        \
             }                                                 \
         }                                                     \
         sheet->slot = item;                                   \
@@ -131,7 +132,7 @@ s32 func_0013F218(void) {
                 type = actor->info->type;
                 sheet = &actor->sheet;
                 item = menu->items[D_001703C8.cursor[D_001703C8.page]];
-                D_00164F50.counts[item]--;
+                btlOptions.counts[item]--;
                 result = 3;
                 switch ((s8)(gItems[item].kind - 4)) {
                     case 0:
@@ -157,7 +158,7 @@ s32 func_0013F218(void) {
             } else {
                 result = 2;
                 if (D_001703C8.page < 4) {
-                    D_00164F50.counts[actor->choice]--;
+                    btlOptions.counts[actor->choice]--;
                     D_00164AD8[menu->actor->index] = menu->actor->choice;
                 }
             }
@@ -177,12 +178,12 @@ s32 func_0013F218(void) {
         }
         cursor = D_001703C8.cursor[D_001703C8.page];
         top = D_001703C8.top[D_001703C8.page];
-        if (D_00161808.held & 0x30000) {
+        if (btlPads.held & 0x30000) {
             if (menu->time < 2) {
                 return 0;
             }
             SePlay(5, 0);
-            if (D_00161808.held & 0x20000) {
+            if (btlPads.held & 0x20000) {
                 do {
                     if (--D_001703C8.page < 0) {
                         D_001703C8.page = D_001703C8.mode == 0 ? 4 : 3;
@@ -206,7 +207,7 @@ s32 func_0013F218(void) {
             menu->width = TextWidth(names[D_001703C8.page], 0xC);
             return 0;
         }
-        if (D_00161808.held & 0x10) {
+        if (btlPads.held & 0x10) {
             if (cursor > 0) {
                 cursor--;
                 if (cursor < top) {
@@ -216,7 +217,7 @@ s32 func_0013F218(void) {
                     }
                 }
             }
-        } else if (D_00161808.held & 0x20) {
+        } else if (btlPads.held & 0x20) {
             count = menu->counts[D_001703C8.page];
             if (cursor < count - 1) {
                 cursor++;
@@ -227,7 +228,7 @@ s32 func_0013F218(void) {
                     }
                 }
             }
-        } else if (D_00161808.held & 0x40) {
+        } else if (btlPads.held & 0x40) {
             if (cursor > 0) {
                 cursor -= 6;
                 top -= 6;
@@ -238,7 +239,7 @@ s32 func_0013F218(void) {
                     top = 0;
                 }
             }
-        } else if (D_00161808.held & 0x80) {
+        } else if (btlPads.held & 0x80) {
             count = menu->counts[D_001703C8.page];
             if (cursor < count - 1) {
                 top += 6;
@@ -259,8 +260,8 @@ s32 func_0013F218(void) {
             menu->unk1C = 0;
             menu->unk20 = 0;
         }
-        if (D_00161808.held & 6) {
-            if (D_00161808.held & 2) {
+        if (btlPads.held & 6) {
+            if (btlPads.held & 2) {
                 SePlay(3, 0);
                 menu->time = 0;
             } else if (menu->counts[D_001703C8.page] != 0 && !(menu->flags[D_001703C8.cursor[D_001703C8.page]] & 0x100)) {

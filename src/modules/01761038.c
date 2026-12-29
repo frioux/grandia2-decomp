@@ -1,9 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010805C[];
-extern u8 D_001081B4[];
 extern s32 func_01760058(s32, s32);
 extern s32 func_01760D20(s32, s32);
 extern s32 func_01760FB0(s32);
@@ -27,13 +26,13 @@ void func_01761038(s32 a0) {
         M(s32, vC, 0x4) = v4;
         switch (M(s32, v4, 0x428)) {
         case 0:
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 128, v8, func_01761C88);
+            CameraStart(0, 128, v8, func_01761C88);
             break;
         case 1:
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 128, v8, func_01761D58);
+            CameraStart(0, 128, v8, func_01761D58);
             break;
         case 2:
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 128, v8, func_01761EA0);
+            CameraStart(0, 128, v8, func_01761EA0);
             break;
         }
         M(s32, v8, 0x50)++;
@@ -46,8 +45,8 @@ void func_01761038(s32 a0) {
     case 2:
         func_01760D20(a0, v4);
         if (((M(s32, a0, 0xc) < 33) && (M(s32, v4, 0x428) == 2))) {
-            (*(s32 (**)(s32, s32, f32))D_001081B4)(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            (*(s32 (**)(s32, s32, f32))D_001081B4)(v8, 2, 1.0f);
+            func_0010D370(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            func_0010D370(v8, 2, 1.0f);
         }
         if (!(M(s32, v4, 0x3e8)) && (M(s32, a0, 0xc) >= 65) && (M(s32, a0, 0x8) == 2)) {
             M(s32, a0, 0x24) = func_017619A0;
@@ -65,8 +64,8 @@ void func_01761038(s32 a0) {
         break;
     case 4:
         if (((M(s32, v4, 0x428) == 2) && (M(s32, a0, 0xc) < 33))) {
-            (*(s32 (**)(s32, s32, f32))D_001081B4)(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            (*(s32 (**)(s32, s32, f32))D_001081B4)(v8, 2, 1.0f);
+            func_0010D370(v8, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            func_0010D370(v8, 2, 1.0f);
         } else if (M(s32, a0, 0xc) == 64) {
             M(s32, a0, 0x24) = 0;
             func_01760FB0(a0);

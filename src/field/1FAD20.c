@@ -1,7 +1,8 @@
 #include "common.h"
+#include "field_light.h"
 
-void func_001FAD20(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 4)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 8)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0xC)) = fparg2;
+void LightSetPositionXYZState(FieldLight *light, f32 x, f32 y, f32 z) {
+    light->pos[0] = x;
+    light->pos[1] = y;
+    light->pos[2] = z;
 }

@@ -1,14 +1,25 @@
 #include "common.h"
 
-void func_002156E8(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+typedef struct {
+    u8 pad0[0x8];
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    u8 pad14[0x34];
+    f32 unk48;
+    f32 unk4C;
+    f32 unk50;
+} S2156E8_arg0;
+
+void func_002156E8(S2156E8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f1;
     f32 temp_f2;
-    temp_f1 = fparg0 - (*((f32 *) (((u8 *) arg0) + 8)));
-    *((f32 *) (((u8 *) arg0) + 0x4C)) = (f32) (fparg1 - (*((f32 *) (((u8 *) arg0) + 0xC))));
-    temp_f2 = *((f32 *) (((u8 *) arg0) + 0x10));
-    *((f32 *) (((u8 *) arg0) + 0x50)) = (f32) (fparg2 - temp_f2);
-    *((f32 *) (((u8 *) arg0) + 0x10)) = fparg2;
-    *((f32 *) (((u8 *) arg0) + 8)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0xC)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x48)) = temp_f1;
+    temp_f1 = fparg0 - (arg0->unk8);
+    arg0->unk4C = (f32) (fparg1 - (arg0->unkC));
+    temp_f2 = arg0->unk10;
+    arg0->unk50 = (f32) (fparg2 - temp_f2);
+    arg0->unk10 = fparg2;
+    arg0->unk8 = fparg0;
+    arg0->unkC = fparg1;
+    arg0->unk48 = temp_f1;
 }

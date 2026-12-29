@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef struct MotModel {
     u8 pad0[0x32];
@@ -20,14 +21,6 @@ typedef struct MotChr {
     MotModel *model2;
 } MotChr;
 
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
 typedef struct OccMot {
     s16 target;
     s16 id;
@@ -41,14 +34,14 @@ typedef struct OccMot {
     s16 loop;
 } OccMot;
 
-MotChr *func_001D51C8(s16);
-MotChr *func_0020D248(s16);
-MotChr *func_001CEE38(s16);
-void func_001E7630(MotModel *, f32);
-void func_001E7800(MotModel *, s32, s32);
+MotChr *ChrTenantGet(s16);
+MotChr *PartyGetMemberById(s16);
+MotChr *PartyMemberGet(s16);
+void ChrObjSetMotionFrameOccOp(MotModel *, f32);
+void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 
-void func_001EC8F0(OccEntry *o) {
-    OccMot *s = (OccMot *)((u8 *)(o) + 0x20);
+void OccMotionForward(OccEntry *o) {
+    OccMot *s = (OccMot *)o->params.raw;
     MotModel *m;
     MotChr *e;
     s32 n;
@@ -88,32 +81,32 @@ void func_001EC8F0(OccEntry *o) {
     } else if (!(m->flags & 0x200)) {
         o->timer = 0;
     }
-    func_001E7630(m, s->frame);
+    ChrObjSetMotionFrameOccOp(m, s->frame);
     if (o->timer != 0) {
         return;
     }
     switch (s->target) {
     case 0:
-        func_001E7800(m, 0x400, 0);
+        ChrObjSetFlagsOccOp(m, 0x400, 0);
         break;
     case 1: {
-        MotChr *c = func_001D51C8(s->id);
+        MotChr *c = ChrTenantGet(s->id);
         c->flags &= ~0x40;
         break;
     }
     case 2:
     case 3:
         if (s->target == 2) {
-            e = func_0020D248(s->id);
+            e = PartyGetMemberById(s->id);
         } else {
-            e = func_001CEE38(s->id);
+            e = PartyMemberGet(s->id);
         }
         e->flags &= ~0x40;
         break;
     }
-    func_001E7800(m, 0x1000, 1);
-    func_001E7800(m, 0x800, 1);
-    func_001E7800(m, 0x100, 0);
-    func_001E7800(m, 0x200, 0);
+    ChrObjSetFlagsOccOp(m, 0x1000, 1);
+    ChrObjSetFlagsOccOp(m, 0x800, 1);
+    ChrObjSetFlagsOccOp(m, 0x100, 0);
+    ChrObjSetFlagsOccOp(m, 0x200, 0);
     NO_TAIL_CALL();
 }

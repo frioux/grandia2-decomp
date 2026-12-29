@@ -1,13 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100588[];
-extern u8 D_00100594[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100980[];
-extern u8 D_001080E8[];
 extern s32 func_011C14F8(s32, s32);
 
 void func_011C1400(s32 a0) {
@@ -19,13 +14,13 @@ void func_011C1400(s32 a0) {
     f32 v18;
     f32 v1C;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(void))D_0010066C)();
+    njFogDisable();
     func_011C14F8(a0, v4);
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     v10 = v14 = v18 = v1C = 1.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
-    (*(s32 (**)(s32))D_00100594)(0x100);
-    (*(s32 (**)(s32))D_001080E8)(0);
-    (*(s32 (**)(void))D_00100670)();
+    njSetConstantMaterial(((u8 *)&v10));
+    njControl3D(0x100);
+    DrawViewSet(0);
+    njFogEnable();
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00226740(f32 *v, f32 s) {
+void VecScale3Guest(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

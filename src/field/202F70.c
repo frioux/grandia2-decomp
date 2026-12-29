@@ -53,13 +53,13 @@ typedef struct Desc {
     f32 turn;
 } Desc;
 
-void func_001D5650(Obj *);
-void func_002028F0(Obj *, Desc *);
+void ChrTenantSlotsMoveCancel(Obj *);
+void ChrTenantSetFlagsFromDef(Obj *, Desc *);
 void func_00202A70(s32, Obj *, Desc *);
-void func_001CF6A8(s32, f32 *, s32);
+void ChrTrailFill(s32, f32 *, s32);
 
 /* Puts an enemy back at its place as its description says. */
-void func_00202F70(Obj *o, Desc *d) {
+void ChrTenantSetup(Obj *o, Desc *d) {
     Set *set;
     Model *m;
     Part *part;
@@ -68,7 +68,7 @@ void func_00202F70(Obj *o, Desc *d) {
     s32 i;
 
     if (o->flags & 0x10) {
-        func_001D5650(o);
+        ChrTenantSlotsMoveCancel(o);
         o->time = 0;
         o->heading = (double)d->turn * 65536.0 / 360.0;
         o->move[0] = 0.0f;
@@ -77,7 +77,7 @@ void func_00202F70(Obj *o, Desc *d) {
         o->move[3] = 0.0f;
         o->unkB4 = 0;
         o->unkB8 = 0;
-        func_002028F0(o, d);
+        ChrTenantSetFlagsFromDef(o, d);
         set = o->set;
         func_00202A70(1, o, d);
         m = set->model;
@@ -100,7 +100,7 @@ void func_00202F70(Obj *o, Desc *d) {
             }
         }
         if (shadow != 0) {
-            func_001CF6A8(shadow, m->pos, 0);
+            ChrTrailFill(shadow, m->pos, 0);
             NO_TAIL_CALL();
         }
     }

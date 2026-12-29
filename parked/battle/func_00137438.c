@@ -19,11 +19,11 @@ typedef struct {
     s32 hp;
 } Unit137438;
 
-extern Damage137438 D_16FF50[];
+extern Damage137438 btlHudUnitGauges[];
 
 /* Counts damage on a unit's bar. A negative amount only holds it on screen. */
 void func_00137438(s32 amount, Unit137438 *unit) {
-    Damage137438 *bar = &D_16FF50[unit->id];
+    Damage137438 *bar = &btlHudUnitGauges[unit->id];
     s32 hits = bar->hits;
 
     if (hits <= 0) {

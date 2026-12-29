@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef struct VisModel {
     s32 unk0;
@@ -9,14 +10,6 @@ typedef struct VisPart {
     s32 unk0;
     u32 flags;
 } VisPart;
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
 
 typedef struct OccVis {
     s16 id;
@@ -33,12 +26,12 @@ typedef struct OccVis {
 
 extern s32 D_00239E0C;
 extern s32 D_00239E10;
-VisModel *func_0020DD80(s32);
-VisPart *func_00216C98(VisModel *, s32);
-s32 func_001E20D0(s32);
+VisModel *FldObjGet(s32);
+VisPart *ChrModelFindPart(VisModel *, s32);
+s32 EvtAreaGetResult(s32);
 
 void func_001EE010(OccEntry *o) {
-    OccVis *s = (OccVis *)((u8 *)(o) + 0x20);
+    OccVis *s = (OccVis *)o->params.raw;
     f32 ang;
     f32 lo;
     f32 hi;
@@ -47,7 +40,7 @@ void func_001EE010(OccEntry *o) {
 
     show = 1;
     if (s->occ >= 0) {
-        if (func_001E20D0(s->occ) & 1) {
+        if (EvtAreaGetResult(s->occ) & 1) {
             show = 0;
         }
     }
@@ -92,10 +85,10 @@ void func_001EE010(OccEntry *o) {
     if (s->state != show) {
         s->state = show;
         if (o->flags & 0x100) {
-            VisModel *m = func_0020DD80(s->id);
+            VisModel *m = FldObjGet(s->id);
             if (m != 0) {
                 for (i = s->part; i <= s->last; i++) {
-                    VisPart *p = func_00216C98(m, i);
+                    VisPart *p = ChrModelFindPart(m, i);
                     if (p != 0) {
                         if (show == 0) {
                             p->flags |= 8;
@@ -107,7 +100,7 @@ void func_001EE010(OccEntry *o) {
             }
         } else {
             for (i = 0; i <= s->last; i++) {
-                VisModel *m = func_0020DD80(s->id + i);
+                VisModel *m = FldObjGet(s->id + i);
                 if (m != 0) {
                     if (show == 0) {
                         m->flags |= 8;

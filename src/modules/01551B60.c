@@ -1,20 +1,12 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00100428[];
-extern u8 D_00100638[];
 extern u8 D_001006DC[];
-extern u8 D_00100730[];
-extern u8 D_0010080C[];
-extern u8 D_0010083C[];
-extern u8 D_0010087C[];
-extern u8 D_001008F4[];
-extern u8 D_00100A98[];
-extern u8 D_00100AA4[];
-extern u8 D_00108314[];
+extern u8 btlCameraShotPtr[];
 
 void func_01551B60(s32 a0, s32 a1, f32 a2, f32 a3) {
     f32 v10;
@@ -51,9 +43,9 @@ void func_01551B60(s32 a0, s32 a1, f32 a2, f32 a3) {
     *v64.p++ = *v60++;
     *v64.p++ = *v60++;
     *v64.p++ = *v60;
-    (*(s32 (**)(s32, s32, s32))D_0010083C)(0, ((u8 *)v30), ((u8 *)v70));
-    (*(s32 (**)(s32, s32, s32))D_0010083C)(0, (((u8 *)v30) + 12), (((u8 *)v70) + 12));
-    (*(s32 (**)(s32, s32, s32))D_0010083C)(0, (((u8 *)v30) + 24), (((u8 *)v70) + 24));
+    njProjectScreen(0, ((u8 *)v30), ((u8 *)v70));
+    njProjectScreen(0, (((u8 *)v30) + 12), (((u8 *)v70) + 12));
+    njProjectScreen(0, (((u8 *)v30) + 24), (((u8 *)v70) + 24));
     v70[2] = v84 = v90 = 0.0f;
     (*(s32 (**)(s32, s32))D_001006DC)(((u8 *)v70), ((u8 *)v20));
     if (0.0f <= v20[2]) {
@@ -62,31 +54,31 @@ void func_01551B60(s32 a0, s32 a1, f32 a2, f32 a3) {
         v10 = 1.0f;
     }
     (*(s32 (**)(s32, s32))D_001006DC)(((u8 *)v30), ((u8 *)v20));
-    (*(s32 (**)(s32))D_00100AA4)(((u8 *)v20));
-    (*(s32 (**)(void))D_0010087C)();
-    (*(s32 (**)(s32))D_00100A98)(0);
-    vB0[0] = (M(f32, *(s32 *)D_00108314, 0x14) - M(f32, *(s32 *)D_00108314, 0x20));
-    vB0[1] = (M(f32, *(s32 *)D_00108314, 0x18) - M(f32, *(s32 *)D_00108314, 0x24));
-    vB0[2] = (M(f32, *(s32 *)D_00108314, 0x1c) - M(f32, *(s32 *)D_00108314, 0x28));
-    (*(s32 (**)(s32))D_00100AA4)(((u8 *)vB0));
+    njUnitVector(((u8 *)v20));
+    njPushMatrixEx();
+    njUnitMatrix(0);
+    vB0[0] = (M(f32, *(s32 *)btlCameraShotPtr, 0x14) - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
+    vB0[1] = (M(f32, *(s32 *)btlCameraShotPtr, 0x18) - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
+    vB0[2] = (M(f32, *(s32 *)btlCameraShotPtr, 0x1c) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));
+    njUnitVector(((u8 *)vB0));
     *(Block12 *)((u8 *)vA0) = *(Block12 *)a1;
-    (*(s32 (**)(s32))D_00100AA4)(((u8 *)vA0));
-    v14 = (*(f32 (**)(s32, s32))D_00100730)(((u8 *)vA0), ((u8 *)v20));
-    (*(s32 (**)(s32, s32, s32))D_001008F4)(0, ((u8 *)v20), 0x8000);
+    njUnitVector(((u8 *)vA0));
+    v14 = njInnerProduct(((u8 *)vA0), ((u8 *)v20));
+    njRotate(0, ((u8 *)v20), 0x8000);
     v14 = (-v14);
     if (v14 <= 0.0f) {
         v10 = v14 = 0.0f;
     } else if (0.0f < v10) {
-        (*(s32 (**)(s32, s32, s32))D_00100428)(0, a1, ((u8 *)vA0));
-        (*(s32 (**)(s32))D_00100AA4)(((u8 *)vA0));
-        v10 = (*(f32 (**)(s32, s32))D_00100730)(((u8 *)vA0), ((u8 *)vB0));
+        njCalcVector(0, a1, ((u8 *)vA0));
+        njUnitVector(((u8 *)vA0));
+        v10 = njInnerProduct(((u8 *)vA0), ((u8 *)vB0));
         if (v10 < 0.0f) {
             v10 = 0.0f;
         }
     }
-    M(f32, a0, 0xc) = M(f32, (a0 + 28), 0xc) = ((*(f32 (**)(s32, s32))D_00100730)(((u8 *)v20), ((u8 *)vB0)) + 1.0f);
+    M(f32, a0, 0xc) = M(f32, (a0 + 28), 0xc) = (njInnerProduct(((u8 *)v20), ((u8 *)vB0)) + 1.0f);
     M(f32, (a0 + 56), 0xc) = (M(f32, a0, 0xc) * 1.5f);
-    (*(s32 (**)(void))D_0010080C)();
+    njPopMatrixEx();
     if (a3 <= 1.0f) {
         v64.sb[3] = ((((((1.0f - v10) * (1.0f - a3)) + v10) * 128.0f) + 112.0f) * a2);
         v64.sb[2] = v64.sb[1] = v64.sb[0] = (((v14 * 192.0f) + 62.0f) * a3);
@@ -99,5 +91,5 @@ void func_01551B60(s32 a0, s32 a1, f32 a2, f32 a3) {
         v64.sb[2] = v64.sb[1] = v64.sb[0] = ((((1.0f - v10) * (a3 - 1.0f)) + v10) * 1.6e+02f);
     }
     M(s32, a0, 0x18) = M(s32, (a0 + 28), 0x18) = M(s32, (a0 + 56), 0x18) = v64.w;
-    (*(s32 (**)(s32, s32))D_00100638)(a0, 3);
+    njDrawTexture3DHExSetData(a0, 3);
 }

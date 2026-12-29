@@ -1,16 +1,17 @@
 /* score 16747 - compiling draft of the save data builder, not yet matched */
 #include "common.h"
+#include "slots.h"
 
 extern void MsgTextCopy();
-extern void func_00192308();
-extern s32 func_001BEDE0();
-extern void *func_001CCAD0();
+extern void EvtScnrFlagSet();
+extern s32 PlayTimeSessionSeconds();
+extern void *PartyLeaderGetPosition();
 extern s32 D_00236D28;
 extern u16 *D_00236E40;
-extern u8 D_002397FD;
-extern s32 D_00239DB8;
-extern void *D_0023A358;
-extern s32 D_0023A360;
+extern u8 gDebugEnabled;
+extern s32 camField;
+extern void *gSaveData;
+extern s32 gMembers;
 extern s32 D_0023A374;
 extern s32 D_0023A378;
 extern s32 D_0023A380;
@@ -64,7 +65,7 @@ void func_00204EA8(u8 *arg0) {
     u8 *var_a0;
     u8 *var_a0_3;
 
-    temp_s2 = D_0023A358;
+    temp_s2 = gSaveData;
     sp58 = temp_s2 + 0x524;
     sp64 = temp_s2 + 0x544;
     sp44 = temp_s2 + 0x564;
@@ -100,7 +101,7 @@ void func_00204EA8(u8 *arg0) {
     (*(s16 *)((u8 *)(arg0) + 0xE)) = 0;
     (*(s16 *)((u8 *)(arg0) + 0xE82)) = 0;
     *D_00236E40 = gFieldMap;
-    temp_v1_3 = (*(s32 *)((u8 *)(temp_s2) + 0)) + (func_001BEDE0(D_00236E40, temp_a1_2, var_a2_2, temp_a1) * 0x1E);
+    temp_v1_3 = (*(s32 *)((u8 *)(temp_s2) + 0)) + (PlayTimeSessionSeconds(D_00236E40, temp_a1_2, var_a2_2, temp_a1) * 0x1E);
     (*(s32 *)((u8 *)(arg0) + 0x10)) = temp_v1_3;
     if (temp_v1_3 > 0x066FF2E2) {
         (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x066FF2E2;
@@ -115,20 +116,20 @@ void func_00204EA8(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x50)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x14));
     (*(s32 *)((u8 *)(arg0) + 0x54)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x18));
     (*(s32 *)((u8 *)(arg0) + 0x58)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x1C));
-    temp_v0 = func_001CCAD0((*(u16 *)((u8 *)(&D_00236D28) + 4)));
+    temp_v0 = PartyLeaderGetPosition((*(u16 *)((u8 *)(&D_00236D28) + 4)));
     (*(f32 *)((u8 *)(arg0) + 0x60)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0));
-    (*(s32 *)((u8 *)(arg0) + 0x6C)) = (s32) (*(s32 *)((u8 *)(&D_00239DB8) + 0x54));
+    (*(s32 *)((u8 *)(arg0) + 0x6C)) = (s32) (*(s32 *)((u8 *)(&camField) + 0x54));
     var_a2_3 = 0;
     (*(f32 *)((u8 *)(arg0) + 0x64)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 4));
-    (*(s32 *)((u8 *)(arg0) + 0x70)) = (s32) (*(s32 *)((u8 *)(&D_00239DB8) + 0x58));
+    (*(s32 *)((u8 *)(arg0) + 0x70)) = (s32) (*(s32 *)((u8 *)(&camField) + 0x58));
     (*(f32 *)((u8 *)(arg0) + 0x68)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 8));
-    (*(s32 *)((u8 *)(arg0) + 0x74)) = (s32) (*(s32 *)((u8 *)(&D_00239DB8) + 0x1C));
+    (*(s32 *)((u8 *)(arg0) + 0x74)) = (s32) (*(s32 *)((u8 *)(&camField) + 0x1C));
     (*(s32 *)((u8 *)(arg0) + 0x78)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x660));
     (*(s32 *)((u8 *)(arg0) + 0x7C)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x664));
     (*(u8 *)((u8 *)(arg0) + 0x82)) = (u8) (*(u8 *)((u8 *)(temp_s2) + 0x23));
     var_v0 = 0 * 0x6C;
     do {
-        var_a1 = var_v0 + D_0023A360;
+        var_a1 = var_v0 + gMembers;
         var_a0 = arg0 + var_v0 + 0x88;
         temp_v0_2 = var_a1 + 0x60;
         if ((var_a1 | (s32) var_a0) & 7) {
@@ -207,15 +208,15 @@ void func_00204EA8(u8 *arg0) {
     } while (var_a2_5 < 0xAU);
     (*(f32 *)((u8 *)(arg0) + 0xE6C)) = (f32) (*(f32 *)((u8 *)(temp_s2) + 0x65C));
     (*(u8 *)((u8 *)(arg0) + 0xE70)) = (u8) (*(u8 *)((u8 *)(temp_s2) + 0x668));
-    func_00192308(0x8C8, D_002397FD, var_a2_5, &D_0023A378);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0x834, temp_s5, 0x400);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xC34, temp_fp, 0x100);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xD34, sp58, 0x20);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(arg0 + 0xD54, sp64, 0x20);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp48, sp44, 0x10);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp50, sp4C, 0xA0);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp5C, sp54, 0x20);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp68, sp60, 8);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp70, sp6C, 0x10);
-    (*(s32 (**)(s32, void *, s32))0x1019A0)(sp40, sp74, 0x10);
+    EvtScnrFlagSet(0x8C8, gDebugEnabled, var_a2_5, &D_0023A378);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0x834, temp_s5, 0x400);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0xC34, temp_fp, 0x100);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0xD34, sp58, 0x20);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0xD54, sp64, 0x20);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp48, sp44, 0x10);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp50, sp4C, 0xA0);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp5C, sp54, 0x20);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp68, sp60, 8);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp70, sp6C, 0x10);
+    (*(s32 (**)(s32, void *, s32))memcpySlot)(sp40, sp74, 0x10);
 }

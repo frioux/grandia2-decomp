@@ -12,7 +12,7 @@ typedef struct {
 
 Info *sceGsGetGParam(void);
 u64 GsPutIMR(u64);
-void func_002A54E8(s32);
+void DisableIntc(s32);
 void RemoveIntcHandler(s32, s32);
 void SetGsCrt(s32, s32, s32);
 
@@ -29,7 +29,7 @@ void sceGsResetGraph(s16 mode, s16 inter, s16 omode, s16 ffmode) {
         GsPutIMR(0xFF00);
         gp->unk4 = ffmode != 0;
         if (gp->unk8 != 0) {
-            func_002A54E8(2);
+            DisableIntc(2);
             RemoveIntcHandler(2, gp->unkC);
             gp->unk8 = 0;
             gp->unkC = 0;

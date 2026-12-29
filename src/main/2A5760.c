@@ -2,7 +2,7 @@
 #include "common.h"
 
 void _iEnableIntc(void);
-void func_002A5760(void) {
+void iEnableIntc(void) {
     _iEnableIntc();
     __asm__ volatile("sync");
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_002E8478;
+extern s32 njMipmapAdjustValue;
 extern char D_003FC8E0[];
 extern void scePrintf(char *);
 extern char D_003FC8F0[];
@@ -11,8 +11,8 @@ extern char D_003FC948[];
 extern char D_003FC960[];
 extern char D_003FC978[];
 
-void func_0025A350(s32 value) {
-    D_002E8478 = value;
+void njMipmapAdjust(s32 value) {
+    njMipmapAdjustValue = value;
 }
 
 void njMirror(void) {
@@ -53,7 +53,7 @@ typedef struct {
     f32 m[16];
 } Matrix;
 
-void func_0025A3E0(f32 *m, f32 *b) {
+void njMultiMatrix(f32 *m, f32 *b) {
     Matrix a;
     f32 *d;
 
@@ -61,8 +61,8 @@ void func_0025A3E0(f32 *m, f32 *b) {
         a = *(Matrix *)m;
         d = m;
     } else {
-        a = *(Matrix *)D_002E6BA0;
-        d = D_002E6BA0;
+        a = *(Matrix *)njCurrentMatrix;
+        d = njCurrentMatrix;
     }
     d[0] = b[0] * a.m[0] + b[1] * a.m[4] + b[2] * a.m[8] + b[3] * a.m[12];
     d[1] = b[0] * a.m[1] + b[1] * a.m[5] + b[2] * a.m[9] + b[3] * a.m[13];

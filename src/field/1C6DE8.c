@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s8 kind;
@@ -30,22 +31,22 @@ typedef struct  {
     s16 steps[0x1A];
 } Skill1C6DE8;
 extern s8 *D_0023A380;
-extern Purse1C6DE8 *D_0023A3A8;
+extern Purse1C6DE8 *gMenuPartyChanges;
 extern Skill1C6DE8 *D_0023A37C;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
-extern void func_001C7DE8(s32 who, Gain1C6DE8 *gain);
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
+extern void ItemEffectAddToMember(s32 who, Gain1C6DE8 *gain);
 
-void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
+void ItemEffectApply(Effect1C6DE8 *e, s32 who) {
     Gain1C6DE8 gain;
     s8 *set;
     Skill1C6DE8 *list;
     s32 i;
     s32 j;
     set = D_0023A380;
-    (*((s32 (**)()) 0x10199C))(&gain, 0, 0x22);
+    (*((s32 (**)()) memsetSlot))(&gain, 0, 0x22);
     if (e->base != 0) {
-        e->power = (e->power * ((e->base + e->spread) * 0.01f)) * (((((f32) (*((s32 (**)(void)) 0x101970))()) * 0.000030517578125f) * 0.2f) + 0.9f);
+        e->power = (e->power * ((e->base + e->spread) * 0.01f)) * (((((f32) syRand()) * 0.000030517578125f) * 0.2f) + 0.9f);
     }
     gain.tag = e->tag;
     if (e->kind == 1) {
@@ -60,12 +61,12 @@ void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
         if (e->kind == 0xF) {
         switch (e->sub) {
             case 0x3D:
-                D_0023A3A8->unk8 += e->power;
-                D_0023A3A8->flags |= 0x80;
+                gMenuPartyChanges->unk8 += e->power;
+                gMenuPartyChanges->flags |= 0x80;
                 break;
             case 0x3E:
-                D_0023A3A8->unkC += e->power;
-                D_0023A3A8->flags |= 0x80;
+                gMenuPartyChanges->unkC += e->power;
+                gMenuPartyChanges->flags |= 0x80;
                 break;
             case 0x3F:
                 gain.v[0] += e->power;
@@ -115,32 +116,32 @@ void func_001C6DE8(Effect1C6DE8 *e, s32 who) {
                 break;
             case 0x4A:
                 set += 0x90;
-                D_0023A3A8->unk8 = 0;
+                gMenuPartyChanges->unk8 = 0;
                 for (i = 0; i < 4; i++) {
                     Pair1C6DE8 *pair = &((Pair1C6DE8 *)set)[i];
 
                     list = D_0023A37C;
                     list += pair->who;
                     for (j = 0; j < pair->count; j++) {
-                        D_0023A3A8->unk8 += list->steps[j];
+                        gMenuPartyChanges->unk8 += list->steps[j];
                     }
                 }
-                D_0023A3A8->flags |= 0x80;
+                gMenuPartyChanges->flags |= 0x80;
                 break;
         }
     }
     switch (e->scope) {
         case 1:
-            func_001C7DE8(who, &gain);
+            ItemEffectAddToMember(who, &gain);
             if (who == 3) {
-            func_001C7DE8(6, &gain);
+            ItemEffectAddToMember(6, &gain);
         }
             break;
         case 3:
-            for (i = 0; i < D_0023739C; i++) {
-            func_001C7DE8(D_002373A0[i], &gain);
-            if (D_002373A0[i] == 3) {
-                func_001C7DE8(6, &gain);
+            for (i = 0; i < gMenuMemberCount; i++) {
+            ItemEffectAddToMember(gMenuMembers[i], &gain);
+            if (gMenuMembers[i] == 3) {
+                ItemEffectAddToMember(6, &gain);
             }
         }
             break;

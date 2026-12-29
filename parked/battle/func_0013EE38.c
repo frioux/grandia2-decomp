@@ -1,5 +1,6 @@
 /* Parked: score 130 (permuter). */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 unk0[0x18];
@@ -54,7 +55,7 @@ void func_0013EE38(void) {
         do {
         }
         while (0);
-        ((void (**)()) 0x100A14)[0](menu->help);
+        ((void (**)()) njSetTextureSlot)[0](menu->help);
         i = menu->page * 6;
         count = menu->count[D_001703C8.character] - D_001703C8.scroll[D_001703C8.character];
         list = &menu->list[D_001703C8.scroll[D_001703C8.character]];
@@ -73,7 +74,7 @@ void func_0013EE38(void) {
                 }
             }
         }
-        ((void (**)(void *)) 0x100A14)[0](menu->window);
+        ((void (**)(void *)) njSetTextureSlot)[0](menu->window);
     }
     while (0);
     if (D_001703C8.mode == 0) {

@@ -7,14 +7,14 @@ extern char D_003FBE70[];
 extern char D_003FBE80[];
 extern char D_003FBE90[];
 extern char D_003FBEA0[];
-extern void func_00266490(s32);
-extern void func_00268540(s32, s32);
+extern void thCnkLightSet(s32);
+extern void thCnkDrawModel(s32, s32);
 
 void njCardinalSpline(void) {
     scePrintf(D_003FBE38);
 }
 
-void func_00257068(void) {
+void njChangeSystem(void) {
 }
 
 void njChangeTextureMemorySize(void) {
@@ -37,7 +37,7 @@ void njCloseBinary(void) {
     scePrintf(D_003FBEA0);
 }
 
-void func_002570C0(s32 arg0) {
-    func_00266490(0x1A);
-    func_00268540(arg0, 0);
+void njCnkDrawModel(s32 arg0) {
+    thCnkLightSet(0x1A);
+    thCnkDrawModel(arg0, 0);
 }

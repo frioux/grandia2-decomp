@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 D_00236E09; /* kind of the open box */
+extern u8 gMsgBoxKind; /* kind of the open box */
 void MsgArrowShow(u16 kind, u16 where);
 
 extern u16 D_00236EAA; /* arrow to show when the timer ends */
@@ -14,7 +14,7 @@ void MsgNextSpeaker(void) {
     gWin.line = 0;
     gWin.flags |= WIN_WIDE_PAGE | WIN_PAGE_DONE | WIN_PAUSE;
     if (!(gWin.flags & WIN_AUTO)) {
-        if (D_00236E09 == 2) {
+        if (gMsgBoxKind == 2) {
             gWin.rect[1] = 0x13;
             MsgArrowShow(1, 0);
             NO_TAIL_CALL();

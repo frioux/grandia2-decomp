@@ -1,5 +1,6 @@
 /* Score 1535: the collision loops; register use differs. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 pad0[8];
@@ -28,20 +29,20 @@ typedef struct  {
     s8 kind;
 } Thing1D2078;
 typedef f32 Vec1D2078[4];
-extern Vec1D2078 *D_0023A3D4;
+extern Vec1D2078 *gFieldWorkBuffer;
 extern Vec1D2078 D_00238C10[8];
-extern void func_00214660(f32 x, f32 y, f32 z);
-extern void func_00214698(u8 *rot);
-extern void func_002146B8(u8 *angle);
-extern void func_002148A8(f32 *v, f32 *out);
+extern void MtxTranslate(f32 x, f32 y, f32 z);
+extern void MtxRotateVec(u8 *rot);
+extern void MtxScaleV(u8 *angle);
+extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D2078 *D_00246D84;
-extern s32 func_001E0B60(void);
-extern Thing1D2078 *func_001E1B18(s32 index);
-extern s32 func_001E1200(f32 *point, Thing1D2078 *thing, f32 radius);
+extern s32 EvtAreaGetCount(void);
+extern Thing1D2078 *EvtAreaGet(s32 index);
+extern s32 EvtAreaHitTest(f32 *point, Thing1D2078 *thing, f32 radius);
 
 s32 func_001D2078(f32 *at, Box1D2078 *box) {
     f32 v[4];
-    Vec1D2078 *points = D_0023A3D4;
+    Vec1D2078 *points = gFieldWorkBuffer;
     s32 flag = box->flags;
     f32 *out = points[0];
     s32 turned;
@@ -58,8 +59,8 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
     s32 inside;
     Thing1D2078 *t;
 
-    (*(void (**)(void))0x10087C)();
-    (*(void (**)(s32))0x100A98)(0);
+    (*(void (**)(void))njPushMatrixExSlot)();
+    njUnitMatrix(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;
@@ -73,11 +74,11 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
         y += box->parent->y;
     }
     p = at;
-    func_00214660(x + *p++, y + p[0], z + p[1]);
+    MtxTranslate(x + *p++, y + p[0], z + p[1]);
     if (turned) {
-        func_00214698(box->rot);
+        MtxRotateVec(box->rot);
     }
-    func_002146B8(box->angle);
+    MtxScaleV(box->angle);
     sx = box->size[0] * 0.5f;
     sy = box->size[1] * 0.5f;
     sz = box->size[2] * 0.5f;
@@ -97,17 +98,17 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
             } while (0);
             v[2] += box->offset[2];
         }
-        func_002148A8(v, points[i]);
+        MtxTransformFull(v, points[i]);
     }
-    n = func_001E0B60();
+    n = EvtAreaGetCount();
     inside = 0;
     out = points[0];
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
-            t = func_001E1B18(j);
+            t = EvtAreaGet(j);
 
             if (t->kind == 5 && t != D_00246D84) {
-                if (func_001E1200(out, t, 0.0f) != 0) {
+                if (EvtAreaHitTest(out, t, 0.0f) != 0) {
                     inside++;
                     break;
                 }
@@ -115,6 +116,6 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
         }
         out += 4;
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     return inside == 8;
 }

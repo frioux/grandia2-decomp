@@ -1,23 +1,17 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
+#include "sce_cd.h"
 
-typedef struct {
-    u8 trycount;
-    u8 spindlctrl;
-    u8 datapattern;
-    u8 pad;
-} sceCdRMode;
-
-extern s32 D_003F9F88;
-extern sceCdRMode D_003F9F98;
+extern s32 _sceCdStreamMode;
+extern sceCdRMode _sceCdStRMode;
 s32 sceCdStream(u32, u32, void *, s32, sceCdRMode *);
 
 s32 sceCdStStop(void) {
-    D_003F9F88 = 0;
-    return sceCdStream(0, 0, NULL, 3, &D_003F9F98);
+    _sceCdStreamMode = 0;
+    return sceCdStream(0, 0, NULL, 3, &_sceCdStRMode);
 }
 
-extern s32 D_003F9F40;
+extern s32 _sceCdDebug;
 void printf();
 void sceSifWriteBackDCache(void *, s32);
 extern char D_00400518[];
@@ -31,7 +25,7 @@ s32 sceCdStRead(u32 sectors, void *buf, u32 mode, s32 *error) {
     s32 done;
     s32 size;
 
-    if (D_003F9F40 > 0) {
+    if (_sceCdDebug > 0) {
         do {
             printf(D_00400518, sectors, mode);
         } while (0);
@@ -40,7 +34,7 @@ s32 sceCdStRead(u32 sectors, void *buf, u32 mode, s32 *error) {
     do {
         got = 0;
     } while (0);
-    if (D_003F9F88 == 0) {
+    if (_sceCdStreamMode == 0) {
         return 0;
     }
     done = 0;
@@ -48,23 +42,23 @@ s32 sceCdStRead(u32 sectors, void *buf, u32 mode, s32 *error) {
     sceSifWriteBackDCache(buf, size);
     if (mode != 0) {
         do {
-            ret = sceCdStream(0, sectors - done, (u8 *)buf + done * 0x800, 2, &D_003F9F98);
+            ret = sceCdStream(0, sectors - done, (u8 *)buf + done * 0x800, 2, &_sceCdStRMode);
             n = ret & 0xFFFF;
             mode = (u32)ret >> 16;
             done += n;
             if (mode != 0) {
                 got = mode;
-                if (D_003F9F40 > 0) {
+                if (_sceCdDebug > 0) {
                     printf(D_00400548, done, n, sectors, mode);
                 }
             }
         } while (done != sectors && (mode == 0 || n != 0));
-        if (D_003F9F40 > 0) {
+        if (_sceCdDebug > 0) {
             printf(D_00400590);
         }
         *error = got;
     } else {
-        ret = sceCdStream(0, sectors, buf, 2, &D_003F9F98);
+        ret = sceCdStream(0, sectors, buf, 2, &_sceCdStRMode);
         mode = (u32)ret >> 16;
         done = ret & 0xFFFF;
         *error = mode;

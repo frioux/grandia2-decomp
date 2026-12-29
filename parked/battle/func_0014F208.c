@@ -1,5 +1,6 @@
 /* Parked: score 665. A thrown weapon attack (state machine with the flying model); the motion reset and two struct copies use other registers. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -113,11 +114,11 @@ typedef struct {
     f32 z;
 } Arena;
 
-extern Unit D_00161B18[];
+extern Unit btlUnits[];
 extern s32 D_00161818;
 extern s32 D_00165678;
 extern s32 D_001661AC;
-extern Arena D_001656E8;
+extern Arena btlCameraShot;
 extern s32 D_00170904;
 extern void MusicPlayStream(s32);
 extern void func_0012F5B8(s32);
@@ -138,11 +139,7 @@ extern Model *func_0010DB10(void *, s32 *);
 extern void func_0010D8F0(Actor *, Point *, s32);
 extern void func_0011BA80(Actor *, s32, s32);
 
-#define SQRT (*(f32 (**)(f32))0x100A4C)
-#define ATAN2 (*(f32 (**)(f32, f32))0x10190C)
-#define SIN (*(f32 (**)(s32))0x100A44)
-#define COS (*(f32 (**)(s32))0x100598)
-#define ANGLE(x, z) ((s32)((double)ATAN2(x, z) * 65536.0 / 6.283185307179586))
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
     u32 frames;
@@ -258,13 +255,13 @@ void func_0014F208(Actor *actor) {
             }
             break;
         case 2:
-            unit = D_00161B18;
+            unit = btlUnits;
             pos = UnitPartPosition(actor->index, 1);
-            limit = SQRT((D_001656E8.x - pos->x) * (D_001656E8.x - pos->x) + (D_001656E8.z - pos->z) * (D_001656E8.z - pos->z)) - 200.0f;
-            angle = ANGLE(D_001656E8.x - pos->x, D_001656E8.z - pos->z) - 0x2000;
+            limit = njSqrt((btlCameraShot.x - pos->x) * (btlCameraShot.x - pos->x) + (btlCameraShot.z - pos->z) * (btlCameraShot.z - pos->z)) - 200.0f;
+            angle = ANGLE(btlCameraShot.x - pos->x, btlCameraShot.z - pos->z) - 0x2000;
             for (i = 0; i < 4; i++, unit++) {
                 if (unit->hp >= 0x40 && i != actor->index) {
-                    if (limit < SQRT((unit->x - pos->x) * (unit->x - pos->x) + (unit->z - pos->z) * (unit->z - pos->z))
+                    if (limit < njSqrt((unit->x - pos->x) * (unit->x - pos->x) + (unit->z - pos->z) * (unit->z - pos->z))
                         && ((ANGLE(unit->x - pos->x, unit->z - pos->z) - angle) & 0xFFFF) < 0x4000) {
                         unit->alpha -= 0.0625f;
                         if (unit->alpha < 0.0f) {
@@ -319,8 +316,8 @@ void func_0014F208(Actor *actor) {
             }
             break;
             case 2:
-            tossed->x += SIN(actor->angle - 0x4000) * 0.5f;
-            tossed->z += COS(actor->angle - 0x4000) * 0.5f;
+            tossed->x += njSin(actor->angle - 0x4000) * 0.5f;
+            tossed->z += njCos(actor->angle - 0x4000) * 0.5f;
             tossed->y += tossed->rise;
             tossed->rise -= 0.5f;
             tossed->spin -= 0x900;

@@ -28,8 +28,8 @@ typedef struct  {
     u8 unkBC[0xC];
     s32 cursor[4];
 } Command;
-extern Command *D_001703A0;
-extern Actor D_00161B18[];
+extern Command *btlTargetMenu;
+extern Actor btlUnits[];
 extern void SePlay(s32, s32);
 extern void func_00141518(Actor *, s32);
 extern void PanelSetValue(s32, s32, s32);
@@ -48,21 +48,21 @@ void func_00139E18(u32 state) {
     switch (state) {
         case 0x10:
             SePlay(0x10, 0);
-            D_001703A0->x = 420.0f;
-            D_001703A0->y = -60.0f;
-            func_00141518(D_001703A0->actor, D_001703A0->cursor[D_001703A0->actor->index]);
+            btlTargetMenu->x = 420.0f;
+            btlTargetMenu->y = -60.0f;
+            func_00141518(btlTargetMenu->actor, btlTargetMenu->cursor[btlTargetMenu->actor->index]);
             PanelSetValue(4, 0x10, 1);
-            D_001703A0->phase = 2;
+            btlTargetMenu->phase = 2;
             break;
         case 0x22:
         case 0x23: {
             s32 mode = state != 0x23;
-            if (D_001703A0->state == 0x10) {
+            if (btlTargetMenu->state == 0x10) {
                 mode |= 0x10;
             }
-            func_0013E100(mode, D_001703A0->actor);
+            func_0013E100(mode, btlTargetMenu->actor);
             PanelSetValue(4, 0x12, 1);
-            func_00141518(D_001703A0->actor, D_001703A0->cursor[D_001703A0->actor->index]);
+            func_00141518(btlTargetMenu->actor, btlTargetMenu->cursor[btlTargetMenu->actor->index]);
             break;
         }
         case 0x26:
@@ -73,33 +73,33 @@ void func_00139E18(u32 state) {
         case 0x41:
         case 0x42:
         case 0x43: {
-            Actor *target = &D_00161B18[D_001703A0->actor->target];
-            if (D_001703A0->count < 13) {
-                func_00141518(target, D_001703A0->cursor[target->index]);
-                D_001703A0->phase = 3;
+            Actor *target = &btlUnits[btlTargetMenu->actor->target];
+            if (btlTargetMenu->count < 13) {
+                func_00141518(target, btlTargetMenu->cursor[target->index]);
+                btlTargetMenu->phase = 3;
             } else {
                 func_00141680();
-                D_001703A0->phase = 8;
+                btlTargetMenu->phase = 8;
             }
             PanelSetValue(4, 0x10, 1);
-            D_001703A0->focus = target->position;
-            D_001703A0->timer = 0;
+            btlTargetMenu->focus = target->position;
+            btlTargetMenu->timer = 0;
             break;
         }
         case 0x45:
-            func_0010C988(D_001703A0->points[0], 0);
-            D_001703A0->unkB8 = 2;
-            D_001703A0->phase = 0;
+            func_0010C988(btlTargetMenu->points[0], 0);
+            btlTargetMenu->unkB8 = 2;
+            btlTargetMenu->phase = 0;
             for (i = 0; i < 4; i++) {
             for (j = i + 1; j < 5; j++) {
-                if (D_001703A0->points[i][0] > D_001703A0->points[j][0]) {
-                    f32 a = D_001703A0->points[i][0];
+                if (btlTargetMenu->points[i][0] > btlTargetMenu->points[j][0]) {
+                    f32 a = btlTargetMenu->points[i][0];
                     f32 b;
-                    D_001703A0->points[i][0] = D_001703A0->points[j][0];
-                    D_001703A0->points[j][0] = a;
-                    b = D_001703A0->points[i][1];
-                    D_001703A0->points[i][1] = D_001703A0->points[j][1];
-                    D_001703A0->points[j][1] = b;
+                    btlTargetMenu->points[i][0] = btlTargetMenu->points[j][0];
+                    btlTargetMenu->points[j][0] = a;
+                    b = btlTargetMenu->points[i][1];
+                    btlTargetMenu->points[i][1] = btlTargetMenu->points[j][1];
+                    btlTargetMenu->points[j][1] = b;
                 }
             }
         }
@@ -108,15 +108,15 @@ void func_00139E18(u32 state) {
             func_00141680();
             func_00133390();
             PanelSetValue(4, 0x10, 1);
-            func_0011A400(D_001703A0->actor->index);
-            CameraStart(1, 0x40, D_001703A0->actor, 0);
-            BattleFree(D_001703A0);
-            D_001703A0 = 0;
+            func_0011A400(btlTargetMenu->actor->index);
+            CameraStart(1, 0x40, btlTargetMenu->actor, 0);
+            BattleFree(btlTargetMenu);
+            btlTargetMenu = 0;
             return;
     }
-    D_001703A0->state = state;
-    D_001703A0->timer = 0;
-    if (D_001703A0->closing != 0) {
-        D_001703A0->closing = 4;
+    btlTargetMenu->state = state;
+    btlTargetMenu->timer = 0;
+    if (btlTargetMenu->closing != 0) {
+        btlTargetMenu->closing = 4;
     }
 }

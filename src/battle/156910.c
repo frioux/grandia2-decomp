@@ -27,7 +27,7 @@ typedef struct {
     u8 unk218[0x3C];
 } Actor;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Actor D_00162468[];
 extern s32 D_00164AC8;
 extern s32 D_00164ACC;
@@ -105,7 +105,7 @@ Pattern *func_00156910(Actor *actor) {
             Actor *other;
             s32 j;
 
-            for (j = 0, other = D_00161B18; j < 4; j++, other++) {
+            for (j = 0, other = btlUnits; j < 4; j++, other++) {
                 if (other->state >= 3 && other->hp < other->max_hp / 2) {
                     return pattern;
                 }
@@ -121,7 +121,7 @@ Pattern *func_00156910(Actor *actor) {
             Actor *other;
             s32 j;
 
-            for (j = 0, other = D_00161B18; j < 4; j++, other++) {
+            for (j = 0, other = btlUnits; j < 4; j++, other++) {
                 if (other->state >= 3 && other->ailments & ~0x80) {
                     return pattern;
                 }
@@ -132,7 +132,7 @@ Pattern *func_00156910(Actor *actor) {
             Actor *other;
             s32 j;
 
-            for (j = 0, other = D_00161B18; j < 4; j++, other++) {
+            for (j = 0, other = btlUnits; j < 4; j++, other++) {
                 if (other->state >= 3 && (other->stats[0] < 0 || other->stats[1] < 0 || other->stats[2] < 0 || other->stats[3] < 0)) {
                     return pattern;
                 }
@@ -143,7 +143,7 @@ Pattern *func_00156910(Actor *actor) {
             Actor *other;
             s32 j;
 
-            for (j = 0, other = D_00161B18; j < 4; j++, other++) {
+            for (j = 0, other = btlUnits; j < 4; j++, other++) {
                 if (other->state >= 3 && (other->stats[0] > 0 || other->stats[1] > 0 || other->stats[2] > 0 || other->stats[3] > 0)) {
                     return pattern;
                 }

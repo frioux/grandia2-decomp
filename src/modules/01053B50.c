@@ -1,18 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100598[];
-extern u8 D_00100A44[];
-extern u8 D_0010805C[];
-extern u8 D_00108064[];
-extern u8 D_00108070[];
-extern u8 D_00108078[];
-extern u8 D_00108114[];
-extern u8 D_00108140[];
-extern u8 D_00108214[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 extern s32 func_01054248(s32);
 extern s32 func_010548E8();
 extern s32 func_010549A8();
@@ -28,20 +20,20 @@ void func_01053B50(s32 a0) {
     if (*(s32 *)v8 <= 0) return;
     switch (*(s32 *)v8) {
     case 1:
-        vC = (*(s32 (**)(s32, s32))D_00108114)(*(s32 *)a0, 35);
+        vC = UnitPartPosition(*(s32 *)a0, 35);
         M(f32, v8, 0x8) = *(f32 *)vC;
         M(f32, v8, 0xc) = (M(f32, vC, 0x4) + 2e+01f);
         M(f32, v8, 0x10) = M(f32, vC, 0x8);
         break;
     case 2:
     case 3:
-        M(f32, v8, 0x8) = (M(f32, v8, 0x8) + ((*(f32 (**)(s32))D_00100A44)(M(s32, v8, 0x14)) * M(f32, v8, 0x18)));
-        M(f32, v8, 0x10) = (M(f32, v8, 0x10) + ((*(f32 (**)(s32))D_00100598)(M(s32, v8, 0x14)) * M(f32, v8, 0x18)));
+        M(f32, v8, 0x8) = (M(f32, v8, 0x8) + (njSin(M(s32, v8, 0x14)) * M(f32, v8, 0x18)));
+        M(f32, v8, 0x10) = (M(f32, v8, 0x10) + (njCos(M(s32, v8, 0x14)) * M(f32, v8, 0x18)));
         M(f32, v8, 0xc) = (M(f32, v8, 0xc) + M(f32, v8, 0x1c));
         M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) - 1.0f);
         if (!((*(s32 *)v8 != 3) || !(M(f32, v8, 0x1c) <= 0.0f))) {
-            (*(s32 (**)(s32, s32))D_00108140)(0x375, (v8 + 8));
-            (*(s32 (**)(s32, s32, s32, s32))D_0010805C)(0, 128, a0, func_010548E8);
+            SePlayHeld(0x375, (v8 + 8));
+            CameraStart(0, 128, a0, func_010548E8);
             (*(s32 *)v8)++;
         }
         break;
@@ -56,18 +48,18 @@ void func_01053B50(s32 a0) {
         M(f32, v8, 0xc) = (M(f32, v8, 0xc) + M(f32, v8, 0x1c));
         M(f32, v8, 0x1c) = (M(f32, v8, 0x1c) - 1.0f);
         if (M(f32, v8, 0xc) <= (M(f32, v8, 0x20) * 6e+02f)) {
-            (*(s32 (**)(s32, s32))D_00108140)(0x376, 0);
-            v10 = *(s32 *)D_001082F8;
+            SePlayHeld(0x376, 0);
+            v10 = *(s32 *)btlUnitsPtr;
             vC = 1;
             while (((u32)vC < 0x1000)) {
-                if (((*(s32 *)(*(s32 *)D_00108338)) & vC)) {
-                    (*(s32 (**)(s32, s32, s32))D_00108064)(a0, v10, ((M(s32, a0, 0xa8)) + 0x8000));
+                if (((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & vC)) {
+                    func_0011CE28(a0, v10, ((M(s32, a0, 0xa8)) + 0x8000));
                     if (!((M(s32, v10, 0x60)) & 4)) {
-                        (*(s32 (**)(s32, s32))D_00108078)(v10, func_010549A8);
+                        func_0011E0F0(v10, func_010549A8);
                         if (M(s32, v10, 0x4)) {
-                            v14 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[M(s32, v10, 0x4)]);
-                            (*(s32 (**)(s32, s32, f32, s32))D_00108070)(v14, ((M(s32, v14, 0xa8)) + 0x8000), 0.0f, 0);
-                            (*(s32 (**)(s32, s32))D_00108078)(v14, func_010549A8);
+                            v14 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v10, 0x4)]);
+                            UnitHitReaction(v14, ((M(s32, v14, 0xa8)) + 0x8000), 0.0f, 0);
+                            func_0011E0F0(v14, func_010549A8);
                         }
                     }
                 }
@@ -75,14 +67,14 @@ void func_01053B50(s32 a0) {
                 v10 = (v10 + 0x254);
             }
             M(f32, v8, 0xc) = (M(f32, v8, 0x20) * 6e+02f);
-            (*(s32 (**)(s32, f32, f32, f32, f32, s32))D_00108214)(50, 1e+02f, 0.0f, 8e+01f, 0.0f, 0);
+            func_00126978(50, 1e+02f, 0.0f, 8e+01f, 0.0f, 0);
             (*(s32 *)v8)++;
             M(s32, v8, 0x4) = 0;
         }
         break;
     case 6:
         if (M(s32, v8, 0x4) >= 33) {
-            (*(s32 (**)(s32, s32))D_00108140)(0x377, (v8 + 8));
+            SePlayHeld(0x377, (v8 + 8));
             M(s32, v8, 0x28) = 0;
             v14 = 0;
             while (v14 < 32) {

@@ -1,4 +1,4 @@
-/* Score 325: registers of the hoisted loads before the loop. */
+/* Score 360: registers of the hoisted loads before the loop. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -13,16 +13,16 @@ typedef struct {
     s32 suffix;
 } Number;
 
-extern NJS_TEXLIST D_002397C0;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXLIST gMsgTexList;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM D_00242300;
 extern NJS_TEXANIM D_00242318;
-extern s32 func_001B7058(s32 value, u8 *out, s32 length);
-extern s32 func_001B7110(s32 value, u8 *out, s32 length);
+extern s32 FldIntToDigits(s32 value, u8 *out, s32 length);
+extern s32 FldIntToDigitsN(s32 value, u8 *out, s32 length);
 
 /* draws a number at the sprite's position, moving it past the digits */
-void func_001BE838(NJS_SPRITE *sprite, Number *number) {
+void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number) {
     u8 digits[16];
     NJS_SPRITE copy;
     NJS_TEXANIM thin;
@@ -38,7 +38,8 @@ void func_001BE838(NJS_SPRITE *sprite, Number *number) {
     tanim = sprite->tanim;
     thin = D_00242300;
     wide = D_00242318;
-    sprite->tlist = &D_002397C0;
+    suffix = number->suffix;
+    sprite->tlist = &gMsgTexList;
     for (i = 0; i < 2; i++) {
         if (i == 0) {
             sprite->tanim = &thin;
@@ -83,11 +84,11 @@ void func_001BE838(NJS_SPRITE *sprite, Number *number) {
     d = digits;
     switch (number->padding) {
     case 0:
-        length = func_001B7058(number->value, d, number->digits);
+        length = FldIntToDigits(number->value, d, number->digits);
         break;
     case 1:
     case 2:
-        length = func_001B7110(number->value, d, number->digits);
+        length = FldIntToDigitsN(number->value, d, number->digits);
         break;
     }
     i = number->digits - length;
@@ -110,8 +111,8 @@ void func_001BE838(NJS_SPRITE *sprite, Number *number) {
         if (number->wide == 2) {
             copy.p.x = sprite->p.x;
             copy.p.y = sprite->p.y;
-            copy.tlist = &D_002397D0;
-            copy.tanim = D_002410E0;
+            copy.tlist = &gMenuTexList;
+            copy.tanim = gMenuDigitAnim;
             copy.ang = 0;
             copy.sx = 1.0f;
             copy.sy = 1.0f;

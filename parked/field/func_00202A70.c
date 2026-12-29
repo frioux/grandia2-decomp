@@ -1,5 +1,6 @@
 /* score 135. The new time goes through another register. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct LayerSrc {
     s16 id;
@@ -60,9 +61,9 @@ typedef struct Obj {
 } Obj;
 
 void *func_00202A00(s16);
-s32 func_00192360(s32, s32);
-s32 func_001D3D98(void);
-void func_001CF490(s32, s32);
+s32 EvtScnrFlagGet(s32, s32);
+s32 VuMtxPoolAlloc(void);
+void ChrTrailReset(s32, s32);
 
 /* Copies an object's motion layers from the map's description of them. */
 void func_00202A70(s32 kind, Obj *o, Src *src) {
@@ -85,10 +86,10 @@ void func_00202A70(s32 kind, Obj *o, Src *src) {
     if (h->range0 == 0) {
         wait = 0;
     } else {
-        wait = (*(s32 (**)(void))0x101970)() % h->range0;
+        wait = syRand() % h->range0;
     }
-    set->time = h->range1 != 0 ? wait + (*(s32 (**)(void))0x101970)() % h->range1 : wait;
-    if (set->flagId < 1000 && func_00192360(set->flagId + 0xF80, 1) != 0) {
+    set->time = h->range1 != 0 ? wait + syRand() % h->range1 : wait;
+    if (set->flagId < 1000 && EvtScnrFlagGet(set->flagId + 0xF80, 1) != 0) {
         o->flags &= ~0x1000;
     }
     n = 0;
@@ -115,9 +116,9 @@ void func_00202A70(s32 kind, Obj *o, Src *src) {
     if (kind != 1) {
         set->handle = 0;
         if (n >= 2) {
-            set->handle = func_001D3D98();
+            set->handle = VuMtxPoolAlloc();
             if (set->handle != 0) {
-                func_001CF490(set->handle, 0x12C);
+                ChrTrailReset(set->handle, 0x12C);
                 NO_TAIL_CALL();
             }
         }

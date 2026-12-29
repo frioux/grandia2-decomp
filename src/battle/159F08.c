@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 index;
@@ -17,7 +18,7 @@ typedef struct {
     s32 second;
 } Pick;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 
 void func_00159F08(Pick *pick, s32 from, s32 to) {
     f32 best[2];
@@ -29,12 +30,12 @@ void func_00159F08(Pick *pick, s32 from, s32 to) {
 
     best[0] = best[1] = 999999.875f;
     i = from;
-    actor = &D_00161B18[i];
+    actor = &btlUnits[i];
     for (i = from; i < to; i++, actor++) {
         if (actor->kind >= 0x40 && actor->index != pick->self->index) {
             dx = pick->self->x - actor->x;
             dz = pick->self->z - actor->z;
-            distance = (*(f32 (**)(f32))0x100A4C)(dx * dx + dz * dz);
+            distance = njSqrt(dx * dx + dz * dz);
             if (distance < best[0]) {
                 best[1] = best[0];
                 best[0] = distance;

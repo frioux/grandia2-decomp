@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -57,5 +58,5 @@ void func_00231650(QuadDesc *q) {
     v[3].u = u1;
     v[3].v = v1;
     v[3].color = color;
-    (*((void (**)(QuadVert *, s32, s32, s32)) 0x10061C))(v, 4, 0x64, 1);
+    njDrawTexture(v, 4, 0x64, 1);
 }

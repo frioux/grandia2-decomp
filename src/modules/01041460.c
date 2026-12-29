@@ -1,16 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_001080F0[];
-extern u8 D_001080F4[];
-extern u8 D_001080FC[];
-extern u8 D_00108168[];
-extern u8 D_00108190[];
-extern u8 D_0010819C[];
-extern u8 D_00108220[];
 extern s32 func_01041260(s32);
 extern s32 func_010413E0(s32);
 
@@ -25,8 +19,8 @@ void func_01041460(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!((*(s32 (**)(s32))D_00108168)(a0))) return;
-            M(s32, a0, 0x118) = (*(s32 (**)(s32))D_001080FC)(12);
+            if (!(func_001564E8(a0))) return;
+            M(s32, a0, 0x118) = func_0010F410(12);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             M(s32, a0, 0x28) = M(s32, v8, 0x4c);
@@ -48,9 +42,9 @@ void func_01041460(s32 a0) {
         case 0:
             vC = M(s32, a0, 0x30);
             M(s32, a0, 0x30) = M(s32, v4, 0x4);
-            v10 = (*(f32 (**)(s32, s32, s32))D_0010819C)(a0, 3, 0);
+            v10 = func_0010C130(a0, 3, 0);
             M(s32, a0, 0x30) = vC;
-            (*(s32 (**)(s32, s32, f32))D_001080F0)(58, a0, v10);
+            EffectLoad(58, a0, v10);
             M(s32, a0, 0x54)++;
         }
         break;
@@ -66,8 +60,8 @@ void func_01041460(s32 a0) {
             M(s32, a0, 0x34) = 0;
             M(s32, a0, 0x54)++;
         case 1:
-            if ((*(s32 (**)(s32, s32, s32))D_00108190)(a0, 3, 0)) {
-                (*(s32 (**)(void))D_001080F4)();
+            if (KeyListFind(a0, 3, 0)) {
+                func_0015E058();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -81,7 +75,7 @@ void func_01041460(s32 a0) {
         M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
         M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
         M(Block12, a0, 140) = M(Block12, a0, 128);
-        (*(s32 (**)(s32))D_00108220)(a0);
+        func_00156718(a0);
         func_010413E0(a0);
         break;
     }

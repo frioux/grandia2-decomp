@@ -1,36 +1,25 @@
 #include "common.h"
+#include "field_obj.h"
 
-void func_001F4910(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    f32 *new_var;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 *new_var2;
-    temp_f1 = fparg0 - (*((f32 *) (((u8 *) arg0) + 8)));
-    new_var = (f32 *) (((u8 *) arg0) + 0x50);
-    *((f32 *) (((u8 *) arg0) + 0x4C)) = (f32) (fparg1 - (*((f32 *) (((u8 *) arg0) + 0xC))));
-    temp_f2 = *((f32 *) (((u8 *) arg0) + 0x10));
-    *new_var = (f32) (fparg2 - temp_f2);
-    *((f32 *) (((u8 *) arg0) + 8)) = fparg0;
-    new_var2 = (f32 *) (((u8 *) arg0) + 0x48);
-    *new_var2 = temp_f1;
-    *((f32 *) (((u8 *) arg0) + 0xC)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x10)) = fparg2;
+void NodeSetPosDeltaXYZCond(FieldObjMoved *node, f32 x, f32 y, f32 z) {
+    node->delta[0] = x - node->pos[0];
+    node->delta[1] = y - node->pos[1];
+    node->delta[2] = z - node->pos[2];
+    node->pos[0] = x;
+    node->pos[1] = y;
+    node->pos[2] = z;
 }
 
-/* an object with its angle as three binary degrees (0x10000 to a turn) */
-typedef struct {
-    u8 pad0[0x14];
-    s32 angle[3];
-} Turned;
-
-void func_001F4948(Turned *object, f32 *degrees) {
-    object->angle[0] = degrees[0] * 65536.0 / 360.0;
-    object->angle[1] = degrees[1] * 65536.0 / 360.0;
-    object->angle[2] = degrees[2] * 65536.0 / 360.0;
+/* Sets the node's angles from degrees. */
+void ObjSetRotationVecMoveCmd(FieldObj *node, f32 *deg) {
+    node->ang[0] = (s32)(deg[0] * 65536.0 / 360.0);
+    node->ang[1] = (s32)(deg[1] * 65536.0 / 360.0);
+    node->ang[2] = (s32)(deg[2] * 65536.0 / 360.0);
 }
 
-void func_001F4A18(Turned *object, f32 x, f32 y, f32 z) {
-    object->angle[0] = x * 65536.0 / 360.0;
-    object->angle[1] = y * 65536.0 / 360.0;
-    object->angle[2] = z * 65536.0 / 360.0;
+/* The same from three values. */
+void ObjSetRotationXYZVecMoveCmd(FieldObj *node, f32 x, f32 y, f32 z) {
+    node->ang[0] = (s32)(x * 65536.0 / 360.0);
+    node->ang[1] = (s32)(y * 65536.0 / 360.0);
+    node->ang[2] = (s32)(z * 65536.0 / 360.0);
 }

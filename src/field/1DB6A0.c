@@ -1,18 +1,17 @@
 #include "common.h"
+#include "field_tenant.h"
+#include "field_heap.h"
 
-extern s32 func_00207490(s32);
-extern void *D_00238DE8[];
+void ChrTenantAreaAlloc(s32 count) {
+    chrTenantAreas->count = count;
+    if (count != 0) {
+        ChrTenantArea *areas = FldMemAlloc(count * sizeof(ChrTenantArea));
 
-void func_001DB6A0(s32 arg0) {
-    s32 temp_v0;
-    *((s32 *) (((u8 *) D_00238DE8[0]) + 0)) = arg0;
-    if (arg0 != 0) {
-        temp_v0 = func_00207490(arg0 * 0x68);
-        if (temp_v0 != 0) {
-            *((s32 *) (((u8 *) D_00238DE8[0]) + 4)) = temp_v0;
+        if (areas != NULL) {
+            chrTenantAreas->areas = areas;
             return;
         }
-        *((s32 *) (((u8 *) D_00238DE8[0]) + 0)) = 0;
-        *((s32 *) (((u8 *) D_00238DE8[0]) + 4)) = 0;
+        chrTenantAreas->count = 0;
+        chrTenantAreas->areas = NULL;
     }
 }

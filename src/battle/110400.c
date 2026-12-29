@@ -1,0 +1,19 @@
+#include "common.h"
+#include "battle.h"
+
+extern s32 D_0016CB34;
+
+static inline void Play(s32 handle, s32 sound) {
+    SdPlayRequest request = { handle, sound, 0, 0, 0 };
+    s32 (*play)(void *);
+
+    play = mSdPlay;
+    play(&request);
+}
+
+void VoicePlayStored(void) {
+    if (D_0016CB34 != 0) {
+        Play(SOUND_HANDLE_STREAM_B, D_0016CB34);
+        D_0016CB34 = 0;
+    }
+}

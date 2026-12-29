@@ -1,6 +1,6 @@
 #include "common.h"
 
-f32 func_00212650(f32 a) {
+f32 CamAngleWrap180(f32 a) {
     if (a > 0.0f) {
         while (a > 180.0f) {
             a -= 360.0f;
@@ -42,13 +42,13 @@ extern S2126F0B D_249230;
 extern S2126F0A D_249258;
 extern S2126F0A D_249278;
 extern s8 D_002397FE;
-extern void func_002125C8(s32);
-extern void func_00212DC8(s32, s32);
+extern void CamScrSaveCamera(s32);
+extern void CamLockSet(s32, s32);
 
-void func_002126F0(u16 *arg0) {
+void CamScrReset(u16 *arg0) {
     s32 i;
 
-    func_002125C8(0);
+    CamScrSaveCamera(0);
     for (i = 0; i < 3; i++) {
         D_249078.entries[i].unk0 = 0;
         D_2490F0.entries[i].unk0 = 0;
@@ -59,8 +59,8 @@ void func_002126F0(u16 *arg0) {
         D_249258.unk14 = 0;
         D_249278.unk14 = 0;
     }
-    func_00212DC8(0, 1);
-    func_00212DC8(1, 1);
+    CamLockSet(0, 1);
+    CamLockSet(1, 1);
     *arg0 &= ~8;
     D_002397FE = 0;
 }

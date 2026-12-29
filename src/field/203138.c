@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma cc 991111-01
 
 typedef struct {
@@ -25,19 +26,19 @@ typedef struct {
     s32 kind;
     Area area;
 } Node;
-extern Node *func_001DB8B0(s32);
-extern void func_001DB830(Node *);
-extern void func_00207828(u32, s32);
+extern Node *MapWallAllocChain(s32);
+extern void MapWallAdd(Node *);
+extern void NoteLogAdd(u32, s32);
 
 /* Makes a node for each area of the map from its range of points, with their
  * middle and the square root of the farthest distance. */
-void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
+void MapWallBuildChains(AreaRecord *records, PointXZ *points, s32 count) {
     s32 i;
     s32 n;
     for (i = 0; i < count; i++) {
         s32 first = records[i].first;
         s32 length = (records[i].last - first) + 1;
-        Node *node = func_001DB8B0(length);
+        Node *node = MapWallAllocChain(length);
         Area *area;
         f32 sumZ;
         f32 sumX;
@@ -48,7 +49,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
         f32 z;
         s32 j;
         if (node == ((void *) 0)) {
-            func_00207828(0x80001, 0);
+            NoteLogAdd(0x80001, 0);
             break;
         }
         sumZ = 0.0f;
@@ -67,7 +68,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
             area->points[j].z = z;
             sumZ += z;
             if ((lastX == x) && (lastZ == z)) {
-                func_00207828(0x80000, 0);
+                NoteLogAdd(0x80000, 0);
             }
             lastX = x;
             lastZ = z;
@@ -87,7 +88,50 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
         }
         area->centerX = sumX;
         area->centerZ = sumZ;
-        area->radius = (*((f32 (**)(f32)) 0x101994))(radius);
-        func_001DB830(node);
+        area->radius = sqrtf(radius);
+        MapWallAdd(node);
+    }
+}
+
+/* a point of the map file */
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} PointRecord;
+
+/* the other kind of node: one value with a position */
+typedef struct {
+    f32 x;
+    f32 unk4;
+    f32 y;
+    f32 z;
+} Upright;
+
+typedef struct {
+    s32 kind;
+    Upright at;
+} UprightNode;
+
+extern UprightNode *MapWallAllocCylinder(void);
+
+void MapWallBuildCylinders(PointRecord *record, s32 count) {
+    if (count > 0) {
+        PointRecord *from = record;
+        s32 n = count;
+
+        do {
+            UprightNode *node = MapWallAllocCylinder();
+            Upright *at = &node->at;
+
+            n--;
+            node->kind = 2;
+            at->z = from->z;
+            at->x = from->x;
+            at->unk4 = 0;
+            at->y = from->y;
+            from++;
+            MapWallAdd((Node *)node);
+        } while (n != 0);
     }
 }

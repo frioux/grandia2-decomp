@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 m[29];
@@ -11,6 +12,6 @@ void func_0010DD88(Unk0010DD88 *src) {
     copy.m[14] *= 0.91f;
     copy.m[6] *= 0.91f;
     copy.m[17] *= 0.91f;
-    (*(void (**)(Unk0010DD88 *))0x100608)(&copy);
+    (*(void (**)(Unk0010DD88 *))njDrawScrollSlot)(&copy);
     NO_TAIL_CALL();
 }

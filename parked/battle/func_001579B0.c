@@ -45,10 +45,10 @@ typedef struct  {
     u8 unk1C4[0x54];
     s32 turns;
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern s32 D_001660B8[];
 extern f32 D_00166088[];
-extern s32 D_00165648;
+extern s32 btlActingUnit;
 extern void func_0012A5B0(Actor *, s32, s32, f32);
 extern s32 KeyListFind(Actor *, s32, s32 *);
 extern void func_0011A2C8(Actor *, s32);
@@ -74,8 +74,8 @@ void func_001579B0(Actor *actor) {
             case 0:
                 if (D_001660B8[actor->index] > 0) {
                 if (D_00166088[actor->index] > 0.0f) {
-                    if ((D_00166088[actor->index] >= (((f32) ((s32 (*)(void)) (*((s32 *) 0x101970)))()) * 0.000030517578f)) && (D_00165648 == 0xC)) {
-                        func_0011E278(&D_00161B18[D_001660B8[actor->index] >> 16], (s32) (((f32) (D_001660B8[actor->index] & 0xFFFF)) * 0.1f), 1);
+                    if ((D_00166088[actor->index] >= (((f32) ((s32 (*)(void)) (*((s32 *) 0x101970)))()) * 0.000030517578f)) && (btlActingUnit == 0xC)) {
+                        func_0011E278(&btlUnits[D_001660B8[actor->index] >> 16], (s32) (((f32) (D_001660B8[actor->index] & 0xFFFF)) * 0.1f), 1);
                     }
                 }
                 D_001660B8[actor->index] = 0;
@@ -133,7 +133,7 @@ void func_001579B0(Actor *actor) {
                 func_0012A5B0(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
-                if (D_00165648 == 0xC) {
+                if (btlActingUnit == 0xC) {
                 if (actor->wait >= 0.0f) {
                     if (actor->wait >= 68.0f) {
                         func_00136A68(actor->index);

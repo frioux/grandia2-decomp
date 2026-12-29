@@ -27,7 +27,7 @@ typedef struct  {
     s32 stats[4];
     u8 unk218[0x254 - 0x218];
 } Actor;
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Move *gPartyMoves;
 extern s32 func_0015B810(Actor *, s32);
 extern s32 func_00159610(Actor *, s32, s32);
@@ -112,7 +112,7 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
         case 1: {
             s32 blocked;
             actor->target = func_00159610(actor, 0, 7);
-            new_var = &D_00161B18[actor->target];
+            new_var = &btlUnits[actor->target];
             blocked = gPartyMoves[actor->move].status & (*new_var).ailments;
             if (blocked != 0) {
                 return blocked;
@@ -129,22 +129,22 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
             actor->target = func_00159610(actor, 0, 4);
             switch (actor->move) {
             case 0x1D:
-                if (D_00161B18[actor->target].stats[0] < (-4)) {
+                if (btlUnits[actor->target].stats[0] < (-4)) {
                 return 0;
             }
                 break;
             case 0x13:
-                if (D_00161B18[actor->target].stats[1] < (-4)) {
+                if (btlUnits[actor->target].stats[1] < (-4)) {
                 return 0;
             }
                 break;
             case 0x26:
-                if (D_00161B18[actor->target].stats[2] < (-4)) {
+                if (btlUnits[actor->target].stats[2] < (-4)) {
                 return 0;
             }
                 break;
             case 0x27:
-                if (D_00161B18[actor->target].stats[3] < (-4)) {
+                if (btlUnits[actor->target].stats[3] < (-4)) {
                 return 0;
             }
                 break;
@@ -152,13 +152,13 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
             break;
         default:
             if (actor->move == 0x12) {
-            if (D_00161B18[actor->index].stats[1] >= 5) {
+            if (btlUnits[actor->index].stats[1] >= 5) {
                 return 0;
             }
             actor->target = actor->index;
         } else
             if (actor->move == 8) {
-            if (D_00161B18[actor->index].stats[3] >= 5) {
+            if (btlUnits[actor->index].stats[3] >= 5) {
                 return 0;
             }
             actor->target = actor->index;
@@ -184,26 +184,26 @@ s32 func_0015BFF8(Actor *actor, s32 category) {
                 chance[6] = 1.0f;
             }
             for (j = 3; j >= 0; j--) {
-                if (D_00161B18[j].state >= 0x40) {
-                    roll += chance[*D_00161B18[j].record];
+                if (btlUnits[j].state >= 0x40) {
+                    roll += chance[*btlUnits[j].record];
                 } else {
-                    chance[*D_00161B18[j].record] = 0.0f;
+                    chance[*btlUnits[j].record] = 0.0f;
                 }
             }
             roll *= ((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f;
             for (j = 3; j > 0; j--) {
-                roll -= chance[*D_00161B18[j].record];
+                roll -= chance[*btlUnits[j].record];
                 if (roll <= 0.0f) {
                     break;
                 }
             }
             actor->target = j;
             if (actor->move == 0x18) {
-                if (D_00161B18[j].stats[0] >= 5) {
+                if (btlUnits[j].stats[0] >= 5) {
                     return 0;
                 }
             } else
-                if (D_00161B18[j].stats[2] >= 5) {
+                if (btlUnits[j].stats[2] >= 5) {
                 return 0;
             }
         }

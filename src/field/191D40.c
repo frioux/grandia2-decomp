@@ -1,28 +1,28 @@
 #include "common.h"
 
-extern void MsgPageDismiss();
+extern void MsgWinUpdate();
 extern void MsgSoundState();
 extern void MsgUpdate();
 extern void MsgScriptTick();
-extern void func_00191CC8();
-extern void func_00194118();
-extern s32 func_00208B40(s32);
-extern s32 D_00236E20;
+extern void MsgFrameEnd();
+extern void MsgHighlightClear();
+extern s32 FieldHeapAlloc(s32);
+extern s32 gMsgBuiltBuffer;
 
-void func_00191D40(void) {
+void MsgFrameUpdate(void) {
     MsgScriptTick();
     MsgUpdate();
-    MsgPageDismiss();
+    MsgWinUpdate();
     MsgSoundState();
 }
 
-void func_00191D70(void) {
-    func_00194118();
-    func_00191CC8();
+void MsgFrameDraw(void) {
+    MsgHighlightClear();
+    MsgFrameEnd();
 }
 
-void func_00191D90(void) {
-    if (D_00236E20 == 0) {
-        D_00236E20 = func_00208B40(0x400);
+void MsgBufferAlloc(void) {
+    if (gMsgBuiltBuffer == 0) {
+        gMsgBuiltBuffer = FieldHeapAlloc(0x400);
     }
 }

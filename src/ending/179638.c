@@ -7,16 +7,16 @@ typedef struct {
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} CardStatus;
+} Status17FC98;
 extern u8 D_0017FC98[];
 
 s32 func_00179638(s32 a) {
     s32 tries = 0;
-    CardStatus *p;
+    Status17FC98 *p;
     s32 result;
 
     (*(s32 (**)(u8 *, s32))func_002590A8Slot)(D_0017FC98, 0x80);
-    p = (*(CardStatus *(**)(void))func_00259440Slot)();
+    p = func_00259440();
     do {
         result = njLoadTexture(a);
         if (p->unk8 != 0) {

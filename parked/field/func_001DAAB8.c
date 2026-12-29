@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Vec4 {
     f32 x;
@@ -71,19 +72,19 @@ typedef struct Game {
 
 extern s32 D_00238D58[];
 extern s32 D_00238D98[];
-extern Game *D_0023A358;
+extern Game *gSaveData;
 
-Voices *func_0019C260(void);
-s32 func_001D6FD0(Chr *, s32);
+Voices *SndGetManager(void);
+s32 ChrTenantCheckLeaveArea(Chr *, s32);
 void func_001DAA18(s32);
 void func_001DAA68(s32);
-s32 func_001D72C8(Chr *, s32);
-s32 func_001D6D30(Model *, s16);
-s32 func_00216D88(Model *);
-Leader *func_001CEE38(s32);
-void func_001D8E58(s32, Chr *, s32, s32);
-void func_001D8D88(s32, Chr *, s32, s32);
-s32 func_001DA0C0(Chr *);
+s32 ChrTenantAiUpdate(Chr *, s32);
+s32 ObjSetMotionNumberTenantAiModel(Model *, s16);
+s32 ChrMotIsEnd(Model *);
+Leader *PartyMemberGet(s32);
+void ChrTenantOpFleeLeader(s32, Chr *, s32, s32);
+void ChrTenantOpWalkToLeaderLocal(s32, Chr *, s32, s32);
+s32 ChrTurnToPlayer(Chr *);
 s32 func_001D6F60(s16, f32 *);
 
 static inline void forget(s32 *slot, Voices *v) {
@@ -101,7 +102,7 @@ static inline void forget(s32 *slot, Voices *v) {
 void func_001DAAB8(Chr *c, s32 motion) {
     Vec4 d;
     Vec4 unused;
-    Game *g = D_0023A358;
+    Game *g = gSaveData;
     Leader *p;
     Voices *v;
     Model *m;
@@ -110,10 +111,10 @@ void func_001DAAB8(Chr *c, s32 motion) {
     s32 frame = (s32)c->model->frame;
     s32 mood;
 
-    v = func_0019C260();
+    v = SndGetManager();
     forget(&D_00238D58[k], v);
     forget(&D_00238D98[k], v);
-    if ((c->state != 0 && (c->flags2 & 2)) || func_001D6FD0(c, motion)) {
+    if ((c->state != 0 && (c->flags2 & 2)) || ChrTenantCheckLeaveArea(c, motion)) {
         c->step = 0;
         c->turn = -1;
         c->wait = 0;
@@ -126,61 +127,61 @@ void func_001DAAB8(Chr *c, s32 motion) {
         c->vel[2] = 0;
     }
     if (c->state == 0) {
-        func_001D72C8(c, c->set[c->style].motion[0]);
+        ChrTenantAiUpdate(c, c->set[c->style].motion[0]);
         return;
     }
     if (c->state == 3) {
         if (c->turn == -1) {
             if (c->model->motion != 5) {
                 c->flags |= 0x40;
-                func_001D6D30(c->model, 5);
+                ObjSetMotionNumberTenantAiModel(c->model, 5);
                 c->model->frame = 0;
-            } else if (func_00216D88(c->model)) {
+            } else if (ChrMotIsEnd(c->model)) {
                 c->turn = 0;
                 c->step = 0;
                 c->flags &= 0xFFBF;
                 c->wait = 0;
-                func_001D72C8(c, c->set[c->style].motion[3]);
+                ChrTenantAiUpdate(c, c->set[c->style].motion[3]);
             }
         } else {
             c->flags &= 0xFFBF;
-            func_001D72C8(c, c->set[c->style].motion[3]);
+            ChrTenantAiUpdate(c, c->set[c->style].motion[3]);
         }
     } else {
         c->speed = 0;
         c->vel[0] = 0;
         c->vel[1] = 0;
         c->vel[2] = 0;
-        p = func_001CEE38(0);
+        p = PartyMemberGet(0);
         d.x = p->model->pos[0] - c->model->pos[0];
         d.y = p->model->pos[1] - c->model->pos[1];
         d.z = p->model->pos[2] - c->model->pos[2];
-        len = (*(f32 (**)(Vec4 *, Vec4 *))0x100730)(&d, &d);
-        len = (*(f32 (**)(f32))0x100A4C)(len);
+        len = (*(f32 (**)(Vec4 *, Vec4 *))njInnerProductSlot)(&d, &d);
+        len = njSqrt(len);
         if (c->state == 2 && c->wait > 0) {
             motion = c->set[c->style].motion[c->state];
             if (c->step == 0xC) {
-                func_001D8E58(motion, c, 0x14, 0x1E);
+                ChrTenantOpFleeLeader(motion, c, 0x14, 0x1E);
             }
             if (c->step == 0x7B) {
-                func_001D8D88(motion, c, 0x14, 0x1E);
+                ChrTenantOpWalkToLeaderLocal(motion, c, 0x14, 0x1E);
             }
         } else if (len <= 400.0f) {
             mood = *(c->no + g->mood);
             if (mood >= 5) {
-                func_001DA0C0(c);
+                ChrTurnToPlayer(c);
                 c->model->heading = (c->heading - 0x8000) & 0xFFFF;
                 if (c->model->motion != 9) {
                     c->flags |= 0x40;
-                    func_001D6D30(c->model, 9);
+                    ObjSetMotionNumberTenantAiModel(c->model, 9);
                     c->model->frame = 0;
                 }
             } else if (mood > 0 || g->alert > 0) {
-                func_001DA0C0(c);
+                ChrTurnToPlayer(c);
                 c->model->heading = (c->heading - 0x8000) & 0xFFFF;
                 if (c->model->motion != 8) {
                     c->flags |= 0x40;
-                    func_001D6D30(c->model, 8);
+                    ObjSetMotionNumberTenantAiModel(c->model, 8);
                     c->model->frame = 0;
                 }
             } else {
@@ -189,16 +190,16 @@ void func_001DAAB8(Chr *c, s32 motion) {
                 c->turn = 0;
                 c->wait = 0;
                 c->state = 2;
-                func_001D8E58(motion, c, 0x14, 0x1E);
+                ChrTenantOpFleeLeader(motion, c, 0x14, 0x1E);
             }
         } else if (len <= 800.0f) {
             if (*(c->no + g->mood) > 0 || g->alert > 0) {
                 if (p->state == 3) {
-                    func_001DA0C0(c);
+                    ChrTurnToPlayer(c);
                     c->model->heading = (c->heading - 0x8000) & 0xFFFF;
                     if (c->model->motion != 5) {
                         c->flags |= 0x40;
-                        func_001D6D30(c->model, 5);
+                        ObjSetMotionNumberTenantAiModel(c->model, 5);
                         c->model->frame = 0;
                     }
                 } else {
@@ -207,7 +208,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
                     c->turn = 0;
                     c->wait = 0;
                     c->state = 2;
-                    func_001D8D88(motion, c, 0x14, 0x1E);
+                    ChrTenantOpWalkToLeaderLocal(motion, c, 0x14, 0x1E);
                     func_001DAA18(k);
                     D_00238D58[k] = func_001D6F60(0x3BB, c->model->pos);
                 }
@@ -217,20 +218,20 @@ void func_001DAAB8(Chr *c, s32 motion) {
                 c->turn = 0;
                 c->wait = 0;
                 c->state = 2;
-                func_001D8E58(motion, c, 0x14, 0x1E);
+                ChrTenantOpFleeLeader(motion, c, 0x14, 0x1E);
                 func_001DAA18(k);
                 D_00238D58[k] = func_001D6F60(0x3B9, c->model->pos);
             } else if (c->model->motion != 0xA) {
-                func_001DA0C0(c);
+                ChrTurnToPlayer(c);
                 c->model->heading = (c->heading - 0x8000) & 0xFFFF;
                 c->flags |= 0x40;
-                func_001D6D30(c->model, 0xA);
+                ObjSetMotionNumberTenantAiModel(c->model, 0xA);
                 c->model->frame = 0;
             }
         } else {
             c->state = 1;
             c->flags &= 0xFFBF;
-            func_001D72C8(c, c->set[c->style].motion[1]);
+            ChrTenantAiUpdate(c, c->set[c->style].motion[1]);
         }
     }
     if (c->flags & 0x40) {

@@ -6,41 +6,41 @@ typedef struct {
 
 extern Ranks D_002400F8;
 
-void func_001A46B0(s32 arg0, void *arg1) {
-    s32 temp_a3;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_t0;
-    s32 var_t1;
-    void *var_a2;
+/* bubble sorts `values` upwards */
+void MenuSortInts(s32 count, s32 *values) {
+    s32 last;
+    s32 i;
+    s32 n;
+    s32 *p;
 
-    var_a0 = arg0 - 1;
-    var_t1 = -1;
-    if (var_a0 >= 0) {
+    n = count - 1;
+    last = -1;
+    if (n >= 0) {
         do {
-            var_t0 = 1;
-            if (var_a0 > 0) {
-                var_a2 = arg1;
+            i = 1;
+            if (n > 0) {
+                p = values;
                 do {
-                    temp_a3 = *(s32 *)((u8 *)(var_a2) + 0);
-                    temp_v1 = *(s32 *)((u8 *)(var_a2) + 4);
-                    if (temp_v1 < temp_a3) {
-                        *(s32 *)((u8 *)(var_a2) + 0) = temp_v1;
-                        var_t1 = var_t0 - 1;
-                        *(s32 *)((u8 *)(var_a2) + 4) = temp_a3;
+                    s32 a = p[0];
+                    s32 b = p[1];
+
+                    if (b < a) {
+                        p[0] = b;
+                        last = i - 1;
+                        p[1] = a;
                     }
-                    var_t0 += 1;
-                    var_a2 += 4;
-                } while (var_a0 >= var_t0);
+                    i++;
+                    p++;
+                } while (n >= i);
             }
-            var_a0 = var_t1;
-            var_t1 = -1;
-        } while (var_a0 >= 0);
+            n = last;
+            last = -1;
+        } while (n >= 0);
     }
 }
 
 /* Bubble sorts `order` by the rank of each value. */
-void func_001A4718(s32 count, s32 *order) {
+void MenuSortByRank(s32 count, s32 *order) {
     Ranks rank = D_002400F8;
     s32 n = count - 1;
     s32 last = -1;

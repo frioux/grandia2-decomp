@@ -1,33 +1,33 @@
 #include "common.h"
 
-extern s32 D_002E8468;
-extern s32 D_002E8464;
-extern s32 D_002E846C;
-extern s32 D_002E8474;
-extern void *D_002E6BA0;
+extern s32 njTexClamp;
+extern s32 njTexFilterMode;
+extern s32 njTexFlip;
+extern s32 njTexShadingMode;
+extern void *njCurrentMatrix;
 
-void func_0025D650(s32 value) {
-    D_002E8468 = value;
+void njTextureClamp(s32 value) {
+    njTexClamp = value;
 }
 
-void func_0025D660(s32 value) {
-    D_002E8464 = value;
+void njTextureFilterMode(s32 value) {
+    njTexFilterMode = value;
 }
 
-void func_0025D670(s32 value) {
-    D_002E846C = value;
+void njTextureFlip(s32 value) {
+    njTexFlip = value;
 }
 
-void func_0025D680(s32 value) {
-    D_002E8474 = value;
+void njTextureShadingMode(s32 value) {
+    njTexShadingMode = value;
 }
 
-void func_0025D690(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void njTranslate(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     void *var_a0;
 
     var_a0 = arg0;
     if (var_a0 == 0) {
-        var_a0 = D_002E6BA0;
+        var_a0 = njCurrentMatrix;
     }
     *(f32 *)((u8 *)(var_a0) + 0x30) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x30) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 0)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x10)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x20))));
     *(f32 *)((u8 *)(var_a0) + 0x34) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x34) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 4)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x14)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x24))));
@@ -35,7 +35,7 @@ void func_0025D690(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     *(f32 *)((u8 *)(var_a0) + 0x3C) = (f32) (*(f32 *)((u8 *)(var_a0) + 0x3C) + ((fparg0 * *(f32 *)((u8 *)(var_a0) + 0xC)) + (fparg1 * *(f32 *)((u8 *)(var_a0) + 0x1C)) + (fparg2 * *(f32 *)((u8 *)(var_a0) + 0x2C))));
 }
 
-void func_0025D758(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void njTranslateCameraPosition(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     *(f32 *)((u8 *)(arg0) + 0) = (f32) (*(f32 *)((u8 *)(arg0) + 0) + fparg0);
     *(f32 *)((u8 *)(arg0) + 4) = (f32) (*(f32 *)((u8 *)(arg0) + 4) + fparg1);
     *(f32 *)((u8 *)(arg0) + 8) = (f32) (*(f32 *)((u8 *)(arg0) + 8) + fparg2);

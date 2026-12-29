@@ -1,5 +1,6 @@
 // Parked: score 20. The second shift of the allocation size is not in the delay slot on the disc.
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     u8 unk0[0xC];
@@ -12,7 +13,7 @@ typedef struct  {
     s32 count;
 } List17B688;
 extern Item17B688 D_0018A078[];
-extern List17B688 D_00187C48;
+extern List17B688 titleTexList;
 extern s32 func_0017B390();
 extern s32 func_00184F48();
 extern s32 func_00184FC0(s32, s32, u8 *);
@@ -30,7 +31,7 @@ void func_0017B688(void) {
     s32 i;
     for (i = 0; i < 7; i++) {
         s32 file = func_00184F48(0xA0, i + 4);
-        s64 sectors = (*((s64 (**)(s32)) 0x100018))(file);
+        s64 sectors = (*((s64 (**)(s32)) afsGetSectorsSlot))(file);
         u8 *p;
         s32 flags;
         s16 w;
@@ -39,7 +40,7 @@ void func_0017B688(void) {
         func_00184FC0(file, sectors, buffers[i]);
         while (func_00185008(file) != 3) {
         }
-        (*((void (**)(s32)) 0x100004))(file);
+        (*((void (**)(s32)) afsCloseSlot))(file);
         p = buffers[i];
         p += 0x18;
         flags = *((s32 *) p);
@@ -48,12 +49,12 @@ void func_0017B688(void) {
         p += 2;
         h = *((s16 *) p);
         p += 2;
-        (*((void (**)(Tex17B688 *, u8 *, s32, s32, s32)) 0x100A18))(&tex[i], p, flags | 0x8000, w, h);
-        (*((void (**)(Item17B688 *, Tex17B688 *, u32, u32)) 0x100A20))(&D_0018A078[i], &tex[i], 0x89000000 + i, 0x40800000);
+        (*((void (**)(Tex17B688 *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(&tex[i], p, flags | 0x8000, w, h);
+        (*((void (**)(Item17B688 *, Tex17B688 *, u32, u32)) njSetTextureNameSlot))(&D_0018A078[i], &tex[i], 0x89000000 + i, 0x40800000);
     }
-    D_00187C48.items = D_0018A078;
-    D_00187C48.count = 7;
-    func_0017B390(&D_00187C48);
+    titleTexList.items = D_0018A078;
+    titleTexList.count = 7;
+    func_0017B390(&titleTexList);
     for (i = 0; i < 7; i++) {
         func_001852A0(buffers[i]);
     }

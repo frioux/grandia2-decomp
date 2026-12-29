@@ -28,11 +28,11 @@ typedef struct {
     Attach args;
 } Command;
 
-extern Actor *func_001D51C8(s32);
-extern Slot *func_0020D248(s32);
-extern void *func_0020DD80(s32);
-extern void func_0021E940(void *, s32, Prop *);
-extern void func_0021E9D0(void *, s32, Prop *);
+extern Actor *ChrTenantGet(s32);
+extern Slot *PartyGetMemberById(s32);
+extern void *FldObjGet(s32);
+extern void PartTexAttach(void *, s32, Prop *);
+extern void PartTexDetach(void *, s32, Prop *);
 
 /* script: hangs a prop on a bone of a prop, a map actor or a party member,
    or takes it off */
@@ -43,13 +43,13 @@ void func_001F0520(Command *command) {
 
     switch (args->kind) {
     case 0:
-        model = func_0020DD80(args->owner);
+        model = FldObjGet(args->owner);
         if (model == 0) {
             return;
         }
         break;
     case 1: {
-        Actor *actor = func_001D51C8(args->owner);
+        Actor *actor = ChrTenantGet(args->owner);
 
         if (actor == 0) {
             return;
@@ -58,7 +58,7 @@ void func_001F0520(Command *command) {
         break;
     }
     case 2: {
-        Slot *slot = func_0020D248(args->owner);
+        Slot *slot = PartyGetMemberById(args->owner);
 
         if (slot == 0) {
             return;
@@ -69,16 +69,16 @@ void func_001F0520(Command *command) {
     default:
         return;
     }
-    prop = func_0020DD80(args->prop);
+    prop = FldObjGet(args->prop);
     if (prop != 0) {
         switch (args->attach) {
         case 0:
             prop->flags |= 2;
-            func_0021E940(model, args->bone, prop);
+            PartTexAttach(model, args->bone, prop);
             break;
         case 1:
             prop->flags &= 0xFFFD;
-            func_0021E9D0(model, args->bone, prop);
+            PartTexDetach(model, args->bone, prop);
             break;
         }
     }

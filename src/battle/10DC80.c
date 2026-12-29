@@ -1,15 +1,16 @@
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00161AB0;
 
 void func_0010DC80(void) {
-    (*((void (**)(void)) 0x1008B0))();
-    (*((void (**)(s32, s32, s32)) 0x10043C))(0x38, 0, 1);
-    (*((void (**)(f32, f32)) 0x100950))(1.0f, 0.91f);
-    (*((void (**)(s32, s32, s32, s32, s32)) 0x10072C))(0xFFFA0000, 0x8000, 0x40000, 0x8000, 0);
-    (*((void (**)(s32, s32)) 0x100720))(D_00161AB0, 0x100);
-    (*((void (**)(void)) 0x101480))();
-    (*((void (**)(s32)) 0x101498))(3);
-    (*((void (**)(s32, s32, s32)) 0x100714))(0, 0, 0);
-    (*((void (**)(s32)) 0x100830))(0xE);
+    njReleaseTextureAll();
+    njChangeSystem(0x38, 0, 1);
+    njSetAspect(1.0f, 0.91f);
+    njInitVertexBuffer(0xFFFA0000, 0x8000, 0x40000, 0x8000, 0);
+    njInitTexture(D_00161AB0, 0x100);
+    func_0025E270();
+    func_0025E2A0(3);
+    njInitPrint(0, 0, 0);
+    (*((void (**)(s32)) njPrintSizeSlot))(0xE);
 }

@@ -11,9 +11,9 @@ typedef struct PolyList {
     void *items[1];
 } PolyList;
 extern PolyList *D_00238EF0;
-extern s32 D_00239E88;
+extern s32 mapPolyHitFlags;
 
-s32 func_001DF7C8(Vec3 *, Vec3 *, void *, f32);
+s32 MapHtaHitArea(Vec3 *, Vec3 *, void *, f32);
 
 void *func_001DE580(Vec3 *v, Vec3 *pos, f32 r) {
     Vec3 cur;
@@ -34,7 +34,7 @@ void *func_001DE580(Vec3 *v, Vec3 *pos, f32 r) {
     n = D_00238EF0->count;
     for (; i < n; i++) {
         void *p = D_00238EF0->items[i];
-        s32 hit = func_001DF7C8(pos, &cur, p, r + 5.0f);
+        s32 hit = MapHtaHitArea(pos, &cur, p, r + 5.0f);
         if (hit != 0) {
             f32 x = cur.x;
             f32 y = cur.y;
@@ -42,7 +42,7 @@ void *func_001DE580(Vec3 *v, Vec3 *pos, f32 r) {
             if (hit & 1) {
                 floor = p;
             }
-            D_00239E88 |= hit;
+            mapPolyHitFlags |= hit;
             if ((((px * x) + (py * y)) + (pz * z)) > 0.0f) {
                 hits++;
             }

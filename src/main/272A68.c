@@ -5,15 +5,15 @@ typedef struct {
     void *unk4;
     s32 unk8;
 } E;
-extern E D_00DBBEA0[];
-extern u32 D_002E8484;
+extern E thTexBuffers[];
+extern u32 thTexBufferCount;
 
-E *func_00272A68(u32 key) {
+E *thTexBufferFind(u32 key) {
     u32 i;
 
-    for (i = 0; i < D_002E8484; i++) {
-        if (D_00DBBEA0[i].unk0 == key) {
-            return &D_00DBBEA0[i];
+    for (i = 0; i < thTexBufferCount; i++) {
+        if (thTexBuffers[i].unk0 == key) {
+            return &thTexBuffers[i];
         }
     }
     return 0;

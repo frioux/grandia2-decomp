@@ -1,14 +1,9 @@
 #include "common.h"
+#include "field_obj.h"
 
-/* an object with its angle as three binary degrees (0x10000 to a turn) */
-typedef struct {
-    u8 pad0[0x14];
-    s32 angle[3];
-} Turned;
-
-
-void func_001FE200(Turned *object, f32 *x, f32 *y, f32 *z) {
-    *x = object->angle[0] * 360.0 / 65536.0;
-    *y = object->angle[1] * 360.0 / 65536.0;
-    *z = object->angle[2] * 360.0 / 65536.0;
+/* The same into three values. */
+void ObjGetRotationXYZVecMapLoad(FieldObj *node, f32 *x, f32 *y, f32 *z) {
+    *x = node->ang[0] * 360.0 / 65536.0;
+    *y = node->ang[1] * 360.0 / 65536.0;
+    *z = node->ang[2] * 360.0 / 65536.0;
 }

@@ -14,7 +14,7 @@ typedef struct {
     Vec position;
 } Target;
 
-void func_001FAC28(Target *target, f32 *source) {
+void LightSetDirectionState(Target *target, f32 *source) {
     target->position.x = *source++;
     target->position.y = *source;
     target->position.z = source[1];

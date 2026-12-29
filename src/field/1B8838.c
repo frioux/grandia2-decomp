@@ -1,26 +1,26 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
-#define njSetBlendMode (((void (**)(s32, s32))0x100588)[0])
-#define njTextureShading (((void (**)(s32))0x100A68)[0])
+#define njTextureShading (((void (**)(s32))njTextureFilterModeSlot)[0])
 
-extern u16 *D_002378B4;
-extern NJS_TEXLIST D_002397C0;
+extern u16 *evtMsgTileGrid;
+extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXANIM *D_00239894;
 
 /* draws the grid of background tiles, a run of equal tiles as one wide sprite */
-void func_001B8838(void) {
+void MsgTileGridDraw(void) {
     NJS_SPRITE sprite;
-    u16 *tiles = D_002378B4;
+    u16 *tiles = evtMsgTileGrid;
     u8 x;
     u8 y;
     s32 n;
     s32 k;
 
     njTextureShading(0);
-    njSetBlendMode(0, 8);
-    njSetBlendMode(1, 6);
-    sprite.tlist = &D_002397C0;
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    sprite.tlist = &gMsgTexList;
     sprite.tanim = D_00239894;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;

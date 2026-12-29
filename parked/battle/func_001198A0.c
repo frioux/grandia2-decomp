@@ -1,5 +1,6 @@
 /* Parked: score 1636. The four-vertex form of the sprite draw; saved registers of the position differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 width;
@@ -54,7 +55,7 @@ void func_001198A0(Sprite001198A0 *sprite, Frame001198A0 *frame, f32 x, f32 y, f
     uv[2] = *(camera++);
     rect[3] = 0.0f;
     uv[3] = 0.0f;
-    distance = (*((f32 (**)(f32)) 0x101994))(func_0015F768(rect, rect));
+    distance = sqrtf(func_0015F768(rect, rect));
     func_0010D310(rect);
     func_0010D310(uv);
     facing = func_0015F768(rect, uv);
@@ -68,7 +69,7 @@ void func_001198A0(Sprite001198A0 *sprite, Frame001198A0 *frame, f32 x, f32 y, f
     world[0] = x;
     world[1] = y;
     world[2] = z;
-    (*((void (**)(s32, f32 *, f32 *)) 0x10083C))(0, world, screen);
+    (*((void (**)(s32, f32 *, f32 *)) njProjectScreenSlot))(0, world, screen);
     y = screen[1];
     flags = sprite->flags;
     x = screen[0];
@@ -104,20 +105,20 @@ void func_001198A0(Sprite001198A0 *sprite, Frame001198A0 *frame, f32 x, f32 y, f
         vertex[3].y = (vertex[1].y = vertex[0].y + (((frame->height * sprite->height) * scale) * 0.91f));
     } else {
         if (flags & 0x10) {
-            s32 angle = ((s32) (((*((f32 (**)(f32, f32)) 0x10190C))(-(frame->originX * sprite->width), -(frame->originY * sprite->height)) * 65536.0) / 6.283184)) + sprite->angle;
-            vertex[0].x = x + (((*((f32 (**)(s32)) 0x100A44))(angle) * (*((f32 (**)(f32)) 0x100A4C))(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
-            vertex[0].y = y + ((((*((f32 (**)(s32)) 0x100598))(angle) * (*((f32 (**)(f32)) 0x100A4C))(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale) * 0.91f);
-            vertex[1].y = (((frame->height * sprite->height) * (*((f32 (**)(s32)) 0x100598))(sprite->angle)) * scale) * 0.91f;
-            vertex[2].y = (((frame->width * sprite->width) * (*((f32 (**)(s32)) 0x100598))(sprite->angle + 0x4000)) * scale) * 0.91f;
+            s32 angle = ((s32) ((atan2f(-(frame->originX * sprite->width), -(frame->originY * sprite->height)) * 65536.0) / 6.283184)) + sprite->angle;
+            vertex[0].x = x + ((njSin(angle) * njSqrt(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
+            vertex[0].y = y + (((njCos(angle) * njSqrt(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale) * 0.91f);
+            vertex[1].y = (((frame->height * sprite->height) * njCos(sprite->angle)) * scale) * 0.91f;
+            vertex[2].y = (((frame->width * sprite->width) * njCos(sprite->angle + 0x4000)) * scale) * 0.91f;
         } else {
-            s32 angle = ((s32) (((*((f32 (**)(f32, f32)) 0x10190C))(-(frame->originX * sprite->width), -(frame->originY * sprite->height)) * 65536.0) / 6.283184)) + sprite->angle;
-            vertex[0].x = x + (((*((f32 (**)(s32)) 0x100A44))(angle) * (*((f32 (**)(f32)) 0x100A4C))(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
-            vertex[0].y = y + (((*((f32 (**)(s32)) 0x100598))(angle) * (*((f32 (**)(f32)) 0x100A4C))(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
-            vertex[1].y = ((frame->height * sprite->height) * (*((f32 (**)(s32)) 0x100598))(sprite->angle)) * scale;
-            vertex[2].y = ((frame->width * sprite->width) * (*((f32 (**)(s32)) 0x100598))(sprite->angle + 0x4000)) * scale;
+            s32 angle = ((s32) ((atan2f(-(frame->originX * sprite->width), -(frame->originY * sprite->height)) * 65536.0) / 6.283184)) + sprite->angle;
+            vertex[0].x = x + ((njSin(angle) * njSqrt(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
+            vertex[0].y = y + ((njCos(angle) * njSqrt(((frame->originX * sprite->width) * (frame->originX * sprite->width)) + ((frame->originY * sprite->height) * (frame->originY * sprite->height)))) * scale);
+            vertex[1].y = ((frame->height * sprite->height) * njCos(sprite->angle)) * scale;
+            vertex[2].y = ((frame->width * sprite->width) * njCos(sprite->angle + 0x4000)) * scale;
         }
-        vertex[1].x = ((frame->height * sprite->height) * (*((f32 (**)(s32)) 0x100A44))(sprite->angle)) * scale;
-        vertex[2].x = ((frame->width * sprite->width) * (*((f32 (**)(s32)) 0x100A44))(sprite->angle + 0x4000)) * scale;
+        vertex[1].x = ((frame->height * sprite->height) * njSin(sprite->angle)) * scale;
+        vertex[2].x = ((frame->width * sprite->width) * njSin(sprite->angle + 0x4000)) * scale;
         vertex[3].x = (vertex[1].x + vertex[2].x) + vertex[0].x;
         vertex[3].y = (vertex[1].y + vertex[2].y) + vertex[0].y;
         vertex[1].x += vertex[0].x;
@@ -135,5 +136,5 @@ void func_001198A0(Sprite001198A0 *sprite, Frame001198A0 *frame, f32 x, f32 y, f
         }
         vertex[i].fade = sprite->fade;
     }
-    (*((void (**)(Vertex001198A0 *, s32, s32, s32)) 0x100640))(vertex, 4, (*((s32 (**)(void)) 0x1006F4))(), 1);
+    (*((void (**)(Vertex001198A0 *, s32, s32, s32)) func_00258EE8Slot))(vertex, 4, njGetTextureNum(), 1);
 }

@@ -7,7 +7,7 @@ typedef struct {
 } Turned;
 
 
-void func_0020F4F8(Turned *object, f32 x, f32 y, f32 z) {
+void ObjSetRotationXYZVecCam(Turned *object, f32 x, f32 y, f32 z) {
     object->angle[0] = x * 65536.0 / 360.0;
     object->angle[1] = y * 65536.0 / 360.0;
     object->angle[2] = z * 65536.0 / 360.0;

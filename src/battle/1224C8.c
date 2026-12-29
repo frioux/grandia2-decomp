@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 typedef struct {
     f32 x, y, z;
@@ -26,16 +27,16 @@ typedef struct {
     Lamp00122550 lamp[16];  /* +0x48 */
 } Light00122550;
 
-extern Light00122550 D_00164B50;
+extern Light00122550 btlLight;
 
 void func_001224C8(void) {
-    Light00122550 *c = &D_00164B50;
+    Light00122550 *c = &btlLight;
     Vec3 v;
 
-    (*(void (**)(f32, f32, f32))0x1004DC)(1.0f, 1.0f, 1.0f);
-    (*(void (**)(f32, f32))0x1004E0)(0.0f, c->fade);
-    (*(s32 (**)(s32, Vec3 *, Vec3 *))0x100428)(0, &c->unk3C, &v);
-    (*(void (**)(f32, f32, f32))0x1004D8)(v.x, v.y, v.z);
+    njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
+    njCnkSetEasyLightIntensity(0.0f, c->fade);
+    (*(s32 (**)(s32, Vec3 *, Vec3 *))njCalcVectorSlot)(0, &c->unk3C, &v);
+    njCnkSetEasyLight(v.x, v.y, v.z);
 }
 
 typedef struct {
@@ -57,21 +58,21 @@ void func_00122550(void) {
     f32 b;
 
     if (D_0016D730.index[2] != 16) {
-        (*(void (**)(s32))0x1004E8)(4);
+        njCnkSetEasyMultiLight(4);
     } else if (D_0016D730.index[1] != D_0016D730.index[2]) {
-        (*(void (**)(s32))0x1004E8)(3);
+        njCnkSetEasyMultiLight(3);
     } else if (D_0016D730.index[0] != D_0016D730.index[1]) {
-        (*(void (**)(s32))0x1004E8)(2);
+        njCnkSetEasyMultiLight(2);
     } else {
-        (*(void (**)(s32))0x1004E8)(1);
+        njCnkSetEasyMultiLight(1);
     }
-    light = &D_00164B50;
+    light = &btlLight;
     lamps = light->lamp;
-    (*(void (**)(s32, s32))0x1004FC)(1, 0);
+    njCnkSetEasyMultiLightSwitch(1, 0);
     r = light->ambient[0];
     g = light->ambient[1];
     b = light->ambient[2];
-    (*(void (**)(f32, f32, f32))0x1004E4)(r * light->fade, g * light->fade, b * light->fade);
+    njCnkSetEasyMultiAmbient(r * light->fade, g * light->fade, b * light->fade);
     for (i = 0; i < 3; i++) {
         if (i == 0) {
             if (D_0016D730.index[0] == 16) {
@@ -92,14 +93,14 @@ void func_00122550(void) {
             slot = 4;
             lamp = &lamps[D_0016D730.index[2]];
         }
-        (*(void (**)(s32, f32, f32, f32))0x1004EC)(slot, lamp->colour[0] * lamp->fade * lamp->level,
+        njCnkSetEasyMultiLightColor(slot, lamp->colour[0] * lamp->fade * lamp->level,
                                                    lamp->colour[1] * lamp->fade * lamp->level,
                                                    lamp->colour[2] * lamp->fade * lamp->level);
-        (*(void (**)(s32, f32, f32, f32))0x1004F4)(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
-        (*(void (**)(s32, f32, f32))0x1004F8)(slot, lamp->aim[0], lamp->aim[1]);
-        (*(void (**)(s32, s32))0x1004FC)(slot, 1);
+        njCnkSetEasyMultiLightPoint(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
+        njCnkSetEasyMultiLightRange(slot, lamp->aim[0], lamp->aim[1]);
+        njCnkSetEasyMultiLightSwitch(slot, 1);
     }
-    (*(void (**)(void))0x1004F0)();
+    njCnkSetEasyMultiLightMatrices();
 }
 
 /* The same as func_00122550 for the other renderer, at half the lamps. */
@@ -114,23 +115,23 @@ void func_00122778(void) {
     f32 g;
     f32 b;
 
-    (*(void (**)(void))0x103308)();
+    func_0025DC70();
     if (D_0016D730.index[2] != 16) {
-        (*(void (**)(s32))0x103364)(4);
+        njCnkSetGaMultiLightNum(4);
     } else if (D_0016D730.index[1] != D_0016D730.index[2]) {
-        (*(void (**)(s32))0x103364)(3);
+        njCnkSetGaMultiLightNum(3);
     } else if (D_0016D730.index[0] != D_0016D730.index[1]) {
-        (*(void (**)(s32))0x103364)(2);
+        njCnkSetGaMultiLightNum(2);
     } else {
-        (*(void (**)(s32))0x103364)(1);
+        njCnkSetGaMultiLightNum(1);
     }
-    light = &D_00164B50;
+    light = &btlLight;
     lamps = light->lamp;
-    (*(void (**)(s32, s32))0x10338C)(1, 0);
+    njCnkSetGaMultiLightSwitch(1, 0);
     r = light->ambient[0];
     g = light->ambient[1];
     b = light->ambient[2];
-    (*(void (**)(f32, f32, f32))0x10334C)(r * light->unk20 * light->fade, g * light->unk20 * light->fade, b * light->unk20 * light->fade);
+    njCnkSetGaMultiAmbient(r * light->unk20 * light->fade, g * light->unk20 * light->fade, b * light->unk20 * light->fade);
     for (i = 0; i < 3; i++) {
         if (i == 0) {
             if (D_0016D730.index[0] == 16) {
@@ -151,17 +152,17 @@ void func_00122778(void) {
             slot = 4;
             lamp = &lamps[D_0016D730.index[2]];
         }
-        (*(void (**)(s32, f32, f32, f32))0x10336C)(slot, lamp->colour[0] * lamp->fade * lamp->level * 0.5f,
+        njCnkSetGaMultiLightColor(slot, lamp->colour[0] * lamp->fade * lamp->level * 0.5f,
                                                    lamp->colour[1] * lamp->fade * lamp->level * 0.5f,
                                                    lamp->colour[2] * lamp->fade * lamp->level * 0.5f);
-        (*(void (**)(s32, f32, f32, f32))0x103374)(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
-        (*(void (**)(s32, f32, f32))0x103378)(slot, lamp->aim[0], lamp->aim[1]);
-        (*(void (**)(s32, s32))0x10337C)(slot, 0);
-        (*(void (**)(s32, s32))0x10338C)(slot, 1);
+        njCnkSetGaMultiLightPoint(slot, lamp->place[0], lamp->place[1], lamp->place[2]);
+        njCnkSetGaMultiLightRange(slot, lamp->aim[0], lamp->aim[1]);
+        njCnkSetGaMultiLightSpecular(slot, 0);
+        njCnkSetGaMultiLightSwitch(slot, 1);
     }
-    (*(void (**)(s32))0x103350)(0);
-    (*(void (**)(s32))0x103394)(0);
-    (*(void (**)(void))0x103370)();
+    njCnkSetGaMultiExtraColorSwitch(0);
+    func_0025E0B8(0);
+    njCnkSetGaMultiLightMatrices();
 }
 
 typedef struct {
@@ -205,7 +206,6 @@ typedef struct {
     f32 x0, z0, x1, z1;
 } Box00122A10;
 
-#define SQRT (*(f32 (**)(f32))0x100A4C)
 
 /* Picks the lamps that reach into a box on the ground. */
 s32 func_00122A10(Box00122A10 *box) {
@@ -233,7 +233,7 @@ s32 func_00122A10(Box00122A10 *box) {
     for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
         if ((lamp->flags & 0x30000) == 0x30000 && lamp->level > 0.0f && lamp->fade > 0.0f) {
             hit = 0;
-            reach = SQRT(lamp->reach[1] * lamp->reach[1] - lamp->place[1] * lamp->place[1]);
+            reach = njSqrt(lamp->reach[1] * lamp->reach[1] - lamp->place[1] * lamp->place[1]);
             if (box->x0 <= lamp->place[0] && lamp->place[0] <= box->x1) {
                 if (box->z0 - reach <= lamp->place[2] && lamp->place[2] <= box->z1 + reach) {
                     hit = 1;
@@ -242,13 +242,13 @@ s32 func_00122A10(Box00122A10 *box) {
                 if (box->x0 - reach <= lamp->place[0] && lamp->place[0] <= box->x1 + reach) {
                     hit = 1;
                 }
-            } else if (SQRT((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
+            } else if (njSqrt((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
                             (lamp->place[2] - box->z0) * (lamp->place[2] - box->z0)) < reach ||
-                       SQRT((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
+                       njSqrt((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
                             (lamp->place[2] - box->z1) * (lamp->place[2] - box->z1)) < reach ||
-                       SQRT((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
+                       njSqrt((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
                             (lamp->place[2] - box->z1) * (lamp->place[2] - box->z1)) < reach ||
-                       SQRT((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
+                       njSqrt((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
                             (lamp->place[2] - box->z0) * (lamp->place[2] - box->z0)) < reach) {
                 hit = 1;
             }
@@ -294,7 +294,7 @@ s32 func_00122D90(Box00122A10 *box) {
         for (i = 0, lamp = D_00164B98; i < 16; i++, lamp++) {
             if ((lamp->flags & 0x30000) == 0x30000 && lamp->level > 0.0f && lamp->fade > 0.0f) {
                 hit = 0;
-                reach = SQRT(lamp->reach[1] * lamp->reach[1] - lamp->place[1] * lamp->place[1]);
+                reach = njSqrt(lamp->reach[1] * lamp->reach[1] - lamp->place[1] * lamp->place[1]);
                 if (box->x0 <= lamp->place[0] && lamp->place[0] <= box->x1) {
                     if (box->z0 - reach <= lamp->place[2] && lamp->place[2] <= box->z1 + reach) {
                         hit = 1;
@@ -303,13 +303,13 @@ s32 func_00122D90(Box00122A10 *box) {
                     if (box->x0 - reach <= lamp->place[0] && lamp->place[0] <= box->x1 + reach) {
                         hit = 1;
                     }
-                } else if (SQRT((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
+                } else if (njSqrt((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
                                 (lamp->place[2] - box->z0) * (lamp->place[2] - box->z0)) < reach ||
-                           SQRT((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
+                           njSqrt((lamp->place[0] - box->x0) * (lamp->place[0] - box->x0) +
                                 (lamp->place[2] - box->z1) * (lamp->place[2] - box->z1)) < reach ||
-                           SQRT((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
+                           njSqrt((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
                                 (lamp->place[2] - box->z1) * (lamp->place[2] - box->z1)) < reach ||
-                           SQRT((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
+                           njSqrt((lamp->place[0] - box->x1) * (lamp->place[0] - box->x1) +
                                 (lamp->place[2] - box->z0) * (lamp->place[2] - box->z0)) < reach) {
                     hit = 1;
                 }
@@ -349,12 +349,12 @@ s32 func_00123150(Area123150 *area, Vec3f *point, f32 margin) {
     box[1] = area->top - margin;
     box[4] = area->right + margin;
     box[5] = area->bottom + margin;
-    ((s32 (*)(void)) *(s32 *)0x10087C)();
-    ((void (*)(s32)) *(s32 *)0x100A98)(0);
-    ((void (*)(s32, s32)) *(s32 *)0x100924)(0, -area->angle);
+    ((s32 (*)(void)) *(s32 *)njPushMatrixExSlot)();
+    ((void (*)(s32)) *(s32 *)njUnitMatrixSlot)(0);
+    ((void (*)(s32, s32)) *(s32 *)njRotateYSlot)(0, -area->angle);
     local[0] = point->x - area->x;
     local[2] = point->z - area->z;
-    ((void (*)(s32, f32 *, f32 *)) *(s32 *)0x100414)(0, local, out);
-    ((s32 (*)(void)) *(s32 *)0x10080C)();
+    ((void (*)(s32, f32 *, f32 *)) *(s32 *)njCalcPointSlot)(0, local, out);
+    ((s32 (*)(void)) *(s32 *)njPopMatrixExSlot)();
     return out[0] > box[0] && out[0] < box[4] && out[2] > box[1] && out[2] < box[5];
 }

@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern f32 func_00214760();
-extern f32 func_00214870(f32);
+extern f32 VuVecDot();
+extern f32 InvSqrt(f32);
 
-void func_001CEF80(void *arg0) {
+void VecRotateQuarterDirTrail(void *arg0) {
     f32 temp_f0;
 
     temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
@@ -11,9 +11,9 @@ void func_001CEF80(void *arg0) {
     *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
 }
 
-void func_001CEF98(void *arg0) {
+void VecNormalizeDirTrail(void *arg0) {
     f32 temp_f0;
-    temp_f0 = func_00214870(func_00214760(arg0, arg0));
+    temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
     *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);
     *((f32 *) (((u8 *) arg0) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) * temp_f0);
     *((f32 *) (((u8 *) arg0) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) * temp_f0);

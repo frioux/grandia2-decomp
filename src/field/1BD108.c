@@ -13,17 +13,17 @@ typedef struct {
     u8 count[0x400];
 } SaveItems;
 extern s32 D_0023A3A4;
-extern SaveItems *D_0023A358;
-extern Item *D_0023A368;
-extern s8 D_002397FD;
+extern SaveItems *gSaveData;
+extern Item *mapModelTable;
+extern s8 gDebugEnabled;
 extern s32 func_002068D8(void);
 
-void func_001BD108(void) {
-    SaveItems *save = D_0023A358;
-    Item *item = D_0023A368;
+void DebugGiveAllItems(void) {
+    SaveItems *save = gSaveData;
+    Item *item = mapModelTable;
     s32 i;
 
-    if (!(D_0023A3A4 & 1) && D_002397FD == 1 && func_002068D8() != 0) {
+    if (!(D_0023A3A4 & 1) && gDebugEnabled == 1 && func_002068D8() != 0) {
         item++;
         i = 1;
         do {

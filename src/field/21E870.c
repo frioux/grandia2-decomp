@@ -9,10 +9,10 @@ typedef struct  {
     s32 count;
     S21E870 entries[1];
 } S23B140;
-extern S23B140 *D_0023B140;
+extern S23B140 *gPartTexTable;
 
-S21E870 *func_0021E870(void) {
-    S23B140 *t = D_0023B140;
+S21E870 *PartTexFindFree(void) {
+    S23B140 *t = gPartTexTable;
     s32 n = t->count;
     s32 i;
 

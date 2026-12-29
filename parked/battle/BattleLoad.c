@@ -1,5 +1,6 @@
 /* Parked: score 3640. Loads the battle common data, the party and the enemy modules; the address halves of the loaded pointers and the saved registers differ. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 name;
@@ -78,7 +79,7 @@ typedef struct {
 
 typedef void (*ModuleInit)(void *);
 
-extern s32 D_00161800;
+extern s32 btlStartMode;
 extern Global161804 *D_00161804;
 extern void *D_00161878;
 extern s32 D_00161884;
@@ -91,7 +92,7 @@ extern void *D_00161B04;
 extern s32 D_00161B08;
 extern s32 D_00161B0C;
 extern s32 D_00161B10;
-extern Save164F50 D_00164F50;
+extern Save164F50 btlOptions;
 extern Texture D_170450[];
 extern Texture D_1708B0[];
 extern TextureList D_1708F0;
@@ -104,15 +105,15 @@ extern s32 D_00170434;
 extern Item *gItems;
 extern s32 gPartyMoves;
 extern s32 gSpecialBattle;
-extern Party D_00163708[4];
-extern Enemy D_00163A88[8];
+extern Party btlParty[4];
+extern Enemy btlEnemies[8];
 extern void ArchiveOpen(char *, s32);
 extern s32 ArchiveRead(s32, s32, void *);
 extern ModuleInit ModuleEntry(void *);
 extern u8 *PackEntry(void *, s32);
 extern void *func_0010F410(s32);
 extern void func_00119F30(void *);
-extern void func_00131490(void);
+extern void EffectTexturesLoad(void);
 extern void func_00145D78(void *);
 extern void func_00146338(void *);
 
@@ -120,7 +121,7 @@ void BattleLoad(void) {
     s32 i;
     s32 j;
 
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         D_0017043C = func_0010F410(0xC18);
         D_00170440 = 1;
         D_00170444 = 0;
@@ -134,20 +135,20 @@ void BattleLoad(void) {
         ArchiveOpen(STR_0016A940, 0xA8);
         ArchiveOpen(STR_0016A950, 0x63);
     }
-    if (D_00161800 == 0) {
+    if (btlStartMode == 0) {
         if ((gPartyMoves = ArchiveRead(2, 7, 0)) == 0 || (D_00161B00 = ArchiveRead(2, 8, 0)) == 0
             || (D_00161B08 = ArchiveRead(2, 0xA, 0)) == 0 || (D_00161B0C = ArchiveRead(2, 0xC, 0)) == 0
             || (D_00161B10 = ArchiveRead(2, 9, 0)) == 0 || (gItems = ArchiveRead(2, 6, 0)) == 0) {
             return;
         }
-        if (D_00164F50.moves[0] == 1) {
+        if (btlOptions.moves[0] == 1) {
             s32 k;
 
             for (k = 0; k < 0x400; k++) {
                 if (gItems[k].unk44 == 0xFFFFFFFF && gItems[k].unk48 == gItems[k].unk44) {
-                    D_00164F50.moves[k] = 0;
+                    btlOptions.moves[k] = 0;
                 } else {
-                    D_00164F50.moves[k] = 0xA;
+                    btlOptions.moves[k] = 0xA;
                 }
             }
         }
@@ -166,25 +167,25 @@ void BattleLoad(void) {
             font.unkA = 0x100;
             font.unk6 = 0;
             font.unk8 = 0;
-            (*(void (**)(s32, s32))0x1009E8)(6, 0x100);
-            (*(void (**)(s32, s16, void *))0x1009E4)(0, font.unkA, font.data);
+            (*(void (**)(s32, s32))njSetPaletteModeSlot)(6, 0x100);
+            (*(void (**)(s32, s16, void *))func_0025CFF0Slot)(0, font.unkA, font.data);
             {
                 Image *image = images;
                 Texture *texture = D_1708B0;
 
                 for (i = 0; i < 5; i++, image++, texture++) {
-                    (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(image, PackEntry(D_00161878, i + 1), 0, 0, 0);
-                    flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header, &magic, image->name);
+                    (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(D_00161878, i + 1), 0, 0, 0);
+                    flags = njLoadPvrHeader(&header, &magic, image->name);
                     if (flags != 0) {
                         flags -= 2;
                         *flags |= 0x8000;
                     }
-                    (*(void (**)(void *, void *, s32, s32))0x100A20)(texture, image, 0, 0x40000000);
+                    (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(texture, image, 0, 0x40000000);
                 }
             }
             D_1708F0.textures = D_1708B0;
             D_1708F0.count = 5;
-            (*(void (**)(void *))0x10077C)(&D_1708F0);
+            (*(void (**)(void *))njLoadTextureSlot)(&D_1708F0);
             D_00161AD4 = &D_1708F0;
         }
     } else {
@@ -199,25 +200,25 @@ void BattleLoad(void) {
         gItems = D_00161804->unk1F0;
         D_00161AD4 = D_00161804->unk1D8;
     }
-    func_00131490();
+    EffectTexturesLoad();
     if (D_00161884 < 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        Party *member = &D_00163708[i];
+        Party *member = &btlParty[i];
         ModuleInit init;
 
         if (member->character != 0) {
             member->module = ArchiveRead(1, member->character - 1, 0);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(2);
+            FlushCache(0);
+            FlushCache(0);
+            FlushCache(2);
             if (member->module == 0) {
                 return;
             }
             init = ModuleEntry(member->module);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(2);
+            FlushCache(0);
+            FlushCache(2);
             init(member);
             func_00145D78(member);
             if (D_00161884 < 0) {
@@ -232,7 +233,7 @@ void BattleLoad(void) {
         }
     }
     for (j = 0; j < 8; j++) {
-        Enemy *enemy = &D_00163A88[j];
+        Enemy *enemy = &btlEnemies[j];
         ModuleInit init;
         s32 kind = enemy->kind;
 
@@ -297,16 +298,16 @@ void BattleLoad(void) {
                 gSpecialBattle = 9;
                 enemy->module = ArchiveRead(1, kind - 0x1A, 0);
             }
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(2);
+            FlushCache(0);
+            FlushCache(0);
+            FlushCache(2);
             if (enemy->module == 0) {
                 return;
             }
             enemy->unk20 = 0;
             init = ModuleEntry(enemy->module);
-            (*(void (**)(s32))0x103E64)(0);
-            (*(void (**)(s32))0x103E64)(2);
+            FlushCache(0);
+            FlushCache(2);
             init(enemy);
             func_00146338(enemy);
             if (D_00161884 < 0) {
@@ -330,17 +331,17 @@ void BattleLoad(void) {
         Texture *texture = D_170450;
 
         for (i = 0; i < 0x2B; i++, image++, texture++) {
-            (*(void (**)(void *, void *, s32, s32, s32))0x100A18)(image, PackEntry(D_00161878, i), 0, 0, 0);
-            flags = (*(u32 *(**)(void *, s32 *, s32))0x100778)(&header, &magic, image->name);
+            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(D_00161878, i), 0, 0, 0);
+            flags = njLoadPvrHeader(&header, &magic, image->name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
-            (*(void (**)(void *, void *, s32, s32))0x100A20)(texture, image, 0, 0x40000000);
+            (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(texture, image, 0, 0x40000000);
         }
         D_00161AB8.textures = D_170450;
         D_00161AB8.count = 0x2B;
-        (*(void (**)(void *))0x10077C)(&D_00161AB8);
+        (*(void (**)(void *))njLoadTextureSlot)(&D_00161AB8);
         func_00119F30(D_00161878);
         D_0017042C = 0;
         D_00170434 = 1;

@@ -1,19 +1,19 @@
 #include "common.h"
 
-extern void func_00216EC0(s32);
-extern s32 *D_00239ED4;
+extern void ChrMotUpdate(s32);
+extern s32 *fldModelTable;
 
-void func_0020DF10(void) {
+void FldObjUpdateMotions(void) {
     s32 temp_v1;
     s32 var_s0;
     var_s0 = 0;
-    if ((*D_00239ED4) > 0) {
+    if ((*fldModelTable) > 0) {
         do {
             temp_v1 = var_s0 * 4;
             var_s0 += 1;
-            func_00216EC0(*((s32 *) (((u8 *) ((s32 *) (((u8 *) D_00239ED4) + temp_v1))) + 4)));
+            ChrMotUpdate(*((s32 *) (((u8 *) ((s32 *) (((u8 *) fldModelTable) + temp_v1))) + 4)));
         }
-        while (var_s0 < (*D_00239ED4));
+        while (var_s0 < (*fldModelTable));
     }
 }
 
@@ -47,7 +47,7 @@ typedef struct {
 extern S20DF80Extra *func_00209408(void);
 extern void func_0021CCF8(S20DF80Extra *, u8 *, u8 *);
 
-void func_0020DF80(S20DF80 *arg0) {
+void FldObjSetupNodes(S20DF80 *arg0) {
     S20DF80List *list;
     S20DF80Node *node;
     S20DF80Extra *extra;

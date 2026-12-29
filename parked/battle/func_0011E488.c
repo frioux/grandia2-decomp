@@ -1,463 +1,509 @@
-/* Parked: score 27161. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
+#include "slots.h"
 
-extern s32 D_00108040;
-extern s32 D_00161B00;
-extern s32 D_00165648;
+/* Parked: score 9785. What one hit does, as real C; one saved register too many and the order of loads differ. */
+
+typedef struct {
+    s32 offset0[17];
+    s32 data;                   /* +0x44 */
+    s32 use;                    /* +0x48 */
+    u8 pad4C[4];
+} Item0011E488;
+
+typedef struct {
+    s8 type;                    /* +0x0 */
+    u8 pad1;
+    s16 power;                  /* +0x2 */
+    u8 pad4[6];
+    s8 element;                 /* +0xA */
+    s8 weight[5];               /* +0xB */
+    s8 effects;                 /* +0x10 */
+    s8 chance;                  /* +0x11 */
+} Gear0011E488;
+
+typedef struct {
+    s8 type;                    /* +0x0 */
+    u8 pad1;
+    s16 power;                  /* +0x2 */
+    u8 pad4[8];
+    s8 kind;                    /* +0xC */
+    s8 knock;                   /* +0xD */
+    s16 push;                   /* +0xE */
+    s16 stun;                   /* +0x10 */
+    s16 force;                  /* +0x12 */
+    s8 element;                 /* +0x14 */
+    s8 share;                   /* +0x15 */
+    s8 effects;                 /* +0x16 */
+    s8 chance;                  /* +0x17 */
+    s8 stats[4];                /* +0x18 */
+    u8 pad1C;
+    u8 action;                  /* +0x1D */
+} Use0011E488;
+
+typedef struct {
+    u8 pad0[0x16];
+    s8 type;                    /* +0x16 */
+    s8 school;                  /* +0x17 */
+    s16 power;                  /* +0x18 */
+    s16 base;                   /* +0x1A */
+    u8 pad1C[0xA];
+    s8 kind;                    /* +0x26 */
+    s8 knock;                   /* +0x27 */
+    s16 push;                   /* +0x28 */
+    s16 stun;                   /* +0x2A */
+    s16 force;                  /* +0x2C */
+    s8 element;                 /* +0x2E */
+    s8 share;                   /* +0x2F */
+    u8 effects;                 /* +0x30 */
+    s8 chance;                  /* +0x31 */
+    s8 stats[4];                /* +0x32 */
+    u8 action;                  /* +0x36 */
+    u8 pad37[0xB];
+    s16 growth;                 /* +0x42 */
+    u8 pad44[0x28];
+} Skill0011E488;
+
+typedef struct {
+    u8 pad0[0x12];
+    s16 push;                   /* +0x12 */
+    u8 pad14[2];
+    s16 push_big;               /* +0x16 */
+    s16 stun_big;               /* +0x18 */
+    u8 pad1A[0x2E];
+    s16 force;                  /* +0x48 */
+    s16 force_alt;              /* +0x4A */
+    s16 force_big;              /* +0x4C */
+    u8 pad4E[2];
+} Move0011E488;
+
+typedef struct {
+    u8 pad0[0x12];
+    s16 aimed;                  /* +0x12 */
+    u8 pad14[3];
+    s8 type;                    /* +0x17 */
+    s16 power;                  /* +0x18 */
+    s16 base;                   /* +0x1A */
+    s16 rate;                   /* +0x1C */
+    u8 pad1E[0xD];
+    s8 knock;                   /* +0x2B */
+    s16 push;                   /* +0x2C */
+    s16 stun;                   /* +0x2E */
+    s16 force;                  /* +0x30 */
+    s8 element;                 /* +0x32 */
+    s8 share;                   /* +0x33 */
+    s8 effects;                 /* +0x34 */
+    s8 chance;                  /* +0x35 */
+    s8 stats[4];                /* +0x36 */
+    u8 action;                  /* +0x3A */
+    u8 pad3B;
+} Attack0011E488;
+
+typedef struct {
+    s32 id;
+    u8 pad4[0x75];
+    s8 kind;                    /* +0x79 */
+    u8 pad7A[0x62];
+    Attack0011E488 attacks[1];  /* +0xDC */
+} Model0011E488;
+
+typedef struct {
+    u8 pad0[4];
+    s32 strength;               /* +0x4 */
+    u8 pad8[0x1C];
+    s32 spirit;                 /* +0x24 */
+    s32 magic;                  /* +0x28 */
+    s32 weapon;                 /* +0x2C */
+    s32 defense;                /* +0x30 */
+    u8 pad34[8];
+    s32 gear;                   /* +0x3C */
+    u8 pad40[0x44];
+    s32 resist[5];              /* +0x84 */
+    u8 pad98[8];
+    s32 levels[8];              /* +0xA0 */
+    u8 padC0[8];
+    f32 weight;                 /* +0xC8 */
+    u8 padCC[0x18];
+    s32 buffs[4];               /* +0xE4 */
+    u8 padF4[0x30];
+    s32 side;                   /* +0x124 */
+    u8 pad128[8];
+} Vital0011E488;
+
+typedef struct {
+    s32 id;                     /* +0x0 */
+    u8 pad4[0x44];
+    s32 state;                  /* +0x48 */
+    u8 pad4C[0x14];
+    s32 flags60;                /* +0x60 */
+    s32 flags64;                /* +0x64 */
+    u8 pad68[0xC];
+    s32 attack;                 /* +0x74 */
+    s32 move;                   /* +0x78 */
+    s32 level;                  /* +0x7C */
+    u8 pad80[0xA0];
+    Model0011E488 *models;      /* +0x120 */
+    Vital0011E488 vital;        /* +0x124 */
+} Unit0011E488;
+
+typedef struct {
+    Unit0011E488 *attacker;
+    Unit0011E488 *target;       /* +0x4 */
+    s32 facing;                 /* +0x8 */
+    s32 damage;                 /* +0xC */
+    s32 kind;                   /* +0x10 */
+    s32 push;                   /* +0x14 */
+    s32 stun;                   /* +0x18 */
+    f32 force;                  /* +0x1C */
+    s32 flags;                  /* +0x20 */
+    s32 stats[4];               /* +0x24 */
+    f32 chance;                 /* +0x34 */
+    s32 effects;                /* +0x38 */
+    s32 element;                /* +0x3C */
+    s32 fixed;                  /* +0x40 */
+    s32 action;                 /* +0x44 */
+} Hit0011E488;
+
+extern volatile s32 btlFlags;
+extern Move0011E488 *D_00161B00;
+extern s32 btlActingUnit;
 extern f32 D_001656D0;
-extern s32 D_00165F38;
-extern s32 D_00165F68;
-extern s32 D_00165F98;
-extern s32 D_00166188;
-extern s32 D_00166198;
-extern s32 D_00167630;
-extern s32 gItems;
-extern s32 gPartyMoves;
+extern s32 D_00165F38[];
+extern s32 D_00165F68[];
+extern s32 D_00165F98[];
+extern s32 D_00166188[];
+extern s32 D_00166198[];
+extern f32 D_00167630[];
+extern Item0011E488 *gItems;
+extern Skill0011E488 *gPartyMoves;
 
-void func_0011E488(void *arg0, void *arg1) {
-    f32 temp_f6;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f0_3;
-    f32 var_f1;
-    f32 var_f20;
-    f32 var_f21;
-    f32 var_f2;
-    f32 var_f3;
-    f32 var_f4;
-    f32 var_f7;
-    s16 temp_a1_3;
-    s16 temp_v1_7;
-    s16 var_v0_3;
-    s32 *temp_a0_2;
-    s32 *temp_a0_5;
-    s32 *temp_a0_8;
-    s32 temp_a0;
-    s32 temp_a0_6;
-    s32 temp_a0_9;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_v1_11;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_5;
-    s32 temp_v1_6;
-    s32 temp_v1_9;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_s1;
-    s32 var_t1;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_4;
-    s32 var_v0_6;
-    s32 var_v0_7;
-    s32 var_v1;
-    s8 temp_a0_3;
-    s8 temp_a3_2;
-    s8 temp_v1_10;
-    s8 temp_v1_2;
-    s8 temp_v1_8;
-    s8 var_a0;
-    s8 var_a3;
-    u8 temp_a1;
-    u8 temp_a1_2;
-    u8 var_v0_5;
-    void *temp_a0_4;
-    void *temp_a0_7;
-    void *temp_a1_4;
-    void *temp_a3;
-    void *temp_s1;
-    void *temp_s1_2;
-    void *temp_s2;
-    void *temp_s3;
-    void *temp_t0;
-    void *temp_t1;
-    void *temp_t2;
-    void *var_a1;
+#define RAND() syRand()
+#define RANDF() ((f32) RAND() * 0.000030517578125f)
 
-    var_a1 = arg1;
-    (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x41;
-    temp_t2 = (*(void **)((u8 *)(arg0) + 0));
-    (*(s32 *)((u8 *)(arg0) + 0x3C)) = -1;
-    (*(s32 *)((u8 *)(arg0) + 0x40)) = (s32) (((s32) D_00108040 >> 0x14) & 1);
-    temp_s3 = temp_t2 + 0x124;
-    (*(s32 *)((u8 *)(arg0) + 0x18)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x14)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x30)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x2C)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x28)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x24)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x38)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x44)) = 0;
-    var_f20 = 0.0f;
-    temp_t1 = (*(void **)((u8 *)(arg0) + 4));
-    temp_s2 = temp_t1 + 0x124;
-    (*(f32 *)((u8 *)(arg0) + 0x1C)) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + 0x34)) = 0.0f;
-    if ((*(s32 *)((u8 *)(temp_t2) + 0)) < 4) {
-        temp_v1 = (*(s32 *)((u8 *)(temp_t2) + 0x48));
-        if ((u32) (temp_v1 - 0x85) < 2U) {
-            (*(s32 *)((u8 *)(arg0) + 0x20)) = 5;
-            temp_a0 = (*(s32 *)((u8 *)(temp_s3) + 0x3C));
-            var_f21 = (f32) (*(s32 *)((u8 *)(temp_s2) + 0x30)) * *(s32 *)((((*(s32 *)((u8 *)(temp_s2) + 0xE8)) + 5) * 4) + &D_00167630);
-            if (temp_a0 > 0) {
-                var_a1 = gItems + (*(s32 *)((u8 *)(((temp_a0 * 0x50) + gItems)) + 0x44));
-                temp_v1_2 = (*(s8 *)((u8 *)(var_a1) + 0xB));
-                if (temp_v1_2 == 0) {
-                    var_a0 = (*(s8 *)((u8 *)(var_a1) + 0xC));
-                    var_v1 = 1;
-                    if (var_a0 != 0) {
-                        var_v0 = (*(s32 *)((u8 *)(temp_s2) + 0x88));
-                        goto block_15;
-                    }
-                    var_a0 = (*(s8 *)((u8 *)(var_a1) + 0xD));
-                    var_v1 = 2;
-                    if (var_a0 != 0) {
-                        var_v0 = (*(s32 *)((u8 *)(temp_s2) + 0x8C));
-                        goto block_15;
-                    }
-                    var_a0 = (*(s8 *)((u8 *)(var_a1) + 0xE));
-                    var_v1 = 3;
-                    if (var_a0 != 0) {
-                        var_v0 = (*(s32 *)((u8 *)(temp_s2) + 0x90));
-                        goto block_15;
-                    }
-                    var_a0 = (*(s8 *)((u8 *)(var_a1) + 0xF));
-                    var_v1 = 4;
-                    if (var_a0 != 0) {
-                        var_v0 = (*(s32 *)((u8 *)(temp_s2) + 0x94));
-block_15:
-                        (*(s32 *)((u8 *)(arg0) + 0x3C)) = var_v1;
-                        var_v0_2 = var_a0 * var_v0;
-                        goto block_16;
-                    }
-                } else {
-                    (*(s32 *)((u8 *)(arg0) + 0x3C)) = 0;
-                    var_v0_2 = temp_v1_2 * (*(s32 *)((u8 *)(temp_s2) + 0x84));
-block_16:
-                    var_f20 = (f32) var_v0_2;
+#define WEAKNESS(element_, base)                                        \
+    hit->element = element_;                                            \
+    if (defence->resist[element_] > 0) {                                \
+        if (!(hit->flags & 0x1000)) {                                   \
+            hit->flags |= 0x2000;                                       \
+            if (attacker->models->id == 3) {                            \
+                D_001656D0 += RANDF() * base + base;                    \
+                attacker = hit->attacker;                               \
+            }                                                           \
+        }                                                               \
+    } else if (defence->resist[element_] < 0) {                         \
+        hit->flags |= 0x1000;                                           \
+    }
+
+/* Works out what one hit of an action does. */
+void func_0011E488(Hit0011E488 *hit) {
+    Unit0011E488 *attacker;
+    Unit0011E488 *target;
+    Vital0011E488 *offence;
+    Vital0011E488 *defence;
+    f32 damage;
+    f32 guard;
+    f32 apt;
+    f32 apt_use;
+    f32 rate;
+    f32 guard2;
+    s32 bonus;
+    s32 bit;
+
+    hit->kind = 0x41;
+    attacker = hit->attacker;
+    hit->element = -1;
+    hit->fixed = (btlFlags >> 20) & 1;
+    offence = &attacker->vital;
+    hit->stun = 0;
+    hit->push = 0;
+    hit->stats[3] = 0;
+    hit->stats[2] = 0;
+    hit->stats[1] = 0;
+    hit->stats[0] = 0;
+    hit->effects = 0;
+    hit->action = 0;
+    damage = 0.0f;
+    target = hit->target;
+    defence = &target->vital;
+    hit->force = 0.0f;
+    hit->chance = 0.0f;
+    if (attacker->id < 4) {
+        if ((u32) (attacker->state - 0x85) < 2) {
+            Move0011E488 *move;
+
+            hit->flags = 5;
+            guard = (f32) defence->defense * D_00167630[defence->buffs[1] + 5];
+            if (offence->gear > 0) {
+                Gear0011E488 *gear = (Gear0011E488 *) ((u8 *) gItems + gItems[offence->gear].data);
+
+                if (gear->weight[0] != 0) {
+                    damage = gear->weight[0] * defence->resist[0];
+                    hit->element = 0;
+                } else if (gear->weight[1] != 0) {
+                    damage = gear->weight[1] * defence->resist[1];
+                    hit->element = 1;
+                } else if (gear->weight[2] != 0) {
+                    damage = gear->weight[2] * defence->resist[2];
+                    hit->element = 2;
+                } else if (gear->weight[3] != 0) {
+                    damage = gear->weight[3] * defence->resist[3];
+                    hit->element = 3;
+                } else if (gear->weight[4] != 0) {
+                    damage = gear->weight[4] * defence->resist[4];
+                    hit->element = 4;
                 }
-                if ((*(s8 *)((u8 *)(var_a1) + 0xA)) == (*(s8 *)((u8 *)((*(void **)((u8 *)(temp_t1) + 0x120))) + 0x79))) {
-                    var_f21 = 0.0f;
-                    (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x20)) | 0x1000);
+                if (gear->element == target->models->kind) {
+                    guard = 0.0f;
+                    hit->flags |= 0x1000;
                 }
-                (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) (*(s8 *)((u8 *)(var_a1) + 0x11));
-                (*(s32 *)((u8 *)(arg0) + 0x38)) = (s32) (*(s8 *)((u8 *)(var_a1) + 0x10));
+                hit->chance = gear->chance;
+                hit->effects = gear->effects;
             }
-            if ((var_f20 > 0.0f) && (temp_v1_3 = (*(s32 *)((u8 *)(arg0) + 0x20)), ((temp_v1_3 & 0x1000) == 0))) {
-                temp_a0_2 = (*(s32 **)((u8 *)(temp_t2) + 0x120));
-                (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (temp_v1_3 | 0x2000);
-                if (*temp_a0_2 == 3) {
-                    D_001656D0 += ((f32) (*(s32 (**)())0x101970)(temp_a0_2, var_a1) * 0.000030517578f * 5.0f) + 5.0f;
+            if (0.0f < damage) {
+                if (!(hit->flags & 0x1000)) {
+                    hit->flags |= 0x2000;
+                    if (attacker->models->id == 3) {
+                        guard2 = RANDF() * 5.0f + 5.0f;
+                        D_001656D0 += guard2;
+                        attacker = hit->attacker;
+                    }
                 }
-            } else if (var_f20 < 0.0f) {
-                (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x20)) | 0x1000);
+            } else if (damage < 0.0f) {
+                hit->flags |= 0x1000;
             }
-            (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) -*(s32 *)(((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0)) * 4) + &D_00165F68);
-            (*(s32 *)((u8 *)(arg0) + 0x28)) = (s32) -*(s32 *)(((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0)) * 4) + &D_00165F98);
-            var_f20 = ((((f32) (*(s32 *)((u8 *)(temp_s3) + 4)) * 5.0f) + ((f32) (*(s32 *)((u8 *)(temp_s3) + 0x2C)) * *(s32 *)((((*(s32 *)((u8 *)(temp_s3) + 0xE4)) + 5) * 4) + &D_00167630))) - var_f21) * ((100.0f - var_f20) * 0.01f);
-            temp_a3 = D_00161B00 + ((*(s32 *)(*(s32 **)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x120)) * 0x50) - 0x50);
-            if ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x48)) == 0x86) {
-                var_f20 *= 1.5f;
-                (*(s32 *)((u8 *)(arg0) + 0x14)) = (s32) ((*(s16 *)((u8 *)(temp_a3) + 0x16)) + *(s32 *)(((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0)) * 4) + &D_00166188));
-                (*(s32 *)((u8 *)(arg0) + 0x18)) = (s32) ((*(s16 *)((u8 *)(temp_a3) + 0x18)) + *(s32 *)(((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0)) * 4) + &D_00166188));
-                (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x42;
-                (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((f32) (*(s16 *)((u8 *)(temp_a3) + 0x4C)) * (*(f32 *)((u8 *)(temp_s2) + 0xC8)));
+            hit->stats[0] = -D_00165F68[attacker->id];
+            hit->stats[1] = -D_00165F98[attacker->id];
+            damage = ((f32) offence->strength * 5.0f + (f32) offence->weapon * D_00167630[offence->buffs[0] + 5] - guard)
+                     * ((100.0f - damage) * 0.01f);
+            move = &D_00161B00[attacker->models->id - 1];
+            if (attacker->state == 0x86) {
+                hit->push = move->push_big + D_00166188[attacker->id];
+                damage *= 1.5f;
+                hit->stun = move->stun_big + D_00166188[attacker->id];
+                hit->kind = 0x42;
+                hit->force = (f32) move->force_big * defence->weight;
             } else {
-                (*(s32 *)((u8 *)(arg0) + 0x14)) = (s32) (*(s16 *)((u8 *)(temp_a3) + 0x12));
-                if ((*(s32 *)((u8 *)(temp_s3) + 0x124)) != 0) {
-                    var_v0_3 = (*(s16 *)((u8 *)(temp_a3) + 0x48));
+                hit->push = move->push;
+                if (offence->side != 0) {
+                    hit->force = (f32) move->force * defence->weight;
                 } else {
-                    var_v0_3 = (*(s16 *)((u8 *)(temp_a3) + 0x4A));
+                    hit->force = (f32) move->force_alt * defence->weight;
                 }
-                (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((f32) var_v0_3 * (*(f32 *)((u8 *)(temp_s2) + 0xC8)));
-                if ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x248)) > 0) {
-                    (*(f32 *)((u8 *)(arg0) + 0x34)) = 0.0f;
-                    (*(s32 *)((u8 *)(arg0) + 0x28)) = 0;
-                    (*(s32 *)((u8 *)(arg0) + 0x24)) = 0;
+                if (attacker->vital.side > 0) {
+                    hit->chance = 0.0f;
+                    hit->stats[1] = 0;
+                    hit->stats[0] = 0;
                 }
             }
-        } else {
-            temp_v1_4 = (*(s32 *)((u8 *)(temp_t2) + 0x78));
-            if (temp_v1 == 0xA3) {
-                var_a2 = gItems;
-                temp_a3_2 = (*(s8 *)((u8 *)((*(void **)((u8 *)(temp_t1) + 0x120))) + 0x79));
-                temp_s1 = var_a2 + (*(s32 *)((u8 *)(((temp_v1_4 * 0x50) + var_a2)) + 0x48));
-                var_f4 = 0.0f;
-                if ((*(s8 *)((u8 *)(temp_s1) + 0xC)) != temp_a3_2) {
-                    var_f4 = 1.0f;
-                } else {
-                    (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x20)) | 0x1000);
-                }
-                (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (*(s8 *)((u8 *)(temp_s1) + 0));
-                temp_a0_3 = (*(s8 *)((u8 *)(temp_s1) + 0));
-                if (temp_a0_3 != 5) {
-                    if (temp_a0_3 != 6) {
-                        (*(s32 *)((u8 *)(arg0) + 0x40)) = 1;
-                        var_f20 = (f32) (*(s16 *)((u8 *)(temp_s1) + 2));
-                    } else {
-                        var_a2 = (s32) (*(s16 *)((u8 *)(temp_s1) + 2));
-                        var_f1 = (f32) var_a2 - ((f32) (*(s32 *)((u8 *)(temp_s2) + 0x28)) * var_f4);
-                        var_f0 = (f32) (0x64 - ((s8) (*(u8 *)((u8 *)(temp_s1) + 0x15)) * (*(s32 *)((u8 *)((temp_s2 + ((*(s8 *)((u8 *)(temp_s1) + 0x14)) * 4))) + 0x84)))) * 0.01f;
-                        goto block_43;
-                    }
-                } else {
-                    var_a2 = (s8) (*(u8 *)((u8 *)(temp_s1) + 0x15)) * (*(s32 *)((u8 *)((temp_s2 + ((*(s8 *)((u8 *)(temp_s1) + 0x14)) * 4))) + 0x84));
-                    var_f1 = (f32) (*(s16 *)((u8 *)(temp_s1) + 2)) - ((f32) (*(s32 *)((u8 *)(temp_s2) + 0x30)) * *(s32 *)((((*(s32 *)((u8 *)(temp_s2) + 0xE8)) + 5) * 4) + &D_00167630) * var_f4);
-                    var_f0 = (f32) (0x64 - var_a2) * 0.01f;
-block_43:
-                    var_f20 = var_f1 * var_f0;
-                }
-                temp_a0_4 = temp_s2 + 0x84;
-                if (((*(u8 *)((u8 *)(temp_s1) + 0x15)) << 0x18) > 0) {
-                    (*(s32 *)((u8 *)(arg0) + 0x3C)) = (s32) (*(s8 *)((u8 *)(temp_s1) + 0x14));
-                    temp_a1 = (u8) (*(s8 *)((u8 *)(temp_s1) + 0x14));
-                    if (*(s32 *)(temp_a0_4 + ((*(s8 *)((u8 *)(temp_s1) + 0x14)) * 4)) > 0) {
-                        temp_v1_5 = (*(s32 *)((u8 *)(arg0) + 0x20));
-                        var_v0_4 = temp_a1 << 0x18;
-                        if (!(temp_v1_5 & 0x1000)) {
-                            temp_a0_5 = (*(s32 **)((u8 *)(temp_t2) + 0x120));
-                            (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (temp_v1_5 | 0x2000);
-                            if (*temp_a0_5 == 3) {
-                                D_001656D0 += ((f32) (*(s32 (**)())0x101970)(temp_a0_5, (void *) temp_a1, var_a2, temp_a3_2) * 0.000030517578f * 10.0f) + 10.0f;
-                            }
-                        } else {
-                            goto block_50;
-                        }
-                    } else {
-                        var_v0_4 = temp_a1 << 0x18;
-block_50:
-                        if (*(s32 *)(temp_a0_4 + (var_v0_4 >> 0x16)) < 0) {
-                            (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x20)) | 0x1000);
-                        }
-                    }
-                }
-                (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (*(s8 *)((u8 *)(temp_s1) + 0x18));
-                (*(s32 *)((u8 *)(arg0) + 0x28)) = (s32) (*(s8 *)((u8 *)(temp_s1) + 0x19));
-                (*(s32 *)((u8 *)(arg0) + 0x2C)) = (s32) (*(s8 *)((u8 *)(temp_s1) + 0x1A));
-                (*(s32 *)((u8 *)(arg0) + 0x30)) = (s32) (*(s8 *)((u8 *)(temp_s1) + 0x1B));
-                (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) (*(s8 *)((u8 *)(temp_s1) + 0x17));
-                (*(s32 *)((u8 *)(arg0) + 0x38)) = (s32) (*(s8 *)((u8 *)(temp_s1) + 0x16));
-                if ((*(s8 *)((u8 *)(temp_s1) + 0xD)) != 0) {
-                    (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x42;
-                }
-                (*(s32 *)((u8 *)(arg0) + 0x14)) = (s32) (*(s16 *)((u8 *)(temp_s1) + 0xE));
-                (*(s32 *)((u8 *)(arg0) + 0x18)) = (s32) (*(s16 *)((u8 *)(temp_s1) + 0x10));
-                (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((f32) (*(s16 *)((u8 *)(temp_s1) + 0x12)) * (*(f32 *)((u8 *)(temp_s2) + 0xC8)));
-                var_v0_5 = (*(u8 *)((u8 *)(temp_s1) + 0x1D));
-                goto block_124;
-            }
-            var_a2_2 = gPartyMoves;
-            var_a3 = (*(s8 *)((u8 *)((*(void **)((u8 *)(temp_t1) + 0x120))) + 0x79));
-            temp_s1_2 = var_a2_2 + (temp_v1_4 * 0x6C);
-            var_f7 = 0.0f;
-            if ((*(s8 *)((u8 *)(temp_s1_2) + 0x26)) != var_a3) {
-                var_f7 = 1.0f;
+        } else if (attacker->state == 0xA3) {
+            Use0011E488 *use = (Use0011E488 *) ((u8 *) gItems + gItems[attacker->move].use);
+
+            apt_use = 0.0f;
+            if (use->kind != target->models->kind) {
+                apt_use = 1.0f;
             } else {
-                (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x20)) | 0x1000);
+                hit->flags |= 0x1000;
             }
-            (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (*(s8 *)((u8 *)(temp_s1_2) + 0x16));
-            temp_v1_6 = (*(s32 *)((u8 *)(temp_t2) + 0x78));
-            temp_a0_6 = temp_v1_6 < 0x29;
-            if (temp_a0_6 == 0) {
-                goto block_78;
-            }
-            if (!((*(s32 *)((u8 *)(temp_t1) + 0x64)) & 0x800)) {
-                var_t1 = 0;
-                if (temp_a0_6 != 0) {
-                    if (temp_v1_6 < 5) {
-                        var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + ((*(s16 *)((u8 *)(temp_s1_2) + 0x42)) * (*(s32 *)((u8 *)(temp_t2) + 0x1C4))));
-                    } else if (temp_v1_6 < 0xA) {
-                        var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + ((*(s16 *)((u8 *)(temp_s1_2) + 0x42)) * (*(s32 *)((u8 *)(temp_t2) + 0x1C8))));
-                    } else if (temp_v1_6 < 0x10) {
-                        var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + ((*(s16 *)((u8 *)(temp_s1_2) + 0x42)) * (*(s32 *)((u8 *)(temp_t2) + 0x1D8))));
-                    } else if (temp_v1_6 < 0x15) {
-                        var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + ((*(s16 *)((u8 *)(temp_s1_2) + 0x42)) * (*(s32 *)((u8 *)(temp_t2) + 0x1CC))));
-                    } else if (temp_v1_6 < 0x19) {
-                        var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + ((*(s16 *)((u8 *)(temp_s1_2) + 0x42)) * (*(s32 *)((u8 *)(temp_t2) + 0x1DC))));
-                    } else if (temp_v1_6 < 0x1E) {
-                        var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + ((*(s16 *)((u8 *)(temp_s1_2) + 0x42)) * (*(s32 *)((u8 *)(temp_t2) + 0x1D0))));
-                    } else {
-                        temp_v1_7 = (*(s16 *)((u8 *)(temp_s1_2) + 0x42));
-                        if (temp_v1_6 < 0x24) {
-                            var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + (temp_v1_7 * (*(s32 *)((u8 *)(temp_t2) + 0x1E0))));
-                        } else {
-                            var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + (temp_v1_7 * (*(s32 *)((u8 *)(temp_t2) + 0x1D4))));
-                        }
-                    }
-                } else {
-block_78:
-                    var_a2_2 = (*(s32 *)((u8 *)(temp_t2) + 0x7C));
-                    var_t1 = *(s32 *)(((*(s32 *)((u8 *)(temp_t2) + 0)) * 4) + &D_00165F38);
-                    var_f0_2 = (f32) ((*(s16 *)((u8 *)(temp_s1_2) + 0x1A)) + ((*(s16 *)((u8 *)(temp_s1_2) + 0x42)) * var_a2_2));
-                }
-                temp_f6 = var_f0_2 * 0.01f;
-                temp_v1_8 = (*(s8 *)((u8 *)(temp_s1_2) + 0x16));
-                switch (temp_v1_8) {                
-                default:                            
-                    var_f20 = (f32) ((*(s32 *)((u8 *)(temp_s3) + 0x28)) + (*(s16 *)((u8 *)(temp_s1_2) + 0x18))) * temp_f6;
-                    break;
-                case 5:                             
-                    var_a3 = (s8) (*(s16 *)((u8 *)(temp_s1_2) + 0x18));
-                    var_a2_2 = (s32) &D_00167630;
-                    var_f20 = ((((f32) (*(s32 *)((u8 *)(temp_s3) + 4)) * 5.0f) + ((f32) ((*(s32 *)((u8 *)(temp_s3) + 0x2C)) + var_a3 + var_t1) * *(s32 *)((((*(s32 *)((u8 *)(temp_s3) + 0xE4)) + 5) * 4) + (s32) &D_00167630))) - ((f32) (*(s32 *)((u8 *)(temp_s2) + 0x30)) * *(s32 *)((((*(s32 *)((u8 *)(temp_s2) + 0xE8)) + 5) * 4) + (s32) &D_00167630) * var_f7)) * temp_f6 * ((f32) (0x64 - ((*(s8 *)((u8 *)(temp_s1_2) + 0x2F)) * (*(s32 *)((u8 *)((temp_s2 + ((*(s8 *)((u8 *)(temp_s1_2) + 0x2E)) * 4))) + 0x84)))) * 0.01f);
-                    break;
-                case 6:                             
-                    var_f20 = ((((f32) (*(s32 *)((u8 *)(temp_s3) + 4)) * 5.0f) + (f32) ((*(s32 *)((u8 *)(temp_s3) + 0x24)) + (*(s16 *)((u8 *)(temp_s1_2) + 0x18)) + var_t1)) - ((f32) (*(s32 *)((u8 *)(temp_s2) + 0x28)) * var_f7)) * temp_f6 * ((f32) (0x64 - ((*(s8 *)((u8 *)(temp_s1_2) + 0x2F)) * (*(s32 *)((u8 *)((temp_s2 + ((*(s8 *)((u8 *)(temp_s1_2) + 0x2E)) * 4))) + 0x84)))) * 0.01f);
-                    break;
-                case 4:                             
-                    (*(s32 *)((u8 *)(arg0) + 0x40)) = 1;
-                    var_f20 = (f32) (*(s16 *)((u8 *)(temp_s1_2) + 0x18));
-                    break;
-                }
-                temp_a0_7 = temp_s2 + 0x84;
-                if (((u8) (*(s8 *)((u8 *)(temp_s1_2) + 0x2F)) << 0x18) > 0) {
-                    (*(s32 *)((u8 *)(arg0) + 0x3C)) = (s32) (*(s8 *)((u8 *)(temp_s1_2) + 0x2E));
-                    temp_a1_2 = (u8) (*(s8 *)((u8 *)(temp_s1_2) + 0x2E));
-                    if (*(s32 *)(temp_a0_7 + ((*(s8 *)((u8 *)(temp_s1_2) + 0x2E)) * 4)) > 0) {
-                        temp_v1_9 = (*(s32 *)((u8 *)(arg0) + 0x20));
-                        var_v0_6 = temp_a1_2 << 0x18;
-                        if (!(temp_v1_9 & 0x1000)) {
-                            temp_a0_8 = (*(s32 **)((u8 *)(temp_t2) + 0x120));
-                            (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (temp_v1_9 | 0x2000);
-                            if (*temp_a0_8 == 3) {
-                                D_001656D0 += ((f32) (*(s32 (**)())0x101970)(temp_a0_8, (void *) temp_a1_2, var_a2_2, var_a3) * 0.000030517578f * 10.0f) + 10.0f;
-                            }
-                        } else {
-                            goto block_95;
-                        }
-                    } else {
-                        var_v0_6 = temp_a1_2 << 0x18;
-block_95:
-                        if (*(s32 *)(temp_a0_7 + (var_v0_6 >> 0x16)) < 0) {
-                            (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x20)) | 0x1000);
-                        }
-                    }
-                }
-                (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (*(s8 *)((u8 *)(temp_s1_2) + 0x32));
-                (*(s32 *)((u8 *)(arg0) + 0x28)) = (s32) (*(s8 *)((u8 *)(temp_s1_2) + 0x33));
-                (*(s32 *)((u8 *)(arg0) + 0x2C)) = (s32) (*(s8 *)((u8 *)(temp_s1_2) + 0x34));
-                (*(s32 *)((u8 *)(arg0) + 0x30)) = (s32) (*(s8 *)((u8 *)(temp_s1_2) + 0x35));
-                (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) (*(s8 *)((u8 *)(temp_s1_2) + 0x31));
-                (*(s32 *)((u8 *)(arg0) + 0x38)) = (s32) (*(u8 *)((u8 *)(temp_s1_2) + 0x30));
-                if ((*(s8 *)((u8 *)(temp_s1_2) + 0x27)) != 0) {
-                    (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x42;
-                }
-                (*(s32 *)((u8 *)(arg0) + 0x14)) = (s32) (*(s16 *)((u8 *)(temp_s1_2) + 0x28));
-                temp_a1_3 = (*(s16 *)((u8 *)(temp_s1_2) + 0x2A));
-                (*(s32 *)((u8 *)(arg0) + 0x18)) = (s32) temp_a1_3;
-                if (((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x78)) < 0x29) && ((*(s8 *)((u8 *)(temp_s1_2) + 0x17)) == 4)) {
-                    (*(s32 *)((u8 *)(arg0) + 0x18)) = (s32) (temp_a1_3 + *(s32 *)(((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0)) * 4) + &D_00166198));
-                }
-                (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((f32) (*(s16 *)((u8 *)(temp_s1_2) + 0x2C)) * (*(f32 *)((u8 *)(temp_s2) + 0xC8)));
-                var_v0_5 = (*(u8 *)((u8 *)(temp_s1_2) + 0x36));
-                goto block_124;
-            }
-        }
-    } else {
-        temp_t0 = (*(s32 **)((u8 *)(temp_t2) + 0x120)) + (((*(s32 *)((u8 *)(temp_t2) + 0x74)) * 0x3C) + 0xDC);
-        (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (*(s8 *)((u8 *)(temp_t0) + 0x17));
-        if (((*(s16 *)((u8 *)(temp_t0) + 0x12)) <= 0) || !((*(s32 *)((u8 *)(temp_t1) + 0x64)) & 0x800)) {
-            temp_v1_10 = (*(s8 *)((u8 *)(temp_t0) + 0x17));
-            switch (temp_v1_10) {                   
-            default:                                
-                var_f20 = (f32) (*(s16 *)((u8 *)(temp_t0) + 0x1A));
+            hit->flags = use->type;
+            switch (use->type) {
+            case 5:
+                damage = ((f32) use->power
+                          - (f32) defence->defense * D_00167630[defence->buffs[1] + 5] * apt_use)
+                         * ((f32) (100 - use->share * defence->resist[use->element]) * 0.01f);
                 break;
-            case 5:                                 
-                var_f20 = (((f32) (*(s16 *)((u8 *)(temp_t0) + 0x18)) + ((f32) (*(s16 *)((u8 *)(temp_t0) + 0x1A)) * *(s32 *)((((*(s32 *)((u8 *)(temp_s3) + 0xE4)) + 5) * 4) + &D_00167630))) - ((f32) (*(s32 *)((u8 *)(temp_s2) + 0x30)) * *(s32 *)((((*(s32 *)((u8 *)(temp_s2) + 0xE8)) + 5) * 4) + &D_00167630))) * ((f32) (0x64 - ((*(s8 *)((u8 *)(temp_t0) + 0x33)) * (*(s32 *)((u8 *)((temp_t1 + ((*(s8 *)((u8 *)(temp_t0) + 0x32)) * 4))) + 0x1A8)))) * 0.01f) * ((f32) (*(s16 *)((u8 *)(temp_t0) + 0x1C)) * 0.01f);
+            case 6:
+                damage = ((f32) use->power - (f32) defence->magic * apt_use)
+                         * ((f32) (100 - use->share * defence->resist[use->element]) * 0.01f);
                 break;
-            case 6:                                 
-                var_f20 = (((f32) (*(s16 *)((u8 *)(temp_t0) + 0x18)) + (f32) (*(s16 *)((u8 *)(temp_t0) + 0x1A))) - (f32) (*(s32 *)((u8 *)(temp_s2) + 0x28))) * ((f32) (0x64 - ((*(s8 *)((u8 *)(temp_t0) + 0x33)) * (*(s32 *)((u8 *)((temp_t1 + ((*(s8 *)((u8 *)(temp_t0) + 0x32)) * 4))) + 0x1A8)))) * 0.01f) * ((f32) (*(s16 *)((u8 *)(temp_t0) + 0x1C)) * 0.01f);
-                break;
-            case 4:                                 
-                (*(s32 *)((u8 *)(arg0) + 0x40)) = 1;
-                var_f20 = (f32) (*(s16 *)((u8 *)(temp_t0) + 0x1A));
+            default:
+                hit->fixed = 1;
+                damage = use->power;
                 break;
             }
-            if (((u8) (*(s8 *)((u8 *)(temp_t0) + 0x33)) << 0x18) > 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x3C)) = (s32) (*(s8 *)((u8 *)(temp_t0) + 0x32));
-                temp_v0 = (*(s32 *)((u8 *)((temp_s2 + ((*(s8 *)((u8 *)(temp_t0) + 0x32)) * 4))) + 0x84));
-                if (temp_v0 > 0) {
-                    var_v0_7 = (*(s32 *)((u8 *)(arg0) + 0x20)) | 0x2000;
-                    goto block_120;
-                }
-                if (temp_v0 < 0) {
-                    var_v0_7 = (*(s32 *)((u8 *)(arg0) + 0x20)) | 0x1000;
-block_120:
-                    (*(s32 *)((u8 *)(arg0) + 0x20)) = var_v0_7;
-                }
+            if (use->share > 0) {
+                WEAKNESS(use->element, 10.0f)
             }
-            (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (*(s8 *)((u8 *)(temp_t0) + 0x36));
-            (*(s32 *)((u8 *)(arg0) + 0x28)) = (s32) (*(s8 *)((u8 *)(temp_t0) + 0x37));
-            (*(s32 *)((u8 *)(arg0) + 0x2C)) = (s32) (*(s8 *)((u8 *)(temp_t0) + 0x38));
-            (*(s32 *)((u8 *)(arg0) + 0x30)) = (s32) (*(s8 *)((u8 *)(temp_t0) + 0x39));
-            (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) (*(s8 *)((u8 *)(temp_t0) + 0x35));
-            (*(s32 *)((u8 *)(arg0) + 0x38)) = (s32) (*(s8 *)((u8 *)(temp_t0) + 0x34));
-            if ((*(s8 *)((u8 *)(temp_t0) + 0x2B)) != 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x42;
+            hit->stats[0] = use->stats[0];
+            hit->stats[1] = use->stats[1];
+            hit->stats[2] = use->stats[2];
+            hit->stats[3] = use->stats[3];
+            hit->chance = use->chance;
+            hit->effects = use->effects;
+            if (use->knock != 0) {
+                hit->kind = 0x42;
             }
-            (*(s32 *)((u8 *)(arg0) + 0x14)) = (s32) (*(s16 *)((u8 *)(temp_t0) + 0x2C));
-            (*(s32 *)((u8 *)(arg0) + 0x18)) = (s32) (*(s16 *)((u8 *)(temp_t0) + 0x2E));
-            (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((f32) (*(s16 *)((u8 *)(temp_t0) + 0x30)) * (*(f32 *)((u8 *)(temp_s2) + 0xC8)));
-            var_v0_5 = (*(u8 *)((u8 *)(temp_t0) + 0x3A));
-block_124:
-            (*(s32 *)((u8 *)(arg0) + 0x44)) = (s32) var_v0_5;
-        }
-    }
-    if ((*(s32 *)((u8 *)(arg0) + 0x40)) == 0) {
-        if (D_00165648 == 0xC) {
-            var_f0_3 = (f32) (*(s32 (**)())0x101970)((s32 *)0xC);
-            var_f2 = 0.2f;
-            var_f3 = 0.9f;
+            hit->push = use->push;
+            hit->stun = use->stun;
+            hit->force = (f32) use->force * defence->weight;
+            hit->action = use->action;
         } else {
-            var_f0_3 = (f32) (*(s32 (**)())0x101970)((s32 *)0xC);
-            var_f2 = 0.1f;
-            var_f3 = 0.95f;
-        }
-        var_f20 *= (var_f0_3 * 0.000030517578f * var_f2) + var_f3;
-    }
-    temp_v1_11 = (*(s32 *)((u8 *)(arg0) + 0x20));
-    if (temp_v1_11 < 5) {
+            Skill0011E488 *skill = &gPartyMoves[attacker->move];
 
-    } else if (temp_v1_11 == 8) {
+            apt = 0.0f;
+            if (skill->kind != target->models->kind) {
+                apt = 1.0f;
+            } else {
+                hit->flags |= 0x1000;
+            }
+            hit->flags = skill->type;
+            if (attacker->move < 0x29 && (target->flags64 & 0x800)) {
+                goto done;
+            }
+            bonus = 0;
+            if (attacker->move < 0x29) {
+                if (attacker->move < 5) {
+                    rate = (f32) (skill->base + skill->growth * attacker->vital.levels[0]) * 0.01f;
+                } else if (attacker->move < 10) {
+                    rate = (f32) (skill->base + skill->growth * attacker->vital.levels[1]) * 0.01f;
+                } else if (attacker->move < 16) {
+                    rate = (f32) (skill->base + skill->growth * attacker->vital.levels[5]) * 0.01f;
+                } else if (attacker->move < 21) {
+                    rate = (f32) (skill->base + skill->growth * attacker->vital.levels[2]) * 0.01f;
+                } else if (attacker->move < 25) {
+                    rate = (f32) (skill->base + skill->growth * attacker->vital.levels[6]) * 0.01f;
+                } else if (attacker->move < 30) {
+                    rate = (f32) (skill->base + skill->growth * attacker->vital.levels[3]) * 0.01f;
+                } else if (attacker->move < 36) {
+                    rate = (f32) (skill->base + skill->growth * attacker->vital.levels[7]) * 0.01f;
+                } else {
+                    rate = (f32) (skill->base + skill->growth * attacker->vital.levels[4]) * 0.01f;
+                }
+            } else {
+                rate = (f32) (skill->base + skill->growth * attacker->level) * 0.01f;
+                bonus = D_00165F38[attacker->id];
+            }
+            switch (skill->type) {
+            case 5:
+                damage = ((f32) offence->strength * 5.0f
+                          + (f32) (offence->weapon + skill->power + bonus) * D_00167630[offence->buffs[0] + 5]
+                          - (f32) defence->defense * D_00167630[defence->buffs[1] + 5] * apt)
+                         * rate * ((f32) (100 - skill->share * defence->resist[skill->element]) * 0.01f);
+                break;
+            case 6:
+                damage = ((f32) offence->strength * 5.0f + (f32) (offence->spirit + skill->power + bonus)
+                          - (f32) defence->magic * apt)
+                         * rate * ((f32) (100 - skill->share * defence->resist[skill->element]) * 0.01f);
+                break;
+            case 1:
+            case 2:
+            case 3:
+                damage = (f32) (offence->magic + skill->power) * rate;
+                break;
+            default:
+                hit->fixed = 1;
+                damage = skill->power;
+                break;
+            }
+            if (skill->share > 0) {
+                WEAKNESS(skill->element, 10.0f)
+            }
+            hit->stats[0] = skill->stats[0];
+            hit->stats[1] = skill->stats[1];
+            hit->stats[2] = skill->stats[2];
+            hit->stats[3] = skill->stats[3];
+            hit->chance = skill->chance;
+            hit->effects = skill->effects;
+            if (skill->knock != 0) {
+                hit->kind = 0x42;
+            }
+            hit->push = skill->push;
+            hit->stun = skill->stun;
+            if (attacker->move < 0x29 && skill->school == 4) {
+                hit->stun += D_00166198[attacker->id];
+            }
+            hit->force = (f32) skill->force * defence->weight;
+            hit->action = skill->action;
+        }
+    } else {
+        Attack0011E488 *attack = &attacker->models->attacks[attacker->attack];
 
+        hit->flags = attack->type;
+        if (attack->aimed > 0 && (target->flags64 & 0x800)) {
+            goto done;
+        }
+        switch (attack->type) {
+        case 5:
+            damage = ((f32) attack->power + (f32) attack->base * D_00167630[offence->buffs[0] + 5]
+                      - (f32) defence->defense * D_00167630[defence->buffs[1] + 5])
+                     * ((f32) (100 - attack->share * target->vital.resist[attack->element]) * 0.01f)
+                     * ((f32) attack->rate * 0.01f);
+            break;
+        case 6:
+            damage = ((f32) attack->power + (f32) attack->base - (f32) defence->magic)
+                     * ((f32) (100 - attack->share * target->vital.resist[attack->element]) * 0.01f)
+                     * ((f32) attack->rate * 0.01f);
+            break;
+        case 1:
+        case 2:
+        case 3:
+            damage = attack->base;
+            break;
+        default:
+            hit->fixed = 1;
+            damage = attack->base;
+            break;
+        }
+        if (attack->share > 0) {
+            hit->element = attack->element;
+            if (defence->resist[attack->element] > 0) {
+                hit->flags |= 0x2000;
+            } else if (defence->resist[attack->element] < 0) {
+                hit->flags |= 0x1000;
+            }
+        }
+        hit->stats[0] = attack->stats[0];
+        hit->stats[1] = attack->stats[1];
+        hit->stats[2] = attack->stats[2];
+        hit->stats[3] = attack->stats[3];
+        hit->chance = attack->chance;
+        hit->effects = attack->effects;
+        if (attack->knock != 0) {
+            hit->kind = 0x42;
+        }
+        hit->push = attack->push;
+        hit->stun = attack->stun;
+        hit->force = (f32) attack->force * defence->weight;
+        hit->action = attack->action;
+    }
+done:
+    if (!hit->fixed) {
+        if (btlActingUnit == 0xC) {
+            damage *= RANDF() * 0.2f + 0.9f;
+        } else {
+            damage *= RANDF() * 0.1f + 0.95f;
+        }
+    }
+    if (hit->flags >= 5 && hit->flags != 8) {
+        if (hit->target->flags60 & 4) {
+            damage *= (1.0f / 3);
+            hit->flags |= 0x400;
+            hit->kind = 0x43;
+            hit->push = 0;
+            hit->force *= (1.0f / 3);
+            hit->chance *= (1.0f / 3);
+            hit->stun = 0;
+        } else if (hit->target->flags60 & 1) {
+            hit->flags |= 0x200;
+            damage *= 1.3f;
+        }
+        if (hit->attacker->id < 4 && hit->target->id < 4) {
+            damage *= (1.0f / 3);
+        }
+    }
+    if (hit->chance <= 0.0f) {
+        hit->effects = 0;
     } else {
-        temp_a1_4 = (*(void **)((u8 *)(arg0) + 4));
-        temp_a0_9 = (*(s32 *)((u8 *)(temp_a1_4) + 0x60));
-        if (temp_a0_9 & 4) {
-            var_f20 *= 0.33333334f;
-            (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x43;
-            (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (temp_v1_11 | 0x400);
-            (*(s32 *)((u8 *)(arg0) + 0x14)) = 0;
-            (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x1C)) * 0.33333334f);
-            (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x34)) * 0.33333334f);
-            (*(s32 *)((u8 *)(arg0) + 0x18)) = 0;
-        } else if (temp_a0_9 & 1) {
-            (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (temp_v1_11 | 0x200);
-            var_f20 *= 1.3f;
-        }
-        if (((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0)) < 4) && ((*(s32 *)((u8 *)(temp_a1_4) + 0)) < 4)) {
-            var_f20 *= 0.33333334f;
+        hit->chance *= 0.01f;
+        for (bit = 1; bit < 0x100; bit <<= 1) {
+            if (hit->effects & bit) {
+                if (hit->chance < RANDF()) {
+                    hit->effects &= ~bit;
+                }
+            }
         }
     }
-    var_s1 = 1;
-    if ((*(f32 *)((u8 *)(arg0) + 0x34)) <= 0.0f) {
-        (*(s32 *)((u8 *)(arg0) + 0x38)) = 0;
+    if (damage < 0.0f) {
+        hit->damage = 0;
     } else {
-        (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x34)) * 0.01f);
-loop_146:
-        if (((*(s32 *)((u8 *)(arg0) + 0x38)) & var_s1) && ((*(f32 *)((u8 *)(arg0) + 0x34)) < ((f32) (*(s32 (**)())0x101970)() * 0.000030517578f))) {
-            (*(s32 *)((u8 *)(arg0) + 0x38)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x38)) & ~var_s1);
-        }
-        var_s1 *= 2;
-        if (var_s1 < 0x100) {
-            goto loop_146;
-        }
+        hit->damage = damage;
     }
-    if (var_f20 < 0.0f) {
-        (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
-        return;
-    }
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) var_f20;
 }

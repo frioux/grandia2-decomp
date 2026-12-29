@@ -1,13 +1,13 @@
 #include "fs.h"
 /* G: 8 */
 
-extern IopStatus *D_004017A0;
-extern s16 D_004017C0; /* sequence number the status must have passed */
+extern IopStatus *sndIopStatus;
+extern s16 sndIopWaitSeq; /* sequence number the status must have passed */
 
-s32 func_00275BD0(void) {
+s32 fsUnused1(void) {
     return -0x2;
 }
 
-s32 func_00275BD8(void) {
+s32 fsUnused2(void) {
     return -0x2;
 }

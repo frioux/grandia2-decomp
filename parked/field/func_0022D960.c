@@ -38,7 +38,7 @@ extern s16 D_0023B38A;
 extern s16 D_0023B38C;
 extern s16 D_0023B394;
 extern s32 D_0023B390;
-extern void func_0022BE88(void *, f32);
+extern void ChrObjSetMotionFrameMiniGame(void *, f32);
 extern s32 SndAlloc(s32);
 
 void func_0022D960(void) {
@@ -60,11 +60,11 @@ void func_0022D960(void) {
     D_0024981E = 0;
     D_00249820 = 0;
     D_00249822 = 0;
-    func_0022BE88(D_00249868->obj, D_00249814);
+    ChrObjSetMotionFrameMiniGame(D_00249868->obj, D_00249814);
     D_00249864->unk0 = 65535.0f;
     D_00249864->unk14 = D_00249814;
     D_00249864->unk4 = D_00249814;
     D_00249864->unk10 = 0;
-    func_0022BE88(D_0024986C->obj, D_00249814);
+    ChrObjSetMotionFrameMiniGame(D_0024986C->obj, D_00249814);
     D_0023B390 = SndAlloc(0x6C2);
 }

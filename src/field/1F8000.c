@@ -1,9 +1,11 @@
 #include "common.h"
+#include "slots.h"
+#include "field_pad.h"
 
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
-extern void func_001E4080(s32);
-extern void func_001F3008(s32);
+extern void OccWake(s32);
+extern void OccsWake(s32);
 
 typedef struct {
     s8 type;
@@ -17,7 +19,7 @@ typedef struct {
     Cue cues[1];
 } CueList;
 
-void func_001F8000(CueList *list) {
+void SndCueListPlay(CueList *list) {
     s32 i;
     Cue *cue;
 
@@ -30,10 +32,10 @@ void func_001F8000(CueList *list) {
             SndPlay(SndAlloc(cue->id), cue->id);
             break;
         case 2:
-            func_001E4080(cue->id);
+            OccWake(cue->id);
             break;
         case 3:
-            func_001F3008(cue->id);
+            OccsWake(cue->id);
             break;
         case 4:
             SndPlay(SndAlloc(0x191), 0x191);
@@ -44,18 +46,17 @@ void func_001F8000(CueList *list) {
 
 extern void func_001B51A8(s32);
 extern void func_001F91E8(void);
-extern s32 func_001F94E8(void);
+extern s32 FieldShutdown(void);
 extern s32 FieldFrameTick(void);
 extern void func_00234A28(void);
 extern s32 D_0023936C;
-extern volatile s32 D_00239810;
+extern volatile s32 gFieldVSyncCount;
 extern s8 gFieldExit;
-extern s8 D_00239807;
+extern s8 gFixed30Fps;
 extern s32 D_00239E90;
 extern s8 gFieldNextProgram;
 extern s32 D_0023A3A0;
 extern s32 D_0023A3A4;
-extern s32 gFieldPad;
 extern char D_00244468[];
 extern char D_00244478[];
 
@@ -65,37 +66,37 @@ s32 FieldMain(s32 arg0, s32 arg1) {
     s32 start;
 
     func_00234A28();
-    (*(void (**)(char *)) 0x103E40)(D_00244468);
+    (*(void (**)(char *)) scePrintfSlot)(D_00244468);
     D_0023A3A4 = arg0;
     D_0023A3A0 = arg1;
     D_0023936C = 0;
     func_001F91E8();
     D_0023936C = 1;
     for (;;) {
-        D_00239810 = 0;
-        start = (*(s32 (**)(void)) 0x101828)();
-        gFieldPad = (*(s32 (**)(s32)) 0x103E24)(1);
+        gFieldVSyncCount = 0;
+        start = syTmrGetCount();
+        gFieldPad = (*(s32 (**)(s32)) padGetPeripheralSlot)(1);
         if (FieldFrameTick() < 0) {
             break;
         }
-        D_00239E90 = (*(s32 (**)(s32, s32)) 0x1017FC)(start, (*(s32 (**)(void)) 0x101828)());
+        D_00239E90 = syTmrDiffCount(start, syTmrGetCount());
         if (gFieldExit == 1) {
             break;
         }
-        if (D_00239807 == 1) {
-            while (D_00239810 == 0) {
+        if (gFixed30Fps == 1) {
+            while (gFieldVSyncCount == 0) {
                 /* emits nothing; keeps the address in the register the disc has */
                 if (gFieldExit) {
                 }
             }
         }
-        (*(void (**)(void)) 0x103E04)();
-        (*(void (**)(void)) 0x100AB0)();
+        vmsLcdUpdateBoot();
+        njWaitVSync();
     }
-    (*(void (**)(s32)) 0x100A3C)(0);
-    func_001F94E8();
+    njSetVSyncFunction(0);
+    FieldShutdown();
     **(s32 **) 0x104010 = 0;
     func_001B51A8(0);
-    (*(void (**)(char *, s32)) 0x103E40)(D_00244478, gFieldNextProgram | 0x10000);
+    (*(void (**)(char *, s32)) scePrintfSlot)(D_00244478, gFieldNextProgram | 0x10000);
     return gFieldNextProgram | 0x10000;
 }

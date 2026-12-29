@@ -18,12 +18,12 @@ typedef struct {
 typedef struct {
     f32 x, y, z;
 } Vec;
-extern M *D_002E6BA0;
-void func_00256C70(M *m, Vec *in, Vec *out) {
+extern M *njCurrentMatrix;
+void njCalcPoint(M *m, Vec *in, Vec *out) {
     Vec v;
 
     if (m == 0) {
-        m = D_002E6BA0;
+        m = njCurrentMatrix;
     }
     v.x = m->m[0][0] * in->x + m->m[1][0] * in->y + m->m[2][0] * in->z + m->m[3][0];
     v.y = m->m[0][1] * in->x + m->m[1][1] * in->y + m->m[2][1] * in->z + m->m[3][1];

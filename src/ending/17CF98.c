@@ -10,7 +10,7 @@ s32 SoundSetVoiceKeep(s32 id, s32 keep) {
     Voice *voice;
 
     for (i = 0; i < endingSndManager.slotCount; i++) {
-        voice = &endingSndManager.voices[i];
+        voice = &((Voice *)endingSndManager.voices)[i];
         if (voice->id == id) {
             if (keep != 0) {
                 if (voice->flags & 1) {

@@ -44,7 +44,7 @@ typedef struct {
     u8 pad8[8];
 } Info;
 
-extern Work *D_002E6AE0;
+extern Work *gdFsWork;
 extern char D_003FAC70[];
 extern char *strcpy(char *, const char *);
 extern s32 strcmp(const char *, const char *);
@@ -52,48 +52,48 @@ extern char *func_0029C1D0(char *, const char *);
 extern s32 fsOpen(char *path);
 extern s32 fsFind(char *path, Info *info);
 extern s32 fsAvailable(s32 handle, void *info);
-extern void func_00279E00(void);
+extern void iopBusyWait(void);
 extern void iopUpdate(void);
 
 /* Open a file by name in the given directory and describe it. */
-File *func_00255330(const char *name, Dir *dir) {
+File *gdFsOpen(const char *name, Dir *dir) {
     char path[0x90];
     Info info;
     s32 i;
 
-    for (i = 0; i < D_002E6AE0->count; i++) {
-        if (D_002E6AE0->files[i].used == 0) {
+    for (i = 0; i < gdFsWork->count; i++) {
+        if (gdFsWork->files[i].used == 0) {
             break;
         }
     }
-    if (i >= D_002E6AE0->count) {
+    if (i >= gdFsWork->count) {
         for (;;) {
         }
     }
     if (dir != 0) {
         strcpy(path, dir->name);
-    } else if (strcmp(D_002E6AE0->dir->name, D_003FAC70) != 0) {
-        strcpy(path, D_002E6AE0->dir->name);
+    } else if (strcmp(gdFsWork->dir->name, D_003FAC70) != 0) {
+        strcpy(path, gdFsWork->dir->name);
     } else {
         path[0] = 0;
     }
     func_0029C1D0(path, name);
-    while ((D_002E6AE0->files[i].handle = fsOpen(path)) < 0) {
-        func_00279E00();
+    while ((gdFsWork->files[i].handle = fsOpen(path)) < 0) {
+        iopBusyWait();
         iopUpdate();
     }
     fsFind(path, &info);
-    D_002E6AE0->current = &D_002E6AE0->files[i];
-    D_002E6AE0->current->used = 1;
-    D_002E6AE0->current->size = info.size;
-    D_002E6AE0->current->sectors = (info.size + 0x7FF) >> 11;
-    D_002E6AE0->current->unk14 = 0;
-    D_002E6AE0->current->total = 0;
-    D_002E6AE0->current->done = 0;
-    D_002E6AE0->current->state = 0;
-    while (fsAvailable(D_002E6AE0->current->handle, 0) != 0) {
-        func_00279E00();
+    gdFsWork->current = &gdFsWork->files[i];
+    gdFsWork->current->used = 1;
+    gdFsWork->current->size = info.size;
+    gdFsWork->current->sectors = (info.size + 0x7FF) >> 11;
+    gdFsWork->current->unk14 = 0;
+    gdFsWork->current->total = 0;
+    gdFsWork->current->done = 0;
+    gdFsWork->current->state = 0;
+    while (fsAvailable(gdFsWork->current->handle, 0) != 0) {
+        iopBusyWait();
         iopUpdate();
     }
-    return D_002E6AE0->current;
+    return gdFsWork->current;
 }

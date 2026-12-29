@@ -14,7 +14,7 @@ void func_00184488(s32 bank, s32 volume, s32 time) {
     s32 count = titleSndManager.voiceCount;
 
     for (i = 0; i < count; i++) {
-        voice = &titleSndManager.voices[i];
+        voice = &((Voice *)titleSndManager.voices)[i];
         mSdGetStatus(voice->handle, &status);
         if (status.bank == bank) {
             voice->volume = volume;

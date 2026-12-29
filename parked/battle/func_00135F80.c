@@ -1,4 +1,4 @@
-/* Parked: score 465. The table rows are addressed in another order. */
+/* Parked: score 415. The table rows are addressed in another order. */
 #include "common.h"
 
 typedef struct  {
@@ -58,8 +58,8 @@ void func_00135F80(Point00135F80 *out, Frame00135F80 *frame, f32 time, f32 stret
     out[0].y = y0;
     out[1].x = x0 + ((x1 - x0) * stretch);
     out[1].y = ((y1 - y0) * stretch) + y0;
-    out[0].x += ((frame->x + frame->dx) + 0.0f) + 24.0f;
-    out[0].y += ((frame->y + frame->dy) + 4.0f) + 24.0f;
     out[1].x += ((frame->x + frame->dx) + 0.0f) + 24.0f;
+    out[0].y += ((frame->y + frame->dy) + 4.0f) + 24.0f;
+    out[0].x += ((frame->x + frame->dx) + 0.0f) + 24.0f;
     out[1].y += ((frame->y + frame->dy) + 4.0f) + 24.0f;
 }

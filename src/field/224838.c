@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     f32 x;
@@ -24,7 +25,7 @@ s32 func_00224838(S224838Vec *tri, S224838Vec *at, f32 *height) {
     nx = (ay * (tri[2].z - tri[0].z)) - (az * by);
     nz = (ax * by) - (ay * bx);
     ny = (az * bx) - (ax * (tri[2].z - tri[0].z));
-    length = (*(f32 (**)(f32))0x100A4C)(nx * nx + ny * ny + nz * nz);
+    length = njSqrt(nx * nx + ny * ny + nz * nz);
     if (ny == 0.0f || length == 0.0f) {
         return 0;
     }
@@ -48,7 +49,7 @@ typedef struct {
 } S212DB8;
 
 extern S249738 D_249738[4];
-extern S212DB8 *func_00212DB8(void);
+extern S212DB8 *CamGet(void);
 
 void func_002249A0(void) {
     S212DB8 *cam;
@@ -60,7 +61,7 @@ void func_002249A0(void) {
     f32 sb;
     f32 cb;
 
-    cam = func_00212DB8();
+    cam = CamGet();
     D_249738[0].x = -32.0f;
     D_249738[0].y = 64.0f;
     D_249738[0].z = 0.0f;
@@ -73,10 +74,10 @@ void func_002249A0(void) {
     D_249738[3].x = 32.0f;
     D_249738[3].y = 0.0f;
     D_249738[3].z = 0.0f;
-    sa = (*(f32 (**)(s32))0x100598)(-cam->pitch);
-    ca = (*(f32 (**)(s32))0x100A44)(-cam->pitch);
-    sb = (*(f32 (**)(s32))0x100598)(cam->yaw);
-    cb = (*(f32 (**)(s32))0x100A44)(cam->yaw);
+    sa = njCos(-cam->pitch);
+    ca = njSin(-cam->pitch);
+    sb = njCos(cam->yaw);
+    cb = njSin(cam->yaw);
     for (i = 0; i < 4; i++) {
         a.x = D_249738[i].x;
         a.y = D_249738[i].y * sa - D_249738[i].z * ca;

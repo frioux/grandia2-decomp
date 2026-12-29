@@ -1,5 +1,6 @@
 /* Parked: score 3320, same size. A magic circle effect; float registers, a shared 1.0 constant. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -49,8 +50,8 @@ typedef struct {
     s32 unk1C0;
 } Circle;
 
-extern s32 D_00165640;
-extern void *D_00161874;
+extern s32 btlPhase;
+extern void *btlReadBuffer;
 extern void func_0015E388(s32, s32);
 extern s32 func_00142C70(void);
 extern s32 ArchiveReadAsync(s32, s32, s32);
@@ -61,13 +62,11 @@ extern void BattleFree(void *);
 extern void SePlay(s32, void *);
 extern void func_00117C88(Model *, s32, s32);
 
-#define SIN (*(f32 (**)(s32))0x100598)
-#define Random (*(s32 (**)(void))0x101970)
 
 static inline void Destroy(Circle *circle) {
     circle->state = 0;
     if (circle->model != 0) {
-        (*(void (**)(void *))0x1008AC)(circle->data);
+        (*(void (**)(void *))njReleaseTextureSlot)(circle->data);
         BattleFree(circle->model);
         BattleFree(circle->data);
         circle->model = 0;
@@ -85,7 +84,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
 
     switch (circle->state) {
         case 1:
-            if (actor->unkC0 < 2 || D_00165640 != 0x80) {
+            if (actor->unkC0 < 2 || btlPhase != 0x80) {
                 func_0015E388(actor->index, 5);
             }
             if (circle->fade < 1.0f) {
@@ -110,18 +109,18 @@ void func_0015E500(Circle *circle, Actor *actor) {
                 }
                 switch (circle->step) {
                     case 0:
-                        buffer = (*(u32 *(**)(s32))0x1017A8)(0x80000);
+                        buffer = (*(u32 *(**)(s32))memAllocSlot)(0x80000);
                         *buffer = 0;
-                        (*(void (**)(u8 *, u32 *, s32, s32, s32))0x100A18)(image, buffer, 0x902, 0x200, 0x200);
+                        (*(void (**)(u8 *, u32 *, s32, s32, s32))njSetTextureInfoSlot)(image, buffer, 0x902, 0x200, 0x200);
                         circle->unk1C0 = 1;
                         circle->source = circle->image;
-                        (*(void (**)(void *, u8 *, s32, s32))0x100A20)(circle->image, image, 0x110, 0x40800000);
-                        (*(void (**)(void *))0x10077C)(&circle->source);
-                        (*(void (**)(u32 *))0x101798)(buffer);
+                        (*(void (**)(void *, u8 *, s32, s32))njSetTextureNameSlot)(circle->image, image, 0x110, 0x40800000);
+                        (*(void (**)(void *))njLoadTextureSlot)(&circle->source);
+                        (*(void (**)(u32 *))memFreeSlot)(buffer);
                         circle->step++;
                     case 1:
                         if (ArchiveReadAsync(2, 2, 0)) {
-                            cursor = PackEntry(D_00161874, 0);
+                            cursor = PackEntry(btlReadBuffer, 0);
                             circle->data = func_0010F748(&cursor);
                             model = func_0010F748(&cursor);
                             model->position.x = actor->position.x;
@@ -130,14 +129,14 @@ void func_0015E500(Circle *circle, Actor *actor) {
                             model->position.z = actor->position.z;
                             circle->model = model;
                             model->scale = 0;
-                            func_0010F878(D_00161874, circle->data);
+                            func_0010F878(btlReadBuffer, circle->data);
                             circle->time = 0;
-                            BattleFree(D_00161874);
+                            BattleFree(btlReadBuffer);
                             circle->step++;
                             SePlay(0x1C, 0);
                             actor->step = 0;
                             actor->state++;
-                            (*(void (**)(void *))0x1008AC)(&circle->source);
+                            (*(void (**)(void *))njReleaseTextureSlot)(&circle->source);
                         }
                         break;
                 }
@@ -182,7 +181,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
                 if (circle->time == 0x18) {
                     circle->fade = 0.0f;
                 } else {
-                    g = SIN(circle->time * (65536.0f / 48.0f));
+                    g = njCos(circle->time * (65536.0f / 48.0f));
                     t = circle->time * (1.0f / 24.0f);
                     circle->scale = g * 0.5f + 0.5f;
                     circle->model->scale = t * t + 1.0f;
@@ -190,7 +189,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
             }
             if (circle->time >= 0x11) {
                 if (circle->time < 0x28) {
-                    circle->fade = SIN((circle->time - 0x10) * (65536.0f / 48.0f)) * 0.5f + 0.5f;
+                    circle->fade = njCos((circle->time - 0x10) * (65536.0f / 48.0f)) * 0.5f + 0.5f;
                 } else {
                     circle->fade = 0.0f;
                 }
@@ -218,9 +217,9 @@ void func_0015E500(Circle *circle, Actor *actor) {
     }
     if (circle->state != 4 && circle->state != 5) {
         if (12.0f * actor->unkC8 + 4.0f <= circle->timer) {
-            circle->particles[circle->next].x = (Random() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.x;
+            circle->particles[circle->next].x = (syRand() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.x;
             circle->particles[circle->next].y = 0.0f;
-            circle->particles[circle->next].z = (Random() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.z;
+            circle->particles[circle->next].z = (syRand() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.z;
             circle->next++;
             if (circle->next >= 0x20) {
                 circle->next = 0;

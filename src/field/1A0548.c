@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -132,14 +133,14 @@ typedef struct  {
     s32 unkC;
     s32 pressed;
 } FieldPad;
-extern MsgState D_00236CC0;
-extern MsgWindow D_00236CE8;
+extern MsgState gMsgState;
+extern MsgWindow gMsgWindow;
 extern MsgChannel D_00236D28[11];
 extern MsgBox D_00236CD0[2];
-extern MsgPortrait D_00236D10[3];
+extern MsgPortrait gMsgPortraits[3];
 
-s32 func_00192360(s32 flag);
-SndManager *func_0019C260(void);
+s32 EvtScnrFlagGet(s32 flag);
+SndManager *SndGetManager(void);
 s32 SndAlloc(s32 sound);
 s32 SndPlay(s32 handle, s32 sound);
 s32 SndSetVolume(s32 handle, s32 volume, s32 time);
@@ -176,7 +177,7 @@ extern u8 D_00236E8D;
 extern u8 gFieldShopOpen;
 extern u8 D_002397C8[];
 
-void func_001A0548(void) {
+void MsgBoxDrawPrompts(void) {
     MsgBox *box;
     Icons icons = D_0023FFF0;
     struct  {
@@ -191,19 +192,19 @@ void func_001A0548(void) {
     if (gFieldShopOpen != 0) {
         return;
     }
-    do {
+    do { /* matching quirk */
     }
     while (0);
-    (*((s32 (**)(s32)) 0x100A68))(0);
-    (*((void (**)(s32, s32)) 0x100588))(0, 8);
-    (*((void (**)(s32, s32)) 0x100588))(1, 6);
+    njTextureFilterMode(0);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
     draw.quad.unkC.value = 0;
     draw.quad.texture = D_002397C8;
     draw.quad.icons = icons.icon;
     draw.quad.scaleX = 1.0f;
     draw.quad.scaleY = 1.0f;
     draw.quad.unk0 = 0;
-    (*((s32 (**)(u8 *)) 0x100A14))(D_002397C8);
+    (*((s32 (**)(u8 *)) njSetTextureSlot))(D_002397C8);
     draw.quad.verts = v;
     draw.quad.colors = colors;
     draw.quad.uvs = uvs;
@@ -244,18 +245,18 @@ void func_001A0548(void) {
             draw.pos.x = v[0].x;
             draw.pos.y = v[0].y;
             icons.icon[0].frame = frame;
-            (*((s32 (**)(Point *, s32, s32, f32)) 0x100614))(&draw.pos, 0, 0x20, -1.2f);
+            (*((s32 (**)(Point *, s32, s32, f32)) njDrawSprite2DSlot))(&draw.pos, 0, 0x20, -1.2f);
             v[0].x += 504.0f;
             v[1].x = (v[2].x = (v[0].x + 32.0f) - 1.0f);
             draw.pos.x = v[0].x;
             v[3].x += 504.0f;
             draw.pos.y = v[0].y;
-            if (func_00192360(0x8DF)) {
+            if (EvtScnrFlagGet(0x8DF)) {
                 icons.icon[1].frame = frame + 2;
             } else {
                 icons.icon[1].frame = frame + 6;
             }
-            (*((s32 (**)(Point *, s32, s32, f32)) 0x100614))(&draw.pos, 1, 0x20, -1.2f);
+            (*((s32 (**)(Point *, s32, s32, f32)) njDrawSprite2DSlot))(&draw.pos, 1, 0x20, -1.2f);
         }
     }
 }

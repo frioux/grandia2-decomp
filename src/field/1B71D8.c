@@ -1,10 +1,10 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern s32 func_001B74C0();
-extern s32 func_001FCDE8();
-extern u16 D_00236CC0;
-extern s16 D_00236EA4;
+extern s32 FieldCompassDraw();
+extern s32 FieldCamGetZoomMode();
+extern u16 gMsgState;
+extern s16 gMsgAutoCloseTimer;
 
 /* the entries found on this map, at most eight */
 typedef struct {
@@ -16,27 +16,27 @@ extern Found1B73A8 D_002373F8;
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
 extern s32 D_002397F0;
-extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST D_002397C8;
 extern NJS_SPRITE *D_00239DB4;
 extern s32 D_002373F0;
-extern void func_001DA4A8(NJS_POINT3 *out, f32 x, f32 y, f32 angle);
+extern void FieldPolarOffset(NJS_POINT3 *out, f32 x, f32 y, f32 angle);
 
-void func_001B71D8(void) {
+void MsgAutoCloseHold(void) {
     s32 temp_v0;
 
     if (D_002397F0 != 0) {
-        temp_v0 = func_001B74C0();
+        temp_v0 = FieldCompassDraw();
         if (temp_v0 == 1) {
             if (gFieldMenuOpen == 0) {
                 if (gFieldShopOpen == 0) {
-                    if ((func_001FCDE8() != temp_v0) && (D_002373F8.count != 0) && (D_00236CC0 != 0xFFFF) && ((D_00236CC0 & 0xF000) != 0xE000)) {
+                    if ((FieldCamGetZoomMode() != temp_v0) && (D_002373F8.count != 0) && (gMsgState != 0xFFFF) && ((gMsgState & 0xF000) != 0xE000)) {
                         goto block_8;
                     }
                 }
             } else {
 block_8:
-                D_00236EA4 = 0;
+                gMsgAutoCloseTimer = 0;
             }
         }
     }
@@ -50,7 +50,7 @@ void func_001B7278(void) {
 
     angle = 22.5f;
     for (i = 0; i < 16; i++) {
-        D_00239DB4[i].tlist = &D_002397C0;
+        D_00239DB4[i].tlist = &gMsgTexList;
         D_00239DB4[i].sx = 1.0f;
         D_00239DB4[i].sy = 1.0f;
         D_00239DB4[i].ang = 0;
@@ -62,7 +62,7 @@ void func_001B7278(void) {
     D_00239DB4[1].p.x = 128.0f;
     D_00239DB4[1].p.y = 48.0f;
     for (i = 0; i < 8; i++, angle += 45.0f) {
-        func_001DA4A8(&offset, 47.0f, 96.0f, angle);
+        FieldPolarOffset(&offset, 47.0f, 96.0f, angle);
         D_00239DB4[4 + i].p.x += offset.x;
         D_00239DB4[4 + i].p.y += offset.z;
     }
@@ -77,18 +77,18 @@ typedef struct {
 
 extern Unk1B73A8 *D_0023A394;
 extern s32 D_0023A39C;
-extern u8 *D_0023A358;
-extern void func_00192308(u16 flag, s32 value);
+extern u8 *gSaveData;
+extern void EvtScnrFlagSet(u16 flag, s32 value);
 
 void func_001B73A8(void) {
     Unk1B73A8 *entry = D_0023A394;
     s32 i;
 
-    func_00192308(0x8F7, 0);
-    D_0023A358[0x669] = 0;
+    EvtScnrFlagSet(0x8F7, 0);
+    gSaveData[0x669] = 0;
     D_002373F8.count = 0;
     for (i = 0; i < 8; i++) {
-        func_00192308(0x860 + i, 0);
+        EvtScnrFlagSet(0x860 + i, 0);
         D_002373F8.list[i] = 0;
     }
     for (i = 0; i < D_0023A39C; i++) {
@@ -98,7 +98,7 @@ void func_001B73A8(void) {
             entry++;
             continue;
         }
-        if (D_0023A358[0x668] == entry->unk0) {
+        if (gSaveData[0x668] == entry->unk0) {
             D_002373F8.list[D_002373F8.count] = i;
             D_002373F8.count++;
         }

@@ -64,9 +64,9 @@ s32 TitleMenuUpdate(void) {
         func_001843A0(D_00187AF0, 0x6BC);
         func_00184410(D_00187AF0, 0xFF, 0);
     }
-    titlePad = (*(Pad *(**)(s32))padGetPeripheralSlot)(1);
+    titlePad = padGetPeripheral(1);
     if (func_001852E8() != 0) {
-        pad = (*(Pad *(**)(s32))pdGetPeripheralSlot)(6);
+        pad = pdGetPeripheral(6);
     }
     if (func_001852E8() != 0 && (pad->held & 0x202) && (pad->pressed & 8)) {
         D_00187C28 = ~D_00187C28 & 1;

@@ -7,7 +7,7 @@ extern char D_003FFED8[];
 extern char D_003FFEF0[];
 extern char D_003FFF28[];
 
-void func_00289668(void) {
+void _sequenceScalableExtension(void) {
     _sceMpegError(D_003FFEA8);
 }
 

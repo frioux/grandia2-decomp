@@ -1,56 +1,56 @@
 #include "common.h"
 
-extern volatile s32 D_002E70C8;
+extern volatile s32 gsSwapBothFields;
 
 void func_0025FB98(void) {
-    D_002E70C8 = 0x1C;
+    gsSwapBothFields = 0x1C;
 }
 
 extern void func_0025FCF8(void);
-extern void func_00260B58(void);
-extern void func_0025F7E8(void);
-extern void func_00260A80(void);
-extern void func_00260C10(void);
-extern s32 func_002608F8(void);
-extern void func_00260A40(void);
+extern void vifWaitPacketSent(void);
+extern void videoPktPost(void);
+extern void vifCloseDmaTag(void);
+extern void vifPacketEnd(void);
+extern s32 vifPacketBegin(void);
+extern void vifAddCntTag(void);
 extern void DisableIntc(s32);
 extern s32 EnableIntc(s32);
 extern void WakeupThread(s32);
 extern void printf(const char *, ...);
-extern volatile s32 D_0040FF64;
-extern s32 D_002E70C0;
-extern s32 D_002E70D4;
-extern s32 D_00420170;
+extern volatile s32 gsVblankSinceSwap;
+extern s32 gsSwapTimerCount;
+extern s32 gsFrameCount;
+extern s32 gsSwapThreadId;
 extern char D_003FD5E0[];
 
-void func_0025FBB0(void) {
+void gsSwapBuffers(void) {
     s32 i;
-    D_0040FF64 = 0;
+    gsVblankSinceSwap = 0;
     func_0025FCF8();
-    func_00260B58();
+    vifWaitPacketSent();
     DisableIntc(2);
-    func_0025F7E8();
-    func_00260A80();
-    func_00260C10();
+    videoPktPost();
+    vifCloseDmaTag();
+    vifPacketEnd();
     EnableIntc(2);
-    D_002E70C0 = *((volatile s32 *) 0x10000000);
-    while (D_0040FF64 == 0) {
+    gsSwapTimerCount = *((volatile s32 *) 0x10000000);
+    while (gsVblankSinceSwap == 0) {
         for (i = 0; i < 10; i++) {
-            if (D_0040FF64 != 0) {
+            if (gsVblankSinceSwap != 0) {
                 break;
             }
         }
     }
-    WakeupThread(D_00420170);
-    D_0040FF64 = 0;
+    WakeupThread(gsSwapThreadId);
+    gsVblankSinceSwap = 0;
     DisableIntc(2);
-    if (func_002608F8() == (-1)) {
+    if (vifPacketBegin() == (-1)) {
         printf(D_003FD5E0);
         while (1) {
         }
     }
-    func_00260A40();
+    vifAddCntTag();
     EnableIntc(2);
     *((volatile s32 *) 0x10000000) = 0;
-    D_002E70D4++;
+    gsFrameCount++;
 }

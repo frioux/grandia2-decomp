@@ -1,11 +1,10 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010190C[];
-extern u8 D_00101970[];
-extern u8 D_001082F8[];
-extern u8 D_00108338[];
+extern u8 btlUnitsPtr[];
+extern u8 btlUnitMaskPtr[];
 
 s32 func_01591690(f32 a0, f32 a1) {
     s32 v8;
@@ -22,12 +21,12 @@ s32 func_01591690(f32 a0, f32 a1) {
     s32 v60;
     v14 = 0;
     v50 = ((u8 *)s.e);
-    vC = ((*(s32 *)D_001082F8) + 0x1bf0);
-    v8 = *(s32 *)D_001082F8;
+    vC = ((*(s32 *)btlUnitsPtr) + 0x1bf0);
+    v8 = *(s32 *)btlUnitsPtr;
     v10 = 1;
     while ((u32)v8 < vC) {
-        if (!(!((*(s32 *)(*(s32 *)D_00108338)) & v10) || !(!(M(f32, v8, 0x80) == a0) || !(M(f32, v8, 0x88) == a1)))) {
-            *(s32 *)v50 = ((s32)((((double)(*(f32 (**)(f32, f32))D_0010190C)((M(f32, v8, 0x80) - a0), (M(f32, v8, 0x88) - a1))) * 65536.0) / 6.283184));
+        if (!(!((*(s32 *)(*(s32 *)btlUnitMaskPtr)) & v10) || !(!(M(f32, v8, 0x80) == a0) || !(M(f32, v8, 0x88) == a1)))) {
+            *(s32 *)v50 = ((s32)((((double)atan2f((M(f32, v8, 0x80) - a0), (M(f32, v8, 0x88) - a1))) * 65536.0) / 6.283184));
             v50 = (v50 + 4);
             v14 = (v14 + 1);
         }
@@ -37,7 +36,7 @@ s32 func_01591690(f32 a0, f32 a1) {
     switch (v14) {
     case 0:
     case 1:
-        return ((((s32)((((f32)(*(s32 (**)(void))D_00101970)()) / 32768.0f) * 16384.0f)) + 0x6000) & 0xffff);
+        return ((((s32)((((f32)syRand()) / 32768.0f) * 16384.0f)) + 0x6000) & 0xffff);
     case 2:
         return ((s.e[0] + 0x1000) & 0xffff);
     default:

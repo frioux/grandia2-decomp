@@ -7,7 +7,7 @@ typedef struct {
     u8 a;
 } __attribute__((aligned(4))) Color;
 
-void func_001BEC60(s32 *arg0, s32 arg1, s32 arg2) {
+void MemFillWords(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *var_a0;
     s32 var_a1;
 
@@ -23,7 +23,7 @@ void func_001BEC60(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* hue in BAMS units to a light colour */
-Color func_001BEC90(s32 unused, Color color, f32 hue) {
+Color ColorFromHue(s32 unused, Color color, f32 hue) {
     s32 t;
     s32 again;
 

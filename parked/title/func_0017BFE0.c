@@ -1,5 +1,6 @@
-/* score 19302: m2c's draft made to compile; the state machine is not hand-written yet */
+/* score 12233: m2c's draft made to compile; the state machine is not hand-written yet */
 #include "common.h"
+#include "slots.h"
 
 extern s32 func_00179B70();
 extern void FadeBegin(s32, s32 *, s8 *);

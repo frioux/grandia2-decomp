@@ -8,17 +8,17 @@ typedef struct  {
     s32 unk10;
     s32 unk14;
 } Layout;
-extern Layout D_0023A1F0;
-extern void func_002093F8(Layout *);
-extern s32 func_002094E0();
+extern Layout gFldTreasurePool;
+extern void MdlPoolSelect(Layout *);
+extern s32 MdlPoolLayout();
 
 s32 func_0020E680(s32 base) {
-    func_002093F8(&D_0023A1F0);
-    D_0023A1F0.unk0 = 0x46;
-    D_0023A1F0.unk4 = 0x80;
-    D_0023A1F0.unk8 = 0x100;
-    D_0023A1F0.unkC = 0x190;
-    D_0023A1F0.unk10 = 0x50;
-    D_0023A1F0.unk14 = 0x64;
-    return func_002094E0(base, base + 0xC000);
+    MdlPoolSelect(&gFldTreasurePool);
+    gFldTreasurePool.unk0 = 0x46;
+    gFldTreasurePool.unk4 = 0x80;
+    gFldTreasurePool.unk8 = 0x100;
+    gFldTreasurePool.unkC = 0x190;
+    gFldTreasurePool.unk10 = 0x50;
+    gFldTreasurePool.unk14 = 0x64;
+    return MdlPoolLayout(base, base + 0xC000);
 }

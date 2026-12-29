@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     s32 width;
@@ -16,8 +17,7 @@ extern void func_00116770(void *, void *, s32, s32, f32);
 extern void func_001167F0(void *, void *, s32, s32, f32);
 extern void func_0010C048(void *, s32, s32);
 
-#define ALLOC (*(void *(**)(s32))0x1017A8)
-#define FREE (*(void (**)(void *))0x101798)
+#define ALLOC (*(void *(**)(s32))memAllocSlot)
 
 /* Draws a line of text into a texture. The low byte of flags is the length;
  * 0x100 keeps it left aligned, 0x200 makes it wide and 0x400 shadowed. */
@@ -74,7 +74,7 @@ void TextRender(u8 *text, void *texture, s32 flags) {
             }
         }
     }
-    FREE(glyph);
+    memFree(glyph);
     if (wide) {
         rect.stride = rect.width = 0x200;
     } else {
@@ -85,6 +85,6 @@ void TextRender(u8 *text, void *texture, s32 flags) {
     rect.unkC = 0;
     rect.unk10 = 0;
     rect.unk14 = 0;
-    ((void (*)(void *, void *, s32, Rect00116878 *)) *(s32 *)0x1008C0)(texture, image, 0x40000000, &rect);
-    FREE(image);
+    ((void (*)(void *, void *, s32, Rect00116878 *)) *(s32 *)njReLoadRectangleTexturePartNumSlot)(texture, image, 0x40000000, &rect);
+    memFree(image);
 }

@@ -5,12 +5,12 @@ typedef struct {
     s32 owner;
     u8 pad18[0x30];
 } E;
-extern E D_01144090[];
+extern E dbgMenus[];
 
-void func_00293470(void) {
+void dbgMenusInit(void) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {
-        D_01144090[i].owner = 0;
+        dbgMenus[i].owner = 0;
     }
 }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_draw.h"
+#include "slots.h"
 
 extern u16 D_0018F074;       /* animation timer */
 extern NJS_TEXANIM D_0018C180[];

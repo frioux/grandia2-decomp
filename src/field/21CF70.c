@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x;
@@ -33,5 +34,5 @@ void func_0021CF70(S21CF70 *pos, f32 size) {
     D_0023B0D0[5].x = x;
     D_0023B0D0[5].y = y;
     D_0023B0D0[5].z = z + size;
-    (*(void (**)(u8 *, s32, s32))0x1005D8)(D_0023B130, 3, 0);
+    njDrawLine3D(D_0023B130, 3, 0);
 }

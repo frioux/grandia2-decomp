@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_motion.h"
 
 typedef struct {
     u8 pad0[0x40];
@@ -7,15 +8,14 @@ typedef struct {
 
 extern s32 D_00237154; /* step of the gesture */
 extern s32 D_00237158; /* frames into the step */
-extern u8 D_00237050[];
-extern u8 D_00237098[];
+extern PartEvent D_00237050[];
+extern PartEvent D_00237098[];
 
-void func_0019A608(Model *model, s32 motion, f32 blend);
-void func_0019BB28(u8 *events, Model *model, s32 other, f32 frame);
-s32 func_00216D88(Model *model);
-void func_00222518(f32 *a, f32 *b);
+void ObjSetMotion(Model *model, s32 motion, f32 blend);
+s32 ChrMotIsEnd(Model *model);
+void FadeGet(f32 *a, f32 *b);
 
-void func_0019B7E8(s32 step, Model *model, s32 other) {
+void PartyPickMotionD(s32 step, Model *model, s32 other) {
     f32 a;
     f32 b;
 
@@ -25,10 +25,10 @@ void func_0019B7E8(s32 step, Model *model, s32 other) {
     switch (D_00237154) {
     case 0:
         if (D_00237158 == 0) {
-            func_0019A608(model, 1, 0.0f);
+            ObjSetMotion(model, 1, 0.0f);
         }
         D_00237158++;
-        func_00222518(&a, &b);
+        FadeGet(&a, &b);
         if (b == 0.0f) {
             D_00237158 = 0;
             D_00237154++;
@@ -36,10 +36,10 @@ void func_0019B7E8(s32 step, Model *model, s32 other) {
         break;
     case 1:
         if (D_00237158 == 0) {
-            func_0019A608(model, 2, 0.0f);
+            ObjSetMotion(model, 2, 0.0f);
         }
-        func_0019BB28(D_00237050, model, other, model->frame);
-        if (!func_00216D88(model)) {
+        MotionPartEventsRun(D_00237050, model->frame, model, other);
+        if (!ChrMotIsEnd(model)) {
             D_00237158++;
             break;
         }
@@ -47,10 +47,10 @@ void func_0019B7E8(s32 step, Model *model, s32 other) {
         D_00237154++;
     case 2:
         if (D_00237158 == 0) {
-            func_0019A608(model, 3, 0.0f);
+            ObjSetMotion(model, 3, 0.0f);
         }
-        func_0019BB28(D_00237098, model, other, model->frame);
-        if (!func_00216D88(model)) {
+        MotionPartEventsRun(D_00237098, model->frame, model, other);
+        if (!ChrMotIsEnd(model)) {
             D_00237158++;
         } else {
             D_00237158 = 0;

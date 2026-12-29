@@ -6,10 +6,10 @@ typedef struct {
     f32 max;
 } S214050;
 
-extern S214050 *func_001FCDD8(void);
+extern S214050 *FldCamConfigGet(void);
 
-f32 func_00214050(f32 angle) {
-    S214050 *lim = func_001FCDD8();
+f32 CamScrClampYaw(f32 angle) {
+    S214050 *lim = FldCamConfigGet();
 
     if (lim->min > lim->max) {
         if (0.0f <= angle) {

@@ -1,5 +1,6 @@
-/* score 490 - near miss, registers or instruction order differ */
+/* score 180 - only the registers of the velocity array and object differ */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 unk0;
@@ -27,7 +28,7 @@ extern s16 D_002498B0;
 extern s16 D_0023B8DA;
 extern s16 D_0023B9A0[];
 extern f32 func_00231540(f32);
-extern f32 func_002314E8(f32);
+extern f32 RandSpreadMiniGameDraw(f32);
 extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
 
@@ -35,7 +36,6 @@ void func_00230DE8(void) {
     S249914 *obj;
     f32 *p;
     f32 range;
-    float new_var;
     f32 dx;
     f32 dy;
     f32 dz;
@@ -50,29 +50,21 @@ void func_00230DE8(void) {
             }
         }
             range = func_00231540(3.0f);
-            obj = D_00249914;
-            obj->y = 300.0f;
-            obj->x = 4360.0f;
-            new_var = 1.0f;
-            if (range < new_var) {
-            obj->z = 1000.0f;
+            D_00249914->y = 300.0f;
+            D_00249914->x = 4360.0f;
+            if (range < 1.0f) {
+            D_00249914->z = 1000.0f;
         } else
             if (range < 2.0f) {
-            obj->z = 650.0f;
+            D_00249914->z = 650.0f;
         } else {
-            obj->z = 300.0f;
+            D_00249914->z = 300.0f;
         }
             D_00249920[0] = 0.0f;
-            D_00249914->flags &= ~8;
             D_00249918 = 1;
             D_00249920[1] = -28.0f;
-            do {
-        }
-        while (0);
-            do {
+            D_00249914->flags &= ~8;
             D_00249920[2] = 0.0f;
-        }
-        while (0);
             break;
         case 1:
             D_00249920[1] += -4.0f;
@@ -84,7 +76,7 @@ void func_00230DE8(void) {
             dz = obj->z - p[4];
             dx = obj->x - p[2];
             dy = obj->y - p[3];
-            if (((*((f32 (**)(f32)) 0x100A4C))((dx * dx) + (dz * dz)) < 20.0f) && (__builtin_fabsf(dy) < 40.0f)) {
+            if ((njSqrt((dx * dx) + (dz * dz)) < 20.0f) && (__builtin_fabsf(dy) < 40.0f)) {
             D_00249918 = 2;
             D_002498B0 = 150;
             do {
@@ -107,7 +99,7 @@ void func_00230DE8(void) {
         }
             D_00249920[0] = func_00231540(15.0f);
             D_00249920[1] = 0.0f;
-            D_00249920[2] = func_002314E8(15.0f);
+            D_00249920[2] = RandSpreadMiniGameDraw(15.0f);
             D_00249918 = 3;
             break;
         case 3:

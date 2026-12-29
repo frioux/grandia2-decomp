@@ -10,7 +10,7 @@ typedef struct {
     Sub1D8F28 *unk4C;
 } Obj1D8F28;
 
-s32 func_001D8F28(void *arg0, Obj1D8F28 *o) {
+s32 ChrTenantOpSenseOff(void *arg0, Obj1D8F28 *o) {
     if (o->unk4C != 0) {
         o->unk4C->flags &= 0xFE;
         o->unk4C->flags &= 0xFB;

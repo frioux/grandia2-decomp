@@ -47,8 +47,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,17 +99,17 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct  {
     u8 pad0[0x14];
     Vec3f from;
     Vec3f to;
 } View1104F8;
-extern View1104F8 D_001104F8_view asm("D_001656E8");
+extern View1104F8 D_001104F8_view asm("btlCameraShot");
 
-void func_001104F8(void) {
+void SoundListenerFromCamera(void) {
     Vec3f direction;
     f32 facing[4];
     s32 temp_new;

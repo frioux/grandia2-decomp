@@ -8,10 +8,10 @@ typedef struct {
     u8 unkCC[0x188];
 } Actor;
 
-extern Actor D_00161B18[];
+extern Actor btlUnits[];
 extern Actor D_00162468[];
 extern s32 D_001655D0;
-extern s32 D_00165640;
+extern s32 btlPhase;
 extern s32 D_00165644;
 extern u8 D_0016AB08[];
 extern u8 D_0016AB1C[];
@@ -26,9 +26,9 @@ extern void func_00117848(s32, s32, s32, s32);
 extern void func_001331D8(s32);
 extern void func_001332E0(s32);
 extern s32 func_00146C80(void);
-extern void func_001474A0();
-extern void func_001475B0();
-extern void func_00147790();
+extern void BtlStartCamDefault();
+extern void BtlStartCamSurprised();
+extern void BtlStartCamForestall();
 extern void func_00147998();
 extern void func_00147BB0();
 
@@ -40,7 +40,7 @@ void func_00146F30(void) {
     switch (D_00165644) {
     case 0:
         func_00117848(1, 0xFF000000, 0, 2);
-        CameraStart(0, 0, 0, func_001474A0);
+        CameraStart(0, 0, 0, BtlStartCamDefault);
         if ((u32)(gSpecialBattle - 0xC) < 2) {
             CameraStart(0, 0, 0, func_00147BB0);
             MusicPlayStream(0x69A);
@@ -63,10 +63,10 @@ void func_00146F30(void) {
             }
         } else if (D_001655D0 == 2) {
             MusicPlayStream(0x295);
-            CameraStart(0, 0, 0, func_001475B0);
+            CameraStart(0, 0, 0, BtlStartCamSurprised);
         } else {
             if (D_001655D0 == 1) {
-                CameraStart(0, 0, 0, func_00147790);
+                CameraStart(0, 0, 0, BtlStartCamForestall);
             }
             MusicPlayStream(0x294);
         }
@@ -89,7 +89,7 @@ void func_00146F30(void) {
         break;
     }
     if (func_00146C80() == 1 && D_00165644 == 2) {
-        D_00165640 = 0x80;
+        btlPhase = 0x80;
         D_00165644 = 0;
         func_001331D8(1);
         PanelSetValue(4, 0x10, 1);
@@ -98,7 +98,7 @@ void func_00146F30(void) {
             Actor *member;
             s32 j;
 
-            for (j = 0, member = D_00161B18; j < 4; j++, member++) {
+            for (j = 0, member = btlUnits; j < 4; j++, member++) {
                 member->gauge += 0.5f;
             }
         }

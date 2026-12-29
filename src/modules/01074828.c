@@ -1,21 +1,8 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100470[];
-extern u8 D_00100478[];
-extern u8 D_001004D8[];
-extern u8 D_001004DC[];
-extern u8 D_001004E0[];
-extern u8 D_00100588[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100A14[];
-extern u8 D_00103304[];
-extern u8 D_0010334C[];
-extern u8 D_00103364[];
-extern u8 D_00103370[];
-extern u8 D_001080E8[];
 
 void func_01074828(s32 a0) {
     s32 v4;
@@ -24,57 +11,57 @@ void func_01074828(s32 a0) {
     f32 v10;
     v4 = M(s32, a0, 0x118);
     if (M(s32, v4, 0xc8) == 3) {
-        (*(s32 (**)(s32))D_00100478)((v4 + 148));
+        njCnkEasyDrawObject((v4 + 148));
     }
-    (*(s32 (**)(void))D_0010066C)();
+    njFogDisable();
     if (((M(s32, v4, 0xc8) == 1) || (M(s32, v4, 0xc8) == 2))) {
-        (*(s32 (**)(f32, f32, f32))D_001004DC)(1.0f, 1.0f, 1.0f);
-        (*(s32 (**)(f32, f32))D_001004E0)(0.0f, 1.0f);
-        (*(s32 (**)(f32, f32, f32))D_001004D8)(0.0f, -1.0f, 0.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightIntensity(0.0f, 1.0f);
+        njCnkSetEasyLight(0.0f, -1.0f, 0.0f);
         if (M(s32, v4, 0xc8) == 1) {
-            (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x70));
+            njSetTexture(M(s32, v4, 0x70));
             M(f32, M(s32, v4, 0x74), 0x8) = (M(f32, a0, 0x80) + M(f32, a0, 0x98));
             M(f32, M(s32, v4, 0x74), 0xc) = (M(f32, a0, 0x84) + M(f32, a0, 0x9c));
             M(f32, M(s32, v4, 0x74), 0x10) = (M(f32, a0, 0x88) + M(f32, a0, 0xa0));
             M(s32, M(s32, v4, 0x74), 0x14) = M(s32, a0, 0xa4);
             M(s32, M(s32, v4, 0x74), 0x18) = M(s32, a0, 0xa8);
             M(s32, M(s32, v4, 0x74), 0x1c) = M(s32, a0, 0xac);
-            (*(s32 (**)(s32, s32, f32))D_00100470)(M(s32, v4, 0x74), M(s32, v4, 0x78), M(f32, a0, 0x38));
+            njCnkEasyDrawMotion(M(s32, v4, 0x74), M(s32, v4, 0x78), M(f32, a0, 0x38));
         }
         if (M(s32, v4, 0xc8) == 2) {
-            (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x7c));
+            njSetTexture(M(s32, v4, 0x7c));
             M(f32, M(s32, v4, 0x80), 0x8) = (M(f32, a0, 0x80) + M(f32, a0, 0x98));
             M(f32, M(s32, v4, 0x80), 0xc) = (M(f32, a0, 0x84) + M(f32, a0, 0x9c));
             M(f32, M(s32, v4, 0x80), 0x10) = (M(f32, a0, 0x88) + M(f32, a0, 0xa0));
             M(s32, M(s32, v4, 0x80), 0x14) = M(s32, a0, 0xa4);
             M(s32, M(s32, v4, 0x80), 0x18) = M(s32, a0, 0xa8);
             M(s32, M(s32, v4, 0x80), 0x1c) = M(s32, a0, 0xac);
-            (*(s32 (**)(s32, s32, f32))D_00100470)(M(s32, v4, 0x80), M(s32, v4, 0x84), M(f32, a0, 0x38));
+            njCnkEasyDrawMotion(M(s32, v4, 0x80), M(s32, v4, 0x84), M(f32, a0, 0x38));
         }
-        (*(s32 (**)(s32))D_001080E8)(0);
+        DrawViewSet(0);
     }
     v8 = (v4 + 204);
-    (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x8));
-    (*(s32 (**)(f32, f32, f32))D_0010334C)(0.5f, 0.5f, 0.5f);
-    (*(s32 (**)(s32))D_00103364)(0);
-    (*(s32 (**)(void))D_00103370)();
+    njSetTexture(M(s32, v4, 0x8));
+    njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
+    njCnkSetGaMultiLightNum(0);
+    njCnkSetGaMultiLightMatrices();
     vC = 0;
     for (; vC < 12; vC = (vC + 1), v8 = (v8 + 8)) {
         if (*(s32 *)v8 <= 0) continue;
-        (*(s32 (**)(s32))D_00103304)(((struct { u8 pad[12]; struct { s32 a; } e[1]; } *)v4)->e[vC].a);
+        njCnkGaMultiDrawObject(((struct { u8 pad[12]; struct { s32 a; } e[1]; } *)v4)->e[vC].a);
     }
-    (*(s32 (**)(s32))D_00100A14)(M(s32, v4, 0x3c));
+    njSetTexture(M(s32, v4, 0x3c));
     v8 = (v4 + 204);
     vC = 0;
     for (; vC < 12; vC = (vC + 1), v8 = (v8 + 8)) {
         if (*(s32 *)v8 <= 0) continue;
         v10 = (M(f32, v8, 0x4) * 0.5f);
-        (*(s32 (**)(f32, f32, f32))D_0010334C)(v10, v10, v10);
-        (*(s32 (**)(s32))D_00103364)(0);
-        (*(s32 (**)(void))D_00103370)();
-        (*(s32 (**)(s32))D_00103304)(((struct { u8 pad[64]; struct { s32 a; } e[1]; } *)v4)->e[vC].a);
+        njCnkSetGaMultiAmbient(v10, v10, v10);
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
+        njCnkGaMultiDrawObject(((struct { u8 pad[64]; struct { s32 a; } e[1]; } *)v4)->e[vC].a);
     }
-    (*(s32 (**)(void))D_00100670)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
+    njFogEnable();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
 }

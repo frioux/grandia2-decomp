@@ -1,13 +1,13 @@
 #include "common.h"
 
-f32 func_00214760(f32 *a, f32 *b); /* dot product */
-f32 func_00214870(f32 x);  /* 1 / sqrt */
+f32 VuVecDot(f32 *a, f32 *b); /* dot product */
+f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
 
 
-void func_00208510(f32 *v) {
+void FieldVecTurnQuarterDir(f32 *v) {
     f32 x = v[0];
 
     v[0] = -v[3];

@@ -45,36 +45,36 @@ typedef struct {
     Entry entry[6];
 } EntryList;
 
-extern ItemPage D_002372C0;
-extern s32 D_002373A0[];
-extern s32 D_0023739C;
-extern s32 D_002373E4;
-extern u16 D_002397EC;
-extern Member *D_0023A360;
-extern u8 *D_0023A368;
+extern ItemPage gMenuState;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuRedrawFlags;
+extern u16 gMenuPage;
+extern Member *gMembers;
+extern u8 *mapModelTable;
 extern u8 *D_0023A374;
 extern Skill *D_0023A37C;
 extern EntryList *D_0023A380;
 
 void MsgPlaySound(s32 sound);
 s32 ScriptVarCompare(s32 a, s32 b, u16 var, s32 op);
-void func_001A3FE0(s16 item, s32 flag);
-void func_001A4E50(s32 item, s32 row);
-void func_001A4FC8(s32 item, s32 line, s32 count, s32 who);
-void func_001A50D0(s8 flag, u16 var);
-void func_001A5180(s32 who, s32 count);
-void func_001BFDD0(void);
-void func_001C0000(s32 a, s32 b, s32 c);
-void func_001C00E0(s32 a, s32 b, s32 c);
-s32 func_001C84F8(s16 who, u8 kind, s16 row, s32 target);
+void MenuDrawItemName(s16 item, s32 flag);
+void MenuDrawSlotSkillHelp(s32 item, s32 row);
+void MenuDrawSlotColumn(s32 item, s32 line, s32 count, s32 who);
+void MenuDrawSkillName(s8 flag, u16 var);
+void MenuDrawSkills(s32 who, s32 count);
+void MenuMovingWindowsClear(void);
+void MenuWindowSlide(s32 a, s32 b, s32 c);
+void MenuWindowPlaceOffside(s32 a, s32 b, s32 c);
+s32 MemberUseSkill(s16 who, u8 kind, s16 row, s32 target);
 
-void func_001A5ED8(void) {
-    s32 who = D_002372C0.who;
-    s32 row = D_002372C0.row;
-    s32 other = D_002372C0.other;
-    s32 index = D_002373A0[who];
-    s32 target = D_002373A0[other];
-    Member *member = &D_0023A360[index];
+void MenuSkillPageInput(void) {
+    s32 who = gMenuState.who;
+    s32 row = gMenuState.row;
+    s32 other = gMenuState.other;
+    s32 index = gMenuMembers[who];
+    s32 target = gMenuMembers[other];
+    Member *member = &gMembers[index];
     EntryList *list = &D_0023A380[index + 1];
     Skill *skill = (*(volatile __typeof__(D_0023A37C) *) &(D_0023A37C));
     Entry *table = (Entry *) (*(volatile __typeof__(D_0023A374) *) &(D_0023A374));
@@ -87,8 +87,8 @@ void func_001A5ED8(void) {
     } while (0);
     if ((member->item != 0) && (row >= 6)) {
         do {
-            if (((Item *) D_0023A368)[member->item].offset != 0xFFFFFFFF) {
-                extra = (ItemExtra *) (D_0023A368 + ((Item *) D_0023A368)[member->item].offset);
+            if (((Item *) mapModelTable)[member->item].offset != 0xFFFFFFFF) {
+                extra = (ItemExtra *) (mapModelTable + ((Item *) mapModelTable)[member->item].offset);
                 table += extra->kind * 18;
                 skill += table[row - 6].flag;
             }
@@ -97,7 +97,7 @@ void func_001A5ED8(void) {
     }
     do {
     } while (0);
-    switch (D_002397EC) {
+    switch (gMenuPage) {
         case 0x1000:
             if (gFieldPad->pressed & 4) {
             if (member->flags & 0xA0) {
@@ -105,10 +105,10 @@ void func_001A5ED8(void) {
             } else {
                 MsgPlaySound(2);
                 row = 6;
-                D_002397EC += 0x100;
-                func_001C00E0(0, 3, 2);
-                func_001C0000(1, 2, 1);
-                func_001C0000(2, 3, 1);
+                gMenuPage += 0x100;
+                MenuWindowPlaceOffside(0, 3, 2);
+                MenuWindowSlide(1, 2, 1);
+                MenuWindowSlide(2, 3, 1);
                 if (member->item == 0) {
                     row = 0;
                 }
@@ -116,8 +116,8 @@ void func_001A5ED8(void) {
         } else
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC = 0xFFFF;
-            func_001BFDD0();
+            gMenuPage = 0xFFFF;
+            MenuMovingWindowsClear();
         } else {
             if (gFieldPad->pressed & 0x80) {
                 who++;
@@ -126,19 +126,19 @@ void func_001A5ED8(void) {
                 who--;
             }
             if (gFieldPad->pressed & 0xC0) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
-                    func_001C00E0(0, 3, 2);
-                    func_001C0000(0, 2, 1);
+                    MenuWindowPlaceOffside(0, 3, 2);
+                    MenuWindowSlide(0, 2, 1);
                 } else {
                     MsgPlaySound(4);
                 }
             }
         }
             if (who < 0) {
-            who = D_0023739C - 1;
+            who = gMenuMemberCount - 1;
         }
-            if (who >= D_0023739C) {
+            if (who >= gMenuMemberCount) {
             who = 0;
         }
             break;
@@ -176,9 +176,9 @@ void func_001A5ED8(void) {
                 if (row >= 6) {
                     row -= 6;
                     if (row < 6) {
-                        func_001A5180(index, 3);
+                        MenuDrawSkills(index, 3);
                     } else {
-                        func_001A4FC8(member->item, (row / 6) - 1, 3, index);
+                        MenuDrawSlotColumn(member->item, (row / 6) - 1, 3, index);
                     }
                 }
             }
@@ -187,7 +187,7 @@ void func_001A5ED8(void) {
             if (member->item != 0) {
                 if ((row / 6) < 3) {
                     row += 6;
-                    func_001A4FC8(member->item, (row / 6) - 1, 3, index);
+                    MenuDrawSlotColumn(member->item, (row / 6) - 1, 3, index);
                 }
             }
         }
@@ -206,10 +206,10 @@ void func_001A5ED8(void) {
                 } else
                     if (gFieldPad->pressed & 0xC0) {
                     MsgPlaySound(5);
-                    func_001C00E0(2, 2, 2);
-                    func_001C0000(2, 3, 1);
+                    MenuWindowPlaceOffside(2, 2, 2);
+                    MenuWindowSlide(2, 3, 1);
                 }
-                D_002373E4 |= 0x80;
+                gMenuRedrawFlags |= 0x80;
             } else {
                 MsgPlaySound(4);
             }
@@ -225,18 +225,18 @@ void func_001A5ED8(void) {
             who--;
         }
             if (who < 0) {
-            who = D_0023739C - 1;
+            who = gMenuMemberCount - 1;
         }
-            if (who >= D_0023739C) {
+            if (who >= gMenuMemberCount) {
             who = 0;
         }
             if (gFieldPad->pressed & 0x30000) {
             for (;;) {
-                index = D_002373A0[who];
+                index = gMenuMembers[who];
                 do {
                 }
                 while (0);
-                member = &D_0023A360[index];
+                member = &gMembers[index];
                 if (!(member->flags & 0xA0)) {
                     break;
                 }
@@ -247,26 +247,26 @@ void func_001A5ED8(void) {
                     who--;
                 }
                 if (who < 0) {
-                    who = D_0023739C - 1;
+                    who = gMenuMemberCount - 1;
                 }
-                if (who >= D_0023739C) {
+                if (who >= gMenuMemberCount) {
                     who = 0;
                 }
             }
-            if (who != D_002372C0.who) {
+            if (who != gMenuState.who) {
                 MsgPlaySound(1);
                 row = 0;
-                func_001C00E0(1, 3, 2);
-                func_001C00E0(2, 2, 2);
-                func_001C0000(1, 2, 1);
-                func_001C0000(2, 3, 1);
+                MenuWindowPlaceOffside(1, 3, 2);
+                MenuWindowPlaceOffside(2, 2, 2);
+                MenuWindowSlide(1, 2, 1);
+                MenuWindowSlide(2, 3, 1);
                 list = &D_0023A380[index + 1];
                 if (member->item != 0) {
-                    if (((Item *) D_0023A368)[member->item].offset != 0xFFFFFFFF) {
+                    if (((Item *) mapModelTable)[member->item].offset != 0xFFFFFFFF) {
                         row = 6;
                         do {
                         } while (0);
-                        extra = (ItemExtra *) (D_0023A368 + ((Item *) D_0023A368)[member->item].offset);
+                        extra = (ItemExtra *) (mapModelTable + ((Item *) mapModelTable)[member->item].offset);
                         do {
                         } while (0);
                         skill = D_0023A37C;
@@ -274,29 +274,29 @@ void func_001A5ED8(void) {
                         skill += table[0].flag;
                     }
                 }
-                func_001A3FE0(member->item, 2);
+                MenuDrawItemName(member->item, 2);
                 if (row >= 6) {
-                    func_001A4FC8(member->item, (row / 6) - 1, 3, D_002373A0[who]);
-                    func_001A4E50(member->item, row - 6);
+                    MenuDrawSlotColumn(member->item, (row / 6) - 1, 3, gMenuMembers[who]);
+                    MenuDrawSlotSkillHelp(member->item, row - 6);
                 } else {
-                    func_001A5180(index, 3);
-                    func_001A50D0(list->entry[row].flag, list->entry[row].var);
+                    MenuDrawSkills(index, 3);
+                    MenuDrawSkillName(list->entry[row].flag, list->entry[row].var);
                 }
             } else {
                 MsgPlaySound(4);
             }
         }
             if (gFieldPad->pressed & 4) {
-            if (((row >= 6) && ((skill->type == 1) || (skill->type == 8))) && (func_001C84F8(index, extra->kind, row - 6, -1) == 0)) {
+            if (((row >= 6) && ((skill->type == 1) || (skill->type == 8))) && (MemberUseSkill(index, extra->kind, row - 6, -1) == 0)) {
                 MsgPlaySound(2);
-                func_001C00E0(1, 3, 2);
-                func_001C00E0(2, 2, 2);
+                MenuWindowPlaceOffside(1, 3, 2);
+                MenuWindowPlaceOffside(2, 2, 2);
                 if (skill->target == 3) {
-                    D_002397EC += 0x20;
-                    func_001C0000(0, 2, 1);
+                    gMenuPage += 0x20;
+                    MenuWindowSlide(0, 2, 1);
                 } else {
-                    D_002397EC += 0x10;
-                    func_001C0000(0, 2, 1);
+                    gMenuPage += 0x10;
+                    MenuWindowSlide(0, 2, 1);
                 }
             } else {
                 MsgPlaySound(4);
@@ -304,15 +304,15 @@ void func_001A5ED8(void) {
         } else
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x100;
-            func_001C0000(0, 2, 1);
-            func_001C00E0(1, 3, 2);
-            func_001C00E0(2, 2, 2);
+            gMenuPage -= 0x100;
+            MenuWindowSlide(0, 2, 1);
+            MenuWindowPlaceOffside(1, 3, 2);
+            MenuWindowPlaceOffside(2, 2, 2);
         }
             break;
         case 0x1110:
             if (gFieldPad->pressed & 4) {
-            if (func_001C84F8(index, extra->kind, row - 6, target) == 0) {
+            if (MemberUseSkill(index, extra->kind, row - 6, target) == 0) {
                 MsgPlaySound(0xA);
             } else {
                 MsgPlaySound(4);
@@ -320,10 +320,10 @@ void func_001A5ED8(void) {
         } else
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x10;
-            func_001C00E0(0, 3, 2);
-            func_001C0000(1, 2, 1);
-            func_001C0000(2, 3, 1);
+            gMenuPage -= 0x10;
+            MenuWindowPlaceOffside(0, 3, 2);
+            MenuWindowSlide(1, 2, 1);
+            MenuWindowSlide(2, 3, 1);
         } else {
             if (gFieldPad->pressed & 0x40) {
                 other--;
@@ -333,20 +333,20 @@ void func_001A5ED8(void) {
             }
             if (gFieldPad->pressed & 0xC0) {
                 MsgPlaySound(1);
-                func_001C00E0(0, 3, 2);
-                func_001C0000(0, 2, 1);
+                MenuWindowPlaceOffside(0, 3, 2);
+                MenuWindowSlide(0, 2, 1);
             }
         }
             if (other < 0) {
-            other = D_0023739C - 1;
+            other = gMenuMemberCount - 1;
         }
-            if (other >= D_0023739C) {
+            if (other >= gMenuMemberCount) {
             other = 0;
         }
             break;
         case 0x1120:
             if (gFieldPad->pressed & 4) {
-            if (func_001C84F8(index, extra->kind, row - 6, target) == 0) {
+            if (MemberUseSkill(index, extra->kind, row - 6, target) == 0) {
                 MsgPlaySound(0xA);
             } else {
                 MsgPlaySound(4);
@@ -354,10 +354,10 @@ void func_001A5ED8(void) {
         }
             if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
-            D_002397EC -= 0x20;
-            func_001C00E0(0, 3, 2);
-            func_001C0000(1, 2, 1);
-            func_001C0000(2, 3, 1);
+            gMenuPage -= 0x20;
+            MenuWindowPlaceOffside(0, 3, 2);
+            MenuWindowSlide(1, 2, 1);
+            MenuWindowSlide(2, 3, 1);
         } else {
             if (gFieldPad->pressed & 0x40) {
                 other--;
@@ -366,20 +366,20 @@ void func_001A5ED8(void) {
                 other++;
             }
             if (other < 0) {
-                other = D_0023739C - 1;
+                other = gMenuMemberCount - 1;
             }
-            if (other >= D_0023739C) {
+            if (other >= gMenuMemberCount) {
                 other = 0;
             }
             if (gFieldPad->pressed & 0xC0) {
                 MsgPlaySound(1);
-                func_001C00E0(0, 3, 2);
-                func_001C0000(0, 2, 1);
+                MenuWindowPlaceOffside(0, 3, 2);
+                MenuWindowSlide(0, 2, 1);
             }
         }
             break;
     }
-    D_002372C0.who = who;
-    D_002372C0.row = row;
-    D_002372C0.other = other;
+    gMenuState.who = who;
+    gMenuState.row = row;
+    gMenuState.other = other;
 }

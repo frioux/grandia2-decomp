@@ -1,5 +1,5 @@
 /*
- * The request the field's text drawing takes (func_0019FE38 and its
+ * The request the field's text drawing takes (TextRenderSjisString and its
  * neighbours): where to draw, in which texture, and the text. Names are
  * inferred from the callers.
  */
@@ -15,8 +15,27 @@ typedef struct {
     s32 height;
     s32 x;
     s32 y;
-    s32 stride; /* 0x200 */
+    s32 stride; /* TEXT_STRIDE */
     void *text;
 } TextRender;
+
+/* A part of the text bitmap and the texture it goes to; TextRender without the
+ * text. */
+typedef struct {
+    void *texture;
+    s32 page;
+    s32 width;
+    s32 height;
+    s32 x;
+    s32 y;
+    s32 stride;
+} TextRect;
+
+#define TEXT_STRIDE 0x200
+
+void TextUploadRect(TextRect *rect);
+void TextRenderString(TextRender *render, s32 length);
+void TextRenderSjisString(TextRender *render, s32 length);
+void TextRenderProportionalString(TextRender *render, s32 length);
 
 #endif

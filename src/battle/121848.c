@@ -10,17 +10,17 @@ typedef struct {
     Entry121848 entries[1];
 } Work121848;
 
-extern Work121848 D_00164B50;
+extern Work121848 btlLight;
 extern s32 D_0016D74C[];
 
 void func_00121848(s32 index) {
     if (index >= 0) {
-        if (D_00164B50.entries[index].flags & 0x10000) {
+        if (btlLight.entries[index].flags & 0x10000) {
             D_0016D74C[0]--;
             if (D_0016D74C[0] < 0) {
                 D_0016D74C[0] = 0;
             }
         }
-        D_00164B50.entries[index].flags = 0;
+        btlLight.entries[index].flags = 0;
     }
 }

@@ -1,5 +1,6 @@
 /* score 365 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "field_pad.h"
 
 #pragma cc 991111-01
 typedef struct  {
@@ -13,25 +14,19 @@ typedef struct  {
     f32 min;
     f32 max;
 } S214050;
-typedef struct  {
-    u8 pad0[0x18];
-    u16 buttons;
-    u16 pressed;
-} S221EC8Pad;
-extern S221EC8Pad *gFieldPad;
-extern s32 func_001FCDE8(void);
-extern S214050 *func_001FCDD8(void);
-extern S212DB8 *func_00212DB8(void);
+extern s32 FieldCamGetZoomMode(void);
+extern S214050 *FldCamConfigGet(void);
+extern S212DB8 *CamGet(void);
 
-f32 func_00214108(void) {
+f32 CamEdgeFade(void) {
     s32 mode;
     S214050 *limits;
     f32 angle;
     f32 edge;
     f32 over;
-    mode = func_001FCDE8();
-    limits = func_001FCDD8();
-    angle = (func_00212DB8()->heading * 360.0) / 65536.0;
+    mode = FieldCamGetZoomMode();
+    limits = FldCamConfigGet();
+    angle = (CamGet()->heading * 360.0) / 65536.0;
     edge = 1.0f;
     if ((mode != 4) && (!(limits->flags & 0x10))) {
         return edge;

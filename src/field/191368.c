@@ -1,15 +1,15 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 D_00236DF8;  /* wide font */
-extern u8 D_00236DF9;  /* text color */
-extern u8 D_00236E09;  /* kind of the open box */
-extern u8 *D_00236E24; /* command or character being read */
-extern u8 D_00236E8F;  /* waiting for a sound to load */
-extern u16 D_00236E96; /* frames per character */
-extern u16 D_00236E98; /* frames per line */
-extern f32 D_00236EA0; /* script wait, in frames */
-extern u16 D_00236EA4; /* frames until the message closes itself */
+extern u8 gMsgWideFont;  /* wide font */
+extern u8 gMsgTextColor;  /* text color */
+extern u8 gMsgBoxKind;  /* kind of the open box */
+extern u8 *gMsgCursor; /* command or character being read */
+extern u8 gMsgSoundWait;  /* waiting for a sound to load */
+extern u16 gMsgCharDelay; /* frames per character */
+extern u16 gMsgLineDelay; /* frames per line */
+extern f32 gMsgScriptWait; /* script wait, in frames */
+extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
 extern u16 D_00236EA8;
 extern u8 D_00237290;
 
@@ -29,7 +29,7 @@ void MsgSystemReset(void) {
     MsgPortraitsInit();
     gMsg.unk6 = 0;
     gMsg.forcedBox = 0;
-    D_00236E24 = (u8 *)-1;
+    gMsgCursor = (u8 *)-1;
     gWin.scriptReturn[0] = (u8 *)-1;
     gWin.scriptReturn[1] = (u8 *)-1;
     for (i = 2; i < MSG_CHANNELS; i++) {
@@ -43,10 +43,10 @@ void MsgStateInit(void) {
     gMsg.flags = MSG_RUN_ON_REQUEST;
     gMsg.savedPortrait = 0xFF;
     gMsg.script = 0;
-    D_00236EA0 = 0;
-    D_00236E8F = 0;
+    gMsgScriptWait = 0;
+    gMsgSoundWait = 0;
     D_00236EA8 = 0xFFFF;
-    D_00236DF9 = 0xF;
+    gMsgTextColor = 0xF;
 }
 
 void MsgReset(void) {
@@ -57,20 +57,20 @@ void MsgReset(void) {
     gMsg.unk6 = 0;
     gMsg.savedColor = 0xF;
     gMsg.forcedBox = 0;
-    D_00236E8F = 0;
+    gMsgSoundWait = 0;
     D_00236EA8 = 0xFFFF;
-    D_00236EA4 = 0;
+    gMsgAutoCloseTimer = 0;
     D_00237290 = 0;
 }
 
 void MsgWindowInit(void) {
     gWin.state = WIN_CLOSED;
-    D_00236E96 = 1;
-    D_00236E98 = 2;
+    gMsgCharDelay = 1;
+    gMsgLineDelay = 2;
     gWin.choiceCount = 0;
-    D_00236DF8 = 0;
-    D_00236DF9 = 0xF;
-    D_00236E09 = 0xFF;
+    gMsgWideFont = 0;
+    gMsgTextColor = 0xF;
+    gMsgBoxKind = 0xFF;
 }
 
 s32 func_00191500(s16 *type) {

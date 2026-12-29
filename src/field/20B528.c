@@ -1,14 +1,15 @@
 #include "common.h"
+#include "field_gph.h"
 
-void func_0020B528(u8 *p, s16 value) {
+void ChrObjSetMotionNumberParty(u8 *p, s16 value) {
     *(s16 *)(p + 0x38) = value;
 }
 
-f32 func_0020B530(u8 *p) {
+f32 ChrObjGetMotionFrameParty(u8 *p) {
     return *(f32 *)(p + 0x40);
 }
 
-void func_0020B538(u8 *p, f32 value) {
+void ChrObjSetMotionFrameParty(u8 *p, f32 value) {
     *(f32 *)(p + 0x40) = value;
 }
 
@@ -17,20 +18,11 @@ typedef struct {
     u32 frames;
 } Motion;
 
-typedef struct {
-    u8 pad0[0x32];
-    u16 flags;
-    u8 pad34[4];
-    s16 motion;
-    u8 pad3A[6];
-    f32 frame;
-} Animated;
-
-extern Motion *func_00216FB0(Animated *, s16);
+extern Motion *ChrModelGetMotion(Animated *, s16);
 
 /* holds the motion on its last frame */
-void func_0020B540(Animated *object) {
-    Motion *motion = func_00216FB0(object, object->motion);
+void ChrObjMotionHoldEndParty(Animated *object) {
+    Motion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion != NULL) {
         if (object->flags & 0x800) {

@@ -1,14 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100478[];
-extern u8 D_00100594[];
-extern u8 D_0010097C[];
-extern u8 D_00100980[];
-extern u8 D_00100A14[];
-extern u8 D_001081C0[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_01951628(s32 a0) {
     s32 v4;
@@ -19,21 +14,21 @@ void func_01951628(s32 a0) {
     f32 v18;
     f32 v1C;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(s32))D_00100A14)(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x24));
+    njSetTexture(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x24));
     if (M(f32, v4, 0x4c) < 1.0f) {
-        (*(s32 (**)(s32))D_00100594)(0x920);
-        (*(s32 (**)(u32, s32))D_0010097C)(0xffffffff, 0x800);
+        njControl3D(0x920);
+        njSetConstantAttr(0xffffffff, 0x800);
         v10 = (M(f32, v4, 0x4c) - 1.0f);
         v14 = v18 = v1C = 0.0f;
-        (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
+        njSetConstantMaterial(((u8 *)&v10));
     }
     M(f32, v4, 0x8) = M(f32, v4, 0x34);
     M(f32, v4, 0xc) = M(f32, v4, 0x38);
     M(f32, v4, 0x10) = M(f32, v4, 0x3c);
-    (*(s32 (**)(s32, s32))D_001081C0)(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x20), 55);
-    (*(s32 (**)(s32))D_00100478)(v4);
-    (*(s32 (**)(s32, s32))D_001081C0)(M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x20), 55);
+    func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 55);
+    njCnkEasyDrawObject(v4);
+    func_0010D790(M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x20), 55);
     v10 = v14 = v18 = v1C = 1.0f;
-    (*(s32 (**)(s32))D_00100980)(((u8 *)&v10));
-    (*(s32 (**)(s32))D_00100594)(0x100);
+    njSetConstantMaterial(((u8 *)&v10));
+    njControl3D(0x100);
 }

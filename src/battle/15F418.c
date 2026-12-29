@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0015F418(f32 *arg0) {
+void MtxLoad(f32 *arg0) {
     f32 *var_a0;
     f32 *var_v0;
     f32 temp_f0;

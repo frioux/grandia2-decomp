@@ -15,34 +15,34 @@ typedef struct  {
 } Actor;
 extern s32 D_0023B2B8;
 extern s32 D_0023B2BC;
-extern Actor *func_001CEE38(s32);
-extern Actor *func_0020D248(s32);
-extern void func_001F3510();
-extern void func_001F78D0(Actor *, Vec *, s32, f32);
-extern void func_002278F0(s32, s32);
-extern void func_00227AD0();
+extern Actor *PartyMemberGet(s32);
+extern Actor *PartyGetMemberById(s32);
+extern void VecRotateY();
+extern void FldObjMoveToDirect(Actor *, Vec *, s32, f32);
+extern void ChrObjSetMotionNumberGuest(s32, s32);
+extern void ChrObjSetFlagsGuest();
 
 s32 func_00227B20(Vec *from, s32 unused, s32 step) {
-    Actor *leader = func_001CEE38(0);
-    Actor *actor = func_0020D248(9);
+    Actor *leader = PartyMemberGet(0);
+    Actor *actor = PartyGetMemberById(9);
     s32 motion = actor->model;
     Vec pos;
     Vec offset;
     if (D_0023B2BC == 0) {
         actor->flags |= 0x40;
-        func_00227AD0(motion, 0x1C00, 1, actor);
-        func_00227AD0(motion, 0x300, 0);
-        func_002278F0(motion, 2);
+        ChrObjSetFlagsGuest(motion, 0x1C00, 1, actor);
+        ChrObjSetFlagsGuest(motion, 0x300, 0);
+        ChrObjSetMotionNumberGuest(motion, 2);
     }
     pos.x = 36.601f;
     pos.y = 123.990005f;
     pos.z = -9.122f;
-    func_001F3510(&pos, leader->unk20);
+    VecRotateY(&pos, leader->unk20);
     pos.x += from->x;
     pos.y += from->y;
     pos.z += from->z;
     if (step == 6) {
-        func_002278F0(motion, 4);
+        ChrObjSetMotionNumberGuest(motion, 4);
     }
     if (step > 20) {
         s32 t = step - 20;
@@ -62,15 +62,15 @@ s32 func_00227B20(Vec *from, s32 unused, s32 step) {
         offset.z = step * 8;
     } else {
         actor->flags &= 0xFFBF;
-        func_00227AD0(motion, 0x400, 0);
+        ChrObjSetFlagsGuest(motion, 0x400, 0);
         D_0023B2BC = step;
         return 0;
     }
-    func_001F3510();
+    VecRotateY();
     pos.x += offset.x;
     pos.y += offset.y;
     pos.z += offset.z;
-    func_001F78D0(actor, &pos, 0, 80000.0f);
+    FldObjMoveToDirect(actor, &pos, 0, 80000.0f);
     D_0023B2BC = step;
     return 0;
 }

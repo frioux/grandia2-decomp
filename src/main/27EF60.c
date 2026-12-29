@@ -3,7 +3,7 @@
 
 s32 *__errno(void);
 f32 __ieee754_acosf(f32);
-f32 func_0027EF60(f32);
+f32 acosf(f32);
 f32 func_0027E748(f32);
 s32 isnanf(f32);
 s32 matherr(void *);
@@ -20,7 +20,7 @@ s32 isnanf(f32) __attribute__((const));
 f32 dptofp(double);
 double __extendsfdf2(f32) __attribute__((const));
 extern s32 _LIB_VERSION;
-f32 func_0027EF60(f32 x) {
+f32 acosf(f32 x) {
     f32 z;
     struct exception exc;
 

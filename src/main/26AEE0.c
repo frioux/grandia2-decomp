@@ -41,14 +41,14 @@ typedef struct {
     f32 z;
 } Prim;
 
-extern f32 func_0026A9A0(f32);
+extern f32 thDepthBias(f32);
 extern void *__th_get_polyvtx_buff_pt(s32);
-extern void func_0026A798(s32, void *, s32);
+extern void thPolygonInsetUV(s32, void *, s32);
 
 /* Copy a polygon's corners into the vertex buffer, with texture if it has one. */
-void func_0026AEE0(Prim *prim, s32 texture, s32 count, Args *args) {
+void thPolygonEntryQuad(Prim *prim, s32 texture, s32 count, Args *args) {
     Source *src = args->source;
-    f32 z = func_0026A9A0(args->depth);
+    f32 z = thDepthBias(args->depth);
     s32 i;
 
     prim->z = z;
@@ -68,7 +68,7 @@ void func_0026AEE0(Prim *prim, s32 texture, s32 count, Args *args) {
                 out->color = ((c >> 1) & 0xFF000000) | (c & 0xFFFFFF);
             }
         }
-        func_0026A798(texture, prim->vertices, count);
+        thPolygonInsetUV(texture, prim->vertices, count);
     } else {
         Vertex *out = __th_get_polyvtx_buff_pt(count << 4);
 

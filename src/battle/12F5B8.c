@@ -50,7 +50,7 @@ typedef struct {
 extern void func_0012F938(Move0012F618 *, View0012F618 *, s32);
 
 /* Takes the view to where `move` says, in that many steps. */
-void func_0012F618(Move0012F618 *move, View0012F618 *view) {
+void FxTraceUnitUpdate(Move0012F618 *move, View0012F618 *view) {
     Vec0012F618 eye;
     Vec0012F618 at;
     s32 roll;

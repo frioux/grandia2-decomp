@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct {
     f32 x0;
@@ -7,7 +8,7 @@ typedef struct {
     f32 y1;
 } Rect00117480;
 
-#define DRAW(r) ((*(void (**)(Rect00117480 *, f32))0x100600)(r, z))
+#define DRAW(r) ((*(void (**)(Rect00117480 *, f32))njDrawQuadTextureSlot)(r, z))
 
 void func_00117480(Rect00117480 *r, s32 flags, f32 z) {
     DRAW(r);

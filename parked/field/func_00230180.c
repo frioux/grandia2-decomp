@@ -1,9 +1,9 @@
 /* score 6706 - near miss, registers or instruction order differ */
 #include "common.h"
+#include "field_pad.h"
 
 extern s16 D_0023BA78;
-extern void *gFieldPad;
-extern void func_0022F750();
+extern void ChrObjSetMotionNumberMiniGameDraw();
 extern s32 func_00231588();
 extern s16 D_002498B0;
 extern void *D_002498A4;
@@ -35,7 +35,7 @@ void func_00230180(void) {
         *((f32 *) (((u8 *) var_v1) + 0x10)) = var_f0;
         temp_v0 = D_002498A4;
         *((s32 *) (((u8 *) temp_v0) + 0x20)) = -0x4000;
-        func_0022F750(*((u8 **) (((u8 *) temp_v0) + 0x24)), 1);
+        ChrObjSetMotionNumberMiniGameDraw(*((u8 **) (((u8 *) temp_v0) + 0x24)), 1);
         return;
     }
     if (D_0023BA78 == 0) {

@@ -1,18 +1,18 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern NJS_TEXLIST D_002397C0;
-extern NJS_TEXLIST D_002397D0;
-extern NJS_TEXLIST D_002397D8;
+extern NJS_TEXLIST gMsgTexList;
+extern NJS_TEXLIST gMenuTexList;
+extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM D_00241000;
 extern NJS_TEXANIM D_002417A8;
 extern NJS_TEXANIM D_00241C80;
-extern NJS_TEXANIM D_00241DF0;
+extern NJS_TEXANIM gMenuArrowAnim;
 
 void func_001BBBC8(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = &D_00241C80;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -29,10 +29,10 @@ void func_001BBBC8(s32 n, f32 x, f32 y) {
     }
 }
 
-void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y) {
+void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
-    sprite.tlist = &D_002397D8;
+    sprite.tlist = &gMenuTextTexList;
     sprite.tanim = tanim;
     sprite.p.x = x;
     sprite.ang = 0;
@@ -43,10 +43,10 @@ void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y) {
     DrawSprite2D(&sprite, n, -16.0f, 0x22);
 }
 
-void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y) {
+void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = tanim;
     sprite.p.x = x;
     sprite.ang = 0;
@@ -57,10 +57,10 @@ void func_001BBCC8(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y) {
     DrawSprite2D(&sprite, n, -16.0f, 0x22);
 }
 
-void func_001BBD20(s32 n, f32 x, f32 y) {
+void MenuDrawScreenIcon(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
-    sprite.tlist = &D_002397D0;
+    sprite.tlist = &gMenuTexList;
     sprite.tanim = &D_00241000;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -71,11 +71,11 @@ void func_001BBD20(s32 n, f32 x, f32 y) {
     DrawSprite2D(&sprite, n, -16.0f, 0x22);
 }
 
-void func_001BBD98(s32 n, f32 x, f32 y, f32 scale) {
+void MenuDrawArrowScaled(s32 n, f32 x, f32 y, f32 scale) {
     NJS_SPRITE sprite;
 
-    sprite.tlist = &D_002397D0;
-    sprite.tanim = &D_00241DF0;
+    sprite.tlist = &gMenuTexList;
+    sprite.tanim = &gMenuArrowAnim;
     sprite.p.x = x;
     sprite.ang = 0;
     sprite.sx = scale;
@@ -89,9 +89,9 @@ void func_001BBDF8(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     if (n < 2 || n == 7) {
-        sprite.tlist = &D_002397D0;
+        sprite.tlist = &gMenuTexList;
     } else {
-        sprite.tlist = &D_002397C0;
+        sprite.tlist = &gMsgTexList;
     }
     sprite.tanim = &D_002417A8;
     sprite.p.x = x;

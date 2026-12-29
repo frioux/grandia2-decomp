@@ -1,35 +1,35 @@
 #include "common.h"
 
 extern void switchThread();
-extern void func_002789B0();
+extern void videoDecProceedAudio();
 extern void viBufAddDMA(s32 *);
-extern s32 D_003F36E0;
+extern s32 movVideoDecViBuf;
 extern void viBufStopDMA(s32 *);
 extern void viBufRestartDMA(s32 *);
 extern void iopUpdate();
 
-s32 func_00278758(void) {
+s32 mpegError(void) {
     return 0x1;
 }
 
-s32 func_00278760(void) {
-    func_002789B0();
+s32 mpegNodata(void) {
+    videoDecProceedAudio();
     switchThread();
-    viBufAddDMA(&D_003F36E0);
+    viBufAddDMA(&movVideoDecViBuf);
     return 1;
 }
 
-s32 func_00278798(void) {
-    viBufStopDMA(&D_003F36E0);
+s32 mpegStopDMA(void) {
+    viBufStopDMA(&movVideoDecViBuf);
     return 1;
 }
 
-s32 func_002787C0(void) {
-    viBufRestartDMA(&D_003F36E0);
+s32 mpegRestartDMA(void) {
+    viBufRestartDMA(&movVideoDecViBuf);
     return 1;
 }
 
-s32 func_002787E8(void) {
+s32 mpegBackground(void) {
     s32 var_v0;
 
     iopUpdate();

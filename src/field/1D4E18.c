@@ -18,21 +18,21 @@ typedef struct  {
     s32 count;
     Obj1D4E18 *objs;
 } List1D4E18;
-extern List1D4E18 *D_00246D88;
+extern List1D4E18 *chrTenants;
 extern u8 D_0023980C;
-extern u16 D_00236CC0;
-extern s32 func_00192360(s32 flag);
+extern u16 gMsgState;
+extern s32 EvtScnrFlagGet(s32 flag);
 extern void func_001DAAB8(Obj1D4E18 *o, void *script);
-extern void func_001D72C8(Obj1D4E18 *o, void *script);
-extern void func_001D4518(Obj1D4E18 *o);
+extern void ChrTenantAiUpdate(Obj1D4E18 *o, void *script);
+extern void ChrTenantMoveUpdate(Obj1D4E18 *o);
 
-void func_001D4E18(void) {
+void ChrTenantUpdate(void) {
     s32 i;
     if (!(D_0023980C & 2)) {
         return;
     }
-    for (i = 0; i < D_00246D88->count; i++) {
-        Obj1D4E18 *o = &D_00246D88->objs[i];
+    for (i = 0; i < chrTenants->count; i++) {
+        Obj1D4E18 *o = &chrTenants->objs[i];
         if (!(o->flags & 0x1000)) {
             continue;
         }
@@ -40,14 +40,14 @@ void func_001D4E18(void) {
             continue;
         }
         if (o->unk4C != 0) {
-            if (func_00192360(0x8C2) != 0) {
+            if (EvtScnrFlagGet(0x8C2) != 0) {
                 continue;
             }
-            if (D_00236CC0 == 0xC000) {
+            if (gMsgState == 0xC000) {
                 continue;
             }
         } else {
-            if (func_00192360(0x8C3) != 0) {
+            if (EvtScnrFlagGet(0x8C3) != 0) {
                 continue;
             }
         }
@@ -62,13 +62,13 @@ void func_001D4E18(void) {
                     if ((o->kind & 0xF0) == 0xF0) {
                         func_001DAAB8(o, script);
                     } else {
-                        func_001D72C8(o, script);
+                        ChrTenantAiUpdate(o, script);
                     }
                 } while (0);
             }
         }
         if (o->flags & 0x20) {
-            func_001D4518(o);
+            ChrTenantMoveUpdate(o);
         }
     }
 }

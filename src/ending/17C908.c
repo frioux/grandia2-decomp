@@ -14,7 +14,7 @@ void SoundSetBankVolume(s32 bank, s32 volume, s32 time) {
     s32 count = endingSndManager.voiceCount;
 
     for (i = 0; i < count; i++) {
-        voice = &endingSndManager.voices[i];
+        voice = &((Voice *)endingSndManager.voices)[i];
         mSdGetStatus(voice->handle, &status);
         if (status.bank == bank) {
             voice->volume = volume;

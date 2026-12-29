@@ -1,36 +1,36 @@
 #include "common.h"
 
-extern void func_0025A330(s32, s32 *, s32);
-extern s32 D_003E9A00;
-extern s32 D_003E9B28;
-extern s32 D_003E9BD4;
-extern s32 D_003E9C88;
-extern s32 D_003EA348;
-extern s32 D_003EA434;
-extern s32 D_003EA530;
-extern s32 D_003EA5F4;
-extern s32 D_003EA6C4;
-extern s32 D_003EA820;
-extern s32 D_003EA920;
-extern s32 D_003EA9E0;
-extern s32 D_003EAA40;
-extern s32 D_003EAA60;
+extern void njMemCopy32(s32, s32 *, s32);
+extern s32 slotTable100000;
+extern s32 slotTable100200;
+extern s32 slotTable100300;
+extern s32 slotTable100400;
+extern s32 slotTable101400;
+extern s32 slotTable101500;
+extern s32 slotTable101600;
+extern s32 slotTable101900;
+extern s32 slotTable101700;
+extern s32 slotTable102000;
+extern s32 slotTable103300;
+extern s32 slotTable102200;
+extern s32 slotTable104000;
+extern s32 slotTable103E00;
 
-void func_002500C8(void) {
-    func_0025A330(0x100000, &D_003E9A00, 0x10);
-    func_0025A330(0x100200, &D_003E9B28, 8);
-    func_0025A330(0x100300, &D_003E9BD4, 8);
-    func_0025A330(0x100400, &D_003E9C88, 0x80);
-    func_0025A330(0x101400, &D_003EA348, 8);
-    func_0025A330(0x101500, &D_003EA434, 8);
-    func_0025A330(0x101600, &D_003EA530, 8);
-    func_0025A330(0x101700, &D_003EA6C4, 0x10);
-    func_0025A330(0x101900, &D_003EA5F4, 8);
-    func_0025A330(0x102000, &D_003EA820, 0x10);
-    func_0025A330(0x103300, &D_003EA920, 0x58);
-    func_0025A330(0x102200, &D_003EA9E0, 8);
-    func_0025A330(0x103E00, &D_003EAA60, 0x10);
-    func_0025A330(0x104000, &D_003EAA40, 0x10);
+void sysInitSlotTables(void) {
+    njMemCopy32(0x100000, &slotTable100000, 0x10);
+    njMemCopy32(0x100200, &slotTable100200, 8);
+    njMemCopy32(0x100300, &slotTable100300, 8);
+    njMemCopy32(0x100400, &slotTable100400, 0x80);
+    njMemCopy32(0x101400, &slotTable101400, 8);
+    njMemCopy32(0x101500, &slotTable101500, 8);
+    njMemCopy32(0x101600, &slotTable101600, 8);
+    njMemCopy32(0x101700, &slotTable101700, 0x10);
+    njMemCopy32(0x101900, &slotTable101900, 8);
+    njMemCopy32(0x102000, &slotTable102000, 0x10);
+    njMemCopy32(0x103300, &slotTable103300, 0x58);
+    njMemCopy32(0x102200, &slotTable102200, 8);
+    njMemCopy32(0x103E00, &slotTable103E00, 0x10);
+    njMemCopy32(0x104000, &slotTable104000, 0x10);
 }
 
 typedef s32 (*Entry)(s32 argument, void *context);
@@ -39,16 +39,16 @@ typedef struct {
     char *name;
     u8 *load;
 } Program; /* size 0xC */
-extern Program D_002AF200[];
-extern u8 D_002AF4F8[];
+extern Program sysProgramTable[];
+extern u8 sysSharedParams[];
 extern char D_003FA880[];
 extern char D_003FA888[];
 extern char D_003FA898[];
-extern void func_00251E60(char *directory);
-extern void *func_00251EA8(char *name, s32 mode);
-extern void func_00254F70(void *file, s32 *size);
-extern void func_00251F00(void *file, s32 sectors, u8 *destination);
-extern void func_00254D90(void *file);
+extern void sysChangeDir(char *directory);
+extern void *sysFileOpen(char *name, s32 mode);
+extern void gdFsGetFileSize(void *file, s32 *size);
+extern void sysFileRead(void *file, s32 sectors, u8 *destination);
+extern void gdFsClose(void *file);
 extern s32 printf(const char *format, ...);
 extern void FlushCache(s32 mode);
 
@@ -58,24 +58,24 @@ extern void FlushCache(s32 mode);
  * returns: main() takes the next program's number from the low half.
  */
 s32 LoadProgram(s32 number, s32 argument) {
-    char *name = D_002AF200[number].name;
-    u8 *load = D_002AF200[number].load;
-    Entry *slot = &D_002AF200[number + 1].entry;
+    char *name = sysProgramTable[number].name;
+    u8 *load = sysProgramTable[number].load;
+    Entry *slot = &sysProgramTable[number + 1].entry;
     void *file;
     s32 size;
 
-    func_00251E60(D_003FA880);
+    sysChangeDir(D_003FA880);
     printf(D_003FA888, name);
-    file = func_00251EA8(name, 0);
+    file = sysFileOpen(name, 0);
     if (file == 0) {
         return 0;
     }
-    func_00254F70(file, &size);
-    func_00251F00(file, (size + 0x7FF) >> 11, load);
-    func_00254D90(file);
+    gdFsGetFileSize(file, &size);
+    sysFileRead(file, (size + 0x7FF) >> 11, load);
+    gdFsClose(file);
     load = (u8 *)*slot; /* the variable is reused, as the disc's registers are */
     FlushCache(0);
     FlushCache(2);
     printf(D_003FA898, load);
-    return ((Entry)load)(argument, D_002AF4F8);
+    return ((Entry)load)(argument, sysSharedParams);
 }

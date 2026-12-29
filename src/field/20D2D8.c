@@ -1,33 +1,46 @@
 #include "common.h"
+#include "slots.h"
 
-extern void *func_0020D248(s32);
-extern void func_002093F8(void *);
-extern s32 func_00209700();
-extern s32 func_00234188(s32, s32);
+extern void *PartyGetMemberById(s32);
+extern void MdlPoolSelect(void *);
+extern s32 MdlPoolResetData();
+extern s32 TexChunksLoad(s32, s32);
 extern s32 func_00234278(s32);
 extern s32 D_0023A160;
 extern s32 D_0023A1A8;
 extern s32 D_00248734;
 extern s32 D_0024873C;
 
-void func_0020D2D8(void) {
-    void *temp_v0;
+typedef struct {
+    u8 pad0[0x24];
+    void *unk24;
+} S20D2D8_temp_v0;
 
-    temp_v0 = func_0020D248(9);
-    (*(s32 (**)(s32))0x1008AC)((*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0x24))) + 0x64)));
-    (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0x24))) + 0x64)) = 0;
+void func_0020D2D8(void) {
+    S20D2D8_temp_v0 *temp_v0;
+
+    temp_v0 = PartyGetMemberById(9);
+    njReleaseTexture((*(s32 *)((u8 *)((temp_v0->unk24)) + 0x64)));
+    (*(s32 *)((u8 *)((temp_v0->unk24)) + 0x64)) = 0;
 }
+
+typedef struct {
+    u8 pad0[0x3C];
+    void *unk3C;
+    u8 pad40[0x24];
+    s32 unk64;
+} S20D320_temp_s0;
 
 void func_0020D320(void) {
     s32 temp_v0;
-    void *temp_s0;
-    func_00234188(D_00248734, D_0024873C);
-    temp_s0 = *((void **) (((u8 *) func_0020D248(9)) + 0x24));
-    func_002093F8(&D_0023A160);
-    func_00209700();
-    temp_v0 = func_00234278(*((s32 *) (((u8 *) (*((void **) (((u8 *) temp_s0) + 0x3C)))) + 0x18)));
-    *((s32 *) (((u8 *) (*((void **) (((u8 *) temp_s0) + 0x3C)))) + 8)) = temp_v0;
-    *((s32 *) (((u8 *) temp_s0) + 0x64)) = temp_v0;
+    S20D320_temp_s0 *temp_s0;
+    TexChunksLoad(D_00248734, D_0024873C);
+    temp_s0 = *((void **) (((u8 *) PartyGetMemberById(9)) + 0x24));
+    MdlPoolSelect(&D_0023A160);
+    MdlPoolResetData();
+    temp_v0 = func_00234278(*((s32 *) (((u8 *) (temp_s0->unk3C)) + 0x18)));
+    *((s32 *) (((u8 *) (temp_s0->unk3C)) + 8)) = temp_v0;
+    temp_s0->unk64 = temp_v0;
 }
 
 typedef struct {
@@ -35,16 +48,16 @@ typedef struct {
     void *model;
 } Placed;
 
-extern Placed *func_00209F30(s32);
+extern Placed *MdlPoolGetModel(s32);
 
 void func_0020D390(void) {
     s32 i;
     Placed *placed;
 
-    func_002093F8(&D_0023A1A8);
-    for (i = 0; (placed = func_00209F30(i)) != NULL; i++) {
+    MdlPoolSelect(&D_0023A1A8);
+    for (i = 0; (placed = MdlPoolGetModel(i)) != NULL; i++) {
         if (placed->model != NULL) {
-            (*(void (**)(void *)) 0x10077C)(placed->model);
+            (*(void (**)(void *)) njLoadTextureSlot)(placed->model);
         }
     }
 }
@@ -58,10 +71,10 @@ void func_0020D3F8(void) {
     s32 i;
     Item *item;
 
-    func_002093F8(&D_0023A1A8);
-    for (i = 0; (item = func_00209F30(i)) != 0; i++) {
+    MdlPoolSelect(&D_0023A1A8);
+    for (i = 0; (item = MdlPoolGetModel(i)) != 0; i++) {
         if (item->data != 0) {
-            (*(void (**)(void *)) 0x1008AC)(item->data);
+            (*(void (**)(void *)) njReleaseTextureSlot)(item->data);
         }
     }
 }
@@ -76,10 +89,10 @@ void func_0020D460(void) {
     s32 i;
     Entry *item;
 
-    func_002093F8(&D_0023A1A8);
-    for (i = 0; (item = (Entry *) func_00209F30(i)) != 0; i++) {
+    MdlPoolSelect(&D_0023A1A8);
+    for (i = 0; (item = (Entry *) MdlPoolGetModel(i)) != 0; i++) {
         if (item->data != 0) {
-            (*(void (**)(void *)) 0x1008AC)(item->data);
+            (*(void (**)(void *)) njReleaseTextureSlot)(item->data);
         }
         item->used = 0;
     }

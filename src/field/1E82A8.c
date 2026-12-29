@@ -1,32 +1,8 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccMove {
-    s16 target;
-    s16 ease;
-    s16 id;
-    s16 part;
-    s16 last;
-    s16 time;
-    f32 to[3];
-    s16 interval;
-    u8 pad1A[2];
-    f32 accel;
-    s16 sound;
-    u8 pad22[2];
-    f32 from[3];
-    f32 delta[3];
-    s16 count;
-} OccMove;
 
 typedef struct MovePos {
     u8 pad0[8];
@@ -43,25 +19,25 @@ typedef struct MoveFlare {
     f32 pos[2];
 } MoveFlare;
 
-void *func_0020DD80(s32);
-void *func_00216C98(void *, s32);
-void func_001E70E0(void *, f32 *);
-void func_001E6EB8(void *, f32 *);
-void func_001E6970(void *, f32 *);
-void func_001E6700(void *, f32 *);
-void *func_001E1B18(s32);
-void func_001E7890(void *, f32 *);
-void func_001E7850(void *, f32 *);
-void *func_0021A488(s32);
-void func_001E79F0(void *, f32 *);
-void func_001E79D0(void *, f32 *);
-MoveFlare *func_0021F738(s16);
-MoveArea *func_001F3BD0(s16);
-void func_00224BD8(s32);
-void func_00224B10(s16 *, s16 *, f32 *, f32 *);
-void func_00224BE8(f32 *);
-void func_00224DA8(f32 *);
-void func_001F1F00(OccEntry *, f32 *);
+void *FldObjGet(s32);
+void *ChrModelFindPart(void *, s32);
+void ChrObjGetPositionOccOp(void *, f32 *);
+void ChrObjSetPositionOccOp(void *, f32 *);
+void ObjGetPositionOccOp(void *, f32 *);
+void ObjMoveToOccOp(void *, f32 *);
+void *EvtAreaGet(s32);
+void EvtAreaGetPosOccOp(void *, f32 *);
+void EvtAreaSetPosOccOp(void *, f32 *);
+void *FldPointLightGet(s32);
+void LightGetPositionOccOp(void *, f32 *);
+void LightSetPositionOccOp(void *, f32 *);
+MoveFlare *FldBgFindById(s16);
+MoveArea *FldTreasureGet(s16);
+void FldLensFlareSetOn(s32);
+void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
+void FldLensFlareSet(f32 *);
+void FldLensFlareSetOffset(f32 *);
+void OccInterpVec(OccEntry *, f32 *);
 
 static inline void AddAccel(f32 *d, f32 *accel) {
     s32 k;
@@ -79,8 +55,8 @@ typedef union VecU {
     s16 h[6];
 } VecU;
 
-void func_001E82A8(OccEntry *o) {
-    OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
+void OccMoveForward(OccEntry *o) {
+    OccMove *s = (OccMove *)o->params.raw;
     Vec4 v;
     Vec4 eye1;
     Vec4 at1;
@@ -104,77 +80,77 @@ void func_001E82A8(OccEntry *o) {
             o->timer++;
             break;
         }
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
-                model = func_0020DD80(s->id);
+                model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
                 }
                 for (i = s->part; i <= s->last; i++) {
-void *p = func_00216C98(model, i);
+void *p = ChrModelFindPart(model, i);
                     if (p != 0) {
-                        func_001E70E0(p, v);
+                        ChrObjGetPositionOccOp(p, v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0.0f) {
                                 v[k] += s->delta[k];
                             }
                         }
-                        func_001E6EB8(p, v);
+                        ChrObjSetPositionOccOp(p, v);
                     }
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                    void *m = func_0020DD80(s->id + i);
+                    void *m = FldObjGet(s->id + i);
                     if (m != 0) {
-                        func_001E6970(m, v);
+                        ObjGetPositionOccOp(m, v);
                         for (k = 0; k < 3; k++) {
                             if (s->delta[k] != 0.0f) {
                                 v[k] += s->delta[k];
                             }
                         }
-                        func_001E6700(m, v);
+                        ObjMoveToOccOp(m, v);
                     }
                 }
             }
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *m = func_001E1B18(s->id + i);
+                void *m = EvtAreaGet(s->id + i);
                 if (m != 0) {
-                    func_001E7890(m, v);
+                    EvtAreaGetPosOccOp(m, v);
                     for (k = 0; k < 3; k++) {
                         if (s->delta[k] != 0.0f) {
                             v[k] += s->delta[k];
                         }
                     }
-                    func_001E7850(m, v);
+                    EvtAreaSetPosOccOp(m, v);
                 }
             }
             break;
         case 3:
             for (i = 0; i <= s->last; i++) {
-                void *m = func_0021A488(s->id + i);
+                void *m = FldPointLightGet(s->id + i);
                 if (m != 0) {
-                    func_001E79F0(m, v);
+                    LightGetPositionOccOp(m, v);
                     for (k = 0; k < 3; k++) {
                         if (s->delta[k] != 0.0f) {
                             v[k] += s->delta[k];
                         }
                     }
-                    func_001E79D0(m, v);
+                    LightSetPositionOccOp(m, v);
                 }
             }
             break;
         case 4:
-            f = func_0021F738(s->id);
+            f = FldBgFindById(s->id);
             for (k = 0; k < 2; k++) {
                 f->pos[k] += s->delta[k];
             }
             break;
         case 5:
             for (i = 0; i <= s->last; i++) {
-                MoveArea *area = func_001F3BD0(s->id + i);
+                MoveArea *area = FldTreasureGet(s->id + i);
                 if (area != 0) {
                     a = area->model;
                     a->pos[0] += s->delta[0];
@@ -184,8 +160,8 @@ void *p = func_00216C98(model, i);
             }
             break;
         case 6:
-            func_00224BD8(0);
-            func_00224B10(&cam1[0], &cam1[1], eye1, at1);
+            FldLensFlareSetOn(0);
+            FldLensFlareGet(&cam1[0], &cam1[1], eye1, at1);
             if (__builtin_fabsf(s->to[0]) >= 0.1) {
                 eye1[0] += s->delta[0];
             }
@@ -195,14 +171,14 @@ void *p = func_00216C98(model, i);
             if (__builtin_fabsf(s->to[2]) >= 0.1) {
                 eye1[2] += s->delta[2];
             }
-            func_00224BE8(eye1);
+            FldLensFlareSet(eye1);
             break;
         case 7:
-            func_00224BD8(1);
-            func_00224B10(&cam2[0], &cam2[1], eye2, at2);
+            FldLensFlareSetOn(1);
+            FldLensFlareGet(&cam2[0], &cam2[1], eye2, at2);
             at2[0] += s->delta[0];
             at2[1] += s->delta[1];
-            func_00224DA8(at2);
+            FldLensFlareSetOffset(at2);
             break;
         case 2:
             break;
@@ -219,41 +195,41 @@ void *p = func_00216C98(model, i);
     case 2:
     case 3:
     case 4:
-        func_001F1F00(o, v);
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        OccInterpVec(o, v);
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
         {
-            void *h = func_0020DD80(s->id);
+            void *h = FldObjGet(s->id);
             if (o->flags & 0x100) {
-                func_001E6EB8(func_00216C98(h, s->part), v);
+                ChrObjSetPositionOccOp(ChrModelFindPart(h, s->part), v);
             } else {
-                func_001E6700(h, v);
+                ObjMoveToOccOp(h, v);
             }
             break;
         }
         case 1:
-            func_001E7850(func_001E1B18(s->id), v);
+            EvtAreaSetPosOccOp(EvtAreaGet(s->id), v);
             break;
         case 2:
             break;
         case 3:
-            func_001E79D0(func_0021A488(s->id), v);
+            LightSetPositionOccOp(FldPointLightGet(s->id), v);
             break;
         case 4:
-            f = func_0021F738(s->id);
+            f = FldBgFindById(s->id);
             f->pos[0] = v[0];
             f->pos[1] = v[1];
             break;
         case 5:
         {
-            MoveArea *ar = func_001F3BD0(s->id);
+            MoveArea *ar = FldTreasureGet(s->id);
             ar->model->pos[0] = v[0];
             ar->model->pos[1] = v[1];
             ar->model->pos[2] = v[2];
             break;
         }
         case 6:
-            func_00224B10(&cam2[2], &cam2[3], eye2, eye1);
+            FldLensFlareGet(&cam2[2], &cam2[3], eye2, eye1);
             if (__builtin_fabsf(s->to[0]) >= 0.1) {
                 eye2[0] = v[0];
             }
@@ -263,13 +239,13 @@ void *p = func_00216C98(model, i);
             if (__builtin_fabsf(s->to[2]) >= 0.1) {
                 eye2[2] = v[2];
             }
-            func_00224BE8(eye2);
+            FldLensFlareSet(eye2);
             break;
         case 7:
-            func_00224B10(&cam4[0], &cam4[1], eye3, at3);
+            FldLensFlareGet(&cam4[0], &cam4[1], eye3, at3);
             at3[0] = v[0];
             at3[1] = v[1];
-            func_00224DA8(at3);
+            FldLensFlareSetOffset(at3);
             break;
         }
         break;

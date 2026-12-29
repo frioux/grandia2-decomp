@@ -1,7 +1,8 @@
-/* Score 6970: 12 instructions shorter than the disc, jump table differs. */
+/* Score 4190: the disc works the new totals out in other registers and copies them back after the
+   test of the first slot, and it keeps one more address. Jump tables differ with it. */
 #include "common.h"
 
-typedef struct  {
+typedef struct {
     u8 pad0[0x28];
     u16 baseHp;
     u16 baseMp;
@@ -18,14 +19,16 @@ typedef struct  {
     s8 bonus[5];
     u8 ward;
 } Member1C8998;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x3A];
     u8 type;
     u8 pad3B[9];
     u32 data;
     u8 pad48[8];
 } Item1C8998;
-typedef struct  {
+
+typedef struct {
     u8 pad0[2];
     u16 hp;
     u16 mp;
@@ -35,38 +38,43 @@ typedef struct  {
     u8 bonus[5];
     u8 ward;
 } Gear1C8998;
-typedef struct  {
+
+typedef struct {
     u8 pad0[0x24];
     s8 count[1];
 } Pack1C8998;
-extern Item1C8998 *D_0023A368;
-extern Pack1C8998 *D_0023A358;
 
-Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
-    Item1C8998 *it = D_0023A368;
-    Pack1C8998 *pack = D_0023A358;
+extern Item1C8998 *mapModelTable;
+extern Pack1C8998 *gSaveData;
+
+/* puts an item in a slot (modes 0 to 2 of mode), then adds up what the six worn items give */
+Member1C8998 *MemberEquip(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
+    Item1C8998 *it = mapModelTable;
+    Pack1C8998 *pack = gSaveData;
+    Item1C8998 *items;
     Gear1C8998 *gear;
     s32 old;
     s32 id;
     s32 i;
-    s16 hp;
-    s16 mp;
-    s16 sp;
-    s16 ap;
-    s8 b0;
-    s8 b1;
-    s8 b2;
-    s8 b3;
-    s8 b4;
+    s32 hp;
+    s32 mp;
+    s32 sp;
+    s32 ap;
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+    u8 b4;
+
     it += item;
     if (item != 0) {
-        if ((mode == 1) && (pack->count[item] == 0)) {
+        if (mode == 1 && pack->count[item] == 0) {
             return m;
         }
         if (it->data == 0xFFFFFFFF) {
             return m;
         }
-        if (slot == (-1)) {
+        if (slot == -1) {
             slot = it->type - 4;
         }
     }
@@ -130,15 +138,19 @@ Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
             return m;
         }
     }
-    m->hp = (hp = m->baseHp);
-    m->mp = (mp = m->baseMp);
-    m->sp = (sp = m->baseSp);
-    m->ap = (ap = m->baseAp);
     b0 = 0;
+    ap = m->baseAp;
+    m->ap = ap;
+    hp = m->baseHp;
+    m->hp = hp;
+    mp = m->baseMp;
+    m->mp = mp;
+    sp = m->baseSp;
+    m->sp = sp;
+    b4 = 0;
     b1 = 0;
     b2 = 0;
     b3 = 0;
-    b4 = 0;
     m->bonus[0] = 0;
     m->bonus[4] = 0;
     m->bonus[1] = 0;
@@ -167,78 +179,64 @@ Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
                 break;
         }
         if (id != 0) {
-            gear = (Gear1C8998 *) (((u8 *) D_0023A368) + D_0023A368[id].data);
-            hp += gear->hp;
-            do {
-            }
-            while (0);
-            m->hp = hp;
-            mp += gear->mp;
-            m->mp = mp;
-            sp += gear->sp;
-            m->sp = sp;
-            ap += gear->ap;
-            m->ap = ap;
+            it = mapModelTable;
+            items = it;
+            it += id;
+            gear = (Gear1C8998 *) ((u8 *) items + it->data);
+            m->hp = hp += gear->hp;
+            m->mp = mp += gear->mp;
+            m->sp = sp += gear->sp;
+            m->ap = ap += gear->ap;
             if (i != 0) {
-                b0 += gear->bonus[0];
-                m->bonus[0] = b0;
-                b4 += gear->bonus[4];
-                m->bonus[4] = b4;
-                b1 += gear->bonus[1];
-                m->bonus[1] = b1;
-                b2 += gear->bonus[2];
-                m->bonus[2] = b2;
-                b3 += gear->bonus[3];
-                m->bonus[3] = b3;
+                m->bonus[0] = b0 += gear->bonus[0];
+                m->bonus[4] = b4 += gear->bonus[4];
+                m->bonus[1] = b1 += gear->bonus[1];
+                m->bonus[2] = b2 += gear->bonus[2];
+                m->bonus[3] = b3 += gear->bonus[3];
                 m->ward |= gear->ward;
             }
         }
     }
-    if (hp > 999) {
+    if ((s16) hp >= 1000) {
         m->hp = 999;
     }
-    if (mp > 999) {
+    if ((s16) mp >= 1000) {
         m->mp = 999;
     }
-    if (sp > 999) {
+    if ((s16) sp >= 1000) {
         m->sp = 999;
     }
-    if (ap > 999) {
+    if ((s16) ap >= 1000) {
         m->ap = 999;
     }
-    if (b0 > 10) {
-        m->bonus[0] = 10;
-        b0 = 10;
+    if ((s8) b0 > 10) {
+        m->bonus[0] = b0 = 10;
     }
-    if (b0 < (-10)) {
+    if ((s8) b0 < -10) {
         m->bonus[0] = -10;
     }
-    if (b4 > 10) {
-        m->bonus[4] = 10;
-        b4 = 10;
+    if ((s8) b4 > 10) {
+        m->bonus[4] = b4 = 10;
     }
-    if (b4 < (-10)) {
+    if ((s8) b4 < -10) {
         m->bonus[4] = -10;
     }
-    if (b1 > 10) {
-        m->bonus[1] = 10;
-        b1 = 10;
+    if ((s8) b1 > 10) {
+        m->bonus[1] = b1 = 10;
     }
-    if (b1 < (-10)) {
+    if ((s8) b1 < -10) {
         m->bonus[1] = -10;
     }
-    if (b2 > 10) {
-        m->bonus[2] = 10;
-        b2 = 10;
+    if ((s8) b2 > 10) {
+        m->bonus[2] = b2 = 10;
     }
-    if (b2 < (-10)) {
+    if ((s8) b2 < -10) {
         m->bonus[2] = -10;
     }
-    if (b3 > 10) {
-        m->bonus[3] = 10;
-        b3 = 10;
+    if ((s8) b3 > 10) {
+        m->bonus[3] = b3 = 10;
     }
-    if (b3 < (-10)) {
+    if ((s8) b3 < -10) {
         m->bonus[3] = -10;
     }
     return m;

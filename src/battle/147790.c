@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma cc 991111-01
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
@@ -39,12 +40,12 @@ typedef struct {
     f32 z;
 } Vec3f;
 
-extern BattleUnit D_00161B18[];
+extern BattleUnit btlUnits[];
 extern Vec3f *UnitPartPosition(s32, s32);
 
 extern void CameraStart();
 
-void func_00147790(CameraView *view, CameraShot *shot) {
+void BtlStartCamForestall(CameraView *view, CameraShot *shot) {
     f32 t;
 
     switch (shot->state) {
@@ -73,7 +74,7 @@ void func_00147790(CameraView *view, CameraShot *shot) {
             view->x -= -3.925f;
             view->z -= 7.525f;
         }
-        t = (*(f32 (**)(s32))0x100598)(shot->timer << 9);
+        t = njCos(shot->timer << 9);
         //P
         view->distance += 6.25f;
         view->yaw = -(t * 17280.0f) + 23680.0f;
@@ -94,7 +95,7 @@ void func_00147998(CameraView *view, CameraShot *shot) {
         f32 y;
         u16 low;
 
-        view->base = D_00161B18[4].height * 1.5f + 100.0f;
+        view->base = btlUnits[4].height * 1.5f + 100.0f;
         at = UnitPartPosition(4, 1);
         view->x = at->x;
         y = at->y;
@@ -105,8 +106,8 @@ void func_00147998(CameraView *view, CameraShot *shot) {
         } else {
             view->swing = 0x3000;
         }
-        view->y += D_00161B18[4].height * 0.3f;
-        facing = D_00161B18[4].facing;
+        view->y += btlUnits[4].height * 0.3f;
+        facing = btlUnits[4].facing;
         if (((facing + 0x8000) & 0xFFFF) > 0x8000) {
             low = facing;
             view->yaw = (low + 0x7800) & 0xFFFF;

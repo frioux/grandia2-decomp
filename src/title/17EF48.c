@@ -13,7 +13,7 @@ typedef struct {
 
 extern u16 D_00187B76;
 extern u8 D_00187C68;
-extern s32 D_0018BA8C;
+extern s32 titleTextWork;
 extern s32 D_0018BA94;
 extern u8 func_0017E5B8(u16);
 extern void func_0017E5C8(u16 *, s32 *, s32 *);
@@ -38,7 +38,7 @@ void func_0017EF48(Text17EF48 *r, s32 n) {
     if (D_00187B76 & 2) {
         func_0017F1C0(D_0018BA94, 0, r->row * 0x30);
     } else {
-        func_0017F1C0(D_0018BA8C, 0, r->row * 0x30);
+        func_0017F1C0(titleTextWork, 0, r->row * 0x30);
     }
     if (p == NULL) {
         func_0017E8A0(r);

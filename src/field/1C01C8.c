@@ -22,11 +22,11 @@ typedef struct {
 } Unk1C01D8;
 extern Unk1C01D8 D_00237938;
 
-void func_001C01C8(void) {
+void MenuWheelClear(void) {
     D_00237938.unk0 = 0;
 }
 
-void func_001C01D8(void) {
+void MenuWheelInit(void) {
     Point unused;
 
     unused.x = 0.0f;

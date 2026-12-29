@@ -28,9 +28,9 @@ typedef struct {
 } Panel;
 extern s32 *D_002378B0;
 extern Panel *D_002378B8;
-extern NJS_TEXLIST D_002397D0;
+extern NJS_TEXLIST gMenuTexList;
 
-void func_001B89F8(void) {
+void MenuBackgroundInit(void) {
     s32 *uv = D_002378B0;
     f32 depth;
     Panel *panel = D_002378B8;
@@ -50,7 +50,7 @@ void func_001B89F8(void) {
     panel->unk30 = 1.0f;
     panel->unk6 = 0;
     panel->unk8 = 0;
-    panel->tlist = &D_002397D0;
+    panel->tlist = &gMenuTexList;
     panel->uv = D_002378B0;
     panel->unk14 = 0;
     panel->unk18 = 0;

@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 func_0025B178(s32);
+extern s32 njPushMatrix(s32);
 
-s32 func_0025B268(void) {
-    return func_0025B178(0);
+s32 njPushMatrixEx(void) {
+    return njPushMatrix(0);
 }

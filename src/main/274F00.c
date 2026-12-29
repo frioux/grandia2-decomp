@@ -12,31 +12,31 @@ extern void FlushCache(s32 mode);
 extern s32 sceSifCheckStatRpc(void *client);
 extern s32 sceSifGetOtherData(void *receive, void *source, void *destination, s32 size, s32 mode);
 
-extern IopStatus *D_004017A0;
-extern s8 D_00401780; /* a status fetch is in flight */
-extern s8 D_00401782; /* a command batch has been sent */
-extern s8 D_00401783; /* the queued batch holds a file name */
-extern s16 D_00401784; /* next sequence number */
-extern s16 D_00401786; /* DMA id of the batch */
-extern s32 D_00401788; /* commands queued */
-extern s8 D_00401798; /* queue lock */
-extern s32 *D_0040179C; /* configuration block the IOP driver wrote */
-extern void *D_004017A4; /* status block in IOP memory */
-extern s32 D_004017A8; /* command buffer in IOP memory */
-extern s16 D_004017B0; /* sequence number of the batch */
-extern IopCommand *D_004017B4; /* the queue */
-extern u8 D_00DBD080[0x40];
-extern SifDmaTransfer D_00DBD0C0;
+extern IopStatus *sndIopStatus;
+extern s8 sndIopStatusRecvBusy; /* a status fetch is in flight */
+extern s8 sndIopCmdDmaBusy; /* a command batch has been sent */
+extern s8 sndIopStringCmdPending; /* the queued batch holds a file name */
+extern s16 sndIopCmdSeq; /* next sequence number */
+extern s16 sndIopCmdDmaId; /* DMA id of the batch */
+extern s32 sndIopCmdCount; /* commands queued */
+extern s8 sndIopCmdLock; /* queue lock */
+extern s32 *sndIopHeader; /* configuration block the IOP driver wrote */
+extern void *sndIopStatusAddr; /* status block in IOP memory */
+extern s32 sndIopCmdAddr; /* command buffer in IOP memory */
+extern s16 sndIopCmdBatchSeq; /* sequence number of the batch */
+extern IopCommand *sndIopCmdBufPtr; /* the queue */
+extern u8 sndIopStatusRecvData[0x40];
+extern SifDmaTransfer sndIopCmdDmaDesc;
 
-extern FsHandle D_003F2BD0[];
-extern u8 D_003F2C80[0x800];
-extern u8 *D_00401A00; /* scratch memory for reading directories */
-extern s32 D_004017BC; /* handle whose transfer is under way, or negative */
-extern s32 D_004017EC;
-extern s32 D_004017F0;
-extern FsEntry *D_004017FC; /* current directory */
-extern FsEntry *D_00401800;
-extern char D_00DBD5A8[];
+extern FsHandle sndStrmSlots[];
+extern u8 sndFsSectorBuf[0x800];
+extern u8 *sndFsDirBuf; /* scratch memory for reading directories */
+extern s32 sndStrmFetchSlot; /* handle whose transfer is under way, or negative */
+extern s32 sndFsRootDirLsn;
+extern s32 sndFsRootDirSize;
+extern FsEntry *sndFsRootDir; /* current directory */
+extern FsEntry *sndFsCurDir;
+extern char sndFsNameBuf[];
 
 extern s32 strcmp(const char *a, const char *b);
 extern s32 fsOpen(char *path);
@@ -47,14 +47,14 @@ extern s32 fsTransfer(s32 handle, u8 *destination, s32 sectors);
 extern s32 fsClose(s32 handle);
 extern s32 fsReadSectors(void *destination, s32 lba, s32 sectors);
 extern s32 fsReadTree(s32 lba, s32 size, FsEntry *out);
-extern s32 D_004017EC; /* the root directory: sector */
-extern s32 D_004017F0; /* and size */
+extern s32 sndFsRootDirLsn; /* the root directory: sector */
+extern s32 sndFsRootDirSize; /* and size */
 
 s32 fsReadPart(char *path, u8 *destination, s32 first, s32 sectors);
 s32 fsFind(char *path, FsInfo *info);
 
-s32 func_00274F00(void) {
-    return (s32)D_004017A0 + 0x58;
+s32 iopGetStatus58(void) {
+    return (s32)sndIopStatus + 0x58;
 }
 
 void iopLoadModule(const char *path) {
@@ -69,7 +69,7 @@ void iopLoadModule(const char *path) {
 }
 
 s32 iopDmaDone(void) {
-    if (D_00401782 != 0 && SifDmaStat(D_00401786) >= 0) {
+    if (sndIopCmdDmaBusy != 0 && SifDmaStat(sndIopCmdDmaId) >= 0) {
         return 0;
     }
     return 1;
@@ -79,55 +79,55 @@ s32 iopCommand(s16 command, s32 a, s32 b, s32 c) {
     IopCommand *queue;
     s32 count;
 
-    if (D_00401798 != 0) {
+    if (sndIopCmdLock != 0) {
         return 0;
     }
-    if (D_00401788 >= 23) {
+    if (sndIopCmdCount >= 23) {
         return 0;
     }
-    D_00401798 = 1;
-    queue = D_004017B4;
-    count = D_00401788;
-    queue[count].sequence = D_00401784;
+    sndIopCmdLock = 1;
+    queue = sndIopCmdBufPtr;
+    count = sndIopCmdCount;
+    queue[count].sequence = sndIopCmdSeq;
     queue[count].command = command;
     queue[count].a = a;
     queue[count].b = b;
     queue[count].c = c;
     count++;
     queue[count].command = 0;
-    D_00401788 = count;
-    if (++D_00401784 == 0) {
-        D_00401784 = 1;
+    sndIopCmdCount = count;
+    if (++sndIopCmdSeq == 0) {
+        sndIopCmdSeq = 1;
     }
-    D_00401798 = 0;
+    sndIopCmdLock = 0;
     return 1;
 }
 
 s32 iopSendCommands(void) {
-    if (D_00401782 == 1 && D_004017A0->acknowledged != D_004017B0) {
+    if (sndIopCmdDmaBusy == 1 && sndIopStatus->acknowledged != sndIopCmdBatchSeq) {
         return 0;
     }
-    if (D_00401788 <= 0) {
+    if (sndIopCmdCount <= 0) {
         return 0;
     }
     FlushCache(0);
-    D_00DBD0C0.source = (u32)D_004017B4;
-    D_00DBD0C0.destination = D_004017A8;
-    D_00DBD0C0.size = 0x200;
-    D_00401782 = 0;
-    D_00DBD0C0.mode = 0;
-    if ((D_00401786 = SifSetDma(&D_00DBD0C0, 1)) != 0) {
-        D_00401788 = 0;
-        D_004017B0 = D_004017B4->sequence;
-        D_00401782 = 1;
-        D_00401783 = 0;
+    sndIopCmdDmaDesc.source = (u32)sndIopCmdBufPtr;
+    sndIopCmdDmaDesc.destination = sndIopCmdAddr;
+    sndIopCmdDmaDesc.size = 0x200;
+    sndIopCmdDmaBusy = 0;
+    sndIopCmdDmaDesc.mode = 0;
+    if ((sndIopCmdDmaId = SifSetDma(&sndIopCmdDmaDesc, 1)) != 0) {
+        sndIopCmdCount = 0;
+        sndIopCmdBatchSeq = sndIopCmdBufPtr->sequence;
+        sndIopCmdDmaBusy = 1;
+        sndIopStringCmdPending = 0;
         return 1;
     }
     return 0;
 }
 
 s32 iopStatusReady(void) {
-    if (D_00401780 != 0 && sceSifCheckStatRpc(D_00DBD080) != 0) {
+    if (sndIopStatusRecvBusy != 0 && sceSifCheckStatRpc(sndIopStatusRecvData) != 0) {
         return 0;
     }
     return 1;
@@ -136,11 +136,11 @@ s32 iopStatusReady(void) {
 s32 iopFetchStatus(void) {
     s32 result;
 
-    result = sceSifGetOtherData(D_00DBD080, D_004017A4, (void *)0x107100, D_0040179C[2], 1);
+    result = sceSifGetOtherData(sndIopStatusRecvData, sndIopStatusAddr, (void *)0x107100, sndIopHeader[2], 1);
     if (result == 0) {
-        D_00401780 = 1;
+        sndIopStatusRecvBusy = 1;
     } else {
-        D_00401780 = 0;
+        sndIopStatusRecvBusy = 0;
     }
     return result;
 }
@@ -159,17 +159,17 @@ s32 fsInit(FsEntry *tree, u8 *scratch) {
     result = iopCommand(0x100, 0, 0, 0);
     iopUpdate();
     iopDelay();
-    while (fsReadSectors(D_003F2C80, 16, 1) < 0) {
+    while (fsReadSectors(sndFsSectorBuf, 16, 1) < 0) {
     }
-    D_00401A00 = scratch;
-    pvd = D_003F2C80;
-    D_004017EC = (pvd[0xA2] << 24) + (pvd[0xA3] << 16) + (pvd[0xA4] << 8) + pvd[0xA5];
-    D_004017F0 = (pvd[0xAA] << 24) + (pvd[0xAB] << 16) + (pvd[0xAC] << 8) + pvd[0xAD];
-    while (fsReadTree(D_004017EC, D_004017F0, tree) < 0) {
+    sndFsDirBuf = scratch;
+    pvd = sndFsSectorBuf;
+    sndFsRootDirLsn = (pvd[0xA2] << 24) + (pvd[0xA3] << 16) + (pvd[0xA4] << 8) + pvd[0xA5];
+    sndFsRootDirSize = (pvd[0xAA] << 24) + (pvd[0xAB] << 16) + (pvd[0xAC] << 8) + pvd[0xAD];
+    while (fsReadTree(sndFsRootDirLsn, sndFsRootDirSize, tree) < 0) {
         iopUpdate();
         iopDelay();
     }
-    D_004017FC = tree;
-    D_00401800 = tree;
+    sndFsRootDir = tree;
+    sndFsCurDir = tree;
     return result;
 }

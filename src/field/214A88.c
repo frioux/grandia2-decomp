@@ -1,14 +1,15 @@
 #include "common.h"
+#include "slots.h"
 
-extern s32 func_00214B88(f32 *, f32);
+extern s32 ViewSphereVisible(f32 *, f32);
 extern s32 func_00214D08(f32 *, f32);
-extern s32 func_00214F70();
+extern s32 ViewRadiusVisible();
 
 s32 func_00214A88(f32 *p, f32 t) {
-    if (func_00214B88(p, t) == 0) {
-        (*(void (**)(char *, s32, s32, s32, s32))0x103E40)(STR_00245120, p[0], p[1], p[2], t);
+    if (ViewSphereVisible(p, t) == 0) {
+        (*(void (**)(char *, s32, s32, s32, s32))scePrintfSlot)(STR_00245120, p[0], p[1], p[2], t);
     } else {
-        (*(void (**)(char *, s32, s32, s32, s32))0x103E40)(STR_00245140, p[0], p[1], p[2], t);
+        (*(void (**)(char *, s32, s32, s32, s32))scePrintfSlot)(STR_00245140, p[0], p[1], p[2], t);
     }
     return 1;
 }
@@ -18,11 +19,11 @@ s32 func_00214B48(f32 *p, f32 t) {
 }
 
 s32 func_00214B68(void) {
-    return func_00214F70();
+    return ViewRadiusVisible();
 }
 
-extern void func_002148A8(f32 *, f32 *);
-extern f32 func_00214760(f32 *, f32 *);
+extern void MtxTransformFull(f32 *, f32 *);
+extern f32 VuVecDot(f32 *, f32 *);
 extern f32 D_00249400;
 extern f32 D_00249404;
 extern f32 D_00249408;
@@ -30,7 +31,7 @@ extern f32 D_0024940C;
 extern f32 D_00249410;
 extern f32 D_00249414;
 
-s32 func_00214B88(f32 *pos, f32 half) {
+s32 ViewSphereVisible(f32 *pos, f32 half) {
     f32 v[4];
     f32 corner[4];
     f32 z;
@@ -45,12 +46,12 @@ s32 func_00214B88(f32 *pos, f32 half) {
     corner[1] = 0.57735f;
     corner[2] = 0.57735f;
     corner[3] = 0.0f;
-    func_002148A8(v, v);
-    func_002148A8(corner, corner);
+    MtxTransformFull(v, v);
+    MtxTransformFull(corner, corner);
     z = v[2];
     ax = __builtin_fabsf(v[0]);
     ay = __builtin_fabsf(v[1]);
-    half *= (*(f32 (**)(f32))0x101994)(func_00214760(corner, corner));
+    half *= sqrtf(VuVecDot(corner, corner));
     if (z + half < 0.0f) {
         return 0;
     }
@@ -84,12 +85,12 @@ s32 func_00214D08(f32 *pos, f32 half) {
     corner[1] = 0.57735f;
     corner[2] = 0.57735f;
     corner[3] = 0.0f;
-    func_002148A8(v, v);
-    func_002148A8(corner, corner);
+    MtxTransformFull(v, v);
+    MtxTransformFull(corner, corner);
     z = v[2];
     ax = __builtin_fabsf(v[0]);
     ay = __builtin_fabsf(v[1]);
-    half *= (*(f32 (**)(f32))0x101994)(func_00214760(corner, corner));
+    half *= sqrtf(VuVecDot(corner, corner));
     if (z + half < 0.0f) {
         return 0;
     }

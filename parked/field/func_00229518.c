@@ -1,13 +1,14 @@
 /* score 9596 - near miss, registers or instruction order differ */
 #pragma nosched
 #include "common.h"
+#include "slots.h"
 
 extern s32 D_00239E28;
-extern void *D_0023A3D4;
-extern void *D_0023B2C0;
+extern void *gFieldWorkBuffer;
+extern void *gParticleEmitterList;
 extern f32 D_00239E14;
-extern void func_002148A8();
-extern s32 func_002220D8();
+extern void MtxTransformFull();
+extern s32 FogIsOn();
 
 void func_00229518(void) {
     u8 sp[48];
@@ -80,7 +81,7 @@ void func_00229518(void) {
     u8 *temp_v0;
     u8 *temp_v0_2;
     u8 *temp_v0_3;
-    temp_s6 = *((s32 *) (((u8 *) D_0023B2C0) + 0));
+    temp_s6 = *((s32 *) (((u8 *) gParticleEmitterList) + 0));
     temp_f25 = *((f32 *) (((u8 *) (&D_00239E28)) + 0x14));
     temp_f24 = *((f32 *) (((u8 *) (&D_00239E28)) + 0x2C));
     temp_f23 = *((f32 *) (((u8 *) (&D_00239E28)) + 4));
@@ -90,21 +91,21 @@ void func_00229518(void) {
     sp20 = 0;
     sp24 = 0;
     sp28 = 1.0f;
-    if (func_002220D8() != 0) {
-        (*((s32 (**)()) 0x10066C))();
+    if (FogIsOn() != 0) {
+        (*((s32 (**)()) njFogDisableSlot))();
     }
     var_s1 = 0;
-    (*((s32 (**)()) 0x100A64))(1);
-    (*((s32 (**)()) 0x100A64))(2);
+    (*((s32 (**)()) njTextureClampSlot))(1);
+    (*((s32 (**)()) njTextureClampSlot))(2);
     if (temp_s6 > 0) {
         do {
-            temp_s2 = (*((s32 *) (((u8 *) D_0023B2C0) + 4))) + (var_s1 * 0xC0);
+            temp_s2 = (*((s32 *) (((u8 *) gParticleEmitterList) + 4))) + (var_s1 * 0xC0);
             temp_v1 = *((u16 *) (((u8 *) temp_s2) + 4));
             if (temp_v1 & 0x10) {
                 if (temp_v1 & 4) {
-                    (*((s32 (**)()) 0x100588))(1, 0xA);
+                    (*((s32 (**)()) njColorBlendingModeSlot))(1, 0xA);
                 } else {
-                    (*((s32 (**)()) 0x100588))(1, 6);
+                    (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);
                 }
                 temp_a0 = *((u16 *) (((u8 *) temp_s2) + 0xC));
                 var_a1 = 0;
@@ -132,7 +133,7 @@ void func_00229518(void) {
                 }
                 if (var_a1 != 0) {
                     var_s3_2 = 0;
-                    (*((s32 (**)()) 0x100884))(1, var_a1);
+                    (*((s32 (**)()) njQuadTextureStartSlot))(1, var_a1);
                     if (((s16) (*((u16 *) (((u8 *) temp_s2) + 0xC)))) > 0) {
                         var_s1_2 = 0;
                         do {
@@ -147,7 +148,7 @@ void func_00229518(void) {
                                     temp_f1 = *((f32 *) (((u8 *) temp_s2) + 0x64));
                                     var_f2 = temp_f1 + (temp_f4 * ((var_f2 - temp_f1) / temp_f3));
                                 }
-                                temp_a2 = *((s32 (**)()) 0x1009FC);
+                                temp_a2 = *((s32 (**)()) njSetQuadTextureGSlot);
                                 temp_a2((*((s32 *) (((u8 *) temp_s2) + 0x70))) + (*((s8 *) (((u8 *) temp_s0_2) + 2))), (((s32) (var_f2 * 255.0f)) << 0x18) | 0xFFFFFF, temp_a2);
                                 temp_f3_2 = *((f32 *) (((u8 *) temp_s0_2) + 0x20));
                                 temp_f2 = (f32) (*((s16 *) (((u8 *) temp_s2) + 0xE)));
@@ -164,7 +165,7 @@ void func_00229518(void) {
                                 sp4 = temp_f7;
                                 sp8 = temp_f8;
                                 spC = 1.0f;
-                                func_002148A8((s32) sp, (s32) sp);
+                                MtxTransformFull((s32) sp, (s32) sp);
                                 temp_f5 = 1.0f / temp_f8;
                                 temp_f0 = (temp_f5 * temp_f23) * temp_f26;
                                 temp_f20_2 = (temp_f20 * var_f0) * temp_f0;
@@ -174,8 +175,8 @@ void func_00229518(void) {
                                 sp10 = temp_f6_2 - temp_f20_2;
                                 sp1C = temp_f7_2 + temp_f20_2;
                                 sp14 = temp_f7_2 - temp_f20_2;
-                                (*((s32 (**)()) 0x100ABC))(&sp10, temp_f5);
-                                (*((s32 (**)()) 0x100880))();
+                                (*((s32 (**)()) func_002585F8Slot))(&sp10, temp_f5);
+                                (*((s32 (**)()) njQuadTextureEndSlot))();
                                 var_v0_2 = (*((u16 *) (((u8 *) temp_s2) + 0xC))) << 0x10;
                             }
                             var_s3_2 += 1;
@@ -183,12 +184,12 @@ void func_00229518(void) {
                         }
                         while (var_s3_2 < (var_v0_2 >> 0x10));
                     }
-                    (*((s32 (**)()) 0x100880))(*((u16 *) (((u8 *) temp_s2) + 0xC)));
+                    (*((s32 (**)()) njQuadTextureEndSlot))(*((u16 *) (((u8 *) temp_s2) + 0xC)));
                     if ((*((u16 *) (((u8 *) temp_s2) + 4))) & 8) {
                         var_s3_3 = 0;
-                        (*((s32 (**)()) 0x100588))(1, 6);
-                        (*((s32 (**)()) 0x100A28))(0x31020);
-                        (*((s32 (**)()) 0x10062C))(1);
+                        (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);
+                        (*((s32 (**)()) njSetTextureNumGSlot))(0x31020);
+                        (*((s32 (**)()) njDrawTexture3DExStartSlot))(1);
                         if (((s16) (*((u16 *) (((u8 *) temp_s2) + 0xC)))) > 0) {
                             var_s1_3 = 0;
                             do {
@@ -209,17 +210,17 @@ void func_00229518(void) {
                                     temp_f3_4 = temp_f6_3 - temp_f20_3;
                                     temp_f7_3 = (*((f32 *) (((u8 *) temp_s2) + 0x3C))) + (*((f32 *) (((u8 *) temp_s2) + 0x68)));
                                     temp_f1_4 = temp_f8_2 + temp_f20_3;
-                                    *((f32 *) (((u8 *) D_0023A3D4) + 0)) = temp_f3_4;
+                                    *((f32 *) (((u8 *) gFieldWorkBuffer) + 0)) = temp_f3_4;
                                     temp_a0_2 = (((s32) (var_f2_2 * 128.0f)) << 0x18) + 0xFFFFFF;
-                                    *((f32 *) (((u8 *) D_0023A3D4) + 4)) = temp_f7_3;
-                                    *((s32 *) (((u8 *) D_0023A3D4) + 0x14)) = temp_a0_2;
+                                    *((f32 *) (((u8 *) gFieldWorkBuffer) + 4)) = temp_f7_3;
+                                    *((s32 *) (((u8 *) gFieldWorkBuffer) + 0x14)) = temp_a0_2;
                                     temp_f0_2 = temp_f6_3 + temp_f20_3;
-                                    *((f32 *) (((u8 *) D_0023A3D4) + 8)) = temp_f4_3;
-                                    *((s32 *) (((u8 *) D_0023A3D4) + 0xC)) = 0;
-                                    *((s32 *) (((u8 *) D_0023A3D4) + 0x10)) = 0;
-                                    temp_v0 = D_0023A3D4 + 0x18;
+                                    *((f32 *) (((u8 *) gFieldWorkBuffer) + 8)) = temp_f4_3;
+                                    *((s32 *) (((u8 *) gFieldWorkBuffer) + 0xC)) = 0;
+                                    *((s32 *) (((u8 *) gFieldWorkBuffer) + 0x10)) = 0;
+                                    temp_v0 = gFieldWorkBuffer + 0x18;
                                     *((s32 *) (((u8 *) temp_v0) + 0x14)) = temp_a0_2;
-                                    *((f32 *) (((u8 *) D_0023A3D4) + 0x18)) = temp_f3_4;
+                                    *((f32 *) (((u8 *) gFieldWorkBuffer) + 0x18)) = temp_f3_4;
                                     *((f32 *) (((u8 *) temp_v0) + 4)) = temp_f7_3;
                                     *((f32 *) (((u8 *) temp_v0) + 8)) = temp_f1_4;
                                     *((s32 *) (((u8 *) temp_v0) + 0xC)) = 0;
@@ -238,7 +239,7 @@ void func_00229518(void) {
                                     *((f32 *) (((u8 *) temp_v0_3) + 8)) = temp_f1_4;
                                     *((f32 *) (((u8 *) temp_v0_3) + 0xC)) = 1.0f;
                                     *((f32 *) (((u8 *) temp_v0_3) + 0x10)) = 1.0f;
-                                    (*((s32 (**)()) 0x100628))(temp_v0_3 - 0x48, 4);
+                                    (*((s32 (**)()) njDrawTexture3DExSetDataSlot))(temp_v0_3 - 0x48, 4);
                                     var_v0_3 = (*((u16 *) (((u8 *) temp_s2) + 0xC))) << 0x10;
                                 }
                                 var_s3_3 += 1;
@@ -247,7 +248,7 @@ void func_00229518(void) {
                             while (var_s3_3 < (var_v0_3 >> 0x10));
                         }
                         var_s1 = var_s4;
-                        (*((s32 (**)()) 0x100624))(*((u16 *) (((u8 *) temp_s2) + 0xC)));
+                        (*((s32 (**)()) njDrawTexture3DExEndSlot))(*((u16 *) (((u8 *) temp_s2) + 0xC)));
                     } else {
                         goto block_36;
                     }
@@ -262,10 +263,10 @@ void func_00229518(void) {
         }
         while (var_s1 < temp_s6);
     }
-    (*((s32 (**)()) 0x100588))(0, 8);
-    (*((s32 (**)()) 0x100588))(1, 6);
-    if (func_002220D8() != 0) {
-        (*((s32 (**)()) 0x100670))();
+    (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
+    (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);
+    if (FogIsOn() != 0) {
+        (*((s32 (**)()) njFogEnableSlot))();
     }
-    (*((s32 (**)()) 0x100A64))(0);
+    (*((s32 (**)()) njTextureClampSlot))(0);
 }

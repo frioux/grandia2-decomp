@@ -1,5 +1,6 @@
 #include "common.h"
 #include "battle.h"
+#include "slots.h"
 
 extern f32 D_001655E8[];
 extern f32 D_00164B60[];
@@ -30,7 +31,7 @@ typedef struct {
     f32 slantZ;
 } Shadow00121920;
 
-extern Light00121920 D_00164B50;
+extern Light00121920 btlLight;
 extern Vec3f D_0016D750;
 extern View00121920 D_001655E8_view asm("D_001655E8");
 extern Shadow00121920 D_00164E58;
@@ -47,11 +48,11 @@ void func_00121920(f32 x, f32 y, f32 z, f32 t) {
     held.x = D_001655E8_view.target.x;
     held.y = D_001655E8_view.target.y;
     held.z = D_001655E8_view.target.z;
-    (*(void (**)(Vec3f *))0x100AA4)(&given);
-    (*(void (**)(Vec3f *))0x100AA4)(&held);
-    D_0016D750.x = D_00164B50.direction.x = given.x * t + held.x * (1.0f - t);
-    D_0016D750.y = D_00164B50.direction.y = given.y * t + held.y * (1.0f - t);
-    D_0016D750.z = D_00164B50.direction.z = given.z * t + held.z * (1.0f - t);
+    njUnitVector(&given);
+    njUnitVector(&held);
+    D_0016D750.x = btlLight.direction.x = given.x * t + held.x * (1.0f - t);
+    D_0016D750.y = btlLight.direction.y = given.y * t + held.y * (1.0f - t);
+    D_0016D750.z = btlLight.direction.z = given.z * t + held.z * (1.0f - t);
     D_00164E58.slantX = -D_0016D750.x / D_0016D750.y;
     D_00164E58.slantZ = -D_0016D750.z / D_0016D750.y;
 }

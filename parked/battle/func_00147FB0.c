@@ -1,5 +1,6 @@
 /* Parked: score 300. */
 #include "common.h"
+#include "slots.h"
 
 typedef struct  {
     s32 handle;
@@ -47,8 +48,8 @@ typedef struct  {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit D_00161B18[];
-extern u32 D_00164EC8;
+extern BattleUnit btlUnits[];
+extern u32 btlUnitMask;
 
 typedef struct  {
     f32 x;
@@ -99,8 +100,8 @@ struct CameraShot {
     s32 view;
     s32 view_unit;
 };
-extern CameraShot D_001656E8;
-extern BattleCamera D_16D768;
+extern CameraShot btlCameraShot;
+extern BattleCamera btlCamera;
 
 typedef struct  {
     u8 name[0x50];
@@ -121,7 +122,7 @@ typedef struct  {
 } Screen147FB0;
 extern Screen147FB0 *D_001708FC;
 extern Item147FB0 *gItems;
-extern Results147FB0 D_00165680;
+extern Results147FB0 btlReward;
 extern u8 D_0016AB40[5][0x12];
 extern void TextRender(void *, s32, s32);
 
@@ -143,13 +144,13 @@ void func_00147FB0(void) {
         line += 0xC;
     }
     ((void (*)()) (*((s32 *) 0x10077C)))(&screen->cursor, 0);
-    ((s32 (**)(void *)) 0x101798)[0](image);
+    ((s32 (**)(void *)) memFreeSlot)[0](image);
     ((s32 (*)(u8 **)) (*((s32 *) 0x100A14)))(&screen->cursor);
-    for (i = 0; (i < 8) && (D_00165680.drops[i].unk0 != 0); i++) {
+    for (i = 0; (i < 8) && (btlReward.drops[i].unk0 != 0); i++) {
         do {
         }
         while (0);
-        TextRender(&gItems[D_00165680.drops[i].item], i, 0x112);
+        TextRender(&gItems[btlReward.drops[i].item], i, 0x112);
     }
     for (i = 0; i < 5; i++) {
         TextRender(D_0016AB40[i], i + 8, 0x112);

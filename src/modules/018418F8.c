@@ -1,26 +1,9 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00100470[];
-extern u8 D_00100488[];
-extern u8 D_00100588[];
-extern u8 D_00100598[];
-extern u8 D_001005F4[];
-extern u8 D_001005F8[];
-extern u8 D_001005FC[];
-extern u8 D_0010066C[];
-extern u8 D_00100670[];
-extern u8 D_00100880[];
-extern u8 D_00100884[];
-extern u8 D_001009F4[];
-extern u8 D_00100A14[];
-extern u8 D_00100A44[];
-extern u8 D_0010190C[];
-extern u8 D_001080E4[];
-extern u8 D_001080E8[];
-extern u8 D_00108150[];
-extern u8 D_001082E0[];
+extern u8 btlFrameCountPtr[];
 extern u8 D_01846530[];
 
 void func_018418F8(s32 a0) {
@@ -73,7 +56,7 @@ void func_018418F8(s32 a0) {
     s32 padC8;
     s32 padCC;
     v4 = M(s32, a0, 0x118);
-    (*(s32 (**)(s32))D_00100A14)(M(s32, a0, 0x24));
+    njSetTexture(M(s32, a0, 0x24));
     vC = (v4 + 0xd74);
     v8 = 0;
     for (; v8 < 4; v8 = (v8 + 1), vC = (vC + 96)) {
@@ -83,21 +66,21 @@ void func_018418F8(s32 a0) {
         M(f32, M(s32, a0, 0x20), 0x10) = M(f32, vC, 0x10);
         M(s32, M(s32, a0, 0x20), 0x18) = M(s32, vC, 0x3c);
         M(s32, M(s32, a0, 0x20), 0x14) = M(s32, vC, 0x48);
-        if (!(*(s32 (**)(s32, s32))D_001080E4)((vC + 8), a0)) {
-            (*(s32 (**)(s32, s32, f32))D_00100470)(M(s32, a0, 0x20), M(s32, vC, 0x54), M(f32, vC, 0x58));
+        if (!func_00122150((vC + 8), a0)) {
+            njCnkEasyDrawMotion(M(s32, a0, 0x20), M(s32, vC, 0x54), M(f32, vC, 0x58));
         } else {
-            (*(s32 (**)(s32, s32, f32))D_00100488)(M(s32, a0, 0x20), M(s32, vC, 0x54), M(f32, vC, 0x58));
+            njCnkEasyMultiDrawMotion(M(s32, a0, 0x20), M(s32, vC, 0x54), M(f32, vC, 0x58));
         }
     }
-    (*(s32 (**)(s32))D_001080E8)(0);
-    (*(s32 (**)(void))D_0010066C)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 10);
+    DrawViewSet(0);
+    njFogDisable();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
     if (0.0f < M(f32, v4, 0xd68)) {
-        (*(s32 (**)(s32))D_001005FC)(1);
+        njDrawPolygon3DExStart(1);
         vC = 0;
         while (vC < 10) {
-            ((struct { struct { s32 a; u8 p[12]; } e[9]; } *)&v1C)->e[vC].a = ((((u32)((M(f32, v4, 0xd68) * 4.27819e+09f) * (((*(f32 (**)(s32))D_00100A44)((((*(s32 *)(*(s32 *)D_001082E0)) & 63) * 0x200)) * 0.5f) + 0.5f))) & (-0x1000000)) + 0x7f0000);
+            ((struct { struct { s32 a; u8 p[12]; } e[9]; } *)&v1C)->e[vC].a = ((((u32)((M(f32, v4, 0xd68) * 4.27819e+09f) * ((njSin((((*(s32 *)(*(s32 *)btlFrameCountPtr)) & 63) * 0x200)) * 0.5f) + 0.5f))) & (-0x1000000)) + 0x7f0000);
             vC = (vC + 1);
         }
         v10 = v90 = M(f32, v4, 0xd7c);
@@ -105,27 +88,27 @@ void func_018418F8(s32 a0) {
         v18 = v98 = M(f32, v4, 0xd84);
         vC = 1;
         while (vC < 4) {
-            v8 = ((s32)((((double)(*(f32 (**)(f32, f32))D_0010190C)((((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a - M(f32, v4, 0xd7c)), (((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a - M(f32, v4, 0xd84)))) * 65536.0) / 6.283184));
+            v8 = ((s32)((((double)atan2f((((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a - M(f32, v4, 0xd7c)), (((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a - M(f32, v4, 0xd84)))) * 65536.0) / 6.283184));
             v20 = vA0 = ((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a;
             v24 = vA4 = ((struct { u8 pad[0xd80]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a;
             v28 = vA8 = ((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a;
-            v30 = (v10 + ((*(f32 (**)(s32))D_00100A44)((v8 + 0x4000)) * 2.0f));
-            v50 = (v10 + ((*(f32 (**)(s32))D_00100A44)(v8) * 2.8368795f));
-            v70 = (v10 + ((*(f32 (**)(s32))D_00100A44)((v8 - 0x4000)) * 2.0f));
-            v38 = (v18 + ((*(f32 (**)(s32))D_00100598)((v8 + 0x4000)) * 2.0f));
-            v58 = (v18 + ((*(f32 (**)(s32))D_00100598)(v8) * 2.8368795f));
-            v78 = (v18 + ((*(f32 (**)(s32))D_00100598)((v8 - 0x4000)) * 2.0f));
+            v30 = (v10 + (njSin((v8 + 0x4000)) * 2.0f));
+            v50 = (v10 + (njSin(v8) * 2.8368795f));
+            v70 = (v10 + (njSin((v8 - 0x4000)) * 2.0f));
+            v38 = (v18 + (njCos((v8 + 0x4000)) * 2.0f));
+            v58 = (v18 + (njCos(v8) * 2.8368795f));
+            v78 = (v18 + (njCos((v8 - 0x4000)) * 2.0f));
             v34 = v74 = (v14 + 1.4184397f);
             v54 = (v14 + 2.8368795f);
-            v40 = (v20 + ((*(f32 (**)(s32))D_00100A44)((v8 + 0x4000)) * 2.0f));
-            v60 = (v20 + ((*(f32 (**)(s32))D_00100A44)(v8) * 2.8368795f));
-            v80 = (v20 + ((*(f32 (**)(s32))D_00100A44)((v8 - 0x4000)) * 2.0f));
-            v48 = (v28 + ((*(f32 (**)(s32))D_00100598)((v8 + 0x4000)) * 2.0f));
-            v68 = (v28 + ((*(f32 (**)(s32))D_00100598)(v8) * 2.8368795f));
-            v88 = (v28 + ((*(f32 (**)(s32))D_00100598)((v8 - 0x4000)) * 2.0f));
+            v40 = (v20 + (njSin((v8 + 0x4000)) * 2.0f));
+            v60 = (v20 + (njSin(v8) * 2.8368795f));
+            v80 = (v20 + (njSin((v8 - 0x4000)) * 2.0f));
+            v48 = (v28 + (njCos((v8 + 0x4000)) * 2.0f));
+            v68 = (v28 + (njCos(v8) * 2.8368795f));
+            v88 = (v28 + (njCos((v8 - 0x4000)) * 2.0f));
             v44 = v84 = (v24 + 1.4184397f);
             v64 = (v24 + 2.8368795f);
-            (*(s32 (**)(s32, s32))D_001005F8)(((u8 *)&v10), 10);
+            njDrawPolygon3DExSetData(((u8 *)&v10), 10);
             vC = (vC + 1);
         }
         vC = 1;
@@ -134,36 +117,36 @@ void func_018418F8(s32 a0) {
             v14 = v94 = ((struct { u8 pad[0xd80]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a;
             v18 = v58 = v98 = ((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a;
             if (vC == 1) {
-                v8 = ((s32)((((double)(*(f32 (**)(f32, f32))D_0010190C)((M(f32, v4, 0xe9c) - ((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a), (M(f32, v4, 0xea4) - ((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a))) * 65536.0) / 6.283184));
+                v8 = ((s32)((((double)atan2f((M(f32, v4, 0xe9c) - ((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a), (M(f32, v4, 0xea4) - ((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a))) * 65536.0) / 6.283184));
                 v20 = v60 = vA0 = M(f32, v4, 0xe9c);
                 v24 = vA4 = M(f32, v4, 0xea0);
                 v28 = v68 = vA8 = M(f32, v4, 0xea4);
             } else {
-                v8 = ((s32)((((double)(*(f32 (**)(f32, f32))D_0010190C)((((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[(vC - 1)].a - ((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a), (((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[(vC - 1)].a - ((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a))) * 65536.0) / 6.283184));
+                v8 = ((s32)((((double)atan2f((((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[(vC - 1)].a - ((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a), (((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[(vC - 1)].a - ((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[vC].a))) * 65536.0) / 6.283184));
                 v20 = v60 = vA0 = ((struct { u8 pad[0xd7c]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[(vC - 1)].a;
                 v24 = vA4 = ((struct { u8 pad[0xd80]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[(vC - 1)].a;
                 v28 = v68 = vA8 = ((struct { u8 pad[0xd84]; struct { f32 a; u8 p[92]; } e[1]; } *)v4)->e[(vC - 1)].a;
             }
-            v30 = (v10 + ((*(f32 (**)(s32))D_00100A44)((v8 + 0x4000)) * 2.0f));
-            v70 = (v10 + ((*(f32 (**)(s32))D_00100A44)((v8 - 0x4000)) * 2.0f));
-            v38 = (v18 + ((*(f32 (**)(s32))D_00100598)((v8 + 0x4000)) * 2.0f));
-            v78 = (v18 + ((*(f32 (**)(s32))D_00100598)((v8 - 0x4000)) * 2.0f));
+            v30 = (v10 + (njSin((v8 + 0x4000)) * 2.0f));
+            v70 = (v10 + (njSin((v8 - 0x4000)) * 2.0f));
+            v38 = (v18 + (njCos((v8 + 0x4000)) * 2.0f));
+            v78 = (v18 + (njCos((v8 - 0x4000)) * 2.0f));
             v34 = v74 = (v14 + 2.0f);
             v54 = (v14 + 4.0f);
-            v40 = (v20 + ((*(f32 (**)(s32))D_00100A44)((v8 + 0x4000)) * 2.0f));
-            v80 = (v20 + ((*(f32 (**)(s32))D_00100A44)((v8 - 0x4000)) * 2.0f));
-            v48 = (v28 + ((*(f32 (**)(s32))D_00100598)((v8 + 0x4000)) * 2.0f));
-            v88 = (v28 + ((*(f32 (**)(s32))D_00100598)((v8 - 0x4000)) * 2.0f));
+            v40 = (v20 + (njSin((v8 + 0x4000)) * 2.0f));
+            v80 = (v20 + (njSin((v8 - 0x4000)) * 2.0f));
+            v48 = (v28 + (njCos((v8 + 0x4000)) * 2.0f));
+            v88 = (v28 + (njCos((v8 - 0x4000)) * 2.0f));
             v44 = v84 = (v24 + 2.0f);
             v64 = (v24 + 4.0f);
-            (*(s32 (**)(s32, s32))D_001005F8)(((u8 *)&v10), 10);
+            njDrawPolygon3DExSetData(((u8 *)&v10), 10);
             vC = (vC + 1);
         }
-        (*(s32 (**)(void))D_001005F4)();
+        njDrawPolygon3DExEnd();
     }
-    (*(s32 (**)(s32))D_00100A14)((v4 + 4));
-    (*(s32 (**)(s32))D_00100884)(1);
-    (*(s32 (**)(s32, s32))D_001009F4)(0, 0);
+    njSetTexture((v4 + 4));
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, 0);
     v8 = ((M(s32, a0, 0x118)) + 0x108);
     *(s32 *)&vB0[2] = 0;
     *(s32 *)&vB0[3] = 0;
@@ -171,11 +154,11 @@ void func_018418F8(s32 a0) {
     for (; vC < 72; vC = (vC + 1), v8 = (v8 + 44)) {
         if (*(s32 *)v8 <= 0) continue;
         vB0[0] = vB0[1] = M(f32, v8, 0x8);
-        (*(s32 (**)(s32, s32))D_001009F4)(M(s32, v8, 0xc), ((((u32)(M(f32, v8, 0x4) * 4.27819e+09f)) & (-0x1000000)) + 0xffffff));
-        (*(s32 (**)(s32, s32, f32, f32, f32, f32))D_00108150)(((u8 *)vB0), D_01846530, M(f32, v8, 0x14), M(f32, v8, 0x18), M(f32, v8, 0x1c), 0.0f);
+        njSetQuadTexture(M(s32, v8, 0xc), ((((u32)(M(f32, v8, 0x4) * 4.27819e+09f)) & (-0x1000000)) + 0xffffff));
+        func_001191E8(((u8 *)vB0), D_01846530, M(f32, v8, 0x14), M(f32, v8, 0x18), M(f32, v8, 0x1c), 0.0f);
     }
-    (*(s32 (**)(void))D_00100880)();
-    (*(s32 (**)(s32, s32))D_00100588)(0, 8);
-    (*(s32 (**)(s32, s32))D_00100588)(1, 6);
-    (*(s32 (**)(void))D_00100670)();
+    njQuadTextureEnd();
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    njFogEnable();
 }

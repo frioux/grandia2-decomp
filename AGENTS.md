@@ -175,8 +175,11 @@ piece of that:
   declared as returning `s32`, even when nothing uses the result.
 - `j other` at the end of a function is a tail call: just call `other` last.
 - `lw $v0, 0x100xxx; jalr $v0` in an overlay is a call through the main
-  executable's tables (`docs/binaries.md`); write it as
-  `(*(void (**)(void))0x100AB0)()` with the right prototype.
+  executable's tables (`docs/binaries.md`). `include/slots.h` names every slot:
+  write `njSin(x)`, or `(*(void (**)(s32))njSinSlot)(x)` where the file needs
+  another type than the header's. `include/btl_slots.h` is the same for the
+  battle modules, with the battle's own table. `tools/slots.py` converts files
+  written with the addresses; run it after `tools/rename.py`.
 - A frame larger than the code needs usually means unused locals.
 - Post-increment (`*d++ = *s++`) and indexing compile differently; try both.
 - Some files were built without the first scheduling pass: `#pragma nosched`
@@ -196,6 +199,29 @@ Put names in `config/symbol_addrs.txt` (main) or
 `config/symbol_addrs.<bin>.txt` as `name = 0xADDRESS;`, with a comment saying
 what the evidence is unless it is obvious. Name only what you have evidence
 for.
+
+Rename with `tools/rename.py <scope> <old> <new> <evidence...>` (or `-f FILE`
+with such lines) rather than by hand: it rewrites `src/`, `parked/`, `include/`
+and `docs/`, adds the symbol file's line and keeps the record in
+`config/renames.txt`. `scope` is `all` for the main executable and the tables at
+0x100000, else the overlay. `-n` shows what a file of lines
+would do, and lines that cannot apply are reported and left out. Lanes working
+in parallel propose renames and leave applying them to whoever merges. **After merging or rebasing, run `tools/rename.py`
+with no arguments**, then `tools/slots.py`: files written under the old
+names (`D_XXXXXXXX`, `func_XXXXXXXX`, slot addresses) get the new ones. A name need not carry its address:
+`tools/c_syms.py` gives the linker the address of any name in the symbol files
+that C uses and nothing defines. A parked file keeps its file name (someone may
+be matching it). A name of data carries `type:u32` in its symbol file line, or
+splat counts it as a function when it lies in a code segment.
+
+## Shared types
+
+A struct that several files use goes in a header, not in each file:
+`include/battle.h` (units, cameras, sparks), `field_occ.h` (occasion actions),
+`field_chr.h`, `field_gph.h`, `field_mappath.h`, `field_pad.h`,
+`snd_manager.h` and `sce_*.h` (Sony's library structures). Look there before
+declaring one, and keep a local variant only when a file does not match with
+the shared one.
 
 ## Modules
 

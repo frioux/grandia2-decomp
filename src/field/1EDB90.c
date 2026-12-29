@@ -1,21 +1,6 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccTrap {
-    s16 damage;
-    s16 knock;
-    s16 dir;
-    s16 size;
-    f32 depth;
-    s16 mask;
-} OccTrap;
+#include "field_occ.h"
+#include "slots.h"
 
 typedef struct TrapChr {
     u8 pad0[2];
@@ -37,18 +22,18 @@ typedef struct TrapStat {
     u8 pad68[4];
 } TrapStat;
 
-extern TrapStat *D_0023A360;
+extern TrapStat *gMembers;
 
-TrapChr *func_001CEE38(s32);
-void func_001C9288(TrapStat *, s32, s32, s32, s32);
-void func_001C8998(TrapStat *, s32, s32, s32);
-void func_001F7B78(s32, s32);
+TrapChr *PartyMemberGet(s32);
+void MemberRecalcStats(TrapStat *, s32, s32, s32, s32);
+void MemberEquip(TrapStat *, s32, s32, s32);
+void FldMoveCmdGlobalAdd22(s32, s32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
-void func_001F7988(void *, f32 *, s32, f32);
+void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 
-void func_001EDB90(OccEntry *o) {
-    OccTrap *s = (OccTrap *)((u8 *)(o) + 0x20);
+void OccTrapForward(OccEntry *o) {
+    OccTrap *s = (OccTrap *)o->params.raw;
     s32 hit[4];
     s32 i;
     TrapChr *c;
@@ -56,16 +41,16 @@ void func_001EDB90(OccEntry *o) {
     for (i = 0; i < 4; i++) {
         hit[i] = 0;
         if ((s->mask >> i) & 1) {
-            c = func_001CEE38(i);
+            c = PartyMemberGet(i);
             if (c != 0 && !(c->flags & 0x1000)) {
                 TrapStat st;
                 TrapStat *p;
                 f32 rate;
                 hit[i] = 1;
-                p = (TrapStat *)((u8 *)D_0023A360 + (c->id - 1) * 0x6C);
-                (*(void *(**)(void *, void *, s32))0x1019A0)(&st, p, 0x6C);
-                func_001C9288(&st, 0, 0, 0, 3);
-                func_001C8998(&st, -1, 0, 3);
+                p = (TrapStat *)((u8 *)gMembers + (c->id - 1) * 0x6C);
+                (*(void *(**)(void *, void *, s32))memcpySlot)(&st, p, 0x6C);
+                MemberRecalcStats(&st, 0, 0, 0, 3);
+                MemberEquip(&st, -1, 0, 3);
                 if (p->hp > 0) {
                     switch (s->damage) {
                     case 1:
@@ -101,7 +86,7 @@ void func_001EDB90(OccEntry *o) {
                         hit[i] = 2;
                     }
                 }
-                func_001F7B78(i, 0x3C);
+                FldMoveCmdGlobalAdd22(i, 0x3C);
             }
         }
     }
@@ -109,7 +94,7 @@ void func_001EDB90(OccEntry *o) {
         SndPlay(SndAlloc(0x17), 0x17);
     }
     if (s->mask & 1) {
-        c = func_001CEE38(0);
+        c = PartyMemberGet(0);
         if (c != 0 && !(c->flags & 0x1000)) {
             f32 v[3];
             f32 spd;
@@ -181,11 +166,11 @@ void func_001EDB90(OccEntry *o) {
                 ang = -0xE000;
                 break;
             }
-            x = -(*(f32 (**)(s32))0x100A44)(ang) * v[2];
-            cs = (*(f32 (**)(s32))0x100598)(ang);
+            x = -njSin(ang) * v[2];
+            cs = njCos(ang);
             v[0] = x;
             v[2] = cs * v[2];
-            ((void (*)(void *, f32 *, f32, s32))func_001F7988)(c, v, spd, k);
+            ((void (*)(void *, f32 *, f32, s32))FldObjMoveVelocityDirect)(c, v, spd, k);
         }
     }
 }

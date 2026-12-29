@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 f32 func_00185F48(f32);
 
@@ -12,8 +13,8 @@ void func_00178540(f32 *in, f32 *out) {
 
     x *= scale;
     z *= scale;
-    (*(f32 (**)(f32))0x101994)(length);
-    angle = (*(f32 (**)(f32))0x101904)(-z);
+    sqrtf(length);
+    angle = acosf(-z);
     if (angle < 0.7853981f) {
         *out++ = 0.0f;
         *out++ = y;

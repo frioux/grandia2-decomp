@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 #pragma oldas
 
 typedef struct {
@@ -52,7 +53,7 @@ typedef struct  {
     u8 pad98[0x1BC];
 } Unit0010C988;
 extern Spot0010C988 D_00166230[25];
-extern Unit0010C988 D_00161B18[];
+extern Unit0010C988 btlUnits[];
 
 void func_0010C988(Spot0010C988 *out, s32 just_one) {
     f32 best[5];
@@ -73,13 +74,13 @@ void func_0010C988(Spot0010C988 *out, s32 just_one) {
         best[i] = -50000.0f;
         for (j = 0, spot = &D_00166230[i * 5]; j < 5; j++, spot++) {
 nearest = 50000.0f;
-for (unit = D_00161B18, k = 0; k < 12; k++, unit++) 
+for (unit = btlUnits, k = 0; k < 12; k++, unit++) 
 {
                 if (unit->state >= 2) {
                     if ((unit->state == 0x80) && (unit->step == 0)) {
-                        gap = (*((f32 (**)(f32)) 0x100A4C))(((unit->toX - spot->x) * (unit->toX - spot->x)) + ((unit->toZ - spot->y) * (unit->toZ - spot->y))) - unit->radius;
+                        gap = njSqrt(((unit->toX - spot->x) * (unit->toX - spot->x)) + ((unit->toZ - spot->y) * (unit->toZ - spot->y))) - unit->radius;
                     } else {
-                        gap = (*((f32 (**)(f32)) 0x100A4C))(((unit->x - spot->x) * (unit->x - spot->x)) + ((unit->z - spot->y) * (unit->z - spot->y))) - unit->radius;
+                        gap = njSqrt(((unit->x - spot->x) * (unit->x - spot->x)) + ((unit->z - spot->y) * (unit->z - spot->y))) - unit->radius;
                     }
                     if (gap <= best[i]) {
                         nearest = gap;
@@ -117,7 +118,7 @@ for (unit = D_00161B18, k = 0; k < 12; k++, unit++)
             share = 1.0f / ((f32) open);
             for (i = 0; i < 4; i++) {
                 if (0.0f <= best[i]) {
-                    if ((((f32) (*((s32 (**)(void)) 0x101970))()) * (1.0f / 32768.0f)) < share) {
+                    if ((((f32) syRand()) * (1.0f / 32768.0f)) < share) {
                         break;
                     }
                 }

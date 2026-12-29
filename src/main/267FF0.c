@@ -4,34 +4,34 @@ typedef struct {
     s32 type;
     u8 pad[0x68];
 } E;
-extern E D_00B891F0[];
-extern s32 D_00B891EC;
-extern s32 D_00BB5758;
-extern E *D_00BB47B8[];
-extern s32 D_002E7150;
+extern E thDrawEntries[];
+extern s32 thDrawEntryCount;
+extern s32 thTransEntryCount;
+extern E *thTransEntries[];
+extern s32 njControl3DToggleBits;
 extern char D_003FDC70[];
 extern char D_003FDC98[];
 extern void scePrintf(char *, ...);
-extern E *func_00267F40(void);
+extern E *__th_drawentry_modifier(void);
 
-E *func_00267FF0(void) {
+E *__th_drawentry_trans(void) {
     E *e;
 
-    if ((D_002E7150 & 0x300000) == 0x100000) {
-        e = func_00267F40();
+    if ((njControl3DToggleBits & 0x300000) == 0x100000) {
+        e = __th_drawentry_modifier();
         e->type |= 0x80;
         return e;
     }
-    if (D_00B891EC >= 0x640) {
-        scePrintf(D_003FDC70, D_00B891EC);
-        return D_00BB47B8[0];
+    if (thDrawEntryCount >= 0x640) {
+        scePrintf(D_003FDC70, thDrawEntryCount);
+        return thTransEntries[0];
     }
-    if (D_00BB5758 >= 0x3E8) {
-        scePrintf(D_003FDC98, D_00BB5758);
-        return D_00BB47B8[0x3E7];
+    if (thTransEntryCount >= 0x3E8) {
+        scePrintf(D_003FDC98, thTransEntryCount);
+        return thTransEntries[0x3E7];
     }
-    e = &D_00B891F0[D_00B891EC++];
-    D_00BB47B8[D_00BB5758++] = e;
+    e = &thDrawEntries[thDrawEntryCount++];
+    thTransEntries[thTransEntryCount++] = e;
     e->type = 1;
     return e;
 }
@@ -59,23 +59,23 @@ typedef struct {
     s32 unk64;
     N *node;
 } P;
-extern T *D_00BB8AFC;
-extern u32 D_002E6BD8;
-extern s16 D_002E6C20, D_002E6C24;
+extern T *thCurrentModelCache;
+extern u32 njControl3DFlags;
+extern s16 njConstantAttrAnd, njConstantAttrOr;
 extern s32 D_002E7650;
-extern s32 D_008459C8;
-extern P *func_00267E90(void);
-extern void func_00267CE0(P *, s32);
+extern s32 thCnkDrawType;
+extern P *__th_drawentry_opaque(void);
+extern void thDrawEntrySetState(P *, s32);
 
-void func_002680D8(void) {
+void thCnkStripEntries(void) {
     N *n;
 
-    for (n = D_00BB8AFC->list; n != 0; n = n->next) {
+    for (n = thCurrentModelCache->list; n != 0; n = n->next) {
         s32 attr = n->attr;
         P *p;
 
-        if (D_002E6BD8 & 0x800) {
-            attr = (s16)(attr & D_002E6C20) | D_002E6C24;
+        if (njControl3DFlags & 0x800) {
+            attr = (s16)(attr & njConstantAttrAnd) | njConstantAttrOr;
         }
         attr >>= 8;
         if (attr & 0x40) {
@@ -83,25 +83,25 @@ void func_002680D8(void) {
         }
         if (attr & 8) {
             n->flags |= 4;
-            p = (P *)func_00267FF0();
+            p = (P *)__th_drawentry_trans();
         } else {
             n->flags &= ~4;
-            p = func_00267E90();
+            p = __th_drawentry_opaque();
         }
         if (attr & 0x10) {
             n->flags |= 8;
         } else {
             n->flags &= ~8;
         }
-        if (D_008459C8 == 0x18) {
+        if (thCnkDrawType == 0x18) {
             if (D_002E7650 != 0) {
                 n->flags |= 8;
             } else {
                 n->flags &= ~8;
             }
         }
-        func_00267CE0(p, ((s32)n->flags >> 2) & 1);
-        if ((((H *)D_00BB8AFC)->flags & 0x200) && (n->flags & 4)) {
+        thDrawEntrySetState(p, ((s32)n->flags >> 2) & 1);
+        if ((((H *)thCurrentModelCache)->flags & 0x200) && (n->flags & 4)) {
             p->flags |= 0x100;
         }
         p->node = n;

@@ -1,12 +1,11 @@
 #include "common.h"
+#include "btl_slots.h"
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_00101970[];
-extern u8 D_001081A8[];
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 extern u8 D_00108360[];
-extern u8 D_00108368[];
+extern u8 btlPhasePtr[];
 
 void func_018D0960(s32 a0) {
     s32 v4;
@@ -16,15 +15,15 @@ void func_018D0960(s32 a0) {
     s32 v14;
     f32 v18;
     v8 = M(s32, a0, 0x11c);
-    switch (*(s32 *)(*(s32 *)D_00108368)) {
+    switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
-        if (M(s32, ((*(s32 *)D_001082F8) + 0x950), 0x214) < -3) {
+        if (M(s32, ((*(s32 *)btlUnitsPtr) + 0x950), 0x214) < -3) {
             M(s32, a0, 0x7c) = 2;
         } else {
             v10 = 0;
             vC = 7;
             while (vC < 12) {
-                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[vC]), 0x48) >= 64) {
+                if (M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x48) >= 64) {
                     v10 = (v10 + 1);
                 }
                 vC = (vC + 1);
@@ -41,7 +40,7 @@ void func_018D0960(s32 a0) {
         } else {
             v10 = (v4 + 1);
             vC = 0;
-            v18 = (((f32)((*(s32 (**)(void))D_00101970)())) / 32768.0f);
+            v18 = (((f32)(syRand())) / 32768.0f);
             v14 = 0;
             while (v14 < 5) {
                 vC = (vC + (*(s8 *)v10));
@@ -76,7 +75,7 @@ void func_018D0960(s32 a0) {
         case 1:
         case 2:
         case 10:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 1, M(s8, v14, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 1, M(s8, v14, 0x16));
             break;
         case 3:
         case 4:
@@ -84,7 +83,7 @@ void func_018D0960(s32 a0) {
         case 6:
         case 8:
         default:
-            M(s32, a0, 0x58) = (*(s32 (**)(s32, s32, s32))D_001081A8)(a0, 0, M(s8, v14, 0x16));
+            M(s32, a0, 0x58) = func_00159610(a0, 0, M(s8, v14, 0x16));
             break;
         }
     }

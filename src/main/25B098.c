@@ -1,7 +1,8 @@
 #include "common.h"
+#include "ninja.h"
 
 extern char D_003FCA58[];
-extern void scePrintf(char *);
+extern void scePrintf(char *, ...);
 extern char D_003FCA70[];
 extern char D_003FCA88[];
 extern char D_003FCAA0[];
@@ -70,4 +71,31 @@ void njPtclStripEnd(void) {
 
 void njPtclStripStart(void) {
     scePrintf(D_003FCB80);
+}
+
+/* a matrix copied as one block */
+typedef struct {
+    NJS_MATRIX m;
+} MatrixBlock;
+
+extern s32 njMatrixStackSize;
+extern s32 njMatrixStackDepth;
+extern char D_003FCB98[];
+
+/* push a copy of m, or of the top matrix, on the matrix stack */
+s32 njPushMatrix(f32 *m) {
+    f32 *src;
+
+    if (njMatrixStackDepth >= njMatrixStackSize) {
+        scePrintf(D_003FCB98, njMatrixStackDepth, njMatrixStackSize);
+        return 0;
+    }
+    src = m;
+    if (src == 0) {
+        src = njCurrentMatrix;
+    }
+    njCurrentMatrix += 16;
+    *(MatrixBlock *)njCurrentMatrix = *(MatrixBlock *)src;
+    njMatrixStackDepth++;
+    return 1;
 }

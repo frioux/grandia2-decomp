@@ -14,9 +14,9 @@ typedef struct {
     void *texlist;
 } FieldModel;
 
-extern void func_002093F8(void *);
+extern void MdlPoolSelect(void *);
 extern s32 func_00234278(void *);
-extern FieldModel *func_00209EE0(void *);
+extern FieldModel *VuMtxMul(void *);
 extern void func_001FFF00(FieldChunk *, FieldChunk *);
 
 s32 func_001FFDA0(void *context, s32 *list) {
@@ -25,7 +25,7 @@ s32 func_001FFDA0(void *context, s32 *list) {
     FieldModel *model;
     FieldChunk *end;
 
-    func_002093F8(context);
+    MdlPoolSelect(context);
     end = chunk + list[0];
     while (chunk < end) {
         if (chunk->tag == 0x48444443) {
@@ -35,7 +35,7 @@ s32 func_001FFDA0(void *context, s32 *list) {
             func_00234278(texlist);
             chunk++;
         } else if (chunk->tag == 0x4D434A4E) {
-            model = func_00209EE0(chunk->data);
+            model = VuMtxMul(chunk->data);
             chunk++;
             model->texlist = texlist;
             texlist = NULL;

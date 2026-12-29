@@ -1,6 +1,6 @@
 #include "field_read.h"
 
-FieldReadSlot *func_00208140(void) {
+FieldReadSlot *FieldReadSlotNew(void) {
     s32 i;
 
     for (i = 0; i < 32; i++) {

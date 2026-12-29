@@ -16,8 +16,8 @@ typedef struct {
     Slot slots[6];
 } Row;
 
-extern s32 D_002372C0[];
-extern s32 D_002373A0[];
+extern s32 gMenuState[];
+extern s32 gMenuMembers[];
 extern s32 D_0023877C;
 extern s32 D_002387CC;
 extern s32 D_002387D0;
@@ -27,63 +27,61 @@ extern s32 D_002387A0[];
 extern s32 D_002387D4;
 extern s32 D_00238828[];
 extern s32 D_002388F0;
-extern u8 D_00236DF9; /* text colour */
-extern u8 D_002397D8[];
-extern u16 D_002397EC;
-extern Member *D_0023A360;
+extern u8 gMsgTextColor; /* text colour */
+extern u8 gMenuTextTexList[];
+extern u16 gMenuPage;
+extern Member *gMembers;
 extern Row *D_0023A380;
 
-void func_0019FA00(s32 text, u8 *window, s32 line, s32 flags);
-void func_0019F878(s32 text, u8 *window, s32 line, s32 flags);
-void func_001A3EB8(void);
-void func_001A40E0(s32 start, s32 count, s32 page, s32 row);
-void func_001A4190(s32 row, s32 page);
-void func_001A4220(s32 page, s32 row);
-void func_001A4300(s32 flag);
-void func_001A5040(s32 member, s32 row);
-void func_001A3FE0(s32 id, s32 arg);
-void func_001A4BB0(s16 id, s32 index, s32 arg, s32 member);
-void func_001A4E50(s16 id, s32 index);
-void func_001A4FC8(s16 id, s32 page, s32 count, s32 member);
-void func_001A50D0(s8 arg0, u16 arg1);
-void func_001A5180(s32 member, s32 row);
+void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
+void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
+void MenuDrawHelp(void);
+void MenuDrawItemList(s32 start, s32 count, s32 page, s32 row);
+void MenuDrawItemDescription(s32 row, s32 page);
+void MenuDrawListedItemDescription(s32 page, s32 row);
+void MenuBuildItemLists(s32 flag);
+void MenuDrawEquipment(s32 member, s32 row);
+void MenuDrawItemName(s32 id, s32 arg);
+void MenuDrawSlotEntry(s16 id, s32 index, s32 arg, s32 member);
+void MenuDrawSlotSkillHelp(s16 id, s32 index);
+void MenuDrawSlotColumn(s16 id, s32 page, s32 count, s32 member);
+void MenuDrawSkillName(s8 arg0, u16 arg1);
+void MenuDrawSkills(s32 member, s32 row);
 
-void func_001AB920(void) {
-    s32 index = D_002372C0[0x1C / 4];
-    s32 member = D_002373A0[D_002372C0[0x18 / 4]];
-    Member *m = D_0023A360;
+void MenuSkillSetupText(void) {
+    s32 index = gMenuState[0x1C / 4];
+    s32 member = gMenuMembers[gMenuState[0x18 / 4]];
+    Member *m = gMembers;
     Row *row = D_0023A380;
 
     m += member;
     row += member + 1;
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0x1000:
-        func_0019FA00(D_0023877C, D_002397D8, 0, 0x100);
-        func_0019FA00(D_002387CC, D_002397D8, 1, 0x100);
-        func_001A3EB8();
+        TextDrawSjisProportional(D_0023877C, gMenuTextTexList, 0, 0x100);
+        TextDrawSjisProportional(D_002387CC, gMenuTextTexList, 1, 0x100);
+        MenuDrawHelp();
         break;
     case 0x1100:
         if (index >= 6) {
-            func_001A4FC8(m->item[5], index / 6 - 1, 3, member);
-            func_001A4E50(m->item[5], index - 6);
+            MenuDrawSlotColumn(m->item[5], index / 6 - 1, 3, member);
+            MenuDrawSlotSkillHelp(m->item[5], index - 6);
         } else {
-            func_001A5180(member, 3);
-            do {
-                func_001A50D0(row->slots[index].unk0, row->slots[index].unk2);
-            } while (0);
+            MenuDrawSkills(member, 3);
+            MenuDrawSkillName(row->slots[index].unk0, row->slots[index].unk2);
         }
-        func_0019FA00(D_00238800, D_002397D8, 1, 0x100);
-        func_001A3FE0(m->item[5], 2);
+        TextDrawSjisProportional(D_00238800, gMenuTextTexList, 1, 0x100);
+        MenuDrawItemName(m->item[5], 2);
         break;
     case 0x1110:
-        func_0019FA00(D_002387D0, D_002397D8, 1, 0x100);
-        func_001A4BB0(m->item[5], index - 6, 2, member);
-        func_001A4E50(m->item[5], index - 6);
+        TextDrawSjisProportional(D_002387D0, gMenuTextTexList, 1, 0x100);
+        MenuDrawSlotEntry(m->item[5], index - 6, 2, member);
+        MenuDrawSlotSkillHelp(m->item[5], index - 6);
         break;
     case 0x1120:
-        func_0019FA00(D_002387D0, D_002397D8, 1, 0x100);
-        func_001A4BB0(m->item[5], index - 6, 2, member);
-        func_001A4E50(m->item[5], index - 6);
+        TextDrawSjisProportional(D_002387D0, gMenuTextTexList, 1, 0x100);
+        MenuDrawSlotEntry(m->item[5], index - 6, 2, member);
+        MenuDrawSlotSkillHelp(m->item[5], index - 6);
         break;
     }
 }
@@ -91,61 +89,61 @@ void func_001AB920(void) {
 /* Draws the equipment screen that is open (0x2000 member list, 0x2100 choosing
  * what to equip, 0x2200 the change). The cursor's four values are written back
  * unchanged. */
-void func_001ABB90(void) {
-    s32 who = D_002372C0[0x30 / 4];
-    s32 slot = D_002372C0[0x34 / 4];
-    s32 row = D_002372C0[0x38 / 4];
-    s32 top = D_002372C0[0x3C / 4];
-    s32 member = D_002373A0[who];
-    Member *m = D_0023A360;
+void MenuEquipSetupText(void) {
+    s32 who = gMenuState[0x30 / 4];
+    s32 slot = gMenuState[0x34 / 4];
+    s32 row = gMenuState[0x38 / 4];
+    s32 top = gMenuState[0x3C / 4];
+    s32 member = gMenuMembers[who];
+    Member *m = gMembers;
     s32 i;
     s32 item;
 
     m += member;
-    switch (D_002397EC) {
+    switch (gMenuPage) {
     case 0x2000:
-        func_0019FA00(D_00238818[0], D_002397D8, 0, 0x40);
-        func_0019FA00(D_002387D4, D_002397D8, 6, 0x100);
-        func_001A3EB8();
-        func_001A5040(member, 0xE);
+        TextDrawSjisProportional(D_00238818[0], gMenuTextTexList, 0, 0x40);
+        TextDrawSjisProportional(D_002387D4, gMenuTextTexList, 6, 0x100);
+        MenuDrawHelp();
+        MenuDrawEquipment(member, 0xE);
         break;
     case 0x2100:
         for (i = 0; i < 4; i++) {
-            func_0019FA00(D_002387A0[i + 6], D_002397D8, i + 1, 0x40);
+            TextDrawSjisProportional(D_002387A0[i + 6], gMenuTextTexList, i + 1, 0x40);
         }
         for (i = 0; i < 6; i++) {
-            D_00236DF9 = 0xC;
-            func_0019FA00(D_00238828[i], D_002397D8, i + 8, 0x100);
+            gMsgTextColor = 0xC;
+            TextDrawSjisProportional(D_00238828[i], gMenuTextTexList, i + 8, 0x100);
         }
-        D_00236DF9 = 0xF;
-        func_0019F878(D_00238818[1], D_002397D8, 6, 0x100);
-        func_001A5040(member, 0xE);
-        func_001A4300(member + 1);
+        gMsgTextColor = 0xF;
+        TextDrawSjis(D_00238818[1], gMenuTextTexList, 6, 0x100);
+        MenuDrawEquipment(member, 0xE);
+        MenuBuildItemLists(member + 1);
         switch (slot) {
         case 0:
-            func_001A4190(m->item[0], 0);
+            MenuDrawItemDescription(m->item[0], 0);
             break;
         case 1:
-            func_001A4190(m->item[1], 0);
+            MenuDrawItemDescription(m->item[1], 0);
             break;
         case 2:
-            func_001A4190(m->item[2], 0);
+            MenuDrawItemDescription(m->item[2], 0);
             break;
         case 3:
-            func_001A4190(m->item[3], 0);
+            MenuDrawItemDescription(m->item[3], 0);
             break;
         case 4:
-            func_001A4190(m->item[4], 0);
+            MenuDrawItemDescription(m->item[4], 0);
             break;
         case 5:
-            func_001A4190(m->item[5], 0);
+            MenuDrawItemDescription(m->item[5], 0);
             break;
         }
         break;
     case 0x2200:
-        func_0019FA00(D_002388F0, D_002397D8, 5, 0x40);
+        TextDrawSjisProportional(D_002388F0, gMenuTextTexList, 5, 0x40);
         for (i = 0; i < 4; i++) {
-            func_0019FA00(D_002387A0[i + 6], D_002397D8, i + 1, 0x40);
+            TextDrawSjisProportional(D_002387A0[i + 6], gMenuTextTexList, i + 1, 0x40);
         }
         switch (slot) {
         case 0:
@@ -167,13 +165,13 @@ void func_001ABB90(void) {
             item = m->item[5];
             break;
         }
-        func_001A3FE0(item, 7);
-        func_001A40E0(0, 8, slot, 0xE);
-        func_001A4220(slot, row);
+        MenuDrawItemName(item, 7);
+        MenuDrawItemList(0, 8, slot, 0xE);
+        MenuDrawListedItemDescription(slot, row);
         break;
     }
-    D_002372C0[0x30 / 4] = who;
-    D_002372C0[0x34 / 4] = slot;
-    D_002372C0[0x38 / 4] = row;
-    D_002372C0[0x3C / 4] = top;
+    gMenuState[0x30 / 4] = who;
+    gMenuState[0x34 / 4] = slot;
+    gMenuState[0x38 / 4] = row;
+    gMenuState[0x3C / 4] = top;
 }

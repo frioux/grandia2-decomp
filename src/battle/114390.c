@@ -7,11 +7,11 @@ typedef struct  {
     u32 pressed;
     u32 unk14[8];
 } Pad00114390;
-extern volatile u32 D_00108040;
-extern Pad00114390 D_00161808[];
-extern s32 D_00164B28;
-extern s32 D_00164B2C;
-extern s32 D_00164B30;
+extern volatile u32 btlFlags;
+extern Pad00114390 btlPads[];
+extern s32 btlDebugItem;
+extern s32 btlDebugCursor;
+extern s32 btlDebugUnit;
 extern char D_00167348[];
 extern char D_00167358[];
 extern char D_00167368[];
@@ -24,7 +24,7 @@ extern void func_001145E8(void);
 extern void func_0010E350(s32, s32);
 
 void func_00114390(void) {
-    switch (((s32) D_00108040) & 0xFFFF) {
+    switch (((s32) btlFlags) & 0xFFFF) {
         case 0x1431:
             func_00115C18();
             return;
@@ -38,43 +38,43 @@ void func_00114390(void) {
             func_001145E8();
             return;
     }
-    if (D_00161808[1].pressed & 0x10) {
-        if ((--D_00164B2C) < 0) {
-            D_00164B2C = 3;
+    if (btlPads[1].pressed & 0x10) {
+        if ((--btlDebugCursor) < 0) {
+            btlDebugCursor = 3;
         }
     } else
-        if (D_00161808[1].pressed & 0x20) {
-        if ((++D_00164B2C) >= 4) {
-            D_00164B2C = 0;
+        if (btlPads[1].pressed & 0x20) {
+        if ((++btlDebugCursor) >= 4) {
+            btlDebugCursor = 0;
         }
     }
-    if (D_00161808[1].pressed & 4) {
-        switch (D_00164B2C) {
+    if (btlPads[1].pressed & 4) {
+        switch (btlDebugCursor) {
             case 0:
-                D_00164B28 = 0;
-                D_00164B30 = 0;
-                D_00108040 |= 0x1431;
-                D_00164B2C = 0;
+                btlDebugItem = 0;
+                btlDebugUnit = 0;
+                btlFlags |= 0x1431;
+                btlDebugCursor = 0;
                 break;
             case 1:
-                D_00164B28 = 0;
-                D_00164B30 = 0;
-                D_00108040 |= 0x1432;
-                D_00164B2C = 0;
+                btlDebugItem = 0;
+                btlDebugUnit = 0;
+                btlFlags |= 0x1432;
+                btlDebugCursor = 0;
                 break;
             case 2:
-                D_00164B28 = 0;
-                D_00164B30 = 0;
-                D_00108040 |= 0x1433;
-                D_00164B2C = 0;
+                btlDebugItem = 0;
+                btlDebugUnit = 0;
+                btlFlags |= 0x1433;
+                btlDebugCursor = 0;
                 break;
             case 3:
-                D_00108040 |= 0x1434;
+                btlFlags |= 0x1434;
                 break;
         }
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_00167348);
-    func_0010E350(1, D_00164B2C + 9);
+    func_0010E350(1, btlDebugCursor + 9);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_00167358);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_00167368);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_00167378);

@@ -2,7 +2,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_001082F8[];
+extern u8 btlUnitsPtr[];
 
 void func_019D7D68(s32 a0) {
     s32 v4;
@@ -15,7 +15,7 @@ void func_019D7D68(s32 a0) {
     vC = 0;
     for (; vC < 4; vC = (vC + 1), v8 = (v8 + 12)) {
         if (*(s32 *)v8 <= 0) continue;
-        v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)D_001082F8))[*(s32 *)v8]);
+        v10 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[*(s32 *)v8]);
         if (M(f32, v10, 0x84) < 0.0f) {
             if (M(f32, v8, 0x4) < 1.0f) {
                 M(f32, v8, 0x4) = (M(f32, v8, 0x4) + 0.03125f);

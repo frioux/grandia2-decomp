@@ -1,53 +1,53 @@
 #include "common.h"
 
-extern void func_00263FF8();
-extern void func_00265658();
-extern void func_002656E0();
-extern void func_00265870();
-extern void func_002658A0(s32 *, s32);
-extern void func_002658E8(s32 *, s32, s32 *, s32);
-extern void func_00265B30(s32 *, s32);
-extern void func_00269B50();
-extern void func_0026A358();
-extern void func_0026A400();
-extern void func_00270B40();
-extern void func_00272118();
-extern s32 D_002E7178;
-extern s32 D_002E750C;
-extern s32 (*D_002E7514)();
-extern s32 D_002E7728;
+extern void thDrawFrameStart();
+extern void thOpaqueEntriesDraw();
+extern void thModifierEntriesDraw();
+extern void thTransEntriesSort();
+extern void thPolygonEntriesDraw(s32 *, s32);
+extern void thTransDraw(s32 *, s32, s32 *, s32);
+extern void thPolygonEntriesSort(s32 *, s32);
+extern void thDrawListsReset();
+extern void thModelCacheUpdate();
+extern void thDrawFade();
+extern void gsMemUpdate();
+extern void thTexResetBound();
+extern s32 njFadeEnabled;
+extern s32 thPolygonSortEnabled;
+extern s32 (*thDrawFrameCallback)();
+extern s32 thPolygonEntrySeq;
 extern s32 D_844E90;
 extern s32 D_844F58;
 extern s32 D_8458B8;
-extern s32 D_BB47B8;
-extern s32 D_00845980;
-extern s32 D_00845984;
-extern s32 D_00BB5758;
-extern s32 D_00845988;
+extern s32 thTransEntries;
+extern s32 thOpaquePolygonCount;
+extern s32 thTransPolygonCount;
+extern s32 thTransEntryCount;
+extern s32 thFrontPolygonCount;
 
-void func_0026A638(void) {
+void thDrawFrame(void) {
     s32 temp_a1;
-    func_00263FF8();
-    func_00265658();
-    temp_a1 = D_00845980;
+    thDrawFrameStart();
+    thOpaqueEntriesDraw();
+    temp_a1 = thOpaquePolygonCount;
     if (temp_a1 != 0) {
-        func_002658A0(&D_844E90, temp_a1);
+        thPolygonEntriesDraw(&D_844E90, temp_a1);
     }
-    func_002656E0();
-    func_00265870();
-    func_00265B30(&D_844F58, D_00845984);
-    func_002658E8(&D_BB47B8, D_00BB5758, &D_844F58, D_00845984);
-    func_002658A0(&D_8458B8, D_00845988);
-    if (D_002E7178 != 0) {
-        func_0026A400();
+    thModifierEntriesDraw();
+    thTransEntriesSort();
+    thPolygonEntriesSort(&D_844F58, thTransPolygonCount);
+    thTransDraw(&thTransEntries, thTransEntryCount, &D_844F58, thTransPolygonCount);
+    thPolygonEntriesDraw(&D_8458B8, thFrontPolygonCount);
+    if (njFadeEnabled != 0) {
+        thDrawFade();
     }
-    D_002E750C = 1;
-    D_002E7728 = 0;
-    func_00270B40();
-    func_00272118();
-    if (D_002E7514 != 0) {
-        D_002E7514();
+    thPolygonSortEnabled = 1;
+    thPolygonEntrySeq = 0;
+    gsMemUpdate();
+    thTexResetBound();
+    if (thDrawFrameCallback != 0) {
+        thDrawFrameCallback();
     }
-    func_0026A358();
-    func_00269B50();
+    thModelCacheUpdate();
+    thDrawListsReset();
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_gph.h"
 #pragma cc 991111-01
 
 typedef struct GphPart {
@@ -35,14 +36,13 @@ typedef struct GphModel {
     f32 blend;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
-struct GphModel *func_0020DD80(s32);
-f32 func_001F2040(s32, f32);
-void func_001F10E8(u8 *);
-f32 func_001F23B0(f32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
+struct GphModel *FldObjGet(s32);
+f32 OccEase(s32, f32);
+void OccPartCollapseForward(u8 *);
+f32 OccRandSpread(f32);
 
 typedef f32 FVECTOR[3];
-typedef s32 IVECTOR[3];
 typedef f32 FMATRIX[4][4] __attribute__((aligned(16)));
 
 typedef struct OccPartCollapse {
@@ -59,8 +59,8 @@ typedef struct OccPartCollapse {
     s16 pos[12][3];
 } OccPartCollapse;
 
-void func_001E6EB8(GphPart *, f32 *);
-void func_001F10E8(u8 *arg0) {
+void ChrObjSetPositionOccOp(GphPart *, f32 *);
+void OccPartCollapseForward(u8 *arg0) {
     OccPartCollapse *a = (( OccPartCollapse *)((u8 *)(arg0) + 0x20));
     f32 v[3];
     GphModel *m;
@@ -71,7 +71,7 @@ void func_001F10E8(u8 *arg0) {
     f32 f;
     GphPart *o;
 
-    m = func_0020DD80(a->id);
+    m = FldObjGet(a->id);
     if (a->expand == 0) {
         st = ++a->frame >= a->time;
     } else {
@@ -84,7 +84,7 @@ void func_001F10E8(u8 *arg0) {
     for (i = a->first; i <= a->last; i++, j++) {
         switch (st) {
         case 0:
-            f = 1.0f - func_001F2040(a->ease, (f32)a->frame / (f32)a->time);
+            f = 1.0f - OccEase(a->ease, (f32)a->frame / (f32)a->time);
             v[0] = a->pos[j][0] * f;
             v[1] = a->pos[j][1] * f;
             v[2] = a->pos[j][2] * f;
@@ -102,9 +102,9 @@ void func_001F10E8(u8 *arg0) {
         }
         for (k = 0; k < 3; k++) {
             if (a->jitter[k] != 0) {
-                v[k] += func_001F23B0(a->jitter[k]);
+                v[k] += OccRandSpread(a->jitter[k]);
             }
         }
-        func_001E6EB8(func_00216C98(m, i), v);
+        ChrObjSetPositionOccOp(ChrModelFindPart(m, i), v);
     }
 }

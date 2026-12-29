@@ -1,4 +1,5 @@
 #include "common.h"
+#include "slots.h"
 
 typedef struct Model {
     u8 pad0[8];
@@ -25,10 +26,10 @@ extern f32 D_00246DF8[4];
 extern f32 D_00246E08[4];
 extern f32 D_00246E18[4];
 
-void func_00214448(f32 *);
-void func_002144A8(s32, s32, s32);
-void func_002148A8(f32 *, f32 *);
-f32 func_00214870(f32);
+void MtxSetTranslationVec(f32 *);
+void MtxRotateXYZ(s32, s32, s32);
+void MtxTransformFull(f32 *, f32 *);
+f32 InvSqrt(f32);
 
 #define GET(p, v, x, y, z) \
     p = (v);               \
@@ -48,7 +49,7 @@ static inline f32 *put(f32 *p, f32 x, f32 y, f32 z) {
 
 /* Stops a body moving by a velocity at one box; 1 when it now stands on it and
  * 2 when it slides along a side. */
-s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
+s32 MapHtaHitBox(f32 *at, f32 *move, Area *o, f32 h) {
     f32 bn[4];
     f32 bp[4];
     f32 *p;
@@ -69,13 +70,13 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
 
     GET(p, move, bx, by, bz);
     flags = o->flags;
-    if ((*(f32 (**)(f32))0x101994)(bx * bx + by * by + bz * bz) < 1.0f) {
+    if (sqrtf(bx * bx + by * by + bz * bz) < 1.0f) {
         move[2] = 0;
         move[0] = 0;
         move[1] = 0;
         return 0;
     }
-    (*(void (**)(void))0x10087C)();
+    (*(void (**)(void))njPushMatrixExSlot)();
     cx = cy = cz = 0;
     m = o->parent;
     if (m != 0) {
@@ -110,12 +111,12 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
             p = put(D_00246E18, cx, cy, cz);
             p = put(D_00246DF8, nx, ny, nz);
             p[2] = 0;
-            (*(void (**)(s32))0x100A98)(0);
-            func_00214448(D_00246E18);
-            func_002144A8(o->turn[0], o->turn[1], o->turn[2]);
-            func_002148A8(D_00246DF8, D_00246DF8);
+            njUnitMatrix(0);
+            MtxSetTranslationVec(D_00246E18);
+            MtxRotateXYZ(o->turn[0], o->turn[1], o->turn[2]);
+            MtxTransformFull(D_00246DF8, D_00246DF8);
             GET(p, D_00246DF8, nx, ny, nz);
-            func_002148A8(D_00246E08, D_00246DF8);
+            MtxTransformFull(D_00246E08, D_00246DF8);
             GET(p, D_00246DF8, px, py, pz);
         } else {
             px = bx + cx;
@@ -180,7 +181,7 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
             bp[2] = pz;
         }
     }
-    (*(void (**)(void))0x10080C)();
+    njPopMatrixEx();
     if (hit == 0) {
         return 0;
     }
@@ -221,7 +222,7 @@ s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
         p = put(move, r0x, r0y, r0z);
         return 2;
     }
-    s = func_00214870(y);
+    s = InvSqrt(y);
     ex *= s;
     ey *= s;
     ez *= s;

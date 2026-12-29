@@ -1,28 +1,29 @@
 #include "common.h"
 #include "field_debug.h"
+#include "slots.h"
+#include "field_pad.h"
 
 extern s8 D_00236B7C;
-extern void *D_00239834;
 
 void DebugWindowPage(void) {
     s32 *temp_new;
-    (*((s32 (**)()) 0x10081C))(0xFFC00000, temp_new);
-    (*((s32 (**)(s32, s32 *)) 0x100810))(0x20002, STR_0023DF40);
-    temp_new = (s32 *) (((u8 *) D_00239834) + 8);
+    (*((s32 (**)()) njPrintColorSlot))(0xFFC00000, temp_new);
+    (*((s32 (**)(s32, s32 *)) njPrintSlot))(0x20002, STR_0023DF40);
+    temp_new = (s32 *) (((u8 *) gFieldPad) + 8);
     if ((*temp_new) & 0x200) {
-        if ((*((s32 *) (((u8 *) D_00239834) + 0x10))) & 0x40) {
+        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x40) {
             D_00236B7C = 0;
         }
-        if ((*((s32 *) (((u8 *) D_00239834) + 0x10))) & 0x80) {
+        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x80) {
             D_00236B7C = 1;
         }
     }
     if (D_00236B7C != 0) {
-        (*((s32 (**)(s32, s32 *)) 0x100818))(0x140002, STR_0023DF58);
+        (*((s32 (**)(s32, s32 *)) njPrintCSlot))(0x140002, STR_0023DF58);
     } else {
-        (*((s32 (**)()) 0x100818))(0x140002, STR_0023DF70);
+        (*((s32 (**)()) njPrintCSlot))(0x140002, STR_0023DF70);
     }
-    (*((s32 (**)()) 0x10081C))(0xFFC0C0C0);
+    (*((s32 (**)()) njPrintColorSlot))(0xFFC0C0C0);
 }
 
 typedef struct {
@@ -47,8 +48,8 @@ typedef struct {
     s32 column;
 } Cursor;
 
-extern SaveTotals *D_0023A358;
-extern Cursor D_00246608;
+extern SaveTotals *gSaveData;
+extern Cursor gDebugCursor;
 
 /* 10 to the power of n: the step for the digit under the cursor. */
 static inline s32 Pow10(s32 n) {
@@ -59,41 +60,41 @@ static inline s32 Pow10(s32 n) {
     return p;
 }
 
-void func_00186738(void) {
+void DebugSaveTotalsInput(void) {
     DigitCounts counts = {STR_0023DF88};
     SaveTotals *save;
     s32 step;
     s32 n;
     s32 temp;
-    save = D_0023A358;
+    save = gSaveData;
     if (!(gFieldPad->held & 0x200)) {
         if (gFieldPad->pressed & 0x400) {
-            D_00246608.row--;
+            gDebugCursor.row--;
         }
-        if (D_00246608.row < 0) {
-            D_00246608.row = 8;
+        if (gDebugCursor.row < 0) {
+            gDebugCursor.row = 8;
         }
-        if (D_00246608.row > 8) {
-            D_00246608.row = 0;
+        if (gDebugCursor.row > 8) {
+            gDebugCursor.row = 0;
         }
         if (gFieldPad->pressed & 0x80) {
-            D_00246608.column++;
+            gDebugCursor.column++;
         }
         if (gFieldPad->pressed & 0x40) {
-            D_00246608.column--;
+            gDebugCursor.column--;
         }
-        if (D_00246608.column < 0) {
-            D_00246608.column = 0;
+        if (gDebugCursor.column < 0) {
+            gDebugCursor.column = 0;
         }
-        if (D_00246608.column >= counts.digits[D_00246608.row]) {
-            D_00246608.column = counts.digits[D_00246608.row] - 1;
+        if (gDebugCursor.column >= counts.digits[gDebugCursor.row]) {
+            gDebugCursor.column = counts.digits[gDebugCursor.row] - 1;
         }
-        temp = D_00246608.column + 1;
-        n = counts.digits[D_00246608.row] - temp;
+        temp = gDebugCursor.column + 1;
+        n = counts.digits[gDebugCursor.row] - temp;
         step = Pow10(n);
 
         if (gFieldPad->pressed & 0x20) {
-            switch (D_00246608.row) {
+            switch (gDebugCursor.row) {
                 case 0:
                     save->unk4 -= step;
                     break;
@@ -149,7 +150,7 @@ void func_00186738(void) {
             }
         }
         if (gFieldPad->pressed & 0x10) {
-            switch (D_00246608.row) {
+            switch (gDebugCursor.row) {
                 case 0:
                     save->unk4 += step;
                     break;
