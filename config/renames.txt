@@ -8569,3 +8569,23 @@ field D_002471F0 gFieldHeapFreeAfterBattle syMallocStat after the battle
 field D_002471F4 gFieldHeapLargestAfterBattle its second value
 field D_002471F8 gFieldBattleFadeFrames counts down from 30 while the battle sound fades
 field D_002471FC gFieldBattleStartSound the SndAlloc handle of the battle's starting sound
+field D_00249A18 __thenan_df named by the lane
+field D_00249A30 __thenan_sf named by the lane
+field func_00234A48 __pack_d same shape as the donor tree's libgcc function of this name
+field func_00234B78 __unpack_d same shape as the donor tree's libgcc function of this name
+field func_00235328 __fpcmp_parts_d same shape as the donor tree's libgcc function of this name
+field func_00235740 __pack_f same shape as the donor tree's libgcc function of this name
+field func_00235850 __unpack_f same shape as the donor tree's libgcc function of this name
+field func_00235F30 __fpcmp_parts_f same shape as the donor tree's libgcc function of this name
+field func_002356B8 __make_dp libgcc routine built from src/lib, as named in the small programs
+field func_002362B0 __make_fp libgcc routine built from src/lib, as named in the small programs
+field FieldIniCurrency1Get FieldIniSkillPointsGet FieldIni's two-letter key whose value the new game puts in SaveStatus.skillPoints (1BD1D0.c)
+field FieldIniCurrency2Get FieldIniMagicPointsGet as FieldIniSkillPointsGet, SaveStatus.magicPoints
+field D_002396E8 gFieldIniSkillPoints what FieldIniSkillPointsGet returns
+field D_002396EC gFieldIniMagicPoints what FieldIniMagicPointsGet returns
+field D_00238738 gMenuCardRowText the card list's messages for a row without a save, an array of its own after gMenuCardText (SaveRowTextDraw)
+field D_002395BC gSaveNewImage where SaveFileWriteStart builds the save to be written
+field D_002395C0 gSaveVisual the picture SaveFileWriteStart puts in a card file's header
+field gCamTurnPressureR gCamTurnTriggerL how hard the left shoulder button was last pressed: Ninja's peripheral has r at 0x18 and l at 0x1A, and this is compared with 0x1A
+field gCamTurnPressureL gCamTurnTriggerR as gCamTurnTriggerL, compared with 0x18
+field D_00247390 gFieldPadState FieldPadRead's copy of the controller, with the repeats added
