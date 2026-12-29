@@ -37,7 +37,6 @@ segments:
     subsegments:
       - [0x000000, asm, 108000]
       - [0x000450, c, btl_main]
-      - [0x001038, c, 109038]
       - [0x001770, c, btl_setup]
       - [0x002E68, c, btl_util]
       - [0x003AF0, c, btl_number]
