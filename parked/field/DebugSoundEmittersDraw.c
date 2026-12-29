@@ -1,4 +1,4 @@
-/* PARKED at score 65. In the last loop the read of y shares a pointer (loop.c's
+/* PARKED at score 45, registers only. In the last loop the read of y shares a pointer (loop.c's
  * combined givs) with the colour, on the disc with the write of y; v0 and v1 are
  * exchanged with that. The first loop's `*q++` walk is what gives its two pointers. */
 #include "common.h"
