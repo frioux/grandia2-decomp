@@ -149,11 +149,13 @@ typedef struct {
     s32 unk4;
 } SndStatus;
 
-/* The sound driver, through the main executable's table at 0x102200. */
-#define sdPrepare (*(s32 (**)(void *))0x102220)
-#define sdGetStatus (*(s32 (**)(s32, SdStatus *))0x10222C)
-#define sdPlay ((s32 (*)(void *))*(s32 *)0x102238) /* read as a word: after the request's stores */
-#define sdStop (*(void (**)(s32))0x102240)
+/* The sound driver, through the main executable's table at 0x102200. The tables
+ * are words, not function pointers: read as such, an entry is loaded after the
+ * words of the request before the call are stored. */
+#define sdPrepare ((s32 (*)(void *))*(s32 *)0x102220)
+#define sdGetStatus ((s32 (*)(s32, SdStatus *))*(s32 *)0x10222C)
+#define sdPlay ((s32 (*)(void *))*(s32 *)0x102238)
+#define sdStop ((void (*)(s32))*(s32 *)0x102240)
 
 /* A bank of sound effects in memory, for the driver to copy. */
 typedef struct {
@@ -178,9 +180,9 @@ static inline void SndSendBank(s16 *bank) {
 }
 
 /* The C library, through the table at 0x101900. */
-#define sysSprintf (*(s32 (**)(char *, char *, ...))0x101998)
-#define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)
-#define sysMemcpy (*(void *(**)(void *, void *, s32))0x1019A0)
+#define sysSprintf ((s32 (*)(char *, char *, ...))*(s32 *)0x101998)
+#define sysMemset ((void *(*)(void *, s32, s32))*(s32 *)0x10199C)
+#define sysMemcpy ((void *(*)(void *, void *, s32))*(s32 *)0x1019A0)
 
 /* The game's controller state: buttons newly pressed this frame at +0x10. */
 typedef struct {
