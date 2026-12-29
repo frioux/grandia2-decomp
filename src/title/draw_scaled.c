@@ -5,11 +5,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
-
-/* njDrawScroll's argument as words; only the coordinates are touched */
-typedef struct {
-    f32 v[29];
-} ScrollWords;
+#include "title_menu.h"
 
 /* D_0018CFB0 is &titleScreenScale[0].x */
 typedef struct {
@@ -26,30 +22,30 @@ extern ScaleFactors D_0018CFB0[];
 /* matching quirk: two functions match only with the table read as constant */
 extern const ScreenScale kScale[] asm("titleScreenScale");
 
-void DrawScrollScaled(ScrollWords *src) {
-    ScrollWords prim = *src;
-    prim.v[11] *= titleScreenScale[titleScreenScaleIndex].x;
-    prim.v[13] *= titleScreenScale[titleScreenScaleIndex].x;
-    prim.v[5] *= titleScreenScale[titleScreenScaleIndex].x;
-    prim.v[16] *= titleScreenScale[titleScreenScaleIndex].x;
-    prim.v[12] *= titleScreenScale[titleScreenScaleIndex].y;
-    prim.v[14] *= titleScreenScale[titleScreenScaleIndex].y;
-    prim.v[6] *= titleScreenScale[titleScreenScaleIndex].y;
-    prim.v[17] *= titleScreenScale[titleScreenScaleIndex].y;
-    (*(void (**)(ScrollWords *))njDrawScrollSlot)(&prim);
+void DrawScrollScaled(Scroll *src) {
+    Scroll prim = *src;
+    prim.sx *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.unk34[0] *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.x *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.cx *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.sy *= titleScreenScale[titleScreenScaleIndex].y;
+    prim.unk34[1] *= titleScreenScale[titleScreenScaleIndex].y;
+    prim.y *= titleScreenScale[titleScreenScaleIndex].y;
+    prim.cy *= titleScreenScale[titleScreenScaleIndex].y;
+    (*(void (**)(Scroll *))njDrawScrollSlot)(&prim);
 }
 
-void DrawScrollScaledSpriteY(ScrollWords *src) {
-    ScrollWords prim = *src;
-    prim.v[11] *= titleScreenScale[titleScreenScaleIndex].x;
-    prim.v[13] *= titleScreenScale[titleScreenScaleIndex].x;
-    prim.v[5] *= titleScreenScale[titleScreenScaleIndex].x;
-    prim.v[16] *= titleScreenScale[titleScreenScaleIndex].x;
-    prim.v[12] *= titleScreenScale[titleScreenScaleIndex].spriteY;
-    prim.v[14] *= titleScreenScale[titleScreenScaleIndex].spriteY;
-    prim.v[6] *= titleScreenScale[titleScreenScaleIndex].spriteY;
-    prim.v[17] *= titleScreenScale[titleScreenScaleIndex].spriteY;
-    (*(void (**)(ScrollWords *))njDrawScrollSlot)(&prim);
+void DrawScrollScaledSpriteY(Scroll *src) {
+    Scroll prim = *src;
+    prim.sx *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.unk34[0] *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.x *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.cx *= titleScreenScale[titleScreenScaleIndex].x;
+    prim.sy *= titleScreenScale[titleScreenScaleIndex].spriteY;
+    prim.unk34[1] *= titleScreenScale[titleScreenScaleIndex].spriteY;
+    prim.y *= titleScreenScale[titleScreenScaleIndex].spriteY;
+    prim.cy *= titleScreenScale[titleScreenScaleIndex].spriteY;
+    (*(void (**)(Scroll *))njDrawScrollSlot)(&prim);
 }
 
 void DrawTriangle2DScaled(NJS_POINT2COL *shape, s32 num, s32 attr) {

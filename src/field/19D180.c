@@ -69,8 +69,8 @@ void SndUpdateEmitters(void) {
             }
             request.handle = handle;
             request.sound = emitter->sound;
-            request.unk8 = 0;
-            request.unkC = 0;
+            request.lsn = 0;
+            request.sectors = 0;
             if (sdPlayStreamRequest(&request) != 0) {
                 continue;
             }

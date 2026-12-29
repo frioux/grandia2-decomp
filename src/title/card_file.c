@@ -147,7 +147,6 @@ void CardDrawRow(s32 which, s32 row) {
     CardSummary *summary = gCardFileList;
     s32 y = (row & 0xF) + 4;
     s32 kind = which & 0xF000;
-    summary = gCardFileList; /* matching quirk */
     summary += which;
     line.texture = titleCardTextTexList;
     line.page = y;

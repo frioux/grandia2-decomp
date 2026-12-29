@@ -14,18 +14,7 @@ typedef union {
     } argb;
 } NJS_COLOR;
 
-/* an entry of the table at gMenuWindowSlots */
-typedef struct {
-    s32 used;
-    s32 unk4;
-    s32 unk8;
-    f32 unkC;
-    f32 unk10;
-    s32 unk14;
-    f32 unk18;
-} TableEntry;
-
-extern s32 gMenuWindowSlots;
+extern MenuWindow gMenuWindowSlots[];   /* four */
 extern struct NJS_TEXLIST titleCardTexList;
 extern NJS_TEXANIM gMenuWindowTexAnims;
 extern void DrawTriangle2DScaled(NJS_POINT2COL *, s32, s32, f32);
@@ -33,40 +22,37 @@ extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
-/* takes a free entry of the four at gMenuWindowSlots and fills it; returns its number */
-s32 MenuTableAdd(s32 used, s32 value4, s32 value8, f32 value18) {
-    TableEntry *entry;
-    s32 i;
+/* takes a free window and returns its number; 0 also when none is free */
+s32 MenuTableAdd(s32 state, s32 width, s32 height, f32 pri) {
+    MenuWindow *window = gMenuWindowSlots;
+    s32 i = 0;
     s32 found;
 
-    i = 0;
-    entry = (TableEntry *)&gMenuWindowSlots;
-    if (gMenuWindowSlots != 0) {
-    next:
-        i += 1;
-        found = i < 4;
-        entry++;
-        if (found != 0) {
-            if (entry->used == 0) {
-                do { } while (0); /* matching quirk */
-                goto take;
+    if (window->state != 0) {
+        for (;;) {
+            i++;
+            found = i < 4;
+            window++;
+            if (!found) {
+                return 0;
             }
-            goto next;
+            if (window->state == 0) {
+                break;
+            }
         }
+    } else {
+        found = 1;
+    }
+    if (!found) {
         return 0;
     }
-    found = 1;
-take:
-    if (found == 0) {
-        return 0;
-    }
-    entry->used = used;
-    entry->unk4 = value4;
-    entry->unk8 = value8;
-    entry->unk10 = 1024.0f;
-    entry->unk14 = 0;
-    entry->unkC = 1024.0f;
-    entry->unk18 = value18;
+    window->state = state;
+    window->width = width;
+    window->height = height;
+    window->y = 1024.0f;
+    window->x = 1024.0f;
+    window->alpha = 0.0f;
+    window->pri = pri;
     return i;
 }
 

@@ -222,8 +222,8 @@ s32 SoundInit(void) {
         gdFsReqDrvReadFile(file, sectors);
         request.handle = 0;
         request.sound = -1;
-        request.unk8 = file->lsn;
-        request.unkC = sectors;
+        request.lsn = file->lsn;
+        request.sectors = sectors;
         sdPlayStreamRequest(&request);
         gdFsCloseFile(file);
         for (i = 0; i < 20; i++) {
@@ -311,8 +311,8 @@ void SoundUpdateEmitters(void) {
             }
             request.handle = handle;
             request.sound = emitter->sound;
-            request.unk8 = 0;
-            request.unkC = 0;
+            request.lsn = 0;
+            request.sectors = 0;
             if (sdPlayStreamRequest(&request) != 0) {
                 continue;
             }

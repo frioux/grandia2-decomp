@@ -58,15 +58,6 @@ void CardScreenClose(void) {
     }
 }
 
-/* what njGetTextureLoadStatus returns: any of the three errors gives up */
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} DriveStatus;
-
 void CardFreeGraphics(void) {
     CardFreeTextures();
     MenuBackgroundFree();
@@ -75,20 +66,20 @@ void CardFreeGraphics(void) {
 /* loads a texture list, trying again while the drive is merely busy */
 s32 TitleLoadTexture(struct NJS_TEXLIST *list) {
     s32 tries = 0;
-    DriveStatus *status;
+    TexLoadStatus *status;
     s32 result;
 
     (*(s32 (**)(u8 *, s32))njGarbageTextureSlot)(gTitleTexMemList, 0x80);
-    status = (*(DriveStatus *(**)(void))njGetTextureLoadStatusSlot)();
+    status = (*(TexLoadStatus *(**)(void))njGetTextureLoadStatusSlot)();
     do {
         result = (*(s32 (**)(struct NJS_TEXLIST *))njLoadTextureSlot)(list);
-        if (status->unk8 != 0) {
+        if (status->error[0] != 0) {
             return -1;
         }
-        if (status->unkC != 0) {
+        if (status->error[1] != 0) {
             return -1;
         }
-        if (status->unk10 != 0) {
+        if (status->error[2] != 0) {
             return -1;
         }
         if (result != -1) {
