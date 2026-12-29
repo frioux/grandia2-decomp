@@ -683,3 +683,8 @@ DebugDrawBorderFence = 0x0018B8E8; // the same as a wall around the height of th
 DebugDrawBorderCircle = 0x0018BA20; // a circular border as a line
 DebugDrawBorderCylinder = 0x0018BB60; // a circular border as a wall
 DebugDrawBorders = 0x0018BCE8; // the borders of the map while the border page has them on
+
+gDebugMemoryAddress = 0x00236B14; // the address the memory page shows
+gDebugMemoryDigit = 0x00245A24; // the digit of it being changed
+gDebugMemoryText = 0x00245A28; // the lines of the dump
+gDebugMemoryHeads = 0x0023DA50; // the column heads

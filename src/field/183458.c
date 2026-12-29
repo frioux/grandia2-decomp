@@ -156,3 +156,87 @@ void DebugHtaPage(void) {
         }
     }
 }
+
+extern s32 gDebugMemoryAddress; /* address shown, within the low 16 MB */
+extern s32 gDebugMemoryDigit;   /* digit being changed */
+extern char *gDebugMemoryText;
+extern char *D_0023A3D4; /* drawing work memory */
+
+const char gDebugMemoryHeads[] = STR_0023DA50;
+
+#define LINES 24
+#define LINE_SIZE 0x680
+
+/* "MEMORY": a hex and character dump, 24 lines of 8 bytes. The address is the
+ * Dreamcast's main RAM. */
+void DebugMemoryPage(void) {
+    u8 *p;
+    s32 i;
+    s32 step;
+    char *s;
+    s32 address;
+
+    gDebugMemoryText = D_0023A3D4;
+    DebugPuts(0xA0002, STR_0023DA70);
+    if (gFieldPad->held & 0x200) {
+        if (gFieldPad->pressed & 0x40) {
+            gDebugMemoryDigit -= 1;
+        }
+        if (gFieldPad->pressed & 0x80) {
+            gDebugMemoryDigit += 1;
+        }
+        if (gDebugMemoryDigit >= 5) {
+            gDebugMemoryDigit = 0;
+        }
+        if (gDebugMemoryDigit < 0) {
+            gDebugMemoryDigit = 4;
+        }
+        step = 0;
+        if (gFieldPad->pressed & 0x10) {
+            step = 1;
+        }
+        if (gFieldPad->pressed & 0x20) {
+            step = -1;
+        }
+        gDebugMemoryAddress += (0x10 << ((4 - gDebugMemoryDigit) * 4)) * step;
+    }
+    gDebugMemoryAddress &= 0xFFFFFF;
+    p = (u8 *)(gDebugMemoryAddress | 0x8C000000);
+    for (i = 0; i < LINES; i++) {
+        s32 j;
+
+        s = gDebugMemoryText + i * LINE_SIZE;
+        for (j = 0; j < 8; j++) {
+            s8 byte = p[j];
+            s32 digit = byte >> 4 & 0xF;
+
+            *s++ = ' ';
+            if (digit >= 10) {
+                *s = digit + 'A' - 10;
+            } else {
+                *s = digit + '0';
+            }
+            s++;
+            digit = byte & 0xF;
+            if (digit >= 10) {
+                *s = digit + 'A' - 10;
+            } else {
+                *s = digit + '0';
+            }
+            s++;
+        }
+        *s++ = ' ';
+        for (j = 0; j < 8; j++) {
+            *s++ = *p++;
+        }
+        *s = 0;
+    }
+    DebugPuts(((gDebugMemoryDigit + 0xB) << 16) | 3, STR_0023DA78);
+    DebugPrintf(0x20004, STR_0023DA80, gDebugMemoryAddress);
+    DebugPuts(0x10006, gDebugMemoryHeads);
+    for (i = 0; i < LINES; i++) {
+        address = gDebugMemoryAddress;
+        s = gDebugMemoryText;
+        DebugPrintf((i + 7) | 0x10000, STR_0023DA90, address + i * 8, s + i * LINE_SIZE);
+    }
+}
