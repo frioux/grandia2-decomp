@@ -148,7 +148,6 @@ segments:
       - [0x01B750, c, 123750]
       - [0x01CB08, c, env_flare]
       - [0x01D068, c, env_shadow]
-      - [0x01D100, c, 125100]
       - [0x01D9E8, c, 1259E8]
       - [0x01DA78, c, 125A78]
       - [0x01DCE0, c, 125CE0]
