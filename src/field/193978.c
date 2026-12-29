@@ -1,9 +1,9 @@
 #include "common.h"
 #include "field_msg.h"
 
-extern u8 D_00236E8C;
-extern u16 D_00237292;
-extern u8 D_002397C8[];
+extern u8 gMsgTextPage;
+extern u16 gTextFlags;
+extern u8 gTextTexList[];
 
 typedef struct {
     u8 *font;
@@ -24,7 +24,7 @@ void MsgBoxTextClear(void) {
     u16 blank = 0x20;
     u32 i;
 
-    D_00237292 |= 0x8000;
+    gTextFlags |= 0x8000;
     for (i = 0; i < 2; i++) {
         if (gBoxes[1 - i].kind != 0xFF) {
             {
@@ -33,10 +33,10 @@ void MsgBoxTextClear(void) {
                 if (gBoxes[1 - i].kind == 0) {
                     base = 0;
                 }
-                render.page = base + D_00236E8C;
+                render.page = base + gMsgTextPage;
             }
             render.width = 0x200;
-            render.font = D_002397C8;
+            render.font = gTextTexList;
             render.height = 0x80;
             render.x = 0x1E8;
             render.y = 0x68;
@@ -46,5 +46,5 @@ void MsgBoxTextClear(void) {
             break;
         }
     }
-    D_00237292 &= 0x7FFF;
+    gTextFlags &= 0x7FFF;
 }

@@ -1,55 +1,53 @@
 #include "common.h"
+#include "field_movecmd.h"
 
-extern void *FldMoveCmdAlloc();
-extern void func_001F7710(s32, void *);
-extern void FldMoveCmdGlobalAppend(void *);
+/* Moves an object at a velocity, on the list at 0x2C. */
+s16 FldObjMoveVelocityDirect(FldMoveCmdOwner *owner, f32 *v, s32 flags, f32 speed) {
+    FldMoveCmd *cmd;
 
-s16 func_001F7988(s32 arg0, void *arg1, s32 arg2, f32 fparg0) {
-    void *temp_v0;
-
-    temp_v0 = FldMoveCmdAlloc();
-    *(u8 *)((u8 *)(temp_v0) + 5) = 0U;
-    *(s8 *)((u8 *)(temp_v0) + 3) = 3;
-    *(s8 *)((u8 *)(temp_v0) + 4) = 0;
-    *(s8 *)((u8 *)(temp_v0) + 2) = 0;
-    *(f32 *)((u8 *)(temp_v0) + 0xC) = (f32) *(f32 *)((u8 *)(arg1) + 0);
-    *(f32 *)((u8 *)(temp_v0) + 0x10) = (f32) *(f32 *)((u8 *)(arg1) + 4);
-    *(f32 *)((u8 *)(temp_v0) + 0x14) = (f32) *(f32 *)((u8 *)(arg1) + 8);
-    if (arg2 & 1) {
-        *(u8 *)((u8 *)(temp_v0) + 5) = 0x10U;
+    cmd = FldMoveCmdAlloc();
+    cmd->flags = 0;
+    cmd->type = 3;
+    cmd->state = 0;
+    cmd->kind = 0;
+    cmd->u.move.pos[0] = v[0];
+    cmd->u.move.pos[1] = v[1];
+    cmd->u.move.pos[2] = v[2];
+    if (flags & 1) {
+        cmd->flags = 0x10;
     }
-    if (arg2 & 2) {
-        *(u8 *)((u8 *)(temp_v0) + 5) = (u8) (*(u8 *)((u8 *)(temp_v0) + 5) | 0x20);
+    if (flags & 2) {
+        cmd->flags |= 0x20;
     }
-    *(f32 *)((u8 *)(temp_v0) + 0x18) = fparg0;
-    func_001F7710(arg0, temp_v0);
-    return *(s16 *)((u8 *)(temp_v0) + 0);
+    cmd->u.move.speed = speed;
+    FldObjMoveCmdAppendDirect(owner, cmd);
+    return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd11(s32 arg0, s32 arg1) {
-    void *temp_v0;
-    temp_v0 = FldMoveCmdAlloc();
-    *((s32 *) (((u8 *) temp_v0) + 0xC)) = arg0;
-    *((s16 *) (((u8 *) temp_v0) + 0x14)) = arg1;
-    *((s8 *) (((u8 *) temp_v0) + 4)) = 0;
-    *((s8 *) (((u8 *) temp_v0) + 5)) = 0;
-    *((s16 *) (((u8 *) temp_v0) + 0x16)) = 0;
-    *((s8 *) (((u8 *) temp_v0) + 2)) = 1;
-    *((s8 *) (((u8 *) temp_v0) + 3)) = 1;
-    FldMoveCmdGlobalAppend(temp_v0);
-    return *((s16 *) (((u8 *) temp_v0) + 0));
+s16 FldMoveCmdGlobalAdd11(s32 a, s32 c) {
+    FldMoveCmd *cmd = FldMoveCmdAlloc();
+
+    cmd->u.i.a = a;
+    cmd->u.i.c = c;
+    cmd->state = 0;
+    cmd->flags = 0;
+    cmd->u.i.d = 0;
+    cmd->kind = 1;
+    cmd->type = 1;
+    FldMoveCmdGlobalAppend(cmd);
+    return cmd->id;
 }
 
-s16 FldMoveCmdGlobalAdd12(s32 arg0, f32 fparg0) {
-    void *temp_v0;
-    temp_v0 = FldMoveCmdAlloc();
-    *((f32 *) (((u8 *) temp_v0) + 0x10)) = fparg0;
-    *((s16 *) (((u8 *) temp_v0) + 0x14)) = arg0;
-    *((s8 *) (((u8 *) temp_v0) + 4)) = 0;
-    *((s8 *) (((u8 *) temp_v0) + 5)) = 0;
-    *((s16 *) (((u8 *) temp_v0) + 0x16)) = 0;
-    *((s8 *) (((u8 *) temp_v0) + 2)) = 1;
-    *((s8 *) (((u8 *) temp_v0) + 3)) = 2;
-    FldMoveCmdGlobalAppend(temp_v0);
-    return *((s16 *) (((u8 *) temp_v0) + 0));
+s16 FldMoveCmdGlobalAdd12(s32 c, f32 b) {
+    FldMoveCmd *cmd = FldMoveCmdAlloc();
+
+    cmd->u.f.b = b;
+    cmd->u.f.c = c;
+    cmd->state = 0;
+    cmd->flags = 0;
+    cmd->u.f.d = 0;
+    cmd->kind = 1;
+    cmd->type = 2;
+    FldMoveCmdGlobalAppend(cmd);
+    return cmd->id;
 }

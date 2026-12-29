@@ -7,24 +7,24 @@ typedef struct {
     s32 server;
 } RpcClient;
 
-extern RpcClient D_114C700;
-extern s32 D_003FA750;
+extern RpcClient _sceSifIopHeapClient;
+extern s32 _sceSifIopHeapBindState;
 s32 sceSifBindRpc(RpcClient *, u32, s32);
 
-s32 func_002A8E80(void) {
+s32 sceSifInitIopHeap(void) {
     s32 i;
 
     while (1) {
-        if (sceSifBindRpc(&D_114C700, 0x80000003, 0) < 0) {
+        if (sceSifBindRpc(&_sceSifIopHeapClient, 0x80000003, 0) < 0) {
             return -1;
         }
-        if (D_114C700.server != 0) {
+        if (_sceSifIopHeapClient.server != 0) {
             break;
         }
         i = 0x100000;
         while (--i != -1) {
         }
     }
-    D_003FA750 = 0;
+    _sceSifIopHeapBindState = 0;
     return 0;
 }

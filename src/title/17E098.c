@@ -14,29 +14,29 @@ typedef struct {
     s32 count;
 } List17E098;
 
-extern Item17E098 D_00189EC0[];
+extern Item17E098 titleTextTexNames[];
 extern List17E098 titleTextTexList;
-extern Tex17E098 D_0018ADD8[];
+extern Tex17E098 titleTextTexInfos[];
 extern s32 titleTextWork;
-extern s32 D_0018C8F0[];
-extern s32 func_0017B390();
-extern void func_0017EB20();
-extern s32 func_0017F1C0();
+extern s32 gTitleCardWarningLines[];
+extern s32 TitleLoadTexture();
+extern void TextDrawSjisProportional();
+extern s32 TextFill();
 
-void func_0017E098(s32 which) {
+void TitleSetupCardWarning(s32 which) {
     s32 i;
 
-    func_0017F1C0(titleTextWork, 0xFFFF, 0x8000);
+    TextFill(titleTextWork, 0xFFFF, 0x8000);
     for (i = 0; i < 5; i++) {
-        (*(void (**)(Tex17E098 *, s32, s32, s32, s32))njSetTextureInfoSlot)(&D_0018ADD8[i], titleTextWork, 0x8902, 0x400, 0x20);
-        (*(void (**)(Item17E098 *, Tex17E098 *, u32, u32))njSetTextureNameSlot)(&D_00189EC0[i], &D_0018ADD8[i], 0x8C000000 + i, 0x40800000);
+        (*(void (**)(Tex17E098 *, s32, s32, s32, s32))njSetTextureInfoSlot)(&titleTextTexInfos[i], titleTextWork, 0x8902, 0x400, 0x20);
+        (*(void (**)(Item17E098 *, Tex17E098 *, u32, u32))njSetTextureNameSlot)(&titleTextTexNames[i], &titleTextTexInfos[i], 0x8C000000 + i, 0x40800000);
     }
-    titleTextTexList.items = D_00189EC0;
+    titleTextTexList.items = titleTextTexNames;
     titleTextTexList.count = 5;
-    func_0017B390(&titleTextTexList);
-    func_0017EB20(D_0018C8F0[which * 4], &titleTextTexList, 0, 0x400);
-    func_0017EB20(D_0018C8F0[which * 4 + 1], &titleTextTexList, 1, 0x400);
-    func_0017EB20(D_0018C8F0[which * 4 + 2], &titleTextTexList, 2, 0x400);
-    func_0017EB20(D_0018C8F0[which * 4 + 3], &titleTextTexList, 3, 0x400);
-    func_0017EB20(D_0018C8F0[8], &titleTextTexList, 4, 0x400);
+    TitleLoadTexture(&titleTextTexList);
+    TextDrawSjisProportional(gTitleCardWarningLines[which * 4], &titleTextTexList, 0, 0x400);
+    TextDrawSjisProportional(gTitleCardWarningLines[which * 4 + 1], &titleTextTexList, 1, 0x400);
+    TextDrawSjisProportional(gTitleCardWarningLines[which * 4 + 2], &titleTextTexList, 2, 0x400);
+    TextDrawSjisProportional(gTitleCardWarningLines[which * 4 + 3], &titleTextTexList, 3, 0x400);
+    TextDrawSjisProportional(gTitleCardWarningLines[8], &titleTextTexList, 4, 0x400);
 }

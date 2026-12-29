@@ -3,16 +3,16 @@
 #include "sce_cd.h"
 
 extern s32 _sceCdDebug;
-extern s32 D_003F9F88;
-extern sceCdRMode D_003F9F98;
+extern s32 _sceCdStreamMode;
+extern sceCdRMode _sceCdStRMode;
 s32 sceCdStream(u32, u32, void *, s32, sceCdRMode *);
 void printf(const char *, ...);
 extern char D_004005B0[];
 
 s32 sceCdStPause(void) {
-    D_003F9F88 = 0;
+    _sceCdStreamMode = 0;
     if (_sceCdDebug > 0) {
         printf(D_004005B0);
     }
-    return sceCdStream(0, 0, NULL, 7, &D_003F9F98);
+    return sceCdStream(0, 0, NULL, 7, &_sceCdStRMode);
 }

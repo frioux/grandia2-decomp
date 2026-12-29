@@ -22,28 +22,28 @@ typedef struct {
     s32 *kind;
 } Actor;
 
-extern Plan D_0016C098[];
+extern Plan aiSkillUse[];
 extern Move *gPartyMoves;
-extern s32 func_0015BB80(Actor *, s32, s32);
-extern s32 func_0015BD90(Actor *, s32);
-extern void func_0015C630(Actor *);
-extern s32 func_00159610(Actor *, s32, s32);
-extern void func_0011A2C8(Actor *, s32);
+extern s32 AiTrySkill(Actor *, s32, s32);
+extern s32 AiTryOffenseSpell(Actor *, s32);
+extern void AiCriticalNearestToAct(Actor *);
+extern s32 AiPickTarget(Actor *, s32, s32);
+extern void BtlUnitSetState(Actor *, s32);
 
-void func_0015D040(Actor *actor) {
+void AiTacticAllOut(Actor *actor) {
     s32 i;
     s32 rank;
 
     if (Random() < 0.6f) {
-        s32 *choice = D_0016C098[*actor->kind].choice;
+        s32 *choice = aiSkillUse[*actor->kind].choice;
 
         for (rank = 6; rank > 0; rank--) {
             for (i = 0; i < 6; i++, choice++) {
-                if ((*choice & 0xF) == rank && func_0015BB80(actor, i, 0) != 0) {
+                if ((*choice & 0xF) == rank && AiTrySkill(actor, i, 0) != 0) {
                     if (gPartyMoves[actor->move].kind == 5) {
-                        actor->target = func_00159610(actor, 0, 7);
+                        actor->target = AiPickTarget(actor, 0, 7);
                     } else {
-                        actor->target = func_00159610(actor, 0, 4);
+                        actor->target = AiPickTarget(actor, 0, 4);
                     }
                     return;
                 }
@@ -51,13 +51,13 @@ void func_0015D040(Actor *actor) {
             choice -= 6;
         }
     }
-    if ((Random() < 0.6f && func_0015BD90(actor, 1) != 0) || (Random() < 0.6f && func_0015BD90(actor, 2) != 0) || func_0015BD90(actor, 3) != 0 || func_0015BD90(actor, 4) != 0) {
+    if ((Random() < 0.6f && AiTryOffenseSpell(actor, 1) != 0) || (Random() < 0.6f && AiTryOffenseSpell(actor, 2) != 0) || AiTryOffenseSpell(actor, 3) != 0 || AiTryOffenseSpell(actor, 4) != 0) {
         return;
     }
     if (Random() < 0.7f) {
-        func_0015C630(actor);
+        AiCriticalNearestToAct(actor);
         return;
     }
-    actor->target = func_00159610(actor, 0, 4);
-    func_0011A2C8(actor, 0x85);
+    actor->target = AiPickTarget(actor, 0, 4);
+    BtlUnitSetState(actor, 0x85);
 }

@@ -1,18 +1,18 @@
 #include "common.h"
 #include "field_camera.h"
 
-extern f32 D_0023AEF8;
+extern f32 gCamTurnSpeed;
 
-void func_00213000(f32 value) {
-    D_0023AEF8 = value;
+void CamTurnSpeedSet(f32 value) {
+    gCamTurnSpeed = value;
 }
 
-f32 func_00213010(void) {
-    return D_0023AEF8;
+f32 CamTurnSpeedGet(void) {
+    return gCamTurnSpeed;
 }
 
-extern f32 D_0024930C;
-extern f32 D_00249310;
+extern f32 gCamTurnPressureL;
+extern f32 gCamTurnPressureR;
 extern f32 CamEdgeFade(void);
 extern s32 fptoui(f32);
 extern f32 PadPressureRatio(s32);
@@ -25,32 +25,32 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
     f32 decay = 0.8f;
     angle = (cam->yaw * 360.0) / 65536.0;
     limit = CamEdgeFade();
-    speed = D_0023AEF8 * limit;
-    if ((D_00249310 * decay) > ((f32) pad->pressureR)) {
-        t = PadPressureRatio(fptoui(D_00249310));
+    speed = gCamTurnSpeed * limit;
+    if ((gCamTurnPressureR * decay) > ((f32) pad->pressureR)) {
+        t = PadPressureRatio(fptoui(gCamTurnPressureR));
         angle += (t * t) * speed;
-        D_00249310 *= decay;
-        if (D_00249310 < 10.0f) {
-            D_00249310 = 0.0f;
+        gCamTurnPressureR *= decay;
+        if (gCamTurnPressureR < 10.0f) {
+            gCamTurnPressureR = 0.0f;
         }
     } else
         if (pad->pressureR > 20) {
         t = PadPressureRatio(pad->pressureR - 20);
         angle += (t * t) * speed;
-        D_00249310 = pad->pressureR;
+        gCamTurnPressureR = pad->pressureR;
     }
-    if (((f32) pad->pressureL) < (D_0024930C * decay)) {
-        t = PadPressureRatio(fptoui(D_0024930C));
+    if (((f32) pad->pressureL) < (gCamTurnPressureL * decay)) {
+        t = PadPressureRatio(fptoui(gCamTurnPressureL));
         angle -= (t * t) * speed;
-        D_0024930C *= decay;
-        if (D_0024930C < 10.0f) {
-            D_0024930C = 0.0f;
+        gCamTurnPressureL *= decay;
+        if (gCamTurnPressureL < 10.0f) {
+            gCamTurnPressureL = 0.0f;
         }
     } else
         if (pad->pressureL > 20) {
         t = PadPressureRatio(pad->pressureL - 20);
         angle -= (t * t) * speed;
-        D_0024930C = pad->pressureL;
+        gCamTurnPressureL = pad->pressureL;
     }
     cam->yaw = (angle * 65536.0) / 360.0;
 }

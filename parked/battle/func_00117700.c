@@ -7,7 +7,7 @@ typedef struct  {
 } Glyph00117700;
 extern Glyph00117700 *D_0016CC08;
 
-s32 func_00117700(u8 *text, s32 length, s32 limit) {
+s32 TextLineFit(u8 *text, s32 length, s32 limit) {
     s32 count = 0;
     u16 width = 0;
     s32 fit;

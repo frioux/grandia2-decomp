@@ -11,7 +11,7 @@ extern s32 func_012F0138(s32);
 extern s32 func_012F01F0(s32);
 extern s32 func_012F0E08(s32, s32);
 extern s32 func_012F14D8();
-extern s32 func_012F1938();
+extern s32 BtlMod12FCameraShot();
 
 void func_012F05D8(s32 a0) {
     s32 v4;
@@ -29,10 +29,10 @@ void func_012F05D8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) {
+            if (!(BtlEnemyMoveBegin(a0))) {
                 return;
             } else {
-                M(s32, a0, 0x118) = func_0010F410(0x1740);
+                M(s32, a0, 0x118) = BattleAlloc(0x1740);
                 v8 = M(s32, a0, 0x118);
                 M(s32, v8, 0x134) = 1;
                 M(f32, v8, 0x138) = ((f32)(((struct { u8 pad[0x100]; struct { s16 a; u8 p[58]; } e[1]; } *)v4)->e[M(s32, a0, 0x74)].a));
@@ -52,7 +52,7 @@ void func_012F05D8(s32 a0) {
                     v1C = ((u32)v1C >> 1);
                     v18 = (v18 + 0x254);
                 }
-                CameraStart(0, 128, a0, func_012F1938);
+                CameraStart(0, 128, a0, BtlMod12FCameraShot);
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -133,11 +133,11 @@ void func_012F05D8(s32 a0) {
     case 3:
         if (M(s32, a0, 0x4c) >= 4) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v20), 1);
+                BtlFindOpenSpots(((u8 *)v20), 1);
                 M(f32, a0, 0x8c) = v20[0];
                 M(f32, a0, 0x94) = v20[1];
             }
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_012F0138(a0);
         }
         break;

@@ -20,10 +20,10 @@ typedef struct {
     Unk12FEA8Slot slots[1];
 } Unk16F2B8;
 
-extern Unk16F2B8 *D_0016F2B8[];
+extern Unk16F2B8 *fxUnitTraces[];
 
-void func_0012FEA8(s32 i, Unk12FEA8Point *point) {
-    Unk16F2B8 *p = D_0016F2B8[i];
+void FxTraceSetPoint(s32 i, Unk12FEA8Point *point) {
+    Unk16F2B8 *p = fxUnitTraces[i];
 
     if (p != NULL) {
         p->unk2C[point->index] = 0;

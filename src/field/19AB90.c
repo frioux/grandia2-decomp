@@ -2,9 +2,9 @@
 #include "field_msg.h"
 #include "field_pad.h"
 
-extern u8 D_0023718E; /* cursor */
-extern u8 D_0023718F; /* entries */
-extern s16 D_00237190;
+extern u8 gPartyPickCursor; /* cursor */
+extern u8 gPartyPickCount; /* entries */
+extern s16 gPartyPickMessage;
 
 typedef struct {
     s32 count;
@@ -14,18 +14,18 @@ typedef struct {
 void PartyPickInput(List *list) {
     if (gMsg.id == MSG_NONE) {
         if (gFieldPad->pressed & 0x40) {
-            if ((s8)--D_0023718E < 0) {
-                D_0023718E = D_0023718F - 1;
+            if ((s8)--gPartyPickCursor < 0) {
+                gPartyPickCursor = gPartyPickCount - 1;
             }
         }
         if (gFieldPad->pressed & 0x80) {
-            if ((s8)++D_0023718E > (s8)D_0023718F - 1) {
-                D_0023718E = 0;
+            if ((s8)++gPartyPickCursor > (s8)gPartyPickCount - 1) {
+                gPartyPickCursor = 0;
             }
         }
         if (gFieldPad->pressed & 4) {
-            s32 v = list->value[(s8)D_0023718E] + 0x4800;
-            D_00237190 = v;
+            s32 v = list->value[(s8)gPartyPickCursor] + 0x4800;
+            gPartyPickMessage = v;
         }
     }
 }

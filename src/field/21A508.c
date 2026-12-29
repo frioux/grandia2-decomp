@@ -15,10 +15,10 @@ typedef struct {
     S21A508 entries[1];
 } S24945C;
 
-extern S24945C *D_0024945C;
+extern S24945C *gFldPointLights;
 
-S21A508 *func_0021A508(s16 arg0) {
-    S24945C *t = D_0024945C;
+S21A508 *FldPointLightAdd(s16 arg0) {
+    S24945C *t = gFldPointLights;
     s32 n = t->count++;
     S21A508 *e = &t->entries[n];
 

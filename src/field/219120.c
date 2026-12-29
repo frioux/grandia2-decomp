@@ -41,13 +41,13 @@ typedef struct {
     s32 unk38;
 } S219120Draw;
 
-extern u8 *D_00249458;
-extern u8 *D_0024945C;
-extern s32 D_0023AF5C;
+extern u8 *gFldLightViewList;
+extern u8 *gFldPointLights;
+extern s32 gModelLightList;
 extern void MtxTransformFull(S219120Vec *, S219120Vec *);
 extern void MtxLoad(void *);
 
-void func_00219120(void) {
+void FldPointLightBuildViewList(void) {
     S219120Vec v;
     s32 count;
     s32 i;
@@ -57,12 +57,12 @@ void func_00219120(void) {
     u8 *camera;
     S219120Target *target;
 
-    first = (S219120Source *)(D_0024945C + 0x50);
-    count = *(s32 *)D_0024945C;
-    v.x = *(f32 *)(D_0024945C + 0x60);
-    camera = D_00249458;
-    v.y = *(f32 *)(D_0024945C + 0x64);
-    v.z = *(f32 *)(D_0024945C + 0x68);
+    first = (S219120Source *)(gFldPointLights + 0x50);
+    count = *(s32 *)gFldPointLights;
+    v.x = *(f32 *)(gFldPointLights + 0x60);
+    camera = gFldLightViewList;
+    v.y = *(f32 *)(gFldPointLights + 0x64);
+    v.z = *(f32 *)(gFldPointLights + 0x68);
     v.w = 0.0f;
     MtxTransformFull(&v, &v);
     *(u16 *)(camera + 0x40) = 1;
@@ -80,8 +80,8 @@ void func_00219120(void) {
     draw->scale[1] = first->scale[1];
     draw->scale[2] = first->scale[2];
     for (i = 3; i < count; i++) {
-        src = &((S219120Source *)(D_0024945C + 8))[i];
-        draw = &((S219120Draw *)(D_00249458 + 4))[i];
+        src = &((S219120Source *)(gFldPointLights + 8))[i];
+        draw = &((S219120Draw *)(gFldLightViewList + 4))[i];
         if (!(src->flags & 1)) {
             draw->active = 0;
             continue;
@@ -131,5 +131,5 @@ void func_00219120(void) {
         draw->scale[1] = src->scale[1];
         draw->scale[2] = src->scale[2];
     }
-    D_0023AF5C = 0;
+    gModelLightList = 0;
 }

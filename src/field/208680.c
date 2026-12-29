@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00208680(f32 *v, f32 s) {
+void FieldVecScale3(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

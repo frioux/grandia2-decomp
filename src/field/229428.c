@@ -15,10 +15,10 @@ typedef struct  {
     u8 pad6[2];
     s32 count;
 } S229428;
-extern S23B2C0 *D_0023B2C0;
-extern void func_002290D8();
+extern S23B2C0 *gParticleEmitterList;
+extern void ParticleUpdateFromEmitter();
 
-void func_00229428(s32 id, S229428 *obj) {
+void ParticleUpdate(s32 id, S229428 *obj) {
     S229428Entry *e;
     s32 n;
     s32 i;
@@ -26,10 +26,10 @@ void func_00229428(s32 id, S229428 *obj) {
     s32 found;
     s16 *ids;
     if (obj->flags & 1) {
-        n = D_0023B2C0->count;
+        n = gParticleEmitterList->count;
         for (i = 0; i < n; i++) {
             found = 0;
-            e = &D_0023B2C0->entries[i];
+            e = &gParticleEmitterList->entries[i];
             ids = e->ids;
             for (j = 0; j < 3; j++) {
                 if ((*(ids++)) == id) {
@@ -38,7 +38,7 @@ void func_00229428(s32 id, S229428 *obj) {
                 }
             }
             if (found) {
-                func_002290D8(obj, e);
+                ParticleUpdateFromEmitter(obj, e);
             }
         }
         obj->count++;

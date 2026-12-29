@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_011B32E0(s32);
+extern s32 FxMod11BSpawn(s32);
 
 void func_011B2B70(s32 a0) {
     s32 v4;
@@ -19,7 +19,7 @@ void func_011B2B70(s32 a0) {
             M(f32, v4, 0x1c) = (M(f32, v4, 0x1c) - 0.5f);
             M(f32, v4, 0x28) = (M(f32, v4, 0x28) - M(f32, v4, 0x8));
             if (M(f32, v4, 0x28) <= 0.0f) {
-                func_0011DEB0(a0, 0);
+                BtlUnitHitAreaTargets(a0, 0);
                 M(f32, v4, 0x4) = 0.9375f;
                 M(s32, v4, 0x28) = 0;
                 (*(s32 *)v4)++;
@@ -45,7 +45,7 @@ void func_011B2B70(s32 a0) {
             break;
         }
         if (*(s32 *)v4 < 3) {
-            func_011B32E0(a0);
+            FxMod11BSpawn(a0);
         }
     }
     vC = (v4 + 44);

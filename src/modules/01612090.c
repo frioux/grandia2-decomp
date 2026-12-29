@@ -27,8 +27,8 @@ void func_01612090(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 3:
         if (a1 >= 98) {
             M(s32, v14, 0x40)++;
-            func_0012BD10(1.0f, 1.0f, 1.0f);
-            func_0010D370(M(s32, v10, 0x18), 2, 1.0f);
+            EnvSkySetColor(1.0f, 1.0f, 1.0f);
+            BtlUnitsSetSpeed(M(s32, v10, 0x18), 2, 1.0f);
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 4);
             v18 = 0;
             while (v18 < 8) {
@@ -70,7 +70,7 @@ void func_01612090(s32 a0, s32 a1, s32 a2, s32 a3) {
     case 7:
         if (a1 >= 197) {
             M(s32, v14, 0x40)++;
-            func_0011DEB0(M(s32, v10, 0x18), 0);
+            BtlUnitHitAreaTargets(M(s32, v10, 0x18), 0);
         }
         break;
     case 8:

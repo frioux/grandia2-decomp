@@ -44,24 +44,24 @@ typedef struct {
 } Usable;
 
 extern Move *gPartyMoves;
-extern Choice (*D_00161AFC)[6];
-extern Usable D_0016C098[];
-extern f32 D_00166028[];
-extern void func_0011A2C8(void *object, s32 command);
-extern s32 func_00159610(void *, s32, s32);
+extern Choice (*btlChrSkills)[6];
+extern Usable aiSkillUse[];
+extern f32 btlUnitSpCostRate[];
+extern void BtlUnitSetState(void *object, s32 command);
+extern s32 AiPickTarget(void *, s32, s32);
 
-s32 func_0015B970(Actor *actor) {
+s32 AiTryRandomSkill(Actor *actor) {
     s32 i;
 
     actor->move = 0;
     if (!(actor->status & 0x40)) {
-        Choice *choices = D_00161AFC[*actor->record];
-        s32 *usable = D_0016C098[*actor->record].flags;
+        Choice *choices = btlChrSkills[*actor->record];
+        s32 *usable = aiSkillUse[*actor->record].flags;
         s32 count = 0;
 
         for (i = 0; i < 6; i++, choices++, usable++) {
             if ((*usable & 0x10) && choices->level > 0) {
-                if (actor->unk144 >= (s32)floorf(gPartyMoves[choices->move].cost * D_00166028[actor->index] + 0.001f)) {
+                if (actor->unk144 >= (s32)floorf(gPartyMoves[choices->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
                     count++;
                     if ((f32)syRand() * 0.000030517578125f <= 1.0f / count) {
                         actor->move = choices->move;
@@ -73,11 +73,11 @@ s32 func_0015B970(Actor *actor) {
     }
     if (actor->move != 0) {
         if (gPartyMoves[actor->move].kind == 5) {
-            actor->target = func_00159610(actor, 0, 7);
+            actor->target = AiPickTarget(actor, 0, 7);
         } else {
-            actor->target = func_00159610(actor, 0, 4);
+            actor->target = AiPickTarget(actor, 0, 4);
         }
-        func_0011A2C8(actor, 0xA1);
+        BtlUnitSetState(actor, 0xA1);
         return 1;
     }
     return 0;

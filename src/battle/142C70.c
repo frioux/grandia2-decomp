@@ -2,10 +2,10 @@
 #include "battle.h"
 #include "slots.h"
 
-extern s32 *D_001703F8;
+extern s32 *btlCaption;
 
-s32 func_00142C70(void) {
-    return D_001703F8 == 0;
+s32 BtlCaptionIsClosed(void) {
+    return btlCaption == 0;
 }
 
 typedef struct {
@@ -15,7 +15,7 @@ typedef struct {
 
 extern void *gMessage;
 extern u8 D_00170408[];
-extern TexList D_00170418;
+extern TexList gMessageTextures;
 
 void MessageInit(void) {
     u8 param[0x30];
@@ -25,7 +25,7 @@ void MessageInit(void) {
     image = ((s32 *(*)(s32)) *(s32 *)memAllocSlot)(0x4000);
     *image = 0;
     ((void (*)(void *, s32 *, s32, s32, s32)) *(s32 *)njSetTextureInfoSlot)(param, image, 0x8902, 0x100, 0x20);
-    list = &D_00170418;
+    list = &gMessageTextures;
     list->count = 1;
     list->texture = D_00170408;
     ((void (*)(void *, void *, s32, s32)) *(s32 *)njSetTextureNameSlot)(list->texture, param, 0xFD, 0x40800000);

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "field_camera.h"
 
-extern s32 D_00249310;
-extern s32 D_0024930C;
+extern s32 gCamTurnPressureR;
+extern s32 gCamTurnPressureL;
 
 void CamPadTurnReset(void) {
-    D_00249310 = 0;
-    D_0024930C = 0;
+    gCamTurnPressureR = 0;
+    gCamTurnPressureL = 0;
 }
 
 void CamPadTilt(CamPad *pad, FieldCamera *camera) {

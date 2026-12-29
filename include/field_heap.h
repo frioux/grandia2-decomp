@@ -15,6 +15,8 @@ typedef struct {
     HeapEntry entries[1];
 } HeapList;
 
-extern HeapList D_0023A440;
+extern HeapList gFieldHeapList;
+
+void *FldMemAlloc(s32 size); /* allocates a block */
 
 #endif

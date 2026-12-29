@@ -2,7 +2,7 @@
 #include "battle.h"
 
 extern u8 *PackEntry(s32 *table, s32 i);
-extern void *func_0010F410(s32 size);
+extern void *BattleAlloc(s32 size);
 
 u8 *PackEntry(s32 *table, s32 i) {
     if (i >= table[0]) {
@@ -18,7 +18,7 @@ void *PackEntryCopy(s32 *table, s32 i) {
     if (i >= table[0] || (size = table[i * 2 + 2]) == 0) {
         return 0;
     }
-    block = func_0010F410(size);
+    block = BattleAlloc(size);
     mMemCopy32(block, PackEntry(table, i), size / 32 + 0);
     return block;
 }

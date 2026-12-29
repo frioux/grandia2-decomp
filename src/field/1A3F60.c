@@ -2,7 +2,7 @@
 #include "field_text.h"
 
 extern s32 gMenuHeadingTexList;
-extern s32 D_002388E4;
+extern s32 gMenuNoHelpText;
 
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
@@ -14,7 +14,7 @@ typedef struct {
     u8 pad4C[4];
 } Item;
 
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern u16 gMenuPage;
 extern s32 gShopScreen;
 extern s32 gMenuTextTexList;
@@ -34,13 +34,13 @@ void MenuDrawEntryName(u8 *entry) {
     if (entry[0xC] != 0) {
         TextRenderSjisString(&r, 0x20);
     } else {
-        TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+        TextDrawSjisProportional(gMenuNoHelpText, &gMenuHeadingTexList, 0, 0x200);
     }
 }
 
 void MenuDrawItemName(s32 item, s32 page) {
     TextRender r;
-    Item *e = mapModelTable;
+    Item *e = gItemTable;
 
     e += item;
     if (gMenuPage == 0) {

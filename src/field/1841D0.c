@@ -5,7 +5,7 @@
 extern s32 gDebugScenarioCursor;
 extern s32 gDebugScenarioPage;
 extern s32 gDebugCursorRow;
-extern char D_0023DB30[]; /* the cursor mark */
+extern char gDebugScenarioCursorMark[]; /* the cursor mark */
 
 void DebugScenarioSelect(void) {
     if (gFieldPad->held & 0x200) {
@@ -26,7 +26,7 @@ void DebugScenarioSelect(void) {
             gDebugScenarioPage = gDebugScenarioCursor + 1;
         }
     }
-    njPrintC((gDebugScenarioCursor + 5) | 0x20000, D_0023DB30);
+    njPrintC((gDebugScenarioCursor + 5) | 0x20000, gDebugScenarioCursorMark);
     njPrintC(0x30005, STR_0023DB38);
     njPrintC(0x30006, STR_0023DB48);
     njPrintC(0x30007, STR_0023DB58);
@@ -45,7 +45,7 @@ typedef struct {
 extern u16 gDebugMessageId;
 extern s8 gDebugDigitColumn;
 extern s32 gDebugCursorRow;
-extern s8 D_00236B3C;
+extern s8 gDebugMessageResult;
 extern u16 gMsgState;
 extern u16 D_0023728C;
 extern u16 D_0023728E;
@@ -146,10 +146,10 @@ void DebugMessageTestPage(void) {
             if (gDebugMessageId == 0xFFFF) {
                 MsgClose();
             } else if (MsgRequest(gDebugMessageId, 0) == 0) {
-                D_00236B3C = 2;
+                gDebugMessageResult = 2;
                 TextClear(1);
             } else {
-                D_00236B3C = 1;
+                gDebugMessageResult = 1;
             }
         }
         if (gFieldPad->pressed & 0x20000) {
@@ -168,7 +168,7 @@ void DebugMessageTestPage(void) {
     njPrintColor(0xFFC0C000);
     njPrint(((0xF - gDebugDigitColumn) << 16) | (0xD - gDebugCursorRow), STR_0023DC38);
     njPrintColor(0xFFC0C000);
-    switch (D_00236B3C) {
+    switch (gDebugMessageResult) {
     case 0:
         njPrintC(0x1000D, STR_0023DC40);
         break;
@@ -178,7 +178,7 @@ void DebugMessageTestPage(void) {
     case 2:
         njPrintC(0x1000D, STR_0023DC58);
         if (gMsgState == 0xFFFF) {
-            D_00236B3C = 3;
+            gDebugMessageResult = 3;
         }
         break;
     case 3:
@@ -186,7 +186,7 @@ void DebugMessageTestPage(void) {
         break;
     default:
         if (gMsgState == 0xFFFF) {
-            D_00236B3C = 3;
+            gDebugMessageResult = 3;
         }
         break;
     }

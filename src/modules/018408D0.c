@@ -23,7 +23,7 @@ void func_018408D0(s32 a0) {
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
-            *(s32 *)v4 = func_0010F748(((u8 *)&v8));
+            *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&v8));
             M(s32, v4, 0xef8)++;
         }
         break;

@@ -23,7 +23,7 @@ typedef struct {
 
 extern u16 gMsgState;
 extern MapArrow gMenuTutorialArrows[8];
-extern NJS_TEXANIM D_002410B8[];
+extern NJS_TEXANIM gMenuPointerAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern FieldState gMenuState;
 extern u16 gMenuPage;
@@ -42,7 +42,7 @@ void MenuDrawTutorialArrows(void) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    sprite.tanim = D_002410B8;
+    sprite.tanim = gMenuPointerAnim;
     for (i = 0; i < 8; i++) {
         if (gMenuTutorialArrows[i].kind == 0xFFFF || gMenuTutorialArrows[i].unk7 == -1) {
             continue;
@@ -68,7 +68,7 @@ void MenuDrawTutorialArrows(void) {
                 continue;
             }
         }
-        anim = &D_002410B8[gMenuTutorialArrows[i].kind];
+        anim = &gMenuPointerAnim[gMenuTutorialArrows[i].kind];
         sprite.p.x = gMenuTutorialArrows[i].x;
         if (gMenuTutorialArrows[i].bob == 1) {
             sprite.p.x += __builtin_fabsf(gMenuFrame % anim->sx - (anim->sx >> 1));

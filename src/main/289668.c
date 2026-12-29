@@ -11,14 +11,14 @@ void _sequenceScalableExtension(void) {
     _sceMpegError(D_003FFEA8);
 }
 
-void func_00289678(void) {
+void _unknownExtension(void) {
     _sceMpegError(D_003FFED8);
 }
 
-void func_00289688(void) {
+void _pictureSpatialScalableExtension(void) {
     _sceMpegError(D_003FFEF0);
 }
 
-void func_00289698(void) {
+void _pictureTemporalScalableExtension(void) {
     _sceMpegError(D_003FFF28);
 }

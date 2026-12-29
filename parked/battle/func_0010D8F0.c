@@ -39,9 +39,9 @@ typedef struct  {
     s32 unk8;
     s32 unkC;
 } Walk0010D9C0;
-extern void func_0010D9C0(Walk0010D9C0 *, Object0010D8F0 *);
+extern void ModelCalcNodePoints(Walk0010D9C0 *, Object0010D8F0 *);
 
-void func_0010D8F0(Unit0010D8F0 *unit, s32 arg1, s32 arg2) {
+void BtlUnitCalcModelPoints(Unit0010D8F0 *unit, s32 arg1, s32 arg2) {
     void (**new_var)(void);
     Walk0010D9C0 walk;
     Object0010D8F0 *object;
@@ -69,7 +69,7 @@ void func_0010D8F0(Unit0010D8F0 *unit, s32 arg1, s32 arg2) {
     new_var = (void (**)(void)) njPopMatrixExSlot;
     walk.unkC = 0;
     walk.unk4 = 0;
-    func_0010D9C0(&walk, object);
+    ModelCalcNodePoints(&walk, object);
     (*new_var)();
     asm("");
 }

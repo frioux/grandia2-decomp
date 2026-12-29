@@ -2,7 +2,7 @@
 
 extern void *gMdlPool;
 
-void func_00209700(void) {
+void MdlPoolResetData(void) {
     *(s32 *)((u8 *)(gMdlPool) + 0x40) = (s32) *(s32 *)((u8 *)(gMdlPool) + 0x3C);
 }
 
@@ -15,7 +15,7 @@ typedef struct {
     s32 unk28;
 } Context;
 
-void func_00209718(void) {
+void MdlPoolReset(void) {
     Context *context = gMdlPool;
     s32 top;
     s32 zero = 0;

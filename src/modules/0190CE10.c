@@ -44,7 +44,7 @@ void func_0190CE10(s32 a0) {
                     if (((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)v4)->e[v14].a) {
                         if ((njSqrt((((*(f32 *)vC - M(f32, v18, 0x80)) * (*(f32 *)vC - M(f32, v18, 0x80))) + ((M(f32, vC, 0x8) - M(f32, v18, 0x88)) * (M(f32, vC, 0x8) - M(f32, v18, 0x88))))) < M(f32, v18, 0x70))) {
                             if (((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)v4)->e[v14].a == 1) {
-                                func_0011CE28(v8, v18, (((M(s32, vC, 0x1c)) + 0x8000) & 0xffff));
+                                BtlHitResolve(v8, v18, (((M(s32, vC, 0x1c)) + 0x8000) & 0xffff));
                                 ((struct { u8 pad[20]; struct { s32 a; } e[1]; } *)v4)->e[v14].a = 2;
                             } else {
                                 v1C = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, v8, 0x120)))->e[M(s32, v8, 0x74)]);

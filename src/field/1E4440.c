@@ -1,24 +1,20 @@
 #include "common.h"
+#include "field_occ.h"
+#include "field_evtarea.h"
 
-extern s32 EvtAreaGet(s32);
-extern void EvtAreaClearMove(s32);
+void EvtAreaClearMove(EvtArea *area);
 
-void OccMoveEnd(void *arg0) {
-    s32 temp_v0;
-    s32 var_s0;
-    void *temp_s1;
+void OccMoveEnd(OccEntry *o) {
+    OccMove *p = &o->params.move;
+    s32 i;
 
-    temp_s1 = arg0 + 0x20;
-    if (*(s16 *)((u8 *)(arg0) + 0x20) == 1) {
-        var_s0 = 0;
-        if (*(s16 *)((u8 *)(temp_s1) + 8) >= 0) {
-            do {
-                temp_v0 = EvtAreaGet(*(s16 *)((u8 *)(temp_s1) + 4) + var_s0);
-                if (temp_v0 != 0) {
-                    EvtAreaClearMove(temp_v0);
-                }
-                var_s0 += 1;
-            } while (*(s16 *)((u8 *)(temp_s1) + 8) >= var_s0);
+    if (p->target == 1) {
+        for (i = 0; i <= p->last; i++) {
+            EvtArea *area = EvtAreaGet(p->id + i);
+
+            if (area != NULL) {
+                EvtAreaClearMove(area);
+            }
         }
     }
 }

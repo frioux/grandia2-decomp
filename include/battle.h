@@ -68,7 +68,9 @@ typedef struct {
 typedef struct {
     u32 id;             /* +0x0 its index, 0 to 11 */
     s32 gone;           /* +0x4 */
-    u8 pad8[0x40];
+    s32 flags;          /* +0x8 */
+    f32 unkC;
+    u8 pad10[0x38];
     s32 state;          /* +0x48 0x40 and up while on the field */
     u8 pad4C[0xC];
     u32 target;         /* +0x58 index of the unit aimed at */

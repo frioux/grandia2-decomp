@@ -41,7 +41,7 @@ extern u32 __fixunssfsi(f32);
 #define TURN ((s32 (*)(s32, Vec00121260 *, Point00121260 *)) *(s32 *)njCalcPointSlot)
 
 /* Draws the shards of one burst. */
-void func_00121260(s32 slot) {
+void BtlShardBurstDraw(s32 slot) {
     Shard00121260 *shard = btlSparks[slot].burst->shards;
     Point00121260 point[3];
     Vec00121260 from;

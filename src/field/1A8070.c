@@ -24,8 +24,8 @@ typedef struct {
 extern MenuState gMenuState;
 extern s32 gMenuMembers[]; /* the party's members */
 extern u16 gMenuPage;   /* the page shown */
-extern Row *D_0023A380;  /* by member, after a header of the same size */
-extern s32 D_002468C0[]; /* the items listed */
+extern Row *gMemberSkillTable;  /* by member, after a header of the same size */
+extern s32 gMenuListedItemIds[]; /* the items listed */
 extern s32 gOwnedSetSkillIds[]; /* the skill sets listed */
 
 void MenuDrawItemName(s32 item, s32 page);
@@ -45,7 +45,7 @@ void MenuSetSkillSetupHelp(void) {
     s32 skill = gMenuState.skill;
     s32 member = gMenuMembers[gMenuState.member];
     s32 item = gMenuState.item;
-    Row *row = D_0023A380;
+    Row *row = gMemberSkillTable;
     s32 slot = gMenuState.slot;
     s32 page;
 
@@ -68,10 +68,10 @@ void MenuSetSkillSetupHelp(void) {
         MenuDrawSetSkillName(gOwnedSetSkillIds[set], skill);
         break;
     case 0x4210:
-        MenuDrawItemName(D_002468C0[item], 2);
-        MenuDrawSlotColumn(D_002468C0[item], part / 6, 4, -1);
-        MenuDrawItemHelp(D_002468C0[item], 0xE);
-        MenuDrawSlotSkillHelp(D_002468C0[item], part);
+        MenuDrawItemName(gMenuListedItemIds[item], 2);
+        MenuDrawSlotColumn(gMenuListedItemIds[item], part / 6, 4, -1);
+        MenuDrawItemHelp(gMenuListedItemIds[item], 0xE);
+        MenuDrawSlotSkillHelp(gMenuListedItemIds[item], part);
         break;
     }
 }

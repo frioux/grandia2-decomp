@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_014829E0(s32 a0, s32 a1) {
+void BtlMod148CameraShot2(s32 a0, s32 a1) {
     M(s32, a1, 0x4)++;
     switch (M(s32, a1, 0x8)) {
     case 0:

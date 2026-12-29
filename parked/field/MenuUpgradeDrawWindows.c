@@ -36,14 +36,14 @@ extern MovingWindow *gMovingWindows;
 typedef struct {
     Skill slot[6];
 } SkillRow;
-extern SkillRow *D_0023A380;
-extern SkillInfo *D_0023A37C;
+extern SkillRow *gMemberSkillTable;
+extern SkillInfo *gSkillTable;
 extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXANIM D_00237D18[];
+extern NJS_TEXANIM gMenuUpgradeTextAnim[];
 extern u16 gMenuPage;
 extern s32 D_00246814;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
-extern void func_001BBBC8(s32 n, f32 x, f32 y);
+extern void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawWindow(MenuWindow *window, s32 style);
@@ -55,8 +55,8 @@ void MenuUpgradeDrawWindows(void) {
     NJS_SPRITE sprite;
     MovingWindow moving;
     MovingWindow *windows = gMovingWindows;
-    SkillRow *set = D_0023A380;
-    SkillInfo *info = D_0023A37C;
+    SkillRow *set = gMemberSkillTable;
+    SkillInfo *info = gSkillTable;
     s32 line = gMenuState.line;
     Icons icons = D_002406C0;
     s32 member;
@@ -64,19 +64,19 @@ void MenuUpgradeDrawWindows(void) {
 
     member = gMenuMembers[gMenuState.page];
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00237D18;
+    sprite.tanim = gMenuUpgradeTextAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     if ((gMenuPage != 0x4000) || (D_00246814 != 0x4000)) {
         MenuDrawScreenIcon(4, 32.0f, 40.0f);
-        MenuDrawTextCell(D_00237D18, 1, 70.0f, 44.0f);
+        MenuDrawTextCell(gMenuUpgradeTextAnim, 1, 70.0f, 44.0f);
     }
     D_00246814 = gMenuPage;
     sprite.tlist = &gMenuTexList;
     if ((gMenuPage & 0xF0) == 0) {
-        sprite.tanim = D_00237D18;
+        sprite.tanim = gMenuUpgradeTextAnim;
         sprite.p.x = 70.0f;
         sprite.p.y = 48.0f;
         for (i = 0; i < 3; i++) {
@@ -89,7 +89,7 @@ void MenuUpgradeDrawWindows(void) {
             set += member + 1;
             info += set->slot[line].kind;
             if (ScriptVarCompare(1, 8, set->slot[line].flag, 3) != 0) {
-                func_001BBBC8(info->help, 40.0f, 408.0f);
+                MenuDrawSkillKindIcon(info->help, 40.0f, 408.0f);
             }
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
 

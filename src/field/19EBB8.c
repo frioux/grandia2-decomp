@@ -4,7 +4,7 @@ s32 FontIsHalfWidth(s32 arg0) {
     return (u32) (arg0 & 0xFFFF) < 0x100U;
 }
 
-extern u8 (*D_00236E74)[2]; /* two bytes per glyph: blank columns left and right */
+extern u8 (*gFontGlyphMargins)[2]; /* two bytes per glyph: blank columns left and right */
 
 /* Returns the blank columns on each side of the glyph of `code`. */
 void FontGlyphMargins(u16 *code, s32 *left, s32 *right) {
@@ -21,6 +21,6 @@ void FontGlyphMargins(u16 *code, s32 *left, s32 *right) {
     } else {
         glyph = *code - 0x20;
     }
-    *left = D_00236E74[glyph][0];
-    *right = D_00236E74[glyph][1];
+    *left = gFontGlyphMargins[glyph][0];
+    *right = gFontGlyphMargins[glyph][1];
 }

@@ -40,19 +40,19 @@ typedef struct {
 } Move;
 
 extern Move *gPartyMoves;
-extern Choice (*D_00161AFC)[6];
-extern f32 D_00166028[];
-extern void func_0011A2C8(void *object, s32 command);
+extern Choice (*btlChrSkills)[6];
+extern f32 btlUnitSpCostRate[];
+extern void BtlUnitSetState(void *object, s32 command);
 
-s32 func_0015BB80(Actor *actor, s32 slot, s32 target) {
-    Choice *choice = &D_00161AFC[*actor->record][slot];
+s32 AiTrySkill(Actor *actor, s32 slot, s32 target) {
+    Choice *choice = &btlChrSkills[*actor->record][slot];
 
     if (!(actor->status & 0x40) && choice->level > 0) {
-        if (actor->unk144 >= (s32)floorf(gPartyMoves[choice->move].cost * D_00166028[actor->index] + 0.001f)) {
+        if (actor->unk144 >= (s32)floorf(gPartyMoves[choice->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
             actor->move = choice->move;
             actor->level = choice->level;
             actor->target = target;
-            func_0011A2C8(actor, 0xA1);
+            BtlUnitSetState(actor, 0xA1);
             return 1;
         }
     }
@@ -64,17 +64,17 @@ typedef struct {
     s32 target;
 } Object;
 
-extern s32 func_0015AB38();
-extern s32 func_0015B658(void *object, s32 a);
+extern s32 AiFindWoundedAlly();
+extern s32 AiPickHealSpell(void *object, s32 a);
 
-s32 func_0015BC90(Object *object, s32 stronger) {
-    s32 found = func_0015AB38();
+s32 AiTryHeal(Object *object, s32 stronger) {
+    s32 found = AiFindWoundedAlly();
     if (found == 0) {
         return 0;
     }
-    if ((((stronger != 0) && (found >= 0x200)) && (func_0015B658(object, 1) != 0)) || (func_0015B658(object, 0) != 0)) {
+    if ((((stronger != 0) && (found >= 0x200)) && (AiPickHealSpell(object, 1) != 0)) || (AiPickHealSpell(object, 0) != 0)) {
         object->target = found & 0xF;
-        func_0011A2C8(object, 0xA0);
+        BtlUnitSetState(object, 0xA0);
         return 1;
     }
     return 0;

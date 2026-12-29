@@ -14,14 +14,14 @@ typedef struct {
 
 extern ResistOrder D_00240E38;
 extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXANIM D_00241E68[];
+extern NJS_TEXANIM gMenuElementIconAnim[];
 extern NJS_TEXANIM D_00241FA8[];
-extern NJS_TEXANIM D_002414A8[];
-extern NJS_TEXANIM D_00241378[];
+extern NJS_TEXANIM gMenuSmallLabelAnim[];
+extern NJS_TEXANIM gMenuSmallDigitAnim[];
 extern void MenuDrawNumber(f32 pri, s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits);
 
 /* a row of seven element icons and, under it, five signed resistances */
-void func_001B9E58(Fighter *fighter, f32 x, f32 y) {
+void MenuDrawMemberElements(Fighter *fighter, f32 x, f32 y) {
     NJS_SPRITE sprite;
     ResistOrder order = D_00240E38;
     s32 i;
@@ -29,7 +29,7 @@ void func_001B9E58(Fighter *fighter, f32 x, f32 y) {
     sprite.tlist = &gMenuTexList;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
-    sprite.tanim = D_00241E68;
+    sprite.tanim = gMenuElementIconAnim;
     sprite.ang = 0;
     sprite.p.z = 0.0f;
     for (i = 0; i < 7; i++) {
@@ -63,11 +63,11 @@ void func_001B9E58(Fighter *fighter, f32 x, f32 y) {
                 }
             } while (0);
             if (value >= 10) {
-                sprite.tanim = D_002414A8;
+                sprite.tanim = gMenuSmallLabelAnim;
                 sprite.p.y += 6.0f;
                 DrawSprite2D(&sprite, 1, -16.0f, 0x22);
             } else {
-                sprite.tanim = D_00241378;
+                sprite.tanim = gMenuSmallDigitAnim;
                 sprite.p.y += 6.0f;
                 MenuDrawNumber(-16.0f, value, &sprite, 1, 1);
             }

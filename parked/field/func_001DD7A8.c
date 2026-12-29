@@ -11,16 +11,16 @@ typedef struct Vec4 {
 extern u8 *gFieldWorkBuffer;
 extern s32 *gMapPolyList;
 extern s32 *mapBorderHitList;
-extern s32 *D_00238EF0;
-extern s32 D_00239E84;
+extern s32 *gEvtAreaNearList;
+extern s32 gMapSphereHitMask;
 extern s32 mapPolyHitFlags;
 extern s32 gMapCollFlags;
 
 s32 VecCopyColl(Vec4 *, f32 *);
 s32 VecScale3Coll(Vec4 *, f32);
 s32 VecAddColl(Vec4 *, Vec4 *, f32 *);
-s32 func_001DCD40(Vec4 *, f32);
-s32 func_001DC7C0(Vec4 *, f32);
+s32 MapWallSlide(Vec4 *, f32);
+s32 MapCollCellAt(Vec4 *, f32);
 s32 EvtAreaGatherNear(Vec4 *, f32);
 s32 MapPolyDebugDraw(Vec4 *, Vec4 *, Vec4 *, f32, f32);
 void *func_001DE358(Vec4 *, Vec4 *, f32);
@@ -67,12 +67,12 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     reach = (sqrtf(((sx * sx) + (sy * sy)) + (sz * sz)) * 0.5f) + r;
     gMapPolyList = (s32 *) (gFieldWorkBuffer + 0x4000);
     mapBorderHitList = (s32 *) (gFieldWorkBuffer + 0x14000);
-    D_00238EF0 = (s32 *) (gFieldWorkBuffer + 0x24000);
+    gEvtAreaNearList = (s32 *) (gFieldWorkBuffer + 0x24000);
     *mapBorderHitList = 0;
-    func_001DCD40(&mid, reach);
+    MapWallSlide(&mid, reach);
     *gMapPolyList = 0;
-    func_001DC7C0(&mid, reach);
-    *D_00238EF0 = 0;
+    MapCollCellAt(&mid, reach);
+    *gEvtAreaNearList = 0;
     EvtAreaGatherNear(&mid, reach);
     mapPolyHitFlags = 0;
     if (gMapCollFlags != 0) {
@@ -83,13 +83,13 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
     do {
     }
     while (0);
-    if (D_00239E84 & 4) {
+    if (gMapSphereHitMask & 4) {
         count = func_001DE358(&step, &from, r) != 0;
     }
-    if ((D_00239E84 & 2) && MapBorderSlide(&step, &from, r)) {
+    if ((gMapSphereHitMask & 2) && MapBorderSlide(&step, &from, r)) {
         count++;
     }
-    if (D_00239E84 & 1) {
+    if (gMapSphereHitMask & 1) {
         v = func_001DE580(&step, &from, r);
         if (v != 0) {
             y = step.y;
@@ -97,7 +97,7 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
             done = 1;
             count++;
         }
-        if (D_00239E84 & 1) {
+        if (gMapSphereHitMask & 1) {
             v = MapPolyResolve(&step, &from, r);
             if (v != 0) {
                 if ((done == 1) && (step.y < y)) {
@@ -107,7 +107,7 @@ void *func_001DD7A8(f32 *pos, f32 *move, f32 r) {
             }
         }
     }
-    if (D_00239E84 & 2) {
+    if (gMapSphereHitMask & 2) {
         MapBorderSlide(&step, &from, r);
     }
     if ((count >= 2) && (sqrtf((move[0] * move[0]) + (move[2] * move[2])) < 1.0f)) {

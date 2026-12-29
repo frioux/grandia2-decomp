@@ -1,4 +1,4 @@
-/* Parked: score 7665. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
+/* Parked: score 7440. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
 #include "common.h"
 #include "slots.h"
 
@@ -35,7 +35,7 @@ typedef struct  {
 typedef struct  {
     u8 unk0[0x44];
     u32 mask;
-    s32 kind;
+    u32 kind;
     u8 unk4C[4];
 } Item;
 typedef struct  {
@@ -54,26 +54,28 @@ typedef struct  {
 typedef struct  {
     Learned group[3][6];
 } MonsterMoves;
-extern Selection D_001703C8;
+extern Selection btlSelectMenuMemory;
 extern Item *gItems[];
 extern Move *gPartyMoves;
-extern s8 D_00164F74[];
-extern LearnedList *D_00161AFC;
-extern MonsterMoves *D_00161AF4;
+extern s8 btlItemCounts[];
+extern LearnedList *btlChrSkills;
+extern MonsterMoves *btlEggSpells;
 extern s32 gSpecialBattle;
-extern f32 D_00166028[];
-extern f32 D_00166058[];
+extern f32 btlUnitSpCostRate[];
+extern f32 btlUnitMpCostRate[];
 
 inline s8 inline_fn(Learned *arg0) {
     return arg0->move;
 }
 
-void func_0013E8F8(void) {
-    Menu *menu = *((Menu **) 0x1703C0);
+void BtlCmdListBuild(void) {
+    Menu *menu;
     s32 *entries = menu->entry;
     Item *new_var;
     s32 i;
     u16 n;
+
+    menu = *((Menu **) 0x1703C0);
     {
         s32 *p = entries;
         i = 200;
@@ -83,8 +85,8 @@ void func_0013E8F8(void) {
         while ((--i) > 0);
     }
     n = 0;
-    if (D_001703C8.mode == 0) {
-        if (D_001703C8.category == 4) {
+    if (btlSelectMenuMemory.mode == 0) {
+        if (btlSelectMenuMemory.category == 4) {
             s32 *entry = entries;
             s32 *list = menu->list;
             s32 *equipment = menu->actor->equipment;
@@ -100,13 +102,13 @@ void func_0013E8F8(void) {
                 }
             }
         } else
-            if (D_001703C8.category < 2) {
+            if (btlSelectMenuMemory.category < 2) {
             s32 first;
             s32 last;
             s32 *list;
             s32 *entry;
             s8 *count;
-            switch (D_001703C8.category) {
+            switch (btlSelectMenuMemory.category) {
                 case 0:
                     first = 0x65;
                     last = 0xC8;
@@ -118,7 +120,7 @@ void func_0013E8F8(void) {
             }
             list = menu->list;
             entry = &entries[n];
-            for (count = &D_00164F74[first]; first <= last; first++, count++) {
+            for (count = &btlItemCounts[first]; first <= last; first++, count++) {
                 if ((*count) > 0) {
                     *(list++) = first;
                     *(entry++) = 1;
@@ -130,7 +132,7 @@ void func_0013E8F8(void) {
             s32 *list;
             s32 *entry;
             s8 *count;
-            switch (D_001703C8.category) {
+            switch (btlSelectMenuMemory.category) {
                 case 2:
                     first = 0x12D;
                     last = 0x1F4;
@@ -142,7 +144,7 @@ void func_0013E8F8(void) {
             }
             entry = &entries[n];
             list = menu->list;
-            for (count = &D_00164F74[first]; first <= last; first++, count++) {
+            for (count = &btlItemCounts[first]; first <= last; first++, count++) {
                 if ((*count) > 0) {
                     if (((*(((u8 *) gItems[0]) + new_var[first].mask)) >> (menu->actor->data->character - 1)) & 1) {
                         *(list++) = first;
@@ -152,16 +154,16 @@ void func_0013E8F8(void) {
             }
         }
     } else
-        if (D_001703C8.category == 0) {
+        if (btlSelectMenuMemory.category == 0) {
         Actor *actor = menu->actor;
-        Learned *learned = D_00161AFC[actor->data->character].learned;
+        Learned *learned = btlChrSkills[actor->data->character].learned;
         s32 *list;
         s32 *entry;
         if (((u32) (gSpecialBattle - 0x65)) < 5) {
             if (gSpecialBattle < 0x68) {
-                learned = D_00161AFC[gSpecialBattle - 93].learned;
+                learned = btlChrSkills[gSpecialBattle - 93].learned;
             } else {
-                learned = D_00161AFC[gSpecialBattle - 92].learned;
+                learned = btlChrSkills[gSpecialBattle - 92].learned;
             }
         }
         list = menu->list;
@@ -171,7 +173,7 @@ void func_0013E8F8(void) {
                 if (learned->level > 0) {
                     *(list++) = inline_fn(learned);
                     *entry = learned->level;
-                    if ((((s32) floorf((D_00166028[actor->index] * gPartyMoves[inline_fn(learned)].cost) + 0.001f)) > actor->mp) || (actor->status & 0x40)) {
+                    if ((((s32) floorf((btlUnitSpCostRate[actor->index] * gPartyMoves[inline_fn(learned)].cost) + 0.001f)) > actor->mp) || (actor->status & 0x40)) {
                         *entry += 0x100;
                     }
                 } else {
@@ -182,25 +184,25 @@ void func_0013E8F8(void) {
             }
         }
     } else
-        if ((D_001703C8.category > 0) && (D_001703C8.category < 4)) {
+        if ((btlSelectMenuMemory.category > 0) && (btlSelectMenuMemory.category < 4)) {
         Actor *actor = menu->actor;
         Learned *learned;
         s32 *list;
         if (actor->monster >= 700) {
             list = menu->list;
-            learned = D_00161AF4[actor->monster - 700].group[0];
-            if (D_001703C8.category == 2) {
-                learned = D_00161AF4[actor->monster - 700].group[1];
+            learned = btlEggSpells[actor->monster - 700].group[0];
+            if (btlSelectMenuMemory.category == 2) {
+                learned = btlEggSpells[actor->monster - 700].group[1];
             }
-            if (D_001703C8.category == 3) {
-                learned = D_00161AF4[actor->monster - 700].group[2];
+            if (btlSelectMenuMemory.category == 3) {
+                learned = btlEggSpells[actor->monster - 700].group[2];
             }
             for (i = 0; i < 6; i++, learned++) {
                 if (inline_fn(learned) > 0) {
                     if (learned->level > 0) {
                         *(list++) = inline_fn(learned);
                         entries[n] = learned->level;
-                        if (((((s32) floorf((gPartyMoves[learned->move].cost * D_00166058[actor->index]) + 0.001f)) > actor->sp) || (actor->status & 0x20)) || (actor->flags & 0x800)) {
+                        if (((((s32) floorf((gPartyMoves[learned->move].cost * btlUnitMpCostRate[actor->index]) + 0.001f)) > actor->sp) || (actor->status & 0x20)) || (actor->flags & 0x800)) {
                             entries[n] += 0x100;
                         }
                     } else {

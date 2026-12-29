@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern s32 D_002387E8[];
+extern s32 gMenuLabelTexts[];
 extern void *gMenuTextTexList;
 
 void TextDrawSjisProportional(s32 id, void **out, s32 arg2, s32 arg3);
 
 void MenuDrawLabel(s32 index, s32 arg1) {
-    TextDrawSjisProportional(D_002387E8[index], &gMenuTextTexList, arg1, 0x100);
+    TextDrawSjisProportional(gMenuLabelTexts[index], &gMenuTextTexList, arg1, 0x100);
 }
 
 typedef struct  {
@@ -17,13 +17,13 @@ typedef struct  {
     u8 pad48[8];
 } Item;
 extern u8 *gSaveData;
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern s32 *gMenuEntryLists;
 extern s32 gMenuEntryListCounts[6];
 
 void MenuBuildItemLists(s32 flag) {
     u8 *save = gSaveData;
-    Item *item = mapModelTable;
+    Item *item = gItemTable;
     s8 *held;
     s32 i;
     gMenuEntryListCounts[0] = (gMenuEntryListCounts[1] = (gMenuEntryListCounts[2] = (gMenuEntryListCounts[3] = (gMenuEntryListCounts[4] = (gMenuEntryListCounts[5] = 0)))));
@@ -56,7 +56,7 @@ void MenuBuildItemLists(s32 flag) {
                 }
             } else {
                 u32 effect = item->effect;
-                if ((effect != 0xFFFFFFFF) && ((((u8 *) mapModelTable)[effect] >> (flag - 1)) & 1)) {
+                if ((effect != 0xFFFFFFFF) && ((((u8 *) gItemTable)[effect] >> (flag - 1)) & 1)) {
                     switch ((s8) (item->category - 4)) {
                         case 0:
                             gMenuEntryLists[gMenuEntryListCounts[0]++] = i;

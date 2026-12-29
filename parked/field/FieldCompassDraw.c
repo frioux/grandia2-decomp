@@ -56,19 +56,19 @@ typedef struct {
 extern Anims D_00240BE0;
 extern Place *D_0023A394;
 extern Party *gSaveData;
-extern PlaceList D_002373F8;
-extern NJS_SPRITE *D_00239DB4;
+extern PlaceList gFieldCompassPlaces;
+extern NJS_SPRITE *gFieldCompassSprites;
 extern View camField;
 extern Pad *gFieldPad;
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
 extern u16 gMsgState;
 extern s16 gMsgAutoCloseTimer;
-extern u8 *D_00236E1C;
-extern s32 D_00239424;
+extern u8 *gCompassTextBuffer;
+extern s32 gFieldPlayFrames;
 extern f32 D_00246A7C;
 extern f32 D_002373EC;
-extern f32 D_002373F0;
+extern f32 gFieldCompassDistance;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 FieldGetState(void);
 extern s32 FieldCamGetZoomMode(void);
@@ -117,22 +117,22 @@ s32 FieldCompassDraw(void) {
         ((void (*)(void)) (*((s32 *) 0x10066C)))();
     }
     for (i = 0; i < 16; i++) {
-        D_00239DB4[i].tanim = anims.anim;
+        gFieldCompassSprites[i].tanim = anims.anim;
     }
-    D_00239DB4[12].ang = camField.heading - ((s32) ((FldCamConfigGet()->angle * 65536.0) / 360.0));
-    ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[12], 7, -16.1f, 0x21);
-    ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[13], 8, -16.2f, 0x21);
-    if (D_002373F8.count == 0) {
+    gFieldCompassSprites[12].ang = camField.heading - ((s32) ((FldCamConfigGet()->angle * 65536.0) / 360.0));
+    ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[12], 7, -16.1f, 0x21);
+    ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[13], 8, -16.2f, 0x21);
+    if (gFieldCompassPlaces.count == 0) {
         if (FogIsOn()) {
             ((void (*)(void)) (*((s32 *) 0x100670)))();
         }
         return 1;
     }
-    place += D_002373F8.index[gSaveData->place];
+    place += gFieldCompassPlaces.index[gSaveData->place];
     at = PartyLeaderGetPosition();
     x = at[0];
     z = -at[2];
-    D_00239DB4[0].ang = camField.heading;
+    gFieldCompassSprites[0].ang = camField.heading;
     FadeGet(&stickX, &stickY);
     if (((gFieldPad->held & 0x208) == 0x200) && (stickY == 0.0f)) {
         if ((gMsgState & 0xF000) == 0xE000) {
@@ -145,18 +145,18 @@ s32 FieldCompassDraw(void) {
                     gSaveData->place++;
                 }
                 while (0);
-                if (gSaveData->place >= D_002373F8.count) {
+                if (gSaveData->place >= gFieldCompassPlaces.count) {
                     gSaveData->place = 0;
                 }
                 if (!EvtScnrFlagGet((u16) (gSaveData->place + 0x860))) {
                     break;
                 }
             }
-            while ((++i) < D_002373F8.count);
+            while ((++i) < gFieldCompassPlaces.count);
         }
         place = D_0023A394;
-        place += D_002373F8.index[gSaveData->place];
-        D_002373F0 = 99999.0f;
+        place += gFieldCompassPlaces.index[gSaveData->place];
+        gFieldCompassDistance = 99999.0f;
     }
     way.x = place->x - x;
     way.y = 0;
@@ -170,10 +170,10 @@ s32 FieldCompassDraw(void) {
     }
     actor = PartyMemberGet(0);
     if (((((actor->velX == 0.0f) && (actor->velY == 0.0f)) && (actor->velZ == 0.0f)) && (gFieldPad->stickY == 0.0f)) && (gFieldPad->stickX == 0.0f)) {
-        D_00246A7C = ((f32 (*)(f32)) (*((s32 *) 0x101978)))((f32) D_00239424);
-        D_00239DB4[0].ang += turn + ((s32) ((D_00246A7C * 65536.0) / 360.0));
+        D_00246A7C = ((f32 (*)(f32)) (*((s32 *) 0x101978)))((f32) gFieldPlayFrames);
+        gFieldCompassSprites[0].ang += turn + ((s32) ((D_00246A7C * 65536.0) / 360.0));
     } else {
-        D_00239DB4[0].ang += turn;
+        gFieldCompassSprites[0].ang += turn;
     }
     {
         f32 placeZ = -place->z;
@@ -181,24 +181,24 @@ s32 FieldCompassDraw(void) {
         dz = z - placeZ;
     }
     D_002373EC = ((f32 (*)(f32)) (*((s32 *) 0x100A4C)))((dx * dx) + (dz * dz));
-    if (D_002373F0 == 99999.0f) {
+    if (gFieldCompassDistance == 99999.0f) {
         s32 length;
-        ((void (*)(u8 *, s32, s32)) (*((s32 *) 0x10199C)))(D_00236E1C, 0, 0x400);
-        length = MsgTextCopy(place->name - 0x3000, D_00236E1C, 0);
+        ((void (*)(u8 *, s32, s32)) (*((s32 *) 0x10199C)))(gCompassTextBuffer, 0, 0x400);
+        length = MsgTextCopy(place->name - 0x3000, gCompassTextBuffer, 0);
         if (length != 0) {
-            MsgBuildFromString(D_00236E1C, length);
+            MsgBuildFromString(gCompassTextBuffer, length);
             gMsgAutoCloseTimer = 60;
         }
     }
     if (FieldCamGetZoomMode() >= 2) {
         if (D_002373EC <= 1000.0f) {
-            D_00239DB4[2].sx = (D_00239DB4[2].sy = 0.0f);
+            gFieldCompassSprites[2].sx = (gFieldCompassSprites[2].sy = 0.0f);
         } else
             if (D_002373EC <= 12000.0f) {
             size = (((D_002373EC - 1000.0f) / 11000.0f) * 0.7f) + 0.3;
-            D_00239DB4[2].sx = (D_00239DB4[2].sy = size);
+            gFieldCompassSprites[2].sx = (gFieldCompassSprites[2].sy = size);
         } else {
-            D_00239DB4[2].sx = (D_00239DB4[2].sy = 1.0f);
+            gFieldCompassSprites[2].sx = (gFieldCompassSprites[2].sy = 1.0f);
         }
     } else {
         if (D_002373EC <= 7500.0f) {
@@ -213,22 +213,22 @@ s32 FieldCompassDraw(void) {
         } else {
             size = 1.0f;
         }
-        D_00239DB4[2].sx = (D_00239DB4[2].sy = size);
+        gFieldCompassSprites[2].sx = (gFieldCompassSprites[2].sy = size);
     }
-    D_002373F0 = D_002373EC;
-    ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[0], 1, -16.0f, 0x21);
-    ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[2], 0, -16.2f, 0x21);
+    gFieldCompassDistance = D_002373EC;
+    ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[0], 1, -16.0f, 0x21);
+    ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[2], 0, -16.2f, 0x21);
     for (i = 0; i < 8; i++) {
-        if (i >= D_002373F8.count) {
-            ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 6, -16.0f, 0x21);
+        if (i >= gFieldCompassPlaces.count) {
+            ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[i + 4], 6, -16.0f, 0x21);
         } else
             if (EvtScnrFlagGet((u16) (i + 0x860))) {
-            ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 6, -16.0f, 0x21);
+            ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[i + 4], 6, -16.0f, 0x21);
         } else
             if (i == gSaveData->place) {
-            ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 5, -16.0f, 0x21);
+            ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[i + 4], 5, -16.0f, 0x21);
         } else {
-            ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&D_00239DB4[i + 4], 2, -16.0f, 0x21);
+            ((void (*)(NJS_SPRITE *, s32, f32, u32)) (*((s32 *) 0x100614)))(&gFieldCompassSprites[i + 4], 2, -16.0f, 0x21);
         }
     }
     if (FogIsOn()) {

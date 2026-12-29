@@ -10,16 +10,16 @@ typedef struct {
 
 extern s32 D_00237230;
 extern s32 D_00246738;
-extern s32 D_00246748;
+extern s32 gSndEmittersEnabled;
 
 Entry *FldCamConfigGet(void);
 
-s32 func_0019CA20(void) {
+s32 SndApplyMapSettings(void) {
     Entry *entry;
     s32 handle;
     s32 value;
 
-    D_00246748 = 1;
+    gSndEmittersEnabled = 1;
     entry = FldCamConfigGet();
     value = entry->unkA;
     D_00246738 = value;

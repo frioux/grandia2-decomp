@@ -36,12 +36,12 @@ typedef struct {
 } Obj1CD670;
 
 extern Pack1CD670 *gSaveData;
-extern s32 D_002397F8;
+extern s32 gFieldRunMode;
 extern s8 gParty;
-extern s32 D_002397F4;
+extern s32 gFieldInputLock;
 extern s8 gDebugEnabled;
-extern s32 D_00238A68;
-extern s8 D_00239804;
+extern s32 gPartyMoveFlags;
+extern s8 gFieldCollisionMode;
 extern Obj1CD670 *PartyMemberGet(s32 index);
 extern void MtxSinCos(s32 angle, f32 *a, f32 *b);
 
@@ -103,7 +103,7 @@ void PartyPadMove(Pad1CD670 *pad, Cam1CD670 *cam) {
             speed = 0.0f;
             still = 1;
         } else {
-            switch (D_002397F8) {
+            switch (gFieldRunMode) {
             case 0:
                 if (110.0f <= speed) {
                     speed = 30.0f;
@@ -134,14 +134,14 @@ void PartyPadMove(Pad1CD670 *pad, Cam1CD670 *cam) {
     if (PartyMemberGet(0)->floor == 0) {
         still = 1;
     }
-    if (D_002397F4 & 1) {
+    if (gFieldInputLock & 1) {
         still = 1;
     }
     if (still == 0) {
         if (gDebugEnabled == 1 && (pad->held & 6) == 6) {
             speed = 100.0f;
         }
-        if (!(D_00238A68 & 2) && 10.0f < speed) {
+        if (!(gPartyMoveFlags & 2) && 10.0f < speed) {
             speed = 10.0f;
         }
         if (speed <= 0.1f) {
@@ -168,7 +168,7 @@ void PartyPadMove(Pad1CD670 *pad, Cam1CD670 *cam) {
         o->heading = heading + cam->angle;
         o->vel[2] = dz;
     } else {
-        if (D_00239804 != 0) {
+        if (gFieldCollisionMode != 0) {
             return;
         }
         o->vel[2] = 0.0f;

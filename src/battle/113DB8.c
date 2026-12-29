@@ -13,17 +13,17 @@ extern s32 btlDebugUnit;
 extern char D_00167218[];
 extern char D_00167228[];
 extern char D_00167238[];
-extern void func_00113F48(void);
-extern void func_00113F50(void);
-extern void func_0010E350(s32, s32);
+extern void DebugItemDataPage(void);
+extern void DebugMagicDataPage(void);
+extern void DbgBtlPrintCursor(s32, s32);
 
-void func_00113DB8(void) {
+void DebugEtcMenu(void) {
     switch (btlFlags & 0xFFF0) {
         case 0x1310:
-            func_00113F48();
+            DebugItemDataPage();
             break;
         case 0x1320:
-            func_00113F50();
+            DebugMagicDataPage();
             break;
         default:
             if (btlPads.pressed & 0x10) {
@@ -53,7 +53,7 @@ void func_00113DB8(void) {
             }
         }
             (*((void (**)(s32, const char *)) njPrintSlot))(0x10007, D_00167218);
-            func_0010E350(1, btlDebugCursor + 9);
+            DbgBtlPrintCursor(1, btlDebugCursor + 9);
             (*((void (**)(s32, const char *)) njPrintSlot))(0x30009, D_00167228);
             (*((void (**)(s32, const char *)) njPrintSlot))(0x3000A, D_00167238);
             break;

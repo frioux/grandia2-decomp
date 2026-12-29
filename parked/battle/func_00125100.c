@@ -39,12 +39,12 @@ typedef struct {
 } Stage00125100;
 
 extern Unit00125100 D_00161B18_[] asm("btlUnits");
-extern s32 D_00161AB8;
+extern s32 btlFlareTexList;
 extern f32 envShadowLightBlend;
-extern Vec00125100 *D_0016D75C;
-extern f32 D_00164E58[];
+extern Vec00125100 *envShadowLightPosition;
+extern f32 envShadowMatrix[];
 extern Stage00125100 btlLight;
-extern Shadow00125100 D_001655E8;
+extern Shadow00125100 envStageParam;
 extern Part00125100 *UnitPartPosition(s32, s32);
 
 #define NORMALIZE (*(void (**)(Vec00125100 *)) njUnitVectorSlot)
@@ -70,7 +70,7 @@ extern Part00125100 *UnitPartPosition(s32, s32);
     }
 
 #define VERTICES()                      \
-    verts[0].colour = D_001655E8.colour[0] + D_001655E8.colour[1] + D_001655E8.colour[2]; \
+    verts[0].colour = envStageParam.colour[0] + envStageParam.colour[1] + envStageParam.colour[2]; \
     verts[1].v = 1.0f;                  \
     verts[2].v = 0.0f;                  \
     verts[1].u = 0.0f;                  \
@@ -91,7 +91,7 @@ extern Part00125100 *UnitPartPosition(s32, s32);
             }                                                           \
         } else {                                                        \
             height = 300.0f - part->y;                                  \
-            verts[0].colour += __fixunssfsi((f32) (u32) D_001655E8.alpha * unit->shade * height * 0.0033333334f) & 0xFF000000; \
+            verts[0].colour += __fixunssfsi((f32) (u32) envStageParam.alpha * unit->shade * height * 0.0033333334f) & 0xFF000000; \
             verts[3].colour = verts[0].colour;                          \
             verts[2].colour = verts[0].colour;                          \
             verts[1].colour = verts[0].colour;                          \
@@ -115,7 +115,7 @@ extern Part00125100 *UnitPartPosition(s32, s32);
 extern u32 __fixunssfsi(f32);
 extern f32 fabsf(f32);
 
-void func_00125100(void) {
+void EnvShadowDraw(void) {
     Unit00125100 *unit;
     Part00125100 *part;
     s32 i;
@@ -127,7 +127,7 @@ void func_00125100(void) {
     f32 d;
     f32 e;
 
-    (*(void (**)(s32 *)) njSetTextureSlot)(&D_00161AB8);
+    (*(void (**)(s32 *)) njSetTextureSlot)(&btlFlareTexList);
     (*(void (**)(s32)) njSetTextureNumSlot)(0);
     (*(void (**)(s32)) njDrawTexture3DExStartSlot)(1);
     if (envShadowLightBlend == 0.0f) {
@@ -135,7 +135,7 @@ void func_00125100(void) {
         Vertex00125100 verts[4];
 
         BEGIN();
-        njMultiMatrix(0, D_00164E58);
+        njMultiMatrix(0, envShadowMatrix);
         dir = btlLight.light;
         NORMALIZE(&dir);
         SIDES(dir)
@@ -155,25 +155,25 @@ void func_00125100(void) {
         for (i = 0, unit = D_00161B18_; i < 12; i++, unit++) {
             if (unit->state >= 2 && (unit->flags & 4) && 0.0f < unit->shade && (unit->flags & 1)) {
                 part = UnitPartPosition(i, 0);
-                v.x = unit->pos.x - D_0016D75C->x;
-                v.y = unit->pos.y - D_0016D75C->y;
-                v.z = unit->pos.z - D_0016D75C->z;
+                v.x = unit->pos.x - envShadowLightPosition->x;
+                v.y = unit->pos.y - envShadowLightPosition->y;
+                v.z = unit->pos.z - envShadowLightPosition->z;
                 NORMALIZE(&v);
                 v.x = (v.x - btlLight.light.x) * envShadowLightBlend + btlLight.light.x;
                 v.z = (v.z - btlLight.light.z) * envShadowLightBlend + btlLight.light.z;
                 v.y = (v.y - btlLight.light.y) * envShadowLightBlend + btlLight.light.y;
-                D_00164E58[6] = -v.z / v.y;
-                D_00164E58[4] = -v.x / v.y;
+                envShadowMatrix[6] = -v.z / v.y;
+                envShadowMatrix[4] = -v.x / v.y;
                 NORMALIZE(&v);
                 SIDES(v)
                 BEGIN();
-                njMultiMatrix(0, D_00164E58);
+                njMultiMatrix(0, envShadowMatrix);
                 PARTS()
                 njPopMatrixEx();
             }
         }
-        D_00164E58[6] = -btlLight.light.z / btlLight.light.y;
-        D_00164E58[4] = -btlLight.light.x / btlLight.light.y;
+        envShadowMatrix[6] = -btlLight.light.z / btlLight.light.y;
+        envShadowMatrix[4] = -btlLight.light.x / btlLight.light.y;
     }
     (*(void (**)(void)) njDrawTexture3DExEndSlot)();
 }

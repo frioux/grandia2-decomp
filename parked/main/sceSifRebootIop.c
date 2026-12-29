@@ -1,5 +1,5 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
-/* score 340: registers of the two strings and the form of the second copy loop. */
+/* score 395: registers of the two strings and the form of the second copy loop. */
 #include "common.h"
 
 s32 printf();
@@ -19,17 +19,14 @@ s32 sceSifRebootIop(char *arg0) {
     for (s = arg0; (*s) != 0; s++) {
     }
     if (((u32) ((s + 11) - arg0)) > 0x50) {
-        printf(D_004012E0, d);
+        printf(D_004012E0, arg0);
         return 0;
     }
     sceSifInitRpc(0);
     sceSifExitRpc();
     d = buf;
     while ((*src) != 0) {
-        do {
-            *(d++) = *(src++);
-        }
-        while (0);
+            *d++ = *src++;
     }
     for (s = arg0; (*s) != 0; s++) {
         *(d++) = *s;

@@ -15,7 +15,7 @@ typedef struct {
 extern volatile s32 gsVblankCount, gsVblankSinceSwap, gsDisplayField;
 extern s32 gsSwapThreadId;
 extern s32 gsFrameCount;
-extern volatile s32 D_002E70C8;
+extern volatile s32 gsSwapBothFields;
 extern u8 gsSwapThreadStack[];
 extern u8 threadGp[];
 extern void gsInitDisplay(void), gsSwapThread(void);
@@ -26,7 +26,7 @@ extern void vifAddCntTag(void);
 extern s32 printf(const char *, ...);
 extern char D_003FD5F8[];
 extern void D_0025FB68(void);
-extern void func_002A4740(s32, void (*)(void), s32);
+extern void AddIntcHandler(s32, void (*)(void), s32);
 extern void EnableIntc(s32);
 
 void gsSwapThreadInit(void) {
@@ -37,7 +37,7 @@ void gsSwapThreadInit(void) {
     gsVblankSinceSwap = 0;
     gsDisplayField = 0;
     gsFrameCount = 0;
-    D_002E70C8 = 0;
+    gsSwapBothFields = 0;
     gsInitDisplay();
     p.entry = gsSwapThread;
     p.stack = gsSwapThreadStack;
@@ -54,6 +54,6 @@ void gsSwapThreadInit(void) {
         }
     }
     vifAddCntTag();
-    func_002A4740(2, D_0025FB68, 0);
+    AddIntcHandler(2, D_0025FB68, 0);
     EnableIntc(2);
 }

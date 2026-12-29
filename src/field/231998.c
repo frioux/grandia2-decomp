@@ -7,7 +7,7 @@ typedef struct  {
     u32 color;
 } S231998;
 
-void func_00231998(f32 x, f32 y, f32 z) {
+void LaneGameDrawSquare(f32 x, f32 y, f32 z) {
     S231998 v[4];
     v[0].color = -1;
     v[1].color = -1;

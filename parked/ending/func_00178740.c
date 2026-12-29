@@ -1,5 +1,4 @@
-// Parked: score 385.
-/* volatile in delay slots */
+// Parked: score 280.
 #include "common.h"
 #include "slots.h"
 
@@ -36,23 +35,23 @@ extern s32 D_0017FA70;
 extern s32 D_0017FA74;
 extern s32 D_0017FA78;
 extern s32 D_0017FA7C;
-extern Sound17FA98 D_0017FA98;
+extern Sound17FA98 gEndingSoundHandles;
 extern Fade17FAB0 endingFade;
-extern void *D_0017FAC8;
+extern void *gEndingTextureBuffer;
 extern s32 D_0017FC34;
-extern u8 D_0017FC38[];
-extern u8 D_0017FC98[];
-extern void *D_0018285C;
+extern u8 endingTexList[];
+extern u8 gEndingTexMemList[];
+extern void *gEndingWorkBuffer;
 
-void func_00178CC8(void);
-void func_00178FA8(void);
-void func_001796F8(void);
-void func_001797E0(void);
-void func_0017BEB0(Sound17FA98 *);
+void EndingVsyncCallback(void);
+void EndingLoadResources(void);
+void EndingInitTextTextures(void);
+void TextInit(void);
+void SoundInit();
 s32 SoundPlayOnce(s32);
-void func_0017D1D0(Fade17FAB0 *);
+s32 EndingInitLineQuads();
 
-void func_00178740(void) {
+void EndingInit(void) {
     s32 voice;
     f32 scale;
     switch (syCblCheckBroadcast()) {
@@ -74,38 +73,41 @@ void func_00178740(void) {
     (*((void (**)(s32, s32)) func_002510C0_4Slot))(0xF, 6);
     njSetBackColor(0, 0, 0);
     njInitVertexBuffer(0x27100, 0, 0x27100, 0, 0);
-    func_0025F2C8(&D_0017FA6C, &D_0017FA70);
+    syMallocStat(&D_0017FA6C, &D_0017FA70);
     D_0017FA74 = njCalcTexture(0);
     D_0017FA7C = njCalcTexture(2);
     D_0017FA78 = njCalcTexture(1);
     njInitPrint(0, 0, 0);
     (*((void (**)(s32)) njPrintSizeSlot))(0x10);
     (*((void (**)(s32)) njPrintColorSlot))(D_0017FA08);
-    D_0017FAC8 = (*((s32 *(**)(s32)) memAllocSlot))(0x5000);
-    njInitTextureBuffer(D_0017FAC8, 0x5000);
-    (*((void (**)(u8 *, s32)) njInitTextureSlot))(D_0017FC98, 0x80);
-    (*((void (**)(void (*)(void))) njSetVSyncFunctionSlot))(func_00178CC8);
-    func_001797E0();
+    gEndingTextureBuffer = (*((s32 *(**)(s32)) memAllocSlot))(0x5000);
+    njInitTextureBuffer(gEndingTextureBuffer, 0x5000);
+    (*((void (**)(u8 *, s32)) njInitTextureSlot))(gEndingTexMemList, 0x80);
+    (*((void (**)(void (*)(void))) njSetVSyncFunctionSlot))(EndingVsyncCallback);
+    TextInit();
     D_0017FA40.unk14 = 0;
-    D_0017FA40.unk18 = D_0017FC38;
+    D_0017FA40.unk18 = endingTexList;
     D_0017FA40.unkC = 1.0f;
     D_0017FA40.unk10 = 1.0f;
     D_0017FA40.unk1C = D_0017FA18;
-    D_0018285C = (*((s32 *(**)(s32)) memAllocSlot))(0x4000);
-    D_0017FA98.unkC = -1;
-    D_0017FA98.unk0 = -1;
-    D_0017FA98.unk10 = -1;
-    D_0017FA98.unk4 = -1;
-    func_0017BEB0(&D_0017FA98);
-    D_0017FA98.unk0 = SoundPlayOnce(0x6C1);
-    func_00178FA8();
-    func_001796F8();
+    gEndingWorkBuffer = (*((s32 *(**)(s32)) memAllocSlot))(0x4000);
+    gEndingSoundHandles.unkC = -1;
+    gEndingSoundHandles.unk0 = -1;
+    gEndingSoundHandles.unk10 = -1;
+    gEndingSoundHandles.unk4 = -1;
+    SoundInit();
+    gEndingSoundHandles.unk0 = SoundPlayOnce(0x6C1);
+    EndingLoadResources();
+    EndingInitTextTextures();
     endingFade.active = 1;
     endingFade.alpha = 1.0f;
     endingFade.depth = -1.0f;
     endingFade.step = -0.15f;
     endingFade.color = 0;
+    do {
+    }
+    while (0);
     endingFade.target = 0.0f;
-    func_0017D1D0(&endingFade);
+    EndingInitLineQuads();
     njFadeDisable();
 }

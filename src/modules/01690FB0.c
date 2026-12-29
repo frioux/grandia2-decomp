@@ -54,8 +54,8 @@ void func_01690FB0(s32 a0, s32 a1) {
     case 7:
         func_01691B30(a0, a1);
         if (M(s32, a1, 0x4) == 60) {
-            func_0011DEB0(M(s32, a0, 0x18), 0);
-            func_00117848(1, 0x80ffffff, 0xffffff, 30);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
+            BtlFadeStart(1, 0x80ffffff, 0xffffff, 30);
             vC = (s32)((u8 *)&((struct { u8 pad[0x75c]; struct { u8 b[32]; } e[1]; } *)a1)->e[M(s32, a1, 0x175c)]);
             v8 = (a1 + 0x75c);
             while ((u32)v8 < vC) {

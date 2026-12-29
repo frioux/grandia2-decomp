@@ -1,31 +1,31 @@
 #include "common.h"
 #include "slots.h"
 
-extern s8 D_0010ACA0;
-extern f32 D_0010ACA4;
-extern f32 D_0010ACA8;
+extern s8 gFadeMode;
+extern f32 gFadeStep;
+extern f32 gFadeLevel;
 
-s32 func_00108670(void) {
+s32 FadeUpdate(void) {
     s32 state = 0;
 
-    switch (D_0010ACA0) {
+    switch (gFadeMode) {
     case 1:
         state = 1;
-        D_0010ACA8 -= D_0010ACA4;
-        if (D_0010ACA8 <= 0.0f) {
-            D_0010ACA8 = 0.0f;
-            D_0010ACA0 = 0;
+        gFadeLevel -= gFadeStep;
+        if (gFadeLevel <= 0.0f) {
+            gFadeLevel = 0.0f;
+            gFadeMode = 0;
         }
-        func_00258FA8(D_0010ACA8);
+        thSetFadeAlpha(gFadeLevel);
         break;
     case 2:
         state = 2;
-        D_0010ACA8 += D_0010ACA4;
-        if (1.0f <= D_0010ACA8) {
-            D_0010ACA8 = 1.0f;
-            D_0010ACA0 = 0;
+        gFadeLevel += gFadeStep;
+        if (1.0f <= gFadeLevel) {
+            gFadeLevel = 1.0f;
+            gFadeMode = 0;
         }
-        func_00258FA8(D_0010ACA8);
+        thSetFadeAlpha(gFadeLevel);
         break;
     }
     return state;

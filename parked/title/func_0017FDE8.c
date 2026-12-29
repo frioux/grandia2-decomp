@@ -21,10 +21,10 @@ typedef struct {
     u32 num;
 } Quad;
 
-extern NJS_TEXLIST titleTexList;
-extern NJS_TEXANIM D_0018D628;
-extern void func_001815E0(Quad *, s32, s32, Color *, f32);
-extern void func_00181A08(NJS_SPRITE *, s32, f32, u32);
+extern NJS_TEXLIST titleCardTexList;
+extern NJS_TEXANIM gMenuWindowTexAnims;
+extern void DrawTriangle2DScaled(Quad *, s32, s32, Color *, f32);
+extern void DrawSprite2D(NJS_SPRITE *, s32, f32, u32);
 
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
@@ -38,7 +38,7 @@ typedef struct {
     f32 pri;
 } Window;
 
-void func_0017FDE8(Window *win, s32 kind) {
+void MenuDrawWindow(Window *win, s32 kind) {
     Quad p2c;
     NJS_POINT2 points[4];
     Color col[4];
@@ -72,80 +72,80 @@ void func_0017FDE8(Window *win, s32 kind) {
     p2c.p[0].y = p2c.p[1].y = win->y;
     p2c.p[1].x = p2c.p[3].x = win->x + win->w;
     p2c.p[2].y = p2c.p[3].y = win->y + win->h;
-    func_001815E0(&p2c, 2, 0x62, col, win->pri + 0.01f - 2.0f);
+    DrawTriangle2DScaled(&p2c, 2, 0x62, col, win->pri + 0.01f - 2.0f);
     argb.a = win->alpha;
     argb.r = argb.g = argb.b = 1.0f;
     njSetConstantMaterialFn(&argb);
     w = win->w + 16.0f;
     h = win->h + 16.0f;
     sprite.ang = 0;
-    sprite.tlist = &titleTexList;
-    sprite.tanim = &D_0018D628;
+    sprite.tlist = &titleCardTexList;
+    sprite.tanim = &gMenuWindowTexAnims;
     sprite.p.x = win->x - 16.0f;
     sprite.p.y = win->y - 16.0f;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0;
-    func_00181A08(&sprite, 0, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 0, win->pri + 0.01f, 0x22);
     sprite.p.x += 16.0f;
-    func_00181A08(&sprite, 8, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 8, win->pri + 0.01f, 0x22);
     sprite.p.x -= 16.0f;
     sprite.p.y += 16.0f;
-    func_00181A08(&sprite, 9, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 9, win->pri + 0.01f, 0x22);
     sprite.p.y -= 16.0f;
     sprite.p.x += w;
-    func_00181A08(&sprite, 1, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 1, win->pri + 0.01f, 0x22);
     sprite.p.x -= 16.0f;
-    func_00181A08(&sprite, 0xA, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 0xA, win->pri + 0.01f, 0x22);
     sprite.p.x += 16.0f;
     sprite.p.y += 16.0f;
-    func_00181A08(&sprite, 0xB, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 0xB, win->pri + 0.01f, 0x22);
     sprite.p.y -= 16.0f;
     sprite.p.y += h;
-    func_00181A08(&sprite, 3, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 3, win->pri + 0.01f, 0x22);
     sprite.p.x -= 16.0f;
-    func_00181A08(&sprite, 0xE, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 0xE, win->pri + 0.01f, 0x22);
     sprite.p.x += 16.0f;
     sprite.p.y -= 16.0f;
-    func_00181A08(&sprite, 0xF, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 0xF, win->pri + 0.01f, 0x22);
     sprite.p.y += 16.0f;
     sprite.p.x -= w;
-    func_00181A08(&sprite, 2, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 2, win->pri + 0.01f, 0x22);
     sprite.p.x += 16.0f;
-    func_00181A08(&sprite, 0xC, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 0xC, win->pri + 0.01f, 0x22);
     sprite.p.x -= 16.0f;
     sprite.p.y -= 16.0f;
-    func_00181A08(&sprite, 0xD, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 0xD, win->pri + 0.01f, 0x22);
     sprite.sy = 1.0f;
     sprite.p.x = win->x + 16.0f;
     sprite.p.y = win->y - 16.0f;
     sprite.sx = (s32)(win->w * 0.0625f) - 1;
-    func_00181A08(&sprite, 4, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 4, win->pri + 0.01f, 0x22);
     sprite.p.y += h;
-    func_00181A08(&sprite, 5, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 5, win->pri + 0.01f, 0x22);
     if (win->w % 16) {
         sprite.sy = 1.0f;
         sprite.p.y = win->y - 16.0f;
         sprite.sx = (win->w % 16) * 0.0625f;
-        func_00181A08(&sprite, 4, win->pri + 0.01f, 0x22);
+        DrawSprite2D(&sprite, 4, win->pri + 0.01f, 0x22);
         sprite.p.y += h;
-        func_00181A08(&sprite, 5, win->pri + 0.01f, 0x22);
+        DrawSprite2D(&sprite, 5, win->pri + 0.01f, 0x22);
         sprite.p.x += 16.0f;
     }
     sprite.sx = 1.0f;
     sprite.p.y = win->y + 16.0f;
     sprite.p.x = win->x - 16.0f;
     sprite.sy = (s32)(win->h * 0.0625f) - 1;
-    func_00181A08(&sprite, 6, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 6, win->pri + 0.01f, 0x22);
     sprite.p.x += w;
-    func_00181A08(&sprite, 7, win->pri + 0.01f, 0x22);
+    DrawSprite2D(&sprite, 7, win->pri + 0.01f, 0x22);
     if (win->h % 16) {
         sprite.sx = 1.0f;
         sprite.p.x = win->x - 16.0f;
         sprite.sy = (win->h % 16) * 0.0625f;
-        func_00181A08(&sprite, 6, win->pri + 0.01f, 0x22);
+        DrawSprite2D(&sprite, 6, win->pri + 0.01f, 0x22);
         sprite.p.x += w;
-        func_00181A08(&sprite, 7, win->pri + 0.01f, 0x22);
+        DrawSprite2D(&sprite, 7, win->pri + 0.01f, 0x22);
         sprite.p.y += 16.0f;
     }
     white.r = white.a = 1.0f;

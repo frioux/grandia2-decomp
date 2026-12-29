@@ -80,26 +80,26 @@ typedef struct {
 
 extern s32 btlPhase;
 extern s32 btlActingUnit;
-extern Move0011CE28 *D_00161B00;
-extern s32 D_00165E78[];
-extern f32 D_00165EA8[];
-extern f32 D_00165ED8[];
-extern s32 D_00165FC8[];
-extern f32 D_00166138[];
+extern Move0011CE28 *btlChrParams;
+extern s32 btlUnitSpTakeBonus[];
+extern f32 btlUnitHpDrainRate[];
+extern f32 btlUnitMpDrainRate[];
+extern s32 btlUnitDamageIgnore[];
+extern f32 btlUnitMpAbsorb[];
 extern f32 D_00167660[];
-extern f32 D_001656D0[];
-extern s32 D_001660B8[];
-extern void func_0011A2C8(Unit0011CE28 *, s32);
-extern void func_0011BD68(Unit0011CE28 *, s32, s32, s32);
-extern s32 func_0011C588(Unit0011CE28 *, s32);
-extern void func_0011C9A8(Unit0011CE28 *, f32, s32, s32);
-extern void func_0011CB08(Hit0011CE28 *);
-extern void func_0011CD30(Unit0011CE28 *, Unit0011CE28 *);
-extern void func_0011E488(Hit0011CE28 *);
-extern void func_0011F6F0(s32, s32, f32 *, s32);
-extern void func_00137438(s32, Unit0011CE28 *);
+extern f32 btlChar3Gauge[];
+extern s32 btlUnitPendingReflect[];
+extern void BtlUnitSetState(Unit0011CE28 *, s32);
+extern void BtlUnitApplyDamage(Unit0011CE28 *, s32, s32, s32);
+extern s32 UnitStatusApply(Unit0011CE28 *, s32);
+extern void BtlUnitHitReact(Unit0011CE28 *, f32, s32, s32);
+extern void BtlHitShowEffect(Hit0011CE28 *);
+extern void BtlHitStoreActionDamage(Unit0011CE28 *, Unit0011CE28 *);
+extern void BtlHitCalc(Hit0011CE28 *);
+extern void FxHitSpawn(s32, s32, f32 *, s32);
+extern void DamageGaugeAdd(s32, Unit0011CE28 *);
 extern void BtlHudDamageNumSpawn(s32, f32 *, s32);
-extern void func_001387B0(Unit0011CE28 *, s32);
+extern void BtlHudStatChangeShow(Unit0011CE28 *, s32);
 extern f32 *UnitPartPosition(s32, s32);
 extern s32 SePlay(s32, f32 *);
 
@@ -133,7 +133,7 @@ extern s32 SePlay(s32, f32 *);
 #define IS_HARM ((hit.flags & 0xF) < 5 || (hit.flags & 0xF) == 8)
 
 /* Applies one hit of an action to its target. */
-void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
+void BtlHitResolve(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
     Hit0011CE28 hit;
     Vital0011CE28 *vital = &target->vital;
     s32 value;
@@ -148,12 +148,12 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
     hit.attacker = attacker;
     hit.target = target;
     hit.facing = facing;
-    func_0011E488(&hit);
+    BtlHitCalc(&hit);
     if (vital->hp <= 0 && !((hit.effects & 0x80) && IS_HARM)) {
         return;
     }
     if (hit.type == 0xE) {
-        func_0011CD30(attacker, target);
+        BtlHitStoreActionDamage(attacker, target);
         return;
     }
     if (!IS_HARM) {
@@ -179,7 +179,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
                     if ((f32) RAND() * 0.000030517578125f < chance) {
                         target->next_state = target->state;
                         target->next_step = target->step;
-                        func_0011A2C8(target, 0x44);
+                        BtlUnitSetState(target, 0x44);
                         return;
                     }
                 }
@@ -198,7 +198,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
                 hit.stats[0] = 0;
             }
         }
-        hit.effects = func_0011C588(target, hit.effects);
+        hit.effects = UnitStatusApply(target, hit.effects);
         if ((hit.effects & 8) && !IS_HARM) {
             hit.stun = 0;
         }
@@ -242,7 +242,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             if (changed & 8) {
                 vital->speed = D_00167660[vital->buffs[3] + 5];
             }
-            func_001387B0(target, changed);
+            BtlHudStatChangeShow(target, changed);
             value -= vital->buffs[0];
             value -= vital->buffs[1];
             value -= vital->buffs[2];
@@ -256,31 +256,31 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
         if ((hit.flags & 0xF) < 4) {
             switch (hit.flags & 0xF) {
             case 1:
-                func_00137438(-1, target);
+                DamageGaugeAdd(-1, target);
                 vital->hp += hit.damage;
                 RANGE(vital->hp, vital->hp_max)
                 if (hit.damage >= 1000) {
-                    func_0011F6F0(2, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(2, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
                 } else {
-                    func_0011F6F0(4, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(4, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
                 }
                 break;
             case 2:
                 vital->mp += hit.damage;
                 RANGE(vital->mp, vital->mp_max)
                 if (hit.damage >= 100) {
-                    func_0011F6F0(5, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(5, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
                 } else {
-                    func_0011F6F0(6, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(6, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
                 }
                 break;
             case 3:
                 vital->sp += hit.damage;
                 RANGE(vital->sp, vital->sp_max)
                 if (hit.damage >= 100) {
-                    func_0011F6F0(7, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(7, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
                 } else {
-                    func_0011F6F0(8, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
+                    FxHitSpawn(8, target->id, UnitPartPosition(target->id, 1), (facing - 0x8000) & 0xFFFF);
                 }
                 break;
             }
@@ -311,7 +311,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             hit.stun = 0;
         }
     }
-    if (D_00165FC8[target->id] >= hit.damage) {
+    if (btlUnitDamageIgnore[target->id] >= hit.damage) {
         hit.damage = 0;
     }
     if (hit.damage <= 0 && (hit.flags & 0xF) != 0xF && hit.kind != 0x43) {
@@ -323,38 +323,38 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
         }
         hit.push = 0;
     }
-    func_0011CB08(&hit);
+    BtlHitShowEffect(&hit);
     if (!(hit.effects & 6) || IS_HARM) {
         vital->status &= ~2;
         if (hit.stun > 0 && target->id >= 4) {
             target->rank = 5;
         }
-        func_0011C9A8(target, hit.power, facing, hit.kind);
+        BtlUnitHitReact(target, hit.power, facing, hit.kind);
     }
     if (target->id < 4) {
-        if (D_00166138[target->id] > 0.0f && (hit.flags & 0xF) == 6) {
-            vital->mp = (f32) vital->mp + ROUND((f32) hit.damage * D_00166138[target->id]);
+        if (btlUnitMpAbsorb[target->id] > 0.0f && (hit.flags & 0xF) == 6) {
+            vital->mp = (f32) vital->mp + ROUND((f32) hit.damage * btlUnitMpAbsorb[target->id]);
             RANGE(vital->mp, vital->mp_max)
         }
         move = target->models->id - 1;
         switch (target->state) {
         case 0x42:
-            vital->sp += D_00161B00[move].sp_take + D_00165E78[target->id];
+            vital->sp += btlChrParams[move].sp_take + btlUnitSpTakeBonus[target->id];
             RANGE(vital->sp, vital->sp_max)
             break;
         case 0x43:
-            vital->sp += D_00161B00[move].sp_big + D_00165E78[target->id];
+            vital->sp += btlChrParams[move].sp_big + btlUnitSpTakeBonus[target->id];
             RANGE(vital->sp, vital->sp_max)
             break;
         default:
-            vital->sp += D_00161B00[move].sp_other + D_00165E78[target->id];
+            vital->sp += btlChrParams[move].sp_other + btlUnitSpTakeBonus[target->id];
             RANGE(vital->sp, vital->sp_max)
             break;
         }
     }
     if (btlActingUnit == 0xC && (hit.flags & 0xF) == 5) {
-        if (D_00165EA8[attacker->id] > 0.0f) {
-            value = ROUND((f32) hit.damage * D_00165EA8[attacker->id]);
+        if (btlUnitHpDrainRate[attacker->id] > 0.0f) {
+            value = ROUND((f32) hit.damage * btlUnitHpDrainRate[attacker->id]);
             if (vital->hp < value) {
                 value = vital->hp;
             }
@@ -363,8 +363,8 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             BtlHudDamageNumSpawn(value, UnitPartPosition(attacker->id, 1), 1);
             SePlay(0xA, target->pos);
         }
-        if (D_00165ED8[attacker->id] > 0.0f) {
-            value = ROUND((f32) hit.damage * D_00165ED8[attacker->id]);
+        if (btlUnitMpDrainRate[attacker->id] > 0.0f) {
+            value = ROUND((f32) hit.damage * btlUnitMpDrainRate[attacker->id]);
             if (vital->mp < value) {
                 value = vital->mp;
             }
@@ -376,7 +376,7 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             SePlay(0xA, target->pos);
         }
         if (attacker->id >= 4 || attacker->models->id != 3) {
-            D_001660B8[target->id] = (hit.damage & 0xFFFF) + (attacker->id << 16);
+            btlUnitPendingReflect[target->id] = (hit.damage & 0xFFFF) + (attacker->id << 16);
         }
     }
     if (hit.type >= 0x1F) {
@@ -403,23 +403,23 @@ void func_0011CE28(Unit0011CE28 *attacker, Unit0011CE28 *target, s32 facing) {
             return;
         }
     }
-    func_0011BD68(target, hit.damage, hit.push, hit.stun);
+    BtlUnitApplyDamage(target, hit.damage, hit.push, hit.stun);
     if (target->id < 4 && target->models->id == 3) {
         switch (target->state) {
         case 0x41:
-            D_001656D0[0] += (f32) RAND() * 0.000030517578125f * 3.0f + 2.0f;
-            if (100.0f <= D_001656D0[0]) {
-                D_001656D0[1] = 0.33f;
+            btlChar3Gauge[0] += (f32) RAND() * 0.000030517578125f * 3.0f + 2.0f;
+            if (100.0f <= btlChar3Gauge[0]) {
+                btlChar3Gauge[1] = 0.33f;
             }
             break;
         case 0x42:
-            D_001656D0[0] += (f32) RAND() * 0.000030517578125f * 4.0f + 3.0f;
-            if (100.0f <= D_001656D0[0]) {
-                D_001656D0[1] = 0.5f;
+            btlChar3Gauge[0] += (f32) RAND() * 0.000030517578125f * 4.0f + 3.0f;
+            if (100.0f <= btlChar3Gauge[0]) {
+                btlChar3Gauge[1] = 0.5f;
             }
             break;
         case 0x43:
-            D_001656D0[0] += (f32) RAND() * 0.000030517578125f * 4.0f + 3.0f;
+            btlChar3Gauge[0] += (f32) RAND() * 0.000030517578125f * 4.0f + 3.0f;
             break;
         }
     }

@@ -51,11 +51,11 @@ extern Member *PartyMemberGet(s32);
 extern s32 func_001D3E08(void);
 extern Monster *ChrTenantGet(s32);
 extern s32 FieldModelTouchesParty(Model *);
-extern void func_001FB0E8(Monster *);
+extern void FieldBattleStart(Monster *);
 extern s32 MsgBlocksPlay(void);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void ScriptFlagsSet(s32, s32, s32);
-extern s32 D_00239358;
+extern s32 gFieldMonsterContactOn;
 extern s32 D_00239360;
 extern s32 D_00239364;
 
@@ -67,7 +67,7 @@ void FieldMonsterContact(void) {
     s32 i;
     s32 j;
 
-    if (D_00239358 == 0 || ScriptFlagTestBit(0x19, 0, 1) != 0 || EvtScnrFlagGet(0x8F0) == 1 || MsgBlocksPlay() == 1) {
+    if (gFieldMonsterContactOn == 0 || ScriptFlagTestBit(0x19, 0, 1) != 0 || EvtScnrFlagGet(0x8F0) == 1 || MsgBlocksPlay() == 1) {
         return;
     }
     count = func_001D3E08();
@@ -102,7 +102,7 @@ void FieldMonsterContact(void) {
                 }
                 D_00239360 = 1;
                 D_00239364 = 0;
-                func_001FB0E8(monster);
+                FieldBattleStart(monster);
                 return;
             }
             for (j = 1; j < 4; j++) {
@@ -126,7 +126,7 @@ void FieldMonsterContact(void) {
                         }
                         D_00239360 = 1;
                         D_00239364 = 0;
-                        func_001FB0E8(monster);
+                        FieldBattleStart(monster);
                         break;
                     }
                 }

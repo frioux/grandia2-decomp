@@ -8,7 +8,7 @@ void func_002A4640(void) {
     __asm__ volatile("addiu $3,$0,0x0\n\tsyscall");
 }
 
-void func_002A4650(void) {
+void ResetEE(void) {
     __asm__ volatile("addiu $3,$0,0x1\n\tsyscall");
 }
 
@@ -44,35 +44,35 @@ void func_002A46D0(void) {
     __asm__ volatile("addiu $3,$0,0x9\n\tsyscall");
 }
 
-void func_002A46E0(void) {
+void AddSbusIntcHandler(void) {
     __asm__ volatile("addiu $3,$0,0xA\n\tsyscall");
 }
 
-void func_002A46F0(void) {
+void RemoveSbusIntcHandler(void) {
     __asm__ volatile("addiu $3,$0,0xB\n\tsyscall");
 }
 
-void func_002A4700(void) {
+void Interrupt2Iop(void) {
     __asm__ volatile("addiu $3,$0,0xC\n\tsyscall");
 }
 
-void func_002A4710(void) {
+void SetVTLBRefillHandler(void) {
     __asm__ volatile("addiu $3,$0,0xD\n\tsyscall");
 }
 
-void func_002A4720(void) {
+void SetVCommonHandler(void) {
     __asm__ volatile("addiu $3,$0,0xE\n\tsyscall");
 }
 
-void func_002A4730(void) {
+void SetVInterruptHandler(void) {
     __asm__ volatile("addiu $3,$0,0xF\n\tsyscall");
 }
 
-void func_002A4740(void) {
+void AddIntcHandler(void) {
     __asm__ volatile("addiu $3,$0,0x10\n\tsyscall");
 }
 
-void func_002A4750(void) {
+void AddIntcHandler2(void) {
     __asm__ volatile("addiu $3,$0,0x10\n\tsyscall");
 }
 
@@ -84,7 +84,7 @@ void AddDmacHandler(void) {
     __asm__ volatile("addiu $3,$0,0x12\n\tsyscall");
 }
 
-void func_002A4780(void) {
+void AddDmacHandler2(void) {
     __asm__ volatile("addiu $3,$0,0x12\n\tsyscall");
 }
 
@@ -164,15 +164,15 @@ void TerminateThread(void) {
     __asm__ volatile("addiu $3,$0,0x25\n\tsyscall");
 }
 
-void func_002A48C0(void) {
+void iTerminateThread(void) {
     __asm__ volatile("addiu $3,$0,-0x26\n\tsyscall");
 }
 
-void func_002A48D0(void) {
+void DisableDispatchThread(void) {
     __asm__ volatile("addiu $3,$0,0x27\n\tsyscall");
 }
 
-void func_002A48E0(void) {
+void EnableDispatchThread(void) {
     __asm__ volatile("addiu $3,$0,0x28\n\tsyscall");
 }
 
@@ -180,7 +180,7 @@ void ChangeThreadPriority(void) {
     __asm__ volatile("addiu $3,$0,0x29\n\tsyscall");
 }
 
-void func_002A4900(void) {
+void iChangeThreadPriority(void) {
     __asm__ volatile("addiu $3,$0,-0x2A\n\tsyscall");
 }
 
@@ -188,7 +188,7 @@ void RotateThreadReadyQueue(void) {
     __asm__ volatile("addiu $3,$0,0x2B\n\tsyscall");
 }
 
-void func_002A4920(void) {
+void _iRotateThreadReadyQueue(void) {
     __asm__ volatile("addiu $3,$0,-0x2C\n\tsyscall");
 }
 
@@ -196,7 +196,7 @@ void ReleaseWaitThread(void) {
     __asm__ volatile("addiu $3,$0,0x2D\n\tsyscall");
 }
 
-void func_002A4940(void) {
+void iReleaseWaitThread(void) {
     __asm__ volatile("addiu $3,$0,-0x2E\n\tsyscall");
 }
 
@@ -208,7 +208,7 @@ void ReferThreadStatus(void) {
     __asm__ volatile("addiu $3,$0,0x30\n\tsyscall");
 }
 
-void func_002A4970(void) {
+void iReferThreadStatus(void) {
     __asm__ volatile("addiu $3,$0,-0x31\n\tsyscall");
 }
 
@@ -220,15 +220,15 @@ void WakeupThread(void) {
     __asm__ volatile("addiu $3,$0,0x33\n\tsyscall");
 }
 
-void func_002A49A0(void) {
+void _iWakeupThread(void) {
     __asm__ volatile("addiu $3,$0,-0x34\n\tsyscall");
 }
 
-void func_002A49B0(void) {
+void CancelWakeupThread(void) {
     __asm__ volatile("addiu $3,$0,0x35\n\tsyscall");
 }
 
-void func_002A49C0(void) {
+void iCancelWakeupThread(void) {
     __asm__ volatile("addiu $3,$0,-0x36\n\tsyscall");
 }
 
@@ -236,7 +236,7 @@ void SuspendThread(void) {
     __asm__ volatile("addiu $3,$0,0x37\n\tsyscall");
 }
 
-void func_002A49E0(void) {
+void _iSuspendThread(void) {
     __asm__ volatile("addiu $3,$0,-0x38\n\tsyscall");
 }
 
@@ -244,7 +244,7 @@ void ResumeThread(void) {
     __asm__ volatile("addiu $3,$0,0x39\n\tsyscall");
 }
 
-void func_002A4A00(void) {
+void iResumeThread(void) {
     __asm__ volatile("addiu $3,$0,-0x3A\n\tsyscall");
 }
 
@@ -292,7 +292,7 @@ void PollSema(void) {
     __asm__ volatile("addiu $3,$0,0x45\n\tsyscall");
 }
 
-void func_002A4AC0(void) {
+void iPollSema(void) {
     __asm__ volatile("addiu $3,$0,-0x46\n\tsyscall");
 }
 
@@ -300,75 +300,75 @@ void ReferSemaStatus(void) {
     __asm__ volatile("addiu $3,$0,0x47\n\tsyscall");
 }
 
-void func_002A4AE0(void) {
+void iReferSemaStatus(void) {
     __asm__ volatile("addiu $3,$0,-0x48\n\tsyscall");
 }
 
-void func_002A4AF0(void) {
+void iDeleteSema(void) {
     __asm__ volatile("addiu $3,$0,0x49\n\tsyscall");
 }
 
-void func_002A4B00(void) {
+void SetOsdConfigParam(void) {
     __asm__ volatile("addiu $3,$0,0x4A\n\tsyscall");
 }
 
-void func_002A4B10(void) {
+void GetOsdConfigParam(void) {
     __asm__ volatile("addiu $3,$0,0x4B\n\tsyscall");
 }
 
-void func_002A4B20(void) {
+void GetGsHParam(void) {
     __asm__ volatile("addiu $3,$0,0x4C\n\tsyscall");
 }
 
-void func_002A4B30(void) {
+void GetGsVParam(void) {
     __asm__ volatile("addiu $3,$0,0x4D\n\tsyscall");
 }
 
-void func_002A4B40(void) {
+void SetGsHParam(void) {
     __asm__ volatile("addiu $3,$0,0x4E\n\tsyscall");
 }
 
-void func_002A4B50(void) {
+void SetGsVParam(void) {
     __asm__ volatile("addiu $3,$0,0x4F\n\tsyscall");
 }
 
-void func_002A4B60(void) {
+void CreateEventFlag(void) {
     __asm__ volatile("addiu $3,$0,0x50\n\tsyscall");
 }
 
-void func_002A4B70(void) {
+void DeleteEventFlag(void) {
     __asm__ volatile("addiu $3,$0,0x51\n\tsyscall");
 }
 
-void func_002A4B80(void) {
+void SetEventFlag(void) {
     __asm__ volatile("addiu $3,$0,0x52\n\tsyscall");
 }
 
-void func_002A4B90(void) {
+void iSetEventFlag(void) {
     __asm__ volatile("addiu $3,$0,-0x53\n\tsyscall");
 }
 
-void func_002A4BA0(void) {
+void ClearEventFlag(void) {
     __asm__ volatile("addiu $3,$0,0x54\n\tsyscall");
 }
 
-void func_002A4BB0(void) {
+void iClearEventFlag(void) {
     __asm__ volatile("addiu $3,$0,-0x55\n\tsyscall");
 }
 
-void func_002A4BC0(void) {
+void WaitEventFlag(void) {
     __asm__ volatile("addiu $3,$0,0x56\n\tsyscall");
 }
 
-void func_002A4BD0(void) {
+void PollEventFlag(void) {
     __asm__ volatile("addiu $3,$0,0x57\n\tsyscall");
 }
 
-void func_002A4BE0(void) {
+void iPollEventFlag(void) {
     __asm__ volatile("addiu $3,$0,-0x58\n\tsyscall");
 }
 
-void func_002A4BF0(void) {
+void ExpandScratchPad(void) {
     __asm__ volatile("addiu $3,$0,0x59\n\tsyscall");
 }
 
@@ -376,55 +376,55 @@ void func_002A4C00(void) {
     __asm__ volatile("addiu $3,$0,-0x5A\n\tsyscall");
 }
 
-void func_002A4C10(void) {
+void GetEntryAddress(void) {
     __asm__ volatile("addiu $3,$0,0x5B\n\tsyscall");
 }
 
-void func_002A4C20(void) {
+void EnableIntcHandler(void) {
     __asm__ volatile("addiu $3,$0,0x5C\n\tsyscall");
 }
 
-void func_002A4C30(void) {
+void iEnableIntcHandler(void) {
     __asm__ volatile("addiu $3,$0,-0x5C\n\tsyscall");
 }
 
-void func_002A4C40(void) {
+void DisableIntcHandler(void) {
     __asm__ volatile("addiu $3,$0,0x5D\n\tsyscall");
 }
 
-void func_002A4C50(void) {
+void iDisableIntcHandler(void) {
     __asm__ volatile("addiu $3,$0,-0x5D\n\tsyscall");
 }
 
-void func_002A4C60(void) {
+void EnableDmacHandler(void) {
     __asm__ volatile("addiu $3,$0,0x5E\n\tsyscall");
 }
 
-void func_002A4C70(void) {
+void iEnableDmacHandler(void) {
     __asm__ volatile("addiu $3,$0,-0x5E\n\tsyscall");
 }
 
-void func_002A4C80(void) {
+void DisableDmacHandler(void) {
     __asm__ volatile("addiu $3,$0,0x5F\n\tsyscall");
 }
 
-void func_002A4C90(void) {
+void iDisableDmacHandler(void) {
     __asm__ volatile("addiu $3,$0,-0x5F\n\tsyscall");
 }
 
-void func_002A4CA0(void) {
+void KSeg0(void) {
     __asm__ volatile("addiu $3,$0,0x60\n\tsyscall");
 }
 
-void func_002A4CB0(void) {
+void EnableCache(void) {
     __asm__ volatile("addiu $3,$0,0x61\n\tsyscall");
 }
 
-void func_002A4CC0(void) {
+void DisableCache(void) {
     __asm__ volatile("addiu $3,$0,0x62\n\tsyscall");
 }
 
-void func_002A4CD0(void) {
+void GetCop0(void) {
     __asm__ volatile("addiu $3,$0,0x63\n\tsyscall");
 }
 
@@ -432,11 +432,11 @@ void FlushCache(void) {
     __asm__ volatile("addiu $3,$0,0x64\n\tsyscall");
 }
 
-void func_002A4CF0(void) {
+void CpuConfig(void) {
     __asm__ volatile("addiu $3,$0,0x66\n\tsyscall");
 }
 
-void func_002A4D00(void) {
+void iGetCop0(void) {
     __asm__ volatile("addiu $3,$0,-0x67\n\tsyscall");
 }
 
@@ -444,7 +444,7 @@ void iFlushCache(void) {
     __asm__ volatile("addiu $3,$0,-0x68\n\tsyscall");
 }
 
-void func_002A4D20(void) {
+void iCpuConfig(void) {
     __asm__ volatile("addiu $3,$0,-0x6A\n\tsyscall");
 }
 
@@ -452,19 +452,19 @@ void sceSifStopDma(void) {
     __asm__ volatile("addiu $3,$0,0x6B\n\tsyscall");
 }
 
-void func_002A4D40(void) {
+void SetCPUTimerHandler(void) {
     __asm__ volatile("addiu $3,$0,0x6C\n\tsyscall");
 }
 
-void func_002A4D50(void) {
+void SetCPUTimer(void) {
     __asm__ volatile("addiu $3,$0,0x6D\n\tsyscall");
 }
 
-void func_002A4D60(void) {
+void SetOsdConfigParam2(void) {
     __asm__ volatile("addiu $3,$0,0x6E\n\tsyscall");
 }
 
-void func_002A4D70(void) {
+void GetOsdConfigParam2(void) {
     __asm__ volatile("addiu $3,$0,0x6F\n\tsyscall");
 }
 
@@ -472,7 +472,7 @@ void GsGetIMR(void) {
     __asm__ volatile("addiu $3,$0,0x70\n\tsyscall");
 }
 
-void func_002A4D90(void) {
+void iGsGetIMR(void) {
     __asm__ volatile("addiu $3,$0,-0x70\n\tsyscall");
 }
 
@@ -480,11 +480,11 @@ void GsPutIMR(void) {
     __asm__ volatile("addiu $3,$0,0x71\n\tsyscall");
 }
 
-void func_002A4DB0(void) {
+void iGsPutIMR(void) {
     __asm__ volatile("addiu $3,$0,-0x71\n\tsyscall");
 }
 
-void func_002A4DC0(void) {
+void SetPgifHandler(void) {
     __asm__ volatile("addiu $3,$0,0x72\n\tsyscall");
 }
 
@@ -496,7 +496,7 @@ void SetSyscall(void) {
     __asm__ volatile("addiu $3,$0,0x74\n\tsyscall");
 }
 
-void func_002A4DF0(void) {
+void _print(void) {
     __asm__ volatile("addiu $3,$0,0x75\n\tsyscall");
 }
 
@@ -532,7 +532,7 @@ void SifGetReg(void) {
     __asm__ volatile("addiu $3,$0,0x7A\n\tsyscall");
 }
 
-void func_002A4E80(void) {
+void ExecOSD(void) {
     __asm__ volatile("addiu $3,$0,0x7B\n\tsyscall");
 }
 
@@ -540,15 +540,15 @@ void Deci2Call(void) {
     __asm__ volatile("addiu $3,$0,0x7C\n\tsyscall");
 }
 
-void func_002A4EA0(void) {
+void PSMode(void) {
     __asm__ volatile("addiu $3,$0,0x7D\n\tsyscall");
 }
 
-void func_002A4EB0(void) {
+void MachineType(void) {
     __asm__ volatile("addiu $3,$0,0x7E\n\tsyscall");
 }
 
-void func_002A4EC0(void) {
+void GetMemorySize(void) {
     __asm__ volatile("addiu $3,$0,0x7F\n\tsyscall");
 }
 

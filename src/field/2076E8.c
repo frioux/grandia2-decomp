@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 gSaveData;
-extern s32 D_002480C0;
+extern s32 gNoteLogCount;
 
 void func_002076E8(void) {
     s32 var_a0;
@@ -29,6 +29,6 @@ void func_00207720(void) {
     } while (var_a0 >= 0);
 }
 
-s32 func_00207758(void) {
-    return D_002480C0;
+s32 NoteLogCountGet(void) {
+    return gNoteLogCount;
 }

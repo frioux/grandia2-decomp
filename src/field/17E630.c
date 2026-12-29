@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_debug.h"
 
-extern char *D_00245938[];
+extern char *gDebugErrorLines[];
 extern void NoteLogClear(void);
 extern void NoteLogGet(s32, char **);
 
@@ -14,10 +14,10 @@ void DebugErrorPage(void) {
     if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 2)) {
         NoteLogClear();
     }
-    NoteLogGet(0x1E, D_00245938);
+    NoteLogGet(0x1E, gDebugErrorLines);
     for (i = 0; i < 24; i++) {
-        if (D_00245938[i] != 0) {
-            njPrint((i + 6) | 0x20000, STR_0023CE68, D_00245938[i]);
+        if (gDebugErrorLines[i] != 0) {
+            njPrint((i + 6) | 0x20000, STR_0023CE68, gDebugErrorLines[i]);
         }
     }
 }

@@ -1,9 +1,9 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
 
-void func_002A4DF0(s8 *);
+void _print(s8 *);
 
-void func_002A5208(u32 value) {
+void _scePrintHex(u32 value) {
     s8 text[16];
     s8 *p;
     s32 i, digit;
@@ -18,5 +18,5 @@ void func_002A5208(u32 value) {
         p++;
     } while (i >= 0);
     *p = 0;
-    func_002A4DF0(text);
+    _print(text);
 }

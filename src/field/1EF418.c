@@ -1,25 +1,6 @@
 #include "common.h"
+#include "field_occ.h"
 #include "slots.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccChrMove {
-    s16 target;
-    s16 id;
-    f32 pos[3];
-    f32 speed;
-    s16 yaw;
-    s16 mode;
-    s16 time;
-    s16 area;
-    f32 vel[3];
-} OccChrMove;
 
 typedef struct OccModel {
     u8 pad0[8];
@@ -50,16 +31,16 @@ OccFoe *PartyGetMemberById(s32);
 OccFoe *PartyMemberGet(s32);
 s32 EvtFlagSetByType(s16, s16, s32);
 void FldObjMoveVelocity(void *, f32 *, s32, f32);
-void func_001F7988(void *, f32 *, s32, f32);
+void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 void VecRotateY(f32 *, s32);
-void func_00227DD8(s32);
+void GuestPerchStep(s32);
 
-void func_001EF418(OccEntry *o) {
-    OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
+void OccChrMoveForward(OccEntry *o) {
+    OccChrMove *a = (OccChrMove *)o->params.raw;
     s32 i;
     s32 n;
 
-    switch (((OccChrMove *)((u8 *)(o) + 0x20))->target) {
+    switch (((OccChrMove *)o->params.raw)->target) {
     case 0: {
         OccChr *c = ChrTenantGet(a->id);
         switch (a->mode) {
@@ -107,7 +88,7 @@ void func_001EF418(OccEntry *o) {
             return;
         case 1:
             if (o->timer > 0) {
-                func_001F7988(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
+                FldObjMoveVelocityDirect(c, a->vel, (o->flags & 0x200) ? 2 : 0, 1.0f);
                 return;
             }
             c->model->pos[0] = a->pos[0];
@@ -163,11 +144,11 @@ void func_001EF418(OccEntry *o) {
         v[0] *= d;
         v[1] *= d;
         v[2] *= d;
-        func_001F7988(c, v, 0, 1.0f);
+        FldObjMoveVelocityDirect(c, v, 0, 1.0f);
         break;
     }
     case 4:
-        func_00227DD8(0x59 - o->timer);
+        GuestPerchStep(0x59 - o->timer);
         NO_TAIL_CALL();
         return;
     default:

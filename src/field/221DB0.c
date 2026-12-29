@@ -1,20 +1,20 @@
 #include "common.h"
 
-extern u8 D_0023B260[];
+extern u8 gScreenDim[];
 
-u8 *func_00221DB0(void) {
-    return D_0023B260;
+u8 *ScreenDimGet(void) {
+    return gScreenDim;
 }
 
-extern u8 D_0023B270[];
-extern u8 D_0023B280[];
+extern u8 gScreenFade[];
+extern u8 gScreenFadeExtra[];
 
-u8 *FogGet(s32 arg0) {
+u8 *ScreenFadeGetRecord(s32 arg0) {
     if (arg0 == 0) {
-        return D_0023B270;
+        return gScreenFade;
     }
     if (arg0 == 1) {
-        return D_0023B280;
+        return gScreenFadeExtra;
     }
     return 0;
 }

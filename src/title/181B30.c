@@ -16,7 +16,7 @@ typedef struct {
 extern Mode titleScreenScale[];
 extern s32 titleScreenScaleIndex;
 
-void func_00181B30(s32 arg0, s32 arg1, Point *point) {
+void ScreenUnscalePoint(s32 arg0, s32 arg1, Point *point) {
     (*(void (**)(void))njProjectScreenSlot)();
     {
         f32 x = point->x;

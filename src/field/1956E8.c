@@ -19,8 +19,8 @@ void MsgTextClear(s32 arg0) {
     TextClear(temp_s0);
 }
 
-extern u8 D_00236E8C;
-extern u8 D_002397C8[];
+extern u8 gMsgTextPage;
+extern u8 gTextTexList[];
 void MsgArrowShow(u16 kind, u16 where);
 
 typedef struct {
@@ -40,8 +40,8 @@ void MsgEventBoxDraw(u16 left, u16 top, u16 right, u16 bottom) {
     TextRender render;
     s32 pixels;
 
-    render.font = D_002397C8;
-    if (D_00236E8C == 1) {
+    render.font = gTextTexList;
+    if (gMsgTextPage == 1) {
         render.page = 0;
     } else {
         render.page = 1;

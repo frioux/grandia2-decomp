@@ -1,5 +1,5 @@
 #pragma cc 991111-01
-/* score 1100. Float registers and the order around the wall end differ. */
+/* score 635. Float registers and a copy of the wall pointer differ. */
 #include "common.h"
 
 typedef struct VuVec3 {
@@ -16,16 +16,16 @@ typedef struct BorderWall {
 } BorderWall;
 extern f32 D_00246DE8[];
 
-s32 func_001DF588(f32 *, VuVec3 *, VuVec3 *, f32, f32);
+s32 MapCollPushCircle(f32 *, VuVec3 *, VuVec3 *, f32, f32);
 
 s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     f32 dx;
     f32 dz;
     f32 px;
     f32 pz;
+    f32 nx;
     f32 rx;
     f32 rz;
-    f32 nx;
     f32 nz;
     f32 t;
     f32 s;
@@ -54,7 +54,7 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
     ex = vx + rx;
     ez = vz + rz;
     t = (ex * nx) + (ez * nz);
-    if (r < t) {
+    if (!(t <= r)) {
         return 0;
     }
     t = w->len;
@@ -64,7 +64,7 @@ s32 MapBorderSlideWall(BorderWall *w, VuVec3 *v, VuVec3 *pos, f32 r) {
         *(p++) = px + (dx * t);
         *(p++) = 0.0f;
         *p = pz + (dz * t);
-        return func_001DF588(D_00246DE8, v, pos, 0.0f, r);
+        return MapCollPushCircle(p - 2, v, pos, 0.0f, r);
     }
     s = __builtin_fabsf((nx * rx) + (nz * rz));
     d = s - r;

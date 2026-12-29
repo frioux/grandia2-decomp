@@ -22,7 +22,7 @@ extern s32 gMenuMembers[];
 extern s32 gMenuRedrawFlags;
 extern u16 gMenuPage;
 extern Member *gMembers;
-extern s32 D_00246838;
+extern s32 gMenuItemListTop;
 extern s32 gMenuEntryListCounts[];
 
 void MsgPlaySound(s32 sound);
@@ -93,7 +93,7 @@ void MenuEquipPageInput(void) {
                     MenuWindowPlaceOffside(2, 2, 2);
                     MenuWindowPlaceOffside(3, 2, 1);
                     MenuWindowSlide(4, 3, 1);
-                    D_00246838 = 0;
+                    gMenuItemListTop = 0;
                 } else {
                     MsgPlaySound(4);
                 }
@@ -220,13 +220,13 @@ void MenuEquipPageInput(void) {
             if (row >= gMenuEntryListCounts[slot]) {
                 row = gMenuEntryListCounts[slot] - 1;
             }
-            if (row >= D_00246838 + 8) {
-                D_00246838++;
-                MenuDrawItemList(D_00246838, 8, slot, 0xE);
+            if (row >= gMenuItemListTop + 8) {
+                gMenuItemListTop++;
+                MenuDrawItemList(gMenuItemListTop, 8, slot, 0xE);
             }
-            if (row < D_00246838) {
-                D_00246838--;
-                MenuDrawItemList(D_00246838, 8, slot, 0xE);
+            if (row < gMenuItemListTop) {
+                gMenuItemListTop--;
+                MenuDrawItemList(gMenuItemListTop, 8, slot, 0xE);
             }
             if (gFieldPad->pressed & 0x80) {
                 row += 8;
@@ -235,7 +235,7 @@ void MenuEquipPageInput(void) {
                 } else if (row >= gMenuEntryListCounts[slot] - 8) {
                     row = gMenuEntryListCounts[slot] - 8;
                 }
-                D_00246838 = row;
+                gMenuItemListTop = row;
                 MenuDrawItemList(row, 8, slot, 0xE);
             }
             if (gFieldPad->pressed & 0x40) {
@@ -243,7 +243,7 @@ void MenuEquipPageInput(void) {
                 if (row < 0) {
                     row = 0;
                 }
-                D_00246838 = row;
+                gMenuItemListTop = row;
                 MenuDrawItemList(row, 8, slot, 0xE);
             }
             if (gFieldPad->pressed & 0xF0) {

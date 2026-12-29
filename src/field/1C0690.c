@@ -8,7 +8,7 @@ extern void MenuTutorialInput(void);
 
 /* steps the wheel: drops it into view, then eases its angles to rest */
 void MenuWheelUpdate(void) {
-    MenuWheel *wheel = &D_00237938;
+    MenuWheel *wheel = &gMenuWheel;
     f32 unused;
     f32 fade;
 

@@ -4,7 +4,7 @@
 extern void (*sceCdCbfunc)(s32);
 s32 sceCdSync(s32);
 
-s32 func_00294680(s32 arg0) {
+s32 sceCdCallback(s32 arg0) {
     s32 old;
 
     if (sceCdSync(1) != 0) {

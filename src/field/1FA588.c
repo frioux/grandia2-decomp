@@ -6,13 +6,13 @@ extern void SndUpdateEmitters();
 extern void AreaMapUpdate();
 extern void OccUpdate();
 extern void OccsUpdate();
-extern void func_001F7510();
-extern s32 D_00239424;
+extern void FldMoveCmdGlobalUpdate();
+extern s32 gFieldPlayFrames;
 extern u8 D_002397E8;
 extern u8 gFieldShopOpen;
 
 void FieldStateMap1000(void) {
-    func_001F7510();
+    FldMoveCmdGlobalUpdate();
     AreaMapUpdate();
     OccsUpdate();
     OccUpdate();
@@ -20,7 +20,7 @@ void FieldStateMap1000(void) {
     if ((gFieldShopOpen == 0) && (D_002397E8 != 2)) {
         MsgTick(2);
     }
-    D_00239424 += 1;
+    gFieldPlayFrames += 1;
 }
 
 typedef struct {
@@ -44,21 +44,21 @@ extern void FieldDraw(void);
 extern s32 MsgBlocksPlay(void);
 extern s32 FieldGetState(void);
 extern s32 ScriptFlagsGet(s32, s32);
-extern s32 func_002076D0(s32);
+extern s32 FldInputLockGet(s32);
 extern void CamPadUpdate(void);
 extern void FadeGet(f32 *, f32 *);
 extern Pad *gFieldPad;
 extern u16 gMsgState;
-extern u8 D_00237168[];
+extern u8 gPartyPickState[];
 extern u8 gFieldMenuOpen;
 extern u16 gMenuPage;
-extern u32 D_002397F4;
+extern u32 gFieldInputLock;
 extern s8 gDebugEnabled;
 extern u8 D_0023980B;
-extern s32 D_00239E94;
-extern s32 D_00239E98;
-extern s32 D_00239E9C;
-extern u8 D_00239ECC;
+extern s32 gFieldDrawTime;
+extern s32 gFieldUpdateTime;
+extern s32 gPerfMenuTicks;
+extern u8 gFieldPlayFramesThisTick;
 
 /* state 2: a frame of walking about, with the field menu and the shop */
 s32 FieldStatePlay(void) {
@@ -73,20 +73,20 @@ s32 FieldStatePlay(void) {
     if (gFieldMenuOpen == 0) {
         /* the loop matches the disc's padding after the branch */
         do {
-            D_002397F4 = 0;
+            gFieldInputLock = 0;
             if (MsgBlocksPlay() == 1 || EvtScnrFlagGet(0x8F0) == 1) {
-                D_002397F4 |= 3;
+                gFieldInputLock |= 3;
             }
         } while (0);
-        D_002397F4 |= func_002076D0(0);
+        gFieldInputLock |= FldInputLockGet(0);
         if (gDebugEnabled == 1) {
             if (gFieldPad->held & 0x400) {
-                D_002397F4 |= 1;
+                gFieldInputLock |= 1;
             }
             CamPadUpdate();
         }
     }
-    D_00239ECC = 0;
+    gFieldPlayFramesThisTick = 0;
     if (gFieldMenuOpen == 0) {
         if (gDebugEnabled == 0) {
             FieldPlayFrame();
@@ -131,14 +131,14 @@ open:
     } else if (gFieldShopOpen != 0) {
         ShopUpdate();
     }
-    PartyPickTick(D_00237168);
-    D_00239E9C = syTmrDiffCount(moved, syTmrGetCount());
+    PartyPickTick(gPartyPickState);
+    gPerfMenuTicks = syTmrDiffCount(moved, syTmrGetCount());
     before = syTmrGetCount();
-    D_00239E98 = syTmrDiffCount(start, before);
+    gFieldUpdateTime = syTmrDiffCount(start, before);
     if (gFieldMenuOpen < 2 && gFieldShopOpen < 2) {
         FieldDraw();
     }
     func_001DA7D0();
-    D_00239E94 = syTmrDiffCount(before, syTmrGetCount());
+    gFieldDrawTime = syTmrDiffCount(before, syTmrGetCount());
     return 0;
 }

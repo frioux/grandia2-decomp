@@ -5,7 +5,7 @@ extern s32 MenuSetupScreenLabels();
 extern s32 MenuDrawHelp();
 extern s32 MenuMemberPanelsInit();
 extern s32 MenuMemberPanelSetState(s32, s32, s32);
-extern s32 D_00238778;
+extern s32 gMenuScreenNameTexts;
 extern s32 gMenuTextTexList;
 
 void MenuTopSetupText(void) {
@@ -15,18 +15,18 @@ void MenuTopSetupText(void) {
     MenuMemberPanelsInit();
     MenuMemberPanelSetState(4, 0x10, 1);
     for (i = 0; i < 8; i++) {
-        TextDrawSjisProportional((&D_00238778)[i], &gMenuTextTexList, i, 0x100);
+        TextDrawSjisProportional((&gMenuScreenNameTexts)[i], &gMenuTextTexList, i, 0x100);
     }
     MenuDrawHelp();
 }
 
-extern u8 *D_00238798;
-extern u8 *D_002387C8;
-extern u8 *D_002387E0;
-extern u8 *D_002388E8;
+extern u8 *gMenuItemHeadingText;
+extern u8 *gMenuItemUseTitleText;
+extern u8 *gMenuItemPage130TitleText;
+extern u8 *gMenuItemTitleText;
 extern s32 gMenuState[]; /* the list's page and row */
 extern s32 *gMenuEntryLists;  /* the items listed, 256 to a page */
-extern u8 *D_002387A0[];
+extern u8 *gMenuStatTexts[];
 extern u16 gMenuPage; /* which screen is open */
 extern s32 gMenuListTop[];
 
@@ -46,8 +46,8 @@ void MenuItemSetupText(void) {
     switch (gMenuPage) {
     case 0:
         MenuBuildItemLists(0);
-        TextDrawSjisProportional(D_00238798, &gMenuTextTexList, 0x13, 0x40);
-        TextDrawSjisProportional(D_002388E8, &gMenuTextTexList, 0, 0x100);
+        TextDrawSjisProportional(gMenuItemHeadingText, &gMenuTextTexList, 0x13, 0x40);
+        TextDrawSjisProportional(gMenuItemTitleText, &gMenuTextTexList, 0, 0x100);
         MenuDrawLabel(page, 1);
         MenuDrawItemList(gMenuListTop[0], 0x10, page, 3);
         MenuDrawItemDescription(gMenuEntryLists[(page << 8) + row], 0);
@@ -55,7 +55,7 @@ void MenuItemSetupText(void) {
     case 0x100:
     case 0x110:
         MenuWindowSlide(0, 2, 1);
-        TextDrawSjisProportional(D_002387C8, &gMenuTextTexList, 1, 0x100);
+        TextDrawSjisProportional(gMenuItemUseTitleText, &gMenuTextTexList, 1, 0x100);
         MenuDrawItemName(gMenuEntryLists[(page << 8) + row], 2);
         MenuDrawItemDescription(gMenuEntryLists[(page << 8) + row], 0);
         break;
@@ -64,15 +64,15 @@ void MenuItemSetupText(void) {
 
         MenuWindowSlide(0, 2, 1);
         for (i = 0; i < 6; i++) {
-            TextDrawSjisProportional(D_002387A0[i], &gMenuTextTexList, i + 0x14, 0x40);
+            TextDrawSjisProportional(gMenuStatTexts[i], &gMenuTextTexList, i + 0x14, 0x40);
         }
-        TextDrawSjisProportional(D_002387C8, &gMenuTextTexList, 1, 0x100);
+        TextDrawSjisProportional(gMenuItemUseTitleText, &gMenuTextTexList, 1, 0x100);
         MenuDrawItemName(gMenuEntryLists[(page << 8) + row], 2);
         MenuDrawItemDescription(gMenuEntryLists[(page << 8) + row], 0);
         break;
     }
     case 0x130:
-        TextDrawSjisProportional(D_002387E0, &gMenuTextTexList, 1, 0x100);
+        TextDrawSjisProportional(gMenuItemPage130TitleText, &gMenuTextTexList, 1, 0x100);
         MenuDrawItemName(gMenuEntryLists[(page << 8) + row], 2);
         MenuDrawItemDescription(gMenuEntryLists[(page << 8) + row], 0);
         break;

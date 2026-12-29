@@ -1,18 +1,17 @@
 #include "common.h"
+#include "field_entrance.h"
+#include "field_heap.h"
 
-extern s32 FldMemAlloc(s32);
-extern void *mapEntrances[];
+void MapEntranceSetCount(s32 count) {
+    mapEntrances->count = count;
+    if (count != 0) {
+        EntryPoint *entries = FldMemAlloc(count * sizeof(EntryPoint));
 
-void MapEntranceSetCount(s32 arg0) {
-    s32 temp_v0;
-    *((s32 *) (((u8 *) mapEntrances[0]) + 0)) = arg0;
-    if (arg0 != 0) {
-        temp_v0 = FldMemAlloc(arg0 * 0x2C);
-        if (temp_v0 != 0) {
-            *((s32 *) (((u8 *) mapEntrances[0]) + 4)) = temp_v0;
+        if (entries != NULL) {
+            mapEntrances->entries = entries;
             return;
         }
-        *((s32 *) (((u8 *) mapEntrances[0]) + 0)) = 0;
-        *((s32 *) (((u8 *) mapEntrances[0]) + 4)) = 0;
+        mapEntrances->count = 0;
+        mapEntrances->entries = NULL;
     }
 }

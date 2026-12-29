@@ -19,28 +19,28 @@ typedef struct {
     u8 pad0[0x9A];
     S205FC0Member members[8];
 } S205FC0Save;
-extern S23A390 *D_0023A390;
-extern u8 *D_0023A38C;
-extern s32 D_002395B8;
+extern S23A390 *gMenuSaveList;
+extern u8 *gSaveImageData;
+extern s32 gSaveFileBuffer;
 extern s32 SaveNameDiffers(u8 *);
 extern void SaveRowTextDraw(s32, s32);
 
 void SaveSlotRead(void *unused, s32 slot) {
-    S23A390 *s = D_0023A390;
+    S23A390 *s = gMenuSaveList;
     s32 i;
     s += slot;
     switch (s->state) {
         case 0:
-            if (SaveNameDiffers(D_0023A38C) == 0) {
+            if (SaveNameDiffers(gSaveImageData) == 0) {
             for (i = 0; i < 0x20; i++) {
                 s->name[i] = 0;
             }
-            (*((void (**)(u8 *, u8 *, s32)) memcpySlot))(s->name, D_0023A38C + 0x14, 0x20);
-            s->unk8 = *((s32 *) (D_0023A38C + 0x10));
-            s->unk2C = D_0023A38C[0xD34];
-            s->unk35 = D_0023A38C[0xD3E];
+            (*((void (**)(u8 *, u8 *, s32)) memcpySlot))(s->name, gSaveImageData + 0x14, 0x20);
+            s->unk8 = *((s32 *) (gSaveImageData + 0x10));
+            s->unk2C = gSaveImageData[0xD34];
+            s->unk35 = gSaveImageData[0xD3E];
             for (i = 0; i < 8; i++) {
-                                s->ids[i] = ((S205FC0Save *) D_0023A38C)->members[i].id;
+                                s->ids[i] = ((S205FC0Save *) gSaveImageData)->members[i].id;
             }
         } else {
             s->state = -0xBF;
@@ -53,5 +53,5 @@ void SaveSlotRead(void *unused, s32 slot) {
             SaveRowTextDraw(slot + 0x2000, 0);
             break;
     }
-    (*((void (**)(s32, s32, s32)) memsetSlot))(D_002395B8, 0, 0x2400);
+    (*((void (**)(s32, s32, s32)) memsetSlot))(gSaveFileBuffer, 0, 0x2400);
 }

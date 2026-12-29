@@ -58,7 +58,7 @@ extern void PartyMemberPhysics(Member *m);
 extern void func_001CD498(s32 arg0);
 extern s32 PartyGetMemberById(s32 arg0);
 extern u8 camField[];
-extern Party *D_00246D60;
+extern Party *gPartyStatePtr;
 
 void PartyUpdate(Party *arg0) {
     s32 count;
@@ -81,7 +81,7 @@ void PartyUpdate(Party *arg0) {
     s32 place;
     Trail *trail;
     moving = 0;
-    D_00246D60 = PartyGetState();
+    gPartyStatePtr = PartyGetState();
     count = PartyGetCount();
     m = PartyMemberGet(0);
     if ((m != 0) && (m->flags & 2)) {
@@ -100,13 +100,13 @@ void PartyUpdate(Party *arg0) {
             state = 4;
             arg0->flags |= 3;
         }
-        p = ChrTrailGet(D_00246D60->trail, 0);
+        p = ChrTrailGet(gPartyStatePtr->trail, 0);
         dy = p->y - m->model->pos[1];
         dx = p->x - m->model->pos[0];
         dz = p->z - m->model->pos[2];
         sqrtf((dx * dx) + (dz * dz));
-        if ((D_00246D60->flags & 1) || (m->speed >= 0.1f)) {
-            ChrTrailPush(D_00246D60->trail, m->model->pos, m->model->floor);
+        if ((gPartyStatePtr->flags & 1) || (m->speed >= 0.1f)) {
+            ChrTrailPush(gPartyStatePtr->trail, m->model->pos, m->model->floor);
             moving = 1;
         }
     }
@@ -126,17 +126,17 @@ void PartyUpdate(Party *arg0) {
                 case 0:
                 case 3:
                 case 4:
-                    if (D_00246D60->flags & 1) {
+                    if (gPartyStatePtr->flags & 1) {
                     place = m->place;
                     order++;
-                    p = ChrTrailGet(D_00246D60->trail, place);
+                    p = ChrTrailGet(gPartyStatePtr->trail, place);
                     dx = p->x - m->model->pos[0];
                     dy = p->y - m->model->pos[1];
                     dz = p->z - m->model->pos[2];
                 } else {
                     place = m->place;
                     place += moving;
-                    trail = D_00246D60->trail;
+                    trail = gPartyStatePtr->trail;
                     dist = ChrTrailSumDist(trail, 0, place);
                     dist += PartyDistXZ(trail, place, m->model->pos);
                     dist -= gap;
@@ -160,7 +160,7 @@ void PartyUpdate(Party *arg0) {
                         move = dist;
                     }
                     if (!(dist <= 0.0f)) {
-                        p = ChrTrailGet(D_00246D60->trail, place);
+                        p = ChrTrailGet(gPartyStatePtr->trail, place);
                         px = p->x;
                         pz = p->z;
                         py = p->y;
@@ -172,7 +172,7 @@ void PartyUpdate(Party *arg0) {
                             if ((--place) == 0) {
                                 goto next;
                             }
-                            p = ChrTrailGet(D_00246D60->trail, place);
+                            p = ChrTrailGet(gPartyStatePtr->trail, place);
                             px = p->x;
                             pz = p->z;
                             py = p->y;
@@ -187,7 +187,7 @@ void PartyUpdate(Party *arg0) {
                                 gap += spacing;
                                 order++;
                                 do {
-                                    p = ChrTrailGet(D_00246D60->trail, place);
+                                    p = ChrTrailGet(gPartyStatePtr->trail, place);
                                     dx = p->x - px;
                                     dz = p->z - pz;
                                     dy = p->y - py;

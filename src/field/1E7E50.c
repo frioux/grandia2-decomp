@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccWarp {
     s16 map;
@@ -27,21 +20,21 @@ typedef struct WarpCam {
 } WarpCam;
 
 extern u8 *gSaveData;
-extern s32 D_00239E10;
-extern f32 D_0023AF0C;
+extern s32 gCamAngleYaw;
+extern f32 gCamEntryYawOffset;
 
 WarpCam *FldCamConfigGet(void);
 void *PartyMemberGet(s32);
 s32 FieldBattleTransitionTick(void);
-void func_00227DD8(s32);
-void func_00228008(s32);
-void func_00227FE0(void);
-void func_00228030(void);
+void GuestPerchStep(s32);
+void GuestAttachStep(s32);
+void GuestPerchEnd(void);
+void GuestAttachEnd(void);
 void FldRainFree(void);
 void FieldMapRequest(s32, s32);
 
-void func_001E7E50(OccEntry *o) {
-    OccWarp *s = (OccWarp *)((u8 *)(o) + 0x20);
+void OccMapJumpForward(OccEntry *o) {
+    OccWarp *s = (OccWarp *)o->params.raw;
     if (--s->wait > 0) {
         switch ((o->flags & 0x100) ? s->battle : 1) {
         case 0:
@@ -56,28 +49,28 @@ void func_001E7E50(OccEntry *o) {
             break;
         }
         if (s->showFade) {
-            func_00227DD8(s->frame);
+            GuestPerchStep(s->frame);
         }
         if (s->showPanel) {
-            func_00228008(s->frame);
+            GuestAttachStep(s->frame);
         }
         s->frame++;
     } else {
         WarpCam *cam = FldCamConfigGet();
         PartyMemberGet(0);
-        D_0023AF0C = (double)D_00239E10 * 360.0 * (1.0 / 65536.0) - cam->yaw;
-        if (D_0023AF0C > 180.0f) {
-            D_0023AF0C -= 360.0f;
-        } else if (D_0023AF0C < -180.0f) {
-            D_0023AF0C += 360.0f;
+        gCamEntryYawOffset = (double)gCamAngleYaw * 360.0 * (1.0 / 65536.0) - cam->yaw;
+        if (gCamEntryYawOffset > 180.0f) {
+            gCamEntryYawOffset -= 360.0f;
+        } else if (gCamEntryYawOffset < -180.0f) {
+            gCamEntryYawOffset += 360.0f;
         }
         o->state = 0;
         o->flags &= ~0x30;
         if (s->showFade) {
-            func_00227FE0();
+            GuestPerchEnd();
         }
         if (s->showPanel) {
-            func_00228030();
+            GuestAttachEnd();
         }
         FldRainFree();
         gSaveData[0x668] = s->point;

@@ -1,4 +1,4 @@
-/* Parked: score 890. Ribbon trails of an effect; two saved registers swap between the counters. */
+/* Parked: score 630. Ribbon trails of an effect; two saved registers swap between the counters. */
 #include "common.h"
 
 typedef struct  {
@@ -29,11 +29,11 @@ typedef struct  {
     u8 pad18[4];
     Edge0012F938 *edges;
 } Trail0012F938;
-extern Trail0012F938 *D_0016F278[];
-extern void func_0010D8F0();
+extern Trail0012F938 *fxTraceStrips[];
+extern void BtlUnitCalcModelPoints();
 extern Vec0012F938 *UnitPartPosition(s32 unit, s32 part);
 
-void func_0012F938(Effect0012F938 *effect, s32 *unit, s32 mode) {
+void FxTraceRecordPoints(Effect0012F938 *effect, s32 *unit, s32 mode) {
     s32 order[4];
     s32 fixed[4];
     Vec0012F938 places[4];
@@ -42,6 +42,7 @@ void func_0012F938(Effect0012F938 *effect, s32 *unit, s32 mode) {
     s32 m;
     s32 n;
     s32 i;
+    s32 i_b;
     s32 j;
     s32 k;
     m = 0;
@@ -81,11 +82,11 @@ void func_0012F938(Effect0012F938 *effect, s32 *unit, s32 mode) {
     }
     do {
         if (n > 0) {
-            for (i = 0; i < n; i++) {
-                moved[i] = effect->points[order[i]];
+            for (i_b = 0; i_b < n; i_b++) {
+                moved[i_b] = effect->points[order[i_b]];
             }
             do {
-                func_0010D8F0(unit, moved, n);
+                BtlUnitCalcModelPoints(unit, moved, n);
             }
             while (0);
             for (i = 0; i < n; i++) {
@@ -99,7 +100,7 @@ void func_0012F938(Effect0012F938 *effect, s32 *unit, s32 mode) {
     }
     for (i = 0; i < 2; i++) {
         if (effect->trails[i] >= 0) {
-            trail = D_0016F278[effect->trails[i]];
+            trail = fxTraceStrips[effect->trails[i]];
             if ((++trail->pos) >= trail->length) {
                 trail->pos = 0;
             }

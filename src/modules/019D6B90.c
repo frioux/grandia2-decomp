@@ -36,6 +36,6 @@ void func_019D6B90(s32 a0) {
         vC = (vC + 1);
         v8 = (v8 + 12);
     }
-    func_00117C88(M(s32, v4, 0x10), 0, -4);
-    func_00117C88(M(s32, v4, 0x14), 0, -2);
+    ModelTreeScrollUv(M(s32, v4, 0x10), 0, -4);
+    ModelTreeScrollUv(M(s32, v4, 0x14), 0, -2);
 }

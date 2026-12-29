@@ -7,7 +7,7 @@ typedef struct {
     f32 unk30;
 } S217BA8_arg0;
 
-void func_00217BA8(S217BA8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void LightSetColorDraw(S217BA8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk28 = fparg0;
     arg0->unk2C = fparg1;
     arg0->unk30 = fparg2;

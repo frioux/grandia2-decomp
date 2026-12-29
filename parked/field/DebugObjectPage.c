@@ -74,7 +74,7 @@ extern s8 D_00239802;
 extern s8 D_00239803;
 
 DebugObject *DebugFindModel(s32 kind, s32 id);
-DebugPart *func_0021C850(DebugObject *object, s32 index);
+DebugPart *ChrModelGetPartByIndex(DebugObject *object, s32 index);
 void DbgDrawBox(Vec3 *pos, Vec3 *size, s32 color);
 
 void DebugObjectPage(void) {
@@ -89,7 +89,7 @@ void DebugObjectPage(void) {
     njPrint(0xA0002, STR_0023D710);
     object = DebugFindModel(D_00236AC4, D_00236AC8);
     if (object != ((void *) 0)) {
-        part = func_0021C850(object, D_00236ACC);
+        part = ChrModelGetPartByIndex(object, D_00236ACC);
         D_00236AD8 = 0;
         if (part != ((void *) 0)) {
             D_00236AD8 = 1;
@@ -116,7 +116,7 @@ void DebugObjectPage(void) {
             do {
             }
             while (0);
-            part = func_0021C850(object, D_00236ACC);
+            part = ChrModelGetPartByIndex(object, D_00236ACC);
             if (part != ((void *) 0)) {
                 if (part->flags & 8) {
                     D_00236AD8 = 0;
@@ -228,7 +228,7 @@ void DebugObjectPage(void) {
     }
     object = DebugFindModel(D_00236AC4, D_00236AC8);
     if (object != ((void *) 0)) {
-        part = func_0021C850(object, D_00236ACC);
+        part = ChrModelGetPartByIndex(object, D_00236ACC);
     } else {
         part = (void *) 0;
     }

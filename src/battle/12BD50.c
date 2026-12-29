@@ -42,18 +42,18 @@ typedef union {
 } Colour0012BD50;
 
 extern Shot0012BD50 btlCameraShot;
-extern Frame0012BD50 D_00165CE8[];
-extern TexList0012BD50 D_16D938;
-extern Argb0012BD50 D_16D940;
-extern s32 D_0016D950;
-extern Argb0012BD50 *D_0016D954;
+extern Frame0012BD50 envSkyFrames[];
+extern TexList0012BD50 envSkyTexList;
+extern Argb0012BD50 envSkyColor;
+extern s32 envBackdropOverlayTex;
+extern Argb0012BD50 *envBackdropOverlayColor;
 extern void UtilWorldToScreen(s32, Vec0012BD50 *, Vec0012BD50 *);
-extern void func_00118B08(Sprite0012BD50 *, Frame0012BD50 *, f32, f32, f32);
+extern void BtlSpriteDraw(Sprite0012BD50 *, Frame0012BD50 *, f32, f32, f32);
 
 #define TEXLIST (*(void (**)()) njSetTextureSlot)
 #define FLOOR ((f32 (*)(f32)) *(s32 *) floorfSlot)
 
-void func_0012BD50(void) {
+void EnvSkyDraw(void) {
     Vec0012BD50 screen;
     Vec0012BD50 world;
     Sprite0012BD50 sprite;
@@ -67,13 +67,13 @@ void func_0012BD50(void) {
     world.y = 0.0f;
     world.z = btlCameraShot.target.z + njCos(btlCameraShot.yaw) * 8192.0f;
     UtilWorldToScreen(0, &world, &screen);
-    if (D_16D938.textures != 0) {
-        TEXLIST(&D_16D938);
+    if (envSkyTexList.textures != 0) {
+        TEXLIST(&envSkyTexList);
         njQuadTextureStart(0);
         colour.c.a = 0xFF;
-        colour.c.r = D_16D940.r * 255.0f * D_16D940.a;
-        colour.c.g = D_16D940.g * 255.0f * D_16D940.a;
-        colour.c.b = D_16D940.b * 255.0f * D_16D940.a;
+        colour.c.r = envSkyColor.r * 255.0f * envSkyColor.a;
+        colour.c.g = envSkyColor.g * 255.0f * envSkyColor.a;
+        colour.c.b = envSkyColor.b * 255.0f * envSkyColor.a;
         njSetQuadTexture(0, colour.all);
     }
     slide = (f32) (u16) btlCameraShot.yaw * (1.0f / 65536.0f) * 3840.0f;
@@ -85,21 +85,21 @@ void func_0012BD50(void) {
     slide -= 1472.0f;
     x = screen.x + slide * njCos(-sprite.angle);
     y = screen.y + slide * njSin(-sprite.angle);
-    if (D_16D938.textures != 0) {
-        func_00118B08(&sprite, &D_00165CE8[1], x, y, 1.0f / 65530.0f);
-        func_00118B08(&sprite, &D_00165CE8[2], x, y, 1.0f / 65532.0f);
+    if (envSkyTexList.textures != 0) {
+        BtlSpriteDraw(&sprite, &envSkyFrames[1], x, y, 1.0f / 65530.0f);
+        BtlSpriteDraw(&sprite, &envSkyFrames[2], x, y, 1.0f / 65532.0f);
         sprite.angle = 0;
-        func_00118B08(&sprite, &D_00165CE8[0], 0.0f, 0.0f, 1.0f / 65534.0f);
+        BtlSpriteDraw(&sprite, &envSkyFrames[0], 0.0f, 0.0f, 1.0f / 65534.0f);
         njQuadTextureEnd();
     }
-    if (D_0016D950 != 0) {
-        (*(s32 (**)(s32)) njSetTextureSlot)(D_0016D950);
-        if (D_0016D954 != NULL) {
-            tint.c.a = D_0016D954->a * 255.0f;
-            tint.c.r = D_0016D954->r * 255.0f;
-            tint.c.g = D_0016D954->g * 255.0f;
-            tint.c.b = D_0016D954->b * 255.0f;
-            if (D_0016D954->a < 1.0f) {
+    if (envBackdropOverlayTex != 0) {
+        (*(s32 (**)(s32)) njSetTextureSlot)(envBackdropOverlayTex);
+        if (envBackdropOverlayColor != NULL) {
+            tint.c.a = envBackdropOverlayColor->a * 255.0f;
+            tint.c.r = envBackdropOverlayColor->r * 255.0f;
+            tint.c.g = envBackdropOverlayColor->g * 255.0f;
+            tint.c.b = envBackdropOverlayColor->b * 255.0f;
+            if (envBackdropOverlayColor->a < 1.0f) {
                 njQuadTextureStart(1);
             } else {
                 njQuadTextureStart(0);
@@ -109,10 +109,10 @@ void func_0012BD50(void) {
             njQuadTextureStart(0);
             njSetQuadTexture(0, 0xFFFFFFFF);
         }
-        func_00118B08(&sprite, &D_00165CE8[0], 0.0f, 0.0f, 1.0f / 65534.0f);
+        BtlSpriteDraw(&sprite, &envSkyFrames[0], 0.0f, 0.0f, 1.0f / 65534.0f);
         sprite.angle = btlCameraShot.roll;
-        func_00118B08(&sprite, &D_00165CE8[1], x, y, 1.0f / 65530.0f);
-        func_00118B08(&sprite, &D_00165CE8[2], x, y, 1.0f / 65532.0f);
+        BtlSpriteDraw(&sprite, &envSkyFrames[1], x, y, 1.0f / 65530.0f);
+        BtlSpriteDraw(&sprite, &envSkyFrames[2], x, y, 1.0f / 65532.0f);
         njQuadTextureEnd();
     }
 }

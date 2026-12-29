@@ -24,33 +24,33 @@ typedef struct {
 } S23B188;
 
 extern void FieldHeapFree(void *);
-extern S23B184 *D_0023B184;
-extern S23B188 *D_0023B188;
-extern s32 D_0023B18C;
+extern S23B184 *gFldRainDrops;
+extern S23B188 *gFldRainDropFlags;
+extern s32 gFldRainSplashes;
 extern s32 D_0023B190;
-extern s32 D_0023B198;
-extern s32 D_0023B19C;
-extern s32 D_0023B1A0;
-extern s32 D_0023B1C8;
+extern s32 gFldRainVertexCount;
+extern s32 gFldRainTriCount;
+extern s32 gFldRainDropCount;
+extern s32 gFldRainSplashCount;
 
 void FldRainFree(void) {
-    if (D_0023B1A0 > 0) {
-        FieldHeapFree((void *)D_0023B18C);
-        FieldHeapFree(D_0023B188);
-        FieldHeapFree(D_0023B184);
-        D_0023B18C = 0;
-        D_0023B188 = 0;
-        D_0023B184 = 0;
+    if (gFldRainDropCount > 0) {
+        FieldHeapFree((void *)gFldRainSplashes);
+        FieldHeapFree(gFldRainDropFlags);
+        FieldHeapFree(gFldRainDrops);
+        gFldRainSplashes = 0;
+        gFldRainDropFlags = 0;
+        gFldRainDrops = 0;
         D_0023B190 = 0;
-        D_0023B1A0 = 0;
-        D_0023B1C8 = 0;
-        D_0023B198 = 0;
-        D_0023B19C = 0;
+        gFldRainDropCount = 0;
+        gFldRainSplashCount = 0;
+        gFldRainVertexCount = 0;
+        gFldRainTriCount = 0;
     }
 }
 
-extern f32 D_0023B1AC;
-extern f32 D_0023B1A4;
+extern f32 gFldRainSpread;
+extern f32 gFldRainSpawnHeight;
 extern S223830Cam *CamGet(void);
 extern f32 OccRandSpread(f32);
 
@@ -59,12 +59,12 @@ void FldRainDropSpawn(s32 i) {
     S23B184 *e;
     Vec223830 *pos;
 
-    D_0023B188[i].active = 1;
-    e = &D_0023B184[i];
+    gFldRainDropFlags[i].active = 1;
+    e = &gFldRainDrops[i];
     pos = &e->pos;
-    e->pos.x = cam->x + OccRandSpread(D_0023B1AC);
-    pos->y = cam->y + D_0023B1A4;
-    pos->z = cam->z + OccRandSpread(D_0023B1AC);
+    e->pos.x = cam->x + OccRandSpread(gFldRainSpread);
+    pos->y = cam->y + gFldRainSpawnHeight;
+    pos->z = cam->z + OccRandSpread(gFldRainSpread);
     e->prev.x = e->pos.x;
     e->prev.y = pos->y;
     e->prev.z = pos->z;

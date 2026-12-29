@@ -12,25 +12,25 @@ typedef struct {
     u8 list[8];
 } Found1B73A8;
 
-extern Found1B73A8 D_002373F8;
+extern Found1B73A8 gFieldCompassPlaces;
 extern u8 gFieldMenuOpen;
 extern u8 gFieldShopOpen;
-extern s32 D_002397F0;
+extern s32 gFieldCompassMode;
 extern NJS_TEXLIST gMsgTexList;
-extern NJS_TEXLIST D_002397C8;
-extern NJS_SPRITE *D_00239DB4;
-extern s32 D_002373F0;
-extern void func_001DA4A8(NJS_POINT3 *out, f32 x, f32 y, f32 angle);
+extern NJS_TEXLIST gTextTexList;
+extern NJS_SPRITE *gFieldCompassSprites;
+extern s32 gFieldCompassDistance;
+extern void FieldPolarOffset(NJS_POINT3 *out, f32 x, f32 y, f32 angle);
 
 void MsgAutoCloseHold(void) {
     s32 temp_v0;
 
-    if (D_002397F0 != 0) {
+    if (gFieldCompassMode != 0) {
         temp_v0 = FieldCompassDraw();
         if (temp_v0 == 1) {
             if (gFieldMenuOpen == 0) {
                 if (gFieldShopOpen == 0) {
-                    if ((FieldCamGetZoomMode() != temp_v0) && (D_002373F8.count != 0) && (gMsgState != 0xFFFF) && ((gMsgState & 0xF000) != 0xE000)) {
+                    if ((FieldCamGetZoomMode() != temp_v0) && (gFieldCompassPlaces.count != 0) && (gMsgState != 0xFFFF) && ((gMsgState & 0xF000) != 0xE000)) {
                         goto block_8;
                     }
                 }
@@ -43,30 +43,30 @@ block_8:
 }
 
 /* the sixteen sprites of the radial menu: eight of them on a circle */
-void func_001B7278(void) {
+void FieldCompassSpritesInit(void) {
     NJS_POINT3 offset;
     s32 i;
     f32 angle;
 
     angle = 22.5f;
     for (i = 0; i < 16; i++) {
-        D_00239DB4[i].tlist = &gMsgTexList;
-        D_00239DB4[i].sx = 1.0f;
-        D_00239DB4[i].sy = 1.0f;
-        D_00239DB4[i].ang = 0;
-        D_00239DB4[i].p.x = 560.0f;
-        D_00239DB4[i].p.y = 80.0f;
-        D_00239DB4[i].p.z = 0.0f;
+        gFieldCompassSprites[i].tlist = &gMsgTexList;
+        gFieldCompassSprites[i].sx = 1.0f;
+        gFieldCompassSprites[i].sy = 1.0f;
+        gFieldCompassSprites[i].ang = 0;
+        gFieldCompassSprites[i].p.x = 560.0f;
+        gFieldCompassSprites[i].p.y = 80.0f;
+        gFieldCompassSprites[i].p.z = 0.0f;
     }
-    D_00239DB4[1].tlist = &D_002397C8;
-    D_00239DB4[1].p.x = 128.0f;
-    D_00239DB4[1].p.y = 48.0f;
+    gFieldCompassSprites[1].tlist = &gTextTexList;
+    gFieldCompassSprites[1].p.x = 128.0f;
+    gFieldCompassSprites[1].p.y = 48.0f;
     for (i = 0; i < 8; i++, angle += 45.0f) {
-        func_001DA4A8(&offset, 47.0f, 96.0f, angle);
-        D_00239DB4[4 + i].p.x += offset.x;
-        D_00239DB4[4 + i].p.y += offset.z;
+        FieldPolarOffset(&offset, 47.0f, 96.0f, angle);
+        gFieldCompassSprites[4 + i].p.x += offset.x;
+        gFieldCompassSprites[4 + i].p.y += offset.z;
     }
-    D_002373F0 = 0;
+    gFieldCompassDistance = 0;
 }
 
 typedef struct {
@@ -80,16 +80,16 @@ extern s32 D_0023A39C;
 extern u8 *gSaveData;
 extern void EvtScnrFlagSet(u16 flag, s32 value);
 
-void func_001B73A8(void) {
+void FieldCompassCollectPlaces(void) {
     Unk1B73A8 *entry = D_0023A394;
     s32 i;
 
     EvtScnrFlagSet(0x8F7, 0);
     gSaveData[0x669] = 0;
-    D_002373F8.count = 0;
+    gFieldCompassPlaces.count = 0;
     for (i = 0; i < 8; i++) {
         EvtScnrFlagSet(0x860 + i, 0);
-        D_002373F8.list[i] = 0;
+        gFieldCompassPlaces.list[i] = 0;
     }
     for (i = 0; i < D_0023A39C; i++) {
         if (entry->unk2 == 0) {
@@ -99,11 +99,11 @@ void func_001B73A8(void) {
             continue;
         }
         if (gSaveData[0x668] == entry->unk0) {
-            D_002373F8.list[D_002373F8.count] = i;
-            D_002373F8.count++;
+            gFieldCompassPlaces.list[gFieldCompassPlaces.count] = i;
+            gFieldCompassPlaces.count++;
         }
         entry++;
-        if (D_002373F8.count >= 8) {
+        if (gFieldCompassPlaces.count >= 8) {
             break;
         }
     }

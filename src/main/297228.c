@@ -19,7 +19,7 @@ extern s32 _sceCdDebug;
 extern s32 _sceCdNCmdSema;
 extern s32 _sceCdNCmdRecvBuf[];
 extern sceSifClientData _sceCdNCmdClient;
-extern StreamBuf D_01147AF0;
+extern StreamBuf _sceCdStreamArgs;
 s32 _sceCdCheckNCmd(s32);
 s32 sceCdStream(u32, u32, void *, s32, sceCdRMode *);
 void printf(const char *, ...);
@@ -39,20 +39,20 @@ s32 sceCdStream(u32 lsn, u32 sectors, void *buf, s32 cmd, sceCdRMode *mode) {
     if (_sceCdDebug > 0) {
         printf(D_004005F8);
     }
-    D_01147AF0.lsn = lsn;
-    D_01147AF0.sectors = sectors;
-    D_01147AF0.buf = buf;
-    D_01147AF0.cmd = cmd;
+    _sceCdStreamArgs.lsn = lsn;
+    _sceCdStreamArgs.sectors = sectors;
+    _sceCdStreamArgs.buf = buf;
+    _sceCdStreamArgs.cmd = cmd;
     if (mode != NULL) {
-        D_01147AF0.mode.trycount = mode->trycount;
-        D_01147AF0.mode.spindlctrl = mode->spindlctrl;
-        D_01147AF0.mode.datapattern = mode->datapattern;
+        _sceCdStreamArgs.mode.trycount = mode->trycount;
+        _sceCdStreamArgs.mode.spindlctrl = mode->spindlctrl;
+        _sceCdStreamArgs.mode.datapattern = mode->datapattern;
     }
     if (_sceCdDebug > 0) {
         printf(D_00400610);
     }
-    sceSifWriteBackDCache(&D_01147AF0, 0x14);
-    if (sceSifCallRpc(&_sceCdNCmdClient, 9, 0, &D_01147AF0, 0x14, _sceCdNCmdRecvBuf, 4, NULL, NULL) < 0) {
+    sceSifWriteBackDCache(&_sceCdStreamArgs, 0x14);
+    if (sceSifCallRpc(&_sceCdNCmdClient, 9, 0, &_sceCdStreamArgs, 0x14, _sceCdNCmdRecvBuf, 4, NULL, NULL) < 0) {
         SignalSema(_sceCdNCmdSema);
         return 0;
     }

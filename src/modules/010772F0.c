@@ -3,7 +3,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01077440(s32);
+extern s32 FxMod107Spawn2(s32);
 
 void func_010772F0(s32 a0) {
     s32 v4;
@@ -17,7 +17,7 @@ void func_010772F0(s32 a0) {
         if (M(s32, v8, 0x14) < 8) {
             vC = 0;
             while (vC < 4) {
-                func_01077440(a0);
+                FxMod107Spawn2(a0);
                 vC = (vC + 1);
             }
         }

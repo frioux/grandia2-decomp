@@ -22,25 +22,25 @@ typedef struct {
 } ListHeader;
 
 extern struct { u8 *base; u8 *next; } vuMtxPool;
-extern u8 D_0023A1A8[];
+extern u8 gFieldMapModelPool[];
 extern ListHeader *D_00246D90;
 extern ListHeader *fldModelTable;
 extern s32 MdlPoolSelect(void *p);
-extern s32 func_00209718(void);
-extern void func_0020D460(void);
-extern void func_00209678(void);
+extern s32 MdlPoolReset(void);
+extern void MapModelFreeTextures(void);
+extern void MdlPoolClear(void);
 
-void func_001D3CF8(void) {
-    MdlPoolSelect(D_0023A1A8);
-    func_00209718();
+void ChrTenantPoolReset(void) {
+    MdlPoolSelect(gFieldMapModelPool);
+    MdlPoolReset();
     vuMtxPool.next = vuMtxPool.base;
     D_00246D90->count = 0;
 }
 
 void FrameListsReset(void) {
-    MdlPoolSelect(D_0023A1A8);
-    func_0020D460();
-    func_00209678();
+    MdlPoolSelect(gFieldMapModelPool);
+    MapModelFreeTextures();
+    MdlPoolClear();
     fldModelTable->count = 0;
     vuMtxPool.next = vuMtxPool.base;
     D_00246D90->count = 0;

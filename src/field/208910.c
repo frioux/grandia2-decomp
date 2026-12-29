@@ -6,7 +6,7 @@ typedef struct {
     u32 unk8;
 } S208910_arg0;
 
-u32 func_00208910(S208910_arg0 *arg0, s32 arg1) {
+u32 FieldArenaAlloc32(S208910_arg0 *arg0, s32 arg1) {
     u32 temp_v1;
     u32 temp_v1_2;
     u32 var_v0;
@@ -34,7 +34,7 @@ typedef struct  {
     u32 end;
 } Arena;
 
-u32 func_00208958(Arena *arena, s32 size) {
+u32 FieldArenaAlloc4(Arena *arena, s32 size) {
     u32 from = arena->next;
     u32 result;
     u32 new_var; /* matching quirk */

@@ -12,19 +12,19 @@ typedef struct {
     s32 unk18;
 } Surface001173A0;
 
-extern void func_0010C048(void *, s32, s32);
+extern void UtilFillWords(void *, s32, s32);
 
-void func_001173A0(void *tex, s32 flags) {
+void BtlTextClear(void *tex, s32 flags) {
     void *image;
     s32 wide = flags & 0x200;
     Surface001173A0 surface;
 
     if (wide) {
         image = ((void * (*)(s32)) *(s32 *)memAllocSlot)(0x8000);
-        func_0010C048(image, 0x2000, 0);
+        UtilFillWords(image, 0x2000, 0);
     } else {
         image = ((void * (*)(s32)) *(s32 *)memAllocSlot)(0x4000);
-        func_0010C048(image, 0x1000, 0);
+        UtilFillWords(image, 0x1000, 0);
     }
     if (wide) {
         surface.width = 0x200;

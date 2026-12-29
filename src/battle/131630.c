@@ -105,19 +105,19 @@ extern u32 *D_0016F54C[];
 extern s32 *D_0016F550;
 extern u32 *D_0016F554;
 extern void *PackEntry(void *, s32);
-extern u32 *func_0010F748(void *);
-extern void func_0010F878(void *, u32 *);
+extern u32 *BtlChunkUnpackAlloc(void *);
+extern void BtlTexListLoadPack(void *, u32 *);
 
-void func_00131630(void *pack) {
+void BtlDropModelsLoad(void *pack) {
     void *entry;
     entry = PackEntry(pack, 7);
-    D_0016F54C[0] = func_0010F748(&entry);
-    D_0016F548 = func_0010F748(&entry);
+    D_0016F54C[0] = BtlChunkUnpackAlloc(&entry);
+    D_0016F548 = BtlChunkUnpackAlloc(&entry);
     *D_0016F548 &= 0xFFFFFFF8;
     entry = PackEntry(pack, 8);
-    D_0016F554 = func_0010F748(&entry);
-    D_0016F550 = func_0010F748(&entry);
+    D_0016F554 = BtlChunkUnpackAlloc(&entry);
+    D_0016F550 = BtlChunkUnpackAlloc(&entry);
     *D_0016F550 &= 0xFFFFFFF8;
-    func_0010F878(pack, D_0016F54C[0]);
-    func_0010F878(pack, D_0016F554);
+    BtlTexListLoadPack(pack, D_0016F54C[0]);
+    BtlTexListLoadPack(pack, D_0016F554);
 }

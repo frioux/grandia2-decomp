@@ -12,7 +12,7 @@ extern s32 func_01560A60(s32, s32, s32);
 extern s32 func_01560C08(s32, s32);
 extern s32 func_01561258(s32);
 
-void func_01560458(s32 a0) {
+void FxMod156Update(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -75,8 +75,8 @@ void func_01560458(s32 a0) {
                 v10 = (v10 + 1);
             }
             M(s32, v4, 0x4) = 1;
-            func_0011DEB0(M(s32, a0, 0x18), 0);
-            func_00117848(1, 0xe0f0f0c0, 0x804000, 32);
+            BtlUnitHitAreaTargets(M(s32, a0, 0x18), 0);
+            BtlFadeStart(1, 0xe0f0f0c0, 0x804000, 32);
         } else if (M(s32, a0, 0xc) >= 152) {
             CameraStart(1, 64, 0, 0);
             M(s32, a0, 0x24) = 0;

@@ -1,9 +1,10 @@
 #include "common.h"
+#include "field_occ.h"
 
-void func_001F0310(void *arg0) {
-    *(u16 *)((u8 *)(arg0) + 0) = (u16) *(u16 *)((u8 *)(arg0) + 0x2A);
+void OccLightBackwardStart(OccEntry *o) {
+    o->timer = o->params.tween.time;
 }
 
-void func_001F0320(s16 *arg0) {
-    *arg0 = 1;
+void OccUvScrollForwardStart(OccEntry *o) {
+    o->timer = 1;
 }

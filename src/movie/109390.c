@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00109390(s32 rate, s32 samples, s32 *hours, s32 *minutes, s32 *seconds, s32 *centis) {
+void MovieSplitTime(s32 rate, s32 samples, s32 *hours, s32 *minutes, s32 *seconds, s32 *centis) {
     s32 time;
 
     time = (f32)samples / (f32)rate * 100.0;

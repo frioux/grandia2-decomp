@@ -6,7 +6,7 @@ typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
 
-void func_019FE260(s32 a0, s32 a1) {
+void BtlMod19FCameraShot11(s32 a0, s32 a1) {
     s32 v8;
     if (!(M(s32, a1, 0x8))) {
         v8 = ((*(s32 *)btlUnitsPtr) + 0xc24);

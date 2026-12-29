@@ -2,13 +2,13 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0023B188;
-extern s32 D_0023B18C;
+extern s32 gFldRainDropFlags;
+extern s32 gFldRainSplashes;
 extern s32 D_249738;
-extern s32 D_0023B198;
-extern s32 D_0023B19C;
-extern s32 D_0023B1A0;
-extern s32 D_0023B1C8;
+extern s32 gFldRainVertexCount;
+extern s32 gFldRainTriCount;
+extern s32 gFldRainDropCount;
+extern s32 gFldRainSplashCount;
 extern s32 D_0023B1D4;
 extern s32 D_0023B1D8;
 extern s32 D_0023B1DC;
@@ -19,7 +19,7 @@ extern s32 D_0023B1F0;
 extern s32 D_0023B1F4;
 extern void *FieldHeapAlloc();
 extern void FieldHeapFree();
-extern void func_002249A0();
+extern void FldRainDropQuadBuild();
 extern void FldRainDraw();
 
 void func_002230B0(void) {
@@ -88,33 +88,33 @@ void func_002230B0(void) {
     u8 *temp_v0;
     u8 *temp_v0_5;
     u8 *temp_v0_6;
-    if ((D_0023B1A0 > 0) && ((temp_s3 = D_0023B1E0 * 0x10101, temp_s0 = D_0023B1E4 * 0x10101, temp_v0 = FieldHeapAlloc(D_0023B1A0 * 8), temp_v0 != 0))) {
+    if ((gFldRainDropCount > 0) && ((temp_s3 = D_0023B1E0 * 0x10101, temp_s0 = D_0023B1E4 * 0x10101, temp_v0 = FieldHeapAlloc(gFldRainDropCount * 8), temp_v0 != 0))) {
         var_s1 = 0;
-        if (D_0023B1A0 > 0) {
+        if (gFldRainDropCount > 0) {
             var_s7 = (s32 *) 0x240000;
             do {
                 temp_a0 = var_s1 * 8;
-                temp_f1 = *((f32 *) (((u8 *) (temp_a0 + D_0023B188)) + 4));
+                temp_f1 = *((f32 *) (((u8 *) (temp_a0 + gFldRainDropFlags)) + 4));
                 temp_a0_2 = temp_v0;
                 temp_a0_2 += temp_a0;
                 var_s1 += 1;
                 *((s32 *) (((u8 *) temp_a0_2) + 4)) = (s32) (temp_s0 + (((s32) (((f32) D_0023B1DC) * temp_f1)) << 0x18));
                 *((s32 *) (((u8 *) temp_a0_2) + 0)) = (s32) (temp_s3 + (((s32) (((f32) D_0023B1D8) * temp_f1)) << 0x18));
             }
-            while (var_s1 < D_0023B1A0);
+            while (var_s1 < gFldRainDropCount);
         } else {
             var_s7 = &D_0023B1F0;
         }
         if (D_0023B1D4 == 0) {
             (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
             (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);
-            (*((s32 (**)()) njDrawLine3DSlot))(sp, D_0023B1A0, 0x40);
+            (*((s32 (**)()) njDrawLine3DSlot))(sp, gFldRainDropCount, 0x40);
             if (D_0023B1F4 == 1) {
                 FldRainDraw();
             }
         } else {
             (*((s32 (**)()) njColorBlendingModeSlot))(1, 0xA);
-            (*((s32 (**)()) njDrawLine3DSlot))(sp, D_0023B1A0, 0x40);
+            (*((s32 (**)()) njDrawLine3DSlot))(sp, gFldRainDropCount, 0x40);
             if (D_0023B1F4 == 1) {
                 FldRainDraw();
             }
@@ -127,15 +127,15 @@ void func_002230B0(void) {
                 (*((s32 (**)()) njSetTextureNumGSlot))(0x1000);
             }
             if ((*var_s7) & 2) {
-                func_002249A0();
+                FldRainDropQuadBuild();
             }
             var_s1_2 = 0;
             (*((s32 (**)()) njDrawTexture3DExStartSlot))(1);
-            if (D_0023B1C8 > 0) {
-                temp_v0_2 = D_0023B18C;
+            if (gFldRainSplashCount > 0) {
+                temp_v0_2 = gFldRainSplashes;
                 do {
                     temp_s0_2 = temp_v0_2 + (var_s1_2 * 0x10);
-                    temp_v0_3 = D_0023B1C8;
+                    temp_v0_3 = gFldRainSplashCount;
                     if ((*((s8 *) (((u8 *) temp_s0_2) + 0))) != 0) {
                         temp_f0 = ((f32) ((*((u8 *) (((u8 *) temp_s0_2) + 1))) & 3)) * 0.25f;
                         temp_f1_2 = temp_f0 + 0.25f;
@@ -221,13 +221,13 @@ void func_002230B0(void) {
                     }
                     while (var_s1_3 >= 0);
                     var_s1_4 = 0;
-                    if (D_0023B19C > 0) {
+                    if (gFldRainTriCount > 0) {
                         loop_41:
                         temp_v0_5 = (var_s1_4 * 0x14) + (*((s32 *) 0x24977C));
                         temp_a3 = *((s16 *) (((u8 *) temp_v0_5) + 0));
                         temp_a2 = *((s16 *) (((u8 *) temp_v0_5) + 4));
                         temp_a1 = *((s16 *) (((u8 *) temp_v0_5) + 2));
-                        if (((temp_a3 < D_0023B198) && (temp_a1 < D_0023B198)) && (temp_a2 < D_0023B198)) {
+                        if (((temp_a3 < gFldRainVertexCount) && (temp_a1 < gFldRainVertexCount)) && (temp_a2 < gFldRainVertexCount)) {
                             temp_v1_2 = *((s32 *) 0x249778);
                             var_s1_4 += 1;
                             temp_a3_2 = (temp_a3 * 0xC) + temp_v1_2;
@@ -249,7 +249,7 @@ void func_002230B0(void) {
                             *((f32 *) (((u8 *) temp_s0_3) + 0x28)) = temp_f3;
                             *((f32 *) (((u8 *) temp_s0_3) + 0x2C)) = temp_f5_2;
                             (*((s32 (**)()) njDrawLine3DSlot))(&sp70, 3, 2, temp_a3_2);
-                            if (var_s1_4 < D_0023B19C) {
+                            if (var_s1_4 < gFldRainTriCount) {
                                 goto loop_41;
                             }
                         }

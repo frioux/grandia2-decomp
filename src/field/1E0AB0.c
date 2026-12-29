@@ -1,14 +1,9 @@
 #include "common.h"
+#include "field_evtarea.h"
 
-typedef struct EvtAreaTable {
-    s32 count;
-    void *areas;
-} EvtAreaTable;
-
-extern EvtAreaTable D_00246EF8;
-extern EvtAreaTable *evtAreas;
+extern EvtAreaTable gEvtAreaTable;
 
 void EvtAreaInit(void) {
-    D_00246EF8.count = 0;
-    evtAreas = &D_00246EF8;
+    gEvtAreaTable.count = 0;
+    evtAreas = &gEvtAreaTable;
 }

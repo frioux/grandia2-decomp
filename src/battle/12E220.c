@@ -20,15 +20,15 @@ typedef struct {
     s32 unk4;
 } Unk16F098;
 
-extern Unk16F098 D_0016F098[];
+extern Unk16F098 fxFailLabels[];
 extern s32 SePlay(s32, Vec3 *);
-extern void func_0011A2C8(Unk12E220 *, s32);
+extern void BtlUnitSetState(Unk12E220 *, s32);
 
-void func_0012E220(Unk12E220 *p, f32 value) {
-    D_0016F098[p->id].unk0 = 0;
+void FxFailLabelShow(Unk12E220 *p, f32 value) {
+    fxFailLabels[p->id].unk0 = 0;
     SePlay(0x12, &p->pos);
     p->unkC8 = value;
     p->unkC0 = 1;
     p->unk8C = p->pos;
-    func_0011A2C8(p, 0x80);
+    BtlUnitSetState(p, 0x80);
 }

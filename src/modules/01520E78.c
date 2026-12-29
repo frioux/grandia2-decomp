@@ -5,12 +5,12 @@
 
 extern u8 btlUnitsPtr[];
 extern u8 btlMoviePlayerPtr[];
-extern u8 D_01521170[];
+extern u8 gFxMod152Effect[];
 
 void func_01520E78(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
-    v10 = *(s32 *)D_01521170;
+    v10 = *(s32 *)gFxMod152Effect;
     v14 = M(s32, v10, 0x14);
     if (a1 == 30) {
         M(s32, v14, 0x18)++;
@@ -20,12 +20,12 @@ void func_01520E78(s32 a0, s32 a1, s32 a2, s32 a3) {
         } else {
             M(s32, v14, 0x14) = 0;
         }
-        func_0011DEB0(M(s32, v10, 0x18), 0);
+        BtlUnitHitAreaTargets(M(s32, v10, 0x18), 0);
     } else if (a1 == 138) {
         movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
         ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
-        func_0012BD10(1.0f, 1.0f, 1.0f);
-        func_0012B4D0(1);
+        EnvSkySetColor(1.0f, 1.0f, 1.0f);
+        EnvStageSetFlags(1);
         M(s32, v10, 0x8)++;
     }
     switch (a1) {

@@ -11,7 +11,7 @@ typedef struct {
     f32 unk0;
 } S22FA70_arg1;
 
-void func_0022FA70(S22FA70_arg0 *arg0, S22FA70_arg1 *arg1) {
+void LightGetPositionMiniGameDraw(S22FA70_arg0 *arg0, S22FA70_arg1 *arg1) {
     if (arg1) {
         arg1->unk0 = (f32) (arg0->unk4);
     } else {

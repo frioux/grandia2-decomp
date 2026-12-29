@@ -48,8 +48,8 @@ typedef struct {
 } Act001D80C0;
 
 extern Chr001D80C0 *PartyMemberGet(s32 index);
-extern s16 D_00239842;
-extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
+extern s16 gPartyCount;
+extern void FieldPolarOffset(f32 *out, f32 dist, f32 pitch, f32 yaw);
 extern s32 ChrTenantMoveToward(Act001D80C0 *o, f32 *pos, s32 arg2, s32 arg3);
 
 s32 ChrTenantOpChaseLeader(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
@@ -63,7 +63,7 @@ s32 ChrTenantOpChaseLeader(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
     if (o->state != 6) {
         o->state = 6;
         if (mode == 1) {
-            t = PartyMemberGet(D_00239842 - 1);
+            t = PartyMemberGet(gPartyCount - 1);
         } else {
             t = PartyMemberGet(0);
         }
@@ -83,7 +83,7 @@ s32 ChrTenantOpChaseLeader(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
         case 2:
             yaw = t->heading * 360.0 / 65536.0 * -1.0 - 135.0;
             dist = njSqrt(45000.0f);
-            func_001DA4A8(v, dist, 90.0f, yaw);
+            FieldPolarOffset(v, dist, 90.0f, yaw);
             m = t->model;
             o->pos[0] = m->pos[0] + v[0];
             o->pos[1] = m->pos[1] + 64.0f;
@@ -92,7 +92,7 @@ s32 ChrTenantOpChaseLeader(void *arg0, Act001D80C0 *o, s32 mode, s32 arg3) {
         case 3:
             yaw = t->heading * 360.0 / 65536.0 * -1.0 + 135.0;
             dist = njSqrt(45000.0f);
-            func_001DA4A8(v, dist, 90.0f, yaw);
+            FieldPolarOffset(v, dist, 90.0f, yaw);
             m = t->model;
             o->pos[0] = m->pos[0] + v[0];
             o->pos[1] = m->pos[1] + 64.0f;

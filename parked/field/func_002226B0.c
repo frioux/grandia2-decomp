@@ -26,17 +26,17 @@ typedef struct  {
 } S249768;
 extern s32 camField[];
 extern S249768 D_00249768;
-extern void *D_0023B184;
-extern void *D_0023B188;
-extern void *D_0023B18C;
-extern s32 D_0023B1A0;
-extern f32 D_0023B1A4;
+extern void *gFldRainDrops;
+extern void *gFldRainDropFlags;
+extern void *gFldRainSplashes;
+extern s32 gFldRainDropCount;
+extern f32 gFldRainSpawnHeight;
 extern f32 D_0023B1A8;
-extern f32 D_0023B1AC;
+extern f32 gFldRainSpread;
 extern f32 D_0023B1B0;
 extern f32 D_0023B1B8[3];
 extern f32 D_0023B1C4;
-extern s32 D_0023B1C8;
+extern s32 gFldRainSplashCount;
 extern f32 D_0023B1CC;
 extern s32 D_0023B1F0;
 extern void *FieldHeapAlloc(s32);
@@ -52,7 +52,7 @@ void FldRainStart(S2226B0 *obj) {
     f32 size;
     s32 i;
     S2226B0Camera *camera;
-    if (D_0023B1A0 > 0) {
+    if (gFldRainDropCount > 0) {
         return;
     }
     value = (obj->bottom - obj->top) / obj->spacing;
@@ -62,21 +62,21 @@ void FldRainStart(S2226B0 *obj) {
     size = (obj->density * 0.2f) + 0.1f;
     D_0023B1CC = size;
     drops = (s32) (size * 32.0f);
-    D_0023B184 = FieldHeapAlloc(count * 0x18);
-    D_0023B188 = FieldHeapAlloc(count * 8);
-    D_0023B18C = FieldHeapAlloc(drops << 4);
-    if (((D_0023B184 == 0) || (D_0023B188 == 0)) || (D_0023B18C == 0)) {
-        if (D_0023B18C != 0) {
-            FieldHeapFree(D_0023B18C);
-            D_0023B18C = 0;
+    gFldRainDrops = FieldHeapAlloc(count * 0x18);
+    gFldRainDropFlags = FieldHeapAlloc(count * 8);
+    gFldRainSplashes = FieldHeapAlloc(drops << 4);
+    if (((gFldRainDrops == 0) || (gFldRainDropFlags == 0)) || (gFldRainSplashes == 0)) {
+        if (gFldRainSplashes != 0) {
+            FieldHeapFree(gFldRainSplashes);
+            gFldRainSplashes = 0;
         }
-        if (D_0023B188 != 0) {
-            FieldHeapFree(D_0023B188);
-            D_0023B188 = 0;
+        if (gFldRainDropFlags != 0) {
+            FieldHeapFree(gFldRainDropFlags);
+            gFldRainDropFlags = 0;
         }
-        if (D_0023B184 != 0) {
+        if (gFldRainDrops != 0) {
             FieldHeapFree();
-            D_0023B184 = 0;
+            gFldRainDrops = 0;
         }
         return;
     }
@@ -86,17 +86,17 @@ void FldRainStart(S2226B0 *obj) {
     for (i = 0; i < drops; i++) {
         FldRainSplashKill(i);
     }
-    D_0023B1A0 = count;
+    gFldRainDropCount = count;
     D_0023B1B8[0] = obj->x;
-    D_0023B1A4 = obj->top;
+    gFldRainSpawnHeight = obj->top;
     D_0023B1B8[1] = obj->spacing;
     do {
         D_0023B1A8 = obj->bottom;
     }
     while (0);
-    D_0023B1AC = obj->unkC;
+    gFldRainSpread = obj->unkC;
     D_0023B1B8[2] = obj->z;
-    D_0023B1C8 = drops;
+    gFldRainSplashCount = drops;
     do {
         D_0023B1B0 = obj->density;
     }

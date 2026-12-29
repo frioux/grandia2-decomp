@@ -1,18 +1,11 @@
 #include "common.h"
+#include "sound_slots.h"
 #include "slots.h"
-#include "snd_manager.h"
 
 extern s8 *D_0018C9BC;
-typedef struct {
-    s8 state;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
 extern SoundWork titleSndManager;
 
-s32 func_00183728(s32 i) {
+s32 SoundIsSlotFree(s32 i) {
     if (i < 0) {
         return 0;
     }
@@ -22,22 +15,22 @@ s32 func_00183728(s32 i) {
     return D_0018C9BC[i * 8] == 0;
 }
 
-void func_00183760(void) {
+void SoundUpdateSlots(void) {
     s32 i;
     SoundStatus status;
 
     for (i = 0; i < titleSndManager.slotCount; i++) {
         SoundSlot *slot = &titleSndManager.slots[i];
 
-        if ((*(s32 (**)(s32, SoundStatus *))sdGetStatusSlot)(i, &status) == 0 && status.state == 0 && !(slot->unk1 & 1)) {
+        if ((*(s32 (**)(s32, SoundStatus *))sdGetStatusSlot)(i, &status) == 0 && status.state == 0 && !(slot->flags & 1)) {
             slot->used = 0;
             slot->sound = 0;
         }
         slot->state = status.state;
-        slot->unk5 = status.unk2;
-        slot->unk6 = 0;
-        if (status.unk4 > 0) {
-            slot->unk6 = (status.unk4 >> 8) - 1;
+        slot->bank = status.bank;
+        slot->position = 0;
+        if (status.position > 0) {
+            slot->position = (status.position >> 8) - 1;
         }
     }
 }

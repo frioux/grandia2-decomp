@@ -32,9 +32,9 @@ typedef struct {
     u32 color;
 } Vertex;
 
-extern s32 D_00236BF8;
-extern s32 D_00236BFC;
-extern s32 D_00236C00; /* the texture shown */
+extern s32 gDebugTextureCursor;
+extern s32 gDebugTextureCursorLine;
+extern s32 gDebugTextureIndex; /* the texture shown */
 
 /* shows a texture's record and the texture itself in the corner of the screen */
 void DebugTexturePage(void) {
@@ -43,26 +43,26 @@ void DebugTexturePage(void) {
     TextureInfo *texture;
     Surface *surface;
     if (gFieldPad->held & 0x200) {
-        D_00236BF8 = 0;
-        D_00236BFC = 0;
+        gDebugTextureCursor = 0;
+        gDebugTextureCursorLine = 0;
         if (gFieldPad->pressed & 0x40) {
-            D_00236C00 -= 1;
+            gDebugTextureIndex -= 1;
         }
         if (gFieldPad->pressed & 0x80) {
-            D_00236C00 += 1;
+            gDebugTextureIndex += 1;
         }
-        if (D_00236C00 < 0) {
-            D_00236C00 = 0;
+        if (gDebugTextureIndex < 0) {
+            gDebugTextureIndex = 0;
         }
-        if (D_00236C00 >= count) {
-            D_00236C00 = count - 1;
+        if (gDebugTextureIndex >= count) {
+            gDebugTextureIndex = count - 1;
         }
     }
-    texture = &textures[D_00236C00];
+    texture = &textures[gDebugTextureIndex];
     surface = &texture->surface;
     njPrintC(0x20003, STR_0023F0B8);
-    njPrintC((D_00236BFC + 5) | 0x10000, STR_0023F0C0);
-    njPrint(0x20005, STR_0023F0C8, D_00236C00);
+    njPrintC((gDebugTextureCursorLine + 5) | 0x10000, STR_0023F0C0);
+    njPrint(0x20005, STR_0023F0C8, gDebugTextureIndex);
     njPrint(0x20006, STR_0023F0D8, texture->id);
     njPrint(0x20007, STR_0023F0E8, texture->unk4);
     njPrint(0x20008, STR_0023F0F8, texture->unk10);

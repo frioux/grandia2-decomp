@@ -4,16 +4,16 @@
 #include "common.h"
 
 extern u8 gMsgTextColor;
-extern u8 *D_00236E6C;
+extern u8 *gFontGlyphData;
 extern u16 *gTextWork;
-extern u16 *D_00236E7C;
-extern u16 *D_00236E80;
+extern u16 *gTextSideBitmap;
+extern u16 *gTextLineBitmap;
 extern u16 D_0023728C;
 extern u16 D_0023728E;
-extern u8 D_00237290;
-extern u16 D_00237292;
-extern s32 D_002467EC;
-extern u16 *D_002467F0;
+extern u8 gTextEdgeStyle;
+extern u16 gTextFlags;
+extern s32 gTextMapUseSide;
+extern u16 *gTextLineBitmapEnd;
 
 void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
     u16 c = code;
@@ -32,12 +32,12 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
     s32 work[8];
     volatile unsigned char new_var;
     if (x >= 504.0f) {
-        D_002467EC = 1;
+        gTextMapUseSide = 1;
         x = 0;
-        y = (D_00237292 & 0x8000) ? (0x68) : (y);
+        y = (gTextFlags & 0x8000) ? (0x68) : (y);
         pitch = 0x20;
     } else {
-        D_002467EC = 0;
+        gTextMapUseSide = 0;
     }
     if (c == 0x20) {
         width = 0xC;
@@ -126,32 +126,32 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
     }
     if (c >= 0x100) {
         new_var = ((c & 0xFF) - 0x20) * (total >> 3);
-        src = (D_00236E6C + new_var) + ((((c & 0xF00) >> 8) + 1) * ((13 * (total >> 3)) * 16));
+        src = (gFontGlyphData + new_var) + ((((c & 0xF00) >> 8) + 1) * ((13 * (total >> 3)) * 16));
     } else {
-        src = D_00236E6C + ((c - 0x20) * (total >> 3));
+        src = gFontGlyphData + ((c - 0x20) * (total >> 3));
     }
     work[0] = pitch;
     column = 0;
     i = 0;
     y *= pitch;
-    if (D_00237292 & 2) {
-        base = D_00236E80;
-        end = D_002467F0;
+    if (gTextFlags & 2) {
+        base = gTextLineBitmap;
+        end = gTextLineBitmapEnd;
         p = (base + y) + x;
     } else
-        if (D_002467EC == 1) {
+        if (gTextMapUseSide == 1) {
         do {
         }
         while (0);
-        base = D_00236E7C;
-        end = D_00236E80;
+        base = gTextSideBitmap;
+        end = gTextLineBitmap;
         p = (base + y) + x;
     } else {
         base = gTextWork;
-        end = D_00236E7C;
+        end = gTextSideBitmap;
         p = (base + y) + x;
     }
-    switch (D_00237290) {
+    switch (gTextEdgeStyle) {
         case 0: {
             u16 *below = (p + pitch) + 1;
             under = p;
@@ -174,9 +174,9 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
                 if ((p >= base) && (p < end)) {
                     *p = D_0023728C;
                 }
-                switch (D_00237290) {
+                switch (gTextEdgeStyle) {
                     case 1:
-                        if ((under >= gTextWork) && (under < D_002467F0)) {
+                        if ((under >= gTextWork) && (under < gTextLineBitmapEnd)) {
                         *under = 0xF000;
                         if ((*(p - 1)) != D_0023728C) {
                             *(p - 1) = 0xF000;
@@ -192,7 +192,7 @@ void FontDrawGlyph(s32 code, s32 pitch, s32 x, s32 y) {
                         }
                     }
                     case 0:
-                        if ((drop >= gTextWork) && (drop < D_002467F0)) {
+                        if ((drop >= gTextWork) && (drop < gTextLineBitmapEnd)) {
                         *drop = 0xF000;
                     }
                         break;

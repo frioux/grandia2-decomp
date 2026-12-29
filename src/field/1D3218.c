@@ -1,10 +1,10 @@
 #include "common.h"
 
-void func_001D3218(u8 *p, s8 value) {
+void ObjSetAlphaTenantModel(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
-void func_001D3220(void *arg0, s32 *arg1) {
+void ObjGetAlphaTenantModel(void *arg0, s32 *arg1) {
     *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
 }
 

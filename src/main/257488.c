@@ -10,7 +10,7 @@ extern f32 D_002E71BC;
 extern f32 D_002E71C0;
 extern s32 njCnkShapeMotion;
 extern f32 njCnkShapeFrame;
-extern s32 D_002E71B0;
+extern s32 njCnkShapeMotionArg;
 extern f32 njCnkEasyLightX;
 extern f32 njCnkEasyLightY;
 extern f32 njCnkEasyLightZ;
@@ -48,7 +48,7 @@ void func_002574C8(f32 fparg0, f32 fparg1, f32 fparg2) {
 void njCnkSetShapeMotion(s32 arg0, s32 arg1, f32 fparg0) {
     njCnkShapeMotion = arg0;
     njCnkShapeFrame = fparg0;
-    D_002E71B0 = arg1;
+    njCnkShapeMotionArg = arg1;
 }
 
 void njCnkSetEasyLight(f32 fparg0, f32 fparg1, f32 fparg2) {

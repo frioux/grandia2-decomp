@@ -29,9 +29,9 @@ extern volatile s32 _sceCdCbSema;
 extern volatile s32 _sceCdNCmdBusy;
 extern volatile s32 _sceCdCbCmd;
 extern sceSifClientData _sceCdNCmdClient;
-extern u32 D_01146840[];
-extern ReadBuf D_01146900;
-extern s32 D_01146C80;
+extern u32 _sceCdReadIntrData[];
+extern ReadBuf _sceCdReadArgs;
+extern s32 _sceCdReadPos;
 s32 _sceCdCheckNCmd(s32);
 s32 sceCdNCmdDiskReady(void);
 void _sceCdGenericCallback(s32 *);
@@ -41,25 +41,25 @@ void sceSifWriteBackDCache(void *, s32);
 void SignalSema(s32);
 extern char D_00400380[];
 
-s32 func_002956F8(u32 lsn, u32 sectors, void *buf, sceCdRMode *mode) {
+s32 sceCdReadIOPm(u32 lsn, u32 sectors, void *buf, sceCdRMode *mode) {
     if (sceCdNCmdDiskReady() == 6) {
         return 0;
     }
     if (_sceCdCheckNCmd(5) == 0) {
         return 0;
     }
-    D_01146900.lsn = lsn;
-    D_01146900.sectors = sectors;
-    D_01146900.buf = buf;
-    D_01146900.mode.trycount = mode->trycount;
-    D_01146900.mode.spindlctrl = mode->spindlctrl;
-    D_01146900.mode.datapattern = mode->datapattern;
-    D_01146900.intr = D_01146840;
-    D_01146900.pos = &D_01146C80;
-    sceSifWriteBackDCache(&D_01146900, 0x18);
+    _sceCdReadArgs.lsn = lsn;
+    _sceCdReadArgs.sectors = sectors;
+    _sceCdReadArgs.buf = buf;
+    _sceCdReadArgs.mode.trycount = mode->trycount;
+    _sceCdReadArgs.mode.spindlctrl = mode->spindlctrl;
+    _sceCdReadArgs.mode.datapattern = mode->datapattern;
+    _sceCdReadArgs.intr = _sceCdReadIntrData;
+    _sceCdReadArgs.pos = &_sceCdReadPos;
+    sceSifWriteBackDCache(&_sceCdReadArgs, 0x18);
     _sceCdCbCmd = 1;
     _sceCdNCmdBusy = 1;
-    if (sceSifCallRpc(&_sceCdNCmdClient, 0xD, 1, &D_01146900, 0x18, NULL, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
+    if (sceSifCallRpc(&_sceCdNCmdClient, 0xD, 1, &_sceCdReadArgs, 0x18, NULL, 0, _sceCdGenericCallback, &_sceCdCbCmd) < 0) {
         _sceCdCbCmd = 0;
         _sceCdNCmdBusy = 0;
         SignalSema(_sceCdNCmdSema);

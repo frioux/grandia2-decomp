@@ -7,8 +7,8 @@ extern s32 btlHudEnemyComboPopups;
 extern s32 btlHudPartyComboPopups;
 extern s32 btlHudStatusIcons;
 extern s32 btlHudStatChanges;
-extern s32 D_170340;
-extern s32 D_170370;
+extern s32 btlHudLabelMarks;
+extern s32 btlHudMissMarkers;
 
 void BtlHudDmgInit(void) {
     s32 *var_v0;
@@ -77,7 +77,7 @@ void BtlHudDmgInit(void) {
     }
     while (var_v1_6 >= 0);
     var_v1_7 = 0xB;
-    var_v0_7 = &D_170340;
+    var_v0_7 = &btlHudLabelMarks;
     do {
         *var_v0_7 = 0;
         var_v1_7 -= 1;
@@ -85,7 +85,7 @@ void BtlHudDmgInit(void) {
     }
     while (var_v1_7 >= 0);
     var_v1_8 = 0xB;
-    var_v0_8 = &D_170370;
+    var_v0_8 = &btlHudMissMarkers;
     do {
         *var_v0_8 = 0;
         var_v1_8 -= 1;
@@ -112,7 +112,7 @@ typedef struct {
 
 
 /* Ages eight damage bars and slides each toward the width of its amount. */
-void func_00136590(Bar136590 *bar) {
+void BtlHudComboPopupsUpdate(Bar136590 *bar) {
     s32 i;
     s32 j;
 

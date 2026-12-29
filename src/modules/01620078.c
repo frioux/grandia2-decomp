@@ -10,7 +10,7 @@ extern s32 func_01621230();
 extern s32 func_01621570(s32, s32);
 extern s32 func_016218C0(s32);
 
-void func_01620078(s32 a0) {
+void FxMod162Update(s32 a0) {
     s32 pad4;
     s32 v8;
     v8 = M(s32, a0, 0x14);
@@ -52,7 +52,7 @@ void func_01620078(s32 a0) {
             SePlayHeld(0x647, 0);
         }
         if (M(s32, a0, 0xc) == M(s32, v8, 0xd8)) {
-            func_0011CE28(M(s32, a0, 0x18), M(s32, v8, 0x114), 0);
+            BtlHitResolve(M(s32, a0, 0x18), M(s32, v8, 0x114), 0);
             if (M(s32, v8, 0x118) != -1) {
                 sdStop(M(s32, v8, 0x118));
             }

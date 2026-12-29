@@ -9,12 +9,12 @@ typedef struct {
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
 extern Skill *gMembers;
-extern s32 D_00238784;
-extern s32 D_002387A0[];
-extern s32 D_002387DC;
-extern s32 D_00238820;
-extern s32 D_00238840[];
-extern s32 D_002388E0[];
+extern s32 gMenuStatusScreenNameText;
+extern s32 gMenuStatTexts[];
+extern s32 gMenuStatusTitleText;
+extern s32 gMenuStatusElementText;
+extern s32 gMenuStatusTexts[];
+extern s32 gMenuEmptySkillTexts[];
 extern u8 gMenuTextTexList[];
 extern u8 gMenuHeadingTexList[];
 extern u16 gMenuPage;
@@ -32,21 +32,21 @@ void MenuStatusSetupText(void) {
 
     skill += id;
 
-    TextDrawSjisProportional(D_00238784, gMenuTextTexList, 0, 0x80);
+    TextDrawSjisProportional(gMenuStatusScreenNameText, gMenuTextTexList, 0, 0x80);
     if (gMenuPage == 0x3000) {
-        TextDrawSjisProportional(D_002387DC, gMenuTextTexList, 0xB, 0x100);
+        TextDrawSjisProportional(gMenuStatusTitleText, gMenuTextTexList, 0xB, 0x100);
         return;
     }
-    TextDrawSjis(D_00238820, gMenuTextTexList, 0xD, 0x100);
+    TextDrawSjis(gMenuStatusElementText, gMenuTextTexList, 0xD, 0x100);
     for (i = 0; i < 10; i++) {
-        TextDrawSjisProportional(D_002387A0[i], gMenuTextTexList, i + 1, 0x40);
+        TextDrawSjisProportional(gMenuStatTexts[i], gMenuTextTexList, i + 1, 0x40);
     }
     if (other == 0) {
         MenuDrawEquipment(id, 0xE);
     } else {
         MenuDrawMemberSets(id, 0xE, skill->unk4C);
     }
-    TextDrawSjisProportional(D_002388E0[1], gMenuHeadingTexList, 0, 0x200);
-    TextDrawSjisProportional(D_00238840[0], gMenuTextTexList, 0xB, 0x100);
-    TextDrawSjisProportional(D_00238840[1], gMenuTextTexList, 0xC, 0x100);
+    TextDrawSjisProportional(gMenuEmptySkillTexts[1], gMenuHeadingTexList, 0, 0x200);
+    TextDrawSjisProportional(gMenuStatusTexts[0], gMenuTextTexList, 0xB, 0x100);
+    TextDrawSjisProportional(gMenuStatusTexts[1], gMenuTextTexList, 0xC, 0x100);
 }

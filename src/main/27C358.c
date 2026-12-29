@@ -3,7 +3,7 @@
 
 extern s32 _sceDmaDebugMode;
 
-s32 func_0027C358(s32 value) {
+s32 sceDmaDebug(s32 value) {
     s32 old = _sceDmaDebugMode;
 
     _sceDmaDebugMode = value;

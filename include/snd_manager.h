@@ -6,11 +6,11 @@
 
 typedef struct {
     s8 used;
-    u8 unk1;
+    u8 flags;   /* bit 0: asking the driver is not enough to reuse it */
     s16 sound;
-    u8 state;
-    u8 unk5;
-    s16 unk6;
+    u8 state;   /* copied from the driver's status by the update */
+    u8 bank;
+    s16 position;
 } SoundSlot;
 
 typedef struct {

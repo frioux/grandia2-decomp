@@ -35,7 +35,7 @@ extern fp_number_type __thenan_sf;
 
 FLO_type __pack_f(fp_number_type *src);
 void __unpack_f(FLO_union_type *src, fp_number_type *dst);
-int func_0100FD00(fp_number_type *a, fp_number_type *b);
+int __fpcmp_parts_f_m100(fp_number_type *a, fp_number_type *b);
 
 static inline int isnan(fp_number_type *x) {
         return x->class == CLASS_SNAN || x->class == CLASS_QNAN;
@@ -183,7 +183,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
 }
 
 
-int func_0100FD00(fp_number_type *a, fp_number_type *b) {
+int __fpcmp_parts_f_m100(fp_number_type *a, fp_number_type *b) {
         if (isnan(a) || isnan(b)) {
                 return 1;
         }

@@ -11,18 +11,18 @@ typedef struct {
 
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
-extern s32 D_0023878C;
-extern s32 D_002387A0[];
-extern s32 D_002387D8;
-extern s32 D_00238818[];
-extern s32 D_00238840[];
-extern s32 D_002388E4;
+extern s32 gMenuSetSkillScreenNameText;
+extern s32 gMenuStatTexts[];
+extern s32 gMenuSetSkillTitleText;
+extern s32 gMenuEquipTexts[];
+extern s32 gMenuStatusTexts[];
+extern s32 gMenuNoHelpText;
 extern u8 gMenuTextTexList[];
 extern u8 gMenuHeadingTexList[];
 extern u16 gMenuPage;
 extern Member *gMembers;
 extern u8 *gSaveData;
-extern s32 D_00238790;
+extern s32 gMenuTacticsScreenNameText;
 extern s32 gOwnedSetSkillIds[];
 
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);
@@ -46,24 +46,24 @@ void MenuSetSkillSetupText(void) {
     m += member;
     switch (gMenuPage) {
     case 0x5000:
-        TextDrawSjisProportional(D_0023878C, gMenuTextTexList, 0, 0x100);
-        TextDrawSjisProportional(D_002387D8, gMenuTextTexList, 1, 0x100);
+        TextDrawSjisProportional(gMenuSetSkillScreenNameText, gMenuTextTexList, 0, 0x100);
+        TextDrawSjisProportional(gMenuSetSkillTitleText, gMenuTextTexList, 1, 0x100);
         MenuDrawMemberSets(member, 4, m->unk4C);
         MenuDrawHelp();
         break;
     case 0x5100:
         for (i = 0; i < 6; i++) {
-            TextDrawSjisProportional(D_002387A0[i], gMenuTextTexList, i + 0xC, 0x40);
+            TextDrawSjisProportional(gMenuStatTexts[i], gMenuTextTexList, i + 0xC, 0x40);
         }
-        TextDrawSjis(D_00238818[1], gMenuTextTexList, 1, 0x100);
+        TextDrawSjis(gMenuEquipTexts[1], gMenuTextTexList, 1, 0x100);
         for (i = 0; i < 3; i++) {
-            TextDrawSjisProportional(D_00238840[i + 2], gMenuTextTexList, i + 0x12, 0x80);
+            TextDrawSjisProportional(gMenuStatusTexts[i + 2], gMenuTextTexList, i + 0x12, 0x80);
         }
         MenuDrawMemberSets(member, 4, m->unk4C);
         if (m->unk4D[slot] != 0) {
             MenuDrawSetSkillName(m->unk4D[slot], m->unk53[slot]);
         } else {
-            TextDrawSjisProportional(D_002388E4, gMenuHeadingTexList, 0, 0x200);
+            TextDrawSjisProportional(gMenuNoHelpText, gMenuHeadingTexList, 0, 0x200);
         }
         break;
     case 0x5200:
@@ -85,7 +85,7 @@ void MenuTacticsSetupText(void) {
     m += gMenuMembers[who - 1];
     switch (mode) {
     case 0x6000:
-        TextDrawSjisProportional(D_00238790, &gMenuTextTexList, 0, 0x80);
+        TextDrawSjisProportional(gMenuTacticsScreenNameText, &gMenuTextTexList, 0, 0x80);
         if (who == 0) {
             MenuDrawTacticHelp(9);
         } else {

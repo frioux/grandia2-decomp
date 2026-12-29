@@ -3,12 +3,12 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_014A3D30[];
+extern u8 gFxMod14AEffect[];
 
 void func_014A15A8(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     s32 v14;
-    v10 = *(s32 *)D_014A3D30;
+    v10 = *(s32 *)gFxMod14AEffect;
     v14 = M(s32, v10, 0x14);
     if (a1 == 81) {
         M(s32, v14, 0x44)++;

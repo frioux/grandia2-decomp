@@ -43,14 +43,14 @@ extern s32 D_00249804;
 extern s16 D_00249808;
 extern s16 D_00249810[2];
 extern S22DA78Entry D_00249830[2];
-extern S22DA78Entry *D_00249860;
-extern S22DA78Entry *D_00249864;
+extern S22DA78Entry *gMiniGamePlayer;
+extern S22DA78Entry *gMiniGameRival;
 extern S22DA78Actor *D_00249868;
 extern S22DA78Object *D_0024986C;
 extern S22DA78Actor *D_00249870;
-extern s16 D_00249874;
-extern s16 D_00249876;
-extern s16 D_0023B382;
+extern s16 gMiniGameRivalPhase;
+extern s16 gMiniGameRivalPhaseTimer;
+extern s16 gMiniGameLevel;
 extern f32 D_0023B7D8[];
 extern f32 D_0023B818[];
 extern void func_002002A0(s32);
@@ -58,7 +58,7 @@ extern S22DA78Actor *PartyGetMemberById(s32);
 extern S22DA78Object *ChrTenantFindById(s32);
 extern S22DA78Actor *PartyMemberGet(s32);
 extern void ChrObjSetMotionNumberMiniGame(S22DA78Model *, s32);
-extern void func_0022C058(S22DA78Model *, s32, s32);
+extern void ChrObjSetFlagsMiniGame(S22DA78Model *, s32, s32);
 extern void ChrObjSetMotionFrameMiniGame(S22DA78Model *, f32);
 
 void func_0022DA78(void) {
@@ -74,14 +74,14 @@ void func_0022DA78(void) {
 
     first = &D_00249830[0];
     second = &D_00249830[1];
-    first->value = D_0023B7D8[D_0023B382];
+    first->value = D_0023B7D8[gMiniGameLevel];
     D_00249810[0] = 0;
     D_002497E0 = -1;
-    second->value = D_0023B818[D_0023B382];
-    D_00249874 = 2;
-    D_00249876 = 30;
-    D_00249860 = first;
-    D_00249864 = second;
+    second->value = D_0023B818[gMiniGameLevel];
+    gMiniGameRivalPhase = 2;
+    gMiniGameRivalPhaseTimer = 30;
+    gMiniGamePlayer = first;
+    gMiniGameRival = second;
     D_00249808 = 0;
     ((s16 *)&D_00249810)[1] = 0;
     func_002002A0(1);
@@ -90,16 +90,16 @@ void func_0022DA78(void) {
     D_00249868 = actor;
     actor->flags |= 0x40;
     ChrObjSetMotionNumberMiniGame(actor->model, 0x81);
-    func_0022C058(D_00249868->model, 0x400, 1);
-    func_0022C058(D_00249868->model, 0x1000, 0);
+    ChrObjSetFlagsMiniGame(D_00249868->model, 0x400, 1);
+    ChrObjSetFlagsMiniGame(D_00249868->model, 0x1000, 0);
     ChrObjSetMotionFrameMiniGame(D_00249868->model, zero);
     D_00249870 = PartyGetMemberById(2);
     object = ChrTenantFindById(0x65);
     D_0024986C = object;
     object->flags |= 0x40;
     ChrObjSetMotionNumberMiniGame(object->model, 0x81);
-    func_0022C058(D_0024986C->model, 0x400, 1);
-    func_0022C058(D_0024986C->model, 0x1000, 0);
+    ChrObjSetFlagsMiniGame(D_0024986C->model, 0x400, 1);
+    ChrObjSetFlagsMiniGame(D_0024986C->model, 0x1000, 0);
     ChrObjSetMotionFrameMiniGame(D_0024986C->model, zero);
     from = &D_00249868->model->x;
     to = &D_0024986C->model->x;
@@ -109,7 +109,7 @@ void func_0022DA78(void) {
     }
     D_00249800 = D_00249868->angle;
     D_00249804 = D_0024986C->angle;
-    if (D_0023B382 != 0) {
+    if (gMiniGameLevel != 0) {
         for (i = 1; i < 4; i++) {
             actor = PartyMemberGet(i);
             if (actor != 0) {
@@ -127,7 +127,7 @@ void func_0022DA78(void) {
     D_0024986C->angle = 0x8000;
     model->x = 0.0f;
     model->y = 0.0f;
-    if (D_0023B382 == 0) {
+    if (gMiniGameLevel == 0) {
         D_00249870->angle = -0x2AAA;
         model = D_00249870->model;
         ((S22DA78Model10 *)model)->z = 130.0f;

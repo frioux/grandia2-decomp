@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-f32 func_00185E88(void *arg0, void *arg1) {
+f32 VuVecDot(void *arg0, void *arg1) {
     return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8)) + (*(f32 *)((u8 *)(arg0) + 0xC) * *(f32 *)((u8 *)(arg1) + 0xC));
 }
 
@@ -13,6 +13,6 @@ void MtxSinCos(s32 arg0, f32 *arg1, f32 *arg2) {
     *arg2 = cosf(temp_f20);
 }
 
-f32 func_00185F48(void) {
+f32 InvSqrt(void) {
     return 1.0f / (*(f32 (**)(void))sqrtfSlot)();
 }

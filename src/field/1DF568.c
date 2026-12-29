@@ -1,7 +1,12 @@
 #include "common.h"
 
-extern s32 func_001DF588(f32, f32);
+typedef struct {
+    u8 pad0[0xC];
+    f32 unkC;
+} Shape;
 
-s32 func_001DF568(void *arg0, f32 fparg0) {
-    return func_001DF588(*((f32 *) (((u8 *) arg0) + 0xC)), fparg0);
+extern s32 MapCollPushCircle(f32, f32);
+
+s32 MapBorderSlideCircle(Shape *shape, f32 r) {
+    return MapCollPushCircle(shape->unkC, r);
 }

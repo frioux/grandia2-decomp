@@ -23,7 +23,7 @@ void func_014C0718(s32 a0, s32 a1) {
     M(s32, a1, 0x44) = 0;
     M(s32, a1, 0x48) = 0;
     M(s32, a1, 0x4c) = -1;
-    func_0010C048((a1 + 88), 96, 0);
+    UtilFillWords((a1 + 88), 96, 0);
     vC = (a1 + 0x1d8);
     v8 = (a1 + 88);
     v14 = 1;
@@ -43,7 +43,7 @@ void func_014C0718(s32 a0, s32 a1) {
         v10 = (v10 + 0x254);
     }
     v14 = (a1 + 0x1d8);
-    func_0010C048(v14, 0x1a4, 0);
+    UtilFillWords(v14, 0x1a4, 0);
     M(s32, a1, 0x48) = 1;
     v10 = 0;
     while (v10 < 4) {

@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S20AF98_arg1;
 
-void func_0020AF98(S20AF98_arg0 *arg0, S20AF98_arg1 *arg1) {
+void ChrObjSetAngleRoster(S20AF98_arg0 *arg0, S20AF98_arg1 *arg1) {
     arg0->unk18 = (s32) arg1->unk0;
     arg0->unk1C = (s32) arg1->unk4;
     arg0->unk20 = (s32) arg1->unk8;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S20AFB8_arg1;
 
-void func_0020AFB8(S20AFB8_arg0 *arg0, S20AFB8_arg1 *arg1) {
+void ChrObjSetScaleRoster(S20AFB8_arg0 *arg0, S20AFB8_arg1 *arg1) {
     arg0->unk24 = (f32) arg1->unk0;
     arg0->unk28 = (f32) arg1->unk4;
     arg0->unk2C = (f32) arg1->unk8;
 }
 
-void func_0020AFD8(S20AFB8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ChrObjSetScaleXYZRoster(S20AFB8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk24 = fparg0;
     arg0->unk28 = fparg1;
     arg0->unk2C = fparg2;

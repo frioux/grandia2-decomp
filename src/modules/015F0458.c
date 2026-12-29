@@ -6,15 +6,15 @@
 extern u8 btlUnitsPtr[];
 extern u8 btlMoviePlayerPtr[];
 extern u8 btlUnitMaskPtr[];
-extern u8 D_00108354[];
-extern u8 D_00108364[];
+extern u8 btlFlareStrengthPtr[];
+extern u8 btlCamMotionPtr[];
 extern u8 D_015F31F8[];
 extern s32 func_015F0070(s32, s32);
 extern s32 func_015F0398(s32);
 extern s32 func_015F12E8();
 extern s32 func_015F1318();
 
-void func_015F0458(s32 a0) {
+void FxMod15FUpdate(s32 a0) {
     s32 v4;
     s32 v8;
     s32 vC;
@@ -48,47 +48,47 @@ void func_015F0458(s32 a0) {
         M(s32, v4, 0x3c) = 0;
         M(f32, v4, 0x40) = (M(f32, vC, 0x8) - M(f32, v8, 0x88));
         njUnitVector((v4 + 56));
-        PanelSetValue(4, 18, 1);
-        func_001332E0(0);
+        IpPanelSetMode(4, 18, 1);
+        IpGaugeSetShown(0);
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
         M(s32, a0, 0x24) = func_015F12E8;
     case 1:
         func_015F0070(a0, v4);
         if (M(s32, a0, 0xc) < 33) {
-            func_0010D370(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            func_0010D370(v8, 1, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetSpeed(v8, 1, 1.0f);
         } else if (!(M(s32, v4, 0x18))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
             M(s32, v4, 0x1c)++;
-            func_00125CE0(*(s32 *)v4, M(s32, v4, 0x4), 96);
-            M(f32, *(s32 *)D_00108364, 0x10) = M(f32, v8, 0x80);
-            M(f32, *(s32 *)D_00108364, 0x18) = M(f32, v8, 0x88);
-            M(s32, *(s32 *)D_00108364, 0x28) = (((M(s32, v8, 0xa8)) + 0x8000) & 0xffff);
-            M(f32, *(s32 *)D_00108364, 0x8) = 0.25f;
+            BtlCamMotionStart(*(s32 *)v4, M(s32, v4, 0x4), 96);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x10) = M(f32, v8, 0x80);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x18) = M(f32, v8, 0x88);
+            M(s32, *(s32 *)btlCamMotionPtr, 0x28) = (((M(s32, v8, 0xa8)) + 0x8000) & 0xffff);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x8) = 0.25f;
         }
         break;
     case 2:
-        M(s32, *(s32 *)D_00108364, 0xc) = 0;
+        M(s32, *(s32 *)btlCamMotionPtr, 0xc) = 0;
         if (M(s32, a0, 0xc) == 32) {
-            func_0015E388(*(s32 *)v8, 5);
-            func_00114D80();
+            UnitEffectSetState(*(s32 *)v8, 5);
+            BtlMovieInit();
         } else if (M(s32, a0, 0xc) == 80) {
-            func_00114FF0(D_015F31F8, 2);
+            BtlMoviePlay(D_015F31F8, 2);
             movSetSizeCallback(*(s32 *)(*(s32 *)btlMoviePlayerPtr), func_015F1318, a0);
             M(s32, a0, 0x8)++;
         }
         break;
     case 3:
-        M(s32, *(s32 *)D_00108364, 0xc) = 0;
+        M(s32, *(s32 *)btlCamMotionPtr, 0xc) = 0;
         if ((((s32 (*)(s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x20)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr)) == 2)) {
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;
         }
         break;
     case 4:
-        M(s32, *(s32 *)D_00108364, 0xc) = 0;
+        M(s32, *(s32 *)btlCamMotionPtr, 0xc) = 0;
         if (M(s32, a0, 0xc) == 16) {
             ((s32 (*)(s32, s32))(M(s32, *(s32 *)(*(s32 *)(*(s32 *)btlMoviePlayerPtr)), 0x28)))(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
@@ -101,7 +101,7 @@ void func_015F0458(s32 a0) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
-            func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
+            movSetVisible(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
             SePlayHeld(0x62c, 0);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
@@ -112,30 +112,30 @@ void func_015F0458(s32 a0) {
     case 5:
     case 6:
         if (M(s32, a0, 0xc) < 6) {
-            M(s32, *(s32 *)D_00108364, 0xc) = 0;
+            M(s32, *(s32 *)btlCamMotionPtr, 0xc) = 0;
         }
         break;
     case 7:
         if (M(s32, a0, 0xc) == 1) {
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
         } else if (M(s32, a0, 0xc) == 2) {
-            func_0010D370(v8, 7, 0.0f);
-            *(s32 *)(*(s32 *)D_00108354) = 0;
+            BtlUnitsSetSpeed(v8, 7, 0.0f);
+            *(s32 *)(*(s32 *)btlFlareStrengthPtr) = 0;
         }
         break;
     case 8:
         if (M(s32, a0, 0xc) == 1) {
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2);
-            func_00125CE0(M(s32, v4, 0x8), M(s32, v4, 0xc), 0);
-            M(f32, *(s32 *)D_00108364, 0x10) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x80);
-            M(f32, *(s32 *)D_00108364, 0x18) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x88);
-            M(s32, *(s32 *)D_00108364, 0x28) = ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000);
-            M(f32, *(s32 *)D_00108364, 0x8) = 0.25f;
+            BtlCamMotionStart(M(s32, v4, 0x8), M(s32, v4, 0xc), 0);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x10) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x80);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x18) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x88);
+            M(s32, *(s32 *)btlCamMotionPtr, 0x28) = ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x8) = 0.25f;
         } else if (M(s32, a0, 0xc) == 2) {
-            func_0010D370(v8, 2, 1.0f);
-            *(f32 *)(*(s32 *)D_00108354) = 1.0f;
-            func_00126978(60, 2.5f, 0.5f, 2.5f, 0.5f, 1);
-            func_001269F8(-6.666687f, -5.0f);
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
+            *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
+            BtlCamShakeStart(60, 2.5f, 0.5f, 2.5f, 0.5f, 1);
+            BtlCamShakeSetMoviePos(-6.666687f, -5.0f);
         }
         v40 = (((f32)((M(s32, v4, 0x24)) - 0x2b8)) * 33.333332f);
         v20 = (M(f32, v4, 0x2c) + (M(f32, v4, 0x38) * v40));
@@ -161,21 +161,21 @@ void func_015F0458(s32 a0) {
         break;
     case 9:
         if (M(s32, a0, 0xc) == 1) {
-            PanelSetValue(4, 16, 1);
-            func_001332E0(1);
-            func_00126978(100, 2.0f, 0.0f, 2.0f, 0.0f, 0);
-            func_00125CE0(M(s32, v4, 0x10), M(s32, v4, 0x14), 0);
-            M(f32, *(s32 *)D_00108364, 0x10) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x80);
-            M(f32, *(s32 *)D_00108364, 0x18) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x88);
-            M(s32, *(s32 *)D_00108364, 0x28) = ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000);
+            IpPanelSetMode(4, 16, 1);
+            IpGaugeSetShown(1);
+            BtlCamShakeStart(100, 2.0f, 0.0f, 2.0f, 0.0f, 0);
+            BtlCamMotionStart(M(s32, v4, 0x10), M(s32, v4, 0x14), 0);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x10) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x80);
+            M(f32, *(s32 *)btlCamMotionPtr, 0x18) = M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, M(s32, a0, 0x18), 0x58)]), 0x88);
+            M(s32, *(s32 *)btlCamMotionPtr, 0x28) = ((M(s32, M(s32, a0, 0x18), 0xa8)) + 0x8000);
             M(s32, a0, 0xc) = 0;
             M(s32, a0, 0x8)++;
         }
         break;
     case 10:
         if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
-            func_00114E50();
-            func_0011DEB0(v8, 0);
+            BtlMovieExit();
+            BtlUnitHitAreaTargets(v8, 0);
             M(s32, v8, 0x50)++;
             M(s32, v8, 0x54) = 0;
             M(s32, a0, 0xc) = 0;
@@ -187,8 +187,8 @@ void func_015F0458(s32 a0) {
             CameraStart(1, 128, 0, 0);
         }
         if (!((M(s32, a0, 0xc) < 97) || !(M(s32, a0, 0xc) < 129))) {
-            func_0010D370(v8, 7, (((f32)((M(s32, a0, 0xc)) - 96)) / 32.0f));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (((f32)((M(s32, a0, 0xc)) - 96)) / 32.0f));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 129) {
             M(s32, a0, 0x24) = 0;

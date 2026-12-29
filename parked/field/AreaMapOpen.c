@@ -42,33 +42,33 @@ typedef struct {
 } Cursor;
 
 extern s8 D_00238625;
-extern s32 D_0023A354;
-extern f32 D_00238614;
-extern f32 D_00238618;
-extern f32 D_0023861C;
-extern f32 D_00238620;
-extern s32 D_00238610;
-extern u8 *D_00238628;
+extern s32 gFieldMenuDir;
+extern f32 gAreaMapCursorAlpha;
+extern f32 gAreaMapCursorRed;
+extern f32 gAreaMapCursorGreen;
+extern f32 gAreaMapCursorBlue;
+extern s32 gAreaMapCursorPhase;
+extern u8 *gAreaMapLinks;
 extern Cursor gAreaMapCursor;
-extern Spot D_00238490[];
-extern u8 D_00237290;
+extern Spot gAreaMapSpots[];
+extern u8 gTextEdgeStyle;
 extern u8 *D_00236E58;
 extern u8 gMsgTextColor;
 extern volatile s32 gTextWork;
 extern u8 *gTextTexInfo;
 extern TexName gMenuTextTexNames[];
 extern TexList gMenuTextTexList;
-extern s32 *D_00246C18;
-extern s32 *D_00246C1C;
-extern s32 *D_00246C20;
-extern s32 D_00246C24;
+extern s32 *gAreaMapPlaceList;
+extern s32 *gAreaMapPlaceOpen;
+extern s32 *gAreaMapWork;
+extern s32 gAreaMapPlaceCount;
 extern s32 D_00246C28;
-extern u32 D_00246C2C;
-extern volatile s32 D_00246C30;
+extern u32 gAreaMapSelected;
+extern volatile s32 gAreaMapShown;
 extern Scroll gMenuScroll;
-extern s32 D_00246C48;
+extern s32 gAreaMapChosen;
 extern s32 D_00246C50[];
-extern s32 D_00246C60[];
+extern s32 gAreaMapPlaceSides[];
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
 extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
@@ -92,22 +92,22 @@ s32 AreaMapOpen(void) {
     s32 *open;
     switch (D_00238625) {
         case 0:
-            gdFsSetDir(D_0023A354);
-            D_00246C48 = 0;
-            D_00246C30 = 1;
-            D_00238618 = (gMenuScroll.x = (D_0023861C = (gMenuScroll.y = 0.0f)));
-            D_00238614 = 0.5f;
-            D_00238620 = 1.0f;
-            D_00246C18 = FieldHeapAlloc(0x40);
-            D_00246C1C = FieldHeapAlloc(0x40);
-            D_00246C20 = FieldHeapAlloc(0x40);
-            (*(void (**)(s32 *, s32, s32))memsetSlot)(D_00246C18, 0, 0x40);
-            (*(void (**)(s32 *, s32, s32))memsetSlot)(D_00246C1C, 0, 0x40);
-            (*(s32 (**)(s32 *, s32, s32))memsetSlot)(D_00246C20, 0, 0x40);
+            gdFsSetDir(gFieldMenuDir);
+            gAreaMapChosen = 0;
+            gAreaMapShown = 1;
+            gAreaMapCursorRed = (gMenuScroll.x = (gAreaMapCursorGreen = (gMenuScroll.y = 0.0f)));
+            gAreaMapCursorAlpha = 0.5f;
+            gAreaMapCursorBlue = 1.0f;
+            gAreaMapPlaceList = FieldHeapAlloc(0x40);
+            gAreaMapPlaceOpen = FieldHeapAlloc(0x40);
+            gAreaMapWork = FieldHeapAlloc(0x40);
+            (*(void (**)(s32 *, s32, s32))memsetSlot)(gAreaMapPlaceList, 0, 0x40);
+            (*(void (**)(s32 *, s32, s32))memsetSlot)(gAreaMapPlaceOpen, 0, 0x40);
+            (*(s32 (**)(s32 *, s32, s32))memsetSlot)(gAreaMapWork, 0, 0x40);
             D_00246C28 = 0;
-            D_00246C24 = 0;
-            D_00246C2C = ScriptVarRead(1, 0x104);
-            D_00237290 = 1;
+            gAreaMapPlaceCount = 0;
+            gAreaMapSelected = ScriptVarRead(1, 0x104);
+            gTextEdgeStyle = 1;
             D_00238625++;
             break;
         case 1:
@@ -127,7 +127,7 @@ s32 AreaMapOpen(void) {
             data = FieldReadData(read);
             (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(copy, data, size >> 5);
             FieldHeapFree(data);
-            D_00238628 = copy;
+            gAreaMapLinks = copy;
             FieldReadFree(read);
             D_00238625++;
             break;
@@ -149,11 +149,11 @@ s32 AreaMapOpen(void) {
             D_00238625++;
             break;
             found:
-        gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + (D_00246C60[i] * 6);
+        gAreaMapCursor.target.x = gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x = gAreaMapCursor.trail[0].x + (gAreaMapPlaceSides[i] * 6);
             goto done;
         case 6:
-            list = D_00246C18;
-            open = D_00246C1C;
+            list = gAreaMapPlaceList;
+            open = gAreaMapPlaceOpen;
             for (i = 0; i < 8; i++) {
             if ((D_00236E58[i / 4] >> (7 - ((i * 2) & 7))) & 1) {
                 u8 buf[0x50];
@@ -170,8 +170,8 @@ s32 AreaMapOpen(void) {
                 open++;
                 (*(void (**)(s32 *, s32, s32))memsetSlot)(buf, 0, 0x40);
                 n = MsgTextCopy(i - 0x1FFF, buf, 1);
-                D_00246C60[D_00246C28] = n;
-                render.page = D_00246C24;
+                gAreaMapPlaceSides[D_00246C28] = n;
+                render.page = gAreaMapPlaceCount;
                 render.width = n * 0x18;
                 render.texture = &gMenuTextTexList;
                 render.stride = 0x200;
@@ -180,7 +180,7 @@ s32 AreaMapOpen(void) {
                 render.y = 0;
                 render.text = buf;
                 TextRenderSjisString(&render, n);
-                D_00246C24++;
+                gAreaMapPlaceCount++;
                 D_00246C28++;
             }
         }
@@ -210,16 +210,16 @@ s32 AreaMapOpen(void) {
             gMenuScroll.x = zero;
             gMenuScroll.toY = zero;
             gMenuScroll.toX = zero;
-            D_00238610 = 0;
-            gAreaMapCursor.base.x = gAreaMapCursor.target.x = gAreaMapCursor.trail[0].x = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - gMenuScroll.x) - zero;
-            gAreaMapCursor.base.y = gAreaMapCursor.target.y = gAreaMapCursor.trail[0].y = (D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - gMenuScroll.y) - 80.0f;
-            list = D_00246C18;
-            open = D_00246C1C;
+            gAreaMapCursorPhase = 0;
+            gAreaMapCursor.base.x = gAreaMapCursor.target.x = gAreaMapCursor.trail[0].x = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][0] - gMenuScroll.x) - zero;
+            gAreaMapCursor.base.y = gAreaMapCursor.target.y = gAreaMapCursor.trail[0].y = (gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][1] - gMenuScroll.y) - 80.0f;
+            list = gAreaMapPlaceList;
+            open = gAreaMapPlaceOpen;
             do {
         }
         while (0);
-            for (i = 0; i < D_00246C24; i++, list++) {
-            if (((*list) == D_00246C2C) && (open[i] != 0)) {
+            for (i = 0; i < gAreaMapPlaceCount; i++, list++) {
+            if (((*list) == gAreaMapSelected) && (open[i] != 0)) {
                 goto found;
             }
         }

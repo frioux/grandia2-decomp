@@ -27,15 +27,15 @@ void func_01190108(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
+            if (!(BtlEnemyMoveBegin(a0))) return;
             M(s32, a0, 0x4c) = 0;
-            M(s32, a0, 0x118) = func_0010F410(20);
+            M(s32, a0, 0x118) = BattleAlloc(20);
             v4 = M(s32, a0, 0x118);
             *(s32 *)v4 = 1;
             M(s32, a0, 0x54)++;
         case 1:
             func_01190AF8(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || *(s32 *)v4)) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -109,11 +109,11 @@ void func_01190108(s32 a0) {
             if (KeyListFind(a0, 3, 0)) {
                 *(Block12 *)((u8 *)v20) = *(Block12 *)(UnitPartPosition(*(s32 *)a0, 1));
                 v20[1] = (v20[1] - 2e+01f);
-                func_0011F6F0(1, *(s32 *)a0, ((u8 *)v20), 0);
+                FxHitSpawn(1, *(s32 *)a0, ((u8 *)v20), 0);
                 UnitHitReaction(vC, ((M(s32, a0, 0xa8)) + 0x8000), 0.0f, 2);
             }
             if (KeyListFind(a0, 1, 0)) {
-                func_0011CE28(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
+                BtlHitResolve(a0, vC, ((M(s32, a0, 0xa8)) + 0x8000));
             }
             break;
         case 5:
@@ -132,11 +132,11 @@ void func_01190108(s32 a0) {
         M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
         M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
         if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-            func_0010C988(((u8 *)v30), 1);
+            BtlFindOpenSpots(((u8 *)v30), 1);
             M(f32, a0, 0x8c) = v30[0];
             M(f32, a0, 0x94) = v30[1];
         }
-        func_00158C98(a0);
+        BtlEnemyStartRecovery(a0);
         func_01190CB0(a0);
         break;
     }

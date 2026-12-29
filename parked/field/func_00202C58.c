@@ -76,7 +76,7 @@ typedef struct Obj {
 } Obj;
 
 void ChrTenantSetFlagsFromDef(Obj *, Desc *);
-void func_00202A70(s32, Obj *, Desc *);
+void ChrTenantSetupModels(s32, Obj *, Desc *);
 void ChrTrailFill(s32, f32 *, u16);
 Place *ChrTenantAreaGet(s32);
 void *ChrTenantTrackGet(s32);
@@ -85,7 +85,7 @@ Model *func_00202A00(s16);
 void ChrObjSetMotionMapLoad(Model *, f32, s32);
 
 /* Sets up an enemy from its description in the map. */
-void func_00202C58(Obj *o, Desc *d) {
+void ChrTenantSetupRecord(Obj *o, Desc *d) {
     Set *set;
     Model *m;
     Part *part;
@@ -119,7 +119,7 @@ void func_00202C58(Obj *o, Desc *d) {
     if (o->flags & 0x10) {
         set = func_001D52B8();
         o->set = set;
-        func_00202A70(0, o, d);
+        ChrTenantSetupModels(0, o, d);
         m = set->model;
     } else {
         m = func_00202A00(d->model);

@@ -1,4 +1,4 @@
-/* Parked: score 4250. Counts the entries of each battle command list; loop register assignment and increment scheduling differ. */
+/* Parked: score 1350. Counts the entries of each battle command list; loop register assignment and increment scheduling differ. */
 #include "common.h"
 
 typedef struct  {
@@ -53,15 +53,15 @@ typedef struct  {
 } Bags;
 extern u8 btlOptions[];
 extern u8 *gItems;
-extern SpellBook *D_00161AF4;
-extern TrickBook *D_00161AFC;
+extern SpellBook *btlEggSpells;
+extern TrickBook *btlChrSkills;
 extern s32 gSpecialBattle;
 extern s8 D_00164FD9[];
 extern s8 D_0016503D[];
 extern s8 D_001650A1[];
 extern s8 D_00165231[];
-extern Menu *D_001703C0;
-extern s32 D_001703C8;
+extern Menu *btlUnitInfo;
+extern s32 btlSelectMenuMemory;
 
 void func_0013E598(void) {
     Menu *m;
@@ -73,35 +73,43 @@ void func_0013E598(void) {
     s8 *bag;
     s32 points;
     s32 i;
-    m = D_001703C0;
+    s32 i_n5;
+    s32 i_n1;
+    s32 i_n3;
+    s32 i_n4;
+    s32 i_n2;
+    s32 i_n10;
+    u32 i_n8;
+    s32 i_n7;
+    m = btlUnitInfo;
     for (i = 4; i >= 0; i--) {
         m->counts[i] = 0;
     }
-    if (D_001703C8 == 0) {
-        for (i = 5, learned = m->actor->learned; i >= 0; i--) {
+    if (btlSelectMenuMemory == 0) {
+        for (learned = m->actor->learned, i_n1 = 5; i_n1 >= 0; i_n1--) {
             if ((*(learned++)) > 0) {
                 m->counts[4]++;
             }
         }
-        for (i = 99, bag = D_00164FD9; i >= 0; i--) {
+        for (i_n2 = 99, bag = D_00164FD9; i_n2 >= 0; i_n2--) {
             if ((*(bag++)) > 0) {
                 m->counts[0]++;
             }
         }
-        for (i = 99, bag = D_0016503D; i >= 0; i--) {
+        for (i_n3 = 99, bag = D_0016503D; i_n3 >= 0; i_n3--) {
             if ((*(bag++)) > 0) {
                 m->counts[1]++;
             }
         }
         item = (Item *) (gItems + 0x5E54);
-        for (i = 199, bag = D_001650A1; i >= 0; i--, item++) {
+        for (i_n4 = 199, bag = D_001650A1; i_n4 >= 0; i_n4--, item++) {
             if (((*(bag++)) > 0) && ((gItems[item->users] >> ((*m->actor->record) - 1)) & 1)) {
                 m->counts[2]++;
             }
         }
         m->counts[3] = 0;
         item = (Item *) (gItems + 0xDB54);
-        for (i = 99, bag = D_00165231; i >= 0; i--, item++) {
+        for (i_n5 = 99, bag = D_00165231; i_n5 >= 0; i_n5--, item++) {
             if (((*(bag++)) > 0) && ((gItems[item->users] >> ((*m->actor->record) - 1)) & 1)) {
                 m->counts[3]++;
             }
@@ -109,27 +117,27 @@ void func_0013E598(void) {
     } else {
         kind = ((ActorKind *) m->actor)->kind;
         if (kind >= 700) {
-            spell = D_00161AF4[kind - 700].spells;
+            spell = btlEggSpells[kind - 700].spells;
             for (i = 5; i >= 0; i--, spell++) {
                 if (spell->id > 0) {
                     m->counts[1]++;
                 }
             }
-            for (i = 5; i >= 0; i--, spell++) {
+            for (i_n7 = 5; i_n7 >= 0; i_n7--, spell++) {
                 if (spell->id > 0) {
                     m->counts[2]++;
                 }
             }
-            for (i = 12; i < 18; i++, spell++) {
+            for (i_n8 = 12; i_n8 < 18; i_n8++, spell++) {
                 if (spell->id > 0) {
                     m->counts[3]++;
                 }
             }
         }
-        trick = D_00161AFC[*m->actor->record].tricks;
+        trick = btlChrSkills[*m->actor->record].tricks;
         points = (btlOptions[0x42C] << 8) + btlOptions[0x42D];
         if (((u32) (gSpecialBattle - 0x65)) < 5) {
-            trick = D_00161AFC[(gSpecialBattle < 0x68) ? (gSpecialBattle - 93) : (gSpecialBattle - 92)].tricks;
+            trick = btlChrSkills[(gSpecialBattle < 0x68) ? (gSpecialBattle - 93) : (gSpecialBattle - 92)].tricks;
         }
         for (i = 5; i >= 0; i--, trick++) {
             if ((trick->id > 0) && ((points >= trick->cost) || (trick->free > 0))) {
@@ -138,8 +146,8 @@ void func_0013E598(void) {
         }
     }
     m->total = 0;
-    for (i = 0; i < 5; i++) {
-        if (m->counts[i] > 0) {
+    for (i_n10 = 0; i_n10 < 5; i_n10++) {
+        if (m->counts[i_n10] > 0) {
             m->total++;
         }
     }

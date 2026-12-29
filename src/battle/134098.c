@@ -20,11 +20,11 @@ typedef struct {
     f32 timer;
 } Shared134098;
 
-extern Panel134098 D_16F670[];
+extern Panel134098 btlIpPanels[];
 extern Shared134098 D_16F940;
 
 /* Puts a value on one unit's panel, or on all of them, or on the shared one. */
-void PanelSetValue(s32 unit, s32 kind, s32 value) {
+void IpPanelSetMode(s32 unit, s32 kind, s32 value) {
     Panel134098 *panel;
     s32 i;
 
@@ -38,10 +38,10 @@ void PanelSetValue(s32 unit, s32 kind, s32 value) {
             }
         }
     } else if (unit < 4) {
-        panel = &D_16F670[unit];
+        panel = &btlIpPanels[unit];
         i = 3;
     } else {
-        panel = D_16F670;
+        panel = btlIpPanels;
         i = 0;
     }
     for (; i < 4; i++, panel++) {

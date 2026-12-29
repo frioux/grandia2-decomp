@@ -13,12 +13,12 @@ typedef struct  {
     u8 pad44[0xC];
 } Item1C57C0;
 extern Pack1C57C0 *gSaveData;
-extern Item1C57C0 *mapModelTable;
+extern Item1C57C0 *gItemTable;
 extern Pack1C57C0 *gMenuPartyChanges;
 
 s32 ShopSell(s32 id, s32 all, s32 check) {
     Pack1C57C0 *pack = gSaveData;
-    Item1C57C0 *item = mapModelTable;
+    Item1C57C0 *item = gItemTable;
     s32 money;
 
     if (id == 0) {

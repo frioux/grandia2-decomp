@@ -26,7 +26,7 @@ typedef struct {
 } MenuState;
 
 extern Faces D_002408B8;
-extern MenuAnims D_00240948;
+extern MenuAnims gMenuTacticsChoiceAnims;
 extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern MovingWindow *gMovingWindows;
@@ -42,7 +42,7 @@ extern void MenuTacticsDrawChoices(s32 chosen);
 void MenuTacticsDrawWindows(void) {
     NJS_SPRITE sprite;
     Faces faces = D_002408B8;
-    MenuAnims anims = D_00240948;
+    MenuAnims anims = gMenuTacticsChoiceAnims;
     f32 pri[5];
     MovingWindow *window;
     Party *party;

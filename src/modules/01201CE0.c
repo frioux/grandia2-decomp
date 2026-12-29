@@ -15,10 +15,10 @@ void func_01201CE0(s32 a0) {
     case 1:
         if (ArchiveReadAsync(5, ((((*(s32 *)v8) - (*(s32 *)v8 < 51 ? 1 : 21)) * 5) + 2), 0)) {
             vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-            *(s32 *)v4 = func_0010F748(((u8 *)&vC));
+            *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&vC));
             vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
             if (vC != *(s32 *)(*(s32 *)btlReadBufferPtr)) {
-                M(s32, v4, 0x4) = func_0010F748(((u8 *)&vC));
+                M(s32, v4, 0x4) = BtlChunkUnpackAlloc(((u8 *)&vC));
             } else {
                 M(s32, v4, 0x4) = 0;
             }

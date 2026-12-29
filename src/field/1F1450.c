@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct CamState {
     f32 v[16];
@@ -24,18 +17,18 @@ typedef struct OccCam {
 void FldRainStart(void *);
 void FldRainGetSetup(CamState *, f32 *);
 void FldRainSetSetup(CamState *, s32);
-void func_00222998(void);
+void FldRainUpdate(void);
 void FldRainSetFlags(void *, s32);
 void FldRainFree(void);
 
-void func_001F1450(OccEntry *o) {
-    OccCam *s = (OccCam *)((u8 *)(o) + 0x20);
+void OccRainForward(OccEntry *o) {
+    OccCam *s = (OccCam *)o->params.raw;
     CamState cam;
     f32 extra[12];
     s32 i;
     s32 v;
 
-    switch (((OccCam *)((u8 *)(o) + 0x20))->kind) {
+    switch (((OccCam *)o->params.raw)->kind) {
     case 0:
         FldRainStart((u8 *)o + 0x24);
         if (s->frames > 0) {
@@ -44,7 +37,7 @@ void func_001F1450(OccEntry *o) {
             cam.v[13] = 0;
             FldRainSetSetup(&cam, 0x2000);
             for (i = 0; i < s->frames; i++) {
-                func_00222998();
+                FldRainUpdate();
             }
             cam.v[13] = v;
             FldRainSetSetup(&cam, 0x2000);

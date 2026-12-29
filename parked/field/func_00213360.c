@@ -2,8 +2,8 @@
 #pragma nosched
 #include "common.h"
 
-extern s32 D_00239E28;
-extern s32 D_0023AEE0;
+extern s32 gFieldDisplay;
+extern s32 gCamDefaultScreen;
 extern f32 D_0023AF00;
 extern f32 D_0023AF04;
 extern f32 D_0023AF08;
@@ -15,7 +15,7 @@ extern s32 D_2492B0;
 extern s32 D_2492F0;
 extern s32 D_249300;
 extern s32 D_249328;
-extern void func_00213330();
+extern void CamMatrixStackInit();
 extern void CamTiltModeClear();
 extern s32 (*njUnitMatrixSlot[])(s32 *);
 extern s32 (*njRotateYSlot[])(s32 *, s32);
@@ -30,7 +30,7 @@ extern s32 (*D_00100A04[])(s32 *, s64, s64, s32);
 extern s32 (*D_00100950[])(f32, f32);
 extern s32 (*D_00100A08[])(f32);
 
-void func_00213360(u8 *arg0) {
+void CamApply(u8 *arg0) {
     s32 (*temp_a1)(s32 *, s32, s64, s64);
     f32 temp_f0;
     f32 temp_f0_2;
@@ -64,7 +64,7 @@ void func_00213360(u8 *arg0) {
     u8 *temp_s1_2;
     u8 *temp_s4;
     temp_s4 = arg0 + 4;
-    func_00213330();
+    CamMatrixStackInit();
     *((s32 *) (((u8 *) (&D_2492F0)) + 4)) = 0;
     *((s32 *) (((u8 *) (&D_2492F0)) + (-0x6D10))) = 0;
     *((f32 *) (((u8 *) (&D_2492F0)) + 8)) = 1.0f;
@@ -168,25 +168,25 @@ void func_00213360(u8 *arg0) {
     *((f32 *) (((u8 *) (&D_249328)) + 4)) = (f32) ((*((f32 *) (((u8 *) (&D_249328)) + 4))) + (*((f32 *) (((u8 *) arg0) + 0x64))));
     *((s64 *) (((u8 *) (&D_249328)) + 8)) = (f32) (((f32) (*((s64 *) (((u8 *) (&D_249328)) + 8)))) + (*((f32 *) (((u8 *) arg0) + 0x68))));
     temp_a1(&D_249328, temp_a1, temp_a2, temp_a3);
-    *((s64 *) (((u8 *) (&D_0023AEE0)) + 0)) = (s64) (*((s64 *) (((u8 *) (&D_00239E28)) + 4)));
-    *((s64 *) (((u8 *) (&D_0023AEE0)) + 8)) = (s64) (*((s64 *) (((u8 *) (&D_00239E28)) + 0xC)));
-    *((s32 *) (((u8 *) (&D_0023AEE0)) + 0x10)) = (s32) (*((s32 *) (((u8 *) (&D_00239E28)) + 0x14)));
-    temp_s1_2 = (&D_00239E28) + 0x18;
-    D_00100A04[0](&D_0023AEE0, *((s64 *) (((u8 *) (&D_00239E28)) + 4)), *((s64 *) (((u8 *) (&D_00239E28)) + 0xC)), *((s32 *) (((u8 *) (&D_00239E28)) + 0x14)));
+    *((s64 *) (((u8 *) (&gCamDefaultScreen)) + 0)) = (s64) (*((s64 *) (((u8 *) (&gFieldDisplay)) + 4)));
+    *((s64 *) (((u8 *) (&gCamDefaultScreen)) + 8)) = (s64) (*((s64 *) (((u8 *) (&gFieldDisplay)) + 0xC)));
+    *((s32 *) (((u8 *) (&gCamDefaultScreen)) + 0x10)) = (s32) (*((s32 *) (((u8 *) (&gFieldDisplay)) + 0x14)));
+    temp_s1_2 = (&gFieldDisplay) + 0x18;
+    D_00100A04[0](&gCamDefaultScreen, *((s64 *) (((u8 *) (&gFieldDisplay)) + 4)), *((s64 *) (((u8 *) (&gFieldDisplay)) + 0xC)), *((s32 *) (((u8 *) (&gFieldDisplay)) + 0x14)));
     if ((*((u16 *) (((u8 *) arg0) + 0))) & 0x10) {
         temp_f12 = *((f32 *) (((u8 *) arg0) + 0x5C));
-        D_00100950[0](temp_f12, temp_f12 * (*((f32 *) (((u8 *) (&D_00239E28)) + 0x2C))));
-        var_f0 = (f32) (*((s64 *) (((u8 *) (&D_00239E28)) + 4)));
+        D_00100950[0](temp_f12, temp_f12 * (*((f32 *) (((u8 *) (&gFieldDisplay)) + 0x2C))));
+        var_f0 = (f32) (*((s64 *) (((u8 *) (&gFieldDisplay)) + 4)));
     } else {
-        D_00100950[0](1.0f, *((f32 *) (((u8 *) (&D_00239E28)) + 0x2C)));
-        var_f0 = (*((f32 *) (((u8 *) arg0) + 0x5C))) * ((f32) (*((s64 *) (((u8 *) (&D_00239E28)) + 4))));
+        D_00100950[0](1.0f, *((f32 *) (((u8 *) (&gFieldDisplay)) + 0x2C)));
+        var_f0 = (*((f32 *) (((u8 *) arg0) + 0x5C))) * ((f32) (*((s64 *) (((u8 *) (&gFieldDisplay)) + 4))));
     }
-    *((f32 *) (((u8 *) (&D_00239E28)) + 0x18)) = var_f0;
-    *((f32 *) (((u8 *) temp_s1_2) + 4)) = (f32) (*((f32 *) (((u8 *) (&D_0023AEE0)) + 4)));
-    *((f32 *) (((u8 *) temp_s1_2) + 8)) = (f32) (*((s64 *) (((u8 *) (&D_0023AEE0)) + 8)));
-    *((f32 *) (((u8 *) temp_s1_2) + 0xC)) = (f32) (*((f32 *) (((u8 *) (&D_0023AEE0)) + 0xC)));
-    *((s32 *) (((u8 *) temp_s1_2) + 0x10)) = (s32) (*((s32 *) (((u8 *) (&D_0023AEE0)) + 0x10)));
-    D_00100A08[0](*((f32 *) (((u8 *) (&D_00239E28)) + 0x18)));
+    *((f32 *) (((u8 *) (&gFieldDisplay)) + 0x18)) = var_f0;
+    *((f32 *) (((u8 *) temp_s1_2) + 4)) = (f32) (*((f32 *) (((u8 *) (&gCamDefaultScreen)) + 4)));
+    *((f32 *) (((u8 *) temp_s1_2) + 8)) = (f32) (*((s64 *) (((u8 *) (&gCamDefaultScreen)) + 8)));
+    *((f32 *) (((u8 *) temp_s1_2) + 0xC)) = (f32) (*((f32 *) (((u8 *) (&gCamDefaultScreen)) + 0xC)));
+    *((s32 *) (((u8 *) temp_s1_2) + 0x10)) = (s32) (*((s32 *) (((u8 *) (&gCamDefaultScreen)) + 0x10)));
+    D_00100A08[0](*((f32 *) (((u8 *) (&gFieldDisplay)) + 0x18)));
     D_0023AF00 = var_f28;
     D_0023AF04 = var_f27;
     D_0023AF08 = var_f29;

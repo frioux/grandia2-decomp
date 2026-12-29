@@ -5,7 +5,7 @@ typedef struct {
     u16 unk32;
 } S2167A8_arg0;
 
-void func_002167A8(S2167A8_arg0 *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlagsDraw(S2167A8_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         arg0->unk32 = (u16) ((arg0->unk32) | arg1);
         return;
@@ -18,7 +18,7 @@ typedef struct {
     u16 unk38;
 } S2167D0_arg0;
 
-void func_002167D0(S2167D0_arg0 *arg0, s32 arg1, s32 arg2) {
+void ChrObjSetFlags2Draw(S2167D0_arg0 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         arg0->unk38 = (u16) ((arg0->unk38) | arg1);
         return;
@@ -34,11 +34,11 @@ typedef struct S2167F8 {
     struct S2167F8 *next;
 } S2167F8;
 
-void func_002167F8(S2167F8 *node) {
+void ChrModelDisableNodeMotion(S2167F8 *node) {
     do {
         node->flags |= 0xC0;
         if (node->child != 0) {
-            func_002167F8(node->child);
+            ChrModelDisableNodeMotion(node->child);
         }
         node = node->next;
     } while (node != 0);

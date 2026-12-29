@@ -1,23 +1,20 @@
 #include "common.h"
+#include "field_evtarea.h"
 
-extern void *evtAreas;
+/* Looks for the id and throws the answer away. */
+void EvtAreaFindByIdNoResult(s32 id) {
+    s32 n = evtAreas->count;
+    s32 i = 0;
+    EvtArea *area;
 
-void EvtAreaFindByIdNoResult(s32 arg0) {
-    s32 temp_a2;
-    s32 var_a1;
-    void *var_v1;
-
-    temp_a2 = *(s32 *)((u8 *)(evtAreas) + 0);
-    var_a1 = 0;
-    if (temp_a2 > 0) {
-        var_v1 = *(void **)((u8 *)(evtAreas) + 4);
-loop_2:
-        var_a1 += 1;
-        if (*(s16 *)((u8 *)(var_v1) + 2) != arg0) {
-            var_v1 += 0x70;
-            if (var_a1 < temp_a2) {
-                goto loop_2;
+    if (i < n) {
+        area = evtAreas->areas;
+        do {
+            i++;
+            if (area->id == id) {
+                return;
             }
-        }
+            area++;
+        } while (i < n);
     }
 }

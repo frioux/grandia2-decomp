@@ -3,15 +3,15 @@
 
 extern void ScriptVarWrite(u8 width, u16 offset, u32 value);
 extern u8 *gSaveData;
-extern u8 *D_00236E18;
+extern u8 *gTextBufferBlock;
 extern u8 *gTextTexInfo;
-extern NJS_TEXANIM *D_00239894;
-extern u8 *D_002378B0;
+extern NJS_TEXANIM *gMsgTileCells;
+extern u8 *gMenuBackgroundUv;
 extern u8 *evtMsgTileGrid;
-extern u8 *D_002378B8;
+extern u8 *gMenuBackground;
 extern void MenuTextReset(void);
 
-void func_001B7E70(void) {
+void FieldPlaceToScriptVar(void) {
     ScriptVarWrite(2, 0x120, gSaveData[0x668] + 1);
 }
 
@@ -24,17 +24,17 @@ void MsgTileGridInit(void) {
     s32 height = 16;
     s32 column;
 
-    p = D_00236E18 + 0x34000;
-    D_00239894 = (NJS_TEXANIM *) p;
+    p = gTextBufferBlock + 0x34000;
+    gMsgTileCells = (NJS_TEXANIM *) p;
     p += 0xA00;
     evtMsgTileGrid = p;
     p += 0x960;
     gTextTexInfo = p;
     p += 0x840;
-    D_002378B0 = p;
+    gMenuBackgroundUv = p;
     p += 0x20;
-    D_002378B8 = p;
-    cell = D_00239894;
+    gMenuBackground = p;
+    cell = gMsgTileCells;
     for (row = 0; row < 8; row++) {
         for (column = 0; column < 16; column++) {
             cell->sx = width;

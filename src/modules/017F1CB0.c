@@ -3,8 +3,8 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern u8 D_0010816C[];
-extern u8 D_00108170[];
+extern u8 BtlSortListAlloc12Slot[];
+extern u8 BtlSortListFree12Slot[];
 extern s32 func_017F1500(s32, s32);
 
 void func_017F1CB0(s32 a0) {
@@ -26,7 +26,7 @@ void func_017F1CB0(s32 a0) {
         v24.w = 0x2010d0;
         break;
     }
-    (*(s32 (**)(s32, s32))D_0010816C)(((u8 *)v10), (((M(s32, a0, 0x14)) * 2) + 2));
+    (*(s32 (**)(s32, s32))BtlSortListAlloc12Slot)(((u8 *)v10), (((M(s32, a0, 0x14)) * 2) + 2));
     v28 = 0;
     while (((M(s32, a0, 0x14)) + 1) > v28) {
         M(s8, (s32)((u8 *)&((struct { u8 b[8]; } *)v10[1])[v28]), 0x3) = M(s8, ((s32)((u8 *)&((struct { u8 b[8]; } *)v10[1])[v28]) + 4), 0x3) = (((f32)v24.b[3]) + (((f32)(v20.b[3] - v24.b[3])) * (((f32)((M(s32, a0, 0x14)) - v28)) / ((f32)(M(s32, a0, 0x14))))));
@@ -37,5 +37,5 @@ void func_017F1CB0(s32 a0) {
     }
     func_017F1500(a0, ((u8 *)v10));
     (*(s32 (**)(s32, s32, s32))njDrawTriangle3DSlot)(((u8 *)v10), ((M(s32, a0, 0x14)) * 2), 98);
-    (*(s32 (**)(s32))D_00108170)(((u8 *)v10));
+    (*(s32 (**)(s32))BtlSortListFree12Slot)(((u8 *)v10));
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 *D_0023B140;
+extern s32 *gPartTexTable;
 extern s32 ChrModelFindPart();
 extern void *PartTexFindFree();
 extern void *PartTexFind(s32);
@@ -9,10 +9,10 @@ void PartTexRelease(s32 arg0) {
     s32 *var_v1;
     s32 temp_a2;
     s32 var_a1;
-    temp_a2 = *D_0023B140;
+    temp_a2 = *gPartTexTable;
     var_a1 = 0;
     if (temp_a2 > 0) {
-        var_v1 = (s32 *) (((u8 *) D_0023B140) + 4);
+        var_v1 = (s32 *) (((u8 *) gPartTexTable) + 4);
         loop_2:
         var_a1 += 1;
         if (arg0 == var_v1) {

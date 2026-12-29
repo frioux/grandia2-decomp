@@ -1,20 +1,9 @@
 #include "common.h"
+#include "field_entrance.h"
 #include "slots.h"
 
-/* the map's entry points (docs/map-loading.md) */
-typedef struct {
-    u16 id;
-    u8 pad2[0x2A];
-} EntryPoint;
-
-typedef struct {
-    u32 count;
-    EntryPoint *entries;
-} EntryTable;
-
-extern EntryTable *mapEntrances;
 extern u8 *gMcWork;
-extern s32 D_00247388;
+extern s32 gMcInitResult;
 extern void McCallbacksInit(void);
 
 s32 MapEntranceGet(s32 index) {
@@ -43,5 +32,5 @@ EntryPoint *MapEntranceFindById(u16 id) {
 
 void McInit(void) {
     (*(s32 (**)(u8 *, s32, s32)) memsetSlot)(gMcWork, 0, 0xB8);
-    D_00247388 = (*(s32 (**)(s32, s32, s32, void (*)(void))) mcInitSlot)(0x7A, 0xFF, 0, McCallbacksInit);
+    gMcInitResult = (*(s32 (**)(s32, s32, s32, void (*)(void))) mcInitSlot)(0x7A, 0xFF, 0, McCallbacksInit);
 }

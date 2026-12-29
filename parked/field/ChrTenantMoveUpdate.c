@@ -44,10 +44,10 @@ typedef struct  {
     Floor1D4518 *floor;
     s32 script;
 } Obj1D4518;
-extern s32 D_00239E84;
+extern s32 gMapSphereHitMask;
 extern s32 mapPolyHitFlags;
 extern void ChrTenantStepMove(s32 script);
-extern Floor1D4518 *func_001DE748(f32 *pos, f32 *vel, f32 radius);
+extern Floor1D4518 *MapSphereMove(f32 *pos, f32 *vel, f32 radius);
 extern void ChrTrailPush(void *trail, f32 *pos, s32 frame);
 extern void ChrTenantUpdateChain(Obj1D4518 *o);
 extern void ObjSetMotionNumberTenantModel(Model1D4518 *m, s32 motion);
@@ -107,8 +107,8 @@ void ChrTenantMoveUpdate(Obj1D4518 *o) {
             }
         }
         if (touch != 0) {
-            D_00239E84 = touch;
-            o->floor = func_001DE748(o->model->pos, o->vel, o->radius);
+            gMapSphereHitMask = touch;
+            o->floor = MapSphereMove(o->model->pos, o->vel, o->radius);
             o->touched = mapPolyHitFlags;
             if (mapPolyHitFlags & 4) {
                 o->vel[0] = k_0_0f;

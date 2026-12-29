@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 btlUnitsPtr[];
-extern u8 D_00108360[];
+extern u8 dbgAiSkillPtr[];
 extern u8 btlPhasePtr[];
 
 void func_01860F10(s32 a0, s32 a1) {
@@ -15,8 +15,8 @@ void func_01860F10(s32 a0, s32 a1) {
     s32 v18;
     switch (*(s32 *)(*(s32 *)btlPhasePtr)) {
     case 128:
-        if (*(s32 *)(*(s32 *)D_00108360) < 5) {
-            M(s32, a0, 0x74) = *(s32 *)(*(s32 *)D_00108360);
+        if (*(s32 *)(*(s32 *)dbgAiSkillPtr) < 5) {
+            M(s32, a0, 0x74) = *(s32 *)(*(s32 *)dbgAiSkillPtr);
         } else if (a1) {
             vC = (((f32)(syRand())) / 32768.0f);
             if (vC < 0.7f) {
@@ -106,7 +106,7 @@ void func_01860F10(s32 a0, s32 a1) {
         case 1:
         case 2:
         case 10:
-            M(s32, a0, 0x58) = func_00159610(a0, 1, M(s8, v18, 0x16));
+            M(s32, a0, 0x58) = AiPickTarget(a0, 1, M(s8, v18, 0x16));
             break;
         case 3:
         case 4:
@@ -114,7 +114,7 @@ void func_01860F10(s32 a0, s32 a1) {
         case 6:
         case 8:
         default:
-            M(s32, a0, 0x58) = func_00159610(a0, 0, M(s8, v18, 0x16));
+            M(s32, a0, 0x58) = AiPickTarget(a0, 0, M(s8, v18, 0x16));
             break;
         }
     }

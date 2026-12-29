@@ -1,4 +1,4 @@
-/* Parked: score 615. Draws the rising numbers and their words; a few registers and the order of two stores differ. */
+/* Parked: score 585. Draws the rising numbers and their words; a few registers and the order of two stores differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -39,10 +39,10 @@ extern Sprite D_001684E0[];
 extern Sprite D_001685E0[];
 extern Sprite D_00168620;
 extern void UtilWorldToScreen(s32, Vec *, Point *);
-extern s32 func_0010BAF0(s32, s32 *);
-extern void func_00118B08(Glyph *, Sprite *, f32, f32, f32);
+extern s32 UtilSplitDigits(s32, s32 *);
+extern void BtlSpriteDraw(Glyph *, Sprite *, f32, f32, f32);
 
-void func_00137A90(void) {
+void BtlHudDamageNumsDraw(void) {
     Glyph glyph;
     s32 digits[8];
     s32 i;
@@ -74,26 +74,26 @@ void func_00137A90(void) {
             } else {
                 glyph.height = (glyph.width = popup->scale + 0.3f);
             }
-            y = popup->screen.y + popup->rise;
             glyph.height = popup->scale;
+            y = popup->screen.y + popup->rise;
         } else {
             glyph.width = (glyph.height = popup->scale);
             y = (popup->screen.y + popup->rise) - (popup->scale * 12.0f);
         }
-        n = func_0010BAF0(popup->value, digits);
+        n = UtilSplitDigits(popup->value, digits);
         x = popup->screen.x - ((((8 - n) * 15.0f) * glyph.width) * 0.5f);
         color |= 0xFF;
         for (; n < 8; n++) {
-            func_00118B08(&glyph, &D_001684E0[digits[n]], x + popup->push.x, y + popup->push.y, 0.45454545f);
+            BtlSpriteDraw(&glyph, &D_001684E0[digits[n]], x + popup->push.x, y + popup->push.y, 0.45454545f);
             x += glyph.width * 15.0f;
         }
         (*((void (**)(u32)) njSetQuadTextureColorSlot))(color | 0xFFFF00);
         kind = popup->kind & 0xF;
         if (((u32) (kind - 2)) < 2) {
-            func_00118B08(&glyph, &D_001685E0[kind], x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
+            BtlSpriteDraw(&glyph, &D_001685E0[kind], x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
         } else
             if (popup->kind & 0x4000) {
-            func_00118B08(&glyph, &D_00168620, x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
+            BtlSpriteDraw(&glyph, &D_00168620, x - ((glyph.width * 15.0f) * 0.33f), y + ((glyph.height * 24.0f) * 0.5f), 0.45869565f);
         }
         if (popup->kind & 0x200) {
             if (popup->time < 10) {
@@ -104,7 +104,7 @@ void func_00137A90(void) {
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
             }
-            func_00118B08(&glyph, &D_00168320, popup->screen.x, popup->screen.y - 48.0f, 0.45454545f);
+            BtlSpriteDraw(&glyph, &D_00168320, popup->screen.x, popup->screen.y - 48.0f, 0.45454545f);
         }
         if ((popup->kind & 0x100) && (popup->time >= 5)) {
             if (popup->time < 0x18) {
@@ -115,7 +115,7 @@ void func_00137A90(void) {
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
             }
-            func_00118B08(&glyph, &D_00168340, popup->screen.x, popup->screen.y, 0.45454545f);
+            BtlSpriteDraw(&glyph, &D_00168340, popup->screen.x, popup->screen.y, 0.45454545f);
         } else
             if (popup->kind & 0x800) {
             if (popup->time < 48.0f) {
@@ -135,7 +135,7 @@ void func_00137A90(void) {
                         top -= ((24.0f - (popup->time & 0xFC)) / 24.0f) * 32.0f;
                     }
                 }
-                func_00118B08(&glyph, &D_00168360, popup->screen.x, top, 0.45454545f);
+                BtlSpriteDraw(&glyph, &D_00168360, popup->screen.x, top, 0.45454545f);
             }
         }
     }

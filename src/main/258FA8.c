@@ -6,7 +6,7 @@ extern void scePrintf(char *);
 extern void njReleaseTexture(s32);
 extern s32 njCurrentTexList;
 
-void func_00258FA8(f32 value) {
+void thSetFadeAlpha(f32 value) {
     thFadeAlpha = value;
 }
 

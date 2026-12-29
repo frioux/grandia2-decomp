@@ -28,9 +28,9 @@ typedef struct  {
     s32 unk4;
     S219428Body bodies[1];
 } S219428Bodies;
-extern S219428Nodes *D_00249458;
-extern S219428Bodies *D_0024945C;
-extern S219428Node *D_0023AF5C;
+extern S219428Nodes *gFldLightViewList;
+extern S219428Bodies *gFldPointLights;
+extern S219428Node *gModelLightList;
 extern void MtxTransformFull(f32 *, f32 *);
 extern f32 InvSqrt(f32);
 
@@ -44,17 +44,17 @@ s32 func_00219428(f32 *at, f32 extra) {
     s32 i;
     s16 temp_new;
     center[0] = *(at++);
-    D_0023AF5C = 0;
+    gModelLightList = 0;
     found = 0;
-    temp_new = D_0024945C->count;
+    temp_new = gFldPointLights->count;
     count = temp_new;
     center[1] = at[0];
     center[3] = 1.0f;
     center[2] = at[1];
     MtxTransformFull(center, center);
     for (i = 3; i < count; i++) {
-        node = &D_00249458->nodes[i];
-        body = &D_0024945C->bodies[i];
+        node = &gFldLightViewList->nodes[i];
+        body = &gFldPointLights->bodies[i];
         do {
             if (node->active != 0) {
                 f32 dx = center[0] - node->pos[0];
@@ -81,15 +81,15 @@ s32 func_00219428(f32 *at, f32 extra) {
                     found++;
                 }
                 while (0);
-                if (D_0023AF5C == 0) {
+                if (gModelLightList == 0) {
                     do {
-                        D_0023AF5C = node;
+                        gModelLightList = node;
                     }
                     while (0);
                     node->prev = 0;
                     node->next = 0;
                 } else {
-                    for (other = D_0023AF5C;;) {
+                    for (other = gModelLightList;;) {
                         if (d2 < other->distance) {
                             if (other->prev != 0) {
                                 other->prev->next = node;
@@ -99,7 +99,7 @@ s32 func_00219428(f32 *at, f32 extra) {
                             } else {
                                 node->next = other;
                                 node->prev = 0;
-                                D_0023AF5C = node;
+                                gModelLightList = node;
                                 do {
                                 }
                                 while (0);

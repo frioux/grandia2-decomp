@@ -20,7 +20,7 @@ extern S234278 *func_00209FA8(void);
 extern S234278Entry *func_00209F68(s32);
 extern S234278Tex *TexEntryFindOrFree(s32);
 
-S234278 *func_00234278(s32 *arg0) {
+S234278 *TexListCreate(s32 *arg0) {
     s32 n = arg0[0];
     S234278 *set = func_00209FA8();
     S234278Entry *entries = func_00209F68(n);

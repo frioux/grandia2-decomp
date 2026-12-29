@@ -51,13 +51,13 @@ typedef struct {
 
 extern Unit001342B8 D_00161B18_[] asm("btlUnits");
 extern Vital001342B8 D_00161C3C[];
-extern Panel001342B8 D_16F670[];
+extern Panel001342B8 btlIpPanels[];
 extern s32 D_00165DE8[];
-extern s32 D_001656DC;
-extern f32 D_001656D0;
+extern s32 btlRageDisabled;
+extern f32 btlChar3Gauge;
 extern Shared001342B8 D_16F940;
-extern void func_00134150(Fade001342B8 *, s32);
-extern void func_00134198(Fade001342B8 *, f32);
+extern void IpPanelStatusIconSetActive(Fade001342B8 *, s32);
+extern void IpPanelStatusIconMove(Fade001342B8 *, f32);
 extern f32 fabsf(f32);
 
 #define BAR(bar, value, max)                        \
@@ -73,7 +73,7 @@ extern f32 fabsf(f32);
         }                                           \
     }
 
-void func_001342B8(void) {
+void IpPanelFrameUpdate(void) {
     Panel001342B8 *panel;
     Vital001342B8 *vital;
     s32 i;
@@ -88,7 +88,7 @@ void func_001342B8(void) {
     f32 step;
     f32 at;
 
-    for (i = 0, panel = D_16F670; i < 4; i++, panel++) {
+    for (i = 0, panel = btlIpPanels; i < 4; i++, panel++) {
         if (D_00161B18_[i].state >= 2) {
             switch (panel->state) {
             case 0:
@@ -182,14 +182,14 @@ void func_001342B8(void) {
             BAR(panel->mp, vital->mp, vital->mp_max)
             BAR(panel->sp, vital->sp, vital->sp_max)
             status = D_00161B18_[i].status;
-            func_00134150(&panel->icons[0], status & 0x80);
-            func_00134150(&panel->icons[1], status & 1);
-            func_00134150(&panel->icons[2], status & 0x10);
-            func_00134150(&panel->icons[3], status & 2);
-            func_00134150(&panel->icons[4], status & 4);
-            func_00134150(&panel->icons[5], status & 8);
-            func_00134150(&panel->icons[6], status & 0x20);
-            func_00134150(&panel->icons[7], status & 0x40);
+            IpPanelStatusIconSetActive(&panel->icons[0], status & 0x80);
+            IpPanelStatusIconSetActive(&panel->icons[1], status & 1);
+            IpPanelStatusIconSetActive(&panel->icons[2], status & 0x10);
+            IpPanelStatusIconSetActive(&panel->icons[3], status & 2);
+            IpPanelStatusIconSetActive(&panel->icons[4], status & 4);
+            IpPanelStatusIconSetActive(&panel->icons[5], status & 8);
+            IpPanelStatusIconSetActive(&panel->icons[6], status & 0x20);
+            IpPanelStatusIconSetActive(&panel->icons[7], status & 0x40);
             at = 0.0f;
             if (panel->icons[0].state > 0 || panel->icons[1].state > 0 || panel->icons[2].state > 0) {
                 at += 1.0f;
@@ -209,26 +209,26 @@ void func_001342B8(void) {
             step = (1.0f - (5.0f - at) / 5.0f) * 10.0f;
             step = 24.0f - step;
             at = 0.0f;
-            func_00134198(&panel->icons[0], at);
-            func_00134198(&panel->icons[1], at);
-            func_00134198(&panel->icons[2], at);
+            IpPanelStatusIconMove(&panel->icons[0], at);
+            IpPanelStatusIconMove(&panel->icons[1], at);
+            IpPanelStatusIconMove(&panel->icons[2], at);
             if (panel->icons[0].state > 0 || panel->icons[1].state > 0 || panel->icons[2].state > 0) {
                 at += step;
             }
-            func_00134198(&panel->icons[3], at);
-            func_00134198(&panel->icons[4], at);
+            IpPanelStatusIconMove(&panel->icons[3], at);
+            IpPanelStatusIconMove(&panel->icons[4], at);
             if (panel->icons[3].state > 0 || panel->icons[4].state > 0) {
                 at += step;
             }
-            func_00134198(&panel->icons[5], at);
+            IpPanelStatusIconMove(&panel->icons[5], at);
             if (panel->icons[5].state > 0) {
                 at += step;
             }
-            func_00134198(&panel->icons[6], at);
+            IpPanelStatusIconMove(&panel->icons[6], at);
             if (panel->icons[6].state > 0) {
                 at += step;
             }
-            func_00134198(&panel->icons[7], at);
+            IpPanelStatusIconMove(&panel->icons[7], at);
             if (D_00165DE8[i] > 0) {
                 if (!(D_00165DE8[i] & 1)) {
                     panel->jitter_x = ((f32) syRand() * 0.000030517578125f - 0.5f) * (f32) D_00165DE8[i] * 0.625f;
@@ -244,10 +244,10 @@ void func_001342B8(void) {
             }
         }
     }
-    if (D_001656DC == 0) {
+    if (btlRageDisabled == 0) {
         switch (D_16F940.state) {
         case 0:
-            D_16F940.level = D_001656D0 * 0.01f;
+            D_16F940.level = btlChar3Gauge * 0.01f;
             if (0.9f < D_16F940.level) {
                 D_16F940.level = 1.0f;
             } else {

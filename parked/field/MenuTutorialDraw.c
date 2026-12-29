@@ -61,16 +61,16 @@ typedef struct {
     f32 m[16];
 } Matrix;
 
-extern Wheel D_00237938;
-extern Surface D_00239E28;
+extern Wheel gMenuWheel;
+extern Surface gFieldDisplay;
 extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXANIM D_00241000[];
-extern NJS_TEXANIM D_002410B8[];
+extern NJS_TEXANIM gMenuScreenIconAnim[];
+extern NJS_TEXANIM gMenuPointerAnim[];
 extern Marker gMenuTutorialArrows[8];
 extern s8 gMenuWheelPages[];
 extern Offsets D_002425D0;
 extern s32 gMenuFrame;
-extern void *D_00238264;
+extern void *gMenuPackModelChunk;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 DrawQuadTexture(Quad *quad);
 extern void DrawSpriteScaled(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
@@ -87,46 +87,46 @@ void MenuTutorialDraw(void) {
     do {
     }
     while (0);
-    quad.unk0 = D_00239E28.unk4;
-    quad.x1 = D_00239E28.x1;
-    quad.y1 = D_00239E28.y1;
-    quad.x2 = D_00237938.width;
-    quad.y2 = D_00237938.height + 64.0f;
+    quad.unk0 = gFieldDisplay.unk4;
+    quad.x1 = gFieldDisplay.x1;
+    quad.y1 = gFieldDisplay.y1;
+    quad.x2 = gMenuWheel.width;
+    quad.y2 = gMenuWheel.height + 64.0f;
     DrawQuadTexture(&quad);
     ((void (*)(Matrix *)) (*((s32 *) 0x10070C)))(&matrix);
     ((void (*)(Matrix *, s32)) (*((s32 *) 0x100960)))(&matrix, 0x6000);
     ((void (*)(Matrix *, f32, f32, f32)) (*((s32 *) 0x100A78)))(&matrix, 0.0f, 0.0f, 16.0f);
-    ((void (*)(Matrix *, s32)) (*((s32 *) 0x1008F8)))(&matrix, (D_00237938.turn - 0x1010) & 0xFFFF);
-    ((void (*)(Matrix *, s32)) (*((s32 *) 0x100900)))(&matrix, D_00237938.spin);
+    ((void (*)(Matrix *, s32)) (*((s32 *) 0x1008F8)))(&matrix, (gMenuWheel.turn - 0x1010) & 0xFFFF);
+    ((void (*)(Matrix *, s32)) (*((s32 *) 0x100900)))(&matrix, gMenuWheel.spin);
     ((void (*)(Matrix *, f32, f32, f32)) (*((s32 *) 0x1007FC)))(&matrix, 0.0f, 0.0f, 0.0f);
-    if (((D_00237938.turn - 0x5010) & 0xFFFF) <= 0x8000) {
+    if (((gMenuWheel.turn - 0x5010) & 0xFFFF) <= 0x8000) {
         ((void (*)(Matrix *, s32)) (*((s32 *) 0x1008F0)))(&matrix, 0x8000);
     }
     ((void (*)(Matrix *)) (*((s32 *) 0x10095C)))(&matrix);
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = D_00241000;
+    sprite.tanim = gMenuScreenIconAnim;
     sprite.ang = 0;
-    if (((D_00237938.unk1C == 0) && (D_00237938.unk24 == 0)) && (0.0f <= D_00237938.pulse)) {
+    if (((gMenuWheel.unk1C == 0) && (gMenuWheel.unk24 == 0)) && (0.0f <= gMenuWheel.pulse)) {
         f32 size;
-        sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(D_00237938.chosen << 14) * 4.0f;
-        sprite.p.y = (D_00237938.chosen < 4) ? (3.0f) : (-3.0f);
-        sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(D_00237938.chosen << 14) * 4.0f;
+        sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(gMenuWheel.chosen << 14) * 4.0f;
+        sprite.p.y = (gMenuWheel.chosen < 4) ? (3.0f) : (-3.0f);
+        sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(gMenuWheel.chosen << 14) * 4.0f;
         ScreenUnscalePoint(0, &sprite, &pos);
-        D_00237938.at.x = pos.x;
-        D_00237938.at.y = pos.y;
+        gMenuWheel.at.x = pos.x;
+        gMenuWheel.at.y = pos.y;
         sprite.p.x = pos.x;
         sprite.p.y = pos.y;
-        if (D_00237938.pulse < 0.4f) {
-            size = D_00237938.pulse + 1.5f;
+        if (gMenuWheel.pulse < 0.4f) {
+            size = gMenuWheel.pulse + 1.5f;
         } else {
-            size = (0.8f - D_00237938.pulse) + 1.5f;
+            size = (0.8f - gMenuWheel.pulse) + 1.5f;
         }
         sprite.sx = size;
         do {
         }
         while (0);
         sprite.sy = size;
-        DrawSpriteScaled(&sprite, gMenuWheelPages[D_00237938.chosen], -2.2f, 0x32);
+        DrawSpriteScaled(&sprite, gMenuWheelPages[gMenuWheel.chosen], -2.2f, 0x32);
     }
     sprite.sy = (sprite.sx = 0.12f);
     for (i = 0; i < 4; i++) {
@@ -134,17 +134,17 @@ void MenuTutorialDraw(void) {
         sprite.p.y = 3.0f;
         sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(i << 14) * 4.0f;
         ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, gMenuWheelPages[i], 0x12);
-        if (((((D_00237938.chosen == 0) && (i == 0)) || ((D_00237938.chosen == 1) && (i == 1))) || ((D_00237938.chosen == 2) && (i == 2))) || ((D_00237938.chosen == 3) && (i == 3))) {
+        if (((((gMenuWheel.chosen == 0) && (i == 0)) || ((gMenuWheel.chosen == 1) && (i == 1))) || ((gMenuWheel.chosen == 2) && (i == 2))) || ((gMenuWheel.chosen == 3) && (i == 3))) {
             ScreenUnscalePoint(0, &sprite, &pos);
-            D_00237938.at.x = pos.x;
-            D_00237938.at.y = pos.y;
+            gMenuWheel.at.x = pos.x;
+            gMenuWheel.at.y = pos.y;
         }
         sprite.p.y = -3.0f;
         ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, gMenuWheelPages[i + 4], 0x12);
-        if (((((D_00237938.chosen == 4) && (i == 0)) || ((D_00237938.chosen == 5) && (i == 1))) || ((D_00237938.chosen == 6) && (i == 2))) || ((D_00237938.chosen == 7) && (i == 3))) {
+        if (((((gMenuWheel.chosen == 4) && (i == 0)) || ((gMenuWheel.chosen == 5) && (i == 1))) || ((gMenuWheel.chosen == 6) && (i == 2))) || ((gMenuWheel.chosen == 7) && (i == 3))) {
             ScreenUnscalePoint(0, &sprite, &pos);
-            D_00237938.at.x = pos.x;
-            D_00237938.at.y = pos.y;
+            gMenuWheel.at.x = pos.x;
+            gMenuWheel.at.y = pos.y;
         }
     }
     if (EvtScnrFlagGet(0x8DF)) {
@@ -155,7 +155,7 @@ void MenuTutorialDraw(void) {
             if (((gMenuTutorialArrows[n].id == 0xFFFF) || (gMenuTutorialArrows[n].unk8 != 0)) || (gMenuTutorialArrows[n].unk7 == (-1))) {
                 continue;
             }
-            sprite.tanim = D_002410B8;
+            sprite.tanim = gMenuPointerAnim;
             sprite.tlist = &gMenuTexList;
             angle = (gMenuTutorialArrows[n].place & 3) << 14;
             sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(angle) * 3.5f;
@@ -172,7 +172,7 @@ void MenuTutorialDraw(void) {
             if (kind == 0) {
                 sprite.p.y += __builtin_fabsf((gMenuFrame % 24) - 12) / 6.0f;
             }
-            if (((u32) (((u16) D_00237938.turn) - 0x4000)) > 0x8000) {
+            if (((u32) (((u16) gMenuWheel.turn) - 0x4000)) > 0x8000) {
                 sprite.ang = -0x4000;
             } else {
                 sprite.ang = 0x4000;
@@ -180,7 +180,7 @@ void MenuTutorialDraw(void) {
             ScreenUnscalePoint(0, &sprite, &pos);
             sprite.p.x = pos.x;
             sprite.p.y = pos.y;
-            if (gMenuTutorialArrows[n].place == D_00237938.chosen) {
+            if (gMenuTutorialArrows[n].place == gMenuWheel.chosen) {
                 DrawSpriteScaled(&sprite, 0, -2.2f, 0x33);
             } else {
                 DrawSpriteScaled(&sprite, 0, -250.0f, 0x33);
@@ -201,15 +201,15 @@ void MenuTutorialDraw(void) {
     ((void (*)(s32)) (*((s32 *) 0x103350)))(0);
     ((void (*)(s32)) (*((s32 *) 0x103394)))(0);
     ((void (*)(void)) (*((s32 *) 0x103370)))();
-    ((void (*)(void *)) (*((s32 *) 0x103304)))(D_00238264);
+    ((void (*)(void *)) (*((s32 *) 0x103304)))(gMenuPackModelChunk);
     ((void (*)(s32)) (*((s32 *) 0x100A68)))(0);
-    window.unk0 = D_00239E28.unk4;
-    window.x1 = D_00239E28.x1;
-    window.y1 = D_00239E28.y1;
+    window.unk0 = gFieldDisplay.unk4;
+    window.x1 = gFieldDisplay.x1;
+    window.y1 = gFieldDisplay.y1;
     window.x2 = 320.0f;
     window.y2 = 240.0f;
     DrawQuadTexture(&window);
-    if (D_00237938.unk4 >= 8) {
+    if (gMenuWheel.unk4 >= 8) {
         Corner corner[3];
         Offsets offsets;
         s32 n;
@@ -218,10 +218,10 @@ void MenuTutorialDraw(void) {
         do {
         }
         while (0);
-        corner[0].x = D_00237938.at.x;
-        corner[0].y = D_00237938.at.y - 16.0f;
+        corner[0].x = gMenuWheel.at.x;
+        corner[0].y = gMenuWheel.at.y - 16.0f;
         offsets = D_002425D0;
-        n = gMenuWheelPages[D_00237938.chosen];
+        n = gMenuWheelPages[gMenuWheel.chosen];
         do {
         }
         while (0);

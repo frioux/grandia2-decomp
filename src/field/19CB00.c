@@ -12,11 +12,11 @@ typedef struct {
     GroupFile entries[1];
 } GroupTable;
 
-extern GroupTable D_002371A0;
-extern s32 D_00237234;
-extern s32 D_0023A350;
-extern char D_0023FFC0[];
-extern char D_00246760[];
+extern GroupTable gSndGroupBankTable;
+extern s32 gSndGroupBankId;
+extern s32 gFieldMapDir;
+extern char gSndGroupBankNameFormat[];
+extern char gSndGroupBankName[];
 
 void FieldAfsLoadPartitionRetry(s32 mode, char *format, char *out, s32 count);
 s32 FieldAfsOpenRetry(s32 mode, s32 file);
@@ -33,10 +33,10 @@ s32 SndLoadGroupBank(s32 id) {
     s32 sectors;
     s16 *buffer;
 
-    D_00237234 = id;
-    for (i = 0; i < D_002371A0.count; i++) {
-        if (D_002371A0.entries[i].group == group) {
-            file = D_002371A0.entries[i].file;
+    gSndGroupBankId = id;
+    for (i = 0; i < gSndGroupBankTable.count; i++) {
+        if (gSndGroupBankTable.entries[i].group == group) {
+            file = gSndGroupBankTable.entries[i].file;
             found = 1;
             break;
         }
@@ -44,8 +44,8 @@ s32 SndLoadGroupBank(s32 id) {
     if (!found) {
         return 1;
     }
-    gdFsSetDir(D_0023A350);
-    { char *name = D_00246760; FieldAfsLoadPartitionRetry(0x80, D_0023FFC0, name, D_002371A0.count); }
+    gdFsSetDir(gFieldMapDir);
+    { char *name = gSndGroupBankName; FieldAfsLoadPartitionRetry(0x80, gSndGroupBankNameFormat, name, gSndGroupBankTable.count); }
     handle = FieldAfsOpenRetry(0x80, file);
     sectors = (*(s32 (**)(s32))afsGetSectorsSlot)(handle);
     buffer = (*(s16 *(**)(s32))memAllocSlot)(sectors << 11);

@@ -1,16 +1,16 @@
 #include "common.h"
 
 extern void FieldHeapFree(s32);
-extern s32 D_00236E6C;
-extern u16 *D_00236E70; /* character codes by number */
-extern s32 D_00236E74;
+extern s32 gFontGlyphData;
+extern u16 *gFontCharCodes; /* character codes by number */
+extern s32 gFontGlyphMargins;
 extern s32 gTextWork;
 
 void TextFree(s32 arg0) {
     if (arg0 != 0) {
-        FieldHeapFree(D_00236E6C);
-        FieldHeapFree((s32)D_00236E70);
-        FieldHeapFree(D_00236E74);
+        FieldHeapFree(gFontGlyphData);
+        FieldHeapFree((s32)gFontCharCodes);
+        FieldHeapFree(gFontGlyphMargins);
     }
     FieldHeapFree(gTextWork);
 }
@@ -30,7 +30,7 @@ s32 FontCodeFromChar(u16 *out, u16 *text) {
         code = *text;
     }
     if (gMsgWideFont == 0) {
-        *out = D_00236E70[code];
+        *out = gFontCharCodes[code];
         if ((*out) <= 0x889E) {
             font = 2;
         } else {

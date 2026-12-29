@@ -3,7 +3,7 @@
 
 #pragma nosched
 
-extern s32 D_0016CB30;
+extern s32 btlMusicStream;
 
 /* Plays a piece of music on the first stream and remembers its number. */
 void MusicPlayStream(s32 sound) {
@@ -14,7 +14,7 @@ void MusicPlayStream(s32 sound) {
     mSdStop(SOUND_HANDLE_STREAM_A);
     request.sound = sound;
     request.handle = SOUND_HANDLE_STREAM_A;
-    D_0016CB30 = sound;
+    btlMusicStream = sound;
     play = mSdPlayStream;
     request.unk8 = 0;
     request.unkC = 0;
@@ -25,7 +25,7 @@ void MusicPlayStream(s32 sound) {
     sdSetVolume(&volume);
 }
 
-extern s32 D_0016CB34;
+extern s32 btlVoiceStream;
 
 /* Plays a voice on the second stream and remembers its number. */
 void VoicePlayStream(s32 sound) {
@@ -36,7 +36,7 @@ void VoicePlayStream(s32 sound) {
     mSdStop(SOUND_HANDLE_STREAM_B);
     request.sound = sound;
     request.handle = SOUND_HANDLE_STREAM_B;
-    D_0016CB34 = sound;
+    btlVoiceStream = sound;
     play = mSdPlayStream;
     request.unk8 = 0;
     request.unkC = 0;

@@ -29,7 +29,7 @@ typedef struct Model {
 
 Model *PartyGetMemberById(s32);
 Track *MdlPoolGetModel(void);
-void *func_00209E78(s32);
+void *MdlPoolAllocQwords(s32);
 
 #define TAG_HEAD 0x44485047
 #define TAG_TRACK 0x4C58494D
@@ -75,7 +75,7 @@ void func_001FFF00(Chunk *c, Chunk *end) {
             } else {
                 track = MdlPoolGetModel();
                 if (name != 0) {
-                    track->lines = func_00209E78(name);
+                    track->lines = MdlPoolAllocQwords(name);
                 }
             }
             c++;

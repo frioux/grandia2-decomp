@@ -17,7 +17,7 @@ typedef struct  {
 extern Scale181700 D_0018CFB0[];
 extern s32 titleScreenScaleIndex;
 
-void func_00181700(Shape181700 *shape, s32 shadow, f32 pri, f32 dx) {
+void DrawTriangle2DOutlineScaled(Shape181700 *shape, s32 shadow, f32 pri, f32 dx) {
     Point points[4];
     Point *old = shape->points;
     float new_var;

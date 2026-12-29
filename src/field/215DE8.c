@@ -13,13 +13,13 @@ typedef struct {
     f32 unk8;
 } S215DE8_arg1;
 
-void func_00215DE8(S215DE8_arg0 *arg0, S215DE8_arg1 *arg1) {
+void ObjScaleByDraw(S215DE8_arg0 *arg0, S215DE8_arg1 *arg1) {
     arg0->unk20 = (f32) (arg0->unk20 * arg1->unk0);
     arg0->unk24 = (f32) (arg0->unk24 * arg1->unk4);
     arg0->unk28 = (f32) (arg0->unk28 * arg1->unk8);
 }
 
-void func_00215E20(S215DE8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjScaleByXYZDraw(S215DE8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk20 = (f32) (arg0->unk20 * fparg0);
     arg0->unk24 = (f32) (arg0->unk24 * fparg1);
     arg0->unk28 = (f32) (arg0->unk28 * fparg2);

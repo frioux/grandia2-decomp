@@ -19,7 +19,7 @@ extern s32 *gFieldWorkBuffer;
 extern void MtxSinCos(s32, f32 *, f32 *);
 typedef union { s32 i; f32 f; } S32Alias;
 
-void func_00232C68(S232BD8Vec *center, s32 color, f32 radius) {
+void DbgDrawSphere(S232BD8Vec *center, s32 color, f32 radius) {
     S232BD8 prim;
     f32 s;
     f32 c;

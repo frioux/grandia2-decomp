@@ -15,7 +15,7 @@ typedef struct {
 extern Mode titleScreenScale[];
 extern s32 titleScreenScaleIndex;
 
-void func_001812E0(Prim1812E0 *src) {
+void DrawScrollScaled(Prim1812E0 *src) {
     Prim1812E0 prim = *src;
     prim.v[11] *= titleScreenScale[titleScreenScaleIndex].x;
     prim.v[13] *= titleScreenScale[titleScreenScaleIndex].x;

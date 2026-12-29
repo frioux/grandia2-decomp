@@ -2,11 +2,11 @@
 #include "field_obj.h"
 #include "ninja.h"
 
-void func_00189DA8(u8 *p, s8 value) {
+void ObjSetAlphaD(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
-void func_00189DB0(void *arg0, s32 *arg1) {
+void ObjGetAlphaD(void *arg0, s32 *arg1) {
     *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
 }
 

@@ -9,15 +9,15 @@ typedef struct {
 } Unk170910;
 
 extern Unk170910 btlEffects;
-extern s32 D_00170938[12];
+extern s32 unitEffects[12];
 
-void func_0015DF58(void) {
+void EffectInit(void) {
     s32 i;
 
     btlEffects.unk0 = 0;
     btlEffects.unk20 = 0;
     btlEffects.unk24 = 0;
     for (i = 11; i >= 0; i--) {
-        D_00170938[11 - i] = 0;
+        unitEffects[11 - i] = 0;
     }
 }

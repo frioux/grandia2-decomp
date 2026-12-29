@@ -17,9 +17,9 @@ extern Status *btlHudStatusIcons[];
 extern u8 D_00168860[][0x20];
 extern Vec3f *UnitPartPosition(u32, s32);
 extern void UtilWorldToScreen(s32, Vec3f *, f32 *);
-extern void func_00118B08(f32 *, void *, f32, f32, f32);
+extern void BtlSpriteDraw(f32 *, void *, f32, f32, f32);
 
-void func_00138258(void) {
+void BtlHudStatusIconsDraw(void) {
     f32 color[8];
     f32 screen[4];
     s32 i;
@@ -37,7 +37,7 @@ void func_00138258(void) {
             screen[1] -= 64.0f;
             alpha = 1.0f - status->frames / 160.0f;
             color[0] = color[1] = alpha;
-            func_00118B08(color, D_00168860[status->kind], screen[0], screen[1], 0.4273504f);
+            BtlSpriteDraw(color, D_00168860[status->kind], screen[0], screen[1], 0.4273504f);
         }
     }
 }

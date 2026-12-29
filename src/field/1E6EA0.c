@@ -1,21 +1,22 @@
 #include "common.h"
+#include "field_obj.h"
 
-void func_001E6EA0(u8 *p, s8 value) {
+void ChrObjSetAlphaOccOp(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
-void func_001E6EA8(void *arg0, s32 *arg1) {
-    *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
+void ChrObjGetAlphaOccOp(FieldObj2 *node, s32 *value) {
+    *value = node->unk36;
 }
 
-void ChrObjSetPositionOccOp(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) *(f32 *)((u8 *)(arg1) + 0);
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) *(f32 *)((u8 *)(arg1) + 4);
-    *(f32 *)((u8 *)(arg0) + 0x14) = (f32) *(f32 *)((u8 *)(arg1) + 8);
+void ChrObjSetPositionOccOp(FieldObj2 *node, f32 *pos) {
+    node->pos[0] = pos[0];
+    node->pos[1] = pos[1];
+    node->pos[2] = pos[2];
 }
 
-void ChrObjSetPositionXYZOccOp(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0xC)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x10)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x14)) = fparg2;
+void ChrObjSetPositionXYZOccOp(FieldObj2 *node, f32 x, f32 y, f32 z) {
+    node->pos[0] = x;
+    node->pos[1] = y;
+    node->pos[2] = z;
 }

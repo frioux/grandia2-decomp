@@ -1,15 +1,15 @@
 #include "common.h"
 #include "slots.h"
 
-u8 func_0021CB88(u8 *p) {
+u8 ChunkGetType(u8 *p) {
     return *(u8 *)(p + 0x0);
 }
 
-u32 func_0021CB90(u16 *arg0) {
+u32 ChunkGetFlags(u16 *arg0) {
     return (u16) *arg0 >> 8;
 }
 
-s32 *func_0021CBA0(u16 *arg0, s16 arg1) {
+s32 *ChunkStripGetEntry(u16 *arg0, s16 arg1) {
     s32 stride = 0;
 
     if (*arg0 == 0x29) {
@@ -30,7 +30,7 @@ extern void VecScale3Clip(f32, f32 *);
 extern void VecCopyClip(f32 *, f32 *);
 extern f32 VecDotClip(f32 *, f32 *);
 
-void func_0021CBD8(f32 *center, f32 *radius, f32 *other, f32 size) {
+void SphereEncloseClip(f32 *center, f32 *radius, f32 *other, f32 size) {
     f32 diff[4];
     f32 len;
     f32 r;

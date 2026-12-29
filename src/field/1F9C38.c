@@ -14,44 +14,44 @@ extern void OccsUpdate();
 extern void FieldMonsterContact();
 extern void FieldTalk();
 extern void func_001F6340();
-extern void func_001F6620();
-extern void func_001F7510();
+extern void FldTreasureTakeUpdate();
+extern void FldMoveCmdGlobalUpdate();
 extern s32 MsgBlocksPlay();
 extern s32 FieldErrorGet();
 extern void FldObjClearAllMoves();
 extern void FldObjUpdateMotions();
 extern void CamUpdate();
-extern void func_00222998();
+extern void FldRainUpdate();
 extern void ParticleDrawAll();
-extern void func_0022C0E8();
-extern void func_0022FB20();
-extern s32 D_00239424;
+extern void MiniGameUpdate();
+extern void LaneGameUpdate();
+extern s32 gFieldPlayFrames;
 extern u8 D_002397E8;
 extern u8 gFieldShopOpen;
 extern s8 gParty;
-extern u8 D_00239ECC;
+extern u8 gFieldPlayFramesThisTick;
 
 void FieldPlayFrame(void) {
     void *temp_v0;
     if (FieldErrorGet() == 0) {
-        D_00239ECC += 1;
-        func_0022C0E8();
-        func_0022FB20();
+        gFieldPlayFramesThisTick += 1;
+        MiniGameUpdate();
+        LaneGameUpdate();
         PartyCalcPass(&gParty);
         ChrTenantUpdateMotions();
         FldObjUpdateMotions();
         OccsUpdate();
         OccUpdate();
-        func_00222998();
+        FldRainUpdate();
         PartyUpdate(&gParty);
         EvtAreaUpdate();
         FieldTalk();
-        func_001F6620();
+        FldTreasureTakeUpdate();
         func_001F6340();
         ChrTenantUpdate();
-        func_001F7510();
+        FldMoveCmdGlobalUpdate();
         ParticleDrawAll();
-        if (D_00239424 != 0) {
+        if (gFieldPlayFrames != 0) {
             SndUpdateEmitters();
         }
         CamUpdate();
@@ -73,7 +73,7 @@ void FieldPlayFrame(void) {
         }
         EvtAreaClearMoveAll();
         FldObjClearAllMoves();
-        D_00239424 += 1;
+        gFieldPlayFrames += 1;
     }
 }
 
@@ -84,17 +84,17 @@ typedef struct  {
     u32 pressed;
 } Pad;
 extern Pad *gFieldPad;
-extern s8 D_002397FF;
+extern s8 gDebugFrameStepOn;
 
 void FieldDebugStepFrame(void) {
     if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 0x400)) {
-        if (D_002397FF == 1) {
-            D_002397FF = 0;
+        if (gDebugFrameStepOn == 1) {
+            gDebugFrameStepOn = 0;
         } else {
-            D_002397FF = 1;
+            gDebugFrameStepOn = 1;
         }
     }
-    if (D_002397FF == 0) {
+    if (gDebugFrameStepOn == 0) {
         if (gFieldPad->down & 0x200) {
             FieldPlayFrame();
             return;
@@ -115,12 +115,12 @@ extern s32 MsgRequest(s32, s32);
 extern s32 MsgRunBuiltin(void);
 extern void SndReleaseAll(void);
 extern s32 EvtScnrFlagSet(s32, s32);
-extern void func_0019CA20(void);
+extern void SndApplyMapSettings(void);
 extern void SndFadeOutSlots(void);
 extern s32 MenuLoadResources(u8);
-extern s32 func_001B73A8(void);
+extern s32 FieldCompassCollectPlaces(void);
 extern void PartyModelsSetup(void);
-extern void func_001D5348(void);
+extern void ChrTenantLightsSetup(void);
 extern void MapPathClearSlots(void);
 extern s32 func_001F3FD8(void);
 extern void FldMoveCmdPoolClear(void);
@@ -130,7 +130,7 @@ extern s32 FieldCamGetZoomMode(void);
 extern void FieldSetState(s32);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void ScriptFlagsSet(s32, s32, s32);
-extern s32 func_0020CBE0(void);
+extern s32 FieldPartyModelsRelease(void);
 extern Actor *PartyGetMemberById(s32);
 extern void CamRoomInit(void);
 extern void FldPointLightApplyTime(void);
@@ -138,48 +138,48 @@ extern s32 FldBgReset(void);
 extern s32 FldBgReadFile(void);
 extern void FogApplyPreset(void);
 extern s32 func_00225B28(void);
-extern u8 *D_00236E48;
-extern u32 D_00239428;
-extern s32 D_0023942C;
-extern s32 D_00239430;
+extern u8 *gSaveMenuSetPtr;
+extern u32 gFieldMapChangeStep;
+extern s32 gFieldMapChangeUnloaded;
+extern s32 gFieldMapChangeWait;
 extern s32 gFieldVSyncCount;
-extern s32 D_0023A3A4;
+extern s32 gFieldProgramArg;
 
 /* state 1: the change to another map, a step a frame */
 s32 FieldStateMapChange(void) {
     Actor *leader;
 
-    switch (D_00239428) {
+    switch (gFieldMapChangeStep) {
     case 0:
         EvtScnrFlagSet(0x8C5, 0);
         ScriptFlagsSet(0x1A, 7, 4);
         SndFadeOutSlots();
         gFieldVSyncCount = 0;
-        D_00239430 = 0;
-        D_00239428++;
+        gFieldMapChangeWait = 0;
+        gFieldMapChangeStep++;
         break;
     case 1:
-        if (D_00239430 < 10) {
-            D_00239430++;
+        if (gFieldMapChangeWait < 10) {
+            gFieldMapChangeWait++;
             break;
         }
-        if (D_0023942C == 0) {
+        if (gFieldMapChangeUnloaded == 0) {
             SndReleaseAll();
             FieldMapUnload();
             FldBgReset();
-            func_0020CBE0();
-            D_0023942C++;
+            FieldPartyModelsRelease();
+            gFieldMapChangeUnloaded++;
         }
         if (FieldMapLoadTick() != 0) {
-            D_0023942C = 0;
-            D_00239430 = 0;
-            D_00239428++;
+            gFieldMapChangeUnloaded = 0;
+            gFieldMapChangeWait = 0;
+            gFieldMapChangeStep++;
         }
         break;
     case 2:
-        func_001B73A8();
+        FieldCompassCollectPlaces();
         MsgRequest(0x1000, 0);
-        D_00239428++;
+        gFieldMapChangeStep++;
         break;
     case 3:
         if (MsgBlocksPlay() == 1) {
@@ -187,44 +187,44 @@ s32 FieldStateMapChange(void) {
             break;
         }
         MsgRunBuiltin();
-        D_00239428++;
+        gFieldMapChangeStep++;
     case 4:
         if (MsgBlocksPlay() == 1) {
             MsgTick();
             break;
         }
-        D_00239428++;
+        gFieldMapChangeStep++;
     case 5:
         if (func_00225B28() == 0) {
             break;
         }
-        D_00239428++;
+        gFieldMapChangeStep++;
     case 6:
         if (FldBgReadFile() == 0) {
             break;
         }
-        D_00239428++;
+        gFieldMapChangeStep++;
     case 7:
-        if (MenuLoadResources(*D_00236E48) == 0) {
+        if (MenuLoadResources(*gSaveMenuSetPtr) == 0) {
             break;
         }
-        D_00239428++;
+        gFieldMapChangeStep++;
     case 8:
         MsgRequest(0x1001, 0);
         func_001F3FD8();
-        D_00239428++;
+        gFieldMapChangeStep++;
         break;
     case 9:
         FldMoveCmdPoolClear();
         PartyModelsSetup();
-        func_001D5348();
+        ChrTenantLightsSetup();
         FieldPlaceAtEntry();
-        func_0019CA20();
+        SndApplyMapSettings();
         FldPointLightApplyTime();
         CamRoomInit();
         FogApplyPreset();
         MapPathClearSlots();
-        D_00239428 = 0;
+        gFieldMapChangeStep = 0;
         MsgTick();
         MsgRequest(0xE000, 0);
         if (PartyGetMemberById(1) != 0) {
@@ -249,10 +249,10 @@ s32 FieldStateMapChange(void) {
             leader = PartyGetMemberById(9);
                 leader->flags &= ~1;
         }
-        D_00239424 = 0;
+        gFieldPlayFrames = 0;
         FieldSetState(2);
         ScriptFlagsSet(0x1A, 7, 0);
-        D_0023A3A4 = 0;
+        gFieldProgramArg = 0;
         FldMoveCmdGlobalAdd24();
         break;
     }
@@ -260,60 +260,60 @@ s32 FieldStateMapChange(void) {
 }
 
 extern s32 AreaMapOpen(void);
-extern u32 D_00239434;
-extern s32 D_00239438;
-extern s32 D_0023943C;
+extern u32 gFieldMapChange1000Step;
+extern s32 gFieldMapChange1000Unloaded;
+extern s32 gFieldMapChange1000Wait;
 
 /* state 5: the change to a map numbered 0x1000 to 0x1FFF */
 s32 FieldStateMapChange1000(void) {
-    switch (D_00239434) {
+    switch (gFieldMapChange1000Step) {
     case 0:
         EvtScnrFlagSet(0x8C5, 0);
         ScriptFlagsSet(0x1A, 7, 4);
         SndFadeOutSlots();
         FieldMapUnload();
         gFieldVSyncCount = 0;
-        D_0023943C = 0;
-        D_00239434++;
+        gFieldMapChange1000Wait = 0;
+        gFieldMapChange1000Step++;
         break;
     case 1:
-        if (D_0023943C < 10) {
-            D_0023943C++;
+        if (gFieldMapChange1000Wait < 10) {
+            gFieldMapChange1000Wait++;
             break;
         }
-        if (D_00239438 == 0) {
+        if (gFieldMapChange1000Unloaded == 0) {
             SndReleaseAll();
             FieldMapUnload();
             FldBgReset();
-            D_00239438++;
+            gFieldMapChange1000Unloaded++;
         }
         if (FieldMapLoadTick() != 0) {
-            D_00239438 = 0;
-            D_0023943C = 0;
-            D_00239434++;
+            gFieldMapChange1000Unloaded = 0;
+            gFieldMapChange1000Wait = 0;
+            gFieldMapChange1000Step++;
         }
         break;
     case 2:
         MsgRequest(0x1000, 0);
-        D_00239434++;
+        gFieldMapChange1000Step++;
         break;
     case 3:
         if (MsgBlocksPlay() == 1) {
             MsgTick();
             break;
         }
-        if (MenuLoadResources(*D_00236E48) == 0) {
+        if (MenuLoadResources(*gSaveMenuSetPtr) == 0) {
             break;
         }
-        D_00239434++;
+        gFieldMapChange1000Step++;
     case 4:
         MsgRequest(0x1001, 0);
-        D_00239434++;
+        gFieldMapChange1000Step++;
         break;
     case 5:
         if (AreaMapOpen() != 0) {
-            D_00239434 = 0;
-            D_00239424 = 0;
+            gFieldMapChange1000Step = 0;
+            gFieldPlayFrames = 0;
             FieldSetState(6);
             ScriptFlagsSet(0x1A, 7, 0);
         }

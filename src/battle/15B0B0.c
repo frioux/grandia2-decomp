@@ -17,7 +17,7 @@ typedef struct {
 
 extern Unit btlUnits[];
 
-s32 func_0015B0B0(s32 which) {
+s32 AiPickBuffTarget(s32 which) {
     s32 bonus[4];
     s32 pick;
     s32 count;

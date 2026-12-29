@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 extern u8 D_01A07970[];
-extern s32 func_01A076E0(f32);
+extern s32 __fixunssfsi_m19F(f32);
 
 void func_019F53B0(s32 a0) {
     s32 v4;
@@ -31,7 +31,7 @@ void func_019F53B0(s32 a0) {
         v1C = 0;
         v18 = 0;
         v10 = v14 = 1.0f;
-        njSetQuadTexture(0, (((func_01A076E0((((M(f32, a0, 0xc) * 4.27819e+09f) * M(f32, v4, 0x10)) * (((((f32)(syRand())) / 32768.0f) * 0.3f) + 0.7f)))) & (-0x1000000)) + 0xffffff));
+        njSetQuadTexture(0, (((__fixunssfsi_m19F((((M(f32, a0, 0xc) * 4.27819e+09f) * M(f32, v4, 0x10)) * (((((f32)(syRand())) / 32768.0f) * 0.3f) + 0.7f)))) & (-0x1000000)) + 0xffffff));
         switch (*(s32 *)(M(s32, a0, 0x11c))) {
         case 5:
             v30 = UnitPartPosition(*(s32 *)a0, 30);
@@ -43,7 +43,7 @@ void func_019F53B0(s32 a0) {
             v30 = UnitPartPosition(*(s32 *)a0, 35);
             break;
         }
-        func_001191E8(((u8 *)&v10), D_01A07970, *(f32 *)v30, M(f32, v30, 0x4), M(f32, v30, 0x8), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v10), D_01A07970, *(f32 *)v30, M(f32, v30, 0x4), M(f32, v30, 0x8), 0.0f);
         njQuadTextureEnd();
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);

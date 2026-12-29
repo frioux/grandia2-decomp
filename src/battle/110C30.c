@@ -21,36 +21,36 @@ extern char D_00166960[];
 extern char D_00166970[];
 extern char D_00166978[];
 extern char D_00166980[];
-extern void func_00128328(void);
-extern void func_00123770(void);
-extern void func_00129168(void);
-extern void func_00110F20(void);
-extern void func_00130F78(void);
-extern void func_00111550(void);
-extern void func_0010E350(s32, s32);
+extern void DbgBtlCameraPage(void);
+extern void DbgBtlEnvLightPage(void);
+extern void DbgBtlFieldPage(void);
+extern void DebugEnvPage(void);
+extern void DbgBtlTraceColorPage(void);
+extern void DebugEncountPage(void);
+extern void DbgBtlPrintCursor(s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 
 /* The first page of the debug menu. */
-void func_00110C30(void) {
+void DbgBtlEnvMenu(void) {
     switch ((s32)btlFlags & 0xFFF0) {
     case 0x1110:
-        func_00128328();
+        DbgBtlCameraPage();
         return;
     case 0x1120:
-        func_00123770();
+        DbgBtlEnvLightPage();
         return;
     case 0x1130:
-        func_00129168();
+        DbgBtlFieldPage();
         return;
     case 0x1140:
-        func_00110F20();
+        DebugEnvPage();
         return;
     case 0x1150:
-        func_00130F78();
+        DbgBtlTraceColorPage();
         return;
     case 0x1160:
-        func_00111550();
+        DebugEncountPage();
         return;
     }
     if (btlPads[1].pressed & 0x10) {
@@ -103,7 +103,7 @@ void func_00110C30(void) {
         }
     }
     PRINT(0x10007, D_00166930);
-    func_0010E350(1, btlDebugCursor + 9);
+    DbgBtlPrintCursor(1, btlDebugCursor + 9);
     PRINT(0x30009, D_00166940);
     PRINT(0x3000A, D_00166950);
     PRINT(0x3000B, D_00166960);

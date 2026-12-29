@@ -22,7 +22,7 @@ typedef struct  {
     s32 color;
 } QuadDesc;
 
-void func_00231650(QuadDesc *q) {
+void LaneGameQuadDraw(QuadDesc *q) {
     QuadVert v[4];
     f32 x = q->x;
     f32 y = q->y;

@@ -1,5 +1,5 @@
 /* The mask has to share a variable with the zero
- * stored in D_0023718F, or it is hoisted out of the loop. */
+ * stored in gPartyPickCount, or it is hoisted out of the loop. */
 #include "common.h"
 
 typedef struct {
@@ -35,10 +35,10 @@ typedef struct {
     void *pose[4];
 } Screen;
 
-extern u8 D_00237128[];
-extern s8 D_0023718C;
-extern s8 D_0023718D;
-extern u8 D_0023718F;
+extern u8 gPartyPickSlots[];
+extern s8 gPartyPickMotionsStarted;
+extern s8 gPartyPickOpen;
+extern u8 gPartyPickCount;
 
 Actor *ChrTenantFindById(u8 index);
 Party *FldCamConfigGet();
@@ -53,10 +53,10 @@ void PartyPickOpen(Screen *screen) {
     s32 value;
     Party *party;
 
-    D_0023718D = 1;
-    D_0023718C = 0;
+    gPartyPickOpen = 1;
+    gPartyPickMotionsStarted = 0;
     value = 0;
-    D_0023718F = value;
+    gPartyPickCount = value;
     party = FldCamConfigGet();
     screen->mode = ScriptFlagTestBit(0x1E, 1, 1);
     for (i = 0; i < 4; i++) {
@@ -64,7 +64,7 @@ void PartyPickOpen(Screen *screen) {
 
         screen->pose[i] = 0;
         if (who != 0xFF) {
-            u8 *slot = D_00237128 + who;
+            u8 *slot = gPartyPickSlots + who;
 
             if (screen->mode == 0) {
                 Actor *actor = ChrTenantFindById(party->member[*slot].index);
@@ -89,7 +89,7 @@ void PartyPickOpen(Screen *screen) {
                     screen->pose[i] = object->pose;
                 }
             }
-            D_0023718F++;
+            gPartyPickCount++;
         }
     }
     FldInputLockSet(0, 1);
@@ -109,7 +109,7 @@ void PartyPickClose(Screen *screen) {
 
         screen->pose[i] = NULL;
         if (who != 0xFF && screen->mode == 0) {
-            u8 *slot = D_00237128 + who;
+            u8 *slot = gPartyPickSlots + who;
             Actor *actor = ChrTenantFindById(party->member[*slot].index);
 
             if (actor != NULL) {

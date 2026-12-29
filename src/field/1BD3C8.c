@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_00237970;
+extern s32 gMenuMemberPanelFlags;
 
 typedef struct {
     s32 unk0[2];
@@ -14,14 +14,14 @@ typedef struct {
     Pair unk10;
     Pair unk18;
 } Entry;
-extern Entry D_00237978[4];
+extern Entry gMenuMemberPanels[4];
 
 void MenuMemberPanelsShow(s32 arg0) {
     if (arg0 == 0) {
-        D_00237970 |= 0x1000;
+        gMenuMemberPanelFlags |= 0x1000;
         return;
     }
-    D_00237970 &= 0xFFF;
+    gMenuMemberPanelFlags &= 0xFFF;
 }
 
 void MenuMemberPanelSetState(s32 slot, s32 kind, s32 value) {
@@ -29,11 +29,11 @@ void MenuMemberPanelSetState(s32 slot, s32 kind, s32 value) {
     s32 i;
 
     if (slot < 4) {
-        entry = &D_00237978[slot];
+        entry = &gMenuMemberPanels[slot];
         i = 3;
     } else {
         i = 0;
-        entry = D_00237978;
+        entry = gMenuMemberPanels;
     }
     for (; i < 4; i++, entry++) {
         if (entry->unk0 != kind) {

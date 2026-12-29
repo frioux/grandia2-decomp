@@ -21,17 +21,17 @@ void func_01170108(s32 a0) {
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
             vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-            M(s32, v4, 0x1c) = func_0010F748(((u8 *)&vC));
+            M(s32, v4, 0x1c) = BtlChunkUnpackAlloc(((u8 *)&vC));
             M(s32, v4, 0x20) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
             M(s32, v4, 0x24)++;
         }
         break;
     case 3:
         v10[0] = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 3);
-        M(s32, v4, 0x4) = func_0010F748(((u8 *)v10));
-        *(s32 *)v4 = func_0010F748(((u8 *)v10));
+        M(s32, v4, 0x4) = BtlChunkUnpackAlloc(((u8 *)v10));
+        *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)v10));
         *(s32 *)(*(s32 *)v4) = ((*(s32 *)(*(s32 *)v4)) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x4));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x4));
         M(s32, v4, 0x24)++;
     case 4:
         njSetTextureInfo(((u8 *)v20), PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4), 0, 0, 0);

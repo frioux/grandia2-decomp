@@ -4,18 +4,18 @@
 
 extern short FieldSoftReset();
 extern void FieldWaitSecond();
-extern s32 func_001FA328();
+extern s32 FieldSoftResetRequested();
 
 void FieldGdFsOpen(void) {
     gdFsOpen();
 }
 
-s32 FieldGdFsCloseRetry(s32 file) {
+s32 FieldGdFsChangeDirRetry(s32 file) {
     s32 one = 1;
 
 retry:                      /* matching quirk: a loop statement is compiled differently */
     if ((*(s32 (**)(s32)) gdFsChangeDirSlot)(file) != 0) {
-        if (func_001FA328() == one) {
+        if (FieldSoftResetRequested() == one) {
             FieldSoftReset();
         }
         FieldWaitSecond();
@@ -31,30 +31,30 @@ void FieldReadInit(void) {
     FieldReadTable *table;
     s32 i;
 
-    D_0023A3F4 = table = FieldStaticAlloc32(0x224);
+    gFieldReadTable = table = FieldStaticAlloc32(0x224);
     table->unk0 = 0x10;
     for (i = 0; i < 0x10; i++) {
-        D_0023A3F4->slots[i].used = 0;
-        D_0023A3F4->slots[i].id = 0;
+        gFieldReadTable->slots[i].used = 0;
+        gFieldReadTable->slots[i].id = 0;
     }
 }
 
-extern FieldReadSlot *D_002480C8;
+extern FieldReadSlot *gFieldReadPopped;
 
 /* takes the first entry off the queue; the pointer is to a copy of it */
 FieldReadSlot **FieldReadQueuePop(void) {
-    u16 count = D_0023A3F8.count;
+    u16 count = gFieldReadQueue.count;
     u8 left = count;
     s32 i;
 
     if (left == 0) {
         return NULL;
     }
-    D_0023A3F8.count = count + 0xFF;
-    D_002480C8 = D_0023A3F8.items[0];
+    gFieldReadQueue.count = count + 0xFF;
+    gFieldReadPopped = gFieldReadQueue.items[0];
     left = count;
     for (i = 0; i < left; i++) {
-        D_0023A3F8.items[i] = D_0023A3F8.items[i + 1];
+        gFieldReadQueue.items[i] = gFieldReadQueue.items[i + 1];
     }
-    return &D_002480C8;
+    return &gFieldReadPopped;
 }

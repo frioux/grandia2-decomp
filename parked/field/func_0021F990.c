@@ -25,15 +25,15 @@ typedef struct  {
 extern s32 D_002395A8;
 extern S21F990File *D_00239A04;
 extern S21F990File *D_00249504;
-extern s32 D_00249508;
+extern s32 gFldBgHeapBlock;
 extern s32 *gFldBgList;
 extern s32 gFieldWorkBuffer;
-extern s32 D_0023B148;
+extern s32 gFldBgDrawOn;
 extern u8 D_0023B150[];
 extern void FileChunkParse(s32, s32, s32);
 extern S21F990Sprite *FldBgGet(s32);
 
-void func_0021F990(s32 base) {
+void FldBgLoadData(s32 base) {
     S21F990File *file;
     s32 i;
     s32 n;
@@ -47,8 +47,8 @@ void func_0021F990(s32 base) {
     s32 more;
     s32 j;
     file = (S21F990File *) gFieldWorkBuffer;
-    D_0023B148 = 1;
-    D_00249508 = base;
+    gFldBgDrawOn = 1;
+    gFldBgHeapBlock = base;
     D_00249504 = file;
     FileChunkParse(base, D_002395A8, (s32) file);
     n = D_00249504->count;

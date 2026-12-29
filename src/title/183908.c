@@ -1,11 +1,11 @@
 #include "common.h"
 #include "snd_manager.h"
 
-extern Table17FBD0 D_0018C9C0;
+extern Table17FBD0 gSoundLimits;
 
-s32 func_00183908(s32 key) {
+s32 SoundLimitRemove(s32 key) {
     s32 i;
-    Table17FBD0 *t = &D_0018C9C0;
+    Table17FBD0 *t = &gSoundLimits;
 
     for (i = 0; i < t->count; i++) {
         if (t->entries[i].key == key) {
@@ -16,9 +16,9 @@ s32 func_00183908(s32 key) {
     return 0;
 }
 
-s32 func_00183958(s32 key) {
+s32 SoundLimitGet(s32 key) {
     s32 i;
-    Table17FBD0 *t = &D_0018C9C0;
+    Table17FBD0 *t = &gSoundLimits;
 
     for (i = 0; i < t->count; i++) {
         if (t->entries[i].key == key) {
@@ -28,9 +28,9 @@ s32 func_00183958(s32 key) {
     return -1;
 }
 
-s32 func_001839B0(void) {
+s32 SoundLimitClear(void) {
     s32 i;
-    Table17FBD0 *t = &D_0018C9C0;
+    Table17FBD0 *t = &gSoundLimits;
 
     for (i = 0; i < t->count; i++) {
         t->entries[i].key = -1;

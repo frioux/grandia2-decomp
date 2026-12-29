@@ -2,12 +2,12 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00249514;
-extern f32 D_00249518[128];
-extern f32 D_0023B160;
-extern f32 D_0023B164;
-extern f32 D_0023B168;
-extern f32 D_0023B16C;
+extern s32 gFogDirty;
+extern f32 gFogTable[128];
+extern f32 gFogNear;
+extern f32 gFogNearStep;
+extern f32 gFogFar;
+extern f32 gFogFarStep;
 
 inline void (**inline_fn())(s32) {
     return (void (**)(s32)) func_0025CCC0Slot;
@@ -23,13 +23,13 @@ void FogSetRange(f32 near, f32 lo, f32 far, f32 hi) {
     float new_var;
     f32 absNear = __builtin_fabsf(near);
     f32 span = far - near;
-    D_00249514 = 1;
-    D_0023B160 = near;
-    D_0023B164 = lo;
-    D_0023B168 = far;
-    D_0023B16C = hi;
+    gFogDirty = 1;
+    gFogNear = near;
+    gFogNearStep = lo;
+    gFogFar = far;
+    gFogFarStep = hi;
     for (i = 127; i >= 0; i--) {
-        D_00249518[i] = 0.0f;
+        gFogTable[i] = 0.0f;
     }
     inv = (new_var = 1.0f / far);
     step = (*((f32 (**)(f32, f32)) powfSlot))(2.0f, 0.0625f);
@@ -47,11 +47,11 @@ void FogSetRange(f32 near, f32 lo, f32 far, f32 hi) {
         if (value < lo) {
             value = lo;
         }
-        D_00249518[i] = value;
+        gFogTable[i] = value;
         x = x * step;
     }
     for (; i < 128; i++) {
-        D_00249518[i] = lo;
+        gFogTable[i] = lo;
     }
     (*inline_fn())(func_002590B0(-far));
 }

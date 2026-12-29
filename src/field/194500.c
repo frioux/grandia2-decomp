@@ -55,17 +55,17 @@ typedef struct {
 
 extern u8 gMsgTextColor;    /* text color */
 extern u8 gMsgBoxKind;    /* kind of the open box */
-extern u16 D_00236E12;   /* animation bank */
+extern u16 gMsgActorBank;   /* animation bank */
 extern u8 *gMsgCursor;   /* the byte being read */
 extern s32 gTextWork;
-extern s32 D_00236E7C;
+extern s32 gTextSideBitmap;
 extern u8 gMsgFastForward;    /* fast-forwarding */
 extern u8 gMsgSoundWait;    /* waiting for a sound to load */
-extern u16 D_00236E90;   /* channel waited on */
+extern u16 gMsgSoundWaitHandle;   /* channel waited on */
 extern u16 gMsgCharDelay;   /* text speed, frames a step */
-extern u16 D_00237292;
-extern u8 D_002397C8[];
-extern MsgFade D_00236DC8;
+extern u16 gTextFlags;
+extern u8 gTextTexList[];
+extern MsgFade gMsgTransition;
 extern PortraitRecord gMenuTutorialArrows[];
 
 u8 *EvtScnrReadU16(u8 *p, u16 *value);
@@ -106,7 +106,7 @@ void MsgPageCode(u8 code, u16 next) {
     SdStatus status;
     u8 unused[0x120]; /* frame space nothing here touches */
     u16 digit[8];
-    MsgFade *fade = &D_00236DC8;
+    MsgFade *fade = &gMsgTransition;
     u8 *p = gMsgCursor;
 
     switch (code) {
@@ -120,7 +120,7 @@ void MsgPageCode(u8 code, u16 next) {
 
     /* animation bank */
     case 0x04:
-        D_00236E12 = *p++ << 8;
+        gMsgActorBank = *p++ << 8;
         break;
 
     /* actor animation; kinds 2 and 3 try again until it finishes */
@@ -129,15 +129,15 @@ void MsgPageCode(u8 code, u16 next) {
         arg[1] = *p++;
         switch (arg[0]) {
         case 0:
-            OccWakeById(D_00236E12 + arg[1]);
+            OccWakeById(gMsgActorBank + arg[1]);
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 1:
-            OccsWakeById(D_00236E12 + arg[1]);
+            OccsWakeById(gMsgActorBank + arg[1]);
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 2: {
-            ActorAnim *anim = OccFindById(D_00236E12 + arg[1]);
+            ActorAnim *anim = OccFindById(gMsgActorBank + arg[1]);
 
             if (anim != NULL && (anim->flags & 0x10)) {
                 p -= 3;
@@ -148,7 +148,7 @@ void MsgPageCode(u8 code, u16 next) {
             break;
         }
         case 3: {
-            s8 *busy = OccsFindById(D_00236E12 + arg[1]);
+            s8 *busy = OccsFindById(gMsgActorBank + arg[1]);
 
             if (busy != NULL && *busy) {
                 p -= 3;
@@ -216,7 +216,7 @@ void MsgPageCode(u8 code, u16 next) {
 
             number[0] = ScriptVarRead(2, 0x120);
             FldIntToDigits(number[0], digits, 7);
-            draw.surface = D_002397C8;
+            draw.surface = gTextTexList;
             for (i = 0; digits[i] != 0; i++) {
                 if (gBoxes[0].kind != 0xFF) {
                     draw.layer = 0;
@@ -249,14 +249,14 @@ void MsgPageCode(u8 code, u16 next) {
         case 1:
             gChannels[arg[0]].handle = ((s32 (*)(u16))SndAlloc)(value[0]);
             gMsgSoundWait = 1;
-            D_00236E90 = gChannels[arg[0]].handle;
+            gMsgSoundWaitHandle = gChannels[arg[0]].handle;
             return;
         case 2:
             sdGetStatus(gChannels[arg[0]].handle, &status);
             if (status.state == SD_LOADING) {
                 gMsgSoundWait = 1;
                 gMsgCursor -= 6;
-                D_00236E90 = gChannels[arg[0]].handle;
+                gMsgSoundWaitHandle = gChannels[arg[0]].handle;
                 return;
             }
             if (gChannels[arg[0]].sound != value[0]) {
@@ -281,7 +281,7 @@ void MsgPageCode(u8 code, u16 next) {
             break;
         case 4:
             gMsgSoundWait = 1;
-            D_00236E90 = gChannels[arg[0]].handle;
+            gMsgSoundWaitHandle = gChannels[arg[0]].handle;
             return;
         }
         break;
@@ -326,7 +326,7 @@ void MsgPageCode(u8 code, u16 next) {
     /* next box: completes the page before it */
     case 0x17:
         arg[0] = *p++;
-        if (D_00237292 & 1) {
+        if (gTextFlags & 1) {
             if (!(gWin.flags & WIN_CHOICE)) {
                 gWin.x = 0;
                 gWin.line += 2;
@@ -335,7 +335,7 @@ void MsgPageCode(u8 code, u16 next) {
         }
         if (arg[0] != 0x20 && arg[0] != 0) {
             TextFill(gTextWork, 0, 0x20000);
-            TextFill(D_00236E7C, 0, 0x2000);
+            TextFill(gTextSideBitmap, 0, 0x2000);
         }
         if (arg[0] == 0) {
             MsgPageEnd();

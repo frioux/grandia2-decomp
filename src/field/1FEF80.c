@@ -1,17 +1,18 @@
 #include "common.h"
+#include "field_obj.h"
 
-void ChrObjSetFlagsMapLoad(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
-        return;
+void ChrObjSetFlagsMapLoad(FieldObj2 *node, s32 mask, s32 on) {
+    if (on) {
+        node->flags |= mask;
+    } else {
+        node->flags &= ~mask;
     }
-    *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
 }
 
-void ChrObjSetFlags2MapLoad(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
-        return;
+void ChrObjSetFlags2MapLoad(FieldObj2 *node, s32 mask, s32 on) {
+    if (on) {
+        node->motion |= mask;
+    } else {
+        node->motion &= ~mask;
     }
-    *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
 }

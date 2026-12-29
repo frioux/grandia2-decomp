@@ -9,19 +9,19 @@ typedef struct {
     s32 unk134;
 } Object;
 
-extern s32 func_00159610(void *object, s32 a, s32 b);
-extern void func_0011A2C8(void *object, s32 command);
-extern s32 func_0015BC90(void *object, s32 a, f32 b);
-extern s32 func_0015C6A8(void *object);
-extern void func_0015C630(void *object);
+extern s32 AiPickTarget(void *object, s32 a, s32 b);
+extern void BtlUnitSetState(void *object, s32 command);
+extern s32 AiTryHeal(void *object, s32 a, f32 b);
+extern s32 AiTryDefend(void *object);
+extern void AiCriticalNearestToAct(void *object);
 
-void func_0015C728(Object *object) {
-    if (func_0015BC90(object, 0, 0.3f) == 0 && func_0015C6A8(object) == 0) {
+void AiTacticBasic(Object *object) {
+    if (AiTryHeal(object, 0, 0.3f) == 0 && AiTryDefend(object) == 0) {
         if (syRand() * (1.0f / 32768) < 0.2f) {
-            func_0015C630(object);
+            AiCriticalNearestToAct(object);
         } else {
-            object->target = func_00159610(object, 0, 4);
-            func_0011A2C8(object, 0x85);
+            object->target = AiPickTarget(object, 0, 4);
+            BtlUnitSetState(object, 0x85);
         }
     }
 }

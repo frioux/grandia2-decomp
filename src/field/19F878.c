@@ -2,7 +2,7 @@
 #include "field_text.h"
 
 extern s32 gTextWork;
-extern s32 D_00236E7C;
+extern s32 gTextSideBitmap;
 extern u8 gMsgWideFont;
 
 void TextFill(s32 texture, s32 value, s32 size);
@@ -20,7 +20,7 @@ void TextDrawSjis(u8 *text, void *texture, s32 page, s32 width) {
         TextRect rect;
 
         TextFill(gTextWork, 0, 0x20000);
-        TextFill(D_00236E7C, 0, 0x2000);
+        TextFill(gTextSideBitmap, 0, 0x2000);
         while (*text != 0) {
             if ((u8)(*text + 0x7F) < 0x1F || (u8)(*text + 0x20) < 0x1D) {
                 code = *text++ << 8;

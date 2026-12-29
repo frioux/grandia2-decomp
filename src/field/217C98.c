@@ -11,7 +11,7 @@ typedef struct {
     f32 unk0;
 } S217C98_arg1;
 
-void func_00217C98(S217C98_arg0 *arg0, S217C98_arg1 *arg1) {
+void LightGetPositionDraw(S217C98_arg0 *arg0, S217C98_arg1 *arg1) {
     if (arg1) {
         arg1->unk0 = (f32) (arg0->unk4);
     } else {

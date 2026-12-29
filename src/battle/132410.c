@@ -4,10 +4,11 @@
 
 extern void BattleFree(void *);
 extern void BtlDropCoinsUpdate();
-extern void func_00132D48(void *);
-extern void *D_16F528;
+extern void BtlDropItemUpdate(void *);
+typedef struct Effect1324E8 Effect1324E8;
+extern Effect1324E8 *btlDropObjs[8];
 
-void func_00132410(void) {
+void BtlDropObjsUpdate(void) {
     f32 temp_f0;
     s32 temp_v0;
     s32 var_s1;
@@ -16,7 +17,7 @@ void func_00132410(void) {
     void *temp_v0_2;
     void *temp_v1;
     var_s1 = 7;
-    var_s0 = &D_16F528;
+    var_s0 = (void **)btlDropObjs;
     do {
         temp_v1 = *var_s0;
         var_s1 -= 1;
@@ -24,7 +25,7 @@ void func_00132410(void) {
             if ((*((s32 *) (((u8 *) temp_v1) + 0))) < 3) {
                 BtlDropCoinsUpdate(temp_v1);
             } else {
-                func_00132D48(temp_v1);
+                BtlDropItemUpdate(temp_v1);
             }
             temp_a0 = *var_s0;
             temp_v0 = (*((s32 *) (((u8 *) temp_a0) + 8))) + 1;
@@ -47,26 +48,25 @@ void func_00132410(void) {
     while (var_s1 >= 0);
 }
 
-typedef struct {
+struct Effect1324E8 {
     s32 kind;
     u8 pad4[8];
     f32 glow;
-} Effect1324E8;
+};
 
-extern Effect1324E8 *D_0016F528[8];
-extern void func_00132948();
-extern void func_00132E38(Effect1324E8 *);
+extern void BtlDropCoinsDraw();
+extern void BtlDropItemDraw(Effect1324E8 *);
 
 #define mSetMode(a) njControl3D(a)
 #define mSetColour(c) njSetConstantMaterial(c)
 
 /* Draws the eight effects, brightening those whose glow is under 1. */
-void func_001324E8(void) {
+void BtlDropObjsDraw(void) {
     f32 colour[4];
     s32 i;
     Effect1324E8 **effect;
 
-    for (i = 7, effect = D_0016F528; i >= 0; i--, effect++) {
+    for (i = 7, effect = btlDropObjs; i >= 0; i--, effect++) {
         if (*effect != NULL) {
             if ((*effect)->glow < 1.0f) {
                 mSetMode(0x920);
@@ -78,9 +78,9 @@ void func_001324E8(void) {
                 mSetMode(0x100);
             }
             if ((*effect)->kind < 3) {
-                func_00132948(*effect);
+                BtlDropCoinsDraw(*effect);
             } else {
-                func_00132E38(*effect);
+                BtlDropItemDraw(*effect);
             }
         }
     }
@@ -210,9 +210,9 @@ typedef struct {
 } View00132948;
 
 extern Light00132948 btlLight;
-extern View00132948 D_001655E8;
-extern u8 D_00161AC8[];
-extern f32 D_00164E58[];
+extern View00132948 envStageParam;
+extern u8 btlShadowTexList[];
+extern f32 envShadowMatrix[];
 extern Model00132948 *D_0016F548;
 extern void *D_0016F54C;
 extern Model00132948 *D_0016F550;
@@ -224,7 +224,7 @@ typedef struct {
 } Vec00132948;
 
 /* Draws a group of flying pieces, the glow first and then the lit shape. */
-void func_00132948(Group00132948 *group) {
+void BtlDropCoinsDraw(Group00132948 *group) {
     Vec00132948 direction;
     Light00132948 *light;
     Model00132948 *model;
@@ -263,12 +263,12 @@ void func_00132948(Group00132948 *group) {
         piece++;
         ((void (*)(Model00132948 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(model);
     }
-    (*(void (**)(void *))njSetTextureSlot)(D_00161AC8);
+    (*(void (**)(void *))njSetTextureSlot)(btlShadowTexList);
     njPushMatrixEx();
-    njMultiMatrix(0, D_00164E58);
-    njCnkSetEasyLightColor((f32)(D_001655E8.colour[0] >> 16) * 0.00390625f,
-                                          (f32)(D_001655E8.colour[1] >> 8) * 0.00390625f,
-                                          (f32)D_001655E8.colour[2] * 0.00390625f);
+    njMultiMatrix(0, envShadowMatrix);
+    njCnkSetEasyLightColor((f32)(envStageParam.colour[0] >> 16) * 0.00390625f,
+                                          (f32)(envStageParam.colour[1] >> 8) * 0.00390625f,
+                                          (f32)envStageParam.colour[2] * 0.00390625f);
     njCnkSetEasyLightIntensity(0.0f, 1.0f);
     njCnkSetEasyLight(0.0f, 0.5f, 0.5f);
     piece = group->pieces;

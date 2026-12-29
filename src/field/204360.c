@@ -1,22 +1,19 @@
 #include "common.h"
+#include "field_stream.h"
 #include "slots.h"
 
-extern s32 gMcWork;
-
-s32 McGetWork(s32 arg0) {
-    return gMcWork + (arg0 * 0x5C);
+FieldStream *McGetWork(s32 slot) {
+    return &gMcWork[slot];
 }
 
 s32 McRead(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 var_v0;
+    s32 size = (*(s32 (**)(void))mcGetFileSizeSlot)();
+    s32 result = -1;
 
-    temp_v0 = (*(s32 (**)())mcGetFileSizeSlot)();
-    var_v0 = -1;
-    if (temp_v0 > 0) {
-        var_v0 = mcReadStart(arg0, arg1, arg2, temp_v0);
+    if (size > 0) {
+        result = mcReadStart(arg0, arg1, arg2, size);
     }
-    return var_v0;
+    return result;
 }
 
 typedef struct  {
@@ -32,7 +29,7 @@ typedef struct  {
     u8 data[0x10];
 } Block;
 
-void func_002043E0(s32 a, s32 b, s32 c, s32 d) {
+void McSaveStartDated(s32 a, s32 b, s32 c, s32 d) {
     Stamp stamp;
     Stamp copy;
     (*((void (**)(Stamp *)) syRtcGetDateSlot))(&stamp);

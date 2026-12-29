@@ -11,17 +11,17 @@ typedef struct {
 } Box;
 
 extern s32 titleTextWork;
-extern s32 D_0018BA90;
-extern u8 D_00187C68;
+extern s32 gTextTileMap;
+extern u8 gTextHalfWidth;
 
-void func_0017F1C0(s32 texture, s32 value, s32 size);
-void func_0017E4E8(u16 *glyph, u16 *sjis);
-void func_0017F220(u16 glyph, s32 width, s32 x, s32 y);
-s32 func_0017E5B8(u16 code);
-void func_0017E8A0(Box *box);
+void TextFill(s32 texture, s32 value, s32 size);
+void FontCodeFromSjis(u16 *glyph, u16 *sjis);
+void FontDrawGlyph(u16 glyph, s32 width, s32 x, s32 y);
+s32 FontIsHalfWidth(u16 code);
+void TextUploadRect(Box *box);
 
 /* Draws a line of Shift-JIS text. */
-void func_0017E998(u8 *text, s32 x, s32 y, s32 width) {
+void TextDrawSjis(u8 *text, s32 x, s32 y, s32 width) {
     s32 column = 0;
 
     if (text != NULL) {
@@ -29,8 +29,8 @@ void func_0017E998(u8 *text, s32 x, s32 y, s32 width) {
         u16 code;
         Box box;
 
-        func_0017F1C0(titleTextWork, 0, 0x20000);
-        func_0017F1C0(D_0018BA90, 0, 0x2000);
+        TextFill(titleTextWork, 0, 0x20000);
+        TextFill(gTextTileMap, 0, 0x2000);
         while (*text != 0) {
             if ((u8)(*text + 0x7F) < 0x1F || (u8)(*text + 0x20) < 0x1D) {
                 code = *text++ << 8;
@@ -39,10 +39,10 @@ void func_0017E998(u8 *text, s32 x, s32 y, s32 width) {
                 code = *text++ << 8;
                 code += 0x20;
             }
-            func_0017E4E8(&glyph, &code);
-            func_0017F220(glyph, width, column * 0xC, 0);
-            D_00187C68 = func_0017E5B8(glyph);
-            if (D_00187C68 == 0) {
+            FontCodeFromSjis(&glyph, &code);
+            FontDrawGlyph(glyph, width, column * 0xC, 0);
+            gTextHalfWidth = FontIsHalfWidth(glyph);
+            if (gTextHalfWidth == 0) {
                 column += 2;
             } else {
                 column += 1;
@@ -55,6 +55,6 @@ void func_0017E998(u8 *text, s32 x, s32 y, s32 width) {
         box.unk18 = width;
         box.unk10 = 0;
         box.unk14 = 0;
-        func_0017E8A0(&box);
+        TextUploadRect(&box);
     }
 }

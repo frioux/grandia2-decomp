@@ -13,7 +13,7 @@ typedef struct {
     s32 unk8;
 } S20F5D0_arg1;
 
-void func_0020F5D0(S20F5D0_arg0 *arg0, S20F5D0_arg1 *arg1) {
+void ObjSetAngleCam(S20F5D0_arg0 *arg0, S20F5D0_arg1 *arg1) {
     arg0->unk14 = (s32) arg1->unk0;
     arg0->unk18 = (s32) arg1->unk4;
     arg0->unk1C = (s32) arg1->unk8;
@@ -32,13 +32,13 @@ typedef struct {
     f32 unk8;
 } S20F5F0_arg1;
 
-void func_0020F5F0(S20F5F0_arg0 *arg0, S20F5F0_arg1 *arg1) {
+void ObjSetScaleCam(S20F5F0_arg0 *arg0, S20F5F0_arg1 *arg1) {
     arg0->unk20 = (f32) arg1->unk0;
     arg0->unk24 = (f32) arg1->unk4;
     arg0->unk28 = (f32) arg1->unk8;
 }
 
-void func_0020F610(S20F5F0_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjSetScaleXYZCam(S20F5F0_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     arg0->unk20 = fparg0;
     arg0->unk24 = fparg1;
     arg0->unk28 = fparg2;

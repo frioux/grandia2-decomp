@@ -19,14 +19,14 @@ typedef struct {
 } Book1CA070;
 
 extern Member1CA070 *gMembers;
-extern Item1CA070 *mapModelTable;
+extern Item1CA070 *gItemTable;
 extern f32 D_00246C80;
 
 /* the rate the worn things leave of a cost */
 f32 WornItemCostRate(s32 index, s32 magic) {
     Member1CA070 *member = gMembers;
     Item1CA070 *items;
-    Item1CA070 *item = mapModelTable;
+    Item1CA070 *item = gItemTable;
     Book1CA070 *book;
     s32 worn;
     s32 i;
@@ -57,7 +57,7 @@ f32 WornItemCostRate(s32 index, s32 magic) {
         if (worn != -1) {
             {
                 do {
-                    item = mapModelTable;
+                    item = gItemTable;
                     items = item;
                     item += worn;
                     book = (Book1CA070 *) ((u8 *) items + item->book);

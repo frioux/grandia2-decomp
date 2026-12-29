@@ -18,13 +18,13 @@ void func_01076E60(s32 a0) {
         M(f32, M(s32, v4, 0x10), 0xc) = M(f32, v8, 0xc);
         M(f32, M(s32, v4, 0x10), 0x10) = M(f32, v8, 0x10);
         M(f32, M(s32, v4, 0x10), 0x20) = M(f32, M(s32, v4, 0x10), 0x24) = M(f32, M(s32, v4, 0x10), 0x28) = (M(f32, v8, 0x4) * 0.3f);
-        func_00117C88(M(s32, v4, 0x10), 0, ((s16)(((f32)(M(s32, v8, 0x14))) * 8.0f)));
+        ModelTreeScrollUv(M(s32, v4, 0x10), 0, ((s16)(((f32)(M(s32, v8, 0x14))) * 8.0f)));
         vC = (*(f32 *)v8 * 0.5f);
         njCnkSetGaMultiAmbient(vC, vC, vC);
         njCnkSetGaMultiLightNum(0);
         njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0x10));
-        func_00117C88(M(s32, v4, 0x10), 0, ((s16)(-(((f32)(M(s32, v8, 0x14))) * 8.0f))));
+        ModelTreeScrollUv(M(s32, v4, 0x10), 0, ((s16)(-(((f32)(M(s32, v8, 0x14))) * 8.0f))));
     }
     njFogEnable();
     DrawViewSet(1);

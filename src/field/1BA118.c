@@ -10,11 +10,11 @@ typedef struct {
     s32 unk48;
     u8 unk4C[4];
 } Item;
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXANIM D_00237A60[];
-extern NJS_TEXANIM D_00241848;
+extern NJS_TEXANIM gMenuItemNameAnim[];
+extern NJS_TEXANIM gMenuItemIconAnim;
 
 typedef struct {
     u8 unk0[0x24];
@@ -38,12 +38,12 @@ extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
 void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y) {
     NJS_SPRITE sprite;
-    Item *items = mapModelTable;
+    Item *items = gItemTable;
     s32 index = item;
 
     if (index != 0) {
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = &D_00241848;
+        sprite.tanim = &gMenuItemIconAnim;
         sprite.ang = 0;
         sprite.sx = 1.0f;
         sprite.sy = 1.0f;
@@ -53,10 +53,10 @@ void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y) {
         sprite.p.y = y;
         DrawSprite2D(&sprite, items->icon, -16.0f, 0x22);
         sprite.p.x = x + 32.0f;
-        D_00237A60[1].texid = count;
+        gMenuItemNameAnim[1].texid = count;
         sprite.tlist = &gMenuTextTexList;
         sprite.p.y = y;
-        sprite.tanim = D_00237A60;
+        sprite.tanim = gMenuItemNameAnim;
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
     }
 }
@@ -66,7 +66,7 @@ void MenuDrawItemRow(s32 item, s32 value, f32 x, f32 y) {
     NJS_SPRITE sprite;
     Number number;
     SaveItems *save = gSaveData;
-    Item *items = mapModelTable;
+    Item *items = gItemTable;
     s8 *count;
     Item *entry;
 
@@ -99,13 +99,13 @@ void MenuDrawItemRow(s32 item, s32 value, f32 x, f32 y) {
         sprite.sx = 1.0f;
         sprite.sy = 1.0f;
         sprite.p.z = 0.0f;
-        MenuDrawCell(&D_00241848, entry->icon, x, y);
+        MenuDrawCell(&gMenuItemIconAnim, entry->icon, x, y);
         if (save->count[item] >= 2) {
             sprite.p.y = y;
             sprite.p.x = x + 216.0f + 12.0f;
             MenuDrawNumberEx(&sprite, &number);
         }
-        D_00237A60[1].texid = value;
-        MenuDrawTextCell(D_00237A60, 1, x + 24.0f, y);
+        gMenuItemNameAnim[1].texid = value;
+        MenuDrawTextCell(gMenuItemNameAnim, 1, x + 24.0f, y);
     }
 }

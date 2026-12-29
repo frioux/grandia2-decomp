@@ -26,11 +26,11 @@ typedef struct {
     f32 angle24;
 } Particle;
 
-extern char *D_00236C90[]; /* off, on */
-extern s32 D_00236C98;     /* row */
-extern s32 D_00236C9C;     /* cursor line */
-extern s32 D_00236CA0;     /* emitter shown */
-extern s32 D_00236CA4;     /* particle shown */
+extern char *gDebugParticleSwitchNames[]; /* off, on */
+extern s32 gDebugParticleCursor;     /* row */
+extern s32 gDebugParticleCursorLine;     /* cursor line */
+extern s32 gDebugParticleEmitterIndex;     /* emitter shown */
+extern s32 gDebugParticleIndex;     /* particle shown */
 extern Emitter *ParticleEmitterGet(s32);
 extern Particle *ParticleGet(s32);
 
@@ -42,58 +42,58 @@ void DebugParticlePage(void) {
 
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
-            D_00236C98 -= 1;
-            if (D_00236C98 < 0) {
-                D_00236C98 = 3;
+            gDebugParticleCursor -= 1;
+            if (gDebugParticleCursor < 0) {
+                gDebugParticleCursor = 3;
             }
         }
         if (gFieldPad->pressed & 0x20) {
-            D_00236C98 += 1;
-            if (D_00236C98 >= 4) {
-                D_00236C98 = 0;
+            gDebugParticleCursor += 1;
+            if (gDebugParticleCursor >= 4) {
+                gDebugParticleCursor = 0;
             }
         }
-        switch (D_00236C98) {
+        switch (gDebugParticleCursor) {
         case 0:
-            D_00236C9C = 0;
+            gDebugParticleCursorLine = 0;
             if (gFieldPad->pressed & 0x40) {
-                D_00236CA0 -= 1;
+                gDebugParticleEmitterIndex -= 1;
             }
             if (gFieldPad->pressed & 0x80) {
-                D_00236CA0 += 1;
+                gDebugParticleEmitterIndex += 1;
             }
-            if (D_00236CA0 < 0) {
-                D_00236CA0 = 0;
+            if (gDebugParticleEmitterIndex < 0) {
+                gDebugParticleEmitterIndex = 0;
             }
             break;
         case 1:
-            D_00236C9C = D_00236C98;
+            gDebugParticleCursorLine = gDebugParticleCursor;
             if (gFieldPad->pressed & 0xC0) {
-                emitter = ParticleEmitterGet(D_00236CA0);
+                emitter = ParticleEmitterGet(gDebugParticleEmitterIndex);
                 if (emitter != 0) {
                     emitter->flags ^= 1;
                 }
             }
             break;
         case 2:
-            D_00236C9C = 6;
+            gDebugParticleCursorLine = 6;
             if (gFieldPad->pressed & 0x40) {
-                D_00236CA4 -= 1;
+                gDebugParticleIndex -= 1;
             }
             if (gFieldPad->pressed & 0x80) {
-                D_00236CA4 += 1;
+                gDebugParticleIndex += 1;
             }
-            if (D_00236CA4 < 0) {
-                D_00236CA4 = 0;
+            if (gDebugParticleIndex < 0) {
+                gDebugParticleIndex = 0;
             }
             break;
         case 3:
-            D_00236C9C = 7;
-            if (D_00236CA4 < 0) {
-                D_00236CA4 = 0;
+            gDebugParticleCursorLine = 7;
+            if (gDebugParticleIndex < 0) {
+                gDebugParticleIndex = 0;
             }
             if (gFieldPad->pressed & 0xC0) {
-                particle = ParticleGet(D_00236CA4);
+                particle = ParticleGet(gDebugParticleIndex);
                 if (particle != 0) {
                     particle->flags ^= 1;
                 }
@@ -101,27 +101,27 @@ void DebugParticlePage(void) {
             break;
         }
     }
-    njPrintC((D_00236C9C + 5) | 0x10000, STR_0023FA38);
-    emitter = ParticleEmitterGet(D_00236CA0);
+    njPrintC((gDebugParticleCursorLine + 5) | 0x10000, STR_0023FA38);
+    emitter = ParticleEmitterGet(gDebugParticleEmitterIndex);
     if (emitter != 0) {
-        njPrint(0x20005, STR_0023FA40, D_00236CA0);
+        njPrint(0x20005, STR_0023FA40, gDebugParticleEmitterIndex);
         njPrint(0xC0005, STR_0023FA48, emitter->id);
-        njPrint(0x20006, STR_0023FA58, D_00236C90[emitter->flags & 1]);
-        njPrint(0xC0006, STR_0023FA68, D_00236C90[DebugFlagBit(emitter->flags, 1)]);
-        njPrint(0x160006, STR_0023FA78, D_00236C90[DebugFlagBit(emitter->flags, 2)]);
-        njPrint(0x200006, STR_0023FA88, D_00236C90[DebugFlagBit(emitter->flags, 3)]);
+        njPrint(0x20006, STR_0023FA58, gDebugParticleSwitchNames[emitter->flags & 1]);
+        njPrint(0xC0006, STR_0023FA68, gDebugParticleSwitchNames[DebugFlagBit(emitter->flags, 1)]);
+        njPrint(0x160006, STR_0023FA78, gDebugParticleSwitchNames[DebugFlagBit(emitter->flags, 2)]);
+        njPrint(0x200006, STR_0023FA88, gDebugParticleSwitchNames[DebugFlagBit(emitter->flags, 3)]);
         njPrint(0x20007, STR_0023FA98, (s16)emitter->flags);
         njPrint(0x20008, STR_0023FAA8, emitter->origin[0], emitter->origin[1], emitter->origin[2]);
         njPrint(0x20009, STR_0023FAC8, emitter->angle44, emitter->angle4C);
     }
-    particle = ParticleGet(D_00236CA4);
+    particle = ParticleGet(gDebugParticleIndex);
     if (particle != 0) {
-        njPrint(0x2000B, STR_0023FA40, D_00236CA4);
+        njPrint(0x2000B, STR_0023FA40, gDebugParticleIndex);
         njPrint(0xC000B, STR_0023FA48, particle->id);
-        njPrint(0x2000C, STR_0023FA58, D_00236C90[particle->flags & 1]);
-        njPrint(0xC000C, STR_0023FA68, D_00236C90[DebugFlagBit(particle->flags, 1)]);
-        njPrint(0x16000C, STR_0023FA78, D_00236C90[DebugFlagBit(particle->flags, 2)]);
-        njPrint(0x20000C, STR_0023FA88, D_00236C90[DebugFlagBit(particle->flags, 3)]);
+        njPrint(0x2000C, STR_0023FA58, gDebugParticleSwitchNames[particle->flags & 1]);
+        njPrint(0xC000C, STR_0023FA68, gDebugParticleSwitchNames[DebugFlagBit(particle->flags, 1)]);
+        njPrint(0x16000C, STR_0023FA78, gDebugParticleSwitchNames[DebugFlagBit(particle->flags, 2)]);
+        njPrint(0x20000C, STR_0023FA88, gDebugParticleSwitchNames[DebugFlagBit(particle->flags, 3)]);
         njPrint(0x2000D, STR_0023FA98, (s16)particle->flags);
         njPrint(0x2000E, STR_0023FAE0, particle->position[0], particle->position[1], particle->position[2]);
         njPrint(0x2000F, STR_0023FAC8, particle->speed[0], particle->angle24);

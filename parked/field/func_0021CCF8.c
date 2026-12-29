@@ -23,9 +23,9 @@ extern void MtxTranslateVec(u8 *);
 extern void MtxRotateVec(u8 *);
 extern void MtxScaleV(u8 *);
 extern void MtxTransformFull(f32 *, f32 *);
-extern void func_0021CBD8(f32 *, f32 *, f32 *, f32);
+extern void SphereEncloseClip(f32 *, f32 *, f32 *, f32);
 
-void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
+void ModelCalcBounds(S21CCF8 *node, f32 *center, f32 *radius) {
     f32 c[4];
     f32 p[4];
     f32 r;
@@ -54,10 +54,10 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
             MtxScaleV(node->unk24);
         }
         if (node->child != 0) {
-            func_0021CCF8(node->child, c, &r);
+            ModelCalcBounds(node->child, c, &r);
             c[3] = one;
             MtxTransformFull(c, c);
-            func_0021CBD8(center, radius, c, r);
+            SphereEncloseClip(center, radius, c, r);
         }
         if (node->bound != 0) {
             p[0] = node->bound->x;
@@ -65,7 +65,7 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
             p[2] = node->bound->z;
             p[3] = one;
             MtxTransformFull(p, p);
-            func_0021CBD8(center, radius, p, node->bound->radius);
+            SphereEncloseClip(center, radius, p, node->bound->radius);
         } else {
             p[0] = 0.0f;
             p[1] = 0.0f;
@@ -74,7 +74,7 @@ void func_0021CCF8(S21CCF8 *node, f32 *center, f32 *radius) {
             }
             while (0);
             p[3] = one;
-            func_0021CBD8(center, radius, p, p[0]);
+            SphereEncloseClip(center, radius, p, p[0]);
         }
         node = node->next;
     }

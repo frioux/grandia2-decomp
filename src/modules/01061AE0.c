@@ -5,10 +5,10 @@
 
 extern u8 gPartyMovesPtr[];
 extern u8 btlUnitsPtr[];
-extern s32 func_01062710(s32);
-extern s32 func_01062D08();
-extern s32 func_01062DB8();
-extern s32 func_01062E90();
+extern s32 FxMod106Spawn(s32);
+extern s32 BtlMod106CameraShot2();
+extern s32 BtlMod106CameraShot3();
+extern s32 BtlMod106CameraShot4();
 
 void func_01061AE0(s32 a0) {
     s32 v4;
@@ -35,7 +35,7 @@ void func_01061AE0(s32 a0) {
             M(f32, v4, 0x2c) = (M(f32, v4, 0x2c) + 4.0625f);
         }
         if (KeyListFind(a0, 3, 0)) {
-            CameraStart(0, 64, a0, func_01062D08);
+            CameraStart(0, 64, a0, BtlMod106CameraShot2);
             M(f32, v4, 0x18) = -2.5f;
             (*(s32 *)v4)++;
             M(s32, v4, 0x34) = 0;
@@ -58,7 +58,7 @@ void func_01061AE0(s32 a0) {
             if (((struct { u8 pad[56]; struct { f32 a; } e[1]; } *)v4)->e[v10].a < 0.0f) continue;
             if (M(f32, v4, 0x34) >= (((struct { u8 pad[56]; struct { f32 a; } e[1]; } *)v4)->e[v10].a - v14)) {
                 SePlayHeld(0x382, (vC + 128));
-                func_0011CE28(a0, vC, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, vC, 0x80)), (M(f32, a0, 0x88) - M(f32, vC, 0x88))))) * 65536.0) / 6.283184)));
+                BtlHitResolve(a0, vC, ((s32)((((double)(atan2f((M(f32, a0, 0x80) - M(f32, vC, 0x80)), (M(f32, a0, 0x88) - M(f32, vC, 0x88))))) * 65536.0) / 6.283184)));
                 ((struct { u8 pad[56]; struct { f32 a; } e[1]; } *)v4)->e[v10].a = -1.0f;
             }
         }
@@ -84,7 +84,7 @@ void func_01061AE0(s32 a0) {
         M(f32, v4, 0xc) = (M(f32, v4, 0xc) + (njSin(M(s32, v4, 0x1c)) * 15.0f));
         M(f32, v4, 0x14) = (M(f32, v4, 0x14) + (njCos(M(s32, v4, 0x1c)) * 15.0f));
         if (M(s32, v4, 0x4) >= 48) {
-            CameraStart(0, 0, a0, func_01062DB8);
+            CameraStart(0, 0, a0, BtlMod106CameraShot3);
             *(s32 *)v4 = 4;
             M(s32, v4, 0x4) = -1;
         }
@@ -97,8 +97,8 @@ void func_01061AE0(s32 a0) {
             M(f32, v4, 0x14) = (M(f32, a0, 0x88) + (njCos(((M(s32, a0, 0xa8)) + 0x800)) * 525.0f));
             M(f32, v4, 0x10) = M(f32, vC, 0x4);
             M(s32, v4, 0x8) = 24;
-            func_0010D370(0, 7, 0.0f);
-            func_0010D370(a0, 1, 1.0f);
+            BtlUnitsSetSpeed(0, 7, 0.0f);
+            BtlUnitsSetSpeed(a0, 1, 1.0f);
         }
         M(s32, v4, 0x1c) = ((s32)((((double)(atan2f((*(f32 *)vC - M(f32, v4, 0xc)), (M(f32, vC, 0x8) - M(f32, v4, 0x14))))) * 65536.0) / 6.283184));
         M(f32, v4, 0xc) = (M(f32, v4, 0xc) + (njSin(M(s32, v4, 0x1c)) * 15.0f));
@@ -106,7 +106,7 @@ void func_01061AE0(s32 a0) {
         if ((njSqrt((((*(f32 *)vC - M(f32, v4, 0xc)) * (*(f32 *)vC - M(f32, v4, 0xc))) + ((M(f32, vC, 0x8) - M(f32, v4, 0x14)) * (M(f32, vC, 0x8) - M(f32, v4, 0x14))))) < M(f32, v4, 0x24))) {
             sdStop(M(s32, v4, 0x68));
             SePlayHeld(0x383, (a0 + 128));
-            CameraStart(0, 48, a0, func_01062E90);
+            CameraStart(0, 48, a0, BtlMod106CameraShot4);
             M(f32, a0, 0x3c) = 0.5f;
             M(s32, v4, 0x4) = 0;
             *(s32 *)v4 = 5;
@@ -123,7 +123,7 @@ void func_01061AE0(s32 a0) {
             M(f32, v4, 0x24) = (M(f32, v4, 0x24) - 3.125f);
             M(f32, v4, 0x2c) = (M(f32, v4, 0x2c) - 8.125f);
         } else {
-            func_0010D790(M(s32, a0, 0x20), M(s32, v10, 0x2c));
+            ModelToggleNodeHidden(M(s32, a0, 0x20), M(s32, v10, 0x2c));
             *(s32 *)v4 = 0;
         }
         break;
@@ -132,5 +132,5 @@ void func_01061AE0(s32 a0) {
     M(s32, v4, 0x28) = ((M(s32, v4, 0x28)) + 0x2200);
     M(s32, v4, 0x4)++;
     M(s32, v4, 0x8)++;
-    func_01062710(a0);
+    FxMod106Spawn(a0);
 }

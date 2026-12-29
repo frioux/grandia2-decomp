@@ -34,7 +34,7 @@ extern u8 *ChrModelFindPart(s32, s32);
 extern S2183D0Entry *PartTexFind(u8 *);
 extern S2183D0Entry *PartTexFindFree(void);
 
-void func_002183D0(S2183D0 *arg0, s32 arg1, s32 arg2) {
+void FldPointLightAttachPart(S2183D0 *arg0, s32 arg1, s32 arg2) {
     u8 *key;
     S2183D0Entry *e;
 

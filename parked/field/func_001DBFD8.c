@@ -26,14 +26,14 @@ typedef struct Cell {
 
 typedef Cell *Row[18];
 
-extern Row (*D_00238ED8)[18];
+extern Row (*gMapPolyGrid)[18];
 
 Cell *MapPolyGridAlloc(void);
 f32 VuVecDot(Vec4 *, Vec4 *);
 
 /* Files the nodes of a tree under the cells of the map's grid that their
  * spheres reach. */
-void func_001DBFD8(Node *n) {
+void MapPolyGridAddModel(Node *n) {
     Vec4 at, d;
     f32 x, y, z, r, reach;
     s32 x0, x1, y0, y1, z0, z1, cr;
@@ -92,7 +92,7 @@ void func_001DBFD8(Node *n) {
                         if (VuVecDot(&d, &d) > reach) {
                             continue;
                         }
-                        cell = &D_00238ED8[i][j][k];
+                        cell = &gMapPolyGrid[i][j][k];
                         if (*cell == 0) {
                             c = *cell = MapPolyGridAlloc();
                         } else {
@@ -117,7 +117,7 @@ void func_001DBFD8(Node *n) {
             }
         }
         if (n->child != 0) {
-            func_001DBFD8(n->child);
+            MapPolyGridAddModel(n->child);
         }
         n = n->next;
     } while (n != 0);

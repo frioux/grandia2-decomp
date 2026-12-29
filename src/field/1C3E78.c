@@ -75,7 +75,7 @@ extern u8 gShopScreen;
 extern NJS_TEXLIST gMenuTexList;
 /* matching quirk: gcse's tables hash symbols by name, so the label changes the registers */
 extern NJS_TEXLIST gMenuTextTexList __asm__("gMenuTextTexList");
-extern NJS_TEXANIM D_00238370[];
+extern NJS_TEXANIM gShopTextAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern void FadeGet(f32 *a, f32 *b);
 extern void MenuMovingWindowDraw(MovingWindow *window, s32 style);
@@ -94,7 +94,7 @@ void ShopDrawTotals(void) {
     save = gSaveData;
     sprite.tlist = &gMenuTexList;
     selling = D_00246BCC;
-    sprite.tanim = D_00238370;
+    sprite.tanim = gShopTextAnim;
     window = gMovingWindows;
     sprite.ang = 0;
     sprite.sx = 1.0f;
@@ -113,9 +113,9 @@ void ShopDrawTotals(void) {
         sprite.tlist = &gMenuTextTexList;
         sprite.p.x = 70.0f;
         sprite.p.y = 44.0f;
-        sprite.tanim = D_00238370;
+        sprite.tanim = gShopTextAnim;
         DrawSprite2D(&sprite, 1, -16.0f, 0x22);
-        D_00238370[2].texid = 13;
+        gShopTextAnim[2].texid = 13;
         sprite.p.x = window[1].window.x + 120.0f;
         if (gShopScreen != 0x30) {
             sprite.p.y = window[1].window.y - 48.0f;
@@ -131,7 +131,7 @@ void ShopDrawTotals(void) {
         DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     }
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00238370;
+    sprite.tanim = gShopTextAnim;
     if ((gShopScreen == 0) || (selling != 0)) {
             sprite.p.x = window[2].window.x + 48.0f;
             sprite.p.y = window[2].window.y;

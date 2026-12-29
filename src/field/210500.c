@@ -3,13 +3,13 @@
 
 /* the camera script interpreter */
 
-extern s32 D_0023AD50;          /* frames the script waits */
-extern s32 D_0023AD54[];
+extern s32 gCamScrWait;          /* frames the script waits */
+extern s32 gCamScrAbortScript[];
 extern s32 D_0023AD58[];
 extern s32 D_0023ADD0[];
-extern s32 *D_0023AE64;         /* the next script word */
-extern s32 D_0023AE68;          /* script flags */
-extern s8 D_002397FE;
+extern s32 *gCamScrPc;         /* the next script word */
+extern s32 gCamScrFlags;          /* script flags */
+extern s8 gCamTiltEnabled;
 extern s32 D_00248FF4;
 extern s32 D_00249064;
 extern CamScrInterp D_249078[3];
@@ -44,11 +44,11 @@ static inline s32 TurnAngle(CamScrInterp *interp) {
 }
 
 static inline void SetPath(CamScrPath *path) {
-    CamScrPathStart(path, ((s16 *) D_0023AE64)[2]);
-    path->x = CamScrArgFloat(D_0023AE64[2]);
-    path->y = CamScrArgFloat(D_0023AE64[3]);
-    path->z = CamScrArgFloat(D_0023AE64[4]);
-    D_0023AE64 += 5;
+    CamScrPathStart(path, ((s16 *) gCamScrPc)[2]);
+    path->x = CamScrArgFloat(gCamScrPc[2]);
+    path->y = CamScrArgFloat(gCamScrPc[3]);
+    path->z = CamScrArgFloat(gCamScrPc[4]);
+    gCamScrPc += 5;
 }
 
 u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
@@ -59,7 +59,7 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
     ret = 2;
     switch (state) {
     case 1:
-        D_0023AE64 = script;
+        gCamScrPc = script;
         CamScrReset(camera);
         break;
     case 0:
@@ -67,11 +67,11 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
     case 4:
         return state;
     case 16:
-        D_0023AE64 = D_0023AD58;
+        gCamScrPc = D_0023AD58;
         CamScrReset(camera);
         break;
     case 17:
-        D_0023AE64 = D_0023ADD0;
+        gCamScrPc = D_0023ADD0;
         CamScrReset(camera);
         break;
     case 2:
@@ -79,57 +79,57 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
         break;
     }
 
-    if (D_0023AE68 & 1) {
-        D_0023AD50 = 0;
-        D_0023AE64 = D_0023AD54;
+    if (gCamScrFlags & 1) {
+        gCamScrWait = 0;
+        gCamScrPc = gCamScrAbortScript;
     }
 
-    while (D_0023AD50 == 0) {
-        if (*D_0023AE64 == 0x1FFFF) {
+    while (gCamScrWait == 0) {
+        if (*gCamScrPc == 0x1FFFF) {
             s16 kind = FieldCamGetZoomMode();
             s32 flags = *(s32 *) (FldCamConfigGet() + 4);
 
             if (flags & 1) {
                 if (flags & 8) {
-                    D_002397FE = 1;
+                    gCamTiltEnabled = 1;
                 }
             } else if (kind != 1) {
-                D_002397FE = 1;
+                gCamTiltEnabled = 1;
             }
             CamLockSet(0, 0);
             ret = 0;
             CamLockSet(1, 0);
-            D_0023AD50 = 0;
+            gCamScrWait = 0;
             camera->flags |= 8;
-            D_0023AE68 &= ~0xFF;
+            gCamScrFlags &= ~0xFF;
             break;
-        } else if (*D_0023AE64 == 0x1FFFE) {
-            D_0023AD50 = 0;
+        } else if (*gCamScrPc == 0x1FFFE) {
+            gCamScrWait = 0;
             ret = 0;
-            D_0023AE68 &= ~0xFF;
+            gCamScrFlags &= ~0xFF;
             break;
-        } else if (*D_0023AE64 == 0x10011) {
-            CamScrSetMove(camera, 0, D_0023AE64[1]);
-            CamScrSetMove(camera, 1, D_0023AE64[2]);
-            CamScrSetMove(camera, 2, D_0023AE64[3]);
-            D_0023AE64 += 4;
-        } else if (*D_0023AE64 == 0x10012) {
-            CamScrSetPos(camera, 0, D_0023AE64[1]);
-            CamScrSetPos(camera, 1, D_0023AE64[2]);
-            CamScrSetPos(camera, 2, D_0023AE64[3]);
-            D_0023AE64 += 4;
-        } else if (*D_0023AE64 == 0x10013) {
-            CamScrSetTurn(camera, 0, D_0023AE64[1]);
-            CamScrSetTurn(camera, 1, D_0023AE64[2]);
-            CamScrSetTurn(camera, 2, D_0023AE64[3]);
-            D_0023AE64 += 4;
-        } else if (*D_0023AE64 == 0x10014) {
-            CamScrSetClip(camera, 0, D_0023AE64[1]);
-            CamScrSetClip(camera, 1, D_0023AE64[2]);
-            CamScrSetClip(camera, 2, D_0023AE64[3]);
-            D_0023AE64 += 4;
-        } else if (*D_0023AE64 == 0x10015) {
-            v = D_0023AE64[1];
+        } else if (*gCamScrPc == 0x10011) {
+            CamScrSetMove(camera, 0, gCamScrPc[1]);
+            CamScrSetMove(camera, 1, gCamScrPc[2]);
+            CamScrSetMove(camera, 2, gCamScrPc[3]);
+            gCamScrPc += 4;
+        } else if (*gCamScrPc == 0x10012) {
+            CamScrSetPos(camera, 0, gCamScrPc[1]);
+            CamScrSetPos(camera, 1, gCamScrPc[2]);
+            CamScrSetPos(camera, 2, gCamScrPc[3]);
+            gCamScrPc += 4;
+        } else if (*gCamScrPc == 0x10013) {
+            CamScrSetTurn(camera, 0, gCamScrPc[1]);
+            CamScrSetTurn(camera, 1, gCamScrPc[2]);
+            CamScrSetTurn(camera, 2, gCamScrPc[3]);
+            gCamScrPc += 4;
+        } else if (*gCamScrPc == 0x10014) {
+            CamScrSetClip(camera, 0, gCamScrPc[1]);
+            CamScrSetClip(camera, 1, gCamScrPc[2]);
+            CamScrSetClip(camera, 2, gCamScrPc[3]);
+            gCamScrPc += 4;
+        } else if (*gCamScrPc == 0x10015) {
+            v = gCamScrPc[1];
             if (v == CAM_SCR_SAVESTART) {
                 camera->zoom = *(f32 *) &D_00248FF4;
             } else if (v == CAM_SCR_SAVEMAP) {
@@ -137,102 +137,102 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             } else {
                 camera->zoom = CamScrArgFloat(v);
             }
-            D_0023AE64 += 2;
-        } else if (*D_0023AE64 == 0x10021) {
-            D_0023AD50 = D_0023AE64[1];
-            if (D_0023AD50 < 0) {
-                D_0023AD50 = 0;
+            gCamScrPc += 2;
+        } else if (*gCamScrPc == 0x10021) {
+            gCamScrWait = gCamScrPc[1];
+            if (gCamScrWait < 0) {
+                gCamScrWait = 0;
             }
-            D_0023AE64 += 2;
-        } else if (*D_0023AE64 == 0x10022) {
-            EvtFlagSetByType(1, 0xF0, D_0023AE64[1]);
-            D_0023AE64 += 2;
-        } else if (*D_0023AE64 == 0x10023) {
-            FldMoveCmdGlobalAdd32(D_0023AE64 + 1, D_0023AE64[5], D_0023AE64[4]);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10025) {
-            FldMoveCmdGlobalAdd32(D_0023AE64 + 1, CamScrArgFloat(D_0023AE64[5]), CamScrArgFloat(D_0023AE64[4]));
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10024) {
-            if (!(D_0023AE68 & 2)) {
+            gCamScrPc += 2;
+        } else if (*gCamScrPc == 0x10022) {
+            EvtFlagSetByType(1, 0xF0, gCamScrPc[1]);
+            gCamScrPc += 2;
+        } else if (*gCamScrPc == 0x10023) {
+            FldMoveCmdGlobalAdd32(gCamScrPc + 1, gCamScrPc[5], gCamScrPc[4]);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10025) {
+            FldMoveCmdGlobalAdd32(gCamScrPc + 1, CamScrArgFloat(gCamScrPc[5]), CamScrArgFloat(gCamScrPc[4]));
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10024) {
+            if (!(gCamScrFlags & 2)) {
                 ret = 3;
                 v = 0;          /* matching quirk: keeps the branch a branch */
             }
-            D_0023AE64 += 1;
+            gCamScrPc += 1;
             break;
-        } else if (*D_0023AE64 == 0x10043) {
-            CamScrPersInterpStart(&D_249208, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10031) {
-            CamScrMoveInterpStart(&D_249078[0], 0, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10032) {
-            CamScrMoveInterpStart(&D_2490A0, 1, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10033) {
-            CamScrMoveInterpStart(&D_2490C8, 2, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10034) {
-            CamScrTurnInterpStart(&D_2490F0[0], 0, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 7;
-        } else if (*D_0023AE64 == 0x10035) {
-            CamScrTurnInterpStart(&D_249118, 1, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 7;
-        } else if (*D_0023AE64 == 0x10036) {
-            CamScrTurnInterpStart(&D_249140, 2, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 7;
-        } else if (*D_0023AE64 == 0x10037) {
-            CamScrZoomInterpStart(&D_249168, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10051) {
-            CamScrPosInterpStart(&D_249190[0], 0, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10052) {
-            CamScrPosInterpStart(&D_2491B8, 1, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10053) {
-            CamScrPosInterpStart(&D_2491E0, 2, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10054) {
-            CamScrLengthInterpStart(&D_249230, (CamScrInterpCmd *) D_0023AE64, camera);
-            D_0023AE64 += 6;
-        } else if (*D_0023AE64 == 0x10061) {
+        } else if (*gCamScrPc == 0x10043) {
+            CamScrPersInterpStart(&D_249208, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10031) {
+            CamScrMoveInterpStart(&D_249078[0], 0, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10032) {
+            CamScrMoveInterpStart(&D_2490A0, 1, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10033) {
+            CamScrMoveInterpStart(&D_2490C8, 2, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10034) {
+            CamScrTurnInterpStart(&D_2490F0[0], 0, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 7;
+        } else if (*gCamScrPc == 0x10035) {
+            CamScrTurnInterpStart(&D_249118, 1, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 7;
+        } else if (*gCamScrPc == 0x10036) {
+            CamScrTurnInterpStart(&D_249140, 2, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 7;
+        } else if (*gCamScrPc == 0x10037) {
+            CamScrZoomInterpStart(&D_249168, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10051) {
+            CamScrPosInterpStart(&D_249190[0], 0, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10052) {
+            CamScrPosInterpStart(&D_2491B8, 1, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10053) {
+            CamScrPosInterpStart(&D_2491E0, 2, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10054) {
+            CamScrLengthInterpStart(&D_249230, (CamScrInterpCmd *) gCamScrPc, camera);
+            gCamScrPc += 6;
+        } else if (*gCamScrPc == 0x10061) {
             SetPath(&D_249258);
-        } else if (*D_0023AE64 == 0x10062) {
+        } else if (*gCamScrPc == 0x10062) {
             SetPath(&D_249278);
-        } else if (*D_0023AE64 == 0x10046) {
-            if (D_0023AE64[1] == 0) {
+        } else if (*gCamScrPc == 0x10046) {
+            if (gCamScrPc[1] == 0) {
                 camera->flags &= ~2;
             } else {
                 camera->flags |= 2;
             }
-            D_0023AE64 += 2;
-        } else if (*D_0023AE64 == 0x10047) {
-            if (D_0023AE64[1] == 0) {
-                D_002397FE = 0;
+            gCamScrPc += 2;
+        } else if (*gCamScrPc == 0x10047) {
+            if (gCamScrPc[1] == 0) {
+                gCamTiltEnabled = 0;
             } else {
-                D_002397FE = 1;
+                gCamTiltEnabled = 1;
             }
-            D_0023AE64 += 2;
-        } else if (*D_0023AE64 == 0x10048) {
-            f32 height = CamScrArgFloat(D_0023AE64[1]);
+            gCamScrPc += 2;
+        } else if (*gCamScrPc == 0x10048) {
+            f32 height = CamScrArgFloat(gCamScrPc[1]);
             u8 *room = FldCamConfigGet();
 
             *(f32 *) (room + 0x10) = height;
             *(f32 *) (room + 0x14) = height;
-            D_0023AE64 += 2;
-        } else if (*D_0023AE64 == 0x10001) {
-            D_0023AE64 += 1;
+            gCamScrPc += 2;
+        } else if (*gCamScrPc == 0x10001) {
+            gCamScrPc += 1;
         } else {
             camera->flags = 0;
             ret = 4;
-            D_0023AD50 = 0;
+            gCamScrWait = 0;
             break;
         }
     }
 
-    if (D_0023AD50 > 0) {
-        D_0023AD50--;
+    if (gCamScrWait > 0) {
+        gCamScrWait--;
         if (D_249078[0].active) {
             camera->lookAt[0] = CamScrInterpStep(&D_249078[0]);
         }

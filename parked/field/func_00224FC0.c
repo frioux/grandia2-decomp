@@ -16,15 +16,15 @@ typedef struct  {
     s16 alpha;
     u16 flags;
 } S224FC0Flare;
-extern s16 D_0023B1F8;
-extern s16 D_0023B1FC;
+extern s16 gFldLensFlareMask;
+extern s16 gFldLensFlareLevel;
 extern f32 D_0023B200;
-extern f32 D_0023B204;
-extern f32 D_0023B208;
-extern f32 D_0023B20C;
-extern S224FC0Flare D_0023B218[8];
+extern f32 gFldLensFlareDefaultDistance;
+extern f32 gFldLensFlareDistance;
+extern f32 gFldLensFlareAngle;
+extern S224FC0Flare gFldLensFlareColors[8];
 
-void func_00224FC0(void) {
+void FldLensFlareDraw(void) {
     S224FC0Vertex quad[4];
     f32 sine;
     f32 cosine;
@@ -32,10 +32,10 @@ void func_00224FC0(void) {
     f32 fade;
     s32 i;
     S224FC0Flare *flare;
-    if (D_0023B1F8 != 0) {
-        sine = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(((-D_0023B20C) * 65536.0) / 360.0);
-        cosine = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(((-D_0023B20C) * 65536.0) / 360.0);
-        scale = (D_0023B208 / D_0023B204) * D_0023B200;
+    if (gFldLensFlareMask != 0) {
+        sine = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(((-gFldLensFlareAngle) * 65536.0) / 360.0);
+        cosine = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(((-gFldLensFlareAngle) * 65536.0) / 360.0);
+        scale = (gFldLensFlareDistance / gFldLensFlareDefaultDistance) * D_0023B200;
         quad[0].z = 4.0f;
         quad[0].s = 0.0f;
         quad[0].t = 0.0f;
@@ -49,14 +49,14 @@ void func_00224FC0(void) {
         quad[3].s = 1.0f;
         quad[3].t = 1.0f;
         ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 0xA);
-        fade = D_0023B1FC / 255.0f;
-        for (i = 0, flare = D_0023B218; i < 8; i++, flare++) {
+        fade = gFldLensFlareLevel / 255.0f;
+        for (i = 0, flare = gFldLensFlareColors; i < 8; i++, flare++) {
             f32 r;
             f32 x;
             f32 y;
             f32 h;
             s32 colour;
-            if ((D_0023B1F8 >> i) & 1) {
+            if ((gFldLensFlareMask >> i) & 1) {
                 if (flare->flags & 1) {
                     r = flare->distance / scale;
                 } else {

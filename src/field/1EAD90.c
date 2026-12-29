@@ -1,27 +1,6 @@
 #include "common.h"
+#include "field_occ.h"
 #include "slots.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccSwitch {
-    s16 target;
-    s16 mode;
-    s16 id;
-    s16 part;
-    s16 last;
-    u8 padA[2];
-    s16 interval;
-    s16 ramp;
-    s16 sound;
-    s16 cur;
-    s16 wait;
-} OccSwitch;
 
 typedef struct SwPart {
     u8 pad0[4];
@@ -109,13 +88,13 @@ s32 FogOff();
 SwFlare *FldBgFindById(s16);
 SwObj *ParticleGet(s32);
 SwObj *ParticleEmitterGet(s32);
-void func_00228980(s32, s32);
-SwItem *func_001F3BD0(s16);
+void ParticleEmitterPrewarm(s32, s32);
+SwItem *FldTreasureGet(s16);
 void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 void FldLensFlareSetMask(s16);
 
 void OccSwitchForward(OccEntry *o) {
-    OccSwitch *s = (OccSwitch *)((u8 *)(o) + 0x20);
+    OccSwitch *s = (OccSwitch *)o->params.raw;
     s32 i;
     SwModel *c;
     SwChr *m;
@@ -135,7 +114,7 @@ void OccSwitchForward(OccEntry *o) {
 
     switch (s->mode) {
     case 0:
-        switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccSwitch *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 c = FldObjGet(s->id);
@@ -285,7 +264,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case 14:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = func_001F3BD0(s->id + i);
+                SwItem *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
                     if (t->type == 3) {
                         t->flags = (s16)t->flags & ~3;
@@ -320,7 +299,7 @@ void OccSwitchForward(OccEntry *o) {
         }
         break;
     case 1:
-        switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccSwitch *)o->params.raw)->target) {
         case 0:
             if (o->flags & 0x100) {
                 SwModel *c = FldObjGet(s->id);
@@ -452,14 +431,14 @@ void OccSwitchForward(OccEntry *o) {
                 if (h != 0) {
                     h->flags |= 1;
                     if (((OccSwitch *)s)->sound > 0) {
-                        func_00228980(s->id, s->sound);
+                        ParticleEmitterPrewarm(s->id, s->sound);
                     }
                 }
             }
             break;
         case 14:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = func_001F3BD0(s->id + i);
+                SwItem *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
                     if (t->type == 3) {
                         t->flags |= 1;
@@ -646,7 +625,7 @@ void OccSwitchForward(OccEntry *o) {
             break;
         case 14:
             for (i = 0; i <= s->last; i++) {
-                SwItem *t = func_001F3BD0(s->id + i);
+                SwItem *t = FldTreasureGet(s->id + i);
                 if (t != 0) {
                     if (t->type == 3) {
                         t->flags ^= 1;

@@ -21,7 +21,7 @@ typedef struct {
     f32 unk34;
 } MenuWheel;
 
-extern MenuWheel D_00237938;
+extern MenuWheel gMenuWheel;
 extern const s8 gMenuWheelPages[]; /* by MenuWheel.choice */
 
 #endif

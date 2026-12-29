@@ -8,10 +8,10 @@ extern void syHwInit2();
 extern void syMallocInit(s32, s32, s32);
 extern void syRtcInit();
 extern void sySetImask(s32);
-extern s32 D_002B5830;
-extern s32 D_002C1850;
-extern s32 D_002CD870;
-extern s32 D_002CEEA8;
+extern s32 pdPeripheralWork;
+extern s32 pdPeripheralWork2;
+extern s32 sysCacheWorkRaw;
+extern s32 sysStackWorkRaw;
 extern s32 D_002E6E70;
 
 void sysSystemInit(s32 arg0, s32 arg1, s32 arg2) {
@@ -23,11 +23,11 @@ void sysSystemInit(s32 arg0, s32 arg1, s32 arg2) {
     syMallocInit(0x8C400020, ((D_002E6E70 & 0xE0000000) | 0x0CFF0000) + 0x73BFFFE0, 0x0CFF0000);
     njInitSystem(arg0, arg1, arg2);
     syHwInit2();
-    pdInitPeripheral(0, &D_002B5830, &D_002C1850);
+    pdInitPeripheral(0, &pdPeripheralWork, &pdPeripheralWork2);
     syRtcInit();
     sySetImask(0);
-    new_var = (((s32) (&D_002CD870)) & 0xFFFFFFE0) + 0x20;
-    new_var2 = ((s32) (&D_002CEEA8)) & 0xFFFFFFE0;
+    new_var = (((s32) (&sysCacheWorkRaw)) & 0xFFFFFFE0) + 0x20;
+    new_var2 = ((s32) (&sysStackWorkRaw)) & 0xFFFFFFE0;
     do {
     }
     while (gdFsInit(0x10, new_var, 0x800, new_var2 + 0x20) != 0);

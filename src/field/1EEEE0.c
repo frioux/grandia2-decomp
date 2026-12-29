@@ -1,24 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccChrMove {
-    s16 target;
-    s16 id;
-    f32 pos[3];
-    f32 speed;
-    s16 yaw;
-    s16 mode;
-    s16 time;
-    s16 area;
-    f32 vel[3];
-} OccChrMove;
+#include "field_occ.h"
 
 typedef struct OccModel {
     u8 pad0[8];
@@ -50,10 +31,10 @@ s32 EvtFlagSetByType(s16, s16, s32);
 void ChrObjSetFlagsOccOp(void *, s32, s32);
 void ChrObjSetMotionNumberOccOp(void *, s32);
 void FldObjMoveTo(void *, f32 *, s32, f32);
-void func_001F78D0(void *, f32 *, s32, f32);
+void FldObjMoveToDirect(void *, f32 *, s32, f32);
 
 void OccChrMoveForwardStart(OccEntry *o) {
-    OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
+    OccChrMove *a = (OccChrMove *)o->params.raw;
     s32 fl;
     s32 i;
     f32 f;
@@ -134,7 +115,7 @@ void OccChrMoveForwardStart(OccEntry *o) {
             if (a->mode != 0) {
                 return;
             }
-            func_001F78D0(c, a->pos, fl, a->speed);
+            FldObjMoveToDirect(c, a->pos, fl, a->speed);
             NO_TAIL_CALL();
             return;
         }
@@ -155,7 +136,7 @@ void OccChrMoveForwardStart(OccEntry *o) {
             OccFoe *q = PartyMemberGet(i);
             if (q != 0) {
                 if (a->speed > 0.0f) {
-                    func_001F78D0(q, lead->model->pos, fl, a->speed);
+                    FldObjMoveToDirect(q, lead->model->pos, fl, a->speed);
                 } else {
                     OccModel *from = lead->model;
                     OccModel *to = q->model;

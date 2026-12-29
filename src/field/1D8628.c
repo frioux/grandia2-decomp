@@ -38,7 +38,7 @@ typedef struct {
 } Act001D8628;
 
 extern Chr001D8628 *PartyMemberGet(s32 index);
-extern void func_001DA4A8(f32 dist, f32 pitch, f32 yaw, f32 *out);
+extern void FieldPolarOffset(f32 dist, f32 pitch, f32 yaw, f32 *out);
 extern s32 ChrTenantMoveToward(Act001D8628 *o, f32 *pos, s32 arg2, s32 arg3);
 
 
@@ -96,7 +96,7 @@ s32 ChrTenantOpHopToLeader(void *arg0, Act001D8628 *o, s32 range, s32 arg3) {
     } else {
         o->flags |= 0x400;
     }
-    func_001DA4A8(dist, 90.0f, o->angle, v);
+    FieldPolarOffset(dist, 90.0f, o->angle, v);
     o->pos[0] = o->model->pos[0] + v[0] * dist;
     o->pos[1] = 0;
     o->pos[2] = o->model->pos[2] + v[2] * dist;

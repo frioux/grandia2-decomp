@@ -1,10 +1,10 @@
-/* Parked: score 1165. */
+/* Parked: score 650. The constants of the opcode tests are hoisted here. */
 #include "common.h"
 
-void func_00117D18(u16 *cmd, s16 du, s16 dv) {
+void ModelPlistScrollUv(u16 *cmd, s16 du, s16 dv) {
     u16 word;
     s32 op;
-    u16 *p;
+    s16 *p;
     s16 count;
     s32 strips;
     s32 flags;
@@ -26,8 +26,8 @@ void func_00117D18(u16 *cmd, s16 du, s16 dv) {
                     dv <<= 2;
                 case 0x41:
                     *cmd = word | 0x8000;
-                    p = cmd + 3;
-                    flags = ((s16) (cmd[2] & 0xC000)) >> 14;
+                    p = (s16 *)cmd + 3;
+                    flags = (((s16 *)cmd)[2] & 0xC000) >> 14;
                     count = p[2];
                     if (count > 0x1000) {
                     du -= 0x1000;
@@ -50,28 +50,22 @@ void func_00117D18(u16 *cmd, s16 du, s16 dv) {
                     }
                     p += 2;
                     count -= 2;
-                    p[0] += du;
-                    do {
-                    }
-                    while (0);
-                    p[1] += dv;
-                    p += 3;
-                    p[0] += du;
-                    do {
-                        p[1] += dv;
-                    }
-                    while (0);
+                    *p += du;
+                    p++;
+                    *p += dv;
                     p += 2;
+                    *p += du;
+                    p++;
+                    *p += dv;
+                    p++;
                     while (count > 0) {
-                        p += 1;
+                        p++;
                         count--;
-                        p[0] += du;
-                        do {
-                        }
-                        while (0);
-                        p[1] += dv;
-                        p += 2;
-                        p += flags * 1;
+                        *p += du;
+                        p++;
+                        *p += dv;
+                        p++;
+                        p += flags;
                     }
                 }
                     break;

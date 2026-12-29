@@ -17,11 +17,11 @@ void func_019FCCB8(s32 a0) {
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
-            *(s32 *)v4 = func_0010F748(((u8 *)&v8));
+            *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&v8));
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 3);
-            M(s32, v4, 0x8) = func_0010F748(((u8 *)&v8));
+            M(s32, v4, 0x8) = BtlChunkUnpackAlloc(((u8 *)&v8));
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 4);
-            M(s32, v4, 0xc) = func_0010F748(((u8 *)&v8));
+            M(s32, v4, 0xc) = BtlChunkUnpackAlloc(((u8 *)&v8));
             M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
             M(s32, v4, 0x28)++;
         }

@@ -10,7 +10,7 @@ typedef struct {
 extern s32 _sceCdSCmdSema;
 extern s32 _sceCdSCmdRecvBuf[];
 extern sceSifClientData _sceCdSCmdClient;
-extern s32 D_01147A30;
+extern s32 _sceCdMmodeArg;
 s32 _sceCdCheckSCmd(s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void sceSifWriteBackDCache(void *, s32);
@@ -23,7 +23,7 @@ s32 sceCdMmode(s32 arg0) {
     if (_sceCdCheckSCmd(0x22) == 0) {
         return 0;
     }
-    p = &D_01147A30;
+    p = &_sceCdMmodeArg;
     *p = arg0;
     sceSifWriteBackDCache(p, 4);
     if (sceSifCallRpc(&_sceCdSCmdClient, 0x22, 0, p, 4, _sceCdSCmdRecvBuf, 4, NULL, NULL) < 0) {

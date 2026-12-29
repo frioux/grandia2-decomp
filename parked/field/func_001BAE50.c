@@ -49,14 +49,14 @@ typedef struct {
     NJS_TEXANIM anim[2];
 } Bars;
 
-extern Item *mapModelTable;
-extern SpellTree *D_0023A374;
-extern Spell *D_0023A37C;
-extern NJS_TEXANIM D_00237A60[];
+extern Item *gItemTable;
+extern SpellTree *gSkillBookTable;
+extern Spell *gSkillTable;
+extern NJS_TEXANIM gMenuItemNameAnim[];
 extern Bars D_00240E58;
 extern NJS_TEXANIM D_00241FA8[];
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_002414A8[];
+extern NJS_TEXANIM gMenuSmallLabelAnim[];
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
@@ -70,26 +70,26 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
     Number number;
     Item *items;
     Item *item = &items[id];
-    SpellTree *tree = D_0023A374;
-    Spell *spell = D_0023A37C;
+    SpellTree *tree = gSkillBookTable;
+    Spell *spell = gSkillTable;
     Bars bars;
     s32 total;
     s32 i;
-    items = mapModelTable;
+    items = gItemTable;
     number.color = 0;
     number.padding = 1;
     number.wide = 1;
-    tree = D_0023A374;
+    tree = gSkillBookTable;
     number.suffix = 0;
-    spell = D_0023A37C;
+    spell = gSkillTable;
     number.pri = -16.0f;
     if (item->tree != (-1)) {
-        tree = &D_0023A374[(((u8 *) items) + item->tree)[0x1A]];
+        tree = &gSkillBookTable[(((u8 *) items) + item->tree)[0x1A]];
         total = 0;
         for (i = 0; i < 18; i++) {
             total += tree->step[i].rank;
         }
-        D_00237A60[1].texid = place->name;
+        gMenuItemNameAnim[1].texid = place->name;
         do {
         }
         while (0);
@@ -99,7 +99,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
         while (0);
         spell += tree->step[level].spell;
         sprite.p.y = place->y;
-        sprite.tanim = D_00237A60;
+        sprite.tanim = gMenuItemNameAnim;
         sprite.sx = 1.0f;
         sprite.sy = 1.0f;
         sprite.p.z = 0.0f;
@@ -128,7 +128,7 @@ void func_001BAE50(SpellPlace *place, s32 id, s32 level, s32 member) {
             sprite.p.x = place->x;
             sprite.p.y = place->y;
             DrawSprite2D(&sprite, spell->icon, -16.0f, 0x22);
-            sprite.tanim = D_002414A8;
+            sprite.tanim = gMenuSmallLabelAnim;
             if (tree->step[level].rank != 0) {
                 sprite.p.x = place->x + 24.0f;
                 sprite.p.y = place->y + 24.0f;

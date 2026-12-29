@@ -27,9 +27,9 @@ s32 func_012315D0(s32 a0, s32 a1) {
         M(f32, a1, 0x31c) = (M(f32, a1, 0x31c) + M(f32, a1, 0x328));
         M(f32, a1, 0x320) = (M(f32, a1, 0x320) + M(f32, a1, 0x32c));
     }
-    func_00121A68(M(s32, a1, 0x330), M(f32, a1, 0x318), M(f32, a1, 0x31c), M(f32, a1, 0x320));
-    func_00121B68(M(s32, a1, 0x330), 128.0f, ((M(f32, a1, 0x334) * 128.0f) + 3.2e+02f));
-    func_00121AB0(M(s32, a1, 0x330), M(f32, a1, 0x334));
+    EnvLightSetPosition(M(s32, a1, 0x330), M(f32, a1, 0x318), M(f32, a1, 0x31c), M(f32, a1, 0x320));
+    EnvLightSetRange(M(s32, a1, 0x330), 128.0f, ((M(f32, a1, 0x334) * 128.0f) + 3.2e+02f));
+    EnvLightSetIntensity(M(s32, a1, 0x330), M(f32, a1, 0x334));
     v14 = 0;
     v18 = 0;
     vC = (a1 + 0x33c);
@@ -61,8 +61,8 @@ s32 func_012315D0(s32 a0, s32 a1) {
                     if (v14 < 2) {
                         *(Block12 *)((u8 *)v20) = *(Block12 *)UnitPartPosition(*(s32 *)v8, 1);
                         v30 = ((s32)((((f32)syRand()) / 32768.0f) * 65536.0f));
-                        v38 = func_00118738(*(s32 *)v8);
-                        v3C = func_00118688(*(s32 *)v8);
+                        v38 = BtlUnitBottom(*(s32 *)v8);
+                        v3C = BtlUnitTop(*(s32 *)v8);
                         v34 = (M(f32, v8, 0x70) * (((f32)syRand()) / 32768.0f));
                         M(f32, vC, 0x8) = (v20[0] + (njCos(v30) * v34));
                         M(f32, vC, 0xc) = ((((v3C - v38) * (((f32)syRand()) / 32768.0f)) + v38) + 32.0f);

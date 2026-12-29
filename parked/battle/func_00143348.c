@@ -1,4 +1,4 @@
-/* Parked: score 1385 (permuter). 4 bytes short; the store order of the two boxes and the float zeros differ. */
+/* Parked: score 1315 (permuter). 4 bytes short; the store order of the two boxes and the float zeros differ. */
 #include "common.h"
 
 typedef struct  {
@@ -13,7 +13,7 @@ typedef struct  {
     f32 height;
     f32 x;
     f32 y;
-    s32 unk10;
+    f32 unk10;
     f32 unk14;
     s32 unk18;
     u32 colors[4];
@@ -39,16 +39,16 @@ typedef struct  {
 } Flags;
 extern Flags btlOptions;
 extern Unit btlUnits[];
-extern Menu *D_00170420;
-extern void *func_0010F410(s32);
+extern Menu *menuTactics;
+extern void *BattleAlloc(s32);
 
-void func_00143348(void) {
+void MenuTacticsOpen(void) {
     Menu *menu;
     Box *box;
     s32 count;
     s32 i;
-    D_00170420 = func_0010F410(0xA4);
-    menu = D_00170420;
+    menuTactics = BattleAlloc(0xA4);
+    menu = menuTactics;
     menu->unk8 = 0xFF;
     menu->unk14 = 1;
     menu->state = 0;

@@ -87,7 +87,7 @@ void BtlStartCamForestall(CameraView *view, CameraShot *shot) {
     }
 }
 
-void func_00147998(CameraView *view, CameraShot *shot) {
+void BtlSpecialIntroCamLookUp(CameraView *view, CameraShot *shot) {
     switch (shot->state) {
     case 0: {
         Vec3f *at;

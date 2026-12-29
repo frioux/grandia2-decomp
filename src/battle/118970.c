@@ -6,13 +6,13 @@ typedef struct {
     s32 unk2C;
 } Unk118970;
 
-extern s32 D_0016CC90;
-extern void func_001189D8(s32);
+extern s32 modelNodeNumber;
+extern void DrawModelTreeMulti(s32);
 
-void func_00118970(Unk118970 *p) {
-    D_0016CC90 = 0;
+void ModelMultiDrawHooked(Unk118970 *p) {
+    modelNodeNumber = 0;
     njPushMatrixEx();
     (*(s32 (**)(s32, Unk118970 *, s32))njCnkMotionTransformXYZSlot)(0, p, 0);
-    func_001189D8(p->unk2C);
+    DrawModelTreeMulti(p->unk2C);
     (*(s32 (**)(void))njPopMatrixExSlot)();
 }

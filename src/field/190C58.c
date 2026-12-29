@@ -64,33 +64,33 @@ typedef struct {
     IconPos *at;
 } Icon;
 
-extern s32 D_00236CA8;
-extern s32 D_00236CB0;
-extern s32 D_00236CB4;
-extern Icon *func_001F3BD0(s16);
+extern s32 gDebugIconCursor;
+extern s32 gDebugIconCursorLine;
+extern s32 gDebugIconIndex;
+extern Icon *FldTreasureGet(s16);
 
 void DebugIconPage(void) {
     Icon *icon;
 
     if (gFieldPad->held & 0x200) {
-        D_00236CA8 = 0;
-        D_00236CB0 = 0;
+        gDebugIconCursor = 0;
+        gDebugIconCursorLine = 0;
         if (gFieldPad->pressed & 0x40) {
-            D_00236CB4 -= 1;
+            gDebugIconIndex -= 1;
         }
         if (gFieldPad->pressed & 0x80) {
-            D_00236CB4 += 1;
+            gDebugIconIndex += 1;
         }
-        if (D_00236CB4 < 0) {
-            D_00236CB4 = 0;
+        if (gDebugIconIndex < 0) {
+            gDebugIconIndex = 0;
         }
     }
     njPrint(0xA0002, STR_0023FB00);
-    njPrintC((D_00236CB0 + 5) | 0x10000, STR_0023FB08);
-    njPrint(0xA0003, STR_0023FB10, D_00236CB4);
-    icon = func_001F3BD0(D_00236CB4);
+    njPrintC((gDebugIconCursorLine + 5) | 0x10000, STR_0023FB08);
+    njPrint(0xA0003, STR_0023FB10, gDebugIconIndex);
+    icon = FldTreasureGet(gDebugIconIndex);
     if (icon == 0) {
-        D_00236CB4 -= 1;
+        gDebugIconIndex -= 1;
     } else {
         f32 x, y, z;
 

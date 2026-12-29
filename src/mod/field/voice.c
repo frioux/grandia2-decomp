@@ -17,7 +17,7 @@ extern u32 gFieldMap;    /* the map in play */
 
 extern u32 gFieldMapRequest;    /* the map being loaded */
 extern u8 *gMsgCursor;    /* the byte of page text being read */
-extern u8 *D_00236E34;    /* the map's message data */
+extern u8 *gMsgMapData;    /* the map's message data */
 #ifdef MOD_VOICE_TEST
 extern u8 *gScriptVars;    /* the game flags */
 #endif
@@ -43,7 +43,7 @@ extern struct {
     s32 count;
     u8 *encounters;
 } *chrTenants;
-extern void func_001FB0E8(u8 *encounter); /* starts a battle */
+extern void FieldBattleStart(u8 *encounter); /* starts a battle */
 extern void MsgPlayChannelSound(u8 channel, s16 sound, u8 volume);
 extern s32 MsgRequest(u16 id, u8 flag);
 extern s32 MsgRunScript(u8 *script, u8 box);
@@ -58,7 +58,7 @@ static s32 fromMap(void) {
 
 /* hook: MsgLayout = modMsgLayout */
 void modMsgLayout(void) {
-    u32 offset = gMsgCursor - D_00236E34;
+    u32 offset = gMsgCursor - gMsgMapData;
     s32 map = gFieldMap;
 
 #ifdef MOD_VOICE_TEST
@@ -106,11 +106,11 @@ void modMsgTick(void) {
     if (voiceRequest != 0 && MsgRequest(voiceRequest, 0) == 0) {
         voiceRequest = 0;
     }
-    if (voiceScript != 0 && MsgRunScript(D_00236E34 + voiceScript, 0) == 0) {
+    if (voiceScript != 0 && MsgRunScript(gMsgMapData + voiceScript, 0) == 0) {
         voiceScript = 0;
     }
     if (voiceBattle != 0 && chrTenants->count > 0) {
-        func_001FB0E8(chrTenants->encounters);
+        FieldBattleStart(chrTenants->encounters);
         voiceBattle = 0;
     }
     if (voiceGame != 0) {

@@ -3,9 +3,9 @@
 #include "slots.h"
 #pragma oldas
 
-extern s32 D_0023AF58;
-extern s32 D_0023AF54;
-extern s8 D_0023AF4C;
+extern s32 gModelMotionType;
+extern s32 gModelMotionData;
+extern s8 gModelMotionElements;
 extern s32 ModelNodeApplyTransform(FieldNode *, s32, s32);
 
 s32 FieldNodeGetMotionMatrix(FieldNode *node, FieldNode *target, void *arg) {
@@ -30,9 +30,9 @@ retry:
                 MtxScaleV(node->scale);
             }
         } else {
-            ModelNodeApplyTransform(node, D_0023AF58, D_0023AF54);
+            ModelNodeApplyTransform(node, gModelMotionType, gModelMotionData);
             njCnkNextMotionNode();
-            D_0023AF54 += D_0023AF4C * 8;
+            gModelMotionData += gModelMotionElements * 8;
         }
         if (node == target) {
             ((void (*)(void *)) *(s32 *) njGetMatrixSlot)(arg);

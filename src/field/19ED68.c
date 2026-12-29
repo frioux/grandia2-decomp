@@ -3,7 +3,7 @@
 #include "field_text.h"
 #include "slots.h"
 
-extern s32 D_002467EC;
+extern s32 gTextMapUseSide;
 void TextMapSet(s32, s32, s32, s32);
 
 void TextBoxClear(TextRect *r) {
@@ -21,13 +21,13 @@ void TextBoxClear(TextRect *r) {
     r->height = 0x80;
     r->x = 0;
     r->y = 0;
-    D_002467EC = 1;
+    gTextMapUseSide = 1;
     for (i = 0; i < h; i++) {
         for (j = 0; j < 0x20; j++) {
             TextMapSet(j, i, 0x20, 6);
         }
     }
-    D_002467EC = 0;
+    gTextMapUseSide = 0;
     TextUploadRect(r);
 }
 
@@ -42,9 +42,9 @@ typedef struct {
 } Transfer;
 
 extern s32 gTextWork;
-extern s32 D_00236E7C;
-extern s32 D_00236E80;
-extern u16 D_00237292;
+extern s32 gTextSideBitmap;
+extern s32 gTextLineBitmap;
+extern u16 gTextFlags;
 
 s32 EvtScnrFlagGet(s32 flag);
 
@@ -76,12 +76,12 @@ void TextUploadRect(TextRect *rect) {
     t.dstY = rect->y;
     t.bufWidth = rect->stride;
     njSetTextureFn(rect->texture);
-    if (D_00237292 & 2) {
-        texLoadPart(rect->page, D_00236E80, 0x40000000, &t);
+    if (gTextFlags & 2) {
+        texLoadPart(rect->page, gTextLineBitmap, 0x40000000, &t);
     } else {
         texLoadPart(rect->page, gTextWork, 0x40000000, &t);
     }
-    if (gMsgWindow.state != WIN_CLOSED && !(D_00237292 & 2)) {
+    if (gMsgWindow.state != WIN_CLOSED && !(gTextFlags & 2)) {
         t.width = 32;
         t.height = 72;
         t.srcX = 0;
@@ -90,9 +90,9 @@ void TextUploadRect(TextRect *rect) {
         t.dstY = 0;
         t.bufWidth = 32;
         if (EvtScnrFlagGet(0x8DF)) {
-            texLoadPart(rect->page + 2, D_00236E7C, 0x40000000, &t);
+            texLoadPart(rect->page + 2, gTextSideBitmap, 0x40000000, &t);
         } else {
-            texLoadPart(rect->page + 6, D_00236E7C, 0x40000000, &t);
+            texLoadPart(rect->page + 6, gTextSideBitmap, 0x40000000, &t);
         }
     }
 }

@@ -14,7 +14,7 @@ void MsgPortraitsInit(void) {
     }
 }
 
-extern u8 *D_0023A398;
+extern u8 *gMsgFaceData;
 extern u8 msgFaceTexList[];
 
 typedef struct {
@@ -23,11 +23,11 @@ typedef struct {
 
 extern Words28 D_0023FBC8;
 
-/* Loads picture `index` of the chunked block at D_0023A398 (chunk: tag, size,
+/* Loads picture `index` of the chunked block at gMsgFaceData (chunk: tag, size,
  * data) after its first chunk. */
 void MsgPortraitUpload(s32 arg0, s32 index) {
     Words28 unused = D_0023FBC8;
-    u8 *chunk = D_0023A398;
+    u8 *chunk = gMsgFaceData;
     s32 i;
 
     chunk += 4;

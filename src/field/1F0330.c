@@ -18,7 +18,7 @@ typedef struct OccUv {
 } OccUv;
 
 void *FldObjGet(s16);
-UvPart *func_0021C850(void *, s32);
+UvPart *ChrModelGetPartByIndex(void *, s32);
 UvPart *ChrModelFindPart(void *, s32);
 void ChrObjSetFlags2OccOp(UvPart *, s32, s32);
 
@@ -33,7 +33,7 @@ void OccUvScrollForward(u8 *arg0) {
         return;
     }
     if (a->part == 0 && a->last == 0) {
-        o = func_0021C850(m, 0);
+        o = ChrModelGetPartByIndex(m, 0);
         for (i = 0; o != 0;) {
             if (a->u != 0.0f || a->v != 0.0f) {
                 ChrObjSetFlags2OccOp(o, 0x82, 1);
@@ -48,7 +48,7 @@ void OccUvScrollForward(u8 *arg0) {
                 }
             }
             i++;
-            o = func_0021C850(m, i);
+            o = ChrModelGetPartByIndex(m, i);
         }
     } else {
         for (i = a->part; i <= a->last; i++) {

@@ -2,12 +2,12 @@
 #include "field_msg.h"
 
 extern u8 *gMsgCursor; /* command or character being read */
-extern u8 D_00236E08[];
+extern u8 gMsgBoxSetupKind[];
 extern u8 gMsgBoxKind;  /* kind of the open box */
 extern u8 gMsgFastForward;  /* fast-forwarding */
 extern u8 gMsgSoundWait;  /* waiting for a sound to load */
-extern u8 D_00236E9A;  /* state of the advance-by-itself count */
-extern u16 D_00236E9C; /* frames before a full page advances by itself */
+extern u8 gMsgAutoAdvanceState;  /* state of the advance-by-itself count */
+extern u16 gMsgAutoAdvanceTimer; /* frames before a full page advances by itself */
 extern s16 gMsgAutoCloseTimer; /* frames before the message closes itself */
 extern FieldPad *gFieldPad;
 
@@ -29,7 +29,7 @@ void MsgUpdate(void) {
     if (gWin.state == WIN_CLOSED) {
         return;
     }
-    if (D_00236E9A != 2 && !gMsgFastForward && !gMsgSoundWait && !(gWin.flags & WIN_EVENT_PAGE)
+    if (gMsgAutoAdvanceState != 2 && !gMsgFastForward && !gMsgSoundWait && !(gWin.flags & WIN_EVENT_PAGE)
         && !EvtScnrFlagGet(0x8F2) && !EvtScnrFlagGet(0x8F5) && !(gWin.flags & WIN_PAGE_DONE)
         && !(gWin.flags & WIN_CHOICE) && !(gWin.flags & WIN_EVENT) && (gFieldPad->pressed & PAD_B)) {
         gFieldPad->pressed &= 0xFFFFFFFD;
@@ -38,13 +38,13 @@ void MsgUpdate(void) {
         gMsgFastForward |= 1;
         return;
     }
-    if (D_00236E9A == 1 && (gWin.flags & WIN_PAGE_DONE)) {
-        if (D_00236E9C != 0) {
+    if (gMsgAutoAdvanceState == 1 && (gWin.flags & WIN_PAGE_DONE)) {
+        if (gMsgAutoAdvanceTimer != 0) {
             gWin.flags = (gWin.flags & ~WIN_PAGE_DONE) | WIN_TIMER;
-            D_00236E9A = 2;
-            gWin.timer = D_00236E9C + 1;
+            gMsgAutoAdvanceState = 2;
+            gWin.timer = gMsgAutoAdvanceTimer + 1;
         } else {
-            D_00236E9A = 0;
+            gMsgAutoAdvanceState = 0;
             if (gMsgBoxKind == 2) {
                 MsgArrowShow(1, 0);
             } else {
@@ -62,14 +62,14 @@ void MsgUpdate(void) {
         } else if (gWin.timer != 0) {
             gWin.timer -= 1.0;
         }
-        if (D_00236E9A == 1 && D_00236E9C != 0) {
-            D_00236E9C--;
+        if (gMsgAutoAdvanceState == 1 && gMsgAutoAdvanceTimer != 0) {
+            gMsgAutoAdvanceTimer--;
         }
         if (gWin.timer == 0) {
             gWin.flags = (gWin.flags & ~WIN_TIMER) | WIN_LAYOUT;
-            if (D_00236E9A == 2) {
+            if (gMsgAutoAdvanceState == 2) {
                 gWin.flags |= WIN_PAGE_DONE;
-                D_00236E9A = 0;
+                gMsgAutoAdvanceState = 0;
                 if (gMsgBoxKind == 2) {
                     MsgArrowShow(1, 0);
                 } else {
@@ -137,7 +137,7 @@ void MsgUpdate(void) {
                         if (gWin.flags & WIN_WIDE_PAGE) {
                             gWin.flags &= ~WIN_WIDE_PAGE;
                         }
-                        MsgBoxSetup(gMsgBoxKind - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
+                        MsgBoxSetup(gMsgBoxKind - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, gMsgBoxSetupKind);
                         gWin.rect[0] = rect[0];
                         gWin.rect[1] = rect[1];
                         gWin.x = 0;
@@ -172,7 +172,7 @@ void MsgUpdate(void) {
                 if (gWin.flags & WIN_WIDE_PAGE) {
                     gWin.flags &= ~WIN_WIDE_PAGE;
                     MsgBoxClose(gMsgBoxKind);
-                    MsgBoxSetup(gMsgBoxKind - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, D_00236E08);
+                    MsgBoxSetup(gMsgBoxKind - 1, &rect[0], &rect[1], &rect[2], &rect[3], 3, 0, gMsgBoxSetupKind);
                 }
                 gWin.flags = (gWin.flags & ~(WIN_AUTO | WIN_PAGE_DONE)) | WIN_LAYOUT;
                 if (!(gWin.flags & WIN_EVENT_PAGE) && !(gWin.flags & 0x8000)) {

@@ -11,19 +11,19 @@ extern s32 _sceCdDebug;
 extern volatile s32 _sceCdNCmdSema;
 extern volatile s32 _sceCdSCmdSema;
 extern volatile s32 _sceCdCbSema;
-extern volatile s32 D_003F9F60;
+extern volatile s32 _sceCdInitRunning;
 extern s32 _sceCdInitBusy;
-extern s32 D_003F9F68;
+extern s32 _sceCdSearchFileBind;
 extern s32 _sceCdNCmdBind;
 extern s32 D_003F9F70;
 extern s32 _sceCdSCmdBind;
-extern s32 D_003F9F78;
-extern s32 D_003F9F7C;
+extern s32 _sceCdDiskReadyBind;
+extern s32 _sceCdSifCmdBind;
 extern s32 _sceCdInitBind;
 extern s32 _sceCdInitCount;
 extern s32 _sceCdThreadId;
 extern s32 _sceCdSCmdRecvBuf[];
-extern sceSifClientData D_01147948;
+extern sceSifClientData _sceCdInitClient;
 extern s32 _sceCdInitSendBuf;
 void _sceCdSemaInit(void);
 void _sceCdSemaExit(void);
@@ -51,18 +51,18 @@ s32 sceCdInit(s32 arg0) {
     }
     sceSifInitRpc(0);
     _sceCdThreadId = GetThreadId();
-    D_003F9F60 = 1;
-    D_003F9F68 = -1;
+    _sceCdInitRunning = 1;
+    _sceCdSearchFileBind = -1;
     _sceCdNCmdBind = -1;
     D_003F9F70 = -1;
     _sceCdSCmdBind = -1;
-    D_003F9F78 = -1;
-    D_003F9F7C = -1;
+    _sceCdDiskReadyBind = -1;
+    _sceCdSifCmdBind = -1;
     _sceCdInitBind = -1;
     _sceCdInitBusy = -1;
     _sceCdInitCount++;
     while (1) {
-        ret = sceSifBindRpc(&D_01147948, 0x80000592, 0);
+        ret = sceSifBindRpc(&_sceCdInitClient, 0x80000592, 0);
         if (ret < 0) {
             if (_sceCdDebug > 0) {
                 printf(_sceCdInitBindErrFmt, ret, _sceCdInitCount);
@@ -71,11 +71,11 @@ s32 sceCdInit(s32 arg0) {
             do {
                 i--;
             } while (i != -1);
-        } else if (D_01147948.serve != 0) {
+        } else if (_sceCdInitClient.serve != 0) {
             _sceCdInitSendBuf = arg0;
             _sceCdInitBind = 0;
             sceSifWriteBackDCache(&_sceCdInitSendBuf, 4);
-            ret = sceSifCallRpc(&D_01147948, 0, 0, &_sceCdInitSendBuf, 4, _sceCdSCmdRecvBuf, 0x10, 0, 0);
+            ret = sceSifCallRpc(&_sceCdInitClient, 0, 0, &_sceCdInitSendBuf, 4, _sceCdSCmdRecvBuf, 0x10, 0, 0);
             break;
         } else {
             i = 0x100000;
@@ -85,7 +85,7 @@ s32 sceCdInit(s32 arg0) {
         }
     }
     if (ret < 0) {
-        D_003F9F60 = 0;
+        _sceCdInitRunning = 0;
         return 0;
     }
     r1 = *(s32 *)UNCACHED(&_sceCdSCmdRecvBuf[1]);
@@ -99,7 +99,7 @@ s32 sceCdInit(s32 arg0) {
             result = 2;
         }
     }
-    D_003F9F60 = 0;
+    _sceCdInitRunning = 0;
     switch (arg0) {
     case 0:
     case 1:

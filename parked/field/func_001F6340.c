@@ -43,12 +43,12 @@ typedef struct Item {
     u8 *model;
 } Item;
 
-extern s32 D_002397F4;
+extern s32 gFieldInputLock;
 
 Chr *PartyMemberGet(s32);
 s32 EvtAreaGetCount(void);
 Area *EvtAreaGet(s32);
-Item *func_001F3BD0(s16);
+Item *FldTreasureGet(s16);
 void VecSubDirMoveCmd(Vec4 *, f32 *, u8 *);
 Model *FldObjGet(s32);
 f32 VuVecDot(Vec4 *, Vec4 *);
@@ -60,11 +60,11 @@ void func_001F6340(void) {
     Model *leader = PartyMemberGet(0)->model;
     f32 radius = leader->radius;
     f32 *pos = leader->pos;
-    s32 off = D_002397F4 & 1;
+    s32 off = gFieldInputLock & 1;
     s32 i;
     Item *item;
 
-    for (i = 0; (item = func_001F3BD0(i)) != 0; i++) {
+    for (i = 0; (item = FldTreasureGet(i)) != 0; i++) {
         Vec4 d;
         f32 dist, range;
 
@@ -84,7 +84,7 @@ void func_001F6340(void) {
         dist = sqrtf(VuVecDot(&d, &d));
         if (dist < range) {
             if (!(item->state & 2)) {
-                if (!(D_002397F4 & 1)) {
+                if (!(gFieldInputLock & 1)) {
                     SndPlayAt(SndAlloc(8), 8, item->model + 8);
                     item->time = 0;
                 }

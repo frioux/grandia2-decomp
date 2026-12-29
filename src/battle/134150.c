@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00134150(void *arg0, s32 arg1) {
+void IpPanelStatusIconSetActive(void *arg0, s32 arg1) {
     s32 temp_v0;
     temp_v0 = *((s32 *) (((u8 *) arg0) + 0));
     if (arg1 != 0) {

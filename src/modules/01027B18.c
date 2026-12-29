@@ -16,16 +16,16 @@ void func_01027B18(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a1 == 45) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 90) {
-        func_00256BB0(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
+        movSetVisible(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
         CameraStart(4, 0, v10, 0);
-        func_0010D370(v10, 1, 1.0f);
+        BtlUnitsSetSpeed(v10, 1, 1.0f);
         M(s32, v10, 0x54)++;
     } else if (a1 == 143) {
         movSetBlendMode(a0, 1);
         CameraStart(7, 0, 0, 0);
     } else if (a1 == 190) {
-        PanelSetValue(4, 16, 1);
-        func_001332E0(1);
+        IpPanelSetMode(4, 16, 1);
+        IpGaugeSetShown(1);
     }
     switch (a1) {
     case 2:

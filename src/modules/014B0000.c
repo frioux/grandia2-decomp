@@ -3,21 +3,21 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_014B0488();
+extern s32 FxMod14BUpdate();
 extern s32 func_014B0E90(s32, s32);
 
-s32 func_014B0000(s32 a0) {
+s32 FxMod14BEntry(s32 a0) {
     s32 v4;
     s32 v8;
-    M(s32, a0, 0x14) = func_0010F410(0x1a0c);
+    M(s32, a0, 0x14) = BattleAlloc(0x1a0c);
     v4 = M(s32, a0, 0x14);
     *(s32 *)v4 = 0;
     M(s32, v4, 0x4) = 0;
     M(s32, v4, 0x8) = 0;
     M(s32, v4, 0xc) = 0;
     M(s32, v4, 0x10) = 0;
-    func_0010C048((v4 + 20), 3, 0);
-    func_0010C048((v4 + 32), 2, 0);
+    UtilFillWords((v4 + 20), 3, 0);
+    UtilFillWords((v4 + 32), 2, 0);
     M(s32, v4, 0x1a08) = 0;
     v8 = 0;
     while (((u32)v8 < 12)) {
@@ -27,5 +27,5 @@ s32 func_014B0000(s32 a0) {
         }
         v8 = (v8 + 1);
     }
-    return func_014B0488;
+    return FxMod14BUpdate;
 }

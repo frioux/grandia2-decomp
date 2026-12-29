@@ -1,4 +1,4 @@
-/* Parked: score 1594. The glow, particles and flare of a skill; the first block loads the meshes in another order. */
+/* Parked: score 1534. The glow, particles and flare of a skill; the first block loads the meshes in another order. */
 #include "common.h"
 
 typedef struct  {
@@ -50,14 +50,14 @@ typedef struct  {
 typedef struct  {
     u8 unk0[0x20];
 } Sprite;
-extern u8 D_00161AC0[];
+extern u8 btlFxTexList[];
 extern Sprite D_0016C1A0;
 extern Camera btlCameraShot;
-extern void func_001191E8(Glyph *, Sprite *, f32, f32, f32, f32);
-extern void func_00121A68(s32, f32, f32, f32);
-extern void func_00121AB0(s32, f32);
+extern void BtlSpriteDraw3d(Glyph *, Sprite *, f32, f32, f32, f32);
+extern void EnvLightSetPosition(s32, f32, f32, f32);
+extern void EnvLightSetIntensity(s32, f32);
 
-void func_0015ED00(Effect *effect, Actor *target) {
+void MagicCircleDraw(Effect *effect, Actor *target) {
     Vec *point = effect->points;
     Color color;
     Glyph glyph;
@@ -70,10 +70,10 @@ void func_0015ED00(Effect *effect, Actor *target) {
     ((void (*)(void *)) (*((s32 *) 0x100A14)))(*((void **) 0x17096C));
     a = *((Mesh **) 0x170970);
     b = *((Mesh **) 0x170968);
-    a->x = (b->x = target->position.x);
+    b->x = a->x = target->position.x;
     a->y = (b->y = 0.02f);
     b->texture = effect->texture;
-    a->z = (b->z = target->position.z);
+    b->z = a->z = target->position.z;
     ((void (*)(Mesh *, f32, f32, f32)) (*((s32 *) 0x1004DC)))(a, 1.0f, 1.0f, 1.0f);
     ((void (*)(f32, f32)) (*((s32 *) 0x1004E0)))(0.0f, size);
     ((void (*)(f32, f32, f32)) (*((s32 *) 0x1004D8)))(0.0f, 0.0f, 1.0f);
@@ -90,11 +90,11 @@ void func_0015ED00(Effect *effect, Actor *target) {
     ((void (*)(Color *)) (*((s32 *) 0x100980)))(&color);
     ((void (*)(f32, f32)) (*((s32 *) 0x1004E0)))(size, 0.0f);
     ((void (*)()) (*((s32 *) 0x100478)))();
-    func_00121A68(effect->sound, target->position.x, 0.0f, target->position.z);
-    func_00121AB0(effect->sound, size);
+    EnvLightSetPosition(effect->sound, target->position.x, 0.0f, target->position.z);
+    EnvLightSetIntensity(effect->sound, size);
     ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
     ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 0xA);
-    ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_00161AC0);
+    ((void (*)(void *)) (*((s32 *) 0x100A14)))(btlFxTexList);
     ((s32 (*)(s32)) (*((s32 *) 0x100884)))(1);
     glyph.unk8 = 0;
     glyph.unkC = 0;
@@ -107,7 +107,7 @@ void func_0015ED00(Effect *effect, Actor *target) {
                 glyph.height = 1.0f;
                 glyph.width = 1.0f;
             }
-            func_001191E8(&glyph, &D_0016C1A0, point->x, point->y, point->z, 0.0f);
+            BtlSpriteDraw3d(&glyph, &D_0016C1A0, point->x, point->y, point->z, 0.0f);
         }
         point++;
     }

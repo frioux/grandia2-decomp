@@ -16,7 +16,7 @@ void func_015509D0(s32 a0, s32 a1, s32 a2) {
     M(s32, vC, 0x8) = 0;
     M(f32, vC, 0xc) = 1.0f;
     M(f32, vC, 0x10) = (M(f32, v10, 0x70) * 2.0f);
-    M(f32, vC, 0x14) = (func_00118688(a1) - func_00118738(a1));
+    M(f32, vC, 0x14) = (BtlUnitTop(a1) - BtlUnitBottom(a1));
     M(s32, vC, 0x18) = ((s32)((((f32)(syRand())) / 32768.0f) * 65535.0f));
     v14 = UnitPartPosition(a1, 1);
     M(f32, vC, 0x1c) = *(f32 *)v14;

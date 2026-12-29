@@ -80,9 +80,9 @@ extern DebugOptions gMenuState;
 extern u16 gMenuPage;
 extern SaveOptions *gSaveData;
 extern u8 *gFieldWorkBuffer;
-extern s32 D_00246800;
-extern s32 D_00246868[8];
-extern s32 D_00246890;
+extern s32 gMenuScreenAdjusting;
+extern s32 gMenuOptionValues[8];
+extern s32 gMenuOptionOldSoundMode;
 
 void MsgPlaySound(s32 sound);
 void MenuDrawOptionHelp(s32 row);
@@ -94,7 +94,7 @@ void MenuOptionsPageInput(void) {
     s32 value = gMenuState.value;
     s32 i;
 
-    if (D_00246800) {
+    if (gMenuScreenAdjusting) {
         if (gFieldPad->pressed & 0x80) {
             gSaveData->unk660++;
         }
@@ -120,10 +120,10 @@ void MenuOptionsPageInput(void) {
             gSaveData->unk664 = 0xF;
         }
         if (gFieldPad->pressed & 4) {
-            D_00246800 = 0;
+            gMenuScreenAdjusting = 0;
         }
         if (gFieldPad->pressed & 2) {
-            D_00246800 = 0;
+            gMenuScreenAdjusting = 0;
         }
         MenuDrawScreenAdjustGrid();
         return;
@@ -146,7 +146,7 @@ void MenuOptionsPageInput(void) {
     if (gFieldPad->pressed & 0x30) {
         MsgPlaySound(1);
         MenuDrawOptionHelp(cursor);
-        value = D_00246868[cursor];
+        value = gMenuOptionValues[cursor];
     }
     if (gFieldPad->pressed & 0xC0) {
         MsgPlaySound(1);
@@ -154,7 +154,7 @@ void MenuOptionsPageInput(void) {
     }
     if ((gFieldPad->pressed & 4) && cursor == 3) {
         if (value == 1) {
-            D_00246800 = value;
+            gMenuScreenAdjusting = value;
         }
         if (value == 0) {
             gSaveData->unk660 = 0;
@@ -164,10 +164,10 @@ void MenuOptionsPageInput(void) {
     if (gFieldPad->pressed & 2) {
         MsgPlaySound(3);
         gMenuPage = 0xFFFF;
-        if (D_00246890 != D_00246868[2]) {
+        if (gMenuOptionOldSoundMode != gMenuOptionValues[2]) {
             (*(void (**)(u8 *, s32, s32))memsetSlot)(gFieldWorkBuffer, 0, 0x4000);
             syCfgInit(gFieldWorkBuffer);
-            if (D_00246868[2] == 0) {
+            if (gMenuOptionValues[2] == 0) {
                 syCfgSetSoundMode(0);
                 func_0025F630(0x4F525453);
             } else {
@@ -177,9 +177,9 @@ void MenuOptionsPageInput(void) {
             syCfgExit();
         }
         **(s32 **)0x10400C &= ~1;
-        **(s32 **)0x10400C |= D_00246868[1];
+        **(s32 **)0x10400C |= gMenuOptionValues[1];
         for (i = 0; i < 8; i++) {
-            if (D_00246868[i] != 0) {
+            if (gMenuOptionValues[i] != 0) {
                 gSaveData->unk20 |= 1 << i;
             } else {
                 gSaveData->unk20 &= ~(1 << i);

@@ -7,23 +7,23 @@ typedef struct {
     s32 unkC;
 } Blocks;
 
-extern Blocks D_00239400;
+extern Blocks gFieldDirWorkAreas;
 extern s32 D_00239410;
 extern s32 D_00239414;
 extern s32 D_00239418;
-extern s32 D_0023941C;
-extern s32 D_00239420;
+extern s32 gCamMatrixStack;
+extern s32 gFieldTextureBuffer;
 extern s32 gFieldWorkBuffer;
-extern s32 D_0023AF68;
+extern s32 gFieldNodeShapeBuffer;
 
 extern s32 FieldHeapAlloc(s32);
 extern s32 FrameListsInit(s32);
 extern s32 MapWallInit(s32);
 extern s32 func_001DBF30(s32);
 extern s32 MapPathInit(s32);
-extern void func_001F3AE8(void);
+extern void FldTreasureAlloc(void);
 extern void FldMoveCmdPoolInit(void);
-extern void func_001FAD70(void);
+extern void FieldBattleParamsAlloc(void);
 extern s32 FieldArenaInit(s32);
 extern s32 FieldScratchInit(s32);
 extern void FieldReadInit(void);
@@ -31,7 +31,7 @@ extern void func_00208A78(void);
 extern s32 FieldStaticAlloc32(s32);
 extern void func_0020B870(s32, s32, s32 *, s32 *);
 extern s32 FldObjInit(s32);
-extern void func_0020E700(void);
+extern void FldTreasureModelInit(void);
 extern s32 PartTexAlloc(s32);
 extern s32 func_0021F500(s32);
 
@@ -43,17 +43,17 @@ void func_001F8B28(void) {
 
     func_00208A78();
     block = FieldStaticAlloc32(0x5550);
-    D_00239400.unk0 = block;
-    D_00239400.unk4 = block + 0x2D0;
-    D_00239400.unk8 = block + 0x4790;
-    D_00239400.unkC = block + 0x5290;
+    gFieldDirWorkAreas.unk0 = block;
+    gFieldDirWorkAreas.unk4 = block + 0x2D0;
+    gFieldDirWorkAreas.unk8 = block + 0x4790;
+    gFieldDirWorkAreas.unkC = block + 0x5290;
     block = FieldHeapAlloc(0x3800);
     D_00239418 = block;
-    D_0023941C = block;
-    D_00239420 = block + 0x1000;
-    D_0023AF68 = block + 0x2000;
-    func_0020B870(block + 0x1000, block + 0x2000, &D_0023941C, &D_00239418);
-    func_0020E700();
+    gCamMatrixStack = block;
+    gFieldTextureBuffer = block + 0x1000;
+    gFieldNodeShapeBuffer = block + 0x2000;
+    func_0020B870(block + 0x1000, block + 0x2000, &gCamMatrixStack, &D_00239418);
+    FldTreasureModelInit();
     FldMoveCmdPoolInit();
     buffer = FieldHeapAlloc(0x380000);
     D_00239410 = buffer;
@@ -67,8 +67,8 @@ void func_001F8B28(void) {
     next = FldObjInit(next);
     next = FieldArenaInit(next);
     next = PartTexAlloc(next);
-    func_001F3AE8();
-    func_001FAD70();
+    FldTreasureAlloc();
+    FieldBattleParamsAlloc();
     if (next & 0x1F) {
         next = (next & ~0x1F) + 0x20;
     }

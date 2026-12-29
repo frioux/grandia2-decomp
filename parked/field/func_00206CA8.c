@@ -4,7 +4,7 @@
 
 extern u32 FieldHeapAlloc();
 extern void FieldHeapFree();
-extern void func_001F5AF0();
+extern void FieldMonsterContactSet();
 extern s32 IniSkipAssign();
 extern s32 IniReadDecimal();
 extern s32 IniReadHex();
@@ -12,25 +12,25 @@ extern s32 IniReadWord();
 extern s8 *IniLineEnd();
 extern s32 FieldGdFsRead();
 extern s32 FieldGdFsOpen();
-extern s32 D_002396D0;
-extern s32 D_002396D4;
+extern s32 gFieldIniStartMap;
+extern s32 gFieldIniStartPoint;
 extern s8 D_002396D8;
-extern u8 D_002396DC;
+extern u8 gFieldIniMainFlag;
 extern u8 D_002396E0;
-extern u8 D_002396E4;
+extern u8 gFieldIniGold;
 extern u8 D_002396E8;
 extern u8 D_002396EC;
-extern s8 D_002396F0;
+extern s8 gFieldIniAllItems;
 extern s8 D_002396F1;
 extern s8 gDebugEnabled;
 extern s8 D_00239800;
 extern s8 gPerfShow;
-extern s32 D_0023A348;
+extern s32 gFieldProgramDir;
 extern s32 D_00244B60;
 extern s32 D_00244B68;
-extern s32 D_2473F0;
+extern s32 gFieldIniPartyMembers;
 
-void func_00206CA8(void) {
+void FieldIniRead(void) {
     s32 saved_reg_s7;
     u8 sp[16];
     s32 sp4;
@@ -61,7 +61,7 @@ void func_00206CA8(void) {
 
     var_s7 = saved_reg_s7;
     var_s5 = 0;
-    temp_a1 = D_0023A348;
+    temp_a1 = gFieldProgramDir;
 loop_1:
     temp_v0 = FieldGdFsOpen(STR_00244B08, temp_a1);
     if (temp_v0 != 0) {
@@ -113,17 +113,17 @@ loop_24:
                             var_s7 = (*(s8 *)((u8 *)(var_s1) + 6)) - 0x30;
                         }
                         var_a0_2 = IniReadDecimal(IniSkipAssign(var_s1_2), &sp8);
-                        *(var_s7 + &D_2473F0) = sp8;
+                        *(var_s7 + &gFieldIniPartyMembers) = sp8;
                         goto block_84;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B30, 9) == 0) {
-                        D_002396D0 = 0;
-                        var_v0 = IniReadHex(IniSkipAssign(var_s1 + 9, STR_00244B40), &D_002396D0);
+                        gFieldIniStartMap = 0;
+                        var_v0 = IniReadHex(IniSkipAssign(var_s1 + 9, STR_00244B40), &gFieldIniStartMap);
                         goto block_83;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B40, 0xB) == 0) {
-                        D_002396D4 = 0;
-                        var_v0 = IniReadHex(IniSkipAssign(var_s1 + 0xB, STR_00244B50), &D_002396D4);
+                        gFieldIniStartPoint = 0;
+                        var_v0 = IniReadHex(IniSkipAssign(var_s1 + 0xB, STR_00244B50), &gFieldIniStartPoint);
                         goto block_83;
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B50, 0xF) == 0) {
@@ -172,7 +172,7 @@ loop_24:
                     }
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244B98, 7) == 0) {
                         temp_s1_5 = IniReadWord(IniSkipAssign(var_s1 + 7, STR_00244BA0), &spC);
-                        func_001F5AF0(1);
+                        FieldMonsterContactSet(1);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
                             D_002396F1 = 1;
                         }
@@ -185,11 +185,11 @@ loop_24:
                     if ((*(s32 (**)())strncmpSlot)(var_s1, STR_00244BA0, 4) == 0) {
                         temp_s1_6 = IniReadWord(IniSkipAssign(var_s1 + 4, STR_00244BA8), &spC);
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B60, 2) == 0) {
-                            D_002396F0 = 1;
+                            gFieldIniAllItems = 1;
                         }
                         var_a0_2 = temp_s1_6;
                         if ((*(s32 (**)())strncmpSlot)((u32) spC, &D_00244B68, 3) == 0) {
-                            D_002396F0 = 0;
+                            gFieldIniAllItems = 0;
                         }
                         goto block_84;
                     }
@@ -213,7 +213,7 @@ loop_24:
                                 }
                             } else {
                                 var_a0_3 = IniSkipAssign(var_s1 + 4);
-                                var_a1 = &D_002396E4;
+                                var_a1 = &gFieldIniGold;
                                 goto block_82;
                             }
                         } else {
@@ -223,7 +223,7 @@ loop_24:
                         }
                     } else {
                         var_a0_3 = IniSkipAssign(var_s1 + 9);
-                        var_a1 = &D_002396DC;
+                        var_a1 = &gFieldIniMainFlag;
 block_82:
                         var_v0 = IniReadDecimal(var_a0_3, var_a1);
 block_83:

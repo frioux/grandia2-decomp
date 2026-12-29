@@ -1,27 +1,27 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_001F8C88(s32 *, s32);
-extern void FieldGdFsCloseRetry(s32 *);
-extern s32 D_00239400;
-extern s32 D_0023A348;
+extern void FieldGdFsLoadDirRetry(s32 *, s32);
+extern void FieldGdFsChangeDirRetry(s32 *);
+extern s32 gFieldDirWorkAreas;
+extern s32 gFieldProgramDir;
 extern s32 D_0023A34C;
-extern s32 D_0023A350;
-extern s32 D_0023A354;
-extern s32 D_00244550;
-extern s32 D_00244558;
-extern s32 D_00244560;
+extern s32 gFieldMapDir;
+extern s32 gFieldMenuDir;
+extern s32 gFieldRootDirName;
+extern s32 gFieldProgramDirName;
+extern s32 gFieldMapDirName;
 extern s32 D_00244568;
-extern s32 D_00244570;
+extern s32 gFieldMenuDirName;
 
-void func_001F8CF8(void) {
-    D_0023A348 = func_00254E40((*(s32 *)((u8 *)(&D_00239400) + 0)), 0x10);
-    D_0023A350 = func_00254E40((*(s32 *)((u8 *)(&D_00239400) + 4)), 0x190);
-    D_0023A34C = func_00254E40((*(s32 *)((u8 *)(&D_00239400) + 8)), 0x40);
-    D_0023A354 = func_00254E40((*(s32 *)((u8 *)(&D_00239400) + 0xC)), 0x10);
-    FieldGdFsCloseRetry(&D_00244550);
-    func_001F8C88(&D_00244558, D_0023A348);
-    func_001F8C88(&D_00244560, D_0023A350);
-    func_001F8C88(&D_00244568, D_0023A34C);
-    func_001F8C88(&D_00244570, D_0023A354);
+void FieldGdFsDirsLoad(void) {
+    gFieldProgramDir = gdFsCreateDirhn((*(s32 *)((u8 *)(&gFieldDirWorkAreas) + 0)), 0x10);
+    gFieldMapDir = gdFsCreateDirhn((*(s32 *)((u8 *)(&gFieldDirWorkAreas) + 4)), 0x190);
+    D_0023A34C = gdFsCreateDirhn((*(s32 *)((u8 *)(&gFieldDirWorkAreas) + 8)), 0x40);
+    gFieldMenuDir = gdFsCreateDirhn((*(s32 *)((u8 *)(&gFieldDirWorkAreas) + 0xC)), 0x10);
+    FieldGdFsChangeDirRetry(&gFieldRootDirName);
+    FieldGdFsLoadDirRetry(&gFieldProgramDirName, gFieldProgramDir);
+    FieldGdFsLoadDirRetry(&gFieldMapDirName, gFieldMapDir);
+    FieldGdFsLoadDirRetry(&D_00244568, D_0023A34C);
+    FieldGdFsLoadDirRetry(&gFieldMenuDirName, gFieldMenuDir);
 }

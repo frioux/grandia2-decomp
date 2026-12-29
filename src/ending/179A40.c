@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern u8 (*D_00182884)[2]; /* two bytes per glyph: blank columns left and right */
+extern u8 (*gFontMargins)[2]; /* two bytes per glyph: blank columns left and right */
 
 /* Returns the blank columns on each side of the glyph of `code`. */
-void func_00179A40(u16 *code, s32 *left, s32 *right) {
+void FontGlyphMargins(u16 *code, s32 *left, s32 *right) {
     s32 glyph;
     s32 base;
 
@@ -17,6 +17,6 @@ void func_00179A40(u16 *code, s32 *left, s32 *right) {
     } else {
         glyph = *code - 0x20;
     }
-    *left = D_00182884[glyph][0];
-    *right = D_00182884[glyph][1];
+    *left = gFontMargins[glyph][0];
+    *right = gFontMargins[glyph][1];
 }

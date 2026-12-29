@@ -22,10 +22,10 @@ typedef struct  {
     u8 unk60[0x18];
     Panel hint;
 } Menu;
-extern Menu *D_00170420;
+extern Menu *menuTactics;
 
-void func_00143928(void) {
-    Menu *menu = D_00170420;
+void MenuTacticsAnimUpdate(void) {
+    Menu *menu = menuTactics;
     Panel *panel;
     Panel *hint;
     f32 rise;

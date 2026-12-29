@@ -47,7 +47,7 @@ typedef struct {
     Motion001D8990 *motions[4];
 } Act001D8990;
 
-extern void func_001DA4A8(f32 *out, f32 dist, f32 pitch, f32 yaw);
+extern void FieldPolarOffset(f32 *out, f32 dist, f32 pitch, f32 yaw);
 extern s32 ChrTenantMoveToward(Act001D8990 *o, f32 *pos, s32 arg2, s32 arg3);
 
 s32 ChrTenantOpWalkRandomDir(void *arg0, Act001D8990 *o, s32 range, s32 frames) {
@@ -72,7 +72,7 @@ s32 ChrTenantOpWalkRandomDir(void *arg0, Act001D8990 *o, s32 range, s32 frames) 
         o->angle = a - r2;
     }
     dist = range;
-    func_001DA4A8(v, dist, 90.0f, o->angle);
+    FieldPolarOffset(v, dist, 90.0f, o->angle);
     m = o->model;
     o->pos[0] = m->pos[0] + v[0] * dist;
     o->pos[1] = m->pos[1];

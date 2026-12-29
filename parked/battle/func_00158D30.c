@@ -1,5 +1,6 @@
+/* Parked: score 485. Casting a skill: the two motion resets load their arguments in another order. */
+#include "common.h"
 #include "slots.h"
-/* Parked: score 490. Casting a skill: the two motion resets load their arguments in another order. */
 
 typedef struct  {
     f32 x;
@@ -71,16 +72,16 @@ typedef struct  {
 } Actor;
 extern Actor btlUnits[];
 extern s32 gSpecialBattle;
-extern s32 func_00158A78(Actor *);
-extern s32 func_0012A490(Actor *);
-extern void func_0012E220(Actor *, s32, f32);
-extern void func_0010C1B0(Actor *);
+extern s32 BtlEnemyMoveBegin(Actor *);
+extern s32 BtlUnitApproachTarget(Actor *);
+extern void FxFailLabelShow(Actor *, s32, f32);
+extern void BtlUnitTurnToTarget(Actor *);
 extern s32 KeyListFind(Actor *, s32, s32);
-extern s32 func_0010C748(Actor *);
+extern s32 BtlUnitAttackReaches(Actor *);
 extern void UnitHitReaction(Actor *, s32, s32, f32);
-extern void func_0011CE28(Actor *, Actor *, s32);
-extern void func_0010C988(Point *, s32);
-extern void func_0011A2C8(Actor *, s32);
+extern void BtlHitResolve(Actor *, Actor *, s32);
+extern void BtlFindOpenSpots(Point *, s32);
+extern void BtlUnitSetState(Actor *, s32);
 
 inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, s32 sound, f32 start) {
     u32 frames = motion->frames;
@@ -96,7 +97,7 @@ inline static void SetMotion(Actor *actor, Motion *motion, s32 flags, s32 sound,
     actor->end = ((f32) frames) - 1.0f;
 }
 
-void func_00158D30(Actor *actor) {
+void ActionEnemyMeleeMove(Actor *actor) {
     Actor *target = &btlUnits[actor->target];
     ActorData *data = actor->data;
     Point point;
@@ -104,17 +105,21 @@ void func_00158D30(Actor *actor) {
         case 0:
             switch (actor->step) {
             case 0:
-                if (func_00158A78(actor) == 0) {
+                if (BtlEnemyMoveBegin(actor) == 0) {
                 break;
             }
-                SetMotion(actor, data->start, data->startArg, data->startSound, 0.0f);
+                {
+                    s32 arg3 = data->startSound;
+
+                    SetMotion(actor, data->start, data->startArg, arg3, 0.0f);
+                }
                 actor->step++;
             case 1:
-                if (func_0012A490(actor) != 0) {
+                if (BtlUnitApproachTarget(actor) != 0) {
                 actor->step++;
             }
                 if ((--actor->timer) <= 0) {
-                func_0012E220(actor, 0x1, data->skills[actor->skill].time * 0.0001f);
+                FxFailLabelShow(actor, 0x1, data->skills[actor->skill].time * 0.0001f);
             }
                 break;
             case 2:
@@ -124,8 +129,8 @@ void func_00158D30(Actor *actor) {
                 actor->step++;
                 actor->unk34 = 0;
             case 3:
-                func_0010C1B0(actor);
-                if ((KeyListFind(actor, 3, 0) != 0) && (func_0010C748(actor) != 0)) {
+                BtlUnitTurnToTarget(actor);
+                if ((KeyListFind(actor, 3, 0) != 0) && (BtlUnitAttackReaches(actor) != 0)) {
                 Skill *skill = &data->skills[actor->skill];
                 s32 angle = (s32) ((atan2f(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184);
                 if (skill->strength > 0) {
@@ -135,8 +140,8 @@ void func_00158D30(Actor *actor) {
                 }
             }
                 if (KeyListFind(actor, 1, 0) != 0) {
-                if (func_0010C748(actor) != 0) {
-                    func_0011CE28(actor, target, (s32) ((atan2f(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184));
+                if (BtlUnitAttackReaches(actor) != 0) {
+                    BtlHitResolve(actor, target, (s32) ((atan2f(actor->position.x - target->position.x, actor->position.z - target->position.z) * 65536.0) / 6.283184));
                 }
                 actor->flags &= 0xFFFFFFFE;
                 actor->state++;
@@ -150,11 +155,11 @@ void func_00158D30(Actor *actor) {
         case 1:
             if ((actor->step == 0) || (actor->frame == actor->last)) {
             if (gSpecialBattle < 0x65) {
-                func_0010C988(&point, 1);
+                BtlFindOpenSpots(&point, 1);
                 actor->goal.x = point.x;
                 actor->goal.z = point.z;
             }
-            func_0011A2C8(actor, 0x80);
+            BtlUnitSetState(actor, 0x80);
         }
             break;
     }

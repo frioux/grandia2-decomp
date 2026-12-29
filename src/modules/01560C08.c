@@ -10,7 +10,7 @@ void func_01560C08(s32 a0, s32 a1) {
     s32 v10;
     f32 v14;
     v10 = (s32)((u8 *)&((struct { u8 pad[8]; struct { u8 b[68]; } e[1]; } *)a0)->e[a1]);
-    vC = M(s32, v10, 0x40) = func_0010F410(0x2000);
+    vC = M(s32, v10, 0x40) = BattleAlloc(0x2000);
     v8 = 0;
     while (v8 < 128) {
         v14 = ((((((f32)(syRand())) / 32768.0f) - 0.5f) * 2.0f) * (((f32)(syRand())) / 32768.0f));

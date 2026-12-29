@@ -36,31 +36,31 @@ typedef struct {
     s32 pointsC;
 } Save;
 
-extern Item *mapModelTable;
-extern Entry *D_0023A384;
-extern Set *D_0023A378;
+extern Item *gItemTable;
+extern Entry *gSetSkillTable;
+extern Set *gSetSkillBookTable;
 extern Save *gSaveData;
 extern u16 gMenuPage;
 extern u8 gMsgTextColor;
-extern s32 D_002388E0[];
+extern s32 gMenuEmptySkillTexts[];
 extern s32 gMenuTextTexList;
 
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
     Save *save = gSaveData;
-    Item *item = mapModelTable;
-    Set *set = D_0023A378;
-    Entry *entry = D_0023A384;
+    Item *item = gItemTable;
+    Set *set = gSetSkillBookTable;
+    Entry *entry = gSetSkillTable;
     s32 total;
     s32 i;
 
     if (id != -1) {
         item += id;
         if (item->link == 0xFFFFFFFF) {
-            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
+            TextDrawSjisProportional(gMenuEmptySkillTexts[0], &gMenuTextTexList, line, 0x100);
         }
-        set += ((Link *) ((u8 *) mapModelTable + item->link))->set;
+        set += ((Link *) ((u8 *) gItemTable + item->link))->set;
         total = 0;
         for (i = 0; i < 6; i++) {
             total += set->skill[i].rank;
@@ -93,7 +93,7 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
     }
     if (id != -1 || index != id) {
         if (id != -1 && set->skill[index].rank == 0) {
-            TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
+            TextDrawSjisProportional(gMenuEmptySkillTexts[0], &gMenuTextTexList, line, 0x100);
         } else {
             TextRender r;
     
@@ -108,7 +108,7 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
             TextRenderSjisString(&r, 0x12);
         }
     } else {
-        TextDrawSjisProportional(D_002388E0[0], &gMenuTextTexList, line, 0x100);
+        TextDrawSjisProportional(gMenuEmptySkillTexts[0], &gMenuTextTexList, line, 0x100);
     }
     gMsgTextColor = 0xF;
 }

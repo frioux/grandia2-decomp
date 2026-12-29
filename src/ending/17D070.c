@@ -1,16 +1,9 @@
 #include "common.h"
 #include "battle.h"
-#include "snd_manager.h"
+#include "sound_slots.h"
 
-typedef struct {
-    s8 state;
-    s8 kind;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
 extern SoundWork endingSndManager;
-extern void func_0017C898(s32, s32, s32);
+extern void SoundSetVolume(s32, s32, s32);
 
 void SoundFadeOutStreams(void) {
     s32 i;
@@ -24,12 +17,12 @@ void SoundFadeOutStreams(void) {
                 switch (status.kind) {
                 case 4:
                     if (status.bank != 0xE) {
-                        func_0017C898(i, 0, 0x30);
+                        SoundSetVolume(i, 0, 0x30);
                     }
                     break;
                 case 5:
                     if (slot->used != 0) {
-                        func_0017C898(i, 0, 0x30);
+                        SoundSetVolume(i, 0, 0x30);
                     }
                     break;
                 }

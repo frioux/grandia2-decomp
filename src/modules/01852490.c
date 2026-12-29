@@ -23,18 +23,18 @@ void func_01852490(s32 a0) {
     case 2:
         if (ArchiveReadAsync(0, 0, 0)) {
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
-            *(s32 *)v4 = func_0010F748(((u8 *)&v8));
+            *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&v8));
             M(s32, v4, 0x4) = PackEntryCopy(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
             M(s32, v4, 0x890)++;
         }
         break;
     case 3:
         vC = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 3);
-        M(s32, v4, 0x20) = func_0010F748(((u8 *)&vC));
-        M(s32, v4, 0x1c) = func_0010F748(((u8 *)&vC));
+        M(s32, v4, 0x20) = BtlChunkUnpackAlloc(((u8 *)&vC));
+        M(s32, v4, 0x1c) = BtlChunkUnpackAlloc(((u8 *)&vC));
         *(s32 *)(M(s32, v4, 0x1c)) = ((*(s32 *)(M(s32, v4, 0x1c))) & 0xfffffff8);
         *(s32 *)(M(s32, M(s32, v4, 0x1c), 0x2c)) = ((*(s32 *)(M(s32, M(s32, v4, 0x1c), 0x2c))) & 0xfffffff8);
-        func_0010F878(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x20));
+        BtlTexListLoadPack(*(s32 *)(*(s32 *)btlReadBufferPtr), M(s32, v4, 0x20));
         M(s32, v4, 0x890)++;
         break;
     case 4:

@@ -16,8 +16,8 @@ typedef struct {
     u8 data[0x34];
 } Fixed;
 
-extern SlotList *D_0023A8EC;
-extern Fixed D_002484F8[];
+extern SlotList *gFieldPartyModels;
+extern Fixed gFieldPartyExtraMembers[];
 
 void *PartyGetMemberById(s32 id) {
     s32 i;
@@ -29,11 +29,11 @@ void *PartyGetMemberById(s32 id) {
         return 0;
     }
     if (id >= 8) {
-        return &D_002484F8[id];
+        return &gFieldPartyExtraMembers[id];
     }
-    for (i = 0; i < D_0023A8EC->count; i++) {
-        if (D_0023A8EC->slots[i].used != 0 && D_0023A8EC->slots[i].id == id) {
-            return &D_0023A8EC->slots[i].pad4;
+    for (i = 0; i < gFieldPartyModels->count; i++) {
+        if (gFieldPartyModels->slots[i].used != 0 && gFieldPartyModels->slots[i].id == id) {
+            return &gFieldPartyModels->slots[i].pad4;
         }
     }
     return 0;

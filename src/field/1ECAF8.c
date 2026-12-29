@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef struct MotModel {
     s32 unk0;
@@ -31,14 +32,6 @@ typedef struct MotEnemy {
     MotModel *model;
 } MotEnemy;
 
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
 typedef struct OccMotCtrl {
     s16 skip;
     s16 target;
@@ -59,7 +52,7 @@ MotEnemy *PartyGetMemberById(s16);
 MotEnemy *PartyMemberGet(s16);
 void OccEnd(OccEntry *);
 void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
-void func_00232148(MotModel *, s16, f32, RootStep *);
+void ChrModelGetPartOffset(MotModel *, s16, f32, RootStep *);
 void func_002002A0(s16);
 
 static inline s32 WrapAngle(s32 a, s32 b) {
@@ -70,15 +63,15 @@ static inline s32 WrapAngle(s32 a, s32 b) {
     return a;
 }
 
-void func_001ECAF8(OccEntry *o) {
-    OccMotCtrl *s = (OccMotCtrl *)((u8 *)(o) + 0x20);
+void OccMotionCtrlForward(OccEntry *o) {
+    OccMotCtrl *s = (OccMotCtrl *)o->params.raw;
     MotChr *e = 0;
     MotEnemy *f = 0;
     MotModel *m;
     RootStep step;
     s32 *r;
 
-    switch (((OccMotCtrl *)((u8 *)(o) + 0x20))->skip) {
+    switch (((OccMotCtrl *)o->params.raw)->skip) {
     case 0:
         switch (s->target) {
         case 0:
@@ -121,7 +114,7 @@ void func_001ECAF8(OccEntry *o) {
             ChrObjSetFlagsOccOp(m, 0x100, 0);
             break;
         case 5:
-            func_00232148(m, m->motion, m->frame, &step);
+            ChrModelGetPartOffset(m, m->motion, m->frame, &step);
             r = step.rot;
             m->pos[0] += step.pos[0];
             m->pos[1] += step.pos[1];

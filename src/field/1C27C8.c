@@ -2,8 +2,8 @@
 #include "slots.h"
 
 extern void FadeGet(f32 *a, f32 *b);
-extern void func_001F7510(void);
-extern void func_00221FF0(void);
+extern void FldMoveCmdGlobalUpdate(void);
+extern void ScreenFadeDrawAll(void);
 extern s32 ShopOpenStep(void);
 extern void func_001A3E50(s32 flag);
 extern void ShopClose(void);
@@ -34,8 +34,8 @@ s32 ShopUpdate(void) {
     gMenuFrame++;
     FadeGet(&a, &b);
     if (gFieldShopOpen != 1) {
-        func_001F7510();
-        func_00221FF0();
+        FldMoveCmdGlobalUpdate();
+        ScreenFadeDrawAll();
     }
     FadeGet(&a, &b);
     if (gFieldShopOpen == 1) {

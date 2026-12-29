@@ -13,7 +13,7 @@ extern void thDrawFade();
 extern void gsMemUpdate();
 extern void thTexResetBound();
 extern s32 njFadeEnabled;
-extern s32 D_002E750C;
+extern s32 thPolygonSortEnabled;
 extern s32 (*thDrawFrameCallback)();
 extern s32 thPolygonEntrySeq;
 extern s32 D_844E90;
@@ -41,7 +41,7 @@ void thDrawFrame(void) {
     if (njFadeEnabled != 0) {
         thDrawFade();
     }
-    D_002E750C = 1;
+    thPolygonSortEnabled = 1;
     thPolygonEntrySeq = 0;
     gsMemUpdate();
     thTexResetBound();

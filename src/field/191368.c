@@ -11,7 +11,7 @@ extern u16 gMsgLineDelay; /* frames per line */
 extern f32 gMsgScriptWait; /* script wait, in frames */
 extern u16 gMsgAutoCloseTimer; /* frames until the message closes itself */
 extern u16 D_00236EA8;
-extern u8 D_00237290;
+extern u8 gTextEdgeStyle;
 
 void MsgStateInit(void);
 void MsgReset(void);
@@ -60,7 +60,7 @@ void MsgReset(void) {
     gMsgSoundWait = 0;
     D_00236EA8 = 0xFFFF;
     gMsgAutoCloseTimer = 0;
-    D_00237290 = 0;
+    gTextEdgeStyle = 0;
 }
 
 void MsgWindowInit(void) {
@@ -73,7 +73,7 @@ void MsgWindowInit(void) {
     gMsgBoxKind = 0xFF;
 }
 
-s32 func_00191500(s16 *type) {
+s32 MsgSystemTypeSize(s16 *type) {
     s16 t = *type;
 
     if (t == 0x29) {

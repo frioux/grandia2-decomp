@@ -55,11 +55,11 @@ inline static void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) 
     poly->num = 4;
 }
 extern NJS_TEXANIM D_00240F80;
-extern Panel D_00237978[];
+extern Panel gMenuMemberPanels[];
 extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00241E68[];
+extern NJS_TEXANIM gMenuElementIconAnim[];
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern Chara *gMembers;
@@ -71,7 +71,7 @@ extern void func_001BC248(Gradient *gradient);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void func_001BD798(void) {
+void MenuDrawMemberPanels(void) {
     Chara chara;
     NJS_SPRITE sprite;
     NJS_TEXANIM anim;
@@ -94,7 +94,7 @@ void func_001BD798(void) {
     poly.col = colors;
     poly.p = points;
     poly.num = num;
-    panel = D_00237978;
+    panel = gMenuMemberPanels;
     material.a = 1.0f;
     material.r = (material.g = (material.b = 1.0f));
     (*(void (**)(Argb *))njSetConstantMaterialSlot)(&material);
@@ -153,7 +153,7 @@ void func_001BD798(void) {
         sprite.p.x = panel->x + 4.0f;
         sprite.p.y = panel->y + 72.0f;
         sprite.tlist = &gMenuTexList;
-        sprite.tanim = D_00241E68;
+        sprite.tanim = gMenuElementIconAnim;
         if (chara.status & 0x80) {
             sprite.p.x += 24.0f;
             DrawSprite2D(&sprite, 7, pri, 0x22);

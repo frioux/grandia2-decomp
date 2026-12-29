@@ -58,12 +58,12 @@ extern s32 dbgMouseButtonsDown;
 extern s32 dbgPointerMaxX;
 extern s32 dbgPointerMaxY;
 extern Mouse dbgPointer;
-extern s32 func_0025F658(Report *);
+extern s32 dbgMouseRead(Report *);
 
 void dbgPointerRead(void) {
     s32 pressed = 0;
     s32 buttons;
-    while (func_0025F658(&dbgMouseReport), dbgMouseReport.ready != 0) {
+    while (dbgMouseRead(&dbgMouseReport), dbgMouseReport.ready != 0) {
         buttons = dbgMouseReport.buttons;
         {
             s32 down = buttons & (buttons ^ dbgMouseButtonsPrev);

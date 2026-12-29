@@ -5,7 +5,7 @@ typedef struct {
     u64 reg;
 } A;
 
-void func_0025FA10(A **p) {
+void gsPacketAddAdTag(A **p) {
     A *q = *p;
 
     q->data = ((u64)0x10000000 << 32) | 0x8000;
@@ -17,15 +17,15 @@ void func_0025FA10(A **p) {
 extern volatile s32 gsVblankCount;
 extern volatile s32 gsVblankSinceSwap;
 extern volatile s32 gsDisplayField;
-extern volatile s32 D_002E70C8;
-extern s32 D_002E70CC;
+extern volatile s32 gsSwapBothFields;
+extern s32 gsSwapFrame;
 extern s32 gsFrameCount;
 extern u8 gsDoubleBuffer[];
 extern u8 gsDoubleBuffer2[];
 
 s32 SleepThread(void);
 s32 dmaSync(s32, s32);
-void func_00285A20(void *, s32);
+void sceGsSwapDBuff(void *, s32);
 s32 vifPacketSend(void);
 
 /* the thread that swaps the display buffers */
@@ -43,14 +43,14 @@ void gsSwapThread(void) {
                 }
             }
         }
-        if (D_002E70C8) {
-            func_00285A20(gsDoubleBuffer, 0);
-            func_00285A20(gsDoubleBuffer2, 0);
+        if (gsSwapBothFields) {
+            sceGsSwapDBuff(gsDoubleBuffer, 0);
+            sceGsSwapDBuff(gsDoubleBuffer2, 0);
         } else {
-            func_00285A20(gsDoubleBuffer, gsDisplayField);
+            sceGsSwapDBuff(gsDoubleBuffer, gsDisplayField);
         }
         vifPacketSend();
-        D_002E70CC = gsFrameCount;
+        gsSwapFrame = gsFrameCount;
     }
 }
 

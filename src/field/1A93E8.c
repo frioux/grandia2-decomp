@@ -5,8 +5,8 @@ typedef struct {
     u8 pad4[0x38];
 } Record;
 
-extern Record *D_0023A390;
-extern s32 D_0024683C;
+extern Record *gMenuSaveList;
+extern s32 gMenuCardTopRow;
 
 void SaveRowTextDraw(s32 id, s32 slot);
 
@@ -15,9 +15,9 @@ void MenuCardRowsDraw(void) {
     s32 slot;
     s32 i;
 
-    record = D_0023A390;
-    record += D_0024683C;
-    for (i = D_0024683C, slot = 0; i < D_0024683C + 6; i++, record++, slot++) {
+    record = gMenuSaveList;
+    record += gMenuCardTopRow;
+    for (i = gMenuCardTopRow, slot = 0; i < gMenuCardTopRow + 6; i++, record++, slot++) {
         switch (record->kind) {
         case 0:
             SaveRowTextDraw(i, slot);

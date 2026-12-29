@@ -28,12 +28,12 @@ typedef struct {
     f32 y;
 } Vec2f;
 
-extern Popup *D_00170340[];
+extern Popup *btlHudLabelMarks[];
 extern u8 D_00168960[];
 extern void UtilWorldToScreen(s32, Vec3f *, Vec2f *);
-extern void func_00118B08(Style *, u8 *, f32, f32, f32);
+extern void BtlSpriteDraw(Style *, u8 *, f32, f32, f32);
 
-void func_001388E0(void) {
+void BtlHudLabelMarksDraw(void) {
     Style style;
     Vec2f screen;
     Vec3f world;
@@ -44,7 +44,7 @@ void func_001388E0(void) {
     style.height = 1.25f;
     style.width = 1.25f;
     for (i = 0; i < 12; i++) {
-        Popup *popup = D_00170340[i];
+        Popup *popup = btlHudLabelMarks[i];
 
         if (popup != 0) {
             world.x = popup->x;
@@ -58,8 +58,8 @@ void func_001388E0(void) {
                 SLOT(void (*)(s32, u32), 0x1009F4)(5, ((s32)(t * 128.0f) << 24) | 0xFFFFFF);
                 t = 1.0f - t;
                 t = t * t * 200.0f;
-                func_00118B08(&style, D_00168960, screen.x - t, screen.y, 0.43103445f);
-                func_00118B08(&style, D_00168960, screen.x + t, screen.y, 0.43103445f);
+                BtlSpriteDraw(&style, D_00168960, screen.x - t, screen.y, 0.43103445f);
+                BtlSpriteDraw(&style, D_00168960, screen.x + t, screen.y, 0.43103445f);
                 break;
             }
             case 1:
@@ -68,7 +68,7 @@ void func_001388E0(void) {
                 } else {
                     SLOT(void (*)(s32, u32), 0x1009F4)(5, ((s32)((0x40 - popup->timer) * 0xFF * 0.03125f) << 24) | 0xFFFFFF);
                 }
-                func_00118B08(&style, D_00168960, screen.x, screen.y, 0.43103445f);
+                BtlSpriteDraw(&style, D_00168960, screen.x, screen.y, 0.43103445f);
                 break;
             }
         }

@@ -14,7 +14,7 @@ typedef struct {
     Place place[5];
 } Places;
 
-extern Places D_00240198;
+extern Places gMenuItemWindowPlaces;
 extern u16 gMenuPage;
 
 void MenuDrawWindow(Place *place, s32 arg);
@@ -22,7 +22,7 @@ void MenuDrawWindowDivider(Place *place, s32 arg);
 void MenuDrawHelpWindow(void);
 
 void MenuItemDrawWindows(void) {
-    Places places = D_00240198;
+    Places places = gMenuItemWindowPlaces;
 
     switch (gMenuPage) {
     case 0:

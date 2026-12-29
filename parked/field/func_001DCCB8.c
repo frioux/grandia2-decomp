@@ -19,7 +19,7 @@ typedef struct HitList {
 } HitList;
 extern HitList *mapBorderHitList;
 
-void func_001DCCB8(Circle *c, f32 *pos, f32 r) {
+void MapWallSlideSegment(Circle *c, f32 *pos, f32 r) {
     f32 y = c->y;
     f32 z = c->z;
     f32 x = c->x;

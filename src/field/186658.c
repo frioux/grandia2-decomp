@@ -3,7 +3,7 @@
 #include "slots.h"
 #include "field_pad.h"
 
-extern s8 D_00236B7C;
+extern s8 gDebugWindowSwitch;
 
 void DebugWindowPage(void) {
     s32 *temp_new;
@@ -12,13 +12,13 @@ void DebugWindowPage(void) {
     temp_new = (s32 *) (((u8 *) gFieldPad) + 8);
     if ((*temp_new) & 0x200) {
         if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x40) {
-            D_00236B7C = 0;
+            gDebugWindowSwitch = 0;
         }
         if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x80) {
-            D_00236B7C = 1;
+            gDebugWindowSwitch = 1;
         }
     }
-    if (D_00236B7C != 0) {
+    if (gDebugWindowSwitch != 0) {
         (*((s32 (**)(s32, s32 *)) njPrintCSlot))(0x140002, STR_0023DF58);
     } else {
         (*((s32 (**)()) njPrintCSlot))(0x140002, STR_0023DF70);

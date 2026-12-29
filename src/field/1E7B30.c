@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccExit {
     u8 pad0[4];
@@ -34,7 +27,7 @@ typedef struct ExitChr {
     ExitModel *model;
 } ExitChr;
 
-extern s32 D_00239424;
+extern s32 gFieldPlayFrames;
 
 void OccEnd(OccEntry *);
 ExitChr *PartyMemberGet(s32);
@@ -47,16 +40,16 @@ void FldMoveCmdGlobalAdd12(s32, f32);
 s32 SndAlloc(s32);
 void SndPlay(s32, s32);
 void FldInputLockSet(s32, s32);
-void func_001F78D0(ExitChr *, f32 *, s32, f32);
+void FldObjMoveToDirect(ExitChr *, f32 *, s32, f32);
 
-void func_001E7B30(OccEntry *o) {
-    OccExit *s = (OccExit *)((u8 *)(o) + 0x20);
+void OccMapJumpForwardStart(OccEntry *o) {
+    OccExit *s = (OccExit *)o->params.raw;
     ExitChr *e;
     s32 type;
     s32 time;
     f32 pos[3];
 
-    if (D_00239424 < 10) {
+    if (gFieldPlayFrames < 10) {
         OccEnd(o);
         return;
     }
@@ -149,6 +142,6 @@ void func_001E7B30(OccEntry *o) {
         break;
     }
     if (s->dir != 0) {
-        func_001F78D0(e, pos, 0, 10.0f);
+        FldObjMoveToDirect(e, pos, 0, 10.0f);
     }
 }

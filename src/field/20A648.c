@@ -11,7 +11,7 @@ typedef struct {
     f32 unk50;
 } S20A648_arg0;
 
-void func_0020A648(S20A648_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+void ObjMoveToXYZRoster(S20A648_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     f32 temp_f1;
     f32 new_var; /* matching quirk */
     f32 temp_f2;

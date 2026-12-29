@@ -1,9 +1,9 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 func_00185F48();
+extern s32 InvSqrt();
 
-void func_001834E0(f32 *in, f32 *out) {
+void VecSnapToAxisSnd(f32 *in, f32 *out) {
     f32 x = *in++;
     f32 z = in[1];
     f32 y = in[0];
@@ -11,7 +11,7 @@ void func_001834E0(f32 *in, f32 *out) {
     f32 s;
     f32 angle;
 
-    s = func_00185F48(len);
+    s = InvSqrt(len);
     z *= s;
     x *= s;
     (*(void (**)(f32))sqrtfSlot)(len);

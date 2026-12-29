@@ -51,12 +51,12 @@ typedef struct {
 } Name;
 
 extern Name D_00238978[];
-/* matching quirk: gcse numbers these two by a hash of their names, so the labels decide their registers */
-extern s8 gDebugEnabled __asm__("gDebugEnabled");
+/* matching quirk: gcse numbers symbols by a hash of their names, so the label decides the registers */
+extern s8 gDebugEnabled __asm__("gDebugEnabled+0");
 extern Saved *D_0023A35C;
 extern Member *gMembers;
 extern Level *D_0023A364;
-extern s32 D_0023A3A4 __asm__("D_0023A3A4+0");
+extern s32 gFieldProgramArg;
 extern s32 func_00206898(void);
 extern Member *MemberEquip(Member *member, s8 stat, s16 amount, s32 arg3);
 
@@ -83,7 +83,7 @@ void MenuCommitPartyChanges(void) {
             level += i * 99;
         }
         member->exp = exp;
-        if (gDebugEnabled == 1 && !(D_0023A3A4 & 0x10)) {
+        if (gDebugEnabled == 1 && !(gFieldProgramArg & 0x10)) {
             member->exp += func_00206898();
         }
         exp = member->exp;

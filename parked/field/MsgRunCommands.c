@@ -1,6 +1,6 @@
 /* PARKED at score 1915 (7036 bytes, as the disc). The dispatch, frame and every
  * case are in place. What differs: the register of the loop's last test of
- * D_00236DFC (48 places, t0 for v0) and of a few HIGH/address reloads before it
+ * gMsgScriptDone (48 places, t0 for v0) and of a few HIGH/address reloads before it
  * (the reload registers go round in order, so one cause); in case 0x06 the
  * byte is read into a2 and copied to a1; register numbering where 0x16 sub 2
  * restores the saved words and in the picture subcodes.
@@ -142,8 +142,8 @@ typedef struct  {
 } FieldPad;
 extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
-extern MsgChannel D_00236D28[11];
-extern MsgBox D_00236CD0[2];
+extern MsgChannel gMsgChannels[11];
+extern MsgBox gMsgBoxes[2];
 extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
@@ -204,17 +204,17 @@ typedef struct  {
     s32 unk10;
 } MsgShopArgs;
 extern u8 *gMsgCursor;
-extern u8 D_00236DFC;
-extern u8 D_00236DFD;
+extern u8 gMsgScriptDone;
+extern u8 gEvtScnrCondition;
 extern u8 gMsgBoxKind;
-extern u16 D_00236E12;
+extern u16 gMsgActorBank;
 extern s32 gTextWork;
 extern u8 gMsgSoundWait;
-extern u16 D_00236E90;
+extern u16 gMsgSoundWaitHandle;
 extern f32 gMsgScriptWait;
-extern MsgCamera D_00236DC8;
-extern MsgMarks D_00236DB8;
-extern MsgShopArgs D_00237168;
+extern MsgCamera gMsgTransition;
+extern MsgMarks gMenuTutorialAllowed;
+extern MsgShopArgs gPartyPickState;
 extern s32 D_00237388;
 extern MsgPicture gMenuTutorialArrows[8];
 extern u8 gFieldMenuOpen;
@@ -242,10 +242,10 @@ typedef struct  {
 } SavePoints;
 extern SaveData *gSaveData;
 extern Member *gMembers;
-extern u8 *D_0023A374;
-extern u8 *D_0023A378;
-extern u8 *D_0023A380;
-extern u8 *D_00236E3C;
+extern u8 *gSkillBookTable;
+extern u8 *gSetSkillBookTable;
+extern u8 *gMemberSkillTable;
+extern u8 *gPartyInitBuffer;
 extern u8 *D_0023A3B4;
 extern u8 *D_0023A3B8;
 extern u8 *D_0023A3BC;
@@ -286,8 +286,8 @@ void TextFill(s32 a, s32 b, s32 c);
 void MenuFreeTextures(s32 arg);
 void MenuSetupStatusLabels(void);
 void func_001A3E50(s32 a);
-void func_001B74A8(s32 arg);
-void func_001B7E70(void);
+void FieldCompassSetPlace(s32 arg);
+void FieldPlaceToScriptVar(void);
 void EvtMsgTileGridClear(void);
 s32 ItemCanMemberUse(s32 member, u16 arg);
 void MemberUnequipSlots(u8 a, s32 member);
@@ -303,12 +303,12 @@ s8 *OccsFindById(s32 id);
 void OccsWakeById(s16 id);
 void FldMoveCmdGlobalAdd11(s32 a, s32 b);
 void FldMoveCmdGlobalAdd12(s32 a, f32 b);
-s32 func_001FB0E8(s32 arg);
-void func_00204B60(s32 arg);
-void func_00204BB8(s32 arg);
+s32 FieldBattleStart(s32 arg);
+void SaveScreenOpen(s32 arg);
+void SaveScreenOpenWithCard(s32 arg);
 void CamScrStart(s32 arg);
 void FieldPartyModelAdd(u8 member);
-void func_0020CD48(u8 member);
+void FieldPartyModelAddDeferred(u8 member);
 void PartySwapMember(u8 member, u8 arg);
 void PartyAddMember(u8 member);
 void FieldPartyRemove(u8 member);
@@ -322,10 +322,10 @@ void MsgRunCommands(void) {
     SdStatus stream;
     s32 thread;
     Member *m;
-    MsgCamera *camera = &D_00236DC8;
+    MsgCamera *camera = &gMsgTransition;
     s32 i;
     thread = syTmrGetCount();
-    D_00236DFD = 1;
+    gEvtScnrCondition = 1;
     do {
         switch (*(gMsgCursor++)) {
             case 0x03: {
@@ -374,20 +374,20 @@ void MsgRunCommands(void) {
                 break;
             }
             case 0x04:
-                D_00236E12 = (*(gMsgCursor++)) << 8;
+                gMsgActorBank = (*(gMsgCursor++)) << 8;
                 break;
             case 0x05:
                 b[0] = *(gMsgCursor++);
                 b[1] = *(gMsgCursor++);
                 switch (b[0]) {
                 case 0:
-                    OccWakeById(D_00236E12 + b[1]);
+                    OccWakeById(gMsgActorBank + b[1]);
                     return;
                 case 1:
-                    OccsWakeById(D_00236E12 + b[1]);
+                    OccsWakeById(gMsgActorBank + b[1]);
                     return;
                 case 2: {
-                    u8 *actor = OccFindById(D_00236E12 + b[1]);
+                    u8 *actor = OccFindById(gMsgActorBank + b[1]);
                     if ((actor != ((void *) 0)) && ((*((u16 *) (actor + 0x16))) & 0x10)) {
                         gMsgCursor -= 3;
                         return;
@@ -395,7 +395,7 @@ void MsgRunCommands(void) {
                     break;
                 }
                 case 3: {
-                    s8 *busy = OccsFindById(D_00236E12 + b[1]);
+                    s8 *busy = OccsFindById(gMsgActorBank + b[1]);
                     if ((busy != ((void *) 0)) && ((*busy) != 0)) {
                         gMsgCursor -= 3;
                         return;
@@ -421,12 +421,12 @@ void MsgRunCommands(void) {
                 b[0] = *(gMsgCursor++);
                 switch (b[0]) {
                 case 0:
-                    func_00204B60(D_00237388);
+                    SaveScreenOpen(D_00237388);
                     gMsgCursor += 4;
                     MsgClose();
                     return;
                 case 1:
-                    func_00204BB8(D_00237388);
+                    SaveScreenOpenWithCard(D_00237388);
                     gMsgCursor += 4;
                     MsgClose();
                     return;
@@ -437,21 +437,21 @@ void MsgRunCommands(void) {
                     func_001A3E50(1);
                     return;
                 case 3:
-                    D_00237168.unk4 = *(gMsgCursor++);
-                    D_00237168.unk8 = *(gMsgCursor++);
-                    D_00237168.unkC = *(gMsgCursor++);
-                    D_00237168.unk10 = *(gMsgCursor++);
-                    PartyPickOpen(&D_00237168);
+                    gPartyPickState.unk4 = *(gMsgCursor++);
+                    gPartyPickState.unk8 = *(gMsgCursor++);
+                    gPartyPickState.unkC = *(gMsgCursor++);
+                    gPartyPickState.unk10 = *(gMsgCursor++);
+                    PartyPickOpen(&gPartyPickState);
                     return;
                 case 4:
-                    PartyPickClose(&D_00237168);
+                    PartyPickClose(&gPartyPickState);
                     gMsgCursor += 4;
                     return;
                 case 5:
                     b[1] = *(gMsgCursor++);
                     b[2] = *(gMsgCursor++);
                     ScriptVarWrite(0, 0x120, b[1]);
-                    func_001FB0E8(ChrTenantFindById(b[2]));
+                    FieldBattleStart(ChrTenantFindById(b[2]));
                     gMsgCursor += 2;
                     return;
                 case 6:
@@ -521,7 +521,7 @@ void MsgRunCommands(void) {
             } else
                 if (b[0] == 3) {
                 b[1] = *(gMsgCursor++);
-                func_001B74A8(b[1]);
+                FieldCompassSetPlace(b[1]);
             } else
                 if (b[0] == 4) {
                 FldMoveCmdGlobalAdd11(0, 0);
@@ -532,7 +532,7 @@ void MsgRunCommands(void) {
                 FldMoveCmdGlobalAdd12(30, 1.0f);
             } else
                 if (b[0] == 6) {
-                func_001B7E70();
+                FieldPlaceToScriptVar();
             }
                 break;
             case 0x0E: {
@@ -608,7 +608,7 @@ void MsgRunCommands(void) {
                         PartySwapMember(b[2], b[4]);
                         break;
                     case 4:
-                        func_0020CD48(b[2]);
+                        FieldPartyModelAddDeferred(b[2]);
                         break;
                     case 7: {
                         m = gMembers;
@@ -630,7 +630,7 @@ void MsgRunCommands(void) {
                 if (b[0] == 0) {
                 MsgTextClear(0xFF);
                 if (w[0] != 0) {
-                    OccMapJumpRequest(D_00236E12 + w[0], w[1], w[2]);
+                    OccMapJumpRequest(gMsgActorBank + w[0], w[1], w[2]);
                 } else {
                     OccMapJumpRequest(0, w[1], w[2]);
                 }
@@ -681,47 +681,47 @@ void MsgRunCommands(void) {
                     MsgPlayChannelSound(b[0], w[0], b[2]);
                     break;
                 case 1:
-                    D_00236D28[b[0]].handle = ((s32 (*)(u16)) SndAlloc)(w[0]);
-                    if (D_00236D28[b[0]].handle < 0) {
+                    gMsgChannels[b[0]].handle = ((s32 (*)(u16)) SndAlloc)(w[0]);
+                    if (gMsgChannels[b[0]].handle < 0) {
                     gMsgCursor -= 6;
                     return;
                 }
                     gMsgSoundWait = 1;
-                    D_00236E90 = D_00236D28[b[0]].handle;
+                    gMsgSoundWaitHandle = gMsgChannels[b[0]].handle;
                     return;
                 case 2:
-                    sdGetStatus(D_00236D28[b[0]].handle, &status);
+                    sdGetStatus(gMsgChannels[b[0]].handle, &status);
                     if (status.state == 1) {
                     gMsgSoundWait = 1;
                     gMsgCursor -= 6;
-                    D_00236E90 = D_00236D28[b[0]].handle;
+                    gMsgSoundWaitHandle = gMsgChannels[b[0]].handle;
                     return;
                 }
-                    if (D_00236D28[b[0]].sound != w[0]) {
+                    if (gMsgChannels[b[0]].sound != w[0]) {
                     if (status.state == 2) {
-                        D_00236D28[b[0]].sound = w[0];
-                        ((void (*)(s32, u16)) SndPlay)(D_00236D28[b[0]].handle, w[0]);
-                        SndSetVolume(D_00236D28[b[0]].handle, b[2], 0);
+                        gMsgChannels[b[0]].sound = w[0];
+                        ((void (*)(s32, u16)) SndPlay)(gMsgChannels[b[0]].handle, w[0]);
+                        SndSetVolume(gMsgChannels[b[0]].handle, b[2], 0);
                     }
                 } else
                     if (gMsgState.id == 0x1000) {
-                    SndSetVolume(D_00236D28[b[0]].handle, b[2], 0xF5);
+                    SndSetVolume(gMsgChannels[b[0]].handle, b[2], 0xF5);
                 } else {
-                    SndSetVolume(D_00236D28[b[0]].handle, b[2], 0);
+                    SndSetVolume(gMsgChannels[b[0]].handle, b[2], 0);
                 }
                     gMsgSoundWait = 0;
                     break;
                 case 3:
-                    if (D_00236D28[b[0]].handle != (-1)) {
-                    SndFree(D_00236D28[b[0]].handle);
-                    D_00236D28[b[0]].handle = -1;
-                    D_00236D28[b[0]].sound = -1;
+                    if (gMsgChannels[b[0]].handle != (-1)) {
+                    SndFree(gMsgChannels[b[0]].handle);
+                    gMsgChannels[b[0]].handle = -1;
+                    gMsgChannels[b[0]].sound = -1;
                     return;
                 }
                     break;
                 case 4:
                     gMsgSoundWait = 1;
-                    D_00236E90 = D_00236D28[b[0]].handle;
+                    gMsgSoundWaitHandle = gMsgChannels[b[0]].handle;
                     return;
             }
                 break;
@@ -732,8 +732,8 @@ void MsgRunCommands(void) {
                 b[3] = *(gMsgCursor++);
                 switch (b[0]) {
                 case 0:
-                    if (D_00236D28[b[1]].handle != (-1)) {
-                    SndSetVolume(D_00236D28[b[1]].handle, b[2], b[3]);
+                    if (gMsgChannels[b[1]].handle != (-1)) {
+                    SndSetVolume(gMsgChannels[b[1]].handle, b[2], b[3]);
                 }
                     break;
                 case 1:
@@ -751,9 +751,9 @@ void MsgRunCommands(void) {
                     gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
                     b[1] = w[0];
                     ScriptVarWrite(0, 0x11C, b[1]);
-                    (*((void *(**)(void *, s32, s32)) memsetSlot))(D_00236E3C, 0, 0x1000);
+                    (*((void *(**)(void *, s32, s32)) memsetSlot))(gPartyInitBuffer, 0, 0x1000);
                 {
-                    u8 *p = D_00236E3C;
+                    u8 *p = gPartyInitBuffer;
                     D_0023A3B4 = p;
                     p += 0x400;
                     D_0023A3B8 = p;
@@ -765,9 +765,9 @@ void MsgRunCommands(void) {
                     D_0023A3C4 = (s32 *) p;
                 }
                     (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3B4, gSaveData->vars, 0x400);
-                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3B8, D_0023A380 + ((b[1] * 0x18) + 0xA8), 0x18);
-                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3BC, D_0023A374 + 0x1F8, 0x90);
-                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3C0, D_0023A378 + 0xD8, 0x18);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3B8, gMemberSkillTable + ((b[1] * 0x18) + 0xA8), 0x18);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3BC, gSkillBookTable + 0x1F8, 0x90);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A3C0, gSetSkillBookTable + 0xD8, 0x18);
                     D_0023A3C4[0] = gSaveData->unk4;
                     D_0023A3C4[1] = gSaveData->unk8;
                     D_0023A3C4[2] = gSaveData->unkC;
@@ -781,13 +781,13 @@ void MsgRunCommands(void) {
                     gSaveData->unk4 = 0;
                     gSaveData->unk8 = 2000;
                     gSaveData->unkC = 2000;
-                    D_00236DC8.mode = 0;
-                    D_00236DC8.time = 0;
-                    D_00236DC8.blend = D_00236DC8.amount = 0.0f;
-                    D_00236DC8.to[0] = D_00236DC8.from[0] = 320.0f;
-                    D_00236DC8.to[1] = D_00236DC8.from[1] = 240.0f;
-                    D_00236DC8.to[2] = D_00236DC8.from[2] = 600.0f;
-                    D_00236DC8.to[3] = D_00236DC8.from[3] = 600.0f;
+                    gMsgTransition.mode = 0;
+                    gMsgTransition.time = 0;
+                    gMsgTransition.blend = gMsgTransition.amount = 0.0f;
+                    gMsgTransition.to[0] = gMsgTransition.from[0] = 320.0f;
+                    gMsgTransition.to[1] = gMsgTransition.from[1] = 240.0f;
+                    gMsgTransition.to[2] = gMsgTransition.from[2] = 600.0f;
+                    gMsgTransition.to[3] = gMsgTransition.from[3] = 600.0f;
                     break;
                 case 0x01:
                     gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
@@ -802,17 +802,17 @@ void MsgRunCommands(void) {
                     gMenuTutorialArrows[i].unkC = -1;
                 }
                     for (i = 0; i < 4; i++) {
-                    D_00236DB8.unk6[i] = -1;
-                    D_00236DB8.unkA[i] = -1;
+                    gMenuTutorialAllowed.unk6[i] = -1;
+                    gMenuTutorialAllowed.unkA[i] = -1;
                 }
                     EvtScnrFlagSet(0x8DD, 0);
                     break;
                 case 0x02: {
                     b[0] = ScriptVarRead(0, 0x11C);
                     (*((void *(**)(void *, void *, s32)) memcpySlot))(gSaveData->vars, D_0023A3B4, 0x400);
-                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A380 + ((b[0] * 0x18) + 0xA8), D_0023A3B8, 0x18);
-                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A374 + 0x1F8, D_0023A3BC, 0x90);
-                    (*((void *(**)(void *, void *, s32)) memcpySlot))(D_0023A378 + 0xD8, D_0023A3C0, 0x18);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(gMemberSkillTable + ((b[0] * 0x18) + 0xA8), D_0023A3B8, 0x18);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(gSkillBookTable + 0x1F8, D_0023A3BC, 0x90);
+                    (*((void *(**)(void *, void *, s32)) memcpySlot))(gSetSkillBookTable + 0xD8, D_0023A3C0, 0x18);
                     gSaveData->unk4 = D_0023A3C4[0];
                     gSaveData->unk8 = D_0023A3C4[1];
                     gSaveData->unkC = D_0023A3C4[2];
@@ -896,12 +896,12 @@ void MsgRunCommands(void) {
                     gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[1]);
                     if (b[0] == 0x20) {
                     EvtScnrFlagSet(0x8DE, 1);
-                    D_00236DB8.unk0 |= w[0];
-                    D_00236DB8.unk2 |= w[1];
+                    gMenuTutorialAllowed.unk0 |= w[0];
+                    gMenuTutorialAllowed.unk2 |= w[1];
                 } else {
-                    D_00236DB8.unk0 &= ~w[0];
-                    D_00236DB8.unk2 &= ~w[1];
-                    if ((D_00236DB8.unk0 == 0) && (D_00236DB8.unk2 == 0)) {
+                    gMenuTutorialAllowed.unk0 &= ~w[0];
+                    gMenuTutorialAllowed.unk2 &= ~w[1];
+                    if ((gMenuTutorialAllowed.unk0 == 0) && (gMenuTutorialAllowed.unk2 == 0)) {
                         EvtScnrFlagSet(0x8DE, 0);
                     }
                 }
@@ -910,11 +910,11 @@ void MsgRunCommands(void) {
                     gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
                     b[1] = *(gMsgCursor++);
                     b[2] = *(gMsgCursor++);
-                    D_00236DB8.unk4 = w[0];
+                    gMenuTutorialAllowed.unk4 = w[0];
                     for (i = 0; i < 4; i++) {
-                        if (D_00236DB8.unk6[i] == (-1)) {
-                            D_00236DB8.unk6[i] = b[1];
-                            D_00236DB8.unkA[i] = b[2];
+                        if (gMenuTutorialAllowed.unk6[i] == (-1)) {
+                            gMenuTutorialAllowed.unk6[i] = b[1];
+                            gMenuTutorialAllowed.unkA[i] = b[2];
                             break;
                         }
                     }
@@ -935,8 +935,8 @@ void MsgRunCommands(void) {
                 return;
             }
                 gMsgCursor = EvtScnrReadU16(gMsgCursor, &w[0]);
-                if (D_00236D28[b[0]].handle != (-1)) {
-                sdGetStatus(D_00236D28[b[0]].handle, &stream);
+                if (gMsgChannels[b[0]].handle != (-1)) {
+                sdGetStatus(gMsgChannels[b[0]].handle, &stream);
                 if (EvtScnrFlagGet(0x8CA)) {
                     if (((f32) (stream.position * 1.2)) < w[0]) {
                         if (stream.state != 0) {
@@ -994,6 +994,6 @@ void MsgRunCommands(void) {
                 MsgSkipPage(0x10);
                 return;
         }
-    } while (!D_00236DFC);
+    } while (!gMsgScriptDone);
     (*((s32 (**)(s32)) syTmrCountToMicroSlot))(syTmrDiffCount(thread, syTmrGetCount()));
 }

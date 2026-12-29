@@ -8,7 +8,7 @@ extern Ranks D_0018CDC0;
 
 
 /* Bubble sorts `order` by the rank of each value. */
-void func_0017BF10(s32 count, s32 *order) {
+void CardSortByRank(s32 count, s32 *order) {
     Ranks rank = D_0018CDC0;
     s32 n = count - 1;
     s32 last = -1;

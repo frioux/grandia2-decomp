@@ -2,15 +2,15 @@
 #include "common.h"
 #pragma O2
 
-extern void func_0100F620(u32 *, void *);
-extern s32 func_0100FD00(void *, void *);
+extern void __unpack_f_m100(u32 *, void *);
+extern s32 __fpcmp_parts_f_m100(void *, void *);
 
-void func_0100FE18(f32 fparg0, f32 fparg1) {
+void __cmpsf2_m100(f32 fparg0, f32 fparg1) {
     u8 sp[48];
     *((f32 *) (sp + 0x20)) = fparg0;
     *((f32 *) (sp + 0x24)) = fparg1;
-    func_0100F620((u32 *) (sp + 0x20), sp);
-    func_0100F620((u32 *) (sp + 0x24), sp + 0x10);
-    func_0100FD00(sp, sp + 0x10);
+    __unpack_f_m100((u32 *) (sp + 0x20), sp);
+    __unpack_f_m100((u32 *) (sp + 0x24), sp + 0x10);
+    __fpcmp_parts_f_m100(sp, sp + 0x10);
     NO_TAIL_CALL();
 }

@@ -25,7 +25,7 @@ typedef struct Vertex {
 extern Grid *gFieldTransitionGrid;
 extern Vertex *gFieldWorkBuffer;
 extern u8 D_00247268[];
-extern s32 D_00247210;
+extern s32 gFieldImagePixels;
 extern u8 D_00239460[];
 
 /* Moves and draws the grid of points that the screen is broken into. */
@@ -68,7 +68,7 @@ void func_001FC290(s32 mode) {
         break;
     }
     (*(void (**)(u8 *))njSetTextureSlot)(D_00247268);
-    (*(void (**)(s32, s32, s32, u8 *))func_0025B508Slot)(0x2010, D_00247210, 0x40000000, D_00239460);
+    (*(void (**)(s32, s32, s32, u8 *))func_0025B508Slot)(0x2010, gFieldImagePixels, 0x40000000, D_00239460);
     if (mode == 0) {
         full = gFieldWorkBuffer;
         full[0].x = 0;

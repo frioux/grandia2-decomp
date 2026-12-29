@@ -6,13 +6,13 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
-extern u8 D_00108310[];
-extern u8 D_00108328[];
+extern u8 btlEnemiesLeftPtr[];
+extern u8 btlChrParamsPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_01030FD8(s32, s32);
 
-void func_01034148(s32 a0) {
+void BtlMod103Move134Proc(s32 a0) {
     s32 v4;
     s32 v8;
     f32 vC;
@@ -38,12 +38,12 @@ void func_01034148(s32 a0) {
             }
             M(s32, a0, 0x54)++;
         case 1:
-            if (*(s32 *)(*(s32 *)D_00108310) <= 0) {
+            if (*(s32 *)(*(s32 *)btlEnemiesLeftPtr) <= 0) {
                 M(Block12, a0, 140) = M(Block12, a0, 128);
-                func_0011A2C8(a0, 131);
+                BtlUnitSetState(a0, 131);
                 return;
             }
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!(!(M(f32, a0, 0x38) == M(f32, a0, 0x40)) || (M(s32, a0, 0x28) != M(s32, v8, 0x40)))) {
                 M(s32, a0, 0x28) = M(s32, v8, 0x44);
                 M(s32, a0, 0x30) = M(s32, a0, 0x34) = M(s32, v8, 0x7c);
@@ -53,8 +53,8 @@ void func_01034148(s32 a0) {
             if (M(f32, a0, 0xc8) <= 0.0f) {
                 if (!(!(M(s32, a0, 0x58) < 4) || ((M(s32, a0, 0x1c0)) & 8))) {
                     M(s32, a0, 0xc0) = 1;
-                    M(f32, a0, 0xc8) = (((f32)(M(s16, (((s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)D_00108328)))[*(s32 *)v8])) - 80), 0x1a))) * 0.0001f);
-                    func_0011A2C8(a0, 128);
+                    M(f32, a0, 0xc8) = (((f32)(M(s16, (((s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)btlChrParamsPtr)))[*(s32 *)v8])) - 80), 0x1a))) * 0.0001f);
+                    BtlUnitSetState(a0, 128);
                     M(Block12, a0, 140) = M(Block12, a0, 128);
                     return;
                 }
@@ -71,7 +71,7 @@ void func_01034148(s32 a0) {
             M(s32, a0, 0x4c) = 0x100;
             if (((M(s32, a0, 0x64)) & 0x200)) {
                 if ((njSqrt((((M(f32, v4, 0x80) - M(f32, a0, 0x80)) * (M(f32, v4, 0x80) - M(f32, a0, 0x80))) + ((M(f32, v4, 0x88) - M(f32, a0, 0x88)) * (M(f32, v4, 0x88) - M(f32, a0, 0x88))))) > (M(f32, v4, 0x70) + 5e+02f))) {
-                    func_001206A8(a0, 0, 1.0f, 1.0f, 1.0f);
+                    FxAfterimageSnapshot(a0, 0, 1.0f, 1.0f, 1.0f);
                     SePlay(27, (a0 + 128));
                     M(s32, a0, 0xc) = 0;
                     M(s32, a0, 0x4c) = 0;
@@ -96,7 +96,7 @@ void func_01034148(s32 a0) {
                         v10 = (v10 + 1);
                     }
                     njPopMatrixEx();
-                    func_001206A8(a0, 0, 1.0f, 1.0f, 1.0f);
+                    FxAfterimageSnapshot(a0, 0, 1.0f, 1.0f, 1.0f);
                     M(s32, a0, 0x54)++;
                 }
             } else {
@@ -110,7 +110,7 @@ void func_01034148(s32 a0) {
                 }
                 M(s32, a0, 0x6c)--;
                 if (M(s32, a0, 0x6c) <= 0) {
-                    func_0012E220(a0, (((f32)(M(s16, (((s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)D_00108328)))[*(s32 *)v8])) - 80), 0x1a))) * 0.0001f));
+                    FxFailLabelShow(a0, (((f32)(M(s16, (((s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)btlChrParamsPtr)))[*(s32 *)v8])) - 80), 0x1a))) * 0.0001f));
                 }
             }
             break;
@@ -130,8 +130,8 @@ void func_01034148(s32 a0) {
                     M(f32, a0, 0xc) = 1.0f;
                 }
             }
-            func_0010C1B0(a0);
-            func_0012A5B0(a0, M(s32, a0, 0xa8), M(f32, a0, 0x108), 3);
+            BtlUnitTurnToTarget(a0);
+            BtlUnitMoveDir(a0, M(s32, a0, 0xa8), M(f32, a0, 0x108), 3);
             M(f32, a0, 0x108) = (M(f32, a0, 0x108) - M(f32, a0, 0x10c));
             if (M(f32, a0, 0x108) < 0.0f) {
                 M(s32, a0, 0x108) = 0;
@@ -144,7 +144,7 @@ void func_01034148(s32 a0) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
                 M(s32, a0, 0xc0) = 1;
-                M(f32, a0, 0xc8) = (((f32)(M(s16, (((s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)D_00108328)))[*(s32 *)v8])) - 80), 0x1a))) * 0.0001f);
+                M(f32, a0, 0xc8) = (((f32)(M(s16, (((s32)((u8 *)&((struct { u8 b[80]; } *)(*(s32 *)(*(s32 *)btlChrParamsPtr)))[*(s32 *)v8])) - 80), 0x1a))) * 0.0001f);
                 M(s32, a0, 0x54) = 1;
             }
             break;
@@ -153,11 +153,11 @@ void func_01034148(s32 a0) {
     case 2:
         if (!(M(s32, a0, 0x54)) || (M(f32, a0, 0x38) == M(f32, a0, 0x40))) {
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v20), 1);
+                BtlFindOpenSpots(((u8 *)v20), 1);
                 M(f32, a0, 0x8c) = v20[0];
                 M(f32, a0, 0x94) = v20[1];
             }
-            func_0011A2C8(a0, 128);
+            BtlUnitSetState(a0, 128);
         }
         break;
     }

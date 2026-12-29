@@ -50,3 +50,16 @@ __thenan_sf = 0x01149160;
 
 // Named by tools/rename.py (config/renames.txt).
 GetSinCos = 0x00222518; // writes the sine and cosine globals, used as such in field 1A3E50
+vifCloseUnpack = 0x00260828; // fills in the open VIF UNPACK code from the address, count and format once the packet is written
+movIsRunning = 0x00401804; // type:u32 movVblank returns at once while it is clear, the movie start and stop code sets and clears it
+movVblankCount = 0x00401808; // type:u32 counted once per call of movVblank
+movOddField = 0x00401810; // type:u32 set from movVblank's argument's low bit, which picks the field step
+movUnderflowCount = 0x00401818; // type:u32 counted when no decoded picture is ready, cleared when one is
+movPictureCount = 0x00401894; // type:u32 counted for each picture consumed by movVblank
+vifUnpackCode = 0x00820B90; // type:u32 the VIF UNPACK code func_00260828 patches
+vifUnpackCount = 0x00820B94; // type:u32 goes into the NUM field of that code and advances the VU address
+vifUnpackAddress = 0x00820B98; // type:u32 the VU memory address of that code, fails past 0x100
+__do_global_dtors = 0x00298570; // runs the destructor list, libgcc startup
+__negdf2 = 0x00299330; // fp-bit double negate
+__make_dp = 0x00299368; // fp-bit packs class, sign, exponent, fraction
+__negsf2 = 0x00299F28; // fp-bit single negate

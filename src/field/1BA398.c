@@ -6,21 +6,21 @@ typedef struct {
     u8 icon;
     u8 unk3F[0x11];
 } Item;
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXANIM D_00237A60[];
-extern NJS_TEXANIM D_00241848;
+extern NJS_TEXANIM gMenuItemNameAnim[];
+extern NJS_TEXANIM gMenuItemIconAnim;
 
 void MenuDrawItemIconName(s32 item, s32 count, f32 x, f32 y) {
     NJS_SPRITE sprite;
-    Item *items = mapModelTable;
+    Item *items = gItemTable;
 
     sprite.tlist = &gMenuTexList;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
-    sprite.tanim = &D_00241848;
+    sprite.tanim = &gMenuItemIconAnim;
     items = &items[item];
     sprite.p.x = x;
     sprite.p.z = 0.0f;
@@ -28,8 +28,8 @@ void MenuDrawItemIconName(s32 item, s32 count, f32 x, f32 y) {
     DrawSprite2D(&sprite, items->icon, -16.0f, 0x22);
     sprite.p.x = x + 32.0f;
     sprite.tlist = &gMenuTextTexList;
-    D_00237A60[1].texid = count;
+    gMenuItemNameAnim[1].texid = count;
     sprite.p.y = y;
-    sprite.tanim = D_00237A60;
+    sprite.tanim = gMenuItemNameAnim;
     DrawSprite2D(&sprite, 1, -16.0f, 0x22);
 }

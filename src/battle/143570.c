@@ -30,15 +30,15 @@ typedef struct {
     u32 pressed;
 } Pad;
 
-extern Menu *D_00170420;
+extern Menu *menuTactics;
 extern Actor btlUnits[];
 extern Flags btlOptions;
 extern Pad btlPads;
 extern void BattleFree(void *);
 extern s32 SePlay(s32, s32);
 
-s32 func_00143570(void) {
-    Menu *menu = D_00170420;
+s32 MenuTacticsUpdate(void) {
+    Menu *menu = menuTactics;
     s32 i;
 
     if (menu->state == 0xFF) {
@@ -57,7 +57,7 @@ s32 func_00143570(void) {
             }
         }
         BattleFree(menu);
-        D_00170420 = 0;
+        menuTactics = 0;
         return menu->result;
     }
     if ((u32)(menu->state - 0x10) < 0x10) {

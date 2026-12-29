@@ -18,7 +18,7 @@ extern Unit0010C1B0 btlUnits[];
 
 /* Turns a unit towards its target, speeding up and slowing down; returns the
  * angle still to go. */
-s32 func_0010C1B0(Unit0010C1B0 *unit) {
+s32 BtlUnitTurnToTarget(Unit0010C1B0 *unit) {
     Unit0010C1B0 *target = &btlUnits[unit->target];
     s32 delta;
     s32 speed;
@@ -78,7 +78,7 @@ s32 func_0010C1B0(Unit0010C1B0 *unit) {
 }
 
 /* The same turn with the pace and its limit given. */
-s32 func_0010C460(Unit0010C1B0 *unit, s32 rate, s32 limit) {
+s32 BtlUnitTurnToTargetAt(Unit0010C1B0 *unit, s32 rate, s32 limit) {
     Unit0010C1B0 *target = &btlUnits[unit->target];
     s32 delta;
     s32 speed;

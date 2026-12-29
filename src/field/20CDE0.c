@@ -50,17 +50,17 @@ typedef struct {
     u8 data[0x48];
 } Area;
 
-extern Area D_00239F20[];
-extern s32 D_00248724;
-extern s32 D_00248728;
+extern Area gFieldPartyModelPools[];
+extern s32 gFieldPartyTexBuffer;
+extern s32 gFieldPartyTexSize;
 extern void MdlPoolSelect(Area *);
-extern s32 func_0020BB40(s32);
-extern void func_0020CBE0(void);
+extern s32 FieldPartyModelSlotFind(s32);
+extern void FieldPartyModelsRelease(void);
 extern s32 PartyAddMember(s32);
 extern void FieldPartyRemove(s32);
 extern Slot *PartyGetMemberById(s32);
 extern void TexChunksLoadFree(s32, s32);
-extern s32 func_00234278(s32);
+extern s32 TexListCreate(s32);
 
 /* swaps the party member shown in place of another, keeping its position */
 s32 PartySwapMember(s32 from, s32 to) {
@@ -81,13 +81,13 @@ s32 PartySwapMember(s32 from, s32 to) {
         y = model->y;
         z = model->z;
         FieldPartyRemove(from);
-        func_0020CBE0();
+        FieldPartyModelsRelease();
         PartyAddMember(to);
-        TexChunksLoadFree(D_00248724, D_00248728);
+        TexChunksLoadFree(gFieldPartyTexBuffer, gFieldPartyTexSize);
         slot = PartyGetMemberById(to);
-        MdlPoolSelect(&D_00239F20[func_0020BB40(to)]);
+        MdlPoolSelect(&gFieldPartyModelPools[FieldPartyModelSlotFind(to)]);
         next = slot->model;
-        buffer = func_00234278(next->animation->unk18);
+        buffer = TexListCreate(next->animation->unk18);
         next->buffer = buffer;
         next->animation->unk8 = buffer;
         next->x = x;
@@ -130,9 +130,9 @@ typedef struct {
     s32 unk44;
 } Party;
 
-extern Entry D_00248580[];
+extern Entry gFieldPartyModelSlots[];
 extern Party gParty;
-extern s32 D_0023A890[];
+extern s32 gPartyOrderKeys[];
 extern s32 D_0023A88C;
 extern s32 FieldPartyModelAdd(s32);
 extern Vec *ChrTrailGet(s32, s32);
@@ -150,13 +150,13 @@ s32 PartyAddMember(s32 id) {
     if (result != 0) {
         return result;
     }
-    index = func_0020BB40(id);
+    index = FieldPartyModelSlotFind(id);
     if (index == -1) {
         if (FieldPartyModelAdd(id) == 0) {
             return 0;
         }
     } else {
-        Entry *entry = &D_00248580[index];
+        Entry *entry = &gFieldPartyModelSlots[index];
 
         if (entry->count == 0) {
             entry->count = 1;
@@ -167,9 +167,9 @@ s32 PartyAddMember(s32 id) {
     if (count >= 4) {
         return 0;
     }
-    key = D_0023A890[member->id];
+    key = gPartyOrderKeys[member->id];
     for (i = 0; i < count; i++) {
-        if (key < D_0023A890[((Member *)PartyMemberGet(i))->id]) {
+        if (key < gPartyOrderKeys[((Member *)PartyMemberGet(i))->id]) {
             for (j = count - 1; j >= i; j--) {
                 gParty.members[j + 1] = gParty.members[j];
             }

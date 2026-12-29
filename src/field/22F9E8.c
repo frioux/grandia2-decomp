@@ -7,7 +7,7 @@ typedef struct {
     f32 unk18;
 } S22F9E8_arg0;
 
-void func_0022F9E8(S22F9E8_arg0 *arg0, f32 *arg1) {
+void LightGetDirectionXYZMiniGameDraw(S22F9E8_arg0 *arg0, f32 *arg1) {
     *arg1 = arg0->unk10;
     *arg1 = arg0->unk14;
     *arg1 = arg0->unk18;
@@ -19,7 +19,7 @@ typedef struct {
     f32 unk40;
 } S22FA08_arg0;
 
-void func_0022FA08(S22FA08_arg0 *arg0, f32 fparg0, f32 fparg1) {
+void LightSetIntensityMiniGameDraw(S22FA08_arg0 *arg0, f32 fparg0, f32 fparg1) {
     arg0->unk3C = fparg0;
     arg0->unk40 = fparg1;
 }

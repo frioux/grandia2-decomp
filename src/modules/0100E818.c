@@ -33,7 +33,7 @@ typedef union {
 } FLO_union_type;
 extern fp_number_type __thenan_df;
 
-FLO_type func_0100E818(fp_number_type *src);
+FLO_type __pack_d_m100(fp_number_type *src);
 void __unpack_d(FLO_union_type *src, fp_number_type *dst);
 int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
@@ -53,7 +53,7 @@ static inline fp_number_type *nan(void) {
         return &__thenan_df;
 }
 
-FLO_type func_0100E818(fp_number_type *src) {
+FLO_type __pack_d_m100(fp_number_type *src) {
         FLO_union_type dst;
         fractype fraction = src->fraction.ll;
         int sign = src->sign;

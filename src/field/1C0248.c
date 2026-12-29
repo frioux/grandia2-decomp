@@ -17,7 +17,7 @@ typedef struct {
     f32 unk34;
 } MenuWheel;
 
-extern MenuWheel D_00237938;
+extern MenuWheel gMenuWheel;
 
 typedef struct {
     s32 handle;
@@ -164,8 +164,8 @@ typedef struct {
 
 extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
-extern MsgChannel D_00236D28[11];
-extern MsgBox D_00236CD0[2];
+extern MsgChannel gMsgChannels[11];
+extern MsgBox gMsgBoxes[2];
 extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
@@ -189,10 +189,10 @@ inline static s32 One(s32 page, s32 other, s32 one) {
 
 
 void MenuTutorialInput(void) {
-    if (D_00237938.unk34 < 160.0f) {
+    if (gMenuWheel.unk34 < 160.0f) {
         return;
     }
-    if (D_00237938.state != 0x10) {
+    if (gMenuWheel.state != 0x10) {
         return;
     }
     if (gFieldPad->pressed & 0xC0) {
@@ -200,118 +200,118 @@ void MenuTutorialInput(void) {
         if (gFieldPad->pressed & 0x40) {
             s32 turn;
 
-            if (D_00237938.choice < 4) {
-                s32 next = D_00237938.choice + 1;
+            if (gMenuWheel.choice < 4) {
+                s32 next = gMenuWheel.choice + 1;
 
-                if (D_00237938.page <= 1) {
-                    next = D_00237938.choice - 1;
+                if (gMenuWheel.page <= 1) {
+                    next = gMenuWheel.choice - 1;
                 }
-                D_00237938.choice = next & 3;
+                gMenuWheel.choice = next & 3;
             } else {
-                s32 next = D_00237938.choice + 1;
+                s32 next = gMenuWheel.choice + 1;
 
-                if (D_00237938.page <= 1) {
-                    next = D_00237938.choice - 1;
+                if (gMenuWheel.page <= 1) {
+                    next = gMenuWheel.choice - 1;
                 }
-                D_00237938.choice = next | 4;
+                gMenuWheel.choice = next | 4;
             }
-            turn = D_00237938.turn + 0x4000;
+            turn = gMenuWheel.turn + 0x4000;
 
-            if (D_00237938.page <= 1) {
-                turn = D_00237938.turn - 0x4000;
+            if (gMenuWheel.page <= 1) {
+                turn = gMenuWheel.turn - 0x4000;
             }
-            D_00237938.turn = turn;
+            gMenuWheel.turn = turn;
         } else {
             s32 turn;
 
-            if (D_00237938.choice < 4) {
-                s32 next = D_00237938.choice - 1;
+            if (gMenuWheel.choice < 4) {
+                s32 next = gMenuWheel.choice - 1;
 
-                if (D_00237938.page <= 1) {
-                    next = D_00237938.choice + 1;
+                if (gMenuWheel.page <= 1) {
+                    next = gMenuWheel.choice + 1;
                 }
-                D_00237938.choice = next & 3;
+                gMenuWheel.choice = next & 3;
             } else {
-                s32 next = D_00237938.choice - 1;
+                s32 next = gMenuWheel.choice - 1;
 
-                if (D_00237938.page <= 1) {
-                    next = D_00237938.choice + 1;
+                if (gMenuWheel.page <= 1) {
+                    next = gMenuWheel.choice + 1;
                 }
-                D_00237938.choice = next | 4;
+                gMenuWheel.choice = next | 4;
             }
-            turn = D_00237938.turn - 0x4000;
+            turn = gMenuWheel.turn - 0x4000;
 
-            if (D_00237938.page <= 1) {
-                turn = D_00237938.turn + 0x4000;
+            if (gMenuWheel.page <= 1) {
+                turn = gMenuWheel.turn + 0x4000;
             }
-            D_00237938.turn = turn;
+            gMenuWheel.turn = turn;
         }
-        if (D_00237938.turn < (-0x10000)) {
-            D_00237938.turn += 0x10000;
-        } else if (D_00237938.turn > 0x10000) {
-            D_00237938.turn -= 0x10000;
+        if (gMenuWheel.turn < (-0x10000)) {
+            gMenuWheel.turn += 0x10000;
+        } else if (gMenuWheel.turn > 0x10000) {
+            gMenuWheel.turn -= 0x10000;
         }
     }
     if (gFieldPad->pressed & 0x30) {
         MsgPlaySound(1);
-        if (!(D_00237938.page & 1)) {
+        if (!(gMenuWheel.page & 1)) {
             if (gFieldPad->pressed & 0x20) {
-                D_00237938.choice = Zero(D_00237938.page++, D_00237938.choice - 4, D_00237938.choice + 4);
-                D_00237938.spin += 8224.0f;
+                gMenuWheel.choice = Zero(gMenuWheel.page++, gMenuWheel.choice - 4, gMenuWheel.choice + 4);
+                gMenuWheel.spin += 8224.0f;
             } else {
-                if (D_00237938.choice < 4) {
-                    D_00237938.choice = Zero(D_00237938.page, D_00237938.choice - 2, D_00237938.choice + 2) & 3;
+                if (gMenuWheel.choice < 4) {
+                    gMenuWheel.choice = Zero(gMenuWheel.page, gMenuWheel.choice - 2, gMenuWheel.choice + 2) & 3;
                 } else {
-                    D_00237938.choice = Zero(D_00237938.page, D_00237938.choice - 2, D_00237938.choice + 2) | 4;
+                    gMenuWheel.choice = Zero(gMenuWheel.page, gMenuWheel.choice - 2, gMenuWheel.choice + 2) | 4;
                 }
-                D_00237938.page--;
-                D_00237938.spin += -24544.0f;
+                gMenuWheel.page--;
+                gMenuWheel.spin += -24544.0f;
             }
         } else {
             if (gFieldPad->pressed & 0x20) {
-                if (D_00237938.choice < 4) {
-                    D_00237938.choice = One(D_00237938.page, D_00237938.choice - 2, D_00237938.choice + 2) & 3;
+                if (gMenuWheel.choice < 4) {
+                    gMenuWheel.choice = One(gMenuWheel.page, gMenuWheel.choice - 2, gMenuWheel.choice + 2) & 3;
                 } else {
-                    D_00237938.choice = One(D_00237938.page, D_00237938.choice - 2, D_00237938.choice + 2) | 4;
+                    gMenuWheel.choice = One(gMenuWheel.page, gMenuWheel.choice - 2, gMenuWheel.choice + 2) | 4;
                 }
-                D_00237938.page++;
-                D_00237938.spin += 24544.0f;
+                gMenuWheel.page++;
+                gMenuWheel.spin += 24544.0f;
             } else {
-                D_00237938.choice = One(D_00237938.page--, D_00237938.choice + 4, D_00237938.choice - 4);
-                D_00237938.spin += -8224.0f;
+                gMenuWheel.choice = One(gMenuWheel.page--, gMenuWheel.choice + 4, gMenuWheel.choice - 4);
+                gMenuWheel.spin += -8224.0f;
             }
         }
-        D_00237938.page &= 3;
-        if (D_00237938.spin > 0x10000) {
-            D_00237938.spin -= 0x10000;
-        } else if (D_00237938.spin < (-0x10000)) {
-            D_00237938.spin += 0x10000;
+        gMenuWheel.page &= 3;
+        if (gMenuWheel.spin > 0x10000) {
+            gMenuWheel.spin -= 0x10000;
+        } else if (gMenuWheel.spin < (-0x10000)) {
+            gMenuWheel.spin += 0x10000;
         }
     }
-    D_00237938.choice &= 7;
+    gMenuWheel.choice &= 7;
     if (gFieldPad->pressed & 4) {
         MsgPlaySound(2);
-        switch (D_00237938.page) {
+        switch (gMenuWheel.page) {
             case 0:
-                D_00237938.base = 0;
+                gMenuWheel.base = 0;
                 break;
             case 1:
-                D_00237938.base = 0x2020;
+                gMenuWheel.base = 0x2020;
                 break;
             case 2:
-                D_00237938.base = 0x8000;
+                gMenuWheel.base = 0x8000;
                 break;
             case 3:
-                D_00237938.base = -0x5FE0;
+                gMenuWheel.base = -0x5FE0;
                 break;
         }
-        if (D_00237938.page < 2) {
-            D_00237938.unk28 = D_00237938.choice << 14;
+        if (gMenuWheel.page < 2) {
+            gMenuWheel.unk28 = gMenuWheel.choice << 14;
         } else {
-            D_00237938.unk28 = ((D_00237938.choice - 2) & 3) << 14;
+            gMenuWheel.unk28 = ((gMenuWheel.choice - 2) & 3) << 14;
         }
-        D_00237938.turn = 0;
-        D_00237938.spin = 0;
-        gMenuPage = gMenuWheelPages[D_00237938.choice] * 0x1000;
+        gMenuWheel.turn = 0;
+        gMenuWheel.spin = 0;
+        gMenuPage = gMenuWheelPages[gMenuWheel.choice] * 0x1000;
     }
 }

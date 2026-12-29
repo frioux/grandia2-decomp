@@ -1,9 +1,9 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 D_0016D6E8;
+extern s32 fxAfterimageSnap;
 
-void func_00120588(void) {
+void BtlSparksInit(void) {
     s32 i;
     SparkSlot *p = btlSparks;
 
@@ -11,5 +11,5 @@ void func_00120588(void) {
         p->data = 0;
         p++;
     }
-    D_0016D6E8 = 0;
+    fxAfterimageSnap = 0;
 }

@@ -1,8 +1,8 @@
 /* Score 1535: the collision loops; register use differs. */
 #include "common.h"
 #include "slots.h"
-#undef njUnitMatrix
-#define njUnitMatrix ((s32 (*)(s32))*(s32 *)njUnitMatrixSlot)
+#undef njUnitMatrixFn
+#define njUnitMatrixFn ((s32 (*)(s32))*(s32 *)njUnitMatrixSlot)
 
 typedef struct  {
     u8 pad0[8];
@@ -62,7 +62,7 @@ s32 func_001D2078(f32 *at, Box1D2078 *box) {
     Thing1D2078 *t;
 
     (*(void (**)(void))njPushMatrixExSlot)();
-    njUnitMatrix(0);
+    njUnitMatrixFn(0);
     turned = 0;
     if (flag & 4) {
         turned = 1;

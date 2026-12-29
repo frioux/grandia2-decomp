@@ -4,7 +4,7 @@
 extern void sceGsPutDispEnv(s32);
 extern void sceGsPutDrawEnv(s32);
 
-void func_00285A20(s32 arg0, s32 arg1) {
+void sceGsSwapDBuff(s32 arg0, s32 arg1) {
     s32 temp_s0;
     temp_s0 = arg1 & 1;
     sceGsPutDispEnv((temp_s0 * 0x28) + arg0);

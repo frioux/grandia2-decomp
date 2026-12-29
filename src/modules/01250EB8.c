@@ -11,7 +11,7 @@ extern s32 func_01250AE0(s32);
 extern s32 func_01250BA8(s32);
 extern s32 func_01251DE0(s32, s32);
 extern s32 func_012520C8();
-extern s32 func_01252378();
+extern s32 BtlMod125CameraShot();
 
 void func_01250EB8(s32 a0) {
     s32 v4;
@@ -28,11 +28,11 @@ void func_01250EB8(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!func_00158A78(a0)) {
+            if (!BtlEnemyMoveBegin(a0)) {
                 return;
             } else {
                 CameraStart(5, 96, a0, 0);
-                M(s32, a0, 0x118) = func_0010F410(76);
+                M(s32, a0, 0x118) = BattleAlloc(76);
                 v8 = M(s32, a0, 0x118);
                 M(s32, v8, 0x14) = M(s32, a0, 0x58);
                 M(s32, v8, 0x10) = 1;
@@ -42,7 +42,7 @@ void func_01250EB8(s32 a0) {
             }
         case 1:
             func_01250BA8(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || M(s32, v8, 0x10))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -81,12 +81,12 @@ void func_01250EB8(s32 a0) {
                 vC = UnitPartPosition(M(s32, v8, 0x14), 1);
                 M(Block12, v8, 24) = M(Block12, a0, 128);
                 M(s32, v8, 0x30) = 0;
-                M(f32, v8, 0x34) = ((1.0f / (func_0010C130(a0, 3, 0) - M(f32, a0, 0x38))) * 0.5f);
+                M(f32, v8, 0x34) = ((1.0f / (BtlMotionKeyTime(a0, 3, 0) - M(f32, a0, 0x38))) * 0.5f);
                 M(f32, v8, 0x24) = (*(f32 *)vC - M(f32, a0, 0x80));
-                M(f32, v8, 0x28) = ((func_00118688(M(s32, v8, 0x14)) - 2.3e+02f) + 0.0f);
+                M(f32, v8, 0x28) = ((BtlUnitTop(M(s32, v8, 0x14)) - 2.3e+02f) + 0.0f);
                 M(f32, v8, 0x2c) = (M(f32, vC, 0x8) - M(f32, a0, 0x88));
-                CameraStart(0, 128, a0, func_01252378);
-                func_00126978(32, 8.0f, 0.0f, 8.0f, 0.0f, 0);
+                CameraStart(0, 128, a0, BtlMod125CameraShot);
+                BtlCamShakeStart(32, 8.0f, 0.0f, 8.0f, 0.0f, 0);
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -110,7 +110,7 @@ void func_01250EB8(s32 a0) {
                 v10 = (s32)((u8 *)&((struct { u8 pad[220]; struct { u8 b[60]; } e[1]; } *)(M(s32, a0, 0x120)))->e[M(s32, a0, 0x74)]);
                 v14 = (M(s8, v10, 0x33) > 0 ? (((M(s8, v10, 0x32)) + 1) << 8) : 0);
                 UnitHitReaction(vC, M(s32, vC, 0xa8), 0.0f, (v14 | 1));
-                func_00126978(30, 0.0f, 6.0f, 0.0f, 6.0f, 1);
+                BtlCamShakeStart(30, 0.0f, 6.0f, 0.0f, 6.0f, 1);
                 M(s32, v8, 0x38) = 0;
                 M(s32, a0, 0x54)++;
             }
@@ -120,7 +120,7 @@ void func_01250EB8(s32 a0) {
             v14 = (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[M(s32, v8, 0x14)]);
             v10 = UnitPartPosition(M(s32, v8, 0x14), 1);
             M(f32, a0, 0x80) = *(f32 *)v10;
-            M(f32, a0, 0x84) = ((((func_00118688(M(s32, v8, 0x14)) - 2.3e+02f) + ((((f32)syRand()) / 32768.0f) * 2e+01f)) - 1e+01f) + 0.0f);
+            M(f32, a0, 0x84) = ((((BtlUnitTop(M(s32, v8, 0x14)) - 2.3e+02f) + ((((f32)syRand()) / 32768.0f) * 2e+01f)) - 1e+01f) + 0.0f);
             M(f32, a0, 0x88) = M(f32, v10, 0x8);
             if ((((f32)syRand()) / 32768.0f) < 0.13333334f) {
                 UnitHitReaction(v14, M(s32, v14, 0xa8), 0.0f, ((((f32)syRand()) / 32768.0f) < 0.25f ? 1 : 0));
@@ -128,21 +128,21 @@ void func_01250EB8(s32 a0) {
             if (KeyListFind(a0, 3, 0)) {
                 M(s32, v8, 0x38)++;
                 if (M(s32, v8, 0x38) == 2) {
-                    func_0010C908(a0, (M(f32, a0, 0x44) + 0.5f));
+                    BtlMotionSetTime(a0, (M(f32, a0, 0x44) + 0.5f));
                     M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
                     M(f32, a0, 0x40) = M(f32, a0, 0x44);
                     M(s32, a0, 0x34) = 0;
                     M(s32, v8, 0x40)++;
-                    func_00126978(60, 6.0f, 0.0f, 6.0f, 0.0f, 1);
+                    BtlCamShakeStart(60, 6.0f, 0.0f, 6.0f, 0.0f, 1);
                     M(f32, v8, 0x30) = 1.0f;
-                    M(f32, v8, 0x34) = ((1.0f / (func_0010C130(a0, 3, 0) - M(f32, a0, 0x38))) * 0.5f);
+                    M(f32, v8, 0x34) = ((1.0f / (BtlMotionKeyTime(a0, 3, 0) - M(f32, a0, 0x38))) * 0.5f);
                     M(f32, v8, 0x24) = (M(f32, a0, 0x80) - M(f32, v8, 0x18));
-                    M(f32, v8, 0x28) = (func_00118688(M(s32, v8, 0x14)) - M(f32, v8, 0x1c));
+                    M(f32, v8, 0x28) = (BtlUnitTop(M(s32, v8, 0x14)) - M(f32, v8, 0x1c));
                     M(f32, v8, 0x2c) = (M(f32, a0, 0x88) - M(f32, v8, 0x20));
-                    func_0011DEB0(a0, 0);
+                    BtlUnitHitAreaTargets(a0, 0);
                     M(s32, a0, 0x54)++;
                 } else {
-                    func_0010C908(a0, M(f32, a0, 0x40));
+                    BtlMotionSetTime(a0, M(f32, a0, 0x40));
                 }
             }
             break;
@@ -153,7 +153,7 @@ void func_01250EB8(s32 a0) {
             M(f32, a0, 0x84) = (M(f32, v8, 0x1c) + (M(f32, v8, 0x28) * M(f32, v8, 0x30)));
             M(f32, a0, 0x88) = (M(f32, v8, 0x20) + (M(f32, v8, 0x2c) * M(f32, v8, 0x30)));
             if (KeyListFind(a0, 3, 0)) {
-                func_00126978(32, 8.0f, 0.0f, 8.0f, 0.0f, 0);
+                BtlCamShakeStart(32, 8.0f, 0.0f, 8.0f, 0.0f, 0);
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -182,11 +182,11 @@ void func_01250EB8(s32 a0) {
             M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                func_0010C988(((u8 *)v20), 1);
+                BtlFindOpenSpots(((u8 *)v20), 1);
                 M(f32, a0, 0x8c) = v20[0];
                 M(f32, a0, 0x94) = v20[1];
             }
-            func_00158C98(a0);
+            BtlEnemyStartRecovery(a0);
             func_01250AE0(a0);
             break;
         }

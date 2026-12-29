@@ -2,18 +2,18 @@
 #include "slots.h"
 
 extern void *btlReadFile;
-extern s32 D_00161884;
+extern s32 btlAbortStatus;
 extern void func_00144880(void);
 extern void func_00144888(void);
-extern void *func_0010F410(s32 size);
+extern void *BattleAlloc(s32 size);
 
-void *func_00144890(s32 *name, void *buffer) {
+void *BtlFileLoad(s32 *name, void *buffer) {
     s32 sectors;
     s32 status;
     btlReadFile = 0;
     do {
         func_00144880();
-        if (D_00161884 < 0) {
+        if (btlAbortStatus < 0) {
             return 0;
         }
         btlReadFile = afsOpenByName(name, 0);
@@ -25,13 +25,13 @@ void *func_00144890(s32 *name, void *buffer) {
         btlReadFile = 0;
     } else {
         if (buffer == 0) {
-            buffer = func_0010F410(sectors << 11);
+            buffer = BattleAlloc(sectors << 11);
         }
         afsRead(btlReadFile, sectors, buffer);
         do {
             status = afsGetState(btlReadFile);
             func_00144888();
-            if (D_00161884 < 0) {
+            if (btlAbortStatus < 0) {
                 return 0;
             }
             if (status != 2) {
@@ -39,7 +39,7 @@ void *func_00144890(s32 *name, void *buffer) {
                     break;
                 }
                 func_00144880();
-                if (D_00161884 < 0) {
+                if (btlAbortStatus < 0) {
                     return 0;
                 }
                 njWaitVSync();

@@ -32,8 +32,8 @@ void func_01650458(s32 a0, s32 a1) {
         break;
     case 4:
         v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 1);
-        BattleFree(func_0010F748(((u8 *)&v8)));
-        M(s32, a1, 0x4) = func_0010F748(((u8 *)&v8));
+        BattleFree(BtlChunkUnpackAlloc(((u8 *)&v8)));
+        M(s32, a1, 0x4) = BtlChunkUnpackAlloc(((u8 *)&v8));
         *(s32 *)(M(s32, a1, 0x4)) = ((*(s32 *)(M(s32, a1, 0x4))) & 0xfffffff8);
         vC = M(s32, M(s32, a1, 0x4), 0x2c);
         *(s32 *)vC = ((*(s32 *)vC) & 0xfffffff8);
