@@ -27,14 +27,22 @@ typedef struct TenantRecord {
     u8 unk6;
     u8 senses;      /* TENANT_SENSE_* */
     s16 flagId;     /* the scenario flag that keeps it hidden */
+    s16 soundBase;  /* frames between its sounds */
+    s16 soundRange; /* and up to how many more, at random */
+    s16 sound;
+    s16 alertSound; /* made when the leader is seen */
+    s16 soundTimer;
 } TenantRecord;
 
 #define TENANT_SENSE_HEARING 1
 #define TENANT_SENSE_SIGHT 4
 
-/* The six places of a tenant's beat; a place at the origin is not used. */
+/* An area a tenant can be in, its middle and the six places of its beat; a
+ * place at the origin is not used. */
 typedef struct TenantPlaces {
-    u8 unk0[0x14];
+    u8 unk0[0x2];
+    s16 count;      /* how many places the beat has */
+    f32 x0, z0, x1, z1;
     f32 center[3];
     struct {
         f32 x, y, z;
@@ -59,7 +67,7 @@ typedef struct TenantChr {
     f32 speed;
     f32 vel[3];
     s32 dir;          /* 0x10000 is a turn */
-    u8 unk28[0xC];
+    f32 unk28[3];
     s32 turnStep;
     f32 from[3];
     s8 style;         /* which of the motion sets */
