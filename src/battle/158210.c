@@ -19,9 +19,9 @@ extern void BtlFindOpenSpots(ActorVec *, s32);
 #define FACE(actor, other)                                                                                             \
     TURN(btlUnits[other].position.x - (actor)->position.x, btlUnits[other].position.z - (actor)->position.z)
 
-/* A party member dodging: a side step, or with option 0x100 a warp away. */
+/* An enemy dodging: a side step, or with option 0x100 a warp away. */
 void BtlEnemyStateEvade(Actor *actor) {
-    MemberData *data = actor->data;
+    EnemyData *data = actor->data;
     f32 z;
     f32 left;
     f32 right;

@@ -7,7 +7,7 @@ void ChrTenantSlotsMoveAdd41(TenantChr *, s32, s32, f32, f32);
 extern s8 gChrTenantIconShown;
 extern f32 gChrTenantIcon[4];
 extern void ChrTenantAiRestart(s32, s32);
-extern s32 D_00246DA8;
+extern s32 gChrTenantFidgetSign;
 extern void FieldPolarOffset(f32 dist, f32 pitch, f32 yaw, f32 *out);
 s32 ChrTenantMoveToward(TenantChr *, f32 *, s32, s32);
 void OccsWakeById(s32);
@@ -107,7 +107,7 @@ s32 ChrTenantOpShowIcon(void *ctl, TenantChr *c, s32 radius, s32 time) {
 }
 
 /* Three short movements of a character: a shake, a hop aside and a spin. */
-s32 func_001D9200(s32 unused, TenantChr *c, s32 mode, s32 n) {
+s32 ChrTenantOpFidget(s32 unused, TenantChr *c, s32 mode, s32 n) {
     f32 at[3];
     f32 speed;
     s32 angle;
@@ -143,11 +143,11 @@ s32 func_001D9200(s32 unused, TenantChr *c, s32 mode, s32 n) {
                         flip = 0;
                     }
                     if (flip) {
-                        D_00246DA8 = -1;
+                        gChrTenantFidgetSign = -1;
                     } else {
-                        D_00246DA8 = 1;
+                        gChrTenantFidgetSign = 1;
                     }
-                    d = D_00246DA8;
+                    d = gChrTenantFidgetSign;
                     at[0] += d;
                     at[1] = c->model->pos[1] + height * d;
                     at[2] += d;
@@ -157,9 +157,9 @@ s32 func_001D9200(s32 unused, TenantChr *c, s32 mode, s32 n) {
                         flip = 0;
                     }
                     if (flip) {
-                        D_00246DA8 = -1;
+                        gChrTenantFidgetSign = -1;
                     } else {
-                        D_00246DA8 = 1;
+                        gChrTenantFidgetSign = 1;
                     }
                 } else if (mode == 5) {
                     switch ((c->wait & 0x18) >> 3) {
@@ -181,7 +181,7 @@ s32 func_001D9200(s32 unused, TenantChr *c, s32 mode, s32 n) {
                 if (mode == 4) {
                     speed = 4.0f;
                     angle = 180 - (s32) (c->model->ang[1] * 360.0 / 65536.0);
-                    angle += D_00246DA8 * 90;
+                    angle += gChrTenantFidgetSign * 90;
                     if (angle < -360) {
                         angle += 360;
                     }
@@ -219,7 +219,7 @@ s32 func_001D9200(s32 unused, TenantChr *c, s32 mode, s32 n) {
             }
             c->flags |= 0x40;
             c->model->motion = 1;
-            D_00246DA8 = 1;
+            gChrTenantFidgetSign = 1;
             c->model->frame = 0.0f;
             if (mode == 3) {
                 at[1] = c->model->pos[1] + height;

@@ -21,7 +21,7 @@ grep -il "third-party library code\|PS2 SDK library code" src/*/*.c src/lib/*.h
 Of the 620 files, 526 are in the main executable (with its share of libgcc),
 30 are battle modules' copies of libgcc, 34 are in FIELD, and the other 30
 are the overlays' copies of libgcc and the shared sources in `src/lib/`. In two of
-them (`src/battle/15FD18.c` and `src/movie/gcc_dtors.c`) the note names the
+them (`src/battle/gcc_dtors.c` and `src/movie/gcc_dtors.c`) the note names the
 one function that is libgcc's; the rest of the file is the game's (the other
 overlays' `gcc_dtors.c` hold only that function). Unfinished drafts of
 library functions under `parked/` carry the same notes and are not counted.

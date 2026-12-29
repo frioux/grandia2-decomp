@@ -18,9 +18,9 @@ extern s32 BtlUnitTurnToTarget(Actor *);
 extern void AiEnemyChooseCommand(Actor *, s32);
 extern void BtlUnitSetState(Actor *, s32);
 
-/* A party member between turns: back to its place, wait, choose a target. */
+/* An enemy between turns: back to its place, wait, choose a target. */
 void BtlEnemyStateWait(Actor *actor) {
-    MemberData *data = actor->data;
+    EnemyData *data = actor->data;
     Actor *target = &btlUnits[actor->target];
 
     switch (actor->state) {
