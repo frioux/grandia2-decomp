@@ -1,4 +1,4 @@
-/* score 115. Two saved registers are exchanged. */
+/* score 50. */
 #include "common.h"
 
 typedef struct Vec4 {
@@ -71,9 +71,13 @@ void func_001DD1B0(f32 *pos, f32 r) {
                 at.x = x;
                 at.y = y;
                 at.z = z;
-                ofs.x = a->ofs[0];
-                ofs.y = a->ofs[1];
-                ofs.z = a->ofs[2];
+                {
+                    f32 *from;
+
+                    ofs.x = (from = a->ofs)[0];
+                    ofs.y = a->ofs[1];
+                    ofs.z = a->ofs[2];
+                }
                 ofs.w = 1.0f;
                 (*(void (**)(s32))0x100A98)(0);
                 func_00214448(&at);
@@ -106,8 +110,9 @@ void func_001DD1B0(f32 *pos, f32 r) {
                 AreaList *l = D_00238EF0;
                 s32 c = l->count;
 
-                l->count = c + 1;
-                l->items[c] = a;
+                k = c;
+                l->count = k + 1;
+                l->items[k] = a;
             }
         }
     }
