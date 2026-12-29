@@ -1,8 +1,5 @@
-/* Score 795: the screen with the experience gauge. Built with the 991111
- * compiler. 20 bytes short: the disc keeps separate argument setup in the
- * two branches that place the button marks. */
-#pragma cc 991111-01
 #include "common.h"
+#pragma cc 991111-01
 #include "field_draw.h"
 
 typedef struct {
@@ -55,7 +52,7 @@ extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 extern void func_001BBDF8(s32 n, f32 x, f32 y);
-extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
+extern void MenuDrawHighlightBar(f32 x, f32 y, s32 width, s32 height);
 extern void func_001BC248(Gradient *gradient);
 extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
@@ -77,9 +74,7 @@ void MenuCardDrawWindows(void) {
     Info *info;
     Record *record;
     f32 ratio;
-    f32 offset;
     s32 i;
-    s32 x;
 
     choice = gMenuState[0xC4 / 4];
     member = gMenuState[0xC8 / 4];
@@ -111,7 +106,12 @@ void MenuCardDrawWindows(void) {
     ((Color *)poly.col)[3].c.a *= 1.0;
     for (i = 0; i < 2; i++) {
         if (member != i) {
-            poly.p[0].x = poly.p[2].x = (i >> 1) * 96 + ((i & 1) * 32 + 4) + 160;
+            s32 x;
+            s32 y;
+
+            x = (i >> 1) * 96;
+            y = (i & 1) * 32 + 4;
+            poly.p[0].x = poly.p[2].x = x + y + 160;
             poly.p[0].y = poly.p[1].y = 42.0f;
             poly.p[1].x = poly.p[3].x = poly.p[0].x + 21.0f;
             poly.p[2].y = poly.p[3].y = 66.0f;
@@ -119,6 +119,9 @@ void MenuCardDrawWindows(void) {
         }
     }
     for (i = 0; i < 2; i++) {
+        s32 x;
+        s32 y;
+
         x = (i >> 1) * 96 + 228;
         func_001BBDF8(i == 0 ? 7 : 1, (i & 1) * 32 + x - 64, 42.0f);
     }
@@ -140,13 +143,12 @@ void MenuCardDrawWindows(void) {
     if ((gMenuPage & 0xF0) == 0x10 || (gMenuPage & 0xF0) == 0x20) {
         MenuDrawTextCell(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);
         if (gMenuPage == 0xE810) {
-            offset = 432.0f;
+            MenuDrawTextCell(D_00237EA8, 6, windows.window[0].x + 432.0f, windows.window[0].y + 312.0f - 4.0f);
+            MenuDrawHighlightBar(windows.window[0].x + 432.0f + choice * 48, windows.window[0].y + 312.0f - 4.0f, choice ? 0x18 : 0x24, 0x18);
         } else {
-            offset = 384.0f;
+            MenuDrawTextCell(D_00237EA8, 6, windows.window[0].x + 384.0f, windows.window[0].y + 312.0f - 4.0f);
+            MenuDrawHighlightBar(windows.window[0].x + 384.0f + choice * 48, windows.window[0].y + 312.0f - 4.0f, choice ? 0x18 : 0x24, 0x18);
         }
-        MenuDrawTextCell(D_00237EA8, 6, windows.window[0].x + offset, windows.window[0].y + 312.0f - 4.0f);
-        MenuDrawHighlightBar(choice ? 0x18 : 0x24, 0x18, windows.window[0].x + offset + choice * 48,
-                      windows.window[0].y + 312.0f - 4.0f);
     } else if (D_00237298 == 0) {
         if (*D_0023A390 != 1 && *D_0023A390 != 2 && *D_0023A390 != 4 && *D_0023A390 != 3) {
             MenuDrawTextCell(D_00237EA8, 9, windows.window[0].x, windows.window[0].y + 312.0f - 4.0f);

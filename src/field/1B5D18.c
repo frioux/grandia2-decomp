@@ -1,5 +1,3 @@
-/* Score 1320: the list of saved games, with each one's place, time and
- * party. Same size; hoisted addresses and registers differ. */
 #include "common.h"
 #include "field_draw.h"
 
@@ -65,31 +63,29 @@ void MenuCardDrawPage(void) {
     Windows windows = D_00240B50;
     s32 list[8];
     NJS_POINT2 pos;
-    Table table;
-    s32 member;
-    Party *party;
-    Save *save;
+    Party *party = gSaveData;
+    Member *m = gMembers;
+    s32 member = gMenuState[0xC0 / 4];
+    Table table = D_00240BC0;
     s32 time;
     s32 count;
     s32 i;
     s32 j;
     s32 who;
     s32 level;
-    party = gSaveData;
-    table = D_00240BC0;
+
     sprite.tlist = &gMenuTexList;
     sprite.tanim = D_00237EA8;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    member = gMenuState[0xC0 / 4];
+
     if ((gMenuPage == 0xE800) || (gMenuPage == 0xE810)) {
-        save = &D_0023A390[member];
-        time = save->time / 30;
+        time = D_0023A390[member].time / 30;
         gMenuMemberCount = 0;
         for (i = 0; i < 8; i++) {
-            if (((save->members >> (7 - i)) & 1) && (!((save->hidden >> (7 - i)) & 1))) {
+            if (((D_0023A390[member].members >> (7 - i)) & 1) && (!((D_0023A390[member].hidden >> (7 - i)) & 1))) {
                 gMenuMembers[gMenuMemberCount++] = i;
             }
         }
@@ -110,11 +106,9 @@ void MenuCardDrawPage(void) {
             level = D_0023A390[member].level[who];
         } else {
             who = gMenuMembers[i];
-            level = gMembers[who].level;
+            m = &gMembers[who];
+            level = m->level;
         }
-        do {
-        }
-        while (0);
         pos.x = (windows.window[0].x + 48.0f) + (i * 132.0f);
         pos.y = windows.window[0].y + 240.0f;
         MenuDrawFaceLevel(pos, i, who, level);
@@ -126,8 +120,7 @@ void MenuCardDrawPage(void) {
         if (D_00237298 < 3) {
             MenuDrawCellColumn(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         }
-    } else
-        if ((((D_0023A390->state == 1) || (D_0023A390->state == 2)) || (D_0023A390->state == 4)) || (D_0023A390->state == 3)) {
+    } else if ((((D_0023A390->state == 1) || (D_0023A390->state == 2)) || (D_0023A390->state == 4)) || (D_0023A390->state == 3)) {
         if (D_00237298 < 3) {
             MenuDrawCellColumn(windows.window[0].x + 72.0f, (windows.window[0].y + 48.0f) + 12.0f);
         }
@@ -144,38 +137,24 @@ void MenuCardDrawPage(void) {
                 if (gMenuPage & 1) {
                     sprite.p.y = (windows.window[0].y + 48.0f) + (i * 72);
                 } else {
-                    do {
-                        sprite.p.y = (windows.window[0].y + 48.0f) + (i * 24);
-                    }
-                    while (0);
+                    sprite.p.y = (windows.window[0].y + 48.0f) + (i * 24);
                 }
                 MenuDrawNumber((D_0024683C + i) + 1, &sprite, -16.0f, 1, 2);
                 MenuDrawCell(gMenuDigitAnim, 19, sprite.p.x, sprite.p.y);
                 MenuDrawTextCell(D_00237EA8, 8, sprite.p.x + 12.0f, sprite.p.y);
-                save = &D_0023A390[D_0024683C + i];
-                do {
-                    if (save->state == 0) {
-                        time = save->time / 30;
-                        if (gMenuPage & 1) {
-                            do {
-                                sprite.p.y = (windows.window[0].y + 48.0f) + (i * 72);
-                            }
-                            while (0);
-                        } else {
-                            sprite.p.y = (windows.window[0].y + 48.0f) + (i * 24);
-                        }
-                        MenuDrawPlayTime(time, (windows.window[0].x + 456.0f) + 12.0f, sprite.p.y);
+                if (D_0023A390[D_0024683C + i].state == 0) {
+                    time = D_0023A390[D_0024683C + i].time / 30;
+                    if (gMenuPage & 1) {
+                        sprite.p.y = (windows.window[0].y + 48.0f) + (i * 72);
+                    } else {
+                        sprite.p.y = (windows.window[0].y + 48.0f) + (i * 24);
                     }
+                    MenuDrawPlayTime(time, (windows.window[0].x + 456.0f) + 12.0f, sprite.p.y);
                 }
-                while (0);
                 if (gMenuPage & 1) {
-                    save = &D_0023A390[D_0024683C + i];
-                    do {
-                    }
-                    while (0);
                     count = 0;
                     for (j = 0; j < 8; j++) {
-                        if (((save->members >> (7 - j)) & 1) && (!((save->hidden >> (7 - j)) & 1))) {
+                        if (((D_0023A390[D_0024683C + i].members >> (7 - j)) & 1) && (!((D_0023A390[D_0024683C + i].hidden >> (7 - j)) & 1))) {
                             list[count++] = j;
                         }
                     }

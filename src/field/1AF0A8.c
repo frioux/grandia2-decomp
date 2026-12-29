@@ -1,5 +1,3 @@
-/* Score 345: the equipment screen. Same size; the two loads and stores that set
- * the figure's x in the loop, and three branch offsets, differ. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
@@ -86,6 +84,7 @@ void MenuEquipDrawWindows(void) {
     s32 i;
     s32 diff;
     f32 step;
+
     who = gMenuState[0x30 / 4];
     slot = gMenuState[0x34 / 4];
     row = gMenuState[0x38 / 4];
@@ -115,85 +114,84 @@ void MenuEquipDrawWindows(void) {
             MemberRecalcStats(&buf[0], 0, 0, 0, 3);
             MemberEquip(&buf[0], -1, 0, 3);
             if (gMenuPage == 0x2200) {
-            (*(s32 (**)(void *, void *, s32))memcpySlot)(&buf[1], m, sizeof(Member));
-            MemberRecalcStats(&buf[1], 0, 0, 0, 3);
-            MemberEquip(&buf[1], slot, gMenuEntryLists[(slot << 8) + row].id, 0);
-        }
+                (*(s32 (**)(void *, void *, s32))memcpySlot)(&buf[1], m, sizeof(Member));
+                MemberRecalcStats(&buf[1], 0, 0, 0, 3);
+                MemberEquip(&buf[1], slot, gMenuEntryLists[(slot << 8) + row].id, 0);
+            }
             D_00237BE8[2].texid = 1;
             for (i = 0; i < 4; i++) {
-            MenuDrawTextCell(D_00237BE8, 2, screen->items.window.x + 120.0f, screen->items.window.y + (i * 0x18));
-            sprite.p.x = screen->items.window.x + 120.0f;
-            sprite.tlist = &gMenuTexList;
-            sprite.tanim = gMenuDigitAnim;
-            D_00237BE8[2].texid++;
-            sprite.p.x = *(volatile f32 *)&sprite.p.x + 60.0f;
-            sprite.p.y = screen->items.window.y + (i * 0x18);
-            switch (i) {
-                case 0:
-                    MenuDrawNumber(buf[0].stat[0], &sprite, -16.0f, 1, 3);
-                    break;
-                case 1:
-                    MenuDrawNumber(buf[0].stat[1], &sprite, -16.0f, 1, 3);
-                    break;
-                case 2:
-                    MenuDrawNumber(buf[0].stat[2], &sprite, -16.0f, 1, 3);
-                    break;
-                case 3:
-                    MenuDrawNumber(buf[0].stat[3], &sprite, -16.0f, 1, 3);
-                    break;
-            }
-            if (gMenuPage == 0x2200) {
+                MenuDrawTextCell(D_00237BE8, 2, screen->items.window.x + 120.0f, screen->items.window.y + (i * 0x18));
+                sprite.p.x = screen->items.window.x + 120.0f;
+                sprite.tlist = &gMenuTexList;
+                sprite.tanim = gMenuDigitAnim;
+                sprite.p.y = screen->items.window.y + (i * 0x18);
+                sprite.p.x += 60.0f;
+                D_00237BE8[2].texid++;
                 switch (i) {
                     case 0:
-                        number.value = buf[1].stat[0];
-                        diff = number.value - buf[0].stat[0];
+                        MenuDrawNumber(buf[0].stat[0], &sprite, -16.0f, 1, 3);
                         break;
                     case 1:
-                        number.value = buf[1].stat[1];
-                        diff = number.value - buf[0].stat[1];
+                        MenuDrawNumber(buf[0].stat[1], &sprite, -16.0f, 1, 3);
                         break;
                     case 2:
-                        number.value = buf[1].stat[2];
-                        diff = number.value - buf[0].stat[2];
+                        MenuDrawNumber(buf[0].stat[2], &sprite, -16.0f, 1, 3);
                         break;
                     case 3:
-                        number.value = buf[1].stat[3];
-                        diff = number.value - buf[0].stat[3];
+                        MenuDrawNumber(buf[0].stat[3], &sprite, -16.0f, 1, 3);
                         break;
                 }
-                number.padding = 1;
-                number.wide = 0;
-                number.pri = -16.0f;
-                number.digits = 3;
-                if (diff != 0) {
-                    sprite.tlist = &gMenuTextTexList;
-                    sprite.tanim = D_00237BE8;
-                    DrawSprite2D(&sprite, 7, -16.0f, 0x22);
-                    step = 12.0f;
-                    number.color = 0;
-                    number.suffix = 0;
-                    sprite.p.x = (sprite.p.x + step) + step;
-                    if (diff > 0) {
-                        number.color = 3;
-                    } else
-                        if (diff <= -1) {
-                        number.color = 2;
+                if (gMenuPage == 0x2200) {
+                    switch (i) {
+                        case 0:
+                            number.value = buf[1].stat[0];
+                            diff = number.value - buf[0].stat[0];
+                            break;
+                        case 1:
+                            number.value = buf[1].stat[1];
+                            diff = number.value - buf[0].stat[1];
+                            break;
+                        case 2:
+                            number.value = buf[1].stat[2];
+                            diff = number.value - buf[0].stat[2];
+                            break;
+                        case 3:
+                            number.value = buf[1].stat[3];
+                            diff = number.value - buf[0].stat[3];
+                            break;
                     }
-                    MenuDrawNumberEx(&sprite, &number);
+                    number.padding = 1;
+                    number.wide = 0;
+                    number.pri = -16.0f;
+                    number.digits = 3;
+                    if (diff != 0) {
+                        sprite.tlist = &gMenuTextTexList;
+                        sprite.tanim = D_00237BE8;
+                        DrawSprite2D(&sprite, 7, -16.0f, 0x22);
+                        step = 12.0f;
+                        number.color = 0;
+                        number.suffix = 0;
+                        sprite.p.x = (sprite.p.x + step) + step;
+                        if (diff > 0) {
+                            number.color = 3;
+                        } else if (diff <= -1) {
+                            number.color = 2;
+                        }
+                        MenuDrawNumberEx(&sprite, &number);
+                    }
                 }
             }
-        }
             if (gMenuPage == 0x2200) {
-            func_001B9E58(&buf[1], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
-        } else {
-            func_001B9E58(&buf[0], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
-        }
+                func_001B9E58(&buf[1], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
+            } else {
+                func_001B9E58(&buf[0], screen->items.window.x, (windows.window[2].y + 120.0f) - 4.0f);
+            }
             if (gMenuPage == 0x2100) {
-            memcpy(&w, &screen->info, sizeof(MovingWindow));
-            w.window.height = 0;
-            w.window.y += 40.0f;
-            MenuMovingWindowDrawDivider(&w, 0);
-        }
+                memcpy(&w, &screen->info, sizeof(MovingWindow));
+                w.window.height = 0;
+                w.window.y += 40.0f;
+                MenuMovingWindowDrawDivider(&w, 0);
+            }
             memcpy(&w, &screen->items, sizeof(MovingWindow));
             w.window.height = 0;
             w.window.y += 112.0f;
