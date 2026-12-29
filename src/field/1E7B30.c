@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct OccExit {
     u8 pad0[4];
@@ -50,7 +43,7 @@ void FldInputLockSet(s32, s32);
 void FldObjMoveToDirect(ExitChr *, f32 *, s32, f32);
 
 void OccMapJumpForwardStart(OccEntry *o) {
-    OccExit *s = (OccExit *)((u8 *)(o) + 0x20);
+    OccExit *s = (OccExit *)o->params.raw;
     ExitChr *e;
     s32 type;
     s32 time;

@@ -1,122 +1,95 @@
 #include "common.h"
+#include "field_movecmd.h"
 
-extern void FldMoveCmdFree(void *);
-extern void FldMoveCmdUpdateGlobal1(void *);
-extern void FldMoveCmdUpdateGlobal2(void *);
-extern void FldMoveCmdUpdateGlobal3(void *);
-extern void FldMoveCmdUpdateGlobal4(void *);
+extern void FldMoveCmdUpdateGlobal1(FldMoveCmd *);
+extern void FldMoveCmdUpdateGlobal2(FldMoveCmd *);
+extern void FldMoveCmdUpdateGlobal3(FldMoveCmd *);
+extern void FldMoveCmdUpdateGlobal4(FldMoveCmd *);
 extern u8 gFieldMenuOpen;
-extern void *fldMoveCmdGlobalList;
+extern FldMoveCmd *fldMoveCmdGlobalList;
 
+/* Runs the global commands and frees the finished ones. */
 void FldMoveCmdGlobalUpdate(void) {
-    s8 temp_v1;
-    void *temp_v0;
-    void *var_s0;
-    void *var_s2;
-    var_s0 = fldMoveCmdGlobalList;
-    var_s2 = 0;
-    if (var_s0 != 0) {
-        do {
-            temp_v1 = *((s8 *) (((u8 *) var_s0) + 2));
-            switch (temp_v1) {
-                case 1:
-                    FldMoveCmdUpdateGlobal1(var_s0);
-                    break;
-                case 2:
-                    if (gFieldMenuOpen == 0) {
-                    FldMoveCmdUpdateGlobal2(var_s0);
-                }
-                    break;
-                case 3:
-                    if (gFieldMenuOpen == 0) {
-                    FldMoveCmdUpdateGlobal3(var_s0);
-                }
-                    break;
-                case 4:
-                    if (gFieldMenuOpen == 0) {
-                    FldMoveCmdUpdateGlobal4(var_s0);
-                }
-                    break;
+    FldMoveCmd *cmd;
+    FldMoveCmd *prev = NULL;
+
+    for (cmd = fldMoveCmdGlobalList; cmd != NULL; cmd = cmd->next) {
+        switch (cmd->kind) {
+        case 1:
+            FldMoveCmdUpdateGlobal1(cmd);
+            break;
+        case 2:
+            if (gFieldMenuOpen == 0) {
+                FldMoveCmdUpdateGlobal2(cmd);
             }
-            if ((*((s8 *) (((u8 *) var_s0) + 4))) == 3) {
-                temp_v0 = *((void **) (((u8 *) var_s0) + 0x24));
-                if (var_s2 == 0) {
-                    fldMoveCmdGlobalList = temp_v0;
-                } else {
-                    *((void **) (((u8 *) var_s2) + 0x24)) = temp_v0;
-                }
-                FldMoveCmdFree(var_s0);
-            } else {
-                var_s2 = var_s0;
+            break;
+        case 3:
+            if (gFieldMenuOpen == 0) {
+                FldMoveCmdUpdateGlobal3(cmd);
             }
-            var_s0 = *((void **) (((u8 *) var_s0) + 0x24));
+            break;
+        case 4:
+            if (gFieldMenuOpen == 0) {
+                FldMoveCmdUpdateGlobal4(cmd);
+            }
+            break;
         }
-        while (var_s0 != 0);
+        if (cmd->state == 3) {
+            if (prev == NULL) {
+                fldMoveCmdGlobalList = cmd->next;
+            } else {
+                prev->next = cmd->next;
+            }
+            FldMoveCmdFree(cmd);
+        } else {
+            prev = cmd;
+        }
     }
 }
 
 void FldMoveCmdGlobalFreeAll(void) {
-    void *temp_v0;
-    void *var_s0;
-    temp_v0 = fldMoveCmdGlobalList;
-    if (temp_v0 != 0) {
-        var_s0 = *((void **) (((u8 *) temp_v0) + 0x24));
-        FldMoveCmdFree(temp_v0);
-        fldMoveCmdGlobalList = 0;
-        if (var_s0 != 0) {
-            do {
-                FldMoveCmdFree(var_s0);
-                var_s0 = *((void **) (((u8 *) var_s0) + 0x24));
-            }
-            while (var_s0 != 0);
+    FldMoveCmd *first = fldMoveCmdGlobalList;
+    FldMoveCmd *cmd;
+
+    if (first != NULL) {
+        cmd = first->next;
+        FldMoveCmdFree(first);
+        fldMoveCmdGlobalList = NULL;
+        for (; cmd != NULL; cmd = cmd->next) {
+            FldMoveCmdFree(cmd);
         }
     }
 }
 
-typedef struct Node {
-    u8 pad0[0x24];
-    struct Node *next;
-    u8 pad28[4];
-    struct Node *child;
-} Node;
-
-typedef struct {
-    s16 kind;
-    u8 pad2[0x2A];
-    Node *first;
-    u8 pad30[0x88];
-    Node *other;
-} Owner;
-
-void FldObjMoveCmdAppend(Owner *owner, Node *node) {
-    Node **head = owner->kind == 0x14 ? &owner->first : &owner->other;
-    Node *last;
-    Node *next;
+void FldObjMoveCmdAppend(FldMoveCmdOwner *owner, FldMoveCmd *cmd) {
+    FldMoveCmd **head = owner->type == 0x14 ? &owner->moveCmds : &owner->otherMoveCmds;
+    FldMoveCmd *last;
 
     if (*head == NULL) {
-        *head = node;
-        node->next = NULL;
+        *head = cmd;
+        cmd->next = NULL;
         return;
     }
     last = *head;
     while (last->next != NULL) {
         last = last->next;
     }
-    last->next = node;
-    node->next = NULL;
+    last->next = cmd;
+    cmd->next = NULL;
 }
 
-void FldObjMoveCmdAppendDirect(Node *parent, Node *node) {
-    Node *next;
+/* The same for an object whose list is always the one at 0x2C. */
+void FldObjMoveCmdAppendDirect(FldMoveCmdOwner *owner, FldMoveCmd *cmd) {
+    FldMoveCmd *last;
 
-    if (parent->child == NULL) {
-        parent->child = node;
+    if (owner->moveCmds == NULL) {
+        owner->moveCmds = cmd;
         return;
     }
-    parent = parent->child;
-    while (parent->next != NULL) {
-        parent = parent->next;
+    last = owner->moveCmds;
+    while (last->next != NULL) {
+        last = last->next;
     }
-    parent->next = node;
-    node->next = NULL;
+    last->next = cmd;
+    cmd->next = NULL;
 }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef struct MotModel {
     u8 pad0[0x44];
@@ -18,14 +19,6 @@ typedef struct MotEnemy {
     u8 padA[0x16];
     s32 angle;
 } MotEnemy;
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
 
 typedef struct OccWalk {
     s16 kind;
@@ -52,13 +45,13 @@ void ChrObjSetMotionFrameOccOp(MotModel *, f32);
 void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 
 void OccMotionTimedForward(OccEntry *o) {
-    OccWalk *s = (OccWalk *)((u8 *)(o) + 0x20);
+    OccWalk *s = (OccWalk *)o->params.raw;
     MotModel *m = s->model;
     MotChr *e = 0;
     MotEnemy *f = 0;
     s32 n;
 
-    switch (((OccWalk *)((u8 *)(o) + 0x20))->kind) {
+    switch (((OccWalk *)o->params.raw)->kind) {
     case 1:
         e = ChrTenantGet(s->id);
         break;

@@ -1,26 +1,17 @@
 #include "common.h"
 #pragma oldas
+#include "field_movecmd.h"
 
-typedef struct {
-    s32 used;
-    u8 pad4[0x28];
-} CharacterSlot;
-
-typedef struct {
-    s32 capacity;
-    CharacterSlot slots[1];
-} CharacterPool;
-
-extern CharacterPool *fldMoveCmdPool;
-extern s32 fldMoveCmdGlobalList;
+extern FldMoveCmdPool *fldMoveCmdPool;
+extern FldMoveCmd *fldMoveCmdGlobalList;
 extern s32 gFieldTalkActor;
 
-/* drops every character, keeping the pool */
+/* Drops every move command, keeping the pool. */
 void FldMoveCmdPoolClear(void) {
     s32 i;
 
     gFieldTalkActor = 0;
-    for (i = 0; i < fldMoveCmdPool->capacity; i++) {
+    for (i = 0; i < fldMoveCmdPool->count; i++) {
         fldMoveCmdPool->slots[i].used = 0;
     }
     fldMoveCmdGlobalList = 0;

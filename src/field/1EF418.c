@@ -1,25 +1,6 @@
 #include "common.h"
+#include "field_occ.h"
 #include "slots.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccChrMove {
-    s16 target;
-    s16 id;
-    f32 pos[3];
-    f32 speed;
-    s16 yaw;
-    s16 mode;
-    s16 time;
-    s16 area;
-    f32 vel[3];
-} OccChrMove;
 
 typedef struct OccModel {
     u8 pad0[8];
@@ -55,11 +36,11 @@ void VecRotateY(f32 *, s32);
 void func_00227DD8(s32);
 
 void OccChrMoveForward(OccEntry *o) {
-    OccChrMove *a = (OccChrMove *)((u8 *)(o) + 0x20);
+    OccChrMove *a = (OccChrMove *)o->params.raw;
     s32 i;
     s32 n;
 
-    switch (((OccChrMove *)((u8 *)(o) + 0x20))->target) {
+    switch (((OccChrMove *)o->params.raw)->target) {
     case 0: {
         OccChr *c = ChrTenantGet(a->id);
         switch (a->mode) {

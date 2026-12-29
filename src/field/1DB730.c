@@ -1,12 +1,11 @@
 #include "common.h"
+#include "field_tenant.h"
 
-extern u32 *chrTenantAreas;
-
-s32 ChrTenantAreaSetUsed(u32 arg0) {
-    if (arg0 >= 0x9EU) {
-        *chrTenantAreas = 0x9D;
+s32 ChrTenantAreaSetUsed(u32 count) {
+    if (count >= 0x9E) {
+        chrTenantAreas->count = 0x9D;
         return 0;
     }
-    *chrTenantAreas = arg0;
+    chrTenantAreas->count = count;
     return 1;
 }

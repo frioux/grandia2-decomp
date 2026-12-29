@@ -1,17 +1,15 @@
 #include "common.h"
+#include "field_stream.h"
+#include "slots.h"
 
-extern s32 gMcWork;
+void McWorkReset(s32 slot) {
+    FieldStream *stream = &gMcWork[slot];
 
-void McWorkReset(s32 arg0) {
-    s32 (*new_var)(void *, s32, s32);
-    void *temp_v1;
-    temp_v1 = gMcWork + (arg0 * 0x5C);
-    *((s32 *) (((u8 *) temp_v1) + 8)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0xC)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x10)) = 0;
-    *((s16 *) (((u8 *) temp_v1) + 0)) = 0;
-    *((s16 *) (((u8 *) temp_v1) + 2)) = 0;
-    new_var = (s32 (*)(void *, s32, s32)) (*((s32 *) 0x10199C));
-    *((s32 *) (((u8 *) temp_v1) + 0x50)) = 0;
-    new_var(temp_v1 + 0x14, 0, 0x38);
+    stream->unk8 = 0;
+    stream->unkC = 0;
+    stream->unk10 = 0;
+    stream->command = 0;
+    stream->done = 0;
+    stream->buffer = NULL;
+    ((s32 (*)(void *, s32, s32))*(s32 *)memsetSlot)(stream->status, 0, sizeof(stream->status));
 }

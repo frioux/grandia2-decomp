@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef struct AlphaModel {
     u8 pad0[0x34];
@@ -12,14 +13,6 @@ typedef struct AlphaChr {
     u8 pad10[0x14];
     AlphaModel *model2;
 } AlphaChr;
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
 
 typedef struct OccAlpha {
     s16 target;
@@ -44,7 +37,7 @@ void OccEnd(OccEntry *);
 void OccInterpVec(OccEntry *, f32 *);
 
 void OccAlphaUpdate(OccEntry *obj) {
-    OccAlpha *a = (OccAlpha *)((u8 *)(obj) + 0x20);
+    OccAlpha *a = (OccAlpha *)obj->params.raw;
     f32 v[4];
     s32 i;
 
@@ -89,7 +82,7 @@ void OccAlphaUpdate(OccEntry *obj) {
     case 3:
     case 4:
         OccInterpVec(obj, v);
-        switch (((OccAlpha *)((u8 *)(obj) + 0x20))->target) {
+        switch (((OccAlpha *)obj->params.raw)->target) {
         case 0:
             FldObjGet(a->id)->alpha = v[0];
             break;

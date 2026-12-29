@@ -1,5 +1,6 @@
 #include "common.h"
+#include "field_occ.h"
 
-void OccPartCollapseBackwardStart(void *arg0) {
-    *(s16 *)((u8 *)(arg0) + 0) = (s16) (*(u8 *)((u8 *)(arg0) + 0x26) + 1);
+void OccPartCollapseBackwardStart(OccEntry *o) {
+    o->timer = o->params.partCollapse.backTime + 1;
 }

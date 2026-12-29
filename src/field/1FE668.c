@@ -1,8 +1,9 @@
 #include "common.h"
-#include "field_gph.h"
+#include "field_obj.h"
 
-void ChrObjSetRotationVecMapLoad(Turned18 *object, f32 *degrees) {
-    object->angle[0] = degrees[0] * 65536.0 / 360.0;
-    object->angle[1] = degrees[1] * 65536.0 / 360.0;
-    object->angle[2] = degrees[2] * 65536.0 / 360.0;
+/* Sets the node's angles from degrees. */
+void ChrObjSetRotationVecMapLoad(FieldObj2 *node, f32 *deg) {
+    node->ang[0] = (s32)(deg[0] * 65536.0 / 360.0);
+    node->ang[1] = (s32)(deg[1] * 65536.0 / 360.0);
+    node->ang[2] = (s32)(deg[2] * 65536.0 / 360.0);
 }

@@ -1,9 +1,11 @@
-/* The parameters of an occasion's actions (src/field/1E3AC8.c onwards), one
- * struct for each kind, as the files that run them share them. */
 #ifndef FIELD_OCC_H
 #define FIELD_OCC_H
 
 #include "common.h"
+
+/* The field's OCC objects: doors, switches, moving floors, traps and so on.
+ * Each has a kind, which picks its handlers from tables indexed by kind, and
+ * that kind's parameters. */
 
 typedef struct OccCondTerm {
     s16 type;
@@ -64,7 +66,7 @@ typedef struct OccSwitch {
     u16 time;
     s16 interval;
     s16 ramp;
-    s16 unk10;
+    s16 sound;
     s16 cur;
     s16 wait;
 } OccSwitch;
@@ -133,10 +135,8 @@ typedef struct OccTrap {
     s16 knock;
     s16 dir;
     s16 size;
-    f32 unk8;
-    f32 scale;
-    u16 hit;
-    u16 stun;
+    f32 depth;
+    s16 mask;
 } OccTrap;
 
 typedef struct OccCamScript {
@@ -161,6 +161,14 @@ typedef struct OccShake {
     s32 rot[3];
     s32 swing[3];
 } OccShake;
+
+typedef struct OccSound {
+    f32 pos[3];
+    u8 padC[4];
+    s16 se;
+    s16 unk12;
+    u16 mode;
+} OccSound;
 
 typedef struct OccObjParam {
     s16 id;
@@ -190,6 +198,18 @@ typedef struct OccLadder {
     f32 end1[3];
     f32 unk18;
 } OccLadder;
+
+typedef struct OccChrMove {
+    s16 target;
+    s16 id;
+    f32 pos[3];
+    f32 speed;
+    s16 yaw;
+    s16 mode;
+    s16 time;
+    s16 area;
+    f32 vel[3];
+} OccChrMove;
 
 typedef struct OccFogFade {
     u8 rgb[3];
@@ -327,6 +347,30 @@ typedef struct OccScreenFx {
     f32 unkC;
 } OccScreenFx;
 
+typedef struct OccMapEffect {
+    f32 pos[3];
+    u8 padC[4];
+    u8 unk10;
+    u8 pad11;
+    u8 effect;
+    u8 pad13;
+    s16 id;
+    s16 part;
+    s16 unk18;
+    s16 unk1A;
+} OccMapEffect;
+
+typedef struct OccCameraSetPos {
+    f32 pos[3];
+    u8 padC[4];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    f32 unk1C;
+    f32 fov;
+    u8 unk24;
+} OccCameraSetPos;
+
 typedef struct OccMapReload {
     u8 unk0;
     u8 unk1;
@@ -384,5 +428,111 @@ typedef struct OccQuake {
     f32 strength;
     s32 time;
 } OccQuake;
+
+typedef struct OccMove {
+    s16 target;             /* 0 models, 1 event areas, 3 lights, ... */
+    s16 ease;
+    s16 id;
+    s16 part;
+    s16 last;
+    s16 time;
+    f32 to[3];
+    s16 interval;
+    u8 pad1A[2];
+    f32 accel;
+    s16 sound;
+    u8 pad22[2];
+    f32 from[3];
+    f32 delta[3];
+    s16 count;
+} OccMove;
+
+/* a model's frame animation (kind 22) */
+typedef struct OccFrameAnim {
+    s16 id;
+    u16 delay;
+    u8 pad4[0xC];
+    s32 loop;               /* the frame it goes back to */
+    s32 end;
+    s32 frame;
+    s16 wait;
+} OccFrameAnim;
+
+typedef union OccParams {
+    u8 raw[0x58];
+    OccMapJump mapJump;
+    OccFrameAnim frameAnim;
+    OccMove move;
+    OccTween tween;
+    OccSwitch sw;
+    OccMotion motion;
+    OccMotionCtrl motionCtrl;
+    OccPartFlip partFlip;
+    OccPath path;
+    OccPartPair partPair;
+    OccTrap trap;
+    OccCamScript camScript;
+    OccShake shake;
+    OccSound sound;
+    OccObjParam objParam;
+    OccChrFlag chrFlag;
+    OccLadder ladder;
+    OccChrMove chrMove;
+    OccFogFade fogFade;
+    OccMisc misc;
+    OccUvScroll uvScroll;
+    OccStateSet stateSet;
+    OccMovie movie;
+    OccAlphaPulse alphaPulse;
+    OccPartCollapse partCollapse;
+    OccWipe wipe;
+    OccMotionTimed motionTimed;
+    OccChrFlags chrFlags;
+    OccLensFlare lensFlare;
+    OccScreenFx screenFx;
+    OccMapEffect mapEffect;
+    OccCameraSetPos cameraSetPos;
+    OccMapReload mapReload;
+    OccVibrate vibrate;
+    OccChrFace chrFace;
+    OccChrTurn chrTurn;
+    OccChrLook chrLook;
+    OccParticle particle;
+    OccQuake quake;
+} OccParams;
+
+typedef struct OccEntry {
+    s16 timer;
+    s16 state;
+    s16 id;
+    s16 unk6;
+    OccCond cond;
+    u16 flags;
+    s16 kind;
+    u16 unk1A;
+    u16 unk1C;
+    u16 unk1E;
+    OccParams params;
+} OccEntry;
+
+typedef struct OccTable {
+    s32 count;
+    OccEntry *items;
+} OccTable;
+
+extern OccTable *occTable;
+
+/* A kind's handler; the tables are indexed by OccEntry.kind. */
+typedef void (*OccFunc)(OccEntry *);
+
+extern OccFunc occBeginTable[];     /* begin */
+extern OccFunc occEndTable[];     /* end */
+extern OccFunc occForwardStartTable[];     /* forward, first frame */
+extern OccFunc occForwardTable[];     /* forward */
+extern OccFunc occBackwardStartTable[];     /* backward, first frame */
+extern OccFunc occBackwardTable[];     /* backward */
+
+OccEntry *OccFindById(s32 id);
+void OccWake(s16 index);
 
 #endif

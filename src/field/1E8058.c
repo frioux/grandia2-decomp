@@ -1,29 +1,6 @@
 #include "common.h"
+#include "field_occ.h"
 
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
-
-typedef struct OccMove {
-    s16 target;
-    s16 ease;
-    s16 id;
-    s16 part;
-    s16 unk8;
-    s16 time;
-    f32 to[3];
-    s16 frames;
-    u8 pad1A[6];
-    s16 sound;
-    u8 pad22[2];
-    f32 from[3];
-    f32 delta[3];
-    s16 count;
-} OccMove;
 
 typedef struct MovePos {
     u8 pad0[8];
@@ -63,7 +40,7 @@ s32 SndAlloc(s16);
 void SndPlay(s32, s16);
 
 void OccMoveForwardStart(OccEntry *o) {
-    OccMove *s = (OccMove *)((u8 *)(o) + 0x20);
+    OccMove *s = (OccMove *)o->params.raw;
     void *m;
     MovePos *p;
     MoveFlare *f;
@@ -75,13 +52,13 @@ void OccMoveForwardStart(OccEntry *o) {
         s->delta[0] = s->to[0];
         s->delta[1] = s->to[1];
         s->delta[2] = s->to[2];
-        s->count = s->frames;
+        s->count = s->interval;
         break;
     case 1:
     case 2:
     case 3:
     case 4:
-        switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccMove *)o->params.raw)->target) {
         case 0:
             m = FldObjGet(s->id);
             if (m == 0) {

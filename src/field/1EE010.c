@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 
 typedef struct VisModel {
     s32 unk0;
@@ -9,14 +10,6 @@ typedef struct VisPart {
     s32 unk0;
     u32 flags;
 } VisPart;
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
 
 typedef struct OccVis {
     s16 id;
@@ -38,7 +31,7 @@ VisPart *ChrModelFindPart(VisModel *, s32);
 s32 EvtAreaGetResult(s32);
 
 void func_001EE010(OccEntry *o) {
-    OccVis *s = (OccVis *)((u8 *)(o) + 0x20);
+    OccVis *s = (OccVis *)o->params.raw;
     f32 ang;
     f32 lo;
     f32 hi;

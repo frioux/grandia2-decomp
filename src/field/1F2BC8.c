@@ -1,11 +1,11 @@
 #include "common.h"
+#include "field_occs.h"
 
-extern s32 *occsTable;
 
-void OccsSetCount(s32 arg0) {
-    *occsTable = arg0;
+void OccsSetCount(s32 count) {
+    occsTable->count = count;
 }
 
 s32 func_001F2BD8(void) {
-    return *occsTable;
+    return occsTable->count;
 }

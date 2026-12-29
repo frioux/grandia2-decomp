@@ -1,75 +1,6 @@
 #include "common.h"
-
-typedef struct OccCondTerm {
-    s16 type;
-    s16 id;
-    s16 value;
-} OccCondTerm;
-
-typedef struct OccCond {
-    u16 op;
-    OccCondTerm terms[2];
-} OccCond;
-
-typedef struct OccsCmd {
-    s16 op;
-    s16 arg;
-} OccsCmd;
-
-typedef struct OccsEntry {
-    s8 state;
-    s8 idx;
-    s16 id;
-    u16 timer;
-    u16 flags;
-    s16 areaId;
-    OccCond cond;
-    OccsCmd cmds[32];
-} OccsEntry;
-
-typedef struct OccsTable {
-    s32 count;
-    OccsEntry *items;
-} OccsTable;
-
-typedef struct EvtArea {
-    s16 unk0;
-    s16 id;
-    s8 state;
-    s8 target;
-    s8 shape;
-    u8 flags;
-    s8 mode;
-    u8 chk;
-    s8 unkA;
-    s8 result;
-    void *link;
-    u16 start;
-    s16 count;
-    f32 pos[3];
-    f32 move[3];
-    f32 ofs[3];
-    f32 scale[3];
-    s32 rot[3];
-    f32 radius;
-    union {
-        f32 box[7];
-        struct {
-            f32 a[3];
-            f32 b[3];
-        } capsule;
-        struct {
-            f32 ofs[3];
-            f32 radius;
-            f32 height;
-        } cylinder;
-    } shapeData;
-} EvtArea;
-
-typedef struct EvtAreaTable {
-    s32 count;
-    EvtArea *areas;
-} EvtAreaTable;
+#include "field_occs.h"
+#include "field_evtarea.h"
 
 typedef struct ModelPos {
     u8 pad0[8];
@@ -83,11 +14,8 @@ typedef struct Chr {
     ModelPos *model;
 } Chr;
 
-extern OccsTable *occsTable;
-s32 OccCondCheck(OccCond *);
 s32 OccIsActive(s32);
 Chr *PartyMemberGet(s32);
-EvtArea *EvtAreaGet(s16);
 f32 FldCalcYaw(f32 *, f32 *);
 void OccWake(s16);
 void OccsWake(s16);

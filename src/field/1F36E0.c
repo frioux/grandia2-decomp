@@ -11,11 +11,19 @@ typedef struct Vec4 {
 f32 VuVecDot(Vec4 *, Vec4 *);
 f32 InvSqrt(f32);
 
+#define ASIN(x) asinf(x)
+
+/* The angle of a sine in degrees, rounded to the game's 16-bit angle steps. */
+static inline double AsinDegrees(f32 sine) {
+    return (double)(s32)((double)ASIN(sine) * 65536.0 / 6.283184) * 360.0 * (1.0 / 65536.0);
+}
+
 /* The pitch and heading, in degrees, of a unit direction. */
 void OccRotToVecStub(f32 *dir, f32 *angles) {
     Vec4 flat;
     f32 k;
-    if (0.999999f < ((f32) abs((s32) dir[1]))) {
+
+    if (0.999999f < (f32)abs((s32)dir[1])) {
         angles[1] = 0.0f;
         angles[0] = 90.0f;
         return;
@@ -26,14 +34,11 @@ void OccRotToVecStub(f32 *dir, f32 *angles) {
     flat.w = 0.0f;
     k = InvSqrt(VuVecDot(&flat, &flat));
     if (dir[2] < 0.0f) {
-        angles[1] = (((double) ((s32) ((((double) asinf((-dir[0]) * k)) * 65536.0) / 6.283184))) * 360.0) * (1.0 / 65536.0);
+        angles[1] = AsinDegrees(-dir[0] * k);
     } else if (dir[0] < 0.0f) {
-        angles[1] = 180.0 - ((((double) ((s32) ((((double) asinf((-dir[0]) * k)) * 65536.0) / 6.283184))) * 360.0) * (1.0 / 65536.0));
+        angles[1] = 180.0 - AsinDegrees(-dir[0] * k);
     } else {
-        angles[1] = (-180.0) - ((((double) ((s32) ((((double) asinf((-dir[0]) * k)) * 65536.0) / 6.283184))) * 360.0) * (1.0 / 65536.0));
+        angles[1] = -180.0 - AsinDegrees(-dir[0] * k);
     }
-    /* emits nothing; it keeps the jump's delay slot empty, as in the original */
-    do {
-    } while (0);
-    angles[0] = (((double) ((s32) ((((double) asinf(dir[1])) * 65536.0) / 6.283184))) * 360.0) * (1.0 / 65536.0);
+    angles[0] = AsinDegrees(dir[1]);
 }

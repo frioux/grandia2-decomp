@@ -45,8 +45,8 @@ typedef struct SndEmitter {
     s32 unk68;
 } SndEmitter;
 
-SndEmitter *SndGetEmitter(s32);
-void SndSetEmitterCount(s32);
+SndEmitter *func_0019C2C0(s32);
+void func_0019C308(s32);
 SndModel *ChrTenantGetChecked(s32);
 void *FldObjGet(s32);
 void AnglesToVec(f32 *, s32, s32);
@@ -55,10 +55,10 @@ void AnglesToVec(f32 *, s32, s32);
 void FldSndEmitterLoad(SndEmitterSrc *src, s32 n) {
     s32 i;
 
-    SndSetEmitterCount(n);
+    func_0019C308(n);
     for (i = 0; i < n; i++) {
         SndEmitterSrc *s = &src[i];
-        SndEmitter *d = SndGetEmitter(i);
+        SndEmitter *d = func_0019C2C0(i);
         d->id = s->id;
         d->se = s->se;
         d->slot = -1;

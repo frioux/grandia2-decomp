@@ -1,13 +1,14 @@
 #include "common.h"
+#include "field_obj.h"
 
-void ObjGetPositionOccOp(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 8);
-    *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0xC);
-    *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x10);
+void ObjGetPositionOccOp(FieldObj *node, f32 *pos) {
+    pos[0] = node->pos[0];
+    pos[1] = node->pos[1];
+    pos[2] = node->pos[2];
 }
 
-void ObjGetPositionXYZOccOp(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 8);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 0xC);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0x10);
+void ObjGetPositionXYZOccOp(FieldObj *node, f32 *x, f32 *y, f32 *z) {
+    *x = node->pos[0];
+    *y = node->pos[1];
+    *z = node->pos[2];
 }

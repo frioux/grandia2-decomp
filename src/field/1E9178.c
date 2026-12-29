@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct OccEntry {
-    s16 timer;
-    s16 state;
-    u8 pad4[0x12];
-    u16 flags;
-    u8 pad18[8];
-} OccEntry;
+#include "field_occ.h"
 
 typedef struct RotVec {
     f32 x, y, z;
@@ -77,7 +70,7 @@ void OccWrapDegrees3(f32 *);
 void OccEnd(OccEntry *);
 
 void OccRotateForwardStart(OccEntry *o) {
-    OccRot *s = (OccRot *)((u8 *)(o) + 0x20);
+    OccRot *s = (OccRot *)o->params.raw;
     f32 *from;
 
     o->timer = s->time;
@@ -97,7 +90,7 @@ void OccRotateForwardStart(OccEntry *o) {
     case 2:
     case 3:
     case 4:
-        switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
+        switch (((OccRot *)o->params.raw)->target) {
         case 0: {
             void *m = FldObjGet(s->id);
             if (m == 0) {
