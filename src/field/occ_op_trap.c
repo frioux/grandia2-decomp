@@ -217,10 +217,7 @@ void OccCamAngleHideForward(OccEntry *o) {
             show = 0;
         }
     }
-    /* A range whose start is above its end goes round through 180 degrees.
-       matching quirk: the two upper-bound tests are one in the game's code;
-       written twice the compiler merges more than that, so it is one, reached
-       by goto */
+    /* a range whose start is above its end goes round through 180 degrees */
     if ((o->flags & OCC_OPTION_2) && show == 1) {
         ang = gCamAnglePitch * 360.0 / 65536.0;
         lo = s->pitch[0];
@@ -230,11 +227,10 @@ void OccCamAngleHideForward(OccEntry *o) {
                 if (lo <= ang) {
                     show = 0;
                 }
-            } else {
-                goto up1;
+            } else if (ang <= hi) {
+                show = 0;
             }
         } else if (lo <= ang) {
-        up1:
             if (ang <= hi) {
                 show = 0;
             }
@@ -249,11 +245,10 @@ void OccCamAngleHideForward(OccEntry *o) {
                 if (lo <= ang) {
                     show = 0;
                 }
-            } else {
-                goto up2;
+            } else if (ang <= hi) {
+                show = 0;
             }
         } else if (lo <= ang) {
-        up2:
             if (ang <= hi) {
                 show = 0;
             }
