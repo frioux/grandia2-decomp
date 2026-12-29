@@ -55,7 +55,7 @@ extern void MenuDrawTextCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
 extern void MenuDrawCell(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
 extern void MenuDrawScreenIcon(f32 x, f32 y, s32 n);
 extern void MenuDrawHighlightBar(f32 x, f32 y, s32 width, s32 height);
-extern void MenuDrawNumber(f32 pri, s32 value, NJS_SPRITE *sprite, s32 arg2, u8 digits);
+extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 
 /* the windows of the skill page, and the skill's kind icon */
 void MenuSkillDrawWindows(void) {
@@ -183,9 +183,9 @@ void MenuSkillDrawPage(void) {
             sprite.tlist = &gMenuTexList;
             sprite.tanim = gMenuDigitAnim;
             sprite.p.y = screen[2].window.y + 1.0f;
-            MenuDrawNumber(-16.0f, row / 6, &sprite, 1, 2);
+            MenuDrawNumber(row / 6, &sprite, -16.0f, 1, 2);
             DrawSprite2D(&sprite, 12, -16.0f, 0x22);
-            MenuDrawNumber(-16.0f, 3, &sprite, 1, 2);
+            MenuDrawNumber(3, &sprite, -16.0f, 1, 2);
         }
             place.x = screen[2].window.x;
             if (row >= 6) {

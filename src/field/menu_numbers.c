@@ -115,7 +115,7 @@ s32 SplitDigits(s32 value, u8 *digits) {
 }
 
 /* a number with the menu's digit sprites */
-void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, s32 arg2, u8 arg3, f32 pri) {
+void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 arg3) {
     MenuNumber number;
 
     number.value = value;

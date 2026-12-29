@@ -76,7 +76,7 @@ extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern void MemberRecalcStats(Member *member, s32 a, s32 b, s32 c, s32 d);
-extern void MenuDrawNumber(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
+extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 
 void MenuDrawMemberStat(s32 index, s32 label, f32 x, f32 y) {
     Member member;
@@ -106,22 +106,22 @@ void MenuDrawMemberStat(s32 index, s32 label, f32 x, f32 y) {
             sprite.p.x += 56.0f;
             switch (row + (column * 3)) {
                 case 0:
-                    MenuDrawNumber(member.stats[0], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[0], &sprite, -16.0f, 1, 3);
                     break;
                 case 1:
-                    MenuDrawNumber(member.stats[2], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[2], &sprite, -16.0f, 1, 3);
                     break;
                 case 2:
-                    MenuDrawNumber(member.stats[4], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[4], &sprite, -16.0f, 1, 3);
                     break;
                 case 3:
-                    MenuDrawNumber(member.stats[1], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[1], &sprite, -16.0f, 1, 3);
                     break;
                 case 4:
-                    MenuDrawNumber(member.stats[3], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[3], &sprite, -16.0f, 1, 3);
                     break;
                 case 5:
-                    MenuDrawNumber(member.stats[5], -16.0f, &sprite, 1, 3);
+                    MenuDrawNumber(member.stats[5], &sprite, -16.0f, 1, 3);
                     break;
             }
         }
