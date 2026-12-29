@@ -1,236 +1,947 @@
-/*
- * Small state the whole field shares: the scratch arena, the field's state and
- * error codes, the script flags and variables, the input lock and the note log.
- */
-
+/* The field's states: playing a frame, changing map and drawing. */
 #include "common.h"
+#include "field_vec.h"
 #include "slots.h"
+#include "field_pad.h"
+#include "field_light.h"
 
 typedef struct {
-    u8 pad0[0x524];
-    u8 flags[0x21];
-    u8 pad545[0x614 - 0x545];
-    s8 vars32[32];
-    s8 vars8[8];
-} Script;
+    u8 unk0[0x8];
+    u32 held;
+    u32 down;
+    u32 pressed;
+} Pad;
 
-extern s32 gFieldScratchBase;
-extern u32 gFieldScratchTop;
-extern u32 gFieldScratchLimit;
-extern void FieldFatalError();
+typedef struct {
+    u8 unk0[0x8];
+    u16 flags;
+} Actor;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+    u32 color;
+} TexVertex;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+
+typedef struct {
+    u8 unk0[0x10];
+    Vec position;
+} Target;
+
+extern u8 gFieldMenuOpen;
+void FadeGet(f32 *a, f32 *b);
+void MsgClose(void);
 extern u16 gMsgState;
-extern Script *gSaveData;
-extern s32 D_002473FC;
-extern s32 gFieldState;
-extern s32 gFldInputLock;
-extern s32 gNoteLogCount;
-extern s32 gFieldError;
-extern char **gNoteLogNameTables[];
-extern s32 D_00244D58;
-extern char gNoteLogEntries[][32];
-extern s32 gNoteLogHead;
+extern volatile s32 gFieldVSyncCount;
+extern volatile s32 gFieldVSyncTotal;
+extern void MsgTick();
+extern void SndUpdateEmitters();
+extern void PartyCalcPass(s8 *);
+extern void PartyUpdate(s8 *);
+extern void *PartyMemberGet(s32);
+extern void ChrTenantUpdate();
+extern void ChrTenantUpdateMotions();
+extern void EvtAreaUpdate();
+extern void EvtAreaClearMoveAll();
+extern void OccUpdate();
+extern void OccsUpdate();
+extern void FieldMonsterContact();
+extern void FieldTalk();
+extern void FldTreasureSwitchTick();
+extern void FldTreasureTakeUpdate();
+extern void FldMoveCmdGlobalUpdate();
+extern s32 MsgBlocksPlay();
+extern s32 FieldErrorGet();
+extern void FldObjClearAllMoves();
+extern void FldObjUpdateMotions();
+extern void CamUpdate();
+extern void FldRainUpdate();
+extern void ParticleDrawAll();
+extern void MiniGameUpdate();
+extern void LaneGameUpdate();
+extern s32 gFieldPlayFrames;
+extern u8 gFieldAreaMapOpen;
+extern u8 gFieldShopOpen;
+extern s8 gParty;
+extern u8 gFieldPlayFramesThisTick;
+extern s8 gDebugFrameStepOn;
+extern s32 FieldMapUnload(void);
+extern s32 FieldMapLoadTick(void);
+extern void FieldPlaceAtEntry(void);
+extern s32 MsgRequest(s32, s32);
+extern s32 MsgRunBuiltin(void);
+extern void SndReleaseAll(void);
+extern s32 EvtScnrFlagSet(s32, s32);
+extern void SndApplyMapSettings(void);
+extern void SndFadeOutSlots(void);
+extern s32 MenuLoadResources(u8);
+extern s32 FieldCompassCollectPlaces(void);
+extern void PartyModelsSetup(void);
+extern void ChrTenantLightsSetup(void);
+extern void MapPathClearSlots(void);
+extern s32 FldTreasureRestoreOpened(void);
+extern void FldMoveCmdPoolClear(void);
+extern void FldMoveCmdGlobalAdd21(s32);
+extern void FldMoveCmdGlobalAdd24(void);
+extern s32 FieldCamGetZoomMode(void);
+extern void FieldSetState(s32);
+extern s32 ScriptFlagTestBit(s32, s32, s32);
+extern void ScriptFlagsSet(s32, s32, s32);
+extern s32 FieldPartyModelsRelease(void);
+extern Actor *PartyGetMemberById(s32);
+extern void CamRoomInit(void);
+extern void FldPointLightApplyTime(void);
+extern s32 FldBgReset(void);
+extern s32 FldBgReadFile(void);
+extern void FogApplyPreset(void);
+extern s32 FldSkyLoadStep(void);
+extern u8 *gSaveMenuSetPtr;
+extern u32 gFieldMapChangeStep;
+extern s32 gFieldMapChangeUnloaded;
+extern s32 gFieldMapChangeWait;
+extern s32 gFieldProgramArg;
+extern s32 AreaMapOpen(void);
+extern u32 gFieldMapChange1000Step;
+extern s32 gFieldMapChange1000Unloaded;
+extern s32 gFieldMapChange1000Wait;
+extern s8 gDebugEnabled;
+extern void EvtSystemFlagSet(s32, s32, s32);
+extern void SndUpdateSlots(void);
+extern void MenuApplyScreenOffset(void);
+extern void FieldDebugMenu(void);
+extern void FieldSoftReset(void);
+extern void FieldStateBoot(void);
+extern void FieldStateBattle(void);
+extern s32 FieldGetState(void);
+extern void FieldReadUpdate(void);
+extern void ScreenFadeDrawAll(void);
+extern void FogRestore(void);
+extern s32 gFieldLoadingSignFreed;
+extern void AreaMapUpdate();
+extern void MsgBoxesClose(void);
+extern void MsgPlaySound(s32);
+extern void PartyPickTick(u8 *);
+extern void MenuScreenFade(s32);
+extern void MenuUpdate(void);
+extern void ShopUpdate(void);
+extern void FieldHeadIconsDraw(void);
+extern s32 ScriptFlagsGet(s32, s32);
+extern s32 FldInputLockGet(s32);
+extern void CamPadUpdate(void);
+extern u8 gPartyPickState[];
+extern u16 gMenuPage;
+extern u32 gFieldInputLock;
+extern u8 gFieldShadowFlags;
+extern s32 gFieldDrawTime;
+extern s32 gFieldUpdateTime;
+extern s32 gPerfMenuTicks;
+// score 20: one call through the table takes v0 where this takes v1
+extern s32 gFieldDrawSuppressed;
+extern s8 gDebugShowEvtAreas;
+extern s32 gCamFollowId;
+extern u8 camField[];
+extern u8 gFieldViewMatrix[];
+extern u8 gFieldInvViewMatrix[];
+extern void DebugDrawMapWalls(void);
+extern void MsgAutoCloseHold(void);
+extern void PartyDrawPass(u8 *);
+extern void ChrTenantDrawPass(void);
+extern void EvtAreaDebugDrawList(s32);
+extern void FldTreasureUpdate(void);
+extern void FldObjDrawAll(void);
+extern void CamFollowLeader(void);
+extern void CamApply(u8 *);
+extern void ViewFrustumUpdate(void);
+extern void FldPointLightSetupRender(void);
+extern void ShadowUpdateAngles(void);
+extern void PartTexUpdateAll(void);
+extern void FldBgDraw(void);
+extern void FldRainDrawAll(void);
+extern void FldLensFlareDraw(void);
+extern void FldSkyDraw(void);
+extern void ParticleDrawQuads(void);
+extern TexVertex *gFieldWorkBuffer;
+extern void TexEntryClear(s32);
+extern s32 TexEntryFind(s32);
+extern s32 FieldStaticAlloc32(s32);
+extern u32 gBattleParams;
+extern s32 gBattleBuffer;
 
-s32 FieldScratchInit(s32 arg0) {
-    gFieldScratchBase = arg0;
-    gFieldScratchTop = arg0;
-    gFieldScratchLimit = arg0 + 0x30000;
-    return arg0 + 0x30000;
-}
+void FieldStateMap1000(void);
+s32 FieldStatePlay(void);
+void FieldDrawLoadingSign(void);
+void FieldFreeLoadingSign(void);
+void FieldDraw(void);
 
-void FieldScratchReset(void) {
-    gFieldScratchTop = gFieldScratchBase;
-}
+s32 StateTypeSize(s16 *type) {
+    s16 t = *type;
 
-u32 FldMemAlloc(u32 arg0) {
-    u32 temp_a0;
-    u32 temp_a1;
-    s32 temp_new;
-    temp_a1 = gFieldScratchTop;
-    temp_new = ((arg0 >> 2) * 4) + 0x10;
-    temp_a0 = temp_a1 + temp_new;
-    if (temp_a0 >= ((u32) gFieldScratchLimit)) {
-        FieldFatalError(0, temp_a1);
-        return 0U;
+    if (t == 0x29) {
+        return 0x18;
     }
-    gFieldScratchTop = temp_a0;
-    return temp_a1;
+    if (t == 0x2A) {
+        return 0x1C;
+    }
+    return 0x18;
 }
 
-s32 MsgBlocksPlay(void) {
-    if (gMsgState == 0xFFFF) {
-        return 0;
-    }
-    return (gMsgState & 0xF000) != 0xE000;
+void VecAddDirState(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ + *b++;
+    *r++ = a[0] + b[0];
+    r[0] = a[1] + b[1];
+    r[1] = 0;
 }
 
-s32 func_00207510(void) {
-    u16 value = gMsgState;
-    s32 kind;
+void VecSubDirState(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ - *b++;
+    *r++ = a[0] - b[0];
+    r[0] = a[1] - b[1];
+    r[1] = 0;
+}
 
-    if (value == 0xFFFF) {
-        return 0;
+void VecScaleDirState(f32 *v, f32 s) {
+    *v++ *= s;
+    *v++ *= s;
+    *v *= s;
+}
+
+void VecCopyDirState(f32 *r, f32 *a) {
+    *r++ = *a++;
+    *r++ = a[0];
+    r[0] = a[1];
+    r[1] = 0;
+}
+
+/* Turns the vector a quarter turn in the ground plane. */
+void VecRotateQuarterDirState(f32 *v) {
+    f32 x = -v[2];
+
+    v[2] = v[0];
+    v[0] = x;
+}
+
+void VecNormalizeDirState(f32 *v) {
+    f32 scale = InvSqrt(VuVecDot(v, v));
+
+    v[0] *= scale;
+    v[1] *= scale;
+    v[2] *= scale;
+}
+
+/* 1 / sqrt */
+void VecAddPointState(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ + *b++;
+    *r++ = a[0] + b[0];
+    r[0] = a[1] + b[1];
+    r[1] = 1.0f;
+}
+
+/* 1 / sqrt */
+void VecSubPointState(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ - *b++;
+    *r++ = a[0] - b[0];
+    r[0] = a[1] - b[1];
+    r[1] = 1.0f;
+}
+
+/* 1 / sqrt */
+void VecSwapXWState(f32 *v) {
+    f32 x = v[0];
+
+    v[0] = -v[3];
+    v[3] = (s32)x;
+}
+
+void VecScaleState(f32 *v, f32 s) {
+    *v++ *= s;
+    *v++ *= s;
+    *v *= s;
+}
+
+/* 1 / sqrt */
+void VecMidState(f32 *r, f32 *a, f32 *b) {
+    *r++ = (*a++ + *b++) * 0.5f;
+    r[0] = (a[0] + b[0]) * 0.5f;
+    r[1] = (a[1] + b[1]) * 0.5f;
+}
+
+/* 1 / sqrt */
+void VecAddState(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ + *b++;
+    r[0] = a[0] + b[0];
+    r[1] = a[1] + b[1];
+}
+
+/* 1 / sqrt */
+void VecSubState(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ - *b++;
+    r[0] = a[0] - b[0];
+    r[1] = a[1] - b[1];
+}
+
+/* 1 / sqrt */
+void VecMulState(f32 *r, f32 *a, f32 *b) {
+    *r++ = *a++ * *b++;
+    r[0] = a[0] * b[0];
+    r[1] = a[1] * b[1];
+}
+
+void VecScale3State(f32 *v, f32 s) {
+    *v++ *= s;
+    *v++ *= s;
+    *v *= s;
+}
+
+/* 1 / sqrt */
+void VecCopyState(f32 *r, f32 *a) {
+    *r++ = *a++;
+    r[0] = a[0];
+    r[1] = a[1];
+}
+
+/* Turns the vector a quarter turn in the ground plane. */
+void VecRotateQuarterState(f32 *v) {
+    f32 x = -v[2];
+
+    v[2] = v[0];
+    v[0] = x;
+}
+
+void VecNormalizeState(f32 *v) {
+    f32 scale = InvSqrt(VuVecDot(v, v));
+
+    v[0] *= scale;
+    v[1] *= scale;
+    v[2] *= scale;
+}
+
+/* 1 / sqrt */
+void VecCrossState(f32 *r, f32 *a, f32 *b) {
+    r += 2;
+    *r-- = a[0] * b[1] - a[1] * b[0];
+    *r-- = a[2] * b[0] - a[0] * b[2];
+    *r = a[1] * b[2] - a[2] * b[1];
+}
+
+f32 VecDotState(f32 *a, f32 *b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+/* Snaps a direction to whichever of the four axis directions in the ground
+ * plane it is nearest; y is kept. */
+void VecSnapToAxisState(f32 *in, f32 *out) {
+    f32 x = *in++;
+    f32 y = in[0];
+    f32 z = in[1];
+    f32 lengthSq = x * x + z * z;
+    f32 scale = InvSqrt(lengthSq);
+    f32 angle;
+
+    z *= scale;
+    x *= scale;
+    sqrtf(lengthSq);
+    angle = acosf(-z);
+    if (angle < 0.7853981f) {
+        *out++ = 0;
+        out[0] = y;
+        out[1] = -1.0f;
+    } else if (angle < 2.3561946f) {
+        if (x < 0) {
+            *out++ = -1.0f;
+        } else {
+            *out++ = 1.0f;
+        }
+        out[0] = y;
+        out[1] = 0;
+    } else {
+        *out++ = 0;
+        out[0] = y;
+        out[1] = 1.0f;
     }
-    kind = value & 0xF000;
-    if (kind != 0xE000 && kind != 0xF000) {
-        return 1;
+}
+
+void FieldVSyncHandler(void) {
+    gFieldVSyncCount += 1;
+    gFieldVSyncTotal += 1;
+}
+
+void FieldPlayFrame(void) {
+    void *temp_v0;
+    if (FieldErrorGet() == 0) {
+        gFieldPlayFramesThisTick += 1;
+        MiniGameUpdate();
+        LaneGameUpdate();
+        PartyCalcPass(&gParty);
+        ChrTenantUpdateMotions();
+        FldObjUpdateMotions();
+        OccsUpdate();
+        OccUpdate();
+        FldRainUpdate();
+        PartyUpdate(&gParty);
+        EvtAreaUpdate();
+        FieldTalk();
+        FldTreasureTakeUpdate();
+        FldTreasureSwitchTick();
+        ChrTenantUpdate();
+        FldMoveCmdGlobalUpdate();
+        ParticleDrawAll();
+        if (gFieldPlayFrames != 0) {
+            SndUpdateEmitters();
+        }
+        CamUpdate();
+        FieldMonsterContact();
+        if ((gFieldShopOpen == 0) && (gFieldAreaMapOpen != 2)) {
+            MsgTick(2);
+        }
+        if (MsgBlocksPlay() != 0) {
+            if (gParty == 0) {
+                gParty = 1;
+                temp_v0 = PartyMemberGet(0);
+                *((s32 *) (((u8 *) temp_v0) + 0x14)) = 0;
+                *((s32 *) (((u8 *) temp_v0) + 0x18)) = 0;
+                *((s32 *) (((u8 *) temp_v0) + 0x1C)) = 0;
+            }
+        } else
+            if (gParty == 1) {
+            gParty = 0;
+        }
+        EvtAreaClearMoveAll();
+        FldObjClearAllMoves();
+        gFieldPlayFrames += 1;
+    }
+}
+
+void FieldDebugStepFrame(void) {
+    if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 0x400)) {
+        if (gDebugFrameStepOn == 1) {
+            gDebugFrameStepOn = 0;
+        } else {
+            gDebugFrameStepOn = 1;
+        }
+    }
+    if (gDebugFrameStepOn == 0) {
+        if (gFieldPad->down & 0x200) {
+            FieldPlayFrame();
+            return;
+        }
+    } else if (gFieldPad->pressed & 4) {
+        FieldPlayFrame();
+    }
+}
+
+/* state 1: the change to another map, a step a frame */
+s32 FieldStateMapChange(void) {
+    Actor *leader;
+
+    switch (gFieldMapChangeStep) {
+    case 0:
+        EvtScnrFlagSet(0x8C5, 0);
+        ScriptFlagsSet(0x1A, 7, 4);
+        SndFadeOutSlots();
+        gFieldVSyncCount = 0;
+        gFieldMapChangeWait = 0;
+        gFieldMapChangeStep++;
+        break;
+    case 1:
+        if (gFieldMapChangeWait < 10) {
+            gFieldMapChangeWait++;
+            break;
+        }
+        if (gFieldMapChangeUnloaded == 0) {
+            SndReleaseAll();
+            FieldMapUnload();
+            FldBgReset();
+            FieldPartyModelsRelease();
+            gFieldMapChangeUnloaded++;
+        }
+        if (FieldMapLoadTick() != 0) {
+            gFieldMapChangeUnloaded = 0;
+            gFieldMapChangeWait = 0;
+            gFieldMapChangeStep++;
+        }
+        break;
+    case 2:
+        FieldCompassCollectPlaces();
+        MsgRequest(0x1000, 0);
+        gFieldMapChangeStep++;
+        break;
+    case 3:
+        if (MsgBlocksPlay() == 1) {
+            MsgTick();
+            break;
+        }
+        MsgRunBuiltin();
+        gFieldMapChangeStep++;
+    case 4:
+        if (MsgBlocksPlay() == 1) {
+            MsgTick();
+            break;
+        }
+        gFieldMapChangeStep++;
+    case 5:
+        if (FldSkyLoadStep() == 0) {
+            break;
+        }
+        gFieldMapChangeStep++;
+    case 6:
+        if (FldBgReadFile() == 0) {
+            break;
+        }
+        gFieldMapChangeStep++;
+    case 7:
+        if (MenuLoadResources(*gSaveMenuSetPtr) == 0) {
+            break;
+        }
+        gFieldMapChangeStep++;
+    case 8:
+        MsgRequest(0x1001, 0);
+        FldTreasureRestoreOpened();
+        gFieldMapChangeStep++;
+        break;
+    case 9:
+        FldMoveCmdPoolClear();
+        PartyModelsSetup();
+        ChrTenantLightsSetup();
+        FieldPlaceAtEntry();
+        SndApplyMapSettings();
+        FldPointLightApplyTime();
+        CamRoomInit();
+        FogApplyPreset();
+        MapPathClearSlots();
+        gFieldMapChangeStep = 0;
+        MsgTick();
+        MsgRequest(0xE000, 0);
+        if (PartyGetMemberById(1) != 0) {
+            switch (FieldCamGetZoomMode()) {
+            case 0:
+                leader = PartyGetMemberById(9);
+                leader->flags |= 1;
+                if (ScriptFlagTestBit(0x19, 1, 0) != 0) {
+                    FldMoveCmdGlobalAdd21(0x1E);
+                }
+                break;
+            case 1:
+                leader = PartyGetMemberById(9);
+                leader->flags |= 1;
+                break;
+            default:
+                leader = PartyGetMemberById(9);
+                leader->flags &= ~1;
+                break;
+            }
+        } else {
+            leader = PartyGetMemberById(9);
+                leader->flags &= ~1;
+        }
+        gFieldPlayFrames = 0;
+        FieldSetState(2);
+        ScriptFlagsSet(0x1A, 7, 0);
+        gFieldProgramArg = 0;
+        FldMoveCmdGlobalAdd24();
+        break;
     }
     return 0;
 }
 
-void func_00207548(s32 arg0) {
-    D_002473FC = arg0;
+/* state 5: the change to a map numbered 0x1000 to 0x1FFF */
+s32 FieldStateMapChange1000(void) {
+    switch (gFieldMapChange1000Step) {
+    case 0:
+        EvtScnrFlagSet(0x8C5, 0);
+        ScriptFlagsSet(0x1A, 7, 4);
+        SndFadeOutSlots();
+        FieldMapUnload();
+        gFieldVSyncCount = 0;
+        gFieldMapChange1000Wait = 0;
+        gFieldMapChange1000Step++;
+        break;
+    case 1:
+        if (gFieldMapChange1000Wait < 10) {
+            gFieldMapChange1000Wait++;
+            break;
+        }
+        if (gFieldMapChange1000Unloaded == 0) {
+            SndReleaseAll();
+            FieldMapUnload();
+            FldBgReset();
+            gFieldMapChange1000Unloaded++;
+        }
+        if (FieldMapLoadTick() != 0) {
+            gFieldMapChange1000Unloaded = 0;
+            gFieldMapChange1000Wait = 0;
+            gFieldMapChange1000Step++;
+        }
+        break;
+    case 2:
+        MsgRequest(0x1000, 0);
+        gFieldMapChange1000Step++;
+        break;
+    case 3:
+        if (MsgBlocksPlay() == 1) {
+            MsgTick();
+            break;
+        }
+        if (MenuLoadResources(*gSaveMenuSetPtr) == 0) {
+            break;
+        }
+        gFieldMapChange1000Step++;
+    case 4:
+        MsgRequest(0x1001, 0);
+        gFieldMapChange1000Step++;
+        break;
+    case 5:
+        if (AreaMapOpen() != 0) {
+            gFieldMapChange1000Step = 0;
+            gFieldPlayFrames = 0;
+            FieldSetState(6);
+            ScriptFlagsSet(0x1A, 7, 0);
+        }
+        break;
+    }
+    return 0;
 }
 
-void FieldSetState(s32 arg0) {
-    gFieldState = arg0;
+s32 FieldSoftResetRequested(void) {
+    return 0;
 }
 
-s32 FieldGetState(void) {
-    return gFieldState;
-}
-
-void EvtSystemFlagSet(s32 index, s32 bit, s32 value) {
-    if (index >= 0) {
-        if (index < 0x21) {
-            gSaveData->flags[index] = (gSaveData->flags[index] & ~(1 << bit)) | (value << bit);
+void FieldDebugToggle(void) {
+    if ((gFieldPad2->held & 0x202) == 0x202 && (gFieldPad2->pressed & 8)) {
+        if (gDebugEnabled == 1) {
+            gDebugEnabled = 0;
+            EvtSystemFlagSet(0x19, 7, 0);
+        } else if (ScriptFlagTestBit(0x19, 6, 1) != 0) {
+            gDebugEnabled = ~gDebugEnabled & 1;
+            EvtSystemFlagSet(0x19, 7, gDebugEnabled);
         }
     }
 }
 
-/* whether a script flag has a value */
-s32 ScriptFlagTestBit(s32 index, s32 bit, s32 value) {
-    if (index >= 0) {
-        if (index < 0x21) {
-            u8 flags = gSaveData->flags[index];
+/* One frame of the field: docs/binaries.md. */
+s32 FieldFrameTick(void) {
+    s32 state;
+    Pad *pad;
 
-            if (value != 0) {
-                if ((flags >> bit) & 1) {
-                    return 1;
-                }
-            } else if (!((flags >> bit) & 1)) {
-                return 1;
+    (*(s32 (**)(void)) sdUpdateSlot)();
+    FogRestore();
+    MenuApplyScreenOffset();
+    state = FieldGetState();
+    gFieldPad2 = pad = (*(Pad *(**)(s32)) pdGetPeripheralSlot)(6);
+    FieldDebugToggle();
+    if (FieldSoftResetRequested() == 1) {
+        FieldSoftReset();
+    }
+    if (FieldErrorGet() != 0) {
+        (*(void (**)(s32, char *)) njPrintCSlot)(0xF000A, STR_002445F8);
+        return 0;
+    }
+    if (gDebugEnabled == 1) {
+        FieldDebugMenu();
+    }
+    switch (state) {
+    case 0:
+        FieldStateBoot();
+        FieldDrawLoadingSign();
+        break;
+    case 1:
+        FieldStateMapChange();
+        if (gFieldLoadingSignFreed == 0) {
+            FieldDrawLoadingSign();
+        }
+        break;
+    case 2:
+        if (gFieldLoadingSignFreed == 0) {
+            FieldFreeLoadingSign();
+        }
+        gFieldLoadingSignFreed = 1;
+        FieldStatePlay();
+        break;
+    case 3:
+        FieldStateBattle();
+        FldMoveCmdGlobalUpdate();
+        break;
+    case 4:
+        break;
+    case 5:
+        FieldStateMapChange1000();
+        break;
+    case 6:
+        FieldStateMap1000();
+        break;
+    }
+    SndUpdateSlots();
+    ScreenFadeDrawAll();
+    FieldReadUpdate();
+    return 0;
+}
+
+void FieldStateMap1000(void) {
+    FldMoveCmdGlobalUpdate();
+    AreaMapUpdate();
+    OccsUpdate();
+    OccUpdate();
+    SndUpdateEmitters();
+    if ((gFieldShopOpen == 0) && (gFieldAreaMapOpen != 2)) {
+        MsgTick(2);
+    }
+    gFieldPlayFrames += 1;
+}
+
+/* state 2: a frame of walking about, with the field menu and the shop */
+s32 FieldStatePlay(void) {
+    f32 x, y;
+    s32 start;
+    s32 moved;
+    s32 before;
+
+    start = syTmrGetCount();
+    gFieldShadowFlags = 0;
+    gFieldShadowFlags |= (~ScriptFlagsGet(0x18, 0xC0) >> 5) & 6;
+    if (gFieldMenuOpen == 0) {
+        /* the loop matches the disc's padding after the branch */
+        do {
+            gFieldInputLock = 0;
+            if (MsgBlocksPlay() == 1 || EvtScnrFlagGet(0x8F0) == 1) {
+                gFieldInputLock |= 3;
             }
-            return 0;
+        } while (0);
+        gFieldInputLock |= FldInputLockGet(0);
+        if (gDebugEnabled == 1) {
+            if (gFieldPad->held & 0x400) {
+                gFieldInputLock |= 1;
+            }
+            CamPadUpdate();
         }
     }
-}
-
-/* eight flags for each of 33 entries: set those in mask, and test them */
-void ScriptFlagsSet(s32 index, s32 mask, s32 value) {
-    if (index < 0) {
-        return;
-    }
-    if (index < 0x21) {
-        gSaveData->flags[index] = (gSaveData->flags[index] & ~mask) | value;
-    }
-}
-
-s32 ScriptFlagsGet(s32 index, s32 mask) {
-    if (index >= 0) {
-        if (index < 0x21) {
-            return gSaveData->flags[index] & mask;
+    gFieldPlayFramesThisTick = 0;
+    if (gFieldMenuOpen == 0) {
+        if (gDebugEnabled == 0) {
+            FieldPlayFrame();
+        } else {
+            FieldDebugStepFrame();
         }
     }
-}
+    moved = syTmrGetCount();
+    if (gFieldPad->pressed & 8) {
+        if (!(gDebugEnabled == 1 && (gFieldPad->held & 0x208) == 0x208) && EvtScnrFlagGet(0x8F0) == 0) {
+            if (gFieldMenuOpen != 0) {
+                goto menu;
+            }
+            if (gMsgState != 0xFFFF) {
+                if ((gMsgState & 0xF000) != 0xE000) {
+                    goto open;
+                }
+                MsgBoxesClose();
+                MsgClose();
+            }
+            FadeGet(&x, &y);
+            {
+                s32 state = FieldGetState();
 
-void FldInputLockSet(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
-        gFldInputLock |= 1 << arg0;
-        return;
-    }
-    gFldInputLock = (s32) (gFldInputLock & (~(1 << arg0)));
-}
-
-s32 FldInputLockGet(s32 arg0) {
-    return (((s32) gFldInputLock) >> arg0) & 1;
-}
-
-void ScriptVarArea32Clear(void) {
-    s8 *p = gSaveData->vars32;
-    s32 i;
-
-    for (i = 31; i >= 0; i--) {
-        *p++ = 0;
-    }
-}
-
-void ScriptVarArea8Clear(void) {
-    s8 *p = gSaveData->vars8;
-    s32 i;
-
-    for (i = 7; i >= 0; i--) {
-        *p++ = 0;
-    }
-}
-
-s32 NoteLogCountGet(void) {
-    return gNoteLogCount;
-}
-
-void FieldErrorSet(void) {
-    gFieldError = 1;
-}
-
-s32 FieldErrorGet(void) {
-    return gFieldError;
-}
-
-char *NoteLogNameGet(u32 id) {
-    u32 table = id >> 16;
-
-    if ((s32)table < 0) {
-        return NULL;
-    }
-    return gNoteLogNameTables[table][id & 0xF];
-}
-
-void NoteLogClear(void) {
-    s32 *temp_a0;
-    s32 *var_s1;
-    s32 var_s0;
-    var_s1 = &gNoteLogEntries;
-    var_s0 = 0x63;
-    do {
-        temp_a0 = var_s1;
-        var_s1 += 8;
-        (*((s32 (**)(s32 *, s32 *)) strcpySlot))(temp_a0, &D_00244D58);
-  do { var_s0 -= 1; } while (0); /* matching quirk */
-    }
-    while (var_s0 >= 0);
-}
-
-void NoteLogAdd(s32 arg0, char *note) {
-    char *name;
-
-    gNoteLogCount++;
-    name = NoteLogNameGet(arg0);
-    if (name == 0) {
-        name = STR_00244D60;
-    }
-    strncpy(gNoteLogEntries[gNoteLogHead], name, 0x1F);
-    if (note != 0) {
-        strncat(gNoteLogEntries[gNoteLogHead], note, 0x1F);
-    }
-    gNoteLogHead++;
-    if (gNoteLogHead >= 100) {
-        gNoteLogHead = 0;
-    }
-}
-
-/* the last `count` notes of the log, newest first */
-void NoteLogGet(s32 count, char **out) {
-    s32 index = gNoteLogHead;
-    s32 i;
-
-    index--;
-    if (index < 0) {
-        index = 99;
-    }
-    for (i = 0; i < count; i++) {
-        out[i] = gNoteLogEntries[index];
-        index--;
-        if (index < 0) {
-            index = 99;
+                if (EvtScnrFlagGet(0x8F3) == 0 && EvtScnrFlagGet(0x8C5) == 0 && state == 2 && y == 0.0f) {
+                    if (EvtScnrFlagGet(0x8F9) != 0) {
+                        MsgPlaySound(4);
+                    } else {
+                        gFieldMenuOpen = 1;
+                        gMenuPage = 0xFFFF;
+                        MenuScreenFade(1);
+                        MsgPlaySound(2);
+                    }
+                }
+            }
         }
     }
+open:
+    if (gFieldMenuOpen != 0) {
+    menu:
+        MenuUpdate();
+    } else if (gFieldShopOpen != 0) {
+        ShopUpdate();
+    }
+    PartyPickTick(gPartyPickState);
+    gPerfMenuTicks = syTmrDiffCount(moved, syTmrGetCount());
+    before = syTmrGetCount();
+    gFieldUpdateTime = syTmrDiffCount(start, before);
+    if (gFieldMenuOpen < 2 && gFieldShopOpen < 2) {
+        FieldDraw();
+    }
+    FieldHeadIconsDraw();
+    gFieldDrawTime = syTmrDiffCount(before, syTmrGetCount());
+    return 0;
+}
+
+/* draws the field's frame, when nothing else owns the screen */
+void FieldDraw(void) {
+    if (gFieldDrawSuppressed == 0 && FieldErrorGet() == 0) {
+        MsgAutoCloseHold();
+        CamFollowLeader();
+        CamApply(camField);
+        njGetMatrix(gFieldViewMatrix);
+        njSetMatrix(gFieldInvViewMatrix, gFieldViewMatrix);
+        njInvertMatrix(gFieldInvViewMatrix);
+        ViewFrustumUpdate();
+        PartTexUpdateAll();
+        FldPointLightSetupRender();
+        ShadowUpdateAngles();
+        njControl3D(0);
+        ShadowUpdateAngles();
+        PartyDrawPass(&gParty);
+        ChrTenantDrawPass();
+        FldTreasureUpdate();
+        CamFollowRequest(gCamFollowId);
+        njControl3D(0x2400);
+        FldObjDrawAll();
+        njControl3D(0);
+        FldSkyDraw();
+        FldBgDraw();
+        ParticleDrawQuads();
+        FldRainDrawAll();
+        FldLensFlareDraw();
+        if (gDebugShowEvtAreas == 1) {
+            EvtAreaDebugDrawList(1);
+        }
+        DebugDrawMapWalls();
+    }
+}
+
+/* Draws the 256 by 32 picture near the bottom of the screen. */
+void FieldDrawLoadingSign(void) {
+    f32 right;
+    TexVertex *v = gFieldWorkBuffer;
+
+    v[0].x = 420.0f;
+    right = 676.0f;
+    v[0].y = 410.0f;
+    v[0].z = 1.0f;
+    v[0].u = 0.0f;
+    v[0].v = 0.0f;
+    v[0].color = 0xFFFFFFFF;
+    v[1].x = 420.0f;
+    v[1].y = 442.0f;
+    v[1].z = 1.0f;
+    v[1].u = 0.0f;
+    v[1].v = 1.0f;
+    v[1].color = 0xFFFFFFFF;
+    v[2].x = right;
+    v[2].y = 410.0f;
+    v[2].z = 1.0f;
+    v[2].u = 1.0f;
+    v[2].v = 0.0f;
+    v[2].color = 0xFFFFFFFF;
+    v[3].x = right;
+    v[3].y = 442.0f;
+    v[3].z = 1.0f;
+    v[3].u = 1.0f;
+    v[3].v = 1.0f;
+    v[3].color = 0xFFFFFFFF;
+    ((void (*)(TexVertex *, s32, s32, s32))(*(s32 *)njDrawTextureSlot))(v, 4, 0x1002, 0);
+}
+
+void FieldFreeLoadingSign(void) {
+    s32 handle = TexEntryFind(0x1002);
+
+    if (handle != 0) {
+        (*(s32 (**)(s32))njReleaseTextureNumSlot)(handle);
+        TexEntryClear(handle);
+    }
+}
+
+void LightSetColorState(FieldLight *light, f32 x, f32 y, f32 z) {
+    light->color[0] = x;
+    light->color[1] = y;
+    light->color[2] = z;
+}
+
+void func_001FAC20(void) {
+}
+
+void LightSetDirectionState(Target *target, f32 *source) {
+    target->position.x = *source++;
+    target->position.y = *source;
+    target->position.z = source[1];
+}
+
+void LightGetDirectionState(FieldLight *light, f32 *out) {
+    *out++ = light->direction[0];
+    out[0] = light->direction[1];
+    out[1] = light->direction[2];
+}
+
+void LightSetDirectionXYZState(FieldLight *light, f32 x, f32 y, f32 z) {
+    light->direction[0] = x;
+    light->direction[1] = y;
+    light->direction[2] = z;
+}
+
+/* Writes all three to the same place. */
+void LightGetDirectionXYZState(FieldLight *light, f32 *out) {
+    *out = light->direction[0];
+    *out = light->direction[1];
+    *out = light->direction[2];
+}
+
+void LightSetIntensityState(FieldLight *light, f32 x, f32 y) {
+    light->intensity[0] = x;
+    light->intensity[1] = y;
+}
+
+void LightGetIntensityState(FieldLight *light, f32 *x, f32 *y) {
+    *x = light->intensity[0];
+    *y = light->intensity[1];
+}
+
+void LightSetSpotAnglesState(FieldLight *light, f32 x, f32 y) {
+    light->spotAngle[0] = x;
+    light->spotAngle[1] = y;
+}
+
+void LightSetRangeState(FieldLight *light, f32 x, f32 y) {
+    light->range[0] = x;
+    light->range[1] = y;
+}
+
+void LightSetPositionState(FieldLight *light, f32 *v) {
+    light->pos[0] = *v++;
+    light->pos[1] = v[0];
+    light->pos[2] = v[1];
+}
+
+void LightGetPositionState(FieldLight *light, f32 *pos) {
+    *pos++ = light->pos[0];
+    pos[0] = light->pos[1];
+    pos[1] = light->pos[2];
+}
+
+void LightSetPositionXYZState(FieldLight *light, f32 x, f32 y, f32 z) {
+    light->pos[0] = x;
+    light->pos[1] = y;
+    light->pos[2] = z;
+}
+
+void LightGetPositionXYZState(FieldLight *light, f32 *x, f32 *y, f32 *z) {
+    *x = light->pos[0];
+    *y = light->pos[1];
+    *z = light->pos[2];
+}
+
+void LightOnState(FieldLight *light) {
+    light->flags |= 1;
+}
+
+void LightOffState(FieldLight *light) {
+    light->flags &= ~1;
+}
+
+s32 FieldBattleParamsAlloc(void) {
+    gBattleBuffer = 0;
+    return gBattleParams = FieldStaticAlloc32(0x228);
 }

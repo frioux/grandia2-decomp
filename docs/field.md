@@ -1,4 +1,104 @@
-# The field program from 0x204A00 to its end
+# The field program: `BIN/FIELD.BIN`
+
+The field is exploring: maps, the party and monsters on them, events and
+dialogue. This describes the modules from `0x1D8F60` to `0x1FD858`, a file
+each in `src/field/`; `config/field.yaml` has the exact pieces and
+`docs/overlays.md` how the programs hand over to one another. A module's name
+says what it does, not what its original source file was called.
+
+## How the files were told apart
+
+Each original source file starts with its own copies of the small helpers it
+uses: a `XxxTypeSize`, vector arithmetic and object or light accessors, all
+with a module suffix (`VecAddOcc`, `VecAddMoveCmd`, `VecAddState`). A new run
+of them marks a new file. Where a function only matches under a file-level
+pragma, it has a module of its own.
+
+## Characters on the map
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `chr_tenant_op` | 1D8F60-1D9AA8 | the script operations on a tenant (a monster or person living on the map): appear, hide, turn, senses, flags |
+| `chr_tenant_move` | 1D9AA8-1DA3B0 | moving a tenant towards a point, turning to the player, walking up to talk |
+| `chr_head_icons` | 1DA3B0-1DAA18 | the icons drawn over characters' heads |
+| `chr_tenant_ai` | 1DAA18-1DB7F8 | tenants' senses, the areas they keep to, and their sounds |
+
+## Collision and areas
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `map_wall` | 1DB7F8-1DB8F8 | the list of extra walls |
+| `map_coll` | 1DB8F8-1DDDC8 | the grid of map polygons: filling it, finding the polygons near a figure, sliding along walls, ground height, `MapCollMove` |
+| `map_coll_resolve` | 1DDF58-1DE358 | pushing a figure out of the polygons it overlaps |
+| `map_coll_poly` | 1DE580-1DF850 | the geometry tests against one polygon, map borders and hit areas |
+| `map_coll_hta` | 1DFE78-1E0488 | hit areas against cylinders and capsules |
+| `evt_area` | 1E0488-1E2158 | event areas (boxes, cylinders, capsules): testing who is inside and reporting it |
+| `map_path` | 1E4898-1E60D8 | paths: splines and straight pieces resampled into steps |
+
+`MapBorderSlide`, `MapCollSlideChrs` and `MapHtaHitBox`, between these, are
+still assembly (`parked/field/` has the near misses).
+
+## Occasion objects
+
+"OCC" objects are the map's working parts: doors, switches, moving floors,
+traps (`include/field_occ.h`). Each has a kind, which picks its handlers from
+tables indexed by kind.
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `occ` | 1E2158-1E4898 | allocating and finding the objects, their update, calls between them |
+| `occ_op_object` | 1E60D8-1E7A70 | operations on a model, a character or an event area |
+| `occ_op_move` | 1E7A70-1E9178 | handlers: moving, changing map |
+| `occ_op_turn` | 1E9178-1EAD08 | handlers: rotating and scaling |
+| `occ_op_switch` | 1EAD08-1EC168 | handler: switches |
+| `occ_op_anim` | 1EC168-1ED008 | handlers: fading, motions, flipping parts |
+| `occ_op_path` | 1ED008-1ED508 | handlers: following a path |
+| `occ_op_part_pair`, `..._back_start`, `..._back` | 1ED508-1EDB40 | handlers: two parts moving together |
+| `occ_op_trap` | 1EDB40-1EF830 | handlers: traps, camera, shaking, sound, ladders, walking a character |
+| `occ_op_env` | 1EF830-1F0638 | handlers: fog, frame and texture animation, lights, scrolling textures |
+| `occ_op_state` | 1F0638-1F0B78 | handlers: changing the field's state, movies, background |
+| `occ_op_effect` | 1F0B78-1F1600 | handlers: pulsing, collapsing parts, wipes, rain |
+| `occ_op_timed` | 1F1600-1F1F00 | handlers: timed motions, character flags, lens flares |
+| `occ_op_math` | 1F1F00-1F2408 | interpolation, easing, angle wrapping |
+| `occs` | 1F2408-1F3510 | the second kind of object: conditions on event flags and areas that wake lists of commands |
+| `fld_math` | 1F3510-1F3AE8 | yaw between points |
+
+A handler comes as `...ForwardStart`, `...Forward` and, where it can run in
+reverse, `...BackwardStart`, `...Backward`.
+
+## Treasure, move commands and contact
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `fld_treasure` | 1F3AE8-1F42A8 | treasure boxes: the list, opening, restoring the opened ones |
+| `fld_move_cmd` | 1F42A8-1F5AF0 | move commands: queued versions of the operations in `occ_op_object` |
+| `fld_contact` | 1F5AF0-1F6940 | touching a monster (which starts a battle and decides who is surprised), talking, using a treasure switch |
+| `fld_move_cmd_update` | 1F6940-1F7F28 | the command pool and running the commands each frame |
+
+## The program itself
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `snd_cue` | 1F7F28-1F80E0 | sounds played at points of a motion |
+| `field_main` | 1F80E0-1F84D8 | `FieldMain`'s frame loop, soft reset, shutdown, fatal error |
+| `field_boot` | 1F84D8-1F95E8 | memory layout, directories, the Ninja library, common files |
+| `field_state` | 1F95E8-1FADA8 | the field's states: playing a frame, changing map, drawing |
+| `field_battle` | 1FADA8-1FBF90 | filling in the battle's parameters, loading `BATTLE.BIN`, running it and applying the result; running the other programs |
+| `field_transition` | 1FBF90-1FC7B0 | the screen transition into a battle |
+| `field_map` | 1FC7B0-1FD858 | the map list, camera settings, a memory arena, requesting and loading maps |
+
+## How they call each other
+
+`FieldMain` (`field_main`) boots through `field_boot`, then calls
+`FieldFrameTick` in `field_state` once a frame. Playing a frame there runs
+`occs` and `occ`, the event areas, the move commands, treasure and
+`fld_contact`, then draws. `fld_contact` calls `field_battle` when a monster is
+touched. The `occ_op_*` handlers are reached from `occ` through its tables;
+they act on the map through `occ_op_object`, or queue the same work through
+`fld_move_cmd_update`. `field_map` rebuilds the walls and the polygon grid
+(`map_wall`, `map_coll`) and the treasure list when the map changes.
+
+## From 0x204A00 to the end
 
 The module files of `src/field/` from `save` on, in address order.
 `config/field.yaml` has the exact pieces.
@@ -7,17 +107,17 @@ The module files of `src/field/` from `save` on, in address order.
 | --- | --- | --- | --- |
 | 204AE0–206718 | `save` | saving and loading: the memory card state machine, the save data built from the game state, the save screen rows |  |
 | 206718–206850 | `field_pad` | reads the controllers once a frame |  |
-| 206850–207450 | `field_ini` | the settings file read at start: start map, party, flags, money, items | `field_heap`, `field_read`, `field_state`, `model_draw` |
-| 207450–207950 | `field_state` | state the whole field shares: scratch arena, state and error codes, script flags and variables, input lock, note log |  |
+| 206850–207450 | `field_ini` | the settings file read at start: start map, party, flags, money, items | `field_heap`, `field_read`, `field_vars`, `model_draw` |
+| 207450–207950 | `field_vars` | state the whole field shares: scratch arena, state and error codes, script flags and variables, input lock, note log |  |
 | 207950–2082E8 | `field_read` | retrying wrappers for the archive and directory library, the background read queue | `field_heap` |
 | 2082E8–208DD0 | `field_heap` | the arenas and the field heap with its record of allocations | `field_matrix` |
 | 208DD0–209678 | `mdl_pool` | the model pool: choosing a pool, allocating from it, laying it out | `field_matrix`, `chr_model` |
 | 209678–209700 | `mdl_pool_clear` | empties the model pool (alone: built with the old assembler) | `chr_model` |
 | 209700–209FE0 | `mdl_model` | character models in the pool: copying trees, cloning, finding nodes | `mdl_pool`, `chr_model` |
-| 209FE0–20D4D0 | `party` | the party: placing and animating its models, loading their files, membership | `field_read`, `mdl_model`, `field_matrix`, `field_heap`, `field_tex`, `mdl_pool`, `chr_model`, `field_state`, `file_chunk` |
+| 209FE0–20D4D0 | `party` | the party: placing and animating its models, loading their files, membership | `field_read`, `mdl_model`, `field_matrix`, `field_heap`, `field_tex`, `mdl_pool`, `chr_model`, `field_vars`, `file_chunk` |
 | 20D4D0–20E020 | `fld_obj` | the map's objects: models, textures, motions, drawing | `mdl_pool`, `chr_model`, `field_matrix`, `mdl_model`, `clip`, `mdl_pool_clear` |
 | 20E020–20ED88 | `obj_res` | treasure models and the pool they are loaded into | `field_read`, `field_heap`, `field_tex`, `field_matrix`, `mdl_model`, `mdl_pool`, `file_chunk` |
-| 20ED88–214270 | `camera` | the camera: its scripts, following, the player's turning, tilting and zooming, the matrices for the renderer | `field_matrix`, `field_state`, `chr_model` |
+| 20ED88–214270 | `camera` | the camera: its scripts, following, the player's turning, tilting and zooming, the matrices for the renderer | `field_matrix`, `field_vars`, `chr_model` |
 | 214270–2148C0 | `field_matrix` | matrix and vector maths on VU0, sine and square root helpers |  |
 | 2148C0–215080 | `view_frustum` | which spheres and points are on screen | `field_matrix`, `dbg_draw` |
 | 215080–217D08 | `chr_model` | character models: node placement and lights, motions, drawing a tree | `field_matrix`, `model_draw`, `point_light` |
@@ -28,17 +128,17 @@ The module files of `src/field/` from `save` on, in address order.
 | 21D020–21EC18 | `part_tex` | textures swapped onto model parts (faces and the like), node matrices | `field_matrix`, `chr_model`, `node_matrix` |
 | 21EC18–21EED8 | `node_matrix` | the matrix of one node of a model (alone: built with the old assembler) | `field_matrix`, `chr_model` |
 | 21EED8–221788 | `backdrop` | map backgrounds drawn as large tiled pictures, two strip wipes | `field_read`, `field_matrix`, `field_tex`, `field_heap`, `file_chunk`, `fog` |
-| 221788–2226B0 | `fog` | fog, screen fades and dimming, the screen saver | `field_matrix`, `field_state`, `wipe` |
+| 221788–2226B0 | `fog` | fog, screen fades and dimming, the screen saver | `field_matrix`, `field_vars`, `wipe` |
 | 2226B0–225498 | `rain` | rain and the ground it lands on, the lens flare | `field_heap`, `camera` |
 | 225498–2263A8 | `sky` | loads a map's sky and draws it behind the scene | `field_read`, `field_matrix`, `field_tex`, `field_heap`, `file_chunk`, `fog` |
 | 2263A8–228058 | `guest` | a guest character that follows the party | `field_matrix`, `chr_model`, `party` |
-| 228058–229AF8 | `particle` | particle emitters and particles | `field_matrix`, `dbg_draw`, `field_state`, `fog` |
-| 229AF8–22A930 | `wipe` | screen wipes between scenes | `field_heap`, `field_state` |
+| 228058–229AF8 | `particle` | particle emitters and particles | `field_matrix`, `dbg_draw`, `field_vars`, `fog` |
+| 229AF8–22A930 | `wipe` | screen wipes between scenes | `field_heap`, `field_vars` |
 | 22A930–22E208 | `mini_game` | the pulling mini game: player against rival, gauges, sounds | `field_matrix`, `camera`, `chr_model`, `party`, `wipe` |
 | 22E208–231A28 | `lane_game` | the lane mini game: a runner, targets, a hazard, the score | `field_matrix`, `chr_model`, `camera`, `fld_obj`, `party`, `point_light` |
 | 231A28–233048 | `dbg_draw` | debug drawing of boxes, lines, spheres, cylinders and digits | `field_matrix`, `chr_model` |
 | 233048–2333A0 | `file_chunk` | splits a chunked file and fixes up its pointers |  |
-| 2333A0–234920 | `field_tex` | the loaded textures by map, loading, releasing and swapping them | `field_matrix`, `mdl_model`, `field_heap`, `field_state` |
+| 2333A0–234920 | `field_tex` | the loaded textures by map, loading, releasing and swapping them | `field_matrix`, `mdl_model`, `field_heap`, `field_vars` |
 | 234920–234978 | `gcc_dtors` | libgcc: static destructors |  |
 | 234978–234A28 | `gcc_ctors` | libgcc: static constructors |  |
 | 234A28–234A48 | `gcc_main` | libgcc: runs the constructors once | `gcc_ctors` |
@@ -49,7 +149,7 @@ The module files of `src/field/` from `save` on, in address order.
 "Calls into" lists only calls by name among these files; calls through the
 slot tables and into the lower part of the program are not in it.
 
-## Templated helpers
+### Templated helpers
 
 Several original source files begin with a `...TypeSize` function followed by
 their own copy of the same vector helpers, named with the file's suffix
@@ -58,7 +158,7 @@ node accessors (`Obj...`, `ChrObj...`) and light setters. The copies are written
 once each way in natural C and repeated per file; this is what places the file
 boundaries above.
 
-## Shared structures
+### Shared structures
 
 `include/field_parts.h` has what the templated helpers use and
 `include/field_mdlpool.h` the model pool. `point_light.c` has one light
