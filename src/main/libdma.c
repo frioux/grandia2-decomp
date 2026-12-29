@@ -13,8 +13,9 @@
 #define D_RBOR (*(void *volatile *)0x1000E050)
 #define D_STADR (*(volatile s32 *)0x1000E060)
 
-#define CHCR_STR 0x100
 #define SYNC_TIMEOUT 0x1000000
+#define CHCR_STR 0x100
+#define CHCR(d) (*(volatile u32 *)&(d)->chcr)
 
 extern volatile sceDmaChan *_sceDmaChanTable[10];
 extern s32 _sceDmaChanHasTag[10];
@@ -30,8 +31,15 @@ extern char D_003FEA60[];
 extern char D_003FEA90[];
 
 s32 printf(const char *, ...);
-void _sceDmaBzero(void *, s32);
 s32 sceDmaPutEnv(sceDmaEnv *env);
+
+void _sceDmaBzero(s8 *p, s32 size) {
+    s32 i;
+
+    for (i = size - 1; i != -1; i--) {
+        *p++ = 0;
+    }
+}
 
 volatile sceDmaChan *sceDmaGetChan(u32 id) {
     if (id < 10) {
@@ -49,7 +57,7 @@ s32 sceDmaReset(s32 enable) {
     for (i = 0; i < 10; i++) {
         if (_sceDmaChanHasTag[i] != 0) {
             _sceDmaChanTable[i]->sadr = 0;
-            *(volatile u32 *)&_sceDmaChanTable[i]->chcr = 0;
+            CHCR(_sceDmaChanTable[i]) = 0;
             _sceDmaChanTable[i]->tadr = 0;
             _sceDmaChanTable[i]->madr = 0;
             _sceDmaChanTable[i]->asr1 = 0;
@@ -58,7 +66,7 @@ s32 sceDmaReset(s32 enable) {
     }
     D_STAT = 0xFF1F;
     D_STAT &= 0xFF1F0000;
-    _sceDmaBzero(&env, sizeof(env));
+    _sceDmaBzero((s8 *)&env, sizeof(env));
     sceDmaPutEnv(&env);
     if (enable == 1) {
         D_CTRL |= 1;
@@ -332,26 +340,27 @@ void sceDmaSendM(void) {
     printf(D_003FEA10);
 }
 
-s32 sceDmaSync(volatile u32 *chcr, s32 mode, s32 timeout) {
-    s32 v;
-    s32 w;
-
+s32 sceDmaSync(volatile sceDmaChan *d, s32 mode, s32 timeout) {
     if (mode == 1) {
-        return (*chcr >> 8) & 1;
+        return (CHCR(d) >> 8) & 1;
     }
     if (timeout == 0) {
-        timeout = 0x1000000;
+        timeout = SYNC_TIMEOUT;
     }
-    while (*chcr & CHCR_STR) {
+    while (CHCR(d) & CHCR_STR) {
         if (--timeout < 0) {
             printf(_sceDmaSyncTimeoutStr);
-            v = *chcr;
-            if (((u32)v >> 8) & 1) {
-                do {
-                    w = v & ~CHCR_STR;
-                    v = w;
-                } while (((u32)v >> 8) & 1);
-                *chcr = w;
+            {
+                tD_CHCR c = d->chcr, t;
+
+                if (c.STR) {
+                    do {
+                        t = c;
+                        t.STR = 0;
+                        c = t;
+                    } while (c.STR);
+                    d->chcr = t;
+                }
             }
         }
     }
