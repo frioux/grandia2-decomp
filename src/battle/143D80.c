@@ -1,4 +1,3 @@
-/* Parked: score 6632, 40 bytes short. Draws the battle menu; frame layout and the unit loop differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -72,9 +71,8 @@ extern u8 D_00161AC0[];
 extern void *D_00161AD0;
 extern void *D_00161AD4;
 extern Sprite D_0016A618[];
-extern Sprite D_0016A738[];
-extern Sprite D_0016A758[];
 extern Sprite D_0016A858[];
+extern Sprite D_0016A758[];
 extern void func_00118B08(Scale *, Sprite *, f32, f32, f32);
 extern void func_0013D898(Box *);
 extern void func_0013DDD0(f32, f32, f32, f32, f32, f32);
@@ -83,14 +81,9 @@ extern void func_0013DDD0(f32, f32, f32, f32, f32, f32);
 
 void func_00143D80(void) {
     Menu *menu = D_00170420;
-    Box *box;
     Scale scale;
     Scale other;
     Scale big;
-    s32 color;
-    s16 alpha;
-    s32 i;
-    s16 i_n1;
 
     if ((btlOptions.flags & 0x10) && btlPhase == 0x80) {
         if (btlOptions.flags & 0xF) {
@@ -107,13 +100,16 @@ void func_00143D80(void) {
             func_00118B08(&scale, &D_0016A618[btlOptions.flags & 0xF], 64.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
             njQuadTextureEnd();
         } else {
-            for (i = 0; i < 4; i++) {
-                if (btlUnits[i].state >= 0x40 && btlUnits[i].unk1E8 == 0) {
+            Unit *unit = btlUnits;
+            s32 i;
+
+            for (i = 0; i < 4; i++, unit++) {
+                if (unit->state >= 0x40 && unit->unk1E8 == 0) {
                     break;
                 }
             }
             if (i >= 4) {
-                    njSetTexture(D_00161AC0);
+                njSetTexture(D_00161AC0);
                 njQuadTextureStart(1);
                 njSetQuadTexture(4, 0xFFFFFFFF);
                 other.sy = 1.0f;
@@ -126,57 +122,76 @@ void func_00143D80(void) {
         }
     }
     if (menu != 0 && menu->state < 0x20) {
-        box = &menu->box;
-        func_0013D898(box);
-        njQuadTextureStart(1);
-        njSetTexture(D_00161AD4);
-        color = 0xFFFFFF | ((s32)(box->alpha * 255.0f) << 24);
-        njSetQuadTexture(2, color);
-        scale.sy = 1.0f;
-        scale.sx = 1.0f;
-        scale.unk8 = 0;
-        scale.unkC = 0;
-        func_00118B08(&scale, D_0016A758, box->x + 16.0f + 40.0f, box->y + 8.0f + 0.0f, 25.0f / 49.0f);
-        if (menu->unk8 < 0x20 && menu->cursor != 1) {
-            color = (color & 0xFFFFFF) | ((s32)(box->alpha * 128.0f) << 24);
-            Alpha(color);
-        }
-        func_00118B08(&scale, D_0016A738, box->x + 16.0f + 0.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
-        func_00118B08(&scale, &D_0016A618[menu->title], box->x + 16.0f + 80.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
-        for (i_n1 = 0; i_n1 < 4; i_n1++) {
-            if (menu->fades[i_n1] > 0.0f) {
-                if (menu->unk8 < 0x20 && menu->cursor != i_n1 + 2) {
-                    alpha = box->alpha * 128.0f * menu->fades[i_n1];
-                } else {
-                    alpha = box->alpha * 255.0f * menu->fades[i_n1];
-                }
-                color = (color & 0xFFFFFF) | (alpha << 24);
-                njSetTexture(D_00161AD4);
-                njSetQuadTexture(2, color);
-                func_00118B08(&scale, &D_0016A618[menu->rows[i_n1]], box->x + 16.0f + 80.0f, box->y + 8.0f + 84.0f + i_n1 * 36.0f, 25.0f / 49.0f);
-                njSetTexture(D_00161AD0);
-                njSetQuadTexture(i_n1, color);
-                func_00118B08(&scale, &D_0016A758[btlUnits[i_n1].data->kind], box->x + 16.0f + 0.0f, box->y + 8.0f + 84.0f + i_n1 * 36.0f, 0.505050505f);
+        func_0013D898(&menu->box);
+        {
+            Box *box = &menu->box;
+            s32 color = 0xFFFFFF;
+            s32 i;
+
+            njQuadTextureStart(1);
+            njSetTexture(D_00161AD4);
+            color &= 0xFFFFFF;
+            color |= (s32)(box->alpha * 255.0f) << 24;
+            njSetQuadTexture(2, color);
+            scale.sy = 1.0f;
+            scale.sx = 1.0f;
+            scale.unk8 = 0;
+            scale.unkC = 0;
+            func_00118B08(&scale, &D_0016A618[10], box->x + 16.0f + 40.0f, box->y + 8.0f + 0.0f, 25.0f / 49.0f);
+            if (menu->unk8 < 0x20 && menu->cursor != 1) {
+                color &= 0xFFFFFF;
+                color |= (s32)(box->alpha * 128.0f) << 24;
+                Alpha(color);
             }
+            func_00118B08(&scale, &D_0016A618[9], box->x + 16.0f + 0.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
+            func_00118B08(
+                &scale, &D_0016A618[menu->title], box->x + 16.0f + 80.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
+            for (i = 0; i < 4; i++) {
+                if (menu->fades[i] > 0.0f) {
+                    if (menu->unk8 < 0x20 && menu->cursor != i + 2) {
+                        color &= 0xFFFFFF;
+                        color |= (s32)(box->alpha * 128.0f * menu->fades[i]) << 24;
+                    } else {
+                        color &= 0xFFFFFF;
+                        color |= (s32)(box->alpha * 255.0f * menu->fades[i]) << 24;
+                    }
+                    njSetTexture(D_00161AD4);
+                    njSetQuadTexture(2, color);
+                    func_00118B08(&scale, &D_0016A618[menu->rows[i]], box->x + 16.0f + 80.0f,
+                        box->y + 8.0f + 84.0f + i * 36.0f, 25.0f / 49.0f);
+                    njSetTexture(D_00161AD0);
+                    njSetQuadTexture(i, color);
+                    func_00118B08(&scale, &D_0016A758[btlUnits[i].data->kind], box->x + 16.0f + 0.0f,
+                        box->y + 8.0f + 84.0f + i * 36.0f, 0.505050505f);
+                }
+            }
+            njQuadTextureEnd();
         }
-        njQuadTextureEnd();
         if (menu->list.alpha <= 0.0f) {
+            Box *panel = &menu->box;
+
             if (menu->cursor == 0) {
-                func_0013DDD0(box->x + 16.0f + 40.0f + 64.0f, box->y + 8.0f + 0.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
+                func_0013DDD0(panel->x + 16.0f + 40.0f + 64.0f, panel->y + 8.0f + 0.0f + 16.0f, 64.0f, 16.0f,
+                    panel->alpha, -1.76f);
             } else if (menu->cursor == 1) {
-                func_0013DDD0(box->x + 16.0f + 80.0f + 64.0f, box->y + 8.0f + 42.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
+                func_0013DDD0(panel->x + 16.0f + 80.0f + 64.0f, panel->y + 8.0f + 42.0f + 16.0f, 64.0f, 16.0f,
+                    panel->alpha, -1.76f);
             } else {
-                func_0013DDD0(box->x + 16.0f + 80.0f + 64.0f, box->y + 8.0f + 84.0f + (menu->cursor - 2) * 36.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
+                func_0013DDD0(panel->x + 16.0f + 80.0f + 64.0f,
+                    panel->y + 8.0f + 84.0f + (menu->cursor - 2) * 36.0f + 16.0f, 64.0f, 16.0f, panel->alpha, -1.76f);
             }
         } else {
-            box = &menu->list;
-            func_0013D898(box);
+            Box *box;
+            Box *list;
+
+            list = &menu->list;
+            func_0013D898(list);
             njSetTexture(D_00161AD4);
             njQuadTextureStart(1);
             njSetQuadTexture(2, 0xFFFFFF | ((s32)(D_00170420->list.alpha * 255.0f) << 24));
+            box = &D_00170420->list;
             big.sy = 1.0f;
             big.sx = 1.0f;
-            box = &D_00170420->list;
             big.unk8 = 0;
             big.unkC = 0;
             func_00118B08(&big, &D_0016A618[0], box->x + 4.0f, box->y + 4.0f, 0.561797752f);
@@ -188,11 +203,12 @@ void func_00143D80(void) {
             func_00118B08(&big, &D_0016A618[6], box->x + 4.0f + 136.0f, box->y + 4.0f + 72.0f, 0.561797752f);
             func_00118B08(&big, &D_0016A618[7], box->x + 4.0f + 136.0f, box->y + 4.0f + 108.0f, 0.561797752f);
             njQuadTextureEnd();
-            box = &menu->list;
             if (menu->pick < 4) {
-                func_0013DDD0(box->x + 4.0f + 64.0f, box->y + 4.0f + menu->pick * 36.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
+                func_0013DDD0(list->x + 4.0f + 64.0f, list->y + 4.0f + menu->pick * 36.0f + 16.0f, 64.0f, 16.0f,
+                    list->alpha, -1.76f);
             } else {
-                func_0013DDD0(box->x + 4.0f + 136.0f + 64.0f, box->y + 4.0f + (menu->pick - 4) * 36.0f + 16.0f, 64.0f, 16.0f, box->alpha, -1.76f);
+                func_0013DDD0(list->x + 4.0f + 136.0f + 64.0f, list->y + 4.0f + (menu->pick - 4) * 36.0f + 16.0f, 64.0f,
+                    16.0f, list->alpha, -1.76f);
             }
         }
     }
