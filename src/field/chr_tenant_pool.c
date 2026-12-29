@@ -1167,7 +1167,7 @@ void ChrTenantUpdateChain(TenantChr *o) {
     s32 i;
 
     {
-        s32 flags = (s8) line->senses;
+        s32 flags = line->senses;
 
         held = flags & 8;
         spring = flags & 0x10;

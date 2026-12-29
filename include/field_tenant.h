@@ -54,7 +54,7 @@ typedef struct TenantRecord {
     s16 range;          /* how far it sees */
     s16 fov;            /* and how wide, in degrees */
     u8 unk6;            /* from TenantDef; never read */
-    u8 senses;          /* TENANT_SENSE_* */
+    s8 senses;          /* TENANT_SENSE_* and TENANT_CHAIN_* */
     s16 flagId;         /* the scenario flag that keeps it hidden */
     s16 soundWait;      /* frames between its sounds, */
     s16 soundWaitRange; /* plus up to this many */
@@ -67,6 +67,8 @@ typedef struct TenantRecord {
 
 #define TENANT_SENSE_HEARING 1
 #define TENANT_SENSE_SIGHT 4
+#define TENANT_CHAIN_HOLD 8      /* the followers keep their gaps */
+#define TENANT_CHAIN_SPRING 0x10 /* and close or widen them as the leader moves */
 
 /* TenantChr.flags */
 #define TENANT_SHOWN 0x1
