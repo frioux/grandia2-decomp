@@ -1052,7 +1052,7 @@ void ChrTenantMoveUpdate(TenantChr *o) {
         o->record->senses &= 0xF;
         if (o->record->trail != 0) {
             do {
-                if (o->record->senses & 8) {
+                if (o->record->senses & TENANT_CHAIN_HOLD) {
                     break;
                 }
                 if (o->speed < 0.1f) {
@@ -1064,7 +1064,7 @@ void ChrTenantMoveUpdate(TenantChr *o) {
             } while (0);
             do {
                 ChrTrailPush(o->record->trail, o->model->pos, o->model->motion);
-                o->record->senses |= 0x10;
+                o->record->senses |= TENANT_CHAIN_SPRING;
             } while (0);
             ChrTenantUpdateChain(o);
         }
@@ -1169,8 +1169,8 @@ void ChrTenantUpdateChain(TenantChr *o) {
     {
         s32 flags = line->senses;
 
-        held = flags & 8;
-        spring = flags & 0x10;
+        held = flags & TENANT_CHAIN_HOLD;
+        spring = flags & TENANT_CHAIN_SPRING;
     }
     for (i = 0; i < 4; link++, i++) {
         FieldActorModel *m;

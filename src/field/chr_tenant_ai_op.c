@@ -816,14 +816,14 @@ s32 ChrTenantOpWait(ChrTenantTrack *track, TenantChr *o, s32 arg2, s32 frames) {
     } else if (o->state == 2) {
         o->state = 0;
         if (o->record != 0) {
-            o->record->senses &= 0xF7;
+            o->record->senses &= ~TENANT_CHAIN_HOLD;
         }
         return 0;
     } else {
         o->state = 2;
         o->wait = frames;
         if (arg2 == 1 && o->record != 0) {
-            o->record->senses |= 8;
+            o->record->senses |= TENANT_CHAIN_HOLD;
         }
         o->speed = 0;
         o->vel[0] = 0;
@@ -1358,8 +1358,8 @@ s32 ChrTenantOpFleeLeader(ChrTenantTrack *track, TenantChr *o, s32 arg2, s32 fra
 /* stop noticing the leader */
 s32 ChrTenantOpSenseOff(ChrTenantTrack *track, TenantChr *o) {
     if (o->record != 0) {
-        o->record->senses &= 0xFE;
-        o->record->senses &= 0xFB;
+        o->record->senses &= ~TENANT_SENSE_HEARING;
+        o->record->senses &= ~TENANT_SENSE_SIGHT;
         return 0;
     }
 }
