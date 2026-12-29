@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_vec.h"
 #include "slots.h"
 
 typedef struct  {
@@ -51,7 +52,6 @@ extern void ChrTrailPush(void *trail, f32 *pos, s32 frame);
 extern void ChrTenantUpdateChain(Obj1D4518 *o);
 extern void ObjSetMotionNumberTenantModel(Model1D4518 *m, s32 motion);
 extern void ObjMotionHoldEndTenantModel(Model1D4518 *m);
-extern f32 InvSqrt(f32 x);
 
 /* moves a figure by its velocity, against the map, and turns it that way */
 void ChrTenantMoveUpdate(Obj1D4518 *o) {

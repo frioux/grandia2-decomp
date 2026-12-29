@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_vec.h"
 #include "slots.h"
 
 typedef struct {
@@ -33,8 +34,6 @@ typedef struct {
     s32 heading;
 } Act1D4088;
 
-extern f32 VuVecDot(f32 *a, f32 *b);
-extern f32 InvSqrt(f32 x);
 extern void ObjSetMotionTenantModel(Model1D4088 *model, s32 motion, f32 frame);
 extern f32 VecDotTenant(f32 *a, f32 *b);
 extern void ChrTenantMoveCmdRemove(Act1D4088 *o, Step1D4088 *step);

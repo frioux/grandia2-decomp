@@ -1,7 +1,7 @@
 #include "common.h"
+#include "field_vec.h"
 #include "slots.h"
 
-extern f32 InvSqrt(f32 x);
 
 /* the heading (0x10000 a turn) of a direction on the ground */
 s32 FldDirXZToAngle(f32 x, f32 z) {

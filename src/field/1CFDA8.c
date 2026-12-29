@@ -1,8 +1,8 @@
 #include "common.h"
+#include "field_vec.h"
 #include "field_msg.h"
 #include "slots.h"
 
-f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */
