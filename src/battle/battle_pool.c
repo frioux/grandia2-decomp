@@ -12,7 +12,7 @@ typedef struct {
 extern void *btlPoolBlocks[];
 extern s32 btlPoolFirstFree;
 extern s32 D_0016C32C;
-extern u8 btlOptions[];
+extern u8 btlSaveStatus[];
 extern char dbgBattleFreeTitleText[];
 
 void BattlePoolInit(void) {
@@ -50,7 +50,7 @@ void *BattleAlloc(s32 size) {
     btlPoolBlocks[btlPoolFirstFree] = ((void *(*)(s32))*(s32 *)memAllocSlot)(size + 0x20);
     if (btlPoolBlocks[btlPoolFirstFree] == NULL) {
         for (;;) {
-            if (btlOptions[0x53D] & 0x40) {
+            if (btlSaveStatus[0x53D] & 0x40) {
                 ((void (*)(s32, char *))*(s32 *)njPrintSlot)(0x10007, STR_00166468);
             }
             ((void (*)(void))*(s32 *)njWaitVSyncSlot)();
@@ -66,7 +66,7 @@ void *BattleAlloc(s32 size) {
     }
     if (i >= 0x200) {
         for (;;) {
-            if (btlOptions[0x53D] & 0x40) {
+            if (btlSaveStatus[0x53D] & 0x40) {
                 ((void (*)(s32, char *))*(s32 *)njPrintSlot)(0x10007, STR_00166480);
             }
             ((void (*)(void))*(s32 *)njWaitVSyncSlot)();
@@ -86,7 +86,7 @@ void BattleFree(void *data) {
         index = block->index;
         if (block != btlPoolBlocks[index]) {
             while (1) {
-                if (btlOptions[0x53D] & 0x40) {
+                if (btlSaveStatus[0x53D] & 0x40) {
                     PRINT(0x10007, dbgBattleFreeTitleText);
                 }
                 njWaitVSync();

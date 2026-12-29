@@ -2,15 +2,15 @@
 #include "system.h"
 
 /* what would report a disc error */
-s32 func_00251E58(void) {
+s32 sysDiscRetryHook(void) {
     return 0;
 }
 
 void sysChangeDir(const char *directory) {
 retry:
-    func_00251E58();
+    sysDiscRetryHook();
     if (gdFsChangeDir(directory) != 0) {
-        func_00251E58();
+        sysDiscRetryHook();
         goto retry;
     }
 }
@@ -19,9 +19,9 @@ GdFsFile *sysFileOpen(const char *name, GdFsDir *dir) {
     GdFsFile *file;
 
 retry:
-    func_00251E58();
+    sysDiscRetryHook();
     if ((file = gdFsOpen(name, dir)) == 0) {
-        func_00251E58();
+        sysDiscRetryHook();
         goto retry;
     }
     return file;
@@ -29,9 +29,9 @@ retry:
 
 void sysFileRead(GdFsFile *file, s32 sectors, void *destination) {
 retry:
-    func_00251E58();
+    sysDiscRetryHook();
     if (gdFsRead(file, sectors, destination) != 0) {
-        func_00251E58();
+        sysDiscRetryHook();
         goto retry;
     }
 }

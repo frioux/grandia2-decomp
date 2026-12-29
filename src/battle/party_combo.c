@@ -54,7 +54,7 @@ extern void BtlUnitSetState(Actor *, s32);
 extern void BtlHitResolve(Actor *, Actor *, s32);
 extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
 extern void BtlUnitMoveClamped(Actor *, f32, f32);
-extern s32 BtlUnitApproachTarget(Actor *);
+extern s32 BtlUnitMoveToTarget(Actor *);
 extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern void FxFailLabelShow(Actor *, f32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32);
@@ -147,7 +147,7 @@ void ActionPartyCombo(Actor *actor) {
                     actor->step++;
                 }
             } else {
-                if (BtlUnitApproachTarget(actor)) {
+                if (BtlUnitMoveToTarget(actor)) {
                     actor->step++;
                 }
                 if (--actor->timer <= 0) {

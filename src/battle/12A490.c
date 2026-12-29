@@ -50,7 +50,7 @@ extern s32 btlActingUnit;
 extern s32 BtlUnitMoveToward(Unit *, Vec3f *, s32, f32, f32);
 
 /* Walks a unit up to its target, as far as its attack reaches. */
-s32 BtlUnitApproachTarget(Unit *unit) {
+s32 BtlUnitMoveToTarget(Unit *unit) {
     s32 target = unit->target;
     UnitPlace *at = &btlUnitPositions[target];
     f32 speed;

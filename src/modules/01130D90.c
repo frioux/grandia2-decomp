@@ -35,7 +35,7 @@ void func_01130D90(s32 a0) {
                 }
             }
             if (0.0f < M(f32, a0, 0x108)) {
-                if (BtlUnitApproachTarget(a0)) {
+                if (BtlUnitMoveToTarget(a0)) {
                     M(s32, a0, 0x54)++;
                 }
                 M(s32, a0, 0x6c)--;

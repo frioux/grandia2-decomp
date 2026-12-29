@@ -6,8 +6,8 @@ typedef union {
     f32 f;
 } Word;
 extern Word thPacketBuffer[];
-extern f32 D_002E7170;
-extern f32 D_002E7174;
+extern f32 thFogTableEnd;
+extern f32 thFogTableStart;
 extern u32 thPacketTexId;
 extern u32 thPacketClutId;
 extern s32 D_00845C74;
@@ -29,8 +29,8 @@ void thDrawFrameStart(void) {
     f32 scale;
 
     p->i = 0x2A;
-    zFar = D_002E7170;
-    zNear = D_002E7174;
+    zFar = thFogTableEnd;
+    zNear = thFogTableStart;
     scale = zFar - zNear;
     scale = 1.0f / scale;
     ((f32 *) p)[4] = zNear;

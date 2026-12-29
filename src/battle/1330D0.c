@@ -38,7 +38,7 @@ typedef struct {
 extern Unk16F670 btlIpPanels[];
 extern s32 btlIpPanelShake[];
 extern Unk165DD0 btlIpGauge;
-extern Unk16F940 btlRageGaugeView;
+extern Unk16F940 btlRageLight;
 extern s32 btlHudHideFlags;
 extern void BtlHudDmgInit(void);
 
@@ -74,8 +74,8 @@ void IpInit(void) {
     btlIpGauge.index = 4;
     btlIpGauge.opening = 0;
     btlIpGauge.fade = 0.0f;
-    btlRageGaugeView.scroll = 0;
-    btlRageGaugeView.state = 0;
+    btlRageLight.scroll = 0;
+    btlRageLight.state = 0;
     btlIpGauge.count = 0;
     btlIpGauge.unk8 = 0;
 }

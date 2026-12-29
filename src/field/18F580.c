@@ -23,8 +23,8 @@ extern void FldRainStart(RainSetup *);
 extern void FldRainFree(void);
 extern void FldRainGetSetup(RainSetup *, RainState *);
 extern void FldRainSetSetup(RainSetup *, s32);
-extern void FldRainGetFlags(RainCounts *);
-extern void FldRainSetFlags(RainCounts *, s32);
+extern void FldRainGetLook(RainCounts *);
+extern void FldRainSetLook(RainCounts *, s32);
 
 /* the rain editor */
 void DebugRainPage(void) {
@@ -35,7 +35,7 @@ void DebugRainPage(void) {
     njPrint(0xA0002, STR_0023F6F0);
     if (FieldGetState() == 2) {
         FldRainGetSetup(&setup, &state);
-        FldRainGetFlags(&counts);
+        FldRainGetLook(&counts);
         if (setup.value[0] <= 0.0f) {
             njPrint(0x30005, gDebugRainStartText);
         } else {
@@ -97,7 +97,7 @@ void DebugRainPage(void) {
                 if (gFieldPad->pressed & PAD_RIGHT) {
                     counts.value[i] += 1;
                 }
-                FldRainSetFlags(&counts, 0xFFFF);
+                FldRainSetLook(&counts, 0xFFFF);
             }
             if (gDebugRainCursor == 5 && (gFieldPad->pressed & (PAD_B | PAD_RIGHT))) {
                 if (setup.value[0] <= 0.0f) {
@@ -135,8 +135,8 @@ extern void FldLensFlareSetMask(s16);
 extern void FldLensFlareSetOn(s16);
 extern void FldLensFlareSet(FlareSetup *);
 extern void FldLensFlareSetOffset(FlareSize *);
-extern void FldLensFlareGetColor(s16, FlareColor *);
-extern void FldLensFlareSetColor(s16, FlareColor *);
+extern void FldLensFlareGetPart(s16, FlareColor *);
+extern void FldLensFlareSetPart(s16, FlareColor *);
 
 /* "Flare": the lens flare editor */
 void DebugFlarePage(void) {
@@ -164,7 +164,7 @@ void DebugFlarePage(void) {
         njPrint(0x3000C, STR_0023F968, size.value[1]);
         njPrint(0x3000D, STR_0023F980, gDebugFlareIndex);
         bit = ((s16)mask >> gDebugFlareIndex) & 1;
-        FldLensFlareGetColor(gDebugFlareIndex, &color);
+        FldLensFlareGetPart(gDebugFlareIndex, &color);
         scaled = color.value[2] * (level / 255.0f);
         njPrint(0x5000E, STR_0023F990, bit);
         njPrint(0x5000F, STR_0023F9A0, color.value[0]);
@@ -265,7 +265,7 @@ void DebugFlarePage(void) {
                 if (gFieldPad->pressed & PAD_LEFT) {
                     color.value[i] -= 1;
                 }
-                FldLensFlareSetColor(gDebugFlareIndex, &color);
+                FldLensFlareSetPart(gDebugFlareIndex, &color);
                 break;
             }
             }
