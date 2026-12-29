@@ -173,6 +173,60 @@ they act on the map through `occ_op_object`, or queue the same work through
 `fld_move_cmd_update`. `field_map` rebuilds the walls and the polygon grid
 (`map_wall`, `map_coll`) and the treasure list when the map changes.
 
+## The first quarter: 0x178000 to 0x1AE230
+
+Start-up, the debug menu, messages and text, sound, and the field menu.
+
+| Addresses | File | What it does |
+| --- | --- | --- |
+| 178040–1781D8 | `debug_test_mode` | the debug menu's test mode page |
+| 1781D8–178DD0 | `debug_light_test` | a light circling the leader |
+| 178DD0–179D28 | `debug_menu` | the debug menus |
+| 179D28–17B0D8 | `debug_camera_page` | the camera page |
+| 17B0D8–17BA88 | `debug_perf_page`, `debug_program_page` | performance; calling up the other programs |
+| 17C798–17CC48 | `debug_disp_page` | switches for what is drawn |
+| 17CC48–17ED68 | `debug_system_pages` | disc, effects, party, errors, the Ninja library's menu, frame times |
+| 17ED68–181510 | `debug_light_page`, `debug_sound_page` | editing lights; sounds |
+| 181510–183CB0 | `debug_display_page`, `debug_object_page`, `debug_memory_pages` | display modes, objects, hit areas and memory |
+| 183CB0–185F28 | `debug_file_mode_page`, `debug_scenario_page`, `debug_message_pages`, `debug_motion_page` | files, scenarios, messages and event flags, motions |
+| 186528–188FE0 | `debug_member_pages`, `debug_peripheral_page` | the object manager, windows, saved totals and members; controllers |
+| 188FE0–18B6D0 | `debug_obj_funcs`, `debug_occ_pages` | the occasion object pages |
+| 18B6D0–18CE18 | `debug_border_page`, `debug_character_page`, `debug_texture_page`, `debug_bg_page` | borders, walls, textures, backgrounds |
+| 18CE18–18E9D0 | `debug_cam_script_page`, `debug_cam_script_text` | camera scripts: the page, and their commands as text |
+| 18E9D0–191048 | `debug_effect_pages`, `debug_particle_page`, `debug_icon_page` | effects, particles, icons |
+| 191048–192690 | `msg_reset`, `msg_tick`, `msg_script_vars` | resetting messages; their frame; script variables, flags, items and money |
+| 192690–194118 | `msg_portrait`, `msg_box`, `msg_update` | portraits and message boxes |
+| 194118–197378 | `msg_layout`, `msg_codes`, `msg_script` | laying out a message, the codes in it, running scripts |
+| 198EF8–1990D0 | `msg_skip` | skipping the rest of a page |
+| 1990D0–19BC38 | `party_pick` | picking a party member |
+| 19BC38–19DE98 | `snd_manager`, `snd_emitter`, `snd_volume` | the sound manager, emitters in the world, volume |
+| 19DE98–19E888 | `snd_control` | stopping, saving, looping and fading sounds |
+| 19E888–1A0548 | `text_draw`, `text_render` | the text buffers; rendering strings into a box |
+| 1A0548–1A14E8 | `msg_prompts`, `font_glyph` | button prompts; drawing a glyph |
+| 1A14E8–1A3F60 | `menu_open`, `menu_free`, `menu_textures` | opening and closing the menu, its textures and labels |
+| 1A3F60–1A58D8 | `menu_lists`, `menu_member_draw`, `menu_set_skill_column`, `menu_help` | item lists and a member's equipment and skills |
+| 1A58D8–1AAC68 | `menu_input`, `menu_card_input` | input for every page; memory card and tutorial pages |
+| 1AAC68–1AE230 | `menu_update`, `menu_text`, `menu_top_draw`, `menu_item_draw` | the menu's frame, page text, drawing the top and item pages |
+
+Still in assembly: the two hand-written entry stubs (178000),
+`DebugMapJumpPage` (17BA88), `DebugSoundEmittersDraw` (185F28),
+`MsgRunCommands` (197378) and `SndEmitterTrackPosition` (19CCE0).
+
+The debug menu (`debug_menu`) calls the pages. A message script
+(`msg_script`, `MsgRunCommands`) opens a box (`msg_box`, `msg_layout`,
+`msg_codes`), which draws through `text_draw` and `text_render`. The menu is
+opened by `menu_open`, run each frame by `menu_update`, which takes input
+(`menu_input`, `menu_card_input`) and draws through the `menu_*_draw` files and
+`menu_lists`.
+
+Several files are alone because a pragma covers a whole file (`debug_menu`,
+`debug_object_page` and `menu_top_draw` need the old assembler; `snd_volume`,
+`menu_free` and `menu_set_skill_column` are built without the first scheduling
+pass), because the disc has the same string twice (the border and character
+pages), because strings of tables that stay on the disc lie between their
+`.rodata` (`msg_update`), or because a caller sees another signature than the
+definition (the camera script page and its text).
+
 ## From 0x204A00 to the end
 
 The module files of `src/field/` from `save` on, in address order.

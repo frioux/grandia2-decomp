@@ -84,7 +84,7 @@ s32 MovieMain(s32 argument) {
                 njInitTextureBuffer(gMovieTexBuffer, 0x100800);
             }
             njSetTextureInfo(gMovieTexInfo, gMovieBlankTexture, 0x101, 8, 8);
-            (*(void  (**)(void *, void *, s32, s32))njSetTextureNameSlot)(gMovieTexNames, gMovieTexInfo, 0, TEXATTR_MEMORY);
+            njSetTextureName(gMovieTexNames, gMovieTexInfo, 0, TEXATTR_MEMORY);
             (*(void  (**)(void *, char *, s32, s32))njSetTextureNameSlot)(gMovieTexNames + 0xC, STR_0010C830, 1, NJD_TEXATTR_GLOBALINDEX);
             gMovieTexLoadResult = njLoadTexture(gMovieTexList);
             if (gMovieTexLoadResult == (-1)) {
@@ -103,8 +103,8 @@ s32 MovieMain(s32 argument) {
                 njInitTextureBuffer(gMovieTexBuffer, 0x1000);
             }
             njSetTextureInfo(gMovieTexInfo, gMovieBlankTexture, 0x101, 8, 8);
-            (*(void  (**)(void *, void *, s32, s32))njSetTextureNameSlot)(gMovieTexNames, gMovieTexInfo, 0, TEXATTR_MEMORY);
-            (*(void  (**)(void *, void *, s32, s32))njSetTextureNameSlot)(gMovieTexNames + 0xC, gMovieTexInfo, 1, TEXATTR_MEMORY);
+            njSetTextureName(gMovieTexNames, gMovieTexInfo, 0, TEXATTR_MEMORY);
+            njSetTextureName(gMovieTexNames + 0xC, gMovieTexInfo, 1, TEXATTR_MEMORY);
             gMovieTexLoadResult = njLoadTexture(gMovieTexList);
             if (gMovieTexLoadResult == (-1)) {
                 memFree(gMovieTexBuffer);
