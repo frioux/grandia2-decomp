@@ -2,7 +2,6 @@
 #include "field_draw.h"
 #include "slots.h"
 
-/* score 47: registers for the alpha scaling and the order of the last four stores */
 
 typedef union {
     u32 color;

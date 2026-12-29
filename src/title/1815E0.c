@@ -1,4 +1,3 @@
-/* Parked: score 170. Two temporaries are in other registers. */
 #include "common.h"
 #include "slots.h"
 
