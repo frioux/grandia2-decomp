@@ -119,7 +119,7 @@ typedef struct {
     s16 soundControl;       /* what sdControl command 1 takes */
     f32 yaw;                /* the camera's, in degrees, on entering */
     f32 yawLimit[2];        /* least, most; the other way round when the range goes through 180 */
-    f32 unk18[3];
+    f32 unk18[3];           /* from the map; never read */
     f32 camPitch;           /* with MAP_CAM_OWN, instead of the distance mode's */
     f32 camYaw;
     f32 camZoom;

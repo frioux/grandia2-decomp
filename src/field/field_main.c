@@ -27,13 +27,13 @@ extern char gFieldMainExitFormat[];
 
 /* The field's main function, which its entry jumps to: a frame until the tick
    or a flag says to leave, then the number of the program to run next. */
-s32 FieldMain(s32 arg0, s32 arg1) {
+s32 FieldMain(s32 programArg, s32 argData) {
     s32 start;
 
     FieldGccMain();
     (*(void (**)(char *)) scePrintfSlot)(gFieldMainEnterFormat);
-    gFieldProgramArg = arg0;
-    gFieldArgData = arg1;
+    gFieldProgramArg = programArg;
+    gFieldArgData = argData;
     gFieldSystemInitDone = 0;
     FieldSystemInit();
     gFieldSystemInitDone = 1;

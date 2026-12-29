@@ -356,6 +356,17 @@ static int rodata_differs(const struct object *ob, uint32_t base, char **funcs, 
     return differs;
 }
 
+/* whether the code of `func` refers to the file's .rodata */
+static int uses_rodata(const struct object *ob, const char *func) {
+    const Elf32_Sym *fn = function(ob, func);
+    if (!fn) return 0;
+    for (size_t i = 0; i < ob->nrel; i++)
+        if (ob->rel[i].r_offset - fn->st_value < fn->st_size
+            && !strcmp(symbol_name(ob, ELF32_R_SYM(ob->rel[i].r_info)), ".rodata"))
+            return 1;
+    return 0;
+}
+
 static void compare(const struct object *ob, int have_base, uint32_t base, struct result *r) {
     struct target *t = find_target(r->func);
     r->score = FAILED;
@@ -408,7 +419,8 @@ static void compare(const struct object *ob, int have_base, uint32_t base, struc
     for (int i = 0; i < t->n; i++) theirs[i] = t->words[i] & (i < n ? mask[i] : 0xFFFFFFFF);
     for (int i = 0; i < n; i++) words[i] &= mask[i];
     r->score = score_words(words, n, theirs, t->n, NULL);
-    if (ob->rodatasize) {
+    /* a function that refers to none of it can be judged without it */
+    if (ob->rodatasize && (have_base || uses_rodata(ob, r->func))) {
         if (!have_base) append(&r->notes, "%s", "nothing in the code says where its .rodata goes; ");
         else {
             int differs = rodata_differs(ob, base, &r->func, 1);
