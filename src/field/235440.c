@@ -50,7 +50,7 @@ int D_00235328(fp_number_type *a, fp_number_type *b);
 
 
 
-SItype dpcmp(FLO_type arg_a, FLO_type arg_b) {
+SItype __cmpdf2(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
         D_00234B78((FLO_union_type *)&arg_a, &a);

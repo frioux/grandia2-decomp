@@ -9,7 +9,7 @@ s32 scePrintf();
 extern s32 njVertexBuffer;
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
-extern s32 D_002E71B4;
+extern s32 cnkMorphVertices;
 extern u8 njTexClamp;
 extern u8 njTexFlip;
 extern s32 sysHeapNodes;
@@ -18,7 +18,7 @@ extern s32 njCnkSpecularColor[];
 extern s32 njCnkAmbientColor[];
 extern s32 thPacketTexId[];
 extern void *thCurrentModelCache[];
-extern s32 D_00BB8B04[];
+extern s32 cnkMorphParts[];
 
 void thStripGenerate(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
     s32 unksp44;
@@ -717,16 +717,16 @@ void thStripGenerate(void *arg0, u32 arg1, s16 *arg2, s32 arg3, f32 fparg0) {
                             var_f22 = temp_f1_5 * fparg0;
                             var_f21 = ((f32) temp_v1_4) * fparg0;
                         }
-                        if ((sp74 != 0) && (D_002E71B4 != 0)) {
+                        if ((sp74 != 0) && (cnkMorphVertices != 0)) {
                             var_v1 = 0x18;
-                            if (D_00BB8B04[0] == 0) {
+                            if (cnkMorphParts[0] == 0) {
                                 var_v1 = 0xC;
                             }
                             temp_v1_5 = temp_a1_2 * var_v1;
                             ;
-                            *((f32 *) (((s8 *) var_s0_5) + 4)) = (f32) (*((f32 *) (((s8 *) (temp_v1_5 + D_002E71B4)) + 4)));
+                            *((f32 *) (((s8 *) var_s0_5) + 4)) = (f32) (*((f32 *) (((s8 *) (temp_v1_5 + cnkMorphVertices)) + 4)));
                             var_s0_6 = (var_s0_5 + 4) + 4;
-                            var_f0_4 = *((f32 *) (((s8 *) (temp_v1_5 + D_002E71B4)) + 8));
+                            var_f0_4 = *((f32 *) (((s8 *) (temp_v1_5 + cnkMorphVertices)) + 8));
                             goto block_184;
                         }
                         if ((*((s32 *) (((s8 *) temp_s2_4) + 0x38))) == 1) {

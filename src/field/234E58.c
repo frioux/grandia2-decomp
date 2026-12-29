@@ -43,14 +43,14 @@ int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 
 
-FLO_type dpadd(FLO_type arg_a, FLO_type arg_b) {
+FLO_type __adddf3(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type a;
         fp_number_type b;
         fp_number_type tmp;
         fp_number_type *res;
         D_00234B78((FLO_union_type *)&arg_a, &a);
         D_00234B78((FLO_union_type *)&arg_b, &b);
-        res = _fpadd_parts_d(&a, &b, &tmp);
+        res = __fpadd_parts_d(&a, &b, &tmp);
         return D_00234A48(res);
 }
 

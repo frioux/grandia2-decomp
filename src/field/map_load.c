@@ -83,7 +83,7 @@ void MtxTransformFull(Vec4 *out, Vec4 *in);
 extern Motion *ChrModelGetMotion(Animated *, s16);
 extern u8 *gFieldMapData;
 extern char gFieldMapVersionText[];
-extern s32 fptodp(f32);
+extern s32 __extendsfdf2(f32);
 extern void *FieldHeapAlloc(s32 size);
 extern u8 *gFieldObjArenaFile;
 extern s32 gFieldCacheMap;
@@ -682,7 +682,7 @@ char *FieldMapVersionString(void) {
         return 0;
     }
     (*(void (**)(char *, char *, s32))sprintfSlot)(gFieldMapVersionText, STR_002446D0,
-                                                fptodp(*(s32 *)(gFieldMapData + 4) * 0.001f));
+                                                __extendsfdf2(*(s32 *)(gFieldMapData + 4) * 0.001f));
     return gFieldMapVersionText;
 }
 

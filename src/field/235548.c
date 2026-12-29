@@ -204,7 +204,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
 
 
 
-SItype dptoli(FLO_type arg_a) {
+SItype __fixdfsi(FLO_type arg_a) {
         fp_number_type a;
         SItype tmp;
         D_00234B78((FLO_union_type *)&arg_a, &a);

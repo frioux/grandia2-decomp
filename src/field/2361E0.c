@@ -186,7 +186,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b) 
 
 
 
-USItype fptoui(FLO_type arg_a) {
+USItype __fixunssfsi(FLO_type arg_a) {
         fp_number_type a;
         D_00235850((FLO_union_type *)&arg_a, &a);
         if (iszero(&a)) {

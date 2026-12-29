@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_002E71B4;
+extern s32 cnkMorphVertices;
 extern void gsInitDisplay();
 extern void thDrawInit();
 extern s32 njVertexBuffer;
@@ -10,7 +10,7 @@ void njInitPrint(void) {
 }
 
 void func_002595A0(s32 value) {
-    D_002E71B4 = value;
+    cnkMorphVertices = value;
 }
 
 void njInitSystem(void) {

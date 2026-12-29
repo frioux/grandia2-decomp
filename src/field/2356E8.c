@@ -57,7 +57,7 @@ int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 extern float D_002362B0(fp_class_type, unsigned int, int, USItype);
 
-float dptofp(double arg_a) {
+float __truncdfsf2(double arg_a) {
         fp_number_type in;
         USItype sffraction;
         D_00234B78((FLO_union_type *)&arg_a, &in);
