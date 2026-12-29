@@ -1,17 +1,14 @@
 #include "common.h"
 #include "field_msg.h"
 #include "field_pad.h"
+#include "field_partypick.h"
 
 extern u8 gPartyPickCursor; /* cursor */
 extern u8 gPartyPickCount; /* entries */
 extern s16 gPartyPickMessage;
 
-typedef struct {
-    s32 count;
-    s32 value[1];
-} List;
-
-void PartyPickInput(List *list) {
+/* left and right move the cursor; A asks for the message of the member under it */
+void PartyPickInput(PartyPickScreen *screen) {
     if (gMsg.id == MSG_NONE) {
         if (gFieldPad->pressed & PAD_LEFT) {
             if ((s8)--gPartyPickCursor < 0) {
@@ -24,8 +21,8 @@ void PartyPickInput(List *list) {
             }
         }
         if (gFieldPad->pressed & PAD_A) {
-            s32 v = list->value[(s8)gPartyPickCursor] + 0x4800;
-            gPartyPickMessage = v;
+            s32 message = screen->member[(s8)gPartyPickCursor] + 0x4800;
+            gPartyPickMessage = message;
         }
     }
 }

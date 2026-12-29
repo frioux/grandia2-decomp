@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_motion.h"
+#include "field_party.h"
 
 typedef struct {
     s32 unk0;
@@ -29,23 +30,18 @@ void ChrModelSetPartVisible(void *model, s32 part, s32 show) {
     }
 }
 
-typedef struct {
-    u8 pad0[0x40];
-    f32 unk40;
-} Pose;
-
 extern u32 gPartyPickMotionAPhase; /* the phase of the first motion */
 extern s32 gPartyPickMotionAFrames; /* frames into the phase */
 extern s32 gPartyPickMotionALoops; /* times the phase has played */
 extern PartEvent gPartyPickMotionAEvents[];
 
-void ObjSetMotion(Pose *pose, s16 motion, f32 blend);
-s32 ChrMotIsEnd(Pose *pose);
+void ObjSetMotion(FieldActorModel *pose, s16 motion, f32 blend);
+s32 ChrMotIsEnd(FieldActorModel *pose);
 void FadeGet(s32 *a, f32 *b);
 
 /* Plays motions 1, 2, 3 (three times), 4, 3 (four times), 4 on `pose` and then
  * repeats the last two. `state` 0 starts over. */
-void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
+void PartyPickMotionA(s32 state, FieldActorModel *pose, s32 arg) {
     s32 a;
     f32 b;
 
@@ -69,7 +65,7 @@ void PartyPickMotionA(s32 state, Pose *pose, s32 arg) {
         if (gPartyPickMotionAFrames == 0) {
             ObjSetMotion(pose, 2, 0.0f);
         }
-        MotionPartEventsRun(gPartyPickMotionAEvents, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionAEvents, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
             gPartyPickMotionAFrames++;
             break;
@@ -137,7 +133,7 @@ extern PartEvent gPartyPickMotionBEvents2[];
 extern PartEvent gPartyPickMotionBEvents3[];
 
 /* As PartyPickMotionA, with the second records and state. */
-void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
+void PartyPickMotionB(s32 state, FieldActorModel *pose, s32 arg) {
     s32 a;
     f32 b;
 
@@ -161,7 +157,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
         if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 2, 0.0f);
         }
-        MotionPartEventsRun(gPartyPickMotionBEvents2, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionBEvents2, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
             gPartyPickMotionBFrames++;
             break;
@@ -172,7 +168,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
         if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        MotionPartEventsRun(gPartyPickMotionBEvents3, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionBEvents3, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
             gPartyPickMotionBFrames++;
             break;
@@ -198,7 +194,7 @@ void PartyPickMotionB(s32 state, Pose *pose, s32 arg) {
         if (gPartyPickMotionBFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        MotionPartEventsRun(gPartyPickMotionBEvents3, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionBEvents3, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
             gPartyPickMotionBFrames++;
             break;
@@ -231,7 +227,7 @@ extern PartEvent gPartyPickMotionCEvents2[];
 extern PartEvent gPartyPickMotionCEvents3[];
 
 /* As PartyPickMotionA, with the third records and state. */
-void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
+void PartyPickMotionC(s32 state, FieldActorModel *pose, s32 arg) {
     s32 a;
     f32 b;
 
@@ -255,7 +251,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
         if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 2, 0.0f);
         }
-        MotionPartEventsRun(gPartyPickMotionCEvents2, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionCEvents2, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
             gPartyPickMotionCFrames++;
             break;
@@ -267,7 +263,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
         if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        MotionPartEventsRun(gPartyPickMotionCEvents3, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionCEvents3, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
             gPartyPickMotionCFrames++;
             break;
@@ -293,7 +289,7 @@ void PartyPickMotionC(s32 state, Pose *pose, s32 arg) {
         if (gPartyPickMotionCFrames == 0) {
             ObjSetMotion(pose, 3, 0.0f);
         }
-        MotionPartEventsRun(gPartyPickMotionCEvents3, pose->unk40, pose, arg);
+        MotionPartEventsRun(gPartyPickMotionCEvents3, pose->frame, pose, arg);
         if (ChrMotIsEnd(pose) == 0) {
             gPartyPickMotionCFrames++;
             break;

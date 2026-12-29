@@ -3,17 +3,7 @@
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"
-
-typedef struct {
-    u8 pad0[8];
-    NJS_POINT3 position;
-} Pose;
-
-typedef struct {
-    s32 mode;
-    s32 member[4];
-    Pose *pose[4];
-} Screen;
+#include "field_partypick.h"
 
 extern s8 gPartyPickCursor; /* cursor */
 extern s32 gFieldVSyncTotal;
@@ -22,7 +12,8 @@ extern NJS_TEXANIM gMenuPointerAnim[];
 
 s32 EvtScnrFlagGet(s32 flag);
 
-void PartyPickDrawCursor(Screen *screen) {
+/* draws the pointer over the member, bobbing */
+void PartyPickDrawCursor(PartyPickScreen *screen) {
     NJS_SPRITE sprite;
     NJS_POINT2 point;
     s32 who;
@@ -33,17 +24,17 @@ void PartyPickDrawCursor(Screen *screen) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     if (who != 0xFF) {
-        Pose *pose = screen->pose[gPartyPickCursor];
+        FieldActorModel *model = screen->model[gPartyPickCursor];
 
-        if (pose != 0) {
+        if (model != 0) {
             if (EvtScnrFlagGet(0x8F4) != 0 && gPartyPickCursor == 0) {
-                sprite.p.x = pose->position.x + 16.0f;
+                sprite.p.x = model->pos[0] + 16.0f;
             } else {
-                sprite.p.x = pose->position.x + 16.0f;
+                sprite.p.x = model->pos[0] + 16.0f;
             }
-            sprite.p.y = pose->position.y + 200.0f + njRoundOff(
+            sprite.p.y = model->pos[1] + 200.0f + njRoundOff(
                                                               fabsf((f32)((gFieldVSyncTotal % 72) / 3) - 12.0f));
-            sprite.p.z = pose->position.z;
+            sprite.p.z = model->pos[2];
         }
     }
     ScreenUnscalePoint(0, &sprite, &point);
