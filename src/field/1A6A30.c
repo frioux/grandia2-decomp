@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_member.h"
 #include "field_debug.h"
 
 typedef struct {
@@ -9,19 +10,12 @@ typedef struct {
     s32 answer;
 } EquipPage;
 
-typedef struct {
-    u8 pad0[0x40];
-    s16 equip[6];
-    u8 pad4C[0x6C - 0x4C];
-} Member;
-
 extern EquipPage gMenuState;
 extern s32 *gMenuEntryLists;
 extern s32 gMenuMemberCount;
 extern s32 gMenuMembers[];
 extern s32 gMenuRedrawFlags;
 extern u16 gMenuPage;
-extern Member *gMembers;
 extern s32 gMenuItemListTop;
 extern s32 gMenuEntryListCounts[];
 
@@ -33,7 +27,7 @@ void MenuBuildOwnedSetSkills(void);
 void MenuDrawEquipment(s32 member, s32 value);
 s32 MenuWindowSlide(s32 a, s32 b, s32 c);
 void MenuWindowPlaceOffside(s32 a, s32 b, s32 c);
-s32 MemberEquip(Member *member, s8 slot, s16 item, s32 flag);
+s32 MemberEquip(SaveMember *member, s8 slot, s16 item, s32 flag);
 
 void MenuEquipPageInput(void) {
     s32 who = gMenuState.who;
@@ -42,7 +36,7 @@ void MenuEquipPageInput(void) {
     s32 index = gMenuMembers[who];
     s32 item = gMenuEntryLists[(slot << 8) + row];
     s32 answer = gMenuState.answer;
-    Member *member = gMembers;
+    SaveMember *member = gMembers;
     s16 worn;
 
     member += index;

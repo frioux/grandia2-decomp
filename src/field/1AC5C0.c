@@ -1,13 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    u8 pad0[0x4C];
-    s8 unk4C;
-    s8 unk4D[6];
-    s8 unk53[0x15];
-    s8 element;
-    u8 pad69[3];
-} Member;
+#include "field_member.h"
 
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
@@ -20,7 +12,6 @@ extern s32 gMenuNoHelpText;
 extern u8 gMenuTextTexList[];
 extern u8 gMenuHeadingTexList[];
 extern u16 gMenuPage;
-extern Member *gMembers;
 extern u8 *gSaveData;
 extern s32 gMenuTacticsScreenNameText;
 extern s32 gOwnedSetSkillIds[];
@@ -36,11 +27,12 @@ void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
 void MenuDrawTacticHelp(s32 kind);
 
 void MenuSetSkillSetupText(void) {
-    s32 row = gMenuState[0x80 / 4];
-    s32 index = gMenuState[0x84 / 4];
-    s32 slot = gMenuState[0x7C / 4];
-    s32 member = gMenuMembers[gMenuState[0x78 / 4]];
-    Member *m = gMembers;
+    /* 30..33: the cursors of the set skill screen */
+    s32 row = gMenuState[32];
+    s32 index = gMenuState[33];
+    s32 slot = gMenuState[31];
+    s32 member = gMenuMembers[gMenuState[30]];
+    SaveMember *m = gMembers;
     s32 i;
 
     m += member;
@@ -48,7 +40,7 @@ void MenuSetSkillSetupText(void) {
     case 0x5000:
         TextDrawSjisProportional(gMenuSetSkillScreenNameText, gMenuTextTexList, 0, 0x100);
         TextDrawSjisProportional(gMenuSetSkillTitleText, gMenuTextTexList, 1, 0x100);
-        MenuDrawMemberSets(member, 4, m->unk4C);
+        MenuDrawMemberSets(member, 4, m->skillMax);
         MenuDrawHelp();
         break;
     case 0x5100:
@@ -59,15 +51,15 @@ void MenuSetSkillSetupText(void) {
         for (i = 0; i < 3; i++) {
             TextDrawSjisProportional(gMenuStatusTexts[i + 2], gMenuTextTexList, i + 0x12, 0x80);
         }
-        MenuDrawMemberSets(member, 4, m->unk4C);
-        if (m->unk4D[slot] != 0) {
-            MenuDrawSetSkillName(m->unk4D[slot], m->unk53[slot]);
+        MenuDrawMemberSets(member, 4, m->skillMax);
+        if (m->skillItem[slot] != 0) {
+            MenuDrawSetSkillName(m->skillItem[slot], m->skillNo[slot]);
         } else {
             TextDrawSjisProportional(gMenuNoHelpText, gMenuHeadingTexList, 0, 0x200);
         }
         break;
     case 0x5200:
-        MenuDrawSetSkill(m->unk4D[slot], m->unk53[slot], 2);
+        MenuDrawSetSkill(m->skillItem[slot], m->skillNo[slot], 2);
         MenuDrawItemName(gOwnedSetSkillIds[row], 3);
         MenuDrawSetSkillColumn(gOwnedSetSkillIds[row], 0, 4);
         MenuDrawSetSkillName(gOwnedSetSkillIds[row], index);
@@ -77,7 +69,7 @@ void MenuSetSkillSetupText(void) {
 
 void MenuTacticsSetupText(void) {
     s32 who = gMenuState[36];
-    Member *m = gMembers;
+    SaveMember *m = gMembers;
     u16 mode = gMenuPage;
     u8 *save = gSaveData;
     s32 element = gMenuState[38];
@@ -93,10 +85,10 @@ void MenuTacticsSetupText(void) {
         }
         break;
     case 0x6100:
-        MenuDrawTacticHelp(m->element);
+        MenuDrawTacticHelp(m->ai);
         break;
     case 0x6110:
-        element = m->element & 0xF;
+        element = m->ai & 0xF;
         MenuDrawTacticHelp(element);
         break;
     case 0x6200:

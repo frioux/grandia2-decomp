@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_member.h"
 #include "field_text.h"
 
 typedef struct {
@@ -23,12 +24,6 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u8 pad0[0x22];
-    s16 level;
-    u8 pad24[0x48];
-} Member;
-
-typedef struct {
     u8 pad0[2];
     u8 name[0x12];
     s16 level;
@@ -43,7 +38,6 @@ typedef struct {
 } Save;
 
 extern Item *gItemTable;
-extern Member *gMembers;
 extern Entry *gSkillTable;
 extern Set *gSkillBookTable;
 extern Save *gSaveData;
@@ -56,7 +50,7 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
     Save *save = gSaveData;
-    Member *m = gMembers;
+    SaveMember *m = gMembers;
     Set *set = gSkillBookTable;
     Entry *entry = gSkillTable;
     Item *item = gItemTable;
@@ -82,7 +76,7 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
         entry += index;
     }
     if (gMenuPage == 0x1100) {
-        if (id != -1 && m->level >= entry->level) {
+        if (id != -1 && m->mp >= entry->level) {
             switch (entry->kind) {
             case 1:
             case 8:

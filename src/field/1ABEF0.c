@@ -1,14 +1,8 @@
 #include "common.h"
-
-typedef struct {
-    u8 pad0[0x4C];
-    s8 unk4C;
-    u8 pad4D[0x1F];
-} Skill;
+#include "field_member.h"
 
 extern s32 gMenuState[];
 extern s32 gMenuMembers[];
-extern Skill *gMembers;
 extern s32 gMenuStatusScreenNameText;
 extern s32 gMenuStatTexts[];
 extern s32 gMenuStatusTitleText;
@@ -27,10 +21,10 @@ void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 void MenuStatusSetupText(void) {
     s32 id = gMenuMembers[gMenuState[0x12]];
     s32 other = gMenuState[0x13];
-    Skill *skill = gMembers;
+    SaveMember *member = gMembers;
     s32 i;
 
-    skill += id;
+    member += id;
 
     TextDrawSjisProportional(gMenuStatusScreenNameText, gMenuTextTexList, 0, 0x80);
     if (gMenuPage == 0x3000) {
@@ -44,7 +38,7 @@ void MenuStatusSetupText(void) {
     if (other == 0) {
         MenuDrawEquipment(id, 0xE);
     } else {
-        MenuDrawMemberSets(id, 0xE, skill->unk4C);
+        MenuDrawMemberSets(id, 0xE, member->skillMax);
     }
     TextDrawSjisProportional(gMenuEmptySkillTexts[1], gMenuHeadingTexList, 0, 0x200);
     TextDrawSjisProportional(gMenuStatusTexts[0], gMenuTextTexList, 0xB, 0x100);
