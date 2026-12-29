@@ -1,4 +1,3 @@
-/* Parked: score 375. Draws the result screen; only one constant of the second count's block is loaded too early. */
 #include "common.h"
 #include "slots.h"
 
@@ -106,21 +105,21 @@ extern void *btlMenuTextures;
 extern u8 D_00165E40[];
 extern s32 D_00165DC8;
 extern s32 D_00165DA8[];
-extern Uv D_0016AC18[];
-extern Glyph D_001684E0[];
-extern Glyph D_0016AE18[];
-extern Glyph D_0016AE78[];
-extern Glyph D_0016AEB8[];
-extern Glyph D_0016AED8[];
-extern Glyph D_0016AEF8[];
-extern Glyph D_0016AF18[];
-extern Glyph D_0016AF98[];
-extern Glyph D_0016B098[];
+extern const Uv D_0016AC18[];
+extern const Glyph D_001684E0[];
+extern const Glyph D_0016AE18[];
+extern const Glyph D_0016AE78[];
+extern const Glyph D_0016AEB8[];
+extern const Glyph D_0016AED8[];
+extern const Glyph D_0016AEF8[];
+extern const Glyph D_0016AF18[];
+extern const Glyph D_0016AF98[];
+extern const Glyph D_0016B098[];
 extern Item *gItems;
 extern void WindowDraw(Box *);
-extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
+extern void func_0010BD78(s32, s32, Rect *, const Uv *, f32);
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
+extern void BtlSpriteDraw(Scale *, const Glyph *, f32, f32, f32);
 
 #define Alpha (*(void (**)(u32))njSetQuadTextureColorSlot)
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
@@ -272,7 +271,7 @@ void BtlResultDraw(void) {
             }
             if (btlReward.list[i * 2].count >= 2) {
                 f32 at;
-                Uv *uv = &D_0016AC18[25];
+                const Uv *uv = &D_0016AC18[25];
 
                 small.uv = *uv;
                 at = x + 32.0f + 196.0f;
@@ -289,7 +288,7 @@ void BtlResultDraw(void) {
             }
             if (btlReward.list[i * 2 + 1].count >= 2) {
                 f32 at;
-                Uv *uv = &D_0016AC18[25];
+                const Uv *uv = &D_0016AC18[25];
 
                 small.uv = *uv;
                 at = x + 32.0f + 196.0f + 272.0f;
