@@ -94,7 +94,7 @@ void BtlUnitCalcModelPoints(Unit0010D8F0 *unit, void *vertices, s32 count) {
     object->ang[1] = *(u16 *)&unit->facing;
     object->scl[1] = unit->scale[1];
     object->scl[2] = unit->scale[2];
-    ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+    njPushMatrixEx();
     njUnitMatrix(0);
     (*(void (**)(f32, s32))njSetCnkMotionSlot)(unit->frame, unit->motion);
     walk.vertices = vertices;

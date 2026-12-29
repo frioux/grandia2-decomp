@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_hud.h"
 
 typedef struct {
     f32 x;
@@ -39,7 +40,6 @@ extern Unk16F670 btlIpPanels[];
 extern s32 btlIpPanelShake[];
 extern Unk165DD0 btlIpGauge;
 extern Unk16F940 btlRageGaugeView;
-extern s32 btlHudHideFlags;
 extern void BtlHudDmgInit(void);
 
 /* Resets the gauges and panels of the battle display. */

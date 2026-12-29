@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_draw.h"
 
 typedef struct {
     f32 x;
@@ -26,7 +27,6 @@ typedef struct {
 } Sprite0011FFB8;
 extern u8 btlFxTexList[];
 extern u8 btlSparkBitSprite[];
-extern void BtlSpriteDraw3d(Sprite0011FFB8 *, void *, f32, f32, f32, f32);
 
 void FxHitSparksSlotDraw(Spark0011FFB8 *spark) {
     Sprite0011FFB8 sprite;
@@ -35,9 +35,9 @@ void FxHitSparksSlotDraw(Spark0011FFB8 *spark) {
     s32 count;
     s32 kind;
     ((s32 (*)(s32, s32))*(s32 *)njColorBlendingModeSlot)(0, 8);
-    ((void (*)(s32, s32))*(s32 *)njColorBlendingModeSlot)(1, 10);
+    njColorBlendingMode(1, 10);
     ((void (*)(void *))*(s32 *)njSetTextureSlot)(btlFxTexList);
-    ((void (*)(s32))*(s32 *)njQuadTextureStartSlot)(1);
+    njQuadTextureStart(1);
     color = -0x5F90;
     if (spark->kind >= 5) {
         color = 0xFF70FFA0;
@@ -52,9 +52,9 @@ void FxHitSparksSlotDraw(Spark0011FFB8 *spark) {
         color |= (s32)((128 - spark->time) * 255 * 0.015625f) << 24;
     }
     if (((kind == 2) || (kind == 5)) || (kind == 7)) {
-        ((void (*)(s32, u32))*(s32 *)njSetQuadTextureSlot)(0x17, color);
+        njSetQuadTexture(0x17, color);
     } else {
-        ((void (*)(s32, u32))*(s32 *)njSetQuadTextureSlot)(0x18, color);
+        njSetQuadTexture(0x18, color);
     }
     sprite.flags = 4;
     count = 12;
@@ -66,5 +66,5 @@ void FxHitSparksSlotDraw(Spark0011FFB8 *spark) {
         sprite.color = bit->color;
         BtlSpriteDraw3d(&sprite, btlSparkBitSprite, bit->x, bit->y, bit->z, 0.29411763f);
     }
-    ((void (*)(void))*(s32 *)njQuadTextureEndSlot)();
+    njQuadTextureEnd();
 }

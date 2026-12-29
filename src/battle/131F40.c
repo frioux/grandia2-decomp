@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_files.h"
 #pragma oldas
 
 typedef struct {
@@ -36,13 +37,12 @@ typedef struct {
     Found00131F40 items[8];     /* +0x10 */
 } Spoils00131F40;
 
-extern void *BattleAlloc(s32);
 extern Spoils00131F40 btlReward;
 extern s32 btlDropPurses[];
 extern s32 btlDropPurseCount;
 extern Effect00131F40 *btlDropObjs[];
 extern u8 *gItems;
-#define Rand() ((s32 (*)(void)) *(s32 *) syRandSlot)()
+#define Rand() syRand()
 #define RandF() ((f32) Rand() * 0.000030517578f)
 
 void BtlEnemyDrop(s32 type, Vec00131F40 *position) {

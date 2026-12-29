@@ -3,6 +3,8 @@
 #include "slots.h"
 #include "btl_hit.h"
 #include "btl_tables.h"
+#include "btl_files.h"
+#include "btl_env.h"
 
 /* a point of a weapon that leaves a trace: in which node, and where in it */
 typedef struct {
@@ -12,8 +14,6 @@ typedef struct {
 
 extern s32 btlFormationOverride;
 extern s32 btlStartAdvantage;
-extern u8 *PackEntry(void *pack, s32 index);
-extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BtlPlaceUnits(void *formation);
 extern void BattleFree(void *);
 extern s32 btlUnitCryDelay[];
@@ -32,9 +32,7 @@ extern void BtlHudDamageNumSpawn(s32, void *, s32);
 extern void FxAfterimageUpdate(Actor *);
 extern void FxUnitUpdate(Actor *);
 extern void FxUnitDraw(Actor *);
-extern s32 EnvLightPickNearest(NJS_VECTOR *, Actor *);
 extern void FxAfterimageDraw(Actor *);
-extern void DrawViewSet(s32);
 extern void BtlStartUpdate(void);
 extern void BtlStartDraw(void);
 extern void BtlResultDraw(void);

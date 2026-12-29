@@ -1,5 +1,8 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_actor.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
 
 #pragma oldas
 
@@ -68,14 +71,11 @@ typedef struct {
 } Frame00134C80;
 
 extern Panel00134C80 btlIpPanels[];
-extern Unit00134C80 btlUnits[];
 extern Shared00134C80 btlRageGaugeView;
-extern s32 btlFrameCount;
 extern u8 btlFxTexList;
 extern void *btlMenuTexList;
 extern void *btlMenuTextures;
 extern s32 D_00164F70;
-extern s32 btlRageDisabled;
 extern Frame00134C80 btlCaptionGaugeLabels;
 extern Frame00134C80 D_001680F0;
 extern Frame00134C80 btlStatusIconSprites[];
@@ -83,7 +83,6 @@ extern Frame00134C80 menuTacticsSprites[];
 extern u8 D_0016A2D8;
 extern u32 UtilHsvToRgb(s32, f32, f32);
 extern void BtlDrawNumber(s32, s32, f32 *, void *, f32);
-extern void BtlSpriteDraw(Style00134C80 *, Frame00134C80 *, f32, f32, f32);
 extern void IpAuraEdge(Vertex00134C80 *, f32, Panel00134C80 *, f32);
 
 #define SetTexture  (*(void (**)(void *))njSetTextureSlot)

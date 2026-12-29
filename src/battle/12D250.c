@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_unit.h"
 
 typedef struct {
     s32 state;
@@ -16,7 +17,6 @@ typedef struct {
 } Unk12D250;
 
 extern Unk16E9D8 fxCastAuras[];
-extern s32 btlPhase;
 
 void FxCastRingUpdate(Unk12D250 *p) {
     Unk16E9D8 *s = &fxCastAuras[p->id];

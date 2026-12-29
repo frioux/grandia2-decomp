@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     u8 hit[12];
@@ -20,7 +21,6 @@ typedef struct {
     u8 pad8C[0x1C8];
 } Unit00129750;
 
-extern Unit00129750 btlUnits[];
 
 /* Marks which way round a unit, and everything touching it, must be passed. */
 void BtlPathMarkBlockedSide(Sweep00129750 *sweep, s32 index, s32 side) {

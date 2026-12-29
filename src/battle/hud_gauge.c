@@ -3,6 +3,8 @@
 #include "btl_hud.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
 
 #define DrawQuad (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)
 
@@ -17,13 +19,9 @@ typedef struct {
     f32 v1;
 } Quad;
 
-extern Actor btlUnits[];
 extern HudSprite btlHudHitDigitSprites[];
 extern HudSprite btlHudHitsSprite;
-extern s32 *UnitPartPosition(s32, s32);
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void UtilWorldToScreen(s32, s32 *, HudPoint *);
-extern void BtlSpriteDraw(HudStyle *, HudSprite *, f32, f32, f32);
 
 void BtlHudGaugeUpdate(void) {
     s32 i;

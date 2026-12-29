@@ -1,8 +1,8 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_env.h"
+#include "btl_files.h"
 
-extern s32 EnvLightAlloc(s32);
-extern void EnvLightFree(s32);
 extern void EnvLightSetPosition(s32, f32, f32, f32);
 extern void EnvLightSetIntensity(s32, f32);
 extern void EnvLightSetColor(s32, f32, f32, f32, f32);
@@ -93,8 +93,8 @@ void FxHitRingSlotDraw(Unk16D2C8 *e) {
         o->sy = inv;
         o->sx = inv;
         ((s32 (*)(f32, f32, f32)) *(s32 *)njCnkSetGaMultiAmbientSlot)(half, half, half);
-        ((void (*)(s32)) *(s32 *)njCnkSetGaMultiLightNumSlot)(0);
-        ((void (*)(void)) *(s32 *)njCnkSetGaMultiLightMatricesSlot)();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(fxHitRingModel);
     }
 }
@@ -121,10 +121,9 @@ typedef struct {
     f32 y;
     f32 z;
 } Burst0011FAC0;
-extern void *BattleAlloc(s32 size);
 extern void BattleFree(void *memory);
 
-#define RANDOM() (((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f))
+#define RANDOM() (syRand() * (1.0f / 32768.0f))
 
 /* Throws a burst of sparks and fades it over 128 frames. */
 void FxHitSparksSlotUpdate(Burst0011FAC0 *burst) {

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_unit.h"
 
 typedef struct {
     f32 size;
@@ -27,7 +28,6 @@ typedef struct {
 } Unit0012D820;
 
 extern Cloud0012D820 fxCastAuras[];
-extern s32 btlPhase;
 extern void BattleFree(void *);
 
 /* Ages the motes around a charged unit and starts new ones. */

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_env.h"
 
 typedef struct {
     f32 x, y, z;
@@ -18,7 +19,6 @@ typedef struct {
 } Unk16D2C8;
 
 extern Unk16D2C8 fxHitSlots[];
-extern void EnvLightFree(s32);
 extern void BattleFree(void *);
 
 /* Frees what a slot holds before it is used again. */
@@ -42,6 +42,6 @@ void FxHitSpawn(s32 type, s32 slot, Vec3 *pos, s32 arg3) {
     e->unk18 = arg3;
     e->unk4 = 0;
     e->work = NULL;
-    e->rand = (s32) ((((s32 (*)(void))*(s32 *)syRandSlot)() * 0.000030517578125f) * 65535.0f);
+    e->rand = (s32) ((syRand() * 0.000030517578125f) * 65535.0f);
     e->pos = *pos;
 }

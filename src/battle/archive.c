@@ -3,12 +3,12 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
 
 extern void *btlReadFile;
 /* the stream, while a read runs */
 extern void *btlReadBuffer;
 extern s32 btlReadRetryWait;
-extern s32 btlAbortStatus;
 extern void *BattleAlloc(s32 size);
 extern s32 btlReadSectors;
 extern s32 btlArchiveBuffer;

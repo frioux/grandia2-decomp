@@ -113,9 +113,9 @@ void EnvLightReset(void) {
     envShadowMatrix[7] = 0.0f;
     envShadowMatrix[11] = 0.0f;
     envShadowMatrix[15] = 1.0f;
-    ((void (*)(void)) *(s32 *)func_0025DC70Slot)();
-    ((void (*)(s32)) *(s32 *)func_0025DD50Slot)(1);
-    ((void (*)(f32)) *(s32 *)LightSetCalcThresholdSlot)(10000.0f);
+    func_0025DC70();
+    func_0025DD50(1);
+    LightSetCalcThreshold(10000.0f);
 }
 
 /* Takes a free point light; -1 when there is none. */
@@ -694,12 +694,12 @@ s32 UtilPointInTurnedRect(StageArea *area, NJS_VECTOR *point, f32 margin) {
     box[1] = area->box.z0 - margin;
     box[4] = area->box.x1 + margin;
     box[5] = area->box.z1 + margin;
-    ((s32 (*)(void)) *(s32 *)njPushMatrixExSlot)();
-    ((void (*)(s32)) *(s32 *)njUnitMatrixSlot)(0);
+    njPushMatrixEx();
+    njUnitMatrix(0);
     ((void (*)(s32, s32)) *(s32 *)njRotateYSlot)(0, -area->angle);
     local[0] = point->x - area->x;
     local[2] = point->z - area->z;
-    ((void (*)(s32, f32 *, f32 *)) *(s32 *)njCalcPointSlot)(0, local, out);
+    njCalcPoint(0, local, out);
     ((s32 (*)(void)) *(s32 *)njPopMatrixExSlot)();
     return out[0] > box[0] && out[0] < box[4] && out[2] > box[1] && out[2] < box[5];
 }
@@ -840,8 +840,8 @@ void DbgBtlEnvLightPage(void) {
     if (btlDebugUnit < 0x10) {
         light = &btlLightSlots[btlDebugUnit];
         if (btlPads[1].held & PAD_Y) {
-            dx = njSin((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
-            dz = njCos((s32)(((f32 (*)(f32, f32)) *(s32 *)atan2fSlot)(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
+            dx = njSin((s32)(atan2f(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
+            dz = njCos((s32)(atan2f(btlPads[1].stickY, btlPads[1].stickX) * 65536.0 / 6.283184) - btlCameraShot.yaw);
             light->position.x -= njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX) * dz * 0.0625f;
             light->position.z -= njSqrt(btlPads[1].stickY * btlPads[1].stickY + btlPads[1].stickX * btlPads[1].stickX) * dx * 0.0625f;
         }
@@ -1098,7 +1098,7 @@ void DbgBtlEnvLightPage(void) {
     sprite.tanim = D_00167770;
     sprite.sy = 1.0f;
     each = btlLightSlots;
-    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(0, 8);
+    njColorBlendingMode(0, 8);
     RENDER_STATE(1, 0xA);
     for (i = 0; i < POINT_LIGHTS; i++, each++) {
         if ((each->flags & LIGHT_USED) && each->level > 0.0f) {
@@ -1114,6 +1114,6 @@ void DbgBtlEnvLightPage(void) {
     colour[1] = 1.0f;
     colour[0] = 1.0f;
     njSetConstantMaterial(colour);
-    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(0, 8);
-    ((void (*)(s32, s32)) *(s32 *)njColorBlendingModeSlot)(1, 6);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
 }

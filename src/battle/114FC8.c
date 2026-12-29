@@ -2,6 +2,10 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
+#include "btl_files.h"
+#include "btl_pad.h"
+#include "btl_dbg.h"
 
 extern void BtlFreeMemory(void);
 
@@ -27,7 +31,6 @@ struct Player00114E50 {
     PlayerFuncs00114E50 *funcs;
 };
 
-extern s32 btlMovieReady;
 extern Player00114E50 *btlMoviePlayer;
 extern void BattleFree(void *);
 
@@ -43,9 +46,7 @@ typedef struct {
     s32 unk20;
 } Params00114FF0;
 
-extern s32 btlAbortStatus;
 extern Params00114FF0 btlMovieParams;
-extern void *BattleAlloc(s32);
 extern void BtlMovieErrorCallback(void);
 
 void BtlMoviePlay(s32 file, s32 type) {
@@ -110,9 +111,6 @@ typedef struct {
     s32 type;
 } Movie001151D0;
 
-extern Pad001151D0 btlPads[];
-extern s32 btlDebugCursor;
-extern s32 btlDebugUnit;
 extern s32 dbgBtlMovieLoopWait;
 extern Movie001151D0 dbgBtlMovieList[];
 extern Screen001151D0 btlMovieView;
@@ -129,7 +127,6 @@ extern char D_001674C8[];
 extern char D_001674D8[];
 extern void BtlMovieInit(void);
 extern void BtlMovieExit(void);
-extern void DbgBtlPrintCursor(s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 #define CORNER(n, px, py) \
@@ -242,8 +239,8 @@ void DbgBtlMoviePage(void) {
     if (btlMovieReady == 0) {
         PRINT(0x30009, D_00167430);
     } else {
-        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, D_00167450);
-        ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, D_00167468, btlDebugUnit, dbgBtlMovieList[btlDebugUnit].file);
+        njPrint(0x30009, D_00167450);
+        njPrint(0x3000A, D_00167468, btlDebugUnit, dbgBtlMovieList[btlDebugUnit].file);
         PRINT(0x3000B, D_00167478, btlMovieView.unk0);
         PRINT(0x3000C, D_00167488, btlMovieView.unk4);
         PRINT(0x3000D, D_00167498, btlMovieView.x);

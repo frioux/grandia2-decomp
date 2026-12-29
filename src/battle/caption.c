@@ -3,19 +3,12 @@
 #include "btl_caption.h"
 #include "slots.h"
 #include "btl_tables.h"
+#include "btl_files.h"
+#include "btl_actor.h"
+#include "btl_draw.h"
 
-#undef njGetTextureNumFn
-#define njGetTextureNumFn ((s32 (*)(void)) * (s32 *)njGetTextureNumSlot)
-#undef njQuadTextureEndFn
-#define njQuadTextureEndFn ((void (*)(void)) * (s32 *)njQuadTextureEndSlot)
-#undef njQuadTextureStartFn
-#define njQuadTextureStartFn ((void (*)(s32)) * (s32 *)njQuadTextureStartSlot)
-#undef njSetQuadTextureFn
-#define njSetQuadTextureFn ((void (*)(s32, u32)) * (s32 *)njSetQuadTextureSlot)
 #undef njSetTextureFn
-#define njSetTextureFn ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)
-#undef njSetTextureNumFn
-#define njSetTextureNumFn ((s32 (*)(s32)) * (s32 *)njSetTextureNumSlot)
+#define njSetTextureFn njSetTexture
 #define DrawBanner ((void (*)(Banner *)) * (s32 *)njDrawQuadTextureExSlot)
 #define DrawRect ((void (*)(Rect *, f32)) * (s32 *)njDrawQuadTextureSlot)
 #define SCALE 0.625f
@@ -91,16 +84,12 @@ typedef struct {
     u32 color;
 } Vertex;
 
-extern void *BattleAlloc(s32);
-extern PartyMove *gPartyMoves;
-extern ItemRecord *gItems;
 extern u8 D_001694C2[];
 extern u8 D_001694D4[];
 extern u8 D_00169420[];
 extern u8 D_00168B20[][0x12];
 extern void TextRender(u8 *, s32, s32);
 extern void BattleFree(void *);
-extern Actor btlUnits[];
 extern u8 btlFxTexList[];
 extern void *btlMenuTexList;
 extern void *btlMenuTextures;
@@ -127,7 +116,6 @@ extern Uv btlCaptionSlashUv[];
 extern Glyph btlCaptionPortraitSprites[];
 extern void WindowDraw(Panel *);
 extern void BtlDrawNumber(s32, s32, Rect *, Uv *, f32);
-extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 
 void BtlCaptionInit(void) {
     btlCaption = 0;
@@ -203,7 +191,7 @@ void BtlCaptionShow(Actor *actor, s32 hidden) {
                 name, &info, i + 0x120, 0x40800000);
         }
         ((s32 (*)(CaptionTexList *)) * (s32 *)njLoadTextureSlot)(&popup->list);
-        ((void (*)(void *)) * (s32 *)memFreeSlot)(pixels);
+        memFree(pixels);
     } else if (popup->actor != actor) {
         popup->hidden = hidden;
         popup->actor = actor;
@@ -319,8 +307,8 @@ void BtlCaptionDraw(void) {
     color |= (s32)(box->alpha * 255.0f) << 24;
     njSetTextureFn(&w->list);
     sheet = &actor->sheet;
-    njQuadTextureStartFn(1);
-    njSetQuadTextureFn(0, color);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, color);
     if (actor->index >= 4) {
         banner.cx = banner.cy = banner.unk30 = banner.v = banner.ay = 0.0f;
         banner.u = 0.84375f;
@@ -333,7 +321,7 @@ void BtlCaptionDraw(void) {
         banner.z = SCALE;
         DrawBanner(&banner);
     }
-    njSetQuadTextureFn(1, color);
+    njSetQuadTexture(1, color);
     rect.uv.u1 = 0.84375f;
     rect.uv.v1 = 0.75f;
     rect.uv.u0 = 0.0f;
@@ -344,7 +332,7 @@ void BtlCaptionDraw(void) {
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
     njSetTextureFn(btlFxTexList);
-    njSetQuadTextureFn(4, color);
+    njSetQuadTexture(4, color);
     uv = btlCaptionSlashUv;
     rect.uv = *uv;
     rect.x0 = box->x + 84.0f;
@@ -379,27 +367,27 @@ void BtlCaptionDraw(void) {
     scale.unkC = 0;
     scale.sx = 1.0f;
     scale.sy = 1.0f;
-    njSetQuadTextureFn(3, color);
+    njSetQuadTexture(3, color);
     BtlSpriteDraw(&scale, btlCaptionTargetLabel, box->x + 224.0f - 80.0f, box->y + 104.0f - 16.0f, SCALE);
     if (btlUnits[actor->target].index < 4) {
         njSetTextureFn(btlMenuTextures);
-        njSetQuadTextureFn(3, color);
+        njSetQuadTexture(3, color);
         BtlSpriteDraw(&scale, &btlCharNameSprites[((MemberData *)btlUnits[actor->target].data)->character], box->x + 224.0f, box->y + 104.0f, SCALE);
     } else {
-        njSetQuadTextureFn(1, color);
+        njSetQuadTexture(1, color);
         BtlSpriteDraw(&scale, &btlEnemyNameSprites[((EnemyData *)btlUnits[actor->target].data)->template.nameSprite], box->x + 224.0f, box->y + 104.0f, SCALE);
     }
     njSetTextureFn(btlMenuTextures);
-    njSetQuadTextureFn(3, color);
+    njSetQuadTexture(3, color);
     BtlSpriteDraw(&scale, btlCaptionGaugeLabels, box->x + 4.0f, box->y + 8.0f, SCALE);
     if (actor->index < 4) {
         BtlSpriteDraw(&scale, &btlCaptionGaugeLabels[1], box->x + 4.0f, box->y + 8.0f + 24.0f, SCALE);
         BtlSpriteDraw(&scale, &btlCaptionGaugeLabels[2], box->x + 4.0f, box->y + 8.0f + 48.0f, SCALE);
     }
     if (sheet->boosts[0] != 0) {
-        njSetQuadTextureFn(1, color);
+        njSetQuadTexture(1, color);
         BtlSpriteDraw(&scale, btlCaptionStatLabel0, box->x + 152.0f, box->y + 0.0f, SCALE);
-        njSetQuadTextureFn(3, color);
+        njSetQuadTexture(3, color);
         if (sheet->boosts[0] >= 0) {
             BtlSpriteDraw(&scale, btlCaptionPlusSprite, box->x + 152.0f + 36.0f, box->y + 0.0f, SCALE);
             BtlSpriteDraw(&scale, btlCaptionPlusSprite - 14 + sheet->boosts[0], box->x + 152.0f + 48.0f, box->y + 0.0f, SCALE);
@@ -409,9 +397,9 @@ void BtlCaptionDraw(void) {
         }
     }
     if (sheet->boosts[1] != 0) {
-        njSetQuadTextureFn(1, color);
+        njSetQuadTexture(1, color);
         BtlSpriteDraw(&scale, btlCaptionStatLabel1, box->x + 152.0f + 56.0f, box->y + 0.0f, SCALE);
-        njSetQuadTextureFn(3, color);
+        njSetQuadTexture(3, color);
         if (sheet->boosts[1] >= 0) {
             BtlSpriteDraw(&scale, btlCaptionPlusSprite, box->x + 152.0f + 92.0f, box->y + 0.0f, SCALE);
             BtlSpriteDraw(&scale, btlCaptionPlusSprite - 14 + sheet->boosts[1], box->x + 152.0f + 104.0f, box->y + 0.0f, SCALE);
@@ -421,9 +409,9 @@ void BtlCaptionDraw(void) {
         }
     }
     if (sheet->boosts[2] != 0) {
-        njSetQuadTextureFn(1, color);
+        njSetQuadTexture(1, color);
         BtlSpriteDraw(&scale, btlCaptionStatLabel2, box->x + 152.0f, box->y + 0.0f + 32.0f, SCALE);
-        njSetQuadTextureFn(3, color);
+        njSetQuadTexture(3, color);
         if (sheet->boosts[2] >= 0) {
             BtlSpriteDraw(&scale, btlCaptionPlusSprite, box->x + 152.0f + 36.0f, box->y + 0.0f + 32.0f, SCALE);
             BtlSpriteDraw(
@@ -435,9 +423,9 @@ void BtlCaptionDraw(void) {
         }
     }
     if (sheet->boosts[3] != 0) {
-        njSetQuadTextureFn(1, color);
+        njSetQuadTexture(1, color);
         BtlSpriteDraw(&scale, btlCaptionStatLabel3, box->x + 152.0f + 56.0f, box->y + 0.0f + 32.0f, SCALE);
-        njSetQuadTextureFn(3, color);
+        njSetQuadTexture(3, color);
         if (sheet->boosts[3] >= 0) {
             BtlSpriteDraw(&scale, btlCaptionPlusSprite, box->x + 152.0f + 92.0f, box->y + 0.0f + 32.0f, SCALE);
             BtlSpriteDraw(
@@ -448,7 +436,7 @@ void BtlCaptionDraw(void) {
                 &scale, btlCaptionMinusSprite - 15 - sheet->boosts[3], box->x + 152.0f + 104.0f, box->y + 0.0f + 32.0f, SCALE);
         }
     }
-    njSetQuadTextureFn(1, color);
+    njSetQuadTexture(1, color);
     off = 0.0f;
     if (sheet->status & 0x91) {
         if (sheet->status & 0x80) {
@@ -480,11 +468,11 @@ void BtlCaptionDraw(void) {
         BtlSpriteDraw(&scale, btlStatusSprite40, box->x + 4.0f + 12.0f + off, box->y + 76.0f + 24.0f, SCALE);
     }
     if (actor->index < 4) {
-        njSetQuadTextureFn(2, color);
+        njSetQuadTexture(2, color);
         BtlSpriteDraw(&scale, &btlCaptionPortraitSprites[((MemberData *)actor->data)->character], box->x + w->slide, 268.0f, SCALE);
     } else if (sheet->unk12C > 0xFFFF) {
         njSetTextureFn(btlFxTexList);
-        njSetQuadTextureFn(1, color);
+        njSetQuadTexture(1, color);
         BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f, box->y + 60.0f, SCALE);
         if (sheet->unk12C > 0x1FFFF) {
             BtlSpriteDraw(&scale, btlCaptionDropStarSprite, box->x + 164.0f + 28.0f, box->y + 60.0f, SCALE);
@@ -493,7 +481,7 @@ void BtlCaptionDraw(void) {
             }
         }
     }
-    njQuadTextureEndFn();
+    njQuadTextureEnd();
     if (actor->index < 4) {
         njSetTextureFn(btlMenuTexList);
         v[0].u = v[1].u = 1.0f;
@@ -513,8 +501,8 @@ void BtlCaptionDraw(void) {
         rgba.c.b = 0x80;
         rgba.c.a = box->alpha * 192.0f;
         v[2].color = v[3].color = v[4].color = v[5].color = rgba.word;
-        njSetTextureNumFn(actor->index);
-        ((void (*)(Vertex *, s32, s32, s32)) * (s32 *)njDrawTextureSlot)(v, 6, njGetTextureNumFn(), 1);
+        njSetTextureNum(actor->index);
+        ((void (*)(Vertex *, s32, s32, s32)) * (s32 *)njDrawTextureSlot)(v, 6, njGetTextureNum(), 1);
     }
 }
 

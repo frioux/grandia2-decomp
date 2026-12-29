@@ -1,6 +1,8 @@
 /* The battle's font: loading it, decoding glyphs and rendering text into textures. */
 #include "common.h"
 #include "slots.h"
+#include "btl_unit.h"
+#include "btl_files.h"
 
 #define ALLOC (*(void *(**)(s32))memAllocSlot)
 #define BIT(out, bits) *out++ = (bits & 0x80) ? 0xFF : 0
@@ -36,9 +38,7 @@ typedef struct {
     s32 unk18;
 } Surface00117270;
 
-extern s32 btlStartMode;
 extern Unk00161804 *btlHandoff;
-extern s32 ArchiveRead(s32, s32, s32);
 extern u8 *btlFontData;
 extern GlyphSpan *btlFontSpans;
 extern s32 TextWidth(u8 *, s32);

@@ -4,6 +4,13 @@
 #include "slots.h"
 #include "battle.h"
 #include "btl_actor.h"
+#include "btl_options.h"
+#include "btl_unit.h"
+#include "btl_handoff.h"
+#include "btl_list.h"
+#include "btl_tables.h"
+#include "btl_sound.h"
+#include "btl_env.h"
 
 typedef struct {
     s32 name;
@@ -42,11 +49,6 @@ typedef struct {
     u8 *unk200;
     u8 *unk204;
 } Global161804;
-
-typedef struct {
-    u8 unk0[0x24];
-    s8 moves[0x400];
-} Save164F50;
 
 typedef struct {
     u8 unk0[0x3E];
@@ -250,19 +252,12 @@ typedef struct {
     u8 unk24[0x1E4];
 } EnemyRelease;
 
-extern s32 btlStartMode;
-extern void *btlHandoff;
-extern s32 btlAbortStatus;
 extern BtlTexList btlFlareTexList;
 extern BtlTexList *btlMenuTextures;
-extern u8 *btlEggSpells;
-extern u8 *btlChrSkills;
-extern u8 *btlChrParams;
 extern u8 *btlChrRecords;
 extern u8 *gLevelTables;
 extern u8 *btlSkillLevels;
 extern u8 *gSkills;
-extern Save164F50 btlOptions;
 extern Texture D_170450[];
 extern Texture D_1708B0[];
 extern BtlTexList D_1708F0;
@@ -272,13 +267,7 @@ extern s32 btlArchiveBufferUsed;
 extern s32 btlLoadUnit;
 extern s32 btlPictureStage;
 extern s32 btlPictureStep;
-extern Item *gItems;
-extern u8 *gPartyMoves;
-extern s32 gSpecialBattle;
-extern u8 btlParty[];
-extern u8 btlEnemies[];
 extern ModuleInit ModuleEntry(void *);
-extern void BtlFormationLoad(void *);
 extern void EffectTexturesLoad(void);
 extern s16 *btlMoveVoices;
 extern BtlTexList btlFxTexList;
@@ -293,11 +282,9 @@ extern void BtlTargetMenuLoad(s32 *pack);
 extern void FxHitLoad(s32 *pack);
 extern void UnitEffectAssetsLoad(s32 *pack);
 extern void BtlDropModelsLoad(s32 *pack);
-extern void SoundLoadPackBank(s32 *pack);
 extern void BtlChunkUnpack(u8 **, void *);
 extern void ModelTexIdAdd(void *, u32);
 extern void ModelSwapNode(void *a, void *b, void *c);
-extern s32 btlEnemyAltSet;
 extern EnemyModule btlEnemiesByUnit[];
 extern void BtlScreenTexRelease(void);
 
@@ -325,8 +312,8 @@ void BattleLoad(void) {
             (gSkills = ArchiveRead(2, 9, 0)) == 0 || (gItems = ArchiveRead(2, 6, 0)) == 0) {
             return;
         }
-        if (btlOptions.moves[0] == 1) {
-            s8 *move = btlOptions.moves;
+        if (btlOptions.itemCount[0] == 1) {
+            s8 *move = btlOptions.itemCount;
             Item *item = gItems;
             s32 k;
 
@@ -373,7 +360,7 @@ void BattleLoad(void) {
             }
             D_1708F0.names = D_1708B0;
             D_1708F0.count = 5;
-            ((s32 (*)(void *)) * (s32 *)njLoadTextureSlot)(&D_1708F0);
+            njLoadTexture(&D_1708F0);
             btlMenuTextures = &D_1708F0;
         }
     } else {
@@ -538,7 +525,7 @@ void BattleLoad(void) {
         }
         btlFlareTexList.names = D_170450;
         btlFlareTexList.count = 0x2B;
-        ((s32 (*)(void *)) * (s32 *)njLoadTextureSlot)(&btlFlareTexList);
+        njLoadTexture(&btlFlareTexList);
         BtlFormationLoad(btlWorkBuffer);
         btlLoadUnit = 0;
         btlPictureStage = 1;

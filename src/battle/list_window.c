@@ -3,16 +3,21 @@
 #include "btl_list.h"
 #include "btl_panel.h"
 #include "slots.h"
+#include "btl_options.h"
+#include "btl_actor.h"
+#include "btl_unit.h"
+#include "btl_files.h"
+#include "btl_tables.h"
+#include "btl_hit.h"
 
-#define RELEASE (*(s32(**)(void *))njReleaseTextureSlot)
 #define GIVE_BACK(slot)                                                                                                \
     {                                                                                                                  \
         if (sheet->slot > 0) {                                                                                         \
-            btlOptions.counts[sheet->slot]++;                                                                          \
-            if (btlOptions.counts[sheet->slot] < 0) {                                                                  \
-                btlOptions.counts[sheet->slot] = 0;                                                                    \
-            } else if (btlOptions.counts[sheet->slot] >= 0x64) {                                                       \
-                btlOptions.counts[sheet->slot] = 0x63;                                                                 \
+            btlOptions.itemCount[sheet->slot]++;                                                                          \
+            if (btlOptions.itemCount[sheet->slot] < 0) {                                                                  \
+                btlOptions.itemCount[sheet->slot] = 0;                                                                    \
+            } else if (btlOptions.itemCount[sheet->slot] >= 0x64) {                                                       \
+                btlOptions.itemCount[sheet->slot] = 0x63;                                                                 \
             }                                                                                                          \
         }                                                                                                              \
         sheet->slot = item;                                                                                            \
@@ -47,28 +52,21 @@ typedef struct {
     s32 held;
 } Pad;
 
-extern Actor btlUnits[];
-extern s32 btlUnitHeldItem[];
 extern s8 btlItemCounts[];
 extern u8 D_00169260[][20];
 extern u8 D_001692B0[][20];
 extern u8 D_001692BB[];
-extern void *BattleAlloc(s32);
 extern void TextRender(u8 *, s32, s32);
 extern s32 TextWidth(u8 *, s32);
-extern s32 gSpecialBattle;
 extern s8 D_00164FD9[];
 extern s8 D_0016503D[];
 extern s8 D_001650A1[];
 extern s8 D_00165231[];
-extern f32 btlUnitSpCostRate[];
-extern f32 btlUnitMpCostRate[];
 extern u8 D_00169318[];
 extern s32 btlCmdListTextLong;
 extern s32 TextLineFit(u8 *text, s32 length, s32 width);
 extern Pad btlPads;
 extern void BattleFree(void *);
-extern s32 SePlay(s32, s32);
 extern void ActorCalcPartySheet(Actor *, Sheet *, s32);
 
 void ListWindowCount(void);
@@ -185,7 +183,7 @@ void BtlUnitInfoOpen(s32 kind, Actor *actor) {
     ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->nameList);
     ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->iconList);
     ((s32 (*)(TexList *)) * (s32 *)njLoadTextureSlot)(&menu->markList);
-    ((void (*)(void *)) * (s32 *)memFreeSlot)(pixels);
+    memFree(pixels);
     ((s32 (*)(TexList *)) * (s32 *)njSetTextureSlot)(&menu->nameList);
     menu->unk14 = 0;
     if (btlSelectMenuMemory.kind == 0) {
@@ -280,7 +278,7 @@ void ListWindowCount(void) {
             }
         }
         move = btlChrSkills[((MemberData *)menu->actor->data)->character].moves;
-        points = (btlOptions.points[0] << 8) + btlOptions.points[1];
+        points = (btlOptions.SAVE_POINTS_HIGH << 8) + btlOptions.SAVE_POINTS_LOW;
         if (gSpecialBattle >= 0x65 && gSpecialBattle < 0x6A) {
             if (gSpecialBattle < 0x68) {
                 move = btlChrSkills[gSpecialBattle - 93].moves;
@@ -402,7 +400,7 @@ void BtlCmdListBuild(void) {
                     if (move->count > 0) {
                         *list++ = move->id;
                         counts[n] = move->count;
-                        if ((s32)((f32 (*)(f32)) * (s32 *)floorfSlot)(
+                        if ((s32)floorf(
                                 gPartyMoves[move->id].cost * btlUnitSpCostRate[menu->actor->index] + 0.001f) >
                                 menu->actor->sheet.sp ||
                             (menu->actor->sheet.status & 0x40)) {
@@ -435,7 +433,7 @@ void BtlCmdListBuild(void) {
                         if (move->count > 0) {
                             *list++ = move->id;
                             menu->flags[n] = move->count;
-                            if ((s32)((f32 (*)(f32)) * (s32 *)floorfSlot)(
+                            if ((s32)floorf(
                                     gPartyMoves[move->id].cost * btlUnitMpCostRate[menu->actor->index] + 0.001f) >
                                     menu->actor->sheet.mp ||
                                 (menu->actor->sheet.status & 0x20) || (menu->actor->options & 0x800)) {
@@ -463,7 +461,7 @@ void BtlCmdListTextRender(void) {
 
     menu->delay = 4;
     menu->bank ^= 1;
-    ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)(&menu->markList);
+    njSetTexture(&menu->markList);
     i = menu->bank * 6;
     list = &menu->items[btlSelectMenuMemory.top[btlSelectMenuMemory.page]];
     end = menu->counts[btlSelectMenuMemory.page] - btlSelectMenuMemory.top[btlSelectMenuMemory.page] <= 5
@@ -482,7 +480,7 @@ void BtlCmdListTextRender(void) {
             }
         }
     }
-    ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)(&menu->iconList);
+    njSetTexture(&menu->iconList);
     if (btlSelectMenuMemory.kind == 0) {
         ItemRecord *item = &gItems[menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]]];
         s32 split = TextLineFit(item->help, 40, 240);
@@ -536,9 +534,9 @@ s32 ListWindowUpdate(void) {
     s32 type;
 
     if (menu->state.value == 0xFF) {
-        RELEASE(&menu->nameList);
-        RELEASE(&menu->iconList);
-        RELEASE(&menu->markList);
+        njReleaseTexture(&menu->nameList);
+        njReleaseTexture(&menu->iconList);
+        njReleaseTexture(&menu->markList);
         if (menu->total <= 0) {
             result = -1;
         } else if (btlSelectMenuMemory.kind == 0) {
@@ -548,7 +546,7 @@ s32 ListWindowUpdate(void) {
                 type = ((MemberData *)actor->data)->record;
                 sheet = (Sheet *)&actor->sheet.name;
                 item = menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
-                btlOptions.counts[item]--;
+                btlOptions.itemCount[item]--;
                 result = 3;
                 switch ((s8)(gItems[item].type - 4)) {
                 case 0:
@@ -574,7 +572,7 @@ s32 ListWindowUpdate(void) {
             } else {
                 result = 2;
                 if (btlSelectMenuMemory.page < 4) {
-                    btlOptions.counts[actor->command]--;
+                    btlOptions.itemCount[actor->command]--;
                     btlUnitHeldItem[menu->actor->index] = menu->actor->command;
                 }
             }

@@ -4,6 +4,8 @@
 #include "btl_motion.h"
 #include "slots.h"
 #include "btl_files.h"
+#include "btl_pad.h"
+#include "btl_sound.h"
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 #define RESET_MODEL(model)                                                                                             \
@@ -200,21 +202,17 @@ typedef struct {
     u8 unk4[0x28];
 } TexInfo;
 
-extern Actor btlUnits[];
 extern s32 btlActingUnit;
 extern s32 btlCameraFacingYaw;
 extern void FxTraceStopAll(s32);
 extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
-extern s32 btlPadPressed;
 extern s32 btlVictoryVariant;
 extern Arena btlCameraShot;
 extern s32 btlSpellPortraitStep;
-extern void MusicPlayStream(s32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void CameraStart(s32, s32, void *, void (*)(void));
 extern void BtlCamProcCircleBehind(void);
-extern void VoicePlayStored(void);
 extern void ResultOpen(s32);
 extern Point *UnitPartPosition(s32, s32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
@@ -231,7 +229,6 @@ extern TexName btlResultPortraitTexNames[];
 extern BtlTexList btlResultPortraitTexList;
 extern s32 btlSpellPortraitIndex;
 extern s32 btlSpellVoiceStreams[][3];
-extern void VoicePlayStream(s32);
 
 void VictoryMotionLoad(Actor *object);
 void ResultPortraitLoad(Actor *actor);
@@ -466,7 +463,7 @@ void VictoryPropDraw(SpriteObject *object) {
     SpriteShape *shape = object->work->shape;
     Sprite *sprite;
     s32 arg;
-    ((s32 (*)(void *)) *(s32 *)njSetTextureSlot)(btlVictoryPropTexList);
+    njSetTexture(btlVictoryPropTexList);
     sprite = shape->sprite;
     arg = shape->unk4;
     sprite->x = object->x + object->offsetX;

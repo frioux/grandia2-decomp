@@ -6,14 +6,14 @@
 #include "sd.h"
 #include "slots.h"
 
-#define mSdPlay (((s32 (**)(void *))sdPlaySlot)[0])
-#define mSdPlayAt (((s32 (**)(void *))sdPlayAt_3Slot)[0])
-#define mSdStop (((s32 (**)(s32))sdStopSlot)[0])
-#define mSdGetStatus (((s32 (**)(s32, void *))sdGetStatusSlot)[0])
-#define mSdPlayStream (((s32 (**)(void *))sdPrepare_3Slot)[0])
-#define mSdLoadBank (((s32 (**)(void *))sdLoadBankSlot)[0])
-#define mSdFlush (((s32 (**)(void))sdFlushSlot)[0])
-#define mSdLoading (((s32 (**)(void))sdLoading_2Slot)[0])
+#define mSdPlay ((s32 (*)(void *))*(s32 *)sdPlaySlot)
+#define mSdPlayAt ((s32 (*)(void *))*(s32 *)sdPlayAt_3Slot)
+#define mSdStop ((s32 (*)(s32))*(s32 *)sdStopSlot)
+#define mSdGetStatus ((s32 (*)(s32, void *))*(s32 *)sdGetStatusSlot)
+#define mSdPlayStream ((s32 (*)(void *))*(s32 *)sdPrepare_3Slot)
+#define mSdLoadBank ((s32 (*)(void *))*(s32 *)sdLoadBankSlot)
+#define mSdFlush ((s32 (*)(void))*(s32 *)sdFlushSlot)
+#define mSdLoading ((s32 (*)(void))*(s32 *)sdLoading_2Slot)
 
 /* Requests of the main executable's sound driver (docs/voice-hooks.md). */
 typedef struct {
@@ -52,10 +52,10 @@ typedef struct {
 
 /* The stream and emitter calls, typed for their requests. */
 #define sdPlayStreamRequest ((s32 (*)(SdStreamRequest *))*(s32 *)sdPrepare_3Slot)
-#define sdPlayRequest (*(s32 (**)(SdPlayRequest *))sdPlaySlot)
-#define sdPlayAt (*(s32 (**)(SdPlayAtRequest *))sdPlayAt_3Slot)
-#define sdSetListener (*(void (**)(f32 *, f32 *))sdSetListener_3Slot)
-#define sdPowf (*(f32 (**)(f32, f32))powfSlot)
-#define sdSetDistanceScale (*(s32 (**)(f32))func_0027A8B0_3Slot)
+#define sdPlayRequest ((s32 (*)(SdPlayRequest *))*(s32 *)sdPlaySlot)
+#define sdPlayAt ((s32 (*)(SdPlayAtRequest *))*(s32 *)sdPlayAt_3Slot)
+#define sdSetListener ((void (*)(f32 *, f32 *))*(s32 *)sdSetListener_3Slot)
+#define sdPowf ((f32 (*)(f32, f32))*(s32 *)powfSlot)
+#define sdSetDistanceScale ((s32 (*)(f32))*(s32 *)func_0027A8B0_3Slot)
 
 #endif

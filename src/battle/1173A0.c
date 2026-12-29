@@ -40,6 +40,6 @@ void BtlTextClear(void *tex, s32 flags) {
     surface.unk10 = 0;
     surface.unk14 = 0;
     ((void (*)(void *, void *, s32, Surface001173A0 *)) *(s32 *)njReLoadRectangleTexturePartNumSlot)(tex, image, 0x40000000, &surface);
-    ((void (*)(void *)) *(s32 *)memFreeSlot)(image);
+    memFree(image);
     NO_TAIL_CALL();
 }

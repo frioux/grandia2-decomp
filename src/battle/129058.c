@@ -1,5 +1,8 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_pad.h"
+#include "btl_unit.h"
+#include "btl_dbg.h"
 
 typedef struct {
     u8 pad0[0x70];
@@ -28,11 +31,7 @@ void BtlUnitMoveClamped(Unk129058 *p, f32 dx, f32 dz) {
     }
 }
 
-extern u32 btlDebugPadPressed;
-extern volatile u32 btlFlags;
-extern s32 btlDebugCursor;
 extern char D_00167B98[], D_00167BA8[], D_00167BB0[], D_00167BB8[];
-extern void DbgBtlPrintCursor(s32, s32);
 
 void DbgBtlFieldPage(void) {
     if (btlDebugPadPressed & 0xC0) {

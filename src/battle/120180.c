@@ -1,8 +1,7 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_env.h"
 
-extern s32 EnvLightAlloc(s32);
-extern void EnvLightFree(s32);
 extern void EnvLightSetPosition(s32, f32, f32, f32);
 extern void EnvLightSetIntensity(s32, f32);
 extern void EnvLightSetColor(s32, f32, f32, f32, f32);
@@ -83,8 +82,8 @@ void FxHitFlashSlotDraw(Unk16D2C8 *e) {
         o->sy = inv;
         o->sx = inv;
         ((s32 (*)(f32, f32, f32)) *(s32 *)njCnkSetGaMultiAmbientSlot)(half, half, half);
-        ((void (*)(s32)) *(s32 *)njCnkSetGaMultiLightNumSlot)(0);
-        ((void (*)(void)) *(s32 *)njCnkSetGaMultiLightMatricesSlot)();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         ((void (*)(Unk10F748 *)) *(s32 *)njCnkGaMultiDrawObjectSlot)(fxHitFlashModel);
     }
 }

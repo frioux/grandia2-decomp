@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_files.h"
 #pragma oldas
 
 typedef struct {
@@ -39,7 +40,6 @@ typedef struct {
 } Trail00130658;
 
 extern Trail00130658 *pointTrails[];
-extern void *BattleAlloc(s32);
 extern void BattleFree(void *);
 
 #define PUSH (*(void (**)(void)) njPushMatrixExSlot)

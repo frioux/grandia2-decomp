@@ -1,5 +1,7 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
 
 typedef struct {
     s32 id;                 /* +0x0 */
@@ -29,8 +31,6 @@ extern Mark0012E6E8 fxStoredDamageMarks[];
 extern s32 btlFxTexList;
 extern s32 fxStoredDamageMarkSprite;
 extern u32 __fixunssfsi(f32);
-extern f32 *UnitPartPosition(s32, s32);
-extern void BtlSpriteDraw3d(Sprite0012E6E8 *, void *, f32, f32, f32, f32);
 
 #define BLEND(a, b) njColorBlendingMode(a, b)
 #define TEXTURE(n, a) njSetQuadTexture(n, a)

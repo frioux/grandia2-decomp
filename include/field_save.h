@@ -32,10 +32,11 @@ typedef struct {
     u8 flags634[8];
     u8 flags63C[0x10];
     u8 flags64C[0x10];
-    f32 unk65C;
+    f32 rage; /* the gauge of member 3, kept between battles */
     s32 screenX, screenY; /* the picture's offset */
     u8 unk668;
     s8 radarGroup;
+    u8 unk66A[0xE];
 } SaveStatus;
 
 extern SaveStatus *gSaveData;

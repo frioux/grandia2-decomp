@@ -55,8 +55,8 @@ void BtlShardBurstDraw(s32 slot) {
     for (i = 0; i < 12; i++, shard++) {
         if (shard->life > 0.0f) {
             ((void (*)(void)) *(s32 *)njPushMatrixExSlot)();
-            ((void (*)(s32)) *(s32 *)njUnitMatrixSlot)(0);
-            ((void (*)(s32, s32, s32, s32)) *(s32 *)njRotateXYZSlot)(0, shard->spin[0], shard->spin[1], shard->spin[2]);
+            njUnitMatrix(0);
+            njRotateXYZ(0, shard->spin[0], shard->spin[1], shard->spin[2]);
             from.y = 0.0f;
             from.x = 0.0f;
             from.z = 15.0f;

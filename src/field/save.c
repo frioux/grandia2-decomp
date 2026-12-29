@@ -374,7 +374,7 @@ void SaveGameBuild(SaveFile *file) {
     for (i = 0; i < 10; i++) {
         file->setBooks[i] = gSetSkillBookTable[i];
     }
-    file->unk65C = data->unk65C;
+    file->unk65C = data->rage;
     file->unk668 = data->unk668;
     EvtScnrFlagSet(0x8C8, gDebugEnabled);
     copy(file->itemCount, data->itemCount, 0x400);
@@ -443,7 +443,7 @@ void SaveGameApply(SaveFile *file) {
         gSetSkillBookTable[i] = file->setBooks[i];
     }
     data->unk668 = file->unk668;
-    data->unk65C = file->unk65C;
+    data->rage = file->unk65C;
     copy(data->itemCount, file->itemCount, 0x400);
     copy(data->vars, file->vars, 0x100);
     copy(data->flags524, file->flagsD34, 0x20);

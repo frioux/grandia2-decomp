@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_files.h"
 
 typedef struct {
     s32 unk0;
@@ -27,7 +28,6 @@ typedef struct {
 } Unk12D148;
 
 extern Unk16E9D8 fxCastAuras[];
-extern Unk16E9D8Slot *BattleAlloc(s32);
 extern void BattleFree(void *);
 
 void FxCastAuraStart(Unk12D148 *p) {

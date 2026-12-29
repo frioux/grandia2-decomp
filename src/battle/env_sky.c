@@ -7,9 +7,9 @@
 #include "btl_env.h"
 #include "btl_files.h"
 #include "btl_handoff.h"
+#include "btl_unit.h"
 
 #define TEXLIST (*(void (**)()) njSetTextureSlot)
-#define FLOOR ((f32 (*)(f32)) *(s32 *) floorfSlot)
 
 typedef union {
     u32 all;
@@ -23,11 +23,8 @@ extern LightColor envSkyColor;
 extern s32 envBackdropOverlayTex;
 extern LightColor *envBackdropOverlayColor;
 extern SpriteFrame envSkyFrames[];
-extern s32 btlStartMode;
-extern s32 gSpecialBattle;
 extern BtlTexList envSkyTexList;
 extern BtlTexName envSkyTexName[];
-extern BtlHandoff *btlHandoff;
 
 /* The sky's picture: the field's own if it hands one over, else one that the
  * stage's parameters name. */
@@ -116,7 +113,7 @@ void EnvSkyDraw(void) {
     sprite.flags = 0;
     sprite.scaleY = 1.0f;
     sprite.scaleX = 1.0f;
-    slide -= FLOOR(slide / 768.0f) * 768.0f;
+    slide -= floorf(slide / 768.0f) * 768.0f;
     slide -= 1472.0f;
     x = screen.x + slide * njCos(-sprite.angle);
     y = screen.y + slide * njSin(-sprite.angle);

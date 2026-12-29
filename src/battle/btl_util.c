@@ -25,7 +25,9 @@ typedef struct {
 
 typedef struct {
     void *items;
-    void *order;
+    void **order;
+    s32 used;
+    s32 count;
 } List0010AF88;
 
 typedef struct {
@@ -112,14 +114,14 @@ void BtlSortListFree12(List0010AED8 *list) {
     NO_TAIL_CALL();
 }
 
-void BtlSortListAlloc(void *arg0, s32 arg1) {
-    s32 temp_v0;
+void BtlSortListAlloc(List0010AF88 *list, s32 count) {
+    s32 order;
 
-    (*(s32 *)((u8 *)(arg0) + 0)) = memAlloc(arg1 * 8);
-    temp_v0 = memAlloc(arg1 * 4);
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = arg1;
-    (*(s32 *)((u8 *)(arg0) + 4)) = temp_v0;
-    (*(s32 *)((u8 *)(arg0) + 8)) = 0;
+    list->items = (void *)memAlloc(count * 8);
+    order = memAlloc(count * 4);
+    list->count = count;
+    list->order = (void **)order;
+    list->used = 0;
 }
 
 void BtlSortListFree(List0010AF88 *list) {

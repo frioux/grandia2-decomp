@@ -1,4 +1,6 @@
 #include "common.h"
+#include "btl_hit.h"
+#include "btl_unit.h"
 
 typedef struct {
     f32 x, y, z;
@@ -21,8 +23,6 @@ typedef struct {
 } Unk16F098;
 
 extern Unk16F098 fxFailLabels[];
-extern s32 SePlay(s32, Vec3 *);
-extern void BtlUnitSetState(Unk12E220 *, s32);
 
 void FxFailLabelShow(Unk12E220 *p, f32 value) {
     fxFailLabels[p->id].unk0 = 0;

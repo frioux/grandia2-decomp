@@ -33,7 +33,6 @@ typedef struct {
 #define ANGLE_OF(radians) ((s32)((radians) * 65536.0 / 6.283184))
 #define DIRECTION(x, z) ANGLE_OF(atan2f(x, z))
 
-extern s32 btlStartMode;
 extern void ModelCalcBounds(NJS_OBJECT *model, f32 *min, f32 *max);
 extern void BtlUnitMoveStateInit(void);
 extern void BtlPathDebugDraw(void);
@@ -42,7 +41,7 @@ extern char D_00167BF8[];
 
 /* matching quirk: njUnitVector with its slot read as a number, which orders the
  * read after the stores before it */
-#define UNIT_VECTOR(v) (((void (*)(void *))*(s32 *)njUnitVectorSlot)(v))
+#define UNIT_VECTOR(v) (njUnitVector(v))
 
 /* Works out the directions from which a part of the rim would stand between
  * the camera and the fight. */

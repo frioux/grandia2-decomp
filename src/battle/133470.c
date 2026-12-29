@@ -1,5 +1,7 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_actor.h"
+#include "btl_unit.h"
 
 /* Parked: score 3605. The turn-order bar, as real C; size matches, constants and s-registers differ. */
 
@@ -47,12 +49,9 @@ typedef struct {
     f32 y; /* +0x14 */
 } TurnBar;
 
-extern TurnBarUnit btlUnits[];
 extern TurnBar btlIpGauge;
-extern s32 btlFrameCount;
 extern u8 btlFxTexList[];
 extern u8 *btlMenuTextures;
-extern f32 btlUnitBlend[];
 extern const SpriteFrame btlIpBarSprites[];
 extern const SpriteFrame btlIpIconFrameSprite;
 extern const SpriteFrame btlCharNameSprites[];

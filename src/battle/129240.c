@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ninja.h"
 #include "slots.h"
+#include "btl_actor.h"
 
 typedef struct {
     f32 x;
@@ -25,13 +26,12 @@ typedef struct {
     f32 z;
     u8 pad8C[0x1C8];
 } Unit00129240;
-extern Unit00129240 btlUnits[];
 extern Ring00129240 btlAttackAreaMarks[];
 extern void BtlSortListAlloc12();
 extern void BtlSortListFree12();
 
-#define SIN(a) ((f32 (*)(s32))*(s32 *)njSinSlot)(a)
-#define COS(a) ((f32 (*)(s32))*(s32 *)njCosSlot)(a)
+#define SIN(a) njSin(a)
+#define COS(a) njCos(a)
 
 /* Draws the arena's wall, the units' circles and the target rings. */
 void BtlPathDebugDraw(void) {

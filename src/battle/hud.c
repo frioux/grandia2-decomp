@@ -3,6 +3,8 @@
 #include "btl_hud.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_pad.h"
+#include "btl_dbg.h"
 
 #define mPrint (*(void (**)(s32, u8 *))njPrintSlot)
 
@@ -13,15 +15,11 @@ extern s32 BtlRadarDraw();
 extern s32 IpTurnBarDraw();
 extern s32 IpStatusPanelsDraw();
 extern s32 BtlHudDmgDraw();
-extern s32 btlDebugPadPressed;
-extern s32 btlDebugCursor;
 extern u8 D_001682F0[];
 extern u8 D_00168300[];
 extern u8 D_00168308[];
 extern u8 D_00168310[];
 extern u8 D_00168318[];
-extern void DbgBtlPrintCursor(s32, s32);
-extern void DbgBtlPrintOnOff(s32, s32, s32);
 
 void BtlHudUpdate(void) {
     IpPanelFrameUpdate();

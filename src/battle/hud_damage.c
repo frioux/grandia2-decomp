@@ -3,9 +3,8 @@
 #include "btl_hud.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_unit.h"
 
-extern Actor btlUnits[];
-extern s32 btlActingUnit;
 extern void BtlHudDamageNumsUpdate(void);
 extern void BtlHudGaugeUpdate(void);
 extern void BtlHudComboPopupsUpdate(HudCombo *list);

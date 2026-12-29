@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_env.h"
 
 typedef struct {
     f32 place[3];
@@ -33,7 +34,6 @@ typedef struct {
 } Unit0012EED0;
 
 extern Trail0012EED0 *fxAfterimage;
-extern void DrawViewSet(s32);
 
 /* Draws the after images behind a unit, fading from one colour to another. */
 void FxAfterimageDraw(Unit0012EED0 *unit) {
@@ -47,19 +47,19 @@ void FxAfterimageDraw(Unit0012EED0 *unit) {
     s32 j;
     s32 index;
 
-    ((void (*)(s32)) *(s32 *)njControl3DSlot)(0x920);
-    ((void (*)(u32, s32)) *(s32 *)njSetConstantAttrSlot)(0xFFFFFFFF, 0x800);
-    ((void (*)(f32, f32)) *(s32 *)njCnkSetEasyLightIntensitySlot)(0.0f, 1.0f);
+    njControl3D(0x920);
+    njSetConstantAttr(0xFFFFFFFF, 0x800);
+    njCnkSetEasyLightIntensity(0.0f, 1.0f);
     colour[1] = colour[2] = colour[3] = 0.0f;
     for (i = 1; i <= trail->count; i++) {
         part = (f32)(i - 1) / (f32)(trail->count - 1);
         rest = 1.0f - part;
         colour[0] = trail->from[0] * rest + trail->to[0] * part - 1.0f;
-        ((void (*)(f32 *)) *(s32 *)njSetConstantMaterialSlot)(colour);
-        ((void (*)(f32, f32, f32)) *(s32 *)njCnkSetEasyLightColorSlot)(trail->from[1] * rest + trail->to[1] * part,
+        njSetConstantMaterial(colour);
+        njCnkSetEasyLightColor(trail->from[1] * rest + trail->to[1] * part,
                                               trail->from[2] * rest + trail->to[2] * part,
                                               trail->from[3] * rest + trail->to[3] * part);
-        ((void (*)(f32, f32, f32)) *(s32 *)njCnkSetEasyLightSlot)(0.0f, 1.0f, 0.0f);
+        njCnkSetEasyLight(0.0f, 1.0f, 0.0f);
         index = trail->head - i * trail->span / trail->count;
         if (index < 0) {
             index += trail->size;
@@ -78,7 +78,7 @@ void FxAfterimageDraw(Unit0012EED0 *unit) {
         ((void (*)(Model0012EED0 *, s32, f32)) *(s32 *)njCnkEasyDrawMotionSlot)(model, pose->motion, pose->frame);
     }
     colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
-    ((void (*)(f32 *)) *(s32 *)njSetConstantMaterialSlot)(colour);
-    ((void (*)(s32)) *(s32 *)njControl3DSlot)(0x100);
+    njSetConstantMaterial(colour);
+    njControl3D(0x100);
     DrawViewSet(0);
 }

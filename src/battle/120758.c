@@ -2,6 +2,7 @@
 #include "slots.h"
 #include "battle.h"
 #include "btl_actor.h"
+#include "btl_env.h"
 
 typedef struct {
     u8 pad0[0x20];
@@ -28,7 +29,6 @@ typedef struct {
 
 extern Ghost001207F8 fxAfterimageSnap;
 extern u8 btlShadowTexList[];
-extern void DrawViewSet(s32);
 
 void BtlSparksUpdate(void) {
     s32 *var_s0;

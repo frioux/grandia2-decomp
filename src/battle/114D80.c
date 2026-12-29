@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_unit.h"
 
 typedef struct {
     s32 unk0;
@@ -19,8 +20,6 @@ typedef struct {
     f32 scale;
 } MovieView;
 
-extern s32 btlAbortStatus;
-extern s32 btlMovieReady;
 extern void *btlMoviePlayer;
 extern MovieView btlMovieView;
 

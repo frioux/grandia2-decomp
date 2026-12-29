@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct {
     s32 handle;
@@ -46,8 +47,6 @@ typedef struct {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit btlUnits[];
-extern u32 btlUnitMask;
 
 typedef struct {
     f32 x;

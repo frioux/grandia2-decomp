@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_files.h"
 
 typedef struct {
     f32 x, y, z;
@@ -25,7 +26,6 @@ typedef struct {
     Edge0012FF00 *edges;    /* +0x1C */
 } Trail0012FF00;
 
-extern void *BattleAlloc(s32);
 extern void BattleFree(void *);
 
 /* Draws the ribbon of a weapon swing: the newest edges, fading and narrowing. */

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_hit.h"
 
-extern s32 SePlay(s32, s32);
 
 typedef struct {
     u8 pad0[4];

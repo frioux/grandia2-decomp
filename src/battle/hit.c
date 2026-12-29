@@ -278,7 +278,7 @@ void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 ipDamage, s32 ipCancel) {
 
 /* matching quirk: RANDOM with its slot read as a number, which orders the read
  * after the stores before it */
-#define RANDOM_AFTER() (((s32 (*)(void))*(s32 *)syRandSlot)() * (1.0f / 32768.0f))
+#define RANDOM_AFTER() (syRand() * (1.0f / 32768.0f))
 
 /* Gives the ailments, each by its own rules, or with AIL_CURES ends them; the
  * ones that took. */

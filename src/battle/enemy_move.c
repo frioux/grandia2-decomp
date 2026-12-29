@@ -2,6 +2,10 @@
 #include "common.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_unit.h"
+#include "btl_env.h"
+#include "btl_sound.h"
+#include "btl_files.h"
 
 typedef struct {
     f32 x;
@@ -54,14 +58,7 @@ typedef struct {
 
 extern void FxCastAuraStart(Actor *);
 extern void BtlUnitTurnToTarget(Actor *);
-extern void BtlUnitSetState(Actor *, s32);
-extern void BtlLightFadeStart(Actor *, s32, s32, f32);
-extern void BtlSchedActStart(Actor *object);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
-extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
-extern void BtlSchedActFinish(s32 actor);
-extern Actor btlUnits[];
-extern s32 gSpecialBattle;
 extern s32 BtlUnitApproachTarget(Actor *);
 extern void FxFailLabelShow(Actor *, f32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
@@ -69,16 +66,11 @@ extern s32 BtlUnitAttackReaches(Actor *);
 extern void UnitHitReaction(Actor *, s32, s32, f32);
 extern void BtlHitResolve(Actor *, Actor *, s32);
 extern void BtlFindOpenSpots(Point *, s32);
-extern void *BattleAlloc(s32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void EffectLoad(s32, Actor *, f32);
 extern void EffectAdvanceStep(void);
 extern void BattleFree(void *);
 extern void *btlReadBuffer;
-extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
-extern void *PackEntry(void *, s32);
-extern void *PackEntryCopy(void *, s32);
-extern void *BtlChunkUnpackAlloc(void *);
 
 void EnemyCastMotionLoad(Actor *actor);
 

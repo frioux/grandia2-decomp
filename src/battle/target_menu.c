@@ -4,6 +4,11 @@
 #include "btl_cmd_menu.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_files.h"
+#include "btl_hit.h"
+#include "btl_camera.h"
+#include "btl_pad.h"
+#include "btl_unit.h"
 
 /* an enemy that may be escaped from */
 typedef struct {
@@ -11,11 +16,6 @@ typedef struct {
     s8 escape;
 } EnemyEscape;
 
-extern Actor btlUnits[];
-extern u32 btlUnitMask;
-extern u8 *PackEntry(s32 *pack, s32 i);
-extern void *BtlChunkUnpackAlloc(u8 **stream);
-extern void BtlTexListLoadPack(s32 *pack, void *textures);
 extern u32 *D_001703A4;
 extern u32 *btlTargetAllyModel;
 extern void *btlTargetAllyTextures;
@@ -24,14 +24,9 @@ extern void *btlTargetEnemyTextures;
 extern u32 *D_001703B8;
 extern Actor btlEnemyUnits[];
 extern s32 btlEnemyRemapped;
-extern CmdMenu *BattleAlloc(s32);
 extern void BtlCaptionShow(Actor *, s32);
 extern void IpGaugeSetActor(s32);
-extern void SePlay(s32, f32 *);
-extern void BtlCamViewInput(void);
 extern s32 AiPickTarget(Actor *actor, s32 kind, s32 flags);
-extern u32 btlPadPressed;
-extern f32 btlUnitBlend[];
 extern void IpGaugeSetTargets(void);
 extern void IpPanelSetMode(s32, s32, s32);
 extern void BtlUnitInfoOpen(s32, Actor *);
@@ -39,8 +34,6 @@ extern void BtlCaptionClose(void);
 extern void MenuTacticsOpen(void);
 extern void BtlFindOpenSpots(f32 *, s32);
 extern void IpGaugeClearActor(void);
-extern void BtlSchedActFinish(s32);
-extern void CameraStart(s32, s32, Actor *, s32);
 extern void BattleFree(void *);
 
 void BtlTargetMenuLoad(s32 *pack) {
@@ -129,8 +122,8 @@ void BtlCmdMenuOpen(Actor *actor) {
         IpGaugeSetActor(actor->index);
         btlTargetMenu->view = 2;
         SePlay(0x10, 0);
-        if (btlOptions.tactics & 0xF) {
-            btlOptions.tactics &= 0xEF;
+        if (btlOptions.ai & AI_TACTIC) {
+            btlOptions.ai &= (u8)~AI_ON;
         }
         BtlCamViewInput();
     }

@@ -1,5 +1,7 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_pad.h"
+#include "btl_dbg.h"
 
 typedef struct {
     u32 unk0[2];
@@ -9,10 +11,6 @@ typedef struct {
     u32 unk14[8];
 } Pad00110C30;
 
-extern Pad00110C30 btlPads[];
-extern s32 btlDebugCursor;
-extern s32 btlDebugUnit;
-extern void DbgBtlPrintCursor(s32, s32);
 
 #define PRINT ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)
 #define NUMBER ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)
@@ -96,9 +94,9 @@ void DbgBtlTraceColorPage(void) {
     PRINT(0x9000C, D_00167ED8);
     PRINT(0x9000D, D_00167EE0);
     PRINT(0x3000E, D_00167EE8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x9000F, D_00167ED0);
+    njPrint(0x9000F, D_00167ED0);
     PRINT(0x90010, D_00167ED8);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x90011, D_00167EE0);
+    njPrint(0x90011, D_00167EE0);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000A, fxTraceColors[btlDebugUnit].b3, 2);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000B, fxTraceColors[btlDebugUnit].b2, 2);
     ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xE000C, fxTraceColors[btlDebugUnit].b1, 2);

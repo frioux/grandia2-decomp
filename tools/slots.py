@@ -19,6 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RET = r"(?:const\s+|unsigned\s+|struct\s+)?\w+(?:\s*\*+)?"
 ARGS = r"(?:[^()]|\((?:[^()])*\))*"
+# the slot read as a number, which is then cast to the function's type
+NUMBER = r"\*\s*\(\s*[su]32\s*\*\s*\)\s*"
+OF_NUMBER = rf"\(\s*(?P<ret>{RET})\s*\(\s*\*\s*\)\s*\((?P<args>{ARGS})\)\s*\)"
 CAST = rf"\(\s*(?P<ret>{RET})\s*\(\s*\*\s*\*\s*\)\s*\((?P<args>{ARGS})\)\s*\)"
 
 
@@ -26,9 +29,13 @@ def read_header(name):
     """(slot address -> name, name -> usual type) of a slot header."""
     text = (ROOT / "include" / name).read_text()
     addresses = {int(a, 16): n for n, a in re.findall(r"^#define (\w+)Slot (0x[0-9A-F]+)$", text, re.M)}
-    usual = {n: flat(r + a) for n, r, a in
-             re.findall(rf"^#define (\w+) \(\*\(({RET}) \(\*\*\)\(({ARGS})\)\)\w+Slot\)$", text, re.M)}
-    return addresses, usual
+    return addresses, usual_types(text)
+
+
+def usual_types(text):
+    return {n: flat(r + a) for n, r, a in
+            [*re.findall(rf"^#define (\w+) \(\*\(({RET}) \(\*\*\)\(({ARGS})\)\)\w+Slot\)$", text, re.M),
+             *re.findall(rf"^#define (\w+) \(\(({RET}) \(\*\)\(({ARGS})\)\)\*\(s32 \*\)\w+Slot\)$", text, re.M)]}
 
 
 def flat(text):
@@ -60,7 +67,10 @@ def rewrite(text, header, addresses, usual, shared):
     def call(token):
         return [re.compile(rf"\(\*\s*\(\s*{CAST}\s*{token}\s*\)\s*\)"),
                 re.compile(rf"\(\*\s*{CAST}\s*{token}\s*\)"),
-                re.compile(rf"\(\s*{CAST}\s*{token}\s*\)\s*\[\s*0\s*\]")]
+                re.compile(rf"\(\s*{CAST}\s*{token}\s*\)\s*\[\s*0\s*\]"),
+                re.compile(rf"\(\s*{OF_NUMBER}\s*{NUMBER}{token}\s*\)"),
+                re.compile(rf"\(\s*{OF_NUMBER}\s*\(\s*\*\s*\(\s*\(\s*[su]32\s*\*\s*\)\s*{token}\s*\)\s*\)\s*\)"),
+                re.compile(rf"\(\s*{OF_NUMBER}\s*\(\s*{NUMBER}{token}\s*\)\s*\)")]
 
     for name in sorted(set(re.findall(r"\b(\w+)Slot\b", text))):
         if name not in usual:
@@ -73,6 +83,7 @@ def rewrite(text, header, addresses, usual, shared):
                 if flat(m["ret"] + m["args"]) != usual[name]:
                     continue
                 rest = text.replace(m[0], "")
+                rest = re.sub(rf"^#undef {own}[ \t]*\n", "", rest, flags=re.M)
                 if own != name and name in code_words(rest):
                     continue
                 text = re.sub(rf"\b{own}\b", name, rest) if own != name else rest
@@ -150,8 +161,7 @@ def main():
     addresses, usual = read_header("slots.h")
     text = (ROOT / "include/btl_slots.h").read_text()
     btl = {n: n for n in re.findall(r"^extern unsigned char (\w+)Slot\[\];", text, re.M)}
-    btl_usual = {n: flat(r + a) for n, r, a in
-                 re.findall(rf"^#define (\w+) \(\*\(({RET}) \(\*\*\)\(({ARGS})\)\)\w+Slot\)$", text, re.M)}
+    btl_usual = usual_types(text)
     paths = [Path(a).resolve() for a in sys.argv[1:]] or \
         sorted([*(ROOT / "src").rglob("*.c"), *(ROOT / "parked").rglob("*.c"), *(ROOT / "include").glob("*.h")])
     paths = [p for p in paths if p.name not in ("slots.h", "btl_slots.h")]

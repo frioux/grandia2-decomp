@@ -1,4 +1,6 @@
 #include "common.h"
+#include "btl_unit.h"
+#include "btl_files.h"
 
 typedef struct {
     s32 state;
@@ -12,7 +14,6 @@ typedef struct {
 } Unk12EB70;
 
 extern Unk16E9D8 fxCastAuras[];
-extern s32 btlPhase;
 extern void FxCastAuraDraw(Unk12EB70 *);
 extern void FxCastMotesDraw(Unk12EB70 *);
 extern void FxStatusIconsDraw(Unk12EB70 *);
@@ -61,7 +62,6 @@ typedef struct {
 } Unit12ECA0;
 
 extern Trail12ECA0 *fxAfterimage;
-extern void *BattleAlloc(s32);
 extern void FxAfterimageUpdate(Unit12ECA0 *);
 
 /* Starts the one trail that follows a unit, if none is running. */

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_files.h"
 
 typedef union {
     u32 all;
@@ -27,7 +28,6 @@ typedef struct {
 
 extern TraceStrip *fxTraceStrips[16];
 extern FxColourPair fxTraceColors[];
-extern void *BattleAlloc(s32 size);
 
 /* Makes a trail of `length` edges in a free place of the table. */
 s32 FxTraceStripAlloc(s32 length) {

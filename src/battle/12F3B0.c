@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_files.h"
 
 extern void BattleFree(void *);
 extern s32 fxTraceStrips;
@@ -50,7 +51,6 @@ typedef struct {
 } Unit0012F400;
 
 extern Trail0012F400 *fxUnitTraces[];
-extern void *BattleAlloc(s32);
 extern s32 FxTraceStripAlloc(s32);
 
 /* Gives a unit's blade one more pair of points for its trail. */

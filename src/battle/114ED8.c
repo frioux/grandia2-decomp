@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_unit.h"
 
 typedef struct Player00114E50 Player00114E50;
 
@@ -15,7 +16,6 @@ struct Player00114E50 {
     PlayerFuncs00114E50 *funcs;
 };
 
-extern s32 btlMovieReady;
 extern Player00114E50 *btlMoviePlayer;
 extern void *btlMovieWork;
 extern void BattleFree(void *);

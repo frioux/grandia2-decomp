@@ -4,6 +4,9 @@
 #include "btl_motion.h"
 #include "slots.h"
 #include "battle.h"
+#include "btl_tables.h"
+#include "btl_unit.h"
+#include "btl_files.h"
 
 typedef struct {
     f32 x;
@@ -60,24 +63,13 @@ typedef struct {
     s32 state;
 } LoadWork_153748;
 
-extern Item *gItems;
-extern ChrParam *btlChrParams;
 extern s32 *btlReadBuffer;
-extern void BtlSchedActStart(Actor *actor);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
-extern Work *BattleAlloc(s32 size);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
-extern u8 *PackEntry(s32 *pack, s32 i);
-extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
-extern void BtlUnitPartDispClear(s32 index);
 extern void ModelSwapNode(void *a, void *b, void *c);
 extern void BtlChunkUnpack(u8 **stream, void *model);
 extern void ModelTexIdAdd(void *model, u32 data);
-extern void BtlUnitSetState(Actor *, s32);
-extern void BtlSchedActFinish(s32 index);
-extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
-extern void *PackEntryCopy(s32 *pack, s32 i);
 
 void BtlCamProcUseItem(BattleCamera *camera, CameraShot *shot);
 void PartyItemMotionLoad(Actor *object);

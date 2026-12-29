@@ -23,12 +23,12 @@ void FrameEffectBlurDraw(void) {
     Quad00115A70 quad;
     s32 i;
     ((void (*)(s32))*(s32 *)njTextureFilterModeSlot)(0);
-    ((s32 (*)(void *))*(s32 *)njSetTextureSlot)(btlScreenFxTexList);
-    ((s32 (*)(s32))*(s32 *)njSetTextureNumSlot)(0);
+    njSetTexture(btlScreenFxTexList);
+    njSetTextureNum(0);
     switch (fade->state) {
         case 0:
             fade->color = 0xFFFFFFFF;
-            ((void (*)(s32))*(s32 *)njRenderTextureNumSlot)(0);
+            njRenderTextureNum(0);
             fade->state++;
         case 1:
             if (fade->color > 0xFF606060) {

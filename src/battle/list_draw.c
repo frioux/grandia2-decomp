@@ -3,6 +3,10 @@
 #include "btl_list.h"
 #include "slots.h"
 #include "btl_panel.h"
+#include "btl_options.h"
+#include "btl_unit.h"
+#include "btl_tables.h"
+#include "btl_draw.h"
 
 #define STATE (*(u32 *)&panel->state)
 #define DrawRect ((void (*)(Rect *, f32)) * (s32 *)njDrawQuadTextureSlot)
@@ -70,12 +74,9 @@ typedef struct {
 
 extern void BtlCmdListBuild(void);
 extern void BtlCmdListTextRender(void);
-extern s32 btlFrameCount;
 extern u8 btlFxTexList[];
 extern void *btlMenuTextures;
 extern s32 btlCmdListTextLong;
-extern f32 btlUnitSpCostRate[];
-extern f32 btlUnitMpCostRate[];
 extern Glyph D_001680B0[];
 extern Glyph D_001680D0[];
 extern Glyph btlListPageGlyph[];
@@ -89,7 +90,6 @@ extern const Uv btlListDigitUv[];
 extern Glyph btlItemIconGlyph[];
 extern void WindowDraw(Panel *);
 extern void BtlDrawNumber(s32, s32, Rect *, const Uv *, f32);
-extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
 extern void BtlMenuDrawCursorFrame(f32, f32, f32, f32, f32, f32);
 extern f32 fabsf(f32);
 
@@ -274,7 +274,7 @@ void BtlUnitInfoDraw(void) {
         number.y0 = name->y + 12.0f - 8.0f;
         if (SEL.kind == 0) {
             if (SEL.page != 4) {
-                BtlDrawNumber(btlOptions.counts[w->PICKED], 2, &number, btlListDigitUv, NAME_SCALE);
+                BtlDrawNumber(btlOptions.itemCount[w->PICKED], 2, &number, btlListDigitUv, NAME_SCALE);
             }
             if (w->PICKED >= 0x2BD && w->PICKED < 0x2C7) {
                 EggSpells *egg = &btlEggSpells[w->PICKED - 0x2BC];
@@ -308,7 +308,7 @@ void BtlUnitInfoDraw(void) {
             end = LEFT <= 5 ? LEFT + i : i + 6;
             if (SEL.kind == 0) {
                 for (; i < end; i++, item++) {
-                    if (SEL.page != 4 && btlOptions.counts[*item] >= 2) {
+                    if (SEL.page != 4 && btlOptions.itemCount[*item] >= 2) {
                         const Uv *uv = &btlListDigitUv[25];
                         f32 off = btlListDigitUv[24].v1;
 
@@ -320,7 +320,7 @@ void BtlUnitInfoDraw(void) {
                         DrawRect(&number, LIST_SCALE);
                         number.y0 += off;
                         number.x0 = list->x + 4.0f + 24.0f + 212.0f;
-                        BtlDrawNumber(btlOptions.counts[*item], 2, &number, btlListDigitUv, LIST_SCALE);
+                        BtlDrawNumber(btlOptions.itemCount[*item], 2, &number, btlListDigitUv, LIST_SCALE);
                     }
                     number.y0 += 28.0f;
                 }

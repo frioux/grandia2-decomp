@@ -1,6 +1,7 @@
 #include "common.h"
 #include "battle.h"
 #include "btl_actor.h"
+#include "btl_files.h"
 
 typedef struct {
     Vec3f position;
@@ -25,7 +26,6 @@ typedef struct {
 } Trail130338;
 
 extern Trail130338 *pointTrails[];
-extern void *BattleAlloc(s32);
 
 /* Makes a trail of points at a place, giving its slot, or -1 when all are used. */
 s32 FxTrailCreate(Vec3f *source, f32 *scale, s32 count, s32 arg, f32 x, f32 y) {

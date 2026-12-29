@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_hit.h"
 
 extern void BattleFree(void *);
 extern void BtlDropCoinsUpdate();
@@ -106,7 +107,6 @@ typedef struct {
     Coin00132630 *coins;    /* +0x20 */
 } Task00132630;
 
-extern s32 SePlay(s32, s32);
 
 /* Tumbles the coins until they lie flat. */
 void BtlDropCoinsUpdate(Task00132630 *task) {

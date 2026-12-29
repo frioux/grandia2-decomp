@@ -21,6 +21,10 @@ modules (`BTL_*`), which is something else.
 | 10E350–10E890 | `dbg_menu` | the debug menu's cursor and toggles |
 | 10F378–10F648 | `battle_pool` | the battle's own memory pool |
 | 10F648–10FA90 | `btl_pack` | POF0 relocation, chunk files, texture lists, pack entries |
+| 10FA90–110C30 | `btl_sound` | the sounds: loading the banks, playing effects, music and voices, the listener at the camera, and the debug page that plays them by number |
+| 110C30–111BD8 | `dbg_env` | debug menu, ENV: its menu, fog and light, and the next fight (ENCOUNT) |
+| 111BD8–113F48 | `dbg_units` | debug menu, CHAR: moving the units about, their numbers, the enemies' attacks |
+| 113F48–114D80 | `dbg_switch` | debug menu, SWITCH: the switches, the tests, the grid over the screen and the textures in memory |
 | 1166F0–1173A0 | `btl_font` | the font: loading, decoding glyphs, rendering text |
 | 117628–117828 | `text_width` | measuring and fitting a line |
 | 117828–117B18 | `btl_fade` | the screen fade |

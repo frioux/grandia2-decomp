@@ -29,7 +29,6 @@ typedef struct {
     u8 unkC[0xC];
 } Counter;
 
-extern Actor btlUnits[];
 extern Actor btlEnemyUnits[];
 extern void BtlUnitSetState(Actor *, s32);
 extern s32 AiPickTarget(Actor *, s32, s32);

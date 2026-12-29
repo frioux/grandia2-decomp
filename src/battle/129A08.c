@@ -71,7 +71,7 @@ s32 BtlPathAvoidHeading(Unit00129A08 *unit, Vec3f *target, f32 reach, s32 mode) 
     s32 value;
 
     p->angle = (s32) (atan2f(target->x - unit->x, target->z - unit->z) * 65536.0 / 6.283184) & 0xFFFF;
-    if (((f32 (*)(f32)) *(s32 *) njSqrtSlot)((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z)) <= reach) {
+    if (njSqrt((target->x - unit->x) * (target->x - unit->x) + (target->z - unit->z) * (target->z - unit->z)) <= reach) {
         return p->angle + 0x40000;
     }
     p->x = unit->x;

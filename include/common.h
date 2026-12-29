@@ -28,6 +28,7 @@ typedef int s128 __attribute__((mode(TI)));    /* 128 bits, as sq stores */
 #define STRINGS_2(name) STRINGS_1(name "0") STRINGS_1(name "1")
 #define STRINGS_5(name) STRINGS_2(name "2") STRINGS_2(name "3") STRINGS_1(name "4")
 #define STRINGS_10(name) STRINGS_5(name "5") STRINGS_5(name "6")
+#define STRINGS_50(name) STRINGS_10(name "a") STRINGS_10(name "b") STRINGS_10(name "c") STRINGS_10(name "d") STRINGS_10(name "e")
 #define NUMBER_STRINGS(strings) \
     extern void string_before(const char *); \
     extern __inline__ void strings_before(void) { strings }

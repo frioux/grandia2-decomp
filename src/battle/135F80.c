@@ -41,7 +41,7 @@ void IpAuraEdge(Point00135F80 *out, f32 time, Frame00135F80 *frame, f32 stretch)
     if (time >= 8.0f) {
         time = 1.0f;
     } else {
-        time = ((f32 (*)(f32)) *(s32 *)njFractionSlot)(time);
+        time = njFraction(time);
     }
     out[0].x = L(0);
     out[0].y = L(1);

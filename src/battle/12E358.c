@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_draw.h"
 
 typedef struct {
     s32 unit;
@@ -14,7 +15,6 @@ extern u8 fxFailLabelSprites[];
 extern u32 __fixunssfsi(f32);
 extern f32 BtlUnitTop(s32);
 extern f32 *UnitPartPosition(s32, s32);
-extern void BtlSpriteDraw3d(f32 *, void *, f32, f32, f32, f32);
 
 /* Draws the mark over a unit's head. */
 void FxFailLabelDraw(Actor *unit) {

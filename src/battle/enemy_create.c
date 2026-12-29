@@ -2,6 +2,7 @@
 #include "common.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
 
 #define DISTANCE(a, b) ((*(f32(**)(ActorVec *, ActorVec *))njDistanceP2PSlot)(&(a)->position, &(b)->position))
 
@@ -134,13 +135,9 @@ typedef struct {
 
 extern Encounter btlStageSetup;
 extern Actor btlEnemyUnits[];
-extern EnemyRecord btlEnemies[];
-extern s32 btlEnemiesLeft;
 extern s32 btlEnemyCountAtStart;
 extern s32 btlUnitCallbacks[];
-extern s32 gSpecialBattle;
 extern void ActorLoadEnemyStats(NewEnemy *actor, EnemyRecord *record);
-extern Actor btlUnits[];
 extern void BtlPartyCreate(Point *points);
 
 /* Creates the enemies of an encounter, places them and orders their turns. */

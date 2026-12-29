@@ -2,11 +2,11 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_draw.h"
 
 extern u8 btlFxTexList[];
 extern u8 btlSparkSprite[];
 extern u32 __fixunssfsi(f32);
-extern void BtlSpriteDraw3d(f32 *, void *, f32, f32, f32, f32);
 
 /* Draws the eight pieces of one spark. */
 void SparkDraw(s32 group) {
@@ -51,7 +51,7 @@ typedef struct {
 
 extern void BattleFree(void *);
 
-#define RANDOM ((f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f))
+#define RANDOM ((f32)syRand() * (1.0f / 32768.0f))
 
 /* Throws out and moves the shards of one burst, freeing it when all are gone. */
 void BtlShardBurstUpdate(s32 slot) {

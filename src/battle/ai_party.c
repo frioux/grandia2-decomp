@@ -2,14 +2,10 @@
 #include "common.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_options.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
 #define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
-
-typedef struct {
-    u8 unk0[0x23];
-    u8 options;
-} Flags;
 
 /* a skill or spell of gPartyMoves, as the AI reads it (btl_list.h has the
  * window's view) */
@@ -37,7 +33,6 @@ typedef struct {
 } Usable;
 
 
-extern Flags btlOptions;
 extern s32 btlRageTimer[];
 extern void AiTacticScripted(Actor *);
 extern s32 AiPickTarget(Actor *, s32, s32);
@@ -51,7 +46,6 @@ extern void AiTacticHealer(Actor *);
 extern void AiTacticOffense(Actor *);
 extern void AiTacticBasic(Actor *);
 extern Move *gPartyMoves;
-extern Actor btlUnits[];
 extern Actor btlEnemyUnits[];
 extern Choice *btlEggSpells;
 extern f32 btlUnitMpCostRate[];
@@ -78,12 +72,12 @@ void AiPartyChooseCommand(Actor *actor) {
         }
         return;
     }
-    if (!(btlOptions.options & 0x10)) {
+    if (!(btlOptions.ai & AI_ON)) {
         BtlSchedActStart(actor);
         BtlUnitSetState(actor, 0x81);
         return;
     }
-    low = btlOptions.options & 0xF;
+    low = btlOptions.ai & AI_TACTIC;
     if (low == 0) {
         if (actor->sheet.tactics == 0) {
             BtlSchedActStart(actor);
@@ -247,7 +241,7 @@ s32 AiFindMostAiling(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        score[i] += ((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f * 0.5f;
+        score[i] += syRand() * 0.000030517578f * 0.5f;
     }
     best = 2.0f;
     pick = 4;

@@ -1,23 +1,25 @@
-/* What the battle is handed about the party and keeps between fights. */
+/* The save data while a battle runs: a copy that is written back at its end. */
 #ifndef BTL_OPTIONS_H
 #define BTL_OPTIONS_H
 
-#include "common.h"
+#include "field_save.h"
 
-typedef struct {
-    s32 unk0;
-    s32 money;              /* +0x4 */
-    s32 skill;              /* +0x8: skill coins */
-    s32 magic;              /* +0xC: magic coins */
-    u8 unk10[0x13];
-    s8 tactics;             /* +0x23: low four bits the camera's, 0x10 the
-                             * members act on their own */
-    s8 counts[0x400];       /* +0x24: how many of each item are held;
-                             * 0x51 to 0x54 double the spoils */
-    u8 unk424[8];
-    u8 points[2];           /* +0x42C */
-} BtlOptions;
+extern SaveStatus btlOptions;
 
-extern BtlOptions btlOptions;
+/* btlOptions.ai: the low four bits are the tactic of the whole party */
+#define AI_TACTIC 0xF
+#define AI_ON 0x10          /* the members act on their own */
+
+/* what the battle uses of the story's variables and flags */
+#define SAVE_VIEW vars[6]             /* the stage's set of parameters */
+#define SAVE_POINTS_HIGH vars[8]
+#define SAVE_POINTS_LOW vars[9]
+#define SAVE_DEBUG flags524[0x19]
+#define SAVE_DEBUG_ALLOWED 0x40
+#define SAVE_DEBUG_ON 0x80
+#define SAVE_CONFIG flags524[0x1A]
+
+/* items that double the spoils of a fight while the party holds one */
+#define ITEM_DOUBLE_FIRST 0x51
 
 #endif

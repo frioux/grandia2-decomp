@@ -1,8 +1,8 @@
 #include "common.h"
 #include "battle.h"
 #include "btl_actor.h"
+#include "btl_hud.h"
 
-extern s32 btlHudHideFlags;
 
 void BtlHudSetVisible(s32 on) {
     if (on == 0) {

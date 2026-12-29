@@ -121,7 +121,7 @@ void BtlTexListLoadPack(void *pack, TextureList0010F878 *list) {
     texture = list->textures;
     images = (*(Image0010F878 *(**)(s32))memAllocSlot)(count * sizeof(Image0010F878));
     for (image = images; count > 0; count--, image++, texture++) {
-        (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(pack, texture->name), 0, 0, 0);
+        njSetTextureInfo(image, PackEntry(pack, texture->name), 0, 0, 0);
         flags = njLoadPvrHeader(&header, &magic, *(s32 *)image);
         if (flags != 0 && (u32)(magic - 0x22814) < 2) {
             flags -= 2;

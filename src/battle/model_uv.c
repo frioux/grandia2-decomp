@@ -1,6 +1,7 @@
 /* Rewriting model data: copying vertex and polygon lists, scrolling texture coordinates, jitter. */
 #include "common.h"
 #include "slots.h"
+#include "btl_files.h"
 
 typedef struct {
     s32 *vlist;
@@ -15,7 +16,6 @@ typedef struct ScrollNode {
     struct ScrollNode *sibling; /* +0x30 */
 } ScrollNode;
 
-extern s32 BattleAlloc(s32);
 
 void ModelPlistScrollUv(s16 *list, s16 du, s16 dv);
 
@@ -198,19 +198,19 @@ void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
             from = (f32 *)(rest + 2);
             while (count > 0) {
                 offset = (*to - *from) / (width + width);
-                offset = (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (0.5f - offset) +
-                    (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (-0.5f - offset);
+                offset = (f32)syRand() * (1.0f / 32768.0f) * (0.5f - offset) +
+                    (f32)syRand() * (1.0f / 32768.0f) * (-0.5f - offset);
                 *to++ = *from++ + offset * 0.5f * width;
                 offset = (*to - *from) / (height + height);
-                a = ((s32 (*)(void)) *(s32 *)syRandSlot)();
-                b = ((s32 (*)(void)) *(s32 *)syRandSlot)();
+                a = syRand();
+                b = syRand();
                 t = (f32)b * (1.0f / 32768.0f);
                 r = (f32)a * (1.0f / 32768.0f);
                 offset = r * (0.5f - offset) + t * (-0.5f - offset);
                 *to++ = *from++ + offset * 0.5f * height;
                 offset = (*to - *from) / (depth + depth);
-                offset = (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (0.5f - offset) +
-                    (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (-0.5f - offset);
+                offset = (f32)syRand() * (1.0f / 32768.0f) * (0.5f - offset) +
+                    (f32)syRand() * (1.0f / 32768.0f) * (-0.5f - offset);
                 *to++ = *from++ + offset * 0.5f * depth;
                 switch (*part & 0xFFFF) {
                 case 0x29:

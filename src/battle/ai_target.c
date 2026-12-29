@@ -2,6 +2,7 @@
 #include "common.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_tables.h"
 
 #define Random() (syRand() * (1.0f / 32768.0f))
 #define SLOT(type, address) ((type)*(s32 *)(address))
@@ -19,8 +20,6 @@ typedef struct {
     s32 second;
 } Choice;
 
-extern Actor btlUnits[];
-extern f32 btlUnitTargetDraw[];
 extern Actor btlEnemyUnits[];
 
 void AiPickNearestTwo(Pick *pick, s32 from, s32 to);

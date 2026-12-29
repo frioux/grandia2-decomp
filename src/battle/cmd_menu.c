@@ -5,6 +5,7 @@
 #include "ninja.h"
 #include "btl_cmd_menu.h"
 #include "slots.h"
+#include "btl_camera.h"
 
 typedef struct {
     u8 unk0[0x16];
@@ -53,12 +54,9 @@ extern s32 TutorialAllowChoice(s32);
 extern void AiPartyChooseCommand(Actor *);
 extern s32 btlPhase;
 extern s32 btlActingUnit;
-extern Actor btlUnits[];
 extern NJS_OBJECT *btlTargetAllyModel;
 extern NJS_OBJECT *btlTargetEnemyModel;
-extern void BtlCamViewInput(void);
 extern void BtlCmdMenuPointCamCb(void);
-extern void CameraStart(s32, s32, s32, void (*)(void));
 
 void BtlCmdMenuInput(void) {
     Move *move;
@@ -490,25 +488,25 @@ void BtlCmdMenuUpdate(void) {
             return;
         }
         if (btlPads.held & 0x200) {
-            if (btlOptions.tactics == 0x11) {
-                btlOptions.tactics &= 0xEF;
+            if (btlOptions.ai == 0x11) {
+                btlOptions.ai &= (u8)~AI_ON;
                 BtlCamViewInput();
             } else {
-                btlOptions.tactics = 0x11;
+                btlOptions.ai = 0x11;
             }
         }
-        if (btlOptions.tactics & 0x10) {
+        if (btlOptions.ai & AI_ON) {
             Actor *actor = btlUnits;
 
             if (btlPads.held & 2) {
-                btlOptions.tactics &= 0xEF;
+                btlOptions.ai &= (u8)~AI_ON;
             }
             for (i = 0; i < 4; i++, actor++) {
                 if (actor->life >= 0x40 && actor->sheet.tactics == 0) {
                     break;
                 }
             }
-            if (i < 4 && !(btlOptions.tactics & 0xF)) {
+            if (i < 4 && !(btlOptions.ai & AI_TACTIC)) {
                 return;
             }
             BtlCamViewInput();

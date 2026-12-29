@@ -1,7 +1,7 @@
 #include "common.h"
+#include "btl_unit.h"
+#include "btl_files.h"
 
-extern s32 btlStartMode;
-extern void *btlWorkBuffer;
 
 typedef struct {
     u8 pad0[0xB8];
@@ -11,10 +11,6 @@ typedef struct {
 extern Given131490 *btlHandoff[];
 extern s32 *btlDropItemTexList;
 extern u32 *btlDropItemModels[64];
-extern s32 ArchiveRead(s32, s32, void *);
-extern void *PackEntry(void *, s32);
-extern u32 *BtlChunkUnpackAlloc();
-extern void BtlTexListLoadPack(void *, u32 *);
 
 /* Loads the effect textures (archive 2, file 14), or takes the copies already in memory. */
 void EffectTexturesLoad(void) {

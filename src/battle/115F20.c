@@ -46,8 +46,8 @@ void FrameEffectTestBlurDraw(void) {
     ((Uv00115F20 *)sprite.uv)[2].s.v = 240;
     ((Uv00115F20 *)sprite.uv)[3].s.u = 160;
     ((Uv00115F20 *)sprite.uv)[3].s.v = 240;
-    ((s32 (*)(void *))*(s32 *)njSetTextureSlot)(btlScreenFxTexList);
-    ((s32 (*)(s32))*(s32 *)njSetTextureNumSlot)(0);
+    njSetTexture(btlScreenFxTexList);
+    njSetTextureNum(0);
     if (state->started != 0) {
         for (i = 0; i < 4; i++) {
             ((u32 *)sprite.color)[i] = 0x80FFFFFF;
@@ -56,7 +56,7 @@ void FrameEffectTestBlurDraw(void) {
     } else {
         state->started = 1;
     }
-    ((void (*)(s32))*(s32 *)njRenderTextureNumSlot)(0);
+    njRenderTextureNum(0);
     for (i = 0; i < 4; i++) {
         ((u32 *)sprite.color)[i] = 0xFFFFFFFF;
     }

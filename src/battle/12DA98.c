@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_draw.h"
 
 extern u32 __fixunssfsi(f32);
 
@@ -31,7 +32,6 @@ typedef struct {
 extern Cloud0012DA98 fxCastAuras[];
 extern u8 btlFxTexList[];
 extern u8 fxCastMoteSprite[];
-extern void BtlSpriteDraw3d(Sprite0012DA98 *, void *, f32, f32, f32, f32);
 
 /* Draws the thirty-two motes rising around a unit. */
 void FxCastMotesDraw(Unit0012DA98 *unit) {

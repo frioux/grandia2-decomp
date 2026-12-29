@@ -1,4 +1,6 @@
 #include "common.h"
+#include "btl_actor.h"
+#include "btl_files.h"
 
 typedef struct {
     s32 handle;
@@ -46,8 +48,6 @@ typedef struct {
     f32 gauge;
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
-extern BattleUnit btlUnits[];
-extern u32 btlUnitMask;
 
 typedef struct {
     f32 x;
@@ -104,9 +104,6 @@ extern s32 *btlDropCoinModel;
 extern u32 *btlDropCoinTextures[];
 extern s32 *btlDropCoinModelKind1;
 extern u32 *btlDropCoinTexturesKind1;
-extern void *PackEntry(void *, s32);
-extern u32 *BtlChunkUnpackAlloc(void *);
-extern void BtlTexListLoadPack(void *, u32 *);
 
 void BtlDropModelsLoad(void *pack) {
     void *entry;

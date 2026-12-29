@@ -2,6 +2,8 @@
 #include "common.h"
 #include "btl_actor.h"
 #include "btl_motion.h"
+#include "btl_unit.h"
+#include "btl_sound.h"
 
 typedef struct {
     f32 x;
@@ -28,23 +30,13 @@ typedef struct {
     f32 z;
 } View;
 
-extern Actor btlUnits[];
-extern s32 btlEnemiesLeft;
-extern s32 btlPhase;
-extern s32 btlActingUnit;
-extern s32 btlAbortStatus;
 extern View btlCameraShot;
 extern s32 btlEscapeVoices[];
 extern u8 btlEscapeMessages[][0x28];
 extern s32 BtlUnitTurnToTarget(Actor *);
-extern void BtlSchedActStart(Actor *);
 extern void CameraStart(s32, s32, Actor *, void (*)());
-extern void SoundSetVolume(s32, s32, s32);
 extern void MessageShow(u8 *, s32, s32);
 extern void MessageClose(void);
-extern void BtlUnitSetState(Actor *, s32);
-extern void VoicePlayStream(s32);
-extern void VoicePlayStored(void);
 extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
 extern void FxTraceStopAll(s32);
 extern void IpGaugeSetShown(s32);

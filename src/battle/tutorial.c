@@ -4,16 +4,15 @@
 #include "btl_tutorial.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_unit.h"
 
-#undef memFreeFn
-#define memFreeFn ((void (*)(void *)) * (s32 *)memFreeSlot)
 #undef njLoadPvrHeaderFn
 #define njLoadPvrHeaderFn ((u32 * (*)(void *, s32 *, s32)) * (s32 *)njLoadPvrHeaderSlot)
 #define Word(script) ((script)[0] + ((script)[1] << 8))
 #define ASPECT (100.0f / 65.0f)
 #define DrawQuad(quad) ((void (*)(Quad *, f32)) * (s32 *)njDrawQuadTextureSlot)(quad, ASPECT)
-#define SetTexture(i, color) ((void (*)(s32, u32)) * (s32 *)njSetQuadTextureSlot)(i, color)
-#define SetPane(pane) ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)(pane)
+#define SetTexture(i, color) njSetQuadTexture(i, color)
+#define SetPane(pane) njSetTexture(pane)
 #define SLOT(type, address) ((type)*(s32 *)(address))
 
 typedef struct {
@@ -82,26 +81,20 @@ typedef struct {
 } Box14E528;
 
 extern Actor btlEnemyUnits[];
-extern LessonEnemy btlEnemies[8];
 extern void ActorLoadEnemyStats(Actor *, void *);
-extern s32 gSpecialBattle;
 extern s32 btlUnit0State;
 extern s32 btlUnit4State;
-extern s32 btlPhase;
 extern s32 BtlResultIsAtStep(s32 a, s32 b);
 extern Pad btlPads;
-extern Actor btlUnits[];
 extern s32 btlPadPressed;
 extern s32 dbgAiSkill;
 extern void BtlFadeStart(s32 a, s32 b, s32 c, s32 d);
 extern void BtlTextClear(s32 line, s32 length);
 extern void BtlTargetMenuSetCost(s32 arg0);
 extern s32 TextGlyphTextureLoad(s32 character, s32 line, s32 x);
-extern s32 btlAbortStatus;
 extern s32 btlSlowCounter;
 extern void BtlResultExit(void);
 extern u8 *btlMenuTextures;
-extern s32 btlFrameCount;
 extern void WindowDraw(Panel *);
 extern void BtlTargetMenuGetPos(f32 *, f32 *);
 
@@ -131,7 +124,7 @@ void TutorialLoad(void) {
             tutorial->start = PackEntryCopy(btlWorkBuffer, gSpecialBattle - 0x65);
             pixels = ((s32 * (*)(s32)) * (s32 *)memAllocSlot)(0x8000);
             *pixels = 0;
-            ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+            njSetTextureInfo(
                 &images[0], pixels, 0x8902, 0x200, 0x20);
             tutorial->textures.count = 5;
             tutorial->textures.names = tutorial->names;
@@ -141,7 +134,7 @@ void TutorialLoad(void) {
                 &tutorial->names[1], &images[0], 0xF7, 0x40800000);
             ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
                 &tutorial->names[2], &images[0], 0xF8, 0x40800000);
-            ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+            njSetTextureInfo(
                 &images[1], PackEntry(btlWorkBuffer, 5), 0, 0, 0);
             flags = njLoadPvrHeaderFn(&header1, &magic1, images[1].name);
             if (flags != 0) {
@@ -150,7 +143,7 @@ void TutorialLoad(void) {
             }
             ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
                 &tutorial->names[3], &images[1], 0, 0x40000000);
-            ((void (*)(void *, void *, s32, s32, s32)) * (s32 *)njSetTextureInfoSlot)(
+            njSetTextureInfo(
                 &images[2], PackEntry(btlWorkBuffer, 6), 0, 0, 0);
             flags = njLoadPvrHeaderFn(&header2, &magic2, images[1].name);
             if (flags != 0) {
@@ -159,8 +152,8 @@ void TutorialLoad(void) {
             }
             ((void (*)(void *, void *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
                 &tutorial->names[4], &images[2], 0, 0x40000000);
-            ((s32 (*)(void *)) * (s32 *)njLoadTextureSlot)(&tutorial->textures);
-            memFreeFn(pixels);
+            njLoadTexture(&tutorial->textures);
+            memFree(pixels);
             enemy = btlEnemies;
             for (i = 0; i < 8; i++, enemy++) {
                 if (enemy->kind != 0) {
@@ -193,7 +186,7 @@ void TutorialLoad(void) {
 
 void TutorialRelease(void) {
     if (gTutorial != 0) {
-        (*(s32 (**)(void *))njReleaseTextureSlot)(&gTutorial->textures);
+        njReleaseTexture(&gTutorial->textures);
     }
 }
 
@@ -573,7 +566,7 @@ void TutorialDraw(void) {
         return;
     }
     SetPane(&tutorial->textures);
-    ((void (*)(s32)) * (s32 *)njQuadTextureStartSlot)(1);
+    njQuadTextureStart(1);
     color = ((s32)(box->alpha * 255.0f) << 24) | 0xFFFFFF;
     SetTexture(0, color);
     quad.u0 = 0.0f;
@@ -614,7 +607,7 @@ void TutorialDraw(void) {
         quad.y1 = quad.y0 + 32.0f;
         DrawQuad(&quad);
     }
-    ((void (*)(void)) * (s32 *)njQuadTextureEndSlot)();
+    njQuadTextureEnd();
 }
 
 void TutorialSpotlightDraw(TutorialSpotlight *focus) {

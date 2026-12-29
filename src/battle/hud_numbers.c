@@ -3,9 +3,9 @@
 #include "btl_hud.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
 
-extern s32 btlActingUnit;
-extern void UtilWorldToScreen(s32, HudVec *, HudPoint *);
 extern HudSprite btlHudCriticalSprite;
 extern HudSprite btlHudCancelSprite;
 extern HudSprite btlHudCancelResistSprite;
@@ -13,7 +13,6 @@ extern HudSprite btlHudDamageDigitSprites[];
 extern HudSprite btlHudSuffixSpritesByKind[];
 extern HudSprite btlHudMpSuffixSprite;
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void BtlSpriteDraw(HudStyle *, HudSprite *, f32, f32, f32);
 
 inline static f32 Abs(f32 value) {
     return __builtin_fabsf(value);

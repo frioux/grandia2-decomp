@@ -1,8 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 
 extern void FxTraceUnitUpdate(s32, s32 *);
 extern void FxTrailUpdate();
-extern s32 btlUnits;
 extern s32 fxUnitTraces;
 
 void FxTraceUpdate(void) {

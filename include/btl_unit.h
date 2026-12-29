@@ -17,14 +17,22 @@ extern volatile s32 btlFlags;
 #define BTL_NO_DEATH 0x400000     /* who falls gets all health back */
 #define BTL_FREE_MOVES 0x800000   /* points come back after an action */
 
+extern s32 btlStartMode;        /* 0: started by itself, for tests; else for the field */
+extern s32 btlAbortStatus;      /* 1: it is to end; less than 0: it failed to load */
+extern s32 btlFrameCount;
+extern s32 btlMovieReady;       /* a movie is over the picture */
 extern s32 btlPhase;
 extern s32 btlActingUnit;       /* who acts while the others stand still, or NO_UNIT */
 extern s32 btlPendingFocusUnit; /* who does so next, or -1 */
 extern s32 btlPartyLeft;
 extern s32 btlEnemiesLeft;
-extern s32 btlAbortStatus;
 extern s32 gSpecialBattle;
 extern f32 btlAverageSpeed;     /* the party's agility on average */
+/* the party's and the enemies' records: Actor.data points into these */
+extern MemberData btlParty[4];
+extern EnemyData btlEnemies[8];
+extern s32 btlUnitHeldItem[4];  /* what a member has taken out to use */
+
 extern f32 btlUnitBlend[];      /* by unit: how much light is added to it */
 
 /* the anger of character 3, who goes wild when it is full */
@@ -35,6 +43,7 @@ typedef struct {
 } RageGauge;
 
 extern RageGauge btlChar3Gauge;
+extern s32 btlRageDisabled;
 extern s32 btlRageTimer;        /* 0: not raging */
 
 /* the events of a motion that came up this frame, ended by a 0 key */

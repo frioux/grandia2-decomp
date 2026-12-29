@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_files.h"
 
 typedef struct {
     f32 x;
@@ -14,7 +15,6 @@ typedef struct {
     void (*draw)(void);
 } Unk16D4E8;
 extern Unk16D4E8 btlSparks[];
-extern void *BattleAlloc(s32);
 extern void BtlSparkBurstUpdate(void);
 extern void SparkDraw(void);
 extern void BtlShardBurstUpdate(void);

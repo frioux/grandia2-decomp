@@ -3,6 +3,7 @@
 #include "btl_cmd_menu.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
 
 #define Begin (*(void (**)(void))njPushMatrixExSlot)
 #define SetDepth (*(void (**)(s32))njDrawPolygon3DExStartSlot)
@@ -21,8 +22,8 @@
     v[2].y = v[3].y;                                                                                                   \
     v[6].y = v[7].y;                                                                                                   \
     Draw(v, 10)
-#define Sin(a) (((f32 (*)(s32)) * (s32 *)njSinSlot)(a))
-#define Cos(a) (((f32 (*)(s32)) * (s32 *)njCosSlot)(a))
+#define Sin(a) (njSin(a))
+#define Cos(a) (njCos(a))
 typedef struct {
     f32 x;
     f32 y;
@@ -56,7 +57,6 @@ typedef struct {
     f32 distance;
 } View;
 
-extern s32 btlFrameCount;
 
 /* The circle around the target: five bands of light one over the other, four
  * pillars that run round it, and the floor. */

@@ -3,17 +3,17 @@
 #include "common.h"
 #include "btl_effect.h"
 #include "slots.h"
+#include "btl_actor.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
+#include "btl_env.h"
+#include "btl_hit.h"
 
 typedef ActorVec Vec3f;
 
-#define mReleaseTexture (((s32 (**)(void *))njReleaseTextureSlot)[0])
 
 #undef njCosFn
-#define njCosFn ((f32 (*)(s32)) * (s32 *)njCosSlot)
-#undef syRandFn
-#define syRandFn ((s32 (*)(void)) * (s32 *)syRandSlot)
-#undef njCnkSetEasyLightColorFn
-#define njCnkSetEasyLightColorFn ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightColorSlot)
+#define njCosFn njCos
 #undef njSetConstantMaterialFn
 #define njSetConstantMaterialFn ((s32 (*)(f32 *)) * (s32 *)njSetConstantMaterialSlot)
 
@@ -48,21 +48,14 @@ typedef struct {
     u8 unk0[0x20];
 } TexturePart;
 
-extern Actor btlUnits[];
-extern s32 btlPhase;
 extern void *btlReadBuffer;
 extern u8 btlFxTexList[];
 extern TexturePart btlMagicCircleSparkSprite;
 extern Object *btlMagicCircleModel;
 extern Object *btlMagicCircleOuterModel;
 extern CameraShot btlCameraShot;
-extern void BtlSpriteDraw3d(Glyph *, TexturePart *, f32, f32, f32, f32);
-extern void BtlLightFadeStart(s32, s32, s32, f32);
 extern s32 (*ModuleEntry(void *))(void *);
-extern void DrawViewSet(s32);
 extern void BattleFree(void *);
-extern void EnvLightFree(s32 handle);
-extern s32 EnvLightAlloc(s32 mask);
 extern void EnvLightSetColor(s32 handle, f32 a, f32 b, f32 c, f32 d);
 extern void EnvLightSetRange(s32 handle, f32 a, f32 b);
 extern void EnvLightSetPosition(s32, f32, f32, f32);
@@ -71,7 +64,6 @@ extern void UnitEffectSetState(s32, s32);
 extern void UnitEffectUpdate(MagicCircle *, Actor *);
 extern void MagicCircleDraw(MagicCircle *, Actor *);
 extern s32 BtlCaptionIsClosed(void);
-extern s32 SePlay(s32, ActorVec *);
 extern void ModelTreeScrollUv(CircleModel *, s32, s32);
 
 void UnitEffectAssetsLoad(void *pack) {
@@ -101,7 +93,7 @@ void EffectInit(void) {
 }
 
 void UnitEffectAssetsRelease(void) {
-    mReleaseTexture(btlMagicCircleTextures);
+    njReleaseTexture(btlMagicCircleTextures);
 }
 
 void EffectLoad(s32 effect, s32 arg, f32 value) {
@@ -219,7 +211,7 @@ void UnitEffectSetState(s32 slot, s32 command) {
             }
             EnvLightFree(circle->light);
             if (circle->model != 0) {
-                mReleaseTexture(circle->textures);
+                njReleaseTexture(circle->textures);
                 BattleFree(circle->model);
                 BattleFree(circle->textures);
                 circle->model = 0;
@@ -305,7 +297,7 @@ void UnitEffectUpdate(MagicCircle *circle, Actor *actor) {
                 circle->list.names = &circle->name;
                 ((s32 (*)(void *, u8 *, s32, s32)) * (s32 *)njSetTextureNameSlot)(
                     &circle->name, image, 0x110, 0x40800000);
-                ((s32 (*)(void *)) * (s32 *)njLoadTextureSlot)(&circle->list);
+                njLoadTexture(&circle->list);
                 ((void (*)(u32 *)) * (s32 *)memFreeSlot)(buffer);
                 circle->step++;
             case 1:
@@ -326,7 +318,7 @@ void UnitEffectUpdate(MagicCircle *circle, Actor *actor) {
                     SePlay(0x1C, 0);
                     actor->step = 0;
                     actor->state++;
-                    ((s32 (*)(void *)) * (s32 *)njReleaseTextureSlot)(&circle->list);
+                    njReleaseTexture(&circle->list);
                 }
                 break;
             }
@@ -412,9 +404,9 @@ void UnitEffectUpdate(MagicCircle *circle, Actor *actor) {
     }
     if (circle->state != 4 && circle->state != 5) {
         if (circle->timer >= 12.0f * actor->charge + 4.0f) {
-            circle->particles[circle->next].x = (syRandFn() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.x;
+            circle->particles[circle->next].x = (syRand() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.x;
             circle->particles[circle->next].y = 0.0f;
-            circle->particles[circle->next].z = (syRandFn() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.z;
+            circle->particles[circle->next].z = (syRand() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.z;
             circle->next++;
             if (circle->next >= 0x20) {
                 circle->next = 0;
@@ -452,7 +444,7 @@ void MagicCircleDraw(MagicCircle *effect, Actor *target) {
     btlMagicCircleModel->position.y = btlMagicCircleOuterModel->position.y = 0.02f;
     btlMagicCircleModel->angle[1] = effect->angle;
     btlMagicCircleModel->position.z = btlMagicCircleOuterModel->position.z = target->position.z;
-    njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
+    njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
     njCnkSetEasyLightIntensity(0.0f, size);
     njCnkSetEasyLight(0.0f, 0.0f, 1.0f);
     njControl3D(0x120);

@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_tables.h"
 
 typedef struct {
     f32 alpha;
@@ -23,7 +24,6 @@ typedef struct {
     s32 id;
 } Unit0012E4C8;
 
-extern s32 btlHitStoredDamage[];
 
 /* Ages the two ripples under a unit, starting new ones at random. */
 void FxStoredDamageMarkUpdate(Unit0012E4C8 *unit) {

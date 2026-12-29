@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_files.h"
 
 typedef struct {
     u32 flags;
@@ -6,9 +7,6 @@ typedef struct {
     u32 *unk2C;
 } Unk10F748;
 
-extern void *PackEntry(void *, s32);
-extern Unk10F748 *BtlChunkUnpackAlloc(void **);
-extern void BtlTexListLoadPack(void *, Unk10F748 *);
 extern Unk10F748 *fxHitRingModel[], *fxHitRingTexList, *fxHitFlashModel, *fxHitFlashTexList;
 
 void FxHitLoad(void *pack) {

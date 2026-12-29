@@ -4,6 +4,10 @@
 #include "btl_motion.h"
 #include "slots.h"
 #include "battle.h"
+#include "btl_options.h"
+#include "btl_unit.h"
+#include "btl_sound.h"
+#include "btl_files.h"
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 
@@ -39,11 +43,6 @@ typedef struct {
     s32 running;
 } Work;
 
-typedef struct {
-    u8 unk0[0x24];
-    s8 counts[0x400];
-} Save;
-
 /* A battle object as far as its loading routines use it. */
 typedef struct {
     void *unk0;
@@ -69,33 +68,20 @@ typedef struct {
 
 extern Item *gItems;
 extern ChrParam *btlChrParams;
-extern Save btlOptions;
-extern s32 btlEnemiesLeft;
-extern s32 btlUnitHeldItem[];
 extern f32 btlUnitItemRecoveryCut[];
-extern void BtlUnitSetState(Actor *, s32);
-extern void BtlSchedActStart(Actor *);
-extern void BtlSchedActFinish(s32);
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void EffectAdvanceStep(void);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern void EffectLoad(s32, Actor *, f32);
 extern void MessageShow(u8 *, s32, s32);
-extern void SoundSetVolume(s32, s32, s32);
-extern void *BattleAlloc(s32);
 extern void BattleFree(void *);
-extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
-extern u8 *PackEntry(s32 *pack, s32 i);
-extern void *PackEntryCopy(s32 *pack, s32 i);
-extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern s32 *btlReadBuffer;
 extern Move *gPartyMoves;
 extern f32 btlUnitMpCostRate[];
 extern f32 btlUnitCastBonus[];
 extern void BtlChrMoveLoadUpdate(Actor *);
 extern void UnitEffectSetState(s32, s32);
-extern void VoicePlayStored(void);
 
 void PartyCastMotionLoad(Actor *object);
 
@@ -142,7 +128,7 @@ void BtlChrStateItem(Actor *actor) {
             {
                 LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
                 if ((skill->flags & 0x80) && skill->type == 1 && !(target->sheet.status & 0x80)) {
-                    btlOptions.counts[actor->command]++;
+                    btlOptions.itemCount[actor->command]++;
                     btlUnitHeldItem[actor->index] = 0;
                     SET_MOTION(actor, data->motions[0], data->events[0], 0.0f);
                     actor->turnPhase = 1;
@@ -219,7 +205,7 @@ void BtlChrStateItem(Actor *actor) {
             LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
             if (skill->keep < 100) {
                 if (syRand() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
-                    btlOptions.counts[actor->command]++;
+                    btlOptions.itemCount[actor->command]++;
                 }
             }
             btlUnitHeldItem[actor->index] = 0;

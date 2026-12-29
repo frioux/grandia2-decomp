@@ -1,5 +1,7 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_unit.h"
+#include "btl_draw.h"
 
 extern u32 __fixunssfsi(f32);
 
@@ -28,11 +30,9 @@ typedef struct {
 
 extern f32 fxStatusIconAlpha[];
 extern void *btlMenuTextures;
-extern s32 btlFrameCount;
 extern Puff0012E010 fxStatusIcons[][8];
 extern u8 btlStatusIconSprites[];
 extern f32 BtlUnitTop(s32);
-extern void BtlSpriteDraw3d(Sprite0012E010 *, void *, f32, f32, f32, f32);
 
 /* Draws the seven bubbles rising over a unit. */
 void FxStatusIconsDraw(Unit0012E010 *unit) {

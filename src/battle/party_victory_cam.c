@@ -3,9 +3,8 @@
 #include "common.h"
 #include "btl_actor.h"
 #include "slots.h"
+#include "btl_camera.h"
 
-#define Sin ((f32 (*)(s32)) * (s32 *)njSinSlot)
-#define Cos ((f32 (*)(s32)) * (s32 *)njCosSlot)
 
 typedef struct {
     f32 x;
@@ -40,7 +39,6 @@ typedef struct {
     f32 size;
 } View;
 
-extern s32 btlCameraFacingYaw;
 
 void BtlCamProcCircleBehind(View *view, Track *track) {
     ActorVec spot;
@@ -52,10 +50,10 @@ void BtlCamProcCircleBehind(View *view, Track *track) {
     f32 blend;
     if (track->done == 0) {
         spot = track->actor->position;
-        spot.x += Sin(track->actor->angle) * 10.0f;
-        spot.z += Cos(track->actor->angle) * 10.0f;
+        spot.x += njSin(track->actor->angle) * 10.0f;
+        spot.z += njCos(track->actor->angle) * 10.0f;
         t = track->actor->frame < ((Clip *)track->actor->work)->time ? track->actor->frame / ((Clip *)track->actor->work)->time : 1.0f;
-        ease = Sin((s32)(t * 16384.0f));
+        ease = njSin((s32)(t * 16384.0f));
         rest = 1.0f - ease;
         length = njSqrt(spot.x * spot.x + spot.z * spot.z) * 0.002f * 2048.0f;
         view->height = (s32)(15872.0f - length) * ease + view->distance * rest;
@@ -69,10 +67,10 @@ void BtlCamProcCircleBehind(View *view, Track *track) {
         view->target.x = spot.x * ease + view->from.x * rest;
         view->target.y = 100.0f * ease + view->from.y * rest;
         view->target.z = spot.z * ease + view->from.z * rest;
-        wave = Cos((s32)(t * 16384.0f));
+        wave = njCos((s32)(t * 16384.0f));
         blend = 1.0f - wave;
         view->size = 320.0f * blend + view->zoom * wave;
-        wave = (Cos((s32)(t * 24576.0f)) + Cos(0x2000)) / (Cos(0x2000) + 1.0f);
+        wave = (njCos((s32)(t * 24576.0f)) + njCos(0x2000)) / (njCos(0x2000) + 1.0f);
         blend = 1.0f - wave;
         if (btlCameraFacingYaw & 1) {
             view->lean = view->pitch + (((btlCameraFacingYaw - view->pitch) & 0xFFFF) * blend);

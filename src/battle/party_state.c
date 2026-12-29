@@ -50,7 +50,6 @@ extern void ActionPartyCritical(void);
 extern void BtlChrStateItem(void);
 extern void BtlChrStateMagic(void);
 extern void BtlChrStateSpecialCast(void);
-extern Actor btlUnits[];
 extern s32 btlEnemiesLeft;
 extern s32 btlPartyLeft;
 extern s32 btlRageDisabled;

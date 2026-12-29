@@ -1,5 +1,6 @@
 #include "common.h"
 #include "slots.h"
+#include "btl_unit.h"
 
 typedef struct {
     u8 pad0[0xB8];
@@ -52,13 +53,11 @@ extern void *btlDropObjs[] ;
 extern Spoils00131708 btlReward;
 extern s32 btlDropPurses[];
 extern s32 btlDropPurseCount;
-extern s32 btlStartMode;
 extern Given00131708 *btlHandoff;
 extern Tiers00131708 btlDropMoneyTiers;
 extern s32 btlUnitDropBonus[];
 extern u8 btlItemCounts[];
 extern Item00131708 *gItems;
-extern s32 gSpecialBattle;
 
 #define RandF() ((f32) syRand() * 0.000030517578125f)
 

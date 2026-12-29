@@ -5,24 +5,22 @@
 #include "btl_camera.h"
 #include "btl_unit.h"
 #include "btl_tables.h"
+#include "btl_pad.h"
 
 /* where the main program leaves the camera of a motion */
 #define POSE (*(CameraView **)0x1020A4)
 
 /* matching quirk: the calls of BtlCamProcMotion read their slots as numbers,
  * which keeps the reads in order with the camera's integers */
-#define ACOS ((f32 (*)(f32))*(s32 *)acosfSlot)
-#define ATAN2 ((f32 (*)(f32, f32))*(s32 *)atan2fSlot)
-#define SIN ((f32 (*)(s32))*(s32 *)njSinSlot)
-#define COS ((f32 (*)(s32))*(s32 *)njCosSlot)
+#define ACOS acosf
+#define SIN njSin
+#define COS njCos
 #define LENGTH ((f32 (*)(NJS_VECTOR *, NJS_VECTOR *))*(s32 *)njDistanceP2PSlot)
 
 #define ANGLE(x) ((s32)((x) * 65536.0 / 6.283184))
 
 extern f32 fabsf(f32);
 extern u8 btlOptionFlags;
-extern u32 btlPadPressed;
-extern s32 btlFrameCount;
 extern s32 btlSlowCounter;
 extern s32 btlMoviePlayer;
 extern s32 btlPauseState;
@@ -185,11 +183,11 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
         camera->pitch = ANGLE(ACOS(-POSE->v.y));
         camera->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
         reach = SQRT(POSE->p.x * POSE->p.x + POSE->p.z * POSE->p.z);
-        around = ANGLE(ATAN2(POSE->p.x, POSE->p.z)) + btlCamMotion.yaw + 0x8000;
+        around = ANGLE(atan2f(POSE->p.x, POSE->p.z)) + btlCamMotion.yaw + 0x8000;
         reach += btlCamMotion.zoom * SQRT(1.0f - POSE->v.y * POSE->v.y);
         camera->eye.x = SIN(around) * reach + btlCamMotion.offset.x;
         camera->eye.z = COS(around) * reach + btlCamMotion.offset.z;
-        camera->yaw = (ANGLE(ATAN2(POSE->v.x, POSE->v.z)) + btlCamMotion.yaw + 0x8000) & 0xFFFF;
+        camera->yaw = (ANGLE(atan2f(POSE->v.x, POSE->v.z)) + btlCamMotion.yaw + 0x8000) & 0xFFFF;
         c = fabsf(SIN(camera->pitch));
         if (c < 0.01f) {
             camera->distance = camera->eye.y / btlCameraShot.fovScale;
@@ -199,7 +197,7 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
     } else if (btlCamMotion.mode == CAM_MOTION_TARGET) {
         btlCameraShot.kind = 0;
         camera->pitch = (ANGLE(ACOS(-POSE->v.y)) + btlCamMotion.pitch) & 0xFFFF;
-        camera->yaw = (ANGLE(ATAN2(-POSE->v.x, -POSE->v.z)) + btlCamMotion.yaw) & 0xFFFF;
+        camera->yaw = (ANGLE(atan2f(-POSE->v.x, -POSE->v.z)) + btlCamMotion.yaw) & 0xFFFF;
         camera->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
         if (btlCamMotion.distance > 0.0f) {
             reach = btlCamMotion.distance;
@@ -214,7 +212,7 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
             at.x = POSE->p.x + reach * POSE->v.x;
             at.y = POSE->p.y + reach * POSE->v.y;
             at.z = POSE->p.z + reach * POSE->v.z;
-            ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
+            njPushMatrixEx();
             njUnitMatrix(0);
             ((void (*)(s32, s32))*(s32 *)njRotateYSlot)(0, camera->yaw);
             ((void (*)(s32, NJS_VECTOR *, NJS_VECTOR *))*(s32 *)njCalcPointSlot)(0, &at, &camera->target);
@@ -230,7 +228,7 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
         camera->eye.y = POSE->p.y + btlCamMotion.offset.y;
         camera->eye.z = POSE->p.z + btlCamMotion.offset.z;
         camera->pitch = (ANGLE(ACOS(POSE->v.y)) + btlCamMotion.pitch) & 0xFFFF;
-        camera->yaw = (ANGLE(ATAN2(POSE->v.x, POSE->v.z)) + btlCamMotion.yaw) & 0xFFFF;
+        camera->yaw = (ANGLE(atan2f(POSE->v.x, POSE->v.z)) + btlCamMotion.yaw) & 0xFFFF;
         camera->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
         if (btlCamMotion.distance > 0.0f) {
             camera->distance = btlCamMotion.distance;
@@ -390,7 +388,7 @@ void BtlCamUpdate(void) {
         btlCameraShot.distance = njDistanceP2P(&btlCameraShot.target, &btlCameraShot.eye);
         btlCameraShot.pitch = acosf(-btlCameraView.v.y / btlCameraShot.distance) * 65536.0 / 6.283184;
         btlCameraShot.distance /= btlCameraShot.fovScale;
-        btlCameraShot.yaw = ATAN2(btlCameraView.v.x, btlCameraView.v.z) * 65536.0 / 6.283184;
+        btlCameraShot.yaw = atan2f(btlCameraView.v.x, btlCameraView.v.z) * 65536.0 / 6.283184;
     } else {
         cos_pitch = njSin(btlCameraShot.pitch);
         sin_pitch = njCos(btlCameraShot.pitch);
@@ -734,10 +732,10 @@ void BtlCamProcSideOn(BattleCamera *camera, CameraShot *shot) {
     camera->target.z = position->z;
     if (other->z < position->z) {
         camera->pitch = 0x38E3;
-        camera->yaw = (s32)(ATAN2(other->x - actor->position.x, other->z - position->z) * 65536.0 / 6.283184);
+        camera->yaw = (s32)(atan2f(other->x - actor->position.x, other->z - position->z) * 65536.0 / 6.283184);
     } else {
         camera->pitch = 0x471C;
-        camera->yaw = (s32)(ATAN2(actor->position.x - other->x, position->z - other->z) * 65536.0 / 6.283184);
+        camera->yaw = (s32)(atan2f(actor->position.x - other->x, position->z - other->z) * 65536.0 / 6.283184);
     }
 }
 

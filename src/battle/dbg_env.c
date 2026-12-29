@@ -1,47 +1,91 @@
-/* The ENV page of the battle's debug menu: fog and light, and its ENCOUNT page. */
 #include "common.h"
 #include "slots.h"
+#include "btl_dbg.h"
 #include "btl_env.h"
-#include "btl_pad.h"
-
-extern s32 btlDebugCursor;
 extern f32 btlCameraShotDistance;
-extern char D_001669A8[];
-extern char D_001669B0[];
-extern char D_001669C0[];
-extern char D_001669D0[];
-extern char D_001669E0[];
-extern char D_001669F0[];
-extern char D_00166A00[];
+#include "btl_pad.h"
+#include "btl_camera.h"
+
+#define PRINT ((s32 (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
+#define VPRINT njPrint
+
+/* The first page of the debug menu. */
+NUMBER_STRINGS(STRINGS_50("a") STRINGS_10("b") STRINGS_10("c") STRINGS_10("d") STRINGS_5("e"))
+
+void DbgBtlEnvMenu(void) {
+    switch (btlFlags & 0xFFF0) {
+    case DBG_CAMERA:
+        DbgBtlCameraPage();
+        return;
+    case DBG_ENV_LIGHT:
+        DbgBtlEnvLightPage();
+        return;
+    case DBG_FIELD:
+        DbgBtlFieldPage();
+        return;
+    case DBG_FOG:
+        DebugEnvPage();
+        return;
+    case DBG_TRACE_COLOR:
+        DbgBtlTraceColorPage();
+        return;
+    case DBG_ENCOUNT:
+        DebugEncountPage();
+        return;
+    }
+    DBG_MOVE_CURSOR(6)
+    if (btlPads[1].pressed & PAD_A) {
+        switch (btlDebugCursor) {
+        case 0:
+            DBG_OPEN_PAGE(DBG_CAMERA);
+            break;
+        case 1:
+            DBG_OPEN_PAGE(DBG_ENV_LIGHT);
+            break;
+        case 2:
+            DBG_OPEN_PAGE(DBG_FIELD);
+            break;
+        case 3:
+            DBG_OPEN_PAGE(DBG_FOG);
+            break;
+        case 4:
+            DBG_OPEN_PAGE(DBG_TRACE_COLOR);
+            break;
+        case 5:
+            DBG_OPEN_PAGE(DBG_ENCOUNT);
+            break;
+        }
+    }
+    njPrint(AT(1, 7), STR_00166930);
+    DbgBtlPrintCursor(1, btlDebugCursor + 9);
+    njPrint(AT(3, 9), STR_00166940);
+    njPrint(AT(3, 10), STR_00166950);
+    njPrint(AT(3, 11), STR_00166960);
+    njPrint(AT(3, 12), STR_00166970);
+    njPrint(AT(3, 13), STR_00166978);
+    njPrint(AT(3, 14), STR_00166980);
+}
+
+/* The ENV page of the battle's debug menu: fog and light, and its ENCOUNT page. */
+
 /*
  * The strings from STR_00166A10 on are this file's literals: gcse orders the
  * addresses it moves by the names of the literals, which are numbered through
  * the whole file, and DebugEncountPage needs two to five of them before its own.
  */
-extern f32 BtlCamFovScale(void);
-extern void DbgBtlPrintCursor(s32, s32);
 
 void DebugEnvPage(void) {
     f32 step;
-    if (btlPads[1].pressed & 0x10) {
-        if ((--btlDebugCursor) < 0) {
-            btlDebugCursor = 9;
-        }
-    } else
-        if (btlPads[1].pressed & 0x20) {
-        if ((++btlDebugCursor) >= 10) {
-            btlDebugCursor = 0;
-        }
-    } else
-        if (btlPads[1].pressed & 0xC0) {
+    DBG_MOVE_CURSOR(10) else
+        if (btlPads[1].pressed & (PAD_LEFT | PAD_RIGHT)) {
         step = 1.0f;
-        if (btlPads[1].held & 4) {
+        if (btlPads[1].held & PAD_A) {
             step = 10.0f;
             if (((u32) (btlDebugCursor - 3)) >= 3) {
                 step = 16.0f;
             }
         }
-        if (btlPads[1].pressed & 0x40) {
+        if (btlPads[1].pressed & PAD_LEFT) {
             step = -step;
         }
         switch (btlDebugCursor) {
@@ -87,38 +131,34 @@ void DebugEnvPage(void) {
             btlFogPending = 1;
         }
     }
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x10007, D_001669A8);
+    njPrint(AT(1, 7), STR_001669A8);
     if (btlDebugCursor < 6) {
         DbgBtlPrintCursor(1, btlDebugCursor + 9);
     } else {
-        DbgBtlPrintCursor(0x15, btlDebugCursor + 4);
+        DbgBtlPrintCursor(21, btlDebugCursor + 4);
     }
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x30009, D_001669B0);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000A, D_001669C0);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000B, D_001669D0);
-    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC0009, btlFogRgb.r, 2);
-    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC000A, btlFogRgb.g, 2);
-    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0xC000B, btlFogRgb.b, 2);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000C, D_001669E0, btlFogNear);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000D, D_001669F0, btlFogFar);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x3000E, D_00166A00, envStageParam.flare);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x170009, STR_00166A10);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000A, STR_00166A18);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000B, STR_00166A20);
-    ((s32 (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000C, STR_00166A28);
-    ((void (*)(s32, const char *, ...)) *(s32 *)njPrintSlot)(0x17000D, STR_00166A30);
-    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000A, envStageParam.shadowAlpha >> 24, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000B, envStageParam.shadowRed >> 16, 2);
-    ((s32 (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000C, envStageParam.shadowGreen >> 8, 2);
-    ((void (*)(s32, s32, s32)) *(s32 *)njPrintHSlot)(0x20000D, envStageParam.shadowBlue, 2);
+    njPrint(AT(3, 9), STR_001669B0);
+    njPrint(AT(3, 10), STR_001669C0);
+    njPrint(AT(3, 11), STR_001669D0);
+    njPrintH(AT(12, 9), btlFogRgb.r, 2);
+    njPrintH(AT(12, 10), btlFogRgb.g, 2);
+    njPrintH(AT(12, 11), btlFogRgb.b, 2);
+    njPrint(AT(3, 12), STR_001669E0, btlFogNear);
+    njPrint(AT(3, 13), STR_001669F0, btlFogFar);
+    njPrint(AT(3, 14), STR_00166A00, envStageParam.flare);
+    njPrint(AT(23, 9), STR_00166A10);
+    njPrint(AT(23, 10), STR_00166A18);
+    njPrint(AT(23, 11), STR_00166A20);
+    njPrint(AT(23, 12), STR_00166A28);
+    njPrint(AT(23, 13), STR_00166A30);
+    njPrintH(AT(32, 10), envStageParam.shadowAlpha >> 24, 2);
+    njPrintH(AT(32, 11), envStageParam.shadowRed >> 16, 2);
+    njPrintH(AT(32, 12), envStageParam.shadowGreen >> 8, 2);
+    njPrintH(AT(32, 13), envStageParam.shadowBlue, 2);
 }
 
 extern char *D_001657F8[];
 extern char *D_00165820[];
-extern void DbgBtlPrintCursor(s32, s32);
-
-#define PRINT ((s32 (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
-#define VPRINT ((void (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
 
 /*
  * Edits the enemies, the party, who has the jump and the stage of the next
@@ -128,15 +168,15 @@ s32 DebugEncountPage(void) {
     u8 *value;
     s32 i;
     value = btlDebugCursor < 8 ? &btlStageSetup.enemies[btlDebugCursor] : &btlStageSetup.party[btlDebugCursor - 8];
-    if (btlDebugPadPressed & 0x10) {
+    if (btlDebugPadPressed & PAD_UP) {
         if (--btlDebugCursor < 0) {
             btlDebugCursor = 15;
         }
-    } else if (btlDebugPadPressed & 0x20) {
+    } else if (btlDebugPadPressed & PAD_DOWN) {
         if (++btlDebugCursor >= 16) {
             btlDebugCursor = 0;
         }
-    } else if (btlDebugPadPressed & 0x40) {
+    } else if (btlDebugPadPressed & PAD_LEFT) {
         if (btlDebugCursor < 8) {
             do {
                 if (*value == 0) {
@@ -174,7 +214,7 @@ s32 DebugEncountPage(void) {
         } else {
             btlEnemyAltSet ^= 1;
         }
-    } else if (btlDebugPadPressed & 0x80) {
+    } else if (btlDebugPadPressed & PAD_RIGHT) {
         if (btlDebugCursor < 8) {
             do {
                 if (*value == 0xC2) {
@@ -213,8 +253,8 @@ s32 DebugEncountPage(void) {
             btlEnemyAltSet ^= 1;
         }
     }
-    PRINT(0x10007, STR_00166A68);
-    VPRINT(0x30009, STR_00166A78);
+    njPrint(AT(1, 7), STR_00166A68);
+    njPrint(AT(3, 9), STR_00166A78);
     if (btlDebugCursor < 8) {
         DbgBtlPrintCursor(1, btlDebugCursor + 10);
     } else if (btlDebugCursor < 12) {
@@ -226,25 +266,26 @@ s32 DebugEncountPage(void) {
     }
     value = btlStageSetup.enemies;
     for (i = 0; i < 8; i++) {
-        VPRINT((i + 10) | 0x30000, STR_00166A90, i, D_00165820[*value++]);
+        njPrint(AT(3, i + 10), STR_00166A90, i, D_00165820[*value++]);
     }
     value = btlStageSetup.party;
     for (i = 0; i < 4; i++) {
-        VPRINT((i + 10) | 0xF0000, STR_00166A90, i, D_001657F8[*value++]);
+        njPrint(AT(15, i + 10), STR_00166A90, i, D_001657F8[*value++]);
     }
-    PRINT(0xF000F, STR_00166A98);
+    njPrint(AT(15, 15), STR_00166A98);
     switch (btlStageSetup.advantage) {
         case 0:
-            PRINT(0x100010, STR_00166AA8);
+            njPrint(AT(16, 16), STR_00166AA8);
             break;
         case 1:
-            PRINT(0x100010, STR_00166AB8);
+            njPrint(AT(16, 16), STR_00166AB8);
             break;
         case 2:
-            PRINT(0x100010, STR_00166AC8);
+            njPrint(AT(16, 16), STR_00166AC8);
             break;
     }
-    PRINT(0xF0011, STR_00166AD0, btlStageSetup.stage);
-    PRINT(0xF0012, STR_00166AE0, btlStageSetup.view);
-    VPRINT(0xF0013, STR_00166AE8, btlEnemyAltSet);
+    njPrint(AT(15, 17), STR_00166AD0, btlStageSetup.stage);
+    njPrint(AT(15, 18), STR_00166AE0, btlStageSetup.view);
+    njPrint(AT(15, 19), STR_00166AE8, btlEnemyAltSet);
 }
+

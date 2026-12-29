@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ninja.h"
 #include "slots.h"
+#include "btl_unit.h"
 
 #define Fade(value, alpha) (((value) & 0xFFFFFF) | ((s32)((s32)((value) >> 24) * (alpha)) << 24))
 
@@ -66,7 +67,6 @@ extern void BtlUnitInfoDraw();
 extern void BtlCaptionDraw();
 extern void MessageDraw();
 extern void MenuTacticsDraw();
-extern s32 btlFrameCount;
 extern void BtlSortListAlloc(Shape *, s32);
 extern Colour BtlMenuHueColor(f32);
 extern void BtlDrawPolygon2D(Shape *, f32, s32, s32);

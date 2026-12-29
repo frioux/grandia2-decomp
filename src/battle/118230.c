@@ -1,4 +1,6 @@
 #include "common.h"
+#include "btl_actor.h"
+#include "btl_files.h"
 
 typedef struct {
     u8 pad0[0x20];
@@ -10,10 +12,8 @@ typedef struct {
 
 extern s32 btlUnitSpheresValid[];
 extern void *btlUnitSpheres[];
-extern Unit00118230 btlUnits[];
 extern s32 modelNodeHook;
 extern void ModelTreeCountNodes(s32, s32 *);
-extern void *BattleAlloc(s32);
 
 void UnitPartsInit(void) {
     s32 i;

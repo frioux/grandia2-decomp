@@ -119,12 +119,12 @@ void UnitPartsUpdate(Unit001182E8 *unit) {
         *p = 0.0f;
     } else {
         ((void (*)(s32, f32)) *(s32 *)njSetCnkMotionSlot)(unit->motion, unit->frame);
-        ((s32 (*)(void)) *(s32 *)njPushMatrixExSlot)();
-        ((void (*)(s32)) *(s32 *)njUnitMatrixSlot)(0);
-        ((void (*)(s32, f32, f32, f32)) *(s32 *)njTranslateSlot)(0, unit->x, unit->y, unit->z);
-        ((void (*)(s32, s32, s32, s32)) *(s32 *)njRotateXYZSlot)(0, unit->rx, unit->ry, unit->rz);
-        ((void (*)(s32, f32, f32, f32)) *(s32 *)njScaleSlot)(0, unit->sx, unit->sy, unit->sz);
-        ((void (*)(void)) *(s32 *)njCnkNextMotionNodeSlot)();
+        njPushMatrixEx();
+        njUnitMatrix(0);
+        njTranslate(0, unit->x, unit->y, unit->z);
+        njRotateXYZ(0, unit->rx, unit->ry, unit->rz);
+        njScale(0, unit->sx, unit->sy, unit->sz);
+        njCnkNextMotionNode();
         trail = (f32 *)btlUnitSpheres[unit->id];
         end = trail;
         *trail++ = unit->x;
@@ -135,7 +135,7 @@ void UnitPartsUpdate(Unit001182E8 *unit) {
         *trail = 0.0f;
         end = ModelTreeCalcSpheres(unit->root->child, end);
         end[3] = -1.0f;
-        ((void (*)(void)) *(s32 *)njPopMatrixExSlot)();
+        njPopMatrixEx();
     }
     btlUnitSpheresValid[unit->id] = 1;
 }
@@ -253,7 +253,7 @@ void DrawModelTree(Node00118848 *node) {
     (*(void (**)(void))njPushMatrixExSlot)();
     (*(void (**)(s32, Node00118848 *, s32))njCnkMotionTransformXYZSlot)(0, node, 0);
     if (node->model != NULL && !(node->flags & 8)) {
-        (*(void (**)(void *))njCnkEasyDrawModelSlot)(node->model);
+        njCnkEasyDrawModel(node->model);
     }
     if (node->child != NULL) {
         DrawModelTree(node->child);
@@ -282,7 +282,7 @@ void DrawModelTreeMulti(Node00118848 *node) {
     (*(void (**)(void))njPushMatrixExSlot)();
     (*(void (**)(s32, Node00118848 *, s32))njCnkMotionTransformXYZSlot)(0, node, 0);
     if (node->model != NULL && !(node->flags & 8)) {
-        (*(void (**)(void *))njCnkEasyMultiDrawModelSlot)(node->model);
+        njCnkEasyMultiDrawModel(node->model);
     }
     if (node->child != NULL) {
         DrawModelTreeMulti(node->child);

@@ -61,7 +61,7 @@ void PtclBtlDustDraw(void) {
         sprite.p = ptclBtlDustPool[i].at;
         ((void (*)(Sprite0012CA30 *, s32, s32))*(s32 *)njDrawSprite3DSlot)(&sprite, ptclBtlDustPool[i].frame, 0x30);
     }
-    ((s32 (*)(void *))*(s32 *)njSetTextureSlot)(btlFlareTexList);
+    njSetTexture(btlFlareTexList);
     ((void (*)(s32))*(s32 *)njSetTextureNumSlot)(0);
     ((void (*)(s32))*(s32 *)njDrawTexture3DExStartSlot)(1);
     quad[0].u = quad[0].v = quad[1].u = quad[2].v = 0.0f;

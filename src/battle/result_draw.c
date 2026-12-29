@@ -5,8 +5,12 @@
 #include "btl_options.h"
 #include "slots.h"
 #include "btl_list.h"
+#include "btl_hit.h"
+#include "btl_pad.h"
+#include "btl_unit.h"
+#include "btl_sound.h"
+#include "btl_draw.h"
 
-extern Actor btlUnits[];
 
 #define ADD_CLAMP(total, amount, max) \
     total += amount; \
@@ -19,7 +23,7 @@ extern Actor btlUnits[];
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
 #define Flush (*(s32(**)(void))njQuadTextureEndSlot)
 #define SCALE 0.641025603f
-#define SetQuad(n, color) ((void (*)(s32, u32)) * (s32 *)njSetQuadTextureSlot)(n, color)
+#define SetQuad(n, color) njSetQuadTexture(n, color)
 
 typedef struct {
     s32 experience;
@@ -56,17 +60,11 @@ typedef struct {
 extern Level *gLevelTables;
 extern void *btlVictoryPropTexList;
 extern u8 btlResultPortraitTexList[];
-extern s32 SePlay(s32, s32);
-extern s32 btlPadPressed;
-extern s32 btlFrameCount;
-extern s32 btlAbortStatus;
 extern char D_0016ABA0[];
 extern char D_0016ABC8[];
 extern char D_0016ABF0[];
 extern void BtlHudSetVisible(s32);
 extern void BtlFadeStart(s32, s32, u32, s32);
-extern void SoundSetVolume(s32, s32, s32);
-extern void MusicPlayStream(s32);
 extern void MessageShow(char *, s32, s32);
 extern void MessageClose(void);
 extern u8 btlFxTexList[];
@@ -87,7 +85,6 @@ extern const Glyph btlItemIconGlyph[];
 extern void WindowDraw(Panel *);
 extern void BtlDrawNumber(s32, s32, Rect *, const Uv *, f32);
 extern s32 UtilSplitDigits(s32, s32 *);
-extern void BtlSpriteDraw(Scale *, const Glyph *, f32, f32, f32);
 
 extern void ResultListsDraw(void);
 extern void ResultClearPending(void);
@@ -193,19 +190,19 @@ void BtlResultUpdate(void) {
                     win->boxes[2].x = win->titleX = t * 2048.0f + 48.0f;
                 }
             } else {
-                ADD_CLAMP(btlOptions.money, BtlResultCountStep(&win->money, btlReward.money), 9999999);
-                ADD_CLAMP(btlOptions.skill, BtlResultCountStep(&win->skill, btlReward.skill), 99999);
-                ADD_CLAMP(btlOptions.magic, BtlResultCountStep(&win->magic, btlReward.magic), 99999);
+                ADD_CLAMP(btlOptions.gold, BtlResultCountStep(&win->money, btlReward.money), 9999999);
+                ADD_CLAMP(btlOptions.skillPoints, BtlResultCountStep(&win->skill, btlReward.skill), 99999);
+                ADD_CLAMP(btlOptions.magicPoints, BtlResultCountStep(&win->magic, btlReward.magic), 99999);
                 BtlResultExpStep(BtlResultCountStep(&win->experience, btlReward.experience));
                 if (!(btlFrameCount & 3) && (win->money > 0 || win->skill > 0 || win->magic > 0 || win->experience > 0)) {
                     SePlay(0xC, 0);
                 }
                 if (btlPadPressed & 4) {
-                    ADD_CLAMP(btlOptions.money, win->money, 9999999);
+                    ADD_CLAMP(btlOptions.gold, win->money, 9999999);
                     win->money = 0;
-                    ADD_CLAMP(btlOptions.skill, win->skill, 99999);
+                    ADD_CLAMP(btlOptions.skillPoints, win->skill, 99999);
                     win->skill = 0;
-                    ADD_CLAMP(btlOptions.magic, win->magic, 99999);
+                    ADD_CLAMP(btlOptions.magicPoints, win->magic, 99999);
                     win->magic = 0;
                     BtlResultExpStep(win->experience);
                     win->experience = 0;
@@ -522,13 +519,13 @@ void BtlResultDraw(void) {
     }
     small.x0 = 276.0f;
     small.y0 = w->rowY;
-    BtlDrawNumber(btlOptions.skill, -5, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlOptions.skillPoints, -5, &small, btlResultDigitUv, SCALE);
     small.x0 = 276.0f;
     small.y0 = w->rowY + 28.0f;
-    BtlDrawNumber(btlOptions.magic, -5, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlOptions.magicPoints, -5, &small, btlResultDigitUv, SCALE);
     small.x0 = 548.0f;
     small.y0 = w->rowY;
-    BtlDrawNumber(btlOptions.money, -7, &small, btlResultDigitUv, SCALE);
+    BtlDrawNumber(btlOptions.gold, -7, &small, btlResultDigitUv, SCALE);
 
     njSetTexture(btlResultPortraitTexList);
     scale.unkC = 0;

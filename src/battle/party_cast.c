@@ -5,6 +5,9 @@
 #include "btl_motion.h"
 #include "battle.h"
 #include "slots.h"
+#include "btl_sound.h"
+#include "btl_env.h"
+#include "btl_unit.h"
 
 typedef struct {
     s32 actor;
@@ -141,23 +144,16 @@ typedef struct {
 extern ActorLines *btlMoveVoices;
 extern Move *gPartyMoves;
 extern void *btlReadBuffer;
-extern void VoicePlayStream(s32 sound);
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern u8 *PackEntry(s32 *pack, s32 i);
 extern void *PackEntryCopy(s32 *pack, s32 i);
 extern void *BtlChunkUnpackAlloc(u8 **stream);
 extern void BattleFree(void *block);
-extern s32 btlEnemiesLeft;
-extern void BtlUnitSetState(Actor *, s32);
 extern void FxCastAuraStart(Caster *);
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern f32 btlUnitSpCostRate[];
 extern f32 btlUnitRecoveryBonus[];
-extern void BtlLightFadeStart(PartyObject *object, s32 b, s32 c, f32 d);
-extern void BtlSchedActStart(PartyObject *object);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
-extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
-extern void BtlSchedActFinish(s32 actor);
 extern void BtlEnemyStateNone(void);
 extern void BtlEnemyStateWait(void);
 extern void BtlEnemyStateHitRecover(void);

@@ -4,46 +4,12 @@
 #include "ninja.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_env.h"
+#include "btl_draw.h"
 
-#undef func_0025E0B8Fn
-#define func_0025E0B8Fn ((void (*)(s32)) * (s32 *)func_0025E0B8Slot)
-#undef njCnkSetEasyLightFn
-#define njCnkSetEasyLightFn ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightSlot)
-#undef njCnkSetEasyLightColorFn
-#define njCnkSetEasyLightColorFn ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetEasyLightColorSlot)
-#undef njCnkSetEasyLightIntensityFn
-#define njCnkSetEasyLightIntensityFn ((void (*)(f32, f32)) * (s32 *)njCnkSetEasyLightIntensitySlot)
-#undef njCnkSetGaMultiAmbientFn
-#define njCnkSetGaMultiAmbientFn ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetGaMultiAmbientSlot)
-#undef njCnkSetGaMultiExtraColorSwitchFn
-#define njCnkSetGaMultiExtraColorSwitchFn ((void (*)(s32)) * (s32 *)njCnkSetGaMultiExtraColorSwitchSlot)
-#undef njCnkSetGaMultiLightAlphaFn
-#define njCnkSetGaMultiLightAlphaFn ((void (*)(s32, f32)) * (s32 *)njCnkSetGaMultiLightAlphaSlot)
-#undef njCnkSetGaMultiLightColorFn
-#define njCnkSetGaMultiLightColorFn ((void (*)(s32, f32, f32, f32)) * (s32 *)njCnkSetGaMultiLightColorSlot)
-#undef njCnkSetGaMultiLightMatricesFn
-#define njCnkSetGaMultiLightMatricesFn ((void (*)(void)) * (s32 *)njCnkSetGaMultiLightMatricesSlot)
-#undef njCnkSetGaMultiLightNumFn
-#define njCnkSetGaMultiLightNumFn ((void (*)(s32)) * (s32 *)njCnkSetGaMultiLightNumSlot)
-#undef njCnkSetGaMultiLightSpecularFn
-#define njCnkSetGaMultiLightSpecularFn ((void (*)(s32, s32)) * (s32 *)njCnkSetGaMultiLightSpecularSlot)
 #undef njCnkSetGaMultiLightSpecularIntensityFn
 #define njCnkSetGaMultiLightSpecularIntensityFn                                                                        \
-    ((void (*)(s32, f32)) * (s32 *)njCnkSetGaMultiLightSpecularIntensitySlot)
-#undef njColorBlendingModeFn
-#define njColorBlendingModeFn ((void (*)(s32, s32)) * (s32 *)njColorBlendingModeSlot)
-#undef njPopMatrixExFn
-#define njPopMatrixExFn ((void (*)(void)) * (s32 *)njPopMatrixExSlot)
-#undef njQuadTextureEndFn
-#define njQuadTextureEndFn ((void (*)(void)) * (s32 *)njQuadTextureEndSlot)
-#undef njQuadTextureStartFn
-#define njQuadTextureStartFn ((void (*)(s32)) * (s32 *)njQuadTextureStartSlot)
-#undef njSetQuadTextureFn
-#define njSetQuadTextureFn ((void (*)(s32, u32)) * (s32 *)njSetQuadTextureSlot)
-#undef njSetTextureFn
-#define njSetTextureFn ((s32 (*)(void *)) * (s32 *)njSetTextureSlot)
-#undef njSinFn
-#define njSinFn ((f32 (*)(s32)) * (s32 *)njSinSlot)
+    njCnkSetGaMultiLightSpecularIntensity
 #define DrawModel ((void (*)(NJS_OBJECT *)) * (s32 *)njCnkEasyDrawObjectSlot)
 #define SetBank ((void (*)(s32)) * (s32 *)njTextureFilterModeSlot)
 
@@ -105,7 +71,6 @@ typedef struct {
 extern void *D_001703A4;
 extern void *btlTargetAllyTextures;
 extern void *btlTargetEnemyTextures;
-extern Actor btlUnits[];
 extern NJS_OBJECT *btlTargetAllyModel;
 extern NJS_OBJECT *btlTargetEnemyModel;
 extern NJS_OBJECT *D_001703B8;
@@ -115,12 +80,10 @@ extern u8 D_001689A0[];
 extern const Glyph btlWheelLabelGlyph[];
 extern u8 btlCameraView[];
 extern f32 BtlUnitTop(s32);
-extern void DrawViewSet(s32);
 extern void TargetCircleDraw(void);
 extern void TargetLaneDraw(void);
 extern void BtlSetScreen(View *);
 extern void BtlDrawSprite2D(Sprite *, s32, s32, f32);
-extern void BtlSpriteDraw(Scale *, const Glyph *, f32, f32, f32);
 
 void CommandWheelDraw(void) {
     View view;
@@ -143,20 +106,20 @@ void CommandWheelDraw(void) {
         return;
     }
     if (btlTargetMenu->state == 0x45) {
-        njSetTextureFn(btlTargetAllyTextures);
-        njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
-        njCnkSetEasyLightIntensityFn(0.0f, 1.0f);
-        njCnkSetEasyLightFn(1.0f, 0.0f, 0.0f);
+        njSetTexture(btlTargetAllyTextures);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightIntensity(0.0f, 1.0f);
+        njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
         D_001703B8->pos.y = 0.0f;
         D_001703B8->pos.x = btlTargetMenu->spots[btlTargetMenu->spot].x;
         D_001703B8->pos.z = btlTargetMenu->spots[btlTargetMenu->spot].z;
         D_001703B8->ang[1] = btlTargetMenu->time * 0x555;
-        D_001703B8->scl.y = njSinFn(D_001703B8->ang[1]) * 0.1f + 1.0f;
-        D_001703B8->scl.x = D_001703B8->scl.z = -njSinFn(D_001703B8->ang[1]) * 0.05f + 1.0f;
+        D_001703B8->scl.y = njSin(D_001703B8->ang[1]) * 0.1f + 1.0f;
+        D_001703B8->scl.x = D_001703B8->scl.z = -njSin(D_001703B8->ang[1]) * 0.05f + 1.0f;
         DrawModel(D_001703B8);
         D_001703B8->ang[1] = 0;
         D_001703B8->scl.x = D_001703B8->scl.y = D_001703B8->scl.z = 1.0f;
-        njCnkSetEasyLightIntensityFn(0.0f, 0.0f);
+        njCnkSetEasyLightIntensity(0.0f, 0.0f);
         for (i = 0; i < 5; i++) {
             if (i != btlTargetMenu->spot) {
                 D_001703B8->pos.x = btlTargetMenu->spots[i].x;
@@ -168,15 +131,15 @@ void CommandWheelDraw(void) {
     } else if ((btlTargetMenu->state & 0x40) && btlTargetMenu->targetCount < 13) {
         unit = &btlUnits[btlTargetMenu->actor->target];
         if (unit->index < 4) {
-            njSetTextureFn(btlTargetAllyTextures);
+            njSetTexture(btlTargetAllyTextures);
             model = btlTargetAllyModel;
         } else {
-            njSetTextureFn(btlTargetEnemyTextures);
+            njSetTexture(btlTargetEnemyTextures);
             model = btlTargetEnemyModel;
         }
-        njCnkSetEasyLightColorFn(1.0f, 1.0f, 1.0f);
-        njCnkSetEasyLightIntensityFn(0.0f, 1.0f);
-        njCnkSetEasyLightFn(1.0f, 0.0f, 0.0f);
+        njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
+        njCnkSetEasyLightIntensity(0.0f, 1.0f);
+        njCnkSetEasyLight(1.0f, 0.0f, 0.0f);
         model->pos.x = unit->position.x + unit->shake.x;
         model->pos.y = BtlUnitTop(unit->index);
         model->pos.z = unit->position.z + unit->shake.z;
@@ -296,20 +259,20 @@ void CommandWheelDraw(void) {
             }
         }
     }
-    njCnkSetGaMultiAmbientFn(0.2f, 0.2f, 0.2f);
-    njCnkSetGaMultiLightNumFn(1);
+    njCnkSetGaMultiAmbient(0.2f, 0.2f, 0.2f);
+    njCnkSetGaMultiLightNum(1);
     vector.x = 0.0f;
     vector.y = -0.3f;
     vector.z = 0.8f;
     ((void (*)(Vec *)) * (s32 *)njUnitVectorSlot)(&vector);
     ((void (*)(f32, f32, f32)) * (s32 *)njCnkSetGaMultiLightVectorSlot)(vector.x, vector.y, vector.z);
-    njCnkSetGaMultiLightColorFn(1, 1.0f, 1.0f, 1.0f);
-    njCnkSetGaMultiLightSpecularFn(1, 0);
+    njCnkSetGaMultiLightColor(1, 1.0f, 1.0f, 1.0f);
+    njCnkSetGaMultiLightSpecular(1, 0);
     njCnkSetGaMultiLightSpecularIntensityFn(1, 1.0f);
-    njCnkSetGaMultiLightAlphaFn(1, 1.0f);
-    njCnkSetGaMultiExtraColorSwitchFn(0);
-    func_0025E0B8Fn(0);
-    njCnkSetGaMultiLightMatricesFn();
+    njCnkSetGaMultiLightAlpha(1, 1.0f);
+    njCnkSetGaMultiExtraColorSwitch(0);
+    func_0025E0B8(0);
+    njCnkSetGaMultiLightMatrices();
     ((void (*)(void *)) * (s32 *)njCnkGaMultiDrawObjectSlot)(D_001703A4);
     SetBank(0);
     full.distance = 500.0f;
@@ -318,24 +281,24 @@ void CommandWheelDraw(void) {
     full.x = 320.0f;
     full.y = 240.0f;
     BtlSetScreen(&full);
-    njPopMatrixExFn();
+    njPopMatrixEx();
     ((void (*)(u8 *)) * (s32 *)njSetCameraSlot)(btlCameraView);
     if (btlTargetMenu->time >= 16) {
         f32 x;
         f32 y;
 
-        njQuadTextureStartFn(1);
-        njSetTextureFn(btlFxTexList);
-        njSetQuadTextureFn(3, 0xFFFFFFFF);
+        njQuadTextureStart(1);
+        njSetTexture(btlFxTexList);
+        njSetQuadTexture(3, 0xFFFFFFFF);
         scale.sy = 1.0f;
         scale.sx = 1.0f;
         scale.unk8 = 0;
         scale.unkC = 0;
         BtlSpriteDraw(&scale, &btlWheelLabelGlyph[btlTargetMenu->choice], btlTargetMenu->x + 64.0f,
             btlTargetMenu->y + 56.0f, 0.625f);
-        njQuadTextureEndFn();
-        njColorBlendingModeFn(0, 8);
-        njColorBlendingModeFn(1, 10);
+        njQuadTextureEnd();
+        njColorBlendingMode(0, 8);
+        njColorBlendingMode(1, 10);
         quad[0].x = btlTargetMenu->cursor.x + 20.0f;
         quad[0].y = btlTargetMenu->cursor.y + 20.0f;
         x = btlTargetMenu->x + 64.0f;
@@ -348,8 +311,8 @@ void CommandWheelDraw(void) {
         quad[2].y = quad[1].y = y;
         quad[0].color = 0xFFA0A0C0;
         quad[1].color = quad[2].color = 0xFF000070;
-        ((void (*)(Vertex *, s32, s32)) * (s32 *)njDrawPolygonSlot)(quad, 3, 1);
-        njColorBlendingModeFn(0, 8);
-        njColorBlendingModeFn(1, 6);
+        njDrawPolygon(quad, 3, 1);
+        njColorBlendingMode(0, 8);
+        njColorBlendingMode(1, 6);
     }
 }

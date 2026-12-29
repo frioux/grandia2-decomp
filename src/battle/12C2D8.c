@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_files.h"
 
 typedef struct {
     f32 scale;                  /* +0x0 */
@@ -38,11 +39,8 @@ typedef struct {
 extern void *ptclBtlDustGroups[];
 extern Spark0012C2D8 *PtclBtlDustAlloc(void);
 extern s32 PtclBtlDustGroupFindFree(void);
-extern void *BattleAlloc(s32);
 
-#define SIN ((f32 (*)(s32))*(s32 *)njSinSlot)
-#define COS ((f32 (*)(s32))*(s32 *)njCosSlot)
-#define RandF() ((f32) ((s32 (*)(void))*(s32 *)syRandSlot)() * 0.000030517578125f)
+#define RandF() ((f32) syRand() * 0.000030517578125f)
 
 /* Throws up dust at a place: one puff (1 or 2), a burst of eight (0x80), or two trails behind the source (0x81). */
 void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
@@ -107,8 +105,8 @@ void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
                 spark->scale = 1.0f;
                 spark->life = 40.0f;
                 spark->pos = burst->pos;
-                burst->vx[i] = SIN((s32) (RandF() * 65536.0f)) * 128.0f;
-                burst->vz[i] = COS((s32) (RandF() * 65536.0f)) * 128.0f;
+                burst->vx[i] = njSin((s32) (RandF() * 65536.0f)) * 128.0f;
+                burst->vz[i] = njCos((s32) (RandF() * 65536.0f)) * 128.0f;
             }
         }
         break;
@@ -123,13 +121,13 @@ void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
             ptclBtlDustGroups[slot] = fork = BattleAlloc(sizeof(Fork0012C2D8));
             fork->kind = type;
             fork->age = 0;
-            fork->pos.x = x + SIN(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
+            fork->pos.x = x + njSin(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
             fork->pos.y = 40.0f;
-            fork->pos.z = z + COS(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
-            fork->vx[0] = SIN(source->yaw - 0x6000) * 128.0f;
-            fork->vz[0] = COS(source->yaw - 0x6000) * 128.0f;
-            fork->vx[1] = SIN(source->yaw + 0x6000) * 128.0f;
-            fork->vz[1] = COS(source->yaw + 0x6000) * 128.0f;
+            fork->pos.z = z + njCos(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
+            fork->vx[0] = njSin(source->yaw - 0x6000) * 128.0f;
+            fork->vz[0] = njCos(source->yaw - 0x6000) * 128.0f;
+            fork->vx[1] = njSin(source->yaw + 0x6000) * 128.0f;
+            fork->vz[1] = njCos(source->yaw + 0x6000) * 128.0f;
             for (i = 0; i < 4; i++) {
                 Spark0012C2D8 *spark = fork->sparks[i] = PtclBtlDustAlloc();
 

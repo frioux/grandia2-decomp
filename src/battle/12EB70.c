@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_unit.h"
 
 typedef struct {
     s32 state;
@@ -12,7 +13,6 @@ typedef struct {
 } Unk12EB70;
 
 extern Unk16E9D8 fxCastAuras[];
-extern s32 btlPhase;
 extern void FxCastRingUpdate(Unk12EB70 *);
 extern void FxCastMotesUpdate(Unk12EB70 *);
 extern void FxStatusIconsUpdate(Unk12EB70 *);

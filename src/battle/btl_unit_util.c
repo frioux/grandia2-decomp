@@ -3,6 +3,7 @@
 #include "common.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_unit.h"
 
 #define NORMALIZE (*(void (**)(ActorVec *)) njUnitVectorSlot)
 #define LINE_DISTANCE ((f32 (*)(ActorVec *, Line0010CD10 *, s32))*(s32 *)njDistanceP2LSlot)
@@ -69,11 +70,7 @@ typedef struct {
     u8 pad4C[4];
 } Item0010CD10;
 
-extern Map165650 btlMotionEvents;
-extern s32 btlPhase;
 extern u8 *btlChrParams;
-extern Actor btlUnits[];
-extern u32 btlUnitMask;
 extern void TimedPointPush(f32, f32, f32);
 extern void BtlHudMissMarkerSet(Actor *, s32);
 extern Spot0010C988 btlOpenSpotCandidates[25];

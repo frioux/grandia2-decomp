@@ -5,15 +5,14 @@
 #include "btl_options.h"
 #include "slots.h"
 #include "btl_list.h"
+#include "btl_unit.h"
 
-extern Actor btlUnits[];
 
 typedef struct {
     s32 experience;
     u8 unk4[0x14];
 } Level;
 
-extern s32 btlPhase;
 extern Level *gLevelTables;
 extern void IpPanelSetMode(s32, s32, s32);
 extern u8 D_0016AB40[5][0x12];
@@ -33,16 +32,16 @@ void ResultOpen(s32 arg) {
     s32 i;
     btlPhase = 2;
     IpPanelSetMode(4, 0x12, 1);
-    if (btlOptions.counts[0x51] > 0) {
+    if (btlOptions.itemCount[0x51] > 0) {
         btlReward.money *= 2;
     }
-    if (btlOptions.counts[0x52] > 0) {
+    if (btlOptions.itemCount[0x52] > 0) {
         btlReward.experience *= 2;
     }
-    if (btlOptions.counts[0x53] > 0) {
+    if (btlOptions.itemCount[0x53] > 0) {
         btlReward.skill *= 2;
     }
-    if (btlOptions.counts[0x54] > 0) {
+    if (btlOptions.itemCount[0x54] > 0) {
         btlReward.magic *= 2;
     }
     btlResult = BattleAlloc(0x178);
@@ -140,10 +139,10 @@ void BtlResultExit(void) {
 
     if (p != 0) {
         if (btlVictoryPropTexList != 0) {
-            (*(s32 (**)(void *))njReleaseTextureSlot)(btlVictoryPropTexList);
+            njReleaseTexture(btlVictoryPropTexList);
         }
-        (*(s32 (**)(void *))njReleaseTextureSlot)(btlResultPortraitTexList);
-        (*(s32 (**)(void *))njReleaseTextureSlot)(&p->texture);
+        njReleaseTexture(btlResultPortraitTexList);
+        njReleaseTexture(&p->texture);
         BattleFree(p);
         btlResult = 0;
     }

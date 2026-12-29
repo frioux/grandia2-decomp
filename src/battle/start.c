@@ -6,6 +6,7 @@
 #include "btl_unit.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_sound.h"
 
 typedef struct {
     f32 *points;
@@ -21,7 +22,6 @@ extern u8 D_0016AB08[];
 extern u8 D_0016AB1C[];
 extern s32 btlStartTimer;
 extern void MessageShow(u8 *, s32, s32);
-extern void MusicPlayStream(s32);
 extern void IpPanelSetMode(s32, s32, s32);
 extern void TutorialStart(void);
 extern void BtlFadeStart(s32, s32, s32, s32);

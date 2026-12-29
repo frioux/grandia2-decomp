@@ -5,6 +5,8 @@
 #include "btl_handoff.h"
 #include "slots.h"
 #include "btl_env.h"
+#include "btl_unit.h"
+#include "btl_files.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
 
@@ -106,19 +108,13 @@ extern s32 btlUnitDropBonus[];
 extern s32 btlUnitHeavyHitBonus[];
 extern s32 btlUnitSchool4StunBonus[];
 extern u8 *gItems;
-extern s32 btlStartMode;
-extern s32 gSpecialBattle;
-extern s32 btlPartyLeft;
 extern s32 btlPartyCountAtStart;
-extern s32 btlUnitHeldItem[];
 extern void (*btlUnitCallbacks[])();
 extern ChrParam *btlChrParams;
 extern SpecialSkill *gSkills;
 extern SkillLevels *btlSkillLevels;
 extern SaveMember *btlChrRecords;
-extern MemberData btlParty[];
 extern Level *gLevelTables;
-extern void *BattleAlloc(s32);
 
 void BtlUnitAbilityApply(Actor *actor, UnitSheet *sheet, s32 ability);
 void ActorCalcPartySheet(Actor *actor, UnitSheet *sheet, SaveMember *record);
@@ -758,8 +754,8 @@ void ActorLoadEnemyStats(Actor *actor, EnemyData *kind) {
     sheet->poisonTimer = 0;
     sheet->unk100 = 0;
     sheet->unk104 = 0;
-    sheet->hpRegenTimer = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
-    sheet->mpRegenTimer = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
+    sheet->hpRegenTimer = (s32)((syRand() * 0.000030517578f) * 100.0f);
+    sheet->mpRegenTimer = (s32)((syRand() * 0.000030517578f) * 100.0f);
     sheet->ailmentTime = template->ailmentTime;
     sheet->poisonPeriod = template->poisonPeriod;
     sheet->mpRegenPeriod = template->mpRegenPeriod;

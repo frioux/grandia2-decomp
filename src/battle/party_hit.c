@@ -3,10 +3,15 @@
 #include "btl_actor.h"
 #include "slots.h"
 #include "btl_motion.h"
+#include "btl_pad.h"
+#include "btl_unit.h"
+#include "btl_hit.h"
+#include "btl_sound.h"
+#include "btl_camera.h"
 
-#define SIN(a) (((f32 (*)(s32)) * (s32 *)njSinSlot)(a))
-#define COS(a) (((f32 (*)(s32)) * (s32 *)njCosSlot)(a))
-#define TURN(x, z) ((s32)((double)((f32 (*)(f32, f32)) * (s32 *)atan2fSlot)(x, z) * 65536.0 / 6.283184))
+#define SIN(a) (njSin(a))
+#define COS(a) (njCos(a))
+#define TURN(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 #define FACE(actor, other)                                                                                             \
     TURN(btlUnits[other].position.x - (actor)->position.x, btlUnits[other].position.z - (actor)->position.z)
 #define TARGET btlUnits[actor->attacker]
@@ -61,62 +66,36 @@ typedef struct {
     s32 loop;
 } Record;
 
-extern s32 btlActingUnit;
 extern s32 btlHitStoredDamage;
 extern s32 btlUnitCryDelay[];
-extern s32 SePlay(s32, ActorVec *);
-extern void BtlUnitSetState(Actor *, s32);
-extern void BtlUnitChangeHp(Actor *, s32, s32);
-extern void BtlUnitStateResume(Actor *);
 extern s32 btlUnitPendingReflect[];
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
-extern Actor btlUnits[];
 extern s32 btlCharacterCries[];
 extern f32 btlUnitCounterChance[];
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern void BtlHudComboPopupAdd(s32 index);
 extern Item *gItems;
-extern s32 btlPendingFocusUnit;
-extern s32 btlPartyLeft;
 extern s32 btlSlowTimer;
 extern s32 btlSlowSkip;
-extern s32 btlAbortStatus;
-extern s32 btlStartMode;
 extern Global *btlHandoff;
-extern s32 btlPadPressed;
 extern s32 *btlCameraShotActor;
 extern s32 btlCharacterKoParts[][2];
-extern void BtlSchedActStart(Actor *);
-extern void BtlSchedActFinish(s32);
-extern void UnitStatusApply(Actor *, s32);
 extern void FxHitSpawn(s32, s32, f32 *, s32);
 extern void ActorCalcPartySheet(Actor *, s32 *, s32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
-extern void BtlUnitPartDispSet(Actor *, s32, s32);
 extern void IpGaugeSetShown(s32);
 extern void BtlFadeStart(s32, s32, s32, s32);
-extern ActorVec *UnitPartPosition(s32, s32);
-extern void SoundSetVolume(s32, s32, s32);
-extern void CameraStart(s32, s32, Actor *, void (*)(void));
-extern void MusicPlayStream(s32);
-extern void VoicePlayStream(s32);
-extern void VoicePlayStored(void);
 extern void IpPanelSetMode(s32, s32, s32);
 extern ChrParam *btlChrParams;
 extern f32 btlUnitEvadeCounterChance[];
-extern f32 btlUnitBlend[];
-extern s32 gSpecialBattle;
 extern s32 BtlUnitAttackReaches(Actor *);
 extern void BtlFindOpenSpots(ActorVec *, s32);
-extern void BtlHitResolve(Actor *, Actor *, s32);
 extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
 extern void BtlUnitMoveClamped(Actor *, f32, f32);
 extern void PtclBtlDustSpawn(s32, s32, f32, f32);
 extern void BtlHudLabelMarkShow(Actor *);
-extern f32 btlAverageSpeed;
-extern s32 btlPhase;
 extern s32 AiPickTarget(Actor *, s32, s32);
 extern s32 BtlUnitTurnToTarget(Actor *);
 
@@ -504,7 +483,7 @@ void BtlChrStateKo(Actor *actor) {
                 }
                 if (actor->time >= 0xBF) {
                     sdStop(0x7E);
-                    (*(s32(**)(s32))sdStopSlot)(0x7D);
+                    sdStop(0x7D);
                     if (btlStartMode == 1) {
                         btlHandoff->unk1E0 = 1;
                     }

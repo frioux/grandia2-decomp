@@ -3,14 +3,17 @@
 #include "btl_actor.h"
 #include "slots.h"
 #include "btl_result.h"
+#include "btl_unit.h"
+#include "btl_hit.h"
+#include "btl_sound.h"
 
 #undef ANGLE
-#define ANGLE(x, z) ((s32)((double)((f32 (*)(f32, f32)) * (s32 *)atan2fSlot)(x, z) * 65536.0 / 6.283184))
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 #define SLOT(type, address) ((type)*(s32 *)(address))
 #define Random() ((f32)SLOT(s32 (*)(void), 0x101970)() * 0.000030517578125f * 0.5f + 0.5f)
-#define SIN(a) (((f32 (*)(s32)) * (s32 *)njSinSlot)(a))
-#define COS(a) (((f32 (*)(s32)) * (s32 *)njCosSlot)(a))
-#define TURN(x, z) ((s32)((double)((f32 (*)(f32, f32)) * (s32 *)atan2fSlot)(x, z) * 65536.0 / 6.283184))
+#define SIN(a) (njSin(a))
+#define COS(a) (njCos(a))
+#define TURN(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
 #define FACE(actor, other)                                                                                             \
     TURN(btlUnits[other].position.x - (actor)->position.x, btlUnits[other].position.z - (actor)->position.z)
 
@@ -27,10 +30,6 @@ typedef struct {
     s32 bonus;
 } ActorData;
 
-extern Actor btlUnits[];
-extern f32 btlAverageSpeed;
-extern s32 btlPartyLeft;
-extern s32 btlActingUnit;
 extern s32 AiPickTarget(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
@@ -38,26 +37,16 @@ extern s32 BtlUnitMoveToward(Actor *, ActorVec *, s32, f32, f32);
 extern s32 BtlUnitMoveDir(Actor *, s32, s32, f32);
 extern s32 BtlUnitTurnToTarget(Actor *);
 extern void AiEnemyChooseCommand(Actor *, s32);
-extern void BtlUnitSetState(Actor *, s32);
 extern s32 btlHitStoredDamage;
-extern void BtlUnitChangeHp(Actor *, s32, s32);
-extern void BtlUnitStateResume(Actor *);
 extern void BtlHudComboPopupAdd(s32);
 extern s32 btlUnitPendingReflect[];
 extern void ShakeOffset(Actor *, f32, f32, f32);
 extern f32 btlUnitCounterChance[];
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern s32 btlCameraShot;
-extern s32 btlEnemiesLeft;
-extern s32 SePlay(s32, ActorVec *);
-extern void BtlSchedActStart(Actor *);
 extern void CameraStart(s32, s32, Actor *, s32);
-extern void SoundSetVolume(s32, s32, s32);
 extern void IpGaugeSetShown(s32);
-extern void BtlSchedActFinish(s32);
 extern void BtlEnemyDrop(u16, f32 *);
-extern f32 btlUnitBlend[];
-extern s32 gSpecialBattle;
 extern void BtlHudLabelMarkShow(Actor *);
 extern void FxAfterimageSnapshot(Actor *, s32, f32, f32, f32);
 extern void PtclBtlDustSpawn(s32, s32, f32, f32);

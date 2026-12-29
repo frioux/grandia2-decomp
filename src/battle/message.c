@@ -3,6 +3,7 @@
 #include "btl_caption.h"
 #include "slots.h"
 #include "btl_actor.h"
+#include "btl_files.h"
 
 typedef struct {
     f32 x0;
@@ -17,7 +18,6 @@ typedef struct {
 
 extern u8 gMessageTexName[];
 extern s32 TextWidth(u8 *text, s32 length);
-extern void *BattleAlloc(s32 size);
 extern void TextRender(u8 *, s32, s32);
 extern void BattleFree(void *);
 extern void WindowDraw(Panel *);
@@ -131,7 +131,7 @@ void MessageUpdate(void) {
             box->alpha = 1.0f;
             message->state++;
         }
-            width = message->width * ((f32 (*)(s32)) (*(s32 *)njSinSlot))((s32) (box->alpha * 16384.0f));
+            width = message->width * njSin((s32) (box->alpha * 16384.0f));
             box->width = width + 16.0f;
             box->x = (320.0f - (width * 0.5f)) - 8.0f;
             break;
@@ -169,8 +169,8 @@ void MessageDraw(void) {
     } else {
         ((void (*)(void *)) (*(s32 *)njSetTextureSlot))(&message->list);
     }
-    ((void (*)(s32)) (*(s32 *)njQuadTextureStartSlot))(1);
-    ((void (*)(s32, u32)) (*(s32 *)njSetQuadTextureSlot))(0, (((s32) (box->alpha * 255.0f)) << 24) | 0xFFFFFF);
+    njQuadTextureStart(1);
+    njSetQuadTexture(0, (((s32) (box->alpha * 255.0f)) << 24) | 0xFFFFFF);
     quad.u0 = 0;
     box = &message->box;
     quad.v0 = 0;
@@ -185,5 +185,5 @@ void MessageDraw(void) {
     quad.y0 = box->y + 4.0f;
     quad.y1 = quad.y0 + 24.0f;
     ((void (*)(Quad *, f32)) (*(s32 *)njDrawQuadTextureSlot))(&quad, 0.952381f);
-    ((void (*)(void)) (*(s32 *)njQuadTextureEndSlot))();
+    njQuadTextureEnd();
 }
