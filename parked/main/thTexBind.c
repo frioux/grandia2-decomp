@@ -1,3 +1,4 @@
+/* score 4271: the smaller of `left` and the rows is taken on a copy of `left`; the flush and packet registers and the order of the stack slots differ. */
 #include "common.h"
 
 typedef struct  {

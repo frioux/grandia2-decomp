@@ -368,6 +368,22 @@ only then look at what is left.
 | a block that leaves a loop placed after the last `case` | `goto label;`, and `label: f(); return 0;` there; written inside the loop it goes after an earlier barrier (`sdPrepare`) |
 | an initial value set in the delay slot of the test that skips the block | not set beforehand but in each `else` (`mcGetDiskInfo`) |
 | one of two loop counters zeroed after the loop's entry test | `i = 0; if (i < n) { for (row = 0; i < n; i++, row++) ...` (`dbgMenuDraw`) |
+| the block for the last item of a list stands behind the loop | the usual case first: `if (i != count - 1) { ... } else { last }` (`__th_getkeypt_main`) |
+| `movz` with a value on a copy of the default | `line = stride; if (rect->width) line = rect->width;`, not `?:` (`njReLoadRectangleTexturePartNum`) |
+| values and additions of a set of corners in another order | two passes: every value into its local, then `x0 += pos->x` for each (`thSpriteCalcCorners`) |
+| the constant of a GIF tag loaded once and shared, the disc makes it again | each half of the tag in a `u64` local of its own (`thPolygon3DAdd`) |
+| pointers walked and registers shared over the parts of a long function | one scratch pointer for all, `*p++` (`thStripEmitCulled`); or the reverse, a block with its own `i` and `out` for every loop (`thMotionGetValue`): the disc shows which by using the same or another register |
+| the registers of a macro's temporaries differ from one expansion to the next | declare them at the function's scope: a variable of one block is given its register by the local allocator, one that lives in several by the global one, after it (`njRotate`, `dbgWidgetDraw`) |
+| `sll` of the index before the `lui` of the table, or the operands of the `addu` exchanged | the index first: `index * sizeof(T) + (u32)table` (`thCnkVlistDraw`) |
+| a counter in a saved register that the disc has in `v1` | clear it after the call, not before (`thCnkVlistDraw`) |
+| the same stores at the end of two arms, merged on the disc | write them out in both arms; the compiler merges them and gives the pointers one register (`thStripGenerate`) |
+| a call in a state machine with its result unused, kept as `jal` and `return` | callbacks that return `s32`; the paths' `return -1` written out in each (`mcOnSyncResult`) |
+| code for a format that tests a masked field again and again | no local for the masked value, the expression each time (`pvrConvTexture`) |
+| a rounding done three times | a macro whose argument is evaluated each time (`dbgWidgetDraw`) |
+| only the slots of spilled variables differ | declaration order; `f32 fr1; ... u32 r7; f32 fr12;` gives them in that order (`func_002714B0`, parked) |
+| tables near each other all addressed from one register | offsets from one symbol, negative ones too: `(s32)D_002E8320 - 0x8C` (`func_002714B0`, parked) |
+| `sltu` against a 1 kept in a register | `full = 1; if (format == A \|\| format == A + 1) full = 0;` (`thEntryDraw`, parked) |
+| hand-translated assembly (`fr0`..`fr15`, `r0`..`r7` with `goto`) will not settle | no blocks with locals of their own: temporaries at the function's scope, labels and `goto` in place of `do`/`while` in the disc's order (`func_002714B0`, 6680 to 710) |
 
 The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
 `memset`, `strcmp` and the rest) are probably not output of this compiler: they start on
