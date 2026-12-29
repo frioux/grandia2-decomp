@@ -91,3 +91,46 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
         MapWallListAdd(node);
     }
 }
+
+/* a point of the map file */
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} PointRecord;
+
+/* the other kind of node: one value with a position */
+typedef struct {
+    f32 x;
+    f32 unk4;
+    f32 y;
+    f32 z;
+} Upright;
+
+typedef struct {
+    s32 kind;
+    Upright at;
+} UprightNode;
+
+extern UprightNode *func_001DB8D8(void);
+
+void func_00203378(PointRecord *record, s32 count) {
+    if (count > 0) {
+        PointRecord *from = record;
+        s32 n = count;
+
+        do {
+            UprightNode *node = func_001DB8D8();
+            Upright *at = &node->at;
+
+            n--;
+            node->kind = 2;
+            at->z = from->z;
+            at->x = from->x;
+            at->unk4 = 0;
+            at->y = from->y;
+            from++;
+            MapWallListAdd((Node *)node);
+        } while (n != 0);
+    }
+}
