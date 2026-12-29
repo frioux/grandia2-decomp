@@ -1,5 +1,3 @@
-/* Score 50: the order of the two argument set-ups before the first call (a sine and cosine).
-   The if with two identical arms is a matching quirk for register allocation. */
 #include "common.h"
 
 typedef struct  {
@@ -75,7 +73,8 @@ extern MovingWindow *gMovingWindows;
 extern s32 D_00246BCC;
 extern u8 gShopScreen;
 extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXLIST gMenuTextTexList;
+/* matching quirk: gcse's tables hash symbols by name, so the label changes the registers */
+extern NJS_TEXLIST gMenuTextTexList __asm__("gMenuTextTexList");
 extern NJS_TEXANIM D_00238370[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern void FadeGet(f32 *a, f32 *b);
@@ -92,11 +91,11 @@ void ShopDrawTotals(void) {
     MovingWindow *window;
     s32 i;
 
-    sprite.tanim = D_00238370;
-    window = gMovingWindows;
     save = gSaveData;
     sprite.tlist = &gMenuTexList;
     selling = D_00246BCC;
+    sprite.tanim = D_00238370;
+    window = gMovingWindows;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -123,9 +122,7 @@ void ShopDrawTotals(void) {
         } else {
             sprite.p.y = window[2].window.y - 48.0f;
         }
-        do {
-        }
-        while (0);
+
         DrawSprite2D(&sprite, 2, -16.0f, 0x22);
         sprite.p.x += 108.0f;
         sprite.tlist = &gMenuTexList;
@@ -136,13 +133,8 @@ void ShopDrawTotals(void) {
     sprite.tlist = &gMenuTextTexList;
     sprite.tanim = D_00238370;
     if ((gShopScreen == 0) || (selling != 0)) {
-        if (window || gShopScreen) {
             sprite.p.x = window[2].window.x + 48.0f;
             sprite.p.y = window[2].window.y;
-        } else {
-            sprite.p.x = window[2].window.x + 48.0f;
-            sprite.p.y = window[2].window.y;
-        }
     } else {
         sprite.p.x = window[2].window.x + 96.0f;
         sprite.p.y = window[2].window.y + 24.0f;

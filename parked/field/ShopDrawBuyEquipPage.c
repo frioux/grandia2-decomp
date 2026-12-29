@@ -151,7 +151,6 @@ void ShopDrawBuyEquipPage(void) {
     }
     for (i = 0; i < gMenuMemberCount; i++) {
         member = gMenuMembers[i];
-        k = 0;
         if (ItemCanMemberUse(member, gMenuItemLists[(category << 8) + selected]) != 0) {
             Chara *source = &gMembers[member];
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara[0], source, 0x6C);
@@ -164,7 +163,7 @@ void ShopDrawBuyEquipPage(void) {
             number.pri = -16.0f;
             number.digits = 3;
             number.wide = 0;
-            for (; k < 4; k++) {
+            for (k = 0; k < 4; k++) {
                 sprite.tlist = &gMenuTexList;
                 sprite.tanim = gMenuDigitAnim;
                 sprite.p.x = (window[4].window.x + 120.0f) + (i * 120);

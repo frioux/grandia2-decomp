@@ -1,4 +1,3 @@
-/* Score 60: one load is a slot early. */
 #include "common.h"
 #include "slots.h"
 
@@ -33,9 +32,9 @@ typedef struct {
     u8 pad10[4];
     f32 unk14, unk18, unk1C, unk20;
     s32 value;
-    s32 unk28;
+    f32 unk28;
     f32 unk2C;
-    s32 unk30;
+    f32 unk30;
     s32 angle;
     f32 pos[3];
     s8 area;

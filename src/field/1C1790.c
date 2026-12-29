@@ -1,5 +1,3 @@
-/* Score 140: the shop's buying and selling, a state machine. Same size; only
- * the order of two argument moves in one call differs. */
 #include "common.h"
 
 typedef struct {
@@ -104,7 +102,7 @@ void ShopInput(void) {
                     ShopWindowsPreset(0x11);
                     break;
             }
-            if ((gShopScreen != 0xA000) || (gFieldShopOpen != 3)) {
+            if ((gShopScreen != 0xA000) || (gFieldShopOpen == 3)) {
                 ShopSetupText(gShopScreen);
             }
         } else
@@ -175,7 +173,9 @@ void ShopInput(void) {
                 if (group < 0) {
                     group = 5;
                 }
-                item = 0;
+                do {
+                    item = 0; /* matching quirk */
+                } while (0);
                 ShopDrawItemNames(0, group);
             }
         }
@@ -216,11 +216,8 @@ void ShopInput(void) {
         } else
             if (gFieldPad->press & 0x40) {
             gShopListTop = 0;
+            item = 0;
             ShopDrawItemNames(0, group);
-            do {
-                item = 0;
-            }
-            while (0);
 }
             if (item < 0) {
             item = 0;

@@ -1,4 +1,3 @@
-/* Score 45: two float registers swapped in the second loop. */
 #include "common.h"
 #include "slots.h"
 
@@ -63,6 +62,7 @@ s32 ChrTenantOpWalkAway(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
     f32 n;
     f32 step;
     f32 t;
+    f32 k;
     s32 r;
     Model001D79E8 *m;
 
@@ -110,15 +110,15 @@ s32 ChrTenantOpWalkAway(void *arg0, Act001D79E8 *o, s32 mode, s32 arg3) {
                 v[0] = __builtin_fabsf(v[0]);
             }
             step = 16.333334f;
-            t = 0;
-            while (v[0] > *&step) {
-                t += 1.0f;
-                v[0] = v[0] - t * 16.333334f;
+            k = 0;
+            while (v[0] > *&step) { /* matching quirk */
+                k += 1.0f;
+                v[0] -= k * 16.333334f;
             }
             if (d[1] > 0) {
-                o->unk28 = len / (n + t - 1.0f);
+                o->unk28 = len / (n + k - 1.0f);
             } else {
-                o->unk28 = len / (n + t - 1.0f);
+                o->unk28 = len / (n + k - 1.0f);
             }
         } else {
             n = o->unk2C / t * 2.0f;
