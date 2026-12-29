@@ -116,16 +116,16 @@ typedef struct  {
     s32 values[16];
     Node11BB70 *nodes[16];
 } List11BB70;
-extern List11BB70 D_0016CC98[];
-extern s32 D_0016D298[];
+extern List11BB70 btlPartDispTable[];
+extern s32 btlPartDispCount[];
 
-void func_0011BB70(Range11BB70 *range, Node11BB70 *node) {
+void UnitHiddenNodeSet(Range11BB70 *range, Node11BB70 *node) {
     s32 i;
     s32 found;
     if (node->active != 0) {
         s32 index = range->list;
-        s32 *p = D_0016CC98[index].values;
-        if (D_0016D298[index] > 0) {
+        s32 *p = btlPartDispTable[index].values;
+        if (btlPartDispCount[index] > 0) {
             found = 0;
             do {
             }
@@ -140,7 +140,7 @@ void func_0011BB70(Range11BB70 *range, Node11BB70 *node) {
             found = 0;
         }
         if (!found) {
-            p = D_0016CC98[range->list].values;
+            p = btlPartDispTable[range->list].values;
             for (i = 0; i < 16; i++, p++) {
                 if ((*p) == 0) {
                     found = 1;
@@ -151,10 +151,10 @@ void func_0011BB70(Range11BB70 *range, Node11BB70 *node) {
             }
             while (0);
             if (found) {
-                D_0016CC98[range->list].nodes[i] = node;
+                btlPartDispTable[range->list].nodes[i] = node;
                 if ((!(node->flags & 8)) ? (range->mode != 1) : (range->mode != 0)) {
                     *p = range->value;
-                    D_0016D298[range->list]++;
+                    btlPartDispCount[range->list]++;
                 }
             }
         } else {
@@ -163,7 +163,7 @@ void func_0011BB70(Range11BB70 *range, Node11BB70 *node) {
             while (0);
             if ((!(node->flags & 8)) ? (range->mode != 0) : (range->mode != 1)) {
                 *p = 0;
-                D_0016D298[range->list]--;
+                btlPartDispCount[range->list]--;
             }
         }
     }

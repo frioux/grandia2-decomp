@@ -33,14 +33,14 @@ typedef struct {
 #define sysMemcpy (((void *(**)(void *, void *, s32))memcpySlot)[0])
 
 extern SaveItems *gSaveData;
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern ShopData *gShopData;
 extern u8 gShopScreen;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXANIM D_00238370[];
+extern NJS_TEXANIM gShopTextAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
-extern NJS_TEXANIM D_00241848;
+extern NJS_TEXANIM gMenuItemIconAnim;
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
 extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
@@ -50,7 +50,7 @@ void ShopDrawItemRow(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     NJS_SPRITE sprite;
     Number number;
     SaveItems *save = gSaveData;
-    Item *items = mapModelTable;
+    Item *items = gItemTable;
     ShopData *shop = gShopData;
     s8 *held = FieldHeapAlloc(0x400);
     s8 *count;
@@ -67,15 +67,15 @@ void ShopDrawItemRow(NJS_POINT2 pos, u16 category, s16 index, s16 row) {
     }
     sprite.ang = 0;
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = &D_00241848;
+    sprite.tanim = &gMenuItemIconAnim;
     sprite.sy = sprite.sx = 1.0f;
     sprite.p.x = pos.x;
     sprite.p.y = pos.y;
     sprite.p.z = 0.0f;
     DrawSprite2D(&sprite, items->icon, -16.0f, 0x22);
     sprite.p.x = pos.x + 24.0f;
-    sprite.tanim = D_00238370;
-    D_00238370[7].texid = row;
+    sprite.tanim = gShopTextAnim;
+    gShopTextAnim[7].texid = row;
     sprite.tlist = &gMenuTextTexList;
     sprite.p.y = pos.y;
     DrawSprite2D(&sprite, 7, -16.0f, 0x22);

@@ -8,8 +8,8 @@ typedef union {
     f32 value;
     u32 word;
 } ieee_float_shape_type;
-extern const s32 D_003FF190[];
-extern const s32 D_003FF4A8[];
+extern const s32 two_over_pi_f[];
+extern const s32 npio2_hw_f[];
 s32 __ieee754_rem_pio2f(f32 x, f32 *y) {
     f32 z, w, t, r, fn;
     f32 tx[3];
@@ -54,7 +54,7 @@ s32 __ieee754_rem_pio2f(f32 x, f32 *y) {
         fn = (f32)n;
         r = t - fn * 1.5707855225e+00f;
         w = fn * (1.0804334124e-05f);
-        if (n < 32 && (ix & 0xffffff00) != D_003FF4A8[n - 1]) {
+        if (n < 32 && (ix & 0xffffff00) != npio2_hw_f[n - 1]) {
             y[0] = r - w;
         } else {
             u32 high;
@@ -100,7 +100,7 @@ s32 __ieee754_rem_pio2f(f32 x, f32 *y) {
     tx[2] = z;
     nx = 3;
     while (tx[nx - 1] == 0.0000000000e+00f) nx--;
-    n = __kernel_rem_pio2f(tx, y, e0, nx, 2, D_003FF190);
+    n = __kernel_rem_pio2f(tx, y, e0, nx, 2, two_over_pi_f);
     if (hx < 0) {
         y[0] = -y[0];
         y[1] = -y[1];

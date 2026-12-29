@@ -24,12 +24,12 @@ typedef struct {
     Box right;
 } Panel;
 
-extern Panel *D_001703C0;
-extern void func_0013E8F8(void);
-extern void func_0013EE38(void);
+extern Panel *btlUnitInfo;
+extern void BtlCmdListBuild(void);
+extern void BtlCmdListTextRender(void);
 
-void func_0013F9D0(void) {
-    Panel *panel = D_001703C0;
+void BtlUnitInfoUpdate(void) {
+    Panel *panel = btlUnitInfo;
     Box *left;
     Box *right;
 
@@ -47,9 +47,9 @@ void func_0013F9D0(void) {
         panel->timer = 0;
     case 1:
         if (panel->timer == 0) {
-            func_0013E8F8();
+            BtlCmdListBuild();
         } else {
-            func_0013EE38();
+            BtlCmdListTextRender();
             panel->state = 0x10;
         }
         panel->timer++;

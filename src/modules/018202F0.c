@@ -23,7 +23,7 @@ void func_018202F0(s32 a0) {
                 if (M(f32, v4, 0x4) < 1.0f) {
                     M(f32, v4, 0x4) = (M(f32, v4, 0x4) - 0.0625f);
                     if (M(f32, v4, 0x4) <= 0.0f) {
-                        func_001304C8(M(s32, v4, 0x3c));
+                        PointTrailFree(M(s32, v4, 0x3c));
                         *(s32 *)v4 = 0;
                         continue;
                     }
@@ -60,7 +60,7 @@ void func_018202F0(s32 a0) {
                             if (M(s32, v4, 0x40)) {
                                 M(s32, v10, 0x60) = ((M(s32, v10, 0x60)) | 1);
                             }
-                            func_0011CE28(a0, v10, (((M(s32, v4, 0x24)) + 0x8000) & 0xffff));
+                            BtlHitResolve(a0, v10, (((M(s32, v4, 0x24)) + 0x8000) & 0xffff));
                             M(s32, a0, 0x48) = v14;
                             M(s32, a0, 0x74) = v18;
                             if (1.0f <= M(f32, v4, 0x4)) {

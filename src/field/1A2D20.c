@@ -5,14 +5,14 @@ typedef struct {
     u8 id[0x15];
 } Table;
 
-extern Table D_002400C0; /* which file each value of `which` loads */
-extern u8 *D_00236E48;
-extern u8 D_0023729C;
-extern s8 D_002372BC;
-extern s32 D_0023A354;
+extern Table gMenuFileIdTable; /* which file each value of `which` loads */
+extern u8 *gSaveMenuSetPtr;
+extern u8 gMenuLoadedSet;
+extern s8 gMenuLoadStep;
+extern s32 gFieldMenuDir;
 extern u8 *gSaveData;
-extern void *D_0023A398;
-extern s32 D_00246840;
+extern void *gMsgFaceData;
+extern s32 gMenuReadRequests;
 
 void FieldHeapFree(void *p);
 void *FieldHeapAlloc(s32 size);
@@ -28,21 +28,21 @@ void MenuLoadFaceTextures(s32);
  * returning 1 when there is nothing left to do. */
 s32 MenuLoadResources(u8 which) {
     u8 unused[0x570];
-    Table table = D_002400C0;
+    Table table = gMenuFileIdTable;
     s32 i;
     s32 read;
 
-    switch (D_002372BC) {
+    switch (gMenuLoadStep) {
     case 0:
-        gdFsSetDir(D_0023A354);
-        if (D_0023729C == 0) {
-            D_0023729C = 1;
-            *D_00236E48 = 1;
+        gdFsSetDir(gFieldMenuDir);
+        if (gMenuLoadedSet == 0) {
+            gMenuLoadedSet = 1;
+            *gSaveMenuSetPtr = 1;
             which = 1;
         } else if ((gSaveData[0x53E] & 0xF) == 2) {
-            D_0023729C = which;
-        } else if (D_0023729C != which) {
-            D_0023729C = which;
+            gMenuLoadedSet = which;
+        } else if (gMenuLoadedSet != which) {
+            gMenuLoadedSet = which;
         } else {
             return 1;
         }
@@ -51,19 +51,19 @@ s32 MenuLoadResources(u8 which) {
         while (which != table.id[i]) {
             i++;
         }
-        D_00246840 = FieldReadStart(0xA2, i, FieldHeapAlloc);
-        D_002372BC++;
+        gMenuReadRequests = FieldReadStart(0xA2, i, FieldHeapAlloc);
+        gMenuLoadStep++;
         break;
     case 1:
-        read = D_00246840;
+        read = gMenuReadRequests;
         if (FieldReadState(read) == 2) {
             s32 sectors = FieldReadSectors(read);
             void *data = FieldReadData(read);
 
-            njMemCopy32(D_0023A398, data, (sectors << 11) >> 5);
+            njMemCopy32(gMsgFaceData, data, (sectors << 11) >> 5);
             FieldHeapFree(data);
             FieldReadFree(read);
-            D_002372BC++;
+            gMenuLoadStep++;
         }
         break;
     case 2:
@@ -72,11 +72,11 @@ s32 MenuLoadResources(u8 which) {
         } else {
             MenuLoadFaceTextures(2);
         }
-        D_002372BC++;
+        gMenuLoadStep++;
         break;
     }
-    if (D_002372BC == 3) {
-        D_002372BC = 0;
+    if (gMenuLoadStep == 3) {
+        gMenuLoadStep = 0;
         return 1;
     }
     return 0;

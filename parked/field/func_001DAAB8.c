@@ -85,7 +85,7 @@ Leader *PartyMemberGet(s32);
 void ChrTenantOpFleeLeader(s32, Chr *, s32, s32);
 void ChrTenantOpWalkToLeaderLocal(s32, Chr *, s32, s32);
 s32 ChrTurnToPlayer(Chr *);
-s32 func_001D6F60(s16, f32 *);
+s32 ChrTenantSoundPlayAt(s16, f32 *);
 
 static inline void forget(s32 *slot, Voices *v) {
     s32 h = *slot;
@@ -99,7 +99,7 @@ static inline void forget(s32 *slot, Voices *v) {
  * disc has v1. */
 
 /* Moves the companion that follows the leader and plays its sounds. */
-void func_001DAAB8(Chr *c, s32 motion) {
+void ChrTenantAiUpdateSpecial(Chr *c, s32 motion) {
     Vec4 d;
     Vec4 unused;
     Game *g = gSaveData;
@@ -210,7 +210,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
                     c->state = 2;
                     ChrTenantOpWalkToLeaderLocal(motion, c, 0x14, 0x1E);
                     func_001DAA18(k);
-                    D_00238D58[k] = func_001D6F60(0x3BB, c->model->pos);
+                    D_00238D58[k] = ChrTenantSoundPlayAt(0x3BB, c->model->pos);
                 }
             } else if (p->state == 3) {
                 c->step = 0;
@@ -220,7 +220,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
                 c->state = 2;
                 ChrTenantOpFleeLeader(motion, c, 0x14, 0x1E);
                 func_001DAA18(k);
-                D_00238D58[k] = func_001D6F60(0x3B9, c->model->pos);
+                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B9, c->model->pos);
             } else if (c->model->motion != 0xA) {
                 ChrTurnToPlayer(c);
                 c->model->heading = (c->heading - 0x8000) & 0xFFFF;
@@ -239,44 +239,44 @@ void func_001DAAB8(Chr *c, s32 motion) {
         case 5:
             if (c->model->frame == 0.0f) {
                 func_001DAA18(k);
-                D_00238D58[k] = func_001D6F60(0x3BA, c->model->pos);
+                D_00238D58[k] = ChrTenantSoundPlayAt(0x3BA, c->model->pos);
             } else if (c->model->frame == 15.0f || c->model->frame == 33.0f || c->model->frame == 43.0f
                        || c->model->frame == 62.0f) {
                 func_001DAA68(k);
-                D_00238D98[k] = func_001D6F60(0x3C0, c->model->pos);
+                D_00238D98[k] = ChrTenantSoundPlayAt(0x3C0, c->model->pos);
             }
             break;
         case 8:
             if (c->model->frame == 0.0f) {
                 func_001DAA18(k);
-                D_00238D58[k] = func_001D6F60(0x3B7, c->model->pos);
+                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B7, c->model->pos);
             } else if (c->model->frame == 20.0f) {
                 func_001DAA68(k);
-                D_00238D98[k] = func_001D6F60(0x3C1, c->model->pos);
+                D_00238D98[k] = ChrTenantSoundPlayAt(0x3C1, c->model->pos);
             } else if (c->model->frame == 45.0f) {
                 func_001DAA18(k);
-                D_00238D58[k] = func_001D6F60(0x3B8, c->model->pos);
+                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B8, c->model->pos);
             }
             break;
         case 9:
             if (c->model->frame == 0.0f) {
                 func_001DAA18(k);
-                D_00238D58[k] = func_001D6F60(0x3B7, c->model->pos);
+                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B7, c->model->pos);
             } else if (c->model->frame == 20.0f || c->model->frame == 35.0f) {
                 func_001DAA68(k);
-                D_00238D98[k] = func_001D6F60(0x3C1, c->model->pos);
+                D_00238D98[k] = ChrTenantSoundPlayAt(0x3C1, c->model->pos);
             } else if (c->model->frame == 62.0f) {
                 func_001DAA18(k);
-                D_00238D58[k] = func_001D6F60(0x3B8, c->model->pos);
+                D_00238D58[k] = ChrTenantSoundPlayAt(0x3B8, c->model->pos);
             }
             break;
         case 0xA:
             if (c->model->frame == 0.0f) {
                 func_001DAA18(k);
-                D_00238D58[k] = func_001D6F60(0x3BC, c->model->pos);
+                D_00238D58[k] = ChrTenantSoundPlayAt(0x3BC, c->model->pos);
             } else if (c->model->frame == 50.0f || c->model->frame == 66.0f || c->model->frame == 76.0f) {
                 func_001DAA68(k);
-                D_00238D98[k] = func_001D6F60(0x3BE, c->model->pos);
+                D_00238D98[k] = ChrTenantSoundPlayAt(0x3BE, c->model->pos);
             }
             break;
         }
@@ -287,7 +287,7 @@ void func_001DAAB8(Chr *c, s32 motion) {
             if (frame % 18 == 0) {
                 func_001DAA18(k);
                 func_001DAA68(k);
-                D_00238D98[k] = func_001D6F60(0x3BD, c->model->pos);
+                D_00238D98[k] = ChrTenantSoundPlayAt(0x3BD, c->model->pos);
             }
             break;
         }

@@ -2,6 +2,6 @@
 
 extern void *gSaveData;
 
-void func_001B74A8(s32 arg0) {
+void FieldCompassSetPlace(s32 arg0) {
     *(s8 *)((u8 *)(gSaveData) + 0x669) = (s8) (arg0 - 1);
 }

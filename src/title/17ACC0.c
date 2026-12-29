@@ -10,7 +10,7 @@ typedef struct {
     s32 unk18;
 } Info;
 
-extern u8 D_00187C50[];
+extern u8 titleCardTextTexList[];
 extern u8 *D_0018C81C;
 extern u8 *D_0018C820;
 extern u8 *D_0018C824;
@@ -20,7 +20,7 @@ extern void CardDrawMessage(u8 *text);
 void CardShowMessage(s32 kind) {
     Info info;
 
-    info.unk0 = D_00187C50;
+    info.unk0 = titleCardTextTexList;
     info.unk4 = 4;
     info.unk8 = 0x200;
     info.unkC = 0x18;

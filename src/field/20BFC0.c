@@ -5,28 +5,28 @@ extern s32 SndLoadCommonBank();
 extern s32 SndLoadFieldBank();
 extern s32 ScriptFlagTestBit();
 extern s32 FieldAfsLoadPartitionRetry();
-extern void *func_00209950();
-extern s32 func_0020BBF0();
-extern s32 func_0020BCE8();
+extern void *ChrModelCreate();
+extern s32 FieldPartyTexLoad();
+extern s32 FieldPartyModelDataLoad();
 extern s32 PartyHasMember();
 extern s32 D_0023A34C;
-extern s32 D_0023A8C0;
-extern s32 D_248580;
+extern s32 gFieldPartyFileNames;
+extern s32 gFieldPartyModelSlots;
 extern s32 D_248700;
 
-void func_0020BFC0(s32 arg0, s32 arg1, s32 arg2) {
+void FieldPartyModelLoad(s32 arg0, s32 arg1, s32 arg2) {
     u8 sp[16];
     s32 *temp_a2;
     void *temp_v0;
-    temp_v0 = &D_248580;
+    temp_v0 = &gFieldPartyModelSlots;
     ;
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 1)) = 1;
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 2)) = (s8) (arg0 & 1);
-    temp_a2 = (s32 *) ((arg1 * 4) + ((u8 *) (&D_0023A8C0)));
+    temp_a2 = (s32 *) ((arg1 * 4) + ((u8 *) (&gFieldPartyFileNames)));
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 0)) = arg1;
     *((s8 *) (((u8 *) ((arg2 * 0x1C) + temp_v0)) + 3)) = 1;
     strcpy(sp, *temp_a2);
-    (*((s32 (**)(void *, s32 *)) func_0029C1D0Slot))(sp, STR_00244E88);
+    (*((s32 (**)(void *, s32 *)) strcatSlot))(sp, STR_00244E88);
     gdFsSetDir(D_0023A34C);
     FieldAfsLoadPartitionRetry(0x82, sp, &D_248700, 3);
     if (((arg1 == 3) && (PartyHasMember(2) != 0)) && (ScriptFlagTestBit(0x19, 3, 1) != 0)) {
@@ -34,6 +34,6 @@ void func_0020BFC0(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         SndLoadCommonBank(arg1);
     }
-    func_0020BBF0(arg0, arg1, arg2);
-    *((s16 *) (((u8 *) func_00209950(func_0020BCE8(arg0, arg1, arg2))) + 2)) = (s16) arg1;
+    FieldPartyTexLoad(arg0, arg1, arg2);
+    *((s16 *) (((u8 *) ChrModelCreate(FieldPartyModelDataLoad(arg0, arg1, arg2))) + 2)) = (s16) arg1;
 }

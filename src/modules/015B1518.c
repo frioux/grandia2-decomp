@@ -15,12 +15,12 @@ void func_015B1518(s32 a0, s32 a1) {
     vC = (a0 + 52);
     v1C = (a0 + 0xcb8);
     v8 = M(s32, M(s32, a0, 0x4), 0x2c);
-    func_00117D18(M(s32, M(s32, v8, 0x4), 0x4), M(s16, a0, 0x120), M(s16, a0, 0x124));
+    ModelPlistScrollUv(M(s32, M(s32, v8, 0x4), 0x4), M(s16, a0, 0x120), M(s16, a0, 0x124));
     v8 = M(s32, v8, 0x30);
-    func_00117D18(M(s32, M(s32, v8, 0x4), 0x4), M(s16, a0, 0x128), M(s16, a0, 0x12c));
+    ModelPlistScrollUv(M(s32, M(s32, v8, 0x4), 0x4), M(s16, a0, 0x128), M(s16, a0, 0x12c));
     M(s32, a0, 0x1ac) = ((M(s32, a0, 0x1ac)) + (M(s32, a0, 0x118)));
     M(s32, a0, 0x1b0) = ((M(s32, a0, 0x1b0)) + (M(s32, a0, 0x11c)));
-    func_00117C88(M(s32, a0, 0x8), 0, M(s16, a0, 0x130));
+    ModelTreeScrollUv(M(s32, a0, 0x8), 0, M(s16, a0, 0x130));
     M(s32, a0, 0x1b4) = ((M(s32, a0, 0x1b4)) + (M(s32, a0, 0x134)));
     if (((M(s32, vC, 0xa0) <= M(s32, a1, 0xc)) && (M(s32, a1, 0xc) < M(s32, vC, 0xa4)))) {
         v10 = 0;

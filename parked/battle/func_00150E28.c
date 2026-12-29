@@ -1,4 +1,4 @@
-/* Parked: score 535. score about 400. Actor attack state; motion and events are loaded in the other order. */
+/* Parked: score 515. score about 400. Actor attack state; motion and events are loaded in the other order. */
 #include "common.h"
 #include "slots.h"
 
@@ -47,16 +47,16 @@ typedef struct  {
     s32 se;
     u8 unkC[4];
 } Attack;
-extern s32 D_0016B958[];
-extern s32 D_001660B8[];
-extern f32 D_00166088[];
+extern s32 btlCharacterCries[];
+extern s32 btlUnitPendingReflect[];
+extern f32 btlUnitCounterChance[];
 extern s32 btlActingUnit;
 extern u8 btlUnits[][0x254];
 extern void SePlay(s32, f32 *);
-extern void func_0011E278(void *, s32, s32);
+extern void BtlUnitChangeHp(void *, s32, s32);
 extern void ShakeOffset(Actor *actor, f32 x, f32 y, f32 z);
-extern void func_0012A5B0(Actor *, s32, s32, f32);
-extern void func_0011A2C8(void *object, s32 command);
+extern void BtlUnitMoveDir(Actor *, s32, s32, f32);
+extern void BtlUnitSetState(void *object, s32 command);
 extern s32 KeyListFind(Actor *, s32, s32 *);
 
 static inline void SetMotion(Actor *actor, struct ActorData *data, s32 i) {
@@ -70,19 +70,19 @@ static inline void SetMotion(Actor *actor, struct ActorData *data, s32 i) {
     actor->last = actor->end = motion->frames - 1.0f;
 }
 
-void func_00150E28(Actor *actor) {
+void BtlChrStateHitLight(Actor *actor) {
     struct ActorData *data = actor->data;
     if (actor->delay == 0) {
         switch (actor->step) {
             case 0: {
-                SePlay(D_0016B958[data->kind - 1] + 8, &actor->x);
-                if (D_001660B8[actor->index] > 0) {
-                    if (D_00166088[actor->index] > 0.0f) {
-                        if ((D_00166088[actor->index] >= (((f32) syRand()) * 0.000030517578125f)) && (btlActingUnit == 0xC)) {
-                            func_0011E278(btlUnits[D_001660B8[actor->index] >> 16], ((f32) (D_001660B8[actor->index] & 0xFFFF)) * 0.1f, 1);
+                SePlay(btlCharacterCries[data->kind - 1] + 8, &actor->x);
+                if (btlUnitPendingReflect[actor->index] > 0) {
+                    if (btlUnitCounterChance[actor->index] > 0.0f) {
+                        if ((btlUnitCounterChance[actor->index] >= (((f32) syRand()) * 0.000030517578125f)) && (btlActingUnit == 0xC)) {
+                            BtlUnitChangeHp(btlUnits[btlUnitPendingReflect[actor->index] >> 16], ((f32) (btlUnitPendingReflect[actor->index] & 0xFFFF)) * 0.1f, 1);
                         }
                     }
-                    D_001660B8[actor->index] = 0;
+                    btlUnitPendingReflect[actor->index] = 0;
                 }
                 SetMotion(actor, data, 2);
                 actor->unk30 = actor->unk34 = 0;
@@ -103,11 +103,11 @@ void func_00150E28(Actor *actor) {
             }
             case 2:
                 if (actor->push > 0.0f) {
-                func_0012A5B0(actor, actor->angle + 0x8000, 3, actor->push);
+                BtlUnitMoveDir(actor, actor->angle + 0x8000, 3, actor->push);
                 actor->push -= 1.0f;
             }
                 if (KeyListFind(actor, 2, 0) != 0) {
-                func_0011A2C8(actor, 0x40);
+                BtlUnitSetState(actor, 0x40);
                 actor->speed = 0.0f;
             }
                 break;

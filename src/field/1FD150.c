@@ -39,7 +39,7 @@ extern void SndManagerReset(void);
 extern void SndLoadGroupBank(s32);
 extern void AreaMapClose(void);
 extern void PartyStopMoves(void);
-extern void func_001D3CF8(void);
+extern void ChrTenantPoolReset(void);
 extern void FrameListsReset(void);
 extern void ChrTenantSetCount(s32);
 extern void ChrTenantMoveCmdClearAll(void);
@@ -49,22 +49,22 @@ extern void FldTreasureClear(void);
 extern void FldMoveCmdGlobalFreeAll(void);
 extern void FieldArenaReset(void);
 extern void FieldMapFreeKeptFiles(void);
-extern void func_001FFD98(void);
+extern void FieldMapResetup(void);
 extern void MapEntranceClearCount(void);
 extern void FieldScratchReset(void);
 extern void FieldSetState(s32);
 extern void func_002076E8(void);
 extern void func_00207720(void);
-extern void func_0020B7F8(void);
+extern void FieldPartyMotionsReset(void);
 extern void FldObjReset(void);
 extern void FldObjFree(void);
 extern void PartTexInit(void);
 extern void func_00225AC0(void);
-extern void func_00228760(void);
+extern void ParticleReset(void);
 extern void func_00233A28(void);
-extern void func_00233AB0(void);
-extern s32 D_0023A3A4;
-extern SavedPlace *D_0023A3A0;
+extern void TexMapIdsRelease(void);
+extern s32 gFieldProgramArg;
+extern SavedPlace *gFieldArgData;
 extern s32 D_0023B2B8;
 extern void PartySetPositionAll(Vec *);
 extern void FldMoveCmdGlobalAdd12(s32, f32);
@@ -116,19 +116,19 @@ s32 FieldMapUnload(void) {
     ChrTenantMoveCmdClearAll();
     PartyStopMoves();
     FldMoveCmdGlobalFreeAll();
-    func_00228760();
+    ParticleReset();
     FldObjReset();
-    func_001D3CF8();
+    ChrTenantPoolReset();
     FldTreasureClear();
     func_00225AC0();
     if (gFieldMapReload == 0) {
         return 0;
     }
     FieldArenaReset();
-    func_0020B7F8();
+    FieldPartyMotionsReset();
     FldObjFree();
     FrameListsReset();
-    func_00233AB0();
+    TexMapIdsRelease();
     func_00233A28();
     FieldMapFreeKeptFiles();
     return 0;
@@ -149,7 +149,7 @@ s32 FieldMapLoadTick(void) {
             }
             return 0;
         }
-        func_001FFD98();
+        FieldMapResetup();
         gFieldLoadStep++;
     case 2:
         if (gFieldMapReload != 0) {
@@ -158,7 +158,7 @@ s32 FieldMapLoadTick(void) {
         if (gFieldAreaChanged != 0) {
             SndLoadGroupBank(gFieldMapRequest & 0xFF00);
             gFieldAreaChanged = 0;
-            if (!(D_0023A3A4 & 1)) {
+            if (!(gFieldProgramArg & 1)) {
                 func_00207720();
                 func_002076E8();
             }
@@ -182,10 +182,10 @@ void FieldPlaceAtEntry(void) {
     Actor *actor;
 
     if (gFieldEntry == -1) {
-        if (D_0023A3A4 & 1) {
-            position.x = D_0023A3A0->position.x;
-            position.y = D_0023A3A0->position.y;
-            position.z = D_0023A3A0->position.z;
+        if (gFieldProgramArg & 1) {
+            position.x = gFieldArgData->position.x;
+            position.y = gFieldArgData->position.y;
+            position.z = gFieldArgData->position.z;
             PartySetPositionAll(&position);
         }
         FldMoveCmdGlobalAdd12(0x1E, 0.0f);

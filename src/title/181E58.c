@@ -1,34 +1,28 @@
 #include "common.h"
-
-typedef struct {
-    u8 unk0[8];
-    s32 unk8;
-    u8 unkC[4];
-    u32 pressed;
-} Pad;
+#include "title_menu.h"
 
 extern Pad *titlePad;
 extern s8 gTitleFading;
 extern s32 gTitleCursor;
 extern u8 gTitleState;
 extern s32 gTitleResult;
-extern s32 D_00187C28;
-extern s32 func_00179B70(s16 arg0);
+extern s32 gTitleDebugMenu;
+extern s32 SoundPlayEffect(s16 arg0);
 extern s32 FadeBegin(s32 mode);
 
-void func_00181E58(void) {
+void TitleMenuSelectUpdate(void) {
     switch (titlePad->pressed) {
     case 4:
     case 8:
-        func_00179B70(2);
+        SoundPlayEffect(2);
         switch (gTitleCursor) {
         case 0:
             gTitleFading = -1;
             gTitleState |= 0xF0;
             FadeBegin(1);
-            if (D_00187C28 != 0) {
+            if (gTitleDebugMenu != 0) {
                 gTitleResult = 0;
-                if (titlePad->unk8 & 0x200) {
+                if (titlePad->held & 0x200) {
                     gTitleResult = 0x100000;
                 }
             } else {
@@ -46,14 +40,14 @@ void func_00181E58(void) {
         }
         break;
     case 0x10:
-        func_00179B70(1);
+        SoundPlayEffect(1);
         if (gTitleCursor != 0) {
             gTitleCursor--;
         }
         break;
     case 0x20:
-        func_00179B70(1);
-        if (D_00187C28 == 1) {
+        SoundPlayEffect(1);
+        if (gTitleDebugMenu == 1) {
             if (gTitleCursor < 2) {
                 gTitleCursor++;
             }

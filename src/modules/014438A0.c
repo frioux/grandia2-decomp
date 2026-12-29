@@ -6,7 +6,7 @@
 extern u8 btlUnitsPtr[];
 extern u8 gSpecialBattlePtr[];
 
-void func_014438A0(s32 a0, s32 a1) {
+void BtlMod144CameraShot2(s32 a0, s32 a1) {
     s32 v8;
     s32 vC;
     if (!M(s32, a1, 0x8)) {

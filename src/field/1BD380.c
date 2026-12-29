@@ -1,15 +1,15 @@
 #include "common.h"
 
 extern void MenuMemberPanelsMove(s32 *);
-extern s32 D_00237970;
-extern s32 D_00237978;
+extern s32 gMenuMemberPanelFlags;
+extern s32 gMenuMemberPanels;
 
 void MenuMemberPanelsInit(void) {
     s32 *var_a0;
     s32 var_v0;
     char new_var;
-    D_00237970 = 0x101E;
-    var_a0 = &D_00237978;
+    gMenuMemberPanelFlags = 0x101E;
+    var_a0 = &gMenuMemberPanels;
     new_var = 1;
     var_v0 = 3;
     do {

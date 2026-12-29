@@ -52,7 +52,7 @@ MotEnemy *PartyGetMemberById(s16);
 MotEnemy *PartyMemberGet(s16);
 void OccEnd(OccEntry *);
 void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
-void func_00232148(MotModel *, s16, f32, RootStep *);
+void ChrModelGetPartOffset(MotModel *, s16, f32, RootStep *);
 void func_002002A0(s16);
 
 static inline s32 WrapAngle(s32 a, s32 b) {
@@ -114,7 +114,7 @@ void OccMotionCtrlForward(OccEntry *o) {
             ChrObjSetFlagsOccOp(m, 0x100, 0);
             break;
         case 5:
-            func_00232148(m, m->motion, m->frame, &step);
+            ChrModelGetPartOffset(m, m->motion, m->frame, &step);
             r = step.rot;
             m->pos[0] += step.pos[0];
             m->pos[1] += step.pos[1];

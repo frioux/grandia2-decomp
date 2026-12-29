@@ -2,12 +2,12 @@
 #include "common.h"
 
 extern s32 _sceCdCbCmd;
-extern s32 D_1146C80;
+extern s32 _sceCdReadPos;
 
-s32 func_00295218(void) {
+s32 sceCdGetReadPos(void) {
     s32 *new_var;
     if (_sceCdCbCmd == 1) {
-        new_var = (u8 *) (((s32) (new_var = &D_1146C80)) | 0x20000000);
+        new_var = (u8 *) (((s32) (new_var = &_sceCdReadPos)) | 0x20000000);
         return *new_var;
     }
     return 0;
@@ -36,7 +36,7 @@ extern volatile s32 _sceCdNCmdBusy;
 extern volatile s32 _sceCdCbCmd;
 extern sceSifClientData _sceCdNCmdClient;
 extern u32 D_01146940[];
-extern s32 D_01146C80;
+extern s32 _sceCdReadPos;
 
 s32 _sceCdCheckNCmd(s32);
 s32 sceCdNCmdDiskReady();
@@ -78,7 +78,7 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
     ((u8 *) D_01146940)[0x30C] = mode->trycount;
     ((u8 *) D_01146940)[0x30D] = mode->spindlctrl;
     ((u8 *) D_01146940)[0x30E] = mode->datapattern;
-    D_01146940[0xC4] = (u32) &D_01146C80;
+    D_01146940[0xC4] = (u32) &_sceCdReadPos;
     switch (mode->datapattern) {
     case 0:
         size = 0x800;
@@ -93,7 +93,7 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
         size = 0x800;
         break;
     }
-    D_01146C80 = 0;
+    _sceCdReadPos = 0;
     if (_sceCdDebug > 0) {
         printf(D_00400320);
     }
@@ -106,7 +106,7 @@ s32 sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
         }
     }
     sceSifWriteBackDCache(D_01146940, 0x18);
-    sceSifWriteBackDCache(&D_01146C80, 4);
+    sceSifWriteBackDCache(&_sceCdReadPos, 4);
     if (_sceCdDebug > 0) {
         printf(D_00400368);
     }

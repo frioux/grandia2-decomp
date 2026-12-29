@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern s32 D_002372A0;
+extern s32 gMenuCellColumnCount;
 extern u8 D_002372A4;
 extern u8 gMenuTextTexList[];
 extern void TextDrawSjisProportional(u8 *, u8 *, s32, s32);
 
 /* draws a menu text line by line, putting the chosen number at each "%d" */
-s32 func_002049D0(u8 *text) {
+s32 SaveTextLinesDraw(u8 *text) {
     u8 line[0x40];
     u8 *out = line;
     s32 lines = 0;
@@ -34,6 +34,6 @@ s32 func_002049D0(u8 *text) {
     }
     *out = 0;
     TextDrawSjisProportional(line, gMenuTextTexList, lines, 0x200);
-    D_002372A0 = next;
+    gMenuCellColumnCount = next;
     return next;
 }

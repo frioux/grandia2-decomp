@@ -5,7 +5,7 @@ extern s32 *gParticleEmitterList;
 extern s32 *gParticleList;
 extern s32 D_0023B2C8[2];
 
-void func_00228760(void) {
+void ParticleReset(void) {
     s32 *a = gParticleEmitterList;
     s32 *b = gParticleList;
     s32 x = D_0023B2C8[0];

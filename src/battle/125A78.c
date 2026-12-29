@@ -3,7 +3,7 @@
 #include "slots.h"
 
 /* The view's horizontal half-angle as a ratio to the 4:3 screen's. */
-f32 func_00125A78(void) {
+f32 BtlCamFovScale(void) {
     f32 c = njSin((s32)(btlCameraShot.fov * 0.5f));
     f32 s = njCos((s32)(btlCameraShot.fov * 0.5f));
 
@@ -11,13 +11,13 @@ f32 func_00125A78(void) {
 }
 
 extern void BtlCamProcOverview(BattleCamera *, CameraShot *);
-extern void func_00127A20(BattleCamera *, CameraShot *);
+extern void BtlCamProcFixed(BattleCamera *, CameraShot *);
 extern void BtlCamProcChaseUnit(BattleCamera *, CameraShot *);
 extern void BtlCamProcBehindUnit(BattleCamera *, CameraShot *);
-extern void func_00127730(BattleCamera *, CameraShot *);
-extern void func_00127798(BattleCamera *, CameraShot *);
-extern void func_001278F0(BattleCamera *, CameraShot *);
-extern void func_00127A58(BattleCamera *, CameraShot *);
+extern void BtlCamProcWatchActor(BattleCamera *, CameraShot *);
+extern void BtlCamProcActorAndTarget(BattleCamera *, CameraShot *);
+extern void BtlCamProcSideOn(BattleCamera *, CameraShot *);
+extern void BtlCamProcUnitPair(BattleCamera *, CameraShot *);
 extern void BtlCamProcOverviewInit(BattleCamera *, CameraShot *);
 extern void BtlCamProcTargets(BattleCamera *, CameraShot *);
 
@@ -56,7 +56,7 @@ void CameraStart(s32 kind, s32 time, BattleUnit *actor, void (*shot)(BattleCamer
     case 1:
         switch (btlCameraShot.view) {
         case 1:
-            camera->shot = func_00127A20;
+            camera->shot = BtlCamProcFixed;
             break;
         case 2:
             camera->shot = BtlCamProcChaseUnit;
@@ -70,19 +70,19 @@ void CameraStart(s32 kind, s32 time, BattleUnit *actor, void (*shot)(BattleCamer
         }
         break;
     case 2:
-        camera->shot = func_00127730;
+        camera->shot = BtlCamProcWatchActor;
         break;
     case 3:
-        camera->shot = func_00127798;
+        camera->shot = BtlCamProcActorAndTarget;
         break;
     case 4:
-        camera->shot = func_001278F0;
+        camera->shot = BtlCamProcSideOn;
         break;
     case 5:
-        camera->shot = func_00127A58;
+        camera->shot = BtlCamProcUnitPair;
         break;
     case 6:
-        camera->shot = func_00127A20;
+        camera->shot = BtlCamProcFixed;
         break;
     case 7:
         camera->shot = BtlCamProcOverviewInit;

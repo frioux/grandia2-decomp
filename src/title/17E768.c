@@ -10,11 +10,11 @@ typedef struct {
     s32 unk18;
 } Rect179D18;
 
-extern s32 D_0018EFA0;
-void func_0017FD30(s32, s32, s32, s32);
-void func_0017E8A0(Rect179D18 *);
+extern s32 gTextMapSelect;
+void TextMapSet(s32, s32, s32, s32);
+void TextUploadRect(Rect179D18 *);
 
-void func_0017E768(Rect179D18 *r) {
+void TextBoxClear(Rect179D18 *r) {
     s32 w = r->w;
     s32 h = r->h;
     s32 i;
@@ -22,19 +22,19 @@ void func_0017E768(Rect179D18 *r) {
 
     for (i = 0; i < h; i++) {
         for (j = 0; j < w; j++) {
-            func_0017FD30(r->x + j, r->y + i, 0x200, 6);
+            TextMapSet(r->x + j, r->y + i, 0x200, 6);
         }
     }
     r->w = 0x200;
     r->h = 0x80;
     r->x = 0;
     r->y = 0;
-    D_0018EFA0 = 1;
+    gTextMapSelect = 1;
     for (i = 0; i < h; i++) {
         for (j = 0; j < 0x20; j++) {
-            func_0017FD30(j, i, 0x20, 6);
+            TextMapSet(j, i, 0x20, 6);
         }
     }
-    D_0018EFA0 = 0;
-    func_0017E8A0(r);
+    gTextMapSelect = 0;
+    TextUploadRect(r);
 }

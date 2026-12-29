@@ -27,7 +27,7 @@ typedef struct  {
     f32 fog[3];
     u8 pad58[0x1C];
 } S2189B8Setting;
-extern u8 *D_00236E44;
+extern u8 *gSaveTimeOfDayPtr;
 extern u8 *FldCamConfigGet(void);
 extern S2189B8Light *FldPointLightGet(s32);
 extern void func_00218330(f32, f32, f32);
@@ -44,7 +44,7 @@ void FldPointLightApplyTime(void) {
     f32 y;
     f32 z;
     short new_var; /* matching quirk */
-    index = *D_00236E44;
+    index = *gSaveTimeOfDayPtr;
     base = *((S2189B8Setting **) (FldCamConfigGet() + 0x4C));
     if (base == 0) {
         return;

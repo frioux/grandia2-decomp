@@ -8,9 +8,9 @@ extern s32 func_01480320(s32, s32);
 extern s32 func_01480628(s32);
 extern s32 func_01481210(s32, s32);
 extern s32 func_01482278();
-extern s32 func_01482C78();
+extern s32 BtlMod148CameraShot();
 
-void func_01480F08(s32 a0) {
+void FxMod148Update(s32 a0) {
     s32 v4;
     s32 v8;
     v4 = M(s32, a0, 0x14);
@@ -19,7 +19,7 @@ void func_01480F08(s32 a0) {
     case 0:
         M(s32, v4, 0x28) = 1;
         if (M(s32, v4, 0x1a30) != 184) {
-            CameraStart(0, 128, v8, func_01482C78);
+            CameraStart(0, 128, v8, BtlMod148CameraShot);
         }
         M(s32, a0, 0xc) = 0;
         M(s32, a0, 0x8)++;
@@ -52,8 +52,8 @@ void func_01480F08(s32 a0) {
         break;
     case 6:
         if (M(s32, a0, 0xc) >= 33) {
-            func_0010D370(v8, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
-            func_0010D370(v8, 2, 1.0f);
+            BtlUnitsSetSpeed(v8, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
+            BtlUnitsSetSpeed(v8, 2, 1.0f);
             if (M(s32, a0, 0xc) == 64) {
                 M(s32, a0, 0x24) = 0;
                 func_01480628(a0);

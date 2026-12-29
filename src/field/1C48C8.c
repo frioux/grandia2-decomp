@@ -3,7 +3,7 @@
 #include "field_shop.h"
 
 extern MovingWindow *gMovingWindows;
-extern NJS_TEXANIM D_00238370[];
+extern NJS_TEXANIM gShopTextAnim[];
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
 extern NJS_TEXANIM gMenuArrowAnim;
@@ -24,19 +24,19 @@ void ShopDrawTopPage(void) {
     s32 i;
 
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00238370;
+    sprite.tanim = gShopTextAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.p.z = 0.0f;
     sprite.sy = 1.0f;
     ShopDrawTotals();
     ShopDrawMemberCards();
-    D_00238370[6].texid = 15;
+    gShopTextAnim[6].texid = 15;
     for (i = 0; i < 3; i++) {
         sprite.p.x = panel->window.x + 24.0f;
         sprite.p.y = panel->window.y + i * 24;
         DrawSprite2D(&sprite, 6, -16.0f, 0x22);
-        D_00238370[6].texid++;
+        gShopTextAnim[6].texid++;
     }
     sprite.sx = 0.75f;
     sprite.sy = 0.75f;
@@ -63,7 +63,7 @@ void ShopDrawBuyList(s32 unused, s16 focus) {
     selected = gShopCursor.selected;
     panel = gMovingWindows;
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00238370;
+    sprite.tanim = gShopTextAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

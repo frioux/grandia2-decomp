@@ -10,20 +10,20 @@ typedef struct {
 extern s32 _sceCdSCmdSema;
 extern s32 _sceCdSCmdRecvBuf[];
 extern sceSifClientData _sceCdSCmdClient;
-extern s32 D_01147A40;
+extern s32 _sceCdThreadPriorityArg;
 s32 _sceCdCheckSCmd(s32);
 s32 sceSifCallRpc(sceSifClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 void sceSifWriteBackDCache(void *, s32);
 void SignalSema(s32);
 
-s32 func_00296A28(s32 arg0) {
+s32 sceCdChangeThreadPriority(s32 arg0) {
     s32 r;
     s32 *p;
 
     if (_sceCdCheckSCmd(0x23) == 0) {
         return -1;
     }
-    p = &D_01147A40;
+    p = &_sceCdThreadPriorityArg;
     *p = arg0;
     sceSifWriteBackDCache(p, 4);
     if (sceSifCallRpc(&_sceCdSCmdClient, 0x23, 0, p, 4, _sceCdSCmdRecvBuf, 4, NULL, NULL) < 0) {

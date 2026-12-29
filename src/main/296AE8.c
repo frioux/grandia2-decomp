@@ -53,7 +53,7 @@ extern s32 _sceCdNCmdNum;
 extern s32 _sceCdNCmdSema;
 extern s32 _sceCdNCmdBind;
 extern sceSifClientData _sceCdNCmdClient;
-extern Request D_01147A50;
+extern Request _sceCdApplyNCmdArgs;
 extern s32 _sceCdNCmdRecvBuf[];
 extern char D_004004D0[];
 extern char D_004004E0[];
@@ -95,14 +95,14 @@ s32 sceCdApplyNCmd(u8 id, const void *data, u32 size) {
             }
         }
     }
-    D_01147A50.id = id;
-    D_01147A50.size = size;
-    memcpy(D_01147A50.data, data, size);
+    _sceCdApplyNCmdArgs.id = id;
+    _sceCdApplyNCmdArgs.size = size;
+    memcpy(_sceCdApplyNCmdArgs.data, data, size);
     if (_sceCdDebug > 0) {
         printf(D_004004F8);
     }
-    sceSifWriteBackDCache(&D_01147A50, 0x84);
-    while (sceSifCallRpc(&_sceCdNCmdClient, 0xC, 0, &D_01147A50, 0x84, _sceCdNCmdRecvBuf, 4, NULL, NULL) < 0) {
+    sceSifWriteBackDCache(&_sceCdApplyNCmdArgs, 0x84);
+    while (sceSifCallRpc(&_sceCdNCmdClient, 0xC, 0, &_sceCdApplyNCmdArgs, 0x84, _sceCdNCmdRecvBuf, 4, NULL, NULL) < 0) {
     }
     if (_sceCdDebug > 0) {
         printf(D_00400508);

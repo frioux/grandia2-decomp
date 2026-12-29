@@ -2,7 +2,7 @@
 
 extern char *gdFsGetCurrentDir(void);
 extern char *strcpy(char *, const char *);
-extern s32 func_0029C1D0(char *, const char *);
+extern s32 strcat(char *, const char *);
 extern u32 strlen(const char *);
 extern s32 toupper(s32);
 extern s32 movPlay(const char *, s32, s32);
@@ -32,7 +32,7 @@ void movStartFile(s32 a, char *name) {
     char path[0x20];
     u32 i;
     strcpy(path, gdFsGetCurrentDir());
-    func_0029C1D0(path, name);
+    strcat(path, name);
     for (i = 0; i < (strlen(path) + 1); i++) {
         path[i] = toupper(path[i]);
     }

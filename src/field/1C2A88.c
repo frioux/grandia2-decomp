@@ -17,7 +17,7 @@ typedef struct {
 } SaveItems;
 #define sysMemset (((void *(**)(void *, s32, s32))memsetSlot)[0])
 extern SaveItems *gSaveData;
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern s32 (*gMenuItemLists)[0x100];
 
 /* sorts the items held into the five lists of the screen */
@@ -28,7 +28,7 @@ void ShopBuildSellLists(void) {
     s32 i;
 
     save = gSaveData;
-    item = mapModelTable;
+    item = gItemTable;
     gMenuItemListCounts[4] = 0;
     gMenuItemListCounts[3] = 0;
     gMenuItemListCounts[2] = 0;

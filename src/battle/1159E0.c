@@ -1,29 +1,29 @@
 #include "common.h"
 
-extern s32 D_0016CBD0;
-extern s32 D_0016CBF0;
-extern void func_00115A70(void);
-extern void func_00115F20(void);
-extern void func_001160E8(void);
-extern void func_001162A8(void);
+extern s32 btlScreenFxMode;
+extern s32 btlScreenFxKind;
+extern void FrameEffectBlurDraw(void);
+extern void FrameEffectTestBlurDraw(void);
+extern void BtlScreenFxDrawWave(void);
+extern void FrameEffectSlideDraw(void);
 
-void func_001159E0(void) {
-    switch (D_0016CBD0) {
+void BtlScreenFxDraw(void) {
+    switch (btlScreenFxMode) {
     case 0:
         break;
     case 1:
-        func_00115A70();
+        FrameEffectBlurDraw();
         break;
     }
-    switch (D_0016CBF0) {
+    switch (btlScreenFxKind) {
     case 1:
-        func_00115F20();
+        FrameEffectTestBlurDraw();
         break;
     case 2:
-        func_001160E8();
+        BtlScreenFxDrawWave();
         break;
     case 3:
-        func_001162A8();
+        FrameEffectSlideDraw();
         break;
     }
 }

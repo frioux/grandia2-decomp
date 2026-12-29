@@ -1,28 +1,28 @@
 #include "common.h"
 
-extern s32 D_0023B158;
-extern s32 D_00249500;
+extern s32 gFldBgReadStep;
+extern s32 gFldBgRead;
 extern void *FieldHeapAlloc(s32);
 extern s32 FieldReadStart(s32, s32, void *);
 extern s32 FieldReadState(s32);
 extern s32 FieldReadSectors(s32);
 extern void *FieldReadData(s32);
 extern void FieldReadFree(s32);
-extern void func_0021F990(void *);
+extern void FldBgLoadData(void *);
 
 s32 FldBgReadFile(void) {
-    switch (D_0023B158) {
+    switch (gFldBgReadStep) {
     case 0:
-        D_00249500 = FieldReadStart(0x81, 8, FieldHeapAlloc);
-        D_0023B158++;
+        gFldBgRead = FieldReadStart(0x81, 8, FieldHeapAlloc);
+        gFldBgReadStep++;
         break;
     case 1:
-        if (FieldReadState(D_00249500) == 2) {
-            if (FieldReadSectors(D_00249500) != 0) {
-                func_0021F990(FieldReadData(D_00249500));
+        if (FieldReadState(gFldBgRead) == 2) {
+            if (FieldReadSectors(gFldBgRead) != 0) {
+                FldBgLoadData(FieldReadData(gFldBgRead));
             }
-            D_0023B158 = 0;
-            FieldReadFree(D_00249500);
+            gFldBgReadStep = 0;
+            FieldReadFree(gFldBgRead);
             return 1;
         }
         break;

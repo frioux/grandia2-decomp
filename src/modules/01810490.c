@@ -17,9 +17,9 @@ void func_01810490(s32 a0, s32 a1) {
         if (M(s32, a0, 0x4) >= 16) {
             M(s32, a0, 0x4) = 0;
             *(s32 *)a0 = 2;
-            func_00121AB0(M(s32, a0, 0x28), 1.0f);
+            EnvLightSetIntensity(M(s32, a0, 0x28), 1.0f);
         } else {
-            func_00121AB0(M(s32, a0, 0x28), (((f32)(M(s32, a0, 0x4))) * 0.0625f));
+            EnvLightSetIntensity(M(s32, a0, 0x28), (((f32)(M(s32, a0, 0x4))) * 0.0625f));
         }
         break;
     case 2:
@@ -38,10 +38,10 @@ void func_01810490(s32 a0, s32 a1) {
         if (M(s32, a0, 0x4) >= 32) {
             *(s32 *)a0 = 0;
             M(s32, a1, 0xcc) = 0;
-            func_00121848(M(s32, a0, 0x28));
+            EnvLightFree(M(s32, a0, 0x28));
         } else {
             M(f32, a1, 0xcc) = (((f32)(255 - ((M(s32, a0, 0x4)) * 8))) * 0.003921569f);
-            func_00121AB0(M(s32, a0, 0x28), (1.0f - (((f32)(M(s32, a0, 0x4))) * 0.03125f)));
+            EnvLightSetIntensity(M(s32, a0, 0x28), (1.0f - (((f32)(M(s32, a0, 0x4))) * 0.03125f)));
         }
         break;
     }

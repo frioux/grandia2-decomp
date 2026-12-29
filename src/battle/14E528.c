@@ -14,10 +14,10 @@ typedef struct {
 } Box14E528;
 
 extern s32 btlFrameCount;
-extern void func_00139610(f32 *, f32 *);
+extern void BtlTargetMenuGetPos(f32 *, f32 *);
 
 /* Draws a bobbing 64-pixel marker at a point of the screen. */
-void func_0014E528(Arrow14E528 *arrow) {
+void TutorialArrowDraw(Arrow14E528 *arrow) {
     Box14E528 box;
     f32 colour[4];
 
@@ -31,7 +31,7 @@ void func_0014E528(Arrow14E528 *arrow) {
         box.y0 = arrow->y;
         break;
     case 0x100:
-        func_00139610(&box.x0, &box.y0);
+        BtlTargetMenuGetPos(&box.x0, &box.y0);
         break;
     }
     box.x0 -= 46.0f;

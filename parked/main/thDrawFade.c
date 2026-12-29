@@ -6,7 +6,7 @@ typedef union {
     s32 i[4];
 } Corner;
 extern u64 thPacketBuffer[];
-extern s32 D_002E717C;
+extern s32 thFadeColor;
 extern f32 thFadeAlpha;
 extern s32 njDisplayOffsetX;
 extern s32 njDisplayOffsetY;
@@ -15,7 +15,7 @@ extern s32 thFloatToFixed4(f32);
 extern void vifDirectSend(void *, s32);
 
 void thDrawFade(void) {
-    u32 color = (D_002E717C & 0xFFFFFF) | (((s32) (thFadeAlpha * 128.0f)) << 24);
+    u32 color = (thFadeColor & 0xFFFFFF) | (((s32) (thFadeAlpha * 128.0f)) << 24);
     u32 b, a, r, g;
     Corner corner[4];
     u32 *rgba;

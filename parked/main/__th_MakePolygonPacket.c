@@ -3,7 +3,7 @@
 
 #pragma oldas
 s32 fptoui(f32);
-s32 func_0025FF88(s32, s32 *);
+s32 gsGetZbufPage(s32, s32 *);
 s32 vifDirectSend(s32 *, s32);
 s32 thTexBindFlags(s32, s32, s32, s32);
 s32 thFloatToFixed4();
@@ -142,7 +142,7 @@ void __th_MakePolygonPacket(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             var_s2 = 0;
         }
         *((s64 *) (((s8 *) ((sp0 * 0x10) + (&thPacketBuffer))) + 8)) = 0x4E;
-        temp_v0_3 = func_0025FF88(var_a0, &thPacketBuffer) | ((var_s2 << 0x20) | 0x3A000000);
+        temp_v0_3 = gsGetZbufPage(var_a0, &thPacketBuffer) | ((var_s2 << 0x20) | 0x3A000000);
         temp_a3_3 = temp_t0 + 1;
         temp_v1_2 = (temp_t0 * 0x10) + (&thPacketBuffer);
         sp0 = temp_a3_3;

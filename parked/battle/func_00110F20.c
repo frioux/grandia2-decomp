@@ -1,4 +1,4 @@
-/* Parked: score 260. The three settings at D_00161AA0 get their address registers in another order. */
+/* Parked: score 260. The three settings at btlFogColor get their address registers in another order. */
 #include "common.h"
 #include "slots.h"
 
@@ -21,13 +21,13 @@ typedef struct  {
 } View00110F20;
 extern Pad00110F20 btlPads[];
 extern s32 btlDebugCursor;
-extern Color00110F20 D_00161AA0;
-extern f32 D_00161AA4;
-extern f32 D_00161AA8;
-extern View00110F20 D_001655E8;
-extern s32 D_001618A0[];
+extern Color00110F20 btlFogColor;
+extern f32 btlFogNear;
+extern f32 btlFogFar;
+extern View00110F20 envStageParam;
+extern s32 btlFogTable[];
 extern f32 D_00165720;
-extern s32 D_0016189C;
+extern s32 btlFogPending;
 extern char D_001669A8[];
 extern char D_001669B0[];
 extern char D_001669C0[];
@@ -40,10 +40,10 @@ extern char D_00166A18[];
 extern char D_00166A20[];
 extern char D_00166A28[];
 extern char D_00166A30[];
-extern f32 func_00125A78(void);
-extern void func_0010E350(s32, s32);
+extern f32 BtlCamFovScale(void);
+extern void DbgBtlPrintCursor(s32, s32);
 
-void func_00110F20(void) {
+void DebugEnvPage(void) {
     f32 step;
     if (btlPads[1].pressed & 0x10) {
         if ((--btlDebugCursor) < 0) {
@@ -68,69 +68,69 @@ void func_00110F20(void) {
         }
         switch (btlDebugCursor) {
             case 0:
-                D_00161AA0.r += (s32) step;
+                btlFogColor.r += (s32) step;
                 break;
             case 1:
-                D_00161AA0.g += (s32) step;
+                btlFogColor.g += (s32) step;
                 break;
             case 2:
-                D_00161AA0.b += (s32) step;
+                btlFogColor.b += (s32) step;
                 break;
             case 3:
-                D_00161AA4 += step * 100.0f;
+                btlFogNear += step * 100.0f;
                 break;
             case 4:
-                D_00161AA8 += step * 100.0f;
+                btlFogFar += step * 100.0f;
                 break;
             case 5:
-                D_001655E8.level += step * 0.01f;
-                if (1.0f < D_001655E8.level) {
-                D_001655E8.level = 1.0f;
+                envStageParam.level += step * 0.01f;
+                if (1.0f < envStageParam.level) {
+                envStageParam.level = 1.0f;
             }
-                if (D_001655E8.level < 0.0f) {
-                D_001655E8.level = 0.0f;
+                if (envStageParam.level < 0.0f) {
+                envStageParam.level = 0.0f;
             }
                 break;
             case 6:
-                D_001655E8.colour[0] = (D_001655E8.colour[0] + ((s32) (step * 16777216.0f))) & 0xFF000000;
+                envStageParam.colour[0] = (envStageParam.colour[0] + ((s32) (step * 16777216.0f))) & 0xFF000000;
                 break;
             case 7:
-                D_001655E8.colour[1] = (D_001655E8.colour[1] + ((s32) (step * 65536.0f))) & 0xFF0000;
+                envStageParam.colour[1] = (envStageParam.colour[1] + ((s32) (step * 65536.0f))) & 0xFF0000;
                 break;
             case 8:
-                D_001655E8.colour[2] = (D_001655E8.colour[2] + ((s32) (step * 256.0f))) & 0xFF00;
+                envStageParam.colour[2] = (envStageParam.colour[2] + ((s32) (step * 256.0f))) & 0xFF00;
                 break;
             case 9:
-                D_001655E8.unk48 = (D_001655E8.unk48 + ((s32) step)) & 0xFF;
+                envStageParam.unk48 = (envStageParam.unk48 + ((s32) step)) & 0xFF;
                 break;
         }
         if (btlDebugCursor < 5) {
-            func_002590D8(D_001618A0, D_00161AA4 * func_00125A78(), (D_00161AA8 - D_00165720) + (D_00165720 * func_00125A78()));
-            D_0016189C = 1;
+            func_002590D8(btlFogTable, btlFogNear * BtlCamFovScale(), (btlFogFar - D_00165720) + (D_00165720 * BtlCamFovScale()));
+            btlFogPending = 1;
         }
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x10007, D_001669A8);
     if (btlDebugCursor < 6) {
-        func_0010E350(1, btlDebugCursor + 9);
+        DbgBtlPrintCursor(1, btlDebugCursor + 9);
     } else {
-        func_0010E350(0x15, btlDebugCursor + 4);
+        DbgBtlPrintCursor(0x15, btlDebugCursor + 4);
     }
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x30009, D_001669B0);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000A, D_001669C0);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000B, D_001669D0);
-    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC0009, D_00161AA0.r, 2);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000A, D_00161AA0.g, 2);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000B, D_00161AA0.b, 2);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001669E0, D_00161AA4);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000D, D_001669F0, D_00161AA8);
-    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000E, D_00166A00, D_001655E8.level);
+    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC0009, btlFogColor.r, 2);
+    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000A, btlFogColor.g, 2);
+    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0xC000B, btlFogColor.b, 2);
+    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000C, D_001669E0, btlFogNear);
+    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000D, D_001669F0, btlFogFar);
+    ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x3000E, D_00166A00, envStageParam.level);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x170009, D_00166A10);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x17000A, D_00166A18);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x17000B, D_00166A20);
     ((s32 (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x17000C, D_00166A28);
     ((void (*)(s32, const char *, ...)) (*((s32 *) 0x100810)))(0x17000D, D_00166A30);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000A, D_001655E8.colour[0] >> 24, 2);
-    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000B, D_001655E8.colour[1] >> 16, 2);
-    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000C, D_001655E8.colour[2] >> 8, 2);
-    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000D, D_001655E8.unk48, 2);
+    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000A, envStageParam.colour[0] >> 24, 2);
+    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000B, envStageParam.colour[1] >> 16, 2);
+    ((s32 (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000C, envStageParam.colour[2] >> 8, 2);
+    ((void (*)(s32, s32, s32)) (*((s32 *) 0x100828)))(0x20000D, envStageParam.unk48, 2);
 }

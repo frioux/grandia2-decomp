@@ -27,7 +27,7 @@ typedef struct  {
     Hole from;
 } Focus;
 
-void func_0014E238(Focus *focus) {
+void TutorialSpotlightDraw(Focus *focus) {
     Quad quad;
     u32 color;
     f32 x;

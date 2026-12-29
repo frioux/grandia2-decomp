@@ -10,7 +10,7 @@ typedef struct {
 
 #define DRAW(r) ((*(void (**)(Rect00117480 *, f32))njDrawQuadTextureSlot)(r, z))
 
-void func_00117480(Rect00117480 *r, s32 flags, f32 z) {
+void BtlDrawQuadTextureOutlined(Rect00117480 *r, s32 flags, f32 z) {
     DRAW(r);
     if (flags & 1) {
         r->x0 += 1.0f;

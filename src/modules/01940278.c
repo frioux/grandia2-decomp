@@ -10,7 +10,7 @@ void func_01940278(s32 a0) {
         switch (M(s32, a0, 0x54)) {
         case 0:
             M(s32, a0, 0x108) = 0;
-            M(f32, a0, 0x10c) = (func_00118688(*(s32 *)a0) - M(f32, a0, 0x84));
+            M(f32, a0, 0x10c) = (BtlUnitTop(*(s32 *)a0) - M(f32, a0, 0x84));
             M(f32, a0, 0x84) = (M(f32, a0, 0x84) + M(f32, a0, 0x10c));
             M(s32, a0, 0xa4) = 0x8000;
             M(s32, a0, 0x4c) = 0;
@@ -22,7 +22,7 @@ void func_01940278(s32 a0) {
                 if (M(f32, a0, 0x84) <= M(f32, a0, 0x10c)) {
                     M(s32, a0, 0xa4) = 0;
                     M(s32, a0, 0x84) = 0;
-                    func_0011A2C8(a0, 64);
+                    BtlUnitSetState(a0, 64);
                 }
             }
             break;

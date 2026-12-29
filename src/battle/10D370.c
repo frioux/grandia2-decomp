@@ -12,7 +12,7 @@ typedef struct  {
 extern Unit0010D370 btlUnits[];
 extern u32 btlUnitMask;
 
-void func_0010D370(Unit0010D370 *unit, s32 mode, f32 speed) {
+void BtlUnitsSetSpeed(Unit0010D370 *unit, s32 mode, f32 speed) {
     s32 i;
     Unit0010D370 *other;
     u32 bit;

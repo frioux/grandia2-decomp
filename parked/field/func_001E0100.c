@@ -17,7 +17,7 @@ typedef struct Shape {
 extern f32 D_00246E28[3];
 
 f32 InvSqrt(f32);
-s32 func_001DF588(f32 *, f32 *, f32 *, f32, f32);
+s32 MapCollPushCircle(f32 *, f32 *, f32 *, f32, f32);
 
 s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
     Fence *w = &o->fence;
@@ -86,13 +86,13 @@ s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
         D_00246E28[0] = o->pos[0] + w->b[0];
         D_00246E28[1] = 0.0f;
         D_00246E28[2] = o->pos[2] + w->b[2];
-        return func_001DF588(D_00246E28, v, pos, 0.0f, r);
+        return MapCollPushCircle(D_00246E28, v, pos, 0.0f, r);
     }
     if (t < 0.0f) {
         D_00246E28[0] = o->pos[0] + w->a[0];
         D_00246E28[1] = 0.0f;
         D_00246E28[2] = o->pos[2] + w->a[2];
-        return func_001DF588(D_00246E28, v, pos, 0.0f, r);
+        return MapCollPushCircle(D_00246E28, v, pos, 0.0f, r);
     }
     d = __builtin_fabsf((nx * (x - a[0])) + (nz * (z - a[2]))) - r;
     if (0.0f < d) {

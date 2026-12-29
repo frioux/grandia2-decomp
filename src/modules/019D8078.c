@@ -5,7 +5,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-extern u8 D_00108310[];
+extern u8 btlEnemiesLeftPtr[];
 extern u8 gSpecialBattlePtr[];
 
 void func_019D8078(s32 a0) {
@@ -14,13 +14,13 @@ void func_019D8078(s32 a0) {
     s32 padC;
     f32 v10;
     f32 v14;
-    (*(s32 *)(*(s32 *)D_00108310))++;
+    (*(s32 *)(*(s32 *)btlEnemiesLeftPtr))++;
     M(s32, a0, 0x1c0) = 0;
     M(s32, a0, 0x134) = M(s32, a0, 0x130);
     M(s32, a0, 0x60) = 0;
     M(s32, a0, 0xdc) = 128;
     M(s32, a0, 0xe0) = 0;
-    func_0011A2C8(a0, 128);
+    BtlUnitSetState(a0, 128);
     M(s32, a0, 0x54) = 1;
     M(f32, a0, 0x3c) = 0.5f;
     M(f32, a0, 0xc4) = -64.0f;
@@ -29,7 +29,7 @@ void func_019D8078(s32 a0) {
     M(f32, a0, 0xb4) = M(f32, a0, 0xb8) = M(f32, a0, 0xbc) = 1.0f;
     M(s32, a0, 0xc) = 0;
     if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-        func_0010C988(((u8 *)&v10), 1);
+        BtlFindOpenSpots(((u8 *)&v10), 1);
         M(f32, a0, 0x8c) = v10;
         M(f32, a0, 0x94) = v14;
     }

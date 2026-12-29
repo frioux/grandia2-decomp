@@ -41,7 +41,7 @@ extern S2126F0B D_249208;
 extern S2126F0B D_249230;
 extern S2126F0A D_249258;
 extern S2126F0A D_249278;
-extern s8 D_002397FE;
+extern s8 gCamTiltEnabled;
 extern void CamScrSaveCamera(s32);
 extern void CamLockSet(s32, s32);
 
@@ -62,5 +62,5 @@ void CamScrReset(u16 *arg0) {
     CamLockSet(0, 1);
     CamLockSet(1, 1);
     *arg0 &= ~8;
-    D_002397FE = 0;
+    gCamTiltEnabled = 0;
 }

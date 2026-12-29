@@ -3,11 +3,11 @@
 #include "battle.h"
 
 extern s32 func_0015FAC8();
-extern void (**D_0023BCD4)(void);
+extern void (**gDtorListPtr)(void);
 
 void __do_global_dtors(void) {
-    while (*D_0023BCD4 != 0) {
-        ++D_0023BCD4;
-        (*(D_0023BCD4 - 1))();
+    while (*gDtorListPtr != 0) {
+        ++gDtorListPtr;
+        (*(gDtorListPtr - 1))();
     }
 }

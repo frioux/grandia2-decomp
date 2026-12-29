@@ -66,7 +66,7 @@ s32 sysSoundInit(void) {
 
 extern u8 vmsLcdShown[8];
 extern s32 vmsLcdLastFrame;
-extern s32 D_002AF388;
+extern s32 sysDemoMode;
 extern volatile s32 sysBootVsyncCount;
 extern u32 syCblCheckCable(void);
 extern void sysSystemInit(s32, s32, s32);
@@ -85,7 +85,7 @@ void sysUserInit(void) {
     for (i = 0; i < 8; i++) {
         *p-- = 0;
     }
-    D_002AF388 = 0;
+    sysDemoMode = 0;
     vmsLcdLastFrame = -1;
     switch (syCblCheckCable()) {
     case 0:

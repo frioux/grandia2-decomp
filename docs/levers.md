@@ -250,7 +250,7 @@ only then look at what is left.
 | two loads or stores one apart, in library code that talks to interrupts | one of them is volatile: `s = *(Sys *volatile *) &mp->sys;`, `*(volatile s32 *) cmd = 2;` (`_sceMpegCsc`) |
 | a load of a float kept behind a store of an integer, or the reverse | one side is a union (`{f32 f[4]; s32 i[4];}`), which may alias everything (`thDrawFade`, `thTexReadCodebook`) |
 | a store to a packet not kept in order with its neighbours | `u64 *p; p[0] = ..; p[1] = ..; p += 2;`, not a struct: only member and array accesses count as "in a struct" for the alias check |
-| `sw zero` where the order against other zero stores is wrong | the fields are floats: `= 0.0f` is `sw zero` too, but of another type (`func_00261460`, `SndDriverInit`) |
+| `sw zero` where the order against other zero stores is wrong | the fields are floats: `= 0.0f` is `sw zero` too, but of another type (`thModifierVolumeGenerate`, `SndDriverInit`) |
 | two instructions swapped within a cycle (60) | the scheduler breaks ties by priority, then register weight, then number of dependents, then source order: change the type of a field, or whether the call's result has a type |
 | the next temporary after a call in `v1`, ours in `v0` | the callee returns a value nobody uses: declare it `s32` |
 | `move v0, a0` first, then the argument's register from `v0` | the parameter copied to a local after the first call, `image = font; image += f();`, not `font += f()` (`sysDrawFontChar`) |
@@ -270,7 +270,7 @@ only then look at what is left.
 | one of two identical shifts done twice | bit-field stores beside a plain `s32` temporary (`sceGsSetDefDBuff`) |
 
 The word-at-a-time string routines (`strlen`, `strcpy`, `memchr`, `memcpy`,
-`memset`, `strcmp` and the rest) are not output of this compiler: they start on
+`memset`, `strcmp` and the rest) are probably not output of this compiler: they start on
 4-aligned addresses, keep an extra copy of the incoming argument and fill delay
 slots that ours leaves empty. newlib's own source with every pragma we have
 stays at 700 to 2700.

@@ -8,14 +8,14 @@ typedef struct {
     s32 unkC;
     s32 unk10;
 } Status17FC98;
-extern u8 D_0017FC98[];
+extern u8 gEndingTexMemList[];
 
-s32 func_00179638(s32 a) {
+s32 EndingLoadTexture(s32 a) {
     s32 tries = 0;
     Status17FC98 *p;
     s32 result;
 
-    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(D_0017FC98, 0x80);
+    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(gEndingTexMemList, 0x80);
     p = func_00259440();
     do {
         result = njLoadTexture(a);
@@ -38,44 +38,45 @@ s32 func_00179638(s32 a) {
 
 typedef struct {
     u8 unk0[0x2C];
-} Sprite181E98;
+} EndingSprite;
 
 typedef struct {
     u8 unk0[0xC];
-} Entry182738;
+} SpriteEntry;
 
 typedef struct {
-    Entry182738 *entries;
+    SpriteEntry *entries;
     s32 count;
-} List17FC40;
+} SpriteList;
 
-extern Sprite181E98 D_00181E98[];
-extern Entry182738 D_00182738[];
-extern List17FC40 D_0017FC40;
-extern u8 *D_00182870;
-void func_0017A5D8(void *, u16, s32);
-s32 func_00179638(s32);
+extern EndingSprite endingTextTexInfos[];
+extern SpriteEntry endingTextTexNames[];
+extern SpriteList endingTextTexList;
+extern u8 *gTextWork;
+void TextFill(void *, u16, s32);
+s32 EndingLoadTexture(s32);
 
-void func_001796F8(void) {
+void EndingInitTextTextures(void) {
     s32 i;
-    Entry182738 *e = D_00182738;
-    Sprite181E98 *p;
+    SpriteEntry *e = endingTextTexNames;
+    EndingSprite *p;
 
-    func_0017A5D8(D_00182870, 0, 0x20000);
-    p = D_00181E98;
+    TextFill(gTextWork, 0, 0x20000);
+    p = endingTextTexInfos;
     for (i = 0; i < 0x18; i++, e++, p++) {
-        (*(s32 (**)(Sprite181E98 *, u8 *, s32, s32, s32))njSetTextureInfoSlot)(p, D_00182870, 0x8902, 0x200, 0x20);
-        /* no effect on the values, but it decides the saved registers */
+        (*(s32 (**)(EndingSprite *, u8 *, s32, s32, s32))njSetTextureInfoSlot)(p, gTextWork, 0x8902, 0x200, 0x20);
+        /* matching quirk: no effect on the values, but it decides the saved registers */
         e++;
         e--;
-        (*(void (**)(Entry182738 *, Sprite181E98 *, s32, s32))njSetTextureNameSlot)(e, p, i + 0x89000000, 0x40800000);
+        (*(void (**)(SpriteEntry *, EndingSprite *, s32, s32))njSetTextureNameSlot)(e, p, i + 0x89000000, 0x40800000);
     }
-    D_0017FC40.entries = D_00182738;
+    endingTextTexList.entries = endingTextTexNames;
+    /* matching quirk: the list is stored twice */
     {
-        List17FC40 *l = &D_0017FC40;
-        l->entries = D_00182738;
+        SpriteList *l = &endingTextTexList;
+        l->entries = endingTextTexNames;
     }
-    D_0017FC40.count = 0x18;
-    func_00179638((s32)&D_0017FC40);
+    endingTextTexList.count = 0x18;
+    EndingLoadTexture((s32)&endingTextTexList);
     NO_TAIL_CALL();
 }

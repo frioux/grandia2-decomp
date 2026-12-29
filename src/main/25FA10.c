@@ -25,7 +25,7 @@ extern u8 gsDoubleBuffer2[];
 
 s32 SleepThread(void);
 s32 dmaSync(s32, s32);
-void func_00285A20(void *, s32);
+void sceGsSwapDBuff(void *, s32);
 s32 vifPacketSend(void);
 
 /* the thread that swaps the display buffers */
@@ -44,10 +44,10 @@ void gsSwapThread(void) {
             }
         }
         if (gsSwapBothFields) {
-            func_00285A20(gsDoubleBuffer, 0);
-            func_00285A20(gsDoubleBuffer2, 0);
+            sceGsSwapDBuff(gsDoubleBuffer, 0);
+            sceGsSwapDBuff(gsDoubleBuffer2, 0);
         } else {
-            func_00285A20(gsDoubleBuffer, gsDisplayField);
+            sceGsSwapDBuff(gsDoubleBuffer, gsDisplayField);
         }
         vifPacketSend();
         gsSwapFrame = gsFrameCount;

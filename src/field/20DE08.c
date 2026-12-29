@@ -1,8 +1,8 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_00217190(s32);
-extern u8 D_0023980C;
+extern void ChrModelDraw(s32);
+extern u8 gDebugDispFlags;
 extern s32 *fldModelTable;
 
 typedef struct {
@@ -14,7 +14,7 @@ void FldObjDrawAll(void) {
         s32 temp_s0;
         s32 var_s1;
         S20DE08_new_var *new_var; /* matching quirk */
-        if (D_0023980C & 4) {
+        if (gDebugDispFlags & 4) {
                 var_s1 = 0;
                 {
                         while (var_s1 < (*fldModelTable)) {
@@ -22,7 +22,7 @@ void FldObjDrawAll(void) {
                                 temp_s0 = new_var->unk4;
                                 if (temp_s0 != 0) {
                                         (*((s32 (**)(s32)) njControl3DSlot))(0x40100000);
-                                        func_00217190(temp_s0);
+                                        ChrModelDraw(temp_s0);
                                         (*((s32 (**)(s32)) njControl3DSlot))(0x40100000);
                                 }
                                 var_s1 += 1;

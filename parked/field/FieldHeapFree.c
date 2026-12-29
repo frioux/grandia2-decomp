@@ -12,7 +12,7 @@ typedef struct {
     HeapEntry entries[1];
 } HeapList;
 
-extern HeapList D_0023A440;
+extern HeapList gFieldHeapList;
 
 void FieldHeapFree(void *block) {
     s32 i;
@@ -22,15 +22,15 @@ void FieldHeapFree(void *block) {
     if (block == NULL) {
         return;
     }
-    count = D_0023A440.count;
+    count = gFieldHeapList.count;
     for (i = count - 1; i >= 0; i--) {
-        if (D_0023A440.entries[i].block == block) {
+        if (gFieldHeapList.entries[i].block == block) {
             memFree(block);
             for (j = i; j < count; j++) {
-                D_0023A440.entries[j].block = D_0023A440.entries[j + 1].block;
-                D_0023A440.entries[j].size = D_0023A440.entries[j + 1].size;
+                gFieldHeapList.entries[j].block = gFieldHeapList.entries[j + 1].block;
+                gFieldHeapList.entries[j].size = gFieldHeapList.entries[j + 1].size;
             }
-            D_0023A440.count--;
+            gFieldHeapList.count--;
             return;
         }
     }

@@ -20,7 +20,7 @@ typedef struct {
 
 extern List titleSndManager;
 
-s32 func_00184B18(s32 id, s32 loop) {
+s32 SoundSetLoop(s32 id, s32 loop) {
     s32 status[4];
     s32 i;
 

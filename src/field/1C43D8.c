@@ -18,14 +18,14 @@ typedef struct {
 extern s32 *gMenuItemLists;
 extern s32 gShopScreen;
 extern SaveItems *gSaveData;
-extern Item *mapModelTable;
+extern Item *gItemTable;
 extern MovingWindow *gMovingWindows;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXANIM D_00238370[];
+extern NJS_TEXANIM gShopTextAnim[];
 extern NJS_TEXANIM gMenuDigitAnim[];
 extern void MenuDrawItemLine(s32 item, s32 count, f32 x, f32 y);
-extern void func_001BBBC8(s32 n, f32 x, f32 y);
+extern void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y);
 extern void MenuDrawNumber(s32 value, NJS_SPRITE *sprite, f32 pri, s32 arg2, u8 digits);
 
 /* the chosen item of the shop: its name, what it costs or fetches, its text */
@@ -39,7 +39,7 @@ void ShopDrawPriceLine(void) {
     s32 sellSelected = gShopCursor.sellSelected;
     s32 stack = gShopCursor.stack;
     SaveItems *save = gSaveData;
-    Item *item = mapModelTable;
+    Item *item = gItemTable;
     MovingWindow *panel = gMovingWindows;
     u32 price;
     s32 id;
@@ -74,7 +74,7 @@ void ShopDrawPriceLine(void) {
     y = panel[2].window.y;
     MenuDrawItemLine(id, 9, x + 48.0f, y);
     sprite.tlist = &gMenuTextTexList;
-    sprite.tanim = D_00238370;
+    sprite.tanim = gShopTextAnim;
     sprite.sy = sprite.sx = 1.0f;
     sprite.p.x = x + 336.0f;
     sprite.p.y = y;
@@ -85,8 +85,8 @@ void ShopDrawPriceLine(void) {
     MenuDrawNumber(price, &sprite, -16.0f, 1, 7);
     DrawSprite2D(&sprite, 24, -16.0f, 0x22);
     if (item->unk48 != 0xFFFFFFFF) {
-        func_001BBBC8(*((s8 *)mapModelTable + item->unk48 + 1), x, y + 24.0f);
+        MenuDrawSkillKindIcon(*((s8 *)gItemTable + item->unk48 + 1), x, y + 24.0f);
     } else {
-        func_001BBBC8(0, x, y + 24.0f);
+        MenuDrawSkillKindIcon(0, x, y + 24.0f);
     }
 }

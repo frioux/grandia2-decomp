@@ -1,29 +1,19 @@
 #include "common.h"
+#include "ending_text.h"
 
-
-typedef struct {
-    void *image;
-    s32 line;
-    s32 width;
-    s32 height;
-    s32 x;
-    s32 y;
-    s32 pitch;
-    u8 *text;
-} TextDraw;
 
 extern u16 D_0017FAD2;
-extern u8 D_0017FC48;
-extern u8 *D_00182870;
+extern u8 gTextHalfWidth;
+extern u8 *gTextWork;
 extern u8 *D_00182878;
 
-extern u8 func_00179A30(u16);
-extern void func_00179A40(u16 *, s32 *, s32 *);
-extern void func_00179D18(TextDraw *);
-extern void func_0017A5D8(u8 *, u16, s32);
-extern void func_0017A638(u16, s32, s32, s32);
+extern u8 FontIsHalfWidth(u16);
+extern void FontGlyphMargins(u16 *, s32 *, s32 *);
+extern void TextUploadRect(TextDraw *);
+extern void TextFill(u8 *, u16, s32);
+extern void FontDrawGlyph(u16, s32, s32, s32);
 
-void func_0017A390(TextDraw *draw, s32 count) {
+void TextRenderSjisString(TextDraw *draw, s32 count) {
     s32 n = 0;
     s32 x = 0;
     s32 line = 0;
@@ -34,12 +24,12 @@ void func_0017A390(TextDraw *draw, s32 count) {
     s32 total;
 
     if (D_0017FAD2 & 2) {
-        func_0017A5D8(D_00182878, 0, draw->pitch * 0x30);
+        TextFill(D_00182878, 0, draw->pitch * 0x30);
     } else {
-        func_0017A5D8(D_00182870, 0, draw->pitch * 0x30);
+        TextFill(gTextWork, 0, draw->pitch * 0x30);
     }
     if (text == NULL) {
-        func_00179D18(draw);
+        TextUploadRect(draw);
         return;
     }
     if (count > 0) do {
@@ -59,17 +49,17 @@ void func_0017A390(TextDraw *draw, s32 count) {
                 text++;
             }
         }
-        func_00179A40(&code, &left, &width);
+        FontGlyphMargins(&code, &left, &width);
         if (x != 0) {
             x -= left;
         }
         if (D_0017FAD2 & 2) {
-            func_0017A638(code, draw->pitch, x * 0xC + draw->x, 0);
+            FontDrawGlyph(code, draw->pitch, x * 0xC + draw->x, 0);
         } else {
-            func_0017A638(code, draw->pitch, x + line * 0xC, 0);
+            FontDrawGlyph(code, draw->pitch, x + line * 0xC, 0);
         }
-        D_0017FC48 = func_00179A30(code);
-        if (D_0017FC48 == 0) {
+        gTextHalfWidth = FontIsHalfWidth(code);
+        if (gTextHalfWidth == 0) {
             total = left + width;
             n += 2;
             if ((u32)(total + 3) >= 0x1A) {
@@ -98,5 +88,5 @@ void func_0017A390(TextDraw *draw, s32 count) {
     if (D_0017FAD2 & 2) {
         draw->x = 0;
     }
-    func_00179D18(draw);
+    TextUploadRect(draw);
 }

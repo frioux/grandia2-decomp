@@ -4,16 +4,16 @@
 extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXANIM D_00241000;
+extern NJS_TEXANIM gMenuScreenIconAnim;
 extern NJS_TEXANIM D_002417A8;
-extern NJS_TEXANIM D_00241C80;
+extern NJS_TEXANIM gMenuSkillKindIconAnim;
 extern NJS_TEXANIM gMenuArrowAnim;
 
-void func_001BBBC8(s32 n, f32 x, f32 y) {
+void MenuDrawSkillKindIcon(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = &D_00241C80;
+    sprite.tanim = &gMenuSkillKindIconAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
@@ -61,7 +61,7 @@ void MenuDrawScreenIcon(s32 n, f32 x, f32 y) {
     NJS_SPRITE sprite;
 
     sprite.tlist = &gMenuTexList;
-    sprite.tanim = &D_00241000;
+    sprite.tanim = &gMenuScreenIconAnim;
     sprite.ang = 0;
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;

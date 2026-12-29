@@ -117,25 +117,25 @@ typedef struct  {
     f32 target;
 } Dim00123488;
 extern Unit00123488 D_00161B18_[] asm("btlUnits");
-extern Dim00123488 D_0016D720;
-extern s32 D_0016189C;
-extern void func_0012B4D0(s32);
-extern void func_0012BD28(f32);
-extern s32 func_0010CD10(Unit00123488 *);
+extern Dim00123488 btlLightFade;
+extern s32 btlFogPending;
+extern void EnvStageSetFlags(s32);
+extern void EnvSkySetBrightness(f32);
+extern s32 BtlAreaTargetMask(Unit00123488 *);
 
-void func_00123488(Unit00123488 *unit, s32 flags, s32 frames, f32 target) {
+void BtlLightFadeStart(Unit00123488 *unit, s32 flags, s32 frames, f32 target) {
     s32 i;
     u32 bit;
     s32 aimed;
     Unit00123488 *other;
-    D_0016D720.target = target;
-    D_0016D720.flags = flags;
+    btlLightFade.target = target;
+    btlLightFade.flags = flags;
     if (flags & 0x10) {
-        func_0012B4D0(0x11);
-        func_0012BD28(1.0f);
-        D_0016189C = 1;
+        EnvStageSetFlags(0x11);
+        EnvSkySetBrightness(1.0f);
+        btlFogPending = 1;
     } else {
-        func_0012B4D0(1);
+        EnvStageSetFlags(1);
     }
     if (frames <= 0) {
         frames = 1;
@@ -149,7 +149,7 @@ void func_00123488(Unit00123488 *unit, s32 flags, s32 frames, f32 target) {
             if (unit->partner != 0) {
                 D_00161B18_[unit->partner].flags |= 0x10;
             }
-            aimed = func_0010CD10(unit);
+            aimed = BtlAreaTargetMask(unit);
             for (bit = 0x800, other = &D_00161B18_[11]; bit != 0; bit >>= 1, other--) {
                 if (aimed & bit) {
                     other->flags |= 0x10;
@@ -159,8 +159,8 @@ void func_00123488(Unit00123488 *unit, s32 flags, s32 frames, f32 target) {
                 }
             }
         }
-        D_0016D720.step = (D_0016D720.target - D_0016D720.now) / ((f32) frames);
+        btlLightFade.step = (btlLightFade.target - btlLightFade.now) / ((f32) frames);
     } else {
-        D_0016D720.step = (1.0f - D_0016D720.now) / ((f32) frames);
+        btlLightFade.step = (1.0f - btlLightFade.now) / ((f32) frames);
     }
 }

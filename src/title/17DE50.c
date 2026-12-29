@@ -19,9 +19,9 @@ extern s32 CardClosePort();
 extern s32 CardUpdate();
 extern s32 CardFileName();
 extern s32 CardGetState();
-extern s32 D_00187C28;
+extern s32 gTitleDebugMenu;
 
-void func_0017DE50(s32 slot, s32 *flags) {
+void CardCheckPorts(s32 slot, s32 *flags) {
     u8 stat[0x20];
     u8 name[0x10];
     s32 count;
@@ -31,7 +31,7 @@ void func_0017DE50(s32 slot, s32 *flags) {
     s32 n;
 
     count = 10;
-    if (D_00187C28 != 0) {
+    if (gTitleDebugMenu != 0) {
         count = 0x17;
     }
     if (slot != 0xFF) {

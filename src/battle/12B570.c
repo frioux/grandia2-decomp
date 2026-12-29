@@ -12,27 +12,27 @@ typedef struct Node {
     struct Node *sibling;
 } Node;
 
-extern s32 func_00122D90(s32 i);
+extern s32 EnvLightPickForBoxGa(s32 i);
 
 /* Draws a chain of model nodes, choosing the draw routine for each. */
-void func_0012B570(Node *node, s32 i) {
+void EnvStageDrawSiblings(Node *node, s32 i) {
     (*(void (**)(void))njPushMatrixExSlot)();
     njTranslate(0, node->position[0], node->position[1], node->position[2]);
     njRotateXYZ(0, node->angle[0], node->angle[1], node->angle[2]);
     njScale(0, node->scale[0], node->scale[1], node->scale[2]);
-    if (func_00122D90(i) == 0) {
+    if (EnvLightPickForBoxGa(i) == 0) {
         njCnkEasyDrawModel(node->model);
     } else {
         njCnkGaMultiDrawModel(node->model);
     }
     njPopMatrixEx();
     if (node->sibling != 0) {
-        func_0012B570(node->sibling, i + 16);
+        EnvStageDrawSiblings(node->sibling, i + 16);
     }
 }
 
 /* Draws a tree of model nodes, by one of two draw routines. */
-void func_0012B660(s32 other, Node *node) {
+void EnvStageDrawTree(s32 other, Node *node) {
     (*(void (**)(void))njPushMatrixExSlot)();
     njTranslate(0, node->position[0], node->position[1], node->position[2]);
     njRotateXYZ(0, node->angle[0], node->angle[1], node->angle[2]);
@@ -45,11 +45,11 @@ void func_0012B660(s32 other, Node *node) {
         }
     }
     if (node->child != 0) {
-        func_0012B660(other, node->child);
+        EnvStageDrawTree(other, node->child);
     }
     njPopMatrixEx();
     if (node->sibling != 0) {
-        func_0012B660(other, node->sibling);
+        EnvStageDrawTree(other, node->sibling);
     }
 }
 
@@ -71,11 +71,11 @@ typedef struct {
 } Range0012B768;
 
 extern View0012B768 btlCameraShot;
-extern s32 func_00123278(void *, s32);
-extern void func_0012B660(s32, Node *);
+extern s32 EnvLightSelectForZoneGa(void *, s32);
+extern void EnvStageDrawTree(s32, Node *);
 
 /* Draws the parts of the stage that the camera can see. */
-void func_0012B768(Node *part, Range0012B768 *range) {
+void EnvStageDrawVisible(Node *part, Range0012B768 *range) {
     s32 angle;
     s32 lit;
     s32 distance;
@@ -91,7 +91,7 @@ void func_0012B768(Node *part, Range0012B768 *range) {
             }
         }
     }
-    lit = func_00123278(range, 0);
+    lit = EnvLightSelectForZoneGa(range, 0);
     (*(void (**)(void))njPushMatrixExSlot)();
     njTranslate(0, part->position[0], part->position[1], part->position[2]);
     njRotateXYZ(0, part->angle[0], part->angle[1], part->angle[2]);
@@ -104,11 +104,11 @@ void func_0012B768(Node *part, Range0012B768 *range) {
         }
     }
     if (part->child != 0) {
-        func_0012B660(lit, part->child);
+        EnvStageDrawTree(lit, part->child);
     }
     njPopMatrixEx();
 next:
     if (part->sibling != NULL) {
-        func_0012B768(part->sibling, range + 1);
+        EnvStageDrawVisible(part->sibling, range + 1);
     }
 }

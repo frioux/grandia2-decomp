@@ -52,7 +52,7 @@ static inline f32 FlatDistance(f32 x, f32 z, Point *p) {
 }
 
 /* Files the sides of a border that a circle reaches. */
-void func_001DCA38(Border *b, Point *pos, f32 r) {
+void MapWallSlideCylinder(Border *b, Point *pos, f32 r) {
     Point *p1 = b->points;
     s32 i;
     f32 away = FlatDistance(b->x, b->z, pos);

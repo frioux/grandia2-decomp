@@ -33,7 +33,7 @@ s32 EvtFlagSetByType(s16, s16, s32);
 void FldObjMoveVelocity(void *, f32 *, s32, f32);
 void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 void VecRotateY(f32 *, s32);
-void func_00227DD8(s32);
+void GuestPerchStep(s32);
 
 void OccChrMoveForward(OccEntry *o) {
     OccChrMove *a = (OccChrMove *)o->params.raw;
@@ -148,7 +148,7 @@ void OccChrMoveForward(OccEntry *o) {
         break;
     }
     case 4:
-        func_00227DD8(0x59 - o->timer);
+        GuestPerchStep(0x59 - o->timer);
         NO_TAIL_CALL();
         return;
     default:

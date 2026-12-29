@@ -15,11 +15,11 @@ typedef struct {
     s32 target;
 } Object;
 
-extern Unk162468 D_00162468[];
-extern void func_0011A2C8(void *object, s32 command);
+extern Unk162468 btlEnemyUnits[];
+extern void BtlUnitSetState(void *object, s32 command);
 
-void func_0015C630(Object *object) {
-    Unk162468 *actors = D_00162468;
+void AiCriticalNearestToAct(Object *object) {
+    Unk162468 *actors = btlEnemyUnits;
     s32 i;
     f32 best = 9999.9f;
     f32 position;
@@ -36,5 +36,5 @@ void func_0015C630(Object *object) {
             }
         }
     }
-    func_0011A2C8(object, 0x86);
+    BtlUnitSetState(object, 0x86);
 }

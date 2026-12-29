@@ -13,10 +13,10 @@ void func_01852310(s32 a0) {
     case 1:
         if (ArchiveReadAsync(5, 0x146, 0)) {
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 0);
-            *(s32 *)v4 = func_0010F748(((u8 *)&v8));
+            *(s32 *)v4 = BtlChunkUnpackAlloc(((u8 *)&v8));
             v8 = PackEntry(*(s32 *)(*(s32 *)btlReadBufferPtr), 2);
             if (v8 != *(s32 *)(*(s32 *)btlReadBufferPtr)) {
-                M(s32, v4, 0x4) = func_0010F748(((u8 *)&v8));
+                M(s32, v4, 0x4) = BtlChunkUnpackAlloc(((u8 *)&v8));
             } else {
                 M(s32, v4, 0x4) = 0;
             }

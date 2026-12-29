@@ -6,12 +6,12 @@
 typedef struct { s32 w[3]; } Block12;
 
 extern u8 btlUnitsPtr[];
-extern s32 func_019F3FD8(s32);
-extern s32 func_019F4360(s32);
+extern s32 BtlMod19FMovePay(s32);
+extern s32 BtlMod19FMoveRelease(s32);
 extern s32 func_019F4FD0(s32);
 extern s32 func_019F5330(s32);
 extern s32 func_019F53B0();
-extern s32 func_019F56C0();
+extern s32 BtlMod19FCameraShot();
 
 void func_019F4640(s32 a0) {
     s32 v4;
@@ -32,9 +32,9 @@ void func_019F4640(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_019F3FD8(a0))) break;
-            CameraStart(0, 0, a0, func_019F56C0);
-            M(s32, a0, 0x118) = func_0010F410(20);
+            if (!(BtlMod19FMovePay(a0))) break;
+            CameraStart(0, 0, a0, BtlMod19FCameraShot);
+            M(s32, a0, 0x118) = BattleAlloc(20);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0x8) = 1;
             M(s32, v4, 0xc) = M(s32, v8, 0x50);
@@ -44,7 +44,7 @@ void func_019F4640(s32 a0) {
             M(s32, a0, 0x54)++;
         case 1:
             if (M(s32, v8, 0x58) < 4) {
-                func_0010C1B0(v8);
+                BtlUnitTurnToTarget(v8);
                 M(s32, a0, 0xa8) = M(s32, v8, 0xa8);
             }
             func_019F4FD0(a0);
@@ -103,7 +103,7 @@ void func_019F4640(s32 a0) {
         case 1:
             if (M(s32, a0, 0x4c) >= 10) {
                 M(f32, a0, 0x3c) = 0.5f;
-                func_0015E058();
+                EffectAdvanceStep();
                 M(s32, a0, 0x54)++;
             }
             break;
@@ -115,7 +115,7 @@ void func_019F4640(s32 a0) {
     case 3:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            func_0010C908(a0, (M(f32, a0, 0x44) + 0.5f));
+            BtlMotionSetTime(a0, (M(f32, a0, 0x44) + 0.5f));
             M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
@@ -135,8 +135,8 @@ void func_019F4640(s32 a0) {
             M(s32, v8, 0xc0) = 1;
             M(f32, v8, 0xc8) = (((f32)(((struct { u8 pad[0x104]; struct { s16 a; u8 p[58]; } e[1]; } *)v10)->e[M(s32, v8, 0x74)].a)) * 0.0001f);
             SoundSetVolume(126, 255, 245);
-            func_0011A400(*(s32 *)a0);
-            func_019F4360(a0);
+            BtlSchedActFinish(*(s32 *)a0);
+            BtlMod19FMoveRelease(a0);
             func_019F5330(a0);
         }
         break;

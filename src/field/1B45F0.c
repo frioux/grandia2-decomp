@@ -16,12 +16,12 @@ typedef struct {
 } MenuState;
 
 
-extern MenuAnims D_00240948;
+extern MenuAnims gMenuTacticsChoiceAnims;
 extern Unused D_00240A38;
 extern NJS_TEXLIST gMenuTexList;
 extern MovingWindow *gMovingWindows;
 extern MenuState gMenuState;
-extern s32 D_00246818; /* the screen drawn last */
+extern s32 gMenuTacticsLastChosen; /* the screen drawn last */
 extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
 extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
@@ -30,7 +30,7 @@ extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
 void MenuTacticsDrawChoices(s32 chosen) {
     NJS_SPRITE sprite;
     Unused unused = D_00240A38;
-    MenuAnims anims = D_00240948;
+    MenuAnims anims = gMenuTacticsChoiceAnims;
     s32 current = gMenuState.current;
     MovingWindow *window = gMovingWindows;
     s32 i;
@@ -43,7 +43,7 @@ void MenuTacticsDrawChoices(s32 chosen) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    if (chosen != 0 || D_00246818 != 0) {
+    if (chosen != 0 || gMenuTacticsLastChosen != 0) {
         MenuDrawScreenIcon(6, 32.0f, 40.0f);
         MenuDrawTextCell(anims.anim, 1, 70.0f, 44.0f);
     }
@@ -60,5 +60,5 @@ void MenuTacticsDrawChoices(s32 chosen) {
         }
         njSetPaletteBankNumG(0x89000002, 0);
     }
-    D_00246818 = chosen;
+    gMenuTacticsLastChosen = chosen;
 }

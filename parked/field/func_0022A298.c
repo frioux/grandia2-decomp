@@ -2,7 +2,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s8 D_00239ECC;
+extern s8 gFieldPlayFramesThisTick;
 extern void *gFieldWorkBuffer;
 extern void *D_0023B378;
 extern void * FieldHeapAlloc();
@@ -145,9 +145,9 @@ loop_15:
         (*(s8 *)((u8 *)(arg0) + 4)) = (s8) ((u8) (*(s8 *)((u8 *)(arg0) + 4)) + 1);
         
     case 1:
-        var_a0 = &D_00239ECC;
+        var_a0 = &gFieldPlayFramesThisTick;
         temp_f20_2 = (f32) (*(s8 *)((u8 *)(arg0) + 5));
-        if (D_00239ECC != 0) {
+        if (gFieldPlayFramesThisTick != 0) {
             var_s1_6 = 9;
             if (temp_f20_2 < 60.0f) {
 loop_25:

@@ -7,7 +7,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 extern u128 sceGsResetPackets[];
 
-void func_00285720(void) {
+void sceGsResetPath(void) {
     register u32 t __asm__("$4");
 
     *(volatile u32 *)0x10003C10 = 1;
@@ -112,7 +112,7 @@ typedef struct {
 
 Info *sceGsGetGParam(void);
 void sceGsDefDispEnv(DispEnv *, s16, s16, s16, s16, s16);
-s16 func_00286C98(s16, s16, s16);
+s16 sceGszbufaddr(s16, s16, s16);
 s32 sceGsSetDefDrawEnv(DrawEnv *, s16, s16, s16, s16, s16);
 s32 sceGsSetDefClear(Clear *, s16, s16, s16, s16, s16, u8, u8, u8, u8, u32);
 
@@ -140,7 +140,7 @@ void sceGsSetDefDBuff(DBuff *db, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm, s16
     db->giftag1.EOP = 1;
     db->giftag1.NREG = 1;
     db->giftag1.REGS0 = 0xE;
-    fbp = func_00286C98(psm, w, h);
+    fbp = sceGszbufaddr(psm, w, h);
     if ((*(u64 *) gp & 0x0000FFFF0000FFFFLL) == 0x100000001LL || gp->unk0 == 0) {
         half = fbp >> 1;
         db->disp[1].dispfb.FBP = half;

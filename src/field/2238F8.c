@@ -54,10 +54,10 @@ typedef struct {
 } Vec223958;
 
 extern S23B18C *gFldRainSplashes;
-extern f32 D_0023B1AC;
+extern f32 gFldRainSpread;
 extern S223830Cam *CamGet(void);
 extern f32 OccRandSpread(f32);
-extern s32 func_00224278(Vec223958 *, f32 *);
+extern s32 FldRainGroundHeight(Vec223958 *, f32 *);
 
 void FldRainSplashSpawn(s32 i) {
     S23B18C *e = &gFldRainSplashes[i];
@@ -70,10 +70,10 @@ void FldRainSplashSpawn(s32 i) {
     e->active = 1;
     e->unk3 = 4;
     cam = CamGet();
-    pos.x = cam->x + OccRandSpread(D_0023B1AC);
+    pos.x = cam->x + OccRandSpread(gFldRainSpread);
     pos.y = cam->y;
-    pos.z = cam->z + OccRandSpread(D_0023B1AC);
-    if (func_00224278(&pos, ground) == 1) {
+    pos.z = cam->z + OccRandSpread(gFldRainSpread);
+    if (FldRainGroundHeight(&pos, ground) == 1) {
         e->x = pos.x;
         e->y = ground[0] + 1.0f;
         e->z = pos.z;

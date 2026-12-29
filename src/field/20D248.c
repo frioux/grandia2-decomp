@@ -17,7 +17,7 @@ typedef struct {
 } Fixed;
 
 extern SlotList *gFieldPartyModels;
-extern Fixed D_002484F8[];
+extern Fixed gFieldPartyExtraMembers[];
 
 void *PartyGetMemberById(s32 id) {
     s32 i;
@@ -29,7 +29,7 @@ void *PartyGetMemberById(s32 id) {
         return 0;
     }
     if (id >= 8) {
-        return &D_002484F8[id];
+        return &gFieldPartyExtraMembers[id];
     }
     for (i = 0; i < gFieldPartyModels->count; i++) {
         if (gFieldPartyModels->slots[i].used != 0 && gFieldPartyModels->slots[i].id == id) {

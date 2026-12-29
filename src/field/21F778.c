@@ -25,7 +25,7 @@ typedef struct  {
 } S21F778Tex;
 extern s32 *gFldBgList;
 extern S21F778 *FldBgGet(s32);
-extern void func_00233A88(s32);
+extern void TexMapIdAdd(s32);
 extern s32 TexEntryLoad(void *);
 extern S21F778Model *TexEntryFindOrFree(s32);
 
@@ -48,7 +48,7 @@ void FldBgLoadTextures(s32 id) {
                         tex = (*((S21F778Tex *(**)(s32)) memAllocSlot))(file->size);
                         draw = (void (**)(S21F778Tex *, void *)) sysLzExpandSlot;
                         (*draw)(tex, file + 1);
-                        func_00233A88(tex->buffer);
+                        TexMapIdAdd(tex->buffer);
                         TexEntryLoad(tex);
                         (*((void (**)(S21F778Tex *)) memFreeSlot))(tex);
                     } else {

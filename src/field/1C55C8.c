@@ -56,7 +56,7 @@ typedef struct {
 } Item1C5698;
 
 extern Pack1C5698 *gSaveData;
-extern Item1C5698 *mapModelTable;
+extern Item1C5698 *gItemTable;
 extern s32 *gMenuItemLists;
 extern Pack1C5698 *gMenuPartyChanges;
 
@@ -64,7 +64,7 @@ extern Pack1C5698 *gMenuPartyChanges;
 s32 ShopBuy(s32 shop, s32 slot, s32 ask, s32 number) {
     Pack1C5698 copy;
     Pack1C5698 *pack = gSaveData;
-    Item1C5698 *items = mapModelTable;
+    Item1C5698 *items = gItemTable;
     u32 cost;
     s32 index;
 

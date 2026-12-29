@@ -71,7 +71,7 @@ extern Point *njVertexBuffer;
 extern Draw thModifierVolumeNode;
 extern MeshSlot sysHeapNodes[];
 
-void func_00261460(s16 *indices) {
+void thModifierVolumeGenerate(s16 *indices) {
     s32 index;
     s32 count;
     s32 extra;

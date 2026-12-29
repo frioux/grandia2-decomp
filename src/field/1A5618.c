@@ -1,15 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    s8 who;
-    s8 count;
-    s8 limit;
-    s8 unk3;
-} Skill;
-
-typedef struct {
-    Skill skill[6];
-} Set;
+#include "field_skill.h"
 
 typedef struct {
     u8 pad0[0x1A];
@@ -38,11 +28,10 @@ typedef struct {
     u8 *text;
 } TextRender;
 
-extern Item *mapModelTable;
-extern Entry *D_0023A384;
-extern Set *D_0023A378;
-extern s32 D_002388E4;
-extern s32 D_002388EC;
+extern Item *gItemTable;
+extern Entry *gSetSkillTable;
+extern s32 gMenuNoHelpText;
+extern s32 gMenuLockedSkillHelpText;
 extern s32 gMenuHeadingTexList;
 
 void TextRenderSjisString(TextRender *render, s32 length);
@@ -51,9 +40,9 @@ void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 /* Draws the name of the skill in slot `index` of skill `id`'s set (or entry
  * `index` when `id` is -1), or a placeholder while the set's points are short. */
 void MenuDrawSetSkillName(s32 id, s32 index) {
-    Item *item = mapModelTable;
-    Set *set = D_0023A378;
-    Entry *entry = D_0023A384;
+    Item *item = gItemTable;
+    BookSkillSet *set = gSetSkillBookTable;
+    Entry *entry = gSetSkillTable;
     u8 *base = (u8 *) item;
     s32 total;
     s32 i;
@@ -66,9 +55,9 @@ void MenuDrawSetSkillName(s32 id, s32 index) {
         set += ((Link *) (base + item->link))->set;
         total = 0;
         for (i = 0; i < 6; i++) {
-            total += set->skill[i].count;
+            total += set->skill[i].rank;
         }
-        entry += set->skill[index].who;
+        entry += set->skill[index].skill;
     } else {
         if (index == id) {
             return;
@@ -77,7 +66,7 @@ void MenuDrawSetSkillName(s32 id, s32 index) {
     }
     if (id != -1 || index != id) {
         if (total < set->skill[index].limit) {
-            TextDrawSjisProportional(D_002388EC, &gMenuHeadingTexList, 0, 0x200);
+            TextDrawSjisProportional(gMenuLockedSkillHelpText, &gMenuHeadingTexList, 0, 0x200);
         } else {
             TextRender r;
 
@@ -92,6 +81,6 @@ void MenuDrawSetSkillName(s32 id, s32 index) {
             TextRenderSjisString(&r, 0x28);
         }
     } else {
-        TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+        TextDrawSjisProportional(gMenuNoHelpText, &gMenuHeadingTexList, 0, 0x200);
     }
 }

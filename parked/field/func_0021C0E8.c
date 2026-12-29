@@ -30,10 +30,10 @@ typedef struct {
 } S21C0E8Actor;
 
 extern u8 D_0023980B;
-extern u8 D_0023980C;
+extern u8 gDebugDispFlags;
 extern s32 ChrTenantGetCount(void);
 extern S21C0E8Actor *ChrTenantGet(s32);
-extern void func_0021B808(void *, f32);
+extern void ShadowDrawModel(void *, f32);
 
 void func_0021C0E8(void) {
     s32 mask;
@@ -42,7 +42,7 @@ void func_0021C0E8(void) {
     s32 j;
     S21C0E8Actor *actor;
 
-    if (D_0023980C & 2) {
+    if (gDebugDispFlags & 2) {
         mask = (s8)D_0023980B >> 1;
         if (mask != 0) {
             count = ChrTenantGetCount();
@@ -58,13 +58,13 @@ void func_0021C0E8(void) {
                             continue;
                         }
                     }
-                    func_0021B808(actor->model, actor->time);
+                    ShadowDrawModel(actor->model, actor->time);
                     if (actor->data != 0 && actor->data->split != 0) {
                         for (j = 1; j < 4; j++) {
                             void *p = *(void **)((u8 *)actor->data + j * 16 + 0x1C);
 
                             if (p != 0) {
-                                func_0021B808(p, actor->time);
+                                ShadowDrawModel(p, actor->time);
                             }
                         }
                     }

@@ -24,7 +24,7 @@ typedef struct {
 
 extern Chr001D8CB0 *PartyMemberGet(s32 index);
 extern s32 ChrTenantMoveToward(Act001D8CB0 *act, f32 *pos, s32 arg2, s32 arg3);
-extern s16 D_00239842;
+extern s16 gPartyCount;
 
 s32 ChrTenantOpWalkToLeader(void *arg0, Act001D8CB0 *o, s32 arg2, s32 frames) {
     Model001D8CB0 *m;
@@ -39,7 +39,7 @@ s32 ChrTenantOpWalkToLeader(void *arg0, Act001D8CB0 *o, s32 arg2, s32 frames) {
         o->state = 11;
         o->timer = frames;
     }
-    m = PartyMemberGet(D_00239842 - 1)->model;
+    m = PartyMemberGet(gPartyCount - 1)->model;
     o->pos[0] = m->pos[0];
     o->pos[1] = m->pos[1];
     o->pos[2] = m->pos[2];

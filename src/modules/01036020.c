@@ -37,7 +37,7 @@ void func_01036020(s32 a0) {
         v40.w = 0xffffffff;
         v40.sb[3] = ((s32)(*(f32 *)vC * 255.0f));
         njSetQuadTexture(0, v40.w);
-        func_001191E8(((u8 *)v20), D_01045E20, M(f32, vC, 0x4), M(f32, vC, 0x8), M(f32, vC, 0xc), v10);
+        BtlSpriteDraw3d(((u8 *)v20), D_01045E20, M(f32, vC, 0x4), M(f32, vC, 0x8), M(f32, vC, 0xc), v10);
     }
     if (0.0f < M(f32, v4, 0x20)) {
         v20[0] = v20[1] = ((njSin(((s32)(M(f32, v4, 0x20) * 16384.0f))) * 3.0f) + 3.0f);
@@ -45,7 +45,7 @@ void func_01036020(s32 a0) {
         v40.sb[3] = ((s32)(M(f32, v4, 0x20) * 255.0f));
         njSetQuadTexture(0, v40.w);
         v40.w = UnitPartPosition(*(s32 *)a0, 19);
-        func_001191E8(((u8 *)v20), D_01045E20, *(f32 *)v40.w, M(f32, v40.w, 0x4), M(f32, v40.w, 0x8), v10);
+        BtlSpriteDraw3d(((u8 *)v20), D_01045E20, *(f32 *)v40.w, M(f32, v40.w, 0x4), M(f32, v40.w, 0x8), v10);
     }
     njQuadTextureEnd();
     njColorBlendingMode(0, 8);

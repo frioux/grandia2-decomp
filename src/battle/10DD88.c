@@ -5,7 +5,7 @@ typedef struct {
     f32 m[29];
 } Unk0010DD88;
 
-void func_0010DD88(Unk0010DD88 *src) {
+void BtlDrawScrollAspect(Unk0010DD88 *src) {
     Unk0010DD88 copy = *src;
 
     copy.m[12] *= 0.91f;

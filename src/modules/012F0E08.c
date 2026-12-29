@@ -57,7 +57,7 @@ void func_012F0E08(s32 a0, s32 a1) {
                     v34 = ((v10 * v10) + (v18 * v18));
                     if (v34 <= 1e+04f) {
                         if ((M(s32, a1, 0x13c)) & v38) {
-                            func_0011CE28(a0, v20, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v20, 0x80)), (M(f32, a0, 0x88) - M(f32, v20, 0x88)))) * 65536.0) / 6.283184)));
+                            BtlHitResolve(a0, v20, ((s32)((((double)atan2f((M(f32, a0, 0x80) - M(f32, v20, 0x80)), (M(f32, a0, 0x88) - M(f32, v20, 0x88)))) * 65536.0) / 6.283184)));
                             M(s32, a1, 0x13c) = ((M(s32, a1, 0x13c)) ^ v38);
                         } else {
                             UnitHitReaction(v20, M(s32, v20, 0xa8), 0.0f, v40);

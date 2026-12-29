@@ -45,9 +45,9 @@ extern void FieldStateBattle(void);
 extern s32 FieldGetState(void);
 extern s32 FieldErrorGet(void);
 extern void FieldReadUpdate(void);
-extern void func_00221FF0(void);
+extern void ScreenFadeDrawAll(void);
 extern void FogRestore(void);
-extern s32 D_00239440;
+extern s32 gFieldLoadingSignFreed;
 
 /* One frame of the field: docs/binaries.md. */
 s32 FieldFrameTick(void) {
@@ -77,15 +77,15 @@ s32 FieldFrameTick(void) {
         break;
     case 1:
         FieldStateMapChange();
-        if (D_00239440 == 0) {
+        if (gFieldLoadingSignFreed == 0) {
             FieldDrawLoadingSign();
         }
         break;
     case 2:
-        if (D_00239440 == 0) {
+        if (gFieldLoadingSignFreed == 0) {
             FieldFreeLoadingSign();
         }
-        D_00239440 = 1;
+        gFieldLoadingSignFreed = 1;
         FieldStatePlay();
         break;
     case 3:
@@ -102,7 +102,7 @@ s32 FieldFrameTick(void) {
         break;
     }
     SndUpdateSlots();
-    func_00221FF0();
+    ScreenFadeDrawAll();
     FieldReadUpdate();
     return 0;
 }

@@ -11,10 +11,10 @@ extern s32 D_00236534;
 extern s32 D_00236538;
 extern s32 D_0023653C;
 extern s32 D_00236540[];
-extern u8 *D_00236E44;
+extern u8 *gSaveTimeOfDayPtr;
 extern s32 D_00239ED0;
 extern s32 *fldModelTable;
-extern char D_0023C508[];
+extern char gDebugProgramCursorMark[];
 extern s32 D_00245890;
 extern s32 D_00245894;
 extern s32 D_002458C0;
@@ -29,7 +29,7 @@ s32 FieldGetState(void);
 void FieldMapRequest(s32 map, s32 entry);
 s32 FieldMapListGet(s32 index);
 s32 FieldMapListNearestIndex(s32 map);
-char *func_00207788(s32 value);
+char *NoteLogNameGet(s32 value);
 
 
 void DebugMapJumpPage(void) {
@@ -177,7 +177,7 @@ void DebugMapJumpPage(void) {
                 }
                     break;
                 case 3: {
-                    u8 *flag = D_00236E44;
+                    u8 *flag = gSaveTimeOfDayPtr;
                     s32 value = *flag;
                     D_00236530 = 4;
                     if (gFieldPad->pressed & 0x80) {
@@ -321,7 +321,7 @@ void DebugMapJumpPage(void) {
         }
     }
     njPrint(0xA0002, STR_0023C750);
-    njPrintC((D_00236530 + 5) | 0x10000, D_0023C508);
+    njPrintC((D_00236530 + 5) | 0x10000, gDebugProgramCursorMark);
     njPrint(0x20004, STR_0023C760, gFieldMap);
     (*((s32 (**)(s32, const char *, ...)) njPrintSlot))(0x20005, STR_0023C778, D_00236534);
     if (showStep) {
@@ -418,13 +418,13 @@ void DebugMapJumpPage(void) {
         s32 minutes;
         s32 seconds;
         njPrint(0x20008, STR_0023C7B0, D_002458D0);
-        njPrint(0x20009, STR_0023C7E8, D_00236540[*D_00236E44]);
+        njPrint(0x20009, STR_0023C7E8, D_00236540[*gSaveTimeOfDayPtr]);
         njPrint(0x2000A, STR_0023C7F8, *fldModelTable);
-        func_0025F2C8(&minutes, &seconds);
+        syMallocStat(&minutes, &seconds);
         njPrint(0x2000B, STR_0023C808, minutes);
         njPrint(0x2000C, STR_0023C820, seconds);
     }
     if (D_00239ED0 != 0) {
-        njPrintC(0x1000D, func_00207788(D_00239ED0));
+        njPrintC(0x1000D, NoteLogNameGet(D_00239ED0));
     }
 }

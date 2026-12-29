@@ -6,19 +6,19 @@ typedef struct {
     u32 color0, color1, color2, color3;
     s16 u0, v0, u1, v1, u2, v2, u3, v3;
 } Quad;
-extern Quad D_001828A0[24];
+extern Quad gEndingLineQuads[24];
 
-void func_0017D180(void) {
+void EndingHeapAlloc(void) {
     (*(void (**)(void))memAllocSlot)();
 }
 
-void func_0017D1A8(void) {
+void EndingHeapFree(void) {
     (*(void (**)(void))memFreeSlot)();
 }
 
-void func_0017D1D0(void) {
+void EndingInitLineQuads(void) {
     s32 i;
-    Quad *q = D_001828A0;
+    Quad *q = gEndingLineQuads;
 
     for (i = 0; i < 24; i++) {
         q->x0 = 64.0f;

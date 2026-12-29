@@ -40,18 +40,18 @@ typedef struct {
 } Move;
 
 extern Move *gPartyMoves;
-extern Choice *D_00161AF4;
-extern f32 D_00166058[];
+extern Choice *btlEggSpells;
+extern f32 btlUnitMpCostRate[];
 
-s32 func_0015B810(Actor *actor, s32 move) {
+s32 AiSelectSpell(Actor *actor, s32 move) {
     Choice *choices;
     s32 i;
 
     if (!(actor->status & 0x20) && actor->kind >= 700 && !(actor->flags & 0x800)) {
-        choices = D_00161AF4 + (actor->kind * 18 - 700 * 18);
+        choices = btlEggSpells + (actor->kind * 18 - 700 * 18);
         for (i = 0; i < 18; i++) {
             if (choices[i].move == move && choices[i].level > 0 &&
-                actor->unk13C >= (s32)floorf(gPartyMoves[choices[i].move].cost * D_00166058[actor->index] + 0.001f)) {
+                actor->unk13C >= (s32)floorf(gPartyMoves[choices[i].move].cost * btlUnitMpCostRate[actor->index] + 0.001f)) {
                 actor->move = choices[i].move;
                 actor->level = choices[i].level;
                 return 1;

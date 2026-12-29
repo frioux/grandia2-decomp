@@ -8,7 +8,7 @@ extern s32 sceCdInit(s32);
 extern s32 sceCdMmode(s32);
 extern s32 sceSifRebootIop(const char *);
 extern s32 sceSifSyncIop(void);
-extern void func_002A8E80(void);
+extern void sceSifInitIopHeap(void);
 extern void sceSifLoadFileReset(void);
 extern void sceFsReset(void);
 extern void iopLoadModule(const char *path);
@@ -37,7 +37,7 @@ void sdInit(void) {
     while (sceSifSyncIop() == 0) {
     }
     sceSifInitRpc(0);
-    func_002A8E80();
+    sceSifInitIopHeap();
     sceSifLoadFileReset();
     sceCdInit(0);
     sceCdMmode(2);

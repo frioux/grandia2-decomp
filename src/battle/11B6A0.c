@@ -22,17 +22,17 @@ typedef struct {
 
 extern s32 btlPhase;
 extern s32 btlActingUnit;
-extern s32 D_00164E98[];
-extern Unk001656D0 D_001656D0;
-extern void func_00146F30(void);
-extern void func_001472B8(void);
-extern void func_00148CB8(void);
-extern void func_00125100(void);
-extern void func_0011B338(BattleUnit *);
-extern void func_00148470(void);
-extern void func_0011AA18(Unit0011B6A0 *);
+extern s32 btlUnitBlend[];
+extern Unk001656D0 btlChar3Gauge;
+extern void BtlStartUpdate(void);
+extern void BtlStartDraw(void);
+extern void BtlResultDraw(void);
+extern void EnvShadowDraw(void);
+extern void UnitDraw(BattleUnit *);
+extern void BtlResultUpdate(void);
+extern void UnitTurnTick(Unit0011B6A0 *);
 
-void func_0011B6A0(void) {
+void BtlUpdate(void) {
     s32 i;
     s32 j;
     s32 *seen;
@@ -40,13 +40,13 @@ void func_0011B6A0(void) {
 
     switch (btlPhase) {
     case 1:
-        func_00146F30();
+        BtlStartUpdate();
         break;
     case 2:
-        func_00148470();
+        BtlResultUpdate();
         break;
     }
-    seen = D_00164E98;
+    seen = btlUnitBlend;
     for (j = 11; j >= 0; j--) {
         *seen++ = 0;
     }
@@ -58,17 +58,17 @@ void func_0011B6A0(void) {
     unit = (Unit0011B6A0 *)btlUnits;
     for (i = 0; i < 12; i++) {
         if (unit->state >= 2) {
-            func_0011AA18(unit);
+            UnitTurnTick(unit);
         }
         unit++;
     }
-    if (D_001656D0.timer >= 2 && btlPhase == 0x80 && btlActingUnit == i) {
-        D_001656D0.timer--;
+    if (btlChar3Gauge.timer >= 2 && btlPhase == 0x80 && btlActingUnit == i) {
+        btlChar3Gauge.timer--;
     }
 }
 
 /* Draws what lies over the battle in its closing states, and the actors. */
-void func_0011B7E0(void) {
+void BtlDraw(void) {
     s32 i;
     BattleUnit *unit;
 
@@ -76,17 +76,17 @@ void func_0011B7E0(void) {
     case 0:
         return;
     case 1:
-        func_001472B8();
+        BtlStartDraw();
         break;
     case 2:
-        func_00148CB8();
+        BtlResultDraw();
         break;
     }
     njControl3D(0x2500);
-    func_00125100();
+    EnvShadowDraw();
     for (i = 11, unit = btlUnits; i >= 0; i--, unit++) {
         if (unit->state >= 2) {
-            func_0011B338(unit);
+            UnitDraw(unit);
         }
     }
     njControl3D(0x100);

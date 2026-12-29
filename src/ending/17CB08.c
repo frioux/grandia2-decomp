@@ -1,18 +1,11 @@
 #include "common.h"
 #include "battle.h"
-#include "snd_manager.h"
+#include "sound_slots.h"
 
-typedef struct {
-    s8 state;
-    s8 kind;
-    s8 bank;
-    u8 unk3;
-    s32 unk4;
-} SoundStatus;
 extern SoundWork endingSndManager;
 extern s32 gSavedStream;
 extern s32 gSavedStreamSlot;
-extern s32 D_0018322C;
+extern s32 gSavedStreamPosition;
 
 void SoundSuspend(void) {
     s32 i;
@@ -30,9 +23,9 @@ void SoundSuspend(void) {
                         found = 1;
                         gSavedStreamSlot = i;
                         gSavedStream = slot->sound;
-                        D_0018322C = (status.unk4 >> 8) - 1;
+                        gSavedStreamPosition = (status.position >> 8) - 1;
                     }
-                } else if (!(endingSndManager.slots[i].unk1 & 1)) {
+                } else if (!(endingSndManager.slots[i].flags & 1)) {
                     slot->used = 0;
                     slot->sound = 0;
                 }

@@ -5,11 +5,11 @@ extern void *PartyGetMemberById(s32);
 extern void MdlPoolSelect(void *);
 extern s32 MdlPoolResetData();
 extern s32 TexChunksLoad(s32, s32);
-extern s32 func_00234278(s32);
-extern s32 D_0023A160;
+extern s32 TexListCreate(s32);
+extern s32 gFieldPartyExtraModelPool;
 extern s32 gFldModelPool;
-extern s32 D_00248734;
-extern s32 D_0024873C;
+extern s32 gFieldPartyExtraTexData;
+extern s32 gFieldPartyExtraTexSize;
 
 typedef struct {
     u8 pad0[8];

@@ -54,13 +54,13 @@ typedef struct Areas {
 
 extern Areas *evtAreas;
 extern s32 evtAreaUse;
-extern s32 D_00238F00;
-extern s32 D_00238F04;
-extern s32 D_00239888;
-extern s32 D_0023988C;
-extern s32 D_002397F4;
+extern s32 gEvtAreaPartyInsideMask;
+extern s32 gEvtAreaTenantInsideMask;
+extern s32 gEvtAreaStepSoundPriority;
+extern s32 gEvtAreaStepSound;
+extern s32 gFieldInputLock;
 
-void func_001CEDF8(s32);
+void PartyMoveFlagWrite(s32);
 Member *PartyMemberGet(s32);
 Foe *ChrTenantGet(s32);
 Prop *FldObjGet(s32);
@@ -90,11 +90,11 @@ void EvtAreaUpdate(void) {
     }
     pushed = 0;
     n = evtAreas->count;
-    D_00239888 = 0;
-    D_00238F00 = 0;
-    D_00238F04 = 0;
-    func_001CEDF8(3);
-    if (!(D_002397F4 & 1)) {
+    gEvtAreaStepSoundPriority = 0;
+    gEvtAreaPartyInsideMask = 0;
+    gEvtAreaTenantInsideMask = 0;
+    PartyMoveFlagWrite(3);
+    if (!(gFieldInputLock & 1)) {
         pushed = gFieldPad->pressed & 4;
     }
     for (i = 0; i < n; i++) {
@@ -204,21 +204,21 @@ void EvtAreaUpdate(void) {
                 a->result |= (hit & 0xF) << 4;
                 break;
             }
-            if (a->target == 3 && (a->result & 0x11) == 0x11 && a->start >= D_00239888) {
-                D_00239888 = a->start;
-                D_0023988C = a->count;
+            if (a->target == 3 && (a->result & 0x11) == 0x11 && a->start >= gEvtAreaStepSoundPriority) {
+                gEvtAreaStepSoundPriority = a->start;
+                gEvtAreaStepSound = a->count;
             }
             break;
         case 1:
             if (EvtAreaHitTest(PartyLeaderGetPosition(), a, 40.0f)) {
-                func_001CEDF8(2);
+                PartyMoveFlagWrite(2);
             }
             break;
         case 4:
             for (j = 1; j < 10; j++) {
                 m = PartyGetMemberById(j);
                 if (m != 0 && EvtAreaHitTest(m->model->pos, a, 40.0f)) {
-                    D_00238F00 |= 1 << j;
+                    gEvtAreaPartyInsideMask |= 1 << j;
                     if (m->model->pressed < 4) {
                         m->model->pressed++;
                     }
@@ -226,7 +226,7 @@ void EvtAreaUpdate(void) {
             }
             for (j = 0; (e = ChrTenantGet(j)) != 0; j++) {
                 if (EvtAreaHitTest(e->model->pos, a, e->radius)) {
-                    D_00238F04 |= 1 << j;
+                    gEvtAreaTenantInsideMask |= 1 << j;
                     if (e->model->pressed < 4) {
                         e->model->pressed++;
                     }
@@ -237,12 +237,12 @@ void EvtAreaUpdate(void) {
     }
     for (j = 1; j < 10; j++) {
         m = PartyGetMemberById(j);
-        if (m != 0 && !((D_00238F00 >> j) & 1) && m->model->pressed != 0) {
+        if (m != 0 && !((gEvtAreaPartyInsideMask >> j) & 1) && m->model->pressed != 0) {
             m->model->pressed--;
         }
     }
     for (j = 0; (e = ChrTenantGet(j)) != 0; j++) {
-        if (!((D_00238F04 >> j) & 1) && e->model->pressed != 0) {
+        if (!((gEvtAreaTenantInsideMask >> j) & 1) && e->model->pressed != 0) {
             e->model->pressed--;
         }
     }

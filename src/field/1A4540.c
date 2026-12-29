@@ -1,9 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    s16 unk0;
-    s16 id;
-} Member;
+#include "field_party.h"
 
 typedef struct {
     s16 unk0;
@@ -17,12 +13,12 @@ extern Party gParty;
 
 s32 EvtScnrFlagGet(s32 flag);
 s32 ScriptVarRead(s32 kind, s32 index);
-Member *PartyMemberGet(s32 index);
 
+/* lists the members the menu shows: the party, or the one a shop is for */
 void MenuBuildPartyOrder(void) {
     s32 i;
     s32 seen;
-    Member *member;
+    FieldActor *member;
 
     gMenuMemberCount = 0;
     if (EvtScnrFlagGet(0x8DF)) {
@@ -36,12 +32,12 @@ void MenuBuildPartyOrder(void) {
         member = PartyMemberGet(i);
         if (member != NULL) {
             seen++;
-            if (!EvtScnrFlagGet((u16)(member->id + 0x84F))) {
-                gMenuMembers[gMenuMemberCount] = member->id - 1;
-                if (member->id == 7) {
+            if (!EvtScnrFlagGet((u16)(member->chrNo + 0x84F))) {
+                gMenuMembers[gMenuMemberCount] = member->chrNo - 1;
+                if (member->chrNo == 7) {
                     gMenuMemberStates[gMenuMemberCount] = 3;
                 } else {
-                    gMenuMemberStates[gMenuMemberCount] = member->id - 1;
+                    gMenuMemberStates[gMenuMemberCount] = member->chrNo - 1;
                 }
                 gMenuMemberCount++;
             }

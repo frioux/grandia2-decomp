@@ -4,7 +4,7 @@
 extern s32 D_0016F54C;
 extern s32 D_0016F554;
 
-void func_00131EF8(void) {
+void BtlDropModelsRelease(void) {
     njReleaseTexture(D_0016F54C);
     njReleaseTexture(D_0016F554);
 }

@@ -14,8 +14,8 @@ void func_0103D9F8(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else if (a1 == 25) {
         movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
     } else if (a1 == 85) {
-        PanelSetValue(4, 16, 1);
-        func_001332E0(1);
+        IpPanelSetMode(4, 16, 1);
+        IpGaugeSetShown(1);
     } else if (a1 == 97) {
         M(s32, v10, 0x54)++;
     } else if (a1 == 144) {

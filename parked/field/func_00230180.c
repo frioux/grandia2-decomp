@@ -4,12 +4,12 @@
 
 extern s16 D_0023BA78;
 extern void ChrObjSetMotionNumberMiniGameDraw();
-extern s32 func_00231588();
-extern s16 D_002498B0;
-extern void *D_002498A4;
+extern s32 LaneGameTryCatch();
+extern s16 gLaneGameRunnerDelay;
+extern void *gLaneGameRunner;
 extern f32 D_00249880;
 extern s16 D_002498AC;
-extern s16 D_002498A8;
+extern s16 gLaneGameRunnerAction;
 extern s16 D_002498AE;
 
 void func_00230180(void) {
@@ -22,27 +22,27 @@ void func_00230180(void) {
     s32 temp_v1_3;
     u8 *var_v1;
     u8 *temp_v0;
-    if (D_002498B0 > 0) {
+    if (gLaneGameRunnerDelay > 0) {
         if (D_0023BA78 >= 0) {
             D_0023BA78 = -1;
-            var_v1 = *((u8 **) (((u8 *) D_002498A4) + 0x24));
+            var_v1 = *((u8 **) (((u8 *) gLaneGameRunner) + 0x24));
             var_f0 = (*((f32 *) (((u8 *) var_v1) + 0x10))) + 2.0f;
         } else {
             D_0023BA78 = 1;
-            var_v1 = *((u8 **) (((u8 *) D_002498A4) + 0x24));
+            var_v1 = *((u8 **) (((u8 *) gLaneGameRunner) + 0x24));
             var_f0 = (*((f32 *) (((u8 *) var_v1) + 0x10))) - 2.0f;
         }
         *((f32 *) (((u8 *) var_v1) + 0x10)) = var_f0;
-        temp_v0 = D_002498A4;
+        temp_v0 = gLaneGameRunner;
         *((s32 *) (((u8 *) temp_v0) + 0x20)) = -0x4000;
         ChrObjSetMotionNumberMiniGameDraw(*((u8 **) (((u8 *) temp_v0) + 0x24)), 1);
         return;
     }
     if (D_0023BA78 == 0) {
-        D_00249880 = *((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 0x10));
+        D_00249880 = *((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 0x10));
     } else {
         D_0023BA78 = 0;
-        *((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 0x10)) = (f32) D_00249880;
+        *((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 0x10)) = (f32) D_00249880;
     }
     if (D_002498AC > 0) {
         var_v0 = ((u16) D_002498AC) - 1;
@@ -53,7 +53,7 @@ void func_00230180(void) {
         block_12:
         D_002498AC = var_v0;
     }
-    temp_v1 = D_002498A8;
+    temp_v1 = gLaneGameRunnerAction;
     switch (temp_v1) {
         case 0:
             var_v0_2 = 7;
@@ -64,7 +64,7 @@ void func_00230180(void) {
             }
         } else {
             block_69:
-            D_002498A8 = var_v0_2;
+            gLaneGameRunnerAction = var_v0_2;
         }
         default:
             break;
@@ -94,7 +94,7 @@ void func_00230180(void) {
         }
             break;
         case 3:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 0x10))) <= 650.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 0x10))) <= 650.0f) {
             var_v0_2 = 4;
             if (!((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x80)) {
                 var_v0_2 = 1;
@@ -108,7 +108,7 @@ void func_00230180(void) {
             break;
         case 4:
             var_v0_2 = 2;
-            if (!((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 0x10))) <= 300.0f)) {
+            if (!((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 0x10))) <= 300.0f)) {
             var_v0_2 = 5;
             if ((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x40) {
                 goto block_69;
@@ -118,7 +118,7 @@ void func_00230180(void) {
         }
             break;
         case 5:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 0x10))) >= 650.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 0x10))) >= 650.0f) {
             var_v0_2 = 6;
             if (!((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x40)) {
                 var_v0_2 = 1;
@@ -131,9 +131,9 @@ void func_00230180(void) {
         }
             break;
         case 6:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 0x10))) >= 1000.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 0x10))) >= 1000.0f) {
             block_39:
-            D_002498A8 = 0;
+            gLaneGameRunnerAction = 0;
         } else {
             var_v0_2 = 3;
             if ((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x80) {
@@ -142,10 +142,10 @@ void func_00230180(void) {
         }
             break;
         case 7:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 8))) >= 4360.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 8))) >= 4360.0f) {
             var_v0_2 = 0xD;
-            if (func_00231588() == 0) {
-                D_002498A8 = 0xA;
+            if (LaneGameTryCatch() == 0) {
+                gLaneGameRunnerAction = 0xA;
                 D_002498AE = 0xA;
             } else {
                 goto block_69;
@@ -153,22 +153,22 @@ void func_00230180(void) {
         }
             break;
         case 8:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 8))) >= 4360.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 8))) >= 4360.0f) {
             var_v0_2 = 0xE;
-            if (func_00231588() == 0) {
+            if (LaneGameTryCatch() == 0) {
                 var_a0 = 0xB;
                 block_51:
                 D_002498AE = 0xA;
-                D_002498A8 = var_a0;
+                gLaneGameRunnerAction = var_a0;
             } else {
                 goto block_69;
             }
         }
             break;
         case 9:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 8))) >= 4360.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 8))) >= 4360.0f) {
             var_v0_2 = 0xF;
-            if (func_00231588() == 0) {
+            if (LaneGameTryCatch() == 0) {
                 var_a0 = 0xC;
                 goto block_51;
             }
@@ -196,7 +196,7 @@ void func_00230180(void) {
             var_v0_2 = 0xF;
             goto block_69;
         case 13:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 8))) <= 4200.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 8))) <= 4200.0f) {
             var_v0_2 = 3;
             if ((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x80) {
                 goto block_69;
@@ -205,7 +205,7 @@ void func_00230180(void) {
         }
             break;
         case 14:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 8))) <= 4200.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 8))) <= 4200.0f) {
             temp_v1_3 = *((s32 *) (((u8 *) gFieldPad) + 8));
             var_v0_2 = 4;
             if (!(temp_v1_3 & 0x80)) {
@@ -218,7 +218,7 @@ void func_00230180(void) {
         }
             break;
         case 15:
-            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) D_002498A4) + 0x24)))) + 8))) <= 4200.0f) {
+            if ((*((f32 *) (((u8 *) (*((u8 **) (((u8 *) gLaneGameRunner) + 0x24)))) + 8))) <= 4200.0f) {
             var_v0_2 = 5;
             if (!((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x80)) {
                 var_v0_2 = 2;

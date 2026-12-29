@@ -1,14 +1,14 @@
 #include "common.h"
 
 extern u8 gParty[];
-extern s16 D_00239842;
+extern s16 gPartyCount;
 
 u8 *PartyGetState(void) {
     return gParty;
 }
 
 s16 PartyGetCount(void) {
-    return D_00239842;
+    return gPartyCount;
 }
 
 void func_001CBB68(void *arg0, s32 arg1, s32 arg2) {

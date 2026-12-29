@@ -1,7 +1,7 @@
-// Parked: score 1725.
+// Parked: score 1556.
 #include "common.h"
 
-typedef struct {
+typedef struct  {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -13,8 +13,7 @@ typedef struct {
     f32 dy;
     s32 frames;
 } Moving;
-
-typedef struct {
+typedef struct  {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -23,17 +22,18 @@ typedef struct {
     f32 unk14;
     f32 unk18;
 } Window;
+extern void MenuDrawWindowDivider();
 
-extern void func_00180640(Window *w);
-
-void func_00180A80(Moving *m) {
+void MenuMovingWindowDrawDivider(Moving *m) {
     Window w;
-
     if (m->frames != 0) {
         m->frames--;
         m->x += m->dx;
         m->y += m->dy;
     }
-    w = *(Window *)m;
-    func_00180640(&w);
+    w = *((Window *) m);
+    do {
+    }
+    while (0);
+    MenuDrawWindowDivider(&w, m);
 }

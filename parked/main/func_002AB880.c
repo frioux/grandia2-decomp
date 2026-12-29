@@ -3,7 +3,7 @@
  * second with movz. */
 #include "common.h"
 
-s32 func_002AB880(const u8 *s1, const u8 *s2, u32 n) {
+s32 memcmp(const u8 *s1, const u8 *s2, u32 n) {
     if (n >= 0x10 && !(((long)s1 | (long)s2) & 0xF)) {
         do {
             s128 d;

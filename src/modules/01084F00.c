@@ -130,7 +130,7 @@ void func_01084F00(s32 a0, s32 a1) {
     if (M(s32, a1, 0x4) == 2) {
         M(s32, a1, 0x8)++;
         if (M(s32, a1, 0x8) >= 24) {
-            func_001304C8(M(s32, a1, 0x14));
+            PointTrailFree(M(s32, a1, 0x14));
             *(s32 *)a1 = 0;
         }
     }

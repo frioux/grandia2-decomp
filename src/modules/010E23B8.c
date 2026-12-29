@@ -2,7 +2,7 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-void func_010E23B8(s32 a0, s32 a1) {
+void BtlMod10ECameraShot(s32 a0, s32 a1) {
     s32 v8;
     v8 = ((M(s32, a1, 0xc)) + 128);
     M(f32, a0, 0x34) = *(f32 *)v8;

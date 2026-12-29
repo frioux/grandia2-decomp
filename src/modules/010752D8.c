@@ -14,7 +14,7 @@ void func_010752D8(s32 a0) {
     vC = 0;
     for (; vC < 12; vC = (vC + 1), v8 = (v8 + 8)) {
         if (*(s32 *)v8 <= 0) continue;
-        func_00117C88(((struct { u8 pad[12]; struct { s32 a; } e[1]; } *)v4)->e[vC].a, 0, 16);
+        ModelTreeScrollUv(((struct { u8 pad[12]; struct { s32 a; } e[1]; } *)v4)->e[vC].a, 0, 16);
         switch (*(s32 *)v8) {
         case 1:
             M(f32, v8, 0x4) = (M(f32, v8, 0x4) + 0.125f);
@@ -48,10 +48,10 @@ void func_010752D8(s32 a0) {
         }
         if (M(f32, v4, 0x160) <= 0.0f) {
             EnvShadowSetLightBlend(0.0f);
-            func_00121848(M(s32, v4, 0x15c));
+            EnvLightFree(M(s32, v4, 0x15c));
             M(s32, v4, 0x15c) = -1;
         } else {
-            func_00121AB0(M(s32, v4, 0x15c), M(f32, v4, 0x160));
+            EnvLightSetIntensity(M(s32, v4, 0x15c), M(f32, v4, 0x160));
             EnvShadowSetLightBlend(M(f32, v4, 0x160));
         }
     }

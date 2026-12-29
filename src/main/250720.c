@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern char D_002E6218[];
+extern char vmsLcdBootImage[];
 extern void vmsLcdUpdate(char *);
 
 void vmsLcdUpdateBoot(void) {
-    vmsLcdUpdate(D_002E6218);
+    vmsLcdUpdate(vmsLcdBootImage);
 }
 
-void func_00250730(void) {
+void sysDiscErrorStub(void) {
 }
 
 extern volatile s32 sysBootVsyncCount;

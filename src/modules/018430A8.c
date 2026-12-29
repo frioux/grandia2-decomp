@@ -9,7 +9,7 @@ extern u8 btlUnitsPtr[];
 extern u8 btlActingUnitPtr[];
 extern u8 gSpecialBattlePtr[];
 extern s32 func_018441A0(s32, s32, s32, s32);
-extern s32 func_01844A00();
+extern s32 BtlMod184CameraShot2();
 
 void func_018430A8(s32 a0) {
     s32 v4;
@@ -109,7 +109,7 @@ void func_018430A8(s32 a0) {
             if (M(s32, vC, 0x4) >= 97) {
                 v14 = 0;
                 while (v14 < M(s32, v4, 0xef4)) {
-                    CameraStart(0, 128, a0, func_01844A00);
+                    CameraStart(0, 128, a0, BtlMod184CameraShot2);
                     ((struct { u8 pad[0xd74]; struct { s32 a; u8 p[92]; } e[1]; } *)v4)->e[v14].a = 7;
                     ((struct { u8 pad[0xd78]; struct { s32 a; u8 p[92]; } e[1]; } *)v4)->e[v14].a = 0;
                     v14 = (v14 + 1);
@@ -127,14 +127,14 @@ void func_018430A8(s32 a0) {
                 if (!v10) {
                     M(s32, v4, 0xd68) = 0;
                     if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-                        func_0010C988(((u8 *)v20), 1);
+                        BtlFindOpenSpots(((u8 *)v20), 1);
                         M(f32, a0, 0x8c) = v20[0];
                         M(f32, a0, 0x94) = v20[1];
                     }
                     M(Block12, a0, 128) = M(Block12, a0, 140);
                     M(s32, a0, 0xa8) = ((s32)((((double)atan2f((M(f32, v8, 0x80) - M(f32, a0, 0x80)), (M(f32, v8, 0x88) - M(f32, a0, 0x88)))) * 65536.0) / 6.283184));
                     M(s32, vC, 0x48) = 0;
-                    func_0011CE28(a0, v8, ((M(s32, a0, 0xa8)) + 0x8000));
+                    BtlHitResolve(a0, v8, ((M(s32, a0, 0xa8)) + 0x8000));
                     M(s32, a0, 0x54)++;
                 } else {
                     UnitHitReaction(v8, (((M(s32, vC, 0x3c)) + 0x8000) & 0xffff), 0.0f, 3);

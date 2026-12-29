@@ -7,7 +7,7 @@ extern SceMpegMbSlots _sceMpegMbSlots;
 void _sceMpegError(s32);
 void _sceMpegFinishMacroblock(s32);
 s32 _addBlock(u8 *, s32, s32);
-s32 func_0028B3D8(u8 *, s32);
+s32 _sceMpegPutBlock(u8 *, s32);
 extern u8 _sceMpegIntraSkipMbStr[];
 void _sceMpegFinishMacroblock(s32 arg0) {
     s32 i;
@@ -22,16 +22,16 @@ void _sceMpegFinishMacroblock(s32 arg0) {
         _sceMpegError(_sceMpegIntraSkipMbStr);
     }
     if (_sceMpegMbSlots.slot[arg0].intra != 0) {
-        func_0028B3D8(_sceMpegMbSlots.slot[arg0].dst, _sceMpegMbSlots.slot[arg0].blockBuf);
+        _sceMpegPutBlock(_sceMpegMbSlots.slot[arg0].dst, _sceMpegMbSlots.slot[arg0].blockBuf);
     } else if (_sceMpegMbSlots.slot[arg0].skipped != 0) {
-        func_0028B3D8(_sceMpegMbSlots.slot[arg0].dst, _sceMpegSprPred);
+        _sceMpegPutBlock(_sceMpegMbSlots.slot[arg0].dst, _sceMpegSprPred);
     } else {
         _addBlock(_sceMpegMbSlots.slot[arg0].dst, _sceMpegSprPred, _sceMpegMbSlots.slot[arg0].blockBuf);
     }
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028A668(void *p) {
+void _sceMpegMcPutLuma(void *p) {
     asm volatile(
         ".set noreorder\n"
         "lw $5, 0x14($4)\n"
@@ -67,7 +67,7 @@ void func_0028A668(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028A6E0(void *p) {
+void _sceMpegMcPutChroma(void *p) {
     asm volatile(
         ".set noreorder\n"
         "lw $5, 0x14($4)\n"
@@ -112,7 +112,7 @@ void func_0028A6E0(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028A778(void *p) {
+void _sceMpegMcPutLumaY(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -165,7 +165,7 @@ void func_0028A778(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028A830(void *p) {
+void _sceMpegMcPutChromaY(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -225,7 +225,7 @@ void func_0028A830(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028A900(void *p) {
+void _sceMpegMcPutLumaX(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -275,7 +275,7 @@ void func_0028A900(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028A9B0(void *p) {
+void _sceMpegMcPutChromaX(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -329,7 +329,7 @@ void func_0028A9B0(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028AA68(void *p) {
+void _sceMpegMcPutLumaXY(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -399,7 +399,7 @@ void func_0028AA68(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028AB60(void *p) {
+void _sceMpegMcPutChromaXY(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -471,7 +471,7 @@ void func_0028AB60(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028AC60(void *p) {
+void _sceMpegMcAvgLuma(void *p) {
     asm volatile(
         ".set noreorder\n"
         "lw $5, 0x14($4)\n"
@@ -519,7 +519,7 @@ void func_0028AC60(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028AD08(void *p) {
+void _sceMpegMcAvgChroma(void *p) {
     asm volatile(
         ".set noreorder\n"
         "lw $5, 0x14($4)\n"
@@ -570,7 +570,7 @@ void func_0028AD08(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028ADB8(void *p) {
+void _sceMpegMcAvgLumaY(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -635,7 +635,7 @@ void func_0028ADB8(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028AEA0(void *p) {
+void _sceMpegMcAvgChromaY(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -701,7 +701,7 @@ void func_0028AEA0(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028AF88(void *p) {
+void _sceMpegMcAvgLumaX(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -763,7 +763,7 @@ void func_0028AF88(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028B068(void *p) {
+void _sceMpegMcAvgChromaX(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -823,7 +823,7 @@ void func_0028B068(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028B138(void *p) {
+void _sceMpegMcAvgLumaXY(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"
@@ -905,7 +905,7 @@ void func_0028B138(void *p) {
 }
 
 /* hand-written MMI: motion compensation */
-void func_0028B260(void *p) {
+void _sceMpegMcAvgChromaXY(void *p) {
     asm volatile(
         ".set noreorder\n"
         "pnor $25, $0, $0\n"

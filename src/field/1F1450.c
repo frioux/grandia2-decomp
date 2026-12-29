@@ -17,11 +17,11 @@ typedef struct OccCam {
 void FldRainStart(void *);
 void FldRainGetSetup(CamState *, f32 *);
 void FldRainSetSetup(CamState *, s32);
-void func_00222998(void);
+void FldRainUpdate(void);
 void FldRainSetFlags(void *, s32);
 void FldRainFree(void);
 
-void func_001F1450(OccEntry *o) {
+void OccRainForward(OccEntry *o) {
     OccCam *s = (OccCam *)o->params.raw;
     CamState cam;
     f32 extra[12];
@@ -37,7 +37,7 @@ void func_001F1450(OccEntry *o) {
             cam.v[13] = 0;
             FldRainSetSetup(&cam, 0x2000);
             for (i = 0; i < s->frames; i++) {
-                func_00222998();
+                FldRainUpdate();
             }
             cam.v[13] = v;
             FldRainSetSetup(&cam, 0x2000);

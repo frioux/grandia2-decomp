@@ -5,19 +5,19 @@ typedef struct  {
     s32 unk210;
 } Unk00161804;
 extern s32 btlStartMode;
-extern Unk00161804 *D_00161804;
+extern Unk00161804 *btlHandoff;
 extern s32 ArchiveRead(s32, s32, s32);
-extern u32 D_0016CC04;
+extern u32 btlFontData;
 extern u32 D_0016CC08;
 
-void func_001166F0(void) {
+void TextFontLoad(void) {
     if (btlStartMode == 0) {
-        D_0016CC04 = ArchiveRead(2, 3, 0);
-        if (D_0016CC04 == 0) {
+        btlFontData = ArchiveRead(2, 3, 0);
+        if (btlFontData == 0) {
             return;
         }
     } else {
-        D_0016CC04 = D_00161804->unk210;
+        btlFontData = btlHandoff->unk210;
     }
     D_0016CC08 = ArchiveRead(2, 4, 0);
 }

@@ -14,7 +14,7 @@ typedef struct {
 
 /* A value that falls, bounces back at a quarter of the speed and comes to
  * rest at 0.1, with sound 9 on the first landing. */
-void func_00132D48(Bouncer *b) {
+void BtlDropItemUpdate(Bouncer *b) {
     f32 height = b->height;
     f32 velocity = b->velocity;
 
@@ -71,37 +71,37 @@ typedef struct {
 } View00132E38;
 
 extern Light00132E38 btlLight;
-extern Model00132E38 *D_0016F560[];
-extern u8 D_00161AC8[];
-extern f32 D_00164E58[];
-extern View00132E38 D_001655E8;
-extern void *D_0016F558;
+extern Model00132E38 *btlDropItemModels[];
+extern u8 btlShadowTexList[];
+extern f32 envShadowMatrix[];
+extern View00132E38 envStageParam;
+extern void *btlDropItemTexList;
 extern void DrawViewSet(s32);
 
 /* Draws the model of a unit with the stage's lights, and its shadow. */
-void func_00132E38(Unit00132E38 *unit) {
+void BtlDropItemDraw(Unit00132E38 *unit) {
     f32 direction[4];
     Model00132E38 *model;
 
-    njSetTexture(D_0016F558);
+    njSetTexture(btlDropItemTexList);
     njCnkSetSimpleLightColor(btlLight.ambient[1], btlLight.ambient[2], btlLight.unk1C);
     njCnkSetSimpleLightIntensity(btlLight.ambient[0] * btlLight.unk0, btlLight.unk8);
     (*(s32 (**)(s32, f32 *, f32 *))njCalcVectorSlot)(0, btlLight.direction, direction);
     njCnkSetSimpleLight(direction[0], direction[1], direction[2]);
-    model = D_0016F560[unit->id];
+    model = btlDropItemModels[unit->id];
     model->x = unit->x;
     model->y = unit->y;
     model->z = unit->z;
     njCnkSimpleDrawObject(model);
-    njSetTexture(D_00161AC8);
+    njSetTexture(btlShadowTexList);
     njPushMatrixEx();
-    njMultiMatrix(0, D_00164E58);
-    njCnkSetEasyLightColor((f32)(D_001655E8.colour[0] >> 16) * 0.00390625f,
-                                          (f32)(D_001655E8.colour[1] >> 8) * 0.00390625f,
-                                          (f32)D_001655E8.colour[2] * 0.00390625f);
+    njMultiMatrix(0, envShadowMatrix);
+    njCnkSetEasyLightColor((f32)(envStageParam.colour[0] >> 16) * 0.00390625f,
+                                          (f32)(envStageParam.colour[1] >> 8) * 0.00390625f,
+                                          (f32)envStageParam.colour[2] * 0.00390625f);
     njCnkSetEasyLightIntensity(0.0f, 1.0f);
     njCnkSetEasyLight(0.0f, 0.0f, 1.0f);
-    (*(void (**)(Model00132E38 *))njCnkEasyDrawObjectSlot)(D_0016F560[unit->id]);
+    (*(void (**)(Model00132E38 *))njCnkEasyDrawObjectSlot)(btlDropItemModels[unit->id]);
     njPopMatrixEx();
     DrawViewSet(0);
 }

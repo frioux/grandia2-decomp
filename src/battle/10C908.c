@@ -11,7 +11,7 @@ typedef struct {
 
 extern s32 D_00165650;
 
-void func_0010C908(Anim0010C908 *anim, f32 time) {
+void BtlMotionSetTime(Anim0010C908 *anim, f32 time) {
     s16 *key = anim->key;
 
     anim->time = time;
@@ -52,10 +52,10 @@ typedef struct  {
     f32 toZ;
     u8 pad98[0x1BC];
 } Unit0010C988;
-extern Spot0010C988 D_00166230[25];
+extern Spot0010C988 btlOpenSpotCandidates[25];
 extern Unit0010C988 btlUnits[];
 
-void func_0010C988(Spot0010C988 *out, s32 just_one) {
+void BtlFindOpenSpots(Spot0010C988 *out, s32 just_one) {
     f32 best[5];
     s32 chosen[5];
     s32 j;
@@ -72,7 +72,7 @@ void func_0010C988(Spot0010C988 *out, s32 just_one) {
     s32 k;
     for (i = 0; i < 5; i++) {
         best[i] = -50000.0f;
-        for (j = 0, spot = &D_00166230[i * 5]; j < 5; j++, spot++) {
+        for (j = 0, spot = &btlOpenSpotCandidates[i * 5]; j < 5; j++, spot++) {
 nearest = 50000.0f;
 for (unit = btlUnits, k = 0; k < 12; k++, unit++) 
 {
@@ -113,7 +113,7 @@ for (unit = btlUnits, k = 0; k < 12; k++, unit++)
                     most = best[i];
                 }
             }
-            *out = D_00166230[pick];
+            *out = btlOpenSpotCandidates[pick];
         } else {
             share = 1.0f / ((f32) open);
             for (i = 0; i < 4; i++) {
@@ -123,11 +123,11 @@ for (unit = btlUnits, k = 0; k < 12; k++, unit++)
                     }
                 }
             }
-            *out = D_00166230[chosen[i]];
+            *out = btlOpenSpotCandidates[chosen[i]];
         }
     } else {
         for (i = 0; i < 5; i++) {
-            *(out++) = D_00166230[chosen[i]];
+            *(out++) = btlOpenSpotCandidates[chosen[i]];
         }
     }
 }

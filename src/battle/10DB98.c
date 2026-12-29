@@ -13,7 +13,7 @@ typedef struct Node0010DB98 {
     struct Node0010DB98 *next;
 } Node0010DB98;
 
-void func_0010DB98(Node0010DB98 *node, s32 delta) {
+void ModelTexIdAdd(Node0010DB98 *node, s32 delta) {
     u16 *p;
     s32 op;
     u16 word;
@@ -45,7 +45,7 @@ void func_0010DB98(Node0010DB98 *node, s32 delta) {
         }
     }
     if (node->child != 0) {
-        func_0010DB98(node->child, delta);
+        ModelTexIdAdd(node->child, delta);
     }
     if (node->next != 0) {
         node = node->next;

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0023941C;
+extern s32 gCamMatrixStack;
 
-void func_00213330(void) {
-    njInitMatrix(D_0023941C, 0x80, 1);
+void CamMatrixStackInit(void) {
+    njInitMatrix(gCamMatrixStack, 0x80, 1);
 }

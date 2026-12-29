@@ -1,15 +1,15 @@
 #include "common.h"
 #include "slots.h"
 
-extern s16 D_0023AF1C;
-extern f32 D_0023AF38;
-extern f32 D_0023AF40;
-extern f32 D_0023AF44;
-extern f32 D_0023AF48;
+extern s16 gFieldNodeDrawMode;
+extern f32 gFldLightAmbientIntensity;
+extern f32 gFldLightColorR;
+extern f32 gFldLightColorG;
+extern f32 gFldLightColorB;
 extern s32 FogIsOn(void);
 
-void func_0021A890(s32 arg0, s32 arg1) {
-    s32 flags = D_0023AF1C;
+void ModelDrawModeEnd(s32 arg0, s32 arg1) {
+    s32 flags = gFieldNodeDrawMode;
 
     if (flags & 8) {
         njPopMatrixEx();
@@ -19,37 +19,37 @@ void func_0021A890(s32 arg0, s32 arg1) {
             njFogEnable();
         }
         if (arg1 != 0) {
-            njCnkSetGaMultiAmbient(D_0023AF38 * D_0023AF40, D_0023AF38 * D_0023AF44, D_0023AF38 * D_0023AF48);
+            njCnkSetGaMultiAmbient(gFldLightAmbientIntensity * gFldLightColorR, gFldLightAmbientIntensity * gFldLightColorG, gFldLightAmbientIntensity * gFldLightColorB);
         }
     }
 }
 
-extern s16 D_0023AF1E;
-extern s16 D_0023AF20;
+extern s16 gModelSpecularLevel;
+extern s16 gModelSpecularMode;
 extern s8 D_0023AF17;
 extern s8 D_0023AF18;
-extern s8 D_0023AF19;
+extern s8 gModelLightKind;
 extern s32 D_0023AFE8;
-extern void func_0021AC10(s32);
+extern void ModelApplyBillboard(s32);
 
-void func_0021A940(void *obj, s32 keep) {
-    s32 flags = (s16)*(u16 *)&D_0023AF1C;
+void ModelDrawModeBegin(void *obj, s32 keep) {
+    s32 flags = (s16)*(u16 *)&gFieldNodeDrawMode;
 
     if (flags & 8) {
         {
             u32 flat = flags & 0x10;
 
-            func_0021AC10(flat > 0);
+            ModelApplyBillboard(flat > 0);
         }
     }
     if (flags & 4) {
         func_0025DD50(0);
     }
     if (flags & 0x300) {
-        D_0023AF19 = (((flags >> 8) & 3) - 1) << 1;
+        gModelLightKind = (((flags >> 8) & 3) - 1) << 1;
     }
     if (flags & 0x20) {
-        switch (D_0023AF19 >> 1) {
+        switch (gModelLightKind >> 1) {
         case 0:
             njCnkSetEasyLightIntensity(0.0f, 1.0f);
             njCnkSetEasyLightColor(1.0f, 1.0f, 1.0f);
@@ -65,18 +65,18 @@ void func_0021A940(void *obj, s32 keep) {
             njCnkSetGaMultiSpotLightSwitch(0, 0);
             break;
         }
-        D_0023AF19 &= 6;
+        gModelLightKind &= 6;
         njFogDisable();
         D_0023AFE8 = 0;
     } else if (flags & 0x40) {
         if (keep != 0) {
             njCnkSetGaMultiLightSwitch(0, 0);
             njCnkSetGaMultiSpotLightSwitch(0, 0);
-            D_0023AF19 = 4;
+            gModelLightKind = 4;
         } else {
-            njCnkSetEasyLightIntensity(0.0f, D_0023AF38);
-            njCnkSetEasyLightColor(D_0023AF40, D_0023AF44, D_0023AF48);
-            D_0023AF19 = 0;
+            njCnkSetEasyLightIntensity(0.0f, gFldLightAmbientIntensity);
+            njCnkSetEasyLightColor(gFldLightColorR, gFldLightColorG, gFldLightColorB);
+            gModelLightKind = 0;
         }
         D_0023AFE8 = 0;
     } else {
@@ -85,15 +85,15 @@ void func_0021A940(void *obj, s32 keep) {
 
             D_0023AF18 = mode;
             if (mode != 0) {
-                D_0023AF19 |= 1;
+                gModelLightKind |= 1;
             }
         }
         if (flags & 0x3000) {
-            D_0023AF1E = (flags >> 12) & 3;
+            gModelSpecularLevel = (flags >> 12) & 3;
             D_0023AF17 = 1;
         }
         if (flags & 0xC000) {
-            D_0023AF20 = (flags >> 14) & 3;
+            gModelSpecularMode = (flags >> 14) & 3;
         }
     }
 }

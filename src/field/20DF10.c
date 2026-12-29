@@ -44,8 +44,8 @@ typedef struct {
     S20DF80List *list;
 } S20DF80;
 
-extern S20DF80Extra *func_00209408(void);
-extern void func_0021CCF8(S20DF80Extra *, u8 *, u8 *);
+extern S20DF80Extra *MdlPoolAllocPart(void);
+extern void ModelCalcBounds(S20DF80Extra *, u8 *, u8 *);
 
 void FldObjSetupNodes(S20DF80 *arg0) {
     S20DF80List *list;
@@ -56,8 +56,8 @@ void FldObjSetupNodes(S20DF80 *arg0) {
     if (arg0 != 0 && (list = arg0->list) != 0 && (node = list->head) != 0) {
         do {
             if (node->unk8 == 0 && node->unk30 != 0) {
-                extra = func_00209408();
-                func_0021CCF8(node->unk30, extra->unkC, extra->unk18);
+                extra = MdlPoolAllocPart();
+                ModelCalcBounds(node->unk30, extra->unkC, extra->unk18);
                 old = node->unk30;
                 node->unk30 = extra;
                 extra->unk8 = old;

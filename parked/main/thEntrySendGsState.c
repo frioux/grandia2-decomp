@@ -14,7 +14,7 @@ typedef struct {
 } GsPacked;
 extern GsPacked thPacketBuffer[];
 extern void th_alphablend(void *);
-extern u64 func_0025FF88(void);
+extern u64 gsGetZbufPage(void);
 extern void vifDirectSend(void *, s32);
 
 void thEntrySendGsState(s32 *mode, Sprite *sprite, s32 half) {
@@ -54,7 +54,7 @@ void thEntrySendGsState(s32 *mode, Sprite *sprite, s32 half) {
     }
     p = &thPacketBuffer[count];
     p->reg = 0x4E;
-    zbp = func_0025FF88();
+    zbp = gsGetZbufPage();
     zbuf = (blend << 32) | 0x3A000000;
     p->u.data = zbp | zbuf;
     vifDirectSend(thPacketBuffer, ++count);

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 extern void CardFreeTextures(void);
-extern void func_001827B8(void);
+extern void MenuBackgroundFree(void);
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -9,19 +9,19 @@ typedef struct {
     s32 unkC;
     s32 unk10;
 } Status17FC98;
-extern u8 D_00187CC0[];
+extern u8 gTitleTexMemList[];
 
-void func_0017B370(void) {
+void CardFreeGraphics(void) {
     CardFreeTextures();
-    func_001827B8();
+    MenuBackgroundFree();
 }
 
-s32 func_0017B390(s32 a) {
+s32 TitleLoadTexture(s32 a) {
     s32 tries = 0;
     Status17FC98 *p;
     s32 result;
 
-    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(D_00187CC0, 0x80);
+    (*(s32 (**)(u8 *, s32))func_002590A8Slot)(gTitleTexMemList, 0x80);
     p = func_00259440();
     do {
         result = njLoadTexture(a);

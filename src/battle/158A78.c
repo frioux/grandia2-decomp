@@ -46,14 +46,14 @@ typedef struct {
     u32 flags;
 } Object;
 
-extern void func_0011A2C8(Object *object, s32 command);
-extern void func_00123488(Object *object, s32 b, s32 c, f32 d);
-extern void func_0011A370(Object *object);
+extern void BtlUnitSetState(Object *object, s32 command);
+extern void BtlLightFadeStart(Object *object, s32 b, s32 c, f32 d);
+extern void BtlSchedActStart(Object *object);
 extern void MessageShow(u8 *text, s32 length, s32 frames);
 extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
 
 /* Starts the enemy's chosen move: pays for it and calls out its name. */
-s32 func_00158A78(Object *object) {
+s32 BtlEnemyMoveBegin(Object *object) {
     EnemyData *can = object->data;
     EnemyMove *move = &can->moves[object->move];
 
@@ -93,7 +93,7 @@ s32 func_00158A78(Object *object) {
         object->unkC0 = 1;
         object->time = move->recovery * 0.0001f;
         object->position = object->home;
-        func_0011A2C8(object, 0x80);
+        BtlUnitSetState(object, 0x80);
         return 0;
     }
     object->sp -= move->cost;
@@ -109,8 +109,8 @@ s32 func_00158A78(Object *object) {
         object->mp = object->maxMp;
     }
     if (move->unnamed == 0) {
-        func_00123488(object, 1, 0x20, 0.25f);
-        func_0011A370(object);
+        BtlLightFadeStart(object, 1, 0x20, 0.25f);
+        BtlSchedActStart(object);
         MessageShow(move->name, 0x12, 0xB4);
         SoundSetVolume(0x7E, 0xE0, 0xF5);
     }

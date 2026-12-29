@@ -13,16 +13,16 @@ typedef struct {
 
 extern s32 btlActingUnit;
 extern Unit0011A370 btlUnits[];
-extern void func_00138F68(void);
+extern void BtlHudReleaseHeld(void);
 
-void func_0011A370(Unit0011A370 *unit) {
+void BtlSchedActStart(Unit0011A370 *unit) {
     s32 i;
     Unit0011A370 *other;
 
     if (btlActingUnit == 0xC) {
         unit->flags |= 8;
         btlActingUnit = unit->id;
-        func_00138F68();
+        BtlHudReleaseHeld();
         other = btlUnits;
         for (i = 11; i >= 0; i--) {
             if (other->timer <= 0 && other->state >= 2) {

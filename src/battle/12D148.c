@@ -26,12 +26,12 @@ typedef struct {
     u8 *unk120;
 } Unk12D148;
 
-extern Unk16E9D8 D_0016E9D8[];
-extern Unk16E9D8Slot *func_0010F410(s32);
+extern Unk16E9D8 fxCastAuras[];
+extern Unk16E9D8Slot *BattleAlloc(s32);
 extern void BattleFree(void *);
 
-void func_0012D148(Unk12D148 *p) {
-    Unk16E9D8 *s = &D_0016E9D8[p->id];
+void FxCastAuraStart(Unk12D148 *p) {
+    Unk16E9D8 *s = &fxCastAuras[p->id];
     s32 i;
     Unk16E9D8Slot *slot;
 
@@ -47,7 +47,7 @@ void func_0012D148(Unk12D148 *p) {
     }
     if (p->id >= 4 && *(s16 *)(p->unk120 + p->unk74 * 0x3C + 0xEE) > 0) {
         s->state = 3;
-        slot = s->data = func_0010F410(0x280);
+        slot = s->data = BattleAlloc(0x280);
         for (i = 0; i < 0x20; i++) {
             slot->unk0 = 0;
             slot++;

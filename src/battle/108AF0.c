@@ -15,78 +15,78 @@ typedef struct  {
     s32 unk4;
     s32 unk8;
 } Unk1656D0;
-extern s32 D_0016189C;
+extern s32 btlFogPending;
 extern s32 btlStartMode;
-extern Arg108AF0 *D_00161804;
-extern void *D_00161878;
+extern Arg108AF0 *btlHandoff;
+extern void *btlWorkBuffer;
 extern s32 gSpecialBattle;
 extern u8 btlOptions[];
-extern u8 D_001655C8[];
-extern s32 D_00161894;
-extern s32 D_00161884;
-extern s32 D_001656DC;
-extern s32 D_00161888;
-extern s32 D_0016188C;
-extern s32 D_00161890;
-extern s32 D_00164B48;
+extern u8 btlStageSetup[];
+extern s32 btlMovieReady;
+extern s32 btlAbortStatus;
+extern s32 btlRageDisabled;
+extern s32 btlSlowSkip;
+extern s32 btlSlowTimer;
+extern s32 btlSlowCounter;
+extern s32 btlPauseState;
 extern s32 btlPhase;
-extern s32 D_00165644;
+extern s32 btlPhaseStep;
 extern s32 btlFrameCount;
 extern s32 D_00165678;
 extern f32 D_001655AC;
-extern Unk1656D0 D_001656D0;
-extern volatile s32 D_0016C31C;
-extern f32 D_0016C320;
-extern void func_00108A78(void);
-extern void func_0010F378(void);
-extern void func_00144860(void);
-extern void func_0010A3D8(void);
-extern void func_0010A498(void);
-extern void func_0012AFA0(void);
+extern Unk1656D0 btlChar3Gauge;
+extern volatile s32 btlElapsedVblanks;
+extern f32 btlStepsToRun;
+extern void BtlScreenTexCreate(void);
+extern void BattlePoolInit(void);
+extern void BtlFileInit(void);
+extern void BtlPartyRecordsInit(void);
+extern void BtlEnemyRecordsInit(void);
+extern void EnvStageLoad(void);
 extern void SoundLoadBanks(void);
 extern void BattleLoad(void);
-extern void func_001259E8(void);
+extern void BtlCamInit(void);
 extern void func_001215C0(void);
-extern void func_00124B08(void);
-extern void func_00125068(void);
-extern void func_0011A088(void);
-extern void func_0012F148(void);
-extern void func_0015DF58(void);
-extern void func_001392C0(void);
-extern void func_0011F670(void);
-extern void func_00120588(void);
+extern void EnvFlareInit(void);
+extern void EnvShadowInit(void);
+extern void BtlUnitsInit(void);
+extern void FxTraceColoursInit(void);
+extern void EffectInit(void);
+extern void BtlTargetMenuInit(void);
+extern void FxHitInit(void);
+extern void BtlSparksInit(void);
 extern void PtclBtlDustInit(void);
-extern void func_0013D840(void);
-extern void func_001330D0(void);
-extern void func_001158A0(void);
-extern void func_00117828(void);
-extern void func_00118230(void);
+extern void BtlMenuInit(void);
+extern void IpInit(void);
+extern void BtlScreenFxInit(void);
+extern void BtlFadeInit(void);
+extern void UnitPartsInit(void);
 extern void TutorialLoad(void);
 extern void func_00131708(void);
-extern void UnitEffectsReset(void);
-extern void func_00147D20(void);
+extern void FxUnitInit(void);
+extern void BtlResultInit(void);
 
-void func_00108AF0(void) {
+void BtlLoad(void) {
     Color108AF0 color;
     s32 width;
     s32 height;
     s32 i;
     u8 *p;
-    D_0016189C = 0;
+    btlFogPending = 0;
     if (btlStartMode != 0) {
-        func_00108A78();
+        BtlScreenTexCreate();
     }
-    func_0010F378();
-    func_00144860();
+    BattlePoolInit();
+    BtlFileInit();
     if (btlStartMode == 0) {
         void *spare;
         ((void (*)(s32 *, s32 *)) (*((s32 *) 0x1017B8)))(&width, &height);
         spare = ((s32 *(*)(s32)) (*((s32 *) 0x1017A8)))(height + 0xFFDFFFE0);
-        D_00161878 = ((s32 *(*)(s32)) (*((s32 *) 0x1017A8)))(0x200000);
+        btlWorkBuffer = ((s32 *(*)(s32)) (*((s32 *) 0x1017A8)))(0x200000);
         ((void (*)(void *)) (*((s32 *) 0x101798)))(spare);
     } else {
-        D_00161878 = D_00161804->buffer;
-        D_00161804->buffer = (void *) 0;
+        btlWorkBuffer = btlHandoff->buffer;
+        btlHandoff->buffer = (void *) 0;
     }
     ((void (*)(s32)) (*((s32 *) 0x100594)))(0x100);
     ((void (*)(u32, s32)) (*((s32 *) 0x10097C)))(0xFFFFFFFF, 0);
@@ -118,15 +118,15 @@ void func_00108AF0(void) {
                     gSpecialBattle = 105;
                     break;
             }
-            D_001655C8[0x10] = 1;
-            D_001655C8[0x11] = 0;
-            D_001655C8[0x12] = 0;
-            D_001655C8[0x13] = 0;
+            btlStageSetup[0x10] = 1;
+            btlStageSetup[0x11] = 0;
+            btlStageSetup[0x12] = 0;
+            btlStageSetup[0x13] = 0;
         }
     } else {
-        if ((D_001655C8[0x14] >= 31) && (D_001655C8[0x14] <= 35)) {
-            gSpecialBattle = D_001655C8[0x14] + 70;
-            p = &D_001655C8[0x14];
+        if ((btlStageSetup[0x14] >= 31) && (btlStageSetup[0x14] <= 35)) {
+            gSpecialBattle = btlStageSetup[0x14] + 70;
+            p = &btlStageSetup[0x14];
             for (i = 0; i < 8; i++, p++) {
                 if ((*p) != 0) {
                     *p = 0x1B;
@@ -134,78 +134,78 @@ void func_00108AF0(void) {
             }
         }
     }
-    D_00161894 = 0;
-    func_0010A3D8();
-    func_0010A498();
+    btlMovieReady = 0;
+    BtlPartyRecordsInit();
+    BtlEnemyRecordsInit();
     if (btlStartMode != 0) {
-        func_0012AFA0();
-        if (D_00161884 < 0) {
+        EnvStageLoad();
+        if (btlAbortStatus < 0) {
             return;
         }
     }
     SoundLoadBanks();
-    if (D_00161884 < 0) {
+    if (btlAbortStatus < 0) {
         return;
     }
     BattleLoad();
-    if (D_00161884 < 0) {
+    if (btlAbortStatus < 0) {
         return;
     }
-    func_001259E8();
+    BtlCamInit();
     if (btlStartMode == 0) {
-        func_0012AFA0();
-        if (D_00161884 < 0) {
+        EnvStageLoad();
+        if (btlAbortStatus < 0) {
             return;
         }
     }
     func_001215C0();
-    func_00124B08();
-    func_00125068();
-    func_0011A088();
-    if (D_00161884 < 0) {
+    EnvFlareInit();
+    EnvShadowInit();
+    BtlUnitsInit();
+    if (btlAbortStatus < 0) {
         return;
     }
-    func_0012F148();
-    func_0015DF58();
-    func_001392C0();
-    func_0011F670();
-    func_00120588();
+    FxTraceColoursInit();
+    EffectInit();
+    BtlTargetMenuInit();
+    FxHitInit();
+    BtlSparksInit();
     PtclBtlDustInit();
-    func_0013D840();
-    if (D_00161884 < 0) {
+    BtlMenuInit();
+    if (btlAbortStatus < 0) {
         return;
     }
-    func_001330D0();
-    func_001158A0();
-    func_00117828();
-    func_00118230();
+    IpInit();
+    BtlScreenFxInit();
+    BtlFadeInit();
+    UnitPartsInit();
     TutorialLoad();
-    if (D_00161884 < 0) {
+    if (btlAbortStatus < 0) {
         return;
     }
     func_00131708();
-    UnitEffectsReset();
-    func_00147D20();
-    D_00161888 = 0;
-    D_0016188C = 0;
-    D_00161890 = 0;
-    D_00164B48 = 0;
-    D_00161884 = 0;
+    FxUnitInit();
+    BtlResultInit();
+    btlSlowSkip = 0;
+    btlSlowTimer = 0;
+    btlSlowCounter = 0;
+    btlPauseState = 0;
+    btlAbortStatus = 0;
     btlPhase = 1;
-    D_00165644 = 0;
+    btlPhaseStep = 0;
     btlFrameCount = 0;
-    D_0016C31C = 1;
-    D_0016C320 = 0.0f;
+    btlElapsedVblanks = 1;
+    btlStepsToRun = 0.0f;
     D_00165678 = 0;
-    if (D_001656DC == 0) {
-        D_001656D0.unk0 = D_001655AC;
+    if (btlRageDisabled == 0) {
+        btlChar3Gauge.unk0 = D_001655AC;
     } else {
-        D_001656D0.unk0 = 0.0f;
+        btlChar3Gauge.unk0 = 0.0f;
     }
-    D_001656D0.unk4 = 0;
-    D_001656D0.unk8 = 0;
+    btlChar3Gauge.unk4 = 0;
+    btlChar3Gauge.unk8 = 0;
     if (gSpecialBattle >= 101) {
         btlOptions[0x23] &= 0xF;
     }
-    D_0016189C = 3;
+    btlFogPending = 3;
 }

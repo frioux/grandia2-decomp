@@ -4,7 +4,7 @@
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
 
-void func_01088848(s32 a0, s32 a1) {
+void BtlMod108CameraShot8(s32 a0, s32 a1) {
     if (!M(s32, a1, 0x8)) {
         M(s32, a1, 0x4) = 32;
         M(s32, a1, 0x8)++;

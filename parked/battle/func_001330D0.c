@@ -35,19 +35,19 @@ typedef struct  {
     s32 unk4;
     s32 unk8;
 } Unk16F940;
-extern Unk16F670 D_0016F670[];
+extern Unk16F670 btlIpPanels[];
 extern s32 D_00165DE8[];
-extern volatile Unk165DD0 D_00165DD0;
+extern volatile Unk165DD0 btlIpGauge;
 extern volatile Unk16F940 D_0016F940;
 extern s32 btlHudHideFlags;
 extern void BtlHudDmgInit(void);
 
-void func_001330D0(void) {
+void IpInit(void) {
     s32 i;
     Unk16F670 *e;
     btlHudHideFlags = 0x100E;
     BtlHudDmgInit();
-    e = D_0016F670;
+    e = btlIpPanels;
     for (i = 0; i < 4; i++) {
         e->id = 1;
         e->value = 1;
@@ -69,12 +69,12 @@ void func_001330D0(void) {
         D_00165DE8[i] = 0;
         e++;
     }
-    D_00165DD0.unk14 = 128.0f;
-    D_00165DD0.unk4 = 4;
-    D_00165DD0.unkC = 0;
-    D_00165DD0.unk0 = 0.0f;
+    btlIpGauge.unk14 = 128.0f;
+    btlIpGauge.unk4 = 4;
+    btlIpGauge.unkC = 0;
+    btlIpGauge.unk0 = 0.0f;
     D_0016F940.unk4 = 0;
-    D_00165DD0.unk8 = 0;
+    btlIpGauge.unk8 = 0;
     D_0016F940.unk0 = 0;
-    D_00165DD0.unk10 = 0;
+    btlIpGauge.unk10 = 0;
 }

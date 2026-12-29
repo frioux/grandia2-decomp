@@ -16,8 +16,8 @@ void func_010618D0(s32 a0) {
     *(s32 *)v4 = 1;
     M(s32, v4, 0x4) = 0;
     M(s32, v4, 0x8) = 0;
-    func_0010D790(M(s32, a0, 0x20), M(s32, v8, 0x28));
-    func_0010D790(M(s32, a0, 0x20), M(s32, v8, 0x2c));
+    ModelToggleNodeHidden(M(s32, a0, 0x20), M(s32, v8, 0x28));
+    ModelToggleNodeHidden(M(s32, a0, 0x20), M(s32, v8, 0x2c));
     v10 = UnitPartPosition(*(s32 *)a0, M(s32, v8, 0x2c));
     M(f32, v4, 0xc) = *(f32 *)v10;
     M(f32, v4, 0x10) = M(f32, v10, 0x4);

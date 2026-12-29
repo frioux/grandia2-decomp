@@ -58,7 +58,7 @@ void gsSwapBuffers(void) {
 extern volatile s32 gsSwapBothFields;
 extern u64 D_00420180[];
 
-u64 func_0025FF88();
+u64 gsGetZbufPage();
 void vifDirectBegin(void);
 void vifDirectAddQwords(void *, s32);
 void vifDirectEnd(void);
@@ -79,7 +79,7 @@ void func_0025FCF8(void) {
     } while (0); /* matching quirk */
     p[0] = 0;
     p += 2;
-    p[0] = func_0025FF88(count) | (((u64) 0x9D00) << 17);
+    p[0] = gsGetZbufPage(count) | (((u64) 0x9D00) << 17);
     p[1] = 0x4E;
     p += 2;
     p[0] = 0x30000;

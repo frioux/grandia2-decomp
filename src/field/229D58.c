@@ -19,7 +19,7 @@ typedef struct  {
     f32 dx;
     f32 dy;
 } S23B2F8;
-extern S23B2F8 D_0023B2F8[];
+extern S23B2F8 gWipeDiagonalTable[];
 extern S22A810Vert *gFieldWorkBuffer;
 
 void WipeDrawDiagonal(S22A810 *gauge) {
@@ -27,10 +27,10 @@ void WipeDrawDiagonal(S22A810 *gauge) {
     f32 amount = gauge->amount;
     f32 width = amount * 20.0f;
     s32 row = ((gauge->kind * 4) & 4) + (gauge->frame & 3);
-    f32 sx = D_0023B2F8[row].x;
-    f32 sy = D_0023B2F8[row].y;
-    f32 bx = D_0023B2F8[row].dx;
-    f32 by = D_0023B2F8[row].dy;
+    f32 sx = gWipeDiagonalTable[row].x;
+    f32 sy = gWipeDiagonalTable[row].y;
+    f32 bx = gWipeDiagonalTable[row].dx;
+    f32 by = gWipeDiagonalTable[row].dy;
     f32 left = 0.0f;
     f32 top;
     f32 bottom;

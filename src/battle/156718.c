@@ -17,19 +17,19 @@ typedef struct {
 } Unk161AF0;
 
 extern Unk161AF0 *gPartyMoves;
-extern f32 D_00166158[];
-extern void func_0011A2C8(void *object, s32 command);
-extern void func_00123488(s32 a, s32 b, s32 c, f32 d);
+extern f32 btlUnitRecoveryBonus[];
+extern void BtlUnitSetState(void *object, s32 command);
+extern void BtlLightFadeStart(s32 a, s32 b, s32 c, f32 d);
 extern void SoundSetVolume(s32 handle, s32 volume, s32 time);
-extern void func_0011A400(s32 actor);
+extern void BtlSchedActFinish(s32 actor);
 
-void func_00156718(Object *object) {
-    func_0011A2C8(object, 0x80);
+void BtlChrStartRecovery(Object *object) {
+    BtlUnitSetState(object, 0x80);
     object->unkC0 = 1;
-    object->unkC8 = gPartyMoves[object->line].distance * 0.0001f - D_00166158[object->actor];
-    func_00123488(0, 0x10, 0x20, 0.0f);
+    object->unkC8 = gPartyMoves[object->line].distance * 0.0001f - btlUnitRecoveryBonus[object->actor];
+    BtlLightFadeStart(0, 0x10, 0x20, 0.0f);
     SoundSetVolume(0x7E, 0xFF, 0xF5);
-    func_0011A400(object->actor);
+    BtlSchedActFinish(object->actor);
 }
 
 typedef struct {
@@ -40,56 +40,56 @@ typedef struct {
     void (*previous)(void);
 } Actor1567C8;
 
-extern void func_00156F68(void);
-extern void func_00156F70(void);
-extern void func_00157678(void);
-extern void func_001577C8(void);
-extern void func_001579B0(void);
-extern void func_00157E60(void);
-extern void func_00158210(void);
-extern void func_001588C8(void);
-extern void func_00158D30(void);
-extern void func_00159168(void);
+extern void BtlEnemyStateNone(void);
+extern void BtlEnemyStateWait(void);
+extern void BtlEnemyStateHitRecover(void);
+extern void BtlEnemyStateHitBlocked(void);
+extern void BtlEnemyStateHit(void);
+extern void BtlEnemyStateDie(void);
+extern void BtlEnemyStateEvade(void);
+extern void ActionEnemyChargeMove(void);
+extern void ActionEnemyMeleeMove(void);
+extern void ActionEnemyCastMove(void);
 
 /* Picks the per-frame handler for an action number. */
 void ActionSetHandler(Actor1567C8 *actor, s32 action) {
     switch (action) {
     case 2:
-        actor->handler = func_00157E60;
+        actor->handler = BtlEnemyStateDie;
         break;
     case 0x40:
-        actor->handler = func_00157678;
+        actor->handler = BtlEnemyStateHitRecover;
         break;
     case 0x45:
-        actor->handler = func_001577C8;
+        actor->handler = BtlEnemyStateHitBlocked;
         break;
     case 0x41:
-        actor->handler = func_001579B0;
+        actor->handler = BtlEnemyStateHit;
         break;
     case 0x42:
-        actor->handler = func_001579B0;
+        actor->handler = BtlEnemyStateHit;
         break;
     case 0x44:
-        actor->handler = func_00158210;
+        actor->handler = BtlEnemyStateEvade;
         break;
     case 0x7F:
         actor->handler = actor->previous;
         break;
     case 0x80:
-        actor->handler = func_00156F70;
+        actor->handler = BtlEnemyStateWait;
         break;
     case 0xA4:
-        actor->handler = func_001588C8;
+        actor->handler = ActionEnemyChargeMove;
         break;
     case 0xA5:
         if (actor->variant == 0) {
-            actor->handler = func_00158D30;
+            actor->handler = ActionEnemyMeleeMove;
         } else {
-            actor->handler = func_00159168;
+            actor->handler = ActionEnemyCastMove;
         }
         break;
     default:
-        actor->handler = func_00156F68;
+        actor->handler = BtlEnemyStateNone;
         break;
     }
 }

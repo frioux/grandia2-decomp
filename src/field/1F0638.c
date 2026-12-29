@@ -43,8 +43,8 @@ typedef struct StateSetFlags {
     u8 flags;
 } StateSetFlags;
 
-extern u8 *D_00236E44;
-extern s32 D_002397F4;
+extern u8 *gSaveTimeOfDayPtr;
+extern s32 gFieldInputLock;
 s32 EvtFlagSetByType(s16, s16, s32);
 StateSetChr *PartyMemberGet(s32);
 StateSetChr *PartyGetMemberById(s32);
@@ -54,8 +54,8 @@ void FogSetRange(f32, f32, f32, f32);
 void FogGetColor(s32 *);
 void FogGetRange(f32 *, f32 *, f32 *, f32 *);
 FogMap *FldCamConfigGet(void);
-void func_0022C0A8(void);
-void func_0022FAE0(void);
+void MiniGameStart(void);
+void LaneGameStart(void);
 StateSetFlags *PartyGetState(void);
 
 void OccStateSetForwardStart(OccEntry *o) {
@@ -80,7 +80,7 @@ void OccStateSetForwardStart(OccEntry *o) {
     case 1:
         EvtFlagSetByType(1, 0xF0, s->on);
         if (s->on != 0) {
-            D_002397F4 |= 1;
+            gFieldInputLock |= 1;
         }
         if (o->flags & 0x100) {
             EvtFlagSetByType(1, 0xC2, s->on);
@@ -120,7 +120,7 @@ void OccStateSetForwardStart(OccEntry *o) {
         s->rangeFrom[1] = range[1];
         s->zFrom[0] = z[0];
         s->zFrom[1] = z[1];
-        fog = (FogEntry *)(*D_00236E44 * 0x74 + (s32)FldCamConfigGet()->entries);
+        fog = (FogEntry *)(*gSaveTimeOfDayPtr * 0x74 + (s32)FldCamConfigGet()->entries);
         cr = fog->color[0] * 255.0f;
         cg = fog->color[1] * 255.0f;
         cb = fog->color[2] * 255.0f;
@@ -139,10 +139,10 @@ void OccStateSetForwardStart(OccEntry *o) {
         s->count = 0;
         break;
     case 4:
-        func_0022C0A8();
+        MiniGameStart();
         break;
     case 5:
-        func_0022FAE0();
+        LaneGameStart();
         break;
     case 6:
         p = PartyGetState();
@@ -184,7 +184,7 @@ void OccStateSetForward(OccEntry *o) {
         FogMap *m = FldCamConfigGet();
 
         /* matching quirk */
-        e = (FogEntry *)(*D_00236E44 * sizeof(FogEntry) + (u32)m->entries);
+        e = (FogEntry *)(*gSaveTimeOfDayPtr * sizeof(FogEntry) + (u32)m->entries);
         FogSetColor(((s32)(e->color[0] * 255.0f) << 16) + ((s32)(e->color[1] * 255.0f) << 8) +
                       (s32)(e->color[2] * 255.0f));
         FogSetRange(e->z0, e->z2, e->z1, e->z3);

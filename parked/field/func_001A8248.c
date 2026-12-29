@@ -136,8 +136,8 @@ typedef struct  {
 } FieldPad;
 extern MsgState gMsgState;
 extern MsgWindow gMsgWindow;
-extern MsgChannel D_00236D28[11];
-extern MsgBox D_00236CD0[2];
+extern MsgChannel gMsgChannels[11];
+extern MsgBox gMsgBoxes[2];
 extern MsgPortrait gMsgPortraits[3];
 
 s32 EvtScnrFlagGet(s32 flag);
@@ -177,13 +177,13 @@ extern s32 gMenuRedrawFlags;
 extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
 extern s32 gMenuHeadingTexList;
-extern s32 D_002388E4;
+extern s32 gMenuNoHelpText;
 extern FieldPad *gFieldPad;
 extern Member *gMembers;
-extern Item *mapModelTable;
-extern Set *D_0023A378;
+extern Item *gItemTable;
+extern Set *gSetSkillBookTable;
 extern s32 gOwnedSetSkillIds[];
-extern u8 D_00246930[][8][4];
+extern u8 gMenuSetSkillMarks[][8][4];
 
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 void MenuDrawItemName(s32 item, s32 row);
@@ -206,8 +206,8 @@ void MenuSetSkillPageInput(void) {
     s32 mode = gMenuState[0x88 / 4];
     s32 id = gMenuMembers[who];
     Member *member = gMembers;
-    Item *items = mapModelTable;
-    Set *sets = D_0023A378;
+    Item *items = gItemTable;
+    Set *sets = gSetSkillBookTable;
     member += id;
     switch (gMenuPage) {
         new_var = (s32 *) 0x246A70;
@@ -277,7 +277,7 @@ void MenuSetSkillPageInput(void) {
                     result = MemberRecalcStats(member, slot, 0, 0, 1);
                     MenuBuildOwnedSetSkills();
                     MenuDrawMemberSets(id, 4, result->count);
-                    TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+                    TextDrawSjisProportional(gMenuNoHelpText, &gMenuHeadingTexList, 0, 0x200);
                 }
             } else
                 if (pressed & 2) {
@@ -349,7 +349,7 @@ void MenuSetSkillPageInput(void) {
                         if (member->kind[slot] != 0) {
                             MenuDrawSetSkillName(member->kind[slot], member->value[slot]);
                         } else {
-                            TextDrawSjisProportional(D_002388E4, &gMenuHeadingTexList, 0, 0x200);
+                            TextDrawSjisProportional(gMenuNoHelpText, &gMenuHeadingTexList, 0, 0x200);
                         }
                     }
                 }
@@ -359,7 +359,7 @@ void MenuSetSkillPageInput(void) {
         case 0x5200: {
             s32 pressed = gFieldPad->pressed;
             if (pressed & 4) {
-                if (!(D_00246930[row][column][0] != 0xFF)) {
+                if (!(gMenuSetSkillMarks[row][column][0] != 0xFF)) {
                     s32 item = gOwnedSetSkillIds[row];
                     Set *set = sets + ((Link *) (((u8 *) items) + items[item].link))->set;
                     if (set->skill[column].rank == 0) {

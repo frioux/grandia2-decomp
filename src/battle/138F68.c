@@ -17,7 +17,7 @@ extern Unk16F950 btlHudDamageNums[32];
 extern Unk1702E0 *btlHudStatusIcons[12];
 extern Unk1702E0 *btlHudStatChanges[12];
 
-void func_00138F68(void) {
+void BtlHudReleaseHeld(void) {
     Unk16F950 *e = btlHudDamageNums;
     s32 i;
 

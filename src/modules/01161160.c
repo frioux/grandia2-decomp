@@ -25,16 +25,16 @@ void func_01161160(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            if (!(func_00158A78(a0))) return;
+            if (!(BtlEnemyMoveBegin(a0))) return;
             M(s32, a0, 0x4c) = 0;
-            M(s32, a0, 0x118) = func_0010F410(16);
+            M(s32, a0, 0x118) = BattleAlloc(16);
             v4 = M(s32, a0, 0x118);
             M(s32, v4, 0xc) = 1;
             CameraStart(5, 64, a0, 0);
             M(s32, a0, 0x54)++;
         case 1:
             func_01161888(a0);
-            func_0010C1B0(a0);
+            BtlUnitTurnToTarget(a0);
             if (!((M(s32, a0, 0x4c) < 65) || M(s32, v4, 0xc))) {
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;
@@ -82,7 +82,7 @@ void func_01161160(s32 a0) {
                         UnitHitReaction(vC, ((M(s32, a0, 0xa8)) + 0x8000), 0.0f, 3);
                     }
                 } else {
-                    func_0011DEB0(a0, 0);
+                    BtlUnitHitAreaTargets(a0, 0);
                 }
             }
             if (M(f32, a0, 0x38) == M(f32, a0, 0x40)) {
@@ -100,11 +100,11 @@ void func_01161160(s32 a0) {
         M(f32, a0, 0x38) = M(f32, a0, 0x40) = 0.0f;
         M(f32, a0, 0x44) = (((f32)((u32)(M(s32, M(s32, a0, 0x28), 0x4)))) - 1.0f);
         if (*(s32 *)(*(s32 *)gSpecialBattlePtr) < 101) {
-            func_0010C988(((u8 *)v20), 1);
+            BtlFindOpenSpots(((u8 *)v20), 1);
             M(f32, a0, 0x8c) = v20[0];
             M(f32, a0, 0x94) = v20[1];
         }
-        func_00158C98(a0);
+        BtlEnemyStartRecovery(a0);
         func_01161A40(a0);
         break;
     }

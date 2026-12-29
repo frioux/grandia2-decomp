@@ -27,7 +27,7 @@ typedef struct Node0010D9C0 {
     struct Node0010D9C0 *next;
 } Node0010D9C0;
 
-void func_0010D9C0(Walk0010D9C0 *walk, Node0010D9C0 *node) {
+void ModelCalcNodePoints(Walk0010D9C0 *walk, Node0010D9C0 *node) {
     Vertex0010D9C0 *v;
     Position0010D9C0 pos;
 
@@ -42,10 +42,10 @@ void func_0010D9C0(Walk0010D9C0 *walk, Node0010D9C0 *node) {
     }
     walk->node++;
     if (walk->next < walk->count && node->child != 0) {
-        func_0010D9C0(walk, node->child);
+        ModelCalcNodePoints(walk, node->child);
     }
     njPopMatrixEx();
     if (walk->next < walk->count && node->next != 0) {
-        func_0010D9C0(walk, node->next);
+        ModelCalcNodePoints(walk, node->next);
     }
 }

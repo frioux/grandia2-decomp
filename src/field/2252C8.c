@@ -32,7 +32,7 @@ extern s32 gFldRainDropCount;
 extern S23B188 *gFldRainDropFlags;
 extern S23B184 *gFldRainDrops;
 extern S249738 D_249738[4];
-extern void func_002249A0(void);
+extern void FldRainDropQuadBuild(void);
 
 void FldRainDraw(void) {
     S2252C8Vert v[4];
@@ -41,7 +41,7 @@ void FldRainDraw(void) {
 
     S249738 *pos;
 
-    func_002249A0();
+    FldRainDropQuadBuild();
     njSetTextureNumG(0x1000);
     v[0].u = 0.0f;
     v[0].v = 0.0f;

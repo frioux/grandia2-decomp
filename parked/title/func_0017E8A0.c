@@ -24,14 +24,13 @@ extern u16 D_00187B76;
 extern s32 titleTextWork;
 extern s32 D_0018BA94;
 
-void func_0017E8A0(Rect17E8A0 *r) {
+void TextUploadRect(Rect17E8A0 *r) {
     Box17E8A0 rect;
     s32 w = r->w;
     s32 rem = w % 32;
     s32 next = w + 32;
-
     if (rem != 0) {
-        if (r->unk18 < next - rem) {
+        if (r->unk18 < (next - rem)) {
             rect.w = w;
         } else {
             rect.w = next - rem;
@@ -44,13 +43,17 @@ void func_0017E8A0(Rect17E8A0 *r) {
     rect.y = r->y;
     rect.x = r->x;
     rect.y2 = r->y;
+    do {
+    }
+    while (0);
     rect.x2 = r->x;
     do {
-        (*(s32 (**)(s32, s32))njSetTextureSlot)(r->unk0, r->unk18);
-    } while (0);
+        (*((s32 (**)()) njSetTextureSlot))(r->unk0);
+    }
+    while (0);
     if (D_00187B76 & 2) {
-        (*(s32 (**)(s32, s32, s32, Box17E8A0 *))njReLoadRectangleTexturePartNumSlot)(r->unk4, D_0018BA94, 0x40000000, &rect);
+        (*((s32 (**)(s32, s32, s32, Box17E8A0 *)) njReLoadRectangleTexturePartNumSlot))(r->unk4, D_0018BA94, 0x40000000, &rect);
     } else {
-        (*(s32 (**)(s32, s32, s32, Box17E8A0 *))njReLoadRectangleTexturePartNumSlot)(r->unk4, titleTextWork, 0x40000000, &rect);
+        (*((s32 (**)(s32, s32, s32, Box17E8A0 *)) njReLoadRectangleTexturePartNumSlot))(r->unk4, titleTextWork, 0x40000000, &rect);
     }
 }

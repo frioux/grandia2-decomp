@@ -7,7 +7,7 @@ typedef struct {
 extern W *gdFsWork;
 extern char *strchr(const char *, int);
 extern char *strcpy(char *, const char *);
-extern char *func_0029C1D0(char *, const char *);
+extern char *strcat(char *, const char *);
 extern char D_003FAC70[];
 
 s32 gdFsChangeDir(const char *path) {
@@ -15,10 +15,10 @@ s32 gdFsChangeDir(const char *path) {
         char *dst = gdFsWork->path + 0x1A;
 
         strcpy(dst, strchr(path, '\\') + 1);
-        func_0029C1D0(gdFsWork->path + 0x1A, D_003FAC70);
+        strcat(gdFsWork->path + 0x1A, D_003FAC70);
     } else {
         strcpy(gdFsWork->path + 0x1A, path);
-        func_0029C1D0(gdFsWork->path + 0x1A, D_003FAC70);
+        strcat(gdFsWork->path + 0x1A, D_003FAC70);
     }
     return 0;
 }

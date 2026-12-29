@@ -4,7 +4,7 @@
 
 typedef struct { s32 w[3]; } Block12;
 
-void func_01062D08(s32 a0, s32 a1) {
+void BtlMod106CameraShot2(s32 a0, s32 a1) {
     s32 v8;
     if (!(M(s32, a1, 0x8))) {
         *(s32 *)a1 = ((*(s32 *)a1) | 0x2000);

@@ -1,17 +1,17 @@
 #include "common.h"
 
 extern void BattleFree(void *);
-extern void func_0012F3B0(s32);
-extern s32 D_16F2B8;
+extern void FxTraceStripFree(s32);
+extern s32 fxUnitTraces;
 
-void func_0012F5B8(s32 arg0) {
+void FxTraceStopAll(s32 arg0) {
     void **temp_s1;
     void *temp_s0;
-    temp_s1 = (s32 *) ((arg0 * 4) + ((u8 *) (&D_16F2B8)));
+    temp_s1 = (s32 *) ((arg0 * 4) + ((u8 *) (&fxUnitTraces)));
     temp_s0 = *temp_s1;
     if (temp_s0 != 0) {
-        func_0012F3B0(*((s32 *) (((u8 *) temp_s0) + 0x24)));
-        func_0012F3B0(*((s32 *) (((u8 *) temp_s0) + 0x28)));
+        FxTraceStripFree(*((s32 *) (((u8 *) temp_s0) + 0x24)));
+        FxTraceStripFree(*((s32 *) (((u8 *) temp_s0) + 0x28)));
         BattleFree(*temp_s1);
         *temp_s1 = 0;
     }
@@ -47,7 +47,7 @@ typedef struct {
     Vec0012F618 at;         /* +0xB4 */
 } View0012F618;
 
-extern void func_0012F938(Move0012F618 *, View0012F618 *, s32);
+extern void FxTraceRecordPoints(Move0012F618 *, View0012F618 *, s32);
 
 /* Takes the view to where `move` says, in that many steps. */
 void FxTraceUnitUpdate(Move0012F618 *move, View0012F618 *view) {
@@ -60,7 +60,7 @@ void FxTraceUnitUpdate(Move0012F618 *move, View0012F618 *view) {
     s32 turn;
 
     if (move->steps == 1) {
-        func_0012F938(move, view, 1);
+        FxTraceRecordPoints(move, view, 1);
         return;
     }
     eye = view->eye;
@@ -90,7 +90,7 @@ void FxTraceUnitUpdate(Move0012F618 *move, View0012F618 *view) {
                 view->frame = (f32)view->anim->frames - 1.0f;
             }
         }
-        func_0012F938(move, view, 0);
+        FxTraceRecordPoints(move, view, 0);
     }
     view->eye = eye;
     move->eye = view->eye;
@@ -100,5 +100,5 @@ void FxTraceUnitUpdate(Move0012F618 *move, View0012F618 *view) {
     move->at = view->at;
     view->frame = frame;
     move->frame = frame;
-    func_0012F938(move, view, 1);
+    FxTraceRecordPoints(move, view, 1);
 }

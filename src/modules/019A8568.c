@@ -64,7 +64,7 @@ void func_019A8568(s32 a0) {
         if (*(s32 *)vC < 0) continue;
         v10 = v14 = M(f32, vC, 0x8);
         (*(s32 (**)(s32, u32))njSetQuadTextureSlot)(*(s32 *)vC, 0xffffffff);
-        func_001191E8(((u8 *)&v10), D_019AD840, M(f32, vC, 0xc), M(f32, vC, 0x10), M(f32, vC, 0x14), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v10), D_019AD840, M(f32, vC, 0xc), M(f32, vC, 0x10), M(f32, vC, 0x14), 0.0f);
     }
     v8 = ((M(s32, a0, 0x118)) + 0x1bb8);
     v38 = 0;
@@ -74,7 +74,7 @@ void func_019A8568(s32 a0) {
     for (; vC < 0x100; vC = (vC + 1), v8 = (v8 + 28)) {
         if (*(f32 *)v8 <= 0.0f) continue;
         v30 = v34 = *(f32 *)v8;
-        func_001191E8(((u8 *)&v30), D_019AD860, M(f32, v8, 0x4), M(f32, v8, 0x8), M(f32, v8, 0xc), 0.0f);
+        BtlSpriteDraw3d(((u8 *)&v30), D_019AD860, M(f32, v8, 0x4), M(f32, v8, 0x8), M(f32, v8, 0xc), 0.0f);
     }
     njQuadTextureEnd();
     vC = (v4 + 0x13b8);

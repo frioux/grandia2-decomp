@@ -27,7 +27,7 @@ typedef struct sceSifCmdCtrl {
     u32 nr_usr_handlers;
     s32 *sregs;
 } sceSifCmdCtrl;
-extern s32 D_003FA73C;
+extern s32 _sceSifCmdInitDone;
 extern u8 D_01149DC0[0x80];
 extern u8 D_01149E40[0x40];
 extern sceSifCmdInitPkt D_01149E80;
@@ -36,7 +36,7 @@ extern sceSifCmdCtrl _sceSifCmdData;
 extern sceSifCmdHandlerData D_01149EC0[32];
 extern s32 D_01149FC0[32];
 
-void func_002A6B00(void *, void *);
+void _sceSifCmdChangeAddr(void *, void *);
 void sceSifInitCmd(void);
 u32 sceSifSendCmd(s32, s32, s32, s32, s32, s32);
 s32 AddDmacHandler(s32, void *, s32);
@@ -48,7 +48,7 @@ s32 EnableDmac(s32);
 void _sceSifCmdSetSreg(void);
 void _sceSifCmdIntrHandler(void);
 
-sceSifCmdCtrl *func_002A6B48(void) {
+sceSifCmdCtrl *sceSifGetDataTable(void) {
     return &_sceSifCmdData;
 }
 
@@ -67,12 +67,12 @@ void sceSifInitCmd(void) {
     u32 v;
 
     disable();
-    if (D_003FA73C != 0) {
+    if (_sceSifCmdInitDone != 0) {
         __asm__ volatile("ei");
         return;
     }
     _sceSifCmdData.pktbuf = (void *) ((u32) D_01149DC0 | 0x20000000);
-    D_003FA73C = 1;
+    _sceSifCmdInitDone = 1;
     _sceSifCmdData.cmdbuf = (void *) ((u32) D_01149E40 | 0x20000000);
     _sceSifCmdData.nr_sys_handlers = 32;
     _sceSifCmdData.iopbuf = 0;
@@ -87,7 +87,7 @@ void sceSifInitCmd(void) {
     for (i = 31; i >= 0; i--) {
         D_01149FC0[i] = 0;
     }
-    D_01149EC0[0].handler = func_002A6B00;
+    D_01149EC0[0].handler = _sceSifCmdChangeAddr;
     D_01149EC0[0].harg = &_sceSifCmdData;
     D_01149EC0[1].handler = _sceSifCmdSetSreg;
     D_01149EC0[1].harg = &_sceSifCmdData;

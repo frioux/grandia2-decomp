@@ -1,4 +1,4 @@
-/* Parked: score 3640. Loads the battle common data, the party and the enemy modules; the address halves of the loaded pointers and the saved registers differ. */
+/* Parked: score 2395. Loads the battle common data, the party and the enemy modules; the address halves of the loaded pointers and the saved registers differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -39,10 +39,10 @@ typedef struct {
     void *unk1EC;
     void *unk1F0;
     void *unk1F4;
-    void *unk1F8;
     void *unk1FC;
-    void *unk200;
+    void *unk1F8;
     void *unk204;
+    void *unk200;
 } Global161804;
 
 typedef struct {
@@ -80,18 +80,18 @@ typedef struct {
 typedef void (*ModuleInit)(void *);
 
 extern s32 btlStartMode;
-extern Global161804 *D_00161804;
-extern void *D_00161878;
-extern s32 D_00161884;
-extern TextureList D_00161AB8;
-extern TextureList *D_00161AD4;
-extern void *D_00161AF4;
-extern void *D_00161AFC;
-extern s32 D_00161B00;
+extern Global161804 *btlHandoff;
+extern void *btlWorkBuffer;
+extern s32 btlAbortStatus;
+extern TextureList btlFlareTexList;
+extern TextureList *btlMenuTextures;
+extern void *btlEggSpells;
+extern void *btlChrSkills;
+extern u32 btlChrParams;
 extern void *D_00161B04;
-extern s32 D_00161B08;
-extern s32 D_00161B0C;
-extern s32 D_00161B10;
+extern u32 gLevelTables;
+extern u32 D_00161B0C;
+extern u32 D_00161B10;
 extern Save164F50 btlOptions;
 extern Texture D_170450[];
 extern Texture D_1708B0[];
@@ -99,11 +99,11 @@ extern TextureList D_1708F0;
 extern void *D_0017043C;
 extern s32 D_00170440;
 extern s32 D_00170444;
-extern s32 D_0017042C;
-extern s32 D_00170430;
-extern s32 D_00170434;
+extern s32 btlLoadUnit;
+extern s32 btlPictureStage;
+extern s32 btlPictureStep;
 extern Item *gItems;
-extern s32 gPartyMoves;
+extern u32 gPartyMoves;
 extern s32 gSpecialBattle;
 extern Party btlParty[4];
 extern Enemy btlEnemies[8];
@@ -111,18 +111,19 @@ extern void ArchiveOpen(char *, s32);
 extern s32 ArchiveRead(s32, s32, void *);
 extern ModuleInit ModuleEntry(void *);
 extern u8 *PackEntry(void *, s32);
-extern void *func_0010F410(s32);
-extern void func_00119F30(void *);
+extern void *BattleAlloc(s32);
+extern void BtlBgmLoad(void *);
 extern void EffectTexturesLoad(void);
-extern void func_00145D78(void *);
-extern void func_00146338(void *);
+extern void BtlChrModelLoad(void *);
+extern void EnemyModelLoad(void *);
 
 void BattleLoad(void) {
     s32 i;
+    s32 i_n1;
     s32 j;
 
     if (btlStartMode == 0) {
-        D_0017043C = func_0010F410(0xC18);
+        D_0017043C = BattleAlloc(0xC18);
         D_00170440 = 1;
         D_00170444 = 0;
         ArchiveOpen(STR_0016A8E0, 0xA6);
@@ -136,8 +137,8 @@ void BattleLoad(void) {
         ArchiveOpen(STR_0016A950, 0x63);
     }
     if (btlStartMode == 0) {
-        if ((gPartyMoves = ArchiveRead(2, 7, 0)) == 0 || (D_00161B00 = ArchiveRead(2, 8, 0)) == 0
-            || (D_00161B08 = ArchiveRead(2, 0xA, 0)) == 0 || (D_00161B0C = ArchiveRead(2, 0xC, 0)) == 0
+        if ((gPartyMoves = ArchiveRead(2, 7, 0)) == 0 || (btlChrParams = ArchiveRead(2, 8, 0)) == 0
+            || (gLevelTables = ArchiveRead(2, 0xA, 0)) == 0 || (D_00161B0C = ArchiveRead(2, 0xC, 0)) == 0
             || (D_00161B10 = ArchiveRead(2, 9, 0)) == 0 || (gItems = ArchiveRead(2, 6, 0)) == 0) {
             return;
         }
@@ -152,7 +153,7 @@ void BattleLoad(void) {
                 }
             }
         }
-        if (ArchiveRead(2, 0x10, D_00161878) == 0) {
+        if (ArchiveRead(2, 0x10, btlWorkBuffer) == 0) {
             return;
         }
         {
@@ -162,19 +163,19 @@ void BattleLoad(void) {
             s32 magic;
             u32 *flags;
 
-            font.data = PackEntry(D_00161878, 0) + 0x10;
+            font.data = PackEntry(btlWorkBuffer, 0) + 0x10;
             font.unk4 = 6;
             font.unkA = 0x100;
             font.unk6 = 0;
             font.unk8 = 0;
             (*(void (**)(s32, s32))njSetPaletteModeSlot)(6, 0x100);
-            (*(void (**)(s32, s16, void *))func_0025CFF0Slot)(0, font.unkA, font.data);
+            (*(void (**)(s32, s16, void *))njSetPaletteDataCurrentModeSlot)(0, font.unkA, font.data);
             {
                 Image *image = images;
                 Texture *texture = D_1708B0;
 
-                for (i = 0; i < 5; i++, image++, texture++) {
-                    (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(D_00161878, i + 1), 0, 0, 0);
+                for (i_n1 = 0; i_n1 < 5; i_n1++, image++, texture++) {
+                    (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(btlWorkBuffer, i_n1 + 1), 0, 0, 0);
                     flags = njLoadPvrHeader(&header, &magic, image->name);
                     if (flags != 0) {
                         flags -= 2;
@@ -185,23 +186,23 @@ void BattleLoad(void) {
             }
             D_1708F0.textures = D_1708B0;
             D_1708F0.count = 5;
-            (*(void (**)(void *))njLoadTextureSlot)(&D_1708F0);
-            D_00161AD4 = &D_1708F0;
+            (*(s32 (**)(void *))njLoadTextureSlot)(&D_1708F0);
+            btlMenuTextures = &D_1708F0;
         }
     } else {
-        D_00161B00 = (s32)D_00161804->unk1E4;
-        D_00161AF4 = D_00161804->unk1F4;
-        gPartyMoves = (s32)D_00161804->unk1FC;
-        D_00161AFC = D_00161804->unk200;
-        D_00161B04 = D_00161804->unk1E8;
-        D_00161B08 = D_00161804->unk1EC;
-        D_00161B0C = D_00161804->unk1F8;
-        D_00161B10 = D_00161804->unk204;
-        gItems = D_00161804->unk1F0;
-        D_00161AD4 = D_00161804->unk1D8;
+        btlChrParams = (s32)btlHandoff->unk1E4;
+        btlEggSpells = btlHandoff->unk1F4;
+        gPartyMoves = (s32)btlHandoff->unk1FC;
+        btlChrSkills = btlHandoff->unk200;
+        D_00161B04 = btlHandoff->unk1E8;
+        gLevelTables = btlHandoff->unk1EC;
+        D_00161B0C = btlHandoff->unk1F8;
+        D_00161B10 = btlHandoff->unk204;
+        gItems = btlHandoff->unk1F0;
+        btlMenuTextures = btlHandoff->unk1D8;
     }
     EffectTexturesLoad();
-    if (D_00161884 < 0) {
+    if (btlAbortStatus < 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
@@ -220,14 +221,14 @@ void BattleLoad(void) {
             FlushCache(0);
             FlushCache(2);
             init(member);
-            func_00145D78(member);
-            if (D_00161884 < 0) {
+            BtlChrModelLoad(member);
+            if (btlAbortStatus < 0) {
                 return;
             }
             if (member->setup != 0) {
                 member->setup(member);
             }
-            if (D_00161884 < 0) {
+            if (btlAbortStatus < 0) {
                 return;
             }
         }
@@ -309,19 +310,19 @@ void BattleLoad(void) {
             FlushCache(0);
             FlushCache(2);
             init(enemy);
-            func_00146338(enemy);
-            if (D_00161884 < 0) {
+            EnemyModelLoad(enemy);
+            if (btlAbortStatus < 0) {
                 return;
             }
             if (enemy->setup != 0) {
                 enemy->setup(enemy);
             }
-            if (D_00161884 < 0) {
+            if (btlAbortStatus < 0) {
                 return;
             }
         }
     }
-    if (ArchiveRead(2, 0, D_00161878) != 0) {
+    if (ArchiveRead(2, 0, btlWorkBuffer) != 0) {
         Image images[0x2B];
         Header header;
         s32 magic;
@@ -331,7 +332,7 @@ void BattleLoad(void) {
         Texture *texture = D_170450;
 
         for (i = 0; i < 0x2B; i++, image++, texture++) {
-            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(D_00161878, i), 0, 0, 0);
+            (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(image, PackEntry(btlWorkBuffer, i), 0, 0, 0);
             flags = njLoadPvrHeader(&header, &magic, image->name);
             if (flags != 0) {
                 flags -= 2;
@@ -339,12 +340,12 @@ void BattleLoad(void) {
             }
             (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(texture, image, 0, 0x40000000);
         }
-        D_00161AB8.textures = D_170450;
-        D_00161AB8.count = 0x2B;
-        (*(void (**)(void *))njLoadTextureSlot)(&D_00161AB8);
-        func_00119F30(D_00161878);
-        D_0017042C = 0;
-        D_00170434 = 1;
-        D_00170430 = 1;
+        btlFlareTexList.textures = D_170450;
+        btlFlareTexList.count = 0x2B;
+        (*(void (**)(void *))njLoadTextureSlot)(&btlFlareTexList);
+        BtlBgmLoad(btlWorkBuffer);
+        btlLoadUnit = 0;
+        btlPictureStage = 1;
+        btlPictureStep = 1;
     }
 }

@@ -1,16 +1,16 @@
 #include "common.h"
 
-extern s32 D_00247408;
-extern s32 D_0024740C;
-extern s32 D_00247410;
+extern s32 gFieldScratchBase;
+extern s32 gFieldScratchTop;
+extern s32 gFieldScratchLimit;
 
 s32 FieldScratchInit(s32 arg0) {
-    D_00247408 = arg0;
-    D_0024740C = arg0;
-    D_00247410 = arg0 + 0x30000;
+    gFieldScratchBase = arg0;
+    gFieldScratchTop = arg0;
+    gFieldScratchLimit = arg0 + 0x30000;
     return arg0 + 0x30000;
 }
 
 void FieldScratchReset(void) {
-    D_0024740C = D_00247408;
+    gFieldScratchTop = gFieldScratchBase;
 }

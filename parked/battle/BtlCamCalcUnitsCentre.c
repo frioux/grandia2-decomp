@@ -17,8 +17,8 @@ typedef struct  {
     u8 padCC[0x254 - 0xCC];
 } Unit00126F88;
 extern Unit00126F88 btlUnits[];
-extern s32 D_00164AC8;
-extern s32 D_00165C50[];
+extern s32 btlPartyLeft;
+extern s32 btlHitStoredDamage[];
 
 void BtlCamCalcUnitsCentre(f32 *x, f32 *z, s16 weighted) {
     f32 total;
@@ -37,7 +37,7 @@ void BtlCamCalcUnitsCentre(f32 *x, f32 *z, s16 weighted) {
                 }
             }
         } else {
-            s32 extra = 5 - D_00164AC8;
+            s32 extra = 5 - btlPartyLeft;
             for (i = 0; i < 0xC; i++, unit++) {
                 if ((unit->state >= 0x40) && (unit->gone == 0)) {
                     f32 pz;
@@ -47,7 +47,7 @@ void BtlCamCalcUnitsCentre(f32 *x, f32 *z, s16 weighted) {
                     if (w > 1.0f) {
                         w = 1.0f;
                     }
-                    if (D_00165C50[unit->id] > 0) {
+                    if (btlHitStoredDamage[unit->id] > 0) {
                         px = unit->position[0];
                         total += 1.0f;
                         pz = unit->position[2];

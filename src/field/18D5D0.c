@@ -1,45 +1,45 @@
 #include "common.h"
 #include "field_debug.h"
 
-extern s16 D_00236C46;     /* editor mode */
-extern s16 D_00236C54;     /* argument shown */
-extern s16 D_00236C56;     /* argument count */
+extern s16 gDebugCamScriptMode;     /* editor mode */
+extern s16 gDebugCamScriptArg;     /* argument shown */
+extern s16 gDebugCamScriptArgCount;     /* argument count */
 extern s8 gScriptArgKinds[];    /* argument kinds */
-extern u8 *D_00246720;     /* the command being edited */
-extern char D_0023F390[];
+extern u8 *gDebugCamScriptCommand;     /* the command being edited */
+extern char gDebugEditCursorMark[];
 
 /* edits one argument of a camera script command */
 void CamScriptEditArg(void) {
     s32 step = 0;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
-            D_00236C54 -= 1;
-            if (D_00236C54 < 0) {
-                D_00236C54 = D_00236C56 - 1;
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
+            gDebugCamScriptArg -= 1;
+            if (gDebugCamScriptArg < 0) {
+                gDebugCamScriptArg = gDebugCamScriptArgCount - 1;
             }
-        } else if (gFieldPad->pressed & 0x20) {
-            D_00236C54 += 1;
-            if (D_00236C56 - 1 < D_00236C54) {
-                D_00236C54 = 0;
+        } else if (gFieldPad->pressed & PAD_DOWN) {
+            gDebugCamScriptArg += 1;
+            if (gDebugCamScriptArgCount - 1 < gDebugCamScriptArg) {
+                gDebugCamScriptArg = 0;
             }
-        } else if (gFieldPad->pressed & 0x80) {
+        } else if (gFieldPad->pressed & PAD_RIGHT) {
             step = 1;
-        } else if (gFieldPad->pressed & 0x40) {
+        } else if (gFieldPad->pressed & PAD_LEFT) {
             step = -1;
-        } else if (gFieldPad->pressed & 2) {
-            D_00236C46 = 1;
+        } else if (gFieldPad->pressed & PAD_B) {
+            gDebugCamScriptMode = 1;
         }
         if (step != 0) {
-            switch (gScriptArgKinds[D_00236C54]) {
+            switch (gScriptArgKinds[gDebugCamScriptArg]) {
             case 0:
-                *(f32 *)(D_00246720 + D_00236C54 * 4 + 4) += step;
+                *(f32 *)(gDebugCamScriptCommand + gDebugCamScriptArg * 4 + 4) += step;
                 break;
             case 1:
-                *(s32 *)(D_00246720 + D_00236C54 * 4 + 4) += step;
+                *(s32 *)(gDebugCamScriptCommand + gDebugCamScriptArg * 4 + 4) += step;
                 break;
             }
         }
     }
-    njPrintC((D_00236C54 + 0x18) | 0x20000, D_0023F390);
+    njPrintC((gDebugCamScriptArg + 0x18) | 0x20000, gDebugEditCursorMark);
 }

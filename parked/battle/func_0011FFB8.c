@@ -24,9 +24,9 @@ typedef struct  {
     s32 flags;
     s32 unk10[4];
 } Sprite0011FFB8;
-extern u8 D_00161AC0[];
+extern u8 btlFxTexList[];
 extern u8 D_001676F0[];
-extern void func_001191E8(Sprite0011FFB8 *, void *, f32, f32, f32, f32);
+extern void BtlSpriteDraw3d(Sprite0011FFB8 *, void *, f32, f32, f32, f32);
 
 void func_0011FFB8(Spark0011FFB8 *spark) {
     Sprite0011FFB8 sprite;
@@ -36,7 +36,7 @@ void func_0011FFB8(Spark0011FFB8 *spark) {
     s32 kind;
     ((s32 (*)(s32, s32)) (*((s32 *) 0x100588)))(0, 8);
     ((void (*)(s32, s32)) (*((s32 *) 0x100588)))(1, 10);
-    ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_00161AC0);
+    ((void (*)(void *)) (*((s32 *) 0x100A14)))(btlFxTexList);
     ((void (*)(s32)) (*((s32 *) 0x100884)))(1);
     color = -0x5F90;
     if (spark->kind >= 5) {
@@ -65,7 +65,7 @@ void func_0011FFB8(Spark0011FFB8 *spark) {
     for (bit = spark->bits; count > 0; count--, bit++) {
         sprite.width = (sprite.height = bit->size);
         sprite.color = bit->color;
-        func_001191E8(&sprite, D_001676F0, bit->x, bit->y, bit->z, 0.29411763f);
+        BtlSpriteDraw3d(&sprite, D_001676F0, bit->x, bit->y, bit->z, 0.29411763f);
     }
     ((void (*)(void)) (*((s32 *) 0x100880)))();
 }

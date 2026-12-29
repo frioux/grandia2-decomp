@@ -9,7 +9,7 @@ typedef struct Node10D898 {
     struct Node10D898 *next;
 } Node10D898;
 
-void func_0010D898(Node10D898 *node) {
+void ModelTreeToggleHidden(Node10D898 *node) {
     Node10D898 *other;
 
     do {
@@ -18,7 +18,7 @@ void func_0010D898(Node10D898 *node) {
         }
         other = node->child;
         if (other != 0) {
-            func_0010D898(other);
+            ModelTreeToggleHidden(other);
         }
         other = node->next;
         node = other;

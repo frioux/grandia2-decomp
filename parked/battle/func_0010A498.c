@@ -10,7 +10,7 @@ typedef struct {
 extern Slot0010A498 btlEnemies[];
 extern u8 D_001655DC[];
 
-void func_0010A498(void) {
+void BtlEnemyRecordsInit(void) {
     s32 i;
     s32 j;
     u8 *p;

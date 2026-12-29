@@ -4,19 +4,19 @@
 typedef f32 Spot1C6968[8][2];
 
 extern s8 gDebugEnabled;
-extern s32 D_00239424;
-extern f32 D_00238614;
-extern u8 *D_00238628;
+extern s32 gFieldPlayFrames;
+extern f32 gAreaMapCursorAlpha;
+extern u8 *gAreaMapLinks;
 extern f32 gAreaMapCursor[];
-extern u8 D_00238624;
-extern s32 D_00238610;
-extern Spot1C6968 D_00238490[];
-extern s32 D_00246C2C;
-extern s32 D_00246C48;
-extern s32 D_00246C24;
-extern s32 *D_00246C18;
-extern s32 *D_00246C1C;
-extern s32 D_00246C60[];
+extern u8 gAreaMapCursorSettled;
+extern s32 gAreaMapCursorPhase;
+extern Spot1C6968 gAreaMapSpots[];
+extern s32 gAreaMapSelected;
+extern s32 gAreaMapChosen;
+extern s32 gAreaMapPlaceCount;
+extern s32 *gAreaMapPlaceList;
+extern s32 *gAreaMapPlaceOpen;
+extern s32 gAreaMapPlaceSides[];
 extern f32 gMenuScroll[];
 extern void MsgPlaySound(s32 id);
 extern void MsgRequest(u16 id, s32 arg1);
@@ -25,7 +25,7 @@ extern s32 ScriptVarRead(s32 arg0, s32 var);
 /* moves the cursor around a picture of places */
 s32 AreaMapInput(void) {
     f32 unused[24];
-    s32 last = D_00246C2C;
+    s32 last = gAreaMapSelected;
     u32 pressed;
     s32 dir;
     s32 off;
@@ -37,35 +37,35 @@ s32 AreaMapInput(void) {
     s32 *open;
     s32 next;
 
-    if (D_00246C48 != 1) {
+    if (gAreaMapChosen != 1) {
         if (gDebugEnabled == 1) {
             if (gFieldPad->held & 0x200) {
                 return 1;
             }
         }
-        if (D_00239424 >= 10) {
+        if (gFieldPlayFrames >= 10) {
             goto input;
         }
         return 1;
     found:
         MsgPlaySound(2);
-        MsgRequest(*(u16 *)&D_00246C2C - 0xFFF, 0);
-        D_00246C48 = 1;
-        D_00238614 = 1.0f;
+        MsgRequest(*(u16 *)&gAreaMapSelected - 0xFFF, 0);
+        gAreaMapChosen = 1;
+        gAreaMapCursorAlpha = 1.0f;
         goto done;
     input:
         pressed = gFieldPad->pressed;
         if (pressed & 4) {
-            count = D_00246C24;
-            list = D_00246C18;
-            open = D_00246C1C;
+            count = gAreaMapPlaceCount;
+            list = gAreaMapPlaceList;
+            open = gAreaMapPlaceOpen;
             for (j = 0; j < count; list++, j++) {
-                if (*list == D_00246C2C && open[j] != 0) {
+                if (*list == gAreaMapSelected && open[j] != 0) {
                     goto found;
                 }
             }
         done:
-            if (D_00246C48 == 1) {
+            if (gAreaMapChosen == 1) {
                 goto out;
             }
             goto fail;
@@ -86,33 +86,33 @@ s32 AreaMapInput(void) {
             if (dir == 0) {
                 goto out;
             }
-            open = D_00246C1C;
+            open = gAreaMapPlaceOpen;
             for (k = 0; k < 4; k++) {
-                list = D_00246C18;
-                next = D_00238628[(dir * 4 + D_00246C2C * 16) + ((ScriptVarRead(1, 0x102) << 7) + k) - 4];
+                list = gAreaMapPlaceList;
+                next = gAreaMapLinks[(dir * 4 + gAreaMapSelected * 16) + ((ScriptVarRead(1, 0x102) << 7) + k) - 4];
                 if (next == 0xFF) {
                     break;
                 }
                 next--;
-                for (j = 0; j < D_00246C24; j++, list++) {
+                for (j = 0; j < gAreaMapPlaceCount; j++, list++) {
                     if (*list == next && open[j] != 0) {
-                        D_00246C2C = next;
+                        gAreaMapSelected = next;
                         k = 4;
-                        off = D_00246C60[j] * 6;
+                        off = gAreaMapPlaceSides[j] * 6;
                         break;
                     }
                 }
             }
-            if (last == D_00246C2C) {
+            if (last == gAreaMapSelected) {
             fail:
                 MsgPlaySound(4);
                 return 1;
             }
-            gAreaMapCursor[0x20] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][0] - gMenuScroll[0] - 0.0f + off;
-            gAreaMapCursor[0x21] = D_00238490[ScriptVarRead(1, 0x102) & 0xF][D_00246C2C][1] - gMenuScroll[1] - 80.0f;
+            gAreaMapCursor[0x20] = gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][0] - gMenuScroll[0] - 0.0f + off;
+            gAreaMapCursor[0x21] = gAreaMapSpots[ScriptVarRead(1, 0x102) & 0xF][gAreaMapSelected][1] - gMenuScroll[1] - 80.0f;
             MsgPlaySound(1);
-            D_00238624 = 0;
-            D_00238610 = 0;
+            gAreaMapCursorSettled = 0;
+            gAreaMapCursorPhase = 0;
         }
     }
 out:

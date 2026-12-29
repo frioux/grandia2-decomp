@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0010C048(s32 *arg0, s32 arg1, s32 arg2) {
+void UtilFillWords(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *var_a0;
     s32 var_a1;
 

@@ -20,22 +20,22 @@ typedef struct {
 } Unit0011A400;
 
 extern s32 btlActingUnit;
-extern s32 D_001656D8;
-extern s32 D_00165C48;
+extern s32 btlRageTimer;
+extern s32 btlPendingFocusUnit;
 extern u32 btlFlags;
 extern Unit0011A400 btlUnits[];
-extern void func_0011A2C8(Unit0011A400 *, s32);
-extern void func_0011A370(Unit0011A400 *);
+extern void BtlUnitSetState(Unit0011A400 *, s32);
+extern void BtlSchedActStart(Unit0011A400 *);
 extern void MessageClose(void);
 
-void func_0011A400(s32 unit) {
+void BtlSchedActFinish(s32 unit) {
     s32 i;
 
     if (btlActingUnit != unit) {
         return;
     }
-    if (D_001656D8 == 1 && unit < 4 && btlUnits[unit].info->kind == 3 && btlUnits[unit].state == 0x80) {
-        func_0011A2C8(&btlUnits[unit], 0xA7);
+    if (btlRageTimer == 1 && unit < 4 && btlUnits[unit].info->kind == 3 && btlUnits[unit].state == 0x80) {
+        BtlUnitSetState(&btlUnits[unit], 0xA7);
         return;
     }
     btlActingUnit = 12;
@@ -47,8 +47,8 @@ void func_0011A400(s32 unit) {
         btlUnits[unit].unk144 = btlUnits[unit].unk140;
     }
     MessageClose();
-    if (D_00165C48 >= 0) {
-        func_0011A370(&btlUnits[D_00165C48]);
-        D_00165C48 = -1;
+    if (btlPendingFocusUnit >= 0) {
+        BtlSchedActStart(&btlUnits[btlPendingFocusUnit]);
+        btlPendingFocusUnit = -1;
     }
 }

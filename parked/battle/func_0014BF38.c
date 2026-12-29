@@ -1,4 +1,4 @@
-/* Parked: score 2795. Sets a creature up from its kind; the disc keeps one more saved register across the two random rolls. */
+/* Parked: score 2350. Sets a creature up from its kind; the disc keeps one more saved register across the two random rolls. */
 #include "common.h"
 
 typedef struct  {
@@ -19,7 +19,7 @@ typedef struct  {
     s8 unk2F;
     s8 resist[5];
     u8 unk35;
-    s8 evade;
+    s32 evade;
     s8 unk37;
     s16 drops[4];
     u8 unk40[4];
@@ -70,24 +70,24 @@ typedef struct  {
     u8 unk0[0x64];
     Template template;
 } Kind;
-extern s16 D_00165E78[];
-extern f32 D_00165E48[];
-extern s32 D_00165F08[];
-extern s32 D_00165EA8[];
-extern s32 D_00165ED8[];
+extern s16 btlUnitSpTakeBonus[];
+extern f32 btlUnitKnockbackScale[];
+extern s32 btlUnitSpAttackBonus[];
+extern s32 btlUnitHpDrainRate[];
+extern s32 btlUnitMpDrainRate[];
 extern s32 D_00165F38[];
 extern s32 D_00165F68[];
 extern s32 D_00165F98[];
-extern s16 D_00165FC8[];
-extern f32 D_00166058[];
-extern s16 D_00165FF8[];
-extern f32 D_00166028[];
-extern s16 D_00166088[];
-extern s32 D_001660B8[];
-extern s32 D_001660E8[];
-extern void func_0014A140(Actor *, Sheet *, s32);
+extern s16 btlUnitDamageIgnore[];
+extern f32 btlUnitMpCostRate[];
+extern s16 btlUnitHpRegen[];
+extern f32 btlUnitSpCostRate[];
+extern s16 btlUnitCounterChance[];
+extern s32 btlUnitPendingReflect[];
+extern s32 btlUnitMpRegen[];
+extern void BtlUnitAbilityApply(Actor *, Sheet *, s32);
 
-void func_0014BF38(Actor *actor, Kind *kind) {
+void ActorLoadEnemyStats(Actor *actor, Kind *kind) {
     Template *template = &kind->template;
     Sheet *sheet = &actor->sheet;
     u16 temp_new;
@@ -105,34 +105,34 @@ void func_0014BF38(Actor *actor, Kind *kind) {
     sheet->resist[2] = template->resist[2];
     sheet->resist[3] = template->resist[3];
     sheet->resist[4] = template->resist[4];
-    sheet->unk9C = 0;
     sheet->unk98 = template->unk35;
+    sheet->unk9C = 0;
     temp_new = template->evade;
     sheet->evade = (100 - temp_new) / 100.0f;
     sheet->unkCC = template->unk2A;
     sheet->unkD0 = template->unk2C;
     sheet->unkD4 = template->unk2E;
     sheet->unkD8 = template->unk2F;
-    sheet->unkDC = template->unk28;
     sheet->unk120 = 1;
+    sheet->unkDC = template->unk28;
     sheet->unkE0 = template->unk37;
-    D_00165E78[actor->index] = 0;
-    D_00165E48[actor->index] = 1.0f;
-    D_00165F08[actor->index] = 0;
-    D_00165EA8[actor->index] = 0;
-    D_00165ED8[actor->index] = 0;
+    btlUnitSpTakeBonus[actor->index] = 0;
+    btlUnitKnockbackScale[actor->index] = 1.0f;
+    btlUnitHpDrainRate[actor->index] = 0;
+    btlUnitSpAttackBonus[actor->index] = 0;
     D_00165F38[actor->index] = 0;
+    btlUnitMpDrainRate[actor->index] = 0;
     D_00165F68[actor->index] = 0;
     D_00165F98[actor->index] = 0;
-    D_00165FC8[actor->index] = 0;
-    D_00166058[actor->index] = 1.0f;
-    D_00165FF8[actor->index] = 0;
-    D_00166028[actor->index] = 1.0f;
-    D_00166088[actor->index] = 0;
-    D_001660B8[actor->index] = 0;
-    D_001660E8[actor->index] = 0;
+    btlUnitDamageIgnore[actor->index] = 0;
+    btlUnitMpCostRate[actor->index] = 1.0f;
+    btlUnitHpRegen[actor->index] = 0;
+    btlUnitSpCostRate[actor->index] = 1.0f;
+    btlUnitCounterChance[actor->index] = 0;
+    btlUnitPendingReflect[actor->index] = 0;
+    btlUnitMpRegen[actor->index] = 0;
     if (template->ability != 0) {
-        func_0014A140(actor, sheet, template->ability);
+        BtlUnitAbilityApply(actor, sheet, template->ability);
     }
     sheet->counters[0] = 0;
     sheet->counters[1] = 0;
@@ -147,7 +147,7 @@ void func_0014BF38(Actor *actor, Kind *kind) {
     sheet->roll2 = (s32) ((((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f) * 100.0f);
     sheet->drops[0] = template->drops[0];
     sheet->drops[1] = template->drops[1];
-    sheet->drops[2] = template->drops[2];
     sheet->scale = 0.01f;
+    sheet->drops[2] = template->drops[2];
     sheet->drops[3] = template->drops[3];
 }

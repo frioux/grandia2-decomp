@@ -10,7 +10,7 @@ void func_01131FC0(s32 a0) {
     case 0:
         switch (M(s32, a0, 0x54)) {
         case 0:
-            M(f32, a0, 0x108) = func_00118688(*(s32 *)a0);
+            M(f32, a0, 0x108) = BtlUnitTop(*(s32 *)a0);
             M(f32, a0, 0x10c) = 56.0f;
             M(s32, a0, 0xa4) = 0;
             M(s32, a0, 0x4c) = 1;
@@ -30,7 +30,7 @@ void func_01131FC0(s32 a0) {
             }
             M(f32, a0, 0x40) = M(f32, a0, 0x44);
             M(s32, a0, 0x34) = 0;
-            func_0012ECA0(a0, 5, 2);
+            FxAfterimageStart(a0, 5, 2);
             M(s32, a0, 0x54)++;
         case 1:
             if (__builtin_fabsf(M(f32, a0, 0x10c)) < 32.0f) {
@@ -50,8 +50,8 @@ void func_01131FC0(s32 a0) {
             if (!(!(M(f32, a0, 0x10c) < 0.0f) || !(M(f32, a0, 0x84) < M(f32, a0, 0x108)))) {
                 M(s32, a0, 0x84) = 0;
                 M(s32, a0, 0xa4) = 0;
-                func_0012ED98(a0);
-                func_0011A2C8(a0, 64);
+                FxAfterimageStop(a0);
+                BtlUnitSetState(a0, 64);
             }
             break;
         }

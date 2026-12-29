@@ -5,7 +5,7 @@ extern s32 SndAlloc(s16);
 extern s32 SndPlayAt(s32, s16, s32);
 extern void SndFree(s32);
 
-s32 func_001D6F60(s16 arg0, s32 arg1) {
+s32 ChrTenantSoundPlayAt(s16 arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = SndAlloc(arg0);

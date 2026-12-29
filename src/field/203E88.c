@@ -3,7 +3,7 @@
 extern void ParticleSetCount(s32);
 extern void *ParticleGet(s32);
 
-void func_00203E88(void *arg0, s32 arg1) {
+void ParticleLoad(void *arg0, s32 arg1) {
     f32 temp_f0;
     s32 var_s1;
     void *temp_v0;

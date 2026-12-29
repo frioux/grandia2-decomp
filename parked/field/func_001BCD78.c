@@ -58,7 +58,7 @@ extern s8 gDebugEnabled;
 extern Saved *D_0023A35C;
 extern Member *gMembers;
 extern Level *D_0023A364;
-extern s32 D_0023A3A4;
+extern s32 gFieldProgramArg;
 extern s32 func_00206898(void);
 extern Member *MemberEquip(Member *member, s8 stat, s16 amount, s32 arg3);
 
@@ -85,7 +85,7 @@ void MenuCommitPartyChanges(void) {
             level += i * 99;
         }
         member->exp = exp;
-        if (FLAG == 1 && !(D_0023A3A4 & 0x10)) {
+        if (FLAG == 1 && !(gFieldProgramArg & 0x10)) {
             member->exp += func_00206898();
         }
         exp = member->exp;

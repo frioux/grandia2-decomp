@@ -7,7 +7,7 @@ extern s64 D_00245310;
 extern s64 D_00245318;
 extern void AnglesToVec();
 
-void func_002290D8(u8 *arg0, u8 *arg1) {
+void ParticleUpdateFromEmitter(u8 *arg0, u8 *arg1) {
     u8 sp[16];
     f32 sp0;
     f32 sp4;

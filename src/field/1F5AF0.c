@@ -1,14 +1,14 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_00239358;
+extern s32 gFieldMonsterContactOn;
 
-void func_001F5AF0(s32 value) {
-    D_00239358 = value;
+void FieldMonsterContactSet(s32 value) {
+    gFieldMonsterContactOn = value;
 }
 
-s32 func_001F5B00(void) {
-    return D_00239358;
+s32 FieldMonsterContactGet(void) {
+    return gFieldMonsterContactOn;
 }
 
 typedef struct {

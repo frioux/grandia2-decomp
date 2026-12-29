@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0025DA60(void) {
+s32 njVersion(void) {
     return 0x01610000;
 }
 

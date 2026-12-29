@@ -1,10 +1,10 @@
 #include "common.h"
 #include "battle.h"
 
-extern s32 *D_001703F8;
+extern s32 *btlCaption;
 
-void func_00141680(void) {
-    if (D_001703F8 != 0) {
-        *D_001703F8 = 0x20;
+void BtlCaptionClose(void) {
+    if (btlCaption != 0) {
+        *btlCaption = 0x20;
     }
 }

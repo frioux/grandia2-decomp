@@ -1,4 +1,4 @@
-/* Parked, score 29438. The command list window drawing as real C. Saved register
+/* Parked, score 28102. The command list window drawing as real C. Saved register
  * and float allocation differ throughout; the disc keeps some list pointers that
  * this code indexes. */
 #include "common.h"
@@ -17,10 +17,10 @@ typedef struct {
 } Scale;
 
 typedef struct {
-    f32 u0;
     f32 v0;
-    f32 u1;
+    f32 u0;
     f32 v1;
+    f32 u1;
 } Uv;
 
 typedef struct {
@@ -41,8 +41,8 @@ typedef struct {
 
 typedef struct {
     f32 r;
-    f32 g;
     f32 b;
+    f32 g;
     f32 a;
 } Tint;
 
@@ -117,20 +117,20 @@ typedef struct {
     u8 unk0[0x3E];
     s8 icon;
     u8 unk3F[9];
-    s32 info;
+    u32 info;
     u8 unk4C[4];
 } Item;
 
-extern Window *D_001703C0;
-extern Cursor D_001703C8;
+extern Window *btlUnitInfo;
+extern Cursor btlSelectMenuMemory;
 extern s32 btlFrameCount;
-extern u8 D_00161AC0[];
-extern void *D_00161AD4;
-extern Set *D_00161AF4;
+extern u8 btlFxTexList[];
+extern void *btlMenuTextures;
+extern Set *btlEggSpells;
 extern Stock btlOptions;
 extern s32 D_00165DF8;
-extern f32 D_00166028[];
-extern f32 D_00166058[];
+extern f32 btlUnitSpCostRate[];
+extern f32 btlUnitMpCostRate[];
 extern Glyph D_001680B0[];
 extern Glyph D_001680D0[];
 extern Glyph D_00168E00[];
@@ -146,24 +146,27 @@ extern Item *gItems;
 extern Move *gPartyMoves;
 extern void func_0013D898(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
-extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
-extern void func_0013DDD0(f32, f32, f32, f32, f32, f32);
+extern void BtlSpriteDraw(Scale *, Glyph *, f32, f32, f32);
+extern void BtlMenuDrawCursorFrame(f32, f32, f32, f32, f32, f32);
 extern f32 fabsf(f32);
 
-#define Texture (*(void (**)(void *))njSetTextureSlot)
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
 #define DrawLine (*(void (**)(Line *))njDrawQuadTextureExSlot)
 #define SetTint (*(void (**)(Tint *))njSetConstantMaterialSlot)
 
-void func_0013FC50(void) {
+void BtlUnitInfoDraw(void) {
     Window *w;
     Cursor *sel;
     Rect rect;
     Line line;
-    Rect number;
     Scale scale;
+    Rect number;
     u32 color;
     s32 i;
+    s32 i_n6;
+    s32 i_n4;
+    s32 i_n3;
+    s32 i_n2;
     s32 first;
     s32 end;
     s32 shown;
@@ -181,25 +184,25 @@ void func_0013FC50(void) {
     f32 offset;
     f32 size;
 
-    w = D_001703C0;
+    w = btlUnitInfo;
     if (w == 0 || w->state < 0x10 || w->state >= 0x20) {
         return;
     }
-    sel = &D_001703C8;
+    sel = &btlSelectMenuMemory;
     if (w->entries[sel->pick[sel->who]] > 0) {
         func_0013D898(&w->name);
     }
-    func_0013D898(&D_001703C0->list);
-    w = D_001703C0;
+    func_0013D898(&btlUnitInfo->list);
+    w = btlUnitInfo;
     color = ((s32)(w->name.alpha * 255.0f) << 24) | 0xFFFFFF;
     njQuadTextureStart(1);
     rect.uv.u1 = 0.93359375f;
     rect.uv.v1 = 0.75f;
     rect.uv.u0 = 0.0f;
     rect.uv.v0 = 0.0f;
-    w = D_001703C0;
+    w = btlUnitInfo;
     if (w->entries[sel->pick[sel->who]] > 0) {
-        Texture(w->tex40);
+        njSetTexture(w->tex40);
         njSetQuadTexture(w->column * 2, color);
         rect.x0 = w->name.x + 8.0f;
         rect.x1 = rect.x0 + 240.0f;
@@ -215,7 +218,7 @@ void func_0013FC50(void) {
         rect.y1 += 24.0f;
         DrawRect(&rect, 0.50505048f);
     }
-    Texture(w->tex38);
+    njSetTexture(w->tex38);
     if (sel->mode == 0 && sel->who != 4) {
         njSetQuadTexture(0, color);
         rect.uv.u0 = 0.71875f;
@@ -230,20 +233,19 @@ void func_0013FC50(void) {
     njSetQuadTexture(w->gaugeColor, color);
     rect.x0 = x;
     rect.x1 = rect.x0 + (256 - w->value) * 1.33333337f;
-    rect.y0 = 80.0f;
     rect.y1 = 116.0f;
+    rect.y0 = 80.0f;
     rect.uv.u0 = 0.0f;
     rect.uv.u1 = (256 - w->value) * 0.00390625f;
     rect.uv.v1 = 0.84375f;
     DrawRect(&rect, 0.50505048f);
-    Texture(w->tex48);
+    njSetTexture(w->tex48);
 
     line.uv.u0 = 0.0f;
     line.uv.v0 = -8.0f;
     line.uv.u1 = 24.0f;
     line.width = 216.0f;
-    number.x0 = 0.0f;
-    number.y0 = 0.0f;
+    number.x0 = number.y0 = 0.0f;
     number.x1 = 0.84375f;
     number.y1 = 0.0f;
     number.uv.u0 = 0.0f;
@@ -275,7 +277,7 @@ void func_0013FC50(void) {
         line.y += 28.0f;
     }
 
-    Texture(D_00161AD4);
+    njSetTexture(btlMenuTextures);
     njSetQuadTexture(3, color);
     number.x0 = w->name.x + 96.0f + 40.0f;
     number.y0 = w->name.y + 12.0f - 8.0f;
@@ -285,7 +287,7 @@ void func_0013FC50(void) {
         }
         entry = w->entries[sel->pick[sel->who]];
         if ((u32)(entry - 0x2BD) < 10) {
-            set = &D_00161AF4[entry - 0x2BC];
+            set = &btlEggSpells[entry - 0x2BC];
             sum = 0;
             for (j = 0; j < 18; j++) {
                 if (set->pairs[j].first > 0) {
@@ -298,9 +300,9 @@ void func_0013FC50(void) {
     } else {
         if (w->entries[sel->pick[sel->who]] > 0) {
             if (sel->who == 0) {
-                func_0010BD78((s32)floorf(gPartyMoves[w->entries[sel->pick[0]]].cost * D_00166028[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
+                func_0010BD78((s32)floorf(gPartyMoves[w->entries[sel->pick[0]]].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
             } else {
-                func_0010BD78((s32)floorf(gPartyMoves[w->entries[sel->pick[sel->who]]].cost * D_00166058[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
+                func_0010BD78((s32)floorf(gPartyMoves[w->entries[sel->pick[sel->who]]].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), 2, &number, D_0016A0D8, 0.50505048f);
             }
         }
     }
@@ -313,13 +315,13 @@ void func_0013FC50(void) {
     }
     number.y0 = w->list.y + 8.0f;
     if (sel->mode == 0) {
-        for (i = first; i < end; i++) {
+        for (i_n2 = first; i_n2 < end; i_n2++) {
             if (sel->who != 4) {
-                entry = w->entries[sel->top[sel->who] + i - first];
+                entry = w->entries[sel->top[sel->who] + i_n2 - first];
                 if (btlOptions.counts[entry] >= 2) {
                     number.uv = D_0016A0D8[25];
-                    width = D_0016A0D8[24].u0;
                     height = D_0016A0D8[24].v0;
+                    width = D_0016A0D8[24].u0;
                     offset = D_0016A0D8[24].v1;
                     number.x0 = w->list.x + 4.0f + 24.0f + 212.0f - width;
                     number.y0 -= offset;
@@ -328,20 +330,20 @@ void func_0013FC50(void) {
                     DrawRect(&number, 0.571428597f);
                     number.y0 += offset;
                     number.x0 = w->list.x + 4.0f + 24.0f + 212.0f;
-                    func_0010BD78(btlOptions.counts[w->entries[sel->top[sel->who] + i - first]], 2, &number, D_0016A0D8, 0.571428597f);
+                    func_0010BD78(btlOptions.counts[w->entries[sel->top[sel->who] + i_n2 - first]], 2, &number, D_0016A0D8, 0.571428597f);
                 }
             }
             number.y0 += 28.0f;
         }
     } else {
-        for (i = first; i < end; i++) {
-            entry = w->entries[sel->top[sel->who] + i - first];
+        for (i_n3 = first; i_n3 < end; i_n3++) {
+            entry = w->entries[sel->top[sel->who] + i_n3 - first];
             number.x0 = w->list.x + 4.0f + 24.0f + 212.0f + 24.0f;
             if (entry > 0) {
                 if (sel->who == 0) {
-                    func_0010BD78((s32)floorf(gPartyMoves[entry].cost * D_00166028[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
+                    func_0010BD78((s32)floorf(gPartyMoves[entry].cost * btlUnitSpCostRate[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
                 } else {
-                    func_0010BD78((s32)floorf(gPartyMoves[entry].cost * D_00166058[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
+                    func_0010BD78((s32)floorf(gPartyMoves[entry].cost * btlUnitMpCostRate[w->actor->kind] + 0.001f), -2, &number, D_0016A0D8, 0.571428597f);
                 }
             }
             number.y0 += 28.0f;
@@ -353,52 +355,52 @@ void func_0013FC50(void) {
     scale.sx = 1.0f;
     scale.sy = 1.0f;
     if (w->pages >= 2) {
-        func_00118B08(&scale, D_00168E00, 312.0f - fabsf((f32)(btlFrameCount & 0x1F) - 16.0f), 80.0f, 0.571428597f);
-        func_00118B08(&scale, &D_00168E00[1], fabsf((f32)(btlFrameCount & 0x1F) - 16.0f) + 584.0f, 80.0f, 0.571428597f);
+        BtlSpriteDraw(&scale, D_00168E00, 312.0f - fabsf((f32)(btlFrameCount & 0x1F) - 16.0f), 80.0f, 0.571428597f);
+        BtlSpriteDraw(&scale, &D_00168E00[1], fabsf((f32)(btlFrameCount & 0x1F) - 16.0f) + 584.0f, 80.0f, 0.571428597f);
     }
     if (sel->top[sel->who] > 0) {
-        func_00118B08(&scale, D_00168E40, w->list.x - 32.0f + 8.0f - (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
+        BtlSpriteDraw(&scale, D_00168E40, w->list.x - 32.0f + 8.0f - (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
     }
     if (sel->top[sel->who] + 6 < w->counts[sel->who]) {
-        func_00118B08(&scale, D_00168E60, w->list.x + 272.0f - 8.0f + (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
+        BtlSpriteDraw(&scale, D_00168E60, w->list.x + 272.0f - 8.0f + (f32)(btlFrameCount & 0xF), w->list.y + 88.0f - 16.0f, 0.578034699f);
     }
 
     if (sel->mode == 0) {
         entry = w->entries[sel->pick[sel->who]];
         if (gItems[entry].info != -1) {
-            func_00118B08(&scale, &D_00168EA0[D_00169220[((s8 *)gItems + gItems[entry].info)[1]]], w->name.x + 176.0f, w->name.y + 4.0f, 0.50505048f);
+            BtlSpriteDraw(&scale, &D_00168EA0[D_00169220[((s8 *)gItems + gItems[entry].info)[1]]], w->name.x + 176.0f, w->name.y + 4.0f, 0.50505048f);
         }
         if ((u32)(w->entries[sel->pick[sel->who]] - 0x2BD) < 10) {
-            Texture(D_00161AC0);
+            njSetTexture(btlFxTexList);
             njSetQuadTexture(4, color);
-            func_00118B08(&scale, D_00168E80, w->name.x + 188.0f, w->name.y + 4.0f, 0.526315808f);
-            Texture(D_00161AD4);
+            BtlSpriteDraw(&scale, D_00168E80, w->name.x + 188.0f, w->name.y + 4.0f, 0.526315808f);
+            njSetTexture(btlMenuTextures);
         }
     } else {
-        entry = w->entries[sel->pick[sel->who]];
-        if (entry > 0) {
-            func_00118B08(&scale, &D_00168EA0[D_00169220[gPartyMoves[entry].icon]], w->name.x + 176.0f, w->name.y + 4.0f, 0.50505048f);
+        if (w->entries[sel->pick[sel->who]] > 0) {
+            entry = w->entries[sel->pick[sel->who]];
+            BtlSpriteDraw(&scale, &D_00168EA0[D_00169220[gPartyMoves[entry].icon]], w->name.x + 176.0f, w->name.y + 4.0f, 0.50505048f);
             if (sel->mode == 0) {
-                func_00118B08(&scale, D_001680D0, w->name.x + 96.0f, w->name.y + 12.0f, 0.50505048f);
+                BtlSpriteDraw(&scale, D_001680D0, w->name.x + 96.0f, w->name.y + 12.0f, 0.50505048f);
             } else {
-                func_00118B08(&scale, D_001680B0, w->name.x + 96.0f, w->name.y + 12.0f, 0.50505048f);
+                BtlSpriteDraw(&scale, D_001680B0, w->name.x + 96.0f, w->name.y + 12.0f, 0.50505048f);
             }
-            Texture(D_00161AC0);
+            njSetTexture(btlFxTexList);
             size = -1.89999998f;
             njSetQuadTexture(4, color);
             x = w->name.x + 8.0f;
-            for (i = 0; i < (w->flags[sel->pick[sel->who]] & 0xF); i++) {
-                angle = (w->spin << 10) - i * 0x3000;
+            for (i_n4 = 0; i_n4 < (w->flags[sel->pick[sel->who]] & 0xF); i_n4++) {
+                angle = (w->spin << 10) - i_n4 * 0x3000;
                 if (w->open >= 1.0f && angle > 0) {
                     offset = x + njSin(angle) * 1.5f;
-                    func_00118B08(&scale, D_00168E80, offset, w->name.y + 4.0f + (njCos(angle) - 1.0f) * 4.0f, -1.0f / size);
+                    BtlSpriteDraw(&scale, D_00168E80, offset, w->name.y + 4.0f + (njCos(angle) - 1.0f) * 4.0f, -1.0f / size);
                 } else {
-                    func_00118B08(&scale, D_00168E80, x, w->name.y + 4.0f, -1.0f / size);
+                    BtlSpriteDraw(&scale, D_00168E80, x, w->name.y + 4.0f, -1.0f / size);
                 }
                 x += njSin((s32)(w->open * 16384.0f)) * 14.0f;
                 size -= 0.0199999996f;
             }
-            Texture(D_00161AD4);
+            njSetTexture(btlMenuTextures);
         }
     }
 
@@ -412,28 +414,28 @@ void func_0013FC50(void) {
     if (sel->mode == 0) {
         njSetQuadTexture(4, color);
         for (i = first; i < end; i++) {
-            func_00118B08(&scale, &D_0016B098[gItems[w->entries[sel->top[sel->who] + i - first]].icon], w->list.x + 4.0f, y, 0.571428597f);
+            BtlSpriteDraw(&scale, &D_0016B098[gItems[w->entries[sel->top[sel->who] + i - first]].icon], w->list.x + 4.0f, y, 0.571428597f);
             y += 28.0f;
         }
         scale.sx = scale.sy = (njCos(btlFrameCount << 9) - 1.0f) * -0.150000006f + 1.5f;
         offset = scale.sx - 1.0f;
-        func_00118B08(&scale, &D_0016B098[gItems[w->entries[sel->pick[sel->who]]].icon], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
+        BtlSpriteDraw(&scale, &D_0016B098[gItems[w->entries[sel->pick[sel->who]]].icon], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
     } else {
-        for (i = first; i < end; i++) {
-            entry = w->entries[sel->top[sel->who] + i - first];
-            if (entry > 0) {
+        for (i_n6 = first; i_n6 < end; i_n6++) {
+            if (w->entries[sel->top[sel->who] + i_n6 - first] > 0) {
+                entry = w->entries[sel->top[sel->who] + i_n6 - first];
                 type = gPartyMoves[entry].type;
                 if (type < 11) {
                     njSetQuadTexture(1, color);
                 } else {
                     njSetQuadTexture(4, color);
                 }
-                func_00118B08(&scale, &D_00168FE0[type], w->list.x + 4.0f, y, 0.571428597f);
+                BtlSpriteDraw(&scale, &D_00168FE0[type], w->list.x + 4.0f, y, 0.571428597f);
             }
             y += 28.0f;
         }
-        entry = w->entries[sel->pick[sel->who]];
-        if (entry > 0) {
+        if (w->entries[sel->pick[sel->who]] > 0) {
+            entry = w->entries[sel->pick[sel->who]];
             type = gPartyMoves[entry].type;
             if (type < 11) {
                 njSetQuadTexture(1, color);
@@ -442,20 +444,20 @@ void func_0013FC50(void) {
             }
             scale.sx = scale.sy = (njCos(btlFrameCount << 9) - 1.0f) * -0.150000006f + 1.5f;
             offset = scale.sx - 1.0f;
-            func_00118B08(&scale, &D_00168FE0[type], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
+            BtlSpriteDraw(&scale, &D_00168FE0[type], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
         }
     }
 
     scale.sy = 1.0f;
     scale.sx = 1.0f;
     njQuadTextureEnd();
-    w = D_001703C0;
+    w = btlUnitInfo;
     ((Tint *)&number)->r = w->name.alpha;
     ((Tint *)&number)->g = 1.0f;
     ((Tint *)&number)->b = 1.0f;
     ((Tint *)&number)->a = 1.0f;
     SetTint((Tint *)&number);
-    func_0013DDD0(w->list.x + 136.0f, w->list.y + 8.0f - 4.0f + (sel->pick[sel->who] - sel->top[sel->who]) * 28.0f + 14.0f, 136.0f, 14.0f, w->list.alpha, -1.70999992f);
+    BtlMenuDrawCursorFrame(w->list.x + 136.0f, w->list.y + 8.0f - 4.0f + (sel->pick[sel->who] - sel->top[sel->who]) * 28.0f + 14.0f, 136.0f, 14.0f, w->list.alpha, -1.70999992f);
     ((Tint *)&number.uv)->r = 1.0f;
     ((Tint *)&number.uv)->g = 1.0f;
     ((Tint *)&number.uv)->b = 1.0f;

@@ -1,6 +1,7 @@
-/* Parked: score 2186. 32 bytes short: the disc keeps more constants in saved registers. */
+/* Parked: score 1506. 32 bytes short: the disc keeps more constants in saved registers. */
 #include "common.h"
 #include "slots.h"
+#pragma nosched
 
 typedef struct  {
     u8 unk0[0x14];
@@ -26,7 +27,7 @@ typedef struct  {
 extern Actor btlUnits[];
 extern Move *gPartyMoves;
 
-s32 func_0015AE60(void) {
+s32 AiFindMostAiling(void) {
     f32 score[4];
     f32 best;
     s32 pick;
@@ -37,10 +38,9 @@ s32 func_0015AE60(void) {
     for (i = 0; i < 4; i++) {
         score[i] = 0.0f;
         if (btlUnits[i].state >= 0x40) {
-            u32 status = btlUnits[i].status;
 
             for (bit = 1; bit < 0x80; bit *= 2) {
-                if (status & bit) {
+                if (btlUnits[i].status & bit) {
                     for (j = 0; j < 4; j++) {
                         Actor *actor = &btlUnits[j];
 

@@ -86,7 +86,7 @@ void func_01531CB8(s32 a0) {
             *(s32 *)&v70[1] = 0;
             v70[2] = (M(f32, *(s32 *)btlCameraShotPtr, 0x28) - M(f32, v80, 0x8));
             njUnitVector(((u8 *)v70));
-            func_00121A68(*(s32 *)v8C, (*(f32 *)v80 + ((v70[0] * M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v88]), 0x70)) * 2.0f)), func_00118738(v88), (M(f32, v80, 0x8) + ((v70[2] * M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v88]), 0x70)) * 2.0f)));
+            EnvLightSetPosition(*(s32 *)v8C, (*(f32 *)v80 + ((v70[0] * M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v88]), 0x70)) * 2.0f)), BtlUnitBottom(v88), (M(f32, v80, 0x8) + ((v70[2] * M(f32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[v88]), 0x70)) * 2.0f)));
         }
         v84 = ((u32)v84 >> 1);
         v8C = (v8C + 4);

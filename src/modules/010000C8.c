@@ -3,31 +3,31 @@
 
 #define M(T, p, o) (((struct { u8 pad[o]; T v; } *)(p))->v)
 
-extern s32 func_01000500();
-extern s32 func_01001B90();
-extern s32 func_01006BA0();
-extern s32 func_0100B918();
+extern s32 BtlMod100Move61Proc();
+extern s32 BtlMod100Move62Proc();
+extern s32 BtlMod100Move63Proc();
+extern s32 BtlMod100Move64Proc();
 
-void func_010000C8(s32 a0, s32 a1) {
+void BtlMod100Command(s32 a0, s32 a1) {
     switch (a1) {
     case 162:
         switch (M(s32, a0, 0x78)) {
         case 61:
-            M(s32, a0, 0xe8) = func_01000500;
+            M(s32, a0, 0xe8) = BtlMod100Move61Proc;
             break;
         case 62:
-            M(s32, a0, 0xe8) = func_01001B90;
+            M(s32, a0, 0xe8) = BtlMod100Move62Proc;
             break;
         case 63:
-            M(s32, a0, 0xe8) = func_01006BA0;
+            M(s32, a0, 0xe8) = BtlMod100Move63Proc;
             break;
         case 64:
-            M(s32, a0, 0xe8) = func_0100B918;
+            M(s32, a0, 0xe8) = BtlMod100Move64Proc;
             break;
         default:
-            func_0014E698(a0, a1);
+            BtlChrStateSetHandler(a0, a1);
         }
         return;
     }
-    func_0014E698(a0, a1);
+    BtlChrStateSetHandler(a0, a1);
 }

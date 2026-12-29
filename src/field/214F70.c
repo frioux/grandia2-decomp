@@ -1,12 +1,12 @@
 #include "common.h"
 
 extern void MtxTransformFull(f32 *, f32 *);
-extern f32 D_00249400;
-extern f32 D_00249404;
-extern f32 D_00249408;
-extern f32 D_0024940C;
-extern f32 D_00249410;
-extern f32 D_00249414;
+extern f32 gViewRadiusScaleX;
+extern f32 gViewSlopeX;
+extern f32 gViewRadiusScaleY;
+extern f32 gViewSlopeY;
+extern f32 gViewFarZ;
+extern f32 gViewNearZ;
 
 s32 ViewRadiusVisible(f32 *pos, f32 radius) {
     f32 v[4];
@@ -25,16 +25,16 @@ s32 ViewRadiusVisible(f32 *pos, f32 radius) {
     if (z + radius < 0.0f) {
         return 0;
     }
-    if (D_00249404 * z + radius * D_00249400 < ax) {
+    if (gViewSlopeX * z + radius * gViewRadiusScaleX < ax) {
         return 0;
     }
-    if (D_0024940C * z + radius * D_00249408 < ay) {
+    if (gViewSlopeY * z + radius * gViewRadiusScaleY < ay) {
         return 0;
     }
-    if (D_00249410 < z - radius) {
+    if (gViewFarZ < z - radius) {
         return 0;
     }
-    if (z + radius < D_00249414) {
+    if (z + radius < gViewNearZ) {
         return 0;
     }
     return 1;

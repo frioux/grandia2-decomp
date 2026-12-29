@@ -2,10 +2,10 @@
 #include "field_camera.h"
 #include "slots.h"
 
-extern s32 D_00249368;
+extern s32 gCamLockFlags;
 
-s32 func_002127C8(void) {
-    return D_00249368;
+s32 CamLockGet(void) {
+    return gCamLockFlags;
 }
 
 typedef struct {
@@ -21,17 +21,17 @@ typedef struct {
     S23AEE0 state;
 } S239E28;
 
-extern S239E28 D_00239E28;
-extern S23AEE0 D_0023AEE0;
-extern s32 D_0024931C;
-extern s32 D_0023AF0C;
-extern void func_00213360(FieldCamera *);
+extern S239E28 gFieldDisplay;
+extern S23AEE0 gCamDefaultScreen;
+extern s32 gCamPitchLow;
+extern s32 gCamEntryYawOffset;
+extern void CamApply(FieldCamera *);
 
-void func_002127D8(void) {
+void CamFieldInit(void) {
     (*(void (**)(f32 *))njInitCameraSlot)(camField.eye);
     camField.flags = 8;
     camField.eye[2] = 2400.0f;
-    camField.pitch = D_0024931C;
+    camField.pitch = gCamPitchLow;
     camField.zoom = 1.0f;
     camField.eye[0] = 0.0f;
     camField.eye[1] = 0.0f;
@@ -42,10 +42,10 @@ void func_002127D8(void) {
     camField.unk60 = 0;
     camField.unk64 = 0;
     camField.unk68 = 0;
-    D_00239E28.state = D_0023AEE0;
-    D_00239E28.state.distance = CamFovDistance(camField.fov);
-    (*(void (**)(S23AEE0 *))njSetScreenSlot)(&D_00239E28.state);
+    gFieldDisplay.state = gCamDefaultScreen;
+    gFieldDisplay.state.distance = CamFovDistance(camField.fov);
+    (*(void (**)(S23AEE0 *))njSetScreenSlot)(&gFieldDisplay.state);
     njSetCameraDepth(camField.eye, -350.0f, -60000.0f);
-    func_00213360(&camField);
-    D_0023AF0C = 0;
+    CamApply(&camField);
+    gCamEntryYawOffset = 0;
 }

@@ -15,7 +15,7 @@ void vifPacketDiscard(void) {
 
 extern volatile s32 vifBuildIndex;
 extern s32 vifLastSentIndex;
-extern u8 D_002AB920[];
+extern u8 vifInitChain[];
 extern void dmaOpenChannel(s32);
 extern s32 dmaSync(s32, s32);
 extern void dmaSend(s32, u8 *);
@@ -26,7 +26,7 @@ extern void EnableDmac(s32);
 void vifInit(void) {
     dmaOpenChannel(1);
     dmaSync(1, 1);
-    dmaSend(1, D_002AB920);
+    dmaSend(1, vifInitChain);
     dmaSync(1, 1);
     vifBufferState[1] = 0;
     vifBufferState[0] = vifBufferState[1];

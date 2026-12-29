@@ -1,4 +1,4 @@
-/* Parked: score 1360, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
+/* Parked: score 865, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
 #include "common.h"
 #include "slots.h"
 
@@ -94,23 +94,23 @@ typedef struct {
 
 extern Actor btlUnits[];
 extern Move *gPartyMoves;
-extern s32 D_00164ACC;
-extern f32 D_00166058[];
-extern f32 D_00166148[];
-extern void func_0011A2C8(Actor *, s32);
-extern void func_0011A370(Actor *);
-extern void func_0011A400(s32);
-extern void func_0010C1B0(Actor *);
-extern f32 func_0010C130(Actor *, s32, s32);
-extern void func_00156010(Actor *);
-extern void func_0015E388(s32, s32);
+extern s32 btlEnemiesLeft;
+extern f32 btlUnitMpCostRate[];
+extern f32 btlUnitCastBonus[];
+extern void BtlUnitSetState(Actor *, s32);
+extern void BtlSchedActStart(Actor *);
+extern void BtlSchedActFinish(s32);
+extern void BtlUnitTurnToTarget(Actor *);
+extern f32 BtlMotionKeyTime(Actor *, s32, s32);
+extern void BtlChrMoveLoadUpdate(Actor *);
+extern void UnitEffectSetState(s32, s32);
 extern void VoicePlayStored(void);
-extern void func_0015E058(void);
+extern void EffectAdvanceStep(void);
 extern s32 KeyListFind(Actor *, s32, s32);
 extern void EffectLoad(s32, Actor *, f32);
 extern void MessageShow(u8 *, s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
-extern void *func_0010F410(s32);
+extern void *BattleAlloc(s32);
 extern void BattleFree(void *);
 
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
@@ -130,7 +130,7 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
     actor->end = (f32)frames - 1.0f;
 }
 
-void func_00155660(Actor *actor) {
+void BtlChrStateMagic(Actor *actor) {
     Data *data = actor->data;
     Work *work = actor->work;
     Actor *target = &btlUnits[actor->target];
@@ -142,9 +142,9 @@ void func_00155660(Actor *actor) {
 
     switch (actor->state) {
         case 0:
-            if (D_00164ACC <= 0) {
+            if (btlEnemiesLeft <= 0) {
                 actor->previous = actor->position;
-                func_0011A2C8(actor, 0x83);
+                BtlUnitSetState(actor, 0x83);
                 return;
             }
             if (actor->step == 0) {
@@ -180,7 +180,7 @@ void func_00155660(Actor *actor) {
                     actor->rate = 1.0f / (move->fast + (move->slow - move->fast) * (penalty + (5 - actor->rank) * 0.15f));
                 }
                 SetMotion(actor, data->cast, data->castFlags, 0.0f);
-                func_0015E388(actor->index, 1);
+                UnitEffectSetState(actor->index, 1);
                 actor->step++;
             } else if (actor->frame == actor->last && actor->motion == data->cast) {
                 SetMotion(actor, data->hold, data->holdFlags, 0.0f);
@@ -188,20 +188,21 @@ void func_00155660(Actor *actor) {
             if (actor->wait <= 0.0f) {
                 Move *move;
 
-                actor->rate = actor->wait = 0.0f;
                 move = &gPartyMoves[actor->item];
-                if (actor->points < (s32)floorf(move->cost * D_00166058[actor->index] + 0.001f) || (actor->status & 0x20) || ((move->flags & 0x80) && move->type == 1 && !(target->status & 0x80))) {
+                actor->rate = 0.0f;
+                actor->wait = 0.0f;
+                if (actor->points < (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f) || (actor->status & 0x20) || ((move->flags & 0x80) && move->type == 1 && !(target->status & 0x80))) {
                     actor->unkC0 = 1;
-                    actor->wait = move->speed * 0.0001f - D_00166148[actor->index];
+                    actor->wait = move->speed * 0.0001f - btlUnitCastBonus[actor->index];
                     actor->previous = actor->position;
-                    func_0011A2C8(actor, 0x80);
+                    BtlUnitSetState(actor, 0x80);
                     return;
                 }
-                func_0011A370(actor);
+                BtlSchedActStart(actor);
                 MessageShow(gPartyMoves[actor->item].name, 0x12, 0xB4);
                 SoundSetVolume(0x7E, 0xE0, 0xF5);
-                func_0015E388(actor->index, 2);
-                actor->points -= (s32)floorf(move->cost * D_00166058[actor->index] + 0.001f);
+                UnitEffectSetState(actor->index, 2);
+                actor->points -= (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f);
                 if (actor->points < 0) {
                     actor->points = 0;
                 } else if (actor->points > actor->maxPoints) {
@@ -212,7 +213,7 @@ void func_00155660(Actor *actor) {
             }
             break;
         case 1:
-            func_0010C1B0(actor);
+            BtlUnitTurnToTarget(actor);
             if (actor->frame == actor->last && actor->motion == data->cast) {
                 SetMotion(actor, data->hold, data->holdFlags, 0.0f);
             }
@@ -220,15 +221,20 @@ void func_00155660(Actor *actor) {
         case 2:
             switch (actor->step) {
                 case 0:
-                    work = func_0010F410(0xC);
+                    work = BattleAlloc(0xC);
                     work->running = 1;
                     actor->work = work;
                     actor->step++;
                 case 1:
-                    func_0010C1B0(actor);
-                    func_00156010(actor);
+                    BtlUnitTurnToTarget(actor);
+                    BtlChrMoveLoadUpdate(actor);
                     if (actor->frame == actor->last && actor->motion == data->cast) {
-                        SetMotion(actor, data->hold, data->holdFlags, 0.0f);
+                        {
+                            Motion *m = data->hold;
+                            s32 flags = data->holdFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     }
                     if (work->running == 0 && actor->motion == data->hold) {
                         actor->step = 0;
@@ -241,12 +247,12 @@ void func_00155660(Actor *actor) {
             if (actor->step == 0) {
                 old = actor->unk30;
                 actor->unk30 = work->flags;
-                key = func_0010C130(actor, 3, 0);
+                key = BtlMotionKeyTime(actor, 3, 0);
                 actor->unk30 = old;
                 EffectLoad(gPartyMoves[actor->item].effect, actor, key);
                 actor->step++;
             }
-            func_0010C1B0(actor);
+            BtlUnitTurnToTarget(actor);
             break;
         case 4:
             switch (actor->step) {
@@ -255,14 +261,14 @@ void func_00155660(Actor *actor) {
                         actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                     }
                     VoicePlayStored();
-                    SetMotion(actor, work->motion, work->flags, 0.0f);
                     actor->unk2C = 0;
+                    SetMotion(actor, work->motion, work->flags, 0.0f);
                     actor->step++;
                     actor->unk34 = 0;
                     actor->last = actor->end;
                 case 1:
                     if (KeyListFind(actor, 3, 0)) {
-                        func_0015E058();
+                        EffectAdvanceStep();
                         actor->step++;
                     }
                     break;
@@ -270,7 +276,7 @@ void func_00155660(Actor *actor) {
             break;
         case 5:
             if (actor->step == 0) {
-                func_0015E388(actor->index, 4);
+                UnitEffectSetState(actor->index, 4);
                 actor->step++;
             }
             break;
@@ -280,10 +286,10 @@ void func_00155660(Actor *actor) {
             BattleFree(actor->work);
             SetMotion(actor, data->idle, data->idleFlags, 0.0f);
             actor->unkC0 = 1;
-            actor->wait = gPartyMoves[actor->item].speed * 0.0001f - D_00166148[actor->index];
+            actor->wait = gPartyMoves[actor->item].speed * 0.0001f - btlUnitCastBonus[actor->index];
             actor->previous = actor->position;
-            func_0011A2C8(actor, 0x80);
-            func_0011A400(actor->index);
+            BtlUnitSetState(actor, 0x80);
+            BtlSchedActFinish(actor->index);
             SoundSetVolume(0x7E, 0xFF, 0xF5);
             break;
     }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 D_0017FA60;
+extern s32 gArchiveDirectory;
 extern s32 D_0017FA6C;
 extern s32 D_0017FA70;
 extern s32 D_0017FA74;
@@ -12,30 +12,30 @@ extern s32 D_0017FA84;
 extern s32 D_0017FA88;
 extern s32 D_0017FA8C;
 extern s32 D_0017FA90;
-extern s32 D_0017FAC8;
-extern u8 D_0017FC38[];
-extern s32 D_0018285C;
+extern s32 gEndingTextureBuffer;
+extern u8 endingTexList[];
+extern s32 gEndingWorkBuffer;
 extern s32 D_00182864;
 extern u8 D_00182F00[];
 
-void func_00179880(s32);
-s32 func_0017B438(u8 *);
-void func_0017C048(void);
-void func_0017D1A8(s32);
+void TextFree(s32);
+s32 EndingGdFsChangeDirRetry(u8 *);
+void SoundManagerFree(void);
+void EndingHeapFree(s32);
 
-void func_00178A30(void) {
+void EndingShutdown(void) {
     njSetVSyncFunction(0);
-    (*((void (**)(u8 *)) njReleaseTextureSlot))(D_0017FC38);
-    func_0017D1A8(D_0018285C);
-    func_0017D1A8(D_0017FAC8);
-    func_0017D1A8(D_0017FA60);
-    func_0017D1A8(D_00182864);
+    (*((void (**)(u8 *)) njReleaseTextureSlot))(endingTexList);
+    EndingHeapFree(gEndingWorkBuffer);
+    EndingHeapFree(gEndingTextureBuffer);
+    EndingHeapFree(gArchiveDirectory);
+    EndingHeapFree(D_00182864);
     func_00258FB8();
     IpPanelUpdate();
-    func_00179880(1);
-    func_0017C048();
-    func_0017B438(D_00182F00);
-    func_0025F2C8(&D_0017FA80, &D_0017FA84);
+    TextFree(1);
+    SoundManagerFree();
+    EndingGdFsChangeDirRetry(D_00182F00);
+    syMallocStat(&D_0017FA80, &D_0017FA84);
     D_0017FA88 = njCalcTexture(0);
     D_0017FA90 = njCalcTexture(2);
     D_0017FA8C = njCalcTexture(1);

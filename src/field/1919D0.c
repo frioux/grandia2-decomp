@@ -2,8 +2,8 @@
 #include "field_msg.h"
 #include "slots.h"
 
-f32 VecDot(void *arg0, void *arg1) {
-    return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8));
+f32 VecDot(f32 *a, f32 *b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
 f32 InvSqrt(f32 x);
@@ -51,8 +51,9 @@ void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
 
+/* runs and draws the message window for one frame, except over menus and fades */
 void MsgTick(void) {
-    f32 unk0;
+    f32 color;
     f32 rate;
 
     njTextureFilterMode(0);
@@ -62,12 +63,14 @@ void MsgTick(void) {
         (*(s32 (**)(void))njFogDisableSlot)();
     }
     if (gFieldMenuOpen == 1 || gFieldMenuOpen == 3) {
-        goto skip;
+        if (FogIsOn() != 0) {
+            (*(s32 (**)(void))njFogEnableSlot)();
+        }
+        return;
     }
     if ((gMsg.id & 0xF000) != 0x1000 && (gMsg.id & 0xF000) != 0xF000) {
-        FadeGet(&unk0, &rate);
+        FadeGet(&color, &rate);
         if (rate != 1.0f && rate != 0.0f) {
-        skip:
             if (FogIsOn() != 0) {
                 (*(s32 (**)(void))njFogEnableSlot)();
             }

@@ -4,8 +4,8 @@
 extern u8 gMsgBoxKind; /* kind of the open box */
 void MsgArrowShow(u16 kind, u16 where);
 
-extern u16 D_00236EAA; /* arrow to show when the timer ends */
-extern u16 D_00236EAC;
+extern u16 gMsgArrowPendingShow; /* arrow to show when the timer ends */
+extern u16 gMsgArrowPendingPlace;
 void MsgCursorSet(u8 kind, u16 x, u16 y);
 
 /* Code 0x17 inside a box: completes the page before the next speaker's. */

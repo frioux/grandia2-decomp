@@ -28,12 +28,12 @@ typedef struct {
     f32 y;
 } Vec2f;
 
-extern Popup *D_00170370[];
+extern Popup *btlHudMissMarkers[];
 extern u8 D_00168980[];
 extern void UtilWorldToScreen(s32, Vec3f *, Vec2f *);
-extern void func_00118B08(Style *, u8 *, f32, f32, f32);
+extern void BtlSpriteDraw(Style *, u8 *, f32, f32, f32);
 
-void func_00138CA8(void) {
+void BtlHudMissMarkersDraw(void) {
     Style style;
     Vec2f screen;
     Vec3f world;
@@ -44,7 +44,7 @@ void func_00138CA8(void) {
     style.height = 1.25f;
     style.width = 1.25f;
     for (i = 0; i < 12; i++) {
-        Popup *popup = D_00170370[i];
+        Popup *popup = btlHudMissMarkers[i];
 
         if (popup != 0 && popup->type > 0) {
             world.x = popup->x;
@@ -58,7 +58,7 @@ void func_00138CA8(void) {
                 SLOT(void (*)(s32, u32), 0x1009F4)(5, ((s32)(t * 255.0f) << 24) | 0xFFFFFF);
                 t = 1.0f - t;
                 t = t * t * 70.0f;
-                func_00118B08(&style, D_00168980, screen.x, screen.y - t, 0.43103445f);
+                BtlSpriteDraw(&style, D_00168980, screen.x, screen.y - t, 0.43103445f);
                 break;
             }
             case 2:
@@ -67,7 +67,7 @@ void func_00138CA8(void) {
                 } else {
                     SLOT(void (*)(s32, u32), 0x1009F4)(5, ((s32)((0x40 - popup->timer) * 0xFF * 0.03125f) << 24) | 0xFFFFFF);
                 }
-                func_00118B08(&style, D_00168980, screen.x, screen.y, 0.43103445f);
+                BtlSpriteDraw(&style, D_00168980, screen.x, screen.y, 0.43103445f);
                 break;
             }
         }

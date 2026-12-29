@@ -19,12 +19,12 @@ typedef struct {
     s32 unkE0;
 } Unk11E418;
 
-extern void func_00136A68(s32);
-extern void func_0011A2C8(Unk11E418 *, s32);
+extern void BtlHudComboPopupAdd(s32);
+extern void BtlUnitSetState(Unk11E418 *, s32);
 
-void func_0011E418(Unk11E418 *p) {
-    func_00136A68(p->unk0);
-    func_0011A2C8(p, p->unkDC);
+void BtlUnitStateResume(Unk11E418 *p) {
+    BtlHudComboPopupAdd(p->unk0);
+    BtlUnitSetState(p, p->unkDC);
     p->unk50 = p->unkE0;
     p->unk8C = p->unk80;
     p->unk54 = 0;

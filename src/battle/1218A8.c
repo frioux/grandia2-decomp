@@ -2,16 +2,16 @@
 #include "battle.h"
 #include "slots.h"
 
-extern f32 D_001655E8[];
-extern f32 D_00164B60[];
+extern f32 envStageParam[];
+extern f32 btlLightSun[];
 
-void func_001218A8(f32 x, f32 y, f32 z, f32 w, f32 t) {
-    f32 *v = D_00164B60;
+void EnvLightBlendColor(f32 x, f32 y, f32 z, f32 w, f32 t) {
+    f32 *v = btlLightSun;
 
-    *v++ = x * t + D_001655E8[0] * (1.0f - t);
-    *v++ = y * t + D_001655E8[1] * (1.0f - t);
-    *v++ = z * t + D_001655E8[2] * (1.0f - t);
-    *v = w * t + D_001655E8[3] * (1.0f - t);
+    *v++ = x * t + envStageParam[0] * (1.0f - t);
+    *v++ = y * t + envStageParam[1] * (1.0f - t);
+    *v++ = z * t + envStageParam[2] * (1.0f - t);
+    *v = w * t + envStageParam[3] * (1.0f - t);
 }
 
 typedef struct {
@@ -32,13 +32,13 @@ typedef struct {
 } Shadow00121920;
 
 extern Light00121920 btlLight;
-extern Vec3f D_0016D750;
-extern View00121920 D_001655E8_view asm("D_001655E8");
-extern Shadow00121920 D_00164E58;
+extern Vec3f envShadowLightDir;
+extern View00121920 D_001655E8_view asm("envStageParam");
+extern Shadow00121920 envShadowMatrix;
 
 /* Sets the light between the given direction and the one the view holds, t of
  * the way to the given one, and the slant of the shadows under it. */
-void func_00121920(f32 x, f32 y, f32 z, f32 t) {
+void EnvLightBlendDirection(f32 x, f32 y, f32 z, f32 t) {
     Vec3f given;
     Vec3f held;
 
@@ -50,9 +50,9 @@ void func_00121920(f32 x, f32 y, f32 z, f32 t) {
     held.z = D_001655E8_view.target.z;
     njUnitVector(&given);
     njUnitVector(&held);
-    D_0016D750.x = btlLight.direction.x = given.x * t + held.x * (1.0f - t);
-    D_0016D750.y = btlLight.direction.y = given.y * t + held.y * (1.0f - t);
-    D_0016D750.z = btlLight.direction.z = given.z * t + held.z * (1.0f - t);
-    D_00164E58.slantX = -D_0016D750.x / D_0016D750.y;
-    D_00164E58.slantZ = -D_0016D750.z / D_0016D750.y;
+    envShadowLightDir.x = btlLight.direction.x = given.x * t + held.x * (1.0f - t);
+    envShadowLightDir.y = btlLight.direction.y = given.y * t + held.y * (1.0f - t);
+    envShadowLightDir.z = btlLight.direction.z = given.z * t + held.z * (1.0f - t);
+    envShadowMatrix.slantX = -envShadowLightDir.x / envShadowLightDir.y;
+    envShadowMatrix.slantZ = -envShadowLightDir.z / envShadowLightDir.y;
 }

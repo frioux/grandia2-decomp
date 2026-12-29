@@ -9,7 +9,7 @@ typedef struct {
 } Fade;
 extern f32 fabsf(f32);
 
-void func_00134198(Fade *fade, f32 target) {
+void IpPanelStatusIconMove(Fade *fade, f32 target) {
     if (fade->state > 0) {
         f32 d;
 

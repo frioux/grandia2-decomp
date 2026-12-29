@@ -1,19 +1,5 @@
 #include "common.h"
 
-f32 VuVecDot(f32 *a, f32 *b); /* dot product */
-f32 InvSqrt(f32 x);  /* 1 / sqrt */
-
-
-
-
-
-
-
-
-
-
-
-
 void VecCopyH(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];

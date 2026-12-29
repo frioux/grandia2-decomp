@@ -9,9 +9,9 @@ typedef struct {
     u8 pad2C[0x228];
 } UnitPosition; /* &btlUnits[i].position, at the unit's stride */
 
-extern UnitPosition D_00161B98[];
+extern UnitPosition btlUnitPositions[];
 
-void func_00127A20(BattleCamera *camera) {
+void BtlCamProcFixed(BattleCamera *camera) {
     camera->pitch = 0x2800;
     camera->distance = 1500.0f;
     camera->yaw = 0x8000;
@@ -21,7 +21,7 @@ void func_00127A20(BattleCamera *camera) {
     camera->roll = 0;
 }
 
-void func_00127A58(void *arg0, void *arg1) {
+void BtlCamProcUnitPair(void *arg0, void *arg1) {
     void *temp_s0;
     void *temp_s1;
     f32 *temp_new;
@@ -31,7 +31,7 @@ void func_00127A58(void *arg0, void *arg1) {
         *((s32 *) (((u8 *) arg0) + 0x54)) = 0;
     }
     temp_s1 = (*((void **) (((u8 *) arg1) + 0xC))) + 0x80;
-    temp_s0 = (s32 *) ((((*((s32 *) (((u8 *) arg1) + 8))) & 0xF) * 0x254) + ((u8 *) (&D_00161B98)));
+    temp_s0 = (s32 *) ((((*((s32 *) (((u8 *) arg1) + 8))) & 0xF) * 0x254) + ((u8 *) (&btlUnitPositions)));
     temp_new = (f32 *) (((u8 *) (*((void **) (((u8 *) arg1) + 0xC)))) + 0x80);
     *((f32 *) (((u8 *) arg0) + 0x58)) = (f32) (((*((f32 (**)(void *, void *)) njDistanceP2PSlot))(temp_s1, temp_s0) * 0.3f) + 512.0f);
     *((f32 *) (((u8 *) arg0) + 0x34)) = (f32) (((*((f32 *) (((u8 *) temp_s0) + 0))) + (*temp_new)) * 0.5f);
@@ -39,7 +39,7 @@ void func_00127A58(void *arg0, void *arg1) {
 }
 
 extern BattleUnit D_001634B4[]; /* btlUnits[11] */
-extern f32 func_00118688(u32);
+extern f32 BtlUnitTop(u32);
 
 /* Frames every unit in the fight. */
 void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
@@ -76,7 +76,7 @@ void BtlCamProcTargets(BattleCamera *camera, CameraShot *shot) {
                 if (max_z < unit->position[2]) {
                     max_z = unit->position[2];
                 }
-                h = func_00118688(unit->id);
+                h = BtlUnitTop(unit->id);
                 if (height < h) {
                     height = h;
                 }
@@ -141,12 +141,12 @@ void BtlCamProcBehindUnit(BattleCamera *camera, CameraShot *shot) {
 
     camera->distance = 256.0f;
     camera->y = 100.0f;
-    position = D_00161B98[btlCameraShot.view_unit].position;
+    position = btlUnitPositions[btlCameraShot.view_unit].position;
     camera->x = position[0];
     camera->roll = 0;
     camera->z = position[2];
     camera->pitch = 0x4000;
-    delta = (D_00161B98[btlCameraShot.view_unit].facing - shot->yaw) & 0xFFFF;
+    delta = (btlUnitPositions[btlCameraShot.view_unit].facing - shot->yaw) & 0xFFFF;
     if (delta >= 0x1001 && delta < 0xF000) {
         if (delta > 0x8000) {
             delta -= 0xF000;

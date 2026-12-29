@@ -1,6 +1,6 @@
 #include "common.h"
 
-s8 *func_00185510(s8 *arg0) {
+s8 *IniLineEnd(s8 *arg0) {
     s8 *var_a0;
 
     var_a0 = arg0;

@@ -12,7 +12,7 @@ typedef struct {
 
 extern void SwapTreeNode(Arg10D640 *, Unk10D5D8 *);
 
-void func_0010D5D8(Unk10D5D8 *a, Unk10D5D8 *b, s32 c) {
+void ModelSwapNode(Unk10D5D8 *a, Unk10D5D8 *b, s32 c) {
     Arg10D640 arg;
 
     arg.unk0 = b;
