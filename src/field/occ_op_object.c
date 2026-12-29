@@ -35,6 +35,7 @@ s32 OccOpTypeSize(s16 *type) {
     return 0x18;
 }
 
+/* for directions: w is 0 */
 void VecAddDirOccOp(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -78,7 +79,7 @@ void VecNormalizeDirOccOp(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
+/* for points: w is 1 */
 void VecAddPointOccOp(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -86,7 +87,6 @@ void VecAddPointOccOp(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
 void VecSubPointOccOp(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
@@ -107,28 +107,24 @@ void VecScaleOccOp(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecMidOccOp(f32 *r, f32 *a, f32 *b) {
     *r++ = (*a++ + *b++) * 0.5f;
     r[0] = (a[0] + b[0]) * 0.5f;
     r[1] = (a[1] + b[1]) * 0.5f;
 }
 
-/* 1 / sqrt */
 void VecAddOccOp(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     r[0] = a[0] + b[0];
     r[1] = a[1] + b[1];
 }
 
-/* 1 / sqrt */
 void VecSubOccOp(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     r[0] = a[0] - b[0];
     r[1] = a[1] - b[1];
 }
 
-/* 1 / sqrt */
 void VecMulOccOp(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ * *b++;
     r[0] = a[0] * b[0];
@@ -141,7 +137,6 @@ void VecScale3OccOp(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecCopyOccOp(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
@@ -164,7 +159,6 @@ void VecNormalizeOccOp(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
 void VecCrossOccOp(f32 *r, f32 *a, f32 *b) {
     r += 2;
     *r-- = a[0] * b[1] - a[1] * b[0];

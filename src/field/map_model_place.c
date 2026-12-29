@@ -1,64 +1,35 @@
 /* Placing the map's models. */
 #include "common.h"
+#include "field_model.h"
 
-/* section of the map data block: placed objects (docs/map-loading.md) */
+/* a placed model as the map describes it */
 typedef struct {
     s16 model;
-    u16 unk2;
-    u16 flags;
+    u16 id;
+    u16 flags;          /* 1: collides; 0xE: the light mode; 0x100: lit by its colour */
     u16 pad6;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 rx;
-    f32 ry;
-    f32 rz;
-    f32 unk20;
-    f32 unk24;
-    f32 unk28;
-    f32 unk2C;
-} MapRecord30;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    s32 flags;
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 rx;
-    s32 ry;
-    s32 rz;
-    f32 sx;
-    f32 sy;
-    f32 sz;
-    s32 unk2C;
-    u16 pad30;
-    u16 unk32;
-    s32 pad34;
-    u16 unk38;
-    u8 unk3A[0x1A];
-    f32 unk54;
-    f32 unk58;
-    f32 unk5C;
-    f32 unk60;
-} Object;
+    f32 pos[3];
+    f32 angle[3];       /* degrees */
+    f32 centre[3];      /* its bounds */
+    f32 radius;
+} ModelRecord;
 
 extern u8 gFldModelPool[];
 extern void MdlPoolSelect(void *);
 extern s32 MdlPoolGetModel(s16);
-extern Object *ChrModelCreate(s32);
-extern void FldObjAdd(Object *);
-extern void MapPolyGridAddModel(s32);
+extern ChrModel *ChrModelCreate(s32);
+extern void FldObjAdd(ChrModel *);
+extern void MapPolyGridAddModel(FieldNode *);
 
-void MapModelPlace(MapRecord30 *records, s32 count) {
+/* Adds the map's models to the objects, and those that collide to the grid. */
+void MapModelPlace(ModelRecord *records, s32 count) {
     s32 i;
 
     MdlPoolSelect(gFldModelPool);
     for (i = 0; i < count; i++) {
-        MapRecord30 *record = &records[i];
+        ModelRecord *record = &records[i];
         s32 model = MdlPoolGetModel(record->model);
-        Object *object;
+        ChrModel *object;
         s32 kind;
 
         if (model == 0) {
@@ -73,36 +44,36 @@ void MapModelPlace(MapRecord30 *records, s32 count) {
             object->flags |= 7;
         }
         object->unk0 = 0;
-        object->x = record->x;
-        object->unk2 = record->unk2;
-        object->y = record->y;
-        object->z = record->z;
-        object->rx = record->rx * 65536.0 / 360.0;
-        object->ry = record->ry * 65536.0 / 360.0;
-        object->rz = record->rz * 65536.0 / 360.0;
-        object->unk38 = 0;
-        object->sx = 1.0f;
-        object->sy = 1.0f;
-        object->sz = 1.0f;
+        object->pos[0] = record->pos[0];
+        object->id = record->id;
+        object->pos[1] = record->pos[1];
+        object->pos[2] = record->pos[2];
+        object->ang[0] = record->angle[0] * 65536.0 / 360.0;
+        object->ang[1] = record->angle[1] * 65536.0 / 360.0;
+        object->ang[2] = record->angle[2] * 65536.0 / 360.0;
+        object->motion = 0;
+        object->scl[0] = 1.0f;
+        object->scl[1] = 1.0f;
+        object->scl[2] = 1.0f;
         if (record->flags & 0x100) {
-            object->unk32 |= 0x20;
+            object->attr |= 0x20;
         }
         kind = record->flags & 0xE;
         if (kind != 0) {
-            object->unk32 |= (kind - 1) * 4;
+            object->attr |= (kind - 1) * 4;
         } else {
-            object->unk32 |= 8;
+            object->attr |= 8;
         }
         if (record->flags & 0x200) {
             object->flags |= 8;
         }
-        object->unk54 = record->unk20;
-        object->unk58 = record->unk24;
-        object->unk5C = record->unk28;
-        object->unk60 = record->unk2C;
+        object->centre[0] = record->centre[0];
+        object->centre[1] = record->centre[1];
+        object->centre[2] = record->centre[2];
+        object->radius = record->radius;
         if (record->flags & 1) {
-            object->unk32 |= 1;
-            MapPolyGridAddModel(object->unk2C);
+            object->attr |= 1;
+            MapPolyGridAddModel(object->root);
         }
     }
 }

@@ -313,7 +313,9 @@ static inline void ClearTo(s32 *word, s32 *end) {
     }
 }
 
-/* reads a whole file to 0x108000 and clears the rest of the area; declared to return a value, which its caller's registers show */
+/* reads a whole file to 0x108000 and clears the rest of the area.
+ * matching quirk: declared to return a value though it has none: the registers
+ * of its caller, FieldStateBattle, only match then. */
 s32 FieldBattleProgramLoad(void) {
     s32 file = FieldGdFsOpen(gBattleProgramFileName, gFieldProgramDir);
 

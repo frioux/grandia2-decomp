@@ -40,6 +40,7 @@ s32 OccsTypeSize(s16 *type) {
     return 0x18;
 }
 
+/* for directions: w is 0 */
 void VecAddDirOccs(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -83,7 +84,7 @@ void VecNormalizeDirOccs(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
+/* for points: w is 1 */
 void VecAddPointOccs(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -91,7 +92,6 @@ void VecAddPointOccs(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
 void VecSubPointOccs(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
@@ -99,7 +99,7 @@ void VecSubPointOccs(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
+/* x = -w, w = x cut to a whole number */
 void VecSwapXWOccs(f32 *v) {
     f32 x = v[0];
 
@@ -113,28 +113,24 @@ void VecScaleOccs(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecMidOccs(f32 *r, f32 *a, f32 *b) {
     *r++ = (*a++ + *b++) * 0.5f;
     r[0] = (a[0] + b[0]) * 0.5f;
     r[1] = (a[1] + b[1]) * 0.5f;
 }
 
-/* 1 / sqrt */
 void VecAddOccs(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     r[0] = a[0] + b[0];
     r[1] = a[1] + b[1];
 }
 
-/* 1 / sqrt */
 void VecSubOccs(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     r[0] = a[0] - b[0];
     r[1] = a[1] - b[1];
 }
 
-/* 1 / sqrt */
 void VecMulOccs(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ * *b++;
     r[0] = a[0] * b[0];
@@ -147,7 +143,6 @@ void VecScale3Occs(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecCopyOccs(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
@@ -170,7 +165,6 @@ void VecNormalizeOccs(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
 void VecCrossOccs(f32 *r, f32 *a, f32 *b) {
     r += 2;
     *r-- = a[0] * b[1] - a[1] * b[0];

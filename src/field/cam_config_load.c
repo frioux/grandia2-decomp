@@ -2,30 +2,31 @@
 #include "common.h"
 #include "field_map.h"
 
+/* the map's record of its MapConfig */
 typedef struct {
     s16 quietStream;
-    u8 unk2[0x2];
+    u8 pad2[2];
     u16 soundControl;
-    s16 footsteps;
-    f32 soundDistance;
-    f32 soundDepth;
+    s16 footstepSound;
+    f32 distanceScale;
+    f32 depthScale;
     f32 yaw;
     s32 flags;
     f32 yawLimit[2];
-    f32 view[7]; /* unk18, then the pitch, yaw, zoom and field of view */
+    f32 view[7];        /* MapConfig's unk18 to camFov */
     s32 battle[3];
-    u8 chr[5];
-    u8 unk4D[0x3];
-    u8 obj[5];
-} Src;
+    u8 memberChr[5];
+    u8 pad4D[3];
+    u8 memberObj[5];
+} CamConfigRecord;
 
 extern MapTimeSetting *gFieldLightPresetData;
 void PartyFootstepSetSound(s32);
 void SndSetDistanceScale(f32);
 void SndSetDepthScale(f32);
 
-/* Sets up the camera from a map's description of it. */
-void FldCamConfigLoad(Src *s) {
+/* Takes the map's settings from its record of them. */
+void FldCamConfigLoad(CamConfigRecord *s) {
     MapConfig *c = FldCamConfigGet();
     s32 i;
 
@@ -33,9 +34,9 @@ void FldCamConfigLoad(Src *s) {
     c->flags = s->flags;
     c->soundControl = s->soundControl;
     c->yaw = s->yaw;
-    PartyFootstepSetSound(s->footsteps);
-    SndSetDistanceScale(s->soundDistance);
-    SndSetDepthScale(s->soundDepth);
+    PartyFootstepSetSound(s->footstepSound);
+    SndSetDistanceScale(s->distanceScale);
+    SndSetDepthScale(s->depthScale);
     for (i = 0; i < 2; i++) {
         c->yawLimit[i] = s->yawLimit[i];
         while (c->yawLimit[i] < -180.0f) {
@@ -57,7 +58,7 @@ void FldCamConfigLoad(Src *s) {
         c->battle[i] = s->battle[i];
     }
     for (i = 0; i < 5; i++) {
-        c->member[i].chr = s->chr[i];
-        c->member[i].obj = s->obj[i];
+        c->member[i].chr = s->memberChr[i];
+        c->member[i].obj = s->memberObj[i];
     }
 }

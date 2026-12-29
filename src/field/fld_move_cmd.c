@@ -7,20 +7,8 @@
 #include "field_vec.h"
 #include "slots.h"
 #include "field_gph.h"
+#include "field_model.h"
 #include "field_movecmd.h"
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    u8 unk0[0x8];
-    Vec position;
-    u8 unk14[0x34];
-    Vec delta;
-} Mover;
 
 typedef struct {
     f32 x;
@@ -29,12 +17,6 @@ typedef struct {
     f32 w;
 } Vec4;
 
-typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
-
-extern Motion *ChrModelGetMotion(Animated *, s16);
 extern FldMoveCmdPool *FieldStaticAlloc32(s32);
 extern FldMoveCmdPool *fldMoveCmdPool;
 extern FldMoveCmd *fldMoveCmdGlobalList;
@@ -52,6 +34,7 @@ s32 MoveCmdTypeSize(s16 *type) {
     return 0x18;
 }
 
+/* for directions: w is 0 */
 void VecAddDirMoveCmd(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -95,7 +78,7 @@ void VecNormalizeDirMoveCmd(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
+/* for points: w is 1 */
 void VecAddPointMoveCmd(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -103,7 +86,6 @@ void VecAddPointMoveCmd(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
 void VecSubPointMoveCmd(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
@@ -111,7 +93,7 @@ void VecSubPointMoveCmd(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
+/* x = -w, w = x cut to a whole number */
 void VecSwapXWMoveCmd(f32 *v) {
     f32 x = v[0];
 
@@ -125,28 +107,24 @@ void VecScaleMoveCmd(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecMidMoveCmd(f32 *r, f32 *a, f32 *b) {
     *r++ = (*a++ + *b++) * 0.5f;
     r[0] = (a[0] + b[0]) * 0.5f;
     r[1] = (a[1] + b[1]) * 0.5f;
 }
 
-/* 1 / sqrt */
 void VecAddMoveCmd(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     r[0] = a[0] + b[0];
     r[1] = a[1] + b[1];
 }
 
-/* 1 / sqrt */
 void VecSubMoveCmd(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     r[0] = a[0] - b[0];
     r[1] = a[1] - b[1];
 }
 
-/* 1 / sqrt */
 void VecMulMoveCmd(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ * *b++;
     r[0] = a[0] * b[0];
@@ -159,7 +137,6 @@ void VecScale3MoveCmd(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecCopyMoveCmd(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
@@ -182,7 +159,6 @@ void VecNormalizeMoveCmd(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
 void VecCrossMoveCmd(f32 *r, f32 *a, f32 *b) {
     r += 2;
     *r-- = a[0] * b[1] - a[1] * b[0];
@@ -227,17 +203,17 @@ void VecSnapToAxisMoveCmd(f32 *in, f32 *out) {
     }
 }
 
-static inline void MoveTo(Mover *mover, f32 x, f32 y, f32 z) {
-    mover->delta.x = x - mover->position.x;
-    mover->delta.y = y - mover->position.y;
-    mover->position.x = x;
-    mover->delta.z = z - mover->position.z;
-    mover->position.y = y;
-    mover->position.z = z;
+static inline void MoveTo(FieldObjMoved *node, f32 x, f32 y, f32 z) {
+    node->delta[0] = x - node->pos[0];
+    node->delta[1] = y - node->pos[1];
+    node->pos[0] = x;
+    node->delta[2] = z - node->pos[2];
+    node->pos[1] = y;
+    node->pos[2] = z;
 }
 
-void ObjMoveToMoveCmd(Mover *mover, Vec *to) {
-    MoveTo(mover, to->x, to->y, to->z);
+void ObjMoveToMoveCmd(FieldObjMoved *node, f32 *to) {
+    MoveTo(node, to[0], to[1], to[2]);
 }
 
 void ObjMoveToXYZMoveCmd(FieldObjMoved *node, f32 x, f32 y, f32 z) {
@@ -370,11 +346,11 @@ void ObjScaleByXYZMoveCmd(FieldObj *node, f32 x, f32 y, f32 z) {
     node->scl[2] *= z;
 }
 
-void ChrObjSetAlphaMoveCmd(u8 *p, s8 value) {
-    *(s8 *)(p + 0x36) = value;
+void ChrObjSetAlphaMoveCmd(ChrModel *node, s8 value) {
+    node->alpha = value;
 }
 
-void ChrObjGetAlphaMoveCmd(FieldObj2 *node, s32 *value) {
+void ChrObjGetAlphaMoveCmd(ChrModel *node, s32 *value) {
     *value = node->alpha;
 }
 
@@ -511,29 +487,29 @@ void ChrObjScaleByXYZMoveCmd(FieldObj2 *node, f32 x, f32 y, f32 z) {
     node->scl[2] *= z;
 }
 
-void ChrObjSetMotionMoveCmd(FieldObj2 *node, s16 motion, f32 frame) {
+void ChrObjSetMotionMoveCmd(ChrModel *node, s16 motion, f32 frame) {
     node->motion = motion;
     node->frame = frame;
 }
 
-void ChrObjSetMotionNumberMoveCmd(u8 *p, s16 value) {
-    *(s16 *)(p + 0x38) = value;
+void ChrObjSetMotionNumberMoveCmd(ChrModel *node, s16 value) {
+    node->motion = value;
 }
 
-f32 ChrObjGetMotionFrameMoveCmd(u8 *p) {
-    return *(f32 *)(p + 0x40);
+f32 ChrObjGetMotionFrameMoveCmd(ChrModel *node) {
+    return node->frame;
 }
 
-void ChrObjSetMotionFrameMoveCmd(u8 *p, f32 value) {
-    *(f32 *)(p + 0x40) = value;
+void ChrObjSetMotionFrameMoveCmd(ChrModel *node, f32 value) {
+    node->frame = value;
 }
 
 /* holds the motion on its last frame */
-void ChrObjMotionHoldEndMoveCmd(Animated *object) {
-    Motion *motion = ChrModelGetMotion(object, object->motion);
+void ChrObjMotionHoldEndMoveCmd(ChrModel *object) {
+    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion != NULL) {
-        if (object->flags & 0x800) {
+        if (object->attr & CHR_MODEL_LOOP) {
             if (object->frame + 2.0f >= motion->frames) {
                 object->frame = motion->frames - 2.0f;
             }
@@ -545,8 +521,8 @@ void ChrObjMotionHoldEndMoveCmd(Animated *object) {
     }
 }
 
-f32 ChrObjMotionLastFrameMoveCmd(Animated *object) {
-    Motion *motion = ChrModelGetMotion(object, object->motion);
+f32 ChrObjMotionLastFrameMoveCmd(ChrModel *object) {
+    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion == NULL) {
         return -1.0f;
@@ -554,15 +530,15 @@ f32 ChrObjMotionLastFrameMoveCmd(Animated *object) {
     return motion->frames - 2;
 }
 
-void ChrObjSetFlagsMoveCmd(FieldObj2 *node, s32 mask, s32 on) {
+void ChrObjSetFlagsMoveCmd(ChrModel *node, s32 mask, s32 on) {
     if (on) {
-        node->flags |= mask;
+        node->attr |= mask;
     } else {
-        node->flags &= ~mask;
+        node->attr &= ~mask;
     }
 }
 
-void ChrObjSetFlags2MoveCmd(FieldObj2 *node, s32 mask, s32 on) {
+void ChrObjSetFlags2MoveCmd(ChrModel *node, s32 mask, s32 on) {
     if (on) {
         node->motion |= mask;
     } else {
@@ -575,7 +551,7 @@ void FldMoveCmdPoolInit(void) {
     FldMoveCmdPool *pool;
     s32 i;
 
-    fldMoveCmdPool = pool = FieldStaticAlloc32(0x2C04);
+    fldMoveCmdPool = pool = FieldStaticAlloc32(sizeof(s32) + 0x100 * sizeof(FldMoveCmdSlot));
     fldMoveCmdPool->count = 0x100;
     for (i = 0; i < fldMoveCmdPool->count; i++) {
         fldMoveCmdPool->slots[i].used = 0;
