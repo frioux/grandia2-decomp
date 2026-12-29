@@ -1138,9 +1138,9 @@ void CamFieldInit(void) {
     camField.lookAt[1] = 0;
     camField.lookAt[2] = 0;
     camField.yaw = 0;
-    camField.unk60 = 0;
-    camField.unk64 = 0;
-    camField.unk68 = 0;
+    camField.shake[0] = 0;
+    camField.shake[1] = 0;
+    camField.shake[2] = 0;
     (*(S239E282 *) &gFieldDisplay).state = gCamDefaultScreen;
     (*(S239E282 *) &gFieldDisplay).state.distance = CamFovDistance(camField.fov);
     (*(void (**)(S23AEE0 *))njSetScreenSlot)(&(*(S239E282 *) &gFieldDisplay).state);
@@ -1206,9 +1206,9 @@ void CamRoomInit(void) {
     }
     (*((void (**)(f32 *)) njSetScreenSlot))(&gCamScreen);
     (*((void (**)(s32 *, f32, f32)) njSetCameraDepthSlot))(target, -350.0f, -60000.0f);
-    camera->unk60 = 0;
-    camera->unk64 = 0;
-    camera->unk68 = 0;
+    camera->shake[0] = 0;
+    camera->shake[1] = 0;
+    camera->shake[2] = 0;
     CamApply(camera);
     extra = MapEntranceGetCurrent();
     if ((extra != 0) && (!((*((u16 *) (extra + 2))) & 1))) {
@@ -1512,9 +1512,9 @@ void CamApply(FieldCamera *camera) {
         }
     }
     gCamShakenView = *view;
-    gCamShakenView.eye.x += *(f32 *) &camera->unk60;
-    gCamShakenView.eye.y += *(f32 *) &camera->unk64;
-    gCamShakenView.eye.z += *(f32 *) &camera->unk68;
+    gCamShakenView.eye.x += camera->shake[0];
+    gCamShakenView.eye.y += camera->shake[1];
+    gCamShakenView.eye.z += camera->shake[2];
     (*(void (**)(CameraView *)) njSetCameraSlot)(&gCamShakenView);
     (*(Screen *) &gCamDefaultScreen) = (*(FieldScreen *) &gFieldDisplay).base;
     (*(void (**)(Screen *)) njSetScreenSlot)((Screen *) &gCamDefaultScreen);
