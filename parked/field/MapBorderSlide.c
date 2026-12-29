@@ -2,7 +2,20 @@
  * then lastx, and the loop's 0.0f comes from lastz. A variable that is also the second product
  * (t = lastz * z) and is mentioned once more after it gets $f1, but cse then folds the first copy or
  * lastx leads (3360 combinations of the copies, products and last statements tried).
- * v++; v--; is a matching quirk: it allocates pos ($s4) after the walls' offset ($s3). */
+ * v++; v--; is a matching quirk: it allocates pos ($s4) after the walls' offset ($s3).
+ *
+ * 2026-12-29: the disc's init is mtc1 zero,$f1 (a const holder that is NOT the loop x, which
+ * gets $f3), then mov.s $f21,$f1 (lastz = holder), mov.s $f22,$f21 in the blez delay slot
+ * (lastx = lastz), mov.s $f23,$f21 (the compare zero, copied from lastz). Every lastz-first
+ * chain (x = 0.0f; lastz = x; ...) folds: the holder's def is redirected into lastz (mtc1
+ * zero,$f21, one instruction short, score 270; levers tried 2988 rewrites, none better than 25).
+ * A second, DEAD use of the holder between its def and the lastz copy blocks the fold
+ * (x = 0.0f; z = 0.0f; lastz = x; ... keeps 400 bytes, score 195) - the dead copy is removed
+ * only after regmove - but then cse keeps the holder canonical: the second copy and the
+ * compare-zero copy read the holder instead of lastz, and lastx/lastz land in $f21/$f22
+ * swapped (B-shape plus the dead copy, lastx = x first, is score 175). What is still missing:
+ * a way to keep the holder un-folded AND make cse hand the canonical to lastz after the first
+ * copy, as the disc does. */
 #include "common.h"
 
 typedef struct VuVec3 {
