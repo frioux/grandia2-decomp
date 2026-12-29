@@ -1,4 +1,4 @@
-/* Parked: score 62. Store order of the rectangle's fields and the register of w + 32. */
+/* Parked: score 58. Store order of the rectangle's fields and the register of w + 32. */
 #include "common.h"
 
 typedef struct  {
@@ -38,14 +38,12 @@ void func_00179D18(Rect179D18 *r) {
     } else {
         rect.w = w;
     }
-//P
     rect.h = r->h;
     rect.unk18 = r->unk18;
     rect.y = r->y;
     rect.x = r->x;
-    rect.x2 = r->x;
     rect.y2 = r->y;
-//E
+    rect.x2 = r->x;
     do {
         (*(s32 (**)(s32, s32))0x100A14)(r->unk0, r->unk18);
     } while (0);
