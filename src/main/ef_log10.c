@@ -1,5 +1,4 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
-#pragma cc 991111-01
 #include "common.h"
 #include "fdlibm.h"
 

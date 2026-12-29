@@ -3,7 +3,6 @@
  * The plain s = (bd - h) / bv gives f1, but then px and pz tie and swap registers (50): both follow if
  * the first scheduling pass had px's load before pz's. Forms of the loads, do-while weights: no.
  * Sixteen forms of those loads, each with one or two statements in a do-while (0): none below 50. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 

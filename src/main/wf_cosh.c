@@ -1,6 +1,5 @@
 /* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
 #include "common.h"
-#pragma cc 991111-01
 
 struct exception {
     s32 type;

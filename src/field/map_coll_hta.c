@@ -1,5 +1,4 @@
 /* Map collision: the hit areas (Hta) a character can bump into. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 #include "field_evtarea.h"
