@@ -11,7 +11,8 @@
 typedef struct FieldActorModel {
     u8 pad0[8];
     f32 pos[3];
-    u8 pad14[0x1E];
+    s32 ang[3];  /* 0x10000 is a turn */
+    u8 pad20[0x12];
     u16 attr;    /* +0x32 */
     u8 pad34[4];
     s16 motion;  /* +0x38 */
