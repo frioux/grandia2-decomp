@@ -3,6 +3,7 @@
 #pragma cc 991111-01
 #include "common.h"
 #include "battle.h"
+#include "btl_unit.h"
 #include "slots.h"
 #include "btl_actor.h"
 
@@ -15,13 +16,10 @@ typedef struct {
 
 extern Actor btlEnemyUnits[];
 extern s32 btlStartAdvantage;
-extern s32 btlPhase;
 extern s32 btlPhaseStep;
 extern u8 D_0016AB08[];
 extern u8 D_0016AB1C[];
 extern s32 btlStartTimer;
-extern s32 gSpecialBattle;
-extern void CameraStart();
 extern void MessageShow(u8 *, s32, s32);
 extern void MusicPlayStream(s32);
 extern void IpPanelSetMode(s32, s32, s32);
@@ -33,13 +31,11 @@ extern s32 BtlLoadAsyncStep(void);
 extern void BtlSortListAlloc(Shape *, s32);
 extern void BtlDrawTriangle2D(Shape *, f32, s32, s32);
 extern void BtlSortListFree(Shape *);
-extern void CameraStart(s32 a, s32 b, s32 c, void (*f)(BattleCamera *, CameraShot *));
-extern Vec3f *UnitPartPosition(s32, s32);
 
 void BtlStartCamDefault(BattleCamera *camera, CameraShot *script);
-void BtlStartCamSurprised(BattleCamera *view, CameraShot *shot);
-void BtlStartCamForestall(BattleCamera *view, CameraShot *shot);
-void BtlSpecialIntroCamLookUp(BattleCamera *view, CameraShot *shot);
+void BtlStartCamSurprised(BattleCamera *camera, CameraShot *shot);
+void BtlStartCamForestall(BattleCamera *camera, CameraShot *shot);
+void BtlSpecialIntroCamLookUp(BattleCamera *camera, CameraShot *shot);
 void BtlSpecialIntroCamPullBack(BattleCamera *camera, CameraShot *shot);
 void BtlStartCamDefaultZoom(BattleCamera *camera, CameraShot *script);
 
@@ -51,18 +47,18 @@ void BtlStartUpdate(void) {
     switch (btlPhaseStep) {
     case 0:
         BtlFadeStart(1, 0xFF000000, 0, 2);
-        CameraStart(0, 0, 0, BtlStartCamDefault);
+        CameraStart(SHOT_CUSTOM, 0, NULL, BtlStartCamDefault);
         if ((u32)(gSpecialBattle - 0xC) < 2) {
-            CameraStart(0, 0, 0, BtlSpecialIntroCamPullBack);
+            CameraStart(SHOT_CUSTOM, 0, NULL, BtlSpecialIntroCamPullBack);
             MusicPlayStream(0x69A);
         } else if (gSpecialBattle == 0xB) {
-            CameraStart(0, 0, 0, BtlSpecialIntroCamPullBack);
+            CameraStart(SHOT_CUSTOM, 0, NULL, BtlSpecialIntroCamPullBack);
             MusicPlayStream(0x69D);
         } else if (gSpecialBattle == 0xA) {
-            CameraStart(0, 0, 0, BtlSpecialIntroCamPullBack);
+            CameraStart(SHOT_CUSTOM, 0, NULL, BtlSpecialIntroCamPullBack);
             MusicPlayStream(0x69E);
         } else if ((u32)(gSpecialBattle - 1) < 9) {
-            CameraStart(0, 0, 0, BtlSpecialIntroCamLookUp);
+            CameraStart(SHOT_CUSTOM, 0, NULL, BtlSpecialIntroCamLookUp);
             if (gSpecialBattle == 4) {
                 MusicPlayStream(0x69C);
             } else if (gSpecialBattle == 9) {
@@ -74,10 +70,10 @@ void BtlStartUpdate(void) {
             }
         } else if (btlStartAdvantage == 2) {
             MusicPlayStream(0x295);
-            CameraStart(0, 0, 0, BtlStartCamSurprised);
+            CameraStart(SHOT_CUSTOM, 0, NULL, BtlStartCamSurprised);
         } else {
             if (btlStartAdvantage == 1) {
-                CameraStart(0, 0, 0, BtlStartCamForestall);
+                CameraStart(SHOT_CUSTOM, 0, NULL, BtlStartCamForestall);
             }
             MusicPlayStream(0x294);
         }
@@ -154,7 +150,7 @@ void BtlStartDraw(void) {
 
 void BtlStartCamDefault(BattleCamera *camera, CameraShot *script) {
     if (script->step != 0) {
-        CameraStart(0, 0xA0, 0, BtlStartCamDefaultZoom);
+        CameraStart(SHOT_CUSTOM, 0xA0, NULL, BtlStartCamDefaultZoom);
         return;
     }
     camera->roll = 0;
@@ -162,9 +158,9 @@ void BtlStartCamDefault(BattleCamera *camera, CameraShot *script) {
     camera->yaw = 0;
     camera->distance = 1280.0f;
     script->step++;
-    camera->y = 40.0f;
-    camera->z = 0;
-    camera->x = 0;
+    camera->target.y = 40.0f;
+    camera->target.z = 0;
+    camera->target.x = 0;
 }
 
 void BtlStartCamDefaultZoom(BattleCamera *camera, CameraShot *script) {
@@ -176,39 +172,39 @@ void BtlStartCamDefaultZoom(BattleCamera *camera, CameraShot *script) {
         camera->yaw = 0x8000;
         camera->roll = 0;
         script->timer = -0x48;
-        camera->x = 0;
+        camera->target.x = 0;
         script->step++;
-        camera->y = 0;
-        camera->z = 0;
+        camera->target.y = 0;
+        camera->target.z = 0;
     case 1:
         script->timer++;
         t = script->timer * 0.25f;
         camera->distance = t * t * 1.5f + 470.0f;
         if (script->timer >= 0x58) {
-            CameraStart(1, 0x40, 0, 0);
+            CameraStart(SHOT_VIEW, 0x40, NULL, NULL);
         }
         break;
     }
 }
 
-void BtlStartCamSurprised(BattleCamera *view, CameraShot *shot) {
+void BtlStartCamSurprised(BattleCamera *camera, CameraShot *shot) {
     switch (shot->step) {
     case 0:
         shot->timer = 0;
-        shot->kind |= 0x2000;
-        view->roll = 0x8000;
-        view->y = 40.0f;
-        view->offset.y = 640.0f;
-        view->offset.z = 1.0f;
+        shot->kind |= SHOT_POINTS;
+        camera->roll = 0x8000;
+        camera->target.y = 40.0f;
+        camera->eye.y = 640.0f;
+        camera->eye.z = 1.0f;
         shot->step++;
-        view->x = 0;
-        view->z = 0;
-        view->offset.x = 0;
+        camera->target.x = 0;
+        camera->target.z = 0;
+        camera->eye.x = 0;
     case 1:
         {
             f32 t = (f32)shot->timer;
             shot->timer++;
-            view->offset.y = t * 6.25f + 640.0f;
+            camera->eye.y = t * 6.25f + 640.0f;
         }
         if (shot->timer >= 0x20) {
             shot->timer = 0;
@@ -216,37 +212,37 @@ void BtlStartCamSurprised(BattleCamera *view, CameraShot *shot) {
         }
         break;
     case 2:
-        view->offset.y = njSin(shot->timer * 0xE3) * 1200.0f + 840.0f;
-        view->offset.z = shot->timer * 9.722222f + 1.0f;
+        camera->eye.y = njSin(shot->timer * 0xE3) * 1200.0f + 840.0f;
+        camera->eye.z = shot->timer * 9.722222f + 1.0f;
         if (shot->timer < 0x49) {
-            view->roll = njCos(shot->timer * 0x1C7) * 16384.0f + 16384.0f;
+            camera->roll = njCos(shot->timer * 0x1C7) * 16384.0f + 16384.0f;
         }
         if (++shot->timer >= 0xA0) {
-            CameraStart(1, 0x40, 0, 0);
+            CameraStart(SHOT_VIEW, 0x40, NULL, NULL);
         }
         break;
     }
 }
 
-void BtlStartCamForestall(BattleCamera *view, CameraShot *shot) {
+void BtlStartCamForestall(BattleCamera *camera, CameraShot *shot) {
     f32 t;
 
     switch (shot->step) {
     case 0:
-        view->pitch = 0x3D80;
-        view->yaw = 0x1900;
-        view->roll = 0;
-        view->distance = 1000.0f;
-        view->x = 333.0f;
-        view->y = 170.0f;
-        view->z = -113.0f;
+        camera->pitch = 0x3D80;
+        camera->yaw = 0x1900;
+        camera->roll = 0;
+        camera->distance = 1000.0f;
+        camera->target.x = 333.0f;
+        camera->target.y = 170.0f;
+        camera->target.z = -113.0f;
         shot->step++;
         shot->timer = 0;
     case 1:
         t = (f32)shot->timer;
         shot->timer++;
-        view->x = t * -5.1041665f + 333.0f;
-        view->z = t * 4.3125f - 113.0f;
+        camera->target.x = t * -5.1041665f + 333.0f;
+        camera->target.z = t * 4.3125f - 113.0f;
         if (shot->timer >= 0x60) {
             shot->timer = 0;
             shot->step++;
@@ -254,50 +250,48 @@ void BtlStartCamForestall(BattleCamera *view, CameraShot *shot) {
         break;
     case 2:
         if (shot->timer >= 0x18) {
-            view->x -= -3.925f;
-            view->z -= 7.525f;
+            camera->target.x -= -3.925f;
+            camera->target.z -= 7.525f;
         }
         t = njCos(shot->timer << 9);
-        //P
-        view->distance += 6.25f;
-        view->yaw = -(t * 17280.0f) + 23680.0f;
-        view->pitch -= 22.0f;
-        //E
+        camera->distance += 6.25f;
+        camera->yaw = -(t * 17280.0f) + 23680.0f;
+        camera->pitch -= 22.0f;
         if (++shot->timer >= 0x40) {
-            CameraStart(1, 0x40, 0, 0);
+            CameraStart(SHOT_VIEW, 0x40, NULL, NULL);
         }
         break;
     }
 }
 
-void BtlSpecialIntroCamLookUp(BattleCamera *view, CameraShot *shot) {
+void BtlSpecialIntroCamLookUp(BattleCamera *camera, CameraShot *shot) {
     switch (shot->step) {
     case 0: {
-        Vec3f *at;
+        NJS_VECTOR *at;
         s32 facing;
         f32 y;
         u16 low;
 
-        view->smooth_distance = btlUnits[4].radius * 1.5f + 100.0f;
+        camera->distanceStep = btlUnits[4].radius * 1.5f + 100.0f;
         at = UnitPartPosition(4, 1);
-        view->x = at->x;
+        camera->target.x = at->x;
         y = at->y;
-        view->y = y;
-        view->z = at->z;
-        if (y < view->smooth_distance) {
-            view->smooth_pitch = asinf(y / view->smooth_distance) * 65536.0 / 6.283184;
+        camera->target.y = y;
+        camera->target.z = at->z;
+        if (y < camera->distanceStep) {
+            camera->pitchStep = asinf(y / camera->distanceStep) * 65536.0 / 6.283184;
         } else {
-            view->smooth_pitch = 0x3000;
+            camera->pitchStep = 0x3000;
         }
-        view->y += btlUnits[4].radius * 0.3f;
+        camera->target.y += btlUnits[4].radius * 0.3f;
         facing = btlUnits[4].angle;
         if (((facing + 0x8000) & 0xFFFF) > 0x8000) {
             low = facing;
-            view->yaw = (low + 0x7800) & 0xFFFF;
+            camera->yaw = (low + 0x7800) & 0xFFFF;
         } else {
-            view->yaw = (facing - 0x7800) & 0xFFFF;
+            camera->yaw = (facing - 0x7800) & 0xFFFF;
         }
-        view->roll = 0;
+        camera->roll = 0;
         shot->timer = 0;
         shot->step++;
     }
@@ -305,10 +299,10 @@ void BtlSpecialIntroCamLookUp(BattleCamera *view, CameraShot *shot) {
         f32 s = njCos(shot->timer * 128.0f);
         f32 r = 1.0f - s;
 
-        view->pitch = view->smooth_pitch * s + 15360.0f;
-        view->distance = view->smooth_distance + r * 1000.0f * r;
+        camera->pitch = camera->pitchStep * s + 15360.0f;
+        camera->distance = camera->distanceStep + r * 1000.0f * r;
         if (++shot->timer >= 0x80) {
-            CameraStart(1, 0x40, 0, 0);
+            CameraStart(SHOT_VIEW, 0x40, NULL, NULL);
         }
         break;
     }
@@ -320,15 +314,15 @@ void BtlSpecialIntroCamPullBack(BattleCamera *camera, CameraShot *shot) {
 
     switch (shot->step) {
     case 0: {
-        Vec3f *at;
+        NJS_VECTOR *at;
         s32 facing;
 
         camera->distance = 250.0f;
         at = UnitPartPosition(4, 1);
-        camera->x = at->x;
+        camera->target.x = at->x;
         camera->pitch = 0x3E00;
-        camera->y = at->y + btlUnits[4].radius * 0.2f;
-        camera->z = at->z;
+        camera->target.y = at->y + btlUnits[4].radius * 0.2f;
+        camera->target.z = at->z;
         facing = btlUnits[4].angle;
         if (((facing + 0x8000) & 0xFFFF) > 0x8000) {
             low = facing;
@@ -346,7 +340,7 @@ void BtlSpecialIntroCamPullBack(BattleCamera *camera, CameraShot *shot) {
             camera->pitch = njCos((shot->timer - 0x60) << 9) * 3584.0f + 12288.0f;
         }
         if (++shot->timer >= 0x80) {
-            CameraStart(1, 0x40, 0, 0);
+            CameraStart(SHOT_VIEW, 0x40, NULL, NULL);
         }
         break;
     }

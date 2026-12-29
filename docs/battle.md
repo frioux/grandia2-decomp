@@ -27,9 +27,12 @@ modules (`BTL_*`), which is something else.
 | 117B18–1181D8 | `model_uv` | copying vertex and polygon lists, scrolling texture coordinates, jitter |
 | 1182E8–118B08 | `unit_parts` | separately posed parts and their spheres, drawing a tree with a hook |
 | 118B08–119F30 | `btl_sprite` | sprites on screen and in the world |
+| 119F30–11B8B0 | `units` | the units each frame: turn gauge, ailments, motion events, drawing; who acts |
 | 11B8B0–11BD10 | `unit_hide` | hiding and showing parts of a unit's model |
+| 11BD68–11F588 | `hit` | blows: damage, ailments, reactions, sparks and numbers (`include/btl_hit.h`) |
 | 124B08–125068 | `env_flare` | lens flares |
 | 125068–1259E8 | `env_shadow` | ground shadows |
+| 1259E8–128328 | `camera` | the camera's shots, the move between views, the shake (`include/btl_camera.h`) |
 | 12BC50–12C1D8 | `env_sky` | the sky |
 
 ### How they call each other
@@ -40,7 +43,17 @@ read what the field hands over (`include/btl_handoff.h`), loads with
 `BtlExit` writes the party back (`BtlResultsStore`) and releases each module.
 
 A unit is an `Actor` (`include/btl_actor.h`): units 0 to 3 are the party and
-their `data` is `MemberData`; 4 to 11 are enemies with `EnemyData`.
+their `data` is `MemberData`; 4 to 11 are enemies with `EnemyData`. What the
+hits work with is its `UnitSheet`, for both the same.
+
+`BtlUpdate` (`units`) gives each unit its frame: `UnitTurnTick` moves it along
+the turn gauge, runs its motion's events and calls the function of its state.
+One unit may take the floor (`BtlSchedActStart`): the others stand still until
+`BtlSchedActFinish`. An action strikes with `BtlUnitHitAreaTargets` or
+`BtlHitResolve` (`hit`): `BtlHitCalc` fills in a `Hit`, `BtlUnitHitReact` puts
+the target into its new state and `BtlUnitApplyDamage` takes the health, with
+the end of the fight when nobody is left. `CameraStart` (`camera`) chooses the
+shot; `BtlCamUpdate` makes the view of it.
 
 ## HUD (0x136000–0x139190)
 

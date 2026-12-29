@@ -36,7 +36,6 @@ extern void EnvLightFree(s32);
 extern void MagicCircleDraw(EffectObject *, Actor *);
 extern void DrawViewSet(s32);
 
-
 /* Runs the screen-wide effect once it has loaded, then the units' own effects. */
 void EffectUpdate(void) {
     Effect170910 *effect = &btlEffects;

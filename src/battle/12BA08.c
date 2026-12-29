@@ -123,11 +123,11 @@ struct BattleCamera {
     s32 duration;
     void (*shot)(BattleCamera *, CameraShot *);
     Vec3f from;
-    Vec3f from_offset;
-    s32 from_pitch;
-    s32 from_yaw;
-    s32 from_roll;
-    f32 from_distance;
+    Vec3f fromEye;
+    s32 fromPitch;
+    s32 fromYaw;
+    s32 fromRoll;
+    f32 fromDistance;
     f32 x;
     f32 y;
     f32 z;
@@ -136,12 +136,12 @@ struct BattleCamera {
     s32 yaw;
     s32 roll;
     f32 distance;
-    Vec3f smooth_offset;
+    Vec3f targetStep;
     u8 pad68[0xC];
-    s32 smooth_pitch;
-    s32 smooth_yaw;
+    s32 pitchStep;
+    s32 yawStep;
     s32 unk7C;
-    f32 smooth_distance;
+    f32 distanceStep;
 };
 struct CameraShot {
     s32 kind;
@@ -158,7 +158,7 @@ struct CameraShot {
     s32 fov;
     f32 unk40;
     s32 view;
-    s32 view_unit;
+    s32 viewUnit;
 };
 extern CameraShot btlCameraShot;
 extern BattleCamera btlCamera;

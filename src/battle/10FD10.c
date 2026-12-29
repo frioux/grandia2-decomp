@@ -20,7 +20,6 @@ void SoundShutdownPrepare(void) {
     }
 }
 
-
 /* Stops every sound handle and unloads the stored bank. */
 void SoundStopAll(void) {
     SdBankRequest request;

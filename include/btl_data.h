@@ -32,6 +32,25 @@ typedef struct {
 #define HIT_AILMENT 7       /* changes the state of an enemy only */
 #define HIT_AID_ALL 8
 
+/* useEffect of a move, an item or an enemy's skill */
+#define USE_RESTORE 0xD     /* ends what lowers the boosts */
+#define USE_DELAYED 0xE     /* the damage comes later (btlHitStoredDamage) */
+#define USE_HASTEN 0x15     /* moves the unit along the turn gauge */
+#define USE_CLEAR 0x16      /* ends every boost */
+#define USE_LOWER_ONE 0x17  /* one boost, by chance */
+#define USE_DRAIN_HP 0x1F   /* gives the attacker a tenth of the damage; 0x28 all of it */
+#define USE_DRAIN_MP 0x29   /* the same from the target's mp; to 0x32 */
+
+/* the elements, as in attackType and UnitSheet.resist */
+#define ELEMENT_FIRE 0
+#define ELEMENT_WIND 1
+#define ELEMENT_EARTH 2
+#define ELEMENT_THUNDER 3
+#define ELEMENT_ICE 4
+
+/* moves below this one are spells */
+#define MOVE_SPELLS 0x29
+
 /* a spell or skill of the party (gPartyMoves): the first 0x29 are spells */
 typedef struct {
     u8 unk0;

@@ -7,7 +7,6 @@ typedef struct {
     f32 x, y, z;
 } Vec3;
 
-
 typedef struct {
     u32 flags;
     f32 level;              /* +0x4 */
@@ -205,7 +204,6 @@ extern void EnvLightApplyPicked(void);
 typedef struct {
     f32 x0, z0, x1, z1;
 } Box00122A10;
-
 
 /* Picks the lamps that reach into a box on the ground. */
 s32 EnvLightPickForBox(Box00122A10 *box) {

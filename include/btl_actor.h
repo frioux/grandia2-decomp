@@ -24,6 +24,7 @@ typedef NJS_VECTOR ActorVec;
 #define AIL_MAGIC_BLOCK 0x20
 #define AIL_SKILL_BLOCK 0x40
 #define AIL_DOWN 0x80       /* out of the fight */
+#define AIL_CURES 0x10000   /* with ailments given to UnitStatusApply: end them */
 
 /* the numbers a unit fights with */
 typedef struct {
@@ -89,12 +90,36 @@ typedef struct {
 #define UNIT_EVADE 0x44
 #define UNIT_REACTION 0x7F  /* runs `reaction` */
 #define UNIT_WAIT 0x80      /* from here on it moves by its own will */
+#define UNIT_COMMAND 0x81   /* the player chooses what it does */
+#define UNIT_GATHER 0x82    /* the fight is won: to the one who struck last */
+#define UNIT_REJOICE 0x83
+#define UNIT_DEFEND 0x84
+#define UNIT_COMBO 0x85
+#define UNIT_CRITICAL 0x86
+#define UNIT_CAST 0xA0      /* a spell */
+#define UNIT_MOVE 0xA2      /* a member's own skill */
+#define UNIT_ITEM 0xA3
+#define UNIT_SKILL 0xA5     /* an enemy's */
+#define UNIT_RAGE 0xA6
+#define UNIT_RAGE_ENDS 0xA7
 
 /* Actor.visible */
 #define UNIT_SHOWN 1
 #define UNIT_AFTERIMAGE 2
 #define UNIT_BLEND_ADD 0x10
 #define UNIT_NO_SNAPSHOT 0x20
+
+/* Actor.flags */
+#define UNIT_OPEN 1         /* a blow does more */
+#define UNIT_GUARDING 4
+#define UNIT_ACTIVE 8       /* moves although another unit acts */
+#define UNIT_ON_THE_WAY 0x10 /* to another place, waiting for its turn */
+
+/* Actor.options: from equipment and skills */
+#define OPTION_NO_TURN 2    /* blows do not turn it */
+#define OPTION_WARP 0x100   /* evades by a warp */
+#define OPTION_STEADY 0x400 /* blows do not halt it */
+#define OPTION_NO_MAGIC 0x800 /* spells do nothing to it */
 
 /* Actor.turnPhase */
 #define TURN_WAITING 0      /* for the next command */
@@ -104,11 +129,13 @@ typedef struct {
 #define BATTLE_UNITS 12
 #define PARTY_UNITS 4
 #define NO_UNIT 12          /* btlActingUnit: nobody */
+#define NO_SKILL 5          /* Actor.skill: an enemy that has not chosen */
 
 /* btlUnits: 4 members, 8 enemies. `data` depends on which it is. */
 typedef struct Actor {
     s32 index;              /* +0x0 */
-    s32 owner;              /* +0x4: an enemy that belongs to this one falls with it */
+    s32 owner;              /* +0x4: the enemy it is a part of: that one draws it, and
+                             * it falls with it. 0: none */
     s32 visible;            /* +0x8: UNIT_SHOWN... */
     f32 fade;               /* +0xC: 1 solid */
     f32 light[4];           /* +0x10: light of its own, alpha first; every frame */
@@ -128,9 +155,8 @@ typedef struct Actor {
     s32 step;
     s32 target;             /* +0x58 */
     s32 attacker;
-    u32 flags;              /* +0x60: 4 guarding, 8 moves while another acts,
-                             * 0x10 on its way to another place */
-    u32 options;
+    u32 flags;              /* +0x60: UNIT_OPEN... */
+    u32 options;            /* +0x64: OPTION_... */
     f32 push;               /* +0x68 */
     s32 timer;
     f32 radius;             /* +0x70 */

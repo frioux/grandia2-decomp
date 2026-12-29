@@ -453,7 +453,7 @@
 #define njDistanceL2PLSlot 0x1005BC
 #define njDistanceP2LSlot 0x1005C0
 #define njDistanceP2PSlot 0x1005C4
-#define njDistanceP2P (*(f32 (**)(f32 *, UnitPosition *))njDistanceP2PSlot)
+#define njDistanceP2P (*(f32 (**)(void *, void *))njDistanceP2PSlot)
 #define njDistanceP2PLSlot 0x1005C8
 #define njDistancePL2PLSlot 0x1005CC
 #define njDrawCircle2DSlot 0x1005D0
@@ -762,6 +762,7 @@
 #define njSetBorderColorSlot 0x100958
 #define njSetBorderColor (*(void (**)(s32))njSetBorderColorSlot)
 #define njSetCameraSlot 0x10095C
+#define njSetCamera (*(void (**)(void *))njSetCameraSlot)
 #define njSetCameraAngleSlot 0x100960
 #define njSetCameraAngle (*(void (**)(void *, s32))njSetCameraAngleSlot)
 #define njSetCameraDepthSlot 0x100964
@@ -1389,6 +1390,7 @@
 #define movSetBlendModeSlot 0x1015C0
 #define func_00256AF8_2Slot 0x1015C4
 #define movSetPositionSlot 0x1015C8
+#define movSetPosition (*(void (**)(s32, f32, f32))movSetPositionSlot)
 #define movSetSizeSlot 0x1015CC
 #define movSetDepthSlot 0x1015D0
 #define func_00256B20_2Slot 0x1015D4
