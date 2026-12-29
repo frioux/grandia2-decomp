@@ -1,4 +1,4 @@
-/* Parked: score 2925, same size. The command menu input; real C, registers of the choice and menu pointer differ. */
+/* Parked: score 2500, same size. The command menu input; real C, registers of the choice and menu pointer differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -57,8 +57,8 @@ typedef struct {
     s32 targeting;
     Unit *target;
     s32 cost;
-    s32 unk84;
     s32 unk88;
+    s32 unk84;
     s32 ally;
     Ground spots[5];
     s32 spot;
@@ -98,7 +98,7 @@ extern f32 D_001656D0[];
 extern Move *gPartyMoves;
 extern Item *gItems;
 extern s32 gSpecialBattle;
-extern void SePlay(s32, f32 *);
+extern s32 SePlay(s32, f32 *);
 extern void func_00139648(s32, s32);
 extern void func_00139C10(void);
 extern void func_00139E18(u32);
@@ -315,8 +315,8 @@ void func_0013A110(void) {
         case 1:
         case 2:
             if (result == 1) {
-                btlTargetMenu->cost = gPartyMoves[btlTargetMenu->actor->move].cost;
                 range = gPartyMoves[btlTargetMenu->actor->move].range;
+                btlTargetMenu->cost = gPartyMoves[btlTargetMenu->actor->move].cost;
                 move = &gPartyMoves[btlTargetMenu->actor->move];
                 if ((move->flags & 0x80) && (move->target < 5 || move->target == 8)) {
                     func_00139648(range, 1);

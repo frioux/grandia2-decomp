@@ -1,4 +1,4 @@
-/* Parked: score 1750. The victory screen's steps (experience, money and drops); the two message waits share code differently. */
+/* Parked: score 10. The victory screen's steps; one branch of the drop search lands two instructions earlier. */
 #include "common.h"
 #include "slots.h"
 
@@ -70,8 +70,8 @@ extern void func_00148158(void);
 extern s32 func_00148210(s32 *, s32);
 extern void func_00148288(s32);
 extern void func_001331D8(s32);
-extern void func_00117848(s32, s32, s32, s32);
-extern void SePlay(s32, s32);
+extern void func_00117848(s32, s32, u32, s32);
+extern s32 SePlay(s32, s32);
 extern void SoundSetVolume(s32, s32, s32);
 extern void MusicPlayStream(s32);
 extern void MessageShow(char *, s32, s32);
@@ -268,9 +268,13 @@ void func_00148470(void) {
             }
             break;
     }
-    for (i = 0; i < 4; i++) {
-        if (win->delays[i] > 0) {
-            win->delays[i]--;
+    {
+        s32 *delay;
+        s32 n;
+        for (n = 0, delay = win->delays; n < 4; n++, delay++) {
+            if (*delay > 0) {
+                (*delay)--;
+            }
         }
     }
 }

@@ -1,5 +1,6 @@
-/* Parked: score 371. Track that flies the view round behind an actor; float register choice differs. */
+/* Parked: score 216. Track that flies the view round behind an actor; float register choice differs. */
 #include "common.h"
+#pragma cc 991111-01
 
 typedef struct  {
     f32 x;
@@ -79,7 +80,8 @@ void func_00150140(View *view, Track *track) {
         view->target.y = (blend * 100.0f) + (view->from.y * weight);
         view->target.z = (spot.z * blend) + (view->from.z * weight);
         wave = ((f32 (*)(s32)) (*((s32 *) 0x100598)))((s32) (t * 16384.0f));
-        view->size = ((1.0f - wave) * 320.0f) + (view->zoom * wave);
+        blend = 1.0f - wave;
+        view->size = (blend * 320.0f) + (view->zoom * wave);
         wave = 1.0f - ((((f32 (*)(s32)) (*((s32 *) 0x100598)))((s32) (t * 24576.0f)) + ((f32 (*)(s32)) (*((s32 *) 0x100598)))(0x2000)) / (((f32 (*)(s32)) (*((s32 *) 0x100598)))(0x2000) + 1.0f));
         if (D_001661AC & 1) {
             view->lean = view->pitch + (((D_001661AC - view->pitch) & 0xFFFF) * wave);

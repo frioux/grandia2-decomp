@@ -1,4 +1,4 @@
-/* Parked: score 5035, 4 bytes short. Loads a unit's resources; the shared ArchiveRead call of the id ranges merges differently. */
+/* Parked: score 4880, 4 bytes short. Loads a unit's resources; the shared ArchiveRead call of the id ranges merges differently. */
 #include "common.h"
 
 typedef struct {
@@ -32,8 +32,8 @@ typedef struct {
     s32 kind;
     u8 unk4[4];
     void *image;
-    void *textures;
     void *body;
+    void *textures;
     void *weapon;
     void *shadow;
     void *extra;
@@ -222,11 +222,11 @@ void func_00146338(Fighter *fighter) {
                 break;
             }
         }
-        fighter->body = loaded->body;
         fighter->textures = loaded->textures;
-        fighter->weapon = loaded->weapon;
+        fighter->body = loaded->body;
         fighter->image = loaded->image;
         fighter->shadow = loaded->shadow != 0 ? loaded->shadow : fighter->body;
+        fighter->weapon = loaded->weapon;
         fighter->extra = loaded->extra;
     }
 }

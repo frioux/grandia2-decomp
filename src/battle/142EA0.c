@@ -6,6 +6,8 @@ typedef struct  {
     f32 x;
     f32 y;
     f32 scale;
+    f32 unk14;
+    u32 colors[5];
 } MessageBox;
 typedef struct  {
     u32 state;
@@ -23,7 +25,18 @@ extern Message *gMessage;
 extern u8 D_170418[];
 extern void TextRender(u8 *, s32, s32);
 extern void BattleFree(void *);
+extern void func_0013D898(MessageBox *);
 
+typedef struct  {
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+    f32 u0;
+    f32 v0;
+    f32 u1;
+    f32 v1;
+} Quad;
 void MessageUpdate(void) {
     Message *message = gMessage;
     MessageBox *box;
@@ -96,4 +109,41 @@ void MessageUpdate(void) {
         }
             break;
     }
+}
+
+/* Draws the message box, then its text once the box has opened. */
+void MessageDraw(void) {
+    Message *message = gMessage;
+    MessageBox *box;
+    Quad quad;
+    if (((message == 0) || ((s32)message->state < 0x10)) || ((s32)message->state >= 0x20)) {
+        return;
+    }
+    box = &message->box;
+    func_0013D898(box);
+    if ((s32)message->state < 0x12) {
+        return;
+    }
+    if (message->length < 0x15) {
+        ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_170418);
+    } else {
+        ((void (*)(void *)) (*((s32 *) 0x100A14)))(&message->texlist);
+    }
+    ((void (*)(s32)) (*((s32 *) 0x100884)))(1);
+    ((void (*)(s32, u32)) (*((s32 *) 0x1009F4)))(0, (((s32) (box->scale * 255.0f)) << 24) | 0xFFFFFF);
+    quad.u0 = 0;
+    box = &message->box;
+    quad.v0 = 0;
+    if (message->length < 0x15) {
+        quad.u1 = message->width * 0.00390625f;
+    } else {
+        quad.u1 = message->width * 0.001953125f;
+    }
+    quad.v1 = 0.75f;
+    quad.x0 = box->x + 8.0f;
+    quad.x1 = quad.x0 + message->width;
+    quad.y0 = box->y + 4.0f;
+    quad.y1 = quad.y0 + 24.0f;
+    ((void (*)(Quad *, f32)) (*((s32 *) 0x100600)))(&quad, 0.952381f);
+    ((void (*)(void)) (*((s32 *) 0x100880)))();
 }

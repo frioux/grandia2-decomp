@@ -1,4 +1,4 @@
-/* Parked: score 9153. Creates and places the enemies; loop registers and the order of the loads differ. */
+/* Parked: score 8441. Creates and places the enemies; loop registers and the order of the loads differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -9,8 +9,8 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    f32 x;
     f32 z;
+    f32 x;
 } Point;
 
 typedef struct {
@@ -48,11 +48,11 @@ struct Actor {
     Vec3 unk10;
     f32 unk1C;
     s32 unk20;
-    s32 unk24;
     Motion *motion;
+    s32 unk24;
     s32 sound;
-    s32 unk30;
     s32 unk34;
+    s32 unk30;
     f32 frame;
     f32 unk3C;
     f32 last;
@@ -69,8 +69,8 @@ struct Actor {
     f32 speed;
     s32 unk74;
     u8 unk78[8];
-    Vec3 position;
     Vec3 goal;
+    Vec3 position;
     u8 unk98[0xC];
     s32 unkA4;
     s32 unkA8;
@@ -138,7 +138,13 @@ void func_0014C290(Point *places) {
     f32 weight[8];
     f32 base;
     s32 i;
+    s32 i_n9;
+    s32 i_n8;
+    s32 i_n6;
+    s32 i_n2;
     s32 j;
+    s32 j_n10;
+    s32 j_n5;
     s32 count;
     s32 total;
 
@@ -219,33 +225,33 @@ void func_0014C290(Point *places) {
     D_00164AD4 = count;
     D_00164ACC = count;
     if (gSpecialBattle) {
-        for (i = 0; i < count; i++) {
-            Actor *actor = &D_00162468[i];
+        for (i_n2 = 0; i_n2 < count; i_n2++) {
+            Actor *actor = &D_00162468[i_n2];
 
-            actor->position.x = actor->goal.x = places[i].x;
             actor->position.y = actor->goal.y = 0.0f;
-            actor->position.z = actor->goal.z = places[i].z;
+            actor->goal.x = actor->position.x = places[i_n2].x;
+            actor->position.z = actor->goal.z = places[i_n2].z;
         }
     } else {
         for (i = 0; i < count; i++) {
             order[i] = i;
         }
         for (i = 0; i < D_00164ACC; i++) {
-            for (j = i + 1; j < D_00164ACC; j++) {
+            for (j_n5 = i + 1; j_n5 < D_00164ACC; j_n5++) {
                 if (syRand() * (1.0f / 32768.0f) < 0.5f) {
-                    s32 swap = order[j];
+                    s32 swap = order[j_n5];
 
-                    order[j] = order[i];
+                    order[j_n5] = order[i];
                     order[i] = swap;
                 }
             }
         }
-        for (i = 0; i < D_00164ACC; i++) {
-            Actor *actor = &D_00162468[i];
+        for (i_n6 = 0; i_n6 < D_00164ACC; i_n6++) {
+            Actor *actor = &D_00162468[i_n6];
 
-            actor->position.x = actor->goal.x = places[order[i]].x;
+            actor->position.x = actor->goal.x = places[order[i_n6]].x;
             actor->position.y = actor->goal.y = 0.0f;
-            actor->position.z = actor->goal.z = places[order[i]].z;
+            actor->position.z = actor->goal.z = places[order[i_n6]].z;
         }
     }
     total = 0;
@@ -253,17 +259,17 @@ void func_0014C290(Point *places) {
         total += D_00162468[i].data->weight;
         order[i] = i;
     }
-    for (i = 0; i < D_00164ACC; i++) {
-        weight[i] = (f32)D_00162468[i].data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
+    for (i_n8 = 0; i_n8 < D_00164ACC; i_n8++) {
+        weight[i_n8] = (f32)D_00162468[i_n8].data->weight / (f32)total * (syRand() * (1.0f / 32768.0f));
     }
-    for (i = 0; i < D_00164ACC - 1; i++) {
-        for (j = i + 1; j < D_00164ACC; j++) {
-            if (weight[order[i]] < weight[order[j]]) {
-                s32 first = order[i];
-                s32 second = order[j];
+    for (i_n9 = 0; i_n9 < D_00164ACC - 1; i_n9++) {
+        for (j_n10 = i_n9 + 1; j_n10 < D_00164ACC; j_n10++) {
+            if (weight[order[i_n9]] < weight[order[j_n10]]) {
+                s32 first = order[i_n9];
+                s32 second = order[j_n10];
 
-                order[i] = second;
-                order[j] = first;
+                order[i_n9] = second;
+                order[j_n10] = first;
             }
         }
     }

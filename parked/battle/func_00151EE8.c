@@ -1,4 +1,4 @@
-/* Parked: score 7923, 80 bytes short. A leap attack state machine; the unit position accesses share addresses differently. */
+/* Parked: score 6378, 80 bytes short. A leap attack state machine; the unit position accesses share addresses differently. */
 #include "common.h"
 #include "slots.h"
 
@@ -48,7 +48,7 @@ typedef struct {
     s32 step;
     s32 victim;
     s32 target;
-    s32 flags;
+    u32 flags;
     s32 options;
     u8 unk68[8];
     f32 radius;
@@ -89,11 +89,11 @@ extern void func_0011CE28(Actor *, Actor *, s32);
 extern void func_0011E418(Actor *);
 extern void func_001206A8(Actor *, s32, f32, f32, f32);
 extern void BtlUnitMoveClamped(Actor *, f32, f32);
-extern void func_0012A5B0(Actor *, s32, s32, f32);
+extern s32 func_0012A5B0(Actor *, s32, s32, f32);
 extern void PtclBtlDustSpawn(s32, s32, f32, f32);
 extern void func_00138B18(Actor *);
 extern s32 KeyListFind(Actor *, s32, s32);
-extern void SePlay(s32, Vec3 *);
+extern s32 SePlay(s32, Vec3 *);
 
 #define Random() (syRand() * (1.0f / 32768.0f))
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
@@ -146,8 +146,13 @@ void func_00151EE8(Actor *actor) {
                     }
                     actor->home = actor->position;
                     func_00138B18(actor);
-                    actor->time = 0;
-                    SetMotion(actor, data->walk, data->walkFlags, 0.0f);
+                    {
+                        Motion *arg1 = data->walk;
+                        s32 arg2 = data->walkFlags;
+
+                        actor->time = 0;
+                        SetMotion(actor, arg1, arg2, 0.0f);
+                    }
                     if (actor->options & 0x100) {
                         func_001206A8(actor, 0, 1.0f, 1.0f, 1.0f);
                         SePlay(0x1B, &actor->position);
@@ -158,8 +163,13 @@ void func_00151EE8(Actor *actor) {
                     }
                     SePlay(0x1A, &actor->position);
                     if (D_00166118[actor->index] > 0.0f && Random() <= D_00166118[actor->index]) {
-                        actor->flags &= ~8;
-                        SetMotion(actor, data->dodge, data->dodgeFlags, 0.0f);
+                        {
+                            Motion *arg1 = data->dodge;
+                            s32 arg2 = data->dodgeFlags;
+
+                            actor->flags &= ~8;
+                            SetMotion(actor, arg1, arg2, 0.0f);
+                        }
                         actor->unk34 = 0;
                         actor->last = actor->end;
                         if (data->kind == 5) {
@@ -224,7 +234,7 @@ void func_00151EE8(Actor *actor) {
                         actor->last = actor->end;
                         HEADING();
                         far = njSqrt((TARGET->position.x - actor->position.x) * (TARGET->position.x - actor->position.x) + (TARGET->position.z - actor->position.z) * (TARGET->position.z - actor->position.z)) + (D_00161B00[data->kind - 1].reach + actor->radius + TARGET->radius);
-                        (*(void (**)(void))njPushMatrixExSlot)();
+                        njPushMatrixEx();
                         far *= 0.05f;
                         for (i = 19; i >= 0; i--) {
                             BtlUnitMoveClamped(actor, njSin(actor->angle) * far, njCos(actor->angle) * far);

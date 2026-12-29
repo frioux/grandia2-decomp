@@ -1,4 +1,4 @@
-/* Parked: score 1425. Sets up a member's sheet from its level table; the special-battle index select and register allocation differ. */
+/* Parked: score 1415. Sets up a member's sheet from its level table; the special-battle index select and register allocation differ. */
 #include "common.h"
 
 typedef struct  {

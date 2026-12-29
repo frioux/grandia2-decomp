@@ -1,4 +1,4 @@
-/* Parked: score 979, same size. Picks an action's target; registers of the two loops over the units differ. */
+/* Parked: score 678, same size. Picks an action's target; registers of the two loops over the units differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -13,9 +13,9 @@ typedef struct {
 } Actor;
 
 typedef struct {
-    Actor *self;
-    s32 first;
     s32 second;
+    s32 first;
+    Actor *self;
     s32 chosen;
 } Pick;
 
@@ -92,7 +92,7 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
         return self->index;
     }
     step = 1.0f / count;
-    for (i = from, actor = &btlUnits[from]; i < to - 1; i++, actor++) {
+    for (actor = &btlUnits[from], i = from; i < to - 1; i++, actor++) {
         if (actor->state >= 0x40) {
             r -= step;
             if (r <= 0.0f) {
@@ -100,9 +100,9 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
             }
         }
     }
-    pick.chosen = i;
     pick.first = -1;
     pick.self = self;
+    pick.chosen = i;
     pick.second = -1;
     switch (range & 0xFF) {
         case 3:
@@ -192,9 +192,9 @@ s32 func_00159610(Actor *self, s32 mode, s32 range) {
             first = pick.first;
             func_0015A538(&pick, from, to, 0x20, 0x20);
             if (first >= 0 && (pick.first < 0 || Random() < 0.5f)) {
-                pick.first = first;
                 pick.chosen = first;
                 pick.second = first;
+                pick.first = first;
             }
             break;
         case 30:

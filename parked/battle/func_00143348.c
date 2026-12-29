@@ -1,4 +1,4 @@
-/* Parked: score 1385 (permuter). 4 bytes short; the store order of the two boxes and the float zeros differ. */
+/* Parked: score 1315 (permuter). 4 bytes short; the store order of the two boxes and the float zeros differ. */
 #include "common.h"
 
 typedef struct  {
@@ -13,7 +13,7 @@ typedef struct  {
     f32 height;
     f32 x;
     f32 y;
-    s32 unk10;
+    f32 unk10;
     f32 unk14;
     s32 unk18;
     u32 colors[4];

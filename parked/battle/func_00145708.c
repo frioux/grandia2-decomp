@@ -1,4 +1,4 @@
-/* Parked: score 4240. The loading steps of the common pictures; loop registers and request set-up are ordered differently. */
+/* Parked: score 3765. The loading steps of the common pictures; loop registers and request set-up are ordered differently. */
 #include "common.h"
 #include "slots.h"
 
@@ -77,7 +77,7 @@ void func_00145708(void) {
     s32 width2;
     s32 width3;
     s32 width4;
-    s32 i;
+    u32 i;
     switch (D_00170430) {
         case 1:
             switch (D_00170434) {
@@ -140,8 +140,8 @@ void func_00145708(void) {
                     s32 character = (btlUnits[i].kind) ? (btlUnits[i].data->character - 1) : (0);
                     Upload(texture++, image++, PackEntry(D_00161878, character + 0x19), &fourth, &width4);
                 }
-                D_1708A8.count = 8;
                 D_1708A8.textures = D_170848;
+                D_1708A8.count = 8;
                 D_00170434++;
                 D_00170438 = 0;
                 break;

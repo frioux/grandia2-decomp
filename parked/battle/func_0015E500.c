@@ -1,4 +1,4 @@
-/* Parked: score 3320, same size. A magic circle effect; float registers, a shared 1.0 constant. */
+/* Parked: score 2990, same size. A magic circle effect; float registers, a shared 1.0 constant. */
 #include "common.h"
 #include "slots.h"
 
@@ -114,8 +114,8 @@ void func_0015E500(Circle *circle, Actor *actor) {
                         (*(void (**)(u8 *, u32 *, s32, s32, s32))njSetTextureInfoSlot)(image, buffer, 0x902, 0x200, 0x200);
                         circle->unk1C0 = 1;
                         circle->source = circle->image;
-                        (*(void (**)(void *, u8 *, s32, s32))njSetTextureNameSlot)(circle->image, image, 0x110, 0x40800000);
-                        (*(void (**)(void *))njLoadTextureSlot)(&circle->source);
+                        (*(s32 (**)(void *, u8 *, s32, s32))njSetTextureNameSlot)(circle->image, image, 0x110, 0x40800000);
+                        (*(s32 (**)(void *))njLoadTextureSlot)(&circle->source);
                         (*(void (**)(u32 *))memFreeSlot)(buffer);
                         circle->step++;
                     case 1:
@@ -136,7 +136,7 @@ void func_0015E500(Circle *circle, Actor *actor) {
                             SePlay(0x1C, 0);
                             actor->step = 0;
                             actor->state++;
-                            (*(void (**)(void *))njReleaseTextureSlot)(&circle->source);
+                            (*(s32 (**)(void *))njReleaseTextureSlot)(&circle->source);
                         }
                         break;
                 }

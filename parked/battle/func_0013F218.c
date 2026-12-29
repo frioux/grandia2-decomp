@@ -1,4 +1,4 @@
-/* Parked: score 1965. The command target chooser; a few registers and the last state stores differ. */
+/* Parked: score 1815. The command target chooser; a few registers and the last state stores differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -85,14 +85,13 @@ extern char D_00169260[][0x14];
 extern char D_001692B0[][0x14];
 extern Item *gItems;
 extern void BattleFree(void *);
-extern void SePlay(s32, s32);
+extern s32 SePlay(s32, s32);
 extern void TextRender(char *, s32, s32);
 extern s32 TextWidth(char *, s32);
 extern void func_0013EE38(void);
 extern void func_0014A520(Member *, Sheet *, s32);
 
-#define RELEASE (*(void (**)(void *))njReleaseTextureSlot)
-#define SHOW (*(void (**)(void *))njSetTextureSlot)
+#define RELEASE (*(s32 (**)(void *))njReleaseTextureSlot)
 
 #define GIVE_BACK(slot)                                       \
     {                                                         \
@@ -200,7 +199,7 @@ s32 func_0013F218(void) {
             menu->state = 0x30;
             menu->unk138 = 0.0f;
             menu->unk164 = 0.0f;
-            SHOW(menu->texture0);
+            njSetTexture(menu->texture0);
             menu->buffer ^= 1;
             names = D_001703C8.mode == 0 ? D_001692B0 : D_00169260;
             TextRender(names[D_001703C8.page], menu->buffer, 0x14);

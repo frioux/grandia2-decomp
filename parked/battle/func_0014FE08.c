@@ -1,4 +1,4 @@
-/* Parked: score 1580. Spell portraits' loader; register choice in the two upload loops differs. */
+/* Parked: score 1565. Spell portraits' loader; register choice in the two upload loops differs. */
 #include "common.h"
 
 typedef struct  {

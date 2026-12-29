@@ -1,4 +1,4 @@
-/* Parked: score 7665. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
+/* Parked: score 7440. Builds the battle menu's list; the frame is 16 bytes too large (two constants get hoisted). */
 #include "common.h"
 #include "slots.h"
 
@@ -35,7 +35,7 @@ typedef struct  {
 typedef struct  {
     u8 unk0[0x44];
     u32 mask;
-    s32 kind;
+    u32 kind;
     u8 unk4C[4];
 } Item;
 typedef struct  {
@@ -69,11 +69,13 @@ inline s8 inline_fn(Learned *arg0) {
 }
 
 void func_0013E8F8(void) {
-    Menu *menu = *((Menu **) 0x1703C0);
+    Menu *menu;
     s32 *entries = menu->entry;
     Item *new_var;
     s32 i;
     u16 n;
+
+    menu = *((Menu **) 0x1703C0);
     {
         s32 *p = entries;
         i = 200;

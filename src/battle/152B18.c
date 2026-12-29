@@ -1,4 +1,4 @@
-/* Parked: score 140 (permuter). A creature's hit reaction; the order of the animation set-up stores differs. */
+/* A creature's hit reaction: it may shout back at its attacker, then shakes. */
 #include "common.h"
 
 typedef struct  {
@@ -44,9 +44,22 @@ extern void func_0011E278(Actor *, s32, s32);
 extern void func_0011E418(Actor *);
 extern void ShakeOffset(Actor *, f32, f32, f32);
 
+static inline void SetMotion(Actor *actor, Anim *anim, s32 flags, f32 start) {
+    u32 frames = anim->length;
+
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
+    actor->loopStart = flags;
+    actor->loop = flags;
+    actor->end = start;
+    actor->frame = start;
+    actor->anim = anim;
+    actor->last = (f32)frames - 1.0f;
+}
+
 void func_00152B18(Actor *actor) {
     Record *record = actor->record;
-    u32 new_var;
     if (actor->state == 0) {
         switch (actor->step) {
             case 0:
@@ -57,23 +70,15 @@ void func_00152B18(Actor *actor) {
                 }
                 D_001660B8[actor->index] = 0;
             }
-                actor->anim = record->anim;
-                new_var = actor->anim->length;
-                actor->loop = record->loop;
-                actor->loopStart = record->loop;
-                actor->loopStart = 0;
-                actor->frame = (actor->end = 0.0f);
-                actor->end = new_var - 1.0f;
+                SetMotion(actor, record->anim, record->loop, 0.0f);
                 actor->step++;
+                actor->loopStart = 0;
                 actor->unk84 = 0;
                 actor->timer = 0;
-                do {
-            }
-            while (0);
-                actor->last = actor->end;
+                actor->end = actor->last;
             case 1:
                 if (actor->timer >= 10) {
-                actor->offset[2] = (actor->offset[1] = (actor->offset[0] = 0.0f));
+                actor->offset[0] = actor->offset[1] = actor->offset[2] = 0.0f;
                 actor->step++;
             } else {
                 ShakeOffset(actor, (5.0f - (actor->timer * 0.5f)) * ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(actor->angle), 0.0f, (5.0f - (actor->timer * 0.5f)) * ((f32 (*)(s32)) (*((s32 *) 0x100598)))(actor->angle));

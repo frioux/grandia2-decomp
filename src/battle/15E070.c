@@ -10,7 +10,7 @@ typedef struct {
     s32 effect;
     void *module;
     s32 (*run)(void *);
-    u8 pad24[4];
+    void (*draw)();
 } Effect170910;
 
 typedef struct Slot170938 {
@@ -32,6 +32,8 @@ extern s32 (*ModuleEntry(void *))(void *);
 extern void BattleFree(void *);
 extern void func_0015E500(EffectObject *, BattleUnit *);
 extern void func_00121848(s32);
+extern void func_0015ED00(EffectObject *, BattleUnit *);
+extern void DrawViewSet(s32);
 
 
 /* Runs the screen-wide effect once it has loaded, then the units' own effects. */
@@ -79,4 +81,33 @@ void func_0015E070(void) {
             }
         }
     }
+}
+
+/* Draws the running effect and the units' own effects over the scene. */
+void func_0015E210(void) {
+    Effect170910 *effect = &btlEffects;
+    f32 colour[4];
+    s32 i;
+    if (effect->draw != 0) {
+        effect->draw(effect);
+    }
+    (*((s32 (**)(void)) njFogDisableSlot))();
+    for (i = 0; i < 12; i++) {
+        if (D_00170938[i] != 0) {
+            EffectObject *object;
+            /* matching quirk */
+            do {
+            } while (0);
+            object = D_00170938[i];
+            if ((btlUnits[i].flags & 1) && (btlUnits[i].unkC > 0.0f) && (btlUnits[i].position[1] <= 0.0f)) {
+                func_0015ED00(object, &btlUnits[i]);
+            }
+        }
+    }
+    colour[0] = colour[1] = colour[2] = colour[3] = 1.0f;
+    njSetConstantMaterial(colour);
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+    DrawViewSet(0);
+    (*((s32 (**)(void)) njFogEnableSlot))();
 }

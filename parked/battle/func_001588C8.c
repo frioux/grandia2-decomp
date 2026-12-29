@@ -1,4 +1,4 @@
-/* Parked: score 1255. Swaps the motion of an actor for a skill; the motion copy is loaded in another order. */
+/* Parked: score 1095. Swaps the motion of an actor for a skill; the motion copy is loaded in another order. */
 #include "common.h"
 
 typedef struct {

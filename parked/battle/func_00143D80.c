@@ -1,4 +1,4 @@
-/* Parked: score 6937, 40 bytes short. Draws the battle menu; frame layout and the unit loop differ. */
+/* Parked: score 6632, 40 bytes short. Draws the battle menu; frame layout and the unit loop differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -79,7 +79,6 @@ extern void func_00118B08(Scale *, Sprite *, f32, f32, f32);
 extern void func_0013D898(Box *);
 extern void func_0013DDD0(f32, f32, f32, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))njSetTextureSlot)
 #define Alpha (*(void (**)(s32))njSetQuadTextureColorSlot)
 
 void func_00143D80(void) {
@@ -89,12 +88,13 @@ void func_00143D80(void) {
     Scale other;
     Scale big;
     s32 color;
-    s32 alpha;
+    s16 alpha;
     s32 i;
+    s16 i_n1;
 
     if ((btlOptions.flags & 0x10) && btlPhase == 0x80) {
         if (btlOptions.flags & 0xF) {
-            Texture(D_00161AC0);
+            njSetTexture(D_00161AC0);
             njQuadTextureStart(1);
             njSetQuadTexture(4, 0xFFFFFFFF);
             scale.sy = 1.0f;
@@ -102,7 +102,7 @@ void func_00143D80(void) {
             scale.unk8 = 0;
             scale.unkC = 0;
             func_00118B08(&scale, &D_0016A858[D_0016572C], 208.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
-            Texture(D_00161AD4);
+            njSetTexture(D_00161AD4);
             njSetQuadTexture(2, 0xFFFFFFFF);
             func_00118B08(&scale, &D_0016A618[btlOptions.flags & 0xF], 64.0f, D_00165DD0.y + 416.0f, 5.0f / 13.0f);
             njQuadTextureEnd();
@@ -113,7 +113,7 @@ void func_00143D80(void) {
                 }
             }
             if (i >= 4) {
-                    Texture(D_00161AC0);
+                    njSetTexture(D_00161AC0);
                 njQuadTextureStart(1);
                 njSetQuadTexture(4, 0xFFFFFFFF);
                 other.sy = 1.0f;
@@ -129,7 +129,7 @@ void func_00143D80(void) {
         box = &menu->box;
         func_0013D898(box);
         njQuadTextureStart(1);
-        Texture(D_00161AD4);
+        njSetTexture(D_00161AD4);
         color = 0xFFFFFF | ((s32)(box->alpha * 255.0f) << 24);
         njSetQuadTexture(2, color);
         scale.sy = 1.0f;
@@ -143,20 +143,20 @@ void func_00143D80(void) {
         }
         func_00118B08(&scale, D_0016A738, box->x + 16.0f + 0.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
         func_00118B08(&scale, &D_0016A618[menu->title], box->x + 16.0f + 80.0f, box->y + 8.0f + 42.0f, 25.0f / 49.0f);
-        for (i = 0; i < 4; i++) {
-            if (menu->fades[i] > 0.0f) {
-                if (menu->unk8 < 0x20 && menu->cursor != i + 2) {
-                    alpha = box->alpha * 128.0f * menu->fades[i];
+        for (i_n1 = 0; i_n1 < 4; i_n1++) {
+            if (menu->fades[i_n1] > 0.0f) {
+                if (menu->unk8 < 0x20 && menu->cursor != i_n1 + 2) {
+                    alpha = box->alpha * 128.0f * menu->fades[i_n1];
                 } else {
-                    alpha = box->alpha * 255.0f * menu->fades[i];
+                    alpha = box->alpha * 255.0f * menu->fades[i_n1];
                 }
                 color = (color & 0xFFFFFF) | (alpha << 24);
-                Texture(D_00161AD4);
+                njSetTexture(D_00161AD4);
                 njSetQuadTexture(2, color);
-                func_00118B08(&scale, &D_0016A618[menu->rows[i]], box->x + 16.0f + 80.0f, box->y + 8.0f + 84.0f + i * 36.0f, 25.0f / 49.0f);
-                Texture(D_00161AD0);
-                njSetQuadTexture(i, color);
-                func_00118B08(&scale, &D_0016A758[btlUnits[i].data->kind], box->x + 16.0f + 0.0f, box->y + 8.0f + 84.0f + i * 36.0f, 0.505050505f);
+                func_00118B08(&scale, &D_0016A618[menu->rows[i_n1]], box->x + 16.0f + 80.0f, box->y + 8.0f + 84.0f + i_n1 * 36.0f, 25.0f / 49.0f);
+                njSetTexture(D_00161AD0);
+                njSetQuadTexture(i_n1, color);
+                func_00118B08(&scale, &D_0016A758[btlUnits[i_n1].data->kind], box->x + 16.0f + 0.0f, box->y + 8.0f + 84.0f + i_n1 * 36.0f, 0.505050505f);
             }
         }
         njQuadTextureEnd();
@@ -171,7 +171,7 @@ void func_00143D80(void) {
         } else {
             box = &menu->list;
             func_0013D898(box);
-            Texture(D_00161AD4);
+            njSetTexture(D_00161AD4);
             njQuadTextureStart(1);
             njSetQuadTexture(2, 0xFFFFFF | ((s32)(D_00170420->list.alpha * 255.0f) << 24));
             big.sy = 1.0f;

@@ -1,4 +1,3 @@
-/* Parked: score 480. 4 bytes short; the skill table is indexed differently in the loop. */
 #include "common.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
@@ -143,9 +142,8 @@ void func_0014B630(Unit *unit, Source *source, s32 unused) {
         stats->unk4C = data->unk48;
         stats->unk50 = data->unk4A;
         for (i = 0; i < 6; i++) {
-            s32 skill = *(s8 *)((u8 *)data + 0x4D + i);
-
-            if (skill != 0) {
+            if (data->skills[i] != 0) {
+                s32 skill = data->skills[i];
                 Step *step = &D_00161B0C[skill - 50].steps[data->levels[i]];
 
                 stats->first[i] = step->first;

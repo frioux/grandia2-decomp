@@ -1,4 +1,4 @@
-/* Parked: score 1360, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
+/* Parked: score 865, same size. A move's state machine (sibling of the item throw one); store order of the motion reset, float registers. */
 #include "common.h"
 #include "slots.h"
 
@@ -188,8 +188,9 @@ void func_00155660(Actor *actor) {
             if (actor->wait <= 0.0f) {
                 Move *move;
 
-                actor->rate = actor->wait = 0.0f;
                 move = &gPartyMoves[actor->item];
+                actor->rate = 0.0f;
+                actor->wait = 0.0f;
                 if (actor->points < (s32)floorf(move->cost * D_00166058[actor->index] + 0.001f) || (actor->status & 0x20) || ((move->flags & 0x80) && move->type == 1 && !(target->status & 0x80))) {
                     actor->unkC0 = 1;
                     actor->wait = move->speed * 0.0001f - D_00166148[actor->index];
@@ -228,7 +229,12 @@ void func_00155660(Actor *actor) {
                     func_0010C1B0(actor);
                     func_00156010(actor);
                     if (actor->frame == actor->last && actor->motion == data->cast) {
-                        SetMotion(actor, data->hold, data->holdFlags, 0.0f);
+                        {
+                            Motion *m = data->hold;
+                            s32 flags = data->holdFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     }
                     if (work->running == 0 && actor->motion == data->hold) {
                         actor->step = 0;
@@ -255,8 +261,8 @@ void func_00155660(Actor *actor) {
                         actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                     }
                     VoicePlayStored();
-                    SetMotion(actor, work->motion, work->flags, 0.0f);
                     actor->unk2C = 0;
+                    SetMotion(actor, work->motion, work->flags, 0.0f);
                     actor->step++;
                     actor->unk34 = 0;
                     actor->last = actor->end;

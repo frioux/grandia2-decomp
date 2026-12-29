@@ -1,4 +1,4 @@
-/* Parked: score 1935. Runs up and strikes in a chain; the actor and its target are held in each other's registers. */
+/* Parked: score 1780. Runs up and strikes in a chain; the actor and its target are held in each other's registers. */
 #include "common.h"
 
 typedef struct  {
@@ -101,16 +101,17 @@ extern void func_00156CA8(Actor *actor, s32 kind);
 
 inline static void SetMotion(Actor *actor, Motion *motion, s32 sound, s32 flags, f32 start) {
     u32 frames = motion->frames;
+
     if (start < 0.0f) {
         start = 0.0f;
     }
     actor->unk34 = flags;
-    actor->unk30 = flags;
     actor->sound = sound;
     actor->last = start;
+    actor->motion = motion;
+    actor->unk30 = flags;
     actor->frame = start;
     actor->end = ((f32) frames) - 1.0f;
-    actor->motion = motion;
 }
 
 void func_00156F70(Actor *actor) {
@@ -135,7 +136,13 @@ void func_00156F70(Actor *actor) {
                 actor->state++;
                 return;
             }
-                SetMotion(actor, data->approach, data->approachSound, data->approachFlags, 0.0f);
+                {
+                    Motion *arg1 = data->approach;
+                    s32 arg2 = data->approachSound;
+                    s32 arg3 = data->approachFlags;
+
+                    SetMotion(actor, arg1, arg2, arg3, 0.0f);
+                }
                 actor->step++;
             case 1:
                 actor->timer--;
@@ -155,7 +162,13 @@ void func_00156F70(Actor *actor) {
             case 0: {
                 s32 random;
                 f32 frames;
-                SetMotion(actor, data->motion, data->sound, data->motionFlags, 0.0f);
+                {
+                    Motion *arg1 = data->motion;
+                    s32 arg2 = data->sound;
+                    s32 arg3 = data->motionFlags;
+
+                    SetMotion(actor, arg1, arg2, arg3, 0.0f);
+                }
                 random = ((s32 (*)(void)) (*((s32 *) 0x101970)))();
                 frames = actor->motion->frames;
                 func_0010C908(actor, ((f32 (*)(f32)) (*((s32 *) 0x10193C)))((frames - 2.0f) * (random * (1.0f / 32768.0f))));
@@ -175,11 +188,29 @@ void func_00156F70(Actor *actor) {
                     func_0010C1B0(actor);
                     if (actor->angle != angle) {
                         if (actor->motion != data->approach) {
-                            SetMotion(actor, data->approach, data->approachSound, data->approachFlags, 0.0f);
+                            {
+                                s32 arg3 = data->approachFlags;
+
+                                {
+                                    Motion *arg1 = data->approach;
+                                    s32 arg2 = data->approachSound;
+
+                                    SetMotion(actor, arg1, arg2, arg3, 0.0f);
+                                }
+                            }
                         }
                     } else
                         if (actor->motion != data->motion) {
-                        SetMotion(actor, data->motion, data->sound, data->motionFlags, 0.0f);
+                        {
+                            s32 arg3 = data->motionFlags;
+
+                            {
+                                Motion *arg1 = data->motion;
+                                s32 arg2 = data->sound;
+
+                                SetMotion(actor, arg1, arg2, arg3, 0.0f);
+                            }
+                        }
                     }
                 }
                 if (actor->pace <= 0.5f) {

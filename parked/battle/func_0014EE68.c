@@ -1,4 +1,4 @@
-/* Parked: score 1430. Plays an object's two motions; the set-up stores are ordered differently. */
+/* Parked: score 1200. Plays an object's two motions; the set-up stores are ordered differently. */
 #include "common.h"
 #include "battle.h"
 
@@ -33,7 +33,7 @@ typedef struct {
     Motions14EE68 *motions;
 } Object14EE68;
 
-extern void func_0010C1B0(Object14EE68 *);
+extern s32 func_0010C1B0(Object14EE68 *);
 extern void func_00139318(Object14EE68 *);
 
 static inline void Start14EE68(Object14EE68 *object, Motion14EE68 *motion, s32 speed) {

@@ -1,4 +1,4 @@
-/* Parked: score 1594. The glow, particles and flare of a skill; the first block loads the meshes in another order. */
+/* Parked: score 1534. The glow, particles and flare of a skill; the first block loads the meshes in another order. */
 #include "common.h"
 
 typedef struct  {
@@ -70,10 +70,10 @@ void func_0015ED00(Effect *effect, Actor *target) {
     ((void (*)(void *)) (*((s32 *) 0x100A14)))(*((void **) 0x17096C));
     a = *((Mesh **) 0x170970);
     b = *((Mesh **) 0x170968);
-    a->x = (b->x = target->position.x);
+    b->x = a->x = target->position.x;
     a->y = (b->y = 0.02f);
     b->texture = effect->texture;
-    a->z = (b->z = target->position.z);
+    b->z = a->z = target->position.z;
     ((void (*)(Mesh *, f32, f32, f32)) (*((s32 *) 0x1004DC)))(a, 1.0f, 1.0f, 1.0f);
     ((void (*)(f32, f32)) (*((s32 *) 0x1004E0)))(0.0f, size);
     ((void (*)(f32, f32, f32)) (*((s32 *) 0x1004D8)))(0.0f, 0.0f, 1.0f);

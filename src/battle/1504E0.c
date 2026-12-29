@@ -1,4 +1,3 @@
-/* Parked: score 380. */
 #include "common.h"
 
 typedef struct  {
@@ -65,7 +64,7 @@ extern s32 D_00164ACC;
 extern s32 btlPhase;
 extern s32 btlActingUnit;
 extern s32 D_00161884;
-extern View *btlCameraShot;
+extern View btlCameraShot;
 extern s32 D_0016B978[];
 extern u8 D_0016B9C8[][0x28];
 extern void func_0010C1B0(Actor *);
@@ -88,11 +87,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
     if (start < 0.0f) {
         start = 0.0f;
     }
-    actor->motion = motion;
     actor->unk34 = flags;
     actor->last = start;
-    actor->frame = start;
     actor->unk30 = flags;
+    actor->frame = start;
+    actor->motion = motion;
     actor->end = ((f32) frames) - 1.0f;
 }
 
@@ -108,11 +107,21 @@ void func_001504E0(Actor *actor) {
         } else {
             if (actor->sub == 0) {
                 actor->rate = 0.0055555557f;
-                SetMotion(actor, data->start, data->startArg, 0.0f);
+                {
+                    Motion *m = data->start;
+                    s32 flags = data->startArg;
+
+                    SetMotion(actor, m, flags, 0.0f);
+                }
                 actor->sub++;
             } else
                 if ((actor->frame == actor->last) && (actor->motion == data->start)) {
-                SetMotion(actor, data->wait, data->waitArg, 0.0f);
+                {
+                    Motion *m = data->wait;
+                    s32 flags = data->waitArg;
+
+                    SetMotion(actor, m, flags, 0.0f);
+                }
             }
             func_0010C1B0(actor);
             if (actor->charge <= 0.0f) {
@@ -150,16 +159,10 @@ void func_001504E0(Actor *actor) {
                 VoicePlayStored();
                 SetMotion(actor, data->charge, data->chargeArg, 0.0f);
                 actor->timer = 0;
-                actor->goal.x = btlCameraShot->x;
+                actor->goal.x = btlCameraShot.x;
                 actor->sub++;
                 actor->goal.y = 0;
-                do {
-            }
-            while (0);
-                do {
-                actor->goal.z = btlCameraShot->z;
-            }
-            while (0);
+                actor->goal.z = btlCameraShot.z;
             case 1:
                 BtlUnitMoveToward(actor, &actor->goal.x, 2, (actor->speedStat * 9.6f) * ((btlActingUnit == 0xC) ? (actor->scale) : (0.01f)), 10.0f);
                 if (actor->timer == 0x1E) {

@@ -1,4 +1,4 @@
-/* Parked: score 335. Differs in the order of the motion reset stores and how its zero is stored. */
+/* Parked: score 30. Item use: at the third motion setup the motion and its flags swap registers. */
 #include "common.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
@@ -67,11 +67,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
     if (start < 0.0f) {
         start = 0.0f;
     }
-    actor->motion = motion;
     actor->unk34 = flags;
     actor->last = start;
-    actor->frame = start;
     actor->unk30 = flags;
+    actor->frame = start;
+    actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
 }
 
@@ -93,10 +93,20 @@ void func_00152E28(Actor *actor) {
         case 0:
             actor->flags |= 4;
             if (actor->motion == data->unk54) {
-                SetMotion(actor, data->motion, data->unk88, 0.0f);
+                {
+                    Motion *m = data->motion;
+                    s32 flags = data->unk88;
+
+                    SetMotion(actor, m, flags, 0.0f);
+                }
                 func_0010C908(actor, func_0010C130(actor, 0x401, 0) - 0.5f);
             } else {
-                SetMotion(actor, data->motion, data->unk88, 0.0f);
+                {
+                    Motion *m = data->motion;
+                    s32 flags = data->unk88;
+
+                    SetMotion(actor, m, flags, 0.0f);
+                }
                 actor->unk34 = 0;
                 actor->last = actor->end;
             }
@@ -113,12 +123,16 @@ void func_00152E28(Actor *actor) {
     case 2:
         switch (actor->sub) {
         case 0:
-            actor->flags |= 4;
-            actor->unk34 = 0;
-            SetMotion(actor, data->motion, data->unk88, 0.0f);
+            {
+                Motion *m = data->motion;
+                s32 flags = data->unk88;
+
+                actor->flags |= 4;
+                SetMotion(actor, m, flags, 0.0f);
+            }
             func_0010C908(actor, func_0010C130(actor, 0x401, 0));
-            actor->unk30 = 0;
             actor->last = actor->end = (f32)actor->motion->frames - 1.0f;
+            actor->unk30 = actor->unk34 = 0;
             actor->sub++;
         case 1:
             if (actor->frame == actor->last) {

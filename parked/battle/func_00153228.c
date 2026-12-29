@@ -1,4 +1,4 @@
-/* Parked: score 140. A skill that swaps the weapon model; three stores and a load are in another order. */
+/* Parked: score 120. A skill that swaps the weapon model; a load and a store after the motion reset are in another order. */
 #include "common.h"
 #include "slots.h"
 
@@ -126,10 +126,10 @@ void func_00153228(Actor *actor) {
         case 1:
             switch (actor->step) {
             case 0:
-                work = func_0010F410(0x10);
-                actor->work = work;
-                actor->unk4C = 0;
+                actor->work = func_0010F410(0x10);
+                work = actor->work;
                 work->busy = 1;
+                actor->unk4C = 0;
                 actor->step++;
             case 1:
                 func_00153748(actor);

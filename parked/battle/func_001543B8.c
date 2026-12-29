@@ -1,4 +1,4 @@
-/* Parked: score 1820, 4 bytes short. An enemy attack state machine (approach, strike, return); motion store order. */
+/* Parked: score 595, 4 bytes short. An enemy attack state machine (approach, strike, return); motion store order. */
 #include "common.h"
 #include "slots.h"
 
@@ -48,7 +48,7 @@ typedef struct {
     s32 step;
     s32 target;
     u8 unk5C[4];
-    s32 flags;
+    u32 flags;
     s32 options;
     u8 unk68[4];
     s32 timer;
@@ -117,17 +117,16 @@ extern void SePlay(s32, Vec3 *);
 #define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283185307179586))
 
 static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
-    u32 frames;
+    u32 frames = motion->frames;
 
     if (start < 0.0f) {
         start = 0.0f;
     }
-    frames = motion->frames;
-    actor->motion = motion;
     actor->unk34 = flags;
     actor->last = start;
-    actor->frame = start;
     actor->unk30 = flags;
+    actor->frame = start;
+    actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
 }
 
@@ -151,7 +150,12 @@ void func_001543B8(Actor *actor) {
                 case 0:
                     actor->rate = 1.0f / 60.0f;
                     if (actor->motion != data->idle && actor->motion != data->ready) {
-                        SetMotion(actor, data->idle, data->idleFlags, 0.0f);
+                        {
+                            Motion *m = data->idle;
+                            s32 flags = data->idleFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                         actor->unk34 = 0;
                         actor->last = actor->end;
                     }
@@ -164,7 +168,12 @@ void func_001543B8(Actor *actor) {
                     }
                     func_0010C1B0(actor);
                     if (actor->frame == actor->last && actor->motion == data->idle) {
-                        SetMotion(actor, data->ready, data->readyFlags, 0.0f);
+                        {
+                            Motion *m = data->ready;
+                            s32 flags = data->readyFlags;
+
+                            SetMotion(actor, m, flags, 0.0f);
+                        }
                     }
                     if (actor->wait <= 0.0f) {
                         if (actor->target < 4 && !(actor->status & 8)) {
@@ -194,14 +203,19 @@ void func_001543B8(Actor *actor) {
                             actor->time = 0;
                         }
                     }
-                    SetMotion(actor, data->charge, data->chargeFlags, 0.0f);
+                    {
+                        Motion *m = data->charge;
+                        s32 flags = data->chargeFlags;
+
+                        SetMotion(actor, m, flags, 0.0f);
+                    }
                     actor->step++;
                 case 1:
                     if (actor->time < 0x10) {
                         if (actor->time >= 0xE) {
                             actor->angle = ANGLE(target->position.x - actor->position.x, target->position.z - actor->position.z);
                             step = Distance(target, actor) - (actor->radius + target->radius + D_00161B00[data->kind - 1].reach);
-                            (*(void (**)(void))njPushMatrixExSlot)();
+                            njPushMatrixEx();
                             step *= 0.1f;
                             for (i = 9; i >= 0; i--) {
                                 BtlUnitMoveClamped(actor, njSin(actor->angle) * step, njCos(actor->angle) * step);
@@ -220,8 +234,13 @@ void func_001543B8(Actor *actor) {
                     }
                     break;
                 case 2:
-                    actor->flags |= 1;
-                    SetMotion(actor, data->strike, data->strikeFlags, 0.0f);
+                    {
+                        Motion *arg1 = data->strike;
+                        s32 arg2 = data->strikeFlags;
+
+                        actor->flags |= 1;
+                        SetMotion(actor, arg1, arg2, 0.0f);
+                    }
                     actor->unk34 = 0;
                     actor->last = actor->end;
                     actor->speed = actor->agility * 9.6f * (btlActingUnit == 0xC ? actor->scale : 0.01f);

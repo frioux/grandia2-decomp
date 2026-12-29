@@ -1,4 +1,4 @@
-/* Parked: score 2360. Casting step; the block that resets the motion stores in another order and two registers swap. */
+/* Parked: score 2355. Casting step; the block that resets the motion stores in another order and two registers swap. */
 #include "common.h"
 
 typedef struct  {
@@ -120,8 +120,8 @@ void func_00159168(Actor *actor) {
             switch (actor->step) {
             case 0:
                 actor->unk30 = work->unk8;
-                actor->motion = work->motion;
                 actor->frame = 0.0f;
+                actor->motion = work->motion;
                 actor->unk2C = work->unk4;
                 actor->unk34 = work->unk8;
                 actor->last = 0.0f;

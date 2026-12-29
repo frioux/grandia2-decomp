@@ -1,4 +1,4 @@
-/* Parked: score 2840. Enemy knock-down step; the motion reset and the two exit paths are laid out differently. */
+/* Parked: score 2775. Enemy knock-down step; the motion reset and the two exit paths are laid out differently. */
 #include "common.h"
 
 typedef struct  {
@@ -84,8 +84,7 @@ void func_001579B0(Actor *actor) {
                 actor->motion = data->motion;
                 actor->unk34 = (actor->unk30 = temp_new);
                 actor->unk2C = data->unk4C;
-                actor->frame = 0.0f;
-                actor->last = 0.0f;
+                actor->frame = actor->last = 0.0f;
                 actor->end = ((f32) actor->motion->frames) - 1.0f;
                 actor->unk34 = 0;
                 actor->last = actor->end;

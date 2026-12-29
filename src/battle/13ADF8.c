@@ -1,4 +1,3 @@
-/* Parked: score 245. The command menu's update (camera, spin, zoom); one branch pair is laid out differently. */
 #include "common.h"
 #include "slots.h"
 
@@ -146,16 +145,14 @@ void func_0013ADF8(void) {
         if (btlTargetMenu == 0) {
             return;
         }
-        do {
-            if (btlPads.pressed & 0x400) {
-                if (btlTargetMenu->camera <= 0x1FFFF) {
-                    CameraStart(6, 0x40, 0, 0);
-                    btlTargetMenu->camera += 0x20000;
-                }
-            } else if (btlPads.released & 0x400) {
-                btlTargetMenu->camera &= 0xFFF;
+        if (btlPads.pressed & 0x400) {
+            if (btlTargetMenu->camera <= 0x1FFFF) {
+                CameraStart(6, 0x40, 0, 0);
+                btlTargetMenu->camera += 0x20000;
             }
-        } while (0);
+        } else if (btlPads.released & 0x400) {
+            btlTargetMenu->camera &= 0xFFF;
+        }
         if (btlTargetMenu->camera <= 0xFFFF) {
             switch (btlTargetMenu->camera) {
                 case 2:
@@ -188,9 +185,11 @@ void func_0013ADF8(void) {
             }
             if (btlTargetMenu->spin != 0) {
                 if ((u32)(btlTargetMenu->spin + 0x200) < 0x401) {
-                    do {
-                    } while (0);
-                    btlTargetMenu->angle = (btlTargetMenu->kind < 2 ? btlTargetMenu->index : (btlTargetMenu->kind - 2) & 3) << 14;
+                    if (btlTargetMenu->kind < 2) {
+                        btlTargetMenu->angle = btlTargetMenu->index << 14;
+                    } else {
+                        btlTargetMenu->angle = ((btlTargetMenu->index - 2) & 3) << 14;
+                    }
                     btlTargetMenu->spin = 0;
                     if (btlTargetMenu->rotate == 0) {
                         btlTargetMenu->scroll = -1.0f;

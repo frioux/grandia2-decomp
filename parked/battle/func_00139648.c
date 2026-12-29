@@ -1,4 +1,4 @@
-/* Parked: score 3655. Chooses a command's target; one register more is saved by the disc. */
+/* Parked: score 3615. Chooses a command's target; one register more is saved by the disc. */
 #include "common.h"
 
 typedef struct  {
@@ -35,6 +35,7 @@ extern f32 (*njSqrtSlot)(f32);
 void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
     Actor *new_var;
     s32 i;
+    s32 i_n2;
     s32 j;
     s32 temp_new;
     switch (kind) {
@@ -106,9 +107,9 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
     }
     {
         s32 *a = btlTargetMenu->list;
-        for (i = 0; i < (btlTargetMenu->count - 1); i++, a++) {
+        for (i_n2 = 0; i_n2 < (btlTargetMenu->count - 1); i_n2++, a++) {
             s32 *b = a + 1;
-            for (j = i + 1; j < btlTargetMenu->count; j++, b++) {
+            for (j = i_n2 + 1; j < btlTargetMenu->count; j++, b++) {
                 s32 x = *a;
                 s32 y = *b;
                 if (btlUnits[y].position.x < btlUnits[x].position.x) {
@@ -150,9 +151,8 @@ void func_00139648(s32 kind, s32 mode, s32 unused, s32 first, s32 last) {
             f32 best = 99999.9f;
             list = btlTargetMenu->list;
             for (i = 0; i < btlTargetMenu->count; i++, list++) {
-                f32 x = new_var[*list].position.x - btlTargetMenu->actor->position.x;
                 f32 z = btlUnits[*list].position.z - btlTargetMenu->actor->position.z;
-                f32 distance = njSqrtSlot((x * x) + (z * z));
+                f32 distance = njSqrtSlot(((new_var[*list].position.x - btlTargetMenu->actor->position.x) * (new_var[*list].position.x - btlTargetMenu->actor->position.x)) + (z * z));
                 if (distance < best) {
                     best = distance;
                     btlTargetMenu->cursor = i;

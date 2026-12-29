@@ -1,5 +1,6 @@
+/* Parked: score 485. Casting a skill: the two motion resets load their arguments in another order. */
+#include "common.h"
 #include "slots.h"
-/* Parked: score 490. Casting a skill: the two motion resets load their arguments in another order. */
 
 typedef struct  {
     f32 x;
@@ -107,7 +108,11 @@ void func_00158D30(Actor *actor) {
                 if (func_00158A78(actor) == 0) {
                 break;
             }
-                SetMotion(actor, data->start, data->startArg, data->startSound, 0.0f);
+                {
+                    s32 arg3 = data->startSound;
+
+                    SetMotion(actor, data->start, data->startArg, arg3, 0.0f);
+                }
                 actor->step++;
             case 1:
                 if (func_0012A490(actor) != 0) {

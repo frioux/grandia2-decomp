@@ -1,4 +1,4 @@
-/* Parked: score 670. A boss attack's state machine; registers of the loop counters and a few stores differ. */
+/* Parked: score 520. A boss attack's state machine; registers of the loop counters and a few stores differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -125,11 +125,11 @@ static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start)
         start = 0.0f;
     }
     frames = motion->frames;
-    actor->motion = motion;
     actor->unk34 = flags;
     actor->last = start;
     actor->frame = start;
     actor->unk30 = flags;
+    actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
 }
 
@@ -138,6 +138,7 @@ void func_00151608(Actor *actor) {
     Unit *unit;
     Effect *effect;
     s32 i;
+    s32 i_n1;
     s32 j;
     f32 x;
     u8 status[16];
@@ -173,9 +174,9 @@ void func_00151608(Actor *actor) {
                         actor->step++;
                         actor->time = 0;
                         actor->unk98 = actor->unk9C = actor->unkA0 = 0.0f;
-                        for (i = actor->index; i < 4; i++) {
-                            if (btlUnits[i].unk48 == 2 && btlUnits[i].state == 0) {
-                                btlActingUnit = i;
+                        for (i_n1 = actor->index; i_n1 < 4; i_n1++) {
+                            if (btlUnits[i_n1].unk48 == 2 && btlUnits[i_n1].state == 0) {
+                                btlActingUnit = i_n1;
                             }
                         }
                     }
@@ -251,7 +252,12 @@ void func_00151608(Actor *actor) {
             break;
         case 2:
             if (actor->step == 0) {
-                SetMotion(actor, data->motion, data->motionFlags, 0.0f);
+                {
+                    Motion *m = data->motion;
+                    s32 flags = data->motionFlags;
+
+                    SetMotion(actor, m, flags, 0.0f);
+                }
                 actor->unk34 = 0;
                 actor->last = actor->end;
                 func_0010C908(actor, func_0010C130(actor, 2, 0));
@@ -300,7 +306,7 @@ void func_00151608(Actor *actor) {
                         }
                         if (actor->time >= 0xBF) {
                             sdStop(0x7E);
-                            sdStop(0x7D);
+                            (*(s32 (**)(s32))sdStopSlot)(0x7D);
                             if (btlStartMode == 1) {
                                 D_00161804->unk1E0 = 1;
                             }

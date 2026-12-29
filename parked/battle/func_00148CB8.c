@@ -1,4 +1,4 @@
-/* Parked, score 20748 (5104 bytes, disc 5256). The result screen drawing as real C. Float and saved register
+/* Parked, score 17815 (5104 bytes, disc 5256). The result screen drawing as real C. Float and saved register
  * allocation and the order of the rectangle stores differ. */
 #include "common.h"
 #include "slots.h"
@@ -10,16 +10,16 @@ typedef struct {
 typedef struct {
     f32 sx;
     f32 sy;
-    s32 unk8;
     s32 unkC;
+    s32 unk8;
     u8 pad[0x10];
 } Scale;
 
 typedef struct {
     f32 u0;
     f32 v0;
-    f32 u1;
     f32 v1;
+    f32 u1;
 } Uv;
 
 typedef struct {
@@ -58,7 +58,7 @@ typedef struct {
 } Window;
 
 typedef struct {
-    s32 count;
+    f32 count;
     s32 item;
 } Entry;
 
@@ -121,11 +121,11 @@ extern Item *gItems;
 extern void func_0013D898(Box *);
 extern void func_0010BD78(s32, s32, Rect *, Uv *, f32);
 extern s32 func_0010BAF0(s32, s32 *);
-extern void func_00118B08(Scale *, Glyph *, f32, f32, f32);
+extern s32 func_00118B08(Scale *, Glyph *, f32, f32, f32);
 
-#define Texture (*(void (**)(void *))njSetTextureSlot)
 #define Alpha (*(void (**)(u32))njSetQuadTextureColorSlot)
 #define DrawRect (*(void (**)(Rect *, f32))njDrawQuadTextureSlot)
+#define Flush (*(s32 (**)(void))njQuadTextureEndSlot)
 #define SCALE 0.641025603f
 
 void func_00148CB8(void) {
@@ -137,6 +137,7 @@ void func_00148CB8(void) {
     Scale scale;
     s32 digits[8];
     s32 i;
+    s32 i_n1;
     s32 j;
     s32 count;
     s32 value;
@@ -153,7 +154,7 @@ void func_00148CB8(void) {
     func_0013D898(&w->spoils);
     func_0013D898(&w->members);
     njQuadTextureStart(1);
-    Texture(w->texture);
+    njSetTexture(w->texture);
     rect.uv.u1 = 0.84375f;
     rect.uv.v1 = 0.75f;
     rect.uv.u0 = 0.0f;
@@ -186,8 +187,8 @@ void func_00148CB8(void) {
     rect.y1 = y + 24.0f;
     DrawRect(&rect, SCALE);
 
-    rect.y0 = w->spoils.y + 48.0f;
     x = w->spoils.x;
+    rect.y0 = w->spoils.y + 48.0f;
     rect.y1 = rect.y0 + 24.0f;
     if (btlReward.list[0].count != 0) {
         for (i = 0; i < 4 && btlReward.list[i * 2].count != 0;) {
@@ -224,8 +225,8 @@ void func_00148CB8(void) {
     DrawRect(&rect, SCALE);
     njSetQuadTexture(9, 0xFFFFFFFF);
     rect.x0 = 56.0f;
-    rect.x1 = 272.0f;
     rect.y0 = w->rowY;
+    rect.x1 = 272.0f;
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
     njSetQuadTexture(10, 0xFFFFFFFF);
@@ -241,7 +242,7 @@ void func_00148CB8(void) {
     rect.y1 = rect.y0 + 24.0f;
     DrawRect(&rect, SCALE);
 
-    Texture(D_00161AC0);
+    njSetTexture(D_00161AC0);
     njSetQuadTexture(4, 0xFFFFFFFF);
     x = w->party.x;
     y = w->party.y;
@@ -258,33 +259,33 @@ void func_00148CB8(void) {
     small.y0 = y + 80.0f;
     func_0010BD78(w->value24, -7, &small, D_0016AC18, SCALE);
 
-    small.y0 = w->spoils.y + 48.0f;
     x = w->spoils.x;
+    small.y0 = w->spoils.y + 48.0f;
     if (btlReward.list[0].count != 0) {
-        for (i = 0; i < 4 && btlReward.list[i * 2].count != 0;) {
-            if (btlReward.list[i * 2].count >= 2) {
+        for (i_n1 = 0; i_n1 < 4 && btlReward.list[i_n1 * 2].count != 0;) {
+            if (btlReward.list[i_n1 * 2].count >= 2) {
                 small.uv = D_0016AC18[25];
                 small.x0 = x + 32.0f + 196.0f;
                 small.x1 = small.x0 + D_0016AC18[24].u0;
                 small.y1 = small.y0 + D_0016AC18[24].v0;
                 DrawRect(&small, SCALE);
                 small.x0 += D_0016AC18[24].u1;
-                func_0010BD78(btlReward.list[i * 2].count, 2, &small, D_0016AC18, SCALE);
+                func_0010BD78(btlReward.list[i_n1 * 2].count, 2, &small, D_0016AC18, SCALE);
             }
-            if (btlReward.list[i * 2 + 1].count == 0) {
+            if (btlReward.list[i_n1 * 2 + 1].count == 0) {
                 break;
             }
-            if (btlReward.list[i * 2 + 1].count >= 2) {
+            if (btlReward.list[i_n1 * 2 + 1].count >= 2) {
                 small.uv = D_0016AC18[25];
                 small.x0 = x + 32.0f + 196.0f + 272.0f;
                 small.x1 = small.x0 + D_0016AC18[24].u0;
                 small.y1 = small.y0 + D_0016AC18[24].v0;
                 DrawRect(&small, SCALE);
                 small.x0 += 12.0f;
-                func_0010BD78(btlReward.list[i * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
+                func_0010BD78(btlReward.list[i_n1 * 2 + 1].count, 2, &small, D_0016AC18, SCALE);
                 small.y0 += 32.0f;
             }
-            i++;
+            i_n1++;
         }
     }
 
@@ -308,10 +309,10 @@ void func_00148CB8(void) {
     small.y0 = w->rowY;
     func_0010BD78(btlOptions.unk4, -7, &small, D_0016AC18, SCALE);
 
-    Texture(D_00165E40);
+    njSetTexture(D_00165E40);
     scale.unk8 = 0;
-    scale.unkC = 0;
     scale.sy = 1.0f;
+    scale.unkC = 0;
     scale.sx = 1.0f;
     njSetQuadTexture(4, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AED8, w->titleX, 192.0f, SCALE);
@@ -321,22 +322,22 @@ void func_00148CB8(void) {
         unit = &btlUnits[i];
         if (unit->hp > 0) {
             step = i;
-            Texture(D_00161AD4);
+            njSetTexture(D_00161AD4);
             njSetQuadTexture(2, 0xFFFFFFFF);
             func_00118B08(&scale, &D_0016AF98[btlUnits[i].data->kind], x + 104.0f + step * 112.0f, y + 24.0f - 24.0f + 24.0f, SCALE);
             if (btlUnits[i].bonus <= 0) {
-                Texture(D_00161AD0);
+                njSetTexture(D_00161AD0);
                 njSetQuadTexture(i, 0xFF808080);
             } else {
                 if (w->levels[i] > 0) {
-                    Texture(D_00165E40);
+                    njSetTexture(D_00165E40);
                 } else {
-                    Texture(D_00161AD0);
+                    njSetTexture(D_00161AD0);
                 }
                 njSetQuadTexture(i, 0xFFFFFFFF);
             }
             func_00118B08(&scale, D_0016AF98, x + 104.0f + step * 112.0f, y + 24.0f, SCALE);
-            Texture(D_00165E40);
+            njSetTexture(D_00165E40);
             njSetQuadTexture(4, 0xFFFFFFFF);
             func_00118B08(&scale, D_0016AEF8, x + 104.0f + 4.0f + step * 112.0f, y + 24.0f + 80.0f, 0.64935064f);
             value = w->levels[i];
@@ -357,7 +358,7 @@ void func_00148CB8(void) {
                     func_00118B08(&scale, D_0016AF18, x + 104.0f + 48.0f + step * 112.0f, y + 152.0f + 24.0f, 0.66666663f);
                 }
             }
-            Texture(D_00161AC0);
+            njSetTexture(D_00161AC0);
             njSetQuadTexture(0, 0xFFF0D020);
             count = func_0010BAF0(btlUnits[i].unk128, digits);
             level = w->levels[i];
@@ -366,7 +367,8 @@ void func_00148CB8(void) {
             } else if (level > 16) {
                 scale.sy = scale.sx = njSin((level - 16) << 9) + 1.0f;
             } else {
-                scale.sy = scale.sx = 1.0f;
+                scale.sy = 1.0f;
+                scale.sx = 1.0f;
             }
             {
                 f32 at = x + 104.0f + step * 112.0f + 92.0f - (f32)(8 - count) * 14.0f * scale.sx;
@@ -381,13 +383,13 @@ void func_00148CB8(void) {
         }
     }
 
-    Texture(D_00165E40);
+    njSetTexture(D_00165E40);
     x = w->party.x;
     y = w->party.y;
     njSetQuadTexture(4, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AE78, x + 136.0f + 212.0f + 4.0f, y + 0.0f, SCALE);
     func_00118B08(&scale, &D_0016AE78[1], w->nameX, 52.0f, SCALE);
-    Texture(D_00161AC0);
+    njSetTexture(D_00161AC0);
     njSetQuadTexture(1, 0xFFFFFFFF);
     for (i = 0; i < D_00165DC8; i++) {
         if (i < 6) {
@@ -396,7 +398,7 @@ void func_00148CB8(void) {
             func_00118B08(&scale, &D_0016AF18[D_00165DA8[i]], x + 136.0f + 212.0f + 4.0f + 36.0f + (i - 6) * 24.0f, y + 80.0f - 24.0f, SCALE);
         }
     }
-    Texture(D_00161AD4);
+    njSetTexture(D_00161AD4);
     njSetQuadTexture(3, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AE18, x + 112.0f + 236.0f + 4.0f, y + 32.0f, SCALE);
     func_00118B08(&scale, &D_0016AE18[1], x + 112.0f + 236.0f + 4.0f, y + 32.0f + 24.0f, SCALE);
@@ -417,8 +419,8 @@ void func_00148CB8(void) {
             i++;
         }
     }
-    Texture(D_00165E40);
+    njSetTexture(D_00165E40);
     njSetQuadTexture(4, 0xFFFFFFFF);
     func_00118B08(&scale, D_0016AEB8, w->totalX, 192.0f, SCALE);
-    njQuadTextureEnd();
+    Flush();
 }
