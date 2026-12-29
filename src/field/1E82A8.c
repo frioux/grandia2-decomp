@@ -3,23 +3,6 @@
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-typedef struct OccMove {
-    s16 target;
-    s16 ease;
-    s16 id;
-    s16 part;
-    s16 last;
-    s16 time;
-    f32 to[3];
-    s16 interval;
-    u8 pad1A[2];
-    f32 accel;
-    s16 sound;
-    u8 pad22[2];
-    f32 from[3];
-    f32 delta[3];
-    s16 count;
-} OccMove;
 
 typedef struct MovePos {
     u8 pad0[8];

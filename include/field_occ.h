@@ -429,9 +429,28 @@ typedef struct OccQuake {
     s32 time;
 } OccQuake;
 
+typedef struct OccMove {
+    s16 target;             /* 0 models, 1 event areas, 3 lights, ... */
+    s16 ease;
+    s16 id;
+    s16 part;
+    s16 last;
+    s16 time;
+    f32 to[3];
+    s16 interval;
+    u8 pad1A[2];
+    f32 accel;
+    s16 sound;
+    u8 pad22[2];
+    f32 from[3];
+    f32 delta[3];
+    s16 count;
+} OccMove;
+
 typedef union OccParams {
     u8 raw[0x58];
     OccMapJump mapJump;
+    OccMove move;
     OccTween tween;
     OccSwitch sw;
     OccMotion motion;

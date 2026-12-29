@@ -1,20 +1,23 @@
 #include "common.h"
 
-extern s32 D_002390EC;
+typedef struct {
+    u8 pad[0xFF10];
+    s16 unk0[8];
+    s16 unk10[8];
+} MapPathData;
+
+extern MapPathData *D_002390EC;
+
+
 extern s32 *D_00238F68;
 
 void MapPathClearSlots(void) {
-    s32 var_v0;
-    void *var_v1;
+    s32 i;
 
-    var_v0 = 7;
-    var_v1 = D_002390EC + 0xFF20;
-    do {
-        *(s16 *)((u8 *)(var_v1) + -0x10) = 0;
-        var_v0 -= 1;
-        *(s16 *)((u8 *)(var_v1) + 0) = 0;
-        var_v1 += 2;
-    } while (var_v0 >= 0);
+    for (i = 0; i < 8; i++) {
+        D_002390EC->unk0[i] = 0;
+        D_002390EC->unk10[i] = 0;
+    }
 }
 
 void OccClearCount(void) {

@@ -1,22 +1,6 @@
 #include "common.h"
 #include "field_occ.h"
 
-typedef struct OccMove {
-    s16 target;
-    s16 ease;
-    s16 id;
-    s16 part;
-    s16 unk8;
-    s16 time;
-    f32 to[3];
-    s16 frames;
-    u8 pad1A[6];
-    s16 sound;
-    u8 pad22[2];
-    f32 from[3];
-    f32 delta[3];
-    s16 count;
-} OccMove;
 
 typedef struct MovePos {
     u8 pad0[8];
@@ -68,7 +52,7 @@ void OccMoveForwardStart(OccEntry *o) {
         s->delta[0] = s->to[0];
         s->delta[1] = s->to[1];
         s->delta[2] = s->to[2];
-        s->count = s->frames;
+        s->count = s->interval;
         break;
     case 1:
     case 2:
