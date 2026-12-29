@@ -77,7 +77,7 @@ extern u32 D_0023A910;
 extern s32 gFieldWorkBuffer;
 extern s32 D_00248F68;
 extern S248F60 D_00248F60;
-extern s32 FieldReadStart(s32, s32, void *);
+extern u8 FieldReadStart(s32, s32, void *);
 extern s32 FieldReadState(s32);
 extern s32 FieldReadSectors(s32);
 extern u8 *FieldReadData(s32);

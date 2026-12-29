@@ -15,7 +15,7 @@ extern s32 gFldModelPool;
 extern s32 D_0023A1A8;
 extern void *FieldHeapAlloc(s32 size);
 extern void FieldHeapFree(void *block);
-extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
+extern u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 extern s32 FieldReadState(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadSectors(s32 read);

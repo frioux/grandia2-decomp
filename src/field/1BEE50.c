@@ -17,7 +17,7 @@ typedef struct {
 
 extern void *FieldHeapAlloc(s32 size);
 extern s32 FieldHeapFree(void *block);
-extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
+extern u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
 extern s32 FieldReadState(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern void *FieldReadData(s32 read);
