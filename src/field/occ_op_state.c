@@ -10,7 +10,6 @@ typedef struct {
 extern u8 *gSaveTimeOfDayPtr;
 extern s32 gFieldInputLock;
 s32 EvtFlagSetByType(s16, s16, s32);
-FieldActor *PartyGetMemberById(s32);
 void PartyTrailRefill(void);
 void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);

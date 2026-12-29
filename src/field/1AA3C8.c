@@ -42,7 +42,7 @@ void MenuCardListInput(void) {
     s32 unused[4];
     s32 page = gMenuState.card.port;
     s32 count = gDebugEnabled ? 0x17 : 0xA;
-    CardEntry *entry = gMenuSaveList;
+    CardSummary *entry = gMenuSaveList;
     s32 answer = gMenuState.card.answer;
     s32 row = gMenuState.card.row;
     s32 oldPage = page;
@@ -54,7 +54,7 @@ void MenuCardListInput(void) {
         case 1:
             break;
         case 2:
-            (*(void (**)(void *, s32, s32))memsetSlot)(gMenuSaveList, 0, count * sizeof(CardEntry));
+            (*(void (**)(void *, s32, s32))memsetSlot)(gMenuSaveList, 0, count * sizeof(CardSummary));
             for (i = 0; i < count; i++) {
                 SaveSlotRead(page, i);
                 if ((entry->state == 0xFFFFFF01) || (entry->state == 0xFFFFFF03)) {

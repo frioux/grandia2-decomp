@@ -27,7 +27,6 @@ typedef struct {
 
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
-extern Motion *ChrModelGetMotion(Animated *, s16);
 extern MapPathWork *mapPathWork;
 extern f32 *mapSplineSecondDeriv[3];
 extern f32 *mapSplineTriUpper;
@@ -39,7 +38,6 @@ s32 EvtFlagGetByType(s32, s32);
 s32 OccCondCheck(OccCond *);
 extern s16 gOccKindPassTable[];
 void FieldMapRequest(s32, s32);
-FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 FieldActorModel *FldObjGet(s32);
 
 void OccCallBackward(OccEntry *o);
@@ -993,7 +991,7 @@ s32 OccMapJumpRequest(s32 id, s32 mapNo, s32 entrance) {
 void OccMoveBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     FieldActorModel *e;
-    FieldModelPart *part;
+    FieldNode *part;
     FieldActorModel *e2;
     s32 i;
 
@@ -1004,7 +1002,7 @@ void OccMoveBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != NULL) {
-                        part->flags &= ~MODEL_UNIT_POS;
+                        part->state &= ~FIELD_NODE_NO_TRANSLATE;
                     }
                 }
             }
@@ -1012,7 +1010,7 @@ void OccMoveBegin(OccEntry *obj) {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
                 if (e2 != NULL) {
-                    e2->flags &= ~MODEL_UNIT_POS;
+                    e2->flags &= ~FIELD_NODE_NO_TRANSLATE;
                 }
             }
         }
@@ -1039,7 +1037,7 @@ void OccMoveEnd(OccEntry *o) {
 void OccRotateBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     FieldActorModel *e;
-    FieldModelPart *part;
+    FieldNode *part;
     FieldActorModel *e2;
     s32 i;
 
@@ -1050,7 +1048,7 @@ void OccRotateBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != NULL) {
-                        part->flags &= ~MODEL_UNIT_ANG;
+                        part->state &= ~FIELD_NODE_NO_ROTATE;
                     }
                 }
             }
@@ -1058,7 +1056,7 @@ void OccRotateBegin(OccEntry *obj) {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
                 if (e2 != NULL) {
-                    e2->flags &= ~MODEL_UNIT_ANG;
+                    e2->flags &= ~FIELD_NODE_NO_ROTATE;
                 }
             }
         }
@@ -1069,7 +1067,7 @@ void OccRotateBegin(OccEntry *obj) {
 void OccScaleBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     FieldActorModel *e;
-    FieldModelPart *part;
+    FieldNode *part;
     FieldActorModel *e2;
     s32 i;
 
@@ -1080,7 +1078,7 @@ void OccScaleBegin(OccEntry *obj) {
                 for (i = s->part; i <= s->last; i++) {
                     part = ChrModelFindPart(e, i);
                     if (part != NULL) {
-                        part->flags &= ~MODEL_UNIT_SCL;
+                        part->state &= ~FIELD_NODE_NO_SCALE;
                     }
                 }
             }
@@ -1088,7 +1086,7 @@ void OccScaleBegin(OccEntry *obj) {
             for (i = 0; i < s->last + 1; i++) {
                 e2 = FldObjGet(s->id + i);
                 if (e2 != NULL) {
-                    e2->flags &= ~MODEL_UNIT_SCL;
+                    e2->flags &= ~FIELD_NODE_NO_SCALE;
                 }
             }
         }
@@ -1111,9 +1109,9 @@ void OccPathEnd(OccEntry *o) {
 /* lets the pair of parts have the value the occasion changes */
 void OccPartPairBegin(OccEntry *obj) {
     OccPartPair *s = &obj->params.partPair;
-    FieldModelPart *list[2];
+    FieldNode *list[2];
     FieldActorModel *e;
-    FieldModelPart *e2;
+    FieldNode *e2;
     s32 i;
 
     e = FldObjGet(s->id);
@@ -1124,13 +1122,13 @@ void OccPartPairBegin(OccEntry *obj) {
                 if (e2 != NULL) {
                     switch (s->mode) {
                     case OCC_PAIR_ANGLE:
-                        e2->flags &= ~MODEL_UNIT_ANG;
+                        e2->state &= ~FIELD_NODE_NO_ROTATE;
                         break;
                     case OCC_PAIR_POSITION:
-                        e2->flags &= ~MODEL_UNIT_POS;
+                        e2->state &= ~FIELD_NODE_NO_TRANSLATE;
                         break;
                     case OCC_PAIR_SCALE:
-                        e2->flags &= ~MODEL_UNIT_SCL;
+                        e2->state &= ~FIELD_NODE_NO_SCALE;
                         break;
                     }
                 }
@@ -1145,8 +1143,8 @@ void OccShakeBegin(OccEntry *o) {
     FieldActorModel *model = FldObjGet(p->id);
 
     if (model != NULL && p->part != 0) {
-        FieldModelPart *part = ChrModelFindPart(model, p->part);
+        FieldNode *part = ChrModelFindPart(model, p->part);
 
-        part->flags &= ~MODEL_UNIT_ANG;
+        part->state &= ~FIELD_NODE_NO_ROTATE;
     }
 }

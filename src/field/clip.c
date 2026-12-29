@@ -6,278 +6,55 @@
 #include "common.h"
 #include "field_parts.h"
 #include "field_msg.h"
+#include "field_model.h"
 #include "slots.h"
 
-typedef struct ClipNode {
-    s16 type;
-    u8 pad2[6];
-    struct ClipNode *link;
-    u8 padC[0x24];
-    struct ClipNode *child;
-    struct ClipNode *next;
-    u8 pad38[2];
-    s16 flags;
-} ClipNode;
+#define fabsf __builtin_fabsf
 
-typedef struct  {
-    u8 pad0[0x2C];
-    ClipNode *root;
-} ClipModel;
+#define NODE_LINK (FIELD_NODE_BOUNDS | 1) /* in FieldNode.flags */
+
+/* the chunk types of vertex lists the strips are read with, for ChunkStripGetEntry */
+#define CHUNK_VERTEX_6 0x29 /* six words a vertex */
+#define CHUNK_VERTEX_7 0x2A
+
+/* what a polygon list has set by the time it comes to a strip */
+typedef struct {
+    s32 diffuse;
+    s32 specular; /* the exponent in its high byte */
+    s32 ambient;
+    u16 texture;
+    u16 texFlags;
+    s16 mipAdjust;
+    s16 blend;
+} StripMaterial;
 
 typedef struct {
-    s32 unk0;
-    s32 color;
-    s32 unk8;
-    u16 unkC;
-    u16 unkE;
-    s16 unk10;
-    s16 unk12;
-} S249498;
+    f32 x, y, z;
+} LinePoint;
 
-typedef struct {
-    s32 unk0;
-    s16 *code;
-} S21CAE8Script;
-
-typedef struct {
-    u8 pad0[8];
-    S21CAE8Script *script;
-} S21CAE8;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    Vec center;
-    f32 radius;
-} ModelBound;
-
-typedef struct ModelNode2 {
-    s32 unk0;
-    s32 state;
-    ModelBound *bound;
-    Vec position;
-    Vec angle;
-    Vec scale;
-    struct ModelNode2 *child;
-    struct ModelNode2 *next;
-} ModelNode2;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} S21CF70;
-
-extern ClipNode *gModelWalkStack[];
-extern S249498 D_249498;
-extern void MtxTranslateVec(Vec *);
-extern void MtxRotateVec(Vec *);
-extern void MtxScaleV(Vec *);
-extern S21CF70 gDbgAxesVerts[6];
-extern u8 gDbgAxesLines[];
-extern S21CF70 gDbgCrossVerts[6];
+extern FieldNode *gModelWalkStack[];
+extern StripMaterial D_249498;
+extern LinePoint gDbgAxesVerts[6];
+extern u8 gDbgAxesLines[]; /* an NJS_POINT3COL over the points above */
+extern LinePoint gDbgCrossVerts[6];
 extern u8 gDbgCrossLines[];
 
-s32 ClipTypeSize(s16 *type) {
-    s16 t = *type;
+#define VEC_SUFFIX Clip
+#include "field_vec_funcs.h"
 
-    if (t == 0x29) {
-        return 0x18;
-    }
-    if (t == 0x2A) {
-        return 0x1C;
-    }
-    return 0x18;
-}
-
-void VecAddDirClip(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 0;
-}
-
-void VecSubDirClip(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 0;
-}
-
-void VecScaleDirClip(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyDirClip(f32 *r, f32 *a) {
-    *r++ = *a++;
-    *r++ = a[0];
-    r[0] = a[1];
-    r[1] = 0;
-}
-
-void VecRotateQuarterDirClip(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeDirClip(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecAddPointClip(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 1.0f;
-}
-
-void VecSubPointClip(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 1.0f;
-}
-
-void VecSwapXWClip(f32 *v) {
-    f32 x = v[0];
-
-    v[0] = -v[3];
-    v[3] = (s32)x;
-}
-
-void VecScaleClip(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecMidClip(f32 *r, f32 *a, f32 *b) {
-    *r++ = (*a++ + *b++) * 0.5f;
-    r[0] = (a[0] + b[0]) * 0.5f;
-    r[1] = (a[1] + b[1]) * 0.5f;
-}
-
-void VecAddClip(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    r[0] = a[0] + b[0];
-    r[1] = a[1] + b[1];
-}
-
-void VecSubClip(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    r[0] = a[0] - b[0];
-    r[1] = a[1] - b[1];
-}
-
-void VecMulClip(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ * *b++;
-    r[0] = a[0] * b[0];
-    r[1] = a[1] * b[1];
-}
-
-void VecScale3Clip(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyClip(f32 *r, f32 *a) {
-    *r++ = *a++;
-    r[0] = a[0];
-    r[1] = a[1];
-}
-
-void VecRotateQuarterClip(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeClip(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecCrossClip(f32 *r, f32 *a, f32 *b) {
-    r += 2;
-    *r-- = a[0] * b[1] - a[1] * b[0];
-    *r-- = a[2] * b[0] - a[0] * b[2];
-    *r = a[1] * b[2] - a[2] * b[1];
-}
-
-f32 VecDotClip(f32 *a, f32 *b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-/* Snaps a direction to whichever of the four axis directions in the ground
- * plane it is nearest; y is kept. */
-void VecSnapToAxisClip(f32 *in, f32 *out) {
-    f32 x = *in++;
-    f32 y = in[0];
-    f32 z = in[1];
-    f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
-    f32 angle;
-
-    z *= scale;
-    x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
-    if (angle < 0.7853981f) {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = -1.0f;
-    } else if (angle < 2.3561946f) {
-        if (x < 0) {
-            *out++ = -1.0f;
-        } else {
-            *out++ = 1.0f;
-        }
-        out[0] = y;
-        out[1] = 0;
-    } else {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = 1.0f;
-    }
-}
-
-/* the node at `index` of the tree, counted depth first; one that only links to another counts as that */
-ClipNode *ChrModelGetPartByIndex(ClipModel *model, s32 index) {
-    ClipNode *node = model->root;
+/* the node at `index` of the tree, counted depth first; a link counts as the node it leads to */
+FieldNode *ChrModelGetPartByIndex(ChrModel *model, s32 index) {
+    FieldNode *node = model->root;
     s32 depth = 0;
     s32 i;
 
-    if (node == NULL)
+    if (node == NULL) {
         return NULL;
+    }
     for (i = 0; i < index;) {
-        if (node->type == 0x1001)
-            node = node->link;
+        if ((s16) node->flags == NODE_LINK) {
+            node = (FieldNode *) node->model;
+        }
         if (node->child != NULL) {
             gModelWalkStack[depth++] = node;
             node = node->child;
@@ -287,89 +64,94 @@ ClipNode *ChrModelGetPartByIndex(ClipModel *model, s32 index) {
                 node = node->next;
                 i++;
             } else {
-                while (node->next == NULL && depth > 0)
+                while (node->next == NULL && depth > 0) {
                     node = gModelWalkStack[--depth];
-                if (node->next == NULL)
+                }
+                if (node->next == NULL) {
                     return NULL;
+                }
                 node = node->next;
                 i++;
             }
         }
     }
-    if (node->type == 0x1001)
-        return node->link;
+    if ((s16) node->flags == NODE_LINK) {
+        return (FieldNode *) node->model;
+    }
     return node;
 }
 
-void ChrModelSetPartsHidden(ClipModel *obj, s32 on) {
-    ClipNode *node = obj->root;
+/* sets or clears the hidden bit of all the model's nodes */
+void ChrModelSetPartsHidden(ChrModel *model, s32 hidden) {
+    FieldNode *node = model->root;
     s32 depth;
-    if (node == 0) {
+
+    if (node == NULL) {
         return;
     }
-    on &= 1;
+    hidden &= 1;
     depth = 0;
-    while (1) {
-        if (node->type == 0x1001) {
-            node = node->link;
+    for (;;) {
+        if ((s16) node->flags == NODE_LINK) {
+            node = (FieldNode *) node->model;
         }
-        if (on) {
-            node->flags |= 1;
+        if (hidden) {
+            node->hidden |= 1;
         } else {
-            node->flags &= ~1;
+            node->hidden &= ~1;
         }
-        if (node->child != 0) {
+        if (node->child != NULL) {
             gModelWalkStack[depth++] = node;
             node = node->child;
-            continue;
-        }
-        while ((node->next == 0) && (depth > 0)) {
-            node = gModelWalkStack[--depth];
-        }
-        node = node->next;
-        if (node == 0) {
-            node = node->link;
-            break;
+        } else {
+            while (node->next == NULL && depth > 0) {
+                node = gModelWalkStack[--depth];
+            }
+            if (node->next == NULL) {
+                return;
+            }
+            node = node->next;
         }
     }
 }
 
-S249498 *ChunkGetStripMaterial(u8 *data, s32 want) {
-    s16 *p = (s16 *)data;
-    s32 op;
-    s32 code;
-    s32 bits;
+/* the material of a polygon list's strip number `want` */
+StripMaterial *ChunkGetStripMaterial(s16 *plist, s32 want) {
+    s16 *p = plist;
+    s32 type;
+    s32 head;
+    s32 parts;
     s32 n = 0;
 
-    for (code = *p++; code != 0xFF; code = *p++) {
-        op = code & 0xFF;
-        if (op < 8) {
-            if (op == 1) {
-                D_249498.unk12 = (code >> 8) & 0x3F;
-            } else if (op == 2) {
-                D_249498.unk10 = (code >> 8) & 0xF;
-            } else if (op == 3) {
-                D_249498.color = (D_249498.color & 0xFFFFFF) | ((code & 0x1F00) << 16);
+    for (head = *p++; head != NJD_ENDOFF; head = *p++) {
+        type = head & 0xFF;
+        if (type < NJD_TINYOFF) {
+            if (type == NJD_CB_BA) {
+                D_249498.blend = (head >> 8) & 0x3F;
+            } else if (type == NJD_CB_DA) {
+                D_249498.mipAdjust = (head >> 8) & 0xF;
+            } else if (type == NJD_CB_EXP) {
+                D_249498.specular = (D_249498.specular & 0xFFFFFF) | ((head & 0x1F00) << 16);
             }
-        } else if (op < 0x10) {
-            if (op == 8) {
-                D_249498.unkE = (code & 0xF0) | (*(u16 *)p >> 13);
-                D_249498.unkC = *(u16 *)p++ & 0x1FFF;
+        } else if (type < NJD_MATOFF) {
+            if (type == NJD_CT_TID) {
+                D_249498.texFlags = (head & 0xF0) | (*(u16 *) p >> 13);
+                D_249498.texture = *(u16 *) p++ & 0x1FFF;
             } else {
                 p++;
             }
-        } else if (op < 0x40) {
-            bits = op - 0x10;
+        } else if (type < NJD_STRIPOFF) {
+            parts = type - NJD_MATOFF;
             p++;
-            if (bits & 1) {
-                D_249498.unk0 = *((s32 *)p)++;
+            if (parts & 1) {
+                D_249498.diffuse = *((s32 *) p)++;
             }
-            if (bits & 2) {
-                D_249498.unk8 = *(s32 *)p;
+            if (parts & 2) {
+                D_249498.ambient = *(s32 *) p;
                 p += 2;
             }
-            if (bits & 4) {
-                D_249498.color = *(s32 *)p;
+            if (parts & 4) {
+                D_249498.specular = *(s32 *) p;
                 p += 2;
             }
         } else {
@@ -380,142 +162,143 @@ S249498 *ChunkGetStripMaterial(u8 *data, s32 want) {
             p = p + *p + 1;
         }
     }
-    return 0;
+    return NULL;
 }
 
-s16 *ChunkFindStrip(S21CAE8 *arg0, s32 arg1) {
+/* strip number `want` of a node's model: its first half word */
+s16 *ChunkFindStrip(FieldNode *node, s32 want) {
     s16 *p;
-    s32 count;
-    s32 op;
+    s32 n;
+    s32 type;
 
-    if (arg0->script != 0) {
-        p = arg0->script->code;
+    if (node->model != NULL) {
+        p = node->model->plist;
     } else {
-        return 0;
+        return NULL;
     }
-    count = 0;
-    while ((op = *p) != 0xFF) {
-        op &= 0xFF;
-        if (op < 8) {
+    n = 0;
+    while ((type = *p) != NJD_ENDOFF) {
+        type &= 0xFF;
+        if (type < NJD_TINYOFF) {
             p += 1;
-        } else if (op < 0x10) {
+        } else if (type < NJD_MATOFF) {
             p += 2;
-        } else if (op < 0x40) {
+        } else if (type < NJD_STRIPOFF) {
             p += 1;
             p = p + *p + 1;
         } else {
-            if (count == arg1) {
+            if (n == want) {
                 return p;
             }
-            count++;
+            n++;
             p += 1;
             p = p + *p + 1;
         }
     }
-    return 0;
+    return NULL;
 }
 
-u8 ChunkGetType(u8 *p) {
-    return *(u8 *)(p + 0x0);
+u8 ChunkGetType(u8 *chunk) {
+    return chunk[0];
 }
 
-u32 ChunkGetFlags(u16 *arg0) {
-    return (u16) *arg0 >> 8;
+u32 ChunkGetFlags(u16 *chunk) {
+    return chunk[0] >> 8;
 }
 
-s32 *ChunkStripGetEntry(u16 *arg0, s16 arg1) {
+/* where vertex `index` of a vertex chunk is */
+s32 *ChunkStripGetEntry(u16 *chunk, s16 index) {
     s32 stride = 0;
+    s32 *vertices;
 
-    if (*arg0 == 0x29) {
+    if (*chunk == CHUNK_VERTEX_6) {
         stride = 6;
     }
-    if (*arg0 == 0x2A) {
+    if (*chunk == CHUNK_VERTEX_7) {
         stride = 7;
     }
-    {
-        s32 *p = (s32 *)(arg0 + 4);
-        return p + stride * arg1;
-    }
+    vertices = (s32 *) (chunk + 4);
+    return vertices + stride * index;
 }
 
-void SphereEncloseClip(f32 *center, f32 *radius, f32 *other, f32 size) {
+/* makes a sphere hold another one as well */
+void SphereEncloseClip(f32 *centre, f32 *radius, f32 *other, f32 size) {
     f32 diff[4];
-    f32 len;
+    f32 distance;
     f32 r;
-    float new_var; /* matching quirk */
     f32 sum;
+
     r = *radius;
     if (size == 0.0f) {
         return;
     }
-    VecSubClip(diff, center, other);
-    len = sqrtf(VecDotClip(diff, diff));
-    sum = len + r;
-    if ((sum < size) || ((len + size) < r)) {
+    VecSub(diff, centre, other);
+    distance = sqrtf(VecDot(diff, diff));
+    sum = distance + r;
+    if (sum < size || distance + size < r) {
         if (sum < size) {
-            VecCopyClip(center, other);
+            VecCopy(centre, other);
             *radius = size;
         }
         return;
     }
     sum = (sum + size) * 0.5f;
     *radius = sum;
-    if (__builtin_fabsf(len) > 0.001f) {
-        new_var = (sum - size) / len;
-  do { } while (0); /* matching quirk */
-        VecScale3Clip(diff, new_var);
-        VecAddClip(center, other, diff);
+    if (fabsf(distance) > 0.001f) {
+        VecScale3(diff, (sum - size) / distance);
+        VecAdd(centre, other, diff);
     }
 }
 
-void ModelCalcBounds(ModelNode2 *node, Vec4 *center, f32 *radius) {
-    Vec4 childCenter;
-    Vec4 p;
+/* the sphere around a node, those after it and all below them */
+void ModelCalcBounds(FieldNode *node, f32 *centre, f32 *radius) {
+    FieldVec4 childCentre;
+    FieldVec4 point;
     f32 childRadius;
     f32 r;
-    s32 state;
+    s32 skip;
     f32 one = 1.0f;
 
     *radius = 0.0f;
     r = childRadius = *radius;
     njPushMatrixEx();
-    center->x = r;
-    center->y = r;
-    center->z = r;
+    centre[0] = r;
+    centre[1] = r;
+    centre[2] = r;
     *radius = r;
     do {
         njUnitMatrix(0);
-        state = node->state;
-        if (!(state & 1)) {
-            MtxTranslateVec(&node->position);
+        skip = node->state;
+        if (!(skip & FIELD_NODE_NO_TRANSLATE)) {
+            MtxTranslateVec(node->pos);
         }
-        if (!(state & 2)) {
-            MtxRotateVec(&node->angle);
+        if (!(skip & FIELD_NODE_NO_ROTATE)) {
+            MtxRotateVec(node->angle);
         }
-        if (!(state & 4)) {
-            MtxScaleV(&node->scale);
+        if (!(skip & FIELD_NODE_NO_SCALE)) {
+            MtxScaleV(node->scale);
         }
         if (node->child != NULL) {
-            ModelCalcBounds(node->child, &childCenter, &childRadius);
-            childCenter.w = one;
-            MtxTransformFull(&childCenter, &childCenter);
-            SphereEncloseClip(center, radius, &childCenter, childRadius);
+            ModelCalcBounds(node->child, &childCentre.x, &childRadius);
+            childCentre.w = one;
+            MtxTransformFull(&childCentre, &childCentre);
+            SphereEncloseClip(centre, radius, &childCentre.x, childRadius);
         }
-        if (node->bound != NULL) {
-            p.x = node->bound->center.x;
-            p.y = node->bound->center.y;
-            p.z = node->bound->center.z;
-            p.w = one;
-            r = node->bound->radius;
-            MtxTransformFull(&p, &p);
+        if (node->model != NULL) {
+            point.x = node->model->centre[0];
+            point.y = node->model->centre[1];
+            point.z = node->model->centre[2];
+            point.w = one;
+            r = node->model->radius;
+            MtxTransformFull(&point, &point);
         } else {
-            p.x = 0.0f;
-            p.y = 0.0f;
-            p.z = 0.0f;
-            p.w = one;
-            r = p.x;
+            point.x = 0.0f;
+            point.y = 0.0f;
+            point.z = 0.0f;
+            point.w = one;
+            r = point.x;
         }
-        SphereEncloseClip(center, radius, &p, r);
+        SphereEncloseClip(centre, radius, &point.x, r);
         node = node->next;
     } while (node != NULL);
     njPopMatrixEx();
@@ -531,7 +314,7 @@ void DbgDrawAxes(f32 size) {
     njDrawLine3D(gDbgAxesLines, 3, 0);
 }
 
-void DbgDrawCross(S21CF70 *pos, f32 size) {
+void DbgDrawCross(LinePoint *pos, f32 size) {
     f32 x = pos->x;
     f32 y = pos->y;
     f32 z = pos->z;

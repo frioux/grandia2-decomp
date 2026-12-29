@@ -50,7 +50,7 @@ void ChrTenantSoundFreeSecond(s32 slot) {
 void ChrTenantAiUpdateSpecial(TenantChr *c, s32 motion) {
     Vec4 d;
     Vec4 unused; /* matching quirk: the frame has room for it */
-    SaveStatus *g = gSaveData; /* flags64C counts each companion's mood */
+    SaveStatus *g = gSaveData; /* varArea64C counts each companion's mood */
     FieldActor *p;
     SndManager *v;
     SndSlot *voice;
@@ -126,7 +126,7 @@ void ChrTenantAiUpdateSpecial(TenantChr *c, s32 motion) {
                 ChrTenantOpWalkToLeaderLocal(motion, c, 0x14, 0x1E);
             }
         } else if (len <= 400.0f) {
-            mood = (s8)g->flags64C[c->no - 0xF0];
+            mood = (s8)g->varArea64C[c->no - 0xF0];
             if (mood >= 5) {
                 ChrTurnToPlayer(c);
                 c->model->ang[1] = (c->dir - 0x8000) & 0xFFFF;
@@ -152,7 +152,7 @@ void ChrTenantAiUpdateSpecial(TenantChr *c, s32 motion) {
                 ChrTenantOpFleeLeader(motion, c, 0x14, 0x1E);
             }
         } else if (len <= 800.0f) {
-            if ((s8)g->flags64C[c->no - 0xF0] > 0 || g->itemCount[12] > 0) {
+            if ((s8)g->varArea64C[c->no - 0xF0] > 0 || g->itemCount[12] > 0) {
                 if (p->status == 3) {
                     ChrTurnToPlayer(c);
                     c->model->ang[1] = (c->dir - 0x8000) & 0xFFFF;

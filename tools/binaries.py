@@ -1,6 +1,11 @@
 """The seven code files of Grandia II (USA, SLUS_201.94) and where they load."""
 
+import re
+from pathlib import Path
 from typing import NamedTuple
+
+INCLUDE = Path(__file__).resolve().parent.parent / "include"
+FUNCS_HEADER = re.compile(r'^#define (\w+_SUFFIX) (\w+)\n#include "(\w+_funcs\.h)"$', re.M)
 
 
 class Binary(NamedTuple):
@@ -28,3 +33,19 @@ BINARIES = [
 # whole, leaves it out.
 MODULES = Binary("modules", "../build/modules/modules.rom", "", 0x01000000)
 BY_NAME = {b.name: b for b in [*BINARIES, MODULES]}
+
+
+def with_shared_functions(text):
+    """C source with the functions a `*_funcs.h` header gives it (include/field_vec_funcs.h)
+    written out under the names they get, for finding out what a file defines."""
+    others = dict(re.findall(r"^#define (\w+) (\w+)$", text, re.M))  # copies named otherwise
+
+    def functions(m):
+        suffix, header = m[2], (INCLUDE / m[3]).read_text()
+        for name, macro in re.findall(r"^#define (\w+) (\w+\(.*\))$", header, re.M):
+            if "_NAME(" in macro or "_PASTE(" in macro:
+                full = suffix + name if macro.endswith(f"_SUFFIX, {name})") else name + suffix
+                full = others.get(name, others.get(full, full))
+                header = re.sub(rf"(?<!#define )\b{name}\(", f"{full}(", header)
+        return re.sub(r"^#.*\n", "", header, flags=re.M)
+    return FUNCS_HEADER.sub(functions, text)

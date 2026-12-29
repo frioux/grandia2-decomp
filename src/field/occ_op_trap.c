@@ -23,13 +23,11 @@ void FldObjMoveVelocityDirect(void *, f32 *, s32, f32);
 extern s32 gCamAnglePitch;
 extern s32 gCamAngleYaw;
 FieldActorModel *FldObjGet(s32);
-FieldModelPart *ChrModelFindPart(FieldActorModel *, s32);
 s32 EvtAreaGetResult(s32);
 s32 CamScrStart(s32);
 extern f32 occObjParamSlots[];
 void ChrModelSetPartsHidden(FieldActorModel *, s32);
 TenantChr *ChrTenantGet(s32);
-FieldActor *PartyGetMemberById(s32);
 void ChrTenantAiSetMode(TenantChr *, s32);
 void FieldBattleStart(TenantChr *);
 void ChrTenantSlotsReload(TenantChr *);
@@ -260,12 +258,12 @@ void OccCamAngleHideForward(OccEntry *o) {
             FieldActorModel *m = FldObjGet(s->id);
             if (m != 0) {
                 for (i = s->part; i <= s->last; i++) {
-                    FieldModelPart *p = ChrModelFindPart(m, i);
+                    FieldNode *p = ChrModelFindPart(m, i);
                     if (p != 0) {
                         if (show == 0) {
-                            p->flags |= MODEL_HIDDEN;
+                            p->state |= FIELD_NODE_NO_DRAW;
                         } else {
-                            p->flags &= ~MODEL_HIDDEN;
+                            p->state &= ~FIELD_NODE_NO_DRAW;
                         }
                     }
                 }
@@ -275,9 +273,9 @@ void OccCamAngleHideForward(OccEntry *o) {
                 FieldActorModel *m = FldObjGet(s->id + i);
                 if (m != 0) {
                     if (show == 0) {
-                        m->flags |= MODEL_HIDDEN;
+                        m->flags |= FIELD_NODE_NO_DRAW;
                     } else {
-                        m->flags &= ~MODEL_HIDDEN;
+                        m->flags &= ~FIELD_NODE_NO_DRAW;
                     }
                 }
             }
@@ -307,13 +305,13 @@ void OccShakeForwardStart(OccEntry *o) {
         return;
     }
     if (s->part != 0) {
-        FieldModelPart *n = ChrModelFindPart(e, s->part);
-        s->base[0] = n->ang[0];
-        s->base[1] = n->ang[1];
-        s->base[2] = n->ang[2];
-        s->rot[0] = n->ang[0];
-        s->rot[1] = n->ang[1];
-        s->rot[2] = n->ang[2];
+        FieldNode *n = ChrModelFindPart(e, s->part);
+        s->base[0] = n->angle[0];
+        s->base[1] = n->angle[1];
+        s->base[2] = n->angle[2];
+        s->rot[0] = n->angle[0];
+        s->rot[1] = n->angle[1];
+        s->rot[2] = n->angle[2];
     } else {
         s->base[0] = e->ang[0];
         s->base[1] = e->ang[1];
@@ -367,7 +365,7 @@ void OccShakeForwardStart(OccEntry *o) {
 void OccShakeForward(OccEntry *o) {
     OccShake *s = &o->params.shake;
     FieldActorModel *e;
-    FieldModelPart *n;
+    FieldNode *n;
     s32 i;
     s32 t;
     s32 d;
@@ -390,7 +388,7 @@ void OccShakeForward(OccEntry *o) {
         t = s->rot[i] + s->speed[i];
         s->rot[i] = t;
         if (n != NULL) {
-            n->ang[i] = t;
+            n->angle[i] = t;
         } else {
             e->ang[i] = t;
         }
@@ -530,12 +528,12 @@ void OccObjParamForward(OccEntry *o) {
             m = FldObjGet(o->params.objParam.id);
             if (m != NULL) {
                 for (j = 0; j <= s->last; j++) {
-                    FieldModelPart *n = ChrModelFindPart(m, s->part + j);
+                    FieldNode *n = ChrModelFindPart(m, s->part + j);
                     if (n != NULL) {
                         if (s->on == 0) {
-                            n->gsFlags = (s16)n->gsFlags & ~1;
+                            n->hidden = (s16)n->hidden & ~1;
                         } else {
-                            n->gsFlags |= 1;
+                            n->hidden |= 1;
                         }
                     }
                 }

@@ -7,35 +7,24 @@
 #include "field_msg.h"
 #include "slots.h"
 #include "field_camera.h"
+#include "field_chunk.h"
+#include "field_tex.h"
+#include "field_read.h"
+#include "field_heap.h"
 
 #pragma cc 991111-01
 #define ANG_DEG(a) ((a) * 360.0 / 65536.0)
 
-typedef struct {
-    u32 tag;
-    void *data;
-    s32 unk8;
-} FileChunk;
+/* a chunk of the sky's file: the settings of its tiles, one for each time of the day */
+#define SKY_CHUNK_SETTINGS 0x48545344
 
 typedef struct {
-    s32 count;
-    FileChunk chunks[1];
-} FileChunks;
-
-typedef struct {
-    s32 flags;
-    f32 unk4;
-} MapSetting;
-
-typedef struct {
-    u8 pad0[0x44];
-} TexEntry;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    TexEntry *tex;
-} S249790;
+    u32 given : 1;    /* 0: the usual ones instead */
+    u32 : 15;
+    u32 repeat : 8;   /* how often the picture goes into a full turn */
+    u32 : 8;
+    f32 horizon;      /* where in the picture it is, 0.5 the middle */
+} SkySetting;
 
 typedef struct {
     f32 x;
@@ -46,212 +35,30 @@ typedef struct {
     s32 color;
 } SkyVertex;
 
-s32 FogIsOn(void);
 extern s32 gFldSkyOn;
-extern s32 gFldSkyTexId;
+extern u32 gFldSkyTexId;
 extern s32 D_0023B2A8;
-extern void FieldReadFree(s32);
-extern s32 FieldReadState(s32);
-extern s32 FieldReadData(s32);
-extern s32 FieldReadSectors(s32);
-extern u8 FieldReadStart(s32, s32, s32 *);
-extern void FieldHeapFree(s32);
 extern s32 gFldSkyLoadPhase;
-extern s32 FieldHeapAlloc;
 extern u32 gFldSkyRead;
 extern u8 *gSaveTimeOfDayPtr;
 extern s32 gFieldTimeOfDayFileSize;
-extern FileChunks *gFieldWorkBuffer;
+extern void *gFieldWorkBuffer;
 extern f32 gFldSkyWidth;
 extern f32 gFldSkyHeight;
 extern f32 gFldSkyOffsetV;
 extern s8 gFldSkyRepeat;
-extern FileChunks *gFldSkyChunkList;
+extern FileChunkTable *gFldSkyChunkList;
 extern s32 gFldSkyTexNum;
-extern S249790 gFldSkyTexName;
-extern void FileChunkParse(void *, s32, FileChunks *);
-extern s32 TexEntryLoad(void *);
-extern void TexMapIdAdd(s32);
-extern TexEntry *TexEntryFindOrFree(s32);
-extern void MtxSinCos(s32, f32 *, f32 *);
+extern TexSlot gFldSkyTexName;
+
+extern void TexMapIdAdd(u32 id);
+extern void MtxSinCos(s32 angle, f32 *sine, f32 *cosine);
+extern s32 FogIsOn(void);
 
 void FldSkyFileLoad(void *file);
 
-s32 WeatherTypeSize(s16 *type) {
-    s16 t = *type;
-
-    if (t == 0x29) {
-        return 0x18;
-    }
-    if (t == 0x2A) {
-        return 0x1C;
-    }
-    return 0x18;
-}
-
-void VecAddDirWeather(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 0;
-}
-
-void VecSubDirWeather(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 0;
-}
-
-void VecScaleDirWeather(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyDirWeather(f32 *r, f32 *a) {
-    *r++ = *a++;
-    *r++ = a[0];
-    r[0] = a[1];
-    r[1] = 0;
-}
-
-void VecRotateQuarterDirWeather(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeDirWeather(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecAddPointWeather(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    *r++ = a[0] + b[0];
-    r[0] = a[1] + b[1];
-    r[1] = 1.0f;
-}
-
-void VecSubPointWeather(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    *r++ = a[0] - b[0];
-    r[0] = a[1] - b[1];
-    r[1] = 1.0f;
-}
-
-void VecSwapXWWeather(f32 *v) {
-    f32 x = v[0];
-
-    v[0] = -v[3];
-    v[3] = (s32)x;
-}
-
-void VecScaleWeather(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecMidWeather(f32 *r, f32 *a, f32 *b) {
-    *r++ = (*a++ + *b++) * 0.5f;
-    r[0] = (a[0] + b[0]) * 0.5f;
-    r[1] = (a[1] + b[1]) * 0.5f;
-}
-
-void VecAddWeather(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ + *b++;
-    r[0] = a[0] + b[0];
-    r[1] = a[1] + b[1];
-}
-
-void VecSubWeather(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ - *b++;
-    r[0] = a[0] - b[0];
-    r[1] = a[1] - b[1];
-}
-
-void VecMulWeather(f32 *r, f32 *a, f32 *b) {
-    *r++ = *a++ * *b++;
-    r[0] = a[0] * b[0];
-    r[1] = a[1] * b[1];
-}
-
-void VecScale3Weather(f32 *v, f32 s) {
-    *v++ *= s;
-    *v++ *= s;
-    *v *= s;
-}
-
-void VecCopyWeather(f32 *r, f32 *a) {
-    *r++ = *a++;
-    r[0] = a[0];
-    r[1] = a[1];
-}
-
-void VecRotateQuarterWeather(f32 *v) {
-    f32 z = -v[2];
-
-    v[2] = v[0];
-    v[0] = z;
-}
-
-void VecNormalizeWeather(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
-
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
-}
-
-void VecCrossWeather(f32 *r, f32 *a, f32 *b) {
-    r += 2;
-    *r-- = a[0] * b[1] - a[1] * b[0];
-    *r-- = a[2] * b[0] - a[0] * b[2];
-    *r = a[1] * b[2] - a[2] * b[1];
-}
-
-f32 VecDotWeather(f32 *a, f32 *b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-/* Snaps a direction to whichever of the four axis directions in the ground
- * plane it is nearest; y is kept. */
-void VecSnapToAxisWeather(f32 *in, f32 *out) {
-    f32 x = *in++;
-    f32 y = in[0];
-    f32 z = in[1];
-    f32 lengthSq = x * x + z * z;
-    f32 scale = InvSqrt(lengthSq);
-    f32 angle;
-
-    z *= scale;
-    x *= scale;
-    sqrtf(lengthSq);
-    angle = acosf(-z);
-    if (angle < 0.7853981f) {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = -1.0f;
-    } else if (angle < 2.3561946f) {
-        if (x < 0) {
-            *out++ = -1.0f;
-        } else {
-            *out++ = 1.0f;
-        }
-        out[0] = y;
-        out[1] = 0;
-    } else {
-        *out++ = 0;
-        out[0] = y;
-        out[1] = 1.0f;
-    }
-}
+#define VEC_SUFFIX Weather
+#include "field_vec_funcs.h"
 
 void FldSkyFree(void) {
     if (gFldSkyOn != 0) {
@@ -264,41 +71,46 @@ s32 *FldSkyParamsGet(void) {
     if (gFldSkyOn == 1) {
         return &D_0023B2A8;
     }
-    return 0;
+    return NULL;
 }
 
+/* reads the map's sky file, a step a frame; 1 when done */
 s32 FldSkyLoadStep(void) {
-    s32 temp_v0;
+    void *file;
+
     switch (gFldSkyLoadPhase) {
-        case 0:
-  do { gFldSkyRead = FieldReadStart(0x81, 7, &FieldHeapAlloc); gFldSkyLoadPhase += 1; } while (0); /* matching quirk */
-            return 0;
-        case 1:
-            if (FieldReadState(gFldSkyRead) == 2) {
+    case 0:
+        gFldSkyRead = FieldReadStart(0x81, 7, FieldHeapAlloc);
+        gFldSkyLoadPhase++;
+        break;
+    case 1:
+        if (FieldReadState(gFldSkyRead) == FIELD_READ_DONE) {
             if (FieldReadSectors(gFldSkyRead) != 0) {
-                temp_v0 = FieldReadData(gFldSkyRead);
-                FldSkyFileLoad(temp_v0);
-                FieldHeapFree(temp_v0);
+                file = FieldReadData(gFldSkyRead);
+                FldSkyFileLoad(file);
+                FieldHeapFree(file);
             }
             gFldSkyLoadPhase = 0;
             FieldReadFree(gFldSkyRead);
             return 1;
         }
-            return 0;
-        default:
-            return 0;
+        return 0;
+    default:
+        break;
     }
+    return 0;
 }
 
+/* takes the picture for this time of the day out of the file */
 void FldSkyFileLoad(void *file) {
-    FileChunk *chunk;
-    FileChunk *end;
+    FileChunkEntry *chunk;
+    FileChunkEntry *end;
     s32 *data;
-    s32 index;
+    s32 time;
     s32 found;
     s32 loaded;
     TexEntry *tex;
-    s32 *bank;
+    TexChunk *unpacked;
     s32 unused[2];
 
     gFldSkyWidth = 712.0f;
@@ -308,26 +120,26 @@ void FldSkyFileLoad(void *file) {
     gFldSkyOn = 1;
     gFldSkyChunkList = gFieldWorkBuffer;
     FileChunkParse(file, gFieldTimeOfDayFileSize, gFieldWorkBuffer);
-    chunk = gFldSkyChunkList->chunks;
-    index = *gSaveTimeOfDayPtr;
+    chunk = gFldSkyChunkList->entries;
+    time = *gSaveTimeOfDayPtr;
     end = chunk + gFldSkyChunkList->count;
     found = 0;
     loaded = 0;
     while (chunk < end) {
-        if (chunk->tag == 0x48545344) {
+        if (chunk->id == SKY_CHUNK_SETTINGS) {
             data = chunk->data;
-            data = (s32 *) ((MapSetting *) data + index);
-            if (((MapSetting *) data)->flags & 1) {
-                gFldSkyRepeat = ((u8 *) data)[2];
-                gFldSkyOffsetV = 0.5f - ((MapSetting *) data)->unk4;
+            data = (s32 *) ((SkySetting *) data + time);
+            if (((SkySetting *) data)->given) {
+                gFldSkyRepeat = ((SkySetting *) data)->repeat;
+                gFldSkyOffsetV = 0.5f - ((SkySetting *) data)->horizon;
             }
             chunk++;
         }
-        if (chunk->tag == 0x594D4D44) {
+        if (chunk->id == FILE_CHUNK_DMMY) {
             chunk++;
             found++;
-        } else if (chunk->tag == 0x58494247) {
-            if (found == index) {
+        } else if (chunk->id == TEX_CHUNK_GBIX) {
+            if (found == time) {
                 data = chunk->data;
                 gFldSkyTexId = data[0];
                 TexMapIdAdd(gFldSkyTexId);
@@ -337,15 +149,15 @@ void FldSkyFileLoad(void *file) {
             }
             found++;
             chunk += 2;
-        } else if (chunk->tag == 0x4332364C) {
-            if (found == index) {
+        } else if (chunk->id == TEX_CHUNK_PACKED) {
+            if (found == time) {
                 data = chunk->data;
-                bank = (*(s32 * (**) (s32)) memAllocSlot)(data[0]);
-                (*(void (**)(s32 *, s32 *)) sysLzExpandSlot)(bank, data + 1);
-                gFldSkyTexId = bank[2];
+                unpacked = memAlloc(data[0]);
+                sysLzExpand(unpacked, data + 1);
+                gFldSkyTexId = unpacked->id;
                 TexMapIdAdd(gFldSkyTexId);
-                TexEntryLoad(bank);
-                (*(void (**)(s32 *)) memFreeSlot)(bank);
+                TexEntryLoad(unpacked);
+                memFree(unpacked);
                 loaded = 1;
                 break;
             }
@@ -359,10 +171,10 @@ void FldSkyFileLoad(void *file) {
     if (loaded) {
         gFldSkyOn = 1;
         tex = TexEntryFindOrFree(gFldSkyTexId);
-        gFldSkyTexNum = (u32) ((u8 *) tex - (u8 *) **(TexEntry ***) 0x1020BC) / 0x44;
+        gFldSkyTexNum = (u32) ((u8 *) tex - (u8 *) gTexEntries) / sizeof(TexEntry);
     }
-    gFldSkyTexName.unk0 = 0;
-    gFldSkyTexName.unk4 = 0;
+    gFldSkyTexName.name = NULL;
+    gFldSkyTexName.attr = 0;
     gFldSkyTexName.tex = tex;
 }
 
@@ -410,7 +222,7 @@ void FldSkyDraw(void) {
     v += base + 0.5f;
     half = dt * 0.5f;
     verts = gFieldWorkBuffer;
-    (*(void (**)(s32)) njTextureClampSlot)(1);
+    njTextureClamp(1);
     q = 1.0f / 65535.0f;
     p = (f32 *) verts;
     x = -cx * 3.0f;
@@ -504,5 +316,5 @@ void FldSkyDraw(void) {
     if (FogIsOn() != 0) {
         njFogEnable();
     }
-    (*(void (**)(s32)) njTextureClampSlot)(0);
+    njTextureClamp(0);
 }

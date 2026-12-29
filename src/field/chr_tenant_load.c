@@ -119,7 +119,7 @@ FieldActorModel *ChrTenantModelCreate(s32 id) {
     o = ChrModelCreate(model);
     o->flags &= ~3;
     o->attr = (o->attr | 0x800) & 0xFFE7;
-    ModelCalcBounds(*(s32 *)&o->partCount, (u8 *)o + 0x54, &o->radius);
+    ModelCalcBounds(o->root, o->centre, &o->radius);
     return o;
 }
 

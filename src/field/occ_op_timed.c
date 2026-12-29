@@ -8,7 +8,6 @@
 
 void OccEnd(OccEntry *);
 TenantChr *ChrTenantGet(s16);
-FieldActor *PartyGetMemberById(s16);
 FieldActorModel *FldObjGet(s16);
 void ChrObjSetMotionNumberOccOp(FieldActorModel *, s32);
 void ChrObjSetFlagsOccOp(FieldActorModel *, s32, s32);

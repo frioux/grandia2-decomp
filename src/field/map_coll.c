@@ -3,6 +3,7 @@
 #include "field_vec.h"
 #include "slots.h"
 #include "field_mapwall.h"
+#include "field_node.h"
 #include "field_mappoly.h"
 #include "field_evtarea.h"
 
@@ -17,33 +18,11 @@ typedef struct {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 
-/* a model in the chunk format: its vertex and polygon lists and the sphere
- * around it */
-typedef struct {
-    f32 *vlist;
-    s16 *plist;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 radius;
-} CnkModel;
-
-/* a node of a model's tree, as the collision sees it */
-typedef struct Figure {
-    u8 pad0[0x8];
-    CnkModel *model;
-    u8 padC[0x24];
-    struct Figure *child;
-    struct Figure *next;
-    u8 pad38[0x2];
-    u16 flags;          /* 1: filed in the grid */
-} Figure;
-
 /* the nodes that reach one cell of the grid */
 typedef struct Cell {
     s32 count;
     struct Cell *next;
-    Figure *items[22];
+    FieldNode *items[22];
 } Cell;
 
 extern s32 gMapCollFlags;
@@ -299,7 +278,7 @@ s32 MapPolyGridAlloc(void) {
 
 /* Files the nodes of a tree under the cells of the map's grid that their
  * spheres reach. */
-void MapPolyGridAddModel(Figure *n) {
+void MapPolyGridAddModel(FieldNode *n) {
     Vec4 at, d;
     f32 x, y, z, r, reach;
     s32 x0, x1, y0, y1, z0, z1, cr, cx, cy, cz;
@@ -309,12 +288,12 @@ void MapPolyGridAddModel(Figure *n) {
 
     do {
         if (n->model != 0) {
-            x = n->model->x;
-            y = n->model->y;
-            z = n->model->z;
+            x = n->model->centre[0];
+            y = n->model->centre[1];
+            z = n->model->centre[2];
             r = n->model->radius;
             reach = r + 866.03f;
-            n->flags |= 1;
+            n->hidden |= 1;
             cx = (s32)((x + 9000.0f) * 0.001f);
             cy = (s32)((y + 9000.0f) * 0.001f);
             cz = (s32)((z + 9000.0f) * 0.001f);
@@ -408,7 +387,7 @@ void MapPolyAdd(MapPoly *e) {
 }
 
 /* Adds the triangles of a model's strips that a sphere above pos reaches. */
-void MapCollFigureGather(Figure *o, f32 *pos, f32 r) {
+void MapCollFigureGather(FieldNode *o, f32 *pos, f32 r) {
     Vec4 at;
     s32 skip;
     s16 *end;
@@ -424,7 +403,7 @@ void MapCollFigureGather(Figure *o, f32 *pos, f32 r) {
     f32 x, y, z;
     f32 *d;
 
-    verts = o->model->vlist;
+    verts = (f32 *)o->model->vlist;
     cmd = o->model->plist;
     stride = CollTypeSize((s16 *)verts) >> 2;
     verts += 2;
@@ -558,19 +537,19 @@ s32 MapCollCellAt(f32 *pos, f32 r) {
         return -1;
     }
     for (; cell != 0; cell = cell->next) {
-        Figure **p = cell->items;
-        Figure **end = p + cell->count;
+        FieldNode **p = cell->items;
+        FieldNode **end = p + cell->count;
 
         while (p < end) {
-            Figure *f = *p++;
+            FieldNode *f = *p++;
 
-            if (f->flags & 1) {
-                CnkModel *b = f->model;
+            if (f->hidden & 1) {
+                FieldNodeModel *b = f->model;
 
                 if (b != 0 && b->vlist != 0) {
-                    f32 dx = b->x - x;
-                    f32 dy = b->y - y;
-                    f32 d = dx * dx + dy * dy + (b->z - z) * (b->z - z);
+                    f32 dx = b->centre[0] - x;
+                    f32 dy = b->centre[1] - y;
+                    f32 d = dx * dx + dy * dy + (b->centre[2] - z) * (b->centre[2] - z);
                     f32 reach = b->radius + r;
 
                     if (!(reach * reach + r < d)) {
