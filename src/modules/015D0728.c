@@ -36,8 +36,8 @@ void FxMod15DUpdate(s32 a0) {
         func_015D0330(a0, v8);
         if (M(s32, a0, 0xc) < 33) {
             vC = (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            BtlUnitsSetSpeed(v4, 7, vC);
-            BtlUnitsSetSpeed(v4, 1, 1.0f);
+            BtlUnitsSetFade(v4, 7, vC);
+            BtlUnitsSetFade(v4, 1, 1.0f);
         } else if (!(M(s32, v8, 0x18))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -115,7 +115,7 @@ void FxMod15DUpdate(s32 a0) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, vC, 1.0f, 1.0f, 1.0f);
             *(f32 *)(*(s32 *)btlFlareStrengthPtr) = (1.0f - vC);
             if (M(s32, a0, 0xc) == 20) {
-                BtlUnitsSetSpeed(v4, 7, 0.0f);
+                BtlUnitsSetFade(v4, 7, 0.0f);
             }
         }
         break;
@@ -134,8 +134,8 @@ void FxMod15DUpdate(s32 a0) {
             movSetPosition(*(s32 *)(*(s32 *)btlMoviePlayerPtr), -21.333344f, -16.0f);
             movSetSize(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 682.6667f, 512.0f);
         } else if (M(s32, a0, 0xc) == 2) {
-            BtlUnitsSetSpeed(v4, 7, 0.0f);
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 7, 0.0f);
+            BtlUnitsSetFade(v4, 2, 1.0f);
             *(f32 *)(*(s32 *)btlFlareStrengthPtr) = 1.0f;
         }
         break;
@@ -232,8 +232,8 @@ void FxMod15DUpdate(s32 a0) {
             CameraStart(1, 96, 0, 0);
         }
         if (!((M(s32, a0, 0xc) < 65) || !(M(s32, a0, 0xc) < 97))) {
-            BtlUnitsSetSpeed(v4, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
+            BtlUnitsSetFade(v4, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) == 96) {
             *(s32 *)a0 = 0;

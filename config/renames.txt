@@ -8598,10 +8598,7 @@ all D_008458B8 thFrontPolygonList 50 entries, indexed by thFrontPolygonCount in 
 all D_003F9488 _sceMpegPredYFuncs table of luma prediction functions _formPrediction calls through
 all D_003F94A8 _sceMpegPredCFuncs table of chroma prediction functions _formPrediction calls through
 all D_008459D8 thPacketClutId type:u32; the clut bound beside thPacketTexId, reset with it by thDrawFrameStart
-all D_002E706C thVlistVertexCount vertices of the current vertex list, set by thCnkVlistDraw
-all D_002E6C14 thVertexCount vertices drawn in total, summed by thCnkVlistDraw
 all D_0040A760 movDrawPacket the packet buffer movDrawFrame fills and sends
-all D_002E6670 mcFormatProgress counter of the format steps in mcOnSyncResult
 field D_002467FC gMenuLearnFrames MenuUpgradePageInput's file: zeroed when a skill is learnt, counted each frame, the learnt mark goes at 16
 field D_002372AC gMenuCardMessageTimer MenuCardPageUpdate: set to 0x78 with a message, counted down, cleared by a button
 field D_002372B0 gMenuCardMessage MenuCardPageUpdate: passed to SaveMessageDraw, then cleared
@@ -8609,3 +8606,595 @@ field D_00246804 gMenuCardReadIndex MenuCardPageUpdate: index of the save file S
 field D_00246808 gMenuCardOperation MenuCardPageUpdate: the operation the card's answer is awaited for (2, 6, 7)
 field D_0024680C gMenuCardWaitFrames MenuCardPageUpdate: frames counted while the card does not answer, given up at 0xA8C
 field D_00246810 gMenuRedrawPage MenuUpdate: set when the page changed; next frame the page's text, windows and background are drawn again and it is cleared
+field ObjMoveToVecParty ObjMoveToRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjSetRotationVecParty ObjSetRotationRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjSetRotationXYZVecParty ObjSetRotationXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjGetRotationVecParty ObjGetRotationRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjGetRotationXYZVecParty ObjGetRotationXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjOrbitVecParty ObjOrbitRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetAlphaParty ChrObjSetAlphaRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetAlphaParty ChrObjGetAlphaRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetRotationVecParty ChrObjSetRotationRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetRotationXYZVecParty ChrObjSetRotationXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetPositionXYZParty ChrObjGetPositionXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetRotationVecParty ChrObjGetRotationRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetRotationXYZVecParty ChrObjGetRotationXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetAngleParty ChrObjGetAngleRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetScaleParty ChrObjGetScaleRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetScaleXYZParty ChrObjGetScaleXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjTranslateParty ChrObjTranslateRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjTranslateXYZParty ChrObjTranslateXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjOrbitVecParty ChrObjOrbitRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjScaleByParty ChrObjScaleByRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjScaleByXYZParty ChrObjScaleByXYZRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetMotionParty ChrObjSetMotionRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetMotionNumberParty ChrObjSetMotionNumberRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjGetMotionFrameParty ChrObjGetMotionFrameRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetMotionFrameParty ChrObjSetMotionFrameRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjMotionHoldEndParty ChrObjMotionHoldEndRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjMotionLastFrameVecParty ChrObjMotionLastFrameRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetFlagsParty ChrObjSetFlagsRoster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ChrObjSetFlags2Party ChrObjSetFlags2Roster the copy of the shared helper in the same file as the others called ...Roster; include/field_obj_funcs.h
+field ObjMoveToVecCam ObjMoveToCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjSetRotationVecCam ObjSetRotationCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjSetRotationXYZVecCam ObjSetRotationXYZCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjGetRotationVecCam ObjGetRotationCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjGetRotationXYZVecCam ObjGetRotationXYZCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ObjOrbitVecCam ObjOrbitCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjSetRotationVecCam ChrObjSetRotationCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjSetRotationXYZVecCam ChrObjSetRotationXYZCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjGetRotationVecCam ChrObjGetRotationCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjGetRotationXYZVecCam ChrObjGetRotationXYZCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjOrbitVecCam ChrObjOrbitCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+field ChrObjMotionLastFrameVecCam ChrObjMotionLastFrameCam the copy of the shared helper in the same file as the others called ...Cam; include/field_obj_funcs.h
+battle D_001663C0 dbgBtlMenuTitleText label printed by DbgBtlMenuUpdate at 0x10007
+battle D_001663D0 dbgBtlMenuLine1Text label printed by DbgBtlMenuUpdate at 0x30009
+battle D_001663D8 dbgBtlMenuLine2Text label printed by DbgBtlMenuUpdate at 0x3000A
+battle D_001663E8 dbgBtlMenuLine3Text label printed by DbgBtlMenuUpdate at 0x3000B
+battle D_001663F8 dbgBtlMenuLine4Text label printed by DbgBtlMenuUpdate at 0x3000C
+battle D_00166408 dbgBtlMenuTitle2Text label printed by DbgBtlMenuUpdate at 0x100007
+battle D_00166420 dbgBtlMenuTitle3Text label printed by DbgBtlMenuUpdate at 0x100008
+battle D_00166438 dbgBtlMenuTotalText label printed by DbgBtlMenuUpdate at 0x16000A
+battle D_00166448 dbgBtlMenuFreeText label printed by DbgBtlMenuUpdate at 0x16000B
+battle D_00166458 dbgBtlMenuTextureText label printed by DbgBtlMenuUpdate at 0x16000C
+battle D_00166498 dbgBattleFreeTitleText label printed by BattleFree at 0x10007
+battle D_00166930 dbgEnvMenuTitleText label printed by DbgBtlEnvMenu at 0x10007
+battle D_00166940 dbgEnvMenuLine1Text label printed by DbgBtlEnvMenu at 0x30009
+battle D_00166950 dbgEnvMenuLine2Text label printed by DbgBtlEnvMenu at 0x3000A
+battle D_00166960 dbgEnvMenuLine3Text label printed by DbgBtlEnvMenu at 0x3000B
+battle D_00166970 dbgEnvMenuLine4Text label printed by DbgBtlEnvMenu at 0x3000C
+battle D_00166978 dbgEnvMenuLine5Text label printed by DbgBtlEnvMenu at 0x3000D
+battle D_00166980 dbgEnvMenuLine6Text label printed by DbgBtlEnvMenu at 0x3000E
+battle D_001669A8 dbgEnvPageTitleText label printed by DebugEnvPage at 0x10007
+battle D_001669B0 dbgEnvPageLine1Text label printed by DebugEnvPage at 0x30009
+battle D_001669C0 dbgEnvPageLine2Text label printed by DebugEnvPage at 0x3000A
+battle D_001669D0 dbgEnvPageLine3Text label printed by DebugEnvPage at 0x3000B
+battle D_001669E0 dbgEnvPageFogNearText label printed by DebugEnvPage at 0x3000C
+battle D_001669F0 dbgEnvPageFogFarText label printed by DebugEnvPage at 0x3000D
+battle D_00166A00 dbgEnvPageFlareText label printed by DebugEnvPage at 0x3000E
+battle D_00166B00 dbgCharMenuTitleText label printed by DbgBtlCharMenu at 0x10007
+battle D_00166B10 dbgCharMenuLine1Text label printed by DbgBtlCharMenu at 0x30009
+battle D_00166B20 dbgCharMenuLine2Text label printed by DbgBtlCharMenu at 0x3000A
+battle D_00166B30 dbgCharMenuLine3Text label printed by DbgBtlCharMenu at 0x3000B
+battle D_00166B40 dbgCharWorkPageTitleText label printed by DbgBtlCharWorkPage at 0x10007
+battle D_00166B50 dbgCharWorkPageDebugUnitText label printed by DbgBtlCharWorkPage at 0x30009
+battle D_00166B60 dbgCharWorkPageXText label printed by DbgBtlCharWorkPage at 0x3000A
+battle D_00166B70 dbgCharWorkPageYText label printed by DbgBtlCharWorkPage at 0x3000B
+battle D_00166B80 dbgCharWorkPageZText label printed by DbgBtlCharWorkPage at 0x3000C
+battle D_00166B90 dbgCharWorkPageUnk70Text label printed by DbgBtlCharWorkPage at 0x3000D
+battle D_00166BA0 dbgCharWorkPageStateText label printed by DbgBtlCharWorkPage at 0x3000F
+battle D_00166BB0 dbgCharWorkPageUnk74Text label printed by DbgBtlCharWorkPage at 0x30010
+battle D_00166BC0 dbgCharWorkPageUnk50Text label printed by DbgBtlCharWorkPage at 0x30011
+battle D_00166BD8 dbgCharWorkPageUnk60Text label printed by DbgBtlCharWorkPage at 0x170011
+battle D_00166BE8 dbgCharWorkPageUnkC0Text label printed by DbgBtlCharWorkPage at 0x30012
+battle D_00166C10 dbgCharWorkPageUnk58Text label printed by DbgBtlCharWorkPage at 0x30013
+battle D_00166C20 dbgCharWorkPageActingUnitText label printed by DbgBtlCharWorkPage at 0x170013
+battle D_00166C58 dbgCharParamPageUnk4Text label printed by DbgBtlCharParamPage at 0x3000B
+battle D_00166C68 dbgCharParamPageUnkCText label printed by DbgBtlCharParamPage at 0x3000C
+battle D_00166C78 dbgCharParamPageUnk10Text label printed by DbgBtlCharParamPage at 0x3000D
+battle D_00166C88 dbgCharParamPageUnk14Text label printed by DbgBtlCharParamPage at 0x3000E
+battle D_00166C98 dbgCharParamPageUnk18Text label printed by DbgBtlCharParamPage at 0x3000F
+battle D_00166CA8 dbgCharParamPageUnk1CText label printed by DbgBtlCharParamPage at 0x30010
+battle D_00166CB8 dbgCharParamPageUnk20Text label printed by DbgBtlCharParamPage at 0x30011
+battle D_00166CC8 dbgCharParamPageUnk24Text label printed by DbgBtlCharParamPage at 0x30012
+battle D_00166CD8 dbgCharParamPageUnk28Text label printed by DbgBtlCharParamPage at 0x30013
+battle D_00166CE8 dbgCharParamPageUnk2CText label printed by DbgBtlCharParamPage at 0x17000B
+battle D_00166CF8 dbgCharParamPageUnk30Text label printed by DbgBtlCharParamPage at 0x17000C
+battle D_00166D08 dbgCharParamPageUnk34Text label printed by DbgBtlCharParamPage at 0x17000D
+battle D_00166D18 dbgCharParamPageUnk38Text label printed by DbgBtlCharParamPage at 0x17000E
+battle D_00166D28 dbgCharParamPageUnk84Text label printed by DbgBtlCharParamPage at 0x17000F
+battle D_00166D38 dbgCharParamPageUnk88Text label printed by DbgBtlCharParamPage at 0x170010
+battle D_00166D48 dbgCharParamPageUnk8CText label printed by DbgBtlCharParamPage at 0x170011
+battle D_00166D58 dbgCharParamPageUnk90Text label printed by DbgBtlCharParamPage at 0x170012
+battle D_00166D68 dbgCharParamPageUnk94Text label printed by DbgBtlCharParamPage at 0x170013
+battle D_00166D78 dbgCharParamPageCursorMarkText label printed by DbgBtlCharParamPage at column cursor row 0xC
+battle D_00166D80 dbgCharParamPageUnkC8Text label printed by DbgBtlCharParamPage at 0x3000B
+battle D_00166D90 dbgCharParamPageUnkCCText label printed by DbgBtlCharParamPage at 0x3000C
+battle D_00166DA0 dbgCharParamPageUnkD0Text label printed by DbgBtlCharParamPage at 0x3000D
+battle D_00166DB0 dbgCharParamPageUnk110Text label printed by DbgBtlCharParamPage at 0x3000E
+battle D_00166DC0 dbgCharParamPageUnk114Text label printed by DbgBtlCharParamPage at 0x3000F
+battle D_00166DD0 dbgCharParamPageUnk11CText label printed by DbgBtlCharParamPage at 0x30010
+battle D_00166DE0 dbgCharParamPageUnkD4Text label printed by DbgBtlCharParamPage at 0x30011
+battle D_00166DF0 dbgCharParamPageUnkD8Text label printed by DbgBtlCharParamPage at 0x30012
+battle D_00166E00 dbgCharParamPageUnkDCText label printed by DbgBtlCharParamPage at 0x30013
+battle D_00166E10 dbgCharParamPageLine1Text label printed by DbgBtlCharParamPage at 0x17000B
+battle D_00166E18 dbgCharParamPageLine2Text label printed by DbgBtlCharParamPage at 0x17000D
+battle D_00166E20 dbgCharParamPageUnkA0Text label printed by DbgBtlCharParamPage at 0x3000B
+battle D_00166E30 dbgCharParamPageUnkA4Text label printed by DbgBtlCharParamPage at 0x3000C
+battle D_00166E40 dbgCharParamPageUnkA8Text label printed by DbgBtlCharParamPage at 0x3000D
+battle D_00166E50 dbgCharParamPageUnkACText label printed by DbgBtlCharParamPage at 0x3000E
+battle D_00166E60 dbgCharParamPageUnkB0Text label printed by DbgBtlCharParamPage at 0x3000F
+battle D_00166E70 dbgCharParamPageUnkB4Text label printed by DbgBtlCharParamPage at 0x30010
+battle D_00166E80 dbgCharParamPageUnkB8Text label printed by DbgBtlCharParamPage at 0x30011
+battle D_00166E90 dbgCharParamPageUnkBCText label printed by DbgBtlCharParamPage at 0x30012
+battle D_00166EA0 dbgCharParamPageUnkC0Text label printed by DbgBtlCharParamPage at 0x30013
+battle D_00166EB0 dbgCharParamPageUnk54Text label printed by DbgBtlCharParamPage at 0x17000B
+battle D_00166EC0 dbgCharParamPageUnk6CText label printed by DbgBtlCharParamPage at 0x17000C
+battle D_00166ED0 dbgCharParamPageUnk58Text label printed by DbgBtlCharParamPage at 0x17000D
+battle D_00166EE0 dbgCharParamPageUnk5CText label printed by DbgBtlCharParamPage at 0x17000F
+battle D_00166EF0 dbgCharParamPageUnk60Text label printed by DbgBtlCharParamPage at 0x170011
+battle D_00166F00 dbgCharParamPageUnk64Text label printed by DbgBtlCharParamPage at 0x170013
+battle D_00166F10 dbgCharParamPageUnk68Text label printed by DbgBtlCharParamPage at 0x170015
+battle D_00166F20 dbgCharParamPageUnk12CText label printed by DbgBtlCharParamPage at 0x3000B
+battle D_00166F30 dbgCharParamPageAiActionSetText label printed by DbgBtlCharParamPage at 0x3000C
+battle D_00166F40 dbgCharParamPageUnk7CText label printed by DbgBtlCharParamPage at 0x3000C
+battle D_00166F50 dbgCharParamPageAiSkillText label printed by DbgBtlCharParamPage at 0x3000D
+battle D_00166F60 dbgCharParamPageUnk74Text label printed by DbgBtlCharParamPage at 0x3000D
+battle D_00166F70 dbgCharParamPageDebugUnitText label printed by DbgBtlCharParamPage at 0x10008
+battle D_00166F88 dbgCharParamPageDebugUnit2Text label printed by DbgBtlCharParamPage at 0x10008
+battle D_00166FA0 dbgCharParamPageDebugItemText label printed by DbgBtlCharParamPage at 0x30009
+battle D_00167088 dbgParTestPageUnk18Text label printed by DbgBtlParTestPage at 0x3000B
+battle D_00167098 dbgParTestPageUnk1AText label printed by DbgBtlParTestPage at 0x3000C
+battle D_001670A8 dbgParTestPageUnk1CText label printed by DbgBtlParTestPage at 0x3000D
+battle D_001670B8 dbgParTestPageUnk20Text label printed by DbgBtlParTestPage at 0x3000E
+battle D_001670C8 dbgParTestPageUnk22Text label printed by DbgBtlParTestPage at 0x3000F
+battle D_001670D8 dbgParTestPageUnk24Text label printed by DbgBtlParTestPage at 0x30010
+battle D_001670E8 dbgParTestPageUnk26Text label printed by DbgBtlParTestPage at 0x30011
+battle D_001670F8 dbgParTestPageUnk28Text label printed by DbgBtlParTestPage at 0x30012
+battle D_00167108 dbgParTestPageUnk2BText label printed by DbgBtlParTestPage at 0x30013
+battle D_00167118 dbgParTestPageUnk2CText label printed by DbgBtlParTestPage at 0x17000B
+battle D_00167128 dbgParTestPageUnk2EText label printed by DbgBtlParTestPage at 0x17000C
+battle D_00167138 dbgParTestPageUnk30Text label printed by DbgBtlParTestPage at 0x17000D
+battle D_00167148 dbgParTestPageUnk32Text label printed by DbgBtlParTestPage at 0x17000E
+battle D_00167158 dbgParTestPageUnk33Text label printed by DbgBtlParTestPage at 0x17000F
+battle D_00167168 dbgParTestPageUnk3AText label printed by DbgBtlParTestPage at 0x170010
+battle D_00167178 dbgParTestPageUnk35Text label printed by DbgBtlParTestPage at 0x170011
+battle D_00167188 dbgParTestPageLine1Text label printed by DbgBtlParTestPage at 0x170012
+battle D_00167190 dbgParTestPageDebugUnitText label printed by DbgBtlParTestPage at 0x10008
+battle D_001671A8 dbgParTestPageDebugUnit2Text label printed by DbgBtlParTestPage at 0x10008
+battle D_001671C0 dbgParTestPageDebugItemText label printed by DbgBtlParTestPage at 0x30009
+battle D_00167218 dbgEtcMenuTitleText label printed by DebugEtcMenu at 0x10007
+battle D_00167228 dbgEtcMenuLine1Text label printed by DebugEtcMenu at 0x30009
+battle D_00167238 dbgEtcMenuLine2Text label printed by DebugEtcMenu at 0x3000A
+battle D_00167250 dbgSwitchMenuTitleText label printed by DbgBtlSwitchMenu at 0x10007
+battle D_00167260 dbgSwitchMenuLine1Text label printed by DbgBtlSwitchMenu at 0x30009
+battle D_00167270 dbgSwitchMenuLine2Text label printed by DbgBtlSwitchMenu at 0x30009
+battle D_00167280 dbgSwitchMenuLine3Text label printed by DbgBtlSwitchMenu at 0x3000A
+battle D_00167290 dbgSwitchMenuLine4Text label printed by DbgBtlSwitchMenu at 0x3000B
+battle D_00167298 dbgSwitchMenuLine5Text label printed by DbgBtlSwitchMenu at 0x3000C
+battle D_001672A8 dbgSwitchMenuLine6Text label printed by DbgBtlSwitchMenu at 0x3000D
+battle D_001672B8 dbgSwitchMenuLine7Text label printed by DbgBtlSwitchMenu at 0x3000E
+battle D_001672C8 dbgSwitchMenuLine8Text label printed by DbgBtlSwitchMenu at 0x3000F
+battle D_001672E0 dbgSwitchMenuLine9Text label printed by DbgBtlSwitchMenu at 0x30010
+battle D_001672F0 dbgSwitchMenuLine10Text label printed by DbgBtlSwitchMenu at 0x30011
+battle D_00167398 dbgTexturePageTitleText label printed by BtlDebugTexturePage at 0x10007
+battle D_001673A0 dbgTexturePageDebugUnitText label printed by BtlDebugTexturePage at 0x30009
+battle D_001673B0 dbgTexturePageUnk0Text label printed by BtlDebugTexturePage at 0x3000A
+battle D_001673C0 dbgTexturePageUnk4Text label printed by BtlDebugTexturePage at 0x3000B
+battle D_001673D0 dbgTexturePageUnk10Text label printed by BtlDebugTexturePage at 0x3000C
+battle D_001673E0 dbgTexturePageWidthText label printed by BtlDebugTexturePage at 0x3000D
+battle D_001673F0 dbgTexturePageHeightText label printed by BtlDebugTexturePage at 0x3000E
+battle D_00167400 dbgTexturePageLoadedText label printed by BtlDebugTexturePage at 0x3000F
+battle D_00167420 dbgMoviePageTitleText label printed by DbgBtlMoviePage at 0x10007
+battle D_00167430 dbgMoviePageLine1Text label printed by DbgBtlMoviePage at 0x30009
+battle D_00167450 dbgMoviePageLine2Text label printed by DbgBtlMoviePage at 0x30009
+battle D_00167468 dbgMoviePageDebugUnitText label printed by DbgBtlMoviePage at 0x3000A
+battle D_00167478 dbgMoviePageUnk0Text label printed by DbgBtlMoviePage at 0x3000B
+battle D_00167488 dbgMoviePageUnk4Text label printed by DbgBtlMoviePage at 0x3000C
+battle D_00167498 dbgMoviePageXText label printed by DbgBtlMoviePage at 0x3000D
+battle D_001674A8 dbgMoviePageYText label printed by DbgBtlMoviePage at 0x3000E
+battle D_001674B8 dbgMoviePageScaleText label printed by DbgBtlMoviePage at 0x3000F
+battle D_001674C8 dbgMoviePageWidthText label printed by DbgBtlMoviePage at 0x30010
+battle D_001674D8 dbgMoviePageHeightText label printed by DbgBtlMoviePage at 0x30011
+battle D_00167518 dbgScreenFxPageTitleText label printed by DbgBtlScreenFxPage at 0x10007
+battle D_00167530 dbgScreenFxPageTitle2Text label printed by DbgBtlScreenFxPage at 0x10008
+battle D_00167540 dbgScreenFxPageTitle3Text label printed by DbgBtlScreenFxPage at 0x10008
+battle D_00167550 dbgScreenFxPageTitle4Text label printed by DbgBtlScreenFxPage at 0x10008
+battle D_00167558 dbgScreenFxPageTitle5Text label printed by DbgBtlScreenFxPage at 0x10008
+battle D_00167560 dbgScreenFxPageLine1Text label printed by DbgBtlScreenFxPage at 0x4000A
+battle D_00167570 dbgScreenFxPageLine2Text label printed by DbgBtlScreenFxPage at 0x4000A
+battle D_00167580 dbgScreenFxPageLine3Text label printed by DbgBtlScreenFxPage at 0x4000A
+battle D_00167588 dbgScreenFxPageLine4Text label printed by DbgBtlScreenFxPage at 0x4000A
+battle D_00167788 dbgEnvLightPageDebugUnitText label printed by DbgBtlEnvLightPage at 0x30009
+battle D_001677A0 dbgEnvLightPageLine1Text label printed by DbgBtlEnvLightPage at 0x3000A
+battle D_001677A8 dbgEnvLightPageLine2Text label printed by DbgBtlEnvLightPage at 0x3000B
+battle D_001677B0 dbgEnvLightPageLine3Text label printed by DbgBtlEnvLightPage at 0x3000C
+battle D_001677B8 dbgEnvLightPageLevelText label printed by DbgBtlEnvLightPage at 0x3000D
+battle D_001677C8 dbgEnvLightPageColorIntensityText label printed by DbgBtlEnvLightPage at 0x3000E
+battle D_001677D8 dbgEnvLightPageColorRText label printed by DbgBtlEnvLightPage at 0x3000F
+battle D_001677E8 dbgEnvLightPageColorGText label printed by DbgBtlEnvLightPage at 0x30010
+battle D_001677F8 dbgEnvLightPageColorBText label printed by DbgBtlEnvLightPage at 0x30011
+battle D_00167808 dbgEnvLightPagePositionXText label printed by DbgBtlEnvLightPage at 0x16000A
+battle D_00167818 dbgEnvLightPagePositionYText label printed by DbgBtlEnvLightPage at 0x16000B
+battle D_00167828 dbgEnvLightPagePositionZText label printed by DbgBtlEnvLightPage at 0x16000C
+battle D_00167838 dbgEnvLightPageNearRangeText label printed by DbgBtlEnvLightPage at 0x16000D
+battle D_00167848 dbgEnvLightPageFarRangeText label printed by DbgBtlEnvLightPage at 0x16000E
+battle D_00167858 dbgEnvLightPageLine4Text label printed by DbgBtlEnvLightPage at 0x16000F
+battle D_00167860 dbgEnvLightPageCursorMarkText label printed by DbgBtlEnvLightPage at column cursor row 0x10
+battle D_00167868 dbgEnvLightPageLine5Text label printed by DbgBtlEnvLightPage at 0x30009
+battle D_00167880 dbgEnvLightPageDimText label printed by DbgBtlEnvLightPage at 0x3000F
+battle D_00167890 dbgEnvLightPageLine6Text label printed by DbgBtlEnvLightPage at 0x160009
+battle D_001678A0 dbgEnvLightPageXText label printed by DbgBtlEnvLightPage at 0x160013
+battle D_001678B0 dbgEnvLightPageYText label printed by DbgBtlEnvLightPage at 0x160014
+battle D_001678C0 dbgEnvLightPageZText label printed by DbgBtlEnvLightPage at 0x160015
+battle D_001678D0 dbgEnvLightPageTitleText label printed by DbgBtlEnvLightPage at 0x10007
+battle D_00167B98 dbgFieldPageTitleText label printed by DbgBtlFieldPage at 0x10007
+battle D_00167BA8 dbgFieldPageLine1Text label printed by DbgBtlFieldPage at 0x40009
+battle D_00167BB0 dbgFieldPageLine2Text label printed by DbgBtlFieldPage at 0x90009
+battle D_00167BB8 dbgFieldPageLine3Text label printed by DbgBtlFieldPage at 0x90009
+battle D_00167BF8 dbgEnvStageDrawEffectTableMissesText label printed by EnvStageDraw at 0x1E0007
+battle D_00167EB0 dbgTraceColorPageTitleText label printed by DbgBtlTraceColorPage at 0x10007
+battle D_00167EB8 dbgTraceColorPageDebugUnitText label printed by DbgBtlTraceColorPage at 0x30009
+battle D_00167EC0 dbgTraceColorPageLine1Text label printed by DbgBtlTraceColorPage at 0x3000A
+battle D_00167ED0 dbgTraceColorPageLine2Text label printed by DbgBtlTraceColorPage at 0x9000B
+battle D_00167ED8 dbgTraceColorPageLine3Text label printed by DbgBtlTraceColorPage at 0x9000C
+battle D_00167EE0 dbgTraceColorPageLine4Text label printed by DbgBtlTraceColorPage at 0x9000D
+battle D_00167EE8 dbgTraceColorPageLine5Text label printed by DbgBtlTraceColorPage at 0x3000E
+battle D_001682F0 dbgDisplayPageTitleText label printed by DebugDisplayPage at 0x10007
+battle D_00168300 dbgDisplayPageLine1Text label printed by DebugDisplayPage at 0x40009
+battle D_00168308 dbgDisplayPageLine2Text label printed by DebugDisplayPage at 0x4000A
+battle D_00168310 dbgDisplayPageLine3Text label printed by DebugDisplayPage at 0x4000B
+battle D_00168318 dbgDisplayPageLine4Text label printed by DebugDisplayPage at 0x4000C
+battle func_00144880 BtlFileReadBeginStub empty, called at the top of the BtlFileLoad retry loop
+battle func_00144888 BtlFileReadWaitStub empty, called in the BtlFileLoad wait loop
+battle func_0015F8B8 BtlMtxApplyStub empty after MtxTransformFull, as the field copy
+battle func_0015F8C0 BtlMtxStub empty, second of the two after MtxTransformFull
+battle func_00116768 BtlFontStub empty, in the font file, called from the menu
+battle func_00129050 BtlReturnZeroStub only returns 0
+battle func_00114FC8 BtlMovieFreeCallback frees memory on result codes -0x17 and -0x21, in the movie file
+battle func_0015FD90 BtlDoGlobalCtors libgcc __do_global_ctors, the overlay copy (the library name is taken in the main program)
+battle func_0015FE40 BtlGccMain libgcc __main, the overlay copy (the library name is taken in the main program)
+battle D_001661C0 gDtorNext libgcc next destructor, as in the other programs
+battle D_0016C280 gCtorList libgcc constructor count and pointers
+battle D_00170974 gMainInitialized the once flag of __main
+battle D_00164F70 btlOptionWord btlOptions plus 0x20, top byte is the AI setting
+battle D_00164FD9 btlItemCounts101 btlItemCounts plus 101, counted by the list window
+battle D_0016503D btlItemCounts201 btlItemCounts plus 201
+battle D_001650A1 btlItemCounts301 btlItemCounts plus 301, two hundred entries
+battle D_00165231 btlItemCounts701 btlItemCounts plus 701
+battle D_0016548F btlSkipResultsFlag bit 0 makes BtlExit skip BtlResultsStore
+battle D_001657F8 dbgPartyNames names by party id, the encounter page skips empty ids
+battle D_00165820 dbgEnemyNames names by enemy id, the encounter page skips empty ids
+battle D_00165D50 fxCastAuraFrame sprite frame whose u range and height the cast aura draw sets
+battle D_00166200 btlStartMessage printed on entry of BtlMain
+battle D_00166210 btlDataDirName directory changed to while loading
+battle D_00166518 btlExitBankDirName directory entered before loading the exit bank
+battle D_00166538 btlExitBankFileName file loaded into btlExitBank
+battle D_00166520 btlCommonBankDirName directory entered before loading the common bank
+battle D_00166530 btlBankReturnDirName directory restored after the banks are loaded
+battle D_0016C1D8 btlMtxTransScaleMessage printed by the stubbed matrix function, as the field copy
+battle D_0016C1E8 btlMtxScaleMessage printed by MtxScale
+battle D_0016C1F8 btlMtxPushMatrixMessage printed by MtxPushMatrix
+battle D_0016C248 moduleRelSectionPrefix 5 characters compared with ELF section names
+battle D_0016C308 btlStartTextureCalc0 njCalcTexture(0) saved on a mode 1 start
+battle D_0016C30C btlStartTextureCalc1 njCalcTexture(1) saved on a mode 1 start
+battle D_0016C318 btlNodeShapeBuffer 0x1800 buffer passed to the same slot as the field's node shape buffer
+battle D_0016D770 btlCameraProc current camera procedure, compared with BtlCamProcMotion
+battle D_0016EA98 fxCastAuraRows 12 rows cleared with fxCastAuras
+battle D_00167770 dbgLightMarkAnim sprite animation of the light page marks
+battle D_001680B0 btlMoveOtherPageGlyph glyph drawn for a move on the other list pages
+battle D_001680D0 btlMoveFirstPageGlyph glyph drawn for a move on list page 0
+battle D_001680F0 ipPanelRowGlyph glyph drawn three times down a status panel
+battle D_00168210 ipAuraEdgeKeys key frame table of IpAuraEdge
+battle D_001689A0 cmdWheelFrames sprite frames of the command wheel
+battle D_00168B20 btlCaptionActionNames caption text by action number
+battle D_00168EA0 btlAreaGlyphs glyphs indexed by the area icon table
+battle D_00169220 btlAreaGlyphIndex maps a move or item area to its glyph
+battle D_00169260 btlListMoveTitles window titles by page when the list holds moves
+battle D_001692B0 btlListItemTitles window titles by page for the item list
+battle D_001692BB btlListMarkText text measured for the mark width
+battle D_00169318 btlListEmptyRowText rendered for an empty row of the move list
+battle D_00169420 btlCaptionUnknownSkillText enemy caption for skill 5 or above
+battle D_001694C2 btlCaptionDownText party caption when hp is zero or less
+battle D_001694D4 btlCaptionHiddenText enemy caption when the popup is hidden
+battle D_001695D8 btlHudComboNameGlyphs glyphs indexed by the combo popup name
+battle D_0016A2D8 ipPanelHpDigits digit glyphs for hp on the status panel
+battle D_0016AB08 btlStartPartyAdvantageText message when the party has the jump
+battle D_0016AB1C btlStartEnemyAdvantageText message when the enemies have the jump
+battle D_0016AB40 btlResultLabelTexts five result screen labels
+battle D_0016ABA0 btlResultMoveDropText message when a drop is item 0x2BD to 0x2C4
+battle D_0016ABC8 btlResultBookDropText message when a drop is item 0x33 to 0x39
+battle D_0016ABF0 btlResultEndText last message of the drop sequence
+battle D_0016AE18 btlResultRewardGlyphs three labels beside the reward figures
+battle D_0016AE78 btlResultHeadingGlyphs two heading glyphs of the first result box
+battle D_0016AEB8 btlResultTotalGlyph drawn at totalX
+battle D_0016AED8 btlResultTitleGlyph drawn at titleX
+battle D_0016AEF8 btlResultLevelGlyphs two glyphs under each member's portrait
+battle D_0016AF18 btlResultIconGlyphs glyphs indexed by character and coin purse
+battle D_001703A4 btlTargetWheelObject pack entry 0 object drawn by the command wheel
+battle D_001703B8 btlTargetSpotObject pack entry 11 object placed at the chosen spot
+battle D_001663A0 dbgCursorMarkText blinking cursor mark, shown half the time
+battle D_001663A8 dbgCursorBlankText the other half of the blinking cursor
+battle D_001663B0 dbgSwitchOffText printed when the switch is off
+battle D_001663B8 dbgSwitchOnText printed when the switch is on
+battle D_00167348 dbgTestMenuTitleText label printed by DbgBtlTestMenu at 0x10007
+battle D_00167358 dbgTestMenuLine1Text label printed by DbgBtlTestMenu at 0x30009
+battle D_00167368 dbgTestMenuLine2Text label printed by DbgBtlTestMenu at 0x3000A
+battle D_00167378 dbgTestMenuLine3Text label printed by DbgBtlTestMenu at 0x3000B
+battle D_00167388 dbgTestMenuLine4Text label printed by DbgBtlTestMenu at 0x3000C
+field func_0019C2C0 SndGetEmitter address already named in the field symbol file; caller FldSndEmitterLoad still uses the old name
+field func_0019C308 SndSetEmitterCount address already named in the field symbol file
+field func_00212DB8 CamGet address already named in the field symbol file
+field func_00212DC8 CamLockSet address already named in the field symbol file
+field func_00234978 FieldDoGlobalCtors libgcc __do_global_ctors, the overlay copy (the library name is taken in the main program)
+field func_00234A28 FieldGccMain libgcc __main, the overlay copy (the library name is taken in the main program)
+field func_001781E8 LightStub empty, between LightSetColor and LightSetDirection
+field func_001CA250 LightStubParty empty, in the party copy of the light accessors
+field func_001D2300 LightStubTenant empty, in the tenant copy of the light accessors
+field func_00217BB8 LightStubDraw empty, in the draw copy of the light accessors
+field func_0022F990 LightStubMiniGameDraw empty, in the mini game copy of the light accessors
+field func_00204B50 SaveCardOpenStub empty, called by SaveScreenOpenWithCard before SaveCardOpen
+field func_00204B58 SaveCardCloseStub empty, called by SaveCardClose before McUnmount
+field func_002288A0 ParticleStub empty, between ParticleFindById and ParticleDrawAll
+field func_00231188 LaneGameStub empty, called each frame by the lane game update
+field func_002148B0 MtxApplyStub empty, in the matrix file, called with an object's matrix before drawing
+field func_00188BF8 DebugStatusEditPageCheck only called after DebugStatusEditDraw, returns 0x1000 for pages outside the editors
+field func_00207510 MsgNonSystemRunning returns 1 while a message runs that is not 0xExxx or 0xFxxx
+field func_00222690 FldRainWorkInit takes a buffer, sets a count of 100 and returns the end (buffer+4000); sits before FldRainStart
+field D_0023B25C gFldRainWork buffer stored by FldRainWorkInit
+field D_0023B180 gFldRainWorkCount set to 100 with the rain buffer
+field func_00232138 DbgDrawMemClear clears 16 bytes of a fixed area, in the debug drawing file
+field func_00233030 FileChunkGetPayload returns the address past an 8-byte header and a count of words; before FileChunkParse
+field D_0023646C gDebugCameraSavedPitch holds camera pitch (0x54) while FieldDebugMenu looks down on the target
+field D_00239800 gDebugInfoShow ini key sets it; FieldDebugMenu then prints the map overlay
+field D_002364A0 gDebugCameraCursor cursor row of DebugCameraPage
+field D_002364A4 gDebugCameraCursorLine screen line of the DebugCameraPage cursor
+field D_002364A8 gDebugCameraZoomMode value passed to FieldCamSetZoomMode on the camera page
+field D_002364AC gDebugCameraMode camera flag mode 0..3 on DebugCameraPage
+field D_002364B0 gDebugCameraZoomNames string table indexed by the zoom mode
+field D_002364C8 gDebugCameraFlagNames string table indexed by camera flag bit 1
+field D_00236AC0 gDebugObjectCursor cursor row of DebugObjectPage
+field D_00236AC4 gDebugObjectKind model kind passed to DebugFindModel
+field D_00236AC8 gDebugObjectNumber model number passed to DebugFindModel
+field D_00236ACC gDebugObjectPart part index passed to ChrModelGetPartByIndex
+field D_00236AD0 gDebugObjectCursorLine screen line of the DebugObjectPage cursor
+field D_00236AD4 gDebugObjectShown toggles the model's hidden flag
+field D_00236AD8 gDebugObjectPartShown toggles the part's hidden flag
+field D_00236AE8 gDebugObjectKindNames string table indexed by the model kind
+field D_00236AF8 gDebugObjectShownNames string table for the shown toggles
+field D_00236B28 gDebugScenarioFlagBase byte offset into the flags shown on the scenario page
+field D_00236B2C gDebugScenarioDigit digit column that sets the offset step on the scenario page
+field D_00236B30 gDebugScenarioFlagCursor bit cursor 0..0x15F on the scenario page
+field D_00246554 gDebugScenarioUpRepeat auto-repeat counter for the held up button
+field D_00246558 gDebugScenarioDownRepeat auto-repeat counter for the held down button
+field D_00246600 gDebugItemViewOpen cleared to leave the debug item viewer and on menu flag reset
+field D_00236E50 gSaveAreaPtr points at script variable 0x102, which indexes the area map
+field D_00237230 gSndBackgroundDucked the background sound is turned down
+field D_002467E8 gSndDuckVolume volume passed to SndSetVolume for the stream
+field D_002373EC gFieldCompassPlaceDistance square root distance to the compass place
+field D_00246A7C gFieldCompassIdleSwing per-frame swing added while the leader stands still
+field D_002372A4 gMenuCardPort card port of the save screen; printed plus 1
+field D_002372B4 gMenuCardMessageDelay 60-frame countdown after a card message
+field D_0023875C gMenuCardTimeoutText drawn when the card wait times out
+field D_0023873C gMenuCardRowText2000 row message for case 0x2000 after gMenuCardRowText
+field D_00238740 gMenuCardRowText3000 row message for case 0x3000
+field D_00238744 gMenuCardRowText4000 row message for case 0x4000
+field D_00238748 gMenuCardRowText5000 row message for case 0x5000
+field D_0023874C gMenuCardRowText6000 row message for case 0x6000
+field D_00238750 gMenuCardRowText7000 row message for case 0x7000
+field D_00238754 gMenuCardRowText8000 row message for case 0x8000
+field D_00238758 gMenuCardRowText9000 row message for case 0x9000
+field D_00238760 gMenuCardRowTextA000 row message for case 0xA000
+field D_00238708 gMenuCardFooterText second line at row 0xB under several row messages
+field D_002386FC gMenuCardMessage0Text SaveMessageDraw kind 0
+field D_00238700 gMenuCardMessage1Text SaveMessageDraw kind 1
+field D_00238718 gMenuCardMessage1EmptyText kind 1 when gMenuCardSaveEmpty
+field D_00238704 gMenuCardMessage2Text SaveMessageDraw kind 2
+field D_00238710 gMenuCardMessage3Text SaveMessageDraw kind 3
+field D_00244860 gMcErrorText0 McErrorString result 0
+field D_00244868 gMcErrorTextN1 McErrorString result -1
+field D_00244870 gMcErrorTextN100 McErrorString result -0x100
+field D_00244888 gMcErrorTextN7F McErrorString result -0x7F
+field D_00244898 gMcErrorTextN7D McErrorString result -0x7D
+field D_002448A8 gMcErrorTextNFF McErrorString result -0xFF
+field D_002448B8 gMcErrorTextNFD McErrorString result -0xFD
+field D_002448C8 gMcErrorTextNFC McErrorString result -0xFC
+field D_002448D8 gMcErrorTextNFB McErrorString result -0xFB
+field D_002448E8 gMcErrorTextNFA McErrorString result -0xFA
+field D_002448F8 gMcErrorTextNF9 McErrorString result -0xF9
+field D_00244908 gMcErrorTextNF8 McErrorString result -0xF8
+field D_00244918 gMcErrorTextNF7 McErrorString result -0xF7
+field D_00244930 gMcErrorTextNF5 McErrorString result -0xF5
+field D_00244940 gMcErrorTextNF0 McErrorString result -0xF0
+field D_00244950 gMcErrorTextUnknown McErrorString default
+field D_00244AD8 gSaveBootCommentText copied into the save header's boot comment buffer
+field D_00244AE8 gSaveVmsCommentText copied into the header's vms comment
+field D_00244AF8 gSaveFileName file name passed to the card write in SaveFileWrite
+field D_00244568 gFieldDataDirName directory loaded into gFieldDataDir
+field D_00244578 gFieldAfsDirName directory entered before loading the AFS partition tables
+field D_00244D58 gNoteLogEmptyText copied into each note log entry on reset
+field D_00244E88 gFieldPartyFileSuffix appended to the party member's file name
+field D_00244E90 gFieldPartyExtraArchiveName archive loaded for the extra party models
+field D_002450D0 gMtxTransScaleMessage printed by the stubbed MtxTransScale
+field D_002450E0 gMtxScaleMessage printed by MtxScale
+field D_002450F0 gMtxPushMatrixMessage printed by MtxPushMatrix
+field D_00246E28 gMapCollEndPoint temporary wall end point passed to MapCollPushCircle
+field D_00248698 gFieldPartyExtraActors members initialised for the extra party models
+field D_002492B0 gCamYawMatrix unit matrix rotated by the camera yaw
+field D_002492F0 gCamForwardAxis the vector (0,0,1) rotated by that matrix
+field D_00249300 gCamForward the rotated vector, used for the eye position
+field D_00249328 gCamShakenView copy of the view with offsets added, passed to njSetCamera
+field D_00249490 gFieldModelDrawBuffer set to the work buffer when the model draw functions are set up
+field D_00249494 gFieldModelDrawBuffer2 work buffer plus 0x8000
+field D_0023AF3C gFldLightAmbientIntensityCopy written with the first light's intensity alongside gFldLightAmbientIntensity
+field D_00238B10 gAreaTriggerBoxCornersSphere the 8 box corners of AreaTriggerBoxTestSphere
+field D_00238B90 gAreaTriggerBoxCorners the 8 box corners of AreaBoxCornersHit
+field D_00238F08 gEvtAreaBoxFaceNormals 6 face directions read in the event area box test
+field D_00239884 gPartyTrail gParty plus 0x44, the trail passed to ChrTrailGet
+field D_00239460 gFieldTransitionTexInfo description passed with the image pixels in the transition
+field D_00239524 gFieldKeptTablesChunk argument passed to FieldMapKeptTablesLoad once the kept files are in
+field D_00239818 gFieldNjFrameMode frame buffer argument of njChangeSystem
+field D_00239900 gMsgTexNames names of gMsgTexList
+field D_00239A50 gMenuTexNames names of gMenuTexList
+field D_002398A0 gMsgFaceTexNames names of msgFaceTexList
+field D_002378C8 gMenuWindowSlots 4 window records that MenuWindowAdd fills
+field D_00240228 gMenuItemTabPosInit initialiser of the item page tab position
+field D_00240230 gMenuItemIconsInit initialiser of the six icons on the item page
+field D_002406D0 gMenuUpgradeDrawWindowPlaces initialiser of the upgrade page windows
+field D_00240BE0 gFieldCompassAnimsInit initialiser of the compass animations
+field D_00246BCC gShopSelling read as selling by the shop draw
+field D_00246BD8 gShopBuyMenuLine line passed to ShopDrawMenuChoices on the buy page
+field D_00246BE8 gShopSellMenuLine line passed to ShopDrawMenuChoices on the sell page
+field func_001A17B8 MenuStub empty, among the menu helpers before MenuPickRandomMember
+field func_002148B8 FieldShutdownStub empty, the last call of FieldSystemShutdown
+field D_0023728C gFontDrawColor 16-bit colour FontDrawGlyph picks from gMsgTextColor
+field D_0023728E gTextDrawColor 16-bit colour TextBlitGlyph picks from gMsgTextColor
+field D_0023B2A8 gFldSkyParams returned by FldSkyParamsGet while the sky is on
+field D_00237AA0 gMenuItemAnims sprite anims of the item page headings and icons
+title func_00178040 TitleTypeSize size by record type 0x29 or 0x2A, the copy in the vector helpers file
+title func_00182FD0 TitleSndTypeSize same helper, the sound module's copy
+title func_00185DD8 MtxRotate rotates by three angles through MtxRotateXYZ, as field MtxRotate
+title func_00185FF0 TitleDoGlobalCtors libgcc __do_global_ctors, the overlay copy (the library name is taken in the main program)
+title func_001860A0 TitleGccMain libgcc __main, the overlay copy (the library name is taken in the main program)
+title D_00187AC4 gTitleStartMemFree syMallocStat first value saved at start and compared at the end
+title D_00187AC8 gTitleStartMemBiggest syMallocStat second value saved at start
+title D_00187ACC gTitleStartTextureCalc0 njCalcTexture(0) at start
+title D_00187AD4 gTitleStartTextureCalc2 njCalcTexture(2) at start
+title D_00187AD0 gTitleStartTextureCalc1 njCalcTexture(1) at start
+title D_00187AD8 gTitleEndMemFree syMallocStat first value at the end
+title D_00187ADC gTitleEndMemBiggest syMallocStat second value at the end
+title D_00187AE0 gTitleEndTextureCalc0 njCalcTexture(0) at the end
+title D_00187AE4 gTitleEndTextureCalc1 njCalcTexture(1) at the end
+title D_00187AE8 gTitleEndTextureCalc2 njCalcTexture(2) at the end
+title D_00187B70 gFontGlyphColor glyph colour in text drawing, as field
+title D_00187B72 gTextBlitColor glyph colour of the blit, as field
+title D_00187B74 gTextEdgeStyle 0 drop shadow, 1 outline, as field
+title D_00187B76 gTextFlags tested for TEXT_SECOND_PAGE, as field
+title D_00187B78 gMenuWindowSlots 4 window records that MenuTableAdd fills, as field MenuWindowAdd
+title D_00187C38 gMenuNumberTexList texture list of the number sprites
+title D_0018A3D8 gMenuBackgroundCells 8 rows of 16 tiles of the background
+title D_0018BF60 gCardTextAnims sprite anims of the load screen headings
+title D_0018C0F0 gCardRowNameAnim sprite anim drawn by id on a party row
+title D_0018D4F8 gCardRowLabelAnim label sprite on a party row
+title D_0018D3C8 gCardRowNumberAnim sprite used for the number on a party row
+title D_0018CDF0 gCardFaceAnimInit initialiser of the face anim in CardDrawFaceLevel
+title D_0018CE08 gCardWindowPlaces the load screen's four windows
+title D_0018CE78 gCardWarningAnimInit initialiser of the warning screen anim
+title D_0018CF60 gMenuNumberFirstAnimInit initialiser of the first digit anim
+title D_0018CF78 gMenuNumberOtherAnimInit initialiser of the other digit anim
+title D_0018D050 gMenuScreenIconAnim anim of MenuDrawScreenIcon
+title D_0018D7F8 gMenuPortIconAnim anim of MenuDrawPortIcon
+title D_0018C804 gCardLoadFailedText drawn when loading a slot fails
+title D_0018C808 gCardConfirmText drawn when a filled row is chosen
+title D_0018C83C gCardLoadedText drawn once the save size check passes, before the delayed load
+title D_0018C81C gCardKindMessage0Text CardDrawKindMessage kind 0
+title D_0018C820 gCardKindMessage1Text kind 1
+title D_0018C824 gCardKindMessage2Text kind 2
+title D_0018C830 gCardKindMessage3Text kind 3
+title D_0018C858 gCardRowMessage1000Text row message for case 0x1000
+title D_0018C85C gCardRowMessage2000Text row message for case 0x2000
+title D_0018C860 gCardRowMessage3000Text case 0x3000
+title D_0018C864 gCardRowMessage4000Text case 0x4000
+title D_0018C868 gCardRowMessage5000Text case 0x5000
+title D_0018C86C gCardRowMessage6000Text case 0x6000
+title D_0018C870 gCardRowMessage7000Text case 0x7000
+title D_0018C874 gCardRowMessage8000Text case 0x8000
+title D_0018C878 gCardRowMessage9000Text case 0x9000
+title D_0018C828 gCardFooterText second line under several row messages
+title D_0018CB88 gTitleRootDirName directory entered first
+title D_0018CB90 gTitleDataDirName directory entered and loaded into gTitleDataDirectory
+title D_0018CBA8 gTitleIniDirPrintFormat printed with gTitleIniDirectory
+title D_0018CD60 gCardFileNamePrefix formatted into the save file name
+title D_0018CDA0 gCardFileNameFormat format of CardFileName
+title D_0018CD70 gCardGameName the game's name a save is checked against
+title D_0018CDA8 gCardFormatFileName name passed to the card call when formatting
+title D_0018CDB8 gCardNoNameText line shown for a file without a name
+title D_0018CDE0 gCardStateDebugFormat debug print of each record's state
+title D_0018D010 gTitleDebugItem0Text title debug menu line 0
+title D_0018D020 gTitleDebugItem1Text line 1
+title D_0018D030 gTitleDebugItem2Format line 2, formatted with gTitleDebugNumber
+title D_0018D040 gTitleDebugItem3Text line 3
+title D_0018EE88 gMtxTransScaleMessage printed by the stubbed MtxTransScale
+title D_0018EE98 gMtxScaleMessage printed by MtxScale
+title D_0018EEA8 gMtxPushMatrixMessage printed by MtxPushMatrix
+ending func_00178040 EndingTypeSize size by record type 0x29 or 0x2A, the copy in the vector helpers file
+ending func_0017B4A0 EndingSndTypeSize same helper, the sound module's copy
+ending func_0017DD60 MtxRotate rotates by three angles through MtxRotateXYZ, as field MtxRotate
+ending func_0017DF60 EndingMtxApplyStub empty after MtxTransformFull, as the field copy
+ending func_0017DF68 EndingMtxStub empty, second of the two after MtxTransformFull
+ending func_0017DFC8 EndingDoGlobalCtors libgcc __do_global_ctors, the overlay copy (the library name is taken in the main program)
+ending func_0017E078 EndingGccMain libgcc __main, the overlay copy (the library name is taken in the main program)
+ending D_0017FA08 gEndingPrintColor argument of njPrintColor at init
+ending D_0017FA18 gEndingRollAnim the background cell and line textures, with their count
+ending D_0017FA40 gEndingBackgroundSprite sprite using endingTexList and that anim
+ending D_0017FA6C gEndingStartMemFree syMallocStat first value at start
+ending D_0017FA70 gEndingStartMemBiggest syMallocStat second value at start
+ending D_0017FA74 gEndingStartTextureCalc0 njCalcTexture(0) at start
+ending D_0017FA7C gEndingStartTextureCalc2 njCalcTexture(2) at start
+ending D_0017FA78 gEndingStartTextureCalc1 njCalcTexture(1) at start
+ending D_0017FA80 gEndingEndMemFree syMallocStat first value at the end
+ending D_0017FA84 gEndingEndMemBiggest syMallocStat second value at the end
+ending D_0017FA88 gEndingEndTextureCalc0 njCalcTexture(0) at the end
+ending D_0017FA8C gEndingEndTextureCalc1 njCalcTexture(1) at the end
+ending D_0017FA90 gEndingEndTextureCalc2 njCalcTexture(2) at the end
+ending D_0017FACC gFontGlyphColor glyph colour in text drawing, as field
+ending D_0017FACE gTextBlitColor glyph colour of the blit, as field
+ending D_0017FAD0 gTextEdgeStyle 0 drop shadow, 1 outline, as field
+ending D_0017FAD2 gTextFlags tested for TEXT_SECOND_PAGE, as field
+ending D_001826D8 gEndingTexNames names of endingTexList
+ending D_00182864 gEndingMsgFile file read into memory and passed to MsgSetMapData
+ending D_00182878 gTextSecondPage second text page, as the title program
+ending D_00183188 gTextWorkEnd end of the text work memory, as the title program
+ending D_00182F00 gEndingDataDirName directory entered before the archive is opened
+ending D_00183080 gEndingSoundDirName directory entered in SoundInit
+ending D_00183088 gEndingSoundBankName sound bank file opened in SoundInit
+ending D_00183090 gMtxTransScaleMessage printed by the stubbed MtxTransScale
+ending D_001830A0 gMtxScaleMessage printed by MtxScale
+ending D_001830B0 gMtxPushMatrixMessage printed by MtxPushMatrix
+copylogo func_001085E0 LogoFadeStub empty, first function of the fade file
+copylogo D_0010AC98 gLogoFrames start may skip the logo only once this reaches 240
+battle btlMovieWork btlMovieParamsWork a word of btlMovieParams (+0x14, MoviePlayerParams.work), only reached through it now
+battle BtlUnitsSetSpeed BtlUnitsSetFade it writes Actor.fade (+0xC), which UnitDraw takes for how solid a unit is, not the speed
+battle TextGlyphBlit TextGlyphBlitWithShadow of the two copies it is the one that draws a shadow
+battle TextGlyphBlitShadowed TextGlyphBlitPlain it draws no shadow, TextRender takes it with flag 0x400
+battle BtlSortListAlloc12 Point3ColAlloc a NJS_POINT3COL (points of 12 bytes, colours, no texture places, count), as the drawing functions of Ninja take
+battle BtlSortListFree12 Point3ColFree frees what Point3ColAlloc makes
+battle BtlSortListAlloc Point2ColAlloc the same for a NJS_POINT2COL, points of 8 bytes
+battle BtlSortListFree Point2ColFree frees what Point2ColAlloc makes
+battle BtlKeyListAlloc12 Point3ColTexAlloc a NJS_POINT3COL with places in the texture too
+battle BtlKeyListFree12 Point3ColTexFree frees what Point3ColTexAlloc makes
+battle BtlKeyListAlloc8 Point2ColTexAlloc the same for a NJS_POINT2COL
+battle BtlKeyListFree8 Point2ColTexFree frees what Point2ColTexAlloc makes
+field LightSetAngleDraw LightSetSpotAnglesDraw the copy of LightSetSpotAngles<suffix> in chr_model.c; sets the two spot angles
+field GphWipeDrawStripB FldBgDraw1024x512Single draws picture kind 6 of FldBgDraw, 1024 by 512 in one texture; not a wipe
+field GphWipeDrawStripA FldBgDraw1024x1024Single draws picture kind 7 of FldBgDraw, 1024 by 1024 in one texture; not a wipe
+all D_003FEA10 _sceDmaSendMStr the string sceDmaSendM prints
+all D_003FEA38 _sceDmaSyncNStr the string sceDmaSyncN prints
+all D_003FEA60 _sceDmaLastSyncTimeStr the string sceDmaLastSyncTime prints
+all D_003FEA90 _sceDmaCallbackStr the string sceDmaCallback prints
+all D_003FEAB8 _scePadDmaErrorStr the string _scePadSendActDirect prints when the DMA cannot be queued
+all D_003FEB00 _scePadVersionErrorStr the first string scePadInit prints when the IOP module's version differs
+all D_003FEB28 _scePadVersionStr the format scePadInit prints with the two versions
+all D_003FF05C _coshfHuge the constant coshf returns on overflow
+all D_003FF104 _log10fNegInf the constant log10f returns for zero
+field MapWallSlideCylinder MapWallGatherChain MapWallSlide calls it for MAP_WALL_CHAIN walls; files the sides near a place
+field MapWallSlideSegment MapWallGatherCircle MapWallSlide calls it for MAP_WALL_CIRCLE walls; files the circle
+field MapWallAllocCylinder MapWallAllocCircle allocates a MAP_WALL_CIRCLE wall
+battle fxStatusIcons fxStatusIconsFrom1 the array really begins at 0x0016EA98 (D_0016EA98), 12 units of 8 icons, entry 0 unused; this address is entry 1 of unit 0
+battle FxTrailUpdate PointTrailsUpdate takes a sample of each of pointTrails
+battle FxTrailDraw PointTrailsDraw draws all of pointTrails
+battle FxTraceStopAll FxTraceStop ends the traces of the one unit given
+field FldMoveCmdUpdateGlobal1 FldMoveCmdUpdateFade runs MOVE_CMD_FADE commands (screen fade)
+field FldMoveCmdUpdateGlobal2 FldMoveCmdUpdateParty runs MOVE_CMD_PARTY commands
+field FldMoveCmdUpdateGlobal3 FldMoveCmdUpdateLight runs MOVE_CMD_LIGHT commands
+field FldMoveCmdUpdateGlobal4 FldMoveCmdUpdateModel runs MOVE_CMD_MODEL commands (model colour)
+field FldMoveCmdGlobalAdd11 FldMoveCmdFadeColor queues a screen fade colour change
+field FldMoveCmdGlobalAdd12 FldMoveCmdFadeLevel queues a screen fade level change
+field FldMoveCmdGlobalAdd21 FldMoveCmdGuestFlyOff queues party command 1, which calls GuestFlyOffStep
+field FldMoveCmdGlobalAdd22 FldMoveCmdHoldMember party command 2, sets bit 0x1000 of a member for some frames
+field FldMoveCmdGlobalAdd23 FldMoveCmdGatherParty party command 3 gathers the members at the leader
+field FldMoveCmdGlobalAdd24 FldMoveCmdHoldInputDark party command 4 locks input while the fade level is over 0.5
+field FldMoveCmdGlobalAdd31 FldMoveCmdLightMove light command 1 moves to a place
+field FldMoveCmdGlobalAdd32 FldMoveCmdLightPulse light command 2 pulses the colour with a sine
+field FldMoveCmdGlobalAdd41 FldMoveCmdModelFade model command 1 fades intensity
+field FldMoveCmdGlobalAdd42 FldMoveCmdModelGlow model command 2 swings the intensity

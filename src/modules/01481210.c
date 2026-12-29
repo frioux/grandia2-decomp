@@ -35,8 +35,8 @@ void func_01481210(s32 a0, s32 a1) {
             M(s32, a1, 0x30)++;
             break;
         case 1:
-            BtlUnitsSetSpeed(M(s32, a0, 0x18), 7, 0.0f);
-            BtlUnitsSetSpeed(M(s32, a0, 0x18), 1, 1.0f);
+            BtlUnitsSetFade(M(s32, a0, 0x18), 7, 0.0f);
+            BtlUnitsSetFade(M(s32, a0, 0x18), 1, 1.0f);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             M(s32, a1, 0x30)++;
@@ -63,8 +63,8 @@ void func_01481210(s32 a0, s32 a1) {
             M(s32, a1, 0x30)++;
             break;
         case 1:
-            BtlUnitsSetSpeed(M(s32, a0, 0x18), 7, 0.0f);
-            BtlUnitsSetSpeed(M(s32, a0, 0x18), 2, 1.0f);
+            BtlUnitsSetFade(M(s32, a0, 0x18), 7, 0.0f);
+            BtlUnitsSetFade(M(s32, a0, 0x18), 2, 1.0f);
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             M(s32, a1, 0x2c) = 0;

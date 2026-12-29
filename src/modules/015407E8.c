@@ -33,8 +33,8 @@ void FxMod154Update(s32 a0) {
     case 1:
         func_01540058(a0, v8);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v4, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v4, 1, 1.0f);
+            BtlUnitsSetFade(v4, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v4, 1, 1.0f);
         } else if (!(M(s32, v8, 0x8))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -108,8 +108,8 @@ void FxMod154Update(s32 a0) {
         break;
     case 7:
         M(s32, a0, 0x8)++;
-        BtlUnitsSetSpeed(v4, 7, 0.0f);
-        BtlUnitsSetSpeed(v4, 2, 1.0f);
+        BtlUnitsSetFade(v4, 7, 0.0f);
+        BtlUnitsSetFade(v4, 2, 1.0f);
         break;
     case 8:
         if (*(s32 *)(*(s32 *)btlMoviePlayerPtr)) {
@@ -190,8 +190,8 @@ void FxMod154Update(s32 a0) {
         break;
     case 9:
         if (!((M(s32, a0, 0xc) < 33) || !(M(s32, a0, 0xc) < 65))) {
-            BtlUnitsSetSpeed(v4, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 7, (((f32)((M(s32, a0, 0xc)) - 32)) / 32.0f));
+            BtlUnitsSetFade(v4, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 64) {
             *(s32 *)a0 = 0;

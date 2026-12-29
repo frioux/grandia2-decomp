@@ -1,10 +1,6 @@
 /* Sony PS2 SDK library code: see THIRD_PARTY.md. */
 #include "common.h"
-
-typedef struct {
-    u32 header[9];
-    void *serve;
-} sceSifClientData;
+#include "sce_sif.h"
 
 #define UNCACHED(p) ((u32)(p) | 0x20000000)
 extern s32 _sceCdSCmdSema;

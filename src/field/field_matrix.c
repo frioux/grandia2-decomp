@@ -20,9 +20,9 @@ typedef struct {
     f32 unkC;
 } SFieldVecDot_arg1;
 
-extern s32 D_002450D0;
-extern s32 D_002450E0;
-extern s32 D_002450F0;
+extern s32 gMtxTransScaleMessage;
+extern s32 gMtxScaleMessage;
+extern s32 gMtxPushMatrixMessage;
 
 void MtxTransform(f32 *in, f32 *out, s32 full) {
     f32 v[4];
@@ -119,7 +119,7 @@ void MtxRotateXYZ(s32 x, s32 y, s32 z) {
 }
 
 void MtxTransScale(f32 x, f32 y, f32 z) {
-    scePrintf(&D_002450D0);
+    scePrintf(&gMtxTransScaleMessage);
 }
 
 void MtxTranslateVec(f32 *pos) {
@@ -149,12 +149,12 @@ void MtxScaleV(void) {
 }
 
 void MtxScale(f32 fparg0, f32 fparg1, f32 fparg2) {
-    scePrintf(&D_002450E0);
+    scePrintf(&gMtxScaleMessage);
     MtxTransScale(fparg0, fparg1, fparg2);
 }
 
 void MtxPushMatrix(void) {
-    scePrintf(&D_002450F0);
+    scePrintf(&gMtxPushMatrixMessage);
 }
 
 f32 VuVecDot(SFieldVecDot_arg0 *arg0, SFieldVecDot_arg1 *arg1) {
@@ -175,8 +175,8 @@ void MtxTransformFull(s32 a0, s32 a1) {
     MtxTransform(a0, a1, 1);
 }
 
-void func_002148B0(void) {
+void MtxApplyStub(void) {
 }
 
-void func_002148B8(void) {
+void FieldShutdownStub(void) {
 }

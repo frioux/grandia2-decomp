@@ -19,7 +19,7 @@ void FxMod146MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
         if (a1 >= 68) {
             M(s32, v14, 0x14)++;
             M(s32, v14, 0x20) = 0;
-            BtlUnitsSetSpeed(M(s32, v10, 0x18), 7, 0.0f);
+            BtlUnitsSetFade(M(s32, v10, 0x18), 7, 0.0f);
             *(s32 *)(*(s32 *)btlFlareStrengthPtr) = 0;
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
         }

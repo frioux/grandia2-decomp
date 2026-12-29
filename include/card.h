@@ -1,4 +1,4 @@
-/* The title program's memory card screen. */
+/* The memory card screens of the title and field programs. */
 #ifndef CARD_H
 #define CARD_H
 
@@ -85,11 +85,18 @@ typedef struct {
     u8 pad7;
 } CardDate;
 
+/* the card library's answer to mcAnalyzeSaveImage */
+typedef struct {
+    u8 pad0[0x58];
+    s32 contents;
+} SaveImageInfo;
+
 /* CardSummary.state (and a port's result), besides 0 for a save */
 #define CARD_MSG_UNREADABLE 1
 #define CARD_MSG_FAILED 2
 #define CARD_ERR_NO_CARD 0xFFFFFF01     /* -255 */
 #define CARD_ERR_DISCONNECTED 0xFFFFFF03 /* -253 */
+#define CARD_ERR_OTHER_GAME (-0xBF)
 
 /* gCardScreenPhase */
 enum {

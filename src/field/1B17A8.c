@@ -71,7 +71,7 @@ typedef struct {
     s32 column[3];
 } Columns;
 
-extern Windows D_002406D0;
+extern Windows gMenuUpgradeDrawWindowPlaces;
 extern Columns gMenuUpgradeIcons;
 extern s32 gMenuState[];
 extern s32 gMenuMemberCount;
@@ -125,7 +125,7 @@ extern s32 SetSkillBookLevelTotal(s32 item);
 
 void MenuUpgradeDrawPage(void) {
     NJS_SPRITE sprite;
-    Windows windows = D_002406D0;
+    Windows windows = gMenuUpgradeDrawWindowPlaces;
     Place place;
     Member *member = gMembers;
     Item *items = gItemTable;

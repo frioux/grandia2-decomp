@@ -31,8 +31,8 @@ void FxMod147Update(s32 a0) {
         func_014702F0(a0, v8);
         if (M(s32, a0, 0xc) < 33) {
             vC = (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            BtlUnitsSetSpeed(v4, 7, vC);
-            BtlUnitsSetSpeed(v4, 1, 1.0f);
+            BtlUnitsSetFade(v4, 7, vC);
+            BtlUnitsSetFade(v4, 1, 1.0f);
         } else if (!(M(s32, v8, 0x8))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -90,13 +90,13 @@ void FxMod147Update(s32 a0) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, (vC * vC), 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, (vC * vC), 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, (vC * vC), 1.0f, 1.0f, 1.0f);
-            BtlUnitsSetSpeed(v4, 1, (1.0f - vC));
+            BtlUnitsSetFade(v4, 1, (1.0f - vC));
         } else if (M(s32, a0, 0xc) == 64) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, 1.0f, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, 1.0f, 1.0f, 1.0f, 1.0f);
-            BtlUnitsSetSpeed(v4, 1, 0.0f);
+            BtlUnitsSetFade(v4, 1, 0.0f);
             EnvSkySetColor(0.0f, 0.0f, 0.0f);
             EnvStageSetFlags(0);
         } else if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
@@ -114,8 +114,8 @@ void FxMod147Update(s32 a0) {
             CameraStart(1, 96, 0, 0);
         }
         if (!((M(s32, a0, 0xc) < 65) || !(M(s32, a0, 0xc) < 97))) {
-            BtlUnitsSetSpeed(v4, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 7, (((f32)((M(s32, a0, 0xc)) - 64)) / 32.0f));
+            BtlUnitsSetFade(v4, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) == 96) {
             *(s32 *)a0 = 0;

@@ -2,12 +2,12 @@
 #include "common.h"
 
 extern s32 gCtorsRun;
-extern void func_00185FF0(void);
+extern void TitleDoGlobalCtors(void);
 
-/* runs func_00185FF0 the first time only */
-void func_001860A0(void) {
+/* runs TitleDoGlobalCtors the first time only */
+void TitleGccMain(void) {
     if (gCtorsRun == 0) {
         gCtorsRun = 1;
-        func_00185FF0();
+        TitleDoGlobalCtors();
     }
 }

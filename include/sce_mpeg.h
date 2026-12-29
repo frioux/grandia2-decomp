@@ -50,8 +50,8 @@ typedef struct SceMpegPredArg {
 typedef struct SceMpegMbSlot {
     u8 *predBuf;
     u32 blockBuf;
-    s32 predSrcA[4];
-    s32 predSrcB[4];
+    u8 *predSrcA[4];
+    u8 *predSrcB[4];
     void (*predFuncA[4])(void *);
     void (*predFuncB[4])(void *);
     SceMpegPredArg predArgA[4];

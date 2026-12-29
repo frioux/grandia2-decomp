@@ -27,10 +27,10 @@ pragma, it has a module of its own.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `map_wall` | 1DB7F8-1DB8F8 | the list of extra walls |
-| `map_coll` | 1DB8F8-1DDDC8 | the grid of map polygons: filling it, finding the polygons near a figure, sliding along walls, ground height, `MapCollMove` |
-| `map_coll_resolve` | 1DDF58-1DE358 | pushing a figure out of the polygons it overlaps |
-| `map_coll_poly` | 1DE580-1DF850 | the geometry tests against one polygon, map borders and hit areas |
+| `map_wall` | 1DB7F8-1DB8F8 | the list of extra walls (`MapWall`: chains and circles) |
+| `map_coll` | 1DB8F8-1DDDC8 | the grid of model nodes by place, gathering the triangles, walls and event areas near a move, ground height, `MapCollMove` (`include/field_mappoly.h`, `field_mapwall.h`) |
+| `map_coll_resolve` | 1DDF58-1DE358 | changing a move for the polygons it gathered: walls slide, floors and steps set the height |
+| `map_coll_poly` | 1DE580-1DF850 | the geometry tests against one polygon, border sides, round walls and hit areas |
 | `map_coll_hta` | 1DFE78-1E0488 | hit areas against cylinders and capsules |
 | `evt_area` | 1E0488-1E2158 | event areas (boxes, cylinders, capsules): testing who is inside and reporting it |
 | `map_path` | 1E4898-1E60D8 | paths: splines and straight pieces resampled into steps |
@@ -41,25 +41,34 @@ still assembly (`parked/field/` has the near misses).
 ## Occasion objects
 
 "OCC" objects are the map's working parts: doors, switches, moving floors,
-traps (`include/field_occ.h`). Each has a kind, which picks its handlers from
-tables indexed by kind.
+traps (`include/field_occ.h`). Each has a kind (`OCC_KIND_*`), which picks its
+handlers from six tables indexed by kind (begin, end, and a first frame and
+each later frame, forwards and backwards), and that kind's parameters, a
+member of `OccParams`.
+
+An object sleeps until the event area it names (or its condition) wakes it.
+`OccUpdate` then takes it through `OCC_STATE_*`: the condition is checked, it
+waits `startDelay`, then `delay`, runs forward for as long as its `timer` is
+set, and then either ends, starts over (`OCC_FLAG_LOOPS`) or waits `backDelay`
+and runs backwards (`OCC_FLAG_TWO_WAY`). `occ_convert` unpacks the map's
+records, which hold the same things kind by kind.
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
 | `occ` | 1E2158-1E4898 | allocating and finding the objects, their update, calls between them |
-| `occ_op_object` | 1E60D8-1E7A70 | operations on a model, a character or an event area |
-| `occ_op_move` | 1E7A70-1E9178 | handlers: moving, changing map |
+| `occ_op_object` | 1E60D8-1E7A70 | the handlers' copies of the vector helpers, and setting and reading places, angles, sizes and motions of objects, characters, event areas and lights |
+| `occ_op_move` | 1E7A70-1E9178 | handlers: moving things, changing map, showing a message |
 | `occ_op_turn` | 1E9178-1EAD08 | handlers: rotating and scaling |
 | `occ_op_switch` | 1EAD08-1EC168 | handler: switches |
-| `occ_op_anim` | 1EC168-1ED008 | handlers: fading, motions, flipping parts |
+| `occ_op_anim` | 1EC168-1ED008 | handlers: fading a character or the lens flare, motions, flipping through parts |
 | `occ_op_path` | 1ED008-1ED508 | handlers: following a path |
 | `occ_op_part_pair`, `..._back_start`, `..._back` | 1ED508-1EDB40 | handlers: two parts moving together |
-| `occ_op_trap` | 1EDB40-1EF830 | handlers: traps, camera, shaking, sound, ladders, walking a character |
-| `occ_op_env` | 1EF830-1F0638 | handlers: fog, frame and texture animation, lights, scrolling textures |
-| `occ_op_state` | 1F0638-1F0B78 | handlers: changing the field's state, movies, background |
+| `occ_op_trap` | 1EDB40-1EF830 | handlers: traps, hiding by camera angle, camera scripts, shaking, sounds, draw radius and visibility, character flags, ladders, sending characters somewhere |
+| `occ_op_env` | 1EF830-1F0638 | handlers: fog and screen fades, texture animation, lights, scrolling textures, hanging a model on another |
+| `occ_op_state` | 1F0638-1F0B78 | handlers: flags, input lock, mini games and the fog's return, movies, background pictures |
 | `occ_op_effect` | 1F0B78-1F1600 | handlers: pulsing, collapsing parts, wipes, rain |
 | `occ_op_timed` | 1F1600-1F1F00 | handlers: timed motions, character flags, lens flares |
-| `occ_op_math` | 1F1F00-1F2408 | interpolation, easing, angle wrapping |
+| `occ_op_math` | 1F1F00-1F2408 | a tween's point, easing, angle wrapping, flags over a part tree, random spread |
 | `occs` | 1F2408-1F3510 | the second kind of object: conditions on event flags and areas that wake lists of commands |
 | `fld_math` | 1F3510-1F3AE8 | yaw between points |
 
@@ -80,6 +89,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | Module | Addresses | What it does |
 | --- | --- | --- |
 | `map_load` | 1FD858-200348 | reading a map's files (kept and cached ones too), filling the model pools and tracks from their chunks |
+| `mdl_file_load` | 200348-200550 | taking a map file's models into the tables they belong to |
 | `map_setup` | 200550-200968 | setting up everything a loaded map holds |
 | `light_load` | 200968-200D30 | the point lights, from their records, attached to a character or object part |
 | `map_model_place` | 200D30-200F88 | the map's models, added to the objects and the polygon grid |
@@ -96,8 +106,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | `cam_config_load` | 203F50-2041E0 | camera settings, sound distance and footstep sounds |
 | `map_entrance` | 2041E0-2042E0 | the list of entrances and finding one |
 
-`MdlFileLoadTables` (200348) and `ChrTenantSetupRecord` (202C58) are still
-assembly.
+`ChrTenantSetupRecord` (202C58) is still assembly.
 
 ## The memory card
 
@@ -138,11 +147,11 @@ The module files of `src/field/` from `save` on, in address order.
 | 204AE0–206718 | `save` | saving and loading: the memory card state machine, the save data built from the game state, the save screen rows |  |
 | 206718–206850 | `field_pad` | reads the controllers once a frame |  |
 | 206850–207450 | `field_ini` | the settings file read at start: start map, party, flags, money, items | `field_heap`, `field_read`, `field_vars`, `model_draw` |
-| 207450–207950 | `field_vars` | state the whole field shares: scratch arena, state and error codes, script flags and variables, input lock, note log |  |
+| 207450–207950 | `field_vars` | state the whole field shares: state and error codes, script flags and variables, input lock, note log |  |
 | 207950–2082E8 | `field_read` | retrying wrappers for the archive and directory library, the background read queue | `field_heap` |
-| 2082E8–208DD0 | `field_heap` | the arenas and the field heap with its record of allocations | `field_matrix` |
+| 2082E8–208DD0 | `field_heap` | the static arenas (never freed) and the field heap with its record of allocations | `field_matrix` |
 | 208DD0–209678 | `mdl_pool` | the model pool: choosing a pool, allocating from it, laying it out | `field_matrix`, `chr_model` |
-| 209678–209700 | `mdl_pool_clear` | empties the model pool (alone: built with the old assembler) | `chr_model` |
+| 209678–209700 | `mdl_pool_clear` | empties a model pool (alone: built with the old assembler) | `chr_model` |
 | 209700–209FE0 | `mdl_model` | character models in the pool: copying trees, cloning, finding nodes | `mdl_pool`, `chr_model` |
 | 209FE0–20D4D0 | `party` | the party: placing and animating its models, loading their files, membership | `field_read`, `mdl_model`, `field_matrix`, `field_heap`, `field_tex`, `mdl_pool`, `chr_model`, `field_vars`, `file_chunk` |
 | 20D4D0–20E020 | `fld_obj` | the map's objects: models, textures, motions, drawing | `mdl_pool`, `chr_model`, `field_matrix`, `mdl_model`, `clip`, `mdl_pool_clear` |
@@ -155,9 +164,9 @@ The module files of `src/field/` from `save` on, in address order.
 | 21A548–21B190 | `model_draw` | drawing model chunks: modes, billboards, scrolling textures, triangle counts | `field_matrix`, `point_light`, `fog` |
 | 21B190–21C228 | `shadow` | shadows on the ground under objects, the party and townspeople | `field_matrix`, `chr_model`, `clip`, `dbg_draw`, `point_light`, `view_frustum` |
 | 21C228–21D020 | `clip` | model parts and chunks: hiding, finding strips and materials, bounds | `field_matrix` |
-| 21D020–21EC18 | `part_tex` | textures swapped onto model parts (faces and the like), node matrices | `field_matrix`, `chr_model`, `node_matrix` |
+| 21D020–21EC18 | `part_tex` | models attached to parts of other models (a thing in a hand): a table of the parts in use and their matrices | `field_matrix`, `chr_model`, `node_matrix` |
 | 21EC18–21EED8 | `node_matrix` | the matrix of one node of a model (alone: built with the old assembler) | `field_matrix`, `chr_model` |
-| 21EED8–221788 | `backdrop` | map backgrounds drawn as large tiled pictures, two strip wipes | `field_read`, `field_matrix`, `field_tex`, `field_heap`, `file_chunk`, `fog` |
+| 21EED8–221788 | `backdrop` | pictures behind a map, in eight sizes, each cut into the textures it needs | `field_read`, `field_matrix`, `field_tex`, `field_heap`, `file_chunk`, `fog` |
 | 221788–2226B0 | `fog` | fog, screen fades and dimming, the screen saver | `field_matrix`, `field_vars`, `wipe` |
 | 2226B0–225498 | `rain` | rain and the ground it lands on, the lens flare | `field_heap`, `camera` |
 | 225498–2263A8 | `sky` | loads a map's sky and draws it behind the scene | `field_read`, `field_matrix`, `field_tex`, `field_heap`, `file_chunk`, `fog` |
@@ -165,7 +174,7 @@ The module files of `src/field/` from `save` on, in address order.
 | 228058–229AF8 | `particle` | particle emitters and particles | `field_matrix`, `dbg_draw`, `field_vars`, `fog` |
 | 229AF8–22A930 | `wipe` | screen wipes between scenes | `field_heap`, `field_vars` |
 | 22A930–22E208 | `mini_game` | the pulling mini game: player against rival, gauges, sounds | `field_matrix`, `camera`, `chr_model`, `party`, `wipe` |
-| 22E208–231A28 | `lane_game` | the lane mini game: a runner, targets, a hazard, the score | `field_matrix`, `chr_model`, `camera`, `fld_obj`, `party`, `point_light` |
+| 22E208–231A28 | `lane_game` | the lane mini game: a runner, targets, a thing that falls on the runner, the score | `field_matrix`, `chr_model`, `camera`, `fld_obj`, `party`, `point_light` |
 | 231A28–233048 | `dbg_draw` | debug drawing of boxes, lines, spheres, cylinders and digits | `field_matrix`, `chr_model` |
 | 233048–2333A0 | `file_chunk` | splits a chunked file and fixes up its pointers |  |
 | 2333A0–234920 | `field_tex` | the loaded textures by map, loading, releasing and swapping them | `field_matrix`, `mdl_model`, `field_heap`, `field_vars` |
@@ -184,14 +193,26 @@ slot tables and into the lower part of the program are not in it.
 Several original source files begin with a `...TypeSize` function followed by
 their own copy of the same vector helpers, named with the file's suffix
 (`VecAddDirParty`, `VecAddDirCam` and so on), and some by copies of the model
-node accessors (`Obj...`, `ChrObj...`) and light setters. The copies are written
-once each way in natural C and repeated per file; this is what places the file
-boundaries above.
+node accessors (`Obj...`, `ChrObj...`) and light setters. The
+originals were static functions of a header, so ours are in headers too:
+`field_vec_funcs.h`, `field_obj_funcs.h` and `field_light_funcs.h`, included
+once by each file with its suffix defined. `tools/binaries.py`
+(`with_shared_functions`) tells the other tools which functions a file gets
+that way. This is what places the file boundaries above.
 
 ### Shared structures
 
-`include/field_parts.h` has what the templated helpers use and
-`include/field_mdlpool.h` the model pool. `point_light.c` has one light
-structure for the map's table and one for the view's list. Elsewhere files still
-carry several local views of one object, and casts where two of them disagree
-about a global (`camera.c`, `rain.c`, `party.c`).
+| Header | What |
+| --- | --- |
+| `field_node.h` | `FieldNode`, a node of a model's tree |
+| `field_model.h` | `ChrModel`, a placed model: its transform, motion, colour and the root of its tree; parts with models attached |
+| `field_mdlpool.h` | the model pools |
+| `field_party.h` | `FieldActor`, a member as the field walks it about; `Party`; `PartyTrail`, where the leader has been |
+| `field_light.h` | `FieldLight`, a light of the map |
+| `field_map.h` | `MapConfig`, what a map sets for the camera, the battle and the times of day (`MapTimeSetting`: ambient light, sun, fog) |
+| `field_tex.h`, `field_chunk.h` | the loaded textures; files made of chunks |
+| `field_heap.h`, `field_read.h` | the arenas and the heap; reading files |
+
+A node and a model both begin with flags and a position but at different
+offsets: the `Obj...` helpers place a model, the `ChrObj...` ones mostly a node
+of its tree.

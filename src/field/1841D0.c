@@ -47,8 +47,8 @@ extern s8 gDebugDigitColumn;
 extern s32 gDebugCursorRow;
 extern s8 gDebugMessageResult;
 extern u16 gMsgState;
-extern u16 D_0023728C;
-extern u16 D_0023728E;
+extern u16 gFontDrawColor;
+extern u16 gTextDrawColor;
 extern s32 gDebugScenarioPage;
 
 
@@ -105,17 +105,17 @@ void DebugMessageTestPage(void) {
             }
         } else if (gDebugCursorRow == 3) {
             if (gFieldPad->pressed & PAD_DOWN) {
-                D_0023728C -= 1 << (gDebugDigitColumn * 4);
+                gFontDrawColor -= 1 << (gDebugDigitColumn * 4);
             }
             if (gFieldPad->pressed & PAD_UP) {
-                D_0023728C += 1 << (gDebugDigitColumn * 4);
+                gFontDrawColor += 1 << (gDebugDigitColumn * 4);
             }
         } else if (gDebugCursorRow == 2) {
             if (gFieldPad->pressed & PAD_DOWN) {
-                D_0023728E -= 1 << (gDebugDigitColumn * 4);
+                gTextDrawColor -= 1 << (gDebugDigitColumn * 4);
             }
             if (gFieldPad->pressed & PAD_UP) {
-                D_0023728E += 1 << (gDebugDigitColumn * 4);
+                gTextDrawColor += 1 << (gDebugDigitColumn * 4);
             }
         } else if (gDebugCursorRow == 1) {
             switch (gDebugDigitColumn) {
@@ -161,8 +161,8 @@ void DebugMessageTestPage(void) {
     njPrint(0x10006, STR_0023DBC0, ((Sticks *)gFieldPad)->rightX, ((Sticks *)gFieldPad)->rightY);
     njPrint(0x10007, STR_0023DBD8, gFieldPad->held);
     njPrint(0x10008, STR_0023DBE8, gFieldPad->pressed);
-    njPrint(0x10009, STR_0023DBF8, D_0023728C);
-    njPrint(0x1000A, STR_0023DC08, D_0023728E);
+    njPrint(0x10009, STR_0023DBF8, gFontDrawColor);
+    njPrint(0x1000A, STR_0023DC08, gTextDrawColor);
     njPrint(0x1000B, STR_0023DC18, value);
     njPrint(0x1000C, STR_0023DC28, gDebugMessageId);
     njPrintColor(0xFFC0C000);

@@ -8,7 +8,7 @@ typedef struct {
     s16 soundControl; /* what sdControl command 1 takes */
 } Entry;
 
-extern s32 D_00237230;
+extern s32 gSndBackgroundDucked;
 extern s32 gSndSoundControl;
 extern s32 gSndEmittersEnabled;
 
@@ -25,7 +25,7 @@ s32 SndApplyMapSettings(void) {
     value = entry->soundControl;
     gSndSoundControl = value;
     sdControl(1, &gSndSoundControl);
-    D_00237230 = 0;
+    gSndBackgroundDucked = 0;
     handle = SndGetStreamHandle();
     if (handle >= 0) {
         if (entry->quietStream == 1) {

@@ -46,7 +46,7 @@ extern s32 btlUnitSpAttackBonus[];
 extern s32 gSpecialBattle;
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
 extern void BtlMotionSetTime(Actor *, f32);
-extern void FxTraceStopAll(s32);
+extern void FxTraceStop(s32);
 extern void BtlUnitTurnToTarget(Actor *);
 extern s32 BtlUnitAttackReaches(Actor *);
 extern void BtlFindOpenSpots(Vec2 *, s32);
@@ -128,7 +128,7 @@ void ActionPartyCombo(Actor *actor) {
                 }
             }
             SET_MOTION(actor, data->charge, data->chargeEvents, 0.0f);
-            FxTraceStopAll(actor->index);
+            FxTraceStop(actor->index);
             actor->step++;
         case 1:
             if (actor->time < 0x10) {

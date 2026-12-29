@@ -34,8 +34,8 @@ void FxMod161Update(s32 a0) {
     case 1:
         func_01610448(a0, v8);
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v4, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
-            BtlUnitsSetSpeed(v4, 1, 1.0f);
+            BtlUnitsSetFade(v4, 7, (1.0f - (((f32)(M(s32, a0, 0xc))) / 32.0f)));
+            BtlUnitsSetFade(v4, 1, 1.0f);
         } else if (!(M(s32, v8, 0x38))) {
             M(s32, a0, 0x8)++;
             M(s32, a0, 0xc) = 0;
@@ -89,10 +89,10 @@ void FxMod161Update(s32 a0) {
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, v10, 1.0f, 1.0f, 1.0f);
             movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, v10, 1.0f, 1.0f, 1.0f);
             if (M(s32, v8, 0xec) != 191) {
-                BtlUnitsSetSpeed(v4, 1, (1.0f - v10));
+                BtlUnitsSetFade(v4, 1, (1.0f - v10));
             }
         } else {
-            BtlUnitsSetSpeed(v4, 1, 0.0f);
+            BtlUnitsSetFade(v4, 1, 0.0f);
             EnvSkySetColor(0.0f, 0.0f, 0.0f);
         }
         break;
@@ -131,8 +131,8 @@ void FxMod161Update(s32 a0) {
             movSetVisible(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 0);
             break;
         case 2:
-            BtlUnitsSetSpeed(M(s32, a0, 0x18), 1, 1.0f);
-            BtlUnitsSetSpeed(M(s32, a0, 0x18), 2, 0.0f);
+            BtlUnitsSetFade(M(s32, a0, 0x18), 1, 1.0f);
+            BtlUnitsSetFade(M(s32, a0, 0x18), 2, 0.0f);
             CameraStart(0, 0, v4, BtlMod161CameraShot);
             M(s32, vC, 0x84)++;
             M(s32, M(s32, a0, 0x18), 0x50)++;
@@ -177,8 +177,8 @@ void FxMod161Update(s32 a0) {
         } else if (M(s32, a0, 0xc) == 3) {
             IpPanelSetMode(4, 16, 1);
             IpGaugeSetShown(1);
-            BtlUnitsSetSpeed(v4, 1, 0.0f);
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 1, 0.0f);
+            BtlUnitsSetFade(v4, 2, 1.0f);
             M(s32, vC, 0x84)++;
         }
         if (!(*(s32 *)(*(s32 *)btlMoviePlayerPtr))) {
@@ -205,8 +205,8 @@ void FxMod161Update(s32 a0) {
         break;
     case 13:
         if (M(s32, a0, 0xc) < 33) {
-            BtlUnitsSetSpeed(v4, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
-            BtlUnitsSetSpeed(v4, 2, 1.0f);
+            BtlUnitsSetFade(v4, 7, (((f32)(M(s32, a0, 0xc))) / 32.0f));
+            BtlUnitsSetFade(v4, 2, 1.0f);
         }
         if (M(s32, a0, 0xc) >= 64) {
             *(s32 *)a0 = 0;

@@ -105,7 +105,7 @@ void func_019FCFC8(s32 a0) {
             if (M(s32, a0, 0x4c) == 1) {
                 movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
             } else if (M(s32, a0, 0x4c) == 2) {
-                BtlUnitsSetSpeed(a0, 7, 0.0f);
+                BtlUnitsSetFade(a0, 7, 0.0f);
             }
             break;
         case 3:
@@ -126,7 +126,7 @@ void func_019FCFC8(s32 a0) {
             } else if (M(s32, a0, 0x4c) == 2) {
                 IpPanelSetMode(4, 16, 1);
                 IpGaugeSetShown(1);
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(a0, 2, 1.0f);
             }
             break;
         case 5:
@@ -149,10 +149,10 @@ void func_019FCFC8(s32 a0) {
                 movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1, v14, 1.0f, 1.0f, 1.0f);
                 movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 2, v14, 1.0f, 1.0f, 1.0f);
                 movSetVertexColor(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 3, v14, 1.0f, 1.0f, 1.0f);
-                BtlUnitsSetSpeed(0, 7, (1.0f - v14));
-                BtlUnitsSetSpeed(a0, 2, 1.0f);
+                BtlUnitsSetFade(0, 7, (1.0f - v14));
+                BtlUnitsSetFade(a0, 2, 1.0f);
             } else {
-                BtlUnitsSetSpeed(0, 7, 1.0f);
+                BtlUnitsSetFade(0, 7, 1.0f);
                 BtlMovieExit();
                 M(s32, a0, 0x50)++;
                 M(s32, a0, 0x54) = 0;

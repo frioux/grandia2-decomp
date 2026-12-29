@@ -55,7 +55,7 @@ extern void BtlUnitInfoInit();
 extern void BtlCaptionInit();
 extern void MessageInit();
 extern void MenuTacticsInit();
-extern void func_00116768();
+extern void BtlFontStub();
 extern void MessageExit();
 extern s32 btlFlareTexList[];
 extern void BtlUnitInfoUpdate();
@@ -67,10 +67,10 @@ extern void BtlCaptionDraw();
 extern void MessageDraw();
 extern void MenuTacticsDraw();
 extern s32 btlFrameCount;
-extern void BtlSortListAlloc(Shape *, s32);
+extern void Point2ColAlloc(Shape *, s32);
 extern Colour BtlMenuHueColor(f32);
 extern void BtlDrawPolygon2D(Shape *, f32, s32, s32);
-extern void BtlSortListFree(Shape *);
+extern void Point2ColFree(Shape *);
 
 void BtlMenuInit(void) {
     BtlCaptionInit();
@@ -82,7 +82,7 @@ void BtlMenuInit(void) {
 
 void BtlMenuExit(void) {
     MessageExit();
-    func_00116768();
+    BtlFontStub();
 }
 
 /* Draws a window: the shaded back, the four corners and the four edges. */
@@ -192,7 +192,7 @@ void BtlMenuDrawCursorFrame(f32 x, f32 y, f32 width, f32 height, f32 alpha, f32 
     f32 bottom;
     s32 a;
 
-    BtlSortListAlloc(&shape, 4);
+    Point2ColAlloc(&shape, 4);
     ((Colours *)shape.colours)->c[0] = BtlMenuHueColor((f32)(btlFrameCount & 0x7F) * 512.0f);
     ((Colours *)shape.colours)->c[1] = BtlMenuHueColor((f32)((btlFrameCount + 0x20) & 0x7F) * 512.0f);
     ((Colours *)shape.colours)->c[2] = BtlMenuHueColor((f32)((btlFrameCount + 0x40) & 0x7F) * 512.0f);
@@ -215,5 +215,5 @@ void BtlMenuDrawCursorFrame(f32 x, f32 y, f32 width, f32 height, f32 alpha, f32 
     xy[2] = xy[4] = right;
     xy[5] = xy[7] = bottom;
     BtlDrawPolygon2D(&shape, depth, 4, 0x40);
-    BtlSortListFree(&shape);
+    Point2ColFree(&shape);
 }

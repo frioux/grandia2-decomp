@@ -9,7 +9,7 @@ extern f32 VuVecDot(f32 *a, f32 *b);
 extern f32 InvSqrt(f32 x);
 
 /* the size in bytes that goes with a type number */
-s32 func_00178040(s16 *type) {
+s32 EndingTypeSize(s16 *type) {
     if (*type == 0x29) {
         return 0x18;
     }

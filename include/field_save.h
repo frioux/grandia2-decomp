@@ -23,18 +23,20 @@ typedef struct {
     s8 ai; /* the tactic when the whole party is set at once */
     s8 itemCount[SAVE_ITEM_COUNT];
     u8 pad344[0xE0];
+    /* the script's variables, 0x238 bytes in all. Script flags (EvtScnrFlagGet)
+     * are numbered from the first of them, so systemFlags are 0x800 and up. */
     u8 vars[0x100];
-    u8 flags524[0x20];
-    u8 flags544[0x20];
-    u8 flags564[0x10];
-    u8 flags574[0xA0];
-    u8 flags614[0x20];
-    u8 flags634[8];
-    u8 flags63C[0x10];
-    u8 flags64C[0x10];
-    f32 unk65C;
+    u8 systemFlags[0x20]; /* the first is the party, a bit for each character */
+    u8 mapVars32[0x20];   /* cleared with each new map, as are the next */
+    u8 mapVars16[0x10];
+    u8 saveFlags[0xA0];   /* SaveFlagTest's */
+    u8 varArea32[0x20];
+    u8 varArea8[8];
+    u8 varArea63C[0x10];
+    u8 varArea64C[0x10];
+    f32 gauge;            /* a battle's, handed on to the next */
     s32 screenX, screenY; /* the picture's offset */
-    u8 unk668;
+    u8 compassZone;       /* which of the map's places the compass shows */
     s8 radarGroup;
 } SaveStatus;
 

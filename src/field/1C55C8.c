@@ -5,7 +5,7 @@ extern void ShopDrawMemberCards();
 extern void ShopDrawTotals();
 extern void ShopDrawMenuChoices(s32);
 extern void ShopDrawSellList(void *, s32);
-extern s32 D_00246BE8;
+extern s32 gShopSellMenuLine;
 extern void ShopDrawConfirm(s32);
 extern s32 ShopDrawPriceLine();
 extern s32 gShopCursor;
@@ -13,7 +13,7 @@ extern s32 gShopCursor;
 void ShopDrawSellPage(s32 arg0) {
     u8 sp[32];
     s32 temp_s1;
-    temp_s1 = D_00246BE8;
+    temp_s1 = gShopSellMenuLine;
     ShopDrawTotals();
     ShopDrawMemberCards();
     if (arg0 != 0) {

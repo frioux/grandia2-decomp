@@ -15,42 +15,46 @@ extern s32 SndAlloc(s32);
 extern void SndPlay(s32, s32);
 extern void EvtScnrFlagSet(s32, s32);
 
+/* the tenant sees and hears again */
 s32 ChrTenantOpSenseOn(void *ctl, TenantChr *c) {
     if (c->record != 0) {
-        c->record->senses |= 1;
-        c->record->senses |= 4;
+        c->record->senses |= TENANT_SENSE_HEARING;
+        c->record->senses |= TENANT_SENSE_SIGHT;
         return 0;
     }
 }
 
+/* it stops seeing */
 s32 ChrTenantOpSightOff(void *ctl, TenantChr *c) {
     if (c->record != 0) {
-        c->record->senses &= ~4;
+        c->record->senses &= ~TENANT_SENSE_SIGHT;
         return 0;
     }
 }
 
+/* it sees again */
 s32 ChrTenantOpSightOn(s32 arg0, TenantChr *c) {
-    c->record->senses |= 4;
+    c->record->senses |= TENANT_SENSE_SIGHT;
     return 0;
 }
 
+/* fades the tenant in and wakes its senses */
 s32 ChrTenantOpAppear(void *ctl, TenantChr *c) {
     if (c->wait > 0) {
         c->wait--;
-    } else if (c->state == 0x11) {
-        c->flags |= 0x800;
+    } else if (c->state == TENANT_OP_APPEAR) {
+        c->flags |= TENANT_SOLID;
         c->state = 0;
         if (c->record != 0) {
-            c->record->senses |= 1;
-            c->record->senses |= 4;
+            c->record->senses |= TENANT_SENSE_HEARING;
+            c->record->senses |= TENANT_SENSE_SIGHT;
         }
         return 0;
     } else {
         c->wait = 0;
-        c->state = 0x11;
+        c->state = TENANT_OP_APPEAR;
         ChrTenantSlotsMoveAdd41(c, 0xFFFFFF, 0x1E, 1.0f, 0.0f);
-        c->flags |= 1;
+        c->flags |= TENANT_SHOWN;
     }
     return 1;
 }
@@ -59,39 +63,42 @@ static inline s32 ClearBit(s32 flags, s32 bit) {
     return flags & ~bit;
 }
 
+/* fades it out and ends its senses */
 s32 ChrTenantOpDisappear(void *ctl, TenantChr *c) {
     if (c->wait > 0) {
         c->wait--;
-    } else if (c->state == 0x12) {
-        c->flags = ClearBit(ClearBit((u16)c->flags, 1), 0x800);
+    } else if (c->state == TENANT_OP_DISAPPEAR) {
+        c->flags = ClearBit(ClearBit((u16)c->flags, TENANT_SHOWN), TENANT_SOLID);
         c->state = 0;
         if (c->record != 0) {
-            c->record->senses = ClearBit(c->record->senses, 1);
-            c->record->senses = ClearBit(c->record->senses, 4);
+            c->record->senses = ClearBit(c->record->senses, TENANT_SENSE_HEARING);
+            c->record->senses = ClearBit(c->record->senses, TENANT_SENSE_SIGHT);
         }
         return 0;
     } else {
-        c->state = 0x12;
+        c->state = TENANT_OP_DISAPPEAR;
         c->wait = 0x1E;
         ChrTenantSlotsMoveAdd41(c, 0xFFFFFF, 0x1E, 0.0f, 1.0f);
     }
     return 1;
 }
 
+/* puts other tenants on their script of having noticed the leader */
 s32 ChrTenantOpRestartAi(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     ChrTenantAiRestart(arg2, arg3);
     return 0;
 }
 
+/* an icon over its head for time frames */
 s32 ChrTenantOpShowIcon(void *ctl, TenantChr *c, s32 radius, s32 time) {
     if (c->wait > 0) {
         c->wait--;
-    } else if (c->state == 0x14) {
+    } else if (c->state == TENANT_OP_ICON) {
         c->state = 0;
         gChrTenantIconShown = 0;
         return 0;
     } else {
-        c->state = 0x14;
+        c->state = TENANT_OP_ICON;
         c->wait = time;
         gChrTenantIconShown = 1;
         gChrTenantIcon[0] = c->model->pos[0];
@@ -132,7 +139,7 @@ s32 ChrTenantOpFidget(s32 unused, TenantChr *c, s32 mode, s32 n) {
     case 3:
     case 4:
     case 5:
-        if (c->state == 0x15) {
+        if (c->state == TENANT_OP_FIDGET) {
             if ((s16) c->wait >= 4) {
                 c->wait--;
                 if (mode == 3) {
@@ -195,29 +202,29 @@ s32 ChrTenantOpFidget(s32 unused, TenantChr *c, s32 mode, s32 n) {
                 }
             } else {
                 c->state = 0;
-                c->flags |= 0x80;
-                if (c->flags & 0x8000) {
-                    c->flags = (c->flags & 0x7FFF) | 4;
+                c->flags |= TENANT_FACE_MOVE;
+                if (c->flags & TENANT_GROUND_ASIDE) {
+                    c->flags = (c->flags & ~TENANT_GROUND_ASIDE) | TENANT_GROUND;
                 }
-                if (c->flags2 & 4) {
-                    c->flags2 &= ~4;
-                    c->flags |= 0x800;
+                if (c->flags2 & TENANT2_SOLID_ASIDE) {
+                    c->flags2 &= ~TENANT2_SOLID_ASIDE;
+                    c->flags |= TENANT_SOLID;
                 }
-                c->flags &= ~0x40;
+                c->flags &= ~TENANT_POSED;
                 return 0;
             }
         } else {
-            c->state = 0x15;
-            c->flags &= ~0x80;
+            c->state = TENANT_OP_FIDGET;
+            c->flags &= ~TENANT_FACE_MOVE;
             c->wait = frames * n + 2;
-            if (c->flags & 4) {
-                c->flags = (c->flags & ~0x84) | 0x8000;
+            if (c->flags & TENANT_GROUND) {
+                c->flags = (c->flags & ~(TENANT_FACE_MOVE | TENANT_GROUND)) | TENANT_GROUND_ASIDE;
             }
-            if (c->flags & 0x800) {
-                c->flags2 |= 4;
-                c->flags &= ~0x800;
+            if (c->flags & TENANT_SOLID) {
+                c->flags2 |= TENANT2_SOLID_ASIDE;
+                c->flags &= ~TENANT_SOLID;
             }
-            c->flags |= 0x40;
+            c->flags |= TENANT_POSED;
             c->model->motion = 1;
             gChrTenantFidgetSign = 1;
             c->model->frame = 0.0f;
@@ -254,23 +261,25 @@ s32 ChrTenantOpFidget(s32 unused, TenantChr *c, s32 mode, s32 n) {
     }
 }
 
+/* wakes an occasion */
 s32 ChrTenantOpStartOccs(void *ctl, void *c, s32 id, u16 sub) {
     OccsWakeById((id / 100 << 13) + (id % 100 << 8) + sub);
     return 0;
 }
 
-/* A command handler; the last two arguments are the command's. */
+/* plays a sound */
 s32 ChrTenantOpPlaySe(s32 arg0, s32 arg1, s32 arg2, s32 sound) {
     SndPlay(SndAlloc(sound), sound);
     return 0;
 }
 
+/* hides it for good: sets the scenario flag of its record */
 s16 ChrTenantOpHide(s32 arg0, TenantChr *c) {
     TenantRecord *record = c->record;
     s16 id;
     u16 flag;
 
-    c->flags &= ~3;
+    c->flags &= ~(TENANT_SHOWN | TENANT_ACTIVE);
     id = record->flagId;
     flag = record->flagId;
     if (id != 0) {
@@ -284,6 +293,7 @@ s16 ChrTenantOpHide(s32 arg0, TenantChr *c) {
     return id;
 }
 
+/* sets one or two scenario flags */
 s32 ChrTenantOpSetFlags(s32 arg0, s32 arg1, s32 first, s32 second) {
     if (first != 0) {
         EvtScnrFlagSet(first & 0xFFFF, 1);
@@ -294,13 +304,15 @@ s32 ChrTenantOpSetFlags(s32 arg0, s32 arg1, s32 first, s32 second) {
     return 0;
 }
 
+/* leaves the ground */
 s32 ChrTenantOpGroundOff(s32 arg0, TenantChr *c) {
-    c->flags &= ~4;
+    c->flags &= ~TENANT_GROUND;
     return 0;
 }
 
+/* stands on the ground again */
 s32 ChrTenantOpGroundOn(s32 arg0, TenantChr *c) {
-    c->flags |= 4;
+    c->flags |= TENANT_GROUND;
     return 0;
 }
 
@@ -308,15 +320,15 @@ s32 ChrTenantOpGroundOn(s32 arg0, TenantChr *c) {
 s32 ChrTenantOpTurnTo(s32 who, TenantChr *c, s32 target, s32 speed) {
     s32 d;
     s32 dir;
-    s32 room[8]; /* the frame has room for them */
+    s32 room[8]; /* matching quirk: the frame has room for them */
 
     if (c->wait > 0) {
         c->wait--;
         c->dir = (((s32) ((((double) c->turnStep) * 65536.0) / 360.0)) + c->dir) & 0xFFFF;
         return 1;
     }
-    if (c->state == 0x1C) {
-        c->flags |= 0x80;
+    if (c->state == TENANT_OP_TURN) {
+        c->flags |= TENANT_FACE_MOVE;
         c->state = 0;
         c->wait = 0;
         c->model->ang[1] = ((s32) ((((double) (target - 180)) * 65536.0) / 360.0)) & 0xFFFF;
@@ -331,8 +343,8 @@ s32 ChrTenantOpTurnTo(s32 who, TenantChr *c, s32 target, s32 speed) {
         return 0;
     }
     dir = c->dir;
-    c->state = 0x1C;
-    c->flags &= ~0x80;
+    c->state = TENANT_OP_TURN;
+    c->flags &= ~TENANT_FACE_MOVE;
     d = target - ((s32) ((((double) dir) * 360.0) / 65536.0));
     while (d > 360) {
         d -= 360;
@@ -355,7 +367,8 @@ s32 ChrTenantOpTurnTo(s32 who, TenantChr *c, s32 target, s32 speed) {
     return 1;
 }
 
+/* starts the script again */
 s32 ChrTenantOpLoop(s32 arg0, TenantChr *c) {
-    c->opDone = 0;
+    c->pc = 0;
     return 1;
 }

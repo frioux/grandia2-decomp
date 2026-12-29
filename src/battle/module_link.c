@@ -48,7 +48,7 @@ typedef struct {
     u32 entsize;
 } ElfSection;
 
-extern u8 D_0016C248[];
+extern u8 moduleRelSectionPrefix[];
 
 u32 UtilReadU32LE(u8 *p, s32 offset) {
     u32 value = 0;
@@ -141,7 +141,7 @@ void *ModuleLink(u8 *file) {
     for (k = 0; k < elf->shnum; k++) {
         offset = elf->shentsize * k + elf->shoff;
         section = (ElfSection *)(file + offset);
-        if ((*(s32(**)(void *, void *, s32))strncmpSlot)(D_0016C248, names + section->name, 5) == 0) {
+        if ((*(s32(**)(void *, void *, s32))strncmpSlot)(moduleRelSectionPrefix, names + section->name, 5) == 0) {
             u8 *rels = file + section->offset;
 
             for (j = 0; j < section->size / section->entsize; j++) {

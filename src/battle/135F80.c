@@ -14,10 +14,10 @@ typedef struct {
     f32 dx;
     f32 dy;
 } Frame00135F80;
-extern const f32 D_00168210[4][9];
+extern const f32 ipAuraEdgeKeys[4][9];
 
 /* The value of row k between its key frames i - 1 and i. */
-#define L(k) ((D_00168210[k][i] - D_00168210[k][i - 1]) * time + D_00168210[k][i - 1])
+#define L(k) ((ipAuraEdgeKeys[k][i] - ipAuraEdgeKeys[k][i - 1]) * time + ipAuraEdgeKeys[k][i - 1])
 
 void IpAuraEdge(Point00135F80 *out, f32 time, Frame00135F80 *frame, f32 stretch) {
     s32 i;

@@ -16,7 +16,7 @@ typedef struct {
 extern s32 btlPhase;
 extern Level *gLevelTables;
 extern void IpPanelSetMode(s32, s32, s32);
-extern u8 D_0016AB40[5][0x12];
+extern u8 btlResultLabelTexts[5][0x12];
 extern void TextRender(void *, s32, s32);
 extern void *btlVictoryPropTexList;
 extern u8 btlResultPortraitTexList[];
@@ -127,7 +127,7 @@ void ResultListsDraw(void) {
         TextRender(&gItems[btlReward.drops[j].item], j, 0x112);
     }
     for (j = 0; j < 5; j++) {
-        TextRender(D_0016AB40[j], j + 8, 0x112);
+        TextRender(btlResultLabelTexts[j], j + 8, 0x112);
     }
 }
 

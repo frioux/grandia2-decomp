@@ -258,7 +258,7 @@ The same, from the battle overlay (0x108000-0x136000):
 | a float stored through a chain, the first field last | which values share a chain: `a.x = d.x = x;` before the sums, not each corner in turn (`func_0012CA30`) |
 | our own temporaries for values the compiler could have kept itself (a level byte, a base, a count), and no match | take them all out: `member->level++`, `next->experience` read from memory each time. gcse makes the temporaries (`func_0010A8F0`, `func_0010A540`) |
 | all of a file's registers off in each of several loops | one variable for each loop, not one for the function: a variable used in one block is allocated before the global ones (`func_00130658`, `func_0012F938`). It works the other way too, see "used for two things" above (`BtlUnitMoveToward`: `rel` holds an angle, then a constant) |
-| three floats read or written with an `addiu 4` between, then offsets 0 and 4 | `*to++ += *from++;` for each axis, a pointer variable for each walk (`func_00130658`, `FxTrailUpdate`, `func_0011B338`, `func_0012FF00`) |
+| three floats read or written with an `addiu 4` between, then offsets 0 and 4 | `*to++ += *from++;` for each axis, a pointer variable for each walk (`func_00130658`, `PointTrailsUpdate`, `func_0011B338`, `func_0012FF00`) |
 | a call's pointer in `v1` where ours has `v0`, or the reverse, and what follows shifted | the return type of the call *before*: `s32` where nothing uses it, or `void` (`njPopMatrixEx` in `func_00130658`, `njUnitVector` in `func_0012A910`) |
 | two spill slots exchanged, nothing else (score 7) | the slots follow the numbers gcse gave its registers, by a hash whose table grows with the function. The source has a few instructions more or fewer before optimising: here pointers for both sides of a sum. Add dummy assignments to see that this is it, then look for the real ones (`func_00130658`) |
 | `addiu` of a symbol and then of the field's offset, where ours has the sum in one | `do { } while (0)` in front of the statement, so probably a macro of that form (`func_0010A540`) |
@@ -292,11 +292,15 @@ of these more often than anything near the first difference:
 | a block of the disc is behind the code that follows it | macro style, `do { ... break; ... } while (0)`: a block that ends in `break` is moved out behind the next barrier (`DebugMapJumpPage`) |
 | extra `nop`s before a label, in a draft of m2c or the permuter | a leftover `do { } while (0)`. Take them all out before anything else |
 | ours joins a test with the one that set the flag | a statement between: `more = ++i < total; bits <<= 1; if (!more) { break; }` |
+| a loop's fields through two pointers in odd pairs (x and w at -12 and 0 of one, y and z at 0 and 4 of the other) | a walk with a step for each field, `*q++ = x; *q++ = y; *q++ = z; *q++ = w;`. Indexing in any spelling, and one `v->` with one `v++`, give a single pointer (`DebugSoundEmittersDraw`, 3320 to 45 with a walk in each loop) |
+| `nop`s missing before a branch back over a short distance, nothing else | `#pragma oldas`: the 1999 assembler pads it (`DebugObjectPage`, 445 to 0). Try it before looking for a loop |
 | `nor; andi 1; andi 0xFE; or` | a toggle of one bit of an `s8`: `x = (x & ~1) \| (~x & 1);` |
 | `lui; ori` of a mask where ours has `addiu -3` | the global is `u32`, not `s32` |
 
 `%hi` hoisted by gcse to every way into a test, where the disc has it at the
-test: gcse does this when any path to the test has a loop in it.
+test: gcse does this when any path to the test has a loop in it. loop.c leaves
+every loop alone that contains a `switch` with a table, so nothing is hoisted
+out of an interpreter's main loop by it.
 
 A parked draft can also be wrong in what it does: an argument left out
 (`&at` in `SePlay`), a count or an index off by one, rows of a table paired
@@ -393,6 +397,22 @@ only then look at what is left.
 | a block that leaves a loop placed after the last `case` | `goto label;`, and `label: f(); return 0;` there; written inside the loop it goes after an earlier barrier (`sdPrepare`) |
 | an initial value set in the delay slot of the test that skips the block | not set beforehand but in each `else` (`mcGetDiskInfo`) |
 | one of two loop counters zeroed after the loop's entry test | `i = 0; if (i < n) { for (row = 0; i < n; i++, row++) ...` (`dbgMenuDraw`) |
+| the block for the last item of a list stands behind the loop | the usual case first: `if (i != count - 1) { ... } else { last }` (`__th_getkeypt_main`) |
+| `movz` with a value on a copy of the default | `line = stride; if (rect->width) line = rect->width;`, not `?:` (`njReLoadRectangleTexturePartNum`) |
+| values and additions of a set of corners in another order | two passes: every value into its local, then `x0 += pos->x` for each (`thSpriteCalcCorners`) |
+| the constant of a GIF tag loaded once and shared, the disc makes it again | each half of the tag in a `u64` local of its own (`thPolygon3DAdd`) |
+| pointers walked and registers shared over the parts of a long function | one scratch pointer for all, `*p++` (`thStripEmitCulled`); or the reverse, a block with its own `i` and `out` for every loop (`thMotionGetValue`): the disc shows which by using the same or another register |
+| the registers of a macro's temporaries differ from one expansion to the next | declare them at the function's scope: a variable of one block is given its register by the local allocator, one that lives in several by the global one, after it (`njRotate`, `dbgWidgetDraw`) |
+| `sll` of the index before the `lui` of the table, or the operands of the `addu` exchanged | the index first: `index * sizeof(T) + (u32)table` (`thCnkVlistDraw`) |
+| a counter in a saved register that the disc has in `v1` | clear it after the call, not before (`thCnkVlistDraw`) |
+| the same stores at the end of two arms, merged on the disc | write them out in both arms; the compiler merges them and gives the pointers one register (`thStripGenerate`) |
+| a call in a state machine with its result unused, kept as `jal` and `return` | callbacks that return `s32`; the paths' `return -1` written out in each (`mcOnSyncResult`) |
+| code for a format that tests a masked field again and again | no local for the masked value, the expression each time (`pvrConvTexture`) |
+| a rounding done three times | a macro whose argument is evaluated each time (`dbgWidgetDraw`) |
+| only the slots of spilled variables differ | declaration order; `f32 fr1; ... u32 r7; f32 fr12;` gives them in that order (`func_002714B0`, parked) |
+| tables near each other all addressed from one register | offsets from one symbol, negative ones too: `(s32)D_002E8320 - 0x8C` (`func_002714B0`, parked) |
+| `sltu` against a 1 kept in a register | `full = 1; if (format == A \|\| format == A + 1) full = 0;` (`thEntryDraw`, parked) |
+| hand-translated assembly (`fr0`..`fr15`, `r0`..`r7` with `goto`) will not settle | no blocks with locals of their own: temporaries at the function's scope, labels and `goto` in place of `do`/`while` in the disc's order (`func_002714B0`, 6680 to 710) |
 
 ### The map's collision code, by hand (0x1DBFD8-0x1E0400)
 

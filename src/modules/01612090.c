@@ -28,7 +28,7 @@ void FxMod161MovieFrame(s32 a0, s32 a1, s32 a2, s32 a3) {
         if (a1 >= 98) {
             M(s32, v14, 0x40)++;
             EnvSkySetColor(1.0f, 1.0f, 1.0f);
-            BtlUnitsSetSpeed(M(s32, v10, 0x18), 2, 1.0f);
+            BtlUnitsSetFade(M(s32, v10, 0x18), 2, 1.0f);
             movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 4);
             v18 = 0;
             while (v18 < 8) {
