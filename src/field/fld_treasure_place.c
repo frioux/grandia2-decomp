@@ -41,83 +41,83 @@ void FldTreasurePlace(TreasureRecord *records, s32 n) {
         ChrModel *fig;
         s32 id;
         item->id = d->id;
-        item->open = 0;
+        item->lidded = 0;
         item->time = 0;
         if (gFldTreasureNextPhase > 60) {
             gFldTreasureNextPhase = 0;
         }
         switch (d->type) {
             case 0:
-                item->kind = 0;
-                item->open = 0;
+                item->kind = FLD_TREASURE_CHEST;
+                item->lidded = 0;
                 item->time = gFldTreasureNextPhase++;
                 id = ItemGetTreasureModel(d->gives[0]);
                 model = FldTreasureModelFindById(id);
                 break;
             case 1:
-                item->kind = 0;
-                item->open = 0;
+                item->kind = FLD_TREASURE_CHEST;
+                item->lidded = 0;
                 item->time = gFldTreasureNextPhase++;
                 id = 0x35;
                 model = FldTreasureModelFindById(id);
                 break;
             case 2:
-                item->kind = 0;
-                item->open = 1;
+                item->kind = FLD_TREASURE_CHEST;
+                item->lidded = 1;
                 id = 0x36;
                 model = FldTreasureModelFindById(id);
                 break;
             case 3:
-                item->kind = 0;
-                item->open = 1;
+                item->kind = FLD_TREASURE_CHEST;
+                item->lidded = 1;
                 id = 0x37;
                 model = FldTreasureModelFindById(id);
                 break;
             case 4:
-                item->kind = 1;
-                item->open = 1;
+                item->kind = FLD_TREASURE_GOLD;
+                item->lidded = 1;
                 id = 0x38;
                 model = FldTreasureModelFindById(id);
                 break;
             case 5:
-                item->open = 0;
-                item->kind = 1;
+                item->lidded = 0;
+                item->kind = FLD_TREASURE_GOLD;
                 id = 0x39;
                 item->time = gFldTreasureNextPhase++;
                 model = FldTreasureModelFindById(id);
                 break;
             case 6:
-                item->kind = 2;
+                item->kind = FLD_TREASURE_SPINNER;
                 id = 0x3D;
                 model = FldTreasureModelFindById(id);
                 break;
             case 7:
-                item->kind = 3;
+                item->kind = FLD_TREASURE_SWITCH;
                 id = 0x3E;
                 model = FldTreasureModelFindById(id);
                 break;
             case 8:
-                item->kind = 3;
+                item->kind = FLD_TREASURE_SWITCH;
                 id = 0x3F;
                 model = FldTreasureModelFindById(id);
                 break;
             case 9:
-                item->kind = 3;
+                item->kind = FLD_TREASURE_SWITCH;
                 id = 0x40;
                 model = FldTreasureModelFindById(id);
                 break;
             case 10:
-                item->kind = 3;
+                item->kind = FLD_TREASURE_SWITCH;
                 id = 0x3E;
                 model = FldTreasureModelFindById(id);
                 break;
             case 11:
-                item->kind = 3;
+                item->kind = FLD_TREASURE_SWITCH;
                 id = 0x41;
                 model = FldTreasureModelFindById(id);
                 break;
             case 12:
-                item->kind = 4;
+                item->kind = FLD_TREASURE_PULSING;
                 id = 0x42;
                 model = FldTreasureModelFindById(id);
                 break;
@@ -144,9 +144,9 @@ void FldTreasurePlace(TreasureRecord *records, s32 n) {
         fig->ang[1] = (s32) ((((double) d->turn) * 65536.0) / 360.0);
         fig->flags = 0;
         ModelCalcBounds(fig->root, fig->centre, &fig->radius);
-        if (item->kind < 2) {
-            f32 size = ((ChrModel *)item->model)->radius;
-            if ((item->kind == 0) && (item->open == 1)) {
+        if (item->kind < FLD_TREASURE_SPINNER) {
+            f32 size = item->model->radius;
+            if ((item->kind == FLD_TREASURE_CHEST) && (item->lidded == 1)) {
                 item->radius = size;
             } else {
                 do {
@@ -160,10 +160,10 @@ void FldTreasurePlace(TreasureRecord *records, s32 n) {
                 } while (0);
             }
         }
-        if (item->kind == 2) {
+        if (item->kind == FLD_TREASURE_SPINNER) {
             item->radius = 20.0f;
         }
-        if (item->kind > 2) {
+        if (item->kind > FLD_TREASURE_SPINNER) {
             item->radius = d->radius;
         }
         for (j = 0; j < 3; j++) {

@@ -5,11 +5,12 @@
 #include "field_evtarea.h"
 #include "field_pad.h"
 #include "field_treasure.h"
+#include "field_tenant.h"
+#include "field_save.h"
 
 #define SWITCH_ON 1
 #define SWITCH_NEAR 2 /* the leader is on it */
 #define SWITCH_BLINK 4 /* turned over every frame while time counts */
-#define SWITCH_KIND 3
 
 typedef struct {
     f32 x;
@@ -18,46 +19,6 @@ typedef struct {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 
-typedef struct {
-    u8 unk0[0x4];
-    u8 count;
-    u8 unk5[0x3];
-    FieldActorModel *model;
-    u8 unkC[0x4];
-} MonsterEntry;
-
-typedef struct {
-    u8 unk0[0x7];
-    u8 flags;
-    u8 unk8[0xC];
-    MonsterEntry entries[4];
-} MonsterGroup;
-
-/* a monster on the map: the leader of its group */
-typedef struct {
-    u8 unk0[0x4];
-    u16 state;
-    u8 unk6[0x2];
-    u16 flags;
-    u8 unkA[0x2];
-    FieldActorModel *model;
-    u8 unk10[0x3C];
-    MonsterGroup *group;
-} Monster;
-
-typedef struct {
-    u8 unk0[0x8];
-    u16 flags;
-    u16 type;
-    FieldActorModel *model;
-    f32 unk10;
-    f32 speed[3];
-    f32 unk20;
-    s32 heading;
-    u8 unk28[0x22];
-    s16 message;
-} Actor;
-
 extern s32 gFieldMonsterContactOn;
 extern FieldPad *gFieldPad;
 extern f32 fabsf(f32 x);
@@ -65,22 +26,21 @@ extern s32 PartyGetCount(void);
 extern void VecSubDirMoveCmd(Vec4 *, f32 *, f32 *);
 extern s32 EvtScnrFlagGet(s32);
 extern s32 ChrTenantCountGet(void);
-extern Monster *ChrTenantGet(s32);
-extern void FieldBattleStart(Monster *);
+extern TenantChr *ChrTenantGet(s32);
+extern void FieldBattleStart(TenantChr *);
 extern s32 MsgBlocksPlay(void);
 extern s32 ScriptFlagTestBit(s32, s32, s32);
 extern void ScriptFlagsSet(s32, s32, s32);
 extern s32 gFieldBattleStartedByContact;
 extern s32 D_00239364;
-extern u8 *gSaveData;
 extern u8 gMsgStateFlags;
-extern Actor *gFieldTalkActor;
+extern TenantChr *gFieldTalkActor;
 extern s32 gFieldTalkHeading;
 /* where the actor was facing */
 extern s32 gFieldTalkTurning;
 extern f32 VuVecDot(Vec4 *, Vec4 *);
 extern void ChrObjSetMotionMoveCmd(FieldActorModel *, s32, f32);
-extern void ChrTurnToPlayer(Actor *);
+extern void ChrTurnToPlayer(TenantChr *);
 extern void MsgRequest(u16, s32);
 extern s32 ChrTalkApproach(f32 *);
 extern s32 gFieldInputLock;
@@ -89,7 +49,7 @@ EvtArea *EvtAreaGet(s32);
 FldTreasure *FldTreasureGet(s16);
 FieldActorModel *FldObjGet(s32);
 void *SndAlloc(s32);
-void SndPlayAt(void *, s32, u8 *);
+void SndPlayAt(void *, s32, f32 *);
 extern s32 gFldTreasureTaking;
 extern s32 gFldTreasureTakeFrame;
 extern FldTreasure *gFldTreasureTaken;
@@ -165,20 +125,20 @@ void FieldMonsterContact(void) {
     count = ChrTenantCountGet();
     ScriptFlagsSet(0x1A, 0x30, 0);
     for (i = 0; i < count; i++) {
-        Monster *monster = ChrTenantGet(i);
+        TenantChr *monster = ChrTenantGet(i);
         s32 touch;
         if (monster == 0) continue;
-        if (!(monster->flags & 0x10)) continue;
-        if (!(monster->flags & 0x1000)) continue;
-        if (!(monster->flags & 2)) continue;
-        if (!(monster->group->flags & 1)) continue;
+        if (!(monster->flags & TENANT_HAS_PARTS)) continue;
+        if (!(monster->flags & TENANT_PRESENT)) continue;
+        if (!(monster->flags & TENANT_ACTIVE)) continue;
+        if (!(monster->record->senses & TENANT_SENSE_HEARING)) continue;
         touch = FieldModelTouchesParty(monster->model);
         if (monster->model->flags & 8) continue;
         if (touch & 1) {
             do {
-                if (monster->state != 0) {
+                if (monster->aiState != TENANT_AI_FIRST) {
                     if (touch & 0x10) {
-                        if (monster->state != 2) {
+                        if (monster->aiState != TENANT_AI_NOTICED) {
                             ScriptFlagsSet(0x1A, 0x30, 0x10);
                         } else {
                             FieldActor *leader = PartyMemberGet(0);
@@ -200,15 +160,15 @@ void FieldMonsterContact(void) {
             return;
         }
         for (j = 1; j < 4; j++) {
-            MonsterEntry *entry = &monster->group->entries[j];
+            TenantPart *part = &monster->record->parts[j];
             FieldActorModel *model;
-            if (entry->count == 0) continue;
-            model = entry->model;
+            if (part->curType == 0) continue;
+            model = part->model;
             if (model == 0) break;
             if (model->flags & 8) continue;
             touch = FieldModelTouchesParty(model);
             if (!(touch & 1)) continue;
-            if (monster->state == 0) {
+            if (monster->aiState == TENANT_AI_FIRST) {
                 ScriptFlagsSet(0x1A, 0x30, 0x10);
                 gFieldBattleStartedByContact = 1;
                 D_00239364 = 0;
@@ -226,24 +186,24 @@ void FieldMonsterContact(void) {
     }
 }
 
-/* the nearest actor the leader is touching that has something to say */
-Actor *FieldFindTalkTarget(void) {
+/* the nearest tenant the leader is touching that has something to say */
+TenantChr *FieldFindTalkTarget(void) {
     f32 best = 1000.0f;
-    Actor *nearest;
+    TenantChr *nearest;
     s32 found = 0;
     s32 i;
-    u32 present = 2; /* in a variable: the tests stay apart */
+    u32 present = TENANT_ACTIVE; /* in a variable: the tests stay apart */
     FieldActor *leader = PartyMemberGet(0);
     s32 count = ChrTenantCountGet();
     Vec4 delta;
 
     for (i = 0; i < count; i++) {
-        Actor *actor = ChrTenantGet(i);
+        TenantChr *actor = ChrTenantGet(i);
 
         u16 flags = actor->flags;
 
-        if ((flags & present) && (flags & 0x1000)) {
-          if (!(flags & 0x10) && actor->message != 0) {
+        if ((flags & present) && (flags & TENANT_PRESENT)) {
+          if (!(flags & TENANT_HAS_PARTS) && actor->message != 0) {
             f32 reach = leader->model->radius;
             f32 other = actor->model->radius;
             f32 distance;
@@ -268,8 +228,8 @@ void FieldTalk(void) {
     if (ScriptFlagTestBit(0x1E, 4, 1) != 0) {
         return;
     }
-    if (MsgBlocksPlay() == 0 && (gFieldPad->pressed & 4)) {
-        Actor *actor = FieldFindTalkTarget();
+    if (MsgBlocksPlay() == 0 && (gFieldPad->pressed & PAD_A)) {
+        TenantChr *actor = FieldFindTalkTarget();
         s32 i;
 
         if (actor == NULL) {
@@ -287,40 +247,40 @@ void FieldTalk(void) {
                 member->model->frame = 0;
             }
         }
-        actor->speed[1] = 0;
-        actor->speed[2] = 0;
-        actor->unk20 = 0;
-        actor->speed[0] = 0;
-        if (actor->type & 2) {
-            ChrObjSetMotionMoveCmd(actor->model, 6, actor->speed[1]);
+        actor->vel[0] = 0;
+        actor->vel[1] = 0;
+        actor->vel[2] = 0;
+        actor->speed = 0;
+        if (actor->flags2 & TENANT2_STANCE) {
+            ChrObjSetMotionMoveCmd(actor->model, 6, actor->vel[0]);
         } else {
-            ChrObjSetMotionMoveCmd(actor->model, 5, actor->speed[1]);
+            ChrObjSetMotionMoveCmd(actor->model, 5, actor->vel[0]);
         }
         actor->model->frame = 0;
-        actor->flags |= 0x140;
-        gFieldTalkHeading = (u16) actor->heading;
+        actor->flags |= TENANT_POSED | 0x100;
+        gFieldTalkHeading = (u16) actor->dir;
         if (actor->flags & 0x200) {
             ChrTurnToPlayer(actor);
         }
         gFieldTalkActor = actor;
-        actor->model->ang[1] = (actor->heading - 0x8000) & 0xFFFF;
-        gSaveData[0x22] |= 1;
+        actor->model->ang[1] = (actor->dir - 0x8000) & 0xFFFF;
+        gSaveData->talking |= 1;
         MsgRequest(actor->message, 0);
         gFieldTalkTurning = 1;
     } else if (MsgBlocksPlay() == 0) {
-        Actor *actor = gFieldTalkActor;
+        TenantChr *actor = gFieldTalkActor;
 
         if (actor != NULL) {
-            actor->flags = (actor->flags & ~0x140) | 0x80;
-            actor->heading = gFieldTalkHeading;
+            actor->flags = (actor->flags & ~(TENANT_POSED | 0x100)) | TENANT_FACE_MOVE;
+            actor->dir = gFieldTalkHeading;
             actor->model->ang[1] = (gFieldTalkHeading - 0x8000) & 0xFFFF;
-            if (actor->type & 2) {
+            if (actor->flags2 & TENANT2_STANCE) {
                 ChrObjSetMotionMoveCmd(actor->model, 4, 0.0f);
             } else {
                 ChrObjSetMotionMoveCmd(actor->model, 1, 0.0f);
             }
             gFieldTalkActor = NULL;
-            gSaveData[0x22] &= 0xFE;
+            gSaveData->talking &= 0xFE;
             PartyMemberGet(0);
         }
     } else if (gFieldTalkActor != NULL && EvtScnrFlagGet(0x8F0) == 0 && !(gMsgStateFlags & 2) && gFieldTalkTurning != 0) {
@@ -346,9 +306,9 @@ void FldTreasureSwitchTick(void) {
     for (i = 0; (item = FldTreasureGet(i)) != 0; i++) {
         Vec4 d;
         f32 dist, range;
-        u8 *to;
+        f32 *to;
 
-        if (item->kind != SWITCH_KIND) {
+        if (item->kind != FLD_TREASURE_SWITCH) {
             continue;
         }
         if (lock & 1) {
@@ -358,7 +318,7 @@ void FldTreasureSwitchTick(void) {
         if (!(item->state & SWITCH_ON)) {
             continue;
         }
-        to = item->model + 8;
+        to = item->model->pos;
         range = radius + item->radius;
         VecSubDirMoveCmd(&d, pos, to);
         d.w = 0.0f;
@@ -366,7 +326,7 @@ void FldTreasureSwitchTick(void) {
         if (dist < range) {
             if (!(item->state & SWITCH_NEAR)) {
                 if (!(gFieldInputLock & 1)) {
-                    SndPlayAt(SndAlloc(8), 8, item->model + 8);
+                    SndPlayAt(SndAlloc(8), 8, item->model->pos);
                     item->time = 0;
                 }
                 item->state |= SWITCH_NEAR;
@@ -402,7 +362,7 @@ void FldTreasureSwitchTick(void) {
         }
         /* matching quirk: the loop raises the weight of k */
         do {
-        if (item->kind == SWITCH_KIND && (item->state & SWITCH_ON)) {
+        if (item->kind == FLD_TREASURE_SWITCH && (item->state & SWITCH_ON)) {
             s32 n = EvtAreaGetCount();
             s32 k;
 
@@ -445,13 +405,13 @@ void FldTreasureTakeUpdate(void) {
             gFldTreasureTaking = 0;
             gFldTreasureTakeFrame = 0;
             switch (gFldTreasureTaken->kind) {
-            case 0:
-                if (gFldTreasureTaken->open != 1) {
+            case FLD_TREASURE_CHEST:
+                if (gFldTreasureTaken->lidded != 1) {
                     gFldTreasureTaken->state &= 0xFFFE;
                 }
                 break;
-            case 1:
-                if (gFldTreasureTaken->open != 1) {
+            case FLD_TREASURE_GOLD:
+                if (gFldTreasureTaken->lidded != 1) {
                     gFldTreasureTaken->state &= 0xFFFE;
                 }
                 break;
@@ -459,7 +419,7 @@ void FldTreasureTakeUpdate(void) {
         }
         return;
     }
-    if (!(gFieldPad->pressed & 4)) {
+    if (!(gFieldPad->pressed & PAD_A)) {
         return;
     }
     if (MsgBlocksPlay() == 1) {
@@ -481,7 +441,7 @@ void FldTreasureTakeUpdate(void) {
         radius = item->radius;
         reach = 40.0f;
         reach = 40.0f;
-        VecSubDirMoveCmd(&d, leader->model->pos, item->model + 8);
+        VecSubDirMoveCmd(&d, leader->model->pos, item->model->pos);
         d.w = 0.0f;
         if (90.0f < __builtin_fabsf(d.y + 60.0f)) {
             continue;
@@ -503,7 +463,7 @@ void FldTreasureTakeUpdate(void) {
         gFldTreasureTaking = 1;
         if (!(found->state & 8)) {
             switch (found->kind) {
-            case 0:
+            case FLD_TREASURE_CHEST:
                 if (found->gives[0] != 0) {
                     SaveItemAdd(found->gives[0]);
                 }
@@ -517,7 +477,7 @@ void FldTreasureTakeUpdate(void) {
                 SaveFlagWrite(found->flag, 1);
                 found->state |= 8;
                 break;
-            case 1:
+            case FLD_TREASURE_GOLD:
                 SaveGoldAdd(found->gives[0]);
                 MsgShowNumber(found->gives[0]);
                 SaveFlagWrite(found->flag, 1);
@@ -525,7 +485,7 @@ void FldTreasureTakeUpdate(void) {
                 break;
             default:
                 gFldTreasureTaking = 0;
-                if (found->kind == 2) {
+                if (found->kind == FLD_TREASURE_SPINNER) {
                     MsgRequest(0x3F00, 0);
                 }
                 break;

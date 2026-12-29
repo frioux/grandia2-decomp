@@ -149,7 +149,7 @@ typedef struct TenantChr {
     s8 pc;              /* the script's command; -1 while turning back */
     u8 pad47[0x1];
     s16 wait;           /* frames left of the command */
-    u8 pad4A[0x2];
+    s16 message;        /* what talking to it says; 0: nothing */
     TenantRecord *record;
     ChrTenantTrack *scripts[4][5];
     ChrTenantArea *areas[4];
