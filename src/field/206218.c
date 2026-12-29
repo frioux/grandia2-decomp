@@ -102,7 +102,6 @@ u32 func_00206218(s32 port, s32 file) {
     header.save = gSaveImageData;
     header.visualType = 0;
     if (BackupFileSize(1, 0, SAVE_SIZE) == 0xFFFFFF00) {
-
         return 0xFFFFFF00;
     }
     result = BackupFileMake(gSaveFileBuffer, &header);
