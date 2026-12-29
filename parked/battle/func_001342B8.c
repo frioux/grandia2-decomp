@@ -1,368 +1,277 @@
-/* Parked: score 10285. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
-#include "slots.h"
 
-extern void func_00134150(void *, s32);
-extern void func_00134198(void *, f32);
-extern s32 btlUnits;
-extern s32 D_00161C3C;
-extern f32 D_001656D0;
+/* Parked: score 885. The unit panels update; only the merged tail of the two slide cases differs. */
+
+typedef struct {
+    s32 state;
+    f32 level;
+    f32 value;
+    f32 unkC;
+} Fade001342B8;
+
+typedef struct {
+    s32 state;                  /* +0x0 */
+    s32 value;
+    s32 count;                  /* +0x8 */
+    f32 shown;                  /* +0xC */
+    f32 x, y;                   /* +0x10 */
+    f32 from_x, from_y;         /* +0x18 */
+    f32 jitter_x, jitter_y;     /* +0x20 */
+    f32 hp, mp, sp;             /* +0x28 */
+    Fade001342B8 icons[8];      /* +0x34 */
+} Panel001342B8;
+
+typedef struct {
+    u8 pad0[0xC];
+    s32 hp_max;                 /* +0xC */
+    s32 hp;
+    s32 mp_max;                 /* +0x14 */
+    s32 mp;
+    s32 sp_max;                 /* +0x1C */
+    s32 sp;
+    u8 pad24[0x78];
+    s32 status;                 /* +0x9C */
+    u8 padA0[0x1B4];
+} Vital001342B8;
+
+typedef struct {
+    u8 pad0[0x48];
+    s32 state;                  /* +0x48 */
+    u8 pad4C[0x174];
+    s32 status;                 /* +0x1C0 */
+    u8 pad1C4[0x90];
+} Unit001342B8;
+
+typedef struct {
+    s32 state;
+    f32 scroll;
+    f32 level;
+} Shared001342B8;
+
+extern Unit001342B8 D_00161B18_[] asm("D_00161B18");
+extern Vital001342B8 D_00161C3C[];
+extern Panel001342B8 D_16F670[];
+extern s32 D_00165DE8[];
 extern s32 D_001656DC;
-extern s32 D_00165DE8;
-extern s32 D_16F670;
-extern s32 D_16F940;
+extern f32 D_001656D0;
+extern Shared001342B8 D_16F940;
+extern void func_00134150(Fade001342B8 *, s32);
+extern void func_00134198(Fade001342B8 *, f32);
+extern f32 fabsf(f32);
+
+#define BAR(bar, value, max)                        \
+    if (max > 0) {                                  \
+        r = (f32) value / (f32) max;                \
+        d = bar - r;                                \
+        if (fabsf(d) < 0.01f) {                     \
+            bar = r;                                \
+        } else if (d > 0.0f) {                      \
+            bar += -0.01f;                          \
+        } else {                                    \
+            bar += 0.01f;                           \
+        }                                           \
+    }
 
 void func_001342B8(void) {
-    void *sp0;
-    void *sp4;
-    s32 *var_s1;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f1_3;
-    f32 temp_f1_4;
-    f32 temp_f21;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    f32 temp_f2_5;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f3_3;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f0_3;
-    f32 var_f0_4;
-    f32 var_f0_5;
-    f32 var_f0_6;
-    f32 var_f0_7;
-    f32 var_f0_8;
-    f32 var_f1;
-    f32 var_f20;
-    f32 var_f20_2;
-    f32 var_f2;
-    s32 *temp_s0_2;
-    s32 *temp_v1_7;
-    s32 temp_s0;
-    s32 temp_s2_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_6;
-    s32 var_condition_bit;
-    s32 var_s3;
-    s32 var_v0;
-    s32 var_v0_2;
-    u32 temp_v1;
-    void *temp_fp;
-    void *temp_s2;
-    void *temp_s4;
-    void *temp_s5;
-    void *temp_s6;
-    void *temp_s7;
-    void *temp_v1_5;
+    Panel001342B8 *panel;
+    Vital001342B8 *vital;
+    s32 i;
+    s32 status;
+    f32 t;
+    f32 dx;
+    f32 tx;
+    f32 ty;
+    f32 dy;
+    f32 r;
+    f32 d;
+    f32 step;
+    f32 at;
 
-    var_s3 = 0;
-    var_s1 = &D_16F670;
-    do {
-        if ((*(s32 *)((u8 *)((&btlUnits + (var_s3 * 0x254))) + 0x48)) >= 2) {
-            temp_v1 = (*(u32 *)((u8 *)(var_s1) + 0));
-            switch (temp_v1) {                      
-            case 0:                                 
-                if ((*(s32 *)((u8 *)(var_s1) + 8)) == 0) {
-                    (*(s32 *)((u8 *)(var_s1) + 0xC)) = 0;
-                    if (var_s3 < 3) {
-                        if (var_s3 <= 0) {
-                            if (var_s3 != 0) {
-                                (*(s32 *)((u8 *)(var_s1) + 8)) = 1;
-                            } else {
-                                var_f0 = -160.0f;
-                                goto block_14;
-                            }
-                        } else {
-                            (*(f32 *)((u8 *)(var_s1) + 0x14)) = -80.0f;
-                            (*(f32 *)((u8 *)(var_s1) + 0x10)) = (f32) (((f32) var_s3 * 160.0f) + 8.0f);
-                            goto block_15;
-                        }
-                    } else {
-                        var_v0 = 1;
-                        if (var_s3 != 3) {
-
-                        } else {
-                            var_f0 = 640.0f;
-block_14:
-                            (*(f32 *)((u8 *)(var_s1) + 0x10)) = var_f0;
-                            (*(f32 *)((u8 *)(var_s1) + 0x14)) = 32.0f;
-block_15:
-                            var_v0 = 1;
-                        }
-block_47:
-                        (*(s32 *)((u8 *)(var_s1) + 8)) = var_v0;
-                    default:                        
+    for (i = 0, panel = D_16F670; i < 4; i++, panel++) {
+        if (D_00161B18_[i].state >= 2) {
+            switch (panel->state) {
+            case 0:
+                if (panel->count == 0) {
+                    panel->shown = 0.0f;
+                    switch (i) {
+                    case 0:
+                        panel->x = -160.0f;
+                        panel->y = 32.0f;
+                        break;
+                    case 1:
+                    case 2:
+                        panel->x = i * 160.0f + 8.0f;
+                        panel->y = -80.0f;
+                        break;
+                    case 3:
+                        panel->x = 640.0f;
+                        panel->y = 32.0f;
+                        break;
                     }
+                    panel->count = 1;
                 }
                 break;
-            case 1:                                 
-                if ((*(s32 *)((u8 *)(var_s1) + 8)) == 0) {
-                    var_f0_2 = (f32) var_s3 * 160.0f;
-                    (*(s32 *)((u8 *)(var_s1) + 8)) = 1;
-                    (*(f32 *)((u8 *)(var_s1) + 0x14)) = -80.0f;
-                    (*(s32 *)((u8 *)(var_s1) + 0xC)) = 0;
-block_24:
-                    (*(f32 *)((u8 *)(var_s1) + 0x10)) = (f32) (var_f0_2 + 8.0f);
+            case 1:
+                if (panel->count == 0) {
+                    panel->count = 1;
+                    panel->y = -80.0f;
+                    panel->shown = 0.0f;
+                    panel->x = i * 160.0f + 8.0f;
                 }
                 break;
-            case 16:                                
-                temp_v1_2 = (*(s32 *)((u8 *)(var_s1) + 8));
-                if (temp_v1_2 < 0x10) {
-                    var_f1 = ((f32) var_s3 * 160.0f) + 8.0f;
-                    if (temp_v1_2 == 0) {
-                        (*(s32 *)((u8 *)(var_s1) + 0xC)) = 0x3F800000;
+            case 16:
+                if (panel->count < 16) {
+                    tx = i * 160.0f + 8.0f;
+                    ty = 32.0f;
+                    if (panel->count == 0) {
+                        panel->shown = 1.0f;
                     }
-                    var_v0_2 = temp_v1_2 + 1;
-                    var_f2 = (f32) var_v0_2;
-block_29:
-                    temp_f2 = var_f2 * 0.0625f;
-                    (*(s32 *)((u8 *)(var_s1) + 8)) = var_v0_2;
-                    (*(f32 *)((u8 *)(var_s1) + 0x10)) = (f32) ((*(f32 *)((u8 *)(var_s1) + 0x18)) + ((var_f1 - (*(f32 *)((u8 *)(var_s1) + 0x18))) * temp_f2));
-                    (*(f32 *)((u8 *)(var_s1) + 0x14)) = (f32) ((*(f32 *)((u8 *)(var_s1) + 0x1C)) + ((32.0f - (*(f32 *)((u8 *)(var_s1) + 0x1C))) * temp_f2));
-                } else if (temp_v1_2 == 0x10) {
-                    var_f0_2 = (f32) var_s3 * 160.0f;
-                    (*(s32 *)((u8 *)(var_s1) + 8)) = 0x11;
-                    (*(f32 *)((u8 *)(var_s1) + 0x14)) = 32.0f;
-                    goto block_24;
+                    t = ++panel->count * 0.0625f;
+                    panel->x = panel->from_x + (tx - panel->from_x) * t;
+                    panel->y = panel->from_y + (ty - panel->from_y) * t;
+                } else if (panel->count == 16) {
+                    panel->count = 17;
+                    panel->y = 32.0f;
+                    panel->x = i * 160.0f + 8.0f;
                 }
                 break;
-            case 17:                                
-                temp_v1_3 = (*(s32 *)((u8 *)(var_s1) + 8));
-                if (temp_v1_3 < 0x10) {
-                    var_v0_2 = temp_v1_3 + 1;
-                    if (temp_v1_3 == 0) {
-                        (*(s32 *)((u8 *)(var_s1) + 0xC)) = 0x3F800000;
+            case 17:
+                if (panel->count < 16) {
+                    if (panel->count == 0) {
+                        panel->shown = 1.0f;
                     }
-                    var_f2 = (f32) var_v0_2;
-                    var_f1 = 136.0f;
-                    goto block_29;
-                }
-                if (temp_v1_3 == 0x10) {
-                    var_v0 = 0x11;
-                    (*(f32 *)((u8 *)(var_s1) + 0x10)) = 136.0f;
-                    (*(f32 *)((u8 *)(var_s1) + 0x14)) = 32.0f;
-                    goto block_47;
+                    dx = 136.0f - panel->from_x;
+                    dy = 32.0f - panel->from_y;
+                    t = ++panel->count * 0.0625f;
+                    panel->x = panel->from_x + dx * t;
+                    panel->y = panel->from_y + dy * t;
+                } else if (panel->count == 16) {
+                    panel->x = 136.0f;
+                    panel->y = 32.0f;
+                    panel->count = 17;
                 }
                 break;
-            case 18:                                
-                if (var_s3 >= 3) {
-                    if (var_s3 != 3) {
-
-                    } else {
-                        var_f0_3 = (*(f32 *)((u8 *)(var_s1) + 0x10)) + (f32) (*(s32 *)((u8 *)(var_s1) + 8));
-                        var_condition_bit = var_f0_3 > 640.0f;
-                        goto block_43;
+            case 18:
+                switch (i) {
+                case 0:
+                    panel->x -= panel->count;
+                    if (panel->x < -160.0f) {
+                        panel->state = 0;
                     }
-                } else {
-                    temp_v1_4 = (*(s32 *)((u8 *)(var_s1) + 8));
-                    if (var_s3 <= 0) {
-                        if (var_s3 != 0) {
-
-                        } else {
-                            var_f0_3 = (*(f32 *)((u8 *)(var_s1) + 0x10)) - (f32) temp_v1_4;
-                            var_condition_bit = var_f0_3 < -160.0f;
-block_43:
-                            (*(f32 *)((u8 *)(var_s1) + 0x10)) = var_f0_3;
-                            goto block_44;
-                        }
+                    break;
+                case 1:
+                case 2:
+                    panel->y -= panel->count;
+                    if (panel->y < -80.0f) {
+                        panel->state = 0;
+                    }
+                    break;
+                case 3:
+                    panel->x += panel->count;
+                    if (640.0f < panel->x) {
+                        panel->state = 0;
+                    }
+                    break;
+                }
+                panel->count++;
+                break;
+            }
+            vital = &D_00161C3C[i];
+            BAR(panel->hp, vital->hp, vital->hp_max)
+            BAR(panel->mp, vital->mp, vital->mp_max)
+            BAR(panel->sp, vital->sp, vital->sp_max)
+            status = D_00161B18_[i].status;
+            func_00134150(&panel->icons[0], status & 0x80);
+            func_00134150(&panel->icons[1], status & 1);
+            func_00134150(&panel->icons[2], status & 0x10);
+            func_00134150(&panel->icons[3], status & 2);
+            func_00134150(&panel->icons[4], status & 4);
+            func_00134150(&panel->icons[5], status & 8);
+            func_00134150(&panel->icons[6], status & 0x20);
+            func_00134150(&panel->icons[7], status & 0x40);
+            at = 0.0f;
+            if (panel->icons[0].state > 0 || panel->icons[1].state > 0 || panel->icons[2].state > 0) {
+                at += 1.0f;
+            }
+            if (panel->icons[3].state > 0 || panel->icons[4].state > 0) {
+                at += 1.0f;
+            }
+            if (panel->icons[5].state > 0) {
+                at += 1.0f;
+            }
+            if (panel->icons[6].state > 0) {
+                at += 1.0f;
+            }
+            if (panel->icons[7].state > 0) {
+                at += 1.0f;
+            }
+            step = (1.0f - (5.0f - at) / 5.0f) * 10.0f;
+            step = 24.0f - step;
+            at = 0.0f;
+            func_00134198(&panel->icons[0], at);
+            func_00134198(&panel->icons[1], at);
+            func_00134198(&panel->icons[2], at);
+            if (panel->icons[0].state > 0 || panel->icons[1].state > 0 || panel->icons[2].state > 0) {
+                at += step;
+            }
+            func_00134198(&panel->icons[3], at);
+            func_00134198(&panel->icons[4], at);
+            if (panel->icons[3].state > 0 || panel->icons[4].state > 0) {
+                at += step;
+            }
+            func_00134198(&panel->icons[5], at);
+            if (panel->icons[5].state > 0) {
+                at += step;
+            }
+            func_00134198(&panel->icons[6], at);
+            if (panel->icons[6].state > 0) {
+                at += step;
+            }
+            func_00134198(&panel->icons[7], at);
+            if (D_00165DE8[i] > 0) {
+                if (!(D_00165DE8[i] & 1)) {
+                    panel->jitter_x = ((f32) (*(s32 (**)(void)) 0x101970)() * 0.000030517578125f - 0.5f) * (f32) D_00165DE8[i] * 0.625f;
+                    if (D_00165DE8[i] & 2) {
+                        panel->jitter_y = (f32) -D_00165DE8[i] * 0.25f;
                     } else {
-                        temp_f0 = (*(f32 *)((u8 *)(var_s1) + 0x14)) - (f32) temp_v1_4;
-                        var_condition_bit = temp_f0 < -80.0f;
-                        (*(f32 *)((u8 *)(var_s1) + 0x14)) = temp_f0;
-block_44:
-                        if (var_condition_bit) {
-                            (*(u32 *)((u8 *)(var_s1) + 0)) = 0U;
-                        }
+                        panel->jitter_y = (f32) D_00165DE8[i] * 0.25f;
                     }
                 }
-                var_v0 = (*(s32 *)((u8 *)(var_s1) + 8)) + 1;
-                goto block_47;
-            }
-            temp_v1_5 = (var_s3 * 0x254) + &D_00161C3C;
-            temp_v0 = (*(s32 *)((u8 *)(temp_v1_5) + 0xC));
-            if (temp_v0 > 0) {
-                temp_f3 = (*(f32 *)((u8 *)(var_s1) + 0x28));
-                temp_f1 = (f32) (*(s32 *)((u8 *)(temp_v1_5) + 0x10)) / (f32) temp_v0;
-                temp_f2_2 = temp_f3 - temp_f1;
-                if (fabsf(temp_f2_2) < 0.01f) {
-                    (*(f32 *)((u8 *)(var_s1) + 0x28)) = temp_f1;
-                } else {
-                    if (!(temp_f2_2 > 0.0f)) {
-                        var_f0_4 = temp_f3 + 0.01f;
-                    } else {
-                        var_f0_4 = temp_f3 + -0.01f;
-                    }
-                    (*(f32 *)((u8 *)(var_s1) + 0x28)) = var_f0_4;
-                }
-            }
-            temp_v0_2 = (*(s32 *)((u8 *)(temp_v1_5) + 0x14));
-            if (temp_v0_2 > 0) {
-                temp_f3_2 = (*(f32 *)((u8 *)(var_s1) + 0x2C));
-                temp_f1_2 = (f32) (*(s32 *)((u8 *)(temp_v1_5) + 0x18)) / (f32) temp_v0_2;
-                temp_f2_3 = temp_f3_2 - temp_f1_2;
-                if (fabsf(temp_f2_3) < 0.01f) {
-                    (*(f32 *)((u8 *)(var_s1) + 0x2C)) = temp_f1_2;
-                } else {
-                    if (!(temp_f2_3 > 0.0f)) {
-                        var_f0_5 = temp_f3_2 + 0.01f;
-                    } else {
-                        var_f0_5 = temp_f3_2 + -0.01f;
-                    }
-                    (*(f32 *)((u8 *)(var_s1) + 0x2C)) = var_f0_5;
-                }
-            }
-            temp_v0_3 = (*(s32 *)((u8 *)(temp_v1_5) + 0x1C));
-            if (temp_v0_3 > 0) {
-                temp_f3_3 = (*(f32 *)((u8 *)(var_s1) + 0x30));
-                temp_f1_3 = (f32) (*(s32 *)((u8 *)(temp_v1_5) + 0x20)) / (f32) temp_v0_3;
-                temp_f2_4 = temp_f3_3 - temp_f1_3;
-                if (fabsf(temp_f2_4) < 0.01f) {
-                    (*(f32 *)((u8 *)(var_s1) + 0x30)) = temp_f1_3;
-                } else {
-                    if (!(temp_f2_4 > 0.0f)) {
-                        var_f0_6 = temp_f3_3 + 0.01f;
-                    } else {
-                        var_f0_6 = temp_f3_3 + -0.01f;
-                    }
-                    (*(f32 *)((u8 *)(var_s1) + 0x30)) = var_f0_6;
-                }
-            }
-            temp_s2 = var_s1 + 0x34;
-            temp_s4 = var_s1 + 0x44;
-            temp_s5 = var_s1 + 0x54;
-            temp_s6 = var_s1 + 0x64;
-            temp_s7 = var_s1 + 0x74;
-            temp_fp = var_s1 + 0x84;
-            var_f20 = 0.0f;
-            sp0 = var_s1 + 0x94;
-            temp_s0 = (*(s32 *)((u8 *)((&btlUnits + (var_s3 * 0x254))) + 0x1C0));
-            sp4 = var_s1 + 0xA4;
-            func_00134150(temp_s2, temp_s0 & 0x80);
-            func_00134150(temp_s4, temp_s0 & 1);
-            func_00134150(temp_s5, temp_s0 & 0x10);
-            func_00134150(temp_s6, temp_s0 & 2);
-            func_00134150(temp_s7, temp_s0 & 4);
-            func_00134150(temp_fp, temp_s0 & 8);
-            func_00134150(sp0, temp_s0 & 0x20);
-            func_00134150(sp4, temp_s0 & 0x40);
-            if (((*(s32 *)((u8 *)(var_s1) + 0x34)) > 0) || ((*(s32 *)((u8 *)(var_s1) + 0x44)) > 0) || ((*(s32 *)((u8 *)(var_s1) + 0x54)) > 0)) {
-                var_f20 = 0.0f + 1.0f;
-            }
-            if (((*(s32 *)((u8 *)(var_s1) + 0x64)) > 0) || ((*(s32 *)((u8 *)(var_s1) + 0x74)) > 0)) {
-                var_f20 += 1.0f;
-            }
-            if ((*(s32 *)((u8 *)(var_s1) + 0x84)) > 0) {
-                var_f20 += 1.0f;
-            }
-            if ((*(s32 *)((u8 *)(var_s1) + 0x94)) > 0) {
-                var_f20 += 1.0f;
-            }
-            if ((*(s32 *)((u8 *)(var_s1) + 0xA4)) > 0) {
-                var_f20 += 1.0f;
-            }
-            var_f20_2 = 0.0f;
-            temp_f21 = 24.0f - ((1.0f - ((5.0f - var_f20) / 5.0f)) * 10.0f);
-            func_00134198(temp_s2, 0.0f);
-            func_00134198(temp_s4, 0.0f);
-            func_00134198(temp_s5, 0.0f);
-            if (((*(s32 *)((u8 *)(var_s1) + 0x34)) > 0) || ((*(s32 *)((u8 *)(var_s1) + 0x44)) > 0) || ((*(s32 *)((u8 *)(var_s1) + 0x54)) > 0)) {
-                var_f20_2 = 0.0f + temp_f21;
-            }
-            func_00134198(temp_s6, var_f20_2);
-            func_00134198(temp_s7, var_f20_2);
-            if (((*(s32 *)((u8 *)(var_s1) + 0x64)) > 0) || ((*(s32 *)((u8 *)(var_s1) + 0x74)) > 0)) {
-                var_f20_2 += temp_f21;
-            }
-            func_00134198(temp_fp, var_f20_2);
-            if ((*(s32 *)((u8 *)(var_s1) + 0x84)) > 0) {
-                var_f20_2 += temp_f21;
-            }
-            func_00134198(sp0, var_f20_2);
-            if ((*(s32 *)((u8 *)(var_s1) + 0x94)) > 0) {
-                var_f20_2 += temp_f21;
-            }
-            temp_s2_2 = var_s3 * 4;
-            func_00134198(sp4, var_f20_2);
-            temp_s0_2 = temp_s2_2 + &D_00165DE8;
-            temp_v0_4 = *temp_s0_2;
-            if (temp_v0_4 > 0) {
-                if (!(temp_v0_4 & 1)) {
-                    temp_v1_6 = *temp_s0_2;
-                    temp_f4 = (f32) temp_v1_6;
-                    (*(f32 *)((u8 *)(var_s1) + 0x20)) = (f32) ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * temp_f4 * 0.625f);
-                    if (temp_v1_6 & 2) {
-                        var_f0_7 = (f32) -temp_v1_6 * 0.25f;
-                    } else {
-                        var_f0_7 = temp_f4 * 0.25f;
-                    }
-                    (*(f32 *)((u8 *)(var_s1) + 0x24)) = var_f0_7;
-                }
-                temp_v1_7 = temp_s2_2 + &D_00165DE8;
-                temp_v0_5 = *temp_v1_7 - 1;
-                *temp_v1_7 = temp_v0_5;
-                if (temp_v0_5 <= 0) {
-                    (*(f32 *)((u8 *)(var_s1) + 0x20)) = 0.0f;
-                    (*(f32 *)((u8 *)(var_s1) + 0x24)) = 0.0f;
+                if (--D_00165DE8[i] <= 0) {
+                    panel->jitter_x = panel->jitter_y = 0.0f;
                 }
             }
         }
-        var_s3 += 1;
-        var_s1 += 45;
-    } while (var_s3 < 4);
+    }
     if (D_001656DC == 0) {
-        switch ((*(s32 *)((u8 *)(&D_16F940) + -0x6C0))) { 
-        case 0:                                     
-            temp_f2_5 = D_001656D0 * 0.01f;
-            (*(f32 *)((u8 *)(&D_16F940) + 8)) = temp_f2_5;
-            if (temp_f2_5 > 0.9f) {
-                var_f0_8 = 1.0f;
+        switch (D_16F940.state) {
+        case 0:
+            D_16F940.level = D_001656D0 * 0.01f;
+            if (0.9f < D_16F940.level) {
+                D_16F940.level = 1.0f;
             } else {
-                var_f0_8 = temp_f2_5 * 1.1111112f;
+                D_16F940.level *= 1.1111112f;
             }
-            (*(f32 *)((u8 *)(&D_16F940) + 8)) = var_f0_8;
-            temp_f1_4 = (*(f32 *)((u8 *)(&D_16F940) + 4)) + (((*(f32 *)((u8 *)(&D_16F940) + 8)) * 0.125f) + 0.03125f);
-            (*(f32 *)((u8 *)(&D_16F940) + 4)) = temp_f1_4;
-            if (temp_f1_4 > 8.0f) {
-                do {
-                    temp_f0_2 = (*(f32 *)((u8 *)(&D_16F940) + 4)) - 8.0f;
-                    (*(f32 *)((u8 *)(&D_16F940) + 4)) = temp_f0_2;
-                } while (temp_f0_2 > 8.0f);
+            D_16F940.scroll += D_16F940.level * 0.125f + 0.03125f;
+            while (8.0f < D_16F940.scroll) {
+                D_16F940.scroll -= 8.0f;
             }
-        case 2:                                     
             break;
-        case 1:                                     
-            if ((*(f32 *)((u8 *)(&D_16F940) + 8)) < 1.0f) {
-                temp_f0_3 = (*(f32 *)((u8 *)(&D_16F940) + 8)) + 0.03125f;
-                (*(f32 *)((u8 *)(&D_16F940) + 8)) = temp_f0_3;
-                if (temp_f0_3 > 1.0f) {
-                    (*(f32 *)((u8 *)(&D_16F940) + 8)) = 1.0f;
-                    return;
+        case 1:
+            if (D_16F940.level < 1.0f) {
+                D_16F940.level += 0.03125f;
+                if (1.0f < D_16F940.level) {
+                    D_16F940.level = 1.0f;
                 }
             }
             break;
-        case 3:                                     
-            temp_f0_4 = (*(f32 *)((u8 *)(&D_16F940) + 8)) - 0.015625f;
-            (*(f32 *)((u8 *)(&D_16F940) + 8)) = temp_f0_4;
-            if (temp_f0_4 <= 0.0f) {
-                (*(f32 *)((u8 *)(&D_16F940) + 8)) = 0.0f;
-                (*(s32 *)((u8 *)(&D_16F940) + -0x6C0)) = 0;
+        case 2:
+            break;
+        case 3:
+            D_16F940.level -= 0.015625f;
+            if (D_16F940.level <= 0.0f) {
+                D_16F940.level = 0.0f;
+                D_16F940.state = 0;
             }
             break;
         }

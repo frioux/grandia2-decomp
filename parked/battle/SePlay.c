@@ -1,13 +1,13 @@
-/* Parked: score 333. The handle counter and the position copy are scheduled differently. */
+/* Parked: score 330. The handle counter and the position copy are scheduled differently. */
 #include "common.h"
 #include "slots.h"
 
 typedef struct  {
     s32 handle;
     s32 sound;
+    s32 unk10;
     s32 unk8;
     s32 unkC;
-    s32 unk10;
 } SdPlayRequest;
 typedef struct  {
     s32 handle;

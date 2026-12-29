@@ -1,4 +1,4 @@
-/* Parked: score 100 (permuter). The disc keeps the trail pointer in other
+/* Parked: score 90 (permuter). The disc keeps the trail pointer in other
  * registers and loads the motion earlier. */
 #include "common.h"
 
@@ -11,10 +11,10 @@ typedef struct  {
     Vec position;
     Vec rotation;
     s32 unk18;
-    s32 unk1C;
+    s32 motion;
     s32 unk20;
     f32 frame;
-    s32 motion;
+    s32 unk1C;
 } Sample;
 typedef struct  {
     Sample *samples;

@@ -1,5 +1,6 @@
-/* Parked: score 415. The loop over the units keeps its pointer 8 past the unit. */
+/* Parked: score 350. The loop over the units keeps its pointer 8 past the unit. */
 #include "common.h"
+#pragma cc 991111-01
 /* G: 8 */
 
 typedef struct  {

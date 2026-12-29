@@ -1,166 +1,148 @@
-/* Parked: score 9816. m2c's draft made to compile; not worked over yet. */
 #include "common.h"
-#include "slots.h"
+#include "battle.h"
 
-extern s32 ptclBtlDustGroups;
-extern void * func_0010F410(s32);
-extern void * PtclBtlDustAlloc(void);
+/* Parked: score 1980. Registers of the slot, the block and the float constants. */
+
+typedef struct {
+    f32 scale;                  /* +0x0 */
+    f32 life;                   /* +0x4 */
+    s32 kind;                   /* +0x8 */
+    s32 age;                    /* +0xC */
+    Vec3f pos;                  /* +0x10 */
+    s32 unk1C;
+} Spark0012C2D8;
+
+typedef struct {
+    s32 kind;                   /* +0x0 */
+    s32 age;
+    Vec3f pos;                  /* +0x8 */
+    f32 vx[8];                  /* +0x14 */
+    f32 vz[8];                  /* +0x34 */
+    Spark0012C2D8 *sparks[8];   /* +0x54 */
+} Burst0012C2D8;
+
+typedef struct {
+    s32 kind;                   /* +0x0 */
+    s32 age;
+    Vec3f pos;                  /* +0x8 */
+    f32 vx[2];                  /* +0x14 */
+    f32 vz[2];                  /* +0x1C */
+    Spark0012C2D8 *sparks[4];   /* +0x24 */
+} Fork0012C2D8;
+
+typedef struct {
+    u8 pad0[0xA8];
+    s32 yaw;                    /* +0xA8 */
+} Source0012C2D8;
+
+extern void *D_16E958_[] asm("D_16E958");
+extern Spark0012C2D8 *func_0012C240(void);
 extern s32 func_0012C2A0(void);
+extern void *func_0010F410(s32);
 
-void PtclBtlDustSpawn(s32 arg0, void *arg1, f32 fparg0, f32 fparg1) {
-    f32 (*temp_a1)();
-    f32 temp_a0_2;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f0_5;
-    f32 temp_f0_6;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 var_f0;
-    s32 *var_v1;
-    s32 *var_v1_2;
-    s32 temp_v0;
-    s32 temp_v0_5;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_s3;
-    s32 var_s6;
-    void *temp_a0;
-    void *temp_a0_3;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v0_4;
-    void *temp_v0_6;
-    void *temp_v0_7;
-    void *var_s1;
+#define RandF() ((f32) (*(s32 (**)(void)) 0x101970)() * 0.000030517578125f)
+#define COS (*(f32 (**)(s32)) 0x100A44)
+#define SIN (*(f32 (**)(s32)) 0x100598)
 
-    switch (arg0) {                                 
-    case 0x1:
-        var_s1 = PtclBtlDustAlloc();
-        if (var_s1 != 0) {
-            (*(s32 *)((u8 *)(var_s1) + 8)) = arg0;
-            (*(s32 *)((u8 *)(var_s1) + 0xC)) = 0;
-            (*(f32 *)((u8 *)(var_s1) + 4)) = 40.0f;
-            (*(f32 *)((u8 *)(var_s1) + 0)) = 1.0f;
-            temp_f0 = (f32) ((s32 (*)())*(s32 *)syRandSlot)();
-            (*(f32 *)((u8 *)(var_s1) + 0x14)) = 40.0f;
-            (*(f32 *)((u8 *)(var_s1) + 0x10)) = (f32) (fparg0 + (((temp_f0 * 0.000030517578f) - 0.5f) * 20.0f));
-            temp_f0_2 = (f32) (*(s32 (**)())syRandSlot)();
-            (*(s32 *)((u8 *)(var_s1) + 0x1C)) = 0;
-            var_f0 = ((temp_f0_2 * 0.000030517578f) - 0.5f) * 20.0f;
-block_11:
-            (*(f32 *)((u8 *)(var_s1) + 0x18)) = (f32) (fparg1 + var_f0);
+void func_0012C2D8(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
+    Spark0012C2D8 *spark;
+    Burst0012C2D8 *burst;
+    Fork0012C2D8 *fork;
+    s32 slot;
+    s32 i;
+
+    switch (type) {
+    case 1:
+        spark = func_0012C240();
+        if (spark != NULL) {
+            spark->kind = type;
+            spark->age = 0;
+            spark->scale = 1.0f;
+            spark->life = 40.0f;
+            spark->pos.x = x + (RandF() - 0.5f) * 20.0f;
+            spark->pos.y = 40.0f;
+            spark->pos.z = z + (RandF() - 0.5f) * 20.0f;
+            spark->unk1C = 0;
         }
-        return;
-    case 0x2:
-        var_s1 = PtclBtlDustAlloc();
-        if (var_s1 != 0) {
-            (*(s32 *)((u8 *)(var_s1) + 8)) = arg0;
-            (*(s32 *)((u8 *)(var_s1) + 0xC)) = 0;
-            (*(f32 *)((u8 *)(var_s1) + 0)) = 1.0f;
-            (*(f32 *)((u8 *)(var_s1) + 4)) = 100.0f;
-            temp_f0_3 = (f32) ((s32 (*)())*(s32 *)syRandSlot)() * 0.000030517578f;
-            (*(f32 *)((u8 *)(var_s1) + 0x14)) = 80.0f;
-            (*(f32 *)((u8 *)(var_s1) + 0x10)) = (f32) (fparg0 + ((temp_f0_3 - 0.5f) * 20.0f));
-            temp_f0_4 = (f32) (*(s32 (**)())syRandSlot)();
-            (*(s32 *)((u8 *)(var_s1) + 0x1C)) = 0;
-            var_f0 = ((temp_f0_4 * 0.000030517578f) - 0.5f) * 20.0f;
-            goto block_11;
+        break;
+    case 2:
+        spark = func_0012C240();
+        if (spark != NULL) {
+            spark->kind = type;
+            spark->age = 0;
+            spark->scale = 1.0f;
+            spark->life = 100.0f;
+            spark->pos.x = x + (RandF() - 0.5f) * 20.0f;
+            spark->pos.y = 80.0f;
+            spark->pos.z = z + (RandF() - 0.5f) * 20.0f;
+            spark->unk1C = 0;
         }
         break;
     case 0x80:
-        temp_v0 = func_0012C2A0();
-        if (temp_v0 < 0x20) {
-            temp_v0_2 = func_0010F410(0x74);
-            (*(s32 *)((u8 *)(temp_v0_2) + 0)) = arg0;
-            (*(s32 *)((u8 *)(temp_v0_2) + 4)) = 0;
-            (&ptclBtlDustGroups)[temp_v0] = (s32) temp_v0_2;
-            temp_f0_5 = (f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f;
-            (*(f32 *)((u8 *)(temp_v0_2) + 0xC)) = 40.0f;
-            var_s0 = 0;
-            var_s2 = 0;
-            (*(f32 *)((u8 *)(temp_v0_2) + 8)) = (f32) (fparg0 + ((temp_f0_5 - 0.5f) * 20.0f));
-            (*(f32 *)((u8 *)(temp_v0_2) + 0x10)) = (f32) (fparg1 + ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * 20.0f));
-loop_16:
-            if (var_s0 < 8) {
-                temp_v0_3 = PtclBtlDustAlloc();
-                temp_a0 = temp_v0_2 + 0x54;
-                *(s32 *)(temp_a0 + var_s2) = temp_v0_3;
-                if (temp_v0_3 == 0) {
-                    var_v1 = (var_s0 * 4) + temp_a0;
-                    do {
-                        *var_v1 = 0;
-                        var_s0 += 1;
-                        var_v1 += 4;
-                    } while (var_s0 < 8);
-                } else {
-                    (*(s32 *)((u8 *)(temp_v0_3) + 8)) = 0;
-                    (*(s32 *)((u8 *)(temp_v0_3) + 0x1C)) = 0;
-                    (*(f32 *)((u8 *)(temp_v0_3) + 4)) = 40.0f;
-                    (*(f32 *)((u8 *)(temp_v0_3) + 0)) = 1.0f;
-                    temp_a0_2 = (*(f32 *)((u8 *)(temp_v0_2) + 0x10));
-                    (*(s64 *)((u8 *)(temp_v0_3) + 0x10)) = ((s64) ((*(f32 *)((u8 *)(temp_v0_2) + 8))));
-                    (*(f32 *)((u8 *)(temp_v0_3) + 0x18)) = temp_a0_2;
-                    var_s0 += 1;
-                    (*(f32 *)((u8 *)((temp_v0_2 + var_s2)) + 0x14)) = (f32) ((*(s32 (**)())njSinSlot)((s32) ((f32) (*(s32 (**)())syRandSlot)(temp_a0_2) * 0.000030517578f * 65536.0f)) * 128.0f);
-                    temp_v0_4 = temp_v0_2 + var_s2;
-                    var_s2 += 4;
-                    (*(f32 *)((u8 *)(temp_v0_4) + 0x34)) = (f32) ((*(s32 (**)())njCosSlot)((s32) ((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f * 65536.0f)) * 128.0f);
-                    goto loop_16;
+        slot = func_0012C2A0();
+        if (slot < 32) {
+            burst = func_0010F410(sizeof(Burst0012C2D8));
+            burst->kind = type;
+            burst->age = 0;
+            D_16E958_[slot] = burst;
+            burst->pos.x = x + (RandF() - 0.5f) * 20.0f;
+            burst->pos.y = 40.0f;
+            burst->pos.z = z + (RandF() - 0.5f) * 20.0f;
+            for (i = 0; i < 8; i++) {
+                spark = func_0012C240();
+                burst->sparks[i] = spark;
+                if (spark == NULL) {
+                    for (; i < 8; i++) {
+                        burst->sparks[i] = NULL;
+                    }
+                    break;
                 }
+                spark->kind = 0;
+                spark->unk1C = 0;
+                spark->scale = 1.0f;
+                spark->life = 40.0f;
+                spark->pos = burst->pos;
+                burst->vx[i] = COS((s32) (RandF() * 65536.0f)) * 128.0f;
+                burst->vz[i] = SIN((s32) (RandF() * 65536.0f)) * 128.0f;
             }
         }
         break;
     case 0x81:
-        temp_v0_5 = func_0012C2A0();
-        if (temp_v0_5 < 0x20) {
-            temp_v0_6 = func_0010F410(0x34);
-            (*(s32 *)((u8 *)(temp_v0_6) + 0)) = arg0;
-            (*(s32 *)((u8 *)(temp_v0_6) + 4)) = 0;
-            temp_a1 = *(f32 (**)())njSinSlot;
-            (&ptclBtlDustGroups)[temp_v0_5] = (s32) temp_v0_6;
-            temp_f20 = temp_a1((*(s32 *)((u8 *)(arg1) + 0xA8)), temp_a1);
-            var_s3 = 0;
-            temp_f0_6 = (f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f;
-            (*(f32 *)((u8 *)(temp_v0_6) + 0xC)) = 40.0f;
-            var_s6 = 0;
-            (*(f32 *)((u8 *)(temp_v0_6) + 8)) = (f32) (fparg0 + (temp_f20 * 50.0f) + ((temp_f0_6 - 0.5f) * 20.0f));
-            temp_f20_2 = (*(f32 (**)())njCosSlot)((*(s32 *)((u8 *)(arg1) + 0xA8)));
-            (*(f32 *)((u8 *)(temp_v0_6) + 0x10)) = (f32) (fparg1 + (temp_f20_2 * 50.0f) + ((((f32) (*(s32 (**)())syRandSlot)() * 0.000030517578f) - 0.5f) * 20.0f));
-            (*(f32 *)((u8 *)(temp_v0_6) + 0x14)) = (f32) ((*(f32 (**)())njSinSlot)((*(s32 *)((u8 *)(arg1) + 0xA8)) - 0x6000) * 128.0f);
-            (*(f32 *)((u8 *)(temp_v0_6) + 0x1C)) = (f32) ((*(f32 (**)())njCosSlot)((*(s32 *)((u8 *)(arg1) + 0xA8)) - 0x6000) * 128.0f);
-            (*(f32 *)((u8 *)(temp_v0_6) + 0x18)) = (f32) ((*(f32 (**)())njSinSlot)((*(s32 *)((u8 *)(arg1) + 0xA8)) + 0x6000) * 128.0f);
-            (*(f32 *)((u8 *)(temp_v0_6) + 0x20)) = (f32) ((*(f32 (**)())njCosSlot)((*(s32 *)((u8 *)(arg1) + 0xA8)) + 0x6000) * 128.0f);
-loop_27:
-            if (var_s3 < 4) {
-                temp_v0_7 = PtclBtlDustAlloc();
-                temp_a0_3 = temp_v0_6 + 0x24;
-                *(s32 *)(temp_a0_3 + var_s6) = temp_v0_7;
-                if (temp_v0_7 == 0) {
-                    var_v1_2 = (var_s3 * 4) + temp_a0_3;
-                    do {
-                        *var_v1_2 = 0;
-                        var_s3 += 1;
-                        var_v1_2 += 4;
-                    } while (var_s3 < 4);
-                } else {
-                    (*(f32 *)((u8 *)(temp_v0_7) + 0)) = 1.0f;
-                    if (var_s3 & 1) {
-                        (*(f32 *)((u8 *)(temp_v0_7) + 4)) = 60.0f;
-                    } else {
-                        (*(f32 *)((u8 *)(temp_v0_7) + 4)) = 40.0f;
+        {
+            s32 slot;
+            s32 i;
+
+        slot = func_0012C2A0();
+        if (slot < 32) {
+            D_16E958_[slot] = fork = func_0010F410(sizeof(Fork0012C2D8));
+            fork->kind = type;
+            fork->age = 0;
+            fork->pos.x = x + COS(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
+            fork->pos.y = 40.0f;
+            fork->pos.z = z + SIN(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
+            fork->vx[0] = COS(source->yaw - 0x6000) * 128.0f;
+            fork->vz[0] = SIN(source->yaw - 0x6000) * 128.0f;
+            fork->vx[1] = COS(source->yaw + 0x6000) * 128.0f;
+            fork->vz[1] = SIN(source->yaw + 0x6000) * 128.0f;
+            for (i = 0; i < 4; i++) {
+                spark = fork->sparks[i] = func_0012C240();
+                if (spark == NULL) {
+                    for (; i < 4; i++) {
+                        fork->sparks[i] = NULL;
                     }
-                    (*(s32 *)((u8 *)(temp_v0_7) + 0x1C)) = 0;
-                    var_s6 += 4;
-                    (*(s32 *)((u8 *)(temp_v0_7) + 8)) = 0;
-                    var_s3 += 1;
-                    (*(s64 *)((u8 *)(temp_v0_7) + 0x10)) = ((s64) ((*(f32 *)((u8 *)(temp_v0_6) + 8))));
-                    (*(f32 *)((u8 *)(temp_v0_7) + 0x18)) = (f32) (*(f32 *)((u8 *)(temp_v0_6) + 0x10));
-                    goto loop_27;
+                    break;
                 }
+                spark->scale = 1.0f;
+                if (i & 1) {
+                    spark->life = 60.0f;
+                } else {
+                    spark->life = 40.0f;
+                }
+                spark->unk1C = 0;
+                spark->kind = 0;
+                spark->pos = fork->pos;
             }
+        }
         }
         break;
     }

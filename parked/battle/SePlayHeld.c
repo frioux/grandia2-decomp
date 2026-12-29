@@ -1,13 +1,13 @@
-/* Parked: score 323. As SePlay, with handles 0x40-0x5F. */
+/* Parked: score 320. As SePlay, with handles 0x40-0x5F. */
 #include "common.h"
 #include "slots.h"
 
 typedef struct  {
     s32 handle;
     s32 sound;
+    s32 unk10;
     s32 unk8;
     s32 unkC;
-    s32 unk10;
 } SdPlayRequest;
 typedef struct  {
     s32 handle;

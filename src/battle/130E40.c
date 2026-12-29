@@ -1,4 +1,3 @@
-/* Parked: score 120. Draws the point trails; the loop set-up order differs. */
 #include "common.h"
 #include "battle.h"
 #include "slots.h"
@@ -16,7 +15,7 @@ void func_00130E40(void) {
     s32 **trail = D_0016F278;
     s32 i;
 
-    for (i = 15; i >= 0; i--, trail++) {
+    for (i = 0; i < 16; i++, trail++) {
         if ((*trail) != NULL) {
             if ((*trail)[6] == 0) {
                 mSetBlend(0, 8);

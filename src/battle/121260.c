@@ -1,6 +1,4 @@
-/* Parked: score 252. The order of the last few stores and two registers. */
 #include "common.h"
-#include "slots.h"
 
 typedef struct {
     f32 x, y, z;            /* +0x0 */
@@ -35,15 +33,15 @@ typedef struct {
     u8 pad4[0x1C];
 } Slot00121260;
 
-extern Slot00121260 btlSparks[];
+extern Slot00121260 D_16D4E8[];
 extern u32 __fixunssfsi(f32);
 
-#define FLUSH ((void (*)(Point00121260 *, s32)) *(s32 *)njDrawPolygon3DExSetDataSlot)
-#define TURN ((s32 (*)(s32, Vec00121260 *, Point00121260 *)) *(s32 *)njCalcPointSlot)
+#define FLUSH ((void (*)(Point00121260 *, s32)) *(s32 *)0x1005F8)
+#define TURN ((s32 (*)(s32, Vec00121260 *, Point00121260 *)) *(s32 *)0x100414)
 
 /* Draws the shards of one burst. */
 void func_00121260(s32 slot) {
-    Shard00121260 *shard = btlSparks[slot].burst->shards;
+    Shard00121260 *shard = D_16D4E8[slot].burst->shards;
     Point00121260 point[3];
     Vec00121260 from;
     f32 glow;
@@ -52,12 +50,12 @@ void func_00121260(s32 slot) {
     u32 colour;
     s32 i;
 
-    ((void (*)(s32)) *(s32 *)njDrawPolygon3DExStartSlot)(1);
-    for (i = 11; i >= 0; i--, shard++) {
+    ((void (*)(s32)) *(s32 *)0x1005FC)(1);
+    for (i = 0; i < 12; i++, shard++) {
         if (shard->life > 0.0f) {
-            ((void (*)(void)) *(s32 *)njPushMatrixExSlot)();
-            ((void (*)(s32)) *(s32 *)njUnitMatrixSlot)(0);
-            ((void (*)(s32, s32, s32, s32)) *(s32 *)njRotateXYZSlot)(0, shard->spin[0], shard->spin[1], shard->spin[2]);
+            ((void (*)(void)) *(s32 *)0x10087C)();
+            ((void (*)(s32)) *(s32 *)0x100A98)(0);
+            ((void (*)(s32, s32, s32, s32)) *(s32 *)0x100920)(0, shard->spin[0], shard->spin[1], shard->spin[2]);
             from.y = 0.0f;
             from.x = 0.0f;
             from.z = 15.0f;
@@ -67,7 +65,7 @@ void func_00121260(s32 slot) {
             TURN(0, &from, &point[1]);
             from.x = -12.975f;
             TURN(0, &from, &point[2]);
-            ((s32 (*)(void)) *(s32 *)njPopMatrixExSlot)();
+            ((s32 (*)(void)) *(s32 *)0x10080C)();
             y0 = point[0].y;
             y1 = point[1].y;
             y2 = point[2].y;
@@ -90,10 +88,10 @@ void func_00121260(s32 slot) {
             point[2].y = y2 + shard->y;
             point[2].z += shard->z;
             FLUSH(point, 3);
-            point[0].y = point[2].y = point[1].y = 0.01f;
+            point[0].y = point[1].y = point[2].y = 0.01f;
             point[1].colour = point[2].colour = point[0].colour = point[0].colour & 0xFF000000;
             FLUSH(point, 3);
         }
     }
-    ((void (*)(void)) *(s32 *)njDrawPolygon3DExEndSlot)();
+    ((void (*)(void)) *(s32 *)0x1005F4)();
 }

@@ -1,46 +1,54 @@
-/* Parked: score 3406. */
 #include "common.h"
 
-typedef struct  {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
-typedef struct  {
-    Vec3 pos;
-    Vec3 offset;
-} Unk130550Point;
-typedef struct  {
-    Vec3 *base;
+/* Parked: score 735. Slides each weapon trail one step; the float registers and two pointer reads differ. */
+
+typedef struct {
+    f32 x, y, z;
+} Vec00130550;
+
+typedef struct {
+    Vec00130550 pos;
+    Vec00130550 offset;
+} Point00130550;
+
+typedef struct {
+    Vec00130550 *base;
     u8 pad4[8];
-    Unk130550Point *points;
+    Point00130550 *points;
     s32 index;
     s32 count;
-} Unk16F2E8;
-extern Unk16F2E8 *D_0016F2E8[];
+} Trail00130550;
 
-void FxTraceSparkUpdate(s32 unused, s32 slot) {
+extern Trail00130550 *D_0016F2E8[] asm("D_0016F2E8");
+
+#define Notify (*(void (**)(Vec00130550 *))0x100AA4)
+
+void func_00130550(void) {
+    Trail00130550 *e;
+    Vec00130550 *v;
+    f32 x, y, z;
+    f32 *f;
     s32 i;
-    for (i = 0; i < 0x10; i++) {
-        Unk16F2E8 *e = D_0016F2E8[i];
-        Vec3 d;
-        if (e == ((void *) 0)) {
-            continue;
+
+    for (i = 0; i < 16; i++) {
+        e = D_0016F2E8[i];
+        if (e != 0) {
+            v = &e->points[e->index].pos;
+            x = -v->x;
+            y = -v->y;
+            z = -v->z;
+            if (++e->index >= e->count) {
+                e->index = 0;
+            }
+            e->points[e->index].pos = *e->base;
+            x += e->base->x;
+            y += e->base->y;
+            z += e->base->z;
+            v = &e->points[e->index].offset;
+            v->x = x;
+            v->y = y;
+            v->z = z;
+            Notify(v);
         }
-        d.x = -e->points[slot].pos.x;
-        d.y = -e->points[slot].pos.y;
-        d.z = -e->points[slot].pos.z;
-        if ((++e->index) >= e->count) {
-            e->index = 0;
-        }
-        do {
-        }
-        while (0);
-        e->points[e->index].pos = *e->base;
-        d.x += e->base->x;
-        d.y += e->base->y;
-        d.z += e->base->z;
-        e->points[e->index].offset = d;
-        ((void (*)()) (*((s32 *) 0x100AA4)))();
     }
 }
