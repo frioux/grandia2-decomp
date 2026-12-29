@@ -58,7 +58,7 @@ typedef struct Actor {
     f32 rate;
     s32 unkD0;
     f32 unkD4;
-    u8 unkD8[4];
+    s32 halted;             /* +0xD8 */
     s32 queued;             /* +0xDC: the state it goes to next */
     u8 unkE0[4];
     f32 resume;             /* +0xE4 */
