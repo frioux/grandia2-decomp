@@ -148,7 +148,7 @@ void BtlChrStateHitRecover(Actor *actor) {
             }
             if (actor->frame == actor->last) {
                 if ((&btlHitStoredDamage)[actor->index] > 0) {
-                    BtlUnitChangeHp(actor, (s32)((f32)((s32(**)(void))syRandSlot)[0]() * 0.000030517578f * 5.0f + 5.5f), 7);
+                    BtlUnitChangeHp(actor, (s32)((f32)syRand() * 0.000030517578f * 5.0f + 5.5f), 7);
                     return;
                 }
                 BtlUnitStateResume(actor);
