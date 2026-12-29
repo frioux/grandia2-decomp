@@ -46,7 +46,8 @@ typedef struct {
         s32 slot;
         s32 row;
         s32 index;
-        s32 pad[2];
+        s32 command; /* 0 put in, 1 take out */
+        s32 pad;
     } setSkill;
     struct {
         s32 who; /* 0: everyone */
