@@ -100,7 +100,7 @@ extern Windows D_0018CE08;
 extern Cursor D_00187C70;
 extern s32 D_00187B64;
 extern volatile s32 D_00187B68;
-extern volatile s32 D_00187CB8;
+extern s32 D_00187CB8;
 extern Save *D_0018BA80;
 extern s32 D_0018EF9C;
 extern NJS_TEXLIST titleTexList;
@@ -115,7 +115,7 @@ extern void CardDrawPlayTime(s32 time, f32 x, f32 y);
 extern void func_0017CCC0(NJS_POINT2 pos, s32 unused, s32 id, s32 value);
 extern void func_0017FDE8(Window *win, s32 kind);
 extern void func_00180640(Window *win, s32 kind);
-extern void func_00180BE0(s32 value, NJS_SPRITE *pos, s32 kind, s32 width, f32 z);
+extern void func_00180BE0(s32 value, NJS_SPRITE *pos, f32 z, s32 kind, s32 width);
 extern void func_001815E0(NJS_POINT2COL *poly, s32 n, s32 attr, f32 pri);
 extern void func_00181A08(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 extern void func_00182930(f32 x, f32 y, NJS_TEXANIM *tanim, s32 n);
@@ -131,27 +131,34 @@ inline static void InitPoly(NJS_POINT2COL *poly, NJS_POINT2 *p, void *col, void 
     poly->tex = tex;
 }
 
+static inline s32 gridX(s32 i) {
+    return (i >> 1) * 0x60 + ((i & 1) * 0x20 + 4);
+}
+
+static inline s32 gridX2(s32 i, s32 x) {
+    return (i >> 1) * 0x60 + ((i & 1) * 0x20 + x);
+}
+
 void func_0017CE88(void) {
     NJS_SPRITE sprite;
     Windows windows = D_0018CE08;
     s32 list[4];
     NJS_POINT2 pos;
     NJS_POINT2COL poly;
+    NJS_POINT2 points[4];
     Argb8 colors[4];
     u32 uv[4];
     u8 *entry;
     s32 pad;
     s32 line;
     s32 column = D_00187C70.column;
-    NJS_POINT2 points[4];
     s32 slot;
     u32 time;
-    s32 kind;
+    s32 id;
     s32 state;
     s32 i;
     s32 n;
     s32 value;
-    s32 id;
     line = D_00187C70.line;
     slot = D_00187C70.slot;
     pad = D_00187B64;
@@ -170,8 +177,8 @@ void func_0017CE88(void) {
     func_00182930(70.0f, 44.0f, D_0018BF60, 1);
     poly.col = colors;
     poly.p = points;
-    poly.num = 4;
     poly.tex = uv;
+    poly.num = 4;
     ((Argb8 *) poly.col)[0].all = 0x80000040;
     ((Argb8 *) poly.col)[1].all = 0x80000040;
     ((Argb8 *) poly.col)[2].all = 0x80000040;
@@ -182,19 +189,24 @@ void func_0017CE88(void) {
     ((Argb8 *) poly.col)[3].c[3] *= 1.0;
     for (i = 0; i < 2; i++) {
         if (slot != i) {
-            f32 x = (((i >> 1) * 0x60) + (((i & 1) * 0x20) + 4)) + 0xA0;
-            poly.p[2].y = 66.0f;
-            poly.p[1].y = 42.0f;
-            poly.p[0].y = 42.0f;
-            poly.p[3].y = 66.0f;
-            poly.p[0].x = x;
-            poly.p[2].x = x;
-            poly.p[1].x = (poly.p[3].x = x + 21.0f);
+            s32 a = (i >> 1) * 0x60;
+            s32 b = (i & 1) * 0x20;
+
+            b += 4;
+            a += b;
+            a += 0xA0;
+            poly.p[0].x = poly.p[2].x = a;
+            poly.p[0].y = poly.p[1].y = 42.0f;
+            poly.p[1].x = poly.p[3].x = poly.p[0].x + 21.0f;
+            poly.p[2].y = poly.p[3].y = 66.0f;
             func_001815E0(&poly, 2, 0x62, -15.9f);
         }
     }
     for (i = 0; i < 2; i++) {
-        func_00182AB8((i == 0) ? (7) : (1), ((((i >> 1) * 0x60) + 0xE4) + ((i & 1) * 0x20)) - 0x40, 42.0f);
+        s32 x = (i >> 1) * 0x60 + 0xE4;
+        s32 y = (i & 1) * 0x20;
+
+        func_00182AB8(i == 0 ? 7 : 1, y + x - 0x40, 42.0f);
     }
     func_00182930(windows.w[0].x + 24.0f, windows.w[0].y + 4.0f, D_0018BF60, 3);
     func_00182930((windows.w[0].x + 154.0f) + 24.0f, windows.w[0].y + 4.0f, D_0018BF60, 0xA);
@@ -206,11 +218,11 @@ void func_0017CE88(void) {
     entry = CardPortInfo(slot);
     sprite.tlist = &titleTexList;
     sprite.tanim = D_0018D130;
-    func_00180BE0((*((u16 *) (entry + 0x26))) >> 1, &sprite, 2, 4, -16.0f);
+    func_00180BE0((*((u16 *) (entry + 0x26))) >> 1, &sprite, -16.0f, 2, 4);
     sprite.p.x += 28.0f;
     func_00181A08(&sprite, 0xC, -16.0f, 0x22);
     sprite.p.x += 12.0f;
-    func_00180BE0((*((u16 *) (entry + 0x22))) >> 1, &sprite, 2, 4, -16.0f);
+    func_00180BE0((*((u16 *) (entry + 0x22))) >> 1, &sprite, -16.0f, 2, 4);
     sprite.tanim = D_0018BF60;
     sprite.tlist = &D_00187C50;
     D_0018BF60[8].texid = 4;
@@ -222,12 +234,14 @@ void func_0017CE88(void) {
     }
     state = D_0018BA80->state;
     if (((u32) (state - 1)) < 2) {
-        func_0017B1D0(windows.w[0].x + 72.0f, (windows.w[0].y + 48.0f) + 12.0f);
+        func_0017B1D0(windows.w[0].x + 72.0f, windows.w[0].y + 48.0f + 12.0f);
         func_00182988(windows.w[0].x + 480.0f, (windows.w[0].y + 312.0f) - 4.0f, D_0018D130, 0x20);
         func_00182930(windows.w[0].x + 432.0f, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 0xC);
     } else
         if ((state == 0xFFFFFF01) || (state == 0xFFFFFF03)) {
-        func_0017B1D0(windows.w[0].x + 72.0f, (windows.w[0].y + 48.0f) + 12.0f);
+        f32 y = 48.0f + windows.w[0].y + 12.0f;
+
+        func_0017B1D0(windows.w[0].x + 72.0f, y);
         if (D_00187CB8 == 0) {
             func_00182988((windows.w[0].x - 24.0f) - __builtin_fabsf(((f32) (D_00187B68 % 24)) - 12.0f), windows.w[0].y, D_0018DE40, 0);
             func_00182988(((windows.w[0].x + windows.w[0].width) - 12.0f) + __builtin_fabsf(((f32) (D_00187B68 % 24)) - 12.0f), windows.w[0].y, D_0018DE40, 1);
@@ -238,7 +252,6 @@ void func_0017CE88(void) {
             sprite.p.y = windows.w[0].y + 216.0f;
             func_00181A08(&sprite, 7, -16.0f, 0x22);
         }
-        kind = pad & 0xF0;
         for (i = 0; i < 6; i++) {
             sprite.tlist = &titleTexList;
             sprite.tanim = D_0018D130;
@@ -246,12 +259,9 @@ void func_0017CE88(void) {
             if ((pad & 0xF) == 1) {
                 sprite.p.y = (windows.w[0].y + 48.0f) + ((f32) (i * 0x48));
             } else {
-                do {
-                    sprite.p.y = (windows.w[0].y + 48.0f) + ((f32) (i * 0x18));
-                }
-                while (0);
+                sprite.p.y = windows.w[0].y + 48.0f + (f32)(i * 0x18);
             }
-            func_00180BE0((D_0018EF9C + i) + 1, &sprite, 1, 2, -16.0f);
+            func_00180BE0((D_0018EF9C + i) + 1, &sprite, -16.0f, 1, 2);
             func_00181A08(&sprite, 0x13, -16.0f, 0x22);
             sprite.p.x += 12.0f;
             sprite.tlist = &D_00187C50;
@@ -259,7 +269,11 @@ void func_0017CE88(void) {
             func_00181A08(&sprite, 8, -16.0f, 0x22);
             if (D_0018BA80[D_0018EF9C + i].state == 0) {
                 time = D_0018BA80[D_0018EF9C + i].time / 30;
-                sprite.p.y = (((pad & 0xF) == 1) ? ((f32) (i * 0x48)) : ((f32) (i * 0x18))) + (windows.w[0].y + 48.0f);
+                if ((pad & 0xF) == 1) {
+                    sprite.p.y = windows.w[0].y + 48.0f + (f32)(i * 0x48);
+                } else {
+                    sprite.p.y = windows.w[0].y + 48.0f + (f32)(i * 0x18);
+                }
                 CardDrawPlayTime(time, (windows.w[0].x + 456.0f) + 12.0f, sprite.p.y);
             }
             if (((pad & 0xF) == 1) && (i > 0)) {
@@ -274,7 +288,7 @@ void func_0017CE88(void) {
         }
         sprite.tlist = &D_00187C50;
         sprite.tanim = D_0018BF60;
-        if (kind == 0x10) {
+        if ((pad & 0xF0) == 0x10) {
             func_00182930(windows.w[0].x, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 9);
             if (pad == 0xE810) {
                 func_00182930(windows.w[0].x + 432.0f, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 6);
@@ -287,8 +301,9 @@ void func_0017CE88(void) {
             func_00182930(windows.w[0].x, (windows.w[0].y + 312.0f) - 4.0f, D_0018BF60, 9);
         }
         if ((pad == 0xE800) || (pad == 0xE810)) {
-            Save *save = &D_0018BA80[line];
-            time = save->time / 30;
+            Save *save;
+            time = D_0018BA80[line].time / 30;
+#define save (&D_0018BA80[line])
             n = 0;
             for (i = 0; i < 8; i++) {
                 if (((save->members >> (7 - i)) & 1) && (!((save->away >> (7 - i)) & 1))) {
