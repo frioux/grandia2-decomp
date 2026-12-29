@@ -2,8 +2,6 @@
 #include "battle.h"
 #include "slots.h"
 
-/* Parked: score 1980. Registers of the slot, the block and the float constants. */
-
 typedef struct {
     f32 scale;                  /* +0x0 */
     f32 life;                   /* +0x4 */
@@ -36,35 +34,37 @@ typedef struct {
     s32 yaw;                    /* +0xA8 */
 } Source0012C2D8;
 
-extern void *D_16E958_[] asm("ptclBtlDustGroups");
+extern void *ptclBtlDustGroups[];
 extern Spark0012C2D8 *PtclBtlDustAlloc(void);
 extern s32 PtclBtlDustGroupFindFree(void);
 extern void *BattleAlloc(s32);
 
-#define RandF() ((f32) syRand() * 0.000030517578125f)
+#define SIN ((f32 (*)(s32))*(s32 *)njSinSlot)
+#define COS ((f32 (*)(s32))*(s32 *)njCosSlot)
+#define RandF() ((f32) ((s32 (*)(void))*(s32 *)syRandSlot)() * 0.000030517578125f)
 
+/* Throws up dust at a place: one puff (1 or 2), a burst of eight (0x80), or two trails behind the source (0x81). */
 void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
-    Spark0012C2D8 *spark;
-    Burst0012C2D8 *burst;
-    Fork0012C2D8 *fork;
-    s32 slot;
-    s32 i;
-
     switch (type) {
-    case 1:
+    case 1: {
+        Spark0012C2D8 *spark;
+
         spark = PtclBtlDustAlloc();
         if (spark != NULL) {
             spark->kind = type;
-            spark->age = 0;
             spark->scale = 1.0f;
             spark->life = 40.0f;
+            spark->age = 0;
             spark->pos.x = x + (RandF() - 0.5f) * 20.0f;
             spark->pos.y = 40.0f;
             spark->pos.z = z + (RandF() - 0.5f) * 20.0f;
             spark->unk1C = 0;
         }
         break;
-    case 2:
+    }
+    case 2: {
+        Spark0012C2D8 *spark;
+
         spark = PtclBtlDustAlloc();
         if (spark != NULL) {
             spark->kind = type;
@@ -77,18 +77,23 @@ void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
             spark->unk1C = 0;
         }
         break;
-    case 0x80:
+    }
+    case 0x80: {
+        Burst0012C2D8 *burst;
+        s32 slot;
+        s32 i;
+
         slot = PtclBtlDustGroupFindFree();
         if (slot < 32) {
-            burst = BattleAlloc(sizeof(Burst0012C2D8));
+            ptclBtlDustGroups[slot] = burst = BattleAlloc(sizeof(Burst0012C2D8));
             burst->kind = type;
             burst->age = 0;
-            D_16E958_[slot] = burst;
             burst->pos.x = x + (RandF() - 0.5f) * 20.0f;
             burst->pos.y = 40.0f;
             burst->pos.z = z + (RandF() - 0.5f) * 20.0f;
             for (i = 0; i < 8; i++) {
-                spark = PtclBtlDustAlloc();
+                Spark0012C2D8 *spark = PtclBtlDustAlloc();
+
                 burst->sparks[i] = spark;
                 if (spark == NULL) {
                     for (; i < 8; i++) {
@@ -101,30 +106,32 @@ void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
                 spark->scale = 1.0f;
                 spark->life = 40.0f;
                 spark->pos = burst->pos;
-                burst->vx[i] = njSin((s32) (RandF() * 65536.0f)) * 128.0f;
-                burst->vz[i] = njCos((s32) (RandF() * 65536.0f)) * 128.0f;
+                burst->vx[i] = SIN((s32) (RandF() * 65536.0f)) * 128.0f;
+                burst->vz[i] = COS((s32) (RandF() * 65536.0f)) * 128.0f;
             }
         }
         break;
-    case 0x81:
-        {
-            s32 slot;
-            s32 i;
+    }
+    case 0x81: {
+        Fork0012C2D8 *fork;
+        s32 slot;
+        s32 i;
 
         slot = PtclBtlDustGroupFindFree();
         if (slot < 32) {
-            D_16E958_[slot] = fork = BattleAlloc(sizeof(Fork0012C2D8));
+            ptclBtlDustGroups[slot] = fork = BattleAlloc(sizeof(Fork0012C2D8));
             fork->kind = type;
             fork->age = 0;
-            fork->pos.x = x + njSin(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
+            fork->pos.x = x + SIN(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
             fork->pos.y = 40.0f;
-            fork->pos.z = z + njCos(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
-            fork->vx[0] = njSin(source->yaw - 0x6000) * 128.0f;
-            fork->vz[0] = njCos(source->yaw - 0x6000) * 128.0f;
-            fork->vx[1] = njSin(source->yaw + 0x6000) * 128.0f;
-            fork->vz[1] = njCos(source->yaw + 0x6000) * 128.0f;
+            fork->pos.z = z + COS(source->yaw) * 50.0f + (RandF() - 0.5f) * 20.0f;
+            fork->vx[0] = SIN(source->yaw - 0x6000) * 128.0f;
+            fork->vz[0] = COS(source->yaw - 0x6000) * 128.0f;
+            fork->vx[1] = SIN(source->yaw + 0x6000) * 128.0f;
+            fork->vz[1] = COS(source->yaw + 0x6000) * 128.0f;
             for (i = 0; i < 4; i++) {
-                spark = fork->sparks[i] = PtclBtlDustAlloc();
+                Spark0012C2D8 *spark = fork->sparks[i] = PtclBtlDustAlloc();
+
                 if (spark == NULL) {
                     for (; i < 4; i++) {
                         fork->sparks[i] = NULL;
@@ -137,12 +144,12 @@ void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
                 } else {
                     spark->life = 40.0f;
                 }
-                spark->unk1C = 0;
                 spark->kind = 0;
+                spark->unk1C = 0;
                 spark->pos = fork->pos;
             }
         }
-        }
         break;
+    }
     }
 }
