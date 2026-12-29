@@ -673,3 +673,7 @@ SndSlotLoad = 0x0019D840; // prepares a sound on a slot and marks the slot used
 TextDrawString = 0x0019FBF8; // draws up to that many characters at fixed pitch
 TextDrawProportional = 0x0019FE38; // the same with proportional spacing
 TextDrawTwoColumns = 0x001A00D8; // the same, continuing at x 240 after the last word that fits
+
+ModelShowPart = 0x0019AFC8; // clears or sets the hidden flag of a part of a model
+MotionPlayPartEvents = 0x0019BB28; // shows and hides parts at the frames its list gives
+TextDrawNextTwo = 0x0019F308; // draws up to two characters at the message window cursor

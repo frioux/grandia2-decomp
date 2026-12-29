@@ -32,7 +32,7 @@ extern u8 D_002397C8[];
 s32 MsgReadChar(u16 *c, u16 *next);
 void MsgBoxTextClear();
 void MsgPageCode(u8 code, u16 next);
-u8 *func_0019F308(TextDraw *draw);
+u8 *TextDrawNextTwo(TextDraw *draw);
 u8 *TextDrawPage(TextDraw *draw, s32 small);
 
 /*
@@ -92,7 +92,7 @@ void MsgLayout(void) {
             } else {
                 D_00236E24 -= length;
                 draw.text = D_00236E24;
-                D_00236E24 = func_0019F308(&draw);
+                D_00236E24 = TextDrawNextTwo(&draw);
             }
             D_00236DF9 = color;
             if (!D_00236E8E && !(gWin.flags & 0x3060)) {
