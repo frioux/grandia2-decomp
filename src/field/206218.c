@@ -1,26 +1,30 @@
-/* score 385 - the 1 of the two halfwords and of the call is one register on the disc */
 #include "common.h"
 #include "slots.h"
 
+/* what a memory card file is made from: the Dreamcast library's file header */
 typedef struct {
-    char file[0x12];
-    char name[0x22];
-    char title[0x10];
-    DT data;
-    IT icon;
-    s16 unk4C;
-    s16 unk4E;
-    s32 unk50;
-    s16 unk54;
-    BT buffer;
-    s32 size;
-} SaveRequest;
+    char vmsComment[0x12];
+    char bootComment[0x22];
+    char gameId[0x10];
+    u8 *iconPalette;
+    u8 *iconData;
+    s16 iconCount;
+    s16 iconSpeed;
+    u8 *visual;
+    s16 visualType;
+    u8 *save;
+    s32 saveSize;
+} BackupHeader;
+
+#define SAVE_SIZE 0xE84
+#define BackupFileSize ((s32 (*)(s32, s32, s32)) * (s32 *) func_002529D8_2Slot)
+#define BackupFileMake (*(s32(**)(s32, BackupHeader *)) OccLoad_2Slot)
 
 extern u8 *gSaveImageData;
 extern u8 *gMenuCardIcons;
 extern s32 gSaveFileBuffer;
 extern u8 *D_002395BC;
-extern s32 D_002395C0;
+extern u8 *D_002395C0;
 
 extern s32 gMcOperation;
 extern char D_00244AD8[];
@@ -31,16 +35,17 @@ extern void SaveGameBuild(u8 *);
 extern void FontCodeFromChar(u16 *, u16 *);
 extern s32 McSaveStartDated(s32, char *, s32, s32);
 
+/* starts writing a save file: its comment comes from the save's own title */
 u32 func_00206218(s32 port, s32 file) {
-    SaveRequest request;
+    BackupHeader header;
     char title[0x10];
     char path[0x20];
     char name[0x30];
     u16 wide;
     u16 code;
-    u8 *data;
+    u8 *palette;
     u8 *icon;
-    s32 iconSize;
+    u8 *visual;
     u8 *text;
     s32 length = 9;
     s32 member;
@@ -49,7 +54,7 @@ u32 func_00206218(s32 port, s32 file) {
     s32 status;
 
     (*(void (**)(void *, s32, s32)) memsetSlot)(title, 0, 0x10);
-    (*(void (**)(void *, s32, s32)) memsetSlot)(&request, 0, 0x60);
+    (*(void (**)(void *, s32, s32)) memsetSlot)(&header, 0, 0x60);
     (*(void (**)(void *, s32, s32)) memsetSlot)(name, 0, 0x22);
     SaveFileName(file, path);
     picked = MenuPickRandomMember();
@@ -57,9 +62,9 @@ u32 func_00206218(s32 port, s32 file) {
         picked = 0;
     }
     member = picked;
-    data = gMenuCardIcons + (member << 11);
-    icon = data + 0x20;
-    iconSize = D_002395C0;
+    palette = gMenuCardIcons + (member << 11);
+    icon = palette + 0x20;
+    visual = D_002395C0;
     gSaveImageData = D_002395BC;
     SaveGameBuild(gSaveImageData);
     gSaveImageData[0xE71] = member;
@@ -86,22 +91,21 @@ u32 func_00206218(s32 port, s32 file) {
         if (length >= 0x20)
             break;
     } while (text[0] >= 0x20);
-    strcpy(request.file, D_00244AE8);
-    (*(void (**)(void *, char *)) strcpySlot)(request.name, name);
-    memcpy(request.title, title, 0x10);
-    request.data = data;
-    request.size = 0xE84;
-    request.icon = icon;
-    request.unk4E = request.unk4C = 1;
-    request.unk50 = iconSize;
-    request.buffer = gSaveImageData;
-    request.unk54 = 0;
-    if ((*(s32(**)(s32, s32, s32, s32)) func_002529D8_2Slot)
+    (*(void (**)(void *, char *)) strcpySlot)(header.vmsComment, D_00244AE8);
+    (*(s32(**)(void *, char *)) strcpySlot)(header.bootComment, name);
+    (*(s32(**)(void *, void *, s32)) memcpySlot)(header.gameId, title, 0x10);
+    header.iconPalette = palette;
+    header.saveSize = SAVE_SIZE;
+    header.iconData = icon;
+    header.iconSpeed = header.iconCount = 1;
+    header.visual = visual;
+    header.save = gSaveImageData;
+    header.visualType = 0;
+    if (BackupFileSize(1, 0, SAVE_SIZE) == 0xFFFFFF00) {
 
-            (1, 0, 0xE84, 1) == 0xFFFFFF00) {
         return 0xFFFFFF00;
     }
-    result = (*(s32(**)(s32, void *)) OccLoad_2Slot)(gSaveFileBuffer, &request);
+    result = BackupFileMake(gSaveFileBuffer, &header);
     if (result >= 0) {
         status = McSaveStartDated(port, path, gSaveFileBuffer, result);
         if (status == 0) {
