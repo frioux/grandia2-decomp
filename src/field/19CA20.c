@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_msg.h"
 
 typedef struct {
     u8 pad0[8];
@@ -11,8 +12,6 @@ extern s32 D_00246738;
 extern s32 D_00246748;
 
 Entry *func_001FCDD8(void);
-s32 SndGetStreamHandle(void);
-void SndSetVolume(s32 handle, s32 volume, s32 pan);
 
 s32 func_0019CA20(void) {
     Entry *entry;
@@ -32,4 +31,9 @@ s32 func_0019CA20(void) {
         }
     }
     return 1;
+}
+
+/* Hands a bank already in memory to the sound driver. */
+void SndLoadBank(s16 *bank) {
+    SndSendBank(bank);
 }

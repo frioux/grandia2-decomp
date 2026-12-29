@@ -11,8 +11,6 @@ typedef struct {
 } Table17FBD0;
 extern Table17FBD0 D_00237248;
 
-
-
 s32 SndLimitClear(void) {
     s32 i;
     Table17FBD0 *t = &D_00237248;
@@ -26,15 +24,6 @@ s32 SndLimitClear(void) {
 
 extern SndManager D_00237238;
 
-typedef struct  {
-    s32 unk0;
-    s32 sound;
-    union {
-        s16 *data;
-        u8 bytes[4];
-    } source;
-    s32 unkC;
-} Request;
 extern char D_0023FFA8[];
 extern s32 D_0023A34C;
 
@@ -45,25 +34,19 @@ s32 func_00207D00(char *name, s32 disc);
 void *func_00208AE0(s32 size);
 
 s32 SndInit(void) {
-    Request unused;
+    SndBankRequest unused;
     s32 size;
     s32 sectors;
     s32 i;
     s32 file = func_00207D00(D_0023FFA8, D_0023A34C);
     if (file != 0) {
         s16 *data;
-        Request r;
         (*((void (**)(s32, s32 *)) 0x100354))(file, &size);
         (*((s32 (**)(s32, s32 *)) 0x100350))(file, &sectors);
         data = (*((s16 *(**)(s32)) 0x1017A8))(sectors << 11);
         func_00207BD8(file, sectors, data);
         (*((void (**)(s32)) 0x100308))(file);
-        r.sound = *data;
-        r.unk0 = 0;
-        r.source.data = data; /* through a union, or the stores come out in another order */
-        r.unkC = 0;
-        ((void (*)(Request *)) (*((s32 *) 0x102248)))(&r);
-        (*((void (**)(void)) 0x102250))();
+        SndSendBank(data);
         (*((void (**)(s16 *)) 0x101798))(data);
     }
     for (i = 0; i < 4; i++) {

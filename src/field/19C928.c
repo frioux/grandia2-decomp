@@ -1,11 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    s32 unk0;
-    s32 sound;
-    s16 *source;
-    s32 unkC;
-} Request;
+#include "field_msg.h"
 
 extern s32 D_0023A34C;
 extern char D_0023FFB0[];
@@ -16,7 +10,6 @@ void *func_00208B40(s32 size);
 void func_00208BF0(void *buffer);
 
 void SndLoadFieldBank(void) {
-    Request r;
     s32 position;
     s32 sectors;
     s32 file = func_00207D00(D_0023FFB0, D_0023A34C);
@@ -27,18 +20,6 @@ void SndLoadFieldBank(void) {
     buffer = func_00208B40(sectors << 11);
     func_00207BD8(file, sectors, buffer);
     (*(void (**)(s32))0x100308)(file);
-    {
-        s32 sound = *buffer;
-        r.source = buffer;
-        r.unk0 = 0;
-        do { /* matching quirk */
-        } while (0);
-        r.sound = sound;
-        r.unkC = 0;
-    }
-    do { /* matching quirk */
-        (*(void (**)(Request *))0x102248)(&r);
-    } while (0);
-    (*(void (**)(void))0x102250)();
+    SndSendBank(buffer);
     func_00208BF0(buffer);
 }

@@ -666,3 +666,4 @@ DebugItemInput = 0x00186F10; // the menu's item page with the debug buttons, pic
 DebugItemPage = 0x001870B0; // the item file's record by the labels it prints
 gDebugItem = 0x00236B64;
 gDebugItemView = 0x00246610; // whether the use data or the equipment data is shown
+SndLoadBank = 0x0019CAB0; // hands a bank in memory to sdLoadBank

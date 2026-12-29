@@ -155,6 +155,28 @@ typedef struct {
 #define sdPlay ((s32 (*)(void *))*(s32 *)0x102238) /* read as a word: after the request's stores */
 #define sdStop (*(void (**)(s32))0x102240)
 
+/* A bank of sound effects in memory, for the driver to copy. */
+typedef struct {
+    s32 unk0;
+    s32 bank;    /* its number, the bank's first half word */
+    s32 address;
+    s32 unkC;
+} SndBankRequest;
+
+#define sdLoadBank ((void (*)(SndBankRequest *))*(s32 *)0x102248)
+#define sdLoadBankEnd ((void (*)(void))*(s32 *)0x102250)
+
+static inline void SndSendBank(s16 *bank) {
+    SndBankRequest r;
+
+    r.bank = *bank;
+    r.unk0 = 0;
+    r.address = (s32)bank;
+    r.unkC = 0;
+    sdLoadBank(&r);
+    sdLoadBankEnd();
+}
+
 /* The C library, through the table at 0x101900. */
 #define sysSprintf (*(s32 (**)(char *, char *, ...))0x101998)
 #define sysMemset (*(void *(**)(void *, s32, s32))0x10199C)

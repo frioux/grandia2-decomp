@@ -54,7 +54,7 @@ extern void func_00233048(void *, s32, s32);
 extern void func_001FFDA0(void *, s32);
 extern void func_002093F8(void *);
 extern void func_002000E0(s32);
-extern void func_0019CAB0(void *);
+extern void SndLoadBank(void *bank);
 extern void FieldMapSetup(void);
 
 s32 FieldMapLoad(s32 map) {
@@ -270,7 +270,7 @@ s32 FieldMapLoad(s32 map) {
             }
             if (FieldReadSectors(handle) != 0) {
                 u8 *extra = FieldReadData(handle);
-                func_0019CAB0(extra);
+                SndLoadBank(extra);
                 FieldHeapFree(extra);
             }
             FieldReadFree(handle);

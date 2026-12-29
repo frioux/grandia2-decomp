@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_msg.h"
 
 typedef struct {
     u8 group;
@@ -9,13 +10,6 @@ typedef struct {
     s32 count;
     GroupFile entries[1];
 } GroupTable;
-
-typedef struct {
-    s32 unk0;
-    s32 sound;
-    void *source;
-    s32 unkC;
-} Request;
 
 extern GroupTable D_002371A0;
 extern s32 D_00237234;
@@ -37,7 +31,6 @@ s32 SndLoadGroupBank(s32 id) {
     s32 handle;
     s32 sectors;
     s16 *buffer;
-    Request r;
 
     D_00237234 = id;
     for (i = 0; i < D_002371A0.count; i++) {
@@ -59,14 +52,7 @@ s32 SndLoadGroupBank(s32 id) {
     while (func_00207AF8(handle) != 3) {
     }
     (*(void (**)(s32))0x100004)(handle);
-    r.sound = *buffer;
-    r.unk0 = 0;
-    r.source = buffer;
-    r.unkC = 0;
-    do { /* matching quirk */
-        (*(void (**)(Request *))0x102248)(&r);
-    } while (0);
-    (*(void (**)(void))0x102250)();
+    SndSendBank(buffer);
     (*(void (**)(void *))0x101798)(buffer);
     return 0;
 }
