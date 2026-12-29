@@ -26,7 +26,8 @@ typedef struct {
 } PoolChrList;
 
 typedef struct {
-    s32 unk0;
+    s16 unk0;
+    s16 id;
     void *data;
     s32 textures;
     void *parts;
