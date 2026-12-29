@@ -208,7 +208,9 @@ and `docs/`, adds the symbol file's line and keeps the record in
 with no arguments**, then `tools/slots.py`: files written under the old
 names (`D_XXXXXXXX`, `func_XXXXXXXX`, slot addresses) get the new ones. A name need not carry its address:
 `tools/c_syms.py` gives the linker the address of any name in the symbol files
-that C uses and nothing defines.
+that C uses and nothing defines. A parked file keeps its file name (someone may
+be matching it). A name of data carries `type:u32` in its symbol file line, or
+splat counts it as a function when it lies in a code segment.
 
 ## Shared types
 

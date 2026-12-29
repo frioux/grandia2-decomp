@@ -38,8 +38,8 @@ __muldi3 = 0x0017F970; // called for 64-bit multiplies by __muldf3
 // Named by tools/rename.py (config/renames.txt).
 EvtScnrFind = 0x0017D760; // paired with the donor tree's function of this name (same code, 2 pairings)
 EvtMsgGetLine = 0x0017D7C0; // paired with the donor tree's function of this name (same code, 1 pairing)
-endingFade = 0x0017FAB0; // the ending's fade
-endingSndManager = 0x0017FBC0; // the ending program's sound manager, the same layout as the field's
+endingFade = 0x0017FAB0; // type:u32 the ending's fade
+endingSndManager = 0x0017FBC0; // type:u32 the ending program's sound manager, the same layout as the field's
 MtxTransform = 0x0017D920; // transforms a point by the current matrix, in matrix_op_ps2.c by the PushMatrix message
 MtxTransformInPlace = 0x0017DAB0; // MtxTransform of a vector onto itself
 MtxLoad = 0x0017DAC0; // copies 16 floats into the current matrix

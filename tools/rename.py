@@ -78,13 +78,18 @@ def record(scope, renames):
         address = int(m.group(1), 16) if m else known.get(old, known.get(new))
         if address is None:
             sys.exit(f"rename.py: no address for {old}")
+        # without a type splat takes a name in a code segment (the tables at
+        # the start of an overlay) for a function
+        kind = "type:u32 " if old.startswith("D_") else ""
         if new in known:
+            if kind and new in at and " type:" not in lines[at[new]]:
+                lines[at[new]] = lines[at[new]].replace("// ", f"// {kind}", 1)
             if known[new] != address:
                 sys.exit(f"rename.py: {new} is already 0x{known[new]:08X}, not 0x{address:08X}")
             if old in at:       # a name that has been replaced
                 lines[at.pop(old)] = None
             continue
-        line = f"{new} = 0x{address:08X}; // {evidence}"
+        line = f"{new} = 0x{address:08X}; // {kind}{evidence}"
         if old in at:
             lines[at[old]] = line
         else:
@@ -195,6 +200,12 @@ def main():
             while name in renames and name not in seen:
                 seen.add(name)
                 name, evidence = renames[name]
+            # a slot takes the name its function has now
+            if name.endswith("Slot"):
+                for where in (renames, scopes.get("all", {})):
+                    if name[:-4] in where:
+                        name = where[name[:-4]][0] + "Slot"
+                        break
             renames[old] = (name, evidence)
         record(scope, renames)
     LOG.write_text("".join(f"{x}\n" for x in lines))
