@@ -30,6 +30,7 @@ typedef struct {
 
 extern NJS_TEXLIST gMsgTexList;
 
+/* darkens the screen but for a round light, moving towards its new place */
 void DrawSpotlightQuad(Spotlight *light) {
     Quad quad;
     u32 color;
@@ -38,8 +39,7 @@ void DrawSpotlightQuad(Spotlight *light) {
     f32 y;
     f32 halfWidth;
     f32 halfHeight;
-    f32 top;
-    f32 left;
+
     if (light->frames > 0) {
         light->frames--;
         if (light->frames <= 0) {
@@ -78,39 +78,36 @@ void DrawSpotlightQuad(Spotlight *light) {
         halfWidth = (light->halfWidth - light->fromHalfWidth) * rate + light->fromHalfWidth;
         halfHeight = (light->halfHeight - light->fromHalfHeight) * rate + light->fromHalfHeight;
     }
-    left = x - halfWidth;
-    halfWidth = x + halfWidth;
-    top = y - halfHeight;
-    halfHeight = y + halfHeight;
+    
     quad.x1 = quad.y1 = 0.0f;
-    quad.x2 = 640.0f;
-    quad.y2 = top;
     quad.u1 = quad.v1 = 0.0625f;
     quad.u2 = quad.v2 = 0.1875f;
+    quad.x2 = 640.0f;
+    quad.y2 = y - halfHeight;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
-    quad.y1 = halfHeight;
+    quad.y1 = y + halfHeight;
     quad.y2 = 480.0f;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
-    quad.y2 = halfHeight;
     quad.x1 = 0.0f;
-    quad.x2 = left;
-    quad.y1 = top;
+    quad.x2 = x - halfWidth;
+    quad.y1 = y - halfHeight;
+    quad.y2 = y + halfHeight;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     quad.x2 = 640.0f;
-    quad.x1 = halfWidth;
+    quad.x1 = x + halfWidth;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
-    quad.x1 = left;
+    quad.x1 = x - halfWidth;
     quad.x2 = x;
     quad.y2 = y;
-    quad.y1 = top;
+    quad.y1 = y - halfHeight;
     quad.u1 = quad.v1 = 0.25f;
     quad.u2 = quad.v2 = 0.984375f;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
-    quad.y1 = halfHeight;
+    quad.y1 = y + halfHeight;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
-    quad.x1 = halfWidth;
+    quad.x1 = x + halfWidth;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
-    quad.y1 = top;
+    quad.y1 = y - halfHeight;
     (*(void (**)(Quad *, f32))njDrawQuadTextureSlot)(&quad, 1.0f / 1.22f);
     njQuadTextureEnd();
     (*(void (**)(s32))njTextureFilterModeSlot)(0);
