@@ -1,5 +1,5 @@
-/* Parked: score 595. The reward screen; the order of the box colours' stores differs. */
 #include "common.h"
+#include "btl_panel.h"
 
 typedef struct {
     s32 index;
@@ -17,16 +17,6 @@ typedef struct {
     u8 unk4[0x14];
 } Level;
 typedef struct {
-    f32 width;
-    f32 height;
-    f32 x;
-    f32 y;
-    f32 scale;
-    f32 unk14;
-    s32 unk18;
-    u32 colors[4];
-} Box;
-typedef struct {
     s32 state;
     u8 unk4[8];
     s32 unkC;
@@ -37,7 +27,7 @@ typedef struct {
     s32 gold;
     s32 left[4];
     s32 flash[4];
-    Box boxes[3];
+    Panel boxes[3];
 } Screen;
 typedef struct {
     s32 experience;
@@ -64,7 +54,7 @@ extern void *func_0010F410(s32);
 void func_00147D30(s32 arg) {
     Screen *screen;
     Unit *unit;
-    Box *box;
+    Panel *box;
     s32 i;
     btlPhase = 2;
     PanelSetValue(4, 0x12, 1);
@@ -93,52 +83,43 @@ void func_00147D30(s32 arg) {
     screen->slide[3] = 1024.0f;
     screen->gold = btlReward.gold;
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
-        if (unit->state > 0) {
-            if (unit->level >= 0x63) {
-                screen->left[i] = 0;
-            } else {
-                s32 record = (*btlUnits[i].record) - 1;
-                screen->left[i] = D_00161B08[(record * 0x63) + unit->level].experience - unit->experience;
-            }
+        if (unit->state > 0 && unit->level < 99) {
+            s32 kind = *btlUnits[i].record - 1;
+
+            screen->left[i] = D_00161B08[kind * 99 + unit->level].experience - unit->experience;
         } else {
             screen->left[i] = 0;
         }
         screen->flash[i] = 0;
     }
+    screen->boxes[0].width = 544.0f;
     box = &screen->boxes[0];
-    box->width = 544.0f;
     box->height = 104.0f;
     box->x = 48.0f;
     box->y = 1024.0f;
-    box->unk14 = -1.58f;
-    box->scale = 1.0f;
-    box->unk18 = 0;
-    box->colors[1] = 0xE0000020;
-    box->colors[0] = 0xE0000020;
-    box->colors[3] = 0xA04020A0;
-    box->colors[2] = 0xA04020A0;
+    box->z = -1.58f;
+    box->alpha = 1.0f;
+    box->kind = 0;
+    box->top[0].color = box->top[1].color = 0xE0000020;
+    box->bottom[0].color = box->bottom[1].color = 0xA04020A0;
+    screen->boxes[1].width = 544.0f;
     box = &screen->boxes[1];
-    box->width = 544.0f;
     box->height = 176.0f;
     box->x = 48.0f;
     box->y = 1024.0f;
-    box->unk14 = -1.58f;
-    box->scale = 1.0f;
-    box->unk18 = 0;
-    box->colors[1] = 0xE0000020;
-    box->colors[0] = 0xE0000020;
-    box->colors[3] = 0xA04020A0;
-    box->colors[2] = 0xA04020A0;
+    box->z = -1.58f;
+    box->alpha = 1.0f;
+    box->kind = 0;
+    box->top[0].color = box->top[1].color = 0xE0000020;
+    box->bottom[0].color = box->bottom[1].color = 0xA04020A0;
+    screen->boxes[2].width = 544.0f;
     box = &screen->boxes[2];
-    box->width = 544.0f;
     box->height = 176.0f;
     box->x = 1024.0f;
     box->y = 192.0f;
-    box->unk14 = -1.58f;
-    box->scale = 1.0f;
-    box->unk18 = 0;
-    box->colors[1] = 0xE0000020;
-    box->colors[0] = 0xE0000020;
-    box->colors[3] = 0xA04020A0;
-    box->colors[2] = 0xA04020A0;
+    box->z = -1.58f;
+    box->alpha = 1.0f;
+    box->kind = 0;
+    box->top[0].color = box->top[1].color = 0xE0000020;
+    box->bottom[0].color = box->bottom[1].color = 0xA04020A0;
 }

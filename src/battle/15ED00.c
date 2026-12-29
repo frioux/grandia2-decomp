@@ -76,7 +76,6 @@ void func_0015ED00(Effect *effect, Actor *target) {
     Vec3f direction;
     s32 i;
     f32 size;
-    f32 power;
 
     size = (njCos(effect->time * 682.66669f) * 0.2f + 0.8f) * effect->size;
     njSetTexture(D_0017096C);
