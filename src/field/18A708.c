@@ -1,20 +1,22 @@
 #include "common.h"
+#include "field_obj.h"
 #include "field_debug.h"
 
-void ObjSetFlagsC(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) | arg1);
+/* sets or clears bits of a model's attributes */
+void ObjSetFlagsC(FieldModel *model, s32 bits, s32 on) {
+    if (on != 0) {
+        model->flags |= bits;
         return;
     }
-    *((u16 *) (((u8 *) arg0) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x32))) & (~arg1));
+    model->flags &= ~bits;
 }
 
-void ObjSetMotionFlagsC(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) | arg1);
+void ObjSetMotionFlagsC(FieldModel *model, s32 bits, s32 on) {
+    if (on != 0) {
+        model->motion |= bits;
         return;
     }
-    *((u16 *) (((u8 *) arg0) + 0x38)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x38))) & (~arg1));
+    model->motion &= ~bits;
 }
 
 typedef struct {
@@ -22,65 +24,62 @@ typedef struct {
 } Vector;
 
 typedef struct {
-    s16 unk0;
-    s16 type;
-    u16 id;
+    s16 count;
+    s16 status;
+    u16 id; /* category << 13 | group << 8 | index */
     u8 pad6[0x16 - 6];
-    u16 flags;
-    s16 kind;
-    u16 unk1A;
-    u16 unk1C;
+    u16 attr;
+    s16 type;
+    u16 firstWait;
+    u16 beginWait;
     u8 pad1E[2];
 } Occasion;
 
 typedef struct {
     u8 pad0[2];
-    s16 unk2;
-    s16 model;
-    s16 bone;
+    s16 method;
+    s16 target;
+    s16 part;
     u8 pad8[0x24 - 8];
-    f32 position[3];
-    f32 target[3];
-    s16 unk3C;
-} LightData;
+    f32 begin[3];
+    f32 delta[3];
+    s16 progress;
+} TweenParams;
 
 typedef struct {
-    s16 model;
-    s16 bone;
+    s16 target;
+    s16 part;
     u8 pad4[2];
     s16 axis;
     u8 pad8[0x34 - 8];
-    s16 unk34;
-    s16 unk36;
-} FollowData;
+    s16 progress[2];
+} FollowParams;
 
 typedef struct {
     u8 pad0[0x24];
-    s32 unk24;
+    s32 decay;
     u8 pad28[0x2D - 0x28];
-    s8 unk2D;
-    s8 unk2E;
-    s8 unk2F;
-    s32 from[3];
-    s32 to[3];
-} SwingData;
+    s8 dir[3];
+    s32 speed[3];
+    s32 angle[3];
+} SwingParams;
 
 typedef struct {
     u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
+    s16 alpha0;
+    s16 count0;
+    s16 alpha1;
+    s16 count1;
+    s16 halfWait;
+    s16 endWait;
+    s16 begin;
     u8 pad16[0x24 - 0x16];
-    s16 unk24;
+    s16 end;
     u8 pad26[0x34 - 0x26];
-    s16 unk34;
-    s16 unk36;
-    s16 unk38;
-} EventData;
+    s16 status;
+    s16 progress;
+    s16 delta;
+} PulseParams;
 
 extern char *gDebugOccKindNames[];
 extern s32 gDebugOccCursor;
@@ -102,6 +101,7 @@ void ObjGetPositionD(s32 node, Vector *out);
 void ObjGetRotationD(s32 node, Vector *out);
 void ObjGetScaleD(s32 node, Vector *out);
 
+/* the OCC page: one map object, its state and the parameters of its type */
 void DebugOccPage(void) {
     s32 count = OccGetCount();
     Occasion *occasion = OccGet(gDebugOccIndex);
@@ -169,48 +169,48 @@ void DebugOccPage(void) {
     njPrint(0x20003, STR_0023EAE8, (occasion->id >> 13) & 3);
     njPrint(0xE0003, STR_0023EAF8, (occasion->id >> 8) & 0x1F);
     njPrint(0x160003, STR_0023EB00, (u8)occasion->id);
-    if (occasion->flags & 0x10) {
+    if (occasion->attr & 0x10) {
         njPrintC(0x20005, STR_0023EB10);
     } else {
         njPrintC(0x20005, STR_0023EB20);
     }
-    if (occasion->flags & 0x20) {
+    if (occasion->attr & 0x20) {
         njPrintC(0x20006, STR_0023EB30);
     } else {
         njPrintC(0x20006, STR_0023EB40);
     }
-    njPrint(0x20007, STR_0023EB50, occasion->kind);
-    njPrint(0x20008, STR_0023EB60, occasion->unk1A);
-    njPrint(0x20009, STR_0023EB70, occasion->unk1C);
-    njPrint(0x160004, STR_0023EB80, gDebugOccKindNames[occasion->type]);
-    njPrint(0x160005, STR_0023EB90, occasion->unk0);
-    if (occasion->flags & 1) {
+    njPrint(0x20007, STR_0023EB50, occasion->type);
+    njPrint(0x20008, STR_0023EB60, occasion->firstWait);
+    njPrint(0x20009, STR_0023EB70, occasion->beginWait);
+    njPrint(0x160004, STR_0023EB80, gDebugOccKindNames[occasion->status]);
+    njPrint(0x160005, STR_0023EB90, occasion->count);
+    if (occasion->attr & 1) {
         njPrintC(0x160006, STR_0023EBA0);
     } else {
         njPrintC(0x160006, STR_0023EBB0);
     }
-    if (occasion->flags & 2) {
+    if (occasion->attr & 2) {
         njPrintC(0x160007, STR_0023EBC0);
     } else {
         njPrintC(0x160007, STR_0023EBD0);
     }
-    njPrint(0x160008, STR_0023EBE0, (s16)occasion->flags);
-    switch (occasion->kind) {
+    njPrint(0x160008, STR_0023EBE0, (s16)occasion->attr);
+    switch (occasion->type) {
     case 2:
     case 3:
     case 4: {
-        LightData *light = (LightData *)(occasion + 1);
-        s32 model = FldObjGet(light->model);
+        TweenParams *tween = (TweenParams *)(occasion + 1);
+        s32 model = FldObjGet(tween->target);
 
-        njPrint(0x2000C, STR_0023EBF0, light->model);
-        njPrint(0x2000D, STR_0023EC00, light->unk2);
-        njPrint(0x2000E, STR_0023EC10, light->unk3C);
-        njPrint(0x2000F, STR_0023EC20, light->position[0], light->position[1], light->position[2]);
-        njPrint(0x20010, STR_0023EC48, light->target[0], light->target[1], light->target[2]);
-        if (occasion->flags & 0x100) {
-            s32 node = ChrModelFindPart(model, light->bone);
+        njPrint(0x2000C, STR_0023EBF0, tween->target);
+        njPrint(0x2000D, STR_0023EC00, tween->method);
+        njPrint(0x2000E, STR_0023EC10, tween->progress);
+        njPrint(0x2000F, STR_0023EC20, tween->begin[0], tween->begin[1], tween->begin[2]);
+        njPrint(0x20010, STR_0023EC48, tween->delta[0], tween->delta[1], tween->delta[2]);
+        if (occasion->attr & 0x100) {
+            s32 node = ChrModelFindPart(model, tween->part);
 
-            switch (occasion->kind) {
+            switch (occasion->type) {
             case 2:
                 ObjGetPositionD(node, &position);
                 break;
@@ -222,7 +222,7 @@ void DebugOccPage(void) {
                 break;
             }
         } else {
-            switch (occasion->kind) {
+            switch (occasion->type) {
             case 2:
                 ObjGetPositionC(model, &position);
                 break;
@@ -238,8 +238,8 @@ void DebugOccPage(void) {
         break;
     }
     case 11: {
-        FollowData *follow = (FollowData *)(occasion + 1);
-        s32 node = ChrModelFindPart(FldObjGet(follow->model), follow->bone);
+        FollowParams *follow = (FollowParams *)(occasion + 1);
+        s32 node = ChrModelFindPart(FldObjGet(follow->target), follow->part);
 
         switch (follow->axis) {
         case 0:
@@ -252,31 +252,31 @@ void DebugOccPage(void) {
             ObjGetScaleD(node, &followed);
             break;
         }
-        njPrint(0x2000C, STR_0023EC98, follow->unk34, follow->unk36);
+        njPrint(0x2000C, STR_0023EC98, follow->progress[0], follow->progress[1]);
         njPrint(0x2000D, STR_0023EC70, followed.x, followed.y, followed.z);
         break;
     }
     case 15: {
-        SwingData *swing = (SwingData *)(occasion + 1);
+        SwingParams *swing = (SwingParams *)(occasion + 1);
 
-        njPrint(0x2000C, STR_0023ECB0, swing->unk24);
-        njPrint(0x2000D, STR_0023ECC8, swing->unk2D, swing->unk2E, swing->unk2F);
-        njPrint(0x2000E, STR_0023ECE8, swing->from[0] * 360.0 / 65536.0, swing->from[1] * 360.0 / 65536.0, swing->from[2] * 360.0 / 65536.0);
-        njPrint(0x2000F, STR_0023ED10, swing->to[0] * 360.0 / 65536.0, swing->to[1] * 360.0 / 65536.0, swing->to[2] * 360.0 / 65536.0);
+        njPrint(0x2000C, STR_0023ECB0, swing->decay);
+        njPrint(0x2000D, STR_0023ECC8, swing->dir[0], swing->dir[1], swing->dir[2]);
+        njPrint(0x2000E, STR_0023ECE8, swing->speed[0] * 360.0 / 65536.0, swing->speed[1] * 360.0 / 65536.0, swing->speed[2] * 360.0 / 65536.0);
+        njPrint(0x2000F, STR_0023ED10, swing->angle[0] * 360.0 / 65536.0, swing->angle[1] * 360.0 / 65536.0, swing->angle[2] * 360.0 / 65536.0);
         break;
     }
     case 29: {
-        EventData *event = (EventData *)(occasion + 1);
+        PulseParams *pulse = (PulseParams *)(occasion + 1);
 
-        njPrint(0x2000C, STR_0023ED38, event->unk8, event->unkC);
-        njPrint(0x2000D, STR_0023ED50, event->unkA, event->unkE);
-        njPrint(0x2000E, STR_0023ED68, event->unk10);
-        njPrint(0x2000F, STR_0023ED78, event->unk12);
-        njPrint(0x20010, STR_0023ED88, event->unk14);
-        njPrint(0x20011, STR_0023ED98, event->unk24);
-        njPrint(0x20012, STR_0023EDA8, event->unk34);
-        njPrint(0x20013, STR_0023EDB8, event->unk36);
-        njPrint(0x20014, STR_0023EDC8, event->unk38);
+        njPrint(0x2000C, STR_0023ED38, pulse->alpha0, pulse->alpha1);
+        njPrint(0x2000D, STR_0023ED50, pulse->count0, pulse->count1);
+        njPrint(0x2000E, STR_0023ED68, pulse->halfWait);
+        njPrint(0x2000F, STR_0023ED78, pulse->endWait);
+        njPrint(0x20010, STR_0023ED88, pulse->begin);
+        njPrint(0x20011, STR_0023ED98, pulse->end);
+        njPrint(0x20012, STR_0023EDA8, pulse->status);
+        njPrint(0x20013, STR_0023EDB8, pulse->progress);
+        njPrint(0x20014, STR_0023EDC8, pulse->delta);
         break;
     }
     }
