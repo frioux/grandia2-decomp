@@ -1,5 +1,9 @@
+/* The debug menu's cursor and toggles. */
 #include "common.h"
+#include "battle.h"
 #include "slots.h"
+
+#define PRINT ((s32 (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
 
 typedef struct {
     u32 unk0[2];
@@ -8,6 +12,12 @@ typedef struct {
     u32 pressed;
     u32 unk14[8];
 } Pad0010E3F0;
+
+extern s32 btlVblankCount;
+extern char D_001663A0[];
+extern char D_001663A8[];
+extern char D_001663B0[];
+extern char D_001663B8[];
 extern volatile u32 btlFlags;
 extern Pad0010E3F0 btlPads[];
 extern u8 btlOptions[];
@@ -25,14 +35,21 @@ extern char D_00166420[];
 extern char D_00166438[];
 extern char D_00166448[];
 extern char D_00166458[];
-extern void DbgBtlPrintCursor(s32, s32);
 extern void DbgBtlEnvMenu(void);
 extern void DbgBtlCharMenu(void);
 extern void DebugEtcMenu(void);
 extern void DbgBtlSwitchMenu(void);
 extern void DbgBtlCameraPage(void);
 
-#define PRINT ((s32 (*)(s32, const char *, ...))*(s32 *)njPrintSlot)
+void DbgBtlPrintCursor(s16 x, s32 y) {
+    mDebugPrint((x << 16) | y, (btlVblankCount & 0x1F) < 16 ? D_001663A0 : D_001663A8);
+    NO_TAIL_CALL();
+}
+
+void DbgBtlPrintOnOff(s16 x, s32 y, s32 on) {
+    mDebugPrint((x << 16) | y, !on ? D_001663B0 : D_001663B8, on);
+    NO_TAIL_CALL();
+}
 
 /* Puts the menus' selections back to their first entries. */
 static inline void DbgBtlMenuReset(void) {
