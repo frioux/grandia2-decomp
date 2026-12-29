@@ -55,11 +55,6 @@ void EndingInitTextTextures(void) {
         (*(void (**)(NJS_TEXNAME *, NJS_TEXINFO *, s32, s32))njSetTextureNameSlot)(e, p, i + 0x89000000, TEXATTR_MEMORY);
     }
     endingTextTexList.textures = endingTextTexNames;
-    /* matching quirk: the list is stored twice */
-    {
-        struct NJS_TEXLIST *l = &endingTextTexList;
-        l->textures = endingTextTexNames;
-    }
     endingTextTexList.nbTexture = 0x18;
     EndingLoadTexture((s32)&endingTextTexList);
     NO_TAIL_CALL();

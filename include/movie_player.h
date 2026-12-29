@@ -13,19 +13,19 @@ typedef struct {
     s32 name;       /* the file's name */
     u8 id;          /* the number the movie is asked for by */
     u8 monoFormat;  /* 0: one channel */
-    u8 unk6;
-    u8 unk7;
+    u8 unk6;        /* never read */
+    u8 blend;       /* see MoviePlayerParams */
     u8 inBtlDir;    /* the file is in \BTL, not \LOGO */
     u8 format;      /* picture size, see MovieStart */
     u16 endResult;  /* what MovieMain returns when the movie ends */
     u16 skipResult; /* and when it is skipped */
-    u16 unkE;
+    u16 unkE;       /* never read */
     u16 volume;
-    u16 unk12;
+    u16 unk12;      /* never read */
 } MovieEntry;
 
 typedef struct {
-    s32 unk0;
+    s32 unk0;       /* never read */
     MovieEntry movies[128];
 } MovieTable;
 
@@ -35,7 +35,7 @@ typedef struct {
     s32 start; /* hundredths of a second */
     s32 end;
     u16 texture; /* which rectangle of the staff roll picture */
-    u16 unkE;
+    u16 unkE;    /* never read */
     s16 x;
     s16 y;
     f32 fadeIn;

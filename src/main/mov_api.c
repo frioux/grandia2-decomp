@@ -186,7 +186,7 @@ MovieMethods **movCreate(MoviePlayerParams *config) {
         s32 flag;
         /* stored here and again below, to match the order the disc stores in */
         movPlayerStatus = 0;
-        flag = movConfig.unk20;
+        flag = movConfig.blend;
         table = *movPlayerHandlePtr;
         movBlendMode = flag;
         table->methods[0] = func_00256350;

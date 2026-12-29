@@ -12,13 +12,10 @@
 #define MOVIE_NUMBER_MASK 0x7FFF
 #define MOVIE_KEEP_DISPLAY 0x8000 /* in the argument: another program's picture stays up */
 
-/* what the movie library is started with */
+/* filled and handed to movPlayerInit, which takes no argument: never read */
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10[4];
+    s32 values[4];
+    s32 zero[4];
 } MovieLibraryConfig;
 
 extern u16 gMovieKeepDisplay;
@@ -237,10 +234,10 @@ void MovieInitLibrary(void) {
     MovieLibraryConfig request;
 
     memset(&request, 0, sizeof(request));
-    request.unk0 = 0x38;
-    request.unk4 = 5;
-    request.unk8 = 2;
-    request.unkC = 2;
+    request.values[0] = 0x38;
+    request.values[1] = 5;
+    request.values[2] = 2;
+    request.values[3] = 2;
     ((s32 (*)(MovieLibraryConfig *))*(s32 *)func_00256A20_2Slot)(&request);
 }
 
@@ -248,7 +245,7 @@ void MovieInitLibrary(void) {
 void MovieShutdownDisplay(void) {
     njSetVSyncFunction(0);
     gdFsEntryErrFunc(0, 0);
-    /* matching quirk: the disc tests which movie this is, then does the same either way */
+    /* both branches are the same, on the disc too */
     if (gMovieTable.movies[gMovieIndex].id == gStaffRollMovie) {
         IpPanelUpdate();
     } else {
