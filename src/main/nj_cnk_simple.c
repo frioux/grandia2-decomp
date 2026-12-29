@@ -1,3 +1,4 @@
+/* Ninja chunk models: the simple drawing path. */
 #include "common.h"
 
 extern char D_003FC0C8[];

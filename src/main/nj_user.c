@@ -1,3 +1,4 @@
+/* User clipping and other calls of the library's caller. */
 #include "common.h"
 
 typedef struct {

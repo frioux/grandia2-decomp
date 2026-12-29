@@ -1,3 +1,5 @@
+/* Ninja chunk models: their lights (easy, simple and multi), and motion
+ * of the nodes. */
 #include "common.h"
 #include "ninja.h"
 

@@ -1,3 +1,4 @@
+/* Ninja's njSet...: lights, fog, textures, callbacks and other state. */
 #include "nj_sprite.h"
 
 typedef struct {

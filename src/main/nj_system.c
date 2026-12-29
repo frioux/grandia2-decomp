@@ -1,3 +1,4 @@
+/* Ninja's system calls: memory and shutting down. */
 #include "common.h"
 
 extern f32 thFadeAlpha;

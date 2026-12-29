@@ -1,3 +1,4 @@
+/* Scaling of the current matrix. */
 #include "common.h"
 
 typedef struct {

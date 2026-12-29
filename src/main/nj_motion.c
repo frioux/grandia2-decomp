@@ -1,3 +1,4 @@
+/* Ninja motions: linking and drawing them. */
 #include "common.h"
 #include "ninja.h"
 

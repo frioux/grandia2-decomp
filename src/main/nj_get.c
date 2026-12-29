@@ -1,3 +1,4 @@
+/* Ninja's njGet...: reading back the current state. */
 #include "common.h"
 
 typedef struct {

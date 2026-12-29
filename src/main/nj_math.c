@@ -1,3 +1,4 @@
+/* Ninja's maths: trigonometry, distances and intersections. */
 #include "common.h"
 
 typedef struct {

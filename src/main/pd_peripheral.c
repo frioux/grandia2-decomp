@@ -1,3 +1,4 @@
+/* The controllers (pd): setting them up, reading them and their actuators. */
 #include "common.h"
 typedef struct {
     s16 state;

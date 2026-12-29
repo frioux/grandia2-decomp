@@ -1,3 +1,4 @@
+/* Rotation of the current matrix. */
 #include "common.h"
 #include "ninja.h"
 

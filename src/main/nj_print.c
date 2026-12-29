@@ -1,3 +1,4 @@
+/* Matrix stack, debug printing and screen projection. */
 #include "common.h"
 
 typedef struct {

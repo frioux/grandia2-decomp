@@ -1,3 +1,4 @@
+/* Points and vectors through the current matrix. */
 #include "common.h"
 
 extern s32 njTexClamp;

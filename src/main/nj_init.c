@@ -1,3 +1,4 @@
+/* Ninja's start-up: system, matrices, textures, vertex buffers. */
 #include "common.h"
 
 typedef struct {

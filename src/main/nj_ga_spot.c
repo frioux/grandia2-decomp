@@ -1,3 +1,4 @@
+/* Ninja GA: spot lights and the rest of the GA calls. */
 #include "common.h"
 
 typedef struct {

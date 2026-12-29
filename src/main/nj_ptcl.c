@@ -1,3 +1,4 @@
+/* Ninja particles. */
 #include "common.h"
 #include "ninja.h"
 

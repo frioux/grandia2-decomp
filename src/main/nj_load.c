@@ -1,3 +1,4 @@
+/* Ninja's loading of textures and texture lists. */
 #include "common.h"
 
 typedef struct {

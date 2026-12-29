@@ -1,3 +1,4 @@
+/* Ninja's cameras and scene set-up. */
 #include "common.h"
 
 typedef struct {

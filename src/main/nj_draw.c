@@ -1,3 +1,4 @@
+/* Ninja's 2D and 3D drawing: lines, polygons, textured quads and sprites. */
 #include "common.h"
 #include "nj_sprite.h"
 

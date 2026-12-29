@@ -1,3 +1,4 @@
+/* Ninja chunk models: the calls that draw a model or an object tree. */
 #include "common.h"
 
 extern char D_003FBE38[];

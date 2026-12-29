@@ -1,3 +1,4 @@
+/* Ninja's texture memory: loading, releasing and looking up. */
 #include "common.h"
 #include "ninja.h"
 

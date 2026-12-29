@@ -1,3 +1,4 @@
+/* Ninja GA: parallel and point lights. */
 #include "common.h"
 
 extern char D_003FD210[];
