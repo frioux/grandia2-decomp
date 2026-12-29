@@ -19,7 +19,42 @@ typedef struct {
     f32 x, y;
 } NJS_POINT2;
 
+typedef s32 Angle; /* 0x10000 to the turn */
+
 typedef s32 NJS_ANGLE3[3];
+
+/* a point and a direction */
+typedef struct {
+    f32 px, py, pz;
+    f32 vx, vy, vz;
+} NJS_LINE;
+
+/* what njInitCamera fills in */
+typedef struct {
+    NJS_POINT3 pos;
+    NJS_VECTOR vec; /* the way it looks */
+    Angle roll;
+    Angle ang;      /* of view */
+    f32 nclip, fclip;
+    f32 unk28;
+    NJS_VECTOR unk2C;
+    f32 unk38, unk3C;
+} NJS_CAMERA;
+
+/* njGetSystemAttr's and njSetSystemAttr's copy of the drawing state */
+typedef struct {
+    s32 textureFilter;
+    s32 textureClamp;
+    s32 textureFlip;
+    s32 polygonCulling;
+    s32 cheapShadow;
+    u8 mipmapAdjust;
+    u8 superSample;
+    u8 blendSrc;
+    u8 blendDst;
+    u8 unk18;
+    u8 textureShading;
+} NjSystemAttr;
 
 /* Stores through the union are in no alias set of their own, so the compiler
  * keeps them in order with the stores around them. */
@@ -44,6 +79,33 @@ typedef struct NJS_TEXLIST {
     NJS_TEXNAME *textures;
     u32 nbTexture;
 } NJS_TEXLIST;
+
+/* the surface of a texture in memory */
+typedef struct {
+    s32 type;
+    s32 depth;
+    s32 format;
+    s32 width;
+    s32 height;
+    s32 size;
+    s32 flags;
+    s32 surface;
+    s32 palette;
+    s32 pixels;
+} NJS_TEXSURFACE;
+
+/* one texture in memory, of the array njInitTexture takes */
+typedef struct {
+    u32 id;      /* its global index */
+    u32 bank;
+    s32 tspParam;
+    s32 texParam;
+    s32 address; /* set to 2 by the loader: this port keeps no address here */
+    s32 surfaceAddress;
+    NJS_TEXSURFACE surface;
+    u16 refs;    /* the texture lists that name it */
+    u16 dummy;
+} NJS_TEXMEMLIST;
 
 /* a texture made from memory, as njSetTextureInfo fills it in */
 typedef struct {

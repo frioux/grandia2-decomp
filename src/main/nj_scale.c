@@ -1,67 +1,57 @@
 /* Scaling of the current matrix. */
 #include "common.h"
+#include "ninja.h"
 
-typedef struct {
-    f32 m[4][4];
-} M;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-extern char D_003FCE50[];
 extern void scePrintf(char *);
-extern M *njCurrentMatrix;
 extern float sqrtf(float);
-extern char D_003FCE60[];
-extern char D_003FCE70[];
 extern void thScreenPacketUpdate(void);
 extern f32 njAspectX;
 extern f32 njAspectY;
 extern void gsSetClearColor(s32, s32, s32, s32);
 
 void njRoundUp(void) {
-    scePrintf(D_003FCE50);
+    scePrintf(STR_003FCE50);
 }
 
-void njScale(M *m, f32 x, f32 y, f32 z) {
+void njScale(NJS_MATRIX *matrix, f32 x, f32 y, f32 z) {
+    f32 *m = (f32 *)matrix;
+
     if (m == 0) {
         m = njCurrentMatrix;
     }
-    m->m[0][0] *= x;
-    m->m[0][1] *= x;
-    m->m[0][2] *= x;
-    m->m[0][3] *= x;
-    m->m[1][0] *= y;
-    m->m[1][1] *= y;
-    m->m[1][2] *= y;
-    m->m[1][3] *= y;
-    m->m[2][0] *= z;
-    m->m[2][1] *= z;
-    m->m[2][2] *= z;
-    m->m[2][3] *= z;
+    m[0] *= x;
+    m[1] *= x;
+    m[2] *= x;
+    m[3] *= x;
+    m[4] *= y;
+    m[5] *= y;
+    m[6] *= y;
+    m[7] *= y;
+    m[8] *= z;
+    m[9] *= z;
+    m[10] *= z;
+    m[11] *= z;
 }
 
-void njScaleV(f32 *v) {
-    njScale(0, v[0], v[1], v[2]);
+void njScaleV(NJS_VECTOR *v) {
+    njScale(0, v->x, v->y, v->z);
 }
 
-void njScaleEx(f32 *m, f32 *v) {
-    njScale(m, v[0], v[1], v[2]);
+void njScaleEx(NJS_MATRIX *m, NJS_VECTOR *v) {
+    njScale(m, v->x, v->y, v->z);
 }
 
-f32 njScalor(f32 *v) {
-    return sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+/* a vector's length */
+f32 njScalor(NJS_VECTOR *v) {
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
 }
 
 void njScalor2(void) {
-    scePrintf(D_003FCE60);
+    scePrintf(STR_003FCE60);
 }
 
 void njSec(void) {
-    scePrintf(D_003FCE70);
+    scePrintf(STR_003FCE70);
 }
 
 void njSetAspect(f32 x, f32 y) {
@@ -70,6 +60,7 @@ void njSetAspect(f32 x, f32 y) {
     thScreenPacketUpdate();
 }
 
-void njSetBackColor(u32 color) {
+/* the second and third colours go unused */
+void njSetBackColor(u32 color, u32 c1, u32 c2) {
     gsSetClearColor((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, color >> 24);
 }

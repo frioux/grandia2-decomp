@@ -1,29 +1,10 @@
 /* Ninja's njGet...: reading back the current state. */
 #include "common.h"
+#include "ninja.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-extern char D_003FC4B0[];
 extern void scePrintf(char *);
-extern char D_003FC4C0[];
-extern char D_003FC4D8[];
 extern s32 thMotionGetValue();
-extern char D_003FC4F0[];
-extern char D_003FC508[];
-extern char D_003FC520[];
-extern void *njCurrentMatrix;
 extern void thMtxCopy(void *, void *);
-extern char D_003FC538[];
-extern char D_003FC550[];
-extern char D_003FC568[];
-extern char D_003FC580[];
-extern char D_003FC598[];
-extern char D_003FC5B0[];
-extern char D_003FC5C8[];
 extern s32 njPolygonCullingMode;
 extern s32 njCheapShadowMode;
 extern u8 njBlendSrcMode;
@@ -39,27 +20,25 @@ extern void thTexSetFormat(s32, s32, u16, u16);
 extern u8 njTextureLoadStatus[];
 extern s32 njCurrentTextureNum;
 extern s32 *thTexListGetNum(s32);
-extern char D_003FC5E0[];
-extern char D_003FC5F8[];
 extern s32 njVertexBuffer;
 extern s32 njVertexBufferSize;
 
 void njGetAction(void) {
-    scePrintf(D_003FC4B0);
+    scePrintf(STR_003FC4B0);
 }
 
 void njGetCameraAction(void) {
-    scePrintf(D_003FC4C0);
+    scePrintf(STR_003FC4C0);
 }
 
 void njGetCameraMotion(void) {
-    scePrintf(D_003FC4D8);
+    scePrintf(STR_003FC4D8);
 }
 
-void njGetCnkMotionQuaternion(f32 *out, s32 b) {
+void njGetCnkMotionQuaternion(f32 *out, s32 node) {
     f32 t[4];
 
-    if (thMotionGetValue(0x2000, t, b) != 0) {
+    if (thMotionGetValue(0x2000, t, node) != 0) {
         out[0] = t[0];
         out[1] = t[1];
         out[2] = t[2];
@@ -72,74 +51,77 @@ void njGetCnkMotionQuaternion(f32 *out, s32 b) {
     }
 }
 
-void njGetCnkMotionRotate(s32 *out, s32 b) {
-    s32 t[3];
-    thMotionGetValue(2, t, b);
+void njGetCnkMotionRotate(Angle *out, s32 node) {
+    Angle t[3];
+
+    thMotionGetValue(2, t, node);
     out[0] = t[0];
     out[1] = t[1];
     out[2] = t[2];
 }
 
-void njGetCnkMotionScale(void *arg0, s32 arg1) {
-    if (thMotionGetValue(4, arg0, arg1) == 0) {
-        *((f32 *) (((u8 *) arg0) + 0)) = 1.0f;
-        *((f32 *) (((u8 *) arg0) + 4)) = 1.0f;
-        *((f32 *) (((u8 *) arg0) + 8)) = 1.0f;
+void njGetCnkMotionScale(NJS_VECTOR *scale, s32 node) {
+    if (thMotionGetValue(4, scale, node) == 0) {
+        scale->x = 1.0f;
+        scale->y = 1.0f;
+        scale->z = 1.0f;
     }
 }
 
-void njGetCnkMotionPosition(s32 a, s32 b) {
-    thMotionGetValue(1, a, b);
+void njGetCnkMotionPosition(NJS_POINT3 *position, s32 node) {
+    thMotionGetValue(1, position, node);
 }
 
 void njGetDrawMotion(void) {
-    scePrintf(D_003FC4F0);
+    scePrintf(STR_003FC4F0);
 }
 
 void njGetLightAction(void) {
-    scePrintf(D_003FC508);
+    scePrintf(STR_003FC508);
 }
 
 void njGetLightMotion(void) {
-    scePrintf(D_003FC520);
+    scePrintf(STR_003FC520);
 }
 
-void njGetMatrix(void *a) {
-    thMtxCopy(a, njCurrentMatrix);
+void njGetMatrix(NJS_MATRIX *md) {
+    thMtxCopy(md, njCurrentMatrix);
 }
 
 void njGetMotionRotate(void) {
-    scePrintf(D_003FC538);
+    scePrintf(STR_003FC538);
 }
 
 void njGetMotionScale(void) {
-    scePrintf(D_003FC550);
+    scePrintf(STR_003FC550);
 }
 
 void njGetMotionTranslate(void) {
-    scePrintf(D_003FC568);
+    scePrintf(STR_003FC568);
 }
 
 void njGetPaletteData(void) {
-    scePrintf(D_003FC580);
+    scePrintf(STR_003FC580);
 }
 
 void njGetPaletteMode(void) {
-    scePrintf(D_003FC598);
+    scePrintf(STR_003FC598);
 }
 
 void njGetPeripheral(void) {
-    scePrintf(D_003FC5B0);
+    scePrintf(STR_003FC5B0);
 }
 
-void njGetPlaneNormal(Vec *tri, Vec *normal) {
-    Vec a;
-    Vec b;
+/* the normal of a triangle's plane, not a unit one */
+void njGetPlaneNormal(NJS_POINT3 *tri, NJS_VECTOR *normal) {
+    NJS_VECTOR a;
+    NJS_VECTOR b;
     f32 normalX;
+
     a.x = tri[1].x - tri[0].x;
     a.y = tri[1].y - tri[0].y;
     a.z = tri[1].z;
-    a.z = a.z - tri[0].z; /* two statements are needed to match */
+    a.z = a.z - tri[0].z; /* matching quirk: two statements */
     b.x = tri[2].x - tri[0].x;
     b.y = tri[2].y - tri[0].y;
     b.z = tri[2].z - tri[0].z;
@@ -150,28 +132,35 @@ void njGetPlaneNormal(Vec *tri, Vec *normal) {
 }
 
 void njGetPlaneNormal2(void) {
-    scePrintf(D_003FC5C8);
+    scePrintf(STR_003FC5C8);
 }
 
-void njGetSystemAttr(void *arg0) {
-    *(s32 *)((u8 *)(arg0) + 0) = (s32) njTexFilterMode;
-    *(s32 *)((u8 *)(arg0) + 4) = (s32) njTexClamp;
-    *(s32 *)((u8 *)(arg0) + 8) = (s32) njTexFlip;
-    *(s32 *)((u8 *)(arg0) + 0xC) = (s32) njPolygonCullingMode;
-    *(s32 *)((u8 *)(arg0) + 0x10) = (s32) njCheapShadowMode;
-    *(u8 *)((u8 *)(arg0) + 0x14) = (u8) njMipmapAdjustValue;
-    *(u8 *)((u8 *)(arg0) + 0x15) = (u8) njSuperSample;
-    *(u8 *)((u8 *)(arg0) + 0x16) = (u8) njBlendSrcMode;
-    *(u8 *)((u8 *)(arg0) + 0x17) = (u8) njBlendDstMode;
-    *(u8 *)((u8 *)(arg0) + 0x18) = (u8) D_002E8470;
-    *(u8 *)((u8 *)(arg0) + 0x19) = (u8) njTexShadingMode;
+/* matching quirk: stored by byte offset; as members of NjSystemAttr the
+ * compiler moves the stores past the loads */
+void njGetSystemAttr(void *attr) {
+    *(s32 *)((u8 *)(attr) + 0) = (s32) njTexFilterMode;
+    *(s32 *)((u8 *)(attr) + 4) = (s32) njTexClamp;
+    *(s32 *)((u8 *)(attr) + 8) = (s32) njTexFlip;
+    *(s32 *)((u8 *)(attr) + 0xC) = (s32) njPolygonCullingMode;
+    *(s32 *)((u8 *)(attr) + 0x10) = (s32) njCheapShadowMode;
+    *(u8 *)((u8 *)(attr) + 0x14) = (u8) njMipmapAdjustValue;
+    *(u8 *)((u8 *)(attr) + 0x15) = (u8) njSuperSample;
+    *(u8 *)((u8 *)(attr) + 0x16) = (u8) njBlendSrcMode;
+    *(u8 *)((u8 *)(attr) + 0x17) = (u8) njBlendDstMode;
+    *(u8 *)((u8 *)(attr) + 0x18) = (u8) D_002E8470;
+    *(u8 *)((u8 *)(attr) + 0x19) = (u8) njTexShadingMode;
 }
 
 void sysPerfStatsGet(void) {
 }
 
-s32 thTexSlotSetFormat(s32 arg0, void *arg1) {
-    thTexSetFormat(arg0 + 0x18, *(s32 *)((u8 *)(arg1) + 0), *(u16 *)((u8 *)(arg1) + 4), *(u16 *)((u8 *)(arg1) + 6));
+typedef struct {
+    s32 type;
+    u16 width, height;
+} TexSlotFormat;
+
+s32 thTexSlotSetFormat(s32 slot, TexSlotFormat *format) {
+    thTexSetFormat(slot + 0x18, format->type, format->width, format->height);
     return 1;
 }
 
@@ -189,18 +178,18 @@ u32 njGetTextureNum(void) {
 }
 
 void njGetTranslation(void) {
-    scePrintf(D_003FC5E0);
+    scePrintf(STR_003FC5E0);
 }
 
 void njHermiteSpline(void) {
-    scePrintf(D_003FC5F8);
+    scePrintf(STR_003FC5F8);
 }
 
 void func_002594B0(s32 value) {
     D_002E8470 = value;
 }
 
-void njInit3D(s32 arg0, s32 arg1) {
-    njVertexBuffer = arg0;
-    njVertexBufferSize = arg1;
+void njInit3D(s32 buffer, s32 size) {
+    njVertexBuffer = buffer;
+    njVertexBufferSize = size;
 }
