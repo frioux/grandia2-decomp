@@ -135,14 +135,14 @@
   {
    "name": "BATTLE.BIN",
    "functions": 673,
-   "matched_functions": 505,
+   "matched_functions": 519,
    "code": 364156,
-   "matched_code": 168740,
+   "matched_code": 178364,
    "game": {
     "functions": 638,
-    "matched_functions": 470,
+    "matched_functions": 484,
     "code": 357444,
-    "matched_code": 162028
+    "matched_code": 171652
    },
    "libraries": {
     "libgcc": {
@@ -162,14 +162,14 @@
   {
    "name": "GR2TITLE.BIN",
    "functions": 290,
-   "matched_functions": 253,
+   "matched_functions": 259,
    "code": 63440,
-   "matched_code": 39768,
+   "matched_code": 42064,
    "game": {
     "functions": 253,
-    "matched_functions": 216,
+    "matched_functions": 222,
     "code": 56732,
-    "matched_code": 33060
+    "matched_code": 35356
    },
    "libraries": {
     "libgcc startup": {
@@ -189,41 +189,41 @@
   {
    "name": "GR2MOVIE.BIN",
    "functions": 48,
-   "matched_functions": 41,
+   "matched_functions": 44,
    "code": 12764,
-   "matched_code": 7596,
+   "matched_code": 11124,
    "game": {
     "functions": 13,
-    "matched_functions": 6,
+    "matched_functions": 9,
     "code": 6072,
-    "matched_code": 904
+    "matched_code": 4432
    },
    "libraries": {
-    "libgcc": {
-     "functions": 31,
-     "matched_functions": 31,
-     "code": 6392,
-     "matched_code": 6392
-    },
     "libgcc startup": {
      "functions": 4,
      "matched_functions": 4,
      "code": 300,
      "matched_code": 300
+    },
+    "libgcc": {
+     "functions": 31,
+     "matched_functions": 31,
+     "code": 6392,
+     "matched_code": 6392
     }
    }
   },
   {
    "name": "ENDING.BIN",
    "functions": 183,
-   "matched_functions": 166,
+   "matched_functions": 167,
    "code": 30836,
-   "matched_code": 21160,
+   "matched_code": 21268,
    "game": {
     "functions": 146,
-    "matched_functions": 129,
+    "matched_functions": 130,
     "code": 24128,
-    "matched_code": 14452
+    "matched_code": 14560
    },
    "libraries": {
     "libgcc": {
@@ -243,14 +243,14 @@
   {
    "name": "COPYLOGO.BIN",
    "functions": 14,
-   "matched_functions": 10,
+   "matched_functions": 11,
    "code": 2144,
-   "matched_code": 1692,
+   "matched_code": 2084,
    "game": {
     "functions": 11,
-    "matched_functions": 7,
+    "matched_functions": 8,
     "code": 1852,
-    "matched_code": 1400
+    "matched_code": 1792
    },
    "libraries": {
     "libgcc startup": {
@@ -290,12 +290,12 @@
  ],
  "modules": {
   "functions": 1616,
-  "matched_functions": 1614,
+  "matched_functions": 1616,
   "code": 1636060,
-  "matched_code": 1631112,
+  "matched_code": 1636060,
   "all_functions": 5819,
-  "all_matched_functions": 5817,
+  "all_matched_functions": 5819,
   "all_code": 2784160,
-  "all_matched_code": 2779212
+  "all_matched_code": 2784160
  }
 }
