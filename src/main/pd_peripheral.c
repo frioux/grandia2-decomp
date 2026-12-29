@@ -1,15 +1,23 @@
 /* The controllers (pd): setting them up, reading them and their actuators. */
-#include "common.h"
+/* pd_pad.h gives callers a byte port; the definition takes a word */
+#define pdGetPeripheral pdGetPeripheralByByte
+#include "pd_pad.h"
+#undef pdGetPeripheral
+
 typedef struct {
     s16 state;
     s16 kind;
     u16 buttons;
-    s8 rx, ry, lx, ly;
+    s8 rx;
+    s8 ry;
+    s8 lx;
+    s8 ly;
     u8 press[12];
-    u8 pad16[2];
+    u8 unk16[0x2];
     s32 connected;
-    u8 pad1C[4];
+    u8 unk1C[0x4];
 } P;
+
 extern s32 scePadRead(s32, s32, u8 *);
 extern u8 pdActAlign[];
 s32 scePadGetState(s32, s32);
@@ -20,24 +28,16 @@ s32 scePadInfoAct(s32, s32, s32, s32);
 s32 scePadSetActAlign(s32, s32, u8 *);
 s32 scePadEnterPressMode(s32, s32);
 s32 scePadGetReqState(s32, s32);
-typedef struct {
-    u8 pad0[8];
-    u32 held;
-    u32 up;
-    u32 pressed;
-    u32 released;
-    u16 lowRumble;
-    u16 highRumble;
-    s16 f1C;
-    s16 f1E;
-    s16 f20;
-    s16 f22;
-    u8 pad24[8];
-    u32 previous;
-    u8 pad30[4];
-} State;
 extern P pdPadData[];
-extern State pdPeripherals[];
+extern Peripheral pdPeripherals[];
+extern u8 pdPeripheralPort1[];
+extern u8 pdPeripheralPort2[];
+extern u8 pdPeripheralNone[];
+extern void scePadInit(s32);
+extern void scePadPortOpen(s32, s32, s32 *);
+extern void memset(s32 *, s32, s32);
+extern s32 D_40D408;
+extern s32 D_40D6C0;
 
 /* a stick this near the middle counts as centred */
 static inline s32 dead(s8 v) {
@@ -274,22 +274,123 @@ void pdExecServer(void) {
         if (pdPadData[i].buttons & 0x400) {
             held |= 0x2000;
         }
-        pdPeripherals[i].previous = pdPeripherals[i].held;
-        pdPeripherals[i].held = held;
-        pdPeripherals[i].up = ~held;
-        pdPeripherals[i].pressed = held & (held ^ pdPeripherals[i].previous);
-        pdPeripherals[i].released = pdPeripherals[i].previous & (held ^ pdPeripherals[i].previous);
-        pdPeripherals[i].lowRumble = (pdPadData[i].press[9] * 3) + 15;
-        if (pdPeripherals[i].lowRumble >= 0x100) {
-            pdPeripherals[i].lowRumble = 0xFF;
+        pdPeripherals[i].old = pdPeripherals[i].on;
+        pdPeripherals[i].on = held;
+        pdPeripherals[i].off = ~held;
+        pdPeripherals[i].press = held & (held ^ pdPeripherals[i].old);
+        pdPeripherals[i].release = pdPeripherals[i].old & (held ^ pdPeripherals[i].old);
+        pdPeripherals[i].r = (pdPadData[i].press[9] * 3) + 15;
+        if (pdPeripherals[i].r >= 0x100) {
+            pdPeripherals[i].r = 0xFF;
         }
-        pdPeripherals[i].highRumble = (pdPadData[i].press[8] * 3) + 15;
-        if (pdPeripherals[i].highRumble >= 0x100) {
-            pdPeripherals[i].highRumble = 0xFF;
+        pdPeripherals[i].l = (pdPadData[i].press[8] * 3) + 15;
+        if (pdPeripherals[i].l >= 0x100) {
+            pdPeripherals[i].l = 0xFF;
         }
-        pdPeripherals[i].f1C = pdPadData[i].lx;
-        pdPeripherals[i].f1E = pdPadData[i].ly;
-        pdPeripherals[i].f20 = pdPadData[i].rx;
-        pdPeripherals[i].f22 = pdPadData[i].ry;
+        pdPeripherals[i].x1 = pdPadData[i].lx;
+        pdPeripherals[i].y1 = pdPadData[i].ly;
+        pdPeripherals[i].x2 = pdPadData[i].rx;
+        pdPeripherals[i].y2 = pdPadData[i].ry;
     }
+}
+
+void func_0025EAB0(void) {
+}
+
+void pdExitPeripheral(void) {
+}
+
+void func_0025EAC0(void) {
+}
+
+void func_0025EAC8(void) {
+}
+
+Peripheral *pdGetPeripheral(u32 i) {
+    switch (i) {
+        case 0:
+            return pdPeripherals;
+        case 6:
+            return (Peripheral *)pdPeripheralPort1;
+        case 12:
+            return (Peripheral *)pdPeripheralPort2;
+        case 18:
+            return (Peripheral *)pdPeripheralNone;
+    }
+}
+
+void func_0025EB38(void) {
+}
+
+void func_0025EB40(void) {
+}
+
+void func_0025EB48(void) {
+}
+
+void func_0025EB50(void) {
+}
+
+void func_0025EB58(void) {
+}
+
+void func_0025EB60(void) {
+}
+
+void func_0025EB68(void) {
+}
+
+void func_0025EB70(void) {
+}
+
+void func_0025EB78(void) {
+}
+
+void func_0025EB80(void) {
+}
+
+void func_0025EB88(void) {
+}
+
+void func_0025EB90(void) {
+}
+
+void pdInitPeripheral(void) {
+    s32 *temp_a2;
+    s32 *var_s0;
+    int new_var; /* from the permuter: the 1 held in a variable is what gets the registers right */
+    s32 *var_s1;
+    s32 *var_s4;
+    s32 temp_a0;
+    s32 var_s2;
+    var_s2 = 0;
+    memset((s32 *)pdPeripherals, 0, 0xD0);
+    scePadInit(0);
+    var_s1 = (s32 *)pdPeripherals;
+    var_s0 = &D_40D408;
+    var_s4 = &D_40D6C0;
+    do {
+        *((s32 **) (((u8 *) var_s1) + 0x30)) = var_s0;
+        temp_a0 = var_s2;
+        temp_a2 = var_s4;
+        new_var = 1;
+        *((s8 *) (((u8 *) var_s0) + 0x10)) = new_var;
+        *((s8 *) (((u8 *) var_s0) + 0x11)) = 2;
+        *((s8 *) (((u8 *) var_s0) + 0x12)) = 0;
+        var_s2 += new_var;
+        *((s8 *) (((u8 *) var_s0) + 0x13)) = 0;
+        var_s4 += 64;
+        *((s8 *) (((u8 *) var_s0) + 0x14)) = 0;
+        *((s8 *) (((u8 *) var_s0) + 0x34)) = 0;
+        *((s32 *) (((u8 *) var_s0) + 0)) = new_var;
+        *((s16 *) (((u8 *) var_s0) + 0x74)) = 0;
+        *((s16 *) (((u8 *) var_s0) + 0x76)) = 0;
+        *((s32 *) (((u8 *) var_s1) + 0)) = new_var;
+        var_s0 += 30;
+        *((s32 *) (((u8 *) var_s1) + 4)) = 0xFFFFF;
+        *((s32 *) (((u8 *) var_s1) + 0x24)) = 0;
+        scePadPortOpen(temp_a0, 0, temp_a2);
+        var_s1 += 13;
+    }
+    while (var_s2 < 4);
 }
