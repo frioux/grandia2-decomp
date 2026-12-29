@@ -31,12 +31,14 @@ typedef struct  {
     s32 visible;
 } Gauge;
 typedef struct  {
-    u8 unk0[8];
+    s32 id;
+    u8 unk4[4];
     u32 flags;
     f32 alpha;
     u8 unk10[0x120];
     s32 maxHp;
-    u8 unk134[0x120];
+    s32 hp;
+    u8 unk138[0x11C];
 } Actor;
 typedef struct  {
     u8 unk0[0x20];
@@ -116,5 +118,33 @@ void func_00136FA8(void) {
                 func_00118B08(&glyph, &D_001684C0, x + 8.0f, screen.y - 12.0f, 0.41666666f);
             }
         }
+    }
+}
+
+/* Counts damage on a unit's bar. A negative amount only holds it on screen. */
+void func_00137438(s32 amount, Actor *unit) {
+    Gauge *gauge = &D_0016FF50[unit->id];
+    s32 hits = gauge->amount;
+
+    if (hits <= 0) {
+        gauge->bar = 0;
+        hits = 0;
+        gauge->lost = unit->hp;
+        gauge->shown = (f32)(unit->maxHp - gauge->lost) / (f32)unit->maxHp * 76.0f + 4.0f;
+        gauge->amount = 0;
+        gauge->pop = 0;
+        gauge->visible = 0;
+    }
+    if (amount >= 0) {
+        gauge->amount = hits + 1;
+        hits++;
+        gauge->bar += amount;
+    } else {
+        gauge->visible = 0x60;
+    }
+    if (hits >= 3) {
+        gauge->time = 0xC;
+    } else {
+        gauge->time = 0;
     }
 }

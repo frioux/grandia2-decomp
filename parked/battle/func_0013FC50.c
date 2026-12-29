@@ -383,8 +383,8 @@ void func_0013FC50(void) {
             Texture(D_00161AD4);
         }
     } else {
-        entry = w->entries[sel->pick[sel->who]];
-        if (entry > 0) {
+        if (w->entries[sel->pick[sel->who]] > 0) {
+            entry = w->entries[sel->pick[sel->who]];
             func_00118B08(&scale, &D_00168EA0[D_00169220[gPartyMoves[entry].icon]], w->name.x + 176.0f, w->name.y + 4.0f, 0.50505048f);
             if (sel->mode == 0) {
                 func_00118B08(&scale, D_001680D0, w->name.x + 96.0f, w->name.y + 12.0f, 0.50505048f);
@@ -428,8 +428,8 @@ void func_0013FC50(void) {
         func_00118B08(&scale, &D_0016B098[gItems[w->entries[sel->pick[sel->who]]].icon], w->name.x + 24.0f - w->scroll - offset * 12.0f - 18.0f, 108.0f - offset * 24.0f, 0.50505048f);
     } else {
         for (i_n6 = first; i_n6 < end; i_n6++) {
-            entry = w->entries[sel->top[sel->who] + i_n6 - first];
-            if (entry > 0) {
+            if (w->entries[sel->top[sel->who] + i_n6 - first] > 0) {
+                entry = w->entries[sel->top[sel->who] + i_n6 - first];
                 type = gPartyMoves[entry].type;
                 if (type < 11) {
                     Color(1, color);
@@ -440,8 +440,8 @@ void func_0013FC50(void) {
             }
             y += 28.0f;
         }
-        entry = w->entries[sel->pick[sel->who]];
-        if (entry > 0) {
+        if (w->entries[sel->pick[sel->who]] > 0) {
+            entry = w->entries[sel->pick[sel->who]];
             type = gPartyMoves[entry].type;
             if (type < 11) {
                 Color(1, color);

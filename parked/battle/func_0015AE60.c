@@ -37,10 +37,9 @@ s32 func_0015AE60(void) {
     for (i = 0; i < 4; i++) {
         score[i] = 0.0f;
         if (D_00161B18[i].state >= 0x40) {
-            u32 status = D_00161B18[i].status;
 
             for (bit = 1; bit < 0x80; bit *= 2) {
-                if (status & bit) {
+                if (D_00161B18[i].status & bit) {
                     for (j = 0; j < 4; j++) {
                         Actor *actor = &D_00161B18[j];
 

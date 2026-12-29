@@ -68,11 +68,13 @@ inline s8 inline_fn(Learned *arg0) {
 }
 
 void func_0013E8F8(void) {
-    Menu *menu = *((Menu **) 0x1703C0);
+    Menu *menu;
     s32 *entries = menu->entry;
     Item *new_var;
     s32 i;
     u16 n;
+
+    menu = *((Menu **) 0x1703C0);
     {
         s32 *p = entries;
         i = 200;
