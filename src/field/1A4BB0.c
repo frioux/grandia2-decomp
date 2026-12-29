@@ -1,5 +1,7 @@
 #include "common.h"
 #include "field_member.h"
+#include "field_item.h"
+#include "field_save.h"
 #include "field_text.h"
 
 typedef struct {
@@ -13,17 +15,6 @@ typedef struct {
 } Set;
 
 typedef struct {
-    u8 pad0[0x1A];
-    u8 set;
-} Link;
-
-typedef struct {
-    u8 pad0[0x44];
-    u32 link;
-    u8 pad48[8];
-} Item;
-
-typedef struct {
     u8 pad0[2];
     u8 name[0x12];
     s16 level;
@@ -32,15 +23,9 @@ typedef struct {
     s16 need[0x1A];
 } Entry;
 
-typedef struct {
-    u8 pad0[0xC];
-    s32 points;
-} Save;
-
-extern Item *gItemTable;
+extern ItemRecord *gItemTable;
 extern Entry *gSkillTable;
 extern Set *gSkillBookTable;
-extern Save *gSaveData;
 extern u16 gMenuPage;
 extern u8 gMsgTextColor;
 extern s32 gMenuEmptySkillTexts[];
@@ -49,11 +34,11 @@ extern s32 gMenuTextTexList;
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
 void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
-    Save *save = gSaveData;
+    SaveStatus *save = gSaveData;
     SaveMember *m = gMembers;
     Set *set = gSkillBookTable;
     Entry *entry = gSkillTable;
-    Item *item = gItemTable;
+    ItemRecord *item = gItemTable;
     u8 *base = (u8 *) gItemTable;
     s32 total;
     s32 i;
@@ -63,10 +48,10 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
     }
     if (id != -1) {
         item += id;
-        if (item->link == 0xFFFFFFFF) {
+        if (item->equip == ITEM_NONE) {
             return;
         }
-        set += ((Link *) ((u8 *) base + item->link))->set;
+        set += ((ItemEquipData *) ((u8 *) base + item->equip))->effect;
         entry += set->skill[index].entry;
         total = 0;
         for (i = 0; i < 18; i++) {
@@ -92,7 +77,7 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
     } else if (gMenuPage == 0x4210) {
         s32 rank = set->skill[index].rank;
 
-        if (save->points < entry->need[rank]) {
+        if (save->magicPoints < entry->need[rank]) {
             gMsgTextColor = 0xE;
         } else if (total < set->skill[index].limit) {
             gMsgTextColor = 0xE;
@@ -133,21 +118,21 @@ extern s32 gMenuHeadingTexList;
 
 void MenuDrawSlotSkillHelp(s32 id, s32 index)
 {
-  Item *item = gItemTable;
+  ItemRecord *item = gItemTable;
   Set *set = gSkillBookTable;
   Entry *entry = gSkillTable;
   u8 *base = (u8 *) item;
-  Link *next;
+  ItemEquipData *next;
   s32 total;
   s32 i;
   if (id != (-1))
   {
     item += id;
-    if (item->link != 0xFFFFFFFF)
+    if (item->equip != ITEM_NONE)
     {
-      next = (Link *) ((u8 *) gItemTable + item->link);
+      next = (ItemEquipData *) ((u8 *) gItemTable + item->equip);
     }
-    set += next->set;
+    set += next->effect;
     total = 0;
     for (i = 0; i < 18; i++)
     {

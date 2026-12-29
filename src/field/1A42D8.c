@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_item.h"
 
 extern s32 gMenuLabelTexts[];
 extern void *gMenuTextTexList;
@@ -9,21 +10,15 @@ void MenuDrawLabel(s32 index, s32 arg1) {
     TextDrawSjisProportional(gMenuLabelTexts[index], &gMenuTextTexList, arg1, 0x100);
 }
 
-typedef struct  {
-    u8 pad0[0x3A];
-    u8 category;
-    u8 pad3B[9];
-    u32 effect;
-    u8 pad48[8];
-} Item;
 extern u8 *gSaveData;
-extern Item *gItemTable;
+extern ItemRecord *gItemTable;
 extern s32 *gMenuEntryLists;
 extern s32 gMenuEntryListCounts[6];
 
+/* lists the items held, by kind; or those member `flag` - 1 can equip, by slot */
 void MenuBuildItemLists(s32 flag) {
     u8 *save = gSaveData;
-    Item *item = gItemTable;
+    ItemRecord *item = gItemTable;
     s8 *held;
     s32 i;
     gMenuEntryListCounts[0] = (gMenuEntryListCounts[1] = (gMenuEntryListCounts[2] = (gMenuEntryListCounts[3] = (gMenuEntryListCounts[4] = (gMenuEntryListCounts[5] = 0)))));
@@ -55,9 +50,9 @@ void MenuBuildItemLists(s32 flag) {
                     gMenuEntryLists[(gMenuEntryListCounts[5]++) + 0x500] = i;
                 }
             } else {
-                u32 effect = item->effect;
-                if ((effect != 0xFFFFFFFF) && ((((u8 *) gItemTable)[effect] >> (flag - 1)) & 1)) {
-                    switch ((s8) (item->category - 4)) {
+                u32 equip = item->equip;
+                if ((equip != ITEM_NONE) && ((((u8 *) gItemTable)[equip] >> (flag - 1)) & 1)) {
+                    switch ((s8) ((u8)item->type - 4)) {
                         case 0:
                             gMenuEntryLists[gMenuEntryListCounts[0]++] = i;
                             break;

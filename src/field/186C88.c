@@ -2,6 +2,7 @@
 #include "field_debug.h"
 #include "field_draw.h"
 #include "field_save.h"
+#include "field_item.h"
 
 extern s32 PlayTimeSessionSeconds(void); /* seconds since the save was loaded */
 
@@ -36,70 +37,6 @@ void DebugSaveTotalsDraw(void) {
     }
     njPrintColor(0xFFC0C0C0);
 }
-
-/* One item of the item file; the two offsets are from the file's start. */
-typedef struct {
-    u8 pad0[0x3A];
-    s8 type;
-    s8 rare;
-    u8 icon;
-    u8 pad3D[3];
-    s32 gold;
-    u32 equip; /* offset of its EquipData, or -1 */
-    u32 use;   /* offset of its UseData, or -1 */
-    u8 pad4C[4];
-} Item;
-
-typedef struct {
-    u8 pad0[2];
-    s16 attack;
-    s16 defence;
-    s16 action;
-    s16 move;
-    s8 antiKind;
-    s8 resistFire;
-    s8 resistWind;
-    s8 resistEarth;
-    s8 resistThunder;
-    s8 resistIce;
-    s8 status;
-    s8 statusRate;
-    s8 fire;
-    s8 wind;
-    s8 earth;
-    s8 thunder;
-    s8 blizzard;
-    s8 water;
-    s8 bomb;
-    s8 forest;
-    u8 effect;
-} EquipData;
-
-typedef struct {
-    s8 type;
-    s8 target;
-    s16 power;
-    s16 scope;
-    s16 ipSpeed0;
-    s16 ipSpeed1;
-    s8 effect;
-    u8 padB;
-    s8 antiKind;
-    s8 down;
-    s16 ipDamage;
-    s16 ipCancel;
-    s16 knockBack;
-    s8 attackType;
-    s8 attackPower;
-    s8 status;
-    s8 statusRate;
-    s8 attack;
-    s8 defence;
-    s8 action;
-    s8 move;
-    s8 destroy;
-    u8 useEffect;
-} UseData;
 
 typedef struct {
     s32 use; /* show the UseData, not the EquipData */
@@ -168,7 +105,7 @@ void DebugItemCountsDraw(void) {
     NJS_TEXANIM anim[] = {{0x100, 0x18, 0, 0, 0, 0, 0xFF, 0xC0, 0, 0}};
     MenuWindow window = {1, 0x240, 0x18, 32.0f, 408.0f, 1.0f, -32.0f};
     s32 line = 12;
-    Item *item = (Item *)gItemTable;
+    ItemRecord *item = (ItemRecord *)gItemTable;
     SaveStatus *save = gSaveData;
 
     item += gDebugItem;
@@ -187,13 +124,13 @@ void DebugItemCountsDraw(void) {
     DebugPrintf(0x160009, STR_0023E188, item->equip);
     DebugPrintf(0x16000A, STR_0023E1A0, item->use);
     if (gDebugItemView.use == 0) {
-        EquipData *equip = (EquipData *)(gItemTable + item->equip);
+        ItemEquipData *equip = (ItemEquipData *)(gItemTable + item->equip);
 
         DebugColor(0xFFC0C000);
         DebugPuts((line++) | 0x20000, STR_0023E1B8);
         DebugColor(0xFFC0C0C0);
         line++;
-        if (item->equip != 0xFFFFFFFF) {
+        if (item->equip != ITEM_NONE) {
             DebugPrintf((line++) | 0x20000, STR_0023E1C8);
             DebugPrintf((line++) | 0x20000, STR_0023E1E0, equip->attack);
             DebugPrintf((line++) | 0x20000, STR_0023E1F8, equip->defence);
@@ -221,13 +158,13 @@ void DebugItemCountsDraw(void) {
         }
     }
     if (gDebugItemView.use != 0) {
-        UseData *use = (UseData *)(gItemTable + item->use);
+        ItemUseData *use = (ItemUseData *)(gItemTable + item->use);
 
         DebugColor(0xFFC0C000);
         DebugPuts((line++) | 0x20000, STR_0023E380);
         DebugColor(0xFFC0C0C0);
         line++;
-        if (item->use != 0xFFFFFFFF) {
+        if (item->use != ITEM_NONE) {
             DebugPrintf((line++) | 0x20000, STR_0023E390, use->type);
             DebugPrintf((line++) | 0x20000, STR_0023E3A0, use->target);
             DebugPrintf((line++) | 0x20000, STR_0023E3B0, use->power);

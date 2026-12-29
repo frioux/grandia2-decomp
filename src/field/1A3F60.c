@@ -1,25 +1,19 @@
 #include "common.h"
 #include "field_text.h"
+#include "field_item.h"
 
 extern s32 gMenuHeadingTexList;
 extern s32 gMenuNoHelpText;
 
 void TextDrawSjisProportional(s32 file, void *slot, s32 offset, s32 size);
 
-typedef struct {
-    u8 name[0x3A];
-    s8 type;
-    u8 pad3B[0xD];
-    u32 target;
-    u8 pad4C[4];
-} Item;
-
-extern Item *gItemTable;
+extern ItemRecord *gItemTable;
 extern u16 gMenuPage;
 extern s32 gShopScreen;
 extern s32 gMenuTextTexList;
 extern u8 gMsgTextColor; /* text colour */
 
+/* draws the help line of a list entry, or the "nothing" line for an empty one */
 void MenuDrawEntryName(u8 *entry) {
     TextRender r;
 
@@ -38,13 +32,14 @@ void MenuDrawEntryName(u8 *entry) {
     }
 }
 
+/* draws an item's name into text line `page`, greyed where it cannot be used */
 void MenuDrawItemName(s32 item, s32 page) {
     TextRender r;
-    Item *e = gItemTable;
+    ItemRecord *e = gItemTable;
 
     e += item;
     if (gMenuPage == 0) {
-        if (e->target != 0xFFFFFFFF && (e->type == 1 || e->type == 3 || e->type == 0xD)) {
+        if (e->use != ITEM_NONE && (e->type == 1 || e->type == 3 || e->type == 0xD)) {
             gMsgTextColor = 0xF;
         } else {
             gMsgTextColor = 0xE;
@@ -68,6 +63,7 @@ void MenuDrawItemName(s32 item, s32 page) {
 extern s32 gMenuEntryListCounts[];
 extern s32 *gMenuEntryLists;
 
+/* draws the names of `count` items of list `page` from `start` on */
 void MenuDrawItemList(s32 start, s32 count, s32 page, s32 row) {
     s32 max;
     s32 first;
