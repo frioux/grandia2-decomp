@@ -1,4 +1,4 @@
-/* Parked: score 2650. */
+/* Parked: score 1840. The vertex pointers are volatile only to force the reloads the disc has. */
 #include "common.h"
 
 typedef struct  {
@@ -10,9 +10,9 @@ typedef struct  {
     s16 v;
 } Uv00115F20;
 typedef struct  {
-    Vec00115F20 *pos;
-    u32 *color;
-    Uv00115F20 *uv;
+    Vec00115F20 *volatile pos;
+    u32 *volatile color;
+    Uv00115F20 *volatile uv;
     s32 count;
 } Sprite00115F20;
 typedef struct  {
@@ -28,7 +28,9 @@ extern void func_0010DEB8(Sprite00115F20 *, s32, s32, f32);
 void func_00115F20(void) {
     Sprite00115F20 sprite;
     Vec00115F20 *pos;
-    u16 i;
+    s32 i;
+    Unk16CBF0 *state;
+    state = &D_16CBF0;
     func_0010B0B0(&sprite, 4);
     pos = sprite.pos;
     pos[0].x = 0.0f;
@@ -44,26 +46,20 @@ void func_00115F20(void) {
     sprite.uv[1].u = 160;
     sprite.uv[1].v = 0;
     sprite.uv[2].u = 0;
-    do {
-        sprite.uv[2].v = 240;
-    }
-    while (0);
+    sprite.uv[2].v = 240;
     sprite.uv[3].u = 160;
-    do {
-    }
-    while (0);
     sprite.uv[3].v = 240;
     ((void (*)(void *)) (*((s32 *) 0x100A14)))(D_16CBE8);
-    ((void (*)()) (*((s32 *) 0x100A24)))(0, i);
-    if (D_16CBF0.started != 0) {
+    ((void (*)(s32)) (*((s32 *) 0x100A24)))(0);
+    if (state->started != 0) {
         for (i = 0; i < 4; i++) {
             sprite.color[i] = 0x80FFFFFF;
         }
         func_0010DEB8(&sprite, 2, 0x80000062, -3.0f);
     } else {
-        D_16CBF0.started = 1;
+        state->started = 1;
     }
-    ((void (*)()) (*((s32 *) 0x1008E4)))(0, 0);
+    ((void (*)(s32)) (*((s32 *) 0x1008E4)))(0);
     for (i = 0; i < 4; i++) {
         sprite.color[i] = 0xFFFFFFFF;
     }
