@@ -447,9 +447,21 @@ typedef struct OccMove {
     s16 count;
 } OccMove;
 
+/* a model's frame animation (kind 22) */
+typedef struct OccFrameAnim {
+    s16 id;
+    u16 delay;
+    u8 pad4[0xC];
+    s32 loop;               /* the frame it goes back to */
+    s32 end;
+    s32 frame;
+    s16 wait;
+} OccFrameAnim;
+
 typedef union OccParams {
     u8 raw[0x58];
     OccMapJump mapJump;
+    OccFrameAnim frameAnim;
     OccMove move;
     OccTween tween;
     OccSwitch sw;

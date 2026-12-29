@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_occ.h"
 #include "field_light.h"
 
 void FieldLightGetPosXYZMove(FieldLight *light, f32 *x, f32 *y, f32 *z) {
@@ -15,6 +16,6 @@ void FieldLightDisableMove(FieldLight *light) {
     light->flags &= ~1;
 }
 
-void OccForwardStartDefault(s16 *arg0) {
-    *arg0 = 1;
+void OccForwardStartDefault(OccEntry *o) {
+    o->timer = 1;
 }
