@@ -301,3 +301,13 @@ the first group before anything else.
 | a single zero store doubled into delay slots | one `if (a && b) { } else { x = 0; }` |
 | the statements' order in a state machine is a guess | many have an unoptimised copy in `src/modules/`: read it there |
 | `.rodata` differs, the code matches | `case` order, a listed case that is missing, or a double constant with other digits (6.283184) |
+| **Conversions and calls** | |
+| `__fixunssfsi` called before a loop, its result kept on the stack or in a register | the source is a cast, `(u32)(glow * 160.0f)`: only the compiler's own call can be moved out of a loop, `__fixunssfsi(...)` written out stays (`func_0013C110`, 6092 to 678) |
+| `or` of two masked parts where the disc has `addu` | one part is a cast, `(u8)(u32)x + ((u32)y & 0xFF00)`: with two `&` the compiler sees that the bits are apart |
+| a colour's calls and masks interleaved another way | a statement for each step: `color = a & 0xFF000000; color \|= b & 0xFF0000; low = c & 0xFF; low += d & 0xFF00; color += low;` (`func_0013CB10`) |
+| products of a sine and a cosine in the wrong registers | a variable for each, not one `c` for both |
+| `v0` and `v1` exchanged after calls, all through a function | a callee declared `s32` that is `void` (or the reverse): compare with its declaration in matched files (`func_00148CB8`) |
+| the `lui` of a global kept in a register over a loop with two exits | `for (i = 0; i < 4; i++) { if (list[i].count == 0) { break; } ... }`, not `i < 4 && list[i].count != 0` in the header (`func_00148CB8`, 1295 to 445) |
+| only the stack slots of spilled variables differ | the slots go by the order of declaration: a counter declared in a block round its loop comes after the compiler's own (`func_0014A520`) |
+| many per-unit tables cleared with the stores in another order | write them in address order, each with its real type (`func_0014A520`) |
+| twenty vertices' stores in another order | chains in ascending order, `v[0].x = v[2].x = v[4].x = ...`; heights stepped in a `switch` first and copied to the others after it (`func_0013CB10`) |
