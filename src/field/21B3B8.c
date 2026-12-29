@@ -1,8 +1,14 @@
 #include "common.h"
 
-void func_0021B3B8(void *arg0) {
+typedef struct {
+    f32 unk0;
+    u8 pad4[0x8];
+    f32 unkC;
+} S21B3B8_arg0;
+
+void func_0021B3B8(S21B3B8_arg0 *arg0) {
     f32 temp_f1;
-    temp_f1 = (f32) (s32) (*(f32 *)((u8 *)(arg0) + 0));
-    (*(f32 *)((u8 *)(arg0) + 0)) = (f32) -(*(f32 *)((u8 *)(arg0) + 0xC));
-    (*(f32 *)((u8 *)(arg0) + 0xC)) = temp_f1;
+    temp_f1 = (f32) (s32) (arg0->unk0);
+    (arg0->unk0) = (f32) -(arg0->unkC);
+    (arg0->unkC) = temp_f1;
 }

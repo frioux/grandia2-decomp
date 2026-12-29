@@ -7,7 +7,14 @@ struct S21EAC8;
 extern void func_0021EAC8(struct S21EAC8 *);
 extern s32 *D_0023B140;
 
-void func_0021E9D0(s32 arg0, s32 arg1, void *arg2) {
+typedef struct {
+    u8 pad0[0x32];
+    u16 unk32;
+    u8 pad34[0x48];
+    s32 unk7C;
+} S21E9D0_arg2;
+
+void func_0021E9D0(s32 arg0, s32 arg1, S21E9D0_arg2 *arg2) {
     s32 *temp_v0_2;
     s32 temp_v0;
     s32 temp_v1;
@@ -16,9 +23,9 @@ void func_0021E9D0(s32 arg0, s32 arg1, void *arg2) {
         temp_v0_2 = func_0021E8B0(temp_v0);
         if (temp_v0_2 != 0) {
             temp_v1 = (*temp_v0_2) - 1;
-            *((s32 *) (((u8 *) arg2) + 0x7C)) = 0;
+            arg2->unk7C = 0;
             *temp_v0_2 = temp_v1;
-            *((u16 *) (((u8 *) arg2) + 0x32)) = (u16) ((*((u16 *) (((u8 *) arg2) + 0x32))) & 0xFF7F);
+            arg2->unk32 = (u16) ((arg2->unk32) & 0xFF7F);
             if (temp_v1 == 0) {
                 func_0021E900(temp_v0_2);
             }

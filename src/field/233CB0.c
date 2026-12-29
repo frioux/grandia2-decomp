@@ -1,23 +1,36 @@
 #include "common.h"
 
+typedef struct {
+    u8 pad0[0x4];
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+} S233CB0_temp_v1;
+
 void func_00233CB0(void *arg0) {
-    void *temp_v1;
+    S233CB0_temp_v1 *temp_v1;
     temp_v1 = arg0 + 0x18;
     *((s32 *) (((u8 *) arg0) + 0x18)) = 0;
     *((u32 *) (((u8 *) arg0) + 0)) = 0xFFFFFFFF;
     *((u32 *) (((u8 *) arg0) + 4)) = 0xFFFFFFFF;
     *((s32 *) (((u8 *) arg0) + 8)) = 0;
     *((s32 *) (((u8 *) arg0) + 0xC)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x24)) = 0;
+    temp_v1->unk24 = 0;
     *((s32 *) (((u8 *) arg0) + 0x14)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 8)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0xC)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x10)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x14)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x18)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x1C)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 0x20)) = 0;
-    *((s32 *) (((u8 *) temp_v1) + 4)) = 0;
+    temp_v1->unk8 = 0;
+    temp_v1->unkC = 0;
+    temp_v1->unk10 = 0;
+    temp_v1->unk14 = 0;
+    temp_v1->unk18 = 0;
+    temp_v1->unk1C = 0;
+    temp_v1->unk20 = 0;
+    temp_v1->unk4 = 0;
 }
 
 typedef struct  {

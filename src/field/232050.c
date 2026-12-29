@@ -1,9 +1,15 @@
 #include "common.h"
 
-void func_00232050(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 4)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 8)) = fparg2;
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+} S232050_arg0;
+
+void func_00232050(S232050_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    arg0->unk0 = fparg0;
+    arg0->unk4 = fparg1;
+    arg0->unk8 = fparg2;
 }
 
 void func_00232060(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {

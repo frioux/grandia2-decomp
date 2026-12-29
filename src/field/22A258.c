@@ -1,11 +1,26 @@
 #include "common.h"
 
-void func_0022A258(void *arg0, void *arg1, void *arg2, void *arg3) {
-    *(s32 *)((u8 *)(arg0) + 0) = 1;
-    *(f32 *)((u8 *)(arg0) + 4) = (f32) *(f32 *)((u8 *)(arg1) + 0);
-    *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg1) + 4);
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) *(f32 *)((u8 *)(arg2) + 0);
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) *(f32 *)((u8 *)(arg2) + 4);
-    *(f32 *)((u8 *)(arg0) + 0x14) = (f32) *(f32 *)((u8 *)(arg3) + 0);
-    *(f32 *)((u8 *)(arg0) + 0x18) = (f32) *(f32 *)((u8 *)(arg3) + 4);
+typedef struct {
+    s32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+} S22A258_arg0;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+} S22A258_arg1;
+
+void func_0022A258(S22A258_arg0 *arg0, S22A258_arg1 *arg1, S22A258_arg1 *arg2, S22A258_arg1 *arg3) {
+    arg0->unk0 = 1;
+    arg0->unk4 = (f32) arg1->unk0;
+    arg0->unk8 = arg1->unk4;
+    arg0->unkC = (f32) arg2->unk0;
+    arg0->unk10 = arg2->unk4;
+    arg0->unk14 = (f32) arg3->unk0;
+    arg0->unk18 = arg3->unk4;
 }

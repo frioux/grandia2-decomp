@@ -14,45 +14,63 @@ extern s32 D_0023B1EC;
 extern s32 D_0023B1F0;
 extern s32 D_0023B1F4;
 
-void func_00223B30(void *arg0, s32 arg1) {
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    u8 pad24[0x4];
+    f32 unk28;
+    f32 unk2C;
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+} S223B30_arg0;
+
+void func_00223B30(S223B30_arg0 *arg0, s32 arg1) {
     if (arg1 & 2) {
-        D_0023B1A4 = (*(f32 *)((u8 *)(arg0) + 4));
+        D_0023B1A4 = (arg0->unk4);
     }
     if (arg1 & 4) {
-        D_0023B1A8 = (*(f32 *)((u8 *)(arg0) + 8));
+        D_0023B1A8 = (arg0->unk8);
     }
     if (arg1 & 8) {
-        D_0023B1AC = (*(f32 *)((u8 *)(arg0) + 0xC));
+        D_0023B1AC = (arg0->unkC);
     }
     if (arg1 & 0x10) {
-        D_0023B1B0 = (*(f32 *)((u8 *)(arg0) + 0x10));
+        D_0023B1B0 = (arg0->unk10);
     }
     if (arg1 & 0x20) {
-        D_0023B1B8 = (*(f32 *)((u8 *)(arg0) + 0x14));
+        D_0023B1B8 = (arg0->unk14);
     }
     if (arg1 & 0x40) {
-        D_0023B1BC = (*(f32 *)((u8 *)(arg0) + 0x18));
+        D_0023B1BC = (arg0->unk18);
     }
     if (arg1 & 0x80) {
-        D_0023B1C0 = (*(f32 *)((u8 *)(arg0) + 0x1C));
+        D_0023B1C0 = (arg0->unk1C);
     }
     if (arg1 & 0x100) {
-        D_0023B1C4 = (*(f32 *)((u8 *)(arg0) + 0x20));
+        D_0023B1C4 = (arg0->unk20);
     }
     if (arg1 & 0x400) {
-        D_0023B1CC = (*(f32 *)((u8 *)(arg0) + 0x28));
+        D_0023B1CC = (arg0->unk28);
     }
     if (arg1 & 0x800) {
-        D_0023B1E8 = (s32) (*(f32 *)((u8 *)(arg0) + 0x2C)) & 1;
+        D_0023B1E8 = (s32) (arg0->unk2C) & 1;
     }
     if (arg1 & 0x1000) {
-        D_0023B1EC = (s32) (*(f32 *)((u8 *)(arg0) + 0x30)) & 1;
+        D_0023B1EC = (s32) (arg0->unk30) & 1;
     }
     if (arg1 & 0x2000) {
-        D_0023B1F0 = (s32) (*(f32 *)((u8 *)(arg0) + 0x34)) & 3;
+        D_0023B1F0 = (s32) (arg0->unk34) & 3;
     }
     if (arg1 & 0x4000) {
-        D_0023B1F4 = (s32) (*(f32 *)((u8 *)(arg0) + 0x38)) & 1;
+        D_0023B1F4 = (s32) (arg0->unk38) & 1;
     }
 }
 

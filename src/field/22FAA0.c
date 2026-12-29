@@ -4,18 +4,30 @@ extern s32 func_00191E68(s32, s32);
 extern s16 D_0023B8D8;
 extern s16 D_0023B8DA;
 
-void func_0022FAA0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 4);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 8);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0xC);
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} S22FAA0_arg0;
+
+void func_0022FAA0(S22FAA0_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+    *arg1 = arg0->unk4;
+    *arg2 = arg0->unk8;
+    *arg3 = arg0->unkC;
 }
 
-void func_0022FAC0(void *arg0) {
-    *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) | 1);
+typedef struct {
+    u8 pad0[0x3];
+    u8 unk3;
+} S22FAC0_arg0;
+
+void func_0022FAC0(S22FAC0_arg0 *arg0) {
+    arg0->unk3 = (u8) (arg0->unk3 | 1);
 }
 
-void func_0022FAD0(void *arg0) {
-    *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) & 0xFE);
+void func_0022FAD0(S22FAC0_arg0 *arg0) {
+    arg0->unk3 = (u8) (arg0->unk3 & 0xFE);
 }
 
 void func_0022FAE0(void) {

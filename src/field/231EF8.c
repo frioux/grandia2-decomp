@@ -1,5 +1,11 @@
 #include "common.h"
 
-f32 func_00231EF8(void *arg0, void *arg1) {
-    return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8));
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+} S231EF8_arg0;
+
+f32 func_00231EF8(S231EF8_arg0 *arg0, S231EF8_arg0 *arg1) {
+    return (arg0->unk0 * arg1->unk0) + (arg0->unk4 * arg1->unk4) + (arg0->unk8 * arg1->unk8);
 }

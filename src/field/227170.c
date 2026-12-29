@@ -4,18 +4,36 @@ void func_00227170(u8 *p, s8 value) {
     *(s8 *)(p + 0x36) = value;
 }
 
-void func_00227178(void *arg0, s32 *arg1) {
-    *arg1 = (s32) *(u8 *)((u8 *)(arg0) + 0x36);
+typedef struct {
+    u8 pad0[0x36];
+    u8 unk36;
+} S227178_arg0;
+
+void func_00227178(S227178_arg0 *arg0, s32 *arg1) {
+    *arg1 = (s32) arg0->unk36;
 }
 
-void func_00227188(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg0) + 0xC) = (f32) *(f32 *)((u8 *)(arg1) + 0);
-    *(f32 *)((u8 *)(arg0) + 0x10) = (f32) *(f32 *)((u8 *)(arg1) + 4);
-    *(f32 *)((u8 *)(arg0) + 0x14) = (f32) *(f32 *)((u8 *)(arg1) + 8);
+typedef struct {
+    u8 pad0[0xC];
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+} S227188_arg0;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+} S227188_arg1;
+
+void func_00227188(S227188_arg0 *arg0, S227188_arg1 *arg1) {
+    arg0->unkC = arg1->unk0;
+    arg0->unk10 = arg1->unk4;
+    arg0->unk14 = arg1->unk8;
 }
 
-void func_002271A8(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 0xC)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 0x10)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0x14)) = fparg2;
+void func_002271A8(S227188_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    arg0->unkC = fparg0;
+    arg0->unk10 = fparg1;
+    arg0->unk14 = fparg2;
 }
