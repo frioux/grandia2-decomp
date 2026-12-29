@@ -6,37 +6,15 @@
 
 extern s32 mcInitialized;
 extern s32 mcGetDiskInfoBusy;
-extern char D_40A240[];
 
-/* sceMcGetDir's entry, the parts used */
-typedef struct {
-    u8 created[9];
-    u8 second;
-    u8 minute;
-    u8 hour;
-    u8 day;
-    u8 month;
-    u16 year;
-    u32 size;
-} McDirEntry;
+extern sceMcTblGetDir D_40A240;
 
-extern McDirEntry mcDirEntry;
-
-/* a file's size and date, as the Dreamcast reports them */
-typedef struct {
-    u32 size;
-    u16 clusters;
-    u8 unk6;
-    u8 unk7;
-    u16 unk8;
-    u16 year;
-    u8 month;
-    u8 day;
-    u8 hour;
-    u8 minute;
-    u8 second;
-    u8 unk11;
-} FileInfo;
+/* a card's blocks, and the value volume date fields the port answers with */
+#define MC_CARD_BLOCKS 0x3E7C
+#define MC_CARD_BLOCK_SIZE 0x200
+#define MC_CARD_UNK30 0x7D1
+/* clusters the save library keeps to itself */
+#define MC_SYSTEM_CLUSTERS 2
 
 extern void *memset(void *memory, s32 value, u32 size);
 extern void *memcpy(void *destination, const void *source, u32 size);
@@ -233,13 +211,10 @@ s32 mcPortOfDrive(s32 drive) {
 }
 
 
-typedef struct {
-    u64 d[12];
-} __attribute__((packed)) S;
-
-s32 mcAnalyzeSaveImage(S *d, S *s) {
-    *d = *s;
-    ((u8 **)d)[0x16] = (u8 *)(s + 1);
+/* the header of a save image, with its data after it */
+s32 mcAnalyzeSaveImage(McSaveHeader *header, McSaveHeader *image) {
+    *header = *image;
+    header->data = image + 1;
     return 0;
 }
 
@@ -300,11 +275,12 @@ s32 mcFormatStart(s32 drive) {
 void func_00252AD0(void) {
 }
 
-inline static void Fill(CardDiskInfo *info, s32 free) {
+/* what a card with `free` clusters free holds */
+inline static void mcFillDiskInfo(CardDiskInfo *info, s32 free) {
     info->unk0 = 0;
-    info->cardClusters = 0x3E7C;
-    if (free >= 3) {
-        info->roomClusters = (free - 2) * 2;
+    info->cardClusters = MC_CARD_BLOCKS;
+    if (free > MC_SYSTEM_CLUSTERS) {
+        info->roomClusters = (free - MC_SYSTEM_CLUSTERS) * 2;
     } else {
         info->roomClusters = 0;
     }
@@ -312,9 +288,9 @@ inline static void Fill(CardDiskInfo *info, s32 free) {
     info->freeClusters = info->roomClusters;
     info->unk28 = 0;
     info->unk2A = 0;
-    info->unk2C = 0x200;
+    info->unk2C = MC_CARD_BLOCK_SIZE;
     info->unk2E = 0;
-    info->unk30 = 0x7D1;
+    info->unk30 = MC_CARD_UNK30;
     info->unk32 = 1;
     info->unk33 = 1;
     info->unk34 = 0;
@@ -331,16 +307,16 @@ s32 mcGetDiskInfo(s32 slot, CardDiskInfo *info) {
     s32 r;
     s32 ret;
     s32 space;
-    if (mcGetDiskInfoBusy == 0) {
+        if (mcGetDiskInfoBusy == 0) {
         mcGetDiskInfoBusy = 1;
         port = mcPortOfDrive(slot);
         changed = 0;
-        memset(info, 0, 0x38);
-        cmd = 1;
+        memset(info, 0, sizeof(*info));
+        cmd = sceMcFuncNoCardInfo;
         type = mcPortStatus[port].type;
         free = mcPortStatus[port].free;
         format = mcPortStatus[port].formatted;
-        if ((type != 2) || (mcPortStatus[port].recheck != 0)) {
+        if ((type != sceMcTypePS2) || (mcPortStatus[port].recheck != 0)) {
             mcPortStatus[port].recheck = 0;
             mcSyncWait();
             while (1) {
@@ -357,22 +333,22 @@ s32 mcGetDiskInfo(s32 slot, CardDiskInfo *info) {
                     return -1;
                 }
             }
-            if (sceMcSync(0, &cmd, &result) == 1) {
+            if (sceMcSync(0, &cmd, &result) == sceMcExecFinish) {
                 switch (result) {
-                    case -2:
-                    case -1:
+                    case sceMcResNoFormat:
+                    case sceMcResChangedCard:
                         changed = 1;
-                    case 0:
-                        if (mcPortStatus[port].type == 0) {
-                            if (type == 2) {
+                    case sceMcResSucceed:
+                        if (mcPortStatus[port].type == sceMcTypeNoCard) {
+                            if (type == sceMcTypePS2) {
                                 changed = 1;
                             }
                         }
                         break;
                     default:
-                        if (mcPortStatus[port].lastType == 2) {
-                            if (type == 0) {
-                                mcNotifyComplete(slot, 2, 0, 0);
+                        if (mcPortStatus[port].lastType == sceMcTypePS2) {
+                            if (type == sceMcTypeNoCard) {
+                                mcNotifyComplete(slot, MC_DONE_REMOVED, 0, 0);
                             }
                         }
                         break;
@@ -381,40 +357,42 @@ s32 mcGetDiskInfo(s32 slot, CardDiskInfo *info) {
                 mcPortStatus[port].type = type;
                 mcPortStatus[port].free = free;
                 mcPortStatus[port].formatted = format;
-                if (type == 2) {
-                    mcNotifyComplete(slot, 0x12, 0x41, 0);
+                if (type == sceMcTypePS2) {
+                    mcNotifyComplete(slot, MC_DONE_DETECT, MC_DETECT, 0);
                 }
                 if (changed) {
                     if (format != 0) {
-                        mcNotifyComplete(slot, 0x12, 0x41, 0);
-                        mcNotifyComplete(slot, 1, 0, 0);
+                        mcNotifyComplete(slot, MC_DONE_DETECT, MC_DETECT, 0);
+                        mcNotifyComplete(slot, MC_DONE_MOUNT, 0, 0);
                     } else {
-                        mcNotifyComplete(slot, 0x12, 0x41, 0);
-                        mcNotifyComplete(slot, 1, MC_ERR_UNFORMATTED, 0);
+                        mcNotifyComplete(slot, MC_DONE_DETECT, MC_DETECT, 0);
+                        mcNotifyComplete(slot, MC_DONE_MOUNT, MC_ERR_UNFORMATTED, 0);
                     }
                 }
             }
         }
-        if (cmd == 1) {
-            if (type == 2) {
+        if (cmd == sceMcFuncNoCardInfo) {
+            if (type == sceMcTypePS2) {
+                /* mcFillDiskInfo, written out: the inline function computes the
+                 * free blocks differently */
                 info->unk0 = 0;
-                info->cardClusters = 0x3E7C;
-                space = (free >= 3) ? (free - 2) * 2 : 0;
+                info->cardClusters = MC_CARD_BLOCKS;
+                space = (free > MC_SYSTEM_CLUSTERS) ? (free - MC_SYSTEM_CLUSTERS) * 2 : 0;
                 info->roomClusters = space;
                 info->totalClusters = info->cardClusters;
                 info->freeClusters = space;
                 info->unk28 = 0;
                 info->unk2A = 0;
-                info->unk2C = 0x200;
+                info->unk2C = MC_CARD_BLOCK_SIZE;
                 info->unk2E = 0;
-                info->unk30 = 0x7D1;
+                info->unk30 = MC_CARD_UNK30;
                 info->unk32 = 1;
                 info->unk33 = 1;
                 info->unk34 = 0;
                 info->unk35 = 0;
                 info->unk36 = 0;
                 info->unk37 = 0;
-                if (type == 2) {
+                if (type == sceMcTypePS2) {
                     ret = (format != 0) ? 0 : MC_ERR_UNFORMATTED;
                 } else {
                     ret = MC_ERR_NO_CARD;
@@ -433,19 +411,19 @@ s32 mcGetDiskInfo(s32 slot, CardDiskInfo *info) {
         s32 free;
         s32 format;
         s32 port = mcPortOfDrive(slot);
-        memset(info, 0, 0x38);
+        memset(info, 0, sizeof(*info));
         type = mcPortStatus[port].type;
         free = mcPortStatus[port].free;
         format = mcPortStatus[port].formatted;
-        if (type == 2) {
-            Fill(info, free);
+        if (type == sceMcTypePS2) {
+            mcFillDiskInfo(info, free);
             return (format != 0) ? (0) : (MC_ERR_UNFORMATTED);
         }
     }
     return MC_ERR_NO_CARD;
 }
 
-s32 mcGetFileInfo(s32 slot, const char *name, FileInfo *info) {
+s32 mcGetFileInfo(s32 slot, const char *name, McFileInfo *info) {
     char path[32];
     s32 cmd;
     s32 result;
@@ -463,10 +441,10 @@ s32 mcGetFileInfo(s32 slot, const char *name, FileInfo *info) {
         return -1;
     }
     sceMcSync(0, &cmd, &result);
-    if (result == (-2)) {
+    if (result == sceMcResNoFormat) {
         return MC_ERR_UNFORMATTED;
     }
-    if (result == (-4)) {
+    if (result == sceMcResNoEntry) {
         return MC_ERR_FAILED;
     }
     if (result < (-10)) {
@@ -484,21 +462,21 @@ s32 mcGetFileInfo(s32 slot, const char *name, FileInfo *info) {
         return MC_ERR_FAILED;
     }
     if (result == 1) {
-        info->clusters = (mcDirEntry.size + 0x1FF) >> 9;
-        info->size = mcDirEntry.size;
-        info->unk6 = 0;
-        info->unk7 = 0;
-        info->unk8 = 0;
-        info->year = mcDirEntry.year;
-        info->month = mcDirEntry.month;
-        info->day = mcDirEntry.day;
-        info->hour = mcDirEntry.hour;
-        info->minute = mcDirEntry.minute;
-        info->second = mcDirEntry.second;
-        info->unk11 = 0;
+        info->blocks = (mcDirEntry.fileSizeByte + 0x1FF) >> 9;
+        info->fileSize = mcDirEntry.fileSizeByte;
+        info->type = 0;
+        info->copyFlag = 0;
+        info->headerOffset = 0;
+        info->year = mcDirEntry.modify.year;
+        info->month = mcDirEntry.modify.month;
+        info->day = mcDirEntry.modify.day;
+        info->hour = mcDirEntry.modify.hour;
+        info->minute = mcDirEntry.modify.min;
+        info->second = mcDirEntry.modify.sec;
+        info->dayOfWeek = 0;
         return 0;
     }
-    if (result == (-2)) {
+    if (result == sceMcResNoFormat) {
         return MC_ERR_UNFORMATTED;
     }
     if (result < (-10)) {
@@ -509,11 +487,11 @@ s32 mcGetFileInfo(s32 slot, const char *name, FileInfo *info) {
 
 /* The file's size in clusters. */
 u16 mcGetFileSize(s32 drive, const char *name) {
-    FileInfo info;
+    McFileInfo info;
 
     mcSyncWait();
     if (!mcGetFileInfo(drive, name, &info)) {
-        return info.clusters;
+        return info.blocks;
     }
     /* no value on failure */
 }
@@ -559,7 +537,7 @@ s32 mcFindFile(s32 drive, const char *name) {
     s32 cmd;
     s32 result;
 
-    r = sceMcGetDir(drive, 0, name, 0, 1, D_40A240);
+    r = sceMcGetDir(drive, 0, name, 0, 1, &D_40A240);
     if (r < 0) {
         return MC_ERR_FAILED;
     }
@@ -573,7 +551,7 @@ s32 mcFindFile(s32 drive, const char *name) {
     if (result == 1) {
         return 0;
     }
-    if (result == -2) {
+    if (result == sceMcResNoFormat) {
         return MC_ERR_UNFORMATTED;
     }
     if (result <= -0xB) {
@@ -596,7 +574,7 @@ s32 mcReadStart(s32 slot, const char *name, void *buffer, s32 sectors) {
     s32 fd;
     s32 size;
     do {
-        if (sceMcOpen(port, 0, name, 1) == 0) {
+        if (sceMcOpen(port, 0, name, SCE_RDONLY) == 0) {
             break;
         }
         sceMcSync(0, &cmd, &result);
@@ -622,15 +600,8 @@ s32 mcReadStart(s32 slot, const char *name, void *buffer, s32 sectors) {
 void func_00253378(void) {
 }
 
-/* the header of a save as the caller gives it */
-typedef struct {
-    s32 words[22];
-    void *data;
-    u32 size;
-} SaveHeader;
-
 /* Lay a save file out in a buffer: the header, then its data. */
-u32 mcMakeSaveImage(SaveHeader *out, SaveHeader *head) {
+u32 mcMakeSaveImage(McSaveHeader *out, McSaveHeader *head) {
     *out++ = *head;
     memcpy(out, head->data, head->size);
     return (head->size + 0x25F) >> 9;
@@ -643,13 +614,13 @@ void func_00253470(void) {
 s32 mcMount(s32 port) {
     s32 result = MC_ERR_NO_CARD;
 
-    if (mcPortStatus[port].type == 2) {
+    if (mcPortStatus[port].type == sceMcTypePS2) {
         if (mcPortStatus[port].formatted != 0) {
-            mcNotifyComplete(port, 0x12, 0x41, 0);
+            mcNotifyComplete(port, MC_DONE_DETECT, MC_DETECT, 0);
             mcNotifyComplete(port, MC_DONE_MOUNT, 0, 0);
             return 0;
         }
-        mcNotifyComplete(port, 0x12, 0x41, 0);
+        mcNotifyComplete(port, MC_DONE_DETECT, MC_DETECT, 0);
         mcNotifyComplete(port, MC_DONE_MOUNT, MC_ERR_UNFORMATTED, 0);
         result = MC_ERR_UNFORMATTED;
         return result;
