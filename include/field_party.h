@@ -9,7 +9,8 @@
 
 /* the part of a party member's model that says where it is and how it moves */
 typedef struct FieldActorModel {
-    u8 pad0[8];
+    u8 pad0[4];
+    u32 flags;   /* 8: not there */
     f32 pos[3];
     s32 ang[3];  /* 0x10000 is a turn */
     u8 pad20[0x12];
@@ -21,7 +22,10 @@ typedef struct FieldActorModel {
     u8 pad3A[6];
     f32 frame;   /* +0x40 */
     f32 motSpeed;
-    u8 pad48[0x1C];
+    u8 pad48[0x10];
+    f32 yaw;
+    u8 pad5C[4];
+    f32 radius;
     s32 texList; /* +0x64 */
 } FieldActorModel;
 
