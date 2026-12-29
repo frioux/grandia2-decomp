@@ -8,7 +8,7 @@ typedef struct {
 
 extern List1CEE38 gParty;
 
-s32 func_001CEE38(s32 i) {
+s32 PartyMemberGet(s32 i) {
     if (i < 0) {
         return 0;
     }

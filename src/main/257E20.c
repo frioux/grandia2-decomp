@@ -34,7 +34,7 @@ void njDeleteLight(void) {
 
 extern f32 *njCurrentMatrix;
 
-f32 func_00257E80(f32 *m) {
+f32 njDetMatrix(f32 *m) {
     f32 a;
     f32 b;
     f32 c;

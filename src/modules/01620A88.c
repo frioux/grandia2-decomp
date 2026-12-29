@@ -59,7 +59,7 @@ void func_01620A88(s32 a0) {
     njColorBlendingMode(1, 10);
     njSetTexture((v4 + 44));
     njSetTextureNum(0);
-    func_00258DE8((v4 + 0x13c), 4, 1);
+    njDrawTexture3DH((v4 + 0x13c), 4, 1);
     v18 = func_01622AC8(v8, M(s32, a0, 0xc));
     v14 = func_01622BA8(v8, M(s32, a0, 0xc));
     if (!(!(0.0f < v18) || !(0.0f < v14))) {
@@ -84,10 +84,10 @@ void func_01620A88(s32 a0) {
         v30[0] = (v14 - 1.0f);
         v30[1] = v30[2] = v30[3] = 0.0f;
         njSetConstantMaterial(((u8 *)v30));
-        func_0025CAE8(0x2100);
+        njSetCnkBlendMode(0x2100);
         njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njSetTexture((v4 + 24));
         njCnkGaMultiDrawObject(M(s32, v4, 0x4));
     }
@@ -105,10 +105,10 @@ void func_01620A88(s32 a0) {
         v30[0] = (v14 - 1.0f);
         v30[1] = v30[2] = v30[3] = 0.0f;
         njSetConstantMaterial(((u8 *)v30));
-        func_0025CAE8(0x2100);
+        njSetCnkBlendMode(0x2100);
         njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njSetTexture((v4 + 24));
         njCnkGaMultiDrawObject(M(s32, v4, 0x8));
     }

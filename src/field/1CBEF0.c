@@ -10,21 +10,21 @@ typedef struct {
     s16 count;
 } List1CBEF0;
 
-extern Obj1CBEF0 *func_001CEE38(s32 index);
-extern Obj1CBEF0 *func_0020D248(s32 id);
-extern void func_00216EC0(void *model);
+extern Obj1CBEF0 *PartyMemberGet(s32 index);
+extern Obj1CBEF0 *PartyGetMemberById(s32 id);
+extern void ChrMotUpdate(void *model);
 
-void func_001CBEF0(List1CBEF0 *list) {
+void PartyCalcPass(List1CBEF0 *list) {
     s32 n = list->count;
     s32 i;
 
     for (i = 0; i < n; i++) {
-        Obj1CBEF0 *o = func_001CEE38(i);
+        Obj1CBEF0 *o = PartyMemberGet(i);
         if (o == 0) {
             break;
         }
-        func_00216EC0(o->model);
+        ChrMotUpdate(o->model);
     }
-    func_00216EC0(func_0020D248(9)->model);
-    func_00216EC0(func_0020D248(8)->model);
+    ChrMotUpdate(PartyGetMemberById(9)->model);
+    ChrMotUpdate(PartyGetMemberById(8)->model);
 }

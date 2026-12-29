@@ -8,7 +8,7 @@ void func_0103F308(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v10;
     v10 = *(s32 *)D_01046048;
     if (a1 == 30) {
-        func_00256AE8(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
+        movSetBlendMode(*(s32 *)(*(s32 *)btlMoviePlayerPtr), 1);
     }
     switch (a1) {
     case 2:

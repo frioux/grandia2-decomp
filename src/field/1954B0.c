@@ -6,7 +6,7 @@ extern u8 D_00236E0A; /* box kind the request asked for */
 void MsgCursorSet(u8 kind, u16 x, u16 y);
 
 /* Sets up box kind 0x80. */
-void MsgSystemBox(void) {
+void MsgCodeWinNotice(void) {
     if (gMsgBoxKind != 2) {
         gWin.flags |= 0x2000;
         if (gMsg.id == 0xEF00) {
@@ -25,7 +25,7 @@ typedef struct {
 
 extern Unk23A358 *gSaveData;
 extern u8 gMsgBoxKind; /* kind of the open box */
-extern u8 D_00236E8E; /* fast-forwarding */
+extern u8 gMsgFastForward; /* fast-forwarding */
 void MsgTextClear(u8 arg);
 void MsgArrowShow(u16 kind, u16 where);
 
@@ -48,5 +48,5 @@ void MsgPageEnd(void) {
     if (EvtScnrFlagGet(0x8F2) != 0) {
         MsgTextClear(0xFF);
     }
-    D_00236E8E = 0;
+    gMsgFastForward = 0;
 }

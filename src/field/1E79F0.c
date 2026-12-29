@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001E79F0(void *arg0, void *arg1) {
+void LightGetPositionOccOp(void *arg0, void *arg1) {
     if (arg1) {
         *((f32 *) (((u8 *) arg1) + 0)) = (f32) (*((f32 *) (((u8 *) arg0) + 4)));
     } else {

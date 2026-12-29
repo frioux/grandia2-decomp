@@ -1,25 +1,24 @@
 #include "common.h"
+#include "field_border.h"
 #include "field_debug.h"
 
 extern s32 D_00236BC8;
-extern void func_0018B8E8(s32 *, s32, f32);
-extern void func_0018BB60(void *, s32, f32);
-extern s32 func_001DB870(void);
-extern s32 func_001DB880(s32);
+extern s32 MapWallGetCount(void);
+extern s32 MapWallGet(s32);
 
-void func_0018BCE8(void) {
+void DebugDrawMapWalls(void) {
     s32 count;
     s32 i;
 
     if (D_00236BC8 != 0) {
-        count = func_001DB870();
+        count = MapWallGetCount();
         for (i = 0; i < count; i++) {
-            s32 *entry = (s32 *)func_001DB880(i);
+            s32 *entry = (s32 *)MapWallGet(i);
 
             if (entry[0] == 1) {
-                func_0018B8E8(entry + 1, 0x88404040, 200.0f);
+                DebugDrawWallStrip((BorderLine *)(entry + 1), 0x88404040, 200.0f);
             } else if (entry[0] == 2) {
-                func_0018BB60(entry + 1, 0x88404040, 200.0f);
+                DebugDrawWallCylinder((BorderCircle *)(entry + 1), 0x88404040, 200.0f);
             }
         }
     }
@@ -68,8 +67,8 @@ extern s32 D_00236BE0; /* row */
 extern f32 D_00236BE4[]; /* scale */
 extern s32 D_00236BE8; /* cursor line */
 extern s32 D_00236BEC; /* character shown */
-extern s32 func_001D3DF8(void);
-extern Character *func_001D5200(s32);
+extern s32 ChrTenantGetCount(void);
+extern Character *ChrTenantGetChecked(s32);
 
 /* "CHARACTER": shows one character and scales all of them */
 void DebugCharacterPage(void) {
@@ -82,7 +81,7 @@ void DebugCharacterPage(void) {
     s32 i;
     s32 k;
 
-    count = func_001D3DF8();
+    count = ChrTenantGetCount();
     if (gFieldPad->held & 0x200) {
         if (gFieldPad->pressed & 0x10) {
             D_00236BE0 -= 1;
@@ -126,7 +125,7 @@ void DebugCharacterPage(void) {
         }
     }
     if (changed) {
-        for (i = 0; (character = func_001D5200(i)) != NULL; i++) {
+        for (i = 0; (character = ChrTenantGetChecked(i)) != NULL; i++) {
             if (character->flags & 0x10) {
                 Model *body = character->model;
 
@@ -148,7 +147,7 @@ void DebugCharacterPage(void) {
             }
         }
     }
-    character = func_001D5200(D_00236BEC);
+    character = ChrTenantGetChecked(D_00236BEC);
     motion = (Motion *)character->parts;
     njPrint(0xA0002, STR_0023EF18);
     njPrintC((D_00236BE8 + 5) | 0x10000, STR_0023EF28);

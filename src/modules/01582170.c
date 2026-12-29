@@ -20,10 +20,10 @@ void func_01582170(s32 a0, s32 a1, s32 a2) {
     v10 = (M(f32, a1, 0x3f8) - 1.0f);
     v14 = v18 = v1C = 0.0f;
     njSetConstantMaterial(((u8 *)&v10));
-    func_0025CAE8(0x2100);
+    njSetCnkBlendMode(0x2100);
     njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-    func_0025DD90(0);
-    func_0025DE00();
+    njCnkSetGaMultiLightNum(0);
+    njCnkSetGaMultiLightMatrices();
     njSetTexture((a1 + 228));
     njCnkGaMultiDrawObject(M(s32, a1, 0xd4));
 }

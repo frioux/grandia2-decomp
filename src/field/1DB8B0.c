@@ -2,7 +2,7 @@
 
 extern s32 FldMemAlloc(s32);
 
-s32 func_001DB8B0(s32 arg0) {
+s32 MapWallAllocChain(s32 arg0) {
     return FldMemAlloc(((arg0 * 3) + 5) * 4);
 }
 

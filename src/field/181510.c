@@ -10,18 +10,18 @@ s32 DebugLoadFile(char *name) {
     s32 file;
     s32 data;
 
-    func_00254CD0(D_0023D4E0);
+    gdFsChangeDir(D_0023D4E0);
     file = (*(s32 (**)(char *, s32))gdFsOpenSlot)(name, 0);
     if (file == 0) {
         return 0;
     }
     {
-        (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, info);
-        func_00254F60(file, &info[1]);
+        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, info);
+        gdFsGetFileSctSize(file, &info[1]);
         data = memAlloc(info[1] << 11);
         gdFsRead(file, info[1], data);
         gdFsClose(file);
-        func_00254CD0(D_0023D4F0);
+        gdFsChangeDir(D_0023D4F0);
     }
     return data;
 }
@@ -31,18 +31,18 @@ s32 DebugLoadFileB(char *name) {
     s32 file;
     s32 data;
 
-    func_00254CD0(D_0023D4E0);
+    gdFsChangeDir(D_0023D4E0);
     file = (*(s32 (**)(char *, s32))gdFsOpenSlot)(name, 0);
     if (file == 0) {
         return 0;
     }
     {
-        (*(s32 (**)(s32, s32 *))func_00254F70Slot)(file, info);
-        func_00254F60(file, &info[1]);
+        (*(s32 (**)(s32, s32 *))gdFsGetFileSizeSlot)(file, info);
+        gdFsGetFileSctSize(file, &info[1]);
         data = memAlloc(info[1] << 11);
         gdFsRead(file, info[1], data);
         gdFsClose(file);
-        func_00254CD0(D_0023D4F0);
+        gdFsChangeDir(D_0023D4F0);
     }
     return data;
 }
@@ -90,10 +90,10 @@ extern s32 D_002459E8;
 extern s32 D_002459EC;
 extern s32 D_002459F0;
 
-Member *func_001CEE38(s32 index);
-s32 func_001A15B8(void);
+Member *PartyMemberGet(s32 index);
+s32 MenuTextReset(void);
 void func_0020D390(void);
-void func_0020DC40(void);
+void FldObjLoadTextures(void);
 void func_00213360(u8 *state);
 
 void DebugDisplayModePage(void) {
@@ -239,7 +239,7 @@ void DebugDisplayModePage(void) {
                 njStopDisplay();
                 func_00258FB8();
                 njReleaseTextureAll();
-                (*(void (**)(u32, s32, s32))func_00257068Slot)(D_00236AB0, 0, D_00239806);
+                (*(void (**)(u32, s32, s32))njChangeSystemSlot)(D_00236AB0, 0, D_00239806);
                 njInitVertexBuffer(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
                 for (i = 0; i < 22; i++) {
                     if (D_00236828[i].flags == D_00236AB0) {
@@ -255,19 +255,19 @@ void DebugDisplayModePage(void) {
                 njSetScreen(&screen);
                 (*(void (**)(s32, s32))njInitTextureBufferSlot)(D_00239420, 0x30000);
                 njInitTexture(D_00239890, 0x200);
-                func_00259598(0, 0, 0);
-                (*(void (**)(char *))func_00254CD0Slot)(STR_0023D500);
+                njInitPrint(0, 0, 0);
+                (*(void (**)(char *))gdFsChangeDirSlot)(STR_0023D500);
                 for (i = 0; i < 10; i++) {
-                    s32 handle = func_001CEE38(i)->model->unk64;
+                    s32 handle = PartyMemberGet(i)->model->unk64;
 
                     if (handle != 0) {
                         (*(void (**)(s32))njLoadTextureSlot)(handle);
                     }
                 }
-                (*(void (**)(char *))func_00254CD0Slot)(STR_0023D508);
-                func_0020DC40();
+                (*(void (**)(char *))gdFsChangeDirSlot)(STR_0023D508);
+                FldObjLoadTextures();
                 func_0020D390();
-                func_001A15B8();
+                MenuTextReset();
                 D_00239E28.aspect = aspect;
                 D_00239E28.screen = screen;
                 D_00239E28.flags = D_00236AB0;

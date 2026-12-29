@@ -20,10 +20,10 @@ typedef struct  {
     u32 wordEnd;
     Arena arena;
 } Context;
-extern Context *D_0023A878;
+extern Context *gMdlPool;
 
 void func_00209678(void) {
-    Context *context = D_0023A878;
+    Context *context = gMdlPool;
     Context *new_var;
     u32 *word;
     u32 *end;

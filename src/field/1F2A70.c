@@ -5,13 +5,13 @@ extern s32 D_00247190;
 extern s32 D_00247194;
 extern s32 D_00247198;
 
-void func_001F2A70(void *arg0, void *arg1) {
+void EvtAreaGetPosOccs(void *arg0, void *arg1) {
     *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 0x14);
     *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0x18);
     *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x1C);
 }
 
-void func_001F2A90(void *arg0, void *arg1) {
+void EvtAreaMoveOccs(void *arg0, void *arg1) {
     f32 temp_f3;
     f32 temp_f4;
     f32 temp_f5;
@@ -26,7 +26,7 @@ void func_001F2A90(void *arg0, void *arg1) {
     *((f32 *) (((u8 *) arg0) + 0x1C)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0x1C))) + temp_f5);
 }
 
-void func_001F2AD0(void *arg0) {
+void EvtAreaClearMoveOccs(void *arg0) {
     *((s32 *) (((u8 *) arg0) + 0x20)) = 0;
     *((s32 *) (((u8 *) arg0) + 0x24)) = 0;
     *((s32 *) (((u8 *) arg0) + 0x28)) = 0;

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "slots.h"
 
-extern void func_0017A6F8(s32);
-extern void func_0017ACC0(s32);
+extern void CardStartMount(s32);
+extern void CardShowMessage(s32);
 extern void func_0017B9B8();
 extern void func_0017BDC8(s32);
 extern void func_001826E0();
@@ -14,19 +14,19 @@ void func_0017B2A0(void) {
     func_001826E0();
     func_0017B9B8();
     func_0017BDC8(0);
-    func_0017ACC0(0);
-    func_002530E0(0, 0, 0, 0);
-    func_0017A6F8(D_00187C78);
+    CardShowMessage(0);
+    mcInit(0, 0, 0, 0);
+    CardStartMount(D_00187C78);
 }
 
 extern s8 D_00187C18;
 extern s32 D_00187C1C;
 extern u8 D_00187C20;
-extern void func_0017A760(s32 x);
+extern void CardClosePort(s32 x);
 extern s32 func_00179CD8(s32 mode);
 
 void func_0017B300(void) {
-    func_0017A760(D_00187C78);
+    CardClosePort(D_00187C78);
     if (D_00187C18 != -1) {
         D_00187C1C = 1;
         D_00187CB8 = 0;

@@ -183,12 +183,12 @@ typedef struct Fog {
 } Fog;
 
 void OccEnd(OccEntry *);
-GphModel *func_0020DD80(s16);
-GphPart *func_00216C98(GphModel *, s32);
-EvtArea *func_001E1B18(s16);
-Fog *func_0021F738(s16);
-void func_001E72F8(GphPart *, f32 *);
-void func_001E6B88(GphModel *, f32 *);
+GphModel *FldObjGet(s16);
+GphPart *ChrModelFindPart(GphModel *, s32);
+EvtArea *EvtAreaGet(s16);
+Fog *FldBgFindById(s16);
+void ChrObjGetScaleOccOp(GphPart *, f32 *);
+void ObjGetScaleOccOp(GphModel *, f32 *);
 
 void OccScaleForwardStart(OccEntry *obj) {
     OccTween *s = (OccTween *)((u8 *)(obj) + 0x20);
@@ -211,24 +211,24 @@ void OccScaleForwardStart(OccEntry *obj) {
     case 4:
         switch (((OccTween *)((u8 *)(obj) + 0x20))->target) {
         case 0:
-            e = func_0020DD80(s->id);
+            e = FldObjGet(s->id);
             if (e == 0) {
                 OccEnd(obj);
                 return;
             }
             if (obj->flags & 0x100) {
-                e2 = func_00216C98(e, s->part);
+                e2 = ChrModelFindPart(e, s->part);
                 if (e2 == 0) {
                     OccEnd(obj);
                     return;
                 }
-                func_001E72F8(e2, s->from);
+                ChrObjGetScaleOccOp(e2, s->from);
             } else {
-                func_001E6B88(e, s->from);
+                ObjGetScaleOccOp(e, s->from);
             }
             break;
         case 1:
-            e3 = func_001E1B18(s->id);
+            e3 = EvtAreaGet(s->id);
             if (e3 == 0) {
                 OccEnd(obj);
                 return;
@@ -238,7 +238,7 @@ void OccScaleForwardStart(OccEntry *obj) {
             s->from[2] = e3->scale[2];
             break;
         case 2:
-            e4 = func_0021F738(s->id);
+            e4 = FldBgFindById(s->id);
             if (e4 == 0) {
                 OccEnd(obj);
                 return;

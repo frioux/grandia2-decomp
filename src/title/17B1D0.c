@@ -12,7 +12,7 @@ typedef struct {
 } Labels;
 
 extern Labels D_0018BF60;
-extern s32 D_00187B50;
+extern s32 gCardMessageRows;
 
 void func_00182930(f32 x, f32 y, Label *label, s32 arg);
 
@@ -20,7 +20,7 @@ void func_0017B1D0(s32 x, s32 y) {
     Label label = D_0018BF60.row;
     s32 i;
 
-    for (i = 0; i < D_00187B50; i++) {
+    for (i = 0; i < gCardMessageRows; i++) {
         func_00182930(x, i * 0x18 + y, &label, 0);
         label.glyph++;
     }

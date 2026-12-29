@@ -76,15 +76,15 @@ typedef struct {
 } Encounter;
 
 extern s32 EvtScnrFlagGet(u16);
-extern Actor *func_001CEE38(s32);
-extern u8 *func_001FCDD8(void);
+extern Actor *PartyMemberGet(s32);
+extern u8 *FldCamConfigGet(void);
 extern Model *func_0020ED18(s32);
-extern Model *func_00217028(Actor *, s32);
+extern Model *ChrModelFindMotion(Actor *, s32);
 extern s32 func_00225B00(void);
 extern BattleParams *gBattleParams;
 extern s32 D_00236E6C;
 extern s32 D_00236E74;
-extern u8 D_002397B8[];
+extern u8 msgFaceTexList[];
 extern u8 gMenuTexList[];
 extern void *gSaveData;
 extern s32 D_0023A35C;
@@ -108,7 +108,7 @@ void FieldBattleParamsFill(Encounter *encounter) {
     count = 0;
     gBattleParams->memberCount = 4;
     for (i = 0; i < 4; i++) {
-        Actor *actor = func_001CEE38(i);
+        Actor *actor = PartyMemberGet(i);
 
         if (actor != 0 && EvtScnrFlagGet(actor->id + 0x84F) == 0) {
             gBattleParams->members[count].id = actor->id;
@@ -133,13 +133,13 @@ void FieldBattleParamsFill(Encounter *encounter) {
             to->count = entry->count;
             to->model = actor->body->info->unk4;
             to->motion = actor->body->info->unk8;
-            part = func_00217028(actor, 1);
+            part = ChrModelFindMotion(actor, 1);
             to->extra1Motion = part->unk8;
             to->extra1Model = part->unk4;
-            part = func_00217028(actor, 2);
+            part = ChrModelFindMotion(actor, 2);
             to->extra2Model = 0;
             to->extra2Motion = 0;
-            if (part != 0 || (part = func_00217028(actor, 3)) != 0) {
+            if (part != 0 || (part = ChrModelFindMotion(actor, 3)) != 0) {
                 to->extra2Motion = part->unk8;
                 to->extra2Model = part->unk4;
             }
@@ -158,7 +158,7 @@ void FieldBattleParamsFill(Encounter *encounter) {
         }
     }
     gBattleParams->save = gSaveData;
-    gBattleParams->unk1D4 = D_002397B8;
+    gBattleParams->unk1D4 = msgFaceTexList;
     gBattleParams->unk1D8 = gMenuTexList;
     gBattleParams->data[0] = D_0023A35C;
     gBattleParams->data[1] = gMembers;
@@ -172,7 +172,7 @@ void FieldBattleParamsFill(Encounter *encounter) {
     gBattleParams->unk20C = func_00225B00();
     gBattleParams->unk210 = D_00236E6C;
     {
-        s32 *from = (s32 *) (func_001FCDD8() + 0x34);
+        s32 *from = (s32 *) (FldCamConfigGet() + 0x34);
 
         for (i = 0; i < 3; i++) {
             gBattleParams->unk214[i] = from[i];

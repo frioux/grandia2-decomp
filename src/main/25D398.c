@@ -9,22 +9,22 @@ typedef struct {
     E *unk0;
     s32 count;
 } List;
-extern List D_0040B830;
-extern E D_0040B838;
+extern List njSingleTexList;
+extern E njSingleTexName;
 extern List *njCurrentTexList;
 extern s32 njCurrentTextureNum;
-extern s32 func_00273410(void);
+extern s32 thTexMemListFind(void);
 
 s32 njSetTextureNumG(void) {
-    s32 entry = func_00273410();
+    s32 entry = thTexMemListFind();
 
     if (entry == 0) {
         return -1;
     }
-    D_0040B830.unk0 = &D_0040B838;
-    D_0040B838.unk8 = entry;
-    D_0040B830.count = 1;
+    njSingleTexList.unk0 = &njSingleTexName;
+    njSingleTexName.unk8 = entry;
+    njSingleTexList.count = 1;
     njCurrentTextureNum = 0;
-    njCurrentTexList = &D_0040B830;
+    njCurrentTexList = &njSingleTexList;
     return 1;
 }

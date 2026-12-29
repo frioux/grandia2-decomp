@@ -1,4 +1,4 @@
-/* score 850: load order when the node is set up, and register choice around the matrix copy. */
+/* score 525: load order when the node is set up, and register choice around the matrix copy. */
 #include "common.h"
 
 typedef struct  {
@@ -46,22 +46,22 @@ typedef struct  {
 } Entry;
 extern s32 njBlendSrcMode;
 extern s32 njBlendDstMode;
-extern s32 D_002E8468;
-extern s32 D_002E846C;
-extern u32 D_002E6BD8;
+extern s32 njTexClamp;
+extern s32 njTexFlip;
+extern u32 njControl3DFlags;
 extern Matrix *njCurrentMatrix;
-extern s32 D_002E7154;
-extern s32 D_00845C68;
+extern s32 njConstantMaterialPacked;
+extern s32 thCurrentScreenPacket;
 extern Node *entry_strip_header(Node *);
-extern void *__th_get_poly3dpool_buffer(s32);
-extern void func_00265BC8(u8 *, u8 *, u8 *, u8 *);
-extern void func_002689E0(f32 *, f32 *);
+extern void *__th_get_poly3dpool_buffer();
+extern void thConstantMaterialColor(u8 *, u8 *, u8 *, u8 *);
+extern void thMtxMakeRotZ(f32 *, f32 *);
 extern void njUnitMatrix(f32 *);
 extern Entry *__th_drawentry_trans(void);
 extern Entry *__th_drawentry_opaque(void);
 extern void njCalcPoint(void *, f32 *, f32 *);
 
-void func_00266A08(s32 texture, s32 cell, Draw *draw) {
+void thSprite3DEntry(s32 texture, s32 cell, Draw *draw) {
     Sprite *sprite = draw->sprite;
     Node *node = entry_strip_header(0);
     s32 prim = 0xC;
@@ -71,13 +71,14 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     f32 *v;
     u8 color[4];
     Entry *entry;
+    s32 temp_new;
     node->texture = texture;
     node->blend = (njBlendSrcMode << 4) | njBlendDstMode;
     flags = node->flags;
-    node->src = D_002E8468;
+    node->src = njTexClamp;
     c = sprite->cells[cell];
     node->flags = flags | 0x100;
-    node->dst = D_002E846C;
+    node->dst = njTexFlip;
     if (texture) {
         node->flags = flags | 0x102;
         prim = 0x1C;
@@ -87,19 +88,19 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
         prim |= 0x40;
     }
     node->unk24 = -1;
-    packet = __th_get_poly3dpool_buffer(10);
+    packet = __th_get_poly3dpool_buffer();
     node->packet = packet;
     packet[0] = 0x10;
     packet[1] = 0x1A;
     packet += 4;
+    v = (f32 *) (packet + 4);
     *((u64 *) packet) = (((u64) prim) << 47) | 0x3000400000008004UL;
-    *((u64 *) (packet + 2)) = 0x412;
+    *((u64 *) ((u32 *) (((u8 *) packet) + 2))) = 0x412;
     do {
     }
     while (0);
-    v = (f32 *) (packet + 4);
     if (draw->flags & 2) {
-        func_00265BC8(&color[0], &color[1], &color[2], &color[3]);
+        thConstantMaterialColor(&color[0], &color[1], &color[2], &color[3]);
         color[1] >>= 1;
         color[0] >>= 1;
         color[2] >>= 1;
@@ -124,10 +125,11 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
     v[13] = color[1];
     v[14] = color[2];
     v[15] = color[3];
+    temp_new = v + 16;
     if ((draw->flags & 1) && sprite->matrix) {
-        func_002689E0(v + 16, sprite->matrix);
+        thMtxMakeRotZ(temp_new, sprite->matrix);
     } else {
-        njUnitMatrix(v + 16);
+        njUnitMatrix(temp_new);
     }
     if (draw->flags & 0x20) {
         entry = __th_drawentry_trans();
@@ -135,18 +137,18 @@ void func_00266A08(s32 texture, s32 cell, Draw *draw) {
         entry = __th_drawentry_opaque();
     }
     entry->flags |= 8;
-    if (D_002E6BD8 & 0x10) {
+    if (njControl3DFlags & 0x10) {
         entry->flags |= 0x18;
     }
-    if (D_002E6BD8 & 0x20) {
+    if (njControl3DFlags & 0x20) {
         entry->flags |= 0x20;
     }
     entry->unk64 = 1;
     entry->node = node;
     entry->matrix = *njCurrentMatrix;
-    entry->unk48 = D_002E7154;
+    entry->unk48 = njConstantMaterialPacked;
     entry->kind = 0x1A;
-    entry->unk44 = D_00845C68;
+    entry->unk44 = thCurrentScreenPacket;
     if (node->flags & 4) {
         entry->pos[0] = sprite->x;
         entry->pos[1] = sprite->y;

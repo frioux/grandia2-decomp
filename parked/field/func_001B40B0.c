@@ -28,19 +28,19 @@ typedef struct {
 
 extern Faces D_002408B8;
 extern MenuAnims D_00240948;
-extern NJS_TEXLIST D_002397B8;
+extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern MovingWindow *gMovingWindows;
 extern MenuState gMenuState;
 extern Party *gSaveData;
 extern Chara *gMembers;
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
 extern u16 gMenuPage;
-extern void func_001BBEA8(s32 width, s32 height, f32 x, f32 y);
-extern void func_001B45F0(s32 chosen);
+extern void MenuDrawHighlightBar(s32 width, s32 height, f32 x, f32 y);
+extern void MenuTacticsDrawChoices(s32 chosen);
 
-void func_001B40B0(void) {
+void MenuTacticsDrawWindows(void) {
     NJS_SPRITE sprite;
     Faces faces = D_002408B8;
     MenuAnims anims = D_00240948;
@@ -62,7 +62,7 @@ void func_001B40B0(void) {
     sprite.sy = 1.0f;
     sprite.ang = 0;
     if (window->window.unk0 != 0) {
-        func_001BBEA8(128, 32, window->window.x + 96.0f, window->window.y + (cursor * 40));
+        MenuDrawHighlightBar(128, 32, window->window.x + 96.0f, window->window.y + (cursor * 40));
         if (gMenuPage == 0x6000) {
             for (i = 0; i < 5; i++) {
                 pri[i] = -16.0f;
@@ -84,12 +84,12 @@ void func_001B40B0(void) {
         sprite.p.x = window->window.x + 96.0f;
         sprite.p.y = window->window.y + 0.0f;
         DrawSprite2D(&sprite, (party->style & 0xF) + 2, pri[0], 0x22);
-        for (i = 0; i < D_0023739C; i++) {
+        for (i = 0; i < gMenuMemberCount; i++) {
             sprite.p.x = window->window.x;
             sprite.p.y = window->window.y + ((i + 1) * 40);
-            member = D_002373A0[i];
+            member = gMenuMembers[i];
             chara = &gMembers[member];
-            sprite.tlist = &D_002397B8;
+            sprite.tlist = &msgFaceTexList;
             sprite.tanim = faces.anim;
             do {
                 faces.anim[member].texid = i;
@@ -105,16 +105,16 @@ void func_001B40B0(void) {
     }
     switch (gMenuPage) {
         case 0x6000:
-            func_001B45F0(0);
+            MenuTacticsDrawChoices(0);
             break;
         case 0x6100:
-            func_001B45F0(0x10);
+            MenuTacticsDrawChoices(0x10);
             break;
         case 0x6110:
-            func_001B45F0(0x11);
+            MenuTacticsDrawChoices(0x11);
             break;
         case 0x6200:
-            func_001B45F0(0x20);
+            MenuTacticsDrawChoices(0x20);
             break;
     }
 }

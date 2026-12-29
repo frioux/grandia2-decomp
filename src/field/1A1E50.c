@@ -8,8 +8,8 @@ typedef struct {
     s32 buffer;
 } FileSlot;
 
-extern FileSlot *D_002397B8;
-extern FileSlot *D_002397C0;
+extern FileSlot *msgFaceTexList;
+extern FileSlot *gMsgTexList;
 extern FileSlot *D_002397C8;
 extern FileSlot *gMenuTexList;
 extern FileSlot *gMenuTextTexList;
@@ -28,7 +28,7 @@ s32 FieldGetState(void);
     }
 
 /* Frees the files of the groups in `mask`. */
-void func_001A1E50(s32 mask) {
+void MenuFreeTextures(s32 mask) {
     if (mask & 1) {
         FREE(gMenuTextTexList)
         if (!(mask & 0x80)) {
@@ -36,11 +36,11 @@ void func_001A1E50(s32 mask) {
         }
     }
     if (mask & 2) {
-        FREE(D_002397C0)
+        FREE(gMsgTexList)
         FREE(D_002397C8)
     }
     if (mask & 4) {
-        FREE(D_002397B8)
+        FREE(msgFaceTexList)
     }
     if (mask & 8) {
         FREE(gMenuTexList)

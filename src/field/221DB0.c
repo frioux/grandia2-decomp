@@ -9,7 +9,7 @@ u8 *func_00221DB0(void) {
 extern u8 D_0023B270[];
 extern u8 D_0023B280[];
 
-u8 *func_00221DC0(s32 arg0) {
+u8 *FogGet(s32 arg0) {
     if (arg0 == 0) {
         return D_0023B270;
     }

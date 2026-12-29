@@ -8,7 +8,7 @@ extern f32 D_0024940C;
 extern f32 D_00249410;
 extern f32 D_00249414;
 
-s32 func_00214F70(f32 *pos, f32 radius) {
+s32 ViewRadiusVisible(f32 *pos, f32 radius) {
     f32 v[4];
     f32 z;
     f32 ax;

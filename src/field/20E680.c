@@ -9,11 +9,11 @@ typedef struct  {
     s32 unk14;
 } Layout;
 extern Layout D_0023A1F0;
-extern void func_002093F8(Layout *);
+extern void MdlPoolSelect(Layout *);
 extern s32 func_002094E0();
 
 s32 func_0020E680(s32 base) {
-    func_002093F8(&D_0023A1F0);
+    MdlPoolSelect(&D_0023A1F0);
     D_0023A1F0.unk0 = 0x46;
     D_0023A1F0.unk4 = 0x80;
     D_0023A1F0.unk8 = 0x100;

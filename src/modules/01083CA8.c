@@ -39,17 +39,17 @@ void func_01083CA8(s32 a0) {
     njControl3D(0x920);
     njSetConstantAttr(0xffffffff, 0x800);
     njCnkSetGaMultiAmbient(0.5f, 0.5f, 0.5f);
-    func_0025DD90(1);
+    njCnkSetGaMultiLightNum(1);
     *(Block12 *)((u8 *)&v10) = M(Block12, *(s32 *)btlLightPtr, 60);
     njUnitVector(((u8 *)&v10));
-    func_0025E0A0(v10, v14, v18);
-    func_0025DDC0(1, 1.1f, 1.1f, 1.1f);
-    func_0025DFA0(1, 1);
-    func_0025DFF8(1, 1.1f);
-    func_0025DDA0(1, 1.0f);
-    func_0025DD20(0);
+    njCnkSetGaMultiLightVector(v10, v14, v18);
+    njCnkSetGaMultiLightColor(1, 1.1f, 1.1f, 1.1f);
+    njCnkSetGaMultiLightSpecular(1, 1);
+    njCnkSetGaMultiLightSpecularIntensity(1, 1.1f);
+    njCnkSetGaMultiLightAlpha(1, 1.0f);
+    njCnkSetGaMultiExtraColorSwitch(0);
     func_0025E0B8(0);
-    func_0025DE00();
+    njCnkSetGaMultiLightMatrices();
     njSetTexture(M(s32, v4, 0x8));
     if (M(s32, v4, 0x1c) > 0) {
         v20 = (v4 + 28);

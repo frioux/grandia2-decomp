@@ -18,10 +18,10 @@ typedef struct  {
     u8 pad0[0x18];
     S209EE0List *list;
 } S23A878;
-extern S23A878 *D_0023A878;
+extern S23A878 *gMdlPool;
 
 S209EE0 *VuMtxMul(s32 arg0, s32 arg1) {
-    S209EE0List *list = D_0023A878->list;
+    S209EE0List *list = gMdlPool->list;
     S209EE0List *new_var3;
     s32 n = list->count++;
     s32 new_var2;

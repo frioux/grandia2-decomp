@@ -21,12 +21,12 @@ typedef union {
 
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
-extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXANIM D_002415D8[];
-extern void func_001BE0B8(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
+extern void DrawTriangle2DScaled(NJS_POINT2COL *poly, s32 n, f32 pri, u32 attr);
 
 /* draws a window: the shaded square and the frame round it, in one of two colours */
-void func_001BF0A0(MenuWindow *window, s32 style) {
+void MenuDrawWindow(MenuWindow *window, s32 style) {
     NJS_POINT2COL poly;
     NJS_POINT2 points[4];
     Color colors[4];
@@ -60,13 +60,13 @@ void func_001BF0A0(MenuWindow *window, s32 style) {
     poly.p[0].y = poly.p[1].y = window->y;
     poly.p[1].x = poly.p[3].x = window->x + window->width;
     poly.p[2].y = poly.p[3].y = window->y + window->height;
-    func_001BE0B8(&poly, 2, window->pri + 0.01f - 2.0f, 0x62);
+    DrawTriangle2DScaled(&poly, 2, window->pri + 0.01f - 2.0f, 0x62);
     argb.a = window->alpha;
     argb.b = 1.0f;
     argb.g = 1.0f;
     argb.r = 1.0f;
     njSetConstantMaterialFn(&argb);
-    sprite.tlist = &D_002397C0;
+    sprite.tlist = &gMsgTexList;
     sprite.tanim = D_002415D8;
     sprite.ang = 0;
     sprite.sx = 1.0f;

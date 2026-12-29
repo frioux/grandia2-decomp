@@ -30,9 +30,9 @@ typedef struct  {
 extern Pad dbgPointer;
 extern s32 dbgCellWidth;
 extern s32 dbgCellHeight;
-extern s32 func_002902E8(s32, s32, u32, u32, s32, s32);
+extern s32 dbgPointInRect(s32, s32, u32, u32, s32, s32);
 
-void func_002920F8(Widget *w) {
+void dbgSliderPress(Widget *w) {
     s32 x = (dbgPointer.x / dbgCellWidth) - w->owner->x;
     s32 y = (dbgPointer.y / dbgCellHeight) - w->owner->y;
     s32 range = w->max - w->min;
@@ -46,7 +46,7 @@ void func_002920F8(Widget *w) {
         } else {
             offset = (s32) ((at * ((f32) (w->h - 1))) - 0.5f);
         }
-        hit = func_002902E8(w->x, w->y + offset, 1, 1, x, y);
+        hit = dbgPointInRect(w->x, w->y + offset, 1, 1, x, y);
     } else {
         f32 step = at * ((f32) (w->w - 1));
         s32 offset;
@@ -55,7 +55,7 @@ void func_002920F8(Widget *w) {
         } else {
             offset = (s32) ((at * ((f32) (w->w - 1))) - 0.5f);
         }
-        hit = func_002902E8(w->x + offset, w->y, 1, 1, x, y);
+        hit = dbgPointInRect(w->x + offset, w->y, 1, 1, x, y);
     }
     if (hit != 0) {
         w->flags = (w->flags ^ 2) | 0x80;

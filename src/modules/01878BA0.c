@@ -31,8 +31,8 @@ void func_01878BA0(s32 a0) {
         M(f32, M(s32, v4, 0xc), 0x10) = M(f32, v8, 0xc);
         vC = (*(f32 *)v8 * 0.5f);
         njCnkSetGaMultiAmbient(vC, vC, vC);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0xc));
     }
     v8 = (v4 + 0x1b8);
@@ -47,8 +47,8 @@ void func_01878BA0(s32 a0) {
         M(f32, M(s32, v4, 0x14), 0x24) = M(f32, v8, 0x14);
         vC = *(f32 *)v8;
         njCnkSetGaMultiAmbient(vC, vC, vC);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0x14));
     }
     njFogEnable();

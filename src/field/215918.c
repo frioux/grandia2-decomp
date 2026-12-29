@@ -1,13 +1,26 @@
 #include "common.h"
 
-void func_00215918(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)(arg1) + 0) = (f32) *(f32 *)((u8 *)(arg0) + 8);
-    *(f32 *)((u8 *)(arg1) + 4) = (f32) *(f32 *)((u8 *)(arg0) + 0xC);
-    *(f32 *)((u8 *)(arg1) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0x10);
+typedef struct {
+    u8 pad0[0x8];
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+} S215918_arg0;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+} S215918_arg1;
+
+void func_00215918(S215918_arg0 *arg0, S215918_arg1 *arg1) {
+    arg1->unk0 = arg0->unk8;
+    arg1->unk4 = arg0->unkC;
+    arg1->unk8 = arg0->unk10;
 }
 
-void func_00215938(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 8);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 0xC);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0x10);
+void func_00215938(S215918_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+    *arg1 = arg0->unk8;
+    *arg2 = arg0->unkC;
+    *arg3 = arg0->unk10;
 }

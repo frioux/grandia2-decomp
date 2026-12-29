@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern s32 D_002E7380;
+extern s32 njCnkEasyMultiLightNum;
 
-void func_00257580(s32 value) {
-    D_002E7380 = value;
+void njCnkSetEasyMultiLight(s32 value) {
+    njCnkEasyMultiLightNum = value;
 }
 
 typedef struct {

@@ -9,7 +9,7 @@ typedef struct GphWipe {
     s8 frame;
 } GphWipe;
 extern GphWipe gphWipe;
-void func_00229B20(void) {
+void GphWipeStop(void) {
     gphWipe.active = 0;
     gphWipe.type = 0;
     gphWipe.dir = 0;

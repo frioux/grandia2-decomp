@@ -44,10 +44,10 @@ typedef struct {
 extern Pack1C8360 *gSaveData;
 extern Item1C8360 *mapModelTable;
 extern Member1C8360 *gMembers;
-extern s32 func_001C7F50(Use1C8360 *use, s32 member);
-extern void func_001C6DE8(Use1C8360 *use, s32 member);
+extern s32 ItemEffectCanApply(Use1C8360 *use, s32 member);
+extern void ItemEffectApply(Use1C8360 *use, s32 member);
 
-s32 func_001C8360(s16 id, s32 member) {
+s32 ItemUse(s16 id, s32 member) {
     Use1C8360 use;
     Pack1C8360 *pack = gSaveData;
     Item1C8360 *item = &mapModelTable[id];
@@ -69,13 +69,13 @@ s32 func_001C8360(s16 id, s32 member) {
         use.unk6 = effect->unk16;
         use.unk7 = effect->unk1D;
         use.unk8 = 0;
-        if (func_001C7F50(&use, member) != 0) {
+        if (ItemEffectCanApply(&use, member) != 0) {
             goto done;
         }
     }
     return -1;
 done:
-    func_001C6DE8(&use, member);
+    ItemEffectApply(&use, member);
     rate = effect->rate;
     if (rate == 0) {
         return 1;

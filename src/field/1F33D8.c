@@ -2,7 +2,7 @@
 
 extern u8 *gScriptVars;
 
-s32 func_001F33D8(s16 type, s16 id, s32 on) {
+s32 EvtFlagSetByType(s16 type, s16 id, s32 on) {
     s32 idx = id >> 3;
     s32 bit = (u16)id & 7;
     u8 *p;

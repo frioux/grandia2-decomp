@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_00216EC0(s32);
+extern void ChrMotUpdate(s32);
 extern void *chrTenants;
 
-void func_001D4F90(void) {
+void ChrTenantUpdateMotions(void) {
     s32 temp_a0;
     s32 temp_s4;
     s32 var_s0;
@@ -20,7 +20,7 @@ void func_001D4F90(void) {
             var_v0 = var_s0 * 0xBC;
             temp_s1 = var_v0 + temp_s4;
             if (!((*((u16 *) (((u8 *) temp_s1) + 8))) & 0x10)) {
-                func_00216EC0(*((s32 *) (((u8 *) temp_s1) + 0xC)));
+                ChrMotUpdate(*((s32 *) (((u8 *) temp_s1) + 0xC)));
             } else {
                 var_s0_2 = 0;
                 do {
@@ -28,7 +28,7 @@ void func_001D4F90(void) {
                     temp_a0 = *((s32 *) temp_v1);
                     var_s0_2 += 1;
                     if (temp_a0 != 0) {
-                        func_00216EC0(temp_a0);
+                        ChrMotUpdate(temp_a0);
                     }
                 }
                 while (var_s0_2 < 4);

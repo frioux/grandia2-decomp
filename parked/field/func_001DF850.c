@@ -49,7 +49,7 @@ static inline f32 *put(f32 *p, f32 x, f32 y, f32 z) {
 
 /* Stops a body moving by a velocity at one box; 1 when it now stands on it and
  * 2 when it slides along a side. */
-s32 func_001DF850(f32 *at, f32 *move, Area *o, f32 h) {
+s32 MapHtaHitBox(f32 *at, f32 *move, Area *o, f32 h) {
     f32 bn[4];
     f32 bp[4];
     f32 *p;

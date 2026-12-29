@@ -2,11 +2,11 @@
 
 extern void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00278018(void) {
+s32 pcmCallback(void) {
     return 0x1;
 }
 
-void func_00278020(void) {
+void proceedAudio(void) {
 }
 
 s32 copy2area(u8 *d0, s32 n0, u8 *d1, s32 n1, u8 *s0, s32 m0, u8 *s1, s32 m1) {

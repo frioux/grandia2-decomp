@@ -29,7 +29,7 @@ extern void MtxTranslateVec(f32 *v);
 extern void MtxRotateVec(u8 *rot);
 extern void MtxTransformFull(f32 *v, f32 *out);
 
-f32 func_001D15A8(f32 *at, Box1D15A8 *box, f32 reach) {
+f32 AreaTriggerBoxDistance(f32 *at, Box1D15A8 *box, f32 reach) {
     f32 py;
     f32 v[4];
     f32 w[4];

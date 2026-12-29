@@ -7,7 +7,7 @@ f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
 
 
-void func_0020D6F8(f32 *v) {
+void VecSwapXWFldObj(f32 *v) {
     f32 x = v[0];
 
     v[0] = -v[3];

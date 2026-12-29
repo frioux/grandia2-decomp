@@ -14,11 +14,11 @@ typedef struct  {
     s32 title;
 } Window;
 extern Window dbgWindows[];
-extern s32 D_01141ED0[];
-extern s32 D_00401A58;
-extern s32 D_00401A5C;
+extern s32 dbgWindowLayers[];
+extern s32 dbgWindowCount;
+extern s32 dbgDrawNext;
 
-void func_00290728(Window *window) {
+void dbgWindowClose(Window *window) {
     s32 index;
     s32 i;
     s32 next;
@@ -36,16 +36,16 @@ void func_00290728(Window *window) {
     dbgWindows[prev].next = next;
     dbgWindows[next].prev = prev;
     z = dbgWindows[index].z;
-    D_01141ED0[z] = prev;
-    for (z++; (index == D_01141ED0[z]) && (z < 0x40); z++) {
-        D_01141ED0[z] = prev;
+    dbgWindowLayers[z] = prev;
+    for (z++; (index == dbgWindowLayers[z]) && (z < 0x40); z++) {
+        dbgWindowLayers[z] = prev;
     }
     dbgWindows[index].z = 0;
-    if (index == D_00401A5C) {
+    if (index == dbgDrawNext) {
         do {
-            D_00401A5C = dbgWindows[index].next;
+            dbgDrawNext = dbgWindows[index].next;
         }
         while (0);
     }
-    D_00401A58--;
+    dbgWindowCount--;
 }

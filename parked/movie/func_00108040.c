@@ -88,9 +88,9 @@ s32 func_00108040(s32 arg0) {
         D_0010D0F8[i] = 0;
     }
     if (D_0010B280[D_0010CB88].unkC == 0) {
-        (*(void (**)(char *))func_00254CD0Slot)(STR_0010C820);
+        (*(void (**)(char *))gdFsChangeDirSlot)(STR_0010C820);
     } else {
-        (*(void (**)(char *))func_00254CD0Slot)(STR_0010C828);
+        (*(void (**)(char *))gdFsChangeDirSlot)(STR_0010C828);
     }
     if (D_0010CB8C == 0) {
         func_001087B0();
@@ -114,11 +114,11 @@ s32 func_00108040(s32 arg0) {
             D_0010D0BC = (*(s32 (**)(void *))njLoadTextureSlot)(D_0010BC88);
             if (D_0010D0BC == -1) {
                 memFree(D_0010D0B8);
-                func_0025EE20();
+                syBtExit();
             }
             (*(void (**)(void *))njSetTextureSlot)(D_0010BC88);
         } else {
-            func_0025EE20();
+            syBtExit();
         }
     } else {
         D_0010D0B8 = (*(void *(**)(s32))memAllocSlot)(0x1000);
@@ -133,11 +133,11 @@ s32 func_00108040(s32 arg0) {
             D_0010D0BC = (*(s32 (**)(void *))njLoadTextureSlot)(D_0010BC88);
             if (D_0010D0BC == -1) {
                 memFree(D_0010D0B8);
-                func_0025EE20();
+                syBtExit();
             }
             (*(void (**)(void *))njSetTextureSlot)(D_0010BC88);
         } else {
-            func_0025EE20();
+            syBtExit();
         }
     }
     if (D_0010B280[D_0010CB88].unk9 == 0) {
@@ -156,7 +156,7 @@ s32 func_00108040(s32 arg0) {
         if (func_00108DB8() < 0) {
             break;
         }
-        func_00250720();
+        vmsLcdUpdateBoot();
         njWaitVSync();
     }
     njWaitVSync();
@@ -165,8 +165,8 @@ s32 func_00108040(s32 arg0) {
         D_0010C4E4->vtbl->destroy(D_0010C4E4);
         memFree(D_0010D0D0.buffer);
         D_0010C4E4 = NULL;
-        func_00256810();
-        func_00250720();
+        movUpdate();
+        vmsLcdUpdateBoot();
         njWaitVSync();
     }
     ((volatile s32 *)D_0010BC84)[0] = 0xF1F;
@@ -175,7 +175,7 @@ s32 func_00108040(s32 arg0) {
     ((volatile s32 *)D_0010BC84)[1] = 0xF0F;
     ((volatile s32 *)D_0010BC84)[2] = 0xF1F;
     ((volatile s32 *)D_0010BC84)[3] = 0xF0F;
-    (*(s32 (**)(void))func_00256910Slot)();
+    (*(s32 (**)(void))movDestroySlot)();
     if (D_0010B280[D_0010CB88].id == D_0010CB9A) {
         memFree(D_0010D0B8);
         (*(s32 (**)(void *))njReleaseTextureSlot)(D_0010BC88);

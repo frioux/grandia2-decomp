@@ -1,5 +1,19 @@
 #include "common.h"
 
-f32 VuVecDot(void *arg0, void *arg1) {
-    return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8)) + (*(f32 *)((u8 *)(arg0) + 0xC) * *(f32 *)((u8 *)(arg1) + 0xC));
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} SFieldVecDot_arg0;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} SFieldVecDot_arg1;
+
+f32 VuVecDot(SFieldVecDot_arg0 *arg0, SFieldVecDot_arg1 *arg1) {
+    return (arg0->unk0 * arg1->unk0) + (arg0->unk4 * arg1->unk4) + (arg0->unk8 * arg1->unk8) + (arg0->unkC * arg1->unkC);
 }

@@ -22,7 +22,7 @@ void func_01230938(s32 a0, s32 a1) {
     func_00121A68(M(s32, a1, 0x330), M(f32, a1, 0x318), M(f32, a1, 0x31c), M(f32, a1, 0x320));
     func_00121B18(M(s32, a1, 0x330), 1.0f, 5.0f, 2.0f, 0.8f);
     func_00125098(M(s32, a1, 0x330));
-    func_001250C8(0.9f);
+    EnvShadowSetLightBlend(0.9f);
     func_00121920(0.0f, -1.0f, 0.0f, 1.0f);
     v8 = (a1 + 0x33c);
     vC = (a1 + 0x133c);

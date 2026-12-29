@@ -50,7 +50,7 @@ FLO_type dpadd(FLO_type arg_a, FLO_type arg_b) {
         fp_number_type *res;
         D_00234B78((FLO_union_type *)&arg_a, &a);
         D_00234B78((FLO_union_type *)&arg_b, &b);
-        res = D_00234C18(&a, &b, &tmp);
+        res = _fpadd_parts_d(&a, &b, &tmp);
         return D_00234A48(res);
 }
 

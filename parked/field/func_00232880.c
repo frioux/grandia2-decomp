@@ -17,7 +17,7 @@ extern Vec D_00249930[8];
 extern Vec D_00249990[8];
 extern S23BA80 D_0023BA80;
 
-void func_00232880(Vec *center, Vec *size, s32 color) {
+void DbgDrawBox(Vec *center, Vec *size, s32 color) {
     f32 hx;
     f32 hy;
     f32 hz;

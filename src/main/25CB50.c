@@ -18,10 +18,10 @@ typedef struct {
     f32 x, y, z, w;
 } V;
 extern V njConstantMaterial;
-extern u32 D_002E7154;
+extern u32 njConstantMaterialPacked;
 
 void njSetConstantMaterial(V *v) {
-    D_002E7154 = ((u8)(v->x * 100.0f) << 24) | ((u8)(v->y * 100.0f) << 16) | ((u8)(v->z * 100.0f) << 8) | (u8)(v->w * 100.0f);
+    njConstantMaterialPacked = ((u8)(v->x * 100.0f) << 24) | ((u8)(v->y * 100.0f) << 16) | ((u8)(v->z * 100.0f) << 8) | (u8)(v->w * 100.0f);
     njConstantMaterial.x = v->x;
     njConstantMaterial.y = v->y;
     njConstantMaterial.z = v->z;

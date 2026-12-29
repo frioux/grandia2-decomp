@@ -3,7 +3,7 @@
 
 extern s32 _sceDmaChanTable;
 
-s32 func_0027C250(u32 arg0) {
+s32 sceDmaGetChan(u32 arg0) {
     if (arg0 < 0xAU) {
         return *((s32 *) ((arg0 * 4) + ((u8 *) (&_sceDmaChanTable))));
     }

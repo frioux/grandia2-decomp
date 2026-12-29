@@ -8,22 +8,22 @@ typedef struct  {
     s32 spare;
 } E;
 extern E sysHeapNodes[];
-extern s32 D_00B37A28;
-extern s32 func_00269C20(u32);
-extern s32 func_00269C68();
-extern void func_00269530(E *);
+extern s32 thHeapUsedCount;
+extern s32 thHeapFindBlockAt(u32);
+extern s32 thHeapFindBlockBefore();
+extern void thHeapNodeClear(E *);
 
-void func_00269F80(s32 n) {
+void thHeapFree(s32 n) {
     E *block = &sysHeapNodes[n];
     s32 other;
     block->spare = 0;
     block->flags &= ~5;
-    D_00B37A28--;
-    while (((other = func_00269C20(block->data + block->size)) != (-1)) && (!(sysHeapNodes[other].flags & 1))) {
+    thHeapUsedCount--;
+    while (((other = thHeapFindBlockAt(block->data + block->size)) != (-1)) && (!(sysHeapNodes[other].flags & 1))) {
         block->size += sysHeapNodes[other].size;
-        func_00269530(&sysHeapNodes[other]);
+        thHeapNodeClear(&sysHeapNodes[other]);
     }
-    while ((other = func_00269C68()) != (-1)) {
+    while ((other = thHeapFindBlockBefore()) != (-1)) {
         if (sysHeapNodes[other].flags & 1) {
             if (sysHeapNodes[other].flags & 4) {
                 if ((sysHeapNodes[other].size - sysHeapNodes[other].spare) >= 0x200) {
@@ -40,7 +40,7 @@ void func_00269F80(s32 n) {
             break;
         }
         sysHeapNodes[other].size += block->size;
-        func_00269530(block);
+        thHeapNodeClear(block);
         block = &sysHeapNodes[other];
     }
 }

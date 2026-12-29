@@ -1,7 +1,14 @@
 #include "common.h"
 
-void func_00217CB8(void *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *((f32 *) (((u8 *) arg0) + 4)) = fparg0;
-    *((f32 *) (((u8 *) arg0) + 8)) = fparg1;
-    *((f32 *) (((u8 *) arg0) + 0xC)) = fparg2;
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} S217CB8_arg0;
+
+void func_00217CB8(S217CB8_arg0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    arg0->unk4 = fparg0;
+    arg0->unk8 = fparg1;
+    arg0->unkC = fparg2;
 }

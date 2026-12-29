@@ -3,13 +3,19 @@
 
 extern s32 mcReqQueue;
 extern void func_00233A28(volatile unsigned long long);
-extern void func_00233CB0(void *);
+extern void TexEntryClear(void *);
 extern s32 D_0023BAD4;
 
 void func_00233A88(s32 arg0) {
     *(s32 *)((u8 *)(&(&mcReqQueue)[mcReqQueue]) + 4) = arg0;
     mcReqQueue += 1;
 }
+
+typedef struct {
+    s32 unk0;
+    u8 pad4[0x3C];
+    u16 unk40;
+} S233AB0_temp_s0;
 
 void func_00233AB0(void) {
     s32 temp_s3;
@@ -21,7 +27,7 @@ void func_00233AB0(void) {
     s32 var_s2;
     s32 var_v0;
     s32 var_v0_2;
-    void *temp_s0;
+    S233AB0_temp_s0 *temp_s0;
     temp_s4 = *(*((s32 **) 0x1020C0));
     var_a0 = 0;
     temp_s6 = *(*((s32 **) 0x1020BC));
@@ -36,9 +42,9 @@ void func_00233AB0(void) {
                 do {
                     var_v0_2 = var_s1 * 0x44;
                     temp_s0 = var_v0_2 + temp_s6;
-                    if (((*((s32 *) (((u8 *) temp_s0) + 0))) == temp_s3) && ((*((u16 *) (((u8 *) temp_s0) + 0x40))) == 0)) {
+                    if (((temp_s0->unk0) == temp_s3) && ((temp_s0->unk40) == 0)) {
                         njReleaseTextureNum(temp_s0);
-                        func_00233CB0(temp_s0);
+                        TexEntryClear(temp_s0);
                     }
                     var_s1 += 1;
                 }
@@ -62,7 +68,7 @@ typedef struct  {
 } S23BAD0;
 
 s32 func_00233BC8(s32 arg0) {
-    int new_var;
+    int new_var; /* matching quirk */
     s32 i;
     new_var = ((S23BAD0 *) &mcReqQueue)->count;
     for (i = 0; i < new_var; i++) {

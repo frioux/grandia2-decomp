@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00232880(u8 *, f32 *, u32);
+extern void DbgDrawBox(u8 *, f32 *, u32);
 
 void func_00214A48(u8 *arg0) {
     f32 size[4];
@@ -9,5 +9,5 @@ void func_00214A48(u8 *arg0) {
     size[0] = v;
     size[1] = v;
     size[2] = v;
-    func_00232880(arg0 + 8, size, 0xFFC0C0C0);
+    DbgDrawBox(arg0 + 8, size, 0xFFC0C0C0);
 }

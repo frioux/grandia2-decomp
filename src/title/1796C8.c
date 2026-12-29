@@ -9,7 +9,7 @@ s32 func_001796C8(s32 arg0, s32 arg1) {
     s32 temp_a1;
     s32 temp_v1;
     afsLoadPartition(D_00187ABC, arg0, D_00187AB8 + D_00187AC0, arg1);
-    temp_v1 = D_00187AC0 + func_00251FF0(D_00187ABC);
+    temp_v1 = D_00187AC0 + afsGetPartitionState(D_00187ABC);
     temp_a1 = D_00187ABC;
     D_00187ABC = temp_a1 + 1;
     D_00187AC0 = temp_v1;

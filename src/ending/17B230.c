@@ -36,7 +36,7 @@ s32 func_0017B2C0(s32 a) {
 s32 func_0017B350(s32 a, s32 b, s32 c) {
     s32 result;
 
-    while (func_002550A0() != 0) {
+    while (gdFsGetReadingFile() != 0) {
         if (func_001793F8() == 1) {
             func_00178CC0();
         }

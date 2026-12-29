@@ -2,13 +2,13 @@
 #include "common.h"
 /* G: 8 */
 
-extern s32 D_00401908;
-extern s32 D_0040190C;
+extern s32 dbgScreenWidth;
+extern s32 dbgScreenHeight;
 
-u32 *func_0028FFC8(u32 *packet, s32 x, s32 y, s32 width, s32 height, u8 ch) {
+u32 *dbgFontPutChar(u32 *packet, s32 x, s32 y, s32 width, s32 height, u8 ch) {
     s32 c = (ch >= 0x7B) ? (ch - 0x3A) : (ch - 0x20);
-    s32 h = D_0040190C;
-    s32 w = D_00401908;
+    s32 h = dbgScreenHeight;
+    s32 w = dbgScreenWidth;
     s32 row = c / 32;
     u16 col = c - (row * 32);
     s32 x0 = (x + 0x800) - (w >> 1);

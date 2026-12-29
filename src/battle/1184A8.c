@@ -19,7 +19,7 @@ f32 *func_001184A8(Node001184A8 *node, f32 *out) {
     f32 origin[3];
 
     (*(void (**)(void))njPushMatrixExSlot)();
-    (*(void (**)(s32, Node001184A8 *, s32))func_00257450Slot)(0, node, 0);
+    (*(void (**)(s32, Node001184A8 *, s32))njCnkMotionTransformXYZSlot)(0, node, 0);
     if (node->hit != 0) {
         njCalcPoint(0, node->hit->position, out);
         out += 3;

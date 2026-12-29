@@ -22,19 +22,19 @@ typedef struct {
     s32 selected;
 } Menu;
 
-extern void func_00290D18(Box *);
-extern s32 D_00401960;
+extern void dbgWindowShow(Box *);
+extern s32 dbgMenuTracking;
 /* G: 8 */
 
 /* Put a menu's box beside its parent and show it. */
-void func_00293DE8(Menu *menu) {
+void dbgMenuOpen(Menu *menu) {
     Box *box;
     Box *parent;
     s32 i;
     s32 x;
     s32 y;
 
-    if (D_00401960 == 0) {
+    if (dbgMenuTracking == 0) {
         return;
     }
     for (i = 0; i < menu->count; i++) {
@@ -48,7 +48,7 @@ void func_00293DE8(Menu *menu) {
     box->y = y;
     box->w = menu->w;
     box->h = menu->h;
-    func_00290D18(box);
+    dbgWindowShow(box);
     *menu->flags |= 0x20;
     menu->selected = -1;
 }

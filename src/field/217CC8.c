@@ -1,15 +1,27 @@
 #include "common.h"
 
-void func_00217CC8(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg1 = *(f32 *)((u8 *)(arg0) + 4);
-    *arg2 = *(f32 *)((u8 *)(arg0) + 8);
-    *arg3 = *(f32 *)((u8 *)(arg0) + 0xC);
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} S217CC8_arg0;
+
+void func_00217CC8(S217CC8_arg0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+    *arg1 = arg0->unk4;
+    *arg2 = arg0->unk8;
+    *arg3 = arg0->unkC;
 }
 
-void func_00217CE8(void *arg0) {
-    *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) | 1);
+typedef struct {
+    u8 pad0[0x3];
+    u8 unk3;
+} S217CE8_arg0;
+
+void func_00217CE8(S217CE8_arg0 *arg0) {
+    arg0->unk3 = (u8) (arg0->unk3 | 1);
 }
 
-void func_00217CF8(void *arg0) {
-    *(u8 *)((u8 *)(arg0) + 3) = (u8) (*(u8 *)((u8 *)(arg0) + 3) & 0xFE);
+void func_00217CF8(S217CE8_arg0 *arg0) {
+    arg0->unk3 = (u8) (arg0->unk3 & 0xFE);
 }

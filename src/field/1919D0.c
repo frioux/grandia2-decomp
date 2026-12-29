@@ -2,8 +2,8 @@
 #include "field_msg.h"
 #include "slots.h"
 
-f32 VecDot(f32 *a, f32 *b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+f32 VecDot(void *arg0, void *arg1) {
+    return (*(f32 *)((u8 *)(arg0) + 0) * *(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg0) + 4) * *(f32 *)((u8 *)(arg1) + 4)) + (*(f32 *)((u8 *)(arg0) + 8) * *(f32 *)((u8 *)(arg1) + 8));
 }
 
 f32 InvSqrt(f32 x);
@@ -45,8 +45,8 @@ extern u8 gFieldMenuOpen;
 extern u16 gMsgNotedTimer; /* frames until the noted message is closed */
 extern u16 gMsgNotedId; /* that message's id */
 
-s32 func_002220D8(void);
-void func_00222518(f32 *a, f32 *b);
+s32 FogIsOn(void);
+void FadeGet(f32 *a, f32 *b);
 void MsgClose(void);
 void MsgFrameUpdate(void);
 void MsgFrameDraw(void);
@@ -58,17 +58,17 @@ void MsgTick(void) {
     njTextureFilterMode(0);
     njColorBlendingMode(0, 8);
     njColorBlendingMode(1, 6);
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         (*(s32 (**)(void))njFogDisableSlot)();
     }
     if (gFieldMenuOpen == 1 || gFieldMenuOpen == 3) {
         goto skip;
     }
     if ((gMsg.id & 0xF000) != 0x1000 && (gMsg.id & 0xF000) != 0xF000) {
-        func_00222518(&unk0, &rate);
+        FadeGet(&unk0, &rate);
         if (rate != 1.0f && rate != 0.0f) {
         skip:
-            if (func_002220D8() != 0) {
+            if (FogIsOn() != 0) {
                 (*(s32 (**)(void))njFogEnableSlot)();
             }
             return;
@@ -88,7 +88,7 @@ void MsgTick(void) {
     }
     MsgFrameUpdate();
     MsgFrameDraw();
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         (*(s32 (**)(void))njFogEnableSlot)();
     }
 }

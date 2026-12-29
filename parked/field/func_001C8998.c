@@ -46,7 +46,7 @@ typedef struct {
 extern Item1C8998 *mapModelTable;
 extern Pack1C8998 *gSaveData;
 
-Member1C8998 *func_001C8998(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
+Member1C8998 *MemberEquip(Member1C8998 *m, s8 slot, s16 item, s8 mode) {
     Item1C8998 *it = mapModelTable;
     Pack1C8998 *pack = gSaveData;
     Gear1C8998 *gear;

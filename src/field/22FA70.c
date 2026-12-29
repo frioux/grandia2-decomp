@@ -1,15 +1,26 @@
 #include "common.h"
 
-void func_0022FA70(void *arg0, void *arg1) {
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} S22FA70_arg0;
+
+typedef struct {
+    f32 unk0;
+} S22FA70_arg1;
+
+void func_0022FA70(S22FA70_arg0 *arg0, S22FA70_arg1 *arg1) {
     if (arg1) {
-        *((f32 *) (((u8 *) arg1) + 0)) = (f32) (*((f32 *) (((u8 *) arg0) + 4)));
+        arg1->unk0 = (f32) (arg0->unk4);
     } else {
-        *((f32 *) (((u8 *) arg1) + 0)) = (f32) (*((f32 *) (((u8 *) arg0) + 4)));
+        arg1->unk0 = (f32) (arg0->unk4);
     }
-    arg1 = (u8 *) (arg1 + 4);
+    arg1 = (u8 *) ((u8 *) arg1 + 4);
     do {
-        *((f32 *) (((u8 *) arg1) + 0x0)) = (f32) (*((f32 *) (((u8 *) arg0) + 8)));
-        *((f32 *) (arg1 + 4)) = (f32) (*((f32 *) (((u8 *) arg0) + 0xC)));
+        arg1->unk0 = (f32) (arg0->unk8);
+        *((f32 *) ((u8 *) arg1 + 4)) = (f32) (arg0->unkC);
     }
-    while (0);
+    while (0); /* matching quirk */
 }

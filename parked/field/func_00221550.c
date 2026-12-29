@@ -21,8 +21,8 @@ typedef struct {
     s32 texture;
 } S2212E0;
 
-extern S2212E0Vert *D_0023A3D4;
-extern s32 func_002220D8(void);
+extern S2212E0Vert *gFieldWorkBuffer;
+extern s32 FogIsOn(void);
 extern void MtxSinCos(s32, f32 *, f32 *);
 
 void func_00221550(S2212E0 *wipe) {
@@ -49,7 +49,7 @@ void func_00221550(S2212E0 *wipe) {
     cx = 320.0f;
     x -= cx;
     y -= cy;
-    verts = D_0023A3D4;
+    verts = gFieldWorkBuffer;
     (*(void (**)(s32))njTextureClampSlot)(1);
     q = 1.0f / wipe->depth;
     s = 0.0f;
@@ -80,11 +80,11 @@ void func_00221550(S2212E0 *wipe) {
         v->y = px * sine + py * cosine + cy;
         v++;
     }
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         njFogDisable();
     }
     (*(void (**)(S2212E0Vert *, s32, s32, s32))njDrawTextureSlot)(verts, 4, wipe->texture, 0);
-    if (func_002220D8() != 0) {
+    if (FogIsOn() != 0) {
         njFogEnable();
     }
     (*(void (**)(s32))njTextureClampSlot)(0);

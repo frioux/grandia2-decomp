@@ -1,5 +1,4 @@
-#pragma cc 991111-01
-/* score 4195. The shape of the code is right; the registers and the order of the
+/* score 4510. The shape of the code is right; the registers and the order of the
  * first loads differ. */
 #include "common.h"
 #include "slots.h"
@@ -20,7 +19,7 @@ extern f32 D_00246E28[3];
 f32 InvSqrt(f32);
 s32 func_001DF588(f32 *, f32 *, f32 *, f32, f32);
 
-s32 func_001E0100(f32 *pos, f32 *v, Shape *o, f32 r) {
+s32 MapHtaHitCapsule(f32 *pos, f32 *v, Shape *o, f32 r) {
     Fence *w = &o->fence;
     f32 *p;
     f32 *a;

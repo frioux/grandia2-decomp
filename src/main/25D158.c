@@ -1,21 +1,21 @@
 #include "common.h"
 
 extern s32 D_002E7510;
-extern f32 D_002E6B08[];
-extern void func_0026D240(void);
+extern f32 njScreen[];
+extern void thScreenPacketUpdate(void);
 
 void func_0025D158(s32 value) {
     D_002E7510 = value;
 }
 
 void njSetScreen(f32 *src) {
-    D_002E6B08[0] = src[0];
-    D_002E6B08[3] = src[3];
-    D_002E6B08[4] = src[4];
-    func_0026D240();
+    njScreen[0] = src[0];
+    njScreen[3] = src[3];
+    njScreen[4] = src[4];
+    thScreenPacketUpdate();
 }
 
 void njSetScreenDist(f32 a) {
-    D_002E6B08[0] = a;
-    func_0026D240();
+    njScreen[0] = a;
+    thScreenPacketUpdate();
 }

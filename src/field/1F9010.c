@@ -5,7 +5,7 @@ extern u8 D_00239802;
 extern s32 D_00239E60;
 extern s32 D_00239E68;
 
-void func_001F9010(void) {
+void FieldDrawInit(void) {
     njControl3D(4);
     njSetConstantAttr(0xFDFFFFFF, 0);
     njSetBackColor(0, 0, 0);

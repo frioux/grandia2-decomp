@@ -32,18 +32,18 @@ typedef struct {
     Trail1CF6F8 *trail;
 } Field1CF6F8;
 
-extern Field1CF6F8 *func_001CBB48(void);
-extern Obj1CF6F8 *func_001CEE38(s32 index);
+extern Field1CF6F8 *PartyGetState(void);
+extern Obj1CF6F8 *PartyMemberGet(s32 index);
 
-void func_001CF6F8(void) {
+void PartyTrailRefill(void) {
     s32 place = 0;
     s32 i;
     f32 *from;
-    Trail1CF6F8 *trail = func_001CBB48()->trail;
+    Trail1CF6F8 *trail = PartyGetState()->trail;
     trail->head = 0;
-    from = func_001CEE38(0)->model->pos;
+    from = PartyMemberGet(0)->model->pos;
     for (i = 1; i < 4; i++) {
-        Obj1CF6F8 *o = func_001CEE38(i);
+        Obj1CF6F8 *o = PartyMemberGet(i);
         if (o != 0) {
             f32 *to = o->model->pos;
             f32 dx;

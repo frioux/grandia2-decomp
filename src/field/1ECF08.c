@@ -20,7 +20,7 @@ typedef struct GphModel {
     u16 partCount;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
 void OccPartFlipUpdate(struct OccEntry *);
@@ -145,7 +145,7 @@ void OccPartFlipUpdate(OccEntry *o) {
             s->cur--;
         }
         for (i = s->first; i <= s->last; i++) {
-            n = func_00216C98(s->model, i);
+            n = ChrModelFindPart(s->model, i);
             if (s->cur != i) {
                 n->flags |= 8;
             } else {

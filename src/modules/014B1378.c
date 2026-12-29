@@ -25,7 +25,7 @@ void func_014B1378(s32 a0, s32 a1) {
     M(s32, M(s32, a1, 0x4), 0xc) = 0;
     M(f32, M(s32, a1, 0x4), 0x10) = M(f32, v10, 0x88);
     func_014B0DF8(a1, M(s32, a0, 0x220), M(s32, a0, 0x224));
-    func_00257580(3);
+    njCnkSetEasyMultiLight(3);
     v20 = (M(f32, M(s32, a0, 0x8), 0x80) - M(f32, *(s32 *)btlCameraShotPtr, 0x20));
     v24 = (M(f32, M(s32, a0, 0x8), 0x84) - M(f32, *(s32 *)btlCameraShotPtr, 0x24));
     v28 = (M(f32, M(s32, a0, 0x8), 0x88) - M(f32, *(s32 *)btlCameraShotPtr, 0x28));

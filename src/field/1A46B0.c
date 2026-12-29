@@ -7,7 +7,7 @@ typedef struct {
 extern Ranks D_002400F8;
 
 /* bubble sorts `values` upwards */
-void func_001A46B0(s32 count, s32 *values) {
+void MenuSortInts(s32 count, s32 *values) {
     s32 last;
     s32 i;
     s32 n;

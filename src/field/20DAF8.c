@@ -1,18 +1,18 @@
 #include "common.h"
 
-extern void func_002093F8();
+extern void MdlPoolSelect();
 extern s32 func_002094E0();
-extern s32 *evtAreaTable;
+extern s32 *fldModelTable;
 extern s32 D_00239ED8;
 extern s32 D_248B58;
 
-s32 func_0020DAF8(s32 arg0) {
-    s32 *new_var;
-    evtAreaTable = &D_248B58;
+s32 FldObjInit(s32 arg0) {
+    s32 *new_var; /* matching quirk */
+    fldModelTable = &D_248B58;
     new_var = ((u8 *) (&D_248B58)) + (-0x74A8);
     new_var = &D_248B58;
     *((s32 *) new_var) = 0;
-    func_002093F8(&D_00239ED8);
+    MdlPoolSelect(&D_00239ED8);
     new_var = (s32 *) (((u8 *) (&D_00239ED8)) + 8);
     *((s32 *) (((u8 *) (&D_00239ED8)) + 0xC)) = 0x7D0;
     *((s32 *) (((u8 *) (&D_00239ED8)) + 0)) = 0x40;

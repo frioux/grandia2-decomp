@@ -12,7 +12,7 @@ typedef struct {
     u16 flags;
 } TextState;
 
-extern TextState D_00236CE8;
+extern TextState gMsgWindow;
 extern u8 gMsgWideFont; /* wide font */
 extern s32 gTextWork;
 extern s32 D_00236E7C;
@@ -57,19 +57,19 @@ s32 TextDrawLine(Line *line) {
         switch (*text) {
         case 0x1A:
             text++;
-            D_00236CE8.flags |= 8;
+            gMsgWindow.flags |= 8;
             break;
         case 0x17:
-            D_00236CE8.flags |= 8;
+            gMsgWindow.flags |= 8;
             if (text[1] == 0) {
-                D_00236CE8.flags |= 4;
+                gMsgWindow.flags |= 4;
             }
             break;
         case 0:
-            D_00236CE8.flags |= 0xC;
+            gMsgWindow.flags |= 0xC;
             break;
         }
-    } while (*text >= 0x20 && !(D_00236CE8.flags & 8));
+    } while (*text >= 0x20 && !(gMsgWindow.flags & 8));
     TextUploadRect(line);
     return count;
 }

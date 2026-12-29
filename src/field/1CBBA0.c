@@ -32,9 +32,9 @@ typedef struct {
     void *unk2C;
 } Obj1CBBA0;
 
-extern void func_001CB8D8(Model1CBBA0 *model, s32 arg1, f32 arg2);
+extern void ObjSetMotionPartyModel(Model1CBBA0 *model, s32 arg1, f32 arg2);
 
-void func_001CBBA0(Obj1CBBA0 *o, Model1CBBA0 *model) {
+void PartyMemberInit(Obj1CBBA0 *o, Model1CBBA0 *model) {
     o->state = 1;
     o->unk5 = 0;
     o->unkA = 0;
@@ -52,7 +52,7 @@ void func_001CBBA0(Obj1CBBA0 *o, Model1CBBA0 *model) {
     o->unk0 = 0x14;
     o->unk8 = 0x48F;
     model->unk60 = model->unk58 = 90.0f;
-    func_001CB8D8(model, 1, model->unk54);
+    ObjSetMotionPartyModel(model, 1, model->unk54);
     model->flags = (model->flags & 0xFFE7) | 0x400;
     o->kind = model->kind;
     o->model->status &= ~2;

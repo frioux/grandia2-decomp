@@ -21,7 +21,7 @@ extern s32 D_00187C24;
 extern s32 D_00187C28;
 extern u8 D_00187C20;
 extern s32 func_00179B70(s16 arg0);
-extern Unk00187B28 *func_00179FA8(s32 index);
+extern Unk00187B28 *CardGetPort(s32 index);
 extern void func_0017DE50(s32 player, u32 *mask);
 extern s32 func_00179CD8(s32 mode);
 
@@ -31,7 +31,7 @@ void func_00181C30(void) {
     if (titlePad->pressed & 8) {
         func_00179B70(2);
         for (i = 0; i < 2; i++) {
-            s32 id = func_00179FA8(i)->unk4C;
+            s32 id = CardGetPort(i)->unk4C;
 
             if ((D_00187A90 & (1 << i)) >> i != id) {
                 func_0017DE50(i, &D_00187A90);

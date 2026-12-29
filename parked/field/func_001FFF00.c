@@ -27,8 +27,8 @@ typedef struct Model {
     } *model;
 } Model;
 
-Model *func_0020D248(s32);
-Track *func_00209F30(void);
+Model *PartyGetMemberById(s32);
+Track *MdlPoolGetModel(void);
 void *func_00209E78(s32);
 
 #define TAG_HEAD 0x44485047
@@ -67,13 +67,13 @@ void func_001FFF00(Chunk *c, Chunk *end) {
                 Model *m;
 
                 track = 0;
-                m = func_0020D248(id & 0x7F);
+                m = PartyGetMemberById(id & 0x7F);
                 if (m != 0) {
                     n = 0x10;
                     track = m->model->track;
                 }
             } else {
-                track = func_00209F30();
+                track = MdlPoolGetModel();
                 if (name != 0) {
                     track->lines = func_00209E78(name);
                 }

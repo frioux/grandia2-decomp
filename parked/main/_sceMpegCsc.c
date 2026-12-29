@@ -98,8 +98,8 @@ extern s32 _sceMpegCscError;
 extern SceMpegCscState _sceMpegCscState;
 
 s32 AddDmacHandler(s32, s32 (*)(void), s32);
-void func_002A5620(s32);
-void func_002A55B8(s32);
+void EnableDmac(s32);
+void DisableDmac(s32);
 void RemoveDmacHandler(s32, s32);
 void _sceMpegError(char *);
 s32 _sceMpegCscMulti(u32 addr, s32 mbs);

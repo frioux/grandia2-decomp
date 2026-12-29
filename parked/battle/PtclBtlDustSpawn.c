@@ -38,7 +38,7 @@ typedef struct {
 
 extern void *D_16E958_[] asm("ptclBtlDustGroups");
 extern Spark0012C2D8 *PtclBtlDustAlloc(void);
-extern s32 func_0012C2A0(void);
+extern s32 PtclBtlDustGroupFindFree(void);
 extern void *func_0010F410(s32);
 
 #define RandF() ((f32) syRand() * 0.000030517578125f)
@@ -78,7 +78,7 @@ void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
         }
         break;
     case 0x80:
-        slot = func_0012C2A0();
+        slot = PtclBtlDustGroupFindFree();
         if (slot < 32) {
             burst = func_0010F410(sizeof(Burst0012C2D8));
             burst->kind = type;
@@ -111,7 +111,7 @@ void PtclBtlDustSpawn(s32 type, Source0012C2D8 *source, f32 x, f32 z) {
             s32 slot;
             s32 i;
 
-        slot = func_0012C2A0();
+        slot = PtclBtlDustGroupFindFree();
         if (slot < 32) {
             D_16E958_[slot] = fork = func_0010F410(sizeof(Fork0012C2D8));
             fork->kind = type;

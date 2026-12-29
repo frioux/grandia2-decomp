@@ -82,7 +82,7 @@ void func_014508D8(s32 a0) {
                 SePlayHeld(0x19c, ((M(s32, v4, 0x4)) + 8));
             }
         }
-        func_001250C8(M(f32, v4, 0x27c));
+        EnvShadowSetLightBlend(M(f32, v4, 0x27c));
         M(f32, v4, 0x284) = (M(f32, v4, 0x27c) * 2.0f);
         if (1.0f < M(f32, v4, 0x284)) {
             M(f32, v4, 0x284) = 1.0f;
@@ -110,7 +110,7 @@ void func_014508D8(s32 a0) {
                 M(f32, v4, 0x284) = M(f32, v4, 0x280) = 0.0f;
                 M(s32, a0, 0x8)++;
             }
-            func_001250C8(M(f32, v4, 0x284));
+            EnvShadowSetLightBlend(M(f32, v4, 0x284));
         } else {
             if (!((M(s32, a0, 0xc)) & 1)) {
                 func_01451EA8(v4);
@@ -141,7 +141,7 @@ void func_014508D8(s32 a0) {
             M(s32, M(s32, a0, 0x18), 0x50)++;
             M(s32, M(s32, a0, 0x18), 0x54) = 0;
             CameraStart(1, 64, 0, 0);
-            func_001250C8(0.0f);
+            EnvShadowSetLightBlend(0.0f);
             func_014507C8(v4);
             BattleFree(M(s32, a0, 0x14));
             return;

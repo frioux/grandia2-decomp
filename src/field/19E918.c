@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_00208BF0(s32);
+extern void FieldHeapFree(s32);
 extern s32 D_00236E6C;
 extern u16 *D_00236E70; /* character codes by number */
 extern s32 D_00236E74;
@@ -8,11 +8,11 @@ extern s32 gTextWork;
 
 void TextFree(s32 arg0) {
     if (arg0 != 0) {
-        func_00208BF0(D_00236E6C);
-        func_00208BF0((s32)D_00236E70);
-        func_00208BF0(D_00236E74);
+        FieldHeapFree(D_00236E6C);
+        FieldHeapFree((s32)D_00236E70);
+        FieldHeapFree(D_00236E74);
     }
-    func_00208BF0(gTextWork);
+    FieldHeapFree(gTextWork);
 }
 
 extern u8 gMsgWideFont;   /* the text is single byte */

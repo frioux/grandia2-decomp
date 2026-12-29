@@ -139,6 +139,6 @@ void func_001191E8(Sprite001191E8 *sprite, Frame001191E8 *frame, f32 x, f32 y, f
                 }
                 quad.axes[0] = ((frame->width * sprite->width) * scale) * njSin(sprite->angle + 0x4000);
                 quad.axes[2] = ((frame->height * sprite->height) * scale) * njSin(sprite->angle);
-                (*((void (**)(Quad001191E8 *)) func_00258810Slot))(&quad);
+                (*((void (**)(Quad001191E8 *)) njDrawQuadTextureExSlot))(&quad);
             }
 }

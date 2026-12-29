@@ -23,7 +23,7 @@ typedef struct {
 extern u8 gMsgBoxKind;    /* kind of the open box */
 extern u8 *gMsgCursor;   /* the byte being read */
 extern u8 D_00236E8C;
-extern u8 D_00236E8E;
+extern u8 gMsgFastForward;
 extern u16 gMsgCharDelay;   /* text speed, frames a step */
 extern u16 D_00237292;
 extern u8 D_002397C8[];
@@ -32,7 +32,7 @@ extern u8 D_002397C8[];
 s32 MsgReadChar(u16 *c, u16 *next);
 void MsgBoxTextClear();
 void MsgPageCode(u8 code, u16 next);
-u8 *func_0019F308(TextDraw *draw);
+u8 *TextDrawBoxLine(TextDraw *draw);
 u8 *TextDrawPage(TextDraw *draw, s32 small);
 
 /*
@@ -73,7 +73,7 @@ void MsgLayout(void) {
             D_00237292 |= 1;
             draw.surface = D_002397C8;
             draw.layer = layer;
-            if (D_00236E8E || (gWin.flags & 0x3000)) {
+            if (gMsgFastForward || (gWin.flags & 0x3000)) {
                 gMsgCursor -= length;
                 draw.text = gMsgCursor;
                 gMsgCursor = TextDrawPage(&draw, 0);
@@ -92,10 +92,10 @@ void MsgLayout(void) {
             } else {
                 gMsgCursor -= length;
                 draw.text = gMsgCursor;
-                gMsgCursor = func_0019F308(&draw);
+                gMsgCursor = TextDrawBoxLine(&draw);
             }
             gMsgTextColor = color;
-            if (!D_00236E8E && !(gWin.flags & 0x3060)) {
+            if (!gMsgFastForward && !(gWin.flags & 0x3060)) {
                 if (!(gWin.flags & WIN_TIMER)) {
                     gWin.flags |= WIN_TIMER;
                     gWin.timer = gMsgCharDelay;

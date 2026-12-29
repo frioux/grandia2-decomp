@@ -37,8 +37,8 @@ void func_019D6088(s32 a0) {
         v14 = v18 = v1C = 0.0f;
         njSetConstantMaterial(((u8 *)&v10));
         njCnkSetGaMultiAmbient(1.0f, 1.0f, 1.0f);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         M(s32, M(s32, v4, 0x8), 0x18) = M(s32, M(s32, v4, 0xc), 0x18) = M(s32, v8, 0xc);
         M(f32, M(s32, v4, 0x8), 0x20) = M(f32, M(s32, v4, 0xc), 0x20) = M(f32, M(s32, v4, 0x8), 0x28) = M(f32, M(s32, v4, 0xc), 0x28) = M(f32, v8, 0x10);
         njSetTexture(*(s32 *)v4);
@@ -59,8 +59,8 @@ void func_019D6088(s32 a0) {
         v44 = v48 = v4C = 0.0f;
         njSetConstantMaterial(((u8 *)&v40));
         njCnkSetGaMultiAmbient(1.0f, 1.0f, 1.0f);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         v30 = 0;
         while (v30 < 6) {
             M(f32, M(s32, v4, 0x10), 0x8) = M(f32, M(s32, v4, 0x14), 0x8) = M(f32, v8, 0x4);

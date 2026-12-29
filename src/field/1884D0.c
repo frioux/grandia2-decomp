@@ -58,7 +58,7 @@ extern s32 D_00246630; /* member shown */
 extern Member *gMembers;
 
 /* prints one party member's saved data */
-void func_001884D0(void) {
+void DebugMemberStatsDraw(void) {
     Member *member = gMembers;
     s32 line = 0x14;
     s32 i;

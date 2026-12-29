@@ -14,10 +14,10 @@ typedef struct {
     u8 pad54[8];
 } Slot5C;
 
-extern Slot5C *D_002395B4;
+extern Slot5C *gMcWork;
 
-void func_002045D0(s32 index) {
-    Slot5C *slot = &D_002395B4[index];
+void McWorkReset(s32 index) {
+    Slot5C *slot = &gMcWork[index];
 
 //P
     slot->unk8 = 0;

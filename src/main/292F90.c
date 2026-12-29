@@ -1,8 +1,8 @@
 #include "common.h"
 
-void func_00292F90(void *arg0) {
+void dbgWidgetDelete(void *arg0) {
     if (*(s32 *)((u8 *)(arg0) + 0) == 6) {
-        func_00292F90(*(void **)((u8 *)(arg0) + 0x1C));
+        dbgWidgetDelete(*(void **)((u8 *)(arg0) + 0x1C));
     }
     *(s32 *)((u8 *)(arg0) + 4) = 0;
 }
@@ -26,9 +26,9 @@ typedef struct {
     s32 unk34[2];
     s32 top;
 } View;
-extern void func_00290318(s32, s32, s32, s32, s32);
+extern void dbgWindowPrint(s32, s32, s32, s32, s32);
 
-void func_00292FD0(View *view) {
+void dbgListBoxScroll(View *view) {
     List *list = view->list;
     s32 shown = list->shown;
     s32 rows = view->rows;
@@ -39,7 +39,7 @@ void func_00292FD0(View *view) {
         s32 *lines = list->lines;
 
         for (i = 0; i < rows && i + shown < list->count; i++) {
-            func_00290318(list->window, list->x, list->y + i, lines[top + i], 7);
+            dbgWindowPrint(list->window, list->x, list->y + i, lines[top + i], 7);
         }
         list->shown = top;
     }
@@ -60,16 +60,16 @@ typedef struct Widget {
     s32 top;
 } Widget;
 
-extern void func_00292FD0();
-extern Widget *func_00292EA8(s32, s32, s32, s32, s32, s32, s32, s32, void (*)());
-extern Widget *func_00292BC8(s32, s32, s32, s32, s32, s32, s32, s32);
+extern void dbgListBoxScroll();
+extern Widget *dbgSliderCreate(s32, s32, s32, s32, s32, s32, s32, s32, void (*)());
+extern Widget *dbgWidgetCreate(s32, s32, s32, s32, s32, s32, s32, s32);
 
-Widget *func_00293090(s32 x, s32 y, s32 width, s32 height, u32 min, s32 value, u32 max, s32 attr) {
+Widget *dbgListBoxCreate(s32 x, s32 y, s32 width, s32 height, u32 min, s32 value, u32 max, s32 attr) {
     Widget *bar;
     Widget *list;
 
-    bar = func_00292EA8(x, y + height, width, min, 1, 0, max - min, 0, func_00292FD0);
-    list = func_00292BC8(x, y, width, height, min, 0, 0, attr);
+    bar = dbgSliderCreate(x, y + height, width, min, 1, 0, max - min, 0, dbgListBoxScroll);
+    list = dbgWidgetCreate(x, y, width, height, min, 0, 0, attr);
     list->type = 6;
     list->value = value;
     list->selected = -1;
@@ -98,10 +98,10 @@ typedef struct Text {
 } Text;
 
 extern u32 strlen(const char *);
-extern void func_00291678(Text *);
+extern void dbgWidgetDraw(Text *);
 
 /* Handle a key typed into a line of text. */
-u8 func_002931A8(Text *w, u8 c) {
+u8 dbgTextBoxKey(Text *w, u8 c) {
     s32 i;
 
     if ((u8)(c - 'a') < 26) {
@@ -151,6 +151,6 @@ u8 func_002931A8(Text *w, u8 c) {
     } else {
         c = 0;
     }
-    func_00291678(w);
+    dbgWidgetDraw(w);
     return c;
 }

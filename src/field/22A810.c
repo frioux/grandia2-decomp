@@ -18,9 +18,9 @@ typedef struct  {
     f32 y;
 } S23B2D8;
 extern S23B2D8 D_0023B2D8[];
-extern S22A810Vert *D_0023A3D4;
+extern S22A810Vert *gFieldWorkBuffer;
 
-void func_0022A810(S22A810 *obj) {
+void WipeDrawSlideFast(S22A810 *obj) {
     S22A810Vert *p;
     f32 amount = obj->amount;
     f32 width = amount * 40.0f;
@@ -32,7 +32,7 @@ void func_0022A810(S22A810 *obj) {
     f32 right;
     f32 bottom;
 
-    p = D_0023A3D4;
+    p = gFieldWorkBuffer;
     if (640.0f <= width) {
         width = 640.0f;
         obj->state = 2;

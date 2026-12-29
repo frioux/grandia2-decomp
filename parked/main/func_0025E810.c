@@ -32,15 +32,15 @@ typedef struct  {
     u8 pad30[4];
 } State;
 extern Raw D_0040D380[];
-extern State D_0040D5E8[];
-extern void func_0025E478(Raw *, s32);
+extern State pdPeripherals[];
+extern void pdUpdatePad(Raw *, s32);
 
-void func_0025E810(void) {
+void pdExecServer(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {
         u32 held;
-        func_0025E478(&D_0040D380[i], i);
+        pdUpdatePad(&D_0040D380[i], i);
         do {
         }
         while (0);
@@ -106,22 +106,22 @@ void func_0025E810(void) {
         if (D_0040D380[i].buttons & 0x400) {
             held |= 0x2000;
         }
-        D_0040D5E8[i].previous = D_0040D5E8[i].held;
-        D_0040D5E8[i].held = held;
-        D_0040D5E8[i].up = ~held;
-        D_0040D5E8[i].pressed = held & (held ^ D_0040D5E8[i].previous);
-        D_0040D5E8[i].lowRumble = (D_0040D380[i].big * 3) + 15;
-        D_0040D5E8[i].released = D_0040D5E8[i].previous & (held ^ D_0040D5E8[i].previous);
-        if (D_0040D5E8[i].lowRumble >= 0x100) {
-            D_0040D5E8[i].lowRumble = 0xFF;
+        pdPeripherals[i].previous = pdPeripherals[i].held;
+        pdPeripherals[i].held = held;
+        pdPeripherals[i].up = ~held;
+        pdPeripherals[i].pressed = held & (held ^ pdPeripherals[i].previous);
+        pdPeripherals[i].lowRumble = (D_0040D380[i].big * 3) + 15;
+        pdPeripherals[i].released = pdPeripherals[i].previous & (held ^ pdPeripherals[i].previous);
+        if (pdPeripherals[i].lowRumble >= 0x100) {
+            pdPeripherals[i].lowRumble = 0xFF;
         }
-        D_0040D5E8[i].highRumble = (D_0040D380[i].small * 3) + 15;
-        if (D_0040D5E8[i].highRumble >= 0x100) {
-            D_0040D5E8[i].highRumble = 0xFF;
+        pdPeripherals[i].highRumble = (D_0040D380[i].small * 3) + 15;
+        if (pdPeripherals[i].highRumble >= 0x100) {
+            pdPeripherals[i].highRumble = 0xFF;
         }
-        D_0040D5E8[i].f1C = D_0040D380[i].lx;
-        D_0040D5E8[i].f1E = D_0040D380[i].ly;
-        D_0040D5E8[i].f20 = D_0040D380[i].rx;
-        D_0040D5E8[i].f22 = D_0040D380[i].ry;
+        pdPeripherals[i].f1C = D_0040D380[i].lx;
+        pdPeripherals[i].f1E = D_0040D380[i].ly;
+        pdPeripherals[i].f20 = D_0040D380[i].rx;
+        pdPeripherals[i].f22 = D_0040D380[i].ry;
     }
 }

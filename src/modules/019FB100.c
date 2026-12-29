@@ -66,8 +66,8 @@ void func_019FB100(s32 a0) {
     }
     v8 = ((M(s32, a0, 0x118)) + 128);
     njCnkSetGaMultiAmbient(1.0f, 1.0f, 1.0f);
-    func_0025DD90(0);
-    func_0025DE00();
+    njCnkSetGaMultiLightNum(0);
+    njCnkSetGaMultiLightMatrices();
     njControl3D(0x920);
     njSetConstantAttr(0xffffffff, 0x800);
     vC = 0;

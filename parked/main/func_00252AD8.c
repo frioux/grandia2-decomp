@@ -40,13 +40,13 @@ typedef struct  {
     s32 cmd;
     s32 result;
 } State;
-extern Card D_002E6530[];
+extern Card mcPortStatus[];
 extern s32 D_002E658C;
 extern s32 sceMcGetInfo(s32, s32, s32 *, s32 *, s32 *);
 extern s32 sceMcSync(s32, s32 *, s32 *);
-extern s32 func_002528F0(s32);
-extern void func_00252888(void);
-extern void func_00254C20();
+extern s32 mcPortOfDrive(s32);
+extern void mcSyncWait(void);
+extern void mcNotifyComplete();
 extern void *memset(void *, s32, u32);
 
 inline static void Fill(Info *info, s32 free) {
@@ -72,7 +72,7 @@ inline static void Fill(Info *info, s32 free) {
     info->unk37 = 0;
 }
 
-s32 func_00252AD8(s32 slot, Info *info) {
+s32 mcGetDiskInfo(s32 slot, Info *info) {
     State st;
     Card *card;
     s32 port;
@@ -81,16 +81,16 @@ s32 func_00252AD8(s32 slot, Info *info) {
     s32 ret;
     if (D_002E658C == 0) {
         D_002E658C = 1;
-        port = func_002528F0(slot);
+        port = mcPortOfDrive(slot);
         changed = 0;
         memset(info, 0, 0x38);
         st.cmd = 1;
-        st.type = D_002E6530[port].state.type;
-        st.free = D_002E6530[port].state.free;
-        st.format = D_002E6530[port].state.format;
-        if ((st.type != 2) || (D_002E6530[port].unk8 != 0)) {
-            D_002E6530[port].unk8 = 0;
-            func_00252888();
+        st.type = mcPortStatus[port].state.type;
+        st.free = mcPortStatus[port].state.free;
+        st.format = mcPortStatus[port].state.format;
+        if ((st.type != 2) || (mcPortStatus[port].unk8 != 0)) {
+            mcPortStatus[port].unk8 = 0;
+            mcSyncWait();
             while (1) {
                 r = sceMcGetInfo(port, 0, &st.type, &st.free, &st.format);
                 if (r == (-1)) {
@@ -111,34 +111,34 @@ s32 func_00252AD8(s32 slot, Info *info) {
                     case -1:
                         changed = 1;
                     case 0:
-                        if (D_002E6530[port].state.type == 0) {
+                        if (mcPortStatus[port].state.type == 0) {
                         if (st.type == 2) {
                             changed = 1;
                         }
                     }
                         break;
                     default:
-                        if (D_002E6530[port].last == 2) {
+                        if (mcPortStatus[port].last == 2) {
                         if (st.type == 0) {
-                            func_00254C20(slot, 2, 0, 0);
+                            mcNotifyComplete(slot, 2, 0, 0);
                         }
                     }
                         break;
                 }
-                D_002E6530[port].last = st.type;
-                D_002E6530[port].state.format = st.format;
-                D_002E6530[port].state.free = st.free;
-                D_002E6530[port].state.type = st.type;
+                mcPortStatus[port].last = st.type;
+                mcPortStatus[port].state.format = st.format;
+                mcPortStatus[port].state.free = st.free;
+                mcPortStatus[port].state.type = st.type;
                 if (st.type == 2) {
-                    func_00254C20(slot, 0x12, 0x41, 0, port);
+                    mcNotifyComplete(slot, 0x12, 0x41, 0, port);
                 }
                 if (changed) {
                     if (st.format != 0) {
-                        func_00254C20(slot, 0x12, 0x41, 0);
-                        func_00254C20(slot, 1, 0, 0);
+                        mcNotifyComplete(slot, 0x12, 0x41, 0);
+                        mcNotifyComplete(slot, 1, 0, 0);
                     } else {
-                        func_00254C20(slot, 0x12, 0x41, 0);
-                        func_00254C20(slot, 1, -0xFD, 0);
+                        mcNotifyComplete(slot, 0x12, 0x41, 0);
+                        mcNotifyComplete(slot, 1, -0xFD, 0);
                     }
                 }
             }
@@ -162,12 +162,12 @@ s32 func_00252AD8(s32 slot, Info *info) {
         D_002E658C = 0;
         return ret;
     }
-    port = func_002528F0(slot);
+    port = mcPortOfDrive(slot);
     memset(info, 0, 0x38);
     {
-        s32 free = D_002E6530[port].state.free;
-        s32 format = D_002E6530[port].state.format;
-        s32 type = D_002E6530[port].state.type;
+        s32 free = mcPortStatus[port].state.free;
+        s32 format = mcPortStatus[port].state.format;
+        s32 type = mcPortStatus[port].state.type;
         if (type == 2) {
             Fill(info, free);
             return (format != 0) ? (0) : (-0xFD);

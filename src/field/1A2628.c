@@ -18,7 +18,7 @@ extern Entry D_00239960[];
 extern Entry D_00239978[];
 
 void TextFill(s32 texture, s32 value, s32 size);
-void func_001A2048(Menu *menu);
+void MenuLoadTexture(Menu *menu);
 
 static inline s32 button_offset1(s32 i) {
     return (i + 4) * 0x2C;
@@ -46,6 +46,6 @@ void MenuSetupStatusLabels(void) {
     }
     D_002397C8.entries = D_00239930;
     D_002397C8.count = 0xA;
-    func_001A2048(&D_002397C8);
+    MenuLoadTexture(&D_002397C8);
     NO_TAIL_CALL();
 }

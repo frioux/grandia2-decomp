@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001CFAF8(f32 *v, f32 s) {
+void VecScaleArea(f32 *v, f32 s) {
     *v++ *= s;
     *v++ *= s;
     *v *= s;

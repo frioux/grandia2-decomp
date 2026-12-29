@@ -41,8 +41,8 @@ void func_01780B80(s32 a0) {
         njScale(0, (M(f32, vC, 0x8) * M(f32, v4, 0x28)), (M(f32, vC, 0x8) * M(f32, v4, 0x28)), (M(f32, vC, 0x8) * M(f32, v4, 0x28)));
         v10 = M(f32, vC, 0x4);
         njCnkSetGaMultiAmbient(v10, v10, v10);
-        func_0025DD90(0);
-        func_0025DE00();
+        njCnkSetGaMultiLightNum(0);
+        njCnkSetGaMultiLightMatrices();
         njCnkGaMultiDrawObject(M(s32, v4, 0x4));
         njPopMatrixEx();
     }

@@ -54,10 +54,10 @@ extern NJS_TEXANIM D_00240E40;
 extern NJS_TEXANIM D_00241D60[];
 extern NJS_TEXANIM D_00242178[];
 extern NJS_TEXANIM D_002414A8[];
-extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXLIST gMenuTextTexList;
-extern void func_001BE838(NJS_SPRITE *sprite, Number *number);
+extern void MenuDrawNumberEx(NJS_SPRITE *sprite, Number *number);
 
 void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
     NJS_SPRITE sprite;
@@ -113,7 +113,7 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
             do {
             }
             while (0);
-            sprite.tlist = &D_002397C0;
+            sprite.tlist = &gMsgTexList;
             sprite.tanim = &bar;
             for (i = 0; i < 4; i++) {
                 DrawSprite2D(&sprite, 0, -16.0f, 0x22);
@@ -160,6 +160,6 @@ void func_001BA9B8(SkillPlace *place, s32 id, s32 level) {
             if (skill->color == 2) {
             number.color = skill->color;
         }
-        func_001BE838(&sprite, &number);
+        MenuDrawNumberEx(&sprite, &number);
     }
 }

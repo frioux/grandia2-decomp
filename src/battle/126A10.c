@@ -134,7 +134,7 @@ void func_00126A10(void) {
             func_0010E170(view);
             APPLY(&D_00165738);
             if (btlMoviePlayer != 0 && D_00165C88.unk28 < 0.0f) {
-                (*(void (**)(s32, f32, f32)) func_00256B00Slot)(btlMoviePlayer, D_00165C88.unk24, D_00165C88.unk28 + D_00165C88.offset);
+                (*(void (**)(s32, f32, f32)) movSetPositionSlot)(btlMoviePlayer, D_00165C88.unk24, D_00165C88.unk28 + D_00165C88.offset);
             }
         }
     } else {

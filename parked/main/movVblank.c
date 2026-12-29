@@ -2,8 +2,8 @@
  * the disc has the constant. */
 #include "common.h"
 
-extern volatile s32 D_00401804, D_00401808, D_00401810, D_00401818, D_0040180C, D_00401894;
-extern s32 D_00401830;
+extern volatile s32 movDispActive, movVblankCount, movOddField, movFrameStarve, movFrameSent, movFrameCount;
+extern s32 movPaused;
 extern char movVoBuf[];
 extern s32 *voBufGetTag(const char *, s32 *);
 
@@ -12,32 +12,32 @@ s32 movVblank(s32 flag) {
     s32 frame;
     s32 *slot;
 
-    D_00401810 = flag & 1;
-    if (D_00401804 == 0) {
+    movOddField = flag & 1;
+    if (movDispActive == 0) {
         return 0;
     }
-    D_00401808++;
+    movVblankCount++;
     slot = voBufGetTag(movVoBuf, &frame);
     if (slot == 0) {
-        D_00401818++;
+        movFrameStarve++;
         return 0;
     }
-    if (D_00401830 != 0) {
+    if (movPaused != 0) {
         return frame;
     }
-    if (D_00401810 == 0 && *slot == 2) {
+    if (movOddField == 0 && *slot == 2) {
         s32 ret = frame;
         *slot = 1;
         return ret;
     }
-    if (D_00401810 != 0 && *slot == 1) {
-        if (D_00401830 == 0) {
-            D_00401894++;
+    if (movOddField != 0 && *slot == 1) {
+        if (movPaused == 0) {
+            movFrameCount++;
         }
         *slot = 0;
-        D_0040180C = 1;
+        movFrameSent = 1;
         return frame;
     }
-    D_00401818 = 0;
+    movFrameStarve = 0;
     return 0;
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_00262DF8(s16 *p) {
+s32 thCnkVlistHasVertexNF(s16 *p) {
     s32 type = *p++;
     u16 size;
 

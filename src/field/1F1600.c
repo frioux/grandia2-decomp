@@ -237,14 +237,14 @@ typedef struct MotChr {
 } MotChr;
 
 void OccEnd(OccEntry *);
-MotModel *func_0020DD80(s16);
+MotModel *FldObjGet(s16);
 MotChr *ChrTenantGet(s16);
-MotChr *func_0020D248(s16);
-MotChr *func_001CEE38(s16);
-void func_001E7620(MotModel *, s32);
-void func_001E7800(MotModel *, s32, s32);
+MotChr *PartyGetMemberById(s16);
+MotChr *PartyMemberGet(s16);
+void ChrObjSetMotionNumberOccOp(MotModel *, s32);
+void ChrObjSetFlagsOccOp(MotModel *, s32, s32);
 f32 ChrMotGetLastFrame(MotModel *);
-void func_001E7630(MotModel *, f32);
+void ChrObjSetMotionFrameOccOp(MotModel *, f32);
 
 void OccMotionTimedForwardStart(OccEntry *obj) {
     OccMotionTimed *a = (OccMotionTimed *)((u8 *)(obj) + 0x20);
@@ -253,7 +253,7 @@ void OccMotionTimedForwardStart(OccEntry *obj) {
 
     switch (a->target) {
     case 0:
-        m = func_0020DD80(a->id);
+        m = FldObjGet(a->id);
         if (m == 0) {
             OccEnd(obj);
             return;
@@ -271,9 +271,9 @@ void OccMotionTimedForwardStart(OccEntry *obj) {
     case 2:
     case 3:
         if (a->target == 2) {
-            o = func_0020D248(a->id);
+            o = PartyGetMemberById(a->id);
         } else {
-            o = func_001CEE38(a->id);
+            o = PartyMemberGet(a->id);
         }
         if (o == 0) {
             OccEnd(obj);
@@ -293,13 +293,13 @@ void OccMotionTimedForwardStart(OccEntry *obj) {
         } else {
             n = a->mot;
         }
-        func_001E7620(m, n);
+        ChrObjSetMotionNumberOccOp(m, n);
     }
-    func_001E7800(m, 0xC00, 1);
-    func_001E7800(m, 0x1000, 0);
+    ChrObjSetFlagsOccOp(m, 0xC00, 1);
+    ChrObjSetFlagsOccOp(m, 0x1000, 0);
     a->length = ChrMotGetLastFrame(m);
     a->frame.i = 0;
-    func_001E7630(m, a->frame.f);
+    ChrObjSetMotionFrameOccOp(m, a->frame.f);
     a->model = (s32)m;
     a->turnStep = a->turn / a->length;
     if (obj->flags & 0x200) {

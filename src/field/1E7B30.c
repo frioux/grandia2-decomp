@@ -37,11 +37,11 @@ typedef struct ExitChr {
 extern s32 D_00239424;
 
 void OccEnd(OccEntry *);
-ExitChr *func_001CEE38(s32);
-s32 func_001F33D8(s16, s16, s32);
+ExitChr *PartyMemberGet(s32);
+s32 EvtFlagSetByType(s16, s16, s32);
 void FldMoveCmdGlobalAdd23(void);
-s32 func_002075C0(s32, s32, s32);
-void func_0020D248(s32);
+s32 ScriptFlagTestBit(s32, s32, s32);
+void PartyGetMemberById(s32);
 void FldMoveCmdGlobalAdd11(s32, s32);
 void FldMoveCmdGlobalAdd12(s32, f32);
 s32 SndAlloc(s32);
@@ -60,20 +60,20 @@ void func_001E7B30(OccEntry *o) {
         OccEnd(o);
         return;
     }
-    e = func_001CEE38(0);
-    func_001F33D8(1, 0xC5, 1);
+    e = PartyMemberGet(0);
+    EvtFlagSetByType(1, 0xC5, 1);
     FldMoveCmdGlobalAdd23();
     s->snd1 = 0;
     s->snd2 = 0;
     if (o->flags & 0x400) {
-        if (func_002075C0(0x19, 2, 1) != 0) {
-            func_001F33D8(1, 0xCD, 0);
+        if (ScriptFlagTestBit(0x19, 2, 1) != 0) {
+            EvtFlagSetByType(1, 0xCD, 0);
             s->snd1 = 1;
         }
-        if (func_002075C0(0x19, 1, 1) != 0) {
-            func_001F33D8(1, 0xCE, 0);
+        if (ScriptFlagTestBit(0x19, 1, 1) != 0) {
+            EvtFlagSetByType(1, 0xCE, 0);
             s->snd2 = 1;
-            func_0020D248(9);
+            PartyGetMemberById(9);
         }
     } else {
         s->snd1 = 0;

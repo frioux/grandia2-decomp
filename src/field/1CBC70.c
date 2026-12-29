@@ -15,25 +15,25 @@ typedef struct {
     Node1CBC70 *list;
 } Obj1CBC70;
 
-extern s32 func_001CBB58(void);
-extern Obj1CBC70 *func_001CEE38(s32 index);
-extern void func_001F69B0(Node1CBC70 *node);
+extern s32 PartyGetCount(void);
+extern Obj1CBC70 *PartyMemberGet(s32 index);
+extern void FldMoveCmdFree(Node1CBC70 *node);
 
 static inline void Release(Node1CBC70 *node) {
     while (node != 0) {
         Node1CBC70 *next = node->next;
 
-        func_001F69B0(node);
+        FldMoveCmdFree(node);
         node = next;
     }
 }
 
-void func_001CBC70(void) {
-    s32 n = func_001CBB58();
+void PartyStopMoves(void) {
+    s32 n = PartyGetCount();
     s32 i;
 
     for (i = 0; i < n; i++) {
-        Obj1CBC70 *o = func_001CEE38(i);
+        Obj1CBC70 *o = PartyMemberGet(i);
         Node1CBC70 *node;
 
         if (o == 0) {

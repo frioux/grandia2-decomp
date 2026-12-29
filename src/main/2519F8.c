@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern s32 D_002E4FD0;
+extern s32 sysTextImage;
 extern void memFree(s32);
 
-void func_002519F8(void) {
-    memFree(D_002E4FD0);
+void sysWarningTextFree(void) {
+    memFree(sysTextImage);
 }
 
 typedef struct {
@@ -33,31 +33,31 @@ typedef struct {
     f32 unk58;
     u32 unk5C;
 } S;
-extern S D_002E5030;
+extern S sysTextQuad;
 
-void func_00251A08(void) {
-    D_002E5030.unk00 = 0.0f;
-    D_002E5030.unk04 = 0;
-    D_002E5030.unk08 = 0.5f;
-    D_002E5030.unk0C = 0;
-    D_002E5030.unk10 = 0;
-    D_002E5030.unk14 = 0xFFFFFFFF;
-    D_002E5030.unk18 = D_002E5030.unk00;
-    D_002E5030.unk1C = 512.0f;
-    D_002E5030.unk20 = 0.5f;
-    D_002E5030.unk24 = D_002E5030.unk00;
-    D_002E5030.unk28 = 1.0f;
-    D_002E5030.unk2C = 0xFFFFFFFF;
-    D_002E5030.unk30 = 1024.0f;
-    D_002E5030.unk34 = D_002E5030.unk00;
-    D_002E5030.unk38 = 0.5f;
-    D_002E5030.unk3C = 1.0f;
-    D_002E5030.unk40 = D_002E5030.unk00;
-    D_002E5030.unk44 = 0xFFFFFFFF;
-    D_002E5030.unk48 = 1024.0f;
-    D_002E5030.unk4C = 512.0f;
-    D_002E5030.unk50 = 0.5f;
-    D_002E5030.unk54 = 1.0f;
-    D_002E5030.unk58 = 1.0f;
-    D_002E5030.unk5C = 0xFFFFFFFF;
+void sysWarningQuadInit(void) {
+    sysTextQuad.unk00 = 0.0f;
+    sysTextQuad.unk04 = 0;
+    sysTextQuad.unk08 = 0.5f;
+    sysTextQuad.unk0C = 0;
+    sysTextQuad.unk10 = 0;
+    sysTextQuad.unk14 = 0xFFFFFFFF;
+    sysTextQuad.unk18 = sysTextQuad.unk00;
+    sysTextQuad.unk1C = 512.0f;
+    sysTextQuad.unk20 = 0.5f;
+    sysTextQuad.unk24 = sysTextQuad.unk00;
+    sysTextQuad.unk28 = 1.0f;
+    sysTextQuad.unk2C = 0xFFFFFFFF;
+    sysTextQuad.unk30 = 1024.0f;
+    sysTextQuad.unk34 = sysTextQuad.unk00;
+    sysTextQuad.unk38 = 0.5f;
+    sysTextQuad.unk3C = 1.0f;
+    sysTextQuad.unk40 = sysTextQuad.unk00;
+    sysTextQuad.unk44 = 0xFFFFFFFF;
+    sysTextQuad.unk48 = 1024.0f;
+    sysTextQuad.unk4C = 512.0f;
+    sysTextQuad.unk50 = 0.5f;
+    sysTextQuad.unk54 = 1.0f;
+    sysTextQuad.unk58 = 1.0f;
+    sysTextQuad.unk5C = 0xFFFFFFFF;
 }

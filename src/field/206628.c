@@ -11,14 +11,14 @@ typedef struct {
     u8 b7;
 } Color;
 
-extern s32 D_002395C4;
-extern s32 func_00204360();
+extern s32 gMcOperation;
+extern s32 McGetWork();
 
 s32 func_00206628(s32 arg0, s32 x, s32 y) {
     Color to;
     Color from;
 
-    func_0025F480(&from);
+    syRtcGetDate(&from);
     to.w = from.w;
     to.b2 = from.b2;
     to.b3 = from.b3;
@@ -30,11 +30,11 @@ s32 func_00206628(s32 arg0, s32 x, s32 y) {
                                                                0x800000FF) != 0) {
         return -1;
     }
-    return D_002395C4 = 2;
+    return gMcOperation = 2;
 }
 
 s32 func_002066E8(void) {
-    volatile unsigned int new_var;
+    volatile unsigned int new_var; /* matching quirk */
     ;
-    return (long long) (func_00204360() + 0x14);
+    return (long long) (McGetWork() + 0x14);
 }

@@ -6,8 +6,8 @@ typedef struct {
     u8 pad8[0x74];
 } Unk401E20;
 
-extern Unk401E20 sndBgmChannels[];
+extern Unk401E20 gAfsPartitions[];
 
-s32 func_00251FF0(s32 index) {
-    return sndBgmChannels[index].unk4;
+s32 afsGetPartitionState(s32 index) {
+    return gAfsPartitions[index].unk4;
 }

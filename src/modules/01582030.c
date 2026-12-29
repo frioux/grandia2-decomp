@@ -17,5 +17,5 @@ void func_01582030(s32 a0, s32 a1, s32 a2) {
     njColorBlendingMode(1, 10);
     njSetTexture((a1 + 248));
     njSetTextureNum(0);
-    func_00258DE8((a1 + 0x384), 4, 1);
+    njDrawTexture3DH((a1 + 0x384), 4, 1);
 }

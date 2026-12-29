@@ -21,7 +21,7 @@ typedef struct Chr {
 } Chr;
 
 /* Turns a character towards an angle, a step of speed degrees a frame. */
-s32 func_001D97D0(s32 who, Chr *c, s32 target, s32 speed) {
+s32 ChrTenantOpTurnTo(s32 who, Chr *c, s32 target, s32 speed) {
     s32 d;
     s32 dir;
     s32 room[8]; /* the frame has room for them */

@@ -88,12 +88,12 @@ s32 func_00108DB8(void) {
     Pad *pad1;
 
     func_00256BB8();
-    pad0 = func_0025EAD0(6);
-    pad1 = func_002510F8(0);
+    pad0 = pdGetPeripheral(6);
+    pad1 = padGetPeripheral(0);
     if (**(s32 **)0x104014 > 0) {
         if (pad0->pressed & 8) {
             if (D_0010C4E4 != NULL) {
-                (*(void (**)(Player *, s32))func_00256A90Slot)(D_0010C4E4, 0);
+                (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0);
             }
             D_0010CB90 = D_0010B280[D_0010CB88].skipResult;
             stop = 1;
@@ -103,7 +103,7 @@ s32 func_00108DB8(void) {
         }
         if (pad0->pressed & 0x200) {
             if (D_0010C4E4 != NULL) {
-                (*(void (**)(Player *, s32))func_00256A90Slot)(D_0010C4E4, 0);
+                (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0);
             }
             D_0010CB90 = 0;
             stop = 1;
@@ -131,7 +131,7 @@ s32 func_00108DB8(void) {
     }
     if (stop == 0 && (pad1->pressed & 8) && D_0010CB8C == 0) {
         if (D_0010C4E4 != NULL) {
-            (*(void (**)(Player *, s32))func_00256A90Slot)(D_0010C4E4, 0);
+            (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0);
         }
         D_0010CB90 = D_0010B280[D_0010CB88].skipResult;
         stop = 1;
@@ -139,7 +139,7 @@ s32 func_00108DB8(void) {
     if (D_0010C4E4 != NULL) {
         status = D_0010C4E4->vtbl->getStatus(D_0010C4E4);
         if ((u32)(status - 3) < 2) {
-            (*(void (**)(Player *, s32))func_00256A90Slot)(D_0010C4E4, 0);
+            (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0);
             stop = 1;
             D_0010CB90 = D_0010B280[D_0010CB88].endResult;
         }
@@ -170,12 +170,12 @@ s32 func_00108DB8(void) {
         (*(void (**)(s32, char *))njPrintCSlot)(0x20007, D_0010CA88);
         (*(void (**)(char *, char *, s32))sprintfSlot)(D_0010CA88, STR_0010C938, D_0010CBA0);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20008, D_0010CA88);
-        value = func_00256D48(0);
+        value = njCalcTexture(0);
         (*(void (**)(char *, char *, s32))sprintfSlot)(D_0010CA88, STR_0010C950, value);
         (*(void (**)(s32, char *))njPrintCSlot)(0x20009, D_0010CA88);
     }
     func_00109478();
     func_001097D8();
-    func_00256810();
+    movUpdate();
     return stop ? -1 : 0;
 }

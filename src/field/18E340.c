@@ -3,7 +3,7 @@
 
 extern void CamScriptFormatArg(char *, s32, s32);
 
-void func_0018E340(s32 buffer, s32 value, s32 kind) {
+void DebugCamScriptAppendArg(s32 buffer, s32 value, s32 kind) {
     char text[16];
 
     CamScriptFormatArg(text, value, kind);

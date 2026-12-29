@@ -17,12 +17,12 @@ void njGetCameraMotion(void) {
     scePrintf(D_003FC4D8);
 }
 
-extern s32 func_00268EE8(s32, f32 *, s32);
+extern s32 thMotionGetValue(s32, f32 *, s32);
 
-void func_00259138(f32 *out, s32 b) {
+void njGetCnkMotionQuaternion(f32 *out, s32 b) {
     f32 t[4];
 
-    if (func_00268EE8(0x2000, t, b) != 0) {
+    if (thMotionGetValue(0x2000, t, b) != 0) {
         out[0] = t[0];
         out[1] = t[1];
         out[2] = t[2];

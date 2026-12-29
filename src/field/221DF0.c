@@ -7,24 +7,24 @@ typedef struct  {
     f32 unk8;
     s32 unkC;
 } S23B270;
-extern s32 D_0023B17C;
+extern s32 gFogColor;
 extern f32 D_0023B160;
 extern f32 D_0023B168;
 extern u8 D_249518[];
 extern S23B270 D_0023B270;
 extern S23B270 D_0023B260;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 
-void func_00221DF0(void) {
-    njSetFogColor(D_0023B17C);
+void FogInit(void) {
+    njSetFogColor(gFogColor);
     (*((void (**)(u8 *, f32, f32)) func_002590D8Slot))(D_249518, D_0023B160, D_0023B168);
-    (*((void (**)(u8 *)) func_0025CCC8Slot))(D_249518);
+    (*((void (**)(u8 *)) njSetFogTableSlot))(D_249518);
     njFogEnable();
     D_0023B270.on = 1;
     D_0023B270.unk8 = 1.25f;
     D_0023B270.unkC = 0;
     {
-        if (D_002397FD) {
+        if (gDebugEnabled) {
             D_0023B270.unk4 = 1.0f;
         } else {
             D_0023B270.unk4 = 1.0f;
@@ -34,6 +34,6 @@ void func_00221DF0(void) {
     D_0023B260.unk8 = 0.8f;
     D_0023B260.unkC = 0;
     D_0023B260.unk4 = 0.0f;
-    if (D_002397FD) {
+    if (gDebugEnabled) {
     }
 }

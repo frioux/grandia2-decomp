@@ -111,20 +111,20 @@ void func_00219D98(s32 mode) {
         f32 *dir;
         dir = (f32 *) D_0024945C;
         camera = (f32 *) (((u8 *) D_00249458) + 0x40);
-        (*((void (**)(f32, f32, f32)) func_00257978Slot))(scale * dir[30], scale * dir[31], scale * dir[32]);
-        (*((void (**)(f32, f32, f32)) func_00257B68Slot))(camera[1], camera[2], camera[3]);
-        (*((void (**)(s32, s32)) func_00257B48Slot))(1, 1);
+        (*((void (**)(f32, f32, f32)) njCnkSetSimpleMultiLightColorSlot))(scale * dir[30], scale * dir[31], scale * dir[32]);
+        (*((void (**)(f32, f32, f32)) njCnkSetSimpleMultiLightVectorSlot))(camera[1], camera[2], camera[3]);
+        (*((void (**)(s32, s32)) njCnkSetSimpleMultiLightSwitchSlot))(1, 1);
         item = D_0023AF5C;
         if (item != 0) {
             matrix = 2;
             do {
                 S219AF8Part *part = &((S219AF8Model *) D_0024945C)->parts[item->part];
                 f32 angle;
-                (*((void (**)(s32, f32, f32, f32)) func_00257AF0Slot))(matrix, item->x, item->y, item->z);
-                (*((void (**)(s32, f32, f32)) func_00257B20Slot))(matrix, part->ry, part->rx);
+                (*((void (**)(s32, f32, f32, f32)) njCnkSetSimpleMultiLightPointSlot))(matrix, item->x, item->y, item->z);
+                (*((void (**)(s32, f32, f32)) njCnkSetSimpleMultiLightRangeSlot))(matrix, part->ry, part->rx);
                 angle = item->angle;
-                (*((void (**)(s32, f32, f32, f32)) func_00257978Slot))(matrix, angle * item->scale[0], angle * item->scale[1], angle * item->scale[2]);
-                (*((void (**)()) func_00257B48Slot))(matrix, 1, item);
+                (*((void (**)(s32, f32, f32, f32)) njCnkSetSimpleMultiLightColorSlot))(matrix, angle * item->scale[0], angle * item->scale[1], angle * item->scale[2]);
+                (*((void (**)()) njCnkSetSimpleMultiLightSwitchSlot))(matrix, 1, item);
                 item = item->next;
                 matrix++;
                 if (matrix >= 5) {
@@ -135,7 +135,7 @@ void func_00219D98(s32 mode) {
         }
         (*((void (**)(void)) njPushMatrixExSlot))();
         njUnitMatrix(0);
-        func_002579A8();
+        njCnkSetSimpleMultiLightMatrices();
         njPopMatrixEx();
     }
 }

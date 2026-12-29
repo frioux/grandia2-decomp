@@ -13,7 +13,7 @@ typedef struct {
 
 extern Effect *ptclBtlDustGroups[32];
 extern Particle ptclBtlDustPool[128];
-extern void func_0012CC70(Particle *p);
+extern void PtclBtlDustPuffUpdate(Particle *p);
 extern void PtclBtlDustCloudUpdate(Particle *p);
 extern void PtclBtlDustRingUpdate(s32 i);
 extern void PtclBtlDustSprayUpdate(s32 i);
@@ -42,7 +42,7 @@ void PtclBtlDustUpdate(void) {
         if (!(p->time <= 0.0f) && p->kind > 0) {
             switch (p->kind) {
             case 1:
-                func_0012CC70(p);
+                PtclBtlDustPuffUpdate(p);
                 break;
             case 2:
                 PtclBtlDustCloudUpdate(p);

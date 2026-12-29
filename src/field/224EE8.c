@@ -9,7 +9,7 @@ typedef struct {
 
 extern S23B218 D_0023B218[8];
 
-void func_00224EE8(s32 arg0, u16 *arg1) {
+void FldLensFlareGetColor(s32 arg0, u16 *arg1) {
     arg0 &= 7;
     arg1[0] = D_0023B218[arg0].unk0;
     arg1[1] = D_0023B218[arg0].unk2;
@@ -24,7 +24,7 @@ typedef struct {
     s16 w;
 } S224F30;
 
-void func_00224F30(s32 arg0, S224F30 *arg1) {
+void FldLensFlareSetColor(s32 arg0, S224F30 *arg1) {
     arg0 &= 7;
     if (arg1->x > 0) {
         D_0023B218[arg0].unk0 = arg1->x;

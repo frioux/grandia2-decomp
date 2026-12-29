@@ -57,20 +57,20 @@ inline static void InitPoly(NJS_POINT2COL *poly, void *p, void *col, void *tex) 
 }
 extern NJS_TEXANIM D_00240F80;
 extern Panel D_00237978[];
-extern NJS_TEXLIST D_002397B8;
+extern NJS_TEXLIST msgFaceTexList;
 extern NJS_TEXLIST gMenuTexList;
-extern NJS_TEXANIM D_002410E0[];
+extern NJS_TEXANIM gMenuDigitAnim[];
 extern NJS_TEXANIM D_00241E68[];
-extern s32 D_0023739C;
-extern s32 D_002373A0[];
+extern s32 gMenuMemberCount;
+extern s32 gMenuMembers[];
 extern Chara *gMembers;
-extern Party *D_0023A3A8;
-extern volatile s32 D_002378C0;
+extern Party *gMenuPartyChanges;
+extern volatile s32 gMenuFrame;
 extern s32 EvtScnrFlagGet(s32 flag);
-extern u32 func_001BEC90(f32 hue);
+extern u32 ColorFromHue(f32 hue);
 extern void func_001BC248(Gradient *gradient);
-extern void func_001BE7E0(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
-extern void func_001C9288(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void MenuDrawNumber(s32 value, f32 pri, NJS_SPRITE *sprite, s32 arg2, u8 digits);
+extern void MemberRecalcStats(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_001BD798(void) {
     Chara chara;
@@ -96,11 +96,11 @@ void func_001BD798(void) {
     sprite.sx = 1.0f;
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
-    for (i = 0, index = 0; i < D_0023739C; i++, index++, panel++) {
-        member = D_002373A0[index];
+    for (i = 0, index = 0; i < gMenuMemberCount; i++, index++, panel++) {
+        member = gMenuMembers[index];
         ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&chara, &gMembers[member], 0x6C);
-        func_001C9288(&chara, 0, 0, 0, 3);
-        sprite.tlist = &D_002397B8;
+        MemberRecalcStats(&chara, 0, 0, 0, 3);
+        sprite.tlist = &msgFaceTexList;
         sprite.tanim = &anim;
         sprite.p.x = panel->x + 0.0f;
         sprite.p.y = panel->y + 4.0f;
@@ -110,39 +110,39 @@ void func_001BD798(void) {
             anim.texid = index;
         }
         DrawSprite2D(&sprite, 0, -16.0f, 0x22);
-        record = D_0023A3A8->records;
+        record = gMenuPartyChanges->records;
         record += member;
-        if ((D_0023A3A8->flags >> member) & 1) {
+        if ((gMenuPartyChanges->flags >> member) & 1) {
             record->flash = 15;
         }
         if (record->flash > 0) {
             gradient.x = sprite.p.x;
             gradient.y = sprite.p.y;
             gradient.width = (gradient.height = 64.0f);
-            gradient.color[0] = func_001BEC90((((D_002378C0 + (0 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
-            gradient.color[1] = func_001BEC90((((D_002378C0 + (1 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
-            gradient.color[2] = func_001BEC90((((D_002378C0 + (2 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
-            gradient.color[3] = func_001BEC90((((D_002378C0 + (3 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
+            gradient.color[0] = ColorFromHue((((gMenuFrame + (0 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
+            gradient.color[1] = ColorFromHue((((gMenuFrame + (1 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
+            gradient.color[2] = ColorFromHue((((gMenuFrame + (2 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
+            gradient.color[3] = ColorFromHue((((gMenuFrame + (3 * 0x20)) % 2) * 0.5f) * 65536.0f) & 0x80FFFFFF;
             func_001BC248(&gradient);
             record->flash--;
         }
         sprite.p.x = panel->x + 64.0f;
         sprite.p.y = panel->y + 0.0f;
-        sprite.tanim = D_002410E0;
+        sprite.tanim = gMenuDigitAnim;
         sprite.tlist = &gMenuTexList;
         DrawSprite2D(&sprite, 13, -16.0f, 0x22);
         sprite.p.x += 32.0f;
-        func_001BE7E0(chara.hp, -16.0f, &sprite, 1, 4);
+        MenuDrawNumber(chara.hp, -16.0f, &sprite, 1, 4);
         sprite.p.x = panel->x + 64.0f;
         sprite.p.y = panel->y + 24.0f;
         DrawSprite2D(&sprite, 14, -16.0f, 0x22);
         sprite.p.x += 32.0f;
-        func_001BE7E0(chara.mp, -16.0f, &sprite, 1, 4);
+        MenuDrawNumber(chara.mp, -16.0f, &sprite, 1, 4);
         sprite.p.x = panel->x + 64.0f;
         sprite.p.y = panel->y + 48.0f;
         DrawSprite2D(&sprite, 15, -16.0f, 0x22);
         sprite.p.x += 32.0f;
-        func_001BE7E0(chara.sp, -16.0f, &sprite, 1, 4);
+        MenuDrawNumber(chara.sp, -16.0f, &sprite, 1, 4);
         sprite.p.x = panel->x + 4.0f;
         sprite.p.y = panel->y + 72.0f;
         sprite.tlist = &gMenuTexList;

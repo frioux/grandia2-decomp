@@ -18,7 +18,7 @@ void func_0193CB90(s32 a0) {
     switch (*(s32 *)v8) {
     case 1:
         M(f32, v8, 0x4) = ((((f32)(M(s32, v8, 0x8))) / 32.0f) * (((((f32)(syRand())) / 32768.0f) * 0.5f) + 0.5f));
-        func_001250C8((((f32)(M(s32, v8, 0x8))) / 32.0f));
+        EnvShadowSetLightBlend((((f32)(M(s32, v8, 0x8))) / 32.0f));
         if (M(s32, v8, 0x8) >= 32) {
             (*(s32 *)v8)++;
         }

@@ -31,7 +31,7 @@ typedef struct {
 extern Layout D_002405F8;
 extern Icons D_002406C0;
 extern MenuState gMenuState;
-extern s32 D_002373A0[];
+extern s32 gMenuMembers[];
 extern MovingWindow *gMovingWindows;
 extern s8 *D_0023A380;
 extern SkillInfo *D_0023A37C;
@@ -41,13 +41,13 @@ extern u16 gMenuPage;
 extern volatile s32 D_00246814;
 extern s32 ScriptVarCompare(u8 width, u16 offset, u32 value, u8 op);
 extern void func_001BBBC8(s32 n, f32 x, f32 y);
-extern void func_001BBC70(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
-extern void func_001BBD20(s32 n, f32 x, f32 y);
-extern void func_001BF0A0(MenuWindow *window, s32 style);
-extern void func_001BF8F8(MenuWindow *window, s32 style);
-extern void func_001BFD38(MovingWindow *window, s32 style);
+extern void MenuDrawTextCell(NJS_TEXANIM *tanim, s32 n, f32 x, f32 y);
+extern void MenuDrawScreenIcon(s32 n, f32 x, f32 y);
+extern void MenuDrawWindow(MenuWindow *window, s32 style);
+extern void MenuDrawWindowDivider(MenuWindow *window, s32 style);
+extern void MenuMovingWindowDrawDivider(MovingWindow *window, s32 style);
 
-void func_001B1288(void) {
+void MenuUpgradeDrawWindows(void) {
     Layout layout = D_002405F8;
     NJS_SPRITE sprite;
     MovingWindow moving;
@@ -67,12 +67,12 @@ void func_001B1288(void) {
     sprite.tlist = &gMenuTexList;
     line = gMenuState.line;
     windows = gMovingWindows;
-    member = D_002373A0[gMenuState.page];
+    member = gMenuMembers[gMenuState.page];
     info = D_0023A37C;
     icons = D_002406C0;
     if ((gMenuPage != 0x4000) || (D_00246814 != gMenuPage)) {
-        func_001BBD20(4, 32.0f, 40.0f);
-        func_001BBC70(D_00237D18, 1, 70.0f, 44.0f);
+        MenuDrawScreenIcon(4, 32.0f, 40.0f);
+        MenuDrawTextCell(D_00237D18, 1, 70.0f, 44.0f);
         sprite.tlist = &gMenuTexList;
     }
     do {
@@ -103,34 +103,34 @@ void func_001B1288(void) {
             while (0);
             moving.window.y += 40.0f;
             moving.window.height = 0;
-            func_001BFD38(&moving, 0);
+            MenuMovingWindowDrawDivider(&moving, 0);
             break;
         }
         case 0x4110:
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
             moving.window.y += 40.0f;
             moving.window.height = 0;
-            func_001BFD38(&moving, 0);
+            MenuMovingWindowDrawDivider(&moving, 0);
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[2], sizeof(MovingWindow));
             moving.window.y += 64.0f;
             moving.window.height = 0;
-            func_001BFD38(&moving, 0);
+            MenuMovingWindowDrawDivider(&moving, 0);
             break;
         case 0x4000:
         case 0x4100:
         case 0x4200:
-            func_001BF0A0(&layout.windows[0], 0);
-            func_001BF8F8(&layout.windows[3], 0);
+            MenuDrawWindow(&layout.windows[0], 0);
+            MenuDrawWindowDivider(&layout.windows[3], 0);
             break;
         case 0x4210:
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[1], sizeof(MovingWindow));
             moving.window.y += 40.0f;
             moving.window.height = 0;
-            func_001BFD38(&moving, 0);
+            MenuMovingWindowDrawDivider(&moving, 0);
             ((s32 (*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))(&moving, &windows[2], sizeof(MovingWindow));
             moving.window.y += 64.0f;
             moving.window.height = 0;
-            func_001BFD38(&moving, 0);
+            MenuMovingWindowDrawDivider(&moving, 0);
             break;
     }
 }

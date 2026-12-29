@@ -8,22 +8,22 @@ typedef struct {
 } Member;
 
 extern s32 gMenuState[];
-extern s32 D_002373A0[];
-extern s32 D_0023739C;
+extern s32 gMenuMembers[];
+extern s32 gMenuMemberCount;
 extern u16 gMenuPage;
 extern Member *gMembers;
 
 void MsgPlaySound(s32 sound);
 void MenuDrawEquipment(s32 id, s32 line);
 void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
-void func_001BFDD0(void);
-void func_001C0000(s32 a, s32 b, s32 c);
-void func_001C00E0(s32 a, s32 b, s32 c);
+void MenuMovingWindowsClear(void);
+void MenuWindowSlide(s32 a, s32 b, s32 c);
+void MenuWindowPlaceOffside(s32 a, s32 b, s32 c);
 
-void func_001A7160(void) {
+void MenuStatusPageInput(void) {
     s32 cursor = gMenuState[0x48 / 4];
     s32 tab = gMenuState[0x4C / 4];
-    s32 id = D_002373A0[cursor];
+    s32 id = gMenuMembers[cursor];
     Member *m = gMembers;
 
     m += id;
@@ -31,12 +31,12 @@ void func_001A7160(void) {
         if (gFieldPad->pressed & 4) {
             MsgPlaySound(2);
             gMenuPage = 0x3100;
-            func_001C00E0(0, 3, 2);
-            func_001C0000(1, 2, 1);
+            MenuWindowPlaceOffside(0, 3, 2);
+            MenuWindowSlide(1, 2, 1);
         } else if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
             gMenuPage = 0xFFFF;
-            func_001BFDD0();
+            MenuMovingWindowsClear();
         } else {
             if (gFieldPad->pressed & 0x80) {
                 cursor++;
@@ -45,16 +45,16 @@ void func_001A7160(void) {
                 cursor--;
             }
             if (cursor < 0) {
-                cursor = D_0023739C - 1;
+                cursor = gMenuMemberCount - 1;
             }
-            if (cursor >= D_0023739C) {
+            if (cursor >= gMenuMemberCount) {
                 cursor = 0;
             }
             if (gFieldPad->pressed & 0xC0) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
-                    func_001C00E0(0, 3, 2);
-                    func_001C0000(0, 2, 1);
+                    MenuWindowPlaceOffside(0, 3, 2);
+                    MenuWindowSlide(0, 2, 1);
                 } else {
                     MsgPlaySound(4);
                 }
@@ -64,8 +64,8 @@ void func_001A7160(void) {
         if (gFieldPad->pressed & 2) {
             MsgPlaySound(3);
             gMenuPage = 0x3000;
-            func_001C00E0(1, 3, 2);
-            func_001C0000(0, 2, 1);
+            MenuWindowPlaceOffside(1, 3, 2);
+            MenuWindowSlide(0, 2, 1);
         } else {
             if (gFieldPad->pressed & 0x20000) {
                 cursor--;
@@ -74,15 +74,15 @@ void func_001A7160(void) {
                 cursor++;
             }
             if (cursor < 0) {
-                cursor = D_0023739C - 1;
+                cursor = gMenuMemberCount - 1;
             }
-            if (cursor >= D_0023739C) {
+            if (cursor >= gMenuMemberCount) {
                 cursor = 0;
             }
             if (gFieldPad->pressed & 0x30000) {
-                if (D_0023739C >= 2) {
+                if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
-                    id = D_002373A0[cursor];
+                    id = gMenuMembers[cursor];
                     m = gMembers;
                     m += id;
                     if (tab == 0) {
@@ -91,8 +91,8 @@ void func_001A7160(void) {
                     if (tab == 1) {
                         MenuDrawMemberSets(id, 0xE, m->unk4C);
                     }
-                    func_001C00E0(1, 3, 2);
-                    func_001C0000(1, 2, 1);
+                    MenuWindowPlaceOffside(1, 3, 2);
+                    MenuWindowSlide(1, 2, 1);
                 } else {
                     MsgPlaySound(4);
                 }

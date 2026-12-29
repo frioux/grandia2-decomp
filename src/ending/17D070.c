@@ -12,7 +12,7 @@ typedef struct {
 extern SoundWork endingSndManager;
 extern void func_0017C898(s32, s32, s32);
 
-void func_0017D070(void) {
+void SoundFadeOutStreams(void) {
     s32 i;
     SoundStatus status;
     SoundSlot *slot;

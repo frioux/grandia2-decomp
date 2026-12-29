@@ -18,7 +18,7 @@ extern char D_0018CBA8[];
 extern void *func_00185278(s32 size);
 extern s32 func_00185190(char *name);
 #define Open (*(s32 (**)(u8 *, s32))func_00254E40Slot)
-#define Print (*(void (**)(char *, s32))func_00255240Slot)
+#define Print (*(void (**)(char *, s32))gdFsLoadDirSlot)
 
 void func_00179BB0(void) {
     D_00187CA0 = func_00185278(0x590);
@@ -29,5 +29,5 @@ void func_00179BB0(void) {
     D_00187CB4 = Open(D_00187CA8.b, 0x10);
     func_00185190(D_0018CB88);
     Print(D_0018CBA8, D_00187CB0);
-    (*(s32 (**)(char *, s32))func_00255240Slot)(D_0018CB90, D_00187CB4);
+    (*(s32 (**)(char *, s32))gdFsLoadDirSlot)(D_0018CB90, D_00187CB4);
 }

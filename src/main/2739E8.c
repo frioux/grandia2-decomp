@@ -1,17 +1,17 @@
 #include "common.h"
 
 extern s32 thTex_Load_Conv(s32, s32, s32, s32, s32);
-extern void func_002738E0(s32);
-extern void func_00273690(s32, s32);
+extern void thTexAllocGsMem(s32);
+extern void thTexLoadImage(s32, s32);
 
-void func_002739E8(s32 a, s32 b, s32 c) {
+void thTexLoadPixels(s32 a, s32 b, s32 c) {
     s32 t = thTex_Load_Conv(a, b, 0, c, 0);
 
-    func_002738E0(a);
-    func_00273690(a, t);
+    thTexAllocGsMem(a);
+    thTexLoadImage(a, t);
 }
 
-extern u32 D_003E98A0[];
+extern u32 thTexClutGsAddr[];
 extern char D_003FE610[];
 extern void scePrintf(char *);
 
@@ -19,17 +19,17 @@ u32 thTex_Get_ClutPt(s32 bits, u32 i) {
     u32 r;
     if (bits == 0x14) {
         scePrintf(D_003FE610);
-        r = D_003E98A0[0];
+        r = thTexClutGsAddr[0];
     } else {
-        r = D_003E98A0[(s32)i >> 4];
+        r = thTexClutGsAddr[(s32)i >> 4];
     }
     return r;
 }
 
-extern s32 D_003E98F0[];
-extern s8 D_003E98B0[];
-extern u8 D_003E84A0[][0x40];
-extern u8 D_003E94A0[];
+extern s32 thPaletteBankLoaded[];
+extern s8 thPaletteBankMode[];
+extern u8 thPaletteData[][0x40];
+extern u8 thPaletteUploadBuffer[];
 extern u8 D_BBB450[];
 extern void pvpConv(u8 *, s32, s32, u8 *);
 extern void sceGsSetDefLoadImage(u8 *, s16, s32, s32, s32, s32, s32, s32);
@@ -48,17 +48,17 @@ static __inline__ void disable(void) {
     } while (status & 0x10000);
 }
 
-void func_00273A88(s32 format, s32 bank) {
+void thPaletteUpload(s32 format, s32 bank) {
     s32 clut;
     s32 width;
     s32 height;
     s32 count;
     s32 pal;
 
-    if (D_003E98F0[bank] == 0) {
-        D_003E98F0[bank] = 1;
+    if (thPaletteBankLoaded[bank] == 0) {
+        thPaletteBankLoaded[bank] = 1;
         clut = thTex_Get_ClutPt(format, bank);
-        pal = D_003E98B0[bank];
+        pal = thPaletteBankMode[bank];
         if (format == 20) {
             width = 8;
             height = 2;
@@ -68,11 +68,11 @@ void func_00273A88(s32 format, s32 bank) {
             height = 16;
             count = 256;
         }
-        pvpConv(D_003E84A0[bank], pal, count, D_003E94A0);
+        pvpConv(thPaletteData[bank], pal, count, thPaletteUploadBuffer);
         sceGsSetDefLoadImage(D_BBB450, clut, 1, 0, 0, 0, width, height);
         FlushCache(0);
         disable();
-        sceGsExecLoadImage(D_BBB450, D_003E94A0);
+        sceGsExecLoadImage(D_BBB450, thPaletteUploadBuffer);
         sceGsSyncPath(0, 0);
         __asm__ volatile("ei");
     }

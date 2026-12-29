@@ -4,7 +4,7 @@
 extern u8 *gMsgCursor; /* command or character being read */
 extern u8 D_00236E08[];
 extern u8 gMsgBoxKind;  /* kind of the open box */
-extern u8 D_00236E8E;  /* fast-forwarding */
+extern u8 gMsgFastForward;  /* fast-forwarding */
 extern u8 gMsgSoundWait;  /* waiting for a sound to load */
 extern u8 D_00236E9A;  /* state of the advance-by-itself count */
 extern u16 D_00236E9C; /* frames before a full page advances by itself */
@@ -29,13 +29,13 @@ void MsgUpdate(void) {
     if (gWin.state == WIN_CLOSED) {
         return;
     }
-    if (D_00236E9A != 2 && !D_00236E8E && !gMsgSoundWait && !(gWin.flags & WIN_EVENT_PAGE)
+    if (D_00236E9A != 2 && !gMsgFastForward && !gMsgSoundWait && !(gWin.flags & WIN_EVENT_PAGE)
         && !EvtScnrFlagGet(0x8F2) && !EvtScnrFlagGet(0x8F5) && !(gWin.flags & WIN_PAGE_DONE)
         && !(gWin.flags & WIN_CHOICE) && !(gWin.flags & WIN_EVENT) && (gFieldPad->pressed & PAD_B)) {
         gFieldPad->pressed &= 0xFFFFFFFD;
         gWin.flags = (gWin.flags | WIN_TIMER) & ~WIN_LAYOUT;
         gWin.timer = 2.0f;
-        D_00236E8E |= 1;
+        gMsgFastForward |= 1;
         return;
     }
     if (D_00236E9A == 1 && (gWin.flags & WIN_PAGE_DONE)) {
@@ -114,7 +114,7 @@ void MsgUpdate(void) {
                 }
                 MsgBoxClose(1);
                 MsgTextClear(2);
-                D_00236E8E = 0;
+                gMsgFastForward = 0;
             }
         }
     } else if (gWin.flags & WIN_EVENT) {
@@ -143,7 +143,7 @@ void MsgUpdate(void) {
                         gWin.x = 0;
                         gWin.line = 0;
                     }
-                    D_00236E8E = 0;
+                    gMsgFastForward = 0;
                 }
             } else {
                 gWin.flags |= WIN_LAYOUT;
@@ -182,7 +182,7 @@ void MsgUpdate(void) {
                         MsgTextClear(2);
                     }
                 }
-                D_00236E8E = 0;
+                gMsgFastForward = 0;
                 gWin.flags &= ~0x8000;
             }
         }

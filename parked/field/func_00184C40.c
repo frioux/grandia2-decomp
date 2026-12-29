@@ -17,7 +17,7 @@ extern s32 D_00246558;
 extern s32 gDebugScenarioPage;
 
 
-void func_00184C40(u8 mode) {
+void DebugFlagsTestPage(u8 mode) {
     char lines[32][128];
     char hexHeader[] = STR_0023DD68;
     char bitHeader[] = STR_0023DD88;

@@ -54,7 +54,7 @@ static inline fp_number_type *nan(void) {
 
 
 
-fp_number_type *func_00234C18(fp_number_type *a, fp_number_type *b, fp_number_type *tmp) {
+fp_number_type *_fpadd_parts_d(fp_number_type *a, fp_number_type *b, fp_number_type *tmp) {
         intfrac tfraction;
         int a_normal_exp;
         int b_normal_exp;

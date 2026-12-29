@@ -10,10 +10,10 @@ typedef struct {
 } Scroll1C60A0;
 
 extern s32 D_00246C30;
-extern Scroll1C60A0 D_00246C38;
-extern void func_00222518(f32 *a, f32 *b);
-extern s32 func_001C6968(void);
-extern void func_001C6300(void);
+extern Scroll1C60A0 gMenuScroll;
+extern void FadeGet(f32 *a, f32 *b);
+extern s32 AreaMapInput(void);
+extern void AreaMapDraw(void);
 
 typedef struct {
     f32 x, y, z;
@@ -41,7 +41,7 @@ extern Anims D_002428B0;
 extern NJS_TEXLIST *gMenuTextTexList[];
 extern NJS_TEXLIST *gMenuTexList[];
 extern NJS_TEXANIM D_002421B8[];
-extern Cursor D_00238630;
+extern Cursor gAreaMapCursor;
 extern u8 D_00238624;
 extern s32 D_00238610;
 extern f32 D_00238614;
@@ -55,26 +55,26 @@ extern s32 D_00246C24;
 extern s32 *D_00246C18;
 extern u16 gFieldMap;
 extern s32 ScriptVarRead(s32 arg0, s32 var);
-extern s32 func_001C6CE8(f32 *pos, f32 *to, s32 step);
+extern s32 AreaMapStepToward(f32 *pos, f32 *to, s32 step);
 
 #define njSetConstantMaterialFn ((void (*)(Argb *))*(s32 *)njSetConstantMaterialSlot)
 
 /* slide the view toward its target and draw it */
-void func_001C60A0(void) {
+void AreaMapUpdate(void) {
     s32 draw = 1;
     f32 step[4];
     f32 delta[4];
     f32 pad[4];
 
     if (D_00246C30 != 0) {
-        if (D_00246C38.x == D_00246C38.toX && D_00246C38.y == D_00246C38.toY) {
-            func_00222518(&pad[0], &pad[1]);
+        if (gMenuScroll.x == gMenuScroll.toX && gMenuScroll.y == gMenuScroll.toY) {
+            FadeGet(&pad[0], &pad[1]);
             if (pad[1] == 0.0f) {
-                draw = func_001C6968();
+                draw = AreaMapInput();
             }
         } else {
-            if (D_00246C38.x < D_00246C38.toX || D_00246C38.toX < D_00246C38.x) {
-                delta[0] = D_00246C38.toX - D_00246C38.x;
+            if (gMenuScroll.x < gMenuScroll.toX || gMenuScroll.toX < gMenuScroll.x) {
+                delta[0] = gMenuScroll.toX - gMenuScroll.x;
                 if (delta[0] > 0.0f) {
                     step[0] = -6.0f;
                     if (delta[0] < -step[0]) {
@@ -89,8 +89,8 @@ void func_001C60A0(void) {
             } else {
                 step[0] = 0;
             }
-            if (D_00246C38.y < D_00246C38.toY || D_00246C38.toY < D_00246C38.y) {
-                delta[1] = D_00246C38.toY - D_00246C38.y;
+            if (gMenuScroll.y < gMenuScroll.toY || gMenuScroll.toY < gMenuScroll.y) {
+                delta[1] = gMenuScroll.toY - gMenuScroll.y;
                 if (delta[1] > 0.0f) {
                     step[1] = -6.0f;
                     if (delta[1] < -step[1]) {
@@ -112,18 +112,18 @@ void func_001C60A0(void) {
                     step[0] *= 0.5f;
                 }
             }
-            D_00246C38.x -= step[0];
-            D_00246C38.y -= step[1];
+            gMenuScroll.x -= step[0];
+            gMenuScroll.y -= step[1];
         }
         if (draw == 1) {
-            func_001C6300();
+            AreaMapDraw();
         }
     }
 }
 
 /* draws the picture of places: the map, the place markers and the cursor's
  * trail */
-void func_001C6300(void) {
+void AreaMapDraw(void) {
     NJS_SPRITE sprite;
     Anims anims = D_002428B0;
     Vertex quad[4];
@@ -154,14 +154,14 @@ void func_001C6300(void) {
     ((void (*)(Vertex *, s32, u32, s32))*(s32 *)njDrawTextureSlot)(quad, 4, gFieldMap | 0x40000, 0);
 
     list = D_00246C18;
-    if (func_001C6CE8((f32 *)&D_00238630.trail[0], (f32 *)&D_00238630.target, 0x10) == 1) {
+    if (AreaMapStepToward((f32 *)&gAreaMapCursor.trail[0], (f32 *)&gAreaMapCursor.target, 0x10) == 1) {
         if (D_00238624 == 0) {
             D_00238624 = 1;
-            D_00238630.base.x = D_00238630.trail[0].x;
-            D_00238630.base.y = D_00238630.trail[0].y;
+            gAreaMapCursor.base.x = gAreaMapCursor.trail[0].x;
+            gAreaMapCursor.base.y = gAreaMapCursor.trail[0].y;
         }
-        D_00238630.target.x = ((f32 (*)(f32))*(s32 *)njRoundOffSlot)(D_00238630.base.x + ((f32 (*)(f32))*(s32 *)sinfSlot)((f32)(D_00238610 * 3.141592 / 180.0 * 4.0)) * 6.0f);
-        D_00238630.target.y = ((f32 (*)(f32))*(s32 *)njRoundOffSlot)(D_00238630.base.y + 2.0f * ((f32 (*)(f32))*(s32 *)sinfSlot)((f32)(D_00238610 * 3.141592 / 180.0 * 8.0)));
+        gAreaMapCursor.target.x = ((f32 (*)(f32))*(s32 *)njRoundOffSlot)(gAreaMapCursor.base.x + ((f32 (*)(f32))*(s32 *)sinfSlot)((f32)(D_00238610 * 3.141592 / 180.0 * 4.0)) * 6.0f);
+        gAreaMapCursor.target.y = ((f32 (*)(f32))*(s32 *)njRoundOffSlot)(gAreaMapCursor.base.y + 2.0f * ((f32 (*)(f32))*(s32 *)sinfSlot)((f32)(D_00238610 * 3.141592 / 180.0 * 8.0)));
         D_00238610++;
     }
 
@@ -177,8 +177,8 @@ void func_001C6300(void) {
         } else {
             anims.anim[1].texid = i;
         }
-        sprite.p.x = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][0] - D_00246C38.x;
-        sprite.p.y = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][1] - D_00246C38.y;
+        sprite.p.x = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][0] - gMenuScroll.x;
+        sprite.p.y = D_00238490[ScriptVarRead(1, 0x102) & 0xF][*list][1] - gMenuScroll.y;
         ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 1, -16.0f, 0x20);
     }
 
@@ -197,8 +197,8 @@ void func_001C6300(void) {
     njSetConstantMaterialFn(&color);
     sprite.tlist = (NJS_TEXLIST *)gMenuTexList;
     sprite.tanim = D_002421B8;
-    sprite.p.x = D_00238630.trail[0].x;
-    sprite.p.y = D_00238630.trail[0].y;
+    sprite.p.x = gAreaMapCursor.trail[0].x;
+    sprite.p.y = gAreaMapCursor.trail[0].y;
     if (D_00246C48 == 1) {
         ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 7, -15.0f, 0x22);
         ((void (*)(s32))*(s32 *)njControl3DSlot)(0);
@@ -206,15 +206,15 @@ void func_001C6300(void) {
     }
     ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 7, -15.0f, 0x20);
     for (i = 1; i < 16; i++) {
-        D_00238630.trail[16 - i].x = D_00238630.trail[15 - i].x;
-        D_00238630.trail[16 - i].y = D_00238630.trail[15 - i].y;
+        gAreaMapCursor.trail[16 - i].x = gAreaMapCursor.trail[15 - i].x;
+        gAreaMapCursor.trail[16 - i].y = gAreaMapCursor.trail[15 - i].y;
         switch (i) {
         case 2:
         case 4:
         case 6:
             color.a -= 0.15f;
-            sprite.p.x = D_00238630.trail[i].x;
-            sprite.p.y = D_00238630.trail[i].y;
+            sprite.p.x = gAreaMapCursor.trail[i].x;
+            sprite.p.y = gAreaMapCursor.trail[i].y;
             ((void (*)(NJS_SPRITE *, s32, f32, u32))*(s32 *)njDrawSprite2DSlot)(&sprite, 7, -15.0f - i * 0.1f, 0x22);
             break;
         }

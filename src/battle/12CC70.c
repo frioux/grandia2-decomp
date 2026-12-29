@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0012CC70(void *arg0) {
+void PtclBtlDustPuffUpdate(void *arg0) {
     s32 temp_v0;
     temp_v0 = *((s32 *) (((u8 *) arg0) + 0xC));
     *((s32 *) (((u8 *) arg0) + 0x1C)) = (s32) (temp_v0 >> 1);

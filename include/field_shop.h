@@ -16,7 +16,7 @@ typedef struct {
     s32 stack; /* selling all of a stack */
 } ShopState;
 
-extern ShopState D_00246BC8;
-extern s32 D_00246BF8[5]; /* how many items each list holds */
+extern ShopState gShopCursor;
+extern s32 gMenuItemListCounts[5]; /* how many items each list holds */
 
 #endif

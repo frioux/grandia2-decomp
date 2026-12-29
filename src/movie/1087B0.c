@@ -10,7 +10,7 @@ void func_001087B0(void) {
     f32 scale;
 
     njSetBorderColor(0);
-    switch (func_0025EF30()) {
+    switch (syCblCheckBroadcast()) {
     case 1:
         scale = 1.0f;
         height = 1;
@@ -24,10 +24,10 @@ void func_001087B0(void) {
         break;
     }
     njSetAspect(1.0f, scale);
-    func_00257068(height, 5, 2);
+    njChangeSystem(height, 5, 2);
     if (D_0010CB8C == 0) {
         njInitVertexBuffer(0xFFF3CB00, 0, 0x30D40, 0, 0);
-        func_00259598(0, 0, 0);
+        njInitPrint(0, 0, 0);
         (*(void (**)(s32))njPrintSizeSlot)(0xC);
     }
     njSetConstantAttr(0xFFFFFFFFu, 0x602000);

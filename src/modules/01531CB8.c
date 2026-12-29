@@ -117,7 +117,7 @@ void func_01531CB8(s32 a0) {
     if (M(s32, v4, 0x7c)) {
         njControl3D(0x920);
         njSetConstantAttr(0xffffffff, 0x800);
-        func_00257580(0);
+        njCnkSetEasyMultiLight(0);
         njCnkSetEasyMultiAmbient(0.5f, 0.5f, 0.5f);
         njCnkSetEasyMultiLightMatrices();
         vA2 = 200;
@@ -200,7 +200,7 @@ void func_01531CB8(s32 a0) {
         M(f32, M(s32, v4, 0xc), 0x20) = M(f32, M(s32, v4, 0xc), 0x28) = (v124 * 4.0f);
         M(f32, M(s32, v4, 0xc), 0x24) = (v90 * 1.3f);
         njCnkSetEasyMultiAmbient(1.0f, 1.0f, 1.0f);
-        func_00257580(0);
+        njCnkSetEasyMultiLight(0);
         njCnkSetEasyMultiLightMatrices();
         njCnkEasyMultiDrawObject(M(s32, v4, 0x8));
         njCnkEasyMultiDrawObject(M(s32, v4, 0xc));

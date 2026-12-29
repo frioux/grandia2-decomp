@@ -5,7 +5,7 @@
 
 extern s64 D_00245310;
 extern s64 D_00245318;
-extern void func_002327A8();
+extern void AnglesToVec();
 
 void func_002290D8(u8 *arg0, u8 *arg1) {
     u8 sp[16];
@@ -73,7 +73,7 @@ void func_002290D8(u8 *arg0, u8 *arg1) {
         temp_s1_2 = D_00245318;
         temp_f21_2 = (*(s32 (**)())cosfSlot)(var_f0_3 * temp_f25);
         temp_f20_2 = (f32) ((s32) (((((((double) (temp_f23_3))) * ((s32) temp_s0_2))) / ((s32) temp_s1_2))));
-        func_002327A8(sp, temp_s4, (s32) (temp_f20_2 + ((f32) ((s32) (((((((double) (temp_f24_3))) * ((s32) temp_s0_2))) / ((s32) temp_s1_2)))) * temp_f21_2)));
+        AnglesToVec(sp, temp_s4, (s32) (temp_f20_2 + ((f32) ((s32) (((((((double) (temp_f24_3))) * ((s32) temp_s0_2))) / ((s32) temp_s1_2)))) * temp_f21_2)));
         var_a1 = (*(s16 *)((u8 *)(arg1) + 0xC));
         sp0 = -sp0;
         sp4 = -sp4;

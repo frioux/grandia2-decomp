@@ -10,30 +10,30 @@ extern u8 gParty[];
 extern u8 camField[];
 extern u8 D_0023A2C8[];
 extern u8 D_0023A308[];
-extern void func_0018BCE8(void);
-extern void func_001B71D8(void);
-extern void func_001CBF68(u8 *);
-extern void func_001D3E98(void);
-extern void func_001E2060(s32);
+extern void DebugDrawMapWalls(void);
+extern void MsgAutoCloseHold(void);
+extern void PartyDrawPass(u8 *);
+extern void ChrTenantDrawPass(void);
+extern void EvtAreaDebugDrawList(s32);
 extern void func_001F3C10(void);
-extern s32 func_00207778(void);
-extern void func_0020DE08(void);
+extern s32 FieldErrorGet(void);
+extern void FldObjDrawAll(void);
 extern void func_00212E10(void);
 extern void func_00213360(u8 *);
 extern void func_002148C0(void);
 extern void func_00218CE8(void);
 extern void func_0021B7B8(void);
 extern void func_0021EA40(void);
-extern void func_0021FCD0(void);
+extern void FldBgDraw(void);
 extern void func_002230B0(void);
 extern void func_00224FC0(void);
 extern void func_00225E80(void);
 extern void func_00229518(void);
 
 /* draws the field's frame, when nothing else owns the screen */
-void func_001FA970(void) {
-    if (D_0023947C == 0 && func_00207778() == 0) {
-        func_001B71D8();
+void FieldDraw(void) {
+    if (D_0023947C == 0 && FieldErrorGet() == 0) {
+        MsgAutoCloseHold();
         func_00212E10();
         func_00213360(camField);
         njGetMatrix(D_0023A2C8);
@@ -45,21 +45,21 @@ void func_001FA970(void) {
         func_0021B7B8();
         njControl3D(0);
         func_0021B7B8();
-        func_001CBF68(gParty);
-        func_001D3E98();
+        PartyDrawPass(gParty);
+        ChrTenantDrawPass();
         func_001F3C10();
         CamFollowRequest(D_00239824);
         njControl3D(0x2400);
-        func_0020DE08();
+        FldObjDrawAll();
         njControl3D(0);
         func_00225E80();
-        func_0021FCD0();
+        FldBgDraw();
         func_00229518();
         func_002230B0();
         func_00224FC0();
         if (D_00239809 == 1) {
-            func_001E2060(1);
+            EvtAreaDebugDrawList(1);
         }
-        func_0018BCE8();
+        DebugDrawMapWalls();
     }
 }

@@ -15,12 +15,12 @@ inline static u64 DebugFlagBit(u64 v, s32 n) {
     return (v >> n) & 1;
 }
 extern s8 D_00236B7C;
-extern u16 D_00236CC0;
+extern u16 gMsgState;
 extern s32 D_00236DC8;
-extern u32 D_002373E4;
+extern u32 gMenuRedrawFlags;
 extern f32 D_0023796C;
 extern u16 gMenuPage;
-extern s8 D_002397FD;
+extern s8 gDebugEnabled;
 extern s32 D_00239890;
 extern u8 gFieldMenuOpen;
 extern s8 D_00246810;
@@ -29,47 +29,47 @@ void MsgPlaySound(s32 sound);
 void MsgTick(void);
 s32 ScriptVarRead(s32 width, s32 var);
 s32 DebugGetMode(void);
-void func_00188B48(void);
+void DebugStatusEditInput(void);
 void func_00188BF8(void);
-void func_00188C38(void);
+void DebugStatusEditDraw(void);
 s32 EvtScnrFlagGet(s32 flag);
 void SndRestoreEmitters(void);
-s32 func_001A1880(void);
-s32 func_001A1CC8(void);
+s32 MenuOpenStep(void);
+s32 MenuCloseStep(void);
 void MenuSetupScreenLabels(void);
 void func_001A3E50(s32 a);
-void func_001A58F0(void);
-void func_001A5ED8(void);
-void func_001A6A30(void);
-void func_001A7160(void);
-void func_001A7450(void);
-void func_001A8070(void);
-void func_001A8248(void);
-void func_001A8930(void);
-void func_001A8FD8(void);
-void func_001A94F8(void);
-void func_001AA3C8(void);
-void func_001AA908(void);
-void func_001ACFB8(void);
-void func_001B1760(void);
-void func_001B4948(void);
-void func_001B6778(void);
-void func_001B6A58(void);
-void func_001B8AF0();
-void func_001BB568(void);
-void func_001BB850(s32 *value);
-void func_001BD3F0(s32 a, s32 b, s32 c);
-s32 func_001BFE08(void);
-void func_001C0000(s32 a, s32 b, s32 c);
-s32 func_001C0690(void);
-void func_001C72D0(s32 a);
+void MenuItemPageInput(void);
+void MenuSkillPageInput(void);
+void MenuEquipPageInput(void);
+void MenuStatusPageInput(void);
+void MenuUpgradePageInput(void);
+void MenuSetSkillSetupHelp(void);
+void MenuSetSkillPageInput(void);
+void MenuTacticsPageInput(void);
+void MenuOptionsPageInput(void);
+void MenuCardPageUpdate(void);
+void MenuCardListInput(void);
+void MenuTutorialFilterInput(void);
+void MenuSetupPageText(void);
+void MenuUpgradeDrawTitle(void);
+void MenuTacticsDrawPage(void);
+void MenuDrawPage(void);
+void MenuDrawPageWindows(void);
+void MenuBackgroundDraw();
+void MenuDrawTutorialArrows(void);
+void DrawSpotlightQuad(s32 *value);
+void MenuMemberPanelSetState(s32 a, s32 b, s32 c);
+s32 MenuWindowsSetup(void);
+void MenuWindowSlide(s32 a, s32 b, s32 c);
+s32 MenuWheelUpdate(void);
+void MenuApplyPartyChanges(s32 a);
 void func_001F7510(void);
 void func_00204B60(s32 a);
 void func_00221FF0(void);
-s32 func_002220D8(void);
-void func_00222518(f32 *a, f32 *b);
+s32 FogIsOn(void);
+void FadeGet(f32 *a, f32 *b);
 
-void func_001AAC68(void) {
+void MenuUpdate(void) {
     s32 state = gMenuPage;
     s32 held = gFieldPad->held;
     s32 pressed = gFieldPad->pressed;
@@ -81,25 +81,25 @@ void func_001AAC68(void) {
     njColorBlendingMode(1, 6);
     func_001F7510();
     func_00221FF0();
-    func_00222518(&time, &fade);
-    if (func_002220D8() != 0) {
+    FadeGet(&time, &fade);
+    if (FogIsOn() != 0) {
         njFogDisable();
     }
     open = gFieldMenuOpen;
     if (open == 1) {
-        s32 r = func_001A1880();
+        s32 r = MenuOpenStep();
         if ((fade == 1.0f) && (r == open)) {
             func_001A3E50(0);
             gFieldMenuOpen = 2;
             D_00246810 = 0;
         }
-        if (func_002220D8() != 0) {
+        if (FogIsOn() != 0) {
             njFogEnable();
         }
     } else
         if (open == 3) {
         if (fade == 1.0f) {
-            if (func_001A1CC8() != 0) {
+            if (MenuCloseStep() != 0) {
                 func_002590A8(D_00239890, 0x200);
                 func_001A3E50(0);
                 gFieldMenuOpen = 0;
@@ -109,102 +109,102 @@ void func_001AAC68(void) {
                 }
             }
         } else {
-            func_001B6A58();
-            func_001B6778();
-            func_001B8AF0();
+            MenuDrawPageWindows();
+            MenuDrawPage();
+            MenuBackgroundDraw();
         }
-        if (func_002220D8() != 0) {
+        if (FogIsOn() != 0) {
             njFogEnable();
         }
     } else {
-        if (((open != 1) && (D_00236CC0 != 0xFFFF)) && (ScriptVarRead(0, 0x11C) != 0)) {
+        if (((open != 1) && (gMsgState != 0xFFFF)) && (ScriptVarRead(0, 0x11C) != 0)) {
             MsgTick();
         }
         if (gFieldMenuOpen == 0x63) {
-            func_001B6A58();
-            func_001B8AF0();
+            MenuDrawPageWindows();
+            MenuBackgroundDraw();
             MenuSetupScreenLabels();
-            func_001ACFB8();
+            MenuSetupPageText();
             gFieldMenuOpen = 2;
             return;
         }
         if (ScriptVarRead(0, 0x11C) != 0) {
-            func_001BB568();
+            MenuDrawTutorialArrows();
         }
         if (D_00236DC8 != 0) {
-            func_001BB850(&D_00236DC8);
+            DrawSpotlightQuad(&D_00236DC8);
         }
         if (D_00246810 != 0) {
             D_00246810 = 0;
-            func_001ACFB8();
-            func_001B6A58();
-            func_001B8AF0();
+            MenuSetupPageText();
+            MenuDrawPageWindows();
+            MenuBackgroundDraw();
             do {
                 if ((gMenuPage & 0xF000) == 0xE000) {
-                    func_001B6778();
+                    MenuDrawPage();
                 }
             }
             while (0);
             if (gMenuPage == 0x4000) {
-                func_001B1760();
+                MenuUpgradeDrawTitle();
             }
             if (gMenuPage == 0x6000) {
-                func_001B4948();
+                MenuTacticsDrawPage();
             }
         } else
-            if (D_002373E4 & 4) {
-            D_002373E4 &= ~4;
-            func_001B6A58();
-            func_001B8AF0();
+            if (gMenuRedrawFlags & 4) {
+            gMenuRedrawFlags &= ~4;
+            MenuDrawPageWindows();
+            MenuBackgroundDraw();
             if ((gMenuPage & 0xF000) == 0x4000) {
-                func_001A8070();
+                MenuSetSkillSetupHelp();
             }
         } else {
             if ((DebugGetMode() != 0) && (D_00236B7C != 0)) {
-                func_00188B48();
-                func_00188C38();
+                DebugStatusEditInput();
+                DebugStatusEditDraw();
                 func_00188BF8();
-                func_001B8AF0();
+                MenuBackgroundDraw();
             } else {
                 if ((gMenuPage & 0xF000) != 0xE000) {
-                    func_001C72D0(0);
+                    MenuApplyPartyChanges(0);
                 }
-                func_001AA908();
+                MenuTutorialFilterInput();
                 if (fade == 0.0f) {
                     switch (gMenuPage) {
                         case 0xFFFF:
-                            func_001C0690();
+                            MenuWheelUpdate();
                             if ((!(D_0023796C < 160.0f)) && (fade == 0.0f)) {
                             if (gFieldPad->pressed & 4) {
                                 gFieldMenuOpen = 0x63;
-                                func_001BFE08();
+                                MenuWindowsSetup();
                                 switch (gMenuPage & 0xF000) {
                                     case 0x1000:
                                     case 0x2000:
                                     case 0x3000:
                                     case 0x5000:
-                                        func_001C0000(0, 2, 1);
+                                        MenuWindowSlide(0, 2, 1);
                                         break;
                                     case 0x6000:
-                                        func_001C0000(0, 2, 1);
+                                        MenuWindowSlide(0, 2, 1);
                                         break;
                                 }
-                                func_001B6A58();
-                                func_001B8AF0();
+                                MenuDrawPageWindows();
+                                MenuBackgroundDraw();
                                 goto restore;
                             }
                             if (gFieldPad->pressed & 2) {
                                 do {
                                 }
                                 while (0);
-                                func_001BD3F0(4, 0x12, 1);
+                                MenuMemberPanelSetState(4, 0x12, 1);
                                 func_001A3E50(1);
                                 MsgPlaySound(3);
                                 gFieldMenuOpen = 3;
                                 gFieldPad->held = 0;
                                 gFieldPad->pressed = 0;
                             }
-                            if (((DebugGetMode() != 0) && (D_002397FD != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
+                            if (((DebugGetMode() != 0) && (gDebugEnabled != 0)) && ((gFieldPad->held & 0x30000) == 0x30000)) {
                                 func_001A3E50(1);
                                 if (gFieldPad->held & 0x200) {
                                     func_00204B60(0);
@@ -217,23 +217,23 @@ void func_001AAC68(void) {
                         case 0x110:
                         case 0x120:
                         case 0x130:
-                            func_001A58F0();
+                            MenuItemPageInput();
                             break;
                         case 0x1000:
                         case 0x1100:
                         case 0x1110:
                         case 0x1120:
-                            func_001A5ED8();
+                            MenuSkillPageInput();
                             break;
                         case 0x2000:
                         case 0x2100:
                         case 0x2200:
-                            func_001A6A30();
+                            MenuEquipPageInput();
                             break;
                         case 0x3000:
                         case 0x3100:
                         case 0x3110:
-                            func_001A7160();
+                            MenuStatusPageInput();
                             break;
                         case 0x4000:
                         case 0x4010:
@@ -241,20 +241,20 @@ void func_001AAC68(void) {
                         case 0x4110:
                         case 0x4200:
                         case 0x4210:
-                            func_001A7450();
+                            MenuUpgradePageInput();
                             break;
                         case 0x5000:
                         case 0x5100:
                         case 0x5200:
-                            func_001A8248();
+                            MenuSetSkillPageInput();
                             break;
                         case 0x6000:
                         case 0x6110:
                         case 0x6200:
-                            func_001A8930();
+                            MenuTacticsPageInput();
                             break;
                         case 0x7000:
-                            func_001A8FD8();
+                            MenuOptionsPageInput();
                             break;
                         case 0xE000:
                         case 0xE001:
@@ -264,36 +264,36 @@ void func_001AAC68(void) {
                         case 0xE011:
                         case 0xE020:
                             if (fade == 0.0f) {
-                            func_001A94F8();
+                            MenuCardPageUpdate();
                         }
                             break;
                         case 0xE800:
                         case 0xE810:
                             if (fade == 0.0f) {
-                            func_001AA3C8();
+                            MenuCardListInput();
                         }
                             break;
                     }
                 }
                 if (gMenuPage != state) {
-                    func_001B6A58();
-                    func_001B8AF0();
+                    MenuDrawPageWindows();
+                    MenuBackgroundDraw();
                     D_00246810 = 1;
-                    D_002373E4 = 0;
+                    gMenuRedrawFlags = 0;
                     if ((gMenuPage & 0xF000) == 0xE000) {
-                        func_001B6778();
+                        MenuDrawPage();
                     }
-                    func_001C72D0(1);
+                    MenuApplyPartyChanges(1);
                 } else
-                    if (D_002373E4 & 8) {
-                    D_002373E4 = (D_002373E4 & (~8)) | 4;
-                    func_001B6A58();
-                    func_001B8AF0(held);
+                    if (gMenuRedrawFlags & 8) {
+                    gMenuRedrawFlags = (gMenuRedrawFlags & (~8)) | 4;
+                    MenuDrawPageWindows();
+                    MenuBackgroundDraw(held);
                 } else {
-                    func_001B6A58();
-                    func_001B6778();
-                    func_001B8AF0();
-                    if (func_002220D8() != 0) {
+                    MenuDrawPageWindows();
+                    MenuDrawPage();
+                    MenuBackgroundDraw();
+                    if (FogIsOn() != 0) {
                         njFogEnable();
                     }
                 }

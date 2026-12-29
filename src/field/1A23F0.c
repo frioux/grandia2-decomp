@@ -8,22 +8,22 @@ typedef struct  {
     u16 count;
 } Palette;
 extern u8 *gSaveData;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 
-s32 func_00207A38(s32, s32);
-void func_00207AB0(s32, s32, u8 *);
-s32 func_00207AF8(s32);
+s32 FieldAfsOpenRetry(s32, s32);
+void FieldAfsReadStart(s32, s32, u8 *);
+s32 FieldAfsGetState(s32);
 
-void func_001A23F0(void) {
+void MenuLoadPalettes(void) {
     Palette palette;
     s32 i;
     (*((void (**)(s32)) njSetPaletteModeSlot))(6);
     if ((gSaveData[0x53E] & 0xF) != 2) {
         for (i = 0; i < 2; i++) {
-            u8 *buffer = D_0023A3D4;
-            s32 file = func_00207A38(0xA1, i);
-            func_00207AB0(file, (*((s32 (**)(s32)) afsGetSectorsSlot))(file), buffer);
-            while (func_00207AF8(file) != 3) {
+            u8 *buffer = gFieldWorkBuffer;
+            s32 file = FieldAfsOpenRetry(0xA1, i);
+            FieldAfsReadStart(file, (*((s32 (**)(s32)) afsGetSectorsSlot))(file), buffer);
+            while (FieldAfsGetState(file) != 3) {
             }
             (*((void (**)(s32)) afsCloseSlot))(file);
             buffer += 0xE;

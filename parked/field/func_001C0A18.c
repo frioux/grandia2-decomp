@@ -66,16 +66,16 @@ extern Surface D_00239E28;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM D_00241000[];
 extern NJS_TEXANIM D_002410B8[];
-extern Marker D_002381D0[8];
-extern s8 D_002425C8[];
+extern Marker gMenuTutorialArrows[8];
+extern s8 gMenuWheelPages[];
 extern Offsets D_002425D0;
-extern s32 D_002378C0;
+extern s32 gMenuFrame;
 extern void *D_00238264;
 extern s32 EvtScnrFlagGet(s32 flag);
 extern s32 DrawQuadTexture(Quad *quad);
 extern void DrawSpriteScaled(NJS_SPRITE *sprite, s32 n, f32 pri, u32 attr);
 
-void func_001C0A18(void) {
+void MenuTutorialDraw(void) {
     NJS_POINT2 pos;
     Quad quad;
     Matrix matrix;
@@ -126,21 +126,21 @@ void func_001C0A18(void) {
         }
         while (0);
         sprite.sy = size;
-        DrawSpriteScaled(&sprite, D_002425C8[D_00237938.chosen], -2.2f, 0x32);
+        DrawSpriteScaled(&sprite, gMenuWheelPages[D_00237938.chosen], -2.2f, 0x32);
     }
     sprite.sy = (sprite.sx = 0.12f);
     for (i = 0; i < 4; i++) {
         sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(i << 14) * 4.0f;
         sprite.p.y = 3.0f;
         sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(i << 14) * 4.0f;
-        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, D_002425C8[i], 0x12);
+        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, gMenuWheelPages[i], 0x12);
         if (((((D_00237938.chosen == 0) && (i == 0)) || ((D_00237938.chosen == 1) && (i == 1))) || ((D_00237938.chosen == 2) && (i == 2))) || ((D_00237938.chosen == 3) && (i == 3))) {
             ScreenUnscalePoint(0, &sprite, &pos);
             D_00237938.at.x = pos.x;
             D_00237938.at.y = pos.y;
         }
         sprite.p.y = -3.0f;
-        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, D_002425C8[i + 4], 0x12);
+        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, gMenuWheelPages[i + 4], 0x12);
         if (((((D_00237938.chosen == 4) && (i == 0)) || ((D_00237938.chosen == 5) && (i == 1))) || ((D_00237938.chosen == 6) && (i == 2))) || ((D_00237938.chosen == 7) && (i == 3))) {
             ScreenUnscalePoint(0, &sprite, &pos);
             D_00237938.at.x = pos.x;
@@ -152,25 +152,25 @@ void func_001C0A18(void) {
         for (n = 0; n < 8; n++) {
             s32 angle;
             s8 kind;
-            if (((D_002381D0[n].id == 0xFFFF) || (D_002381D0[n].unk8 != 0)) || (D_002381D0[n].unk7 == (-1))) {
+            if (((gMenuTutorialArrows[n].id == 0xFFFF) || (gMenuTutorialArrows[n].unk8 != 0)) || (gMenuTutorialArrows[n].unk7 == (-1))) {
                 continue;
             }
             sprite.tanim = D_002410B8;
             sprite.tlist = &gMenuTexList;
-            angle = (D_002381D0[n].place & 3) << 14;
+            angle = (gMenuTutorialArrows[n].place & 3) << 14;
             sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(angle) * 3.5f;
             sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(angle) * 3.5f;
-            if (D_002381D0[n].place >= 4) {
+            if (gMenuTutorialArrows[n].place >= 4) {
                 sprite.p.y = -9.0f;
             } else {
                 sprite.p.y = 9.0f;
             }
-            kind = D_002381D0[n].kind;
+            kind = gMenuTutorialArrows[n].kind;
             if (kind == 1) {
-                sprite.p.x += __builtin_fabsf((D_002378C0 % 24) - 12) / 6.0f;
+                sprite.p.x += __builtin_fabsf((gMenuFrame % 24) - 12) / 6.0f;
             }
             if (kind == 0) {
-                sprite.p.y += __builtin_fabsf((D_002378C0 % 24) - 12) / 6.0f;
+                sprite.p.y += __builtin_fabsf((gMenuFrame % 24) - 12) / 6.0f;
             }
             if (((u32) (((u16) D_00237938.turn) - 0x4000)) > 0x8000) {
                 sprite.ang = -0x4000;
@@ -180,7 +180,7 @@ void func_001C0A18(void) {
             ScreenUnscalePoint(0, &sprite, &pos);
             sprite.p.x = pos.x;
             sprite.p.y = pos.y;
-            if (D_002381D0[n].place == D_00237938.chosen) {
+            if (gMenuTutorialArrows[n].place == D_00237938.chosen) {
                 DrawSpriteScaled(&sprite, 0, -2.2f, 0x33);
             } else {
                 DrawSpriteScaled(&sprite, 0, -250.0f, 0x33);
@@ -221,7 +221,7 @@ void func_001C0A18(void) {
         corner[0].x = D_00237938.at.x;
         corner[0].y = D_00237938.at.y - 16.0f;
         offsets = D_002425D0;
-        n = D_002425C8[D_00237938.chosen];
+        n = gMenuWheelPages[D_00237938.chosen];
         do {
         }
         while (0);

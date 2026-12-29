@@ -16,7 +16,7 @@ typedef struct {
 
 extern S209C98 *func_00209478(void);
 extern void *func_00209BC0(void *);
-extern s32 func_00216C30(void *);
+extern s32 ChrModelCountParts(void *);
 
 S209C98 *func_00209C98(S209C98 *src) {
     S209C98 *obj = func_00209478();
@@ -25,6 +25,6 @@ S209C98 *func_00209C98(S209C98 *src) {
 
     *(S209C98Block *)obj = *(S209C98Block *)src;
     obj->tree = tree;
-    obj->count = func_00216C30(tree);
+    obj->count = ChrModelCountParts(tree);
     return obj;
 }

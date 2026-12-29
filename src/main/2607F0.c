@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern u32 D_002E70D8;
-extern s32 *D_00820BA0;
-extern s32 D_00820BA4;
+extern u32 vifUnpackTotalBytes;
+extern s32 *vifDirectCodePtr;
+extern s32 vifDirectCount;
 
-s32 func_002607F0(void) {
-    return 0x20000 - ((u32) D_002E70D8 >> 4);
+s32 vifGetRemainingQwc(void) {
+    return 0x20000 - ((u32) vifUnpackTotalBytes >> 4);
 }
 
-void func_00260808(void) {
-    *D_00820BA0 = D_00820BA4 | 0x51000000;
+void vifDirectEnd(void) {
+    *vifDirectCodePtr = vifDirectCount | 0x51000000;
 }

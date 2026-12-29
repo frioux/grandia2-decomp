@@ -20,7 +20,7 @@ extern s32 D_0023B1F4;
 extern void *FieldHeapAlloc();
 extern void FieldHeapFree();
 extern void func_002249A0();
-extern void func_002252C8();
+extern void FldRainDraw();
 
 void func_002230B0(void) {
     u8 sp[128];
@@ -110,13 +110,13 @@ void func_002230B0(void) {
             (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);
             (*((s32 (**)()) njDrawLine3DSlot))(sp, D_0023B1A0, 0x40);
             if (D_0023B1F4 == 1) {
-                func_002252C8();
+                FldRainDraw();
             }
         } else {
             (*((s32 (**)()) njColorBlendingModeSlot))(1, 0xA);
             (*((s32 (**)()) njDrawLine3DSlot))(sp, D_0023B1A0, 0x40);
             if (D_0023B1F4 == 1) {
-                func_002252C8();
+                FldRainDraw();
             }
             (*((s32 (**)()) njColorBlendingModeSlot))(0, 8);
             (*((s32 (**)()) njColorBlendingModeSlot))(1, 6);

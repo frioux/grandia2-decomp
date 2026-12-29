@@ -79,10 +79,10 @@ void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     size = 0;
     text[0][0] = 0x22;
     count[0] = 1;
-    if ((D_00236CC0.id & 0xF000) == 0xE000) {
+    if ((gMsgState.id & 0xF000) == 0xE000) {
         MsgTextClear(2);
-        D_00236CC0.id = 0xFFFF;
-        D_00236CE8.state = 0xFF;
+        gMsgState.id = 0xFFFF;
+        gMsgWindow.state = 0xFF;
         gMsgAutoCloseTimer = 0;
     }
     for (i = 0; i < 3; i++) {
@@ -155,8 +155,8 @@ void MsgItemChoice(s16 item0, s16 item1, s16 item2) {
     offset += 2;
     ((void *(*)(void *, void *, s32)) (*((s32 *) 0x1019A0)))((((gMsgBuiltBuffer + offset) + length[0]) + length[1]) + length[2], &box, 1);
     MsgReset();
-    D_00236CC0.id = 0xC000;
-    D_00236CC0.script = gMsgBuiltBuffer;
+    gMsgState.id = 0xC000;
+    gMsgState.script = gMsgBuiltBuffer;
     gSaveData[0x22] |= 0x80;
     gFieldPad->pressed &= 0xFFFFFFF9;
     MsgPlaySound(9);

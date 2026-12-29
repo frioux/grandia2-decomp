@@ -28,29 +28,29 @@ typedef struct {
     SmallList *small;
 } Lists;
 
-extern Lists *D_0023A878;
-extern void func_001F8380(s32);
+extern Lists *gMdlPool;
+extern void FieldFatalError(s32);
 
 /* takes the next free entry; 0xA and 0xB are the errors for a full list */
 void *func_00209408(void) {
-    SmallList *list = D_0023A878->small;
+    SmallList *list = gMdlPool->small;
     s32 index = list->count;
     s32 next = index + 1;
 
-    if (D_0023A878->smallCapacity < next) {
-        func_001F8380(0xA);
+    if (gMdlPool->smallCapacity < next) {
+        FieldFatalError(0xA);
     }
     list->count = next;
     return &list->entries[index];
 }
 
 void *func_00209478(void) {
-    LargeList *list = D_0023A878->large;
+    LargeList *list = gMdlPool->large;
     s32 index = list->count;
     s32 next = index + 1;
 
-    if (D_0023A878->largeCapacity < next) {
-        func_001F8380(0xB);
+    if (gMdlPool->largeCapacity < next) {
+        FieldFatalError(0xB);
     }
     list->count = next;
     return &list->entries[index];

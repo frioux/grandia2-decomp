@@ -26,10 +26,10 @@ extern struct {
     Trail1CCB18 *trail;
 } gParty;
 
-extern Obj1CCB18 *func_001CEE38(s32 index);
+extern Obj1CCB18 *PartyMemberGet(s32 index);
 
 /* put the party and the leader's trail at one place */
-void func_001CCB18(f32 *pos) {
+void PartySetPositionAll(f32 *pos) {
     f32 x = pos[0];
     f32 y = pos[1];
     f32 z = pos[2];
@@ -37,7 +37,7 @@ void func_001CCB18(f32 *pos) {
     Trail1CCB18 *trail;
 
     for (i = 0; i < 4; i++) {
-        Obj1CCB18 *o = func_001CEE38(i);
+        Obj1CCB18 *o = PartyMemberGet(i);
         Model1CCB18 *m;
 
         if (o == 0) {
@@ -75,9 +75,9 @@ typedef struct  {
     Model1CCBE0 *model;
     s32 unk28;
 } Obj1CCBE0;
-extern void func_001CB8E8(Model1CCBE0 *model, s32 motion);
+extern void ObjSetMotionNumberPartyModel(Model1CCBE0 *model, s32 motion);
 
-void func_001CCBE0(Obj1CCBE0 *o, f32 speed) {
+void PartyMemberSelectMotion(Obj1CCBE0 *o, f32 speed) {
     Model1CCBE0 *m;
     if (o->flags & 0x40) {
         return;
@@ -92,11 +92,11 @@ void func_001CCBE0(Obj1CCBE0 *o, f32 speed) {
 walk:
     if (speed < 11.99f) {
         o->state = 2;
-        func_001CB8E8(m, 2);
+        ObjSetMotionNumberPartyModel(m, 2);
         NO_TAIL_CALL();
     } else {
         o->state = 3;
-        func_001CB8E8(m, 3);
+        ObjSetMotionNumberPartyModel(m, 3);
         NO_TAIL_CALL();
     }
     return;
@@ -107,6 +107,6 @@ start:
         goto walk;
     }
     o->state = 1;
-    func_001CB8E8(m, 1);
+    ObjSetMotionNumberPartyModel(m, 1);
     NO_TAIL_CALL();
 }

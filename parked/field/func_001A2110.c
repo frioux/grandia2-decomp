@@ -17,33 +17,33 @@ typedef struct {
 } Menu;
 
 extern u8 *gSaveData;
-extern Menu D_002397C0;
+extern Menu gMsgTexList;
 extern Menu gMenuTexList;
 extern Sprite D_00239900[];
 extern Sprite D_00239A50[];
 
 void *FieldHeapAlloc(s32 size);
 void FieldHeapFree(void *p);
-s32 func_00207A38(s32 partition, s32 file);
-void func_00207AB0(s32 read, s32 sectors, void *buffer);
-s32 func_00207AF8(s32 read);
-void func_001A2048(Menu *menu);
+s32 FieldAfsOpenRetry(s32 partition, s32 file);
+void FieldAfsReadStart(s32 read, s32 sectors, void *buffer);
+s32 FieldAfsGetState(s32 read);
+void MenuLoadTexture(Menu *menu);
 
 #define FileSectors(f) ((*(s32 (**)(s32))afsGetSectorsSlot)(f))
 #define FileClose(f) ((*(void (**)(s32))afsCloseSlot)(f))
 #define TextureLoad(t, pixels, format, w, h) ((*(void (**)(Texture *, void *, s32, s32, s32))njSetTextureInfoSlot)(t, pixels, format, w, h))
 #define SpriteSet(s, t, id, scale) ((*(void (**)(Sprite *, Texture *, s32, s32))njSetTextureNameSlot)(s, t, id, scale))
 
-void func_001A2110(void) {
+void MenuLoadItemTextures(void) {
     void *buffer[8];
     Texture texture[8];
     s32 i;
     for (i = 0; i < 4; i++) {
-        s32 file = func_00207A38(0xA1, i + 2);
+        s32 file = FieldAfsOpenRetry(0xA1, i + 2);
         s32 sectors = (*((s32 (**)(s32)) afsGetSectorsSlot))(file);
         buffer[i] = FieldHeapAlloc(sectors << 11);
-        func_00207AB0(file, sectors, buffer[i]);
-        while (func_00207AF8(file) != 3) {
+        FieldAfsReadStart(file, sectors, buffer[i]);
+        while (FieldAfsGetState(file) != 3) {
         }
         (*((void (**)(s32)) afsCloseSlot))(file);
         {
@@ -61,19 +61,19 @@ void func_001A2110(void) {
         }
         (*((void (**)(Sprite *, Texture *, s32, s32)) njSetTextureNameSlot))(&D_00239900[i], &texture[i], 0x88000000 + i, 0x40800000);
     }
-    D_002397C0.entries = D_00239900;
-    D_002397C0.count = 4;
-    func_001A2048(&D_002397C0);
+    gMsgTexList.entries = D_00239900;
+    gMsgTexList.count = 4;
+    MenuLoadTexture(&gMsgTexList);
     for (i = 0; i < 4; i++) {
         FieldHeapFree(buffer[i]);
     }
     if ((gSaveData[0x53E] & 0xF) != 2) {
         for (i = 0; i < 5; i++) {
-            s32 file = func_00207A38(0xA1, i + 6);
+            s32 file = FieldAfsOpenRetry(0xA1, i + 6);
             s32 sectors = (*((s32 (**)(s32)) afsGetSectorsSlot))(file);
             buffer[i] = FieldHeapAlloc(sectors << 11);
-            func_00207AB0(file, sectors, buffer[i]);
-            while (func_00207AF8(file) != 3) {
+            FieldAfsReadStart(file, sectors, buffer[i]);
+            while (FieldAfsGetState(file) != 3) {
             }
             (*((void (**)()) afsCloseSlot))(file, texture);
             {
@@ -93,7 +93,7 @@ void func_001A2110(void) {
         }
         gMenuTexList.entries = D_00239A50;
         gMenuTexList.count = 5;
-        func_001A2048(&gMenuTexList);
+        MenuLoadTexture(&gMenuTexList);
         for (i = 0; i < 5; i++) {
             FieldHeapFree(buffer[i]);
         }

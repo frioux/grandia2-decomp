@@ -6,13 +6,13 @@
 
 struct GphModel;
 struct GphPart;
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct GphModel;
 struct GphPart;
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
-void func_001EE558(struct OccEntry *);
+struct GphModel *FldObjGet(s32);
+void OccShakeForward(struct OccEntry *);
 
 typedef struct OccSound {
     f32 pos[3];
@@ -126,7 +126,7 @@ struct GphModel {
 typedef struct GphPart GphPart;
 typedef struct GphModel GphModel;
 
-void func_001EE558(OccEntry *o) {
+void OccShakeForward(OccEntry *o) {
     OccShake *s = (( OccShake *)((u8 *)(o) + 0x20));
     GphModel *e;
     GphPart *n;
@@ -135,9 +135,9 @@ void func_001EE558(OccEntry *o) {
     s32 d;
     s32 r;
 
-    e = func_0020DD80((( OccShake *)((u8 *)(o) + 0x20))->id);
+    e = FldObjGet((( OccShake *)((u8 *)(o) + 0x20))->id);
     if (s->part != 0) {
-        n = func_00216C98(e, s->part);
+        n = ChrModelFindPart(e, s->part);
     } else {
         n = ((void *)0);
     }

@@ -1,4 +1,4 @@
-/* score 2235: same size, the saved registers and extra copies of an address differ. */
+/* score 1650: same size, the saved registers and extra copies of an address differ. */
 #include "common.h"
 
 typedef struct  {
@@ -31,18 +31,18 @@ typedef struct  {
 } Vertex;
 extern Texture *njTexMemList;
 extern u32 njTexMemCount;
-extern s32 D_003E99F0;
-extern s32 D_003E99F4;
-extern s32 D_003E99F8;
+extern s32 thTexViewIndex;
+extern s32 thTexViewEnabled;
+extern s32 thTexViewBank;
 extern s32 D_00DBCE5C;
 extern char D_003FE740[];
 extern char D_003FE788[];
 extern char D_003FE798[];
-extern Pad *func_0025EAD0();
+extern Pad *pdGetPeripheral();
 extern s32 scePrintf();
 extern void njDrawTexture(Vertex *, s32, s32, s32);
 
-void func_00274648(void) {
+void thTexDebugView(void) {
     Vertex q[4];
     Pad *pad;
     Texture *t;
@@ -50,68 +50,68 @@ void func_00274648(void) {
     f32 right;
     f32 bottom;
     u32 page;
-    pad = func_0025EAD0(0, 0);
+    pad = pdGetPeripheral(0);
     z = 30000.0f;
     if (pad->pressed & 0x100) {
-        D_003E99F4 = (D_003E99F4 + 1) & 1;
+        thTexViewEnabled = (thTexViewEnabled + 1) & 1;
     }
-    if (!D_003E99F4) {
+    if (!thTexViewEnabled) {
         return;
     }
-    if ((pad->pressed & 0x4000) && (D_003E99F0 > 0)) {
-        D_00DBCE5C = D_003E99F0;
-        if ((njTexMemList[--D_003E99F0].id == (-1)) && (D_003E99F0 >= 0))
+    if ((pad->pressed & 0x4000) && (thTexViewIndex > 0)) {
+        D_00DBCE5C = thTexViewIndex;
+        if ((njTexMemList[--thTexViewIndex].id == (-1)) && (thTexViewIndex >= 0))
             do {
         }
-        while ((njTexMemList[--D_003E99F0].id == (-1)) && (D_003E99F0 >= 0));
-        if (D_003E99F0 < 0) {
-            D_003E99F0 = D_00DBCE5C;
+        while ((njTexMemList[--thTexViewIndex].id == (-1)) && (thTexViewIndex >= 0));
+        if (thTexViewIndex < 0) {
+            thTexViewIndex = D_00DBCE5C;
         }
-        t = &njTexMemList[D_003E99F0];
-        scePrintf(D_003FE740, D_003E99F0, t->unk34, t->width, t->height, t->unk2C, t->unk18, t->unk1C, t->id, t->unk40);
+        t = &njTexMemList[thTexViewIndex];
+        scePrintf(D_003FE740, thTexViewIndex, t->unk34, t->width, t->height, t->unk2C, t->unk18, t->unk1C, t->id, t->unk40);
         {
-            u32 shown = njTexMemList[D_003E99F0].page;
+            u32 shown = njTexMemList[thTexViewIndex].page;
             if (shown < 64) {
-                D_003E99F8 = shown;
+                thTexViewBank = shown;
                 scePrintf(D_003FE788, shown);
             }
         }
     }
     do {
-        if ((pad->pressed & 0x8000) && (((u32) D_003E99F0) < njTexMemCount)) {
-            D_00DBCE5C = D_003E99F0;
-            if ((njTexMemList[++D_003E99F0].id == (-1)) && (((u32) D_003E99F0) < njTexMemCount))
+        if ((pad->pressed & 0x8000) && (((u32) thTexViewIndex) < njTexMemCount)) {
+            D_00DBCE5C = thTexViewIndex;
+            if ((njTexMemList[++thTexViewIndex].id == (-1)) && (((u32) thTexViewIndex) < njTexMemCount))
                 do {
             }
-            while ((njTexMemList[++D_003E99F0].id == (-1)) && (((u32) D_003E99F0) < njTexMemCount));
-            if (!(((u32) D_003E99F0) < njTexMemCount)) {
-                D_003E99F0 = D_00DBCE5C;
+            while ((njTexMemList[++thTexViewIndex].id == (-1)) && (((u32) thTexViewIndex) < njTexMemCount));
+            if (!(((s16) thTexViewIndex) < njTexMemCount)) {
+                thTexViewIndex = D_00DBCE5C;
             }
-            t = &njTexMemList[D_003E99F0];
-            scePrintf(D_003FE798, D_003E99F0, t->unk34, t->width, t->height, t->unk2C, t->unk18, t->unk1C, t->id, t->unk40, q);
+            t = &njTexMemList[thTexViewIndex];
+            scePrintf(D_003FE798, thTexViewIndex, t->unk34, t->width, t->height, t->unk2C, t->unk18, t->unk1C, t->id, t->unk40);
             {
-                u32 shown = njTexMemList[D_003E99F0].page;
+                u32 shown = njTexMemList[thTexViewIndex].page;
                 if (shown < 64) {
-                    D_003E99F8 = shown;
+                    thTexViewBank = shown;
                     scePrintf(D_003FE788, shown);
                 }
             }
         }
     }
     while (0);
-    if ((pad->pressed & 0x1000) && (D_003E99F8 > 0)) {
-        D_003E99F8--;
-        scePrintf(D_003FE788, D_003E99F8);
+    if ((pad->pressed & 0x1000) && (thTexViewBank > 0)) {
+        thTexViewBank--;
+        scePrintf(D_003FE788, thTexViewBank);
     }
-    if ((pad->pressed & 0x2000) && (D_003E99F8 < 63)) {
-        D_003E99F8++;
-        scePrintf(D_003FE788, D_003E99F8);
+    if ((pad->pressed & 0x2000) && (thTexViewBank < 63)) {
+        thTexViewBank++;
+        scePrintf(D_003FE788, thTexViewBank);
     }
-    if (njTexMemList[D_003E99F0].id == (-1)) {
+    if (njTexMemList[thTexViewIndex].id == (-1)) {
         return;
     }
-    right = (f32) njTexMemList[D_003E99F0].width;
-    bottom = (f32) njTexMemList[D_003E99F0].height;
+    right = (f32) njTexMemList[thTexViewIndex].width;
+    bottom = (f32) njTexMemList[thTexViewIndex].height;
     q[0].x = 64.0f;
     q[0].y = 64.0f;
     q[0].z = z;
@@ -136,8 +136,8 @@ void func_00274648(void) {
     q[3].u = 1.0f;
     q[3].v = 1.0f;
     q[3].color = 0xFFFFFFFF;
-    page = njTexMemList[D_003E99F0].page;
-    njTexMemList[D_003E99F0].page = D_003E99F8;
-    njDrawTexture(q, 4, njTexMemList[D_003E99F0].id, 0);
-    njTexMemList[D_003E99F0].page = page;
+    page = njTexMemList[thTexViewIndex].page;
+    njTexMemList[thTexViewIndex].page = thTexViewBank;
+    njDrawTexture(q, 4, njTexMemList[thTexViewIndex].id, 0);
+    njTexMemList[thTexViewIndex].page = page;
 }

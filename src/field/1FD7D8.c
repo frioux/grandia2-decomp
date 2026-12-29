@@ -12,7 +12,7 @@ static inline s32 IsMapAt(MapList *list, s32 index, u16 map) {
 }
 
 /* whether a map is in the list of maps */
-s32 func_001FD7D8(s32 map) {
+s32 FieldMapListHas(s32 map) {
     s32 i;
 
     for (i = 0; i < gFieldMapList->count; i++) {

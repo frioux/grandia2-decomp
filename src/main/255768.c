@@ -10,11 +10,11 @@ typedef struct {
     s32 unk18[13];
     s16 open;
 } F;
-extern void func_00279E00(void);
+extern void iopBusyWait(void);
 extern void iopUpdate(void);
 extern s32 fsSeek(s32, s32);
 
-s32 func_00255768(F *f, s32 offset, s32 whence) {
+s32 gdFsSeek(F *f, s32 offset, s32 whence) {
     long size;
     s32 pos;
 
@@ -42,7 +42,7 @@ s32 func_00255768(F *f, s32 offset, s32 whence) {
         return -0x11;
     }
     while (pos != fsSeek(f->handle, pos)) {
-        func_00279E00();
+        iopBusyWait();
         iopUpdate();
     }
     return 0;

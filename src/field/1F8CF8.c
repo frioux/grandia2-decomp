@@ -2,7 +2,7 @@
 #include "slots.h"
 
 extern void func_001F8C88(s32 *, s32);
-extern void func_00207D28(s32 *);
+extern void FieldGdFsCloseRetry(s32 *);
 extern s32 D_00239400;
 extern s32 D_0023A348;
 extern s32 D_0023A34C;
@@ -19,7 +19,7 @@ void func_001F8CF8(void) {
     D_0023A350 = func_00254E40((*(s32 *)((u8 *)(&D_00239400) + 4)), 0x190);
     D_0023A34C = func_00254E40((*(s32 *)((u8 *)(&D_00239400) + 8)), 0x40);
     D_0023A354 = func_00254E40((*(s32 *)((u8 *)(&D_00239400) + 0xC)), 0x10);
-    func_00207D28(&D_00244550);
+    FieldGdFsCloseRetry(&D_00244550);
     func_001F8C88(&D_00244558, D_0023A348);
     func_001F8C88(&D_00244560, D_0023A350);
     func_001F8C88(&D_00244568, D_0023A34C);

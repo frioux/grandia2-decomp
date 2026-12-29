@@ -22,8 +22,8 @@ typedef struct Vertex {
     u32 color;
 } Vertex;
 
-extern Grid *D_0023948C;
-extern Vertex *D_0023A3D4;
+extern Grid *gFieldTransitionGrid;
+extern Vertex *gFieldWorkBuffer;
 extern u8 D_00247268[];
 extern s32 D_00247210;
 extern u8 D_00239460[];
@@ -40,29 +40,29 @@ void func_001FC290(s32 mode) {
     case 1:
         for (i = 0; i < 15; i++) {
             for (j = 0; j < 20; j++) {
-                D_0023948C->at[i][j].x += D_0023948C->from[i][j].x;
-                D_0023948C->at[i][j].y += D_0023948C->from[i][j].y;
+                gFieldTransitionGrid->at[i][j].x += gFieldTransitionGrid->from[i][j].x;
+                gFieldTransitionGrid->at[i][j].y += gFieldTransitionGrid->from[i][j].y;
             }
         }
         break;
     case 2:
         for (i = 0; i < 15; i++) {
             for (j = 0; j < 20; j++) {
-                D_0023948C->at[i][j].x += D_0023948C->from[i][j].x;
-                D_0023948C->at[i][j].y += D_0023948C->from[i][j].y;
-                D_0023948C->from[i][j].x += D_0023948C->speed[i][j].x;
-                D_0023948C->from[i][j].y += D_0023948C->speed[i][j].y;
-                D_0023948C->speed[i][j].y += 0.8f;
+                gFieldTransitionGrid->at[i][j].x += gFieldTransitionGrid->from[i][j].x;
+                gFieldTransitionGrid->at[i][j].y += gFieldTransitionGrid->from[i][j].y;
+                gFieldTransitionGrid->from[i][j].x += gFieldTransitionGrid->speed[i][j].x;
+                gFieldTransitionGrid->from[i][j].y += gFieldTransitionGrid->speed[i][j].y;
+                gFieldTransitionGrid->speed[i][j].y += 0.8f;
             }
         }
         break;
     case 3:
         for (i = 0; i < 15; i++) {
             for (j = 0; j < 20; j++) {
-                D_0023948C->at[i][j].x += D_0023948C->from[i][j].x;
-                D_0023948C->at[i][j].y += D_0023948C->from[i][j].y;
-                D_0023948C->from[i][j].x += D_0023948C->speed[i][j].x;
-                D_0023948C->from[i][j].y += D_0023948C->speed[i][j].y;
+                gFieldTransitionGrid->at[i][j].x += gFieldTransitionGrid->from[i][j].x;
+                gFieldTransitionGrid->at[i][j].y += gFieldTransitionGrid->from[i][j].y;
+                gFieldTransitionGrid->from[i][j].x += gFieldTransitionGrid->speed[i][j].x;
+                gFieldTransitionGrid->from[i][j].y += gFieldTransitionGrid->speed[i][j].y;
             }
         }
         break;
@@ -70,7 +70,7 @@ void func_001FC290(s32 mode) {
     (*(void (**)(u8 *))njSetTextureSlot)(D_00247268);
     (*(void (**)(s32, s32, s32, u8 *))func_0025B508Slot)(0x2010, D_00247210, 0x40000000, D_00239460);
     if (mode == 0) {
-        full = D_0023A3D4;
+        full = gFieldWorkBuffer;
         full[0].x = 0;
         full[0].y = 0;
         full[0].z = 0.5f;
@@ -98,26 +98,26 @@ void func_001FC290(s32 mode) {
     } else {
         for (i = 0; i < 15; i++) {
             for (j = 0; j < 20; j++) {
-                q[0].x = (f32)(j * 32) + D_0023948C->at[i][j].x;
-                q[0].y = (f32)(i * 32) + D_0023948C->at[i][j].y;
+                q[0].x = (f32)(j * 32) + gFieldTransitionGrid->at[i][j].x;
+                q[0].y = (f32)(i * 32) + gFieldTransitionGrid->at[i][j].y;
                 q[0].u = j * 0.05f;
                 q[0].v = i * (1.0f / 15.0f);
                 q[0].z = 0.5f;
                 q[0].color = 0xFFFFFFFF;
-                q[1].x = (f32)(j * 32) + D_0023948C->at[i][j].x;
-                q[1].y = (f32)(i * 32) + 32.0f + D_0023948C->at[i][j].y;
+                q[1].x = (f32)(j * 32) + gFieldTransitionGrid->at[i][j].x;
+                q[1].y = (f32)(i * 32) + 32.0f + gFieldTransitionGrid->at[i][j].y;
                 q[1].u = j * 0.05f;
                 q[1].z = 0.5f;
                 q[1].v = (i + 1) * (1.0f / 15.0f);
                 q[1].color = 0xFFFFFFFF;
-                q[2].x = (f32)(j * 32) + 32.0f + D_0023948C->at[i][j].x;
-                q[2].y = (f32)(i * 32) + D_0023948C->at[i][j].y;
+                q[2].x = (f32)(j * 32) + 32.0f + gFieldTransitionGrid->at[i][j].x;
+                q[2].y = (f32)(i * 32) + gFieldTransitionGrid->at[i][j].y;
                 q[2].z = 0.5f;
                 q[2].u = (j + 1) * 0.05f;
                 q[2].v = i * (1.0f / 15.0f);
                 q[2].color = 0xFFFFFFFF;
-                q[3].x = (f32)(j * 32) + 32.0f + D_0023948C->at[i][j].x;
-                q[3].y = (f32)(i * 32) + 32.0f + D_0023948C->at[i][j].y;
+                q[3].x = (f32)(j * 32) + 32.0f + gFieldTransitionGrid->at[i][j].x;
+                q[3].y = (f32)(i * 32) + 32.0f + gFieldTransitionGrid->at[i][j].y;
                 q[3].u = (j + 1) * 0.05f;
                 q[3].z = 0.5f;
                 q[3].v = (i + 1) * (1.0f / 15.0f);

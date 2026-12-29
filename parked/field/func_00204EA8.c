@@ -4,11 +4,11 @@
 
 extern void MsgTextCopy();
 extern void EvtScnrFlagSet();
-extern s32 func_001BEDE0();
-extern void *func_001CCAD0();
+extern s32 PlayTimeSessionSeconds();
+extern void *PartyLeaderGetPosition();
 extern s32 D_00236D28;
 extern u16 *D_00236E40;
-extern u8 D_002397FD;
+extern u8 gDebugEnabled;
 extern s32 camField;
 extern void *gSaveData;
 extern s32 gMembers;
@@ -101,7 +101,7 @@ void func_00204EA8(u8 *arg0) {
     (*(s16 *)((u8 *)(arg0) + 0xE)) = 0;
     (*(s16 *)((u8 *)(arg0) + 0xE82)) = 0;
     *D_00236E40 = gFieldMap;
-    temp_v1_3 = (*(s32 *)((u8 *)(temp_s2) + 0)) + (func_001BEDE0(D_00236E40, temp_a1_2, var_a2_2, temp_a1) * 0x1E);
+    temp_v1_3 = (*(s32 *)((u8 *)(temp_s2) + 0)) + (PlayTimeSessionSeconds(D_00236E40, temp_a1_2, var_a2_2, temp_a1) * 0x1E);
     (*(s32 *)((u8 *)(arg0) + 0x10)) = temp_v1_3;
     if (temp_v1_3 > 0x066FF2E2) {
         (*(s32 *)((u8 *)(arg0) + 0x10)) = 0x066FF2E2;
@@ -116,7 +116,7 @@ void func_00204EA8(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x50)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x14));
     (*(s32 *)((u8 *)(arg0) + 0x54)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x18));
     (*(s32 *)((u8 *)(arg0) + 0x58)) = (s32) (*(s32 *)((u8 *)(temp_s2) + 0x1C));
-    temp_v0 = func_001CCAD0((*(u16 *)((u8 *)(&D_00236D28) + 4)));
+    temp_v0 = PartyLeaderGetPosition((*(u16 *)((u8 *)(&D_00236D28) + 4)));
     (*(f32 *)((u8 *)(arg0) + 0x60)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0));
     (*(s32 *)((u8 *)(arg0) + 0x6C)) = (s32) (*(s32 *)((u8 *)(&camField) + 0x54));
     var_a2_3 = 0;
@@ -208,7 +208,7 @@ void func_00204EA8(u8 *arg0) {
     } while (var_a2_5 < 0xAU);
     (*(f32 *)((u8 *)(arg0) + 0xE6C)) = (f32) (*(f32 *)((u8 *)(temp_s2) + 0x65C));
     (*(u8 *)((u8 *)(arg0) + 0xE70)) = (u8) (*(u8 *)((u8 *)(temp_s2) + 0x668));
-    EvtScnrFlagSet(0x8C8, D_002397FD, var_a2_5, &D_0023A378);
+    EvtScnrFlagSet(0x8C8, gDebugEnabled, var_a2_5, &D_0023A378);
     (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0x834, temp_s5, 0x400);
     (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0xC34, temp_fp, 0x100);
     (*(s32 (**)(s32, void *, s32))memcpySlot)(arg0 + 0xD34, sp58, 0x20);

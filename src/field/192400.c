@@ -3,7 +3,7 @@
 extern u8 *gSaveData;
 extern u8 D_00236DFD; /* the script's condition */
 
-u8 *MsgReadU16(u8 *p, u16 *value);
+u8 *EvtScnrReadU16(u8 *p, u16 *value);
 void EvtScnrFlagSet(s32 flag, s32 value); /* writes a game flag */
 s32 EvtScnrFlagGet(s32 flag);             /* reads one */
 
@@ -12,12 +12,12 @@ s32 SaveFlagTest(u16 flag) {
 }
 
 /* Script code 0x0B: clears, sets or tests a game flag. */
-u8 *ScriptFlagOp(u8 *p) {
+u8 *EvtScnrOpFlag(u8 *p) {
     u16 operand;
     s32 flag;
     u32 op;
 
-    p = MsgReadU16(p, &operand);
+    p = EvtScnrReadU16(p, &operand);
     op = operand;
     flag = op & 0x1FFF;
     op >>= 13;

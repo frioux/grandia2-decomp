@@ -2,6 +2,6 @@
 
 extern s32 *mapWallList;
 
-s32 func_001DB870(void) {
+s32 MapWallGetCount(void) {
     return *mapWallList;
 }

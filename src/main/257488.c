@@ -8,20 +8,20 @@ extern char D_003FC098[];
 extern f32 D_002E71B8;
 extern f32 D_002E71BC;
 extern f32 D_002E71C0;
-extern s32 D_002E71A8;
-extern f32 D_002E71AC;
+extern s32 njCnkShapeMotion;
+extern f32 njCnkShapeFrame;
 extern s32 D_002E71B0;
-extern f32 D_002E71D0;
-extern f32 D_002E71D4;
-extern f32 D_002E71D8;
-extern f32 D_002E71C4;
-extern f32 D_002E71C8;
-extern f32 D_002E71CC;
-extern f32 D_002E71DC;
-extern f32 D_002E71E0;
-extern f32 D_002E7384;
-extern f32 D_002E7388;
-extern f32 D_002E738C;
+extern f32 njCnkEasyLightX;
+extern f32 njCnkEasyLightY;
+extern f32 njCnkEasyLightZ;
+extern f32 njCnkEasyLightColorR;
+extern f32 njCnkEasyLightColorG;
+extern f32 njCnkEasyLightColorB;
+extern f32 njCnkEasyLightIntensity;
+extern f32 njCnkEasyLightAmbientIntensity;
+extern f32 njCnkEasyMultiAmbientR;
+extern f32 njCnkEasyMultiAmbientG;
+extern f32 njCnkEasyMultiAmbientB;
 
 void njCnkMotionTransformZXY(void) {
     scePrintf(D_003FC048);
@@ -45,31 +45,31 @@ void func_002574C8(f32 fparg0, f32 fparg1, f32 fparg2) {
     D_002E71C0 = fparg2;
 }
 
-void func_002574E8(s32 arg0, s32 arg1, f32 fparg0) {
-    D_002E71A8 = arg0;
-    D_002E71AC = fparg0;
+void njCnkSetShapeMotion(s32 arg0, s32 arg1, f32 fparg0) {
+    njCnkShapeMotion = arg0;
+    njCnkShapeFrame = fparg0;
     D_002E71B0 = arg1;
 }
 
 void njCnkSetEasyLight(f32 fparg0, f32 fparg1, f32 fparg2) {
-    D_002E71D0 = fparg0;
-    D_002E71D4 = fparg1;
-    D_002E71D8 = fparg2;
+    njCnkEasyLightX = fparg0;
+    njCnkEasyLightY = fparg1;
+    njCnkEasyLightZ = fparg2;
 }
 
 void njCnkSetEasyLightColor(f32 fparg0, f32 fparg1, f32 fparg2) {
-    D_002E71C4 = fparg0;
-    D_002E71C8 = fparg1;
-    D_002E71CC = fparg2;
+    njCnkEasyLightColorR = fparg0;
+    njCnkEasyLightColorG = fparg1;
+    njCnkEasyLightColorB = fparg2;
 }
 
 void njCnkSetEasyLightIntensity(f32 fparg0, f32 fparg1) {
-    D_002E71DC = fparg0;
-    D_002E71E0 = fparg1;
+    njCnkEasyLightIntensity = fparg0;
+    njCnkEasyLightAmbientIntensity = fparg1;
 }
 
 void njCnkSetEasyMultiAmbient(f32 fparg0, f32 fparg1, f32 fparg2) {
-    D_002E7384 = fparg0;
-    D_002E7388 = fparg1;
-    D_002E738C = fparg2;
+    njCnkEasyMultiAmbientR = fparg0;
+    njCnkEasyMultiAmbientG = fparg1;
+    njCnkEasyMultiAmbientB = fparg2;
 }

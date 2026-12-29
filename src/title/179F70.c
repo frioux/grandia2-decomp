@@ -2,10 +2,10 @@
 #include "slots.h"
 
 extern void func_001852A0(s32);
-extern s32 D_00187B28;
+extern s32 gCardPorts;
 
-void func_00179F70(void) {
-    func_001852A0(D_00187B28);
+void CardExit(void) {
+    func_001852A0(gCardPorts);
     do {
 
     } while (mcCheckSync() != 0);

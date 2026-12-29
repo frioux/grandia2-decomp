@@ -40,11 +40,11 @@ void func_00218CE8(void) {
     S218CE8Light *light;
     f32 *q;
     func_002574C8(D_0024945C->color[0] * D_0024945C->intensity, D_0024945C->color[1] * D_0024945C->intensity, D_0024945C->color[2] * D_0024945C->intensity);
-    func_00257580(4);
-    func_00257968(4);
+    njCnkSetEasyMultiLight(4);
+    njCnkSetSimpleMultiLight(4);
     func_0025DC70();
-    func_0025DD90(4);
-    func_0025DD20(1);
+    njCnkSetGaMultiLightNum(4);
+    njCnkSetGaMultiExtraColorSwitch(1);
     func_0025E0B8(0);
     q = &D_00249470.x;
     q++;

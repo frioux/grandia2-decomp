@@ -33,20 +33,20 @@ typedef struct Area {
     f32 rise;
 } Area;
 
-void func_001E0850(Vec4 *, f32 *);
-void func_001E07E0(Vec4 *, Vec4 *, f32 *);
-void func_001E0760(Vec4 *, Vec4 *, Vec4 *);
+void VecCopyEvtArea(Vec4 *, f32 *);
+void VecMulEvtArea(Vec4 *, Vec4 *, f32 *);
+void VecAddEvtArea(Vec4 *, Vec4 *, Vec4 *);
 void MtxTranslateVec(Vec4 *);
 void MtxRotateVec(s32 *);
 void MtxScaleV(f32 *);
-void func_00232880(void *, void *, u32);
-void func_00232BD8(Vec4 *, Vec4 *, u32);
+void DbgDrawBox(void *, void *, u32);
+void DbgDrawLine(Vec4 *, Vec4 *, u32);
 void func_00232C68(void *, u32, f32);
-void func_00232D88(Vec4 *, u32, f32, f32);
+void DbgDrawCylinder(Vec4 *, u32, f32, f32);
 void func_00232F68(Vec4 *, Vec4 *, Vec4 *, u32);
 
 /* Draws one event area, for debugging. */
-s32 func_001E1C48(Area *o) {
+s32 EvtAreaDebugDraw(Area *o) {
     Vec4 a, b, c, d;
     Vec4 pos, offset, size;
     u32 color;
@@ -70,38 +70,38 @@ s32 func_001E1C48(Area *o) {
     case 0:
         if (o->flags & 4) {
             (*(void (**)(void))njPushMatrixExSlot)();
-            func_001E0850(&offset, o->offset);
+            VecCopyEvtArea(&offset, o->offset);
             MtxTranslateVec(&pos);
             MtxRotateVec(o->turn);
             if (o->flags & 8) {
                 MtxScaleV(o->scale);
             }
-            func_00232880(o->offset, o->size, color);
+            DbgDrawBox(o->offset, o->size, color);
             njPopMatrixEx();
         } else if (o->flags & 8) {
             size.x = o->size[0] * o->scale[0];
             size.y = o->size[1] * o->scale[0];
             size.z = o->size[2] * o->scale[0];
-            func_00232880(&pos, &size, color);
+            DbgDrawBox(&pos, &size, color);
         } else {
-            func_00232880(&pos, o->size, color);
+            DbgDrawBox(&pos, o->size, color);
         }
         break;
     case 1:
-        func_001E0850(&a, o->size);
-        func_001E0850(&b, &o->width);
+        VecCopyEvtArea(&a, o->size);
+        VecCopyEvtArea(&b, &o->width);
         if (o->flags & 8) {
-            func_001E07E0(&a, &a, o->scale);
-            func_001E0760(&a, &a, &pos);
-            func_001E07E0(&b, &b, o->scale);
-            func_001E0760(&b, &b, &pos);
+            VecMulEvtArea(&a, &a, o->scale);
+            VecAddEvtArea(&a, &a, &pos);
+            VecMulEvtArea(&b, &b, o->scale);
+            VecAddEvtArea(&b, &b, &pos);
         } else {
-            func_001E0760(&a, &a, &pos);
-            func_001E0760(&b, &b, &pos);
+            VecAddEvtArea(&a, &a, &pos);
+            VecAddEvtArea(&b, &b, &pos);
         }
-        func_001E0850(&c, &a.x);
-        func_001E0850(&d, &b.x);
-        func_00232BD8(&a, &b, color);
+        VecCopyEvtArea(&c, &a.x);
+        VecCopyEvtArea(&d, &b.x);
+        DbgDrawLine(&a, &b, color);
         c.y += o->rise;
         d.y += o->rise;
         func_00232F68(&a, &b, &c, color);
@@ -112,15 +112,15 @@ s32 func_001E1C48(Area *o) {
         a.y = o->size[1] + pos.y;
         a.z = o->size[2] + pos.z;
         if (o->flags & 8) {
-            func_00232D88(&a, color, o->width * o->scale[0], o->height * o->scale[1]);
+            DbgDrawCylinder(&a, color, o->width * o->scale[0], o->height * o->scale[1]);
         } else {
-            func_00232D88(&a, color, o->width, o->height);
+            DbgDrawCylinder(&a, color, o->width, o->height);
         }
         break;
     case 3:
         if (o->flags & 4) {
             (*(void (**)(void))njPushMatrixExSlot)();
-            func_001E0850(&offset, o->offset);
+            VecCopyEvtArea(&offset, o->offset);
             MtxTranslateVec(&pos);
             MtxRotateVec(o->turn);
             if (o->flags & 8) {
@@ -135,7 +135,7 @@ s32 func_001E1C48(Area *o) {
             size.z = o->size[2] * s;
             func_00232C68(&pos, color, o->radius * s);
         } else {
-            func_00232880(&pos, o->size, color);
+            DbgDrawBox(&pos, o->size, color);
         }
         break;
     }

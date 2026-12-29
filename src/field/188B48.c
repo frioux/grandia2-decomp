@@ -1,26 +1,26 @@
 #include "common.h"
 
 extern u16 gMenuPage;
-extern void func_00186738(void);
-extern void func_00186F10(void);
-extern void func_00187920(void);
+extern void DebugSaveTotalsInput(void);
+extern void DebugItemCountsInput(void);
+extern void DebugMemberStatsInput(void);
 
-void func_00188B48(void) {
+void DebugStatusEditInput(void) {
     switch (gMenuPage) {
     case 0xFFFF:
-        func_00186738();
+        DebugSaveTotalsInput();
         break;
     case 0x0:
     case 0x100:
     case 0x110:
     case 0x120:
     case 0x130:
-        func_00186F10();
+        DebugItemCountsInput();
         break;
     case 0x3000:
     case 0x3100:
     case 0x3110:
-        func_00187920();
+        DebugMemberStatsInput();
         break;
     }
 }

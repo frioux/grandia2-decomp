@@ -46,19 +46,19 @@ typedef struct MoveCam {
     s16 b;
 } MoveCam;
 
-void *func_0020DD80(s16);
-void *func_00216C98(void *, s16);
-void func_001E70E0(void *, f32 *);
-void func_001E6970(void *, f32 *);
-void *func_001E1B18(s16);
-void func_001E7890(void *, f32 *);
+void *FldObjGet(s16);
+void *ChrModelFindPart(void *, s16);
+void ChrObjGetPositionOccOp(void *, f32 *);
+void ObjGetPositionOccOp(void *, f32 *);
+void *EvtAreaGet(s16);
+void EvtAreaGetPosOccOp(void *, f32 *);
 void *FldPointLightGet(s16);
-void func_001E79F0(void *, f32 *);
-MoveFlare *func_0021F738(s16);
+void LightGetPositionOccOp(void *, f32 *);
+MoveFlare *FldBgFindById(s16);
 MoveArea *func_001F3BD0(s16);
 void OccEnd(OccEntry *);
-void func_00224BD8(s32);
-void func_00224B10(s16 *, s16 *, f32 *, f32 *);
+void FldLensFlareSetOn(s32);
+void FldLensFlareGet(s16 *, s16 *, f32 *, f32 *);
 s32 SndAlloc(s16);
 void SndPlay(s32, s16);
 
@@ -83,26 +83,26 @@ void func_001E8058(OccEntry *o) {
     case 4:
         switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
         case 0:
-            m = func_0020DD80(s->id);
+            m = FldObjGet(s->id);
             if (m == 0) {
                 goto fail;
             }
             if (o->flags & 0x100) {
-                void *part = func_00216C98(m, s->part);
+                void *part = ChrModelFindPart(m, s->part);
                 if (part == 0) {
                     goto fail;
                 }
-                func_001E70E0(part, s->from);
+                ChrObjGetPositionOccOp(part, s->from);
             } else {
-                func_001E6970(m, s->from);
+                ObjGetPositionOccOp(m, s->from);
             }
             break;
         case 1: {
-            void *e = func_001E1B18(s->id);
+            void *e = EvtAreaGet(s->id);
             if (e == 0) {
                 goto fail;
             }
-            func_001E7890(e, s->from);
+            EvtAreaGetPosOccOp(e, s->from);
             break;
         }
         case 3: {
@@ -110,11 +110,11 @@ void func_001E8058(OccEntry *o) {
             if (l == 0) {
                 goto fail;
             }
-            func_001E79F0(l, s->from);
+            LightGetPositionOccOp(l, s->from);
             break;
         }
         case 4:
-            f = func_0021F738(s->id);
+            f = FldBgFindById(s->id);
             if (f == 0) {
                 goto fail;
             }
@@ -138,8 +138,8 @@ void func_001E8058(OccEntry *o) {
             f32 v[4];
             f32 w[4];
             s16 cam[2];
-            func_00224BD8(0);
-            func_00224B10(&cam[0], &cam[1], v, w);
+            FldLensFlareSetOn(0);
+            FldLensFlareGet(&cam[0], &cam[1], v, w);
             s->from[0] = v[0];
             s->from[1] = v[1];
             s->from[2] = v[2];
@@ -149,8 +149,8 @@ void func_001E8058(OccEntry *o) {
             f32 v[4];
             f32 w[4];
             s16 cam[2];
-            func_00224BD8(1);
-            func_00224B10(&cam[0], &cam[1], v, w);
+            FldLensFlareSetOn(1);
+            FldLensFlareGet(&cam[0], &cam[1], v, w);
             s->from[0] = w[0];
             s->from[1] = w[1];
             s->from[2] = 0;

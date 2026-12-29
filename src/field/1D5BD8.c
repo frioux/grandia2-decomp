@@ -3,7 +3,7 @@
 extern f32 VuVecDot();
 extern f32 InvSqrt(f32);
 
-void func_001D5BD8(void *arg0) {
+void VecRotateQuarterTenantAi(void *arg0) {
     f32 temp_f0;
 
     temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
@@ -11,7 +11,7 @@ void func_001D5BD8(void *arg0) {
     *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
 }
 
-void func_001D5BF0(void *arg0) {
+void VecNormalizeTenantAi(void *arg0) {
     f32 temp_f0;
     temp_f0 = InvSqrt(VuVecDot(arg0, arg0));
     *((f32 *) (((u8 *) arg0) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) * temp_f0);

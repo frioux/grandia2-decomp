@@ -21,7 +21,7 @@ typedef struct {
     f32 d;
 } View;
 
-void func_0026B088(View *view, f32 *px, f32 *py) {
+void thScrollTransformPoint(View *view, f32 *px, f32 *py) {
     f32 x = (*px) - view->originX;
     f32 y = (*py) - view->originY;
     if (view->squashed == 1) {

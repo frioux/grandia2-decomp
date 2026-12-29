@@ -1,7 +1,7 @@
 #include "common.h"
 #include "sd.h"
 
-s32 func_0027A960(void) {
+s32 sdUnused1(void) {
     return 0;
 }
 
@@ -11,7 +11,7 @@ typedef struct {
     u32 time;
 } SdVolumeRequest;
 
-s32 func_0027A968(SdVolumeRequest *request) {
+s32 sdCheckFadeParams(SdVolumeRequest *request) {
     if (request->volume >= 256) {
         return -9;
     }

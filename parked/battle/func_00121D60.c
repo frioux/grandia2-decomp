@@ -40,15 +40,15 @@ void func_00121D60(s32 mode, f32 amount) {
     s32 k;
     s32 slot;
     if (D_16D730.index[2] != 16) {
-        func_00257580(4);
+        njCnkSetEasyMultiLight(4);
     } else
         if (D_16D730.index[1] != D_16D730.index[2]) {
-        func_00257580(3);
+        njCnkSetEasyMultiLight(3);
     } else
         if (D_16D730.index[0] != D_16D730.index[1]) {
-        func_00257580(2);
+        njCnkSetEasyMultiLight(2);
     } else {
-        func_00257580(1);
+        njCnkSetEasyMultiLight(1);
     }
     light = &btlLight;
     if ((light->level > 0.0f) && (light->sunScale > 0.0f)) {
@@ -57,7 +57,7 @@ void func_00121D60(s32 mode, f32 amount) {
         } else {
             njCnkSetEasyMultiLightColor(1, (((light->sun[0] * light->sunScale) * light->level) * (1.0f - D_16D730.fade)) * D_0016D724, (((light->sun[1] * light->sunScale) * light->level) * (1.0f - D_16D730.fade)) * D_0016D724, (((light->sun[2] * light->sunScale) * light->level) * (1.0f - D_16D730.fade)) * D_0016D724);
         }
-        func_002578B0(light->aim[0], light->aim[1], light->aim[2]);
+        njCnkSetEasyMultiLightVector(light->aim[0], light->aim[1], light->aim[2]);
         njCnkSetEasyMultiLightSwitch(1, 1);
     } else {
         njCnkSetEasyMultiLightSwitch(1, 0);

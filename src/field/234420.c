@@ -23,7 +23,7 @@ typedef struct  {
     } entries[1];
 } S234420Table;
 
-void func_00234420(S234420Node *node, S234420Table *table) {
+void ChrModelRemapTextureIds(S234420Node *node, S234420Table *table) {
     u16 entryId;
     s16 *p;
     s32 op;
@@ -59,7 +59,7 @@ void func_00234420(S234420Node *node, S234420Table *table) {
                 }
             }
             if (node->child != 0) {
-                func_00234420(node->child, table);
+                ChrModelRemapTextureIds(node->child, table);
             }
             node = node->next;
         }

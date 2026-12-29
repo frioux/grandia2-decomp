@@ -15,7 +15,7 @@ extern EntryTable *chrTenants;
 
 /* the entry at an index, and the one with an id */
 
-Entry98 *func_001D5238(s32 id) {
+Entry98 *ChrTenantFindById(s32 id) {
     s32 i;
 
     for (i = 0; i < chrTenants->count; i++) {

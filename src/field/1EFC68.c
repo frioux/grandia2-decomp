@@ -18,24 +18,24 @@ typedef struct Player {
     Step step;
 } Player;
 
-void *func_0020DD80(s32);
-s32 func_002346A8(void *, s32, s32);
+void *FldObjGet(s32);
+s32 ChrModelSwapTexture(void *, s32, s32);
 
-void func_001EFC68(Player *p) {
+void OccTexAnimForward(Player *p) {
     Step *s = &p->step;
-    void *m = func_0020DD80(*(s16 *)s);
+    void *m = FldObjGet(*(s16 *)s);
 
     if (s->wait > 0) {
         s->wait--;
         p->busy = 1;
     } else if ((u32)s->pos < (u32)s->end) {
         s->wait = s->frames;
-        func_002346A8(m, s->pos, s->pos + 1);
+        ChrModelSwapTexture(m, s->pos, s->pos + 1);
         p->busy = 1;
         s->pos++;
     } else if (s->pos == s->end && !(p->flags & 0x40)) {
         s->wait = s->frames;
-        func_002346A8(m, s->pos, s->loop);
+        ChrModelSwapTexture(m, s->pos, s->loop);
         p->busy = 1;
         s->pos = s->loop;
     } else {

@@ -17,7 +17,7 @@ void func_0193CFD0(s32 a0) {
     M(s32, v8, 0x8)++;
     if (*(f32 *)v8 <= 0.0f) {
         func_00121848(M(s32, v8, 0xc));
-        func_001250C8(0.0f);
+        EnvShadowSetLightBlend(0.0f);
         vC = 0;
         while (vC < 4) {
             M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8) = ((M(s32, (s32)((u8 *)&((struct { u8 b[0x254]; } *)(*(s32 *)btlUnitsPtr))[vC]), 0x8)) & (-5));
@@ -25,6 +25,6 @@ void func_0193CFD0(s32 a0) {
         }
     } else {
         func_00121AB0(M(s32, v8, 0xc), (*(f32 *)v8 * (((((f32)(syRand())) / 32768.0f) * 0.2f) + 0.8f)));
-        func_001250C8(*(f32 *)v8);
+        EnvShadowSetLightBlend(*(f32 *)v8);
     }
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_0023A878;
+extern s32 gMdlPool;
 
-void func_002093F8(s32 value) {
-    D_0023A878 = value;
+void MdlPoolSelect(s32 value) {
+    gMdlPool = value;
 }

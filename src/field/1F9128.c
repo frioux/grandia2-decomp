@@ -3,22 +3,22 @@
 
 extern char D_00244580[];
 extern s32 D_0023A34C;
-extern s32 func_00207D00(char *, s32);
-extern s32 func_00207BD8(s32, s32, void *);
-extern s32 func_00233D00(void *);
+extern s32 FieldGdFsOpen(char *, s32);
+extern s32 FieldGdFsRead(s32, s32, void *);
+extern s32 TexEntryLoad(void *);
 
-/* reads a file whole and hands it to func_00233D00 */
+/* reads a file whole and hands it to TexEntryLoad */
 void func_001F9128(void) {
     s32 info[2];
-    s32 file = func_00207D00(D_00244580, D_0023A34C);
+    s32 file = FieldGdFsOpen(D_00244580, D_0023A34C);
     void *data;
 
-    (*(s32 (**)(s32, s32 *)) func_00254F70Slot)(file, &info[0]);
-    func_00254F60(file, &info[1]);
+    (*(s32 (**)(s32, s32 *)) gdFsGetFileSizeSlot)(file, &info[0]);
+    gdFsGetFileSctSize(file, &info[1]);
     data = (*(void *(**)(s32)) memAllocSlot)(info[1] << 11);
-    while (func_00207BD8(file, info[1], data) != 0) {
+    while (FieldGdFsRead(file, info[1], data) != 0) {
     }
     gdFsClose(file);
-    func_00233D00(data);
+    TexEntryLoad(data);
     memFree(data);
 }

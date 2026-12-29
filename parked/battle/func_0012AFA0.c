@@ -96,7 +96,7 @@ void func_0012AFA0(void) {
             u8 *model = D_0016D8E8.models;
             for (i = 0; i < D_0016D8E8.modelCount; i++) {
                 (*((s32 (**)(Object0012AFA0 *, u8 *, s32, s32, s32)) njSetTextureInfoSlot))(object, PackEntry(D_00161878, i), 0, 0, 0);
-                found = (*((u32 *(**)(s32 *, s32 *, s32)) func_00259FA8Slot))(work.first, work.second, object->words[0]);
+                found = (*((u32 *(**)(s32 *, s32 *, s32)) njLoadPvrHeaderSlot))(work.first, work.second, object->words[0]);
                 if (found != 0) {
                     found[-2] |= 0x8000;
                 }

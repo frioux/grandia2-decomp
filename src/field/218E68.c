@@ -51,25 +51,25 @@ void func_00218E68(void) {
     y = D_0023AF44 * D_0023AF38;
     z = D_0023AF48 * D_0023AF38;
     njCnkSetEasyMultiAmbient(x, y, z);
-    func_00257948(x, y, z);
+    njCnkSetSimpleMultiAmbient(x, y, z);
     njCnkSetGaMultiAmbient(x, y, z);
     camera = (f32 *)(D_00249458 + 0x40);
-    func_002578B0(camera[1], camera[2], camera[3]);
+    njCnkSetEasyMultiLightVector(camera[1], camera[2], camera[3]);
     njCnkSetEasyMultiLightColor(1, src->scale[0] * D_0023AF34, src->scale[1] * D_0023AF34,
                                                src->scale[2] * D_0023AF34);
-    (*(void (**)(f32, f32, f32))func_0025E0A0Slot)(src->position[0], src->position[1], src->position[2]);
-    func_0025DDC0(1, src->scale[0] * D_0023AF34, src->scale[1] * D_0023AF34,
+    (*(void (**)(f32, f32, f32))njCnkSetGaMultiLightVectorSlot)(src->position[0], src->position[1], src->position[2]);
+    njCnkSetGaMultiLightColor(1, src->scale[0] * D_0023AF34, src->scale[1] * D_0023AF34,
                                                src->scale[2] * D_0023AF34);
     src = (S218E68Source *)(D_0024945C + 0x98);
     if (src->flags & 1) {
-        func_0025DD20(1);
+        njCnkSetGaMultiExtraColorSwitch(1);
     } else {
-        func_0025DD20(0);
+        njCnkSetGaMultiExtraColorSwitch(0);
     }
-    func_0025DD30(src->scale[0], src->scale[1], src->scale[2]);
+    njCnkSetGaMultiExtraColor(src->scale[0], src->scale[1], src->scale[2]);
     njCnkSetEasyMultiLightMatrices();
-    func_002579A8();
+    njCnkSetSimpleMultiLightMatrices();
     func_0025E018(D_00249470[0], D_00249470[1], D_00249470[2]);
     func_0025E030(D_00249460[0], D_00249460[1], D_00249460[2]);
-    func_0025DE00();
+    njCnkSetGaMultiLightMatrices();
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00279E00(void) {
+void iopBusyWait(void) {
     s32 var_v0;
 
     var_v0 = 0x270F;

@@ -4,7 +4,7 @@ extern char D_003FCE90[];
 extern void scePrintf(char *);
 extern char D_003FCEA8[];
 extern char D_003FCEC0[];
-extern s32 D_002E7514;
+extern s32 thDrawFrameCallback;
 extern char D_003FCEE0[];
 extern char D_003FCEF0[];
 extern char D_003FCF08[];
@@ -24,7 +24,7 @@ void njSetEORCallBackFunction(void) {
 }
 
 void func_0025CC48(s32 value) {
-    D_002E7514 = value;
+    thDrawFrameCallback = value;
 }
 
 void njSetEasyLight(void) {

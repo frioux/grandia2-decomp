@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 *func_002047A8(s32 arg0) {
+s32 *McOperationName(s32 arg0) {
     switch (arg0) {
     case 1:
         return STR_00244960;

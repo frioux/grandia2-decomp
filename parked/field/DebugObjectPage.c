@@ -75,7 +75,7 @@ extern s8 D_00239803;
 
 DebugObject *DebugFindModel(s32 kind, s32 id);
 DebugPart *func_0021C850(DebugObject *object, s32 index);
-void func_00232880(Vec3 *pos, Vec3 *size, s32 color);
+void DbgDrawBox(Vec3 *pos, Vec3 *size, s32 color);
 
 void DebugObjectPage(void) {
     DebugObject *object;
@@ -308,7 +308,7 @@ void DebugObjectPage(void) {
             (*((void (**)(void)) njPushMatrixExSlot))();
             (*((void (**)(Vec3 *)) njTranslateVSlot))(&object->pos);
             (*((void (**)(Angle3 *, s32)) njRotateExSlot))(&object->rot, 0);
-            func_00232880(&object->unk54, &size, 0xFFC0C0C0);
+            DbgDrawBox(&object->unk54, &size, 0xFFC0C0C0);
             njPopMatrixEx();
         }
     }

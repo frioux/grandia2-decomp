@@ -7,7 +7,7 @@ typedef struct {
     f32 dx, dy, dz;
 } Mover;
 
-void func_001E6700(Mover *m, f32 *pos) {
+void ObjMoveToOccOp(Mover *m, f32 *pos) {
     f32 x = pos[0];
     f32 y = pos[1];
     f32 z = pos[2];

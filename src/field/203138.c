@@ -26,19 +26,19 @@ typedef struct {
     s32 kind;
     Area area;
 } Node;
-extern Node *func_001DB8B0(s32);
-extern void func_001DB830(Node *);
-extern void func_00207828(u32, s32);
+extern Node *MapWallAllocChain(s32);
+extern void MapWallAdd(Node *);
+extern void NoteLogAdd(u32, s32);
 
 /* Makes a node for each area of the map from its range of points, with their
  * middle and the square root of the farthest distance. */
-void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
+void MapWallBuildChains(AreaRecord *records, PointXZ *points, s32 count) {
     s32 i;
     s32 n;
     for (i = 0; i < count; i++) {
         s32 first = records[i].first;
         s32 length = (records[i].last - first) + 1;
-        Node *node = func_001DB8B0(length);
+        Node *node = MapWallAllocChain(length);
         Area *area;
         f32 sumZ;
         f32 sumX;
@@ -49,7 +49,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
         f32 z;
         s32 j;
         if (node == ((void *) 0)) {
-            func_00207828(0x80001, 0);
+            NoteLogAdd(0x80001, 0);
             break;
         }
         sumZ = 0.0f;
@@ -68,7 +68,7 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
             area->points[j].z = z;
             sumZ += z;
             if ((lastX == x) && (lastZ == z)) {
-                func_00207828(0x80000, 0);
+                NoteLogAdd(0x80000, 0);
             }
             lastX = x;
             lastZ = z;
@@ -89,6 +89,6 @@ void func_00203138(AreaRecord *records, PointXZ *points, s32 count) {
         area->centerX = sumX;
         area->centerZ = sumZ;
         area->radius = sqrtf(radius);
-        func_001DB830(node);
+        MapWallAdd(node);
     }
 }

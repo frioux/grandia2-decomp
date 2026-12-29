@@ -12,7 +12,7 @@ typedef struct {
 extern void *memcpy(void *, const void *, u32);
 
 /* Lay a save file out in a buffer: the header, then its data. */
-u32 OccLoad(Head *out, Head *head) {
+u32 mcMakeSaveImage(Head *out, Head *head) {
     *out++ = *head;
     memcpy(out, head->data, head->size);
     return (head->size + 0x25F) >> 9;

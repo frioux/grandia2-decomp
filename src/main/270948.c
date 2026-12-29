@@ -7,19 +7,19 @@ typedef struct Block {
     s32 size;
     s32 frames;
 } Block;
-extern Block **D_00BBB30C;
-extern Block *D_00BBB308;
-extern s32 D_00BBB318;
-extern Block *func_002707E8(void);
+extern Block **gsMemList;
+extern Block *gsMemSpareList;
+extern s32 gsMemFreeUnits;
+extern Block *gsMemNodeGet(void);
 
-s32 func_00270948(s32 size) {
-    Block *b = *D_00BBB30C;
+s32 gsMemAlloc(s32 size) {
+    Block *b = *gsMemList;
     Block *n;
     s32 count = ((size >> 2) + 0x3F) >> 6;
 
     while (1) {
         if (b->size == count) {
-            D_00BBB318 -= count;
+            gsMemFreeUnits -= count;
             b->size = count | 0x80000000;
             return b->addr;
         }
@@ -28,14 +28,14 @@ s32 func_00270948(s32 size) {
         }
         b = b->next;
     }
-    b = *D_00BBB30C;
+    b = *gsMemList;
     while (b->size <= count) {
         if (b->next == 0) {
             return -3;
         }
         b = b->next;
     }
-    n = func_002707E8();
+    n = gsMemNodeGet();
     n->next = b;
     n->size = count | 0x80000000;
     n->prev = b->prev;
@@ -46,12 +46,12 @@ s32 func_00270948(s32 size) {
     if (n->prev != 0) {
         n->prev->next = n;
     }
-    D_00BBB318 -= count;
+    gsMemFreeUnits -= count;
     return n->addr;
 }
 
 /* allocates GS memory for a w by h texture in pixel format psm */
-s32 func_00270A58(s32 w, s32 h, u32 psm) {
+s32 gsMemAllocTexture(s32 w, s32 h, u32 psm) {
     s32 size;
 
     if (w == h && h <= 0x40) {
@@ -74,5 +74,5 @@ s32 func_00270A58(s32 w, s32 h, u32 psm) {
         size <<= 2;
         break;
     }
-    return func_00270948(size);
+    return gsMemAlloc(size);
 }

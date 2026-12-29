@@ -3,10 +3,10 @@
 
 extern s32 gDebugScenarioPage;
 extern void DebugScenarioSelect(void);
-extern void func_00184320(void);
+extern void DebugMessageTestPage(void);
 extern void MsgClose(void);
-extern void func_00184998(void);
-extern void func_00184C40(s32);
+extern void DebugMessageStatePage(void);
+extern void DebugFlagsTestPage(s32);
 
 s32 DebugScenarioPage(void) {
     (*(s32 (**)(s32, char *))njPrintSlot)(0x20002, STR_0023DB00);
@@ -15,26 +15,26 @@ s32 DebugScenarioPage(void) {
         DebugScenarioSelect();
         break;
     case 1:
-        func_00184320();
+        DebugMessageTestPage();
         break;
     case 2:
         MsgClose();
         gDebugScenarioPage = 0;
         break;
     case 3:
-        func_00184998();
+        DebugMessageStatePage();
         break;
     case 4:
-        func_00184C40(0);
+        DebugFlagsTestPage(0);
         break;
     case 5:
-        func_00184C40(1);
+        DebugFlagsTestPage(1);
         break;
     case 6:
-        func_00184C40(2);
+        DebugFlagsTestPage(2);
         break;
     case 7:
-        func_00184C40(3);
+        DebugFlagsTestPage(3);
         break;
     }
     return gDebugScenarioPage + 1;

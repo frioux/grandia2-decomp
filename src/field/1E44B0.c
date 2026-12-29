@@ -20,11 +20,11 @@ typedef struct GphModel {
     u16 partCount;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
-void func_001E44B0(struct OccEntry *);
+struct GphModel *FldObjGet(s32);
+void OccRotateBegin(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
 typedef f32 FMATRIX[4][4] __attribute__((aligned(16)));
@@ -128,7 +128,7 @@ typedef struct OccEntry {
     u16 unk1E;
     OccParams params;
 } OccEntry;
-void func_001E44B0(OccEntry *obj) {
+void OccRotateBegin(OccEntry *obj) {
     OccTween *s = &obj->params.tween;
     GphModel *e;
     GphPart *part;
@@ -137,10 +137,10 @@ void func_001E44B0(OccEntry *obj) {
 
     if (s->target == 0) {
         if (obj->flags & 0x100) {
-            e = func_0020DD80(s->id);
+            e = FldObjGet(s->id);
             if (e != ((void *)0)) {
                 for (i = s->part; i <= s->last; i++) {
-                    part = func_00216C98(e, i);
+                    part = ChrModelFindPart(e, i);
                     if (part != ((void *)0)) {
                         part->flags &= ~2;
                     }
@@ -148,7 +148,7 @@ void func_001E44B0(OccEntry *obj) {
             }
         } else {
             for (i = 0; i < s->last + 1; i++) {
-                e2 = func_0020DD80(s->id + i);
+                e2 = FldObjGet(s->id + i);
                 if (e2 != ((void *)0)) {
                     e2->flags &= ~2;
                 }

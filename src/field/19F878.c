@@ -1,14 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 width;
-    s32 height;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-} Box;
+#include "field_text.h"
 
 extern s32 gTextWork;
 extern s32 D_00236E7C;
@@ -18,16 +9,15 @@ void TextFill(s32 texture, s32 value, s32 size);
 void FontCodeFromSjis(u16 *glyph, u16 *sjis);
 void FontDrawGlyph(u16 glyph, s32 width, s32 x, s32 y);
 s32 FontIsHalfWidth(u16 code);
-void TextUploadRect(Box *box);
 
 /* Draws a line of Shift-JIS text. */
-void TextDrawSjis(u8 *text, s32 x, s32 y, s32 width) {
+void TextDrawSjis(u8 *text, void *texture, s32 page, s32 width) {
     s32 column = 0;
 
     if (text != NULL) {
         u16 glyph;
         u16 code;
-        Box box;
+        TextRect rect;
 
         TextFill(gTextWork, 0, 0x20000);
         TextFill(D_00236E7C, 0, 0x2000);
@@ -48,13 +38,13 @@ void TextDrawSjis(u8 *text, s32 x, s32 y, s32 width) {
                 column += 1;
             }
         }
-        box.x = x;
-        box.y = y;
-        box.height = 0x18;
-        box.width = width;
-        box.unk18 = width;
-        box.unk10 = 0;
-        box.unk14 = 0;
-        TextUploadRect(&box);
+        rect.texture = texture;
+        rect.page = page;
+        rect.height = 0x18;
+        rect.width = width;
+        rect.stride = width;
+        rect.x = 0;
+        rect.y = 0;
+        TextUploadRect(&rect);
     }
 }

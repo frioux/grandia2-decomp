@@ -23,7 +23,7 @@ typedef struct {
     u8 pad1[7];
 } S23B188;
 
-extern void func_00208BF0(void *);
+extern void FieldHeapFree(void *);
 extern S23B184 *D_0023B184;
 extern S23B188 *D_0023B188;
 extern s32 D_0023B18C;
@@ -33,11 +33,11 @@ extern s32 D_0023B19C;
 extern s32 D_0023B1A0;
 extern s32 D_0023B1C8;
 
-void func_00223798(void) {
+void FldRainFree(void) {
     if (D_0023B1A0 > 0) {
-        func_00208BF0((void *)D_0023B18C);
-        func_00208BF0(D_0023B188);
-        func_00208BF0(D_0023B184);
+        FieldHeapFree((void *)D_0023B18C);
+        FieldHeapFree(D_0023B188);
+        FieldHeapFree(D_0023B184);
         D_0023B18C = 0;
         D_0023B188 = 0;
         D_0023B184 = 0;
@@ -51,11 +51,11 @@ void func_00223798(void) {
 
 extern f32 D_0023B1AC;
 extern f32 D_0023B1A4;
-extern S223830Cam *func_00212DB8(void);
+extern S223830Cam *CamGet(void);
 extern f32 OccRandSpread(f32);
 
-void func_00223830(s32 i) {
-    S223830Cam *cam = func_00212DB8();
+void FldRainDropSpawn(s32 i) {
+    S223830Cam *cam = CamGet();
     S23B184 *e;
     Vec223830 *pos;
 

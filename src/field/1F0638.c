@@ -52,16 +52,16 @@ typedef struct OnceFlags {
 
 extern u8 *D_00236E44;
 extern s32 D_002397F4;
-s32 func_001F33D8(s16, s16, s32);
-OnceChr *func_001CEE38(s32);
-OnceChr *func_0020D248(s32);
-void func_001CF6F8(void);
-void func_00222178(s32 *);
-void func_00222400(f32 *, f32 *, f32 *, f32 *);
-FogMap *func_001FCDD8(void);
+s32 EvtFlagSetByType(s16, s16, s32);
+OnceChr *PartyMemberGet(s32);
+OnceChr *PartyGetMemberById(s32);
+void PartyTrailRefill(void);
+void FogGetColor(s32 *);
+void FogGetRange(f32 *, f32 *, f32 *, f32 *);
+FogMap *FldCamConfigGet(void);
 void func_0022C0A8(void);
 void func_0022FAE0(void);
-OnceFlags *func_001CBB48(void);
+OnceFlags *PartyGetState(void);
 
 void func_001F0638(OccEntry *o) {
     OccOnce *s = (OccOnce *)((u8 *)(o) + 0x20);
@@ -79,19 +79,19 @@ void func_001F0638(OccEntry *o) {
     switch (((OccOnce *)((u8 *)(o) + 0x20))->kind) {
     case 0:
         if ((u16)(s->type - 4) < 3) {
-            func_001F33D8(s->type, s->id, s->on);
+            EvtFlagSetByType(s->type, s->id, s->on);
         }
         break;
     case 1:
-        func_001F33D8(1, 0xF0, s->on);
+        EvtFlagSetByType(1, 0xF0, s->on);
         if (s->on != 0) {
             D_002397F4 |= 1;
         }
         if (o->flags & 0x100) {
-            func_001F33D8(1, 0xC2, s->on);
+            EvtFlagSetByType(1, 0xC2, s->on);
         }
         {
-            OnceChr *p = func_001CEE38(0);
+            OnceChr *p = PartyMemberGet(0);
             p->vel[0] = 0;
             p->vel[1] = 0;
             p->vel[2] = 0;
@@ -99,7 +99,7 @@ void func_001F0638(OccEntry *o) {
         break;
     case 2:
         for (i = 1; i < 8; i++) {
-            e = func_0020D248(i);
+            e = PartyGetMemberById(i);
             if (e != 0) {
                 if (s->on == 0) {
                     e->stop = 0;
@@ -112,12 +112,12 @@ void func_001F0638(OccEntry *o) {
             }
         }
         if (s->on == 0) {
-            func_001CF6F8();
+            PartyTrailRefill();
         }
         break;
     case 3:
-        func_00222178(&c);
-        func_00222400(z, range, &z[1], &range[1]);
+        FogGetColor(&c);
+        FogGetRange(z, range, &z[1], &range[1]);
         s->colorFrom[0] = (c >> 16) & 0xFF;
         s->colorFrom[1] = (c >> 8) & 0xFF;
         s->colorFrom[2] = c & 0xFF;
@@ -125,7 +125,7 @@ void func_001F0638(OccEntry *o) {
         s->rangeFrom[1] = range[1];
         s->zFrom[0] = z[0];
         s->zFrom[1] = z[1];
-        fog = (FogEntry *)(*D_00236E44 * 0x74 + (s32)func_001FCDD8()->entries);
+        fog = (FogEntry *)(*D_00236E44 * 0x74 + (s32)FldCamConfigGet()->entries);
         cr = fog->color[0] * 255.0f;
         cg = fog->color[1] * 255.0f;
         cb = fog->color[2] * 255.0f;
@@ -150,7 +150,7 @@ void func_001F0638(OccEntry *o) {
         func_0022FAE0();
         break;
     case 6:
-        p = func_001CBB48();
+        p = PartyGetState();
         if (s->on == 0) {
             p->flags &= ~1;
         } else {

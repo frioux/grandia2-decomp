@@ -9,21 +9,21 @@ typedef struct {
     s32 b;
 } Pair;
 extern char D_003FA920[], D_003FA938[];
-extern s32 D_002AF458;
-extern Pair D_002AF450;
+extern s32 sysCardSlotStateChanged;
+extern Pair sysCardSlotState;
 extern s32 printf(const char *, ...);
-extern void func_002544B0(void *);
-extern void func_002507F0(void);
-extern void func_002530E0(s32, s32, s32, s32);
-extern s32 func_002508A0(void);
+extern void mcSetCompleteCallback(void *);
+extern void sysCardEventCallback(void);
+extern void mcInit(s32, s32, s32, s32);
+extern s32 sysCardCheckResult(void);
 extern void initAlert(void);
 extern void njSetBackColor(s32, s32, s32);
 extern void func_00250C18(s32);
-extern void func_00250C20(s32);
-extern void func_00250C10(void);
+extern void drawAlert(s32);
+extern void exitAlert(void);
 extern void njWaitVSync(void);
-extern void func_002544E8(s32);
-extern Pad *func_002510F8(s32);
+extern void mcStat(s32);
+extern Pad *padGetPeripheral(s32);
 extern void mcCheckSync(void);
 
 void checkSaveArea(void) {
@@ -31,20 +31,20 @@ void checkSaveArea(void) {
     Pad *pad;
 
     printf(D_003FA920);
-    func_002544B0(func_002507F0);
-    func_002530E0(0, 0, 0, 0);
-    if (func_002508A0() != 8) {
+    mcSetCompleteCallback(sysCardEventCallback);
+    mcInit(0, 0, 0, 0);
+    if (sysCardCheckResult() != 8) {
         initAlert();
         njSetBackColor(0, 0, 0);
-        r = func_002508A0();
+        r = sysCardCheckResult();
         func_00250C18(r);
         goto top;
     changed:
         func_00250C18(r);
-        printf(D_003FA938, D_002AF450.a, D_002AF450.b);
-        D_002AF458 = 0;
+        printf(D_003FA938, sysCardSlotState.a, sysCardSlotState.b);
+        sysCardSlotStateChanged = 0;
     frame:
-        func_00250C20(r);
+        drawAlert(r);
         if (pad->buttons & 4) {
             goto quit;
         }
@@ -54,19 +54,19 @@ void checkSaveArea(void) {
         {
             njWaitVSync();
         top:
-            func_002544E8(0);
-            pad = func_002510F8(0);
-            if (D_002AF458 == 0) {
+            mcStat(0);
+            pad = padGetPeripheral(0);
+            if (sysCardSlotStateChanged == 0) {
                 goto frame;
             }
-            r = func_002508A0();
+            r = sysCardCheckResult();
             if (r != 8) {
                 goto changed;
             }
         }
     quit:
-        func_00250C10();
+        exitAlert();
     }
-    func_002544B0(0);
+    mcSetCompleteCallback(0);
     mcCheckSync();
 }

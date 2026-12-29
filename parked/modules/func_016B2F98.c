@@ -17,7 +17,7 @@ void func_016B2F98(s32 a0) {
     v4 = M(s32, a0, 0x14);
     njSetTexture((v4 + 20));
     njSetTextureNum(0);
-    func_00258DE8((v4 + 0x10b8), 4, 1);
+    njDrawTexture3DH((v4 + 0x10b8), 4, 1);
     v10 = 0;
     while (v10 < 2) {
         switch (v10) {
@@ -34,7 +34,7 @@ void func_016B2F98(s32 a0) {
             if (M(s32, v8, 0x70)) {
                 njSetTexture((s32)((u8 *)&((struct { u8 pad[100]; struct { u8 b[8]; } e[1]; } *)v4)->e[M(s32, v8, 0x84)]));
                 njSetTextureNum(0);
-                func_00258DE8(v8, 4, 1);
+                njDrawTexture3DH(v8, 4, 1);
             }
             v8 = (v8 + 168);
             if (!((u32)v8 < vC)) goto done;

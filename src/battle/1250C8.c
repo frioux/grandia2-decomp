@@ -2,7 +2,7 @@
 
 extern f32 envShadowLightBlend;
 
-void func_001250C8(f32 value) {
+void EnvShadowSetLightBlend(f32 value) {
     if (value < 0.0f) {
         envShadowLightBlend = 0.0f;
     } else if (1.0f <= value) {

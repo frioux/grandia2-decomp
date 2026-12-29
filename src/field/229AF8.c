@@ -9,7 +9,7 @@ typedef struct GphWipe {
     s8 frame;
 } GphWipe;
 extern GphWipe gphWipe;
-void func_00229AF8(s8 arg0, s8 arg1, s8 arg2) {
+void GphWipeStart(s8 arg0, s8 arg1, s8 arg2) {
     gphWipe.active = 1;
     gphWipe.type = arg0;
     gphWipe.dir = arg1;

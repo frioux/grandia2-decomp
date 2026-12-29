@@ -20,7 +20,7 @@ extern s32 func_00122A10(u8 *, s32);
 void func_0012B4E8(Unk12B4E8 *node, u8 *data) {
     for (;; data += 0x10) {
         if (func_00122A10(data, D_0016D8E8) == 0) {
-            (*(void (**)(s32))njCnkEasyDrawModelSlot)(node->unk4);
+            njCnkEasyDrawModel(node->unk4);
         } else {
             (*(void (**)(s32))njCnkEasyMultiDrawModelSlot)(node->ref->unk4);
         }

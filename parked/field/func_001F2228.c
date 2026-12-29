@@ -1,7 +1,7 @@
 /* score 660. */
 #include "common.h"
 
-void func_001F2228(s32 *angle) {
+void OccWrapAngles3(s32 *angle) {
     s32 i;
     s32 *p;
     for (i = 0; i < 3; i++) {

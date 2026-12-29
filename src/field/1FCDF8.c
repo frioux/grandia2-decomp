@@ -10,14 +10,14 @@ typedef struct {
     s32 angle;
 } Camera;
 
-extern s16 D_00247288;
+extern s16 gFieldCamZoomMode;
 extern Camera camField;
 extern f32 D_00239E2C;
-extern f32 func_00212F00(s32);
+extern f32 CamFovDistance(s32);
 
 /* Puts the camera at one of its three distances. */
-void func_001FCDF8(s32 zoom) {
-    D_00247288 = zoom;
+void FieldCamSetZoomMode(s32 zoom) {
+    gFieldCamZoomMode = zoom;
     switch (zoom) {
     case 0:
         camField.distance = 2400.0f;
@@ -35,5 +35,5 @@ void func_001FCDF8(s32 zoom) {
         njSetCameraAngle(camField.view, 0x888);
         break;
     }
-    D_00239E2C = func_00212F00(camField.unk20);
+    D_00239E2C = CamFovDistance(camField.unk20);
 }

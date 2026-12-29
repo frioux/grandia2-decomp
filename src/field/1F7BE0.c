@@ -16,23 +16,23 @@ typedef struct Character {
     Vec position;
     f32 unk18;
 } Character;
-extern Character *func_001F6940(void);
-extern void func_001F6AF8(Character *);
+extern Character *FldMoveCmdAlloc(void);
+extern void FldMoveCmdGlobalAppend(Character *);
 
 s16 FldMoveCmdGlobalAdd23(void) {
-    Character *character = func_001F6940();
+    Character *character = FldMoveCmdAlloc();
 
     character->state = 0;
     character->unk5 = 0;
     character->unk6 = 0;
     character->group = 2;
     character->member = 3;
-    func_001F6AF8(character);
+    FldMoveCmdGlobalAppend(character);
     return character->id;
 }
 
 s16 FldMoveCmdGlobalAdd31(f32 *position, f32 arg1) {
-    Character *character = func_001F6940();
+    Character *character = FldMoveCmdAlloc();
     character->group = 3;
     character->state = 0;
     character->member = 1;
@@ -41,6 +41,6 @@ s16 FldMoveCmdGlobalAdd31(f32 *position, f32 arg1) {
     character->position.y = *position;
     character->position.z = position[1];
     character->unk18 = arg1;
-    func_001F6AF8(character);
+    FldMoveCmdGlobalAppend(character);
     return character->id;
 }

@@ -30,12 +30,12 @@ extern char D_004018D0[];
 extern s32 D_004018F0;
 extern s32 D_004018F4;
 extern s32 D_004018F8;
-extern s32 D_004018AC;
+extern s32 sndInitDone;
 extern s32 D_004018EC;
-extern s32 D_00401A44;
+extern s32 sndLastVblank;
 extern s32 sndVolumeCurve[];
-extern s32 D_003F4400[];
-extern s32 D_003F4800[];
+extern s32 sndFadeInStep[];
+extern s32 sndFadeOutRate[];
 extern char D_003F4EB8[];
 extern char D_003F4EE8[];
 extern s32 sndListenerPos[];
@@ -74,8 +74,8 @@ s32 SndDriverInit(Header *header) {
     for (i = 0; i < 0x100; i++) {
         sndVolumeCurve[i] = ((s32) (powf(D_00401704, (f32) i) * k)) - 57;
         b = (b * 9800) / 10000;
-        D_003F4800[i] = 10000 - c;
-        D_003F4400[i] = a;
+        sndFadeOutRate[i] = 10000 - c;
+        sndFadeInStep[i] = a;
         a = 10000 / (i + 1);
         c = (b * 9850) / 10000;
     }
@@ -117,7 +117,7 @@ s32 SndDriverInit(Header *header) {
     sndListenerDir.b = 0;
     sndListenerDir.c = 1.0f;
     SndPcmMonitorOff();
-    D_004018AC = 1;
-    D_00401A44 = vblankCount();
+    sndInitDone = 1;
+    sndLastVblank = vblankCount();
     return 0;
 }

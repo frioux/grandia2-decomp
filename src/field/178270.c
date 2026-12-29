@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_light.h"
 
-void func_00178270(FieldLight *light, f32 *a, f32 *b) {
+void LightGetIntensity(FieldLight *light, f32 *a, f32 *b) {
     *a = light->unk3C[0];
     *b = light->unk3C[1];
 }
@@ -11,7 +11,7 @@ void func_00178288(FieldLight *light, f32 a, f32 b) {
     light->unk34[1] = b;
 }
 
-void func_00178298(FieldLight *light, f32 a, f32 b) {
+void LightSetRange(FieldLight *light, f32 a, f32 b) {
     light->unk1C[0] = a;
     light->unk1C[1] = b;
 }

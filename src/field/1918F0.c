@@ -3,19 +3,21 @@
 f32 VuVecDot(f32 *a, f32 *b); /* dot product */
 f32 InvSqrt(f32 x);  /* 1 / sqrt */
 
-void VecRotateQuarter(f32 *v) {
-    f32 x = -v[2];
+void VecRotateQuarter(void *arg0) {
+    f32 temp_f0;
 
-    v[2] = v[0];
-    v[0] = x;
+    temp_f0 = -*(f32 *)((u8 *)(arg0) + 8);
+    *(f32 *)((u8 *)(arg0) + 8) = (f32) *(f32 *)((u8 *)(arg0) + 0);
+    *(f32 *)((u8 *)(arg0) + 0) = temp_f0;
 }
 
 void VecNormalize(f32 *v) {
-    f32 scale = InvSqrt(VuVecDot(v, v));
+    f32 s;
 
-    v[0] *= scale;
-    v[1] *= scale;
-    v[2] *= scale;
+    s = InvSqrt(VuVecDot(v, v));
+    v[0] *= s;
+    v[1] *= s;
+    v[2] *= s;
 }
 
 void VecCross(f32 *r, f32 *a, f32 *b) {

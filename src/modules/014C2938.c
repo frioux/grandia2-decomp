@@ -48,7 +48,7 @@ void func_014C2938(s32 a0) {
                 M(f32, M(s32, v4, 0x8), 0x20) = M(f32, M(s32, v4, 0x8), 0x28) = (v34 * M(f32, v4, 0x50));
                 M(f32, M(s32, v4, 0x8), 0x24) = (v34 * 0.9f);
                 func_014C26D8(v4, v8);
-                func_00257580(2);
+                njCnkSetEasyMultiLight(2);
                 njCnkSetEasyMultiLightSwitch(1, 1);
                 njCnkSetEasyMultiLightColor(1, v30, v30, v30);
                 func_002578D0(1, v10[0], v10[1], v10[2]);
@@ -73,15 +73,15 @@ void func_014C2938(s32 a0) {
                 njColorBlendingMode(0, 11);
                 njColorBlendingMode(1, 9);
                 v30 = (v30 * -1.0f);
-                func_00257968(2);
-                func_00257B48(1, 1);
-                func_00257978(1, v30, v30, v30);
+                njCnkSetSimpleMultiLight(2);
+                njCnkSetSimpleMultiLightSwitch(1, 1);
+                njCnkSetSimpleMultiLightColor(1, v30, v30, v30);
                 func_00257B88(1, v10[0], v10[1], v10[2]);
-                func_00257B48(2, 1);
-                func_00257978(2, v30, v30, v30);
+                njCnkSetSimpleMultiLightSwitch(2, 1);
+                njCnkSetSimpleMultiLightColor(2, v30, v30, v30);
                 func_00257B88(2, (-v10[0]), (-v10[1]), (-v10[2]));
-                func_00257948(1.0f, 1.0f, 1.0f);
-                func_002579A8();
+                njCnkSetSimpleMultiAmbient(1.0f, 1.0f, 1.0f);
+                njCnkSetSimpleMultiLightMatrices();
                 njSetTexture(M(s32, v4, 0x14));
                 njCnkSimpleMultiDrawObject(M(s32, v4, 0x10));
                 M(f32, M(s32, v4, 0x18), 0x8) = v20[0];
@@ -134,7 +134,7 @@ void func_014C2938(s32 a0) {
             M(f32, v50, 0x8) = (v30 + (v54 + v58));
             M(s32, v50, 0x14) = M(s32, vC, 0x80);
             M(s32, v50, 0x18) = M(s32, vC, 0x84);
-            func_00258DE8(vC, 4, 1);
+            njDrawTexture3DH(vC, 4, 1);
         }
         vC = (vC + 140);
     }

@@ -12,11 +12,11 @@ typedef struct {
 } E;
 
 extern E dbgWindows[];
-extern s32 D_01141ED0[];
-extern s32 D_00401A58;
+extern s32 dbgWindowLayers[];
+extern s32 dbgWindowCount;
 
 /* Open a window in a layer of the list. */
-E *func_00290550(s32 x, s32 y, s32 w, s32 h, s32 z, s32 title) {
+E *dbgWindowOpen(s32 x, s32 y, s32 w, s32 h, s32 z, s32 title) {
     s32 n;
     s32 head;
 
@@ -25,24 +25,24 @@ E *func_00290550(s32 x, s32 y, s32 w, s32 h, s32 z, s32 title) {
     if (n >= 0x41 || z >= 0x41) {
         return 0;
     }
-    head = D_01141ED0[z];
+    head = dbgWindowLayers[z];
     dbgWindows[n].z = z;
     dbgWindows[n].flags = 5;
-    D_01141ED0[z] = n;
+    dbgWindowLayers[z] = n;
     z++;
     dbgWindows[n].next = dbgWindows[head].next;
     dbgWindows[head].next = n;
     dbgWindows[n].prev = head;
     dbgWindows[dbgWindows[n].next].prev = n;
-    while (dbgWindows[n].prev == D_01141ED0[z] && z < 0x40) {
-        D_01141ED0[z] = n;
+    while (dbgWindows[n].prev == dbgWindowLayers[z] && z < 0x40) {
+        dbgWindowLayers[z] = n;
         z++;
     }
     if (title != 0) {
         dbgWindows[n].flags |= 0x10;
         y++;
     }
-    D_00401A58++;
+    dbgWindowCount++;
     dbgWindows[n].x = x;
     dbgWindows[n].y = y;
     dbgWindows[n].w = w;

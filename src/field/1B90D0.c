@@ -25,15 +25,15 @@ typedef struct {
 
 #define njSetConstantMaterialFn (*(void (**)(Argb *))njSetConstantMaterialSlot)
 
-extern Speaker D_00236D10[3];
+extern Speaker gMsgPortraits[3];
 extern SpeakerAnims D_00240D90;
 extern NJS_TEXANIM D_002421B8[];
-extern NJS_TEXLIST D_002397B8;
-extern NJS_TEXLIST D_002397C0;
+extern NJS_TEXLIST msgFaceTexList;
+extern NJS_TEXLIST gMsgTexList;
 extern NJS_TEXLIST D_002397C8;
 
 /* draws each speaker's face and the name box under it */
-void func_001B90D0(void) {
+void MsgDrawPortraits(void) {
     NJS_SPRITE sprite;
     SpeakerAnims anims = D_00240D90;
     Argb argb;
@@ -50,12 +50,12 @@ void func_001B90D0(void) {
     sprite.sy = 1.0f;
     sprite.p.z = 0.0f;
     for (i = 0; i < 3; i++) {
-        if (D_00236D10[i].state == 0xFF) {
+        if (gMsgPortraits[i].state == 0xFF) {
             continue;
         }
-        if (D_00236D10[i].state == 1) {
+        if (gMsgPortraits[i].state == 1) {
             sprite.tanim = anims.anim;
-            switch (D_00236D10[i].place >> 4) {
+            switch (gMsgPortraits[i].place >> 4) {
             case 0:
                 sprite.p.x = 40.0f;
                 sprite.p.y = 220.0f;
@@ -77,40 +77,40 @@ void func_001B90D0(void) {
                 sprite.p.y = 220.0f;
                 break;
             }
-            if (D_00236D10[i].face != 0xFF) {
-                sprite.tlist = &D_002397B8;
-                if (D_00236D10[i].blink & 1) {
-                    D_00236D10[i].blink++;
+            if (gMsgPortraits[i].face != 0xFF) {
+                sprite.tlist = &msgFaceTexList;
+                if (gMsgPortraits[i].blink & 1) {
+                    gMsgPortraits[i].blink++;
                 }
-                D_00236D10[i].blink &= 3;
-                if (D_00236D10[i].blink == 2) {
+                gMsgPortraits[i].blink &= 3;
+                if (gMsgPortraits[i].blink == 2) {
                     anims.anim[0].texid = i * 2 + 1;
                 } else {
                     anims.anim[0].texid = i * 2;
                 }
                 DrawSprite2D(&sprite, 0, -1.2f, 0x22);
             }
-            if (D_00236D10[i].length != 0 && D_00236D10[i].place == 0 && D_00236D10[i].unk3 == 0) {
+            if (gMsgPortraits[i].length != 0 && gMsgPortraits[i].place == 0 && gMsgPortraits[i].unk3 == 0) {
                 sprite.tlist = &D_002397C8;
                 sprite.p.y += 103.0f;
-                if (D_00236D10[i].boxBlink & 1) {
-                    D_00236D10[i].boxBlink++;
+                if (gMsgPortraits[i].boxBlink & 1) {
+                    gMsgPortraits[i].boxBlink++;
                 }
-                D_00236D10[i].boxBlink &= 3;
-                if (D_00236D10[i].boxBlink == 2) {
+                gMsgPortraits[i].boxBlink &= 3;
+                if (gMsgPortraits[i].boxBlink == 2) {
                     anims.anim[1].texid = 5;
                 } else {
                     anims.anim[1].texid = 4;
                 }
                 DrawSprite2D(&sprite, 1, -1.1f, 0x22);
-                sprite.tlist = &D_002397C0;
+                sprite.tlist = &gMsgTexList;
                 sprite.tanim = D_002421B8;
                 sprite.p.x = 16.0f;
                 sprite.p.y -= 4.0f;
-                if (D_00236D10[i].length < 8) {
+                if (gMsgPortraits[i].length < 8) {
                     width = 0x60;
                 } else {
-                    width = D_00236D10[i].length * 12;
+                    width = gMsgPortraits[i].length * 12;
                 }
                 DrawSprite2D(&sprite, 4, -1.11f, 0x22);
                 width += 0x30;
@@ -124,8 +124,8 @@ void func_001B90D0(void) {
                 }
             }
         }
-        if (D_00236D10[i].state == 2) {
-            D_00236D10[i].state = 0xFF;
+        if (gMsgPortraits[i].state == 2) {
+            gMsgPortraits[i].state = 0xFF;
         }
     }
 }

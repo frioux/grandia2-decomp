@@ -91,10 +91,10 @@ extern s32 D_00246644;
 s32 OccGetCount(void);
 Occasion *OccGet(s32 index);
 void OccWake(s16 index);
-void func_001E40D8(s16 index);
-void func_001E4128(s16 index);
-s32 func_0020DD80(s16 id);
-s32 func_00216C98(s32 model, s16 bone);
+void OccStopLoop(s16 index);
+void OccSleep(s16 index);
+s32 FldObjGet(s16 id);
+s32 ChrModelFindPart(s32 model, s16 bone);
 void ObjGetPositionC(s32 model, Vector *out);
 void ObjGetRotationC(s32 model, Vector *out);
 void ObjGetScaleC(s32 model, Vector *out);
@@ -149,14 +149,14 @@ void DebugOccPage(void) {
             if (gFieldPad->held & 0x82) {
                 OccWake(D_00236BBC);
             } else if (gFieldPad->held & 0x40) {
-                func_001E4128(D_00236BBC);
+                OccSleep(D_00236BBC);
             }
             D_00246640 = 1;
             D_00246644 = 5;
             break;
         case 2:
             if (gFieldPad->held & 2) {
-                func_001E40D8(D_00236BBC);
+                OccStopLoop(D_00236BBC);
             }
             D_00246640 = 1;
             D_00246644 = 6;
@@ -200,7 +200,7 @@ void DebugOccPage(void) {
     case 3:
     case 4: {
         LightData *light = (LightData *)(occasion + 1);
-        s32 model = func_0020DD80(light->model);
+        s32 model = FldObjGet(light->model);
 
         njPrint(0x2000C, STR_0023EBF0, light->model);
         njPrint(0x2000D, STR_0023EC00, light->unk2);
@@ -208,7 +208,7 @@ void DebugOccPage(void) {
         njPrint(0x2000F, STR_0023EC20, light->position[0], light->position[1], light->position[2]);
         njPrint(0x20010, STR_0023EC48, light->target[0], light->target[1], light->target[2]);
         if (occasion->flags & 0x100) {
-            s32 node = func_00216C98(model, light->bone);
+            s32 node = ChrModelFindPart(model, light->bone);
 
             switch (occasion->kind) {
             case 2:
@@ -239,7 +239,7 @@ void DebugOccPage(void) {
     }
     case 11: {
         FollowData *follow = (FollowData *)(occasion + 1);
-        s32 node = func_00216C98(func_0020DD80(follow->model), follow->bone);
+        s32 node = ChrModelFindPart(FldObjGet(follow->model), follow->bone);
 
         switch (follow->axis) {
         case 0:

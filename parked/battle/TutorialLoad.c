@@ -62,7 +62,7 @@ typedef struct {
 } Actor;
 
 extern s32 *D_00161878;
-extern Tutorial *D_00170900;
+extern Tutorial *gTutorial;
 extern s32 ArchiveRead(s32, s32, void *);
 extern Actor D_00162468[];
 extern Enemy btlEnemies[8];
@@ -86,11 +86,11 @@ void TutorialLoad(void) {
     s32 i;
     s32 j;
 
-    D_00170900 = 0;
+    gTutorial = 0;
     if (gSpecialBattle >= 0x65) {
         (*(void (**)(s32))func_0029BA28_2Slot)(0);
         tutorial = func_0010F410(0xE8);
-        D_00170900 = tutorial;
+        gTutorial = tutorial;
         if (ArchiveRead(2, 0xF, D_00161878) != 0) {
             tutorial->script = PackEntryCopy(D_00161878, gSpecialBattle - 0x65);
             pixels = (*(s32 *(**)(s32))memAllocSlot)(0x8000);
@@ -102,14 +102,14 @@ void TutorialLoad(void) {
             (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[1], &images[0], 0xF7, 0x40800000);
             (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[2], &images[0], 0xF8, 0x40800000);
             (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[1], PackEntry(D_00161878, 5), 0, 0, 0);
-            flags = func_00259FA8(&header1, &magic1, images[1].name);
+            flags = njLoadPvrHeader(&header1, &magic1, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;
             }
             (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(&tutorial->textures[3], &images[1], 0, 0x40000000);
             (*(void (**)(void *, void *, s32, s32, s32))njSetTextureInfoSlot)(&images[2], PackEntry(D_00161878, 6), 0, 0, 0);
-            flags = func_00259FA8(&header2, &magic2, images[1].name);
+            flags = njLoadPvrHeader(&header2, &magic2, images[1].name);
             if (flags != 0) {
                 flags -= 2;
                 *flags |= 0x8000;

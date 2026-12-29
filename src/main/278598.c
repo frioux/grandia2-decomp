@@ -39,7 +39,7 @@ void videoDecMain(S *s) {
     videoDecSetState(s, 3);
 }
 
-extern s32 D_00401898;
+extern s32 movDispDirty;
 extern s32 videoDecGetState(void *);
 extern s32 sceMpegGetPicture(void *, u8 *, s32);
 extern s32 sceMpegIsEnd(void *);
@@ -71,8 +71,8 @@ s32 decBs0(void *arg) {
         if (sceMpegGetPicture(mp, v, 0x230) < 0) {
             movErrMessage(STR_003FE918);
         }
-        if (mp->frameCount == 0 || D_00401898 != 0) {
-            D_00401898 = 0;
+        if (mp->frameCount == 0 || movDispDirty != 0) {
+            movDispDirty = 0;
         }
         voBufIncCount((u8 *)&movVoBuf);
         switchThread();

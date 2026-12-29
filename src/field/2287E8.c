@@ -15,7 +15,7 @@ extern EntryTable *D_0023B2C0;
 
 /* the entry at an index, and the one with an id */
 
-Entry98 *func_002287E8(s32 id) {
+Entry98 *ParticleEmitterFindById(s32 id) {
     s32 i;
 
     for (i = 0; i < D_0023B2C0->count; i++) {

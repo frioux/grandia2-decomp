@@ -26,7 +26,7 @@ f32 InvSqrt(f32);
 
 /* Sets the velocity towards a place on the ground, at most n a frame; says
  * whether it is still further off than that. */
-s32 func_001D9DC8(Mover *o, f32 *tgt, s32 n, s32 k) {
+s32 ChrMoveTowardPos(Mover *o, f32 *tgt, s32 n, s32 k) {
     Vec4 d;
     f32 inv, len;
 

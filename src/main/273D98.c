@@ -1,6 +1,6 @@
 #include "common.h"
 
-u32 func_00273D98(u32 arg0, s32 arg1) {
+u32 thTexPixelBytes(u32 arg0, s32 arg1) {
     switch (arg1) {
     case 3:
         return arg0 * 4;
@@ -16,7 +16,7 @@ u32 func_00273D98(u32 arg0, s32 arg1) {
     }
 }
 
-s32 func_00273DF0(s32 arg0) {
+s32 thTexTypeToPsm(s32 arg0) {
     switch (arg0) {
     case 3:
         return 0;

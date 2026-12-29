@@ -11,7 +11,7 @@ typedef struct {
 
 /* Draws the grid. The colour passes through `x` in the second loop: nothing
  * reads it, and the disc's code needs it. */
-void func_001A8D40(void) {
+void MenuDrawScreenAdjustGrid(void) {
     Corner v[4];
     s32 i;
     f32 x;
@@ -79,17 +79,17 @@ typedef struct {
 extern DebugOptions gMenuState;
 extern u16 gMenuPage;
 extern SaveOptions *gSaveData;
-extern u8 *D_0023A3D4;
+extern u8 *gFieldWorkBuffer;
 extern s32 D_00246800;
 extern s32 D_00246868[8];
 extern s32 D_00246890;
 
 void MsgPlaySound(s32 sound);
-void func_001A58B0(s32 row);
-void func_001A58D8(s32 row, s32 value);
-void func_001A8D40(void);
+void MenuDrawOptionHelp(s32 row);
+void MenuOptionSet(s32 row, s32 value);
+void MenuDrawScreenAdjustGrid(void);
 
-void func_001A8FD8(void) {
+void MenuOptionsPageInput(void) {
     s32 cursor = gMenuState.cursor;
     s32 value = gMenuState.value;
     s32 i;
@@ -125,7 +125,7 @@ void func_001A8FD8(void) {
         if (gFieldPad->pressed & 2) {
             D_00246800 = 0;
         }
-        func_001A8D40();
+        MenuDrawScreenAdjustGrid();
         return;
     }
     if (gFieldPad->pressed & 0x20) {
@@ -145,12 +145,12 @@ void func_001A8FD8(void) {
     }
     if (gFieldPad->pressed & 0x30) {
         MsgPlaySound(1);
-        func_001A58B0(cursor);
+        MenuDrawOptionHelp(cursor);
         value = D_00246868[cursor];
     }
     if (gFieldPad->pressed & 0xC0) {
         MsgPlaySound(1);
-        func_001A58D8(cursor, value);
+        MenuOptionSet(cursor, value);
     }
     if ((gFieldPad->pressed & 4) && cursor == 3) {
         if (value == 1) {
@@ -165,16 +165,16 @@ void func_001A8FD8(void) {
         MsgPlaySound(3);
         gMenuPage = 0xFFFF;
         if (D_00246890 != D_00246868[2]) {
-            (*(void (**)(u8 *, s32, s32))memsetSlot)(D_0023A3D4, 0, 0x4000);
-            func_0025EF90(D_0023A3D4);
+            (*(void (**)(u8 *, s32, s32))memsetSlot)(gFieldWorkBuffer, 0, 0x4000);
+            syCfgInit(gFieldWorkBuffer);
             if (D_00246868[2] == 0) {
-                func_0025EFA0(0);
+                syCfgSetSoundMode(0);
                 func_0025F630(0x4F525453);
             } else {
-                func_0025EFA0(1);
+                syCfgSetSoundMode(1);
                 func_0025F630(0x4F4E4F4D);
             }
-            func_0025EF48();
+            syCfgExit();
         }
         **(s32 **)0x10400C &= ~1;
         **(s32 **)0x10400C |= D_00246868[1];

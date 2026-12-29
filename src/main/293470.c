@@ -7,7 +7,7 @@ typedef struct {
 } E;
 extern E dbgMenus[];
 
-void func_00293470(void) {
+void dbgMenusInit(void) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {

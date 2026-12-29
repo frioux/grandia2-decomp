@@ -147,18 +147,18 @@ void func_00108A38(s32 name, s32 arg1, u8 stereo, u8 mode) {
     D_0010D0D0.bufferSize = (*(s32 (**)(PlayerParams *))func_002564F0_2Slot)(&D_0010D0D0);
     D_0010D0D0.buffer = (*(void *(**)(s32))memAllocSlot)(D_0010D0D0.bufferSize);
     if (D_0010D0D0.buffer == NULL) {
-        func_0025EE20();
+        syBtExit();
     }
     D_0010C4E4 = (*(Player *(**)(PlayerParams *))func_00256558_2Slot)(&D_0010D0D0);
     if (D_0010C4E4 == NULL) {
-        func_0025EE20();
+        syBtExit();
     }
     (*(void (**)(Player *, s32))func_00256A70_2Slot)(D_0010C4E4, 0);
-    (*(void (**)(Player *, s32))func_00256A90Slot)(D_0010C4E4, 0xFF);
-    (*(void (**)(Player *, s32))func_00256AB8Slot)(D_0010C4E4, 0);
-    (*(void (**)(Player *, f32, f32))func_00256B00Slot)(D_0010C4E4, x, y);
-    (*(void (**)(Player *, f32, f32))func_00256B08Slot)(D_0010C4E4, width, height);
-    (*(void (**)(Player *, f32))func_00256B10Slot)(D_0010C4E4, 1.0f);
+    (*(void (**)(Player *, s32))movSetBrightnessSlot)(D_0010C4E4, 0xFF);
+    (*(void (**)(Player *, s32))movSetDarknessSlot)(D_0010C4E4, 0);
+    (*(void (**)(Player *, f32, f32))movSetPositionSlot)(D_0010C4E4, x, y);
+    (*(void (**)(Player *, f32, f32))movSetSizeSlot)(D_0010C4E4, width, height);
+    (*(void (**)(Player *, f32))movSetDepthSlot)(D_0010C4E4, 1.0f);
     D_0010C4E4->vtbl->pause(D_0010C4E4, D_0010C4E0);
     D_0010C4E4->vtbl->open(D_0010C4E4, name);
 }
