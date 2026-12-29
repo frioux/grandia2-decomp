@@ -1,30 +1,16 @@
+/*
+ * Laying out a message: opening its window, reading characters and the codes
+ * among them, pages and choices.
+ */
 #include "common.h"
 #include "field_msg.h"
 #include "field_text.h"
 #include "slots.h"
 
-extern u8 *gMsgCursor; /* command or character being read */
-
-/* Reads a character of one or two bytes; returns how many. */
-s32 MsgReadChar(u16 *out) {
-    s32 length = 1;
-    u8 *p = gMsgCursor;
-    u16 c = *p++;
-
-    *out = c;
-    if (c >= 0x20 && *p >= 0xF0) {
-        *out = c | (*p++ << 8);
-        length = 2;
-    }
-    gMsgCursor = p;
-    return length;
-}
-
 /*
  * The page-text control codes (below 0x20) that MsgLayout meets
  * (docs/voice-hooks.md, "Page codes"). gMsgCursor is the byte after the code.
  */
-
 /* A transition of four values (code 0x0D). */
 typedef struct {
     s32 mode;
@@ -46,48 +32,220 @@ typedef struct {
     u8 pad8[10];
 } TutorialArrow;
 
-extern u8 gMsgTextColor;    /* text color */
-extern u8 gMsgBoxKind;    /* kind of the open box */
-extern u16 gMsgActorBank;   /* animation bank */
+typedef struct {
+    u8 pad0[0x22];
+    u8 shownFlags; /* every page end sets the low seven */
+} SavedMsgState;
+
+extern u8 gMsgBoxKind; /* kind of the open box */
+extern u8 gMsgForcedBox; /* box kind the request asked for */
+extern s16 gMsgAutoCloseTimer;
+extern u8 gMsgTextColor; /* text color */
 extern u8 *gMsgCursor;   /* the byte being read */
-extern s32 gTextWork;
-extern s32 gTextSideBitmap;
-extern u8 gMsgFastForward;    /* fast-forwarding */
-extern u8 gMsgSoundWait;    /* waiting for a sound to load */
-extern u16 gMsgSoundWaitHandle;   /* channel waited on */
+extern u8 gMsgTextPage;
+extern u8 gMsgFastForward;
 extern u16 gMsgCharDelay;   /* text speed, frames a step */
 extern u16 gTextFlags;
 extern u8 gTextTexList[];
+extern u16 gMsgActorBank;   /* animation bank */
+extern s32 gTextWork;
+extern s32 gTextSideBitmap;
+extern u8 gMsgSoundWait;    /* waiting for a sound to load */
+extern u16 gMsgSoundWaitHandle;   /* channel waited on */
 extern MsgFade gMsgTransition;
 extern TutorialArrow gMenuTutorialArrows[];
+extern u16 gMsgLineDelay; /* frames per line */
+extern u8 gMsgBoxSetupKind[];
+extern SavedMsgState *gSaveData;
+extern u16 gMsgArrowPendingShow; /* arrow to show when the timer ends */
+extern u16 gMsgArrowPendingPlace;
 
+void MsgBoxTextClear();
+u8 *TextDrawBoxLine(TextRender *draw);
+u8 *TextDrawPage(TextRender *draw, s32 small);
 u8 *EvtScnrReadU16(u8 *p, u16 *value);
 u8 *EvtScnrReadU32(u8 *p, s32 *value);
 u8 *EvtScnrOpFlag(u8 *p);
-s32 ScriptVarRead(s32 width, s32 var);
+s32 ScriptVarRead(s32 width, s32 var); /* the definition has a third argument, ignored on a read */
 void SaveGoldToVar(void);
 void MsgPlayChannelSound(u8 channel, s16 sound, u8 volume);
 void MsgPortraitSet(u8 face, u8 side);
-void MsgPageBreak(void);
-void MsgNewLine(void);
-void MsgCodeWinNotice(void);
-void MsgNextSpeaker();
-void MsgArrowShow(u16 kind, u16 where);
 void SaveGoldAdd(s32 value);
 void SaveGoldSub(s32 value);
-void MsgBoxTextClear(void);
-void MsgChoiceBegin(void);
-u8 *MsgEventBoxBegin(u8 *p);
-void MsgPageEnd(void);
 void SndSetBankVolume(u8, u8, u8);
 void SndSetLoop(u8, u8);
 void TextDrawAtCursor(TextRender *draw);
-void TextFill(s32, s32, s32);
+void TextFill(void *dst, u16 value, s32 size);
 s32 FldIntToDigits(s32 value, u8 *digits, s32 size);
 ActorAnim *OccFindById(s32 actor);
 void OccWakeById(s16 actor);
 s8 *OccsFindById(s32 actor);
 void OccsWakeById(s16 actor);
+void MsgBoxSetup(s32 type, u8 *left, u8 *top, u8 *right, u8 *bottom, u8 mode, u16 value, u8 *vars);
+void MsgCursorSet(u8 kind, u16 x, u16 y);
+void TextClear(s32 arg);
+void TextBoxClear(TextRender *render);
+
+/* MsgReadChar only uses the first; the call here passes both. */
+s32 MsgReadChar();
+void MsgPageCode(u8 code, u16 next);
+void MsgPageBreak(void);
+void MsgNewLine(void);
+void MsgCodeWinNotice(void);
+void MsgNextSpeaker();
+void MsgArrowShow(u16 kind, u16 where);
+void MsgChoiceBegin(void);
+u8 *MsgEventBoxBegin(u8 *p);
+void MsgPageEnd(void);
+void MsgEventBoxDraw(u16 left, u16 top, u16 right, u16 bottom);
+void MsgTextClear(s32 which);
+
+void MsgHighlightClear(void) {
+    if (gWin.state != WIN_CLOSED && (gWin.flags & WIN_HIGHLIGHT)) {
+        gWin.flags &= ~WIN_HIGHLIGHT;
+    }
+}
+
+/* Opens the text window over the given cells; 1 if it is already open. */
+s32 MsgWindowOpen(u8 left, u8 top, u8 right, u8 bottom, u8 *text) {
+    s32 result;
+
+    gWin.timer = 0;
+    result = 1;
+    if (gWin.state == WIN_CLOSED) {
+    gWin.state = 1;
+    if (gMsgBoxKind == 1 || gMsgBoxKind == 2) {
+        gWin.flags = WIN_LAYOUT;
+    } else if (gMsgBoxKind == 0x80) {
+        if (gMsgAutoCloseTimer != 0) {
+            gWin.flags = 0x1001;
+        } else {
+            gWin.flags = 0x3001;
+        }
+    }
+    gWin.rect[0] = left;
+    gWin.rect[1] = top;
+    gWin.rect[2] = right;
+    gWin.rect[3] = bottom;
+    gWin.x = 0;
+    gWin.line = 0;
+    gWin.timer = 0;
+    gWin.choice = 0;
+    if (gMsgForcedBox >= 5) {
+        gWin.text = text + 2;
+    } else {
+        gWin.text = text;
+    }
+        result = 0;
+    }
+    return result;
+
+}
+
+/* Highlights the line being laid out if it is the selected choice. */
+void MsgChoiceColor(void) {
+    if (gWin.line >> 1 == gWin.choice) {
+        gMsgTextColor = 0xEF;
+    } else {
+        gMsgTextColor = 0xF;
+    }
+}
+
+/*
+ * Lays out page text from gMsgCursor until the step is over: one character
+ * and then the text timer, or all of it when fast-forwarding and in choice and
+ * event boxes. Codes below 0x20 go to MsgPageCode.
+ */
+void MsgLayout(void) {
+    TextRender draw;
+    u16 c;
+    u16 next;
+    s32 layer;
+    s32 length;
+    u16 *pc = &c;
+    u16 *pn = &next;
+
+    gWin.prevX = gWin.x;
+    gWin.prevLine = gWin.line;
+    gWin.hasHighlight = 0;
+    layer = 2;
+    if (gMsgBoxKind == 1) {
+        layer = 0;
+    }
+    layer += gMsgTextPage;
+    do {
+        length = MsgReadChar(pc, pn);
+        if (c < 0x20) {
+            if (c != 0x17 && c != 0x1F && c != 0x1A) {
+                if (gTextFlags & 1) {
+                    MsgBoxTextClear();
+                }
+            }
+            MsgPageCode(c, next);
+            gTextFlags &= ~1;
+        } else {
+            u8 color = gMsgTextColor;
+
+            gTextFlags |= 1;
+            draw.texture = gTextTexList;
+            draw.page = layer;
+            if (gMsgFastForward || (gWin.flags & 0x3000)) {
+                gMsgCursor -= length;
+                draw.text = gMsgCursor;
+                gMsgCursor = TextDrawPage(&draw, 0);
+            } else if ((gWin.flags & WIN_CHOICE) || (gWin.flags & WIN_EVENT)) {
+                if (gWin.flags & WIN_EVENT) {
+                    if (gMsgTextPage) {
+                        draw.page = 2;
+                    } else {
+                        draw.page = 3;
+                    }
+                }
+                gWin.flags &= ~WIN_PAGE_DONE;
+                gMsgCursor -= length;
+                draw.text = gMsgCursor;
+                gMsgCursor = TextDrawPage(&draw, 1);
+            } else {
+                gMsgCursor -= length;
+                draw.text = gMsgCursor;
+                gMsgCursor = TextDrawBoxLine(&draw);
+            }
+            gMsgTextColor = color;
+            if (!gMsgFastForward && !(gWin.flags & 0x3060)) {
+                if (!(gWin.flags & WIN_TIMER)) {
+                    gWin.flags |= WIN_TIMER;
+                    gWin.timer = gMsgCharDelay;
+                    break;
+                }
+            }
+        }
+        if (gWin.flags & WIN_PAUSE) {
+            gWin.flags &= ~WIN_PAUSE;
+            break;
+        }
+    } while (!(gWin.flags & WIN_CLOSING));
+    if (gWin.hasHighlight) {
+        gWin.flags |= WIN_HIGHLIGHT;
+    }
+    if (c != 5 && !(gWin.flags & WIN_EVENT)) {
+        gMsgTextPage ^= 1;
+    }
+}
+
+/* Reads a character of one or two bytes; returns how many. */
+s32 MsgReadChar(u16 *out) {
+    s32 length = 1;
+    u8 *p = gMsgCursor;
+    u16 c = *p++;
+
+    *out = c;
+    if (c >= 0x20 && *p >= 0xF0) {
+        *out = c | (*p++ << 8);
+        length = 2;
+    }
+    gMsgCursor = p;
+    return length;
+}
 
 /* `next` is what MsgReadChar read ahead; it is not used. */
 void MsgPageCode(u8 code, u16 next) {
@@ -431,4 +589,197 @@ void MsgPageCode(u8 code, u16 next) {
         break;
     }
     gMsgCursor = p;
+}
+
+/* Page code 0x1F. */
+void MsgNewLine(void) {
+    gWin.x = 0;
+    gWin.line += 2;
+    if (gTextFlags & 1) {
+        MsgBoxTextClear();
+    }
+    if (gMsgFastForward == 0 && !(gWin.flags & (WIN_CHOICE | WIN_EVENT | 0x1000))) {
+        gWin.flags |= WIN_TIMER | WIN_PAUSE;
+        gWin.timer = gMsgLineDelay;
+    }
+}
+
+/* Page code 0x1A: the page is complete. */
+void MsgPageBreak(void) {
+    gWin.x = 0;
+    gWin.flags |= WIN_PAGE_DONE | WIN_PAUSE;
+    gWin.line += 2;
+    if (gTextFlags & 1) {
+        MsgBoxTextClear();
+    }
+    gWin.line = 0;
+    if (!(gWin.flags & 0x2000)) {
+        if (gMsgBoxKind == 2) {
+            MsgArrowShow(1, 0);
+        } else {
+            MsgArrowShow(1, 1);
+        }
+    }
+    gMsgFastForward = 0;
+}
+
+void MsgChoiceBegin(void) {
+    u8 rect[4];
+    u8 low, high;
+
+    if (gMsgBoxKind != 2) {
+        if (gWin.hasHighlight == 0) {
+            gWin.x = 0;
+            gWin.choice = 0;
+            gWin.line = 0;
+            low = gMsgCursor[0];
+            gMsgCursor++;
+            high = gMsgCursor[0];
+            gMsgCursor++;
+            gWin.choiceCount = high >> 5;
+            MsgBoxSetup(2, &rect[0], &rect[1], &rect[2], &rect[3], high >> 5, low | ((high & 0x1F) << 8), gMsgBoxSetupKind);
+            gWin.rect[0] = rect[0];
+            gWin.rect[1] = rect[1];
+            gWin.flags |= WIN_CHOICE | WIN_LAYOUT;
+            gWin.choiceText = gMsgCursor + 2;
+        } else {
+            gWin.flags |= WIN_PAUSE | WIN_LAYOUT;
+            gMsgCursor--;
+        }
+        MsgCursorSet(0, 0, 0);
+    }
+}
+
+u8 *MsgEventBoxBegin(u8 *script) {
+    u8 rect[4];
+    u8 low, high;
+
+    if (gMsgBoxKind != 2) {
+        if (gWin.flags & WIN_EVENT_PAGE) {
+            gWin.x = 0;
+            gWin.line = 0;
+            low = *script++;
+            high = *script++;
+            MsgBoxSetup(3, &rect[0], &rect[1], &rect[2], &rect[3], high >> 5, low | ((high & 0x1F) << 8), gMsgBoxSetupKind);
+            MsgEventBoxDraw(rect[0], rect[1], rect[2], rect[3]);
+            TextClear(2);
+            gWin.rect[0] = rect[0];
+            gWin.flags = (gWin.flags & ~WIN_EVENT_PAGE) | WIN_EVENT;
+            gWin.rect[1] = rect[1];
+            gWin.choiceText = script;
+        } else {
+            gWin.flags |= WIN_EVENT_PAGE | WIN_PAGE_DONE | WIN_PAUSE;
+            script -= 2;
+        }
+        if (!(gWin.flags & WIN_AUTO)) {
+            MsgArrowShow(1, 1);
+        }
+    }
+    return script;
+}
+
+/* Sets up box kind 0x80. */
+void MsgCodeWinNotice(void) {
+    if (gMsgBoxKind != 2) {
+        gWin.flags |= 0x2000;
+        if (gMsg.id == 0xEF00) {
+            gMsgForcedBox = 6;
+        } else {
+            gMsgForcedBox = 5;
+        }
+        MsgCursorSet(0, 0, 0);
+    }
+}
+
+/* finishes a page: waits for the player, with the arrow where the box wants it */
+void MsgPageEnd(void) {
+    gSaveData->shownFlags |= 0x7F;
+    gWin.flags |= WIN_PAGE_DONE | WIN_CLOSING;
+    if (gWin.flags & WIN_CHOICE) {
+        MsgTextClear(0xFF);
+        return;
+    }
+    if (!(*(u32 *)&gWin & 0x30000000)) { /* flags 0x1000 and 0x2000, read as a word */
+        if (gMsgBoxKind == 2) {
+            gWin.rect[1] = 0x13;
+            MsgArrowShow(1, 0);
+        } else {
+            gWin.rect[1] = 1;
+            MsgArrowShow(1, 1);
+        }
+    }
+    if (EvtScnrFlagGet(0x8F2) != 0) {
+        MsgTextClear(0xFF);
+    }
+    gMsgFastForward = 0;
+}
+
+/* Code 0x17 inside a box: completes the page before the next speaker's. */
+void MsgNextSpeaker(void) {
+    gWin.x = 0;
+    gWin.line = 0;
+    gWin.flags |= WIN_WIDE_PAGE | WIN_PAGE_DONE | WIN_PAUSE;
+    if (!(gWin.flags & WIN_AUTO)) {
+        if (gMsgBoxKind == 2) {
+            gWin.rect[1] = 0x13;
+            MsgArrowShow(1, 0);
+            NO_TAIL_CALL();
+        } else {
+            gWin.rect[1] = 1;
+            MsgArrowShow(1, 1);
+            NO_TAIL_CALL();
+        }
+    }
+}
+
+/* Shows the arrow that asks for a button, below or above the text. */
+void MsgArrowShow(u16 kind, u16 where) {
+    if (!(gWin.flags & WIN_NO_ARROW)) {
+        if (gWin.timer != 0) {
+            gMsgArrowPendingShow = kind;
+            gMsgArrowPendingPlace = where;
+        } else if (where == 0) {
+            MsgCursorSet(kind, 0x230, 0x88);
+            NO_TAIL_CALL();
+        } else if (where == 1) {
+            MsgCursorSet(kind, 0x230, 0x1A8);
+            NO_TAIL_CALL();
+        }
+    }
+}
+
+/* clears the text of box `which` (0xFF, or in the tutorial: all of it) */
+void MsgTextClear(s32 which) {
+    s32 box = which & 0xFF;
+
+    if (box == 0xFF) {
+        TextClear(0);
+        return;
+    }
+    if (EvtScnrFlagGet(0x8DF) != 0) {
+        TextClear(0);
+        return;
+    }
+    TextClear(box);
+}
+
+/* clears the lines of an event box and shows its arrow */
+void MsgEventBoxDraw(u16 left, u16 top, u16 right, u16 bottom) {
+    TextRender render;
+    s32 pixels;
+
+    render.texture = gTextTexList;
+    if (gMsgTextPage == 1) {
+        render.page = 0;
+    } else {
+        render.page = 1;
+    }
+    pixels = (left - 2) * 16;
+    render.x = pixels - pixels % 24 - 0xC;
+    render.y = (top - 0x14) * 16;
+    render.height = (bottom - top) * 16 - 0x18;
+    render.stride = 0x200;
+    render.width = 0x200 - render.x;
+    TextBoxClear(&render);
+    MsgArrowShow(0, 0);
 }

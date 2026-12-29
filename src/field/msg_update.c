@@ -1,3 +1,6 @@
+/*
+ * The update of an open message box.
+ */
 #include "common.h"
 #include "field_msg.h"
 
@@ -9,7 +12,6 @@ extern u8 gMsgSoundWait;  /* waiting for a sound to load */
 extern u8 gMsgAutoAdvanceState;  /* state of the advance-by-itself count */
 extern u16 gMsgAutoAdvanceTimer; /* frames before a full page advances by itself */
 extern s16 gMsgAutoCloseTimer; /* frames before the message closes itself */
-extern FieldPad *gFieldPad;
 
 void MsgLayout(void);
 void MsgClose(void);
