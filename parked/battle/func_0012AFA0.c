@@ -37,7 +37,7 @@ extern Stage0012AFA0 envStage;
 extern s32 gSpecialBattle;
 extern s32 btlAbortStatus;
 extern s32 effectTableMisses;
-extern s32 btlFogColor;
+extern s32 btlFogRgb;
 extern s32 btlFogNear;
 extern s32 btlFogFar;
 extern s32 ArchiveRead();
@@ -123,7 +123,7 @@ void EnvStageLoad(void) {
         func_00128FB0();
         EnvSkyInit();
         envStage.ready = 1;
-        btlFogColor = envStageParam.words[8];
+        btlFogRgb = envStageParam.words[8];
         btlFogNear = envStageParam.words[9];
         btlFogFar = envStageParam.words[10];
     }

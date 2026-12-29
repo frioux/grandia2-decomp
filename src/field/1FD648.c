@@ -9,17 +9,13 @@ s32 FieldMapName(s32 map, s8 *name) {
         s32 digit = (map >> shift) & 0xF;
 
         if (digit >= 10) {
-            digit += 'A' - 10;
+            *name = digit + 'A' - 10;
         } else {
-            digit += '0';
+            *name = digit + '0';
         }
-        *name = digit;
-        /* matching quirk: the block */
-        do {
-            name++;
-            i--;
-            shift -= 4;
-        } while (0);
+        name++;
+        i--;
+        shift -= 4;
     } while (i >= 0);
     *name = 0;
     return 1;

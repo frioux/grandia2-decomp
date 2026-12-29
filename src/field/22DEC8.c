@@ -56,7 +56,7 @@ extern s16 gMiniGameSoundDelay;
 extern s16 gMiniGameFallSoundDone;
 extern s16 gMiniGameEmptySoundDone;
 extern s16 gMiniGameSoundTimer;
-extern f32 D_00249814;
+extern f32 gMiniGameArm;
 extern s32 SndAlloc(s32);
 extern s32 SndPlay(s32, s32);
 
@@ -72,7 +72,7 @@ void MiniGameSoundUpdate(void) {
         }
     }
     if (gMiniGameState == 0x13) {
-        if (gMiniGameFallSoundDone == 0 && D_00249814 < -200.0f) {
+        if (gMiniGameFallSoundDone == 0 && gMiniGameArm < -200.0f) {
             SndPlay(SndAlloc(0xDC1), 0xDC1);
             gMiniGameFallSoundDone = 1;
         }

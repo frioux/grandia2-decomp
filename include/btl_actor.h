@@ -1,0 +1,137 @@
+/* A unit in battle as its state machines see it. */
+#ifndef BTL_ACTOR_H
+#define BTL_ACTOR_H
+
+#include "common.h"
+#include "btl_motion.h"
+
+/* the angle of a direction, a whole turn being 0x10000 */
+#define ANGLE(x, z) ((s32)((double)atan2f(x, z) * 65536.0 / 6.283184))
+
+/* a square root with the function's address read as a word */
+#define SQRT(x) (((f32 (*)(f32))*(s32 *)njSqrtSlot)(x))
+
+typedef struct {
+    f32 x, y, z;
+} ActorVec;
+
+/* btlUnits: 4 members, 8 enemies. `data` depends on which it is. */
+typedef struct Actor {
+    s32 index;              /* +0x0 */
+    u8 unk4[8];
+    f32 fade;               /* +0xC */
+    u8 unk10[0x10];
+    void *keys;             /* +0x20 */
+    void *texture;
+    Motion *motion;         /* +0x28 */
+    Motion *shape;
+    void *events;           /* +0x30 */
+    void *nextEvents;
+    f32 frame;              /* +0x38 */
+    f32 speed;
+    f32 last;               /* +0x40 */
+    f32 end;
+    s32 life;               /* +0x48: below 0x40 it is out of the fight */
+    s32 time;
+    s32 state;              /* +0x50 */
+    s32 step;
+    s32 target;             /* +0x58 */
+    s32 unk5C;
+    s32 flags;              /* +0x60 */
+    s32 options;
+    f32 push;               /* +0x68 */
+    s32 timer;
+    f32 radius;             /* +0x70 */
+    s32 skill;
+    s32 command;            /* +0x78 */
+    s32 level;
+    ActorVec position;      /* +0x80 */
+    ActorVec goal;          /* +0x8C */
+    ActorVec shake;         /* +0x98 */
+    s32 unkA4;
+    s32 angle;              /* +0xA8 */
+    u8 unkAC[0x14];
+    s32 unkC0;
+    s32 unkC4;
+    f32 charge;             /* +0xC8: the wait for its turn */
+    f32 rate;
+    s32 unkD0;
+    f32 unkD4;
+    u8 unkD8[0xC];
+    f32 resume;             /* +0xE4 */
+    u8 unkE8[0x1C];
+    void (*draw)();         /* +0x104 */
+    union {                 /* +0x108: what the state needs to remember */
+        struct { f32 wait, brake, unk110, side; } v;
+        ActorVec origin;
+    } keep;
+    void *work;             /* +0x118 */
+    s32 *unk11C;
+    void *data;             /* +0x120 */
+    s32 name;               /* +0x124: the sheet of numbers begins here */
+    s32 unk128;
+    s32 unk12C;
+    s32 maxHealth;          /* +0x130 */
+    s32 health;
+    s32 maxPoints;          /* +0x138 */
+    s32 points;
+    s32 maxPoints2;         /* +0x140 */
+    s32 points2;
+    u8 unk148[0x10];
+    s32 agility;            /* +0x158 */
+    s32 moveSpeed;
+    u8 unk160[0x10];
+    s32 item;               /* +0x170: worn, an index in gItems */
+    u8 unk174[0x4C];
+    s32 status;             /* +0x1C0 */
+    u8 unk1C4[0x3C];
+    s32 patience;           /* +0x200 */
+    u8 unk204[0x14];
+    s32 turns;              /* +0x218: left of a bad status */
+    u8 unk21C[0x28];
+    s32 combo;              /* +0x244 */
+    s32 repeat;
+    f32 paceScale;         /* +0x24C */
+    s32 unk250;
+} Actor;
+
+/* a party member's skill */
+typedef struct {
+    u8 unk0[0x12];
+    s16 cost;               /* +0x12: of Actor.points */
+    s16 cost2;              /* of Actor.points2 */
+    s8 targets;             /* +0x16 */
+    u8 unk17[7];
+    u8 kind;                /* +0x1E */
+    s8 keep;                /* +0x1F */
+    u8 unk20[6];
+    s16 time;               /* +0x26 */
+    s16 wait;               /* +0x28 */
+    u8 unk2A[8];
+    s8 element;             /* +0x32 */
+    s8 strength;
+    u8 unk34[8];
+} Skill;
+
+/* `data` of a party member: its motions are stand, run, call, act, end */
+typedef struct {
+    s32 character;
+    u8 unk4[0x24];
+    Motion *motions[5];     /* +0x28 */
+    Motion *shapes[5];
+    void *events[5];        /* +0x50 */
+    u8 unk64[0x78];
+    Skill skills[1];        /* +0xDC */
+} MemberData;
+
+/* `data` of an enemy */
+typedef struct {
+    s32 kind;
+    u8 unk4[0xC];
+    s32 level;              /* +0x10 */
+    u8 unk14[0x24];
+    Motion *motions[14];    /* +0x38 */
+    void *events[14];       /* +0x70 */
+} EnemyData;
+
+#endif

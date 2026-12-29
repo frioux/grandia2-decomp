@@ -103,6 +103,9 @@ source; one C file per precision in each `src/<binary>/` includes it.
 
 `src/lib/muldi3.c` is the 64-bit multiply (`__muldi3`), which follows them.
 
+`docs/overlays.md` describes the modules of the title, movie, ending and logo
+programs and how they hand over to one another.
+
 ## Loading
 
 `LoadProgram(number, argument)` at 0x250228 reads the table at 0x2AF204: one

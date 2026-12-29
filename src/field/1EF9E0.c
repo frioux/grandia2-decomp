@@ -1,25 +1,6 @@
 #include "common.h"
 #include "field_occ.h"
 
-typedef struct OccFog {
-    s32 color;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 time;
-    s32 unkC;
-    f32 range[2];
-    f32 z[2];
-    f32 colorStep[3];
-    f32 rangeStep[2];
-    f32 zStep[2];
-    f32 rangeFrom[2];
-    f32 zFrom[2];
-    s16 colorFrom[3];
-    s16 count;
-    s16 mode;
-} OccFog;
-
 typedef struct Haze {
     s32 unk0;
     f32 unk4;
@@ -33,7 +14,7 @@ void FogSetRange(f32, f32, f32, f32);
 Haze *ScreenFadeGetRecord(s32);
 
 void OccFogFadeForward(OccEntry *o) {
-    OccFog *s = (OccFog *)o->params.raw;
+    OccFogFade *s = &o->params.fogFade;
     s32 color;
     f32 r;
     s32 cr, cg, cb;

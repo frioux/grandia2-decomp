@@ -2,40 +2,33 @@
 #include "field_occ.h"
 
 void OccWake(s16 index) {
-    OccEntry *o;
-
     if (index >= 0 && index < occTable->count) {
-        o = (OccEntry *)(index * sizeof(OccEntry) + (u32)occTable->items); /* matching quirk */
-        if (o->state == 0) {
-            o->state = 1;
-            o->flags |= 0x10;
+        if (occTable->items[index].state == 0) {
+            occTable->items[index].state = 1;
+            occTable->items[index].flags |= 0x10;
         }
     }
 }
 
 void OccStopLoop(s16 index) {
-    OccEntry *o;
     u16 flags;
 
     if (index >= 0 && index < occTable->count) {
-        o = (OccEntry *)(index * sizeof(OccEntry) + (u32)occTable->items); /* matching quirk */
-        flags = o->flags;
+        flags = occTable->items[index].flags;
         if (flags & 0x10) {
-            o->flags = flags | 0x20;
+            occTable->items[index].flags = flags | 0x20;
         }
     }
 }
 
 void OccSleep(s16 index) {
-    OccEntry *o;
     u16 flags;
 
     if (index >= 0 && index < occTable->count) {
-        o = (OccEntry *)(index * sizeof(OccEntry) + (u32)occTable->items); /* matching quirk */
-        flags = o->flags;
+        flags = occTable->items[index].flags;
         if (flags & 0x10) {
-            o->state = 0;
-            o->flags = flags & 0xFFEF;
+            occTable->items[index].state = 0;
+            occTable->items[index].flags = flags & 0xFFEF;
         }
     }
 }

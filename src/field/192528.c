@@ -12,7 +12,7 @@ void SaveItemTest(s16 index) {
     }
 }
 
-void SaveCountAdd(s16 index) {
+void SaveItemAdd(s16 index) {
     s8 *count = gSaveData->itemCount;
 
     if (count[index] < 99) {
@@ -20,7 +20,7 @@ void SaveCountAdd(s16 index) {
     }
 }
 
-void SaveCountRemove(s16 index) {
+void SaveItemRemove(s16 index) {
     s8 *count = gSaveData->itemCount;
 
     if (count[index]) {

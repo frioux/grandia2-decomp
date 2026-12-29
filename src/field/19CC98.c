@@ -10,8 +10,8 @@ s32 SndSetEmitterValue(s32 id, s32 value) {
 
     for (i = 0; i < n; i++) {
         e = &gSndManager.emitters[i];
-        if (e->sound == id) {
-            e->unk6 = value;
+        if (e->id == id) {
+            e->state = value;
             return 1;
         }
     }

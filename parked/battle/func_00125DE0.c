@@ -51,7 +51,7 @@ extern View00125DE0 D_001656E8_ asm("btlCameraShot");
 extern f32 fabsf(f32);
 
 #define POSE (*(Pose00125DE0 **) 0x1020A4)
-#define LENGTH (*(f32 (**)(Vec3f *, Vec3f *)) njDistanceP2PSlot)
+#define LENGTH (*(f32 (**)(Vec3f *, Vec3f *))njDistanceP2PSlot)
 #define ANGLE(x) ((s32) ((x) * 65536.0 / 6.283184))
 
 void BtlCamProcMotion(Shot00125DE0 *shot) {
@@ -65,7 +65,7 @@ void BtlCamProcMotion(Shot00125DE0 *shot) {
     if (btlCamMotion.frame >= (f32) (u32) (btlCamMotion.clip->frames - 1)) {
         btlCamMotion.frame = (u32) (btlCamMotion.clip->frames - 1);
     }
-    (*(void (**)(s32, Clip00125DE0 *, f32)) func_00256EC0_2Slot)(btlCamMotion.model, btlCamMotion.clip, btlCamMotion.frame);
+    (*(void (**)(s32, Clip00125DE0 *, f32))func_00256EC0_2Slot)(btlCamMotion.model, btlCamMotion.clip, btlCamMotion.frame);
     if (btlCamMotion.mode == 0) {
         D_001656E8_.kind = 0x1000;
         shot->target.y = POSE->pos.y;
@@ -102,10 +102,10 @@ void BtlCamProcMotion(Shot00125DE0 *shot) {
             at.x = POSE->pos.x + reach * POSE->dir.x;
             at.y = POSE->pos.y + reach * POSE->dir.y;
             at.z = POSE->pos.z + reach * POSE->dir.z;
-            (*(void (**)(void)) njPushMatrixExSlot)();
+            ((s32 (*)(void))*(s32 *)njPushMatrixExSlot)();
             njUnitMatrix(0);
-            (*(void (**)(s32, s32)) njRotateYSlot)(0, shot->yaw);
-            (*(void (**)(s32, Vec3f *, Vec3f *)) njCalcPointSlot)(0, &at, &shot->look);
+            (*(void (**)(s32, s32))njRotateYSlot)(0, shot->yaw);
+            (*(void (**)(s32, Vec3f *, Vec3f *))njCalcPointSlot)(0, &at, &shot->look);
             njPopMatrixEx();
         }
         shot->look.x += btlCamMotion.offset.x;

@@ -1,4 +1,3 @@
-/* score 1124. The case dispatch and one saved address register differ. */
 #include "common.h"
 #include "slots.h"
 
@@ -19,14 +18,14 @@ extern u8 *gFieldWorkBuffer;
 extern u8 *gFieldNodeShapeBuffer;
 extern s32 gLibVersion;
 
-void func_001F8B28(void);
+void FieldMemLayoutInit(void);
 
 /* Sets the screen up for the video mode in use. */
 void func_001F8DF8(void) {
     s32 mode;
     f32 scale;
 
-    switch ((*(s32 (**)(void))syCblCheckBroadcastSlot)()) {
+    switch (syCblCheckBroadcast()) {
     case 1:
         scale = 1.0f;
         mode = 1;
@@ -40,9 +39,9 @@ void func_001F8DF8(void) {
         mode = 0x3A;
         break;
     }
-    gLibVersion = (*(s32 (**)(void))njVersionSlot)();
-    gFieldDisplay.scale = scale;
+    gLibVersion = (*(u32 (**)(void))njVersionSlot)();
     gFieldDisplay.mode = mode;
+    gFieldDisplay.scale = scale;
     gDebugDisplayFrameCount = 1;
     (*(void (**)(s32))func_0025D260Slot)(0x120000);
     njChangeSystem(mode, D_00239818, gDebugDisplayFrameCount);
@@ -50,12 +49,12 @@ void func_001F8DF8(void) {
     njSetAspect(1.0f, scale);
     njInitVertexBuffer(0xFFFA0000, 0x10000, 0x2C000, 0x10000, 0x4000);
     syMallocStat(&gFieldHeapFreeAtStart, &gFieldHeapBlockAtStart);
-    func_001F8B28();
+    FieldMemLayoutInit();
     njInitMatrix(gCamMatrixStack, 0x40, 1);
     D_00239418 = (s32)gFieldWorkBuffer;
     (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);
     gFieldNodeShapeBuffer = gFieldWorkBuffer + 0x21000;
-    (*(void (**)(void))func_002595A0Slot)();
+    (*(void (**)(u8 *))func_002595A0Slot)(gFieldNodeShapeBuffer);
     (*(void (**)(s32))njPolygonCullingSlot)(1);
     njControl3D(0);
     CamFollowRequest(0xFF);

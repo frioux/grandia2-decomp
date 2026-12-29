@@ -64,7 +64,7 @@ typedef struct {
 } ScreenScale;
 
 /* one per display setting, chosen by gScreenScaleIndex */
-extern ScreenScale gScreenScale[];
+extern const ScreenScale gScreenScale[];
 extern s32 gScreenScaleIndex;
 
 /* a window of the field menu, drawn by MenuDrawWindow */

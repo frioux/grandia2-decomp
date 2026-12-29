@@ -1,4 +1,5 @@
-/* Parked: score 400. Float registers of the two random terms and the loop head differ. */
+/* Parked: score 170. At the end of the loop over the chunks the disc loads the next header into one register and
+   copies it to the other (as in EnvStageZoneInit). */
 #include "common.h"
 #include "slots.h"
 
@@ -14,7 +15,7 @@ void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
     f32 r;
     f32 t;
 
-    for (header = *part; (header & 0xFFFF) != 0xFF; header = *part) {
+    for (header = *part; (u16)header != 0xFF; header = *part) {
         switch (header & 0xFFFF) {
         case 0x29:
         case 0x2A:
@@ -23,9 +24,8 @@ void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
             from = (f32 *)(rest + 2);
             while (count > 0) {
                 offset = (*to - *from) / (width + width);
-                a = ((s32 (*)(void)) *(s32 *)syRandSlot)();
-                offset = (f32)a * (1.0f / 32768.0f) * (0.5f - offset) +
-                         (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (-0.5f - offset);
+                offset = (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (0.5f - offset) +
+                    (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (-0.5f - offset);
                 *to++ = *from++ + offset * 0.5f * width;
                 offset = (*to - *from) / (height + height);
                 a = ((s32 (*)(void)) *(s32 *)syRandSlot)();
@@ -35,11 +35,11 @@ void ModelVlistJitter(s32 *part, s32 *rest, f32 width, f32 height, f32 depth) {
                 offset = r * (0.5f - offset) + t * (-0.5f - offset);
                 *to++ = *from++ + offset * 0.5f * height;
                 offset = (*to - *from) / (depth + depth);
-                a = ((s32 (*)(void)) *(s32 *)syRandSlot)();
-                offset = (f32)a * (1.0f / 32768.0f) * (0.5f - offset) +
-                         (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (-0.5f - offset);
+                offset = (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (0.5f - offset) +
+                    (f32)((s32 (*)(void)) *(s32 *)syRandSlot)() * (1.0f / 32768.0f) * (-0.5f - offset);
                 *to++ = *from++ + offset * 0.5f * depth;
-                switch (*part & 0xFFFF) {
+                header = *part;
+                switch (header & 0xFFFF) {
                 case 0x29:
                     to += 3;
                     from += 3;

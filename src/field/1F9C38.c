@@ -13,7 +13,7 @@ extern void OccUpdate();
 extern void OccsUpdate();
 extern void FieldMonsterContact();
 extern void FieldTalk();
-extern void func_001F6340();
+extern void FldTreasureSwitchTick();
 extern void FldTreasureTakeUpdate();
 extern void FldMoveCmdGlobalUpdate();
 extern s32 MsgBlocksPlay();
@@ -47,7 +47,7 @@ void FieldPlayFrame(void) {
         EvtAreaUpdate();
         FieldTalk();
         FldTreasureTakeUpdate();
-        func_001F6340();
+        FldTreasureSwitchTick();
         ChrTenantUpdate();
         FldMoveCmdGlobalUpdate();
         ParticleDrawAll();

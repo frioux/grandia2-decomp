@@ -25,10 +25,10 @@ extern void FldPointLightSetupRender(void);
 extern void ShadowUpdateAngles(void);
 extern void PartTexUpdateAll(void);
 extern void FldBgDraw(void);
-extern void func_002230B0(void);
+extern void FldRainDrawAll(void);
 extern void FldLensFlareDraw(void);
-extern void func_00225E80(void);
-extern void func_00229518(void);
+extern void FldSkyDraw(void);
+extern void ParticleDrawQuads(void);
 
 /* draws the field's frame, when nothing else owns the screen */
 void FieldDraw(void) {
@@ -52,10 +52,10 @@ void FieldDraw(void) {
         njControl3D(0x2400);
         FldObjDrawAll();
         njControl3D(0);
-        func_00225E80();
+        FldSkyDraw();
         FldBgDraw();
-        func_00229518();
-        func_002230B0();
+        ParticleDrawQuads();
+        FldRainDrawAll();
         FldLensFlareDraw();
         if (gDebugShowEvtAreas == 1) {
             EvtAreaDebugDrawList(1);

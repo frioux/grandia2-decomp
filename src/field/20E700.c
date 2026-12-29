@@ -77,7 +77,7 @@ extern u32 gFldTreasureLoadStep;
 extern s32 gFieldWorkBuffer;
 extern s32 gFldTreasureChunks;
 extern S248F60 gFldTreasureReads;
-extern s32 FieldReadStart(s32, s32, void *);
+extern u8 FieldReadStart(s32, s32, void *);
 extern s32 FieldReadState(s32);
 extern s32 FieldReadSectors(s32);
 extern u8 *FieldReadData(s32);

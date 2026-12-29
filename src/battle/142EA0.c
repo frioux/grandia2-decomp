@@ -25,7 +25,7 @@ extern Message *gMessage;
 extern u8 gMessageTextures[];
 extern void TextRender(u8 *, s32, s32);
 extern void BattleFree(void *);
-extern void func_0013D898(MessageBox *);
+extern void WindowDraw(MessageBox *);
 
 typedef struct  {
     f32 x0;
@@ -120,7 +120,7 @@ void MessageDraw(void) {
         return;
     }
     box = &message->box;
-    func_0013D898(box);
+    WindowDraw(box);
     if ((s32)message->state < 0x12) {
         return;
     }

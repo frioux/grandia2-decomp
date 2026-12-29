@@ -1,12 +1,13 @@
 #include "common.h"
 
 typedef struct {
-    u8 pad0[0xC];
-    f32 unkC;
-} Shape;
+    f32 center[3];
+    f32 radius;
+} Circle;
 
-extern s32 MapCollPushCircle(f32, f32);
+s32 MapCollPushCircle(f32 *, f32, f32 *, f32 *, f32);
 
-s32 MapBorderSlideCircle(Shape *shape, f32 r) {
-    return MapCollPushCircle(shape->unkC, r);
+/* Keeps a circle of radius r moving by v from pos out of a round wall. */
+s32 MapBorderSlideCircle(Circle *wall, f32 *v, f32 *pos, f32 r) {
+    return MapCollPushCircle(wall->center, wall->radius, v, pos, r);
 }

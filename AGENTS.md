@@ -59,7 +59,8 @@ name).
    take a contiguous module) or `decomp.py list` (smallest first).
 2. `decomp.py draft` for a starting point; read `decomp.py asm` beside it.
 3. `decomp.py add`. It edits `config/<bin>.yaml` and names the C file under
-   `src/<bin>/` (files are named after their first function's address).
+   `src/<bin>/`. A new file is named after its first function's address; see
+   "Modules" for what it is called once its module is known.
 4. Write the function there. Functions in a file must be in address order.
 5. `decomp.py diff` until it says 100%. It prints the disc's code beside yours
    with relocations applied (` ` same, `~` same operation with other operands,
@@ -146,6 +147,9 @@ piece of that:
 - A string that other code elsewhere also uses (or that is far from the rest
   of the function's) is not the file's: `extern char D_XXXXXXXX[];`. `diff`
   shows this as "references disagree".
+- A file that begins in the middle of an original one numbers its strings from 0
+  where the original went on counting, which can exchange registers.
+  `NUMBER_STRINGS` (`include/common.h`) moves the numbers; see `SoundTest`.
 - If `diff` says `.rodata` matches but it is not in the config, run
   `decomp.py rodata`. With no function it redoes every C file of the binary,
   which is also how to resolve a merge conflict in those lines.
@@ -190,9 +194,10 @@ piece of that:
 - Hand-written library code (`memchr`, the cache routines) is only 4-aligned:
   a function followed inside its padding by the next one goes in a file with
   `/* unpadded text */` on a line of its own, which ends its `.text` at the
-  last function's end (`decomp.py add` sees this and writes the line). A piece
-  or file named by an address ending in 4 or C is 4-aligned (the Makefile and
-  `g2cc`).
+  last function's end (`decomp.py add` sees this and writes the line). A C file
+  that starts on an address ending in 4 or C is 4-aligned (`g2cc` reads its
+  config entry); so is an assembly piece, whose name is its address (the
+  Makefile).
 - A jump table that is the last thing in its program is not padded on the
   disc: the file has `/* unpadded rodata */` on a line of its own, which ends
   its `.rodata` with the table.
@@ -233,15 +238,35 @@ A struct that several files use goes in a header, not in each file:
 `field_party.h` (party members on the field), `field_member.h` (saved member
 records), `field_save.h`, `field_item.h`, `field_skill.h`, `field_card.h`
 (memory card list), `field_partypick.h`, `field_menu_state.h` (menu cursors),
-`snd_manager.h` and `sce_*.h` (Sony's library structures). Look there before
+`snd_manager.h`, `sd_client.h`, `gdfs.h`, `text.h`, `sys_vars.h`, `card.h`,
+`programs.h` and `fade.h` (title, movie, ending and logo) and `sce_*.h`
+(Sony's library structures). Look there before
 declaring one, and keep a local variant only when a file does not match with
 the shared one.
 
 ## Modules
 
-`docs/translation-units.md` proposes where the original source files begin
-(`tools/tu_boundaries.py`, after `make check`). The evidence is thin, so treat
-it as a hint for picking and naming modules.
+Source files are named after modules, not addresses. A file holds one module's
+functions, a contiguous run in address order, and has a `snake_case` name that
+says what the module is (`src/title/card_screen.c`); `docs/overlays.md` lists
+those of the small programs. That is the convention for the whole project;
+files still named by an address are those not yet grouped.
+
+- The name is the one in `config/<bin>.yaml`: the `c` entry, and the file's
+  `.rodata` entry if it has one. Renaming or merging files means changing those
+  with them, then `make check`; `decomp.py rodata <bin>` rewrites the `.rodata`
+  entries. A name is used once per binary.
+- `decomp.py add` appends to the file that ends where the function starts, and
+  otherwise makes an address-named one. Move it into its module when you know
+  which that is.
+- `decomp.py diff`, `remove` and `rodata` take a function, a file's name or its
+  path; `tools/fast/check.py` a function or a path.
+- Parked files are named after their function, and the battle modules'
+  functions stay a file each, `src/modules/<address>.c`.
+
+For a program not grouped yet, `docs/translation-units.md` proposes where the
+original source files begin (`tools/tu_boundaries.py`, after `make check`). The
+evidence is thin, so treat it as a hint for picking and naming modules.
 
 ## Disc images and boot tests
 

@@ -1,4 +1,4 @@
-/* score 2656 - 11 instructions fewer than the disc, so the shape of the code differs */
+/* score 1381 - the disc keeps separate addresses for the two halves of the part list's entries */
 #include "common.h"
 
 typedef struct {
@@ -22,6 +22,7 @@ typedef struct {
     u32 flags;
     u8 pad8[0x30];
     u16 unk38;
+    u8 pad3A[0xA];
 } S209950Node;
 
 typedef struct {
@@ -71,7 +72,7 @@ extern S209950 *MdlPoolAllocModel(void);
 extern S209950Node *func_00209740(void *);
 extern s32 ChrModelCountParts(S209950Node *);
 extern S209950Entry *MdlPoolAllocWords(s32);
-extern S209950Node *func_00209D90(S209950 *, s32);
+extern S209950Node *ModelNodeByIndex(S209950 *, s32);
 
 S209950 *ChrModelCreate(S209950Src *src) {
     S209950 *obj;
@@ -79,11 +80,14 @@ S209950 *ChrModelCreate(S209950Src *src) {
     S209950Node *node;
     S209950Keys *keys;
     S209950Entry *list;
-    s32 unk8;
     s32 used;
+    s32 count;
     s32 n;
     s32 i;
-    s32 count;
+    u32 offset;
+    u16 flags;
+    s32 value;
+    s32 unk8;
     s32 unused[4];
 
     obj = MdlPoolAllocModel();
@@ -91,6 +95,7 @@ S209950 *ChrModelCreate(S209950Src *src) {
     root = func_00209740(src->source);
     obj->unk0 = 0;
     obj->unk2 = 0;
+    obj->kind = 7;
     obj->unk8 = 0;
     obj->unkC = 0;
     obj->unk10 = 0;
@@ -100,16 +105,14 @@ S209950 *ChrModelCreate(S209950Src *src) {
     obj->x = 1.0f;
     obj->y = 1.0f;
     obj->z = 1.0f;
-    obj->kind = 7;
     obj->root = root;
     obj->unk30 = ChrModelCountParts(root);
     obj->unk37 = 0;
     obj->unk36 = 0xFF;
     obj->unk64 = unk8;
     obj->unk32 = 0x1400;
-    keys = src->keys;
-    obj->unk44 = 1.0f;
     obj->unk34 = 0;
+    obj->unk44 = 1.0f;
     obj->unk40 = 0;
     obj->src = src;
     obj->unk48 = 0;
@@ -119,8 +122,12 @@ S209950 *ChrModelCreate(S209950Src *src) {
     obj->unk58 = 0;
     obj->unk5C = 0;
     obj->unk60 = 0;
-    obj->list = 0;
-    if (keys != 0) {
+    obj->list = NULL;
+    keys = src->keys;
+    if (keys == NULL) {
+        return obj;
+    }
+    {
         count = keys->count;
         n = 0;
         for (i = 0; i < count; i++) {
@@ -128,7 +135,7 @@ S209950 *ChrModelCreate(S209950Src *src) {
                 n++;
             }
         }
-        list = 0;
+        list = NULL;
         if (n > 0) {
             list = MdlPoolAllocWords(n + 1);
             obj->list = list;
@@ -136,34 +143,30 @@ S209950 *ChrModelCreate(S209950Src *src) {
         root = obj->root;
         used = 0;
         for (i = 0; i < count; i++) {
-            u32 offset;
-            u16 flags;
-            s32 value;
-
-            node = func_00209D90(obj, i);
-            if (node != 0) {
-                offset = (u32)((u8 *)node - (u8 *)root) / 0x44;
+            node = ModelNodeByIndex(obj, i);
+            if (node != NULL) {
+                offset = (u32) ((u8 *) node - (u8 *) root) / sizeof(S209950Node);
                 flags = keys->keys[i].flags;
                 value = keys->keys[i].value;
                 if (value & 1) {
                     node->flags |= 8;
                 }
-                value &= ~1;
-                if (value != 0) {
-                    node->unk38 |= (value & 0xFF00) | ((value << 1) & 0xFE) | 2;
+                if (value & ~1) {
+                    value &= ~1;
+                    node->unk38 |= (value & ~0xFF) | ((value << 1) & 0xFE) | 2;
                 }
                 node->unk2 = keys->keys[i].flags;
-                if (flags != 0 && list != 0) {
+                if (flags != 0 && list != NULL) {
                     list[used].id = flags;
                     list[used].frame = offset;
                     used++;
                 }
             }
         }
-        if (list != 0) {
-            list[used].id = 0;
-            list[used].frame = 0;
-        }
+        if (list == NULL)
+            return obj;
+        list[used].id = 0;
+        list[used].frame = 0;
     }
     return obj;
 }

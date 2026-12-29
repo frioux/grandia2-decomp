@@ -6,7 +6,7 @@ s16 FldMoveCmdGlobalAdd23(void) {
 
     cmd->state = 0;
     cmd->flags = 0;
-    cmd->unk6 = 0;
+    cmd->frame = 0;
     cmd->kind = 2;
     cmd->type = 3;
     FldMoveCmdGlobalAppend(cmd);

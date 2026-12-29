@@ -3,7 +3,7 @@
 extern s32 gFldBgReadStep;
 extern s32 gFldBgRead;
 extern void *FieldHeapAlloc(s32);
-extern s32 FieldReadStart(s32, s32, void *);
+extern u8 FieldReadStart(s32, s32, void *);
 extern s32 FieldReadState(s32);
 extern s32 FieldReadSectors(s32);
 extern void *FieldReadData(s32);

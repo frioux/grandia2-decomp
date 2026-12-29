@@ -10,7 +10,7 @@ typedef struct {
 
 extern s32 btlFogPending;
 extern s32 btlFogTable[];
-extern Color00108818 btlFogColor;
+extern Color00108818 btlFogRgb;
 extern f32 btlFogNear;
 extern f32 btlFogFar;
 extern f32 D_00165C80;
@@ -27,12 +27,12 @@ void BtlFogApply(void) {
         if (btlFogPending == 2) {
             scale = D_00165C80;
             color.a = 0xFF;
-            color.b = btlFogColor.b * scale;
-            color.g = btlFogColor.g * scale;
-            color.r = btlFogColor.r * scale;
+            color.b = btlFogRgb.b * scale;
+            color.g = btlFogRgb.g * scale;
+            color.r = btlFogRgb.r * scale;
             (*(void (**)(Color00108818))njSetFogColorSlot)(color);
         } else {
-            (*(void (**)(Color00108818))njSetFogColorSlot)(btlFogColor);
+            (*(void (**)(Color00108818))njSetFogColorSlot)(btlFogRgb);
             if (btlFogPending == 3) {
                 buffer = btlFogTable;
                 x = btlFogNear * BtlCamFovScale();
