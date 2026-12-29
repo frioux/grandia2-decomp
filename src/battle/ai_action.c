@@ -1,15 +1,6 @@
+/* Which of its actions an enemy takes: the pattern sets in its data. */
 #include "common.h"
 #include "btl_actor.h"
-
-typedef struct {
-    u8 condition;
-    s8 weight[5];
-} Pattern;
-
-typedef struct {
-    u8 unk0[0xC4];
-    Pattern patterns[4];
-} Kind;
 
 extern Actor btlUnits[];
 extern Actor btlEnemyUnits[];
@@ -17,12 +8,16 @@ extern s32 btlPartyLeft;
 extern s32 btlEnemiesLeft;
 extern s32 btlPartyCountAtStart;
 extern s32 btlEnemyCountAtStart;
+extern s32 btlPhase;
+extern s32 dbgAiActionSet;
+extern s32 dbgAiSkill;
+extern s32 AiPickTarget(Actor *, s32, s32);
 
-Pattern *AiEnemySelectActionSet(Actor *actor) {
-    Pattern *pattern;
+ActionSet *AiEnemySelectActionSet(Actor *actor) {
+    ActionSet *pattern;
     s32 i;
 
-    for (i = 0, pattern = &((Kind *)actor->data)->patterns[3]; i < 3; i++, pattern--) {
+    for (i = 0, pattern = &((EnemyData *)actor->data)->patterns[3]; i < 3; i++, pattern--) {
         actor->level = 3 - i;
         switch ((s8)pattern->condition) {
         case 1:
@@ -138,4 +133,76 @@ Pattern *AiEnemySelectActionSet(Actor *actor) {
     }
     actor->level = 0;
     return pattern;
+}
+
+void AiEnemyChooseCommand(Actor *actor, s32 opening) {
+    ActionSet *pattern;
+    Skill *skill;
+    f32 roll;
+    s32 total;
+    s32 i;
+    if (btlPhase != 0x80) {
+        return;
+    }
+    if (dbgAiActionSet < 4) {
+        actor->level = dbgAiActionSet;
+        pattern = &((EnemyData *)actor->data)->patterns[dbgAiActionSet];
+    } else
+        if (opening == 1) {
+        actor->level = 3;
+        pattern = &((EnemyData *)actor->data)->patterns[3];
+        if (pattern->condition != 0xF) {
+            actor->level = 0;
+            pattern = &((EnemyData *)actor->data)->patterns[0];
+        }
+    } else {
+        pattern = AiEnemySelectActionSet(actor);
+    }
+    if (dbgAiSkill < 5) {
+        actor->skill = dbgAiSkill;
+    } else {
+        s8 *weight = pattern->weight;
+        total = 0;
+        roll = ((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f;
+        for (i = 4; i >= 0; i--) {
+            total += *(weight++);
+        }
+        weight -= 5;
+        for (i = 0; i < 5; i++, weight++) {
+            roll -= ((f32) (*weight)) / total;
+            if (((*weight) == 100) || (roll <= 0.0f)) {
+                break;
+            }
+        }
+        actor->skill = i;
+    }
+    skill = &((EnemyData *)actor->data)->skills[actor->skill];
+    if ((((skill->cost > 0) && ((actor->points < skill->cost) || (actor->status & 0x20))) || ((skill->cost2 > 0) && ((actor->points2 < skill->cost2) || (actor->status & 0x40)))) || (actor->skill >= 5)) {
+        actor->skill = 0;
+        skill = &((EnemyData *)actor->data)->skills[0];
+    }
+    actor->command = skill->move;
+    if (actor->status & 8) {
+        do {
+            actor->target = AiPickTarget(actor, 2, 1);
+        }
+        while (actor->target == actor->index);
+        return;
+    }
+    switch (skill->kind) {
+        case 8:
+        case 10:
+        case 12:
+            actor->target = actor->index;
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 11:
+            actor->target = AiPickTarget(actor, 1, skill->targets);
+            break;
+        default:
+            actor->target = AiPickTarget(actor, 0, skill->targets);
+            break;
+    }
 }

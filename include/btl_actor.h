@@ -129,6 +129,12 @@ typedef struct Actor {
     s32 unk250;
 } Actor;
 
+/* one of an enemy's sets of actions to choose between */
+typedef struct {
+    s8 condition;           /* when this set applies */
+    s8 weight[5];
+} ActionSet;
+
 /* an enemy's skill */
 typedef struct {
     u8 unk0[0x12];
@@ -144,7 +150,8 @@ typedef struct {
     s16 range;              /* +0x24 */
     s16 time;               /* +0x26 */
     s16 wait;               /* +0x28 */
-    u8 unk2A[8];
+    s8 move;                /* +0x2A: the motion it is cast with */
+    u8 unk2B[7];
     s8 element;             /* +0x32 */
     s8 strength;
     u8 unk34[8];
@@ -157,7 +164,8 @@ typedef struct {
     Motion *motions[5];     /* +0x28 */
     Motion *shapes[5];
     void *events[5];        /* +0x50 */
-    u8 unk64[0x78];
+    u8 unk64[0x60];
+    ActionSet patterns[4];  /* +0xC4 */
     Skill skills[1];        /* +0xDC */
 } EnemyData;
 
