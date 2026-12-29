@@ -1,0 +1,34 @@
+/* Third-party library code (newlib, fdlibm-derived): see THIRD_PARTY.md. */
+#include "common.h"
+#include "fdlibm.h"
+
+f32 ceilf(f32 x) {
+    s32 i0, j0;
+    u32 i;
+
+    GET_FLOAT_WORD(i0, x);
+    j0 = ((i0 >> 23) & 0xff) - 0x7f;
+    if (j0 < 23) {
+        if (j0 < 0) {
+            if (1.0e30f + x > (f32)0.0) {
+                if (i0 < 0) {
+                    i0 = 0x80000000;
+                } else if (i0 != 0) {
+                    i0 = 0x3f800000;
+                }
+            }
+        } else {
+            i = (0x007fffff) >> j0;
+            if ((i0 & i) == 0) return x;
+            if (1.0e30f + x > (f32)0.0) {
+                if (i0 > 0) i0 += (0x00800000) >> j0;
+                i0 &= (~i);
+            }
+        }
+    } else {
+        if (j0 == 0x80) return x + x;
+        else return x;
+    }
+    SET_FLOAT_WORD(x, i0);
+    return x;
+}

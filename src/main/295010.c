@@ -2,38 +2,7 @@
 #include "common.h"
 #include "sce_sif.h"
 
-struct _sif_serve_data;
 
-typedef struct _sif_client_data {
-    sceSifRpcData rpcd;
-    u32 command;
-    void *buff;
-    void *cbuff;
-    sceSifEndFunc func;
-    void *para;
-    struct _sif_serve_data *serve;
-} sceSifClientData;
-struct _sif_queue_data;
-
-typedef struct _sif_serve_data {
-    u32 command;
-    sceSifRpcFunc func;
-    void *buff;
-    s32 size;
-    sceSifRpcFunc cfunc;
-    void *cbuff;
-    s32 csize;
-    sceSifClientData *client;
-    void *paddr;
-    u32 fno;
-    void *receive;
-    s32 rsize;
-    s32 rmode;
-    u32 rid;
-    struct _sif_serve_data *link;
-    struct _sif_serve_data *next;
-    struct _sif_queue_data *base;
-} sceSifServeData;
 
 typedef struct ThreadParam {
     s32 status;
@@ -56,8 +25,6 @@ extern s32 _sceCdNCmdBind;
 extern sceSifClientData _sceCdNCmdClient;
 extern s32 _sceCdThreadId;
 extern struct ThreadParam _sceCdThreadStatus;
-struct _sif_queue_data;
-struct _sif_serve_data;
 s32 _sceCdCheckNCmd(s32);
 void _sceCdSemaInit(void);
 s32 sceCdSync(s32);
