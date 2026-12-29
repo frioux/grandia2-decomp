@@ -1,7 +1,7 @@
-/* Parked: score 2350. Sets a creature up from its kind; the disc keeps one more saved register across the two random rolls. */
 #include "common.h"
+#include "slots.h"
 
-typedef struct  {
+typedef struct {
     u8 unk0[0x16];
     s8 element;
     u8 unk17;
@@ -19,13 +19,13 @@ typedef struct  {
     s8 unk2F;
     s8 resist[5];
     u8 unk35;
-    s32 evade;
+    s8 evade;
     s8 unk37;
     s16 drops[4];
     u8 unk40[4];
     u8 ability;
 } Template;
-typedef struct  {
+typedef struct {
     Template *template;
     s32 element;
     s32 unk8;
@@ -61,36 +61,35 @@ typedef struct  {
     u8 unk124[4];
     f32 scale;
 } Sheet;
-typedef struct  {
+typedef struct {
     s32 index;
     u8 unk4[0x120];
     Sheet sheet;
 } Actor;
-typedef struct  {
+typedef struct {
     u8 unk0[0x64];
     Template template;
 } Kind;
-extern s16 D_00165E78[];
 extern f32 D_00165E48[];
+extern s32 D_00165E78[];
+extern f32 D_00165EA8[];
+extern f32 D_00165ED8[];
 extern s32 D_00165F08[];
-extern s32 D_00165EA8[];
-extern s32 D_00165ED8[];
 extern s32 D_00165F38[];
 extern s32 D_00165F68[];
 extern s32 D_00165F98[];
-extern s16 D_00165FC8[];
-extern f32 D_00166058[];
-extern s16 D_00165FF8[];
+extern s32 D_00165FC8[];
+extern f32 D_00165FF8[];
 extern f32 D_00166028[];
-extern s16 D_00166088[];
+extern f32 D_00166058[];
+extern f32 D_00166088[];
 extern s32 D_001660B8[];
-extern s32 D_001660E8[];
+extern f32 D_001660E8[];
 extern void func_0014A140(Actor *, Sheet *, s32);
 
 void func_0014BF38(Actor *actor, Kind *kind) {
     Template *template = &kind->template;
     Sheet *sheet = &actor->sheet;
-    u16 temp_new;
     sheet->template = template;
     sheet->element = template->element;
     sheet->gold = (sheet->gold2 = template->gold);
@@ -107,30 +106,29 @@ void func_0014BF38(Actor *actor, Kind *kind) {
     sheet->resist[4] = template->resist[4];
     sheet->unk98 = template->unk35;
     sheet->unk9C = 0;
-    temp_new = template->evade;
-    sheet->evade = (100 - temp_new) / 100.0f;
+    sheet->evade = (100 - template->evade) / 100.0f;
     sheet->unkCC = template->unk2A;
     sheet->unkD0 = template->unk2C;
     sheet->unkD4 = template->unk2E;
     sheet->unkD8 = template->unk2F;
-    sheet->unk120 = 1;
     sheet->unkDC = template->unk28;
     sheet->unkE0 = template->unk37;
-    D_00165E78[actor->index] = 0;
+    sheet->unk120 = 1;
     D_00165E48[actor->index] = 1.0f;
-    D_00165EA8[actor->index] = 0;
+    D_00165E78[actor->index] = 0;
+    D_00165EA8[actor->index] = 0.0f;
+    D_00165ED8[actor->index] = 0.0f;
     D_00165F08[actor->index] = 0;
     D_00165F38[actor->index] = 0;
-    D_00165ED8[actor->index] = 0;
     D_00165F68[actor->index] = 0;
     D_00165F98[actor->index] = 0;
     D_00165FC8[actor->index] = 0;
-    D_00166058[actor->index] = 1.0f;
-    D_00165FF8[actor->index] = 0;
+    D_00165FF8[actor->index] = 0.0f;
     D_00166028[actor->index] = 1.0f;
-    D_00166088[actor->index] = 0;
+    D_00166058[actor->index] = 1.0f;
+    D_00166088[actor->index] = 0.0f;
     D_001660B8[actor->index] = 0;
-    D_001660E8[actor->index] = 0;
+    D_001660E8[actor->index] = 0.0f;
     if (template->ability != 0) {
         func_0014A140(actor, sheet, template->ability);
     }
@@ -143,11 +141,11 @@ void func_0014BF38(Actor *actor, Kind *kind) {
     sheet->counters[6] = 0;
     sheet->counters[7] = 0;
     sheet->counters[8] = 0;
-    sheet->roll1 = (s32) ((((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f) * 100.0f);
-    sheet->roll2 = (s32) ((((s32 (*)(void)) (*((s32 *) 0x101970)))() * 0.000030517578f) * 100.0f);
+    sheet->roll1 = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
+    sheet->roll2 = (s32)((((s32 (*)(void)) * (s32 *)syRandSlot)() * 0.000030517578f) * 100.0f);
     sheet->drops[0] = template->drops[0];
     sheet->drops[1] = template->drops[1];
-    sheet->scale = 0.01f;
     sheet->drops[2] = template->drops[2];
     sheet->drops[3] = template->drops[3];
+    sheet->scale = 0.01f;
 }
