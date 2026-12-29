@@ -14,7 +14,7 @@ f32 CamTurnSpeedGet(void) {
 extern f32 gCamTurnPressureL;
 extern f32 gCamTurnPressureR;
 extern f32 CamEdgeFade(void);
-extern s32 fptoui(f32);
+extern s32 __fixunssfsi(f32);
 extern f32 PadPressureRatio(s32);
 
 void CamPadTurn(CamPad *pad, FieldCamera *cam) {
@@ -27,7 +27,7 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
     limit = CamEdgeFade();
     speed = gCamTurnSpeed * limit;
     if ((gCamTurnPressureR * decay) > ((f32) pad->pressureR)) {
-        t = PadPressureRatio(fptoui(gCamTurnPressureR));
+        t = PadPressureRatio(__fixunssfsi(gCamTurnPressureR));
         angle += (t * t) * speed;
         gCamTurnPressureR *= decay;
         if (gCamTurnPressureR < 10.0f) {
@@ -40,7 +40,7 @@ void CamPadTurn(CamPad *pad, FieldCamera *cam) {
         gCamTurnPressureR = pad->pressureR;
     }
     if (((f32) pad->pressureL) < (gCamTurnPressureL * decay)) {
-        t = PadPressureRatio(fptoui(gCamTurnPressureL));
+        t = PadPressureRatio(__fixunssfsi(gCamTurnPressureL));
         angle -= (t * t) * speed;
         gCamTurnPressureL *= decay;
         if (gCamTurnPressureL < 10.0f) {

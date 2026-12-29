@@ -6,7 +6,7 @@ typedef struct {
     u32 unk8;
 } S208A30_arg0;
 
-u32 func_00208A30(S208A30_arg0 *arg0, s32 arg1) {
+u32 FieldArenaAlloc32Copy3(S208A30_arg0 *arg0, s32 arg1) {
     u32 temp_v1;
     u32 temp_v1_2;
     u32 var_v0;

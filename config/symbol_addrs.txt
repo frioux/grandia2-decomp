@@ -3013,3 +3013,5 @@ gsBothFieldsPacket = 0x00420180; // type:u32 [body] GIF packet func_0025FCF8 bui
 vifPacketEndTag = 0x00820B84; // type:u32 [body] vifPacketEnd stores the DMA tag that closes the packet, next to vifDmaTagPtr
 thTexViewLastIndex = 0x00DBCE5C; // type:u32 [body] thTexDebugView saves thTexViewIndex here before searching and restores it if the search runs off the list
 _sceCdReadChainData = 0x01146940; // type:u32 [body] send block sceCdReadChain builds from the chain list and read mode and passes to the N command RPC (0x314 bytes)
+cnkMorphVertices = 0x002E71B4; // type:u32 njCnkShapeGetVertex's result is stored there per vertex by thCnkVlistDraw (stride 0xC or 0x18), only while a shape motion is drawn
+cnkMorphParts = 0x00BB8B04; // type:u32 what the morphed vertices hold, 0 positions, 1 normals, 2 both (thCnkVlistDraw)

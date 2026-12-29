@@ -51,7 +51,7 @@ int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);
 
 
 
-FLO_type litodp(SItype arg_a) {
+FLO_type __floatsidf(SItype arg_a) {
         fp_number_type in;
         in.class = CLASS_NUMBER;
         in.sign = arg_a < 0;
