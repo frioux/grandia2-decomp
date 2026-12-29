@@ -204,7 +204,9 @@ Rename with `tools/rename.py <scope> <old> <new> <evidence...>` (or `-f FILE`
 with such lines) rather than by hand: it rewrites `src/`, `parked/`, `include/`
 and `docs/`, adds the symbol file's line and keeps the record in
 `config/renames.txt`. `scope` is `all` for the main executable and the tables at
-0x100000, else the overlay. **After merging or rebasing, run `tools/rename.py`
+0x100000, else the overlay. `-n` shows what a file of lines
+would do, and lines that cannot apply are reported and left out. Lanes working
+in parallel propose renames and leave applying them to whoever merges. **After merging or rebasing, run `tools/rename.py`
 with no arguments**, then `tools/slots.py`: files written under the old
 names (`D_XXXXXXXX`, `func_XXXXXXXX`, slot addresses) get the new ones. A name need not carry its address:
 `tools/c_syms.py` gives the linker the address of any name in the symbol files
