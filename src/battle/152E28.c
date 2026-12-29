@@ -1,7 +1,6 @@
-/* Parked: score 30. Item use: at the third motion setup the motion and its flags swap registers. */
 #include "common.h"
 
-#define SLOT(type, address) ((type)*(s32 *)(address))
+#define SLOT(type, address) ((type) * (s32 *)(address))
 
 typedef struct {
     s32 unk0;
@@ -13,15 +12,15 @@ typedef struct {
     Motion *motion;
     Motion *unk54;
     u8 unk58[0x30];
-    s32 unk88;
+    void *events;
 } ActorData;
 typedef struct {
     s32 index;
     u8 unk4[0x24];
     Motion *motion;
     s32 unk2C;
-    s32 unk30;
-    s32 unk34;
+    void *events;
+    void *nextEvents;
     f32 frame;
     f32 speed;
     f32 last;
@@ -61,15 +60,15 @@ extern void func_0010C908(Actor *, f32);
 extern void func_0010C1B0(Actor *);
 extern void func_0011A2C8(Actor *, s32);
 
-static inline void SetMotion(Actor *actor, Motion *motion, s32 flags, f32 start) {
+static inline void SetMotion(Actor *actor, Motion *motion, void *events, f32 start) {
     u32 frames = motion->frames;
 
     if (start < 0.0f) {
         start = 0.0f;
     }
-    actor->unk34 = flags;
+    actor->nextEvents = events;
+    actor->events = events;
     actor->last = start;
-    actor->unk30 = flags;
     actor->frame = start;
     actor->motion = motion;
     actor->end = (f32)frames - 1.0f;
@@ -93,21 +92,11 @@ void func_00152E28(Actor *actor) {
         case 0:
             actor->flags |= 4;
             if (actor->motion == data->unk54) {
-                {
-                    Motion *m = data->motion;
-                    s32 flags = data->unk88;
-
-                    SetMotion(actor, m, flags, 0.0f);
-                }
+                SetMotion(actor, data->motion, data->events, 0.0f);
                 func_0010C908(actor, func_0010C130(actor, 0x401, 0) - 0.5f);
             } else {
-                {
-                    Motion *m = data->motion;
-                    s32 flags = data->unk88;
-
-                    SetMotion(actor, m, flags, 0.0f);
-                }
-                actor->unk34 = 0;
+                SetMotion(actor, data->motion, data->events, 0.0f);
+                actor->nextEvents = 0;
                 actor->last = actor->end;
             }
             actor->sub++;
@@ -123,16 +112,11 @@ void func_00152E28(Actor *actor) {
     case 2:
         switch (actor->sub) {
         case 0:
-            {
-                Motion *m = data->motion;
-                s32 flags = data->unk88;
-
-                actor->flags |= 4;
-                SetMotion(actor, m, flags, 0.0f);
-            }
+            actor->flags |= 4;
+            SetMotion(actor, data->motion, data->events, 0.0f);
             func_0010C908(actor, func_0010C130(actor, 0x401, 0));
             actor->last = actor->end = (f32)actor->motion->frames - 1.0f;
-            actor->unk30 = actor->unk34 = 0;
+            actor->events = actor->nextEvents = 0;
             actor->sub++;
         case 1:
             if (actor->frame == actor->last) {
