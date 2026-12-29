@@ -5,7 +5,7 @@
 
 extern FieldPad *D_00239834;
 extern u16 D_002397EC;
-extern u8 D_002425C8[];
+extern u8 gMenuWheelPages[];
 extern void MsgPlaySound(s32 sound);
 
 static inline s32 Zero(s32 page, s32 other, s32 zero) {
@@ -119,6 +119,6 @@ void func_001C0248(void) {
         }
         D_00237938.turn = 0;
         D_00237938.spin = 0;
-        D_002397EC = D_002425C8[D_00237938.choice] << 12;
+        D_002397EC = gMenuWheelPages[D_00237938.choice] << 12;
     }
 }

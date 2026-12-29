@@ -688,3 +688,6 @@ gDebugMemoryAddress = 0x00236B14; // the address the memory page shows
 gDebugMemoryDigit = 0x00245A24; // the digit of it being changed
 gDebugMemoryText = 0x00245A28; // the lines of the dump
 gDebugMemoryHeads = 0x0023DA50; // the column heads
+
+MenuDrawWheel = 0x001AD340; // the wheel of menu pages and the title of the chosen one
+gMenuWheelPages = 0x002425C8; // the page each place of the wheel stands for

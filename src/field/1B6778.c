@@ -1,7 +1,7 @@
 #include "common.h"
 #include "field_draw.h"
 
-extern void func_001AD340(void);
+extern void MenuDrawWheel(void);
 extern void func_001AD598(void);
 extern void func_001AE5A0(void);
 extern void func_001AF778(void);
@@ -36,7 +36,7 @@ void func_001B6778(void) {
     D_002378C0++;
     switch (D_002397EC) {
     case 0xFFFF:
-        func_001AD340();
+        MenuDrawWheel();
         break;
     case 0:
     case 0x100:

@@ -67,7 +67,7 @@ extern NJS_TEXLIST D_002397D0;
 extern NJS_TEXANIM D_00241000[];
 extern NJS_TEXANIM D_002410B8[];
 extern Marker D_002381D0[8];
-extern s8 D_002425C8[];
+extern s8 gMenuWheelPages[];
 extern Offsets D_002425D0;
 extern s32 D_002378C0;
 extern void *D_00238264;
@@ -123,21 +123,21 @@ void func_001C0A18(void) {
         }
         while (0);
         sprite.sy = size;
-        DrawSpriteScaled(&sprite, D_002425C8[D_00237938.chosen], -2.2f, 0x32);
+        DrawSpriteScaled(&sprite, gMenuWheelPages[D_00237938.chosen], -2.2f, 0x32);
     }
     sprite.sy = (sprite.sx = 0.12f);
     for (i = 0; i < 4; i++) {
         sprite.p.x = ((f32 (*)(s32)) (*((s32 *) 0x100A44)))(i << 14) * 4.0f;
         sprite.p.y = 3.0f;
         sprite.p.z = ((f32 (*)(s32)) (*((s32 *) 0x100598)))(i << 14) * 4.0f;
-        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, D_002425C8[i], 0x12);
+        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, gMenuWheelPages[i], 0x12);
         if (((((D_00237938.chosen == 0) && (i == 0)) || ((D_00237938.chosen == 1) && (i == 1))) || ((D_00237938.chosen == 2) && (i == 2))) || ((D_00237938.chosen == 3) && (i == 3))) {
             ScreenUnscalePoint(0, &sprite, &pos);
             D_00237938.at.x = pos.x;
             D_00237938.at.y = pos.y;
         }
         sprite.p.y = -3.0f;
-        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, D_002425C8[i + 4], 0x12);
+        ((void (*)(NJS_SPRITE *, s32, u32)) (*((s32 *) 0x100618)))(&sprite, gMenuWheelPages[i + 4], 0x12);
         if (((((D_00237938.chosen == 4) && (i == 0)) || ((D_00237938.chosen == 5) && (i == 1))) || ((D_00237938.chosen == 6) && (i == 2))) || ((D_00237938.chosen == 7) && (i == 3))) {
             ScreenUnscalePoint(0, &sprite, &pos);
             D_00237938.at.x = pos.x;
@@ -218,7 +218,7 @@ void func_001C0A18(void) {
         corner[0].x = D_00237938.at.x;
         corner[0].y = D_00237938.at.y - 16.0f;
         offsets = D_002425D0;
-        n = D_002425C8[D_00237938.chosen];
+        n = gMenuWheelPages[D_00237938.chosen];
         do {
         }
         while (0);

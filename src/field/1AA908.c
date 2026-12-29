@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_menu.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -18,9 +19,7 @@ extern u8 D_00236CD1;
 extern u8 D_00236CE8;
 extern Allowed D_00236DB8;
 extern s32 D_002372C0[][6]; /* the cursor rows of each screen */
-extern s32 D_00237944;
 extern u16 D_002397EC;
-extern s8 D_002425C8[];
 
 s32 ScriptFlagTest(s32 flag);
 void ScriptFlagSet(s32 flag, s32 value);
@@ -72,7 +71,7 @@ void func_001AA908(void) {
         if (ScriptFlagTest(0x8DD) != 0 && (D_00239834->pressed & 4)) {
             if (D_00236DB8.screen == D_002397EC) {
                 if (D_00236DB8.screen == 0xFFFF) {
-                    if (D_00236DB8.row[0] == D_002425C8[D_00237944]) {
+                    if (D_00236DB8.row[0] == gMenuWheelPages[D_00237938.choice]) {
                         ScriptFlagSet(0x8DA, 1);
                         D_00239834->pressed &= 4;
                     } else {
