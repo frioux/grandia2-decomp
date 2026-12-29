@@ -1,4 +1,3 @@
-// Parked: score 20.
 #include "common.h"
 #include "battle.h"
 
@@ -16,12 +15,16 @@ void func_0017C898(s32 handle, s32 volume, s32 time) {
     SdVolumeRequest request = { handle, volume, time };
     SoundStatus status;
     s32 limit;
+    s32 level;
 
-    mSdGetStatus(handle, &status);
+    /* matching quirk: the volume asked for is read through its address,
+       and the parameter is touched */
+    level = *&volume;
     volume++;
     volume--;
+    mSdGetStatus(handle, &status);
     limit = func_0017BE08(status.bank);
-    if (limit >= 0 && limit < volume) {
+    if (limit >= 0 && limit < level) {
         request.volume = limit;
     }
     mSdSetVolume(&request);
