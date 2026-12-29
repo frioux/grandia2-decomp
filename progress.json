@@ -108,14 +108,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3459,
-   "matched_functions": 3285,
+   "matched_functions": 3388,
    "code": 772696,
-   "matched_code": 571732,
+   "matched_code": 673300,
    "game": {
     "functions": 3425,
-    "matched_functions": 3251,
+    "matched_functions": 3354,
     "code": 766012,
-    "matched_code": 565048
+    "matched_code": 666616
    },
    "libraries": {
     "libgcc": {
@@ -135,14 +135,14 @@
   {
    "name": "BATTLE.BIN",
    "functions": 673,
-   "matched_functions": 567,
+   "matched_functions": 633,
    "code": 364156,
-   "matched_code": 211748,
+   "matched_code": 304868,
    "game": {
     "functions": 638,
-    "matched_functions": 532,
+    "matched_functions": 598,
     "code": 357444,
-    "matched_code": 205036
+    "matched_code": 298156
    },
    "libraries": {
     "libgcc": {
