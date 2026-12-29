@@ -260,8 +260,8 @@ void MsgNextSpeaker(u8 kind);
 void MsgPlayChannelSound(s32 channel, s16 sound, s32 volume);
 void MsgPortraitSet(u8 face, u8 side);
 void MsgCodeWinNotice(void);
-void SaveCountAdd(s16 index);
-void SaveCountRemove(s16 index);
+void SaveItemAdd(s16 index);
+void SaveItemRemove(s16 index);
 void SaveItemTest(s16 index);
 void SaveGoldToVar(void);
 u8 *EvtScnrOpFlag(u8 *p);
@@ -644,12 +644,12 @@ void MsgRunCommands(void) {
                     SaveItemTest(w[0]);
                     break;
                 case 1:
-                    SaveCountAdd(w[0]);
+                    SaveItemAdd(w[0]);
                     break;
                 case 2:
                     break;
                 case 3:
-                    SaveCountRemove(w[0]);
+                    SaveItemRemove(w[0]);
                     break;
             }
                 break;
