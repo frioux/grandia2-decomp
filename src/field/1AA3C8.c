@@ -83,16 +83,16 @@ void MenuCardListInput(void) {
                 gMenuCardStep = 1;
             }
             if (gMenuPage == 0xE800) {
-                if (gFieldPad->pressed & 0x20) {
+                if (gFieldPad->pressed & PAD_DOWN) {
                     row++;
                 }
-                if (gFieldPad->pressed & 0x10000) {
+                if (gFieldPad->pressed & PAD_TRIGGER_R) {
                     page++;
                 }
-                if (gFieldPad->pressed & 0x10) {
+                if (gFieldPad->pressed & PAD_UP) {
                     row--;
                 }
-                if (gFieldPad->pressed & 0x20000) {
+                if (gFieldPad->pressed & PAD_TRIGGER_L) {
                     page--;
                 }
                 if (row < 0) {
@@ -119,17 +119,17 @@ void MenuCardListInput(void) {
                     gMenuCardTopRow--;
                     MenuCardRowsDraw();
                 }
-                if (gFieldPad->pressed & 0x30) {
+                if (gFieldPad->pressed & (PAD_UP | PAD_DOWN)) {
                     MsgPlaySound(1);
                     MenuDrawEntryName((u8 *)&gMenuSaveList[row]);
                 }
-                if (gFieldPad->pressed & 0x30000) {
+                if (gFieldPad->pressed & (PAD_TRIGGER_R | PAD_TRIGGER_L)) {
                     MsgPlaySound(1);
                     SaveCardSwitchOut(oldPage);
                     SaveCardOpen(page);
                     gMenuCardStep = 1;
                 }
-                if (gFieldPad->pressed & 4) {
+                if (gFieldPad->pressed & PAD_A) {
                     if (gMenuSaveList[row].state == 0) {
                         MsgPlaySound(2);
                         gMenuPage = 0xE810;
@@ -137,7 +137,7 @@ void MenuCardListInput(void) {
                         MsgPlaySound(4);
                     }
                 }
-                if (gFieldPad->pressed & 2) {
+                if (gFieldPad->pressed & PAD_B) {
                     MsgPlaySound(3);
                     SaveCardClose(oldPage);
                     MenuOpenFlagsClear();
@@ -147,15 +147,15 @@ void MenuCardListInput(void) {
                     gFieldPad->pressed = 0;
                 }
             } else {
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     MsgPlaySound(1);
                     answer = 0;
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     MsgPlaySound(1);
                     answer = 1;
                 }
-                if (gFieldPad->pressed & 4) {
+                if (gFieldPad->pressed & PAD_A) {
                     MsgPlaySound(2);
                     if (answer == 0) {
                         MenuBuildPartyOrder();
@@ -181,7 +181,7 @@ void MenuCardListInput(void) {
                     }
                     gMenuPage = 0xE800;
                 }
-                if (gFieldPad->pressed & 2) {
+                if (gFieldPad->pressed & PAD_B) {
                     MsgPlaySound(3);
                     gMenuPage = 0xE800;
                 }

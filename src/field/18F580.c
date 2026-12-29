@@ -65,13 +65,13 @@ void DebugRainPage(void) {
         njPrintC(gDebugRainCursor | 0x20000, gDebugEditCursorMark);
         njPrint(0x180011, STR_0023F8A0, (s32)state.x);
         njPrint(0x180012, STR_0023F8B0, (s32)state.y);
-        if (gFieldPad->held & 0x200) {
-            if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->held & PAD_Y) {
+            if (gFieldPad->pressed & PAD_UP) {
                 gDebugRainCursor -= 1;
                 if (gDebugRainCursor < 5) {
                     gDebugRainCursor = 26;
                 }
-            } else if (gFieldPad->pressed & 0x20) {
+            } else if (gFieldPad->pressed & PAD_DOWN) {
                 gDebugRainCursor += 1;
                 if (gDebugRainCursor >= 27) {
                     gDebugRainCursor = 5;
@@ -80,10 +80,10 @@ void DebugRainPage(void) {
             if (gDebugRainCursor >= 7 && gDebugRainCursor <= 20) {
                 s32 i = gDebugRainCursor - 6;
 
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     setup.value[i] -= 1.0f;
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     setup.value[i] += 1.0f;
                 }
                 FldRainSetSetup(&setup, 0xFFFF);
@@ -91,15 +91,15 @@ void DebugRainPage(void) {
             if (gDebugRainCursor >= 21 && gDebugRainCursor <= 26) {
                 s32 i = gDebugRainCursor - 21;
 
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     counts.value[i] -= 1;
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     counts.value[i] += 1;
                 }
                 FldRainSetFlags(&counts, 0xFFFF);
             }
-            if (gDebugRainCursor == 5 && (gFieldPad->pressed & 0x82)) {
+            if (gDebugRainCursor == 5 && (gFieldPad->pressed & (PAD_B | PAD_RIGHT))) {
                 if (setup.value[0] <= 0.0f) {
                     setup.value[9] = setup.value[13];
                     FldRainStart(&setup);
@@ -171,13 +171,13 @@ void DebugFlarePage(void) {
         njPrint(0x50010, STR_0023F9B0, color.value[1]);
         njPrint(0x50011, STR_0023F9C0, color.value[2], scaled);
         njPrint(0x50012, STR_0023F9D8, color.value[3]);
-        if (gFieldPad->held & 0x200) {
-            if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->held & PAD_Y) {
+            if (gFieldPad->pressed & PAD_UP) {
                 gDebugFlareCursor -= 1;
                 if (gDebugFlareCursor < 5) {
                     gDebugFlareCursor = 17;
                 }
-            } else if (gFieldPad->pressed & 0x20) {
+            } else if (gFieldPad->pressed & PAD_DOWN) {
                 gDebugFlareCursor += 1;
                 if (gDebugFlareCursor >= 18) {
                     gDebugFlareCursor = 5;
@@ -185,25 +185,25 @@ void DebugFlarePage(void) {
             }
             switch (gDebugFlareCursor) {
             case 5:
-                if (gFieldPad->pressed & 0xC0) {
+                if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                     on ^= 1;
                     FldLensFlareSetOn(on);
                 }
                 break;
             case 6:
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     level += 1;
                 }
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     level -= 1;
                 }
                 FldLensFlareSetLevel(level);
                 break;
             case 7:
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     setup.value[0] += 0.01f;
                 }
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     setup.value[0] -= 0.01f;
                 }
                 FldLensFlareSet(&setup);
@@ -213,10 +213,10 @@ void DebugFlarePage(void) {
             case 10: {
                 s32 i = gDebugFlareCursor - 7;
 
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     setup.value[i] += 1.0f;
                 }
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     setup.value[i] -= 1.0f;
                 }
                 FldLensFlareSet(&setup);
@@ -226,29 +226,29 @@ void DebugFlarePage(void) {
             case 12: {
                 s32 i = gDebugFlareCursor - 11;
 
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     size.value[i] += 1.0f;
                 }
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     size.value[i] -= 1.0f;
                 }
                 FldLensFlareSetOffset(&size);
                 break;
             }
             case 13:
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     if (gDebugFlareIndex < 7) {
                         gDebugFlareIndex += 1;
                     }
                 }
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     if (gDebugFlareIndex > 0) {
                         gDebugFlareIndex -= 1;
                     }
                 }
                 break;
             case 14:
-                if (gFieldPad->pressed & 0xC0) {
+                if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                     mask ^= 1 << gDebugFlareIndex;
                     FldLensFlareSetMask(mask);
                 }
@@ -259,10 +259,10 @@ void DebugFlarePage(void) {
             case 18: {
                 s32 i = gDebugFlareCursor - 15;
 
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     color.value[i] += 1;
                 }
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     color.value[i] -= 1;
                 }
                 FldLensFlareSetColor(gDebugFlareIndex, &color);

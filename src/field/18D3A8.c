@@ -20,8 +20,8 @@ void CamScriptList(void) {
     s32 i;
     s32 editable;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             if (gDebugCamScriptLine >= 3 || gDebugCamScriptTop == 0) {
                 gDebugCamScriptLine -= 1;
                 if (gDebugCamScriptLine < 0) {
@@ -30,7 +30,7 @@ void CamScriptList(void) {
             } else {
                 gDebugCamScriptTop -= 1;
             }
-        } else if (gFieldPad->pressed & 0x20) {
+        } else if (gFieldPad->pressed & PAD_DOWN) {
             if (gDebugCamScriptLine < 11 || gDebugCamScriptTop >= gDebugCamScriptCount - 14) {
                 gDebugCamScriptLine += 1;
                 if (gDebugCamScriptLine >= 14) {
@@ -39,7 +39,7 @@ void CamScriptList(void) {
             } else {
                 gDebugCamScriptTop += 1;
             }
-        } else if (gFieldPad->pressed & 0x80) {
+        } else if (gFieldPad->pressed & PAD_RIGHT) {
             gDebugCamScriptPicked = gDebugCamScriptTop + gDebugCamScriptLine;
             gDebugCamScriptCommand = DebugCamScriptNthCommand(gDebugCamScriptPicked);
             CamScriptArgKinds(gDebugCamScriptCommand);
@@ -57,7 +57,7 @@ void CamScriptList(void) {
                     gDebugCamScriptMode = 2;
                 }
             }
-        } else if (gFieldPad->pressed & 0x40) {
+        } else if (gFieldPad->pressed & PAD_LEFT) {
             gDebugCamScriptMode = 0;
         }
     }

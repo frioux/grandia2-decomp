@@ -8,11 +8,11 @@ extern s32 gDebugShowMapWalls;
 extern char *gDebugBorderSwitchNames[];
 
 void DebugBorderPage(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugBorderCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugBorderCursor += 1;
         }
         if (gDebugBorderCursor >= 2) {
@@ -23,7 +23,7 @@ void DebugBorderPage(void) {
         }
         if (gDebugBorderCursor == 0) {
             gDebugBorderCursorLine = 0;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugShowMapWalls != 0) {
                     gDebugShowMapWalls = 0;
                 } else {

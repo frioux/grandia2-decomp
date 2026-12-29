@@ -8,11 +8,11 @@ extern s32 gDebugCursorRow;
 extern char gDebugScenarioCursorMark[]; /* the cursor mark */
 
 void DebugScenarioSelect(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugScenarioCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugScenarioCursor += 1;
         }
         if (gDebugScenarioCursor >= 5) {
@@ -21,7 +21,7 @@ void DebugScenarioSelect(void) {
         if (gDebugScenarioCursor < 0) {
             gDebugScenarioCursor = 4;
         }
-        if (gFieldPad->pressed & 0x10000) {
+        if (gFieldPad->pressed & PAD_TRIGGER_R) {
             gDebugCursorRow = 0;
             gDebugScenarioPage = gDebugScenarioCursor + 1;
         }
@@ -64,11 +64,11 @@ void DebugMessageTestPage(void) {
     s32 step;
 
     njPrint(0x10003, STR_0023DB98);
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x80) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             gDebugDigitColumn--;
         }
-        if (gFieldPad->pressed & 0x40) {
+        if (gFieldPad->pressed & PAD_LEFT) {
             gDebugDigitColumn++;
         }
         if (gDebugCursorRow == 1) {
@@ -86,7 +86,7 @@ void DebugMessageTestPage(void) {
                 gDebugDigitColumn = 3;
             }
         }
-        if (gFieldPad->pressed & 2) {
+        if (gFieldPad->pressed & PAD_B) {
             gFieldPad->pressed &= ~2;
             gDebugCursorRow++;
         }
@@ -97,24 +97,24 @@ void DebugMessageTestPage(void) {
             gDebugCursorRow = 0;
         }
         if (gDebugCursorRow == 0) {
-            if (gFieldPad->pressed & 0x20) {
+            if (gFieldPad->pressed & PAD_DOWN) {
                 gDebugMessageId -= 1 << (gDebugDigitColumn * 4);
             }
-            if (gFieldPad->pressed & 0x10) {
+            if (gFieldPad->pressed & PAD_UP) {
                 gDebugMessageId += 1 << (gDebugDigitColumn * 4);
             }
         } else if (gDebugCursorRow == 3) {
-            if (gFieldPad->pressed & 0x20) {
+            if (gFieldPad->pressed & PAD_DOWN) {
                 D_0023728C -= 1 << (gDebugDigitColumn * 4);
             }
-            if (gFieldPad->pressed & 0x10) {
+            if (gFieldPad->pressed & PAD_UP) {
                 D_0023728C += 1 << (gDebugDigitColumn * 4);
             }
         } else if (gDebugCursorRow == 2) {
-            if (gFieldPad->pressed & 0x20) {
+            if (gFieldPad->pressed & PAD_DOWN) {
                 D_0023728E -= 1 << (gDebugDigitColumn * 4);
             }
-            if (gFieldPad->pressed & 0x10) {
+            if (gFieldPad->pressed & PAD_UP) {
                 D_0023728E += 1 << (gDebugDigitColumn * 4);
             }
         } else if (gDebugCursorRow == 1) {
@@ -135,14 +135,14 @@ void DebugMessageTestPage(void) {
                 step = 10000;
                 break;
             }
-            if (gFieldPad->pressed & 0x20) {
+            if (gFieldPad->pressed & PAD_DOWN) {
                 value -= step;
             }
-            if (gFieldPad->pressed & 0x10) {
+            if (gFieldPad->pressed & PAD_UP) {
                 value += step;
             }
         }
-        if (gFieldPad->pressed & 0x10000) {
+        if (gFieldPad->pressed & PAD_TRIGGER_R) {
             if (gDebugMessageId == 0xFFFF) {
                 MsgClose();
             } else if (MsgRequest(gDebugMessageId, 0) == 0) {
@@ -152,7 +152,7 @@ void DebugMessageTestPage(void) {
                 gDebugMessageResult = 1;
             }
         }
-        if (gFieldPad->pressed & 0x20000) {
+        if (gFieldPad->pressed & PAD_TRIGGER_L) {
             gDebugScenarioPage = 0;
         }
     }

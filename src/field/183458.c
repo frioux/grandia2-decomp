@@ -77,14 +77,14 @@ extern void EvtAreaDebugDraw(Hta *);
 void DebugHtaPage(void) {
     s32 i;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugHtaCursor -= 1;
             if (gDebugHtaCursor < 0) {
                 gDebugHtaCursor = 2;
             }
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugHtaCursor += 1;
             if (gDebugHtaCursor >= 3) {
                 gDebugHtaCursor = 0;
@@ -93,7 +93,7 @@ void DebugHtaPage(void) {
         switch (gDebugHtaCursor) {
         case 0:
             gDebugHtaCursorLine = 0;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugShowEvtAreas == 1) {
                     gDebugShowEvtAreas = 0;
                 } else {
@@ -103,7 +103,7 @@ void DebugHtaPage(void) {
             break;
         case 1:
             gDebugHtaCursorLine = gDebugHtaCursor;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (EvtAreaGetUse() != 0) {
                     EvtAreaSetUse(0);
                 } else {
@@ -113,10 +113,10 @@ void DebugHtaPage(void) {
             break;
         case 2:
             gDebugHtaCursorLine = gDebugHtaCursor;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugHtaIndex -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugHtaIndex += 1;
             }
             if (gDebugHtaIndex < 0) {
@@ -179,11 +179,11 @@ void DebugMemoryPage(void) {
 
     gDebugMemoryText = gFieldWorkBuffer;
     DebugPuts(0xA0002, STR_0023DA70);
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x40) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_LEFT) {
             gDebugMemoryDigit -= 1;
         }
-        if (gFieldPad->pressed & 0x80) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             gDebugMemoryDigit += 1;
         }
         if (gDebugMemoryDigit >= 5) {
@@ -193,10 +193,10 @@ void DebugMemoryPage(void) {
             gDebugMemoryDigit = 4;
         }
         step = 0;
-        if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->pressed & PAD_UP) {
             step = 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             step = -1;
         }
         gDebugMemoryAddress += (0x10 << ((4 - gDebugMemoryDigit) * 4)) * step;

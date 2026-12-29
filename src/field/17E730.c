@@ -6,28 +6,21 @@ extern s32 gDebugNindowsCursor;
 extern s8 gDebugNindowsSwitch;
 
 void DebugNindowsPage(void) {
-    s32 (*temp_a2)();
-    s32 temp_a0;
-    s32 var_v1;
-    (*((s32 (**)()) njPrintCSlot))(0xA0002, STR_0023CE70, temp_a2);
-    if ((*((s32 *) (((u8 *) gFieldPad) + 8))) & 0x200) {
-        if ((*((s32 *) (((u8 *) gFieldPad) + 0x10))) & 0x10) {
+    DebugPuts(0xA0002, STR_0023CE70);
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugNindowsCursor -= 1;
         }
-        temp_a0 = *((s32 *) (((u8 *) gFieldPad) + 0x10));
-        if (temp_a0 & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugNindowsCursor += 1;
         }
-        var_v1 = gDebugNindowsCursor;
-        if (var_v1 >= 2) {
+        if (gDebugNindowsCursor >= 2) {
             gDebugNindowsCursor = 0;
-            var_v1 = 0;
         }
-        if (var_v1 < 0) {
+        if (gDebugNindowsCursor < 0) {
             gDebugNindowsCursor = 1;
-            var_v1 = 1;
         }
-        if ((var_v1 == 0) && (temp_a0 & 0xC0)) {
+        if (gDebugNindowsCursor == 0 && (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT))) {
             if (gDebugNindowsSwitch == 1) {
                 gDebugNindowsSwitch = 0;
             } else {
@@ -35,20 +28,19 @@ void DebugNindowsPage(void) {
             }
         }
     }
-    (*((s32 (**)()) njPrintCSlot))((gDebugNindowsCursor + 5) | 0x10000, STR_0023CE78);
-    temp_a2 = *((s32 *) 0x100818);
-    temp_a2(0x20005, STR_0023CE80);
+    DebugPuts((gDebugNindowsCursor + 5) | 0x10000, STR_0023CE78);
+    DebugPuts(0x20005, STR_0023CE80);
     if (gDebugNindowsSwitch == 1) {
-        (*((s32 (**)()) njPrintCSlot))(0xA0005, STR_0023CE88);
-        return;
+        DebugPuts(0xA0005, STR_0023CE88);
+    } else {
+        DebugPuts(0xA0005, STR_0023CE90);
     }
-    (*((s32 (**)()) njPrintCSlot))(0xA0005, STR_0023CE90);
 }
 
 typedef struct {
     u8 pad0[0x34];
-    u32 unk34;
-    u32 unk38;
+    u32 vuTicks;
+    u32 gsTicks;
 } DmaTimes;
 
 extern s32 gPerfCorner;   /* corner of the screen */
@@ -73,10 +65,8 @@ void DebugPerfPrint(void) {
     cpu = ((f32) syTmrCountToMicro(gFieldUpdateTime)) / 333.33f;
     vu = ((f32) syTmrCountToMicro(gFieldDrawTime)) / 333.33f;
     sysPerfStatsGet(&gPerfStats);
-    gs = ((f32) syTmrCountToMicro(gPerfStats.unk38)) / 333.33f;
-    gs += ((f32)
-syTmrCountToMicro((&gPerfStats)->unk34)
-) / 333.33f;
+    gs = ((f32) syTmrCountToMicro(gPerfStats.gsTicks)) / 333.33f;
+    gs += ((f32) syTmrCountToMicro((&gPerfStats)->vuTicks)) / 333.33f;
     if (DebugGetMode() == 1) {
         x = 0x1B;
         y = 0x1C;
@@ -136,7 +126,6 @@ syTmrCountToMicro((&gPerfStats)->unk34)
     while (0);
     last = &gs;
     njPrintColor(gPerfColors[color]);
-    njPrint((x << 16) | (y + 3), STR_0023CEE0,
-            gs);
+    njPrint((x << 16) | (y + 3), STR_0023CEE0, gs);
     njPrintColor(0xFFB0B0B0);
 }

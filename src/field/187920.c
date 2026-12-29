@@ -45,10 +45,10 @@ void DebugMemberStatsInput(void) {
     s32 i;
     s32 temp_new;
     member = members;
-    if (gFieldPad->pressed & 4) {
+    if (gFieldPad->pressed & PAD_A) {
         gDebugMemberCursor[0]++;
     }
-    if (gFieldPad->pressed & 0x400) {
+    if (gFieldPad->pressed & PAD_X) {
         gDebugMemberCursor[0]--;
     }
     if (gDebugMemberCursor[0] < 0) {
@@ -57,10 +57,10 @@ void DebugMemberStatsInput(void) {
     if (((u32) gDebugMemberCursor[0]) >= 0x17) {
         gDebugMemberCursor[0] = 0x16;
     }
-    if (gFieldPad->pressed & 0x80) {
+    if (gFieldPad->pressed & PAD_RIGHT) {
         gDebugMemberCursor[1]++;
     }
-    if (gFieldPad->pressed & 0x40) {
+    if (gFieldPad->pressed & PAD_LEFT) {
         gDebugMemberCursor[1]--;
     }
     if (gDebugMemberCursor[1] < 0) {
@@ -69,10 +69,10 @@ void DebugMemberStatsInput(void) {
     if (gDebugMemberCursor[1] >= widths[gDebugMemberCursor[0]]) {
         gDebugMemberCursor[1] = widths[gDebugMemberCursor[0]] - 1;
     }
-    if (gFieldPad->pressed & 0x20000) {
+    if (gFieldPad->pressed & PAD_TRIGGER_L) {
         gDebugMemberCursor[2]--;
     }
-    if (gFieldPad->pressed & 0x10000) {
+    if (gFieldPad->pressed & PAD_TRIGGER_R) {
         gDebugMemberCursor[2]++;
     }
     if (gDebugMemberCursor[2] < 0) {
@@ -85,7 +85,7 @@ void DebugMemberStatsInput(void) {
     digit = widths[gDebugMemberCursor[0]] - temp_new;
     place = Pow10(digit);
     member += gDebugMemberCursor[2];
-    if (gFieldPad->pressed & 0x20) {
+    if (gFieldPad->pressed & PAD_DOWN) {
         switch (gDebugMemberCursor[0]) {
             case 0:
                 member->level -= place;
@@ -158,7 +158,7 @@ void DebugMemberStatsInput(void) {
                 break;
         }
     }
-    if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->pressed & PAD_UP) {
         switch (gDebugMemberCursor[0]) {
             case 0:
                 member->level += place;

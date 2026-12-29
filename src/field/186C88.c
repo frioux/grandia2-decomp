@@ -140,16 +140,16 @@ void MenuDrawItemName(s32 item, s32 row);
 void DebugItemCountsInput(void) {
     SaveStatus *save = gSaveData;
 
-    if (gFieldPad->pressed & 0x40) {
+    if (gFieldPad->pressed & PAD_LEFT) {
         gDebugItem--;
     }
-    if (gFieldPad->pressed & 0x80) {
+    if (gFieldPad->pressed & PAD_RIGHT) {
         gDebugItem++;
     }
-    if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->pressed & PAD_UP) {
         save->itemCount[gDebugItem]++;
     }
-    if (gFieldPad->pressed & 0x20) {
+    if (gFieldPad->pressed & PAD_DOWN) {
         save->itemCount[gDebugItem]--;
     }
     if (save->itemCount[gDebugItem] < 0) {
@@ -158,18 +158,18 @@ void DebugItemCountsInput(void) {
     if (save->itemCount[gDebugItem] >= 100) {
         save->itemCount[gDebugItem] = 99;
     }
-    if (gFieldPad->pressed & 0x400) {
+    if (gFieldPad->pressed & PAD_X) {
         gDebugItemView.use ^= 1;
     }
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x20000) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_TRIGGER_L) {
             D_00246600 = 0;
         }
     } else {
-        if (gFieldPad->pressed & 0x10000) {
+        if (gFieldPad->pressed & PAD_TRIGGER_R) {
             gDebugItem += 50;
         }
-        if (gFieldPad->pressed & 0x20000) {
+        if (gFieldPad->pressed & PAD_TRIGGER_L) {
             gDebugItem -= 50;
         }
     }
@@ -179,7 +179,7 @@ void DebugItemCountsInput(void) {
     if (gDebugItem >= ITEM_COUNT) {
         gDebugItem = 0;
     }
-    if (gFieldPad->pressed & 0x100C0) {
+    if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT | PAD_TRIGGER_R)) {
         MenuDrawItemName(gDebugItem, 0);
     }
 }

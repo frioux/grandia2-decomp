@@ -9,11 +9,11 @@ extern char gDebugProgramCursorMark[]; /* the cursor mark */
 extern void FieldCallProgram(s32);
 
 void DebugProgramCallPage(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugProgramCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugProgramCursor += 1;
         }
         if (gDebugProgramCursor >= 2) {
@@ -24,10 +24,10 @@ void DebugProgramCallPage(void) {
         }
         switch (gDebugProgramCursor) {
         case 0:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugProgramIndex -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugProgramIndex += 1;
             }
             if (gDebugProgramIndex > 0) {
@@ -36,7 +36,7 @@ void DebugProgramCallPage(void) {
             if (gDebugProgramIndex < 0) {
                 gDebugProgramIndex = 0;
             }
-            if (gFieldPad->pressed & 2) {
+            if (gFieldPad->pressed & PAD_B) {
                 if (gDebugProgramIndex == 0) {
                     FieldCallProgram(gDebugProgramArg);
                 }
@@ -44,10 +44,10 @@ void DebugProgramCallPage(void) {
             break;
         case 1:
             if (gDebugProgramIndex == 0) {
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     gDebugProgramArg -= 1;
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     gDebugProgramArg += 1;
                 }
             }

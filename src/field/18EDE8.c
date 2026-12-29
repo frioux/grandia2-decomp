@@ -108,14 +108,14 @@ void DebugCharacterMovePage(void) {
         colors[5] = (colors[4] = 0xFF0000FF);
         ((s32 (*)(Lines *, s32, s32)) (*((s32 *) 0x1005D8)))(&lines, 3, 0);
     }
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugMoveCursorLine -= 1;
             if (gDebugMoveCursorLine < 5) {
                 gDebugMoveCursorLine = 12;
             }
         } else
-            if (gFieldPad->pressed & 0x20) {
+            if (gFieldPad->pressed & PAD_DOWN) {
             gDebugMoveCursorLine += 1;
             if (gDebugMoveCursorLine >= 13) {
                 gDebugMoveCursorLine = 5;
@@ -123,7 +123,7 @@ void DebugCharacterMovePage(void) {
         }
         switch ((s16) (gDebugMoveCursorLine - 5)) {
             case 0:
-                if (gFieldPad->pressed & 0xC0) {
+                if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 gDebugMoveTarget += 1;
                 if (gDebugMoveTarget >= 2) {
                     gDebugMoveTarget = 0;
@@ -131,13 +131,13 @@ void DebugCharacterMovePage(void) {
             }
                 break;
             case 1:
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                 move->id -= 1;
                 if (move->id <= 0) {
                     move->id = 0xFF;
                 }
             }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                 move->id += 1;
                 if (move->id >= 0x100) {
                     move->id = 1;
@@ -148,8 +148,8 @@ void DebugCharacterMovePage(void) {
             case 3:
             case 4: {
                 s32 axis = gDebugMoveCursorLine - 7;
-                if (gFieldPad->pressed & 0x40) {
-                    if (gFieldPad->pressed & 0x10000) {
+                if (gFieldPad->pressed & PAD_LEFT) {
+                    if (gFieldPad->pressed & PAD_TRIGGER_R) {
                         move->pos[axis] -= 100;
                     } else {
                         move->pos[axis] -= 10;
@@ -158,8 +158,8 @@ void DebugCharacterMovePage(void) {
                         move->pos[axis] = 8000;
                     }
                 }
-                if (gFieldPad->pressed & 0x80) {
-                    if (gFieldPad->pressed & 0x10000) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
+                    if (gFieldPad->pressed & PAD_TRIGGER_R) {
                         move->pos[axis] += 100;
                     } else {
                         move->pos[axis] += 10;
@@ -171,13 +171,13 @@ void DebugCharacterMovePage(void) {
                 break;
             }
             case 5:
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                 move->frames -= 1;
                 if (move->frames < 0) {
                     move->frames = 0x100;
                 }
             }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                 move->frames += 1;
                 if (move->frames >= 0x101) {
                     move->frames = 1;
@@ -192,7 +192,7 @@ void DebugCharacterMovePage(void) {
                 pos[1] = move->pos[1];
                 pos[2] = move->pos[2];
                 frames = move->frames;
-                if ((gFieldPad->pressed & 0x80) || (gFieldPad->held & 2)) {
+                if ((gFieldPad->pressed & PAD_RIGHT) || (gFieldPad->held & PAD_B)) {
                     if (gDebugMoveTarget == 0) {
                         if (frames == 0.0f) {
                             character->model->position[0] = pos[0];
@@ -214,19 +214,19 @@ void DebugCharacterMovePage(void) {
             }
                 break;
             case 7:
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                 move->angle -= 1;
                 if (move->angle < (-180)) {
                     move->angle = 179;
                 }
             }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                 move->angle += 1;
                 if (move->angle >= 180) {
                     move->angle = -180;
                 }
             }
-                if (gFieldPad->pressed & 2) {
+                if (gFieldPad->pressed & PAD_B) {
                 if (found == 1) {
                     if (gDebugMoveTarget == 0) {
                         character->angle = (move->angle * 65536.0) / 360.0;

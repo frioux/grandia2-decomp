@@ -41,28 +41,28 @@ void DebugOccsPage(void) {
             gDebugOccsIndex = count - 1;
         }
         entry = OccsGet(gDebugOccsIndex);
-        if (gFieldPad->held & 0x200) {
-            if ((gFieldPad->pressed & 0x10) && gDebugOccsCursor > 0) {
+        if (gFieldPad->held & PAD_Y) {
+            if ((gFieldPad->pressed & PAD_UP) && gDebugOccsCursor > 0) {
                 gDebugOccsCursor -= 1;
                 if (gDebugOccsCursor < 0) {
                     gDebugOccsCursor = 2;
                 }
-            } else if (gFieldPad->pressed & 0x20) {
+            } else if (gFieldPad->pressed & PAD_DOWN) {
                 gDebugOccsCursor += 1;
                 if (gDebugOccsCursor >= 3) {
                     gDebugOccsCursor = 0;
                 }
             }
-            if (gFieldPad->held & 0x200) {
+            if (gFieldPad->held & PAD_Y) {
                 switch (gDebugOccsCursor) {
                 case 0:
-                    if (gFieldPad->pressed & 0x40) {
+                    if (gFieldPad->pressed & PAD_LEFT) {
                         gDebugOccsIndex -= 1;
                         if (gDebugOccsIndex < 0) {
                             gDebugOccsIndex = 0;
                         }
                     }
-                    if (gFieldPad->pressed & 0x80) {
+                    if (gFieldPad->pressed & PAD_RIGHT) {
                         gDebugOccsIndex += 1;
                         if (gDebugOccsIndex >= count) {
                             gDebugOccsIndex = count - 1;
@@ -72,16 +72,16 @@ void DebugOccsPage(void) {
                     gDebugOccsCursorLine = 4;
                     break;
                 case 1:
-                    if (gFieldPad->held & 0x82) {
+                    if (gFieldPad->held & (PAD_B | PAD_RIGHT)) {
                         OccsWake(gDebugOccsIndex);
-                    } else if (gFieldPad->held & 0x40) {
+                    } else if (gFieldPad->held & PAD_LEFT) {
                         OccsSleep(gDebugOccsIndex);
                     }
                     gDebugOccsCursorColumn = 1;
                     gDebugOccsCursorLine = 5;
                     break;
                 case 2:
-                    if (gFieldPad->held & 2) {
+                    if (gFieldPad->held & PAD_B) {
                         OccStopLoop(gDebugOccsIndex);
                     }
                     gDebugOccsCursorColumn = 1;

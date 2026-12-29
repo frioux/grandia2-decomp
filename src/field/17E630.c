@@ -11,7 +11,7 @@ void DebugErrorPage(void) {
 
     njPrintC(0x20002, STR_0023CE48);
     njPrintC(0x20003, STR_0023CE58);
-    if ((gFieldPad->held & 0x200) && (gFieldPad->pressed & 2)) {
+    if ((gFieldPad->held & PAD_Y) && (gFieldPad->pressed & PAD_B)) {
         NoteLogClear();
     }
     NoteLogGet(0x1E, gDebugErrorLines);

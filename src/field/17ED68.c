@@ -105,13 +105,13 @@ void DebugLightPage(void) {
             gDebugLightPitch = RADIANS_TO_ANGLE(asinf(y));
         }
     }
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             if (--gDebugLightPageCursor < 0) {
                 gDebugLightPageCursor = 0x27;
             }
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             if (++gDebugLightPageCursor >= 0x28) {
                 gDebugLightPageCursor = 0;
             }
@@ -121,7 +121,7 @@ void DebugLightPage(void) {
             {
                 s32 count = FldPointLightGetCount();
 
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     if (count == 3) {
                         FldPointLightSetCount(3);
                     }
@@ -129,7 +129,7 @@ void DebugLightPage(void) {
                         FldPointLightSetCount(--count);
                     }
                 }
-                if (gFieldPad->pressed & 0x80) {
+                if (gFieldPad->pressed & PAD_RIGHT) {
                     FldPointLightSetCount(++count);
                 }
                 if (gDebugLightIndex >= count) {
@@ -138,12 +138,12 @@ void DebugLightPage(void) {
             }
             break;
         case 1:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 if (--gDebugLightIndex < 0) {
                     gDebugLightIndex = 0;
                 }
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugLightIndex++;
                 if (gDebugLightIndex >= FldPointLightGetCount()) {
                     gDebugLightIndex = FldPointLightGetCount() - 1;
@@ -184,7 +184,7 @@ void DebugLightPage(void) {
                     break;
                 }
             }
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 if (i >= 0) {
                     i--;
                 } else {
@@ -192,7 +192,7 @@ void DebugLightPage(void) {
                 }
                 gDebugLight->kind = gDebugLightKinds[i].value;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 if (i >= 5) {
                     i = 0;
                 } else {
@@ -202,12 +202,12 @@ void DebugLightPage(void) {
             }
             break;
         case 3:
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 gDebugLight->flags ^= 1;
             }
             break;
         case 4:
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugLight->specular != 0.0f) {
                     gDebugLight->specular = 0.0f;
                 } else {
@@ -216,13 +216,13 @@ void DebugLightPage(void) {
             }
             break;
         case 5:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightPitch -= 0xB6;
                 if (gDebugLightPitch < -0x4000) {
                     gDebugLightPitch = -0x4000;
                 }
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightPitch += 0xB6;
                 if (gDebugLightPitch > 0x4000) {
                     gDebugLightPitch = 0x4000;
@@ -230,190 +230,190 @@ void DebugLightPage(void) {
             }
             break;
         case 6:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLightYaw -= 0xB6;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLightYaw += 0xB6;
             }
             break;
         case 7:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->px -= 5.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->px += 5.0f;
             }
             break;
         case 8:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->py -= 5.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->py += 5.0f;
             }
             break;
         case 9:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->pz -= 5.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->pz += 5.0f;
             }
             break;
         case 10:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->diffuse -= 0.02f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->diffuse += 0.02f;
             }
             break;
         case 11:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->specular -= 0.02f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->specular += 0.02f;
             }
             break;
         case 12:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->ambient -= 0.02f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->ambient += 0.02f;
             }
             break;
         case 13:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->red -= 0.02f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->red += 0.02f;
             }
             break;
         case 14:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->green -= 0.02f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->green += 0.02f;
             }
             break;
         case 15:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->blue -= 0.02f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->blue += 0.02f;
             }
             break;
         case 16:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->inner -= 182.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->inner += 182.0f;
             }
             break;
         case 17:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->outer -= 182.0f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->outer += 182.0f;
             }
             break;
         case 18:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->near -= gDebugLight->near * 0.05f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->near += gDebugLight->near * 0.05f;
             }
             break;
         case 19:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gDebugLight->far -= gDebugLight->far * 0.05f;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gDebugLight->far += gDebugLight->far * 0.05f;
             }
             break;
         case 26:
-            if (gFieldPad->held & 0x40) {
+            if (gFieldPad->held & PAD_LEFT) {
                 gCamFollowId--;
             }
-            if (gFieldPad->held & 0x80) {
+            if (gFieldPad->held & PAD_RIGHT) {
                 gCamFollowId++;
             }
             break;
         case 30:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 D_002366B4 -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 D_002366B4 += 0.1f;
             }
             break;
         case 33:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 D_002366A4 -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 D_002366A4 += 0.1f;
             }
             break;
         case 34:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 D_002366A8 -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 D_002366A8 += 0.1f;
             }
             break;
         case 35:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 D_002366AC -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 D_002366AC += 0.1f;
             }
             break;
         case 36:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 if (--D_002366B0 < 0) {
                     D_002366B0 = 4;
                 }
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 if (++D_002366B0 >= 5) {
                     D_002366B0 = 0;
                 }
             }
             break;
         case 37:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 D_00236698 -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 D_00236698 += 0.1f;
             }
             break;
         case 38:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 D_0023669C -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 D_0023669C += 0.1f;
             }
             break;
         case 39:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 D_002366A0 -= 0.1f;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 D_002366A0 += 0.1f;
             }
             break;

@@ -22,11 +22,11 @@ void DebugSoMgrPage(void) {
     ManagerList *list;
     s32 i;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugSoMgrFirst -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugSoMgrFirst += 1;
         }
         if (gDebugSoMgrFirst < 0) {

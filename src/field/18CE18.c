@@ -58,8 +58,8 @@ void DebugCameraScriptPage(void) {
     }
     switch (gDebugCamScriptMode) {
     case 0:
-        if (gFieldPad->held & 0x200) {
-            if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->held & PAD_Y) {
+            if (gFieldPad->pressed & PAD_UP) {
                 gDebugCamScriptMenuLine -= 1;
                 if (gDebugCamScriptMenuLine < 5 && (DebugCamScriptMarksAny() != 0 || kind == 2)) {
                     if (DebugCamScriptMarksAny() != 0) {
@@ -74,7 +74,7 @@ void DebugCameraScriptPage(void) {
                         gDebugCamScriptMenuLine = 6;
                     }
                 }
-            } else if (gFieldPad->pressed & 0x20) {
+            } else if (gFieldPad->pressed & PAD_DOWN) {
                 gDebugCamScriptMenuLine += 1;
                 if (gDebugCamScriptMenuLine >= 7 && DebugCamScriptMarksAny() == 0) {
                     if (kind == 2) {
@@ -92,18 +92,18 @@ void DebugCameraScriptPage(void) {
             }
             switch (gDebugCamScriptMenuLine) {
             case 4:
-                if (gFieldPad->pressed & 0x40) {
+                if (gFieldPad->pressed & PAD_LEFT) {
                     gDebugCamScriptNumber -= 1;
                     if (gDebugCamScriptNumber < 0) {
                         gDebugCamScriptNumber = 0;
                     }
                 }
-                if ((gFieldPad->pressed & 0x80) && CamScrGet(gDebugCamScriptNumber + 1) != NULL) {
+                if ((gFieldPad->pressed & PAD_RIGHT) && CamScrGet(gDebugCamScriptNumber + 1) != NULL) {
                     gDebugCamScriptNumber += 1;
                 }
                 break;
             case 5:
-                if ((gFieldPad->pressed & 0x80) || (gFieldPad->held & 2)) {
+                if ((gFieldPad->pressed & PAD_RIGHT) || (gFieldPad->held & PAD_B)) {
                     if (kind == 2) {
                         gCamScrFlags |= 1;
                     } else {
@@ -113,12 +113,12 @@ void DebugCameraScriptPage(void) {
                 }
                 break;
             case 6:
-                if ((gFieldPad->pressed & 0x80) || (gFieldPad->held & 2)) {
+                if ((gFieldPad->pressed & PAD_RIGHT) || (gFieldPad->held & PAD_B)) {
                     gDebugCamScriptMode = 1;
                 }
                 break;
             case 7:
-                if (gFieldPad->held & 2) {
+                if (gFieldPad->held & PAD_B) {
                     DebugCamScriptMarksClear();
                     if (kind == 2) {
                         gDebugCamScriptMenuLine = 5;

@@ -67,8 +67,8 @@ void DebugSaveTotalsInput(void) {
     s32 n;
     s32 temp;
     save = gSaveData;
-    if (!(gFieldPad->held & 0x200)) {
-        if (gFieldPad->pressed & 0x400) {
+    if (!(gFieldPad->held & PAD_Y)) {
+        if (gFieldPad->pressed & PAD_X) {
             gDebugCursor.row--;
         }
         if (gDebugCursor.row < 0) {
@@ -77,10 +77,10 @@ void DebugSaveTotalsInput(void) {
         if (gDebugCursor.row > 8) {
             gDebugCursor.row = 0;
         }
-        if (gFieldPad->pressed & 0x80) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             gDebugCursor.column++;
         }
-        if (gFieldPad->pressed & 0x40) {
+        if (gFieldPad->pressed & PAD_LEFT) {
             gDebugCursor.column--;
         }
         if (gDebugCursor.column < 0) {
@@ -93,7 +93,7 @@ void DebugSaveTotalsInput(void) {
         n = counts.digits[gDebugCursor.row] - temp;
         step = Pow10(n);
 
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             switch (gDebugCursor.row) {
                 case 0:
                     save->unk4 -= step;
@@ -149,7 +149,7 @@ void DebugSaveTotalsInput(void) {
                     break;
             }
         }
-        if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->pressed & PAD_UP) {
             switch (gDebugCursor.row) {
                 case 0:
                     save->unk4 += step;

@@ -59,10 +59,10 @@ void MenuItemPageInput(void) {
     mode = gMenuPage;
     switch (gMenuPage) {
         case 0:
-            if (gFieldPad->pressed & 0x20000) {
+            if (gFieldPad->pressed & PAD_TRIGGER_L) {
             page--;
         }
-            if (gFieldPad->pressed & 0x10000) {
+            if (gFieldPad->pressed & PAD_TRIGGER_R) {
             page++;
         }
             if (page < 0) {
@@ -71,7 +71,7 @@ void MenuItemPageInput(void) {
             if (page >= 6) {
             page = 0;
         }
-            if (gFieldPad->pressed & 0x30000) {
+            if (gFieldPad->pressed & (PAD_TRIGGER_R | PAD_TRIGGER_L)) {
             MsgPlaySound(1);
             row = 0;
             gMenuListTop = 0;
@@ -81,7 +81,7 @@ void MenuItemPageInput(void) {
             break;
         }
             if (gMenuEntryListCounts[page] != 0) {
-            if (gFieldPad->pressed & 0x400) {
+            if (gFieldPad->pressed & PAD_X) {
                 gMenuListTop += 0x10;
                 if (gMenuEntryListCounts[page] >= 0x10) {
                     if (gMenuListTop >= (gMenuEntryListCounts[page] - 0x10)) {
@@ -100,7 +100,7 @@ void MenuItemPageInput(void) {
                 row = gMenuListTop;
                 MenuDrawItemList(row, 0x10, page, 3);
             }
-            if (gFieldPad->pressed & 0x200) {
+            if (gFieldPad->pressed & PAD_Y) {
                 if (gMenuListTop >= 0x10) {
                     gMenuListTop = (gMenuListTop - 0x10) & 0xFFFE;
                     if (gMenuListTop < 0) {
@@ -118,10 +118,10 @@ void MenuItemPageInput(void) {
             if (row >= gMenuEntryListCounts[page]) {
                 row = (gMenuEntryListCounts[page] - 1) + (row & 1);
             }
-            if (gFieldPad->pressed & 0x20) {
+            if (gFieldPad->pressed & PAD_DOWN) {
                 row += 2;
             }
-            if (gFieldPad->pressed & 0x10) {
+            if (gFieldPad->pressed & PAD_UP) {
                 row -= 2;
             }
             if (row < 0) {
@@ -130,7 +130,7 @@ void MenuItemPageInput(void) {
             if (row >= gMenuEntryListCounts[page]) {
                 row = gMenuEntryListCounts[page] - 1;
             }
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 row ^= 1;
                 if (row >= gMenuEntryListCounts[page]) {
                     row = gMenuEntryListCounts[page] - 1;
@@ -145,7 +145,7 @@ void MenuItemPageInput(void) {
             gMenuListTop = row & 0xFFFE;
             MenuDrawItemList(gMenuListTop, 0x10, page, 3);
         }
-            if (gFieldPad->pressed & 0x6F0) {
+            if (gFieldPad->pressed & (PAD_UP | PAD_DOWN | PAD_LEFT | PAD_RIGHT | PAD_Y | PAD_X)) {
             if (row != gMenuState.row) {
                 MsgPlaySound(1);
                 gMenuRedrawFlags |= 0x80;
@@ -153,7 +153,7 @@ void MenuItemPageInput(void) {
             }
             MsgPlaySound(4);
         }
-            if (gFieldPad->pressed & 4) {
+            if (gFieldPad->pressed & PAD_A) {
             if ((entry->unk48 != 0xFFFFFFFF) && (((entry->kind == 1) || (entry->kind == 3)) || (entry->kind == 0xD))) {
                 ItemData *data;
                 MsgPlaySound(2);
@@ -177,7 +177,7 @@ void MenuItemPageInput(void) {
                 MsgPlaySound(4);
             }
         } else
-            if (gFieldPad->pressed & 2) {
+            if (gFieldPad->pressed & PAD_B) {
             MsgPlaySound(3);
             gMenuListTop = 0;
             gMenuPage = 0xFFFF;
@@ -187,7 +187,7 @@ void MenuItemPageInput(void) {
         case 0x110:
         case 0x120:
         case 0x130:
-            if (gFieldPad->pressed & 4) {
+            if (gFieldPad->pressed & PAD_A) {
             result = ItemUse((s16) gMenuEntryLists[(page << 8) + row], gMenuMembers[who]);
             if (result == (-1)) {
                 MsgPlaySound(4);
@@ -202,17 +202,17 @@ void MenuItemPageInput(void) {
                 }
             }
         } else
-            if (gFieldPad->pressed & 2) {
+            if (gFieldPad->pressed & PAD_B) {
             MsgPlaySound(3);
             if (gMenuPage != 0x130) {
                 MenuWindowPlaceOffside(0, 3, 2);
             }
             gMenuPage = 0;
         } else {
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 who++;
             }
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 who--;
             }
             if (who < 0) {
@@ -221,7 +221,7 @@ void MenuItemPageInput(void) {
             if (who >= gMenuMemberCount) {
                 who = 0;
             }
-            if ((gFieldPad->pressed & 0xC0) && (gMenuPage != 0x130)) {
+            if ((gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) && (gMenuPage != 0x130)) {
                 if (gMenuMemberCount >= 2) {
                     MsgPlaySound(1);
                     MenuWindowPlaceOffside(0, 3, 2);

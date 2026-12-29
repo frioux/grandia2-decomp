@@ -27,11 +27,11 @@ void DebugDispPage(void) {
     D_00236554 = D_00239802;
     flags = gDebugDispFlags;
     DebugPrintf(0xA0002, STR_0023C898);
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugDispCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugDispCursor += 1;
         }
         if (gDebugDispCursor >= 9) {
@@ -42,10 +42,10 @@ void DebugDispPage(void) {
         }
         switch (gDebugDispCursor) {
         case 0:
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 D_00236554 -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 D_00236554 += 1;
             }
             if (D_00236554 < 0) {
@@ -57,7 +57,7 @@ void DebugDispPage(void) {
             D_00239802 = D_00236554;
             break;
         case 1:
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 D_00239800 ^= 1;
             }
             break;
@@ -66,7 +66,7 @@ void DebugDispPage(void) {
         case 4:
         case 5:
             bit = 1 << (gDebugDispCursor - 2);
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (flags & bit) {
                     flags &= ~bit;
                 } else {
@@ -75,7 +75,7 @@ void DebugDispPage(void) {
             }
             break;
         case 6:
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (D_0023980A != 0) {
                     D_0023980A = 0;
                 } else {
@@ -84,12 +84,12 @@ void DebugDispPage(void) {
             }
             break;
         case 7:
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gFieldCompassMode += 1;
                 if (gFieldCompassMode >= 3) {
                     gFieldCompassMode = 0;
                 }
-            } else if (gFieldPad->pressed & 0x40) {
+            } else if (gFieldPad->pressed & PAD_LEFT) {
                 gFieldCompassMode -= 1;
                 if (gFieldCompassMode < 0) {
                     gFieldCompassMode = 2;
@@ -97,7 +97,7 @@ void DebugDispPage(void) {
             }
             break;
         case 8:
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (EvtScnrFlagGet(0x8D8) != 0) {
                     EvtScnrFlagSet(0x8D8, 0);
                 } else {

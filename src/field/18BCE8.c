@@ -82,8 +82,8 @@ void DebugCharacterPage(void) {
     s32 k;
 
     count = ChrTenantGetCount();
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugChrCursor -= 1;
         }
         if ((pressed = gFieldPad->pressed) & 0x20) {
@@ -98,10 +98,10 @@ void DebugCharacterPage(void) {
         switch (gDebugChrCursor) {
         case 0:
             gDebugChrCursorLine = 0;
-            if (pressed & 0x40) {
+            if (pressed & PAD_LEFT) {
                 gDebugChrIndex -= 1;
             }
-            if (pressed & 0x80) {
+            if (pressed & PAD_RIGHT) {
                 gDebugChrIndex += 1;
             }
             if (gDebugChrIndex >= count) {
@@ -113,11 +113,11 @@ void DebugCharacterPage(void) {
             break;
         case 1:
             gDebugChrCursorLine = 0x11;
-            if (pressed & 0x40) {
+            if (pressed & PAD_LEFT) {
                 changed = 1;
                 gDebugChrScale[0] -= 0.1f;
             }
-            if (pressed & 0x80) {
+            if (pressed & PAD_RIGHT) {
                 changed = 1;
                 gDebugChrScale[0] += 0.1f;
             }

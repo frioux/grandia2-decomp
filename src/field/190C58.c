@@ -72,13 +72,13 @@ extern Icon *FldTreasureGet(s16);
 void DebugIconPage(void) {
     Icon *icon;
 
-    if (gFieldPad->held & 0x200) {
+    if (gFieldPad->held & PAD_Y) {
         gDebugIconCursor = 0;
         gDebugIconCursorLine = 0;
-        if (gFieldPad->pressed & 0x40) {
+        if (gFieldPad->pressed & PAD_LEFT) {
             gDebugIconIndex -= 1;
         }
-        if (gFieldPad->pressed & 0x80) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             gDebugIconIndex += 1;
         }
         if (gDebugIconIndex < 0) {

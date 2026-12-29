@@ -8,8 +8,8 @@ extern s32 gDebugTestModeFormat;
 
 void DebugTestModePage(void) {
     DebugPrintf(0x10002, (char *)&gDebugTestModeFormat, gDebugTestModeCursor);
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10000) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_TRIGGER_R) {
             if (++gDebugTestModeCursor >= 4) {
                 gDebugTestModeCursor = 0;
             }
@@ -33,7 +33,7 @@ void DebugTestModePrint(void) {
     DebugPrintf(0x20015, STR_0023BD30, gFieldTenantKeptFile);
     DebugPrintf(0x190015, STR_0023BD40, gFieldTenantKeptFileSize);
     DebugPrintf(0x20016, STR_0023BD50, gFieldCache);
-    if ((gFieldPad->held & 0x400) && (gFieldPad->pressed & 2)) {
+    if ((gFieldPad->held & PAD_X) && (gFieldPad->pressed & PAD_B)) {
         GphWipeStart(5, 0, 0);
     }
 }

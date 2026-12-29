@@ -13,11 +13,11 @@ s32 DebugGetMode(void) {
 
 /* the top menu: the debug sub menus and tools */
 s32 DebugTopMenu(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugTopCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugTopCursor += 1;
         }
         if (gDebugTopCursor >= 7) {
@@ -41,11 +41,11 @@ s32 DebugTopMenu(void) {
 
 /* "DEBUG SUB MENU 1": camera, light, performance, program call, map jump, ... */
 s32 DebugMenu1(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugMenu1Cursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugMenu1Cursor += 1;
         }
         if (gDebugMenu1Cursor >= 16) {
@@ -78,11 +78,11 @@ s32 DebugMenu1(void) {
 
 /* "DEBUG SUB MENU 2": sound, memory, display mode, file mode, ... */
 s32 DebugMenu2(void) {
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugMenu2Cursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugMenu2Cursor += 1;
         }
         if (gDebugMenu2Cursor >= 18) {

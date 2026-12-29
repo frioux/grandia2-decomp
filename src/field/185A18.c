@@ -79,11 +79,11 @@ void DebugMotionPage(void) {
     s32 count;
     s32 i;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugMotionCursor -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugMotionCursor -= 1;
         }
         if (gDebugMotionCursor >= 3) {
@@ -95,7 +95,7 @@ void DebugMotionPage(void) {
         switch (gDebugMotionCursor) {
         case 0:
             gDebugMotionCursorLine = 0;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gDebugMotionShow != 0) {
                     gDebugMotionShow = 0;
                 } else {
@@ -105,10 +105,10 @@ void DebugMotionPage(void) {
             break;
         case 1:
             gDebugMotionCursorLine = gDebugMotionCursor;
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugMotionFirst += 1;
             }
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugMotionFirst -= 1;
                 if (gDebugMotionFirst < 0) {
                     gDebugMotionFirst = 0;

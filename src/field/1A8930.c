@@ -36,10 +36,10 @@ void MenuTacticsPageInput(void) {
     m += gMenuMembers[who - 1];
     switch (gMenuPage) {
     case 0x6000:
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             who++;
         }
-        if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->pressed & PAD_UP) {
             who--;
         }
         if (who < 0) {
@@ -48,7 +48,7 @@ void MenuTacticsPageInput(void) {
         if (who >= gMenuMemberCount + 1) {
             who = 0;
         }
-        if (gFieldPad->pressed & 0x30) {
+        if (gFieldPad->pressed & (PAD_UP | PAD_DOWN)) {
             MsgPlaySound(1);
             if (who == 0) {
                 MenuDrawTacticHelp(9);
@@ -56,7 +56,7 @@ void MenuTacticsPageInput(void) {
                 MenuDrawTacticHelp(8);
             }
         }
-        if (gFieldPad->pressed & 4) {
+        if (gFieldPad->pressed & PAD_A) {
             MsgPlaySound(2);
             if (who != 0) {
                 gMenuPage += 0x110;
@@ -65,32 +65,32 @@ void MenuTacticsPageInput(void) {
             }
             MenuWindowSlide(1, 3, 1);
         }
-        if (gFieldPad->pressed & 2) {
+        if (gFieldPad->pressed & PAD_B) {
             MsgPlaySound(3);
             gMenuPage = 0xFFFF;
             MenuMovingWindowsClear();
         }
         break;
     case 0x6100:
-        if (gFieldPad->pressed & 4) {
+        if (gFieldPad->pressed & PAD_A) {
             MsgPlaySound(2);
             
 gMenuPage += 0x10;
 
-        } else if (!(gFieldPad->pressed & 2)) {
-            if (gFieldPad->pressed & 0x20) {
+        } else if (!(gFieldPad->pressed & PAD_B)) {
+            if (gFieldPad->pressed & PAD_DOWN) {
                 slot ^= 2;
             }
-            if (gFieldPad->pressed & 0x10) {
+            if (gFieldPad->pressed & PAD_UP) {
                 slot ^= 2;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 slot ^= 1;
             }
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 slot ^= 1;
             }
-            if (gFieldPad->pressed & 0xF0) {
+            if (gFieldPad->pressed & (PAD_UP | PAD_DOWN | PAD_LEFT | PAD_RIGHT)) {
                 MsgPlaySound(1);
                 if (slot > gMenuMemberCount - 1) {
                     if (slot > 4) {
@@ -108,7 +108,7 @@ gMenuPage += 0x10;
         break;
     case 0x6110:
     case 0x6200:
-        if (gFieldPad->pressed & 4) {
+        if (gFieldPad->pressed & PAD_A) {
             MsgPlaySound(2);
             if (gMenuPage == 0x6110) {
                 m->unk68 = row & 0xF;
@@ -123,27 +123,27 @@ gMenuPage += 0x10;
                 }
             }
             goto done;
-        } else if (gFieldPad->pressed & 2) {
+        } else if (gFieldPad->pressed & PAD_B) {
         back:
             MsgPlaySound(3);
         done:
             gMenuPage &= 0xF000;
             MenuWindowSlide(1, 2, 2);
         } else {
-            if (gFieldPad->pressed & 0x20) {
+            if (gFieldPad->pressed & PAD_DOWN) {
                 row++;
             }
-            if (gFieldPad->pressed & 0x10) {
+            if (gFieldPad->pressed & PAD_UP) {
                 row--;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 row += 4;
             }
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 row -= 4;
             }
             row &= 7;
-            if (gFieldPad->pressed & 0xF0) {
+            if (gFieldPad->pressed & (PAD_UP | PAD_DOWN | PAD_LEFT | PAD_RIGHT)) {
                 MsgPlaySound(1);
                 MenuDrawTacticHelp(row);
             }

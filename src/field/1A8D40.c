@@ -95,16 +95,16 @@ void MenuOptionsPageInput(void) {
     s32 i;
 
     if (gMenuScreenAdjusting) {
-        if (gFieldPad->pressed & 0x80) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             gSaveData->unk660++;
         }
-        if (gFieldPad->pressed & 0x40) {
+        if (gFieldPad->pressed & PAD_LEFT) {
             gSaveData->unk660--;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gSaveData->unk664++;
         }
-        if (gFieldPad->pressed & 0x10) {
+        if (gFieldPad->pressed & PAD_UP) {
             gSaveData->unk664--;
         }
         if (gSaveData->unk660 < -0xF) {
@@ -119,22 +119,22 @@ void MenuOptionsPageInput(void) {
         if (gSaveData->unk664 > 0xF) {
             gSaveData->unk664 = 0xF;
         }
-        if (gFieldPad->pressed & 4) {
+        if (gFieldPad->pressed & PAD_A) {
             gMenuScreenAdjusting = 0;
         }
-        if (gFieldPad->pressed & 2) {
+        if (gFieldPad->pressed & PAD_B) {
             gMenuScreenAdjusting = 0;
         }
         MenuDrawScreenAdjustGrid();
         return;
     }
-    if (gFieldPad->pressed & 0x20) {
+    if (gFieldPad->pressed & PAD_DOWN) {
         cursor++;
-    } else if (gFieldPad->pressed & 0x10) {
+    } else if (gFieldPad->pressed & PAD_UP) {
         cursor--;
-    } else if (gFieldPad->pressed & 0x80) {
+    } else if (gFieldPad->pressed & PAD_RIGHT) {
         value = 1;
-    } else if (gFieldPad->pressed & 0x40) {
+    } else if (gFieldPad->pressed & PAD_LEFT) {
         value = 0;
     }
     if (cursor < 0) {
@@ -143,16 +143,16 @@ void MenuOptionsPageInput(void) {
     if (cursor >= 4) {
         cursor = 0;
     }
-    if (gFieldPad->pressed & 0x30) {
+    if (gFieldPad->pressed & (PAD_UP | PAD_DOWN)) {
         MsgPlaySound(1);
         MenuDrawOptionHelp(cursor);
         value = gMenuOptionValues[cursor];
     }
-    if (gFieldPad->pressed & 0xC0) {
+    if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
         MsgPlaySound(1);
         MenuOptionSet(cursor, value);
     }
-    if ((gFieldPad->pressed & 4) && cursor == 3) {
+    if ((gFieldPad->pressed & PAD_A) && cursor == 3) {
         if (value == 1) {
             gMenuScreenAdjusting = value;
         }
@@ -161,7 +161,7 @@ void MenuOptionsPageInput(void) {
             gSaveData->unk664 = 0;
         }
     }
-    if (gFieldPad->pressed & 2) {
+    if (gFieldPad->pressed & PAD_B) {
         MsgPlaySound(3);
         gMenuPage = 0xFFFF;
         if (gMenuOptionOldSoundMode != gMenuOptionValues[2]) {

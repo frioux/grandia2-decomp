@@ -42,13 +42,13 @@ void DebugTexturePage(void) {
     TextureInfo *textures = *(*((TextureInfo ***) 0x1020BC));
     TextureInfo *texture;
     Surface *surface;
-    if (gFieldPad->held & 0x200) {
+    if (gFieldPad->held & PAD_Y) {
         gDebugTextureCursor = 0;
         gDebugTextureCursorLine = 0;
-        if (gFieldPad->pressed & 0x40) {
+        if (gFieldPad->pressed & PAD_LEFT) {
             gDebugTextureIndex -= 1;
         }
-        if (gFieldPad->pressed & 0x80) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             gDebugTextureIndex += 1;
         }
         if (gDebugTextureIndex < 0) {

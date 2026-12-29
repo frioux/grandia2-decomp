@@ -49,12 +49,12 @@ void DebugPerformancePage(void) {
     u32 pressed;
     s32 on;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             sPerfCursor--;
         }
         pressed = gFieldPad->pressed;
-        if (pressed & 0x20) {
+        if (pressed & PAD_DOWN) {
             sPerfCursor++;
         }
         if (sPerfCursor >= PERF_LINES) {
@@ -66,7 +66,7 @@ void DebugPerformancePage(void) {
         switch (sPerfCursor) {
         case 0:
             sPerfCursorLine = 0;
-            if (pressed & 0xC0) {
+            if (pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gPerfShow == 1) {
                     gPerfShow = 0;
                 } else {
@@ -76,10 +76,10 @@ void DebugPerformancePage(void) {
             break;
         case 1:
             sPerfCursorLine = 1;
-            if (pressed & 0x40) {
+            if (pressed & PAD_LEFT) {
                 gPerfCorner--;
             }
-            if (pressed & 0x80) {
+            if (pressed & PAD_RIGHT) {
                 gPerfCorner++;
             }
             if (gPerfCorner >= PERF_CORNERS) {
@@ -91,7 +91,7 @@ void DebugPerformancePage(void) {
             break;
         case 2:
             sPerfCursorLine = 2;
-            if (pressed & 0xC0) {
+            if (pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (gFixed30Fps == 1) {
                     gFixed30Fps = 0;
                 } else {
@@ -101,7 +101,7 @@ void DebugPerformancePage(void) {
             break;
         case 3:
             sPerfCursorLine = 3;
-            if (pressed & 0xC0) {
+            if (pressed & (PAD_LEFT | PAD_RIGHT)) {
                 if (ProfileIsOn() != 0) {
                     ProfileSetOn(0);
                 } else {

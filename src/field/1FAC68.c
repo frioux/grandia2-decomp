@@ -2,7 +2,7 @@
 #include "field_light.h"
 
 void LightSetDirectionXYZState(FieldLight *light, f32 x, f32 y, f32 z) {
-    light->unk10[0] = x;
-    light->unk10[1] = y;
-    light->unk10[2] = z;
+    light->direction[0] = x;
+    light->direction[1] = y;
+    light->direction[2] = z;
 }

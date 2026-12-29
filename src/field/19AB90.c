@@ -13,17 +13,17 @@ typedef struct {
 
 void PartyPickInput(List *list) {
     if (gMsg.id == MSG_NONE) {
-        if (gFieldPad->pressed & 0x40) {
+        if (gFieldPad->pressed & PAD_LEFT) {
             if ((s8)--gPartyPickCursor < 0) {
                 gPartyPickCursor = gPartyPickCount - 1;
             }
         }
-        if (gFieldPad->pressed & 0x80) {
+        if (gFieldPad->pressed & PAD_RIGHT) {
             if ((s8)++gPartyPickCursor > (s8)gPartyPickCount - 1) {
                 gPartyPickCursor = 0;
             }
         }
-        if (gFieldPad->pressed & 4) {
+        if (gFieldPad->pressed & PAD_A) {
             s32 v = list->value[(s8)gPartyPickCursor] + 0x4800;
             gPartyPickMessage = v;
         }

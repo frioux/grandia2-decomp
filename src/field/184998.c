@@ -20,11 +20,11 @@ extern char gDebugScenarioCursorMark[]; /* the cursor mark */
 
 void DebugMessageStatePage(void) {
     njPrint(0x10003, STR_0023DC88);
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugCursorRow -= 1;
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugCursorRow += 1;
         }
         if (gDebugCursorRow >= 5) {
@@ -36,15 +36,15 @@ void DebugMessageStatePage(void) {
         if (gDebugCursorRow == 3) {
             u16 value = ScriptVarRead(1, 0x102) & 0xF;
 
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 value -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 value += 1;
             }
             ScriptVarWrite(1, 0x102, value);
         }
-        if (gFieldPad->pressed & 0x20000) {
+        if (gFieldPad->pressed & PAD_TRIGGER_L) {
             gDebugScenarioPage = 0;
         }
     }

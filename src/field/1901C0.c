@@ -40,14 +40,14 @@ void DebugParticlePage(void) {
     Emitter *emitter;
     Particle *particle;
 
-    if (gFieldPad->held & 0x200) {
-        if (gFieldPad->pressed & 0x10) {
+    if (gFieldPad->held & PAD_Y) {
+        if (gFieldPad->pressed & PAD_UP) {
             gDebugParticleCursor -= 1;
             if (gDebugParticleCursor < 0) {
                 gDebugParticleCursor = 3;
             }
         }
-        if (gFieldPad->pressed & 0x20) {
+        if (gFieldPad->pressed & PAD_DOWN) {
             gDebugParticleCursor += 1;
             if (gDebugParticleCursor >= 4) {
                 gDebugParticleCursor = 0;
@@ -56,10 +56,10 @@ void DebugParticlePage(void) {
         switch (gDebugParticleCursor) {
         case 0:
             gDebugParticleCursorLine = 0;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugParticleEmitterIndex -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugParticleEmitterIndex += 1;
             }
             if (gDebugParticleEmitterIndex < 0) {
@@ -68,7 +68,7 @@ void DebugParticlePage(void) {
             break;
         case 1:
             gDebugParticleCursorLine = gDebugParticleCursor;
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 emitter = ParticleEmitterGet(gDebugParticleEmitterIndex);
                 if (emitter != 0) {
                     emitter->flags ^= 1;
@@ -77,10 +77,10 @@ void DebugParticlePage(void) {
             break;
         case 2:
             gDebugParticleCursorLine = 6;
-            if (gFieldPad->pressed & 0x40) {
+            if (gFieldPad->pressed & PAD_LEFT) {
                 gDebugParticleIndex -= 1;
             }
-            if (gFieldPad->pressed & 0x80) {
+            if (gFieldPad->pressed & PAD_RIGHT) {
                 gDebugParticleIndex += 1;
             }
             if (gDebugParticleIndex < 0) {
@@ -92,7 +92,7 @@ void DebugParticlePage(void) {
             if (gDebugParticleIndex < 0) {
                 gDebugParticleIndex = 0;
             }
-            if (gFieldPad->pressed & 0xC0) {
+            if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 particle = ParticleGet(gDebugParticleIndex);
                 if (particle != 0) {
                     particle->flags ^= 1;
