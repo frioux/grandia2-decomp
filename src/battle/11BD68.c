@@ -1,10 +1,6 @@
-/* Parked: score 20. Only the 1 and the 0x80 of the stun's next state and step have each other's registers. */
 #include "common.h"
 #include "slots.h"
 #include "btl_motion.h"
-
-/* Parked: score 5055. The damage routine as real C: two saved registers are swapped and the motion setup is scheduled
- * differently. */
 
 typedef struct {
     f32 x, y, z;
@@ -287,14 +283,16 @@ void BtlUnitApplyDamage(Unit *unit, s32 damage, s32 push, s32 stun) {
         }
     }
     if (stun > 0) {
+        s32 step = 1;
+
         SePlay(0x14, &unit->pos);
         unit->stun = (f32)stun * 0.0001f;
         unit->stun_step = (f32)unit->vital.agility / btlAverageSpeed / ((f32)btlPartyLeft * 60.0f + 240.0f);
         unit->next_state = 0x80;
-        unit->next_step = 1;
+        unit->next_step = step;
         unit->knock = 0;
         if (unit->id >= 4 && unit->rank >= 5) {
-            AiEnemyChooseCommand(unit, 1);
+            AiEnemyChooseCommand(unit, step);
         }
         BtlFadeStart(1, 0xC0FFFFFF, 0xFFFFFF, 0x10);
         if (btlActingUnit == 12) {
