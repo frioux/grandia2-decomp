@@ -1,0 +1,99 @@
+# The field program: `BIN/FIELD.BIN`
+
+The field is exploring: maps, the party and monsters on them, events and
+dialogue. This describes the modules from `0x1D8F60` to `0x1FD858`, a file
+each in `src/field/`; `config/field.yaml` has the exact pieces and
+`docs/overlays.md` how the programs hand over to one another. A module's name
+says what it does, not what its original source file was called.
+
+## How the files were told apart
+
+Each original source file starts with its own copies of the small helpers it
+uses: a `XxxTypeSize`, vector arithmetic and object or light accessors, all
+with a module suffix (`VecAddOcc`, `VecAddMoveCmd`, `VecAddState`). A new run
+of them marks a new file. Where a function only matches under a file-level
+pragma, it has a module of its own.
+
+## Characters on the map
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `chr_tenant_op` | 1D8F60-1D9AA8 | the script operations on a tenant (a monster or person living on the map): appear, hide, turn, senses, flags |
+| `chr_tenant_move` | 1D9AA8-1DA3B0 | moving a tenant towards a point, turning to the player, walking up to talk |
+| `chr_head_icons` | 1DA3B0-1DAA18 | the icons drawn over characters' heads |
+| `chr_tenant_ai` | 1DAA18-1DB7F8 | tenants' senses, the areas they keep to, and their sounds |
+
+## Collision and areas
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `map_wall` | 1DB7F8-1DB8F8 | the list of extra walls |
+| `map_coll` | 1DB8F8-1DDDC8 | the grid of map polygons: filling it, finding the polygons near a figure, sliding along walls, ground height, `MapCollMove` |
+| `map_coll_resolve` | 1DDF58-1DE358 | pushing a figure out of the polygons it overlaps |
+| `map_coll_poly` | 1DE580-1DF850 | the geometry tests against one polygon, map borders and hit areas |
+| `map_coll_hta` | 1DFE78-1E0488 | hit areas against cylinders and capsules |
+| `evt_area` | 1E0488-1E2158 | event areas (boxes, cylinders, capsules): testing who is inside and reporting it |
+| `map_path` | 1E4898-1E60D8 | paths: splines and straight pieces resampled into steps |
+
+`MapBorderSlide`, `MapCollSlideChrs` and `MapHtaHitBox`, between these, are
+still assembly (`parked/field/` has the near misses).
+
+## Occasion objects
+
+"OCC" objects are the map's working parts: doors, switches, moving floors,
+traps (`include/field_occ.h`). Each has a kind, which picks its handlers from
+tables indexed by kind.
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `occ` | 1E2158-1E4898 | allocating and finding the objects, their update, calls between them |
+| `occ_op_object` | 1E60D8-1E7A70 | operations on a model, a character or an event area |
+| `occ_op_move` | 1E7A70-1E9178 | handlers: moving, changing map |
+| `occ_op_turn` | 1E9178-1EAD08 | handlers: rotating and scaling |
+| `occ_op_switch` | 1EAD08-1EC168 | handler: switches |
+| `occ_op_anim` | 1EC168-1ED008 | handlers: fading, motions, flipping parts |
+| `occ_op_path` | 1ED008-1ED508 | handlers: following a path |
+| `occ_op_part_pair`, `..._back_start`, `..._back` | 1ED508-1EDB40 | handlers: two parts moving together |
+| `occ_op_trap` | 1EDB40-1EF830 | handlers: traps, camera, shaking, sound, ladders, walking a character |
+| `occ_op_env` | 1EF830-1F0638 | handlers: fog, frame and texture animation, lights, scrolling textures |
+| `occ_op_state` | 1F0638-1F0B78 | handlers: changing the field's state, movies, background |
+| `occ_op_effect` | 1F0B78-1F1600 | handlers: pulsing, collapsing parts, wipes, rain |
+| `occ_op_timed` | 1F1600-1F1F00 | handlers: timed motions, character flags, lens flares |
+| `occ_op_math` | 1F1F00-1F2408 | interpolation, easing, angle wrapping |
+| `occs` | 1F2408-1F3510 | the second kind of object: conditions on event flags and areas that wake lists of commands |
+| `fld_math` | 1F3510-1F3AE8 | yaw between points |
+
+A handler comes as `...ForwardStart`, `...Forward` and, where it can run in
+reverse, `...BackwardStart`, `...Backward`.
+
+## Treasure, move commands and contact
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `fld_treasure` | 1F3AE8-1F42A8 | treasure boxes: the list, opening, restoring the opened ones |
+| `fld_move_cmd` | 1F42A8-1F5AF0 | move commands: queued versions of the operations in `occ_op_object` |
+| `fld_contact` | 1F5AF0-1F6940 | touching a monster (which starts a battle and decides who is surprised), talking, using a treasure switch |
+| `fld_move_cmd_update` | 1F6940-1F7F28 | the command pool and running the commands each frame |
+
+## The program itself
+
+| Module | Addresses | What it does |
+| --- | --- | --- |
+| `snd_cue` | 1F7F28-1F80E0 | sounds played at points of a motion |
+| `field_main` | 1F80E0-1F84D8 | `FieldMain`'s frame loop, soft reset, shutdown, fatal error |
+| `field_boot` | 1F84D8-1F95E8 | memory layout, directories, the Ninja library, common files |
+| `field_state` | 1F95E8-1FADA8 | the field's states: playing a frame, changing map, drawing |
+| `field_battle` | 1FADA8-1FBF90 | filling in the battle's parameters, loading `BATTLE.BIN`, running it and applying the result; running the other programs |
+| `field_transition` | 1FBF90-1FC7B0 | the screen transition into a battle |
+| `field_map` | 1FC7B0-1FD858 | the map list, camera settings, a memory arena, requesting and loading maps |
+
+## How they call each other
+
+`FieldMain` (`field_main`) boots through `field_boot`, then calls
+`FieldFrameTick` in `field_state` once a frame. Playing a frame there runs
+`occs` and `occ`, the event areas, the move commands, treasure and
+`fld_contact`, then draws. `fld_contact` calls `field_battle` when a monster is
+touched. The `occ_op_*` handlers are reached from `occ` through its tables;
+they act on the map through `occ_op_object`, or queue the same work through
+`fld_move_cmd_update`. `field_map` rebuilds the walls and the polygon grid
+(`map_wall`, `map_coll`) and the treasure list when the map changes.
