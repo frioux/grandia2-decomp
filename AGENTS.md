@@ -146,6 +146,9 @@ piece of that:
 - A string that other code elsewhere also uses (or that is far from the rest
   of the function's) is not the file's: `extern char D_XXXXXXXX[];`. `diff`
   shows this as "references disagree".
+- A file that begins in the middle of an original one numbers its strings from 0
+  where the original went on counting, which can exchange registers.
+  `NUMBER_STRINGS` (`include/common.h`) moves the numbers; see `SoundTest`.
 - If `diff` says `.rodata` matches but it is not in the config, run
   `decomp.py rodata`. With no function it redoes every C file of the binary,
   which is also how to resolve a merge conflict in those lines.

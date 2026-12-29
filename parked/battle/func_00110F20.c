@@ -1,4 +1,5 @@
-/* Parked: score 260. The three settings at btlFogColor get their address registers in another order. */
+/* Parked: score 180. The address registers of the three fog settings, in the order gcse hashes their names: it matches
+   when btlFogColor is called btlFogRgb. */
 #include "common.h"
 #include "slots.h"
 
