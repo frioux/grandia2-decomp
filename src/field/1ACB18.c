@@ -1,5 +1,6 @@
 #include "common.h"
 #include "field_menu_state.h"
+#include "field_card.h"
 
 /* What the menu knows of a memory card, past its first 0x14 bytes. */
 typedef struct {
@@ -7,17 +8,11 @@ typedef struct {
     u16 free; /* room left; a new save needs 0x82 */
 } CardSpace;
 
-typedef struct {
-    u32 state; /* 0: no save in this place */
-    u8 pad4[0x38];
-} CardEntry;
-
 extern s32 gMenuCardSaveEmpty;
 extern s32 gMenuCardSlotTexts[];
 extern s32 gMenuCardText[];
 extern u8 gMenuTextTexList[];
 extern u16 gMenuPage;
-extern CardEntry *gMenuSaveList;
 
 void TextDrawSjis(s32 text, u8 *window, s32 line, s32 flags);
 void TextDrawSjisProportional(s32 text, u8 *window, s32 line, s32 flags);

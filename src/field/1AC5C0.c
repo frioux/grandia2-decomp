@@ -1,6 +1,7 @@
 #include "common.h"
 #include "field_member.h"
 #include "field_menu_state.h"
+#include "field_save.h"
 
 extern s32 gMenuMembers[];
 extern s32 gMenuSetSkillScreenNameText;
@@ -12,7 +13,6 @@ extern s32 gMenuNoHelpText;
 extern u8 gMenuTextTexList[];
 extern u8 gMenuHeadingTexList[];
 extern u16 gMenuPage;
-extern u8 *gSaveData;
 extern s32 gMenuTacticsScreenNameText;
 extern s32 gOwnedSetSkillIds[];
 
@@ -26,6 +26,7 @@ void MenuDrawMemberSets(s32 id, s32 line, s32 kind);
 void MenuDrawSetSkillColumn(s32 member, s32 arg1, s32 arg2);
 void MenuDrawTacticHelp(s32 kind);
 
+/* draws the texts of the set skill screen that is open */
 void MenuSetSkillSetupText(void) {
     s32 row = gMenuState.setSkill.row;
     s32 index = gMenuState.setSkill.index;
@@ -66,11 +67,12 @@ void MenuSetSkillSetupText(void) {
     }
 }
 
+/* draws the texts of the tactics screen that is open */
 void MenuTacticsSetupText(void) {
     s32 who = gMenuState.tactics.who;
     SaveMember *m = gMembers;
     u16 mode = gMenuPage;
-    u8 *save = gSaveData;
+    SaveStatus *save = gSaveData;
     s32 element = gMenuState.tactics.row;
 
     m += gMenuMembers[who - 1];
@@ -91,7 +93,7 @@ void MenuTacticsSetupText(void) {
         MenuDrawTacticHelp(element);
         break;
     case 0x6200:
-        element = save[0x23] & 0xF;
+        element = save->ai & 0xF;
         MenuDrawTacticHelp(element);
         break;
     }

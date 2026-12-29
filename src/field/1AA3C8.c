@@ -2,11 +2,8 @@
 #include "field_debug.h"
 #include "slots.h"
 #include "field_menu_state.h"
+#include "field_card.h"
 
-typedef struct {
-    u32 state;
-    u8 pad4[0x38];
-} CardEntry;
 typedef struct {
     u8 pad0[0x4C];
     s32 unk4C;
@@ -18,9 +15,7 @@ extern s32 gMenuMembers[];
 extern u16 gMenuPage;
 extern s8 gDebugEnabled;
 extern s32 gSaveImageData;
-extern CardEntry *gMenuSaveList;
 extern s8 gFieldMenuOpen;
-extern s32 gMenuCardTopRow;
 
 void FieldHeapFree(void *p);
 void MsgPlaySound(s32 sound);
@@ -91,7 +86,7 @@ void MenuCardListInput(void) {
                     page--;
                 }
                 if (row < 0) {
-                    gMenuCardTopRow = count - 6;
+                    gMenuCardTopRow = count - CARD_PAGE_ROWS;
                     row = count - 1;
                     MenuCardRowsDraw();
                 }
@@ -106,7 +101,7 @@ void MenuCardListInput(void) {
                 if (page >= 2) {
                     page = 0;
                 }
-                if (row >= (gMenuCardTopRow + 6)) {
+                if (row >= (gMenuCardTopRow + CARD_PAGE_ROWS)) {
                     gMenuCardTopRow++;
                     MenuCardRowsDraw();
                 }
