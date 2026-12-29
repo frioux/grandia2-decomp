@@ -1,22 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
 #define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
-
-typedef struct {
-    s32 index;
-    u8 pad4[0x44];
-    s32 state;
-    u8 pad4C[0xC];
-    s32 target;
-    u8 pad5C[0x1C];
-    s32 move;
-    u8 pad7C[0xA4];
-    s32 *record;
-    u8 pad124[0xE4];
-    s32 stats[4];
-    u8 pad218[0x254 - 0x218];
-} Actor;
 
 extern Actor btlUnits[];
 extern s32 btlPartyLeft;
@@ -91,7 +77,7 @@ void AiTacticSupport(Actor *actor) {
             return;
         }
     }
-    if (!(actor->stats[0] < 2 && AiBuffShortfall(0xF, 5) > btlPartyLeft * 15)) {
+    if (!(actor->boosts[0] < 2 && AiBuffShortfall(0xF, 5) > btlPartyLeft * 15)) {
         f32 roll = Random();
 
         if (roll < 0.6f) {
@@ -105,13 +91,13 @@ void AiTacticSupport(Actor *actor) {
             return;
         }
     } else {
-        if ((u32)(*actor->record - 5) < 2 && AiTrySkill(actor, 3, actor->index) != 0) {
+        if ((u32)(*((s32 *)actor->data) - 5) < 2 && AiTrySkill(actor, 3, actor->index) != 0) {
             return;
         }
     }
-    if (actor->stats[1] == 0) {
+    if (actor->boosts[1] == 0) {
         for (i = 0; i < 4; i++) {
-            if (btlUnits[i].state == 0xA0 && btlUnits[i].move == 0x12) {
+            if (btlUnits[i].life == 0xA0 && btlUnits[i].command == 0x12) {
                 break;
             }
         }

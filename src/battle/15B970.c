@@ -1,27 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 /* An actor as the choice of a move sees it. */
-typedef struct {
-    s32 index;
-    u8 unk4[0x54];
-    s32 target;
-    u8 unk5C[8];
-    u32 flags;
-    u8 unk68[0x10];
-    s32 move;
-    s32 level;
-    u8 unk80[0xA0];
-    s32 *record;
-    u8 unk124[0x18];
-    s32 unk13C;
-    u8 unk140[4];
-    s32 unk144;
-    u8 unk148[0x2C];
-    s32 kind;
-    u8 unk178[0x48];
-    u32 status;
-} Actor;
 
 typedef struct {
     s8 move;
@@ -53,26 +34,26 @@ extern s32 AiPickTarget(void *, s32, s32);
 s32 AiTryRandomSkill(Actor *actor) {
     s32 i;
 
-    actor->move = 0;
+    actor->command = 0;
     if (!(actor->status & 0x40)) {
-        Choice *choices = btlChrSkills[*actor->record];
-        s32 *usable = aiSkillUse[*actor->record].flags;
+        Choice *choices = btlChrSkills[*((s32 *)actor->data)];
+        s32 *usable = aiSkillUse[*((s32 *)actor->data)].flags;
         s32 count = 0;
 
         for (i = 0; i < 6; i++, choices++, usable++) {
             if ((*usable & 0x10) && choices->level > 0) {
-                if (actor->unk144 >= (s32)floorf(gPartyMoves[choices->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
+                if (actor->points2 >= (s32)floorf(gPartyMoves[choices->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
                     count++;
                     if ((f32)syRand() * 0.000030517578125f <= 1.0f / count) {
-                        actor->move = choices->move;
+                        actor->command = choices->move;
                         actor->level = choices->level;
                     }
                 }
             }
         }
     }
-    if (actor->move != 0) {
-        if (gPartyMoves[actor->move].kind == 5) {
+    if (actor->command != 0) {
+        if (gPartyMoves[actor->command].kind == 5) {
             actor->target = AiPickTarget(actor, 0, 7);
         } else {
             actor->target = AiPickTarget(actor, 0, 4);

@@ -1,31 +1,11 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct {
     u8 unk0[0x30];
     u8 status;
     u8 unk31[0x3B];
 } Move;
-typedef struct {
-    s32 index;
-    u8 unk4[0x44];
-    s32 state;
-    u8 unk4C[0xC];
-    s32 target;
-    u8 unk5C[8];
-    u32 flags;
-    u8 unk68[0x10];
-    s32 move;
-    u8 unk7C[0xA4];
-    s32 *record;
-    u8 unk124[0x50];
-    s32 kind;
-    u8 unk178[0x44];
-    u32 ailments;
-    u32 status;
-    u8 unk1C4[0x44];
-    s32 stats[4];
-    u8 unk218[0x254 - 0x218];
-} Actor;
 extern Actor btlUnits[];
 extern Move *gPartyMoves;
 extern s32 AiSelectSpell(Actor *, s32);
@@ -36,7 +16,7 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
     f32 roll;
     s32 count;
     s32 i;
-    if (((actor->status & 0x20) || (actor->kind < 700)) || (actor->flags & 0x800)) {
+    if (((actor->status & 0x20) || (actor->egg < 700)) || (actor->options & 0x800)) {
         return 0;
     }
     {
@@ -109,44 +89,44 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
     switch (category) {
     case 1: {
         actor->target = AiPickTarget(actor, 0, 7);
-        if (gPartyMoves[actor->move].status & btlUnits[actor->target].ailments) {
+        if (gPartyMoves[actor->command].status & btlUnits[actor->target].ailmentResist) {
             return;
         }
         break;
     }
     case 2:
         actor->target = AiPickTarget(actor, 0, 4);
-        switch (actor->move) {
+        switch (actor->command) {
         case 0x1D:
-            if (btlUnits[actor->target].stats[0] < (-4)) {
+            if (btlUnits[actor->target].boosts[0] < (-4)) {
                 return 0;
             }
             break;
         case 0x13:
-            if (btlUnits[actor->target].stats[1] < (-4)) {
+            if (btlUnits[actor->target].boosts[1] < (-4)) {
                 return 0;
             }
             break;
         case 0x26:
-            if (btlUnits[actor->target].stats[2] < (-4)) {
+            if (btlUnits[actor->target].boosts[2] < (-4)) {
                 return 0;
             }
             break;
         case 0x27:
-            if (btlUnits[actor->target].stats[3] < (-4)) {
+            if (btlUnits[actor->target].boosts[3] < (-4)) {
                 return 0;
             }
             break;
         }
         break;
     default:
-        if (actor->move == 0x12) {
-            if (btlUnits[actor->index].stats[1] >= 5) {
+        if (actor->command == 0x12) {
+            if (btlUnits[actor->index].boosts[1] >= 5) {
                 return 0;
             }
             actor->target = actor->index;
-        } else if (actor->move == 8) {
-            if (btlUnits[actor->index].stats[3] >= 5) {
+        } else if (actor->command == 8) {
+            if (btlUnits[actor->index].boosts[3] >= 5) {
                 return 0;
             }
             actor->target = actor->index;
@@ -154,7 +134,7 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
             f32 chance[7];
             s32 j;
             roll = 0.0f;
-            if (actor->move == 0x18) {
+            if (actor->command == 0x18) {
                 chance[0] = 3.0f;
                 chance[1] = 1.0f;
                 chance[2] = 1.0f;
@@ -172,25 +152,25 @@ s32 AiUseSupportSpell(Actor *actor, s32 category) {
                 chance[6] = 1.0f;
             }
             for (j = 3; j >= 0; j--) {
-                if (btlUnits[j].state >= 0x40) {
-                    roll += chance[*btlUnits[j].record];
+                if (btlUnits[j].life >= 0x40) {
+                    roll += chance[*((s32 *)btlUnits[j].data)];
                 } else {
-                    chance[*btlUnits[j].record] = 0.0f;
+                    chance[*((s32 *)btlUnits[j].data)] = 0.0f;
                 }
             }
             roll *= ((s32 (*)(void))(*((s32 *)0x101970)))() * 0.000030517578f;
             for (j = 3; j > 0; j--) {
-                roll -= chance[*btlUnits[j].record];
+                roll -= chance[*((s32 *)btlUnits[j].data)];
                 if (roll <= 0.0f) {
                     break;
                 }
             }
             actor->target = j;
-            if (actor->move == 0x18) {
-                if (btlUnits[j].stats[0] >= 5) {
+            if (actor->command == 0x18) {
+                if (btlUnits[j].boosts[0] >= 5) {
                     return 0;
                 }
-            } else if (btlUnits[j].stats[2] >= 5) {
+            } else if (btlUnits[j].boosts[2] >= 5) {
                 return 0;
             }
         }

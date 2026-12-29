@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct {
     void *model;
@@ -6,12 +7,6 @@ typedef struct {
     void *data;
     s32 pending;
 } LoadWork;
-typedef struct {
-    u8 pad0[0x118];
-    LoadWork *load;
-    u8 pad11C[4];
-    s32 *id;
-} Actor;
 extern void *btlReadBuffer;
 extern s32 ArchiveReadAsync(s32 archive, s32 entry, void *buffer);
 extern void *PackEntry(void *, s32);
@@ -20,8 +15,8 @@ extern void *BtlChunkUnpackAlloc(void *);
 extern void BattleFree(void *);
 
 void EnemyCastMotionLoad(Actor *actor) {
-    LoadWork *load = actor->load;
-    s32 *id = actor->id;
+    LoadWork *load = ((LoadWork *)actor->work);
+    s32 *id = ((s32 *)actor->data);
     void *entry;
     if (load->pending != 1) {
         return;

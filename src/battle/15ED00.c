@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 #undef njCnkSetEasyLightColorFn
@@ -30,11 +31,6 @@ typedef struct {
     Vec3f position;
     s32 angle[3];
 } Object;
-
-typedef struct {
-    u8 unk0[0x80];
-    Vec3f position;
-} Actor;
 
 typedef struct {
     u8 unk0[0x20];

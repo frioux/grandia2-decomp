@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct  {
     s8 condition;
@@ -14,29 +15,12 @@ typedef struct  {
     u8 unk1F[0xB];
     s8 move;
     u8 unk2B[0x11];
-} Skill;
+} LocalSkill;
 typedef struct  {
     u8 unk0[0xC4];
     Pattern patterns[4];
-    Skill skills[5];
+    LocalSkill skills[5];
 } Kind;
-typedef struct  {
-    s32 index;
-    u8 unk4[0x54];
-    s32 target;
-    u8 unk5C[0x18];
-    s32 skill;
-    s32 move;
-    s32 pattern;
-    u8 unk80[0xA0];
-    Kind *kind;
-    u8 unk124[0x18];
-    s32 mp;
-    u8 unk140[4];
-    s32 sp;
-    u8 unk148[0x78];
-    u32 ailments;
-} Actor;
 extern s32 btlPhase;
 extern s32 dbgAiActionSet;
 extern s32 dbgAiSkill;
@@ -45,7 +29,7 @@ extern s32 AiPickTarget(Actor *, s32, s32);
 
 void AiEnemyChooseCommand(Actor *actor, s32 opening) {
     Pattern *pattern;
-    Skill *skill;
+    LocalSkill *skill;
     f32 roll;
     s32 total;
     s32 i;
@@ -53,15 +37,15 @@ void AiEnemyChooseCommand(Actor *actor, s32 opening) {
         return;
     }
     if (dbgAiActionSet < 4) {
-        actor->pattern = dbgAiActionSet;
-        pattern = &actor->kind->patterns[dbgAiActionSet];
+        actor->level = dbgAiActionSet;
+        pattern = &((Kind *)actor->data)->patterns[dbgAiActionSet];
     } else
         if (opening == 1) {
-        actor->pattern = 3;
-        pattern = &actor->kind->patterns[3];
+        actor->level = 3;
+        pattern = &((Kind *)actor->data)->patterns[3];
         if (pattern->condition != 0xF) {
-            actor->pattern = 0;
-            pattern = &actor->kind->patterns[0];
+            actor->level = 0;
+            pattern = &((Kind *)actor->data)->patterns[0];
         }
     } else {
         pattern = AiEnemySelectActionSet(actor);
@@ -84,13 +68,13 @@ void AiEnemyChooseCommand(Actor *actor, s32 opening) {
         }
         actor->skill = i;
     }
-    skill = &actor->kind->skills[actor->skill];
-    if ((((skill->mp > 0) && ((actor->mp < skill->mp) || (actor->ailments & 0x20))) || ((skill->sp > 0) && ((actor->sp < skill->sp) || (actor->ailments & 0x40)))) || (actor->skill >= 5)) {
+    skill = &((Kind *)actor->data)->skills[actor->skill];
+    if ((((skill->mp > 0) && ((actor->points < skill->mp) || (actor->status & 0x20))) || ((skill->sp > 0) && ((actor->points2 < skill->sp) || (actor->status & 0x40)))) || (actor->skill >= 5)) {
         actor->skill = 0;
-        skill = &actor->kind->skills[0];
+        skill = &((Kind *)actor->data)->skills[0];
     }
-    actor->move = skill->move;
-    if (actor->ailments & 8) {
+    actor->command = skill->move;
+    if (actor->status & 8) {
         do {
             actor->target = AiPickTarget(actor, 2, 1);
         }

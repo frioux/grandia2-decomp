@@ -1,19 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
 #define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
-
-typedef struct {
-    s32 index;
-    u8 pad4[0x54];
-    s32 target;
-    u8 pad5C[0xC4];
-    s32 *record;
-    u8 pad124[0x9C];
-    u32 status;
-    u8 pad1C4[0x24];
-    s32 behaviour;
-} Actor;
 
 typedef struct {
     u8 unk0[0x23];
@@ -38,7 +27,7 @@ void AiPartyChooseCommand(Actor *actor) {
     s32 mode;
     s32 low;
 
-    if (btlRageTimer[0] > 0 && *actor->record == 3) {
+    if (btlRageTimer[0] > 0 && *((s32 *)actor->data) == 3) {
         AiTacticScripted(actor);
         return;
     }
@@ -60,17 +49,17 @@ void AiPartyChooseCommand(Actor *actor) {
     }
     low = btlOptions.options & 0xF;
     if (low == 0) {
-        if (actor->behaviour == 0) {
+        if (actor->tactics == 0) {
             BtlSchedActStart(actor);
             BtlUnitSetState(actor, 0x81);
             return;
         }
-        mode = actor->behaviour;
+        mode = actor->tactics;
     } else {
         mode = low;
     }
     if (mode == 7) {
-        switch (*actor->record) {
+        switch (*((s32 *)actor->data)) {
         case 1:
             mode = AiAnyEnemyOutranks(actor) != 0 ? 4 : 1;
             break;

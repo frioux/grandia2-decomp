@@ -1,15 +1,6 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
-
-typedef struct {
-    s32 index;
-    s32 next;
-    u8 unk8[0x40];
-    s32 state;
-    u8 unk4C[0x10];
-    s32 target;
-    u8 unk60[0x254 - 0x60];
-} Actor;
 
 typedef struct {
     Actor *self;
@@ -47,14 +38,14 @@ s32 AiPickTarget(Actor *self, s32 mode, s32 range) {
     if (self->index >= 4 && mode != 1) {
         total = 0.0f;
         for (i = 0; i < 4; i++) {
-            if (btlUnits[i].state >= 0x40) {
+            if (btlUnits[i].life >= 0x40) {
                 total += btlUnitTargetDraw[i];
             }
         }
         if (total > 0.0f && Random() <= total) {
             total *= Random();
             for (i = 0; i < 4; i++) {
-                if (btlUnits[i].state >= 0x40) {
+                if (btlUnits[i].life >= 0x40) {
                     total -= btlUnitTargetDraw[i];
                     if (total <= 0.0f) {
                         break;
@@ -85,7 +76,7 @@ s32 AiPickTarget(Actor *self, s32 mode, s32 range) {
     r = Random();
     count = 0;
     for (i = from, actor = &btlUnits[i]; i < to; i++, actor++) {
-        if (actor->state >= 0x40) {
+        if (actor->life >= 0x40) {
             count++;
         }
     }
@@ -94,7 +85,7 @@ s32 AiPickTarget(Actor *self, s32 mode, s32 range) {
     }
     step = 1.0f / count;
     for (j = from, actor = &btlUnits[j]; j < to - 1; j++, actor++) {
-        if (actor->state >= 0x40) {
+        if (actor->life >= 0x40) {
             r -= step;
             if (r <= 0.0f) {
                 break;
@@ -116,8 +107,8 @@ s32 AiPickTarget(Actor *self, s32 mode, s32 range) {
         break;
     case 6:
         if (Random() < 0.6f) {
-            i = self->target;
-            if (i >= from && i < to && btlUnits[i].state >= 0x40) {
+            i = self->unk5C;
+            if (i >= from && i < to && btlUnits[i].life >= 0x40) {
                 return i;
             }
         }
@@ -220,20 +211,20 @@ s32 AiPickTarget(Actor *self, s32 mode, s32 range) {
         AiPickByAilment(&pick, from, to, 2, 0);
         break;
     case 37:
-        if (btlUnits[0].state >= 0x40) {
+        if (btlUnits[0].life >= 0x40) {
             return 0;
         }
         return pick.chosen;
     case 38:
-        next = btlUnits[pick.chosen].next;
-        if (next > 0 && btlUnits[next].state >= 0x40) {
+        next = btlUnits[pick.chosen].unk4;
+        if (next > 0 && btlUnits[next].life >= 0x40) {
             return next;
         }
         return pick.chosen;
     case 39:
         if (Random() < 0.6f) {
-            next = btlUnits[pick.chosen].next;
-            if (next > 0 && btlUnits[next].state >= 0x40) {
+            next = btlUnits[pick.chosen].unk4;
+            if (next > 0 && btlUnits[next].life >= 0x40) {
                 return next;
             }
         }

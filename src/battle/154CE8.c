@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "btl_motion.h"
 #include "slots.h"
 
@@ -23,47 +24,6 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    s32 index;
-    u8 unk4[0x24];
-    Motion *motion;
-    Motion *shape;
-    void *events;
-    void *nextEvents;
-    f32 frame;
-    u8 unk3C[4];
-    f32 last;
-    f32 end;
-    u8 unk48[4];
-    s32 unk4C;
-    s32 state;
-    s32 step;
-    s32 target;
-    u8 unk5C[0x1C];
-    s32 item;
-    u8 unk7C[4];
-    Vec3 position;
-    Vec3 previous;
-    u8 unk98[0x10];
-    s32 angle;
-    u8 unkAC[0x14];
-    s32 unkC0;
-    u8 unkC4[4];
-    f32 wait;
-    f32 rate;
-    u8 unkD0[4];
-    f32 unkD4;
-    u8 unkD8[0x40];
-    void *work;
-    u8 unk11C[4];
-    Data *data;
-    u8 unk124[0x9C];
-    s32 status;
-    u8 unk1C4[0x20];
-    s32 level;
-    u8 unk1E8[0x6C];
-} Actor;
-
-typedef struct {
     u8 unk0[1];
     s8 type;
     u8 unk2[4];
@@ -74,7 +34,7 @@ typedef struct {
     s8 flags;
     u8 unk17[5];
     s8 keep;
-} Skill;
+} LocalSkill;
 
 typedef struct {
     u8 name[0x48];
@@ -124,13 +84,13 @@ extern void BattleFree(void *);
 
 static inline void Return(Actor *actor, Data *data) {
     actor->unkC0 = 1;
-    actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
-    actor->previous = actor->position;
+    actor->charge = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+    actor->goal = actor->position;
     BtlUnitSetState(actor, 0x80);
 }
 
 void BtlChrStateItem(Actor *actor) {
-    Data *data = actor->data;
+    Data *data = ((Data *)actor->data);
     Work *work = actor->work;
     Actor *target = &btlUnits[actor->target];
     void *old;
@@ -139,19 +99,19 @@ void BtlChrStateItem(Actor *actor) {
     switch (actor->state) {
     case 0:
         if (btlEnemiesLeft <= 0) {
-            actor->previous = actor->position;
+            actor->goal = actor->position;
             BtlUnitSetState(actor, 0x83);
             return;
         }
         if (actor->step == 0) {
-            Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
-            if (actor->level >= 10) {
-                actor->wait = 0.0f;
+            LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
+            if (actor->sheetLevel >= 10) {
+                actor->charge = 0.0f;
                 actor->unkD4 = 1.0f;
-            } else if (actor->level >= 5) {
+            } else if (actor->sheetLevel >= 5) {
                 actor->rate = 1.0f / skill->fast;
             } else {
-                actor->rate = 1.0f / ((skill->slow - skill->fast) * ((5 - actor->level) * 0.2f) + skill->fast);
+                actor->rate = 1.0f / ((skill->slow - skill->fast) * ((5 - actor->sheetLevel) * 0.2f) + skill->fast);
             }
             SET_MOTION(actor, data->cast, data->castEvents, 0.0f);
             actor->step++;
@@ -159,23 +119,23 @@ void BtlChrStateItem(Actor *actor) {
             SET_MOTION(actor, data->hold, data->holdEvents, 0.0f);
         }
         BtlUnitTurnToTarget(actor);
-        if (actor->wait <= 0.0f) {
+        if (actor->charge <= 0.0f) {
             actor->rate = 0.0f;
-            actor->wait = 0.0f;
+            actor->charge = 0.0f;
             {
-                Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
+                LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
                 if ((skill->flags & 0x80) && skill->type == 1 && !(target->status & 0x80)) {
-                    btlOptions.counts[actor->item]++;
+                    btlOptions.counts[actor->command]++;
                     btlUnitHeldItem[actor->index] = 0;
                     SET_MOTION(actor, data->idle, data->idleEvents, 0.0f);
                     actor->unkC0 = 1;
-                    actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
-                    actor->previous = actor->position;
+                    actor->charge = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+                    actor->goal = actor->position;
                     BtlUnitSetState(actor, 0x80);
                     return;
                 }
                 BtlSchedActStart(actor);
-                MessageShow(gItems[actor->item].name, 0x12, 0xB4);
+                MessageShow(gItems[actor->command].name, 0x12, 0xB4);
                 SoundSetVolume(0x7E, 0xE0, 0xF5);
                 actor->step = 0;
                 actor->state++;
@@ -185,7 +145,7 @@ void BtlChrStateItem(Actor *actor) {
     case 1:
         switch (actor->step) {
         case 0:
-            actor->unk4C = 0;
+            actor->time = 0;
             actor->work = BattleAlloc(0xC);
             work = actor->work;
             work->running = 1;
@@ -209,7 +169,7 @@ void BtlChrStateItem(Actor *actor) {
             actor->events = work->events;
             key = BtlMotionKeyTime(actor, 3, 0);
             actor->events = old;
-            EffectLoad(((Skill *)((u8 *)gItems + gItems[actor->item].skill))->unkA, actor, key);
+            EffectLoad(((LocalSkill *)((u8 *)gItems + gItems[actor->command].skill))->unkA, actor, key);
             actor->step++;
         }
         BtlUnitTurnToTarget(actor);
@@ -239,18 +199,18 @@ void BtlChrStateItem(Actor *actor) {
         BattleFree(work->events);
         BattleFree(actor->work);
         if (btlUnitHeldItem[actor->index] > 0) {
-            Skill *skill = (Skill *)((u8 *)gItems + gItems[actor->item].skill);
+            LocalSkill *skill = (LocalSkill *)((u8 *)gItems + gItems[actor->command].skill);
             if (skill->keep < 100) {
                 if (syRand() * (1.0f / 32768.0f) >= skill->keep * 0.01f) {
-                    btlOptions.counts[actor->item]++;
+                    btlOptions.counts[actor->command]++;
                 }
             }
             btlUnitHeldItem[actor->index] = 0;
         }
         SET_MOTION(actor, data->idle, data->idleEvents, 0.0f);
         actor->unkC0 = 1;
-        actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
-        actor->previous = actor->position;
+        actor->charge = btlChrParams[data->kind - 1].speed * 0.0001f - btlUnitItemRecoveryCut[actor->index];
+        actor->goal = actor->position;
         BtlUnitSetState(actor, 0x80);
         BtlSchedActFinish(actor->index);
         SoundSetVolume(0x7E, 0xFF, 0xF5);

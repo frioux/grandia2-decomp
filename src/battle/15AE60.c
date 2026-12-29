@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 typedef struct {
@@ -10,18 +11,6 @@ typedef struct {
     u8 status;
     u8 unk31[0x3B];
 } Move;
-typedef struct {
-    s32 index;
-    u8 unk4[0x44];
-    s32 state;
-    u8 unk4C[0xC];
-    s32 target;
-    u8 unk5C[0x1C];
-    s32 move;
-    u8 unk7C[0x144];
-    u32 status;
-    u8 unk1C4[0x90];
-} Actor;
 extern Actor btlUnits[];
 extern Move *gPartyMoves;
 
@@ -36,14 +25,14 @@ s32 AiFindMostAiling(void) {
 
     for (i = 0; i < 4; i++) {
         score[i] = 0.0f;
-        if (btlUnits[i].state >= 0x40) {
+        if (btlUnits[i].life >= 0x40) {
 
             for (bit = 1; bit < 0x80; bit *= 2) {
                 if (btlUnits[i].status & bit) {
                     actor = btlUnits;
                     for (j = 0; j < 4; j++, actor++) {
-                        if (actor->state == 0xA0 && actor->target < 4) {
-                            Move *move = &gPartyMoves[actor->move];
+                        if (actor->life == 0xA0 && actor->target < 4) {
+                            Move *move = &gPartyMoves[actor->command];
                             if ((move->type < 5 || move->type == 8) && (move->status & bit) &&
                                 (actor->target == i || move->kind == 3)) {
                                 break;

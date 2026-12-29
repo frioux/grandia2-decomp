@@ -1,27 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 /* An actor as the choice of a move sees it. */
-typedef struct {
-    s32 index;
-    u8 unk4[0x54];
-    s32 target;
-    u8 unk5C[8];
-    u32 flags;
-    u8 unk68[0x10];
-    s32 move;
-    s32 level;
-    u8 unk80[0xA0];
-    s32 *record;
-    u8 unk124[0x18];
-    s32 unk13C;
-    u8 unk140[4];
-    s32 unk144;
-    u8 unk148[0x2C];
-    s32 kind;
-    u8 unk178[0x48];
-    u32 status;
-} Actor;
 
 typedef struct {
     s8 move;
@@ -51,15 +32,15 @@ s32 AiPickHealSpell(Actor *actor, s32 type) {
     s32 level;
     s32 i;
 
-    if (!(actor->status & 0x20) && actor->kind >= 700 && !(actor->flags & 0x800)) {
-        choices = btlEggSpells + (actor->kind * 18 - 700 * 18);
+    if (!(actor->status & 0x20) && actor->egg >= 700 && !(actor->options & 0x800)) {
+        choices = btlEggSpells + (actor->egg * 18 - 700 * 18);
         best = 0;
         chosen = 0;
         for (i = 0; i < 18; i++) {
             if (choices[i].level > 0) {
                 move = &gPartyMoves[choices[i].move];
                 if (move->type == 1 &&
-                    actor->unk13C >= (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f) &&
+                    actor->points >= (s32)floorf(move->cost * btlUnitMpCostRate[actor->index] + 0.001f) &&
                     (type != 0 || move->usable == 1) && (type != 1 || move->usable != type) && best < move->weight) {
                     chosen = choices[i].move;
                     best = move->weight;
@@ -68,7 +49,7 @@ s32 AiPickHealSpell(Actor *actor, s32 type) {
             }
         }
         if (chosen != 0) {
-            actor->move = chosen;
+            actor->command = chosen;
             actor->level = level;
             return 1;
         }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 /* A call through one of the main executable's tables. */
 #define SLOT(type, address) ((type)*(s32 *)(address))
@@ -8,41 +9,7 @@
 typedef struct {
     s32 unk0;
     u32 frames;
-} Motion;
-typedef struct {
-    s32 index;
-    u8 unk4[0x24];
-    Motion *motion;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    f32 frame;
-    f32 speed;
-    f32 last;
-    f32 end;
-    u8 unk48[4];
-    s32 timer;
-    s32 delay;
-    s32 step;
-    u8 unk58[0x10];
-    f32 push;
-    u8 unk6C[0x14];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 unk8C[0xC];
-    f32 shakeX;
-    f32 shakeY;
-    f32 shakeZ;
-    u8 unkA4[4];
-    s32 angle;
-    u8 unkAC[8];
-    f32 spin[3];
-    u8 unkC0[0x60];
-    struct ActorData *data;
-    u8 unk124[0x12C];
-    s32 voice;
-} Actor;
+} LocalMotion;
 struct ActorData {
     u8 unk0[0xAC];
     s32 experience;
@@ -73,12 +40,12 @@ extern void BtlEnemyDrop(u16, f32 *);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 
 void BtlEnemyStateDie(Actor *actor) {
-    struct ActorData *data = actor->data;
+    struct ActorData *data = ((struct ActorData *)actor->data);
 
-    if (actor->delay == 0) {
+    if (actor->state == 0) {
         switch (actor->step) {
         case 0:
-            SePlay(0x15, &actor->x);
+            SePlay(0x15, &actor->position.x);
             BtlSchedActStart(actor);
             if (btlActingUnit == actor->index) {
                 if ((btlCameraShot & 0xFFF) == 1) {
@@ -89,12 +56,12 @@ void BtlEnemyStateDie(Actor *actor) {
                     IpGaugeSetShown(0);
                 }
             }
-            actor->timer = 0;
+            actor->time = 0;
             actor->step++;
         case 1:
-            if (actor->timer >= 0x21) {
+            if (actor->time >= 0x21) {
                 BtlSchedActFinish(actor->index);
-                actor->timer = 0;
+                actor->time = 0;
                 actor->step++;
             }
             break;
@@ -102,12 +69,12 @@ void BtlEnemyStateDie(Actor *actor) {
             f32 x = SLOT(f32 (*)(s32), 0x100A44)(actor->angle) * 5.0f;
 
             ShakeOffset(actor, x, 0.0f, SLOT(f32 (*)(s32), 0x100598)(actor->angle) * 5.0f);
-            if (actor->timer >= 8) {
-                actor->shakeZ = 0.0f;
-                actor->shakeY = 0.0f;
+            if (actor->time >= 8) {
+                actor->shake.z = 0.0f;
+                actor->shake.y = 0.0f;
                 actor->step++;
-                actor->shakeX = 0.0f;
-                actor->timer = -1;
+                actor->shake.x = 0.0f;
+                actor->time = -1;
             }
             break;
         }
@@ -117,23 +84,23 @@ void BtlEnemyStateDie(Actor *actor) {
                 actor->push -= 1.0f;
             }
             actor->angle += 0x1C00;
-            actor->spin[0] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->timer << 9);
-            actor->spin[1] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->timer << 9);
-            actor->spin[2] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->timer << 9);
-            if (actor->timer >= 0x20) {
+            actor->scale[0] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
+            actor->scale[1] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
+            actor->scale[2] = Random() * SLOT(f32 (*)(s32), 0x100598)(actor->time << 9);
+            if (actor->time >= 0x20) {
                 if (btlEnemiesLeft > 0 && btlActingUnit == 0xC) {
                     CameraStart(1, 0x80, 0, 0);
                 }
                 BtlUnitSetState(actor, 1);
-                BtlEnemyDrop(actor->voice, &actor->x);
+                BtlEnemyDrop(actor->unk250, &actor->position.x);
                 {
-                    s32 voice = (u16)actor->voice;
+                    s32 voice = (u16)actor->unk250;
 
                     if (voice < 3) {
                         btlReward.bonus += data->bonus;
                     }
                 }
-                actor->voice = 3;
+                actor->unk250 = 3;
                 btlReward.experience += data->experience;
                 btlReward.coins += data->coins;
                 btlReward.gold += data->gold;

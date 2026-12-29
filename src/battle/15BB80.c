@@ -1,27 +1,8 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 /* An actor as the choice of a move sees it. */
-typedef struct {
-    s32 index;
-    u8 unk4[0x54];
-    s32 target;
-    u8 unk5C[8];
-    u32 flags;
-    u8 unk68[0x10];
-    s32 move;
-    s32 level;
-    u8 unk80[0xA0];
-    s32 *record;
-    u8 unk124[0x18];
-    s32 unk13C;
-    u8 unk140[4];
-    s32 unk144;
-    u8 unk148[0x2C];
-    s32 kind;
-    u8 unk178[0x48];
-    u32 status;
-} Actor;
 
 typedef struct {
     s8 move;
@@ -45,11 +26,11 @@ extern f32 btlUnitSpCostRate[];
 extern void BtlUnitSetState(void *object, s32 command);
 
 s32 AiTrySkill(Actor *actor, s32 slot, s32 target) {
-    Choice *choice = &btlChrSkills[*actor->record][slot];
+    Choice *choice = &btlChrSkills[*((s32 *)actor->data)][slot];
 
     if (!(actor->status & 0x40) && choice->level > 0) {
-        if (actor->unk144 >= (s32)floorf(gPartyMoves[choice->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
-            actor->move = choice->move;
+        if (actor->points2 >= (s32)floorf(gPartyMoves[choice->move].cost * btlUnitSpCostRate[actor->index] + 0.001f)) {
+            actor->command = choice->move;
             actor->level = choice->level;
             actor->target = target;
             BtlUnitSetState(actor, 0xA1);

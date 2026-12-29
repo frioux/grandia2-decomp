@@ -1,12 +1,7 @@
 #include "common.h"
+#include "btl_actor.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
-
-typedef struct {
-    u8 unk0[0x48];
-    s32 state;
-    u8 unk4C[0x254 - 0x4C];
-} Unit;
 
 typedef struct {
     s32 unk0;
@@ -14,10 +9,10 @@ typedef struct {
     s32 second;
 } Choice;
 
-extern Unit btlUnits[];
+extern Actor btlUnits[];
 
 void AiPickByParam(Choice *choice, s32 i, s32 end, s32 flags) {
-    Unit *unit = &btlUnits[i];
+    Actor *unit = &btlUnits[i];
     s32 ascending = flags < 0x100;
     f32 best[2];
     s32 offset;
@@ -40,7 +35,7 @@ void AiPickByParam(Choice *choice, s32 i, s32 end, s32 flags) {
     }
     } while (0);
     for (; i < end; i++, unit++) {
-        if (unit->state >= 0x40) {
+        if (unit->life >= 0x40) {
             f32 value = *(s32 *)((u8 *)unit + 0x124 + offset);
 
             value += SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 0.5f;

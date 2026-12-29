@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 typedef struct  {
@@ -10,18 +11,6 @@ typedef struct  {
     u8 status;
     u8 unk31[0x3B];
 } Move;
-typedef struct  {
-    s32 index;
-    u8 unk4[0x44];
-    s32 state;
-    u8 unk4C[0xC];
-    s32 target;
-    u8 unk5C[0x1C];
-    s32 move;
-    u8 unk7C[0x144];
-    u32 status;
-    u8 unk1C4[0x90];
-} Actor;
 extern Actor btlUnits[];
 extern Move *gPartyMoves;
 
@@ -36,8 +25,8 @@ s32 AiFindAilingAlly(s32 mask) {
         covered[i] = 0;
     }
     for (i = 0; i < 4; i++, actor++) {
-        if ((actor->state == 0xA0) && (actor->target < 4)) {
-            Move *move = &gPartyMoves[actor->move];
+        if ((actor->life == 0xA0) && (actor->target < 4)) {
+            Move *move = &gPartyMoves[actor->command];
             if (((move->type < 5) || (move->type == 8)) && (move->status & mask)) {
                 if (move->kind == 3) {
                     return 0;
@@ -51,7 +40,7 @@ s32 AiFindAilingAlly(s32 mask) {
         }
     }
     for (i = 0, actor = btlUnits; i < 4; i++, actor++) {
-        if (((actor->state != 0) && (actor->status & mask)) && (covered[i] == 0)) {
+        if (((actor->life != 0) && (actor->status & mask)) && (covered[i] == 0)) {
             count++;
             if ((((f32) syRand()) * 0.000030517578125f) <= (1.0f / count)) {
                 pick = i;

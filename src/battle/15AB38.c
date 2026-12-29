@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 typedef struct  {
     u8 pad0[0x16];
@@ -6,25 +7,12 @@ typedef struct  {
     s8 target;
     u8 pad18[0x54];
 } Move15AB38;
-typedef struct  {
-    s32 id;
-    u8 pad4[0x44];
-    s32 state;
-    u8 pad4C[0xC];
-    s32 target;
-    u8 pad5C[0x1C];
-    s32 move;
-    u8 pad7C[0xB4];
-    s32 max_hp;
-    s32 hp;
-    u8 pad138[0x11C];
-} Unit15AB38;
 extern Move15AB38 *gPartyMoves;
-extern Unit15AB38 btlUnits[];
+extern Actor btlUnits[];
 
 s32 AiFindWoundedAlly(f32 ratio) {
     s32 taken[4];
-    Unit15AB38 *unit = btlUnits;
+    Actor *unit = btlUnits;
     s32 found = 0;
     s32 best = 0;
     s32 lowest = 99999;
@@ -36,8 +24,8 @@ s32 AiFindWoundedAlly(f32 ratio) {
     for (i = 0; i < 4; i++, unit++) {
         do {
         } while (0);
-        if (unit->state == 0xA0) {
-            Move15AB38 *move = &gPartyMoves[unit->move];
+        if (unit->life == 0xA0) {
+            Move15AB38 *move = &gPartyMoves[unit->command];
 
             if (move->type == 1 && unit->target < 4) {
                 if (move->target == 3) {
@@ -48,9 +36,9 @@ s32 AiFindWoundedAlly(f32 ratio) {
         }
     }
     for (i = 0, unit = btlUnits; i < 4; i++, unit++) {
-        if (unit->state >= 0x40 && (f32)unit->hp / unit->max_hp <= ratio && taken[i] == 0) {
-            if (unit->hp < lowest) {
-                lowest = unit->hp;
+        if (unit->life >= 0x40 && (f32)unit->health / unit->maxHealth <= ratio && taken[i] == 0) {
+            if (unit->health < lowest) {
+                lowest = unit->health;
                 best = i;
             }
             found++;

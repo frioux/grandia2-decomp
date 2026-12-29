@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "btl_motion.h"
 #include "slots.h"
 
@@ -23,57 +24,6 @@ typedef struct {
     f32 y;
     f32 z;
 } Vec3;
-
-typedef struct {
-    s32 index;
-    u8 unk4[8];
-    f32 fade;
-    u8 unk10[0x18];
-    Motion *motion;
-    u8 unk2C[4];
-    void *events;
-    void *nextEvents;
-    f32 frame;
-    u8 unk3C[4];
-    f32 last;
-    f32 end;
-    u8 unk48[4];
-    s32 time;
-    s32 state;
-    s32 step;
-    s32 target;
-    u8 unk5C[4];
-    u32 flags;
-    s32 options;
-    u8 unk68[4];
-    s32 timer;
-    f32 radius;
-    u8 unk74[0xC];
-    Vec3 position;
-    Vec3 previous;
-    u8 unk98[0x10];
-    s32 angle;
-    u8 unkAC[0x14];
-    s32 unkC0;
-    u8 unkC4[4];
-    f32 wait;
-    f32 rate;
-    u8 unkD0[0x38];
-    f32 speed;
-    f32 brake;
-    u8 unk110[0x10];
-    Data *data;
-    u8 unk124[0x1C];
-    s32 maxPoints;
-    s32 points;
-    u8 unk148[0x14];
-    s32 agility;
-    u8 unk160[0x60];
-    s32 status;
-    u8 unk1C4[0x88];
-    f32 scale;
-    u8 unk250[4];
-} Actor;
 
 typedef struct {
     u8 unk0[0x1A];
@@ -117,7 +67,7 @@ static inline f32 Distance(Actor *a, Actor *b) {
 }
 
 void ActionPartyCritical(Actor *actor) {
-    Data *data = actor->data;
+    Data *data = ((Data *)actor->data);
     Actor *target = &btlUnits[actor->target];
     Vec2 home;
     f32 step;
@@ -136,7 +86,7 @@ void ActionPartyCritical(Actor *actor) {
             actor->step++;
         case 1:
             if (btlEnemiesLeft <= 0) {
-                actor->previous = actor->position;
+                actor->goal = actor->position;
                 BtlUnitSetState(actor, 0x83);
                 break;
             }
@@ -144,14 +94,14 @@ void ActionPartyCritical(Actor *actor) {
             if (actor->frame == actor->last && actor->motion == data->idle) {
                 SET_MOTION(actor, data->ready, data->readyEvents, 0.0f);
             }
-            if (actor->wait <= 0.0f) {
+            if (actor->charge <= 0.0f) {
                 if (actor->target < 4 && !(actor->status & 8)) {
                     actor->unkC0 = 1;
-                    actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f;
+                    actor->charge = btlChrParams[data->kind - 1].speed * 0.0001f;
                     BtlUnitSetState(actor, 0x80);
-                    actor->previous = actor->position;
+                    actor->goal = actor->position;
                 } else {
-                    actor->wait = actor->rate = 0.0f;
+                    actor->charge = actor->rate = 0.0f;
                     actor->state++;
                     actor->step = 0;
                 }
@@ -204,12 +154,12 @@ void ActionPartyCritical(Actor *actor) {
             SET_MOTION(actor, data->strike, data->strikeEvents, 0.0f);
             actor->nextEvents = 0;
             actor->last = actor->end;
-            actor->speed = actor->agility * 9.6f * (btlActingUnit == 0xC ? actor->scale : 0.01f);
-            if (actor->speed > 12.0f) {
-                actor->speed = 12.0f;
+            actor->keep.v.wait = actor->moveSpeed * 9.6f * (btlActingUnit == 0xC ? actor->paceScale : 0.01f);
+            if (actor->keep.v.wait > 12.0f) {
+                actor->keep.v.wait = 12.0f;
             }
             actor->step++;
-            actor->brake = actor->speed * 0.03125f;
+            actor->keep.v.brake = actor->keep.v.wait * 0.03125f;
         case 3:
             if (actor->fade < 1.0f) {
                 actor->fade += 0.0625f;
@@ -218,27 +168,27 @@ void ActionPartyCritical(Actor *actor) {
                 }
             }
             BtlUnitTurnToTarget(actor);
-            BtlUnitMoveDir(actor, actor->angle, 3, actor->speed);
-            actor->speed -= actor->brake;
-            if (actor->speed < 0.0f) {
-                actor->speed = 0.0f;
+            BtlUnitMoveDir(actor, actor->angle, 3, actor->keep.v.wait);
+            actor->keep.v.wait -= actor->keep.v.brake;
+            if (actor->keep.v.wait < 0.0f) {
+                actor->keep.v.wait = 0.0f;
             }
             if (BtlMotionEventFind(actor, 1, 0)) {
                 if (BtlUnitAttackReaches(actor)) {
                     BtlHitResolve(actor, target,
                         ANGLE(actor->position.x - target->position.x, actor->position.z - target->position.z));
-                    actor->points += btlChrParams[data->kind - 1].gain + btlUnitSpAttackBonus[actor->index];
-                    if (actor->points < 0) {
-                        actor->points = 0;
-                    } else if (actor->points > actor->maxPoints) {
-                        actor->points = actor->maxPoints;
+                    actor->points2 += btlChrParams[data->kind - 1].gain + btlUnitSpAttackBonus[actor->index];
+                    if (actor->points2 < 0) {
+                        actor->points2 = 0;
+                    } else if (actor->points2 > actor->maxPoints2) {
+                        actor->points2 = actor->maxPoints2;
                     }
                 }
                 actor->flags &= ~1;
                 actor->step = 0;
                 actor->state++;
                 actor->unkC0 = 1;
-                actor->wait = btlChrParams[data->kind - 1].speed * 0.0001f;
+                actor->charge = btlChrParams[data->kind - 1].speed * 0.0001f;
                 actor->step = 1;
             }
             break;
@@ -248,8 +198,8 @@ void ActionPartyCritical(Actor *actor) {
         if (actor->step == 0 || actor->frame == actor->last) {
             if (gSpecialBattle <= 100) {
                 BtlFindOpenSpots(&home, 1);
-                actor->previous.x = home.x;
-                actor->previous.z = home.z;
+                actor->goal.x = home.x;
+                actor->goal.z = home.z;
             }
             BtlUnitSetState(actor, 0x80);
         }

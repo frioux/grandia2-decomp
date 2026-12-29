@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 #include "slots.h"
 
 #undef njCosFn
@@ -21,19 +22,6 @@ typedef struct {
     u8 unk1C[8];
     f32 scale;
 } Model;
-
-typedef struct {
-    s32 index;
-    u8 unk4[0x4C];
-    s32 state;
-    s32 step;
-    u8 unk58[0x28];
-    Vec3 position;
-    u8 unk8C[0x34];
-    s32 unkC0;
-    u8 unkC4[4];
-    f32 unkC8;
-} Actor;
 
 typedef struct {
     void *file;
@@ -236,7 +224,7 @@ void UnitEffectUpdate(Circle *circle, Actor *actor) {
         ModelTreeScrollUv(circle->model, -5, 0);
     }
     if (circle->state != 4 && circle->state != 5) {
-        if (circle->timer >= 12.0f * actor->unkC8 + 4.0f) {
+        if (circle->timer >= 12.0f * actor->charge + 4.0f) {
             circle->particles[circle->next].x = (syRandFn() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.x;
             circle->particles[circle->next].y = 0.0f;
             circle->particles[circle->next].z = (syRandFn() * (1.0f / 32768.0f) - 0.5f) * 128.0f + actor->position.z;

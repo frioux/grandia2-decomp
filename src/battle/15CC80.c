@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
 #define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
@@ -8,27 +9,6 @@ typedef struct {
     s16 time;
     u8 pad24[0x2C];
 } Record;
-
-typedef struct {
-    s32 index;
-    u8 pad4[0x54];
-    s32 target;
-    u8 pad5C[4];
-    u32 flags;
-    u8 pad64[0x28];
-    f32 goal_x;
-    u8 pad90[4];
-    f32 goal_z;
-    u8 pad98[0x28];
-    s32 action_kind;
-    u8 padC4[4];
-    f32 gauge;
-    u8 padCC[0x54];
-    s32 *record;
-    u8 pad124[0xC];
-    s32 max_hp;
-    s32 hp;
-} Actor;
 
 extern Record *btlChrParams;
 extern s32 gSpecialBattle;
@@ -55,13 +35,13 @@ void AiTacticHealer(Actor *actor) {
     if (AiTryHeal(actor, 1, 0.6f) != 0) {
         return;
     }
-    if (*actor->record == 2) {
+    if (*((s32 *)actor->data) == 2) {
         if (AiFindAilingAlly(0x80) + AiFindWoundedAlly(0.3f) >= 0x200) {
             if (AiTrySkill(actor, 2, actor->index) != 0) {
                 return;
             }
         }
-    } else if (*actor->record == 4 || *actor->record == 7) {
+    } else if (*((s32 *)actor->data) == 4 || *((s32 *)actor->data) == 7) {
         if (AiFindAilingAlly(0x7F) >= 0x200) {
             if (AiTrySkill(actor, 3, actor->index) != 0) {
                 return;
@@ -92,7 +72,7 @@ void AiTacticHealer(Actor *actor) {
         BtlUnitSetState(actor, 0xA0);
         return;
     }
-    if ((f32)actor->hp / actor->max_hp <= 0.3f) {
+    if ((f32)actor->health / actor->maxHealth <= 0.3f) {
         if (Random() < 0.7f) {
             goto defend;
         }
@@ -118,11 +98,11 @@ void AiTacticHealer(Actor *actor) {
     wait:
         if (gSpecialBattle < 101) {
             BtlFindOpenSpots(spot, 1);
-            actor->goal_x = spot[0];
-            actor->goal_z = spot[1];
+            actor->goal.x = spot[0];
+            actor->goal.z = spot[1];
         }
-        actor->action_kind = 1;
-        actor->gauge = btlChrParams[*actor->record - 1].time * 0.0001f;
+        actor->unkC0 = 1;
+        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].time * 0.0001f;
         actor->flags |= 0x10;
         BtlUnitSetState(actor, 0x80);
         return;

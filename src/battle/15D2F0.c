@@ -1,4 +1,5 @@
 #include "common.h"
+#include "btl_actor.h"
 
 #define SLOT(type, address) ((type)*(s32 *)(address))
 #define Random() (SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f)
@@ -8,37 +9,6 @@ typedef struct {
     s16 time;
     u8 pad24[0x2C];
 } Record;
-
-typedef struct {
-    s32 index;
-    u8 pad4[0x44];
-    s32 state;
-    u8 pad4C[0xC];
-    s32 target;
-    u8 pad5C[4];
-    u32 flags;
-    u8 pad64[0x14];
-    s32 move;
-    u8 pad7C[4];
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 goal_x;
-    u8 pad90[4];
-    f32 goal_z;
-    u8 pad98[0x28];
-    s32 action_kind;
-    u8 padC4[4];
-    f32 gauge;
-    u8 padCC[0x54];
-    s32 *record;
-    u8 pad124[4];
-    s32 rank;
-    u8 pad12C[4];
-    s32 max_hp;
-    s32 hp;
-    u8 pad138[0x254 - 0x138];
-} Actor;
 
 extern Record *btlChrParams;
 extern Actor btlUnits[];
@@ -67,29 +37,29 @@ void AiTacticOffense(Actor *actor) {
     if (AiTryHeal(actor, 1, 0.3f) != 0) {
         return;
     }
-    if ((f32)actor->hp / actor->max_hp <= 0.1f) {
+    if ((f32)actor->health / actor->maxHealth <= 0.1f) {
         if (gSpecialBattle < 101) {
             BtlFindOpenSpots(spot, 1);
-            actor->goal_x = spot[0];
-            actor->goal_z = spot[1];
+            actor->goal.x = spot[0];
+            actor->goal.z = spot[1];
         }
-        actor->action_kind = 1;
-        actor->gauge = btlChrParams[*actor->record - 1].time * 0.0001f;
+        actor->unkC0 = 1;
+        actor->charge = btlChrParams[*((s32 *)actor->data) - 1].time * 0.0001f;
         actor->flags |= 0x10;
         BtlUnitSetState(actor, 0x80);
         return;
     }
-    if (*actor->record == 3 && AiMeanParamChange(0xF) == 0.0f) {
-        actor->move = 0;
+    if (*((s32 *)actor->data) == 3 && AiMeanParamChange(0xF) == 0.0f) {
+        actor->command = 0;
         AiTrySkill(actor, 1, 0);
-        if (actor->move == 0 || Random() < 0.5f) {
+        if (actor->command == 0 || Random() < 0.5f) {
             AiTrySkill(actor, 4, 0);
         }
-        if (actor->move > 0) {
+        if (actor->command > 0) {
             best = 0.0f;
             for (i = 4, enemy = btlEnemyUnits; i < 12; i++, enemy++) {
-                if (enemy->state >= 0x40) {
-                    f32 value = enemy->rank + Random() * 0.5f;
+                if (enemy->life >= 0x40) {
+                    f32 value = enemy->unk128 + Random() * 0.5f;
 
                     if (best <= value) {
                         actor->target = i;
@@ -107,11 +77,11 @@ void AiTacticOffense(Actor *actor) {
 
         actor->target = AiPickTarget(actor, 0, 0x1007);
         count = 0;
-        at = &btlUnits[actor->target].x;
+        at = &btlUnits[actor->target].position.x;
         for (j = 7, other = &btlUnits[4]; j >= 0; j--, other++) {
-            if (other->state >= 0x40) {
-                f32 dx = at[0] - other->x;
-                f32 dz = at[2] - other->z;
+            if (other->life >= 0x40) {
+                f32 dx = at[0] - other->position.x;
+                f32 dz = at[2] - other->position.z;
 
                 if (SLOT(f32 (*)(f32), 0x100A4C)(dx * dx + dz * dz) < 400.0f) {
                     count++;
@@ -158,11 +128,11 @@ void AiTacticOffense(Actor *actor) {
         } else {
             if (gSpecialBattle < 101) {
                 BtlFindOpenSpots(spot, 1);
-                actor->goal_x = spot[0];
-                actor->goal_z = spot[1];
+                actor->goal.x = spot[0];
+                actor->goal.z = spot[1];
             }
-            actor->action_kind = 1;
-            actor->gauge = btlChrParams[*actor->record - 1].time * 0.0001f;
+            actor->unkC0 = 1;
+            actor->charge = btlChrParams[*((s32 *)actor->data) - 1].time * 0.0001f;
             actor->flags |= 0x10;
             BtlUnitSetState(actor, 0x80);
         }

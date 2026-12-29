@@ -1,26 +1,7 @@
 #include "common.h"
+#include "btl_actor.h"
 
 /* An actor as the choice of a move sees it. */
-typedef struct {
-    s32 index;
-    u8 unk4[0x54];
-    s32 target;
-    u8 unk5C[8];
-    u32 flags;
-    u8 unk68[0x10];
-    s32 move;
-    s32 level;
-    u8 unk80[0xA0];
-    s32 *record;
-    u8 unk124[0x18];
-    s32 unk13C;
-    u8 unk140[4];
-    s32 unk144;
-    u8 unk148[0x2C];
-    s32 kind;
-    u8 unk178[0x48];
-    u32 status;
-} Actor;
 
 typedef struct {
     s8 move;
@@ -53,7 +34,7 @@ s32 AiTryOffenseSpell(Actor *actor, s32 category) {
     s32 level = 0;
     s32 i;
 
-    if (!(actor->status & 0x20) && actor->kind >= 700 && !(actor->flags & 0x800)) {
+    if (!(actor->status & 0x20) && actor->egg >= 700 && !(actor->options & 0x800)) {
         switch (category) {
         case 1:
             ids[0] = 0x1B;
@@ -100,14 +81,14 @@ s32 AiTryOffenseSpell(Actor *actor, s32 category) {
             f32 score = ok + SLOT(s32 (*)(void), 0x101970)() * 0.000030517578f * 0.5f;
 
             if (best <= score) {
-                move = actor->move;
+                move = actor->command;
                 best = score;
                 level = actor->level;
             }
         }
         if (level > 0) {
             actor->level = level;
-            actor->move = move;
+            actor->command = move;
             if (gPartyMoves[move].usable == 5) {
                 actor->target = AiPickTarget(actor, 0, 7);
             } else {
