@@ -53,8 +53,10 @@ typedef f32 NJS_MATRIX[16];
 /* the top of the matrix stack; a null matrix argument means this one */
 extern f32 *njCurrentMatrix;
 
+#ifndef njSin /* slots.h calls them through the table */
 extern f32 njSin(s32 angle); /* sine */
 extern f32 njCos(s32 angle); /* cosine */
+#endif
 
 /* turn rows i and j (row numbers times 4) by the angle with sine s, cosine c */
 static __inline__ void njTurnRows(f32 *m, s32 i, s32 j, f32 s, f32 c) {

@@ -58,7 +58,9 @@ typedef struct Actor {
     f32 rate;
     s32 unkD0;
     f32 unkD4;
-    u8 unkD8[0xC];
+    u8 unkD8[4];
+    s32 queued;             /* +0xDC: the state it goes to next */
+    u8 unkE0[4];
     f32 resume;             /* +0xE4 */
     u8 unkE8[0x1C];
     void (*draw)();         /* +0x104 */
@@ -81,9 +83,11 @@ typedef struct Actor {
     u8 unk148[0x10];
     s32 agility;            /* +0x158 */
     s32 moveSpeed;
-    u8 unk160[0x10];
+    s32 held[4];            /* +0x160: items carried into the fight; the six
+                             * from here on are what is equipped */
     s32 item;               /* +0x170: worn, an index in gItems */
-    u8 unk174[0x4C];
+    s32 egg;                /* +0x174: from 700, the egg whose spells it casts */
+    u8 unk178[0x48];
     s32 status;             /* +0x1C0 */
     u8 unk1C4[0x24];
     s32 aiOnly;             /* +0x1E8: takes no orders from the player */
@@ -120,7 +124,9 @@ typedef struct {
 /* `data` of a party member: its motions are stand, run, call, act, end */
 typedef struct {
     s32 character;
-    u8 unk4[0x24];
+    u8 unk4[0xC];
+    s32 sheetKind;          /* +0x10: for ActorCalcPartySheet */
+    u8 unk14[0x14];
     Motion *motions[5];     /* +0x28 */
     Motion *shapes[5];
     void *events[5];        /* +0x50 */
