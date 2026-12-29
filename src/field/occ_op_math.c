@@ -106,9 +106,9 @@ void OccWrapAngles3(s32 *angles) {
 }
 
 /* sets (0), clears (1) or toggles (2) flags of a node and all under it */
-void OccPartTreeSetFlags(ModelTreeNode *node, u32 flags, s32 operation) {
-    ModelTreeNode *child;
-    ModelTreeNode *sibling;
+void OccPartTreeSetFlags(ModelNode *node, u32 flags, s32 operation) {
+    ModelNode *child;
+    ModelNode *sibling;
 
     if (node->kind == 0x1001) {
         child = node->only;

@@ -2,6 +2,7 @@
 #pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
+#include "field_mapwall.h"
 
 typedef struct {
     u16 first;
@@ -13,49 +14,17 @@ typedef struct {
     f32 z;
 } PointXZ;
 
+/* a round wall in the map file */
 typedef struct {
     f32 x;
-    f32 y;
     f32 z;
-} Vec;
-
-typedef struct {
-    s32 count;
-    f32 centerX;
-    f32 centerZ;
     f32 radius;
-    Vec points[1];
-} Area;
+} CircleRecord;
 
-typedef struct {
-    s32 kind;
-    Area area;
-} Node;
-
-/* a point of the map file */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} PointRecord;
-
-/* the other kind of node: one value with a position */
-typedef struct {
-    f32 x;
-    f32 unk4;
-    f32 y;
-    f32 z;
-} Upright;
-
-typedef struct {
-    s32 kind;
-    Upright at;
-} UprightNode;
-
-extern Node *MapWallAllocChain(s32);
-extern void MapWallAdd(Node *);
+extern MapWall *MapWallAllocChain(s32);
+extern void MapWallAdd(MapWall *);
 extern void NoteLogAdd(u32, s32);
-extern UprightNode *MapWallAllocCylinder(void);
+extern MapWall *MapWallAllocCylinder(void);
 
 /* Makes a node for each area of the map from its range of points, with their
  * middle and the square root of the farthest distance. */
@@ -65,8 +34,8 @@ void MapWallBuildChains(AreaRecord *records, PointXZ *points, s32 count) {
     for (i = 0; i < count; i++) {
         s32 first = records[i].first;
         s32 length = (records[i].last - first) + 1;
-        Node *node = MapWallAllocChain(length);
-        Area *area;
+        MapWall *node = MapWallAllocChain(length);
+        MapWallChain *area;
         f32 sumZ;
         f32 sumX;
         f32 lastX;
@@ -80,8 +49,8 @@ void MapWallBuildChains(AreaRecord *records, PointXZ *points, s32 count) {
             break;
         }
         sumZ = 0.0f;
-        node->kind = 1;
-        area = &node->area;
+        node->kind = MAP_WALL_CHAIN;
+        area = &node->shape.chain;
         area->count = length;
         sumX = sumZ;
         lastX = sumZ;
@@ -113,30 +82,30 @@ void MapWallBuildChains(AreaRecord *records, PointXZ *points, s32 count) {
                 radius = distance;
             }
         }
-        area->centerX = sumX;
-        area->centerZ = sumZ;
-        area->radius = sqrtf(radius);
+        area->x = sumX;
+        area->z = sumZ;
+        area->reach = sqrtf(radius);
         MapWallAdd(node);
     }
 }
 
-void MapWallBuildCylinders(PointRecord *record, s32 count) {
+void MapWallBuildCylinders(CircleRecord *record, s32 count) {
     if (count > 0) {
-        PointRecord *from = record;
+        CircleRecord *from = record;
         s32 n = count;
 
         do {
-            UprightNode *node = MapWallAllocCylinder();
-            Upright *at = &node->at;
+            MapWall *node = MapWallAllocCylinder();
+            MapWallCircle *at = &node->shape.circle;
 
             n--;
-            node->kind = 2;
-            at->z = from->z;
+            node->kind = MAP_WALL_CIRCLE;
+            at->radius = from->radius;
             at->x = from->x;
-            at->unk4 = 0;
-            at->y = from->y;
+            at->y = 0;
+            at->z = from->z;
             from++;
-            MapWallAdd((Node *)node);
+            MapWallAdd(node);
         } while (n != 0);
     }
 }

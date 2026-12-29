@@ -73,10 +73,6 @@ typedef struct {
 } S216C30_var_s0;
 
 typedef struct {
-    u8 pad0[0x44];
-} ModelNode;
-
-typedef struct {
     u16 id;
     u16 node;
 } ModelPart;
