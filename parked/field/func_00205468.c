@@ -1,274 +1,185 @@
-/* score 21336 - compiling draft, structure and types not yet matched */
-#pragma nosched
+/* score 200 - the order of two loads at the start */
 #include "common.h"
 #include "slots.h"
+#include "field_camera.h"
 
+/* these are copied as they stand; other files know their members */
+typedef struct {
+    s32 words[27];
+} SaveMember;
+
+typedef struct {
+    s32 words[18];
+} SaveSet;
+
+typedef struct {
+    s32 words[6];
+} SaveRow;
+
+/* what a save file holds */
+typedef struct {
+    u8 name[14];
+    u16 check;
+    s32 time;
+    u8 place[0x20];
+    u16 chapter;
+    u8 pad36[0xA];
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    u16 options;
+    u8 pad5E[2];
+    f32 pos[3];
+    s32 pitch;
+    s32 yaw;
+    s32 roll;
+    s32 unk78;
+    s32 unk7C;
+    u8 pad80[2];
+    u8 unk82;
+    u8 pad83[5];
+    SaveMember members[7];
+    SaveRow rows[7];
+    SaveSet sets[11];
+    SaveRow skills[10];
+    u8 pad82C[8];
+    u8 items[0x400];
+    u8 vars[0x100];
+    u8 flagsD34[0x20];
+    u8 flagsD54[0x20];
+    u8 flagsD74[0x10];
+    u8 flagsD84[0xA0];
+    u8 flagsE24[0x20];
+    u8 flagsE44[8];
+    u8 flagsE4C[0x10];
+    u8 flagsE5C[0x10];
+    f32 unkE6C;
+    u8 unkE70;
+    u8 padE71[3];
+    u8 nameCopy[14];
+    u16 checkCopy;
+} SaveFile;
+
+/* the state of the game that goes in it */
+typedef struct {
+    s32 time;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u16 options;
+    u8 unk22;
+    u8 unk23;
+    u8 items[0x400];
+    u8 vars[0x100];
+    u8 flags524[0x20];
+    u8 flags544[0x20];
+    u8 flags564[0x10];
+    u8 flags574[0xA0];
+    u8 flags614[0x20];
+    u8 flags634[8];
+    u8 flags63C[0x10];
+    u8 flags64C[0x10];
+    f32 unk65C;
+    s32 unk660;
+    s32 unk664;
+    u8 unk668;
+} SaveData;
+
+extern SaveData *gSaveData;
+extern SaveMember *gMembers;
+extern SaveSet *D_0023A374;
+extern SaveRow *D_0023A378;
+extern SaveRow *D_0023A380;
 extern u16 *D_00236E40;
-extern s32 camField;
-extern void *gSaveData;
-extern s8 gDebugEnabled;
+extern u8 gDebugEnabled;
+
+typedef struct {
+    u32 bit : 1;
+    u32 rest : 31;
+} Bit;
+
+#define TIME_MAX 0x66FF2E2
+#define copy(to, from, size) (*(s32(**)(void *, void *, s32)) memcpySlot)(to, from, size)
+
 extern s16 D_0023982C;
-extern u8 * gMembers;
-extern u8 * D_0023A374;
-extern u8 * D_0023A378;
-extern u8 * D_0023A380;
 extern s32 D_0023A3A4;
-extern s32 FieldMapRequest();
-extern s32 EvtScnrFlagGet();
+extern void FieldMapRequest(s32, s32);
+extern s32 EvtScnrFlagGet(s32);
 
-void func_00205468(u8 *arg0) {
-    u8 *sp10;
-    u8 *sp14;
-    u8 *sp18;
-    u8 *sp1C;
-    u8 *sp20;
-    u8 *sp24;
-    u8 *sp28;
-    u8 *sp2C;
-    u8 *sp30;
-    u8 *sp34;
-    s32 *temp_t0;
-    s32 temp_v0;
-    s32 temp_v1_2;
-    s32 temp_v1_5;
-    s32 var_a0_4;
-    s32 var_t0;
-    s32 var_t0_2;
-    s32 var_t0_3;
-    s32 var_t0_4;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 var_v0_5;
-    s64 *var_v1;
-    u16 temp_a3;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
-    u8 *temp_v0_4;
-    u8 *var_a0_3;
-    u8 *var_a2;
-    u8 *var_a2_2;
-    u8 *temp_a2;
-    u8 *temp_a3_2;
-    u8 *temp_a3_3;
-    u8 *temp_v1;
-    u8 *temp_v1_3;
-    u8 *temp_v1_4;
-    u8 *temp_v1_6;
-    u8 *var_a0;
-    u8 *var_a0_2;
-    u8 *var_a1;
-    u8 *var_fp;
-    u8 *var_s1;
-    u8 *var_s2;
-    u8 *var_s3;
-    u8 *var_s4;
-    u8 *var_s5;
-    u8 *var_s6;
-    u8 *var_s7;
-    u8 *var_t7;
-    u8 *var_v1_2;
+/* puts back the state of the game from a save file */
+void func_00205468(SaveFile *file) {
+    SaveData *data = gSaveData;
+    struct {
+        f32 x, y, z;
+    } pos;
+    s32 on;
+    Bit *bits;
+    s32 i;
 
-    temp_v0 = (*(s32 *)((u8 *)(arg0) + 0x10));
-    (*(s32 *)((u8 *)(gSaveData) + 0)) = temp_v0;
-    if (temp_v0 > 0x066FF2E2) {
-        (*(s32 *)((u8 *)(gSaveData) + 0)) = 0x066FF2E2;
+    data->time = file->time;
+    if (data->time > TIME_MAX) {
+        data->time = TIME_MAX;
     }
-    (*(s32 *)((u8 *)(gSaveData) + 4)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x40));
-    temp_a3 = (*(u16 *)((u8 *)(arg0) + 0x5C));
-    (*(s32 *)((u8 *)(gSaveData) + 8)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x44));
-    temp_t0 = *(s32 **)0x10400C;
-    (*(s32 *)((u8 *)(gSaveData) + 0xC)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x48));
-    D_0023982C = (s16) (*(u16 *)((u8 *)(arg0) + 0x34));
-    (*(s32 *)((u8 *)(gSaveData) + 0x10)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x4C));
-    (*(s32 *)((u8 *)(gSaveData) + 0x14)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x50));
-    (*(u16 *)((u8 *)(gSaveData) + 0x20)) = temp_a3;
-    (*(s32 *)((u8 *)(gSaveData) + 0x18)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x54));
-    (*(s32 *)((u8 *)(gSaveData) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x58));
-    *temp_t0 = (*temp_t0 & ~1) | ((temp_a3 & 2) != 0);
-    (*(s32 *)((u8 *)(&camField) + 0x54)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x6C));
-    (*(s32 *)((u8 *)(&camField) + 0x58)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x70));
-    (*(s32 *)((u8 *)(&camField) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x74));
-    (*(s32 *)((u8 *)(gSaveData) + 0x660)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x78));
-    (*(s32 *)((u8 *)(gSaveData) + 0x664)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x7C));
-    (*(u8 *)((u8 *)(gSaveData) + 0x23)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x82));
-    if ((*(s8 *)((u8 *)(arg0) + 0x37C)) == 0) {
-        sp30 = gSaveData + 0x634;
-        var_t0 = 0;
-        sp20 = arg0 + 0xE44;
-        var_t7 = gSaveData + 0x24;
-        sp34 = gSaveData + 0x63C;
-        var_a1 = arg0 + 0x834;
-        sp28 = arg0 + 0xE4C;
-        var_s3 = gSaveData + 0x424;
-        sp14 = gSaveData + 0x564;
-        var_s1 = arg0 + 0xC34;
-        sp1C = gSaveData + 0x574;
-        var_s5 = gSaveData + 0x524;
-        sp24 = gSaveData + 0x614;
-        var_s2 = arg0 + 0xD34;
-        sp18 = arg0 + 0xE24;
-        var_s7 = gSaveData + 0x544;
-        sp10 = gSaveData + 0x64C;
-        var_s4 = arg0 + 0xD54;
-        sp2C = arg0 + 0xE5C;
-        var_s6 = arg0 + 0xD74;
-        var_fp = arg0 + 0xD84;
-        var_v0 = 0 * 0x6C;
-        do {
-            temp_a3_2 = arg0 + var_v0;
-            var_a2 = &gMembers[var_v0];
-            var_a0 = temp_a3_2 + 0x88;
-            temp_v1 = temp_a3_2 + 0xE8;
-            if (((s32) var_a0 | (s32) var_a2) & 7) {
-                var_v0_2 = var_t0 + 1;
-                do {
-                    (*(s64 *)((u8 *)(var_a2) + 0)) = (s64) (*(s64 *)((u8 *)(var_a0) + 0));
-                    (*(s64 *)((u8 *)(var_a2) + 8)) = (s64) (*(s64 *)((u8 *)(var_a0) + 8));
-                    (*(s64 *)((u8 *)(var_a2) + 0x10)) = (s64) (*(s64 *)((u8 *)(var_a0) + 0x10));
-                    (*(s64 *)((u8 *)(var_a2) + 0x18)) = (s64) (*(s64 *)((u8 *)(var_a0) + 0x18));
-                    var_a0 += 0x20;
-                    var_a2 += 0x20;
-                } while (var_a0 != temp_v1);
-            } else {
-                var_v0_2 = var_t0 + 1;
-                do {
-                    (*(s64 *)((u8 *)(var_a2) + 0)) = (s64) (*(s64 *)((u8 *)(var_a0) + 0));
-                    (*(s64 *)((u8 *)(var_a2) + 8)) = (s64) (*(s64 *)((u8 *)(var_a0) + 8));
-                    (*(s64 *)((u8 *)(var_a2) + 0x10)) = (s64) (*(s64 *)((u8 *)(var_a0) + 0x10));
-                    (*(s64 *)((u8 *)(var_a2) + 0x18)) = (s64) (*(s64 *)((u8 *)(var_a0) + 0x18));
-                    var_a0 += 0x20;
-                    var_a2 += 0x20;
-                } while (var_a0 != temp_v1);
-            }
-            temp_v1_2 = var_t0 * 0x18;
-            (*(s64 *)((u8 *)(var_a2) + 0)) = (s64) (*(s64 *)((u8 *)(var_a0) + 0));
-            (*(s32 *)((u8 *)(var_a2) + 8)) = (s32) (*(s32 *)((u8 *)(var_a0) + 8));
-            var_t0 = var_v0_2;
-            temp_v0_2 = &D_0023A380[temp_v1_2];
-            temp_v1_3 = arg0 + temp_v1_2;
-            (*(s64 *)((u8 *)(temp_v0_2) + 0)) = (s64) (*(s64 *)((u8 *)(temp_v1_3) + 0x37C));
-            (*(s64 *)((u8 *)(temp_v0_2) + 8)) = (s64) (*(s64 *)((u8 *)(temp_v1_3) + 0x384));
-            (*(s64 *)((u8 *)(temp_v0_2) + 0x10)) = (s64) (*(s64 *)((u8 *)(temp_v1_3) + 0x38C));
-            var_v0 = var_t0 * 0x6C;
-        } while (var_t0 < 7);
-    } else {
-        sp14 = gSaveData + 0x564;
-        var_t0_2 = 0;
-        sp1C = gSaveData + 0x574;
-        var_t7 = gSaveData + 0x24;
-        sp24 = gSaveData + 0x614;
-        var_a1 = arg0 + 0x834;
-        sp18 = arg0 + 0xE24;
-        var_s3 = gSaveData + 0x424;
-        sp30 = gSaveData + 0x634;
-        var_s1 = arg0 + 0xC34;
-        sp20 = arg0 + 0xE44;
-        var_s5 = gSaveData + 0x524;
-        sp34 = gSaveData + 0x63C;
-        var_s2 = arg0 + 0xD34;
-        sp28 = arg0 + 0xE4C;
-        var_s7 = gSaveData + 0x544;
-        sp10 = gSaveData + 0x64C;
-        var_s4 = arg0 + 0xD54;
-        sp2C = arg0 + 0xE5C;
-        var_s6 = arg0 + 0xD74;
-        var_fp = arg0 + 0xD84;
-        var_v0_3 = 0 * 0x6C;
-        do {
-            temp_a3_3 = arg0 + var_v0_3;
-            var_a2_2 = &gMembers[var_v0_3];
-            var_a0_2 = temp_a3_3 + 0x88;
-            temp_v1_4 = temp_a3_3 + 0xE8;
-            if (((s32) var_a0_2 | (s32) var_a2_2) & 7) {
-                var_v0_4 = var_t0_2 + 1;
-                do {
-                    (*(s64 *)((u8 *)(var_a2_2) + 0)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 0));
-                    (*(s64 *)((u8 *)(var_a2_2) + 8)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 8));
-                    (*(s64 *)((u8 *)(var_a2_2) + 0x10)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 0x10));
-                    (*(s64 *)((u8 *)(var_a2_2) + 0x18)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 0x18));
-                    var_a0_2 += 0x20;
-                    var_a2_2 += 0x20;
-                } while (var_a0_2 != temp_v1_4);
-            } else {
-                var_v0_4 = var_t0_2 + 1;
-                do {
-                    (*(s64 *)((u8 *)(var_a2_2) + 0)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 0));
-                    (*(s64 *)((u8 *)(var_a2_2) + 8)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 8));
-                    (*(s64 *)((u8 *)(var_a2_2) + 0x10)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 0x10));
-                    (*(s64 *)((u8 *)(var_a2_2) + 0x18)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 0x18));
-                    var_a0_2 += 0x20;
-                    var_a2_2 += 0x20;
-                } while (var_a0_2 != temp_v1_4);
-            }
-            temp_v1_5 = var_t0_2 * 0x18;
-            (*(s64 *)((u8 *)(var_a2_2) + 0)) = (s64) (*(s64 *)((u8 *)(var_a0_2) + 0));
-            (*(s32 *)((u8 *)(var_a2_2) + 8)) = (s32) (*(s32 *)((u8 *)(var_a0_2) + 8));
-            var_t0_2 = var_v0_4;
-            temp_v0_3 = &D_0023A380[temp_v1_5];
-            temp_v1_6 = arg0 + temp_v1_5;
-            (*(s64 *)((u8 *)(temp_v0_3) + 0x18)) = (s64) (*(s64 *)((u8 *)(temp_v1_6) + 0x37C));
-            (*(s64 *)((u8 *)(temp_v0_3) + 0x20)) = (s64) (*(s64 *)((u8 *)(temp_v1_6) + 0x384));
-            (*(s64 *)((u8 *)(temp_v0_3) + 0x28)) = (s64) (*(s64 *)((u8 *)(temp_v1_6) + 0x38C));
-            var_v0_3 = var_t0_2 * 0x6C;
-        } while (var_t0_2 < 7);
-    }
-    var_t0_3 = 0;
-    var_v0_5 = 0 * 0x48;
-    do {
-        temp_a2 = arg0 + var_v0_5;
-        var_a0_3 = &D_0023A374[var_v0_5];
-        var_v1 = temp_a2 + 0x424;
-        if (((s32) var_v1 | (s32) var_a0_3) & 7) {
-            do {
-                (*(s64 *)((u8 *)(var_a0_3) + 0)) = (s64) (*(s64 *)((u8 *)(var_v1) + 0));
-                (*(s64 *)((u8 *)(var_a0_3) + 8)) = (s64) (*(s64 *)((u8 *)(var_v1) + 8));
-                (*(s64 *)((u8 *)(var_a0_3) + 0x10)) = (s64) (*(s64 *)((u8 *)(var_v1) + 0x10));
-                (*(s64 *)((u8 *)(var_a0_3) + 0x18)) = (s64) (*(s64 *)((u8 *)(var_v1) + 0x18));
-                var_v1 += 0x20;
-                var_a0_3 += 0x20;
-            } while (var_v1 != (temp_a2 + 0x464));
-        } else {
-            do {
-                (*(s64 *)((u8 *)(var_a0_3) + 0)) = (s64) (*(s64 *)((u8 *)(var_v1) + 0));
-                (*(s64 *)((u8 *)(var_a0_3) + 8)) = (s64) (*(s64 *)((u8 *)(var_v1) + 8));
-                (*(s64 *)((u8 *)(var_a0_3) + 0x10)) = (s64) (*(s64 *)((u8 *)(var_v1) + 0x10));
-                (*(s64 *)((u8 *)(var_a0_3) + 0x18)) = (s64) (*(s64 *)((u8 *)(var_v1) + 0x18));
-                var_v1 += 0x20;
-                var_a0_3 += 0x20;
-            } while (var_v1 != (temp_a2 + 0x464));
+    D_0023982C = file->chapter;
+    pos.x = file->pos[0];
+    pos.y = file->pos[1];
+    pos.z = file->pos[2];
+    data->options = file->options;
+    data->unk4 = file->unk40;
+    data->unk8 = file->unk44;
+    bits = (Bit *) *(s32 *) 0x10400C;
+    data->unkC = file->unk48;
+    data->unk10 = file->unk4C;
+    data->unk14 = file->unk50;
+    data->unk18 = file->unk54;
+    data->unk1C = file->unk58;
+    on = data->options & 2;
+    bits->bit = on != 0;
+    camField.pitch = file->pitch;
+    camField.yaw = file->yaw;
+    camField.roll = file->roll;
+    data->unk660 = file->unk78;
+    data->unk664 = file->unk7C;
+    data->unk23 = file->unk82;
+    if (*(s8 *) &file->rows[0] == 0) {
+        for (i = 0; i < 7; i++) {
+            gMembers[i] = file->members[i];
+            D_0023A380[i] = file->rows[i];
         }
-        var_t0_3 += 1;
-        *var_a0_3 = (s64) *var_v1;
-        var_v0_5 = var_t0_3 * 0x48;
-    } while (var_t0_3 < 0xB);
-    var_v1_2 = arg0 + 0x73C;
-    var_a0_4 = 0;
-    var_t0_4 = 9;
-    do {
-        var_t0_4 -= 1;
-        temp_v0_4 = &D_0023A378[var_a0_4];
-        (*(s64 *)((u8 *)(temp_v0_4) + 0)) = (s64) (*(s64 *)((u8 *)(var_v1_2) + 0));
-        (*(s64 *)((u8 *)(temp_v0_4) + 8)) = (s64) (*(s64 *)((u8 *)(var_v1_2) + 8));
-        var_a0_4 += 0x18;
-        (*(s64 *)((u8 *)(temp_v0_4) + 0x10)) = (s64) (*(s64 *)((u8 *)(var_v1_2) + 0x10));
-        var_v1_2 += 0x18;
-    } while (var_t0_4 >= 0);
-    (*(u8 *)((u8 *)(gSaveData) + 0x668)) = (u8) (*(u8 *)((u8 *)(arg0) + 0xE70));
-    (*(f32 *)((u8 *)(gSaveData) + 0x65C)) = (f32) (*(f32 *)((u8 *)(arg0) + 0xE6C));
-    (*(s32 (**)())memcpySlot)(var_t7, var_a1, 0x400, 0x48);
-    (*(s32 (**)())memcpySlot)(var_s3, var_s1, 0x100);
-    (*(s32 (**)())memcpySlot)(var_s5, var_s2, 0x20);
-    (*(s32 (**)())memcpySlot)(var_s7, var_s4, 0x20);
-    (*(s32 (**)())memcpySlot)(sp14, var_s6, 0x10);
-    (*(s32 (**)())memcpySlot)(sp1C, var_fp, 0xA0);
-    (*(s32 (**)())memcpySlot)(sp24, sp18, 0x20);
-    (*(s32 (**)())memcpySlot)(sp30, sp20, 8);
-    (*(s32 (**)())memcpySlot)(sp34, sp28, 0x10);
-    (*(s32 (**)())memcpySlot)(sp10, sp2C, 0x10);
+    } else {
+        for (i = 0; i < 7; i++) {
+            gMembers[i] = file->members[i];
+            D_0023A380[i + 1] = file->rows[i];
+        }
+    }
+    for (i = 0; i < 11; i++) {
+        D_0023A374[i] = file->sets[i];
+    }
+    for (i = 0; i < 10; i++) {
+        D_0023A378[i] = file->skills[i];
+    }
+    data->unk668 = file->unkE70;
+    data->unk65C = file->unkE6C;
+    copy(data->items, file->items, 0x400);
+    copy(data->vars, file->vars, 0x100);
+    copy(data->flags524, file->flagsD34, 0x20);
+    copy(data->flags544, file->flagsD54, 0x20);
+    copy(data->flags564, file->flagsD74, 0x10);
+    copy(data->flags574, file->flagsD84, 0xA0);
+    copy(data->flags614, file->flagsE24, 0x20);
+    copy(data->flags634, file->flagsE44, 8);
+    copy(data->flags63C, file->flagsE4C, 0x10);
+    copy(data->flags64C, file->flagsE5C, 0x10);
     if (!(D_0023A3A4 & 1)) {
-        FieldMapRequest((s32) *D_00236E40, -1);
+        FieldMapRequest(*D_00236E40, -1);
     }
     gDebugEnabled = EvtScnrFlagGet(0x8C8);
 }

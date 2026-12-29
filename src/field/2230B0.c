@@ -1,0 +1,246 @@
+#include "common.h"
+#include "ninja.h"
+#include "slots.h"
+
+typedef struct {
+    NJS_VECTOR head;
+    NJS_VECTOR tail;
+} RainDrop;
+
+typedef struct {
+    s8 active;
+    f32 alpha;
+} RainDropState;
+
+typedef struct {
+    s8 active;
+    s8 frame;
+    s8 tick;
+    s8 period;
+    NJS_VECTOR pos;
+} RainSplash;
+
+typedef struct {
+    s32 head;
+    s32 tail;
+} RainColor;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+    s32 color;
+} SplashVertex;
+
+typedef struct {
+    void *points;
+    s32 *colors;
+    void *uv;
+    s32 count;
+} RainLines;
+
+typedef struct {
+    s16 v[3];
+    s16 pad6;
+    f32 plane[3];
+} RoofTriangle;
+
+extern RainDrop *D_0023B184;
+extern RainDropState *D_0023B188;
+extern RainSplash *D_0023B18C;
+extern s32 D_0023B198;
+extern s32 D_0023B19C;
+extern s32 D_0023B1A0;
+extern s32 D_0023B1C8;
+extern s32 D_0023B1D4;
+extern s32 D_0023B1D8;
+extern s32 D_0023B1DC;
+extern s32 D_0023B1E0;
+extern s32 D_0023B1E4;
+extern s32 D_0023B1EC;
+extern s32 D_0023B1F0;
+extern s32 D_0023B1F4;
+extern NJS_VECTOR D_00249738[4];
+extern NJS_VECTOR *D_00249778;
+extern RoofTriangle *D_0024977C;
+extern void *FieldHeapAlloc(s32);
+extern void FieldHeapFree(void *);
+extern void func_002249A0(void);
+extern void FldRainDraw(void);
+
+#define DrawLines(lines, count, mode)                                                                        \
+    (*(void (**)(RainLines *, s32, s32)) njDrawLine3DSlot)(lines, count, mode)
+#define DrawSplash(vertices) (*(void (**)(SplashVertex *, s32)) 0x100628)(vertices, 4)
+
+/* draws the rain, its splashes and, to test, the roofs it falls on */
+void func_002230B0(void) {
+    RainLines lines;
+    SplashVertex q[4];
+    RainLines edges;
+    RainColor *colors;
+    RainSplash *splash;
+    RoofTriangle *tri;
+    NJS_VECTOR *points;
+    NJS_VECTOR *vertex;
+    s32 *edgeColors;
+    s32 head, tail, color;
+    f32 u, v;
+    s32 i;
+    s32 headColor, tailColor;
+    f32 alpha;
+    RainColor *pair;
+    s32 a, b, c;
+
+    if (D_0023B1A0 <= 0) {
+        return;
+    }
+    head = (D_0023B1E0 << 16) + (D_0023B1E0 << 8) + D_0023B1E0;
+    tail = (D_0023B1E4 << 16) + (D_0023B1E4 << 8) + D_0023B1E4;
+    colors = FieldHeapAlloc(D_0023B1A0 * 8);
+    if (colors == NULL) {
+        return;
+    }
+    for (i = 0; i < D_0023B1A0; i++) {
+        pair = &colors[i];
+        headColor = head + ((s32) (D_0023B1D8 * D_0023B188[i].alpha) << 24);
+        tailColor = tail + ((s32) (D_0023B1DC * D_0023B188[i].alpha) << 24);
+        pair->head = headColor;
+        pair->tail = tailColor;
+    }
+    lines.points = D_0023B184;
+    lines.colors = (s32 *) colors;
+    lines.uv = NULL;
+    lines.count = D_0023B1A0 * 2;
+    if (D_0023B1D4 == 0) {
+        njColorBlendingMode(0, 8);
+        njColorBlendingMode(1, 6);
+        DrawLines(&lines, D_0023B1A0, 0x40);
+        if (D_0023B1F4 == 1) {
+            FldRainDraw();
+        }
+    } else {
+        njColorBlendingMode(1, 10);
+        DrawLines(&lines, D_0023B1A0, 0x40);
+        if (D_0023B1F4 == 1) {
+            FldRainDraw();
+        }
+        njColorBlendingMode(0, 8);
+        njColorBlendingMode(1, 6);
+    }
+    FieldHeapFree(colors);
+    if (D_0023B1F0 == 0) {
+        return;
+    }
+    if ((*(s32(**)(s32)) 0x100A28)(0x2001) != 1) {
+        (*(s32(**)(s32)) 0x100A28)(0x1000);
+    }
+    if (D_0023B1F0 & 2) {
+        func_002249A0();
+    }
+    (*(void (**)(s32)) 0x10062C)(1);
+    for (i = 0; i < D_0023B1C8; i++) {
+        splash = &D_0023B18C[i];
+        if (splash->active) {
+            u = (splash->frame & 3) * 0.25f;
+            q[0].u = u;
+            q[1].u = u;
+            q[2].u = u + 0.25f;
+            q[3].u = u + 0.25f;
+            v = 0.25f;
+            if (splash->frame < 4) {
+                v = 0.0f;
+            }
+            color = 0x90FFFFFF - (splash->frame << 28);
+            q[0].color = color;
+            q[1].color = color;
+            q[2].color = color;
+            q[3].color = color;
+            if (D_0023B1F0 & 1) {
+                q[0].x = splash->pos.x - 32.0f;
+                q[0].y = splash->pos.y;
+                q[0].z = splash->pos.z - 32.0f;
+                q[0].v = v + 0.5f;
+                q[1].x = splash->pos.x - 32.0f;
+                q[1].y = splash->pos.y;
+                q[1].z = splash->pos.z + 32.0f;
+                q[1].v = v + 0.75f;
+                q[2].x = splash->pos.x + 32.0f;
+                q[2].y = splash->pos.y;
+                q[2].z = splash->pos.z - 32.0f;
+                q[2].v = v + 0.5f;
+                q[3].x = splash->pos.x + 32.0f;
+                q[3].y = splash->pos.y;
+                q[3].z = splash->pos.z + 32.0f;
+                q[3].v = v + 0.75f;
+                DrawSplash(q);
+            }
+            if (D_0023B1F0 & 2) {
+                q[0].x = splash->pos.x + D_00249738[0].x;
+                q[0].y = splash->pos.y + D_00249738[0].y;
+                q[0].z = splash->pos.z + D_00249738[0].z;
+                q[0].v = v;
+                q[1].x = splash->pos.x + D_00249738[1].x;
+                q[1].y = splash->pos.y + D_00249738[1].y;
+                q[1].z = splash->pos.z + D_00249738[1].z;
+                q[1].v = v + 0.25f;
+                q[2].x = splash->pos.x + D_00249738[2].x;
+                q[2].y = splash->pos.y + D_00249738[2].y;
+                q[2].z = splash->pos.z + D_00249738[2].z;
+                q[2].v = v;
+                q[3].x = splash->pos.x + D_00249738[3].x;
+                q[3].y = splash->pos.y + D_00249738[3].y;
+                q[3].z = splash->pos.z + D_00249738[3].z;
+                q[3].v = v + 0.25f;
+                DrawSplash(q);
+            }
+        }
+    }
+    (*(void (**)(void)) 0x100624)();
+    if (D_0023B1EC == 0) {
+        return;
+    }
+    points = FieldHeapAlloc(4 * sizeof(NJS_VECTOR));
+    edgeColors = FieldHeapAlloc(4 * sizeof(s32));
+    if (points == NULL || edgeColors == NULL) {
+        if (points != NULL) {
+            FieldHeapFree(points);
+        }
+        if (edgeColors != NULL) {
+            FieldHeapFree(edgeColors);
+        }
+        return;
+    }
+    edges.points = points;
+    edges.colors = edgeColors;
+    edges.uv = NULL;
+    edges.count = 4;
+    for (i = 0; i < 4; i++) {
+        edgeColors[i] = 0xFF808080;
+    }
+    for (i = 0; i < D_0023B19C; i++) {
+        tri = (RoofTriangle *) (i * sizeof(RoofTriangle) + (s32) D_0024977C);
+        a = tri->v[0];
+        b = tri->v[1];
+        c = tri->v[2];
+        if (a >= D_0023B198 || b >= D_0023B198 || c >= D_0023B198) {
+            break;
+        }
+        points[0].x = D_00249778[a].x;
+        points[0].y = D_00249778[a].y + 1.0f;
+        points[0].z = D_00249778[a].z;
+        points[1].x = D_00249778[b].x;
+        points[1].y = D_00249778[b].y + 1.0f;
+        points[1].z = D_00249778[b].z;
+        points[2].x = D_00249778[c].x;
+        points[2].y = D_00249778[c].y + 1.0f;
+        points[2].z = D_00249778[c].z;
+        points[3].x = points[0].x;
+        points[3].y = points[0].y;
+        points[3].z = points[0].z;
+        DrawLines(&edges, 3, 2);
+    }
+    FieldHeapFree(edgeColors);
+    FieldHeapFree(points);
+}
