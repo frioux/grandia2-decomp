@@ -1,4 +1,3 @@
-/* score 295. The stores into the new shape come in another order. */
 #include "common.h"
 
 typedef struct Circle {
@@ -26,22 +25,17 @@ void func_001DCCB8(Circle *c, f32 *pos, f32 r) {
     f32 cr = c->r;
     f32 dx = pos[0] - x;
     f32 dz = pos[2] - z;
-    r += cr;
-    if (((dx * dx) + (dz * dz)) < (r * r)) {
+    f32 sum = cr + r;
+    if (dx * dx + dz * dz < sum * sum) {
         HitList *list = mapBorderHitList;
         s32 n = list->count;
         HitShape *s = &list->shapes[n];
-        do {
-        }
-        while (0);
+        Circle *to = &s->c;
         s->type = 2;
-        do {
-        }
-        while (0);
-        s->c.r = cr;
-        s->c.y = y;
-        s->c.z = z;
-        s->c.x = x;
+        to->x = x;
+        to->y = y;
+        to->z = z;
+        to->r = cr;
         list->count = n + 1;
     }
 }

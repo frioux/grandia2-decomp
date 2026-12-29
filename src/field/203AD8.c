@@ -1,4 +1,3 @@
-/* score 240. One load of a description field is scheduled earlier. */
 #include "common.h"
 
 typedef struct Desc {
@@ -67,7 +66,7 @@ typedef struct Emitter {
     u16 unk1A;
     u16 unk1C;
     u16 unk1E;
-    s32 unk20;
+    f32 unk20;
     f32 unk24;
     f32 unk28;
     f32 unk2C;
@@ -120,7 +119,7 @@ void func_00203AD8(Desc *descs, s32 n) {
         void *model;
         void *part;
 
-        e->unk20 = 0;
+        e->unk20 = 0.0f;
         e->flags = 0x20;
         e->unk70 = d->unkC;
         e->unk54 = d->unk14;

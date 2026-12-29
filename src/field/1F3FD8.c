@@ -1,4 +1,3 @@
-/* score 355. The part pointer is copied to another register before use. */
 #include "common.h"
 
 typedef struct Part {
@@ -29,13 +28,10 @@ extern Gimmicks *gFldTreasureList;
 s32 SaveFlagTest(s32);
 Part *func_0021C850(void *, s32);
 
-static inline void Shut(Part *p) {
-    p->flags &= ~2;
-    p->rot -= 0x4000;
-}
 
 void func_001F3FD8(void) {
     s32 i;
+    Part *p;
 
     for (i = 0; i < gFldTreasureList->count; i++) {
         Gimmick *g = &gFldTreasureList->items[i];
@@ -48,13 +44,13 @@ void func_001F3FD8(void) {
             case 0:
                 if (g->open == 1) {
                     g->state = 3;
-                    Shut(func_0021C850(g->model, 1));
+                    p = func_0021C850(g->model, 1);
+                    p->flags &= ~2;
+                    p->rot -= 0x4000;
                 }
                 break;
             case 1:
                 if (g->open == 1) {
-                    Part *p;
-
                     g->state = 3;
                     p = func_0021C850(g->model, 1);
                     p->flags |= 8;

@@ -1,5 +1,5 @@
-/* score 240. The conversion of d for the compare is placed differently. */
 #include "common.h"
+#pragma cc 991111-01
 #include "slots.h"
 
 typedef struct  {
@@ -50,9 +50,6 @@ s32 MapPathLinearResample(SegIn *in, SegOut *out, s32 n) {
         }
         dx = dx / d;
         dy = dy / d;
-        do {
-        }
-        while (0);
         dz = dz / d;
         if (d >= 1.0) {
             cnt = ((s32) (d + 0.5)) + 1;

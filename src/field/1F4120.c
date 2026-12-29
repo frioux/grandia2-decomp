@@ -1,4 +1,3 @@
-/* score 250. The frame step in the first case is scheduled differently. */
 #include "common.h"
 
 typedef struct Part {
@@ -35,9 +34,9 @@ s32 func_001F4120(Gimmick *g, s32 t) {
         if (open == 0) {
             if (t < 20) {
                 Part *p = g->model;
-                p->y += 5.0f;
                 p->drawFlags |= 0x2000;
                 p->rot += 0xE38;
+                p->y += 5.0f;
                 if (p->frame < 10) {
                     p->frame = 0;
                 } else {
@@ -45,7 +44,10 @@ s32 func_001F4120(Gimmick *g, s32 t) {
                 }
                 return 0;
             }
-        } else if (open == 1) {
+        } else {
+            if (open != 1) {
+                return 1;
+            }
             if (t < 20) {
                 Part *p = func_0021C850(g->model, 1);
                 p->flags &= ~2;
