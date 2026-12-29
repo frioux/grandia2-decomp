@@ -24,10 +24,6 @@ extern void ModelCalcBounds(NJS_OBJECT *model, f32 *min, f32 *max);
 extern u8 btlDebugFlags;
 extern char dbgEnvStageDrawEffectTableMissesText[];
 
-/* matching quirk: njUnitVector with its slot read as a number, which orders the
- * read after the stores before it */
-#define UNIT_VECTOR(v) (njUnitVector(v))
-
 /* Works out the directions from which a part of the rim would stand between
  * the camera and the fight. */
 void EnvStageZoneInit(NJS_OBJECT *part, StageZone *zone) {
@@ -89,7 +85,7 @@ void EnvStageZoneInit(NJS_OBJECT *part, StageZone *zone) {
     direction[0] = part->pos.x;
     direction[1] = part->pos.y + top + 300.0f;
     direction[2] = part->pos.z;
-    UNIT_VECTOR(direction);
+    njUnitVector(direction);
     zone->pitch = ANGLE_OF(acosf(direction[1]));
 }
 

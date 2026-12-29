@@ -1,624 +1,430 @@
-/* score 33945: a compiling draft from the disc's code, not yet worked on. */
+/* score 710: r0 and r5 sit in each other's saved register (s5 and s4), and the end of the spot light is scheduled another way. */
 #include "common.h"
-/* G: 8 */
 
-s32 __extendsfdf2(f32);
-s32 dpdiv(s64, s32);
-f32 dptofp(s32);
-s32 thVec4DotToW();
-s32 thVec4LengthSqToW(f32 *);
-s32 thVec4LengthSqToWCopy(f32 *);
-s32 thVec4DotToWCopy(f32 *, f32 *);
-s32 sqrt(s32);
+/* The registers this routine keeps between calls. */
+typedef struct {
+    s32 r[7];
+    u32 r7;
+    f32 fr[16];
+} Registers;
+typedef struct {
+    f32 x, y, z, w;
+} Vec4;
+
 extern f32 D_002E82A0;
-extern f32 D_002E8320;
+extern f32 D_002E8320[];
+extern void thVec4DotToW(Vec4 *, Vec4 *);
+extern void thVec4DotToWCopy(Vec4 *, Vec4 *);
+extern void thVec4LengthSqToW(Vec4 *);
+extern void thVec4LengthSqToWCopy(Vec4 *);
+extern double sqrt(double);
 
-void func_002714B0(void *arg0) {
-    u8 sp[0x400];
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    f32 sp1C;
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
-    f32 sp2C;
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    f32 sp3C;
-    f32 sp40;
-    f32 sp44;
-    f32 sp48;
-    s32 sp4C;
-    f32 sp50;
-    f32 sp54;
-    f32 sp58;
-    f32 sp5C;
-    f32 sp60;
-    f32 sp64;
-    f32 sp68;
-    f32 sp6C;
-    f32 sp70;
-    f32 sp74;
-    f32 sp78;
-    f32 sp7C;
-    f32 sp80;
-    f32 sp84;
-    f32 sp88;
-    f32 sp8C;
-    f32 sp90;
-    f32 sp94;
-    f32 sp98;
-    s32 sp9C;
-    f32 spA0;
-    f32 spA4;
-    f32 spA8;
-    f32 spAC;
-    f32 spB0;
-    f32 spB4;
-    f32 spB8;
-    f32 spBC;
-    f32 spC0;
-    f32 spC4;
-    f32 spC8;
-    f32 spCC;
-    f32 spD0;
-    f32 spD4;
-    f32 spD8;
-    f32 spDC;
-    f32 spE0;
-    f32 spE4;
-    f32 spE8;
-    f32 spEC;
-    f32 spF0;
-    f32 spF4;
-    f32 spF8;
-    f32 spFC;
-    f32 sp100;
-    u32 sp104;
-    f32 sp108;
-    f32 sp10C;
-    f32 sp110;
-    s64 sp120;
-    f32 *temp_fp;
-    f32 *temp_s2;
-    f32 *temp_s2_2;
-    f32 *temp_s2_3;
-    f32 *temp_s2_4;
-    f32 *temp_s2_5;
-    f32 *temp_s2_6;
-    f32 *temp_s2_7;
-    f32 *temp_s4;
-    f32 *temp_s4_2;
-    f32 *temp_s4_3;
-    f32 *temp_s4_4;
-    f32 *temp_s4_5;
-    f32 *temp_s4_6;
-    f32 *temp_s5;
-    f32 *temp_s6;
-    f32 *temp_s6_2;
-    f32 *temp_s6_3;
-    f32 *temp_s6_4;
-    f32 *temp_s6_5;
-    f32 *temp_s6_6;
-    f32 *var_fp;
-    f32 *var_s0_2;
-    f32 *var_s2;
-    f32 *var_s4;
-    f32 *var_s5;
-    f32 *var_s6;
-    f32 *var_v1;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f20_3;
-    f32 temp_f20_4;
-    f32 temp_f21;
-    f32 temp_f21_2;
-    f32 temp_f21_3;
-    f32 temp_f22;
-    f32 temp_f23;
-    f32 temp_f23_2;
-    f32 temp_f23_3;
-    f32 temp_f23_4;
-    f32 temp_f24;
-    f32 temp_f24_2;
-    f32 temp_f24_3;
-    f32 temp_f24_4;
-    f32 temp_f26;
-    f32 temp_f26_2;
-    f32 temp_f26_3;
-    f32 temp_f26_4;
-    f32 var_f20;
-    f32 var_f21_2;
-    f32 var_f22;
-    f32 var_f22_2;
-    f32 var_f23;
-    f32 var_f24;
-    f32 var_f25;
-    f32 var_f26;
-    f32 var_f27;
-    f32 var_f28;
-    f32 var_f29;
-    f32 var_f30;
-    f32 var_f31;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_f1;
-    s32 temp_s0;
-    s32 temp_s3;
-    s32 var_a0;
-    s32 var_a0_2;
-    s32 var_f21;
-    s32 var_s0;
-    s32 var_s2_2;
-    s32 var_s3;
-    s32 var_v0;
-    s32 var_v0_2;
-    u32 temp_a0_4;
-    u32 temp_a0_5;
-    u32 temp_s3_2;
-    u32 temp_v0;
-    u32 var_s3_2;
-    sp100 = 0.0f;
-    var_fp = &D_002E8320;
-    var_s6 = (&D_002E8320) + 0x40;
-    var_s4 = (&D_002E8320) + 0x30;
-    temp_s2 = (&D_002E8320) - 0x8C;
-    sp108 = *((f32 *) (((s8 *) arg0) + 0x50));
-    sp10C = *((f32 *) (((s8 *) arg0) + 0x54));
-    sp110 = *((f32 *) (((s8 *) arg0) + 0x58));
-    var_f22 = *((f32 *) (((s8 *) arg0) + 0x20));
-    var_f24 = *((f32 *) (((s8 *) arg0) + 0x30));
-    var_f23 = *((f32 *) (((s8 *) arg0) + 0x34));
-    var_f26 = *((f32 *) (((s8 *) arg0) + 0x38));
-    var_f21 = *((s32 *) (((s8 *) arg0) + 0x3C));
-    var_f29 = *((f32 *) (((s8 *) arg0) + 0x40));
-    var_f28 = *((f32 *) (((s8 *) arg0) + 0x44));
-    var_f27 = *((f32 *) (((s8 *) arg0) + 0x48));
-    var_f25 = *((f32 *) (((s8 *) arg0) + 0x4C));
-    *((f32 *) (((s8 *) (&D_002E8320)) + 0x20)) = sp100;
-    *((f32 *) (((s8 *) (&D_002E8320)) + 0x2C)) = sp100;
-    temp_s0 = ((s32) (*((s32 *) (((s8 *) (&D_002E8320)) + (-0x80))))) >> 0x10;
-    *((f32 *) (((s8 *) (&D_002E8320)) + 0x28)) = sp100;
-    *((f32 *) (((s8 *) (&D_002E8320)) + 0x24)) = sp100;
-    var_s5 = *((f32 **) (((s8 *) arg0) + 0));
-    sp104 = *((u32 *) (((s8 *) arg0) + 0x1C));
-    sp100 = *((f32 *) (((s8 *) (&D_002E8320)) + (-0x8C)));
-    var_f30 = *((f32 *) (((s8 *) (&D_002E8320)) + (-0x88)));
-    var_f31 = *((f32 *) (((s8 *) (&D_002E8320)) + (-0x84)));
-    if (!((*((s32 *) (((s8 *) (&D_002E8320)) + (-0x80)))) & 1)) {
-        goto block_4;
+/* out = x * a + y * b + z * c + w * d */
+#define DOT(F, X, Y, Z, W, A, B, C, D, out) \
+    { \
+        Vec4 p; \
+        Vec4 q; \
+        p.x = X; \
+        p.y = Y; \
+        p.z = Z; \
+        p.w = W; \
+        q.x = A; \
+        q.y = B; \
+        q.z = C; \
+        q.w = D; \
+        F(&p, &q); \
+        out = q.w; \
     }
-    var_f21 = *((s32 *) (((s8 *) (&D_002E8320)) + (-0x80)));
-    var_f24 = *((f32 *) (((s8 *) (&D_002E8320)) + (-0x8C)));
-    var_f23 = var_f30;
-    var_f26 = var_f31;
-    sp1C = *((f32 *) (((s8 *) (&D_002E8320)) + 0x20));
-    var_s3 = (((s32) (*((s32 *) (((s8 *) (&D_002E8320)) + (-0x80))))) >> 1) | 0x80000000;
-    var_s5 = temp_s2;
-    sp10 = var_f29;
-    sp14 = var_f28;
-    sp18 = var_f27;
-    sp120 = (s64) ((&D_002E8320) - 0x7C);
-    thVec4DotToW(sp, &sp10, var_f24, var_f23, var_f26, var_f21);
-    var_f25 = sp1C;
-    if (var_f25 < ((f32) var_f21)) {
-        goto block_9;
+#define LENGTH(F, X, Y, Z, W, out) \
+    { \
+        Vec4 p; \
+        p.x = X; \
+        p.y = Y; \
+        p.z = Z; \
+        p.w = W; \
+        F(&p); \
+        out = p.w; \
     }
-    var_s5 = (&D_002E8320) - 0x90;
-    var_s2 = (&D_002E8320) - 0x70;
-    if (!((*((s32 *) (((s8 *) (&D_002E8320)) + (-0x90)))) & 0x80000000)) {
-        goto block_8;
+
+#define F(address) (*(f32 *)(address))
+#define LOAD(fr, r) \
+    fr = F(r); \
+    r += 4
+/* Shift the lowest bit out, and back in at the top if it is set. */
+#define ROTATE(r) \
+    if (r & 1) { \
+        r = (r >> 1) | 0x80000000; \
+    } else { \
+        r >>= 1; \
     }
-    var_f24 = *((f32 *) (((s8 *) var_s2) + 0x180));
-    var_s0 = temp_s0 >> 1;
-    var_f23 = *((f32 *) (((s8 *) var_s2) + 0x184));
-    var_f22 = var_f25;
-    var_f26 = *((f32 *) (((s8 *) var_s2) + 0x188));
-    var_f30 += var_f25 * var_f23;
-    var_f31 += var_f25 * var_f26;
-    sp100 += var_f25 * var_f24;
-    goto block_14;
-    block_4:
-    var_s3 = ((s32) (*((s32 *) (((s8 *) (&D_002E8320)) + (-0x80))))) >> 1;
-    if (!(temp_s0 & 1)) {
-        goto block_6;
+#define FR7 fr7 = F(r5);
+#define GO r5 += 0xC;
+#define TAIL fr5 = fr4; r5 -= 4; fr11 = F(r5); r5 -= 8; fr7 = F(r5);
+#define INVERSE_ROOT(fr) fr = 1.0 / sqrt(fr)
+
+/* Light one vertex: `regs` has its place and normal, the tables the lights. */
+void func_002714B0(Registers *regs) {
+    f32 fr0, fr1, fr2, fr3, fr4, fr5, fr6, fr7;
+    f32 fr8, fr9, fr10, fr11;
+    s32 r0, r1, r2, r3, r4, r5, r6;
+    u32 r7;
+    f32 fr12, fr13, fr14, fr15;
+    s32 dir;
+    s32 t;
+    s32 spot;
+
+    fr1 = 0.0f;
+    fr12 = regs->fr[12];
+    fr13 = regs->fr[13];
+    fr14 = regs->fr[14];
+    fr0 = regs->fr[0];
+    fr4 = regs->fr[4];
+    fr5 = regs->fr[5];
+    fr6 = regs->fr[6];
+    fr7 = regs->fr[7];
+    fr8 = regs->fr[8];
+    fr9 = regs->fr[9];
+    fr10 = regs->fr[10];
+    fr11 = regs->fr[11];
+    r0 = regs->r[0];
+    r7 = regs->r7;
+    r3 = (s32)D_002E8320;
+    r1 = (s32)D_002E8320 - 0x8C;
+    dir = (s32)D_002E8320 - 0x7C;
+    r6 = (s32)D_002E8320 + 0x40;
+    r5 = r6 - 0x10;
+    r4 = *(s32 *)((s32)D_002E8320 - 0x80);
+    r2 = r4;
+    r4 >>= 16;
+    D_002E8320[11] = fr1;
+    D_002E8320[10] = fr1;
+    D_002E8320[9] = fr1;
+    D_002E8320[8] = fr1;
+    fr1 = F(r1);
+    fr2 = D_002E8320[-0x22];
+    fr3 = D_002E8320[-0x21];
+    if (!(r2 & 1)) {
+        goto noSun;
     }
-    var_s0 = (temp_s0 >> 1) | 0x80000000;
-    goto block_7;
-    block_6:
-    var_s0 = temp_s0 >> 1;
-    block_7:
-    var_s2 = temp_s2 + 0x1C;
-    goto block_14;
-    block_8:
-    var_s0 = temp_s0 >> 1;
-    goto block_14;
-    block_9:
-    temp_a0 = temp_s0 & 1;
-    if (temp_a0 == 0) {
-        goto block_11;
+    fr7 = F((s32)D_002E8320 - 0x80);
+    r2 = (r2 >> 1) | 0x80000000;
+    fr11 = D_002E8320[8];
+    fr4 = fr1;
+    fr5 = fr2;
+    fr6 = fr3;
+    r0 = r1;
+    DOT(thVec4DotToW, fr4, fr5, fr6, fr7, fr8, fr9, fr10, fr11, fr11);
+    if (fr11 < fr7) {
+        goto sun;
     }
-    var_s0 = (temp_s0 >> 1) | 0x80000000;
-    goto block_12;
-    block_11:
-    var_s0 = temp_s0 >> 1;
-    block_12:
-    var_f22 = -var_f25;
-    var_f24 = *((f32 *) (((s8 *) sp120) + 0));
-    var_f23 = *((f32 *) (((s8 *) sp120) + 4));
-    var_s2 = sp120 + 0xC;
-    var_f26 = *((f32 *) (((s8 *) sp120) + 8));
-    var_f30 += var_f22 * var_f23;
-    var_f31 += var_f22 * var_f26;
-    sp100 += var_f22 * var_f24;
-    if (temp_a0 == 0) {
-        goto block_15;
+    r0 = (s32)D_002E8320 - 0x90;
+    r1 = (s32)D_002E8320 - 0x70;
+    if (!(*(s32 *)(r3 - 0x90) & 0x80000000)) {
+        goto dark;
     }
-    temp_f21 = 1.0f / var_f22;
-    sp20 = sp108;
-    sp24 = sp10C;
-    sp28 = sp110;
-    sp2C = 0.0f;
-    thVec4LengthSqToWCopy(&sp20);
-    temp_f24 = *((f32 *) (((s8 *) var_s5) + 0));
-    temp_s5 = var_s5 + 4;
-    __extendsfdf2(sp2C);
-    temp_f23 = *((f32 *) (((s8 *) var_s5) + 4));
-    temp_f26 = *((f32 *) (((s8 *) temp_s5) + 4));
-    var_s5 = (temp_s5 + 4) + 4;
-    var_f20 = dptofp(dpdiv(0xFFC0 << 0x2E, sqrt(__extendsfdf2(sp2C))));
-    sp3C = 0.0f;
-    var_f24 = (temp_f24 * temp_f21) + (2.0f * var_f29);
-    var_f23 = (temp_f23 * temp_f21) + (2.0f * var_f28);
-    var_f26 = (temp_f26 * temp_f21) + (2.0f * var_f27);
-    sp30 = var_f24;
-    sp34 = var_f23;
-    sp38 = var_f26;
-    thVec4LengthSqToW(&sp30);
-    var_f21_2 = sp3C;
-    goto block_40;
-    block_14:
-    var_fp += 8;
-    block_15:
-    if (!(var_s3 & 1)) {
-        goto block_18;
+    fr4 = F(r1 + 0x180);
+    r4 >>= 1;
+    fr5 = F(r1 + 0x184);
+    fr0 = fr11;
+    fr6 = F(r1 + 0x188);
+    fr1 += fr0 * fr4;
+    fr2 += fr0 * fr5;
+    fr3 += fr0 * fr6;
+    goto next;
+noSun:
+    r2 >>= 1;
+    ROTATE(r4);
+    r1 += 0x1C;
+    goto next;
+dark:
+    r4 >>= 1;
+    goto next;
+sun:
+    t = r4 & 1;
+    if (t) {
+        r4 = (r4 >> 1) | 0x80000000;
+    } else {
+        r4 >>= 1;
     }
-    temp_fp = var_s4 + 0xC;
-    var_s0_2 = var_s6;
-    temp_f1 = (s32) D_002E82A0;
-    temp_a0_2 = (temp_f1 >> 0x1E) & 1;
-    var_s3_2 = (temp_f1 * 4) | temp_a0_2;
-    if (temp_a0_2 == 0) {
-        goto block_67;
+    fr0 = -fr11;
+    fr4 = F(dir);
+    fr5 = F(dir + 4);
+    fr6 = F(dir + 8);
+    r1 = dir + 12;
+    fr1 += fr0 * fr4;
+    fr2 += fr0 * fr5;
+    fr3 += fr0 * fr6;
+    if (t == 0) {
+        goto light;
     }
-    goto loop_49;
-    block_18:
-    temp_s3 = var_s3 >> 1;
-    if (!(temp_s3 & 1)) {
-        goto block_20;
+    fr7 = 1.0f / fr0;
+    LENGTH(thVec4LengthSqToWCopy, fr12, fr13, fr14, 0.0f, fr15);
+    LOAD(fr4, r0);
+    LOAD(fr5, r0);
+    LOAD(fr6, r0);
+    INVERSE_ROOT(fr15);
+    fr4 *= fr7;
+    fr5 *= fr7;
+    fr6 *= fr7;
+    fr4 += fr8 + fr8;
+    fr5 += fr9 + fr9;
+    fr6 += fr10 + fr10;
+    LENGTH(thVec4LengthSqToW, fr4, fr5, fr6, 0.0f, fr7);
+    goto shine;
+next:
+    r3 += 8;
+light:
+    t = r2 & 1;
+    if (t) {
+        r3 = r5 + 0xC;
+        r4 = r6;
+        r2 = (s32)D_002E82A0;
+        t = r2 >> 30;
+        t &= 1;
+        r2 = (r2 << 2) | t;
+        if (t == 0) {
+            goto done;
+        }
+        goto spots;
     }
-    goto block_25;
-    block_20:
-    var_s3 = temp_s3 >> 1;
-    if (!(var_s0 & 1)) {
-        goto block_23;
+    r2 >>= 1;
+    t = r2 & 1;
+    if (t == 0) {
+        r2 >>= 1;
+        ROTATE(r4);
+        r1 += 0x20;
+        goto next;
     }
-    var_s0 = (var_s0 >> 1) | 0x80000000;
-    goto block_24;
-    block_23:
-    var_s0 = var_s0 >> 1;
-    block_24:
-    var_s2 += 0x8;
-    goto block_14;
-    block_25:
-    temp_s2_2 = var_s2 + 4;
-    temp_s2_3 = temp_s2_2 + 4;
-    temp_f24_2 = (*((f32 *) (((s8 *) var_s2) + 0))) - sp108;
-    temp_f23_2 = (*((f32 *) (((s8 *) var_s2) + 4))) - sp10C;
-    var_s3 = (temp_s3 >> 1) | 0x80000000;
-    temp_f26_2 = (*((f32 *) (((s8 *) temp_s2_2) + 4))) - sp110;
-    sp40 = temp_f24_2;
-    sp44 = temp_f23_2;
-    var_f22 = 0.0f;
-    sp48 = temp_f26_2;
-    sp4C = 0;
-    temp_s2_4 = temp_s2_3 + 4;
-    sp50 = var_f29;
-    sp54 = var_f28;
-    sp58 = var_f27;
-    sp5C = 0.0f;
-    thVec4DotToW(&sp40, &sp50);
-    temp_f20 = *((f32 *) (((s8 *) temp_s2_3) + 4));
-    sp60 = temp_f24_2;
-    temp_s2_5 = temp_s2_4 + 4;
-    sp64 = temp_f23_2;
-    sp68 = temp_f26_2;
-    var_f25 = sp5C;
-    sp6C = 0.0f;
-    thVec4LengthSqToW(&sp60);
-    var_f21 = (s32) sp6C;
-    var_f26 = *((f32 *) (((s8 *) var_s6) + (-4)));
-    var_v0 = 0;
-    var_f23 = *((f32 *) (((s8 *) var_s6) + (-8)));
-    var_f24 = *((f32 *) (((s8 *) var_s6) + (-0xC)));
-    if (!(var_f25 > 0.0f)) {
-        goto block_27;
+    r2 = (r2 >> 1) | 0x80000000;
+    LOAD(fr4, r1);
+    LOAD(fr5, r1);
+    LOAD(fr6, r1);
+    fr4 -= fr12;
+    fr5 -= fr13;
+    fr6 -= fr14;
+    fr11 = 0.0f;
+    fr7 = fr11;
+    fr0 = fr7;
+    DOT(thVec4DotToW, fr4, fr5, fr6, fr7, fr8, fr9, fr10, fr11, fr11);
+    LOAD(fr15, r1);
+    LENGTH(thVec4LengthSqToW, fr4, fr5, fr6, fr7, fr7);
+    fr6 = F(r6 - 4);
+    fr5 = F(r6 - 8);
+    fr4 = F(r6 - 12);
+    {
+        s32 lit = 0;
+
+        if (fr0 < fr11) {
+            lit = 2;
+        }
+        if (fr7 < fr15) {
+            lit |= 1;
+        }
+        r0 = lit;
     }
-    var_v0 = 2;
-    block_27:
-    if (!(((f32) var_f21) < temp_f20)) {
-        goto block_29;
+    if (r0 != 3) {
+        r4 >>= 1;
+        r1 += 0x10;
+        goto next;
     }
-    var_v0 |= 1;
-    block_29:
-    var_s5 = (f32 *) var_v0;
-    if (var_s5 == ((f32 *) 3)) {
-        goto block_31;
+    LOAD(fr15, r1);
+    fr4 = fr7;
+    INVERSE_ROOT(fr4);
+    fr11 *= fr4;
+    t = fr15 < fr7;
+    fr7 = fr4;
+    fr0 = fr11;
+    if (t) {
+        fr4 = fr7 * fr7;
+        fr11 *= fr15 * fr4;
     }
-    var_s0 = var_s0 >> 1;
-    var_s2 = temp_s2_5 + 0x10;
-    goto block_14;
-    block_31:
-    temp_f20_2 = *((f32 *) (((s8 *) temp_s2_4) + 4));
-    __extendsfdf2((f32) var_f21);
-    temp_s2_6 = temp_s2_5 + 4;
-    temp_f0 = dptofp(dpdiv(0xFFC0 << 0x2E, sqrt(__extendsfdf2((f32) var_f21))));
-    var_f25 *= temp_f0;
-    var_a0 = 1;
-    if (temp_f20_2 < ((f32) var_f21)) {
-        goto block_33;
+    LOAD(fr4, r1);
+    fr15 = fr0;
+    t = r4 & 1;
+    LOAD(fr5, r1);
+    fr0 = fr11;
+    LOAD(fr6, r1);
+    if (t) {
+        r4 = (r4 >> 1) | 0x80000000;
+    } else {
+        r4 >>= 1;
     }
-    var_a0 = 0;
-    block_33:
-    var_f21 = (s32) temp_f0;
-    temp_f22 = var_f25;
-    if (var_a0 == 0) {
-        goto block_35;
+    fr1 += fr11 * fr4;
+    fr2 += fr11 * fr5;
+    fr3 += fr11 * fr6;
+    if (t == 0) {
+        goto next;
     }
-    var_f25 *= temp_f20_2 * (((f32) var_f21) * ((f32) var_f21));
-    block_35:
-    var_f24 = *((f32 *) (((s8 *) temp_s2_5) + 4));
-    temp_s2_7 = temp_s2_6 + 4;
-    temp_a0_3 = var_s0 & 1;
-    var_f23 = *((f32 *) (((s8 *) temp_s2_6) + 4));
-    var_f22 = var_f25;
-    var_f26 = *((f32 *) (((s8 *) temp_s2_7) + 4));
-    var_s2 = (temp_s2_7 + 4) + 4;
-    if (temp_a0_3 == 0) {
-        goto block_37;
+    r6 -= 0xC;
+    fr7 /= fr15;
+    LENGTH(thVec4LengthSqToWCopy, fr12, fr13, fr14, 0.0f, fr15);
+    fr7 = -fr7;
+    LOAD(fr4, r6);
+    LOAD(fr5, r6);
+    LOAD(fr6, r6);
+    INVERSE_ROOT(fr15);
+    fr4 *= fr7;
+    fr5 *= fr7;
+    fr6 *= fr7;
+    fr4 += fr8 + fr8;
+    fr5 += fr9 + fr9;
+    fr6 += fr10 + fr10;
+    LENGTH(thVec4LengthSqToW, fr4, fr5, fr6, 0.0f, fr7);
+shine:
+    INVERSE_ROOT(fr7);
+    fr0 = fr15 * fr7;
+    fr15 = 0.0f;
+    fr7 = fr15;
+    DOT(thVec4DotToWCopy, fr4, fr5, fr6, fr7, fr12, fr13, fr14, fr15, fr15);
+    fr15 = -fr15;
+    if (fr15 <= fr7) {
+        goto next;
     }
-    var_s0 = (var_s0 >> 1) | 0x80000000;
-    goto block_38;
-    block_37:
-    var_s0 = var_s0 >> 1;
-    block_38:
-    var_f30 += var_f25 * var_f23;
-    var_f31 += var_f25 * var_f26;
-    sp100 += var_f25 * var_f24;
-    if (temp_a0_3 == 0) {
-        goto block_14;
+    fr0 *= fr15;
+    r7 <<= 1;
+    LOAD(fr7, r3);
+    switch (r7) {
+    case 0:
+        fr0 *= fr0;
+    case 2:
+        fr0 *= fr0;
+    case 4:
+        fr0 *= fr0;
+    case 6:
+        r7 >>= 1;
+    case 8:
+        fr0 *= fr0;
+    default:
+        fr0 *= fr0;
     }
-    temp_s6 = var_s6 - 0xC;
-    sp70 = sp108;
-    sp74 = sp10C;
-    sp78 = sp110;
-    sp7C = 0.0f;
-    thVec4LengthSqToWCopy(&sp70);
-    temp_f21_2 = -(((f32) var_f21) / temp_f22);
-    temp_f24_3 = *((f32 *) (((s8 *) temp_s6) + 0));
-    temp_s6_2 = temp_s6 + 4;
-    __extendsfdf2(sp7C);
-    temp_f23_3 = *((f32 *) (((s8 *) temp_s6) + 4));
-    temp_f26_3 = *((f32 *) (((s8 *) temp_s6_2) + 4));
-    var_s6 = (temp_s6_2 + 4) + 4;
-    var_f20 = dptofp(dpdiv(0xFFC0 << 0x2E, sqrt(__extendsfdf2(sp7C))));
-    sp8C = 0.0f;
-    var_f24 = (temp_f24_3 * temp_f21_2) + (2.0f * var_f29);
-    var_f23 = (temp_f23_3 * temp_f21_2) + (2.0f * var_f28);
-    var_f26 = (temp_f26_3 * temp_f21_2) + (2.0f * var_f27);
-    sp80 = var_f24;
-    sp84 = var_f23;
-    sp88 = var_f26;
-    thVec4LengthSqToW(&sp80);
-    var_f21_2 = sp8C;
-    block_40:
-    __extendsfdf2(var_f21_2);
-    var_f22 = var_f20 * dptofp(dpdiv(0xFFC0 << 0x2E, sqrt(__extendsfdf2(var_f21_2))));
-    var_f21 = 0;
-    sp90 = var_f24;
-    sp94 = var_f23;
-    sp98 = var_f26;
-    sp9C = 0;
-    spA0 = sp108;
-    spA4 = sp10C;
-    spA8 = sp110;
-    spAC = 0.0f;
-    thVec4DotToWCopy(&sp90, &spA0);
-    temp_f20_3 = -spAC;
-    if (temp_f20_3 <= 0.0f) {
-        goto block_14;
+    fr4 = F(r1 - 0x30);
+    fr5 = F(r1 - 0x20);
+    fr6 = F(r1 - 0x10);
+    fr0 *= fr7;
+    LOAD(fr7, r5);
+    LOAD(fr15, r5);
+    LOAD(fr11, r5);
+    fr7 += fr0 * fr4;
+    LOAD(fr4, r5);
+    fr15 += fr0 * fr5;
+    fr11 += fr0 * fr6;
+    fr5 = F(r5);
+    fr5 += fr0 * fr4;
+    F(r5) = fr5;
+    r5 -= 4;
+    F(r5) = fr11;
+    r5 -= 4;
+    F(r5) = fr15;
+    r5 -= 4;
+    F(r5) = fr7;
+    goto light;
+spots:
+    t = (u32)r2 >> 31;
+    r2 = (r2 << 1) | t;
+    r1 = r4;
+    if (t) {
+        fr4 = F(r4 + 0x20) - fr12;
+        fr5 = F(r4 + 0x24) - fr13;
+        fr6 = F(r4 + 0x28) - fr14;
+        r6 -= 4;
+        F(r6) = fr10;
+        r6 -= 4;
+        F(r6) = fr9;
+        r6 -= 4;
+        F(r6) = fr8;
+        fr11 = 0.0f;
+        fr8 = F(r4 + 0x2C);
+        fr9 = F(r4 + 0x30);
+        fr10 = F(r4 + 0x34);
+        fr7 = fr11;
+        fr0 = fr7;
+        r1 = 0;
+        DOT(thVec4DotToW, fr4, fr5, fr6, fr7, fr8, fr9, fr10, fr0, fr15);
+        LOAD(fr8, r6);
+        LOAD(fr9, r6);
+        LOAD(fr10, r6);
+        DOT(thVec4DotToW, fr4, fr5, fr6, fr7, fr8, fr9, fr10, fr15, fr11);
+        fr15 = -fr15;
+        LENGTH(thVec4LengthSqToW, fr4, fr5, fr6, fr7, fr7);
+        fr6 = fr0;
+        fr0 = fr7;
+        fr4 = F(r4 + 0x38);
+        fr5 = F(r4 + 0x3C);
+        INVERSE_ROOT(fr7);
+        if (fr6 < fr11) {
+            r1 = 2;
+        }
+        r1 |= fr0 < fr5;
+        fr15 *= fr7;
+        fr11 *= fr7;
+        t = fr4 < fr15;
+        r0 = (r1 << 1) | t;
+        if (r0 != 7) {
+            r1 = r4 + 0x60;
+            spot = r1;
+        } else {
+            fr7 = F(r4 + 0x40);
+            r1 = r4 + 0x44;
+            if (!(fr0 < fr7)) {
+                fr0 -= fr5;
+                fr7 = F(r1 - 0x2C);
+                fr11 *= fr0 * fr7;
+            }
+            fr7 = F(r4 + 0x44);
+            r1 = r4 + 0x48;
+            if (!(fr7 < fr15)) {
+                fr15 -= fr4;
+                fr7 = F(r1 - 0x2C);
+                fr11 *= fr15 * fr7;
+            }
+            fr4 = F(r4 + 0x48);
+            fr1 += fr11 * fr4;
+            r1 = r4 + 0x5C;
+            FR7
+            fr5 = F(r4 + 0x4C);
+            GO
+            fr2 += fr11 * fr5;
+            fr4 = F(r5);
+            fr6 = F(r4 + 0x50);
+            fr0 = fr11 * fr7;
+            fr3 += fr11 * fr6;
+            TAIL
+            spot = r4 + 0x60;
+        }
+    } else {
+        spot = r4 + 0x60;
     }
-    var_f22_2 = var_f22 * temp_f20_3;
-    temp_v0 = sp104 * 2;
-    sp104 = temp_v0;
-    temp_f21_3 = *var_fp;
-    var_fp += 4;
-    if (temp_v0 >= 9U) {
-        goto block_48;
+    t = (u32)r2 >> 31;
+    r2 = (r2 << 1) | t;
+    r4 = spot;
+    if (t == 0) {
+        goto spots;
     }
-    switch (sp104)
-        ;
-    return 0;
-    var_f22_2 *= var_f22_2;
-    return 0;
-    var_f22_2 *= var_f22_2;
-    return 0;
-    var_f22_2 *= var_f22_2;
-    return 0;
-    sp104 = sp104 >> 1;
-    return 0;
-    var_f22_2 *= var_f22_2;
-    block_48:
-    var_f26 = *((f32 *) (((s8 *) var_s2) + (-0x10)));
-    var_f22 = (var_f22_2 * var_f22_2) * temp_f21_3;
-    temp_s4 = var_s4 + 4;
-    temp_s4_2 = temp_s4 + 4;
-    temp_s4_3 = temp_s4_2 + 4;
-    var_f21 = (s32) ((*((f32 *) (((s8 *) var_s4) + 0))) + (var_f22 * (*((f32 *) (((s8 *) var_s2) + (-0x30))))));
-    var_f24 = *((f32 *) (((s8 *) temp_s4_2) + 4));
-    var_f25 = (*((f32 *) (((s8 *) temp_s4) + 4))) + (var_f22 * var_f26);
-    var_f23 = (*((f32 *) (((s8 *) temp_s4_3) + 4))) + (var_f22 * var_f24);
-    *((f32 *) (((s8 *) temp_s4_3) + 4)) = var_f23;
-    temp_s4_4 = (temp_s4_3 + 4) - 4;
-    *temp_s4_4 = var_f25;
-    temp_s4_5 = temp_s4_4 - 4;
-    *temp_s4_5 = (*((f32 *) (((s8 *) var_s4) + 4))) + (var_f22 * (*((f32 *) (((s8 *) var_s2) + (-0x20)))));
-    var_s4 = temp_s4_5 - 4;
-    *var_s4 = (f32) var_f21;
-    goto block_15;
-    loop_49:
-    temp_a0_4 = var_s3_2 >> 0x1F;
-    temp_s3_2 = (var_s3_2 * 2) | temp_a0_4;
-    var_s2 = var_s0_2;
-    if (temp_a0_4 == 0) {
-        goto block_65;
-    }
-    temp_s6_3 = var_s6 - 4;
-    var_s2_2 = 0;
-    *temp_s6_3 = var_f27;
-    temp_f24_4 = (*((f32 *) (((s8 *) var_s0_2) + 0x20))) - sp108;
-    temp_s6_4 = temp_s6_3 - 4;
-    *temp_s6_4 = var_f28;
-    temp_f23_4 = (*((f32 *) (((s8 *) var_s0_2) + 0x24))) - sp10C;
-    temp_s6_5 = temp_s6_4 - 4;
-    *((f32 *) (((s8 *) temp_s6_5) + 0)) = var_f29;
-    temp_f26_4 = (*((f32 *) (((s8 *) var_s0_2) + 0x28))) - sp110;
-    spC0 = *((f32 *) (((s8 *) var_s0_2) + 0x2C));
-    spC4 = *((f32 *) (((s8 *) var_s0_2) + 0x30));
-    spC8 = *((f32 *) (((s8 *) var_s0_2) + 0x34));
-    spB0 = temp_f24_4;
-    spB4 = temp_f23_4;
-    spB8 = temp_f26_4;
-    spBC = 0.0f;
-    spCC = 0.0f;
-    thVec4DotToW(&spB0, &spC0);
-    var_f29 = *((f32 *) (((s8 *) temp_s6_5) + 0));
-    temp_s6_6 = temp_s6_5 + 4;
-    var_f28 = *((f32 *) (((s8 *) temp_s6_5) + 4));
-    var_f27 = *((f32 *) (((s8 *) temp_s6_6) + 4));
-    spD0 = temp_f24_4;
-    var_s6 = (temp_s6_6 + 4) + 4;
-    spD4 = temp_f23_4;
-    spD8 = temp_f26_4;
-    spDC = 0.0f;
-    spEC = spCC;
-    spE0 = var_f29;
-    spE4 = var_f28;
-    spE8 = var_f27;
-    thVec4DotToW(&spD0, &spE0);
-    spF0 = temp_f24_4;
-    spF4 = temp_f23_4;
-    spF8 = temp_f26_4;
-    var_f26 = 0.0f;
-    spFC = 0.0f;
-    thVec4LengthSqToW(&spF0);
-    var_f24 = *((f32 *) (((s8 *) var_s0_2) + 0x38));
-    var_f22 = spFC;
-    var_f23 = *((f32 *) (((s8 *) var_s0_2) + 0x3C));
-    __extendsfdf2(var_f22);
-    var_f21 = (s32) dptofp(dpdiv(0xFFC0 << 0x2E, sqrt(__extendsfdf2(var_f22))));
-    if (!(spEC > 0.0f)) {
-        goto block_52;
-    }
-    var_s2_2 = 2;
-    block_52:
-    var_v0_2 = 1;
-    if (var_f22 < var_f23) {
-        goto block_54;
-    }
-    var_v0_2 = 0;
-    block_54:
-    temp_f20_4 = (-spCC) * ((f32) var_f21);
-    var_f25 = spEC * ((f32) var_f21);
-    var_a0_2 = 1;
-    if (var_f24 < temp_f20_4) {
-        goto block_56;
-    }
-    var_a0_2 = 0;
-    block_56:
-    var_s5 = (f32 *) (((var_s2_2 | var_v0_2) * 2) | var_a0_2);
-    if (var_s5 != ((f32 *) 7)) {
-        goto block_58;
-    }
-    goto block_60;
-    block_58:
-    var_s2 = var_s0_2 + 0x60;
-    var_v1 = var_s2;
-    goto block_66;
-    block_60:
-    if (var_f22 < (*((f32 *) (((s8 *) var_s0_2) + 0x40)))) {
-        goto block_62;
-    }
-    var_f25 *= (var_f22 - var_f23) * (*((f32 *) (((s8 *) (var_s0_2 + 0x44)) + (-0x2C))));
-    block_62:
-    if ((*((f32 *) (((s8 *) var_s0_2) + 0x44))) < temp_f20_4) {
-        goto block_64;
-    }
-    var_f25 *= (temp_f20_4 - var_f24) * (*((f32 *) (((s8 *) (var_s0_2 + 0x48)) + (-0x2C))));
-    block_64:
-    var_v1 = var_s0_2 + 0x60;
-    var_s2 = var_s0_2 + 0x5C;
-    var_f24 = *((f32 *) (((s8 *) var_s4) + 0xC));
-    var_f22 = var_f25 * (*((f32 *) (((s8 *) var_s4) + 0)));
-    var_f26 = *((f32 *) (((s8 *) var_s0_2) + 0x50));
-    var_f23 = var_f24;
-    temp_f0_2 = var_f25 * var_f26;
-    sp100 += var_f25 * (*((f32 *) (((s8 *) var_s0_2) + 0x48)));
-    temp_s4_6 = (var_s4 + 0xC) - 4;
-    var_f30 += var_f25 * (*((f32 *) (((s8 *) var_s0_2) + 0x4C)));
-    var_f25 = *temp_s4_6;
-    var_f31 += temp_f0_2;
-    var_s4 = temp_s4_6 - 8;
-    var_f21 = (s32) (*var_s4);
-    goto block_66;
-    block_65:
-    var_v1 = var_s0_2 + 0x60;
-    block_66:
-    temp_a0_5 = temp_s3_2 >> 0x1F;
-    var_s3_2 = (temp_s3_2 * 2) | temp_a0_5;
-    var_s0_2 = var_v1;
-    if (temp_a0_5 == 0) {
-        goto loop_49;
-    }
-    block_67:
-    *((f32 **) (((s8 *) arg0) + 0)) = var_s5;
-    *((f32 *) (((s8 *) arg0) + 0x5C)) = (f32) (*temp_fp);
-    *((f32 **) (((s8 *) arg0) + 4)) = var_s2;
-    *((u32 *) (((s8 *) arg0) + 8)) = var_s3_2;
-    *((f32 **) (((s8 *) arg0) + 0xC)) = temp_fp;
-    *((f32 **) (((s8 *) arg0) + 0x10)) = var_s0_2;
-    *((f32 **) (((s8 *) arg0) + 0x14)) = var_s4;
-    *((f32 **) (((s8 *) arg0) + 0x18)) = var_s6;
-    *((f32 *) (((s8 *) arg0) + 0x20)) = var_f22;
-    *((u32 *) (((s8 *) arg0) + 0x1C)) = sp104;
-    *((f32 *) (((s8 *) arg0) + 0x28)) = var_f30;
-    *((f32 *) (((s8 *) arg0) + 0x2C)) = var_f31;
-    *((f32 *) (((s8 *) arg0) + 0x30)) = var_f24;
-    *((f32 *) (((s8 *) arg0) + 0x34)) = var_f23;
-    *((f32 *) (((s8 *) arg0) + 0x38)) = var_f26;
-    *((s32 *) (((s8 *) arg0) + 0x3C)) = var_f21;
-    *((f32 *) (((s8 *) arg0) + 0x40)) = var_f29;
-    *((f32 *) (((s8 *) arg0) + 0x44)) = var_f28;
-    *((f32 *) (((s8 *) arg0) + 0x48)) = var_f27;
-    *((f32 *) (((s8 *) arg0) + 0x4C)) = var_f25;
-    *((f32 *) (((s8 *) arg0) + 0x24)) = sp100;
-    *((f32 *) (((s8 *) arg0) + 0x50)) = sp108;
-    *((f32 *) (((s8 *) arg0) + 0x54)) = sp10C;
-    *((f32 *) (((s8 *) arg0) + 0x58)) = sp110;
-    return;
+done:
+    fr15 = F(r3);
+    regs->fr[15] = fr15;
+    regs->r[0] = r0;
+    regs->r[1] = r1;
+    regs->r[2] = r2;
+    regs->r[3] = r3;
+    regs->r[4] = r4;
+    regs->r[5] = r5;
+    regs->r[6] = r6;
+    regs->r7 = r7;
+    regs->fr[0] = fr0;
+    regs->fr[1] = fr1;
+    regs->fr[2] = fr2;
+    regs->fr[3] = fr3;
+    regs->fr[4] = fr4;
+    regs->fr[5] = fr5;
+    regs->fr[6] = fr6;
+    regs->fr[7] = fr7;
+    regs->fr[8] = fr8;
+    regs->fr[9] = fr9;
+    regs->fr[10] = fr10;
+    regs->fr[11] = fr11;
+    regs->fr[12] = fr12;
+    regs->fr[13] = fr13;
+    regs->fr[14] = fr14;
+    regs->fr[15] = fr15;
 }

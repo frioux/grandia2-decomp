@@ -6,7 +6,6 @@ void njSetBorderColor(u32 color) {
     gsSetClearColor((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, color >> 24);
 }
 
-#pragma cc 991111-01
 #include "ninja.h"
 
 typedef struct {

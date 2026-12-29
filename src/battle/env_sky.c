@@ -1,5 +1,4 @@
 /* The sky. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 #include "btl_draw.h"

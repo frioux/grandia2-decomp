@@ -11,7 +11,6 @@
 #define DrawLines(lines, count, mode)                                                                        \
     (*(void (**)(RainLines *, s32, s32)) njDrawLine3DSlot)(lines, count, mode)
 #define DrawSplash(vertices) (*(void (**)(SplashVertex *, s32)) njDrawTexture3DExSetDataSlot)(vertices, 4)
-#pragma cc 991111-01
 
 typedef struct {
     u8 pad0[4];
@@ -250,8 +249,6 @@ typedef struct  {
     f32 y;
     f32 z;
 } S224838Vec;
-
-
 
 typedef struct {
     u8 pad0[0x54];

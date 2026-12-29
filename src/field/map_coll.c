@@ -3,10 +3,13 @@
 #include "field_vec.h"
 #include "slots.h"
 #include "field_mapwall.h"
+#include "field_node.h"
 #include "field_mappoly.h"
 #include "field_evtarea.h"
 
 #define ABS(x) __builtin_fabsf(x)
+/* the lists of a move in the field's work memory */
+#define MAP_WORK(type, offset) ((type *)(gFieldWorkBuffer + (offset)))
 
 typedef struct {
     f32 x;
@@ -15,148 +18,21 @@ typedef struct {
     f32 w;
 } __attribute__((aligned(16))) Vec4;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
-
-typedef struct {
-    u8 *verts;
-    s16 *cmds;
-} Geo;
-
-typedef struct {
-    u8 unk0[0x8];
-    Geo *geo;
-} Obj;
-
-/* the bounding sphere of a model */
-typedef struct {
-    s32 active;
-    u8 unk4[0x4];
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 radius;
-} Body;
-
-/* a node of a model's tree, as the collision sees it */
-typedef struct Figure {
-    u8 unk0[0x8];
-    Body *body;
-    u8 unkC[0x24];
-    struct Figure *child;
-    struct Figure *next;
-    u8 unk38[0x2];
-    u16 flags;
-} Figure;
-
 /* the nodes that reach one cell of the grid */
 typedef struct Cell {
     s32 count;
     struct Cell *next;
-    Figure *items[22];
+    FieldNode *items[22];
 } Cell;
-
-typedef struct {
-    s32 count;
-    f32 x;
-    f32 z;
-    f32 reach;
-    Vec3 points[1];
-} Border;
-
-typedef struct {
-    Vec3 *p0;
-    Vec3 *p1;
-    f32 dx;
-    f32 dz;
-    f32 len;
-} Wall;
-
-typedef struct {
-    s32 kind;
-    f32 dist;
-    Wall wall;
-} Near;
-
-typedef struct {
-    s32 count;
-    Near items[1];
-} NearList;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 r;
-} Circle;
-
-typedef struct {
-    s32 type;
-    s32 pad4;
-    Circle c;
-    s32 pad18;
-} HitShape;
-
-typedef struct {
-    s32 count;
-    HitShape shapes[1];
-} HitList;
-
-typedef struct {
-    u8 unk0[0x8];
-    f32 pos[3];
-} Model;
-
-typedef struct {
-    u8 unk0[0x7];
-    u8 flags;
-    u8 unk8[0x4];
-    Model *parent;
-    u8 unk10[0x4];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 unk20[0xC];
-    f32 offset[3];
-    s32 rx;
-    s32 ry;
-    s32 rz;
-    f32 size[3];
-    u8 unk50[0x4];
-    f32 scale[3];
-} Box;
-
-typedef struct {
-    s32 count;
-    EvtArea *items[1];
-} EvtAreaList;
-
-/* the polygons of the last search */
-typedef struct {
-    s32 count;
-    MapPoly items[1];
-} TriList;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} __attribute__((aligned(16))) VuVec4;
 
 extern s32 gMapCollFlags;
 extern Cell *(*gMapPolyGrid)[18][18];
 extern s32 gMapPolyGridPoolBase;
 extern u32 gMapPolyGridPoolTop;
 extern u32 gMapPolyGridPoolEnd;
-extern TriList *gMapPolyList;
 extern MapPoly *gMapPolyBoxTriangle;
 s32 MapPolyBoundsTouchSphere(Vec4 *, MapPoly *, f32);
 s32 MapPolyPlaneTouchSphere(Vec4 *, MapPoly *, f32);
-extern NearList *mapBorderHitList;
 s32 MapWallGetCount(void);
 MapWall *MapWallGet(s32 index);
 extern Vec4 gMapPolyBoxPoints[];
@@ -165,12 +41,11 @@ void MtxSetTranslationVec(f32 *);
 void MtxRotateXYZ(s32, s32, s32);
 void MtxTransScale(f32, f32, f32);
 void MtxTransformFull(Vec4 *, Vec4 *);
-extern EvtAreaList *gEvtAreaNearList;
 void DbgDrawSphere(void *, s32, f32);
-void DbgDrawTriangle(Vec3 *, Vec4 *, Vec4 *, u32);
+void DbgDrawTriangle(MapPolyVec *, Vec4 *, Vec4 *, u32);
 extern u8 *gFieldWorkBuffer;
-s32 MapPolyHitTest(VuVec4 *, VuVec4 *, f32, MapPoly *);
-f32 MapPolyHeightAt(VuVec4 *, MapPoly *);
+s32 MapPolyHitTest(Vec4 *, Vec4 *, f32, MapPoly *);
+f32 MapPolyHeightAt(Vec4 *, MapPoly *);
 extern s32 gMapSphereHitMask;
 extern s32 mapPolyHitFlags;
 void *MapCollSlideChrs(Vec4 *, Vec4 *, f32);
@@ -379,6 +254,7 @@ s32 MapPolyGridMemInit(s32 work) {
     return work;
 }
 
+/* empties the grid's cells and their pool */
 void MapPolyGridClear(void) {
     s32 i;
     s32 *p = gMapPolyGrid;
@@ -389,6 +265,7 @@ void MapPolyGridClear(void) {
     gMapPolyGridPoolTop = gMapPolyGridPoolBase;
 }
 
+/* a cell from the pool, or 0 when it is full */
 s32 MapPolyGridAlloc(void) {
     u32 p = gMapPolyGridPoolTop;
     u32 n = p + 0x60;
@@ -401,7 +278,7 @@ s32 MapPolyGridAlloc(void) {
 
 /* Files the nodes of a tree under the cells of the map's grid that their
  * spheres reach. */
-void MapPolyGridAddModel(Figure *n) {
+void MapPolyGridAddModel(FieldNode *n) {
     Vec4 at, d;
     f32 x, y, z, r, reach;
     s32 x0, x1, y0, y1, z0, z1, cr, cx, cy, cz;
@@ -410,13 +287,13 @@ void MapPolyGridAddModel(Figure *n) {
     Cell *c, *next;
 
     do {
-        if (n->body != 0) {
-            x = n->body->x;
-            y = n->body->y;
-            z = n->body->z;
-            r = n->body->radius;
+        if (n->model != 0) {
+            x = n->model->centre[0];
+            y = n->model->centre[1];
+            z = n->model->centre[2];
+            r = n->model->radius;
             reach = r + 866.03f;
-            n->flags |= 1;
+            n->hidden |= 1;
             cx = (s32)((x + 9000.0f) * 0.001f);
             cy = (s32)((y + 9000.0f) * 0.001f);
             cz = (s32)((z + 9000.0f) * 0.001f);
@@ -501,6 +378,7 @@ void MapPolyGridAddModel(Figure *n) {
     } while (n != 0);
 }
 
+/* appends a polygon to the list of the move */
 void MapPolyAdd(MapPoly *e) {
     MapPoly *d = &gMapPolyList->items[gMapPolyList->count];
 
@@ -509,7 +387,7 @@ void MapPolyAdd(MapPoly *e) {
 }
 
 /* Adds the triangles of a model's strips that a sphere above pos reaches. */
-void MapCollFigureGather(Obj *o, f32 *pos, f32 r) {
+void MapCollFigureGather(FieldNode *o, f32 *pos, f32 r) {
     Vec4 at;
     s32 skip;
     s16 *end;
@@ -525,9 +403,9 @@ void MapCollFigureGather(Obj *o, f32 *pos, f32 r) {
     f32 x, y, z;
     f32 *d;
 
-    verts = (f32 *)o->geo->verts;
-    cmd = o->geo->cmds;
-    stride = CollTypeSize((u8 *)verts) >> 2;
+    verts = (f32 *)o->model->vlist;
+    cmd = o->model->plist;
+    stride = CollTypeSize((s16 *)verts) >> 2;
     verts += 2;
     p2 = pos; /* matching quirk: p2 stands in for pos */
     {
@@ -602,7 +480,7 @@ void MapCollFigureGather(Obj *o, f32 *pos, f32 r) {
                 /* matching quirk: do ... while (0) */
                 do {
                     if (MapPolyBoundsTouchSphere(&at, gMapPolyBoxTriangle, r) && MapPolyPlaneTouchSphere(&at, gMapPolyBoxTriangle, r)) {
-                        gMapPolyBoxTriangle->attr = (s32)o;
+                        gMapPolyBoxTriangle->owner = (s32)o;
                         gMapPolyBoxTriangle->unk34 = 30.0f;
                         MapPolyAdd(gMapPolyBoxTriangle);
                     }
@@ -630,7 +508,7 @@ s32 MapCollCellAt(f32 *pos, f32 r) {
     f32 z = pos[2];
     Cell *cell;
     double a;
-    s32 unused[4]; /* the frame has room for it */
+    s32 unused[4]; /* matching quirk: the frame has room for it */
 
     a = x;
     if (a < 0.0) {
@@ -659,19 +537,19 @@ s32 MapCollCellAt(f32 *pos, f32 r) {
         return -1;
     }
     for (; cell != 0; cell = cell->next) {
-        Figure **p = cell->items;
-        Figure **end = p + cell->count;
+        FieldNode **p = cell->items;
+        FieldNode **end = p + cell->count;
 
         while (p < end) {
-            Figure *f = *p++;
+            FieldNode *f = *p++;
 
-            if (f->flags & 1) {
-                Body *b = f->body;
+            if (f->hidden & 1) {
+                FieldNodeModel *b = f->model;
 
-                if (b != 0 && b->active != 0) {
-                    f32 dx = b->x - x;
-                    f32 dy = b->y - y;
-                    f32 d = dx * dx + dy * dy + (b->z - z) * (b->z - z);
+                if (b != 0 && b->vlist != 0) {
+                    f32 dx = b->centre[0] - x;
+                    f32 dy = b->centre[1] - y;
+                    f32 d = dx * dx + dy * dy + (b->centre[2] - z) * (b->centre[2] - z);
                     f32 reach = b->radius + r;
 
                     if (!(reach * reach + r < d)) {
@@ -683,10 +561,10 @@ s32 MapCollCellAt(f32 *pos, f32 r) {
     }
 }
 
-/* Files the sides of a border that a circle reaches. */
-void MapWallGatherChain(Border *b, Vec3 *pos, f32 r) {
-    Vec3 *p1 = b->points;
-    Vec3 *p;
+/* files the sides of a chain that a circle reaches */
+void MapWallGatherChain(MapWallChain *b, MapWallPoint *pos, f32 r) {
+    MapWallPoint *p1 = b->points;
+    MapWallPoint *p;
     f32 t, z;
     s32 i;
     f32 dx, dz, away;
@@ -704,7 +582,7 @@ void MapWallGatherChain(Border *b, Vec3 *pos, f32 r) {
         return;
     }
     for (i = 1; i < b->count; i++) {
-        Vec3 *p0 = p1;
+        MapWallPoint *p0 = p1;
         f32 qx, qz, ex, ez, len, inv, d, along;
 
         p1 = &b->points[i];
@@ -750,10 +628,10 @@ void MapWallGatherChain(Border *b, Vec3 *pos, f32 r) {
             d = __builtin_fabsf(away);
         }
         {
-            Near *n = &mapBorderHitList->items[mapBorderHitList->count];
-            Wall *w = &n->wall;
+            MapBorderHit *n = &mapBorderHitList->items[mapBorderHitList->count];
+            MapBorderSide *w = &n->shape.side;
 
-            n->kind = 1;
+            n->kind = MAP_WALL_CHAIN;
             n->dist = d;
             w->p0 = p0;
             mapBorderHitList->count++;
@@ -765,45 +643,47 @@ void MapWallGatherChain(Border *b, Vec3 *pos, f32 r) {
     }
 }
 
-void MapWallGatherCircle(Circle *c, f32 *pos, f32 r) {
+/* files a round wall the circle reaches */
+void MapWallGatherCircle(MapWallCircle *c, f32 *pos, f32 r) {
     f32 y = c->y;
     f32 z = c->z;
     f32 x = c->x;
-    f32 cr = c->r;
+    f32 cr = c->radius;
     f32 dx = pos[0] - x;
     f32 dz = pos[2] - z;
     f32 sum = cr + r;
     if (dx * dx + dz * dz < sum * sum) {
-        HitList *list = (HitList *)mapBorderHitList;
+        MapBorderHitList *list = mapBorderHitList;
         s32 n = list->count;
-        HitShape *s = &list->shapes[n];
-        Circle *to = &s->c;
-        s->type = 2;
+        MapBorderHit *s = &list->items[n];
+        MapWallCircle *to = &s->shape.circle;
+        s->kind = MAP_WALL_CIRCLE;
         to->x = x;
         to->y = y;
         to->z = z;
-        to->r = cr;
+        to->radius = cr;
         list->count = n + 1;
     }
 }
 
-s32 MapWallSlide(s32 arg0, f32 r) {
+/* files the walls near a place */
+s32 MapWallSlide(MapWallPoint *pos, f32 r) {
     s32 count = MapWallGetCount();
     s32 i;
 
     for (i = 0; i < count; i++) {
         MapWall *wall = MapWallGet(i);
 
-        if (wall->count == 1) {
-            MapWallGatherChain(&wall->radius, arg0, r);
-        } else if (wall->count == 2) {
-            MapWallGatherCircle(&wall->radius, arg0, r);
+        if (wall->kind == MAP_WALL_CHAIN) {
+            MapWallGatherChain(&wall->shape.chain, pos, r);
+        } else if (wall->kind == MAP_WALL_CIRCLE) {
+            MapWallGatherCircle(&wall->shape.circle, (f32 *)pos, r);
         }
     }
 }
 
 /* Adds the triangle of three of the collected points to the list. */
-void MapPolyAddTriangle(s32 attr, s32 a, s32 b, s32 c) {
+void MapPolyAddTriangle(s32 owner, s32 a, s32 b, s32 c) {
     f32 *p;
     f32 *d;
     f32 x, y, z, ax, ay, az, bx, by, bz, nx, ny, nz, s;
@@ -835,7 +715,7 @@ void MapPolyAddTriangle(s32 attr, s32 a, s32 b, s32 c) {
     nx = ay * bz - az * by;
     ny = az * bx - ax * bz;
     nz = ax * by - ay * bx;
-    gMapPolyBoxTriangle->attr = attr;
+    gMapPolyBoxTriangle->owner = owner;
     s = InvSqrt(nx * nx + ny * ny + nz * nz);
     d = &gMapPolyBoxTriangle->n.x;
     nx *= s;
@@ -847,24 +727,20 @@ void MapPolyAddTriangle(s32 attr, s32 a, s32 b, s32 c) {
     MapPolyAdd(gMapPolyBoxTriangle);
 }
 
-static inline void Scale(f32 *size, f32 x, f32 y, f32 z) {
-    MtxTransScale(size[0] * x, size[1] * y, size[2] * z);
-}
-
 /* Adds the twelve triangles of a box's sides. */
-void MapPolyAddBox(Box *o) {
+void MapPolyAddBox(EvtArea *o) {
     Vec4 pos;
     s8 flags;
     f32 x, y, z;
-    Model *m;
+    EvtAreaLink *m;
     Vec4 *src, *dst;
 
     flags = o->flags;
     (*(void (**)(void))njPushMatrixExSlot)();
-    m = o->parent;
-    x = o->x;
-    y = o->y;
-    z = o->z;
+    m = o->link;
+    x = o->pos[0];
+    y = o->pos[1];
+    z = o->pos[2];
     if (m != 0) {
         x += m->pos[0];
         y += m->pos[1];
@@ -876,15 +752,15 @@ void MapPolyAddBox(Box *o) {
     njUnitMatrix(0);
     MtxSetTranslationVec(&pos.x);
     if (flags & 4) {
-        MtxRotateXYZ(o->rx, o->ry, o->rz);
-        MtxSetTranslationVec(o->offset);
+        MtxRotateXYZ(o->rot[0], o->rot[1], o->rot[2]);
+        MtxSetTranslationVec(o->ofs);
     }
     {
-        f32 sx = o->scale[0];
-        f32 sy = o->scale[1];
-        f32 sz = o->scale[2];
+        f32 sx = o->shapeData.box[0];
+        f32 sy = o->shapeData.box[1];
+        f32 sz = o->shapeData.box[2];
 
-        MtxTransScale(o->size[0] * sx, o->size[1] * sy, o->size[2] * sz);
+        MtxTransScale(o->scale[0] * sx, o->scale[1] * sy, o->scale[2] * sz);
     }
     src = gMapPolyBoxCorners;
     dst = gMapPolyBoxPoints;
@@ -1017,8 +893,8 @@ void MapPolyDebugDraw(void *a, f32 la, void *b, void *c, f32 lb) {
 }
 
 /* The height of the floor under a place. */
-f32 MapPolyGroundHeight(VuVec4 *pos) {
-    VuVec4 half, from, to, step, down;
+f32 MapPolyGroundHeight(Vec4 *pos) {
+    Vec4 half, from, to, step, down;
     f32 height = -32768.0f;
     f32 one = 1.0f;
     f32 r, zero;
@@ -1050,12 +926,12 @@ f32 MapPolyGroundHeight(VuVec4 *pos) {
     VecCopyColl(&step, &down);
     step.w = zero;
     r = sqrtf(down.x * down.x + down.y * down.y + down.z * down.z) * 0.5f + one;
-    gMapPolyList = (TriList *)(gFieldWorkBuffer + 0x4000);
-    mapBorderHitList = (NearList *)(gFieldWorkBuffer + 0x14000);
-    gEvtAreaNearList = (EvtAreaList *)(gFieldWorkBuffer + 0x24000);
-    *(s32 *)mapBorderHitList = 0;
+    gMapPolyList = MAP_WORK(MapPolyList, 0x4000);
+    mapBorderHitList = MAP_WORK(MapBorderHitList, 0x14000);
+    gEvtAreaNearList = MAP_WORK(EvtAreaList, 0x24000);
+    mapBorderHitList->count = 0;
     MapWallSlide(&half, r);
-    *(s32 *)gMapPolyList = 0;
+    gMapPolyList->count = 0;
     MapCollCellAt(&half, r);
     n = gMapPolyList->count;
     for (i = 0; i < n; i++) {
@@ -1072,6 +948,7 @@ f32 MapPolyGroundHeight(VuVec4 *pos) {
     return height;
 }
 
+/* changes a move of a sphere of radius r from pos so that it stays out of characters, walls, hit areas and polygons; returns what it stands on */
 void *MapCollMove(f32 *pos, f32 *move, f32 r) {
     Vec4 mid;
     Vec4 from;
@@ -1110,12 +987,12 @@ void *MapCollMove(f32 *pos, f32 *move, f32 r) {
     sy = *p++;
     sz = *p;
     reach = sqrtf(sx * sx + sy * sy + sz * sz) * 0.5f + r;
-    gMapPolyList = (TriList *)(gFieldWorkBuffer + 0x4000);
-    mapBorderHitList = (NearList *)(gFieldWorkBuffer + 0x14000);
-    gEvtAreaNearList = (EvtAreaList *)(gFieldWorkBuffer + 0x24000);
-    *(s32 *)mapBorderHitList = 0;
+    gMapPolyList = MAP_WORK(MapPolyList, 0x4000);
+    mapBorderHitList = MAP_WORK(MapBorderHitList, 0x14000);
+    gEvtAreaNearList = MAP_WORK(EvtAreaList, 0x24000);
+    mapBorderHitList->count = 0;
     MapWallSlide(&mid, reach);
-    *(s32 *)gMapPolyList = 0;
+    gMapPolyList->count = 0;
     MapCollCellAt(&mid, reach);
     gEvtAreaNearList->count = 0;
     EvtAreaGatherNear(&mid, reach);
@@ -1175,11 +1052,11 @@ void *MapCollMove(f32 *pos, f32 *move, f32 r) {
 }
 
 /* Fits a move by v from pos to the floor under it. */
-s32 MapSphereMoveByHeight(VuVec4 *pos, VuVec4 *v) {
-    VuVec4 half, from, to, step;
+s32 MapSphereMoveByHeight(Vec4 *pos, Vec4 *v) {
+    Vec4 half, from, to, step;
     s32 i, n;
     u8 *work;
-    s32 unused[8]; /* the frame has room for it */
+    s32 unused[8]; /* matching quirk: the frame has room for it */
 
     sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (18000.0f < ABS(pos->x) || 18000.0f < ABS(pos->y) || 18000.0f < ABS(pos->z)) {
@@ -1199,9 +1076,9 @@ s32 MapSphereMoveByHeight(VuVec4 *pos, VuVec4 *v) {
     to.w = 1.0f;
     VecCopyColl(&step, v);
     step.w = 0.0f;
-    work = gFieldWorkBuffer;
+    work = gFieldWorkBuffer; /* matching quirk: added to in two steps */
     work += 0x4000;
-    gMapPolyList = (TriList *)work;
+    gMapPolyList = (MapPolyList *)work;
     gMapPolyList->count = 0;
     MapCollCellAt(&half, 100.0f);
     mapPolyHitFlags = 0;

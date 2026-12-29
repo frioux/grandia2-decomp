@@ -1,5 +1,4 @@
 /* The battle's camera: the shots, the move from one view to the next, the shake, and the view made of them each frame. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 #include "btl_camera.h"
@@ -9,13 +8,6 @@
 
 /* where the main program leaves the camera of a motion */
 #define POSE (*(CameraView **)0x1020A4)
-
-/* matching quirk: the calls of BtlCamProcMotion read their slots as numbers,
- * which keeps the reads in order with the camera's integers */
-#define ACOS acosf
-#define SIN njSin
-#define COS njCos
-#define LENGTH ((f32 (*)(NJS_VECTOR *, NJS_VECTOR *))*(s32 *)njDistanceP2PSlot)
 
 #define ANGLE(x) ((s32)((x) * 65536.0 / 6.283184))
 
@@ -175,20 +167,20 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
     if (btlCamMotion.frame >= (f32)(u32) (btlCamMotion.motion->frames - 1)) {
         btlCamMotion.frame = (u32) (btlCamMotion.motion->frames - 1);
     }
-    ((void (*)(s32, CameraMotion *, f32))*(s32 *)func_00256EC0_2Slot)(btlCamMotion.model, btlCamMotion.motion, btlCamMotion.frame);
+    ((void (*)(s32, CameraMotion *, f32))*(s32 *)njCameraMotion_2Slot)(btlCamMotion.model, btlCamMotion.motion, btlCamMotion.frame);
     if (btlCamMotion.mode == CAM_MOTION_EYE) {
         btlCameraShot.kind = SHOT_FROM_EYE;
         camera->eye.y = POSE->p.y;
         camera->eye.y += btlCamMotion.zoom * -POSE->v.y + btlCamMotion.offset.y;
-        camera->pitch = ANGLE(ACOS(-POSE->v.y));
+        camera->pitch = ANGLE(acosf(-POSE->v.y));
         camera->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
         reach = SQRT(POSE->p.x * POSE->p.x + POSE->p.z * POSE->p.z);
         around = ANGLE(atan2f(POSE->p.x, POSE->p.z)) + btlCamMotion.yaw + 0x8000;
         reach += btlCamMotion.zoom * SQRT(1.0f - POSE->v.y * POSE->v.y);
-        camera->eye.x = SIN(around) * reach + btlCamMotion.offset.x;
-        camera->eye.z = COS(around) * reach + btlCamMotion.offset.z;
+        camera->eye.x = njSin(around) * reach + btlCamMotion.offset.x;
+        camera->eye.z = njCos(around) * reach + btlCamMotion.offset.z;
         camera->yaw = (ANGLE(atan2f(POSE->v.x, POSE->v.z)) + btlCamMotion.yaw + 0x8000) & 0xFFFF;
-        c = fabsf(SIN(camera->pitch));
+        c = fabsf(njSin(camera->pitch));
         if (c < 0.01f) {
             camera->distance = camera->eye.y / btlCameraShot.fovScale;
         } else {
@@ -196,7 +188,7 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
         }
     } else if (btlCamMotion.mode == CAM_MOTION_TARGET) {
         btlCameraShot.kind = 0;
-        camera->pitch = (ANGLE(ACOS(-POSE->v.y)) + btlCamMotion.pitch) & 0xFFFF;
+        camera->pitch = (ANGLE(acosf(-POSE->v.y)) + btlCamMotion.pitch) & 0xFFFF;
         camera->yaw = (ANGLE(atan2f(-POSE->v.x, -POSE->v.z)) + btlCamMotion.yaw) & 0xFFFF;
         camera->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
         if (btlCamMotion.distance > 0.0f) {
@@ -206,7 +198,7 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
             pos.x = POSE->p.x;
             pos.y = POSE->p.y;
             pos.z = POSE->p.z;
-            reach = LENGTH(&zero, &pos);
+            reach = njDistanceP2P(&zero, &pos);
         }
         {
             at.x = POSE->p.x + reach * POSE->v.x;
@@ -214,9 +206,9 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
             at.z = POSE->p.z + reach * POSE->v.z;
             njPushMatrixEx();
             njUnitMatrix(0);
-            ((void (*)(s32, s32))*(s32 *)njRotateYSlot)(0, camera->yaw);
+            njRotateY(0, camera->yaw);
             ((void (*)(s32, NJS_VECTOR *, NJS_VECTOR *))*(s32 *)njCalcPointSlot)(0, &at, &camera->target);
-            ((s32 (*)(void))*(s32 *)njPopMatrixExSlot)();
+            njPopMatrixEx();
         }
         camera->target.x += btlCamMotion.offset.x;
         camera->target.y += btlCamMotion.offset.y;
@@ -227,7 +219,7 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
         camera->eye.x = POSE->p.x + btlCamMotion.offset.x;
         camera->eye.y = POSE->p.y + btlCamMotion.offset.y;
         camera->eye.z = POSE->p.z + btlCamMotion.offset.z;
-        camera->pitch = (ANGLE(ACOS(POSE->v.y)) + btlCamMotion.pitch) & 0xFFFF;
+        camera->pitch = (ANGLE(acosf(POSE->v.y)) + btlCamMotion.pitch) & 0xFFFF;
         camera->yaw = (ANGLE(atan2f(POSE->v.x, POSE->v.z)) + btlCamMotion.yaw) & 0xFFFF;
         camera->roll = (POSE->roll + btlCamMotion.roll) & 0xFFFF;
         if (btlCamMotion.distance > 0.0f) {
@@ -237,7 +229,7 @@ void BtlCamProcMotion(BattleCamera *camera, CameraShot *shot) {
             pos.x = POSE->p.x;
             pos.y = POSE->p.y;
             pos.z = POSE->p.z;
-            camera->distance = LENGTH(&zero, &pos);
+            camera->distance = njDistanceP2P(&zero, &pos);
         }
     }
     btlCamMotion.frame += btlCamMotion.speed;

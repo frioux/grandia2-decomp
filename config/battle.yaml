@@ -106,7 +106,6 @@ segments:
       - [0x044D00, c, tutorial]
       - [0x046698, c, party_state]
       - [0x046FB0, c, party_victory]
-      - [0x048140, c, party_victory_cam]
       - [0x0484E0, c, party_escape]
       - [0x048AA8, c, party_hit]
       - [0x04B228, c, party_item]

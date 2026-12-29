@@ -7,20 +7,32 @@
 
 #include "field_occ.h"
 
+#define OCCS_CMD_NONE 0
+#define OCCS_CMD_WAIT 1             /* arg frames */
+#define OCCS_CMD_WAIT_OCC 2         /* until occasion arg is done */
+#define OCCS_CMD_WAIT_WOKEN 3       /* until the one command arg woke is done */
+#define OCCS_CMD_FACE_AREA 4        /* turn the leader to the area */
+#define OCCS_CMD_WAKE_OCC 0x101
+#define OCCS_CMD_WAKE_OCCS 0x102
+
 typedef struct OccsCmd {
-    s16 op;                 /* 1 wait frames, 2 and 3 wait for a control, 4
-                               face the area, 0x101 wake a control, 0x102
-                               wake a script */
+    s16 op;                 /* OCCS_CMD_* */
     s16 arg;
 } OccsCmd;
 
+#define OCCS_STATE_ASLEEP 0
+#define OCCS_STATE_WOKEN 1
+#define OCCS_STATE_RUNNING 2
+
+/* OccsEntry.flags; the rest are OCC_FLAG_* */
+#define OCCS_FLAG_EXCLUSIVE 4       /* not while another such one runs */
+
 typedef struct OccsEntry {
-    s8 state;
+    s8 state;               /* OCCS_STATE_* */
     s8 idx;                 /* the command being run */
     s16 id;
     u16 timer;
-    u16 flags;              /* 1 loops, 2 has a condition, 4 exclusive, 0x10
-                               running, 0x20 stop looping, 0x80 condition seen */
+    u16 flags;              /* OCC_FLAG_* and OCCS_FLAG_* */
     s16 areaId;
     OccCond cond;
     OccsCmd cmds[32];

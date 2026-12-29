@@ -27,9 +27,9 @@ G2CC = ROOT / "build/tools" / "-".join(platform.libc_ver()) / "g2cc"
 NOSCHED = re.compile(r"^#pragma nosched$", re.M)
 # a library file whose volatile accesses may be in delay slots (g2fix.h)
 VOLATILE_SLOTS = re.compile(r"^/\* volatile in delay slots \*/$", re.M)
-# the 1999 assembler, the later build of the compiler, and no builtins
+# the 1999 assembler, the earlier build of the compiler, and no builtins
 OLDAS = re.compile(r"^#pragma oldas$", re.M)
-LATER_CC = re.compile(r"^#pragma cc 991111-01$", re.M)
+OLD_CC = re.compile(r"^#pragma cc 991111$", re.M)
 NOBUILTIN = re.compile(r"^#pragma nobuiltin$", re.M)
 
 

@@ -160,7 +160,6 @@ void TargetCircleDraw(void) {
     njPopMatrixEx();
 }
 
-#define SetYaw (*(void (**)(s32, s32))njRotateYSlot)
 #define LANE_COLOR(k) (((u32)((k) * ring->alpha * (pulse * 0.5f + 0.5f)) & 0xFF000000) + 0x467F)
 #define RAISE(height)                                                                                                  \
     v[9].y += ring->zoom * (height);                                                                                  \
@@ -186,7 +185,7 @@ void TargetLaneDraw(void) {
 
     Begin();
     njTranslate(0, btlTargetMenu->actor->position.x, 0.1f, btlTargetMenu->actor->position.z);
-    SetYaw(0, (s32)(atan2f(btlTargetMenu->ring.focus[0] - btlTargetMenu->actor->position.x,
+    njRotateY(0, (s32)(atan2f(btlTargetMenu->ring.focus[0] - btlTargetMenu->actor->position.x,
                         btlTargetMenu->ring.focus[2] - btlTargetMenu->actor->position.z) *
                     65536.0 / 6.283184));
     ring = &btlTargetMenu->ring;

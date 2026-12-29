@@ -14,10 +14,10 @@ extern SaveStatus btlOptions;
 #define SAVE_VIEW vars[6]             /* the stage's set of parameters */
 #define SAVE_POINTS_HIGH vars[8]
 #define SAVE_POINTS_LOW vars[9]
-#define SAVE_DEBUG flags524[0x19]
+#define SAVE_DEBUG systemFlags[0x19]
 #define SAVE_DEBUG_ALLOWED 0x40
 #define SAVE_DEBUG_ON 0x80
-#define SAVE_CONFIG flags524[0x1A]
+#define SAVE_CONFIG systemFlags[0x1A]
 
 /* items that double the spoils of a fight while the party holds one */
 #define ITEM_DOUBLE_FIRST 0x51

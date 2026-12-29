@@ -449,7 +449,7 @@ void FieldCommonTexLoad(void) {
     s32 file = FieldGdFsOpen(gFieldCommonTexFileName, gFieldDataDir);
     void *data;
 
-    (*(s32 (**)(s32, s32 *)) gdFsGetFileSizeSlot)(file, &info[0]);
+    gdFsGetFileSize(file, &info[0]);
     gdFsGetFileSctSize(file, &info[1]);
     data = (*(void *(**)(s32)) memAllocSlot)(info[1] << 11);
     while (FieldGdFsRead(file, info[1], data) != 0) {

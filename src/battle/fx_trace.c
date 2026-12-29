@@ -545,10 +545,6 @@ void PointTrailsUpdate(void) {
 /* a sample, its address found as a number (matching quirk) */
 #define SAMPLE(trail, n) ((TrailSample *)((n) * sizeof(TrailSample) + (s32)(trail)->samples))
 
-/* matching quirks: the types of these two slots */
-#define POP_MATRIX ((s32 (*)(void))*(s32 *)njPopMatrixExSlot)
-#define ROTATE_Y ((void (*)(s32, s32))*(s32 *)njRotateYSlot)
-
 /* Draws the trails: a tube through each one's samples, thinning and fading with
  * age. */
 void PointTrailsDraw(void) {
@@ -594,7 +590,7 @@ void PointTrailsDraw(void) {
             sample = SAMPLE(trail, trail->head);
             yaw = ANGLE(sample->direction.x, sample->direction.z);
         }
-        ROTATE_Y(0, yaw);
+        njRotateY(0, yaw);
         njRotateX(0, acosf(trail->samples[trail->head].direction.y) * 65536.0 / 6.283184);
         newest = trail->colors.from;
         newest.c.a = newest.c.a * *trail->alpha;
@@ -609,7 +605,7 @@ void PointTrailsDraw(void) {
             start->color = newest.all;
             ADD_POINT(startTo, startFrom);
         }
-        POP_MATRIX();
+        njPopMatrixEx();
         for (k = 1; k < trail->count; k++) {
             njPushMatrixEx();
             njUnitMatrix(0);
@@ -626,7 +622,7 @@ void PointTrailsDraw(void) {
                 }
                 yaw = turn;
             }
-            ROTATE_Y(0, yaw);
+            njRotateY(0, yaw);
             njRotateX(0, acosf(trail->samples[index].direction.y) * 65536.0 / 6.283184);
             part = (f32)k / (f32)(trail->count - 1);
             color.c.a = ((trail->colors.to.c.a - trail->colors.from.c.a) * part + trail->colors.from.c.a) * *trail->alpha;
@@ -650,7 +646,7 @@ void PointTrailsDraw(void) {
                 vertex->color = color.all;
                 ADD_POINT(to, from);
             }
-            POP_MATRIX();
+            njPopMatrixEx();
             njDrawPolygon3DExSetData(strip, (trail->sides + 1) * 2);
         }
         BattleFree(strip);

@@ -33,11 +33,8 @@ TenantChr *ChrTenantGet(s32);
 Prop *FldObjGet(s32);
 FieldActor *PartyGetMemberById(s32);
 f32 *PartyLeaderGetPosition(void);
-void MtxTranslateVec(Vec4 *);
-void MtxRotateVec(s32 *);
 void MtxTransformFull(Vec4 *, Vec4 *);
 extern Vec4 gEvtAreaBoxFaceNormals[];
-void MtxScaleV(f32 *);
 void DbgDrawBox(void *, void *, u32);
 void DbgDrawLine(Vec4 *, Vec4 *, u32);
 void DbgDrawSphere(void *, u32, f32);
@@ -421,16 +418,16 @@ void EvtAreaUpdate(void) {
                 m = PartyGetMemberById(j);
                 if (m != 0 && EvtAreaHitTest(m->model->pos, a, 40.0f)) {
                     gEvtAreaPartyInsideMask |= 1 << j;
-                    if (m->model->pressed < 4) {
-                        m->model->pressed++;
+                    if (m->model->dim < 4) {
+                        m->model->dim++;
                     }
                 }
             }
             for (j = 0; (e = ChrTenantGet(j)) != 0; j++) {
                 if (EvtAreaHitTest(e->model->pos, a, e->radius)) {
                     gEvtAreaTenantInsideMask |= 1 << j;
-                    if (e->model->pressed < 4) {
-                        e->model->pressed++;
+                    if (e->model->dim < 4) {
+                        e->model->dim++;
                     }
                 }
             }
@@ -439,13 +436,13 @@ void EvtAreaUpdate(void) {
     }
     for (j = 1; j < 10; j++) {
         m = PartyGetMemberById(j);
-        if (m != 0 && !((gEvtAreaPartyInsideMask >> j) & 1) && m->model->pressed != 0) {
-            m->model->pressed--;
+        if (m != 0 && !((gEvtAreaPartyInsideMask >> j) & 1) && m->model->dim != 0) {
+            m->model->dim--;
         }
     }
     for (j = 0; (e = ChrTenantGet(j)) != 0; j++) {
-        if (!((gEvtAreaTenantInsideMask >> j) & 1) && e->model->pressed != 0) {
-            e->model->pressed--;
+        if (!((gEvtAreaTenantInsideMask >> j) & 1) && e->model->dim != 0) {
+            e->model->dim--;
         }
     }
 }
@@ -490,7 +487,7 @@ s32 EvtAreaHitTest(f32 *pos, EvtArea *a, f32 r) {
         ofs.w = 1.0f;
         njPushMatrixEx();
         njUnitMatrix(0);
-        MtxTranslateVec(&at);
+        MtxTranslateVec(&at.x);
         MtxRotateVec((s32 *)p);
         MtxTransformFull(&ofs, &ofs);
         njPopMatrixEx();
@@ -607,7 +604,7 @@ s32 EvtAreaHitBox(f32 *pos, f32 r, EvtArea *a) {
             n.z = nz;
             n.w = 0.0f;
             njUnitMatrix(0);
-            MtxTranslateVec(&at);
+            MtxTranslateVec(&at.x);
             MtxRotateVec(a->rot);
             MtxTransformFull(&n, &n);
             MtxTransformFull(&c, &c);
@@ -865,7 +862,7 @@ s32 EvtAreaDebugDraw(EvtArea *o) {
         if (o->flags & 4) {
             (*(void (**)(void))njPushMatrixExSlot)();
             VecCopyEvtArea(&offset, o->ofs);
-            MtxTranslateVec(&pos);
+            MtxTranslateVec(&pos.x);
             MtxRotateVec(o->rot);
             if (o->flags & 8) {
                 MtxScaleV(o->scale);
@@ -915,7 +912,7 @@ s32 EvtAreaDebugDraw(EvtArea *o) {
         if (o->flags & 4) {
             (*(void (**)(void))njPushMatrixExSlot)();
             VecCopyEvtArea(&offset, o->ofs);
-            MtxTranslateVec(&pos);
+            MtxTranslateVec(&pos.x);
             MtxRotateVec(o->rot);
             if (o->flags & 8) {
                 MtxScaleV(o->scale);

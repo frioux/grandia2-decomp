@@ -11,9 +11,9 @@
 #pragma oldas
 
 extern s32 gModelMotionType;
-extern s32 gModelMotionData;
+extern s32 *gModelMotionData;
 extern s8 gModelMotionElements;
-extern s32 ModelNodeApplyTransform(FieldNode *, s32, s32);
+extern s32 ModelNodeApplyTransform(FieldNode *, s32, s32 *);
 
 s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, void *arg) {
     s32 state;
@@ -22,7 +22,7 @@ s32 FieldNodeGetMatrix(FieldNode *node, FieldNode *target, void *arg) {
     do {
         state = node->state;
         if (node->flags & FIELD_NODE_BOUNDS) {
-            node = node->u.link;
+            node = (FieldNode *) node->model;
             goto retry;
         }
 
@@ -59,7 +59,7 @@ s32 FieldNodeGetMotionMatrix(FieldNode *node, FieldNode *target, void *arg) {
 retry:
     do {
         if (node->flags & FIELD_NODE_BOUNDS) {
-            node = node->u.link;
+            node = (FieldNode *) node->model;
             goto retry;
         }
         (*((void (**)(void)) njPushMatrixExSlot))();
@@ -77,7 +77,7 @@ retry:
         } else {
             ModelNodeApplyTransform(node, gModelMotionType, gModelMotionData);
             njCnkNextMotionNode();
-            gModelMotionData += gModelMotionElements * 8;
+            gModelMotionData += gModelMotionElements * 2;
         }
         if (node == target) {
             ((void (*)(void *)) *(s32 *) njGetMatrixSlot)(arg);

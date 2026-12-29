@@ -103,9 +103,7 @@ over the fight: `hud_combo.c` (finished combos at the sides), `hud_gauge.c`
   releases them.
 - `start.c` is the opening phase and its camera shots. It waits for
   `BtlLoadAsyncStep` in `load.c`.
-- `result.c`, `result_count.c`, `result_draw.c` are the result screen
-  (`btl_result.h`). `result_count.c` is apart because it alone is built
-  without the first scheduling pass.
+- `result.c` and `result_draw.c` are the result screen (`btl_result.h`).
 - `enemy_create.c` creates the enemies (`BtlPlaceUnits` also calls the party's
   creation) and turns each unit to its nearest opponent.
 - `tutorial.c` runs a lesson's script: its window, spotlight and arrow, and
@@ -120,7 +118,7 @@ equipment, special skills, level; an enemy's figures) and creates the party.
 | File | Does |
 | --- | --- |
 | `party_state.c` | a party member's turn: waiting, approaching, attacking |
-| `party_victory.c`, `party_victory_cam.c` | the victory poses and their camera (the camera alone needs another compiler) |
+| `party_victory.c` | the victory poses and their camera |
 | `party_escape.c` | running from a battle |
 | `party_hit.c` | being hit, guarding, knocked out, dodging, defending |
 | `party_item.c`, `party_magic.c`, `party_cast.c` | items, magic and skills |

@@ -3,7 +3,7 @@
  * as the two compiler processes allow. Python generates candidates; everything
  * that happens per candidate happens here.
  *
- *   g2score -j N -I includedir -w workdir -c cc1 [-C later-cc1] -a ee-as [-A old-as] -i image -v vram
+ *   g2score -j N -I includedir -w workdir -c cc1 [-C old-cc1] -a ee-as [-A old-as] -i image -v vram
  *
  * stdin:
  *   S <name> <hexaddr>                        a symbol the linker would know
@@ -42,7 +42,7 @@ extern char **environ;
 
 static const char *cc1, *as, *incdir, *workdir, *keepdir;
 static const char *oldas;     /* for `#pragma oldas` files */
-static const char *latercc1;  /* for `#pragma cc 991111-01` files */
+static const char *oldcc1;    /* for `#pragma cc 991111` files */
 static unsigned char *image;
 static size_t image_size;
 static uint32_t vram;
@@ -322,14 +322,19 @@ static int rodata_base(const struct object *ob, char **funcs, int nfunc, uint32_
     return best >= 0;
 }
 
-/* words of .rodata that are not the disc's at `base`, jump tables relocated */
+/* words of .rodata that are not the disc's at `base`, with the jump tables and
+ * the initial values of pointers relocated */
 static int rodata_differs(const struct object *ob, uint32_t base, char **funcs, int nfunc) {
     unsigned char *data = xalloc(NULL, ob->rodatasize);
     memcpy(data, ob->rodata, ob->rodatasize);
     for (size_t i = 0; i < ob->nrorel; i++) {
         uint32_t offset = ob->rorel[i].r_offset, addend = le32(data + offset), value = 0;
-        /* the function the target is in gives .text its address */
-        for (size_t s = 0; s < ob->nsym; s++) {
+        const char *symbol = symbol_name(ob, ELF32_R_SYM(ob->rorel[i].r_info));
+        if (!strcmp(symbol, ".rodata")) value = base + addend;
+        else if (strcmp(symbol, ".text")) {
+            if (resolve(symbol, &value)) value += addend;
+        } else for (size_t s = 0; s < ob->nsym; s++) {
+            /* the function the target is in gives .text its address */
             const Elf32_Sym *fn = &ob->symtab[s];
             uint32_t address;
             if (ELF32_ST_TYPE(fn->st_info) == STT_FUNC && fn->st_shndx && addend >= fn->st_value &&
@@ -531,7 +536,7 @@ static void process(struct job *j, int worker) {
 
     char *argv[NDEF + 16];
     int n = 0;
-    argv[n++] = (char *)(j->nosched & 16 && latercc1 ? latercc1 : cc1);
+    argv[n++] = (char *)(j->nosched & 16 && oldcc1 ? oldcc1 : cc1);
     argv[n++] = c;
     argv[n++] = g;
     for (size_t i = 0; i < NDEF; i++) argv[n++] = (char *)defines[i];
@@ -553,7 +558,7 @@ static void process(struct job *j, int worker) {
     size_t len = 0;
     char *asmtext = read_file(s, &len);
     if (!asmtext) { fail(j, "no assembly"); return; }
-    asmtext = fixups(asmtext, &len, j->nosched & 4, j->nosched & 16);
+    asmtext = fixups(asmtext, &len, j->nosched & 4, !(j->nosched & 16));
     FILE *fixed = fopen(s, "wb");
     if (!fixed || fwrite(asmtext, 1, len, fixed) != len) { perror(s); exit(1); }
     fclose(fixed);
@@ -654,9 +659,9 @@ static void *worker(void *arg) {
 int main(int argc, char **argv) {
     int threads = 1, opt;
     const char *image_path = NULL;
-    int later = 0;
-    while ((opt = getopt(argc, argv, "j:I:w:c:C:a:A:i:v:k:FWL")) != -1) {
-        if (opt == 'L') { later = 1; continue; }
+    int later = 1;
+    while ((opt = getopt(argc, argv, "j:I:w:c:C:a:A:i:v:k:FWE")) != -1) {
+        if (opt == 'E') { later = 0; continue; }
         if (opt == 'F' || opt == 'W') return fix_stdin(opt == 'W', later);
         else if (opt == 'k') keepdir = optarg;
                else if (opt == 'j') threads = atoi(optarg);
@@ -665,13 +670,13 @@ int main(int argc, char **argv) {
         else if (opt == 'c') cc1 = optarg;
         else if (opt == 'a') as = optarg;
         else if (opt == 'A') oldas = optarg;
-        else if (opt == 'C') latercc1 = optarg;
+        else if (opt == 'C') oldcc1 = optarg;
         else if (opt == 'i') image_path = optarg;
         else if (opt == 'v') vram = strtoul(optarg, NULL, 16);
     }
     if (image_path) image = (unsigned char *)read_file(image_path, &image_size);
     if (!incdir || !workdir || !cc1 || !as || !image || threads < 1) {
-        fputs("usage: g2score -j N -I include -w workdir -c cc1 [-C later-cc1] -a ee-as [-A old-as] -i image -v vram\n", stderr);
+        fputs("usage: g2score -j N -I include -w workdir -c cc1 [-C old-cc1] -a ee-as [-A old-as] -i image -v vram\n", stderr);
         return 2;
     }
     maxqueue = 4 * threads;

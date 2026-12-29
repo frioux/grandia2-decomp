@@ -133,15 +133,12 @@ void BtlUnitInfoOpen(s32 kind, Actor *actor) {
                 btlSelectMenuMemory.top[k] = 0;
             }
         }
-        /* matching quirk: a loop round the loop */
-        do {
             while (counts->n[btlSelectMenuMemory.page] <= 0) {
                 btlSelectMenuMemory.page++;
                 if (btlSelectMenuMemory.page >= 5) {
                     btlSelectMenuMemory.page = 0;
                 }
             }
-        } while (0);
         panel = &menu->name;
         panel->width = 256.0f;
         panel->height = 80.0f;

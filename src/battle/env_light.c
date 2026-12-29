@@ -1,5 +1,4 @@
 /* The lights of the battle: the sun, the ground light and sixteen point lights, which of them what is drawn next gets, and the darkening of the field; with the debug menu's page for them. */
-#pragma cc 991111-01
 #include "common.h"
 #include "slots.h"
 #include "btl_env.h"
@@ -696,11 +695,11 @@ s32 UtilPointInTurnedRect(StageArea *area, NJS_VECTOR *point, f32 margin) {
     box[5] = area->box.z1 + margin;
     njPushMatrixEx();
     njUnitMatrix(0);
-    ((void (*)(s32, s32)) *(s32 *)njRotateYSlot)(0, -area->angle);
+    njRotateY(0, -area->angle);
     local[0] = point->x - area->x;
     local[2] = point->z - area->z;
     njCalcPoint(0, local, out);
-    ((s32 (*)(void)) *(s32 *)njPopMatrixExSlot)();
+    njPopMatrixEx();
     return out[0] > box[0] && out[0] < box[4] && out[2] > box[1] && out[2] < box[5];
 }
 

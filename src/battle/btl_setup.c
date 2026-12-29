@@ -289,7 +289,7 @@ void BtlSetupLoad(void) {
         btlOptions.escapes = 0;
         btlOptions.defeats = 0;
         btlOptions.continues = 0;
-        btlOptions.rage = 0.0f;
+        btlOptions.gauge = 0.0f;
         btlOptions.SAVE_DEBUG = SAVE_DEBUG_ALLOWED | SAVE_DEBUG_ON;
     }
     btlStageSetup.unkC = 0;
@@ -424,9 +424,9 @@ void BtlResultsStore(void) {
         }
     }
     if ((btlChar3Gauge.cooldown > 0) || (btlRageDisabled != 0)) {
-        btlOptions.rage = 0;
+        btlOptions.gauge = 0;
     } else {
-        btlOptions.rage = btlChar3Gauge.level;
+        btlOptions.gauge = btlChar3Gauge.level;
     }
     *btlHandoff->save = btlOptions;
     if (btlPhase == 2) {

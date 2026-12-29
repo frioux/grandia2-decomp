@@ -47,7 +47,7 @@ def assemble(text, g, debug, work, opt="-O2"):
         assembly = re.sub(r"^\s*\.stab[sn] .*\n", "", assembly, flags=re.M)
     # the fix-ups of g2fix.h, which the engine can do alone
     core.build_engine()
-    fixed = subprocess.run([core.ENGINE, *(["-L"] if compile_py.LATER_CC.search(text) else []),
+    fixed = subprocess.run([core.ENGINE, *(["-E"] if compile_py.OLD_CC.search(text) else []),
                             "-W" if compile_py.VOLATILE_SLOTS.search(text) else "-F"], input=assembly.encode(errors="surrogateescape"), check=True,
                            capture_output=True).stdout
     out.write_bytes(fixed)

@@ -26,15 +26,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import compile as compile_py  # noqa: E402
-from binaries import BY_NAME  # noqa: E402
+from binaries import BY_NAME, with_shared_functions  # noqa: E402
 from match import symbol_table  # noqa: E402
 
-CC1 = ROOT / "tools/compilers/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1"
-CC1_01 = ROOT / "tools/compilers/ee-gcc2.9-991111-01/lib/gcc-lib/ee/2.9-ee-991111-01/cc1"
+CC1 = ROOT / "tools/compilers/ee-gcc2.9-991111-01/lib/gcc-lib/ee/2.9-ee-991111-01/cc1"
+# the earlier build, for a file that says `#pragma cc 991111`
+CC1_OLD = ROOT / "tools/compilers/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1"
 
 
 def cc1_of(text):
-    return CC1_01 if compile_py.LATER_CC.search(text) else CC1
+    return CC1_OLD if compile_py.OLD_CC.search(text) else CC1
 AS = ROOT / "tools/compilers/ee-gcc2.96/bin/ee-as"
 # the 1999 assembler, for the files that say `#pragma oldas`
 OLD_AS = ROOT / "tools/compilers/ee-gcc2.9-991111-01/ee/bin/as"
@@ -188,7 +189,7 @@ class Engine:
         self.work = tempfile.mkdtemp(prefix="g2fast-", dir=tmp or tmp_root())
         self.process = subprocess.Popen(
             [str(ENGINE), "-j", str(self.workers), "-I", str(ROOT / "include"), "-w", self.work,
-             "-c", str(CC1), "-C", str(CC1_01), "-a", str(AS), "-A", str(OLD_AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
+             "-c", str(CC1), "-C", str(CC1_OLD), "-a", str(AS), "-A", str(OLD_AS), "-i", str(binary.path), "-v", f"{binary.info.vram:x}",
              *(["-k", str(keep)] if keep else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.lock = threading.Lock()
         self.sent = set()
@@ -247,7 +248,7 @@ class Engine:
                 + 2 * (compile_py.optimisation(text, self.binary.name) == "-O0") \
                 + 4 * bool(compile_py.VOLATILE_SLOTS.search(text)) \
                 + 8 * bool(compile_py.OLDAS.search(text)) \
-                + 16 * bool(compile_py.LATER_CC.search(text)) \
+                + 16 * bool(compile_py.OLD_CC.search(text)) \
                 + 32 * bool(compile_py.NOBUILTIN.search(text))
             out.append(f"J {job} {g} {nosched} {len(data)} {' '.join(names)}\n")
             self._write("".join(out).encode() + data)
@@ -333,7 +334,7 @@ def batch(binary, jobs, workers=None):
 
 def definitions(text):
     """Names of the functions a C file defines."""
-    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"/\*.*?\*/", "", with_shared_functions(text), flags=re.S)
     # a static inline is not a function on the disc
     found = re.findall(r"^(?!extern|static inline|static __inline__|inline)[A-Za-z_][\w \t\*]*?\b(\w+)\([^;{)]*(?:\([^()]*\)[^;{)]*)*\)\s*\{", text, re.M)
     return [n for n in found if n not in ("if", "for", "while", "switch")]

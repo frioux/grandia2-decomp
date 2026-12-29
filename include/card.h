@@ -1,4 +1,4 @@
-/* The title program's memory card screen. */
+/* The memory card screens of the title and field programs. */
 #ifndef CARD_H
 #define CARD_H
 
@@ -8,13 +8,25 @@
 #define CARD_SAVES 10       /* the save files looked for */
 #define CARD_DEBUG_SAVES 23 /* and with the debug switch */
 
-/* what mcGetDiskInfo fills in; the two sizes are shown halved */
+/* what mcGetDiskInfo fills in; the sizes are shown halved */
 typedef struct {
-    u8 pad0[0x22];
+    u8 unk0;
+    u8 pad1[0x1F];
+    u16 cardClusters;  /* a constant */
     u16 totalClusters; /* inferred: the second figure of the screen's "a / b" */
-    u8 pad24[2];
+    u16 roomClusters;  /* what the boot's check compares */
     u16 freeClusters;  /* inferred: compared with the room a save needs */
-    u8 pad28[0x10];
+    u16 unk28;
+    u16 unk2A;
+    u16 unk2C;
+    u16 unk2E;
+    u16 unk30;
+    u8 unk32;
+    u8 unk33;
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 unk37;
 } CardDiskInfo; /* 0x38 bytes */
 
 /* what the screen keeps of each port; the card library fills it */
@@ -85,11 +97,18 @@ typedef struct {
     u8 pad7;
 } CardDate;
 
+/* the card library's answer to mcAnalyzeSaveImage */
+typedef struct {
+    u8 pad0[0x58];
+    s32 contents;
+} SaveImageInfo;
+
 /* CardSummary.state (and a port's result), besides 0 for a save */
 #define CARD_MSG_UNREADABLE 1
 #define CARD_MSG_FAILED 2
 #define CARD_ERR_NO_CARD 0xFFFFFF01     /* -255 */
 #define CARD_ERR_DISCONNECTED 0xFFFFFF03 /* -253 */
+#define CARD_ERR_OTHER_GAME (-0xBF)
 
 /* gCardScreenPhase */
 enum {

@@ -43,10 +43,11 @@ MapWall *MapWallGet(s32 index) {
     return (MapWall *)mapWallList->items[index];
 }
 
-s32 MapWallAllocChain(s32 arg0) {
-    return FldMemAlloc(((arg0 * 3) + 5) * 4);
+s32 MapWallAllocChain(s32 points) {
+    /* the kind, the chain's header and three coordinates a point */
+    return FldMemAlloc((points * 3 + 5) * sizeof(f32));
 }
 
 s32 MapWallAllocCircle(void) {
-    return FldMemAlloc(0x14);
+    return FldMemAlloc(sizeof(s32) + sizeof(MapWallCircle));
 }

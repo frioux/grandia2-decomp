@@ -307,14 +307,14 @@ void BtlLoad(void) {
     njSetConstantMaterial(&color);
     ((void (*)(s32)) (*(s32 *)njSuperSampleModeSlot))(0);
     njTextureFilterMode(0);
-    ((void (*)(s32)) (*(s32 *)njTextureClampSlot))(3);
+    njTextureClamp(3);
     CamFollowRequest(0x80);
     njSetBorderColor(0);
     njSetBackColor(0, 0, 0);
     gSpecialBattle = 0;
     if (btlStartMode != 0) {
-        if (btlOptions.flags524[0x1B] & 1) {
-            switch (btlOptions.flags544[0]) {
+        if (btlOptions.systemFlags[0x1B] & 1) {
+            switch (btlOptions.mapVars32[0]) {
                 case 1:
                     gSpecialBattle = 101;
                     break;

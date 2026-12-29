@@ -43,6 +43,18 @@ typedef struct {
     f32 r;
 } NJS_CNK_MODEL;
 
+/* The chunks of a polygon list: a half word whose low byte says what follows.
+ * The bits to be set on a strip are in the high byte of its first. */
+#define NJD_BITSOFF  0x01 /* the half word alone */
+#define NJD_CB_BA    0x01 /* of these: how to blend, */
+#define NJD_CB_DA    0x02 /* the mipmap adjustment, */
+#define NJD_CB_EXP   0x03 /* and the specular exponent */
+#define NJD_TINYOFF  0x08 /* one more */
+#define NJD_CT_TID   0x08 /* of these: the texture */
+#define NJD_MATOFF   0x10 /* a count of half words and those, here and in strips */
+#define NJD_STRIPOFF 0x40
+#define NJD_ENDOFF   0xFF
+
 /* one node of a model tree; the drawing and motion code walk child and sibling */
 typedef struct NJS_OBJECT {
     u32 evalflags; /* 1: no position, 2: no angle, 4: no scale, 8: not drawn,
@@ -57,6 +69,15 @@ typedef struct NJS_OBJECT {
 
 /* 4 by 4, row vectors: element [row * 4 + column] */
 typedef f32 NJS_MATRIX[16];
+
+/* one of the lights of the chunk model drawing; 0 sets all of 1 to 6 */
+typedef struct {
+    s32 flags; /* 1: on, or a position given in world space */
+    f32 color[3];
+    NJS_VECTOR pos;
+    NJS_VECTOR viewPos; /* pos in view space, or as it is */
+    f32 near, far;
+} NjMultiLight;
 
 /* the top of the matrix stack; a null matrix argument means this one */
 extern f32 *njCurrentMatrix;

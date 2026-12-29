@@ -10,10 +10,6 @@ extern s32 btlUnitSpheresValid[BATTLE_UNITS];
 extern PartSphere *btlUnitSpheres[BATTLE_UNITS];
 extern s32 modelNodeNumber;
 
-/* matching quirk: the three that walk a tree want these without a result */
-#define PUSH_MATRIX ((void (*)(void))*(s32 *)njPushMatrixExSlot)
-#define MOTION_TRANSFORM ((void (*)(s32, NJS_OBJECT *, s32))*(s32 *)njCnkMotionTransformXYZSlot)
-
 f32 *ModelTreeCalcSpheres(NJS_OBJECT *node, f32 *out);
 void DrawModelTree(NJS_OBJECT *node);
 void DrawModelTreeMulti(NJS_OBJECT *node);
@@ -95,8 +91,8 @@ void UnitPartsUpdate(Actor *unit) {
 f32 *ModelTreeCalcSpheres(NJS_OBJECT *node, f32 *out) {
     f32 origin[3];
 
-    PUSH_MATRIX();
-    MOTION_TRANSFORM(0, node, 0);
+    njPushMatrixEx();
+    njCnkMotionTransformXYZ(0, node, 0);
     if (node->model != NULL) {
         njCalcPoint(0, &((NJS_CNK_MODEL *)node->model)->center, out);
         out += 3;
@@ -204,8 +200,8 @@ void DrawModelTree(NJS_OBJECT *node) {
         while (modelNodeHook.marks[--modelNodeHook.top] == modelNodeNumber) {
         }
     }
-    PUSH_MATRIX();
-    MOTION_TRANSFORM(0, node, 0);
+    njPushMatrixEx();
+    njCnkMotionTransformXYZ(0, node, 0);
     if (node->model != NULL && !(node->evalflags & 8)) {
         njCnkEasyDrawModel(node->model);
     }
@@ -233,8 +229,8 @@ void DrawModelTreeMulti(NJS_OBJECT *node) {
         while (modelNodeHook.marks[--modelNodeHook.top] == modelNodeNumber) {
         }
     }
-    PUSH_MATRIX();
-    MOTION_TRANSFORM(0, node, 0);
+    njPushMatrixEx();
+    njCnkMotionTransformXYZ(0, node, 0);
     if (node->model != NULL && !(node->evalflags & 8)) {
         njCnkEasyMultiDrawModel(node->model);
     }

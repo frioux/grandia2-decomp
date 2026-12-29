@@ -344,7 +344,7 @@ void BtlShardBurstDraw(s32 slot) {
             njCalcPoint(0, from, &corner[1].x);
             from[0] = -12.975f;
             njCalcPoint(0, from, &corner[2].x);
-            ((s32 (*)(void))*(s32 *)njPopMatrixExSlot)(); /* matching quirk: the type */
+            njPopMatrixEx();
             y0 = corner[0].y;
             y1 = corner[1].y;
             y2 = corner[2].y;

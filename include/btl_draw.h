@@ -117,14 +117,14 @@ typedef struct {
 
 /* Lists of points: each with a colour, and in the "key lists" with a place in
  * the texture. The 12 ones are for points in the world. */
-extern void BtlSortListAlloc(NJS_POINT2COL *list, s32 num);
-extern void BtlSortListFree(NJS_POINT2COL *list);
-extern void BtlKeyListAlloc8(NJS_POINT2COL *list, s32 num);
-extern void BtlKeyListFree8(NJS_POINT2COL *list);
-extern void BtlSortListAlloc12(NJS_POINT3COL *list, s32 num);
-extern void BtlSortListFree12(NJS_POINT3COL *list);
-extern void BtlKeyListAlloc12(NJS_POINT3COL *list, s32 num);
-extern void BtlKeyListFree12(NJS_POINT3COL *list);
+extern void Point2ColAlloc(NJS_POINT2COL *list, s32 num);
+extern void Point2ColFree(NJS_POINT2COL *list);
+extern void Point2ColTexAlloc(NJS_POINT2COL *list, s32 num);
+extern void Point2ColTexFree(NJS_POINT2COL *list);
+extern void Point3ColAlloc(NJS_POINT3COL *list, s32 num);
+extern void Point3ColFree(NJS_POINT3COL *list);
+extern void Point3ColTexAlloc(NJS_POINT3COL *list, s32 num);
+extern void Point3ColTexFree(NJS_POINT3COL *list);
 extern void BtlDrawTriangle2D(NJS_POINT2COL *list, s32 num, f32 z, u32 mode);
 
 extern void BtlSpriteDraw(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32 y, f32 z);

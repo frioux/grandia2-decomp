@@ -272,10 +272,6 @@ void BtlUnitApplyDamage(Actor *unit, s32 damage, s32 ipDamage, s32 ipCancel) {
     }
 }
 
-/* matching quirk: RANDOM with its slot read as a number, which orders the read
- * after the stores before it */
-#define RANDOM_AFTER() (syRand() * (1.0f / 32768.0f))
-
 /* Gives the ailments, each by its own rules, or with AIL_CURES ends them; the
  * ones that took. */
 s32 UnitStatusApply(Actor *unit, s32 ailments) {
@@ -322,9 +318,9 @@ s32 UnitStatusApply(Actor *unit, s32 ailments) {
                 unit->halted = 0;
                 unit->delay = 0.0f;
                 if (ailments & AIL_SLEEP) {
-                    sheet->ailmentTimer = (s32)((sheet->ailmentTime * (RANDOM_AFTER() * 0.5f + 0.75f)) * 1.5f);
+                    sheet->ailmentTimer = (s32)((sheet->ailmentTime * (RANDOM() * 0.5f + 0.75f)) * 1.5f);
                 } else {
-                    sheet->ailmentTimer = (s32)(sheet->ailmentTime * (RANDOM_AFTER() * 0.5f + 0.75f));
+                    sheet->ailmentTimer = (s32)(sheet->ailmentTime * (RANDOM() * 0.5f + 0.75f));
                 }
             }
             if (ailments & AIL_CONFUSION) {
@@ -341,7 +337,7 @@ s32 UnitStatusApply(Actor *unit, s32 ailments) {
                 unit->delayScale = 1.0f;
                 unit->halted = 0;
                 unit->delay = 0.0f;
-                sheet->confusionTimer = (s32)((sheet->ailmentTime * (RANDOM_AFTER() * 0.5f + 0.75f)) * 2.0f);
+                sheet->confusionTimer = (s32)((sheet->ailmentTime * (RANDOM() * 0.5f + 0.75f)) * 2.0f);
             }
         }
         BtlHudStatusIconShow(unit, ailments);
@@ -365,7 +361,7 @@ s32 UnitStatusApply(Actor *unit, s32 ailments) {
                 unit->gaugePlace = -64.0f;
                 unit->charge = 1.0f;
                 if (MEMBER(unit)->character == 3) {
-                    btlChar3Gauge.level += RANDOM_AFTER() * 20.0f + 30.0f;
+                    btlChar3Gauge.level += RANDOM() * 20.0f + 30.0f;
                     if (100.0f <= btlChar3Gauge.level) {
                         btlChar3Gauge.chance = 0.25f;
                     }

@@ -162,6 +162,8 @@ piece of that:
 
 ## Things that matter for matching
 
+- Every file is compiled with ee-gcc 2.9-ee-991111-01; no file needs a pragma
+  for it (`docs/levers.md`).
 - Data is referred to by name (`D_XXXXXXXX`); declare it `extern`. Names with
   an address in them are resolved even if no object defines them
   (`tools/c_syms.py`).
@@ -183,7 +185,7 @@ piece of that:
 - `j other` at the end of a function is a tail call: just call `other` last.
 - `lw $v0, 0x100xxx; jalr $v0` in an overlay is a call through the main
   executable's tables (`docs/binaries.md`). `include/slots.h` names every slot:
-  write `njSin(x)`, or `(*(void (**)(s32))njSinSlot)(x)` where the file needs
+  write `njSin(x)`, or `((void (*)(s32))*(s32 *)njSinSlot)(x)` where the file needs
   another type than the header's. `include/btl_slots.h` is the same for the
   battle modules, with the battle's own table. `tools/slots.py` converts files
   written with the addresses; run it after `tools/rename.py`.
@@ -235,7 +237,10 @@ lost (again with `--lost`) and leaves the merge uncommitted.
 A struct that several files use goes in a header, not in each file:
 `include/battle.h` (units, cameras, sparks), `field_occ.h` (occasion actions),
 `field_chr.h`, `field_gph.h`, `field_mappath.h`, `field_pad.h`,
-`field_party.h` (party members on the field), `field_member.h` (saved member
+`field_party.h` (party members on the field), `field_node.h` and `field_model.h` (model trees
+and placed models), `field_light.h`, `field_map.h`, `field_heap.h`,
+`field_read.h`, `field_tex.h`, `field_*_funcs.h` (helpers that several files
+hold a copy of, with a suffix), `field_member.h` (saved member
 records), `field_save.h`, `field_item.h`, `field_skill.h`, `field_card.h`
 (memory card list), `field_partypick.h`, `field_menu_state.h` (menu cursors),
 `snd_manager.h`, `sd_client.h`, `gdfs.h`, `text.h`, `sys_vars.h`, `card.h`,

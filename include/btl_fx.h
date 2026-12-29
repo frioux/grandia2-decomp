@@ -101,7 +101,7 @@ typedef struct {
 
 extern void FxTraceColoursInit(void);
 extern void FxTraceStart(Actor *unit, s32 weapon, TracePoint *points, s32 length, s32 steps);
-extern void FxTraceStopAll(s32 unit);
+extern void FxTraceStop(s32 unit);
 extern void FxTraceSetColors(s32 unit, s32 weapon, u32 from, u32 to);
 extern void FxTraceSetColorKind(s32 unit, s32 weapon, s32 kind);
 extern void FxTraceSetPoint(s32 unit, TracePoint *point);

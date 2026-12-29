@@ -4,6 +4,7 @@
 #include "btl_motion.h"
 #include "slots.h"
 #include "btl_files.h"
+#include "btl_camera.h"
 #include "btl_pad.h"
 #include "btl_sound.h"
 #include "btl_fx.h"
@@ -106,13 +107,6 @@ typedef struct {
 } Unit;
 
 typedef struct {
-    u8 unk0[0x20];
-    f32 x;
-    f32 y;
-    f32 z;
-} Arena;
-
-typedef struct {
     s32 unk0;
     f32 x;
     f32 y;
@@ -206,13 +200,10 @@ typedef struct {
 } TexInfo;
 
 extern s32 btlActingUnit;
-extern s32 btlCameraFacingYaw;
 extern s32 btlVictoryVariant;
-extern Arena btlCameraShot;
 extern s32 btlSpellPortraitStep;
 extern f32 BtlMotionKeyTime(Actor *, s32, s32);
-extern void CameraStart(s32, s32, void *, void (*)(void));
-extern void BtlCamProcCircleBehind(void);
+void BtlCamProcCircleBehind(BattleCamera *camera, CameraShot *shot);
 extern void ResultOpen(s32);
 extern s32 BtlMotionEventFind(Actor *, s32, s32 *);
 extern Model *ModelNodeGet(void *, s32 *);
@@ -369,10 +360,10 @@ void ActionPartyVictory(Actor *actor) {
     case 2:
         unit = ((Unit *)btlUnits);
         pos = UnitPartPosition(actor->index, 1);
-        limit = njSqrt((btlCameraShot.x - pos->x) * (btlCameraShot.x - pos->x) +
-                       (btlCameraShot.z - pos->z) * (btlCameraShot.z - pos->z)) -
+        limit = njSqrt((btlCameraShot.eye.x - pos->x) * (btlCameraShot.eye.x - pos->x) +
+                       (btlCameraShot.eye.z - pos->z) * (btlCameraShot.eye.z - pos->z)) -
                 200.0f;
-        angle = ANGLE(btlCameraShot.x - pos->x, btlCameraShot.z - pos->z) - 0x2000;
+        angle = ANGLE(btlCameraShot.eye.x - pos->x, btlCameraShot.eye.z - pos->z) - 0x2000;
         for (i = 0; i < 4; i++, unit++) {
             if (unit->hp >= 0x40 && i != actor->index) {
                 if (limit < njSqrt((unit->x - pos->x) * (unit->x - pos->x) + (unit->z - pos->z) * (unit->z - pos->z)) &&
@@ -452,7 +443,7 @@ void VictoryThrownDraw(Object *object) {
     njRotateY(0, object->angle);
     njRotateX(0, 0x4000);
     njCnkEasyDrawObject((u8 *)shape + 0x10);
-    (*(s32 (**)(void))njPopMatrixExSlot)();
+    njPopMatrixEx();
 }
 
 void VictoryPropDraw(SpriteObject *object) {
@@ -479,7 +470,7 @@ void VictoryTossedDraw(Actor *object) {
     njRotateY(0, object->angle);
     njRotateX(0, shape->unk48);
     njCnkEasyDrawObject(shape->model);
-    (*(s32 (**)(void))njPopMatrixExSlot)();
+    njPopMatrixEx();
 }
 
 void VictoryMotionLoad(Actor *object) {
@@ -599,5 +590,57 @@ void ResultPortraitLoad(Actor *actor) {
         }
         break;
     }
+    }
+}
+
+#define WORK(shot) ((Work *)(shot)->actor->work)
+
+/* The camera of a victory: from where it is to a view of the winner from the
+ * side they face, in the time of their pose; then it goes on turning slowly. */
+void BtlCamProcCircleBehind(BattleCamera *camera, CameraShot *shot) {
+    NJS_VECTOR spot;
+    f32 t;
+    f32 ease;
+    f32 rest;
+    f32 wave;
+    f32 length;
+    f32 blend;
+
+    if (shot->step == 0) {
+        spot = shot->actor->position;
+        spot.x += njSin(shot->actor->angle) * 10.0f;
+        spot.z += njCos(shot->actor->angle) * 10.0f;
+        t = shot->actor->frame < WORK(shot)->frames ? shot->actor->frame / WORK(shot)->frames : 1.0f;
+        ease = njSin((s32)(t * 16384.0f));
+        rest = 1.0f - ease;
+        length = njSqrt(spot.x * spot.x + spot.z * spot.z) * 0.002f * 2048.0f;
+        camera->pitch = (s32)(15872.0f - length) * ease + camera->fromPitch * rest;
+        if (camera->fromRoll < 0x8000) {
+            camera->roll = ease * 0.0f + camera->fromRoll * rest;
+        } else {
+            camera->roll = ease * 65536.0f + camera->fromRoll * rest;
+        }
+        rest = rest * (rest * rest);
+        ease = 1.0f - rest;
+        camera->target.x = spot.x * ease + camera->fromTarget.x * rest;
+        camera->target.y = 100.0f * ease + camera->fromTarget.y * rest;
+        camera->target.z = spot.z * ease + camera->fromTarget.z * rest;
+        wave = njCos((s32)(t * 16384.0f));
+        blend = 1.0f - wave;
+        camera->distance = 320.0f * blend + camera->fromDistance * wave;
+        wave = (njCos((s32)(t * 24576.0f)) + njCos(0x2000)) / (njCos(0x2000) + 1.0f);
+        blend = 1.0f - wave;
+        if (btlCameraFacingYaw & 1) {
+            camera->yaw = camera->fromYaw + (((btlCameraFacingYaw - camera->fromYaw) & 0xFFFF) * blend);
+        } else {
+            camera->yaw = camera->fromYaw - (((camera->fromYaw - btlCameraFacingYaw) & 0xFFFF) * blend);
+        }
+        if (t >= 1.0f) {
+            shot->step++;
+        }
+    } else if (btlCameraFacingYaw & 1) {
+        camera->yaw += 8;
+    } else {
+        camera->yaw -= 8;
     }
 }

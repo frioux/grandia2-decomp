@@ -42,3 +42,377 @@ s32 pvrLog2(s32 n) {
     }
     return -1;
 }
+
+typedef struct {
+    u8 pad0[6];
+    u16 format;
+    s32 group;
+    s32 unkC;
+    u32 width;
+    u32 height;
+} Texture;
+typedef struct {
+    u8 r, g, b, a;
+} Color;
+typedef struct {
+    s32 offset[11];
+} MipOffsets;
+typedef struct {
+    s32 offset[12];
+} MipOffsetsVq;
+extern const MipOffsets D_003FE090;
+extern const MipOffsetsVq D_003FE0C0;
+extern void pvrUnpackColor16(u16, u8 *, u8 *, u8 *, u8 *, s32);
+extern s32 pvrTwiddleToLinear(s32, s32);
+extern s32 pvrLog2(s32);
+extern s32 thTexTypeToPsm(s32);
+extern void scePrintf(const char *, ...);
+
+#define PUT_PIXEL(p, i)               \
+    ((u8 *)(p) + ((i) << 2))[0] = r; \
+    ((u8 *)(p) + ((i) << 2))[1] = g; \
+    ((u8 *)(p) + ((i) << 2))[2] = b; \
+    ((u8 *)(p) + ((i) << 2))[3] = a
+
+inline static s32 PixelTo16(u8 b, u8 g, u8 r, u8 a) {
+    s32 c = ((b << 7) & 0x7C00) | ((g << 2) & 0x3E0) | (r >> 3);
+    return a ? c | 0x8000 : c;
+}
+
+/* Convert a Dreamcast texture to the form the GS takes, at half its size:
+ * one pixel is taken of every two by two. size holds the pixels already done
+ * in its lower half and the columns wanted in its upper half. */
+s32 pvrConvTexture(Texture *tex, u16 *book, u8 *data, u8 *out, u32 size) {
+    s32 w;
+    s32 format;
+    s32 h;
+    u32 cols;
+    s32 psm;
+    s32 count = 1;
+    s32 x, y;
+    s32 index;
+    s32 step;
+    u32 pos;
+    s32 quad;
+    u8 r, g, b, a;
+    u8 *src = data;
+    Color *p;
+    u16 *q;
+
+    psm = thTexTypeToPsm(tex->group);
+    pos = 0;
+    cols = size >> 16;
+    size &= 0xFFFF;
+    format = tex->format;
+    w = tex->width;
+    h = tex->height;
+    if (cols == 0) {
+        cols = w;
+    }
+    if ((format & 0x7F00) == 0xD00) {
+        if (h < w) {
+            count = w / h;
+            w = h;
+        } else if (w < h) {
+            count = h / w;
+            h = w;
+        }
+    }
+    if ((format & 0x7F00) == 0x100) {
+        src = data + 6;
+        if ((u8)format != 2) {
+            src = data;
+        }
+    }
+    switch (format & 0x7F00) {
+        case 0x200:
+        case 0x1200: {
+                MipOffsets table = D_003FE090;
+
+                src += table.offset[pvrLog2(tex->width)];
+                if ((format & 0x7F00) == 0x1200) {
+                    src += 4;
+                }
+            }
+        case 0x100:
+        case 0x900:
+        case 0xD00:
+            for (; count != 0; count--) {
+                quad = 0;
+                for (y = 0; y < h; y += 2) {
+                    for (x = 0; x < cols; x += 2) {
+                        if ((u8)format == 6) {
+                            b = src[0];
+                            g = src[1];
+                            r = src[2];
+                            a = src[3] >> 1;
+                            step = 16;
+                        } else {
+                            pvrUnpackColor16(*(u16 *)src, &r, &g, &b, &a, format);
+                            step = (format & 0x7F00) == 0x900 ? 4 : 8;
+                        }
+                        src += step;
+                        if (pos >= size) {
+                            switch (format & 0x7F00) {
+                                case 0x100:
+                                case 0x200:
+                                case 0x1200:
+                                    switch (psm) {
+                                        case 0:
+                                            switch (quad) {
+                                                case 0:
+                                                    p = (Color *)out + pvrTwiddleToLinear((y * (w >> 1) + x) >> 1, w >> 1);
+                                                    PUT_PIXEL(p, 0);
+                                                    break;
+                                                case 1:
+                                                    PUT_PIXEL(p, w);
+                                                    break;
+                                                case 2:
+                                                    PUT_PIXEL(p, 1);
+                                                    break;
+                                                case 3:
+                                                    PUT_PIXEL(p, w + 1);
+                                                    break;
+                                            }
+                                            break;
+                                        case 2:
+                                            switch (quad) {
+                                                case 0:
+                                                    q = (u16 *)out + pvrTwiddleToLinear((y * (w >> 1) + x) >> 1, w >> 1);
+                                                    *q = PixelTo16(b, g, r, a);
+                                                    break;
+                                                case 1:
+                                                    q[w] = PixelTo16(b, g, r, a);
+                                                    break;
+                                                case 2:
+                                                    q[1] = PixelTo16(b, g, r, a);
+                                                    break;
+                                                case 3:
+                                                    q[w + 1] = PixelTo16(b, g, r, a);
+                                                    break;
+                                            }
+                                            break;
+                                    }
+                                    break;
+                                case 0xD00:
+                                    switch (psm) {
+                                        case 0:
+                                            switch (quad) {
+                                                case 0:
+                                                    p = (Color *)out + pvrTwiddleToLinear((y * (w >> 1) + x) >> 1, tex->width >> 1);
+                                                    PUT_PIXEL(p, 0);
+                                                    break;
+                                                case 1:
+                                                    PUT_PIXEL(p, tex->width);
+                                                    break;
+                                                case 2:
+                                                    PUT_PIXEL(p, 1);
+                                                    break;
+                                                case 3:
+                                                    PUT_PIXEL(p, tex->width + 1);
+                                                    break;
+                                            }
+                                            break;
+                                        case 2:
+                                            switch (quad) {
+                                                case 0:
+                                                    q = (u16 *)out + pvrTwiddleToLinear((y * (w >> 1) + x) >> 1, tex->width >> 1);
+                                                    *q = PixelTo16(b, g, r, a);
+                                                    break;
+                                                case 1:
+                                                    q[tex->width] = PixelTo16(b, g, r, a);
+                                                    break;
+                                                case 2:
+                                                    q[1] = PixelTo16(b, g, r, a);
+                                                    break;
+                                                case 3:
+                                                    q[tex->width + 1] = PixelTo16(b, g, r, a);
+                                                    break;
+                                            }
+                                            break;
+                                    }
+                                    break;
+                                case 0x900:
+                                    switch (psm) {
+                                        case 0:
+                                            p = (Color *)out + ((y * (w >> 1) + x) >> 1);
+                                            PUT_PIXEL(p, 0);
+                                            break;
+                                        case 2:
+                                            ((u16 *)out)[(y * (w >> 1) + x) >> 1] = PixelTo16(b, g, r, a);
+                                            break;
+                                    }
+                                    break;
+                            }
+                        }
+                        pos += step;
+                    }
+                    if (cols != w) {
+                        src += step * ((w - cols) >> 1);
+                        pos += step * ((w - cols) >> 1);
+                    }
+                    step = 0;
+                    if ((format & 0x7F00) == 0x900) {
+                        if ((u8)format == 6) {
+                            step = w * 4;
+                        } else {
+                            step = w * 2;
+                        }
+                    }
+                    src += step;
+                    pos += step;
+                }
+                if ((format & 0x7F00) == 0xD00) {
+                    if (tex->width > tex->height) {
+                        if ((u8)format == 6) {
+                            out += (tex->height >> 1) * 4;
+                        } else {
+                            out += (tex->height >> 1) * 2;
+                        }
+                    } else if (tex->width < tex->height) {
+                        if ((u8)format == 6) {
+                            out += (tex->width >> 1) * (tex->width >> 1) * 4;
+                        } else {
+                            out += (tex->width >> 1) * (tex->width >> 1) * 2;
+                        }
+                    }
+                }
+            }
+            break;
+        case 0x400:
+        case 0x1100: {
+                MipOffsetsVq table = D_003FE0C0;
+
+                src += table.offset[pvrLog2(tex->width)];
+            }
+        case 0x300:
+        case 0x1000:
+            for (y = 0; y < h; y += 2) {
+                for (x = 0; x < cols; x += 2) {
+                    if (pos >= size) {
+                        pvrUnpackColor16(book[*src * 4], &r, &g, &b, &a, format);
+                        switch (psm) {
+                            case 0:
+                                p = (Color *)out + pvrTwiddleToLinear((y * (w >> 1) + x) >> 1, w >> 1);
+                                PUT_PIXEL(p, 0);
+                                break;
+                            case 2:
+                                ((u16 *)out)[pvrTwiddleToLinear((y * (w >> 1) + x) >> 1, w >> 1)] = PixelTo16(b, g, r, a);
+                                break;
+                        }
+                    }
+                    src++;
+                    pos++;
+                }
+                if (cols != w) {
+                    src += (w - cols) >> 1;
+                    pos += (w - cols) >> 1;
+                }
+            }
+            break;
+        case 0x500:
+            if (cols != w) {
+                scePrintf(STR_003FE0F0, cols, w);
+                for (;;) {
+                }
+            }
+            if (tex->width != tex->height) {
+                if (h < w) {
+                    count = w / h;
+                    w = h;
+                } else if (w < h) {
+                    count = h / w;
+                    h = w;
+                }
+            }
+            for (; count != 0; count--) {
+                for (x = 0; x < w * h; x += 4) {
+                    for (y = 0; y < 4; y++) {
+                        if (pos >= size) {
+                            if (y == 0) {
+                                index = pvrTwiddleToLinear(x, w);
+                            }
+                            switch (y) {
+                                case 0:
+                                    out[index >> 1] = *src & 0xF;
+                                    break;
+                                case 1:
+                                    out[(index + w) >> 1] = *src++ >> 4;
+                                    break;
+                                case 2:
+                                    out[(index + 1) >> 1] |= (*src & 0xF) << 4;
+                                    break;
+                                case 3:
+                                    out[(index + w + 1) >> 1] |= *src++ & 0xF0;
+                                    break;
+                            }
+                        } else if (y & 1) {
+                            src++;
+                            pos++;
+                        }
+                    }
+                }
+                if (tex->width != tex->height) {
+                    if (tex->height < tex->width) {
+                        out += tex->height >> 1;
+                    } else if (tex->width < tex->height) {
+                        out += (tex->width * tex->width) >> 1;
+                    }
+                }
+            }
+            break;
+        case 0x700:
+            if (cols != w) {
+                scePrintf(STR_003FE120, cols, w);
+                for (;;) {
+                }
+            }
+            if (tex->width != tex->height) {
+                if (h < w) {
+                    count = w / h;
+                    w = h;
+                } else if (w < h) {
+                    count = h / w;
+                    h = w;
+                }
+            }
+            for (; count != 0; count--) {
+                for (x = 0; x < w * h; x += 4) {
+                    for (y = 0; y < 4; y++) {
+                        if (pos >= size) {
+                            if (y == 0) {
+                                index = pvrTwiddleToLinear(x, w);
+                                out[index] = *src;
+                            } else {
+                                switch (y) {
+                                    case 1:
+                                        (out + index)[w] = *src;
+                                        break;
+                                    case 2:
+                                        (out + index)[1] = *src;
+                                        break;
+                                    case 3:
+                                        (out + (w + index))[1] = *src;
+                                        break;
+                                }
+                            }
+                        }
+                        src++;
+                        pos++;
+                    }
+                }
+                if (tex->width != tex->height) {
+                    if (tex->height < tex->width) {
+                        out += tex->height;
+                    } else if (tex->width < tex->height) {
+                        out += tex->width * tex->width;
+                    }
+                }
+            }
+            break;
+        default:
+            scePrintf(STR_003FE150, format & 0x7F00);
+            break;
+    }
+    return 1;
+}
