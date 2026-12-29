@@ -1083,3 +1083,26 @@ field func_001E3B08 OccGetCount the count of occTable
 field func_001E0B60 EvtAreaGetCount the count of evtAreas
 field ScriptFlagSet EvtScnrFlagSet the donor tree's name for it, kept over the second one
 field ScriptFlagTest EvtScnrFlagGet the donor tree's name for it, kept over the second one
+all func_0027C250 sceDmaGetChan paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001B7F60 EvtMsgTileGridClear paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001D5238 ChrTenantFindById paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001D9140 ChrTenantOpRestartAi paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001DB880 MapWallGet paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001E1B18 EvtAreaGet paired with the donor tree's function of this name (4 pairings), checked against what it does
+field func_001E3A48 MapPathClearSlots paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001E4248 OccWakeById paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001EE558 OccShakeForward paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001F6940 FldMoveCmdAlloc paired with the donor tree's function of this name (15 pairings), checked against what it does
+field func_001F6A20 FldMoveCmdGlobalCancelKind paired with the donor tree's function of this name (2 pairings), checked against what it does
+field func_001F6AF8 FldMoveCmdGlobalAppend paired with the donor tree's function of this name (11 pairings), checked against what it does
+field func_001F7CB0 FldMoveCmdGlobalAdd32 paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001FD830 MapEntranceGetCurrent paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_0020DD80 FldObjGet paired with the donor tree's function of this name (25 pairings), checked against what it does
+field func_00213CA8 CamScrStart paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_00229B20 GphWipeStop paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_00229AF8 GphWipeStart paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_001F35D8 FldCalcYaw paired with the donor tree's function of this name (1 pairing), checked against what it does
+field func_00216C98 ChrModelFindPart paired with the donor tree's function of this name (16 pairings), checked against what it does
+battle func_001250C8 EnvShadowSetLightBlend paired with the donor tree's function of this name (1 pairing), checked against what it does
+battle func_0012C2A0 PtclBtlDustGroupFindFree paired with the donor tree's function of this name (1 pairing), checked against what it does
+battle func_0012CC70 PtclBtlDustPuffUpdate paired with the donor tree's function of this name (1 pairing), checked against what it does

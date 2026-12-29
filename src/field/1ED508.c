@@ -37,10 +37,10 @@ typedef struct GphModel {
     f32 blend;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccPartPairForward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
@@ -161,12 +161,12 @@ void OccPartPairForward(OccEntry *o) {
     s16 *part;
 
     part = s->part;
-    e = func_0020DD80((( OccPartPair *)((u8 *)(o) + 0x20))->id);
+    e = FldObjGet((( OccPartPair *)((u8 *)(o) + 0x20))->id);
     for (i = 0; i < 2; i++) {
         if (*(s16 *)((i << 1) + (u8 *)part) == 0) {
             nodes[i] = ((void *)0);
         } else {
-            nodes[i] = func_00216C98(e, part[i]);
+            nodes[i] = ChrModelFindPart(e, part[i]);
         }
         if (nodes[i] == ((void *)0)) {
             continue;

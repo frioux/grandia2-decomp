@@ -30,7 +30,7 @@ typedef struct {
     u8 data[1];
 } S2183D0Entry;
 
-extern u8 *func_00216C98(s32, s32);
+extern u8 *ChrModelFindPart(s32, s32);
 extern S2183D0Entry *func_0021E8B0(u8 *);
 extern S2183D0Entry *func_0021E870(void);
 
@@ -40,7 +40,7 @@ void func_002183D0(S2183D0 *arg0, s32 arg1, s32 arg2) {
 
     if (arg1 != 0) {
         arg0->unk3 |= 2;
-        key = func_00216C98(arg1, arg2);
+        key = ChrModelFindPart(arg1, arg2);
         if (key != 0) {
             e = func_0021E8B0(key);
             if (e == 0) {

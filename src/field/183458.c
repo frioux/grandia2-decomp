@@ -71,7 +71,7 @@ extern s8 D_00239809;
 extern Hta *D_00245A18;
 extern s32 func_001E0B20(void);
 extern void func_001E0B30(s32);
-extern Hta *func_001E1B18(s32);
+extern Hta *EvtAreaGet(s32);
 extern void func_001E1C48(Hta *);
 
 void DebugHtaPage(void) {
@@ -130,7 +130,7 @@ void DebugHtaPage(void) {
     njPrint(0x20006, STR_0023D970, D_00236B00[func_001E0B20()]);
     njPrint(0x20007, STR_0023D980, D_00236B10);
     for (i = 0; i < 3; i++) {
-        D_00245A18 = func_001E1B18(D_00236B10 + i);
+        D_00245A18 = EvtAreaGet(D_00236B10 + i);
         if (D_00245A18 != 0) {
             s32 column = (i * 13 + 2) << 16;
             f32 x, y, z;

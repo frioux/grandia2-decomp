@@ -18,7 +18,7 @@ void func_01A01AC0(s32 a0) {
     case 0:
         M(f32, v8, 0x14) = njSin(((M(s32, v8, 0x8)) * 0x800));
         M(f32, v8, 0x24) = (((f32)(M(s32, v8, 0x8))) / 8.0f);
-        func_001250C8(M(f32, v8, 0x24));
+        EnvShadowSetLightBlend(M(f32, v8, 0x24));
         if (M(s32, v8, 0x8) >= 8) {
             M(s32, v8, 0x4)++;
             M(s32, v8, 0x8) = 0;
@@ -40,10 +40,10 @@ void func_01A01AC0(s32 a0) {
         if (*(f32 *)v8 <= 0.0f) {
             func_00121848(M(s32, v8, 0x20));
             M(s32, v8, 0x20) = -1;
-            func_001250C8(0.0f);
+            EnvShadowSetLightBlend(0.0f);
             M(s32, v8, 0x4) = 0;
         } else {
-            func_001250C8(M(f32, v8, 0x24));
+            EnvShadowSetLightBlend(M(f32, v8, 0x24));
         }
         break;
     }

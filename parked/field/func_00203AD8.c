@@ -100,10 +100,10 @@ typedef struct Holder {
 void func_00228790(s32);
 Emitter *func_002287B0(s32);
 Piece *func_00228740(s32);
-void *func_0020DD80(s32);
+void *FldObjGet(s32);
 Holder *func_001D5200(s32);
 Holder *func_0020D248(s32);
-void *func_00216C98(void *, s32);
+void *ChrModelFindPart(void *, s32);
 Ring *func_0021E8B0(void *);
 Ring *func_0021E870(void);
 
@@ -176,7 +176,7 @@ void func_00203AD8(Desc *descs, s32 n) {
 
             switch (d->follow) {
             case 1:
-                model = func_0020DD80(d->target);
+                model = FldObjGet(d->target);
                 break;
             case 2:
                 model = func_001D5200(d->target)->model;
@@ -185,7 +185,7 @@ void func_00203AD8(Desc *descs, s32 n) {
                 model = func_0020D248(d->target)->model24;
                 break;
             }
-            part = func_00216C98(model, d->part);
+            part = ChrModelFindPart(model, d->part);
             if (part != 0) {
                 ring = func_0021E8B0(part);
                 if (ring == 0) {

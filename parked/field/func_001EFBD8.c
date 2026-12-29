@@ -21,13 +21,13 @@ typedef struct OccAnim {
     s16 state;
 } OccAnim;
 
-void *func_0020DD80(s32);
+void *FldObjGet(s32);
 void OccEnd(OccEntry *);
 void func_002346A8(void *, s32, s32, s32);
 
 void func_001EFBD8(OccEntry *o) {
     OccAnim *s = (OccAnim *)((u8 *)(o) + 0x20);
-    void *m = func_0020DD80(((OccAnim *)((u8 *)(o) + 0x20))->id);
+    void *m = FldObjGet(((OccAnim *)((u8 *)(o) + 0x20))->id);
     s32 first;
     s32 next;
     s32 mid;

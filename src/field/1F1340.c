@@ -37,11 +37,11 @@ typedef struct GphModel {
 } GphModel;
 
 struct VuVec3;
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
 struct VuVec3;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccPartCollapseBackward(s16 *);
 
 typedef f32 FVECTOR[3];
@@ -164,7 +164,7 @@ void OccPartCollapseBackward(s16 *arg0) {
     GphPart *o;
 
     if (obj->timer <= 0) {
-        m = func_0020DD80(a->id);
+        m = FldObjGet(a->id);
         j = 0;
         for (i = a->first; i <= a->last; i++, j++) {
             if (a->expand == 0) {
@@ -176,7 +176,7 @@ void OccPartCollapseBackward(s16 *arg0) {
                 v.y = 0.0f;
                 v.z = 0.0f;
             }
-            func_001E6EB8(func_00216C98(m, i), &v);
+            func_001E6EB8(ChrModelFindPart(m, i), &v);
         }
     }
 }

@@ -17,9 +17,9 @@ typedef struct OccUv {
     f32 v;
 } OccUv;
 
-void *func_0020DD80(s16);
+void *FldObjGet(s16);
 UvPart *func_0021C850(void *, s32);
-UvPart *func_00216C98(void *, s32);
+UvPart *ChrModelFindPart(void *, s32);
 void func_001E7828(UvPart *, s32, s32);
 
 void func_001F0330(u8 *arg0) {
@@ -28,7 +28,7 @@ void func_001F0330(u8 *arg0) {
     s32 i;
     UvPart *o;
 
-    m = func_0020DD80(((OccUv *)(arg0 + 0x20))->id);
+    m = FldObjGet(((OccUv *)(arg0 + 0x20))->id);
     if (m == 0) {
         return;
     }
@@ -52,7 +52,7 @@ void func_001F0330(u8 *arg0) {
         }
     } else {
         for (i = a->part; i <= a->last; i++) {
-            o = func_00216C98(m, i);
+            o = ChrModelFindPart(m, i);
             if (o != 0) {
                 if (a->u != 0.0f || a->v != 0.0f) {
                     func_001E7828(o, 0x82, 1);

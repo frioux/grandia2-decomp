@@ -85,10 +85,10 @@ typedef struct SwCam {
 
 typedef f32 Vec4[4] __attribute__((aligned(16)));
 
-SwModel *func_0020DD80(s32);
-SwPart *func_00216C98(void *, s32);
+SwModel *FldObjGet(s32);
+SwPart *ChrModelFindPart(void *, s32);
 void OccPartTreeSetFlags(void *, s32, s32);
-void *func_001E1B18(s32);
+void *EvtAreaGet(s32);
 void func_001E2128(void *);
 void func_001E2138(void *);
 s32 func_001E2148(void *);
@@ -138,10 +138,10 @@ void func_001EAD90(OccEntry *o) {
         switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
         case 0:
             if (o->flags & 0x100) {
-                c = func_0020DD80(s->id);
+                c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(c, i);
+                        e = ChrModelFindPart(c, i);
                         if (e != 0) {
                             e->flags |= 8;
                             if (o->flags & 0x200) {
@@ -154,7 +154,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = func_0020DD80(s->id + i);
+                SwModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
                     c->flags |= 8;
                 }
@@ -163,7 +163,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
                     func_001E2138(h);
                 }
@@ -204,7 +204,7 @@ void func_001EAD90(OccEntry *o) {
                 m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(m->model, i);
+                        e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
                             e->flags |= 8;
                             if (o->flags & 0x200) {
@@ -229,7 +229,7 @@ void func_001EAD90(OccEntry *o) {
                 n = func_0020D248(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(n->model, i);
+                        e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
                             e->flags |= 8;
                             if (o->flags & 0x200) {
@@ -323,10 +323,10 @@ void func_001EAD90(OccEntry *o) {
         switch (((OccSwitch *)((u8 *)(o) + 0x20))->target) {
         case 0:
             if (o->flags & 0x100) {
-                SwModel *c = func_0020DD80(s->id);
+                SwModel *c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(c, i);
+                        e = ChrModelFindPart(c, i);
                         if (e != 0) {
                             e->flags &= ~8;
                             if (o->flags & 0x200) {
@@ -339,7 +339,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = func_0020DD80(s->id + i);
+                SwModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
                     c->flags &= ~8;
                 }
@@ -348,7 +348,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
                     func_001E2128(h);
                 }
@@ -385,7 +385,7 @@ void func_001EAD90(OccEntry *o) {
                 m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(m->model, i);
+                        e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
                             e->flags &= ~8;
                             if (o->flags & 0x200) {
@@ -410,7 +410,7 @@ void func_001EAD90(OccEntry *o) {
                 n = func_0020D248(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(n->model, i);
+                        e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
                             e->flags &= ~8;
                             if (o->flags & 0x200) {
@@ -517,10 +517,10 @@ void func_001EAD90(OccEntry *o) {
         switch (s->target) {
         case 0:
             if (o->flags & 0x100) {
-                c = func_0020DD80(s->id);
+                c = FldObjGet(s->id);
                 if (c != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(c, i);
+                        e = ChrModelFindPart(c, i);
                         if (e != 0) {
                             e->flags ^= 8;
                             if (o->flags & 0x200) {
@@ -533,7 +533,7 @@ void func_001EAD90(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i <= s->last; i++) {
-                SwModel *c = func_0020DD80(s->id + i);
+                SwModel *c = FldObjGet(s->id + i);
                 if (c != 0) {
                     c->flags ^= 8;
                 }
@@ -542,7 +542,7 @@ void func_001EAD90(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *h = func_001E1B18(s->id + i);
+                void *h = EvtAreaGet(s->id + i);
                 if (h != 0) {
                     if (func_001E2148(h) == 0) {
                         func_001E2128(h);
@@ -585,7 +585,7 @@ void func_001EAD90(OccEntry *o) {
                 m = ChrTenantGet(s->id);
                 if (m != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(m->model, i);
+                        e = ChrModelFindPart(m->model, i);
                         if (e != 0) {
                             e->flags ^= 8;
                             if (o->flags & 0x200) {
@@ -610,7 +610,7 @@ void func_001EAD90(OccEntry *o) {
                 n = func_0020D248(s->id);
                 if (n != 0) {
                     for (i = s->part; i <= s->last; i++) {
-                        e = func_00216C98(n->model, i);
+                        e = ChrModelFindPart(n->model, i);
                         if (e != 0) {
                             e->flags ^= 8;
                             if (o->flags & 0x200) {

@@ -38,7 +38,7 @@ extern void MtxScaleV(u8 *angle);
 extern void MtxTransformFull(f32 *v, f32 *out);
 extern Thing1D1B78 *D_00246D84;
 extern s32 EvtAreaGetCount(void);
-extern Thing1D1B78 *func_001E1B18(s32 index);
+extern Thing1D1B78 *EvtAreaGet(s32 index);
 extern void func_001DF7C8(f32 *point, void *arg1, Thing1D1B78 *thing, f32 radius);
 
 s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
@@ -102,7 +102,7 @@ s32 func_001D1B78(void *arg0, Box1D1B78 *box) {
     out = points[0];
     for (i = 0; i < 8; i++) {
         for (j = 0; j < n; j++) {
-            Thing1D1B78 *t = func_001E1B18(j);
+            Thing1D1B78 *t = EvtAreaGet(j);
             do {
             }
             while (0);

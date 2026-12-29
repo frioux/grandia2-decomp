@@ -3,7 +3,7 @@
 extern u8 *func_001D5200(s32);
 extern u8 *func_001F3BD0(s16);
 extern u8 *func_0020D248(s32);
-extern u8 *func_0020DD80(s32);
+extern u8 *FldObjGet(s32);
 
 /* the model of a character, object or effect, by kind and number */
 u8 *DebugFindModel(s32 kind, s32 id) {
@@ -26,7 +26,7 @@ u8 *DebugFindModel(s32 kind, s32 id) {
         }
         break;
     case 2:
-        model = func_0020DD80(id);
+        model = FldObjGet(id);
         break;
     case 3:
         owner = func_001F3BD0(id);

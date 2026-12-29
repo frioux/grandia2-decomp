@@ -36,8 +36,8 @@ typedef struct GphModel {
     f32 blend;
 } GphModel;
 
-struct GphPart *func_00216C98(struct GphModel *, s32);
-struct GphModel *func_0020DD80(s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
+struct GphModel *FldObjGet(s32);
 f32 OccEase(s32, f32);
 void OccPartCollapseForward(u8 *);
 f32 OccRandSpread(f32);
@@ -71,7 +71,7 @@ void OccPartCollapseForward(u8 *arg0) {
     f32 f;
     GphPart *o;
 
-    m = func_0020DD80(a->id);
+    m = FldObjGet(a->id);
     if (a->expand == 0) {
         st = ++a->frame >= a->time;
     } else {
@@ -105,6 +105,6 @@ void OccPartCollapseForward(u8 *arg0) {
                 v[k] += OccRandSpread(a->jitter[k]);
             }
         }
-        func_001E6EB8(func_00216C98(m, i), v);
+        func_001E6EB8(ChrModelFindPart(m, i), v);
     }
 }

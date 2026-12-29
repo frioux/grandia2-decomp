@@ -63,7 +63,7 @@ extern s32 D_002397F4;
 void func_001CEDF8(s32);
 Member *func_001CEE38(s32);
 Foe *ChrTenantGet(s32);
-Prop *func_0020DD80(s32);
+Prop *FldObjGet(s32);
 Member *func_0020D248(s32);
 f32 *func_001CCAD0(void);
 s32 func_001E1200(f32 *, Area *, f32);
@@ -146,7 +146,7 @@ void func_001E0B70(void) {
             }
             if (a->check & 8) {
                 for (j = a->start; j < a->start + a->count; j++) {
-                    q = func_0020DD80(j);
+                    q = FldObjGet(j);
                     if (q == 0) {
                         break;
                     }

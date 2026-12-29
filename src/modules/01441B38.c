@@ -80,7 +80,7 @@ void func_01441B38(s32 a0) {
     case 3:
         func_014400B8(1, 0, 0, a0);
         M(f32, v4, 0x30c) = (M(f32, v4, 0x30c) + 0.015625f);
-        func_001250C8(M(f32, v4, 0x30c));
+        EnvShadowSetLightBlend(M(f32, v4, 0x30c));
         if (1.0f <= M(f32, v4, 0x30c)) {
             if ((njSqrt((((M(f32, v8, 0x80) - M(f32, v4, 0x324)) * (M(f32, v8, 0x80) - M(f32, v4, 0x324))) + ((M(f32, v8, 0x88) - M(f32, v4, 0x32c)) * (M(f32, v8, 0x88) - M(f32, v4, 0x32c))))) < 512.0f)) {
                 CameraStart(0, 0, v8, func_014438A0);
@@ -151,12 +151,12 @@ void func_01441B38(s32 a0) {
             }
         } else {
             if (M(s32, a0, 0xc) < 96) {
-                func_001250C8((((f32)(96 - (M(s32, a0, 0xc)))) / 32.0f));
+                EnvShadowSetLightBlend((((f32)(96 - (M(s32, a0, 0xc)))) / 32.0f));
                 M(f32, v4, 0x320) = ((((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f) * (((f32)(96 - (M(s32, a0, 0xc)))) / 32.0f));
             } else if (M(s32, a0, 0xc) == 96) {
                 M(s32, M(s32, a0, 0x18), 0x50)++;
                 M(s32, M(s32, a0, 0x18), 0x54) = 0;
-                func_001250C8(0.0f);
+                EnvShadowSetLightBlend(0.0f);
                 M(s32, v4, 0x320) = 0;
             }
             if (M(s32, a0, 0xc) >= 160) {

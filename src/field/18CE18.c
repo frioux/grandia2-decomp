@@ -16,7 +16,7 @@ extern void func_0018DA38(void);
 extern void func_0018E548(void);
 extern s32 func_0018E580(void);
 extern s32 FieldGetState(void);
-extern void func_00213CA8(s32);
+extern void CamScrStart(s32);
 extern u8 *CamScrGet(s32);
 extern s32 func_00213F20(void);
 
@@ -108,7 +108,7 @@ void DebugCameraScriptPage(void) {
                         D_0023AE68 |= 1;
                     } else {
                         D_0023AE68 |= 2;
-                        func_00213CA8(D_00236C44);
+                        CamScrStart(D_00236C44);
                     }
                 }
                 break;

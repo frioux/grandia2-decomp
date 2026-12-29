@@ -62,11 +62,11 @@ typedef struct RotFlare {
     f32 angle;
 } RotFlare;
 
-void *func_0020DD80(s32);
-void *func_00216C98(void *, s32);
+void *FldObjGet(s32);
+void *ChrModelFindPart(void *, s32);
 void func_001E7120(void *, f32 *);
 void func_001E69B0(void *, f32 *);
-RotArea *func_001E1B18(s32);
+RotArea *EvtAreaGet(s32);
 RotChr *ChrTenantGet(s16);
 RotEnemy *func_0020D248(s16);
 RotEnemy *func_001CEE38(s16);
@@ -99,12 +99,12 @@ void func_001E9178(OccEntry *o) {
     case 4:
         switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
         case 0: {
-            void *m = func_0020DD80(s->id);
+            void *m = FldObjGet(s->id);
             if (m == 0) {
                 goto fail;
             }
             if (o->flags & 0x100) {
-                void *p = func_00216C98(m, s->part);
+                void *p = ChrModelFindPart(m, s->part);
                 if (p == 0) {
                     goto fail;
                 }
@@ -117,7 +117,7 @@ void func_001E9178(OccEntry *o) {
             break;
         }
         case 1: {
-            RotArea *a = func_001E1B18(s->id);
+            RotArea *a = EvtAreaGet(s->id);
             if (a == 0) {
                 goto fail;
             }

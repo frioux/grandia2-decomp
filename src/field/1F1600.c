@@ -237,7 +237,7 @@ typedef struct MotChr {
 } MotChr;
 
 void OccEnd(OccEntry *);
-MotModel *func_0020DD80(s16);
+MotModel *FldObjGet(s16);
 MotChr *ChrTenantGet(s16);
 MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
@@ -253,7 +253,7 @@ void OccMotionTimedForwardStart(OccEntry *obj) {
 
     switch (a->target) {
     case 0:
-        m = func_0020DD80(a->id);
+        m = FldObjGet(a->id);
         if (m == 0) {
             OccEnd(obj);
             return;

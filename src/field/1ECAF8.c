@@ -53,7 +53,7 @@ typedef struct RootStep {
     s32 rot[3];
 } RootStep;
 
-MotModel *func_0020DD80(s16);
+MotModel *FldObjGet(s16);
 MotChr *ChrTenantGet(s16);
 MotEnemy *func_0020D248(s16);
 MotEnemy *func_001CEE38(s16);
@@ -82,7 +82,7 @@ void func_001ECAF8(OccEntry *o) {
     case 0:
         switch (s->target) {
         case 0:
-            m = func_0020DD80(s->id);
+            m = FldObjGet(s->id);
             if (m != 0) {
                 break;
             }

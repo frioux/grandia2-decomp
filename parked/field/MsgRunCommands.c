@@ -288,16 +288,16 @@ void MenuSetupStatusLabels(void);
 void func_001A3E50(s32 a);
 void func_001B74A8(s32 arg);
 void func_001B7E70(void);
-void func_001B7F60(void);
+void EvtMsgTileGridClear(void);
 s32 func_001C8838(s32 member, u16 arg);
 void func_001C8878(u8 a, s32 member);
 void func_001C8998(Member *m, s32 a, u16 b, s32 c);
 void func_001C9288(Member *m, s32 a, s32 b, s32 c, s32 d);
 void ChrTenantSetArea(s32 a, u8 b);
-s32 func_001D5238(u8 a);
+s32 ChrTenantFindById(u8 a);
 s32 func_001D5278(u16 a, u8 b);
 u8 *OccFindById(s32 id);
-void func_001E4248(s16 id);
+void OccWakeById(s16 id);
 void OccMapJumpRequest(s32 id, u16 a, u16 b);
 s8 *OccsFindById(s32 id);
 void OccsWakeById(s16 id);
@@ -306,7 +306,7 @@ void FldMoveCmdGlobalAdd12(s32 a, f32 b);
 s32 func_001FB0E8(s32 arg);
 void func_00204B60(s32 arg);
 void func_00204BB8(s32 arg);
-void func_00213CA8(s32 arg);
+void CamScrStart(s32 arg);
 void func_0020CCB0(u8 member);
 void func_0020CD48(u8 member);
 void func_0020CE58(u8 member, u8 arg);
@@ -381,7 +381,7 @@ void MsgRunCommands(void) {
                 b[1] = *(gMsgCursor++);
                 switch (b[0]) {
                 case 0:
-                    func_001E4248(D_00236E12 + b[1]);
+                    OccWakeById(D_00236E12 + b[1]);
                     return;
                 case 1:
                     OccsWakeById(D_00236E12 + b[1]);
@@ -451,7 +451,7 @@ void MsgRunCommands(void) {
                     b[1] = *(gMsgCursor++);
                     b[2] = *(gMsgCursor++);
                     ScriptVarWrite(0, 0x120, b[1]);
-                    func_001FB0E8(func_001D5238(b[2]));
+                    func_001FB0E8(ChrTenantFindById(b[2]));
                     gMsgCursor += 2;
                     return;
                 case 6:
@@ -517,7 +517,7 @@ void MsgRunCommands(void) {
             } else
                 if (b[0] == 2) {
                 b[1] = *(gMsgCursor++);
-                func_00213CA8(b[1]);
+                CamScrStart(b[1]);
             } else
                 if (b[0] == 3) {
                 b[1] = *(gMsgCursor++);
@@ -965,11 +965,11 @@ void MsgRunCommands(void) {
                 }
             }
                 if (b[0] == 1) {
-                func_001B7F60();
+                EvtMsgTileGridClear();
                 TextFill(gTextWork, 0, 0x10000);
             } else
                 if (b[0] != 0x20) {
-                func_001B7F60();
+                EvtMsgTileGridClear();
                 TextFill(gTextWork, 0, 0x20000);
             }
                 if (b[0] == 0) {

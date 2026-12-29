@@ -43,13 +43,13 @@ typedef struct MoveFlare {
     f32 pos[2];
 } MoveFlare;
 
-void *func_0020DD80(s32);
-void *func_00216C98(void *, s32);
+void *FldObjGet(s32);
+void *ChrModelFindPart(void *, s32);
 void func_001E70E0(void *, f32 *);
 void func_001E6EB8(void *, f32 *);
 void func_001E6970(void *, f32 *);
 void func_001E6700(void *, f32 *);
-void *func_001E1B18(s32);
+void *EvtAreaGet(s32);
 void func_001E7890(void *, f32 *);
 void func_001E7850(void *, f32 *);
 void *FldPointLightGet(s32);
@@ -104,12 +104,12 @@ void func_001E8A68(OccEntry *o) {
         switch (s->target) {
         case 0:
             if (o->flags & 0x100) {
-                model = func_0020DD80(s->id);
+                model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
                 }
                 for (i = s->part; i <= s->last; i++) {
-                    void *p = func_00216C98(model, i);
+                    void *p = ChrModelFindPart(model, i);
                     if (p != 0) {
                         func_001E70E0(p, v);
                         for (k = 0; k < 3; k++) {
@@ -122,7 +122,7 @@ void func_001E8A68(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                    void *m = func_0020DD80(s->id + i);
+                    void *m = FldObjGet(s->id + i);
                     if (m != 0) {
                         func_001E6970(m, v);
                         for (k = 0; k < 3; k++) {
@@ -137,7 +137,7 @@ void func_001E8A68(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i <= s->last; i++) {
-                void *m = func_001E1B18(s->id + i);
+                void *m = EvtAreaGet(s->id + i);
                 if (m != 0) {
                     func_001E7890(m, v);
                     for (k = 0; k < 3; k++) {
@@ -212,16 +212,16 @@ void func_001E8A68(OccEntry *o) {
         switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
         case 0:
         {
-            void *h = func_0020DD80(s->id);
+            void *h = FldObjGet(s->id);
             if (o->flags & 0x100) {
-                func_001E6EB8(func_00216C98(h, s->part), v);
+                func_001E6EB8(ChrModelFindPart(h, s->part), v);
             } else {
                 func_001E6700(h, v);
             }
             break;
         }
         case 1:
-            func_001E7850(func_001E1B18(s->id), v);
+            func_001E7850(EvtAreaGet(s->id), v);
             break;
         case 2:
             break;

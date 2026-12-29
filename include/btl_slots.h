@@ -348,8 +348,8 @@ extern unsigned char func_0012D148Slot[];
 #define func_0012D148 (*(s32 (**)(s32))func_0012D148Slot)
 extern unsigned char func_00125098Slot[];
 #define func_00125098 (*(s32 (**)(s32))func_00125098Slot)
-extern unsigned char func_001250C8Slot[];
-#define func_001250C8 (*(s32 (**)(f32))func_001250C8Slot)
+extern unsigned char EnvShadowSetLightBlendSlot[];
+#define EnvShadowSetLightBlend (*(s32 (**)(f32))EnvShadowSetLightBlendSlot)
 extern unsigned char SePlayHeldSlot[];
 #define SePlayHeld (*(s32 (**)(s32, s32))SePlayHeldSlot)
 extern unsigned char func_001191E8Slot[];

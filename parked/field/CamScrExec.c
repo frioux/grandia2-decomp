@@ -30,7 +30,7 @@ extern s32 D_249278;
 extern s8 D_002397FE;
 extern s32 D_0023AE68;
 extern s32 func_001F33D8();
-extern s16 func_001F7CB0();
+extern s16 FldMoveCmdGlobalAdd32();
 extern u8 * func_001FCDD8();
 extern s16 func_001FCDE8();
 extern f32 func_002112B0();
@@ -176,7 +176,7 @@ block_118:
                 D_0023AE64 += 8;
                 goto block_125;
             case 0x10023:                           
-                func_001F7CB0(D_0023AE64 + 4, (f32) (*(s32 *)((u8 *)(D_0023AE64) + 0x14)), (f32) (*(s32 *)((u8 *)(D_0023AE64) + 0x10)));
+                FldMoveCmdGlobalAdd32(D_0023AE64 + 4, (f32) (*(s32 *)((u8 *)(D_0023AE64) + 0x14)), (f32) (*(s32 *)((u8 *)(D_0023AE64) + 0x10)));
                 D_0023AE64 += 0x18;
                 goto block_125;
             default:                                
@@ -185,7 +185,7 @@ block_118:
                 case 0x10025:                       
                     temp_s0_2 = D_0023AE64 + 4;
                     temp_f20 = func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0x14)));
-                    func_001F7CB0(temp_s0_2, temp_f20, func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0x10))));
+                    FldMoveCmdGlobalAdd32(temp_s0_2, temp_f20, func_002112B0((*(s32 *)((u8 *)(D_0023AE64) + 0x10))));
                     D_0023AE64 += 0x18;
                     goto block_125;
                 case 0x10024:                       

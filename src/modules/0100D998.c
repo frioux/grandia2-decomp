@@ -65,7 +65,7 @@ void func_0100D998(s32 a0) {
             if (M(f32, v8, 0x58) <= 0.0f) {
                 func_00121848(M(s32, v8, 0x68));
                 M(s32, v8, 0x68) = -1;
-                func_001250C8(0.0f);
+                EnvShadowSetLightBlend(0.0f);
                 v10 = 4;
                 while (v10 < 12) {
                     M(s32, ((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), 0x8) = ((M(s32, ((v10 * 0x254) + (*(s32 *)btlUnitsPtr)), 0x8)) & (-5));
@@ -82,7 +82,7 @@ void func_0100D998(s32 a0) {
     if (M(s32, v8, 0x68) >= 0) {
         func_00121A68(M(s32, v8, 0x68), M(f32, v8, 0xc), (M(f32, v8, 0x10) - 15.0f), M(f32, v8, 0x14));
         func_00121AB0(M(s32, v8, 0x68), ((M(f32, v8, 0x58) * M(f32, v8, 0x5c)) * 0.8f));
-        func_001250C8(M(f32, v8, 0x58));
+        EnvShadowSetLightBlend(M(f32, v8, 0x58));
     }
     M(s32, v8, 0x8)++;
 }

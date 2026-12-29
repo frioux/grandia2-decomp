@@ -103,12 +103,12 @@ void func_01230BC8(s32 a0) {
             if (M(s32, a0, 0x4c) < 33) {
                 v14 = ((njCos(((M(s32, a0, 0x4c)) * 0x400)) * 0.5f) + 0.5f);
                 M(f32, v4, 0x334) = ((((((f32)(syRand())) / 32768.0f) * 0.25f) + 0.75f) * v14);
-                func_001250C8((v14 * 0.9f));
+                EnvShadowSetLightBlend((v14 * 0.9f));
                 func_00121920(0.0f, -1.0f, 0.0f, v14);
             }
             if (!(func_012315D0(a0, v4) || !(M(f32, a0, 0x38) == M(f32, a0, 0x40)))) {
                 M(s32, a0, 0x104) = 0;
-                func_001250C8(0.0f);
+                EnvShadowSetLightBlend(0.0f);
                 func_00121848(M(s32, v4, 0x330));
                 func_00121848(M(s32, v4, 0x338));
                 func_00121920(1.0f, 0.0f, 0.0f, 0.0f);

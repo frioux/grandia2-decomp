@@ -3,7 +3,7 @@
 extern s32 mapPathWork;
 extern s32 *occTable;
 
-void func_001E3A48(void) {
+void MapPathClearSlots(void) {
     s32 var_v0;
     void *var_v1;
 

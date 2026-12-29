@@ -121,7 +121,7 @@ extern s32 MenuLoadResources(u8);
 extern s32 func_001B73A8(void);
 extern void func_001CBD20(void);
 extern void func_001D5348(void);
-extern void func_001E3A48(void);
+extern void MapPathClearSlots(void);
 extern s32 func_001F3FD8(void);
 extern void FldMoveCmdPoolClear(void);
 extern void func_001F7B20(s32);
@@ -223,7 +223,7 @@ s32 FieldStateMapChange(void) {
         func_002189B8();
         func_00212908();
         func_00222438();
-        func_001E3A48();
+        MapPathClearSlots();
         D_00239428 = 0;
         MsgTick();
         MsgRequest(0xE000, 0);

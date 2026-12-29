@@ -54,15 +54,15 @@ typedef struct RotFlare {
     f32 angle;
 } RotFlare;
 
-void *func_0020DD80(s32);
-void *func_00216C98(void *, s32);
+void *FldObjGet(s32);
+void *ChrModelFindPart(void *, s32);
 void func_001E72D8(void *, s32 *);
 void func_001E7090(void *, s32 *);
 void func_001E6B68(void *, s32 *);
 void func_001E6920(void *, s32 *);
 void func_001E6EE8(void *, f32 *);
 void func_001E6778(void *, f32 *);
-RotArea *func_001E1B18(s32);
+RotArea *EvtAreaGet(s32);
 RotChr *ChrTenantGet(s32);
 RotEnemy *func_0020D248(s16);
 RotEnemy *func_001CEE38(s16);
@@ -106,12 +106,12 @@ void func_001E9C20(OccEntry *o) {
         switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
         case 0:
             if (o->flags & 0x100) {
-                model = func_0020DD80(s->id);
+                model = FldObjGet(s->id);
                 if (model == 0) {
                     return;
                 }
                 for (i = s->part; i <= s->last; i++) {
-                    void *p = func_00216C98(model, i);
+                    void *p = ChrModelFindPart(model, i);
                     if (p != 0) {
                         func_001E72D8(p, (s32 *)v);
                         for (k = 0; k < 3; k++) {
@@ -124,7 +124,7 @@ void func_001E9C20(OccEntry *o) {
                 }
             } else {
                 for (i = 0; i < s->last + 1; i++) {
-                    void *n = func_0020DD80(s->id + i);
+                    void *n = FldObjGet(s->id + i);
                     if (n != 0) {
                         func_001E6B68(n, (s32 *)v);
                         for (k = 0; k < 3; k++) {
@@ -139,7 +139,7 @@ void func_001E9C20(OccEntry *o) {
             break;
         case 1:
             for (i = 0; i < s->last + 1; i++) {
-                a = func_001E1B18(s->id + i);
+                a = EvtAreaGet(s->id + i);
                 if (a != 0) {
                     for (k = 0; k < 3; k++) {
                         if (s->delta[k] != 0) {
@@ -198,9 +198,9 @@ void func_001E9C20(OccEntry *o) {
         OccInterpVec(o, v);
         switch (((OccRot *)((u8 *)(o) + 0x20))->target) {
         case 0: {
-            void *h = func_0020DD80(s->id);
+            void *h = FldObjGet(s->id);
             if (o->flags & 0x100) {
-                func_001E6EE8(func_00216C98(h, s->part), v);
+                func_001E6EE8(ChrModelFindPart(h, s->part), v);
             } else {
                 func_001E6778(h, v);
             }
@@ -209,7 +209,7 @@ void func_001E9C20(OccEntry *o) {
         case 1: {
             s32 *r;
             f32 *src;
-            r = func_001E1B18(s->id)->rot;
+            r = EvtAreaGet(s->id)->rot;
             src = v;
             for (k = 0; k < 3; k++) {
                 *r++ = (s32)((double)*src++ * 65536.0 / 360.0);

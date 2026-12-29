@@ -92,7 +92,7 @@ void TextDrawAtCursor(DigitDraw *draw);
 void TextFill(s32, s32, s32);
 s32 FldIntToDigits(s32 value, u8 *digits, s32 size);
 ActorAnim *OccFindById(s32 actor);
-void func_001E4248(s16 actor);
+void OccWakeById(s16 actor);
 s8 *OccsFindById(s32 actor);
 void OccsWakeById(s16 actor);
 
@@ -129,7 +129,7 @@ void MsgPageCode(u8 code, u16 next) {
         arg[1] = *p++;
         switch (arg[0]) {
         case 0:
-            func_001E4248(D_00236E12 + arg[1]);
+            OccWakeById(D_00236E12 + arg[1]);
             gWin.flags |= WIN_LAYOUT | WIN_PAUSE;
             break;
         case 1:

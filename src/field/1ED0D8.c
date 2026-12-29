@@ -59,7 +59,7 @@ struct VuVec3;
 struct EvtArea *EvtAreaGet(s32);
 void EvtAreaSetPos(struct EvtArea *, f32 *);
 s32 FldCalcYaw(f32 *, f32 *);
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccPathForward(struct OccEntry *);
 
 typedef f32 FVECTOR[3];
@@ -370,7 +370,6 @@ extern PathHead *fldPathTable;
 extern PathEvent *D_00239544;
 
 void func_001E6700(GphModel *, f32 *);
-void *func_001E1B18(s16);
 void func_001E7850(void *, f32 *);
 void *FldPointLightGet(s16);
 void func_001E79D0(void *, f32 *);
@@ -403,14 +402,14 @@ void OccPathForward(OccEntry *o) {
     }
     switch (s->target) {
     case 0: {
-        GphModel *m = func_0020DD80(s->id);
+        GphModel *m = FldObjGet(s->id);
         if (m != 0) {
             func_001E6700(m, v);
         }
         break;
     }
     case 1: {
-        void *m = func_001E1B18(s->id);
+        void *m = EvtAreaGet(s->id);
         if (m != 0) {
             func_001E7850(m, v);
         }

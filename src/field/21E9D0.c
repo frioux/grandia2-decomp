@@ -1,7 +1,7 @@
 #include "common.h"
 #include "slots.h"
 
-extern s32 func_00216C98();
+extern s32 ChrModelFindPart();
 extern s32 *func_0021E8B0(s32);
 extern void func_0021E900(s32 *);
 struct S21EAC8;
@@ -12,7 +12,7 @@ void func_0021E9D0(s32 arg0, s32 arg1, void *arg2) {
     s32 *temp_v0_2;
     s32 temp_v0;
     s32 temp_v1;
-    temp_v0 = func_00216C98();
+    temp_v0 = ChrModelFindPart();
     if (temp_v0 != 0) {
         temp_v0_2 = func_0021E8B0(temp_v0);
         if (temp_v0_2 != 0) {

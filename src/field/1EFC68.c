@@ -18,12 +18,12 @@ typedef struct Player {
     Step step;
 } Player;
 
-void *func_0020DD80(s32);
+void *FldObjGet(s32);
 s32 func_002346A8(void *, s32, s32);
 
 void func_001EFC68(Player *p) {
     Step *s = &p->step;
-    void *m = func_0020DD80(*(s16 *)s);
+    void *m = FldObjGet(*(s16 *)s);
 
     if (s->wait > 0) {
         s->wait--;

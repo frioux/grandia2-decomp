@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_0020DD80(s16);
+extern s32 FldObjGet(s16);
 extern s32 func_002346A8(s32, u32, s32);
 
 void func_001EFD50(void *arg0) {
@@ -9,7 +9,7 @@ void func_001EFD50(void *arg0) {
     void *temp_s0;
 
     temp_s0 = arg0 + 0x20;
-    temp_a0 = func_0020DD80((*(s16 *)((u8 *)(arg0) + 0x20)));
+    temp_a0 = FldObjGet((*(s16 *)((u8 *)(arg0) + 0x20)));
     if ((*(s16 *)((u8 *)(temp_s0) + 0x1C)) > 0) {
         (*(s16 *)((u8 *)(temp_s0) + 0x1C)) = (s16) ((u16) (*(s16 *)((u8 *)(temp_s0) + 0x1C)) - 1);
         (*(s16 *)((u8 *)(arg0) + 0)) = 1;

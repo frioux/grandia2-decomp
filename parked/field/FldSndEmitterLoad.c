@@ -48,7 +48,7 @@ typedef struct SndEmitter {
 SndEmitter *SndGetEmitter(s32);
 void SndSetEmitterCount(s32);
 SndModel *func_001D5200(s32);
-void *func_0020DD80(s32);
+void *FldObjGet(s32);
 void func_002327A8(f32 *, s32, s32);
 
 /* Sets the map's sound sources up from its list of them. */
@@ -100,7 +100,7 @@ void FldSndEmitterLoad(SndEmitterSrc *src, s32 n) {
             d->attach = 0;
             break;
         case 1:
-            d->attach = func_0020DD80(s->attachId);
+            d->attach = FldObjGet(s->attachId);
             break;
         case 2:
             d->attach = func_001D5200(s->attachId)->model;

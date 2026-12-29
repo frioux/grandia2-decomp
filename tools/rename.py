@@ -12,7 +12,8 @@ be a name, to replace one with another.
 scope is where `old` means this address: `all` (the main executable and the
 slot tables, seen from everywhere) or an overlay, whose addresses other
 programs use for other things. Words are replaced whole in src/, parked/ and
-include/ of the scope and in docs/, and the address gets its line in
+include/ of the scope and in docs/ (a parked file keeps its own name, which
+whoever is matching it may be editing), and the address gets its line in
 config/symbol_addrs.txt or config/symbol_addrs.<scope>.txt. Applying a rename
 twice changes nothing.
 """
@@ -43,6 +44,8 @@ def sources(scope):
         subs = [scope, f"mod/{scope}"] + (["modules"] if scope == "battle" else [])
         found = [p for d in dirs for s in subs for p in (ROOT / d / s).rglob("*.[ch]")]
         found += (ROOT / "include").glob(f"{scope}*.h")
+        if scope == "battle":   # the modules' macros for the slot table
+            found.append(ROOT / "include/btl_slots.h")
     return found
 
 
@@ -210,12 +213,6 @@ def main():
         seen = set()
         path.write_text("".join(x for x in new.splitlines(True)
                                 if "Slot =" not in x or not (x in seen or seen.add(x))))
-    # the fast tools find a parked function's file by its name
-    for scope, renames in scopes.items():
-        for path in (ROOT / "parked").glob("*/*.c" if scope == "all" else f"{scope}/*.c"):
-            if path.stem in renames:
-                path.rename(path.with_name(f"{renames[path.stem][0]}.c"))
-                changed += 1
     for scope, renames in scopes.items():
         changed += unshadow(sources(scope), {name for name, _ in renames.values()})
     # two people naming one thing is what a merge brings

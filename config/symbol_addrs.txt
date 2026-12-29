@@ -1701,3 +1701,4 @@ pvpConv = 0x0026FA68; // the name the message it prints gives it
 thTex_Load_TEXNAME = 0x00272F40; // the name the message it prints gives it
 th_alphablend = 0x00273BB8; // the name the message it prints gives it
 _sequenceScalableExtension = 0x00289668; // the name the message it prints gives it
+sceDmaGetChan = 0x0027C250; // paired with the donor tree's function of this name (1 pairing), checked against what it does

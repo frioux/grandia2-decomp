@@ -53,7 +53,7 @@ struct OccCond;
 struct OccEntry;
 struct ChrObj *func_0020D248(s32);
 struct ChrObj *ChrTenantGet(u32);
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccAlphaPulseForwardStart(s16 *);
 void OccEnd(struct OccEntry *);
 
@@ -238,7 +238,7 @@ void OccAlphaPulseForwardStart(s16 *arg0) {
     for (i = 0; i <= a->last; i++) {
         switch (a->target) {
         case 0:
-            m = func_0020DD80(a->id + i);
+            m = FldObjGet(a->id + i);
             break;
         case 1:
             m = *(GphModel **)((u8 *)ChrTenantGet(a->id + i) + 0xC);

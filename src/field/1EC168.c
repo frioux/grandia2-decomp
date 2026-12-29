@@ -35,7 +35,7 @@ typedef struct OccAlpha {
     s16 count;
 } OccAlpha;
 
-AlphaModel *func_0020DD80(s16);
+AlphaModel *FldObjGet(s16);
 AlphaChr *ChrTenantGet(s16);
 AlphaChr *func_0020D248(s16);
 s32 func_00224B78(void);
@@ -51,7 +51,7 @@ void func_001EC168(OccEntry *obj) {
 
     switch (((OccAlpha *)((u8 *)(obj) + 0x20))->target) {
     case 0:
-        h = func_0020DD80(s->id);
+        h = FldObjGet(s->id);
         if (h != 0) {
             val = h->alpha;
         }

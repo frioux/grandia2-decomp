@@ -18,10 +18,10 @@ typedef struct GphModel {
     f32 scale[3];
     u16 partCount;
 } GphModel;
-struct GphPart *func_00216C98(struct GphModel *, s32);
+struct GphPart *ChrModelFindPart(struct GphModel *, s32);
 struct OccCond;
 struct OccEntry;
-struct GphModel *func_0020DD80(s32);
+struct GphModel *FldObjGet(s32);
 void OccEnd(struct OccEntry *);
 void OccPartFlipStart(struct OccEntry *);
 typedef f32 FVECTOR[3];
@@ -122,7 +122,7 @@ void OccPartFlipStart(OccEntry *o) {
     s32 i;
     GphPart *n;
     do {
-        s->model = func_0020DD80(((OccPartFlip *) (((u8 *) o) + 0x20))->id);
+        s->model = FldObjGet(((OccPartFlip *) (((u8 *) o) + 0x20))->id);
     }
     while (0);
     if (s->model == 0) {
@@ -142,7 +142,7 @@ void OccPartFlipStart(OccEntry *o) {
         if (i > s->last) {
             return;
         }
-        n = func_00216C98(s->model, i);
+        n = ChrModelFindPart(s->model, i);
         if (n == ((void *) 0)) {
             break;
         }

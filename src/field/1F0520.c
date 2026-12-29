@@ -30,7 +30,7 @@ typedef struct {
 
 extern Actor *ChrTenantGet(s32);
 extern Slot *func_0020D248(s32);
-extern void *func_0020DD80(s32);
+extern void *FldObjGet(s32);
 extern void func_0021E940(void *, s32, Prop *);
 extern void func_0021E9D0(void *, s32, Prop *);
 
@@ -43,7 +43,7 @@ void func_001F0520(Command *command) {
 
     switch (args->kind) {
     case 0:
-        model = func_0020DD80(args->owner);
+        model = FldObjGet(args->owner);
         if (model == 0) {
             return;
         }
@@ -69,7 +69,7 @@ void func_001F0520(Command *command) {
     default:
         return;
     }
-    prop = func_0020DD80(args->prop);
+    prop = FldObjGet(args->prop);
     if (prop != 0) {
         switch (args->attach) {
         case 0:

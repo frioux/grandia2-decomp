@@ -89,7 +89,7 @@ extern void func_00122150(void);
 extern void func_00123488(void);
 extern void func_00125088(void);
 extern void func_00125098(void);
-extern void func_001250C8(void);
+extern void EnvShadowSetLightBlend(void);
 extern void CameraStart(void);
 extern void func_00125CE0(void);
 extern void func_00126978(void);
@@ -242,7 +242,7 @@ void ExportTableInit(void) {
     *calls++ = UtilWorldToScreen;
     *calls++ = func_00125088;
     *calls++ = func_00125098;
-    *calls++ = func_001250C8;
+    *calls++ = EnvShadowSetLightBlend;
     *calls++ = SePlayHeld;
     *calls++ = MusicPlayStream;
     *calls++ = func_00118B08;

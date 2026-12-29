@@ -39,7 +39,7 @@ extern s16 D_00236C60;
 extern Move D_00236C68;
 extern Move D_00236C78;
 extern char D_0023F390[];
-extern Character *func_001D5238(s32);
+extern Character *ChrTenantFindById(s32);
 extern s32 FldObjMoveTo(Character *, f32 *, s32, f32);
 extern s32 func_001F78D0(Object *, f32 *, s32, f32);
 extern s32 FieldGetState(void);
@@ -57,7 +57,7 @@ void DebugCharacterMovePage(void) {
     if (D_00236C60 == 0) {
         move = &D_00236C68;
         ((s32 (*)()) (*((s32 *) 0x100810)))(0x30005, STR_0023F608);
-        character = func_001D5238(move->id);
+        character = ChrTenantFindById(move->id);
         found = character != ((void *) 0);
     } else {
         move = &D_00236C78;

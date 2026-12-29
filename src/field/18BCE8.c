@@ -5,7 +5,7 @@ extern s32 D_00236BC8;
 extern void func_0018B8E8(s32 *, s32, f32);
 extern void func_0018BB60(void *, s32, f32);
 extern s32 func_001DB870(void);
-extern s32 func_001DB880(s32);
+extern s32 MapWallGet(s32);
 
 void func_0018BCE8(void) {
     s32 count;
@@ -14,7 +14,7 @@ void func_0018BCE8(void) {
     if (D_00236BC8 != 0) {
         count = func_001DB870();
         for (i = 0; i < count; i++) {
-            s32 *entry = (s32 *)func_001DB880(i);
+            s32 *entry = (s32 *)MapWallGet(i);
 
             if (entry[0] == 1) {
                 func_0018B8E8(entry + 1, 0x88404040, 200.0f);

@@ -21,7 +21,7 @@ typedef struct {
 extern Character *fldMoveCmdGlobalList;
 extern void func_001F69B0(Character *);
 
-s32 func_001F6A20(s32 group, s32 member) {
+s32 FldMoveCmdGlobalCancelKind(s32 group, s32 member) {
     Character *character;
     for (character = fldMoveCmdGlobalList; character != ((void *) 0); character = character->next) {
         if ((character->group == group) && (character->member == member)) {
@@ -57,7 +57,7 @@ s32 FldObjMoveCmdRemoveById(Owner *owner, s16 id) {
 }
 
 /* adds to the end of the list */
-void func_001F6AF8(Character *node) {
+void FldMoveCmdGlobalAppend(Character *node) {
     Character *last = fldMoveCmdGlobalList;
 
     if (last == NULL) {

@@ -3,7 +3,7 @@
 struct OccCond;
 struct OccsEntry;
 void OccWake(s16);
-void func_001E4248(s16);
+void OccWakeById(s16);
 typedef struct OccCondTerm {
     s16 type;
     s16 id;
@@ -34,7 +34,7 @@ typedef struct OccsTable {
 } OccsTable;
 extern OccsTable *occTable;
 
-void func_001E4248(s16 id) {
+void OccWakeById(s16 id) {
     s32 i;
     i = 0;
     while (i < occTable->count) {

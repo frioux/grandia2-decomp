@@ -44,7 +44,7 @@ typedef struct OccFoe {
 OccChr *ChrTenantGet(s32);
 OccFoe *func_0020D248(s32);
 OccFoe *func_001CEE38(s32);
-void *func_001E1B18(s32);
+void *EvtAreaGet(s32);
 s32 func_001F32C8(s32, s32);
 s32 func_001F33D8(s16, s16, s32);
 void func_001E7800(void *, s32, s32);
@@ -145,7 +145,7 @@ void func_001EEEE0(OccEntry *o) {
             c->angle = (s32)((double)a->yaw * 65536.0 / 360.0);
         }
         if (o->flags & 0x800) {
-            c->area = func_001E1B18(a->area);
+            c->area = EvtAreaGet(a->area);
         }
         return;
     }

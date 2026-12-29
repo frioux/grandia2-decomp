@@ -46,11 +46,11 @@ typedef struct MoveCam {
     s16 b;
 } MoveCam;
 
-void *func_0020DD80(s16);
-void *func_00216C98(void *, s16);
+void *FldObjGet(s16);
+void *ChrModelFindPart(void *, s16);
 void func_001E70E0(void *, f32 *);
 void func_001E6970(void *, f32 *);
-void *func_001E1B18(s16);
+void *EvtAreaGet(s16);
 void func_001E7890(void *, f32 *);
 void *FldPointLightGet(s16);
 void func_001E79F0(void *, f32 *);
@@ -83,12 +83,12 @@ void func_001E8058(OccEntry *o) {
     case 4:
         switch (((OccMove *)((u8 *)(o) + 0x20))->target) {
         case 0:
-            m = func_0020DD80(s->id);
+            m = FldObjGet(s->id);
             if (m == 0) {
                 goto fail;
             }
             if (o->flags & 0x100) {
-                void *part = func_00216C98(m, s->part);
+                void *part = ChrModelFindPart(m, s->part);
                 if (part == 0) {
                     goto fail;
                 }
@@ -98,7 +98,7 @@ void func_001E8058(OccEntry *o) {
             }
             break;
         case 1: {
-            void *e = func_001E1B18(s->id);
+            void *e = EvtAreaGet(s->id);
             if (e == 0) {
                 goto fail;
             }

@@ -35,7 +35,7 @@ typedef struct OccAlpha {
     s16 count;
 } OccAlpha;
 
-AlphaModel *func_0020DD80(s32);
+AlphaModel *FldObjGet(s32);
 AlphaChr *ChrTenantGet(s32);
 AlphaChr *func_0020D248(s16);
 s32 func_00224B78(void);
@@ -58,7 +58,7 @@ void func_001EC2F0(OccEntry *obj) {
         switch (a->target) {
         case 0:
             for (i = 0; i <= a->last; i++) {
-                AlphaModel *m = func_0020DD80(a->id + i);
+                AlphaModel *m = FldObjGet(a->id + i);
                 if (m != 0) {
                     m->alpha = m->alpha + v[0];
                 }
@@ -91,7 +91,7 @@ void func_001EC2F0(OccEntry *obj) {
         OccInterpVec(obj, v);
         switch (((OccAlpha *)((u8 *)(obj) + 0x20))->target) {
         case 0:
-            func_0020DD80(a->id)->alpha = v[0];
+            FldObjGet(a->id)->alpha = v[0];
             break;
         case 1:
             ChrTenantGet(a->id)->model->alpha = v[0];

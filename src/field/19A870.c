@@ -40,7 +40,7 @@ extern s8 D_0023718C;
 extern s8 D_0023718D;
 extern u8 D_0023718F;
 
-Actor *func_001D5238(u8 index);
+Actor *ChrTenantFindById(u8 index);
 Party *func_001FCDD8();
 Effect *func_0020DDB8(u8 index);
 Object *func_0020D248(s32);
@@ -66,7 +66,7 @@ void PartyPickOpen(Screen *screen) {
             u8 *slot = D_00237128 + who;
 
             if (screen->mode == 0) {
-                Actor *actor = func_001D5238(party->member[*slot].index);
+                Actor *actor = ChrTenantFindById(party->member[*slot].index);
 
                 if (actor != 0) {
                     Effect *effect;

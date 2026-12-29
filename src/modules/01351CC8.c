@@ -52,12 +52,12 @@ void func_01351CC8(s32 a0) {
             M(f32, v4, 0xb0) = (M(f32, v4, 0xb0) - 0.05f);
         }
         if (M(f32, v4, 0xb0) <= 0.0f) {
-            func_001250C8(0.0f);
+            EnvShadowSetLightBlend(0.0f);
             func_00121848(M(s32, v4, 0xac));
             M(s32, v4, 0xac) = -1;
         } else {
             func_00121AB0(M(s32, v4, 0xac), M(f32, v4, 0xb0));
-            func_001250C8(M(f32, v4, 0xb0));
+            EnvShadowSetLightBlend(M(f32, v4, 0xb0));
         }
     }
 }

@@ -41,7 +41,7 @@ typedef struct OccMot {
     s16 loop;
 } OccMot;
 
-MotModel *func_0020DD80(s16);
+MotModel *FldObjGet(s16);
 MotChr *ChrTenantGet(s16);
 MotChr *func_0020D248(s16);
 MotChr *func_001CEE38(s16);
@@ -58,7 +58,7 @@ void func_001EC578(OccEntry *o) {
 
     switch (((OccMot *)((u8 *)(o) + 0x20))->target) {
     case 0:
-        m = func_0020DD80(s->id);
+        m = FldObjGet(s->id);
         if (m == 0) {
             OccEnd(o);
             return;
