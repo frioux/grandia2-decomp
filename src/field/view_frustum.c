@@ -24,8 +24,8 @@ typedef struct {
 
 extern S239E28 gFieldDisplay;
 extern S239DB8 camField;
-extern f32 gViewScreenScaleX;
-extern f32 gViewScreenScaleY;
+extern f32 gViewAspectX;
+extern f32 gViewAspectY;
 extern f32 gViewRadiusScaleX;
 extern f32 gViewSlopeX;
 extern f32 gViewRadiusScaleY;
@@ -51,10 +51,10 @@ void ViewFrustumUpdate(void) {
     width = gFieldDisplay.width * 0.5f - 15.0f;
     height = gFieldDisplay.height * 0.5f - 18.0f;
     zoom = gFieldDisplay.zoom;
-    gViewScreenScaleX = **(f32 **) 0x102020;
-    gViewScreenScaleY = **(f32 **) 0x102024;
-    width /= gViewScreenScaleX;
-    height /= gViewScreenScaleY;
+    gViewAspectX = **(f32 **) 0x102020;
+    gViewAspectY = **(f32 **) 0x102024;
+    width /= gViewAspectX;
+    height /= gViewAspectY;
     width /= zoom;
     angle = (*(f32 (**)(f32)) atanfSlot)(width);
     height /= zoom;

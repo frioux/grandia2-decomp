@@ -217,7 +217,7 @@ extern CamScrInterp D_249208;
 extern CamScrInterp D_249230;
 extern CamScrPath D_249258;
 extern CamScrPath D_249278;
-extern u8 *FldCamConfigGet(void);
+extern u8 *MapConfigGet(void);
 extern s16 FieldCamGetZoomMode(void);
 extern s32 EvtFlagSetByType(s16, s16, s32);
 extern s32 FldMoveCmdCameraShake(s32 *, f32, f32);
@@ -370,7 +370,7 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
     while (gCamScrWait == 0) {
         if (*gCamScrPc == 0x1FFFF) {
             s16 kind = FieldCamGetZoomMode();
-            s32 flags = *(s32 *) (FldCamConfigGet() + 4);
+            s32 flags = *(s32 *) (MapConfigGet() + 4);
 
             if (flags & 1) {
                 if (flags & 8) {
@@ -499,7 +499,7 @@ u32 CamScrExec(u32 state, FieldCamera *camera, s32 *script) {
             gCamScrPc += 2;
         } else if (*gCamScrPc == 0x10048) {
             f32 height = CamScrArgFloat(gCamScrPc[1]);
-            u8 *room = FldCamConfigGet();
+            u8 *room = MapConfigGet();
 
             *(f32 *) (room + 0x10) = height;
             *(f32 *) (room + 0x14) = height;
@@ -1158,7 +1158,7 @@ void CamRoomInit(void) {
     u32 kind;
     u8 *extra;
     save = gFieldArgData;
-    room = ((S212908Room * (*)(void)) FldCamConfigGet)();
+    room = ((S212908Room * (*)(void)) MapConfigGet)();
     if (gFieldProgramArg & 1) {
         saved[0] = *((s32 *) (save + 0x6C));
         saved[1] = *((s32 *) (save + 0x70));
@@ -1263,7 +1263,7 @@ u8 *CamGetEye(void) {
     return gCamFieldEye;
 }
 
-u8 *func_00212E88(void) {
+u8 *CamGetDir(void) {
     return D_00239DC8;
 }
 
@@ -1711,7 +1711,7 @@ void CamScrApplyLimits(void) {
         return;
     }
     angle = camField.yaw * 360.0 / 65536.0;
-    limits = ((S214050 * (*)(void)) FldCamConfigGet)();
+    limits = ((S214050 * (*)(void)) MapConfigGet)();
     switch (((s32 (*)(void)) FieldCamGetZoomMode)()) {
     case 0:
     case 2:
@@ -1733,7 +1733,7 @@ void CamScrApplyLimits(void) {
 }
 
 f32 CamScrClampYaw(f32 angle) {
-    S2140502 *lim = ((S2140502 * (*)(void)) FldCamConfigGet)();
+    S2140502 *lim = ((S2140502 * (*)(void)) MapConfigGet)();
 
     if (lim->min > lim->max) {
         if (0.0f <= angle) {
@@ -1764,7 +1764,7 @@ f32 CamEdgeFade(void) {
     f32 over;
 
     mode = ((s32 (*)(void)) FieldCamGetZoomMode)();
-    limits = ((S2140503 * (*)(void)) FldCamConfigGet)();
+    limits = ((S2140503 * (*)(void)) MapConfigGet)();
     angle = CamGet()->yaw * 360.0 / 65536.0;
     edge = 1.0f;
     if (mode != 4 && !(limits->flags & 0x10)) {

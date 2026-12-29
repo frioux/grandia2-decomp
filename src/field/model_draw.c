@@ -267,7 +267,7 @@ void ModelApplyBillboard(s32 flat) {
     MtxScaleV(gFieldNodeCurrent + 0x24);
 }
 
-s16 func_0021AE70(void **arg0) {
+s16 ModelVertexCount(void **arg0) {
     S21AE70_temp_a0 *temp_a0;
 
     if ((arg0 == 0) || (temp_a0 = *arg0, (temp_a0 == 0))) {

@@ -15,7 +15,7 @@ void FogSetColor(s32);
 void FogSetRange(f32, f32, f32, f32);
 void FogGetColor(s32 *);
 void FogGetRange(f32 *, f32 *, f32 *, f32 *);
-FldCamConfig *FldCamConfigGet(void);
+FldCamConfig *MapConfigGet(void);
 void MiniGameStart(void);
 void LaneGameStart(void);
 PartyState *PartyGetState(void);
@@ -87,7 +87,7 @@ void OccStateSetForwardStart(OccEntry *o) {
         s->rangeFrom[1] = range[1];
         s->zFrom[0] = z[0];
         s->zFrom[1] = z[1];
-        fog = (TimeFog *)(*gSaveTimeOfDayPtr * sizeof(TimeFog) + (s32)FldCamConfigGet()->fogs);
+        fog = (TimeFog *)(*gSaveTimeOfDayPtr * sizeof(TimeFog) + (s32)MapConfigGet()->fogs);
         cr = fog->color[0] * 255.0f;
         cg = fog->color[1] * 255.0f;
         cb = fog->color[2] * 255.0f;
@@ -148,7 +148,7 @@ void OccStateSetForward(OccEntry *o) {
     z[1] = s->zFrom[1] + s->zStep[1] * r;
     color = (cr << 16) + (cg << 8) + cb;
     if (s->count == s->time) {
-        FldCamConfig *m = FldCamConfigGet();
+        FldCamConfig *m = MapConfigGet();
 
         /* matching quirk: an integer sum, not &m->fogs[n], to get the operand
            order */

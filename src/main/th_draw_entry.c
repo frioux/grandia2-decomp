@@ -83,7 +83,7 @@ extern s32 njControl3DToggleBits;
 extern char D_003FDC70[];
 extern char D_003FDC98[];
 extern s16 njConstantAttrAnd, njConstantAttrOr;
-extern s32 D_002E7650;
+extern s32 thCnkForceDoubleSide;
 
 void thDrawEntrySetState(ThDrawEntry *p, s32 n) {
     if (njFogEnabled != 0) {
@@ -202,7 +202,7 @@ void thCnkStripEntries(void) {
             n->flags &= ~8;
         }
         if (thCnkDrawType == 0x18) {
-            if (D_002E7650 != 0) {
+            if (thCnkForceDoubleSide != 0) {
                 n->flags |= 8;
             } else {
                 n->flags &= ~8;

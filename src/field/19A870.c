@@ -22,7 +22,7 @@ extern s8 gPartyPickOpen;
 extern u8 gPartyPickCount;
 
 Actor *ChrTenantFindById(u8 index);
-PartyPickConfig *FldCamConfigGet();
+PartyPickConfig *MapConfigGet();
 Effect *FldObjFindById(u8 index);
 FieldActor *PartyGetMemberById(s32);
 s32 ScriptFlagTestBit(s32, s32, s32);
@@ -39,7 +39,7 @@ void PartyPickOpen(PartyPickScreen *screen) {
     gPartyPickMotionsStarted = 0;
     value = 0;
     gPartyPickCount = value;
-    party = FldCamConfigGet();
+    party = MapConfigGet();
     screen->mode = ScriptFlagTestBit(0x1E, 1, 1);
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
@@ -84,7 +84,7 @@ static inline void ActorClearFlags(Actor *actor, s32 flags) {
 /* Shows the members again, without the flags PartyPickOpen gave them. */
 void PartyPickClose(PartyPickScreen *screen) {
     u32 i;
-    PartyPickConfig *party = FldCamConfigGet();
+    PartyPickConfig *party = MapConfigGet();
 
     for (i = 0; i < 4; i++) {
         s32 who = screen->member[i];
