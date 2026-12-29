@@ -95,6 +95,7 @@ void func_0015E210(void) {
     for (i = 0; i < 12; i++) {
         if (D_00170938[i] != 0) {
             EffectObject *object;
+            /* matching quirk */
             do {
             } while (0);
             object = D_00170938[i];

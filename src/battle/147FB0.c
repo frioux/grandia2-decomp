@@ -45,6 +45,7 @@ void func_00147FB0(void) {
     ((void (**)(void *)) 0x101798)[0](image);
     ((s32 (*)(u8 **)) (*((s32 *) 0x100A14)))(&screen->cursor);
     for (j = 0; (j < 8) && (D_00165680.drops[j].unk0 != 0); j++) {
+        /* matching quirk */
         do {
         }
         while (0);

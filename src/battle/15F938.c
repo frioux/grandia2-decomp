@@ -35,21 +35,17 @@ s32 func_0015F970(u8 *text, Rel rel, s32 low) {
             func_0015F908(text, rel.offset, (word + low) + ((u32) text));
             break;
         case 4:
-            do {
                 part = ((((word & 0x3FFFFFF) << 2) + low) + ((u32) text));
                 part &= 0xFFFFFFF;
                 func_0015F908(text, rel.offset, (word & 0xFC000000) | ((part & 0xFFFFFFF) >> 2));
-            } while (0);
             break;
         case 5:
             part = (word << 15) << 1;
             func_0015F908(text, rel.offset, (word & 0xFFFF0000) | func_0015F960((part + low) + ((u32) text)));
             break;
         case 6:
-do {
                 part = (((word & 0xFFFF) + low) + ((u32) text)) & 0xFFFF;
                 func_0015F908(text, rel.offset, (word & 0xFFFF0000) | part);
-            } while (0);
             break;
     }
     return 1;

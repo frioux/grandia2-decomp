@@ -162,13 +162,7 @@ void func_001504E0(Actor *actor) {
                 actor->goal.x = D_001656E8.x;
                 actor->sub++;
                 actor->goal.y = 0;
-                do {
-            }
-            while (0);
-                do {
                 actor->goal.z = D_001656E8.z;
-            }
-            while (0);
             case 1:
                 func_0012A0C8(actor, &actor->goal.x, 2, (actor->speedStat * 9.6f) * ((D_00165648 == 0xC) ? (actor->scale) : (0.01f)), 10.0f);
                 if (actor->timer == 0x1E) {

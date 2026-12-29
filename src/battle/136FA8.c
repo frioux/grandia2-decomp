@@ -136,7 +136,7 @@ void func_00137438(s32 amount, Actor *unit) {
         gauge->visible = 0;
     }
     if (amount >= 0) {
-        gauge->amount = hits + 1;
+        gauge->amount = hits + 1; /* matching quirk */
         hits++;
         gauge->bar += amount;
     } else {
