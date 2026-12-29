@@ -108,14 +108,14 @@
   {
    "name": "FIELD.BIN",
    "functions": 3459,
-   "matched_functions": 3238,
+   "matched_functions": 3246,
    "code": 772696,
-   "matched_code": 546400,
+   "matched_code": 549532,
    "game": {
     "functions": 3425,
-    "matched_functions": 3204,
+    "matched_functions": 3212,
     "code": 766012,
-    "matched_code": 539716
+    "matched_code": 542848
    },
    "libraries": {
     "libgcc": {
