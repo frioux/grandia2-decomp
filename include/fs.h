@@ -2,6 +2,7 @@
 #define FS_H
 
 #include "common.h"
+#include "sce_sif.h"
 
 /* The disc file layer and its link to the sound driver on the IOP, which does
    the reading: a queue of commands sent by DMA, and a status block fetched
@@ -24,17 +25,26 @@ typedef struct {
     s32 position; /* sectors */
 } FsHandle; /* size 0x10 */
 
-/* what the IOP reports about each handle's read buffer */
+/* what the IOP reports about each handle's or stream's read buffer */
 typedef struct {
     s16 state;    /* 2 and up: cannot take another read */
     s16 ready;    /* sectors waiting */
     s16 readAt;   /* sector of the ring they start at */
     s16 writeAt;
     s16 capacity; /* sectors */
-    u8 padA[6];
-    u8 *buffer; /* in IOP memory */
-    u8 pad14[0xC];
+    u16 unkA;
+    s32 readLength;
+    s32 buffer;   /* in IOP memory */
+    s32 requested;
+    s32 lba;
+    s32 unk1C;
 } IopFile; /* size 0x20 */
+
+typedef struct {
+    u8 state;
+    u8 pad1[3];
+    s32 length;
+} IopSoundSlot; /* size 8 */
 
 typedef struct {
     u8 pad0[0xC];
@@ -47,11 +57,9 @@ typedef struct {
     u32 discType;
     u8 pad24[4];
     u32 unk28;
-    u8 pad2C[0x14];
-    struct {
-        u8 state;
-        u8 pad1[7];
-    } sound[8]; /* the sound driver's streams and banks */
+    s32 movieState;
+    s8 bankState[16];
+    IopSoundSlot sound[8]; /* the sound driver's streams and banks */
     IopFile files[4];
 } IopStatus;
 
@@ -82,16 +90,9 @@ typedef struct {
 typedef struct {
     s32 ready; /* sectors */
     s32 unk4;
-    u8 *buffer;
+    s32 buffer;
     s32 writeAt;
     s32 capacity;
 } FsBuffer;
-
-typedef struct {
-    u32 source;
-    u32 destination;
-    s32 size;
-    s32 mode;
-} SifDmaTransfer;
 
 #endif

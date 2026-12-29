@@ -65,6 +65,11 @@ are still named by their address.
 | 0026D498 | `pvr_convert.c`, `pvr_swizzle.c` | Dreamcast texture formats to the GS's |
 | 002707E8 | `gs_mem.c`, `gs_mem_free.c` | GS memory (`include/gs_mem.h`) |
 | 00270E90 | `th_vec4.c`, `th_tex_man.c` | dot products; the record of loaded textures |
+| 00272630 | `th_tex_*.c`, `th_palette.c` | textures: main-memory copies, the texture list, loading and uploading (`include/th_tex.h`) |
+| 00274B18 | `iop.c`, `fs_file.c`, `fs_read.c` | the IOP driver's command queue and status (`include/fs.h`), the disc file system |
+| 002769C0 | `gs_packet.c` | GS register packets and 2D sprites |
+| 002772A8 | `mov_*.c`, `video_dec.c`, `mpeg_callback.c`, `vi_buf.c`, `vo_buf.c` | the movie player and its buffers (`include/movie.h`) |
+| 00279E00 | `iop_wait.c`, `sd_*.c`, `audio_dec.c` | the sound driver on the EE side and the movie's audio |
 
 Calls go down this list: `sys_main.c` runs the boot checks, then the main loop,
 which serves the file system (`gdfs.c`), reads the controllers
