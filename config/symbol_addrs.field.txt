@@ -4670,3 +4670,4 @@ gFieldIniSkillPoints = 0x002396E8; // type:u32 what FieldIniSkillPointsGet retur
 gFieldIniMagicPoints = 0x002396EC; // type:u32 what FieldIniMagicPointsGet returns
 gCamTurnTriggerR = 0x0024930C; // type:u32 as gCamTurnTriggerL, compared with 0x18
 gCamTurnTriggerL = 0x00249310; // type:u32 how hard the left shoulder button was last pressed, Ninja's peripheral has r at 0x18 and l at 0x1A, and this is compared with 0x1A
+gFieldPadState = 0x00247390; // type:u32 FieldPadRead's copy of the controller, with the repeats added
