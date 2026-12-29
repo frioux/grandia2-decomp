@@ -21,7 +21,8 @@ typedef struct Actor {
     u8 unk4[4];
     s32 visible;            /* +0x8: bit 0 */
     f32 fade;               /* +0xC */
-    u8 unk10[0x10];
+    f32 offset[3];          /* +0x10 */
+    f32 unk1C;
     void *keys;             /* +0x20 */
     void *texture;
     Motion *motion;         /* +0x28 */
@@ -51,7 +52,9 @@ typedef struct Actor {
     ActorVec shake;         /* +0x98 */
     s32 unkA4;
     s32 angle;              /* +0xA8 */
-    u8 unkAC[0x14];
+    s32 unkAC;
+    s32 unkB0;
+    f32 scale[3];           /* +0xB4 */
     s32 unkC0;
     s32 unkC4;
     f32 charge;             /* +0xC8: the wait for its turn */
@@ -60,9 +63,15 @@ typedef struct Actor {
     f32 unkD4;
     s32 halted;             /* +0xD8 */
     s32 queued;             /* +0xDC: the state it goes to next */
-    u8 unkE0[4];
+    s32 unkE0;
     f32 resume;             /* +0xE4 */
-    u8 unkE8[0x1C];
+    s32 unkE8;
+    s32 unkEC;
+    s32 unkF0;
+    s32 unkF4;
+    s32 unkF8;
+    s32 unkFC;
+    s32 unk100;
     void (*draw)();         /* +0x104 */
     union {                 /* +0x108: what the state needs to remember */
         struct { f32 wait, brake, unk110, side; } v;
@@ -80,23 +89,40 @@ typedef struct Actor {
     s32 points;
     s32 maxPoints2;         /* +0x140 */
     s32 points2;
-    u8 unk148[0x10];
+    s32 unk148;
+    s32 attackSpeed;        /* +0x14C */
+    s32 unk150;
+    s32 attack;             /* +0x154 */
     s32 agility;            /* +0x158 */
     s32 moveSpeed;
     s32 held[4];            /* +0x160: items carried into the fight; the six
                              * from here on are what is equipped */
     s32 item;               /* +0x170: worn, an index in gItems */
     s32 egg;                /* +0x174: from 700, the egg whose spells it casts */
-    u8 unk178[0x48];
+    s32 stats[6];           /* +0x178 */
+    s32 baseStats[6];       /* +0x190 */
+    s32 resist[5];          /* +0x1A8: to each element */
+    s32 ailmentResist;      /* +0x1BC */
     s32 status;             /* +0x1C0 */
-    u8 unk1C4[0x24];
+    s32 elementLevels[8];   /* +0x1C4 */
+    s32 sheetLevel;         /* +0x1E4 */
     s32 tactics;            /* +0x1E8: how it fights on its own; 0: takes orders */
-    u8 unk1EC[0x14];
+    f32 evade;              /* +0x1EC */
+    s32 unk1F0;
+    s32 unk1F4;
+    s32 unk1F8;
+    s32 unk1FC;
     s32 patience;           /* +0x200 */
-    u8 unk204[4];
+    s32 unk204;
     s32 boosts[4];          /* +0x208: the stat changes shown over it */
     s32 turns;              /* +0x218: left of a bad status */
-    u8 unk21C[0x28];
+    s32 unk21C;
+    s32 unk220;
+    s32 unk224;
+    s32 unk228;
+    s32 roll1;              /* +0x22C */
+    s32 roll2;
+    s32 drops[4];           /* +0x234 */
     s32 combo;              /* +0x244 */
     s32 repeat;
     f32 paceScale;         /* +0x24C */

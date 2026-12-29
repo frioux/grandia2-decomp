@@ -46,7 +46,9 @@ typedef struct {
     u8 padCC[0x254 - 0xCC];
 } BattleUnit;
 
+#ifndef BTL_UNITS_AS_ACTOR /* a file that sees them as btl_actor.h's Actor */
 extern BattleUnit btlUnits[];
+#endif
 extern u32 btlUnitMask; /* bit i: unit i is in the fight (likely) */
 
 typedef struct {
