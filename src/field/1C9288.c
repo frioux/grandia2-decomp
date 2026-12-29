@@ -1,5 +1,5 @@
-#pragma cc 991111-01
 #include "common.h"
+#pragma cc 991111-01
 
 typedef struct {
     u8 pad0[0x44];
