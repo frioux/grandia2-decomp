@@ -3,27 +3,27 @@
   {
    "name": "SLUS_201.94",
    "functions": 2352,
-   "matched_functions": 2308,
-   "code": 370956,
-   "matched_code": 337384,
+   "matched_functions": 2330,
+   "code": 370992,
+   "matched_code": 344312,
    "game": {
     "functions": 1530,
-    "matched_functions": 1506,
+    "matched_functions": 1512,
     "code": 196224,
-    "matched_code": 168740
+    "matched_code": 171212
    },
    "libraries": {
     "libkernl, SIF and fileio": {
-     "functions": 141,
+     "functions": 140,
      "matched_functions": 139,
      "code": 20024,
-     "matched_code": 19896
+     "matched_code": 19900
     },
     "newlib libc": {
      "functions": 115,
-     "matched_functions": 103,
+     "matched_functions": 115,
      "code": 42364,
-     "matched_code": 38588
+     "matched_code": 42364
     },
     "libkernl": {
      "functions": 138,
@@ -33,9 +33,9 @@
     },
     "libmpeg and libipu": {
      "functions": 142,
-     "matched_functions": 140,
-     "code": 32432,
-     "matched_code": 31312
+     "matched_functions": 141,
+     "code": 32464,
+     "matched_code": 31408
     },
     "libgraph": {
      "functions": 17,
@@ -50,10 +50,10 @@
      "matched_code": 11572
     },
     "libgcc int64": {
-     "functions": 8,
-     "matched_functions": 7,
-     "code": 6872,
-     "matched_code": 6724
+     "functions": 9,
+     "matched_functions": 8,
+     "code": 6876,
+     "matched_code": 6872
     },
     "libgcc soft double": {
      "functions": 31,
@@ -69,9 +69,9 @@
     },
     "libvu0": {
      "functions": 42,
-     "matched_functions": 41,
+     "matched_functions": 42,
      "code": 3304,
-     "matched_code": 3044
+     "matched_code": 3304
     },
     "libpad": {
      "functions": 30,
@@ -99,9 +99,9 @@
     },
     "crt0": {
      "functions": 2,
-     "matched_functions": 1,
+     "matched_functions": 2,
      "code": 180,
-     "matched_code": 8
+     "matched_code": 180
     }
    }
   },
