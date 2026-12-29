@@ -51,26 +51,32 @@ s32 SoundLimitSet(s32 key, s32 value);
 s32 SoundGetStreamSlot(void);
 s32 SoundGetStreamSound(void);
 
+/* the manager */
 SndManager *func_0017BAC8(void) {
     return &endingSndManager;
 }
 
+/* sets the scale of distance in the positional sound */
 void func_0017BAD8(f32 scale) {
     D_0017FBB0 = scale;
 }
 
+/* the distance scale */
 f32 func_0017BAE8(void) {
     return D_0017FBB0;
 }
 
+/* sets the depth scale */
 void func_0017BAF8(f32 scale) {
     D_0017FBB4[0] = scale;
 }
 
+/* the depth scale */
 f32 func_0017BB08(void) {
     return D_0017FBB4[0];
 }
 
+/* says whether the emitters run */
 void func_0017BB18(s32 unused, s32 running) {
     D_001831A0 = running;
 }

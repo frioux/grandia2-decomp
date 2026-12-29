@@ -122,6 +122,7 @@ void MtxRotateVec(s32 *angles) {
     MtxRotateXYZ(angles[0], angles[1], angles[2]);
 }
 
+/* rotates by the three angles (another name for the rotation above) */
 void func_00185DD8(s32 x, s32 y, s32 z) {
     MtxRotateXYZ(x, y, z);
 }
@@ -161,8 +162,10 @@ void MtxTransformFull(f32 *in, f32 *out) {
     MtxTransform(in, out, 1);
 }
 
+/* empty */
 void func_00185F88(void) {
 }
 
+/* empty */
 void func_00185F90(void) {
 }

@@ -3,6 +3,7 @@
 
 extern void (*gCtorList[])(void);
 
+/* calls the static constructors */
 void func_00185FF0(void) {
     unsigned long count = (unsigned long)gCtorList[0];
     u32 i;

@@ -53,22 +53,27 @@ SndManager *SoundGetManager(void) {
     return &titleSndManager;
 }
 
+/* sets the scale of distance in the positional sound */
 void func_00183628(f32 scale) {
     D_0018C9A0 = scale;
 }
 
+/* the distance scale */
 f32 func_00183638(void) {
     return D_0018C9A0;
 }
 
+/* sets the depth scale */
 void func_00183648(f32 scale) {
     D_0018C9A4[0] = scale;
 }
 
+/* the depth scale */
 f32 func_00183658(void) {
     return D_0018C9A4[0];
 }
 
+/* says whether the emitters run */
 void func_00183668(s32 unused, s32 running) {
     D_0018F078 = running;
 }

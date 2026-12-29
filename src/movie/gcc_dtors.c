@@ -3,6 +3,7 @@
 
 extern void (**gDtorNext)(void);
 
+/* empty; called once a frame */
 void func_001097D8(void) {
 }
 

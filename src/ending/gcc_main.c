@@ -4,6 +4,7 @@
 extern s32 gCtorsRun;
 extern void func_0017DFC8(void);
 
+/* runs the static constructors the first time only */
 void func_0017E078(void) {
     if (gCtorsRun == 0) {
         gCtorsRun = 1;
