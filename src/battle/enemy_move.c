@@ -192,7 +192,7 @@ void ActionEnemyMeleeMove(Actor *actor) {
             SET_MOTION_SHAPE(actor, data->motions[1], data->shapes[1], data->events[1], 0.0f);
             actor->step++;
         case 1:
-            if (BtlUnitApproachTarget(actor)) {
+            if (BtlUnitMoveToTarget(actor)) {
                 actor->step++;
             }
             if (--actor->timer <= 0) {

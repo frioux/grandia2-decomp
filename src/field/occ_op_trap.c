@@ -41,7 +41,7 @@ void FldObjMoveTo(void *, f32 *, s32, f32);
 void FldObjMoveToDirect(void *, f32 *, s32, f32);
 void FldObjMoveVelocity(void *, f32 *, s32, f32);
 void VecRotateY(f32 *, s32);
-void GuestPerchStep(s32);
+void GuestTakeOffStep(s32);
 
 /* no traps while the script flag says so */
 void OccTrapForwardStart(OccEntry *o) {
@@ -1016,7 +1016,7 @@ void OccChrMoveForward(OccEntry *o) {
         break;
     }
     case OCC_MOVE_GUEST_ON_PERCH:
-        GuestPerchStep(0x59 - o->timer);
+        GuestTakeOffStep(0x59 - o->timer);
         NO_TAIL_CALL();
         return;
     default:

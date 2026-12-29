@@ -21,9 +21,7 @@ typedef struct {
     s32 pitch;
     s32 yaw;
     f32 zoom;
-    s32 unk60;
-    s32 unk64;
-    s32 unk68;
+    f32 shake[3];       /* added to eye for the frame's view */
     u8 pad6C[4];
 } FieldCamera;
 

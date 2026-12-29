@@ -513,8 +513,8 @@
 #define njDrawTexture3DHExEndSlot 0x100634
 #define njDrawTexture3DHExSetDataSlot 0x100638
 #define njDrawTexture3DHExStartSlot 0x10063C
-#define func_00258EE8Slot 0x100640
-#define func_00258EE8 ((void (*)(void *, s32, s32, s32))*(s32 *)func_00258EE8Slot)
+#define thDrawPolygonByGbixSlot 0x100640
+#define thDrawPolygonByGbix ((void (*)(void *, s32, s32, s32))*(s32 *)thDrawPolygonByGbixSlot)
 #define njDrawTextureNumSlot 0x100644
 #define njDrawTriangle2DSlot 0x100648
 #define njDrawTriangle2D ((void (*)(void *, s32, f32, u32))*(s32 *)njDrawTriangle2DSlot)
@@ -594,7 +594,7 @@
 #define njInitMatrix ((void (*)(s32, s32, s32))*(s32 *)njInitMatrixSlot)
 #define njInitPrintSlot 0x100714
 #define njInitPrint ((void (*)(s32, s32, s32))*(s32 *)njInitPrintSlot)
-#define func_002595A0Slot 0x100718
+#define njCnkSetMorphVerticesSlot 0x100718
 #define njInitSystemSlot 0x10071C
 #define njInitTextureSlot 0x100720
 #define njInitTexture ((void (*)(s32, s32))*(s32 *)njInitTextureSlot)

@@ -4,9 +4,9 @@
 
 #include "field_save.h"
 
-extern SaveStatus btlOptions;
+extern SaveStatus btlSaveStatus;
 
-/* btlOptions.ai: the low four bits are the tactic of the whole party */
+/* btlSaveStatus.ai: the low four bits are the tactic of the whole party */
 #define AI_TACTIC 0xF
 #define AI_ON 0x10          /* the members act on their own */
 

@@ -311,8 +311,8 @@ void BattleLoad(void) {
             (gSkills = ArchiveRead(2, 9, 0)) == 0 || (gItems = ArchiveRead(2, 6, 0)) == 0) {
             return;
         }
-        if (btlOptions.itemCount[0] == 1) {
-            s8 *move = btlOptions.itemCount;
+        if (btlSaveStatus.itemCount[0] == 1) {
+            s8 *move = btlSaveStatus.itemCount;
             Item *item = gItems;
             s32 k;
 
@@ -374,7 +374,7 @@ void BattleLoad(void) {
         gItems = ((Global161804 *)btlHandoff)->unk1F0;
         btlMenuTextures = ((Global161804 *)btlHandoff)->unk1D8;
     }
-    EffectTexturesLoad();
+    BtlDropItemModelsLoad();
     if (btlAbortStatus < 0) {
         return;
     }

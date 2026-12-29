@@ -50,7 +50,7 @@ void *BattleAlloc(s32 size) {
     btlPoolBlocks[btlPoolFirstFree] = ((void *(*)(s32))*(s32 *)memAllocSlot)(size + 0x20);
     if (btlPoolBlocks[btlPoolFirstFree] == NULL) {
         for (;;) {
-            if (btlOptions.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
+            if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
                 ((void (*)(s32, char *))*(s32 *)njPrintSlot)(0x10007, STR_00166468);
             }
             njWaitVSync();
@@ -66,7 +66,7 @@ void *BattleAlloc(s32 size) {
     }
     if (i >= 0x200) {
         for (;;) {
-            if (btlOptions.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
+            if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
                 ((void (*)(s32, char *))*(s32 *)njPrintSlot)(0x10007, STR_00166480);
             }
             njWaitVSync();
@@ -86,7 +86,7 @@ void BattleFree(void *data) {
         index = block->index;
         if (block != btlPoolBlocks[index]) {
             while (1) {
-                if (btlOptions.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
+                if (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) {
                     PRINT(0x10007, dbgBattleFreeTitleText);
                 }
                 njWaitVSync();

@@ -80,16 +80,16 @@ reverse, `...BackwardStart`, `...Backward`.
 | Module | Addresses | What it does |
 | --- | --- | --- |
 | `fld_treasure` | 1F3AE8-1F42A8 | treasure boxes: the list, opening, restoring the opened ones |
-| `fld_move_cmd` | 1F42A8-1F5AF0 | move commands: queued versions of the operations in `occ_op_object` |
+| `fld_move_cmd` | 1F42A8-1F5AF0 | the move commands' copies of the vector and object helpers, and setting up the command pool |
 | `fld_contact` | 1F5AF0-1F6940 | touching a monster (which starts a battle and decides who is surprised), talking, using a treasure switch |
-| `fld_move_cmd_update` | 1F6940-1F7F28 | the command pool and running the commands each frame |
+| `fld_move_cmd_update` | 1F6940-1F7F28 | allocating, queueing and running commands: moving a character, the screen fade, the party, the camera, a model's colour (`include/field_movecmd.h`) |
 
 ## Loading a map
 
 | Module | Addresses | What it does |
 | --- | --- | --- |
-| `map_load` | 1FD858-200348 | reading a map's files (kept and cached ones too), filling the model pools and tracks from their chunks |
-| `mdl_file_load` | 200348-200550 | taking a map file's models into the tables they belong to |
+| `map_load` | 1FD858-200348 | reading a map's files (kept and cached ones too), filling the model pools and the models' motion lists from their chunks |
+| `mdl_file_load` | 200348-200550 | taking a map file's motions into the models they belong to |
 | `map_setup` | 200550-200968 | setting up everything a loaded map holds |
 | `light_load` | 200968-200D30 | the point lights, from their records, attached to a character or object part |
 | `map_model_place` | 200D30-200F88 | the map's models, added to the objects and the polygon grid |
@@ -103,7 +103,7 @@ reverse, `...BackwardStart`, `...Backward`.
 | `fld_treasure_place` | 2033F8-203778 | the treasure boxes and their models |
 | `snd_emitter_load` | 203778-203AD8 | the sound emitters |
 | `particle_load` | 203AD8-203F50 | particle emitters and particles |
-| `cam_config_load` | 203F50-2041E0 | camera settings, sound distance and footstep sounds |
+| `cam_config_load` | 203F50-2041E0 | the map's `MapConfig` (camera, battle settings), sound distance and footstep sounds |
 | `map_entrance` | 2041E0-2042E0 | the list of entrances and finding one |
 
 `ChrTenantSetupRecord` (202C58) is still assembly.

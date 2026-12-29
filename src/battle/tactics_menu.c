@@ -67,7 +67,7 @@ void MenuTacticsOpen(void) {
     for (count = 0; count < 4 && btlUnits[count].life != 0; count++) {
     }
     menu->rows = count;
-    menu->values[4] = btlOptions.ai & AI_TACTIC;
+    menu->values[4] = btlSaveStatus.ai & AI_TACTIC;
     menu->fade[0] = menu->fade[1] = menu->fade[2] = menu->fade[3] = 0.0f;
     panel = &menu->panel;
     if (menu->values[4] == 0) {
@@ -109,14 +109,14 @@ s32 MenuTacticsUpdate(void) {
             for (i = 0; i < 4; i++) {
                 btlUnits[i].sheet.tactics = menu->values[i];
             }
-            btlOptions.ai = menu->values[4];
+            btlSaveStatus.ai = menu->values[4];
             for (i = 0; i < 5; i++) {
                 if (menu->values[i] != 0) {
                     break;
                 }
             }
             if (i < 5) {
-                btlOptions.ai |= AI_ON;
+                btlSaveStatus.ai |= AI_ON;
             }
         }
         BattleFree(menu);
@@ -319,8 +319,8 @@ void MenuTacticsDraw(void) {
     Scale other;
     Scale big;
 
-    if ((btlOptions.ai & AI_ON) && btlPhase == 0x80) {
-        if (btlOptions.ai & AI_TACTIC) {
+    if ((btlSaveStatus.ai & AI_ON) && btlPhase == 0x80) {
+        if (btlSaveStatus.ai & AI_TACTIC) {
             njSetTexture(btlFxTexList);
             njQuadTextureStart(1);
             njSetQuadTexture(4, 0xFFFFFFFF);
@@ -331,7 +331,7 @@ void MenuTacticsDraw(void) {
             BtlSpriteDraw(&scale, &menuAutoCamSprites[btlCameraShotView], 208.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
             njSetTexture(btlMenuTextures);
             njSetQuadTexture(2, 0xFFFFFFFF);
-            BtlSpriteDraw(&scale, &menuTacticsSprites[btlOptions.ai & AI_TACTIC], 64.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
+            BtlSpriteDraw(&scale, &menuTacticsSprites[btlSaveStatus.ai & AI_TACTIC], 64.0f, btlIpGauge.y + 416.0f, 5.0f / 13.0f);
             njQuadTextureEnd();
         } else {
             Actor *unit = btlUnits;

@@ -178,7 +178,7 @@ void BtlPathDebugDraw(void) {
 }
 
 /* Lets BtlPathDebugDraw show a circle, in place of the oldest if need be. */
-void TimedPointPush(f32 x, f32 z, f32 radius) {
+void AreaMarkPush(f32 x, f32 z, f32 radius) {
     AreaMark *mark = btlAttackAreaMarks;
     s32 slot = 0;
     u32 oldest = 0xFFFFFFFF;
@@ -380,7 +380,7 @@ s32 BtlPathAvoidHeading(Actor *unit, NJS_VECTOR *target, f32 reach, s32 flags) {
 }
 
 /* The push on a unit from the others that overlap it. */
-void ActorPushApart(Actor *unit, f32 *pushX, f32 *pushZ) {
+void BtlUnitPushApart(Actor *unit, f32 *pushX, f32 *pushZ) {
     Actor *other = btlUnits;
     s32 i;
 
@@ -461,7 +461,7 @@ s32 BtlUnitMoveToward(Actor *unit, NJS_VECTOR *target, s32 flags, f32 speed, f32
     }
     push[0] = push[1] = 0.0f;
     if (flags & MOVE_ROUND_UNITS) {
-        ActorPushApart(unit, &push[0], &push[1]);
+        BtlUnitPushApart(unit, &push[0], &push[1]);
     }
     if (flags & MOVE_IN_ARENA) {
         BtlUnitMoveClamped(unit, speed * njSin(unit->angle) + push[0], speed * njCos(unit->angle) + push[1]);
@@ -478,7 +478,7 @@ s32 BtlUnitMoveToward(Actor *unit, NJS_VECTOR *target, s32 flags, f32 speed, f32
 }
 
 /* Walks a unit up to its target, as far as its attack reaches. */
-s32 BtlUnitApproachTarget(Actor *unit) {
+s32 BtlUnitMoveToTarget(Actor *unit) {
     s32 target = unit->target;
     ActorVec *at = UNIT_POSITION(target);
     f32 speed;
@@ -520,7 +520,7 @@ void BtlUnitMoveDir(Actor *unit, s32 angle, s32 flags, f32 speed) {
     }
     push[0] = push[1] = 0.0f;
     if (flags & MOVE_ROUND_UNITS) {
-        ActorPushApart(unit, &push[0], &push[1]);
+        BtlUnitPushApart(unit, &push[0], &push[1]);
     }
     if (flags & MOVE_IN_ARENA) {
         BtlUnitMoveClamped(unit, speed * njSin(angle) + push[0], speed * njCos(angle) + push[1]);

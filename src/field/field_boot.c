@@ -138,6 +138,7 @@ s32 MainTypeSize(s16 *type) {
     return 0x18;
 }
 
+/* for directions: w is 0 */
 void VecAddDirMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -181,7 +182,7 @@ void VecNormalizeDirMain(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
+/* for points: w is 1 */
 void VecAddPointMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -189,7 +190,6 @@ void VecAddPointMain(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
 void VecSubPointMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
@@ -197,7 +197,7 @@ void VecSubPointMain(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
+/* x = -w, w = x cut to a whole number */
 void VecSwapXWMain(f32 *v) {
     f32 x = v[0];
 
@@ -211,28 +211,24 @@ void VecScaleMain(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecMidMain(f32 *r, f32 *a, f32 *b) {
     *r++ = (*a++ + *b++) * 0.5f;
     r[0] = (a[0] + b[0]) * 0.5f;
     r[1] = (a[1] + b[1]) * 0.5f;
 }
 
-/* 1 / sqrt */
 void VecAddMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     r[0] = a[0] + b[0];
     r[1] = a[1] + b[1];
 }
 
-/* 1 / sqrt */
 void VecSubMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     r[0] = a[0] - b[0];
     r[1] = a[1] - b[1];
 }
 
-/* 1 / sqrt */
 void VecMulMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ * *b++;
     r[0] = a[0] * b[0];
@@ -245,7 +241,6 @@ void VecScale3Main(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecCopyMain(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
@@ -268,7 +263,6 @@ void VecNormalizeMain(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
 void VecCrossMain(f32 *r, f32 *a, f32 *b) {
     r += 2;
     *r-- = a[0] * b[1] - a[1] * b[0];
@@ -412,7 +406,7 @@ void FieldNinjaInit(void) {
     gFieldBufferBlock = (s32)gFieldWorkBuffer;
     (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);
     gFieldNodeShapeBuffer = gFieldWorkBuffer + 0x21000;
-    (*(void (**)(u8 *))func_002595A0Slot)(gFieldNodeShapeBuffer);
+    (*(void (**)(u8 *))njCnkSetMorphVerticesSlot)(gFieldNodeShapeBuffer);
     (*(void (**)(s32))njPolygonCullingSlot)(1);
     njControl3D(0);
     CamFollowRequest(0xFF);

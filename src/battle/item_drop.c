@@ -46,7 +46,7 @@ typedef struct {
 extern DropObject *btlDropObjs[DROPS];
 extern MoneyTiers btlDropMoneyTiers;
 extern s32 btlUnitDropBonus[];
-extern u8 btlItemCounts[];
+extern u8 btlSaveItemCounts[];
 
 extern BtlTexList *btlDropItemTexList;
 extern NJS_OBJECT *btlDropItemModels[ITEM_MODELS];
@@ -64,7 +64,7 @@ void BtlDropItemUpdate(DropObject *drop);
 void BtlDropItemDraw(DropObject *drop);
 
 /* Loads the models of items (archive 2, file 14), or takes the field's. */
-void EffectTexturesLoad(void) {
+void BtlDropItemModelsLoad(void) {
     u8 *entry;
     s32 i;
     s32 j;
@@ -173,7 +173,7 @@ void BtlSpoilsRoll(void) {
                         break;
                     }
                 }
-                if (n >= 4 || (s8)btlItemCounts[enemy->template.items[1]] > 0) {
+                if (n >= 4 || (s8)btlSaveItemCounts[enemy->template.items[1]] > 0) {
                     enemy->template.items[1] = 0;
                 } else {
                     for (n = 0; n < PARTY_UNITS; n++) {
@@ -197,7 +197,7 @@ void BtlSpoilsRoll(void) {
                         break;
                     }
                 }
-                if (j >= 4 || (s8)btlItemCounts[enemy->template.items[0]] > 0) {
+                if (j >= 4 || (s8)btlSaveItemCounts[enemy->template.items[0]] > 0) {
                     enemy->template.items[0] = 0;
                 } else {
                     for (j = 0; j < 4; j++) {

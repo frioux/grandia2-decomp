@@ -4,9 +4,9 @@
  */
 #include "mc.h"
 
-extern s32 D_002E652C; /* the port whose card has just gone in, or -1 */
-extern s32 D_002E666C; /* frames to the next look at a port */
-extern s32 D_002E6670; /* frames the running command has taken */
+extern s32 mcStatusInsertedPort; /* the port whose card has just gone in, or -1 */
+extern s32 mcStatusPollWait; /* frames to the next look at a port */
+extern s32 mcStatusBusyFrames; /* frames the running command has taken */
 
 void func_002544A8(void) {
 }
@@ -53,20 +53,20 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
     s32 error;
 
     if (status == -1) {
-        if (D_002E666C > 0) {
-            D_002E666C--;
+        if (mcStatusPollWait > 0) {
+            mcStatusPollWait--;
         } else {
             McPortStatus *card = &mcPortStatus[mcPollPort];
 
             card->lastType = card->type;
             if (sceMcGetInfo(mcPollPort, 0, &card->type, 0, 0) == 0) {
-                D_002E666C = 8;
+                mcStatusPollWait = 8;
             }
         }
-        D_002E6670 = 0;
+        mcStatusBusyFrames = 0;
     } else if (status == 1) {
-        D_002E6670 = 0;
-        D_002E666C = 8;
+        mcStatusBusyFrames = 0;
+        mcStatusPollWait = 8;
         switch (cmd) {
             case 5:
                 if (result >= 0) {
@@ -120,22 +120,22 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
                 card = &mcPortStatus[mcPollPort];
                 switch (result) {
                     case 0:
-                        if (D_002E652C >= 0) {
+                        if (mcStatusInsertedPort >= 0) {
                             if (card->formatted != 0) {
                                 if (card->type == 2) {
-                                    mcNotifyComplete(D_002E652C, 0x12, 0x41, 0);
-                                    mcNotifyComplete(D_002E652C, 1, 0, 0);
+                                    mcNotifyComplete(mcStatusInsertedPort, 0x12, 0x41, 0);
+                                    mcNotifyComplete(mcStatusInsertedPort, 1, 0, 0);
                                 }
                             } else {
                                 if (card->type == 2) {
-                                    mcNotifyComplete(D_002E652C, 0x12, 0x41, 0);
-                                    mcNotifyComplete(D_002E652C, 1, MC_ERR_UNFORMATTED, 0);
+                                    mcNotifyComplete(mcStatusInsertedPort, 0x12, 0x41, 0);
+                                    mcNotifyComplete(mcStatusInsertedPort, 1, MC_ERR_UNFORMATTED, 0);
                                 }
                             }
-                            D_002E652C = -1;
+                            mcStatusInsertedPort = -1;
                         } else if (card->lastType == 0 && card->type == 2) {
                             sceMcGetInfo(mcPollPort, 0, &card->type, &card->free, &card->formatted);
-                            D_002E652C = mcPollPort;
+                            mcStatusInsertedPort = mcPollPort;
                             mcPollPort--;
                         }
                         break;
@@ -143,7 +143,7 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
                     case -2:
                         if (card->type == 2) {
                             sceMcGetInfo(mcPollPort, 0, &card->type, &card->free, &card->formatted);
-                            D_002E652C = mcPollPort;
+                            mcStatusInsertedPort = mcPollPort;
                             mcPollPort--;
                         }
                         break;
@@ -169,7 +169,7 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
                     mcPortStatus[mcPollPort].formatted = 1;
                     mcPortStatus[mcPollPort].free = 8000;
                     if (sceMcGetInfo(mcPollPort, 0, &mcPortStatus[mcPollPort].type, &mcPortStatus[mcPollPort].free, &mcPortStatus[mcPollPort].formatted) == 0) {
-                        D_002E666C = 8;
+                        mcStatusPollWait = 8;
                     }
                     mcNotifyProgress(mcPollPort, 3, 100, 100);
                     mcNotifyComplete(mcPollPort, 3, 0, 0);
@@ -189,13 +189,13 @@ s32 mcOnSyncResult(s32 drive, s32 status, s32 cmd, s32 result) {
                 break;
         }
     } else if (status == 0) {
-        D_002E6670++;
+        mcStatusBusyFrames++;
         switch (cmd) {
             case 16:
-                if (D_002E6670 >= 390) {
-                    D_002E6670 = 390;
+                if (mcStatusBusyFrames >= 390) {
+                    mcStatusBusyFrames = 390;
                 }
-                mcNotifyProgress(mcCurrentDrive, 3, D_002E6670, 390);
+                mcNotifyProgress(mcCurrentDrive, 3, mcStatusBusyFrames, 390);
                 return -1;
             case 5:
                 if (result >= 0) {

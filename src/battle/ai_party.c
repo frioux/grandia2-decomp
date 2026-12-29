@@ -72,12 +72,12 @@ void AiPartyChooseCommand(Actor *actor) {
         }
         return;
     }
-    if (!(btlOptions.ai & AI_ON)) {
+    if (!(btlSaveStatus.ai & AI_ON)) {
         BtlSchedActStart(actor);
         BtlUnitSetState(actor, 0x81);
         return;
     }
-    low = btlOptions.ai & AI_TACTIC;
+    low = btlSaveStatus.ai & AI_TACTIC;
     if (low == 0) {
         if (actor->sheet.tactics == 0) {
             BtlSchedActStart(actor);

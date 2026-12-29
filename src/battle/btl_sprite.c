@@ -150,7 +150,7 @@ void BtlSpriteDrawStrip(SpriteStyle *style, const SpriteFrame *frame, f32 x, f32
             v++;
         }
     }
-    func_00258EE8(vertex, 4, njGetTextureNum(), 1);
+    thDrawPolygonByGbix(vertex, 4, njGetTextureNum(), 1);
 }
 
 void BtlSpriteDraw3d(SpriteStyle *sprite, const SpriteFrame *frame, f32 x, f32 y, f32 z, f32 depth) {
@@ -365,5 +365,5 @@ void BtlSpriteDraw3dStrip(SpriteStyle *sprite, const SpriteFrame *frame, f32 x, 
         v->color = sprite->color;
         v->specular = sprite->specular;
     }
-    (*((void (**)(BtlVertex *, s32, s32, s32)) func_00258EE8Slot))(vertex, 4, njGetTextureNum(), 1);
+    (*((void (**)(BtlVertex *, s32, s32, s32)) thDrawPolygonByGbixSlot))(vertex, 4, njGetTextureNum(), 1);
 }

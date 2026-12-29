@@ -16,10 +16,10 @@ extern s32 btlUnitTurnRate[BATTLE_UNITS];
 extern void BtlUnitMoveStateInit(void);
 extern void BtlUnitMoveClamped(Actor *unit, f32 dx, f32 dz);
 extern void BtlPathDebugDraw(void);
-extern void TimedPointPush(f32 x, f32 z, f32 radius);
+extern void AreaMarkPush(f32 x, f32 z, f32 radius);
 /* these two give 1 when the unit is within `near` */
 extern s32 BtlUnitMoveToward(Actor *unit, NJS_VECTOR *target, s32 flags, f32 speed, f32 near);
-extern s32 BtlUnitApproachTarget(Actor *unit);
+extern s32 BtlUnitMoveToTarget(Actor *unit);
 extern void BtlUnitMoveDir(Actor *unit, s32 angle, s32 flags, f32 speed);
 extern void DbgBtlDrawUnitMap(f32 x, f32 y, f32 scale);
 

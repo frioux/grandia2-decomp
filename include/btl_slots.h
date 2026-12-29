@@ -286,8 +286,8 @@ extern unsigned char BtlUnitMoveTowardSlot[];
 #define BtlUnitMoveToward (*(s32 (**)(s32, s32, f32, f32, s32))BtlUnitMoveTowardSlot)
 extern unsigned char BtlUnitMoveDirSlot[];
 #define BtlUnitMoveDir (*(s32 (**)(s32, s32, f32, s32))BtlUnitMoveDirSlot)
-extern unsigned char BtlUnitApproachTargetSlot[];
-#define BtlUnitApproachTarget (*(s32 (**)(s32))BtlUnitApproachTargetSlot)
+extern unsigned char BtlUnitMoveToTargetSlot[];
+#define BtlUnitMoveToTarget (*(s32 (**)(s32))BtlUnitMoveToTargetSlot)
 extern unsigned char BtlUnitMoveClampedSlot[];
 #define BtlUnitMoveClamped (*(s32 (**)(s32, f32, f32))BtlUnitMoveClampedSlot)
 extern unsigned char FxHitSpawnSlot[];

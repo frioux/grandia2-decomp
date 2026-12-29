@@ -1,35 +1,21 @@
 /* Paths the occasions move along: built from points, resampled linearly or as splines. */
 #include "common.h"
 #include "field_mappath.h"
+#include "field_chr.h"
 #include "slots.h"
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 type;
-    u8 padD;
-    s16 event;
-} MapPathNode;
-
-typedef struct {
-    s16 unk0;
-    s16 start;
-    s16 count;
-} Req;
+    f32 *x;
+    f32 *y;
+    f32 *z;
+    f32 *step;
+} PieceIn;
 
 typedef struct {
     f32 *x;
     f32 *y;
     f32 *z;
-    f32 *e;
-} SegIn;
-
-typedef struct {
-    f32 *x;
-    f32 *y;
-    f32 *z;
-} SegOut;
+} PieceOut;
 
 extern MapPathWork *mapPathWork;
 extern MapPathNode *fldPathNodeData;
@@ -44,26 +30,28 @@ s32 MapPathStoreBig(void);
 s32 MapPathStoreSmall(void);
 void MapPathTessellate(void);
 s32 MapPathSplineResample(f32 **in, f32 **out, s32 n);
-s32 MapPathLinearResample(SegIn *in, SegOut *out, s32 n);
+s32 MapPathLinearResample(PieceIn *in, PieceOut *out, s32 n);
 void MapSplineSolve(s32 h, f32 *y, s32 n, f32 *m);
 void MapSplineStepLengths(s32 h, f32 **y, s32 n, f32 **m, s32 unused);
 f32 MapSplineEval(s32 h, f32 *y, s32 n, f32 *m, s32 x);
 
-s32 MapPathBuild(Req *arg0) {
+/* Builds a path's points and stores them: the slot, with 0x10000 for a big
+ * one, or -1. */
+s32 MapPathBuild(FldPath *path) {
     s32 i;
-    s32 r, r2, ret;
+    s32 r;
     MapPathNode *p;
 
     i = 0;
-    mapPathCtrlCount = arg0->count;
-    if (arg0->count > 0) {
+    mapPathCtrlCount = path->nodeCount;
+    if (path->nodeCount > 0) {
         do {
-            p = &fldPathNodeData[arg0->start + i];
+            p = &fldPathNodeData[path->nodeStart + i];
             mapPathWork->x[i] = p->x;
             mapPathWork->y[i] = p->y;
             mapPathWork->z[i] = p->z;
-            mapPathWork->e[i] = p->event;
-            mapPathWork->c[i] = p->type;
+            mapPathWork->step[i] = p->step;
+            mapPathWork->type[i] = p->type;
             i++;
         } while (i < mapPathCtrlCount);
     }
@@ -85,6 +73,7 @@ s32 MapPathBuild(Req *arg0) {
     return r;
 }
 
+/* Keeps the built points in a free small slot. */
 s32 MapPathStoreSmall(void) {
     s32 i;
     s32 slot;
@@ -113,6 +102,7 @@ s32 MapPathStoreSmall(void) {
     return ret;
 }
 
+/* The same in a big one. */
 s32 MapPathStoreBig(void) {
     s32 i;
     s32 slot;
@@ -141,9 +131,10 @@ s32 MapPathStoreBig(void) {
     return ret;
 }
 
+/* Makes the points of the path piece by piece: a run of nodes of one type. */
 void MapPathTessellate(void) {
-    SegIn si;
-    SegOut so;
+    PieceIn si;
+    PieceOut so;
     MapPathWork *w;
     s32 i;
     s32 out;
@@ -165,20 +156,20 @@ void MapPathTessellate(void) {
         si.x = &w->x[i];
         si.y = &w->y[i];
         si.z = &w->z[i];
-        si.e = &w->e[i];
+        si.step = &w->step[i];
         so.x = &w->px[out];
         so.y = &w->py[out];
         so.z = &w->pz[out];
         i++;
-        type = (s32)w->c[i];
+        type = (s32)w->type[i];
         i++;
         n = 2;
-        while (i < mapPathCtrlCount && type == (s32)mapPathWork->c[i]) {
-            type = (s32)mapPathWork->c[i];
+        while (i < mapPathCtrlCount && type == (s32)mapPathWork->type[i]) {
+            type = (s32)mapPathWork->type[i];
             i++;
             n++;
         }
-        if (type == 0) {
+        if (type == MAP_PATH_POINTS) {
             for (j = 0; j < n; j++) {
                 so.x[j] = si.x[j];
                 so.y[j] = si.y[j];
@@ -186,7 +177,7 @@ void MapPathTessellate(void) {
             }
             out += n;
         } else {
-            if (type == 1 || n < 3) {
+            if (type == MAP_PATH_LINEAR || n < 3) {
                 out += MapPathLinearResample(&si, &so, n) / 3;
             } else {
                 out += MapPathSplineResample(&si, &so, n) / 3;
@@ -395,7 +386,8 @@ void MapSplineSolve(s32 h, f32 *y, s32 n, f32 *m) {
     m[n] = 0.0f;
 }
 
-s32 MapPathLinearResample(SegIn *in, SegOut *out, s32 n) {
+/* Spaces the points of a path evenly along its straight pieces. */
+s32 MapPathLinearResample(PieceIn *in, PieceOut *out, s32 n) {
     s32 i;
     s32 j;
     s32 k;
@@ -413,7 +405,7 @@ s32 MapPathLinearResample(SegIn *in, SegOut *out, s32 n) {
     py = in->y[0];
     pz = in->z[0];
     for (i = 0; i < (n - 1); i++) {
-        st = in->e[i];
+        st = in->step[i];
         out->x[j] = px;
         out->y[j] = py;
         out->z[j] = pz;

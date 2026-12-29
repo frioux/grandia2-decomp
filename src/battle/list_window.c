@@ -13,11 +13,11 @@
 #define GIVE_BACK(slot)                                                                                                \
     {                                                                                                                  \
         if (sheet->slot > 0) {                                                                                         \
-            btlOptions.itemCount[sheet->slot]++;                                                                          \
-            if (btlOptions.itemCount[sheet->slot] < 0) {                                                                  \
-                btlOptions.itemCount[sheet->slot] = 0;                                                                    \
-            } else if (btlOptions.itemCount[sheet->slot] >= 0x64) {                                                       \
-                btlOptions.itemCount[sheet->slot] = 0x63;                                                                 \
+            btlSaveStatus.itemCount[sheet->slot]++;                                                                          \
+            if (btlSaveStatus.itemCount[sheet->slot] < 0) {                                                                  \
+                btlSaveStatus.itemCount[sheet->slot] = 0;                                                                    \
+            } else if (btlSaveStatus.itemCount[sheet->slot] >= 0x64) {                                                       \
+                btlSaveStatus.itemCount[sheet->slot] = 0x63;                                                                 \
             }                                                                                                          \
         }                                                                                                              \
         sheet->slot = item;                                                                                            \
@@ -52,7 +52,7 @@ typedef struct {
     s32 held;
 } Pad;
 
-extern s8 btlItemCounts[];
+extern s8 btlSaveItemCounts[];
 extern u8 btlListMoveTitles[][20];
 extern u8 btlListItemTitles[][20];
 extern u8 btlListMarkText[];
@@ -97,8 +97,8 @@ void BtlUnitInfoOpen(s32 kind, Actor *actor) {
     for (i = 0; i < 4; i++) {
         if (btlUnitHeldItem[i] > 0) {
             if (btlUnits[i].life != 0xA3 && (btlUnits[i].life >= 0x80 || btlUnits[i].queued != 0xA3)) {
-                if (++btlItemCounts[btlUnitHeldItem[i]] >= 100) {
-                    btlItemCounts[btlUnitHeldItem[i]] = 99;
+                if (++btlSaveItemCounts[btlUnitHeldItem[i]] >= 100) {
+                    btlSaveItemCounts[btlUnitHeldItem[i]] = 99;
                 }
                 btlUnitHeldItem[i] = 0;
             }
@@ -275,7 +275,7 @@ void ListWindowCount(void) {
             }
         }
         move = btlChrSkills[((MemberData *)menu->actor->data)->character].moves;
-        points = (btlOptions.SAVE_POINTS_HIGH << 8) + btlOptions.SAVE_POINTS_LOW;
+        points = (btlSaveStatus.SAVE_POINTS_HIGH << 8) + btlSaveStatus.SAVE_POINTS_LOW;
         if (gSpecialBattle >= 0x65 && gSpecialBattle < 0x6A) {
             if (gSpecialBattle < 0x68) {
                 move = btlChrSkills[gSpecialBattle - 93].moves;
@@ -345,7 +345,7 @@ void BtlCmdListBuild(void) {
                 last = 300;
                 break;
             }
-            held = &btlItemCounts[first];
+            held = &btlSaveItemCounts[first];
             for (; first <= last; first++, held++) {
                 if (*held > 0) {
                     menu->items[n] = first;
@@ -368,7 +368,7 @@ void BtlCmdListBuild(void) {
                 last = 800;
                 break;
             }
-            held = &btlItemCounts[first];
+            held = &btlSaveItemCounts[first];
             for (; first <= last; first++, held++) {
                 if (*held > 0 && (((u8 *)gItems)[gItems[first].equip] >> (((MemberData *)menu->actor->data)->character - 1)) & 1) {
                     menu->items[n] = first;
@@ -543,7 +543,7 @@ s32 ListWindowUpdate(void) {
                 type = ((MemberData *)actor->data)->record;
                 sheet = (Sheet *)&actor->sheet.name;
                 item = menu->items[btlSelectMenuMemory.cursor[btlSelectMenuMemory.page]];
-                btlOptions.itemCount[item]--;
+                btlSaveStatus.itemCount[item]--;
                 result = 3;
                 switch ((s8)(gItems[item].type - 4)) {
                 case 0:
@@ -569,7 +569,7 @@ s32 ListWindowUpdate(void) {
             } else {
                 result = 2;
                 if (btlSelectMenuMemory.page < 4) {
-                    btlOptions.itemCount[actor->command]--;
+                    btlSaveStatus.itemCount[actor->command]--;
                     btlUnitHeldItem[menu->actor->index] = menu->actor->command;
                 }
             }

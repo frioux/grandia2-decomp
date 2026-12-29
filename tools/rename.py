@@ -49,7 +49,7 @@ def sources(scope):
         subs = [scope, f"mod/{scope}"] + (["modules"] if scope == "battle" else [])
         found = [p for d in dirs for s in subs for p in (ROOT / d / s).rglob("*.[ch]")]
         found += (ROOT / "include").glob(f"{scope}*.h")
-        if scope == "battle":   # btl_slots.h is the modules' macros for the slot table
+        if scope == "battle":   # the battle's headers are btl_*.h
             found += (ROOT / "include").glob("btl_*.h")
     return found
 

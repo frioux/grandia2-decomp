@@ -1,235 +1,179 @@
 /* Loading the map's particle emitters and particles. */
 #include "common.h"
+#include "field_model.h"
+#include "field_party.h"
+#include "field_tenant.h"
+#include "field_particle.h"
 
 #define TURNS(d) ((s32)((double)(d) * 65536.0 / 360.0))
 
+/* a particle emitter as the map describes it */
 typedef struct {
     u16 id;
-    u16 kind;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    s32 unkC;
-    u16 unk10;
-    u16 unk12;
-    f32 unk14;
-    f32 rate;
-    f32 unk1C;
-    f32 unk20;
-    f32 unk24;
-    s16 target;
-    s16 part;
-    s16 whole;
-    s16 half;
-    u16 unk30;
-    u16 unk32;
-    u16 unk34;
-    s16 follow;
-    f32 unk38;
-    f32 unk3C;
-    f32 unk40;
-    f32 unk44;
-    f32 turn[4];
-    f32 unk58;
-    u8 unk5C[0x8];
-    f32 unk64;
-    f32 unk68;
-    f32 unk6C;
-} Desc;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1[0x3];
-    s32 unk4[5];
-    s32 unk18;
-    u8 unk1C[0x8];
-} Piece;
-
-typedef struct {
-    s32 count;
-    void *model;
-    void *link;
-} Ring;
-
-typedef struct {
     u16 flags;
-    u16 id;
-    u16 kind;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    s16 count;
-    u16 unkE;
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u16 unk16;
-    u16 unk18;
-    u16 unk1A;
-    u16 unk1C;
-    u16 unk1E;
-    f32 unk20;
-    f32 unk24;
-    f32 unk28;
-    f32 unk2C;
-    f32 unk30;
-    f32 unk34;
-    u8 unk38[0xC];
-    s32 turn[4];
-    f32 unk54;
-    f32 rate;
-    f32 unk5C;
-    f32 unk60;
-    f32 unk64;
-    f32 unk68;
-    Ring *ring;
-    s32 unk70;
-    u16 unk74;
-    u16 unk76;
-    u8 unk78[0x44];
-    Piece *pieces;
-    u8 unkC0[0x10];
-} Emitter;
+    u16 emitTime;
+    u16 restTime;
+    u16 growTime;
+    u16 fadeTime;
+    s32 texture;
+    u16 frames;
+    u16 frameTime;
+    f32 radius;
+    f32 rate;           /* particles a frame */
+    f32 unk1C[3];
+    s16 parentId;       /* of what it moves with */
+    s16 parentPart;
+    s16 life;
+    s16 lifeRange;
+    u16 unk30[3];
+    s16 parentKind;     /* 1: an object, 2: a tenant, 3: a party member */
+    f32 size;
+    f32 sizeRange;
+    f32 speed;
+    f32 speedRange;
+    f32 angle[4];       /* pitch and its range, yaw and its range, in degrees */
+    f32 unk58;
+    u8 pad5C[0x8];
+    f32 pos[3];
+} EmitterRecord;
 
+/* a wind as the map describes it */
 typedef struct {
-    u8 unk0[0xC];
-    void *model;
-    u8 unk10[0x14];
-    void *model24;
-} Holder;
+    u16 number;
+    u16 unk2;
+    u16 kind;
+    u16 pad6;
+    f32 power;
+    f32 powerSwing;
+    f32 powerPeriod;
+    f32 pitch;
+    f32 pitchSwing;
+    f32 pitchPeriod;
+    f32 yaw;
+    f32 yawSwing;
+    f32 yawPeriod;
+} WindRecord;
 
 void ParticleEmitterSetCount(s32);
 Emitter *ParticleEmitterGet(s32);
-Piece *ParticleEmitterPiecesAlloc(s32);
-void *FldObjGet(s32);
-Holder *ChrTenantGetChecked(s32);
-Holder *PartyGetMemberById(s32);
-void *ChrModelFindPart(void *, s32);
-Ring *PartTexFind(void *);
-Ring *PartTexFindFree(void);
-extern void ParticleSetCount(s32);
-extern void *ParticleGet(s32);
+Particle *ParticleEmitterPiecesAlloc(s32);
+ChrModel *FldObjGet(s32);
+TenantChr *ChrTenantGetChecked(s32);
+extern void ParticleWindSetCount(s32);
+extern Wind *ParticleWindGet(s32);
 
 /* Sets up the particle emitters from a map's descriptions of them. */
-void ParticleEmitterLoad(Desc *descs, s32 n) {
+void ParticleEmitterLoad(EmitterRecord *records, s32 n) {
     s32 i, j;
 
     ParticleEmitterSetCount(n);
     for (i = 0; i < n; i++) {
-        Desc *d = &descs[i];
+        EmitterRecord *d = &records[i];
         Emitter *e = ParticleEmitterGet(i);
-        void *model;
-        void *part;
+        ChrModel *model;
+        FieldNode *part;
 
-        e->unk20 = 0.0f;
-        e->flags = 0x20;
-        e->unk70 = d->unkC;
-        e->unk54 = d->unk14;
+        e->pending = 0.0f;
+        e->pad0 = 0x20;
+        e->texture = d->texture;
+        e->radius = d->radius;
         e->id = d->id;
-        e->unk6 = 0;
+        e->time = 0;
         e->rate = d->rate;
-        e->unk8 = d->unk4;
-        e->unkA = d->unk6;
-        e->count = e->rate * (d->whole + (d->half >> 1));
-        e->unk5C = d->unk1C;
-        e->unk60 = d->unk20;
-        e->unk64 = d->unk24;
-        e->kind = d->kind | 0x10;
-        e->unk12 = d->unk30;
-        e->unk14 = d->unk32;
-        e->unk16 = d->unk34;
-        e->unkE = d->unk8;
-        e->unk2C = d->unk64;
-        e->unk10 = d->unkA;
-        e->unk30 = d->unk68;
-        e->unk74 = d->unk10;
-        e->unk34 = d->unk6C;
-        e->unk76 = d->unk12;
-        e->unk18 = d->whole;
-        e->unk1A = d->half;
-        e->unk1C = (s32)d->unk38;
-        e->unk1E = (s32)d->unk3C;
-        e->unk24 = d->unk40;
-        e->unk28 = d->unk44;
-        e->turn[0] = TURNS(d->turn[0]);
-        e->turn[1] = TURNS(d->turn[1]);
-        e->turn[2] = TURNS(d->turn[2]);
-        e->turn[3] = TURNS(d->turn[3]);
-        e->pieces = ParticleEmitterPiecesAlloc(e->count);
-        if (e->pieces == 0) {
+        e->emitTime = d->emitTime;
+        e->restTime = d->restTime;
+        e->count = e->rate * (d->life + (d->lifeRange >> 1));
+        e->unk5C[0] = d->unk1C[0];
+        e->unk5C[1] = d->unk1C[1];
+        e->unk5C[2] = d->unk1C[2];
+        e->flags = d->flags | 0x10;
+        e->unk12[0] = d->unk30[0];
+        e->unk12[1] = d->unk30[1];
+        e->unk12[2] = d->unk30[2];
+        e->growTime = d->growTime;
+        e->pos.x = d->pos[0];
+        e->fadeTime = d->fadeTime;
+        e->pos.y = d->pos[1];
+        e->frames = d->frames;
+        e->pos.z = d->pos[2];
+        e->frameTime = d->frameTime;
+        e->life = d->life;
+        e->lifeRange = d->lifeRange;
+        e->size = (s32)d->size;
+        e->sizeRange = (s32)d->sizeRange;
+        e->speed = d->speed;
+        e->speedRange = d->speedRange;
+        e->pitch = TURNS(d->angle[0]);
+        e->pitchRange = TURNS(d->angle[1]);
+        e->yaw = TURNS(d->angle[2]);
+        e->yawRange = TURNS(d->angle[3]);
+        e->particles = ParticleEmitterPiecesAlloc(e->count);
+        if (e->particles == 0) {
             e->count = 0;
         }
-        e->unk68 = d->unk58;
+        e->unk5C[3] = d->unk58;
         for (j = 0; j < e->count; j++) {
-            Piece *p = &e->pieces[j];
+            Particle *p = &e->particles[j];
 
-            p->unk0 = 0;
-            p->unk4[0] = 0;
-            p->unk4[1] = 0;
-            p->unk4[2] = 0;
-            p->unk4[3] = 0;
-            p->unk4[4] = 0;
-            p->unk18 = 0;
+            p->flags = 0;
+            p->pos.x = 0.0f;
+            p->pos.y = 0.0f;
+            p->pos.z = 0.0f;
+            p->speed.x = 0.0f;
+            p->speed.y = 0.0f;
+            p->speed.z = 0.0f;
         }
-        e->ring = 0;
-        if (d->follow != 0) {
-            Ring *ring;
+        e->parent = 0;
+        if (d->parentKind != 0) {
+            PartTex *ring;
 
-            switch (d->follow) {
+            switch (d->parentKind) {
             case 1:
-                model = FldObjGet(d->target);
+                model = FldObjGet(d->parentId);
                 break;
             case 2:
-                model = ChrTenantGetChecked(d->target)->model;
+                model = ChrTenantGetChecked(d->parentId)->model;
                 break;
             case 3:
-                model = PartyGetMemberById(d->target)->model24;
+                model = PartyGetMemberById(d->parentId)->model;
                 break;
             }
-            part = ChrModelFindPart(model, d->part);
+            part = ChrModelFindPart(model, d->parentPart);
             if (part != 0) {
                 ring = PartTexFind(part);
                 if (ring == 0) {
                     ring = PartTexFindFree();
-                    ring->link = part;
-                    ring->model = model;
+                    ring->part = part;
+                    ring->owner = model;
                 }
-                e->ring = ring;
-                ring->count++;
+                e->parent = (EmitterParent *)ring;
+                ring->uses++;
             }
         }
     }
 }
 
-void ParticleLoad(void *arg0, s32 arg1) {
-    f32 temp_f0;
-    s32 var_s1;
-    void *temp_v0;
-    void *var_s0;
-    var_s0 = arg0;
-    ParticleSetCount(arg1);
-    var_s1 = 0;
-    if (arg1 > 0) {
-        do {
-            temp_v0 = ParticleGet(var_s1);
-            var_s1 += 1;
-            *((f32 *) (((u8 *) temp_v0) + 0xC)) = (f32) (*((f32 *) (((u8 *) var_s0) + 8)));
-            *((u16 *) (((u8 *) temp_v0) + 2)) = (u16) (*((u16 *) (((u8 *) var_s0) + 0)));
-            *((f32 *) (((u8 *) temp_v0) + 0x10)) = (f32) (*((f32 *) (((u8 *) var_s0) + 0xC)));
-            *((u16 *) (((u8 *) temp_v0) + 4)) = (u16) (*((u16 *) (((u8 *) var_s0) + 2)));
-            *((f32 *) (((u8 *) temp_v0) + 0x14)) = (f32) (*((f32 *) (((u8 *) var_s0) + 0x10)));
-            *((u16 *) (((u8 *) temp_v0) + 6)) = (u16) (*((u16 *) (((u8 *) var_s0) + 4)));
-            *((s32 *) (((u8 *) temp_v0) + 8)) = 0;
-            *((f32 *) (((u8 *) temp_v0) + 0x18)) = (f32) (*((f32 *) (((u8 *) var_s0) + 0x14)));
-            *((f32 *) (((u8 *) temp_v0) + 0x1C)) = (f32) (*((f32 *) (((u8 *) var_s0) + 0x18)));
-            *((f32 *) (((u8 *) temp_v0) + 0x20)) = (f32) (*((f32 *) (((u8 *) var_s0) + 0x1C)));
-            *((f32 *) (((u8 *) temp_v0) + 0x24)) = (f32) (*((f32 *) (((u8 *) var_s0) + 0x20)));
-            *((f32 *) (((u8 *) temp_v0) + 0x28)) = (f32) (*((f32 *) (((u8 *) var_s0) + 0x24)));
-            temp_f0 = *((f32 *) (((u8 *) var_s0) + 0x28));
-            var_s0 += 0x2C;
-            *((f32 *) (((u8 *) temp_v0) + 0x2C)) = temp_f0;
-        }
-        while (var_s1 < arg1);
+/* Reads the map's winds. */
+void ParticleWindLoad(WindRecord *records, s32 count) {
+    s32 i;
+
+    ParticleWindSetCount(count);
+    for (i = 0; i < count; i++) {
+        WindRecord *from = &records[i];
+        Wind *to = ParticleWindGet(i);
+
+        to->power = from->power;
+        to->number = from->number;
+        to->powerSwing = from->powerSwing;
+        to->unk4 = from->unk2;
+        to->powerPeriod = from->powerPeriod;
+        to->kind = from->kind;
+        to->time = 0;
+        to->pitch = from->pitch;
+        to->pitchSwing = from->pitchSwing;
+        to->pitchPeriod = from->pitchPeriod;
+        to->yaw = from->yaw;
+        to->yawSwing = from->yawSwing;
+        to->yawPeriod = from->yawPeriod;
     }
 }

@@ -1,5 +1,7 @@
-/* score 60: only registers: j (s0 on the disc) is allocated after the two
- * pointers of the loop over the links, as if it were mentioned twice more. */
+/* Parked: score 60. Only registers: j ($s0 on the disc) is allocated after the two pointers of the
+ * loop over the links; it needs six more counted uses (17 for 11) and no longer life. Tests on j with
+ * equal arms at the end of the body, which leave no code, give that: two chains of them get to 10 (then
+ * the exit test is in $v1), but nothing one would write, so the plain loop is kept here. */
 #include "common.h"
 
 typedef union Point {

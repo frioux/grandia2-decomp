@@ -65,7 +65,7 @@ typedef struct {
     f32 level;
 } RageView;
 
-extern RageView btlRageGaugeView;
+extern RageView btlRageLight;
 
 extern void IpInit(void);
 extern void BtlHudSetVisible(s32 on);

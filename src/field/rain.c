@@ -328,7 +328,7 @@ extern f32 gFldRainCameraYaw;
 extern FieldCamera camField;
 extern NJS_VECTOR gFldRainPrevLookAt;
 extern RainDrop *gFldRainDrops;
-extern RainDropState *gFldRainDropFlags;
+extern RainDropState *gFldRainDropStates;
 extern RainSplash *gFldRainSplashes;
 extern s32 gFldRainDropCount;
 extern f32 gFldRainSpawnHeight;
@@ -371,20 +371,20 @@ extern f32 gFldLensFlareDistance;
 extern f32 gFldLensFlareAngle;
 extern s32 gFldLensFlareOffset;
 extern s16 gFldLensFlareLevel;
-extern S23B218 gFldLensFlareColors[8];
+extern S23B218 gFldLensFlareParts[8];
 
 void FldRainDropSpawn(s32 i);
 void FldRainDropKill(s32 arg0);
 void FldRainSplashSpawn(s32 i);
 void FldRainSplashKill(s32 arg0);
 void FldRainTrisGather(RoofNode *node);
-void FldRainTrisInit(void);
+void FldRainTrisBounds(void);
 s32 FldRainGroundHeight(S224140Vec *at, f32 *height);
 s32 FldRainTriContains(S224458Vec *v, S224458Vec *at);
 s32 FldRainTriSideTest(Line2 *line, Point2 *p, Point2 *q);
 s32 FldRainTriHeight(S224838Vec *tri, S224838Vec *at, f32 *height);
-void FldRainDropQuadBuild(void);
-void FldRainDraw(void);
+void FldRainSplashQuadBuild(void);
+void FldRainDrawDropSplashes(void);
 
 void FldRainStart(S2226B0 *obj) {
     s32 count;
@@ -402,16 +402,16 @@ void FldRainStart(S2226B0 *obj) {
     gFldRainSplashRate = obj->density * 0.2f + 0.1f;
     drops = gFldRainSplashRate * 32.0f;
     gFldRainDrops = FieldHeapAlloc(count * 0x18);
-    gFldRainDropFlags = FieldHeapAlloc(count * 8);
+    gFldRainDropStates = FieldHeapAlloc(count * 8);
     gFldRainSplashes = splashes = FieldHeapAlloc(drops * 16);
-    if (gFldRainDrops == NULL || gFldRainDropFlags == NULL || splashes == NULL) {
+    if (gFldRainDrops == NULL || gFldRainDropStates == NULL || splashes == NULL) {
         if (gFldRainSplashes != NULL) {
             FieldHeapFree(gFldRainSplashes);
             gFldRainSplashes = NULL;
         }
-        if (gFldRainDropFlags != NULL) {
-            FieldHeapFree(gFldRainDropFlags);
-            gFldRainDropFlags = NULL;
+        if (gFldRainDropStates != NULL) {
+            FieldHeapFree(gFldRainDropStates);
+            gFldRainDropStates = NULL;
         }
         if (gFldRainDrops != NULL) {
             FieldHeapFree(gFldRainDrops);
@@ -479,7 +479,7 @@ void FldRainUpdate(void) {
         windZ = windX = windY = 0.0f;
     }
     for (i = 0; i < gFldRainDropCount; i++) {
-        if (gFldRainDropFlags[i].active) {
+        if (gFldRainDropStates[i].active) {
             drop = &gFldRainDrops[i];
             tail = &drop->tail;
             tail->x += gFldRainVelocity.x;
@@ -499,11 +499,11 @@ void FldRainUpdate(void) {
                 length = 1.0f - length;
                 scale = length * 4.0f + 1.0f;
                 length += 1.0f;
-                gFldRainDropFlags[i].alpha = length;
+                gFldRainDropStates[i].alpha = length;
                 length = scale;
             } else {
                 length = camField.dist / length;
-                gFldRainDropFlags[i].alpha = length;
+                gFldRainDropStates[i].alpha = length;
             }
             v.x = gFldRainVelocity.x;
             v.y = gFldRainVelocity.y;
@@ -527,7 +527,7 @@ void FldRainUpdate(void) {
         count = 0;
     }
     for (i = 0; i < gFldRainDropCount && count > 0; i++) {
-        if (!gFldRainDropFlags[i].active) {
+        if (!gFldRainDropStates[i].active) {
             FldRainDropSpawn(i);
             count--;
         }
@@ -568,7 +568,7 @@ void FldRainUpdate(void) {
                 FldRainTrisGather(fldModelTable->models[j]->node);
             }
         }
-        FldRainTrisInit();
+        FldRainTrisBounds();
         for (i = 0; i < gFldRainSplashCount && count > 0; i++) {
             if (!gFldRainSplashes[i].active) {
                 FldRainSplashSpawn(i);
@@ -614,8 +614,8 @@ void FldRainDrawAll(void) {
     }
     for (i = 0; i < gFldRainDropCount; i++) {
         pair = &colors[i];
-        headColor = head + ((s32) (gFldRainHeadAlpha * gFldRainDropFlags[i].alpha) << 24);
-        tailColor = tail + ((s32) (gFldRainTailAlpha * gFldRainDropFlags[i].alpha) << 24);
+        headColor = head + ((s32) (gFldRainHeadAlpha * gFldRainDropStates[i].alpha) << 24);
+        tailColor = tail + ((s32) (gFldRainTailAlpha * gFldRainDropStates[i].alpha) << 24);
         pair->head = headColor;
         pair->tail = tailColor;
     }
@@ -628,13 +628,13 @@ void FldRainDrawAll(void) {
         njColorBlendingMode(1, 6);
         DrawLines(&lines, gFldRainDropCount, 0x40);
         if (gFldRainQuadsOn == 1) {
-            FldRainDraw();
+            FldRainDrawDropSplashes();
         }
     } else {
         njColorBlendingMode(1, 10);
         DrawLines(&lines, gFldRainDropCount, 0x40);
         if (gFldRainQuadsOn == 1) {
-            FldRainDraw();
+            FldRainDrawDropSplashes();
         }
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);
@@ -647,7 +647,7 @@ void FldRainDrawAll(void) {
         (*(s32(**)(s32)) njSetTextureNumGSlot)(0x1000);
     }
     if (gFldRainSplashMode & 2) {
-        FldRainDropQuadBuild();
+        FldRainSplashQuadBuild();
     }
     njDrawTexture3DExStart(1);
     for (i = 0; i < gFldRainSplashCount; i++) {
@@ -758,10 +758,10 @@ void FldRainDrawAll(void) {
 void FldRainFree(void) {
     if (gFldRainDropCount > 0) {
         FieldHeapFree((void *)(*(s32 *) &gFldRainSplashes));
-        FieldHeapFree((*(S23B188 * *) &gFldRainDropFlags));
+        FieldHeapFree((*(S23B188 * *) &gFldRainDropStates));
         FieldHeapFree((*(S23B184 * *) &gFldRainDrops));
         (*(s32 *) &gFldRainSplashes) = 0;
-        (*(S23B188 * *) &gFldRainDropFlags) = 0;
+        (*(S23B188 * *) &gFldRainDropStates) = 0;
         (*(S23B184 * *) &gFldRainDrops) = 0;
         (*(s32 *) &gFldRainDropAccum) = 0;
         gFldRainDropCount = 0;
@@ -776,7 +776,7 @@ void FldRainDropSpawn(s32 i) {
     S23B184 *e;
     Vec223830 *pos;
 
-    (*(S23B188 * *) &gFldRainDropFlags)[i].active = 1;
+    (*(S23B188 * *) &gFldRainDropStates)[i].active = 1;
     e = &(*(S23B184 * *) &gFldRainDrops)[i];
     pos = &e->pos;
     e->pos.x = cam->x + OccRandSpread(gFldRainSpread);
@@ -790,7 +790,7 @@ void FldRainDropSpawn(s32 i) {
 void FldRainDropKill(s32 arg0) {
     S2238F8_temp_v0 *temp_v0;
     S2238F8_temp_v1 *temp_v1;
-    *((u8 *) ((arg0 * 8) + (*(s32 *) &gFldRainDropFlags))) = 0;
+    *((u8 *) ((arg0 * 8) + (*(s32 *) &gFldRainDropStates))) = 0;
     temp_v0 = (*(s32 *) &gFldRainDrops) + (arg0 * 0x18);
     temp_v0->unkC = -8000.0f;
     temp_v1 = (u8 *) temp_v0 + 0xC;
@@ -892,7 +892,7 @@ void FldRainSetSetup(S223B30_arg0 *arg0, s32 arg1) {
     }
 }
 
-void FldRainGetFlags(s32 *out) {
+void FldRainGetLook(s32 *out) {
     out[0] = gFldRainCameraMode;
     out[1] = gFldRainAdditive;
     out[2] = gFldRainHeadAlpha;
@@ -901,7 +901,7 @@ void FldRainGetFlags(s32 *out) {
     out[5] = gFldRainTailShade;
 }
 
-void FldRainSetFlags(S223CC0_arg0 *arg0, s32 arg1) {
+void FldRainSetLook(S223CC0_arg0 *arg0, s32 arg1) {
     if (arg1 & 1) {
         gFldRainCameraMode = arg0->unk0 & 1;
     }
@@ -1069,7 +1069,7 @@ void FldRainTrisGather(RoofNode *node) {
     } while (!done);
 }
 
-void FldRainTrisInit(void) {
+void FldRainTrisBounds(void) {
     S224140Vec p[3];
     S224140Tri *tri;
     f32 cx;
@@ -1280,7 +1280,7 @@ s32 FldRainTriHeight(S224838Vec *tri, S224838Vec *at, f32 *height) {
     return 1;
 }
 
-void FldRainDropQuadBuild(void) {
+void FldRainSplashQuadBuild(void) {
     S212DB8 *cam;
     NJS_VECTOR b;
     NJS_VECTOR a;
@@ -1416,28 +1416,28 @@ void FldLensFlareSetOffset(S23B210 *in) {
     }
 }
 
-void FldLensFlareGetColor(s32 arg0, u16 *arg1) {
+void FldLensFlareGetPart(s32 arg0, u16 *arg1) {
     arg0 &= 7;
-    arg1[0] = gFldLensFlareColors[arg0].unk0;
-    arg1[1] = gFldLensFlareColors[arg0].unk2;
-    arg1[2] = gFldLensFlareColors[arg0].unk4;
-    arg1[3] = gFldLensFlareColors[arg0].unk6;
+    arg1[0] = gFldLensFlareParts[arg0].unk0;
+    arg1[1] = gFldLensFlareParts[arg0].unk2;
+    arg1[2] = gFldLensFlareParts[arg0].unk4;
+    arg1[3] = gFldLensFlareParts[arg0].unk6;
 }
 
-void FldLensFlareSetColor(s32 arg0, S224F30 *arg1) {
+void FldLensFlareSetPart(s32 arg0, S224F30 *arg1) {
     arg0 &= 7;
     if (arg1->x > 0) {
-        gFldLensFlareColors[arg0].unk0 = arg1->x;
+        gFldLensFlareParts[arg0].unk0 = arg1->x;
     }
-    gFldLensFlareColors[arg0].unk2 = arg1->y;
+    gFldLensFlareParts[arg0].unk2 = arg1->y;
     if (arg1->z < 0) {
-        gFldLensFlareColors[arg0].unk4 = 0;
+        gFldLensFlareParts[arg0].unk4 = 0;
     } else if (arg1->z >= 0x100) {
-        gFldLensFlareColors[arg0].unk4 = 0xFF;
+        gFldLensFlareParts[arg0].unk4 = 0xFF;
     } else {
-        gFldLensFlareColors[arg0].unk4 = arg1->z;
+        gFldLensFlareParts[arg0].unk4 = arg1->z;
     }
-    gFldLensFlareColors[arg0].unk6 = arg1->w & 1;
+    gFldLensFlareParts[arg0].unk6 = arg1->w & 1;
 }
 
 void FldLensFlareDraw(void) {
@@ -1475,7 +1475,7 @@ void FldLensFlareDraw(void) {
             s32 colour;
 
             if (((*(s16 *) &gFldLensFlareMask) >> i) & 1) {
-                flare = &((S224FC0Flare *) &gFldLensFlareColors)[i];
+                flare = &((S224FC0Flare *) &gFldLensFlareParts)[i];
                 if (flare->flags & 1) {
                     r = flare->distance / scale;
                 } else {
@@ -1508,14 +1508,14 @@ void FldLensFlareDraw(void) {
     }
 }
 
-void FldRainDraw(void) {
+void FldRainDrawDropSplashes(void) {
     S2252C8Vert v[4];
     s32 drawn = 0;
     s32 i = 0;
 
     NJS_VECTOR *pos;
 
-    FldRainDropQuadBuild();
+    FldRainSplashQuadBuild();
     njSetTextureNumG(0x1000);
     v[0].u = 0.0f;
     v[0].v = 0.0f;
@@ -1530,7 +1530,7 @@ void FldRainDraw(void) {
     v[3].v = 1.0f;
     v[3].color = 0x7FFFFFFF;
     for (; i < gFldRainDropCount; i++) {
-        if ((*(S23B1882 * *) &gFldRainDropFlags)[i].active != 0) {
+        if ((*(S23B1882 * *) &gFldRainDropStates)[i].active != 0) {
             pos = (NJS_VECTOR *)&(*(S23B1842 * *) &gFldRainDrops)[i].x;
             v[0].x = pos->x + gFldRainSplashCorners[0].x;
             v[0].y = pos->y + gFldRainSplashCorners[0].y;

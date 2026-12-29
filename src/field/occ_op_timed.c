@@ -13,7 +13,7 @@ void ChrObjSetMotionNumberOccOp(FieldActorModel *, s32);
 void ChrObjSetFlagsOccOp(FieldActorModel *, s32, s32);
 f32 ChrMotGetLastFrame(FieldActorModel *);
 void ChrObjSetMotionFrameOccOp(FieldActorModel *, f32);
-extern void FldLensFlareSetColor(s16, s16 *);
+extern void FldLensFlareSetPart(s16, s16 *);
 
 /* plays a motion on a tenant, party member or object, turning as it goes */
 void OccMotionTimedForwardStart(OccEntry *obj) {
@@ -275,6 +275,6 @@ void OccLensFlareForward(OccEntry *o) {
         values[1] = setting->values[1];
         values[2] = setting->values[2];
         values[3] = setting->values[3];
-        FldLensFlareSetColor(setting->kind, values);
+        FldLensFlareSetPart(setting->kind, values);
     }
 }

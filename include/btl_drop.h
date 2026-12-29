@@ -18,7 +18,7 @@
 extern s32 btlDropPurses[DROPS]; /* kinds + 1, for the result screen */
 extern s32 btlDropPurseCount;
 
-extern void EffectTexturesLoad(void);
+extern void BtlDropItemModelsLoad(void);
 extern void BtlDropModelsLoad(void *pack);
 extern void BtlSpoilsRoll(void);
 extern void BtlDropModelsRelease(void);

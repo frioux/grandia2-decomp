@@ -194,7 +194,7 @@ void BtlSystemInit(void) {
     btlMatrixStack = (s32 *)memAlloc(0x2000);
     njInitMatrix(btlMatrixStack, 0x80, 0);
     btlNodeShapeBuffer = (s32 *)memAlloc(0x1800);
-    ((void (*)(void *))*(s32 *)func_002595A0Slot)(btlNodeShapeBuffer);
+    ((void (*)(void *))*(s32 *)njCnkSetMorphVerticesSlot)(btlNodeShapeBuffer);
     if (btlStartMode == 0) {
         btlChrSkills = (s32 *)memAlloc(0x150);
         btlEggSpells = (s32 *)memAlloc(0x318);
@@ -313,8 +313,8 @@ void BtlLoad(void) {
     njSetBackColor(0, 0, 0);
     gSpecialBattle = 0;
     if (btlStartMode != 0) {
-        if (btlOptions.systemFlags[0x1B] & 1) {
-            switch (btlOptions.mapVars32[0]) {
+        if (btlSaveStatus.systemFlags[0x1B] & 1) {
+            switch (btlSaveStatus.mapVars32[0]) {
                 case 1:
                     gSpecialBattle = 101;
                     break;
@@ -418,7 +418,7 @@ void BtlLoad(void) {
     btlChar3Gauge.unk4 = 0;
     btlChar3Gauge.unk8 = 0;
     if (gSpecialBattle >= 101) {
-        btlOptions.ai &= 0xF;
+        btlSaveStatus.ai &= 0xF;
     }
     btlFogPending = 3;
 }
@@ -550,7 +550,7 @@ s32 BtlMainLoop(void) {
     if (btlAbortStatus < 0) {
         return -1;
     }
-    if (btlAbortStatus != 0 || ((btlOptions.SAVE_DEBUG & SAVE_DEBUG_ON) && (btlPads[1].held & 0x30000) == 0x30000 && (btlPads[1].pressed & 8))) {
+    if (btlAbortStatus != 0 || ((btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ON) && (btlPads[1].held & 0x30000) == 0x30000 && (btlPads[1].pressed & 8))) {
         if (btlStartMode == 1) {
             afsClose(btlReadFile);
             BtlExit();
@@ -575,7 +575,7 @@ s32 BtlMainLoop(void) {
             return result;
         }
     }
-    if ((btlPads[1].pressed & 8) && (btlOptions.SAVE_DEBUG & SAVE_DEBUG_ON)) {
+    if ((btlPads[1].pressed & 8) && (btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ON)) {
         if (btlPauseState == 0) {
             btlPauseState = 1;
         } else {

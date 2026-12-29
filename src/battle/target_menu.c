@@ -119,8 +119,8 @@ void BtlCmdMenuOpen(Actor *actor) {
         IpGaugeSetActor(actor->index);
         btlTargetMenu->view = 2;
         SePlay(0x10, 0);
-        if (btlOptions.ai & AI_TACTIC) {
-            btlOptions.ai &= (u8)~AI_ON;
+        if (btlSaveStatus.ai & AI_TACTIC) {
+            btlSaveStatus.ai &= (u8)~AI_ON;
         }
         BtlCamViewInput();
     }

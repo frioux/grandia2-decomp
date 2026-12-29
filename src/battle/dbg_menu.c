@@ -30,11 +30,11 @@ void DbgBtlMenuUpdate(void) {
     s32 total, free;
     s32 mode;
     s32 shift;
-    if (((btlOptions.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) && ((btlPads[1].held & (PAD_B | PAD_Y)) == (PAD_B | PAD_Y))) &&
+    if (((btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ALLOWED) && ((btlPads[1].held & (PAD_B | PAD_Y)) == (PAD_B | PAD_Y))) &&
         (btlPads[1].pressed & PAD_START)) {
-        btlOptions.SAVE_DEBUG ^= SAVE_DEBUG_ON;
+        btlSaveStatus.SAVE_DEBUG ^= SAVE_DEBUG_ON;
     }
-    if (!(btlOptions.SAVE_DEBUG & SAVE_DEBUG_ON)) {
+    if (!(btlSaveStatus.SAVE_DEBUG & SAVE_DEBUG_ON)) {
         return;
     }
     if (!(btlFlags & DBG_PAGE)) {

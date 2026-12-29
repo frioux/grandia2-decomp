@@ -137,7 +137,7 @@ void ActionPartyCombo(Actor *actor) {
                     actor->step++;
                 }
             } else {
-                if (BtlUnitApproachTarget(actor)) {
+                if (BtlUnitMoveToTarget(actor)) {
                     actor->step++;
                 }
                 if (--actor->timer <= 0) {
