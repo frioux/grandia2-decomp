@@ -191,7 +191,6 @@ s32 MapHtaHitCapsule(f32 *pos, f32 *v, EvtArea *o, f32 r) {
         ry = *p++;
         rz = *p;
         q = v;
-        ry = *q++; /* matching quirk: read again, never used */
         s = __builtin_fabsf(nx * rx + nz * rz);
         if (__builtin_fabsf(s) < 0.001f) {
             d = 0.0f;
