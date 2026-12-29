@@ -941,7 +941,6 @@ segments:
       - [0x064D40, c, 1DCD40]
       - [0x064DF8, c, 1DCDF8]
       - [0x064F30, c, 1DCF30]
-      - [0x0651B0, asm, 1DD1B0]
       - [0x0653D0, c, 1DD3D0]
       - [0x065530, c, 1DD530]
       - [0x0657A8, asm, 1DD7A8]
