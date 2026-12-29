@@ -27,13 +27,6 @@
 #define OPTION_COUNT 4
 
 typedef struct {
-    u8 pad0[0x16];
-    s8 type;
-    s8 target;
-    u8 pad18[0x54];
-} Skill;
-
-typedef struct {
     u8 member; /* who has the skill on; MARK_FREE: nobody */
     u8 pad1[3];
 } Mark;
@@ -59,7 +52,7 @@ extern u16 gMenuPage;
 extern ItemRecord *gItemTable;
 extern s32 gMenuListTop;
 extern s32 gMenuEntryListCounts[];
-extern Skill *gSkillTable;
+extern SkillRecord *gSkillTable;
 extern s32 gMenuItemListTop;
 extern s32 gMenuLearnFrames; /* frames since the last skill was learnt */
 extern s32 gMenuListedItemCount;
@@ -317,7 +310,7 @@ void MenuSkillPageInput(void) {
     MemberSkillSet *skills;
     ItemRecord *item;
     u8 *items;
-    Skill *skill;
+    SkillRecord *skill;
     ItemEquipData *equip;
     SkillBook *book;
     s32 oldRow;
@@ -531,12 +524,12 @@ void MenuSkillPageInput(void) {
             }
         }
         if (gFieldPad->pressed & PAD_A) {
-            if (((row >= 6) && ((skill->type == SKILL_HEAL) || (skill->type == SKILL_CURE))) &&
+            if (((row >= 6) && ((skill->pointKind == SKILL_HEAL) || (skill->pointKind == SKILL_CURE))) &&
                 (MemberUseSkill(id, equip->effect, row - 6, -1) == 0)) {
                 MsgPlaySound(2);
                 MenuWindowPlaceOffside(1, 3, 2);
                 MenuWindowPlaceOffside(2, 2, 2);
-                if (skill->target == TARGET_ALL) {
+                if (skill->kind == TARGET_ALL) {
                     gMenuPage += 0x20;
                     MenuWindowSlide(0, 2, 1);
                 } else {

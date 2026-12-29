@@ -19,7 +19,7 @@ typedef struct EvtAreaCapsule {
 } EvtAreaCapsule;
 
 typedef struct EvtArea {
-    s16 unk0;
+    s16 unk0;                   /* 0x10 as loaded; never read */
     s16 id;
     s8 state;
     s8 target;
@@ -27,7 +27,7 @@ typedef struct EvtArea {
     u8 flags;                   /* 1 enabled, 4 rotated, 8 scaled */
     s8 mode;
     u8 chk;
-    s8 unkA;
+    s8 unkA;                    /* from the record's attribute; never read */
     s8 result;
     EvtAreaLink *link;
     u16 start;

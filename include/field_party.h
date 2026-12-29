@@ -7,41 +7,38 @@
 
 #include "common.h"
 #include "field_model.h"
+#include "field_trail.h"
 #include "ninja.h"
 
 #define PARTY_MAX 4
+
+struct FldMoveCmd;
 
 /* its model; the name is of before the type was shared */
 typedef ChrModel FieldActorModel;
 
 typedef struct FieldActor {
-    u8 pad0[2];
+    s16 unk0;
     s16 chrNo;
     s8 status;
     s8 status2;
     s16 mode;
     s16 attr; /* 4: collides */
     s8 df;
-    u8 padB[5];
+    u8 padB;
+    s16 timer;
+    s16 unkE;
     f32 speed;
     f32 vector[3];
     s32 direction; /* 0x10000 is a turn */
     FieldActorModel *model;
-    s32 onTarget;
-    s32 moves;    /* the move commands it is under */
+    void *onTarget;           /* the floor under it */
+    struct FldMoveCmd *moves; /* the move commands it is under */
     NJS_OBJECT *shadow;
 } FieldActor; /* size 0x34 */
 
-/* where the leader has been, the newest at `head` */
-typedef struct {
-    s32 head;
-    u32 count;
-    struct {
-        f32 pos[3];
-        s32 flags;
-        f32 length; /* from the one before */
-    } entries[1];
-} PartyTrail;
+/* where the leader has been (field_trail.h) */
+typedef ChrTrail PartyTrail;
 
 /* the party: those in it, the leader first */
 typedef struct {

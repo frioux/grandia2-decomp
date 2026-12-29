@@ -33,16 +33,16 @@ void ResultOpen(s32 arg) {
     s32 i;
     btlPhase = 2;
     IpPanelSetMode(4, 0x12, 1);
-    if (btlOptions.counts[0x51] > 0) {
+    if (btlSaveStatus.counts[0x51] > 0) {
         btlReward.money *= 2;
     }
-    if (btlOptions.counts[0x52] > 0) {
+    if (btlSaveStatus.counts[0x52] > 0) {
         btlReward.experience *= 2;
     }
-    if (btlOptions.counts[0x53] > 0) {
+    if (btlSaveStatus.counts[0x53] > 0) {
         btlReward.skill *= 2;
     }
-    if (btlOptions.counts[0x54] > 0) {
+    if (btlSaveStatus.counts[0x54] > 0) {
         btlReward.magic *= 2;
     }
     btlResult = BattleAlloc(0x178);

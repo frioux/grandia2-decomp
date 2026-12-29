@@ -9198,3 +9198,65 @@ field FldMoveCmdGlobalAdd31 FldMoveCmdLightMove light command 1 moves to a place
 field FldMoveCmdGlobalAdd32 FldMoveCmdLightPulse light command 2 pulses the colour with a sine
 field FldMoveCmdGlobalAdd41 FldMoveCmdModelFade model command 1 fades intensity
 field FldMoveCmdGlobalAdd42 FldMoveCmdModelGlow model command 2 swings the intensity
+battle TimedPointPush AreaMarkPush shows the reach of an attack as a circle (x, z, radius) in BtlPathDebugDraw, not a point
+battle ActorPushApart BtlUnitPushApart the push on a unit from those that overlap it, like its neighbours BtlUnitMove...
+battle BtlUnitApproachTarget BtlUnitMoveToTarget walks one step up to the target, as BtlUnitMoveToward does to a place
+battle btlOptions btlSaveStatus the battle's whole copy of the field's SaveStatus (0x678 bytes from the pointer in btlHandoff, written back at the end), not only options
+battle btlItemCounts btlSaveItemCounts inside that copy, itemCount at 0x24
+battle EffectTexturesLoad BtlDropItemModelsLoad it loads the drop item models and their textures (btlDropItemModels, btlDropItemTexList) from archive 2, file 14, or takes the field's
+battle IpAuraEdge IpRagePanelRim sets two corners on the rim of character 3's panel, for the light that shows the rage gauge
+battle btlRageGaugeView btlRageLight state, place and level of that light, not a gauge
+all D_002E652C mcStatusInsertedPort set in mc_status.c to the port whose card has just gone in
+all D_002E666C mcStatusPollWait counts the frames to the next look at a port in mc_status.c
+all D_002E6670 mcStatusBusyFrames counts the frames the running card command has taken in mc_status.c
+all D_002E7170 thFogTableEnd njSetFogTable stores the distance of the last used entry of njFogTable
+all D_002E7174 thFogTableStart njSetFogTable stores the distance of the first used entry of njFogTable
+all D_002E7260 njCnkSimpleMultiLightMask gates the simple multi light vector transform in nj_cnk_light.c
+all D_002E73D8 njCnkEasyMultiLightMask bit 0 gates the first easy multi light vector in nj_cnk_light.c
+all func_00251E58 sysDiscRetryHook empty function called before each retried disc call in sys_file.c
+all func_002595A0 njCnkSetMorphVertices stores cnkMorphVertices
+all func_00258EE8 thDrawPolygonByGbix looks the texture up by its global index and enters a polygon with it
+field GuestFlyOffStep GuestLandStep called with the frames left, counting down; the offset from the perch shrinks with them and at 0 the perched flag is set
+field GuestPerchStep GuestTakeOffStep sits for 13 frames and then moves ahead and up; called with the frame of a map jump
+field GuestPerchEnd GuestTakeOffEnd clears what GuestPerchStep set
+field ParticleGet ParticleWindGet the second list is of winds that blow the emitters' particles
+field ParticleFindById ParticleWindFindById as ParticleGet
+field ParticleAlloc ParticleWindAlloc as ParticleGet
+field ParticleSetCount ParticleWindSetCount as ParticleGet
+field ParticleLoad ParticleWindLoad as ParticleGet
+field ParticleUpdate ParticleWindUpdate lets a wind blow on the emitters that name it
+field ParticleUpdateFromEmitter ParticleWindBlow moves or speeds up the particles of an emitter by a wind
+field gParticleList gParticleWindList list of winds, count and items
+field ParticleDrawAll ParticleUpdateAll moves emitters and winds on by a frame, draws nothing
+field FldRainTrisInit FldRainTrisBounds works out middle and radius of each triangle
+field FldRainDropQuadBuild FldRainSplashQuadBuild the corners of a splash turned to the camera
+field FldRainDraw FldRainDrawDropSplashes draws the first 17 drops as splash pictures
+field FldRainGetFlags FldRainGetLook the six colour and mode settings, not flags
+field FldRainSetFlags FldRainSetLook as FldRainGetFlags
+field gFldRainDropFlags gFldRainDropStates active and alpha of each drop
+field gFldLensFlareColors gFldLensFlareParts size, distance, alpha and flags of the eight pictures
+field FldLensFlareGetColor FldLensFlareGetPart as gFldLensFlareColors
+field FldLensFlareSetColor FldLensFlareSetPart as gFldLensFlareColors
+all D_003FF810 _sceGsSyncPathD1Str sceGsSyncPath prints it when the VIF1 DMA channel does not finish
+all D_003FF840 _sceGsSyncD1ChcrFmt the sceGsSyncPath register dump, VIF1 channel CHCR
+all D_003FF850 _sceGsSyncD1TadrFmt the register dump, VIF1 channel TADR
+all D_003FF860 _sceGsSyncD1MadrFmt the register dump, VIF1 channel MADR
+all D_003FF870 _sceGsSyncD1QwcFmt the register dump, VIF1 channel QWC
+all D_003FF880 _sceGsSyncD2ChcrFmt the register dump, GIF channel CHCR
+all D_003FF890 _sceGsSyncD2TadrFmt the register dump, GIF channel TADR
+all D_003FF8A0 _sceGsSyncD2MadrFmt the register dump, GIF channel MADR
+all D_003FF8B0 _sceGsSyncD2QwcFmt the register dump, GIF channel QWC
+all D_003FF8C0 _sceGsSyncVif1StatFmt the register dump, VIF1_STAT
+all D_003FF8D8 _sceGsSyncGifStatFmt the register dump, GIF_STAT
+all D_003FF8F0 _sceGsSyncPathD2Str sceGsSyncPath prints it when the GIF DMA channel does not finish
+all D_003FF920 _sceGsSyncPathVif1Str sceGsSyncPath prints it when VIF1 does not go idle
+all D_003FF950 _sceGsSyncPathVu1Str sceGsSyncPath prints it when VU1 does not stop
+all D_003FF978 _sceGsSyncPathGifStr sceGsSyncPath prints it when the GIF does not go idle
+all D_003FF9A0 _sceGsLoadImageSizeStr printed by sceGsSetDefLoadImage for a rejected size
+all D_003FFAC0 _sceGsExecLoadImageSizeStr printed by sceGsExecLoadImage for a rejected image
+all D_003FFCD0 _sceGsDefDispEnvOmodeFmt printed by sceGsDefDispEnv with the video mode it does not handle
+all D_003FFD08 _sceGsPutDrawEnvStr printed by sceGsPutDrawEnv when it refuses the environment
+all D_003F9610 _sceVu0SinCosTable the constants sceVu0ecossin loads
+field FldMoveCmdUpdateLight FldMoveCmdUpdateCamera correction: they work on CamGet()'s camera, not a light
+field FldMoveCmdLightMove FldMoveCmdCameraMove moves the camera's lookAt
+field FldMoveCmdLightPulse FldMoveCmdCameraShake sine offset added to the eye (camera.c's shaken view)

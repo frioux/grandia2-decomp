@@ -31,8 +31,8 @@ typedef struct ChrTenantCommand {
 
 typedef struct ChrTenantTrack {
     u16 pad0;
-    s16 unk2;
-    s16 unk4;
+    s16 unk2;           /* cleared on loading; never read */
+    s16 unk4;           /* likewise */
     ChrTenantCommand commands[32];
 } ChrTenantTrack;
 
@@ -40,26 +40,26 @@ typedef struct ChrTenantTrack {
 typedef struct TenantPart {
     u16 motion;
     u8 unk2;
-    u8 type;            /* 0: none */
-    u8 curType;
-    u8 unk5;
+    u8 type;            /* 0: none; for a monster, how many came */
+    u8 curType;         /* and how many are left */
+    s8 unk5;
     u8 pad6[2];
     FieldActorModel *model;
-    s16 unkC;           /* -1 without a model */
+    s16 unkC;           /* -1 without a model; never read */
 } TenantPart;
 
 /* The rest of a tenant with TENANT_HAS_PARTS. */
 typedef struct TenantRecord {
-    u16 unk0;
+    s16 formation;      /* the battle's, when one starts */
     s16 range;          /* how far it sees */
     s16 fov;            /* and how wide, in degrees */
-    u8 unk6;
+    u8 unk6;            /* from TenantDef; never read */
     u8 senses;          /* TENANT_SENSE_* */
     s16 flagId;         /* the scenario flag that keeps it hidden */
-    u16 soundWait;      /* frames between its sounds, */
-    u16 soundWaitRange; /* plus up to this many */
+    s16 soundWait;      /* frames between its sounds, */
+    s16 soundWaitRange; /* plus up to this many */
     u16 sound;
-    u16 unk10;
+    u16 unk10;          /* from the first TenantDefPart; never read */
     s16 soundTimer;
     TenantPart parts[4];
     s32 trail;          /* the parts follow it along this, when there are two or more */
@@ -119,7 +119,7 @@ typedef struct TenantDef {
     u16 flagId;
     s16 flags;
     f32 turn;           /* degrees */
-    u16 unk10;
+    u16 formation;
     u16 fov;
     u16 range;
     u8 unk16;
@@ -141,7 +141,7 @@ typedef struct TenantChr {
     f32 speed;
     f32 vel[3];
     s32 dir;            /* 0x10000 is a turn */
-    u8 pad28[0xC];
+    f32 unk28[3];
     s32 turnStep;
     f32 from[3];
     s8 set;             /* which of the areas and sets of scripts */
@@ -149,7 +149,7 @@ typedef struct TenantChr {
     s8 pc;              /* the script's command; -1 while turning back */
     u8 pad47[0x1];
     s16 wait;           /* frames left of the command */
-    u8 pad4A[0x2];
+    s16 message;        /* what talking to it asks MsgRequest for; 0: nothing */
     TenantRecord *record;
     ChrTenantTrack *scripts[4][5];
     ChrTenantArea *areas[4];
@@ -157,6 +157,37 @@ typedef struct TenantChr {
     s32 area;
     s32 moves;          /* the move commands it is under */
 } TenantChr;
+
+typedef struct ChrTenantList {
+    s32 count;
+    TenantChr *chr;
+} ChrTenantList;
+
+extern ChrTenantList *chrTenants;
+
+typedef struct ChrTenantTrackPool {
+    s32 count;
+    ChrTenantTrack *tracks;
+} ChrTenantTrackPool;
+
+extern ChrTenantTrackPool *chrTenantTracks;
+
+/* the models the tenants of a map are built from */
+typedef struct ChrTenantModelSetList {
+    s32 count;
+    u8 sets[1][0x58];
+} ChrTenantModelSetList;
+
+extern ChrTenantModelSetList *gChrTenantModelSets;
+
+/* where the tenants' trails are handed out from */
+typedef struct ChrTrailPool {
+    u8 *base;
+    u8 *next;
+    u8 *end;
+} ChrTrailPool;
+
+extern ChrTrailPool gChrTrailPool;
 
 void ChrTenantAreaAlloc(s32 count);
 ChrTenantArea *ChrTenantAreaGet(s32 index);

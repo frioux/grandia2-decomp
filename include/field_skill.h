@@ -31,6 +31,37 @@ typedef struct {
     BookSkill skill[SKILL_SET_COUNT];
 } BookSkillSet;
 
+/* what one set skill does to its wearer; the last ones scale a figure's change
+ * with the skill's rank */
+typedef struct {
+    u8 name[0x12];
+    s8 pointKind; /* which of the two point totals its ranks are bought with */
+    u8 icon;
+    s16 hp;
+    s16 mp;
+    s16 sp;
+    s16 stat[6];  /* str, sta, agi, run, mgp, mrg */
+    s8 resist[5]; /* fire, wind, earth, thunder, ice */
+    u8 unk2B[9];
+    s16 cost[5]; /* what each next rank costs */
+    s16 rankPercent;
+    u8 help[0x28];  /* the line about it */
+} SetSkillEffect;
+
+/* a record of the skill file, the magic and special skills */
+typedef struct {
+    u8 unk0;
+    s8 icon;
+    u8 name[0x12];
+    s16 cost;    /* what using it takes */
+    s8 pointKind; /* which of the two point totals its ranks are bought with */
+    s8 kind;
+    u8 unk18[0x20];
+    s16 price[5]; /* what each next rank costs */
+    u8 unk42[2];
+    u8 help[0x28]; /* the line about it */
+} SkillRecord; /* 0x6C */
+
 /* the skills an item's book holds, by the item's equipment data */
 #define SKILL_BOOK_COUNT 18
 

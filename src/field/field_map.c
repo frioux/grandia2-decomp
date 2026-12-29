@@ -3,27 +3,11 @@
 #include "field_msg.h"
 #include "field_vec.h"
 #include "slots.h"
-
-typedef struct {
-    u8 unk0[0x4];
-    u8 view[0x1C];
-    s32 unk20;
-    u8 unk24[0x2C];
-    f32 distance;
-    s32 angle;
-} Camera;
-
-typedef struct {
-    u8 unk0[0xA];
-    s8 name[0x22];
-} DirName;
-
-/* size 0x2C */
-typedef struct {
-    s32 count;
-    s32 unk4[3];
-    DirName entries[1];
-} DirList;
+#include "field_camera.h"
+#include "field_entrance.h"
+#include "field_map.h"
+#include "field_party.h"
+#include "gdfs_work.h"
 
 /* the numbers of the maps on the disc */
 typedef struct {
@@ -32,41 +16,15 @@ typedef struct {
 } MapList;
 
 /* The map change: docs/map-loading.md. */
+/* what the program that started the field left it */
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-/* one of the map's entry points */
-typedef struct {
-    u16 id;
-    u16 pad2;
-    Vec position;
-    u8 unk10[0x4];
-    s16 camera;
-    s16 cameraArg;
-    s16 cameraFrames;
-    u8 unk1A[0x2];
-    u8 cameraData[0xC];
-    f32 angle;
-} EntryPoint;
-
-typedef struct {
-    u8 unk0[0x20];
-    s32 heading;
-} Actor;
-
-typedef struct {
-    u8 unk0[0x60];
-    Vec position;
+    u8 pad0[0x60];
+    f32 pos[3];         /* where the party was */
 } SavedPlace;
 
-typedef struct MapWall MapWall;
 
-extern u8 D_247280[];
+extern MapConfig D_247280;
 extern s16 gFieldCamZoomMode;
-extern Camera camField;
 extern f32 gCamScreen;
 extern f32 CamFovDistance(s32);
 extern MapList *gFieldMapList;
@@ -77,7 +35,7 @@ extern void FieldHeapFree();
 extern s32 gFieldTenantKeptFile;
 extern s32 gFieldObjKeptFile;
 extern void FieldErrorSet(void);
-extern DirList *gFieldMapDir;
+extern GdFsDir *gFieldMapDir;
 extern s32 MsgMapReset(void);
 extern s32 FieldMapLoad(s32);
 extern void SndManagerReset(void);
@@ -110,11 +68,11 @@ extern void TexMapIdsRelease(void);
 extern s32 gFieldProgramArg;
 extern SavedPlace *gFieldArgData;
 extern s32 gFieldEntryBackHeading;
-extern void PartySetPositionAll(Vec *);
+extern void PartySetPositionAll(f32 *);
 extern void FldMoveCmdFadeLevel(s32, f32);
 extern EntryPoint *MapEntranceFindById(s32);
-extern Actor *PartyMemberGet(s32);
-extern void FldObjMoveVelocityDirect(Actor *, void *, s32, f32);
+extern FieldActor *PartyMemberGet(s32);
+extern void FldObjMoveVelocityDirect(FieldActor *, f32 *, s32, f32);
 extern s32 gFieldAreaChanged;
 extern s32 gFieldEntry;
 extern s32 gFieldLoadStep;
@@ -136,6 +94,7 @@ s32 MapTypeSize(s16 *type) {
     return 0x18;
 }
 
+/* for directions: w is 0 */
 void VecAddDirMap(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -179,7 +138,7 @@ void VecNormalizeDirMap(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
+/* for points: w is 1 */
 void VecAddPointMap(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -187,7 +146,6 @@ void VecAddPointMap(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
 void VecSubPointMap(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
@@ -195,7 +153,7 @@ void VecSubPointMap(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
+/* x = -w, w = x cut to a whole number */
 void VecSwapXWMap(f32 *v) {
     f32 x = v[0];
 
@@ -209,28 +167,24 @@ void VecScaleMap(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecMidMap(f32 *r, f32 *a, f32 *b) {
     *r++ = (*a++ + *b++) * 0.5f;
     r[0] = (a[0] + b[0]) * 0.5f;
     r[1] = (a[1] + b[1]) * 0.5f;
 }
 
-/* 1 / sqrt */
 void VecAddMap(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     r[0] = a[0] + b[0];
     r[1] = a[1] + b[1];
 }
 
-/* 1 / sqrt */
 void VecSubMap(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     r[0] = a[0] - b[0];
     r[1] = a[1] - b[1];
 }
 
-/* 1 / sqrt */
 void VecMulMap(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ * *b++;
     r[0] = a[0] * b[0];
@@ -243,7 +197,6 @@ void VecScale3Map(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecCopyMap(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
@@ -266,7 +219,6 @@ void VecNormalizeMap(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
 void VecCrossMap(f32 *r, f32 *a, f32 *b) {
     r += 2;
     *r-- = a[0] * b[1] - a[1] * b[0];
@@ -311,8 +263,8 @@ void VecSnapToAxisMap(f32 *in, f32 *out) {
     }
 }
 
-u8 *FldCamConfigGet(void) {
-    return D_247280;
+MapConfig *FldCamConfigGet(void) {
+    return &D_247280;
 }
 
 s16 FieldCamGetZoomMode(void) {
@@ -324,22 +276,22 @@ void FieldCamSetZoomMode(s32 zoom) {
     gFieldCamZoomMode = zoom;
     switch (zoom) {
     case 0:
-        camField.distance = 2400.0f;
-        camField.angle = 0x1555;
-        njSetCameraAngle(camField.view, 0xE38);
+        camField.dist = 2400.0f;
+        camField.pitch = 0x1555;
+        njSetCameraAngle(camField.eye, 0xE38);
         break;
     case 1:
-        camField.distance = 1400.0f;
-        camField.angle = 0xE38;
-        njSetCameraAngle(camField.view, 0x1555);
+        camField.dist = 1400.0f;
+        camField.pitch = 0xE38;
+        njSetCameraAngle(camField.eye, 0x1555);
         break;
     case 2:
-        camField.distance = 4500.0f;
-        camField.angle = 0x16C1;
-        njSetCameraAngle(camField.view, 0x888);
+        camField.dist = 4500.0f;
+        camField.pitch = 0x16C1;
+        njSetCameraAngle(camField.eye, 0x888);
         break;
     }
-    gCamScreen = CamFovDistance(camField.unk20);
+    gCamScreen = CamFovDistance(camField.fov);
 }
 
 s32 FieldArenaInit(s32 base) {
@@ -383,13 +335,13 @@ u32 FieldArenaAlloc(u32 size) {
 
 /* Lists the maps found in the directory: files with names of four hex digits. */
 void FieldMapListRead(void) {
-    DirList *dir = gFieldMapDir;
-    DirName *entries = dir->entries;
+    GdFsDir *dir = gFieldMapDir;
+    GdFsDirEntry *entries = dir->entries;
     s32 found = 0;
     s32 i;
 
-    for (i = 0; i < dir->count; i++) {
-        s8 *name = entries[i].name;
+    for (i = 0; i < dir->used; i++) {
+        char *name = entries[i].name;
         s32 c = name[0];
 
         if (c != '.' && toupper(c) < 'G' && (c = name[4]) == '.') {
@@ -512,59 +464,59 @@ s32 FieldMapLoadTick(void) {
 /* The party and camera at the map's entry point gFieldEntry; -1 keeps the
    saved place. */
 void FieldPlaceAtEntry(void) {
-    Vec position;
+    f32 position[3];
     EntryPoint *entry;
     s32 i;
-    Actor *actor;
+    FieldActor *actor;
 
     if (gFieldEntry == -1) {
         if (gFieldProgramArg & 1) {
-            position.x = gFieldArgData->position.x;
-            position.y = gFieldArgData->position.y;
-            position.z = gFieldArgData->position.z;
-            PartySetPositionAll(&position);
+            position[0] = gFieldArgData->pos[0];
+            position[1] = gFieldArgData->pos[1];
+            position[2] = gFieldArgData->pos[2];
+            PartySetPositionAll(position);
         }
         FldMoveCmdFadeLevel(0x1E, 0.0f);
         return;
     }
     entry = MapEntranceFindById(gFieldEntry);
     if (entry == NULL) {
-        position.x = 0;
-        position.y = 0;
-        position.z = 0;
-        PartySetPositionAll(&position);
+        position[0] = 0;
+        position[1] = 0;
+        position[2] = 0;
+        PartySetPositionAll(position);
         return;
     }
-    PartySetPositionAll(&entry->position);
+    PartySetPositionAll(entry->pos);
     for (i = 0; i < 4; i++) {
-        Actor *member = PartyMemberGet(i);
+        FieldActor *member = PartyMemberGet(i);
 
         if (member != NULL) {
-            member->heading = entry->angle * 65536.0 / 360.0;
+            member->direction = entry->angle * 65536.0 / 360.0;
         }
     }
     actor = PartyMemberGet(0);
-    if (entry->camera >= 0) {
-        if (entry->camera == 1) {
-            FldMoveCmdFadeLevel(entry->cameraArg, 0.0f);
+    if (entry->arrival >= 0) {
+        if (entry->arrival == 1) {
+            FldMoveCmdFadeLevel(entry->fadeFrames, 0.0f);
         }
-        if (entry->cameraFrames > 0) {
-            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, entry->cameraFrames);
+        if (entry->walkFrames > 0) {
+            FldObjMoveVelocityDirect(actor, entry->dir, 0, entry->walkFrames);
         }
     } else {
         FldMoveCmdFadeLevel(0x1E, 0.0f);
-        switch (entry->camera) {
-        case -1:
-            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, 20.0f);
+        switch (entry->arrival) {
+        case ENTRY_ARRIVE_WALK:
+            FldObjMoveVelocityDirect(actor, entry->dir, 0, 20.0f);
             break;
-        case -3:
-            FldObjMoveVelocityDirect(actor, entry->cameraData, 0, 40.0f);
+        case ENTRY_ARRIVE_WALK_LONG:
+            FldObjMoveVelocityDirect(actor, entry->dir, 0, 40.0f);
             break;
-        case -2:
+        case ENTRY_ARRIVE_STAND:
             break;
         }
     }
-    gFieldEntryBackHeading = actor->heading + 0x8000;
+    gFieldEntryBackHeading = actor->direction + 0x8000;
 }
 
 /* Writes the map's number as four hex digits. */
@@ -588,15 +540,15 @@ s32 FieldMapName(s32 map, s8 *name) {
     return 1;
 }
 
-s32 FieldMapListGet(s32 arg0) {
-    if (arg0 < 0) {
+s32 FieldMapListGet(s32 index) {
+    if (index < 0) {
     fail:
         return -1;
     }
-    if (arg0 >= gFieldMapList->count) {
+    if (index >= gFieldMapList->count) {
         goto fail;
     }
-    return (s32)gFieldMapList->maps[arg0];
+    return (s32)gFieldMapList->maps[index];
 }
 
 u32 FieldMapListNearest(u32 map) {

@@ -78,7 +78,7 @@ extern void SoundStopAll(void);
 extern void BattlePoolFreeAll(void);
 extern volatile u32 btlFlags;
 extern BtlHandoff *btlHandoff;
-extern BtlSave btlOptions;
+extern BtlSave btlSaveStatus;
 extern StageSetup btlStageSetup;
 extern s32 btlEnemyAltSet;
 extern s32 btlEnemyRemapped;
@@ -185,7 +185,7 @@ void BtlSetupLoad(void) {
         s32 j;
         s32 n;
 
-        btlOptions = *btlHandoff->save;
+        btlSaveStatus = *btlHandoff->save;
         for (i = 0; i < 4; i++) {
             btlStageSetup.members[i] = 0;
         }
@@ -222,8 +222,8 @@ void BtlSetupLoad(void) {
         }
         btlFlags = 0x240000;
         btlStageSetup.formation = btlHandoff->formation;
-        btlStageSetup.place = btlOptions.place;
-        btlStageSetup.pace = (btlOptions.config & 0x30) >> 4;
+        btlStageSetup.place = btlSaveStatus.place;
+        btlStageSetup.pace = (btlSaveStatus.config & 0x30) >> 4;
     } else {
         char *cursor;
         char *file;
@@ -325,23 +325,23 @@ void BtlSetupLoad(void) {
         if (UtilReadInt(&cursor, 1)) {
             do {
                 item = UtilReadInt(&cursor, 0);
-                btlOptions.items[item] = UtilReadInt(&cursor, 1);
+                btlSaveStatus.items[item] = UtilReadInt(&cursor, 1);
             } while (item != 0);
         } else {
-            btlOptions.items[0] = 1;
+            btlSaveStatus.items[0] = 1;
         }
         memFree(file);
-        btlOptions.unk4 = 1234567;
-        btlOptions.unk8 = 12345;
-        btlOptions.unkC = 12345;
-        btlOptions.money = 0;
-        btlOptions.unk23 = 0;
-        btlOptions.unk10[0] = 0;
-        btlOptions.unk10[1] = 0;
-        btlOptions.unk10[2] = 0;
-        btlOptions.unk10[3] = 0;
-        btlOptions.gauge = 0.0f;
-        btlOptions.unk53D = 0xC0;
+        btlSaveStatus.unk4 = 1234567;
+        btlSaveStatus.unk8 = 12345;
+        btlSaveStatus.unkC = 12345;
+        btlSaveStatus.money = 0;
+        btlSaveStatus.unk23 = 0;
+        btlSaveStatus.unk10[0] = 0;
+        btlSaveStatus.unk10[1] = 0;
+        btlSaveStatus.unk10[2] = 0;
+        btlSaveStatus.unk10[3] = 0;
+        btlSaveStatus.gauge = 0.0f;
+        btlSaveStatus.unk53D = 0xC0;
     }
     btlStageSetup.unkC = 0;
 }
@@ -453,11 +453,11 @@ void BtlResultsStore(void) {
     for (i = 0; i < 4; i++) {
         if (btlUnitHeldItem[i] > 0) {
 
-            btlOptions.items[btlUnitHeldItem[i]] += 1;
-            if (btlOptions.items[btlUnitHeldItem[i]] < 0) {
-                btlOptions.items[btlUnitHeldItem[i]] = 0;
-            } else if (btlOptions.items[btlUnitHeldItem[i]] > 99) {
-                btlOptions.items[btlUnitHeldItem[i]] = 99;
+            btlSaveStatus.items[btlUnitHeldItem[i]] += 1;
+            if (btlSaveStatus.items[btlUnitHeldItem[i]] < 0) {
+                btlSaveStatus.items[btlUnitHeldItem[i]] = 0;
+            } else if (btlSaveStatus.items[btlUnitHeldItem[i]] > 99) {
+                btlSaveStatus.items[btlUnitHeldItem[i]] = 99;
             }
             btlUnitHeldItem[i] = 0;
         }
@@ -466,20 +466,20 @@ void BtlResultsStore(void) {
         for (k = 0; (k < 8) && (btlReward.drops[k].count != 0); k++) {
             do {
             } while (0); /* matching quirk */
-            btlOptions.items[btlReward.drops[k].item] += btlReward.drops[k].count;
-            if (btlOptions.items[btlReward.drops[k].item] < 0) {
-                btlOptions.items[btlReward.drops[k].item] = 0;
-            } else if (btlOptions.items[btlReward.drops[k].item] > 99) {
-                btlOptions.items[btlReward.drops[k].item] = 99;
+            btlSaveStatus.items[btlReward.drops[k].item] += btlReward.drops[k].count;
+            if (btlSaveStatus.items[btlReward.drops[k].item] < 0) {
+                btlSaveStatus.items[btlReward.drops[k].item] = 0;
+            } else if (btlSaveStatus.items[btlReward.drops[k].item] > 99) {
+                btlSaveStatus.items[btlReward.drops[k].item] = 99;
             }
         }
     }
     if ((btlChar3Gauge.unk8 > 0) || (btlRageDisabled != 0)) {
-        btlOptions.gauge = 0;
+        btlSaveStatus.gauge = 0;
     } else {
-        btlOptions.gauge = btlChar3Gauge.gauge;
+        btlSaveStatus.gauge = btlChar3Gauge.gauge;
     }
-    *btlHandoff->save = btlOptions;
+    *btlHandoff->save = btlSaveStatus;
     if (btlPhase == 2) {
         BtlPartyLevelUp();
     }

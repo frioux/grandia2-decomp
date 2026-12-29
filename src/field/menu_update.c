@@ -165,7 +165,7 @@ void MenuUpdate(void) {
                     switch (gMenuPage) {
                     case 0xFFFF:
                         MenuWheelUpdate();
-                        if ((!(gMenuWheel.unk34 < 160.0f)) && (fade == 0.0f)) {
+                        if ((!(gMenuWheel.centreY < 160.0f)) && (fade == 0.0f)) {
                             if (gFieldPad->pressed & PAD_A) {
                                 gFieldMenuOpen = 0x63;
                                 MenuWindowsSetup();

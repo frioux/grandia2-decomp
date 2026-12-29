@@ -1,3 +1,7 @@
+/* Parked: score 466. Only the order of the instructions of the prologue: the disc sets up poly's members
+ * between the saves of the registers in another order. All orders of those statements, aggregate
+ * initialisers and an inline that fills poly: none better; poly.num set in a do-while (0) gives 360 but
+ * more lines differ. */
 #include "common.h"
 #include "field_draw.h"
 #include "slots.h"

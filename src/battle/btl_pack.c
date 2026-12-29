@@ -127,7 +127,7 @@ void BtlTexListLoadPack(void *pack, TextureList0010F878 *list) {
             flags -= 2;
             *flags |= 0x8000;
         }
-        (*(void (**)(void *, void *, s32, s32))njSetTextureNameSlot)(texture, image, 0, 0x40000000);
+        njSetTextureName(texture, image, 0, 0x40000000);
     }
     (*(void (**)(TextureList0010F878 *))njLoadTextureSlot)(list);
     memFree(images);

@@ -4,26 +4,28 @@
 #include "field_vec.h"
 #include "slots.h"
 
+/* what the four directory handles keep their entries in */
 typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} Blocks;
+    s32 program;
+    s32 map;
+    s32 data;
+    s32 menu;
+} DirWorkAreas;
 
 typedef struct {
-    s32 mode;
-    u8 unk4[0x28];
-    f32 scale;
-} Screen;
+    s32 mode;           /* of njChangeSystem */
+    u8 pad4[0x28];
+    f32 aspect;         /* njSetAspect's vertical one */
+} DisplayState;
 
+/* an archive to open as an AFS partition; partition 0 ends the list */
 typedef struct {
-    s8 kind;
-    u8 unk1[0x3];
-    s32 unk4;
-    u16 unk8;
-} Entry;
+    s8 partition;
+    char *name;
+    u16 files;
+} AfsPartition;
 
+/* Shinobi's SYS_RTC_DATE */
 typedef struct {
     u16 year;
     u8 month;
@@ -31,12 +33,12 @@ typedef struct {
     u8 hour;
     u8 minute;
     u8 second;
-    u8 unk7;
-    u8 unk8;
+    u8 dayOfWeek;
+    u8 ageOfMoon;
 } RtcDate;
 
 extern s32 FieldVSyncHandler;
-extern Blocks gFieldDirWorkAreas;
+extern DirWorkAreas gFieldDirWorkAreas;
 extern s32 gFieldMemBlock;
 extern s32 gFieldMemLeft;
 extern s32 gFieldBufferBlock;
@@ -74,7 +76,7 @@ extern s32 gFieldProgramDirName;
 extern s32 gFieldMapDirName;
 extern s32 gFieldDataDirName;
 extern s32 gFieldMenuDirName;
-extern Screen gFieldDisplay;
+extern DisplayState gFieldDisplay;
 extern s8 gDebugDisplayFrameCount;
 extern s32 gFieldNjFrameMode;
 extern s32 gFieldHeapFreeAtStart;
@@ -83,9 +85,9 @@ extern s32 gLibVersion;
 extern u8 D_00239802;
 extern s32 gFldDrawModelFuncPtr;
 extern s32 gFieldModelDrawFuncs;
-extern Entry gFieldAfsPartitions[];
+extern AfsPartition gFieldAfsPartitions[];
 extern char gFieldAfsDirName[];
-extern void FieldAfsLoadPartitionRetry(s32, s32, char *, u16);
+extern void FieldAfsLoadPartitionRetry(s32, char *, char *, u16);
 extern char gFieldCommonTexFileName[];
 extern s32 FieldGdFsOpen(char *, s32);
 extern s32 FieldGdFsRead(s32, s32, void *);
@@ -138,6 +140,7 @@ s32 MainTypeSize(s16 *type) {
     return 0x18;
 }
 
+/* for directions: w is 0 */
 void VecAddDirMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -181,7 +184,7 @@ void VecNormalizeDirMain(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
+/* for points: w is 1 */
 void VecAddPointMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -189,7 +192,6 @@ void VecAddPointMain(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
 void VecSubPointMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
@@ -197,7 +199,7 @@ void VecSubPointMain(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
+/* x = -w, w = x cut to a whole number */
 void VecSwapXWMain(f32 *v) {
     f32 x = v[0];
 
@@ -211,28 +213,24 @@ void VecScaleMain(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecMidMain(f32 *r, f32 *a, f32 *b) {
     *r++ = (*a++ + *b++) * 0.5f;
     r[0] = (a[0] + b[0]) * 0.5f;
     r[1] = (a[1] + b[1]) * 0.5f;
 }
 
-/* 1 / sqrt */
 void VecAddMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     r[0] = a[0] + b[0];
     r[1] = a[1] + b[1];
 }
 
-/* 1 / sqrt */
 void VecSubMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     r[0] = a[0] - b[0];
     r[1] = a[1] - b[1];
 }
 
-/* 1 / sqrt */
 void VecMulMain(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ * *b++;
     r[0] = a[0] * b[0];
@@ -245,7 +243,6 @@ void VecScale3Main(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecCopyMain(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
@@ -268,7 +265,6 @@ void VecNormalizeMain(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
 void VecCrossMain(f32 *r, f32 *a, f32 *b) {
     r += 2;
     *r-- = a[0] * b[1] - a[1] * b[0];
@@ -323,10 +319,10 @@ void FieldMemLayoutInit(void) {
 
     FieldStaticArenaInit();
     next = FieldStaticAlloc32(0x5550);
-    gFieldDirWorkAreas.unk0 = next;
-    gFieldDirWorkAreas.unk4 = next + 0x2D0;
-    gFieldDirWorkAreas.unk8 = next + 0x4790;
-    gFieldDirWorkAreas.unkC = next + 0x5290;
+    gFieldDirWorkAreas.program = next;
+    gFieldDirWorkAreas.map = next + 0x2D0;
+    gFieldDirWorkAreas.data = next + 0x4790;
+    gFieldDirWorkAreas.menu = next + 0x5290;
     next = FieldHeapAlloc(0x3800);
     gFieldBufferBlock = next;
     gCamMatrixStack = next;
@@ -355,9 +351,9 @@ void FieldMemLayoutInit(void) {
     gFieldMemLeft = 0x380000 - (next - gFieldMemBlock);
 }
 
-void FieldGdFsLoadDirRetry(s32 arg0, s32 arg1) {
+void FieldGdFsLoadDirRetry(s32 name, s32 dir) {
     while (1) {
-        if ((*(s32 (**)(s32, s32))gdFsLoadDirSlot)(arg0, arg1) == 0) {
+        if ((*(s32 (**)(s32, s32))gdFsLoadDirSlot)(name, dir) == 0) {
             return;
         }
         if (FieldSoftResetRequested() == 1) {
@@ -367,10 +363,10 @@ void FieldGdFsLoadDirRetry(s32 arg0, s32 arg1) {
 }
 
 void FieldGdFsDirsLoad(void) {
-    gFieldProgramDir = gdFsCreateDirhn((s32)gFieldDirWorkAreas.unk0, 0x10);
-    gFieldMapDir = gdFsCreateDirhn((s32)gFieldDirWorkAreas.unk4, 0x190);
-    gFieldDataDir = gdFsCreateDirhn((s32)gFieldDirWorkAreas.unk8, 0x40);
-    gFieldMenuDir = gdFsCreateDirhn((s32)gFieldDirWorkAreas.unkC, 0x10);
+    gFieldProgramDir = gdFsCreateDirhn(gFieldDirWorkAreas.program, 0x10);
+    gFieldMapDir = gdFsCreateDirhn(gFieldDirWorkAreas.map, 0x190);
+    gFieldDataDir = gdFsCreateDirhn(gFieldDirWorkAreas.data, 0x40);
+    gFieldMenuDir = gdFsCreateDirhn(gFieldDirWorkAreas.menu, 0x10);
     FieldGdFsChangeDirRetry((char *)&gFieldRootDirName);
     FieldGdFsLoadDirRetry(&gFieldProgramDirName, gFieldProgramDir);
     FieldGdFsLoadDirRetry(&gFieldMapDirName, gFieldMapDir);
@@ -399,7 +395,7 @@ void FieldNinjaInit(void) {
     }
     gLibVersion = (*(u32 (**)(void))njVersionSlot)();
     gFieldDisplay.mode = mode;
-    gFieldDisplay.scale = scale;
+    gFieldDisplay.aspect = scale;
     gDebugDisplayFrameCount = 1;
     (*(void (**)(s32))func_0025D260Slot)(0x120000);
     njChangeSystem(mode, gFieldNjFrameMode, gDebugDisplayFrameCount);
@@ -412,7 +408,7 @@ void FieldNinjaInit(void) {
     gFieldBufferBlock = (s32)gFieldWorkBuffer;
     (*(void (**)(u8 *, s32))njInit3DSlot)(gFieldWorkBuffer, 0x800);
     gFieldNodeShapeBuffer = gFieldWorkBuffer + 0x21000;
-    (*(void (**)(u8 *))func_002595A0Slot)(gFieldNodeShapeBuffer);
+    (*(void (**)(u8 *))njCnkSetMorphVerticesSlot)(gFieldNodeShapeBuffer);
     (*(void (**)(s32))njPolygonCullingSlot)(1);
     njControl3D(0);
     CamFollowRequest(0xFF);
@@ -437,8 +433,8 @@ void FieldAfsPartitionsLoad(void) {
     s32 i;
 
     FieldGdFsChangeDirRetry(gFieldAfsDirName);
-    for (i = 0; (kind = gFieldAfsPartitions[i].kind) != 0; i++) {
-        FieldAfsLoadPartitionRetry(kind, gFieldAfsPartitions[i].unk4, buffer + offset, gFieldAfsPartitions[i].unk8);
+    for (i = 0; (kind = gFieldAfsPartitions[i].partition) != 0; i++) {
+        FieldAfsLoadPartitionRetry(kind, gFieldAfsPartitions[i].name, buffer + offset, gFieldAfsPartitions[i].files);
         offset += afsGetPartitionState(kind);
     }
 }
@@ -468,8 +464,8 @@ void FieldSystemInit(void) {
     FieldNinjaInit();
     FieldVSyncInstall();
     (*(void (**)(RtcDate *)) syRtcGetDateSlot)(&date);
-    seed = date.year + date.month + date.day + date.hour + date.minute + date.second + date.unk7 +
-           date.unk8;
+    seed = date.year + date.month + date.day + date.hour + date.minute + date.second + date.dayOfWeek +
+           date.ageOfMoon;
     (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
     (*(void (**)(s32)) func_0029BA28_2Slot)(seed);
     FieldDrawInit();

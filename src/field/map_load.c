@@ -6,25 +6,20 @@
 #include "slots.h"
 #include "field_gph.h"
 #include "field_map.h"
+#include "field_mdlpool.h"
+#include "field_party.h"
 
-#define TAG_HEAD 0x44485047
-#define TAG_TRACK 0x4C58494D
-#define TAG_LINE 0x4D444D4E
-#define TAG_NAME 0x4D53534E
-#define TAG_END 0x544D4147
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-typedef struct {
-    u8 unk0[0x8];
-    Vec position;
-    u8 unk14[0x34];
-    Vec delta;
-} Mover;
+/* the chunk tags of the map's model files */
+#define TAG(a, b, c, d) ((a) | (b) << 8 | (c) << 16 | (d) << 24)
+#define TAG_CDDH TAG('C', 'D', 'D', 'H')
+#define TAG_GIXL TAG('G', 'I', 'X', 'L')     /* a list of textures */
+#define TAG_NJCM TAG('N', 'J', 'C', 'M')     /* a model */
+#define TAG_MCS  TAG('M', 'C', 'S', '_')     /* what it says of the model's parts */
+#define TAG_GPHD TAG('G', 'P', 'H', 'D')
+#define TAG_MIXL TAG('M', 'I', 'X', 'L')     /* the motion numbers of a model */
+#define TAG_NMDM TAG('N', 'M', 'D', 'M')     /* a motion */
+#define TAG_NSSM TAG('N', 'S', 'S', 'M')     /* its shape motion */
+#define TAG_GAMT TAG('G', 'A', 'M', 'T')
 
 typedef struct {
     f32 x;
@@ -33,45 +28,12 @@ typedef struct {
     f32 w;
 } Vec4;
 
-typedef struct {
-    s32 unk0;
-    u32 frames;
-} Motion;
-
 /* one chunk of a loaded file */
 typedef struct {
     u32 tag;
     void *data;
     u32 size;
 } FieldChunk;
-
-/* a model of the map's pool, as far as loading fills it in */
-typedef struct {
-    u8 pad0[0x14];
-    u16 *motion;
-    void *texlist;
-} MapPoolModel;
-
-typedef struct {
-    s32 frame;
-    void *unk4;
-    void *unk8;
-    s32 unkC;
-} Line;
-
-typedef struct {
-    u8 unk0[0xC];
-    Line *lines;
-    void *name;
-} Track;
-
-typedef struct Model {
-    u8 pad0[0x24];
-    struct {
-        u8 pad0[0x3C];
-        Track *track;
-    } *model;
-} Model;
 
 typedef struct {
     s32 count;
@@ -80,8 +42,7 @@ typedef struct {
 
 void MtxPushMatrix(s32 matrix);
 void MtxTransformFull(Vec4 *out, Vec4 *in);
-extern Motion *ChrModelGetMotion(Animated *, s16);
-extern u8 *gFieldMapData;
+extern MapHeader *gFieldMapData;
 extern char gFieldMapVersionText[];
 extern s32 __extendsfdf2(f32);
 extern void *FieldHeapAlloc(s32 size);
@@ -102,14 +63,13 @@ extern s32 gFieldTenantKeptFileSize;
 extern s32 gFieldObjKeptFileSize;
 extern s32 gFieldWorkBuffer;
 extern s32 gFieldChunkList;
-extern s32 gFldModelPool;
-extern s32 gFieldMapModelPool;
+extern MdlPool gFldModelPool;
+extern MdlPool gFieldMapModelPool;
 extern s32 FieldReadState(s32 read);
 extern void *FieldReadData(s32 read);
 extern s32 FieldReadSectors(s32 read);
 extern s32 FieldReadFree(s32 read);
 extern void FileChunkParse(void *, s32, s32);
-extern void MdlPoolSelect(void *);
 /* The map's files, one step of the load per call: docs/map-loading.md. The
 archive is opened as AFS partition 0x81 and its entries are read in this
 order: 0 (the data block), 5, 1, 2, 3, 4, 6. */
@@ -135,15 +95,10 @@ extern void TexChunksLoadFree(void *, s32);
 extern void FileChunk8List(void *, s32, s32);
 extern void SndBankFlush(void *bank);
 extern void FieldMapSetup(void);
-extern s32 TexListCreate(void *);
-extern MapPoolModel *MdlPoolAddModel(void *, s32);
-Model *PartyGetMemberById(s32);
-Track *MdlPoolGetModel(); /* called with and without the number */
-void *MdlPoolAllocQwords(s32);
 extern void MdlFileLoadTables(s32, s32, s32, s32);
 
-void FieldMapKeptTablesLoad(s32 arg0);
-s32 FieldMapPoolSetup(void *context, s32 *list);
+void FieldMapKeptTablesLoad(s32 id);
+s32 FieldMapPoolSetup(MdlPool *pool, s32 *list);
 void FieldMapChunksSetup(FieldChunkList *d);
 s32 MdlFileLoadTracks(FieldChunk *c, FieldChunk *end);
 
@@ -159,6 +114,7 @@ s32 MapLoadTypeSize(s16 *type) {
     return 0x18;
 }
 
+/* for directions: w is 0 */
 void VecAddDirMapLoad(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -202,7 +158,7 @@ void VecNormalizeDirMapLoad(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
+/* for points: w is 1 */
 void VecAddPointMapLoad(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     *r++ = a[0] + b[0];
@@ -210,7 +166,6 @@ void VecAddPointMapLoad(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
 void VecSubPointMapLoad(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     *r++ = a[0] - b[0];
@@ -218,7 +173,7 @@ void VecSubPointMapLoad(f32 *r, f32 *a, f32 *b) {
     r[1] = 1.0f;
 }
 
-/* 1 / sqrt */
+/* x = -w, w = x cut to a whole number */
 void VecSwapXWMapLoad(f32 *v) {
     f32 x = v[0];
 
@@ -232,28 +187,24 @@ void VecScaleMapLoad(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecMidMapLoad(f32 *r, f32 *a, f32 *b) {
     *r++ = (*a++ + *b++) * 0.5f;
     r[0] = (a[0] + b[0]) * 0.5f;
     r[1] = (a[1] + b[1]) * 0.5f;
 }
 
-/* 1 / sqrt */
 void VecAddMapLoad(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ + *b++;
     r[0] = a[0] + b[0];
     r[1] = a[1] + b[1];
 }
 
-/* 1 / sqrt */
 void VecSubMapLoad(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ - *b++;
     r[0] = a[0] - b[0];
     r[1] = a[1] - b[1];
 }
 
-/* 1 / sqrt */
 void VecMulMapLoad(f32 *r, f32 *a, f32 *b) {
     *r++ = *a++ * *b++;
     r[0] = a[0] * b[0];
@@ -266,7 +217,6 @@ void VecScale3MapLoad(f32 *v, f32 s) {
     *v *= s;
 }
 
-/* 1 / sqrt */
 void VecCopyMapLoad(f32 *r, f32 *a) {
     *r++ = *a++;
     r[0] = a[0];
@@ -289,7 +239,6 @@ void VecNormalizeMapLoad(f32 *v) {
     v[2] *= scale;
 }
 
-/* 1 / sqrt */
 void VecCrossMapLoad(f32 *r, f32 *a, f32 *b) {
     r += 2;
     *r-- = a[0] * b[1] - a[1] * b[0];
@@ -334,17 +283,17 @@ void VecSnapToAxisMapLoad(f32 *in, f32 *out) {
     }
 }
 
-static inline void MoveTo(Mover *mover, f32 x, f32 y, f32 z) {
-    mover->delta.x = x - mover->position.x;
-    mover->delta.y = y - mover->position.y;
-    mover->position.x = x;
-    mover->delta.z = z - mover->position.z;
-    mover->position.y = y;
-    mover->position.z = z;
+static inline void MoveTo(FieldObjMoved *node, f32 x, f32 y, f32 z) {
+    node->delta[0] = x - node->pos[0];
+    node->delta[1] = y - node->pos[1];
+    node->pos[0] = x;
+    node->delta[2] = z - node->pos[2];
+    node->pos[1] = y;
+    node->pos[2] = z;
 }
 
-void ObjMoveToVecMapLoad(Mover *mover, Vec *to) {
-    MoveTo(mover, to->x, to->y, to->z);
+void ObjMoveToVecMapLoad(FieldObjMoved *node, f32 *to) {
+    MoveTo(node, to[0], to[1], to[2]);
 }
 
 void ObjMoveToXYZMapLoad(FieldObjMoved *node, f32 x, f32 y, f32 z) {
@@ -477,8 +426,8 @@ void ObjScaleByXYZMapLoad(FieldObj *node, f32 x, f32 y, f32 z) {
     node->scl[2] *= z;
 }
 
-void ChrObjSetAlphaMapLoad(u8 *p, s8 value) {
-    *(s8 *)(p + 0x36) = value;
+void ChrObjSetAlphaMapLoad(ChrModel *model, s8 value) {
+    model->alpha = value;
 }
 
 void ChrObjGetAlphaMapLoad(FieldObj2 *node, s32 *value) {
@@ -623,24 +572,24 @@ void ChrObjSetMotionMapLoad(FieldObj2 *node, s16 motion, f32 frame) {
     node->frame = frame;
 }
 
-void ChrObjSetMotionNumberMapLoad(u8 *p, s16 value) {
-    *(s16 *)(p + 0x38) = value;
+void ChrObjSetMotionNumberMapLoad(ChrModel *model, s16 value) {
+    model->motion = value;
 }
 
-f32 ChrObjGetMotionFrameMapLoad(u8 *p) {
-    return *(f32 *)(p + 0x40);
+f32 ChrObjGetMotionFrameMapLoad(ChrModel *model) {
+    return model->frame;
 }
 
-void ChrObjSetMotionFrameMapLoad(u8 *p, f32 value) {
-    *(f32 *)(p + 0x40) = value;
+void ChrObjSetMotionFrameMapLoad(ChrModel *model, f32 value) {
+    model->frame = value;
 }
 
 /* holds the motion on its last frame */
-void ChrObjMotionHoldEndMapLoad(Animated *object) {
-    Motion *motion = ChrModelGetMotion(object, object->motion);
+void ChrObjMotionHoldEndMapLoad(ChrModel *object) {
+    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion != NULL) {
-        if (object->flags & 0x800) {
+        if (object->attr & CHR_MODEL_LOOP) {
             if (object->frame + 2.0f >= motion->frames) {
                 object->frame = motion->frames - 2.0f;
             }
@@ -652,8 +601,8 @@ void ChrObjMotionHoldEndMapLoad(Animated *object) {
     }
 }
 
-f32 ChrObjMotionLastFrameVecMapLoad(Animated *object) {
-    Motion *motion = ChrModelGetMotion(object, object->motion);
+f32 ChrObjMotionLastFrameVecMapLoad(ChrModel *object) {
+    ChrMotion *motion = ChrModelGetMotion(object, object->motion);
 
     if (motion == NULL) {
         return -1.0f;
@@ -682,7 +631,7 @@ char *FieldMapVersionString(void) {
         return 0;
     }
     (*(void (**)(char *, char *, s32))sprintfSlot)(gFieldMapVersionText, STR_002446D0,
-                                                __extendsfdf2(*(s32 *)(gFieldMapData + 4) * 0.001f));
+                                                __extendsfdf2(gFieldMapData->version * 0.001f));
     return gFieldMapVersionText;
 }
 
@@ -704,6 +653,7 @@ void FieldMapCacheSave(void) {
     }
 }
 
+/* drops the cached copy of the map's objects */
 void FieldMapCacheFree(void) {
     if (gFieldCacheState != 0) {
         FieldHeapFree(gFieldCache);
@@ -851,15 +801,15 @@ s32 FieldMapLoad(s32 map) {
                 njMemCopySQ(buffer, data, (sectors << 11) >> 5);
             }
             FieldHeapFree(file);
-            gFieldMapData = buffer;
-            gFieldMapVersion = ((s32 *) buffer)[1];
-            gFieldTexFileSize = ((s32 *) buffer)[0x100 / 4];
-            gFieldObjArenaFileSize = ((s32 *) buffer)[0xF0 / 4];
-            gFieldObjKeptFileSize = ((s32 *) buffer)[0xF4 / 4];
-            gFieldTenantArenaFileSize = ((s32 *) buffer)[0xF8 / 4];
-            gFieldTenantKeptFileSize = ((s32 *) buffer)[0xFC / 4];
-            gFieldTimeOfDayFileSize = ((s32 *) buffer)[0x108 / 4];
-            gFldBgFileSize = ((s32 *) buffer)[0x110 / 4];
+            gFieldMapData = (MapHeader *)buffer;
+            gFieldMapVersion = ((MapHeader *)buffer)->version;
+            gFieldTexFileSize = ((MapHeader *)buffer)->texSize;
+            gFieldObjArenaFileSize = ((MapHeader *)buffer)->objArenaSize;
+            gFieldObjKeptFileSize = ((MapHeader *)buffer)->objKeptSize;
+            gFieldTenantArenaFileSize = ((MapHeader *)buffer)->tenantArenaSize;
+            gFieldTenantKeptFileSize = ((MapHeader *)buffer)->tenantKeptSize;
+            gFieldTimeOfDayFileSize = ((MapHeader *)buffer)->timeOfDaySize;
+            gFldBgFileSize = ((MapHeader *)buffer)->bgSize;
             FieldReadFree(handle);
             D_00239531 = 0;
             gFieldMapStep++;
@@ -1022,44 +972,46 @@ s32 FieldMapLoad(s32 map) {
     return 0;
 }
 
+/* sets the loaded map up again */
 void FieldMapResetup(void) {
     FieldMapSetup();
 }
 
-s32 FieldMapPoolSetup(void *context, s32 *list) {
+/* fills a model pool from the chunks of a map file */
+s32 FieldMapPoolSetup(MdlPool *pool, s32 *list) {
     FieldChunk *chunk = (FieldChunk *) (list + 1);
     void *texlist = NULL;
-    s32 textures;
-    MapPoolModel *model;
+    TexList *textures;
+    PoolModel *model;
     FieldChunk *end;
 
-    MdlPoolSelect(context);
+    MdlPoolSelect(pool);
     end = chunk + list[0];
     textures = 0;
     while (chunk < end) {
-        if (chunk->tag == 0x48444443) {
+        if (chunk->tag == TAG_CDDH) {
             chunk++;
-        } else if (chunk->tag == 0x4C584947) {
+        } else if (chunk->tag == TAG_GIXL) {
             void *data = chunk->data;
             chunk++;
             textures = TexListCreate(data);
             texlist = data;
-        } else if (chunk->tag == 0x4D434A4E) {
+        } else if (chunk->tag == TAG_NJCM) {
             void *data = chunk->data;
             chunk++;
             model = MdlPoolAddModel(data, textures);
             textures = 0;
-            model->texlist = texlist;
+            model->texIds = texlist;
             texlist = NULL;
-        } else if (chunk->tag == 0x5F53434D) {
-            u16 *motion = chunk->data;
-            if (*motion == 0) {
-                model->motion = NULL;
+        } else if (chunk->tag == TAG_MCS) {
+            ModelPartOptions *parts = chunk->data;
+            if (parts->count == 0) {
+                model->parts = NULL;
             } else {
-                model->motion = motion;
+                model->parts = parts;
             }
             chunk++;
-        } else if (chunk->tag == 0x44485047) {
+        } else if (chunk->tag == TAG_GPHD) {
             break;
         }
     }
@@ -1067,23 +1019,23 @@ s32 FieldMapPoolSetup(void *context, s32 *list) {
     return 0;
 }
 
-/* Reads a scene's tracks and their lines from its chunks. */
+/* Fills the models' lists of motions from the chunks that follow their models. */
 s32 MdlFileLoadTracks(FieldChunk *c, FieldChunk *end) {
-    Track *track;
+    PoolModel *track;
     s32 n;
     s32 i;
     u8 *times;
 
-    while (c->tag != TAG_HEAD) {
+    while (c->tag != TAG_GPHD) {
         c++;
     }
     while (c < end) {
-        if (c->tag == TAG_HEAD) {
+        if (c->tag == TAG_GPHD) {
             if (*(s32 *)c->data > 0) {
                 break;
             }
             c++;
-        } else if (c->tag == TAG_TRACK) {
+        } else if (c->tag == TAG_MIXL) {
             u8 *p = c->data;
             u8 id;
             u8 name;
@@ -1094,23 +1046,23 @@ s32 MdlFileLoadTracks(FieldChunk *c, FieldChunk *end) {
             name = *p++;
             times = p;
             if (id & 0x80) {
-                Model *m;
+                FieldActor *m;
 
                 track = 0;
                 m = PartyGetMemberById(id & 0x7F);
                 if (m != 0) {
                     n = 0x10;
-                    track = m->model->track;
+                    track = m->model->source;
                 }
             } else {
-                track = MdlPoolGetModel();
+                track = MdlPoolGetModel(id);
                 if (name != 0) {
-                    track->lines = MdlPoolAllocQwords(name);
+                    track->motions = MdlPoolAllocQwords(name);
                 }
             }
             c++;
-        } else if (c->tag == TAG_LINE) {
-            Line *l;
+        } else if (c->tag == TAG_NMDM) {
+            ChrMotionEntry *l;
             void *data;
             u8 t;
 
@@ -1119,33 +1071,34 @@ s32 MdlFileLoadTracks(FieldChunk *c, FieldChunk *end) {
             i++;
             l = 0;
             if (track != 0) {
-                l = &track->lines[n];
+                l = &track->motions[n];
                 n++;
-                l->frame = t;
-                l->unk4 = data;
-                l->unk8 = 0;
-                l->unkC = 0;
+                l->number = t;
+                l->motion = data;
+                l->shape = 0;
+                l->cues = 0;
             }
             c++;
-            if (c->tag == TAG_NAME) {
+            if (c->tag == TAG_NSSM) {
                 data = c->data;
                 if (l != 0) {
-                    l->unk8 = data;
+                    l->shape = data;
                 }
                 c++;
             }
             if (l != 0) {
                 l++;
-                l->frame = 0;
-                l->unk4 = 0;
+                l->number = 0;
+                l->motion = 0;
             }
-        } else if (c->tag == TAG_END) {
+        } else if (c->tag == TAG_GAMT) {
             c++;
         }
     }
 }
 
-/* Gives each track of a scene the longest of the names used for it. */
+/* Allocates each model's second list of motions, as long as the longest the
+ * chunks ask for. */
 void FieldMapChunksSetup(FieldChunkList *d) {
     s32 max;
     FieldChunk *c;
@@ -1164,22 +1117,22 @@ void FieldMapChunksSetup(FieldChunkList *d) {
         }
     }
     while (c < end) {
-        if (c->tag == 0x48444443) {
+        if (c->tag == TAG_CDDH) {
             c++;
         }
-        if (c->tag == 0x44485047) {
+        if (c->tag == TAG_GPHD) {
             c++;
         }
-        if (c->tag == 0x4D444D4E) {
+        if (c->tag == TAG_NMDM) {
             c++;
         }
-        if (c->tag == 0x4D53534E) {
+        if (c->tag == TAG_NSSM) {
             c++;
         }
-        if (c->tag == 0x544D4147) {
+        if (c->tag == TAG_GAMT) {
             c++;
         }
-        if (c->tag == 0x4C58494D) {
+        if (c->tag == TAG_MIXL) {
             u8 *p = c->data;
             s32 id = p[0];
             s32 name = p[1];
@@ -1196,13 +1149,13 @@ void FieldMapChunksSetup(FieldChunkList *d) {
     if (max >= 0) {
         for (i = 0; i <= max; i++) {
             if (!(i & 0x80)) {
-                Track *t = MdlPoolGetModel(i);
+                PoolModel *t = MdlPoolGetModel(i);
 
                 if (t != 0) {
                     if (len[i] != 0) {
-                        t->name = MdlPoolAllocQwords(len[i]);
+                        t->motions2 = MdlPoolAllocQwords(len[i]);
                     } else {
-                        t->name = 0;
+                        t->motions2 = 0;
                     }
                 }
             }
@@ -1211,25 +1164,26 @@ void FieldMapChunksSetup(FieldChunkList *d) {
     memFree(len);
 }
 
-void FieldMapKeptTablesLoad(s32 arg0) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s1;
-    s32 temp_s1_2;
-    if (arg0 <= 0) {
+/* Takes the motions filed under scene chunk `id` from the kept files. */
+void FieldMapKeptTablesLoad(s32 id) {
+    s32 data;
+
+    if (id <= 0) {
         return;
     }
-    temp_s1 = gFieldTenantKeptFile;
-    gFieldKeptTablesChunk = arg0;
-    if (temp_s1 != 0) {
-        temp_s0 = gFieldTenantKeptFileSize;
+    gFieldKeptTablesChunk = id;
+    data = (s32)gFieldTenantKeptFile;
+    if (data != 0) {
+        s32 size = gFieldTenantKeptFileSize;
+
         MdlPoolSelect(&gFieldMapModelPool);
-        MdlFileLoadTables(arg0, temp_s1, temp_s0, 1);
+        MdlFileLoadTables(id, data, size, 1);
     }
-    temp_s1_2 = (temp_s1 = gFieldObjKeptFile);
-    if (temp_s1_2 != 0) {
-        temp_s0_2 = gFieldObjKeptFileSize;
+    data = (s32)gFieldObjKeptFile;
+    if (data != 0) {
+        s32 size = gFieldObjKeptFileSize;
+
         MdlPoolSelect(&gFldModelPool);
-        MdlFileLoadTables(arg0, temp_s1_2, temp_s0_2, 0);
+        MdlFileLoadTables(id, data, size, 0);
     }
 }

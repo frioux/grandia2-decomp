@@ -91,8 +91,6 @@ extern s32 gPartyOrderKeys[];                  /* by id: who walks in front */
 extern s32 D_0023A88C;
 extern MdlPool gFieldMapModelPool;
 
-extern void ChrTrailReset(PartyTrail *trail, s32 count);
-extern f32 *ChrTrailGet(PartyTrail *trail, s32 back);
 extern s32 TexChunksLoadFree(void *data, s32 size);
 extern s32 TexChunksLoad(void *data, s32 size);
 extern void SndLoadCommonBank(s32 id);
@@ -157,12 +155,12 @@ void FieldPartyMotionsReset(void) {
             entry->number = 0;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->cues = NULL;
             entry = source->motions2;
             entry->number = 0;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->cues = NULL;
         }
     }
 }
@@ -383,7 +381,7 @@ PoolModel *FieldPartyModelDataLoad(s32 defer, s32 id, s32 index) {
                 chunk = next++;
             }
             if (chunk->id == FILE_CHUNK_GAMT) {
-                entry->unkC = chunk->data;
+                entry->cues = chunk->data;
                 chunk = next++;
             }
             entry++;
@@ -398,13 +396,13 @@ PoolModel *FieldPartyModelDataLoad(s32 defer, s32 id, s32 index) {
         entry->number = 0xFF;
         entry->motion = NULL;
         entry->shape = NULL;
-        entry->unkC = NULL;
+        entry->cues = NULL;
     }
     entry = &model->motions[PARTY_MODEL_MOTIONS];
     entry->number = 0;
     entry->motion = NULL;
     entry->shape = NULL;
-    entry->unkC = NULL;
+    entry->cues = NULL;
     return model;
 }
 
@@ -528,13 +526,13 @@ void FieldPartyExtraModelsLoad(void) {
             entry->number = 0xFF;
             entry->motion = NULL;
             entry->shape = NULL;
-            entry->unkC = NULL;
+            entry->cues = NULL;
         }
         entry = &source->motions[PARTY_MODEL_MOTIONS];
         entry->number = 0;
         entry->motion = NULL;
         entry->shape = NULL;
-        entry->unkC = NULL;
+        entry->cues = NULL;
         model = ChrModelCreate(source);
         member = &gFieldPartyExtraActors[i];
         PartyMemberInit(member, model);
@@ -826,7 +824,7 @@ s32 PartyAddMember(s32 id) {
     gParty.members[count] = member;
     gParty.count++;
     D_0023A88C = 0;
-    at = ChrTrailGet(gParty.trail, 0);
+    at = &ChrTrailGet(gParty.trail, 0)->pos.x;
     {
         ChrModel *model = member->model;
 

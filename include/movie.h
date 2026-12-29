@@ -2,6 +2,7 @@
 #define MOVIE_H
 
 #include "common.h"
+#include "sce_mc.h" /* SemaParam */
 
 /* The movie player's input ring: the stream is read into it and fed to the
    picture decoder by DMA. */
@@ -37,13 +38,21 @@ typedef struct {
     s32 wtTs;
 } ViBuf; /* size 0x60 */
 
+
+/* the picture decoder: Sony's sceMpeg and the ring that feeds it */
 typedef struct {
-    s32 currentCount;
-    s32 maxCount;
-    s32 initCount;
-    s32 numWaitThreads;
-    s32 attr;
-    s32 option;
-} SemaParam;
+    u8 mpeg[0x48]; /* sceMpeg */
+    ViBuf viBuf;
+    s32 state;
+} VideoDec;
+
+/* the ring of decoded pictures, waiting to be shown */
+typedef struct {
+    u8 *base;            /* the pictures, 0x8C000 apart */
+    s32 *tag[2];         /* each one's display packet */
+    volatile s32 write;
+    volatile s32 count;
+    s32 size;
+} VoBuf;
 
 #endif

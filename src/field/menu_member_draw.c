@@ -9,26 +9,6 @@
 #include "field_text.h"
 #include "field_skill.h"
 
-/* a record of the skill table */
-typedef struct {
-    u8 pad0[2];
-    u8 name[0x12];
-    s16 level; /* the magic points it takes to learn */
-    s8 kind;
-    u8 pad17[0x38 - 0x17];
-    s16 need[SKILL_SET_COUNT]; /* the points each rank takes */
-    u8 help[0x28];             /* the line about it */
-} SkillRecord;
-
-/* a record of the set skill table */
-typedef struct {
-    u8 name[0x12];
-    s8 kind;
-    u8 pad13[0x34 - 0x13];
-    s16 need[SKILL_SET_COUNT];
-    u8 help[0x28];
-} SetSkillRecord;
-
 extern struct NJS_TEXLIST gMenuTextTexList;
 extern ItemRecord *gItemTable;
 extern SkillRecord *gSkillTable;
@@ -38,7 +18,7 @@ extern s32 gMenuEmptySkillTexts[];
 extern s32 gMenuNoHelpText;
 extern s32 gMenuLockedSkillHelpText;
 extern struct NJS_TEXLIST gMenuHeadingTexList;
-extern SetSkillRecord *gSetSkillTable;
+extern SetSkillEffect *gSetSkillTable;
 
 void TextDrawSjisProportional(u8 *text, void *texture, s32 page, s32 width);
 void MenuDrawItemName(s16 item, s32 row);
@@ -79,8 +59,8 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
         entry += index;
     }
     if (gMenuPage == 0x1100) {
-        if (id != -1 && m->mp >= entry->level) {
-            switch (entry->kind) {
+        if (id != -1 && m->mp >= entry->cost) {
+            switch (entry->pointKind) {
             case 1:
             case 8:
                 gMsgTextColor = 0xF;
@@ -95,7 +75,7 @@ void MenuDrawSlotEntry(s32 id, s32 index, s32 line, s32 member) {
     } else if (gMenuPage == 0x4210) {
         s32 rank = set->skill[index].rank;
 
-        if (save->magicPoints < entry->need[rank]) {
+        if (save->magicPoints < entry->price[rank]) {
             gMsgTextColor = 0xE;
         } else if (total < set->skill[index].limit) {
             gMsgTextColor = 0xE;
@@ -244,7 +224,7 @@ void MenuDrawSkills(s32 member, s32 line) {
         if (gMenuPage == 0x4010) {
             s32 rank = row->skill[i].rank;
 
-            if (save->skillPoints < entry->need[rank]) {
+            if (save->skillPoints < entry->price[rank]) {
                 gMsgTextColor = 0xE;
             } else if (rank < 5) {
                 gMsgTextColor = 0xF;
@@ -270,7 +250,7 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
     SaveStatus *save = gSaveData;
     ItemRecord *item = gItemTable;
     BookSkillSet *set = gSetSkillBookTable;
-    SetSkillRecord *entry = gSetSkillTable;
+    SetSkillEffect *entry = gSetSkillTable;
     s32 total;
     s32 i;
 
@@ -293,13 +273,13 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
         if (total < set->skill[index].limit) {
             gMsgTextColor = 0xE;
         }
-        if (entry->kind == 1) {
-            if (save->skillPoints < entry->need[set->skill[index].rank]) {
+        if (entry->pointKind == 1) {
+            if (save->skillPoints < entry->cost[set->skill[index].rank]) {
                 gMsgTextColor = 0xE;
             }
         }
-        if (entry->kind == 2) {
-            if (save->magicPoints < entry->need[set->skill[index].rank]) {
+        if (entry->pointKind == 2) {
+            if (save->magicPoints < entry->cost[set->skill[index].rank]) {
                 gMsgTextColor = 0xE;
             }
         }
@@ -337,7 +317,7 @@ void MenuDrawSetSkill(s32 id, s32 index, s32 line) {
 void MenuDrawSetSkillName(s32 id, s32 index) {
     ItemRecord *item = gItemTable;
     BookSkillSet *set = gSetSkillBookTable;
-    SetSkillRecord *entry = gSetSkillTable;
+    SetSkillEffect *entry = gSetSkillTable;
     u8 *base = (u8 *) item;
     s32 total;
     s32 i;

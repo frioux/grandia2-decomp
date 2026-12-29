@@ -1,703 +1,433 @@
-/*
- * Loading the menu's textures, palettes and labels, and fading the screen.
- */
+/* Loading the menu's resources, applying what it changed, and the party set up for testing. */
 #include "common.h"
-#include "njs_tex.h"
+#include "field_heap.h"
 #include "slots.h"
-#include "field_draw.h"
-#include "field_text.h"
+#include "field_skill.h"
+#include "field_item.h"
+#include "field_member.h"
+#include "field_save.h"
 
-#define FileSectors(f) ((*(s32(**)(s32)) afsGetSectorsSlot)(f))
-#define FileClose(f) ((*(void (**)(s32)) afsCloseSlot)(f))
-#define TextureLoad(t, pixels, format, w, h)                                                                 \
-    ((*(void (**)(NJS_TEXINFO *, void *, s32, s32, s32)) njSetTextureInfoSlot)(t, pixels, format, w, h))
-#define TextureSetName(s, t, id, scale)                                                                      \
-    ((*(void (**)(NJS_TEXNAME *, NJS_TEXINFO *, s32, s32)) njSetTextureNameSlot)(s, t, id, scale))
-#define sysMemset (*(void *(**)(void *, s32, s32))memsetSlot)
+/* when the read is done, moves the file to the menu's static memory */
+#define MENU_TAKE_FILE(table) \
+    read = gMenuResourceReads[gMenuResourceReadStep - 2]; \
+    if (FieldReadState(read) == 2) { \
+        s32 size; \
+        size = FieldReadSectors(read) << 11; \
+        buffer = FieldStaticAlloc32(size); \
+        data = FieldReadData(read); \
+        (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5); \
+        FieldHeapFree(data); \
+        table = buffer; \
+        FieldReadFree(read); \
+        gMenuResourceReadStep++; \
+    }
 
+/* what a member joins with */
 typedef struct {
-    u8 pad0[8];
-    s32 errors[3];
-} Status;
+    s32 exp;
+    s16 equip[MEMBER_EQUIP_COUNT];
+    u8 unk10[0x40];
+} MemberStart;
 
-typedef struct  {
-    u32 *colours;
-    s32 unk4;
-    u16 unk8;
-    u16 count;
-} Palette;
-
+/* what a member has at one level; 99 of them for each of the first seven */
 typedef struct {
-    u8 id[0x15];
-} Table;
+    s32 exp;
+    u16 hp;
+    u16 mp;
+    u16 sp;
+    u16 stat[6];
+    u8 skillMax;
+    u8 unk17;
+} MemberLevel;
 
-extern s32 gFieldTexList;
-extern u8 *gSaveData;
-extern struct NJS_TEXLIST gMsgTexList;
-extern struct NJS_TEXLIST gMenuTexList;
-extern NJS_TEXNAME gMsgTexNames[];
-extern NJS_TEXNAME gMenuTexNames[];
-extern u8 *gFieldWorkBuffer;
-extern s32 gTextWork; /* texture of the menu parts */
-extern NJS_TEXINFO *gTextTexInfo;
-extern struct NJS_TEXLIST gTextTexList;
-extern NJS_TEXNAME gTextTexEntries[];
-extern NJS_TEXNAME gMenuStatusTexNames[];
-extern NJS_TEXNAME gMenuStatusValueTexNames[];
-extern NJS_TEXNAME gMenuShopStatusTexNames[];
-extern s32 gMenuMemberCount;
-extern s32 gMenuMembers[];
-extern s32 gMenuMemberStates[];
-extern u8 *gMsgFaceData;
-extern struct NJS_TEXLIST msgFaceTexList;
-extern NJS_TEXNAME gMsgFaceTexNames[];
-extern Table gMenuFileIdTable; /* which file each value of `which` loads */
-extern u8 *gSaveMenuSetPtr;
-extern u8 gMenuLoadedSet;
-extern s8 gMenuLoadStep;
+extern s32 FieldAfsLoadPartitionRetry(s32, s32, s32, s32);
+/* files loaded one after another into one buffer */
+extern s32 gMenuFileBuffer;
+extern s32 gMenuFilePartition;
+extern s32 gMenuFileBufferUsed;
+extern u8 *gTextBufferBlock;
+extern u8 *gTextWork;
+extern u8 *gMcWork;
+extern u8 *gFieldCompassSprites;
+extern u8 *gCompassTextBuffer;
+extern u8 *gMsgBuiltBuffer;
+extern u8 *gPartyInitBuffer;
+extern s8 gMenuResourceReadStep;
+extern s32 gMenuResourceReads[11];
 extern s32 gFieldMenuDir;
-extern s32 gMenuReadRequests;
-u8 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
-extern struct NJS_TEXLIST gMenuHeadingTexList;
-extern NJS_TEXNAME gMenuHeadingTexNames[];
-extern s32 gMenuHeadingTexts[];
-extern u16 gMenuPage;
-extern struct NJS_TEXLIST gMenuTextTexList;
-extern NJS_TEXNAME gMenuTextTexNames[];
-extern s32 gMenuNoHelpText;
+extern s32 gMsgFaceData;
+extern s32 gFontCharCount;
+extern MemberStart *gMemberStartTable;
+extern SetSkillEffect *gSetSkillTable;
+extern SkillRecord *gSkillTable;
+extern ItemRecord *gItemTable;
+extern MemberLevel *gMemberLevelTable;
+extern void *gFontGlyphData;
+extern void *gFontCharCodes;
+extern void *gFontGlyphMargins;
+extern void *FieldHeapAlloc(s32 size);
+extern s32 FieldReadStart(s32 partition, s32 file, void *(*alloc)(s32));
+extern s32 FieldReadState(s32 read);
+extern s32 FieldReadSectors(s32 read);
+extern void *FieldReadData(s32 read);
+extern s32 FieldReadFree(s32 read);
+extern void FieldHeapFree(void *data);
+extern void *FieldStaticAlloc32(s32 size);
+extern u16 gMemberNameDefaults[][9];
+extern s32 gFieldProgramArg;
+extern s32 FieldIniExpGet(void);
+extern SaveMember *MemberEquip(SaveMember *member, s8 stat, s16 amount, s32 arg3);
+extern s8 gDebugEnabled;
+extern s32 FieldIniAllItemsGet(void);
+extern void EvtScnrFlagSet(s32, s32);
+extern void SaveGameApply(s32);
+extern s32 FieldIniGoldGet(s32);
+extern s32 FieldIniSkillPointsGet();
+extern s32 FieldIniMagicPointsGet();
+extern u8 gMenuLoadedSet;
+extern s32 gFieldArgData;
 
-void *FieldHeapAlloc(s32 size);
-void FieldHeapFree(void *p);
-extern void *FieldAfsOpenRetry(s32 partition, s32 file);
-extern void FieldAfsReadStart(void *file, s32 sectors, void *buffer);
-extern s32 FieldAfsGetState(void *file);
-void TextFill(s32 texture, s32 value, s32 size);
-extern void MenuBuildPartyOrder(void);
-void MenuFreeTextures(s32 mask);
-void *FieldReadData(s32 read);
-s32 FieldReadFree(s32 read);
-s32 FieldReadSectors(s32 read);
-s32 FieldReadState(s32 read);
-void TextDrawSjisProportional(s32 text, struct NJS_TEXLIST *window, s32 line, s32 flags);
-void MenuBackgroundInit(s32 arg);
-void FadeGet(f32 *color, f32 *rate);
-void FadeSet(s32 color, f32 rate);
-void FldMoveCmdFadeLevel(s32 code, f32 value);
-s32 MsgTextCopy(u16 id, u8 *out, s32 boxed);
-void TextDrawLine(TextRender *render);
+/* loads a partition's directory after the ones before it and returns its number */
+s32 MenuLoadPartition(char *name, s32 count) {
+    s32 slot;
 
-s32 MenuLoadTexture(struct NJS_TEXLIST *texList);
-void MenuLoadFaceTextures(s32);
-
-/* loads a texture list, trying up to eleven times; -1 on an error */
-s32 MenuLoadTexture(struct NJS_TEXLIST *texList) {
-    Status *status = (*(Status * (**)(void))njGetTextureLoadStatusSlot)();
-    s32 tries = 0;
-    s32 result;
-
-    while (1) {
-        result = njLoadTexture((s32)texList);
-        if (status->errors[0] != 0) {
-            return -1;
-        }
-        if (status->errors[1] != 0) {
-            return -1;
-        }
-        if (status->errors[2] != 0) {
-            return -1;
-        }
-        tries++;
-        if (result != -1 || tries >= 0xB) {
-            break;
-        }
-    }
-    njGarbageTexture(gFieldTexList, 0x200);
-    return result;
+    FieldAfsLoadPartitionRetry(gMenuFilePartition, (s32) name, gMenuFileBuffer + gMenuFileBufferUsed, count);
+    gMenuFileBufferUsed += afsGetPartitionState(gMenuFilePartition);
+    slot = gMenuFilePartition;
+    gMenuFilePartition = slot + 1;
+    return slot;
 }
 
-void MenuLoadItemTextures(void) {
-    void *buffer[8];
-    NJS_TEXINFO texture[8];
-    s32 i;
-    s32 file;
-    s32 sectors;
+/* carves the text, card, compass and message buffers out of one block */
+void TextBuffersAlloc(void) {
     u8 *p;
-    s32 format;
-    s32 width;
-    s32 height;
-    for (i = 0; i < 4; i++) {
-        file = FieldAfsOpenRetry(0xA1, i + 2);
-        sectors = FileSectors(file);
-        buffer[i] = FieldHeapAlloc(sectors << 11);
-        FieldAfsReadStart(file, sectors, buffer[i]);
-        while (FieldAfsGetState(file) != 3) {
-        }
-        FileClose(file);
-        p = buffer[i];
-        p += 0x18;
-        format = *(s32 *) p;
-        p += 4;
-        width = *(s16 *) p;
-        p += 2;
-        height = *(s16 *) p;
-        p += 2;
-        TextureLoad(&texture[i], p, format | 0x8000, width, height);
-        TextureSetName(&gMsgTexNames[i], &texture[i], 0x88000000 + i, 0x40800000);
-    }
-    gMsgTexList.textures = gMsgTexNames;
-    gMsgTexList.nbTexture = 4;
-    MenuLoadTexture(&gMsgTexList);
-    for (i = 0; i < 4; i++) {
-        FieldHeapFree(buffer[i]);
-    }
-    if ((gSaveData[0x53E] & 0xF) != 2) {
-        for (i = 0; i < 5; i++) {
-            file = FieldAfsOpenRetry(0xA1, i + 6);
-            sectors = FileSectors(file);
-            buffer[i] = FieldHeapAlloc(sectors << 11);
-            FieldAfsReadStart(file, sectors, buffer[i]);
-            while (FieldAfsGetState(file) != 3) {
-            }
-            FileClose(file);
-            p = buffer[i];
-            p += 0x18;
-            format = *(s32 *) p;
-            p += 4;
-            width = *(s16 *) p;
-            p += 2;
-            height = *(s16 *) p;
-            p += 2;
-            TextureLoad(&texture[i], p, format | 0x8000, width, height);
-            TextureSetName(&gMenuTexNames[i], &texture[i], 0x89000000 + i, 0x40800000);
-        }
-        gMenuTexList.textures = gMenuTexNames;
-        gMenuTexList.nbTexture = 5;
-        MenuLoadTexture(&gMenuTexList);
-        for (i = 0; i < 5; i++) {
-            FieldHeapFree(buffer[i]);
-        }
-    }
+
+    gTextBufferBlock = FieldHeapAlloc(0x40000);
+    (*(void *(**)(void *, s32, u32))memsetSlot)(gTextBufferBlock, 0, 0x40000);
+    p = gTextBufferBlock;
+    gTextWork = p;
+    p += 0x2D000;
+    gMcWork = p;
+    p += 0x400;
+    gFieldCompassSprites = p;
+    p += 0x400;
+    gCompassTextBuffer = p;
+    p += 0x400;
+    gMsgBuiltBuffer = p;
+    p += 0x400;
+    gPartyInitBuffer = p;
 }
 
-/* loads the two palettes, and a copy of the first at a quarter of its colour */
-void MenuLoadPalettes(void) {
-    Palette palette;
-    s32 i;
-    (*((void (**)(s32)) njSetPaletteModeSlot))(6);
-    if ((gSaveData[0x53E] & 0xF) != 2) {
-        for (i = 0; i < 2; i++) {
-            u8 *buffer = gFieldWorkBuffer;
-            s32 file = FieldAfsOpenRetry(0xA1, i);
-            FieldAfsReadStart(file, (*((s32 (**)(s32)) afsGetSectorsSlot))(file), buffer);
-            while (FieldAfsGetState(file) != 3) {
-            }
-            (*((void (**)(s32)) afsCloseSlot))(file);
-            buffer += 0xE;
-            palette.count = *((u16 *) buffer);
-            buffer += 2;
-            palette.colours = (u32 *) buffer;
-            (*((void (**)(s32, s16, u32 *)) njSetPaletteDataSlot))(i << 8, palette.count, palette.colours);
-            if (i == 0) {
-                s32 j;
-                u16 count = palette.count;
-                for (j = 0; j < 256; j++) {
-                    u32 c = palette.colours[j];
-                    palette.colours[j] = (((c & 0xFF000000) | (((c & 0xFF0000) >> 2) & 0xFF0000)) + ((c >> 2) & 0x3F00)) + ((c & 0xFF) >> 2);
-                }
-                (*((void (**)(s32, s16, u32 *)) njSetPaletteDataSlot))(0x200, palette.count, palette.colours);
-            }
-        }
-        njSetPaletteBankNumG(0x89000001, 0);
-        njSetPaletteBankNumG(0x89000002, 0);
-        njSetPaletteBankNumG(0x89000003, 0);
-        njSetPaletteBankNumG(0x89000004, 0);
-    }
-    njSetPaletteBankNumG(0x88000000, 0x10);
-    njSetPaletteBankNumG(0x88000001, 0x10);
-    njSetPaletteBankNumG(0x88000002, 0);
-}
-
-static inline s32 button_offset1(s32 i) {
-    return i + 4;
-}
-
-static inline s32 button_offset2(s32 i) {
-    return i + 6;
-}
-
-/* makes the status textures: four wide, two small and four narrow ones */
-void MenuSetupStatusLabels(void) {
-    s32 i;
-
-    TextFill(gTextWork, 0, 0x20000);
-    for (i = 0; i < 4; i++) {
-        njSetTextureInfo(gTextTexInfo + i, gTextWork, MENU_TEXFMT, 0x200, 0x80);
-        njSetTextureName(&gTextTexEntries[i], gTextTexInfo + i, 0x88100000 + i, TEXATTR_MEMORY);
-    }
-    for (i = 0; i < 2; i++) {
-        njSetTextureInfo(gTextTexInfo + button_offset1(i), gTextWork, MENU_TEXFMT, 0x100, 0x20);
-        njSetTextureName(&gMenuStatusTexNames[i], gTextTexInfo + button_offset1(i), 0x88100004 + i, TEXATTR_MEMORY);
-    }
-    for (i = 0; i < 4; i++) {
-        njSetTextureInfo(gTextTexInfo + button_offset2(i), gTextWork, MENU_TEXFMT, 0x20, 0x80);
-        njSetTextureName(&gMenuStatusValueTexNames[i], gTextTexInfo + button_offset2(i), 0x88100006 + i, TEXATTR_MEMORY);
-    }
-    gTextTexList.textures = gTextTexEntries;
-    gTextTexList.nbTexture = 0xA;
-    MenuLoadTexture(&gTextTexList);
-    NO_TAIL_CALL();
-}
-
-static inline s32 button_offset(s32 i) {
-    return i + 2;
-}
-
-void MenuSetupShopLabels(void) {
-    s32 i;
-
-    TextFill(gTextWork, 0, 0x20000);
-    for (i = 0; i < 2; i++) {
-        njSetTextureInfo(gTextTexInfo + i, gTextWork, MENU_TEXFMT, 0x200, 0x80);
-        njSetTextureName(&gTextTexEntries[i], gTextTexInfo + i, 0x88100000 + i, TEXATTR_MEMORY);
-    }
-    for (i = 0; i < 2; i++) {
-        njSetTextureInfo(gTextTexInfo + button_offset(i), gTextWork, MENU_TEXFMT, 0x20, 0x80);
-        njSetTextureName(&gMenuShopStatusTexNames[i], gTextTexInfo + button_offset(i), 0x88100002 + i, TEXATTR_MEMORY);
-    }
-    do { /* matching quirk */
-        gTextTexList.textures = gTextTexEntries;
-        gTextTexList.nbTexture = 4;
-        MenuLoadTexture(&gTextTexList);
-    } while (0);
-}
-
-/*
- * Loads the pictures of the party's faces. Kind 0: one each, 1: two each, 2:
- * all of the file.
- */
-void MenuLoadFaceTextures(s32 kind) {
-    s32 total;
-    NJS_TEXINFO textures[8];
-    s32 count;
-    s32 used;
-    u8 *p;
-    s32 one;
-    s32 i;
-    s32 size;
-    s32 attr;
-    s32 width;
-    NJS_TEXNAME *name;
-    s32 height;
-    MenuBuildPartyOrder();
-    switch (kind) {
-    case 0:
-        count = 6;
-        break;
-    case 1:
-        count = 8;
-        break;
-    case 2:
-        count = 7;
-        break;
-    }
-    if (gMenuMemberCount < count) {
-        for (i = gMenuMemberCount; i < count; i++) {
-            gMenuMembers[i] = gMenuMembers[i - 1] + 1;
-            gMenuMemberStates[i] = gMenuMemberStates[i - 1] + 1;
-        }
-    }
-    used = 0;
-    MenuFreeTextures(4);
-    p = gMsgFaceData;
-    p += 4;
-    p += *(s32 *) p + 4;
-    if (kind != 2) {
-        for (i = 0; i < 0x30; i++) {
-            p += 4;
-            size = *((s32 *) p);
-            if ((gMenuMemberStates[used] * 2) == i) {
-                p += 4;
-                attr = *((s32 *) p);
-                p += 4;
-                width = *((s16 *) p);
-                p += 2;
-                height = *((s16 *) p);
-                p += 2;
-                TextureLoad(&textures[used], p, attr | 0x8000, width, height);
-                name = &gMsgFaceTexNames[used];
-                p += size - 8;
-                TextureSetName(name, &textures[used], 0x8B000000 + used, 0x40800000);
-
-                one = 1; /* matching quirk */
-                if (kind == 1) {
-                    p += 8;
-                    attr = *((s32 *) p);
-                    p += 4;
-                    width = *((s16 *) p);
-                    p += 2;
-                    height = *((s16 *) p);
-                    i++;
-                    p += 2;
-                    TextureLoad(&textures[used + 4], p, attr | 0x8000, width, height);
-                    p += size - 8;
-
-                    TextureSetName(&gMsgFaceTexNames[used + 4], &textures[used + 4], 0x8B000004 + used, 0x40800000);
-                }
-                used++;
-                if (gMenuMemberStates[used - 1] >= 5) {
-                    i = 0;
-                    p = gMsgFaceData;
-                    p += 4;
-                    p += *(s32 *) p + 4;
-                    p += 4;
-                    size = *((s32 *) p);
-                    p += size + 4;
-                }
-            } else {
-                p += size + 4;
-            }
-            if ((kind == 0) && (used >= count)) {
-                break;
-            }
-
-            if ((kind == one) && ((used * 2) >= count)) {
-
-                break;
-            }
-        }
-    } else {
-        for (i = 0; i < 7; i++) {
-            p += 4;
-            size = *((s32 *) p);
-            p += 4;
-            attr = *((s32 *) p);
-            p += 4;
-            width = *((s16 *) p);
-            p += 2;
-            height = *((s16 *) p);
-            p += 2;
-            TextureLoad(&textures[used], p, attr | 0x8000, width, height);
-            TextureSetName(&gMsgFaceTexNames[used], &textures[used], 0x8B000000 + used, 0x40800000);
-            used++;
-            p += size - 8;
-        }
-    }
-    msgFaceTexList.textures = gMsgFaceTexNames;
-
-    msgFaceTexList.nbTexture = count;
-    MenuLoadTexture(&msgFaceTexList);
-}
-
-/* Loads and builds the menu's resources for `which` over several frames,
- * returning 1 when there is nothing left to do. */
-s32 MenuLoadResources(u8 which) {
-    u8 unused[0x570];
-    Table table = gMenuFileIdTable;
-    s32 i;
+/* one step of loading the menu's files and tables; 1 when all are in */
+s32 MenuLoadResourcesStep(void) {
     s32 read;
+    void *data;
+    void *buffer;
+    s32 unused[8];
+    switch (gMenuResourceReadStep) {
+        case 0:
+            gMenuFileBuffer = (s32) FieldStaticAlloc32(0x118);
+            gMenuFilePartition = 0xA0;
+            gMenuFileBufferUsed = 0;
+            TextBuffersAlloc();
+            gMsgFaceData = (s32) FieldStaticAlloc32(0x49000);
+            gSaveData = FieldStaticAlloc32(0x678);
+            gMembers = FieldStaticAlloc32(0x57C);
+            (*(void (**)(s32 *, s32, s32))memsetSlot)(gSaveData, 0, 0x678);
+            (*(void (**)(s32 *, s32, s32))memsetSlot)(gMembers, 0, 0x57C);
+            gdFsSetDir(gFieldMenuDir);
+            MenuLoadPartition(STR_00240E80, 0xB);
+            MenuLoadPartition(STR_00240E90, 0xC);
+            MenuLoadPartition(STR_00240EA0, 0x15);
+            MenuLoadPartition(STR_00240EB0, 1);
+            MenuLoadPartition(STR_00240EC0, 9);
+            gMenuResourceReadStep++;
+            break;
+        case 1:
+            gMenuResourceReads[0] = FieldReadStart(0xA0, 0, FieldHeapAlloc);
+            gMenuResourceReads[1] = FieldReadStart(0xA0, 1, FieldHeapAlloc);
+            gMenuResourceReads[2] = FieldReadStart(0xA0, 2, FieldHeapAlloc);
+            gMenuResourceReads[3] = FieldReadStart(0xA0, 3, FieldHeapAlloc);
+            gMenuResourceReads[4] = FieldReadStart(0xA0, 4, FieldHeapAlloc);
+            gMenuResourceReads[5] = FieldReadStart(0xA0, 5, FieldHeapAlloc);
+            gMenuResourceReads[6] = FieldReadStart(0xA0, 6, FieldHeapAlloc);
+            gMenuResourceReads[7] = FieldReadStart(0xA0, 7, FieldHeapAlloc);
+            gMenuResourceReads[8] = FieldReadStart(0xA0, 8, FieldHeapAlloc);
+            gMenuResourceReads[9] = FieldReadStart(0xA0, 9, FieldHeapAlloc);
+            gMenuResourceReads[10] = FieldReadStart(0xA0, 10, FieldHeapAlloc);
+            gMenuResourceReadStep++;
+            break;
+        case 2:
+            MENU_TAKE_FILE(gMemberStartTable)
+            break;
+        case 3:
+            MENU_TAKE_FILE(gMemberLevelTable)
+            break;
+        case 4:
+            MENU_TAKE_FILE(gSkillBookTable)
+            break;
+        case 5:
+            MENU_TAKE_FILE(gMemberSkillTable)
+            break;
+        case 6:
+            MENU_TAKE_FILE(gSkillTable)
+            break;
+        case 7:
+            MENU_TAKE_FILE(gSetSkillBookTable)
+            break;
+        case 8:
+            MENU_TAKE_FILE(gSetSkillTable)
+            break;
+        case 9:
+            {
+                s32 state = FieldReadState(gMenuResourceReads[gMenuResourceReadStep - 2]);
 
-    switch (gMenuLoadStep) {
-    case 0:
-        gdFsSetDir(gFieldMenuDir);
-        if (gMenuLoadedSet == 0) {
-            gMenuLoadedSet = 1;
-            *gSaveMenuSetPtr = 1;
-            which = 1;
-        } else if ((gSaveData[0x53E] & 0xF) == 2) {
-            gMenuLoadedSet = which;
-        } else if (gMenuLoadedSet != which) {
-            gMenuLoadedSet = which;
-        } else {
-            return 1;
-        }
-        MenuFreeTextures(4);
-        i = 0;
-        while (which != table.id[i]) {
-            i++;
-        }
-        read = FieldReadStart(0xA2, i, FieldHeapAlloc);
-        gMenuReadRequests = read;
-        gMenuLoadStep++;
-        break;
-    case 1:
-        read = gMenuReadRequests;
-        if (FieldReadState(read) == 2) {
-            s32 sectors = FieldReadSectors(read);
-            void *data = FieldReadData(read);
+                if (state == 2) {
+                    read = gMenuResourceReads[gMenuResourceReadStep - 2];
+                    state = FieldReadState(read);
+                    if (state == 2) {
+                        s32 size;
 
-            njMemCopy32(gMsgFaceData, data, (sectors << 11) >> 5);
-            FieldHeapFree(data);
-            FieldReadFree(read);
-            gMenuLoadStep++;
-        }
-        break;
-    case 2:
-        if (which != 0x63) {
-            MenuLoadFaceTextures(0);
-        } else {
-            MenuLoadFaceTextures(2);
-        }
-        gMenuLoadStep++;
-        break;
+                        size = FieldReadSectors(read) << 11;
+                        buffer = FieldStaticAlloc32(size);
+                        data = FieldReadData(read);
+                        (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
+                        FieldHeapFree(data);
+                        gItemTable = buffer;
+                        FieldReadFree(read);
+                        gMenuResourceReadStep++;
+                    }
+                }
+            }
+            break;
+        case 10:
+            read = gMenuResourceReads[gMenuResourceReadStep - 2];
+            if (FieldReadState(read) == 2) {
+                s32 size;
+                size = FieldReadSectors(read) << 11;
+                buffer = FieldStaticAlloc32(size);
+                (*(void (**)(s32 *, s32, s32))memsetSlot)(buffer, 0, size);
+                data = FieldReadData(read);
+                (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
+                FieldHeapFree(data);
+                gFontGlyphData = buffer;
+                FieldReadFree(read);
+                gMenuResourceReadStep++;
+            }
+            break;
+        case 11:
+            read = gMenuResourceReads[gMenuResourceReadStep - 2];
+            if (FieldReadState(read) == 2) {
+                s32 size;
+                size = FieldReadSectors(read) << 11;
+                buffer = FieldStaticAlloc32(size);
+                (*(void (**)(s32 *, s32, s32))memsetSlot)(buffer, 0, size);
+                data = FieldReadData(read);
+                (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
+                FieldHeapFree(data);
+                gFontCharCodes = buffer;
+                gFontCharCount = size;
+                FieldReadFree(read);
+                gMenuResourceReadStep++;
+            }
+            break;
+        case 12:
+            read = gMenuResourceReads[gMenuResourceReadStep - 2];
+            if (FieldReadState(read) == 2) {
+                s32 size;
+                size = FieldReadSectors(read) << 11;
+                buffer = FieldStaticAlloc32(size);
+                (*(void (**)(s32 *, s32, s32))memsetSlot)(buffer, 0, size);
+                data = FieldReadData(read);
+                (*(void (**)(s32 *, void *, s32))njMemCopy32Slot)(buffer, data, size >> 5);
+                FieldHeapFree(data);
+                gFontGlyphMargins = buffer;
+                FieldReadFree(read);
+                gMenuResourceReadStep++;
+            }
+            break;
     }
-    if (gMenuLoadStep == 3) {
-        gMenuLoadStep = 0;
+    if (gMenuResourceReadStep == 0xD) {
+        gMenuResourceReadStep = 0;
         return 1;
     }
     return 0;
 }
 
-/* makes the textures of the menu's command names and draws the fixed ones */
-void MenuSetupCommandLabels(void) {
-    TextFill(gTextWork, 0, 0x20000);
-    njSetTextureInfo(gTextTexInfo, gTextWork, MENU_TEXFMT, 0x200, 0x20);
-    njSetTextureName(&gMenuHeadingTexNames[0], gTextTexInfo, 0x89180000, TEXATTR_MEMORY);
-    njSetTextureInfo(gTextTexInfo + 2, gTextWork, MENU_TEXFMT, 0x100, 0x20);
-    njSetTextureName(&gMenuHeadingTexNames[2], gTextTexInfo + 2, 0x89180002, TEXATTR_MEMORY);
-    njSetTextureInfo(gTextTexInfo + 3, gTextWork, MENU_TEXFMT, 0x100, 0x20);
-    njSetTextureName(&gMenuHeadingTexNames[3], gTextTexInfo + 3, 0x89180003, TEXATTR_MEMORY);
-    njSetTextureInfo(gTextTexInfo + 1, gTextWork, MENU_TEXFMT, 0x80, 0x20);
-    njSetTextureName(&gMenuHeadingTexNames[1], gTextTexInfo + 1, 0x89180001, TEXATTR_MEMORY);
-    gMenuHeadingTexList.textures = gMenuHeadingTexNames;
-    gMenuHeadingTexList.nbTexture = 4;
-    MenuLoadTexture(&gMenuHeadingTexList);
-    TextDrawSjisProportional(gMenuHeadingTexts[0], &gMenuHeadingTexList, 1, 0x80);
-    TextDrawSjisProportional(gMenuHeadingTexts[1], &gMenuHeadingTexList, 2, 0x100);
-    TextDrawSjisProportional(gMenuHeadingTexts[2], &gMenuHeadingTexList, 3, 0x100);
-    MenuBackgroundInit(0);
+/* rebuilds the members' records from what the save keeps of them */
+void MenuCommitPartyChanges(void) {
+    SaveMember *member;
+    MemberStart *start;
+    MemberLevel *level = gMemberLevelTable;
+    s32 i;
+    s32 j;
+    s32 exp;
+
+    for (i = 0, member = gMembers, start = gMemberStartTable; i < 13; start++, i++, member++) {
+        exp = start->exp;
+        {
+            u16 *name = gMemberNameDefaults[i];
+
+            for (j = 0; j < 9; j++) {
+                ((u16 *) member->name)[j] = name[j];
+            }
+        }
+        level = gMemberLevelTable;
+        if (i < 7) {
+            level += i * 99;
+        }
+        member->exp = exp;
+        if (gDebugEnabled == 1 && !(gFieldProgramArg & 0x10)) {
+            member->exp += FieldIniExpGet();
+        }
+        exp = member->exp;
+        if (exp > 9999998) {
+            member->exp = 9999999;
+            exp = 9999999;
+        }
+        member->maxHp = level->hp;
+        member->maxMp = level->mp;
+        member->maxSp = level->sp;
+        member->str = level->stat[0];
+        member->sta = level->stat[1];
+        member->agi = level->stat[2];
+        member->run = level->stat[3];
+        member->mgp = level->stat[4];
+        member->mrg = level->stat[5];
+        member->skillMax = level->skillMax;
+        member->level = 1;
+        level++;
+        j = 0;
+        do {
+            if (member->exp < level->exp) {
+                break;
+            }
+            member->level++;
+            member->maxHp += level->hp;
+            member->maxMp += level->mp;
+            member->maxSp += level->sp;
+            member->str += level->stat[0];
+            member->sta += level->stat[1];
+            member->agi += level->stat[2];
+            member->run += level->stat[3];
+            member->mgp += level->stat[4];
+            member->mrg += level->stat[5];
+            member->skillMax += level->skillMax;
+            level++;
+        } while (++j < 98);
+        member->hp = member->maxHp;
+        member->mp = member->maxMp;
+        member->sp = member->maxSp;
+        member->nextExp = level->exp - member->exp;
+        member->resistFire = 0;
+        member->resistIce = 0;
+        member->resistWind = 0;
+        member->resistEarth = 0;
+        member->resistThunder = 0;
+        member->resistStatus = 0;
+        member->status = 0;
+        member->ai = 0;
+        for (j = 0; j < 6; j++) {
+            switch ((u32)j) {
+            case 0:
+                member = MemberEquip(member, j, start->equip[0], 2);
+                break;
+            case 1:
+                member = MemberEquip(member, j, start->equip[1], 2);
+                break;
+            case 2:
+                member = MemberEquip(member, j, start->equip[2], 2);
+                break;
+            case 3:
+                member = MemberEquip(member, j, start->equip[3], 2);
+                break;
+            case 4:
+                member = MemberEquip(member, j, start->equip[4], 2);
+                break;
+            case 5:
+                member = MemberEquip(member, j, start->equip[5], 2);
+                break;
+            }
+        }
+        for (j = 0; j < 6; j++) {
+            member->skillItem[j] = 0;
+            member->skillNo[j] = 0;
+        }
+    }
 }
 
-/* makes the textures of the text of the screen being shown */
-void MenuSetupScreenLabels(void) {
+/* ten of every item that can be used or worn, when FIELD.INI asks */
+void DebugGiveAllItems(void) {
+    SaveStatus *save = gSaveData;
+    ItemRecord *item = gItemTable;
     s32 i;
 
-    TextFill(gTextWork, 0, 0x20000);
-    MenuFreeTextures(0x81);
-    gMenuTextTexList.textures = gMenuTextTexNames;
-    switch (gMenuPage) {
-    case 0xFFFF:
-        {
-        for (i = 0; i < 8; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 8;
-        break;
-    case 0x0:
-    case 0x100:
-    case 0x110:
-    case 0x120:
-    case 0x130:
-        {
-        for (i = 0; i < 7; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 19], gTextWork, MENU_TEXFMT, 0x40, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 19], &gTextTexInfo[i + 19], 0x89100013 + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 19; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 26;
-        break;
-    case 0x1000:
-    case 0x1100:
-    case 0x1110:
-    case 0x1120:
-        {
-        for (i = 0; i < 9; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 1; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 9], gTextWork, MENU_TEXFMT, 0x100, 0x100);
-            njSetTextureName(&gMenuTextTexNames[i + 9], &gTextTexInfo[i + 9], 0x89100009 + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 10;
-        break;
-    case 0x2000:
-    case 0x2100:
-    case 0x2200:
-        {
-        for (i = 0; i < 6; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x40, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 16; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 6], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 6], &gTextTexInfo[i + 6], 0x89100006 + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 22;
-        break;
-    case 0x3000:
-        {
-        for (i = 0; i < 1; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x80, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 10; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 1], gTextWork, MENU_TEXFMT, 0x40, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 1], &gTextTexInfo[i + 1], i + 0x89100001, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 11; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 11], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 11], &gTextTexInfo[i + 11], 0x8910000B + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 22;
-        break;
-    case 0x4000:
-    case 0x4010:
-    case 0x4100:
-    case 0x4110:
-    case 0x4200:
-    case 0x4210:
-        {
-        for (i = 0; i < 14; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 1; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 14], gTextWork, MENU_TEXFMT, 0x200, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 14], &gTextTexInfo[i + 14], 0x8910000E + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 3; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 15], gTextWork, MENU_TEXFMT, 0x80, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 15], &gTextTexInfo[i + 15], 0x8910000F + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 18;
-        break;
-    case 0x5000:
-    case 0x5100:
-    case 0x5200:
-        {
-        for (i = 0; i < 6; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 12], gTextWork, MENU_TEXFMT, 0x40, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 12], &gTextTexInfo[i + 12], 0x8910000C + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 12; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 3; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 18], gTextWork, MENU_TEXFMT, 0x80, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 18], &gTextTexInfo[i + 18], 0x89100012 + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 21;
-        break;
-    case 0x6000:
-    case 0x6110:
-    case 0x6200:
-        {
-        for (i = 0; i < 1; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x80, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 1;
-        break;
-    case 0x7000:
-        {
-        for (i = 0; i < 13; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 13;
-        break;
-    case 0xE000:
-    case 0xE001:
-    case 0xE002:
-    case 0xE003:
-    case 0xE010:
-    case 0xE011:
-    case 0xE020:
-    case 0xE800:
-    case 0xE810:
-        {
-        for (i = 0; i < 8; i++) {
-            njSetTextureInfo(&gTextTexInfo[i], gTextWork, MENU_TEXFMT, 0x200, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i], &gTextTexInfo[i], 0x89100000 + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 4; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 8], gTextWork, MENU_TEXFMT, 0x80, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 8], &gTextTexInfo[i + 8], 0x89100008 + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 2; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 12], gTextWork, MENU_TEXFMT, 0x40, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 12], &gTextTexInfo[i + 12], 0x8910000C + i, TEXATTR_MEMORY);
-        }
-        }
-        {
-        for (i = 0; i < 2; i++) {
-            njSetTextureInfo(&gTextTexInfo[i + 14], gTextWork, MENU_TEXFMT, 0x100, 0x20);
-            njSetTextureName(&gMenuTextTexNames[i + 14], &gTextTexInfo[i + 14], 0x8910000E + i, TEXATTR_MEMORY);
-        }
-        }
-        gMenuTextTexList.nbTexture = 16;
-        break;
-    }
-    do { /* matching quirk */
-        MenuLoadTexture(&gMenuTextTexList);
-    } while (0);
-}
-
-void MenuScreenFade(s32 flag) {
-    f32 v[2];
-
-    FadeGet(&v[0], &v[1]);
-    FadeSet(0, v[1]);
-    if (flag != 0) {
-        FldMoveCmdFadeLevel(0xF, 1.0f);
-    } else {
-        FldMoveCmdFadeLevel(0xF, 0.0f);
+    if (!(gFieldProgramArg & 1) && gDebugEnabled == 1 && FieldIniAllItemsGet() != 0) {
+        item++;
+        i = 1;
+        do {
+            do {
+                if (item->equip != 0xFFFFFFFF || item->use != item->equip) {
+                    if ((u32)(i - 0x2C3) > 1) {
+                        save->itemCount[i] = 10;
+                    }
+                } else {
+                    save->itemCount[i] = 0;
+                }
+                item++;
+            } while (0);
+            i++;
+        } while (i < 800);
+        save->playFrames = 0;
     }
 }
 
-void MenuDrawHelp(void) {
-    TextRender r;
-    u8 text[0x20];
-
-    sysMemset(text, 0, 0x20);
-    MsgTextCopy(0xE000, text, 0);
-    r.texture = &gMenuHeadingTexList;
-    r.page = 0;
-    r.width = 0x200;
-    r.height = 0x18;
-    r.x = 0;
-    r.y = 0;
-    r.stride = 0x200;
-    r.text = text;
-    if (text[0] != 0) {
-        TextDrawLine(&r);
+/* the party at the start: from the save, or what testing sets up */
+void FieldStartupPartySetup(void) {
+    SaveStatus *save = gSaveData;
+    s32 gold;
+    s32 skillPoints;
+    s32 magicPoints;
+    if (syCblCheckBroadcast() == 2) {
+        EvtScnrFlagSet(0x8CA, 1);
+    }
+    MenuCommitPartyChanges();
+    if (gFieldProgramArg & 1) {
+        SaveGameApply(gFieldArgData);
+        gMenuLoadedSet = 0xFF;
+        if (++save->continues > 9999998) {
+            save->continues = 9999999;
+        }
+        if (syCblCheckBroadcast() == 2) {
+            EvtScnrFlagSet(0x8CA, 1);
+        }
+    } else
+        if (gFieldProgramArg & 0x10) {
+        save->gold = 200;
+        save->skillPoints = 100;
+        save->magicPoints = 50;
+        save->itemCount[106] = 3;
+        save->itemCount[126] = 2;
+        save->itemCount[105] = 1;
+        save->itemCount[123] = 1;
     } else {
-        TextDrawSjisProportional(gMenuNoHelpText, &gMenuHeadingTexList, 0, 0x200);
+        DebugGiveAllItems();
+        if (gDebugEnabled == 1) {
+            gold = FieldIniGoldGet(1);
+            gSaveData->gold = gold;
+            if (gold > 9999998) {
+                gSaveData->gold = 9999999;
+            }
+            skillPoints = FieldIniSkillPointsGet();
+            gSaveData->skillPoints = skillPoints;
+            if (skillPoints > 99998) {
+                gSaveData->skillPoints = 99999;
+            }
+            magicPoints = FieldIniMagicPointsGet();
+            gSaveData->magicPoints = magicPoints;
+            if (magicPoints > 99998) {
+                gSaveData->magicPoints = 99999;
+            }
+        }
     }
 }
