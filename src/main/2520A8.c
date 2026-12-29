@@ -1,14 +1,5 @@
 #include "common.h"
 
-extern void memset(s32 *, s32, s32);
-extern s32 D_401B20[];
-extern s32 sndBgmChannels;
-
-void func_002520A8(void) {
-    memset(&sndBgmChannels, 0, 0x83C0);
-    memset(D_401B20, 0, 0x300);
-}
-
 typedef struct {
     s32 words[15];
 } Info;
@@ -35,6 +26,15 @@ typedef struct {
 } Entry;
 
 extern Entry sndBgmChannels[];
+
+extern void memset(s32 *, s32, s32);
+extern s32 D_401B20[];
+
+void func_002520A8(void) {
+    memset((s32 *)sndBgmChannels, 0, 0x83C0);
+    memset(D_401B20, 0, 0x300);
+}
+
 extern s32 D_002E6518;
 extern void func_002520A8(void);
 extern void memFree(void *);
