@@ -1,5 +1,6 @@
-/* PARKED at score 1195: the block that reads the part's flags is placed
- * differently, and some registers. */
+/* PARKED at score 445: four nops are missing, nothing else. The disc pads the
+ * branch back to the end of the `do { } while (0)` block from the arm that was
+ * moved behind it (the assembler's rule for short loops); ours is judged too far. */
 #include "common.h"
 #include "slots.h"
 
