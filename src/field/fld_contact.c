@@ -1,5 +1,6 @@
 /* What the party runs into: monsters, people to talk to, and the treasure switch. */
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "field_party.h"
 #include "field_evtarea.h"
@@ -38,7 +39,6 @@ extern TenantChr *gFieldTalkActor;
 extern s32 gFieldTalkHeading;
 /* where the actor was facing */
 extern s32 gFieldTalkTurning;
-extern f32 VuVecDot(Vec4 *, Vec4 *);
 extern void ChrObjSetMotionMoveCmd(FieldActorModel *, s32, f32);
 extern void ChrTurnToPlayer(TenantChr *);
 extern void MsgRequest(u16, s32);

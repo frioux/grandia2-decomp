@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "field_camera.h"
 #include "field_party.h"
@@ -18,7 +19,6 @@ s32 SndSetVolume(s32 handle, s32 volume, s32 time);
 s32 SndGetStreamHandle(void);
 void SndEmitterTrackPosition(SndEmitter *emitter, f32 *position);
 void SndEmitterCylinderPosition(SndEmitter *emitter, f32 *position);
-void MtxTransformFull(f32 *, f32 *);
 
 /* starts, moves and stops the sounds placed in the map; called every frame */
 void SndUpdateEmitters(void) {

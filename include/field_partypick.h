@@ -13,13 +13,4 @@ typedef struct {
     FieldActorModel *model[PARTY_PICK_MAX];
 } PartyPickScreen;
 
-/* the map's camera configuration, as far as the screen uses it */
-typedef struct {
-    u8 pad0[0x40];
-    struct {
-        u8 chr; /* tenant of the member */
-        u8 obj; /* object that goes with them */
-    } member[PARTY_PICK_MAX];
-} PartyPickConfig;
-
 #endif

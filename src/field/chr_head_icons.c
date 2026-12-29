@@ -1,5 +1,6 @@
 /* The icons over characters' heads, and the direction helpers they use. */
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "ninja.h"
 #include "field_model.h"
@@ -9,7 +10,6 @@
 #define COS(x) cosf(x)
 #define SIN(x) sinf(x)
 
-f32 InvSqrt(f32);
 typedef NJS_SPRITE IconSprite __attribute__((aligned(16)));
 
 /* matching quirk: the slot read as a word; through njDrawSprite3D's function

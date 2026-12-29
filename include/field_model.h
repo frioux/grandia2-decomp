@@ -110,6 +110,14 @@ typedef struct {
 extern FieldNode *ChrModelGetPartByIndex(ChrModel *model, s32 index);
 extern s32 ChrModelGetPartXform(ChrModel *model, s32 index, s32 number, f32 frame, NodePose *pose);
 
+/* the map's object models; MAP_ID.INI's numbers are places in this list */
+typedef struct {
+    s32 count;
+    ChrModel *items[0x40];
+} FldObjList;
+
+extern FldObjList *fldModelTable;
+
 /* a part that has a model attached to it (part_tex.c) */
 typedef struct {
     s32 uses;         /* the models attached, 0: this entry is free */

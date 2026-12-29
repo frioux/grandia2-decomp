@@ -6,6 +6,7 @@
 #include "field_movecmd.h"
 #include "field_parts.h"
 #include "field_light.h"
+#include "field_matrix.h"
 #include "field_vec.h"
 #include "field_msg.h"
 #include "slots.h"
@@ -71,7 +72,6 @@ typedef struct {
     f32 move[3];
 } MapFloor;
 
-void MtxPushMatrix(s32 matrix);
 extern s32 D_00238A6C;
 extern s32 gPartyFootstepSound;
 extern s16 gPartyCount;
@@ -88,7 +88,6 @@ extern s32 gPartyMotionNodePos[];
 extern s32 ScriptFlagsGet(s32 arg0, s32 arg1);
 extern void ChrModelDraw(FieldActorModel *model);
 extern void ShadowDrawModelOnGround(FieldActorModel *model, s32 arg1, f32 arg2);
-extern s32 MtxLoad(void *matrix);
 extern void MdlPoolSelect(u8 *arg0);
 extern s32 MdlPoolResetData(void);
 extern f32 gPartyLeaderPosition[3];
@@ -105,7 +104,6 @@ extern s32 gFieldInputLock;
 extern s8 gDebugEnabled;
 extern s32 gPartyMoveFlags;
 extern s8 gFieldCollisionMode;
-extern void MtxSinCos(s32 angle, f32 *a, f32 *b);
 extern NJS_VECTOR chrLadderWork[];
 extern s32 gChrLadderAngle;
 extern void FldInputLockSet(s32 arg0, s32 arg1);

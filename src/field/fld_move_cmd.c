@@ -1,6 +1,7 @@
 /* Move commands: this file's vector and object helpers, and the command pool. */
 #pragma oldas
 #include "common.h"
+#include "field_matrix.h"
 #include "field_obj.h"
 #include "field_msg.h"
 #include "field_vec.h"
@@ -16,8 +17,6 @@ typedef struct {
     f32 w;
 } Vec4;
 
-void MtxPushMatrix(s32 matrix);
-void MtxTransformFull(Vec4 *out, Vec4 *in);
 extern FldMoveCmdPool *FieldStaticAlloc32(s32);
 extern FldMoveCmdPool *fldMoveCmdPool;
 extern FldMoveCmd *fldMoveCmdGlobalList;

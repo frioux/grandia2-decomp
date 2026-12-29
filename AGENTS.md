@@ -240,7 +240,9 @@ A struct that several files use goes in a header, not in each file:
 `field_party.h` (party members on the field), `field_node.h` and `field_model.h` (model trees
 and placed models), `field_light.h`, `field_map.h`, `field_heap.h`,
 `field_read.h`, `field_tex.h`, `field_*_funcs.h` (helpers that several files
-hold a copy of, with a suffix), `field_member.h` (saved member
+hold a copy of, with a suffix), `field_matrix.h`, `field_camera.h` (the camera and
+the display), `field_entrance.h`, `field_screen.h` (fog and fades), `field_rain.h`,
+`field_particle.h`, `field_wipe.h`, `field_quad.h`, `ninja.h`, `field_member.h` (saved member
 records), `field_save.h`, `field_item.h`, `field_skill.h`, `field_card.h`
 (memory card list), `field_partypick.h`, `field_menu_state.h` (menu cursors),
 `snd_manager.h`, `sd_client.h`, `gdfs.h`, `text.h`, `sys_vars.h`, `card.h`,

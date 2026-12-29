@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "field_msg.h"
 #include "slots.h"
 
@@ -6,7 +7,6 @@ f32 VecDotB(f32 *a, f32 *b) {
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
-f32 InvSqrt(f32 x);
 
 /* Snaps a direction to whichever of the four axis directions in the ground
  * plane it is nearest; y is kept. */

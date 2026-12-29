@@ -1,5 +1,6 @@
 /* Map collision: moving a sphere, and the tests against single polygons and border lines. */
 #include "common.h"
+#include "field_matrix.h"
 #include "slots.h"
 #include "field_mappoly.h"
 #include "field_mapwall.h"
@@ -22,7 +23,6 @@ extern s8 gFieldCollisionMode;
 void *MapSphereMoveByHeight(f32 *pos, f32 *move, f32 r);
 void *MapCollMove(f32 *pos, f32 *move, f32 r);
 extern s32 gMapCollFlags;
-f32 InvSqrt(f32);
 void DbgDrawTriangle(f32 *, f32 *, f32 *, u32);
 extern f32 gMapWallEndPoint[];
 void DbgDrawSphere(f32 *, u32, f32);

@@ -4,9 +4,11 @@
  */
 
 #include "common.h"
+#include "field_matrix.h"
 #include "field_parts.h"
 #include "field_msg.h"
 #include "slots.h"
+#include "sys_vars.h"
 #include "field_obj.h"
 #include "field_gph.h"
 #include "ninja.h"
@@ -21,10 +23,6 @@
 #define CTRL_CONSTANT_BLACK 0x810
 #define CTRL_CONSTANT_LIGHT 0x820
 #define CTRL_CONSTANT_ALL   0x830
-#define njControl3DFlags (**(s32 **)0x102034)
-
-/* bits of a node's command */
-#define NODE_MODE_SCROLL 0x80 /* its texture moves by scrollU, scrollV */
 
 /* turned on around the chunks of nodes with these draw modes, and off again */
 #define CTRL_NODE_SPECIAL 0x40200000
@@ -61,7 +59,6 @@ extern f32 gFieldNodeScrollV;
 extern s32 *gFieldNodeShapeBuffer;
 
 extern void MtxApplyStub(void *); /* empty; it was given what is read next */
-extern void MtxLoad(f32 *matrix);
 extern u8 FldPointLightCollect(f32 *centre, f32 radius);
 extern void FldPointLightApplyChr(void);
 extern void ModelUvScroll(s16 *plist, f32 u, f32 v);
@@ -463,7 +460,7 @@ void ChrModelDraw(ChrModel *model) {
 }
 
 void FieldNodeDrawCulled(FieldNode *node) {
-    if (gFieldNodeCullFuncs[gFieldNodeScaleDepth & 1](node->pos, *(f32 *) &node->angle[0]) != 0) {
+    if (gFieldNodeCullFuncs[gFieldNodeScaleDepth & 1](node->pos, FIELD_NODE_RADIUS(node)) != 0) {
         FieldNodeDraw((FieldNode *) node->model);
     }
 }
@@ -516,7 +513,9 @@ void FieldNodeDraw(FieldNode *node) {
                 && gFieldNodeCullFuncs[gFieldNodeScaleDepth & 1](model->centre, model->radius) == 0) {
                 break;
             }
-            if (gFieldNodeDrawMode == 0x2A || gFieldNodeDrawMode == 0x3A || gFieldNodeDrawMode == 0x22) {
+            if (gFieldNodeDrawMode == (NODE_MODE_UNLIT | NODE_MODE_BILLBOARD | NODE_MODE_ON)
+                || gFieldNodeDrawMode == (NODE_MODE_UNLIT | NODE_MODE_CAMERA_PITCH | NODE_MODE_BILLBOARD | NODE_MODE_ON)
+                || gFieldNodeDrawMode == (NODE_MODE_UNLIT | NODE_MODE_ON)) {
                 njControl3D(CTRL_NODE_SPECIAL);
                 ModelDrawChunks(model);
                 njControl3D(CTRL_NODE_SPECIAL);
@@ -536,7 +535,7 @@ void FieldNodeDraw(FieldNode *node) {
 }
 
 void ModelDrawNodeChecked(FieldNode *node) {
-    if (gFieldNodeCullFuncs[gFieldNodeScaleDepth & 1](node->pos, *(f32 *) &node->angle[0]) != 0) {
+    if (gFieldNodeCullFuncs[gFieldNodeScaleDepth & 1](node->pos, FIELD_NODE_RADIUS(node)) != 0) {
         ModelDrawNode((FieldNode *) node->model);
     }
 }
@@ -646,7 +645,7 @@ void ModelDrawNode(FieldNode *node) {
                 && gFieldNodeCullFuncs[gFieldNodeScaleDepth & 1](model->centre, model->radius) == 0) {
                 break;
             }
-            if (gFieldNodeDrawMode == 0x2A) {
+            if (gFieldNodeDrawMode == (NODE_MODE_UNLIT | NODE_MODE_BILLBOARD | NODE_MODE_ON)) {
                 njControl3D(CTRL_NODE_SPECIAL);
                 ModelDrawChunks(model);
                 njControl3D(CTRL_NODE_SPECIAL);

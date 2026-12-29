@@ -1,6 +1,7 @@
 /* Loading the menu's resources, applying what it changed, and the party set up for testing. */
 #include "common.h"
 #include "field_heap.h"
+#include "save_file.h"
 #include "slots.h"
 #include "field_skill.h"
 #include "field_item.h"
@@ -80,12 +81,11 @@ extern SaveMember *MemberEquip(SaveMember *member, s8 stat, s16 amount, s32 arg3
 extern s8 gDebugEnabled;
 extern s32 FieldIniAllItemsGet(void);
 extern void EvtScnrFlagSet(s32, s32);
-extern void SaveGameApply(s32);
+extern void SaveGameApply(SaveFile *);
 extern s32 FieldIniGoldGet(s32);
 extern s32 FieldIniSkillPointsGet();
 extern s32 FieldIniMagicPointsGet();
 extern u8 gMenuLoadedSet;
-extern s32 gFieldArgData;
 
 /* loads a partition's directory after the ones before it and returns its number */
 s32 MenuLoadPartition(char *name, s32 count) {
@@ -385,9 +385,6 @@ void DebugGiveAllItems(void) {
 /* the party at the start: from the save, or what testing sets up */
 void FieldStartupPartySetup(void) {
     SaveStatus *save = gSaveData;
-    s32 gold;
-    s32 skillPoints;
-    s32 magicPoints;
     if (syCblCheckBroadcast() == 2) {
         EvtScnrFlagSet(0x8CA, 1);
     }
@@ -413,19 +410,16 @@ void FieldStartupPartySetup(void) {
     } else {
         DebugGiveAllItems();
         if (gDebugEnabled == 1) {
-            gold = FieldIniGoldGet(1);
-            gSaveData->gold = gold;
-            if (gold > 9999998) {
+            gSaveData->gold = FieldIniGoldGet(1);
+            if (gSaveData->gold > 9999998) {
                 gSaveData->gold = 9999999;
             }
-            skillPoints = FieldIniSkillPointsGet();
-            gSaveData->skillPoints = skillPoints;
-            if (skillPoints > 99998) {
+            gSaveData->skillPoints = FieldIniSkillPointsGet();
+            if (gSaveData->skillPoints > 99998) {
                 gSaveData->skillPoints = 99999;
             }
-            magicPoints = FieldIniMagicPointsGet();
-            gSaveData->magicPoints = magicPoints;
-            if (magicPoints > 99998) {
+            gSaveData->magicPoints = FieldIniMagicPointsGet();
+            if (gSaveData->magicPoints > 99998) {
                 gSaveData->magicPoints = 99999;
             }
         }

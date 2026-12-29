@@ -11,7 +11,7 @@ typedef struct {
     u16 pad2;
     f32 pos[3];
     f32 angle;
-    f32 unk14;          /* copied to EntryPoint.unk10, never read */
+    f32 camYaw;
     u16 arrival;
     u16 flags;
     u16 walkFrames;
@@ -32,10 +32,10 @@ void MapEntranceLoad(EntranceRecord *records, s32 count) {
         to->id = from->head.id;
         to->pos[0] = from->pos[0];
         to->pos[1] = from->pos[1];
-        to->flag = from->flags & 1;
+        to->flags = from->flags & 1;
         to->pos[2] = from->pos[2];
         to->arrival = from->arrival;
-        to->unk10 = from->unk14;
+        to->camYaw = from->camYaw;
         to->fadeFrames = from->fadeFrames;
         to->angle = from->angle;
         angle = from->angle;

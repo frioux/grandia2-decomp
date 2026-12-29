@@ -6,7 +6,6 @@
 #include "btl_camera.h"
 #include "btl_tables.h"
 
-#define CEIL (*(f32 (**)(f32))ceilf_3Slot)
 
 /* keeps a sheet's value between 0 and its limit */
 #define RANGE(value, max)           \
@@ -685,7 +684,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
     }
     if (target->index < 4) {
         if (btlUnitMpAbsorb[target->index] > 0.0f && (hit.flags & HIT_KIND) == HIT_MAGIC) {
-            sheet->mp = (f32)sheet->mp + CEIL((f32)hit.damage * btlUnitMpAbsorb[target->index]);
+            sheet->mp = (f32)sheet->mp + ceilf_3((f32)hit.damage * btlUnitMpAbsorb[target->index]);
             RANGE(sheet->mp, sheet->maxMp)
         }
         move = MEMBER(target)->character - 1;
@@ -706,7 +705,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
     }
     if (btlActingUnit == NO_UNIT && (hit.flags & HIT_KIND) == HIT_WEAPON) {
         if (btlUnitHpDrainRate[attacker->index] > 0.0f) {
-            value = CEIL((f32)hit.damage * btlUnitHpDrainRate[attacker->index]);
+            value = ceilf_3((f32)hit.damage * btlUnitHpDrainRate[attacker->index]);
             if (sheet->hp < value) {
                 value = sheet->hp;
             }
@@ -716,7 +715,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
             SePlay(0xA, &target->position);
         }
         if (btlUnitMpDrainRate[attacker->index] > 0.0f) {
-            value = CEIL((f32)hit.damage * btlUnitMpDrainRate[attacker->index]);
+            value = ceilf_3((f32)hit.damage * btlUnitMpDrainRate[attacker->index]);
             if (sheet->mp < value) {
                 value = sheet->mp;
             }
@@ -733,7 +732,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
     }
     if (hit.useEffect >= USE_DRAIN_HP) {
         if (hit.useEffect < USE_DRAIN_MP) {
-            value = CEIL((f32)hit.damage * ((f32)(hit.useEffect - (USE_DRAIN_HP - 1)) * 0.1f));
+            value = ceilf_3((f32)hit.damage * ((f32)(hit.useEffect - (USE_DRAIN_HP - 1)) * 0.1f));
             if (sheet->hp < value) {
                 value = sheet->hp;
             }
@@ -742,7 +741,7 @@ void BtlHitResolve(Actor *attacker, Actor *target, s32 facing) {
             BtlHudDamageNumSpawn(value, &UnitPartPosition(attacker->index, 1)->p, 1);
             SePlay(0xA, &target->position);
         } else if (hit.useEffect < USE_DRAIN_MP + 10) {
-            value = CEIL((f32)hit.damage * ((f32)(hit.useEffect - (USE_DRAIN_MP - 1)) * 0.1f));
+            value = ceilf_3((f32)hit.damage * ((f32)(hit.useEffect - (USE_DRAIN_MP - 1)) * 0.1f));
             if (sheet->mp < value) {
                 value = sheet->mp;
             }

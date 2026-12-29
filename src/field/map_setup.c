@@ -47,10 +47,6 @@ extern void MsgSetMapData(void *);
 extern void CamScrSetTable(void *);
 extern void FldTreasurePlace(void *, s32);
 extern void FldSndEmitterLoad(void *, s32);
-extern void ParticleEmitterAlloc(s32);
-extern void ParticleEmitterLoad(void *, s32);
-extern void ParticleWindAlloc(s32);
-extern void ParticleWindLoad(void *, s32);
 extern void FieldCamSetZoomMode(s32);
 extern void FldCamConfigLoad(void *);
 

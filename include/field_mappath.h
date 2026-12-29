@@ -17,6 +17,7 @@ typedef struct MapPathNode {
 #define MAP_PATH_POINTS 0       /* the nodes as they are */
 #define MAP_PATH_LINEAR 1       /* evenly spaced; any other: along a spline */
 
+/* the paths a map's scripts move things along: eight short and eight long */
 typedef struct MapPathSmall {
     f32 x[64];
     f32 y[64];

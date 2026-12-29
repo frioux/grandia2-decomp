@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_matrix.h"
 #include "field_msg.h"
 #include "slots.h"
 
@@ -9,7 +10,6 @@ extern f32 gSndDepthScale;
 
 s32 SndLimitGet(s32 type);
 void NoteLogAdd(s32 code, char *note);
-void MtxTransformFull(f32 *out, f32 *in);
 
 #define sdPlayAtRequest ((s32 (*)(void *))*(s32 *)sdPlayAt_3Slot)
 

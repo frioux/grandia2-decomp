@@ -473,7 +473,7 @@
 #define njDrawPoint2DSlot 0x1005DC
 #define njDrawPoint3DSlot 0x1005E0
 #define njDrawPolygonSlot 0x1005E4
-#define njDrawPolygon (*(void (**)(Vertex *, s32, s32))njDrawPolygonSlot)
+#define njDrawPolygon (*(void (**)(void *, s32, s32))njDrawPolygonSlot)
 #define njDrawPolygon2DSlot 0x1005E8
 #define njDrawPolygon2D (*(void (**)(NJS_POINT2COL *, s32, f32, u32))njDrawPolygon2DSlot)
 #define njDrawPolygon3DSlot 0x1005EC
@@ -579,7 +579,7 @@
 #define njInit3DSlot 0x100704
 #define njInitCacheTextureBufferSlot 0x100708
 #define njInitCameraSlot 0x10070C
-#define njInitCamera (*(void (**)(s32 *))njInitCameraSlot)
+#define njInitCamera (*(void (**)(void *))njInitCameraSlot)
 #define njInitMatrixSlot 0x100710
 #define njInitMatrix (*(void (**)(s32, s32, s32))njInitMatrixSlot)
 #define njInitPrintSlot 0x100714
@@ -760,7 +760,7 @@
 #define njScaleSlot 0x100938
 #define njScale (*(void (**)(s32, f32, f32, f32))njScaleSlot)
 #define njScaleVSlot 0x10093C
-#define njScaleV (*(void (**)(void))njScaleVSlot)
+#define njScaleV (*(void (**)(f32 *))njScaleVSlot)
 #define njScaleExSlot 0x100940
 #define njScalorSlot 0x100944
 #define njScalor2Slot 0x100948
@@ -776,7 +776,7 @@
 #define njSetCameraAngleSlot 0x100960
 #define njSetCameraAngle (*(void (**)(void *, s32))njSetCameraAngleSlot)
 #define njSetCameraDepthSlot 0x100964
-#define njSetCameraDepth (*(void (**)(f32 *, f32, f32))njSetCameraDepthSlot)
+#define njSetCameraDepth (*(void (**)(void *, f32, f32))njSetCameraDepthSlot)
 #define CamFollowRequestSlot 0x100968
 #define CamFollowRequest (*(void (**)(s32))CamFollowRequestSlot)
 #define njSetCnkBlendModeSlot 0x10096C
@@ -823,6 +823,7 @@
 #define njSetPaletteDataSlot 0x1009E4
 #define njSetPaletteModeSlot 0x1009E8
 #define func_0025D020Slot 0x1009EC
+#define func_0025D020 (*(void (**)(s32))func_0025D020Slot)
 #define njSetPvmTextureListSlot 0x1009F0
 #define njSetQuadTextureSlot 0x1009F4
 #define njSetQuadTexture (*(void (**)(s32, u32))njSetQuadTextureSlot)
@@ -830,8 +831,9 @@
 #define njSetQuadTextureGSlot 0x1009FC
 #define func_0025D158Slot 0x100A00
 #define njSetScreenSlot 0x100A04
-#define njSetScreen (*(void (**)(DebugScreen *))njSetScreenSlot)
+#define njSetScreen (*(void (**)(void *))njSetScreenSlot)
 #define njSetScreenDistSlot 0x100A08
+#define njSetScreenDist (*(void (**)(f32))njSetScreenDistSlot)
 #define njSetSizeYUV420Slot 0x100A0C
 #define njSetSystemAttrSlot 0x100A10
 #define njSetTextureSlot 0x100A14
@@ -1587,12 +1589,14 @@
 #define atan2fSlot 0x10190C
 #define atan2f (*(f32 (**)(f32, f32))atan2fSlot)
 #define atanfSlot 0x101910
+#define atanf (*(f32 (**)(f32))atanfSlot)
 #define atof_3Slot 0x101914
 #define atoi_3Slot 0x101918
 #define func_0029A030_3Slot 0x10191C
 #define bsearch_3Slot 0x101920
 #define func_0029A128_3Slot 0x101924
 #define ceilf_3Slot 0x101928
+#define ceilf_3 (*(f32 (**)(f32))ceilf_3Slot)
 #define cosfSlot 0x10192C
 #define cosf (*(f32 (**)(f32))cosfSlot)
 #define coshf_3Slot 0x101930

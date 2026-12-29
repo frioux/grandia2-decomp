@@ -183,6 +183,8 @@ void FldTreasureModelsLoad(void *data, s32 size) {
         if (gFldTreasureChunks->entries[chunk].id == FILE_CHUNK_NJCM) {
             tree = (NJS_OBJECT *) gFldTreasureChunks->entries[chunk].data;
             if (gFldTreasureChunkTexIds != NULL) {
+                /* counts with the outer loop's i, so that loop ends early or goes back;
+                 * it looks unintended */
                 for (i = 0; i < gFldTreasureChunkTexIds->count; i++) {
                     for (j = 0; j < gFldTreasureTexIds.count; j++) {
                         if (gFldTreasureChunkTexIds->ids[i] == gFldTreasureTexIds.ids[j]) {

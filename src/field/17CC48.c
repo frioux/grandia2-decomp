@@ -1,4 +1,5 @@
 #include "common.h"
+#include "field_wipe.h"
 #include "field_debug.h"
 #include "slots.h"
 
@@ -86,15 +87,6 @@ void DebugDiscStatusPage(void) {
     }
 }
 
-typedef struct {
-    s8 on;
-    s8 type;
-    s8 subType;
-    s8 in; /* 1: a wipe in, 0: out */
-    u8 unk4;
-    u8 step;
-} Wipe;
-
 extern char *gDebugOffOn[];
 extern char *gDebugOutIn[];
 extern s32 sEffectCursor;
@@ -102,7 +94,6 @@ extern s32 sEffectCursorLine;
 extern s32 gBackColor;
 extern char gDebugLineCursorMark[]; /* the cursor */
 
-Wipe *WipeGet(void);
 void FogOn(void);
 void FogOff(void);
 s32 FogIsOn(void);
@@ -125,7 +116,7 @@ void DebugEffectPage(void) {
     f32 fogFar;
     f32 fogFarStep;
     s32 fogColor;
-    Wipe *wipe;
+    GphWipe *wipe;
     s32 fadeR;
     s32 fadeG;
     s32 fadeB;
@@ -418,8 +409,8 @@ void DebugEffectPage(void) {
             sEffectCursorLine = 17;
             if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 wipe->step = 0;
-                wipe->unk4 = 0;
-                wipe->on = ~wipe->on & 1;
+                wipe->state = 0;
+                wipe->active = ~wipe->active & 1;
             }
             break;
         case 16:
@@ -437,20 +428,20 @@ void DebugEffectPage(void) {
         case 17:
             sEffectCursorLine = 19;
             if (gFieldPad->pressed & PAD_LEFT) {
-                wipe->subType--;
+                wipe->dir--;
             }
             if (gFieldPad->pressed & PAD_RIGHT) {
-                wipe->subType++;
+                wipe->dir++;
             }
-            if (wipe->subType < 0) {
-                wipe->subType = 0;
+            if (wipe->dir < 0) {
+                wipe->dir = 0;
             }
             break;
         case 18:
             sEffectCursorLine = 20;
             if (gFieldPad->pressed & (PAD_LEFT | PAD_RIGHT)) {
                 wipe->step = 0;
-                wipe->unk4 = 0;
+                wipe->state = 0;
                 wipe->in = ~wipe->in & 1;
             }
             break;
@@ -481,8 +472,8 @@ void DebugEffectPage(void) {
     DebugPrintf(0x20013, STR_0023CAB0, fogR / 255.0f);
     DebugPrintf(0x20014, STR_0023CAC8, fogG / 255.0f);
     DebugPrintf(0x20015, STR_0023CAE0, fogB / 255.0f);
-    DebugPrintf(0x20016, STR_0023CBA8, gDebugOffOn[wipe->on]);
+    DebugPrintf(0x20016, STR_0023CBA8, gDebugOffOn[wipe->active]);
     DebugPrintf(0x20017, STR_0023CBB8, wipe->type);
-    DebugPrintf(0x20018, STR_0023CBC8, wipe->subType);
+    DebugPrintf(0x20018, STR_0023CBC8, wipe->dir);
     DebugPrintf(0x20019, STR_0023CBD8, gDebugOutIn[wipe->in]);
 }

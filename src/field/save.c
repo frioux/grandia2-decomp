@@ -65,6 +65,7 @@ extern s32 gMcOperation;
 extern s32 gMcUpdateFrames; /* since the card was last busy */
 extern s32 gMenuCardStep;
 extern u8 gFieldMenuOpen;
+extern s8 gDebugEnabled;
 extern u16 gMenuPage;
 extern u16 gFieldMap;
 extern s32 gFieldProgramArg;
@@ -103,6 +104,7 @@ void SaveCardSwitchOut(s32 port) {
     McUnmount(port);
 }
 
+/* empty; called as the card screen opens or closes */
 void SaveCardOpenStub(void) {
 }
 
@@ -286,7 +288,7 @@ void SaveGameBuild(SaveFile *file) {
     }
     file->gauge = data->gauge;
     file->compassZone = data->compassZone;
-    EvtScnrFlagSet(FLAG_DEBUG_ENABLED, gDebugEnabled);
+    EvtScnrFlagSet(FLAG_DEBUG_ENABLED, (u8) gDebugEnabled);
     copy(file->itemCount, data->itemCount, 0x400);
     copy(file->vars, data->vars, 0x100);
     copy(file->systemFlags, data->systemFlags, 0x20);
@@ -498,14 +500,13 @@ void SaveMessageDraw(s32 kind) {
 
 /* empties the list of saves */
 void SaveSlotsClear(void) {
-    s32 list;
+    CardSummary *list = gMenuSaveList;
 
-    list = (s32)gMenuSaveList;
-    if (*(s8 *)&gDebugEnabled != 0) {
-        (*(s32 (**)(s32, s32, s32))memsetSlot)(list, 0, CARD_DEBUG_SAVES * sizeof(CardSummary));
+    if (gDebugEnabled != 0) {
+        memset(list, 0, CARD_DEBUG_SAVES * sizeof(CardSummary));
         return;
     }
-    (*(s32 (**)())memsetSlot)(list, 0, CARD_SAVES * sizeof(CardSummary));
+    memset(list, 0, CARD_SAVES * sizeof(CardSummary));
 }
 
 /* reads the list's entry of save `file` out of the loaded save */

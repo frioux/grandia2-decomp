@@ -1,5 +1,6 @@
 /* The map list, the field camera settings, a memory arena and requesting and loading maps. */
 #include "common.h"
+#include "field_particle.h"
 #include "field_msg.h"
 #include "field_vec.h"
 #include "slots.h"
@@ -8,6 +9,7 @@
 #include "field_map.h"
 #include "field_party.h"
 #include "gdfs_work.h"
+#include "save_file.h"
 
 /* the numbers of the maps on the disc */
 typedef struct {
@@ -16,16 +18,8 @@ typedef struct {
 } MapList;
 
 /* The map change: docs/map-loading.md. */
-/* what the program that started the field left it */
-typedef struct {
-    u8 pad0[0x60];
-    f32 pos[3];         /* where the party was */
-} SavedPlace;
-
-
 extern MapConfig gMapConfig;
 extern s16 gFieldCamZoomMode;
-extern f32 gCamScreen;
 extern f32 CamFovDistance(s32);
 extern MapList *gFieldMapList;
 extern s32 gFieldArenaBase;
@@ -62,11 +56,9 @@ extern void FldObjReset(void);
 extern void FldObjFree(void);
 extern void PartTexInit(void);
 extern void FldSkyFree(void);
-extern void ParticleReset(void);
 extern void FieldTexListInit(void);
 extern void TexMapIdsRelease(void);
 extern s32 gFieldProgramArg;
-extern SavedPlace *gFieldArgData;
 extern s32 gFieldEntryBackHeading;
 extern void PartySetPositionAll(f32 *);
 extern void FldMoveCmdFadeLevel(s32, f32);
@@ -291,7 +283,7 @@ void FieldCamSetZoomMode(s32 zoom) {
         njSetCameraAngle(camField.eye, 0x888);
         break;
     }
-    gCamScreen = CamFovDistance(camField.fov);
+    gFieldDisplay.screen.dist = CamFovDistance(camField.fov);
 }
 
 s32 FieldArenaInit(s32 base) {
@@ -624,6 +616,6 @@ s32 FieldMapListHas(s32 map) {
     return 0;
 }
 
-s32 MapEntranceGetCurrent(void) {
-    return (s32)MapEntranceFindById(gFieldEntry);
+EntryPoint *MapEntranceGetCurrent(void) {
+    return MapEntranceFindById(gFieldEntry);
 }

@@ -5,36 +5,14 @@
 #include "common.h"
 #include "field_parts.h"
 #include "field_msg.h"
+#include "ninja.h"
 #include "slots.h"
+#include "field_map.h"
 #include "field_pad.h"
+#include "field_screen.h"
+#include "field_wipe.h"
 
 #define fabsf __builtin_fabsf
-
-typedef struct {
-    u8 pad0[0x58];
-    f32 unk58;
-    f32 unk5C;
-    f32 unk60;
-    f32 unk64;
-    f32 unk68;
-    f32 unk6C;
-    f32 unk70;
-} S222438_temp_s0;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 color;
-} FadeVertex;
-
-/* a colour laid over the whole screen, at a strength of 0 to 1 */
-typedef struct {
-    s32 active;
-    f32 level;
-    f32 z;
-    s32 rgb;
-} ScreenFade;
 
 typedef struct {
     s32 level;
@@ -57,14 +35,12 @@ extern s32 gScreenIdleFrames;
 extern u16 gMsgWindowFlags;
 extern s32 MsgBlocksPlay(void);
 extern s32 gFogOn;
-extern void WipeUpdate(void);
 extern s32 gFogDirty;
 extern f32 gFogNearStep;
 extern f32 gFogFarStep;
-extern u8 * gSaveTimeOfDayPtr;
-extern u8 * MapConfigGet(void);
+extern u8 *gSaveTimeOfDayPtr;
 extern f32 D_0024971C;
-extern FadeVertex *gFieldWorkBuffer;
+extern void *gFieldWorkBuffer;
 extern FadeAlpha gScreenFadeAlpha;
 extern s32 gFldRainWorkCount;
 extern s32 gFldRainWork;
@@ -78,51 +54,42 @@ ScreenFade *ScreenDimGet(void) {
     return &gScreenDim;
 }
 
-ScreenFade *ScreenFadeGetRecord(s32 arg0) {
-    if (arg0 == 0) {
+ScreenFade *ScreenFadeGetRecord(s32 number) {
+    if (number == 0) {
         return &gScreenFade;
     }
-    if (arg0 == 1) {
+    if (number == 1) {
         return &gScreenFadeExtra;
     }
-    return 0;
+    return NULL;
 }
 
 void FogInit(void) {
     njSetFogColor(gFogColor);
-    (*((void (**)(f32 *, f32, f32)) njGenerateFogTable3Slot))(gFogTable, gFogNear, gFogFar);
-    (*((void (**)(f32 *)) njSetFogTableSlot))(gFogTable);
+    (*(void (**)(f32 *, f32, f32)) njGenerateFogTable3Slot)(gFogTable, gFogNear, gFogFar);
+    (*(void (**)(f32 *)) njSetFogTableSlot)(gFogTable);
     njFogEnable();
     gScreenFade.active = 1;
     gScreenFade.z = 1.25f;
     gScreenFade.rgb = 0;
-    {
-        if (gDebugEnabled) {
-            gScreenFade.level = 1.0f;
-        } else {
-            gScreenFade.level = 1.0f;
-        }
+    if (gDebugEnabled) {
+        gScreenFade.level = 1.0f;
+    } else {
+        gScreenFade.level = 1.0f;
     }
-    gScreenDim.active = (float) 1;
+    gScreenDim.active = 1;
     gScreenDim.z = 0.8f;
     gScreenDim.rgb = 0;
     gScreenDim.level = 0.0f;
-    if (gDebugEnabled) {
-    }
 }
 
 void ScreenSaverUpdate(void) {
     ScreenFade *e;
-    int new_var; /* matching quirk */
+    s32 input;
     gScreenIdleFrames++;
-    new_var = gFieldPad->held;
-    new_var = gFieldPad->stickY | new_var;
-    if ((new_var | (gFieldPad->triggerR | gFieldPad->triggerL)) | gFieldPad->stickX) {
-        if (gFieldPad->stickY) {
-            gScreenIdleFrames = 0;
-        } else {
-            gScreenIdleFrames = 0;
-        }
+    input = gFieldPad->held | gFieldPad->stickY;
+    if (input | (gFieldPad->triggerR | gFieldPad->triggerL) | gFieldPad->stickX) {
+        gScreenIdleFrames = 0;
     }
     if ((MsgBlocksPlay() != 0) && (!(gMsgWindowFlags & 8))) {
         gScreenIdleFrames = 0;
@@ -188,13 +155,13 @@ void FogApply(void) {
     gFogDirty = 1;
 }
 
-void FogSetColor(s32 arg0) {
-    gFogColor = arg0;
-    njSetFogColor(arg0);
+void FogSetColor(s32 color) {
+    gFogColor = color;
+    njSetFogColor(color);
 }
 
-void FogGetColor(s32 *arg0) {
-    *arg0 = gFogColor;
+void FogGetColor(s32 *color) {
+    *color = gFogColor;
 }
 
 void FogRestore(void) {
@@ -206,10 +173,10 @@ void FogRestore(void) {
 }
 
 /*
- * Fog from amount `lo` at distance `near` to `hi` at `far`: fills the table of
+ * Fog from nearAmount at distance near to farAmount at far: fills the table of
  * 128 amounts, whose distances shrink by a sixteenth of a power of two a step.
  */
-void FogSetRange(f32 near, f32 lo, f32 far, f32 hi) {
+void FogSetRange(f32 near, f32 nearAmount, f32 far, f32 farAmount) {
     s32 i;
     f32 inv;
     f32 step;
@@ -217,12 +184,12 @@ void FogSetRange(f32 near, f32 lo, f32 far, f32 hi) {
     f32 dist;
     f32 amount;
     f32 range;
-    f32 loPart;
+    f32 nearPart;
 
     gFogNear = near;
-    gFogNearStep = lo;
+    gFogNearStep = nearAmount;
     gFogFar = far;
-    gFogFarStep = hi;
+    gFogFarStep = farAmount;
     gFogDirty = 1;
     for (i = 127; i >= 0; i--) {
         gFogTable[i] = 0.0f;
@@ -236,38 +203,42 @@ void FogSetRange(f32 near, f32 lo, f32 far, f32 hi) {
         if (dist < fabsf(near)) {
             break;
         }
-        loPart = (fabsf(far) - dist) / range * lo;
-        amount = (dist - fabsf(near)) / range * hi + loPart;
+        nearPart = (fabsf(far) - dist) / range * nearAmount;
+        amount = (dist - fabsf(near)) / range * farAmount + nearPart;
         if (amount > 1.0f) {
             amount = 1.0f;
         }
-        if (amount < lo) {
-            amount = lo;
+        if (amount < nearAmount) {
+            amount = nearAmount;
         }
         gFogTable[i] = amount;
         x *= step;
     }
     for (; i < 128; i++) {
-        gFogTable[i] = lo;
+        gFogTable[i] = nearAmount;
     }
     njSetFogDensity(thFogDensityFromDepth(-far));
 }
 
-void FogGetRange(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    *arg0 = gFogNear;
-    *arg1 = gFogNearStep;
-    *arg2 = gFogFar;
-    *arg3 = gFogFarStep;
+void FogGetRange(f32 *near, f32 *nearAmount, f32 *far, f32 *farAmount) {
+    *near = gFogNear;
+    *nearAmount = gFogNearStep;
+    *far = gFogFar;
+    *farAmount = gFogFarStep;
 }
 
 void FogApplyPreset(void) {
-    S222438_temp_s0 *temp_s0;
-    temp_s0 = (*gSaveTimeOfDayPtr * 0x74) + (*(s32 *)((u8 *)(MapConfigGet()) + 0x4C));
-    FogSetColor((s32) ((temp_s0->unk60) * 255.0f) + ((s32) ((temp_s0->unk5C) * 255.0f) << 8) + ((s32) ((temp_s0->unk58) * 255.0f) << 0x10));
-    FogSetRange((temp_s0->unk64), (temp_s0->unk6C), (temp_s0->unk68), (temp_s0->unk70));
+    MapTimeSetting *setting;
+
+    /* matching quirk: an integer sum, not &times[n], to get the operand order */
+    setting = (MapTimeSetting *) (*gSaveTimeOfDayPtr * sizeof(MapTimeSetting) + (s32) MapConfigGet()->times);
+    FogSetColor((s32) (setting->fogColor[2] * 255.0f) + ((s32) (setting->fogColor[1] * 255.0f) << 8) +
+                ((s32) (setting->fogColor[0] * 255.0f) << 16));
+    FogSetRange(setting->fogNear, setting->fogNearAmount, setting->fogFar, setting->fogFarAmount);
     FogOn();
 }
 
+/* sets a number that nothing reads; nothing calls it or the next */
 void func_002224D8(void) {
     D_0024971C = 1.0f;
 }
@@ -276,19 +247,18 @@ void func_002224F0(void) {
     D_0024971C = 0;
 }
 
-void FadeSet(s32 color, f32 rate) {
+void FadeSet(s32 color, f32 level) {
     gScreenFade.rgb = color;
-    gScreenFade.level = rate;
+    gScreenFade.level = level;
 }
 
-void FadeGet(s32 *color, f32 *rate) {
-
+void FadeGet(s32 *color, f32 *level) {
     *color = gScreenFade.rgb;
-    *rate = gScreenFade.level;
+    *level = gScreenFade.level;
 }
 
 void ScreenFadeDraw(ScreenFade *fade) {
-    FadeVertex *v;
+    NJS_POLYGON_VTX *v;
     s32 color;
     f32 z;
 
@@ -307,30 +277,31 @@ void ScreenFadeDraw(ScreenFade *fade) {
     v[0].x = 0.0f;
     v[0].y = 0.0f;
     v[0].z = z;
-    v[0].color = color;
+    v[0].col = color;
     v[1].x = 0.0f;
     v[1].y = 480.0f;
     v[1].z = z;
-    v[1].color = color;
+    v[1].col = color;
     v[2].x = 640.0f;
     v[2].y = 0.0f;
     v[2].z = z;
-    v[2].color = color;
+    v[2].col = color;
     v[3].x = 640.0f;
     v[3].y = 480.0f;
     v[3].z = z;
-    v[3].color = color;
+    v[3].col = color;
     if (((FadeAlphaBytes *) &gScreenFadeAlpha)->level == 0xFF) {
-        (*(void (**)(FadeVertex *, s32, s32)) njDrawPolygonSlot)(v, 4, 0);
+        (*(void (**)(NJS_POLYGON_VTX *, s32, s32)) njDrawPolygonSlot)(v, 4, 0);
     } else {
         njColorBlendingMode(0, 8);
         njColorBlendingMode(1, 6);
-        (*(void (**)(FadeVertex *, s32, s32)) njDrawPolygonSlot)(v, 4, 1);
+        (*(void (**)(NJS_POLYGON_VTX *, s32, s32)) njDrawPolygonSlot)(v, 4, 1);
     }
 }
 
-s32 FldRainWorkInit(s32 arg0) {
-    gFldRainWorkCount = 0x64;
-    gFldRainWork = arg0;
-    return arg0 + 0xFA0;
+/* nothing calls it or reads what it sets */
+s32 FldRainWorkInit(s32 value) {
+    gFldRainWorkCount = 100;
+    gFldRainWork = value;
+    return value + 4000;
 }

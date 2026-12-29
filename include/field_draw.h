@@ -7,6 +7,7 @@
 #define FIELD_DRAW_H
 
 #include "common.h"
+#include "ninja.h"
 #include "slots.h"
 #include "ninja.h"
 

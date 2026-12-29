@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "field_party.h"
+#include "field_rain.h"
 
 /* The field's OCC objects: doors, switches, moving floors, traps and so on.
  * Each has a kind, which picks its handlers from tables indexed by kind, and
@@ -365,24 +366,6 @@ typedef struct OccScript {
     f32 pos[3];         /* the leader turns to it, with OCC_OPTION_1 */
 } OccScript;
 
-/* the fog of one time of day, in the map's camera settings */
-typedef struct TimeFog {
-    u8 unk0[0x58];
-    f32 color[3];
-    f32 z0;
-    f32 z1;
-    f32 z2;
-    f32 z3;
-} TimeFog;
-
-/* the map's camera settings */
-typedef struct FldCamConfig {
-    u8 unk0[0xC];
-    f32 yaw;
-    u8 unk10[0x3C];
-    TimeFog *fogs;
-} FldCamConfig;
-
 typedef struct OccStateSet {
     s16 action;         /* OCC_SET_* */
     s16 on;
@@ -464,9 +447,9 @@ typedef struct OccPartCollapse {
 } OccPartCollapse;
 
 typedef struct OccWipe {
-    u16 type;       /* from 2 on stops the wipe */
-    s16 x;
-    s16 y;
+    u16 in;         /* 0 or 1 as in GphWipe, from 2 on stops the wipe */
+    s16 type;       /* WIPE_* */
+    s16 dir;
 } OccWipe;
 
 typedef struct OccMotionTimed {
@@ -639,11 +622,9 @@ typedef struct OccFrameAnim {
 
 typedef struct OccRain {
     s32 action;     /* OCC_RAIN_* */
-    f32 setup;      /* the first of the rain's setup, which FldRainStart reads */
-    f32 values[8];  /* and the rest of it */
-    f32 fall;
+    RainStart start;
     s32 preroll;    /* frames run before it is first seen */
-    s32 flags[6];
+    s32 look[RAIN_LOOK_SIZE];
 } OccRain;
 
 #define OCC_RAIN_START 0

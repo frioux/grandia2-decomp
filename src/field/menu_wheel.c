@@ -1,5 +1,6 @@
 /* The menu's wheel of pages and the tutorial that drives it. */
 #include "common.h"
+#include "field_camera.h"
 #include "field_draw.h"
 #include "field_menu.h"
 #include "field_msg.h"
@@ -20,18 +21,9 @@ typedef struct {
     f32 m[16];
 } Camera;
 
-/* the screen as njSetScreen takes it, after a word */
-typedef struct {
-    s32 unk0;
-    f32 dist;
-    f32 w;
-    f32 h;
-} FieldDisplay;
-
 extern u16 gMenuPage;
 extern void MsgPlaySound(s32 sound);
 extern void FadeGet(f32 *a, f32 *b);
-extern FieldDisplay gFieldDisplay;
 extern NJS_TEXLIST gMenuTexList;
 extern NJS_TEXANIM gMenuScreenIconAnim[];
 extern NJS_TEXANIM gMenuPointerAnim[];
@@ -337,9 +329,9 @@ void MenuTutorialDraw(void) {
     s32 i;
     s32 n;
 
-    quad.dist = gFieldDisplay.dist;
-    quad.w = gFieldDisplay.w;
-    quad.h = gFieldDisplay.h;
+    quad.dist = gFieldDisplay.screen.dist;
+    quad.w = gFieldDisplay.screen.w;
+    quad.h = gFieldDisplay.screen.h;
     quad.cx = gMenuWheel.centreX;
     quad.cy = gMenuWheel.centreY + 64.0f;
     DrawQuadTexture(&quad);
@@ -447,9 +439,9 @@ void MenuTutorialDraw(void) {
     njCnkSetGaMultiLightMatrices();
     ((void (*)(void *)) (*(s32 *)njCnkGaMultiDrawObjectSlot))(gMenuPackModelChunk);
     ((void (*)(s32)) (*(s32 *)njTextureFilterModeSlot))(0);
-    window.dist = gFieldDisplay.dist;
-    window.w = gFieldDisplay.w;
-    window.h = gFieldDisplay.h;
+    window.dist = gFieldDisplay.screen.dist;
+    window.w = gFieldDisplay.screen.w;
+    window.h = gFieldDisplay.screen.h;
     window.cx = 320.0f;
     window.cy = 240.0f;
     DrawQuadTexture(&window);
